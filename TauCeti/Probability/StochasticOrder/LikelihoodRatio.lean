@@ -9,17 +9,22 @@ public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.WithDensity
 public import TauCeti.Data.ENNReal.Mul
 public import TauCeti.Probability.StochasticOrder.HazardRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The likelihood ratio order in terms of densities and point masses
 
-The likelihood ratio order `TauCeti.LikelihoodRatioLE μ ν` between measures on the real line is
-defined without a reference measure, by `μ.real t * ν.real s ≤ μ.real s * ν.real t` for measurable
-sets `s` lying below `t`. For finite measures `μ` and `ν` with densities `f` and `g` with respect
-to a common s-finite measure `ρ`, this file shows that `μ ≤lr ν` exactly when
-`f y * g x ≤ f x * g y` for `ρ ⊗ ρ`-almost every `(x, y)` with `x ≤ y`: the ratio `g / f` is
-nondecreasing, written without division. The description by conditional laws is
-`TauCeti.likelihoodRatioLE_iff_cond`.
+The likelihood ratio order {forward_lean}`TauCeti.LikelihoodRatioLE μ ν` between measures on the
+real line is defined without a reference measure, by $`\mu(t) \cdot \nu(s) \le \mu(s) \cdot \nu(t)`
+(with the real-valued measures {name}`MeasureTheory.Measure.real`) for measurable sets $`s` lying
+below $`t`. For finite measures $`\mu` and $`\nu` with densities $`f` and $`g` with respect to a
+common s-finite measure $`\rho`, this file shows that $`\mu \le lr \nu` exactly when
+$`f(y) \cdot g(x) \le f(x) \cdot g(y)` for $`\rho \otimes \rho`-almost every $`(x, y)` with
+$`x \le y`: the ratio $`g / f` is nondecreasing, written without division. The description by
+conditional laws is
+{name (scope := "TauCeti.Probability.StochasticOrder.Conditional")}`TauCeti.likelihoodRatioLE_iff_cond`.
 
 The density criterion reduces likelihood ratio comparisons to inequalities between densities,
 including where either density vanishes. Its pointwise sufficient condition applies to any
@@ -27,15 +32,16 @@ reference measure, without an s-finiteness assumption.
 
 ## Main results
 
-* `TauCeti.likelihoodRatioLE_withDensity_iff`: the density criterion.
-* `TauCeti.likelihoodRatioLE_withDensity_of_forall`: its pointwise sufficient condition.
-* `TauCeti.likelihoodRatioLE_map_natCast_of_forall`: finite measures on `ℕ` whose point masses
-  satisfy `μ {n} ν {k} ≤ μ {k} ν {n}` for `k ≤ n` are in the likelihood ratio order on `ℝ`.
-* `TauCeti.likelihoodRatioLE_dirac_dirac`: `δ_a ≤lr δ_b` for `a ≤ b`.
+* {forward}`TauCeti.likelihoodRatioLE_withDensity_iff`: the density criterion.
+* {forward}`TauCeti.likelihoodRatioLE_withDensity_of_forall`: its pointwise sufficient condition.
+* {forward}`TauCeti.likelihoodRatioLE_map_natCast_of_forall`: finite measures on $`\mathbb{N}` whose
+  point masses satisfy $`\mu\{n\} \nu\{k\} \le \mu\{k\} \nu\{n\}` for $`k \le n` are in the
+  likelihood ratio order on $`\mathbb{R}`.
+* {forward}`TauCeti.likelihoodRatioLE_dirac_dirac`: $`\delta_a \le lr \delta_b` for $`a \le b`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer Series in Statistics,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer Series in Statistics,
   Springer, 2007: (1.C.1), p. 42.
 -/
 
@@ -67,8 +73,8 @@ private theorem likelihoodRatioLE_of_ae_mul_le [SFinite ρ] (hf : AEMeasurable f
   exact setLIntegral_mono_ae' (hs.prod ht) <| h.mono fun z hz hzst ↦
     (mul_comm _ _).trans_le (hz (hst _ hzst.1 _ hzst.2))
 
-/-- Between ordered measures with densities `f` and `g`, a set on which `f < r * g` lying below
-a set on which `r * g < f` cannot both have positive reference measure. -/
+/-- Between ordered measures with densities {lean}`f` and {lean}`g`, a set on which $`f < r \cdot g`
+lying below a set on which $`r \cdot g < f` cannot both have positive reference measure. -/
 private theorem measure_eq_zero_or_of_likelihoodRatioLE (hf : Measurable f) (hg : Measurable g)
     (hμ : μ = ρ.withDensity f) (hν : ν = ρ.withDensity g) (h : LikelihoodRatioLE μ ν) {r : ℝ≥0∞}
     (hr : r ≠ ∞) {s t : Set ℝ} (hs : MeasurableSet s) (ht : MeasurableSet t)
@@ -133,10 +139,10 @@ private theorem ae_mul_le_of_likelihoodRatioLE [SFinite ρ] (hf : Measurable f) 
   obtain ⟨q, hq₁, hq₂⟩ := ENNReal.exists_rat_mul_lt_of_mul_lt_mul hzf hzg hlt
   exact hz p q ⟨⟨hp₁.le, hq₁⟩, hp₂, hq₂⟩
 
-/-- **The likelihood ratio order in terms of densities.** For finite measures `μ` and `ν` with
-densities `f` and `g` with respect to an s-finite measure `ρ`, `μ ≤lr ν` exactly when
-`f y * g x ≤ f x * g y` for `ρ ⊗ ρ`-almost every `(x, y)` with `x ≤ y`
-(Shaked–Shanthikumar, (1.C.1)). -/
+/-- *The likelihood ratio order in terms of densities.* For finite measures {lean}`μ` and {lean}`ν`
+with densities {lean}`f` and {lean}`g` with respect to an s-finite measure {lean}`ρ`,
+$`\mu \le lr \nu` exactly when $`f(y) \cdot g(x) \le f(x) \cdot g(y)` for
+$`\rho \otimes \rho`-almost every $`(x, y)` with $`x \le y` (Shaked–Shanthikumar, (1.C.1)). -/
 theorem likelihoodRatioLE_withDensity_iff [SFinite ρ] (hf : AEMeasurable f ρ)
     (hg : AEMeasurable g ρ) (hμ : μ = ρ.withDensity f) (hν : ν = ρ.withDensity g) :
     LikelihoodRatioLE μ ν ↔ ∀ᵐ z ∂(ρ.prod ρ), z.1 ≤ z.2 → f z.2 * g z.1 ≤ f z.1 * g z.2 := by
@@ -151,8 +157,8 @@ theorem likelihoodRatioLE_withDensity_iff [SFinite ρ] (hf : AEMeasurable f ρ)
   rw [h₁, h₂, h₃, h₄]
   exact hz hle
 
-/-- Measures whose densities with respect to a common measure satisfy `f y * g x ≤ f x * g y`
-for all `x ≤ y` are in the likelihood ratio order. -/
+/-- Measures whose densities with respect to a common measure satisfy
+$`f(y) \cdot g(x) \le f(x) \cdot g(y)` for all $`x \le y` are in the likelihood ratio order. -/
 theorem likelihoodRatioLE_withDensity_of_forall (hf : AEMeasurable f ρ)
     (hg : AEMeasurable g ρ) (hμ : μ = ρ.withDensity f) (hν : ν = ρ.withDensity g)
     (h : ∀ x y, x ≤ y → f y * g x ≤ f x * g y) : LikelihoodRatioLE μ ν := by
@@ -172,11 +178,12 @@ theorem likelihoodRatioLE_withDensity_of_forall (hf : AEMeasurable f ρ)
 
 end Density
 
-/-! ### Laws on `ℕ` -/
+/-! ### Laws on $`\mathbb{N}` -/
 
-/-- **The likelihood ratio order for laws on `ℕ`.** Finite measures `μ` and `ν` on `ℕ` whose point
-masses satisfy `μ {n} ν {k} ≤ μ {k} ν {n}` for `k ≤ n` (the ratio `ν {n} / μ {n}` is
-nondecreasing) give laws on `ℝ`, through the cast, in the likelihood ratio order. -/
+/-- *The likelihood ratio order for laws on $`\mathbb{N}`.* Finite measures {lean}`μ` and {lean}`ν`
+on $`\mathbb{N}` whose point masses satisfy $`\mu\{n\} \nu\{k\} \le \mu\{k\} \nu\{n\}` for
+$`k \le n` (the ratio $`\nu\{n\} / \mu\{n\}` is nondecreasing) give laws on $`\mathbb{R}`, through
+the cast, in the likelihood ratio order. -/
 theorem likelihoodRatioLE_map_natCast_of_forall {μ ν : Measure ℕ} [IsFiniteMeasure μ]
     [IsFiniteMeasure ν] (h : ∀ k n : ℕ, k ≤ n → μ {n} * ν {k} ≤ μ {k} * ν {n}) :
     LikelihoodRatioLE (μ.map (Nat.cast : ℕ → ℝ)) (ν.map (Nat.cast : ℕ → ℝ)) := by
@@ -197,8 +204,8 @@ theorem likelihoodRatioLE_map_natCast_of_forall {μ ν : Measure ℕ} [IsFiniteM
 
 /-! ### Dirac laws -/
 
-/-- Dirac laws are in the likelihood ratio order in the order of their atoms: `δ_a ≤lr δ_b` for
-`a ≤ b`. -/
+/-- Dirac laws are in the likelihood ratio order in the order of their atoms:
+$`\delta_a \le lr \delta_b` for $`a \le b`. -/
 theorem likelihoodRatioLE_dirac_dirac {a b : ℝ} (hab : a ≤ b) :
     LikelihoodRatioLE (Measure.dirac a) (Measure.dirac b) := by
   refine likelihoodRatioLE_iff_measure_mul_le.2 fun s t hs ht hst ↦ ?_

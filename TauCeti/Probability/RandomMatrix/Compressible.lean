@@ -10,13 +10,15 @@ public import TauCeti.Probability.Moments.SubGaussian.Matrix.SmallBall
 public import TauCeti.Probability.Moments.SubGaussian.Matrix
 import TauCeti.Analysis.SpecialFunctions.Choose
 
+set_option doc.verso true
+
 /-!
 # Invertibility on compressible vectors
 
 For independent, uniformly sub-Gaussian real entries with second moments bounded below by
 one, a matrix with at least half as many rows as columns stretches every compressible unit
 vector by a constant times the square root of the row count, outside an exponentially small
-event. In particular the bound applies to an `(N - 1) × N` matrix for `N ≥ 2`, whose kernel
+event. In particular the bound applies to an $`(N - 1) \times N` matrix for $`N \ge 2`, whose kernel
 is the orthogonal complement of the span of its rows.
 The approximation radius, allowed fraction of nonzero coordinates, and exponential rate
 depend only on the common variance proxy.
@@ -29,7 +31,7 @@ measurable matrix entries.
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), Lemma 3.3.
-* M. Rudelson and R. Vershynin, *The smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _The smallest singular value of a random rectangular matrix_,
   Communications on Pure and Applied Mathematics 62 (2009); Lemma 2.6 of the preprint
   arXiv:0802.3956v4.
 -/
@@ -79,8 +81,9 @@ private theorem compressible_event_subset_net
   exact Set.mem_iUnion.2 ⟨y, Set.mem_iUnion.2 ⟨hy, ht⟩⟩
 
 /-- The probability of the compressible-vector lower-tail event intersected with
-`{ω | ‖A ω‖ ≤ M}` is at most the size bound for a sparse sphere net times the fixed-direction
-tail. Here `K` is the common variance proxy and `v` bounds every entry's second moment below. -/
+{lean}`{ω | ‖A ω‖ ≤ M}` is at most the size bound for a sparse sphere net times the fixed-direction
+tail. Here {lean}`K` is the common variance proxy and {lean}`v` bounds every entry's second moment
+below. -/
 theorem measureReal_exists_isCompressibleVector_norm_toEuclideanLin_lt_le
     (hind : iIndepFun (fun ij : m × n ↦ fun ω ↦ A ω ij.1 ij.2) P)
     (hA : ∀ i j, HasSubgaussianMGF (fun ω ↦ A ω i j) K P)

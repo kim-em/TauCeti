@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Diagonal
 public import TauCeti.Probability.StrongLaw
 
+set_option doc.verso true
+
 /-!
 # Removing the diagonal of a random matrix
 
@@ -20,7 +22,7 @@ under these perturbations.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), proof of Theorem 2.1.
 -/
 

@@ -8,48 +8,57 @@ module
 public import TauCeti.Probability.ScoreBasedDiffusion.Denoiser.Basic
 
 import TauCeti.Analysis.InnerProductSpace.QuadraticForm.OpNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The exact velocity of a Gaussian interpolant
 
-Let `X` have law `μ₁` on `EuclideanSpace ℝ ι`, let `Z` be an independent standard Gaussian vector
-and let `α β : ℝ → ℝ` be a schedule, so that at time `t` the data are observed as
-`α t • X + β t • Z`. The *exact velocity* of this interpolant at time `t` is the field
+Let $`X` have law $`\mu_1` on {forward_lean}`EuclideanSpace ℝ ι`, let $`Z` be an independent
+standard Gaussian vector and let $`\alpha \beta : \mathbb{R} \to \mathbb{R}` be a schedule, so that
+at time $`t` the data are observed as $`\alpha t \cdot X + \beta t \cdot Z`. The _exact velocity_ of
+this interpolant at time $`t` is the field
 
-  `u_t(x) = (β' / β) x + (α' - α β' / β) D_t(x)`,
+  $`u_t(x) = (\beta' / \beta) x + (\alpha' - \alpha \beta' / \beta) D_t(x)`,
 
-with all coefficients at `t` and `D_t = denoiser μ₁ (α t) (β t)` the posterior mean of `X` given
-the observation `x`. This denoiser form stays finite at `α t = 0`, where the score form of the same
-field would divide by `α t`. The derivatives are Mathlib's `deriv`, so no differentiability of the
-schedule is assumed, and `β t = 0` gives the totalized value `0` of `β' / β`.
+with all coefficients at $`t` and $`D_t = \operatorname{denoiser}(\mu_1, \alpha(t), \beta(t))` the
+posterior mean of $`X` given the observation $`x`. This denoiser form stays finite at
+$`\alpha t = 0`, where the score form of the same field would divide by $`\alpha t`. The derivatives
+are Mathlib's {name}`deriv`, so no differentiability of the schedule is assumed, and $`\beta t = 0`
+gives the totalized value $`0` of $`\beta' / \beta`.
 
-For a finite data measure the derivative of the denoiser is `(α / β²)` times the posterior
-covariance, a positive operator bounded by `R²` when the data lie in the ball of radius `R`.
-Hence the derivative of `u_t` is a symmetric operator whose quadratic form on unit vectors lies
-between `β' / β` and `β' / β + κ R²`, with `κ = (α' - α β' / β) α / β²`, and `u_t` is Lipschitz
-with constant `max |β' / β| |β' / β + κ R²|`, whatever the sign of `κ`. A measure of infinite mass
-in the ball has zero smoothed density, and its totalized denoiser vanishes.
+For a finite data measure the derivative of the denoiser is $`(\alpha / \beta^2)` times the
+posterior covariance, a positive operator bounded by $`R^2` when the data lie in the ball of radius
+$`R`. Hence the derivative of $`u_t` is a symmetric operator whose quadratic form on unit vectors
+lies between $`\beta' / \beta` and $`\beta' / \beta + \kappa R^2`, with
+$`\kappa = (\alpha' - \alpha \beta' / \beta) \alpha / \beta^2`, and $`u_t` is Lipschitz with
+constant $`\max |\beta' / \beta| |\beta' / \beta + \kappa R^2|`, whatever the sign of $`\kappa`. A
+measure of infinite mass in the ball has zero smoothed density, and its totalized denoiser vanishes.
 
 ## Main definitions
 
-* `TauCeti.Probability.exactVelocity μ₁ α β t x`: the exact velocity `u_t(x)`.
+* {forward}`TauCeti.Probability.exactVelocity` applied to $`\mu_1, \alpha, \beta, t, x`: the exact
+  velocity $`u_t(x)`.
 
 ## Main results
 
-* `TauCeti.Probability.exactVelocity_dirac`: for a point mass `δ_{x₀}` and `β t ≠ 0`, the exact
-  velocity is `(β' / β) x + (α' - α β' / β) x₀`.
-* `TauCeti.Probability.hasFDerivAt_exactVelocity`: for a finite data measure, the derivative of
-  the exact velocity is `(β' / β) • 1 + ((α' - α β' / β) α / β²) • Σ`, with `Σ` the posterior
-  covariance.
-* `TauCeti.Probability.lipschitzWith_exactVelocity`: for data in the ball of radius `R`, the exact
-  velocity at time `t` is Lipschitz with constant
-  `max |β' / β| |β' / β + (α' - α β' / β) α R² / β²|`.
+* {forward}`TauCeti.Probability.exactVelocity_dirac`: for a point mass $`\delta_{x_0}` and
+  $`\beta t \ne 0`, the exact velocity is
+  $`(\beta' / \beta) x + (\alpha' - \alpha \beta' / \beta) x_0`.
+* {forward}`TauCeti.Probability.hasFDerivAt_exactVelocity`: for a finite data measure, the
+  derivative of the exact velocity is
+  $`(\beta' / \beta) \cdot 1 + ((\alpha' - \alpha \beta' / \beta) \alpha / \beta^2) \cdot \Sigma`,
+  with $`\Sigma` the posterior covariance.
+* {forward}`TauCeti.Probability.lipschitzWith_exactVelocity`: for data in the ball of radius $`R`,
+  the exact velocity at time $`t` is Lipschitz with constant
+  $`\max |\beta' / \beta| |\beta' / \beta + (\alpha' - \alpha \beta' / \beta) \alpha R^2 / \beta^2|`.
 
 ## References
 
-* M. S. Albergo and E. Vanden-Eijnden, *Building normalizing flows with stochastic interpolants*,
+* M. S. Albergo and E. Vanden-Eijnden, _Building normalizing flows with stochastic interpolants_,
   ICLR (2023), for the velocity of an interpolant.
-* J. Benton, G. Deligiannidis and A. Doucet, *Error bounds for flow matching methods*, Trans.
+* J. Benton, G. Deligiannidis and A. Doucet, _Error bounds for flow matching methods_, Trans.
   Mach. Learn. Res. (2024), arXiv:2305.16860, Theorem 2, for Lipschitz bounds on interpolant
   velocities under a regularity assumption; the constant for data in a ball is derived here.
 -/
@@ -65,11 +74,12 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- The **exact velocity** at time `t` of the interpolant `α t • X + β t • Z` of a data point
-`X ~ μ₁` and an independent standard Gaussian vector `Z`, in denoiser form:
-`(β' / β) x + (α' - α β' / β) D(x)` at `t`, with `D = denoiser μ₁ (α t) (β t)`. The derivatives
-are Mathlib's `deriv`, with value `0` where `α` or `β` is not differentiable, and `β' / β = 0`
-where `β t = 0`. -/
+/-- The *exact velocity* at time {lean}`t` of the interpolant $`\alpha t \cdot X + \beta t \cdot Z`
+of a data point $`X \sim \mu_1` and an independent standard Gaussian vector $`Z`, in denoiser form:
+$`(\beta' / \beta) x + (\alpha' - \alpha \beta' / \beta) D(x)` at {lean}`t`, with
+$`D = \operatorname{denoiser}(\mu_1, \alpha(t), \beta(t))`. The derivatives are Mathlib's
+{name}`deriv`, with value $`0` where {lean}`α` or {lean}`β` is not differentiable, and
+$`\beta' / \beta = 0` where {lean}`β t = 0`. -/
 def exactVelocity (μ₁ : Measure (EuclideanSpace ℝ ι)) (α β : ℝ → ℝ) (t : ℝ)
     (x : EuclideanSpace ℝ ι) : EuclideanSpace ℝ ι :=
   (deriv β t / β t) • x + (deriv α t - α t * deriv β t / β t) • denoiser μ₁ (α t) (β t) x
@@ -83,8 +93,8 @@ theorem exactVelocity_def (μ₁ : Measure (EuclideanSpace ℝ ι)) (α β : ℝ
 
 variable {μ₁ : Measure (EuclideanSpace ℝ ι)}
 
-/-- For a point mass `δ_{x₀}` and `β t ≠ 0` the denoiser is `x₀`, and the exact velocity is the
-affine field `(β' / β) x + (α' - α β' / β) x₀`. -/
+/-- For a point mass $`\delta_{x_0}` and {lean}`β t ≠ 0` the denoiser is {lean}`x₀`, and the exact
+velocity is the affine field $`(\beta' / \beta) x + (\alpha' - \alpha \beta' / \beta) x_0`. -/
 @[simp]
 theorem exactVelocity_dirac (x₀ : EuclideanSpace ℝ ι) {α β : ℝ → ℝ} {t : ℝ} (hβt : β t ≠ 0)
     (x : EuclideanSpace ℝ ι) :
@@ -92,10 +102,11 @@ theorem exactVelocity_dirac (x₀ : EuclideanSpace ℝ ι) {α β : ℝ → ℝ}
       (deriv β t / β t) • x + (deriv α t - α t * deriv β t / β t) • x₀ := by
   rw [exactVelocity_def, denoiser_dirac x₀ hβt]
 
-/-- **The derivative of the exact velocity.** For a finite data measure `μ₁`, the exact velocity
-at time `t` has at every `x` the derivative `(β' / β) • 1 + ((α' - α β' / β) α / β²) • Σ(x)`,
-with `Σ = posteriorCov μ₁ (α t) (β t)`. At `β t = 0` both coefficients vanish by the totalized
-division, and so does the derivative of the totalized field. -/
+/-- *The derivative of the exact velocity.* For a finite data measure {lean}`μ₁`, the exact velocity
+at time {lean}`t` has at every {lean}`x` the derivative
+$`(\beta' / \beta) \cdot 1 + ((\alpha' - \alpha \beta' / \beta) \alpha / \beta^2) \cdot \Sigma(x)`,
+with $`\Sigma = \operatorname{posteriorCov}(\mu_1, \alpha(t), \beta(t))`. At {lean}`β t = 0` both
+coefficients vanish by the totalized division, and so does the derivative of the totalized field. -/
 theorem hasFDerivAt_exactVelocity [IsFiniteMeasure μ₁] (α β : ℝ → ℝ) (t : ℝ)
     (x : EuclideanSpace ℝ ι) :
     HasFDerivAt (exactVelocity μ₁ α β t)
@@ -110,10 +121,11 @@ theorem hasFDerivAt_exactVelocity [IsFiniteMeasure μ₁] (α β : ℝ → ℝ) 
   rw [smul_smul]
   simp only [mul_div_assoc]
 
-/-- **The exact velocity is Lipschitz for data in a ball.** If `‖x‖ ≤ R` for `μ₁`-almost every
-`x`, then at every time `t` the exact velocity is Lipschitz with constant
-`max |β' / β| |β' / β + (α' - α β' / β) α R² / β²|`, all at `t`. No differentiability of `α` or
-`β` and no sign of `β t` is assumed; at `β t = 0` the totalized field is constant. -/
+/-- *The exact velocity is Lipschitz for data in a ball.* If $`\|x\| \le R` for {lean}`μ₁`-almost
+every {lean}`x`, then at every time {lean}`t` the exact velocity is Lipschitz with constant
+$`\max |\beta' / \beta| |\beta' / \beta + (\alpha' - \alpha \beta' / \beta) \alpha R^2 / \beta^2|`,
+all at {lean}`t`. No differentiability of {lean}`α` or {lean}`β` and no sign of {lean}`β t` is
+assumed; at {lean}`β t = 0` the totalized field is constant. -/
 theorem lipschitzWith_exactVelocity {R : ℝ} (hR : ∀ᵐ x ∂μ₁, ‖x‖ ≤ R) (α β : ℝ → ℝ) {t : ℝ} :
     LipschitzWith
       (max |deriv β t / β t|

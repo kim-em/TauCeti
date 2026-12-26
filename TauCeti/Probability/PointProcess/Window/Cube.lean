@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Analysis.Calculus.ACL.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cubic windows for point processes
 
-`TauCeti.cube d n` is the closed cube `[-n, n]^d` in `ℝ^d`, viewed as a coordinate box.
-It is compact, measurable and bounded, and has volume `(2n)^d` (`TauCeti.volume_cube`).
-In dimension zero it is the whole space (`TauCeti.cube_zero_left`); at radius zero it is
-`{0}` (`TauCeti.cube_zero_right`).
+{forward_lean}`TauCeti.cube d n` is the closed cube $`[-n, n]^d` in $`\mathbb{R}^d`, viewed as a
+coordinate box. It is compact, measurable and bounded, and has volume $`(2n)^d`
+({forward}`TauCeti.volume_cube`). In dimension zero it is the whole space
+({forward}`TauCeti.cube_zero_left`); at radius zero it is $`\{0\}`
+({forward}`TauCeti.cube_zero_right`).
 -/
 
 public section
@@ -25,13 +29,13 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-! ### Cubes -/
+/-! ## Cubes -/
 
 section Cube
 
 variable {d n : ℕ} {x : EuclideanSpace ℝ (Fin d)}
 
-/-- The closed cube `[-n, n]^d` in `ℝ^d`. -/
+/-- The closed cube $`[-n, n]^d` in $`\mathbb{R}^d`. -/
 def cube (d n : ℕ) : Set (EuclideanSpace ℝ (Fin d)) :=
   {x | ∀ i, x i ∈ Icc (-(n : ℝ)) n}
 
@@ -78,18 +82,18 @@ theorem isCompact_cube (d n : ℕ) : IsCompact (cube d n) := by
 theorem isBounded_cube (d n : ℕ) : Bornology.IsBounded (cube d n) :=
   (isCompact_cube d n).isBounded
 
-/-- The cube `[-n, n]^d` has Lebesgue measure `(2n)^d`. -/
+/-- The cube $`[-n, n]^d` has Lebesgue measure $`(2n)^d`. -/
 @[simp]
 theorem volume_cube (d n : ℕ) : volume (cube d n) = (2 * n : ℝ≥0∞) ^ d := by
   rw [cube_eq_coordinateBox, volume_coordinateBox]
   simp [← two_mul, ENNReal.ofReal_mul]
 
-/-- In dimension `0`, where `ℝ^0` is a point, every cube is the whole space. -/
+/-- In dimension $`0`, where $`\mathbb{R}^0` is a point, every cube is the whole space. -/
 @[simp]
 theorem cube_zero_left (n : ℕ) : cube 0 n = univ :=
   eq_univ_of_forall fun _ ↦ mem_cube.2 finZeroElim
 
-/-- The cube of side `0` is the origin. -/
+/-- The cube of side $`0` is the origin. -/
 @[simp]
 theorem cube_zero_right (d : ℕ) : cube d 0 = {0} := by
   ext x

@@ -10,40 +10,44 @@ public import TauCeti.Probability.Moments.CenteredTruncation
 import TauCeti.Algebra.Order.GroupWithZero.Pow
 import TauCeti.Combinatorics.TraceWord.Coding
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Füredi–Komlós bound on growing Wigner traces
 
-Let the entries of a Wigner matrix `Hₙ = Wₙ / √n` be independent and centred. Let them be bounded
-by `K` almost surely and have second absolute moments at most `σ ^ 2`, for some `σ ≥ 0`. If
-`K ≤ σ * γ ^ 2 * √n` with `0 ≤ γ ≤ 1`, then `‖E trace Hₙ ^ L‖ ≤ n * (σ * (2 + L * γ)) ^ L` for
-every `L`.
+Let the entries of a Wigner matrix $`H_n = W_n / \sqrt{n}` be independent and centred. Let them be
+bounded by $`K` almost surely and have second absolute moments at most $`\sigma^2`, for some
+$`\sigma \ge 0`. If $`K \le \sigma \cdot \gamma^2 \cdot \sqrt{n}` with $`0 \le \gamma \le 1`, then
+$`\left\| \mathbb{E} \operatorname{trace}(H_n^L) \right\| \le n \cdot (\sigma \cdot (2 + L \cdot \gamma))^L`
+for every $`L`.
 
-The bound is uniform in the length `L`. With entries truncated at a power `n ^ a` with `a < 1/2`,
-the choice `γ ^ 4 = K ^ 2 / (σ ^ 2 * n)` makes `L * γ` tend to zero along lengths `L` of
-logarithmic order. So the expected trace grows at most like `n * (2 * σ) ^ L`, where `2 * σ` is
-the right edge of the semicircle law of variance `σ ^ 2`. This is the input of the moment method
-for the edge of the Wigner spectrum.
+The bound is uniform in the length $`L`. With entries truncated at a power $`n^a` with $`a < 1/2`,
+the choice $`\gamma^4 = K^2 / (\sigma^2 \cdot n)` makes $`L \cdot \gamma` tend to zero along lengths
+$`L` of logarithmic order. So the expected trace grows at most like $`n \cdot (2 \cdot \sigma)^L`,
+where $`2 \cdot \sigma` is the right edge of the semicircle law of variance $`\sigma^2`. This is the
+input of the moment method for the edge of the Wigner spectrum.
 
 The proof expands the trace into closed walks that traverse each edge at least twice. Each edge
-traversed `m` times contributes at most `b ^ (m - 2) * c`, where `b = K / √n` bounds the normalized
-entries and `c = min (σ ^ 2 / n) (b ^ 2)` bounds their second moments. The walks are then counted
-by the weighted Füredi–Komlós enumeration
-`TauCeti.sum_pow_div_pow_card_image_le_of_no_singleton_edge`, after the word weights are put in its
-form by `TauCeti.pow_mul_pow_sub_le_mul_pow_div_pow`.
+traversed $`m` times contributes at most $`b^{m - 2} \cdot c`, where $`b = K / \sqrt{n}` bounds the
+normalized entries and $`c = \min (\sigma^2 / n) (b^2)` bounds their second moments. The walks are
+then counted by the weighted Füredi–Komlós enumeration
+{name}`TauCeti.sum_pow_div_pow_card_image_le_of_no_singleton_edge`, after the word weights are put
+in its form by {name}`TauCeti.pow_mul_pow_sub_le_mul_pow_div_pow`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_le`: the trace bound.
-* `ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_centeredTruncation_le`: the
-  trace bound for the zero-diagonal Wigner matrices of centered truncations at radius `R`, whose
-  entries are bounded by `2 * R`.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_le`: the trace bound.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_centeredTruncation_le`:
+  the trace bound for the zero-diagonal Wigner matrices of centered truncations at radius $`R`,
+  whose entries are bounded by $`2 \cdot R`.
 
 ## References
 
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.6.
 -/
 
@@ -59,10 +63,11 @@ open TauCeti
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper → Ω → ℂ}
   {η : ℕ → Ω → ℝ}
 
-/-- **Füredi–Komlós trace bound.** Let the entries in the `n × n` corner be independent and
-centred, bounded by `K` in norm almost surely, and with second absolute moments at most `σ ^ 2`,
-where `σ ≥ 0`. If `0 ≤ γ ≤ 1` and `K ≤ σ * γ ^ 2 * √n`, then for every `L` the expected trace of
-`Hₙ ^ L` has norm at most `n * (σ * (2 + L * γ)) ^ L`. -/
+/-- *Füredi–Komlós trace bound.* Let the entries in the $`n \times n` corner be independent and
+centred, bounded by {lean}`K` in norm almost surely, and with second absolute moments at most
+$`\sigma^2`, where $`\sigma \ge 0`. If $`0 \le \gamma \le 1` and
+$`K \le \sigma \cdot \gamma^2 \cdot \sqrt{n}`, then for every {lean}`L` the expected trace of
+$`H_n^L` has norm at most $`n \cdot (\sigma \cdot (2 + L \cdot \gamma))^L`. -/
 theorem norm_integral_trace_pow_wignerMatrix_le {L n : ℕ} {K σ γ : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -127,7 +132,7 @@ theorem norm_integral_trace_pow_wignerMatrix_le {L n : ℕ} {K σ γ : ℝ}
         mul_le_mul_of_nonneg_left hcomb (mul_nonneg (Nat.cast_nonneg n) (pow_nonneg hσ L))
     _ = n * (σ * (2 + L * γ)) ^ L := by rw [mul_pow, mul_assoc]
 
-/-- Independent upper entries in the `n × n` corner and a zero diagonal give independent
+/-- Independent upper entries in the $`n \times n` corner and a zero diagonal give independent
 coordinates on the corner. -/
 private theorem sumElim_zero_subtype_lt {n : ℕ}
     (h : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P) :
@@ -143,12 +148,13 @@ private theorem sumElim_zero_subtype_lt {n : ℕ}
     · exact absurd ⟨a, rfl⟩ hi
     · exact ⟨0, .of_forall fun _ ↦ rfl⟩
 
-/-- **Füredi–Komlós bound for centered truncations.** Let the upper entries in the `N × N` corner
-be independent and square-integrable, with second absolute moments at most `σ ^ 2`, where
-`σ ≥ 0`, and let `0 ≤ γ ≤ 1`. If the bound `2 * R` on their centered truncations at radius `R`
-satisfies `2 * R ≤ σ * γ ^ 2 * √N`, then for every `L` the expected trace of the `L`th power of
-the zero-diagonal Wigner matrix of size `N` built from these truncations has norm at most
-`N * (σ * (2 + L * γ)) ^ L`. -/
+/-- *Füredi–Komlós bound for centered truncations.* Let the upper entries in the $`N \times N`
+corner be independent and square-integrable, with second absolute moments at most $`\sigma^2`, where
+$`\sigma \ge 0`, and let $`0 \le \gamma \le 1`. If the bound $`2 \cdot R` on their centered
+truncations at radius {lean}`R` satisfies $`2 \cdot R \le \sigma \cdot \gamma^2 \cdot \sqrt{N}`,
+then for every {lean}`L` the expected trace of the {lean}`L`th power of the zero-diagonal Wigner
+matrix of size {lean}`N` built from these truncations has norm at most
+$`N \cdot (\sigma \cdot (2 + L \cdot \gamma))^L`. -/
 theorem norm_integral_trace_pow_wignerMatrix_centeredTruncation_le {N : ℕ}
     (hind : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < N} ↦ ξ ij.val) P)
     (hξ : ∀ ij : StrictUpper, ij.val.2 < N → MemLp (ξ ij) 2 P) {σ γ : ℝ}

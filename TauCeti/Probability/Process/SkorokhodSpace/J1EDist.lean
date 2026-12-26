@@ -15,60 +15,67 @@ import Mathlib.Topology.Metrizable.Uniformity
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.Topology.Order.Cadlag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Ethier–Kurtz J1 distance on càdlàg paths
 
-Skorokhod's J1 topology on the space `D([0,∞); E)` of càdlàg paths makes two paths close when a
-small deformation of time makes them uniformly close on compact time intervals. Following Ethier
+Skorokhod's J1 topology on the space $`D([0,\infty); E)` of càdlàg paths makes two paths close when
+a small deformation of time makes them uniformly close on compact time intervals. Following Ethier
 and Kurtz, we measure this with
 
-`d(x, y) = inf_λ max (γ(λ), ∫_0^∞ e^{-u} d(x, y, λ, u) du)`,
+$`d(x, y) = \inf_\lambda \max\left(\gamma(\lambda), \int_0^\infty e^{-u} d(x, y, \lambda, u)\, du\right)`,
 
-where `λ` runs over the time changes `ℝ≥0 ≃o ℝ≥0`, `γ(λ)` is the log-slope
-`OrderIso.logSlope`, and
+where $`\lambda` runs over the time changes $`\mathbb{R}\ge0 \simeq o \mathbb{R}\ge0`,
+$`\gamma(\lambda)` is the log-slope {name}`OrderIso.logSlope`, and
 
-`d(x, y, λ, u) = sup_{t ≥ 0} min (1, ρ(x(t ∧ u), y(λ t ∧ u)))`
+$`d(x, y, \lambda, u) = \sup_{t \ge 0} \min(1, \rho(x(t \wedge u), y(\lambda(t) \wedge u)))`
 
-compares `x` stopped at `u` with `y` stopped at `u` and time-changed by `λ`. This distance is
-defined for paths valued in any (pseudo-e)metric space `E`.
+compares $`x` stopped at $`u` with $`y` stopped at $`u` and time-changed by $`\lambda`. This
+distance is defined for paths valued in any (pseudo-e)metric space $`E`.
 
-We prove that `d` is a pseudo-emetric with values in `[0, 1]`, and that `j1EDist x y = 0` forces
-`x` and `y` to be at distance zero at every time: first at the continuity times of `y`, which are
-dense because its jump times are countable, then everywhere by right-continuity. Hence `d` separates
-paths valued in an extended metric space. On constant paths `d` is the truncated distance of the
-values.
+We prove that $`d` is a pseudo-emetric with values in $`[0, 1]`, and that
+$`\operatorname{j1EDist}(x, y) = 0` forces $`x` and $`y` to be at distance zero at every time: first
+at the continuity times of $`y`, which are dense because its jump times are countable, then
+everywhere by right-continuity. Hence $`d` separates paths valued in an extended metric space. On
+constant paths $`d` is the truncated distance of the values.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.stoppedEDist`: the truncated uniform distance `d(x, y, λ, u)` between `x` and
-  the time change of `y` by `λ`, both stopped at `u`.
-* `TauCeti.Cadlag.ae_continuousAt_toNNReal`: continuity at `u.toNNReal` for Lebesgue-a.e. real `u`.
-* `TauCeti.Cadlag.stoppedEDist_le_of_forall_le`: a bound on `stoppedEDist` from a uniform bound
-  before the stopping time, when the time-changed path does not move near it.
-* `TauCeti.Cadlag.j1EDist`: the Ethier–Kurtz J1 distance.
-* `TauCeti.Cadlag.j1EDist_truncatedPseudoMetricSpace`: computing the J1 distance from the
-  bounded pseudometric `TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace` gives the same
+* {forward}`TauCeti.Cadlag.stoppedEDist`: the truncated uniform distance $`d(x, y, \lambda, u)`
+  between $`x` and the time change of $`y` by $`\lambda`, both stopped at $`u`.
+* {forward}`TauCeti.Cadlag.ae_continuousAt_toNNReal`: continuity at {name}`Real.toNNReal` of $`u`
+  for Lebesgue-a.e. real $`u`.
+* {forward}`TauCeti.Cadlag.stoppedEDist_le_of_forall_le`: a bound on
+  {forward (full := TauCeti.Cadlag.stoppedEDist)}`stoppedEDist` from a uniform bound before the
+  stopping time, when the time-changed path does not move near it.
+* {forward}`TauCeti.Cadlag.j1EDist`: the Ethier–Kurtz J1 distance.
+* {forward}`TauCeti.Cadlag.j1EDist_truncatedPseudoMetricSpace`: computing the J1 distance from the
+  bounded pseudometric {name}`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace` gives the same
   value, so results for pseudometric state spaces transfer to extended pseudometric ones.
-* `TauCeti.Cadlag.lintegral_exp_neg_mul_stoppedEDist_le`,
-  `TauCeti.Cadlag.j1EDist_le_max_of_forall_stoppedEDist_le`: a bound on the integral term of
-  `j1EDist`, and on `j1EDist` itself, from a bound on `stoppedEDist` at the stopping times before a
+* {forward}`TauCeti.Cadlag.lintegral_exp_neg_mul_stoppedEDist_le`,
+  {forward}`TauCeti.Cadlag.j1EDist_le_max_of_forall_stoppedEDist_le`: a bound on the integral term
+  of {forward (full := TauCeti.Cadlag.j1EDist)}`j1EDist`, and on
+  {forward (full := TauCeti.Cadlag.j1EDist)}`j1EDist` itself, from a bound on
+  {forward (full := TauCeti.Cadlag.stoppedEDist)}`stoppedEDist` at the stopping times before a
   horizon and outside a measurable set.
-* `TauCeti.Cadlag.j1EDist_le_of_forall_edist_le`: if two paths are uniformly within `c` of each
-  other, their J1 distance is at most `c`.
-* `TauCeti.Cadlag.j1EDist_self`, `TauCeti.Cadlag.j1EDist_comm`,
-  `TauCeti.Cadlag.j1EDist_triangle`, `TauCeti.Cadlag.j1EDist_le_one`: `j1EDist` is a
-  pseudo-emetric bounded by `1`.
-* `TauCeti.Cadlag.edist_eq_zero_of_j1EDist_eq_zero`: paths at `j1EDist` zero are at distance
-  zero at every time.
-* `TauCeti.Cadlag.j1EDist_eq_zero_iff`: for an extended metric space `E`, `j1EDist` separates
-  paths.
-* `TauCeti.Cadlag.j1EDist_const_const`: the distance between constant paths at `a` and `b` is
-  `min 1 (edist a b)`.
+* {forward}`TauCeti.Cadlag.j1EDist_le_of_forall_edist_le`: if two paths are uniformly within $`c` of
+  each other, their J1 distance is at most $`c`.
+* {forward}`TauCeti.Cadlag.j1EDist_self`, {forward}`TauCeti.Cadlag.j1EDist_comm`,
+  {forward}`TauCeti.Cadlag.j1EDist_triangle`, {forward}`TauCeti.Cadlag.j1EDist_le_one`:
+  {forward (full := TauCeti.Cadlag.j1EDist)}`j1EDist` is a pseudo-emetric bounded by $`1`.
+* {forward}`TauCeti.Cadlag.edist_eq_zero_of_j1EDist_eq_zero`: paths at
+  {forward (full := TauCeti.Cadlag.j1EDist)}`j1EDist` zero are at distance zero at every time.
+* {forward}`TauCeti.Cadlag.j1EDist_eq_zero_iff`: for an extended metric space $`E`,
+  {forward (full := TauCeti.Cadlag.j1EDist)}`j1EDist` separates paths.
+* {forward}`TauCeti.Cadlag.j1EDist_const_const`: the distance between constant paths at $`a` and
+  $`b` is $`\min(1, \operatorname{edist}(a, b))`.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, §5, (5.1)–(5.10), pp. 116–118, and Lemma 5.1.
 -/
 
@@ -83,8 +90,9 @@ namespace Cadlag
 
 variable {E : Type*}
 
-/-- For Lebesgue-almost every real `u`, a càdlàg path is continuous at the nonnegative time
-`u.toNNReal`. Negative times are sent to `0`, where right continuity gives full continuity. -/
+/-- For Lebesgue-almost every real $`u`, a càdlàg path is continuous at the nonnegative time
+{name}`Real.toNNReal` of $`u`. Negative times are sent to $`0`, where right continuity gives full
+continuity. -/
 theorem ae_continuousAt_toNNReal [TopologicalSpace E]
     [TopologicalSpace.PseudoMetrizableSpace E] (x : Cadlag E) :
     ∀ᵐ u : ℝ, ContinuousAt x u.toNNReal := by
@@ -101,39 +109,41 @@ section PseudoEMetric
 
 variable [PseudoEMetricSpace E] {x y z : Cadlag E} {l m : ℝ≥0 ≃o ℝ≥0} {u : ℝ≥0}
 
-/-- The truncated uniform distance `d(x, y, λ, u) = sup_t min (1, ρ(x(t ∧ u), y(λ t ∧ u)))` between
-the path `x` stopped at `u` and the path `y` stopped at `u` and time-changed by `λ`. -/
+/-- The truncated uniform distance
+$`d(x, y, \lambda, u) = \sup_t \min(1, \rho(x(t \wedge u), y(\lambda(t) \wedge u)))` between the
+path {lean}`x` stopped at {lean}`u` and the path {lean}`y` stopped at {lean}`u` and time-changed by
+$`\lambda`. -/
 noncomputable def stoppedEDist (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) (u : ℝ≥0) : ℝ≥0∞ :=
   ⨆ t : ℝ≥0, min 1 (edist (x (min t u)) (y (min (l t) u)))
 
-/-- Each time contributes at most `stoppedEDist` to it. -/
+/-- Each time contributes at most {name}`stoppedEDist` to it. -/
 theorem min_one_edist_le_stoppedEDist (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) (u t : ℝ≥0) :
     min 1 (edist (x (min t u)) (y (min (l t) u))) ≤ stoppedEDist x y l u :=
   le_iSup (fun t ↦ min 1 (edist (x (min t u)) (y (min (l t) u)))) t
 
-/-- `stoppedEDist` is at most `c` iff every time contributes at most `c`. -/
+/-- {name}`stoppedEDist` is at most {lean}`c` iff every time contributes at most {lean}`c`. -/
 theorem stoppedEDist_le_iff {c : ℝ≥0∞} :
     stoppedEDist x y l u ≤ c ↔ ∀ t, min 1 (edist (x (min t u)) (y (min (l t) u))) ≤ c :=
   iSup_le_iff
 
-/-- `stoppedEDist` is at most `1`. -/
+/-- {name}`stoppedEDist` is at most $`1`. -/
 theorem stoppedEDist_le_one (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) (u : ℝ≥0) :
     stoppedEDist x y l u ≤ 1 :=
   stoppedEDist_le_iff.2 fun _ ↦ min_le_left _ _
 
-/-- A path is at `stoppedEDist` zero from itself under the identity time change. -/
+/-- A path is at {name}`stoppedEDist` zero from itself under the identity time change. -/
 @[simp] theorem stoppedEDist_self_refl (x : Cadlag E) (u : ℝ≥0) :
     stoppedEDist x x (OrderIso.refl ℝ≥0) u = 0 := by
   simp [stoppedEDist]
 
-/-- Swapping the paths and inverting the time change does not change `stoppedEDist`. -/
+/-- Swapping the paths and inverting the time change does not change {name}`stoppedEDist`. -/
 @[simp] theorem stoppedEDist_symm (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) (u : ℝ≥0) :
     stoppedEDist y x l.symm u = stoppedEDist x y l u := by
   unfold stoppedEDist
   rw [← l.toEquiv.iSup_comp]
   simp [edist_comm]
 
-/-- The triangle inequality for `stoppedEDist`, composing the time changes. -/
+/-- The triangle inequality for {name}`stoppedEDist`, composing the time changes. -/
 theorem stoppedEDist_trans_le (x y z : Cadlag E) (l m : ℝ≥0 ≃o ℝ≥0) (u : ℝ≥0) :
     stoppedEDist x z (l.trans m) u ≤ stoppedEDist x y l u + stoppedEDist y z m u :=
   stoppedEDist_le_iff.2 fun t ↦ by
@@ -141,15 +151,16 @@ theorem stoppedEDist_trans_le (x y z : Cadlag E) (l m : ℝ≥0 ≃o ℝ≥0) (u
     grw [edist_triangle _ (y (min (l t) u)), min_add_distrib, min_le_right,
       min_one_edist_le_stoppedEDist x y l u t, min_one_edist_le_stoppedEDist y z m u (l t)]
 
-/-- For constant paths, `stoppedEDist` is the truncated distance of the values, whatever the time
-change and the stopping time. -/
+/-- For constant paths, {name}`stoppedEDist` is the truncated distance of the values, whatever the
+time change and the stopping time. -/
 @[simp] theorem stoppedEDist_const_const (a b : E) (l : ℝ≥0 ≃o ℝ≥0) (u : ℝ≥0) :
     stoppedEDist (const a) (const b) l u = min 1 (edist a b) := by
   simp [stoppedEDist]
 
-/-- If `y` is constant between `u` and `λ u`, then `stoppedEDist x y λ u` is at most any bound on
-the distances `edist (x s) (y (λ s))` at the times `s ≤ u`: stopping both paths at `u` then only
-compares `x` with the time change of `y` before `u`. -/
+/-- If {lean}`y` is constant between {lean}`u` and $`\lambda(u)`, then $`d(x, y, \lambda, u)` is at
+most any bound on the distances $`\operatorname{edist}(x(s), y(\lambda(s)))` at the times
+$`s \le u`: stopping both paths at {lean}`u` then only compares {lean}`x` with the time change of
+{lean}`y` before {lean}`u`. -/
 theorem stoppedEDist_le_of_forall_le {c : ℝ≥0∞} (hy : ∀ r ∈ uIcc u (l u), y r = y u)
     (h : ∀ s ≤ u, edist (x s) (y (l s)) ≤ c) : stoppedEDist x y l u ≤ c :=
   stoppedEDist_le_iff.2 fun t ↦ by
@@ -166,7 +177,7 @@ theorem stoppedEDist_le_of_forall_le {c : ℝ≥0∞} (hy : ∀ r ∈ uIcc u (l 
     rw [hyl]
     exact (min_le_right _ _).trans (h _ (min_le_right _ _))
 
-/-- `stoppedEDist` is a measurable function of the stopping time. -/
+/-- {name}`stoppedEDist` is a measurable function of the stopping time. -/
 theorem measurable_stoppedEDist (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) :
     Measurable fun u : ℝ ↦ stoppedEDist x y l u.toNNReal := by
   have hrc (z : Cadlag E) (s : ℝ≥0) :
@@ -180,22 +191,24 @@ theorem measurable_stoppedEDist (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) :
       (continuous_const.min continuous_edist)
 
 /-- The Ethier–Kurtz J1 distance
-`inf_λ max (γ(λ), ∫_0^∞ e^{-u} d(x, y, λ, u) du)` between càdlàg paths, where `λ` runs over the
-time changes of the half-line and `γ` is their log-slope. -/
+$`\inf_\lambda \max\left(\gamma(\lambda), \int_0^\infty e^{-u} d(x, y, \lambda, u)\, du\right)`
+between càdlàg paths, where $`\lambda` runs over the time changes of the half-line and $`\gamma` is
+their log-slope. -/
 noncomputable def j1EDist (x y : Cadlag E) : ℝ≥0∞ :=
   ⨅ l : ℝ≥0 ≃o ℝ≥0, max l.logSlope
     (∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal)
 
-/-- Unfold `j1EDist` as an infimum over time changes. -/
+/-- Unfold {name}`j1EDist` as an infimum over time changes. -/
 theorem j1EDist_def (x y : Cadlag E) :
     j1EDist x y = ⨅ l : ℝ≥0 ≃o ℝ≥0, max l.logSlope
       (∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal) := by
   rfl
 
 /-- The J1 distance computed from the bounded pseudometric
-`PseudoEMetricSpace.truncatedPseudoMetricSpace E`, which induces the same topology on `E`, equals
-the J1 distance of `E`, because `j1EDist` already truncates the state distance at `1`. Thus
-results proved for pseudometric state spaces transfer to extended pseudometric ones. -/
+{lean}`PseudoEMetricSpace.truncatedPseudoMetricSpace E`, which induces the same topology on
+{lean}`E`, equals the J1 distance of {lean}`E`, because {name}`j1EDist` already truncates the state
+distance at $`1`. Thus results proved for pseudometric state spaces transfer to extended
+pseudometric ones. -/
 theorem j1EDist_truncatedPseudoMetricSpace (x y : Cadlag E) :
     @j1EDist E (PseudoEMetricSpace.truncatedPseudoMetricSpace E).toPseudoEMetricSpace x y =
       j1EDist x y := by
@@ -219,28 +232,29 @@ theorem j1EDist_truncatedPseudoMetricSpace (x y : Cadlag E) :
         (heq t).ge.trans (@min_one_edist_le_stoppedEDist E tE.toPseudoEMetricSpace x y l u t)
   simp only [j1EDist_def, hstop]
 
-/-- Each time change bounds `j1EDist` from above. -/
+/-- Each time change bounds {name}`j1EDist` from above. -/
 theorem j1EDist_le (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) :
     j1EDist x y ≤ max l.logSlope
       (∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal) :=
   iInf_le _ l
 
-/-- `j1EDist x y < c` iff some time change brings both the log-slope and the integral below
-`c`. -/
+/-- {lean}`j1EDist x y < c` iff some time change brings both the log-slope and the integral below
+{lean}`c`. -/
 theorem j1EDist_lt_iff {c : ℝ≥0∞} :
     j1EDist x y < c ↔ ∃ l : ℝ≥0 ≃o ℝ≥0, l.logSlope < c ∧
       ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal < c := by
   simp only [j1EDist, iInf_lt_iff, max_lt_iff]
 
-/-- The integral term of `j1EDist` is at most `1`. -/
+/-- The integral term of {name}`j1EDist` is at most $`1`. -/
 private theorem lintegral_exp_neg_mul_stoppedEDist_le_one (x y : Cadlag E) (l : ℝ≥0 ≃o ℝ≥0) :
     ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal ≤ 1 :=
   calc _ ≤ ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) :=
         lintegral_mono fun _ ↦ mul_le_of_le_one_right' (stoppedEDist_le_one x y l _)
     _ = 1 := by simpa using lintegral_Ioi_ofReal_exp_neg_mul one_pos
 
-/-- The integral term of `j1EDist` is at most `c + volume B + exp (-T)` if `stoppedEDist` is at
-most `c` at the stopping times `u ∈ (0, T]` outside a measurable set `B`. -/
+/-- The integral term of {name}`j1EDist` is at most $`c + \operatorname{volume}(B) + \exp(-T)` if
+{name}`stoppedEDist` is at most {lean}`c` at the stopping times $`u \in (0, T]` outside a measurable
+set {lean}`B`. -/
 theorem lintegral_exp_neg_mul_stoppedEDist_le {T : ℝ} {c : ℝ≥0∞} {B : Set ℝ}
     (hB : MeasurableSet B)
     (h : ∀ u : ℝ, 0 < u → u ≤ T → u ∉ B → stoppedEDist x y l u.toNNReal ≤ c) :
@@ -276,21 +290,22 @@ theorem lintegral_exp_neg_mul_stoppedEDist_le {T : ℝ} {c : ℝ≥0∞} {B : Se
             _ = ∫⁻ u in Ioi T, g u := lintegral_indicator measurableSet_Ioi _
             _ = _ := by simpa using lintegral_Ioi_ofReal_exp_mul (a := -1) (by norm_num) T
 
-/-- `j1EDist x y` is at most `max (γ(λ)) (c + volume B + exp (-T))` if, for the time change `λ`,
-`stoppedEDist x y λ u` is at most `c` at the stopping times `u ∈ (0, T]` outside a measurable set
-`B`. -/
+/-- {lean}`j1EDist x y` is at most $`\max(\gamma(\lambda), c + \operatorname{volume}(B) + \exp(-T))`
+if, for the time change $`\lambda`, $`d(x, y, \lambda, u)` is at most {lean}`c` at the stopping
+times $`u \in (0, T]` outside a measurable set {lean}`B`. -/
 theorem j1EDist_le_max_of_forall_stoppedEDist_le {T : ℝ} {c : ℝ≥0∞} {B : Set ℝ}
     (hB : MeasurableSet B)
     (h : ∀ u : ℝ, 0 < u → u ≤ T → u ∉ B → stoppedEDist x y l u.toNNReal ≤ c) :
     j1EDist x y ≤ max l.logSlope (c + volume B + ENNReal.ofReal (Real.exp (-T))) :=
   (j1EDist_le x y l).trans (max_le_max le_rfl (lintegral_exp_neg_mul_stoppedEDist_le hB h))
 
-/-- `j1EDist` is at most `1`. -/
+/-- {name}`j1EDist` is at most $`1`. -/
 theorem j1EDist_le_one (x y : Cadlag E) : j1EDist x y ≤ 1 :=
   (j1EDist_le x y (OrderIso.refl ℝ≥0)).trans <| by
     simpa using lintegral_exp_neg_mul_stoppedEDist_le_one x y (OrderIso.refl ℝ≥0)
 
-/-- If two paths are uniformly within `c` of each other, their J1 distance is at most `c`. -/
+/-- If two paths are uniformly within {lean}`c` of each other, their J1 distance is at most
+{lean}`c`. -/
 theorem j1EDist_le_of_forall_edist_le {c : ℝ≥0∞} (h : ∀ t, edist (x t) (y t) ≤ c) :
     j1EDist x y ≤ c := by
   refine (j1EDist_le x y (OrderIso.refl ℝ≥0)).trans (max_le (by simp) ?_)
@@ -309,18 +324,18 @@ theorem j1EDist_le_of_forall_edist_le {c : ℝ≥0∞} (h : ∀ t, edist (x t) (
         simpa using TauCeti.lintegral_Ioi_ofReal_exp_neg_mul one_pos
       rw [lintegral_mul_const c (by fun_prop), hnorm, one_mul]
 
-/-- A path is at `j1EDist` zero from itself. -/
+/-- A path is at {name}`j1EDist` zero from itself. -/
 @[simp] theorem j1EDist_self (x : Cadlag E) : j1EDist x x = 0 :=
   le_antisymm ((j1EDist_le x x (OrderIso.refl ℝ≥0)).trans_eq (by simp)) (zero_le)
 
-/-- `j1EDist` is symmetric. -/
+/-- {name}`j1EDist` is symmetric. -/
 theorem j1EDist_comm (x y : Cadlag E) : j1EDist x y = j1EDist y x := by
   suffices h : ∀ x y : Cadlag E, j1EDist y x ≤ j1EDist x y from le_antisymm (h y x) (h x y)
   intro x y
   refine le_iInf fun l ↦ (j1EDist_le y x l.symm).trans_eq ?_
   simp_rw [OrderIso.logSlope_symm, stoppedEDist_symm]
 
-/-- The triangle inequality for `j1EDist`. -/
+/-- The triangle inequality for {name}`j1EDist`. -/
 theorem j1EDist_triangle (x y z : Cadlag E) : j1EDist x z ≤ j1EDist x y + j1EDist y z := by
   refine ENNReal.le_iInf_add_iInf fun l m ↦ (j1EDist_le x z (l.trans m)).trans <|
     max_le ((OrderIso.logSlope_trans_le l m).trans (add_le_add (le_max_left _ _)
@@ -336,7 +351,8 @@ theorem j1EDist_triangle (x y z : Cadlag E) : j1EDist x z ≤ j1EDist x y + j1ED
           (measurable_stoppedEDist x y l)) _
     _ ≤ _ := add_le_add (le_max_right _ _) (le_max_right _ _)
 
-/-- The J1 distance between the constant paths at `a` and `b` is `min 1 (edist a b)`. -/
+/-- The J1 distance between the constant paths at {lean}`a` and {lean}`b` is
+{lean}`min 1 (edist a b)`. -/
 @[simp] theorem j1EDist_const_const (a b : E) :
     j1EDist (const a) (const b) = min 1 (edist a b) := by
   have hint : ∀ l : ℝ≥0 ≃o ℝ≥0, ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) *
@@ -348,8 +364,8 @@ theorem j1EDist_triangle (x y z : Cadlag E) : j1EDist x z ≤ j1EDist x y + j1ED
     (le_iInf fun l ↦ (hint l).symm.trans_le (le_max_right _ _))
   rw [OrderIso.logSlope_refl, hint, max_eq_right (zero_le)]
 
-/-- If the integral term of `j1EDist` is small, then `stoppedEDist` is small at some stopping
-time of a given unit interval `(a, a + 1)`, `a ≥ 0`. -/
+/-- If the integral term of {name}`j1EDist` is small, then {name}`stoppedEDist` is small at some
+stopping time of a given unit interval $`(a, a + 1)`, $`a \ge 0`. -/
 private theorem exists_mem_Ioo_stoppedEDist_lt {a : ℝ} (ha : 0 ≤ a) {η : ℝ≥0∞}
     (h : ∫⁻ u in Ioi (0 : ℝ), ENNReal.ofReal (Real.exp (-u)) * stoppedEDist x y l u.toNNReal <
       ENNReal.ofReal (Real.exp (-(a + 1))) * η) :
@@ -364,8 +380,8 @@ private theorem exists_mem_Ioo_stoppedEDist_lt {a : ℝ} (ha : 0 ≤ a) {η : �
           (ENNReal.ofReal_le_ofReal (Real.exp_le_exp.2 (neg_le_neg hu.2.le))) (hη u hu)
     _ ≤ _ := lintegral_mono_set fun u hu ↦ mem_Ioi.2 (ha.trans_lt hu.1)
 
-/-- If `j1EDist x y = 0`, then `x` and `y` are at distance zero at every time at which `y` is
-continuous. -/
+/-- If {lean}`j1EDist x y = 0`, then {lean}`x` and {lean}`y` are at distance zero at every time at
+which {lean}`y` is continuous. -/
 private theorem edist_eq_zero_of_j1EDist_eq_zero_of_continuousAt (h : j1EDist x y = 0) {s : ℝ≥0}
     (hy : ContinuousAt y s) : edist (x s) (y s) = 0 := by
   refine le_antisymm (le_of_forall_gt fun ε hε ↦ ?_) (zero_le)
@@ -398,7 +414,7 @@ private theorem edist_eq_zero_of_j1EDist_eq_zero_of_continuousAt (h : j1EDist x 
     _ < ε / 2 + ε / 2 := ENNReal.add_lt_add hxy' hyl
     _ = ε := ENNReal.add_halves ε
 
-/-- If `j1EDist x y = 0`, then `x` and `y` are at distance zero at every time. -/
+/-- If {lean}`j1EDist x y = 0`, then {lean}`x` and {lean}`y` are at distance zero at every time. -/
 theorem edist_eq_zero_of_j1EDist_eq_zero (h : j1EDist x y = 0) (t : ℝ≥0) :
     edist (x t) (y t) = 0 := by
   -- The distance `r ↦ edist (x r) (y r)` is right-continuous and vanishes at the continuity times
@@ -414,7 +430,7 @@ theorem edist_eq_zero_of_j1EDist_eq_zero (h : j1EDist x y = 0) (t : ℝ≥0) :
 
 end PseudoEMetric
 
-/-- For paths valued in an extended metric space, `j1EDist` separates points. -/
+/-- For paths valued in an extended metric space, {name}`j1EDist` separates points. -/
 @[simp] theorem j1EDist_eq_zero_iff [EMetricSpace E] {x y : Cadlag E} : j1EDist x y = 0 ↔ x = y :=
   ⟨fun h ↦ ext fun t ↦ edist_eq_zero.1 (edist_eq_zero_of_j1EDist_eq_zero h t),
     fun h ↦ h ▸ j1EDist_self x⟩

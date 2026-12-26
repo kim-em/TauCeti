@@ -16,30 +16,32 @@ import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.RandomMatrices.Ginibre.Resolvent
 import TauCeti.Probability.RandomMatrix.Concentration.Resolvent
 
+set_option doc.verso true
+
 /-!
 # Limits of shifted complex Ginibre resolvent traces
 
-Let `G` be an `(n + 1) × (n + 1)` complex Ginibre matrix and `z ∈ ℂ`. At each fixed height
-`η > 0`, the normalized resolvent trace at `iη` of the Hermitian dilation of
-`G / √(n + 1) - z` tends to `i u`, in expectation and almost surely. Here `u` is
-`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`, the positive solution of
-`u ((η + u) ^ 2 + ‖z‖ ^ 2) = η + u`.
+Let $`G` be an $`(n + 1) \times (n + 1)` complex Ginibre matrix and $`z \in \mathbb{C}`. At each
+fixed height $`\eta > 0`, the normalized resolvent trace at $`i\eta` of the Hermitian dilation of
+$`G / \sqrt{n + 1} - z` tends to $`i u`, in expectation and almost surely. Here $`u` is
+{forward_lean}`TauCeti.shiftedSingularValueResolventIm ‖(z : ℂ)‖ (η : ℝ)`, the positive solution of
+$`u ((\eta + u)^2 + \|z\|^2) = \eta + u`.
 
 These fixed-height limits identify the Gaussian weak limit in the replacement argument for the
 shifted singular-value laws. Through
-`TauCeti.exists_tendsto_of_tendsto_resolventTransform_im_mul_sub`, limits of this form single
+{name}`TauCeti.exists_tendsto_of_tendsto_resolventTransform_im_mul_sub`, limits of this form single
 out the deterministic limit law of the spectral measures of the Gaussian Hermitian dilations.
-Almost-sure weak convergence of these Gaussian spectral measures is the hypothesis of
-the replacement theorem
-`TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto`, which
-transfers it to i.i.d. entry laws with the same mean, complex second moment and absolute second
-moment. The almost-sure limit is therefore stated for arrays of independent standard complex
-Gaussian entries in the shifted form `Matrix.addInvSqrtCardSmulEntries` and the dilation
+Almost-sure weak convergence of these Gaussian spectral measures is the hypothesis of the
+replacement theorem
+{name (scope := "TauCeti.Probability.RandomMatrix.CircularLaw.Replacement.AlmostSure")}`TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto`,
+which transfers it to i.i.d. entry laws with the same mean, complex second moment and absolute
+second moment. The almost-sure limit is therefore stated for arrays of independent standard complex
+Gaussian entries in the shifted form {name}`Matrix.addInvSqrtCardSmulEntries` and the dilation
 orientation used by that theorem.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §4.5,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §4.5,
   proof of Corollary 4.10.
 -/
 
@@ -52,9 +54,9 @@ open scoped Topology
 
 namespace TauCeti.Probability
 
-/-- At a fixed height `η > 0`, the expected normalized resolvent trace at `iη` of the
-Hermitian dilation of `G / √(n + 1) - z • 1`, for an `(n + 1) × (n + 1)` complex Ginibre matrix
-`G`, tends to `i` times `TauCeti.shiftedSingularValueResolventIm ‖z‖ η`. -/
+/-- At a fixed height $`\eta > 0`, the expected normalized resolvent trace at $`i\eta` of the
+Hermitian dilation of $`G / \sqrt{n + 1} - z \cdot 1`, for an $`(n + 1) \times (n + 1)` complex
+Ginibre matrix $`G`, tends to $`i` times {lean}`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`. -/
 theorem tendsto_integral_normalizedResolventTrace_ginibreComplex {z : ℂ} {η : ℝ} (hη : 0 < η) :
     let X (n : ℕ) (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :=
       (Real.sqrt (n + 1))⁻¹ • G - z • 1
@@ -87,10 +89,10 @@ theorem tendsto_integral_normalizedResolventTrace_ginibreComplex {z : ℂ} {η :
   conv_rhs => rw [← re_add_im (m n), hre n, ofReal_zero, zero_add]
 
 /-- Along arrays of independent standard proper complex Gaussian entries, scaled by
-`1 / √(k + 1)` and shifted by `-z • 1` as in `Matrix.addInvSqrtCardSmulEntries`, the
-normalized resolvent trace at `iη` of the Hermitian dilation tends almost surely to `i` times
-`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`, for each fixed height `η > 0`. The arrays of
-different sizes may be dependent. -/
+$`1 / \sqrt{k + 1}` and shifted by $`-z \cdot 1` as in {name}`Matrix.addInvSqrtCardSmulEntries`, the
+normalized resolvent trace at $`i\eta` of the Hermitian dilation tends almost surely to $`i` times
+{lean}`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`, for each fixed height $`\eta > 0`. The arrays
+of different sizes may be dependent. -/
 theorem ae_tendsto_normalizedResolventTrace_fromBlocks_of_hasLaw_properComplexGaussianScalar
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {Y : (k : ℕ) → Ω → (Fin (k + 1) × Fin (k + 1) → ℂ)}

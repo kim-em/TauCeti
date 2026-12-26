@@ -8,17 +8,20 @@ module
 public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 public import Mathlib.Probability.Process.Adapted
 public import TauCeti.Probability.Process.LimitAtBot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Backward limits of adapted processes
 
-For a process indexed by a countable linear order, the limit as time tends to `−∞` only involves
-arbitrarily early times. The limit `limUnder atBot (f · ω)` of a strongly adapted process with
-values in a nonempty completely metrizable space, with its junk value where the limit does not
-exist, is strongly measurable at every level of the filtration
-(`MeasureTheory.StronglyAdapted.stronglyMeasurable_limUnder_atBot`), and therefore measurable for
-the tail σ-algebra `⨅ i, ℱ i`
-(`MeasureTheory.StronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot`).
+For a process indexed by a countable linear order, the limit as time tends to $`-\infty` only
+involves arbitrarily early times. The limit $`\lim_{t \to -\infty} f(t, \omega)` of a strongly
+adapted process with values in a nonempty completely metrizable space, with its junk value where the
+limit does not exist, is strongly measurable at every level of the filtration
+({name}`MeasureTheory.StronglyAdapted.stronglyMeasurable_limUnder_atBot`), and therefore measurable
+for the tail σ-algebra $`\inf_i \mathcal{F}_i`
+({forward}`MeasureTheory.StronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot`).
 -/
 
 public section
@@ -30,9 +33,9 @@ namespace MeasureTheory
 variable {Ω ι E : Type*} {m : MeasurableSpace Ω} [LinearOrder ι] [Countable ι] [Nonempty ι]
   {ℱ : Filtration ι m} {f : ι → Ω → E} [TopologicalSpace E]
 
-/-- On a countable time set, the limit `limUnder atBot (f · ω)` of a strongly adapted process with
-values in a nonempty completely metrizable space as time tends to `−∞`, with its junk value where
-the limit does not exist, is measurable for the tail σ-algebra `⨅ i, ℱ i`. -/
+/-- On a countable time set, the limit $`\lim_{t \to -\infty} f(t, \omega)` of a strongly adapted
+process with values in a nonempty completely metrizable space as time tends to $`-\infty`, with its
+junk value where the limit does not exist, is measurable for the tail σ-algebra {lean}`⨅ i, ℱ i`. -/
 theorem StronglyAdapted.stronglyMeasurable_iInf_limUnder_atBot [Nonempty E]
     [TopologicalSpace.IsCompletelyMetrizableSpace E] (hf : StronglyAdapted ℱ f) :
     StronglyMeasurable[⨅ i, ℱ i] (fun ω ↦ limUnder atBot (f · ω)) := by

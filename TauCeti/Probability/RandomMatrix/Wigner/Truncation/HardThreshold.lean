@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.HardThreshold
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 
+set_option doc.verso true
+
 /-!
 # Discarded entries of a truncated Wigner corner
 

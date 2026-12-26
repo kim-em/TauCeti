@@ -11,36 +11,40 @@ public import Mathlib.MeasureTheory.Measure.Sum
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The product-form law of an open migration process
 
-The product-form law of an open migration process (an open Jackson network) is the measure on
-the states `Fin J → ℕ` that gives the state `n` the mass `jacksonWeight α φ n / ∑_m
-jacksonWeight α φ m`. It is the zero measure when the sum of the weights is infinite.
+The product-form law of an open migration process (an open Jackson network) is the measure on the
+states {forward_lean}`Fin J → ℕ` that gives the state $`n` the mass
+$`\operatorname{jacksonWeight}(\alpha, \varphi, n) / \sum_m \operatorname{jacksonWeight}(\alpha, \varphi, m)`.
+It is the zero measure when the sum of the weights is infinite.
 
 ## Main definitions
 
-* `TauCeti.Probability.jacksonLaw α φ`: the product-form law.
+* {forward_lean}`TauCeti.Probability.jacksonLaw α φ`: the product-form law.
 
 ## Main statements
 
-* `TauCeti.Probability.tsum_jacksonWeight`: the sum of the product weights is the product of the
-  station sums `∑_r nodeWeight α φ j r`.
-* `TauCeti.Probability.jacksonLaw_singleton`: the mass of `n` factors as
-  `∏_j nodeWeight α φ j (n j) / ∑_r nodeWeight α φ j r`. If every station sum is finite, the law
-  is a probability measure and, under it, the station counts are independent, each with the law of
-  an isolated station. A network whose state has this law at a given time has independent station
-  counts at that time.
-* `TauCeti.Probability.isProbabilityMeasure_jacksonLaw`: if every station sum is finite, the law
-  is a probability measure.
-* `TauCeti.Probability.isBalanced_jacksonLaw`: **Jackson's theorem**, part (b): under the
-  hypotheses of `TauCeti.Probability.isBalanced_jacksonWeight`, the point masses of the law are
-  balanced for the rates of the network.
+* {forward}`TauCeti.Probability.tsum_jacksonWeight`: the sum of the product weights is the product
+  of the station sums $`\sum_r \operatorname{nodeWeight}(\alpha, \varphi, j, r)`.
+* {forward}`TauCeti.Probability.jacksonLaw_singleton`: the mass of $`n` factors as
+  $`\prod_j \frac{\operatorname{nodeWeight}(\alpha, \varphi, j, n(j))}{\sum_r \operatorname{nodeWeight}(\alpha, \varphi, j, r)}`.
+  If every station sum is finite, the law is a probability measure and, under it, the station counts
+  are independent, each with the law of an isolated station. A network whose state has this law at a
+  given time has independent station counts at that time.
+* {forward}`TauCeti.Probability.isProbabilityMeasure_jacksonLaw`: if every station sum is finite,
+  the law is a probability measure.
+* {forward}`TauCeti.Probability.isBalanced_jacksonLaw`: *Jackson's theorem*, part (b): under the
+  hypotheses of {name}`TauCeti.Probability.isBalanced_jacksonWeight`, the point masses of the law
+  are balanced for the rates of the network.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979, Theorem 2.4, p. 49, with
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979, Theorem 2.4, p. 49, with
   its proof on p. 50.
 -/
 
@@ -53,13 +57,13 @@ namespace TauCeti.Probability
 
 variable {J : ℕ}
 
-/-- The **product-form law** of an open migration process: the product weights divided by
+/-- The *product-form law* of an open migration process: the product weights divided by
 their sum, as a measure on the states. -/
 noncomputable def jacksonLaw (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) :
     Measure (Fin J → ℕ) :=
   Measure.sum fun n ↦ (jacksonWeight α φ n / ∑' m, jacksonWeight α φ m) • Measure.dirac n
 
-/-- The defining formula of `jacksonLaw`. -/
+/-- The defining formula of {name}`jacksonLaw`. -/
 theorem jacksonLaw_def (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) :
     jacksonLaw α φ =
       Measure.sum fun n ↦ (jacksonWeight α φ n / ∑' m, jacksonWeight α φ m) • Measure.dirac n :=
@@ -79,16 +83,16 @@ theorem tsum_jacksonWeight (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ�
   simp only [jacksonWeight_def]
   exact (ENNReal.prod_tsum fun j r ↦ nodeWeight α φ j r).symm
 
-/-- Each station sum is at least `1`, the weight of the empty station. -/
+/-- Each station sum is at least $`1`, the weight of the empty station. -/
 theorem one_le_tsum_nodeWeight (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (j : Fin J) :
     1 ≤ ∑' r, nodeWeight α φ j r := by
   simpa using le_tsum (nodeWeight α φ j) 0
 
-/-- **The singleton masses factor over the stations**: the product-form law gives `n` the mass
-`∏_j nodeWeight α φ j (n j) / ∑_r nodeWeight α φ j r`. When a station sum is infinite, both
-sides are `0`. When every station sum is finite, the law is a probability measure
-(`isProbabilityMeasure_jacksonLaw`) and this factorization makes the station counts independent
-under it. -/
+/-- *The singleton masses factor over the stations*: the product-form law gives {lean}`n` the mass
+$`\prod_j \frac{\operatorname{nodeWeight}(\alpha, \varphi, j, n(j))}{\sum_r \operatorname{nodeWeight}(\alpha, \varphi, j, r)}`.
+When a station sum is infinite, both sides are $`0`. When every station sum is finite, the law is a
+probability measure ({forward}`isProbabilityMeasure_jacksonLaw`) and this factorization makes the
+station counts independent under it. -/
 theorem jacksonLaw_singleton (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (n : Fin J → ℕ) :
     jacksonLaw α φ {n} = ∏ j, nodeWeight α φ j (n j) / ∑' r, nodeWeight α φ j r := by
   rw [jacksonLaw_singleton_eq_div, tsum_jacksonWeight, jacksonWeight_def, div_eq_mul_inv,
@@ -110,10 +114,11 @@ theorem isProbabilityMeasure_jacksonLaw {α : Fin J → ℝ≥0} {φ : Fin J →
   simp only [smul_apply, measure_univ, smul_eq_mul, mul_one, div_eq_mul_inv]
   rw [ENNReal.tsum_mul_right, ENNReal.mul_inv_cancel h0 htop]
 
-/-- **Jackson's theorem for open migration processes**, part (b). Let `φ j r ≠ 0` for `r ≥ 1`
-at every station with `α j ≠ 0`, and let `α` solve the traffic equations. Then the point masses
-of the product-form law are balanced for the rates of the network. If a station sum
-`∑_r nodeWeight α φ j r` is infinite, every point mass is `0` and the statement is trivial. -/
+/-- *Jackson's theorem for open migration processes*, part (b). Let $`\varphi j r \ne 0` for
+$`r \ge 1` at every station with $`\alpha j \ne 0`, and let {lean}`α` solve the traffic equations.
+Then the point masses of the product-form law are balanced for the rates of the network. If a
+station sum $`\sum_r \operatorname{nodeWeight}(\alpha, \varphi, j, r)` is infinite, every point mass
+is $`0` and the statement is trivial. -/
 theorem isBalanced_jacksonLaw {lam : Fin J → Fin J → ℝ≥0} {μ ν : Fin J → ℝ≥0}
     {φ : Fin J → ℕ → ℝ≥0} {α : Fin J → ℝ≥0} (hφ : ∀ j r, 1 ≤ r → α j ≠ 0 → φ j r ≠ 0)
     (htraffic : ∀ j, α j * (μ j + ∑ k ∈ univ.erase j, lam j k) =

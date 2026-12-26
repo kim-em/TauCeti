@@ -8,50 +8,55 @@ module
 public import TauCeti.Probability.BrownianMotion.Filtered
 import TauCeti.Probability.BrownianMotion.Integral.Elementary
 import TauCeti.Probability.Distributions.Gaussian.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-square stability of the stochastic θ-method
 
-For the linear test equation `du = r u dt + σ u dW` with step `h ≥ 0`, the stochastic θ-method
-(θ-Euler–Maruyama method) driven by a Brownian motion `B` reads
-`(1 - θ r h) u_{n+1} = (1 + (1 - θ) r h + σ ΔB_n) u_n`, `ΔB_n = B((n + 1) h) - B(n h)`,
-`u_0 = x`. Since `u_n` is known at time `n h` and `ΔB_n` is a centred Gaussian increment of
-variance `h` independent of that information, the second moments grow geometrically with the
-mean-square amplification factor
-`R = ((1 + (1 - θ) r h)² + σ² h) / (1 - θ r h)²`.
+For the linear test equation $`du = r u \, dt + \sigma u \, dW` with step $`h \ge 0`, the stochastic
+θ-method (θ-Euler–Maruyama method) driven by a Brownian motion $`B` reads
+$`(1 - \theta r h) u_{n+1} = (1 + (1 - \theta) r h + \sigma \Delta B_n) u_n`,
+$`\Delta B_n = B((n + 1) h) - B(n h)`, $`u_0 = x`. Since $`u_n` is known at time $`n h` and
+$`\Delta B_n` is a centred Gaussian increment of variance $`h` independent of that information, the
+second moments grow geometrically with the mean-square amplification factor
+$`R = ((1 + (1 - \theta) r h)^2 + \sigma^2 h) / (1 - \theta r h)^2`.
 
 ## Main definitions
 
-* `TauCeti.thetaAmplification r σ θ h`: the factor `R`; it is the junk value `0` when
-  `1 - θ r h = 0`.
+* {forward_lean}`TauCeti.thetaAmplification r σ θ h`: the factor $`R`; it is the junk value $`0`
+  when $`1 - \theta r h = 0`.
 
 ## Main results
 
-* `TauCeti.thetaAmplification_lt_one_iff`: for `h > 0` and `1 - θ r h ≠ 0`, `R < 1` if and only
-  if `r + σ²/2 + (1 - 2θ) r² h / 2 < 0`.
-* `TauCeti.thetaAmplification_lt_one_cases`: the regimes. If `r + σ²/2 < 0`, the explicit method
-  is mean-square stable iff `h < -2 (r + σ²/2) / r²`, and every `θ ≥ 1/2` is stable for every
-  `h > 0`; for `θ = 1/2` (with `1 - r h / 2 ≠ 0`) stability is equivalent to `r + σ²/2 < 0`.
-* `TauCeti.integral_sq_theta_eq`: `E u_n² = Rⁿ x²`. This needs no hypothesis on `1 - θ r h`:
-  when it vanishes, the recursion forces `x = 0` and `u_n = 0` almost surely, and both sides
-  are `0`.
-* `TauCeti.theta_meanSquare_stability`: for `h > 0` and `x ≠ 0`, `E u_n² → 0` if and only if
-  `r + σ²/2 + (1 - 2θ) r² h / 2 < 0`.
+* {forward}`TauCeti.thetaAmplification_lt_one_iff`: for $`h > 0` and $`1 - \theta r h \ne 0`,
+  $`R < 1` if and only if $`r + \sigma^2/2 + (1 - 2\theta) r^2 h / 2 < 0`.
+* {forward}`TauCeti.thetaAmplification_lt_one_cases`: the regimes. If $`r + \sigma^2/2 < 0`, the
+  explicit method is mean-square stable iff $`h < -2 (r + \sigma^2/2) / r^2`, and every
+  $`\theta \ge 1/2` is stable for every $`h > 0`; for $`\theta = 1/2` (with $`1 - r h / 2 \ne 0`)
+  stability is equivalent to $`r + \sigma^2/2 < 0`.
+* {forward}`TauCeti.integral_sq_theta_eq`: $`E u_n^2 = R^n x^2`. This needs no hypothesis on
+  $`1 - \theta r h`: when it vanishes, the recursion forces $`x = 0` and $`u_n = 0` almost surely,
+  and both sides are $`0`.
+* {forward}`TauCeti.theta_meanSquare_stability`: for $`h > 0` and $`x \ne 0`, $`E u_n^2 \to 0` if
+  and only if $`r + \sigma^2/2 + (1 - 2\theta) r^2 h / 2 < 0`.
 
 The Brownian motion is a pre-Brownian motion relative to a filtration
-(`TauCeti.Probability.IsFilteredPreBrownianReal`): only the Gaussian laws of the increments and
-their independence of the past are used, not path continuity.
+({name}`TauCeti.Probability.IsFilteredPreBrownianReal`): only the Gaussian laws of the increments
+and their independence of the past are used, not path continuity.
 
 ## References
 
-* G. J. Lord, C. E. Powell, T. Shardlow, *An Introduction to Computational Stochastic PDEs*,
+* G. J. Lord, C. E. Powell, T. Shardlow, _An Introduction to Computational Stochastic PDEs_,
   Cambridge University Press, 2014, (8.52), Definition 8.27, pp. 335–337.
-* P. E. Kloeden, E. Platen, *Numerical Solution of Stochastic Differential Equations*,
+* P. E. Kloeden, E. Platen, _Numerical Solution of Stochastic Differential Equations_,
   Springer, 1992, §6.3, pp. 234–235, and §9.8.
 
-The second-moment recursion is adapted from B. Braams, `lean-NASC`,
-`NASC/StochasticEquations/TimeStepping.lean` (`theta_mean_square_stability`),
-<https://github.com/bjbraams/lean-NASC>.
+The second-moment recursion is adapted from B. Braams,
+[bjbraams/lean-NASC](https://github.com/bjbraams/lean-NASC), the file
+NASC/StochasticEquations/TimeStepping.lean (the source's θ-method mean-square stability theorem),
+{url}`https://github.com/bjbraams/lean-NASC`.
 -/
 
 public section
@@ -65,19 +70,20 @@ namespace TauCeti
 
 /-! ### The amplification factor -/
 
-/-- The mean-square amplification factor `R = ((1 + (1 - θ) r h)² + σ² h) / (1 - θ r h)²` of
-the stochastic θ-method with step `h` for `du = r u dt + σ u dW`. It is the junk value `0`
-when `1 - θ r h = 0`. -/
+/-- The mean-square amplification factor
+$`R = ((1 + (1 - \theta) r h)^2 + \sigma^2 h) / (1 - \theta r h)^2` of the stochastic θ-method with
+step {lean}`h` for $`du = r u \, dt + \sigma u \, dW`. It is the junk value $`0` when
+$`1 - \theta r h = 0`. -/
 def thetaAmplification (r σ θ h : ℝ) : ℝ :=
   ((1 + (1 - θ) * r * h) ^ 2 + σ ^ 2 * h) / (1 - θ * r * h) ^ 2
 
-/-- The defining formula of `TauCeti.thetaAmplification`. -/
+/-- The defining formula of {name}`TauCeti.thetaAmplification`. -/
 theorem thetaAmplification_def (r σ θ h : ℝ) :
     thetaAmplification r σ θ h =
       ((1 + (1 - θ) * r * h) ^ 2 + σ ^ 2 * h) / (1 - θ * r * h) ^ 2 :=
   (rfl)
 
-/-- With step `0` the amplification factor is `1`. -/
+/-- With step $`0` the amplification factor is $`1`. -/
 @[simp]
 theorem thetaAmplification_zero_step (r σ θ : ℝ) : thetaAmplification r σ θ 0 = 1 := by
   simp [thetaAmplification_def]
@@ -88,8 +94,8 @@ theorem thetaAmplification_nonneg (r σ θ : ℝ) {h : ℝ} (hh : 0 ≤ h) :
   rw [thetaAmplification_def]
   positivity
 
-/-- **Mean-square stability criterion.** For `h > 0` and `1 - θ r h ≠ 0`, the amplification
-factor is below `1` if and only if `r + σ²/2 + (1 - 2θ) r² h / 2 < 0`. -/
+/-- *Mean-square stability criterion.* For $`h > 0` and $`1 - \theta r h \ne 0`, the amplification
+factor is below $`1` if and only if $`r + \sigma^2/2 + (1 - 2\theta) r^2 h / 2 < 0`. -/
 theorem thetaAmplification_lt_one_iff {r σ θ h : ℝ} (hh : 0 < h) (hden : 1 - θ * r * h ≠ 0) :
     thetaAmplification r σ θ h < 1 ↔ r + σ ^ 2 / 2 + (1 - 2 * θ) * r ^ 2 * h / 2 < 0 := by
   have hd : 0 < (1 - θ * r * h) ^ 2 := lt_of_le_of_ne (sq_nonneg _) (pow_ne_zero 2 hden).symm
@@ -98,10 +104,11 @@ theorem thetaAmplification_lt_one_iff {r σ θ h : ℝ} (hh : 0 < h) (hden : 1 -
   rw [thetaAmplification_def, div_lt_one hd, ← sub_neg, he]
   exact ⟨fun H => neg_of_mul_neg_right H (by positivity), mul_neg_of_pos_of_neg (by positivity)⟩
 
-/-- **The three regimes.** If `r + σ²/2 < 0`, the explicit method (`θ = 0`) is mean-square
-stable if and only if `h < -2 (r + σ²/2) / r²`, and every `θ ≥ 1/2` is mean-square stable for
-every `h > 0`. For `θ = 1/2` and `1 - r h / 2 ≠ 0`, mean-square stability is equivalent to
-`r + σ²/2 < 0`, the mean-square stability condition of the equation. -/
+/-- *The three regimes.* If $`r + \sigma^2/2 < 0`, the explicit method ($`\theta = 0`) is
+mean-square stable if and only if $`h < -2 (r + \sigma^2/2) / r^2`, and every $`\theta \ge 1/2` is
+mean-square stable for every $`h > 0`. For $`\theta = 1/2` and $`1 - r h / 2 \ne 0`, mean-square
+stability is equivalent to $`r + \sigma^2/2 < 0`, the mean-square stability condition of the
+equation. -/
 theorem thetaAmplification_lt_one_cases (r σ : ℝ) {h : ℝ} (hh : 0 < h) :
     (r + σ ^ 2 / 2 < 0 →
         (thetaAmplification r σ 0 h < 1 ↔ h < -2 * (r + σ ^ 2 / 2) / r ^ 2) ∧
@@ -126,13 +133,13 @@ theorem thetaAmplification_lt_one_cases (r σ : ℝ) {h : ℝ} (hh : 0 < h) :
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- The grid points are ordered: `n h ≤ (n + 1) h`. -/
+/-- The grid points are ordered: $`n h \le (n + 1) h`. -/
 private theorem natCast_mul_le_succ_mul (n : ℕ) (h : ℝ≥0) :
     (n : ℝ≥0) * h ≤ ((n + 1 : ℕ) : ℝ≥0) * h := by
   gcongr
   simp
 
-/-- If `1 - θ r h ≠ 0`, the θ-recursion solved for `u_{n+1}`. -/
+/-- If $`1 - \theta r h \ne 0`, the θ-recursion solved for $`u_{n+1}`. -/
 private theorem theta_succ_eq {B : ℝ≥0 → Ω → ℝ} {h : ℝ≥0} {r σ θ : ℝ}
     (hden : 1 - θ * r * h ≠ 0) {U : ℕ → Ω → ℝ}
     (hstep : ∀ n ω, (1 - θ * r * h) * U (n + 1) ω =
@@ -141,8 +148,8 @@ private theorem theta_succ_eq {B : ℝ≥0 → Ω → ℝ} {h : ℝ≥0} {r σ �
       ((1 + (1 - θ) * r * h + σ * (B ((n + 1 : ℕ) * h) ω - B (n * h) ω)) * U n ω) :=
   (eq_inv_mul_iff_mul_eq₀ hden).mpr (hstep n ω)
 
-/-- One step of the θ-recursion in mean square: if `V` is known at time `n h`, then
-`E[((a + σ ΔB_n) V)²] = (a² + σ² h) E[V²]`. -/
+/-- One step of the θ-recursion in mean square: if {lean}`V` is known at time $`n h`, then
+$`E[((a + \sigma \Delta B_n) V)^2] = (a^2 + \sigma^2 h) E[V^2]`. -/
 private theorem integral_sq_theta_step {F : Filtration ℝ≥0 mΩ} {P : Measure Ω}
     {B : ℝ≥0 → Ω → ℝ} (hB : IsFilteredPreBrownianReal F B P) (h : ℝ≥0) (a σ : ℝ) (n : ℕ)
     {V : Ω → ℝ} (hV : Measurable[F (n * h)] V) :
@@ -153,8 +160,8 @@ private theorem integral_sq_theta_step {F : Filtration ℝ≥0 mΩ} {P : Measure
   simp_rw [mul_comm _ (V _)]
   rw [hB.integral_sq_mul_add_mul_sub hst hV.stronglyMeasurable, hΔ, mul_comm]
 
-/-- If `1 - θ r h = 0`, the θ-multiplier `1 + (1 - θ) r h + σ ΔB_n` is almost surely nonzero,
-so the recursion forces `u_n = 0` almost surely. -/
+/-- If $`1 - \theta r h = 0`, the θ-multiplier $`1 + (1 - \theta) r h + \sigma \Delta B_n` is almost
+surely nonzero, so the recursion forces $`u_n = 0` almost surely. -/
 private theorem theta_ae_eq_zero_of_den_eq_zero {F : Filtration ℝ≥0 mΩ} {P : Measure Ω}
     {B : ℝ≥0 → Ω → ℝ} (hB : IsFilteredPreBrownianReal F B P) {h : ℝ≥0} {r σ θ : ℝ}
     (hd : 1 - θ * r * h = 0) {U : ℕ → Ω → ℝ}
@@ -179,7 +186,7 @@ private theorem theta_ae_eq_zero_of_den_eq_zero {F : Filtration ℝ≥0 mΩ} {P 
   rw [hd, zero_mul] at h0
   exact (mul_eq_zero.mp h0.symm).resolve_left hω
 
-/-- If `1 - θ r h = 0`, the θ-recursion forces the initial value `x` to be `0`. -/
+/-- If $`1 - \theta r h = 0`, the θ-recursion forces the initial value {lean}`x` to be $`0`. -/
 private theorem theta_init_eq_zero_of_den_eq_zero {F : Filtration ℝ≥0 mΩ} {P : Measure Ω}
     {B : ℝ≥0 → Ω → ℝ} (hB : IsFilteredPreBrownianReal F B P)
     {h : ℝ≥0} {r σ θ x : ℝ} (hd : 1 - θ * r * h = 0) {U : ℕ → Ω → ℝ}
@@ -192,7 +199,7 @@ private theorem theta_init_eq_zero_of_den_eq_zero {F : Filtration ℝ≥0 mΩ} {
   rw [← hinit ω]
   exact hω
 
-/-- If `1 - θ r h ≠ 0`, every iterate `u_n` of the θ-method is known at time `n h`. -/
+/-- If $`1 - \theta r h \ne 0`, every iterate $`u_n` of the θ-method is known at time $`n h`. -/
 private theorem measurable_theta {F : Filtration ℝ≥0 mΩ} {P : Measure Ω}
     {B : ℝ≥0 → Ω → ℝ} (hB : IsFilteredPreBrownianReal F B P) {h : ℝ≥0} {r σ θ x : ℝ}
     (hden : 1 - θ * r * h ≠ 0) {U : ℕ → Ω → ℝ} (hinit : ∀ ω, U 0 ω = x)
@@ -209,11 +216,12 @@ private theorem measurable_theta {F : Filtration ℝ≥0 mΩ} {P : Measure Ω}
     exact ((((hB.adapted _).sub ((hB.adapted _).mono (F.mono hst) le_rfl)).const_mul σ
       |>.const_add _).mul (ih.mono (F.mono hst) le_rfl)).const_mul _
 
-/-- **Second moments of the stochastic θ-method.** If `u_0 = x` and
-`(1 - θ r h) u_{n+1} = (1 + (1 - θ) r h + σ ΔB_n) u_n` for a pre-Brownian motion `B` relative
-to a filtration, then `E u_n² = Rⁿ x²` with `R = thetaAmplification r σ θ h`. No condition on
-`1 - θ r h` is needed: if it vanishes, the recursion forces `x = 0` and `u_n = 0` almost surely,
-so both sides are `0` (there `R` is the junk value `0`). -/
+/-- *Second moments of the stochastic θ-method.* If $`u_0 = x` and
+$`(1 - \theta r h) u_{n+1} = (1 + (1 - \theta) r h + \sigma \Delta B_n) u_n` for a pre-Brownian
+motion {lean}`B` relative to a filtration, then $`E u_n^2 = R^n x^2` with
+{forward_lean}`R = thetaAmplification r σ θ h`. No condition on $`1 - \theta r h` is needed: if it
+vanishes, the recursion forces $`x = 0` and $`u_n = 0` almost surely, so both sides are $`0` (there
+$`R` is the junk value $`0`). -/
 theorem integral_sq_theta_eq (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (B : ℝ≥0 → Ω → ℝ) (hB : IsFilteredPreBrownianReal F B P) (h : ℝ≥0) (r σ θ x : ℝ)
     (U : ℕ → Ω → ℝ) (hinit : ∀ ω, U 0 ω = x)
@@ -236,9 +244,10 @@ theorem integral_sq_theta_eq (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
       thetaAmplification_def, div_eq_inv_mul, ← inv_pow, pow_succ]
     ring
 
-/-- **Mean-square stability of the stochastic θ-method.** For `h > 0` and `x ≠ 0`, the second
-moments `E u_n²` of the θ-method tend to `0` if and only if
-`r + σ²/2 + (1 - 2θ) r² h / 2 < 0`. The recursion with `x ≠ 0` forces `1 - θ r h ≠ 0`. -/
+/-- *Mean-square stability of the stochastic θ-method.* For $`h > 0` and $`x \ne 0`, the second
+moments $`E u_n^2` of the θ-method tend to $`0` if and only if
+$`r + \sigma^2/2 + (1 - 2\theta) r^2 h / 2 < 0`. The recursion with $`x \ne 0` forces
+$`1 - \theta r h \ne 0`. -/
 theorem theta_meanSquare_stability (F : Filtration ℝ≥0 mΩ) (P : Measure Ω)
     (B : ℝ≥0 → Ω → ℝ) (hB : IsFilteredPreBrownianReal F B P) (h : ℝ≥0)
     (hh : 0 < h) (r σ θ x : ℝ) (hx : x ≠ 0) (U : ℕ → Ω → ℝ)

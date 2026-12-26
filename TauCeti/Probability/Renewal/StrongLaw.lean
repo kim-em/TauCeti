@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Renewal.Count
 public import TauCeti.Probability.StrongLaw
 import TauCeti.Probability.IdentDistrib.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost-sure renewal law of large numbers
@@ -18,9 +21,10 @@ The reciprocal is taken before conversion to a real number, so infinite mean giv
 Zero increments, including genuine arrivals at time zero, are allowed.
 
 If the increments vanish almost surely, the true number of arrivals is infinite and the reciprocal
-of the mean is `⊤`; the theorems then hold only through conventions, with no hypothesis excluding
-this case. The reciprocal averages `n / 0` and `(⊤ : ℝ≥0∞).toReal` are both `0`, and
-`renewalCountNat` is `0` on explosive paths, so both sides are `0`.
+of the mean is $`\top`; the theorems then hold only through conventions, with no hypothesis
+excluding this case. The reciprocal averages $`n / 0` and {lean}`(⊤ : ENNReal).toReal` are both
+$`0`, and {forward_lean (ns := TauCeti.Probability)}`renewalCountNat` is $`0` on explosive paths,
+so both sides are $`0`.
 
 The deterministic inversion theorem transfers a limit for reciprocal arrival averages to a
 limit for the count at all real nonnegative times, not only at integer times. The probabilistic
@@ -29,7 +33,7 @@ mean. It works on any realization of the increments.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -45,8 +49,8 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0}
 
 /-- Inverting arrival times preserves the limit of reciprocal averages. Zero increments are
-permitted; on explosive paths the natural-valued count is zero and the limit `r` is forced to be
-zero. -/
+permitted; on explosive paths the natural-valued count is zero and the limit {lean}`r` is forced to
+be zero. -/
 theorem tendsto_renewalCountNat_div_of_tendsto {ω : Ω} {r : ℝ}
     (h : Tendsto (fun n : ℕ ↦ (n : ℝ) / (arrival T n ω : ℝ)) atTop (𝓝 r)) :
     Tendsto (fun t : ℝ≥0 ↦ (renewalCountNat T t ω : ℝ) / (t : ℝ)) atTop (𝓝 r) := by
@@ -96,8 +100,9 @@ theorem tendsto_renewalCountNat_div_of_tendsto {ω : Ω} {r : ℝ}
 variable [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
 
 /-- The reciprocal arrival averages converge almost surely to the real part of the reciprocal
-extended mean. This includes infinite mean, where the limit is zero. If the increments vanish
-almost surely, both the averages `n / 0` and the limit `(⊤ : ℝ≥0∞).toReal` are `0` by convention. -/
+extended mean. This includes infinite mean, where the limit is zero. If the increments vanish almost
+surely, both the averages $`n / 0` and the limit {lean}`(⊤ : ℝ≥0∞).toReal` are $`0` by convention.
+-/
 theorem ae_tendsto_natCast_div_arrival
     (hindep : Pairwise fun i j ↦ IndepFun (T i) (T j) P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) :
@@ -142,12 +147,12 @@ theorem ae_tendsto_natCast_div_arrival
     simpa only [hsum, inv_div, ENNReal.toReal_inv, hμ]
       using hω.inv₀ hμne
 
-/-- **Almost-sure renewal law of large numbers.** The count per unit time converges to the
-reciprocal of the extended mean increment, with rate zero for infinite mean. The convergence
-holds along the full nonnegative real time axis on a single event of probability one.
-If the increments vanish almost surely the true count is infinite; the statement then holds by the
-conventions that `renewalCountNat` is `0` on explosive paths and `(⊤ : ℝ≥0∞).toReal = 0`.
-Pairwise independence suffices; the identical-distribution hypothesis supplies almost-everywhere
+/-- *Almost-sure renewal law of large numbers.* The count per unit time converges to the reciprocal
+of the extended mean increment, with rate zero for infinite mean. The convergence holds along the
+full nonnegative real time axis on a single event of probability one. If the increments vanish
+almost surely the true count is infinite; the statement then holds by the conventions that
+{name}`renewalCountNat` is $`0` on explosive paths and {lean}`(⊤ : ℝ≥0∞).toReal = 0`. Pairwise
+independence suffices; the identical-distribution hypothesis supplies almost-everywhere
 measurability of the increments. -/
 theorem ae_tendsto_renewalCountNat_div
     (hindep : Pairwise fun i j ↦ IndepFun (T i) (T j) P)

@@ -10,12 +10,14 @@ public import TauCeti.Probability.Renewal.Excess.Basic
 public import TauCeti.Probability.Renewal.Exponential.Basic
 import TauCeti.MeasureTheory.Measure.Restrict
 
+set_option doc.verso true
+
 /-!
 # Memorylessness at a deterministic time in an exponential renewal process
 
 For independent exponential increments, the residual waiting time at any deterministic time
-has the original exponential law. More precisely, on each event that the count equals `n`,
-its law factors from every measurable event of the first `n` increments. These are the
+has the original exponential law. More precisely, on each event that the count equals $`n`,
+its law factors from every measurable event of the first $`n` increments. These are the
 completed increments, not the increment straddling the observation time. The factorization
 retains the information about completed arrivals needed to restart a renewal process.
 
@@ -25,7 +27,7 @@ affect any of the identities. Time zero and an empty completed prefix are includ
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter I, §4 and Chapter XI, §1.
 -/
 

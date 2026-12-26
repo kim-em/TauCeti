@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Process.Array.Tail.Basic
 public import TauCeti.Probability.Process.Tail.Basic
 public import TauCeti.Probability.Process.Array
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal process and array tail
@@ -30,16 +33,17 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace α]
 
-/-- **The diagonal entries indexed by `S` are read by the square block over `S`.** The entry
-`arrayDiag X i` is `X (i, i)`, and `(i, i)` lies in `S ×ˢ S` for every `i ∈ S`. -/
+/-- *The diagonal entries indexed by {lean}`S` are read by the square block over {lean}`S`.* The
+entry {forward_lean}`arrayDiag X i` is $`X(i, i)`, and $`(i, i)` lies in {lean}`S ×ˢ S` for every
+$`i \in S`. -/
 theorem blockSigma_arrayDiag_le_blockSigma_prod_self (X : ℕ × ℕ → Ω → α) (S : Set ℕ) :
     blockSigma (arrayDiag X) S ≤ blockSigma X (S ×ˢ S) :=
   blockSigma_le_iff.mpr fun i hi => by
     simpa only [arrayDiag_apply] using
       measurable_blockSigma_of_mem (Z := X) (S := S ×ˢ S) (i := (i, i)) ⟨hi, hi⟩
 
-/-- **The tail of the diagonal is an array tail event.** The diagonal entries from time `n` on have
-both indices at least `n`, so they generate a sub-σ-algebra of the tail family at `n`. The
+/-- *The tail of the diagonal is an array tail event.* The diagonal entries from time $`n` on have
+both indices at least $`n`, so they generate a sub-σ-algebra of the tail family at $`n`. The
 inclusion need not be an equality: the array tail may additionally read off-diagonal entries above
 the cutoff. -/
 theorem tailProcess_arrayDiag_le_arrayTail (X : ℕ × ℕ → Ω → α) :

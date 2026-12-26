@@ -8,42 +8,48 @@ module
 public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Probability.RandomField.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical pseudometric of a random field
 
-The canonical pseudometric of a real random field `f : T → Ω → ℝ` under a measure `P` is
-`d(s, t) = (E (f s − f t)²)^{1/2}`. For a second-order field it is the `L²(P)` distance between
-`f s` and `f t` (`TauCeti.IsSecondOrderField.canonicalDist_eq_dist`). It is the metric for which
-the sample-path regularity of a Gaussian field is measured: covering numbers, metric entropy and
-moduli of continuity of a field are all taken with respect to `d`.
+The canonical pseudometric of a real random field $`f : T \to \Omega \to \mathbb{R}` under a measure
+$`P` is $`d(s, t) = (E (f s - f t)^2)^{1/2}`. For a second-order field it is the $`L^2(P)` distance
+between $`f(s)` and $`f(t)` ({forward}`TauCeti.IsSecondOrderField.canonicalDist_eq_dist`). It is the
+metric for which the sample-path regularity of a Gaussian field is measured: covering numbers,
+metric entropy and moduli of continuity of a field are all taken with respect to $`d`.
 
-The definition uses the Bochner integral, so when `(f s − f t)²` is not integrable it gives the
-junk value `d(s, t) = 0` rather than `∞`. The intended meaning of `d` and of everything built
-from it is therefore the one for second-order fields.
+The definition uses the Bochner integral, so when $`(f s - f t)^2` is not integrable it gives the
+junk value $`d(s, t) = 0` rather than $`\infty`. The intended meaning of $`d` and of everything
+built from it is therefore the one for second-order fields.
 
 ## Main definitions
 
-* `TauCeti.canonicalDist f P s t`: the canonical distance `√(∫ (f s − f t)² dP)`.
-* `TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace`: for a second-order field, the
-  pseudometric space structure on `T` whose distance is `canonicalDist f P`.
+* {forward}`TauCeti.canonicalDist` applied to $`f`, $`P`, $`s` and $`t`: the canonical distance
+  $`\sqrt{\int (f(s) - f(t))^2 \, dP}`.
+* {forward}`TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace`: for a second-order field, the
+  pseudometric space structure on $`T` whose distance is {forward}`TauCeti.canonicalDist` of $`f`
+  and $`P`.
 
 ## Main results
 
-* `TauCeti.IsSecondOrderField.canonicalDist_eq_dist`: for a second-order field, `d(s, t)` is the
-  distance in `L²(P)` between `f s` and `f t`.
-* `TauCeti.IsSecondOrderField.canonicalDist_triangle`: the triangle inequality.
-* `TauCeti.IsSecondOrderField.canonicalDist_sq_eq_variance_add`: under a probability measure,
-  `d(s, t)² = Var(f s − f t) + (E f s − E f t)²`.
-* `TauCeti.IsSecondOrderField.canonicalDist_sq_eq_covariance_add`: under a probability measure,
-  `d(s, t)² = C(s, s) + C(t, t) − 2 C(s, t) + (E f s − E f t)²` with `C` the covariance kernel,
-  and `TauCeti.IsSecondOrderField.canonicalDist_sq_of_integral_eq`, its form for equal means.
-* `TauCeti.IsSecondOrderField.abs_integral_sub_integral_le_canonicalDist`: under a probability
-  measure, `|E f s − E f t| ≤ d(s, t)`.
+* {forward}`TauCeti.IsSecondOrderField.canonicalDist_eq_dist`: for a second-order field, $`d(s, t)`
+  is the distance in $`L^2(P)` between $`f(s)` and $`f(t)`.
+* {forward}`TauCeti.IsSecondOrderField.canonicalDist_triangle`: the triangle inequality.
+* {forward}`TauCeti.IsSecondOrderField.canonicalDist_sq_eq_variance_add`: under a probability
+  measure, $`d(s, t)^2 = \operatorname{Var}(f(s) - f(t)) + (E f(s) - E f(t))^2`.
+* {forward}`TauCeti.IsSecondOrderField.canonicalDist_sq_eq_covariance_add`: under a probability
+  measure, $`d(s, t)^2 = C(s, s) + C(t, t) - 2 C(s, t) + (E f s - E f t)^2` with $`C` the covariance
+  kernel, and {forward}`TauCeti.IsSecondOrderField.canonicalDist_sq_of_integral_eq`, its form for
+  equal means.
+* {forward}`TauCeti.IsSecondOrderField.abs_integral_sub_integral_le_canonicalDist`: under a
+  probability measure, $`|E f s - E f t| \le d(s, t)`.
 
 ## References
 
-* R. J. Adler, J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, (1.3.1), p. 12.
+* R. J. Adler, J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, (1.3.1), p. 12.
 -/
 
 public section
@@ -56,11 +62,12 @@ namespace TauCeti
 
 variable {Ω T : Type*} [MeasurableSpace Ω] {f : T → Ω → ℝ} {P : Measure Ω}
 
-/-- The **canonical pseudometric** `d(s, t) = (E (f s − f t)²)^{1/2}` of a real random field
-`f` under `P`. It is a pseudometric on `T` when `f` is a second-order field
-(`TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace`), and then it is the `L²(P)` distance
-between `f s` and `f t` (`TauCeti.IsSecondOrderField.canonicalDist_eq_dist`). When
-`(f s − f t)²` is not integrable, `canonicalDist f P s t` takes the junk value `0`. -/
+/-- The *canonical pseudometric* $`d(s, t) = (E (f s - f t)^2)^{1/2}` of a real random field
+{lean}`f` under {lean}`P`. It is a pseudometric on {lean}`T` when {lean}`f` is a second-order field
+({forward}`TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace`), and then it is the $`L^2(P)`
+distance between {lean}`f s` and {lean}`f t`
+({forward}`TauCeti.IsSecondOrderField.canonicalDist_eq_dist`). When $`(f s - f t)^2` is not
+integrable, {lean}`canonicalDist f P s t` takes the junk value $`0`. -/
 def canonicalDist (f : T → Ω → ℝ) (P : Measure Ω) (s t : T) : ℝ :=
   √(∫ ω, (f s ω - f t ω) ^ 2 ∂P)
 
@@ -88,28 +95,28 @@ theorem canonicalDist_sq (f : T → Ω → ℝ) (P : Measure Ω) (s t : T) :
 
 namespace IsSecondOrderField
 
-/-- For a second-order field, the canonical distance `d(s, t)` is the distance in `L²(P)`
-between `f s` and `f t`. -/
+/-- For a second-order field, the canonical distance $`d(s, t)` is the distance in $`L^2(P)`
+between {lean}`f s` and {lean}`f t`. -/
 theorem canonicalDist_eq_dist (hf : IsSecondOrderField f P) (s t : T) :
     canonicalDist f P s t = dist ((hf.memLp s).toLp (f s)) ((hf.memLp t).toLp (f t)) := by
   rw [canonicalDist_def, dist_eq_norm, ← MemLp.toLp_sub]
   simp (disch := positivity) [Lp.norm_toLp, ENNReal.toReal_ofReal, Real.sqrt_eq_rpow,
     ((hf.memLp s).sub (hf.memLp t)).eLpNorm_eq_integral_rpow_norm two_ne_zero ENNReal.ofNat_ne_top]
 
-/-- The **triangle inequality** for the canonical distance of a second-order field. -/
+/-- The *triangle inequality* for the canonical distance of a second-order field. -/
 theorem canonicalDist_triangle (hf : IsSecondOrderField f P) (r s t : T) :
     canonicalDist f P r t ≤ canonicalDist f P r s + canonicalDist f P s t := by
   simpa only [hf.canonicalDist_eq_dist] using dist_triangle _ _ _
 
-/-- The pseudometric space structure on the index set of a second-order field given by its
-canonical distance. This is a `def` rather than an instance, since it depends on `f` and `P`. -/
+/-- The pseudometric space structure on the index set of a second-order field given by its canonical
+distance. This is a def rather than an instance, since it depends on {lean}`f` and {lean}`P`. -/
 abbrev canonicalPseudoMetricSpace (hf : IsSecondOrderField f P) : PseudoMetricSpace T where
   dist := canonicalDist f P
   dist_self := canonicalDist_self f P
   dist_comm := canonicalDist_comm f P
   dist_triangle := hf.canonicalDist_triangle
 
-/-- The distance of `TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace` is the canonical
+/-- The distance of {name}`TauCeti.IsSecondOrderField.canonicalPseudoMetricSpace` is the canonical
 distance. -/
 theorem dist_eq_canonicalDist (hf : IsSecondOrderField f P) (s t : T) :
     letI := hf.canonicalPseudoMetricSpace
@@ -118,7 +125,7 @@ theorem dist_eq_canonicalDist (hf : IsSecondOrderField f P) (s t : T) :
 
 /-- Under a probability measure, the squared canonical distance of a second-order field is the
 variance of the increment plus the squared difference of the means:
-`d(s, t)² = Var(f s − f t) + (E f s − E f t)²`. -/
+$`d(s, t)^2 = \operatorname{Var}(f(s) - f(t)) + (E f(s) - E f(t))^2`. -/
 theorem canonicalDist_sq_eq_variance_add [IsProbabilityMeasure P] (hf : IsSecondOrderField f P)
     (s t : T) :
     canonicalDist f P s t ^ 2 = Var[f s - f t; P] + (P[f s] - P[f t]) ^ 2 := by
@@ -129,7 +136,8 @@ theorem canonicalDist_sq_eq_variance_add [IsProbabilityMeasure P] (hf : IsSecond
   ring
 
 /-- Under a probability measure, the squared canonical distance of a second-order field is
-`d(s, t)² = C(s, s) + C(t, t) − 2 C(s, t) + (E f s − E f t)²`, with `C` the covariance kernel. -/
+$`d(s, t)^2 = C(s, s) + C(t, t) - 2 C(s, t) + (E f s - E f t)^2`, with $`C` the covariance kernel.
+-/
 theorem canonicalDist_sq_eq_covariance_add [IsProbabilityMeasure P] (hf : IsSecondOrderField f P)
     (s t : T) :
     canonicalDist f P s t ^ 2 =
@@ -140,15 +148,15 @@ theorem canonicalDist_sq_eq_covariance_add [IsProbabilityMeasure P] (hf : IsSeco
 
 /-- For a second-order field under a probability measure and two indices with equal means, in
 particular for a centred field, the squared canonical distance is
-`d(s, t)² = C(s, s) + C(t, t) − 2 C(s, t)`, with `C` the covariance kernel. -/
+$`d(s, t)^2 = C(s, s) + C(t, t) - 2 C(s, t)`, with $`C` the covariance kernel. -/
 theorem canonicalDist_sq_of_integral_eq [IsProbabilityMeasure P] (hf : IsSecondOrderField f P)
     {s t : T} (hst : P[f s] = P[f t]) :
     canonicalDist f P s t ^ 2 = cov[f s, f s; P] + cov[f t, f t; P] - 2 * cov[f s, f t; P] := by
   rw [hf.canonicalDist_sq_eq_covariance_add, hst, sub_self]
   ring
 
-/-- Under a probability measure, the means of a second-order field are `1`-Lipschitz for the
-canonical distance: `|E f s − E f t| ≤ d(s, t)`. -/
+/-- Under a probability measure, the means of a second-order field are $`1`-Lipschitz for the
+canonical distance: $`|E f s - E f t| \le d(s, t)`. -/
 theorem abs_integral_sub_integral_le_canonicalDist [IsProbabilityMeasure P]
     (hf : IsSecondOrderField f P) (s t : T) :
     |P[f s] - P[f t]| ≤ canonicalDist f P s t := by

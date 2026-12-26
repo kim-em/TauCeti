@@ -9,16 +9,22 @@ public import Mathlib.MeasureTheory.Function.StronglyMeasurable.AEStronglyMeasur
 public import Mathlib.Probability.Process.Indistinguishable
 public import Mathlib.Topology.Metrizable.Basic
 public import Mathlib.Topology.Sequences
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Everywhere-continuous measurable versions of stochastic processes
 
-Raw filtrations (`MeasureTheory.Filtration.natural`) and pathwise hitting-time arguments on
-incomplete measurable spaces need fixed-time evaluations that are strongly measurable everywhere
-and sample paths continuous on every outcome. Over a separable Fréchet–Urysohn time index and
-pseudometrizable state space, `TauCeti.Probability.exists_stronglyMeasurable_continuous_indist` and
-`TauCeti.Probability.exists_stronglyMeasurable_continuous_eval_eq_indist` construct such
-indistinguishable versions (optionally pinning `Y t₀ ω = e₀` everywhere when `X t₀ =ᵐ[P] e₀`).
+Raw filtrations
+({name (scope := "Mathlib.Probability.Process.Filtration")}`MeasureTheory.Filtration.natural`) and
+pathwise hitting-time arguments on incomplete measurable spaces need fixed-time evaluations that are
+strongly measurable everywhere and sample paths continuous on every outcome. Over a separable
+Fréchet–Urysohn time index and pseudometrizable state space,
+{forward}`TauCeti.Probability.exists_stronglyMeasurable_continuous_indist` and
+{forward}`TauCeti.Probability.exists_stronglyMeasurable_continuous_eval_eq_indist` construct such
+indistinguishable versions (optionally pinning $`Y t_0 \omega = e_0` everywhere when $`X t_0 = e_0`
+$`P`-almost everywhere).
 -/
 
 public section
@@ -81,9 +87,10 @@ theorem exists_stronglyMeasurable_continuous_indist {X : ι → Ω → E}
     (Classical.arbitrary E) (.of_forall fun _ ↦ True.intro)
   exact ⟨Y, hYm, hYc, hYX⟩
 
-/-- An almost-surely continuous process with almost everywhere strongly measurable evaluations
-that almost surely takes `e₀` at `t₀` has an indistinguishable version that is strongly measurable
-at every time, continuous on every path, and equal to `e₀` at `t₀` on every path. -/
+/-- An almost-surely continuous process with almost everywhere strongly measurable evaluations that
+almost surely takes {lean}`e₀` at {lean}`t₀` has an indistinguishable version that is strongly
+measurable at every time, continuous on every path, and equal to {lean}`e₀` at {lean}`t₀` on every
+path. -/
 theorem exists_stronglyMeasurable_continuous_eval_eq_indist {X : ι → Ω → E}
     (hX : ∀ t, AEStronglyMeasurable (X t) P) (hc : ∀ᵐ ω ∂P, Continuous (X · ω)) (t₀ : ι) (e₀ : E)
     (h0 : ∀ᵐ ω ∂P, X t₀ ω = e₀) : ∃ Y : ι → Ω → E, (∀ t, StronglyMeasurable (Y t)) ∧

@@ -9,23 +9,26 @@ public import TauCeti.Probability.Process.IIDMixture.Basic
 public import TauCeti.Probability.Process.PathLaw.Mixture
 public import TauCeti.Probability.Kernel.Randomization
 
+set_option doc.verso true
+
 /-!
 # Uniform coding of mixtures of i.i.d. path laws
 
-Draw a probability measure `P` with law `π` and independently draw a sequence of uniform
-variables on the unit interval. Applying `unitIntervalCoding α P` coordinatewise realizes
-the mixture of the infinite powers of `P`. Retaining `P` as a coordinate realizes
-`iidMixtureLaw π id`; forgetting it gives `Measure.deFinettiBarycenter π`.
+Draw a probability measure $`P` with law $`\pi` and independently draw a sequence of uniform
+variables on the unit interval. Applying $`\operatorname{unitIntervalCoding}(\alpha, P)`
+coordinatewise realizes the mixture of the infinite powers of $`P`. Retaining $`P` as a coordinate
+realizes $`\operatorname{iidMixtureLaw}(\pi, \operatorname{id})`; forgetting it gives
+{name (full := MeasureTheory.Measure.deFinettiBarycenter)}`Measure.deFinettiBarycenter` of $`\pi`.
 
-These identities apply to an arbitrary measure `π` on probability measures, without a
-symmetry assumption or a probability assumption on `π`. The state space is nonempty and
+These identities apply to an arbitrary measure $`\pi` on probability measures, without a
+symmetry assumption or a probability assumption on $`\pi`. The state space is nonempty and
 standard Borel, as required by the canonical uniform coding map. They provide functional
 realizations of random product laws, including the joint law used in conditional-i.i.d.
 and array representations.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22, for
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22, for
   randomization by a uniform variable.
 -/
 
@@ -71,10 +74,10 @@ lemma measurable_coding_pair {ι κ : Type*} :
     (measurable_snd.comp (measurable_coding_single.comp
       (measurable_fst.prodMk (measurable_snd.comp measurable_snd))))
 
-/-- **Coding a mixing law, keeping the parameter.** Retaining the drawn probability measure as a
-coordinate, the same construction produces the canonical conditionally i.i.d. law `iidMixtureLaw`:
-the parameter is not merely a mixing representative of the coded sequence but its directing
-measure. -/
+/-- *Coding a mixing law, keeping the parameter.* Retaining the drawn probability measure as a
+coordinate, the same construction produces the canonical conditionally i.i.d. law
+{name}`iidMixtureLaw`: the parameter is not merely a mixing representative of the coded sequence but
+its directing measure. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.map_prod_unitIntervalCoding_eq_iidMixtureLaw
     (π : Measure (ProbabilityMeasure α)) :
@@ -84,8 +87,8 @@ theorem _root_.MeasureTheory.Measure.map_prod_unitIntervalCoding_eq_iidMixtureLa
   Measure.map_prod_infinitePi_eq_iidMixtureLaw _ (measurable_uncurry_unitIntervalCoding α)
     map_volume_unitIntervalCoding
 
-/-- **Coding a mixing law.** Drawing a probability measure from `π`, then coding an independent
-i.i.d. uniform sequence by it, produces the de Finetti barycenter of `π`. -/
+/-- *Coding a mixing law.* Drawing a probability measure from {lean}`π`, then coding an independent
+i.i.d. uniform sequence by it, produces the de Finetti barycenter of {lean}`π`. -/
 @[simp]
 theorem _root_.MeasureTheory.Measure.map_prod_unitIntervalCoding_eq_deFinettiBarycenter
     (π : Measure (ProbabilityMeasure α)) :

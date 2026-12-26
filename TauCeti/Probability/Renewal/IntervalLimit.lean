@@ -10,6 +10,8 @@ public import TauCeti.Probability.Renewal.Truncation
 public import TauCeti.Analysis.SumIntegralComparisons
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
 
+set_option doc.verso true
+
 /-!
 # Passing interval limits through monotone forcing
 
@@ -17,18 +19,18 @@ Convergence of interval masses implies convergence of convolution against monoto
 forcing truncated to a bounded age interval. The forcing may have jumps and need not
 have either sign. Uniform-mesh Darboux bounds preserve the half-open endpoint conventions
 even when the integrating measure has atoms. When the interval masses tend to zero, mere
-boundedness on `[0, A)` suffices without monotonicity or measurability. The measure need
+boundedness on $`[0, A)` suffices without monotonicity or measurability. The measure need
 only be finite on bounded intervals; it need not be a renewal measure.
 
 For a renewal measure, uniform tail truncation extends this to every nonnegative decreasing
 Lebesgue-integrable forcing function, and hence to every measurable, locally bounded solution
-of the renewal equation `g = h + g ∗ F`. This is the analytic transfer in the key renewal
+of the renewal equation $`g = h + g * F`. This is the analytic transfer in the key renewal
 theorem. The interval limit is an explicit hypothesis: this file does not establish
 Blackwell's theorem, nor infer a nonlattice renewal limit from the local bound alone.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI, the monotone-forcing approximation argument.
 -/
 
@@ -58,9 +60,9 @@ theorem tendsto_measureReal_Ioc_sub_of_tendsto_measureReal_Ioc
     rw [tsub_add_tsub_cancel hbt hab]
   simpa only [NNReal.coe_sub hab] using ((hlim (b - a)).comp ht).congr' he.symm
 
-/-- If the forward interval masses `μ.real (Ioc t (t + d))` converge to `r * d` for every
-`d`, convolution with a monotone forcing cut off at age `A` converges to
-`r` times its integral on `0..A`. The age cutoff is excluded and age zero is included.
+/-- If the forward interval masses {lean}`fun t d : ℝ≥0 => μ.real (Ioc t (t + d))` converge to
+$`r \cdot d` for every $`d`, convolution with a monotone forcing cut off at age {lean}`A` converges
+to {lean}`r` times its integral on $`[0, A]`. The age cutoff is excluded and age zero is included.
 No continuity, positivity or global integrability of the forcing is required. -/
 theorem tendsto_renewalConv_indicator_Iio_of_tendsto_measureReal_Ioc
     (μ : Measure ℝ≥0) [IsLocallyFiniteMeasure μ] {r : ℝ}
@@ -158,9 +160,10 @@ theorem tendsto_renewalConv_indicator_Iio_of_tendsto_measureReal_Ioc
       (hbounds n).2] with t ht hle
     exact hle.trans_lt ht
 
-/-- If the forward interval masses `μ.real (Ioc t (t + A))` tend to zero, convolution with any
-forcing function bounded on `[0, A)` and cut off at age `A` tends to zero at infinity. Neither
-monotonicity, measurability, nor any hypothesis at `A` is required. -/
+/-- If the forward interval masses {lean}`fun t : ℝ≥0 => μ.real (Ioc t (t + A))` tend to zero,
+convolution with any forcing function bounded on $`[0, A)` and cut off at age {lean}`A` tends to
+zero at infinity. Neither monotonicity, measurability, nor any hypothesis at {lean}`A` is required.
+-/
 theorem tendsto_renewalConv_indicator_Iio_of_tendsto_measureReal_Ioc_nhds_zero
     (μ : Measure ℝ≥0) [IsLocallyFiniteMeasure μ] {A : ℝ≥0}
     (hlim : Tendsto (fun t : ℝ≥0 ↦ μ.real (Ioc t (t + A))) atTop (𝓝 0))
@@ -185,7 +188,7 @@ theorem tendsto_renewalConv_indicator_Iio_of_tendsto_measureReal_Ioc_nhds_zero
   exact (hC _ hts).trans (le_max_left C 0)
 
 /-- The analytic implication from Blackwell interval limits to the key renewal limit.
-The nonlattice hypothesis and the identification of `r` must be supplied by the interval-limit
+The nonlattice hypothesis and the identification of {lean}`r` must be supplied by the interval-limit
 theorem; neither is assumed implicitly. Zero increments and infinite increment mean are allowed. -/
 theorem tendsto_renewalConv_of_tendsto_measureReal_Ioc
     (μ : Measure ℝ≥0) [IsProbabilityMeasure μ] (hμ : μ {0} < 1)
@@ -268,10 +271,11 @@ end MeasureTheory.Measure
 
 namespace TauCeti.Probability
 
-/-- For a probability measure `F` on `ℝ≥0` with `F {0} < 1` whose renewal measure satisfies
-Blackwell interval limits with rate `r`, and `h : ℝ≥0 → ℝ` nonnegative, nonincreasing, and
-Lebesgue-integrable, every measurable, locally bounded solution `g` of `g = h + g ∗ F` converges
-as `t → ∞` to `r * ∫ x in Ioi 0, h x.toNNReal`. -/
+/-- For a probability measure {lean}`F` on $`\mathbb{R}\ge0` with {lean}`F {0} < 1` whose renewal
+measure satisfies Blackwell interval limits with rate {lean}`r`, and
+$`h : \mathbb{R}\ge0 \to \mathbb{R}` nonnegative, nonincreasing, and Lebesgue-integrable, every
+measurable, locally bounded solution {lean}`g` of $`g = h + g * F` converges as $`t \to \infty` to
+{lean}`r * ∫ x in Ioi (0 : ℝ), h x.toNNReal`. -/
 theorem tendsto_of_eq_add_renewalConv_of_tendsto_measureReal_Ioc
     {F : Measure ℝ≥0} [IsProbabilityMeasure F] (hF : F {0} < 1) {r : ℝ}
     (hlim : ∀ d : ℝ≥0,

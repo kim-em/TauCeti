@@ -13,22 +13,24 @@ import TauCeti.Analysis.Matrix.HoffmanWielandt
 import TauCeti.Probability.Concentration.Poincare.Tensorization
 import TauCeti.Probability.Concentration.SubgaussianTail
 
+set_option doc.verso true
+
 /-!
 # Concentration of Wigner linear spectral statistics
 
 On the unscaled Hilbert space of upper-triangular Wigner coordinates, integrating a
-`K`-Lipschitz test against the empirical spectral measure is `√2 K / n`-Lipschitz.
-The factor `√2` accounts for the two matrix entries contributed by each strictly upper
-coordinate. A joint coordinate law with logarithmic Sobolev constant `C` therefore gives
-sub-Gaussian fluctuations with variance proxy `2 C K² / n²`.
+$`K`-Lipschitz test against the empirical spectral measure is $`\sqrt{2} K / n`-Lipschitz.
+The factor $`\sqrt{2}` accounts for the two matrix entries contributed by each strictly upper
+coordinate. A joint coordinate law with logarithmic Sobolev constant $`C` therefore gives
+sub-Gaussian fluctuations with variance proxy $`2 C K^2 / n^2`.
 
-The argument follows Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*,
-§2.3, especially Lemma 2.3.1 and Theorem 2.3.5. The logarithmic Sobolev hypothesis is on the
-joint law, so the concentration transfer also applies to dependent coordinates. For independent
-coordinates, tensorization (`MeasureTheory.Measure.LogSobolevInequality.piLp`) reduces it to the
-coordinate laws: if each of them satisfies the inequality with constant `C`, so does the joint
-law. This applies, for instance, to Gaussian coordinates
-(`TauCeti.Probability.logSobolevInequality_stdGaussian`).
+The argument follows Anderson, Guionnet and Zeitouni, _An Introduction to Random Matrices_, §2.3,
+especially Lemma 2.3.1 and Theorem 2.3.5. The logarithmic Sobolev hypothesis is on the joint law, so
+the concentration transfer also applies to dependent coordinates. For independent coordinates,
+tensorization ({name}`MeasureTheory.Measure.LogSobolevInequality.piLp`) reduces it to the coordinate
+laws: if each of them satisfies the inequality with constant $`C`, so does the joint law. This
+applies, for instance, to Gaussian coordinates
+({name (scope := "TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Multivariate")}`TauCeti.Probability.logSobolevInequality_stdGaussian`).
 -/
 
 public section
@@ -42,8 +44,8 @@ namespace TauCeti
 
 variable {n : ℕ} {K C : ℝ≥0} {f : ℝ → ℝ}
 
-/-- A `K`-Lipschitz test integrated against the empirical spectral measure of a normalized
-Wigner matrix is `√2 K / n`-Lipschitz in its unscaled Hilbert coordinates. -/
+/-- A {lean}`K`-Lipschitz test integrated against the empirical spectral measure of a normalized
+Wigner matrix is $`\sqrt{2} K / n`-Lipschitz in its unscaled Hilbert coordinates. -/
 theorem lipschitzWith_integral_spectralMeasure_wignerMatrixOfCoordinates [NeZero n] {E : Type*}
     [NormedAddCommGroup E] [NormedSpace ℝ E] {g : ℝ → E} (hg : LipschitzWith K g) :
     LipschitzWith (NNReal.sqrt 2 * K / n)
@@ -79,7 +81,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} [IsProbabilityMeasur
 
 /-- Under a logarithmic Sobolev inequality for the joint law of the unscaled Wigner
 coordinates, a centered Lipschitz spectral statistic is sub-Gaussian with variance proxy
-`2 C K² / n²`. -/
+$`2 C K^2 / n^2`. -/
 theorem hasSubgaussianMGF_integral_spectralMeasure_wignerMatrix [NeZero n]
     (hμ : μ.LogSobolevInequality C)
     (hcoords : HasLaw (fun ω ↦ WithLp.toLp 2 (wignerCoordinates ξ η n ω)) μ P)
@@ -105,7 +107,7 @@ theorem hasSubgaussianMGF_integral_spectralMeasure_wignerMatrix [NeZero n]
   simpa only [← hmean, Function.comp_def, WithLp.ofLp_toLp,
     ← wignerMatrix_eq_wignerMatrixOfCoordinates] using hsub'
 
-/-- A Lipschitz Wigner spectral statistic has a two-sided Gaussian tail at speed `n²`
+/-- A Lipschitz Wigner spectral statistic has a two-sided Gaussian tail at speed $`n^2`
 under the logarithmic Sobolev inequality for the joint coordinate law. -/
 theorem measureReal_abs_integral_spectralMeasure_wignerMatrix_sub_ge_le [NeZero n]
     (hμ : μ.LogSobolevInequality C)
@@ -124,7 +126,7 @@ theorem measureReal_abs_integral_spectralMeasure_wignerMatrix_sub_ge_le [NeZero 
   ring
 
 /-- If every upper-triangular coordinate law and every diagonal coordinate law satisfies the
-logarithmic Sobolev inequality with constant `C`, so does the product of these laws on the
+logarithmic Sobolev inequality with constant {lean}`C`, so does the product of these laws on the
 unscaled Hilbert space of Wigner coordinates. -/
 theorem logSobolevInequality_map_pi_wignerCoordinateMeasures
     {μo : FinStrictUpper n → Measure ℂ} {μd : Fin n → Measure ℝ}
@@ -144,10 +146,10 @@ theorem logSobolevInequality_map_pi_wignerCoordinateMeasures
   · simpa only [wignerCoordinateMeasures_inr] using hd i
 
 omit [IsProbabilityMeasure P] in
-/-- **Concentration of Wigner spectral statistics for independent coordinates.** If the
-coordinates of a Wigner matrix are independent and every coordinate law satisfies the
-logarithmic Sobolev inequality with constant `C`, a `K`-Lipschitz spectral statistic has a
-two-sided Gaussian tail at speed `n²`. The diagonal and upper-triangular laws may differ. -/
+/-- *Concentration of Wigner spectral statistics for independent coordinates.* If the coordinates of
+a Wigner matrix are independent and every coordinate law satisfies the logarithmic Sobolev
+inequality with constant {lean}`C`, a {lean}`K`-Lipschitz spectral statistic has a two-sided
+Gaussian tail at speed $`n^2`. The diagonal and upper-triangular laws may differ. -/
 theorem measureReal_abs_integral_spectralMeasure_wignerMatrix_sub_ge_le_of_iIndepFun [NeZero n]
     {μo : FinStrictUpper n → Measure ℂ} {μd : Fin n → Measure ℝ}
     (hξ : ∀ u, HasLaw (fun ω ↦ ξ u.toStrictUpper ω) (μo u) P)

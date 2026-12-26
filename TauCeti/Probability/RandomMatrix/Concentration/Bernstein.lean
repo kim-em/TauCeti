@@ -17,60 +17,66 @@ import TauCeti.Analysis.Matrix.Resolvent.HermitianDilation
 import TauCeti.LinearAlgebra.Matrix.PosSemidef
 import TauCeti.MeasureTheory.Integral.Bochner.Matrix
 import TauCeti.Probability.RandomMatrix.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix Bernstein inequality
 
-Let `X₁, …, X_m` be independent random Hermitian `d × d` matrices with mean zero and eigenvalues
-at most `b`, and let `σ²` bound `∑ₖ E Xₖ²` in the Loewner order. The matrix Bernstein inequality
-of Tropp bounds the largest eigenvalue of the sum:
+Let $`X_1, \ldots, X_m` be independent random Hermitian $`d \times d` matrices with mean zero and
+eigenvalues at most $`b`, and let $`\sigma^2` bound $`\sum_k \mathbb{E} X_k^2` in the Loewner order.
+The matrix Bernstein inequality of Tropp bounds the largest eigenvalue of the sum:
 
-`P(λ_max(∑ₖ Xₖ) ≥ t) ≤ d exp (-t² / (2 (σ² + b t / 3)))` for `t > 0`.
+$`P(\lambda_{\max}(\sum_k X_k) \ge t) \le d \exp(-t^2 / (2 (\sigma^2 + b t / 3)))` for $`t > 0`.
 
-Applied to `Xₖ` and `-Xₖ` when `‖Xₖ‖ ≤ L`, it bounds the Euclidean operator norm:
+Applied to $`X_k` and $`-X_k` when $`\|X_k\| \le L`, it bounds the Euclidean operator norm:
 
-`P(‖∑ₖ Xₖ‖ ≥ t) ≤ 2 d exp (-t² / (2 (v + L t / 3)))` with `v = ‖∑ₖ E Xₖ²‖`.
+$`P(\|\sum_k X_k\| \ge t) \le 2 d \exp(-t^2 / (2 (v + L t / 3)))` with $`v = \|\sum_k E X_k^2\|`.
 
-For independent random `d₁ × d₂` matrices `Zₖ` with mean zero and `‖Zₖ‖ ≤ L`, the Hermitian
-dilations `[[0, Zₖᴴ], [Zₖ, 0]]` are Hermitian of size `d₁ + d₂`, their squares are block diagonal
-with the Gram matrices `Zₖᴴ Zₖ` and `Zₖ Zₖᴴ`, and the largest eigenvalue of the dilation of
-`∑ₖ Zₖ` is `‖∑ₖ Zₖ‖`. The largest-eigenvalue bound therefore gives the rectangular inequality
+For independent random $`d_1 \times d_2` matrices $`Z_k` with mean zero and $`\|Z_k\| \le L`, the
+Hermitian dilations $`\begin{pmatrix} 0 & Z_k^H \\ Z_k & 0 \end{pmatrix}` are Hermitian of size
+$`d_1 + d_2`, their squares are block diagonal with the Gram matrices $`Z_k^H Z_k` and $`Z_k Z_k^H`,
+and the largest eigenvalue of the dilation of $`\sum_k Z_k` is $`\|\sum_k Z_k\|`. The
+largest-eigenvalue bound therefore gives the rectangular inequality
 
-`P(‖∑ₖ Zₖ‖ ≥ t) ≤ (d₁ + d₂) exp (-t² / (2 (v + L t / 3)))`
-with `v = max ‖∑ₖ E Zₖ Zₖᴴ‖ ‖∑ₖ E Zₖᴴ Zₖ‖`.
+$`P(\|\sum_k Z_k\| \ge t) \le (d_1 + d_2) \exp(-t^2 / (2 (v + L t / 3)))`
+with $`v = \max(\|\sum_k E Z_k Z_k^H\|, \|\sum_k E Z_k^H Z_k\|)`.
 
 The proof is the matrix Laplace transform method. The quadratic majorant of the exponential
-(`Matrix.IsHermitian.exp_smul_le_one_add_smul_add_smul_sq`) is integrated to
-`E exp (θ X) ≤ 1 + g(θ) E X² ≤ exp (g(θ) E X²)` with `g(θ) = θ² / (2 (1 - θ b / 3))`; the operator
-monotonicity of the logarithm turns this into the bound `log E exp (θ X) ≤ g(θ) E X²` on the matrix
-cumulant generating function; the master tail bound
-(`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`) and the monotonicity of
-the trace exponential give `P(λ_max ≥ t) ≤ d exp (g(θ) σ² - θ t)`; and `θ = t / (σ² + b t / 3)` is
-the choice of Bernstein.
+({name}`Matrix.IsHermitian.exp_smul_le_one_add_smul_add_smul_sq`) is integrated to
+$`E \exp(\theta X) \le 1 + g(\theta) E X^2 \le \exp(g(\theta) E X^2)` with
+$`g(\theta) = \theta^2 / (2 (1 - \theta b / 3))`; the operator monotonicity of the logarithm turns
+this into the bound $`\log E \exp(\theta X) \le g(\theta) E X^2` on the matrix cumulant generating
+function; the master tail bound
+({name}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`) and the monotonicity
+of the trace exponential give $`P(\lambda_{\max} \ge t) \le d \exp(g(\theta) \sigma^2 - \theta t)`;
+and $`\theta = t / (\sigma^2 + b t / 3)` is the choice of Bernstein.
 
-As in the master tail bound, `λ_max(Y) ≥ t` is written as the existence of an eigenvalue
-`x ∈ spectrum ℝ Y` with `t ≤ x`.
+As in the master tail bound, $`\lambda_{\max}(Y) \ge t` is written as the existence of an eigenvalue
+$`x \in \operatorname{spectrum}(\mathbb{R}, Y)` with $`t \le x`.
 
 ## Main results
 
-* `MeasureTheory.AEStronglyMeasurable.integral_exp_smul_le_one_add_smul`,
-  `MeasureTheory.AEStronglyMeasurable.cfc_log_integral_exp_smul_le_smul`: the Bernstein bounds on
-  the matrix moment and cumulant generating functions.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_of_integral_eq_zero`:
-  the tail bound for the largest eigenvalue in Laplace-transform form, for every admissible `θ`.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_bernstein`: the matrix
-  Bernstein inequality for the largest eigenvalue.
-* `ProbabilityTheory.iIndepFun.measureReal_le_norm_sum_le_bernstein`: the Hermitian matrix
+* {forward}`MeasureTheory.AEStronglyMeasurable.integral_exp_smul_le_one_add_smul`,
+  {forward}`MeasureTheory.AEStronglyMeasurable.cfc_log_integral_exp_smul_le_smul`: the Bernstein
+  bounds on the matrix moment and cumulant generating functions.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_of_integral_eq_zero`:
+  the tail bound for the largest eigenvalue in Laplace-transform form, for every admissible
+  $`\theta`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_bernstein`: the
+  matrix Bernstein inequality for the largest eigenvalue.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_le_norm_sum_le_bernstein`: the Hermitian matrix
   Bernstein inequality for the operator norm.
-* `MeasureTheory.Measure.matrix_bernstein`: the same for finitely many everywhere bounded
+* {forward}`MeasureTheory.Measure.matrix_bernstein`: the same for finitely many everywhere bounded
   measurable matrices, with entrywise expectations.
-* `ProbabilityTheory.iIndepFun.measureReal_le_norm_sum_le_bernstein_rectangular`: the
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_le_norm_sum_le_bernstein_rectangular`: the
   rectangular matrix Bernstein inequality.
 
 ## References
 
-* J. A. Tropp, *User-friendly tail bounds for sums of random matrices*, Foundations of
-  Computational Mathematics **12** (2012), 389–434, Theorem 1.4, Theorem 1.6, Lemma 6.7,
+* J. A. Tropp, _User-friendly tail bounds for sums of random matrices_, Foundations of
+  Computational Mathematics *12* (2012), 389–434, Theorem 1.4, Theorem 1.6, Lemma 6.7,
   Theorem 6.1 and §2.6 (Hermitian dilation).
 -/
 
@@ -91,9 +97,10 @@ attribute [local instance] Matrix.l2OpNormedAlgebraReal
 
 variable {𝕜 : Type*} [RCLike 𝕜] {X : Ω → Matrix n n 𝕜}
 
-/-- **The Bernstein moment generating function bound** (Tropp 2012, Lemma 6.7). For a random
-Hermitian matrix `X` with mean zero, integrable square and eigenvalues at most `b` almost surely,
-`E exp (θ X) ≤ 1 + (θ² / (2 (1 - θ b / 3))) E X²` for `0 ≤ θ` with `θ * b < 3`. -/
+/-- *The Bernstein moment generating function bound* (Tropp 2012, Lemma 6.7). For a random Hermitian
+matrix {lean}`X` with mean zero, integrable square and eigenvalues at most {lean}`b` almost surely,
+$`E \exp(\theta X) \le 1 + (\theta^2 / (2 (1 - \theta b / 3))) E X^2` for $`0 \le \theta` with
+$`\theta \cdot b < 3`. -/
 theorem integral_exp_smul_le_one_add_smul [IsProbabilityMeasure μ] (hXm : AEStronglyMeasurable X μ)
     (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian) (hX2 : Integrable (fun ω ↦ X ω * X ω) μ)
     (hmean : ∫ ω, X ω ∂μ = 0) {b θ : ℝ}
@@ -119,10 +126,11 @@ end RCLike
 
 variable {X : Ω → Matrix n n ℂ}
 
-/-- **The Bernstein cumulant bound** (Tropp 2012, Lemma 6.7). For a random Hermitian matrix `X`
-with mean zero, integrable square and eigenvalues at most `b` almost surely, the matrix cumulant
-generating function satisfies `log E exp (θ X) ≤ (θ² / (2 (1 - θ b / 3))) E X²` for `0 ≤ θ` with
-`θ * b < 3`. -/
+/-- *The Bernstein cumulant bound* (Tropp 2012, Lemma 6.7). For a random Hermitian matrix {lean}`X`
+with mean zero, integrable square and eigenvalues at most {lean}`b` almost surely, the matrix
+cumulant generating function satisfies
+$`\log E \exp(\theta X) \le (\theta^2 / (2 (1 - \theta b / 3))) E X^2` for $`0 \le \theta` with
+$`\theta \cdot b < 3`. -/
 theorem cfc_log_integral_exp_smul_le_smul [IsProbabilityMeasure μ] (hXm : AEStronglyMeasurable X μ)
     (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian) (hX2 : Integrable (fun ω ↦ X ω * X ω) μ)
     (hmean : ∫ ω, X ω ∂μ = 0) {b θ : ℝ}
@@ -159,11 +167,12 @@ namespace ProbabilityTheory.iIndepFun
 
 variable [IsProbabilityMeasure μ] {X : ι → Ω → Matrix n n ℂ}
 
-/-- **The matrix Bernstein bound in Laplace-transform form** (Tropp 2012, proof of Theorem 6.1).
-Let `Xᵢ` be independent random Hermitian `d × d` matrices with mean zero, integrable squares and
-eigenvalues at most `b`, and let `∑ᵢ E Xᵢ² ≤ σ2` in the Loewner order. Then for `0 < θ` with
-`θ * b < 3` and every `t`, the probability that `∑ᵢ Xᵢ` has an eigenvalue at least `t` is at most
-`d exp ((θ² / (2 (1 - θ b / 3))) σ2 - θ t)`. -/
+/-- *The matrix Bernstein bound in Laplace-transform form* (Tropp 2012, proof of Theorem 6.1). Let
+$`X_i` be independent random Hermitian $`d \times d` matrices with mean zero, integrable squares and
+eigenvalues at most {lean}`b`, and let $`\sum_i E X_i^2 \le \sigma_2` in the Loewner order. Then for
+$`0 < \theta` with $`\theta \cdot b < 3` and every {lean}`t`, the probability that $`\sum_i X_i` has
+an eigenvalue at least {lean}`t` is at most
+$`d \exp((\theta^2 / (2 (1 - \theta b / 3))) \sigma_2 - \theta t)`. -/
 theorem measureReal_exists_le_mem_spectrum_sum_le_of_integral_eq_zero (hind : iIndepFun X μ)
     (hXm : ∀ i, AEMeasurable (X i) μ) (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian)
     (hX2 : ∀ i, Integrable (fun ω ↦ X i ω * X i ω) μ) (hmean : ∀ i, ∫ ω, X i ω ∂μ = 0)
@@ -201,11 +210,11 @@ theorem measureReal_exists_le_mem_spectrum_sum_le_of_integral_eq_zero (hind : iI
     s t).trans
     (mul_le_mul_of_nonneg_left (hsa.re_trace_exp_le_of_le hle) (Real.exp_pos _).le)
 
-/-- **The matrix Bernstein inequality for the largest eigenvalue** (Tropp 2012, Theorem 6.1). Let
-`Xᵢ` be independent random Hermitian `d × d` matrices with mean zero, integrable squares and
-eigenvalues at most `b`, and let `∑ᵢ E Xᵢ² ≤ σ2` in the Loewner order. Then for `t > 0` the
-probability that `∑ᵢ Xᵢ` has an eigenvalue at least `t` is at most
-`d exp (-t² / (2 (σ2 + b t / 3)))`. -/
+/-- *The matrix Bernstein inequality for the largest eigenvalue* (Tropp 2012, Theorem 6.1). Let
+$`X_i` be independent random Hermitian $`d \times d` matrices with mean zero, integrable squares and
+eigenvalues at most {lean}`b`, and let $`\sum_i E X_i^2 \le \sigma_2` in the Loewner order. Then for
+$`t > 0` the probability that $`\sum_i X_i` has an eigenvalue at least {lean}`t` is at most
+$`d \exp(-t^2 / (2 (\sigma_2 + b t / 3)))`. -/
 theorem measureReal_exists_le_mem_spectrum_sum_le_bernstein (hind : iIndepFun X μ)
     (hXm : ∀ i, AEMeasurable (X i) μ) (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian)
     (hX2 : ∀ i, Integrable (fun ω ↦ X i ω * X i ω) μ) (hmean : ∀ i, ∫ ω, X i ω ∂μ = 0)
@@ -251,10 +260,11 @@ theorem measureReal_exists_le_mem_spectrum_sum_le_bernstein (hind : iIndepFun X 
     exact ge_of_tendsto hlim (eventually_mem_nhdsWithin.mono fun ε hε ↦
       key (add_pos_of_nonneg_of_pos hσ0 hε) (le_add_of_nonneg_right (le_of_lt hε)))
 
-/-- **The Hermitian matrix Bernstein inequality** (Tropp 2012, Theorem 1.4 applied to `±Xᵢ`). Let
-`Xᵢ` be independent random Hermitian `d × d` matrices with mean zero and `‖Xᵢ‖ ≤ L` almost surely,
-and let `v = ‖∑ᵢ E Xᵢ²‖`. Then for `t > 0` the Euclidean operator norm of `∑ᵢ Xᵢ` is at least `t`
-with probability at most `2 d exp (-t² / (2 (v + L t / 3)))`. -/
+/-- *The Hermitian matrix Bernstein inequality* (Tropp 2012, Theorem 1.4 applied to $`\pm X_i`). Let
+$`X_i` be independent random Hermitian $`d \times d` matrices with mean zero and $`\|X_i\| \le L`
+almost surely, and let $`v = \|\sum_i E X_i^2\|`. Then for $`t > 0` the Euclidean operator norm of
+$`\sum_i X_i` is at least {lean}`t` with probability at most $`2 d \exp (-t^2 / (2 (v + L t / 3)))`.
+-/
 theorem measureReal_le_norm_sum_le_bernstein (hind : iIndepFun X μ)
     (hXm : ∀ i, AEMeasurable (X i) μ) (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian)
     (hmean : ∀ i, ∫ ω, X i ω ∂μ = 0) {L : ℝ} (hXL : ∀ i, ∀ᵐ ω ∂μ, ‖X i ω‖ ≤ L)
@@ -311,9 +321,10 @@ theorem measureReal_le_norm_sum_le_bernstein (hind : iIndepFun X μ)
 
 omit [IsProbabilityMeasure μ] in
 open scoped Matrix in
-/-- The second moments of the Hermitian dilations `[[0, Zᵢᴴ], [Zᵢ, 0]]` of bounded random
-rectangular matrices are block diagonal with the Gram moments `E Zᵢᴴ Zᵢ` and `E Zᵢ Zᵢᴴ`, so their
-sum is at most `max ‖∑ᵢ E Zᵢ Zᵢᴴ‖ ‖∑ᵢ E Zᵢᴴ Zᵢ‖` times the identity. -/
+/-- The second moments of the Hermitian dilations
+$`\begin{pmatrix} 0 & Z_i^H \\ Z_i & 0 \end{pmatrix}` of bounded random rectangular matrices are
+block diagonal with the Gram moments $`E Z_i^H Z_i` and $`E Z_i Z_i^H`, so their sum is at most
+$`\max(\|\sum_i E Z_i Z_i^H\|, \|\sum_i E Z_i^H Z_i\|)` times the identity. -/
 private theorem sum_integral_fromBlocks_zero_conjTranspose_mul_self_le [IsFiniteMeasure μ]
     {m : Type*} [Fintype m] [DecidableEq m] {Z : ι → Ω → Matrix m n ℂ}
     (hZm : ∀ i, AEMeasurable (Z i) μ) {L : ℝ} (hZL : ∀ i, ∀ᵐ ω ∂μ, ‖Z i ω‖ ≤ L) (s : Finset ι) :
@@ -354,10 +365,11 @@ private theorem sum_integral_fromBlocks_zero_conjTranspose_mul_self_le [IsFinite
 
 omit [IsProbabilityMeasure μ] in
 open scoped Matrix in
-/-- **The rectangular matrix Bernstein inequality** (Tropp 2012, Theorem 1.6). Let `Zᵢ` be
-independent random complex `d₁ × d₂` matrices with mean zero and `‖Zᵢ‖ ≤ L` almost surely, and let
-`v = max ‖∑ᵢ E Zᵢ Zᵢᴴ‖ ‖∑ᵢ E Zᵢᴴ Zᵢ‖`. Then for `t > 0` the Euclidean operator norm of `∑ᵢ Zᵢ` is
-at least `t` with probability at most `(d₁ + d₂) exp (-t² / (2 (v + L t / 3)))`. -/
+/-- *The rectangular matrix Bernstein inequality* (Tropp 2012, Theorem 1.6). Let $`Z_i` be
+independent random complex $`d_1 \times d_2` matrices with mean zero and $`\|Z_i\| \le L` almost
+surely, and let $`v = \max(\|\sum_i E Z_i Z_i^H\|, \|\sum_i E Z_i^H Z_i\|)`. Then for $`t > 0` the
+Euclidean operator norm of $`\sum_i Z_i` is at least {lean}`t` with probability at most
+$`(d_1 + d_2) \exp (-t^2 / (2 (v + L t / 3)))`. -/
 theorem measureReal_le_norm_sum_le_bernstein_rectangular {m : Type*} [Fintype m] [DecidableEq m]
     {Z : ι → Ω → Matrix m n ℂ} (hind : iIndepFun Z μ) (hZm : ∀ i, AEMeasurable (Z i) μ)
     (hmean : ∀ i, ∫ ω, Z i ω ∂μ = 0) {L : ℝ} (hZL : ∀ i, ∀ᵐ ω ∂μ, ‖Z i ω‖ ≤ L)
@@ -411,10 +423,11 @@ end ProbabilityTheory.iIndepFun
 
 namespace MeasureTheory.Measure
 
-/-- **The Hermitian matrix Bernstein inequality** (Tropp 2012, Theorem 1.4 applied to `±Xₖ`), with
-entrywise expectations. For independent measurable random Hermitian `d × d` matrices `Xₖ` with
-entrywise mean zero and `‖Xₖ‖ ≤ L` everywhere, and `v = ‖∑ₖ E Xₖ²‖`, the Euclidean operator norm of
-`∑ₖ Xₖ` is at least `t > 0` with probability at most `2 d exp (-(t² / 2) / (v + L t / 3))`. -/
+/-- *The Hermitian matrix Bernstein inequality* (Tropp 2012, Theorem 1.4 applied to $`\pm X_k`),
+with entrywise expectations. For independent measurable random Hermitian $`d \times d` matrices
+$`X_k` with entrywise mean zero and $`\|X_k\| \le L` everywhere, and $`v = \|\sum_k E X_k^2\|`, the
+Euclidean operator norm of $`\sum_k X_k` is at least $`t > 0` with probability at most
+$`2 d \exp (-(t^2 / 2) / (v + L t / 3))`. -/
 theorem matrix_bernstein {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω) [IsProbabilityMeasure P]
     {d m : ℕ} (X : Fin m → Ω → Matrix (Fin d) (Fin d) ℂ) (hmeas : ∀ k, Measurable (X k))
     (hindep : iIndepFun X P) (hherm : ∀ k ω, (X k ω).IsHermitian)

@@ -7,41 +7,46 @@ module
 
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The topology of local convergence for laws of point processes
 
 This file sets up the topology in which infinite-volume Gibbs point processes
-in `ℝ^d` are studied.
+in $`\mathbb{R}^d` are studied.
 
-* `TauCeti.IsLocalBounded F`: a function `F` of point measures on `S` is measurable, bounded,
-  and depends only on the restriction of the point measure to some bounded measurable set.
-  Examples: constants (`TauCeti.isLocalBounded_const`), the indicator of `{γ | k ≤ γ(Δ)}` and the
-  truncated real-valued count `min(γ(Δ).toReal, M)` for a bounded measurable `Δ`
-  (`TauCeti.isLocalBounded_indicator_le_apply`, `TauCeti.isLocalBounded_min_apply`).
-  Here `γ(Δ).toReal` reads an infinite count as zero.
-* `TauCeti.lawLocalConvergence S`: the **topology of local convergence** on measures on point
-  measures, the coarsest topology making `P ↦ ∫ F dP` continuous for every bounded local `F`.
-  It is a definition, not an instance, to be used as a local instance or through the notation
-  `Continuous[t₁, t₂]`.
+* {forward}`TauCeti.IsLocalBounded` $`F`: a function $`F` of point measures on $`S` is measurable,
+  bounded, and depends only on the restriction of the point measure to some bounded measurable set.
+  Examples: constants ({forward}`TauCeti.isLocalBounded_const`), the indicator of
+  $`\{\gamma \mid k \le \gamma(\Delta)\}` and the truncated real-valued count
+  $`\min(\gamma(\Delta).\operatorname{toReal}, M)` for a bounded measurable $`\Delta`
+  ({forward}`TauCeti.isLocalBounded_indicator_le_apply`,
+  {forward}`TauCeti.isLocalBounded_min_apply`). Here $`\operatorname{toReal}(\gamma(\Delta))` reads
+  an infinite count as zero.
+* {forward}`TauCeti.lawLocalConvergence` $`S`: the *topology of local convergence* on measures on
+  point measures, the coarsest topology making $`P \mapsto \int F \, dP` continuous for every
+  bounded local $`F`. It is a definition, not an instance, to be used as a local instance or through
+  the notation {lit}`Continuous[t₁, t₂]`.
 
 ## Main results
 
-* `TauCeti.continuous_integral_lawLocalConvergence`: for a bounded local `F`, `P ↦ ∫ F dP` is
-  continuous for the topology of local convergence.
-* `TauCeti.tendsto_lawLocalConvergence_iff`: convergence for the topology of local convergence
-  is convergence of `∫ F dP` for every bounded local `F`.
-* `TauCeti.isClosed_setOf_isProbabilityMeasure_lawLocalConvergence`: the probability measures
-  form a closed set for the topology of local convergence.
+* {forward}`TauCeti.continuous_integral_lawLocalConvergence`: for a bounded local $`F`,
+  $`P \mapsto \int F \, dP` is continuous for the topology of local convergence.
+* {forward}`TauCeti.tendsto_lawLocalConvergence_iff`: convergence for the topology of local
+  convergence is convergence of $`\int F \, dP` for every bounded local $`F`.
+* {forward}`TauCeti.isClosed_setOf_isProbabilityMeasure_lawLocalConvergence`: the probability
+  measures form a closed set for the topology of local convergence.
 
 The finite configuration of the atoms of a measure in a window is
-`MeasureTheory.Measure.localConfig`.
+{name}`MeasureTheory.Measure.localConfig`.
 
 ## References
 
-* D. Dereudre, *Introduction to the theory of Gibbs point processes*, in *Stochastic Geometry*,
+* D. Dereudre, _Introduction to the theory of Gibbs point processes_, in _Stochastic Geometry_,
   Lecture Notes in Mathematics 2237, Springer, 2019, Definition 5.6, p. 195.
-* H.-O. Georgii, *Gibbs Measures and Phase Transitions*, 2nd ed., de Gruyter, 2011,
+* H.-O. Georgii, _Gibbs Measures and Phase Transitions_, 2nd ed., de Gruyter, 2011,
   Definition (4.2), p. 59.
 -/
 
@@ -61,8 +66,9 @@ section Local
 variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S] [Bornology S]
   {F : PointMeasure S → ℝ}
 
-/-- A function `F` of point measures on `S` is **bounded local** if it is measurable, bounded,
-and depends only on the restriction of the point measure to some bounded measurable set `Δ`. -/
+/-- A function {lean}`F` of point measures on {lean}`S` is *bounded local* if it is measurable,
+bounded, and depends only on the restriction of the point measure to some bounded measurable set
+$`\Delta`. -/
 def IsLocalBounded (F : PointMeasure S → ℝ) : Prop :=
   Measurable F ∧ (∃ C : ℝ, ∀ γ, |F γ| ≤ C) ∧
     ∃ Δ : Set S, Bornology.IsBounded Δ ∧ MeasurableSet Δ ∧
@@ -111,8 +117,9 @@ theorem isLocalBounded_comp_apply {Δ : Set S} (hΔb : Bornology.IsBounded Δ)
     ⟨C, fun γ ↦ hC _⟩, Δ, hΔb, hΔ, fun γ γ' h ↦ congrArg g ?_⟩
   rw [← Measure.restrict_apply_self, h, Measure.restrict_apply_self]
 
-/-- For a bounded measurable `Δ` and `k ∈ [0, ∞]`, the indicator of the event `k ≤ γ(Δ)` that
-`Δ` holds at least `k` points, counted with multiplicity, is bounded local. -/
+/-- For a bounded measurable {lean}`Δ` and $`k \in [0, \infty]`, the indicator of the event
+$`k \le \gamma(\Delta)` that {lean}`Δ` holds at least {lean}`k` points, counted with multiplicity,
+is bounded local. -/
 theorem isLocalBounded_indicator_le_apply {Δ : Set S} (hΔb : Bornology.IsBounded Δ)
     (hΔ : MeasurableSet Δ) (k : ℝ≥0∞) :
     IsLocalBounded ({γ : PointMeasure S | k ≤ (γ : Measure S) Δ}.indicator 1) := by
@@ -120,9 +127,9 @@ theorem isLocalBounded_indicator_le_apply {Δ : Set S} (hΔb : Bornology.IsBound
     (measurable_one.indicator (measurableSet_le measurable_const measurable_id))
   exact ⟨1, fun t ↦ by by_cases ht : k ≤ t <;> simp [ht]⟩
 
-/-- For a bounded measurable `Δ` and a real `M`, the function `min(γ(Δ).toReal, M)` is bounded
-local. The real-valued count reads an infinite count as zero; for `M < 0` the function is
-constant with value `M`. -/
+/-- For a bounded measurable {lean}`Δ` and a real {lean}`M`, the function
+$`\min(\gamma(\Delta).\operatorname{toReal}, M)` is bounded local. The real-valued count reads an
+infinite count as zero; for $`M < 0` the function is constant with value {lean}`M`. -/
 theorem isLocalBounded_min_apply {Δ : Set S} (hΔb : Bornology.IsBounded Δ)
     (hΔ : MeasurableSet Δ) (M : ℝ) :
     IsLocalBounded fun γ : PointMeasure S ↦ min ((γ : Measure S) Δ).toReal M := by
@@ -139,9 +146,9 @@ section Topology
 
 variable (S : Type*) [TopologicalSpace S] [MeasurableSpace S] [Bornology S]
 
-/-- The **topology of local convergence** on measures on point measures: the coarsest topology
-for which `P ↦ ∫ F dP` is continuous for every bounded local function `F`. It is a definition,
-not an instance, since it differs from the weak topology. -/
+/-- The *topology of local convergence* on measures on point measures: the coarsest topology for
+which $`P \mapsto \int F \, dP` is continuous for every bounded local function $`F`. It is a
+definition, not an instance, since it differs from the weak topology. -/
 @[instance_reducible]
 def lawLocalConvergence : TopologicalSpace (Measure (PointMeasure S)) :=
   ⨅ (F : PointMeasure S → ℝ) (_ : IsLocalBounded F),
@@ -154,23 +161,24 @@ theorem lawLocalConvergence_def : lawLocalConvergence S =
       TopologicalSpace.induced (fun P : Measure (PointMeasure S) ↦ ∫ γ, F γ ∂P) inferInstance :=
   (rfl)
 
-/-- For a bounded local `F`, the map `P ↦ ∫ F dP` is continuous for the topology of local
-convergence. -/
+/-- For a bounded local {lean}`F`, the map $`P \mapsto \int F \, dP` is continuous for the topology
+of local convergence. -/
 theorem continuous_integral_lawLocalConvergence {F : PointMeasure S → ℝ}
     (hF : IsLocalBounded F) :
     Continuous[lawLocalConvergence S, _] fun P : Measure (PointMeasure S) ↦ ∫ γ, F γ ∂P :=
   continuous_iInf_dom (i := F) (continuous_iInf_dom (i := hF) continuous_induced_dom)
 
 /-- A map into measures on point measures is continuous for the topology of local convergence
-exactly when its compositions with `P ↦ ∫ F dP` are continuous for every bounded local `F`. -/
+exactly when its compositions with $`P \mapsto \int F \, dP` are continuous for every bounded local
+$`F`. -/
 theorem continuous_lawLocalConvergence_iff {X : Type*} [TopologicalSpace X]
     {u : X → Measure (PointMeasure S)} :
     Continuous[_, lawLocalConvergence S] u ↔
       ∀ F : PointMeasure S → ℝ, IsLocalBounded F → Continuous fun x ↦ ∫ γ, F γ ∂(u x) := by
   simp only [continuous_iInf_rng, continuous_induced_rng, Function.comp_def]
 
-/-- **Convergence for the topology of local convergence**: `u` tends to `P` exactly when
-`∫ F d(u i)` tends to `∫ F dP` for every bounded local `F`. -/
+/-- *Convergence for the topology of local convergence*: {lean}`u` tends to {lean}`P` exactly when
+$`\int F \, d(u(i))` tends to $`\int F \, dP` for every bounded local $`F`. -/
 theorem tendsto_lawLocalConvergence_iff {ι : Type*} {l : Filter ι}
     {u : ι → Measure (PointMeasure S)} {P : Measure (PointMeasure S)} :
     Tendsto u l (@nhds _ (lawLocalConvergence S) P) ↔
@@ -179,7 +187,7 @@ theorem tendsto_lawLocalConvergence_iff {ι : Type*} {l : Filter ι}
   simp only [nhds_iInf, tendsto_iInf, nhds_induced, tendsto_comap_iff, Function.comp_def]
 
 /-- The probability measures on point measures form a closed set for the topology of local
-convergence: they are the measures `P` with `∫ 1 dP = 1`. -/
+convergence: they are the measures $`P` with $`\int 1 \, dP = 1`. -/
 theorem isClosed_setOf_isProbabilityMeasure_lawLocalConvergence :
     IsClosed[lawLocalConvergence S] {P : Measure (PointMeasure S) | IsProbabilityMeasure P} := by
   have h : {P : Measure (PointMeasure S) | IsProbabilityMeasure P} =

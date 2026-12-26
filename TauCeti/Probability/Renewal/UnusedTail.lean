@@ -9,10 +9,12 @@ public import TauCeti.Probability.Renewal.Excess.Basic
 public import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.MeasureTheory.Measure.Restrict
 
+set_option doc.verso true
+
 /-!
 # Unused increments at a renewal observation time
 
-At time `t`, increment `T (renewalCountNat T t)` straddles the observation time.
+At time $`t`, increment $`T(\operatorname{renewalCountNat}(T, t))` straddles the observation time.
 The increments strictly after it still have their original independent product law.
 This remains true after restricting to any event determined by the count and all
 increments through the straddling increment. In particular the unused tail is
@@ -24,7 +26,7 @@ null slices are handled by unnormalized restricted measures.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_,
   vol. II, second edition (1971), Chapters I and XI.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0}
 
-/-- The infinite sequence of unused increments strictly after the increment straddling `t`.
+/-- The infinite sequence of unused increments strictly after the increment straddling {lean}`t`.
 Its zeroth coordinate is the increment following the straddling one. -/
 def renewalUnusedTail (T : ℕ → Ω → ℝ≥0) (t : ℝ≥0) (ω : Ω) (k : ℕ) : ℝ≥0 :=
   T (renewalCountNat T t ω + 1 + k) ω

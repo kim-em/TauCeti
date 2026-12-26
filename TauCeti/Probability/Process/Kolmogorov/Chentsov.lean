@@ -14,44 +14,51 @@ import TauCeti.Probability.Process.Kolmogorov.Edges
 import TauCeti.Topology.Instances.NNRat
 import TauCeti.Topology.Instances.NNReal.Dyadic.Grid
 import TauCeti.Topology.Instances.NNReal.Dyadic.Holder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-dimensional Kolmogorov–Chentsov continuous modification theorem
 
-Given a stochastic process `X` indexed by nonnegative times (`ℚ≥0` or `ℝ≥0`) with values in a
-complete extended metric Borel space `E` and satisfying a local Kolmogorov moment bound of
-exponents `p > 0` and `q > 1` on each compact horizon `[0, N]`,
-`∫⁻ ω, edist (X s ω) (X t ω) ^ p ∂P ≤ M N * edist s t ^ q`, this file constructs a process
-`Y : ℝ≥0 → Ω → E` such that:
+Given a stochastic process $`X` indexed by nonnegative times ($`\mathbb{Q}\ge0` or
+$`\mathbb{R}\ge0`) with values in a complete extended metric Borel space $`E` and satisfying a local
+Kolmogorov moment bound of exponents $`p > 0` and $`q > 1` on each compact horizon $`[0, N]`,
+$`\int^{-} \operatorname{edist}(X(s, \omega), X(t, \omega))^p \, dP(\omega) \le M(N) \cdot \operatorname{edist}(s, t)^q`,
+this file constructs a process $`Y : \mathbb{R}\ge0 \to \Omega \to E` such that:
 
-* each coordinate `Y t` is Borel measurable;
-* every sample path `t ↦ Y t ω` is continuous;
-* `Y` agrees almost everywhere with `X` at each time;
-* every sample path `t ↦ Y t ω` is simultaneously `γ`-Hölder continuous on `Iic T` for all
-  `γ : ℝ≥0` with `(γ : ℝ) < (q - 1) / p` and all `T : ℝ≥0`.
+* each coordinate $`Y(t)` is Borel measurable;
+* every sample path $`t \mapsto Y t \omega` is continuous;
+* $`Y` agrees almost everywhere with $`X` at each time;
+* every sample path $`t \mapsto Y t \omega` is simultaneously $`\gamma`-Hölder continuous on
+  {name}`Set.Iic` of $`T` for all $`\gamma : \mathbb{R}\ge0` with
+  $`(\gamma : \mathbb{R}) < (q - 1) / p` and all $`T : \mathbb{R}\ge0`.
 
-No finiteness or completeness hypothesis on `P` and no separability hypothesis on `E` is required.
-The construction builds on Mathlib's `ProbabilityTheory.IsKolmogorovProcess` and
-`IsAEKolmogorovProcess` together with `TauCeti.Probability.Process.Kolmogorov.Edges`,
-`TauCeti.Topology.Instances.NNReal.Dyadic.Grid`, and
-`TauCeti.Topology.Instances.NNReal.Dyadic.Holder`.
+No finiteness or completeness hypothesis on $`P` and no separability hypothesis on $`E` is required.
+The construction builds on Mathlib's {name}`ProbabilityTheory.IsKolmogorovProcess` and
+{name}`ProbabilityTheory.IsAEKolmogorovProcess` together with
+{module}`TauCeti.Probability.Process.Kolmogorov.Edges`,
+{module}`TauCeti.Topology.Instances.NNReal.Dyadic.Grid`, and
+{module}`TauCeti.Topology.Instances.NNReal.Dyadic.Holder`.
 
 ## Main results
 
-* `TauCeti.exists_continuous_extension_of_nnrat`: extends a process on `ℚ≥0` satisfying local
-  Kolmogorov bounds to an all-paths continuous, coordinatewise measurable, locally Hölder process
-  on `ℝ≥0`.
-* `TauCeti.exists_continuous_modification_of_local_isAEKolmogorovProcess`: local
-  Kolmogorov–Chentsov modification theorem on `ℝ≥0` for locally `IsAEKolmogorovProcess` processes.
-* `ProbabilityTheory.IsKolmogorovProcess.exists_continuous_modification` and
-  `ProbabilityTheory.IsAEKolmogorovProcess.exists_continuous_modification`: global specializations.
+* {forward}`TauCeti.exists_continuous_extension_of_nnrat`: extends a process on $`\mathbb{Q}\ge0`
+  satisfying local Kolmogorov bounds to an all-paths continuous, coordinatewise measurable, locally
+  Hölder process on $`\mathbb{R}\ge0`.
+* {forward}`TauCeti.exists_continuous_modification_of_local_isAEKolmogorovProcess`: local
+  Kolmogorov–Chentsov modification theorem on $`\mathbb{R}\ge0` for locally
+  {name}`ProbabilityTheory.IsAEKolmogorovProcess` processes.
+* {forward}`ProbabilityTheory.IsKolmogorovProcess.exists_continuous_modification` and
+  {forward}`ProbabilityTheory.IsAEKolmogorovProcess.exists_continuous_modification`: global
+  specializations.
 
 ## References
 
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Springer, 2021, Theorem 4.23.
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, 2nd ed., Springer, 1991,
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Springer, 2021, Theorem 4.23.
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, 2nd ed., Springer, 1991,
   Theorem 2.2.8.
-* D. Revuz, M. Yor, *Continuous Martingales and Brownian Motion*, 3rd ed., Springer, 1999,
+* D. Revuz, M. Yor, _Continuous Martingales and Brownian Motion_, 3rd ed., Springer, 1999,
   Theorem I.2.1.
 -/
 
@@ -66,8 +73,8 @@ namespace TauCeti
 
 section StochasticExtension
 
-/-- The measurable event on which every adjacent dyadic increment in `[0, N]` at every level `n`
-is bounded by `K * (2⁻ⁿ) ^ γ` for some `K : ℕ`. -/
+/-- The measurable event on which every adjacent dyadic increment in $`[0, N]` at every level $`n`
+is bounded by $`K \cdot (2^{-n})^{\gamma}` for some $`K : \mathbb{N}`. -/
 private def goodDyadicEvent {Ω E : Type*} [PseudoEMetricSpace E] (X : ℚ≥0 → Ω → E)
     (N : ℕ) (γ : ℝ≥0) : Set Ω :=
   ⋃ K : ℕ, ⋂ n : ℕ, ⋂ k : Fin (N * 2 ^ n),
@@ -82,8 +89,8 @@ private lemma measurableSet_goodDyadicEvent {Ω E : Type*} {_ : MeasurableSpace 
   MeasurableSet.iUnion fun _ ↦ MeasurableSet.iInter fun _ ↦ MeasurableSet.iInter fun _ ↦
     measurableSet_le (hedist _ _) measurable_const
 
-/-- Via `IsAEKolmogorovProcess.ae_exists_edist_le_mul_pow_rpow`, almost every sample path belongs
-to `goodDyadicEvent X N γ` whenever `(γ : ℝ) < (q - 1) / p`. -/
+/-- Via {name}`IsAEKolmogorovProcess.ae_exists_edist_le_mul_pow_rpow`, almost every sample path
+belongs to {lean}`goodDyadicEvent X N γ` whenever $`(\gamma : \mathbb{R}) < (q - 1) / p`. -/
 private lemma ae_mem_goodDyadicEvent {Ω E : Type*} {_ : MeasurableSpace Ω}
     [PseudoEMetricSpace E] {P : Measure Ω} {X : ℚ≥0 → Ω → E} {p q : ℝ} {M : ℝ≥0} {N : ℕ}
     {γ : ℝ≥0} (hγ : (γ : ℝ) < (q - 1) / p)
@@ -117,8 +124,8 @@ private lemma ae_mem_goodDyadicEvent {Ω E : Type*} {_ : MeasurableSpace Ω}
   simp only [ENNReal.coe_inv two_ne_zero, ENNReal.coe_ofNat] at hKi
   exact hKi.trans (by gcongr)
 
-/-- On `goodDyadicEvent X N γ`, the rational path `r ↦ X r ω` extends from dyadic rationals in
-`[0, N]` to a `γ`-Hölder map on `Iic (N : ℝ≥0)`. -/
+/-- On {lean}`goodDyadicEvent X N γ`, the rational path $`r \mapsto X r \omega` extends from dyadic
+rationals in $`[0, N]` to a {lean}`γ`-Hölder map on {lean}`Iic (N : ℝ≥0)`. -/
 private lemma exists_holderWith_Iic_of_mem_goodDyadicEvent {Ω E : Type*}
     [EMetricSpace E] [CompleteSpace E] {X : ℚ≥0 → Ω → E} {ω : Ω} {N : ℕ} {γ : ℝ≥0}
     (hγ_pos : 0 < γ) (hω : ω ∈ goodDyadicEvent X N γ) :
@@ -131,7 +138,8 @@ private lemma exists_holderWith_Iic_of_mem_goodDyadicEvent {Ω E : Type*}
     hγ_pos fun l k hk ↦ ?_
   simpa using mem_iInter.mp (mem_iInter.mp hK l) ⟨k, hk⟩
 
-/-- Canonical pathwise dyadic limit on `G`, equal to the constant path `X 0 ω` outside `G`. -/
+/-- Canonical pathwise dyadic limit on {lean}`G`, equal to the constant path {lean}`X 0 ω` outside
+{lean}`G`. -/
 private def dyadicExtension {Ω E : Type*} [TopologicalSpace E] (X : ℚ≥0 → Ω → E)
     (G : Set Ω) [DecidablePred (· ∈ G)] (t : ℝ≥0) (ω : Ω) : E :=
   letI : Nonempty E := ⟨X 0 ω⟩
@@ -155,8 +163,8 @@ private lemma dyadicExtension_eq_of_notMem {Ω E : Type*} [TopologicalSpace E] [
   let : Nonempty E := ⟨X 0 ω⟩
   exact (tendsto_const_nhds.congr fun _ ↦ by simp [hω]).limUnder_eq
 
-/-- On `G`, the dyadic approximations `X (approxDyadicNNRat n t) ω` converge to
-`dyadicExtension X G t ω`. -/
+/-- On {lean}`G`, the dyadic approximations $`X(\operatorname{approxDyadicNNRat}(n, t), \omega)`
+converge to {lean}`dyadicExtension X G t ω`. -/
 private lemma tendsto_approxDyadicNNRat_dyadicExtension_of_mem {Ω E : Type*}
     [EMetricSpace E] [CompleteSpace E] {X : ℚ≥0 → Ω → E} {γ₀ : ℝ≥0} (hγ₀_pos : 0 < γ₀)
     {G : Set Ω} [DecidablePred (· ∈ G)]
@@ -209,7 +217,8 @@ private lemma continuous_dyadicExtension {Ω E : Type*}
     rw [hconst]
     exact continuous_const
 
-/-- For any rational time `r : ℚ≥0`, `dyadicExtension X G r` agrees almost everywhere with `X r`. -/
+/-- For any rational time $`r : \mathbb{Q}\ge0`, {lean}`dyadicExtension X G r` agrees almost
+everywhere with {lean}`X r`. -/
 private lemma ae_eq_dyadicExtension_of_nnrat {Ω E : Type*} {_ : MeasurableSpace Ω}
     [EMetricSpace E] [CompleteSpace E] {P : Measure Ω} {X : ℚ≥0 → Ω → E}
     {p q : ℝ} {M : ℕ → ℝ≥0} {γ₀ : ℝ≥0} (hγ₀_pos : 0 < γ₀)
@@ -232,9 +241,10 @@ private lemma ae_eq_dyadicExtension_of_nnrat {Ω E : Type*} {_ : MeasurableSpace
   exact tendsto_nhds_unique
     (tendsto_approxDyadicNNRat_dyadicExtension_of_mem hγ₀_pos hG_sub hω r) hX_tend
 
-/-- Every sample path of `dyadicExtension X G` is simultaneously `γ`-Hölder on `Iic T` for all
-`γ < (q - 1) / p` and all `T : ℝ≥0`, provided `G` intersects `goodDyadicEvent X N (γSeq k)` for a
-cofinal sequence `γSeq k ↑ (q - 1) / p`. -/
+/-- Every sample path of {lean}`dyadicExtension X G` is simultaneously {lean}`γ`-Hölder on
+{lean}`Iic T` for all $`\gamma < (q - 1) / p` and all $`T : \mathbb{R}\ge0`, provided {lean}`G`
+intersects {name}`goodDyadicEvent` {lean}`X` $`N` ({lean}`γSeq` $`k`) for a cofinal sequence
+$`\gamma\mathrm{Seq}(k) \uparrow (q - 1) / p`. -/
 private lemma exists_holderOnWith_dyadicExtension {Ω E : Type*}
     [EMetricSpace E] [CompleteSpace E] {X : ℚ≥0 → Ω → E} {γSeq : ℕ → ℝ≥0}
     (hγSeq_pos : ∀ k, 0 < γSeq k) {α : ℝ}
@@ -271,16 +281,18 @@ private lemma exists_holderOnWith_dyadicExtension {Ω E : Type*}
     rw [dyadicExtension_eq_of_notMem hω s, dyadicExtension_eq_of_notMem hω t, edist_self]
     exact zero_le
 
-/-- **Kolmogorov–Chentsov extension from nonnegative rational times.** Let `X : ℚ≥0 → Ω → E` take
-values in a complete extended metric Borel space `E`, with Borel-measurable pair evaluations and a
-local Kolmogorov bound of exponents `p > 0` and `q > 1` on each bounded horizon `[0, N]`. Then `X`
-extends to a process `Y : ℝ≥0 → Ω → E` such that:
+/-- *Kolmogorov–Chentsov extension from nonnegative rational times.* Let
+$`X : \mathbb{Q}\ge0 \to \Omega \to E` take values in a complete extended metric Borel space
+{lean}`E`, with Borel-measurable pair evaluations and a local Kolmogorov bound of exponents $`p > 0`
+and $`q > 1` on each bounded horizon $`[0, N]`. Then {lean}`X` extends to a process
+$`Y : \mathbb{R}\ge0 \to \Omega \to E` such that:
 
-1. `Y t` is Borel measurable for every `t : ℝ≥0`;
-2. `t ↦ Y t ω` is continuous for *every* `ω : Ω`;
-3. `Y r =ᵐ[P] X r` for every `r : ℚ≥0`;
-4. every path `t ↦ Y t ω` is simultaneously `γ`-Hölder continuous on `Iic T` for all `γ : ℝ≥0`
-   with `(γ : ℝ) < (q - 1) / p` and all `T : ℝ≥0`. -/
+1. $`Y(t)` is Borel measurable for every $`t : \mathbb{R}\ge0`;
+2. $`t \mapsto Y t \omega` is continuous for _every_ $`\omega : \Omega`;
+3. $`Y(r) = X(r)` $`P`-almost everywhere for every $`r : \mathbb{Q}\ge0`;
+4. every path $`t \mapsto Y t \omega` is simultaneously $`\gamma`-Hölder continuous on
+   {name}`Set.Iic` of $`T` for all $`\gamma : \mathbb{R}\ge0` with
+   $`(\gamma : \mathbb{R}) < (q - 1) / p` and all $`T : \mathbb{R}\ge0`. -/
 theorem exists_continuous_extension_of_nnrat {Ω E : Type*} {_ : MeasurableSpace Ω}
     [EMetricSpace E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
     {P : Measure Ω} {X : ℚ≥0 → Ω → E} {p q : ℝ} {M : ℕ → ℝ≥0}
@@ -335,8 +347,9 @@ theorem exists_continuous_extension_of_nnrat {Ω E : Type*} {_ : MeasurableSpace
     ae_eq_dyadicExtension_of_nnrat (hγSeq_pos 0) hG_ae (fun ω hω N ↦ hG_sub ω hω N 0) hX_loc,
     exists_holderOnWith_dyadicExtension hγSeq_pos hcofinal hG_sub⟩
 
-/-- Glue local `IsAEKolmogorovProcess` versions across horizons `N : ℕ` into a single rational-time
-process `X' : ℚ≥0 → Ω → E` with Borel-measurable pairs and the same local Kolmogorov bounds. -/
+/-- Glue local {name}`IsAEKolmogorovProcess` versions across horizons $`N : \mathbb{N}` into a
+single rational-time process $`X' : \mathbb{Q}\ge0 \to \Omega \to E` with Borel-measurable pairs and
+the same local Kolmogorov bounds. -/
 private lemma exists_nnrat_gluing_of_local_isAEKolmogorovProcess
     {Ω E : Type*} {_ : MeasurableSpace Ω} [Nonempty Ω] [EMetricSpace E]
     {P : Measure Ω} {X : ℝ≥0 → Ω → E} {p q : ℝ} {M : ℕ → ℝ≥0}
@@ -398,11 +411,13 @@ private lemma exists_nnrat_gluing_of_local_isAEKolmogorovProcess
     rw [lintegral_congr_ae hcongr]
     exact (hX N).kolmogorovCondition ⟨r, hr⟩ ⟨s, hs⟩
 
-/-- **Local one-dimensional Kolmogorov–Chentsov theorem on `ℝ≥0`.** If `X : ℝ≥0 → Ω → E` into a
-complete extended metric Borel space satisfies `IsAEKolmogorovProcess` on each compact horizon
-`Iic (N : ℝ≥0)` with exponents `p > 0` and `q > 1`, then `X` admits an all-paths continuous,
-coordinatewise measurable modification `Y` whose sample paths are all simultaneously `γ`-Hölder
-continuous on `Iic T` for every `γ : ℝ≥0` with `(γ : ℝ) < (q - 1) / p` and every `T : ℝ≥0`. -/
+/-- *Local one-dimensional Kolmogorov–Chentsov theorem on $`\mathbb{R}\ge0`.* If
+$`X : \mathbb{R}\ge0 \to \Omega \to E` into a complete extended metric Borel space satisfies
+{name}`IsAEKolmogorovProcess` on each compact horizon {forward_lean}`Iic (N : ℝ≥0)` with exponents
+$`p > 0` and $`q > 1`, then {lean}`X` admits an all-paths continuous, coordinatewise measurable
+modification $`Y` whose sample paths are all simultaneously $`\gamma`-Hölder continuous on
+{name}`Set.Iic` of $`T` for every $`\gamma : \mathbb{R}\ge0` with
+$`(\gamma : \mathbb{R}) < (q - 1) / p` and every $`T : \mathbb{R}\ge0`. -/
 theorem exists_continuous_modification_of_local_isAEKolmogorovProcess
     {Ω E : Type*} {_ : MeasurableSpace Ω}
     [EMetricSpace E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
@@ -443,7 +458,8 @@ end TauCeti
 
 namespace ProbabilityTheory
 
-/-- **One-dimensional Kolmogorov–Chentsov theorem** for `IsAEKolmogorovProcess` on `ℝ≥0`. -/
+/-- *One-dimensional Kolmogorov–Chentsov theorem* for {name}`IsAEKolmogorovProcess` on
+$`\mathbb{R}\ge0`. -/
 theorem IsAEKolmogorovProcess.exists_continuous_modification
     {Ω E : Type*} {_ : MeasurableSpace Ω}
     [EMetricSpace E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
@@ -464,7 +480,8 @@ theorem IsAEKolmogorovProcess.exists_continuous_modification
           q_pos := hX.q_pos },
         fun t ↦ hX.ae_eq_mk t.val⟩
 
-/-- **One-dimensional Kolmogorov–Chentsov theorem** for `IsKolmogorovProcess` on `ℝ≥0`. -/
+/-- *One-dimensional Kolmogorov–Chentsov theorem* for {name}`IsKolmogorovProcess` on
+$`\mathbb{R}\ge0`. -/
 theorem IsKolmogorovProcess.exists_continuous_modification
     {Ω E : Type*} {_ : MeasurableSpace Ω}
     [EMetricSpace E] [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]

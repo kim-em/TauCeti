@@ -19,68 +19,76 @@ import TauCeti.Probability.Moments.Variance
 import Mathlib.Analysis.Complex.ExponentialBounds
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure row distances of shifted matrices with i.i.d. entries
 
-Let `Y n` be an `(n + 1) × (n + 1)` array of independent entries with a common law `μ` on `ℂ`, of
-variance `v = ∫ ‖w - ∫ w dμ‖² dμ`, and let `A n = D n + (n + 1)^(-1/2) • Y n` for deterministic
-matrices `D n`, as in `Matrix.addInvSqrtCardSmulEntries`. The arrays of different sizes may be
-coupled arbitrarily. This file shows that almost surely, for all large `n` and every
-`k ≥ 2 ⌈(n + 1)^(7/8)⌉₊`, each of the first `n + 1 - k` rows of `A n` has distance at least
-`√v / 8 · √((k + 1) / (n + 1))` from the span of the other rows among them. By
-`Matrix.le_singularValues_rev_of_le_infDist_row_span` the singular values of `A n`, counted from
-the smallest, are then eventually at least `√v / 16 · (i + 1) / (n + 1)` from index
-`i ≥ 4 ⌈(n + 1)^(7/8)⌉₊` on.
+Let $`Y(n)` be an $`(n + 1) \times (n + 1)` array of independent entries with a common law $`\mu` on
+$`\mathbb{C}`, of variance $`v = \int \|w - \int w \, d\mu\|^2 \, d\mu`, and let
+$`A n = D n + (n + 1)^{-1/2} \cdot Y n` for deterministic matrices $`D(n)`, as in
+{name}`Matrix.addInvSqrtCardSmulEntries`. The arrays of different sizes may be coupled arbitrarily.
+This file shows that almost surely, for all large $`n` and every
+$`k \ge 2 \lceil(n + 1)^{7/8}\rceil_+`, each of the first $`n + 1 - k` rows of $`A(n)` has distance
+at least $`\sqrt{v} / 8 \cdot \sqrt{(k + 1) / (n + 1)}` from the span of the other rows among them.
+By {name}`Matrix.le_singularValues_rev_of_le_infDist_row_span` the singular values of $`A(n)`,
+counted from the smallest, are then eventually at least $`\sqrt{v} / 16 \cdot (i + 1) / (n + 1)`
+from index $`i \ge 4 \lceil(n + 1)^{7/8}\rceil_+` on.
 
-The row distances discharge the hypothesis `hrow` of `Matrix.log_tail_zero_of_row_distances`, and
-the intermediate singular values discharge the linear lower bound in the hypothesis `hbound` of
-`Matrix.log_tail_zero_of_singularValues_lower_bounds`. Since
-`(n + 1)^(7/8) log (n + 1) / (n + 1) → 0`, the only further input needed for the logarithmic tails
-at zero of the singular-value measures of `A n` to vanish, as Girko's hermitization requires, is
-a polynomial lower bound `(n + 1)^(-B)` on the least singular value. The file proves this
-reduction both for an almost-sure eventual bound and for a summable bound on the probabilities
+The row distances discharge the hypothesis hrow of {name}`Matrix.log_tail_zero_of_row_distances`,
+and the intermediate singular values discharge the linear lower bound in the hypothesis hbound of
+{name}`Matrix.log_tail_zero_of_singularValues_lower_bounds`. Since
+$`(n + 1)^{7/8} \log (n + 1) / (n + 1) \to 0`, the only further input needed for the logarithmic
+tails at zero of the singular-value measures of $`A(n)` to vanish, as Girko's hermitization
+requires, is a polynomial lower bound $`(n + 1)^{-B}` on the least singular value. The file proves
+this reduction both for an almost-sure eventual bound and for a summable bound on the probabilities
 that the least singular value is smaller, the form given by least-singular-value tail estimates.
 
-No moment of `μ` is assumed. If `‖w‖²` is not `μ`-integrable, the Bochner integral `v` is zero and
-the bounds are trivial; the content is for laws of finite nonzero variance.
+No moment of $`\mu` is assumed. If $`\|w\|^2` is not $`\mu`-integrable, the Bochner integral $`v` is
+zero and the bounds are trivial; the content is for laws of finite nonzero variance.
 
 ## Main results
 
-* `TauCeti.Probability.ae_eventually_le_infDist_row_span_addInvSqrtCardSmulEntries`: almost surely,
-  for all large `n` and every `k ≥ 2 ⌈(n + 1)^(7/8)⌉₊`, each of the first `n + 1 - k` rows of `A n`
-  is at distance at least `√v / 8 · √((k + 1) / (n + 1))` from the span of the other ones.
-* `TauCeti.Probability.ae_eventually_le_singularValues_rev_addInvSqrtCardSmulEntries`: almost
-  surely, for all large `n`, the singular value of `A n` at index `i` counted from the smallest is
-  at least `√v / 16 · (i + 1) / (n + 1)` whenever `i ≥ 4 ⌈(n + 1)^(7/8)⌉₊`.
-* `TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries`: if
-  `v > 0` and almost surely the least singular value of `A n` is eventually at least
-  `(n + 1)^(-B)`, then almost surely, for every `ε > 0` there is `a > 0` such that the integral
-  of `-log` over `(0, a)` against the singular-value measure of `A n` is eventually at most `ε`.
-* `ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries_of_measureReal_le`, in the
-  same namespace: the same conclusion when `v > 0` and the probability that the least singular
-  value of `A n` is less than `(n + 1)^(-B)` is eventually at most `b n` for a summable
-  sequence `b`.
+* {forward}`TauCeti.Probability.ae_eventually_le_infDist_row_span_addInvSqrtCardSmulEntries`: almost
+  surely, for all large $`n` and every $`k \ge 2 \lceil(n + 1)^{7/8}\rceil_+`, each of the first
+  $`n + 1 - k` rows of $`A(n)` is at distance at least
+  $`\sqrt{v} / 8 \cdot \sqrt{(k + 1) / (n + 1)}` from the span of the other ones.
+* {forward}`TauCeti.Probability.ae_eventually_le_singularValues_rev_addInvSqrtCardSmulEntries`:
+  almost surely, for all large $`n`, the singular value of $`A(n)` at index $`i` counted from the
+  smallest is at least $`\sqrt{v} / 16 \cdot (i + 1) / (n + 1)` whenever
+  $`i \ge 4 \lceil(n + 1)^{7/8}\rceil_+`.
+* {forward}`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries`: if
+  $`v > 0` and almost surely the least singular value of $`A(n)` is eventually at least
+  $`(n + 1)^{-B}`, then almost surely, for every $`\varepsilon > 0` there is $`a > 0` such that the
+  integral of $`-\log` over $`(0, a)` against the singular-value measure of $`A(n)` is eventually at
+  most $`\varepsilon`.
+* {forward (full := TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries_of_measureReal_le)}`ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries_of_measureReal_le`,
+  in the same namespace: the same conclusion when $`v > 0` and the probability that the least
+  singular value of $`A(n)` is less than $`(n + 1)^{-B}` is eventually at most $`b(n)` for a
+  summable sequence $`b`.
 
 ## Implementation notes
 
 For each size the bound
-`ProbabilityTheory.HasLaw.measureReal_exists_infDist_row_span_add_smul_lt_le_of_pi` is applied to
-the conditional law `μ[|S]` on the closed ball `S` of radius `R = (n + 1)^(1/8)` about the mean of
-`μ`, with deviation bound `2R`, `M + 1 = ⌈R ^ 7⌉₊` and `ε = 1/2`. Chebyshev's inequality gives
-`μ Sᶜ ≤ v / R²`, so the binomial term is at most `(e (n + 1) μ Sᶜ / (M + 1))^(M + 1)`, which is at
-most `2^(-(M + 1))`. The conditional variances tend to `v`
-(`MeasureTheory.MemLp.tendsto_integral_norm_sub_integral_sq_cond`), so the exponent of the
-concentration term is of order `v² R³`. Both terms are eventually at most `(n + 1)^(-4)`, the
-bad events have probabilities at most `3 / (n + 1)²`, and the Borel–Cantelli lemma concludes. The
-summation over the numbers of deleted rows and the passage to singular values follow the complex
-Ginibre case `TauCeti.Probability.ae_eventually_le_singularValues_rev_shifted_ginibreComplex`.
+{name}`ProbabilityTheory.HasLaw.measureReal_exists_infDist_row_span_add_smul_lt_le_of_pi` is applied
+to the conditional law $`\mu[|S]` on the closed ball $`S` of radius $`R = (n + 1)^{1/8}` about the
+mean of $`\mu`, with deviation bound $`2R`, $`M + 1 = \lceil R^7\rceil_+` and $`\varepsilon = 1/2`.
+Chebyshev's inequality gives $`\mu S^c \le v / R^2`, so the binomial term is at most
+$`(e (n + 1) \mu S^c / (M + 1))^{M + 1}`, which is at most $`2^{-(M + 1)}`. The conditional
+variances tend to $`v` ({name}`MeasureTheory.MemLp.tendsto_integral_norm_sub_integral_sq_cond`), so
+the exponent of the concentration term is of order $`v^2 R^3`. Both terms are eventually at most
+$`(n + 1)^{-4}`, the bad events have probabilities at most $`3 / (n + 1)^2`, and the Borel–Cantelli
+lemma concludes. The summation over the numbers of deleted rows and the passage to singular values
+follow the complex Ginibre case
+{name (scope := "TauCeti.Probability.RandomMatrices.Ginibre.SmallSingularValues")}`TauCeti.Probability.ae_eventually_le_singularValues_rev_shifted_ginibreComplex`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Communications in Contemporary
+* T. Tao and V. Vu, _Random matrices: the circular law_, Communications in Contemporary
   Mathematics 10 (2008), Proposition 5.1.
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probability Surveys 9 (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probability Surveys 9 (2012),
   Lemma 4.13 and §4.2.
 -/
 
@@ -95,8 +103,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {μ : Measure ℂ} [IsProbabilityMeasure μ]
 
-/-- The binomial term of the truncation bound: if `R ^ 8 = n + 1`, `p ≤ v / R²` and `R ^ 7 ≤ q`,
-then `(n + 1).choose q * p ^ q ≤ (n + 1)⁻⁴` once `R` is large compared with `v`. -/
+/-- The binomial term of the truncation bound: if $`R^8 = n + 1`, $`p \le v / R^2` and $`R^7 \le q`,
+then $`\binom{n + 1}{q} p^q \le (n + 1)^{-4}` once {lean}`R` is large compared with {lean}`v`. -/
 private theorem choose_mul_pow_le {n q : ℕ} {R v p : ℝ} (hN : R ^ 8 = n + 1) (hR : 2 ≤ R)
     (hRv : 2 * Real.exp 1 * v ≤ R) (hq : R ^ 7 ≤ q) (hp₀ : 0 ≤ p) (hp : p ≤ v / R ^ 2) :
     ((n + 1).choose q : ℝ) * p ^ q ≤ (((n : ℝ) + 1) ^ 4)⁻¹ := by
@@ -138,9 +146,9 @@ private theorem choose_mul_pow_le {n q : ℕ} {R v p : ℝ} (hN : R ^ 8 = n + 1)
   rw [_root_.one_div_pow, ← hN, ← pow_mul, one_div]
   exact inv_anti₀ (by positivity) hpow
 
-/-- The concentration term of the truncation bound with `ε = 1 / 2` and `K = 16 R² / v`: if
-`R ^ 8 = n + 1` and `R ^ 7 ≤ q ≤ d`, its exponential is at most `(n + 1)⁻⁴` once `R` is large
-compared with `v` and `1 / v`. -/
+/-- The concentration term of the truncation bound with $`\varepsilon = 1 / 2` and
+$`K = 16 R^2 / v`: if $`R^8 = n + 1` and $`R^7 \le q \le d`, its exponential is at most
+$`(n + 1)^{-4}` once {lean}`R` is large compared with {lean}`v` and $`1 / v`. -/
 private theorem exp_neg_min_le {n q d : ℕ} {R v K : ℝ} (hN : R ^ 8 = n + 1) (hR : 2 ≤ R)
     (hv : 0 < v) (hK : K = 16 * R ^ 2 / v) (hvR : v ≤ 16 * R)
     (hvR' : 4932501504 ≤ v ^ 2 * R) (hq : R ^ 7 ≤ q) (hd : q ≤ d) :
@@ -179,8 +187,9 @@ private theorem exp_neg_min_le {n q d : ℕ} {R v K : ℝ} (hN : R ^ 8 = n + 1) 
         rw [Real.exp_neg, ← hN, ← pow_mul, show (32 : ℝ) = ((8 * 4 : ℕ) : ℝ) by norm_num,
           ← Real.log_pow, Real.exp_log (by positivity)]
 
-/-- The threshold of the truncation bound with `ε = 1 / 2`, `σ = √v / 2` and scale
-`(n + 1)^(-1/2)` is at least `√v / 8 · √((k + 1) / (n + 1))` when `1 ≤ q` and `2 q ≤ k`. -/
+/-- The threshold of the truncation bound with $`\varepsilon = 1 / 2`, $`\sigma = \sqrt{v} / 2` and
+scale $`(n + 1)^{-1/2}` is at least $`\sqrt{v} / 8 \cdot \sqrt{(k + 1) / (n + 1)}` when $`1 \le q`
+and $`2 q \le k`. -/
 private theorem sqrt_div_le_threshold {n k q : ℕ} {v : ℝ} (hq : 1 ≤ q) (hk : 2 * q ≤ k) :
     √v / 8 * √(((k : ℝ) + 1) / (n + 1)) ≤
       ‖Complex.ofReal (√((n : ℝ) + 1))⁻¹‖ * ((1 - 1 / 2) * (√v / 2) * √((k - q : ℕ) : ℝ)) := by
@@ -199,10 +208,12 @@ private theorem sqrt_div_le_threshold {n k q : ℕ} {v : ℝ} (hq : 1 ≤ q) (hk
       ≤ √v / 8 * (2 * √((k - q : ℕ) : ℝ) / √((n : ℝ) + 1)) := by gcongr
     _ = (√((n : ℝ) + 1))⁻¹ * ((1 - 1 / 2) * (√v / 2) * √((k - q : ℕ) : ℝ)) := by ring
 
-/-- The finite-size bound: with the truncation radius `R`, `R ^ 8 = n + 1`, large compared with
-`v` and `1 / v`, the probability that one of the first `n + 1 - k` rows of
-`D + (n + 1)^(-1/2) • Y` is closer than `√v / 8 · √((k + 1) / (n + 1))` to the span of the other
-ones is at most `3 / (n + 1)³` for every `k` from `2 ⌈R ^ 7⌉₊` to `n + 1`. -/
+/-- The finite-size bound: with the truncation radius {lean}`R`, $`R^8 = n + 1`, large compared with
+{lean}`v` and $`1 / v`, the probability that one of the first $`n + 1 - k` rows of
+$`D + (n + 1)^{-1/2} \cdot Y` is closer than $`\sqrt{v} / 8 \cdot \sqrt{(k + 1) / (n + 1)}` to the
+span of the other ones is at most $`3 / (n + 1)^3` for every {lean}`k` from $`2 \lceil R^7\rceil_+`
+to $`n + 1`.
+-/
 private theorem measureReal_exists_infDist_row_span_lt_le {n : ℕ}
     {Y : Ω → Fin (n + 1) × Fin (n + 1) → ℂ} (hY : HasLaw Y (Measure.pi fun _ ↦ μ) P)
     (D : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) {v R : ℝ} (hv : 0 < v) (hN : R ^ 8 = n + 1)
@@ -263,10 +274,11 @@ private theorem measureReal_exists_infDist_row_span_lt_le {n : ℕ}
           gcongr
       _ = 3 / ((n : ℝ) + 1) ^ 3 := by field_simp; ring
 
-/-- For a law `μ` of mean `m` and positive variance `v`, and truncation radii `R n` tending to
-infinity, the hypotheses of the finite-size bound eventually hold: `R n` is large compared with
-`v` and `1 / v`, the mass of `μ` outside the ball of radius `R n` about `m` is at most
-`v / R n ^ 2`, and the variance of `μ` conditioned on that ball is at least `v / 4`. -/
+/-- For a law {lean}`μ` of mean {lean}`m` and positive variance {lean}`v`, and truncation radii
+$`R(n)` tending to infinity, the hypotheses of the finite-size bound eventually hold: $`R(n)` is
+large compared with {lean}`v` and $`1 / v`, the mass of {lean}`μ` outside the ball of radius $`R(n)`
+about {lean}`m` is at most $`v / R n^2`, and the variance of {lean}`μ` conditioned on that ball is
+at least $`v / 4`. -/
 private theorem eventually_truncation_conditions {m : ℂ} {v : ℝ} (hm : ∫ x, x ∂μ = m)
     (hvdef : ∫ w, ‖w - m‖ ^ 2 ∂μ = v) (hv : 0 < v) {R : ℕ → ℝ} (hR : Tendsto R atTop atTop) :
     ∀ᶠ n in atTop, 2 ≤ R n ∧ 2 * Real.exp 1 * v ≤ R n ∧ v ≤ 16 * R n ∧
@@ -305,14 +317,14 @@ private theorem eventually_truncation_conditions {m : ℂ} {v : ℝ} (hm : ∫ x
   refine ⟨h₁, h₂, by linarith, ?_, h₅, h₆.le⟩
   rwa [div_le_iff₀ (by positivity), mul_comm] at h₄
 
-/-- **Almost-sure row distances of shifted matrices with i.i.d. entries.** Let `Y n` have i.i.d.
-entries of law `μ` on `ℂ`, of variance `v = ∫ ‖w - ∫ w dμ‖² dμ`, and let
-`A n = D n + (n + 1)^(-1/2) • Y n` for deterministic matrices `D n`; the arrays of different sizes
-may be coupled arbitrarily. Almost surely, for all large `n` and every `k ≥ 2 ⌈(n + 1)^(7/8)⌉₊`,
-each of the first `n + 1 - k` rows of `A n` has distance at least
-`√v / 8 · √((k + 1) / (n + 1))` from the span of the other rows among them. No moment of `μ` is
-assumed: without a finite second moment the Bochner integral `v` is zero and the bound is
-trivial. -/
+/-- *Almost-sure row distances of shifted matrices with i.i.d. entries.* Let $`Y(n)` have i.i.d.
+entries of law {lean}`μ` on $`\mathbb{C}`, of variance $`v = \int \|w - \int w \, d\mu\|^2 \, d\mu`,
+and let $`A n = D n + (n + 1)^{-1/2} \cdot Y n` for deterministic matrices $`D(n)`; the arrays of
+different sizes may be coupled arbitrarily. Almost surely, for all large $`n` and every
+$`k \ge 2 \lceil(n + 1)^{7/8}\rceil_+`, each of the first $`n + 1 - k` rows of $`A(n)` has distance
+at least $`\sqrt{v} / 8 \cdot \sqrt{(k + 1) / (n + 1)}` from the span of the other rows among them.
+No moment of {lean}`μ` is assumed: without a finite second moment the Bochner integral $`v` is zero
+and the bound is trivial. -/
 theorem ae_eventually_le_infDist_row_span_addInvSqrtCardSmulEntries
     {Y : (n : ℕ) → Ω → Fin (n + 1) × Fin (n + 1) → ℂ}
     (hY : ∀ n, HasLaw (Y n) (Measure.pi fun _ ↦ μ) P)
@@ -372,12 +384,12 @@ theorem ae_eventually_le_infDist_row_span_addInvSqrtCardSmulEntries
   refine le_of_not_gt fun hj ↦ hn (mem_iUnion.2 ⟨⟨k, hkn⟩, ?_, j, hj⟩)
   rwa [hR7]
 
-/-- **Intermediate singular values of shifted matrices with i.i.d. entries.** Let `Y n` have
-i.i.d. entries of law `μ` on `ℂ`, of variance `v = ∫ ‖w - ∫ w dμ‖² dμ`, and let
-`A n = D n + (n + 1)^(-1/2) • Y n` for deterministic matrices `D n`; the arrays of different sizes
-may be coupled arbitrarily. Count the singular values of `A n` from the smallest, starting at zero.
-Almost surely, for all large `n`, the one at index `i` is at least `√v / 16 · (i + 1) / (n + 1)`
-whenever `i ≥ 4 ⌈(n + 1)^(7/8)⌉₊`. -/
+/-- *Intermediate singular values of shifted matrices with i.i.d. entries.* Let $`Y(n)` have i.i.d.
+entries of law {lean}`μ` on $`\mathbb{C}`, of variance $`v = \int \|w - \int w \, d\mu\|^2 \, d\mu`,
+and let $`A n = D n + (n + 1)^{-1/2} \cdot Y n` for deterministic matrices $`D(n)`; the arrays of
+different sizes may be coupled arbitrarily. Count the singular values of $`A(n)` from the smallest,
+starting at zero. Almost surely, for all large $`n`, the one at index $`i` is at least
+$`\sqrt{v} / 16 \cdot (i + 1) / (n + 1)` whenever $`i \ge 4 \lceil(n + 1)^{7/8}\rceil_+`. -/
 theorem ae_eventually_le_singularValues_rev_addInvSqrtCardSmulEntries
     {Y : (n : ℕ) → Ω → Fin (n + 1) × Fin (n + 1) → ℂ}
     (hY : ∀ n, HasLaw (Y n) (Measure.pi fun _ ↦ μ) P)
@@ -398,13 +410,15 @@ theorem ae_eventually_le_singularValues_rev_addInvSqrtCardSmulEntries
         field_simp; ring
     _ ≤ _ := by simpa only [Nat.cast_succ] using h
 
-/-- **Logarithmic tails at zero for shifted matrices with i.i.d. entries.** Let `Y n` have i.i.d.
-entries of a law `μ` on `ℂ` of nonzero variance `v = ∫ ‖w - ∫ w dμ‖² dμ`, and let
-`A n = D n + (n + 1)^(-1/2) • Y n` for deterministic matrices `D n`; the arrays of different sizes
-may be coupled arbitrarily. Suppose that for some real `B`, almost surely the least singular value
-of `A n` is at least `(n + 1)^(-B)` for all large `n`. Then almost surely the logarithmic tails at
-zero of the singular-value measures of `A n` vanish: for every `ε > 0` there is `a > 0` such that
-`∫_{(0, a)} -log x` against the singular-value measure of `A n` is at most `ε` for all large `n`. -/
+/-- *Logarithmic tails at zero for shifted matrices with i.i.d. entries.* Let $`Y(n)` have i.i.d.
+entries of a law {lean}`μ` on $`\mathbb{C}` of nonzero variance
+$`v = \int \|w - \int w \, d\mu\|^2 \, d\mu`, and let $`A n = D n + (n + 1)^{-1/2} \cdot Y n` for
+deterministic matrices $`D(n)`; the arrays of different sizes may be coupled arbitrarily. Suppose
+that for some real {lean}`B`, almost surely the least singular value of $`A(n)` is at least
+$`(n + 1)^{-B}` for all large $`n`. Then almost surely the logarithmic tails at zero of the
+singular-value measures of $`A(n)` vanish: for every $`\varepsilon > 0` there is $`a > 0` such that
+$`\int_{(0, a)} -\log x` against the singular-value measure of $`A(n)` is at most $`\varepsilon` for
+all large $`n`. -/
 theorem ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries
     {Y : (n : ℕ) → Ω → Fin (n + 1) × Fin (n + 1) → ℂ}
     (hY : ∀ n, HasLaw (Y n) (Measure.pi fun _ ↦ μ) P)
@@ -433,15 +447,16 @@ theorem ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries
   filter_upwards [hrow] with n hn k hk _
   exact ⟨Fin.castLEEmb (Nat.sub_le _ _), by simpa only [Fin.castLEEmb_apply] using hn k hk⟩
 
-/-- **Logarithmic tails at zero from a least-singular-value tail bound.** Let `Y n` have i.i.d.
-entries of a law `μ` on `ℂ` of nonzero variance `v = ∫ ‖w - ∫ w dμ‖² dμ`, and let
-`A n = D n + (n + 1)^(-1/2) • Y n` for deterministic matrices `D n`; the arrays of different sizes
-may be coupled arbitrarily. Suppose that for some real `B` and a summable sequence `b`, the
-probability that the least singular value of `A n` is less than `(n + 1)^(-B)` is at most `b n`
-for all large `n`; for instance `b n = (n + 1)^(-A)` with `A > 1`. Then almost surely the
-logarithmic tails at zero of the singular-value measures of `A n` vanish: for every `ε > 0` there
-is `a > 0` such that `∫_{(0, a)} -log x` against the singular-value measure of `A n` is at most
-`ε` for all large `n`. -/
+/-- *Logarithmic tails at zero from a least-singular-value tail bound.* Let $`Y(n)` have i.i.d.
+entries of a law {lean}`μ` on $`\mathbb{C}` of nonzero variance
+$`v = \int \|w - \int w \, d\mu\|^2 \, d\mu`, and let $`A n = D n + (n + 1)^{-1/2} \cdot Y n` for
+deterministic matrices $`D(n)`; the arrays of different sizes may be coupled arbitrarily. Suppose
+that for some real {lean}`B` and a summable sequence {lean}`b`, the probability that the least
+singular value of $`A(n)` is less than $`(n + 1)^{-B}` is at most $`b(n)` for all large $`n`; for
+instance $`b n = (n + 1)^{-A}` with $`A > 1`. Then almost surely the logarithmic tails at zero of
+the singular-value measures of $`A(n)` vanish: for every $`\varepsilon > 0` there is $`a > 0` such
+that $`\int_{(0, a)} -\log x` against the singular-value measure of $`A(n)` is at most
+$`\varepsilon` for all large $`n`. -/
 theorem ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries_of_measureReal_le
     {Y : (n : ℕ) → Ω → Fin (n + 1) × Fin (n + 1) → ℂ}
     (hY : ∀ n, HasLaw (Y n) (Measure.pi fun _ ↦ μ) P)

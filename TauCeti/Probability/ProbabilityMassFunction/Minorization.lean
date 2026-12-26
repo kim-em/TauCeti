@@ -7,32 +7,40 @@ module
 
 public import Mathlib.Probability.ProbabilityMassFunction.Monad
 import TauCeti.Topology.Algebra.InfiniteSum.ENNReal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Contraction of `PMF.bind` under a minorization
+# Contraction of {name}`PMF.bind` under a minorization
 
-Let `K : α → PMF β` be a family of probability mass functions with a common minorization
-`ε * ρ b ≤ K a b` for all `a` and `b`, where `ρ` is a probability mass function on `β`. Then
-`ν ↦ ν.bind K` contracts the `ℓ¹` distance `∑' a, |ν a - ν' a|` between probability mass functions
-by the factor `1 - ε`: writing `K a = ε ρ + (1 - ε) K' a`, the common part `ε ρ` cancels in
-`ν.bind K - ν'.bind K`. For `ε = 0` this says that `ν ↦ ν.bind K` does not increase the distance.
-The minorization forces `ε ≤ 1` (`PMF.le_one_of_forall_mul_le`).
+Let $`K : \alpha \to \operatorname{PMF}(\beta)` be a family of probability mass functions with a
+common minorization $`\varepsilon \cdot \rho(b) \le K(a, b)` for all $`a` and $`b`, where $`\rho` is
+a probability mass function on $`\beta`. Then $`\nu \mapsto \operatorname{bind}(\nu, K)` contracts
+the $`\mathcal{l}^1` distance $`\sum_a |\nu(a) - \nu'(a)|` between probability mass functions by the
+factor $`1 - \varepsilon`: writing $`K a = \varepsilon \rho + (1 - \varepsilon) K' a`, the common
+part $`\varepsilon \rho` cancels in $`\operatorname{bind}(\nu, K) - \operatorname{bind}(\nu', K)`.
+For $`\varepsilon = 0` this says that $`\nu \mapsto \operatorname{bind}(\nu, K)` does not increase
+the distance. The minorization forces $`\varepsilon \le 1` ({forward}`PMF.le_one_of_forall_mul_le`).
 
-This is the contraction estimate behind Doeblin's condition for Markov chains with a countable
-state space, and behind the exponential forgetting of the initial law by the filter of a hidden
-Markov model under a mixing condition. `TauCeti.sum_abs_sum_mul_le` is the corresponding estimate
-for finite sums of real rows.
+This is the contraction estimate behind Doeblin's condition for Markov chains with a countable state
+space, and behind the exponential forgetting of the initial law by the filter of a hidden Markov
+model under a mixing condition.
+{name (scope := "TauCeti.Algebra.Order.BigOperators.Sum.CommonLowerBound")}`TauCeti.sum_abs_sum_mul_le`
+is the corresponding estimate for finite sums of real rows.
 
 ## Main statements
 
-* `PMF.tsum_bind_sub_add_sub_le`: the contraction in `ℝ≥0∞`, with the distance written as the sum
-  of the two truncated differences.
-* `PMF.tsum_abs_bind_sub_le`: the contraction for the `ℓ¹` distance of the masses in `ℝ`.
-* `PMF.tsum_abs_bind_sub_le_tsum_abs_sub`: `ν ↦ ν.bind K` does not increase the `ℓ¹` distance.
+* {forward}`PMF.tsum_bind_sub_add_sub_le`: the contraction in $`\mathbb{R}\ge0\infty`, with the
+  distance written as the sum of the two truncated differences.
+* {forward}`PMF.tsum_abs_bind_sub_le`: the contraction for the $`\mathcal{l}^1` distance of the
+  masses in $`\mathbb{R}`.
+* {forward}`PMF.tsum_abs_bind_sub_le_tsum_abs_sub`: $`\nu \mapsto \operatorname{bind}(\nu, K)` does
+  not increase the $`\mathcal{l}^1` distance.
 
 ## References
 
-* R. van Handel, *Hidden Markov models*, lecture notes, Princeton University (2008), Lemma 5.2.
+* R. van Handel, _Hidden Markov models_, lecture notes, Princeton University (2008), Lemma 5.2.
 -/
 
 public section
@@ -43,17 +51,18 @@ namespace PMF
 
 variable {α β : Type*}
 
-/-- If `ε` times a probability mass function `q` lies below a probability mass function `p` at
-every point, then `ε ≤ 1`. -/
+/-- If {lean}`ε` times a probability mass function {lean}`q` lies below a probability mass function
+{lean}`p` at every point, then $`\varepsilon \le 1`. -/
 theorem le_one_of_forall_mul_le {p q : PMF α} {ε : ℝ≥0∞} (h : ∀ a, ε * q a ≤ p a) : ε ≤ 1 :=
   calc ε = ∑' a, ε * q a := by rw [ENNReal.tsum_mul_left, q.tsum_coe, mul_one]
     _ ≤ ∑' a, p a := tsum_le_tsum h
     _ = 1 := p.tsum_coe
 
-/-- **Contraction under a minorization**, in `ℝ≥0∞`. If `ε * ρ b ≤ K a b` for all `a` and `b`,
-then the distance between `ν.bind K` and `ν'.bind K`, written as the sum over `b` of the two
-truncated differences of their masses, is at most `1 - ε` times the distance between `ν` and
-`ν'`. -/
+/-- *Contraction under a minorization*, in $`\mathbb{R}\ge0\infty`. If
+$`\varepsilon \cdot \rho(b) \le K(a, b)` for all $`a` and $`b`, then the distance between
+{lean}`ν.bind K` and {lean}`ν'.bind K`, written as the sum over $`b` of the two truncated
+differences of their masses, is at most $`1 - \varepsilon` times the distance between {lean}`ν` and
+{lean}`ν'`. -/
 theorem tsum_bind_sub_add_sub_le (ν ν' : PMF α) {K : α → PMF β} {ρ : PMF β} {ε : ℝ≥0∞}
     (hK : ∀ a b, ε * ρ b ≤ K a b) :
     ∑' b, (ν.bind K b - ν'.bind K b + (ν'.bind K b - ν.bind K b)) ≤
@@ -101,10 +110,12 @@ theorem tsum_bind_sub_add_sub_le (ν ν' : PMF α) {K : α → PMF β} {ρ : PMF
         simp_rw [ENNReal.tsum_mul_left, hk_tsum]
         rw [ENNReal.tsum_mul_right, mul_comm]
 
-/-- **Contraction under a minorization** (van Handel, Lemma 5.2). If `ε * ρ b ≤ K a b` for all
-`a` and `b`, where `ρ` is a probability mass function, then
-`∑' b, |(ν.bind K) b - (ν'.bind K) b| ≤ (1 - ε) * ∑' a, |ν a - ν' a|`, the masses and `ε` being
-read in `ℝ`. The minorization forces `ε ≤ 1`. -/
+/-- *Contraction under a minorization* (van Handel, Lemma 5.2). If
+$`\varepsilon \cdot \rho(b) \le K(a, b)` for all $`a` and $`b`, where {lean}`ρ` is a probability
+mass function, then
+{lean}`∑' b, |((ν.bind K) b).toReal - ((ν'.bind K) b).toReal| ≤ (1 - ε.toReal) * ∑' a, |(ν a).toReal - (ν' a).toReal|`,
+the masses and {lean}`ε` being read in $`\mathbb{R}`. The minorization forces $`\varepsilon \le 1`.
+-/
 theorem tsum_abs_bind_sub_le (ν ν' : PMF α) {K : α → PMF β} {ρ : PMF β} {ε : ℝ≥0∞}
     (hK : ∀ a b, ε * ρ b ≤ K a b) :
     ∑' b, |(ν.bind K b).toReal - (ν'.bind K b).toReal| ≤
@@ -120,9 +131,10 @@ theorem tsum_abs_bind_sub_le (ν ν' : PMF α) {K : α → PMF β} {ρ : PMF β}
     (ENNReal.mul_ne_top (ENNReal.sub_ne_top ENNReal.one_ne_top) (by simp))
     (tsum_bind_sub_add_sub_le ν ν' hK)
 
-/-- The map `ν ↦ ν.bind K` does not increase the `ℓ¹` distance between probability mass
-functions: `∑' b, |(ν.bind K) b - (ν'.bind K) b| ≤ ∑' a, |ν a - ν' a|`, the masses being read in
-`ℝ`. -/
+/-- The map {lean}`fun ν : PMF α => ν.bind K` does not increase the $`\mathcal{l}^1` distance
+between probability mass functions:
+{lean}`∑' b, |((ν.bind K) b).toReal - ((ν'.bind K) b).toReal| ≤ ∑' a, |(ν a).toReal - (ν' a).toReal|`,
+the masses being read in $`\mathbb{R}`. -/
 theorem tsum_abs_bind_sub_le_tsum_abs_sub (ν ν' : PMF α) (K : α → PMF β) :
     ∑' b, |(ν.bind K b).toReal - (ν'.bind K b).toReal| ≤
       ∑' a, |(ν a).toReal - (ν' a).toReal| := by

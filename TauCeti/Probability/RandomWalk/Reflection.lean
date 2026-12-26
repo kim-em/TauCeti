@@ -6,39 +6,46 @@ Authors: Tau Ceti contributors
 module
 
 public import TauCeti.Probability.RandomWalk.Endpoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The reflection principle for the simple random walk
 
-Let `S n = partialSum ξ n` be the position of a simple random walk and let `a` be a natural number.
-Reflecting the steps taken after the walk first reaches level `a` maps the paths of length `n`
-that reach `a` onto themselves and sends the endpoint `S n` to `2 * a - S n`. This gives
+Let $`S(n) = \operatorname{partialSum}(\xi, n)` be the position of a simple random walk and let $`a`
+be a natural number. Reflecting the steps taken after the walk first reaches level $`a` maps the
+paths of length $`n` that reach $`a` onto themselves and sends the endpoint $`S(n)` to
+$`2 \cdot a - S(n)`. This gives
 
-* `card_exists_le_sum_and_two_mul_sub`, the counting form: among the sign vectors
-  `ε : Fin n → ℤˣ` whose partial sums reach an integer level `a ≥ 0`, as many have total sum
-  with a property `p` as have total sum whose reflection in `a` has `p`.
+* {forward (full := TauCeti.Probability.card_exists_le_sum_and_two_mul_sub)}`card_exists_le_sum_and_two_mul_sub`,
+  the counting form: among the sign vectors $`\varepsilon` of type {forward_lean}`Fin n → ℤˣ` whose
+  partial sums reach an integer level $`a \ge 0`, as many have total sum with a property $`p` as
+  have total sum whose reflection in $`a` has $`p`.
 
 Since every sign vector has the same probability, it gives in turn
 
-* `IsSimpleRandomWalk.measure_exists_le_partialSum_and_two_mul_sub`: for every property `p` of
-  the endpoint, reaching `a` by time `n` and ending at a point with property `p` has the same
-  probability as reaching `a` and ending at a point whose reflection `2 * a - S n` has `p`;
-* `IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq`, the reflection principle:
-  for `b ≤ a`, `P(∃ k ≤ n, a ≤ S k, and S n = b) = P(S n = 2 * a - b)`;
-* `IsSimpleRandomWalk.measure_exists_le_partialSum`, the law of the maximum:
-  `P(max_{k ≤ n} S k ≥ a) = P(S n ≥ a) + P(S n > a)`.
+* {forward (full := TauCeti.Probability.IsSimpleRandomWalk.measure_exists_le_partialSum_and_two_mul_sub)}`IsSimpleRandomWalk.measure_exists_le_partialSum_and_two_mul_sub`:
+  for every property $`p` of the endpoint, reaching $`a` by time $`n` and ending at a point with
+  property $`p` has the same probability as reaching $`a` and ending at a point whose reflection
+  $`2 \cdot a - S(n)` has $`p`;
+* {forward (full := TauCeti.Probability.IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq)}`IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq`,
+  the reflection principle: for $`b \le a`,
+  $`P(\exists k \le n,\ a \le S(k) \text{ and } S(n) = b) = P(S(n) = 2 \cdot a - b)`;
+* {forward (full := TauCeti.Probability.IsSimpleRandomWalk.measure_exists_le_partialSum)}`IsSimpleRandomWalk.measure_exists_le_partialSum`,
+  the law of the maximum: $`P(\max_{k \le n} S k \ge a) = P(S n \ge a) + P(S n > a)`.
 
 Applying the law of the maximum to the negated walk gives
-`IsSimpleRandomWalk.measure_forall_nonneg_eq`. At an even horizon, staying nonnegative
-has the same probability as ending at zero.
+{forward (full := TauCeti.Probability.IsSimpleRandomWalk.measure_forall_nonneg_eq)}`IsSimpleRandomWalk.measure_forall_nonneg_eq`.
+At an even horizon, staying nonnegative has the same probability as ending at zero.
 
-The path counting is done for an arbitrary integer step sequence whose steps are at most `1`:
-such a path cannot jump over a level `a ≥ 0`, so it is at `a` exactly at its first visit to
-`[a, ∞)`.
+The path counting is done for an arbitrary integer step sequence whose steps are at most $`1`:
+such a path cannot jump over a level $`a \ge 0`, so it is at $`a` exactly at its first visit to
+$`[a, \infty)`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press,
   2019, §4.9, Theorem 4.9.1 and the proof of Theorem 4.9.6.
 -/
 
@@ -51,8 +58,8 @@ namespace TauCeti.Probability
 
 /-! ### Reflecting a deterministic path -/
 
-/-- The path with steps `x` has reached the level `a` by time `i`: one of its positions
-`x 0 + ⋯ + x (k - 1)` with `k ≤ i` is at least `a`. -/
+/-- The path with steps {lean}`x` has reached the level {lean}`a` by time {lean}`i`: one of its
+positions $`x 0 + \cdots + x (k - 1)` with $`k \le i` is at least {lean}`a`. -/
 private def Reaches (a : ℤ) (x : ℕ → ℤ) (i : ℕ) : Prop :=
   ∃ k ≤ i, a ≤ ∑ j ∈ range k, x j
 
@@ -79,8 +86,8 @@ private theorem reaches_succ_iff {a : ℤ} {x : ℕ → ℤ} {i : ℕ} :
 private theorem reaches_zero_iff {a : ℤ} {x : ℕ → ℤ} : Reaches a x 0 ↔ a ≤ 0 := by
   simp [Reaches]
 
-/-- A path with steps at most `1` cannot jump over a level: if it first reaches `a` at time
-`i + 1`, then it is exactly at `a` at that time. -/
+/-- A path with steps at most $`1` cannot jump over a level: if it first reaches {lean}`a` at time
+$`i + 1`, then it is exactly at {lean}`a` at that time. -/
 private theorem sum_range_succ_eq_of_not_reaches {a : ℤ} {x : ℕ → ℤ} (hx : ∀ i, x i ≤ 1)
     {i : ℕ} (hi : ¬Reaches a x i) (h : Reaches a x (i + 1)) : ∑ j ∈ range (i + 1), x j = a := by
   have hlt : ∑ j ∈ range i, x j < a := not_le.1 fun hle ↦ hi ⟨i, le_rfl, hle⟩
@@ -88,7 +95,8 @@ private theorem sum_range_succ_eq_of_not_reaches {a : ℤ} {x : ℕ → ℤ} (hx
   rw [sum_range_succ] at hle ⊢
   linarith [hx i]
 
-/-- A path with steps at most `1` that reaches a level `a ≥ 0` is exactly at `a` at some time. -/
+/-- A path with steps at most $`1` that reaches a level $`a \ge 0` is exactly at {lean}`a` at some
+time. -/
 private theorem Reaches.exists_eq {a : ℤ} (ha : 0 ≤ a) {x : ℕ → ℤ} (hx : ∀ i, x i ≤ 1) {i : ℕ}
     (h : Reaches a x i) : ∃ k ≤ i, ∑ j ∈ range k, x j = a := by
   induction i with
@@ -99,12 +107,12 @@ private theorem Reaches.exists_eq {a : ℤ} (ha : 0 ≤ a) {x : ℕ → ℤ} (hx
       exact ⟨k, by omega, hka⟩
     · exact ⟨i + 1, le_rfl, sum_range_succ_eq_of_not_reaches hx hi h⟩
 
-/-- Negate every step taken at or after the first time the path reaches `a`. -/
+/-- Negate every step taken at or after the first time the path reaches {lean}`a`. -/
 private def reflectSteps (a : ℤ) (x : ℕ → ℤ) (i : ℕ) : ℤ :=
   if Reaches a x i then -x i else x i
 
-/-- After the path reaches `a`, the reflected path is the mirror image `2 * a - S` of the path;
-before, the two paths agree. -/
+/-- After the path reaches {lean}`a`, the reflected path is the mirror image $`2 \cdot a - S` of the
+path; before, the two paths agree. -/
 private theorem sum_range_reflectSteps {a : ℤ} (ha : 0 ≤ a) {x : ℕ → ℤ} (hx : ∀ i, x i ≤ 1)
     (k : ℕ) : ∑ j ∈ range k, reflectSteps a x j =
       if Reaches a x k then 2 * a - ∑ j ∈ range k, x j else ∑ j ∈ range k, x j := by
@@ -125,7 +133,7 @@ private theorem sum_range_reflectSteps {a : ℤ} (ha : 0 ≤ a) {x : ℕ → ℤ
         ring
       · rfl
 
-/-- The reflected path reaches `a` at the same times as the original one. -/
+/-- The reflected path reaches {lean}`a` at the same times as the original one. -/
 private theorem reaches_reflectSteps_iff {a : ℤ} (ha : 0 ≤ a) {x : ℕ → ℤ} (hx : ∀ i, x i ≤ 1)
     {i : ℕ} : Reaches a (reflectSteps a x) i ↔ Reaches a x i := by
   constructor
@@ -142,7 +150,7 @@ private theorem reaches_reflectSteps_iff {a : ℤ} (ha : 0 ≤ a) {x : ℕ → �
 
 /-! ### Reflecting sign vectors -/
 
-/-- A vector of the first `n` steps, continued by zero steps. -/
+/-- A vector of the first {lean}`n` steps, continued by zero steps. -/
 private def extendSteps {n : ℕ} (v : Fin n → ℤ) (i : ℕ) : ℤ :=
   if h : i < n then v ⟨i, h⟩ else 0
 
@@ -153,7 +161,7 @@ private theorem extendSteps_units_le_one {n : ℕ} (ε : Fin n → ℤˣ) (i : �
   · rcases Int.units_eq_one_or (ε ⟨i, h⟩) with he | he <;> simp [he]
   · exact zero_le_one
 
-/-- Negate every sign at or after the first time the walk with these signs reaches `a`. -/
+/-- Negate every sign at or after the first time the walk with these signs reaches {lean}`a`. -/
 private def reflectSigns (a : ℤ) {n : ℕ} (ε : Fin n → ℤˣ) (i : Fin n) : ℤˣ :=
   if Reaches a (extendSteps fun j ↦ (ε j : ℤ)) i then -ε i else ε i
 
@@ -176,7 +184,7 @@ private theorem reflectSigns_reflectSigns {a : ℤ} (ha : 0 ≤ a) {n : ℕ} (ε
   simp only [hr]
   by_cases hi : Reaches a (extendSteps fun j ↦ (ε j : ℤ)) i <;> simp [hi, reflectSigns]
 
-/-- The sum of the first `k ≤ n` entries of a vector, computed along the vector continued by
+/-- The sum of the first $`k \le n` entries of a vector, computed along the vector continued by
 zero steps. -/
 private theorem sum_range_extendSteps {n k : ℕ} (v : Fin n → ℤ) (hk : k ≤ n) :
     ∑ j ∈ range k, extendSteps v j = ∑ j : Fin n with j.val < k, v j := by
@@ -188,10 +196,11 @@ private theorem sum_range_extendSteps {n k : ℕ} (v : Fin n → ℤ) (hk : k �
     exact ⟨⟨i, by omega⟩, by simpa using hi, rfl⟩
   · rw [extendSteps, dite_eq_left j.isLt]
 
-/-- **The reflection principle for sign vectors.** Let `a ≥ 0` be an integer. Among the sign
-vectors `ε : Fin n → ℤˣ` whose partial sums `∑_{j < k} ε j` reach `a` for some `k ≤ n`, as many
-have total sum with property `p` as have total sum whose reflection `2 * a - ∑ j, ε j` in `a` has
-property `p`. -/
+/-- *The reflection principle for sign vectors.* Let $`a \ge 0` be an integer. Among the sign
+vectors $`\varepsilon` of type {forward_lean}`Fin n → ℤˣ` whose partial sums
+$`\sum_{j < k} \varepsilon j` reach {lean}`a` for some $`k \le n`, as many have total sum with
+property {lean}`p` as have total sum whose reflection $`2 \cdot a - \sum_j \varepsilon j` in
+{lean}`a` has property {lean}`p`. -/
 theorem card_exists_le_sum_and_two_mul_sub {a : ℤ} (ha : 0 ≤ a) (n : ℕ) (p : ℤ → Prop)
     [DecidablePred p] :
     #{ε : Fin n → ℤˣ | (∃ k ≤ n, a ≤ ∑ j : Fin n with j.val < k, (ε j : ℤ)) ∧
@@ -235,10 +244,10 @@ private theorem partialSum_eq_sum_fin (ω : Ω) {n k : ℕ} (hk : k ≤ n) :
   refine sum_congr rfl fun j hj ↦ ?_
   rw [extendSteps, dite_eq_left (by rw [mem_range] at hj; omega)]
 
-/-- **The reflection principle**, for every property `p` of the endpoint. Let `a` be a natural
-number. Reaching `a` by time `n` and ending at a point with property `p` has the same probability
-as reaching `a` by time `n` and ending at a point whose reflection `2 * a - S n` in `a` has
-property `p`. -/
+/-- *The reflection principle*, for every property {lean}`p` of the endpoint. Let {lean}`a` be a
+natural number. Reaching {lean}`a` by time {lean}`n` and ending at a point with property {lean}`p`
+has the same probability as reaching {lean}`a` by time {lean}`n` and ending at a point whose
+reflection $`2 \cdot a - S(n)` in {lean}`a` has property {lean}`p`. -/
 theorem IsSimpleRandomWalk.measure_exists_le_partialSum_and_two_mul_sub
     (h : IsSimpleRandomWalk P ξ) (n a : ℕ) (p : ℤ → Prop) :
     P {ω | (∃ k ≤ n, (a : ℤ) ≤ partialSum ξ k ω) ∧ p (partialSum ξ n ω)} =
@@ -259,9 +268,9 @@ theorem IsSimpleRandomWalk.measure_exists_le_partialSum_and_two_mul_sub
   simp only [Set.mem_ofPred_eq]
   rw [card_exists_le_sum_and_two_mul_sub (Int.natCast_nonneg a)]
 
-/-- **The reflection principle** (Durrett, Theorem 4.9.1). For natural numbers `n` and `a` and
-an integer `b ≤ a`, the probability that the walk reaches `a` by time `n` and ends at `b` is the
-probability that it ends at `2 * a - b`. -/
+/-- *The reflection principle* (Durrett, Theorem 4.9.1). For natural numbers {lean}`n` and {lean}`a`
+and an integer $`b \le a`, the probability that the walk reaches {lean}`a` by time {lean}`n` and
+ends at {lean}`b` is the probability that it ends at $`2 \cdot a - b`. -/
 theorem IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq
     (h : IsSimpleRandomWalk P ξ) (n a : ℕ) {b : ℤ} (hb : b ≤ a) :
     P {ω | (∃ k ≤ n, (a : ℤ) ≤ partialSum ξ k ω) ∧ partialSum ξ n ω = b} =
@@ -276,8 +285,8 @@ theorem IsSimpleRandomWalk.measure_exists_le_partialSum_and_partialSum_eq
   · intro hω
     exact ⟨⟨n, le_rfl, by omega⟩, by omega⟩
 
-/-- **The law of the maximum.** For a natural number `a`, the maximum of the positions
-`S 0, …, S n` is at least `a` with probability `P(S n ≥ a) + P(S n > a)`. -/
+/-- *The law of the maximum.* For a natural number {lean}`a`, the maximum of the positions
+$`S 0, \ldots, S n` is at least {lean}`a` with probability $`P(S n \ge a) + P(S n > a)`. -/
 theorem IsSimpleRandomWalk.measure_exists_le_partialSum
     (h : IsSimpleRandomWalk P ξ) (n a : ℕ) :
     P {ω | ∃ k ≤ n, (a : ℤ) ≤ partialSum ξ k ω} =

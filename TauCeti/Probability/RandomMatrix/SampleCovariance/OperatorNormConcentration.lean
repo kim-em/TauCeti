@@ -8,30 +8,35 @@ module
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import TauCeti.Probability.Moments.SubGaussian.IsotropicRows
 public import TauCeti.Probability.Moments.SubGaussian.Vector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-norm concentration of sample second moments
 
-For independent isotropic sub-Gaussian observations `x₁, …, xₙ` in `ℝ^p` with variance proxy
-`c = K²`, the sample second moment `n⁻¹ ∑ xᵢ xᵢᵀ` is close to the identity in the Euclidean
-operator norm: the error is of order `c (ε + ε²)` with `ε = (√p + t) / √n`, except on an event
-of probability at most `2 exp (-t²)`. The observations need not have independent coordinates
-or a common distribution.
+For independent isotropic sub-Gaussian observations $`x_1, \ldots, x_n` in $`\mathbb{R}^p` with
+variance proxy $`c = K^2`, the sample second moment $`n^{-1} \sum x_i x_i^\top` is close to the
+identity in the Euclidean operator norm: the error is of order $`c (\varepsilon + \varepsilon^2)`
+with $`\varepsilon = (\sqrt{p} + t) / \sqrt{n}`, except on an event of probability at most
+$`2 \exp (-t^2)`. The observations need not have independent coordinates or a common distribution.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_norm_sampleSecondMoment_sub_one_gt_le`: the tail
-  bound `P(12288 c (ε + ε²) < ‖n⁻¹ ∑ xᵢ xᵢᵀ - 1‖) ≤ 2 exp (-t²)`, with explicit constants.
-* `TauCeti.norm_sampleCovariance_sub_le`: the high-probability form
-  `‖n⁻¹ ∑ wᵢ wᵢᵀ - 1‖ ≤ 3 max (CK²(√p + t)/√n, (CK²(√p + t)/√n)²)` for independent isotropic
-  sub-Gaussian vectors `wᵢ` of `EuclideanSpace ℝ (Fin p)`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_norm_sampleSecondMoment_sub_one_gt_le`: the tail
+  bound
+  $`P(12288 c (\varepsilon + \varepsilon^2) < \| n^{-1} \sum x_i x_i^\top - 1 \|) \le 2 \exp(-t^2)`,
+  with explicit constants.
+* {forward}`TauCeti.norm_sampleCovariance_sub_le`: the high-probability form
+  $`\| n^{-1} \sum w_i w_i^\top - 1 \| \le 3 \max(C K^2 (\sqrt{p} + t)/\sqrt{n}, (C K^2 (\sqrt{p} + t)/\sqrt{n})^2)`
+  for independent isotropic sub-Gaussian vectors $`w_i` of {forward_lean}`EuclideanSpace ℝ (Fin p)`.
 
 Both are the normalized form of the Gram-matrix bound
-`ProbabilityTheory.iIndepFun.measureReal_gram_sub_smul_one_gt_le`.
+{name}`ProbabilityTheory.iIndepFun.measureReal_gram_sub_smul_one_gt_le`.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability* (2018), Theorem 4.6.1 and Exercise 4.7.3.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Theorem 4.6.1 and Exercise 4.7.3.
 -/
 
 public section
@@ -44,11 +49,12 @@ namespace ProbabilityTheory.iIndepFun
 variable {Ω ι n : Type*} [MeasurableSpace Ω] [Fintype ι] [Nonempty ι] [Fintype n]
   [DecidableEq n] {μ : Measure Ω} {x : ι → Ω → n → ℝ} {c : ℝ≥0}
 
-/-- Operator-norm concentration of the sample second moment of independent isotropic
-sub-Gaussian observations indexed by a nonempty `ι`, with coordinates indexed by `n`. The proxy
-`c` bounds every unit linear form. For `t ≥ 0` and `ε = (√(card n) + t) / √(card ι)`, the
-operator norm of `sampleSecondMoment x - 1` exceeds `12288 c (ε + ε²)` with probability at most
-`2 exp (-t²)`. -/
+/-- Operator-norm concentration of the sample second moment of independent isotropic sub-Gaussian
+observations indexed by a nonempty {lean}`ι`, with coordinates indexed by {lean}`n`. The proxy
+{lean}`c` bounds every unit linear form. For $`t \ge 0` and
+$`\varepsilon = (\sqrt{\operatorname{card} n} + t) / \sqrt{\operatorname{card} \iota}`, the operator
+norm of $`\operatorname{sampleSecondMoment}(x) - 1` exceeds $`12288 c (\varepsilon + \varepsilon^2)`
+with probability at most $`2 \exp (-t^2)`. -/
 theorem measureReal_norm_sampleSecondMoment_sub_one_gt_le (hindep : iIndepFun x μ)
     (hsub : ∀ i (u : EuclideanSpace ℝ n), ‖u‖ = 1 →
       HasSubgaussianMGF (fun ω ↦ x i ω ⬝ᵥ u) c μ)
@@ -86,10 +92,11 @@ namespace TauCeti
 
 open ProbabilityTheory
 
-/-- Operator-norm concentration of the sample second moment of independent isotropic
-sub-Gaussian vectors with proxy `K²`: with probability at least `1 - 2 exp (-c t²)`,
-`‖n⁻¹ ∑ wᵢ wᵢᵀ - 1‖ ≤ 3 max (ε, ε²)` with `ε = C K² (√p + t) / √n`, for universal constants
-`C, c > 0` and all `n ≥ 1`, `t ≥ 0`. -/
+/-- Operator-norm concentration of the sample second moment of independent isotropic sub-Gaussian
+vectors with proxy $`K^2`: with probability at least $`1 - 2 \exp(-c t^2)`,
+$`\| n^{-1} \sum w_i w_i^\top - 1 \| \le 3 \max(\varepsilon, \varepsilon^2)` with
+$`\varepsilon = C K^2 (\sqrt{p} + t) / \sqrt{n}`, for universal constants $`C, c > 0` and all
+$`n \ge 1`, $`t \ge 0`. -/
 theorem norm_sampleCovariance_sub_le :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧
       ∀ {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) (n p : ℕ)

@@ -16,9 +16,10 @@ set_option doc.verso true
 
 Let $`r` be a relation on a type $`\alpha`. A finite set is a _clique_ of $`r` if its points are
 pairwise related. A function $`h` on the finite subsets of $`\alpha` is a _Markov function_ for $`r`
-if it is hereditary and, at $`h x \ne 0` and $`\xi \notin x`, the ratio `h (x ∪ {ξ}) / h x` depends
-on $`x` only through the points of $`x` related to $`\xi` (Møller and Waagepetersen, Definition
-6.3). The values lie in any commutative group with zero, such as $`\mathbb{R}\ge0` or $`\mathbb{R}`.
+if it is hereditary and, at $`h x \ne 0` and $`\xi \notin x`, the ratio $`h(x \cup \{\xi\}) / h(x)`
+depends on $`x` only through the points of $`x` related to $`\xi` (Møller and Waagepetersen,
+Definition 6.3). The values lie in any commutative group with zero, such as $`\mathbb{R}\ge0` or
+$`\mathbb{R}`.
 
 ## Main results
 
@@ -31,7 +32,7 @@ on $`x` only through the points of $`x` related to $`\xi` (Møller and Waagepete
 * {forward}`TauCeti.Probability.isMarkovFunction_of_prod_powerset`: the converse direction holds for
   every relation.
 * {forward}`TauCeti.Probability.papangelou_eq_prod`: the Papangelou intensity of such a product is
-  `∏_{y ⊆ x} φ (y ∪ {ξ})`.
+  $`\prod_{y \subseteq x} \varphi(y \cup \{\xi\})`.
 * {forward}`TauCeti.Probability.eq_of_prod_powerset_eq`: the interaction function is unique where
   $`h` is nonzero.
 * {forward}`TauCeti.Probability.IsMarkovFunction.union_mul_eq_mul_union`: points of $`a` unrelated
@@ -49,11 +50,12 @@ on $`x` only through the points of $`x` related to $`\xi` (Møller and Waagepete
 * B. D. Ripley and F. P. Kelly, Markov point processes, _J. London Math. Soc._ (2) 15 (1977),
   188–192.
 
-The definitions and the proofs are adapted from `MSSS/GibbsPointProcesses/Finite.lean` of
-https://github.com/bjbraams/lean-MSSS (`IsConfigClique`,
+The definitions and the proofs are adapted from
+[MSSS/GibbsPointProcesses/Finite.lean](https://github.com/bjbraams/lean-MSSS/blob/HEAD/MSSS/GibbsPointProcesses/Finite.lean)
+of https://github.com/bjbraams/lean-MSSS (the source's configuration clique predicate,
 {forward (full := TauCeti.Probability.IsMarkovFunction)}`IsMarkovFunction`,
-{forward (full := TauCeti.Probability.isMarkovFunction_iff)}`isMarkovFunction_iff`,
-`papangelou_markov`,
+{forward (full := TauCeti.Probability.isMarkovFunction_iff)}`isMarkovFunction_iff`, the source's
+Papangelou intensity lemma for Markov functions,
 {forward (full := TauCeti.Probability.markov_density_factorization)}`markov_density_factorization`).
 -/
 
@@ -112,8 +114,8 @@ section MarkovFunction
 variable [GroupWithZero M] {r : α → α → Prop} [DecidableRel r] {h : Finset α → M}
 
 /-- A function {lean}`h` on finite sets is a _Markov function_ for the relation {lean}`r` if it is
-hereditary and, at $`h x \ne 0` and $`\xi \notin x`, the ratio `h (x ∪ {ξ}) / h x` depends on $`x`
-only through the points of $`x` related to $`\xi`. -/
+hereditary and, at $`h x \ne 0` and $`\xi \notin x`, the ratio $`h(x \cup \{\xi\}) / h(x)` depends
+on $`x` only through the points of $`x` related to $`\xi`. -/
 def IsMarkovFunction (r : α → α → Prop) [DecidableRel r] (h : Finset α → M) : Prop :=
   IsHereditary h ∧ ∀ x ξ, h x ≠ 0 → ξ ∉ x →
     h (insert ξ x) / h x = h (insert ξ (x.filter (r ξ))) / h (x.filter (r ξ))
@@ -174,7 +176,7 @@ variable [CommGroupWithZero M]
 
 /-- The Papangelou intensity of a product of interactions: if
 $`h x = \prod_{y \subseteq x} \varphi y` for every {lean}`x`, {lean}`h x ≠ 0` and $`\xi \notin x`,
-then `papangelou h x ξ = ∏_{y ⊆ x} φ (y ∪ {ξ})`. -/
+then $`\operatorname{papangelou}(h, x, \xi) = \prod_{y \subseteq x} \varphi(y \cup \{\xi\})`. -/
 theorem papangelou_eq_prod {h φ : Finset α → M} (hφ : ∀ x, h x = ∏ y ∈ x.powerset, φ y)
     {x : Finset α} {ξ : α} (hx : h x ≠ 0) (hξ : ξ ∉ x) :
     papangelou h x ξ = ∏ y ∈ x.powerset, φ (insert ξ y) := by
@@ -221,8 +223,8 @@ private lemma markovPotential_of_not_isClique (f : Finset α → M) {s : Finset 
 
 /-- A Markov function for a reflexive relation is the product of the interactions
 {name}`markovPotential` over the subsets. On a non-clique {lean}`x`, with $`\xi` and $`\eta` in
-{lean}`x` unrelated, the Markov property at `a = x \ {ξ}` recovers {lean}`f x` from the values on
-proper subsets. -/
+{lean}`x` unrelated, the Markov property at $`a = x \setminus \{\xi\}` recovers {lean}`f x` from the
+values on proper subsets. -/
 private lemma eq_prod_markovPotential [DecidableRel r] (hrefl : ∀ ξ, r ξ ξ)
     {f : Finset α → M} (hf : IsMarkovFunction r f) (x : Finset α) :
     f x = ∏ z ∈ x.powerset, markovPotential r f z := by
@@ -341,8 +343,8 @@ theorem IsMarkovFunction.union_mul_eq_mul_union (hM : IsMarkovFunction r h) {a b
       mul_assoc]
 
 /-- A Markov function factorises across two disjoint sets {lean}`A` and {lean}`B` with no point of
-{lean}`A` related to a point of {lean}`B`: `h x = g (x \ B) * k (x \ A)` for some functions $`g` and
-$`k`. -/
+{lean}`A` related to a point of {lean}`B`: $`h(x) = g(x \setminus B) \cdot k(x \setminus A)` for
+some functions $`g` and $`k`. -/
 theorem markov_density_factorization (hM : IsMarkovFunction r h) {A B : Set α}
     [DecidablePred (· ∈ A)] [DecidablePred (· ∈ B)] (hAB : Disjoint A B)
     (hrel : ∀ a ∈ A, ∀ b ∈ B, ¬ r a b) :

@@ -11,67 +11,74 @@ public import TauCeti.Probability.Process.MarkovChain
 public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 -- Non-public: null-measurability of a prefix event is used only inside a proof.
 import TauCeti.Probability.Process.Cylinder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mixtures of Markov chains
 
-A process `X : ℕ → Ω → α` on a countable state space is a **mixture of Markov chains** when its
-finite-path `μ`-masses are integrals of Markov-chain path masses against `μ`: there is a measurable
-initial-law witness `ν : Ω → ProbabilityMeasure α` and a measurable transition-matrix witness
-`κ : Ω → α → ProbabilityMeasure α` with
+A process $`X : \mathbb{N} \to \Omega \to \alpha` on a countable state space is a *mixture of Markov
+chains* when its finite-path $`\mu`-masses are integrals of Markov-chain path masses against $`\mu`:
+there is a measurable initial-law witness
+$`\nu : \Omega \to \operatorname{ProbabilityMeasure}(\alpha)` and a measurable transition-matrix
+witness $`\kappa : \Omega \to \alpha \to \operatorname{ProbabilityMeasure}(\alpha)` with
 
-```text
-prefixLaw μ X (n + 1) {w} = ∫⁻ ω, ν ω {w 0} * ∏ i, κ ω (w i.castSucc) {w i.succ} ∂μ
-```
+$$`\operatorname{prefixLaw}\ \mu\ X\ (n + 1)\ \{w\} = \int^{-} \nu(\omega)\{w(0)\} \cdot
+\prod_{i} \kappa(\omega)(w(i))\{w(i + 1)\} \, d\mu(\omega)`
 
-for every finite path `w`. `MixedMarkovChainWith μ X ν κ` names the pair of witnesses, and
-`MixedMarkovChain μ X` is the existential wrapper.
+for every finite path $`w`.
+{forward (full := TauCeti.Probability.MixedMarkovChainWith)}`MixedMarkovChainWith` applied to
+$`\mu, X, \nu, \kappa` names the pair of witnesses, and
+{forward (full := TauCeti.Probability.MixedMarkovChain)}`MixedMarkovChain` applied to $`\mu, X` is
+the existential wrapper.
 
-⚠ This is a property of the **unconditional** finite path laws only. It says nothing about the
-joint law of `(ν, κ, X)`, so it is not a conditional-independence statement, and the witnesses are
-not asserted to be unique. The conditional strengthening — conditionally on `(ν, κ)` the process is
-a Markov chain with that initial law and that transition matrix — is deliberately not what is
-defined here.
+⚠ This is a property of the *unconditional* finite path laws only. It says nothing about the joint
+law of $`(\nu, \kappa, X)`, so it is not a conditional-independence statement, and the witnesses are
+not asserted to be unique. The conditional strengthening — conditionally on $`(\nu, \kappa)` the
+process is a Markov chain with that initial law and that transition matrix — is deliberately not
+what is defined here.
 
 Since a Markov-chain path mass is an initial weight times a product of transition weights, the
-initial state together with the transition counts of a path is sufficient for its `μ`-mass
-(`MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow`); this is the mechanism behind
-the Markov exchangeability of such mixtures, developed in
-`TauCeti.Probability.Exchangeability.MixedMarkovChain` together with the Diaconis–Freedman
-representation theorem whose conclusion this class is.
+initial state together with the transition counts of a path is sufficient for its $`\mu`-mass
+({forward (full := TauCeti.Probability.MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow)}`MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow`);
+this is the mechanism behind the Markov exchangeability of such mixtures, developed in
+{module -checked}`TauCeti.Probability.Exchangeability.MixedMarkovChain` together with the
+Diaconis–Freedman representation theorem whose conclusion this class is.
 
-The class is closed under **gluing along a countable partition**
-(`mixedMarkovChainWith_of_forall_cond`): if the process is a mixture of Markov chains under each
-conditional measure `μ[|f ⁻¹' {b}]` on a fibre of positive mass of a random variable `f` with
-countably many values, then it is one under `μ`, with the witnesses on the fibre of `ω` read off at
-`ω`. This follows from the law of total probability over the fibres
-(`ProbabilityTheory.sum_meas_smul_cond_fiber_of_countable`), since a fibre of mass zero contributes
-nothing to the finite path masses. The case `f = X 0` passes from representations of a process
-started at each fixed state to one with a random initial state.
+The class is closed under *gluing along a countable partition*
+({forward (full := TauCeti.Probability.mixedMarkovChainWith_of_forall_cond)}`mixedMarkovChainWith_of_forall_cond`):
+if the process is a mixture of Markov chains under each conditional measure
+{forward_lean (ns := ProbabilityTheory)}`μ[|f ⁻¹' {b}]` on a fibre of positive mass of a random
+variable $`f` with countably many values, then it is one under $`\mu`, with the witnesses on the
+fibre of $`\omega` read off at $`\omega`. This follows from the law of total probability over the
+fibres ({name}`ProbabilityTheory.sum_meas_smul_cond_fiber_of_countable`), since a fibre of mass zero
+contributes nothing to the finite path masses. The case $`f = X(0)` passes from representations of a
+process started at each fixed state to one with a random initial state.
 
 ## Main definitions
 
-* `TauCeti.Probability.MixedMarkovChainWith`: the mixture identity with named witnesses.
-* `TauCeti.Probability.MixedMarkovChain`: its existential wrapper.
+* {forward}`TauCeti.Probability.MixedMarkovChainWith`: the mixture identity with named witnesses.
+* {forward}`TauCeti.Probability.MixedMarkovChain`: its existential wrapper.
 
 ## Main results
 
-* `TauCeti.Probability.MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow`: the
-  initial state and transition counts of a path are sufficient for its `μ`-mass.
-* `TauCeti.Probability.mixedMarkovChainWith_const_of_prefixLaw_singleton_eq`: a single Markov chain
-  is the degenerate mixture.
-* `TauCeti.Probability.markovChainLaw_mixedMarkovChainWith`: the homogeneous Markov chain of an
-  initial law and a transition kernel is the degenerate mixture with those constant witnesses.
+* {forward}`TauCeti.Probability.MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow`: the
+  initial state and transition counts of a path are sufficient for its $`\mu`-mass.
+* {forward}`TauCeti.Probability.mixedMarkovChainWith_const_of_prefixLaw_singleton_eq`: a single
+  Markov chain is the degenerate mixture.
+* {forward}`TauCeti.Probability.markovChainLaw_mixedMarkovChainWith`: the homogeneous Markov chain
+  of an initial law and a transition kernel is the degenerate mixture with those constant witnesses.
   This makes the class non-vacuous at an arbitrary transition kernel, rather than only at the
   hypothesis that some product form of the finite path laws holds.
-* `TauCeti.Probability.mixedMarkovChainWith_of_forall_cond` and
-  `TauCeti.Probability.mixedMarkovChain_of_forall_cond`: a process that is a mixture of Markov
-  chains conditionally on each positive-mass value of a countably-valued random variable is a
+* {forward}`TauCeti.Probability.mixedMarkovChainWith_of_forall_cond` and
+  {forward}`TauCeti.Probability.mixedMarkovChain_of_forall_cond`: a process that is a mixture of
+  Markov chains conditionally on each positive-mass value of a countably-valued random variable is a
   mixture of Markov chains.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -88,13 +95,15 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **A mixture of Markov chains** with specified mixing witnesses `ν` and `κ`: the `μ`-mass of a
-finite path is the integral against `μ` of its Markov-chain path mass built from `ν ω` and `κ ω`.
-The countability and measurable-singleton conjuncts restrict this singleton-mass formulation to
-discrete state spaces, matching `MarkovExchangeable`, where it is non-vacuous and determines the
-finite path laws. Bundled alongside, as in `MarkovExchangeable`, are the regularity conjuncts the
-mixture identity is stated against: the process is coordinatewise a.e. measurable, and both
-witnesses are measurable (`ν`, and each row `ω ↦ κ ω a`). -/
+/-- *A mixture of Markov chains* with specified mixing witnesses {lean}`ν` and {lean}`κ`: the
+{lean}`μ`-mass of a finite path is the integral against {lean}`μ` of its Markov-chain path mass
+built from $`\nu \omega` and $`\kappa \omega`. The countability and measurable-singleton conjuncts
+restrict this singleton-mass formulation to discrete state spaces, matching
+{forward}`TauCeti.Probability.MarkovExchangeable`, where it is non-vacuous and determines the finite
+path laws. Bundled alongside, as in {forward}`TauCeti.Probability.MarkovExchangeable`, are the
+regularity conjuncts the mixture identity is stated against: the process is coordinatewise a.e.
+measurable, and both witnesses are measurable ({lean}`ν`, and each row
+$`\omega \mapsto \kappa \omega a`). -/
 def MixedMarkovChainWith (μ : Measure Ω) (X : ℕ → Ω → α)
     (ν : Ω → ProbabilityMeasure α) (κ : Ω → α → ProbabilityMeasure α) : Prop :=
   Countable α ∧ MeasurableSingletonClass α ∧ (∀ i, AEMeasurable (X i) μ) ∧
@@ -148,8 +157,8 @@ theorem MixedMarkovChainWith.measurable_transitionMatrix {μ : Measure Ω} {X : 
     (h : MixedMarkovChainWith μ X ν κ) (a : α) : Measurable fun ω => κ ω a :=
   h.2.2.2.2.1 a
 
-/-- The defining mixture identity: the `μ`-mass of a finite path is the integral of its
-Markov-chain path masses against `μ`. -/
+/-- The defining mixture identity: the {lean}`μ`-mass of a finite path is the integral of its
+Markov-chain path masses against {lean}`μ`. -/
 @[grind =>]
 theorem MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral {μ : Measure Ω} {X : ℕ → Ω → α}
     {ν : Ω → ProbabilityMeasure α} {κ : Ω → α → ProbabilityMeasure α}
@@ -159,7 +168,7 @@ theorem MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral {μ : Measure Ω} 
         ∏ i : Fin n, (κ ω (w i.castSucc) : Measure α) {w i.succ} ∂μ :=
   h.2.2.2.2.2 n w
 
-/-- Simp normal form for `MixedMarkovChainWith`. -/
+/-- Simp normal form for {name}`MixedMarkovChainWith`. -/
 @[simp]
 theorem mixedMarkovChainWith_iff [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α}
@@ -174,8 +183,8 @@ theorem mixedMarkovChainWith_iff [Countable α] [MeasurableSingletonClass α]
       h.prefixLaw_singleton_eq_lintegral⟩,
     fun h => MixedMarkovChainWith.intro h.1 h.2.1 h.2.2.1 h.2.2.2⟩
 
-/-- **A mixture of Markov chains**: existence of initial-law and transition-matrix witnesses
-representing the finite path laws by integration against `μ`. -/
+/-- *A mixture of Markov chains*: existence of initial-law and transition-matrix witnesses
+representing the finite path laws by integration against {lean}`μ`. -/
 def MixedMarkovChain (μ : Measure Ω) (X : ℕ → Ω → α) : Prop :=
   ∃ (ν : Ω → ProbabilityMeasure α) (κ : Ω → α → ProbabilityMeasure α),
     MixedMarkovChainWith μ X ν κ
@@ -193,7 +202,7 @@ theorem MixedMarkovChain.exists_witnesses {μ : Measure Ω} {X : ℕ → Ω → 
       MixedMarkovChainWith μ X ν κ :=
   h
 
-/-- Simp normal form for the existential wrapper `MixedMarkovChain`. -/
+/-- Simp normal form for the existential wrapper {name}`MixedMarkovChain`. -/
 @[simp]
 theorem mixedMarkovChain_iff {μ : Measure Ω} {X : ℕ → Ω → α} :
     MixedMarkovChain μ X ↔
@@ -219,10 +228,10 @@ theorem MixedMarkovChain.aemeasurable {μ : Measure Ω} {X : ℕ → Ω → α}
   obtain ⟨_, _, h⟩ := h
   exact h.aemeasurable i
 
-/-- **The initial state together with the transition counts of a path is sufficient for its
-`μ`-mass.** Rewriting the mixture identity through `TauCeti.prod_transitionCount` replaces the
-transition-product factor by a product of powers indexed by the transition counts; the index set
-`S` only has to contain the letters of the path. -/
+/-- *The initial state together with the transition counts of a path is sufficient for its
+{lean}`μ`-mass.* Rewriting the mixture identity through {name}`TauCeti.prod_transitionCount`
+replaces the transition-product factor by a product of powers indexed by the transition counts; the
+index set {lean}`S` only has to contain the letters of the path. -/
 theorem MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow {μ : Measure Ω}
     {X : ℕ → Ω → α} {ν : Ω → ProbabilityMeasure α} {κ : Ω → α → ProbabilityMeasure α}
     (h : MixedMarkovChainWith μ X ν κ) {n : ℕ} (w : Fin (n + 1) → α) {S : Finset α}
@@ -235,9 +244,9 @@ theorem MixedMarkovChainWith.prefixLaw_singleton_eq_lintegral_prod_pow {μ : Mea
   rw [prod_transitionCount w (fun i : Fin n => ⟨hS i.castSucc, hS i.succ⟩)
     fun a b => (κ ω a : Measure α) {b}]
 
-/-- **A Markov chain is the degenerate mixture of Markov chains.** The hypothesis is the defining
-product form of the finite-dimensional laws of a Markov chain with initial law `p₀` and transition
-matrix `p`; the mixing witnesses are constant. -/
+/-- *A Markov chain is the degenerate mixture of Markov chains.* The hypothesis is the defining
+product form of the finite-dimensional laws of a Markov chain with initial law {lean}`p₀` and
+transition matrix {lean}`p`; the mixing witnesses are constant. -/
 theorem mixedMarkovChainWith_const_of_prefixLaw_singleton_eq
     [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} [IsProbabilityMeasure μ] {X : ℕ → Ω → α}
@@ -255,9 +264,9 @@ open ProbabilityTheory
 
 variable (ν : Measure α) [IsProbabilityMeasure ν] (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- **A homogeneous Markov chain is the degenerate mixture of Markov chains** at its own initial
+/-- *A homogeneous Markov chain is the degenerate mixture of Markov chains* at its own initial
 law and transition kernel: the two witnesses are the constant ones. This is the source of genuine
-`MixedMarkovChain` processes at an arbitrary transition kernel. -/
+{name}`MixedMarkovChain` processes at an arbitrary transition kernel. -/
 theorem markovChainLaw_mixedMarkovChainWith [Countable α] [MeasurableSingletonClass α] :
     MixedMarkovChainWith (markovChainLaw ν κ) (fun i x => x i)
       (fun _ => (⟨ν, inferInstance⟩ : ProbabilityMeasure α))
@@ -266,7 +275,7 @@ theorem markovChainLaw_mixedMarkovChainWith [Countable α] [MeasurableSingletonC
     (fun i => (measurable_pi_apply i).aemeasurable) ⟨ν, inferInstance⟩
     (fun a => ⟨κ a, inferInstance⟩) (MeasureTheory.Measure.markovChainLaw_prefixLaw_singleton ν κ)
 
-/-- **A homogeneous Markov chain is a mixture of Markov chains**, existential form. -/
+/-- *A homogeneous Markov chain is a mixture of Markov chains*, existential form. -/
 theorem markovChainLaw_mixedMarkovChain [Countable α] [MeasurableSingletonClass α] :
     MixedMarkovChain (markovChainLaw ν κ) fun i x => x i :=
   MixedMarkovChain.of_witnesses (markovChainLaw_mixedMarkovChainWith ν κ)
@@ -280,11 +289,12 @@ open ProbabilityTheory
 variable {β : Type*} [MeasurableSpace β] [Countable β] [MeasurableSingletonClass β]
   {μ : Measure Ω} {X : ℕ → Ω → α} {f : Ω → β}
 
-/-- **Gluing mixtures of Markov chains along a countable partition**, witness form. If, on every
-fibre `f ⁻¹' {b}` of positive mass of a random variable `f` with countably many values, the process
-is a mixture of Markov chains under the conditional measure with witnesses `ν b` and `κ b`, then it
-is a mixture of Markov chains under `μ` itself, with the witnesses read off on the fibre of `ω`. The
-witnesses on the null fibres are only required to be measurable. -/
+/-- *Gluing mixtures of Markov chains along a countable partition*, witness form. If, on every fibre
+{forward_lean}`f ⁻¹' {b}` of positive mass of a random variable {lean}`f` with countably many
+values, the process is a mixture of Markov chains under the conditional measure with witnesses
+$`\nu b` and $`\kappa b`, then it is a mixture of Markov chains under {lean}`μ` itself, with the
+witnesses read off on the fibre of $`\omega`. The witnesses on the null fibres are only required to
+be measurable. -/
 theorem mixedMarkovChainWith_of_forall_cond [Countable α] [MeasurableSingletonClass α]
     [IsFiniteMeasure μ] (hf : Measurable f)
     {ν : β → Ω → ProbabilityMeasure α} {κ : β → Ω → α → ProbabilityMeasure α}
@@ -341,7 +351,7 @@ theorem mixedMarkovChainWith_of_forall_cond [Countable α] [MeasurableSingletonC
         rw [lintegral_sum_measure]
         exact tsum_congr fun b => by rw [lintegral_smul_measure, smul_eq_mul]
 
-/-- **Gluing mixtures of Markov chains along a countable partition**, existential form. A process
+/-- *Gluing mixtures of Markov chains along a countable partition*, existential form. A process
 that is a mixture of Markov chains conditionally on each positive-mass value of a random variable
 with countably many values is a mixture of Markov chains. The measure is assumed nonzero, so that
 at least one fibre carries positive mass. -/

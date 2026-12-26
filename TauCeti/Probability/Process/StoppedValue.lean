@@ -8,65 +8,70 @@ module
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.MeasureTheory.Function.Piecewise
 public import TauCeti.Data.Set.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of stopped values
 
-For a process `u` and a random time `τ : Ω → WithTop ι`, Mathlib's `stoppedValue u τ` is the value
-`u (τ ω) ω`, with an arbitrary index used where `τ ω = ⊤`. Mathlib proves that it is measurable
-for the σ-algebra of a stopping time when `u` is progressively measurable with values in a
-pseudo-metrizable Borel space (`MeasureTheory.measurable_stoppedValue`).
+For a process $`u` and a random time $`\tau : \Omega \to \operatorname{WithTop}(\iota)`, Mathlib's
+$`\operatorname{stoppedValue}(u, \tau)` is the value $`u(\tau(\omega), \omega)`, with an arbitrary
+index used where $`\tau \omega = \top`. Mathlib proves that it is measurable for the σ-algebra of a
+stopping time when $`u` is progressively measurable with values in a pseudo-metrizable Borel space
+({name}`MeasureTheory.measurable_stoppedValue`).
 
 When time is countable, neither progressive measurability nor a topology on the values is needed:
-the stopped value is pieced together from the countably many events `{τ = i}`, as recorded by the
-preimage decomposition `MeasureTheory.stoppedValue_preimage_eq`. This file proves that
+the stopped value is pieced together from the countably many events $`\{\tau = i\}`, as recorded by
+the preimage decomposition {forward}`MeasureTheory.stoppedValue_preimage_eq`. This file proves that
 
-* `stoppedValue u τ` is measurable whenever `τ` and every `u i` are
-  (`MeasureTheory.measurable_stoppedValue_of_countable`), which applies to processes, such as the
-  shifted paths of a chain, that are not adapted to the filtration of `τ`;
-* `stoppedValue u τ` is measurable for the σ-algebra of the stopping time `τ` whenever `u` is
-  adapted in the measurable sense (`MeasureTheory.Adapted.measurable_stoppedValue`).
+* $`\operatorname{stoppedValue}(u, \tau)` is measurable whenever $`\tau` and every $`u(i)` are
+  ({forward}`MeasureTheory.measurable_stoppedValue_of_countable`), which applies to processes, such
+  as the shifted paths of a chain, that are not adapted to the filtration of $`\tau`;
+* $`\operatorname{stoppedValue}(u, \tau)` is measurable for the σ-algebra of the stopping time
+  $`\tau` whenever $`u` is adapted in the measurable sense
+  ({forward}`MeasureTheory.Adapted.measurable_stoppedValue`).
 
 These are the measurability facts needed to state the strong Markov property of a chain with values
 in an arbitrary measurable space.
 
 Even for uncountable time, a random time with countable range and measurable level sets—in
 particular any countable-range stopping time, whose infinite level set belongs to the stopping
-σ-algebra by `MeasureTheory.IsStoppingTime.measurableSet_eq_top_of_countable_range`—makes the
-stopped value of a coordinatewise measurable process measurable in the ambient σ-algebra
-(`MeasureTheory.IsStoppingTime.measurable_stoppedValue_of_countable_range`), and permits strongly
-measurable gluing for adapted processes without any topology on time and without a separability
-assumption or any algebraic structure on the values. Capping such a time at each deterministic
-horizon shows that a strongly adapted process remains strongly adapted after stopping, including on
-a raw filtration. For restarted increments `u (τ + t) - u τ`,
-`MeasureTheory.stoppedValue_add_const_sub_stoppedValue`,
-`MeasureTheory.stoppedValue_add_const_sub_stoppedValue_of_eq_top`, and
-`MeasureTheory.continuous_stoppedValue_add_const_sub_stoppedValue` relate the difference of stopped
-values to the stopped increment family on `{τ ≠ ⊤}`, record its vanishing at `⊤`, and show that it
-preserves pathwise continuity.
+σ-algebra by {forward}`MeasureTheory.IsStoppingTime.measurableSet_eq_top_of_countable_range`—makes
+the stopped value of a coordinatewise measurable process measurable in the ambient σ-algebra
+({forward}`MeasureTheory.IsStoppingTime.measurable_stoppedValue_of_countable_range`), and permits
+strongly measurable gluing for adapted processes without any topology on time and without a
+separability assumption or any algebraic structure on the values. Capping such a time at each
+deterministic horizon shows that a strongly adapted process remains strongly adapted after stopping,
+including on a raw filtration. For restarted increments $`u (\tau + t) - u \tau`,
+{forward}`MeasureTheory.stoppedValue_add_const_sub_stoppedValue`,
+{forward}`MeasureTheory.stoppedValue_add_const_sub_stoppedValue_of_eq_top`, and
+{forward}`MeasureTheory.continuous_stoppedValue_add_const_sub_stoppedValue` relate the difference of
+stopped values to the stopped increment family on $`\{\tau \ne \top\}`, record its vanishing at
+$`\top`, and show that it preserves pathwise continuity.
 
 For everywhere-continuous processes with coordinatewise strongly measurable evaluations on a
-second-countable metrizable ordered Borel time domain, evaluating `stoppedValue` at any measurable
-random time yields a strongly measurable map
-(`MeasureTheory.stronglyMeasurable_stoppedValue_of_continuous`), with no filtration, stopping-time,
-or Borel state-space assumption.
+second-countable metrizable ordered Borel time domain, evaluating {name}`MeasureTheory.stoppedValue`
+at any measurable random time yields a strongly measurable map
+({forward}`MeasureTheory.stronglyMeasurable_stoppedValue_of_continuous`), with no filtration,
+stopping-time, or Borel state-space assumption.
 
-For a random time with countable time set and measurable level sets, the integral of a stopped
-value over the part of a measurable set `A` where the time is finite is the sum of the integrals
-over the pieces `A ∩ {τ = j}` (`MeasureTheory.setLIntegral_stoppedValue_eq_tsum`), and Markov's
-inequality holds for stopped values of processes that are only a.e. measurable
-(`MeasureTheory.mul_measure_inter_le_setLIntegral_stoppedValue`).
+For a random time with countable time set and measurable level sets, the integral of a stopped value
+over the part of a measurable set $`A` where the time is finite is the sum of the integrals over the
+pieces $`A \cap \{\tau = j\}` ({forward}`MeasureTheory.setLIntegral_stoppedValue_eq_tsum`), and
+Markov's inequality holds for stopped values of processes that are only a.e. measurable
+({forward}`MeasureTheory.mul_measure_inter_le_setLIntegral_stoppedValue`).
 
-For integer time, a stopping time `τ ≥ k` on an `ℱₖ`-measurable set `A` is finite on `A` exactly
-on the disjoint `ℱ_{k+i}`-measurable sets `A ∩ {τ = k + i}`, `i : ℕ`
-(`MeasureTheory.inter_setOf_ne_top_eq_iUnion_inter_setOf_eq_add`,
-`MeasureTheory.pairwise_disjoint_inter_setOf_eq_add`,
-`MeasureTheory.IsStoppingTime.measurableSet_inter_eq_add`), and the integral decomposition is
-indexed by these pieces (`MeasureTheory.setLIntegral_stoppedValue_eq_tsum_add`).
+For integer time, a stopping time $`\tau \ge k` on an $`\mathcal{F}_k`-measurable set $`A` is finite
+on $`A` exactly on the disjoint $`\mathcal{F}_{k+i}`-measurable sets $`A \cap \{\tau = k + i\}`,
+$`i : \mathbb{N}` ({forward}`MeasureTheory.inter_setOf_ne_top_eq_iUnion_inter_setOf_eq_add`,
+{forward}`MeasureTheory.pairwise_disjoint_inter_setOf_eq_add`,
+{forward}`MeasureTheory.IsStoppingTime.measurableSet_inter_eq_add`), and the integral decomposition
+is indexed by these pieces ({forward}`MeasureTheory.setLIntegral_stoppedValue_eq_tsum_add`).
 
-For an `ℕ∞`-valued random time `τ`, a sequence `g` stopped at `min τ n` is `g 0` plus the sum of
-the increments `g (m + 1) - g m` over the times `m < n` with `m < τ`
-(`MeasureTheory.apply_toNat_min_eq_add_sum_indicator`).
+For an {lean}`ℕ∞`-valued random time $`\tau`, a sequence $`g` stopped at $`\min \tau n` is $`g(0)`
+plus the sum of the increments $`g(m + 1) - g(m)` over the times $`m < n` with $`m < \tau`
+({forward}`MeasureTheory.apply_toNat_min_eq_add_sum_indicator`).
 -/
 
 public section
@@ -75,8 +80,9 @@ open Filter
 
 namespace MeasureTheory
 
-/-- At a stopping time `τ` with countable range over a partial order, the infinite level set
-`{ω | τ ω = ⊤}` is measurable with respect to the stopping σ-algebra `hτ.measurableSpace`. -/
+/-- At a stopping time {lean}`τ` with countable range over a partial order, the infinite level set
+{lean}`{ω | τ ω = ⊤}` is measurable with respect to the stopping σ-algebra
+{lean}`hτ.measurableSpace`. -/
 theorem IsStoppingTime.measurableSet_eq_top_of_countable_range {Ω ι : Type*} [PartialOrder ι]
     {m : MeasurableSpace Ω} {ℱ : Filtration ι m} {τ : Ω → WithTop ι} (hτ : IsStoppingTime ℱ τ)
     (hc : (Set.range τ).Countable) :
@@ -103,8 +109,8 @@ theorem stoppedValue_of_eq {i : ι} {ω : Ω} (h : τ ω = i) :
     stoppedValue u τ ω = u i ω := by
   simp [stoppedValue, h]
 
-/-- Where the stopping time equals `t`, the stopped process at time `i` is the process at time
-`min t i`, read in `ι` with `min ⊤ i = i`. -/
+/-- Where the stopping time equals {lean}`t`, the stopped process at time {lean}`i` is the process
+at time {lean}`min t i`, read in {lean}`ι` with $`\min \top i = i`. -/
 theorem stoppedProcess_of_eq [LinearOrder ι] {f : ι → Ω → β} {i : ι} {ω : Ω} {t : WithTop ι}
     (h : τ ω = t) : stoppedProcess f τ i ω = f (min (t.untopD i) i) ω := by
   cases t using WithTop.recTopCoe with
@@ -115,8 +121,8 @@ theorem stoppedProcess_of_eq [LinearOrder ι] {f : ι → Ω → β} {i : ι} {�
     · simp [stoppedProcess, h, ← WithTop.coe_min, min_eq_left hji, min_eq_right hji]
     · simp [stoppedProcess, h, ← WithTop.coe_min, min_eq_left hij, min_eq_right hij]
 
-/-- On the finite-time event `{τ ≠ ⊤}`, subtracting the stopped value from the stopped value at a
-translated time agrees with sampling the shifted increment process at `τ`. -/
+/-- On the finite-time event $`\{\tau \ne \top\}`, subtracting the stopped value from the stopped
+value at a translated time agrees with sampling the shifted increment process at {lean}`τ`. -/
 theorem stoppedValue_add_const_sub_stoppedValue [Add ι] [Sub β] (t : ι) {ω : Ω} (h : τ ω ≠ ⊤) :
     stoppedValue u (fun ω' ↦ τ ω' + t) ω - stoppedValue u τ ω =
       stoppedValue (fun s ω' ↦ u (s + t) ω' - u s ω') τ ω := by
@@ -131,9 +137,10 @@ theorem stoppedValue_add_const_sub_stoppedValue_of_eq_top [Add ι] [AddGroup β]
     stoppedValue u (fun ω' ↦ τ ω' + t) ω - stoppedValue u τ ω = 0 := by
   simp [stoppedValue, h]
 
-/-- If `u · ω` is continuous, then for fixed `ω` the restarted increment path
-`t ↦ stoppedValue u (fun ω' ↦ τ ω' + t) ω - stoppedValue u τ ω` is continuous: it shifts and
-recenters `u · ω` when `τ ω` is finite and vanishes identically when `τ ω = ⊤`. -/
+/-- If $`u \cdot \omega` is continuous, then for fixed {lean}`ω` the restarted increment path
+{lean}`fun t : ι ↦ stoppedValue u (fun ω' ↦ τ ω' + t) ω - stoppedValue u τ ω` is continuous: it
+shifts and recenters $`u \cdot \omega` when {lean}`τ ω` is finite and vanishes identically when
+{lean}`τ ω = ⊤`. -/
 theorem continuous_stoppedValue_add_const_sub_stoppedValue [TopologicalSpace ι] [Add ι]
     [ContinuousAdd ι] [TopologicalSpace β] [AddGroup β] [ContinuousSub β] (τ : Ω → WithTop ι)
     {ω : Ω} (hu : Continuous (u · ω)) :
@@ -165,7 +172,7 @@ theorem stoppedValue_preimage_eq (t : Set β) :
   | coe i => simp
 
 omit [Nonempty ι] in
-/-- A random time that never takes the value `⊤` is covered by its finite level sets. -/
+/-- A random time that never takes the value $`\top` is covered by its finite level sets. -/
 theorem iUnion_setOf_eq_coe_eq_univ (hτ : ∀ ω, τ ω ≠ ⊤) : ⋃ i : ι, {ω | τ ω = i} = Set.univ :=
   Set.iUnion_eq_univ_iff.2 fun ω ↦ (WithTop.ne_top_iff_exists.1 (hτ ω)).imp fun _ ↦ Eq.symm
 
@@ -221,7 +228,7 @@ theorem measurable_stoppedValue_of_countable [Countable ι] [MeasurableSpace (Wi
 
 /-- At a stopping time with countable range, the stopped value of a coordinatewise measurable
 process is measurable in the ambient σ-algebra. Neither adaptation of the process nor any topology
-on time is required; at infinity the stopped value uses `(⊤ : WithTop ι).untopA`. -/
+on time is required; at infinity the stopped value uses {lean}`(⊤ : WithTop ι).untopA`. -/
 theorem IsStoppingTime.measurable_stoppedValue_of_countable_range [PartialOrder ι]
     {ℱ : Filtration ι m} (hτ : IsStoppingTime ℱ τ) (hc : (Set.range τ).Countable)
     (hu : ∀ i, Measurable (u i)) :
@@ -283,8 +290,8 @@ end CountableTime
 
 /-- An adapted process evaluated at a countable-range stopping time is strongly measurable for the
 stopping sigma algebra. Neither path regularity nor a topology on time is required, and the time
-may take the value `⊤`, where the stopped value is the process at the junk index
-`(⊤ : WithTop ι).untopA`. The countability assumption is on the range of the time, not on all
+may take the value $`\top`, where the stopped value is the process at the junk index
+{lean}`(⊤ : WithTop ι).untopA`. The countability assumption is on the range of the time, not on all
 times. -/
 theorem StronglyAdapted.stronglyMeasurable_stoppedValue_of_countable_range
     {E : Type*} [TopologicalSpace E] [PartialOrder ι]
@@ -366,9 +373,9 @@ open scoped ENNReal
 
 variable [Countable ι] {μ : Measure Ω} {A : Set Ω} {τ : Ω → WithTop ι}
 
-/-- For a random time `τ` with countable time set and measurable level sets, the integral of the
-stopped value `g_τ` over the part of a measurable set `A` where `τ` is finite is the sum of the
-integrals of `g_j` over the sets `A ∩ {τ = j}`. -/
+/-- For a random time {lean}`τ` with countable time set and measurable level sets, the integral of
+the stopped value $`g_{\tau}` over the part of a measurable set {lean}`A` where {lean}`τ` is finite
+is the sum of the integrals of $`g_j` over the sets $`A \cap \{\tau = j\}`. -/
 theorem setLIntegral_stoppedValue_eq_tsum (hτ : ∀ j : ι, MeasurableSet {ω | τ ω = j})
     (hA : MeasurableSet A) (g : ι → Ω → ℝ≥0∞) :
     ∫⁻ ω in A ∩ {ω | τ ω ≠ ⊤}, stoppedValue g τ ω ∂μ =
@@ -381,10 +388,10 @@ theorem setLIntegral_stoppedValue_eq_tsum (hτ : ∀ j : ι, MeasurableSet {ω |
   exact tsum_congr fun j ↦ setLIntegral_congr_fun (hA.inter (hτ j))
     fun ω hω ↦ stoppedValue_of_eq hω.2
 
-/-- **Markov's inequality for stopped values.** Let `τ` be a random time with countable time set
-and measurable level sets, `A` a measurable set, and each `g j` a.e. measurable. Then the part of
-`A` where `τ` is finite and `a ≤ g_τ` has `a` times its measure bounded by the integral of `g_τ`
-over the part of `A` where `τ` is finite. -/
+/-- *Markov's inequality for stopped values.* Let {lean}`τ` be a random time with countable time set
+and measurable level sets, {lean}`A` a measurable set, and each $`g(j)` a.e. measurable. Then the
+part of {lean}`A` where {lean}`τ` is finite and $`a \le g_{\tau}` has {lean}`a` times its measure
+bounded by the integral of $`g_{\tau}` over the part of {lean}`A` where {lean}`τ` is finite. -/
 theorem mul_measure_inter_le_setLIntegral_stoppedValue
     (hτ : ∀ j : ι, MeasurableSet {ω | τ ω = j}) (hA : MeasurableSet A) {g : ι → Ω → ℝ≥0∞}
     (hg : ∀ j, AEMeasurable (g j) μ) (a : ℝ≥0∞) :
@@ -413,8 +420,8 @@ open scoped ENNReal
 
 variable {A : Set Ω} {k : ℤ}
 
-/-- If `τ ≥ k` on `A`, then `τ` is finite on `A` exactly on the sets `A ∩ {τ = k + i}`,
-`i : ℕ`. -/
+/-- If $`\tau \ge k` on {lean}`A`, then {lean}`τ` is finite on {lean}`A` exactly on the sets
+$`A \cap \{\tau = k + i\}`, $`i : \mathbb{N}`. -/
 theorem inter_setOf_ne_top_eq_iUnion_inter_setOf_eq_add {τ : Ω → WithTop ℤ}
     (hk : ∀ ω ∈ A, (k : WithTop ℤ) ≤ τ ω) :
     A ∩ {ω | τ ω ≠ ⊤} = ⋃ i : ℕ, A ∩ {ω | τ ω = ↑(k + i)} := by
@@ -425,7 +432,7 @@ theorem inter_setOf_ne_top_eq_iUnion_inter_setOf_eq_add {τ : Ω → WithTop ℤ
   have hkj : k ≤ j := by simpa [← hj] using hk ω hω
   exact ⟨(j - k).toNat, hω, by rw [← hj]; congr 1; omega⟩
 
-/-- The sets `A ∩ {τ = k + i}`, `i : ℕ`, are pairwise disjoint. -/
+/-- The sets $`A \cap \{\tau = k + i\}`, $`i : \mathbb{N}`, are pairwise disjoint. -/
 theorem pairwise_disjoint_inter_setOf_eq_add (A : Set Ω) (τ : Ω → WithTop ℤ) (k : ℤ) :
     Pairwise (Function.onFun Disjoint fun i : ℕ ↦ A ∩ {ω | τ ω = ↑(k + i)}) := by
   intro i j hij
@@ -434,16 +441,17 @@ theorem pairwise_disjoint_inter_setOf_eq_add (A : Set Ω) (τ : Ω → WithTop �
   rw [WithTop.coe_inj] at this
   omega
 
-/-- For a stopping time `τ` and an `ℱₖ`-measurable set `A`, the set `A ∩ {τ = k + i}` is
-`ℱ_{k+i}`-measurable. -/
+/-- For a stopping time {lean}`τ` and an $`\mathcal{F}_k`-measurable set {lean}`A`, the set
+$`A \cap \{\tau = k + i\}` is $`\mathcal{F}_{k+i}`-measurable. -/
 theorem IsStoppingTime.measurableSet_inter_eq_add {F : Filtration ℤ m} {τ : Ω → WithTop ℤ}
     (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A) (i : ℕ) :
     MeasurableSet[F (k + i)] (A ∩ {ω | τ ω = ↑(k + i)}) :=
   (F.mono (by omega) _ hA).inter (hτ.measurableSet_eq _)
 
-/-- If `τ ≥ k` on a measurable set `A` and `τ` has measurable level sets, the integral of the
-stopped value `g_τ` over the part of `A` where `τ` is finite is the sum of the integrals of
-`g_{k+i}` over the sets `A ∩ {τ = k + i}`, `i : ℕ`. -/
+/-- If $`\tau \ge k` on a measurable set {lean}`A` and {lean}`τ` has measurable level sets, the
+integral of the stopped value $`g_{\tau}` over the part of {lean}`A` where {lean}`τ` is finite is
+the sum of the integrals of $`g_{k+i}` over the sets $`A \cap \{\tau = k + i\}`, $`i : \mathbb{N}`.
+-/
 theorem setLIntegral_stoppedValue_eq_tsum_add {μ : Measure Ω} {τ : Ω → WithTop ℤ}
     (hτ : ∀ j : ℤ, MeasurableSet {ω | τ ω = j}) (hA : MeasurableSet A)
     (hk : ∀ ω ∈ A, (k : WithTop ℤ) ≤ τ ω) (g : ℤ → Ω → ℝ≥0∞) :
@@ -462,10 +470,10 @@ end IntegerTime
 
 section NatTime
 
-/-- Telescoping a sequence `g` stopped at `min τ n`, for an `ℕ∞`-valued random time `τ`: the
-stopped value is `g 0` plus the increments `g (m + 1) - g m` at the times `m < n` with `m < τ`.
-This is the `ℕ∞`-indexed analogue of `MeasureTheory.stoppedValue_sub_eq_sum'`, without a bound
-on `τ`. -/
+/-- Telescoping a sequence {lean}`g` stopped at {lean}`min τ n`, for an {lean}`ℕ∞`-valued random
+time {lean}`τ`: the stopped value is {lean}`g 0` plus the increments $`g(m + 1) - g(m)` at the times
+$`m < n` with $`m < \tau`. This is the {lean}`ℕ∞`-indexed analogue of
+{name}`MeasureTheory.stoppedValue_sub_eq_sum'`, without a bound on {lean}`τ`. -/
 theorem apply_toNat_min_eq_add_sum_indicator {G : Type*} [AddCommGroup G] (τ : Ω → ℕ∞)
     (g : ℕ → Ω → G) (n : ℕ) (ω : Ω) :
     g (min (τ ω) n).toNat ω = g 0 ω +

@@ -9,14 +9,16 @@ public import TauCeti.Probability.Process.BlockAverage.Basic
 public import Mathlib.MeasureTheory.Function.ConditionalExpectation.Basic
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 
+set_option doc.verso true
+
 /-!
 # Measure theory of block averages
 
-Finite block averages preserve `MemLp` at every exponent in any real normed space (with a
-`ℚ≥0`-module structure) and commute almost everywhere with conditional expectation in any real
-Banach space when the sampled coordinates are integrable. These facts apply to arbitrary processes
-and arbitrary finite selections, including repeated coordinates and the empty block. They require
-no invariance of the process law and no finiteness of the ambient measure.
+Finite block averages preserve {name}`MeasureTheory.MemLp` at every exponent in any real normed
+space (with a $`\mathbb{Q}\ge0`-module structure) and commute almost everywhere with conditional
+expectation in any real Banach space when the sampled coordinates are integrable. These facts apply
+to arbitrary processes and arbitrary finite selections, including repeated coordinates and the empty
+block. They require no invariance of the process law and no finiteness of the ambient measure.
 
 The prefix and following-block lemmas specialize these integrability and conditional-expectation
 identities. Together these results let averaging arguments use the process API independently of
@@ -39,21 +41,21 @@ section MemLp
 variable {Ω E : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℚ≥0 E]
 
-/-- A block average of `Lᵖ` coordinates is itself `Lᵖ`. -/
+/-- A block average of $`L^p` coordinates is itself $`L^p`. -/
 theorem memLp_blockAverage {ι : Type*} {X : ι → Ω → E} {p : ℝ≥0∞} {n : ℕ} (k : Fin n → ι)
     (hX_Lp : ∀ i, MemLp (X (k i)) p μ) :
     MemLp (blockAverage X k) p μ := by
   rw [blockAverage_eq_smul_sum ℝ]
   exact (memLp_finsetSum' _ fun i _ => hX_Lp i).const_smul _
 
-/-- A prefix average of `Lᵖ` coordinates is itself `Lᵖ`. -/
+/-- A prefix average of $`L^p` coordinates is itself $`L^p`. -/
 theorem memLp_prefixAverage {X : ℕ → Ω → E} {p : ℝ≥0∞} (n : ℕ)
     (hX_Lp : ∀ i : Fin n, MemLp (X i) p μ) :
     MemLp (prefixAverage X n) p μ := by
   rw [prefixAverage_def]
   exact memLp_blockAverage (fun i : Fin n => (i : ℕ)) hX_Lp
 
-/-- A following tail average of `Lᵖ` coordinates is itself `Lᵖ`. -/
+/-- A following tail average of $`L^p` coordinates is itself $`L^p`. -/
 theorem memLp_followingAverage {X : ℕ → Ω → E} {p : ℝ≥0∞} (n : ℕ)
     (hX_Lp : ∀ i : Fin n, MemLp (X (n + i)) p μ) :
     MemLp (followingAverage X n) p μ := by
@@ -67,7 +69,7 @@ section CondExp
 variable {Ω E : Type*} [mΩ : MeasurableSpace Ω] {μ : Measure Ω}
   [NormedAddCommGroup E] [NormedSpace ℝ E] [Module ℚ≥0 E] [CompleteSpace E]
 
-/-- **Conditional expectation commutes with block averages.** The conditional expectation of a
+/-- *Conditional expectation commutes with block averages.* The conditional expectation of a
 block average of integrable coordinates is the block average of their conditional expectations. -/
 theorem condExp_blockAverage {ι : Type*} {X : ι → Ω → E} {m : MeasurableSpace Ω} {n : ℕ}
     (k : Fin n → ι) (hX : ∀ i, Integrable (X (k i)) μ) :

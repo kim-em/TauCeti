@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Grading
 
 import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Primitive
 
+set_option doc.verso true
+
 /-!
 # The braided coproduct of the Serre half algebra
 

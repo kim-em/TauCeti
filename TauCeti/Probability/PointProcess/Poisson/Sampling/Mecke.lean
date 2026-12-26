@@ -11,6 +11,9 @@ public import TauCeti.Probability.Independence.RandomPrefix
 public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mecke's identity for Poisson sampling
@@ -20,15 +23,15 @@ an occurrence in the sampled configuration is equivalent to inserting one fresh 
 location and multiplying by the mean count. Multiplicities are retained, and neither the
 location space nor its probability law needs to be atomless.
 
-The finite-product identities apply even to sigma-finite location measures. For probability
-location laws, `ProbabilityTheory.IndepFun.mecke_poissonMeasure_sample` transfers the identity
-to any realization with an independent Poisson count and iid locations. No configuration
-carrier or canonical sample space is imposed on the caller. The passage from fixed sample
-size to Poisson size uses `TauCeti.Probability.withDensity_natCast_poissonMeasure`.
+The finite-product identities apply even to sigma-finite location measures. For probability location
+laws, {forward}`ProbabilityTheory.IndepFun.mecke_poissonMeasure_sample` transfers the identity to
+any realization with an independent Poisson count and iid locations. No configuration carrier or
+canonical sample space is imposed on the caller. The passage from fixed sample size to Poisson size
+uses {name}`TauCeti.Probability.withDensity_natCast_poissonMeasure`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 4.1 (the finite-intensity independent-sampling proof).
 -/
 
@@ -44,8 +47,8 @@ namespace MeasureTheory.Measure
 variable {X : Type*} [MeasurableSpace X] (Q : Measure X)
   {g : X × Measure X → ℝ≥0∞}
 
-/-- The Campbell formula for `n + 1` independent locations: distinguish one of the
-occurrences and integrate the remaining `n` locations independently. Coincident locations
+/-- The Campbell formula for $`n + 1` independent locations: distinguish one of the
+occurrences and integrate the remaining {lean}`n` locations independently. Coincident locations
 are counted separately. -/
 theorem lintegral_finsetSum_dirac_pi_succ [SigmaFinite Q] (hg : Measurable g) (n : ℕ) :
     (∫⁻ x : Fin (n + 1) → X, ∫⁻ y, g (y, ∑ i, Measure.dirac (x i))

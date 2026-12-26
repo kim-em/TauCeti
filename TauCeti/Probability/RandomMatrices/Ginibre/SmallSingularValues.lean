@@ -17,6 +17,8 @@ import TauCeti.Probability.Distributions.Gaussian.ProperComplex.SmallBall
 import TauCeti.Probability.RandomMatrix.ColumnDistance.Basic
 import Mathlib.Analysis.PSeries
 
+set_option doc.verso true
+
 /-!
 # Small singular values of shifted complex Ginibre matrices
 
@@ -28,7 +30,7 @@ for the empirical singular-value measures of normalized shifted matrices.
 
 ## References
 
-* T. Tao, V. Vu, and M. Krishnapur, *Random matrices: universality of ESDs and the circular law*,
+* T. Tao, V. Vu, and M. Krishnapur, _Random matrices: universality of ESDs and the circular law_,
   Ann. Probab. 38 (2010), §4 and Appendix A, https://arxiv.org/abs/0807.4898.
 -/
 
@@ -48,7 +50,7 @@ variable {m n : ℕ} {X : Ω → Matrix (Fin m) (Fin n) ℂ}
 
 /-- For a complex Ginibre matrix with a deterministic shift and scalar rescaling, the probability
 that a row is close to the span of the other rows is bounded using the minimal codimension.
-The free parameter `s` is the parameter of the gamma Chernoff bound. -/
+The free parameter {lean}`s` is the parameter of the gamma Chernoff bound. -/
 theorem measureReal_infDist_row_span_shifted_ginibreComplex_lt_le
     (hX : HasLaw X (ginibreComplex m n) P) (D : Matrix (Fin m) (Fin n) ℂ)
     (a : ℂ) (i : Fin m) (t : ℝ) {s : ℝ} (hs : 0 ≤ s) :
@@ -88,7 +90,7 @@ theorem measureReal_infDist_row_span_shifted_ginibreComplex_lt_le
   exact le_add_of_nonneg_right hs
 
 /-- For a shifted square complex Ginibre matrix the probability that the least singular value
-is below `‖a‖ * t / √(n + 1)` is at most `(n + 1) * exp(1) * t²`. -/
+is below $`\|a\| \cdot t / \sqrt{n + 1}` is at most $`(n + 1) \cdot \exp(1) \cdot t^2`. -/
 theorem measureReal_singularValues_last_shifted_ginibreComplex_lt_le
     {n : ℕ} {X : Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
     (hX : HasLaw X (ginibreComplex (n + 1) (n + 1)) P)
@@ -173,8 +175,9 @@ open ProbabilityTheory
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {X : (n : ℕ) → Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
 
-/-- For a complex Ginibre array normalized by `1 / √(n + 1)` and then shifted deterministically,
-the least singular value is almost surely at least `(n + 1)⁻³` for all sufficiently large `n`. -/
+/-- For a complex Ginibre array normalized by $`1 / \sqrt{n + 1}` and then shifted
+deterministically, the least singular value is almost surely at least $`(n + 1)^{-3}` for all
+sufficiently large $`n`. -/
 theorem ae_eventually_le_singularValues_last_shifted_ginibreComplex
     (hX : ∀ n, HasLaw (X n) (ginibreComplex (n + 1) (n + 1)) P)
     (D : ∀ n, Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :
@@ -291,9 +294,9 @@ private theorem ae_eventually_ginibre_row_minor_distances
   exact mem_iUnion.mpr ⟨k', hk, j, hj⟩
 
 /-- Count singular values from the smallest, starting at zero. Almost surely, for all sufficiently
-large `n`, the singular value at index `i` is at least `(i + 1) / (4 * (n + 1))` whenever
-`i ≥ 2 * ⌈16 * log (n + 1)⌉₊`. The complex Ginibre matrix is normalized by `1 / √(n + 1)`
-before adding the deterministic shift. -/
+large $`n`, the singular value at index $`i` is at least $`(i + 1) / (4 \cdot (n + 1))` whenever
+$`i \ge 2 \cdot \lceil16 \cdot \log (n + 1)\rceil_+`. The complex Ginibre matrix is normalized by
+$`1 / \sqrt{n + 1}` before adding the deterministic shift. -/
 theorem ae_eventually_le_singularValues_rev_shifted_ginibreComplex
     (hX : ∀ n, HasLaw (X n) (ginibreComplex (n + 1) (n + 1)) P)
     (D : ∀ n, Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :

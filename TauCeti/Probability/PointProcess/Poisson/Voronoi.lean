@@ -9,39 +9,43 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.VolumeOfBalls
 public import TauCeti.Analysis.SpecialFunctions.Exp.Negative
 public import TauCeti.Geometry.Euclidean.Voronoi.Flower
 public import TauCeti.Probability.PointProcess.Poisson.Laplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Containment probabilities of the Poisson–Voronoi tessellation
 
-Let `N` be a Poisson random measure on a normed group `E` with σ-finite intensity `Λ`, and
-consider the Voronoi tessellation of its atoms together with the origin. A set `K` lies in the
-Voronoi cell of the origin exactly when no atom of `N` lies in the Voronoi flower
-`D(K) = ⋃_{x ∈ K} B°(x, ‖x‖)` of `K`, so by the void probability of a Poisson random measure this
-happens with probability `exp(-Λ(D(K)))`. No compactness of `K` is needed; when `Λ(D(K)) = ∞` the
-probability is `0`.
+Let $`N` be a Poisson random measure on a normed group $`E` with σ-finite intensity $`\Lambda`, and
+consider the Voronoi tessellation of its atoms together with the origin. A set $`K` lies in the
+Voronoi cell of the origin exactly when no atom of $`N` lies in the Voronoi flower
+$`D(K) = \bigcup_{x \in K} B^\circ(x, \|x\|)` of $`K`, so by the void probability of a Poisson
+random measure this happens with probability $`\exp(-\Lambda(D(K)))`. No compactness of $`K` is
+needed; when $`\Lambda(D(K)) = \infty` the probability is $`0`.
 
-For the intensity `γ μ` with `γ ≥ 0` and a σ-finite measure `μ`, a set `K` with `μ(D(K)) < ∞`,
-for instance a bounded set when `μ` is finite on compact sets of a proper space, lies in the cell
-of the origin with probability `exp(-γ μ(D(K)))`. In a nontrivial
+For the intensity $`\gamma \mu` with $`\gamma \ge 0` and a σ-finite measure $`\mu`, a set $`K` with
+$`\mu(D(K)) < \infty`, for instance a bounded set when $`\mu` is finite on compact sets of a proper
+space, lies in the cell of the origin with probability $`\exp(-\gamma \mu(D(K)))`. In a nontrivial
 finite-dimensional real inner product space with Lebesgue measure, the flower of the closed ball
-`B(0, r)`, `r ≥ 0`, is the punctured open ball of radius `2r`, and the inball probability is
-`exp(-γ κ_d (2r)^d)` with `κ_d = π^{d/2} / Γ(d/2 + 1)` the volume of the unit ball.
+$`B(0, r)`, $`r \ge 0`, is the punctured open ball of radius $`2r`, and the inball probability is
+$`\exp(-\gamma \kappa_d (2r)^d)` with $`\kappa_d = \pi^{d/2} / \Gamma(d/2 + 1)` the volume of the
+unit ball.
 
 ## Main results
 
-* `TauCeti.Probability.IsPoissonRandomMeasure.measure_setOf_subset_voronoiCellSet`: `K` lies in
-  the Voronoi cell of the origin with probability `exp(-Λ(D(K)))`.
-* `TauCeti.poissonVoronoi_containment`: for the intensity `γ μ`, a set `K` with `μ(D(K)) < ∞`
-  lies in the cell of the origin with probability `exp(-γ μ(D(K)))`.
-* `TauCeti.poissonVoronoi_inball`: the inball probability `exp(-γ κ_d (2r)^d)`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.measure_setOf_subset_voronoiCellSet`: $`K`
+  lies in the Voronoi cell of the origin with probability $`\exp(-\Lambda(D(K)))`.
+* {forward}`TauCeti.poissonVoronoi_containment`: for the intensity $`\gamma \mu`, a set $`K` with
+  $`\mu(D(K)) < \infty` lies in the cell of the origin with probability $`\exp(-\gamma \mu(D(K)))`.
+* {forward}`TauCeti.poissonVoronoi_inball`: the inball probability $`\exp(-\gamma \kappa_d (2r)^d)`.
 
 ## References
 
-* D. Coupier (ed.), *Stochastic Geometry: Modern Research Frontiers*, Lecture Notes in
+* D. Coupier (ed.), _Stochastic Geometry: Modern Research Frontiers_, Lecture Notes in
   Mathematics 2237, Springer, 2019, Chapter 1 (P. Calka, *Some classical problems in random
   geometry*), §1.3.4.3, pp. 18–19.
-* W. S. Kendall, I. Molchanov (eds.), *New Perspectives in Stochastic Geometry*, Oxford
-  University Press, 2010, Chapter 5 (P. Calka, *Tessellations*), §5.1.2.4, p. 149.
+* W. S. Kendall, I. Molchanov (eds.), _New Perspectives in Stochastic Geometry_, Oxford
+  University Press, 2010, Chapter 5 (P. Calka, _Tessellations_), §5.1.2.4, p. 149.
 -/
 
 public section
@@ -57,10 +61,10 @@ variable {Ω E : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 namespace Probability
 
-/-- **Containment in the cell of the origin.** On a standard Borel normed group, for a Poisson
-random measure `N` with σ-finite intensity `Λ` and any set `K`, the probability that `K` lies in
-the Voronoi cell of the origin with respect to the atoms of `N` together with the origin is
-`exp(-Λ(D(K)))`, where `D(K)` is the Voronoi flower of `K`. -/
+/-- *Containment in the cell of the origin.* On a standard Borel normed group, for a Poisson random
+measure {lean}`N` with σ-finite intensity {lean}`Λ` and any set {lean}`K`, the probability that
+{lean}`K` lies in the Voronoi cell of the origin with respect to the atoms of {lean}`N` together
+with the origin is $`\exp(-\Lambda(D(K)))`, where $`D(K)` is the Voronoi flower of {lean}`K`. -/
 theorem IsPoissonRandomMeasure.measure_setOf_subset_voronoiCellSet [SeminormedAddCommGroup E]
     [MeasurableSpace E] [OpensMeasurableSpace E] [StandardBorelSpace E] {N : Ω → Measure E}
     {Λ : Measure E} [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) (K : Set E) :
@@ -71,11 +75,12 @@ theorem IsPoissonRandomMeasure.measure_setOf_subset_voronoiCellSet [SeminormedAd
 
 end Probability
 
-/-- **Poisson–Voronoi containment.** Let `μ` be a σ-finite measure on a standard Borel normed
-group and `N` a Poisson random measure with intensity `γ μ`, `γ ≥ 0`. A set `K` whose Voronoi flower
-`D(K)` has finite `μ`-measure lies in the Voronoi cell of the origin with respect to the atoms of
-`N` together with the origin with probability `exp(-γ μ(D(K)))`. In a proper space with `μ` finite
-on compact sets, every bounded `K` qualifies, by `isBounded_voronoiFlower`. -/
+/-- *Poisson–Voronoi containment.* Let {lean}`μ` be a σ-finite measure on a standard Borel normed
+group and {lean}`N` a Poisson random measure with intensity $`\gamma \mu`, $`\gamma \ge 0`. A set
+{lean}`K` whose Voronoi flower $`D(K)` has finite {lean}`μ`-measure lies in the Voronoi cell of the
+origin with respect to the atoms of {lean}`N` together with the origin with probability
+$`\exp(-\gamma \mu(D(K)))`. In a proper space with {lean}`μ` finite on compact sets, every bounded
+{lean}`K` qualifies, by {name}`isBounded_voronoiFlower`. -/
 theorem poissonVoronoi_containment [SeminormedAddCommGroup E] [MeasurableSpace E]
     [OpensMeasurableSpace E] [StandardBorelSpace E] {μ : Measure E} [SigmaFinite μ]
     {N : Ω → Measure E} {γ : ℝ} (hγ : 0 ≤ γ)
@@ -89,11 +94,12 @@ theorem poissonVoronoi_containment [SeminormedAddCommGroup E] [MeasurableSpace E
     ENNReal.ofReal_eq_coe_nnreal hγ, ← ENNReal.coe_mul, ENNReal.expNeg_coe, measureReal_def,
     ← hm, ENNReal.coe_toReal, NNReal.coe_mul, NNReal.coe_mk, ENNReal.ofNNReal_toNNReal]
 
-/-- **Poisson–Voronoi inball.** In a nontrivial finite-dimensional real inner product space `E`
-of dimension `d` with Lebesgue measure, let `N` be a Poisson random measure with intensity
-`γ · volume`, `γ ≥ 0`. For `r ≥ 0` the closed ball `B(0, r)` lies in the Voronoi cell of the
-origin with respect to the atoms of `N` together with the origin with probability
-`exp(-γ κ_d (2r)^d)`, where `κ_d = √π^d / Γ(d/2 + 1)` is the volume of the unit ball. -/
+/-- *Poisson–Voronoi inball.* In a nontrivial finite-dimensional real inner product space {lean}`E`
+of dimension $`d` with Lebesgue measure, let {lean}`N` be a Poisson random measure with intensity
+{lean}`ENNReal.ofReal γ • (volume : Measure E)`, $`\gamma \ge 0`. For $`r \ge 0` the closed ball
+$`B(0, r)` lies in the Voronoi cell of the origin with respect to the atoms of {lean}`N` together
+with the origin with probability $`\exp(-\gamma \kappa_d (2r)^d)`, where
+$`\kappa_d = \sqrt{\pi}^d / \Gamma(d/2 + 1)` is the volume of the unit ball. -/
 theorem poissonVoronoi_inball [NormedAddCommGroup E] [InnerProductSpace ℝ E]
     [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] [Nontrivial E]
     {N : Ω → Measure E} {γ : ℝ} (hγ : 0 ≤ γ)

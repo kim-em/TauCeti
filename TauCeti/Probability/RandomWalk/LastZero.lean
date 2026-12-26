@@ -10,38 +10,43 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.RandomWalk.Ballot
 import TauCeti.Probability.RandomWalk.Endpoints
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The last zero of a random walk
 
-For a walk with steps `ξ` and position `S m = partialSum ξ m`, the last zero up to time `n`,
-`lastZero ξ n ω`, is the largest time `m ≤ n` with `S m ω = 0`. The walk starts at `0`, so such a
-time exists.
+For a walk with steps $`\xi` and position $`S(m) = \operatorname{partialSum}(\xi, m)`, the last zero
+up to time $`n`, $`\operatorname{lastZero}(\xi, n, \omega)`, is the largest time $`m \le n` with
+$`S m \omega = 0`. The walk starts at $`0`, so such a time exists.
 
-The last zero up to time `a + m` is `a` exactly when the walk is at `0` at time `a` and the walk
-started afresh at time `a` avoids `0` at times `1, ..., m`. For independent steps these two events
-are independent. For the simple random walk the second one has, by the avoiding-zero identity, the
-probability of a return to `0`, which gives the law of the last zero:
+The last zero up to time $`a + m` is $`a` exactly when the walk is at $`0` at time $`a` and the walk
+started afresh at time $`a` avoids $`0` at times $`1, \ldots, m`. For independent steps these two
+events are independent. For the simple random walk the second one has, by the avoiding-zero
+identity, the probability of a return to $`0`, which gives the law of the last zero:
 
-  `P(lastZero ξ (2 * n) = 2 * k) = u (2 * k) * u (2 * (n - k))` for `k ≤ n`,
+  $`P(\operatorname{lastZero}(\xi, 2 \cdot n) = 2 \cdot k) = u(2 \cdot k) \cdot u(2 \cdot (n - k))`
+  for $`k \le n`,
 
-where `u (2 * j) = P(S (2 * j) = 0) = C(2 * j, j) / 4 ^ j`. This is the discrete arcsine law. The
-law is symmetric about `n`, and almost surely the last zero is even.
+where $`u(2 \cdot j) = P(S(2 \cdot j) = 0) = C(2 \cdot j, j) / 4^j`. This is the discrete arcsine
+law. The law is symmetric about $`n`, and almost surely the last zero is even.
 
 ## Main statements
 
-* `TauCeti.Probability.lastZero`: the last zero of a walk up to a given time.
-* `TauCeti.Probability.lastZero_eq_iff`: its characterization as the time at which the walk is at
-  `0` for the last time before the horizon.
-* `TauCeti.Probability.measure_lastZero_add_eq_mul`: for independent steps, the probability that
-  the last zero up to time `a + m` is `a` factors through the shifted walk.
-* `TauCeti.Probability.IsSimpleRandomWalk.measure_lastZero_eq`: the law of the last zero of a
-  simple random walk.
-* `TauCeti.Probability.IsSimpleRandomWalk.ae_even_lastZero`: the last zero is almost surely even.
+* {forward}`TauCeti.Probability.lastZero`: the last zero of a walk up to a given time.
+* {forward}`TauCeti.Probability.lastZero_eq_iff`: its characterization as the time at which the walk
+  is at $`0` for the last time before the horizon.
+* {forward}`TauCeti.Probability.measure_lastZero_add_eq_mul`: for independent steps, the probability
+  that the last zero up to time $`a + m` is $`a` factors through the shifted walk.
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.measure_lastZero_eq`: the law of the last zero of
+  a simple random walk.
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.ae_even_lastZero`: the last zero is almost surely
+  even.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press,
   2019, §4.9, Lemma 4.9.4.
 -/
 
@@ -56,38 +61,38 @@ section Defs
 
 variable {Ω β : Type*} [AddCommMonoid β] [DecidableEq β] {ξ : ℕ → Ω → β} {n m j : ℕ} {ω : Ω}
 
-/-- The last zero up to time `n` of the walk with steps `ξ`: the largest time `m ≤ n` at which the
-position `partialSum ξ m ω` is `0`. It is the largest element of a finite set of times that
-contains `0`, since the walk starts at `0`. -/
+/-- The last zero up to time {lean}`n` of the walk with steps {lean}`ξ`: the largest time $`m \le n`
+at which the position $`\operatorname{partialSum}(\xi, m, \omega)` is $`0`. It is the largest
+element of a finite set of times that contains $`0`, since the walk starts at $`0`. -/
 def lastZero (ξ : ℕ → Ω → β) (n : ℕ) (ω : Ω) : ℕ :=
   Nat.findGreatest (fun m ↦ partialSum ξ m ω = 0) n
 
-/-- The last zero up to time `n` is at most `n`. -/
+/-- The last zero up to time {lean}`n` is at most {lean}`n`. -/
 theorem lastZero_le (ξ : ℕ → Ω → β) (n : ℕ) (ω : Ω) : lastZero ξ n ω ≤ n :=
   Nat.findGreatest_le n
 
-/-- The walk is at `0` at its last zero. -/
+/-- The walk is at $`0` at its last zero. -/
 @[simp]
 theorem partialSum_lastZero (ξ : ℕ → Ω → β) (n : ℕ) (ω : Ω) :
     partialSum ξ (lastZero ξ n ω) ω = 0 :=
   Nat.findGreatest_spec (P := fun m ↦ partialSum ξ m ω = 0) (Nat.zero_le n) (by simp)
 
-/-- Every zero of the walk up to time `n` is at most the last zero. -/
+/-- Every zero of the walk up to time {lean}`n` is at most the last zero. -/
 theorem le_lastZero (hm : m ≤ n) (h : partialSum ξ m ω = 0) : m ≤ lastZero ξ n ω :=
   Nat.le_findGreatest hm h
 
-/-- After its last zero up to time `n`, the walk is not at `0` up to time `n`. -/
+/-- After its last zero up to time {lean}`n`, the walk is not at $`0` up to time {lean}`n`. -/
 theorem partialSum_ne_zero_of_lastZero_lt (hj : lastZero ξ n ω < j) (hjn : j ≤ n) :
     partialSum ξ j ω ≠ 0 :=
   Nat.findGreatest_is_greatest hj hjn
 
-/-- The last zero up to time `0` is `0`. -/
+/-- The last zero up to time $`0` is $`0`. -/
 @[simp]
 theorem lastZero_zero (ξ : ℕ → Ω → β) (ω : Ω) : lastZero ξ 0 ω = 0 :=
   Nat.findGreatest_zero
 
-/-- The last zero up to time `n` is `m` if and only if `m ≤ n`, the walk is at `0` at time `m`,
-and it is not at `0` at the times in `(m, n]`. -/
+/-- The last zero up to time {lean}`n` is {lean}`m` if and only if $`m \le n`, the walk is at $`0`
+at time {lean}`m`, and it is not at $`0` at the times in $`(m, n]`. -/
 theorem lastZero_eq_iff :
     lastZero ξ n ω = m ↔
       m ≤ n ∧ partialSum ξ m ω = 0 ∧ ∀ j ∈ Ioc m n, partialSum ξ j ω ≠ 0 := by
@@ -98,7 +103,7 @@ theorem lastZero_eq_iff :
   · by_contra hlt
     exact hne _ (mem_Ioc.2 ⟨not_le.1 hlt, lastZero_le ..⟩) (partialSum_lastZero ..)
 
-/-- The last zero up to time `n` depends only on the steps before time `n`. -/
+/-- The last zero up to time {lean}`n` depends only on the steps before time {lean}`n`. -/
 theorem lastZero_congr {ξ' : ℕ → Ω → β} (h : ∀ i < n, ξ i ω = ξ' i ω) :
     lastZero ξ n ω = lastZero ξ' n ω := by
   have hS {m : ℕ} (hm : m ≤ n) : partialSum ξ m ω = partialSum ξ' m ω := by
@@ -108,8 +113,9 @@ theorem lastZero_congr {ξ' : ℕ → Ω → β} (h : ∀ i < n, ξ i ω = ξ' i
     (le_lastZero (lastZero_le ..) ((hS (lastZero_le ..)).symm.trans (partialSum_lastZero ..)))
     (le_lastZero (lastZero_le ..) ((hS (lastZero_le ..)).trans (partialSum_lastZero ..)))
 
-/-- The last zero up to time `a + m` is `a` if and only if the walk is at `0` at time `a` and the
-walk with the steps from time `a` on avoids `0` at times `1, ..., m`. -/
+/-- The last zero up to time $`a + m` is {lean}`a` if and only if the walk is at $`0` at time
+{lean}`a` and the walk with the steps from time {lean}`a` on avoids $`0` at times $`1, \ldots, m`.
+-/
 theorem lastZero_add_eq_iff {a : ℕ} :
     lastZero ξ (a + m) ω = a ↔
       partialSum ξ a ω = 0 ∧ ∀ j ∈ Icc 1 m, partialSum (fun i ↦ ξ (a + i)) j ω ≠ 0 := by
@@ -133,15 +139,15 @@ section Measurability
 variable {Ω β : Type*} [MeasurableSpace Ω] [AddCommMonoid β] [DecidableEq β] [MeasurableSpace β]
   [MeasurableSingletonClass β] [MeasurableAdd₂ β] {ξ : ℕ → Ω → β}
 
-/-- The last zero up to time `n` of a walk whose steps before time `n` are measurable is
+/-- The last zero up to time {lean}`n` of a walk whose steps before time {lean}`n` are measurable is
 measurable. -/
 theorem measurable_lastZero {n : ℕ} (hξ : ∀ i < n, Measurable (ξ i)) :
     Measurable (lastZero ξ n) :=
   measurable_findGreatest fun _ hk ↦
     measurable_partialSum (fun i hi ↦ hξ i (by omega)) (measurableSet_singleton 0)
 
-/-- The last zero up to time `n` of a walk whose steps before time `n` are almost everywhere
-measurable is almost everywhere measurable. -/
+/-- The last zero up to time {lean}`n` of a walk whose steps before time {lean}`n` are almost
+everywhere measurable is almost everywhere measurable. -/
 theorem aemeasurable_lastZero {P : Measure Ω} {n : ℕ} (hξ : ∀ i < n, AEMeasurable (ξ i) P) :
     AEMeasurable (lastZero ξ n) P := by
   -- Replace the steps before time `n` by measurable versions and the later ones by `0`.
@@ -163,9 +169,9 @@ section Independent
 variable {Ω β : Type*} [MeasurableSpace Ω] [AddCommMonoid β] [DecidableEq β] [MeasurableSpace β]
   [MeasurableSingletonClass β] [MeasurableAdd₂ β] {P : Measure Ω} {ξ : ℕ → Ω → β}
 
-/-- For a walk with independent steps, the last zero up to time `a + m` is `a` with the probability
-that the walk is at `0` at time `a` times the probability that the walk with the steps from time
-`a` on avoids `0` at times `1, ..., m`. -/
+/-- For a walk with independent steps, the last zero up to time $`a + m` is {lean}`a` with the
+probability that the walk is at $`0` at time {lean}`a` times the probability that the walk with the
+steps from time {lean}`a` on avoids $`0` at times $`1, \ldots, m`. -/
 theorem measure_lastZero_add_eq_mul {a m : ℕ} (hind : iIndepFun ξ P)
     (hξ : ∀ i < a + m, AEMeasurable (ξ i) P) :
     P {ω | lastZero ξ (a + m) ω = a} =
@@ -224,9 +230,10 @@ theorem ae_even_lastZero (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
   rw [partialSum_lastZero] at hS
   exact ⟨j, by omega⟩
 
-/-- **The law of the last zero** (Durrett, Lemma 4.9.4). For `k ≤ n`, the last zero of a simple
-random walk up to time `2 * n` is `2 * k` with probability `u (2 * k) * u (2 * (n - k))`, where
-`u (2 * j)` is the probability that the walk is at `0` at time `2 * j`. -/
+/-- *The law of the last zero* (Durrett, Lemma 4.9.4). For $`k \le n`, the last zero of a simple
+random walk up to time $`2 \cdot n` is $`2 \cdot k` with probability
+$`u(2 \cdot k) \cdot u(2 \cdot (n - k))`, where $`u(2 \cdot j)` is the probability that the walk is
+at $`0` at time $`2 \cdot j`. -/
 theorem measure_lastZero_eq (h : IsSimpleRandomWalk P ξ) {n k : ℕ} (hk : k ≤ n) :
     P {ω | lastZero ξ (2 * n) ω = 2 * k} =
       P {ω | partialSum ξ (2 * k) ω = 0} * P {ω | partialSum ξ (2 * (n - k)) ω = 0} := by
@@ -239,15 +246,16 @@ theorem measure_lastZero_eq (h : IsSimpleRandomWalk P ξ) {n k : ℕ} (hk : k �
     h.measure_partialSum_two_mul_eq_zero_eq_centralBinom_div (n - k)]
 
 /-- The law of the last zero of a simple random walk in terms of central binomial
-coefficients: for `k ≤ n`, the last zero up to time `2 * n` is `2 * k` with probability
-`C(2 * k, k) / 4 ^ k * C(2 * (n - k), n - k) / 4 ^ (n - k)`. -/
+coefficients: for $`k \le n`, the last zero up to time $`2 \cdot n` is $`2 \cdot k` with probability
+$`C(2 \cdot k, k) / 4^k \cdot C(2 \cdot (n - k), n - k) / 4^{n - k}`. -/
 theorem measure_lastZero_eq_centralBinom (h : IsSimpleRandomWalk P ξ) {n k : ℕ} (hk : k ≤ n) :
     P {ω | lastZero ξ (2 * n) ω = 2 * k} =
       k.centralBinom / 4 ^ k * ((n - k).centralBinom / 4 ^ (n - k)) := by
   rw [h.measure_lastZero_eq hk, h.measure_partialSum_two_mul_eq_zero_eq_centralBinom_div,
     h.measure_partialSum_two_mul_eq_zero_eq_centralBinom_div]
 
-/-- The law of the last zero of a simple random walk up to time `2 * n` is symmetric about `n`. -/
+/-- The law of the last zero of a simple random walk up to time $`2 \cdot n` is symmetric about
+{lean}`n`. -/
 theorem measure_lastZero_eq_two_mul_sub (h : IsSimpleRandomWalk P ξ) {n k : ℕ} (hk : k ≤ n) :
     P {ω | lastZero ξ (2 * n) ω = 2 * (n - k)} = P {ω | lastZero ξ (2 * n) ω = 2 * k} := by
   rw [h.measure_lastZero_eq (Nat.sub_le n k), h.measure_lastZero_eq hk, Nat.sub_sub_self hk,

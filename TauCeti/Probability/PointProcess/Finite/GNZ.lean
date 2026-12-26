@@ -18,19 +18,20 @@ set_option doc.verso true
 /-!
 # Densities of finite point processes and the Georgii–Nguyen–Zessin formula
 
-A random finite configuration $`X : \Omega \to \operatorname{Finset}(S)` has density $`f` against the Poisson reference law
-$`\operatorname{poissonConfigLaw}(\mu, W)` when its law is
+A random finite configuration $`X : \Omega \to \operatorname{Finset}(S)` has density $`f` against
+the Poisson reference law $`\operatorname{poissonConfigLaw}(\mu, W)` when its law is
 $`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`. For a hereditary density the Papangelou
-intensity $`\lambda^*` = {name}`TauCeti.papangelou` $`f` describes the law through the *Georgii–Nguyen–Zessin formula*
-$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`. Its special case $`f = 1` is the Mecke
-equation of the Poisson reference law, proved first by splitting one coordinate off a tuple of
-independent points. A hereditary density is determined, up to its total mass, by its Papangelou
-intensity, so the intensity determines the law.
+intensity $`\lambda^*` = {forward}`TauCeti.papangelou` $`f` describes the law through the
+*Georgii–Nguyen–Zessin formula*
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`.
+Its special case $`f = 1` is the Mecke equation of the Poisson reference law, proved first by
+splitting one coordinate off a tuple of independent points. A hereditary density is determined, up
+to its total mass, by its Papangelou intensity, so the intensity determines the law.
 
 ## Main definitions
 
-* `TauCeti.HasConfigDensity P X μ W f`: $`X` is measurable and its law under $`P` is
-  $`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`.
+* {forward}`TauCeti.HasConfigDensity` $`P\ X\ \mu\ W\ f`: $`X` is measurable and its law under
+  $`P` is $`f \cdot \operatorname{poissonConfigLaw}(\mu, W)`.
 
 ## Main statements
 
@@ -102,8 +103,8 @@ private theorem lintegral_pi_sum_erase {ν : Measure S} [SigmaFinite ν] [NullSi
           Nat.cast_one]
 
 /-- *The Mecke equation* of the Poisson reference law on a window without atoms:
-$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E\, g(\xi, X) \, d\mu(\xi)`, for {lean}`g` measurable on every tuple space.
-For {lean}`μ W = ∞` both sides are $`0`. -/
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E\, g(\xi, X) \, d\mu(\xi)`, for {lean}`g`
+measurable on every tuple space. For {lean}`μ W = ∞` both sides are $`0`. -/
 theorem lintegral_sum_erase_poissonConfigLaw (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] {g : S → Finset S → ℝ≥0∞}
     (hg : ∀ n, Measurable fun z : S × (Fin n → S) ↦ g z.1 (toConfig z.2)) :
@@ -222,8 +223,8 @@ theorem map_eq_of_papangelou_ae_eq {Ω' : Type*} [MeasurableSpace Ω'] {P : Meas
     hX'.lintegral_eq_one.symm) (hX.lintegral_eq_one.symm ▸ ENNReal.one_ne_top) h] with x hx
   rw [hx]
 
-/-- The Papangelou intensity $`x \mapsto \lambda^*(x, \xi) = f(x \cup \{\xi\}) / f(x)` of a measurable density is
-measurable in the configuration. -/
+/-- The Papangelou intensity $`x \mapsto \lambda^*(x, \xi) = f(x \cup \{\xi\}) / f(x)` of a
+measurable density is measurable in the configuration. -/
 theorem measurable_papangelou {f : Finset S → ℝ≥0} (hf : Measurable f) (ξ : S) :
     Measurable fun x : Finset S ↦ papangelou f x ξ := by
   simp_rw [papangelou_def]
@@ -236,7 +237,8 @@ variable [MeasurableEq S]
 /-- *The Georgii–Nguyen–Zessin formula.* If the random configuration {lean}`X` has a measurable
 hereditary density {lean}`f` against the Poisson reference law on a window {lean}`W` without atoms,
 then for every measurable $`g \ge 0`,
-$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`, with $`\lambda^*` = {name}`TauCeti.papangelou` $`f`. -/
+$`E \sum_{\xi \in X} g(\xi, X \setminus \{\xi\}) = \int_W E[g(\xi, X) \lambda^*(X, \xi)] \, d\mu(\xi)`,
+with $`\lambda^*` = {forward}`TauCeti.papangelou` $`f`. -/
 theorem gnz_of_hasConfigDensity {P : Measure Ω} {X : Ω → Finset S} {μ : Measure S} {W : Set S}
     [NullSingletonClass (μ.restrict W)] {f : Finset S → ℝ≥0}
     (hf : Measurable f) (hX : HasConfigDensity P X μ W f) (hher : IsHereditary f)

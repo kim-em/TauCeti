@@ -16,34 +16,38 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Renewal.Exponential.Basic
 import TauCeti.Probability.Renewal.Restart.Exponential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean and second moment of the telegraph process
 
-Let the holding times `T 0, T 1, …` be independent with the exponential law of rate `a`, so that
-the number `N_t` of switches up to time `t` is a Poisson process of rate `a`, and let `V` and `X`
-be the velocity and the position of the telegraph process with speed `c` and initial sign `σ`
-(`TauCeti.Probability.telegraphVelocity`, `TauCeti.Probability.telegraphPosition`). This file
-computes, at times `s, u, t ≥ 0`,
+Let the holding times $`T 0, T 1, \ldots` be independent with the exponential law of rate $`a`, so
+that the number $`N_t` of switches up to time $`t` is a Poisson process of rate $`a`, and let $`V`
+and $`X` be the velocity and the position of the telegraph process with speed $`c` and initial sign
+$`\sigma` ({name}`TauCeti.Probability.telegraphVelocity`,
+{name}`TauCeti.Probability.telegraphPosition`). This file computes, at times $`s, u, t \ge 0`,
 
-* `E V_t = c E[σ] e^(-2at)` and `E X_t = c E[σ] (1 - e^(-2at)) / (2a)` when `σ` is independent of
-  the holding times;
-* `E[V_s V_u] = c² e^(-2a|u - s|)` and `E X_t² = (c² / a) (t - (1 - e^(-2at)) / (2a))` when
-  `σ = ±1`.
+* $`E V_t = c E[\sigma] e^{-2at}` and $`E X_t = c E[\sigma] (1 - e^{-2at}) / (2a)` when $`\sigma` is
+  independent of the holding times;
+* $`E[V_s V_u] = c^2 e^{-2a|u - s|}` and $`E X_t^2 = (c^2 / a) (t - (1 - e^{-2at}) / (2a))` when
+  $`\sigma = \pm1`.
 
-The second moment is `c² t² + O(t³)` for small `t` (ballistic motion) and `(c² / a) t + O(1)` for
-large `t` (diffusive motion). The decay rate `2a` of the correlations comes from the Poisson law
-of the increments of the count: `E[(-1)^(N_u - N_s)] = e^(-2a(u - s))` for `s ≤ u`. The moments
-of the position follow by Fubini's theorem.
+The second moment is $`c^2 t^2 + O(t^3)` for small $`t` (ballistic motion) and $`(c^2 / a) t + O(1)`
+for large $`t` (diffusive motion). The decay rate $`2a` of the correlations comes from the Poisson
+law of the increments of the count: $`E[(-1)^{N_u - N_s}] = e^{-2a(u - s)}` for $`s \le u`. The
+moments of the position follow by Fubini's theorem.
 
 ## Main statements
 
-* `TauCeti.Probability.integral_telegraphVelocity`: `E V_t = c E[σ] e^(-2at)`.
-* `TauCeti.Probability.integral_telegraphVelocity_mul_telegraphVelocity`:
-  `E[V_s V_u] = c² e^(-2a|u - s|)`.
-* `TauCeti.Probability.integral_telegraphPosition`: `E X_t = c E[σ] (1 - e^(-2at)) / (2a)`.
-* `TauCeti.Probability.integral_telegraphPosition_sq`:
-  `E X_t² = (c² / a) (t - (1 - e^(-2at)) / (2a))`.
+* {forward}`TauCeti.Probability.integral_telegraphVelocity`: $`E V_t = c E[\sigma] e^{-2at}`.
+* {forward}`TauCeti.Probability.integral_telegraphVelocity_mul_telegraphVelocity`:
+  $`E[V_s V_u] = c^2 e^{-2a|u - s|}`.
+* {forward}`TauCeti.Probability.integral_telegraphPosition`:
+  $`E X_t = c E[\sigma] (1 - e^{-2at}) / (2a)`.
+* {forward}`TauCeti.Probability.integral_telegraphPosition_sq`:
+  $`E X_t^2 = (c^2 / a) (t - (1 - e^{-2at}) / (2a))`.
 
 ## References
 
@@ -75,8 +79,9 @@ private theorem indepFun_of_eq_comp (hσT : IndepFun σ (fun ω n ↦ T n ω) P)
   rw [show Y = G ∘ fun ω n ↦ T n ω from funext hY]
   exact hσT.comp measurable_id hG
 
-/-- **Mean of the velocity.** For independent exponential holding times of rate `a` and an initial
-sign `σ` independent of them, `E V_t = c E[σ] e^(-2at)` at every time `t ≥ 0`. -/
+/-- *Mean of the velocity.* For independent exponential holding times of rate {lean}`a` and an
+initial sign {lean}`σ` independent of them, $`E V_t = c E[\sigma] e^{-2at}` at every time
+$`t \ge 0`. -/
 theorem integral_telegraphVelocity (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P) (hσ : AEMeasurable σ P)
     (hσT : IndepFun σ (fun ω n ↦ T n ω) P) (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :
@@ -94,8 +99,8 @@ theorem integral_telegraphVelocity (hT : ∀ n, Measurable (T n)) (hindep : iInd
   rw [integral_const_mul, hind.integral_fun_mul_eq_mul_integral hσ.aestronglyMeasurable
     (measurable_telegraphVelocity hT measurable_const t).aestronglyMeasurable, hε]
 
-/-- The correlation `E[V_s V_u] = e^(-2a(u - s))` of the unit-speed velocity for `0 ≤ s ≤ u`: the
-product of the signs is `(-1)^(N_u - N_s)`, and `N_u - N_s` is Poisson of mean `a (u - s)`. -/
+/-- The correlation $`E[V_s V_u] = e^{-2a(u - s)}` of the unit-speed velocity for $`0 \le s \le u`:
+the product of the signs is $`(-1)^{N_u - N_s}`, and $`N_u - N_s` is Poisson of mean $`a(u - s)`. -/
 private theorem integral_telegraphVelocity_one_mul_of_le (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     {s u : ℝ} (hs : 0 ≤ s) (hsu : s ≤ u) :
@@ -113,8 +118,8 @@ private theorem integral_telegraphVelocity_one_mul_of_le (hT : ∀ n, Measurable
     s.toNNReal u.toNNReal).integral_neg_one_pow_poissonMeasure, NNReal.coe_mul,
     NNReal.coe_sub hle, Real.coe_toNNReal _ hs, Real.coe_toNNReal _ (hs.trans hsu), mul_assoc]
 
-/-- **Correlations of the velocity.** For independent exponential holding times of rate `a` and an
-initial sign `σ = ±1`, `E[V_s V_u] = c² e^(-2a|u - s|)` at all times `s, u ≥ 0`. -/
+/-- *Correlations of the velocity.* For independent exponential holding times of rate {lean}`a` and
+an initial sign $`\sigma = \pm1`, $`E[V_s V_u] = c^2 e^{-2a|u - s|}` at all times $`s, u \ge 0`. -/
 theorem integral_telegraphVelocity_mul_telegraphVelocity (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     (hσ : ∀ᵐ ω ∂P, σ ω = 1 ∨ σ ω = -1) (c : ℝ) {s u : ℝ} (hs : 0 ≤ s) (hu : 0 ≤ u) :
@@ -135,8 +140,8 @@ theorem integral_telegraphVelocity_mul_telegraphVelocity (hT : ∀ n, Measurable
 
 /-! ### Moments of the position -/
 
-/-- **Fubini's theorem for the unit-speed position.** For a bounded measurable `g`,
-`E[X_t g] = ∫₀ᵗ E[V_s g] ds`. -/
+/-- *Fubini's theorem for the unit-speed position.* For a bounded measurable {lean}`g`,
+$`\mathbb{E}[X_t g] = \int_0^t \mathbb{E}[V_s g] \, ds`. -/
 private theorem integral_telegraphPosition_one_mul [IsFiniteMeasure P]
     (hT : ∀ n, Measurable (T n)) {g : Ω → ℝ} (hg : Measurable g) {C : ℝ} (hgC : ∀ ω, |g ω| ≤ C)
     (t : ℝ) :
@@ -155,8 +160,9 @@ private theorem integral_telegraphPosition_one_mul [IsFiniteMeasure P]
   refine integral_congr_ae (ae_of_all _ fun ω ↦ ?_)
   simp only [telegraphPosition_def, intervalIntegral.integral_mul_const]
 
-/-- **Mean of the position.** For independent exponential holding times of rate `a` and an initial
-sign `σ` independent of them, `E X_t = c E[σ] (1 - e^(-2at)) / (2a)` at every time `t ≥ 0`. -/
+/-- *Mean of the position.* For independent exponential holding times of rate {lean}`a` and an
+initial sign {lean}`σ` independent of them, $`E X_t = c E[\sigma] (1 - e^{-2at}) / (2a)` at every
+time $`t \ge 0`. -/
 theorem integral_telegraphPosition (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P) (hσ : AEMeasurable σ P)
     (hσT : IndepFun σ (fun ω n ↦ T n ω) P) (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :
@@ -189,8 +195,9 @@ theorem integral_telegraphPosition (hT : ∀ n, Measurable (T n)) (hindep : iInd
     (measurable_telegraphPosition hT measurable_const t).aestronglyMeasurable, hY]
   ring
 
-/-- **Second moment of the position.** For independent exponential holding times of rate `a` and
-an initial sign `σ = ±1`, `E X_t² = (c² / a) (t - (1 - e^(-2at)) / (2a))` at every time `t ≥ 0`. -/
+/-- *Second moment of the position.* For independent exponential holding times of rate {lean}`a` and
+an initial sign $`\sigma = \pm1`, $`E X_t^2 = (c^2 / a) (t - (1 - e^{-2at}) / (2a))` at every time
+$`t \ge 0`. -/
 theorem integral_telegraphPosition_sq (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     (hσ : ∀ᵐ ω ∂P, σ ω = 1 ∨ σ ω = -1) (c : ℝ) {t : ℝ} (ht : 0 ≤ t) :

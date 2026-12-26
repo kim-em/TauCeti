@@ -12,59 +12,70 @@ public import TauCeti.Probability.Moments.WeakConvergence
 public import TauCeti.Probability.RandomMatrix.LeadingMoments
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected empirical spectral moments and expected semicircle law for Wigner matrices
 
-For a Hermitian Wigner matrix `H_{n+1}`, the `k`th moment `∫ x ^ k dL_{H_{n+1}}` of its empirical
-spectral measure is the real part of the normalized trace `(n + 1)⁻¹ tr(H_{n+1} ^ k)`. Against `P`,
-this transfers the quantitative trace bounds from `TauCeti.Probability.RandomMatrix.MomentBounds`
-and `TauCeti.Probability.RandomMatrix.LeadingMoments` directly to expected empirical spectral
-moments. The transfer of `Lᵖ` bounds, integrability and expectations from traces to spectral
+For a Hermitian Wigner matrix $`H_{n+1}`, the $`k`th moment $`\int x^k \, dL_{H_{n+1}}` of its
+empirical spectral measure is the real part of the normalized trace $`(n + 1)^{-1} tr(H_{n+1}^k)`.
+Against $`P`, this transfers the quantitative trace bounds from
+{module}`TauCeti.Probability.RandomMatrix.MomentBounds` and
+{module}`TauCeti.Probability.RandomMatrix.LeadingMoments` directly to expected empirical spectral
+moments. The transfer of $`L^p` bounds, integrability and expectations from traces to spectral
 moments holds for every random Hermitian matrix of fixed size, and the Wigner versions are its
 special cases. The quantitative consequences are:
 
-* even expected spectral moments `E[∫ x ^ (2 * m) dL_{H_{n+1}}]` lie within `O((n + 1)⁻¹)` of
-  `s ^ m * catalan m = ∫ x ^ (2 * m) ∂semicircleReal 0 s`;
-* odd expected spectral moments `E[∫ x ^ (2 * m + 1) dL_{H_{n+1}}]` have magnitude
-  `O((n + 1) ^ (-1/2))`, matching `∫ x ^ (2 * m + 1) ∂semicircleReal 0 s = 0`.
+* even expected spectral moments $`E[\int x^{2 m} \, dL_{H_{n+1}}]` lie within $`O((n + 1)^{-1})` of
+  $`s^m \operatorname{catalan}(m) = \int x^{2 m} \, d\operatorname{semicircleReal}(0, s)`;
+* odd expected spectral moments $`E[\int x^{2 m + 1} \, dL_{H_{n+1}}]` have magnitude
+  $`O((n + 1)^{-1/2})`, matching
+  {forward_lean (ns := TauCeti.Probability)}`∫ x : ℝ, x ^ (2 * m + 1) ∂semicircleReal 0 s = 0`.
 
-Because these finite-`n` bounds depend on `n` only through `(n + 1)⁻¹` and `(√(n + 1))⁻¹`,
-expected spectral moment convergence of every order `k : ℕ` holds uniformly for triangular arrays on
-varying probability spaces `(Ω n, P n)` without assuming identically distributed entries. When all
-entry moments are uniformly bounded at each order, the mixture `(P n).bind L_{H_{n+1}}` — the
-expected empirical spectral measure — has finite moments of every order and converges weakly to
-`semicircleReal 0 s` by the method of moments
-(`ProbabilityMeasure.tendsto_of_tendsto_integral_pow`).
+Because these finite-$`n` bounds depend on $`n` only through $`(n + 1)^{-1}` and
+$`(\sqrt{n + 1})^{-1}`, expected spectral moment convergence of every order $`k : \mathbb{N}` holds
+uniformly for triangular arrays on varying probability spaces $`(\Omega n, P n)` without assuming
+identically distributed entries. When all entry moments are uniformly bounded at each order, the
+mixture {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of $`P(n)` and $`L_{H_{n+1}}` —
+the expected empirical spectral measure — has finite moments of every order and converges weakly to
+{forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 s` by the method of moments
+({name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow)}`ProbabilityMeasure.tendsto_of_tendsto_integral_pow`).
 
 ## Main results
 
-* `TauCeti.Probability.memLp_integral_pow_spectralMeasure`,
-  `TauCeti.Probability.integrable_integral_pow_spectralMeasure`, and
-  `TauCeti.Probability.integral_integral_pow_spectralMeasure`: for a random Hermitian matrix, the
-  `Lᵖ` bound, integrability and expectation of a spectral moment, from those of the trace.
-* `TauCeti.Probability.integral_pow_spectralMeasure_wignerMatrix`,
-  `TauCeti.Probability.integral_integral_pow_spectralMeasure_wignerMatrix`, and
-  `TauCeti.Probability.integral_pow_bind_spectralMeasure_wignerMatrix`: deterministic, expected, and
-  mixture spectral moments expressed through normalized traces; the mixture moments use `Lᵏ`
-  corner entries.
-* `TauCeti.Probability.memLp_integral_pow_spectralMeasure_wignerMatrix`: the `k`-th empirical
-  spectral moment of `H_{n+1}` lies in `Lᵖ` under `L^(p * k)` corner entries.
-* `TauCeti.Probability.abs_integral_integral_pow_two_mul_spectralMeasure_wignerMatrix_sub_le` and
-  `TauCeti.Probability.abs_integral_integral_pow_two_mul_add_one_spectralMeasure_wignerMatrix_le`:
-  quantitative `O((n + 1)⁻¹)` and `O((√(n + 1))⁻¹)` error bounds against `semicircleReal 0 s`.
-* `TauCeti.Probability.tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'`,
-  `tendsto_integral_integral_pow_spectralMeasure_wignerMatrix_of_memLp_two_mul'`, and
-  `TauCeti.Probability.tendsto_integral_integral_pow_spectralMeasure_wignerMatrix`: convergence of
-  expected empirical spectral moments of every order `k : ℕ` to `semicircleReal 0 s`.
-* `TauCeti.Probability.tendsto_bind_spectralMeasure_wignerMatrix'` and
-  `TauCeti.Probability.tendsto_bind_spectralMeasure_wignerMatrix`: weak convergence of the expected
-  empirical spectral measure to `semicircleReal 0 s`, together with bounded-continuous test-function
-  corollaries.
+* {forward}`TauCeti.Probability.memLp_integral_pow_spectralMeasure`,
+  {forward}`TauCeti.Probability.integrable_integral_pow_spectralMeasure`, and
+  {forward}`TauCeti.Probability.integral_integral_pow_spectralMeasure`: for a random Hermitian
+  matrix, the $`L^p` bound, integrability and expectation of a spectral moment, from those of the
+  trace.
+* {forward}`TauCeti.Probability.integral_pow_spectralMeasure_wignerMatrix`,
+  {forward}`TauCeti.Probability.integral_integral_pow_spectralMeasure_wignerMatrix`, and
+  {forward}`TauCeti.Probability.integral_pow_bind_spectralMeasure_wignerMatrix`: deterministic,
+  expected, and mixture spectral moments expressed through normalized traces; the mixture moments
+  use $`L^k` corner entries.
+* {forward}`TauCeti.Probability.memLp_integral_pow_spectralMeasure_wignerMatrix`: the $`k`-th
+  empirical spectral moment of $`H_{n+1}` lies in $`L^p` under $`L^{p \cdot k}` corner entries.
+* {forward}`TauCeti.Probability.abs_integral_integral_pow_two_mul_spectralMeasure_wignerMatrix_sub_le`
+  and
+  {forward}`TauCeti.Probability.abs_integral_integral_pow_two_mul_add_one_spectralMeasure_wignerMatrix_le`:
+  quantitative $`O((n + 1)^{-1})` and $`O((\sqrt{n + 1})^{-1})` error bounds against
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 s`.
+* {forward}`TauCeti.Probability.tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'`,
+  {forward (full := TauCeti.Probability.tendsto_integral_integral_pow_spectralMeasure_wignerMatrix_of_memLp_two_mul')}`tendsto_integral_integral_pow_spectralMeasure_wignerMatrix_of_memLp_two_mul'`,
+  and {forward}`TauCeti.Probability.tendsto_integral_integral_pow_spectralMeasure_wignerMatrix`:
+  convergence of expected empirical spectral moments of every order $`k : \mathbb{N}` to
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 s`.
+* {forward}`TauCeti.Probability.tendsto_bind_spectralMeasure_wignerMatrix'` and
+  {forward}`TauCeti.Probability.tendsto_bind_spectralMeasure_wignerMatrix`: weak convergence of the
+  expected empirical spectral measure to
+  {forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 s`, together with bounded-continuous
+  test-function corollaries.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, Lemma 2.1.6.
 -/
 
@@ -82,26 +93,26 @@ section Hermitian
 variable {Ω ι 𝕜 : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι] [DecidableEq ι]
   [Nonempty ι] [RCLike 𝕜] {A : Ω → Matrix ι ι 𝕜}
 
-/-- If the trace of the `k`-th power of a random Hermitian matrix lies in `Lᵖ`, so does its `k`-th
-empirical spectral moment. -/
+/-- If the trace of the {lean}`k`-th power of a random Hermitian matrix lies in $`L^p`, so does its
+{lean}`k`-th empirical spectral moment. -/
 theorem memLp_integral_pow_spectralMeasure (hA : ∀ ω, (A ω).IsHermitian) {p : ℝ≥0∞} {k : ℕ}
     (h : MemLp (fun ω ↦ (A ω ^ k).trace) p P) :
     MemLp (fun ω ↦ ∫ x, x ^ k ∂((A ω).spectralMeasure (hA ω) : Measure ℝ)) p P := by
   simp_rw [Matrix.integral_pow_spectralMeasure]
   exact h.re.const_mul _
 
-/-- If the trace of the `k`-th power of a random Hermitian matrix is integrable, so is its `k`-th
-empirical spectral moment. -/
+/-- If the trace of the {lean}`k`-th power of a random Hermitian matrix is integrable, so is its
+{lean}`k`-th empirical spectral moment. -/
 theorem integrable_integral_pow_spectralMeasure (hA : ∀ ω, (A ω).IsHermitian) {k : ℕ}
     (h : Integrable (fun ω ↦ (A ω ^ k).trace) P) :
     Integrable (fun ω ↦ ∫ x, x ^ k ∂((A ω).spectralMeasure (hA ω) : Measure ℝ)) P :=
   memLp_one_iff_integrable.1 <|
     memLp_integral_pow_spectralMeasure hA (memLp_one_iff_integrable.2 h)
 
-/-- The expected `k`-th empirical spectral moment of a random Hermitian matrix is the real part of
-its normalized expected `k`-th trace. No moment or finiteness hypothesis is needed: the trace of a
-power of a Hermitian matrix is real, and the Bochner integral commutes with the embedding of `ℝ`
-in `𝕜`. -/
+/-- The expected {lean}`k`-th empirical spectral moment of a random Hermitian matrix is the real
+part of its normalized expected {lean}`k`-th trace. No moment or finiteness hypothesis is needed:
+the trace of a power of a Hermitian matrix is real, and the Bochner integral commutes with the
+embedding of $`\mathbb{R}` in {lean}`𝕜`. -/
 theorem integral_integral_pow_spectralMeasure (hA : ∀ ω, (A ω).IsHermitian) (k : ℕ) :
     ∫ ω, (∫ x, x ^ k ∂((A ω).spectralMeasure (hA ω) : Measure ℝ)) ∂P =
       RCLike.re (((Fintype.card ι : ℕ) : 𝕜)⁻¹ * ∫ ω, (A ω ^ k).trace ∂P) := by
@@ -118,8 +129,8 @@ section FixedSpace
 
 variable {Ω : Type*} {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- The `k`th empirical spectral moment of the `(n + 1) × (n + 1)` Wigner matrix is the real part
-of its normalized `k`th trace. -/
+/-- The {lean}`k`th empirical spectral moment of the $`(n + 1) \times (n + 1)` Wigner matrix is the
+real part of its normalized {lean}`k`th trace. -/
 theorem integral_pow_spectralMeasure_wignerMatrix (n k : ℕ) (ω : Ω) :
     (∫ x, x ^ k ∂((wignerMatrix ξ η (n + 1) ω).spectralMeasure
       (wignerMatrix_isHermitian ξ η ω (n + 1)) : Measure ℝ)) =
@@ -131,9 +142,10 @@ theorem integral_pow_spectralMeasure_wignerMatrix (n k : ℕ) (ω : Ω) :
 
 variable [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- If the entries in the `(n + 1) × (n + 1)` corner of the Wigner array lie in `L^(p * k)`, the
-`k`-th empirical spectral moment of `Hₙ₊₁` lies in `Lᵖ` for every `p : ℝ≥0∞`, without
-independence or centering. The measure is assumed finite when `k = 0`. -/
+/-- If the entries in the $`(n + 1) \times (n + 1)` corner of the Wigner array lie in
+$`L^{p \cdot k}`, the {lean}`k`-th empirical spectral moment of $`H_{n+1}` lies in $`L^p` for every
+$`p : \mathbb{R}\ge0\infty`, without independence or centering. The measure is assumed finite when
+$`k = 0`. -/
 theorem memLp_integral_pow_spectralMeasure_wignerMatrix {p : ℝ≥0∞} {k : ℕ}
     (hP : k = 0 → IsFiniteMeasure P) (n : ℕ)
     (hξp : ∀ ij : StrictUpper, ij.val.2 < n + 1 → MemLp (ξ ij) (p * k) P)
@@ -142,9 +154,9 @@ theorem memLp_integral_pow_spectralMeasure_wignerMatrix {p : ℝ≥0∞} {k : �
       (wignerMatrix_isHermitian ξ η ω (n + 1)) : Measure ℝ)) p P :=
   memLp_integral_pow_spectralMeasure _ (memLp_trace_pow_wignerMatrix hP hξp hηp)
 
-/-- The `k`th empirical spectral moment of the `(n + 1) × (n + 1)` Wigner matrix is integrable
-whenever all coordinates in the `(n + 1) × (n + 1)` corner lie in `Lᵏ`. The measure is assumed
-finite when `k = 0`. -/
+/-- The {lean}`k`th empirical spectral moment of the $`(n + 1) \times (n + 1)` Wigner matrix is
+integrable whenever all coordinates in the $`(n + 1) \times (n + 1)` corner lie in $`L^k`. The
+measure is assumed finite when $`k = 0`. -/
 theorem integrable_integral_pow_spectralMeasure_wignerMatrix {k n : ℕ}
     (hP : k = 0 → IsFiniteMeasure P)
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n + 1 → MemLp (ξ ij) k P)
@@ -153,20 +165,22 @@ theorem integrable_integral_pow_spectralMeasure_wignerMatrix {k n : ℕ}
       (wignerMatrix_isHermitian ξ η ω (n + 1)) : Measure ℝ)) P :=
   integrable_integral_pow_spectralMeasure _ (integrable_trace_pow_wignerMatrix hP hξ hη)
 
-/-- The expected `k`th empirical spectral moment is the real part of the normalized expected `k`th
-trace. No moment or finiteness hypothesis is needed: the trace of a power of a Hermitian matrix is
-real, and the Bochner integral commutes with the embedding of `ℝ` in `ℂ`. -/
+/-- The expected {lean}`k`th empirical spectral moment is the real part of the normalized expected
+{lean}`k`th trace. No moment or finiteness hypothesis is needed: the trace of a power of a Hermitian
+matrix is real, and the Bochner integral commutes with the embedding of $`\mathbb{R}` in
+$`\mathbb{C}`. -/
 theorem integral_integral_pow_spectralMeasure_wignerMatrix (n k : ℕ) :
     ∫ ω, (∫ x, x ^ k ∂((wignerMatrix ξ η (n + 1) ω).spectralMeasure
       (wignerMatrix_isHermitian ξ η ω (n + 1)) : Measure ℝ)) ∂P =
       (((n + 1 : ℕ) : ℂ)⁻¹ * ∫ ω, (wignerMatrix ξ η (n + 1) ω ^ k).trace ∂P).re := by
   rw [integral_integral_pow_spectralMeasure, Fintype.card_fin, RCLike.re_to_complex]
 
-/-- **Quantitative expected even spectral moment bound.** For independent entries in the
-`(n + 1) × (n + 1)` corner with `2m`th absolute moments bounded by `B` and centered strictly upper
-entries of second absolute moment `s`, the expected `2m`th empirical spectral moment of `H_{n+1}`
-lies within `O((n + 1)⁻¹)` of the `2m`th moment of `semicircleReal 0 s` (for every `m n : ℕ`).
-Diagonal entries need not be centered. -/
+/-- *Quantitative expected even spectral moment bound.* For independent entries in the
+$`(n + 1) \times (n + 1)` corner with $`2m`th absolute moments bounded by {lean}`B` and centered
+strictly upper entries of second absolute moment {lean}`s`, the expected $`2m`th empirical spectral
+moment of $`H_{n+1}` lies within $`O((n + 1)^{-1})` of the $`2m`th moment of
+{lean}`semicircleReal 0 s` (for every $`m n : \mathbb{N}`). Diagonal entries need not be centered.
+-/
 theorem abs_integral_integral_pow_two_mul_spectralMeasure_wignerMatrix_sub_le
     {m n : ℕ} {B : ℝ} {s : ℝ≥0}
     (hindep : iIndepFun
@@ -198,10 +212,11 @@ theorem abs_integral_integral_pow_two_mul_spectralMeasure_wignerMatrix_sub_le
         norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_le
           (Nat.add_one_ne_zero n) s.coe_nonneg hindep hξzero hξp hηp hξ hη hξsq
 
-/-- **Quantitative expected odd spectral moment bound.** For independent entries in the
-`(n + 1) × (n + 1)` corner with centered strictly upper coordinates and `(2m + 1)`st absolute
-moments bounded by `B`, the expected `(2m + 1)`st empirical spectral moment of `H_{n+1}` has
-magnitude at most `(m + 1) ^ (2 * m + 1) * B / √(n + 1)`. Diagonal entries need not be centered. -/
+/-- *Quantitative expected odd spectral moment bound.* For independent entries in the
+$`(n + 1) \times (n + 1)` corner with centered strictly upper coordinates and $`(2m + 1)`st absolute
+moments bounded by {lean}`B`, the expected $`(2m + 1)`st empirical spectral moment of $`H_{n+1}` has
+magnitude at most $`(m + 1)^{2 \cdot m + 1} \cdot B / \sqrt{n + 1}`. Diagonal entries need not be
+centered. -/
 theorem abs_integral_integral_pow_two_mul_add_one_spectralMeasure_wignerMatrix_le
     {m n : ℕ} {B : ℝ}
     (hindep : iIndepFun
@@ -221,8 +236,9 @@ theorem abs_integral_integral_pow_two_mul_add_one_spectralMeasure_wignerMatrix_l
     (norm_inv_mul_integral_trace_pow_two_mul_add_one_wignerMatrix_le
       hindep hξzero hξp hηp hξ hη)
 
-/-- The empirical spectral measure of the `(n + 1) × (n + 1)` Wigner matrix, viewed as a random
-measure on `ℝ`, is almost everywhere measurable whenever the corner entry coordinates are. -/
+/-- The empirical spectral measure of the $`(n + 1) \times (n + 1)` Wigner matrix, viewed as a
+random measure on $`\mathbb{R}`, is almost everywhere measurable whenever the corner entry
+coordinates are. -/
 theorem aemeasurable_spectralMeasure_wignerMatrix {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n + 1 → AEMeasurable (ξ ij) P)
     (hη : ∀ i < n + 1, AEMeasurable (η i) P) :
@@ -233,9 +249,9 @@ theorem aemeasurable_spectralMeasure_wignerMatrix {n : ℕ}
     (aemeasurable_wignerMatrix hξ hη).subtype_mk
   exact (measurable_subtypeVal.comp Matrix.measurable_spectralMeasure).comp_aemeasurable hH
 
-/-- On a probability space, the mixture `P.bind L_{H_{n+1}}` — the expected empirical spectral
-measure of the Wigner matrix — is a probability measure whenever the corner entry coordinates are
-almost everywhere measurable. -/
+/-- On a probability space, the mixture {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of
+$`P` and $`L_{H_{n+1}}` — the expected empirical spectral measure of the Wigner matrix — is a
+probability measure whenever the corner entry coordinates are almost everywhere measurable. -/
 theorem isProbabilityMeasure_bind_spectralMeasure_wignerMatrix [IsProbabilityMeasure P] {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n + 1 → AEMeasurable (ξ ij) P)
     (hη : ∀ i < n + 1, AEMeasurable (η i) P) :
@@ -244,9 +260,9 @@ theorem isProbabilityMeasure_bind_spectralMeasure_wignerMatrix [IsProbabilityMea
   isProbabilityMeasure_bind (aemeasurable_spectralMeasure_wignerMatrix hξ hη)
     (.of_forall fun _ ↦ inferInstance)
 
-/-- On a finite measure space, the monomial `x ↦ x ^ k` is integrable against the expected
-empirical spectral measure `P.bind L_{H_{n+1}}` whenever the corner entry coordinates lie in
-`Lᵏ`. -/
+/-- On a finite measure space, the monomial $`x \mapsto x^k` is integrable against the expected
+empirical spectral measure {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of $`P` and
+$`L_{H_{n+1}}` whenever the corner entry coordinates lie in $`L^k`. -/
 theorem integrable_pow_bind_spectralMeasure_wignerMatrix [IsFiniteMeasure P] {k n : ℕ}
     (hξp : ∀ ij : StrictUpper, ij.val.2 < n + 1 → MemLp (ξ ij) (k : ℕ) P)
     (hηp : ∀ i < n + 1, MemLp (η i) (k : ℕ) P) :
@@ -283,8 +299,9 @@ theorem integrable_pow_bind_spectralMeasure_wignerMatrix [IsFiniteMeasure P] {k 
           (.of_forall fun _ ↦ by positivity)).symm
     _ < ⊤ := ENNReal.ofReal_lt_top
 
-/-- On a finite measure space with `Lᵏ` corner entries, the `k`th moment of the expected empirical
-spectral measure `P.bind L_{H_{n+1}}` equals the expected `k`th empirical spectral moment. -/
+/-- On a finite measure space with $`L^k` corner entries, the {lean}`k`th moment of the expected
+empirical spectral measure {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of $`P` and
+$`L_{H_{n+1}}` equals the expected {lean}`k`th empirical spectral moment. -/
 theorem integral_pow_bind_spectralMeasure_wignerMatrix [IsFiniteMeasure P] {k n : ℕ}
     (hξp : ∀ ij : StrictUpper, ij.val.2 < n + 1 → MemLp (ξ ij) (k : ℕ) P)
     (hηp : ∀ i < n + 1, MemLp (η i) (k : ℕ) P) :
@@ -302,13 +319,13 @@ end FixedSpace
 
 section Convergence
 
-/-- **Expected spectral moment convergence for triangular Wigner arrays.** On possibly varying
-probability spaces `(Ω n, P n)`, when the diagonal and strictly upper-triangular entries in the
-`(n + 1) × (n + 1)` corner are independent, lie in `L^k`, and have `k`-th absolute moments
-uniformly bounded by `B`, and the strictly upper-triangular entries are centered (with common
-second absolute moment `s` when `k` is positive and even), the expected `k`-th empirical spectral
-moment of `H_{n+1}` converges to the `k`-th moment of `semicircleReal 0 s` (for every
-`k : ℕ`). -/
+/-- *Expected spectral moment convergence for triangular Wigner arrays.* On possibly varying
+probability spaces $`(\Omega n, P n)`, when the diagonal and strictly upper-triangular entries in
+the $`(n + 1) \times (n + 1)` corner are independent, lie in $`L^k`, and have {lean}`k`-th absolute
+moments uniformly bounded by {lean}`B`, and the strictly upper-triangular entries are centered (with
+common second absolute moment {lean}`s` when {lean}`k` is positive and even), the expected
+{lean}`k`-th empirical spectral moment of $`H_{n+1}` converges to the {lean}`k`-th moment of
+{lean}`semicircleReal 0 s` (for every $`k : \mathbb{N}`). -/
 theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : (n : ℕ) → Measure (Ω n)}
     {ξ : (n : ℕ) → StrictUpper → Ω n → ℂ} {η : (n : ℕ) → ℕ → Ω n → ℝ}
@@ -353,15 +370,15 @@ theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'
     exact abs_integral_integral_pow_two_mul_add_one_spectralMeasure_wignerMatrix_le
       (hindep n) (hξzero n) (hξp n) (hηp n) (hξ n) (hη n)
 
-/-- **Expected spectral moment convergence for triangular Wigner arrays under `L^(2k)` bounds.**
-On possibly varying probability spaces `(Ω n, P n)`, when the diagonal and strictly
-upper-triangular entries in the `(n + 1) × (n + 1)` corner are jointly independent, lie in
-`L^(2k)` with `2k`-th absolute moments uniformly bounded by `B`, and the strictly upper-triangular
-entries are centered (with common second absolute moment `s` when `k` is positive and even), the
-expected `k`-th empirical spectral moment of `H_{n+1}` converges to the `k`-th moment of
-`semicircleReal 0 s` (derived from
-`tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'` via Cauchy--Schwarz for use with the
-variance-based in-probability and almost-sure convergence theorems). -/
+/-- *Expected spectral moment convergence for triangular Wigner arrays under $`L^{2k}` bounds.* On
+possibly varying probability spaces $`(\Omega n, P n)`, when the diagonal and strictly
+upper-triangular entries in the $`(n + 1) \times (n + 1)` corner are jointly independent, lie in
+$`L^{2k}` with $`2k`-th absolute moments uniformly bounded by {lean}`B`, and the strictly
+upper-triangular entries are centered (with common second absolute moment {lean}`s` when {lean}`k`
+is positive and even), the expected {lean}`k`-th empirical spectral moment of $`H_{n+1}` converges
+to the {lean}`k`-th moment of {lean}`semicircleReal 0 s` (derived from
+{name}`tendsto_integral_integral_pow_spectralMeasure_wignerMatrix'` via Cauchy--Schwarz for use with
+the variance-based in-probability and almost-sure convergence theorems). -/
 theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix_of_memLp_two_mul'
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : (n : ℕ) → Measure (Ω n)}
     {ξ : (n : ℕ) → StrictUpper → Ω n → ℂ} {η : (n : ℕ) → ℕ → Ω n → ℝ}
@@ -394,11 +411,12 @@ theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix_of_memLp_two_
     (fun n ij hij ↦ hsqrt (hξp n ij hij) (hξ n ij hij))
     (fun n i hi ↦ hsqrt (hηp n i hi) (hη n i hi)) hξsq
 
-/-- **Expected spectral moment convergence for Wigner matrices.** On a single infinite entry array
-with independent coordinates, diagonal and strictly upper-triangular entries lying in `L^k` with
-uniformly bounded `k`-th absolute moments, and centered off-diagonal entries (with common second
-absolute moment `s` when `k` is positive and even), the expected `k`-th empirical spectral moment
-of `H_{n+1}` converges to `∫ x ^ k ∂semicircleReal 0 s` (for every `k : ℕ`). -/
+/-- *Expected spectral moment convergence for Wigner matrices.* On a single infinite entry array
+with independent coordinates, diagonal and strictly upper-triangular entries lying in $`L^k` with
+uniformly bounded {lean}`k`-th absolute moments, and centered off-diagonal entries (with common
+second absolute moment {lean}`s` when {lean}`k` is positive and even), the expected {lean}`k`-th
+empirical spectral moment of $`H_{n+1}` converges to {lean}`∫ x : ℝ, x ^ k ∂semicircleReal 0 s` (for
+every $`k : \mathbb{N}`). -/
 theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ} {k : ℕ} {B : ℝ} {s : ℝ≥0}
@@ -417,10 +435,11 @@ theorem tendsto_integral_integral_pow_spectralMeasure_wignerMatrix
     (fun _ ij _ ↦ hξp ij) (fun _ i _ ↦ hηp i)
     (fun _ ij _ ↦ hξ ij) (fun _ i _ ↦ hη i) (fun hk heven _ ij _ ↦ hξsq hk heven ij)
 
-/-- **Weak convergence of expected empirical spectral measures for triangular Wigner arrays.**
-For independent corner entries on varying spaces `(Ω n, P n)` with centered strictly upper entries
-of common second absolute moment `s` and uniformly bounded moments of every order, the expected
-empirical spectral measures `(P n).bind L_{H_{n+1}}` converge weakly to `semicircleReal 0 s`. -/
+/-- *Weak convergence of expected empirical spectral measures for triangular Wigner arrays.* For
+independent corner entries on varying spaces $`(\Omega n, P n)` with centered strictly upper entries
+of common second absolute moment {lean}`s` and uniformly bounded moments of every order, the
+expected empirical spectral measures {name (full := MeasureTheory.Measure.bind)}`Measure.bind` of
+$`P(n)` and $`L_{H_{n+1}}` converge weakly to {lean}`semicircleReal 0 s`. -/
 theorem tendsto_bind_spectralMeasure_wignerMatrix'
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : (n : ℕ) → Measure (Ω n)}
     {ξ : (n : ℕ) → StrictUpper → Ω n → ℂ} {η : (n : ℕ) → ℕ → Ω n → ℝ} {s : ℝ≥0}
@@ -457,10 +476,11 @@ theorem tendsto_bind_spectralMeasure_wignerMatrix'
   exact hconv.congr fun n ↦
     (integral_pow_bind_spectralMeasure_wignerMatrix (hξp k n) (hηp k n)).symm
 
-/-- **Weak convergence of the expected empirical spectral measure for Wigner matrices.**
-On a single infinite entry array with independent coordinates, centered off-diagonal entries of
-common second absolute moment `s`, and uniformly bounded moments of every order,
-`P.bind L_{H_{n+1}}` converges weakly to `semicircleReal 0 s`. -/
+/-- *Weak convergence of the expected empirical spectral measure for Wigner matrices.* On a single
+infinite entry array with independent coordinates, centered off-diagonal entries of common second
+absolute moment {lean}`s`, and uniformly bounded moments of every order,
+{name (full := MeasureTheory.Measure.bind)}`Measure.bind` of $`P` and $`L_{H_{n+1}}` converges
+weakly to {lean}`semicircleReal 0 s`. -/
 theorem tendsto_bind_spectralMeasure_wignerMatrix
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ} {s : ℝ≥0}
@@ -486,8 +506,9 @@ theorem tendsto_bind_spectralMeasure_wignerMatrix
     (fun k ↦ let ⟨B, hB⟩ := hη k; ⟨B, fun _ i _ ↦ hB i⟩)
     (fun _ ij _ ↦ hξsq ij)
 
-/-- For any bounded continuous test function `f : ℝ →ᵇ ℝ` and triangular Wigner array satisfying
-the corner moment hypotheses, `E[∫ f dL_{H_{n+1}}]` converges to `∫ f ∂semicircleReal 0 s`. -/
+/-- For any bounded continuous test function {lean}`f : ℝ →ᵇ ℝ` and triangular Wigner array
+satisfying the corner moment hypotheses, $`E[\int f \, dL_{H_{n+1}}]` converges to
+{lean}`∫ x, f x ∂semicircleReal 0 s`. -/
 theorem tendsto_integral_integral_boundedContinuousFunction_spectralMeasure_wignerMatrix'
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : (n : ℕ) → Measure (Ω n)}
     {ξ : (n : ℕ) → StrictUpper → Ω n → ℂ} {η : (n : ℕ) → ℕ → Ω n → ℝ} {s : ℝ≥0}
@@ -521,8 +542,9 @@ theorem tendsto_integral_integral_boundedContinuousFunction_spectralMeasure_wign
       (fun i hi ↦ (hηp 0 n i hi).aestronglyMeasurable.aemeasurable)
   exact Measure.integral_bind hL (f.integrable _)
 
-/-- For any bounded continuous test function `f : ℝ →ᵇ ℝ` on a single infinite Wigner array
-satisfying the moment hypotheses, `E[∫ f dL_{H_{n+1}}]` converges to `∫ f ∂semicircleReal 0 s`. -/
+/-- For any bounded continuous test function {lean}`f : ℝ →ᵇ ℝ` on a single infinite Wigner array
+satisfying the moment hypotheses, $`E[\int f \, dL_{H_{n+1}}]` converges to
+{lean}`∫ x, f x ∂semicircleReal 0 s`. -/
 theorem tendsto_integral_integral_boundedContinuousFunction_spectralMeasure_wignerMatrix
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ} {s : ℝ≥0}

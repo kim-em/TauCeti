@@ -14,57 +14,64 @@ import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.AlmostSure
 import TauCeti.Probability.Distributions.Gaussian.Symmetry
 import TauCeti.Probability.RandomMatrices.GaussianEnsemble.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The isotropic resolvent of the GOE and GUE
 
-Let `H_N = gaussianEnsemble β N G` be built from an array `G` of independent standard Gaussian
-coordinates: the GOE for `β = 1` and the GUE otherwise. For a non-real `z` and a deterministic unit
-vector `u`, the quadratic form `uᴴ (H_N - z)⁻¹ u` of the resolvent converges almost surely to the
-resolvent transform `m(z) = ∫ (x - z)⁻¹ dσ(x)` of the semicircle law `σ`, whatever the unit vectors
-`u = u_N` and whatever the coupling of the arrays across `N`. The normalized trace of the
-resolvent, the average of these quadratic forms over an orthonormal basis, tends to `m(z)` by the
-semicircle law; the point here is that a single direction already sees the limit.
+Let $`H_N = \operatorname{gaussianEnsemble}(\beta, N, G)` be built from an array $`G` of independent
+standard Gaussian coordinates: the GOE for $`\beta = 1` and the GUE otherwise. For a non-real $`z`
+and a deterministic unit vector $`u`, the quadratic form $`u^{H} (H_N - z)^{-1} u` of the resolvent
+converges almost surely to the resolvent transform $`m(z) = \int (x - z)^{-1} \, d\sigma(x)` of the
+semicircle law $`\sigma`, whatever the unit vectors $`u = u_N` and whatever the coupling of the
+arrays across $`N`. The normalized trace of the resolvent, the average of these quadratic forms over
+an orthonormal basis, tends to $`m(z)` by the semicircle law; the point here is that a single
+direction already sees the limit.
 
 The mean and the fluctuations are treated separately.
 
-* The law of `H_N` is invariant under conjugation by real orthogonal matrices, which act on the
-  array by orthogonal matrices (`TauCeti.Probability.gaussianEnsemble_one_goeConjMatrix_mulVec`
-  and `TauCeti.Probability.gaussianEnsemble_gueConjMatrix_mulVec_of_ne_one`) and so preserve the
-  standard Gaussian law. The mean resolvent therefore commutes with every real orthogonal matrix
-  and is scalar (`TauCeti.mem_range_scalar_of_forall_commute_orthogonalComplexMatrix`): it is the
-  mean normalized resolvent trace times the identity. So the mean of `uᴴ (H_N - z)⁻¹ u` is the
-  mean normalized resolvent trace, which tends to `m(z)` by the almost sure semicircle law and
+* The law of $`H_N` is invariant under conjugation by real orthogonal matrices, which act on the
+  array by orthogonal matrices
+  ({name}`TauCeti.Probability.gaussianEnsemble_one_goeConjMatrix_mulVec` and
+  {name}`TauCeti.Probability.gaussianEnsemble_gueConjMatrix_mulVec_of_ne_one`) and so preserve the
+  standard Gaussian law. The mean resolvent therefore commutes with every real orthogonal matrix and
+  is scalar ({name}`TauCeti.mem_range_scalar_of_forall_commute_orthogonalComplexMatrix`): it is the
+  mean normalized resolvent trace times the identity. So the mean of $`u^{H} (H_N - z)^{-1} u` is
+  the mean normalized resolvent trace, which tends to $`m(z)` by the almost sure semicircle law and
   dominated convergence.
-* The quadratic form is `|Im z|⁻²`-Lipschitz in the matrix for the operator norm
-  (`Matrix.IsHermitian.norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_le`), hence
-  `√2 |Im z|⁻² / √N`-Lipschitz in the array, so by Gaussian concentration and the Borel–Cantelli
-  lemma it is almost surely asymptotic to its mean
-  (`TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith_complex`).
+* The quadratic form is $`|\operatorname{Im} z|^{-2}`-Lipschitz in the matrix for the operator norm
+  ({name}`Matrix.IsHermitian.norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_le`), hence
+  $`\sqrt{2} \, |\operatorname{Im} z|^{-2} / \sqrt{N}`-Lipschitz in the array, so by Gaussian
+  concentration and the Borel–Cantelli lemma it is almost surely asymptotic to its mean
+  ({name}`TauCeti.Probability.ae_tendsto_sub_integral_of_lipschitzWith_complex`).
 
-A real `x` off the spectrum of `H_N` is an eigenvalue of the rank-one spiked matrix
-`H_N + θ u uᴴ` exactly when `1 + θ uᴴ (H_N - x)⁻¹ u = 0`
-(`Matrix.mem_spectrum_add_vecMulVec_iff`). The convergence proved here, off the
-real axis, is the isotropic input for locating the outliers of spiked GOE and GUE matrices; using
-it at real `x` outside `[-2, 2]` also requires the convergence of the extreme eigenvalues of `H_N`.
+A real $`x` off the spectrum of $`H_N` is an eigenvalue of the rank-one spiked matrix
+$`H_N + \theta u u^{H}` exactly when $`1 + \theta u^{H} (H_N - x)^{-1} u = 0`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.SecularEquation")}`Matrix.mem_spectrum_add_vecMulVec_iff`).
+The convergence proved here, off the real axis, is the isotropic input for locating the outliers of
+spiked GOE and GUE matrices; using it at real $`x` outside $`[-2, 2]` also requires the convergence
+of the extreme eigenvalues of $`H_N`.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.integral_inv_gaussianEnsemble_sub_smul_one`: the mean resolvent of
-  the GOE and GUE is the mean normalized resolvent trace times the identity.
-* `ProbabilityTheory.HasLaw.integral_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`:
-  the mean of `uᴴ (H_N - z)⁻¹ u` is `uᴴ u` times the mean normalized resolvent trace.
-* `TauCeti.Probability.tendsto_integral_normalizedResolventTrace_gaussianEnsemble`: the mean
-  normalized resolvent trace tends to the resolvent transform of the semicircle law.
-* `TauCeti.Probability.lipschitzWith_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`:
-  the quadratic form `uᴴ (H - z)⁻¹ u` is `‖u‖² |Im z|⁻² √2 / √N`-Lipschitz in the array.
-* `TauCeti.Probability.ae_tendsto_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`: for
-  deterministic unit vectors `u_N`, almost surely `uᴴ (H_N - z)⁻¹ u` tends to the resolvent
-  transform of the semicircle law at `z`.
+* {forward}`ProbabilityTheory.HasLaw.integral_inv_gaussianEnsemble_sub_smul_one`: the mean resolvent
+  of the GOE and GUE is the mean normalized resolvent trace times the identity.
+* {forward}`ProbabilityTheory.HasLaw.integral_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`:
+  the mean of $`u^{H} (H_N - z)^{-1} u` is $`u^{H} u` times the mean normalized resolvent trace.
+* {forward}`TauCeti.Probability.tendsto_integral_normalizedResolventTrace_gaussianEnsemble`: the
+  mean normalized resolvent trace tends to the resolvent transform of the semicircle law.
+* {forward}`TauCeti.Probability.lipschitzWith_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`:
+  the quadratic form $`u^{H} (H - z)^{-1} u` is
+  $`\|u\|^2 \, |\operatorname{Im} z|^{-2} \sqrt{2} / \sqrt{N}`-Lipschitz in the array.
+* {forward}`TauCeti.Probability.ae_tendsto_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec`:
+  for deterministic unit vectors $`u_N`, almost surely $`u^{H} (H_N - z)^{-1} u` tends to the
+  resolvent transform of the semicircle law at $`z`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.3 and §2.5.1.
 * F. Benaych-Georges, R. R. Nadakuditi, *The eigenvalues and eigenvectors of finite, low rank
   perturbations of large random matrices*, Adv. Math. 227 (2011), 494–521, §§2–4.
@@ -81,8 +88,8 @@ namespace TauCeti.Probability
 
 variable {β n : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For every `β`, conjugating `gaussianEnsemble β n g` by the complex matrix of a real
-orthogonal matrix transforms the coordinates `g` by an orthogonal matrix. -/
+/-- For every {lean}`β`, conjugating {forward_lean}`gaussianEnsemble β n g` by the complex matrix of
+a real orthogonal matrix transforms the coordinates $`g` by an orthogonal matrix. -/
 private theorem exists_mem_orthogonalGroup_gaussianEnsemble_mulVec (β : ℕ)
     (O : orthogonalGroup (Fin n) ℝ) :
     ∃ M ∈ orthogonalGroup (Fin n × Fin n) ℝ, ∀ g : Fin n × Fin n → ℝ,
@@ -99,8 +106,8 @@ private theorem continuous_gaussianEnsemble_ofLp (β n : ℕ) :
     Continuous fun x : EuclideanSpace ℝ (Fin n × Fin n) ↦ gaussianEnsemble β n x.ofLp :=
   continuous_gaussianEnsemble.comp (PiLp.continuous_ofLp 2 _)
 
-/-- At a non-real `z`, the resolvent of `gaussianEnsemble β n` is integrable under the standard
-Gaussian law of the Euclidean coordinates. -/
+/-- At a non-real {lean}`z`, the resolvent of {lean}`gaussianEnsemble β n` is integrable under the
+standard Gaussian law of the Euclidean coordinates. -/
 private theorem integrable_inv_gaussianEnsemble_sub_smul_one_stdGaussian (β n : ℕ) {z : ℂ}
     (hz : z.im ≠ 0) :
     Integrable (fun x : EuclideanSpace ℝ (Fin n × Fin n) ↦ (gaussianEnsemble β n x.ofLp - z • 1)⁻¹)
@@ -108,15 +115,15 @@ private theorem integrable_inv_gaussianEnsemble_sub_smul_one_stdGaussian (β n :
   (continuous_gaussianEnsemble_ofLp β n).integrable_inv_sub_smul_one
     (fun x ↦ isHermitian_gaussianEnsemble β n x.ofLp) hz
 
-/-- At a non-real `z`, the resolvent of `gaussianEnsemble β n G` is integrable when the array `G`
-has independent standard Gaussian coordinates. -/
+/-- At a non-real {lean}`z`, the resolvent of {forward_lean}`gaussianEnsemble β n G` is integrable
+when the array {lean}`G` has independent standard Gaussian coordinates. -/
 private theorem integrable_inv_gaussianEnsemble_sub_smul_one {G : Ω → Fin n × Fin n → ℝ}
     (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P) {z : ℂ} (hz : z.im ≠ 0) :
     Integrable (fun ω ↦ (gaussianEnsemble β n (G ω) - z • 1)⁻¹) P :=
   hG.toLp_stdGaussian.integrable_comp
     (integrable_inv_gaussianEnsemble_sub_smul_one_stdGaussian β n hz)
 
-/-- The mean resolvent of `gaussianEnsemble β n` under the standard Gaussian law of the
+/-- The mean resolvent of {lean}`gaussianEnsemble β n` under the standard Gaussian law of the
 coordinates is a scalar matrix. -/
 private theorem integral_inv_gaussianEnsemble_sub_smul_one_mem_range_scalar (β n : ℕ) {z : ℂ}
     (hz : z.im ≠ 0) :
@@ -158,9 +165,9 @@ open TauCeti TauCeti.Probability
 
 variable {β n : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **The mean resolvent of the GOE and GUE is scalar.** If the array `G` has independent standard
-Gaussian coordinates, then at every non-real `z` the mean resolvent of `gaussianEnsemble β n G` is
-the mean normalized resolvent trace times the identity. -/
+/-- *The mean resolvent of the GOE and GUE is scalar.* If the array {lean}`G` has independent
+standard Gaussian coordinates, then at every non-real {lean}`z` the mean resolvent of
+{forward_lean}`gaussianEnsemble β n G` is the mean normalized resolvent trace times the identity. -/
 theorem integral_inv_gaussianEnsemble_sub_smul_one
     {G : Ω → Fin n × Fin n → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {z : ℂ} (hz : z.im ≠ 0) :
@@ -182,8 +189,9 @@ theorem integral_inv_gaussianEnsemble_sub_smul_one
       (integrable_inv_gaussianEnsemble_sub_smul_one_stdGaussian β n hz), ← hcR]
   simp [← smul_one_eq_diagonal, normalizedTraceCLM_one]
 
-/-- The mean of the quadratic form `uᴴ (H - z)⁻¹ u` of the resolvent of the GOE or GUE matrix
-`H = gaussianEnsemble β n G` is `uᴴ u` times its mean normalized resolvent trace. -/
+/-- The mean of the quadratic form $`u^{H} (H - z)^{-1} u` of the resolvent of the GOE or GUE matrix
+$`H = \operatorname{gaussianEnsemble}(\beta, n, G)` is $`u^{H} u` times its mean normalized
+resolvent trace. -/
 theorem integral_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec
     {G : Ω → Fin n × Fin n → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {z : ℂ} (hz : z.im ≠ 0) (u : Fin n → ℂ) :
@@ -205,10 +213,10 @@ namespace TauCeti.Probability
 
 variable {β n : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **The semicircle law for the mean resolvent of the GOE and GUE.** Let each array `G n` have
-independent standard Gaussian coordinates. At every non-real `z`, the mean normalized resolvent
-trace of `gaussianEnsemble β N (G n)`, `N = n + 1`, tends to the resolvent transform of the
-semicircle law at `z`. -/
+/-- *The semicircle law for the mean resolvent of the GOE and GUE.* Let each array $`G(n)` have
+independent standard Gaussian coordinates. At every non-real {lean}`z`, the mean normalized
+resolvent trace of $`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, tends to the
+resolvent transform of the semicircle law at {lean}`z`. -/
 theorem tendsto_integral_normalizedResolventTrace_gaussianEnsemble
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {z : ℂ} (hz : z.im ≠ 0) :
@@ -234,9 +242,10 @@ theorem tendsto_integral_normalizedResolventTrace_gaussianEnsemble
     exact resolventTransform_spectralMeasure _ _
       ((isHermitian_gaussianEnsemble β (n + 1) (G n ω)).notMem_spectrum_of_im_ne_zero hz)
 
-/-- At a non-real `z`, the quadratic form `uᴴ (H - z)⁻¹ u` of the resolvent of
-`H = gaussianEnsemble β n g` is a `‖u‖² |Im z|⁻² √2 / √n`-Lipschitz function of the Euclidean
-coordinates `g`. -/
+/-- At a non-real {lean}`z`, the quadratic form $`u^{H} (H - z)^{-1} u` of the resolvent of
+$`H = \operatorname{gaussianEnsemble}(\beta, n, g)` is a
+$`\|u\|^2 \, |\operatorname{Im} z|^{-2} \sqrt{2} / \sqrt{n}`-Lipschitz function of the Euclidean
+coordinates $`g`. -/
 theorem lipschitzWith_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec (β n : ℕ) {z : ℂ}
     (hz : z.im ≠ 0) (u : Fin n → ℂ) :
     LipschitzWith (‖WithLp.toLp 2 u‖₊ ^ 2 * ‖z.im‖₊⁻¹ ^ 2 * (NNReal.sqrt 2 / NNReal.sqrt n))
@@ -265,11 +274,11 @@ theorem lipschitzWith_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec (
         rw [Real.norm_eq_abs]
         ring
 
-/-- **The isotropic semicircle law for the GOE and GUE.** Let each array `G n` have independent
-standard Gaussian coordinates, with any coupling across `n`, and let `u n` be deterministic unit
-vectors. At every non-real `z`, almost surely the quadratic form `uᴴ (H_N - z)⁻¹ u` of the
-resolvent of `H_N = gaussianEnsemble β N (G n)`, `N = n + 1`, `u = u n`, tends to the resolvent
-transform of the semicircle law at `z`. -/
+/-- *The isotropic semicircle law for the GOE and GUE.* Let each array $`G(n)` have independent
+standard Gaussian coordinates, with any coupling across $`n`, and let $`u(n)` be deterministic unit
+vectors. At every non-real {lean}`z`, almost surely the quadratic form $`u^{H} (H_N - z)^{-1} u` of
+the resolvent of $`H_N = \operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`,
+$`u = u(n)`, tends to the resolvent transform of the semicircle law at {lean}`z`. -/
 theorem ae_tendsto_star_dotProduct_inv_gaussianEnsemble_sub_smul_one_mulVec
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P)

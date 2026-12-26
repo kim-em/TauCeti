@@ -9,6 +9,8 @@ public import TauCeti.MeasureTheory.MeasurableSpace.Projection
 public import TauCeti.Probability.Process.Filtration.Progressive
 public import Mathlib.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Debuts of progressive sets
 
@@ -18,18 +20,19 @@ with a bottom element, including nonnegative real time. The infimum need not bel
 the fiber. Its strict sublevel events are projections of the set restricted to an initial
 time interval.
 
-For standard Borel time with measurable open sets and a closed order, a progressive set's
-strict debut sublevels at time `t` are null-measurable with respect to `P.trim (ℱ.le t)`
-for any s-finite measure `P`. When these trimmed measures are complete
-(in particular, when `ℱ.IsComplete P`), the sublevels are measurable in the current sigma
-algebra. For standard Borel time with a first-countable order topology, right continuity
-of the filtration then makes the debut a stopping time. This proof uses measurable
-projection alone and does not select a point of the set or use an
-optional/predictable section theorem.
+For standard Borel time with measurable open sets and a closed order, a progressive set's strict
+debut sublevels at time $`t` are null-measurable with respect to {name}`MeasureTheory.Measure.trim`
+of $`P` along {name}`MeasureTheory.Filtration.le` ℱ at time $`t` for any s-finite measure $`P`. When
+these trimmed measures are complete (in particular, when
+{forward}`MeasureTheory.Filtration.IsComplete` holds for ℱ and $`P`), the sublevels are measurable
+in the current sigma algebra. For standard Borel time with a first-countable order topology, right
+continuity of the filtration then makes the debut a stopping time. This proof uses measurable
+projection alone and does not select a point of the set or use an optional/predictable section
+theorem.
 
 ## References
 
-* C. Dellacherie and P.-A. Meyer, *Probabilities and Potential*, Chapters I–IV,
+* C. Dellacherie and P.-A. Meyer, _Probabilities and Potential_, Chapters I–IV,
   North-Holland, 1978, Chapter IV, Theorem 50 (the debut theorem).
 -/
 
@@ -148,7 +151,7 @@ variable {ι Ω : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSp
   {P : Measure Ω} [SFinite P] {s : Set (ι × Ω)}
 
 /-- For standard Borel time with measurable open sets and a closed order, a progressive
-set's strict debut sublevel is null-measurable for the s-finite measure `P` trimmed to the
+set's strict debut sublevel is null-measurable for the s-finite measure {lean}`P` trimmed to the
 current sigma algebra. No usual conditions are needed. -/
 theorem nullMeasurableSet_debut_lt [OrderClosedTopology ι]
     (hs : MeasurableSet[ℱ.progressive] s) (t : ι) :
@@ -173,19 +176,19 @@ theorem nullMeasurableSet_debut_lt [OrderClosedTopology ι]
   rw [he]
   exact hA.nullMeasurableSet_image_snd
 
-/-- For standard Borel time with measurable open sets and a closed order, a progressive
-set's strict debut sublevel is measurable at time `t` if the s-finite measure `P` trimmed
-to `ℱ t` is complete, in particular under `ℱ.IsComplete P`. -/
+/-- For standard Borel time with measurable open sets and a closed order, a progressive set's strict
+debut sublevel is measurable at time {lean}`t` if the s-finite measure {lean}`P` trimmed to
+{lean}`ℱ t` is complete, in particular under {lean}`ℱ.IsComplete P`. -/
 theorem measurableSet_debut_lt [OrderClosedTopology ι]
     (hs : MeasurableSet[ℱ.progressive] s) (P : Measure Ω)
     [SFinite P] (t : ι) [(P.trim (ℱ.le t)).IsComplete] :
     MeasurableSet[ℱ t] {ω | debut s ω < t} :=
   (hs.nullMeasurableSet_debut_lt (P := P) t).measurable_of_complete
 
-/-- **The debut theorem.** For standard Borel time with measurable open sets and a
-first-countable order topology, a right-continuous filtration with complete trims of an
-s-finite measure `P` makes every progressive set's debut a stopping time. In particular,
-`ℱ.IsComplete P` supplies the required trim completeness. No graph point or section is asserted. -/
+/-- *The debut theorem.* For standard Borel time with measurable open sets and a first-countable
+order topology, a right-continuous filtration with complete trims of an s-finite measure {lean}`P`
+makes every progressive set's debut a stopping time. In particular, {lean}`ℱ.IsComplete P` supplies
+the required trim completeness. No graph point or section is asserted. -/
 theorem isStoppingTime_debut [OrderTopology ι] [FirstCountableTopology ι]
     (hs : MeasurableSet[ℱ.progressive] s) (P : Measure Ω)
     [SFinite P] [ℱ.IsRightContinuous] [∀ t, (P.trim (ℱ.le t)).IsComplete] :

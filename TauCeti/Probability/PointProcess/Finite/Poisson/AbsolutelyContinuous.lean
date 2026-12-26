@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
 import TauCeti.MeasureTheory.Measure.PiWithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute continuity of Poisson laws on a window
 
-For intensity measures `ν₀` and `ν₁` that are finite on a window `W`, the Poisson law
-`TauCeti.poissonConfigLaw ν₁ W` on finite configurations is absolutely continuous with respect to
-`TauCeti.poissonConfigLaw ν₀ W` exactly when `ν₁.restrict W ≪ ν₀.restrict W`. The intensities may
-have atoms, and `W` need not be measurable.
+For intensity measures $`\nu_0` and $`\nu_1` that are finite on a window $`W`, the Poisson law
+{name}`TauCeti.poissonConfigLaw` of $`\nu_1` on $`W` on finite configurations is absolutely
+continuous with respect to {name}`TauCeti.poissonConfigLaw` of $`\nu_0` on $`W` exactly when
+$`\nu_1|_W \ll \nu_0|_W`. The intensities may have atoms, and $`W` need not be measurable.
 
-If `ν₁.restrict W ≪ ν₀.restrict W`, then every product of `ν₁.restrict W` is absolutely
-continuous with respect to the product of `ν₀.restrict W`, and the Poisson laws are sums of images
+If $`\nu_1|_W \ll \nu_0|_W`, then every product of $`\nu_1|_W` is absolutely
+continuous with respect to the product of $`\nu_0|_W`, and the Poisson laws are sums of images
 of these products with positive weights. Conversely, the event that some point of the
-configuration lies in a set `A` is null for the Poisson law of `μ` on `W` exactly when
-`μ.restrict W A = 0`, since the term of one-point configurations charges it with a positive
-multiple of `μ.restrict W A`; so a set separating the intensities gives an event separating the
+configuration lies in a set $`A` is null for the Poisson law of $`\mu` on $`W` exactly when
+$`\mu|_W(A) = 0`, since the term of one-point configurations charges it with a positive
+multiple of $`\mu|_W(A)`; so a set separating the intensities gives an event separating the
 laws.
 
 ## Main results
 
-* `TauCeti.poissonConfigLaw_setOf_exists_mem_eq_zero_iff`: for `μ W ≠ ∞`, this event is null for
-  `poissonConfigLaw μ W` exactly when `μ.restrict W A = 0`.
-* `TauCeti.poissonConfigLaw_absolutelyContinuous_of_restrict`,
-  `TauCeti.absolutelyContinuous_restrict_of_poissonConfigLaw`: the two implications, each with the
-  one finiteness hypothesis it needs.
-* `TauCeti.poissonConfigLaw_absolutelyContinuous_iff`: the equivalence.
+* {forward}`TauCeti.poissonConfigLaw_setOf_exists_mem_eq_zero_iff`: for $`\mu W \ne \infty`, this
+  event is null for $`\operatorname{poissonConfigLaw}(\mu, W)` exactly when $`\mu|_W(A) = 0`.
+* {forward}`TauCeti.poissonConfigLaw_absolutelyContinuous_of_restrict`,
+  {forward}`TauCeti.absolutelyContinuous_restrict_of_poissonConfigLaw`: the two implications, each
+  with the one finiteness hypothesis it needs.
+* {forward}`TauCeti.poissonConfigLaw_absolutelyContinuous_iff`: the equivalence.
 
 ## References
 
-* Yu. A. Kutoyants, *Statistical Inference for Spatial Poisson Processes*, Lecture Notes in
+* Yu. A. Kutoyants, _Statistical Inference for Spatial Poisson Processes_, Lecture Notes in
   Statistics 134, Springer, 1998.
-* P. Brémaud, *Point Process Calculus in Time and Space: An Introduction with Applications*,
+* P. Brémaud, _Point Process Calculus in Time and Space: An Introduction with Applications_,
   Probability Theory and Stochastic Modelling 98, Springer, 2020: compare Theorem 3.5.4, p. 95,
   for Poisson processes on a general space.
 -/
@@ -53,15 +56,15 @@ variable {S : Type*}
 
 variable [MeasurableSpace S]
 
-/-- If `μ.restrict W A = 0`, then almost no configuration of the Poisson law of `μ` on `W` has a
-point in `A`. -/
+/-- If {lean}`μ.restrict W A = 0`, then almost no configuration of the Poisson law of {lean}`μ` on
+{lean}`W` has a point in {lean}`A`. -/
 theorem poissonConfigLaw_setOf_exists_mem_eq_zero (μ : Measure S) (W : Set S) {A : Set S}
     (hA : μ.restrict W A = 0) : poissonConfigLaw μ W {x | ∃ u ∈ x, u ∈ A} = 0 := by
   simpa [ae_iff] using
     ae_forall_mem_poissonConfigLaw μ W (p := (· ∉ A)) (measure_eq_zero_iff_ae_notMem.1 hA)
 
-/-- On a window of finite measure, if almost no configuration of the Poisson law of `μ` on `W` has
-a point in `A`, then `μ.restrict W A = 0`. -/
+/-- On a window of finite measure, if almost no configuration of the Poisson law of {lean}`μ` on
+{lean}`W` has a point in {lean}`A`, then {lean}`μ.restrict W A = 0`. -/
 theorem restrict_eq_zero_of_poissonConfigLaw_setOf_exists_mem {μ : Measure S} {W A : Set S}
     (hW : μ W ≠ ∞) (h : poissonConfigLaw μ W {x | ∃ u ∈ x, u ∈ A} = 0) :
     μ.restrict W A = 0 := by
@@ -73,8 +76,8 @@ theorem restrict_eq_zero_of_poissonConfigLaw_setOf_exists_mem {μ : Measure S} {
   rw [← (measurePreserving_funUnique (μ.restrict W) (Fin 1)).measure_preimage_equiv A]
   exact measure_mono_null hsub (pi_preimage_toConfig_eq_zero_of_poissonConfigLaw hW h 1)
 
-/-- On a window of finite measure, almost no configuration of the Poisson law of `μ` on `W` has a
-point in `A` exactly when `μ.restrict W A = 0`. -/
+/-- On a window of finite measure, almost no configuration of the Poisson law of {lean}`μ` on
+{lean}`W` has a point in {lean}`A` exactly when {lean}`μ.restrict W A = 0`. -/
 theorem poissonConfigLaw_setOf_exists_mem_eq_zero_iff {μ : Measure S} {W A : Set S}
     (hW : μ W ≠ ∞) : poissonConfigLaw μ W {x | ∃ u ∈ x, u ∈ A} = 0 ↔ μ.restrict W A = 0 :=
   ⟨restrict_eq_zero_of_poissonConfigLaw_setOf_exists_mem hW,
@@ -82,8 +85,8 @@ theorem poissonConfigLaw_setOf_exists_mem_eq_zero_iff {μ : Measure S} {W A : Se
 
 variable {ν₀ ν₁ : Measure S} {W : Set S}
 
-/-- If `ν₁.restrict W ≪ ν₀.restrict W` and `ν₀ W` is finite, then the Poisson law of `ν₁` on `W`
-is absolutely continuous with respect to that of `ν₀`. -/
+/-- If {lean}`ν₁.restrict W ≪ ν₀.restrict W` and {lean}`ν₀ W` is finite, then the Poisson law of
+{lean}`ν₁` on {lean}`W` is absolutely continuous with respect to that of {lean}`ν₀`. -/
 theorem poissonConfigLaw_absolutelyContinuous_of_restrict (h₀ : ν₀ W ≠ ∞)
     (h : ν₁.restrict W ≪ ν₀.restrict W) : poissonConfigLaw ν₁ W ≪ poissonConfigLaw ν₀ W := by
   by_cases h₁ : ν₁ W = ∞
@@ -96,16 +99,17 @@ theorem poissonConfigLaw_absolutelyContinuous_of_restrict (h₀ : ν₀ W ≠ �
   exact fun n ↦ mul_eq_zero_of_right _ (Measure.AbsolutelyContinuous.pi (fun _ ↦ h)
     (pi_preimage_toConfig_eq_zero_of_poissonConfigLaw h₀ hs0 n))
 
-/-- If the Poisson law of `ν₁` on `W` is absolutely continuous with respect to that of `ν₀` and
-`ν₁ W` is finite, then `ν₁.restrict W ≪ ν₀.restrict W`. -/
+/-- If the Poisson law of {lean}`ν₁` on {lean}`W` is absolutely continuous with respect to that of
+{lean}`ν₀` and {lean}`ν₁ W` is finite, then {lean}`ν₁.restrict W ≪ ν₀.restrict W`. -/
 theorem absolutelyContinuous_restrict_of_poissonConfigLaw (h₁ : ν₁ W ≠ ∞)
     (h : poissonConfigLaw ν₁ W ≪ poissonConfigLaw ν₀ W) : ν₁.restrict W ≪ ν₀.restrict W :=
   fun _ hA ↦ restrict_eq_zero_of_poissonConfigLaw_setOf_exists_mem h₁
     (h (poissonConfigLaw_setOf_exists_mem_eq_zero ν₀ W hA))
 
-/-- **Absolute continuity of Poisson laws on a window.** For intensity measures `ν₀` and `ν₁`
-that are finite on `W`, the Poisson law of `ν₁` on `W` is absolutely continuous with respect to
-that of `ν₀` if and only if `ν₁.restrict W ≪ ν₀.restrict W`. -/
+/-- *Absolute continuity of Poisson laws on a window.* For intensity measures {lean}`ν₀` and
+{lean}`ν₁` that are finite on {lean}`W`, the Poisson law of {lean}`ν₁` on {lean}`W` is absolutely
+continuous with respect to that of {lean}`ν₀` if and only if {lean}`ν₁.restrict W ≪ ν₀.restrict W`.
+-/
 theorem poissonConfigLaw_absolutelyContinuous_iff (h₀ : ν₀ W ≠ ∞) (h₁ : ν₁ W ≠ ∞) :
     poissonConfigLaw ν₁ W ≪ poissonConfigLaw ν₀ W ↔ ν₁.restrict W ≪ ν₀.restrict W :=
   ⟨absolutelyContinuous_restrict_of_poissonConfigLaw h₁,

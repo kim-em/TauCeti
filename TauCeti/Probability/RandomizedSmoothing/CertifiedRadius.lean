@@ -8,53 +8,61 @@ module
 public import TauCeti.Analysis.NeuralNetwork.Robustness.Margin
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import TauCeti.Probability.RandomizedSmoothing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The certified radius of a smoothed classifier
 
-A *base classifier* is a measurable map `C : E → ι` to a type of classes. Under Gaussian input
-noise of scale `σ`, its *class probabilities* at `x` are
-`classProb σ C c x = γ {z | C (x + σ • z) = c}`, where `γ = stdGaussian E`; they are the
-smoothings of the indicators of the decision regions `C ⁻¹' {c}`. The *smoothed classifier*
-predicts a class of largest probability. It is *certified at `x` with class `A` and radius `R`*,
-`SmoothCertified σ C x A R`, when every class `c ≠ A` has strictly smaller probability than `A`
-at every point of the open ball of radius `R` about `x`; the smoothed prediction is then `A`
-throughout that ball. This is the certificate `TauCeti.CertifiedOn` of the class probabilities,
-read as logits, on that ball.
+A _base classifier_ is a measurable map $`C : E \to \iota` to a type of classes. Under Gaussian
+input noise of scale $`\sigma`, its _class probabilities_ at $`x` are
+$`\operatorname{classProb}(\sigma, C, c, x) = \gamma(\{z \mid C(x + \sigma \cdot z) = c\})`, where
+$`\gamma = \operatorname{stdGaussian}(E)`; they are the smoothings of the indicators of the decision
+regions {forward_lean}`C ⁻¹' {c}`. The _smoothed classifier_ predicts a class of largest
+probability. It is _certified at $`x` with class $`A` and radius $`R`_,
+$`\operatorname{SmoothCertified}(\sigma, C, x, A, R)`, when every class $`c \ne A` has strictly
+smaller probability than $`A` at every point of the open ball of radius $`R` about $`x`; the
+smoothed prediction is then $`A` throughout that ball. This is the certificate
+{name}`TauCeti.CertifiedOn` of the class probabilities, read as logits, on that ball.
 
-The main result is the certified radius of Cohen, Rosenfeld and Kolter. Write `Φ` for the
-standard Gaussian cdf, `Φ⁻¹` for its quantile and `P_c(x)` for `classProb σ C c x`. If
-`pA ≤ P_A(x)` and `P_c(x) ≤ pB` for every `c ≠ A`, with `pA, pB ∈ (0, 1)`, then the smoothed
-classifier is certified at `x` with class `A` and radius `(σ / 2) (Φ⁻¹ pA - Φ⁻¹ pB)`. No
-hypothesis on the true probabilities beyond these bounds is needed. The proof applies the
-Gaussian shift inequality, in the form for smoothings, to the indicators of `C ⁻¹' {A}` and
-`C ⁻¹' {c}`. Since two distinct classes have total probability at most one, a lower bound `pA`
-alone certifies the radius `σ Φ⁻¹ pA`; this is the one-sided form used with a Monte Carlo lower
-confidence bound for `P_A(x)`.
+The main result is the certified radius of Cohen, Rosenfeld and Kolter. Write $`\Phi` for the
+standard Gaussian cdf, $`\Phi^{-1}` for its quantile and $`P_c(x)` for
+$`\operatorname{classProb}(\sigma, C, c, x)`. If $`\mathit{pA} \le P_A(x)` and
+$`P_c(x) \le \mathit{pB}` for every $`c \ne A`, with $`\mathit{pA}, \mathit{pB} \in (0, 1)`, then
+the smoothed classifier is certified at $`x` with class $`A` and radius
+$`(\sigma / 2)(\Phi^{-1}(\mathit{pA}) - \Phi^{-1}(\mathit{pB}))`. No hypothesis on the true
+probabilities beyond these bounds is needed. The proof applies the Gaussian shift inequality, in the
+form for smoothings, to the indicators of {forward_lean}`C ⁻¹' {A}` and {forward_lean}`C ⁻¹' {c}`.
+Since two distinct classes have total probability at most one, a lower bound $`\mathit{pA}` alone
+certifies the radius $`\sigma \Phi^{-1}(\mathit{pA})`; this is the one-sided form used with a Monte
+Carlo lower confidence bound for $`P_A(x)`.
 
 ## Main definitions
 
-* `TauCeti.Probability.RandomizedSmoothing.classProb`: the class probabilities under Gaussian
-  noise.
-* `TauCeti.Probability.RandomizedSmoothing.SmoothCertified`: certification of the smoothed
+* {forward}`TauCeti.Probability.RandomizedSmoothing.classProb`: the class probabilities under
+  Gaussian noise.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.SmoothCertified`: certification of the smoothed
   classifier on an open ball.
 
 ## Main results
 
-* `TauCeti.Probability.RandomizedSmoothing.classProb_eq_smooth`: class probabilities are
+* {forward}`TauCeti.Probability.RandomizedSmoothing.classProb_eq_smooth`: class probabilities are
   smoothings of indicators.
-* `TauCeti.Probability.RandomizedSmoothing.sum_classProb`: over finitely many classes, the class
-  probabilities sum to one.
-* `TauCeti.Probability.RandomizedSmoothing.smoothCertified_of_bounds`: Cohen's certified radius.
-* `TauCeti.Probability.RandomizedSmoothing.smoothCertified_of_lower_bound`: the one-sided radius.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.sum_classProb`: over finitely many classes, the
+  class probabilities sum to one.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.smoothCertified_of_bounds`: Cohen's certified
+  radius.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.smoothCertified_of_lower_bound`: the one-sided
+  radius.
 
 ## References
 
 * J. Cohen, E. Rosenfeld and J. Z. Kolter, *Certified adversarial robustness via randomized
   smoothing*, ICML 2019, arXiv:1902.02918, Theorem 1 with its proof in Appendix A.
-* A prior formalization of this radius over `EuclideanSpace ℝ (Fin (n + 1))` is in lean4-mlir
-  (https://github.com/brettkoonce/lean4-mlir,
-  `LeanMlir/Proofs/Certificates/Smoothing/Gaussian.lean`, BSD-3 licensed).
+* A prior formalization of this radius over {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))` is in
+  lean4-mlir (https://github.com/brettkoonce/lean4-mlir,
+  the file LeanMlir/Proofs/Certificates/Smoothing/Gaussian.lean, BSD-3 licensed).
 -/
 
 public section
@@ -70,8 +78,8 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Class probabilities and certification -/
 
-/-- The probability that the base classifier `C` returns the class `c` at the noisy input
-`x + σ • z`, where `z` has standard Gaussian law. -/
+/-- The probability that the base classifier {lean}`C` returns the class {lean}`c` at the noisy
+input $`x + \sigma \cdot z`, where $`z` has standard Gaussian law. -/
 def classProb (σ : ℝ) (C : E → ι) (c : ι) (x : E) : ℝ :=
   (stdGaussian E).real {z | C (x + σ • z) = c}
 
@@ -83,10 +91,10 @@ theorem classProb_def (σ : ℝ) (C : E → ι) (c : ι) (x : E) :
 theorem classProb_nonneg (σ : ℝ) (C : E → ι) (c : ι) (x : E) : 0 ≤ classProb σ C c x :=
   measureReal_nonneg
 
-/-- The smoothed classifier is *certified at `x` with class `A` and radius `R`* when, at every
-point of the open ball of radius `R` about `x`, every class other than `A` has strictly smaller
-probability than `A` under Gaussian noise of scale `σ`: the class probabilities, read as logits,
-are certified on that ball with class `A`. -/
+/-- The smoothed classifier is _certified at {lean}`x` with class {lean}`A` and radius {lean}`R`_
+when, at every point of the open ball of radius {lean}`R` about {lean}`x`, every class other than
+{lean}`A` has strictly smaller probability than {lean}`A` under Gaussian noise of scale {lean}`σ`:
+the class probabilities, read as logits, are certified on that ball with class {lean}`A`. -/
 def SmoothCertified (σ : ℝ) (C : E → ι) (x : E) (A : ι) (R : ℝ) : Prop :=
   CertifiedOn (fun y c => classProb σ C c y) (ball x R) A
 
@@ -97,8 +105,8 @@ theorem smoothCertified_iff_certifiedOn :
     SmoothCertified σ C x A R ↔ CertifiedOn (fun y c => classProb σ C c y) (ball x R) A :=
   Iff.rfl
 
-/-- Certification compares the class probabilities at every translate `x + δ` with
-`‖δ‖ < R`. -/
+/-- Certification compares the class probabilities at every translate $`x + \delta` with
+$`\|\delta\| < R`. -/
 theorem smoothCertified_iff :
     SmoothCertified σ C x A R ↔
       ∀ δ : E, ‖δ‖ < R → ∀ c, c ≠ A → classProb σ C c (x + δ) < classProb σ C A (x + δ) := by
@@ -179,17 +187,18 @@ theorem classProb_add_classProb_le_one (hC : Measurable C) (σ : ℝ) {c a : ι}
     ← measureReal_union hdisj ((hC.comp (by fun_prop)) (measurableSet_singleton a))]
   exact measureReal_le_one
 
-/-- A class other than `a` has probability at most one minus the probability of `a`. -/
+/-- A class other than {lean}`a` has probability at most one minus the probability of {lean}`a`. -/
 theorem classProb_le_one_sub (hC : Measurable C) (σ : ℝ) {c a : ι} (hca : c ≠ a) (x : E) :
     classProb σ C c x ≤ 1 - classProb σ C a x := by
   linarith [classProb_add_classProb_le_one hC σ hca x]
 
 /-! ### The certified radius -/
 
-/-- **Cohen's certified radius.** If the class probability of `A` at `x` is at least `pA` and
-every other class has probability at most `pB` at `x`, with `pA, pB ∈ (0, 1)`, then the smoothed
-classifier is certified at `x` with class `A` and radius `(σ / 2) (Φ⁻¹ pA - Φ⁻¹ pB)`, where `Φ⁻¹`
-is the standard Gaussian quantile. -/
+/-- *Cohen's certified radius.* If the class probability of {lean}`A` at {lean}`x` is at least
+{lean}`pA` and every other class has probability at most {lean}`pB` at {lean}`x`, with
+$`\mathit{pA}, \mathit{pB} \in (0, 1)`, then the smoothed classifier is certified at {lean}`x` with
+class {lean}`A` and radius $`(\sigma / 2)(\Phi^{-1}(\mathit{pA}) - \Phi^{-1}(\mathit{pB}))`, where
+$`\Phi^{-1}` is the standard Gaussian quantile. -/
 theorem smoothCertified_of_bounds (hσ : 0 ≤ σ) (hC : Measurable C) {pA pB : ℝ}
     (hpA : pA ∈ Ioo 0 1) (hpB : pB ∈ Ioo 0 1) (hA : pA ≤ classProb σ C A x)
     (hB : ∀ c, c ≠ A → classProb σ C c x ≤ pB) :
@@ -219,9 +228,10 @@ theorem smoothCertified_of_bounds (hσ : 0 ≤ σ) (hC : Measurable C) {pA pB : 
     linarith
   exact hup.trans_lt ((strictMono_cdf_gaussianReal 0 one_ne_zero hgap).trans_le hlow)
 
-/-- **The one-sided certified radius.** If the class probability of `A` at `x` is at least
-`pA ∈ (0, 1)`, then the smoothed classifier is certified at `x` with class `A` and radius
-`σ Φ⁻¹ pA`. This radius is positive exactly when `σ > 0` and `pA > 1 / 2`. -/
+/-- *The one-sided certified radius.* If the class probability of {lean}`A` at {lean}`x` is at least
+{lean}`pA ∈ Ioo 0 1`, then the smoothed classifier is certified at {lean}`x` with class {lean}`A`
+and radius $`\sigma \Phi^{-1}(\mathit{pA})`. This radius is positive exactly when $`\sigma > 0` and
+{lean}`pA > 1 / 2`. -/
 theorem smoothCertified_of_lower_bound (hσ : 0 ≤ σ) (hC : Measurable C) {pA : ℝ}
     (hpA : pA ∈ Ioo 0 1) (hA : pA ≤ classProb σ C A x) :
     SmoothCertified σ C x A (σ * (gaussianReal 0 1).quantile pA) := by

@@ -9,23 +9,27 @@ public import TauCeti.Probability.Distributions.Poisson.Characterization
 public import TauCeti.Probability.Distributions.Poisson.SmallRate
 public import Mathlib.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Poisson marginals from microscopic increment probabilities
 
 For a process almost surely nondecreasing at each fixed pair of times, stationary increments
-independent of the current count give a convolution semigroup of probability laws on `ℕ`. Applying
-`eq_poissonMeasure_of_small_time`, the microscopic conditions determine every marginal law,
-without a canonical sample space, moment assumptions, or sample-path continuity. This result
-does not by itself assert independence of arbitrary collections of increments or simplicity
-of paths; those need the corresponding process hypotheses.
+independent of the current count give a convolution semigroup of probability laws on $`\mathbb{N}`.
+Applying
+{name (full := TauCeti.Probability.eq_poissonMeasure_of_small_time)}`eq_poissonMeasure_of_small_time`,
+the microscopic conditions determine every marginal law, without a canonical sample space, moment
+assumptions, or sample-path continuity. This result does not by itself assert independence of
+arbitrary collections of increments or simplicity of paths; those need the corresponding process
+hypotheses.
 
 Conversely, Poisson marginals give the microscopic limits, and with them the probability
-`r h + o(h)` of at least one occurrence by time `h`. Poisson increment laws give stationarity
+$`r h + o(h)` of at least one occurrence by time $`h`. Poisson increment laws give stationarity
 when compared with the corresponding marginal laws.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, Chapter 6,
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, Chapter 6,
   microscopic characterization of the Poisson process.
 -/
 
@@ -105,8 +109,8 @@ theorem tendsto_small_time_of_hasLaw_poissonMeasure {Ω : Type*} [MeasurableSpac
   · simpa only [Function.comp_apply,
       (hlaw _).measureReal_eq (p := fun n ↦ 2 ≤ n) (.of_discrete), Set.Ici_def] using h2
 
-/-- Poisson marginals give at least one occurrence by time `h` with probability `r h + o(h)`
-as `h ↓ 0`, including at rate zero. No independence or path regularity is required. -/
+/-- Poisson marginals give at least one occurrence by time $`h` with probability $`r h + o(h)`
+as $`h \downarrow 0`, including at rate zero. No independence or path regularity is required. -/
 theorem tendsto_measureReal_ne_zero_div_of_hasLaw_poissonMeasure {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ} (r : ℝ≥0)
     (hlaw : ∀ t, HasLaw (N t) (poissonMeasure (r * t)) P) :

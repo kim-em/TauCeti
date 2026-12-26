@@ -12,27 +12,29 @@ public import Mathlib.Topology.Instances.NNReal.Lemmas
 import Mathlib.Analysis.Calculus.ContDiff.Deriv
 import TauCeti.Analysis.Calculus.Taylor.Trapezoidal
 
+set_option doc.verso true
+
 /-!
 # Stratonovich symmetric sums of a continuous process
 
-Let `X` be a real process whose paths are almost surely continuous on `[a, b]`, and let `h` be
-`C¹` with primitive `H`. Along deterministic grids of `[a, b]` with vanishing mesh, suppose the
-sums of squared increments of `X` converge in probability to a finite limit, as they do for
+Let $`X` be a real process whose paths are almost surely continuous on $`[a, b]`, and let $`h` be
+$`C^1` with primitive $`H`. Along deterministic grids of $`[a, b]` with vanishing mesh, suppose the
+sums of squared increments of $`X` converge in probability to a finite limit, as they do for
 continuous semimartingales. Then the symmetric-endpoint sums
-`Σ (h(X_{tᵢ}) + h(X_{tᵢ₊₁})) / 2 * (X_{tᵢ₊₁} - X_{tᵢ})` converge in probability to
-`H(X_b) - H(X_a)`: the Stratonovich integral of `h(X)` against `X` obeys the ordinary chain
+$`\Sigma(h(X_{t_i}) + h(X_{t_{i+1}})) / 2 \cdot (X_{t_{i+1}} - X_{t_i})` converge in probability to
+$`H(X_b) - H(X_a)`: the Stratonovich integral of $`h(X)` against $`X` obeys the ordinary chain
 rule.
 
-Each step contributes the trapezoidal residual of `H`, which is `o((X_{tᵢ₊₁} - X_{tᵢ})²)`
+Each step contributes the trapezoidal residual of $`H`, which is $`o((X_{t_{i+1}} - X_{t_i})^2)`
 uniformly on the compact range of the path, so the residuals sum to an error controlled by the
-quadratic sums. The limit is identified without constructing a stochastic integral and without
-any filtration or martingale hypothesis; the grids need not be nested or ordered. The passage
-from pathwise estimates to convergence in probability is the subsequence argument of
-`ProbabilityTheory.IsBrownianReal.tendstoInMeasure_sum_sub_taylorWithinEval_two_param`.
+quadratic sums. The limit is identified without constructing a stochastic integral and without any
+filtration or martingale hypothesis; the grids need not be nested or ordered. The passage from
+pathwise estimates to convergence in probability is the subsequence argument of
+{name (scope := "TauCeti.Probability.BrownianMotion.Taylor.Parameter")}`ProbabilityTheory.IsBrownianReal.tendstoInMeasure_sum_sub_taylorWithinEval_two_param`.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter V, §5.
 -/
 
@@ -45,12 +47,12 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
 
-/-- **The Stratonovich chain rule along partitions.** Let `X` have measurable values at the grid
-points and paths almost surely continuous on `[a, b]`, and let `h` be `C¹` with primitive `H`. If
-the quadratic sums of `X` along grids of `[a, b]` from `a` to `b` with vanishing mesh converge in
-probability to a real limit, then the symmetric-endpoint sums
-`Σ (h(X_{tᵢ}) + h(X_{tᵢ₊₁})) / 2 * (X_{tᵢ₊₁} - X_{tᵢ})` converge in probability to
-`H(X_b) - H(X_a)`. -/
+/-- *The Stratonovich chain rule along partitions.* Let {lean}`X` have measurable values at the grid
+points and paths almost surely continuous on $`[a, b]`, and let {lean}`h` be $`C^1` with primitive
+{lean}`H`. If the quadratic sums of {lean}`X` along grids of $`[a, b]` from {lean}`a` to {lean}`b`
+with vanishing mesh converge in probability to a real limit, then the symmetric-endpoint sums
+$`\Sigma(h(X_{t_i}) + h(X_{t_{i+1}})) / 2 \cdot (X_{t_{i+1}} - X_{t_i})` converge in probability to
+$`H(X_b) - H(X_a)`. -/
 theorem tendstoInMeasure_stratonovich_symmetric_sum [IsFiniteMeasure P]
     {X : ℝ≥0 → Ω → ℝ} {a b : ℝ≥0} (hcont : ∀ᵐ ω ∂P, ContinuousOn (X · ω) (Icc a b))
     {h H : ℝ → ℝ} (hh : ContDiff ℝ 1 h) (hH : ∀ y, HasDerivAt H (h y) y)

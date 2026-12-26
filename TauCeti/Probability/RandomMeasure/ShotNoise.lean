@@ -12,41 +12,51 @@ import Mathlib.MeasureTheory.Measure.Haar.Unique
 import Mathlib.Probability.HasLaw
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.MeasureTheory.Measure.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marked shot noise
 
-At time `t`, `markedShotNoise` integrates `(s, m) ↦ g (t - s, m)` against a random measure
-on time and marks. A zero response kernel or a zero driving measure gives the zero signal.
+At time $`t`, {forward}`TauCeti.Probability.markedShotNoise` integrates
+$`(s, m) \mapsto g (t - s, m)` against a random measure on time and marks. A zero response kernel or
+a zero driving measure gives the zero signal.
 
-If each arrival time is translated by `-s`, the signal at time `t` equals the original
-signal at time `t + s` (`markedShotNoise_map_sub_right`).
+If each arrival time is translated by $`-s`, the signal at time $`t` equals the original signal at
+time $`t + s`
+({forward (full := TauCeti.Probability.markedShotNoise_map_sub_right)}`markedShotNoise_map_sub_right`).
 
-Suppose `N` is almost everywhere measurable with intensity `r • volume.prod ν` and `g` is
-integrable against `volume.prod ν`. The signal is integrable at each time
-(`AEMeasurable.integrable_markedShotNoise`). Its integral against the sample measure is
-`r` times the integral of `g` against `volume.prod ν` (`AEMeasurable.integral_markedShotNoise`).
-This is independent of time because `(s, m) ↦ (t - s, m)` preserves the product measure.
+Suppose $`N` is almost everywhere measurable with intensity
+$`r \cdot (\operatorname{volume} \otimes \nu)` and $`g` is integrable against
+$`\operatorname{volume} \otimes \nu`. The signal is integrable at each time
+({forward}`AEMeasurable.integrable_markedShotNoise`). Its integral against the sample measure is
+$`r` times the integral of $`g` against $`\operatorname{volume} \otimes \nu`
+({forward}`AEMeasurable.integral_markedShotNoise`). This is independent of time because
+$`(s, m) \mapsto (t - s, m)` preserves the product measure.
 
-The responses may take values in any real normed space. Mathlib takes the Bochner integral
-to be zero for an incomplete target space and `volume.prod ν` to be zero when `ν` is not
-s-finite.
+The responses may take values in any real normed space. Mathlib takes the Bochner integral to be
+zero for an incomplete target space and $`\operatorname{volume} \otimes \nu` to be zero when $`\nu`
+is not s-finite.
 
-For measurable `N` and a strongly measurable response `g` with values in `F`, the signal
-is strongly measurable at each time (`StronglyMeasurable.markedShotNoise`). With the Borel
-σ-algebra on `F`, the path map into `ℝ → F` is measurable for the product σ-algebra
-(`Measurable.markedShotNoise_path`). If `F` is also second countable, measurability of
-`g` suffices for measurability at each time (`Measurable.markedShotNoise`).
+For measurable $`N` and a strongly measurable response $`g` with values in $`F`, the signal is
+strongly measurable at each time
+({forward (full := MeasureTheory.StronglyMeasurable.markedShotNoise)}`StronglyMeasurable.markedShotNoise`).
+With the Borel σ-algebra on $`F`, the path map into $`\mathbb{R} \to F` is measurable for the
+product σ-algebra ({forward}`Measurable.markedShotNoise_path`). If $`F` is also second countable,
+measurability of $`g` suffices for measurability at each time
+({forward}`Measurable.markedShotNoise`).
 
 ## References
 
-* N. Campbell, *The study of discontinuous phenomena*, Proc. Cambridge Philos. Soc. 15
+* N. Campbell, _The study of discontinuous phenomena_, Proc. Cambridge Philos. Soc. 15
   (1909), 117–136.
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Proposition 2.7,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Proposition 2.7,
   equation (15.20) and Example 15.14.
-* For a general Poisson field with measurable kernel slices, see `integrable_shotNoise` and
-  `integral_shotNoise` in `PaperLib/Probability/StochasticGeometry/MarkedThinning.lean`
-  of `google-deepmind/formal-papers`.
+* For a general Poisson field with measurable kernel slices, see the project's integrability lemma
+  for shot noise and the project's integral formula for shot noise in
+  [PaperLib/Probability/StochasticGeometry/MarkedThinning.lean](https://github.com/google-deepmind/formal-papers/blob/main/PaperLib/Probability/StochasticGeometry/MarkedThinning.lean)
+  of [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers).
 -/
 
 public section
@@ -58,12 +68,13 @@ namespace TauCeti.Probability
 
 variable {Ω E F : Type*} [MeasurableSpace E] [NormedAddCommGroup F] [NormedSpace ℝ F]
 
-/-- The marked shot noise with response kernel `g` driven by the random measure `N`,
-evaluated at time `t`. The integral is the Bochner integral against each realization of `N`. -/
+/-- The marked shot noise with response kernel {lean}`g` driven by the random measure {lean}`N`,
+evaluated at time {lean}`t`. The integral is the Bochner integral against each realization of
+{lean}`N`. -/
 noncomputable def markedShotNoise (g : ℝ × E → F) (N : Ω → Measure (ℝ × E)) (t : ℝ) : Ω → F :=
   fun ω ↦ ∫ p, g (t - p.1, p.2) ∂N ω
 
-/-- The value at time `t` integrates the response at the elapsed time and mark. -/
+/-- The value at time {lean}`t` integrates the response at the elapsed time and mark. -/
 theorem markedShotNoise_def (g : ℝ × E → F) (N : Ω → Measure (ℝ × E)) (t : ℝ) :
     markedShotNoise g N t = fun ω ↦ ∫ p, g (t - p.1, p.2) ∂N ω :=
   (rfl)
@@ -81,7 +92,7 @@ theorem markedShotNoise_def (g : ℝ × E → F) (N : Ω → Measure (ℝ × E))
   simp [markedShotNoise_def]
 
 -- Simplify before subtraction by zero erases the translation from the product map.
-/-- Translating arrival times by `-s` shifts the observation time by `s`, even when the
+/-- Translating arrival times by $`-s` shifts the observation time by {lean}`s`, even when the
 response is not integrable against the realization. -/
 @[simp↓] theorem markedShotNoise_map_sub_right (g : ℝ × E → F) (N : Ω → Measure (ℝ × E))
     (s t : ℝ) :
@@ -138,17 +149,19 @@ private theorem integrable_and_integral_markedShotNoise
   rw [← Measure.integral_intensity hN hf, hΛ, integral_smul_nnreal_measure]
   exact congrArg (r • ·) heq
 
-/-- For an almost everywhere measurable random measure of intensity `r • volume.prod ν`,
-a response integrable against `volume.prod ν` gives integrable marked shot noise at every time. -/
+/-- For an almost everywhere measurable random measure of intensity
+$`r \cdot (\operatorname{volume} \otimes \nu)`, a response integrable against
+$`\operatorname{volume} \otimes \nu` gives integrable marked shot noise at every time. -/
 theorem _root_.AEMeasurable.integrable_markedShotNoise
     (hN : AEMeasurable N P) (hΛ : Measure.intensity P N = r • volume.prod ν)
     (hg : Integrable g (volume.prod ν)) (t : ℝ) :
     Integrable (markedShotNoise g N t) P :=
   (integrable_and_integral_markedShotNoise hN hΛ hg t).1
 
-/-- Campbell's formula for marked shot noise. If `N` is almost everywhere measurable with
-intensity `r • volume.prod ν` and `g` is integrable against `volume.prod ν`, the integral of the
-signal against `P` is independent of the observation time. -/
+/-- Campbell's formula for marked shot noise. If {lean}`N` is almost everywhere measurable with
+intensity $`r \cdot (\operatorname{volume} \otimes \nu)` and {lean}`g` is integrable against
+$`\operatorname{volume} \otimes \nu`, the integral of the signal against {lean}`P` is independent of
+the observation time. -/
 theorem _root_.AEMeasurable.integral_markedShotNoise
     (hN : AEMeasurable N P) (hΛ : Measure.intensity P N = r • volume.prod ν)
     (hg : Integrable g (volume.prod ν)) (t : ℝ) :

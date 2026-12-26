@@ -13,6 +13,8 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
 
+set_option doc.verso true
+
 /-!
 # Elementary predictable sets and predictability of adapted processes
 
@@ -38,7 +40,7 @@ remains strongly predictable when extended by zero outside a measurable set of t
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, Springer, 1991,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, Springer, 1991,
   Chapter 1, for predictable versions of adapted continuous processes.
 -/
 
@@ -47,8 +49,8 @@ public section
 open MeasureTheory ProbabilityTheory Filter Set TopologicalSpace
 open scoped NNReal Topology
 
-/-- A height strongly measurable for the filtration at the left endpoint `s`, extended by zero
-outside `(s, t]`, is strongly predictable. -/
+/-- A height strongly measurable for the filtration at the left endpoint {lean}`s`, extended by zero
+outside $`(s, t]`, is strongly predictable. -/
 theorem MeasureTheory.Filtration.stronglyMeasurable_indicator_Ioc_predictable
     {ι Ω E : Type*} {m : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
     [TopologicalSpace E] [Zero E] (ℱ : Filtration ι m) (s t : ι) {a : Ω → E}
@@ -57,8 +59,8 @@ theorem MeasureTheory.Filtration.stronglyMeasurable_indicator_Ioc_predictable
       (fun p : ι × Ω ↦ (Ioc s t).indicator (fun _ ↦ a p.2) p.1) :=
   ha.indicator_prod (fun _ hA ↦ measurableSet_predictable_Ioc_prod s t hA)
 
-/-- A height strongly measurable for the filtration at `s`, extended by zero outside `(s, ∞)`, is
-strongly predictable. -/
+/-- A height strongly measurable for the filtration at {lean}`s`, extended by zero outside
+$`(s, \infty)`, is strongly predictable. -/
 theorem MeasureTheory.Filtration.stronglyMeasurable_indicator_Ioi_predictable
     {ι Ω E : Type*} {m : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
     [TopologicalSpace E] [Zero E] (ℱ : Filtration ι m) (s : ι) {a : Ω → E}
@@ -88,8 +90,8 @@ theorem MeasureTheory.IsStronglyPredictable.mul [Mul E] [ContinuousMul E]
   unfold IsStronglyPredictable at *
   exact hH.mul hK
 
-/-- Multiplying a strongly predictable process after `u` by an `ℱ u`-strongly measurable random
-variable and extending by zero up to `u` yields a strongly predictable process. -/
+/-- Multiplying a strongly predictable process after {lean}`u` by an {lean}`ℱ u`-strongly measurable
+random variable and extending by zero up to {lean}`u` yields a strongly predictable process. -/
 theorem MeasureTheory.IsStronglyPredictable.indicator_Ioi_mul
     {ι : Type*} [LinearOrder ι] [OrderBot ι] {ℱ : Filtration ι m} {H : ι → Ω → E}
     [MulZeroClass E] [ContinuousMul E] (hH : IsStronglyPredictable ℱ H)
@@ -133,8 +135,9 @@ theorem predictable_mono {ι Ω : Type*} [Preorder ι] [OrderBot ι]
 variable {ι Ω : Type*} [LinearOrder ι] [OrderBot ι] {m : MeasurableSpace Ω}
     (ℱ : Filtration ι m)
 
-/-- Elementary predictable sets are initial slices `{⊥} ×ˢ A` with `A ∈ ℱ ⊥`, and
-bounded rectangles `Ioc s t ×ˢ A` with `A ∈ ℱ s`. If `t ≤ s`, the rectangle is empty. -/
+/-- Elementary predictable sets are initial slices $`\{\bot\} \times A` with
+$`A \in \mathcal{F} \bot`, and bounded rectangles $`\operatorname{Ioc}(s, t) \times A` with
+$`A \in \mathcal{F} s`. If $`t \le s`, the rectangle is empty. -/
 def elementarySets : Set (Set (ι × Ω)) :=
   {u | ∃ A, MeasurableSet[ℱ ⊥] A ∧ u = {⊥} ×ˢ A} ∪
     {u | ∃ s t A, MeasurableSet[ℱ s] A ∧ u = Ioc s t ×ˢ A}
@@ -371,8 +374,8 @@ theorem MeasureTheory.Filtration.predictable_le_prod {ι Ω : Type*} {m : Measur
     (fun _ hA => (measurableSet_singleton _).prod (ℱ.le _ _ hA))
     (fun _ _ hA => measurableSet_Ioi.prod (ℱ.le _ _ hA))
 
-/-- Each time-section (path) `t ↦ H t ω` of a strongly predictable process is strongly measurable
-in time. -/
+/-- Each time-section (path) $`t \mapsto H t \omega` of a strongly predictable process is strongly
+measurable in time. -/
 theorem MeasureTheory.IsStronglyPredictable.stronglyMeasurable_path {ι Ω E : Type*}
     {m : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
     [TopologicalSpace ι] [OrderClosedTopology ι] [MeasurableSpace ι] [OpensMeasurableSpace ι]
@@ -382,7 +385,7 @@ theorem MeasureTheory.IsStronglyPredictable.stronglyMeasurable_path {ι Ω E : T
   (hH.mono ℱ.predictable_le_prod).of_uncurry_right
 
 /-- Each time-section (path) of a strongly predictable process has measurable squared extended
-norm `t ↦ ‖H t ω‖ₑ ^ 2`. -/
+norm {lean}`fun t ↦ ‖H t ω‖ₑ ^ 2`. -/
 theorem MeasureTheory.IsStronglyPredictable.measurable_enorm_sq_path {ι Ω E : Type*}
     {m : MeasurableSpace Ω} [LinearOrder ι] [OrderBot ι]
     [TopologicalSpace ι] [OrderClosedTopology ι] [MeasurableSpace ι] [OpensMeasurableSpace ι]

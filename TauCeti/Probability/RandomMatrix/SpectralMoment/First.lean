@@ -9,6 +9,8 @@ public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # First spectral moment of a Wigner matrix
 
@@ -107,7 +109,7 @@ theorem measure_integral_spectralMeasure_wignerMatrix_ge [IsProbabilityMeasure P
   rw [variance_integral_spectralMeasure_wignerMatrix n hη hindep] at h
   exact h
 
-/-- A uniform diagonal variance bound gives an `O(n⁻²)` first-moment variance bound. -/
+/-- A uniform diagonal variance bound gives an $`O(n^{-2})` first-moment variance bound. -/
 theorem variance_integral_spectralMeasure_wignerMatrix_le (n : ℕ) {V : ℝ}
     (hη : ∀ i : Fin (n + 1), MemLp (η i.val) 2 P)
     (hindep : Pairwise fun i j : Fin (n + 1) ↦ IndepFun (η i.val) (η j.val) P)
@@ -131,7 +133,7 @@ theorem variance_integral_spectralMeasure_wignerMatrix_le (n : ℕ) {V : ℝ}
       simpa only [Finset.sum_const, Finset.card_univ, Fintype.card_fin,
         nsmul_eq_mul, Nat.cast_add, Nat.cast_one] using hscale
 
-/-- A uniform diagonal variance bound gives an `O(n⁻²)` first-moment tail bound. -/
+/-- A uniform diagonal variance bound gives an $`O(n^{-2})` first-moment tail bound. -/
 theorem measure_integral_spectralMeasure_wignerMatrix_le [IsProbabilityMeasure P] (n : ℕ)
     {V : ℝ}
     (hη : ∀ i : Fin (n + 1), MemLp (η i.val) 2 P)

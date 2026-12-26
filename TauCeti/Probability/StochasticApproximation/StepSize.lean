@@ -11,53 +11,61 @@ public import TauCeti.Analysis.Matrix.PositivelyStable
 import Mathlib.Analysis.Asymptotics.SpecificAsymptotics
 import Mathlib.Analysis.PSeries
 import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible step sizes for averaged stochastic approximation
 
 Stochastic approximation looks for a zero of a vector field through the recursion
-`x (t + 1) = x t - γ t • (R (x t) + ξ t)` with deterministic steps `γ t`. When the iterates are
-averaged (Polyak–Juditsky, Ruppert), the steps must decay to `0` more slowly than `1 / t`, or be
-a constant small enough for the linearised iteration to contract. This file defines both regimes.
+$`x(t + 1) = x(t) - \gamma(t) \cdot (R(x(t)) + \xi(t))` with deterministic steps $`\gamma t`. When
+the iterates are averaged (Polyak–Juditsky, Ruppert), the steps must decay to $`0` more slowly than
+$`1 / t`, or be a constant small enough for the linearised iteration to contract. This file defines
+both regimes.
 
-A schedule `γ : ℕ → ℝ` is *slowly decaying* (`TauCeti.IsSlowlyDecayingStepSize γ`) when its terms
-are positive, tend to `0`, and their relative decrements are small against the steps themselves:
-`(γ t - γ (t + 1)) / γ t = o(γ t)`. The steps need not be monotone. Such a schedule satisfies
+A schedule $`\gamma : \mathbb{N} \to \mathbb{R}` is _slowly decaying_
+({forward_lean}`TauCeti.IsSlowlyDecayingStepSize γ`) when its terms are positive, tend to $`0`, and
+their relative decrements are small against the steps themselves:
+$`(\gamma t - \gamma (t + 1)) / \gamma t = o(\gamma t)`. The steps need not be monotone. Such a
+schedule satisfies
 
-* `γ (t + 1) / γ t → 1` (`TauCeti.IsSlowlyDecayingStepSize.tendsto_succ_div`);
-* `1 / γ (t + 1) - 1 / γ t → 0`, hence `1 / γ t = o(t)` by Cesàro averaging
-  (`TauCeti.IsSlowlyDecayingStepSize.isLittleO_inv`);
-* `t γ t → ∞` (`TauCeti.IsSlowlyDecayingStepSize.tendsto_natCast_mul_atTop`), so `∑ γ t = ∞`
-  (`TauCeti.IsSlowlyDecayingStepSize.not_summable`).
+* $`\gamma (t + 1) / \gamma t \to 1` ({forward}`TauCeti.IsSlowlyDecayingStepSize.tendsto_succ_div`);
+* $`1 / \gamma (t + 1) - 1 / \gamma t \to 0`, hence $`1 / \gamma t = o(t)` by Cesàro averaging
+  ({forward}`TauCeti.IsSlowlyDecayingStepSize.isLittleO_inv`);
+* $`t \gamma t \to \infty` ({forward}`TauCeti.IsSlowlyDecayingStepSize.tendsto_natCast_mul_atTop`),
+  so $`\sum_t \gamma(t) = \infty` ({forward}`TauCeti.IsSlowlyDecayingStepSize.not_summable`).
 
-The power schedule `γ t = c (t + 1) ^ (-α)` with `c > 0` is slowly decaying exactly when
-`0 < α < 1` (`TauCeti.isSlowlyDecayingStepSize_mul_rpow_iff`). In particular the harmonic
-schedule `c / (t + 1)` is not: its relative decrement `1 / (t + 2)` is of the
-same order as the step.
+The power schedule $`\gamma t = c (t + 1)^{-\alpha}` with $`c > 0` is slowly decaying exactly when
+$`0 < \alpha < 1` ({forward}`TauCeti.isSlowlyDecayingStepSize_mul_rpow_iff`). In particular the
+harmonic schedule $`c / (t + 1)` is not: its relative decrement $`1 / (t + 2)` is of the same order
+as the step.
 
-For a real square matrix `A`, a schedule is *admissible* (`Matrix.IsAdmissibleStepSize A γ`) when
-it is either a constant `η > 0` with `‖1 - η μ‖ < 1` for every complex eigenvalue `μ` of `A`, or
-slowly decaying. The constant condition says that every eigenvalue `1 - η μ` of the step matrix
-`1 - η A` lies in the open unit disc; it reads `η ‖μ‖ ^ 2 < 2 Re μ`. For
-`A = !![1, 4; -4, 1]`, with eigenvalues `1 ± 4 i`, it asks `η < 2 / 17`, although
-`2 / Re μ = 2`. The bound `η < 2 / min Re μ` does not suffice either: for `A = diag(1, 10)` and
-`η = 1` the step matrix has the eigenvalue `-9`. A constant schedule is
-admissible exactly when it satisfies the constant condition
-(`Matrix.isAdmissibleStepSize_const_iff`), so a constant schedule is admissible only for a
-positively stable `A` (`Matrix.IsAdmissibleStepSize.isPositivelyStable_of_const`), and then every
-small enough positive constant is admissible
-(`Matrix.IsPositivelyStable.eventually_isAdmissibleStepSize_const`).
+For a real square matrix $`A`, a schedule $`\gamma` is _admissible_
+({forward}`Matrix.IsAdmissibleStepSize` of $`A` and $`\gamma`) when it is either
+a constant $`\eta > 0` with $`\|1 - \eta \mu\| < 1` for every complex eigenvalue $`\mu` of $`A`, or
+slowly decaying. The constant condition says that every eigenvalue $`1 - \eta \mu` of
+the step matrix $`1 - \eta A` lies in the open unit disc; it reads
+$`\eta \|\mu\|^2 < 2 \operatorname{Re} \mu`. For {forward_lean}`A = !![1, 4; -4, 1]`, with
+eigenvalues $`1 \pm 4 i`, it asks $`\eta < 2 / 17`, although $`2 / \operatorname{Re} \mu = 2`. The
+bound $`\eta < 2 / \min \operatorname{Re} \mu` does not suffice either: for
+$`A = \operatorname{diag}(1, 10)` and $`\eta = 1` the step matrix has the eigenvalue $`-9`. A
+constant schedule is admissible exactly when it satisfies the constant condition
+({forward}`Matrix.isAdmissibleStepSize_const_iff`), so a constant schedule is admissible only for a
+positively stable $`A` ({forward}`Matrix.IsAdmissibleStepSize.isPositivelyStable_of_const`), and
+then every small enough positive constant is admissible
+({forward}`Matrix.IsPositivelyStable.eventually_isAdmissibleStepSize_const`).
 
 ## Main definitions
 
-* `TauCeti.IsSlowlyDecayingStepSize`: positive steps `γ t → 0` with
-  `(γ t - γ (t + 1)) / γ t = o(γ t)`.
-* `Matrix.IsAdmissibleStepSize`: the constant or slowly decaying regime.
+* {forward}`TauCeti.IsSlowlyDecayingStepSize`: positive steps $`\gamma t \to 0` with
+  $`(\gamma t - \gamma (t + 1)) / \gamma t = o(\gamma t)`.
+* {forward}`Matrix.IsAdmissibleStepSize`: the constant or slowly decaying regime.
 
 ## References
 
-* B. T. Polyak and A. B. Juditsky, *Acceleration of stochastic approximation by averaging*,
-  SIAM J. Control Optim. **30** (1992), 838–855.
+* B. T. Polyak and A. B. Juditsky, _Acceleration of stochastic approximation by averaging_,
+  SIAM J. Control Optim. *30* (1992), 838–855.
 * J. Cutler, M. Díaz and D. Drusvyatskiy, *Stochastic approximation with decision-dependent
   distributions: asymptotic normality and optimality*, arXiv:2207.04173, Appendix B,
   Assumption B.2 and display (42).
@@ -69,13 +77,13 @@ open Filter Topology Asymptotics Finset
 
 namespace TauCeti
 
-/-- A step schedule `γ` is *slowly decaying* when its terms are positive, tend to `0`, and the
-relative decrements `(γ t - γ (t + 1)) / γ t` are `o(γ t)`. This is the decreasing-step condition
-of Polyak and Juditsky; the steps need not be monotone. -/
+/-- A step schedule {lean}`γ` is _slowly decaying_ when its terms are positive, tend to $`0`, and
+the relative decrements $`(\gamma t - \gamma (t + 1)) / \gamma t` are $`o(\gamma t)`. This is the
+decreasing-step condition of Polyak and Juditsky; the steps need not be monotone. -/
 structure IsSlowlyDecayingStepSize (γ : ℕ → ℝ) : Prop where
   /-- Every step is positive. -/
   pos : ∀ t, 0 < γ t
-  /-- The steps tend to `0`. -/
+  /-- The steps tend to $`0`. -/
   tendsto_zero : Tendsto γ atTop (𝓝 0)
   /-- The relative decrements are small against the steps. -/
   isLittleO : (fun t ↦ (γ t - γ (t + 1)) / γ t) =o[atTop] γ
@@ -85,7 +93,7 @@ namespace IsSlowlyDecayingStepSize
 variable {γ : ℕ → ℝ} (hγ : IsSlowlyDecayingStepSize γ)
 include hγ
 
-/-- The relative decrements of a slowly decaying schedule tend to `0`. -/
+/-- The relative decrements of a slowly decaying schedule tend to $`0`. -/
 theorem tendsto_sub_div : Tendsto (fun t ↦ (γ t - γ (t + 1)) / γ t) atTop (𝓝 0) := by
   have h := hγ.isLittleO.tendsto_div_nhds_zero.mul hγ.tendsto_zero
   rw [zero_mul] at h
@@ -102,7 +110,7 @@ theorem tendsto_succ_div : Tendsto (fun t ↦ γ (t + 1) / γ t) atTop (𝓝 1) 
   field_simp
   ring
 
-/-- The reciprocals of a slowly decaying schedule have increments tending to `0`. -/
+/-- The reciprocals of a slowly decaying schedule have increments tending to $`0`. -/
 theorem tendsto_inv_succ_sub_inv :
     Tendsto (fun t ↦ (γ (t + 1))⁻¹ - (γ t)⁻¹) atTop (𝓝 0) := by
   have h := hγ.isLittleO.tendsto_div_nhds_zero.mul (hγ.tendsto_succ_div.inv₀ one_ne_zero)
@@ -112,7 +120,7 @@ theorem tendsto_inv_succ_sub_inv :
   have := (hγ.pos (t + 1)).ne'
   field_simp
 
-/-- The reciprocals of a slowly decaying schedule grow sublinearly: `1 / γ t = o(t)`. -/
+/-- The reciprocals of a slowly decaying schedule grow sublinearly: $`1 / \gamma t = o(t)`. -/
 theorem isLittleO_inv : (fun t ↦ (γ t)⁻¹) =o[atTop] (fun t : ℕ ↦ (t : ℝ)) := by
   rw [isLittleO_iff_tendsto' (by
     filter_upwards [eventually_ne_atTop 0] with t ht h0
@@ -129,7 +137,7 @@ theorem isLittleO_inv : (fun t ↦ (γ t)⁻¹) =o[atTop] (fun t : ℕ ↦ (t : 
   rw [hsum t]
   field_simp
 
-/-- For a slowly decaying schedule, `t γ t → ∞`. -/
+/-- For a slowly decaying schedule, $`t \gamma t \to \infty`. -/
 theorem tendsto_natCast_mul_atTop : Tendsto (fun t : ℕ ↦ t * γ t) atTop atTop := by
   have h : Tendsto (fun t : ℕ ↦ (γ t)⁻¹ / t) atTop (𝓝[>] 0) := by
     refine tendsto_nhdsWithin_iff.mpr ⟨hγ.isLittleO_inv.tendsto_div_nhds_zero, ?_⟩
@@ -138,7 +146,7 @@ theorem tendsto_natCast_mul_atTop : Tendsto (fun t : ℕ ↦ t * γ t) atTop atT
   refine (tendsto_inv_nhdsGT_zero.comp h).congr fun t ↦ ?_
   simp
 
-/-- A slowly decaying schedule is not summable: `∑ γ t = ∞`. -/
+/-- A slowly decaying schedule is not summable: $`\sum_t \gamma(t) = \infty`. -/
 theorem not_summable : ¬ Summable γ := by
   intro hs
   refine Real.not_summable_natCast_inv (hs.of_norm_bounded_eventually_nat ?_)
@@ -150,8 +158,8 @@ theorem not_summable : ¬ Summable γ := by
 
 end IsSlowlyDecayingStepSize
 
-/-- The relative decrement of the power schedule `c (t + 1) ^ (-α)` from `t` to `t + 1` is
-`1 - ((t + 1) / (t + 2)) ^ α`. -/
+/-- The relative decrement of the power schedule $`c (t + 1)^{-\alpha}` from {lean}`t` to $`t + 1`
+is $`1 - ((t + 1) / (t + 2))^{\alpha}`. -/
 private theorem mul_rpow_neg_sub_div {c : ℝ} (hc : c ≠ 0) (t : ℕ) (α : ℝ) :
     (c * ((t : ℝ) + 1) ^ (-α) - c * (((t + 1 : ℕ) : ℝ) + 1) ^ (-α)) /
         (c * ((t : ℝ) + 1) ^ (-α)) = 1 - (((t : ℝ) + 1) / ((t : ℝ) + 1 + 1)) ^ α := by
@@ -162,33 +170,34 @@ private theorem mul_rpow_neg_sub_div {c : ℝ} (hc : c ≠ 0) (t : ℕ) (α : �
   have := Real.rpow_pos_of_pos hs1 α
   field_simp
 
-/-- For `s > 0`, the ratio `s / (s + 1)` lies in `(0, 1]`. -/
+/-- For $`s > 0`, the ratio $`s / (s + 1)` lies in $`(0, 1]`. -/
 private theorem div_add_one_mem_Ioc {s : ℝ} (hs : 0 < s) : s / (s + 1) ∈ Set.Ioc 0 1 :=
   ⟨by positivity, (div_le_one (by linarith)).mpr (by linarith)⟩
 
-/-- For `s > 0`, `1 - s / (s + 1) = 1 / (s + 1)`. -/
+/-- For $`s > 0`, $`1 - s / (s + 1) = 1 / (s + 1)`. -/
 private theorem one_sub_div_add_one {s : ℝ} (hs : 0 < s) : 1 - s / (s + 1) = (s + 1)⁻¹ := by
   have : s + 1 ≠ 0 := by linarith
   field_simp
   ring
 
-/-- For `s > 0` and `0 ≤ α ≤ 1`, `0 ≤ 1 - (s / (s + 1)) ^ α ≤ 1 / (s + 1)`, since
-`s / (s + 1) ≤ (s / (s + 1)) ^ α ≤ 1`. -/
+/-- For $`s > 0` and $`0 \le \alpha \le 1`, $`0 \le 1 - (s / (s + 1))^{\alpha} \le 1 / (s + 1)`,
+since $`s / (s + 1) \le (s / (s + 1))^{\alpha} \le 1`. -/
 private theorem one_sub_div_rpow_mem_Icc {s α : ℝ} (hs : 0 < s) (hα0 : 0 ≤ α) (hα1 : α ≤ 1) :
     0 ≤ 1 - (s / (s + 1)) ^ α ∧ 1 - (s / (s + 1)) ^ α ≤ (s + 1)⁻¹ := by
   obtain ⟨hq0, hq1⟩ := div_add_one_mem_Ioc hs
   exact ⟨by linarith [Real.rpow_le_one hq0.le hq1 hα0], by
     linarith [Real.self_le_rpow_of_le_one hq0.le hq1 hα1, one_sub_div_add_one hs]⟩
 
-/-- For `s > 0` and `α ≥ 1`, `1 / (s + 1) ≤ 1 - (s / (s + 1)) ^ α`, since
-`(s / (s + 1)) ^ α ≤ s / (s + 1)`. -/
+/-- For $`s > 0` and $`\alpha \ge 1`, $`1 / (s + 1) \le 1 - (s / (s + 1))^{\alpha}`, since
+$`(s / (s + 1))^{\alpha} \le s / (s + 1)`. -/
 private theorem inv_le_one_sub_div_rpow {s α : ℝ} (hs : 0 < s) (hα : 1 ≤ α) :
     (s + 1)⁻¹ ≤ 1 - (s / (s + 1)) ^ α := by
   obtain ⟨hq0, hq1⟩ := div_add_one_mem_Ioc hs
   linarith [Real.rpow_le_self_of_le_one hq0.le hq1 hα, one_sub_div_add_one hs]
 
-/-- The power schedule `γ t = c (t + 1) ^ (-α)` with `c > 0` and `0 < α < 1` is slowly
-decaying: its relative decrement is at most `1 / (t + 2)`, which is `o((t + 1) ^ (-α))`. -/
+/-- The power schedule $`\gamma t = c (t + 1)^{-\alpha}` with $`c > 0` and $`0 < \alpha < 1` is
+slowly decaying: its relative decrement is at most $`1 / (t + 2)`, which is $`o((t + 1)^{-\alpha})`.
+-/
 theorem isSlowlyDecayingStepSize_mul_rpow {c α : ℝ} (hc : 0 < c) (hα0 : 0 < α) (hα1 : α < 1) :
     IsSlowlyDecayingStepSize (fun t : ℕ ↦ c * ((t : ℝ) + 1) ^ (-α)) := by
   have hs (t : ℕ) : (0 : ℝ) < (t : ℝ) + 1 := by positivity
@@ -215,10 +224,10 @@ theorem isSlowlyDecayingStepSize_mul_rpow {c α : ℝ} (hc : 0 < c) (hα0 : 0 < 
           have := Real.rpow_pos_of_pos h1 α
           field_simp
 
-/-- The power schedule `γ t = c (t + 1) ^ (-α)` with `c > 0` is slowly decaying exactly when
-`0 < α < 1`. Its relative decrement `1 - ((t + 1) / (t + 2)) ^ α` is of order `α / (t + 2)`,
-which is `o((t + 1) ^ (-α))` exactly when `α < 1`; in particular the harmonic schedule
-`c / (t + 1)` is not slowly decaying. -/
+/-- The power schedule $`\gamma t = c (t + 1)^{-\alpha}` with $`c > 0` is slowly decaying exactly
+when $`0 < \alpha < 1`. Its relative decrement $`1 - ((t + 1) / (t + 2))^{\alpha}` is of order
+$`\alpha / (t + 2)`, which is $`o((t + 1)^{-\alpha})` exactly when $`\alpha < 1`; in particular the
+harmonic schedule $`c / (t + 1)` is not slowly decaying. -/
 theorem isSlowlyDecayingStepSize_mul_rpow_iff {c α : ℝ} (hc : 0 < c) :
     IsSlowlyDecayingStepSize (fun t : ℕ ↦ c * ((t : ℝ) + 1) ^ (-α)) ↔ 0 < α ∧ α < 1 := by
   refine ⟨fun hγ ↦ ⟨?_, ?_⟩, fun h ↦ isSlowlyDecayingStepSize_mul_rpow hc h.1 h.2⟩
@@ -257,10 +266,10 @@ namespace Matrix
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- A step schedule `γ` is *admissible* for a real square matrix `A` when it is either a constant
-`η > 0` with `‖1 - η μ‖ < 1` for every complex eigenvalue `μ` of `A` (every eigenvalue of the step
-matrix `1 - η A` lies in the open unit disc), or slowly decaying in the sense of
-`TauCeti.IsSlowlyDecayingStepSize`. -/
+/-- A step schedule {lean}`γ` is _admissible_ for a real square matrix {lean}`A` when it is either a
+constant $`\eta > 0` with $`\|1 - \eta \mu\| < 1` for every complex eigenvalue $`\mu` of {lean}`A`
+(every eigenvalue of the step matrix $`1 - \eta A` lies in the open unit disc), or slowly decaying
+in the sense of {name}`TauCeti.IsSlowlyDecayingStepSize`. -/
 def IsAdmissibleStepSize (A : Matrix n n ℝ) (γ : ℕ → ℝ) : Prop :=
   (∃ η : ℝ, 0 < η ∧ (∀ t, γ t = η) ∧
       ∀ μ ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ)), ‖1 - (η : ℂ) * μ‖ < 1) ∨
@@ -268,7 +277,7 @@ def IsAdmissibleStepSize (A : Matrix n n ℝ) (γ : ℕ → ℝ) : Prop :=
 
 variable {A : Matrix n n ℝ} {γ : ℕ → ℝ}
 
-/-- Unfolds `Matrix.IsAdmissibleStepSize` into its constant and slowly decaying regimes. -/
+/-- Unfolds {name}`Matrix.IsAdmissibleStepSize` into its constant and slowly decaying regimes. -/
 theorem isAdmissibleStepSize_iff :
     A.IsAdmissibleStepSize γ ↔
       (∃ η : ℝ, 0 < η ∧ (∀ t, γ t = η) ∧
@@ -287,8 +296,9 @@ theorem IsAdmissibleStepSize.pos (hγ : A.IsAdmissibleStepSize γ) (t : ℕ) : 0
   · exact hγη t ▸ hη
   · exact hγ.pos t
 
-/-- A constant schedule `η` is admissible exactly when `η > 0` and `‖1 - η μ‖ < 1` for every
-complex eigenvalue `μ` of `A`: a constant schedule never tends to `0` with positive terms. -/
+/-- A constant schedule {lean}`η` is admissible exactly when $`\eta > 0` and $`\|1 - \eta \mu\| < 1`
+for every complex eigenvalue $`\mu` of {lean}`A`: a constant schedule never tends to $`0` with
+positive terms. -/
 theorem isAdmissibleStepSize_const_iff {η : ℝ} :
     A.IsAdmissibleStepSize (fun _ ↦ η) ↔
       0 < η ∧ ∀ μ ∈ spectrum ℂ (A.map (algebraMap ℝ ℂ)), ‖1 - (η : ℂ) * μ‖ < 1 := by

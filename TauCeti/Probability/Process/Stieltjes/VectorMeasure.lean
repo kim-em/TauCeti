@@ -8,6 +8,8 @@ module
 public import TauCeti.MeasureTheory.VectorMeasure.FiniteHorizon
 public import Mathlib.Probability.Process.Adapted
 
+set_option doc.verso true
+
 /-!
 # Finite-horizon vector measures of adapted processes
 
@@ -17,9 +19,9 @@ horizon. This supplies finite-variation integrators without assuming that the or
 increasing or globally BV. The open initial endpoint excludes an initial atom.
 
 For continuous real paths, the predictable variation parts from
-`MeasureTheory.StronglyAdapted.exists_stieltjesFunction_sub_stieltjesFunction` identify it with
-the difference of the parts' restricted Stieltjes measures via
-`BoundedVariationOn.vectorMeasureIcc_eq_toSignedMeasure_sub`.
+{name (scope := "TauCeti.Probability.Process.Variation")}`MeasureTheory.StronglyAdapted.exists_stieltjesFunction_sub_stieltjesFunction`
+identify it with the difference of the parts' restricted Stieltjes measures via
+{name}`BoundedVariationOn.vectorMeasureIcc_eq_toSignedMeasure_sub`.
 -/
 
 public section

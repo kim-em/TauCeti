@@ -11,29 +11,33 @@ import TauCeti.Probability.Process.SkorokhodSpace.LogConvergence
 import TauCeti.Probability.Process.SkorokhodSpace.TimeChange
 import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Limit
 import TauCeti.Topology.Order.Cadlag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuity of evaluations on the Skorokhod space
 
-Evaluation at a time `t` is continuous at a half-line càdlàg path exactly when the path is
-continuous at `t`, and evaluation at time `0` is continuous everywhere. Together, these give
-continuity of evaluation at `t` at every path continuous at `t`. The results hold for paths
+Evaluation at a time $`t` is continuous at a half-line càdlàg path exactly when the path is
+continuous at $`t`, and evaluation at time $`0` is continuous everywhere. Together, these give
+continuity of evaluation at $`t` at every path continuous at $`t`. The results hold for paths
 valued in an arbitrary extended pseudometric space.
 
 Consequently, J1 convergence of paths gives convergence of their values at every time where the
 limit is continuous, that is, at all but countably many times
-(`TauCeti.Cadlag.countable_setOf_not_continuousAt`).
+({name}`TauCeti.Cadlag.countable_setOf_not_continuousAt`).
 
 ## Main declarations
 
-* `TauCeti.Cadlag.continuousAt_eval_iff`: the characterization of continuity of an evaluation.
-* `TauCeti.Cadlag.continuous_eval_zero`: continuity of evaluation at the initial time.
+* {forward}`TauCeti.Cadlag.continuousAt_eval_iff`: the characterization of continuity of an
+  evaluation.
+* {forward}`TauCeti.Cadlag.continuous_eval_zero`: continuity of evaluation at the initial time.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, Proposition 5.2, p. 118.
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999,
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999,
   Theorem 16.6(i), p. 172.
 -/
 
@@ -46,7 +50,7 @@ namespace TauCeti.Cadlag
 
 variable {E : Type*} [PseudoEMetricSpace E] {x : Cadlag E} {t : ℝ≥0}
 
-/-- If a path is continuous at `t`, evaluation at `t` is J1-continuous at it. -/
+/-- If a path is continuous at {lean}`t`, evaluation at {lean}`t` is J1-continuous at it. -/
 private theorem continuousAt_eval_of_continuousAt (hx : ContinuousAt x t) :
     ContinuousAt (fun y : Cadlag E ↦ y t) x := by
   obtain ⟨clocks, hlog, hstate⟩ := tendsto_iff_exists_logSlope.1
@@ -67,13 +71,13 @@ private theorem continuousAt_eval_of_continuousAt (hx : ContinuousAt x t) :
   simpa only [(clocks _).apply_symm_apply] using
     hunif.tendsto_comp hx.continuousWithinAt hclockWithin
 
-/-- The dilation with ratio `max s (t / 2) / t`, which is multiplication by `s / t`
-when `t / 2 ≤ s`. -/
+/-- The dilation with ratio {lean}`max s (t / 2) / t`, which is multiplication by $`s / t`
+when $`t / 2 \le s`. -/
 private noncomputable def dilation (t : ℝ≥0) (ht : 0 < t) (s : ℝ≥0) : ℝ≥0 ≃o ℝ≥0 :=
   OrderIso.mulLeft₀ (max s (t / 2) / t)
     (div_pos ((div_pos ht (by norm_num)).trans_le (le_max_right _ _)) ht)
 
-/-- Near `t` from the left, the dilation ratio is `s / t`. -/
+/-- Near {lean}`t` from the left, the dilation ratio is $`s / t`. -/
 private theorem eventually_dilation_ratio (t : ℝ≥0) :
     ∀ᶠ s in 𝓝[<] t, max s (t / 2) / t = s / t := by
   obtain rfl | ht := eq_or_ne t 0
@@ -82,7 +86,7 @@ private theorem eventually_dilation_ratio (t : ℝ≥0) :
   filter_upwards [Ioo_mem_nhdsLT (div_lt_self ht (b := (2 : ℝ≥0)) (by norm_num))] with s hs
   exact congrArg (fun r : ℝ≥0 ↦ r / t) (max_eq_left hs.1.le)
 
-/-- The log-slopes of the dilations tend to zero as `s` approaches `t` from the left. -/
+/-- The log-slopes of the dilations tend to zero as $`s` approaches {lean}`t` from the left. -/
 private theorem tendsto_logSlope_dilation (ht : 0 < t) :
     Tendsto (fun s ↦ (dilation t ht s).logSlope) (𝓝[<] t) (𝓝 0) := by
   have hratio : Tendsto (fun s : ℝ≥0 ↦ s / t) (𝓝[<] t) (𝓝 1) := by
@@ -97,8 +101,8 @@ private theorem tendsto_logSlope_dilation (ht : 0 < t) :
   filter_upwards [eventually_dilation_ratio t] with s hs
   simp only [dilation, OrderIso.logSlope_mulLeft₀, hs]
 
-/-- There are paths `p s` tending to `x` as `s` tends to `t` from the left such that,
-eventually, `p s t = x s`. -/
+/-- There are paths $`p(s)` tending to {lean}`x` as $`s` tends to {lean}`t` from the left such that,
+eventually, $`p(s)(t) = x(s)`. -/
 private theorem exists_dilated_tendsto (x : Cadlag E) (t : ℝ≥0) :
     ∃ p : ℝ≥0 → Cadlag E, Tendsto p (𝓝[<] t) (𝓝 x) ∧
       ∀ᶠ s in 𝓝[<] t, p s t = x s := by
@@ -128,13 +132,13 @@ private theorem continuousAt_of_continuousAt_eval
   obtain ⟨p, hp, hval⟩ := exists_dilated_tendsto x t
   exact (heval.tendsto.comp hp).congr' hval
 
-/-- Evaluation at a time `t` is J1-continuous at a path exactly when the path is continuous at
-`t`. -/
+/-- Evaluation at a time {lean}`t` is J1-continuous at a path exactly when the path is continuous at
+{lean}`t`. -/
 @[simp] theorem continuousAt_eval_iff :
     ContinuousAt (fun y : Cadlag E ↦ y t) x ↔ ContinuousAt x t :=
   ⟨continuousAt_of_continuousAt_eval, continuousAt_eval_of_continuousAt⟩
 
-/-- Evaluation at time `0` is J1-continuous. -/
+/-- Evaluation at time $`0` is J1-continuous. -/
 theorem continuous_eval_zero : Continuous fun y : Cadlag E ↦ y 0 := by
   rw [continuous_iff_continuousAt]
   intro x

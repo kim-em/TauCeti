@@ -10,25 +10,27 @@ public import TauCeti.Data.Fintype.SmallRange
 public import TauCeti.MeasureTheory.Integral.MeanInequalities
 public import TauCeti.Probability.RandomMatrix.Wigner.Trace.Word
 
+set_option doc.verso true
+
 /-!
 # Bounds for nonleading Wigner trace words
 
-A uniform bound on the `k`th absolute moments of the unnormalized entries bounds every
-length-`k` expected trace word by `B / (√n)^k`, without independence. There are at most
-`n^r r^k` words visiting at most `r` vertices. Together these estimates suppress the words
+A uniform bound on the $`k`th absolute moments of the unnormalized entries bounds every
+length-$`k` expected trace word by $`B / (\sqrt{n})^k`, without independence. There are at most
+$`n^r r^k` words visiting at most $`r` vertices. Together these estimates suppress the words
 with fewer than the leading number of vertices in the normalized trace expansion. Both
 estimates are stated for words in a family of Wigner matrices, each factor reading the matrix of
 a given index, and specialize to a single matrix.
 
 For independent entries with centered off-diagonal coordinates, the nonloop singleton-edge
-reduction then gives a bound of order `n⁻¹` for the even-moment remainder after removing the
-leading words visiting `m + 1` vertices, and of order `n^(-1/2)` for the entire expected odd
+reduction then gives a bound of order $`n^{-1}` for the even-moment remainder after removing the
+leading words visiting $`m + 1` vertices, and of order $`n^{-1/2}` for the entire expected odd
 moment. Diagonal entries need not be centered, and the bounds do not require identical
 distributions or any second-moment normalization.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, proof of Lemma 2.1.6.
 -/
 
@@ -45,10 +47,10 @@ section Family
 
 variable {κ : Type*} {ξ : κ → StrictUpper → Ω → ℂ} {η : κ → ℕ → Ω → ℝ}
 
-/-- Uniform `k`th absolute moments on the `n × n` corners of a family of Wigner arrays bound every
-expected product of `k` entries, indexed by a finite nonempty type `ι` of cardinality `k`, the
-factor `t` reading the matrix of index `c t`. The positions and indices may repeat, and no
-independence or centering is required. -/
+/-- Uniform $`k`th absolute moments on the $`n \times n` corners of a family of Wigner arrays bound
+every expected product of $`k` entries, indexed by a finite nonempty type {lean}`ι` of cardinality
+$`k`, the factor $`t` reading the matrix of index {lean}`c` evaluated at $`t`. The positions and
+indices may repeat, and no independence or centering is required. -/
 theorem norm_integral_prod_wignerMatrix_family_apply_le {ι : Type*} [Fintype ι] [Nonempty ι]
     {n : ℕ} {B : ℝ}
     (hξp : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) (Fintype.card ι) P)
@@ -70,10 +72,11 @@ theorem norm_integral_prod_wignerMatrix_family_apply_le {ι : Type*} [Fintype ι
       exact integral_norm_wignerMatrix_apply_pow_le (hξ (c t)) (hη (c t)) (u t) (v t)
     _ = _ := by simp [hk]
 
-/-- Under a uniform `k`th absolute moment bound `B` on the `n × n` corners of a family of Wigner
-arrays, the sum over any collection of length-`k` cyclic words visiting at most `r` vertices, the
-step `t` reading the matrix of index `c t`, has norm at most `r^k n^r (√n)⁻ᵏ B`, for `k ≠ 0`. No
-independence or centering is required. -/
+/-- Under a uniform {lean}`k`th absolute moment bound {lean}`B` on the $`n \times n` corners of a
+family of Wigner arrays, the sum over any collection of length-{lean}`k` cyclic words visiting at
+most {lean}`r` vertices, the step $`t` reading the matrix of index {lean}`c` evaluated at $`t`, has
+norm at most $`r^k n^r (\sqrt{n})^{-k} B`, for $`k \ne 0`. No independence or centering is required.
+-/
 theorem norm_sum_integral_prod_wignerMatrix_family_le {k n r : ℕ} (hk : k ≠ 0) {B : ℝ}
     (hξp : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) k P)
     (hηp : ∀ a, ∀ i < n, MemLp (η a i) k P)
@@ -117,12 +120,12 @@ private theorem no_singleton_nonloop_edge_of_indexed {k n : ℕ}
       ∃ r ≠ t, s(w r, w (finRotate k r)) = s(w t, w (finRotate k t)) :=
   fun t ht ↦ (hw t ht).imp fun _ ⟨hr, _, he⟩ ↦ ⟨hr, he⟩
 
-/-- **Even words of a family, up to the leading words.** Let the corner entries of size `n` of a
-family of Wigner arrays be jointly independent and in `L^(2m)`, with centred strictly upper
-coordinates and `2m`th absolute moments at most `B`. For a word `c` of length `2 * m`, `m ≠ 0`,
-subtracting the sum over the leading cyclic words from the expected trace of the product of the
-matrices of indices `c 0, …, c (2m - 1)` and normalizing by `n⁻¹` leaves a remainder of norm at
-most `m^(2m) B / n`. Diagonal entries need not be centred. -/
+/-- *Even words of a family, up to the leading words.* Let the corner entries of size {lean}`n` of a
+family of Wigner arrays be jointly independent and in $`L^{2m}`, with centred strictly upper
+coordinates and $`2m`th absolute moments at most {lean}`B`. For a word {lean}`c` of length
+$`2 \cdot m`, $`m \ne 0`, subtracting the sum over the leading cyclic words from the expected trace
+of the product of the matrices of indices $`c 0, \ldots, c (2m - 1)` and normalizing by $`n^{-1}`
+leaves a remainder of norm at most $`m^{2m} B / n`. Diagonal entries need not be centred. -/
 theorem norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_sum_le {m n : ℕ} [NeZero m]
     {B : ℝ}
     (hindep : iIndepFun
@@ -187,11 +190,11 @@ theorem norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_sum_le {m n : ℕ
       mul_le_mul_of_nonneg_left hbound (by positivity)
     _ = _ := by rw [inv_pow, hs]; field_simp
 
-/-- **Odd words of a family.** Let the corner entries of size `n` of a family of Wigner arrays be
-jointly independent and in `L^(2m+1)`, with centred strictly upper coordinates and `(2m+1)`st
-absolute moments at most `B`. For every word `c` of length `2 * m + 1`, the expected normalized
-trace of the product of the matrices of indices `c 0, …, c (2m)` has norm at most
-`(m + 1)^(2m+1) B / √n`. -/
+/-- *Odd words of a family.* Let the corner entries of size {lean}`n` of a family of Wigner arrays
+be jointly independent and in $`L^{2m+1}`, with centred strictly upper coordinates and $`(2m+1)`st
+absolute moments at most {lean}`B`. For every word {lean}`c` of length $`2 \cdot m + 1`, the
+expected normalized trace of the product of the matrices of indices $`c 0, \ldots, c (2m)` has norm
+at most $`(m + 1)^{2m+1} B / \sqrt{n}`. -/
 theorem norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_le_of_odd {m n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : κ × ({ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n}) ↦
@@ -230,9 +233,10 @@ end Family
 
 variable {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- Under a uniform `k`th absolute moment bound `B` on the `n × n` corner, the sum over any
-collection of length-`k` cyclic Wigner words visiting at most `r` vertices has norm at most
-`r^k n^r (√n)⁻ᵏ B`, for `k ≠ 0`. No independence or centering is required. -/
+/-- Under a uniform {lean}`k`th absolute moment bound {lean}`B` on the $`n \times n` corner, the sum
+over any collection of length-{lean}`k` cyclic Wigner words visiting at most {lean}`r` vertices has
+norm at most $`r^k n^r (\sqrt{n})^{-k} B`, for $`k \ne 0`. No independence or centering is required.
+-/
 theorem norm_sum_integral_prod_wignerMatrix_le {k n r : ℕ} (hk : k ≠ 0) {B : ℝ}
     (hξp : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) k P)
     (hηp : ∀ i < n, MemLp (η i) k P)
@@ -244,11 +248,11 @@ theorem norm_sum_integral_prod_wignerMatrix_le {k n r : ℕ} (hk : k ≠ 0) {B :
   norm_sum_integral_prod_wignerMatrix_family_le (ξ := fun _ : Unit ↦ ξ) (η := fun _ ↦ η) hk
     (fun _ ↦ hξp) (fun _ ↦ hηp) (fun _ ↦ hξ) (fun _ ↦ hη) (fun _ ↦ ()) S hS
 
-/-- For independent entries in the `n × n` corner with centered strictly upper coordinates and
-`2m`th absolute moments bounded by `B`, subtracting the sum over singleton-free words visiting
-`m + 1` vertices from the expected even trace and normalizing by `n⁻¹` leaves a remainder of norm
-at most `m^(2m) B / n`. Diagonal entries need not be centered; the assumption `m ≠ 0` excludes the
-zeroth moment, whose empty word has no visited vertices. -/
+/-- For independent entries in the $`n \times n` corner with centered strictly upper coordinates and
+$`2m`th absolute moments bounded by {lean}`B`, subtracting the sum over singleton-free words
+visiting $`m + 1` vertices from the expected even trace and normalizing by $`n^{-1}` leaves a
+remainder of norm at most $`m^{2m} B / n`. Diagonal entries need not be centered; the assumption
+$`m \ne 0` excludes the zeroth moment, whose empty word has no visited vertices. -/
 theorem norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_sum_le {m n : ℕ} (hm : m ≠ 0)
     {B : ℝ}
     (hindep : iIndepFun
@@ -272,10 +276,10 @@ theorem norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_sum_le {m n : �
       (iIndepFun_unit_family_of_iIndepFun hindep)
       (fun _ ↦ hξzero) (fun _ ↦ hξp) (fun _ ↦ hηp) (fun _ ↦ hξ) (fun _ ↦ hη) (fun _ ↦ ())
 
-/-- For independent entries in the `n × n` corner with centered strictly upper coordinates and
-`(2m + 1)`st absolute moments bounded by `B`, the expected normalized odd Wigner moment has norm
-at most `(m + 1)^(2m + 1) B / √n`. Diagonal entries need not be centered, and no higher moments or
-identical distributions are required. -/
+/-- For independent entries in the $`n \times n` corner with centered strictly upper coordinates and
+$`(2m + 1)`st absolute moments bounded by {lean}`B`, the expected normalized odd Wigner moment has
+norm at most $`(m + 1)^{2m + 1} B / \sqrt{n}`. Diagonal entries need not be centered, and no higher
+moments or identical distributions are required. -/
 theorem norm_inv_mul_integral_trace_pow_two_mul_add_one_wignerMatrix_le {m n : ℕ}
     {B : ℝ}
     (hindep : iIndepFun
@@ -302,9 +306,10 @@ variable
 
 include hindep hξzero
 
-/-- For independent entries with centered off-diagonal coordinates and uniformly bounded `2m`th
-absolute moments, subtracting the sum over singleton-free words visiting `m + 1` vertices from the
-expected even trace and normalizing by `n⁻¹` gives a remainder tending to zero, for `m ≠ 0`. -/
+/-- For independent entries with centered off-diagonal coordinates and uniformly bounded $`2m`th
+absolute moments, subtracting the sum over singleton-free words visiting $`m + 1` vertices from the
+expected even trace and normalizing by $`n^{-1}` gives a remainder tending to zero, for $`m \ne 0`.
+-/
 theorem tendsto_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_sum {m : ℕ} (hm : m ≠ 0)
     {B : ℝ} (hξp : ∀ ij, MemLp (ξ ij) (2 * m : ℕ) P)
     (hηp : ∀ i, MemLp (η i) (2 * m : ℕ) P)
@@ -326,7 +331,7 @@ theorem tendsto_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_sum {m : ℕ
       (fun ij _ ↦ hξ ij) (fun i _ ↦ hη i)) hlim
 
 /-- Every expected normalized odd Wigner moment converges to zero when the off-diagonal coordinates
-are centered and the `(2m + 1)`st absolute moments of the independent entries are uniformly
+are centered and the $`(2m + 1)`st absolute moments of the independent entries are uniformly
 bounded. -/
 theorem tendsto_inv_mul_integral_trace_pow_two_mul_add_one_wignerMatrix {m : ℕ}
     {B : ℝ} (hξp : ∀ ij, MemLp (ξ ij) (2 * m + 1 : ℕ) P)

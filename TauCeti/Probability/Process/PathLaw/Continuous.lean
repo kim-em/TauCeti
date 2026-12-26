@@ -7,26 +7,28 @@ module
 
 public import TauCeti.MeasureTheory.Measure.ContinuousMap
 
+set_option doc.verso true
+
 /-!
 # Realizing continuous processes on path space
 
-Let `T` be second-countable and locally compact, and let `E` be second-countable and regular
-with its Borel measurable structure. A process with a.e.-measurable coordinates and
-a.e.-continuous paths has a measurable realization in `C(T, E)`. If its initial value is
-almost everywhere `x₀`, it also has a realization in `BasedMap T E t₀ x₀`, the subtype of
-continuous maps taking `t₀` to `x₀`. Each realization agrees with the process at every time
-outside one common null set, even when the sample space is incomplete. For a finite source
-measure, there exists exactly one measure on the corresponding path space with the
-prescribed finite-dimensional laws.
+Let $`T` be second-countable and locally compact, and let $`E` be second-countable and regular with
+its Borel measurable structure. A process with a.e.-measurable coordinates and a.e.-continuous paths
+has a measurable realization in $`C(T, E)`. If its initial value is almost everywhere $`x_0`, it
+also has a realization in $`\operatorname{BasedMap}(T, E, t_0, x_0)`, the subtype of continuous maps
+taking $`t_0` to $`x_0`. Each realization agrees with the process at every time outside one common
+null set, even when the sample space is incomplete. For a finite source measure, there exists
+exactly one measure on the corresponding path space with the prescribed finite-dimensional laws.
 
-Taking `T = ℝ≥0`, or a compact time interval, gives continuous-path laws in the compact-open
-(or uniform, on a compact interval) topology. No Gaussian or independent-increment hypothesis
-is made: this construction alone does not assert that the resulting law is Wiener measure.
+Taking $`T = \mathbb{R}\ge0`, or a compact time interval, gives continuous-path laws in the
+compact-open (or uniform, on a compact interval) topology. No Gaussian or independent-increment
+hypothesis is made: this construction alone does not assert that the resulting law is Wiener
+measure.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
-  Springer, 1991, Chapter 2, §4.A (Metric and Borelian Structure of C[0, ∞)).
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
+  Springer, 1991, Chapter 2, §4.A (Metric and Borelian Structure of C\[0, ∞)).
 -/
 
 public section
@@ -72,7 +74,7 @@ theorem exists_measurable_continuousMap_ae_eq
   rw [← hω]
   exact hf t
 
-/-- An a.e.-continuous process whose initial value is `x₀` almost everywhere admits a
+/-- An a.e.-continuous process whose initial value is {lean}`x₀` almost everywhere admits a
 measurable based continuous-path realization agreeing with it simultaneously at all times
 almost everywhere, outside one common null set. No completion of the sample space or
 measurability of the continuity event is assumed. -/
@@ -117,7 +119,7 @@ theorem existsUnique_continuousMap_measure_forall_finset_map_restrict_eq [IsFini
     fun I ↦ (hνlaw I).trans (hlaw I).symm
 
 /-- A finite-measure process with a.e.-measurable coordinates, a.e.-continuous paths and
-initial value `x₀` almost everywhere has exactly one measure on based continuous paths
+initial value {lean}`x₀` almost everywhere has exactly one measure on based continuous paths
 with its finite-dimensional laws. -/
 theorem existsUnique_basedMap_measure_forall_finset_map_restrict_eq [IsFiniteMeasure μ]
     (hX : ∀ t, AEMeasurable (X t) μ)

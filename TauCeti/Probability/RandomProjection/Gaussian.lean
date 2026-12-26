@@ -15,39 +15,46 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Distributions.ChiSquared.Tail
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 import TauCeti.Probability.Distributions.Gaussian.Transforms
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian random projections
 
-Let `R` be a random `k × d` matrix whose entries are independent standard Gaussian variables, and
-let `x` be a fixed vector of `ℝ^d`. This file computes the law of the projection `Rx` and proves
-the distributional Johnson–Lindenstrauss lemma for `R`: the squared length of the sketch
-`Rx / √k` is close to that of `x`, with an exponential tail in `k`.
+Let $`R` be a random $`k \times d` matrix whose entries are independent standard Gaussian variables,
+and let $`x` be a fixed vector of $`\mathbb{R}^d`. This file computes the law of the projection
+$`Rx` and proves the distributional Johnson–Lindenstrauss lemma for $`R`: the squared length of the
+sketch $`Rx / \sqrt{k}` is close to that of $`x`, with an exponential tail in $`k`.
 
-* The coordinates `(Rx)ᵢ = ∑ⱼ Rᵢⱼ xⱼ` are functions of disjoint rows of `R`, hence independent,
-  and each has the law `N(0, ‖x‖²)`, so `Rx` has the law of a product of these Gaussian laws
-  (`TauCeti.Probability.hasLaw_mulVec_pi_gaussianReal`).
-* Consequently `‖Rx‖²` has the law of `‖x‖²` times a chi-squared variable with `k` degrees of
-  freedom (`TauCeti.Probability.hasLaw_mulVec_dotProduct_self`).
-* With `g(ε) = ε² / 2 - ε³ / 3`, a chi-squared variable `Z` with `k` degrees of freedom satisfies
-  `P(Z ≥ (1 + ε) k) ≤ exp (-k g(ε) / 2)` and `P(Z < (1 - ε) k) ≤ exp (-k g(ε) / 2)` for every
-  `ε ≥ 0` (`TauCeti.Probability.chiSquared_tail_upper_jl` and
-  `TauCeti.Probability.chiSquared_tail_lower_jl`, in
-  `TauCeti.Probability.Distributions.ChiSquared.Tail`). These follow from the rate-function bounds
-  `TauCeti.Probability.chiSquared_tail_upper_rate` and
-  `TauCeti.Probability.chiSquared_tail_lower_rate` together with the estimates
-  `ε - log (1 + ε) ≥ g(ε)` and `-ε - log (1 - ε) ≥ ε² / 2`.
-* The distributional Johnson–Lindenstrauss lemma (`TauCeti.Probability.gaussian_jl_tail`): for
-  every `ε ≥ 0`, `P(|‖Rx‖² / k - ‖x‖²| > ε ‖x‖²) ≤ 2 exp (-k g(ε) / 2)`.
+* The coordinates $`(Rx)_i = \sum_j R_{ij} x_j` are functions of disjoint rows of $`R`, hence
+  independent, and each has the law $`N(0, \|x\|^2)`, so $`Rx` has the law of a product of these
+  Gaussian laws ({forward}`TauCeti.Probability.hasLaw_mulVec_pi_gaussianReal`).
+* Consequently $`\|Rx\|^2` has the law of $`\|x\|^2` times a chi-squared variable with $`k` degrees
+  of freedom ({forward}`TauCeti.Probability.hasLaw_mulVec_dotProduct_self`).
+* With $`g(\varepsilon) = \varepsilon^2 / 2 - \varepsilon^3 / 3`, a chi-squared variable $`Z` with
+  $`k` degrees of freedom satisfies $`P(Z \ge (1 + \varepsilon) k) \le \exp (-k g(\varepsilon) / 2)`
+  and $`P(Z < (1 - \varepsilon) k) \le \exp (-k g(\varepsilon) / 2)` for every $`\varepsilon \ge 0`
+  ({name}`TauCeti.Probability.chiSquared_tail_upper_jl` and
+  {name}`TauCeti.Probability.chiSquared_tail_lower_jl`, in
+  {module}`TauCeti.Probability.Distributions.ChiSquared.Tail`). These follow from the rate-function
+  bounds {name}`TauCeti.Probability.chiSquared_tail_upper_rate` and
+  {name}`TauCeti.Probability.chiSquared_tail_lower_rate` together with the estimates
+  $`\varepsilon - \log (1 + \varepsilon) \ge g(\varepsilon)` and
+  $`-\varepsilon - \log (1 - \varepsilon) \ge \varepsilon^2 / 2`.
+* The distributional Johnson–Lindenstrauss lemma ({forward}`TauCeti.Probability.gaussian_jl_tail`):
+  for every $`\varepsilon \ge 0`,
+  $`P(|\|Rx\|^2 / k - \|x\|^2| > \varepsilon \|x\|^2) \le 2 \exp (-k g(\varepsilon) / 2)`.
 
-Squared Euclidean norms are written `v ⬝ᵥ v`, matrices act on vectors by `Matrix.mulVec`, and rows
-and columns may be indexed by arbitrary finite types, `k` being the number of rows. The
-deviation event is strict, so it is empty for `x = 0`. For `k = 0` the sketch is `0` and the
-bound is `2`. For `ε ≥ 3 / 2`, `g(ε) ≤ 0` and the bound is at least `2`.
+Squared Euclidean norms are written {forward_lean}`(v : Fin 2 → ℝ) ⬝ᵥ v`, matrices act on vectors by
+{name}`Matrix.mulVec`, and rows and columns may be indexed by arbitrary finite types, $`k` being the
+number of rows. The deviation event is strict, so it is empty for $`x = 0`. For $`k = 0` the sketch
+is $`0` and the bound is $`2`. For $`\varepsilon \ge 3 / 2`, $`g(\varepsilon) \le 0` and the bound
+is at least $`2`.
 
 ## References
 
-* S. Dasgupta and A. Gupta, *An elementary proof of a theorem of Johnson and Lindenstrauss*,
+* S. Dasgupta and A. Gupta, _An elementary proof of a theorem of Johnson and Lindenstrauss_,
   Random Structures and Algorithms 22 (2003), 60–65. Lemma 2.2 bounds the tails of the squared
   length of a random projection by the same optimised Chernoff bounds, and the proof of
   Theorem 2.1 on p. 62 uses the two estimates of the logarithm above. Dasgupta and Gupta project
@@ -65,9 +72,9 @@ namespace TauCeti.Probability
 variable {Ω m n : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsProbabilityMeasure μ]
   [Fintype m] [Fintype n] {R : Ω → Matrix m n ℝ}
 
-/-- If the entries of a random matrix `R` are independent standard Gaussian variables, then for
-every vector `x` the coordinates of `Rx` are independent with law `N(0, x ⬝ᵥ x)`: the law of `Rx`
-is the product of these Gaussian laws. -/
+/-- If the entries of a random matrix {lean}`R` are independent standard Gaussian variables, then
+for every vector {lean}`x` the coordinates of $`Rx` are independent with law $`N(0, x \cdot x)`: the
+law of $`Rx` is the product of these Gaussian laws. -/
 theorem hasLaw_mulVec_pi_gaussianReal (x : n → ℝ)
     (hind : iIndepFun (fun (p : m × n) ω ↦ R ω p.1 p.2) μ)
     (hlaw : ∀ p : m × n, HasLaw (fun ω ↦ R ω p.1 p.2) (gaussianReal 0 1) μ) :
@@ -106,9 +113,9 @@ theorem hasLaw_mulVec_pi_gaussianReal (x : n → ℝ)
   -- `Function.curry f i` is `fun j ↦ f (i, j)` by definition.
   rfl
 
-/-- If the entries of a random `k × d` matrix `R` are independent standard Gaussian variables,
-then for every vector `x` the squared length `‖Rx‖²` has the law of `‖x‖²` times a chi-squared
-variable with `k` degrees of freedom. -/
+/-- If the entries of a random $`k \times d` matrix {lean}`R` are independent standard Gaussian
+variables, then for every vector {lean}`x` the squared length $`\|Rx\|^2` has the law of $`\|x\|^2`
+times a chi-squared variable with $`k` degrees of freedom. -/
 theorem hasLaw_mulVec_dotProduct_self (x : n → ℝ)
     (hind : iIndepFun (fun (p : m × n) ω ↦ R ω p.1 p.2) μ)
     (hlaw : ∀ p : m × n, HasLaw (fun ω ↦ R ω p.1 p.2) (gaussianReal 0 1) μ) :
@@ -126,10 +133,11 @@ theorem hasLaw_mulVec_dotProduct_self (x : n → ℝ)
     rw [map_sum_sq_pi_gaussianReal, Real.coe_toNNReal _ hx0]
   exact hS.comp (hasLaw_mulVec_pi_gaussianReal x hind hlaw)
 
-/-- **The distributional Johnson–Lindenstrauss lemma for Gaussian matrices.** If the entries of a
-random `k × d` matrix `R` are independent standard Gaussian variables, then for every vector `x`
-and every `ε ≥ 0`, the squared length `‖Rx‖² / k` of the sketch `Rx / √k` differs from `‖x‖²` by
-more than `ε ‖x‖²` with probability at most `2 exp (-k (ε² / 2 - ε³ / 3) / 2)`. -/
+/-- *The distributional Johnson–Lindenstrauss lemma for Gaussian matrices.* If the entries of a
+random $`k \times d` matrix {lean}`R` are independent standard Gaussian variables, then for every
+vector {lean}`x` and every $`\varepsilon \ge 0`, the squared length $`\|Rx\|^2 / k` of the sketch
+$`Rx / \sqrt{k}` differs from $`\|x\|^2` by more than $`\varepsilon \|x\|^2` with probability at
+most $`2 \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. -/
 theorem gaussian_jl_tail (x : n → ℝ) {ε : ℝ} (hε : 0 ≤ ε)
     (hind : iIndepFun (fun (p : m × n) ω ↦ R ω p.1 p.2) μ)
     (hlaw : ∀ p : m × n, HasLaw (fun ω ↦ R ω p.1 p.2) (gaussianReal 0 1) μ) :

@@ -10,33 +10,38 @@ public import TauCeti.Probability.Process.SuccessorArray
 public import TauCeti.Combinatorics.Enumerative.ExcursionProcess
 import Mathlib.MeasureTheory.MeasurableSpace.NCard
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successive visits as stopping times
 
-`successiveVisit X a k` is the time of the visit indexed by `k` to `a`, counting the
-first entrance as visit zero and assigning infinity when the visit does not exist.
-Its sublevel events are characterized by finite visit counts, so it is a stopping
-time for every filtration to which `X` is adapted. No topology or countability of
-the state space is required; measurability of the singleton of `a` suffices.
+{forward_lean (ns := TauCeti.Probability)}`successiveVisit X a k` is the time of the visit indexed
+by $`k` to $`a`, counting the first entrance as visit zero and assigning infinity when the visit
+does not exist. Its sublevel events are characterized by finite visit counts, so it is a stopping
+time for every filtration to which $`X` is adapted. No topology or countability of the state space
+is required; measurability of the singleton of $`a` suffices.
 
 The finite-value characterization connects these stopping times to the combinatorial
-`visitTime`, whose value at nonexistent visits is zero. The visit indexed by `k` exists exactly
-when `k` is below the extended number of visits (`successiveVisit_ne_top_iff_lt_encard`), and
-precedes a horizon `t` exactly when more than `k` visits occur strictly before `t`
-(`successiveVisit_lt_iff_lt_encard`), a count that is measurable for any measurable horizon
-(`measurable_encard_setOf_lt_and_eq`). The next-visit identity uses `hittingAfter` starting
-strictly after the current visit, including when there is no next visit. The natural-valued
-`returnGap` is the difference of consecutive
-combinatorial visit times; for realized consecutive visits it is the excursion length
-plus one. Up to any existing visit, summing these gaps recovers the elapsed time
-since the first entrance. Missing visits leave only default gap values, not finite
-return durations. These identities connect stopping-time and excursion
-arguments with sums of return cycles.
+{forward_lean (ns := TauCeti.Probability)}`visitTime`, whose value at nonexistent visits is zero.
+The visit indexed by $`k` exists exactly when $`k` is below the extended number of visits
+({forward (full := TauCeti.Probability.successiveVisit_ne_top_iff_lt_encard)}`successiveVisit_ne_top_iff_lt_encard`),
+and precedes a horizon $`t` exactly when more than $`k` visits occur strictly before $`t`
+({forward (full := TauCeti.Probability.successiveVisit_lt_iff_lt_encard)}`successiveVisit_lt_iff_lt_encard`),
+a count that is measurable for any measurable horizon
+({forward (full := TauCeti.Probability.measurable_encard_setOf_lt_and_eq)}`measurable_encard_setOf_lt_and_eq`).
+The next-visit identity uses {name}`Function.hittingAfter` starting strictly after the current
+visit, including when there is no next visit. The natural-valued
+{forward (full := TauCeti.Probability.returnGap)}`returnGap` is the difference of consecutive
+combinatorial visit times; for realized consecutive visits it is the excursion length plus one. Up
+to any existing visit, summing these gaps recovers the elapsed time since the first entrance.
+Missing visits leave only default gap values, not finite return durations. These identities connect
+stopping-time and excursion arguments with sums of return cycles.
 
 ## References
 
-* J. R. Norris, *Markov Chains* (1997), §1.5, for successive passage times and excursion lengths.
+* J. R. Norris, _Markov Chains_ (1997), §1.5, for successive passage times and excursion lengths.
 -/
 
 public section
@@ -49,7 +54,7 @@ namespace TauCeti.Probability
 
 variable {Ω α : Type*}
 
-/-- The time of the visit indexed by `k` to `a`, or infinity if it does not exist.
+/-- The time of the visit indexed by {lean}`k` to {lean}`a`, or infinity if it does not exist.
 Visit zero is the first entrance, which can occur at time zero. -/
 def successiveVisit (X : ℕ → Ω → α) (a : α) (k : ℕ) : Ω → WithTop ℕ :=
   fun ω => Function.hittingAfter (fun n => visitCount (fun i => X i ω) a (n + 1)) (Set.Ioi k) 0
@@ -71,8 +76,8 @@ private theorem successiveVisit_le_coe_iff :
   · intro hk
     exact ⟨n, ⟨Nat.zero_le n, le_rfl⟩, hk⟩
 
-/-- The visit indexed by `k` occurs by `n` exactly when at least `k + 1` visits
-have occurred through time `n`. -/
+/-- The visit indexed by {lean}`k` occurs by {lean}`n` exactly when at least $`k + 1` visits
+have occurred through time {lean}`n`. -/
 @[simp]
 theorem successiveVisit_le_iff :
     successiveVisit X a k ω ≤ n ↔ k < visitCount (fun i => X i ω) a (n + 1) := by
@@ -80,8 +85,8 @@ theorem successiveVisit_le_iff :
   simpa only [Nat.cast_withTop] using
     (successiveVisit_le_coe_iff (X := X) (a := a) (k := k) (n := n) (ω := ω))
 
-/-- The visit indexed by `k` occurs strictly before `n` exactly when at least `k + 1`
-visits have occurred before time `n`. -/
+/-- The visit indexed by {lean}`k` occurs strictly before {lean}`n` exactly when at least $`k + 1`
+visits have occurred before time {lean}`n`. -/
 @[simp]
 theorem successiveVisit_lt_iff :
     successiveVisit X a k ω < n ↔ k < visitCount (fun i => X i ω) a n := by
@@ -108,7 +113,7 @@ theorem successiveVisit_eq_coe_iff :
   · simp only [hx, false_and]
     exact iff_false_intro fun h => (not_lt_of_ge h.2) h.1
 
-/-- At every finite visit to `a`, the stopped process value is `a`. -/
+/-- At every finite visit to {lean}`a`, the stopped process value is {lean}`a`. -/
 theorem stoppedValue_successiveVisit (h : successiveVisit X a k ω ≠ ⊤) :
     stoppedValue X (successiveVisit X a k) ω = a := by
   obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp h
@@ -129,7 +134,7 @@ theorem successiveVisit_eq_top_iff :
     obtain ⟨n, hn⟩ := WithTop.ne_top_iff_exists.mp ht
     exact h ⟨n, successiveVisit_eq_coe_iff.mp hn.symm⟩
 
-/-- For finitely many visits, the visit indexed by `k` exists exactly when `k` is below
+/-- For finitely many visits, the visit indexed by {lean}`k` exists exactly when {lean}`k` is below
 the total number of visits. -/
 theorem successiveVisit_ne_top_iff_lt_ncard (hf : {n | X n ω = a}.Finite) :
     successiveVisit X a k ω ≠ ⊤ ↔ k < {n | X n ω = a}.ncard := by
@@ -171,8 +176,8 @@ theorem forall_successiveVisit_lt_top_iff :
     exact lt_top_iff_ne_top.mpr fun ht =>
       successiveVisit_eq_top_iff.mp ht (exists_visitCount_of_infinite h k)
 
-/-- The visit indexed by `k` exists exactly when `k` is below the extended number of visits.
-Unlike `successiveVisit_ne_top_iff_lt_ncard`, this needs no finiteness assumption. -/
+/-- The visit indexed by {lean}`k` exists exactly when {lean}`k` is below the extended number of
+visits. Unlike {name}`successiveVisit_ne_top_iff_lt_ncard`, this needs no finiteness assumption. -/
 theorem successiveVisit_ne_top_iff_lt_encard :
     successiveVisit X a k ω ≠ ⊤ ↔ (k : ℕ∞) < {n | X n ω = a}.encard := by
   rcases Set.finite_or_infinite {n | X n ω = a} with hf | hf
@@ -180,8 +185,8 @@ theorem successiveVisit_ne_top_iff_lt_encard :
   · rw [Set.encard_eq_top_iff.mpr hf]
     exact iff_of_true (forall_successiveVisit_lt_top_iff.mpr hf k).ne (ENat.natCast_lt_top k)
 
-/-- Visit number `k` (numbering from zero) precedes a possibly infinite horizon exactly
-when more than `k` visits occur strictly before that horizon. -/
+/-- Visit number {lean}`k` (numbering from zero) precedes a possibly infinite horizon exactly
+when more than {lean}`k` visits occur strictly before that horizon. -/
 theorem successiveVisit_lt_iff_lt_encard {t : WithTop ℕ} :
     successiveVisit X a k ω < t ↔
       (k : ℕ∞) < {n : ℕ | (n : WithTop ℕ) < t ∧ X n ω = a}.encard := by
@@ -223,8 +228,8 @@ theorem successiveVisit_lt_succ (h : successiveVisit X a k ω ≠ ⊤) :
   rw [visitCount_succ_of_eq (x := fun i => X i ω) hx, hc] at hcount
   exact (lt_irrefl _) hcount
 
-/-- The indices of the existing visits are as many as the times at which the process is at `a`:
-`k ↦ successiveVisit X a k ω` enumerates the visit times. -/
+/-- The indices of the existing visits are as many as the times at which the process is at
+{lean}`a`: {lean}`fun k => successiveVisit X a k ω` enumerates the visit times. -/
 theorem encard_setOf_successiveVisit_ne_top :
     {k | successiveVisit X a k ω ≠ ⊤}.encard = {n | X n ω = a}.encard := by
   classical
@@ -292,7 +297,7 @@ theorem successiveVisit_succ_eq_hittingAfter (h : successiveVisit X a k ω = n) 
       _ ≤ visitCount (fun i => X i ω) a (m + 1) :=
         visitCount_monotone _ _ (Nat.succ_le_succ hj.2)
 
-/-- For a process starting at `a`, visit one is the first positive return. -/
+/-- For a process starting at {lean}`a`, visit one is the first positive return. -/
 theorem successiveVisit_one_eq_hittingAfter_of_zero (h : X 0 ω = a) :
     successiveVisit X a 1 ω = Function.hittingAfter (X · ω) {a} 1 := by
   apply successiveVisit_succ_eq_hittingAfter (k := 0) (n := 0)
@@ -316,9 +321,9 @@ theorem successiveVisit_gap_eq_length_excursion_add_one
   rw [length_excursion, hn, hm]
   omega
 
-/-- The gap between visits `k` and `k + 1`, using the combinatorial visit times.
+/-- The gap between visits {lean}`k` and $`k + 1`, using the combinatorial visit times.
 This is a positive return duration when both visits exist. If a visit is missing, the
-value is only a default inherited from `visitTime` and must not be used as a return time. -/
+value is only a default inherited from {name}`visitTime` and must not be used as a return time. -/
 def returnGap (X : ℕ → Ω → α) (a : α) (k : ℕ) (ω : Ω) : ℕ :=
   visitTime (fun i => X i ω) a (k + 1) - visitTime (fun i => X i ω) a k
 
@@ -353,8 +358,8 @@ theorem returnGap_const (a : α) (k : ℕ) (ω : Ω) :
     returnGap (fun _ (_ : Ω) => a) a k ω = 1 := by
   simp [returnGap_def, visitTime_def]
 
-/-- If visit `n` exists, the first `n` return gaps sum to the time from the first visit
-(index zero) to visit `n`. -/
+/-- If visit {lean}`n` exists, the first {lean}`n` return gaps sum to the time from the first visit
+(index zero) to visit {lean}`n`. -/
 theorem sum_returnGap
     (h : ∃ m, X m ω = a ∧ visitCount (fun i => X i ω) a m = n) :
     ∑ k ∈ Finset.range n, returnGap X a k ω =
@@ -371,7 +376,7 @@ theorem sum_returnGap
           (Nat.le_succ _)).le
     exact (add_comm _ _).trans (tsub_add_tsub_cancel hnext.le hfirst)
 
-/-- Starting at `a`, each existing successive visit is a partial sum of the return gaps. -/
+/-- Starting at {lean}`a`, each existing successive visit is a partial sum of the return gaps. -/
 theorem successiveVisit_eq_sum_returnGap
     (h : ∃ m, X m ω = a ∧ visitCount (fun i => X i ω) a m = n) (h0 : X 0 ω = a) :
     successiveVisit X a n ω = (∑ k ∈ Finset.range n, returnGap X a k ω : ℕ) := by
@@ -411,13 +416,14 @@ theorem measurable_successiveVisit (hX : ∀ n, Measurable (X n))
     exact (Filtration.const_apply n).symm ▸ hX n
   exact (h.isStoppingTime_successiveVisit ha k).measurable'
 
-/-- With measurable coordinates, the event that the visit indexed by `k` exists is measurable. -/
+/-- With measurable coordinates, the event that the visit indexed by {lean}`k` exists is measurable.
+-/
 theorem measurableSet_setOf_successiveVisit_ne_top (hX : ∀ n, Measurable (X n))
     (ha : MeasurableSet ({a} : Set α)) (k : ℕ) :
     MeasurableSet {ω | successiveVisit X a k ω ≠ ⊤} :=
   (measurableSet_singleton ⊤).compl.preimage (measurable_successiveVisit hX ha k)
 
-/-- With measurable coordinates, the event that the process visits `a` infinitely often is
+/-- With measurable coordinates, the event that the process visits {lean}`a` infinitely often is
 measurable. -/
 theorem measurableSet_setOf_infinite_setOf_eq (hX : ∀ n, Measurable (X n))
     (ha : MeasurableSet ({a} : Set α)) :
@@ -425,8 +431,8 @@ theorem measurableSet_setOf_infinite_setOf_eq (hX : ∀ n, Measurable (X n))
   MeasurableSet.setOfPred_infinite.preimage
     (Measurable.of_mem fun n => measurableSet_setOfPred.1 (hX n ha))
 
-/-- If the coordinates, the singleton `{a}` and the horizon `τ` are measurable, then the number
-of visits to `a` strictly before `τ` is measurable. -/
+/-- If the coordinates, the singleton {lean}`({a} : Set α)` and the horizon {lean}`τ` are
+measurable, then the number of visits to {lean}`a` strictly before {lean}`τ` is measurable. -/
 theorem measurable_encard_setOf_lt_and_eq (hX : ∀ n, Measurable (X n))
     (ha : MeasurableSet ({a} : Set α)) {τ : Ω → WithTop ℕ} (hτ : Measurable τ) :
     Measurable fun ω => {n : ℕ | (n : WithTop ℕ) < τ ω ∧ X n ω = a}.encard :=

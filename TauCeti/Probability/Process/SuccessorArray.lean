@@ -8,46 +8,51 @@ module
 public import TauCeti.Combinatorics.Enumerative.SuccessorArray
 public import TauCeti.MeasureTheory.MeasurableSpace.Eval
 public import TauCeti.Probability.Process.PathLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Successor arrays of paths and processes
 
 The combinatorial successor-array encoding and its inverse are defined in
-`TauCeti.Combinatorics.Enumerative.SuccessorArray`. This file relates that encoding to transition
-counts and proves that both directions of the change of variables are measurable.
+{module}`TauCeti.Combinatorics.Enumerative.SuccessorArray`. This file relates that encoding to
+transition counts and proves that both directions of the change of variables are measurable.
 
 ## Why this is the Diaconis–Freedman decomposition
 
-Markov exchangeability (`TauCeti.Probability.MarkovExchangeable`) says that the law of a finite
-path depends only on its initial state and transition counts. The successor array is the change of
-variables that reads those counts as occurrence counts in initial segments of its rows. Its
-measurability transfers representations of the joint law of `(x 0, successorArray x)` back to the
-law of the path.
+Markov exchangeability
+({name (scope := "TauCeti.Probability.Exchangeability.MarkovExchangeable")}`TauCeti.Probability.MarkovExchangeable`)
+says that the law of a finite path depends only on its initial state and transition counts. The
+successor array is the change of variables that reads those counts as occurrence counts in initial
+segments of its rows. Its measurability transfers representations of the joint law of
+$`(x(0), \operatorname{successorArray}(x))` back to the law of the path.
 
 ## Main definitions
 
-* `TauCeti.Probability.successorProcess`: the successor array of a process, as an array indexed by
-  state and visit number.
-* `TauCeti.Probability.visitedSuccessorProcess`: the same array with the rows of the states the
-  process never visits reset to constants.
+* {forward}`TauCeti.Probability.successorProcess`: the successor array of a process, as an array
+  indexed by state and visit number.
+* {forward}`TauCeti.Probability.visitedSuccessorProcess`: the same array with the rows of the states
+  the process never visits reset to constants.
 
 ## Main results
 
-* `TauCeti.Probability.transitionCount_prefixProj`: the transition counts of a prefix are the
-  occurrence counts in the rows of the successor array.
-* `TauCeti.Probability.measurable_pathOfSuccessors` and
-  `TauCeti.Probability.measurable_successorArray`: both directions are measurable.
-* `TauCeti.Probability.map_pathOfSuccessors_map_apply_zero_prodMk_successorArray`: every law on
-  path space is the image of the joint law of its initial state and successor array.
-* `TauCeti.Probability.pathLaw_eq_map_pathOfSuccessors`: the process-level form.
+* {forward}`TauCeti.Probability.transitionCount_prefixProj`: the transition counts of a prefix are
+  the occurrence counts in the rows of the successor array.
+* {forward}`TauCeti.Probability.measurable_pathOfSuccessors` and
+  {forward}`TauCeti.Probability.measurable_successorArray`: both directions are measurable.
+* {forward}`TauCeti.Probability.map_pathOfSuccessors_map_apply_zero_prodMk_successorArray`: every
+  law on path space is the image of the joint law of its initial state and successor array.
+* {forward}`TauCeti.Probability.pathLaw_eq_map_pathOfSuccessors`: the process-level form.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable rather than
-Markov exchangeable sequences.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -111,9 +116,10 @@ private theorem transitionCount_prefixProj_eq_occCount
     · rw [visitCount_succ_of_ne hx]
       simp [hx]
 
-/-- **The transition counts of a path are visit counts in its successor rows.** The number of
-`a`-to-`b` transitions before time `n` is the number of occurrences of `b` among the successors of
-the visits to `a` before `n`. This is the form used by the later row-exchangeability argument. -/
+/-- *The transition counts of a path are visit counts in its successor rows.* The number of
+{lean}`a`-to-{lean}`b` transitions before time {lean}`n` is the number of occurrences of {lean}`b`
+among the successors of the visits to {lean}`a` before {lean}`n`. This is the form used by the later
+row-exchangeability argument. -/
 theorem transitionCount_prefixProj (x : ℕ → α) (n : ℕ) (a b : α) :
     transitionCount (prefixProj α (n + 1) x) a b =
       visitCount (successorArray x a) b (visitCount x a n) := by
@@ -154,7 +160,8 @@ theorem measurable_visitCount (a : α) (n : ℕ) (ha : MeasurableSet ({a} : Set 
     Measurable fun x : ℕ → α => visitCount x a n :=
   measurable_visitCount_comp a n ha fun i _ => measurable_pi_apply i
 
-/-- The event witnessing that index `n` is the `k`-th visit to `a` is measurable. -/
+/-- The event witnessing that index {lean}`n` is the {lean}`k`-th visit to {lean}`a` is measurable.
+-/
 private theorem measurableSet_isVisitWitness (a : α) (k n : ℕ)
     (ha : MeasurableSet ({a} : Set α)) :
     MeasurableSet {x : ℕ → α | x n = a ∧ visitCount x a n = k} :=
@@ -162,7 +169,7 @@ private theorem measurableSet_isVisitWitness (a : α) (k n : ℕ)
     (measurable_visitCount a n ha (measurableSet_singleton k))
 
 /-- Visit times are measurable functions of the path. Each fibre is described by
-`visitTime_eq_iff` as a countable Boolean combination of coordinate events. -/
+{name}`visitTime_eq_iff` as a countable Boolean combination of coordinate events. -/
 theorem measurable_visitTime (a : α) (k : ℕ) (ha : MeasurableSet ({a} : Set α)) :
     Measurable fun x : ℕ → α => visitTime x a k := by
   refine measurable_to_countable' fun m => ?_
@@ -211,13 +218,13 @@ theorem measurable_visitedSuccessorArray_apply (a : α) (k : ℕ)
 
 variable [MeasurableSingletonClass α]
 
-/-- **The successor array of a path is a measurable function of the path.** -/
+/-- *The successor array of a path is a measurable function of the path.* -/
 theorem measurable_successorArray :
     Measurable fun x : ℕ → α => successorArray x :=
   Measurable.of_eval fun a =>
     Measurable.of_eval fun k => measurable_successorArray_apply a k (measurableSet_singleton a)
 
-/-- **The visited successor array of a path is a measurable function of the path.** -/
+/-- *The visited successor array of a path is a measurable function of the path.* -/
 theorem measurable_visitedSuccessorArray :
     Measurable fun x : ℕ → α => visitedSuccessorArray x :=
   Measurable.of_eval fun a =>
@@ -229,7 +236,7 @@ section SuccessorProcess
 variable {Ω : Type*} [MeasurableSpace Ω]
 
 /-- The successor array of a process, as an array indexed by state and visit number: the
-`(a, k)`-entry is the value the process takes right after its `k`-th visit to `a`. -/
+$`(a, k)`-entry is the value the process takes right after its $`k`-th visit to $`a`. -/
 def successorProcess (X : ℕ → Ω → α) : α × ℕ → Ω → α :=
   fun p ω => successorArray (fun n => X n ω) p.1 p.2
 
@@ -248,10 +255,10 @@ theorem aemeasurable_successorProcess {μ : Measure Ω} {X : ℕ → Ω → α}
   (measurable_successorArray_apply p.1 p.2 (measurableSet_singleton p.1)).comp_aemeasurable
     (AEMeasurable.of_eval hX)
 
-/-- The visited successor array of a process, as an array indexed by state and visit number.
-Genuine visit indices record the value following the visit. Other indices in a visited row retain
-the totalized junk behavior of `TauCeti.successorArray`, while a wholly unvisited row is constant
-at its index `a`. -/
+/-- The visited successor array of a process, as an array indexed by state and visit number. Genuine
+visit indices record the value following the visit. Other indices in a visited row retain the
+totalized junk behavior of {name}`TauCeti.successorArray`, while a wholly unvisited row is constant
+at its index $`a`. -/
 def visitedSuccessorProcess (X : ℕ → Ω → α) : α × ℕ → Ω → α :=
   fun p ω => visitedSuccessorArray (fun n => X n ω) p.1 p.2
 
@@ -273,7 +280,7 @@ theorem visitedSuccessorProcess_visitCell (X : ℕ → Ω → α) (n : ℕ) (ω 
   exact visitedSuccessorArray_visitCell _ _
 
 omit [MeasurableSpace Ω] [MeasurableSpace α] in
-/-- The cell preimage of a finite window of the visited successor array read at the cells `τ p`:
+/-- The cell preimage of a finite window of the visited successor array read at the cells $`\tau p`:
 the set of outcomes whose visited successor array has the prescribed entries at those cells. -/
 theorem preimage_restrict_visitedSuccessorProcess (τ : α × ℕ → α × ℕ)
     (F : Finset (α × ℕ)) (g : F → α) :
@@ -325,7 +332,7 @@ private theorem measurable_pathOfSuccessors_apply (n : ℕ) :
       simp only [pathOfSuccessors_succ]
       exact hstate.eval_index hcount
 
-/-- **Rebuilding a path from an initial state and a successor array is measurable.** -/
+/-- *Rebuilding a path from an initial state and a successor array is measurable.* -/
 theorem measurable_pathOfSuccessors :
     Measurable fun q : α × (α → ℕ → α) => pathOfSuccessors q.1 q.2 :=
   measurable_pi_iff.2 measurable_pathOfSuccessors_apply
@@ -337,9 +344,9 @@ section Laws
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSingletonClass α]
   [Countable α]
 
-/-- **Every law on path space is the image of the joint law of the initial state and the successor
-array.** This is the change of variables behind the Diaconis–Freedman representation theorem: a
-description of the law of `(x 0, successorArray x)` determines the law of the path. -/
+/-- *Every law on path space is the image of the joint law of the initial state and the successor
+array.* This is the change of variables behind the Diaconis–Freedman representation theorem: a
+description of the law of {forward_lean}`(x 0, successorArray x)` determines the law of the path. -/
 theorem map_pathOfSuccessors_map_apply_zero_prodMk_successorArray (ρ : Measure (ℕ → α)) :
     ((ρ.map fun x => (x 0, successorArray x)).map fun q => pathOfSuccessors q.1 q.2) = ρ := by
   rw [Measure.map_map measurable_pathOfSuccessors measurable_apply_zero_prodMk_successorArray]
@@ -348,8 +355,8 @@ theorem map_pathOfSuccessors_map_apply_zero_prodMk_successorArray (ρ : Measure 
     funext fun x => pathOfSuccessors_successorArray x
   rw [hid, Measure.map_id]
 
-/-- **The path law of a process is the image of the joint law of its initial state and its
-successor array.** -/
+/-- *The path law of a process is the image of the joint law of its initial state and its
+successor array.* -/
 theorem pathLaw_eq_map_pathOfSuccessors {μ : Measure Ω} {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ) :
     pathLaw μ X =

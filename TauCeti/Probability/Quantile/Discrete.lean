@@ -6,29 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Quantile
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of discrete laws
 
-For a probability measure on `ℕ` or `ℤ`, every interior quantile of its real cast is itself
-an integer. It is the least integer whose native cumulative mass reaches the given level.
-These characterizations apply without any assumption on the support: gaps, finite support,
+For a probability measure on $`\mathbb{N}` or $`\mathbb{Z}`, every interior quantile of its real
+cast is itself an integer. It is the least integer whose native cumulative mass reaches the given
+level. These characterizations apply without any assumption on the support: gaps, finite support,
 and point masses are allowed.
 
-The natural-valued case also gives an explicit `Nat.find` formula. Thus cumulative mass formulas
-for individual distributions can be used directly, without computing an infimum in `ℝ`.
+The natural-valued case also gives an explicit {name}`Nat.find` formula. Thus cumulative mass
+formulas for individual distributions can be used directly, without computing an infimum in
+$`\mathbb{R}`.
 
 ## Main results
 
-* `MeasureTheory.Measure.isLeast_quantile_map_natCast` and
-  `MeasureTheory.Measure.isLeast_quantile_map_intCast` identify the least cumulative crossings;
-* `MeasureTheory.Measure.quantile_map_natCast_eq_iff` and
-  `MeasureTheory.Measure.quantile_map_intCast_eq_iff` characterize an individual crossing;
-* `MeasureTheory.Measure.quantile_map_natCast_eq_succ_iff` and
-  `MeasureTheory.Measure.quantile_map_intCast_eq_iff_lt_le` characterize quantiles by their
+* {forward}`MeasureTheory.Measure.isLeast_quantile_map_natCast` and
+  {forward}`MeasureTheory.Measure.isLeast_quantile_map_intCast` identify the least cumulative
+  crossings;
+* {forward}`MeasureTheory.Measure.quantile_map_natCast_eq_iff` and
+  {forward}`MeasureTheory.Measure.quantile_map_intCast_eq_iff` characterize an individual crossing;
+* {forward}`MeasureTheory.Measure.quantile_map_natCast_eq_succ_iff` and
+  {forward}`MeasureTheory.Measure.quantile_map_intCast_eq_iff_lt_le` characterize quantiles by their
   two adjacent cumulative masses;
-* `MeasureTheory.Measure.quantile_map_natCast_eq_find` gives the natural least-search formula;
-* `MeasureTheory.Measure.quantile_map_natCast_eq_of_measureReal_Iic_eq_one` identifies
+* {forward}`MeasureTheory.Measure.quantile_map_natCast_eq_find` gives the natural least-search
+  formula;
+* {forward}`MeasureTheory.Measure.quantile_map_natCast_eq_of_measureReal_Iic_eq_one` identifies
   quantiles at a full-mass upper endpoint above the last cumulative jump.
 -/
 
@@ -121,7 +127,7 @@ theorem quantile_map_natCast_eq_of_measureReal_Iic_eq_one (hu : u ∈ Ioo 0 1) {
   exact hlevel.not_ge (hj.trans hmass)
 
 /-- The quantile of a natural-valued law is the first index at which its native cumulative mass
-reaches the level, expressed by `Nat.find`. -/
+reaches the level, expressed by {name}`Nat.find`. -/
 theorem quantile_map_natCast_eq_find (hu : u ∈ Ioo 0 1) :
     (μ.map (Nat.cast : ℕ → ℝ)).quantile u =
       (Nat.find (exists_nat_le_measureReal_Iic μ hu.2) : ℝ) := by

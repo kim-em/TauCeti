@@ -9,57 +9,63 @@ public import TauCeti.Combinatorics.TraceWord.Connected
 public import TauCeti.Probability.RandomMatrix.MomentBounds
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Connected two-trace expansion and covariance bounds for Wigner words
 
-Let `Hₙ⁽ᵃ⁾ = wignerMatrix (ξ a) (η a) n`, for `a : κ`, be Wigner matrices whose corner entries are
-jointly independent across all indices `a`, with centered off-diagonal coordinates. For words
-`c₁ : Fin k₁ → κ` and `c₂ : Fin k₂ → κ`, let `W₁ = Hₙ⁽ᶜ¹⁰⁾ ⋯ Hₙ⁽ᶜ¹⁽ᵏ¹⁻¹⁾⁾` and `W₂` be the
-corresponding products. Expanding `E[tr W₁ tr W₂] - E[tr W₁] E[tr W₂]` into pairs of closed walks
-`(w₁, w₂)` eliminates two classes of pairs:
+Let $`H_n^{(a)} = \operatorname{wignerMatrix}(\xi(a), \eta(a), n)`, for $`a : \kappa`, be Wigner
+matrices whose corner entries are jointly independent across all indices $`a`, with centered
+off-diagonal coordinates. For words {forward_lean}`(c₁ : Fin k₁ → κ)` and
+{forward_lean}`(c₂ : Fin k₂ → κ)`, let $`W_1 = H_n^{(c10)} \cdots H_n^{(c1(k1-1))}` and $`W_2` be
+the corresponding products. Expanding $`E[tr W_1 tr W_2] - E[tr W_1] E[tr W_2]` into pairs of closed
+walks $`(w_1, w_2)` eliminates two classes of pairs:
 
 * pairs whose unordered cyclic edge sets are disjoint decouple by independence
-  (`TauCeti.integral_prod_mul_prod_wignerMatrix_family_apply_of_disjoint`), so
-  `E[P₁ P₂] = E[P₁] E[P₂]`;
-* pairs whose combined unordered cyclic edge multiset on `Fin k₁ ⊕ Fin k₂` contains a nonloop edge
-  traversed only once satisfy `E[P₁ P₂] = 0` and either `E[P₁] = 0` or `E[P₂] = 0`
-  (`TauCeti.integral_prod_wignerMatrix_family_apply_eq_zero_of_ne`).
+  ({name}`TauCeti.integral_prod_mul_prod_wignerMatrix_family_apply_of_disjoint`), so
+  $`E[P_1 P_2] = E[P_1] E[P_2]`;
+* pairs whose combined unordered cyclic edge multiset on {forward_lean}`Fin k₁ ⊕ Fin k₂` contains a
+  nonloop edge traversed only once satisfy $`E[P_1 P_2] = 0` and either $`E[P_1] = 0` or
+  $`E[P_2] = 0` ({name}`TauCeti.integral_prod_wignerMatrix_family_apply_eq_zero_of_ne`).
 
 Every surviving pair shares at least one unordered cyclic edge and has no singleton nonloop
-unordered cyclic edge across `Fin k₁ ⊕ Fin k₂`; the matrix indices only remove further pairs. By
-`TauCeti.card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_edge`, such a pair
-visits at most `(k₁ + k₂) / 2` vertices in total, hence there are at most
-`n^((k₁ + k₂) / 2) * ((k₁ + k₂) / 2)^(k₁ + k₂)` surviving pairs. Under a uniform `(k₁ + k₂)`-th
-absolute moment bound `B` on the `n × n` corners, each surviving pair contributes at most
-`2 * (√n)⁻¹ ^ (k₁ + k₂) * B`, yielding an `O(n⁻²)` bound for normalized two-trace covariances,
-without requiring diagonal centering. The conjugate of the trace of a word in Hermitian matrices is
-the trace of the reversed word, so the mean-square fluctuation of a normalized trace word is a
-covariance of this kind (`Matrix.star_trace_list_ofFn_prod_of_isHermitian`), and is `O(n⁻²)` as
-well.
+unordered cyclic edge across {forward_lean}`Fin k₁ ⊕ Fin k₂`; the matrix indices only remove further
+pairs. By
+{name}`TauCeti.card_image_union_le_add_div_two_of_shared_edge_of_no_singleton_nonloop_edge`, such a
+pair visits at most $`(k_1 + k_2) / 2` vertices in total, hence there are at most
+$`n^{(k_1 + k_2) / 2} \cdot ((k_1 + k_2) / 2)^{k_1 + k_2}` surviving pairs. Under a uniform
+$`(k_1 + k_2)`-th absolute moment bound $`B` on the $`n \times n` corners, each surviving pair
+contributes at most $`2 \cdot (\sqrt{n}{)^{-1}}^{k_1 + k_2} \cdot B`, yielding an $`O(n^{-2})` bound
+for normalized two-trace covariances, without requiring diagonal centering. The conjugate of the
+trace of a word in Hermitian matrices is the trace of the reversed word, so the mean-square
+fluctuation of a normalized trace word is a covariance of this kind
+({name}`Matrix.star_trace_list_ofFn_prod_of_isHermitian`), and is $`O(n^{-2})` as well.
 
-A single Wigner matrix is the family indexed by `Unit`, whose words are its powers; the
+A single Wigner matrix is the family indexed by {name}`Unit`, whose words are its powers; the
 single-matrix statements are these specializations.
 
 ## Main results
 
-* `TauCeti.integral_trace_list_ofFn_mul_trace_list_ofFn_sub_wignerMatrix`: the connected
+* {forward}`TauCeti.integral_trace_list_ofFn_mul_trace_list_ofFn_sub_wignerMatrix`: the connected
   two-trace expansion of words in a family under off-diagonal centering.
-* `TauCeti.norm_inv_mul_inv_mul_integral_trace_list_ofFn_mul_sub_wignerMatrix_le` and
-  `TauCeti.norm_integral_inv_mul_trace_list_ofFn_wignerMatrix_sub_mul_le`, with the single-matrix
-  form `TauCeti.norm_integral_inv_mul_trace_pow_wignerMatrix_sub_mul_le`: quantitative `O(n⁻²)`
-  bounds on normalized two-trace covariances for all `k₁, k₂, n : ℕ`.
-* `TauCeti.integral_norm_inv_mul_trace_list_ofFn_wignerMatrix_sub_sq_le`,
-  `TauCeti.integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq_le` and
-  `TauCeti.tendsto_integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq`: `O(n⁻²)` mean-square
-  concentration of normalized trace words and of normalized Wigner traces, the latter including
-  on varying probability spaces.
+* {forward}`TauCeti.norm_inv_mul_inv_mul_integral_trace_list_ofFn_mul_sub_wignerMatrix_le` and
+  {forward}`TauCeti.norm_integral_inv_mul_trace_list_ofFn_wignerMatrix_sub_mul_le`, with the
+  single-matrix form {forward}`TauCeti.norm_integral_inv_mul_trace_pow_wignerMatrix_sub_mul_le`:
+  quantitative $`O(n^{-2})` bounds on normalized two-trace covariances for all
+  $`k_1, k_2, n : \mathbb{N}`.
+* {forward}`TauCeti.integral_norm_inv_mul_trace_list_ofFn_wignerMatrix_sub_sq_le`,
+  {forward}`TauCeti.integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq_le` and
+  {forward}`TauCeti.tendsto_integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq`: $`O(n^{-2})`
+  mean-square concentration of normalized trace words and of normalized Wigner traces, the latter
+  including on varying probability spaces.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.4, Lemma 2.1.7, and §5.4.1.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.3.4.
 -/
 
@@ -144,7 +150,7 @@ private theorem integral_prod_mul_prod_sub_eq_zero_of_not_connected {k₁ k₂ n
       fun i j _ hij ↦ hshare ⟨i, j, hij⟩)
 
 /-- The product of the entry products of a family of Wigner matrices along two closed walks is
-integrable when the corner entries are in `L^(k₁ + k₂)`. -/
+integrable when the corner entries are in $`L^{k_1 + k_2}`. -/
 private theorem integrable_prod_mul_prod_wignerMatrix_family_apply [IsFiniteMeasure P]
     {k₁ k₂ n : ℕ}
     (hξp : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) (k₁ + k₂ : ℕ) P)
@@ -158,12 +164,12 @@ private theorem integrable_prod_mul_prod_wignerMatrix_family_apply [IsFiniteMeas
       (by simpa only [Fintype.card_sum, Fintype.card_fin] using hηp) (Sum.elim c₁ c₂)
       (Sum.elim w₁ w₂) (Sum.elim (w₁ ∘ finRotate k₁) (w₂ ∘ finRotate k₂))
 
-/-- **Connected two-trace expansion of Wigner words.** For a family of Wigner matrices whose
-corner entries of size `n` are jointly independent and in `L^(k₁ + k₂)`, with centered strictly
+/-- *Connected two-trace expansion of Wigner words.* For a family of Wigner matrices whose corner
+entries of size {lean}`n` are jointly independent and in $`L^{k_1 + k_2}`, with centered strictly
 upper coordinates, subtracting the product of the expected traces of two words from the expected
-product of their traces restricts the double walk sum to pairs `(w₁, w₂)` that share at least one
+product of their traces restricts the double walk sum to pairs $`(w_1, w_2)` that share at least one
 unordered cyclic edge and have no singleton nonloop unordered cyclic edge across
-`Fin k₁ ⊕ Fin k₂`. -/
+{lean}`Fin k₁ ⊕ Fin k₂`. -/
 theorem integral_trace_list_ofFn_mul_trace_list_ofFn_sub_wignerMatrix {k₁ k₂ n : ℕ}
     (hindep : iIndepFun
       (fun r : κ × ({ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n}) ↦
@@ -220,10 +226,11 @@ end ConnectedExpansion
 
 section MomentBounds
 
-/-- On a probability space, a uniform `(card ι₁ + card ι₂)`-th absolute moment bound `B` on the
-`n × n` corners of a family of Wigner arrays controls the product of two expected products of
-entries of the matrices of the family, indexed by `ι₁` and `ι₂` (`Nonempty (ι₁ ⊕ ι₂)`), without
-independence or centering. -/
+/-- On a probability space, a uniform
+$`(\operatorname{card} \iota_1 + \operatorname{card} \iota_2)`-th absolute moment bound {lean}`B` on
+the $`n \times n` corners of a family of Wigner arrays controls the product of two expected products
+of entries of the matrices of the family, indexed by {lean}`ι₁` and {lean}`ι₂`
+({lean}`Nonempty (ι₁ ⊕ ι₂)`), without independence or centering. -/
 theorem norm_integral_prod_wignerMatrix_family_apply_mul_integral_prod_le
     [IsProbabilityMeasure P] {ι₁ ι₂ : Type*} [Fintype ι₁] [Fintype ι₂] [Nonempty (ι₁ ⊕ ι₂)]
     {n : ℕ} {B : ℝ}
@@ -294,12 +301,12 @@ private theorem norm_integral_prod_mul_prod_sub_wignerMatrix_le [IsProbabilityMe
       c₁ p.1 (fun i ↦ p.1 (finRotate k₁ i)) c₂ p.2 (fun j ↦ p.2 (finRotate k₂ j))
   exact (norm_sub_le _ _).trans (by linarith)
 
-/-- **Normalized two-trace covariance bound for Wigner words (uncentered difference form).** For a
-nonempty index type `κ`, under jointly independent entries in the `n × n` corners in
-`L^(k₁ + k₂)` with centered strictly upper coordinates and `(k₁ + k₂)`-th absolute moments
-bounded by `B`, the covariance of the normalized traces `(n : ℂ)⁻¹ * tr W₁` and
-`(n : ℂ)⁻¹ * tr W₂` of two words has norm at most `2 * ((k₁ + k₂) / 2)^(k₁ + k₂) * B / n²` for
-all `k₁, k₂, n : ℕ`. -/
+/-- *Normalized two-trace covariance bound for Wigner words (uncentered difference form).* For a
+nonempty index type {lean}`κ`, under jointly independent entries in the $`n \times n` corners in
+$`L^{k_1 + k_2}` with centered strictly upper coordinates and $`(k_1 + k_2)`-th absolute moments
+bounded by {lean}`B`, the covariance of the normalized traces $`(n : \mathbb{C})^{-1} \cdot tr W_1`
+and $`(n : \mathbb{C})^{-1} \cdot tr W_2` of two words has norm at most
+$`2 \cdot ((k_1 + k_2) / 2)^{k_1 + k_2} \cdot B / n^2` for all $`k_1, k_2, n : \mathbb{N}`. -/
 theorem norm_inv_mul_inv_mul_integral_trace_list_ofFn_mul_sub_wignerMatrix_le [Nonempty κ]
     {k₁ k₂ n : ℕ} {B : ℝ}
     (hindep : iIndepFun
@@ -386,11 +393,11 @@ private theorem integrable_trace_list_ofFn_mul_trace_list_ofFn_wignerMatrix [IsF
   exact integrable_finsetSum _ fun p _ ↦
     integrable_prod_mul_prod_wignerMatrix_family_apply hξp hηp c₁ c₂ p.1 p.2
 
-/-- **Centered normalized two-trace covariance bound for Wigner words.** For a nonempty index type
-`κ`, under jointly independent entries in the `n × n` corners in `L^(k₁ + k₂)` with centered
-strictly upper coordinates and `(k₁ + k₂)`-th absolute moments bounded by `B`, the expected product
-of the centered normalized traces of two words `W₁` and `W₂` has norm at most
-`2 * ((k₁ + k₂) / 2)^(k₁ + k₂) * B / n²` for all `k₁, k₂, n : ℕ`. -/
+/-- *Centered normalized two-trace covariance bound for Wigner words.* For a nonempty index type
+{lean}`κ`, under jointly independent entries in the $`n \times n` corners in $`L^{k_1 + k_2}` with
+centered strictly upper coordinates and $`(k_1 + k_2)`-th absolute moments bounded by {lean}`B`, the
+expected product of the centered normalized traces of two words $`W_1` and $`W_2` has norm at most
+$`2 \cdot ((k_1 + k_2) / 2)^{k_1 + k_2} \cdot B / n^2` for all $`k_1, k_2, n : \mathbb{N}`. -/
 theorem norm_integral_inv_mul_trace_list_ofFn_wignerMatrix_sub_mul_le [Nonempty κ]
     {k₁ k₂ n : ℕ} {B : ℝ}
     (hindep : iIndepFun
@@ -455,11 +462,11 @@ theorem norm_integral_inv_mul_trace_list_ofFn_wignerMatrix_sub_mul_le [Nonempty 
   exact norm_inv_mul_inv_mul_integral_trace_list_ofFn_mul_sub_wignerMatrix_le
     hindep hξzero hξp hηp hξ hη c₁ c₂
 
-/-- **Mean-square concentration of normalized Wigner trace words.** For a nonempty index type
-`κ`, under jointly independent entries in the `n × n` corners in `L^(2k)` with centered strictly
-upper coordinates and `2k`-th absolute moments bounded by `B`, the mean-square deviation of the
-normalized trace of a word `c : Fin k → κ` from its expectation is at most `2 * k^(2k) * B / n²`
-for every `k` and `n`. -/
+/-- *Mean-square concentration of normalized Wigner trace words.* For a nonempty index type
+{lean}`κ`, under jointly independent entries in the $`n \times n` corners in $`L^{2k}` with centered
+strictly upper coordinates and $`2k`-th absolute moments bounded by {lean}`B`, the mean-square
+deviation of the normalized trace of a word {lean}`c : Fin k → κ` from its expectation is at most
+$`2 \cdot k^{2k} \cdot B / n^2` for every {lean}`k` and {lean}`n`. -/
 theorem integral_norm_inv_mul_trace_list_ofFn_wignerMatrix_sub_sq_le [Nonempty κ] {k n : ℕ}
     {B : ℝ}
     (hindep : iIndepFun
@@ -509,10 +516,11 @@ end Family
 
 variable {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- **Centered normalized two-trace covariance bound.** Under independent entries in the `n × n`
-corner in `L^(k₁ + k₂)` with centered strictly upper coordinates and `(k₁ + k₂)`-th absolute
-moments bounded by `B`, the expected product of centered normalized traces of `Hₙ ^ k₁` and
-`Hₙ ^ k₂` has norm at most `2 * ((k₁ + k₂) / 2)^(k₁ + k₂) * B / n²` for all `k₁, k₂, n : ℕ`. -/
+/-- *Centered normalized two-trace covariance bound.* Under independent entries in the $`n \times n`
+corner in $`L^{k_1 + k_2}` with centered strictly upper coordinates and $`(k_1 + k_2)`-th absolute
+moments bounded by {lean}`B`, the expected product of centered normalized traces of $`H_n^{k_1}` and
+$`H_n^{k_2}` has norm at most $`2 \cdot ((k_1 + k_2) / 2)^{k_1 + k_2} \cdot B / n^2` for all
+$`k_1, k_2, n : \mathbb{N}`. -/
 theorem norm_integral_inv_mul_trace_pow_wignerMatrix_sub_mul_le {k₁ k₂ n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -532,10 +540,10 @@ theorem norm_integral_inv_mul_trace_pow_wignerMatrix_sub_mul_le {k₁ k₂ n : �
       (η := fun _ ↦ η) (iIndepFun_unit_family_of_iIndepFun hindep) (fun _ ↦ hξzero)
       (fun _ ↦ hξp) (fun _ ↦ hηp) (fun _ ↦ hξ) (fun _ ↦ hη) (fun _ ↦ ()) (fun _ ↦ ())
 
-/-- **Mean-square concentration of normalized Wigner traces.** Under independent entries in the
-`n × n` corner in `L^(2k)` with centered strictly upper coordinates and `2k`-th absolute moments
-bounded by `B`, the mean-square deviation of the normalized `k`-th trace of `Hₙ` is at most
-`2 * k^(2k) * B / n²` for every `k` and `n`. -/
+/-- *Mean-square concentration of normalized Wigner traces.* Under independent entries in the
+$`n \times n` corner in $`L^{2k}` with centered strictly upper coordinates and $`2k`-th absolute
+moments bounded by {lean}`B`, the mean-square deviation of the normalized {lean}`k`-th trace of
+$`H_n` is at most $`2 \cdot k^{2k} \cdot B / n^2` for every {lean}`k` and {lean}`n`. -/
 theorem integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq_le {k n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -553,10 +561,10 @@ theorem integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq_le {k n : ℕ} {B : 
       (η := fun _ ↦ η) (iIndepFun_unit_family_of_iIndepFun hindep) (fun _ ↦ hξzero)
       (fun _ ↦ hξp) (fun _ ↦ hηp) (fun _ ↦ hξ) (fun _ ↦ hη) (fun _ ↦ ())
 
-/-- The mean-square fluctuation of the normalized `k`-th trace of a Wigner matrix tends to zero as
-`n → ∞` under independent corner entries in `L^(2k)` with centered strictly upper coordinates and
-uniformly bounded `2k`-th absolute moments, including for triangular arrays on varying probability
-spaces. -/
+/-- The mean-square fluctuation of the normalized {lean}`k`-th trace of a Wigner matrix tends to
+zero as $`n \to \infty` under independent corner entries in $`L^{2k}` with centered strictly upper
+coordinates and uniformly bounded $`2k`-th absolute moments, including for triangular arrays on
+varying probability spaces. -/
 theorem tendsto_integral_norm_inv_mul_trace_pow_wignerMatrix_sub_sq
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)]
     {P : (n : ℕ) → Measure (Ω n)}

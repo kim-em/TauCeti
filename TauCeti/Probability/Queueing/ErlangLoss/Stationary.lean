@@ -7,33 +7,39 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.BirthDeath
 public import TauCeti.Probability.Queueing.ErlangLoss
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The stationary law of the Erlang loss system
 
-The Erlang loss system M/M/c/c has `c` servers and no waiting room. Customers arrive as a
-Poisson process of rate `λ`, a customer who finds every server busy is lost, and the service times
-are independent exponential times of rate `μ`, independent of the arrivals. The number of busy
-servers is a birth-death chain on `{0, 1, ..., c}` with birth rates `λ` and death rates `n μ`. For
-`λ ≥ 0` and `μ > 0`, its stationary law is the truncated Poisson law `erlangLaw c (λ / μ)`.
+The Erlang loss system M/M/c/c has $`c` servers and no waiting room. Customers arrive as a Poisson
+process of rate $`\lambda`, a customer who finds every server busy is lost, and the service times
+are independent exponential times of rate $`\mu`, independent of the arrivals. The number of busy
+servers is a birth-death chain on $`\{0, 1, \ldots, c\}` with birth rates $`\lambda` and death rates
+$`n \mu`. For $`\lambda \ge 0` and $`\mu > 0`, its stationary law is the truncated Poisson law
+$`\operatorname{erlangLaw}(c, \lambda / \mu)`.
 
 ## Main results
 
-* `TauCeti.productWeight_erlang`: the product weights of this generator are `(λ / μ)ⁿ / n!`.
-* `TauCeti.stationary_iff_eq_erlangLaw`: for `λ ≥ 0` and `μ > 0`, the truncated Poisson law with
-  load `λ / μ` is the unique stationary probability vector of the birth-death generator with
-  birth rates `λ` and death rates `n μ`.
+* {forward}`TauCeti.productWeight_erlang`: the product weights of this generator are
+  $`(\lambda / \mu)^n / n!`.
+* {forward}`TauCeti.stationary_iff_eq_erlangLaw`: for $`\lambda \ge 0` and $`\mu > 0`, the truncated
+  Poisson law with load $`\lambda / \mu` is the unique stationary probability vector of the
+  birth-death generator with birth rates $`\lambda` and death rates $`n \mu`.
 
 ## References
 
-* M. Zukerman, *Introduction to Queueing Theory and Stochastic Teletraffic Models*,
+* M. Zukerman, _Introduction to Queueing Theory and Stochastic Teletraffic Models_,
   arXiv:1307.2968, §8.2 (the truncated Poisson law, equations (339)-(344)).
-* I. Adan and J. Resing, *Queueing Systems*, lecture notes, Eindhoven University of Technology,
+* I. Adan and J. Resing, _Queueing Systems_, lecture notes, Eindhoven University of Technology,
   §11.2 (Example 11.2.1 and equation (11.2)).
-* The proofs follow the Engset precedents in `TauCeti.Probability.Queueing.Engset`:
-  `TauCeti.stationary_iff_eq_erlangLaw` follows `TauCeti.stationary_iff_eq_engsetLaw`, and
-  `TauCeti.productWeight_erlang` comes from `TauCeti.productWeight_linear_death`, as
-  `TauCeti.productWeight_engset` does.
+* The proofs follow the Engset precedents in {module -checked}`TauCeti.Probability.Queueing.Engset`:
+  {forward}`TauCeti.stationary_iff_eq_erlangLaw` follows
+  {name (scope := "TauCeti.Probability.Queueing.Engset")}`TauCeti.stationary_iff_eq_engsetLaw`, and
+  {forward}`TauCeti.productWeight_erlang` comes from {name}`TauCeti.productWeight_linear_death`, as
+  {name (scope := "TauCeti.Probability.Queueing.Engset")}`TauCeti.productWeight_engset` does.
 -/
 
 public noncomputable section
@@ -45,17 +51,18 @@ namespace TauCeti
 
 variable {c : ℕ}
 
-/-- The product weights of the Erlang birth-death generator, with birth rates `λ` and death rates
-`n μ`, are `(λ / μ)ⁿ / n!`; for `μ = 0` both sides vanish beyond the state `0`. -/
+/-- The product weights of the Erlang birth-death generator, with birth rates $`\lambda` and death
+rates $`n \mu`, are $`(\lambda / \mu)^n / n!`; for $`\mu = 0` both sides vanish beyond the state
+$`0`. -/
 @[simp]
 theorem productWeight_erlang (l μ : ℝ) (n : ℕ) :
     productWeight (fun _ ↦ l) (fun k ↦ (k : ℝ) * μ) n = (l / μ) ^ n / n ! := by
   rw [productWeight_linear_death, Finset.prod_const, Finset.card_range]
 
-/-- **Stationary law of the Erlang loss system.** With arrivals at rate `λ ≥ 0` and `c` servers of
-rate `μ > 0`, the truncated Poisson law with load `λ / μ` is the unique stationary probability
-vector of the birth-death generator on `{0, 1, ..., c}` with birth rates `λ` and death rates
-`n μ`. -/
+/-- *Stationary law of the Erlang loss system.* With arrivals at rate $`\lambda \ge 0` and {lean}`c`
+servers of rate $`\mu > 0`, the truncated Poisson law with load $`\lambda / \mu` is the unique
+stationary probability vector of the birth-death generator on $`\{0, 1, \ldots, c\}` with birth
+rates $`\lambda` and death rates $`n \mu`. -/
 theorem stationary_iff_eq_erlangLaw {l μ : ℝ} (hl : 0 ≤ l) (hμ : 0 < μ) (π : Fin (c + 1) → ℝ) :
     ((∀ i, 0 ≤ π i) ∧ ∑ i, π i = 1 ∧
         π ᵥ* birthDeathGenerator c (fun _ ↦ l) (fun k ↦ (k : ℝ) * μ) = 0) ↔

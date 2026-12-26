@@ -11,6 +11,8 @@ public import Mathlib.Probability.IdentDistrib
 
 import TauCeti.Probability.RandomMatrix.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Bounded approximation of sample covariance matrices
 
@@ -30,7 +32,7 @@ are included. Centering the cutoff entries is a separate operation.
 
 ## References
 
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Springer, 2010, §3.3 and Appendix A.
 -/
 

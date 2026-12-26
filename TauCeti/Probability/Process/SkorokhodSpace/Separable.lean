@@ -9,41 +9,46 @@ public import TauCeti.Probability.Process.SkorokhodSpace.StepPath
 public import TauCeti.Probability.Process.SkorokhodSpace.Topology
 
 import TauCeti.Topology.Order.Cadlag.Jumps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Separability of the Skorokhod space
 
-For a separable extended pseudometric space `E`, the càdlàg paths `ℝ≥0 → E` contain a countable
-family that is dense for the Ethier–Kurtz J1 distance `TauCeti.Cadlag.j1EDist`. The proof builds
-this family from the step paths with finitely many jumps, at times of a countable dense subset of
-`ℝ≥0`, with values in a countable dense subset of `E`; an extended distance is first truncated at
-`1` (`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`), which induces the same topology and
-leaves `j1EDist` unchanged by `TauCeti.Cadlag.j1EDist_truncatedPseudoMetricSpace`. The countable
-dense family gives a `SeparableSpace` instance; together with pseudometrizability, it also gives
-second countability by typeclass inference. Completeness of `E` is not needed. This is the
-separability half of the statement that the Skorokhod space of a complete separable extended
-metric space is Polish.
+For a separable extended pseudometric space $`E`, the càdlàg paths $`\mathbb{R}\ge0 \to E` contain a
+countable family that is dense for the Ethier–Kurtz J1 distance {name}`TauCeti.Cadlag.j1EDist`. The
+proof builds this family from the step paths with finitely many jumps, at times of a countable dense
+subset of $`\mathbb{R}\ge0`, with values in a countable dense subset of $`E`; an extended distance
+is first truncated at $`1` ({name}`TauCeti.PseudoEMetricSpace.truncatedPseudoMetricSpace`), which
+induces the same topology and leaves {name (full := TauCeti.Cadlag.j1EDist)}`j1EDist` unchanged by
+{name}`TauCeti.Cadlag.j1EDist_truncatedPseudoMetricSpace`. The countable dense family gives a
+{name (full := TopologicalSpace.SeparableSpace)}`SeparableSpace` instance; together with
+pseudometrizability, it also gives second countability by typeclass inference. Completeness of $`E`
+is not needed. This is the separability half of the statement that the Skorokhod space of a complete
+separable extended metric space is Polish.
 
-A path `x` is approximated as follows. Billingsley's partition lemma cuts `[0, T + 1]` into
-finitely many cells on which `x` varies little; a time change of small log-slope moves the cut
-points into the countable dense set of times; and the step path that jumps at the moved cut
-points, with values close to those of `x` at the cut points, is J1-close to `x`. In the integral
-defining `j1EDist`, a stopping time `u ≤ T` contributes little unless it lies between a cut point
-and its image, and these stopping times have small total length.
+A path $`x` is approximated as follows. Billingsley's partition lemma cuts $`[0, T + 1]` into
+finitely many cells on which $`x` varies little; a time change of small log-slope moves the cut
+points into the countable dense set of times; and the step path that jumps at the moved cut points,
+with values close to those of $`x` at the cut points, is J1-close to $`x`. In the integral defining
+{name (full := TauCeti.Cadlag.j1EDist)}`j1EDist`, a stopping time $`u \le T` contributes little
+unless it lies between a cut point and its image, and these stopping times have small total length.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.exists_countable_forall_exists_j1EDist_lt`: a countable family of càdlàg paths
-  is dense for `j1EDist`. The proof takes the family to consist of step paths
-  `TauCeti.Cadlag.finStepPath` of `TauCeti.Probability.Process.SkorokhodSpace.StepPath`.
-* `TauCeti.Cadlag.separableSpace`: the half-line J1 space is separable for every separable
+* {forward}`TauCeti.Cadlag.exists_countable_forall_exists_j1EDist_lt`: a countable family of càdlàg
+  paths is dense for {name (full := TauCeti.Cadlag.j1EDist)}`j1EDist`. The proof takes the family to
+  consist of step paths {name}`TauCeti.Cadlag.finStepPath` of
+  {module}`TauCeti.Probability.Process.SkorokhodSpace.StepPath`.
+* {forward}`TauCeti.Cadlag.separableSpace`: the half-line J1 space is separable for every separable
   extended pseudometric state space, whether complete or not.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, Theorem 5.6, p. 121, and its proof, p. 122.
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999, §12,
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999, §12,
   Lemma 1, p. 122.
 -/
 
@@ -62,9 +67,10 @@ section Approximation
 
 variable [PseudoMetricSpace E] {v : ℕ} {p : Fin (v + 1) → ℝ≥0}
 
-/-- Up to the horizon of a partition `0 = p 0 ≤ ⋯ ≤ p v`, a path `x` of oscillation less than `η`
-on each cell `[p i, p (i + 1))` is within `η + η'` of the step path that takes, on the image under
-a time change `l` of each cell, a value `a i` within `η'` of `x (p i)`. -/
+/-- Up to the horizon of a partition $`0 = p 0 \le \cdots \le p v`, a path {lean}`x` of oscillation
+less than {lean}`η` on each cell $`[p(i), p(i + 1))` is within $`\eta + \eta'` of the step path that
+takes, on the image under a time change {lean}`l` of each cell, a value $`a(i)` within {lean}`η'` of
+$`x(p(i))`. -/
 private theorem dist_finStepPath_lt {x : Cadlag E} (hp0 : p 0 = 0) (hp : Monotone p) {η η' : ℝ}
     (hosc : ∀ i : Fin v, ∀ s ∈ Ico (p i.castSucc) (p i.succ), ∀ r ∈ Ico (p i.castSucc) (p i.succ),
       dist (x s) (x r) < η)
@@ -85,8 +91,8 @@ private theorem dist_finStepPath_lt {x : Cadlag E} (hp0 : p 0 = 0) (hp : Monoton
   exact (dist_triangle _ _ _).trans_lt (add_lt_add
     (hosc i s ⟨hk, hsi⟩ _ ⟨le_rfl, hk.trans_lt hsi⟩) (ha _))
 
-/-- The step path that jumps at the images `l (p 1), …, l (p v)` is constant between `u` and
-`l u` unless `u` lies between some cut point `p j` and its image `l (p j)`. -/
+/-- The step path that jumps at the images $`l(p(1)), \ldots, l(p(v))` is constant between {lean}`u`
+and {lean}`l u` unless {lean}`u` lies between some cut point $`p(j)` and its image $`l(p(j))`. -/
 private theorem finStepPath_map_eq_of_forall_notMem_uIcc {l : ℝ≥0 ≃o ℝ≥0} {u : ℝ≥0}
     (hu : ∀ j : Fin v, u ∉ uIcc (p j.succ) (l (p j.succ))) (a : Fin (v + 1) → E) {t : ℝ≥0}
     (ht : t ∈ uIcc u (l u)) :
@@ -96,9 +102,9 @@ private theorem finStepPath_map_eq_of_forall_notMem_uIcc {l : ℝ≥0 ≃o ℝ�
     · exact mem_uIcc.2 (.inl ⟨l.le_iff_le.1 h₂, h₁⟩)
     · exact mem_uIcc.2 (.inr ⟨h₂, l.le_iff_le.1 h₁⟩)) ht
 
-/-- Under the hypotheses of `dist_finStepPath_lt`, the stopped distance at a stopping time `u`
-before the horizon is at most `η + η'` unless `u` lies between a cut point `p j` and its image
-`l (p j)`. -/
+/-- Under the hypotheses of {name}`dist_finStepPath_lt`, the stopped distance at a stopping time
+{lean}`u` before the horizon is at most $`\eta + \eta'` unless {lean}`u` lies between a cut point
+$`p(j)` and its image $`l(p(j))`. -/
 private theorem stoppedEDist_finStepPath_le {x : Cadlag E} (hp0 : p 0 = 0) (hp : Monotone p)
     {η η' : ℝ}
     (hosc : ∀ i : Fin v, ∀ s ∈ Ico (p i.castSucc) (p i.succ), ∀ r ∈ Ico (p i.castSucc) (p i.succ),
@@ -112,8 +118,9 @@ private theorem stoppedEDist_finStepPath_le {x : Cadlag E} (hp0 : p 0 = 0) (hp :
       rw [edist_dist]
       exact ENNReal.ofReal_le_ofReal (dist_finStepPath_lt hp0 hp hosc ha l (hs.trans_lt hu)).le
 
-/-- A time change of log-slope at most `log (1 + δ)` moves each of `v` times `q j ≤ T` by at most
-`T δ`, so the intervals between them and their images have total length at most `v T δ`. -/
+/-- A time change of log-slope at most $`\log (1 + \delta)` moves each of {lean}`v` times
+$`q j \le T` by at most $`T \delta`, so the intervals between them and their images have total
+length at most $`v T \delta`. -/
 private theorem volume_iUnion_uIcc_le (q : Fin v → ℝ≥0) {T : ℝ≥0} (hq : ∀ j, q j ≤ T)
     {l : ℝ≥0 ≃o ℝ≥0} {δ : ℝ} (hδ : 0 < δ) (hl : l.logSlope ≤ ENNReal.ofReal (Real.log (1 + δ))) :
     volume (⋃ j, uIcc (q j : ℝ) (l (q j))) ≤ ENNReal.ofReal (v * (T * δ)) := by
@@ -133,8 +140,8 @@ private theorem volume_iUnion_uIcc_le (q : Fin v → ℝ≥0) {T : ℝ≥0} (hq 
         rw [Finset.sum_const, Finset.card_fin, nsmul_eq_mul, ← ENNReal.ofReal_natCast,
           ← ENNReal.ofReal_mul (Nat.cast_nonneg v)]
 
-/-- Every path is within `ε` in `j1EDist` of a step path with finitely many jumps, at times of
-a dense set `S`, and with values in a dense set `A`. -/
+/-- Every path is within {lean}`ε` in {name}`j1EDist` of a step path with finitely many jumps, at
+times of a dense set {lean}`S`, and with values in a dense set {lean}`A`. -/
 private theorem exists_finStepPath_j1EDist_le {S : Set ℝ≥0} (hS : Dense S) {A : Set E}
     (hA : Dense A) (x : Cadlag E) {ε : ℝ} (hε : 0 < ε) :
     ∃ (v : ℕ) (r : Fin v → ℝ≥0) (a : Fin (v + 1) → E), (∀ j, r j ∈ S) ∧ (∀ k, a k ∈ A) ∧
@@ -187,8 +194,8 @@ private theorem exists_finStepPath_j1EDist_le {S : Set ℝ≥0} (hS : Dense S) {
             ← ENNReal.ofReal_add (by positivity) (by positivity)]
           ring_nf
 
-/-- The pseudometric case of `exists_countable_forall_exists_j1EDist_lt`: some countable family of
-càdlàg paths is dense for `j1EDist`. -/
+/-- The pseudometric case of {forward}`exists_countable_forall_exists_j1EDist_lt`: some countable
+family of càdlàg paths is dense for {name}`j1EDist`. -/
 private theorem exists_countable_forall_exists_j1EDist_lt_of_pseudoMetricSpace
     [SeparableSpace E] :
     ∃ D : Set (Cadlag E), D.Countable ∧ ∀ x : Cadlag E, ∀ ε > 0, ∃ y ∈ D, j1EDist x y < ε := by
@@ -206,9 +213,9 @@ private theorem exists_countable_forall_exists_j1EDist_lt_of_pseudoMetricSpace
 
 end Approximation
 
-/-- **Separability of the Skorokhod space.** For a separable extended pseudometric space `E`, some
-countable family of càdlàg paths `ℝ≥0 → E` is dense for the Ethier–Kurtz J1 distance: every path
-is within any `ε > 0` of a member of the family. -/
+/-- *Separability of the Skorokhod space.* For a separable extended pseudometric space {lean}`E`,
+some countable family of càdlàg paths $`\mathbb{R}\ge0 \to E` is dense for the Ethier–Kurtz J1
+distance: every path is within any $`\varepsilon > 0` of a member of the family. -/
 theorem exists_countable_forall_exists_j1EDist_lt [PseudoEMetricSpace E] [SeparableSpace E] :
     ∃ D : Set (Cadlag E), D.Countable ∧ ∀ x : Cadlag E, ∀ ε > 0, ∃ y ∈ D, j1EDist x y < ε := by
   -- The truncated pseudometric induces the topology of `E` (`PseudoMetricSpace.ofDistTopology`),

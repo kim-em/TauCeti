@@ -6,38 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.PopulationSampling.RepeatedValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling discrepancy for random populations with ties
 
-Draw a random population with law `ρ` on `κ → α` and sample `m = |ι|` of its values, once without
-and once with replacement. Write `n = |κ|`, `p = n.descFactorial m / n ^ m` for the probability
-that a uniform index map `ι → κ` is injective, and `t = m.descFactorial 2 / n.descFactorial 2`.
-For every random population the two sampling laws differ on each event by at most the collision
-probability `1 - p` (`sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision`).
+Draw a random population with law $`\rho` on $`\kappa \to \alpha` and sample $`m = |\iota|` of its
+values, once without and once with replacement. Write $`n = |\kappa|`,
+$`p = \operatorname{descFactorial}(n, m) / n^m` for the probability that a uniform index map
+$`\iota \to \kappa` is injective, and
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`. For every random
+population the two sampling laws differ on each event by at most the collision probability $`1 - p`
+({name (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision)}`sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision`).
 
 A deterministic population with a repeated value does better: its two sampling laws differ on each
-event, in either direction, by at most `1 - p - t * min p (1 - p)`
-(`sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective`). Averaging over
-`ρ`, this file shows that if `S` is a measurable set of populations with a repeated value, the two
-sampling laws of `ρ` differ on every event, in either direction, by at most
-`1 - p - t * min p (1 - p) * ρ(S)`. The improvement over `1 - p` grows linearly with the
-probability that the drawn population has a tie. For `S = ∅` this is the collision bound; if the
-population has a repeated value almost surely, it is the one-pair error.
+event, in either direction, by at most {forward_lean}`1 - p - t * min p (1 - p)`
+({name (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective)}`sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective`).
+Averaging over $`\rho`, this file shows that if $`S` is a measurable set of populations with a
+repeated value, the two sampling laws of $`\rho` differ on every event, in either direction, by at
+most $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`. The improvement over $`1 - p` grows linearly
+with the probability that the drawn population has a tie. For $`S = \emptyset` this is the collision
+bound; if the population has a repeated value almost surely, it is the one-pair error.
 
-The bounds hold for every sample size: when `m > n`, sampling without replacement is the zero
-measure, `p = 0`, and the error is `1`.
+The bounds hold for every sample size: when $`m > n`, sampling without replacement is the zero
+measure, $`p = 0`, and the error is $`1`.
 
 ## Main statements
 
-* `sampleWithoutReplacement_le_sampleWithReplacement_add_ties`,
-  `sampleWithReplacement_le_sampleWithoutReplacement_add_ties`: the eventwise mixture bounds with
-  ties, in both directions;
-* `etvDist_sampleWithoutReplacement_sampleWithReplacement_le_ties`: their total-variation form.
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_add_ties)}`sampleWithoutReplacement_le_sampleWithReplacement_add_ties`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_le_sampleWithoutReplacement_add_ties)}`sampleWithReplacement_le_sampleWithoutReplacement_add_ties`:
+  the eventwise mixture bounds with ties, in both directions;
+* {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_le_ties)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_ties`:
+  their total-variation form.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 -/
 
@@ -53,9 +59,10 @@ namespace TauCeti.Probability
 variable {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
   [MeasurableSpace α]
 
-/-- **Pointwise errors.** Sampling a deterministic population `x` without and with replacement
-differ on each event, in either direction, by at most `1 - p - t * min p (1 - p)` if `x` lies in a
-set `S` of non-injective populations, and by at most `1 - p` otherwise. -/
+/-- *Pointwise errors.* Sampling a deterministic population {lean}`x` without and with replacement
+differ on each event, in either direction, by at most {forward_lean}`1 - p - t * min p (1 - p)` if
+{lean}`x` lies in a set {lean}`S` of non-injective populations, and by at most $`1 - p` otherwise.
+-/
 private theorem dirac_le_add_tieError {S : Set (κ → α)} (hSx : ∀ x ∈ S, ¬ Injective x)
     (x : κ → α) (A : Set (ι → α)) :
     let p : ℝ := (Fintype.card κ).descFactorial (Fintype.card ι) /
@@ -83,8 +90,8 @@ private theorem dirac_le_add_tieError {S : Set (κ → α)} (hSx : ∀ x ∈ S, 
       sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision A⟩
 
 omit [MeasurableSpace κ] [MeasurableSingletonClass κ] in
-/-- **Averaging the pointwise errors.** The `ρ`-average of the pointwise errors of
-`dirac_le_add_tieError` is `1 - p - t * min p (1 - p) * ρ(S)`. -/
+/-- *Averaging the pointwise errors.* The {lean}`ρ`-average of the pointwise errors of
+{name}`dirac_le_add_tieError` is $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`. -/
 private theorem lintegral_tieError (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ]
     {S : Set (κ → α)} (hS : MeasurableSet S) :
     let p : ℝ := (Fintype.card κ).descFactorial (Fintype.card ι) /
@@ -110,11 +117,12 @@ private theorem lintegral_tieError (ρ : Measure (κ → α)) [IsProbabilityMeas
   congr 1
   ring
 
-/-- **The mixture bound with ties, without replacement to with replacement.** Let `S` be a
-measurable set of populations with a repeated value. For a random population with law `ρ`, every
-event has mass under sampling without replacement at most its mass under sampling with
-replacement plus `1 - p - t * min p (1 - p) * ρ(S)`, where
-`p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and `t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- *The mixture bound with ties, without replacement to with replacement.* Let {lean}`S` be a
+measurable set of populations with a repeated value. For a random population with law {lean}`ρ`,
+every event has mass under sampling without replacement at most its mass under sampling with
+replacement plus $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`, where
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem sampleWithoutReplacement_le_sampleWithReplacement_add_ties
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] {S : Set (κ → α)} (hS : MeasurableSet S)
     (hSx : ∀ x ∈ S, ¬ Injective x) (A : Set (ι → α)) :
@@ -129,11 +137,13 @@ theorem sampleWithoutReplacement_le_sampleWithReplacement_add_ties
   simpa only [sampleWithoutReplacement_def, sampleWithReplacement_def] using
     (dirac_le_add_tieError hSx x B).1
 
-/-- **The mixture bound with ties, with replacement to without replacement.** Let `S` be a
-measurable set of populations with a repeated value. For a random population with law `ρ`, every
-event has mass under sampling with replacement at most its mass under sampling without replacement
-plus `1 - p - t * min p (1 - p) * ρ(S)`, where `p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and
-`t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. When `|ι| > |κ|` the error is `1`. -/
+/-- *The mixture bound with ties, with replacement to without replacement.* Let {lean}`S` be a
+measurable set of populations with a repeated value. For a random population with law {lean}`ρ`,
+every event has mass under sampling with replacement at most its mass under sampling without
+replacement plus $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`, where
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. When
+$`|\iota| > |\kappa|` the error is $`1`. -/
 theorem sampleWithReplacement_le_sampleWithoutReplacement_add_ties
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] {S : Set (κ → α)} (hS : MeasurableSet S)
     (hSx : ∀ x ∈ S, ¬ Injective x) (A : Set (ι → α)) :
@@ -148,10 +158,10 @@ theorem sampleWithReplacement_le_sampleWithoutReplacement_add_ties
   simpa only [sampleWithoutReplacement_def, sampleWithReplacement_def] using
     (dirac_le_add_tieError hSx x B).2
 
-/-- **The mixture bound with ties, total-variation form.** Let `S` be a measurable set of
-populations with a repeated value. For a random population with law `ρ`, Mathlib's extended total
-variation distance between sampling without and with replacement is at most
-`2 * ENNReal.ofReal (1 - p - t * min p (1 - p) * ρ(S))`. -/
+/-- *The mixture bound with ties, total-variation form.* Let {lean}`S` be a measurable set of
+populations with a repeated value. For a random population with law {lean}`ρ`, Mathlib's extended
+total variation distance between sampling without and with replacement is at most
+$`2` times {name}`ENNReal.ofReal` of $`1 - p - t \cdot \min(p, 1 - p) \cdot \rho(S)`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le_ties
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] {S : Set (κ → α)} (hS : MeasurableSet S)
     (hSx : ∀ x ∈ S, ¬ Injective x) :

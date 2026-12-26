@@ -12,41 +12,44 @@ import Mathlib.Analysis.InnerProductSpace.Adjoint
 import TauCeti.Analysis.Matrix.MeasurableSpace
 import TauCeti.Probability.Independence.Integration
 import TauCeti.Probability.Independence.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poor vectors for the least singular value
 
-Let `A` be a random `N × N` matrix with independent rows and let `S` be a set of unit vectors.
-Suppose that for every `u ∈ S` and every row `Aᵢ`, the scalar product `Aᵢ ⬝ u` has modulus
-less than `2 √N t` with probability at most `q`. Then the probability that `‖A v‖ < t` for some
-`v ∈ S` is at most `N q`. The rows need not be identically distributed, and the bound does not
-depend on the size of `S`.
+Let $`A` be a random $`N \times N` matrix with independent rows and let $`S` be a set of unit
+vectors. Suppose that for every $`u \in S` and every row $`A_i`, the scalar product $`A_i \cdot u`
+has modulus less than $`2 \sqrt{N} t` with probability at most $`q`. Then the probability that
+$`\|A v\| < t` for some $`v \in S` is at most $`N q`. The rows need not be identically distributed,
+and the bound does not depend on the size of $`S`.
 
-In the polynomial lower bound for the least singular value of `M + X`, with `M` deterministic
-and `X` an i.i.d. matrix, Tao and Vu split the unit sphere into *poor* vectors, whose small-ball
-probabilities are below a polynomial threshold, and *rich* vectors. For the rows of `M + X`, the
-hypothesis on `S` is a small-ball bound for the poor vectors, so the theorem shows that poor
+In the polynomial lower bound for the least singular value of $`M + X`, with $`M` deterministic
+and $`X` an i.i.d. matrix, Tao and Vu split the unit sphere into _poor_ vectors, whose small-ball
+probabilities are below a polynomial threshold, and _rich_ vectors. For the rows of $`M + X`, the
+hypothesis on $`S` is a small-ball bound for the poor vectors, so the theorem shows that poor
 vectors almost never witness a small least singular value.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_lt_le`: if every row of
-  a matrix with independent rows is anti-concentrated at scale `2 √N t` along every vector of
-  `S`, then the matrix maps a vector of `S` into the open ball of radius `t` with probability at
-  most `N q`.
+* {forward}`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_lt_le`: if every row
+  of a matrix with independent rows is anti-concentrated at scale $`2 \sqrt{N} t` along every vector
+  of $`S`, then the matrix maps a vector of $`S` into the open ball of radius $`t` with probability
+  at most $`N q`.
 
 ## Implementation notes
 
-If `‖A v‖ < t` for a unit vector `v`, then the least singular value of `A`, and hence that of
-its conjugate transpose, is below `t`, so `‖Aᴴ w‖ < t` for some unit vector `w`. Some
-coordinate `wᵢ` has modulus at least `1 / √N`. Conditioning on the rows other than row `i`
-fixes a vector `u ∈ S` that these rows map into the ball of radius `t`; then
-`|wᵢ| |Aᵢ ⬝ u| ≤ ‖Aᴴ w‖ + t < 2 t`, which the independent row `Aᵢ` satisfies with probability
-at most `q`.
+If $`\|A v\| < t` for a unit vector $`v`, then the least singular value of $`A`, and hence that of
+its conjugate transpose, is below $`t`, so $`\|A^H w\| < t` for some unit vector $`w`. Some
+coordinate $`w_i` has modulus at least $`1 / \sqrt{N}`. Conditioning on the rows other than row $`i`
+fixes a vector $`u \in S` that these rows map into the ball of radius $`t`; then
+$`|w_i| |A_i \cdot u| \le \|A^H w\| + t < 2 t`, which the independent row $`A_i` satisfies with
+probability at most $`q`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Lemma 11.3, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -61,10 +64,10 @@ variable {Ω n 𝕜 : Type*} [MeasurableSpace Ω] [Fintype n] [DecidableEq n] [R
   [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜] {P : Measure Ω} {A : Ω → Matrix n n 𝕜}
 
 omit [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜] in
-/-- The deterministic step of the conditioning argument. Suppose the matrix `Z` with row `i`
-zeroed maps `u` into the ball of radius `t`, and that once row `i` is replaced by `x`, the
-conjugate transpose maps a vector `w` with `1 ≤ c |wᵢ|` into the same ball. If `u` and `w`
-have norm at most `1`, then `|x ⬝ u| < 2 c t`. -/
+/-- The deterministic step of the conditioning argument. Suppose the matrix {lean}`Z` with row
+{lean}`i` zeroed maps {lean}`u` into the ball of radius {lean}`t`, and that once row {lean}`i` is
+replaced by {lean}`x`, the conjugate transpose maps a vector {lean}`w` with $`1 \le c |w_i|` into
+the same ball. If {lean}`u` and {lean}`w` have norm at most $`1`, then $`|x \cdot u| < 2 c t`. -/
 private theorem norm_dotProduct_lt_of_norm_toEuclideanLin_lt {Z : Matrix n n 𝕜} {x : n → 𝕜}
     {i : n} {u w : EuclideanSpace 𝕜 n} {c t : ℝ} (hu : ‖u‖ ≤ 1) (hw : ‖w‖ ≤ 1)
     (hwi : 1 ≤ c * ‖w i‖) (hZu : ‖toEuclideanLin (Z.updateRow i 0) u‖ < t)
@@ -98,19 +101,19 @@ private theorem norm_dotProduct_lt_of_norm_toEuclideanLin_lt {Z : Matrix n n �
     _ = 2 * c * t := by ring
 
 omit [MeasurableSpace Ω] [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜] in
-/-- The event of the conditioning argument at row `i`: the matrix with row `i` zeroed maps a
-vector of `S` into the ball of radius `t`, and the conjugate transpose of the full matrix maps
-into the same ball a unit vector `w` with `1 ≤ √N |wᵢ|`. -/
+/-- The event of the conditioning argument at row {lean}`i`: the matrix with row {lean}`i` zeroed
+maps a vector of {lean}`S` into the ball of radius {lean}`t`, and the conjugate transpose of the
+full matrix maps into the same ball a unit vector $`w` with $`1 \le \sqrt{N} |w_i|`. -/
 private def rowEvent (A : Ω → Matrix n n 𝕜) (S : Set (EuclideanSpace 𝕜 n)) (t : ℝ) (i : n) :
     Set Ω :=
   {ω | (∃ v ∈ S, ‖toEuclideanLin ((A ω).updateRow i 0) v‖ < t) ∧
       ∃ w ∈ sphere (0 : EuclideanSpace 𝕜 n) 1, 1 ≤ √(Fintype.card n) * ‖w i‖ ∧
         ‖toEuclideanLin (A ω)ᴴ w‖ < t}
 
-/-- Conditioning on the rows other than row `i`. Suppose the matrix with row `i` zeroed maps a
-vector of `S` into the ball of radius `t`, and `‖Aᴴ w‖ < t` for a unit vector `w` with
-`1 ≤ √N |wᵢ|`. The probability of this is at most the largest probability, over `u ∈ S`, that
-`|Aᵢ ⬝ u| < 2 √N t`. -/
+/-- Conditioning on the rows other than row {lean}`i`. Suppose the matrix with row {lean}`i` zeroed
+maps a vector of {lean}`S` into the ball of radius {lean}`t`, and $`\|A^H w\| < t` for a unit vector
+$`w` with $`1 \le \sqrt{N} |w_i|`. The probability of this is at most the largest probability, over
+$`u \in S`, that $`|A_i \cdot u| < 2 \sqrt{N} t`. -/
 private theorem measure_exists_mem_norm_updateRow_lt_and_exists_le_norm_apply_le
     (hind : iIndepFun (fun i ω ↦ (A ω).row i) P) (hA : AEMeasurable A P)
     {S : Set (EuclideanSpace 𝕜 n)} (hS : S ⊆ closedBall 0 1) {t : ℝ} {q : ℝ≥0∞} (i : n)
@@ -153,10 +156,10 @@ private theorem measure_exists_mem_norm_updateRow_lt_and_exists_le_norm_apply_le
   simp only [s, mem_preimage, mem_ofPred_eq, updateRow_idem, updateRow_eq_self]
   exact ⟨mem_iUnion₂.2 ⟨v, hv, hAv⟩, mem_iUnion₂.2 ⟨w, ⟨hw, hwi⟩, hAw⟩⟩
 
-/-- **Poor vectors are negligible** (Tao–Vu). Let `A` be an `N × N` random matrix with
-independent rows and `S` a set of unit vectors. If for every `u ∈ S` and every row `Aᵢ` the
-probability that `|Aᵢ ⬝ u| < 2 √N t` is at most `q`, then the probability that `‖A v‖ < t` for
-some `v ∈ S` is at most `N q`. -/
+/-- *Poor vectors are negligible* (Tao–Vu). Let {lean}`A` be an $`N \times N` random matrix with
+independent rows and {lean}`S` a set of unit vectors. If for every $`u \in S` and every row $`A_i`
+the probability that $`|A_i \cdot u| < 2 \sqrt{N} t` is at most {lean}`q`, then the probability that
+$`\|A v\| < t` for some $`v \in S` is at most $`N q`. -/
 theorem measure_exists_mem_norm_toEuclideanLin_lt_le
     (hind : iIndepFun (fun i ω ↦ (A ω).row i) P) (hA : AEMeasurable A P)
     {S : Set (EuclideanSpace 𝕜 n)} (hS : S ⊆ sphere 0 1) {t : ℝ} {q : ℝ≥0∞}

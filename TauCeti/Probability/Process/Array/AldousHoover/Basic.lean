@@ -8,6 +8,9 @@ module
 public import TauCeti.Data.Sym.Sym2
 public import Mathlib.MeasureTheory.Constructions.UnitInterval
 public import Mathlib.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Aldous--Hoover noise and array codings
@@ -16,50 +19,52 @@ The functional forms in the Aldous--Hoover representation use four independent k
 randomness.  A separately exchangeable array is coded from a global variable, one variable for
 each row, one for each column, and one for each cell:
 
-```text
+```
 X i j = f(U, U_row i, U_col j, U_cell i j).
 ```
 
 For a jointly exchangeable array, the row and column variables are replaced by one family of
 vertex variables:
 
-```text
+```
 X i j = f(U, U_vert i, U_vert j, U_cell {i, j}).
 ```
 
 This file defines the canonical product probability spaces carrying those sources, the measurable
 equivalences that reindex the independent noise, and the two deterministic array codings.  It is
 independent of any symmetry hypothesis on a law.  The exchangeability of the resulting laws is
-proved in `Probability.Exchangeability.Arrays.AldousHoover.Basic`.
+proved in the module Probability.Exchangeability.Arrays.AldousHoover.Basic.
 
 ## Main definitions
 
-* `TauCeti.Probability.AldousHoover.Axis` labels the row and column noise families;
-* `TauCeti.Probability.AldousHoover.NoiseIndex` indexes global, vertex, and cell noise;
-* `TauCeti.Probability.AldousHoover.noiseMeasure` is the corresponding i.i.d. uniform law;
-* `TauCeti.Probability.AldousHoover.separateArray` and
-  `TauCeti.Probability.AldousHoover.jointArray` are the two coding forms.
+* {forward}`TauCeti.Probability.AldousHoover.Axis` labels the row and column noise families;
+* {forward}`TauCeti.Probability.AldousHoover.NoiseIndex` indexes global, vertex, and cell noise;
+* {forward}`TauCeti.Probability.AldousHoover.noiseMeasure` is the corresponding i.i.d. uniform law;
+* {forward}`TauCeti.Probability.AldousHoover.separateArray` and
+  {forward}`TauCeti.Probability.AldousHoover.jointArray` are the two coding forms.
 
 ## Main results
 
-* `TauCeti.Probability.AldousHoover.map_noiseCongr_noiseMeasure` proves that the generic noise
-  reindexing preserves the independent uniform law;
-* `TauCeti.Probability.AldousHoover.measurable_separateArray` and
-  `TauCeti.Probability.AldousHoover.measurable_jointArray` prove measurability of the codings;
-* `TauCeti.Probability.AldousHoover.jointArray_symmetric_of` gives the pathwise symmetry criterion
-  for a joint coding. The assembly of a directed joint coding from diagonal and pair coders is in
-  `Probability.Process.Array.AldousHoover.Joint.Assembly`.
+* {forward}`TauCeti.Probability.AldousHoover.map_noiseCongr_noiseMeasure` proves that the generic
+  noise reindexing preserves the independent uniform law;
+* {forward}`TauCeti.Probability.AldousHoover.measurable_separateArray` and
+  {forward}`TauCeti.Probability.AldousHoover.measurable_jointArray` prove measurability of the
+  codings;
+* {forward}`TauCeti.Probability.AldousHoover.jointArray_symmetric_of` gives the pathwise symmetry
+  criterion for a joint coding. The assembly of a directed joint coding from diagonal and pair
+  coders is in the module Probability.Process.Array.AldousHoover.Joint.Assembly.
 
 ## References
 
-* D. Aldous, ["Representations for partially exchangeable arrays of random variables"]
-  (https://doi.org/10.1016/0047-259X(81)90099-3), *Journal of Multivariate Analysis* 11
+* D. Aldous, \["Representations for partially exchangeable arrays of random variables"\]
+  (https://doi.org/10.1016/0047-259X(81)90099-3), _Journal of Multivariate Analysis_ 11
   (1981), 581--598.
-* O. Kallenberg, [*Probabilistic Symmetries and Invariance Principles*]
+* O. Kallenberg, \[_Probabilistic Symmetries and Invariance Principles_\]
   (https://doi.org/10.1007/0-387-28836-4), Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -74,8 +79,8 @@ namespace Probability
 
 namespace AldousHoover
 
-/-- Indices for the independent noise in an Aldous--Hoover coding.  The parameter `κ` indexes
-families of vertex variables, while `ι` indexes the cell variables. -/
+/-- Indices for the independent noise in an Aldous--Hoover coding.  The parameter {lean}`κ` indexes
+families of vertex variables, while {lean}`ι` indexes the cell variables. -/
 inductive NoiseIndex (κ ι : Type*) where
   | global
   | vertex (axis : κ) (i : ℕ)
@@ -186,7 +191,7 @@ theorem separateVertexPerm_column (rowPerm colPerm : Equiv.Perm ℕ) :
   by simp [separateVertexPerm]
 
 /-- The measurable equivalence reindexing the separate-coding noise by two axis permutations,
-acting on the cell indices through `Equiv.prodCongr`. -/
+acting on the cell indices through {name}`Equiv.prodCongr`. -/
 def separateNoiseCongr (rowPerm colPerm : Equiv.Perm ℕ) :
     (NoiseIndex Axis (ℕ × ℕ) → I) ≃ᵐ (NoiseIndex Axis (ℕ × ℕ) → I) :=
   noiseCongr (separateVertexPerm rowPerm colPerm) (rowPerm.prodCongr colPerm)
@@ -219,7 +224,7 @@ theorem map_separateNoiseCongr_noiseMeasure (rowPerm colPerm : Equiv.Perm ℕ) :
   map_noiseCongr_noiseMeasure _ _
 
 /-- The measurable equivalence reindexing the joint-coding noise by one vertex permutation, acting
-on the unordered-pair cell indices through `Sym2.equivCongr`. -/
+on the unordered-pair cell indices through {name}`Sym2.equivCongr`. -/
 def jointNoiseCongr (perm : Equiv.Perm ℕ) :
     (NoiseIndex Unit (Sym2 ℕ) → I) ≃ᵐ (NoiseIndex Unit (Sym2 ℕ) → I) :=
   noiseCongr (fun _ : Unit => perm) (Sym2.equivCongr perm)
@@ -308,7 +313,7 @@ theorem jointArray_reindex (f : I × I × I × I → α)
     jointNoiseCongr_apply_cell, Sym2.equivCongr_apply, Sym2.map_mk]
 
 /-- Swapping the two indices of a joint coding only swaps its two vertex-noise arguments.  The
-cell-noise argument is unchanged because it is indexed by the unordered pair `Sym2.mk i j`. -/
+cell-noise argument is unchanged because it is indexed by the unordered pair {lean}`Sym2.mk i j`. -/
 theorem jointArray_apply_swap (f : I × I × I × I → α)
     (i j : ℕ) (u : NoiseIndex Unit (Sym2 ℕ) → I) :
     jointArray f (j, i) u =

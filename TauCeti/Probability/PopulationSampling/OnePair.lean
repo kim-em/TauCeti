@@ -11,48 +11,59 @@ import Mathlib.Data.Finset.Preimage
 import Mathlib.Data.Set.Card
 import TauCeti.Logic.Function.Update
 import TauCeti.MeasureTheory.Measure.TotalVariation.Countable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The one-pair population: fibres and exact sampling discrepancy
 
-For distinct indices `a b : κ`, the *one-pair population* `Function.update id b a : κ → κ` sends
-`b` to `a` and fixes every other index; it is the population with exactly one repeated value.
-Sampling it along an index map `f : ι → κ` gives the word `Function.update id b a ∘ f`. This file
+For distinct indices $`a b : \kappa`, the _one-pair population_
+{forward_lean}`(Function.update id b a : κ → κ)` sends $`b` to $`a` and fixes every other index; it
+is the population with exactly one repeated value. Sampling it along an index map
+$`f : \iota \to \kappa` gives the word {forward_lean}`Function.update id (b : κ) a ∘ f`. This file
 counts the index maps and embeddings producing a given word, and uses those counts to compute the
 exact discrepancy between sampling the one-pair population without and with replacement.
 
-Write `r` for the number of `i` with `Function.update id b a (f i) = a`, that is with
-`f i ∈ {a, b}`. For an injective `f`, `r ≤ 2`, and `r = 2` exactly when `a` and `b` both lie in the
-range of `f`. The word of `f` is produced by `2 ^ r` index maps, and, when `f` is an embedding, by
-one embedding if `r = 0` and by two (namely `f` and `Equiv.swap a b ∘ f`) otherwise.
+Write $`r` for the number of $`i` with
+{forward_lean}`Function.update id (b : κ) a ((f : ι → κ) i) = a`, that is with
+$`f(i) \in \{a, b\}`. For an injective $`f`, $`r \le 2`, and $`r = 2` exactly when $`a` and $`b`
+both lie in the range of $`f`. The word of $`f` is produced by $`2^r` index maps, and, when $`f` is
+an embedding, by one embedding if $`r = 0` and by two (namely $`f` and
+{forward_lean}`Equiv.swap (a : κ) b ∘ f`) otherwise.
 
-Consequently, when `m = |ι| ≤ |κ| = n`, on the support of the without-replacement law `P` the
-with-replacement/without-replacement singleton ratio is `p = n.descFactorial m / n ^ m` where
-`r ≤ 1` and `2 * p` where `r = 2`, while the two parts of the support have `P`-masses `1 - t` and
-`t = m.descFactorial 2 / n.descFactorial 2`. Summing the positive singleton differences gives the
-exact largest event excess `1 - p - t * min p (1 - p)`.
+Consequently, when $`m = |\iota| \le |\kappa| = n`, on the support of the without-replacement law
+$`P` the with-replacement/without-replacement singleton ratio is
+$`p = \operatorname{descFactorial}(n, m) / n^m` where $`r \le 1` and $`2 \cdot p` where $`r = 2`,
+while the two parts of the support have $`P`-masses $`1 - t` and
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`. Summing the positive
+singleton differences gives the exact largest event excess
+{forward_lean}`1 - p - t * min p (1 - p)`.
 
 ## Main declarations
 
-* `card_filter_update_id_apply_eq_le_two`, `card_filter_update_id_apply_eq_eq_two_iff`: an
-  injective index map meets `{a, b}` at most twice, and twice exactly when it hits both;
-* `natCard_update_id_comp_eq_update_id_comp`: the number of index maps with the same word is
-  `2 ^ r`;
-* `natCard_embedding_update_id_comp_eq_update_id_comp`: the number of embeddings with the same
-  word is `1` if `r = 0` and `2` otherwise;
-* `one_sub_descFactorial_div_pow_sub_mul_min_nonneg`: the error `1 - p - t * min p (1 - p)` is
-  nonnegative for every sample and population size;
-* `descFactorial_div_mul_min_pos`: for `2 ≤ m ≤ n` the correction `t * min p (1 - p)` is
-  positive;
-* `sampleWithoutReplacement_dirac_update_id_apply_setOf_card_filter_eq_two`: under
-  without-replacement sampling of the one-pair population, the probability of seeing `a` twice
-  is `t`;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_eq`: the exact largest
-  event excess `1 - p - t * min p (1 - p)`.
+* {forward (full := TauCeti.Probability.card_filter_update_id_apply_eq_le_two)}`card_filter_update_id_apply_eq_le_two`,
+  {forward (full := TauCeti.Probability.card_filter_update_id_apply_eq_eq_two_iff)}`card_filter_update_id_apply_eq_eq_two_iff`:
+  an injective index map meets $`\{a, b\}` at most twice, and twice exactly when it hits both;
+* {forward (full := TauCeti.Probability.natCard_update_id_comp_eq_update_id_comp)}`natCard_update_id_comp_eq_update_id_comp`:
+  the number of index maps with the same word is $`2^r`;
+* {forward (full := TauCeti.Probability.natCard_embedding_update_id_comp_eq_update_id_comp)}`natCard_embedding_update_id_comp_eq_update_id_comp`:
+  the number of embeddings with the same word is $`1` if $`r = 0` and $`2` otherwise;
+* {forward (full := TauCeti.Probability.one_sub_descFactorial_div_pow_sub_mul_min_nonneg)}`one_sub_descFactorial_div_pow_sub_mul_min_nonneg`:
+  the error {forward_lean}`1 - p - t * min p (1 - p)` is nonnegative for every sample and population
+  size;
+* {forward (full := TauCeti.Probability.descFactorial_div_mul_min_pos)}`descFactorial_div_mul_min_pos`:
+  for $`2 \le m \le n` the correction {forward_lean}`t * min p (1 - p)` is positive;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_update_id_apply_setOf_card_filter_eq_two)}`sampleWithoutReplacement_dirac_update_id_apply_setOf_card_filter_eq_two`:
+  under without-replacement sampling of the one-pair population, the probability of seeing $`a`
+  twice is $`t`;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_eq)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_eq`:
+  the exact largest event excess {forward_lean}`1 - p - t * min p (1 - p)`.
 
-The embeddings with the same word as an embedding `f`, namely `f` and `Equiv.swap a b ∘ f`, are
-described by `Function.Embedding.update_id_comp_eq_update_id_comp_iff` in
-`TauCeti.Logic.Function.Update`.
+The embeddings with the same word as an embedding $`f`, namely $`f` and
+{forward_lean}`Equiv.swap (a : κ) b ∘ f`, are described by
+{name}`Function.Embedding.update_id_comp_eq_update_id_comp_iff` in
+{module}`TauCeti.Logic.Function.Update`.
 -/
 
 public section
@@ -72,8 +83,8 @@ section Fibres
 
 variable [DecidableEq κ]
 
-/-- The values of an injective index map at the indices it sends to `a` or `b` are distinct
-elements of `{a, b}`, so they number the elements of `{a, b}` in its range. -/
+/-- The values of an injective index map at the indices it sends to {lean}`a` or {lean}`b` are
+distinct elements of $`\{a, b\}`, so they number the elements of $`\{a, b\}` in its range. -/
 private theorem card_filter_update_id_apply_eq_eq_card_filter_mem_range [Fintype ι] {f : ι → κ}
     (hf : Injective f) :
     #{i | update id b a (f i) = a} = #(({a, b} : Finset κ).filter (· ∈ Set.range f)) := by
@@ -82,15 +93,15 @@ private theorem card_filter_update_id_apply_eq_eq_card_filter_mem_range [Fintype
   ext i
   simp
 
-/-- An injective index map sends at most two indices into `{a, b}`. -/
+/-- An injective index map sends at most two indices into $`\{a, b\}`. -/
 theorem card_filter_update_id_apply_eq_le_two [Fintype ι] {f : ι → κ} (hf : Injective f) :
     #{i | update id b a (f i) = a} ≤ 2 := by
   classical
   rw [card_filter_update_id_apply_eq_eq_card_filter_mem_range hf]
   exact (card_filter_le _ _).trans card_le_two
 
-/-- An injective index map sends exactly two indices into `{a, b}` if and only if both `a` and
-`b` lie in its range. -/
+/-- An injective index map sends exactly two indices into $`\{a, b\}` if and only if both {lean}`a`
+and {lean}`b` lie in its range. -/
 theorem card_filter_update_id_apply_eq_eq_two_iff [Fintype ι] {f : ι → κ} (hf : Injective f)
     (hab : a ≠ b) :
     #{i | update id b a (f i) = a} = 2 ↔ a ∈ Set.range f ∧ b ∈ Set.range f := by
@@ -99,9 +110,10 @@ theorem card_filter_update_id_apply_eq_eq_two_iff [Fintype ι] {f : ι → κ} (
     card_filter_eq_iff]
   simp
 
-/-- The index maps with the same one-pair word as `f` choose freely between `a` and `b` at each
-index that `f` sends into `{a, b}`, and agree with `f` elsewhere: there are `2 ^ r` of them, where
-`r` is the number of such indices. The index type `κ` need not be finite. -/
+/-- The index maps with the same one-pair word as {lean}`f` choose freely between {lean}`a` and
+{lean}`b` at each index that {lean}`f` sends into $`\{a, b\}`, and agree with {lean}`f` elsewhere:
+there are $`2^r` of them, where $`r` is the number of such indices. The index type {lean}`κ` need
+not be finite. -/
 theorem natCard_update_id_comp_eq_update_id_comp [Fintype ι] (hab : a ≠ b) (f : ι → κ) :
     Nat.card {g : ι → κ // update id b a ∘ g = update id b a ∘ f} =
       2 ^ #{i | update id b a (f i) = a} := by
@@ -127,9 +139,9 @@ theorem natCard_update_id_comp_eq_update_id_comp [Fintype ι] (hab : a ≠ b) (f
   simp_rw [hfib]
   rw [prod_ite, prod_const_one, mul_one, prod_const]
 
-/-- The embeddings with the same one-pair word as an embedding `f` number one when `f` avoids
-`{a, b}` and two otherwise: `f` itself and `Equiv.swap a b ∘ f`. The index type `κ` need not be
-finite. -/
+/-- The embeddings with the same one-pair word as an embedding {lean}`f` number one when {lean}`f`
+avoids $`\{a, b\}` and two otherwise: {lean}`f` itself and {lean}`Equiv.swap a b ∘ f`. The index
+type {lean}`κ` need not be finite. -/
 theorem natCard_embedding_update_id_comp_eq_update_id_comp [Fintype ι] (hab : a ≠ b)
     (f : ι ↪ κ) :
     Nat.card {g : ι ↪ κ // update id b a ∘ g = update id b a ∘ f} =
@@ -154,13 +166,13 @@ end Fibres
 
 section Discrepancy
 
-/-- The with-replacement/without-replacement singleton ratio `n.descFactorial m / n ^ m` for
-sample size `m` and population size `n`. -/
+/-- The with-replacement/without-replacement singleton ratio {lean}`n.descFactorial m / n ^ m` for
+sample size {lean}`m` and population size {lean}`n`. -/
 private def onePairP (m n : ℕ) : ℝ :=
   n.descFactorial m / (n : ℝ) ^ m
 
-/-- The without-replacement probability `m.descFactorial 2 / n.descFactorial 2` of drawing both
-elements of a fixed pair in a sample of size `m` from a population of size `n`. -/
+/-- The without-replacement probability {lean}`m.descFactorial 2 / n.descFactorial 2` of drawing
+both elements of a fixed pair in a sample of size {lean}`m` from a population of size {lean}`n`. -/
 private def onePairT (m n : ℕ) : ℝ :=
   m.descFactorial 2 / n.descFactorial 2
 
@@ -180,7 +192,7 @@ private theorem onePairT_le_one {m n : ℕ} (hmn : m ≤ n) : onePairT m n ≤ 1
   div_le_one_of_le₀ (by exact_mod_cast Nat.descFactorial_le 2 hmn) (by positivity)
 
 /-- Algebraic rearrangement uniting the two-hit and at-most-one-hit contributions to the one-pair
-excess into `1 - p - t * min p (1 - p)`. -/
+excess into {lean}`1 - p - t * min p (1 - p)`. -/
 private theorem max_one_sub_two_mul_mul_add_eq (p t : ℝ) :
     max (1 - 2 * p) 0 * t + (1 - p) * (1 - t) = 1 - p - t * min p (1 - p) := by
   rcases le_total p (1 - p) with hp | hp
@@ -189,7 +201,8 @@ private theorem max_one_sub_two_mul_mul_add_eq (p t : ℝ) :
   · rw [max_eq_right (by linarith), min_eq_right hp]
     ring
 
-/-- `ENNReal.ofReal` form of `max_one_sub_two_mul_mul_add_eq` for `p, t ≤ 1` with `0 ≤ t`. -/
+/-- {name}`ENNReal.ofReal` form of {name}`max_one_sub_two_mul_mul_add_eq` for $`p, t \le 1` with
+$`0 \le t`. -/
 private theorem ofReal_one_sub_two_mul_mul_add_eq {p t : ℝ} (hp1 : p ≤ 1) (ht0 : 0 ≤ t)
     (ht1 : t ≤ 1) :
     ENNReal.ofReal (1 - 2 * p) * ENNReal.ofReal t +
@@ -202,10 +215,11 @@ private theorem ofReal_one_sub_two_mul_mul_add_eq {p t : ℝ} (hp1 : p ≤ 1) (h
       (mul_nonneg (sub_nonneg.2 hp1) (sub_nonneg.2 ht1)),
     max_one_sub_two_mul_mul_add_eq]
 
-/-- The sampling-discrepancy error `1 - p - t * min p (1 - p)`, where
-`p = n.descFactorial m / n ^ m` and `t = m.descFactorial 2 / n.descFactorial 2`, is nonnegative
-for every sample size `m` and population size `n`: for `m ≤ n` both `p` and `t` lie in `[0, 1]`,
-and for `n < m` it equals `1`. -/
+/-- The sampling-discrepancy error {forward_lean}`1 - p - t * min p (1 - p)`, where
+$`p = \operatorname{descFactorial}(n, m) / n^m` and
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`, is nonnegative for
+every sample size {lean}`m` and population size {lean}`n`: for $`m \le n` both $`p` and $`t` lie in
+$`[0, 1]`, and for $`n < m` it equals $`1`. -/
 theorem one_sub_descFactorial_div_pow_sub_mul_min_nonneg (m n : ℕ) :
     0 ≤ 1 - (n.descFactorial m / (n : ℝ) ^ m) -
       (m.descFactorial 2 / n.descFactorial 2 : ℝ) *
@@ -217,9 +231,10 @@ theorem one_sub_descFactorial_div_pow_sub_mul_min_nonneg (m n : ℕ) :
         (sub_nonneg.2 (onePairT_le_one hmn)))
   · simp [Nat.descFactorial_eq_zero_iff_lt.2 hnm]
 
-/-- For `2 ≤ m ≤ n`, the correction `t * min p (1 - p)`, where
-`p = n.descFactorial m / n ^ m` and `t = m.descFactorial 2 / n.descFactorial 2`, is positive, so
-the sampling-discrepancy error `1 - p - t * min p (1 - p)` is strictly below `1 - p`. -/
+/-- For $`2 \le m \le n`, the correction {forward_lean}`t * min p (1 - p)`, where
+$`p = \operatorname{descFactorial}(n, m) / n^m` and
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`, is positive, so the
+sampling-discrepancy error {forward_lean}`1 - p - t * min p (1 - p)` is strictly below $`1 - p`. -/
 theorem descFactorial_div_mul_min_pos {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n) :
     0 < (m.descFactorial 2 / n.descFactorial 2 : ℝ) *
       min (n.descFactorial m / (n : ℝ) ^ m) (1 - n.descFactorial m / (n : ℝ) ^ m) := by
@@ -235,9 +250,9 @@ theorem descFactorial_div_mul_min_pos {m n : ℕ} (hm : 2 ≤ m) (hmn : m ≤ n)
 
 variable [Fintype ι] [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClass κ] [DecidableEq κ]
 
-/-- Under without-replacement sampling of the one-pair population `Function.update id b a` with
-`a ≠ b` and `|ι| ≤ |κ|`, the event of sampling `a` twice has probability
-`|ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- Under without-replacement sampling of the one-pair population {lean}`Function.update id b a`
+with $`a \ne b` and $`|\iota| \le |\kappa|`, the event of sampling {lean}`a` twice has probability
+$`\operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem sampleWithoutReplacement_dirac_update_id_apply_setOf_card_filter_eq_two
     (hab : a ≠ b) (hmn : Fintype.card ι ≤ Fintype.card κ) :
     sampleWithoutReplacement (ι := ι) (Measure.dirac (update id b a))
@@ -254,10 +269,11 @@ theorem sampleWithoutReplacement_dirac_update_id_apply_setOf_card_filter_eq_two
     ← uniformOn_inter_self (Set.toFinite _), hinter, uniformOn_inter_self (Set.toFinite _),
     uniformOn_injective_mem_range_and_mem_range hab hmn]
 
-/-- For an embedding `f : ι ↪ κ`, the with-replacement singleton mass of the word
-`Function.update id b a ∘ f` is `ENNReal.ofReal (2 * p)` times its without-replacement singleton
-mass when `f` hits `{a, b}` twice, and `ENNReal.ofReal p` times its without-replacement singleton
-mass otherwise, where `p = onePairP |ι| |κ|`. -/
+/-- For an embedding $`f : \iota \hookrightarrow \kappa`, the with-replacement singleton mass of the
+word {lean}`Function.update id b a ∘ f` is {forward_lean}`ENNReal.ofReal (2 * p)` times its
+without-replacement singleton mass when {lean}`f` hits $`\{a, b\}` twice, and
+{forward_lean}`ENNReal.ofReal p` times its without-replacement singleton mass otherwise, where
+$`p` = {forward_lean}`onePairP (Fintype.card ι) (Fintype.card κ)`. -/
 private theorem sampleWithReplacement_dirac_update_id_singleton_eq_mul
     (hab : a ≠ b) (f : ι ↪ κ) :
     sampleWithReplacement (ι := ι) (Measure.dirac (update id b a)) {update id b a ∘ f} =
@@ -289,11 +305,12 @@ private theorem sampleWithReplacement_dirac_update_id_singleton_eq_mul
     · simp only [hr2, ↓reduceIte]
       field_simp [hd_ne, hpow_ne]
 
-/-- For every word `y : ι → κ`, the truncated singleton excess of without-replacement over
-with-replacement sampling from `Function.update id b a` is `ENNReal.ofReal (1 - 2 * p)` times its
-without-replacement mass when `y` takes `a` twice, and `ENNReal.ofReal (1 - p)` times its
-without-replacement mass otherwise, where `p = onePairP |ι| |κ|`. Words outside the
-without-replacement support satisfy both sides as `0`. -/
+/-- For every word $`y : \iota \to \kappa`, the truncated singleton excess of without-replacement
+over with-replacement sampling from {lean}`Function.update id b a` is
+{forward_lean}`ENNReal.ofReal (1 - 2 * p)` times its without-replacement mass when {lean}`y` takes
+{lean}`a` twice, and {forward_lean}`ENNReal.ofReal (1 - p)` times its without-replacement mass
+otherwise, where $`p` = {forward_lean}`onePairP (Fintype.card ι) (Fintype.card κ)`. Words outside
+the without-replacement support satisfy both sides as $`0`. -/
 private theorem sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_singleton
     (hab : a ≠ b) (y : ι → κ) :
     sampleWithoutReplacement (ι := ι) (Measure.dirac (update id b a)) {y} -
@@ -331,10 +348,12 @@ private theorem sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_
       rw [← ENNReal.ofReal_one, ← ENNReal.ofReal_sub _ (by split_ifs <;> positivity),
         apply_ite (fun x => ENNReal.ofReal (1 - x))]
 
-/-- **The one-pair formula, excess form.** For distinct indices `a b : κ` and `|ι| ≤ |κ|`, the
-largest excess of without-replacement over with-replacement sampling from the one-pair population
-`Function.update id b a` is `1 - p - t * min p (1 - p)`, where
-`p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and `t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- *The one-pair formula, excess form.* For distinct indices $`a b : \kappa` and
+$`|\iota| \le |\kappa|`, the largest excess of without-replacement over with-replacement sampling
+from the one-pair population {lean}`Function.update id b a` is
+{forward_lean}`1 - p - t * min p (1 - p)`, where
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_eq
     (hab : a ≠ b) (hmn : Fintype.card ι ≤ Fintype.card κ) :
     (⨆ (A : Set (ι → κ)) (_ : MeasurableSet A),

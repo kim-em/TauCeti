@@ -8,46 +8,65 @@ module
 public import TauCeti.Probability.Kernel.ProbabilityMeasure
 public import TauCeti.Probability.Process.Tail.Basic
 public import Mathlib.Probability.Kernel.CondDistrib
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tail-conditioned laws of a process
 
-For a process `X : ℕ → Ω → α` valued in a standard Borel space `α`, `tailConditionalMeasure μ X ω`
-is Mathlib's `condDistrib` construction for `X 0`, conditioning on `tailProcess X` via the identity
-map. When `X 0` is measurable and `tailProcess X` is contained in the ambient measurable space, it
-represents the conditional law of the initial coordinate `X 0` given the process tail σ-algebra:
+For a process $`X : \mathbb{N} \to \Omega \to \alpha` valued in a standard Borel space $`\alpha`,
+{forward (full := TauCeti.Probability.tailConditionalMeasure)}`tailConditionalMeasure`
+$`\mu\ X\ \omega` is Mathlib's
+{name (full := ProbabilityTheory.condDistrib)}`condDistrib` construction for $`X(0)`, conditioning
+on $`\operatorname{tailProcess}(X)` via the identity map. When $`X(0)` is measurable and
+$`\operatorname{tailProcess}(X)` is contained in the ambient measurable space, it represents the
+conditional law of the initial coordinate $`X(0)` given the process tail σ-algebra:
 
-```
-tailConditionalMeasure μ X ω = condDistrib (X 0) (id) μ ω    (conditioning on tailProcess X).
-```
+$$`\operatorname{tailConditionalMeasure}\ \mu\ X\ \omega = \operatorname{condDistrib}\ (X\ 0)\ \mathrm{id}\ \mu\ \omega`
 
-Because it lives over the **value** space `α`, it needs only `[StandardBorelSpace α]` (and
-`[Nonempty α]`); the sample space `Ω` is an arbitrary measurable space.
+(conditioning on $`\operatorname{tailProcess}(X)`).
+
+Because it lives over the *value* space $`\alpha`, it needs only
+{name}`StandardBorelSpace` on $`\alpha` (and {forward_lean}`[Nonempty α]`); the sample
+space $`\Omega` is an arbitrary measurable space.
 
 No symmetry assumption is needed for this construction. It becomes a directing
 measure when a separate theorem establishes that the coordinates are conditionally i.i.d. with
 this law. The construction alone does not assert that it is the conditional law of any coordinate
-other than `X 0`.
+other than $`X(0)`.
 
 Conditioning on a different σ-algebra gives a different construction: see
-`TauCeti.Probability.Process.PathLaw.InvariantConditionalLaw` for the shift-invariant one.
-Agreement of these conditional laws under suitable hypotheses is a separate theorem.
+{module -checked}`TauCeti.Probability.Process.PathLaw.InvariantConditionalLaw` for the
+shift-invariant one. Agreement of these conditional laws under suitable hypotheses is a separate
+theorem.
 
 This file records the basic theory: it is a probability measure
-(`isProbabilityMeasure_tailConditionalMeasure`), its set evaluations are `tailProcess X`-measurable
-(`measurable_tailProcess_tailConditionalMeasure_coe`, with the ambient corollary
-`measurable_tailConditionalMeasure_coe`), and, when `X 0` is measurable and the tail is contained
-in the ambient measurable space, it is the conditional law of `X 0` given the tail
-(`tailConditionalMeasure_ae_eq_condExp`). It is also bundled as the `ProbabilityMeasure`-valued
-`tailConditionalProbabilityMeasure`, measurable at the `tailProcess X` level
-(`measurable_tailProcess_tailConditionalProbabilityMeasure`, with the ambient corollary
-`measurable_tailConditionalProbabilityMeasure`). Integration of finite products of its evaluations
-lives in `TauCeti.Probability.Process.Tail.ConditionalLaw.Integral`.
+({forward (full := TauCeti.Probability.isProbabilityMeasure_tailConditionalMeasure)}`isProbabilityMeasure_tailConditionalMeasure`),
+its set evaluations are $`\operatorname{tailProcess}(X)`-measurable
+({forward (full := TauCeti.Probability.measurable_tailProcess_tailConditionalMeasure_coe)}`measurable_tailProcess_tailConditionalMeasure_coe`,
+with the ambient corollary
+{forward (full := TauCeti.Probability.measurable_tailConditionalMeasure_coe)}`measurable_tailConditionalMeasure_coe`),
+and, when $`X(0)` is measurable and the tail is contained in the ambient measurable space, it is the
+conditional law of $`X(0)` given the tail
+({forward (full := TauCeti.Probability.tailConditionalMeasure_ae_eq_condExp)}`tailConditionalMeasure_ae_eq_condExp`).
+It is also bundled as the
+{name (full := MeasureTheory.ProbabilityMeasure)}`ProbabilityMeasure`-valued
+{forward (full := TauCeti.Probability.tailConditionalProbabilityMeasure)}`tailConditionalProbabilityMeasure`,
+measurable at the $`\operatorname{tailProcess}(X)` level
+({forward (full := TauCeti.Probability.measurable_tailProcess_tailConditionalProbabilityMeasure)}`measurable_tailProcess_tailConditionalProbabilityMeasure`,
+with the ambient corollary
+{forward (full := TauCeti.Probability.measurable_tailConditionalProbabilityMeasure)}`measurable_tailConditionalProbabilityMeasure`).
+Integration of finite products of its evaluations lives in
+{module -checked}`TauCeti.Probability.Process.Tail.ConditionalLaw.Integral`.
 
-Adapted from `cameronfreer/exchangeability` (`DeFinetti/ViaMartingale/DirectingMeasure.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`); that version conditions over `Ω` (needing
-`[StandardBorelSpace Ω]`), here strengthened to the value-space formulation over Mathlib's
-`condDistrib` and the Tau Ceti `tailProcess` API.
+Adapted from [cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) (the
+file DeFinetti/ViaMartingale/DirectingMeasure.lean, pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22));
+that version conditions over $`\Omega` (needing {name}`StandardBorelSpace` on
+$`\Omega`), here strengthened to the value-space formulation over Mathlib's
+{name (full := ProbabilityTheory.condDistrib)}`condDistrib` and the Tau Ceti
+{name (full := TauCeti.Probability.tailProcess)}`tailProcess` API.
 -/
 
 public section
@@ -62,10 +81,11 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [StandardBorelSpace α] [Nonempty α]
 
-/-- Mathlib's `condDistrib` construction for `X 0`, conditioning on `tailProcess X` via the identity
-map. It represents the conditional law of the initial coordinate `X 0` given the process tail
-σ-algebra when `X 0` is measurable and `tailProcess X` is contained in the ambient measurable space.
-It lives over the value space `α`, so it needs `α` standard Borel, not `Ω`. -/
+/-- Mathlib's {name}`condDistrib` construction for {lean}`X 0`, conditioning on
+{lean}`tailProcess X` via the identity map. It represents the conditional law of the initial
+coordinate {lean}`X 0` given the process tail σ-algebra when {lean}`X 0` is measurable and
+{lean}`tailProcess X` is contained in the ambient measurable space. It lives over the value space
+{lean}`α`, so it needs {lean}`α` standard Borel, not {lean}`Ω`. -/
 -- `tailConditionalMeasure` is intentionally opaque (no `@[expose]`): downstream code uses the
 -- characteristic lemmas below (probability measure, `tailProcess`-measurability,
 -- `tailConditionalMeasure_ae_eq_condExp`) rather than the definition body. A public `rfl`-unfold
@@ -83,8 +103,8 @@ instance isProbabilityMeasure_tailConditionalMeasure {μ : Measure Ω} [IsFinite
   infer_instance
 
 /-- The characteristic measurability of the tail-conditioned law: each set-evaluation
-`ω ↦ tailConditionalMeasure μ X ω B` is **`tailProcess X`-measurable** (it is a coordinate of the
-conditional-distribution kernel conditioning on `tailProcess X`). -/
+{lean}`fun ω ↦ tailConditionalMeasure μ X ω B` is *{lean}`tailProcess X`-measurable* (it is a
+coordinate of the conditional-distribution kernel conditioning on {lean}`tailProcess X`). -/
 theorem measurable_tailProcess_tailConditionalMeasure_coe {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} {B : Set α} (hB : MeasurableSet B) :
     Measurable[tailProcess X] fun ω => tailConditionalMeasure μ X ω B := by
@@ -92,17 +112,18 @@ theorem measurable_tailProcess_tailConditionalMeasure_coe {μ : Measure Ω} [IsF
     (mβ := tailProcess X) hB
   rwa [MeasurableSpace.comap_id] at h
 
-/-- Ambient-measurability of the set-evaluation, a corollary of the `tailProcess`-measurable form
-via `hTail : tailProcess X ≤ ‹MeasurableSpace Ω›`. -/
+/-- Ambient-measurability of the set-evaluation, a corollary of the {name}`tailProcess`-measurable
+form via {lean}`hTail : tailProcess X ≤ ‹MeasurableSpace Ω›`. -/
 @[fun_prop]
 theorem measurable_tailConditionalMeasure_coe {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
     (hTail : tailProcess X ≤ (inferInstance : MeasurableSpace Ω)) {B : Set α}
     (hB : MeasurableSet B) : Measurable fun ω => tailConditionalMeasure μ X ω B :=
   (measurable_tailProcess_tailConditionalMeasure_coe hB).mono hTail le_rfl
 
-/-- The tail-conditioned law is the **conditional law of the initial coordinate** `X 0` given the
-tail σ-algebra: for measurable `B`, the real evaluation `ω ↦ tailConditionalMeasure μ X ω B`
-is a version of the conditional expectation of `𝟙_B ∘ X 0` given `tailProcess X`. -/
+/-- The tail-conditioned law is the *conditional law of the initial coordinate* {lean}`X 0` given
+the tail σ-algebra: for measurable {lean}`B`, the real evaluation
+{lean}`fun ω ↦ tailConditionalMeasure μ X ω B` is a version of the conditional expectation of
+$`𝟙_B \circ X 0` given {lean}`tailProcess X`. -/
 theorem tailConditionalMeasure_ae_eq_condExp {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α}
     (hTail : tailProcess X ≤ (inferInstance : MeasurableSpace Ω)) (hX0 : Measurable (X 0))
     {B : Set α} (hB : MeasurableSet B) :
@@ -117,13 +138,14 @@ theorem tailConditionalMeasure_ae_eq_condExp {μ : Measure Ω} [IsFiniteMeasure 
   rw [MeasurableSpace.comap_id, hcomp] at h
   exact h
 
-/-- The tail-conditioned law bundled as a `ProbabilityMeasure`-valued map. -/
+/-- The tail-conditioned law bundled as a {name}`ProbabilityMeasure`-valued map. -/
 def tailConditionalProbabilityMeasure (μ : Measure Ω) [IsFiniteMeasure μ] (X : ℕ → Ω → α) (ω : Ω) :
     ProbabilityMeasure α :=
   Kernel.probabilityMeasure (mβ := tailProcess X)
     (@condDistrib Ω Ω α _ _ _ _ (tailProcess X) (X 0) id μ _) ω
 
-/-- The underlying measure of the bundled tail-conditioned law is `tailConditionalMeasure μ X ω`. -/
+/-- The underlying measure of the bundled tail-conditioned law is
+{lean}`tailConditionalMeasure μ X ω`. -/
 @[simp]
 theorem tailConditionalProbabilityMeasure_toMeasure {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} (ω : Ω) :
@@ -131,8 +153,8 @@ theorem tailConditionalProbabilityMeasure_toMeasure {μ : Measure Ω} [IsFiniteM
   simp only [tailConditionalProbabilityMeasure, Kernel.probabilityMeasure_toMeasure,
     tailConditionalMeasure]
 
-/-- The bundled tail-conditioned law is **`tailProcess X`-measurable** into
-`ProbabilityMeasure α`. -/
+/-- The bundled tail-conditioned law is *{lean}`tailProcess X`-measurable* into
+{lean}`ProbabilityMeasure α`. -/
 theorem measurable_tailProcess_tailConditionalProbabilityMeasure {μ : Measure Ω} [IsFiniteMeasure μ]
     {X : ℕ → Ω → α} : Measurable[tailProcess X] (tailConditionalProbabilityMeasure μ X) :=
   Kernel.measurable_probabilityMeasure (mβ := tailProcess X)

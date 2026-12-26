@@ -11,45 +11,49 @@ public import Mathlib.Probability.HasLaw
 import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.MeasureTheory.Function.EventualBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncation of random arrays with a finite fourth moment
 
-Let `x (i, j)` be an array of random variables with a common law `ν` of finite fourth moment,
-and let `p n = O(n)`. Almost surely, every entry of the top-left `p n × n` corner of the array is
-eventually at most `δ √n` in norm, for every fixed `δ > 0`. The level `δ` can moreover be replaced
-by a deterministic sequence `δ n → 0` with `δ n √n → ∞`, so that almost surely the corners
-eventually coincide with their truncations at the levels `δ n √n`.
+Let $`x(i, j)` be an array of random variables with a common law $`\nu` of finite fourth moment, and
+let $`p n = O(n)`. Almost surely, every entry of the top-left $`p n \times n` corner of the array is
+eventually at most $`\delta \sqrt{n}` in norm, for every fixed $`\delta > 0`. The level $`\delta`
+can moreover be replaced by a deterministic sequence $`\delta n \to 0` with
+$`\delta n \sqrt{n} \to \infty`, so that almost surely the corners eventually coincide with their
+truncations at the levels $`\delta n \sqrt{n}`.
 
 This is the first step in the proof that the largest eigenvalue of a sample covariance matrix
-converges to the edge of the Marchenko–Pastur law under a fourth moment: the truncated entries
-are again identically distributed, and independent if the original ones are, and they are
-bounded by `δ n √n`, which makes moments of growing order accessible to the trace method.
+converges to the edge of the Marchenko–Pastur law under a fourth moment: the truncated entries are
+again identically distributed, and independent if the original ones are, and they are bounded by
+$`\delta n \sqrt{n}`, which makes moments of growing order accessible to the trace method.
 
 Neither independence nor any centring is needed here.
 
 ## Main statements
 
-* `TauCeti.Probability.ae_eventually_forall_norm_le_mul_sqrt`: for fixed `δ > 0`, almost surely
-  the corner entries are eventually at most `δ √n` in norm.
-* `TauCeti.Probability.exists_tendsto_zero_ae_eventually_forall_norm_le_mul_sqrt`: the same with
-  a deterministic level `δ n → 0` satisfying `δ n √n → ∞`.
+* {forward}`TauCeti.Probability.ae_eventually_forall_norm_le_mul_sqrt`: for fixed $`\delta > 0`,
+  almost surely the corner entries are eventually at most $`\delta \sqrt{n}` in norm.
+* {forward}`TauCeti.Probability.exists_tendsto_zero_ae_eventually_forall_norm_le_mul_sqrt`: the same
+  with a deterministic level $`\delta n \to 0` satisfying $`\delta n \sqrt{n} \to \infty`.
 
 ## Implementation notes
 
 The fixed-level statement is a first Borel–Cantelli argument over the entries. Since eventually
-`p n ≤ C n`, the entry `(i, j)` can belong to the `n`-th corner only if `n ≥ j + 1` and
-`C n ≥ i + 1`, that is, `n ≥ max (j + 1) ((i + 1) / C)`. The probabilities that it exceeds `δ`
-times the square root of this lower bound are summable: the number of entries whose lower bound
-is below `T` is at most `C T²`, and `∫ ‖z‖⁴ dν` is finite. The deterministic level comes from
-`TauCeti.MeasureTheory.exists_tendsto_zero_ae_eventually_le`.
+$`p n \le C n`, the entry $`(i, j)` can belong to the $`n`-th corner only if $`n \ge j + 1` and
+$`C n \ge i + 1`, that is, $`n \ge \max (j + 1) ((i + 1) / C)`. The probabilities that it exceeds
+$`\delta` times the square root of this lower bound are summable: the number of entries whose lower
+bound is below $`T` is at most $`C T^2`, and $`\int \|z\|^4 \, d\nu` is finite. The deterministic
+level comes from {name}`TauCeti.MeasureTheory.exists_tendsto_zero_ae_eventually_le`.
 
 ## References
 
 * Y. Q. Yin, Z. D. Bai and P. R. Krishnaiah, *On the limit of the largest eigenvalue of the
   large dimensional sample covariance matrix*, Probab. Theory Related Fields 78 (1988),
   509–521, the truncation step.
-* Z. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Springer, 2010, the truncation step in the proof of Theorem 5.8.
 -/
 
@@ -60,8 +64,8 @@ open scoped ENNReal Topology
 
 namespace TauCeti.Probability
 
-/-- For `C > 0`, the entries `(i, j)` with `max (j + 1) ((i + 1) / C) < f z` number at most
-`C (f z)²`. -/
+/-- For $`C > 0`, the entries $`(i, j)` with $`\max(j + 1, (i + 1) / C) < f(z)` number at most
+$`C (f z)^2`. -/
 private theorem tsum_indicator_max_lt_le {E : Type*} {C : ℝ} (hC : 0 < C) (f : E → ℝ) (z : E) :
     ∑' ij : ℕ × ℕ,
         {z | max ((ij.2 : ℝ) + 1) (((ij.1 : ℝ) + 1) / C) < f z}.indicator (1 : E → ℝ≥0∞) z ≤
@@ -86,9 +90,9 @@ private theorem tsum_indicator_max_lt_le {E : Type*} {C : ℝ} (hC : 0 < C) (f :
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [MeasurableSpace E]
   [OpensMeasurableSpace E] {P : Measure Ω} {ν : Measure E} {x : ℕ × ℕ → Ω → E} {p : ℕ → ℕ}
 
-/-- **Truncation at a fixed level.** If the entries of an array have a common law with finite
-fourth moment and `p n = O(n)`, then for every `δ > 0`, almost surely all entries of the top-left
-`p n × n` corner are eventually at most `δ √n` in norm. -/
+/-- *Truncation at a fixed level.* If the entries of an array have a common law with finite fourth
+moment and $`p n = O(n)`, then for every $`\delta > 0`, almost surely all entries of the top-left
+$`p n \times n` corner are eventually at most $`\delta \sqrt{n}` in norm. -/
 theorem ae_eventually_forall_norm_le_mul_sqrt (hx : ∀ ij, HasLaw (x ij) ν P)
     (h4 : Integrable (fun z ↦ ‖z‖ ^ 4) ν) (hp : (fun n ↦ (p n : ℝ)) =O[atTop] fun n ↦ (n : ℝ))
     {δ : ℝ} (hδ : 0 < δ) :
@@ -133,10 +137,10 @@ theorem ae_eventually_forall_norm_le_mul_sqrt (hx : ∀ ij, HasLaw (x ij) ν P)
     exact (div_le_iff₀ (by positivity)).1 ((not_lt.1 hij).trans hmn)
   exact (pow_le_pow_iff_left₀ (norm_nonneg _) (by positivity) two_ne_zero).1 hsq
 
-/-- **Truncation at a deterministic vanishing level.** If the entries of an array have a common
-law with finite fourth moment and `p n = O(n)`, then there is a deterministic sequence `δ n → 0`
-with `δ n √n → ∞` such that, almost surely, all entries of the top-left `p n × n` corner are
-eventually at most `δ n √n` in norm. -/
+/-- *Truncation at a deterministic vanishing level.* If the entries of an array have a common law
+with finite fourth moment and $`p n = O(n)`, then there is a deterministic sequence
+$`\delta n \to 0` with $`\delta n \sqrt{n} \to \infty` such that, almost surely, all entries of the
+top-left $`p n \times n` corner are eventually at most $`\delta n \sqrt{n}` in norm. -/
 theorem exists_tendsto_zero_ae_eventually_forall_norm_le_mul_sqrt [SFinite P]
     (hx : ∀ ij, HasLaw (x ij) ν P) (h4 : Integrable (fun z ↦ ‖z‖ ^ 4) ν)
     (hp : (fun n ↦ (p n : ℝ)) =O[atTop] fun n ↦ (n : ℝ)) :

@@ -11,34 +11,37 @@ public import TauCeti.Probability.RandomMatrices.Ginibre.Basic
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Moments
 import TauCeti.Probability.RandomMatrices.Ginibre.Frobenius
 import TauCeti.Probability.RandomMatrix.CircularLaw.IID
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circular law for complex Ginibre matrices
 
-Let `X n` be an `(n + 1) × (n + 1)` complex Ginibre matrix, whose entries are independent
-standard proper complex Gaussians, for every `n`, all on one probability space and with any
+Let $`X(n)` be an $`(n + 1) \times (n + 1)` complex Ginibre matrix, whose entries are independent
+standard proper complex Gaussians, for every $`n`, all on one probability space and with any
 coupling between different sizes. Almost surely the empirical eigenvalue measures of
-`X n / √(n + 1)` converge weakly to the circular law, the uniform probability measure on the
+$`X n / \sqrt{n + 1}` converge weakly to the circular law, the uniform probability measure on the
 unit disc.
 
-The entries are independent standard proper complex Gaussians, of mean zero and `E |ξ|² = 1`,
-so this is the case of the circular law for i.i.d. entries under almost surely bounded
-normalized Frobenius norms, `TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`.
-For Ginibre matrices the squared Frobenius norms divided by the number of entries tend to one
-almost surely whatever the coupling
-(`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq_ginibreComplex`).
+The entries are independent standard proper complex Gaussians, of mean zero and $`E |\xi|^2 = 1`, so
+this is the case of the circular law for i.i.d. entries under almost surely bounded normalized
+Frobenius norms, {name}`TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`. For
+Ginibre matrices the squared Frobenius norms divided by the number of entries tend to one almost
+surely whatever the coupling
+({name}`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq_ginibreComplex`).
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_eigenvalueMeasure_ginibreComplex`: the almost-sure circular law
-  for complex Ginibre matrices.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalueMeasure_ginibreComplex`: the almost-sure
+  circular law for complex Ginibre matrices.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89,
   Lemma 4.3 and §4.2. Their Theorem 3.5 proves the same statement by another route, from the
   explicit eigenvalue density of the complex Ginibre ensemble.
-* T. Tao, V. Vu, and M. Krishnapur, *Random matrices: universality of ESDs and the circular law*,
+* T. Tao, V. Vu, and M. Krishnapur, _Random matrices: universality of ESDs and the circular law_,
   Ann. Probab. 38 (2010), https://arxiv.org/abs/0807.4898.
 -/
 
@@ -51,9 +54,9 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **The circular law for complex Ginibre matrices.** Let `X n` be an `(n + 1) × (n + 1)`
-complex Ginibre matrix for every `n`, all on one probability space. Almost surely the empirical
-eigenvalue measures of `X n / √(n + 1)` converge weakly to the circular law. The matrices of
+/-- *The circular law for complex Ginibre matrices.* Let $`X(n)` be an $`(n + 1) \times (n + 1)`
+complex Ginibre matrix for every $`n`, all on one probability space. Almost surely the empirical
+eigenvalue measures of $`X n / \sqrt{n + 1}` converge weakly to the circular law. The matrices of
 different sizes may be dependent. -/
 theorem ae_tendsto_eigenvalueMeasure_ginibreComplex
     {X : (n : ℕ) → Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}

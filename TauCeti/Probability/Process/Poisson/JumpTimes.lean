@@ -12,35 +12,45 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.WithTop
 import TauCeti.Probability.Distributions.Poisson.Tail
 import TauCeti.Probability.Process.HittingTime.Countable
 import TauCeti.Probability.Process.LevelLocalizer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arrival times and gamma laws for filtered Poisson processes
 
-For a natural-valued counting process `M : ℝ≥0 → Ω → ℕ` whose real cast is a homogeneous Poisson
-process of rate `α` relative to `ℱ`:
+For a natural-valued counting process $`M : \mathbb{R}\ge0 \to \Omega \to \mathbb{N}` whose real
+cast is a homogeneous Poisson process of rate $`\alpha` relative to $`\mathcal{F}`:
 
-* when every sample path of `M` is right-continuous (for instance, when every path is a simple
-  counting path), the arrival time `hittingAfter M (Set.Ici c) 0` is a stopping time on the raw
-  filtration `ℱ` (`isStoppingTime_hittingAfter_Ici`);
-* assuming only almost-sure right-continuity `∀ᵐ ω ∂P, IsRightContinuous (M · ω)`,
-  `hittingAfter M (Set.Ici c) 0` is `P`-almost everywhere measurable
-  (`aemeasurable_hittingAfter_Ici`) and for `c ≠ 0` satisfies the Poisson–gamma duality
-  `P.real {ω | Function.hittingAfter (M · ω) (Set.Ici c) 0 ≤ t} = regularizedGamma c (α * t)`
-  (`measureReal_hittingAfter_Ici_le`);
-* for `0 < α` every arrival time `hittingAfter M (Set.Ici c) 0` is almost surely finite without any
-  pathwise hypothesis (`hittingAfter_Ici_ae_ne_top`), whereas at rate `α = 0` under almost-sure
-  right-continuity every positive arrival time (`c ≠ 0`) is almost surely `⊤`
-  (`hittingAfter_Ici_ae_eq_top`);
-* when `0 < α`, `c ≠ 0`, and `M` is almost surely right-continuous,
-  `((Function.hittingAfter (M · ω) (Set.Ici c) 0).untopA : ℝ)` has law `gammaMeasure c α`
-  (`hasLaw_untopA_hittingAfter_Ici_gammaMeasure`), and in particular `expMeasure α` at `c = 1`
-  (`hasLaw_untopA_hittingAfter_Ici_one_expMeasure`).
+* when every sample path of $`M` is right-continuous (for instance, when every path is a simple
+  counting path), the arrival time $`\operatorname{hittingAfter}(M, \operatorname{Ici}(c), 0)` is a
+  stopping time on the raw filtration $`\mathcal{F}`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.isStoppingTime_hittingAfter_Ici)}`isStoppingTime_hittingAfter_Ici`);
+* assuming only almost-sure right-continuity
+  $`\forall^{\mathrm{ae}} \omega \,\partial P,\ \operatorname{IsRightContinuous}(M(\cdot, \omega))`,
+  $`\operatorname{hittingAfter}(M, \operatorname{Ici}(c), 0)` is $`P`-almost everywhere measurable
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.aemeasurable_hittingAfter_Ici)}`aemeasurable_hittingAfter_Ici`)
+  and for $`c \ne 0` satisfies the Poisson–gamma duality
+  $`P(\{\omega \mid \operatorname{hittingAfter}(M(\cdot, \omega), \operatorname{Ici}(c), 0) \le t\}) = \operatorname{regularizedGamma}(c, \alpha t)`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.measureReal_hittingAfter_Ici_le)}`measureReal_hittingAfter_Ici_le`);
+* for $`0 < \alpha` every arrival time $`\operatorname{hittingAfter}(M, \operatorname{Ici}(c), 0)`
+  is almost surely finite without any pathwise hypothesis
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hittingAfter_Ici_ae_ne_top)}`hittingAfter_Ici_ae_ne_top`),
+  whereas at rate $`\alpha = 0` under almost-sure right-continuity every positive arrival time
+  ($`c \ne 0`) is almost surely $`\top`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hittingAfter_Ici_ae_eq_top)}`hittingAfter_Ici_ae_eq_top`);
+* when $`0 < \alpha`, $`c \ne 0`, and $`M` is almost surely right-continuous,
+  $`\operatorname{untopA}(\operatorname{hittingAfter}(M(\cdot, \omega), \operatorname{Ici}(c), 0)) \in \mathbb{R}`
+  has law $`\operatorname{gammaMeasure}(c, \alpha)`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasLaw_untopA_hittingAfter_Ici_gammaMeasure)}`hasLaw_untopA_hittingAfter_Ici_gammaMeasure`),
+  and in particular $`\operatorname{expMeasure}(\alpha)` at $`c = 1`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasLaw_untopA_hittingAfter_Ici_one_expMeasure)}`hasLaw_untopA_hittingAfter_Ici_one_expMeasure`).
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3.
-* J. F. C. Kingman, *Poisson Processes*, Oxford University Press, 1993, §4.1.
+* J. F. C. Kingman, _Poisson Processes_, Oxford University Press, 1993, §4.1.
 -/
 
 public section
@@ -53,9 +63,9 @@ namespace TauCeti.Probability.IsFilteredPoissonProcess
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {α : ℝ≥0} {M : ℝ≥0 → Ω → ℕ} {P : Measure Ω}
 
-/-- When every sample path of `M` is right-continuous, the `c`-th arrival time is a stopping time
-on the raw filtration `ℱ`. Monotonicity is not needed because `Ici c` is clopen in `ℕ` and `ℝ≥0` is
-densely ordered and separable. -/
+/-- When every sample path of {lean}`M` is right-continuous, the {lean}`c`-th arrival time is a
+stopping time on the raw filtration {lean}`ℱ`. Monotonicity is not needed because {lean}`Ici c` is
+clopen in $`\mathbb{N}` and $`\mathbb{R}\ge0` is densely ordered and separable. -/
 theorem isStoppingTime_hittingAfter_Ici
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ ω, IsRightContinuous (M · ω)) (c : ℕ) :
@@ -63,8 +73,9 @@ theorem isStoppingTime_hittingAfter_Ici
   h.adapted_nat.isStoppingTime_hittingAfter_of_isClopen_of_isRightContinuous hrc
     (isClopen_discrete (Ici c)) 0
 
-/-- Under almost-sure right-continuity of `M`, the arrival time `hittingAfter M (Set.Ici c) 0` is
-`P`-almost everywhere measurable. -/
+/-- Under almost-sure right-continuity of {lean}`M`, the arrival time
+{lean}`fun ω ↦ Function.hittingAfter (M · ω) (Set.Ici c) 0`
+is {lean}`P`-almost everywhere measurable. -/
 theorem aemeasurable_hittingAfter_Ici
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (M · ω)) (c : ℕ) :
@@ -72,9 +83,9 @@ theorem aemeasurable_hittingAfter_Ici
   aemeasurable_hittingAfter_of_isOpen_of_isRightContinuous
     (fun t ↦ (h.measurable_eval_nat t).aemeasurable) hrc (isOpen_discrete (Ici c)) 0
 
-/-- **Poisson–gamma arrival-time duality.** For an almost-surely right-continuous natural-valued
-filtered Poisson process of rate `α`, the `c`-th arrival (`c ≠ 0`) occurs by time `t` with
-probability `regularizedGamma c (α * t)`. -/
+/-- *Poisson–gamma arrival-time duality.* For an almost-surely right-continuous natural-valued
+filtered Poisson process of rate {lean}`α`, the {lean}`c`-th arrival ($`c \ne 0`) occurs by time
+{lean}`t` with probability {lean}`regularizedGamma c (α * t)`. -/
 theorem measureReal_hittingAfter_Ici_le
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (M · ω)) {c : ℕ} (hc : c ≠ 0) (t : ℝ≥0) :
@@ -91,8 +102,8 @@ theorem measureReal_hittingAfter_Ici_le
   simpa only [Nat.cast_add, Nat.cast_one, NNReal.coe_mul] using
     measureReal_lt_of_hasLaw_poissonMeasure (h.hasLaw_eval_nat t) k
 
-/-- For an almost-surely right-continuous natural-valued filtered Poisson process of rate `0`,
-every positive arrival time (`c ≠ 0`) is almost surely `⊤`. -/
+/-- For an almost-surely right-continuous natural-valued filtered Poisson process of rate $`0`,
+every positive arrival time ($`c \ne 0`) is almost surely $`\top`. -/
 theorem hittingAfter_Ici_ae_eq_top
     (h : IsFilteredPoissonProcess ℱ 0 (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (M · ω)) {c : ℕ} (hc : c ≠ 0) :
@@ -107,9 +118,10 @@ theorem hittingAfter_Ici_ae_eq_top
   have ht0 : M t ω = 0 := Nat.eq_zero_of_le_zero ((hmono htn.le).trans_eq hn0)
   exact hc (Nat.eq_zero_of_le_zero (ht0 ▸ ht))
 
-/-- At positive rate `0 < α`, every arrival time `hittingAfter M (Set.Ici c) 0` is almost surely
-finite, without any pathwise regularity assumption. For `c ≠ 0`, this fails at `α = 0` by
-`hittingAfter_Ici_ae_eq_top`. -/
+/-- At positive rate $`0 < \alpha`, every arrival time
+{lean}`fun ω ↦ Function.hittingAfter (M · ω) (Set.Ici c) 0` is
+almost surely finite, without any pathwise regularity assumption. For $`c \ne 0`, this fails at
+$`\alpha = 0` by {name}`hittingAfter_Ici_ae_eq_top`. -/
 theorem hittingAfter_Ici_ae_ne_top
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hα : 0 < α) (c : ℕ) :
@@ -138,10 +150,11 @@ theorem hittingAfter_Ici_ae_ne_top
     WithTop.coe_ne_top
       (top_unique (htop ▸ Function.hittingAfter_le_of_mem (zero_le : (0 : ℝ≥0) ≤ n) hlt.le)))
 
-/-- **Gamma law of the `c`-th arrival time.** For an almost-surely right-continuous natural-valued
-filtered Poisson process of positive rate `0 < α` and any nonzero level `c ≠ 0`, the real-valued
-arrival time `((Function.hittingAfter (M · ω) (Set.Ici c) 0).untopA : ℝ)` has law
-`gammaMeasure c α`. -/
+/-- *Gamma law of the {lean}`c`-th arrival time.* For an almost-surely right-continuous
+natural-valued filtered Poisson process of positive rate $`0 < \alpha` and any nonzero level
+$`c \ne 0`, the real-valued arrival time
+$`\operatorname{untopA}(\operatorname{hittingAfter}(M(\cdot, \omega), \operatorname{Ici}(c), 0)) \in \mathbb{R}`
+has law {lean}`gammaMeasure c α`. -/
 theorem hasLaw_untopA_hittingAfter_Ici_gammaMeasure
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (M · ω)) (hα : 0 < α) {c : ℕ} (hc : c ≠ 0) :
@@ -171,9 +184,10 @@ theorem hasLaw_untopA_hittingAfter_Ici_gammaMeasure
       simp only [mem_preimage, mem_Iic, Y, NNReal.coe_le_coe, WithTop.untopA_le_iff hfin]
     rw [measureReal_congr hae, h.measureReal_hittingAfter_Ici_le hrc hc x]
 
-/-- **Exponential law of the first arrival time.** For an almost-surely right-continuous
-natural-valued filtered Poisson process of positive rate `0 < α`, the first arrival time
-`((Function.hittingAfter (M · ω) (Set.Ici 1) 0).untopA : ℝ)` has law `expMeasure α`. -/
+/-- *Exponential law of the first arrival time.* For an almost-surely right-continuous
+natural-valued filtered Poisson process of positive rate $`0 < \alpha`, the first arrival time
+{lean}`fun ω ↦ ((Function.hittingAfter (M · ω) (Set.Ici 1) 0).untopA : ℝ)` has law
+{lean}`expMeasure α`. -/
 theorem hasLaw_untopA_hittingAfter_Ici_one_expMeasure
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous (M · ω)) (hα : 0 < α) :

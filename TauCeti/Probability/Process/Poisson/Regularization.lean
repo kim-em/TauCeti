@@ -13,35 +13,44 @@ import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Process.MonotoneAE
 import TauCeti.Probability.Process.Poisson.Microscopic
 import TauCeti.Topology.Instances.NNReal.Dyadic.Grid
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularization of filtered Poisson processes
 
-`IsFilteredPoissonProcess.exists_isSimpleCountingPath_version` constructs from any filtered Poisson
-process `N` a measurable `ℕ`-valued modification `M` such that *every* sample path `M · ω` (not
-merely almost every path) satisfies `TauCeti.Probability.IsSimpleCountingPath`—so it is càdlàg,
-continuous at `0`, has only finitely many discontinuities on each interval `[0, T]`, jumps by `+1`
-at every discontinuity, and attains each level `c` at any finite first hitting time of `Set.Ici c`,
-which then strictly precedes the hit of `c + 1`—while `(M t · : ℝ) =ᵐ[P] N t` at every time `t` and
-`(t, ω) ↦ (M t ω : ℝ)` is a filtered Poisson process of the same rate on
-`Filtration.ambientNullAugmentation P ℱ` (hence also on
-`(Filtration.ambientNullAugmentation P ℱ).rightCont` via `IsFilteredPoissonProcess.rightCont`).
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.exists_isSimpleCountingPath_version)}`IsFilteredPoissonProcess.exists_isSimpleCountingPath_version`
+constructs from any filtered Poisson process $`N` a measurable $`\mathbb{N}`-valued modification
+$`M` such that _every_ sample path $`M \cdot \omega` (not merely almost every path) satisfies
+{name}`TauCeti.Probability.IsSimpleCountingPath`—so it is càdlàg, continuous at $`0`, has only
+finitely many discontinuities on each interval $`[0, T]`, jumps by $`+1` at every discontinuity, and
+attains each level $`c` at any finite first hitting time of {name}`Set.Ici` $`c`, which then
+strictly precedes the hit of $`c + 1`—while $`(M\,t\,\cdot : \mathbb{R}) = N\,t` holding $`P`-almost
+everywhere at every time $`t` and $`(t, \omega) \mapsto (M t \omega : \mathbb{R})` is a filtered
+Poisson process of the same rate on {name}`MeasureTheory.Filtration.ambientNullAugmentation` applied
+to $`P` and ℱ (hence also on the right-continuous version
+({name}`MeasureTheory.Filtration.rightCont`) of
+{name}`MeasureTheory.Filtration.ambientNullAugmentation` applied to $`P` and ℱ via
+{name (full := TauCeti.Probability.IsFilteredPoissonProcess.rightCont)}`IsFilteredPoissonProcess.rightCont`).
 
-Conversely, if `M : ℝ≥0 → Ω → ℕ` already has real cast a filtered Poisson process and almost surely
-right-continuous paths, `ae_monotone_of_isRightContinuous` and
-`ae_isSimpleCountingPath_of_isRightContinuous` show that almost every trajectory of `M` is monotone
-and in fact a simple counting path.
+Conversely, if $`M : \mathbb{R}\ge0 \to \Omega \to \mathbb{N}` already has real cast a filtered
+Poisson process and almost surely right-continuous paths,
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.ae_monotone_of_isRightContinuous)}`ae_monotone_of_isRightContinuous`
+and
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.ae_isSimpleCountingPath_of_isRightContinuous)}`ae_isSimpleCountingPath_of_isRightContinuous`
+show that almost every trajectory of $`M` is monotone and in fact a simple counting path.
 
-The regularization restricts `N` to dyadic times `j / 2 ^ m`, isolates an explicit measurable event
-of full measure on which dyadic samples are natural-valued, monotone, zero near `0`, and jump by at
-most `1` across overlapping double cells `[k / 2 ^ m, (k + 2) / 2 ^ m]`, and defines `M t ω` as the
-right-hand dyadic infimum on that event and `0` outside it.
+The regularization restricts $`N` to dyadic times $`j / 2^m`, isolates an explicit measurable event
+of full measure on which dyadic samples are natural-valued, monotone, zero near $`0`, and jump by at
+most $`1` across overlapping double cells $`[k / 2^m, (k + 2) / 2^m]`, and defines $`M t \omega` as
+the right-hand dyadic infimum on that event and $`0` outside it.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3, and §4, Theorem 30.
-* O. Kallenberg, *Foundations of Modern Probability*, third edition, Springer, 2021, Theorem 15.2.
+* O. Kallenberg, _Foundations of Modern Probability_, third edition, Springer, 2021, Theorem 15.2.
 -/
 
 public section
@@ -75,8 +84,9 @@ theorem ae_isSimpleCountingPath_of_isRightContinuous {M : ℝ≥0 → Ω → ℕ
   filter_upwards [h.eval_zero_ae_eq_zero, hmono, hrc, hjump] with ω h0 hm hr hj
   exact ⟨Nat.cast_eq_zero.mp h0, hm, hr, hj⟩
 
-/-- For any times `s` and `t`, the probability that `N t - N s` exceeds `1` is at most
-`(α * (t - s)) ^ 2 / 2` (using truncated subtraction on `ℝ≥0` when `t ≤ s`). -/
+/-- For any times {lean}`s` and {lean}`t`, the probability that {lean}`N t - N s` exceeds $`1` is at
+most $`(\alpha \cdot (t - s))^2 / 2` (using truncated subtraction on $`\mathbb{R}\ge0` when
+$`t \le s`). -/
 theorem measure_sub_gt_one_le (h : IsFilteredPoissonProcess ℱ α N P) (s t : ℝ≥0) :
     P {ω | 1 < N t ω - N s ω} ≤ (((α * (t - s)) ^ 2 / 2 : ℝ≥0) : ℝ≥0∞) := by
   rcases le_total s t with hst | hts
@@ -327,11 +337,12 @@ private lemma dyadicReg_ae_eq (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ
     simpa only [hc, Nat.floor_natCast] using Nat.floor_mono (hle p)
   rw [le_antisymm hupper hlower, hc]
 
-/-- **Pathwise regularization of a filtered Poisson process.** Every homogeneous Poisson process `N`
-relative to `ℱ` admits a measurable `ℕ`-valued modification `M` whose *every* sample path is a
-simple counting path and whose real cast is a filtered Poisson process of the same rate on
-`Filtration.ambientNullAugmentation P ℱ` (and hence also on
-`(Filtration.ambientNullAugmentation P ℱ).rightCont` by `IsFilteredPoissonProcess.rightCont`). -/
+/-- *Pathwise regularization of a filtered Poisson process.* Every homogeneous Poisson process
+{lean}`N` relative to {lean}`ℱ` admits a measurable $`\mathbb{N}`-valued modification $`M` whose
+_every_ sample path is a simple counting path and whose real cast is a filtered Poisson process of
+the same rate on {lean}`Filtration.ambientNullAugmentation P ℱ` (and hence also on
+{lean}`(Filtration.ambientNullAugmentation P ℱ).rightCont` by
+{name}`IsFilteredPoissonProcess.rightCont`). -/
 theorem exists_isSimpleCountingPath_version (h : IsFilteredPoissonProcess ℱ α N P) :
     ∃ M : ℝ≥0 → Ω → ℕ,
       (∀ t, Measurable (M t)) ∧

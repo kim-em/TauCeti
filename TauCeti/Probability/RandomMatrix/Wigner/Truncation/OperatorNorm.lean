@@ -15,27 +15,30 @@ import TauCeti.Probability.RandomMatrix.Wigner.Truncation.HardThreshold
 import TauCeti.Probability.RandomMatrix.Wigner.Truncation.RowCount
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 
+set_option doc.verso true
+
 /-!
 # Operator-norm truncation of Wigner corners
 
 Let the upper entries share a common law with finite fourth moment. Then the largest normalized
 off-diagonal entry tends to zero almost surely, without any independence. Above a cutoff of order
-`n^a` in the unnormalized matrix, with `1/4 < a`, independence of the off-diagonal entries within
+$`n^a` in the unnormalized matrix, with $`1/4 < a`, independence of the off-diagonal entries within
 each row makes the number of discarded entries per row eventually bounded uniformly (see
-`TauCeti.Probability.RandomMatrix.Wigner.Truncation.RowCount`). Thus their operator norm
-vanishes. When the common upper law is centered, the mean subtracted in recentering
-also contributes a vanishing operator norm. Hence the corners and their centered truncations with
-the same diagonal differ by a vanishing operator norm, whatever the diagonal. When the diagonal
-entries share a law with finite second moment, the diagonal can also be removed. The retained
-normalized entries of the zero-diagonal truncations are bounded by
-`TauCeti.norm_wignerMatrix_centeredTruncation_zero_apply_le` in
-`TauCeti.Probability.RandomMatrix.Wigner.Truncation.Basic`. For the corner of size `n + 1` at
-cutoff `(n+1)^a` that bound is `2 (n+1)^(a - 1/2)`, polynomially small for `a < 1/2`.
+{module}`TauCeti.Probability.RandomMatrix.Wigner.Truncation.RowCount`). Thus their operator norm
+vanishes. When the common upper law is centered, the mean subtracted in recentering also contributes
+a vanishing operator norm. Hence the corners and their centered truncations with the same diagonal
+differ by a vanishing operator norm, whatever the diagonal. When the diagonal entries share a law
+with finite second moment, the diagonal can also be removed. The retained normalized entries of the
+zero-diagonal truncations are bounded by
+{name (scope := "TauCeti.Probability.RandomMatrix.Wigner.Truncation.Basic")}`TauCeti.norm_wignerMatrix_centeredTruncation_zero_apply_le`
+in {module -checked}`TauCeti.Probability.RandomMatrix.Wigner.Truncation.Basic`. For the corner of
+size $`n + 1` at cutoff $`(n+1)^a` that bound is $`2 (n+1)^{a - 1/2}`, polynomially small for
+$`a < 1/2`.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, AMS (2012), Theorems 2.3.23–2.3.24.
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* T. Tao, _Topics in Random Matrix Theory_, AMS (2012), Theorems 2.3.23–2.3.24.
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), Theorem 2.12.
 -/
 
@@ -52,8 +55,8 @@ variable {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω']
   {P : Measure Ω} {Q : Measure Ω'} {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ} {X : Ω' → ℂ}
 
 /-- For zero-diagonal Wigner corners with a common upper-entry law of finite fourth moment
-and independence within each row, the part discarded above cutoff `(n+1)^a / √(n+1)`
-has operator norm tending to zero almost surely when `a > 1/4`. -/
+and independence within each row, the part discarded above cutoff $`(n+1)^a / \sqrt{n+1}`
+has operator norm tending to zero almost surely when $`a > 1/4`. -/
 theorem ae_tendsto_l2_opNorm_wignerMatrix_zero_hardThreshold
     (hind : ∀ n : ℕ, ∀ i : Fin (n + 1), iIndepFun (fun (j : {j : Fin (n + 1) // i ≠ j}) ω ↦
       wignerMatrix ξ (fun _ _ ↦ 0) (n + 1) ω i j) P) (hid : ∀ ij, IdentDistrib (ξ ij) X P Q)
@@ -79,8 +82,8 @@ theorem ae_tendsto_l2_opNorm_wignerMatrix_zero_hardThreshold
     _ < (r / (q + 1 : ℝ)) * (q + 1) := mul_lt_mul_of_pos_left (by linarith) hε
     _ = r := div_mul_cancel₀ _ (by positivity)
 
-/-- The original Wigner corners and their centered truncations at radius `(n+1)^a`, with
-`a > 1/4` and the same diagonal, differ by a vanishing operator norm almost surely. The upper
+/-- The original Wigner corners and their centered truncations at radius $`(n+1)^a`, with
+$`a > 1/4` and the same diagonal, differ by a vanishing operator norm almost surely. The upper
 entries have a common centered law with finite fourth moment, and independence is required only
 among the off-diagonal entries within each row. The diagonal is arbitrary. -/
 theorem ae_tendsto_l2_opNorm_wignerMatrix_sub_wignerMatrix_centeredTruncation
@@ -125,7 +128,7 @@ theorem ae_tendsto_l2_opNorm_wignerMatrix_sub_wignerMatrix_centeredTruncation
     _ ≤ _ := add_le_add (congrArg norm hZT).le hTB
 
 /-- The original Wigner corners and their zero-diagonal centered truncations at radius
-`(n+1)^a`, with `a > 1/4`, differ by a vanishing operator norm almost surely. The upper
+$`(n+1)^a`, with $`a > 1/4`, differ by a vanishing operator norm almost surely. The upper
 entries have a common centered law with finite fourth moment, and the diagonal entries have
 a common law with finite second moment. Independence is required only among the off-diagonal
 entries within each row. -/

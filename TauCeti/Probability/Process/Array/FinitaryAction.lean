@@ -9,38 +9,44 @@ public import TauCeti.Algebra.GroupAction.FiniteSupportPerm
 public import TauCeti.Probability.Process.Array
 public import TauCeti.Probability.Process.Array.Tail.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finitary symmetric group acting on array space
 
-The finitely supported permutations of `ℕ`, packaged as `TauCeti.FinitaryPerm`, act on array space
-`ℕ × ℕ → α` in two ways, both by reindexing along inverse permutations so that reindexing is a
-*left* action:
+The finitely supported permutations of $`\mathbb{N}`, packaged as {name}`TauCeti.FinitaryPerm`, act
+on array space $`\mathbb{N} \times \mathbb{N} \to \alpha` in two ways, both by reindexing along
+inverse permutations so that reindexing is a _left_ action:
 
-* **diagonally**, one permutation relabelling both axes at once,
-  `(g • x) (i, j) = x (g⁻¹ i, g⁻¹ j)`;
-* **separately**, a pair of permutations relabelling rows and columns independently,
-  `(g • x) (i, j) = x (g.1⁻¹ i, g.2⁻¹ j)`.
+* *diagonally*, one permutation relabelling both axes at once,
+  $`(g \cdot x)(i, j) = x(g^{-1}(i), g^{-1}(j))`;
+* *separately*, a pair of permutations relabelling rows and columns independently,
+  $`(g \cdot x)(i, j) = x(g_1^{-1}(i), g_2^{-1}(j))`.
 
-Each element acts by the measurable map `pairReindex`, so both actions are `MeasurableConstSMul`.
+Each element acts by the measurable map {forward_lean (ns := TauCeti.Probability)}`pairReindex`, so
+both actions are {name}`MeasurableConstSMul`.
 
 A finitely supported permutation fixes every index beyond some cutoff, so it changes no entry with
-both indices that large. Hence every event of the corner tail `arrayTail` of the coordinate array
-is **exactly** fixed by both actions, not only almost surely. This is the input that relates
-corner-tail triviality to ergodicity of the actions.
+both indices that large. Hence every event of the corner tail {name}`TauCeti.Probability.arrayTail`
+of the coordinate array is *exactly* fixed by both actions, not only almost surely. This is the
+input that relates corner-tail triviality to ergodicity of the actions.
 
 These are the actions under which jointly and separately exchangeable array laws are invariant,
 but nothing here assumes a symmetry of a law.
 
 ## Main declarations
 
-* `TauCeti.Probability.instMulActionFinitaryPermArray` — the diagonal action;
-* `TauCeti.Probability.instMulActionFinitaryPermPairArray` — the separate row-and-column action;
-* `TauCeti.Probability.preimage_pairReindex_eq_self_of_measurableSet_arrayTail` — a corner-tail
-  event is fixed by every pair of finitely supported axis permutations;
-* `TauCeti.Probability.preimage_finitaryPerm_smul_array_eq_self_of_measurableSet_arrayTail` and
-  `TauCeti.Probability.preimage_finitaryPermPair_smul_array_eq_self_of_measurableSet_arrayTail` —
-  the same statement read through the diagonal and the separate action.
+* {forward}`TauCeti.Probability.instMulActionFinitaryPermArray` — the diagonal action;
+* {forward}`TauCeti.Probability.instMulActionFinitaryPermPairArray` — the separate row-and-column
+  action;
+* {forward}`TauCeti.Probability.preimage_pairReindex_eq_self_of_measurableSet_arrayTail` — a
+  corner-tail event is fixed by every pair of finitely supported axis permutations;
+* {forward}`TauCeti.Probability.preimage_finitaryPerm_smul_array_eq_self_of_measurableSet_arrayTail`
+  and
+  {forward}`TauCeti.Probability.preimage_finitaryPermPair_smul_array_eq_self_of_measurableSet_arrayTail`
+  — the same statement read through the diagonal and the separate action.
 -/
 
 public section
@@ -71,7 +77,7 @@ theorem finitaryPerm_smul_array_apply (g : FinitaryPerm) (x : ℕ × ℕ → α)
     (g • x) p = x ((FinitaryPerm.toPerm g)⁻¹ p.1, (FinitaryPerm.toPerm g)⁻¹ p.2) :=
   by rw [finitaryPerm_smul_array_def, pairReindex_apply]
 
-/-- Diagonal finitary relabelling is a left action of `FinitaryPerm` on array space. -/
+/-- Diagonal finitary relabelling is a left action of {name}`FinitaryPerm` on array space. -/
 instance instMulActionFinitaryPermArray : MulAction FinitaryPerm (ℕ × ℕ → α) where
   one_smul x := by ext p; simp
   mul_smul g h x := by ext p; simp [mul_inv_rev]
@@ -144,7 +150,7 @@ private theorem preimage_pairReindex_eq_of_measurable_arrayTailFamily
       rw [Set.preimage_iUnion]
       simp [hf]
 
-/-- **Every corner-tail event is fixed by a finitely supported separate relabelling**: permuting
+/-- *Every corner-tail event is fixed by a finitely supported separate relabelling*: permuting
 the two axes independently by finitely supported permutations fixes every sufficiently far corner,
 which is all that a corner-tail event reads. -/
 theorem preimage_pairReindex_eq_self_of_measurableSet_arrayTail
@@ -158,7 +164,7 @@ theorem preimage_pairReindex_eq_self_of_measurableSet_arrayTail
     ((measurableSet_arrayTail_iff.mp hs) (max M N))
     (fun k hk => hM k ((le_max_left M N).trans hk)) fun k hk => hN k ((le_max_right M N).trans hk)
 
-/-- **Every corner-tail event is fixed by the diagonal action**: a finitely supported relabelling
+/-- *Every corner-tail event is fixed by the diagonal action*: a finitely supported relabelling
 of both coordinates leaves every entry in a sufficiently far corner unchanged, which is all that a
 corner-tail event reads. -/
 theorem preimage_finitaryPerm_smul_array_eq_self_of_measurableSet_arrayTail

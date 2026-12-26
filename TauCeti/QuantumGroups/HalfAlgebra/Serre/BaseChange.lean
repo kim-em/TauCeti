@@ -10,6 +10,8 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Serre.Grading
 
 import Mathlib.LinearAlgebra.TensorProduct.Decomposition
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of the Serre presentation
 
@@ -45,10 +47,10 @@ private def specializeInv : HalfSerre D c' →ₐ[S] S ⊗[R] HalfSerre D c :=
     rw [map_serreSumWithCoefficients, map_zero, serreSumWithCoefficients_algebraMap S] at h
     simpa only [hc, includeRight_apply] using h
 
-/-- The `S`-algebra equivalence `S ⊗[R] HalfSerre D c ≃ₐ[S] HalfSerre D c'` sending
-`a ⊗ θᵢ` to `a • θᵢ`, where the power coefficients `c'` are the images of `c` under the algebra
-map. The pointwise identity `hc` allows the target coefficients to be given in a different
-expression. -/
+/-- The {lean}`S`-algebra equivalence {lean}`S ⊗[R] HalfSerre D c ≃ₐ[S] HalfSerre D c'` sending
+$`a \otimes \theta_i` to $`a \cdot \theta_i`, where the power coefficients {lean}`c'` are the images
+of {lean}`c` under the algebra map. The pointwise identity {lean}`hc` allows the target coefficients
+to be given in a different expression. -/
 def baseChangeEquiv : S ⊗[R] HalfSerre D c ≃ₐ[S] HalfSerre D c' :=
   AlgEquiv.ofAlgHom (AlgHom.liftEquiv R S _ _ (specialize D c c' hc)) (specializeInv D c c' hc)
     (by

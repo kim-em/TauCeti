@@ -17,36 +17,43 @@ import TauCeti.Analysis.PDE.HeatKernel.ApproximateIdentity
 import TauCeti.Analysis.PDE.HeatKernel.Derivatives
 import TauCeti.Analysis.PDE.HeatKernel.HeatEquation
 import TauCeti.Probability.Distributions.Gaussian.HeatKernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reverse-time generator of Gaussian noising paths
 
-For a noising path `(c, s)` and drift and diffusion coefficients `a` and `G`, the reverse-time
-generator acting on a smooth test function `f` at level `(c, s)` is
-`(reverseGenerator μ₀ c s a G f)(x) = ⟪-a • x + G • ∇ log p(x), ∇ f(x)⟫ + (G / 2) Δ f(x)`,
-where `p = smoothedDensity μ₀ c s`.
+For a noising path $`(c, s)` and drift and diffusion coefficients $`a` and $`G`, the reverse-time
+generator acting on a smooth test function $`f` at level $`(c, s)` is
+$`(\operatorname{reverseGenerator}(\mu_0, c, s, a, G, f))(x) = \langle -a \cdot x + G \cdot \nabla \log p(x), \nabla f(x) \rangle + (G / 2) \Delta f(x)`,
+where $`p = \operatorname{smoothedDensity}(\mu_0, c, s)`.
 
-Differentiating `u ↦ ∫ f(z₁) g(z₂) d(twoTimeLaw μ₀ (c u) (s u) c₂ s₂)(z)` at time `r` where `c` and
-`s` are differentiable with `c r ≠ 0`, `s r ≠ 0`, and nondegenerate transition kernel
-`(c₂ / c r)^2 (s r)^2 < s₂^2` yields `-∫ (reverseGenerator μ₀ (c r) (s r) a G f)(z₁) g(z₂)`
-against the two-time law, where `a = c' / c r` and `G = 2 (s r * s' - (s r)^2 c' / c r)`.
-Specializing `g = 1` gives the weak reverse-time Fokker–Planck equation for the single-time
-marginals, and reversing the time parameter yields the pointwise reverse-time PDE
-`∂_t q = -div(q (-a y + G ∇ log q)) + (G / 2) Δ q`.
+Differentiating
+$`u \mapsto \int f(z_1) g(z_2) \, d(\operatorname{twoTimeLaw}(\mu_0, c(u), s(u), c_2, s_2))(z)` at
+time $`r` where $`c` and $`s` are differentiable with $`c r \ne 0`, $`s r \ne 0`, and nondegenerate
+transition kernel $`(c_2 / c r)^2 (s r)^2 < s_2^2` yields
+$`-\int (\operatorname{reverseGenerator}(\mu_0, c(r), s(r), a, G, f))(z_1) g(z_2)` against the
+two-time law, where $`a = c' / c(r)` and $`G = 2 (s(r) \cdot s' - (s(r))^2 c' / c(r))`. Specializing
+$`g = 1` gives the weak reverse-time Fokker–Planck equation for the single-time marginals, and
+reversing the time parameter yields the pointwise reverse-time PDE
+$`\partial_t q = -\operatorname{div}(q (-a y + G \nabla \log q)) + (G / 2) \Delta q`.
 
 ## Main definitions
 
-* `TauCeti.Probability.reverseGenerator`: the generator of the reverse-time diffusion.
+* {forward}`TauCeti.Probability.reverseGenerator`: the generator of the reverse-time diffusion.
 
 ## Main results
 
-* `TauCeti.Probability.hasDerivAt_integral_twoTimeLaw`: the time derivative of expectations of
-  `f(X_u) g(X₂)` under the two-time law is minus the expectation of
-  `(reverseGenerator f)(X_r) g(X₂)`.
-* `TauCeti.Probability.hasDerivAt_integral_bind_gaussianKernel`: the weak reverse-time
-  Fokker–Planck equation for the one-time law `μ₀.bind (gaussianKernel (c u) (s u ^ 2))`.
-* `TauCeti.Probability.hasDerivAt_smoothedDensity_path_reverse`: the pointwise reverse-time
-  Fokker–Planck equation in divergence form for `t ↦ smoothedDensity μ₀ (c (T - t)) (s (T - t)) y`.
+* {forward}`TauCeti.Probability.hasDerivAt_integral_twoTimeLaw`: the time derivative of expectations
+  of $`f(X_u) g(X_2)` under the two-time law is minus the expectation of
+  $`(\operatorname{reverseGenerator}(f))(X_r) g(X_2)`.
+* {forward}`TauCeti.Probability.hasDerivAt_integral_bind_gaussianKernel`: the weak reverse-time
+  Fokker–Planck equation for the one-time law
+  $`\operatorname{bind}(\mu_0, \operatorname{gaussianKernel}(c(u), s(u)^2))`.
+* {forward}`TauCeti.Probability.hasDerivAt_smoothedDensity_path_reverse`: the pointwise reverse-time
+  Fokker–Planck equation in divergence form for
+  $`t \mapsto \operatorname{smoothedDensity}(\mu_0, c(T - t), s(T - t), y)`.
 
 ## References
 
@@ -67,9 +74,10 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Reverse generator -/
 
-/-- The generator of the reverse-time diffusion at level `(c, s)` with linear coefficient `a`
-and squared diffusion coefficient `G`:
-`reverseGenerator μ₀ c s a G f x = ⟪(-a) • x + G • noisyScore μ₀ c s x, ∇ f x⟫ + (G / 2) Δ f x`. -/
+/-- The generator of the reverse-time diffusion at level $`(c, s)` with linear coefficient {lean}`a`
+and squared diffusion coefficient {lean}`G`:
+{lean}`reverseGenerator μ₀ c s a G f x = ⟪(-a) • x + G • noisyScore μ₀ c s x, ∇ f x⟫_ℝ + (G / 2) * Δ f x`.
+-/
 def reverseGenerator (μ₀ : Measure (EuclideanSpace ℝ ι)) (c s a G : ℝ)
     (f : EuclideanSpace ℝ ι → ℝ) (x : EuclideanSpace ℝ ι) : ℝ :=
   ⟪(-a) • x + G • noisyScore μ₀ c s x, ∇ f x⟫_ℝ + (G / 2) * Δ f x
@@ -93,8 +101,8 @@ theorem reverseGenerator_zero (c s a G : ℝ) (f : EuclideanSpace ℝ ι → ℝ
       ⟪(-a) • x, ∇ f x⟫_ℝ + (G / 2) * Δ f x := by
   simp [reverseGenerator, noisyScore_zero]
 
-/-- For a finite data measure and a `C²` test function `f`, the reverse generator applied to `f`
-is continuous. -/
+/-- For a finite data measure and a $`C^2` test function {lean}`f`, the reverse generator applied to
+{lean}`f` is continuous. -/
 theorem continuous_reverseGenerator {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     (c s a G : ℝ) {f : EuclideanSpace ℝ ι → ℝ} (hf : ContDiff ℝ 2 f) :
     Continuous (reverseGenerator μ₀ c s a G f) := by
@@ -110,7 +118,9 @@ theorem continuous_reverseGenerator {μ₀ : Measure (EuclideanSpace ℝ ι)} [I
   exact (((continuous_id.const_smul (-a)).add (hscore.const_smul G)).inner
     (hf.continuous_gradient two_ne_zero)).add (hf.continuous_laplacian.const_mul (G / 2))
 
-/-- If `f` has compact support, then `reverseGenerator μ₀ c s a G f` also has compact support. -/
+/-- If {lean}`f` has compact support, then $`\operatorname{reverseGenerator}(\mu_0, c, s, a, G, f)`
+also has compact support.
+-/
 theorem hasCompactSupport_reverseGenerator (μ₀ : Measure (EuclideanSpace ℝ ι)) (c s a G : ℝ)
     {f : EuclideanSpace ℝ ι → ℝ} (hfc : HasCompactSupport f) :
     HasCompactSupport (reverseGenerator μ₀ c s a G f) := by
@@ -733,14 +743,16 @@ private theorem hasDerivAt_integral_twoTimeLaw_aux
   refine (hF.congr_of_eventuallyEq heq).congr_deriv ?_
   rw [hderiv_eq, integral_timeDeriv_eq_neg_reverseGenerator hsr hv₀ hf hfc hM, hrhs]
 
-/-- **Generator of the reversed path under the two-time law.** Fix a second level `(c₂, s₂)` and
-differentiable parameter paths `c, s : ℝ → ℝ` at `r` with `c r ≠ 0`, `s r ≠ 0`, and
-`(c₂ / c r) ^ 2 * s r ^ 2 < s₂ ^ 2`. For any `C²` compactly supported `f` and almost everywhere
-bounded `g`, the expectation `u ↦ ∫ f(z₁) g(z₂) d(twoTimeLaw μ₀ (c u) (s u) c₂ s₂)(z)` has
-derivative at `r` equal to `-∫ (reverseGenerator μ₀ (c r) (s r) a G f)(z₁) g(z₂)` under the
-two-time law at `r`, where `a = c' / c r` and `G = 2 * (s r * s' - s r ^ 2 * c' / c r)`.
-If `g` fails to be almost everywhere strongly measurable with respect to volume, both integrals
-vanish. -/
+/-- *Generator of the reversed path under the two-time law.* Fix a second level $`(c_2, s_2)` and
+differentiable parameter paths $`c, s : \mathbb{R} \to \mathbb{R}` at {lean}`r` with
+{lean}`c r ≠ 0`, {lean}`s r ≠ 0`, and {lean}`(c₂ / c r) ^ 2 * s r ^ 2 < s₂ ^ 2`. For any $`C^2`
+compactly supported {lean}`f` and almost everywhere bounded {lean}`g`, the expectation
+$`u \mapsto \int f(z_1) g(z_2) \, d(\operatorname{twoTimeLaw}(\mu_0, c(u), s(u), c_2, s_2))(z)` has
+derivative at {lean}`r` equal to
+$`-\int (\operatorname{reverseGenerator}(\mu_0, c(r), s(r), a, G, f))(z_1) g(z_2)` under the
+two-time law at {lean}`r`, where $`a = c' / c(r)` and
+$`G = 2 \cdot (s(r) \cdot s' - s(r)^2 \cdot c' / c(r))`. If {lean}`g` fails to be almost everywhere
+strongly measurable with respect to volume, both integrals vanish. -/
 theorem hasDerivAt_integral_twoTimeLaw {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c s : ℝ → ℝ} {c' s' r c₂ s₂ M : ℝ}
     (hc : HasDerivAt c c' r) (hs : HasDerivAt s s' r)
@@ -765,11 +777,13 @@ theorem hasDerivAt_integral_twoTimeLaw {μ₀ : Measure (EuclideanSpace ℝ ι)}
     rw [hrhs0, neg_zero]
     exact (hasDerivAt_const r (0 : ℝ)).congr_of_eventuallyEq heq
 
-/-- **Weak reverse-time Fokker–Planck equation.** For any `C²` compactly supported `f` and
-differentiable paths `c, s : ℝ → ℝ` at `r` with `c r ≠ 0` and `s r ≠ 0`,
-`u ↦ ∫ f d(μ₀.bind (gaussianKernel (c u) (s u ^ 2)))` has derivative at `r` equal to
-`-∫ reverseGenerator μ₀ (c r) (s r) a G f d(μ₀.bind (gaussianKernel (c r) (s r ^ 2)))`, where
-`a = c' / c r` and `G = 2 * (s r * s' - s r ^ 2 * c' / c r)`. -/
+/-- *Weak reverse-time Fokker–Planck equation.* For any $`C^2` compactly supported {lean}`f` and
+differentiable paths $`c, s : \mathbb{R} \to \mathbb{R}` at {lean}`r` with {lean}`c r ≠ 0` and
+{lean}`s r ≠ 0`,
+$`u \mapsto \int f \, d(\operatorname{bind}(\mu_0, \operatorname{gaussianKernel}(c(u), s(u)^2)))`
+has derivative at {lean}`r` equal to
+$`-\int \operatorname{reverseGenerator}(\mu_0, c(r), s(r), a, G, f) \, d(\operatorname{bind}(\mu_0, \operatorname{gaussianKernel}(c(r), s(r)^2)))`,
+where $`a = c' / c(r)` and $`G = 2 \cdot (s(r) \cdot s' - s(r)^2 \cdot c' / c(r))`. -/
 theorem hasDerivAt_integral_bind_gaussianKernel
     {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c s : ℝ → ℝ} {c' s' r : ℝ}
@@ -824,11 +838,13 @@ private theorem trace_fderiv_reverseFlux {μ₀ : Measure (EuclideanSpace ℝ ι
     LinearMap.trace_id, LinearMap.trace_smulRight, ← hΔ, ContinuousLinearMap.coe_coe, hgrad,
     finrank_euclideanSpace, smul_eq_mul, mul_comm (p y)]
 
-/-- **Classical reverse-time Fokker–Planck equation in divergence form.** When `c` and `s` have
-derivatives `c'` and `s'` at `r := T - u` and `c r ≠ 0` and `s r ≠ 0`, the time-reversed density
-`t ↦ smoothedDensity μ₀ (c (T - t)) (s (T - t)) y` satisfies at `u` the divergence-form PDE
-`∂_t q = -∇·(q ((-a) y + G ∇ log q)) + (G / 2) Δ q`, where `a = c' / c r`,
-`G = 2 * (s r * s' - s r ^ 2 * c' / c r)`, and the divergence is the trace of `fderiv`. -/
+/-- *Classical reverse-time Fokker–Planck equation in divergence form.* When {lean}`c` and {lean}`s`
+have derivatives {lean}`c'` and {lean}`s'` at $`r := T - u` and $`c r \ne 0` and $`s r \ne 0`, the
+time-reversed density $`t \mapsto \operatorname{smoothedDensity}(\mu_0, c(T - t), s(T - t), y)`
+satisfies at {lean}`u` the divergence-form PDE
+$`\partial_t q = -\nabla \cdot (q ((-a) y + G \nabla \log q)) + (G / 2) \Delta q`, where
+$`a = c' / c(r)`, $`G = 2 \cdot (s(r) \cdot s' - s(r)^2 \cdot c' / c(r))`, and the divergence is the
+trace of {name}`fderiv`. -/
 theorem hasDerivAt_smoothedDensity_path_reverse
     {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c s : ℝ → ℝ} {c' s' T u : ℝ}

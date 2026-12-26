@@ -9,14 +9,17 @@ public import Mathlib.Analysis.Subadditive
 public import Mathlib.Data.ENat.Basic
 public import Mathlib.MeasureTheory.Measure.Real
 import Mathlib.Analysis.SpecificLimits.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Geometric tails for extended-natural times
 
 For an extended-natural time with submultiplicative tail probabilities,
-`MeasureTheory.Measure.measureReal_natCast_mul_lt_le_pow_of_submultiplicative`
+{forward}`MeasureTheory.Measure.measureReal_natCast_mul_lt_le_pow_of_submultiplicative`
 bounds the tail at multiples of a fixed time by powers of the failure probability at that time.
-`MeasureTheory.Measure.ae_lt_top_iff_of_submultiplicative_tail` then characterizes
+{forward}`MeasureTheory.Measure.ae_lt_top_iff_of_submultiplicative_tail` then characterizes
 almost-sure finiteness by positive probability of lying below some finite bound.
 -/
 
@@ -31,8 +34,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] (μ : Measure Ω) [IsProbabilityMeasu
   {T : Ω → ℕ∞}
 
 /-- For a time with submultiplicative tail probabilities, the probability of exceeding
-`m * t` is bounded by the `m`-th power of the probability of not finishing by `t`,
-provided the event of finishing by `t` is null-measurable. -/
+$`m \cdot t` is bounded by the {lean}`m`-th power of the probability of not finishing by {lean}`t`,
+provided the event of finishing by {lean}`t` is null-measurable. -/
 theorem measureReal_natCast_mul_lt_le_pow_of_submultiplicative
     (htail : Submultiplicative fun n : ℕ ↦ μ.real {ω | (n : ℕ∞) < T ω})
     (m : ℕ) {t : ℕ} (ht : NullMeasurableSet {ω | T ω ≤ (t : ℕ∞)} μ) :

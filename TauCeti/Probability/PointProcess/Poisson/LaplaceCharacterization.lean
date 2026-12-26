@@ -10,6 +10,8 @@ public import TauCeti.Probability.RandomMeasure.LaplaceFunctional
 import TauCeti.Probability.Moments.LaplaceDeterminacy.Multivariate
 import TauCeti.Probability.Distributions.Poisson.Transforms
 
+set_option doc.verso true
+
 /-!
 # The Laplace characterization of Poisson random measures
 
@@ -17,16 +19,16 @@ The exponential Laplace formula forces independent Poisson counts on disjoint me
 sets. No integrality assumption on the random measure is needed. Sets of infinite intensity
 have almost surely infinite counts, rather than a Poisson law with a truncated parameter.
 
-This is the converse direction of the Laplace characterization, used to recognize Poisson
-random measures constructed through their transforms. Disjoint indicator tests give mixed
-moments of negative exponentials. The existing directional Poisson transform
-`mgf_sum_mul_natCast_pi_poissonMeasure` computes the comparison law, and
-`TauCeti.Measure.ext_of_forall_lintegral_prod_exp_neg_pow_eq` identifies the count vector,
-without presupposing that its coordinates are finite or integer-valued.
+This is the converse direction of the Laplace characterization, used to recognize Poisson random
+measures constructed through their transforms. Disjoint indicator tests give mixed moments of
+negative exponentials. The existing directional Poisson transform
+{name (full := TauCeti.Probability.mgf_sum_mul_natCast_pi_poissonMeasure)}`mgf_sum_mul_natCast_pi_poissonMeasure`
+computes the comparison law, and {name}`TauCeti.Measure.ext_of_forall_lintegral_prod_exp_neg_pow_eq`
+identifies the count vector, without presupposing that its coordinates are finite or integer-valued.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 3.9.
 -/
 
@@ -138,10 +140,10 @@ private theorem poisson_counts_identDistrib [IsProbabilityMeasure P]
   intro i _
   ring
 
-/-- **The converse Poisson Laplace characterization.** The exponential formula for all
+/-- *The converse Poisson Laplace characterization.* The exponential formula for all
 nonnegative measurable tests implies independent Poisson counts. Neither integrality of
 realizations nor sigma-finiteness of the intensity is required; on a set of infinite
-intensity, the count is almost surely infinite. The zero test forces `P` to be a probability
+intensity, the count is almost surely infinite. The zero test forces {lean}`P` to be a probability
 measure. -/
 theorem isPoissonRandomMeasure_of_laplaceFunctional (hN : Measurable N)
     (hL : ∀ f : X → ℝ≥0∞, Measurable f → P.laplaceFunctional N f =

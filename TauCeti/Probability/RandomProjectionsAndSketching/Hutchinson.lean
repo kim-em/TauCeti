@@ -8,15 +8,19 @@ module
 public import Mathlib.LinearAlgebra.Matrix.Trace
 public import TauCeti.Probability.Distributions.Rademacher.Basic
 import TauCeti.Probability.Independence.Integration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hutchinson's trace estimator
 
-`integral_hutchinson` shows that the mean of the quadratic form for `A` is `A.trace`
-when the probe has pairwise independent coordinates with law `rademacherMeasure`.
-This unbiasedness identity is the starting point for variance and concentration estimates.
-The proof specializes
-`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_indepFun`.
+{forward (full := TauCeti.Probability.integral_hutchinson)}`integral_hutchinson` shows that the mean
+of the quadratic form for $`A` is {name (full := Matrix.trace)}`trace` of $`A` when the probe has
+pairwise independent coordinates with law
+{forward_lean (ns := TauCeti.Probability)}`rademacherMeasure`. This unbiasedness identity is the
+starting point for variance and concentration estimates. The proof specializes
+{name}`TauCeti.integral_star_dotProduct_mulVec_eq_sum_diag_of_pairwise_indepFun`.
 
 ## References
 
@@ -30,10 +34,10 @@ open MeasureTheory ProbabilityTheory Matrix
 
 namespace TauCeti.Probability
 
-/-- Hutchinson’s trace estimator is unbiased: if the coordinates of `z` have law
-`rademacherMeasure` and are pairwise independent, the integral of the quadratic form for `A`
-equals `A.trace` (Avron–Toledo, Lemma 1, stated there for symmetric matrices).
-No symmetry of `A` is needed here. -/
+/-- Hutchinson’s trace estimator is unbiased: if the coordinates of {lean}`z` have law
+{name}`rademacherMeasure` and are pairwise independent, the integral of the quadratic form for
+{lean}`A` equals {lean}`A.trace` (Avron–Toledo, Lemma 1, stated there for symmetric matrices). No
+symmetry of {lean}`A` is needed here. -/
 theorem integral_hutchinson {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι]
     {μ : Measure Ω} {z : Ω → ι → ℝ}
     (hz : ∀ i, HasLaw (fun ω ↦ z ω i) rademacherMeasure μ)

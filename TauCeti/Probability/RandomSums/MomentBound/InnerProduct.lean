@@ -12,27 +12,31 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.Comp
 import TauCeti.MeasureTheory.Function.LpSeminorm.Lintegral
 import TauCeti.MeasureTheory.Integral.MinkowskiIntegral
 import TauCeti.Probability.Distributions.Gaussian.OrthogonalSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moment multipliers for random sums in inner-product spaces
 
-Fix a σ-finite measure `ν` on `𝕜 = ℝ` or `ℂ`, and compare moments of random sums
-`∑ i, z i • x i` under the product measure `Measure.pi (fun _ ↦ ν)` on the coefficients `z`, as in
-`TauCeti.MomentBound`. For a probability measure `ν` the coefficients are independent with law
-`ν`.
+Fix a σ-finite measure $`\nu` on $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}`, and compare moments of
+random sums $`\sum_i z(i) \cdot x(i)` under the product measure
+{name}`MeasureTheory.Measure.pi` of copies of $`\nu` on the coefficients $`z`, as in
+{name}`TauCeti.MomentBound`. For a probability measure $`\nu` the coefficients are independent with
+law $`\nu`.
 
-For `0 < p ≤ q < ∞`, the admissible multipliers on a nonzero inner-product space are exactly
-those of the scalar field (`TauCeti.momentBound_innerProduct_iff`). Testing a sum against a
-standard Gaussian vector `g` on the finite-dimensional span of the family turns
-`‖∑ i, z i • x i‖ ^ q` into a constant times the `q`-th moment of the scalar sum
-`∑ i, z i • ⟪g, x i⟫`. The scalar comparison applies for each fixed `g`, and Minkowski's integral
-inequality at exponent `q / p ≥ 1` moves the moment in `g` inside the `p`-th moment in `z`
-(`TauCeti.lintegral_rpow_le_of_lintegral_rpow_eq_mul`). The converse direction is
-`TauCeti.MomentBound.scalar`.
+For $`0 < p \le q < \infty`, the admissible multipliers on a nonzero inner-product space are exactly
+those of the scalar field ({forward}`TauCeti.momentBound_innerProduct_iff`). Testing a sum against a
+standard Gaussian vector $`g` on the finite-dimensional span of the family turns
+$`\left\lVert \sum_i z(i) \cdot x(i) \right\rVert^q` into a constant times the $`q`-th moment of the
+scalar sum $`\sum_i z(i) \cdot \langle g, x(i) \rangle`. The scalar comparison applies for each
+fixed $`g`, and Minkowski's integral inequality at exponent $`q / p \ge 1` moves the moment in $`g`
+inside the $`p`-th moment in $`z` ({name}`TauCeti.lintegral_rpow_le_of_lintegral_rpow_eq_mul`). The
+converse direction is {name}`TauCeti.MomentBound.scalar`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Notes to §6.2, pp. 48–49.
 -/
 
@@ -87,8 +91,9 @@ private theorem eLpNorm_sum_smul_le_of_forall_scalar_euclidean
     hp.ne' hp' hq0 hq K).1 (hK _)
 
 /-- In an inner-product space, a moment comparison for random sums under the product measure
-`Measure.pi (fun _ ↦ ν)` that holds for every scalar family indexed by `ι` holds for every family
-of vectors indexed by `ι`, with the same constant. Here `0 < p ≤ q < ∞` and `ν` is σ-finite. -/
+{lean}`Measure.pi (fun _ : ι ↦ ν)` that holds for every scalar family indexed by {lean}`ι` holds
+for every family of vectors indexed by {lean}`ι`, with the same constant. Here
+$`0 < p \le q < \infty` and {lean}`ν` is σ-finite. -/
 theorem eLpNorm_sum_smul_le_mul_eLpNorm_of_forall_scalar
     {H ι : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [Fintype ι]
     (ν : Measure 𝕜) [SigmaFinite ν] {p q : ℝ≥0∞} (hp : 0 < p) (hpq : p ≤ q) (hq : q ≠ ∞)
@@ -114,10 +119,10 @@ theorem eLpNorm_sum_smul_le_mul_eLpNorm_of_forall_scalar
   rw [heq, heq]
   exact eLpNorm_sum_smul_le_of_forall_scalar_euclidean ν hp hpq hq hK y
 
-/-- On a nonzero inner-product space, the admissible multipliers for moment comparisons of
-random sums under the product measure `Measure.pi (fun _ ↦ ν)` are exactly those for scalar-valued
-sums with the same coefficient measure `ν`, whenever `0 < p ≤ q < ∞`. For a probability measure
-`ν` the coefficients are independent with law `ν`. -/
+/-- On a nonzero inner-product space, the admissible multipliers for moment comparisons of random
+sums under the product measure {name}`Measure.pi` of copies of {lean}`ν` are exactly those for
+scalar-valued sums with the same coefficient measure {lean}`ν`, whenever $`0 < p \le q < \infty`.
+For a probability measure {lean}`ν` the coefficients are independent with law {lean}`ν`. -/
 theorem momentBound_innerProduct_iff {ν : Measure 𝕜} [SigmaFinite ν] {H : Type*}
     [NormedAddCommGroup H] [InnerProductSpace 𝕜 H] [Nontrivial H] {p q : ℝ≥0∞} (hp : 0 < p)
     (hpq : p ≤ q) (hq : q ≠ ∞) (K : ℝ≥0) :

@@ -9,17 +9,20 @@ public import TauCeti.Probability.Renewal.LocalBound
 public import TauCeti.Probability.Renewal.Translate.Basic
 public import TauCeti.MeasureTheory.Measure.Tight.ExponentialWeight
 
+set_option doc.verso true
+
 /-!
 # Bounds on translated renewal measures
 
-The renewal measure, regarded as a measure on the real line and translated by `-t`, has
+The renewal measure, regarded as a measure on the real line and translated by $`-t`, has
 uniformly bounded mass on intervals of a fixed length. Exponential weighting therefore gives
 uniformly bounded, tight families of finite measures. These bounds supply compactness for
 translated renewal measures without any moment or nonlattice assumption.
 
-The renewal estimate used here is `Measure.renewalMeasure_Icc_add_le` from the local-renewal-bound
-formalization. The compactness argument follows Feller, *An Introduction to Probability Theory
-and Its Applications*, vol. II, second edition, Chapter XI.
+The renewal estimate used here is
+{name (full := MeasureTheory.Measure.renewalMeasure_Icc_add_le)}`Measure.renewalMeasure_Icc_add_le`
+from the local-renewal-bound formalization. The compactness argument follows Feller, *An
+Introduction to Probability Theory and Its Applications*, vol. II, second edition, Chapter XI.
 -/
 
 public section

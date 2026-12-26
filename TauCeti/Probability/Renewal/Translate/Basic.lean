@@ -7,23 +7,27 @@ module
 
 public import TauCeti.Probability.Renewal.Measure
 public import Mathlib.MeasureTheory.Group.Convolution
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Translated renewal measures
 
-The renewal measure `U` of a measure `F` on `ℝ≥0`, regarded as a measure on the real line and
-translated by `-t`, is the measure `Uₜ = U.map (s ↦ s - t)`. It sees the renewals near time `t`.
-The renewal equation `U = δ₀ + F ∗ U` translates to `Uₜ = δ_{-t} + F ∗ Uₜ`.
+The renewal measure $`U` of a measure $`F` on $`\mathbb{R}\ge0`, regarded as a measure on the real
+line and translated by $`-t`, is the measure $`U_t = U \circ (s \mapsto s - t)^{-1}`, the
+pushforward of $`U` under $`s \mapsto s - t`. It sees the renewals near time $`t`. The renewal
+equation $`U = \delta_0 + F * U` translates to $`U_t = \delta_{-t} + F * U_t`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.translatedRenewalMeasure`: the renewal measure on the real line,
-  translated by `-t`.
+* {forward}`MeasureTheory.Measure.translatedRenewalMeasure`: the renewal measure on the real line,
+  translated by $`-t`.
 
 ## Main results
 
-* `MeasureTheory.Measure.translatedRenewalMeasure_eq_dirac_add_conv`: the translated renewal
-  equation `Uₜ = δ_{-t} + F ∗ Uₜ`.
+* {forward}`MeasureTheory.Measure.translatedRenewalMeasure_eq_dirac_add_conv`: the translated
+  renewal equation $`U_t = \delta_{-t} + F * U_t`.
 -/
 
 public section
@@ -35,7 +39,7 @@ open scoped NNReal
 
 namespace MeasureTheory.Measure
 
-/-- The renewal measure on the real line, translated by `-t`. -/
+/-- The renewal measure on the real line, translated by $`-t`. -/
 def translatedRenewalMeasure (F : Measure ℝ≥0) (t : ℝ) : Measure ℝ :=
   F.renewalMeasure.map fun s : ℝ≥0 ↦ (s : ℝ) - t
 
@@ -50,8 +54,8 @@ theorem translatedRenewalMeasure_apply (F : Measure ℝ≥0) (t : ℝ) {s : Set 
     F.translatedRenewalMeasure t s = F.renewalMeasure ((fun u : ℝ≥0 ↦ (u : ℝ) - t) ⁻¹' s) := by
   exact Measure.map_apply (by fun_prop) hs
 
-/-- The renewal equation `U = δ₀ + μ ∗ U`, translated by `-t` on the real line: the translated
-renewal measure `Uₜ` satisfies `Uₜ = δ_{-t} + μ ∗ Uₜ`. -/
+/-- The renewal equation $`U = \delta_0 + \mu * U`, translated by $`-t` on the real line: the
+translated renewal measure $`U_t` satisfies $`U_t = \delta_{-t} + \mu * U_t`. -/
 theorem translatedRenewalMeasure_eq_dirac_add_conv (μ : Measure ℝ≥0) [SFinite μ] (t : ℝ) :
     μ.translatedRenewalMeasure t =
       dirac (-t) + μ.map ((↑) : ℝ≥0 → ℝ) ∗ μ.translatedRenewalMeasure t := by

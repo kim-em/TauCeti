@@ -8,14 +8,17 @@ module
 public import TauCeti.Probability.Renewal.Bernoulli.Basic
 import TauCeti.MeasureTheory.Measure.Typeclasses.Probability
 
+set_option doc.verso true
+
 /-!
 # Comparing renewal counts with two-point increments
 
-At a threshold `a > 0`, replace every increment at least `a` by `a` and every smaller increment
+At a threshold $`a > 0`, replace every increment at least $`a` by $`a` and every smaller increment
 by zero. The resulting independent increments have the two-point law with success probability
-`P {ω | a ≤ T 0 ω}`. When this probability is positive, the comparison process is nonexplosive
-and its count dominates the original count simultaneously at all times almost surely.
-The comparison retains genuine zero-time arrivals and includes increments equal to the threshold.
+$`P(\{\omega \mid a \le T(0, \omega)\})`. When this probability is positive, the comparison process
+is nonexplosive and its count dominates the original count simultaneously at all times almost
+surely. The comparison retains genuine zero-time arrivals and includes increments equal to the
+threshold.
 
 The explicit binomial cdf bound for the original count follows from the two-point count law.
 A nondegenerate common increment law always admits a strictly positive comparison threshold.
@@ -23,7 +26,7 @@ The comparison can be used to bound renewal-count moments.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025, §5.7, Lemma 5.11.
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025, §5.7, Lemma 5.11.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} (T : ℕ → Ω → ℝ≥0) (a : ℝ≥0)
 
-/-- Replace an increment by `a` if it is at least `a`, and by zero otherwise. -/
+/-- Replace an increment by {lean}`a` if it is at least {lean}`a`, and by zero otherwise. -/
 def thresholdIncrements (n : ℕ) : Ω → ℝ≥0 :=
   (Ici a).indicator (fun _ ↦ a) ∘ T n
 
@@ -69,7 +72,7 @@ theorem _root_.ProbabilityTheory.iIndepFun.thresholdIncrements (hindep : iIndepF
     (fun _ ↦ measurable_const.indicator measurableSet_Ici)
 
 /-- Identically distributed increments give the same two-point law after thresholding, with
-success probability equal to the mass of the closed threshold event `a ≤ T 0`. -/
+success probability equal to the mass of the closed threshold event $`a \le T 0`. -/
 theorem hasLaw_thresholdIncrements [IsProbabilityMeasure P]
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (a : ℝ≥0) (n : ℕ) :
     HasLaw (thresholdIncrements T a n)

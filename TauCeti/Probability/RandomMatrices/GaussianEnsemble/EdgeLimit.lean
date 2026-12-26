@@ -16,23 +16,28 @@ import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.RandomMatrices.GaussianEnsemble.Eigenvalues
 import TauCeti.Probability.RandomMatrix.Wigner.Edge.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge limits of the Gaussian orthogonal and unitary ensembles
 
-The largest eigenvalue of `gaussianEnsemble β N` tends to `2`, the smallest tends to `-2`, and
-the Euclidean operator norm tends to `2`. For `β ≠ 1` the matrix is the GUE matrix, so the
-statements hold for every `β`.
+The largest eigenvalue of {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β N` tends to
+$`2`, the smallest tends to $`-2`, and the Euclidean operator norm tends to $`2`. For $`\beta \ne 1`
+the matrix is the GUE matrix, so the statements hold for every $`\beta`.
 
-Take one array `ω : ℕ × ℕ → ℝ` of independent standard Gaussians, under the product law
-`Measure.infinitePi fun _ ↦ gaussianReal 0 1`. The ensembles built from its `N × N` corners are
-the normalized corners of a single Wigner matrix. Its upper entries are `ω (i, j)` for `β = 1`,
-and `(ω (i, j) + I ω (j, i)) / √2` otherwise. Its diagonal entries are `√2 ω (i, i)` or
-`ω (i, i)`. Distinct upper entries read disjoint pairs of coordinates, so they are independent.
-They share a centred law with second absolute moment `1` and Gaussian moments of every order. The
-edge limit of Wigner matrices therefore applies, and both extreme eigenvalues converge almost
-surely. The operator norm of a Hermitian matrix is the larger of the absolute values of its
-extreme eigenvalues, so it converges almost surely as well.
+Take one array $`\omega : \mathbb{N} \times \mathbb{N} \to \mathbb{R}` of independent standard
+Gaussians, under the product law
+{lean}`MeasureTheory.Measure.infinitePi fun _ : ℕ × ℕ ↦ ProbabilityTheory.gaussianReal 0 1`. The
+ensembles built from its $`N \times N` corners are the normalized corners of a single Wigner matrix.
+Its upper entries are $`\omega (i, j)` for $`\beta = 1`, and
+$`(\omega (i, j) + I \omega (j, i)) / \sqrt{2}` otherwise. Its diagonal entries are
+$`\sqrt{2} \omega (i, i)` or $`\omega (i, i)`. Distinct upper entries read disjoint pairs of
+coordinates, so they are independent. They share a centred law with second absolute moment $`1` and
+Gaussian moments of every order. The edge limit of Wigner matrices therefore applies, and both
+extreme eigenvalues converge almost surely. The operator norm of a Hermitian matrix is the larger of
+the absolute values of its extreme eigenvalues, so it converges almost surely as well.
 
 Almost sure convergence implies convergence in probability. Convergence in probability depends
 only on the law of each array, so it holds for any arrays with independent standard Gaussian
@@ -40,25 +45,25 @@ coordinates, on any probability spaces, with no coupling across sizes.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinitePi`:
-  almost surely, for the corners of one Gaussian array, the largest eigenvalue tends to `2` and
-  the smallest to `-2`.
-* `TauCeti.Probability.ae_tendsto_l2_opNorm_gaussianEnsemble_infinitePi`: almost surely, for the
-  corners of one Gaussian array, the operator norm tends to `2`.
-* `TauCeti.Probability.tendsto_measure_le_abs_eigenvalues₀_zero_gaussianEnsemble_sub_two`,
-  `TauCeti.Probability.tendsto_measure_le_abs_eigenvalues₀_card_sub_one_gaussianEnsemble_add_two`
-  and `TauCeti.Probability.tendsto_measure_le_abs_l2_opNorm_gaussianEnsemble_sub_two`: for arrays
-  with independent standard Gaussian coordinates, the largest eigenvalue tends to `2`, the
-  smallest to `-2` and the operator norm to `2`, in probability.
-* `TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_exists_lt`: the same limit for the
-  largest particle of the Gaussian beta gas at `β = 1` and `β = 2`, which is the largest eigenvalue
-  of the GOE and the GUE.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinitePi`:
+  almost surely, for the corners of one Gaussian array, the largest eigenvalue tends to $`2` and the
+  smallest to $`-2`.
+* {forward}`TauCeti.Probability.ae_tendsto_l2_opNorm_gaussianEnsemble_infinitePi`: almost surely,
+  for the corners of one Gaussian array, the operator norm tends to $`2`.
+* {forward}`TauCeti.Probability.tendsto_measure_le_abs_eigenvalues₀_zero_gaussianEnsemble_sub_two`,
+  {forward}`TauCeti.Probability.tendsto_measure_le_abs_eigenvalues₀_card_sub_one_gaussianEnsemble_add_two`
+  and {forward}`TauCeti.Probability.tendsto_measure_le_abs_l2_opNorm_gaussianEnsemble_sub_two`: for
+  arrays with independent standard Gaussian coordinates, the largest eigenvalue tends to $`2`, the
+  smallest to $`-2` and the operator norm to $`2`, in probability.
+* {forward}`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_exists_lt`: the same limit
+  for the largest particle of the Gaussian beta gas at $`\beta = 1` and $`\beta = 2`, which is the
+  largest eigenvalue of the GOE and the GUE.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.6.
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), Theorem 2.12.
 -/
 
@@ -72,21 +77,21 @@ open scoped Topology NNReal Matrix.Norms.L2Operator
 namespace TauCeti.Probability
 
 /-- The above-diagonal entry of the coupled Wigner matrix, as a function of the pair
-`(ω (i, j), ω (j, i))`. -/
+$`(\omega (i, j), \omega (j, i))`. -/
 private def upperEntry (β : ℕ) (p : ℝ × ℝ) : ℂ :=
   if β = 1 then (p.1 : ℂ) else ((p.1 : ℂ) + Complex.I * p.2) / (Real.sqrt 2 : ℝ)
 
-/-- The diagonal entry of the coupled Wigner matrix, as a function of `ω (i, i)`. -/
+/-- The diagonal entry of the coupled Wigner matrix, as a function of $`\omega (i, i)`. -/
 private def diagEntry (β : ℕ) (x : ℝ) : ℝ :=
   if β = 1 then Real.sqrt 2 * x else x
 
 /-- The upper entries of the Wigner matrix whose corners are the Gaussian ensembles of the
-corners of `ω`. -/
+corners of {lean}`ω`. -/
 private def coupledUpper (β : ℕ) (ij : StrictUpper) (ω : ℕ × ℕ → ℝ) : ℂ :=
   upperEntry β (ω ij.val, ω (ij.val.2, ij.val.1))
 
 /-- The diagonal entries of the Wigner matrix whose corners are the Gaussian ensembles of the
-corners of `ω`. -/
+corners of {lean}`ω`. -/
 private def coupledDiag (β : ℕ) (i : ℕ) (ω : ℕ × ℕ → ℝ) : ℝ :=
   diagEntry β (ω (i, i))
 
@@ -94,8 +99,8 @@ private theorem measurable_upperEntry (β : ℕ) : Measurable (upperEntry β) :=
   unfold upperEntry
   split_ifs <;> fun_prop
 
-/-- The Gaussian ensemble of the `n × n` corner of `ω` is the `n`th normalized corner of the
-coupled Wigner matrix. -/
+/-- The Gaussian ensemble of the $`n \times n` corner of {lean}`ω` is the {lean}`n`th normalized
+corner of the coupled Wigner matrix. -/
 private theorem gaussianEnsemble_corner_eq (β n : ℕ) (ω : ℕ × ℕ → ℝ) :
     gaussianEnsemble β n (fun p ↦ ω (p.1.val, p.2.val)) =
       wignerMatrix (coupledUpper β) (coupledDiag β) n ω := by
@@ -130,8 +135,8 @@ private theorem iIndepFun_coupledUpper (β : ℕ) :
       (measurable_blockSigma_of_mem (Z := fun i (x : ℕ × ℕ → ℝ) ↦ x i)
         (Set.mem_insert_of_mem _ rfl))
 
-/-- Each upper entry of the coupled Wigner matrix has the law of `upperEntry β` under a pair of
-independent standard Gaussians. -/
+/-- Each upper entry of the coupled Wigner matrix has the law of {lean}`upperEntry β` under a pair
+of independent standard Gaussians. -/
 private theorem identDistrib_coupledUpper (β : ℕ) (ij : StrictUpper) :
     IdentDistrib (coupledUpper β ij) (upperEntry β)
       (Measure.infinitePi fun _ : ℕ × ℕ ↦ gaussianReal 0 1)
@@ -143,7 +148,7 @@ private theorem identDistrib_coupledUpper (β : ℕ) (ij : StrictUpper) :
     ⟨by fun_prop, aemeasurable_id, by rw [Measure.infinitePi_map_eval_prod hne, Measure.map_id]⟩
   exact hpair.comp (measurable_upperEntry β)
 
-/-- Each diagonal entry of the coupled Wigner matrix has the law of `diagEntry β` under a
+/-- Each diagonal entry of the coupled Wigner matrix has the law of {lean}`diagEntry β` under a
 standard Gaussian. -/
 private theorem identDistrib_coupledDiag (β : ℕ) (i : ℕ) :
     IdentDistrib (coupledDiag β i) (diagEntry β)
@@ -207,9 +212,10 @@ private theorem memLp_diagEntry (β : ℕ) : MemLp (diagEntry β) 2 (gaussianRea
   · exact (memLp_id_gaussianReal 2).const_mul _
   · exact memLp_id_gaussianReal 2
 
-/-- **Edge limits of the GOE and GUE for the corners of one Gaussian array.** Under the product
-of standard Gaussians on `ℕ × ℕ → ℝ`, almost surely the largest eigenvalue of the Gaussian
-ensemble of the `(n + 1) × (n + 1)` corner tends to `2` and the smallest tends to `-2`. -/
+/-- *Edge limits of the GOE and GUE for the corners of one Gaussian array.* Under the product of
+standard Gaussians on $`\mathbb{N} \times \mathbb{N} \to \mathbb{R}`, almost surely the largest
+eigenvalue of the Gaussian ensemble of the $`(n + 1) \times (n + 1)` corner tends to $`2` and the
+smallest tends to $`-2`. -/
 theorem ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinitePi (β : ℕ) :
     ∀ᵐ (ω : ℕ × ℕ → ℝ) ∂(Measure.infinitePi fun _ : ℕ × ℕ ↦ gaussianReal 0 1),
       Tendsto (fun n : ℕ ↦ (isHermitian_gaussianEnsemble β (n + 1)
@@ -226,9 +232,9 @@ theorem ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinit
   filter_upwards [h] with ω hω
   simpa only [gaussianEnsemble_corner_eq] using hω
 
-/-- **The operator norm of the GOE and GUE for the corners of one Gaussian array.** Under the
-product of standard Gaussians on `ℕ × ℕ → ℝ`, almost surely the Euclidean operator norm of the
-Gaussian ensemble of the `(n + 1) × (n + 1)` corner tends to `2`. -/
+/-- *The operator norm of the GOE and GUE for the corners of one Gaussian array.* Under the product
+of standard Gaussians on $`\mathbb{N} \times \mathbb{N} \to \mathbb{R}`, almost surely the Euclidean
+operator norm of the Gaussian ensemble of the $`(n + 1) \times (n + 1)` corner tends to $`2`. -/
 theorem ae_tendsto_l2_opNorm_gaussianEnsemble_infinitePi (β : ℕ) :
     ∀ᵐ (ω : ℕ × ℕ → ℝ) ∂(Measure.infinitePi fun _ : ℕ × ℕ ↦ gaussianReal 0 1),
       Tendsto (fun n : ℕ ↦ ‖gaussianEnsemble β (n + 1) fun p ↦ ω (p.1.val, p.2.val)‖)
@@ -241,11 +247,12 @@ theorem ae_tendsto_l2_opNorm_gaussianEnsemble_infinitePi (β : ℕ) :
 variable {Ω : ℕ → Type*} {mΩ : ∀ n, MeasurableSpace (Ω n)} {P : ∀ n, Measure (Ω n)}
   {G : ∀ n, Ω n → Fin (n + 1) × Fin (n + 1) → ℝ}
 
-/-- **The largest eigenvalue of the GOE and GUE tends to `2` in probability.** Let `G n` be
-arrays with independent standard Gaussian coordinates, on possibly different probability spaces.
-For every `ε > 0`, the probability that the largest eigenvalue of `gaussianEnsemble β N (G n)`,
-`N = n + 1`, is at distance at least `ε` from `2` tends to `0`. For `β ≠ 1` the matrix is the GUE
-matrix, so this holds for every `β`. -/
+/-- *The largest eigenvalue of the GOE and GUE tends to $`2` in probability.* Let $`G(n)` be arrays
+with independent standard Gaussian coordinates, on possibly different probability spaces. For every
+$`\varepsilon > 0`, the probability that the largest eigenvalue of
+$`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, is at distance at least {lean}`ε`
+from $`2` tends to $`0`. For $`\beta \ne 1` the matrix is the GUE matrix, so this holds for every
+{lean}`β`. -/
 theorem tendsto_measure_le_abs_eigenvalues₀_zero_gaussianEnsemble_sub_two (β : ℕ)
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) (P n)) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n ↦ P n {ω | ε ≤ |(isHermitian_gaussianEnsemble β (n + 1) (G n ω)).eigenvalues₀
@@ -257,10 +264,11 @@ theorem tendsto_measure_le_abs_eigenvalues₀_zero_gaussianEnsemble_sub_two (β 
     ((ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinitePi β).mono
       fun _ h ↦ h.1) hε
 
-/-- **The smallest eigenvalue of the GOE and GUE tends to `-2` in probability.** Let `G n` be
-arrays with independent standard Gaussian coordinates, on possibly different probability spaces.
-For every `ε > 0`, the probability that the smallest eigenvalue of `gaussianEnsemble β N (G n)`,
-`N = n + 1`, is at distance at least `ε` from `-2` tends to `0`. -/
+/-- *The smallest eigenvalue of the GOE and GUE tends to $`-2` in probability.* Let $`G(n)` be
+arrays with independent standard Gaussian coordinates, on possibly different probability spaces. For
+every $`\varepsilon > 0`, the probability that the smallest eigenvalue of
+$`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, is at distance at least {lean}`ε`
+from $`-2` tends to $`0`. -/
 theorem tendsto_measure_le_abs_eigenvalues₀_card_sub_one_gaussianEnsemble_add_two (β : ℕ)
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) (P n)) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n ↦ P n {ω | ε ≤ |(isHermitian_gaussianEnsemble β (n + 1) (G n ω)).eigenvalues₀
@@ -274,10 +282,11 @@ theorem tendsto_measure_le_abs_eigenvalues₀_card_sub_one_gaussianEnsemble_add_
       ((ae_tendsto_eigenvalues₀_zero_and_card_sub_one_gaussianEnsemble_infinitePi β).mono
         fun _ h ↦ h.2) hε
 
-/-- **The operator norm of the GOE and GUE tends to `2` in probability.** Let `G n` be arrays with
+/-- *The operator norm of the GOE and GUE tends to $`2` in probability.* Let $`G(n)` be arrays with
 independent standard Gaussian coordinates, on possibly different probability spaces. For every
-`ε > 0`, the probability that the Euclidean operator norm of `gaussianEnsemble β N (G n)`,
-`N = n + 1`, is at distance at least `ε` from `2` tends to `0`. -/
+$`\varepsilon > 0`, the probability that the Euclidean operator norm of
+$`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, is at distance at least {lean}`ε`
+from $`2` tends to $`0`. -/
 theorem tendsto_measure_le_abs_l2_opNorm_gaussianEnsemble_sub_two (β : ℕ)
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) (P n)) {ε : ℝ} (hε : 0 < ε) :
     Tendsto (fun n ↦ P n {ω | ε ≤ |‖gaussianEnsemble β (n + 1) (G n ω)‖ - 2|}) atTop (𝓝 0) := by
@@ -289,11 +298,12 @@ theorem tendsto_measure_le_abs_l2_opNorm_gaussianEnsemble_sub_two (β : ℕ)
       (ae_tendsto_l2_opNorm_gaussianEnsemble_infinitePi β) hε
 
 open Set in
-/-- **The largest particle of the Gaussian beta gas at `β = 1, 2` tends to the edge.** For `M > 2`,
-the probability that some particle of the `n`-particle Gaussian beta gas at `β = 1` or `β = 2`
-exceeds `M` tends to `0`. The gas is the eigenvalue law of the Gaussian orthogonal or unitary
-ensemble (`TauCeti.Probability.hasLaw_iSup_eigenvalues_gaussianEnsemble`), whose largest eigenvalue
-tends to `2` in probability. -/
+/-- *The largest particle of the Gaussian beta gas at $`\beta = 1, 2` tends to the edge.* For
+$`M > 2`, the probability that some particle of the $`n`-particle Gaussian beta gas at $`\beta = 1`
+or $`\beta = 2` exceeds {lean}`M` tends to $`0`. The gas is the eigenvalue law of the Gaussian
+orthogonal or unitary ensemble
+({name}`TauCeti.Probability.hasLaw_iSup_eigenvalues_gaussianEnsemble`), whose largest eigenvalue
+tends to $`2` in probability. -/
 theorem tendsto_betaGasMeasure_sq_div_two_setOf_exists_lt {β : ℕ} (hβ : β = 1 ∨ β = 2) {M : ℝ}
     (hM : 2 < M) :
     Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2) {y | ∃ j, M < y j}) atTop (𝓝 0) := by

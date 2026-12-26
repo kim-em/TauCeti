@@ -11,6 +11,8 @@ import TauCeti.Analysis.Matrix.SpectralMeasure.ResolventStability
 import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.RandomMatrix.SpectralMeasure.Diagonal
 
+set_option doc.verso true
+
 /-!
 # Diagonal perturbations of Wigner spectral measures
 
@@ -25,7 +27,7 @@ diagonal law from the finite-second-moment off-diagonal hypotheses in the semici
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), proof of Theorem 2.1.
 -/
 
@@ -40,7 +42,7 @@ variable {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ} {n : ℕ}
 
 open scoped Matrix.Norms.Frobenius in
 /-- The transform error from setting the diagonal to zero is bounded by the normalized
-Euclidean norm of the diagonal times `(Im z)⁻²`. -/
+Euclidean norm of the diagonal times $`(\operatorname{Im} z)^{-2}`. -/
 theorem norm_resolventTransform_wignerMatrix_sub_wignerMatrix_zero_le (ω : Ω)
     {z : ℂ} (hz : z.im ≠ 0) :
     ‖resolventTransform ((wignerMatrix ξ η (n + 1) ω).spectralMeasure

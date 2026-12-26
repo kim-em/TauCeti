@@ -11,24 +11,26 @@ public import TauCeti.MeasureTheory.Function.LpSeminorm.Rademacher
 public import TauCeti.Probability.Distributions.Rademacher.Moment
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 
+set_option doc.verso true
+
 /-!
 # Type and cotype estimates for independent symmetric summands
 
 Deterministic Rademacher estimates at a prescribed moment extend, with the same
 constant, to independent symmetric random vectors. The summands need not have
 the same distribution, and one reference summand may have an arbitrary law.
-The sequence norm of their individual seminorms is an `eLpNorm` for counting
+The sequence norm of their individual seminorms is an {name}`MeasureTheory.eLpNorm` for counting
 measure, so the results also cover infinite moments.
 
 The two transfer theorems use the deterministic test at the matching exponent.
-For the second-moment predicates `TauCeti.HasType` and `TauCeti.HasCotype`, moment
-monotonicity gives the type estimate for `1 ≤ p ≤ 2` and the cotype estimate for
-`2 ≤ q ≤ ∞`. No completeness or real scalar structure is needed. In particular,
+For the second-moment predicates {name}`TauCeti.HasType` and {name}`TauCeti.HasCotype`, moment
+monotonicity gives the type estimate for $`1 \le p \le 2` and the cotype estimate for
+$`2 \le q \le \infty`. No completeness or real scalar structure is needed. In particular,
 real signs suffice also for complex-valued summands.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 66–68.
 -/
 
@@ -44,7 +46,7 @@ variable {Ω ι E : Type*} [MeasurableSpace Ω] [Fintype ι]
   {μ : Measure Ω} {Z : ι → Ω → E}
 
 /-- Randomizing independent summands by fresh signs preserves the extended seminorm
-of their sum when all summands except possibly `j` have symmetric laws. This includes
+of their sum when all summands except possibly {lean}`j` have symmetric laws. This includes
 the essential supremum. -/
 theorem rademacherELpNorm_eq_eLpNorm_sum_of_ne (hi : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)
@@ -75,8 +77,8 @@ theorem rademacherELpNorm_eq_eLpNorm_sum (hi : iIndepFun Z μ)
 variable [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
 /-- A deterministic type test at the matching moment transfers to independent
-summands symmetric away from `j`, with the same constant. This includes infinite seminorms and
-the exponent `∞`. -/
+summands symmetric away from {lean}`j`, with the same constant. This includes infinite seminorms and
+the exponent $`\infty`. -/
 theorem eLpNorm_sum_le_of_rademacher_bound (hi : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)
     (hs : ∀ i, i ≠ j → (μ.map (Z i)).IsNegInvariant)
@@ -99,7 +101,7 @@ theorem eLpNorm_sum_le_of_rademacher_bound (hi : iIndepFun Z μ)
       (f := fun ω ↦ WithLp.toLp p (fun i ↦ Z i ω)) hZ)] using hle
 
 /-- A deterministic cotype test at the matching moment transfers to independent
-summands symmetric away from `j`, with the same constant, also at the essential supremum. -/
+summands symmetric away from {lean}`j`, with the same constant, also at the essential supremum. -/
 theorem eLpNorm_count_eLpNorm_le_of_rademacher_bound (hi : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)
     (hs : ∀ i, i ≠ j → (μ.map (Z i)).IsNegInvariant)
@@ -128,9 +130,9 @@ variable {Ω ι E : Type*} [MeasurableSpace Ω] [Fintype ι]
   {μ : Measure Ω} {Z : ι → Ω → E} {C : ℝ≥0}
   [MeasurableSpace ι] [MeasurableSingletonClass ι]
 
-/-- Rademacher type `p`, for `1 ≤ p ≤ 2`, controls the `p`-moment of a sum of
-independent symmetric vectors by the `ℓᵖ` norm of their individual `p`-moments,
-without a change of constant. The reference summand `j` need not be symmetric. -/
+/-- Rademacher type {lean}`p`, for $`1 \le p \le 2`, controls the {lean}`p`-moment of a sum of
+independent symmetric vectors by the $`\mathcal{l}^p` norm of their individual {lean}`p`-moments,
+without a change of constant. The reference summand {lean}`j` need not be symmetric. -/
 theorem HasType.eLpNorm_sum_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
     (h : HasType E p C) (hp : p ≤ 2) (hi : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)
@@ -145,10 +147,10 @@ theorem HasType.eLpNorm_sum_le {p : ℝ≥0∞} [Fact (1 ≤ p)]
       eLpNorm_le_eLpNorm_of_exponent_le hp
     _ ≤ _ := h.eLpNorm_rademacher_le x
 
-/-- Rademacher cotype `q`, for `2 ≤ q ≤ ∞`, controls the `ℓ^q` norm of the
-individual `q`-moments of independent symmetric vectors by the `q`-moment of their
-sum, without a change of constant. The reference summand `j` need not be symmetric.
-No moment finiteness is assumed. -/
+/-- Rademacher cotype {lean}`q`, for $`2 \le q \le \infty`, controls the $`\mathcal{l}^q` norm of
+the individual {lean}`q`-moments of independent symmetric vectors by the {lean}`q`-moment of their
+sum, without a change of constant. The reference summand {lean}`j` need not be symmetric. No moment
+finiteness is assumed. -/
 theorem HasCotype.eLpNorm_count_eLpNorm_le {q : ℝ≥0∞}
     (h : HasCotype E q C) (hq : 2 ≤ q) (hi : iIndepFun Z μ)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ) (j : ι)

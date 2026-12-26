@@ -10,62 +10,72 @@ public import TauCeti.Analysis.PositiveDefinite.CondNegDef
 public import TauCeti.Probability.RandomField.Stationary
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.Probability.RandomField.GaussianField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Properties of semivariograms
 
-Let `Z : G → Ω → ℝ` be an intrinsically stationary field on an additive commutative group `G`,
-with semivariogram `γ(h) = Var(Z h - Z 0) / 2` (`TauCeti.semivariogram`). The increments
-`Z s - Z t` are centred and square integrable with `E (Z s - Z t)² = 2 γ(s - t)`, so
-`v : s ↦ Z s - Z 0` maps `G` into `L²` with `‖v s - v t‖² = 2 γ(s - t)`. It follows from this
-map that `γ` is even and conditionally negative definite and that `√γ` is subadditive.
+Let $`Z : G \to \Omega \to \mathbb{R}` be an intrinsically stationary field on an additive
+commutative group $`G`, with semivariogram $`\gamma(h) = \operatorname{Var}(Z(h) - Z(0)) / 2`
+({name}`TauCeti.semivariogram`). The increments $`Z(s) - Z(t)` are centred and square integrable
+with $`E (Z s - Z t)^2 = 2 \gamma(s - t)`, so $`v : s \mapsto Z s - Z 0` maps $`G` into $`L^2` with
+$`\|v(s) - v(t)\|^2 = 2 \gamma(s - t)`. It follows from this map that $`\gamma` is even and
+conditionally negative definite and that $`\sqrt{\gamma}` is subadditive.
 
-Subadditivity of `√γ` has two separate consequences:
+Subadditivity of $`\sqrt{\gamma}` has two separate consequences:
 
-* on a topological additive group, if `γ` is continuous at `0` then it is continuous;
-* `γ(n • h) ≤ n² γ(h)` for every natural number `n`; hence on a real normed space, if `γ` is
-  bounded on a ball around `0`, then `γ(h) ≤ a ‖h‖² + b` for some constants `a`, `b`.
+* on a topological additive group, if $`\gamma` is continuous at $`0` then it is continuous;
+* $`\gamma(n \cdot h) \le n^2 \gamma(h)` for every natural number $`n`; hence on a real normed
+  space, if $`\gamma` is bounded on a ball around $`0`, then $`\gamma(h) \le a \|h\|^2 + b` for some
+  constants $`a`, $`b`.
 
-The statements above hold over any measure. The variance identity for contrasts
-`∑ aᵢ Z(sᵢ)`, `∑ aᵢ = 0`, is proved instead by polarization of variances, and needs a finite
-measure.
+The statements above hold over any measure. The variance identity for contrasts $`\sum a_i Z(s_i)`,
+$`\sum a_i = 0`, is proved instead by polarization of variances, and needs a finite measure.
 
 ## Main results
 
-* `TauCeti.IsIntrinsicallyStationary.semivariogram_neg`: `γ(-h) = γ(h)`.
-* `TauCeti.IsIntrinsicallyStationary.exists_norm_sub_sq_eq`: there is `v : G → L²(P)` with
-  `‖v s - v t‖² = 2 γ(s - t)`.
-* `TauCeti.IsIntrinsicallyStationary.variance_sum_mul`: over a finite measure,
-  `Var(∑ aᵢ Z(sᵢ)) = -∑ᵢ ∑ⱼ aᵢ aⱼ γ(sᵢ - sⱼ)` whenever `∑ aᵢ = 0`.
-* `TauCeti.IsIntrinsicallyStationary.isCondNegDef_semivariogram`: `γ` is conditionally negative
-  definite.
-* `TauCeti.IsIntrinsicallyStationary.semivariogram_properties`: `γ(0) = 0`, evenness,
+* {forward}`TauCeti.IsIntrinsicallyStationary.semivariogram_neg`: $`\gamma(-h) = \gamma(h)`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.exists_norm_sub_sq_eq`: there is $`v : G \to L^2(P)`
+  with $`\|v(s) - v(t)\|^2 = 2 \gamma(s - t)`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.variance_sum_mul`: over a finite measure,
+  $`\operatorname{Var}(\sum a_i Z(s_i)) = -\sum_i \sum_j a_i a_j \gamma(s_i - s_j)` whenever
+  $`\sum a_i = 0`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.isCondNegDef_semivariogram`: $`\gamma` is
+  conditionally negative definite.
+* {forward}`TauCeti.IsIntrinsicallyStationary.semivariogram_properties`: $`\gamma(0) = 0`, evenness,
   nonnegativity, the contrast-variance identity and conditional negative definiteness, over a
   finite measure.
-* `TauCeti.IsIntrinsicallyStationary.sqrt_semivariogram_add_le`: `√γ(s + t) ≤ √γ(s) + √γ(t)`.
-* `TauCeti.IsIntrinsicallyStationary.abs_semivariogram_add_sub_le`:
-  `|γ(s + h) - γ(s)| ≤ √γ(h) (√γ(s) + √γ(s + h))`, and
-  `TauCeti.IsIntrinsicallyStationary.continuous_semivariogram`: on a topological group, `γ` is
-  continuous if it is continuous at `0`; both together in
-  `TauCeti.IsIntrinsicallyStationary.abs_semivariogram_sub_le`.
-* `TauCeti.IsIntrinsicallyStationary.semivariogram_nsmul_le`: `γ(n • h) ≤ n² γ(h)`, and
-  `TauCeti.IsIntrinsicallyStationary.semivariogram_le_of_forall_norm_lt`: on a real normed space,
-  `γ(h) ≤ M` for `‖h‖ < δ` gives `γ(h) ≤ (2M / δ²) ‖h‖² + 2M` for all `h`; both together in
-  `TauCeti.IsIntrinsicallyStationary.semivariogram_growth`.
-* `TauCeti.exists_isGaussianProcess_semivariogram`: conversely, every even conditionally negative
-  definite `γ` with `γ 0 = 0` is the semivariogram of an intrinsically stationary Gaussian field,
-  realized as the coordinate process on `G → ℝ`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.sqrt_semivariogram_add_le`:
+  $`\sqrt{\gamma}(s + t) \le \sqrt{\gamma}(s) + \sqrt{\gamma}(t)`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.abs_semivariogram_add_sub_le`:
+  $`|\gamma(s + h) - \gamma(s)| \le \sqrt{\gamma}(h) (\sqrt{\gamma}(s) + \sqrt{\gamma}(s + h))`, and
+  {forward}`TauCeti.IsIntrinsicallyStationary.continuous_semivariogram`: on a topological group,
+  $`\gamma` is continuous if it is continuous at $`0`; both together in
+  {forward}`TauCeti.IsIntrinsicallyStationary.abs_semivariogram_sub_le`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.semivariogram_nsmul_le`:
+  $`\gamma(n \cdot h) \le n^2 \gamma(h)`, and
+  {forward}`TauCeti.IsIntrinsicallyStationary.semivariogram_le_of_forall_norm_lt`: on a real normed
+  space, $`\gamma(h) \le M` for $`\|h\| < \delta` gives
+  $`\gamma(h) \le (2M / \delta^2) \|h\|^2 + 2M` for all $`h`; both together in
+  {forward}`TauCeti.IsIntrinsicallyStationary.semivariogram_growth`.
+* {forward}`TauCeti.exists_isGaussianProcess_semivariogram`: conversely, every even conditionally
+  negative definite $`\gamma` with $`\gamma 0 = 0` is the semivariogram of an intrinsically
+  stationary Gaussian field, realized as the coordinate process on $`G \to \mathbb{R}`.
 
-The realization is adapted from `exists_isGaussianProcess_semivariogram` in B. Braams,
-`lean-MSSS`, file `MSSS/RandomFields/Variogram.lean` (<https://github.com/bjbraams/lean-MSSS>).
+The realization is adapted from
+{forward (full := TauCeti.exists_isGaussianProcess_semivariogram)}`exists_isGaussianProcess_semivariogram`
+in B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS), file
+MSSS/RandomFields/Variogram.lean ({url}`https://github.com/bjbraams/lean-MSSS`).
 
 ## References
 
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer Series in Statistics,
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer Series in Statistics,
   Springer, 2010, Proposition 1.2, pp. 8–9.
-* J.-P. Chilès and P. Delfiner, *Geostatistics: Modeling Spatial Uncertainty*, 2nd ed., Wiley,
+* J.-P. Chilès and P. Delfiner, _Geostatistics: Modeling Spatial Uncertainty_, 2nd ed., Wiley,
   2012, p. 59 and (2.9)–(2.11), pp. 63–64.
-* N. Cressie, *Statistics for Spatial Data*, revised ed., Wiley, 1993, §2.5.2, pp. 86–87.
+* N. Cressie, _Statistics for Spatial Data_, revised ed., Wiley, 1993, §2.5.2, pp. 86–87.
 -/
 
 public section
@@ -79,13 +89,13 @@ variable {Ω G : Type*} [MeasurableSpace Ω] [AddCommGroup G] {Z : G → Ω → 
 namespace IsIntrinsicallyStationary
 
 /-- The mean squared increment of an intrinsically stationary field is twice the semivariogram:
-`E (Z s - Z t)² = 2 γ(s - t)`. -/
+$`E (Z s - Z t)^2 = 2 \gamma(s - t)`. -/
 theorem integral_sub_sq (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     ∫ ω, (Z s ω - Z t ω) ^ 2 ∂P = 2 * semivariogram Z P (s - t) := by
   rw [← hZ.variance_sub', variance_of_integral_eq_zero (hZ.memLp_sub' s t).aemeasurable
     (hZ.integral_sub_eq_zero' s t)]
 
-/-- The semivariogram of an intrinsically stationary field is even: `γ(-h) = γ(h)`. -/
+/-- The semivariogram of an intrinsically stationary field is even: $`\gamma(-h) = \gamma(h)`. -/
 theorem semivariogram_neg (hZ : IsIntrinsicallyStationary Z P) (h : G) :
     semivariogram Z P (-h) = semivariogram Z P h := by
   have h1 := hZ.variance_sub' 0 (-h)
@@ -95,8 +105,8 @@ theorem semivariogram_neg (hZ : IsIntrinsicallyStationary Z P) (h : G) :
   simp only [neg_sub] at h2
   linarith
 
-/-- **The semivariogram as a squared distance**: an intrinsically stationary field gives a map
-`v : G → L²(P)`, namely `s ↦ Z s - Z 0`, with `‖v s - v t‖² = 2 γ(s - t)`. -/
+/-- *The semivariogram as a squared distance*: an intrinsically stationary field gives a map
+$`v : G \to L^2(P)`, namely $`s \mapsto Z s - Z 0`, with $`\|v(s) - v(t)\|^2 = 2 \gamma(s - t)`. -/
 theorem exists_norm_sub_sq_eq (hZ : IsIntrinsicallyStationary Z P) :
     ∃ v : G → Lp ℝ 2 P, ∀ s t, ‖v s - v t‖ ^ 2 = 2 * semivariogram Z P (s - t) := by
   refine ⟨fun s ↦ (hZ.memLp_sub' s 0).toLp _, fun s t ↦ ?_⟩
@@ -104,8 +114,9 @@ theorem exists_norm_sub_sq_eq (hZ : IsIntrinsicallyStationary Z P) :
   simp only [Pi.sub_apply, sub_sub_sub_cancel_right, Real.norm_eq_abs, sq_abs]
   exact hZ.integral_sub_sq s t
 
-/-- **Variance of contrasts**: over a finite measure, for an intrinsically stationary field and
-coefficients with `∑ aᵢ = 0`, `Var(∑ aᵢ Z(sᵢ)) = -∑ᵢ ∑ⱼ aᵢ aⱼ γ(sᵢ - sⱼ)`. -/
+/-- *Variance of contrasts*: over a finite measure, for an intrinsically stationary field and
+coefficients with $`\sum a_i = 0`,
+$`\operatorname{Var}(\sum a_i Z(s_i)) = -\sum_i \sum_j a_i a_j \gamma(s_i - s_j)`. -/
 theorem variance_sum_mul [IsFiniteMeasure P] (hZ : IsIntrinsicallyStationary Z P) {ι : Type*}
     [Fintype ι] (a : ι → ℝ) (s : ι → G) (ha : ∑ i, a i = 0) :
     Var[fun ω ↦ ∑ i, a i * Z (s i) ω; P] =
@@ -135,8 +146,9 @@ theorem variance_sum_mul [IsFiniteMeasure P] (hZ : IsIntrinsicallyStationary Z P
     ring
   simp only [e, Finset.sum_sub_distrib, Finset.sum_add_distrib, h1, h2, zero_add, zero_sub]
 
-/-- **Conditional negative definiteness**: the semivariogram of an intrinsically stationary field
-satisfies `∑ᵢ ∑ⱼ cᵢ cⱼ γ(xᵢ - xⱼ) ≤ 0` whenever `∑ cᵢ = 0`, over any measure. -/
+/-- *Conditional negative definiteness*: the semivariogram of an intrinsically stationary field
+satisfies $`\sum_i \sum_j c_i c_j \gamma(x_i - x_j) \le 0` whenever $`\sum c_i = 0`, over any
+measure. -/
 theorem isCondNegDef_semivariogram (hZ : IsIntrinsicallyStationary Z P) :
     IsCondNegDef (semivariogram Z P) := by
   obtain ⟨v, hv⟩ := hZ.exists_norm_sub_sq_eq
@@ -150,9 +162,10 @@ theorem isCondNegDef_semivariogram (hZ : IsIntrinsicallyStationary Z P) :
   simp only [e, ← Finset.mul_sum] at h
   linarith
 
-/-- **Properties of the semivariogram** of an intrinsically stationary field over a finite
-measure: `γ(0) = 0`, `γ(-h) = γ(h) ≥ 0`, and `Var(∑ aᵢ Z(sᵢ)) = -∑ᵢ ∑ⱼ aᵢ aⱼ γ(sᵢ - sⱼ)` for
-coefficients with `∑ aᵢ = 0`; hence `γ` is conditionally negative definite. -/
+/-- *Properties of the semivariogram* of an intrinsically stationary field over a finite measure:
+$`\gamma(0) = 0`, $`\gamma(-h) = \gamma(h) \ge 0`, and
+$`\operatorname{Var}(\sum a_i Z(s_i)) = -\sum_i \sum_j a_i a_j \gamma(s_i - s_j)` for coefficients
+with $`\sum a_i = 0`; hence $`\gamma` is conditionally negative definite. -/
 theorem semivariogram_properties [IsFiniteMeasure P] (hZ : IsIntrinsicallyStationary Z P) :
     semivariogram Z P 0 = 0 ∧ (∀ h, semivariogram Z P (-h) = semivariogram Z P h) ∧
       (∀ h, 0 ≤ semivariogram Z P h) ∧
@@ -163,8 +176,9 @@ theorem semivariogram_properties [IsFiniteMeasure P] (hZ : IsIntrinsicallyStatio
   ⟨semivariogram_zero, hZ.semivariogram_neg, semivariogram_nonneg,
     fun _ a s ha ↦ hZ.variance_sum_mul a s ha, hZ.isCondNegDef_semivariogram⟩
 
-/-- **Subadditivity of `√γ`**: for an intrinsically stationary field,
-`√γ(s + t) ≤ √γ(s) + √γ(t)`, the triangle inequality for the `L²` norm of increments. -/
+/-- *Subadditivity of $`\sqrt{\gamma}`*: for an intrinsically stationary field,
+$`\sqrt{\gamma}(s + t) \le \sqrt{\gamma}(s) + \sqrt{\gamma}(t)`, the triangle inequality for the
+$`L^2` norm of increments. -/
 theorem sqrt_semivariogram_add_le (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     √(semivariogram Z P (s + t)) ≤ √(semivariogram Z P s) + √(semivariogram Z P t) := by
   obtain ⟨v, hv⟩ := hZ.exists_norm_sub_sq_eq
@@ -182,7 +196,8 @@ theorem sqrt_semivariogram_add_le (hZ : IsIntrinsicallyStationary Z P) (s t : G)
   gcongr
   exact (norm_sub_le_norm_sub_add_norm_sub _ (v s) _).trans_eq (add_comm _ _)
 
-/-- For an intrinsically stationary field, `|√γ(s + h) - √γ(s)| ≤ √γ(h)`. -/
+/-- For an intrinsically stationary field,
+$`|\sqrt{\gamma}(s + h) - \sqrt{\gamma}(s)| \le \sqrt{\gamma}(h)`. -/
 theorem abs_sqrt_semivariogram_add_sub_le (hZ : IsIntrinsicallyStationary Z P) (s h : G) :
     |√(semivariogram Z P (s + h)) - √(semivariogram Z P s)| ≤ √(semivariogram Z P h) := by
   have h1 := hZ.sqrt_semivariogram_add_le s h
@@ -190,8 +205,8 @@ theorem abs_sqrt_semivariogram_add_sub_le (hZ : IsIntrinsicallyStationary Z P) (
   rw [add_neg_cancel_right, hZ.semivariogram_neg] at h2
   exact abs_sub_le_iff.2 ⟨by linarith, by linarith⟩
 
-/-- **Continuity estimate for semivariograms**: for an intrinsically stationary field,
-`|γ(s + h) - γ(s)| ≤ √γ(h) (√γ(s) + √γ(s + h))`. -/
+/-- *Continuity estimate for semivariograms*: for an intrinsically stationary field,
+$`|\gamma(s + h) - \gamma(s)| \le \sqrt{\gamma}(h) (\sqrt{\gamma}(s) + \sqrt{\gamma}(s + h))`. -/
 theorem abs_semivariogram_add_sub_le (hZ : IsIntrinsicallyStationary Z P) (s h : G) :
     |semivariogram Z P (s + h) - semivariogram Z P s| ≤
       √(semivariogram Z P h) * (√(semivariogram Z P s) + √(semivariogram Z P (s + h))) := by
@@ -205,8 +220,8 @@ theorem abs_semivariogram_add_sub_le (hZ : IsIntrinsicallyStationary Z P) (s h :
           mul_comm]
     _ ≤ √(semivariogram Z P h) * (b + a) := by gcongr
 
-/-- **Continuity of semivariograms**: on a topological additive group, the semivariogram of an
-intrinsically stationary field is continuous if it is continuous at `0`. -/
+/-- *Continuity of semivariograms*: on a topological additive group, the semivariogram of an
+intrinsically stationary field is continuous if it is continuous at $`0`. -/
 theorem continuous_semivariogram [TopologicalSpace G] [IsTopologicalAddGroup G]
     (hZ : IsIntrinsicallyStationary Z P) (h0 : ContinuousAt (semivariogram Z P) 0) :
     Continuous (semivariogram Z P) := by
@@ -224,9 +239,10 @@ theorem continuous_semivariogram [TopologicalSpace G] [IsTopologicalAddGroup G]
   exact (hZ.abs_semivariogram_add_sub_le s h).trans
     (mul_le_mul_of_nonneg_left (by linarith) (Real.sqrt_nonneg _))
 
-/-- **Continuity of semivariograms**: for an intrinsically stationary field on a topological
-additive group, `|γ(s + h) - γ(s)| ≤ √γ(h) (√γ(s) + √γ(s + h))`, so `γ` is continuous if it is
-continuous at `0`. -/
+/-- *Continuity of semivariograms*: for an intrinsically stationary field on a topological additive
+group,
+$`|\gamma(s + h) - \gamma(s)| \le \sqrt{\gamma}(h) (\sqrt{\gamma}(s) + \sqrt{\gamma}(s + h))`, so
+$`\gamma` is continuous if it is continuous at $`0`. -/
 theorem abs_semivariogram_sub_le [TopologicalSpace G] [IsTopologicalAddGroup G]
     (hZ : IsIntrinsicallyStationary Z P) :
     (∀ s h, |semivariogram Z P (s + h) - semivariogram Z P s| ≤
@@ -234,7 +250,7 @@ theorem abs_semivariogram_sub_le [TopologicalSpace G] [IsTopologicalAddGroup G]
     (ContinuousAt (semivariogram Z P) 0 → Continuous (semivariogram Z P)) :=
   ⟨hZ.abs_semivariogram_add_sub_le, hZ.continuous_semivariogram⟩
 
-/-- For an intrinsically stationary field, `√γ(n • h) ≤ n √γ(h)`. -/
+/-- For an intrinsically stationary field, $`\sqrt{\gamma}(n \cdot h) \le n \sqrt{\gamma}(h)`. -/
 theorem sqrt_semivariogram_nsmul_le (hZ : IsIntrinsicallyStationary Z P) (n : ℕ) (h : G) :
     √(semivariogram Z P (n • h)) ≤ n * √(semivariogram Z P h) := by
   induction n with
@@ -243,7 +259,8 @@ theorem sqrt_semivariogram_nsmul_le (hZ : IsIntrinsicallyStationary Z P) (n : �
     rw [succ_nsmul, Nat.cast_succ, add_one_mul]
     exact (hZ.sqrt_semivariogram_add_le _ _).trans (by gcongr)
 
-/-- **Growth along multiples**: for an intrinsically stationary field, `γ(n • h) ≤ n² γ(h)`. -/
+/-- *Growth along multiples*: for an intrinsically stationary field,
+$`\gamma(n \cdot h) \le n^2 \gamma(h)`. -/
 theorem semivariogram_nsmul_le (hZ : IsIntrinsicallyStationary Z P) (n : ℕ) (h : G) :
     semivariogram Z P (n • h) ≤ (n : ℝ) ^ 2 * semivariogram Z P h := by
   have key := hZ.sqrt_semivariogram_nsmul_le n h
@@ -257,9 +274,9 @@ variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E] {Z : E → �
 
 namespace IsIntrinsicallyStationary
 
-/-- **Quadratic growth of semivariograms**: on a real normed space, if the semivariogram of an
-intrinsically stationary field is at most `M` on the ball `‖h‖ < δ`, `δ > 0`, then
-`γ(h) ≤ (2M / δ²) ‖h‖² + 2M` for every `h`. -/
+/-- *Quadratic growth of semivariograms*: on a real normed space, if the semivariogram of an
+intrinsically stationary field is at most {lean}`M` on the ball $`\|h\| < \delta`, $`\delta > 0`,
+then $`\gamma(h) \le (2M / \delta^2) \|h\|^2 + 2M` for every {lean}`h`. -/
 theorem semivariogram_le_of_forall_norm_lt (hZ : IsIntrinsicallyStationary Z P) {δ M : ℝ}
     (hδ : 0 < δ) (hM : ∀ h, ‖h‖ < δ → semivariogram Z P h ≤ M) (h : E) :
     semivariogram Z P h ≤ 2 * M / δ ^ 2 * ‖h‖ ^ 2 + 2 * M := by
@@ -287,9 +304,9 @@ theorem semivariogram_le_of_forall_norm_lt (hZ : IsIntrinsicallyStationary Z P) 
     _ ≤ (2 * (‖h‖ / δ) ^ 2 + 2) * M := by gcongr
     _ = 2 * M / δ ^ 2 * ‖h‖ ^ 2 + 2 * M := by ring
 
-/-- **Growth of semivariograms**: for an intrinsically stationary field on a real normed space,
-`γ(n • h) ≤ n² γ(h)`, and if `γ` is bounded on a ball around `0` then there are `a, b ≥ 0`
-with `γ(h) ≤ a ‖h‖² + b` for every `h`. -/
+/-- *Growth of semivariograms*: for an intrinsically stationary field on a real normed space,
+$`\gamma(n \cdot h) \le n^2 \gamma(h)`, and if $`\gamma` is bounded on a ball around $`0` then there
+are $`a, b \ge 0` with $`\gamma(h) \le a \|h\|^2 + b` for every $`h`. -/
 theorem semivariogram_growth (hZ : IsIntrinsicallyStationary Z P) :
     (∀ (n : ℕ) h, semivariogram Z P (n • h) ≤ (n : ℝ) ^ 2 * semivariogram Z P h) ∧
     ((∃ δ > 0, ∃ M, ∀ h, ‖h‖ < δ → semivariogram Z P h ≤ M) →
@@ -303,10 +320,10 @@ end IsIntrinsicallyStationary
 
 end Growth
 
-/-- **Realization of semivariograms**: every even conditionally negative definite `γ` on an
-additive commutative group `G` with `γ 0 = 0` is a semivariogram. Under some probability measure
-on `G → ℝ` the coordinate process is a Gaussian, intrinsically stationary field with
-semivariogram `γ`. -/
+/-- *Realization of semivariograms*: every even conditionally negative definite {lean}`γ` on an
+additive commutative group {lean}`G` with {lean}`γ 0 = 0` is a semivariogram. Under some probability
+measure on $`G \to \mathbb{R}` the coordinate process is a Gaussian, intrinsically stationary field
+with semivariogram {lean}`γ`. -/
 theorem exists_isGaussianProcess_semivariogram {γ : G → ℝ} (h0 : γ 0 = 0)
     (hcnd : IsCondNegDef γ) (heven : Function.Even γ) :
     ∃ P : Measure (G → ℝ), IsProbabilityMeasure P ∧

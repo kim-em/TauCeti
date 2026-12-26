@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Process.SuccessiveVisits
 public import TauCeti.Probability.Renewal.Count
 
+set_option doc.verso true
+
 /-!
 # Visits as renewals of return gaps
 
@@ -28,7 +30,7 @@ namespace TauCeti.Probability
 
 variable {Ω α : Type*} {X : ℕ → Ω → α} {a : α} {ω : Ω}
 
-/-- Return-gap renewals count visits in times `1, …, n`, not the visit at time zero.
+/-- Return-gap renewals count visits in times $`1, \ldots, n`, not the visit at time zero.
 Both endpoints are therefore consistent with the positive first-return convention. -/
 @[simp]
 theorem renewalCountNat_returnGap (hω : {n | X n ω = a}.Infinite) (h0 : X 0 ω = a)

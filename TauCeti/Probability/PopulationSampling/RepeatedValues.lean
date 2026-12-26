@@ -11,68 +11,76 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.Logic.Function.Update
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.Probability.PopulationSampling.Discrepancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling discrepancy for populations with a repeated value
 
-Draw a sample of size `m = |ι|` from a deterministic population `x : κ → α` of size `n = |κ|`,
-once without and once with replacement. Write `p = n.descFactorial m / n ^ m` for the probability
-that a uniform index map `ι → κ` is injective and `t = m.descFactorial 2 / n.descFactorial 2`.
-For a population of distinct values, `m ≤ n` and a measurable all-distinct event, the largest
-event excess between the two laws is the collision probability `1 - p`
-(`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq`).
+Draw a sample of size $`m = |\iota|` from a deterministic population $`x : \kappa \to \alpha` of
+size $`n = |\kappa|`, once without and once with replacement. Write
+$`p = \operatorname{descFactorial}(n, m) / n^m` for the probability that a uniform index map
+$`\iota \to \kappa` is injective and
+$`t = \operatorname{descFactorial}(m, 2) / \operatorname{descFactorial}(n, 2)`. For a population of
+distinct values, $`m \le n` and a measurable all-distinct event, the largest event excess between
+the two laws is the collision probability $`1 - p`
+({name (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq`).
 
-This file shows that a population with a repeated value does strictly better once `2 ≤ m`.
-If `x a = x b` for distinct `a b : κ`, both sampling laws of `x` are pushforwards of those of the
-one-pair population `Function.update id b a`, whose exact excess is `1 - p - t * min p (1 - p)`.
-Hence the excess of a non-injective population is at most `1 - p - t * min p (1 - p)` in either
-direction, for every value space `α` and every sample size (when `m > n`, sampling without
-replacement is the zero measure and the bound reads `1`). For `2 ≤ m ≤ n` this is strictly below
-`1 - p`, so for `2 ≤ m ≤ n` and a measurable all-distinct event exactly the injective populations
-attain the collision probability. For `m ≤ 1` the two sampling laws coincide for every population
-(`sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton`).
+This file shows that a population with a repeated value does strictly better once $`2 \le m`. If
+$`x(a) = x(b)` for distinct $`a b : \kappa`, both sampling laws of $`x` are pushforwards of those of
+the one-pair population {name}`Function.update` of $`\operatorname{id}` at $`b` with value $`a`,
+whose exact excess is {forward_lean}`1 - p - t * min p (1 - p)`. Hence the excess of a non-injective
+population is at most {forward_lean}`1 - p - t * min p (1 - p)` in either direction, for every value
+space $`\alpha` and every sample size (when $`m > n`, sampling without replacement is the zero
+measure and the bound reads $`1`). For $`2 \le m \le n` this is strictly below $`1 - p`, so for
+$`2 \le m \le n` and a measurable all-distinct event exactly the injective populations attain the
+collision probability. For $`m \le 1` the two sampling laws coincide for every population
+({name (full := TauCeti.Probability.sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton)}`sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton`).
 
-For `m ≤ n` and measurable singletons, if dropping one index leaves distinct labels and its label
-occurs elsewhere, the original population has forward event excess `1 - p - t * min p (1 - p)`
-and twice that extended total variation distance.
+For $`m \le n` and measurable singletons, if dropping one index leaves distinct labels and its label
+occurs elsewhere, the original population has forward event excess
+{forward_lean}`1 - p - t * min p (1 - p)` and twice that extended total variation distance.
 
 ## Main statements
 
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_pair`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair`, and
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair`: the exact event
-  excess and both total variation distances for `m ≤ n` with precisely one pair of equal labels;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective`,
-  `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective`: the
-  repeated-value bound on the largest event excess, in both directions;
-* `sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective`,
-  `sampleWithReplacement_le_sampleWithoutReplacement_dirac_add_of_not_injective`: its eventwise
-  form;
-* `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective`: its total
-  variation form;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective`,
-  `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_lt_of_not_injective`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective`: for
-  `2 ≤ m`, the forward excess (and for `2 ≤ m ≤ n`, the reverse excess) and total variation
-  distances of a non-injective population are strictly below the collision values;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective`,
-  `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective`: for
-  `2 ≤ m ≤ n` and a measurable all-distinct event, the collision values are attained in either
-  direction exactly by injective populations;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`,
-  `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective_of_singletons`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`:
-  the same characterizations under `[MeasurableSingletonClass α]` without an explicit measurability
-  hypothesis.
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_pair)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_pair`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair`,
+  and
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair`:
+  the exact event excess and both total variation distances for $`m \le n` with precisely one pair
+  of equal labels;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective`:
+  the repeated-value bound on the largest event excess, in both directions;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective)}`sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_le_sampleWithoutReplacement_dirac_add_of_not_injective)}`sampleWithReplacement_le_sampleWithoutReplacement_dirac_add_of_not_injective`:
+  its eventwise form;
+* {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective`:
+  its total variation form;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_lt_of_not_injective)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_lt_of_not_injective`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective`:
+  for $`2 \le m`, the forward excess (and for $`2 \le m \le n`, the reverse excess) and total
+  variation distances of a non-injective population are strictly below the collision values;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective`:
+  for $`2 \le m \le n` and a measurable all-distinct event, the collision values are attained in
+  either direction exactly by injective populations;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective_of_singletons)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective_of_singletons)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective_of_singletons`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons`:
+  the same characterizations under {name}`MeasurableSingletonClass` on α without an explicit
+  measurability hypothesis.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 -/
 
@@ -88,10 +96,12 @@ namespace TauCeti.Probability
 variable {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
   [MeasurableSpace α] {x : κ → α}
 
-/-- For distinct indices `a ≠ b` with `x a = x b` and `x` injective on `{b}ᶜ`, the largest
-excess of sampling without replacement over sampling with replacement is
-`ENNReal.ofReal (1 - p - t * min p (1 - p))` when singletons are measurable and `|ι| ≤ |κ|`.
-Here `p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and `t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- For distinct indices $`a \ne b` with {lean}`x a = x b` and {lean}`x` injective on
+{lean}`({b}ᶜ : Set κ)`, the largest excess of sampling without replacement over sampling with
+replacement is {forward_lean}`ENNReal.ofReal (1 - p - t * min p (1 - p))` when singletons are
+measurable and $`|\iota| \le |\kappa|`. Here
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_pair
     [MeasurableSingletonClass α] {a b : κ} (hab : a ≠ b) (hxab : x a = x b)
     (hx : Set.InjOn x {b}ᶜ)
@@ -121,10 +131,12 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_
     iSup_samplePopulation_dirac_comp_sub_eq _ _ q hg,
     iSup_samplePopulation_dirac_comp_sub_eq _ _ q hv]
 
-/-- For distinct indices `a ≠ b` with `x a = x b` and `x` injective on `{b}ᶜ`, the extended
-total variation distance is `2 * ENNReal.ofReal (1 - p - t * min p (1 - p))` when singletons
-are measurable and `|ι| ≤ |κ|`. Here `p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and
-`t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- For distinct indices $`a \ne b` with {lean}`x a = x b` and {lean}`x` injective on
+{lean}`({b}ᶜ : Set κ)`, the extended total variation distance is
+{forward_lean}`2 * ENNReal.ofReal (1 - p - t * min p (1 - p))` when singletons are measurable and
+$`|\iota| \le |\kappa|`. Here
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair
     [MeasurableSingletonClass α] {a b : κ} (hab : a ≠ b) (hxab : x a = x b)
     (hx : Set.InjOn x {b}ᶜ)
@@ -143,10 +155,12 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_p
   rw [etvDist_eq_two_mul_iSup_sub (by rw [measure_univ, measure_univ]),
     iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_one_pair hab hxab hx hmn]
 
-/-- For distinct indices `a ≠ b` with `x a = x b` and `x` injective on `{b}ᶜ`, the real
-total variation distance is `2 * (1 - p - t * min p (1 - p))` when singletons
-are measurable and `|ι| ≤ |κ|`. Here `p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and
-`t = |ι|.descFactorial 2 / |κ|.descFactorial 2`. -/
+/-- For distinct indices $`a \ne b` with {lean}`x a = x b` and {lean}`x` injective on
+{lean}`({b}ᶜ : Set κ)`, the real total variation distance is
+{forward_lean}`2 * (1 - p - t * min p (1 - p))` when singletons are measurable and
+$`|\iota| \le |\kappa|`. Here
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pair
     [MeasurableSingletonClass α] {a b : κ} (hab : a ≠ b) (hxab : x a = x b)
     (hx : Set.InjOn x {b}ᶜ)
@@ -165,11 +179,12 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_one_pa
 
 section Bound
 
-/-- **The repeated-value bound, excess form.** If the deterministic population `x : κ → α` repeats
-a value, the largest event excess of sampling `x` without replacement over sampling it with
-replacement is at most `1 - p - t * min p (1 - p)`, where
-`p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and `t = |ι|.descFactorial 2 / |κ|.descFactorial 2`.
-No assumption on the value space `α` or on the sample size is needed. -/
+/-- *The repeated-value bound, excess form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, the largest event excess of sampling {lean}`x` without
+replacement over sampling it with replacement is at most {forward_lean}`1 - p - t * min p (1 - p)`,
+where $`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. No
+assumption on the value space {lean}`α` or on the sample size is needed. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective
     (hx : ¬ Injective x) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -187,11 +202,13 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_
       (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_update_id_eq hab hmn).le
   · simp [sampleWithoutReplacement_eq_zero_of_card_lt hnm]
 
-/-- **The repeated-value bound, reversed excess form.** If the deterministic population
-`x : κ → α` repeats a value, the largest event excess of sampling `x` with replacement over
-sampling it without replacement is at most `1 - p - t * min p (1 - p)`, where
-`p = |κ|.descFactorial |ι| / |κ| ^ |ι|` and `t = |ι|.descFactorial 2 / |κ|.descFactorial 2`.
-When `|ι| > |κ|`, sampling without replacement is the zero measure and the bound is `1`. -/
+/-- *The repeated-value bound, reversed excess form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, the largest event excess of sampling {lean}`x` with
+replacement over sampling it without replacement is at most
+{forward_lean}`1 - p - t * min p (1 - p)`, where
+$`p = \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` and
+$`t = \operatorname{descFactorial}(|\iota|, 2) / \operatorname{descFactorial}(|\kappa|, 2)`. When
+$`|\iota| > |\kappa|`, sampling without replacement is the zero measure and the bound is $`1`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective
     (hx : ¬ Injective x) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -213,9 +230,9 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_
     simpa [sampleWithoutReplacement_eq_zero_of_card_lt hnm,
       Nat.descFactorial_eq_zero_iff_lt.2 hnm] using fun A (_ : MeasurableSet A) => prob_le_one
 
-/-- **The repeated-value bound, eventwise form.** If the deterministic population `x : κ → α`
-repeats a value, every event has mass under sampling without replacement at most its mass under
-sampling with replacement plus `1 - p - t * min p (1 - p)`. -/
+/-- *The repeated-value bound, eventwise form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, every event has mass under sampling without replacement at
+most its mass under sampling with replacement plus {forward_lean}`1 - p - t * min p (1 - p)`. -/
 theorem sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injective
     (hx : ¬ Injective x) (A : Set (ι → α)) :
     sampleWithoutReplacement (Measure.dirac x) A ≤
@@ -228,9 +245,9 @@ theorem sampleWithoutReplacement_le_sampleWithReplacement_dirac_add_of_not_injec
   measure_le_add_of_iSup_sub_le
     (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective hx) A
 
-/-- **The repeated-value bound, reversed eventwise form.** If the deterministic population
-`x : κ → α` repeats a value, every event has mass under sampling with replacement at most its mass
-under sampling without replacement plus `1 - p - t * min p (1 - p)`. -/
+/-- *The repeated-value bound, reversed eventwise form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, every event has mass under sampling with replacement at
+most its mass under sampling without replacement plus {forward_lean}`1 - p - t * min p (1 - p)`. -/
 theorem sampleWithReplacement_le_sampleWithoutReplacement_dirac_add_of_not_injective
     (hx : ¬ Injective x) (A : Set (ι → α)) :
     sampleWithReplacement (Measure.dirac x) A ≤
@@ -243,9 +260,10 @@ theorem sampleWithReplacement_le_sampleWithoutReplacement_dirac_add_of_not_injec
   measure_le_add_of_iSup_sub_le
     (iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective hx) A
 
-/-- **The repeated-value bound, total-variation form.** If the deterministic population
-`x : κ → α` repeats a value, Mathlib's extended total variation distance between sampling `x`
-without and with replacement is at most `2 * ENNReal.ofReal (1 - p - t * min p (1 - p))`. -/
+/-- *The repeated-value bound, total-variation form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, Mathlib's extended total variation distance between
+sampling {lean}`x` without and with replacement is at most
+{forward_lean}`2 * ENNReal.ofReal (1 - p - t * min p (1 - p))`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective
     (hx : ¬ Injective x) :
     etvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -260,9 +278,10 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_i
     (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_of_not_injective hx)
     (iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_of_not_injective hx)
 
-/-- **The repeated-value bound, real total-variation form.** If the deterministic population
-`x : κ → α` repeats a value, the real total variation distance between sampling `x` without and
-with replacement is at most `2 * (1 - p - t * min p (1 - p))`. -/
+/-- *The repeated-value bound, real total-variation form.* If the deterministic population
+$`x : \kappa \to \alpha` repeats a value, the real total variation distance between sampling
+{lean}`x` without and with replacement is at most {forward_lean}`2 * (1 - p - t * min p (1 - p))`.
+-/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_of_not_injective
     (hx : ¬ Injective x) :
     tvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -281,11 +300,12 @@ end Bound
 
 section Characterization
 
-/-- **Strictness of the repeated-value bound.** For a sample of size `|ι| ≥ 2`, the largest event
-excess of sampling a population with a repeated value without replacement over sampling it with
-replacement is strictly below the collision probability `1 - |κ|.descFactorial |ι| / |κ| ^ |ι|`,
-which, for `|ι| ≤ |κ|` and a measurable all-distinct event, populations of distinct values
-attain. -/
+/-- *Strictness of the repeated-value bound.* For a sample of size $`|\iota| \ge 2`, the largest
+event excess of sampling a population with a repeated value without replacement over sampling it
+with replacement is strictly below the collision probability
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}`, which, for
+$`|\iota| \le |\kappa|` and a measurable all-distinct event, populations of distinct values attain.
+-/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective
     (hx : ¬ Injective x) (hm : 2 ≤ Fintype.card ι) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -306,11 +326,12 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_
   · simp [sampleWithoutReplacement_eq_zero_of_card_lt hnm,
       Nat.descFactorial_eq_zero_iff_lt.2 hnm]
 
-/-- **Strictness of the repeated-value bound, reversed excess form.** For `2 ≤ |ι| ≤ |κ|`, the
-largest event excess of sampling a population with a repeated value with replacement over sampling
-it without replacement is strictly below the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|`. The hypothesis `|ι| ≤ |κ|` is necessary: when
-`|ι| > |κ|`, sampling without replacement vanishes and the reverse excess equals `1`. -/
+/-- *Strictness of the repeated-value bound, reversed excess form.* For
+$`2 \le |\iota| \le |\kappa|`, the largest event excess of sampling a population with a repeated
+value with replacement over sampling it without replacement is strictly below the collision
+probability $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}`. The
+hypothesis $`|\iota| \le |\kappa|` is necessary: when $`|\iota| > |\kappa|`, sampling without
+replacement vanishes and the reverse excess equals $`1`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_lt_of_not_injective
     (hx : ¬ Injective x) (hm : 2 ≤ Fintype.card ι) (hmn : Fintype.card ι ≤ Fintype.card κ) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -322,10 +343,10 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_lt_of_not_
   rw [iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm _ e]
   exact iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective hx hm
 
-/-- **Strictness of the repeated-value bound, extended total-variation form.** For a sample of
-size `|ι| ≥ 2`, Mathlib's extended total variation distance between sampling a population with a
+/-- *Strictness of the repeated-value bound, extended total-variation form.* For a sample of size
+$`|\iota| \ge 2`, Mathlib's extended total variation distance between sampling a population with a
 repeated value without and with replacement is strictly below twice the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|`. -/
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective
     (hx : ¬ Injective x) (hm : 2 ≤ Fintype.card ι) :
     etvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -345,10 +366,10 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_i
       Nat.descFactorial_eq_zero_iff_lt.2 hnm]
     simpa using (iSup₂_le fun _ _ => prob_le_one).trans_lt (by norm_num : (1 : ℝ≥0∞) < 2)
 
-/-- **Strictness of the repeated-value bound, real total-variation form.** For a sample of size
-`|ι| ≥ 2`, the real total variation distance between sampling a population with a repeated value
-without and with replacement is strictly below twice the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|`. -/
+/-- *Strictness of the repeated-value bound, real total-variation form.* For a sample of size
+$`|\iota| \ge 2`, the real total variation distance between sampling a population with a repeated
+value without and with replacement is strictly below twice the collision probability
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective
     (hx : ¬ Injective x) (hm : 2 ≤ Fintype.card ι) :
     tvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -360,10 +381,12 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_in
       (ι := ι) hx hm)
   simpa [tvDist] using h
 
-/-- **Distinct values are the only populations attaining the collision probability.** For
-`2 ≤ |ι| ≤ |κ|` and a measurable all-distinct event, the largest event excess of sampling
-`x : κ → α` without replacement over sampling it with replacement equals the collision
-probability `1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective. -/
+/-- *Distinct values are the only populations attaining the collision probability.* For
+$`2 \le |\iota| \le |\kappa|` and a measurable all-distinct event, the largest event excess of
+sampling $`x : \kappa \to \alpha` without replacement over sampling it with replacement equals the
+collision probability $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if
+and only if {lean}`x` is injective.
+-/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective
     (hm : 2 ≤ Fintype.card ι) (hmn : Fintype.card ι ≤ Fintype.card κ)
     (hI : MeasurableSet {f : ι → α | Injective f}) :
@@ -379,10 +402,12 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_inj
   exact (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective
     hx hm).ne h
 
-/-- **Distinct values are the only populations attaining the collision probability, reversed excess
-form.** For `2 ≤ |ι| ≤ |κ|` and a measurable all-distinct event, the largest event excess of
-sampling `x : κ → α` with replacement over sampling it without replacement equals the collision
-probability `1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective. -/
+/-- *Distinct values are the only populations attaining the collision probability, reversed excess
+form.* For $`2 \le |\iota| \le |\kappa|` and a measurable all-distinct event, the largest event
+excess of sampling $`x : \kappa \to \alpha` with replacement over sampling it without replacement
+equals the collision probability
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and only if {lean}`x`
+is injective. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective
     (hm : 2 ≤ Fintype.card ι) (hmn : Fintype.card ι ≤ Fintype.card κ)
     (hI : MeasurableSet {f : ι → α | Injective f}) :
@@ -395,10 +420,11 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_inj
   rw [iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm _ e]
   exact iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective hm hmn hI
 
-/-- **Total-variation form of the characterization.** For `2 ≤ |ι| ≤ |κ|` and a measurable
-all-distinct event, Mathlib's extended total variation distance between sampling `x : κ → α`
-without and with replacement equals twice the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective. -/
+/-- *Total-variation form of the characterization.* For $`2 \le |\iota| \le |\kappa|` and a
+measurable all-distinct event, Mathlib's extended total variation distance between sampling
+$`x : \kappa \to \alpha` without and with replacement equals twice the collision probability
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and only if {lean}`x`
+is injective. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective
     (hm : 2 ≤ Fintype.card ι) (hmn : Fintype.card ι ≤ Fintype.card κ)
     (hI : MeasurableSet {f : ι → α | Injective f}) :
@@ -414,10 +440,11 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_inje
     ENNReal.mul_right_inj two_ne_zero ENNReal.ofNat_ne_top]
   exact iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective hm hmn hI
 
-/-- **Real total-variation form of the characterization.** For `2 ≤ |ι| ≤ |κ|` and a measurable
-all-distinct event, the real total variation distance between sampling `x : κ → α` without and with
-replacement equals twice the collision probability `1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and
-only if `x` is injective. -/
+/-- *Real total-variation form of the characterization.* For $`2 \le |\iota| \le |\kappa|` and a
+measurable all-distinct event, the real total variation distance between sampling
+$`x : \kappa \to \alpha` without and with replacement equals twice the collision probability
+$`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and only if {lean}`x`
+is injective. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective
     (hm : 2 ≤ Fintype.card ι) (hmn : Fintype.card ι ≤ Fintype.card κ)
     (hI : MeasurableSet {f : ι → α | Injective f}) :
@@ -432,10 +459,11 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injec
   exact (tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective
     hx hm).ne h
 
-/-- **Attainment characterization under measurable singletons (excess form).** When `α` has
-measurable singletons and `2 ≤ |ι| ≤ |κ|`, a deterministic population attains the collision excess
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if its values are distinct, without requiring
-measurability of the all-distinct event in `ι → α`. -/
+/-- *Attainment characterization under measurable singletons (excess form).* When {lean}`α` has
+measurable singletons and $`2 \le |\iota| \le |\kappa|`, a deterministic population attains the
+collision excess $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and
+only if its values are distinct, without requiring measurability of the all-distinct event in
+$`\iota \to \alpha`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective_of_singletons
     [MeasurableSingletonClass α] (hm : 2 ≤ Fintype.card ι)
     (hmn : Fintype.card ι ≤ Fintype.card κ) :
@@ -451,11 +479,12 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_inj
   exact (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_lt_of_not_injective
     hx hm).ne h
 
-/-- **Attainment characterization under measurable singletons (reversed excess form).** When `α`
-has measurable singletons and `2 ≤ |ι| ≤ |κ|`, the largest event excess of sampling `x : κ → α`
-with replacement over sampling it without replacement equals the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective, without requiring
-measurability of the all-distinct event in `ι → α`. -/
+/-- *Attainment characterization under measurable singletons (reversed excess form).* When {lean}`α`
+has measurable singletons and $`2 \le |\iota| \le |\kappa|`, the largest event excess of sampling
+$`x : \kappa \to \alpha` with replacement over sampling it without replacement equals the collision
+probability $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and only
+if {lean}`x` is injective, without requiring measurability of the all-distinct event in
+$`\iota \to \alpha`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_injective_of_singletons
     [MeasurableSingletonClass α] (hm : 2 ≤ Fintype.card ι)
     (hmn : Fintype.card ι ≤ Fintype.card κ) :
@@ -470,11 +499,12 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_eq_iff_inj
     iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_iff_injective_of_singletons
       hm hmn
 
-/-- **Attainment characterization under measurable singletons (`etvDist` form).** When `α` has
-measurable singletons and `2 ≤ |ι| ≤ |κ|`, Mathlib's extended total variation distance between
-sampling `x : κ → α` without and with replacement equals twice the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective, without requiring
-measurability of the all-distinct event in `ι → α`. -/
+/-- *Attainment characterization under measurable singletons ({name}`etvDist` form).* When {lean}`α`
+has measurable singletons and $`2 \le |\iota| \le |\kappa|`, Mathlib's extended total variation
+distance between sampling $`x : \kappa \to \alpha` without and with replacement equals twice the
+collision probability $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if
+and only if {lean}`x` is injective, without requiring measurability of the all-distinct event in
+$`\iota \to \alpha`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons
     [MeasurableSingletonClass α] (hm : 2 ≤ Fintype.card ι)
     (hmn : Fintype.card ι ≤ Fintype.card κ) :
@@ -489,11 +519,12 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_inje
   exact (etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_lt_of_not_injective
     hx hm).ne h
 
-/-- **Attainment characterization under measurable singletons (`tvDist` form).** When `α` has
-measurable singletons and `2 ≤ |ι| ≤ |κ|`, the real total variation distance between sampling
-`x : κ → α` without and with replacement equals twice the collision probability
-`1 - |κ|.descFactorial |ι| / |κ| ^ |ι|` if and only if `x` is injective, without requiring
-measurability of the all-distinct event in `ι → α`. -/
+/-- *Attainment characterization under measurable singletons ({name}`tvDist` form).* When {lean}`α`
+has measurable singletons and $`2 \le |\iota| \le |\kappa|`, the real total variation distance
+between sampling $`x : \kappa \to \alpha` without and with replacement equals twice the collision
+probability $`1 - \operatorname{descFactorial}(|\kappa|, |\iota|) / |\kappa|^{|\iota|}` if and only
+if {lean}`x` is injective, without requiring measurability of the all-distinct event in
+$`\iota \to \alpha`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_iff_injective_of_singletons
     [MeasurableSingletonClass α] (hm : 2 ≤ Fintype.card ι)
     (hmn : Fintype.card ι ≤ Fintype.card κ) :

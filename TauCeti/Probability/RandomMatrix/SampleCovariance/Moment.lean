@@ -8,25 +8,29 @@ module
 public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First moment of sample covariance matrices
 
-Building on `Matrix.re_trace_sampleCovariance`, the expected normalized trace is the mean of the
-entrywise second absolute moments, the integrals of `‖X ω i j‖ ^ 2`. When both dimensions are
-nonempty and each entry has second absolute moment one, the expectation is one.
+Building on {name}`Matrix.re_trace_sampleCovariance`, the expected normalized trace is the mean of
+the entrywise second absolute moments, the integrals of $`\|X \omega i j\|^2`. When both dimensions
+are nonempty and each entry has second absolute moment one, the expectation is one.
 
 ## Main declarations
 
-* `TauCeti.Probability.integral_re_trace_sampleCovariance`: the unnormalized trace expectation.
-* `TauCeti.Probability.integral_one_div_card_mul_re_trace_sampleCovariance`: the expectation
-  identity.
-* `TauCeti.Probability.integral_one_div_card_mul_re_trace_sampleCovariance_eq_one`: the normalized
-  trace expectation for unit second absolute moments.
-* `TauCeti.Probability.integral_trace_sampleCovariance`: the trace identity over the scalar
+* {forward}`TauCeti.Probability.integral_re_trace_sampleCovariance`: the unnormalized trace
+  expectation.
+* {forward}`TauCeti.Probability.integral_one_div_card_mul_re_trace_sampleCovariance`: the
+  expectation identity.
+* {forward}`TauCeti.Probability.integral_one_div_card_mul_re_trace_sampleCovariance_eq_one`: the
+  normalized trace expectation for unit second absolute moments.
+* {forward}`TauCeti.Probability.integral_trace_sampleCovariance`: the trace identity over the scalar
   field, including empty index types.
-* `TauCeti.Probability.integral_trace_sampleCovariance_eq`: its specialization to unit second
-  absolute moments.
+* {forward}`TauCeti.Probability.integral_trace_sampleCovariance_eq`: its specialization to unit
+  second absolute moments.
 -/
 
 public section
@@ -39,7 +43,7 @@ variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜] [Fintype p] [F
   {μ : Measure Ω} (X : Ω → Matrix p n 𝕜)
 
 /-- The expected real part of the trace is the sum of entrywise second absolute moments divided
-by the column count. The formula holds for empty index types, using `1 / 0 = 0`. -/
+by the column count. The formula holds for empty index types, using $`1 / 0 = 0`. -/
 theorem integral_re_trace_sampleCovariance
     (hX : ∀ i j, Integrable (fun ω ↦ ‖X ω i j‖ ^ 2) μ) :
     ∫ ω, RCLike.re (Matrix.sampleCovariance (X ω)).trace ∂μ =
@@ -60,7 +64,7 @@ theorem integral_one_div_card_mul_re_trace_sampleCovariance
     ← one_div_mul_one_div]
 
 /-- Over the scalar field, the expected trace is the sum of entrywise second absolute moments
-divided by the column count. The formula holds for empty index types, using `1 / 0 = 0`. -/
+divided by the column count. The formula holds for empty index types, using $`1 / 0 = 0`. -/
 theorem integral_trace_sampleCovariance
     (hX : ∀ i j, Integrable (fun ω ↦ ‖X ω i j‖ ^ 2) μ) :
     ∫ ω, (X ω).sampleCovariance.trace ∂μ =

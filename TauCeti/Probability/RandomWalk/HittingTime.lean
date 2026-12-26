@@ -8,45 +8,50 @@ module
 public import TauCeti.Combinatorics.Enumerative.CycleLemma
 public import TauCeti.Probability.Exchangeability.IID
 public import TauCeti.Probability.Independence.ConvolutionPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hitting-time theorem for skip-free random walks
 
-Let `S_s = k + Y₀ + ⋯ + Y_{s-1}` be a walk on the integers started at `k ∈ ℕ` whose steps are
-at least `-1`, so that it moves down one unit at a time. The hitting-time theorem says that
+Let $`S_s = k + Y_0 + \cdots + Y_{s-1}` be a walk on the integers started at $`k \in \mathbb{N}`
+whose steps are at least $`-1`, so that it moves down one unit at a time. The hitting-time theorem
+says that
 
-  `t · P(S_s > 0 for all s < t, and S_t = 0) = k · P(S_t = 0)`,
+  $`t \cdot P(S_s > 0 \text{ for all } s < t, \text{ and } S_t = 0) = k \cdot P(S_t = 0)`,
 
-that is, for `t ≥ 1` the walk first reaches `0` at time `t` with probability `k / t` times the
-probability that it is at `0` at time `t`. The case `k = 1` is due to Otter and the general case
+that is, for $`t \ge 1` the walk first reaches $`0` at time $`t` with probability $`k / t` times the
+probability that it is at $`0` at time $`t`. The case $`k = 1` is due to Otter and the general case
 to Kemperman and to Dwass. It is the combinatorial heart of the law of the total progeny of a
-Galton–Watson process, whose exploration walk has steps `ξ - 1 ≥ -1`.
+Galton–Watson process, whose exploration walk has steps $`\xi - 1 \ge -1`.
 
 ## Main results
 
-* `TauCeti.Probability.ExchangeableAt.natCast_mul_measure_firstHit_eq`: the hitting-time theorem
-  for steps whose joint law is invariant under permutations.
-* `TauCeti.Probability.natCast_mul_measure_firstHit_eq`: the hitting-time theorem for independent,
-  identically distributed steps.
-* `MeasureTheory.Measure.natCast_mul_measure_pi_firstHit_eq`: the hitting-time theorem for steps
-  `xᵢ - 1`, where `x₀, …, x_{t-1}` are the coordinates of a product of copies of a σ-finite
-  measure `ρ` on `ℕ`, with the events written in natural numbers.
-* `MeasureTheory.Measure.natCast_mul_measure_pi_firstHit_eq_convolutionPower`: the same for a
-  finite measure `ρ`, with the measure of the event that the walk is at `0` written as a mass of
-  the convolution power `ρ^{*t}`, as in Dwass's formula for the total progeny.
+* {forward}`TauCeti.Probability.ExchangeableAt.natCast_mul_measure_firstHit_eq`: the hitting-time
+  theorem for steps whose joint law is invariant under permutations.
+* {forward}`TauCeti.Probability.natCast_mul_measure_firstHit_eq`: the hitting-time theorem for
+  independent, identically distributed steps.
+* {forward}`MeasureTheory.Measure.natCast_mul_measure_pi_firstHit_eq`: the hitting-time theorem for
+  steps $`x_i - 1`, where $`x_0, \ldots, x_{t-1}` are the coordinates of a product of copies of a
+  σ-finite measure $`\rho` on $`\mathbb{N}`, with the events written in natural numbers.
+* {forward}`MeasureTheory.Measure.natCast_mul_measure_pi_firstHit_eq_convolutionPower`: the same for
+  a finite measure $`\rho`, with the measure of the event that the walk is at $`0` written as a mass
+  of the convolution power $`\rho^{\cdot t}`, as in Dwass's formula for the total progeny.
 
 ## Implementation notes
 
-The proof is the cyclic-rotation argument: rotating the steps preserves their law, and by the
-cycle lemma `TauCeti.card_filter_forall_pos_rotate_eq`, on the event `S_t = 0` exactly `k` of the
-`t` rotations are first-hit paths, while off it none is. Summing over the rotations gives
-`t · P(first hit at t) = k · P(S_t = 0)`. The product form is the exchangeable form for the steps
-`xᵢ - 1`, since permuting the coordinates preserves a product of copies of a σ-finite measure.
+The proof is the cyclic-rotation argument: rotating the steps preserves their law, and by the cycle
+lemma {name}`TauCeti.card_filter_forall_pos_rotate_eq`, on the event $`S_t = 0` exactly $`k` of the
+$`t` rotations are first-hit paths, while off it none is. Summing over the rotations gives
+$`t \cdot P(\text{first hit at } t) = k \cdot P(S_t = 0)`. The product form is the exchangeable form
+for the steps $`x_i - 1`, since permuting the coordinates preserves a product of copies of a
+σ-finite measure.
 
 ## References
 
-* R. van der Hofstad, *Random Graphs and Complex Networks*, Volume 1, Theorem 3.14.
-* J. H. B. Kemperman, *The Passage Problem for a Stationary Markov Chain*, 1961.
+* R. van der Hofstad, _Random Graphs and Complex Networks_, Volume 1, Theorem 3.14.
+* J. H. B. Kemperman, _The Passage Problem for a Stationary Markov Chain_, 1961.
 -/
 
 public section
@@ -58,8 +63,8 @@ namespace TauCeti.Probability
 
 section HittingTime
 
-/-- An event about the first `a + 1` steps rotated by `r` is the preimage of a fixed set under the
-steps permuted by the rotation by `r` in `Fin (a + 1)`. -/
+/-- An event about the first $`a + 1` steps rotated by {lean}`r` is the preimage of a fixed set
+under the steps permuted by the rotation by {lean}`r` in {lean}`Fin (a + 1)`. -/
 private theorem setOf_rotate_eq_preimage {Ω : Type*} (Y : ℕ → Ω → ℤ) (a : ℕ) (p : (ℕ → ℤ) → Prop)
     (r : ℕ) :
     {ω | p fun i ↦ Y ((r + i) % (a + 1)) ω} =
@@ -79,7 +84,7 @@ private theorem nullMeasurableSet_setOf_rotate {μ : Measure Ω} {Y : ℕ → Ω
   exact (AEMeasurable.of_eval fun j ↦ hY _ (Fin.isLt _)).nullMeasurableSet_preimage
     (Set.to_countable _).measurableSet
 
-/-- Under exchangeability, an event about the first `a + 1` steps has the same probability for
+/-- Under exchangeability, an event about the first $`a + 1` steps has the same probability for
 every cyclic rotation of the steps. -/
 private theorem ExchangeableAt.measure_setOf_rotate_eq {μ : Measure Ω} {Y : ℕ → Ω → ℤ} {a : ℕ}
     (hexch : ExchangeableAt μ Y (a + 1)) (hY : ∀ i < a + 1, AEMeasurable (Y i) μ)
@@ -91,11 +96,11 @@ private theorem ExchangeableAt.measure_setOf_rotate_eq {μ : Measure Ω} {Y : �
       (fun j ↦ hY _ (Fin.isLt _)) (Set.to_countable _).measurableSet, setOf_rotate_eq_preimage]
   rw [hlaw, hlaw]
 
-/-- **The hitting-time theorem** for exchangeable steps (Kemperman). Let the integer steps
-`Y₀, …, Y_{t-1}` have a joint law invariant under permutations and satisfy `Yᵢ ≥ -1` almost
-surely, and let `S_s = k + Y₀ + ⋯ + Y_{s-1}`. Then `t` times the probability that `S` stays
-positive before time `t` and is at `0` at time `t` equals `k` times the probability that
-`S_t = 0`. -/
+/-- *The hitting-time theorem* for exchangeable steps (Kemperman). Let the integer steps
+$`Y_0, \ldots, Y_{t-1}` have a joint law invariant under permutations and satisfy $`Y_i \ge -1`
+almost surely, and let $`S_s = k + Y_0 + \cdots + Y_{s-1}`. Then {lean}`t` times the probability
+that $`S` stays positive before time {lean}`t` and is at $`0` at time {lean}`t` equals {lean}`k`
+times the probability that $`S_t = 0`. -/
 theorem ExchangeableAt.natCast_mul_measure_firstHit_eq {μ : Measure Ω} {Y : ℕ → Ω → ℤ} {t : ℕ}
     (hexch : ExchangeableAt μ Y t) (hY : ∀ i < t, AEMeasurable (Y i) μ)
     (hstep : ∀ i < t, ∀ᵐ ω ∂μ, -1 ≤ Y i ω) (k : ℕ) :
@@ -144,10 +149,10 @@ theorem ExchangeableAt.natCast_mul_measure_firstHit_eq {μ : Measure Ω} {Y : �
     _ = ∫⁻ ω, Z.indicator (fun _ ↦ (k : ℝ≥0∞)) ω ∂μ := lintegral_congr_ae hcount
     _ = k * μ Z := lintegral_indicator_const₀ hZ _
 
-/-- **The hitting-time theorem** (van der Hofstad, Theorem 3.14). Let the integer steps `Yᵢ` be
-independent and identically distributed with `Yᵢ ≥ -1` almost surely, and let
-`S_s = k + Y₀ + ⋯ + Y_{s-1}`. Then `t` times the probability that `S` first hits `0` at time `t`
-equals `k` times the probability that `S_t = 0`. -/
+/-- *The hitting-time theorem* (van der Hofstad, Theorem 3.14). Let the integer steps $`Y_i` be
+independent and identically distributed with $`Y_i \ge -1` almost surely, and let
+$`S_s = k + Y_0 + \cdots + Y_{s-1}`. Then {lean}`t` times the probability that $`S` first hits $`0`
+at time {lean}`t` equals {lean}`k` times the probability that $`S_t = 0`. -/
 theorem natCast_mul_measure_firstHit_eq {μ : Measure Ω} {Y : ℕ → Ω → ℤ} (hind : iIndepFun Y μ)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) μ μ) (hstep : ∀ i, ∀ᵐ ω ∂μ, -1 ≤ Y i ω) (k t : ℕ) :
     (t : ℝ≥0∞) * μ {ω | (∀ s < t, 0 < (k : ℤ) + ∑ i ∈ range s, Y i ω) ∧
@@ -166,12 +171,12 @@ open TauCeti.Probability
 
 section ProductLaw
 
-/-- **The hitting-time theorem** for steps `xᵢ - 1`, where `x₀, …, x_{t-1}` are the coordinates
-of a product of `t` copies of a σ-finite measure `ρ` on `ℕ`. The walk
-`S_s = k + x₀ + ⋯ + x_{s-1} - s` started at `k` first reaches `0` at time `t` when `S_s > 0` for
-every `s < t`, which reads `s < k + x₀ + ⋯ + x_{s-1}`, and `S_t = 0`, which reads
-`k + x₀ + ⋯ + x_{t-1} = t`; the measure of this event times `t` is the measure of `{S_t = 0}`
-times `k`. -/
+/-- *The hitting-time theorem* for steps $`x_i - 1`, where $`x_0, \ldots, x_{t-1}` are the
+coordinates of a product of {lean}`t` copies of a σ-finite measure {lean}`ρ` on $`\mathbb{N}`. The
+walk $`S_s = k + x_0 + \cdots + x_{s-1} - s` started at {lean}`k` first reaches $`0` at time
+{lean}`t` when $`S_s > 0` for every $`s < t`, which reads $`s < k + x_0 + \cdots + x_{s-1}`, and
+$`S_t = 0`, which reads $`k + x_0 + \cdots + x_{t-1} = t`; the measure of this event times {lean}`t`
+is the measure of $`\{S_t = 0\}` times {lean}`k`. -/
 theorem natCast_mul_measure_pi_firstHit_eq (ρ : Measure ℕ) [SigmaFinite ρ] (t k : ℕ) :
     (t : ℝ≥0∞) * Measure.pi (fun _ ↦ ρ) {x : Fin t → ℕ |
         (∀ s < t, s < k + ∑ i : Fin t with i.val < s, x i) ∧ k + ∑ i, x i = t} =
@@ -223,11 +228,12 @@ theorem natCast_mul_measure_pi_firstHit_eq (ρ : Measure ℕ) [SigmaFinite ρ] (
   exact hexch.natCast_mul_measure_firstHit_eq (fun i _ ↦ (measurable_of_countable _).aemeasurable)
     (fun i hi ↦ ae_of_all _ fun x ↦ by simp only [hY, hi, ↓reduceDIte]; omega) k
 
-/-- The hitting-time theorem for a product of copies of a finite measure `ρ` on `ℕ`, in terms of
-the convolution power `ρ^{*(k + m)}`, which is the law of `x₀ + ⋯ + x_{k+m-1}`: the measure of
-the event that the walk started at `k` with steps `xᵢ - 1` first reaches `0` at time `k + m`,
-times `k + m`, is `k · ρ^{*(k + m)} {m}`. For a probability measure `ρ` and `k = 1` the right
-side is the mass `ρ^{*t} {t - 1}` of Dwass's formula for the total progeny of a Galton–Watson
+/-- The hitting-time theorem for a product of copies of a finite measure {lean}`ρ` on $`\mathbb{N}`,
+in terms of the convolution power $`\rho^{\cdot(k + m)}`, which is the law of
+$`x_0 + \cdots + x_{k+m-1}`: the measure of the event that the walk started at {lean}`k` with steps
+$`x_i - 1` first reaches $`0` at time $`k + m`, times $`k + m`, is
+$`k \cdot \rho^{*(k + m)}(\{m\})`. For a probability measure {lean}`ρ` and $`k = 1` the right side
+is the mass $`\rho^{*t}(\{t - 1\})` of Dwass's formula for the total progeny of a Galton–Watson
 process. -/
 theorem natCast_mul_measure_pi_firstHit_eq_convolutionPower (ρ : Measure ℕ)
     [IsFiniteMeasure ρ] (k m : ℕ) :

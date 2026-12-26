@@ -9,27 +9,34 @@ public import TauCeti.Probability.StochasticOrder.Integral
 public import Mathlib.Order.UpperLower.Basic
 import TauCeti.Topology.Order.OrderClosed
 import Mathlib.MeasureTheory.Measure.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stochastic order on preordered measurable spaces
 
-`TauCeti.StochasticLE μ ν` compares the masses of all measurable upper sets. It is reflexive
-and transitive on any preordered measurable space, and is preserved by measurable monotone maps.
+{name}`TauCeti.StochasticLE` of measures $`\mu` and $`\nu` compares the masses of all measurable
+upper sets. It is reflexive and transitive on any preordered measurable space, and is preserved
+by measurable monotone maps.
 An almost surely ordered coupling implies this comparison, without topological assumptions, and
 so do almost surely ordered random variables on one space.
 
-Products of ordered measures are ordered: binary products (`StochasticLE.prod`), requiring
-only the second right-hand factor to be s-finite, and finite products of σ-finite measures
-(`StochasticLE.pi`), for the product and coordinatewise orders. The binary comparison uses
-`MeasureTheory.Measure.prod_apply_le` and `MeasureTheory.Measure.prod_apply` for sections of an
-upper set, and the layer-cake formula `MeasureTheory.lintegral_eq_lintegral_measure_ofReal_le`
-to compare their integrals (`StochasticLE.lintegral_le`). Finite products follow by splitting
-off one coordinate (`measurePreserving_piFinSuccAbove`, `Fin.insertNthOrderIso`) and reindexing
-(`MeasureTheory.Measure.pi_map_piCongrLeft`).
+Products of ordered measures are ordered: binary products
+({forward (full := TauCeti.StochasticLE.prod)}`StochasticLE.prod`), requiring only the second
+right-hand factor to be s-finite, and finite products of σ-finite measures
+({forward (full := TauCeti.StochasticLE.pi)}`StochasticLE.pi`), for the product and coordinatewise
+orders. The binary comparison uses {name}`MeasureTheory.Measure.prod_apply_le` and
+{name}`MeasureTheory.Measure.prod_apply` for sections of an upper set, and the layer-cake formula
+{name}`MeasureTheory.lintegral_eq_lintegral_measure_ofReal_le` to compare their integrals
+({forward (full := TauCeti.StochasticLE.lintegral_le)}`StochasticLE.lintegral_le`). Finite products
+follow by splitting off one coordinate
+({name (full := MeasureTheory.measurePreserving_piFinSuccAbove)}`measurePreserving_piFinSuccAbove`,
+{name}`Fin.insertNthOrderIso`) and reindexing ({name}`MeasureTheory.Measure.pi_map_piCongrLeft`).
 
-With a closed source order and an inner-regular left measure, `StochasticLE.map_of_forall_le`
-compares pushforwards by two measurable maps that compare on ordered pairs; neither map needs
-to be monotone.
+With a closed source order and an inner-regular left measure,
+{forward (full := TauCeti.StochasticLE.map_of_forall_le)}`StochasticLE.map_of_forall_le` compares
+pushforwards by two measurable maps that compare on ordered pairs; neither map needs to be monotone.
 
 For real probability laws, this order agrees with reversed pointwise comparison of their cdfs.
 On general preordered measurable spaces, it is equivalent to comparison of the expectations of
@@ -39,7 +46,7 @@ be used for expectations as well as events.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007,
   (1.A.1) and (6.B.1)–(6.B.4).
 -/
 
@@ -53,7 +60,7 @@ universe u
 namespace TauCeti
 
 /-- The usual stochastic order on a preordered measurable space: every measurable upper set
-has at most as much mass under `μ` as under `ν`. -/
+has at most as much mass under {lean}`μ` as under {lean}`ν`. -/
 def StochasticLE {α : Type*} [MeasurableSpace α] [Preorder α] (μ ν : Measure α) : Prop :=
   ∀ s : Set α, MeasurableSet s → IsUpperSet s → μ s ≤ ν s
 
@@ -133,8 +140,8 @@ theorem StochasticLE.lintegral_le (h : StochasticLE μ ν) {f : α → ℝ≥0�
   intro x y hxy hx
   exact hx.trans (hmono hxy)
 
-/-- **Products of ordered measures.** If `μ ≤st ν` and `μ₂ ≤st ν₂`, with `ν₂` s-finite, then
-`μ.prod μ₂ ≤st ν.prod ν₂` for the product order. -/
+/-- *Products of ordered measures.* If $`\mu \le st \nu` and $`\mu_2 \le st \nu_2`, with {lean}`ν₂`
+s-finite, then $`\mu \times \mu_2 \le_{st} \nu \times \nu_2` for the product order. -/
 theorem StochasticLE.prod {μ₂ ν₂ : Measure β} [SFinite ν₂]
     (h : StochasticLE μ ν) (h₂ : StochasticLE μ₂ ν₂) :
     StochasticLE (μ.prod μ₂) (ν.prod ν₂) := by
@@ -150,9 +157,9 @@ theorem StochasticLE.prod {μ₂ ν₂ : Measure β} [SFinite ν₂]
 
 end Preorder
 
-/-- **Finite products of ordered laws.** If `μ i ≤st ν i` for σ-finite measures on preordered
-measurable spaces, for every index `i` of a finite type, then the product laws are ordered for
-the coordinatewise order: `Measure.pi μ ≤st Measure.pi ν`. -/
+/-- *Finite products of ordered laws.* If $`\mu i \le st \nu i` for σ-finite measures on preordered
+measurable spaces, for every index $`i` of a finite type, then the product laws are ordered for
+the coordinatewise order: {lean}`StochasticLE (Measure.pi μ) (Measure.pi ν)`. -/
 theorem StochasticLE.pi {ι : Type*} [Fintype ι] {β : ι → Type u} [∀ i, MeasurableSpace (β i)]
     [∀ i, Preorder (β i)] {μ ν : ∀ i, Measure (β i)} [∀ i, SigmaFinite (μ i)]
     [∀ i, SigmaFinite (ν i)] (h : ∀ i, StochasticLE (μ i) (ν i)) :

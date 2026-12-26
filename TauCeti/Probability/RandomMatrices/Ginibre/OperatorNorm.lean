@@ -19,40 +19,44 @@ import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Sum.Multivariate
 import TauCeti.Probability.Distributions.Gaussian.SudakovFernique
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm of a Gaussian matrix
 
-Under the standard Gaussian measure on `EuclideanSpace ℝ (m × n)`, the entries of the reshaped
-matrix `EuclideanSpace.toMatrix x` are independent standard Gaussians. This file bounds the
-expectation of its `ℓ²` operator norm (the norm of the scope `Matrix.Norms.L2Operator`):
-`E ‖G‖ ≤ E ‖h‖ + E ‖g‖ ≤ √m + √n`, where `h` and `g` are standard Gaussian vectors of `ℝᵐ`
-and `ℝⁿ`.
+Under the standard Gaussian measure on {forward_lean}`EuclideanSpace ℝ (m × n)`, the entries of the
+reshaped matrix {forward_lean}`EuclideanSpace.toMatrix x` are independent standard Gaussians. This
+file bounds the expectation of its $`\mathcal{l}^2` operator norm (the norm of the scope
+Matrix.Norms.L2Operator): $`E \|G\| \le E \|h\| + E \|g\| \le \sqrt{m} + \sqrt{n}`, where $`h` and
+$`g` are standard Gaussian vectors of $`\mathbb{R}^m` and $`\mathbb{R}^n`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_sup'_inner_toEuclideanLin_toMatrix_le`: for finitely many pairs
-  of unit vectors `(uₚ, vₚ)` with `uₚ ∈ ℝⁿ` and `vₚ ∈ ℝᵐ`,
-  `E maxₚ ⟪vₚ, G uₚ⟫ ≤ E maxₚ ⟪uₚ, g⟫ + E maxₚ ⟪vₚ, h⟫`.
-* `TauCeti.Probability.integral_l2_opNorm_toMatrix_le_integral_norm_add_integral_norm`:
-  `E ‖G‖ ≤ E ‖h‖ + E ‖g‖`.
-* `TauCeti.Probability.integral_l2_opNorm_toMatrix_le`: `E ‖G‖ ≤ √m + √n`.
+* {forward}`TauCeti.Probability.integral_sup'_inner_toEuclideanLin_toMatrix_le`: for finitely many
+  pairs of unit vectors $`(u_p, v_p)` with $`u_p \in \mathbb{R}^n` and $`v_p \in \mathbb{R}^m`,
+  $`E \max_p \langle v_p, G u_p \rangle \le E \max_p \langle u_p, g \rangle + E \max_p \langle v_p, h \rangle`.
+* {forward}`TauCeti.Probability.integral_l2_opNorm_toMatrix_le_integral_norm_add_integral_norm`:
+  $`E \|G\| \le E \|h\| + E \|g\|`.
+* {forward}`TauCeti.Probability.integral_l2_opNorm_toMatrix_le`: $`E \|G\| \le \sqrt{m} + \sqrt{n}`.
 
-The comparison of the bilinear process `⟪v, G u⟫` with `⟪u, g⟫ + ⟪v, h⟫` is the
-Sudakov–Fernique inequality (`Matrix.PosSemidef.sudakov_fernique`): the covariance of the first
-process is the entrywise product of the Gram matrices of the `uₚ` and of the `vₚ`
-(`Matrix.of_mul_transpose_of_eq_gram_hadamard_gram`), that of the second their sum
-(`TauCeti.Probability.integral_sup'_multivariateGaussian_add_le`), and for unit vectors the
-increments of the first are dominated by those of the second. The operator norm is then
-recovered from finite nets of the unit spheres
-(`ContinuousLinearMap.one_sub_two_mul_opNorm_le_sup'_of_isCover_sphere`), the net of the target
-sphere being symmetric so that maxima control absolute values.
+The comparison of the bilinear process $`\langle v, G u \rangle` with
+$`\langle u, g \rangle + \langle v, h \rangle` is the Sudakov–Fernique inequality
+({name}`Matrix.PosSemidef.sudakov_fernique`): the covariance of the first process is the entrywise
+product of the Gram matrices of the $`u_p` and of the $`v_p`
+({name}`Matrix.of_mul_transpose_of_eq_gram_hadamard_gram`), that of the second their sum
+({name}`TauCeti.Probability.integral_sup'_multivariateGaussian_add_le`), and for unit vectors the
+increments of the first are dominated by those of the second. The operator norm is then recovered
+from finite nets of the unit spheres
+({name}`ContinuousLinearMap.one_sub_two_mul_opNorm_le_sup'_of_isCover_sphere`), the net of the
+target sphere being symmetric so that maxima control absolute values.
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018,
   Theorem 7.3.1 and Exercise 7.3.2.
-* K. R. Davidson and S. J. Szarek, *Local operator theory, random matrices and Banach spaces*,
+* K. R. Davidson and S. J. Szarek, _Local operator theory, random matrices and Banach spaces_,
   Handbook of the Geometry of Banach Spaces, vol. 1, 2001, Theorem II.13.
 -/
 
@@ -69,11 +73,12 @@ open EuclideanSpace
 
 variable {ι m n : Type*} [Fintype ι] [Fintype m] [Fintype n]
 
-/-- **Gaussian comparison for the bilinear process of a Gaussian matrix** (Vershynin, proof of
-Theorem 7.3.1). For finitely many pairs of unit vectors `uₚ ∈ ℝⁿ`, `vₚ ∈ ℝᵐ`, the expected
-maximum of `⟪vₚ, G uₚ⟫` over `p`, for `G` with independent standard Gaussian entries, is at most
-the expected maximum of `⟪uₚ, g⟫` plus that of `⟪vₚ, h⟫`, for standard Gaussian vectors `g` of
-`ℝⁿ` and `h` of `ℝᵐ`. -/
+/-- *Gaussian comparison for the bilinear process of a Gaussian matrix* (Vershynin, proof of Theorem
+7.3.1). For finitely many pairs of unit vectors $`u_p \in \mathbb{R}^n`, $`v_p \in \mathbb{R}^m`,
+the expected maximum of $`\langle v_p, G u_p \rangle` over $`p`, for $`G` with independent standard
+Gaussian entries, is at most the expected maximum of $`\langle u_p, g \rangle` plus that of
+$`\langle v_p, h \rangle`, for standard Gaussian vectors $`g` of $`\mathbb{R}^n` and $`h` of
+$`\mathbb{R}^m`. -/
 theorem integral_sup'_inner_toEuclideanLin_toMatrix_le [Nonempty ι] [DecidableEq n]
     (u : ι → EuclideanSpace ℝ n) (v : ι → EuclideanSpace ℝ m) (hu : ∀ p, ‖u p‖ = 1)
     (hv : ∀ p, ‖v p‖ = 1) :
@@ -111,8 +116,8 @@ theorem integral_sup'_inner_toEuclideanLin_toMatrix_le [Nonempty ι] [DecidableE
           IsGaussian.integrable_id.sup'_eval_piLp.aestronglyMeasurable]
       simp only [Matrix.toEuclideanLin_of_apply]
 
-/-- The maximum of finitely many bilinear forms `⟪vₚ, G uₚ⟫` of a Gaussian matrix `G` is
-integrable. -/
+/-- The maximum of finitely many bilinear forms $`\langle v_p, G u_p \rangle` of a Gaussian matrix
+$`G` is integrable. -/
 private theorem integrable_sup'_inner_toEuclideanLin_toMatrix [Nonempty ι] [DecidableEq n]
     (u : ι → EuclideanSpace ℝ n) (v : ι → EuclideanSpace ℝ m) :
     Integrable (fun x ↦ univ.sup' univ_nonempty fun p ↦ ⟪v p, (toMatrix x).toEuclideanLin (u p)⟫)
@@ -122,7 +127,8 @@ private theorem integrable_sup'_inner_toEuclideanLin_toMatrix [Nonempty ι] [Dec
   exact integrable_finsetSum _ fun q _ ↦
     (integrable_piLp_iff.1 IsGaussian.integrable_id q).const_mul _
 
-/-- The net bound integrated: for every `η ∈ (0, 1/2)`, `(1 - 2η) E ‖G‖ ≤ E ‖h‖ + E ‖g‖`. -/
+/-- The net bound integrated: for every $`\eta \in (0, 1/2)`,
+$`(1 - 2\eta) E \|G\| \le E \|h\| + E \|g\|`. -/
 private theorem one_sub_two_mul_integral_l2_opNorm_toMatrix_le [DecidableEq n] [Nonempty m]
     [Nonempty n] {η : ℝ≥0} (hη0 : 0 < η) (hη1 : η < 1 / 2) :
     (1 - 2 * (η : ℝ)) * ∫ x, ‖toMatrix x‖ ∂stdGaussian (EuclideanSpace ℝ (m × n)) ≤
@@ -170,9 +176,10 @@ private theorem one_sub_two_mul_integral_l2_opNorm_toMatrix_le [DecidableEq n] [
         (integral_finset_sup'_inner_le_integral_norm (f := id) IsGaussian.integrable_id
           univ_nonempty fun p _ ↦ (hv p).le)
 
-/-- **Operator norm of a Gaussian matrix**, sharper form (Vershynin, Theorem 7.3.1). For `G` with
-independent standard Gaussian entries, `E ‖G‖ ≤ E ‖h‖ + E ‖g‖`, where `h` and `g` are standard
-Gaussian vectors of `ℝᵐ` and `ℝⁿ`; the norm is the `ℓ²` operator norm. -/
+/-- *Operator norm of a Gaussian matrix*, sharper form (Vershynin, Theorem 7.3.1). For $`G` with
+independent standard Gaussian entries, $`E \|G\| \le E \|h\| + E \|g\|`, where $`h` and $`g` are
+standard Gaussian vectors of $`\mathbb{R}^m` and $`\mathbb{R}^n`; the norm is the $`\mathcal{l}^2`
+operator norm. -/
 theorem integral_l2_opNorm_toMatrix_le_integral_norm_add_integral_norm [DecidableEq n] :
     ∫ x, ‖toMatrix x‖ ∂stdGaussian (EuclideanSpace ℝ (m × n)) ≤
       (∫ y, ‖y‖ ∂stdGaussian (EuclideanSpace ℝ m)) +
@@ -211,9 +218,9 @@ theorem integral_l2_opNorm_toMatrix_le_integral_norm_add_integral_norm [Decidabl
     ring
   nlinarith
 
-/-- **Operator norm of a Gaussian matrix** (Vershynin, Theorem 7.3.1; Davidson–Szarek,
-Theorem II.13). An `m × n` matrix `G` with independent standard Gaussian entries has
-`E ‖G‖ ≤ √m + √n` for its `ℓ²` operator norm. -/
+/-- *Operator norm of a Gaussian matrix* (Vershynin, Theorem 7.3.1; Davidson–Szarek,
+Theorem II.13). An $`m \times n` matrix $`G` with independent standard Gaussian entries has
+$`E \|G\| \le \sqrt{m} + \sqrt{n}` for its $`\mathcal{l}^2` operator norm. -/
 theorem integral_l2_opNorm_toMatrix_le [DecidableEq n] :
     ∫ x, ‖toMatrix x‖ ∂stdGaussian (EuclideanSpace ℝ (m × n)) ≤
       √(Fintype.card m) + √(Fintype.card n) := by

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.Process.Indistinguishable
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
 
+set_option doc.verso true
+
 /-!
 # Continuous processes and time-product almost-everywhere identities
 
@@ -26,12 +28,14 @@ almost surely at each fixed time are indistinguishable. This identifies continuo
 for instance of stochastic integrals determined separately at each time.
 
 An almost surely continuous real process is bounded on each compact horizon outside events of
-small probability: the events on which its path is continuous and bounded by `R` up to a horizon
+small probability: the events on which its path is continuous and bounded by $`R` up to a horizon
 have complements of measure tending to zero. This localizes limit theorems for functions of the
 process that have no moment bounds.
 
-The main inputs are Mathlib's product-measure section theorem `ae_ae_of_ae_prod` and
-`Measure.eqOn_Ico_of_ae_eq`, which extends equality from a full-measure dense subset.
+The main inputs are Mathlib's product-measure section theorem
+{name (full := MeasureTheory.Measure.ae_ae_of_ae_prod)}`ae_ae_of_ae_prod` and
+{name (full := MeasureTheory.Measure.eqOn_Ico_of_ae_eq)}`Measure.eqOn_Ico_of_ae_eq`, which extends
+equality from a full-measure dense subset.
 -/
 
 public section
@@ -44,7 +48,7 @@ variable {Ω E Y : Type*} [MeasurableSpace Ω] {P : Measure Ω} [SFinite P]
   [TopologicalSpace Y] [T2Space Y] {a b : ℝ}
 
 /-- Continuous processes equal almost everywhere for Lebesgue time times the sample measure
-are equal simultaneously on `[a,b)` outside a single sample-null set. No measurability of
+are equal simultaneously on $`[a,b)` outside a single sample-null set. No measurability of
 individual paths or joint measurability beyond the product-a.e. hypothesis is required. -/
 theorem ae_eqOn_Ico_of_ae_eq_prod {f g : ℝ → Ω → Y}
     (hf : ∀ᵐ ω ∂P, ContinuousOn (fun t ↦ f t ω) (Ico a b))
@@ -95,10 +99,10 @@ open Filter
 open scoped NNReal Topology
 
 omit [SFinite P] in
-/-- **Continuous paths are eventually bounded.** For a real process with measurable values and
-almost surely continuous paths, the events on which the path is continuous and bounded by `R` on
-`[0, T]` exhaust the sample space up to measure zero: their complements have measure tending to
-zero as `R → ∞`. These events need not be measurable. -/
+/-- *Continuous paths are eventually bounded.* For a real process with measurable values and
+almost surely continuous paths, the events on which the path is continuous and bounded by $`R` on
+$`[0, T]` exhaust the sample space up to measure zero: their complements have measure tending to
+zero as $`R \to \infty`. These events need not be measurable. -/
 theorem tendsto_measure_compl_setOf_continuous_and_abs_le [IsFiniteMeasure P]
     {X : ℝ≥0 → Ω → ℝ} (hX : ∀ t, Measurable (X t)) (hcont : ∀ᵐ ω ∂P, Continuous (X · ω))
     (T : ℝ≥0) :

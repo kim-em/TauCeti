@@ -8,51 +8,56 @@ module
 public import Mathlib.Probability.Distributions.Gaussian.Real
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 public import TauCeti.Analysis.Complex.NormSq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian orthogonal and unitary ensembles
 
-The matrix `gaussianEnsemble β n g` built from an array `g` of reals: for `β = 1` the real
-symmetric matrix with entries `g (i, j)` above the diagonal and `√2 * g (i, i)` on it, and
-otherwise the Hermitian matrix with entries `(g (i, j) + I * g (j, i)) / √2` above the diagonal
-and `g (i, i)` on it, all divided by `√n`. With independent standard Gaussian entries this is the
-GOE (`β = 1`) or the GUE (`β = 2`). Realizations are Wigner matrices
-(`TauCeti.wignerMatrix`), which gives the Hermitian property and the second-moment computation.
+The matrix {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β n g` built from an array
+$`g` of reals: for $`\beta = 1` the real symmetric matrix with entries $`g(i, j)` above the diagonal
+and $`\sqrt{2} \cdot g(i, i)` on it, and otherwise the Hermitian matrix with entries
+$`(g(i, j) + I \cdot g(j, i)) / \sqrt{2}` above the diagonal and $`g(i, i)` on it, all divided by
+$`\sqrt{n}`. With independent standard Gaussian entries this is the GOE ($`\beta = 1`) or the GUE
+($`\beta = 2`). Realizations are Wigner matrices ({name}`TauCeti.wignerMatrix`), which gives the
+Hermitian property and the second-moment computation.
 
 ## Main definitions
 
-* `TauCeti.Probability.gaussianEnsemble`: the matrix built from the array `g`.
+* {forward}`TauCeti.Probability.gaussianEnsemble`: the matrix built from the array $`g`.
 
 ## Main results
 
-* `TauCeti.Probability.isHermitian_gaussianEnsemble`: the matrix is Hermitian.
-* `TauCeti.Probability.im_gaussianEnsemble_one`,
-  `TauCeti.Probability.im_gaussianEnsemble_of_lt_of_ne_one`, and
-  `TauCeti.Probability.gaussianEnsemble_eq_gaussianEnsemble_two_of_ne_one`: imaginary-part and
-  `β ≠ 1` entry properties.
-* `TauCeti.Probability.gaussianEnsemble_add` and `TauCeti.Probability.gaussianEnsemble_smul`: the
-  matrix is real-linear in the array, so `TauCeti.Probability.gaussianEnsemble_eq_sum_smul_single`
-  expands it in the ensembles of the unit arrays.
-* `TauCeti.Probability.continuous_gaussianEnsemble`: it depends continuously on the array.
-* `TauCeti.Probability.norm_gaussianEnsemble_apply_sq_le`,
-  `TauCeti.Probability.frobenius_norm_gaussianEnsemble_sq_le` and
-  `TauCeti.Probability.lipschitzWith_gaussianEnsemble`: each entry has squared modulus at most
-  `(g (i, j) ² + g (j, i) ²) / n`, so the matrix is `√2 / √n`-Lipschitz in the Euclidean
-  coordinates of the array for the Frobenius norm.
-* `TauCeti.Probability.hasLaw_gaussianEnsemble`: with independent `N(0, v)` coordinates the
-  ensemble has the law of `√v` times the ensemble of standard Gaussian coordinates.
-* `TauCeti.Probability.gaussianEnsemble_one_zero_zero_hasLaw` and
-  `TauCeti.Probability.gaussianEnsemble_two_zero_zero_hasLaw`: the laws of the `1 × 1` ensembles,
-  `N(0, 2)` and `N(0, 1)`.
-* `TauCeti.Probability.integral_re_trace_gaussianEnsemble_one_sq_div` and
-  `TauCeti.Probability.integral_re_trace_gaussianEnsemble_two_sq_div`: the normalized trace of
-  the square has expectation `1 + 1 / n` for the GOE and `1` for the GUE.
+* {forward}`TauCeti.Probability.isHermitian_gaussianEnsemble`: the matrix is Hermitian.
+* {forward}`TauCeti.Probability.im_gaussianEnsemble_one`,
+  {forward}`TauCeti.Probability.im_gaussianEnsemble_of_lt_of_ne_one`, and
+  {forward}`TauCeti.Probability.gaussianEnsemble_eq_gaussianEnsemble_two_of_ne_one`: imaginary-part
+  and $`\beta \ne 1` entry properties.
+* {forward}`TauCeti.Probability.gaussianEnsemble_add` and
+  {forward}`TauCeti.Probability.gaussianEnsemble_smul`: the matrix is real-linear in the array, so
+  {forward}`TauCeti.Probability.gaussianEnsemble_eq_sum_smul_single` expands it in the ensembles of
+  the unit arrays.
+* {forward}`TauCeti.Probability.continuous_gaussianEnsemble`: it depends continuously on the array.
+* {forward}`TauCeti.Probability.norm_gaussianEnsemble_apply_sq_le`,
+  {forward}`TauCeti.Probability.frobenius_norm_gaussianEnsemble_sq_le` and
+  {forward}`TauCeti.Probability.lipschitzWith_gaussianEnsemble`: each entry has squared modulus at
+  most $`(g(i, j)^2 + g(j, i)^2) / n`, so the matrix is $`\sqrt{2} / \sqrt{n}`-Lipschitz in the
+  Euclidean coordinates of the array for the Frobenius norm.
+* {forward}`TauCeti.Probability.hasLaw_gaussianEnsemble`: with independent $`N(0, v)` coordinates
+  the ensemble has the law of $`\sqrt{v}` times the ensemble of standard Gaussian coordinates.
+* {forward}`TauCeti.Probability.gaussianEnsemble_one_zero_zero_hasLaw` and
+  {forward}`TauCeti.Probability.gaussianEnsemble_two_zero_zero_hasLaw`: the laws of the
+  $`1 \times 1` ensembles, $`N(0, 2)` and $`N(0, 1)`.
+* {forward}`TauCeti.Probability.integral_re_trace_gaussianEnsemble_one_sq_div` and
+  {forward}`TauCeti.Probability.integral_re_trace_gaussianEnsemble_two_sq_div`: the normalized trace
+  of the square has expectation $`1 + 1 / n` for the GOE and $`1` for the GUE.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.5.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.6.
 -/
 
@@ -66,8 +71,8 @@ namespace TauCeti
 
 namespace Probability
 
-/-- The array `g`, extended to `ℕ × ℕ` by its `(0, 0)` entry outside its `n × n` corner when
-`n > 0`, and by `1` when `n = 0`. -/
+/-- The array {lean}`g`, extended to $`\mathbb{N} \times \mathbb{N}` by its $`(0, 0)` entry outside
+its $`n \times n` corner when $`n > 0`, and by $`1` when $`n = 0`. -/
 private def extendArray {Ω : Type*} (n : ℕ) (g : Fin n × Fin n → Ω → ℝ) (p : ℕ × ℕ)
     (ω : Ω) : ℝ :=
   if h : p.1 < n ∧ p.2 < n then g (⟨p.1, h.1⟩, ⟨p.2, h.2⟩) ω
@@ -77,22 +82,22 @@ private theorem extendArray_apply {Ω : Type*} {n : ℕ} (g : Fin n × Fin n →
     (ω : Ω) : extendArray n g (i.val, j.val) ω = g (i, j) ω := by
   simp [extendArray, i.isLt, j.isLt]
 
-/-- The above-diagonal entries of the Wigner matrix equal to `gaussianEnsemble β n`. -/
+/-- The above-diagonal entries of the Wigner matrix equal to {lean}`gaussianEnsemble β n`. -/
 private def ensembleUpper {Ω : Type*} (β n : ℕ) (g : Fin n × Fin n → Ω → ℝ) :
     StrictUpper → Ω → ℂ := fun ij ω ↦
   if β = 1 then (extendArray n g ij.val ω : ℂ)
   else ((extendArray n g ij.val ω : ℂ) + Complex.I * extendArray n g (ij.val.2, ij.val.1) ω) /
     (Real.sqrt 2 : ℝ)
 
-/-- The diagonal entries of the Wigner matrix equal to `gaussianEnsemble β n`. -/
+/-- The diagonal entries of the Wigner matrix equal to {lean}`gaussianEnsemble β n`. -/
 private def ensembleDiag {Ω : Type*} (β n : ℕ) (g : Fin n × Fin n → Ω → ℝ) : ℕ → Ω → ℝ :=
   fun i ω ↦ if β = 1 then Real.sqrt 2 * extendArray n g (i, i) ω else extendArray n g (i, i) ω
 
-/-- The Gaussian ensemble built from the array `g`: for `β = 1` the real symmetric matrix with
-entries `g (i, j)` for `i < j` and `√2 * g (i, i)` on the diagonal, and otherwise the Hermitian
-matrix with entries `(g (i, j) + I * g (j, i)) / √2` for `i < j` and `g (i, i)` on the diagonal,
-all divided by `√n`. With independent standard Gaussian entries this is the GOE (`β = 1`) or the
-GUE (`β = 2`). -/
+/-- The Gaussian ensemble built from the array {lean}`g`: for $`\beta = 1` the real symmetric matrix
+with entries $`g(i, j)` for $`i < j` and $`\sqrt{2} \cdot g(i, i)` on the diagonal, and otherwise
+the Hermitian matrix with entries $`(g(i, j) + I \cdot g(j, i)) / \sqrt{2}` for $`i < j` and
+$`g(i, i)` on the diagonal, all divided by $`\sqrt{n}`. With independent standard Gaussian entries
+this is the GOE ($`\beta = 1`) or the GUE ($`\beta = 2`). -/
 def gaussianEnsemble (β n : ℕ) (g : Fin n × Fin n → ℝ) : Matrix (Fin n) (Fin n) ℂ :=
   wignerMatrix (ensembleUpper β n (fun p _ ↦ g p))
     (ensembleDiag β n (fun p _ ↦ g p)) n ()
@@ -101,10 +106,11 @@ section Entries
 
 variable {β n : ℕ} (g : Fin n × Fin n → ℝ)
 
-/-- Entry formula for `gaussianEnsemble`, with the common factor `1 / √n` outside the cases.
-For `β = 1`, diagonal entries use `√2 * g (i, i)` and off-diagonal entries use the corresponding
-upper-triangular sample symmetrically. For `β ≠ 1`, the diagonal is `g (i, i)`, the upper entries
-are `(g (i, j) + I * g (j, i)) / √2`, and the lower entries are their complex conjugates. -/
+/-- Entry formula for {name}`gaussianEnsemble`, with the common factor $`1 / \sqrt{n}` outside the
+cases. For $`\beta = 1`, diagonal entries use {lean}`√2 * g (i, i)` and off-diagonal entries use the
+corresponding upper-triangular sample symmetrically. For $`\beta \ne 1`, the diagonal is
+{lean}`g (i, i)`, the upper entries are $`(g(i, j) + I \cdot g(j, i)) / \sqrt{2}`, and the lower
+entries are their complex conjugates. -/
 theorem gaussianEnsemble_apply (i j : Fin n) :
     gaussianEnsemble β n g i j = ((Real.sqrt n)⁻¹ : ℂ) *
       if β = 1 then
@@ -127,38 +133,40 @@ theorem gaussianEnsemble_apply (i j : Fin n) :
       simp [ensembleUpper, extendArray_apply, h.not_gt, h.ne', sub_eq_add_neg, hβ,
         Complex.conj_ofReal]
 
-/-- The diagonal entries of the `β = 1` ensemble are `√2 * g (i, i) / √n`. -/
+/-- The diagonal entries of the $`\beta = 1` ensemble are {lean}`√2 * g (i, i) / √n`. -/
 @[simp]
 theorem gaussianEnsemble_apply_self_of_eq_one (hβ : β = 1) (i : Fin n) :
     gaussianEnsemble β n g i i = ((Real.sqrt n)⁻¹ : ℂ) * ((Real.sqrt 2 * g (i, i) : ℝ) : ℂ) := by
   simp [gaussianEnsemble_apply, hβ]
 
-/-- Above the diagonal the `β = 1` ensemble has entries `g (i, j) / √n`. -/
+/-- Above the diagonal the $`\beta = 1` ensemble has entries {lean}`g (i, j) / √n`. -/
 @[simp]
 theorem gaussianEnsemble_apply_of_lt_of_eq_one (hβ : β = 1) {i j : Fin n} (h : i < j) :
     gaussianEnsemble β n g i j = ((Real.sqrt n)⁻¹ : ℂ) * (g (i, j) : ℂ) := by
   simp [gaussianEnsemble_apply, hβ, h, h.ne]
 
-/-- Below the diagonal the `β = 1` ensemble has entries `g (j, i) / √n`. -/
+/-- Below the diagonal the $`\beta = 1` ensemble has entries {lean}`g (j, i) / √n`. -/
 @[simp]
 theorem gaussianEnsemble_apply_of_gt_of_eq_one (hβ : β = 1) {i j : Fin n} (h : j < i) :
     gaussianEnsemble β n g i j = ((Real.sqrt n)⁻¹ : ℂ) * (g (j, i) : ℂ) := by
   simp [gaussianEnsemble_apply, hβ, h.not_gt, h.ne']
 
-/-- The diagonal entries of the `β ≠ 1` ensemble are `g (i, i) / √n`. -/
+/-- The diagonal entries of the $`\beta \ne 1` ensemble are {lean}`g (i, i) / √n`. -/
 @[simp]
 theorem gaussianEnsemble_apply_self_of_ne_one (hβ : β ≠ 1) (i : Fin n) :
     gaussianEnsemble β n g i i = ((Real.sqrt n)⁻¹ : ℂ) * (g (i, i) : ℂ) := by
   simp [gaussianEnsemble_apply, hβ]
 
-/-- Above the diagonal the `β ≠ 1` ensemble has entries `(g (i, j) + I * g (j, i)) / √(2n)`. -/
+/-- Above the diagonal the $`\beta \ne 1` ensemble has entries
+$`(g(i, j) + I \cdot g(j, i)) / \sqrt{2n}`. -/
 @[simp]
 theorem gaussianEnsemble_apply_of_lt_of_ne_one (hβ : β ≠ 1) {i j : Fin n} (h : i < j) :
     gaussianEnsemble β n g i j = ((Real.sqrt n)⁻¹ : ℂ) *
       (((g (i, j) : ℂ) + Complex.I * g (j, i)) / (Real.sqrt 2 : ℝ)) := by
   simp [gaussianEnsemble_apply, hβ, h, h.ne]
 
-/-- Below the diagonal the `β ≠ 1` ensemble has entries `(g (j, i) - I * g (i, j)) / √(2n)`. -/
+/-- Below the diagonal the $`\beta \ne 1` ensemble has entries
+$`(g(j, i) - I \cdot g(i, j)) / \sqrt{2n}`. -/
 @[simp]
 theorem gaussianEnsemble_apply_of_gt_of_ne_one (hβ : β ≠ 1) {i j : Fin n} (h : j < i) :
     gaussianEnsemble β n g i j = ((Real.sqrt n)⁻¹ : ℂ) *
@@ -207,8 +215,8 @@ theorem gaussianEnsemble_sub (g h : Fin n × Fin n → ℝ) :
   simp only [gaussianEnsemble_apply, Pi.sub_apply, Matrix.sub_apply]
   split_ifs <;> push_cast <;> ring
 
-/-- The Gaussian ensemble of an array `g` is the combination, with coefficients `g ab`, of the
-ensembles of the unit arrays `Pi.single ab 1`. -/
+/-- The Gaussian ensemble of an array {lean}`g` is the combination, with coefficients $`g(ab)`, of
+the ensembles of the unit arrays {name}`Pi.single` $`ab` $`1`. -/
 theorem gaussianEnsemble_eq_sum_smul_single (β n : ℕ) (g : Fin n × Fin n → ℝ) :
     gaussianEnsemble β n g = ∑ ab, g ab • gaussianEnsemble β n (Pi.single ab 1) := by
   let L : (Fin n × Fin n → ℝ) →ₗ[ℝ] Matrix (Fin n) (Fin n) ℂ :=
@@ -242,11 +250,11 @@ open scoped Matrix.Norms.Frobenius
 
 variable {β n : ℕ}
 
-/-- Each entry of `gaussianEnsemble β n g` has squared modulus at most
-`(g (i, j) ² + g (j, i) ²) / n`. Equality holds on the diagonal for `β = 1`, where the entry is
-`√2 g (i, i) / √n`. For `β ≠ 1` the squared modulus is exactly half the bound, both on and off
-the diagonal: for `i < j` the entry is `(g (i, j) + I * g (j, i)) / √(2 n)`, and the entries
-below the diagonal are the complex conjugates of those above it. -/
+/-- Each entry of {lean}`gaussianEnsemble β n g` has squared modulus at most
+$`(g(i, j)^2 + g(j, i)^2) / n`. Equality holds on the diagonal for $`\beta = 1`, where the entry is
+$`\sqrt{2} g (i, i) / \sqrt{n}`. For $`\beta \ne 1` the squared modulus is exactly half the bound,
+both on and off the diagonal: for $`i < j` the entry is $`(g(i, j) + I \cdot g(j, i)) / \sqrt{2 n}`,
+and the entries below the diagonal are the complex conjugates of those above it. -/
 theorem norm_gaussianEnsemble_apply_sq_le (g : Fin n × Fin n → ℝ) (i j : Fin n) :
     ‖gaussianEnsemble β n g i j‖ ^ 2 ≤ (g (i, j) ^ 2 + g (j, i) ^ 2) / n := by
   have hn : (0 : ℝ) < n := by exact_mod_cast i.pos
@@ -257,8 +265,8 @@ theorem norm_gaussianEnsemble_apply_sq_le (g : Fin n × Fin n → ℝ) (i j : Fi
       Complex.sq_norm, Complex.normSq_apply] <;>
     nlinarith
 
-/-- The Frobenius norm of `gaussianEnsemble β n g` is at most `√(2 / n)` times the Euclidean norm
-of the array `g`. -/
+/-- The Frobenius norm of {lean}`gaussianEnsemble β n g` is at most $`\sqrt{2 / n}` times the
+Euclidean norm of the array {lean}`g`. -/
 theorem frobenius_norm_gaussianEnsemble_sq_le (g : Fin n × Fin n → ℝ) :
     ‖gaussianEnsemble β n g‖ ^ 2 ≤ 2 / n * ∑ p, g p ^ 2 := by
   rw [Matrix.frobenius_norm_sq_eq_sum_norm_sq]
@@ -271,8 +279,9 @@ theorem frobenius_norm_gaussianEnsemble_sq_le (g : Fin n × Fin n → ℝ) :
       rw [Finset.sum_comm (f := fun i j ↦ g (j, i) ^ 2)]
       ring
 
-/-- In the Euclidean coordinates of the array `g`, the matrix `gaussianEnsemble β n g` is
-`√2 / √n`-Lipschitz for the Frobenius norm. -/
+/-- In the Euclidean coordinates of the array $`g`, the matrix
+{forward_lean}`gaussianEnsemble β n g` is $`\sqrt{2} / \sqrt{n}`-Lipschitz for the Frobenius norm.
+-/
 theorem lipschitzWith_gaussianEnsemble (β n : ℕ) :
     LipschitzWith (NNReal.sqrt 2 / NNReal.sqrt n)
       (fun x : EuclideanSpace ℝ (Fin n × Fin n) ↦ gaussianEnsemble β n x.ofLp) := by
@@ -285,9 +294,10 @@ theorem lipschitzWith_gaussianEnsemble (β n : ℕ) :
 
 end Norm
 
-/-- **The law of a Gaussian ensemble with independent `N(0, v)` coordinates.** If the coordinates
-`g (i, j)` are independent with law `N(0, v)`, the ensemble has the law of `√v` times the ensemble
-of independent standard Gaussian coordinates: `√v` times the GOE (`β = 1`) or GUE (`β = 2`). -/
+/-- *The law of a Gaussian ensemble with independent $`N(0, v)` coordinates.* If the coordinates
+$`g(i, j)` are independent with law $`N(0, v)`, the ensemble has the law of $`\sqrt{v}` times the
+ensemble of independent standard Gaussian coordinates: $`\sqrt{v}` times the GOE ($`\beta = 1`) or
+GUE ($`\beta = 2`). -/
 theorem hasLaw_gaussianEnsemble {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω}
     (β : ℕ) {n : ℕ} {g : Fin n × Fin n → Ω → ℝ} {v : NNReal}
     (hg : ∀ ij, HasLaw (g ij) (gaussianReal 0 v) P) (hindep : iIndepFun g P) :
@@ -326,13 +336,14 @@ theorem isHermitian_gaussianEnsemble (β n : ℕ) (g : Fin n × Fin n → ℝ) :
   rw [this]
   exact wignerMatrix_isHermitian _ _ _ n
 
-/-- Every entry of the `β = 1` Gaussian ensemble has zero imaginary part. -/
+/-- Every entry of the $`\beta = 1` Gaussian ensemble has zero imaginary part. -/
 @[simp] theorem im_gaussianEnsemble_one {n : ℕ} (g : Fin n × Fin n → ℝ) (i j : Fin n) :
     (gaussianEnsemble 1 n g i j).im = 0 := by
   rcases lt_trichotomy i j with h | rfl | h <;>
     simp [*, ← Complex.ofReal_inv, ← Complex.ofReal_mul]
 
-/-- Above the diagonal, the `β ≠ 1` Gaussian ensemble has imaginary part `g (j, i) / √(2n)`. -/
+/-- Above the diagonal, the $`\beta \ne 1` Gaussian ensemble has imaginary part
+$`g (j, i) / \sqrt{2n}`. -/
 theorem im_gaussianEnsemble_of_lt_of_ne_one {β n : ℕ} (g : Fin n × Fin n → ℝ) (hβ : β ≠ 1)
     {i j : Fin n} (h : i < j) :
     (gaussianEnsemble β n g i j).im = (Real.sqrt n)⁻¹ * ((Real.sqrt 2)⁻¹ * g (j, i)) := by
@@ -341,20 +352,22 @@ theorem im_gaussianEnsemble_of_lt_of_ne_one {β n : ℕ} (g : Fin n × Fin n →
   simp only [Complex.mul_im, Complex.add_im, Complex.ofReal_re, Complex.ofReal_im, Complex.I_re,
     Complex.I_im]; ring
 
-/-- For `β = 2` and `n = 2`, the imaginary part of the `(0, 1)` entry is `g (1, 0) / 2`. -/
+/-- For $`\beta = 2` and $`n = 2`, the imaginary part of the $`(0, 1)` entry is
+{lean}`g (1, 0) / 2`. -/
 theorem im_gaussianEnsemble_two_zero_one (g : Fin 2 × Fin 2 → ℝ) :
     (gaussianEnsemble 2 2 g 0 1).im = g (1, 0) / 2 := by
   rw [im_gaussianEnsemble_of_lt_of_ne_one g (by decide) (by decide : (0 : Fin 2) < 1),
     Nat.cast_ofNat, ← mul_assoc, ← mul_inv, Real.mul_self_sqrt (by norm_num), div_eq_inv_mul]
 
-/-- All `β ≠ 1` branches of `TauCeti.Probability.gaussianEnsemble` coincide with `β = 2`. -/
+/-- All $`\beta \ne 1` branches of {name}`TauCeti.Probability.gaussianEnsemble` coincide with
+$`\beta = 2`. -/
 theorem gaussianEnsemble_eq_gaussianEnsemble_two_of_ne_one {β n : ℕ} (hβ : β ≠ 1)
     (g : Fin n × Fin n → ℝ) : gaussianEnsemble β n g = gaussianEnsemble 2 n g := by
   ext i j; rw [gaussianEnsemble_apply, gaussianEnsemble_apply, ite_eq_right hβ,
     ite_eq_right (by decide : (2 : ℕ) ≠ 1)]
 
-/-- For `n = 1` and `β = 1`, the single entry `√2 * g (0, 0)` of the ensemble is `N(0, 2)` when
-`g (0, 0)` is a standard Gaussian. -/
+/-- For $`n = 1` and $`\beta = 1`, the single entry $`\sqrt{2} \cdot g(0, 0)` of the ensemble is
+$`N(0, 2)` when {lean}`g (0, 0)` is a standard Gaussian. -/
 theorem gaussianEnsemble_one_zero_zero_hasLaw {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {μ : Measure Ω} (g : Fin 1 × Fin 1 → Ω → ℝ) (hg : HasLaw (g (0, 0)) (gaussianReal 0 1) μ) :
     HasLaw (fun ω ↦ (gaussianEnsemble 1 1 (fun p ↦ g p ω) 0 0).re)
@@ -371,8 +384,8 @@ theorem gaussianEnsemble_one_zero_zero_hasLaw {Ω : Type*} {mΩ : MeasurableSpac
   · rw [mul_one]
     exact NNReal.eq (Real.sq_sqrt (by norm_num)).symm
 
-/-- For `n = 1` and `β = 2`, the single entry `g (0, 0)` of the ensemble is `N(0, 1)` when
-`g (0, 0)` is a standard Gaussian. -/
+/-- For $`n = 1` and $`\beta = 2`, the single entry {lean}`g (0, 0)` of the ensemble is $`N(0, 1)`
+when {lean}`g (0, 0)` is a standard Gaussian. -/
 theorem gaussianEnsemble_two_zero_zero_hasLaw {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {μ : Measure Ω} (g : Fin 1 × Fin 1 → Ω → ℝ) (hg : HasLaw (g (0, 0)) (gaussianReal 0 1) μ) :
     HasLaw (fun ω ↦ (gaussianEnsemble 2 1 (fun p ↦ g p ω) 0 0).re)
@@ -395,7 +408,7 @@ private theorem integral_re_trace_gaussianEnsemble_sq_div_of_wigner {Ω : Type*}
   simp only [gaussianEnsemble_eq_wignerMatrix, sq]
   rw [← Complex.ofReal_natCast, ← Complex.ofReal_inv, Complex.re_ofReal_mul, div_eq_inv_mul]
 
-/-- The moments of the extended array, given those of the entries `g p` with `R p`. -/
+/-- The moments of the extended array, given those of the entries $`g(p)` with $`R(p)`. -/
 private theorem extendArray_sq_moments {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     {n : ℕ} (hn : 0 < n) (g : Fin n × Fin n → Ω → ℝ) (R : Fin n × Fin n → Prop)
     (hint : ∀ p, R p → Integrable (fun ω ↦ g p ω ^ 2) μ)
@@ -409,9 +422,9 @@ private theorem extendArray_sq_moments {Ω : Type*} {mΩ : MeasurableSpace Ω} {
     exact ⟨hint _ (hp h), hvar _ (hp h)⟩
   · simp [extendArray, h, hn, hint00, hvar00]
 
-/-- The GOE has `E trₙ H² = 1 + 1 / n`, where `trₙ = n⁻¹ tr`: it suffices that the entries
-`g (i, j)` with `i ≤ j` have second moment `1`. The diagonal entries of the ensemble have second
-moment `2 / n` and the off-diagonal ones `1 / n`. -/
+/-- The GOE has $`E tr_n H^2 = 1 + 1 / n`, where $`tr_n = n^{-1} tr`: it suffices that the entries
+$`g(i, j)` with $`i \le j` have second moment $`1`. The diagonal entries of the ensemble have second
+moment $`2 / n` and the off-diagonal ones $`1 / n`. -/
 theorem integral_re_trace_gaussianEnsemble_one_sq_div {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {μ : Measure Ω} {n : ℕ} (hn : 0 < n) (g : Fin n × Fin n → Ω → ℝ)
     (hint : ∀ i j, i ≤ j → Integrable (fun ω ↦ g (i, j) ω ^ 2) μ)
@@ -438,8 +451,8 @@ theorem integral_re_trace_gaussianEnsemble_one_sq_div {Ω : Type*} {mΩ : Measur
   field_simp
   ring
 
-/-- The GUE has `E trₙ H² = 1`, where `trₙ = n⁻¹ tr`: it suffices that the entries of `g` have
-second moment `1`. -/
+/-- The GUE has $`E tr_n H^2 = 1`, where $`tr_n = n^{-1} tr`: it suffices that the entries of
+{lean}`g` have second moment $`1`. -/
 theorem integral_re_trace_gaussianEnsemble_two_sq_div {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {μ : Measure Ω} {n : ℕ} (hn : 0 < n) (g : Fin n × Fin n → Ω → ℝ)
     (hint : ∀ p, Integrable (fun ω ↦ g p ω ^ 2) μ) (hvar : ∀ p, ∫ ω, g p ω ^ 2 ∂μ = 1) :

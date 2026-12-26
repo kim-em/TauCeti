@@ -9,38 +9,42 @@ public import TauCeti.Probability.Process.SkorokhodSpace.TimeChange
 public import Mathlib.Topology.Semicontinuity.Basic
 import TauCeti.Topology.Order.Cadlag
 import TauCeti.Data.Real.Supremum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The running supremum of a real càdlàg path
 
-For a real càdlàg path `x` on `ℝ≥0`, the running supremum `S t = sup_{s ≤ t} x s` is again a
-càdlàg path, `TauCeti.Cadlag.runningSup x`. It is nondecreasing, starts at `x 0`, dominates `x`,
-and at every time it is the larger of its own left limit and the current value of `x`
-(`TauCeti.Cadlag.runningSup_eq_max_leftLim`).
+For a real càdlàg path $`x` on $`\mathbb{R}\ge0`, the running supremum $`S t = \sup_{s \le t} x s`
+is again a càdlàg path, {forward_lean}`TauCeti.Cadlag.runningSup x`. It is nondecreasing, starts at
+{forward_lean}`(x : TauCeti.Cadlag ℝ) 0`, dominates $`x`, and at every time it is the larger of its
+own left limit and the current value of $`x` ({forward}`TauCeti.Cadlag.runningSup_eq_max_leftLim`).
 
 The uniform path distance bounds the distance between running suprema
-(`TauCeti.Cadlag.dist_runningSup_le`), including in extended distance
-(`TauCeti.Cadlag.edist_runningSup_le`), and running suprema commute with evaluation after a time
-change (`TauCeti.Cadlag.runningSup_timeChange_apply`). The path `x.runningSup` is continuous in
-its time variable wherever `x` is continuous (`TauCeti.Cadlag.continuousAt_runningSup`).
+({forward}`TauCeti.Cadlag.dist_runningSup_le`), including in extended distance
+({forward}`TauCeti.Cadlag.edist_runningSup_le`), and running suprema commute with evaluation after a
+time change ({forward}`TauCeti.Cadlag.runningSup_timeChange_apply`). The path
+{forward_lean}`(x : TauCeti.Cadlag ℝ).runningSup` is continuous in its time variable wherever $`x`
+is continuous ({forward}`TauCeti.Cadlag.continuousAt_runningSup`).
 
-The difference `S - x` is the *drawdown* of `x`, the distance of the path below its running
-supremum. When `x` has no negative jumps (`x (u-) ≤ x u` for every `u`), the drawdown is lower
-semicontinuous (`TauCeti.Cadlag.lowerSemicontinuous_runningSup_sub`): it is right-continuous, and
-its left limit at a time is at least its value there, since the drawdown can only move up by a
-downward jump of `x`. Consequently the zero set `{u | S u = x u}` of the drawdown, the set of
-times at which `x` is at its supremum, is closed (`TauCeti.Cadlag.isClosed_setOf_runningSup_eq`),
-and on a compact interval the drawdown attains its infimum, so the interval meets the zero set
-exactly when that infimum vanishes (`TauCeti.Cadlag.exists_runningSup_eq_iff_sInf_eq_zero`).
-These are the path properties underlying the excursion theory of a Lévy process without negative
-jumps below its supremum.
+The difference $`S - x` is the _drawdown_ of $`x`, the distance of the path below its running
+supremum. When $`x` has no negative jumps ($`x (u-) \le x u` for every $`u`), the drawdown is lower
+semicontinuous ({forward}`TauCeti.Cadlag.lowerSemicontinuous_runningSup_sub`): it is
+right-continuous, and its left limit at a time is at least its value there, since the drawdown can
+only move up by a downward jump of $`x`. Consequently the zero set $`\{u \mid S(u) = x(u)\}` of the
+drawdown, the set of times at which $`x` is at its supremum, is closed
+({forward}`TauCeti.Cadlag.isClosed_setOf_runningSup_eq`), and on a compact interval the drawdown
+attains its infimum, so the interval meets the zero set exactly when that infimum vanishes
+({forward}`TauCeti.Cadlag.exists_runningSup_eq_iff_sInf_eq_zero`). These are the path properties
+underlying the excursion theory of a Lévy process without negative jumps below its supremum.
 
 Without the hypothesis on the jumps the zero set need not be closed: for
-`x s = s - 2 · 1_{[1, ∞)}(s)` it contains `[0, 1)` but not `1`.
+$`x s = s - 2 \cdot 1_{[1, \infty)}(s)` it contains $`[0, 1)` but not $`1`.
 
 ## References
 
-* J. Bertoin, *Lévy Processes*, Cambridge University Press, 1996, Chapter VI.
+* J. Bertoin, _Lévy Processes_, Cambridge University Press, 1996, Chapter VI.
 * T. Duquesne and J.-F. Le Gall, *Random trees, Lévy processes and spatial branching
   processes*, Astérisque 281, 2002, §1.1, p. 20.
 -/
@@ -56,7 +60,7 @@ namespace Cadlag
 
 variable (x : Cadlag ℝ) {s t : ℝ≥0}
 
-/-- A real càdlàg path is bounded above on every initial segment `[0, t]`. -/
+/-- A real càdlàg path is bounded above on every initial segment $`[0, t]`. -/
 theorem bddAbove_image_Iic (t : ℝ≥0) : BddAbove (x '' Iic t) :=
   (isBounded_image_of_isCadlag_of_isCompact x.isCadlag
     (Set.Icc_bot (a := t) ▸ isCompact_Icc)).bddAbove
@@ -85,26 +89,26 @@ private theorem isRightContinuous_sSup_image_Iic :
     · exact (le_csSup (x.bddAbove_image_Iic t) ⟨s, hst, rfl⟩).trans hSc.le
     · exact (hbsub ⟨hts, (mem_Iic.1 hs).trans_lt hv.2⟩).le
 
-/-- The **running supremum** `S t = sup_{s ≤ t} x s` of a real càdlàg path `x`, again a càdlàg
-path: it is nondecreasing and right-continuous. -/
+/-- The *running supremum* $`S t = \sup_{s \le t} x s` of a real càdlàg path {lean}`x`, again a
+càdlàg path: it is nondecreasing and right-continuous. -/
 noncomputable def runningSup : Cadlag ℝ :=
   ⟨fun t ↦ sSup (x '' Iic t),
     x.monotone_sSup_image_Iic.isCadlag x.isRightContinuous_sSup_image_Iic⟩
 
-/-- The running supremum at `t` is the supremum of the path over `[0, t]`. -/
+/-- The running supremum at {lean}`t` is the supremum of the path over $`[0, t]`. -/
 theorem runningSup_apply (t : ℝ≥0) : x.runningSup t = sSup (x '' Iic t) := by rfl
 
-/-- The running supremum is bounded by `a` exactly when the path is, up to the same time. -/
+/-- The running supremum is bounded by {lean}`a` exactly when the path is, up to the same time. -/
 theorem runningSup_le_iff {a : ℝ} : x.runningSup t ≤ a ↔ ∀ s ≤ t, x s ≤ a := by
   rw [runningSup_apply, csSup_le_iff (x.bddAbove_image_Iic t) ((nonempty_Iic).image _)]
   simp
 
-/-- The running supremum exceeds `a` exactly when the path does at some earlier time. -/
+/-- The running supremum exceeds {lean}`a` exactly when the path does at some earlier time. -/
 theorem lt_runningSup_iff {a : ℝ} : a < x.runningSup t ↔ ∃ s ≤ t, a < x s := by
   rw [runningSup_apply, lt_csSup_iff (x.bddAbove_image_Iic t) ((nonempty_Iic).image _)]
   simp
 
-/-- The running supremum at `t` dominates the path at every earlier time. -/
+/-- The running supremum at {lean}`t` dominates the path at every earlier time. -/
 theorem le_runningSup (hst : s ≤ t) : x s ≤ x.runningSup t :=
   le_csSup (x.bddAbove_image_Iic t) ⟨s, hst, rfl⟩
 
@@ -137,7 +141,7 @@ theorem runningSup_eq_self_iff : x.runningSup = x ↔ Monotone x := by
   (runningSup_eq_self_iff _).2 x.monotone_runningSup
 
 /-- At every time, the running supremum is the larger of its own left limit and the current value
-of the path: it moves at `t` only when the path jumps above its earlier supremum. -/
+of the path: it moves at {lean}`t` only when the path jumps above its earlier supremum. -/
 theorem runningSup_eq_max_leftLim (t : ℝ≥0) :
     x.runningSup t = max (leftLim x.runningSup t) (x t) := by
   refine le_antisymm ((x.runningSup_le_iff).2 fun s hs ↦ ?_)
@@ -157,7 +161,7 @@ theorem leftLim_le_leftLim_runningSup (t : ℝ≥0) :
       (x.runningSup.isCadlag.tendsto_nhdsLT_leftLim t)
       (Eventually.of_forall x.self_le_runningSup)
 
-/-- A uniform bound on path distances on `[0, t]` bounds the distance between running
+/-- A uniform bound on path distances on $`[0, t]` bounds the distance between running
 suprema. -/
 theorem dist_runningSup_le {x y : Cadlag ℝ} {t : ℝ≥0} {C : ℝ}
     (h : ∀ s ≤ t, dist (x s) (y s) ≤ C) :
@@ -193,8 +197,8 @@ theorem runningSup_timeChange (x : Cadlag ℝ) (c : ℝ≥0 ≃o ℝ≥0) :
   intro t
   exact (runningSup_timeChange_apply x c t).trans (timeChange_apply x.runningSup c t).symm
 
-/-- The path `x.runningSup`, considered in its time variable, is continuous at every continuity
-time of `x`. -/
+/-- The path {lean}`x.runningSup`, considered in its time variable, is continuous at every
+continuity time of {lean}`x`. -/
 theorem continuousAt_runningSup {x : Cadlag ℝ} {t : ℝ≥0} (hx : ContinuousAt x t) :
     ContinuousAt x.runningSup t := by
   have hxt : leftLim x t = x t := hx.continuousWithinAt.leftLim_eq
@@ -211,8 +215,8 @@ section NoNegativeJumps
 
 variable {x}
 
-/-- On a path without negative jumps, the left limit of the drawdown `S - x` at any time is at
-least its value there: the drawdown can only increase across a downward jump of `x`. -/
+/-- On a path without negative jumps, the left limit of the drawdown $`S - x` at any time is at
+least its value there: the drawdown can only increase across a downward jump of {lean}`x`. -/
 theorem runningSup_sub_le_leftLim_sub (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u) (t : ℝ≥0) :
     x.runningSup t - x t ≤ leftLim x.runningSup t - leftLim x t := by
   rcases max_cases (leftLim x.runningSup t) (x t) with ⟨hmax, -⟩ | ⟨hmax, -⟩
@@ -221,8 +225,8 @@ theorem runningSup_sub_le_leftLim_sub (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u
   · rw [x.runningSup_eq_max_leftLim t, hmax, sub_self]
     exact sub_nonneg.2 (x.leftLim_le_leftLim_runningSup t)
 
-/-- On a path without negative jumps, the drawdown `u ↦ S u - x u` below the running supremum is
-lower semicontinuous. -/
+/-- On a path without negative jumps, the drawdown $`u \mapsto S u - x u` below the running supremum
+is lower semicontinuous. -/
 theorem lowerSemicontinuous_runningSup_sub (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u) :
     LowerSemicontinuous fun u ↦ x.runningSup u - x u := by
   intro t a ha
@@ -239,7 +243,7 @@ theorem lowerSemicontinuous_runningSup_sub (hx : ∀ u : ℝ≥0, leftLim x u �
         (x.runningSup.isCadlag.isRightContinuous.sub x.isCadlag.isRightContinuous) t).tendsto
     exact hrc.eventually (lt_mem_nhds ha)
 
-/-- **The zero set of the drawdown is closed.** On a path without negative jumps, the set of times
+/-- *The zero set of the drawdown is closed.* On a path without negative jumps, the set of times
 at which the path equals its running supremum is closed. -/
 theorem isClosed_setOf_runningSup_eq (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u) :
     IsClosed {u : ℝ≥0 | x.runningSup u = x u} := by
@@ -247,9 +251,9 @@ theorem isClosed_setOf_runningSup_eq (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u)
   ext u
   simpa [sub_eq_zero] using (sub_nonneg.2 (x.self_le_runningSup u)).ge_iff_eq'.symm
 
-/-- On a path without negative jumps, a compact interval `[r, r']` with `r ≤ r'` meets the zero set
-of the drawdown exactly when the infimum of the drawdown over it vanishes: the infimum is attained
-by lower semicontinuity. -/
+/-- On a path without negative jumps, a compact interval $`[r, r']` with $`r \le r'` meets the zero
+set of the drawdown exactly when the infimum of the drawdown over it vanishes: the infimum is
+attained by lower semicontinuity. -/
 theorem exists_runningSup_eq_iff_sInf_eq_zero (hx : ∀ u : ℝ≥0, leftLim x u ≤ x u)
     {r r' : ℝ≥0} (hr : r ≤ r') :
     (∃ u ∈ Icc r r', x.runningSup u = x u) ↔

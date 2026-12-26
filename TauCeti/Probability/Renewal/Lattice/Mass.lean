@@ -9,10 +9,12 @@ public import TauCeti.Probability.Renewal.Lattice.Gap
 public import TauCeti.Probability.Renewal.Countdown.Mass
 public import TauCeti.Probability.Renewal.PositiveIncrements
 
+set_option doc.verso true
+
 /-!
 # Lattice renewal masses and the countdown chain
 
-At a lattice time `n * a`, the renewal mass is the return probability of the countdown
+At a lattice time $`n \cdot a`, the renewal mass is the return probability of the countdown
 chain for positive gaps in integer units, divided by the probability of a positive gap.
 The factor accounts for zero-increment clusters, including the cluster at time zero.
 The identity requires neither greatest span nor finite mean. It connects lattice renewal
@@ -20,7 +22,7 @@ limits with convergence of transition probabilities of the countdown chain.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI.
 -/
 

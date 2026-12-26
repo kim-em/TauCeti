@@ -14,6 +14,8 @@ import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 import TauCeti.Probability.McDiarmid.Independent
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
+set_option doc.verso true
+
 /-!
 # Concentration of sample covariance spectral measures
 
@@ -29,9 +31,9 @@ atoms, including the Marchenko–Pastur law above aspect ratio one.
 
 ## References
 
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Springer, 2010, §3.3 and Theorem A.43.
-* C. McDiarmid, *On the method of bounded differences*, Surveys in Combinatorics 141 (1989).
+* C. McDiarmid, _On the method of bounded differences_, Surveys in Combinatorics 141 (1989).
 -/
 
 public section

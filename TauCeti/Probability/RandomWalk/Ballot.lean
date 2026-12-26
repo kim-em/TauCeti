@@ -10,48 +10,54 @@ public import TauCeti.Probability.IndependentSeries.PartialSum
 import TauCeti.Data.Nat.Choose.Sum
 import TauCeti.Probability.RandomWalk.Endpoints
 import TauCeti.Probability.RandomWalk.HittingTime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ballot theorem and walks that avoid zero
 
-Let `S n = partialSum ξ n` be the position of a simple random walk. The ballot theorem says that
+Let $`S(n) = \operatorname{partialSum}(\xi, n)` be the position of a simple random walk. The ballot
+theorem says that
 
-  `n · P(S j > 0 for j = 1, ..., n, and S n = k) = k · P(S n = k)`
+  $`n \cdot P(S_j > 0 \text{ for } j = 1, \ldots, n, \text{ and } S_n = k) = k \cdot P(S_n = k)`
 
-for all natural numbers `n` and `k`. For `1 ≤ k ≤ n` with `n + k` even, the walk conditioned to
-end at `k` stays positive with probability `k / n`. The multiplied form also holds at `n = 0`,
+for all natural numbers $`n` and $`k`. For $`1 \le k \le n` with $`n + k` even, the walk conditioned
+to end at $`k` stays positive with probability $`k / n`. The multiplied form also holds at $`n = 0`,
 where the divided form fails.
 
-Summed over the end points `k = 2 * n - 2 * j`, the ballot theorem gives
-`2 · P(S j > 0 for j = 1, ..., 2 * n) = P(S (2 * n) = 0)` for `n ≥ 1`. A walk with steps `±1`
-that avoids `0` keeps the sign of its first step, so with the negated walk this gives
-`P(S j ≠ 0 for j = 1, ..., 2 * n) = P(S (2 * n) = 0)` for every `n`.
+Summed over the end points $`k = 2 \cdot n - 2 \cdot j`, the ballot theorem gives
+$`2 \cdot P(S_j > 0 \text{ for } j = 1, \ldots, 2 \cdot n) = P(S(2 \cdot n) = 0)` for $`n \ge 1`. A
+walk with steps $`\pm1` that avoids $`0` keeps the sign of its first step, so with the negated walk
+this gives $`P(S_j \ne 0 \text{ for } j = 1, \ldots, 2 \cdot n) = P(S(2 \cdot n) = 0)` for every
+$`n`.
 
 ## Main statements
 
-* `TauCeti.Probability.IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq`:
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq`:
   the ballot theorem.
-* `TauCeti.Probability.IsSimpleRandomWalk.two_mul_measure_forall_pos_eq`,
-  `TauCeti.Probability.IsSimpleRandomWalk.two_mul_measure_forall_neg_eq`: for `n ≥ 1`, the walk
-  is positive at all times `1, ..., 2 * n` with half the probability that `S (2 * n) = 0`, and
-  likewise negative at all of them.
-* `TauCeti.Probability.IsSimpleRandomWalk.setOf_forall_ne_zero_ae_eq_union`,
-  `TauCeti.Probability.IsSimpleRandomWalk.measure_inter_forall_ne_zero`: almost surely, a walk
-  that avoids `0` at times `1, ..., m` stays positive or stays negative.
-* `TauCeti.Probability.IsSimpleRandomWalk.measure_forall_ne_zero_eq`: the walk avoids `0` at
-  times `1, ..., 2 * n` with the probability that `S (2 * n) = 0`.
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.two_mul_measure_forall_pos_eq`,
+  {forward}`TauCeti.Probability.IsSimpleRandomWalk.two_mul_measure_forall_neg_eq`: for $`n \ge 1`,
+  the walk is positive at all times $`1, \ldots, 2 \cdot n` with half the probability that
+  $`S(2 \cdot n) = 0`, and likewise negative at all of them.
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.setOf_forall_ne_zero_ae_eq_union`,
+  {forward}`TauCeti.Probability.IsSimpleRandomWalk.measure_inter_forall_ne_zero`: almost surely, a
+  walk that avoids $`0` at times $`1, \ldots, m` stays positive or stays negative.
+* {forward}`TauCeti.Probability.IsSimpleRandomWalk.measure_forall_ne_zero_eq`: the walk avoids $`0`
+  at times $`1, \ldots, 2 \cdot n` with the probability that $`S(2 \cdot n) = 0`.
 
 ## Implementation notes
 
 The ballot theorem is the hitting-time theorem
-`TauCeti.Probability.natCast_mul_measure_firstHit_eq` under time reversal. The steps
-`-ξ (n - 1), ..., -ξ 0` again drive a simple random walk, and the walk with these steps started at
-`k = S n` is at `S (n - s)` at time `s`. So the event that it stays positive before time `n`
-and is at `0` at time `n` is the event that `S` is positive at times `1, ..., n` and ends at `k`.
+{name}`TauCeti.Probability.natCast_mul_measure_firstHit_eq` under time reversal. The steps
+$`-\xi(n - 1), \ldots, -\xi(0)` again drive a simple random walk, and the walk with these steps
+started at $`k = S(n)` is at $`S(n - s)` at time $`s`. So the event that it stays positive before
+time $`n` and is at $`0` at time $`n` is the event that $`S` is positive at times $`1, \ldots, n`
+and ends at $`k`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press,
   2019, §4.9, Theorem 4.9.2 and Lemma 4.9.3.
 -/
 
@@ -64,9 +70,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : ℕ → Ω → ℤ}
 
-/-- **The ballot theorem** (Durrett, Theorem 4.9.2). For every time `n` and every `k : ℕ`, `n`
-times the probability that the walk is positive at times `1, ..., n` and ends at `k` is `k` times
-the probability that it ends at `k`. -/
+/-- *The ballot theorem* (Durrett, Theorem 4.9.2). For every time {lean}`n` and every
+$`k : \mathbb{N}`, {lean}`n` times the probability that the walk is positive at times
+$`1, \ldots, n` and ends at {lean}`k` is {lean}`k` times the probability that it ends at {lean}`k`.
+-/
 theorem IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq
     (h : IsSimpleRandomWalk P ξ) (n k : ℕ) :
     (n : ℝ≥0∞) * P {ω | (∀ j ∈ Icc 1 n, 0 < partialSum ξ j ω) ∧ partialSum ξ n ω = k} =
@@ -113,9 +120,9 @@ theorem IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq
       simp only [Pi.neg_apply]
       omega) k n
 
-/-- `m` times the probability that the walk is positive at times `1, ..., m` and ends at
-`m - 2 * j` is `(m - 2 * j) * C(m, j) / 2 ^ m`, with truncated subtraction in `ℕ`: for `m < 2 * j`
-both sides are `0`. -/
+/-- {lean}`m` times the probability that the walk is positive at times $`1, \ldots, m` and ends at
+$`m - 2 \cdot j` is $`(m - 2 \cdot j) \cdot C(m, j) / 2^m`, with truncated subtraction in
+$`\mathbb{N}`: for $`m < 2 \cdot j` both sides are $`0`. -/
 theorem IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq_sub_two_mul
     (h : IsSimpleRandomWalk P ξ) (m j : ℕ) :
     (m : ℝ≥0∞) * P {ω | (∀ i ∈ Icc 1 m, 0 < partialSum ξ i ω) ∧
@@ -129,7 +136,7 @@ theorem IsSimpleRandomWalk.natCast_mul_measure_forall_pos_and_partialSum_eq_sub_
 
 /-! ### Walks that avoid zero -/
 
-/-- The event that the walk is positive at times `1, ..., m` is null measurable. -/
+/-- The event that the walk is positive at times $`1, \ldots, m` is null measurable. -/
 theorem IsSimpleRandomWalk.nullMeasurableSet_forall_pos (h : IsSimpleRandomWalk P ξ) (m : ℕ) :
     NullMeasurableSet {ω | ∀ j ∈ Icc 1 m, 0 < partialSum ξ j ω} P := by
   have hset : {ω | ∀ j ∈ Icc 1 m, 0 < partialSum ξ j ω} =
@@ -140,8 +147,8 @@ theorem IsSimpleRandomWalk.nullMeasurableSet_forall_pos (h : IsSimpleRandomWalk 
   exact .biInter (Set.to_countable _) fun j _ ↦
     (h.aemeasurable_partialSum j).nullMeasurable (MeasurableSet.of_discrete (s := Set.Ioi 0))
 
-/-- For `n ≥ 1`, twice the probability that the walk is positive at times `1, ..., 2 * n` is the
-probability that it is at `0` at time `2 * n` (Durrett, proof of Lemma 4.9.3). -/
+/-- For $`n \ge 1`, twice the probability that the walk is positive at times $`1, \ldots, 2 \cdot n`
+is the probability that it is at $`0` at time $`2 \cdot n` (Durrett, proof of Lemma 4.9.3). -/
 theorem IsSimpleRandomWalk.two_mul_measure_forall_pos_eq (h : IsSimpleRandomWalk P ξ) {n : ℕ}
     (hn : n ≠ 0) :
     2 * P {ω | ∀ j ∈ Icc 1 (2 * n), 0 < partialSum ξ j ω} =
@@ -193,8 +200,8 @@ theorem IsSimpleRandomWalk.two_mul_measure_forall_pos_eq (h : IsSimpleRandomWalk
           rw [hzero, Nat.cast_mul, mul_assoc]
   exact (ENNReal.mul_right_inj (Nat.cast_ne_zero.2 hn) (ENNReal.natCast_ne_top n)).1 hmain
 
-/-- For `n ≥ 1`, twice the probability that the walk is negative at times `1, ..., 2 * n` is the
-probability that it is at `0` at time `2 * n`. -/
+/-- For $`n \ge 1`, twice the probability that the walk is negative at times $`1, \ldots, 2 \cdot n`
+is the probability that it is at $`0` at time $`2 \cdot n`. -/
 theorem IsSimpleRandomWalk.two_mul_measure_forall_neg_eq (h : IsSimpleRandomWalk P ξ) {n : ℕ}
     (hn : n ≠ 0) :
     2 * P {ω | ∀ j ∈ Icc 1 (2 * n), partialSum ξ j ω < 0} =
@@ -203,8 +210,9 @@ theorem IsSimpleRandomWalk.two_mul_measure_forall_neg_eq (h : IsSimpleRandomWalk
   simpa only [partialSum_neg, Pi.neg_apply, neg_pos, neg_eq_zero] using
     h.neg.two_mul_measure_forall_pos_eq hn
 
-/-- Almost surely, a walk that avoids `0` at times `1, ..., m` is positive at all of these times
-or negative at all of them: its steps are `1` or `-1`, so it keeps the sign of its first step. -/
+/-- Almost surely, a walk that avoids $`0` at times $`1, \ldots, m` is positive at all of these
+times or negative at all of them: its steps are $`1` or $`-1`, so it keeps the sign of its first
+step. -/
 theorem IsSimpleRandomWalk.setOf_forall_ne_zero_ae_eq_union (h : IsSimpleRandomWalk P ξ)
     (m : ℕ) :
     {ω | ∀ j ∈ Icc 1 m, partialSum ξ j ω ≠ 0} =ᵐ[P]
@@ -227,9 +235,9 @@ theorem IsSimpleRandomWalk.setOf_forall_ne_zero_ae_eq_union (h : IsSimpleRandomW
     · exact (hp j hj).ne'
     · exact (hn j hj).ne
 
-/-- For `m ≥ 1`, an event `F` together with the event that the walk avoids `0` at times
-`1, ..., m` splits into `F` with a walk positive at these times and `F` with a walk negative at
-these times. -/
+/-- For $`m \ge 1`, an event {lean}`F` together with the event that the walk avoids $`0` at times
+$`1, \ldots, m` splits into {lean}`F` with a walk positive at these times and {lean}`F` with a walk
+negative at these times. -/
 theorem IsSimpleRandomWalk.measure_inter_forall_ne_zero (h : IsSimpleRandomWalk P ξ) (F : Set Ω)
     {m : ℕ} (hm : m ≠ 0) :
     P (F ∩ {ω | ∀ j ∈ Icc 1 m, partialSum ξ j ω ≠ 0}) =
@@ -244,8 +252,8 @@ theorem IsSimpleRandomWalk.measure_inter_forall_ne_zero (h : IsSimpleRandomWalk 
   · exact ⟨fun ⟨⟨hF, hω⟩, hnp⟩ ↦ ⟨hF, hω.resolve_left hnp⟩,
       fun ⟨hF, hn⟩ ↦ ⟨⟨hF, Or.inr hn⟩, fun hp ↦ lt_asymm (hp m hlast) (hn m hlast)⟩⟩
 
-/-- **Avoiding zero** (Durrett, Lemma 4.9.3). The walk avoids `0` at times `1, ..., 2 * n` with
-the probability that it is at `0` at time `2 * n`. -/
+/-- *Avoiding zero* (Durrett, Lemma 4.9.3). The walk avoids $`0` at times $`1, \ldots, 2 \cdot n`
+with the probability that it is at $`0` at time $`2 \cdot n`. -/
 theorem IsSimpleRandomWalk.measure_forall_ne_zero_eq (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
     P {ω | ∀ j ∈ Icc 1 (2 * n), partialSum ξ j ω ≠ 0} = P {ω | partialSum ξ (2 * n) ω = 0} := by
   rcases eq_or_ne n 0 with rfl | hn

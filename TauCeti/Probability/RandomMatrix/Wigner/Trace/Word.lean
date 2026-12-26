@@ -10,15 +10,20 @@ public import TauCeti.Combinatorics.TreeWalk.Product
 public import TauCeti.LinearAlgebra.Matrix.Trace.Pow
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace words of Wigner matrices
 
-The moment method for the semicircle law expands the expected moment `E trace Hₙᵏ` of a Wigner
-matrix `Hₙ` into a sum over closed walks `w : Fin k → Fin n` of the expectations of the products
-`∏ₜ Hₙ (w t) (w (t + 1))` of the entries read along the walk (`Matrix.trace_pow_eq_sum_prod`).
-Each step `w t → w (t + 1)` reads the entry at the unordered position `s(w t, w (t + 1))`, its
-*edge*; a loop `w t = w (t + 1)` reads a diagonal entry.
+The moment method for the semicircle law expands the expected moment $`E \operatorname{trace} H_n^k`
+of a Wigner matrix $`H_n` into a sum over closed walks
+$`w : \operatorname{Fin}(k) \to \operatorname{Fin}(n)` of the expectations of the products
+$`\prod_t H_n(w(t), w(t + 1))` of the entries read along the walk
+({name}`Matrix.trace_pow_eq_sum_prod`). Each step $`w t \to w (t + 1)` reads the entry at the
+unordered position $`s(w(t), w(t + 1))`, its _edge_; a loop $`w(t) = w(t + 1)` reads a diagonal
+entry.
 
 When the corner entries are independent, two products of entries reading disjoint sets of
 unordered positions are independent and factor in expectation. When the corner entries are also
@@ -28,12 +33,12 @@ traversing each of their edges at least twice contribute to the expected moment.
 reduction of the trace-word expansion; the remaining walks are then classified by their numbers of
 vertices and distinct edges.
 
-For a leading word of length `2 * m`, the maximal `m + 1` visited vertices force a
-double-traversal tree. Pairing each discovery with its reverse reduces the entry product
-to independent squared absolute values. Common off-diagonal second moment `s` in the `n × n` corner
-then gives `((n : ℂ)⁻¹ * s) ^ m` (in particular `n⁻ᵐ` when `s = 1`), without centering, higher
-moments, or any assumptions on the diagonal entries. The path formulation includes the zero-step
-case and proves integrability first.
+For a leading word of length $`2 \cdot m`, the maximal $`m + 1` visited vertices force a
+double-traversal tree. Pairing each discovery with its reverse reduces the entry product to
+independent squared absolute values. Common off-diagonal second moment $`s` in the $`n \times n`
+corner then gives $`((n : \mathbb{C})^{-1} \cdot s)^m` (in particular $`n^{-m}` when $`s = 1`),
+without centering, higher moments, or any assumptions on the diagonal entries. The path formulation
+includes the zero-step case and proves integrability first.
 
 For words in a family of jointly independent Wigner matrices, each step also records its matrix
 index. Singleton vanishing and block factorization then apply to pairs of a matrix index and an
@@ -41,54 +46,57 @@ unordered position, yielding a trace expansion for products of different matrice
 
 ## Main results
 
-* `TauCeti.integral_prod_wignerMatrix_apply_eq_zero_of_ne` and
-  `TauCeti.integral_prod_wignerMatrix_apply_eq_zero`: for independent corner entries with centred
-  upper entries, a product of entries reading some off-diagonal unordered position (or any
+* {forward}`TauCeti.integral_prod_wignerMatrix_apply_eq_zero_of_ne` and
+  {forward}`TauCeti.integral_prod_wignerMatrix_apply_eq_zero`: for independent corner entries with
+  centred upper entries, a product of entries reading some off-diagonal unordered position (or any
   unordered position when the diagonal is also centred) exactly once has expectation zero.
-* `TauCeti.integral_prod_wignerMatrix_apply_eq_prod`: for independent corner entries, the
+* {forward}`TauCeti.integral_prod_wignerMatrix_apply_eq_prod`: for independent corner entries, the
   expected product of entries factors over the unordered positions read.
-* `TauCeti.norm_integral_prod_wignerMatrix_apply_le_of_no_singleton_edge`: for independent
-  corner entries, an entry product reading each of its `e` unordered positions at least twice has
-  expectation of norm at most `c ^ e * b ^ (k - 2 * e)`, where `k` is the number of factors,
-  provided `∫ ‖Hₙ i j‖ ^ d ≤ b ^ (d - 2) * c` for each position `s(i, j)` read `d` times.
-* `TauCeti.integral_trace_pow_wignerMatrix_eq_sum_no_singleton_nonloop_edge` and
-  `TauCeti.integral_trace_pow_wignerMatrix`: for `k > 0`, when the corner entries are independent
-  and in `Lᵏ` with centred upper entries, the expectation of `(Hₙ ^ k).trace` restricts to closed
-  walks traversing each nonloop edge at least twice (and each edge at least twice when the diagonal
-  is also centred). The integrability of `(Hₙ ^ k).trace` for corner entries
-  in `Lᵏ`, which needs neither independence nor centering, is
-  `TauCeti.integrable_trace_pow_wignerMatrix` in
-  `TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability`; that theorem covers every `k`
-  and assumes a finite measure when `k = 0`.
+* {forward}`TauCeti.norm_integral_prod_wignerMatrix_apply_le_of_no_singleton_edge`: for independent
+  corner entries, an entry product reading each of its $`e` unordered positions at least twice has
+  expectation of norm at most $`c^e \cdot b^{k - 2 \cdot e}`, where $`k` is the number of factors,
+  provided $`\int \|H_n(i, j)\|^d \le b^{d - 2} \cdot c` for each position $`s(i, j)` read $`d`
+  times.
+* {forward}`TauCeti.integral_trace_pow_wignerMatrix_eq_sum_no_singleton_nonloop_edge` and
+  {forward}`TauCeti.integral_trace_pow_wignerMatrix`: for $`k > 0`, when the corner entries are
+  independent and in $`L^k` with centred upper entries, the expectation of
+  $`\operatorname{trace}(H_n^k)` restricts to closed walks traversing each nonloop edge at least
+  twice (and each edge at least twice when the diagonal is also centred). The integrability of
+  $`\operatorname{trace}(H_n^k)` for corner entries in $`L^k`, which needs neither independence nor
+  centering, is
+  {name (scope := "TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability")}`TauCeti.integrable_trace_pow_wignerMatrix`
+  in {module -checked}`TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability`; that theorem
+  covers every $`k` and assumes a finite measure when $`k = 0`.
 
-* `TauCeti.integrable_prod_wignerMatrix_apply_path`,
-  `TauCeti.integral_prod_wignerMatrix_apply_path`, and
-  `TauCeti.integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq`: integrability and
-  second-moment product formulas for double-traversal tree paths (including `m = 0`).
-* `TauCeti.integral_prod_wignerMatrix_apply_leading`,
-  `TauCeti.integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq`, and
-  `TauCeti.integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq_one`: second-moment
-  product formulas for leading cyclic Wigner words, giving `((n : ℂ)⁻¹ * s) ^ m` under
-  independence and common off-diagonal second moment `s` in the `n × n` corner (and `n⁻ᵐ` when
-  `s = 1`).
+* {forward}`TauCeti.integrable_prod_wignerMatrix_apply_path`,
+  {forward}`TauCeti.integral_prod_wignerMatrix_apply_path`, and
+  {forward}`TauCeti.integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq`: integrability and
+  second-moment product formulas for double-traversal tree paths (including $`m = 0`).
+* {forward}`TauCeti.integral_prod_wignerMatrix_apply_leading`,
+  {forward}`TauCeti.integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq`, and
+  {forward}`TauCeti.integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq_one`:
+  second-moment product formulas for leading cyclic Wigner words, giving
+  $`((n : \mathbb{C})^{-1} \cdot s)^m` under independence and common off-diagonal second moment $`s`
+  in the $`n \times n` corner (and $`n^{-m}` when $`s = 1`).
 
-* `TauCeti.indepFun_prod_wignerMatrix_family_apply_of_disjoint` and
-  `TauCeti.integral_prod_mul_prod_wignerMatrix_family_apply_of_disjoint`: entry products of a
-  family reading disjoint sets of pairs of a matrix index and an unordered position are
+* {forward}`TauCeti.indepFun_prod_wignerMatrix_family_apply_of_disjoint` and
+  {forward}`TauCeti.integral_prod_mul_prod_wignerMatrix_family_apply_of_disjoint`: entry products of
+  a family reading disjoint sets of pairs of a matrix index and an unordered position are
   independent and factor in expectation.
-* `TauCeti.integral_prod_wignerMatrix_family_apply_eq_zero_of_ne`: a singleton off-diagonal
+* {forward}`TauCeti.integral_prod_wignerMatrix_family_apply_eq_zero_of_ne`: a singleton off-diagonal
   position of one matrix in a family gives expectation zero.
-* `TauCeti.integral_wignerMatrix_apply_mul_wignerMatrix_apply`: the covariance of oppositely
-  oriented off-diagonal entries, within one matrix or across two matrices of the family.
-* `TauCeti.integral_prod_wignerMatrix_family_apply_eq_prod_parts`: expected entry products
+* {forward}`TauCeti.integral_wignerMatrix_apply_mul_wignerMatrix_apply`: the covariance of
+  oppositely oriented off-diagonal entries, within one matrix or across two matrices of the family.
+* {forward}`TauCeti.integral_prod_wignerMatrix_family_apply_eq_prod_parts`: expected entry products
   factor over partition blocks that keep equal matrix-index and position pairs together.
-* `TauCeti.integral_trace_list_ofFn_wignerMatrix_eq_sum`: the trace-word expansion for a family.
+* {forward}`TauCeti.integral_trace_list_ofFn_wignerMatrix_eq_sum`: the trace-word expansion for a
+  family.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.3.
 -/
 
@@ -104,8 +112,8 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper �
 
 section SingleEdge
 
-/-- The coordinate of the `n × n` corner entry array read by the `(i, j)` entry of an `n × n`
-Wigner matrix. -/
+/-- The coordinate of the $`n \times n` corner entry array read by the $`(i, j)` entry of an
+$`n \times n` Wigner matrix. -/
 private def entryIndex {n : ℕ} (i j : Fin n) :
     {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} :=
   if h : i.val < j.val then .inl ⟨⟨(i, j), h⟩, j.isLt⟩
@@ -119,7 +127,7 @@ private theorem entryIndex_eq_entryIndex_iff {n : ℕ} {i j i' j' : Fin n} :
   unfold entryIndex
   split_ifs <;> simp [Fin.ext_iff] <;> omega
 
-/-- The `(i, j)` entry of a Wigner matrix, up to the factor `1/√n`, as a function of the
+/-- The $`(i, j)` entry of a Wigner matrix, up to the factor $`1/\sqrt{n}`, as a function of the
 coordinate of the array it reads: the coordinate itself above the diagonal, its conjugate below
 it, and its real part on it. -/
 private def orientEntry {n : ℕ} (i j : Fin n) (z : ℂ) : ℂ :=
@@ -144,7 +152,7 @@ private theorem wignerMatrix_apply_eq_orientEntry {n : ℕ} (ω : Ω) (i j : Fin
     simp [orientEntry, entryIndex]
   · simp [orientEntry, entryIndex, h, h.not_gt]
 
-/-- The coordinates of the `n × n` corner entry array are almost everywhere measurable. -/
+/-- The coordinates of the $`n \times n` corner entry array are almost everywhere measurable. -/
 private theorem aemeasurable_cornerEntry {n : ℕ}
     (hξm : ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ ij) P)
     (hηm : ∀ i < n, AEMeasurable (η i) P)
@@ -154,8 +162,8 @@ private theorem aemeasurable_cornerEntry {n : ℕ}
   | inl ij => exact hξm ij.val ij.property
   | inr i => exact Complex.measurable_ofReal.comp_aemeasurable (hηm i.val i.property)
 
-/-- The coordinate of the corner entry array read by the `(i, j)` entry is almost everywhere
-measurable when the upper entry at the unordered position `{i, j}` is, or, for `i = j`, the
+/-- The coordinate of the corner entry array read by the $`(i, j)` entry is almost everywhere
+measurable when the upper entry at the unordered position $`\{i, j\}` is, or, for $`i = j`, the
 diagonal entry. -/
 private theorem aemeasurable_cornerEntry_entryIndex {n : ℕ} {i j : Fin n}
     (hξm : ∀ ij : StrictUpper, s(ij.val.1, ij.val.2) = s(i.val, j.val) → AEMeasurable (ξ ij) P)
@@ -168,9 +176,9 @@ private theorem aemeasurable_cornerEntry_entryIndex {n : ℕ} {i j : Fin n}
   · exact hξm _ Sym2.eq_swap
   · exact Complex.measurable_ofReal.comp_aemeasurable (hηm (Fin.ext (by omega)))
 
-/-- **Family products reading disjoint coordinates are independent.** Let the corner entries of
-size `n` of a family of Wigner arrays be jointly independent. Two finite products of entries of the
-matrices of the family, the factors reading the matrices of indices `c₁ s` and `c₂ t`, are
+/-- *Family products reading disjoint coordinates are independent.* Let the corner entries of size
+{lean}`n` of a family of Wigner arrays be jointly independent. Two finite products of entries of the
+matrices of the family, the factors reading the matrices of indices $`c_1 s` and $`c_2 t`, are
 independent when no factor of the first reads the same unordered position of the same matrix as a
 factor of the second. No centering or finite-moment assumption is required. -/
 theorem indepFun_prod_wignerMatrix_family_apply_of_disjoint {κ ι₁ ι₂ : Type*} [Fintype ι₁]
@@ -197,8 +205,8 @@ theorem indepFun_prod_wignerMatrix_family_apply_of_disjoint {κ ι₁ ι₂ : Ty
     (fun _ ↦ measurable_const.mul (measurable_orientEntry _ _))).congr ?_ ?_ <;>
   exact .of_forall fun ω ↦ by simp only [wignerMatrix_apply_eq_orientEntry]
 
-/-- **Factorization of family products reading disjoint coordinates.** Let the corner entries of
-size `n` of a family of Wigner arrays be jointly independent. When no factor of a first finite
+/-- *Factorization of family products reading disjoint coordinates.* Let the corner entries of
+size {lean}`n` of a family of Wigner arrays be jointly independent. When no factor of a first finite
 product of entries of the matrices of the family reads the same unordered position of the same
 matrix as a factor of a second one, the integral of their product equals the product of their
 integrals. -/
@@ -246,11 +254,11 @@ private theorem integral_prod_wignerMatrix_apply_eq_zero_of_integral_eq_zero
     (by simpa only [wignerMatrix_apply_eq_orientEntry] using hzero)
   simpa only [wignerMatrix_apply_eq_orientEntry] using h
 
-/-- **Singleton off-diagonal edges vanish.** Let the entries in the `n × n` corner be independent
-with centred strictly upper coordinates. For a finite family of positions `(u s, v s)`, if an
-off-diagonal unordered position `s(u t, v t)` (`u t ≠ v t`) is read by no other member of the
-family, then the product of the corresponding entries of the `n × n` Wigner matrix has expectation
-zero. Diagonal coordinates need not be centred. -/
+/-- *Singleton off-diagonal edges vanish.* Let the entries in the $`n \times n` corner be
+independent with centred strictly upper coordinates. For a finite family of positions
+$`(u(s), v(s))`, if an off-diagonal unordered position {lean}`s(u t, v t)` ({lean}`u t ≠ v t`) is
+read by no other member of the family, then the product of the corresponding entries of the
+$`n \times n` Wigner matrix has expectation zero. Diagonal coordinates need not be centred. -/
 theorem integral_prod_wignerMatrix_apply_eq_zero_of_ne {ι : Type*} [Fintype ι] {n : ℕ}
     (hξm : ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ ij) P)
     (hηm : ∀ i < n, AEMeasurable (η i) P)
@@ -266,10 +274,10 @@ theorem integral_prod_wignerMatrix_apply_eq_zero_of_ne {ι : Type*} [Fintype ι]
     (fun _ ↦ ()) u v (fun s _ ↦ ht s)
     (integral_wignerMatrix_apply_eq_zero_of_ne hξ hne)
 
-/-- **Singleton edges vanish.** Let the entries in the `n × n` corner be independent and centred.
-For a finite family of positions `(u s, v s)`, if the unordered position `s(u t, v t)` is read by
-no other member of the family, then the product of the corresponding entries of the `n × n` Wigner
-matrix has expectation zero. -/
+/-- *Singleton edges vanish.* Let the entries in the $`n \times n` corner be independent and
+centred. For a finite family of positions $`(u(s), v(s))`, if the unordered position
+{lean}`s(u t, v t)` is read by no other member of the family, then the product of the corresponding
+entries of the $`n \times n` Wigner matrix has expectation zero. -/
 theorem integral_prod_wignerMatrix_apply_eq_zero {ι : Type*} [Fintype ι] {n : ℕ}
     (hξm : ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ ij) P)
     (hηm : ∀ i < n, AEMeasurable (η i) P)
@@ -299,19 +307,19 @@ section Family
 
 /-! ### Words in a family of Wigner matrices
 
-The matrices `wignerMatrix (ξ a) (η a) n` indexed by `a : κ` are built from the arrays `ξ a` and
-`η a`. A word in them reads, at each factor, an entry of the matrix of a given index. When all the
-corner entries of all the arrays are jointly independent, a factor reads the coordinate indexed
-by its matrix index and its unordered position, so the vanishing of singleton edges and the
-factorization of expected products of the single-matrix case hold with these pairs in place of
-unordered positions. -/
+The matrices $`\operatorname{wignerMatrix}(\xi(a), \eta(a), n)` indexed by $`a : \kappa` are built
+from the arrays $`\xi a` and $`\eta a`. A word in them reads, at each factor, an entry of the matrix
+of a given index. When all the corner entries of all the arrays are jointly independent, a factor
+reads the coordinate indexed by its matrix index and its unordered position, so the vanishing of
+singleton edges and the factorization of expected products of the single-matrix case hold with these
+pairs in place of unordered positions. -/
 
-/-- **Singleton edges of a family vanish.** Let the corner entries of size `n` of a family of
-Wigner arrays be jointly independent, with centred strictly upper coordinates. In a finite
-product of entries of the matrices of the family, the factor `t` reading the entry at
-`(u t, v t)` of the matrix of index `c t`, if the off-diagonal position `s(u t, v t)` of that
-matrix is read by no other factor, then the product has expectation zero. Diagonal coordinates
-need not be centred. -/
+/-- *Singleton edges of a family vanish.* Let the corner entries of size {lean}`n` of a family of
+Wigner arrays be jointly independent, with centred strictly upper coordinates. In a finite product
+of entries of the matrices of the family, the factor {lean}`t` reading the entry at
+{lean}`(u t, v t)` of the matrix of index {lean}`c t`, if the off-diagonal position
+{lean}`s(u t, v t)` of that matrix is read by no other factor, then the product has expectation
+zero. Diagonal coordinates need not be centred. -/
 theorem integral_prod_wignerMatrix_family_apply_eq_zero_of_ne {ι : Type*} [Fintype ι] {n : ℕ}
     (hξm : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ a ij) P)
     (hηm : ∀ a, ∀ i < n, AEMeasurable (η a i) P)
@@ -325,11 +333,11 @@ theorem integral_prod_wignerMatrix_family_apply_eq_zero_of_ne {ι : Type*} [Fint
   integral_prod_wignerMatrix_apply_eq_zero_of_integral_eq_zero hξm hηm hindep c u v ht
     (integral_wignerMatrix_apply_eq_zero_of_ne (hξ (c t)) hne)
 
-/-- **Covariance of entries of a family.** Let the corner entries of size `n` of a family of
+/-- *Covariance of entries of a family.* Let the corner entries of size {lean}`n` of a family of
 Wigner arrays be jointly independent, with centred strictly upper coordinates of second absolute
-moments `s a`. Reading the off-diagonal position `s(i, j)` in the two opposite directions, in the
-matrices of indices `a` and `b`, gives an expected product `n⁻¹ s a` when `a = b` and `0`
-otherwise. -/
+moments {lean}`s a`. Reading the off-diagonal position $`s(i, j)` in the two opposite directions, in
+the matrices of indices {lean}`a` and {lean}`b`, gives an expected product $`n^{-1} s a` when
+$`a = b` and $`0` otherwise. -/
 theorem integral_wignerMatrix_apply_mul_wignerMatrix_apply [DecidableEq κ] {n : ℕ} {s : κ → ℝ}
     (hξm : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ a ij) P)
     (hηm : ∀ a, ∀ i < n, AEMeasurable (η a i) P)
@@ -357,12 +365,12 @@ theorem integral_wignerMatrix_apply_mul_wignerMatrix_apply [DecidableEq κ] {n :
         · exact absurd ht.symm (by simpa using hab)
     simpa [Fin.prod_univ_two] using h
 
-/-- **Factorization of words in a family over blocks.** Let the corner entries of size `n` of a
-family of Wigner arrays be jointly independent. Group the factors of a finite product of entries
-of the matrices of the family into the blocks of a partition `Q`, so that two factors reading the
-same position of the same matrix lie in the same block. Then the expected product is the
-product, over the blocks, of the expected products of the factors in each block. No integrability
-or centering is assumed. -/
+/-- *Factorization of words in a family over blocks.* Let the corner entries of size {lean}`n` of a
+family of Wigner arrays be jointly independent. Group the factors of a finite product of entries of
+the matrices of the family into the blocks of a partition {lean}`Q`, so that two factors reading the
+same position of the same matrix lie in the same block. Then the expected product is the product,
+over the blocks, of the expected products of the factors in each block. No integrability or
+centering is assumed. -/
 theorem integral_prod_wignerMatrix_family_apply_eq_prod_parts {ι : Type*} [Fintype ι]
     [DecidableEq ι] {n : ℕ}
     (hξm : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ a ij) P)
@@ -383,12 +391,13 @@ theorem integral_prod_wignerMatrix_family_apply_eq_prod_parts {ι : Type*} [Fint
       (entryIndex_eq_entryIndex_iff.mp (Prod.ext_iff.mp hst).2))
   simpa only [wignerMatrix_apply_eq_orientEntry] using h
 
-/-- **Trace-word expansion of words in a family.** Let the corner entries of size `n` of a
-family of Wigner arrays be jointly independent and in `Lᵏ` (`k ≠ 0`), with centred strictly
+/-- *Trace-word expansion of words in a family.* Let the corner entries of size {lean}`n` of a
+family of Wigner arrays be jointly independent and in $`L^k` ($`k \ne 0`), with centred strictly
 upper coordinates. Then the expected trace of the product of the matrices of indices
-`c 0, …, c (k - 1)` is the sum, over the closed walks `w : Fin k → Fin n` in which every nonloop
-step shares its matrix index and its unordered edge with another step, of the expected product of
-the entries read along the walk. -/
+$`c 0, \ldots, c (k - 1)` is the sum, over the closed walks
+$`w : \operatorname{Fin}(k) \to \operatorname{Fin}(n)` in which every nonloop step shares its matrix
+index and its unordered edge with another step, of the expected product of the entries read along
+the walk. -/
 theorem integral_trace_list_ofFn_wignerMatrix_eq_sum [DecidableEq κ] {k n : ℕ} [NeZero k]
     (hindep : iIndepFun
       (fun r : κ × ({ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n}) ↦
@@ -423,10 +432,11 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper �
 
 section SingleEdge
 
-/-- **Trace-word expansion of Wigner moments without diagonal centering.** Let the entries in the
-`n × n` corner be independent and in `Lᵏ` (`k ≠ 0`), with centred strictly upper coordinates. Then
-the expected trace of `Hₙᵏ` is the sum, over closed walks `w : Fin k → Fin n` with no singleton
-nonloop edge, of the expected product of the entries of `Hₙ` along the walk. -/
+/-- *Trace-word expansion of Wigner moments without diagonal centering.* Let the entries in the
+$`n \times n` corner be independent and in $`L^k` ($`k \ne 0`), with centred strictly upper
+coordinates. Then the expected trace of $`H_n^k` is the sum, over closed walks
+$`w : \operatorname{Fin}(k) \to \operatorname{Fin}(n)` with no singleton nonloop edge, of the
+expected product of the entries of $`H_n` along the walk. -/
 theorem integral_trace_pow_wignerMatrix_eq_sum_no_singleton_nonloop_edge {k n : ℕ} (hk : k ≠ 0)
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -445,11 +455,11 @@ theorem integral_trace_pow_wignerMatrix_eq_sum_no_singleton_nonloop_edge {k n : 
       (iIndepFun_unit_family_of_iIndepFun hindep)
       (fun _ ↦ hξ) (fun _ ↦ hξk) (fun _ ↦ hηk) (fun _ ↦ ())
 
-/-- **Trace-word expansion of Wigner moments.** Let the entries in the `n × n` corner be
-independent, centred and in `Lᵏ`, `k ≠ 0`. Then the expected trace of `Hₙᵏ` is the sum, over the
-closed walks `w : Fin k → Fin n` that traverse each of their edges `s(w t, w (t + 1))` at least
-twice, of the expected product of the entries of `Hₙ` along the walk: the closed walks with an edge
-traversed exactly once contribute zero. -/
+/-- *Trace-word expansion of Wigner moments.* Let the entries in the $`n \times n` corner be
+independent, centred and in $`L^k`, $`k \ne 0`. Then the expected trace of $`H_n^k` is the sum, over
+the closed walks $`w : \operatorname{Fin}(k) \to \operatorname{Fin}(n)` that traverse each of their
+edges $`s(w(t), w(t + 1))` at least twice, of the expected product of the entries of $`H_n` along
+the walk: the closed walks with an edge traversed exactly once contribute zero. -/
 theorem integral_trace_pow_wignerMatrix {k n : ℕ} (hk : k ≠ 0)
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -474,7 +484,7 @@ theorem integral_trace_pow_wignerMatrix {k n : ℕ} (hk : k ≠ 0)
     (fun i hi ↦ (hηk i hi).aestronglyMeasurable.aemeasurable) hindep hξ hη _ _
     fun s hs ↦ by_contra fun hst ↦ ht s hst hs
 
-/-- The coordinate of the `n × n` corner entry array read at an unordered position. -/
+/-- The coordinate of the $`n \times n` corner entry array read at an unordered position. -/
 private def sym2Index {n : ℕ} :
     Sym2 (Fin n) → {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} :=
   Sym2.lift ⟨entryIndex, fun _ _ ↦ entryIndex_eq_entryIndex_iff.mpr Sym2.eq_swap⟩
@@ -486,9 +496,9 @@ private theorem sym2Index_injective {n : ℕ} : Function.Injective (sym2Index (n
   exact entryIndex_eq_entryIndex_iff.mp h
 
 open Finset in
-/-- **Factorization of expected Wigner words.** Let the entries in the `n × n` corner be
-independent. Then the expected product of the entries `Hₙ (u s) (v s)` is the product, over the
-unordered positions `x` read, of the expected products of the factors read at `x`. No
+/-- *Factorization of expected Wigner words.* Let the entries in the $`n \times n` corner be
+independent. Then the expected product of the entries $`H_n(u(s), v(s))` is the product, over the
+unordered positions $`x` read, of the expected products of the factors read at $`x`. No
 integrability or centering is assumed. -/
 theorem integral_prod_wignerMatrix_apply_eq_prod {ι : Type*} [Fintype ι] {n : ℕ}
     (hξm : ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ ij) P)
@@ -518,12 +528,13 @@ theorem integral_prod_wignerMatrix_apply_eq_prod {ι : Type*} [Fintype ι] {n : 
     simp only [sym2Index, Sym2.lift_mk, wignerMatrix_apply_eq_orientEntry]
 
 open Finset in
-/-- **Expected Wigner words reading each position at least twice.** Let the entries in the
-`n × n` corner be independent, and let each unordered position read by the family `(u s, v s)`
-be read at least twice, the upper and diagonal entries read being almost everywhere measurable.
-If the position of each factor `s` is read `d` times and
-`∫ ‖Hₙ (u s) (v s)‖ ^ d ≤ b ^ (d - 2) * c`, the expected product of the entries has norm at most
-`c ^ e * b ^ (card ι - 2 * e)`, where `e` is the number of distinct unordered positions read. -/
+/-- *Expected Wigner words reading each position at least twice.* Let the entries in the
+$`n \times n` corner be independent, and let each unordered position read by the family
+$`(u(s), v(s))` be read at least twice, the upper and diagonal entries read being almost everywhere
+measurable. If the position of each factor $`s` is read $`d` times and
+$`\int \|H_n(u(s), v(s))\|^d \le b^{d - 2} \cdot c`, the expected product of the entries has norm at
+most $`c^e \cdot b^{\operatorname{card} \iota - 2 \cdot e}`, where $`e` is the number of distinct
+unordered positions read. -/
 theorem norm_integral_prod_wignerMatrix_apply_le_of_no_singleton_edge {ι : Type*} [Fintype ι]
     {n : ℕ} {b c : ℝ}
     (hindep : iIndepFun
@@ -621,8 +632,8 @@ private theorem prod_path_eq_prod_discoveryFactor (v : Fin (2 * m + 1) → Fin n
   rw [Complex.ofReal_pow]
   exact Complex.mul_conj' _
 
-/-- A double-traversal tree word is integrable when the upper entries in the `n × n` corner are
-independent and their squared absolute values are integrable. The diagonal entries may be
+/-- A double-traversal tree word is integrable when the upper entries in the $`n \times n` corner
+are independent and their squared absolute values are integrable. The diagonal entries may be
 arbitrary. -/
 theorem integrable_prod_wignerMatrix_apply_path
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → Integrable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
@@ -639,7 +650,7 @@ theorem integrable_prod_wignerMatrix_apply_path
     (prod_path_eq_prod_discoveryFactor v hclosed hv he ω).symm)
 
 /-- The expected product along a double-traversal tree path is the product of the second
-absolute moments at its discovery steps whenever the upper entries in the `n × n` corner are
+absolute moments at its discovery steps whenever the upper entries in the $`n \times n` corner are
 independent and have almost-everywhere strongly measurable squared norms. No centering, identical
 distribution, or diagonal assumption is needed. -/
 theorem integral_prod_wignerMatrix_apply_path
@@ -664,11 +675,12 @@ theorem integral_prod_wignerMatrix_apply_path
   rw [Finset.prod_coe_sort _ (fun i : Fin (2 * m) ↦
     ∫ ω, ‖wignerMatrix ξ η n ω (v i.castSucc) (v i.succ)‖ ^ 2 ∂P)]
 
-/-- Along any closed double-traversal tree path `v : Fin (2 * m + 1) → Fin n`, the expected product
-of Wigner entries equals `((n : ℂ)⁻¹ * s) ^ m` whenever the strictly upper coordinates `ξ` in the
-`n × n` corner are independent, have almost-everywhere strongly measurable squared norms, and have
-common second absolute moment `s`. The zero-step path (`m = 0`) contributes `1`, and neither
-centering nor any assumption on the diagonal entries `η` is needed. -/
+/-- Along any closed double-traversal tree path {lean}`v : Fin (2 * m + 1) → Fin n`, the expected
+product of Wigner entries equals $`((n : \mathbb{C})^{-1} \cdot s)^m` whenever the strictly upper
+coordinates {lean}`ξ` in the $`n \times n` corner are independent, have almost-everywhere strongly
+measurable squared norms, and have common second absolute moment {lean}`s`. The zero-step path
+($`m = 0`) contributes $`1`, and neither centering nor any assumption on the diagonal entries
+{lean}`η` is needed. -/
 theorem integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq {s : ℝ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEStronglyMeasurable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
     (hξindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)
@@ -690,9 +702,9 @@ theorem integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq {s : ℝ}
     Nat.add_sub_cancel]
   simp only [Complex.ofReal_pow, Complex.ofReal_mul, Complex.ofReal_inv, Complex.ofReal_natCast]
 
-/-- With independent upper entries in the `n × n` corner having unit second absolute moments, every
-double-traversal tree path of length `2 * m` has expected entry product `n⁻ᵐ`. The zero-step path
-contributes `1`. -/
+/-- With independent upper entries in the $`n \times n` corner having unit second absolute moments,
+every double-traversal tree path of length $`2 \cdot m` has expected entry product $`n^{-m}`. The
+zero-step path contributes $`1`. -/
 theorem integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq_one
     (hindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)
     (hsecond : ∀ ij : StrictUpper, ij.val.2 < n → ∫ ω, ‖ξ ij ω‖ ^ 2 ∂P = 1)
@@ -706,8 +718,8 @@ theorem integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq_one
     (fun ij hij ↦ (integrable_of_integral_eq_one (hsecond ij hij)).aestronglyMeasurable)
     hindep hsecond v hclosed hv he
 
-/-- A leading cyclic Wigner word is integrable when the upper entries in the `n × n` corner are
-independent and their squared absolute values are integrable. The diagonal entries may be
+/-- A leading cyclic Wigner word is integrable when the upper entries in the $`n \times n` corner
+are independent and their squared absolute values are integrable. The diagonal entries may be
 arbitrary. -/
 theorem integrable_prod_wignerMatrix_apply_leading
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → Integrable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
@@ -729,7 +741,7 @@ theorem integrable_prod_wignerMatrix_apply_leading
 
 /-- The expected product along a leading cyclic Wigner word is the product of the second
 absolute moments at its discovery steps. Only measurability of the squared upper entries and
-independence in the `n × n` corner are required; the diagonal entries may be arbitrary. -/
+independence in the $`n \times n` corner are required; the diagonal entries may be arbitrary. -/
 theorem integral_prod_wignerMatrix_apply_leading [NeZero m]
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEStronglyMeasurable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
     (hindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)
@@ -744,11 +756,11 @@ theorem integral_prod_wignerMatrix_apply_leading [NeZero m]
     integral_prod_wignerMatrix_apply_path (η := η) hξ hindep (cyclicPath w)
       (by simp) (by simpa using hv) (card_edge_fiber_cyclicPath w h hv)
 
-/-- Along any leading cyclic word `w : Fin (2 * m) → Fin n`, the expected product of Wigner entries
-equals `((n : ℂ)⁻¹ * s) ^ m` whenever the strictly upper coordinates `ξ` in the `n × n` corner are
-independent, have almost-everywhere strongly measurable squared norms, and have common second
-absolute moment `s`. Neither centering nor any assumption on the diagonal entries `η` is needed,
-because leading words have no self-loops. -/
+/-- Along any leading cyclic word {lean}`w : Fin (2 * m) → Fin n`, the expected product of Wigner
+entries equals $`((n : \mathbb{C})^{-1} \cdot s)^m` whenever the strictly upper coordinates
+{lean}`ξ` in the $`n \times n` corner are independent, have almost-everywhere strongly measurable
+squared norms, and have common second absolute moment {lean}`s`. Neither centering nor any
+assumption on the diagonal entries {lean}`η` is needed, because leading words have no self-loops. -/
 theorem integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq {s : ℝ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEStronglyMeasurable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
     (hξindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)
@@ -763,9 +775,9 @@ theorem integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq {s : ℝ
     integral_prod_wignerMatrix_apply_path_of_integral_norm_sq_eq (η := η) hξ hξindep hξsq
       (cyclicPath w) (by simp) (by simpa using hv) (card_edge_fiber_cyclicPath w h hv)
 
-/-- **Leading Wigner words.** A cyclic word of length `2 * m`, with no singleton unordered
-edge and `m + 1` distinct vertices, contributes exactly `n⁻ᵐ` to the expected trace.
-Only independence and unit second absolute moments of the upper entries in the `n × n` corner are
+/-- *Leading Wigner words.* A cyclic word of length $`2 \cdot m`, with no singleton unordered edge
+and $`m + 1` distinct vertices, contributes exactly $`n^{-m}` to the expected trace. Only
+independence and unit second absolute moments of the upper entries in the $`n \times n` corner are
 required; centering, higher moments, and all conditions on the diagonal are unnecessary here. -/
 theorem integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq_one
     (hindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)

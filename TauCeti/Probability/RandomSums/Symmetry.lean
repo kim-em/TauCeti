@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Complex
 public import Mathlib.MeasureTheory.Group.Measure
 public import Mathlib.Probability.IdentDistribIndep
 public import TauCeti.Probability.Independence.Randomization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Randomization of field-symmetric summands
@@ -18,19 +21,20 @@ of norm one. A countable independent family of such vectors retains its joint la
 multiplication by random unit scalars independent of the entire family. The multipliers
 may depend on one another, so this includes a single common random phase.
 
-`ProbabilityTheory.iIndepFun.randomize_joint` gives equality in distribution, and
-`ProbabilityTheory.iIndepFun.randomize_joint_with_multipliers` also retains the multipliers
+{forward}`ProbabilityTheory.iIndepFun.randomize_joint` gives equality in distribution, and
+{forward}`ProbabilityTheory.iIndepFun.randomize_joint_with_multipliers` also retains the multipliers
 in the joint law. Both statements allow almost everywhere measurable representatives and
 measurable vector spaces with measurable scalar multiplication.
 
 The product-law argument generalizes the sign-randomization construction in
-`ProbabilityTheory.IndepFun.map_fun_mul_sub_eq_of_identDistrib` and its fixed-sign
-counterpart `ProbabilityTheory.iIndepFun.map_fun_mul_sub_eq_of_identDistrib` in
-`TauCeti.Probability.Independence.Symmetrization`.
+{name (scope := "TauCeti.Probability.Independence.Symmetrization")}`ProbabilityTheory.IndepFun.map_fun_mul_sub_eq_of_identDistrib`
+and its fixed-sign counterpart
+{name (scope := "TauCeti.Probability.Independence.Symmetrization")}`ProbabilityTheory.iIndepFun.map_fun_mul_sub_eq_of_identDistrib`
+in {module -checked}`TauCeti.Probability.Independence.Symmetrization`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 2–8.
 -/
 
@@ -44,9 +48,9 @@ variable {Ω ι 𝕜 E : Type*} [MeasurableSpace Ω] [RCLike 𝕜]
 
 namespace TauCeti
 
-/-- A random vector is field-symmetric if every scalar of norm one preserves its law.
-Over `ℝ` this is sign symmetry; over `ℂ` it requires all rotations. Measurability up to
-null sets is included through `IdentDistrib`. -/
+/-- A random vector is field-symmetric if every scalar of norm one preserves its law. Over
+$`\mathbb{R}` this is sign symmetry; over $`\mathbb{C}` it requires all rotations. Measurability up
+to null sets is included through {name}`IdentDistrib`. -/
 def SymmetricLaw (𝕜 : Type*) [RCLike 𝕜] {E : Type*} [AddCommGroup E]
     [Module 𝕜 E] [MeasurableSpace E] (Z : Ω → E) (P : Measure Ω) : Prop :=
   ∀ a : 𝕜, ‖a‖ = 1 → IdentDistrib (fun ω ↦ a • Z ω) Z P P
@@ -95,8 +99,8 @@ law under negation. This also applies to complex vectors with their real scalar 
         ((Measure.measurePreserving_neg (P.map Z)).fun_comp_hasLaw
           (hasLaw_map hZ)).identDistrib (hasLaw_map hZ)
 
-/-- Field symmetry over `𝕜` implies field symmetry over `ℝ`, that is sign symmetry, for the
-real scalar action restricted from `𝕜`. -/
+/-- Field symmetry over {lean}`𝕜` implies field symmetry over $`\mathbb{R}`, that is sign symmetry,
+for the real scalar action restricted from {lean}`𝕜`. -/
 theorem SymmetricLaw.restrictScalars [Module ℝ E] [IsScalarTower ℝ 𝕜 E] {Z : Ω → E}
     (h : SymmetricLaw 𝕜 Z P) : SymmetricLaw ℝ Z P := fun a ha ↦ by
   simpa only [← RCLike.real_smul_eq_coe_smul] using h (a : 𝕜) (by simpa using ha)

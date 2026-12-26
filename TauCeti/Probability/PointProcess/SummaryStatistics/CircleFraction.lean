@@ -6,41 +6,48 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circle fraction of a planar window and Ripley's threshold for the unit square
 
-For a set `W ⊆ ℝ²`, a point `x` and a radius `r`, the *circle fraction* `circleFraction W x r` is
-the proportion of the angles `θ ∈ [0, 2π)` for which the point `x + r (cos θ, sin θ)` of the circle
-of radius `r` about `x` lies in `W`. It is the edge correction of Ripley's isotropic estimator of
-the `K`-function, which weights a pair of points at distance `r` by the reciprocal of the circle
-fraction; the correction is usable up to the radius `t` for which every circle of radius less than
-`t` about a point of `W` meets `W` in a set of angles of positive measure.
+For a set $`W \subseteq \mathbb{R}^2`, a point $`x` and a radius $`r`, the _circle fraction_
+{forward_lean (ns := TauCeti)}`circleFraction W x r` is the proportion of the angles
+$`\theta \in [0, 2\pi)` for which the point $`x + r(\cos \theta, \sin \theta)` of the circle of
+radius $`r` about $`x` lies in $`W`. It is the edge correction of Ripley's isotropic estimator of
+the $`K`-function, which weights a pair of points at distance $`r` by the reciprocal of the circle
+fraction; the correction is usable up to the radius $`t` for which every circle of radius less than
+$`t` about a point of $`W` meets $`W` in a set of angles of positive measure.
 
-For the closed unit square `[0, 1]²` this threshold is `√2/2`: about a point of the square, every
-circle of radius `r` with `|r| < √2/2` meets it in a set of angles of positive measure, since the
-point of the circle in the diagonal direction towards the farthest corner lies in the open square;
-about the centre `(1/2, 1/2)`, the circle fraction is `0` for every radius `r > √2/2`.
+For the closed unit square $`[0, 1]^2` this threshold is $`\sqrt{2}/2`: about a point of the square,
+every circle of radius $`r` with $`|r| < \sqrt{2}/2` meets it in a set of angles of positive
+measure, since the point of the circle in the diagonal direction towards the farthest corner lies in
+the open square; about the centre $`(1/2, 1/2)`, the circle fraction is $`0` for every radius
+$`r > \sqrt{2}/2`.
 
 ## Main definitions
 
-* `TauCeti.circleFraction W x r`: the fraction of the circle of radius `r` about `x` that lies in
-  `W`, as an element of `ℝ≥0∞`.
-* `TauCeti.unitSquare`: the closed unit square `[0, 1]²` in `EuclideanSpace ℝ (Fin 2)`.
+* {forward_lean}`TauCeti.circleFraction W x r`: the fraction of the circle of radius $`r` about $`x`
+  that lies in $`W`, as an element of $`\mathbb{R}\ge0\infty`.
+* {forward}`TauCeti.unitSquare`: the closed unit square $`[0, 1]^2` in
+  {lean}`EuclideanSpace ℝ (Fin 2)`.
 
 ## Main statements
 
-* `TauCeti.circleFraction_unitSquare_pos`: for `x ∈ [0, 1]²` and `|r| < √2/2`,
-  `0 < circleFraction unitSquare x r`.
-* `TauCeti.circleFraction_unitSquare_center_eq_zero`: for `r > √2/2`, the circle fraction
-  of radius `r` about the centre of the square is `0`.
-* `TauCeti.circleFraction_unitSquare`: the two statements together, for `r ∈ (0, √2/2)`.
+* {forward}`TauCeti.circleFraction_unitSquare_pos`: for $`x \in [0, 1]^2` and $`|r| < \sqrt{2}/2`,
+  {forward_lean (ns := TauCeti)}`0 < circleFraction unitSquare x r`.
+* {forward}`TauCeti.circleFraction_unitSquare_center_eq_zero`: for $`r > \sqrt{2}/2`, the circle
+  fraction of radius $`r` about the centre of the square is $`0`.
+* {forward}`TauCeti.circleFraction_unitSquare`: the two statements together, for
+  $`r \in (0, \sqrt{2}/2)`.
 
 ## References
 
-* B. D. Ripley, *Modelling spatial patterns*, J. Roy. Statist. Soc. Ser. B 39 (1977), 172-212,
+* B. D. Ripley, _Modelling spatial patterns_, J. Roy. Statist. Soc. Ser. B 39 (1977), 172-212,
   §6, p. 180.
-* S. N. Chiu, D. Stoyan, W. S. Kendall and J. Mecke, *Stochastic Geometry and its Applications*,
+* S. N. Chiu, D. Stoyan, W. S. Kendall and J. Mecke, _Stochastic Geometry and its Applications_,
   3rd ed., Wiley, 2013, p. 149.
 -/
 
@@ -53,8 +60,9 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The fraction of the circle of radius `r` about `x` that lies in `W ⊆ ℝ²`: the Lebesgue measure
-of the set of angles `θ ∈ [0, 2π)` with `x + r (cos θ, sin θ) ∈ W`, divided by `2π`. -/
+/-- The fraction of the circle of radius {lean}`r` about {lean}`x` that lies in
+$`W \subseteq \mathbb{R}^2`: the Lebesgue measure of the set of angles $`\theta \in [0, 2\pi)` with
+$`x + r(\cos \theta, \sin \theta) \in W`, divided by $`2\pi`. -/
 def circleFraction (W : Set (EuclideanSpace ℝ (Fin 2))) (x : EuclideanSpace ℝ (Fin 2)) (r : ℝ) :
     ℝ≥0∞ :=
   volume {θ ∈ Ico 0 (2 * π) | x + WithLp.toLp 2 ![r * cos θ, r * sin θ] ∈ W} /
@@ -66,7 +74,7 @@ theorem circleFraction_def (W : Set (EuclideanSpace ℝ (Fin 2))) (x : Euclidean
       volume {θ ∈ Ico 0 (2 * π) | x + WithLp.toLp 2 ![r * cos θ, r * sin θ] ∈ W} /
         ENNReal.ofReal (2 * π) := (rfl)
 
-/-- The closed unit square `[0, 1]²`. -/
+/-- The closed unit square $`[0, 1]^2`. -/
 def unitSquare : Set (EuclideanSpace ℝ (Fin 2)) :=
   {x | ∀ i, x i ∈ Icc (0 : ℝ) 1}
 
@@ -74,7 +82,7 @@ def unitSquare : Set (EuclideanSpace ℝ (Fin 2)) :=
 theorem mem_unitSquare {x : EuclideanSpace ℝ (Fin 2)} :
     x ∈ unitSquare ↔ ∀ i, x i ∈ Icc (0 : ℝ) 1 := Iff.rfl
 
-/-- A circle of radius `0` about a point of `W` lies in `W`. -/
+/-- A circle of radius $`0` about a point of {lean}`W` lies in {lean}`W`. -/
 theorem circleFraction_zero_right {W : Set (EuclideanSpace ℝ (Fin 2))}
     {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ W) : circleFraction W x 0 = 1 := by
   have hset : {θ ∈ Ico 0 (2 * π) | x + WithLp.toLp 2 ![0 * cos θ, 0 * sin θ] ∈ W} =
@@ -87,8 +95,8 @@ theorem circleFraction_zero_right {W : Set (EuclideanSpace ℝ (Fin 2))}
   rw [circleFraction_def, hset, Real.volume_Ico, sub_zero]
   exact ENNReal.div_self (by simp [pi_pos]) ENNReal.ofReal_ne_top
 
-/-- For `t ∈ [0, 1]` and `0 < |r| < √2/2`, a move by `± r √2/2` keeps `t` in the open interval
-`(0, 1)` for one of the two signs. -/
+/-- For $`t \in [0, 1]` and $`0 < |r| < \sqrt{2}/2`, a move by $`\pm r \sqrt{2}/2` keeps {lean}`t`
+in the open interval $`(0, 1)` for one of the two signs. -/
 private theorem exists_sign_add_mem_Ioo {t r : ℝ} (ht : t ∈ Icc (0 : ℝ) 1) (hr₀ : r ≠ 0)
     (hr : |r| < √2 / 2) : ∃ ε : ℝ, (ε = 1 ∨ ε = -1) ∧ t + r * (ε * (√2 / 2)) ∈ Ioo (0 : ℝ) 1 := by
   have hc : 0 < √2 / 2 := by positivity
@@ -104,8 +112,8 @@ private theorem exists_sign_add_mem_Ioo {t r : ℝ} (ht : t ∈ Icc (0 : ℝ) 1)
   · refine ⟨1, .inl rfl, ?_, ?_⟩ <;> rw [abs_of_pos hr'] at hrc hrc₀ <;> linarith
   · refine ⟨-1, .inr rfl, ?_, ?_⟩ <;> rw [abs_of_pos hr'] at hrc hrc₀ <;> linarith
 
-/-- Each of the four diagonal directions `(±√2/2, ±√2/2)` is `(cos θ, sin θ)` for some
-`θ ∈ (0, 2π)`. -/
+/-- Each of the four diagonal directions $`(\pm\sqrt{2}/2, \pm\sqrt{2}/2)` is
+$`(\cos \theta, \sin \theta)` for some $`\theta \in (0, 2\pi)`. -/
 private theorem exists_cos_sin_diagonal {ε₁ ε₂ : ℝ} (h₁ : ε₁ = 1 ∨ ε₁ = -1)
     (h₂ : ε₂ = 1 ∨ ε₂ = -1) :
     ∃ θ ∈ Ioo 0 (2 * π), cos θ = ε₁ * (√2 / 2) ∧ sin θ = ε₂ * (√2 / 2) := by
@@ -118,9 +126,9 @@ private theorem exists_cos_sin_diagonal {ε₁ ε₂ : ℝ} (h₁ : ε₁ = 1 �
   · exact ⟨π / 4 + π, ⟨by positivity, by linarith⟩, by simp [cos_add_pi],
       by simp [sin_add_pi]⟩
 
-/-- **Ripley's correction is usable on the unit square up to `√2/2`.** About a point of the
-closed unit square, every circle of radius `r` with `|r| < √2/2` meets the square in a set of
-angles of positive measure. -/
+/-- *Ripley's correction is usable on the unit square up to $`\sqrt{2}/2`.* About a point of the
+closed unit square, every circle of radius {lean}`r` with $`|r| < \sqrt{2}/2` meets the square in a
+set of angles of positive measure. -/
 theorem circleFraction_unitSquare_pos {x : EuclideanSpace ℝ (Fin 2)} (hx : x ∈ unitSquare)
     {r : ℝ} (hr : |r| < √2 / 2) : 0 < circleFraction unitSquare x r := by
   rcases eq_or_ne r 0 with rfl | hr₀
@@ -145,8 +153,9 @@ theorem circleFraction_unitSquare_pos {x : EuclideanSpace ℝ (Fin 2)} (hx : x �
   rw [circleFraction_def]
   exact ENNReal.div_pos (fun h ↦ hpos (measure_mono_null hVS h)) ENNReal.ofReal_ne_top
 
-/-- **Beyond `√2/2` the circle fraction about the centre vanishes.** About the centre `(1/2, 1/2)`
-of the unit square, the circle fraction of the square is `0` for every radius `r > √2/2`. -/
+/-- *Beyond $`\sqrt{2}/2` the circle fraction about the centre vanishes.* About the centre
+$`(1/2, 1/2)` of the unit square, the circle fraction of the square is $`0` for every radius
+$`r > \sqrt{2}/2`. -/
 theorem circleFraction_unitSquare_center_eq_zero {r : ℝ} (hr : √2 / 2 < r) :
     circleFraction unitSquare (WithLp.toLp 2 ![1 / 2, 1 / 2]) r = 0 := by
   have hr2 : 2⁻¹ < r ^ 2 := by
@@ -162,9 +171,9 @@ theorem circleFraction_unitSquare_center_eq_zero {r : ℝ} (hr : √2 / 2 < r) :
     nlinarith [sin_sq_add_cos_sq θ]
   rw [circleFraction_def, hempty, measure_empty, ENNReal.zero_div]
 
-/-- **Ripley's threshold for the unit square is `√2/2`**: circles of radius `r ∈ (0, √2/2)` about
-points of the square meet it in a set of angles of positive measure, and the circle fraction about
-its centre is `0` for every radius `r > √2/2`. -/
+/-- *Ripley's threshold for the unit square is $`\sqrt{2}/2`*: circles of radius
+$`r \in (0, \sqrt{2}/2)` about points of the square meet it in a set of angles of positive measure,
+and the circle fraction about its centre is $`0` for every radius $`r > \sqrt{2}/2`. -/
 theorem circleFraction_unitSquare :
     (∀ x ∈ unitSquare, ∀ r ∈ Ioo 0 (√2 / 2), 0 < circleFraction unitSquare x r) ∧
       ∀ r, √2 / 2 < r → circleFraction unitSquare (WithLp.toLp 2 ![1 / 2, 1 / 2]) r = 0 :=

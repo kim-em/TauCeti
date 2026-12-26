@@ -13,45 +13,51 @@ public import TauCeti.Probability.Distributions.Gamma.Sum
 public import TauCeti.Probability.Distributions.Poisson.Basic
 public import TauCeti.Probability.Distributions.Poisson.SizeBias
 public import TauCeti.Probability.Distributions.Poisson.Tail
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Renewal processes with exponential increments
 
-Let the increments `T 0, T 1, …` of a renewal process be independent with the exponential law of
-rate `r`. Then the `n`-th arrival time has the gamma (Erlang) law of shape `n` and rate `r`,
-and the count `N t` of arrivals in `[0, t]` has the Poisson law of mean `r * t`. Consequently the
-renewal function is linear, `𝔼[N t] = r * t`. The long-run count per unit time converges
-almost surely to `r`; this last assertion needs only pairwise independence of the increments.
+Let the increments $`T 0, T 1, \ldots` of a renewal process be independent with the exponential law
+of rate $`r`. Then the $`n`-th arrival time has the gamma (Erlang) law of shape $`n` and rate $`r`,
+and the count $`N(t)` of arrivals in $`[0, t]` has the Poisson law of mean $`r \cdot t`.
+Consequently the renewal function is linear, $`\mathbb{E}[N(t)] = r \cdot t`. The long-run count per
+unit time converges almost surely to $`r`; this last assertion needs only pairwise independence of
+the increments.
 
-The count law follows from the duality between gamma and Poisson laws. For `n ≥ 1`,
-`n ≤ N t` holds exactly when the `n`-th arrival is at most `t`, so `P(n ≤ N t)` is the gamma cdf
-`P(n, r * t)`, the regularized lower incomplete gamma function. This is also the mass that the
-Poisson law of mean `r * t` gives to `{k | n ≤ k}`, and the upper tails determine a probability
-law on `ℕ`. The exponential law has no atom at zero, so the process does not explode and the
-natural-valued count `renewalCountNat` agrees almost surely with the extended count.
+The count law follows from the duality between gamma and Poisson laws. For $`n \ge 1`, $`n \le N t`
+holds exactly when the $`n`-th arrival is at most $`t`, so $`P(n \le N t)` is the gamma cdf
+$`P(n, r \cdot t)`, the regularized lower incomplete gamma function. This is also the mass that the
+Poisson law of mean $`r \cdot t` gives to $`\{k \mid n \le k\}`, and the upper tails determine a
+probability law on $`\mathbb{N}`. The exponential law has no atom at zero, so the process does not
+explode and the natural-valued count {forward_lean (ns := TauCeti.Probability)}`renewalCountNat`
+agrees almost surely with the extended count.
 
 The increments are real-valued in the hypotheses through their coercions, because Mathlib's
-exponential law `ProbabilityTheory.expMeasure` lives on `ℝ`. No separate positivity hypothesis on
-the rate `r : ℝ≥0` is needed: `expMeasure 0` is the zero measure, which is not the law of a random
-variable on a probability space. Under mutual independence (`iIndepFun`) this excludes `r = 0`.
-Under pairwise independence alone, as in the almost sure rate theorem, `r = 0` forces `P = 0` and
-the almost sure claim is vacuous, while `r > 0` makes `P` a probability measure.
+exponential law {name}`ProbabilityTheory.expMeasure` lives on $`\mathbb{R}`. No separate positivity
+hypothesis on the rate $`r : \mathbb{R}\ge0` is needed: $`\operatorname{expMeasure}(0)` is the zero
+measure, which is not the law of a random variable on a probability space. Under mutual independence
+({name}`ProbabilityTheory.iIndepFun`) this excludes $`r = 0`. Under pairwise independence alone, as
+in the almost sure rate theorem, $`r = 0` forces $`P = 0` and the almost sure claim is vacuous,
+while $`r > 0` makes $`P` a probability measure.
 
 ## Main results
 
-* `TauCeti.Probability.hasLaw_arrival_gammaMeasure` — the `n`-th arrival time is
-  `Gamma(n, r)`-distributed for `n ≠ 0`.
-* `TauCeti.Probability.hasLaw_renewalCountNat_poissonMeasure` — the count at time `t` is
-  Poisson with mean `r * t`.
-* `TauCeti.Probability.lintegral_renewalCount_of_expMeasure`,
-  `TauCeti.Probability.integral_renewalCountNat_of_expMeasure` — the renewal function is
-  `t ↦ r * t`.
-* `TauCeti.Probability.ae_tendsto_renewalCountNat_div_of_expMeasure` — the almost-sure
-  long-run arrival rate is `r`, along the full nonnegative real time axis.
+* {forward}`TauCeti.Probability.hasLaw_arrival_gammaMeasure` — the $`n`-th arrival time is
+  $`\operatorname{Gamma}(n, r)`-distributed for $`n \ne 0`.
+* {forward}`TauCeti.Probability.hasLaw_renewalCountNat_poissonMeasure` — the count at time $`t` is
+  Poisson with mean $`r \cdot t`.
+* {forward}`TauCeti.Probability.lintegral_renewalCount_of_expMeasure`,
+  {forward}`TauCeti.Probability.integral_renewalCountNat_of_expMeasure` — the renewal function is
+  $`t \mapsto r \cdot t`.
+* {forward}`TauCeti.Probability.ae_tendsto_renewalCountNat_div_of_expMeasure` — the almost-sure
+  long-run arrival rate is $`r`, along the full nonnegative real time axis.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter I, §4 and Chapter XI, §1.
 -/
 
@@ -66,7 +72,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0} {r : ℝ≥0}
 
-/-- **Nonexplosion with exponential increments.** For independent exponential increments,
+/-- *Nonexplosion with exponential increments.* For independent exponential increments,
 almost surely the arrival times tend to infinity. -/
 theorem ae_tendsto_arrival_atTop_of_expMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) :
@@ -75,8 +81,9 @@ theorem ae_tendsto_arrival_atTop_of_expMeasure (hindep : iIndepFun T P)
   exact ae_tendsto_arrival_atTop hindep (fun n ↦ (hlaw n).identDistrib_nnreal (hlaw 0))
     (measure_eq_zero_lt_one_of_hasLaw_expMeasure (hlaw 0))
 
-/-- **Erlang arrival times.** For independent exponential increments of rate `r`, the `n`-th
-arrival time has the gamma law of shape `n` and rate `r` whenever `n ≠ 0`. -/
+/-- *Erlang arrival times.* For independent exponential increments of rate {lean}`r`, the
+{lean}`n`-th arrival time has the gamma law of shape {lean}`n` and rate {lean}`r` whenever
+$`n \ne 0`. -/
 theorem hasLaw_arrival_gammaMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) {n : ℕ} (hn : n ≠ 0) :
     HasLaw (fun ω ↦ (arrival T n ω : ℝ)) (gammaMeasure n r) P := by
@@ -89,8 +96,8 @@ theorem hasLaw_arrival_gammaMeasure (hindep : iIndepFun T P)
     (fun i _ ↦ hlaw i)
   simpa [arrival_def] using h
 
-/-- For independent exponential increments of rate `r`, the count at time `t` reaches `n`
-with probability `P(n, r * t)`, the regularized lower incomplete gamma function. -/
+/-- For independent exponential increments of rate {lean}`r`, the count at time {lean}`t` reaches
+{lean}`n` with probability $`P(n, r \cdot t)`, the regularized lower incomplete gamma function. -/
 theorem measure_le_renewalCountNat_of_expMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t : ℝ≥0) {n : ℕ}
     (hn : n ≠ 0) :
@@ -104,8 +111,8 @@ theorem measure_le_renewalCountNat_of_expMeasure (hindep : iIndepFun T P)
     measureReal_le_of_hasLaw_gammaMeasure (by exact_mod_cast Nat.pos_of_ne_zero hn)
       (by exact_mod_cast hr) (hasLaw_arrival_gammaMeasure hindep hlaw hn)]
 
-/-- **Poisson counts.** For independent exponential increments of rate `r`, the number of
-arrivals in `[0, t]` has the Poisson law of mean `r * t`. -/
+/-- *Poisson counts.* For independent exponential increments of rate {lean}`r`, the number of
+arrivals in $`[0, t]` has the Poisson law of mean $`r \cdot t`. -/
 theorem hasLaw_renewalCountNat_poissonMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t : ℝ≥0) :
     HasLaw (renewalCountNat T t) (poissonMeasure (r * t)) P := by
@@ -125,7 +132,7 @@ theorem hasLaw_renewalCountNat_poissonMeasure (hindep : iIndepFun T P)
       ← measure_le_renewalCountNat_of_expMeasure hindep hlaw t m.succ_ne_zero]
     simp [preimage]
 
-/-- If the first increment has an exponential law, then the count at time `0` vanishes almost
+/-- If the first increment has an exponential law, then the count at time $`0` vanishes almost
 surely. -/
 theorem ae_renewalCountNat_zero_eq_zero_of_expMeasure
     (hlaw : HasLaw (fun ω ↦ (T 0 ω : ℝ)) (expMeasure r) P) :
@@ -135,8 +142,8 @@ theorem ae_renewalCountNat_zero_eq_zero_of_expMeasure
     renewalCount_eq_natCast_iff.2 ⟨by simp, by simpa [arrival_succ] using hω⟩
   exact Nat.le_zero.1 (by exact_mod_cast (natCast_renewalCountNat_le T 0 ω).trans h0.le)
 
-/-- For independent exponential increments of rate `r`, the count at time `t` equals `n` with
-the Poisson probability `exp (-(r * t)) * (r * t) ^ n / n!`. -/
+/-- For independent exponential increments of rate {lean}`r`, the count at time {lean}`t` equals
+{lean}`n` with the Poisson probability $`\exp (-(r \cdot t)) \cdot (r \cdot t)^n / n!`. -/
 theorem measureReal_renewalCountNat_eq_of_expMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t : ℝ≥0) (n : ℕ) :
     P.real {ω | renewalCountNat T t ω = n} =
@@ -145,8 +152,8 @@ theorem measureReal_renewalCountNat_eq_of_expMeasure (hindep : iIndepFun T P)
     (p := fun k ↦ k = n) .of_discrete, ofPred_eq_eq_singleton, poissonMeasure_real_singleton]
   simp
 
-/-- **The renewal function of exponential increments.** For independent exponential increments of
-rate `r`, the expected number of arrivals in `[0, t]` is `r * t`. -/
+/-- *The renewal function of exponential increments.* For independent exponential increments of
+rate {lean}`r`, the expected number of arrivals in $`[0, t]` is $`r \cdot t`. -/
 theorem lintegral_renewalCount_of_expMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t : ℝ≥0) :
     ∫⁻ ω, renewalCount T t ω ∂P = r * t := by
@@ -159,8 +166,8 @@ theorem lintegral_renewalCount_of_expMeasure (hindep : iIndepFun T P)
     lintegral_natCast_poissonMeasure]
   simp
 
-/-- The real-valued form of `TauCeti.Probability.lintegral_renewalCount_of_expMeasure`: the
-natural-valued count at time `t` has mean `r * t`. -/
+/-- The real-valued form of {name}`TauCeti.Probability.lintegral_renewalCount_of_expMeasure`: the
+natural-valued count at time {lean}`t` has mean $`r \cdot t`. -/
 theorem integral_renewalCountNat_of_expMeasure (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t : ℝ≥0) :
     ∫ ω, (renewalCountNat T t ω : ℝ) ∂P = r * t := by
@@ -170,11 +177,11 @@ theorem integral_renewalCountNat_of_expMeasure (hindep : iIndepFun T P)
     integral_natCast_poissonMeasure]
   simp
 
-/-- **The long-run rate of exponential renewals.** For pairwise independent exponential
-increments of rate `r`, the count per unit time converges almost surely to `r`. The convergence
-holds along all nonnegative real times on one full-measure event, not just along integer
-times. The law hypotheses supply a.e. measurability. For `r > 0` they force `P` to be a
-probability measure; for `r = 0` they force `P = 0`, and the statement is vacuous. -/
+/-- *The long-run rate of exponential renewals.* For pairwise independent exponential increments of
+rate {lean}`r`, the count per unit time converges almost surely to {lean}`r`. The convergence holds
+along all nonnegative real times on one full-measure event, not just along integer times. The law
+hypotheses supply a.e. measurability. For $`r > 0` they force {lean}`P` to be a probability measure;
+for $`r = 0` they force $`P = 0`, and the statement is vacuous. -/
 theorem ae_tendsto_renewalCountNat_div_of_expMeasure
     (hindep : Pairwise fun i j ↦ IndepFun (T i) (T j) P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) :

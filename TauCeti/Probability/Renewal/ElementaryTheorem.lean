@@ -9,37 +9,43 @@ public import TauCeti.MeasureTheory.Function.DeLaValleePoussin
 public import TauCeti.Probability.Renewal.Measure
 public import TauCeti.Probability.Renewal.StrongLaw
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The elementary renewal theorem
 
-Let `T 0, T 1, …` be independent, identically distributed nonnegative increments that are not
-almost surely zero, with extended mean `μ = 𝔼[T 0] ∈ (0, ∞]` and rate `r = (μ⁻¹).toReal`, so that
-`r = 0` when the mean is infinite. The almost-sure renewal law of large numbers
-(`TauCeti.Probability.ae_tendsto_renewalCountNat_div`) says that `N t / t → r` almost surely. This
-file upgrades it to convergence in `L¹` and deduces the **elementary renewal theorem**: the renewal
-function `m t = 𝔼[N t]` satisfies `m t / t → r` as `t → ∞`, also when the mean is infinite.
+Let $`T 0, T 1, \ldots` be independent, identically distributed nonnegative increments that are not
+almost surely zero, with extended mean $`\mu = \mathbb{E}[T 0] \in (0, \infty]` and rate
+$`r = \operatorname{toReal}(\mu^{-1})`, so that $`r = 0` when the mean is infinite. The almost-sure
+renewal law of large numbers ({name}`TauCeti.Probability.ae_tendsto_renewalCountNat_div`) says that
+$`N t / t \to r` almost surely. This file upgrades it to convergence in $`L^1` and deduces the
+*elementary renewal theorem*: the renewal function $`m t = \mathbb{E}[N t]` satisfies
+$`m t / t \to r` as $`t \to \infty`, also when the mean is infinite.
 
-The upgrade is Vitali's convergence theorem. The family `N t / t`, `t ≥ 1`, is uniformly
-integrable because its second moments are bounded: `𝔼[(N t) ^ 2]` grows at most quadratically in
-`t` (`TauCeti.Probability.exists_lintegral_renewalCount_pow_le`), and a family bounded in `L²` is
-uniformly integrable by the de la Vallée Poussin criterion. Mathlib's Vitali theorem is stated for
-sequences, and the continuous-time limit follows by testing along every sequence of times tending
-to infinity.
+The upgrade is Vitali's convergence theorem. The family $`N t / t`, $`t \ge 1`, is uniformly
+integrable because its second moments are bounded: $`\mathbb{E}[(N t)^2]` grows at most
+quadratically in $`t` ({name}`TauCeti.Probability.exists_lintegral_renewalCount_pow_le`), and a
+family bounded in $`L^2` is uniformly integrable by the de la Vallée Poussin criterion. Mathlib's
+Vitali theorem is stated for sequences, and the continuous-time limit follows by testing along every
+sequence of times tending to infinity.
 
 ## Main results
 
-* `TauCeti.Probability.uniformIntegrable_renewalCountNat_div` — the family `N t / t`, `t ≥ 1`, is
-  uniformly integrable.
-* `TauCeti.Probability.tendsto_eLpNorm_renewalCountNat_div_sub` — `N t / t → r` in `L¹`.
-* `TauCeti.Probability.tendsto_integral_renewalCountNat_div` — `𝔼[N t] / t → r`.
-* `MeasureTheory.Measure.tendsto_renewalFunction_div` — **the elementary renewal theorem**
-  `m t / t → r` for the renewal function of a probability measure on `ℝ≥0` other than the point
-  mass at zero.
+* {forward}`TauCeti.Probability.uniformIntegrable_renewalCountNat_div` — the family $`N t / t`,
+  $`t \ge 1`, is uniformly integrable.
+* {forward}`TauCeti.Probability.tendsto_eLpNorm_renewalCountNat_div_sub` — $`N t / t \to r` in
+  $`L^1`.
+* {forward}`TauCeti.Probability.tendsto_integral_renewalCountNat_div` —
+  $`\mathbb{E}[N t] / t \to r`.
+* {forward}`MeasureTheory.Measure.tendsto_renewalFunction_div` — *the elementary renewal theorem*
+  $`m t / t \to r` for the renewal function of a probability measure on $`\mathbb{R}\ge0` other than
+  the point mass at zero.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -54,7 +60,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0}
 
-/-- The second moments of `N t / t` are bounded uniformly in `t ≥ 1`. -/
+/-- The second moments of $`N t / t` are bounded uniformly in $`t \ge 1`. -/
 private theorem exists_lintegral_renewalCountNat_div_sq_le (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hzero : P {ω | T 0 ω = 0} < 1) :
@@ -87,8 +93,8 @@ private theorem exists_lintegral_renewalCountNat_div_sq_le (hT : ∀ n, Measurab
     _ = ↑(4 * C) := by
         rw [ENNReal.inv_mul_cancel ht0 htop, one_mul, ENNReal.coe_mul, ENNReal.coe_ofNat]
 
-/-- **Uniform integrability of the renewal counts per unit time.** For independent, identically
-distributed increments that are not almost surely zero, the family `N t / t`, `t ≥ 1`, is
+/-- *Uniform integrability of the renewal counts per unit time.* For independent, identically
+distributed increments that are not almost surely zero, the family $`N t / t`, $`t \ge 1`, is
 uniformly integrable. No assumption is made on the mean of the increments. -/
 theorem uniformIntegrable_renewalCountNat_div (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
@@ -119,8 +125,8 @@ theorem uniformIntegrable_renewalCountNat_div (hT : ∀ n, Measurable (T n))
     _ ≤ 1 + C := by gcongr; exact hC t t.property
     _ = ↑(1 + C) := by rw [ENNReal.coe_add, ENNReal.coe_one]
 
-/-- **The renewal law of large numbers in `L¹`.** For independent, identically distributed
-increments that are not almost surely zero, `N t / t` converges in `L¹` to the reciprocal of the
+/-- *The renewal law of large numbers in $`L^1`.* For independent, identically distributed
+increments that are not almost surely zero, $`N t / t` converges in $`L^1` to the reciprocal of the
 extended mean increment, with rate zero for infinite mean. -/
 theorem tendsto_eLpNorm_renewalCountNat_div_sub (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
@@ -143,7 +149,7 @@ theorem tendsto_eLpNorm_renewalCountNat_div_sub (hT : ∀ n, Measurable (T n))
   filter_upwards [hx.eventually_ge_atTop 1] with n hn
   simp only [Function.comp_apply, y, max_eq_left hn, Pi.sub_def]
 
-/-- **The elementary renewal theorem**, on any realization of the increments: for independent,
+/-- *The elementary renewal theorem*, on any realization of the increments: for independent,
 identically distributed increments that are not almost surely zero, the expected count per unit
 time converges to the reciprocal of the extended mean increment, with rate zero for infinite
 mean. -/
@@ -166,10 +172,10 @@ end TauCeti.Probability
 
 namespace MeasureTheory.Measure
 
-/-- **The elementary renewal theorem.** For a probability measure `μ` on `ℝ≥0` other than the
-point mass at zero, the renewal function satisfies `m t / t → (𝔼 μ)⁻¹` as `t → ∞`, where the
-reciprocal of the extended mean is taken before conversion to a real number, so that the limit is
-zero for infinite mean. -/
+/-- *The elementary renewal theorem.* For a probability measure {lean}`μ` on $`\mathbb{R}\ge0` other
+than the point mass at zero, the renewal function satisfies $`m t / t \to (\mathbb{E} \mu)^{-1}` as
+$`t \to \infty`, where the reciprocal of the extended mean is taken before conversion to a real
+number, so that the limit is zero for infinite mean. -/
 theorem tendsto_renewalFunction_div (μ : Measure ℝ≥0) [IsProbabilityMeasure μ] (hμ : μ {0} < 1) :
     Tendsto (fun t : ℝ≥0 ↦ (μ.renewalFunction t).toReal / t) atTop
       (𝓝 (∫⁻ x, (x : ℝ≥0∞) ∂μ)⁻¹.toReal) := by

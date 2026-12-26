@@ -11,22 +11,26 @@ public import TauCeti.MeasureTheory.Measure.Measurability
 public import TauCeti.Probability.PointProcess.Poisson.Basic
 import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
 import TauCeti.Probability.PointProcess.Poisson.Law
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling with a sigma-finite Poisson intensity
 
-`Measure.poissonLaw` superposes independent finite Poisson samples on a countable
-measurable partition of a sigma-finite intensity. The resulting probability law has
-the Poisson exponential formula and its mean measure is the specified intensity.
-Infinite total intensity and infinite test integrals are allowed, and atomic
-intensities retain multiplicities. No topology or nonempty location space is needed.
+{forward (full := MeasureTheory.Measure.poissonLaw)}`Measure.poissonLaw` superposes independent
+finite Poisson samples on a countable measurable partition of a sigma-finite intensity. The
+resulting probability law has the Poisson exponential formula and its mean measure is the specified
+intensity. Infinite total intensity and infinite test integrals are allowed, and atomic intensities
+retain multiplicities. No topology or nonempty location space is needed.
 
-The finite samples use `Measure.finitePoissonLawOf`; countable
+The finite samples use
+{name (full := MeasureTheory.Measure.finitePoissonLawOf)}`Measure.finitePoissonLawOf`; countable
 superposition uses its existing independent Laplace-functional identity.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 3.6 (finite samples on a countable partition).
 -/
 
@@ -42,8 +46,8 @@ namespace MeasureTheory.Measure
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- The finite intensity on the `n`th piece of the disjointed spanning partition used
-by `poissonLaw`. -/
+/-- The finite intensity on the {lean}`n`th piece of the disjointed spanning partition used
+by {forward}`poissonLaw`. -/
 def poissonPiece (Λ : Measure X) [SigmaFinite Λ] (n : ℕ) : Measure X :=
   Λ.restrict (disjointed (spanningSets Λ) n)
 
@@ -66,7 +70,7 @@ instance (Λ : Measure X) [SigmaFinite Λ] (n : ℕ) :
 private abbrev poissonPieceLaw (Λ : Measure X) [SigmaFinite Λ] (n : ℕ) :=
   (Λ.poissonPiece n).finitePoissonLawOf
 
-/-- Sample independently on the finite pieces of a measurable partition of `Λ`, then
+/-- Sample independently on the finite pieces of a measurable partition of {lean}`Λ`, then
 superpose the samples. The rate on each piece is its mass, including zero-mass pieces. -/
 def poissonLaw (Λ : Measure X) [SigmaFinite Λ] : Measure (Measure X) :=
   (Measure.infinitePi (poissonPieceLaw Λ)).map Measure.sum
@@ -152,14 +156,14 @@ namespace TauCeti.Probability
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
   {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X}
 
-/-- Every Poisson random measure with σ-finite intensity has law `Λ.poissonLaw`. -/
+/-- Every Poisson random measure with σ-finite intensity has law {lean}`Λ.poissonLaw`. -/
 theorem IsPoissonRandomMeasure.hasLaw_poissonLaw [SigmaFinite Λ]
     (h : IsPoissonRandomMeasure P N Λ) : HasLaw N Λ.poissonLaw P := by
   have hid := h.identDistrib (Measure.isPoissonRandomMeasure_poissonLaw Λ)
   exact ⟨hid.aemeasurable_fst, by simpa only [Measure.map_id] using hid.map_eq⟩
 
 /-- For σ-finite intensity, a measurable random measure is Poisson if and only if its law is
-`Λ.poissonLaw`. -/
+{lean}`Λ.poissonLaw`. -/
 theorem isPoissonRandomMeasure_iff_hasLaw_poissonLaw [SigmaFinite Λ] (hN : Measurable N) :
     IsPoissonRandomMeasure P N Λ ↔ HasLaw N Λ.poissonLaw P := by
   refine ⟨IsPoissonRandomMeasure.hasLaw_poissonLaw, fun hlaw ↦ ?_⟩

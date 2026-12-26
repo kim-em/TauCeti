@@ -13,6 +13,8 @@ import TauCeti.Analysis.Matrix.SampleCovariance.Measurable
 import TauCeti.Probability.Independence.Matrix
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
+set_option doc.verso true
+
 /-!
 # Concentration of independent resolvent quadratic forms
 
@@ -28,9 +30,9 @@ independence of real and imaginary parts within a complex coordinate is assumed.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2, proof of Theorem 2.5.
-* R. Vershynin, *High-Dimensional Probability* (2018), Theorem 6.2.1.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Theorem 6.2.1.
 -/
 
 public section
@@ -46,11 +48,10 @@ namespace ProbabilityTheory.iIndepFun
 variable {Ω ι : Type*} [MeasurableSpace Ω] [Fintype ι] [DecidableEq ι]
   {P : Measure Ω} {Z : ι → Ω → ℂ} {K : ℝ≥0}
 
-/-- A scaled independent Hermitian resolvent quadratic form concentrates about its trace
-multiplied by the common second moment.
-The real scale `c` may vanish or be negative, and `d` bounds the number of coordinates.
-The norm is the complex modulus, and `K` is the common directional sub-Gaussian variance proxy.
-At real spectral parameters the bound is trivial. -/
+/-- A scaled independent Hermitian resolvent quadratic form concentrates about its trace multiplied
+by the common second moment. The real scale {lean}`c` may vanish or be negative, and {lean}`d`
+bounds the number of coordinates. The norm is the complex modulus, and {lean}`K` is the common
+directional sub-Gaussian variance proxy. At real spectral parameters the bound is trivial. -/
 theorem measureReal_norm_star_dotProduct_inv_sub_smul_one_mulVec_sub_smul_trace_gt_le
     (hind : iIndepFun Z P)
     (hZ : ∀ i (u : ℂ), HasSubgaussianMGF (fun ω ↦ (star u * Z i ω).re) (‖u‖₊ ^ 2 * K) P)

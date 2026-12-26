@@ -7,14 +7,16 @@ module
 
 public import Mathlib.Probability.Process.Predictable
 
+set_option doc.verso true
+
 /-!
 # The progressive sigma algebra
 
-The progressive sigma algebra of a filtration is the sigma algebra on time × sample space
-whose sets are measurable on every initial time interval using the information available at
-that interval's endpoint. Measurability for this sigma algebra is equivalent to the native
-`IsProgressive` predicate. This permits progressive processes to be treated as measurable
-functions, for example when forming time-product almost-everywhere equivalence classes.
+The progressive sigma algebra of a filtration is the sigma algebra on time × sample space whose sets
+are measurable on every initial time interval using the information available at that interval's
+endpoint. Measurability for this sigma algebra is equivalent to the native
+{name}`MeasureTheory.IsProgressive` predicate. This permits progressive processes to be treated as
+measurable functions, for example when forming time-product almost-everywhere equivalence classes.
 
 We prove monotonicity in the filtration, inclusion of the predictable sigma algebra, and
 inclusion in the ambient product sigma algebra when countably many initial intervals cover
@@ -23,7 +25,7 @@ No measure, completion, or right continuity of the filtration is required.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §1.
 -/
 
@@ -41,7 +43,7 @@ section Preorder
 variable [Preorder ι]
 
 /-- The sigma algebra of sets measurable on each initial time interval with the endpoint's
-information. For nonnegative time, these initial intervals are `[0,t]`. -/
+information. For nonnegative time, these initial intervals are $`[0,t]`. -/
 @[instance_reducible]
 def progressive (F : Filtration ι m) : MeasurableSpace (ι × Ω) :=
   ⨅ t, MeasurableSpace.map (fun p : Iic t × Ω => ((p.1 : ι), p.2))

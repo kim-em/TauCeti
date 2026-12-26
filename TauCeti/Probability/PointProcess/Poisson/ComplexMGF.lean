@@ -14,43 +14,47 @@ import TauCeti.MeasureTheory.Integral.Exp.BoundedIntegrand
 import Mathlib.Probability.Independence.Integration
 import Mathlib.Probability.Kernel.MeasurableIntegral
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.DominatedApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponential moments of bounded integrals against a Poisson random measure
 
-Let `N` be a Poisson random measure with intensity `Λ` on a measurable space `X`, and let
-`f : X → ℝ` be measurable and bounded, with support of finite intensity. Then for every complex
-`z` the random variable `exp (z ∫ f dN)` is integrable and
+Let $`N` be a Poisson random measure with intensity $`\Lambda` on a measurable space $`X`, and let
+$`f : X \to \mathbb{R}` be measurable and bounded, with support of finite intensity. Then for every
+complex $`z` the random variable $`\exp(z \int f \, dN)` is integrable and
 
-`𝔼 exp (z ∫ f dN) = exp (∫ (exp (z f) - 1) dΛ)`.
+$`\mathbb{E} \exp(z \int f \, dN) = \exp(\int (\exp(z f) - 1) \, d\Lambda)`.
 
-No σ-finiteness of `Λ` is needed. At `z = i u` this is the characteristic function and at real `z`
-the moment-generating function of `∫ f dN`. This finite-window formula is the input for the
-characteristic functional of a general integrand and for the second moment and the cumulants of
-`∫ f dN`, which follow from it by truncation and limits.
+No σ-finiteness of $`\Lambda` is needed. At $`z = i u` this is the characteristic function and at
+real $`z` the moment-generating function of $`\int f \, dN`. This finite-window formula is the input
+for the characteristic functional of a general integrand and for the second moment and the cumulants
+of $`\int f \, dN`, which follow from it by truncation and limits.
 
 ## Main results
 
-* `TauCeti.Probability.IsPoissonRandomMeasure.complexMGF_sum_mul_toReal`: the complex
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.complexMGF_sum_mul_toReal`: the complex
   moment-generating function of a real linear combination of counts on finitely many disjoint
   measurable sets of finite intensity.
-* `TauCeti.Probability.IsPoissonRandomMeasure.integrable_cexp_mul_integral`: integrability of
-  `exp (z ∫ f dN)`.
-* `TauCeti.Probability.IsPoissonRandomMeasure.complexMGF_integral`: the finite-window formula.
-* `TauCeti.Probability.IsPoissonRandomMeasure.mgf_integral`: its real form
-  `𝔼 exp (θ ∫ f dN) = exp (∫ (exp (θ f) - 1) dΛ)`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.integrable_cexp_mul_integral`: integrability
+  of $`\exp(z \int f \, dN)`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.complexMGF_integral`: the finite-window
+  formula.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.mgf_integral`: its real form
+  $`\mathbb{E} \exp(\theta \int f \, dN) = \exp(\int (\exp(\theta f) - 1) \, d\Lambda)`.
 
 ## Implementation notes
 
-For a simple function the integral against `N ω` is a linear combination of independent Poisson
-counts, whose transform is a product of Poisson transforms. A bounded `f` is the pointwise limit
-of simple functions with the same bound vanishing outside the support of `f`; both sides then
-converge by dominated convergence, with the integrable bound `exp (|z| C N(S))` on the left, where
-`S` is the support of `f`.
+For a simple function the integral against $`N \omega` is a linear combination of independent
+Poisson counts, whose transform is a product of Poisson transforms. A bounded $`f` is the pointwise
+limit of simple functions with the same bound vanishing outside the support of $`f`; both sides then
+converge by dominated convergence, with the integrable bound $`\exp(|z| C N(S))` on the left, where
+$`S` is the support of $`f`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Theorem 3.9 (the nonnegative analogue, the Laplace functional) and Chapter 12.
 -/
 
@@ -66,7 +70,7 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
 
 /-- The complex moment-generating function of a real linear combination of the counts of a
 Poisson random measure on finitely many disjoint measurable sets of finite intensity:
-`𝔼 exp (z ∑ cᵢ N(Aᵢ)) = exp (∑ Λ(Aᵢ) (exp (z cᵢ) - 1))`. -/
+$`\mathbb{E} \exp(z \sum c_i N(A_i)) = \exp(\sum \Lambda(A_i) (\exp(z c_i) - 1))`. -/
 theorem IsPoissonRandomMeasure.complexMGF_sum_mul_toReal (h : IsPoissonRandomMeasure P N Λ)
     {ι : Type*} {s : Finset ι} {A : ι → Set X} (hA : ∀ i ∈ s, MeasurableSet (A i))
     (hfin : ∀ i ∈ s, Λ (A i) < ∞) (hd : (s : Set ι).PairwiseDisjoint A) (c : ι → ℝ) (z : ℂ) :
@@ -138,7 +142,7 @@ private theorem complexMGF_integral_simpleFunc (h : IsPoissonRandomMeasure P N �
   simp only [complexMGF]
   exact integral_congr_ae (hcount.mono fun ω hω ↦ congrArg (fun y : ℝ ↦ cexp (z * y)) hω)
 
-/-- The random variable `exp (z ∫ g dN)` is measurable for a measurable `g`. -/
+/-- The random variable $`\exp(z \int g \, dN)` is measurable for a measurable {lean}`g`. -/
 private theorem IsPoissonRandomMeasure.aestronglyMeasurable_cexp_mul_integral
     (h : IsPoissonRandomMeasure P N Λ) {g : X → ℝ} (hg : Measurable g) (z : ℂ) :
     AEStronglyMeasurable (fun ω ↦ cexp (z * ∫ x, g x ∂N ω)) P :=
@@ -146,9 +150,9 @@ private theorem IsPoissonRandomMeasure.aestronglyMeasurable_cexp_mul_integral
     (hg.stronglyMeasurable.integral_kernel (κ := ⟨N, h.measurable⟩)).measurable
     ).aestronglyMeasurable
 
-/-- If measurable functions `s k`, uniformly bounded and vanishing outside a measurable set `S`
-of finite intensity, converge pointwise to `f`, then the complex moment-generating functions of
-`∫ s k dN` converge to that of `∫ f dN`. -/
+/-- If measurable functions $`s(k)`, uniformly bounded and vanishing outside a measurable set
+{lean}`S` of finite intensity, converge pointwise to {lean}`f`, then the complex moment-generating
+functions of $`\int s(k) \, dN` converge to that of $`\int f \, dN`. -/
 private theorem IsPoissonRandomMeasure.tendsto_complexMGF_integral
     (h : IsPoissonRandomMeasure P N Λ) {f : X → ℝ} {s : ℕ → X → ℝ}
     (hs : ∀ k, Measurable (s k)) {S : Set X} (hS : MeasurableSet S) (hΛS : Λ S < ∞) {c : ℝ}
@@ -172,8 +176,8 @@ private theorem IsPoissonRandomMeasure.tendsto_complexMGF_integral
 
 variable {f : X → ℝ} {C : ℝ}
 
-/-- For a measurable `f` bounded by `C` whose support has finite intensity, `exp (z ∫ f dN)` is
-integrable for every complex `z`. -/
+/-- For a measurable {lean}`f` bounded by {lean}`C` whose support has finite intensity,
+$`\exp(z \int f \, dN)` is integrable for every complex {lean}`z`. -/
 theorem IsPoissonRandomMeasure.integrable_cexp_mul_integral (h : IsPoissonRandomMeasure P N Λ)
     (hf : Measurable f) (hC : ∀ x, |f x| ≤ C) (hsupp : Λ (support f) < ∞) (z : ℂ) :
     Integrable (fun ω ↦ cexp (z * ∫ x, f x ∂N ω)) P := by
@@ -184,9 +188,10 @@ theorem IsPoissonRandomMeasure.integrable_cexp_mul_integral (h : IsPoissonRandom
   filter_upwards [h.ae_lt_top hS hsupp] with ω hω
   exact MeasureTheory.norm_cexp_mul_integral_le hω hC subset_rfl z
 
-/-- **The finite-window formula.** For a Poisson random measure `N` with intensity `Λ` and a
-measurable `f` bounded by `C` whose support has finite intensity, the complex moment-generating
-function of `∫ f dN` is `z ↦ exp (∫ (exp (z f) - 1) dΛ)`. No σ-finiteness of `Λ` is needed. -/
+/-- *The finite-window formula.* For a Poisson random measure {lean}`N` with intensity {lean}`Λ` and
+a measurable {lean}`f` bounded by {lean}`C` whose support has finite intensity, the complex
+moment-generating function of $`\int f \, dN` is
+$`z \mapsto \exp(\int (\exp(z f) - 1) \, d\Lambda)`. No σ-finiteness of {lean}`Λ` is needed. -/
 theorem IsPoissonRandomMeasure.complexMGF_integral (h : IsPoissonRandomMeasure P N Λ)
     (hf : Measurable f) (hC : ∀ x, |f x| ≤ C) (hsupp : Λ (support f) < ∞) (z : ℂ) :
     complexMGF (fun ω ↦ ∫ x, f x ∂N ω) P z = cexp (∫ x, (cexp (z * f x) - 1) ∂Λ) := by
@@ -206,9 +211,10 @@ theorem IsPoissonRandomMeasure.complexMGF_integral (h : IsPoissonRandomMeasure P
   exact (continuous_exp.tendsto _).comp (MeasureTheory.tendsto_integral_cexp_mul_sub_one
     (fun k ↦ (s k).aestronglyMeasurable) hsupp hsC hsS (.of_forall hlim) z)
 
-/-- **The finite-window formula, real form.** For a Poisson random measure `N` with intensity `Λ`
-and a measurable `f` bounded by `C` whose support has finite intensity, the moment-generating
-function of `∫ f dN` is `θ ↦ exp (∫ (exp (θ f) - 1) dΛ)`. -/
+/-- *The finite-window formula, real form.* For a Poisson random measure {lean}`N` with intensity
+{lean}`Λ` and a measurable {lean}`f` bounded by {lean}`C` whose support has finite intensity, the
+moment-generating function of $`\int f \, dN` is
+$`\theta \mapsto \exp(\int (\exp(\theta f) - 1) \, d\Lambda)`. -/
 theorem IsPoissonRandomMeasure.mgf_integral (h : IsPoissonRandomMeasure P N Λ)
     (hf : Measurable f) (hC : ∀ x, |f x| ≤ C) (hsupp : Λ (support f) < ∞) (θ : ℝ) :
     mgf (fun ω ↦ ∫ x, f x ∂N ω) P θ = Real.exp (∫ x, (Real.exp (θ * f x) - 1) ∂Λ) := by
@@ -219,8 +225,8 @@ theorem IsPoissonRandomMeasure.mgf_integral (h : IsPoissonRandomMeasure P N Λ)
   congr 2 with x
   simp
 
-/-- For a measurable `f` bounded by `C` whose support has finite intensity, `exp (θ ∫ f dN)` is
-integrable for every real `θ`. -/
+/-- For a measurable {lean}`f` bounded by {lean}`C` whose support has finite intensity,
+$`\exp(\theta \int f \, dN)` is integrable for every real {lean}`θ`. -/
 theorem IsPoissonRandomMeasure.integrable_exp_mul_integral (h : IsPoissonRandomMeasure P N Λ)
     (hf : Measurable f) (hC : ∀ x, |f x| ≤ C) (hsupp : Λ (support f) < ∞) (θ : ℝ) :
     Integrable (fun ω ↦ Real.exp (θ * ∫ x, f x ∂N ω)) P := by

@@ -17,6 +17,8 @@ import TauCeti.LinearAlgebra.BilinearForm.BaseChange
 import TauCeti.RingTheory.TensorProduct.AlgEquiv
 import TauCeti.RingTheory.TensorProduct.IsBaseChange
 
+set_option doc.verso true
+
 /-!
 # Scalar extension of Lusztig's half algebra
 
@@ -27,7 +29,7 @@ generators. When the extended coefficient ring is free over the original ring, t
 radical commutes with extension, giving a scalar-extension isomorphism. This identification
 preserves the descended form, augmentation, skew derivatives and diagonal scalings.
 
-The free pairing and radical construction are from G. Lusztig, *Introduction to Quantum Groups*,
+The free pairing and radical construction are from G. Lusztig, _Introduction to Quantum Groups_,
 Birkhäuser, 1993, §1.2.
 -/
 

@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 public import TauCeti.Probability.RandomMeasure.Exhaustion
 import TauCeti.MeasureTheory.Measure.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Joint count laws determine the law of a point process
@@ -19,20 +22,20 @@ needs to be finite.
 
 On a σ-compact R₁ space whose open sets are measurable, it suffices to test windows with compact
 closure. Both results follow from the corresponding random-measure evaluation-law theorems in
-`TauCeti.Probability.RandomMeasure.Exhaustion`, by casting counts to masses and pulling back the
-law along `PointMeasure.toMeasure`. The compact exhaustion is constructed only in the general
-random-measure theorem.
+{module}`TauCeti.Probability.RandomMeasure.Exhaustion`, by casting counts to masses and pulling back
+the law along {name (full := TauCeti.PointMeasure.toMeasure)}`PointMeasure.toMeasure`. The compact
+exhaustion is constructed only in the general random-measure theorem.
 
 ## Main results
 
-* `TauCeti.PointMeasure.map_eq_of_forall_map_count_eq_of_exhaustion`: determination by count laws
-  on disjoint windows in a measurable exhaustion.
-* `TauCeti.PointMeasure.map_eq_of_forall_map_count_eq`: determination by count laws on disjoint
-  relatively compact measurable windows.
+* {forward}`TauCeti.PointMeasure.map_eq_of_forall_map_count_eq_of_exhaustion`: determination by
+  count laws on disjoint windows in a measurable exhaustion.
+* {forward}`TauCeti.PointMeasure.map_eq_of_forall_map_count_eq`: determination by count laws on
+  disjoint relatively compact measurable windows.
 
 ## References
 
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*, Vol. II,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_, Vol. II,
   2nd ed., Springer, 2008, Proposition 9.2.III, p. 26.
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, manuscript, 2024, Corollary 1.3.4, p. 10.
@@ -100,7 +103,7 @@ theorem map_eq_of_forall_map_count_eq_of_exhaustion {K : ℕ → Set S}
 
 variable [R1Space S] [SigmaCompactSpace S] [OpensMeasurableSpace S]
 
-/-- **The joint count laws determine the law of a point process.** Two almost everywhere measurable
+/-- *The joint count laws determine the law of a point process.* Two almost everywhere measurable
 point processes on a σ-compact R₁ space whose open sets are measurable have the same law if their
 joint count laws agree on all finite families of pairwise disjoint measurable windows with compact
 closure. Only the first sample measure needs to be finite. -/

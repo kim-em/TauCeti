@@ -8,14 +8,16 @@ module
 public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import Mathlib.Topology.Sequences
 
+set_option doc.verso true
+
 /-!
 # Claims determined by dense observations
 
-For a process indexed by a first-countable space `ι` with almost surely continuous paths into
-a completely metrizable Borel space `Y`, observing a dense set `D` of times determines all
-claims valued in any completely metrizable space `E` that are almost everywhere strongly
+For a process indexed by a first-countable space $`\iota` with almost surely continuous paths into
+a completely metrizable Borel space $`Y`, observing a dense set $`D` of times determines all
+claims valued in any completely metrizable space $`E` that are almost everywhere strongly
 measurable from the full process, up to almost-everywhere equality. The observations at times
-in `D` must be strongly measurable for the chosen observation sigma algebra. The sample space
+in $`D` must be strongly measurable for the chosen observation sigma algebra. The sample space
 need not be a continuous-path space,
 and the observation sigma algebra need not contain the ambient null sets. The conclusion uses
 almost-everywhere strong measurability, not literal measurability of an arbitrary raw version.
@@ -34,11 +36,11 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- For a first-countable index space `ι` and completely metrizable spaces `Y` and `E`, with
-`Y` carrying its Borel sigma algebra, dense observations of an almost surely continuous
-process determine every `E`-valued claim almost surely strongly measurable from the full
-process. Each observation `X t` for `t ∈ D` must be `m`-strongly measurable. No completeness of
-the observation field or of the sample measure is required. -/
+/-- For a first-countable index space {lean}`ι` and completely metrizable spaces {lean}`Y` and
+{lean}`E`, with {lean}`Y` carrying its Borel sigma algebra, dense observations of an almost surely
+continuous process determine every {lean}`E`-valued claim almost surely strongly measurable from the
+full process. Each observation $`X(t)` for $`t \in D` must be {lean}`m`-strongly measurable. No
+completeness of the observation field or of the sample measure is required. -/
 theorem aestronglyMeasurable_of_dense_of_aestronglyMeasurable_comap
     {Ω ι Y E : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {m : MeasurableSpace Ω}
     [TopologicalSpace ι] [FirstCountableTopology ι]

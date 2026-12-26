@@ -9,30 +9,33 @@ public import Mathlib.Probability.CDF
 public import TauCeti.Probability.Renewal.Excess.Basic
 import TauCeti.Probability.Cdf
 import TauCeti.Probability.Renewal.Excess.Escape
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Excess-life distribution functions for infinite-mean renewal processes
 
-For independent, identically distributed nonnegative increments of infinite extended mean —
-whether lattice or nonlattice — the excess life `E t = renewalExcess T t` escapes every bounded
-interval in probability as `t → ∞`
-(`TauCeti.Probability.tendsto_measureReal_renewalExcess_le_of_mean_eq_top` in
-`TauCeti.Probability.Renewal.Excess.Escape`). Equivalently, the cumulative distribution
+For independent, identically distributed nonnegative increments of infinite extended mean — whether
+lattice or nonlattice — the excess life $`E(t) = \operatorname{renewalExcess}(T, t)` escapes every
+bounded interval in probability as $`t \to \infty`
+({name}`TauCeti.Probability.tendsto_measureReal_renewalExcess_le_of_mean_eq_top` in
+{module}`TauCeti.Probability.Renewal.Excess.Escape`). Equivalently, the cumulative distribution
 function of the real-valued excess tends pointwise to zero at every real threshold. Neither strict
 measurability of the increments (beyond the almost-everywhere measurability carried by
-`IdentDistrib`) nor a separate `P(T 0 = 0) < 1` hypothesis is needed, and atoms at zero are
-permitted.
+{name}`ProbabilityTheory.IdentDistrib`) nor a separate $`P(T(0) = 0) < 1` hypothesis is needed, and
+atoms at zero are permitted.
 
 ## Main statements
 
-* `TauCeti.Probability.tendsto_cdf_renewalExcess_of_mean_eq_top`: pointwise vanishing of the CDF
-  of the real-valued excess at every `x : ℝ`.
+* {forward}`TauCeti.Probability.tendsto_cdf_renewalExcess_of_mean_eq_top`: pointwise vanishing of
+  the CDF of the real-valued excess at every $`x : \mathbb{R}`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §4.
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, 2025, Chapter 6.
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, 2025, Chapter 6.
 -/
 
 public section
@@ -46,7 +49,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → 
 
 /-- For i.i.d. nonnegative increments of infinite extended mean, lattice or nonlattice, the
 cumulative distribution function of the real-valued excess tends pointwise to zero at every real
-threshold `x`. -/
+threshold {lean}`x`. -/
 theorem tendsto_cdf_renewalExcess_of_mean_eq_top
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hmean : (∫⁻ u, (u : ℝ≥0∞) ∂P.map (T 0)) = ∞) (x : ℝ) :

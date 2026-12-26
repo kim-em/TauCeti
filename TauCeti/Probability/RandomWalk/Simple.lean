@@ -8,15 +8,22 @@ module
 public import Mathlib.Probability.HasLaw
 public import Mathlib.Probability.Independence.Basic
 public import TauCeti.Probability.Distributions.Rademacher.Int
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple random walks
 
-`IsSimpleRandomWalk` requires mutual independence and the fair-sign law `signLaw`
-for integer steps. `IsSimpleRandomWalk.hasLaw_steps_fin` gives the joint law of the first
-`n` steps using Mathlib's `iIndepFun.hasLaw_pi`.
-`IsSimpleRandomWalk.neg` and `IsSimpleRandomWalk.precomp` say that negated steps and steps
-taken along an injective reindexing again drive a simple random walk.
+{forward (full := TauCeti.Probability.IsSimpleRandomWalk)}`IsSimpleRandomWalk` requires mutual
+independence and the fair-sign law
+{forward_lean (ns := TauCeti.Probability.IsSimpleRandomWalk)}`signLaw` for integer steps.
+{forward (full := TauCeti.Probability.IsSimpleRandomWalk.hasLaw_steps_fin)}`IsSimpleRandomWalk.hasLaw_steps_fin`
+gives the joint law of the first $`n` steps using Mathlib's
+{name (full := ProbabilityTheory.iIndepFun.hasLaw_pi)}`iIndepFun.hasLaw_pi`.
+{forward (full := TauCeti.Probability.IsSimpleRandomWalk.neg)}`IsSimpleRandomWalk.neg` and
+{forward (full := TauCeti.Probability.IsSimpleRandomWalk.precomp)}`IsSimpleRandomWalk.precomp` say
+that negated steps and steps taken along an injective reindexing again drive a simple random walk.
 -/
 
 public section
@@ -25,15 +32,15 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- The integer steps `ξ` drive a simple random walk under `P` if they are mutually independent
-and each has law `signLaw`. -/
+/-- The integer steps {lean}`ξ` drive a simple random walk under {lean}`P` if they are mutually
+independent and each has law {name}`signLaw`. -/
 structure IsSimpleRandomWalk {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (ξ : ℕ → Ω → ℤ) : Prop where
   hasLaw : ∀ i, HasLaw (ξ i) signLaw P
   indep : iIndepFun ξ P
 
-/-- Under `P`, the first `n` steps of a simple random walk form an almost everywhere measurable
-vector with law `Measure.pi (fun _ : Fin n ↦ signLaw)`. -/
+/-- Under {lean}`P`, the first {lean}`n` steps of a simple random walk form an almost everywhere
+measurable vector with law {lean}`Measure.pi (fun _ : Fin n ↦ signLaw)`. -/
 theorem IsSimpleRandomWalk.hasLaw_steps_fin {Ω : Type*} [MeasurableSpace Ω]
     {P : Measure Ω} {ξ : ℕ → Ω → ℤ} (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
     HasLaw (fun ω (i : Fin n) ↦ ξ i ω) (Measure.pi (fun _ : Fin n ↦ signLaw)) P := by

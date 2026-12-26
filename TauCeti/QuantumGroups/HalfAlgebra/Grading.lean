@@ -13,6 +13,8 @@ public import TauCeti.RingTheory.GradedAlgebra.Homogeneous.Quotient
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.QuantumGroups.HalfAlgebra.WordPairing
 
+set_option doc.verso true
+
 /-!
 # The multidegree grading of Lusztig's half algebra
 
@@ -23,7 +25,7 @@ construct canonical tensors from the half pairing.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 -/
 

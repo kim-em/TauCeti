@@ -14,34 +14,43 @@ import TauCeti.Probability.Independence.Process.HasIndepIncrements
 import TauCeti.Probability.PointProcess.Poisson.Count
 import TauCeti.Probability.PointProcess.Poisson.Construction
 import TauCeti.Probability.PointProcess.Poisson.Simplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Existence of homogeneous Poisson processes
 
-The real cumulative counts `t ↦ ⌊M (0,t]⌋` of a Poisson random measure `M` on the half-line
-with intensity `α` times Lebesgue measure form a Poisson process of rate `α` relative to their
-own natural filtration (`IsPoissonRandomMeasure.isFilteredPoissonProcess_natural_count`).
-Sampling such a random measure with `Measure.poissonLaw` therefore produces a Poisson process
-of every rate `α`, including `α = 0`.
+The real cumulative counts $`t \mapsto \lfloor M (0,t]\rfloor` of a Poisson random measure $`M` on
+the half-line with intensity $`\alpha` times Lebesgue measure form a Poisson process of rate
+$`\alpha` relative to their own natural filtration
+({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.isFilteredPoissonProcess_natural_count)}`IsPoissonRandomMeasure.isFilteredPoissonProcess_natural_count`).
+Sampling such a random measure with
+{name (full := MeasureTheory.Measure.poissonLaw)}`Measure.poissonLaw` therefore produces a Poisson
+process of every rate $`\alpha`, including $`\alpha = 0`.
 
-The random measure is almost surely locally finite, integer-valued and simple, so its counts
-almost surely form a simple counting path
-(`IsPoissonRandomMeasure.ae_isSimpleCountingPath_nat_count`). Changing the counts to zero on an
-ambient-measurable null set containing the exceptional realizations gives a Poisson process for
-its natural filtration *every* path of which satisfies `IsSimpleCountingPath`: natural-valued,
-zero at time zero, nondecreasing and right-continuous, with jumps from the left of size at most one
-(`exists_isFilteredPoissonProcess`). Being natural-valued and nondecreasing, each path has finitely
-many jumps on every bounded interval.
+The random measure is almost surely locally finite, integer-valued and simple, so its counts almost
+surely form a simple counting path
+({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.ae_isSimpleCountingPath_nat_count)}`IsPoissonRandomMeasure.ae_isSimpleCountingPath_nat_count`).
+Changing the counts to zero on an ambient-measurable null set containing the exceptional
+realizations gives a Poisson process for its natural filtration _every_ path of which satisfies
+{forward_lean (ns := TauCeti.Probability.IsPoissonRandomMeasure)}`IsSimpleCountingPath`:
+natural-valued, zero at time zero, nondecreasing and right-continuous, with jumps from the left of
+size at most one
+({forward (full := TauCeti.Probability.exists_isFilteredPoissonProcess)}`exists_isFilteredPoissonProcess`).
+Being natural-valued and nondecreasing, each path has finitely many jumps on every bounded interval.
 
-The filtration-relative Poisson property comes from the independent Poisson increments of the
-counts through `HasIndepIncrements.isFilteredPoissonProcess_natural_natCast`; path regularity
-comes from the deterministic count-path lemmas for locally finite integer-valued measures.
+The filtration-relative Poisson property comes from the independent Poisson increments of the counts
+through
+{name (full := ProbabilityTheory.HasIndepIncrements.isFilteredPoissonProcess_natural_natCast)}`HasIndepIncrements.isFilteredPoissonProcess_natural_natCast`;
+path regularity comes from the deterministic count-path lemmas for locally finite integer-valued
+measures.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Theorem 3.6 and Chapter 7.
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3.
 -/
 
@@ -55,7 +64,7 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {M : Ω → Measure ℝ≥0} {α : ℝ≥0}
 
 /-- The real cumulative counts of a Poisson random measure on the half-line with intensity
-`α` times Lebesgue measure form a Poisson process of rate `α` relative to their natural
+{lean}`α` times Lebesgue measure form a Poisson process of rate {lean}`α` relative to their natural
 filtration. The counts exclude the origin, so they vanish at time zero. -/
 theorem IsPoissonRandomMeasure.isFilteredPoissonProcess_natural_count
     (h : IsPoissonRandomMeasure P M ((α : ℝ≥0∞) • nnvolume))
@@ -86,9 +95,9 @@ theorem IsPoissonRandomMeasure.ae_isSimpleCountingPath_nat_count
       simpa using ENNReal.toNNReal_mono ENNReal.one_ne_top (hsimple t)
   exact ⟨s, hst, hle.trans (Nat.add_le_add_left hfloor _)⟩
 
-/-- **Existence of Poisson processes.** For every rate `α`, some probability space carries a
-Poisson process of rate `α` relative to its natural filtration whose paths are all simple
-counting paths (`IsSimpleCountingPath`): natural-valued, zero at time zero, nondecreasing and
+/-- *Existence of Poisson processes.* For every rate {lean}`α`, some probability space carries a
+Poisson process of rate {lean}`α` relative to its natural filtration whose paths are all simple
+counting paths ({name}`IsSimpleCountingPath`): natural-valued, zero at time zero, nondecreasing and
 right-continuous, and at each positive time some earlier value is at most one below, so every
 jump has size at most one.
 

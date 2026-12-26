@@ -15,54 +15,56 @@ import TauCeti.Probability.Distributions.Gaussian.MixedMoments
 import TauCeti.Probability.Distributions.Gaussian.Wick
 import TauCeti.RingTheory.Polynomial.Hermite.Derivative
 import TauCeti.RingTheory.Polynomial.Hermite.PerfectMatching
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The expected determinant of a Gaussian matrix
 
-Let `Δ` be a random square matrix, indexed by a finite type `ι` with `n` elements, whose entries
-are jointly Gaussian and centred with covariances
+Let $`\Delta` be a random square matrix, indexed by a finite type $`\iota` with $`n` elements, whose
+entries are jointly Gaussian and centred with covariances
 
-`E Δᵢⱼ Δₖₗ = ℰ(i, j, k, l) - δᵢⱼ δₖₗ`
+$`E \Delta_{ij} \Delta_{kl} = \mathcal{E}(i, j, k, l) - \delta_{ij} \delta_{kl}`
 
-for a function `ℰ` that is unchanged when the two row indices `i` and `k` are exchanged. Then
-`det (Δ - x I)` is integrable and its mean does not depend on `ℰ`:
+for a function $`\mathcal{E}` that is unchanged when the two row indices $`i` and $`k` are
+exchanged. Then $`\det(\Delta - x(I))` is integrable and its mean does not depend on $`\mathcal{E}`:
 
-`E det (Δ - x I) = (-1)ⁿ Hₙ(x)`,
+$`E \det (\Delta - x I) = (-1)^n H_n(x)`,
 
-with `Hₙ` the probabilists' Hermite polynomial `Polynomial.hermite n`. This is the computation
-behind the mean Euler characteristic of the excursion sets of a stationary Gaussian field: after
-normalisation, the Hessian of such a field at a critical point, conditioned on the value of the
-field, is a matrix of this kind, and its expected determinant gives the Hermite factor of the
-Kac–Rice integrand.
-Adler and Taylor state the identity for symmetric `Δ` and a function `ℰ` symmetric in all four
-indices; symmetry of `Δ` is not assumed here, and of `ℰ` only the exchange of the row indices
-is used.
+with $`H_n` the probabilists' Hermite polynomial {forward_lean}`Polynomial.hermite n`. This is the
+computation behind the mean Euler characteristic of the excursion sets of a stationary Gaussian
+field: after normalisation, the Hessian of such a field at a critical point, conditioned on the
+value of the field, is a matrix of this kind, and its expected determinant gives the Hermite factor
+of the Kac–Rice integrand. Adler and Taylor state the identity for symmetric $`\Delta` and a
+function $`\mathcal{E}` symmetric in all four indices; symmetry of $`\Delta` is not assumed here,
+and of $`\mathcal{E}` only the exchange of the row indices is used.
 
 ## Main results
 
-* `ProbabilityTheory.IsGaussianProcess.integrable_det_sub_smul_one`: the determinant of a matrix
-  with jointly Gaussian entries, shifted by a multiple of the identity, is integrable.
-* `ProbabilityTheory.IsGaussianProcess.integral_det_sub_smul_one`:
-  `E det (Δ - x I) = (-1)ⁿ Hₙ(x)`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.integrable_det_sub_smul_one`: the determinant of a
+  matrix with jointly Gaussian entries, shifted by a multiple of the identity, is integrable.
+* {forward}`ProbabilityTheory.IsGaussianProcess.integral_det_sub_smul_one`:
+  $`E \det (\Delta - x I) = (-1)^n H_n(x)`.
 
 ## Proof
 
-Expand `det (Δ - x I)` over permutations `σ` and, for each `σ`, the product
-`∏ᵢ (Δ_{σ i, i} - x δ_{σ i, i})` over the set `S` of positions where the entry of `Δ` is taken
-(`Matrix.det_sub_smul_one_eq_sum`).
-The Wick–Isserlis formula
-(`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_eq_sum_perfectMatching`) writes the mean of
-`∏_{i ∈ S} Δ_{σ i, i}` as a sum over perfect matchings `M` of `S` of products of covariances.
-For fixed `S` and `M`, split each covariance into its `ℰ` part and its `δδ` part. A choice that
-takes the `ℰ` part on some pair `{a, b}` of `M` cancels against the same choice for `σ ∘ (a b)`:
-the sign of the permutation changes, and nothing else does, by the symmetry of `ℰ`. What
-survives forces `σ = 1` and contributes `(-1)^{|M|} (-x)^{n - |S|}`. Summed over `S` and `M`
-this is `Hₙ(-x)` (`Polynomial.aeval_hermite_card_eq_sum_perfectMatching`, the expansion of `Hₙ`
-as the matching polynomial of the complete graph), which is `(-1)ⁿ Hₙ(x)` by parity.
+Expand $`\det(\Delta - x(I))` over permutations $`\sigma` and, for each $`\sigma`, the product
+$`\prod_i (\Delta_{\sigma i, i} - x \delta_{\sigma i, i})` over the set $`S` of positions where the
+entry of $`\Delta` is taken ({name}`Matrix.det_sub_smul_one_eq_sum`). The Wick–Isserlis formula
+({name}`ProbabilityTheory.HasGaussianLaw.integral_prod_sub_eq_sum_perfectMatching`) writes the mean
+of $`\prod_{i \in S} \Delta_{\sigma i, i}` as a sum over perfect matchings $`M` of $`S` of products
+of covariances. For fixed $`S` and $`M`, split each covariance into its $`\mathcal{E}` part and its
+$`\delta\delta` part. A choice that takes the $`\mathcal{E}` part on some pair $`\{a, b\}` of $`M`
+cancels against the same choice for $`\sigma \circ (a b)`: the sign of the permutation changes, and
+nothing else does, by the symmetry of $`\mathcal{E}`. What survives forces $`\sigma = 1` and
+contributes $`(-1)^{|M|} (-x)^{n - |S|}`. Summed over $`S` and $`M` this is $`H_n(-x)`
+({name}`Polynomial.aeval_hermite_card_eq_sum_perfectMatching`, the expansion of $`H_n` as the
+matching polynomial of the complete graph), which is $`(-1)^n H_n(x)` by parity.
 
 ## References
 
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, Lemma 11.6.2 and
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, Lemma 11.6.2 and
   Corollary 11.6.3.
 -/
 
@@ -80,22 +82,25 @@ section Combinatorics
 
 variable {R : Type*} [CommRing R]
 
-/-- The weight `w (σ a) a (σ b) b` of an edge `{a, b}`, for `w` symmetric under exchanging its
-two pairs of indices. With `w = ℰ` it is the `ℰ` part of the covariance `E Δ_{σ a, a} Δ_{σ b, b}`.
+/-- The weight $`w(\sigma(a), a, \sigma(b), b)` of an edge $`\{a, b\}`, for {lean}`w` symmetric
+under exchanging its two pairs of indices. With $`w = \mathcal{E}` it is the $`\mathcal{E}` part of
+the covariance $`E \Delta_{\sigma a, a} \Delta_{\sigma b, b}`.
 -/
 private def pairWeight (w : ι → ι → ι → ι → R) (hw : ∀ i j k l, w i j k l = w k l i j)
     (σ : Perm ι) {S : Finset ι} : Sym2 S → R :=
   Sym2.lift ⟨fun a b ↦ w (σ a) a (σ b) b, fun _ _ ↦ hw _ _ _ _⟩
 
-/-- The `δδ` part of the covariance `E Δ_{σ a, a} Δ_{σ b, b}`, with its sign. -/
+/-- The $`\delta\delta` part of the covariance $`E \Delta_{\sigma a, a} \Delta_{\sigma b, b}`, with
+its sign.
+-/
 private def deltaWeight (σ : Perm ι) {S : Finset ι} : Sym2 S → R :=
   pairWeight (fun i j k l ↦ -(if i = j ∧ k = l then 1 else 0)) (fun _ _ _ _ ↦ by
     simp only [and_comm]) σ
 
-/-- For a nonempty set `T` of edges of a perfect matching `M` of `S`, the signed sum over all
-permutations `σ` of the product of the `ℰ` parts on `T` and the `δδ` parts on the other edges
-vanishes: composing `σ` with the transposition of an edge in `T` reverses the sign and keeps the
-rest. -/
+/-- For a nonempty set {lean}`T` of edges of a perfect matching {lean}`M` of {lean}`S`, the signed
+sum over all permutations $`\sigma` of the product of the $`\mathcal{E}` parts on {lean}`T` and the
+$`\delta\delta` parts on the other edges vanishes: composing $`\sigma` with the transposition of an
+edge in {lean}`T` reverses the sign and keeps the rest. -/
 private lemma sum_sign_mul_prod_pairWeight_eq_zero {S : Finset ι} (M : PerfectMatching S)
     {E : ι → ι → ι → ι → R} (hEs : ∀ i j k l, E i j k l = E k l i j)
     (hE : ∀ i j k l, E i j k l = E k j i l) (c : ι → R) {T : Finset (Sym2 S)}
@@ -143,11 +148,12 @@ private lemma sum_sign_mul_prod_pairWeight_eq_zero {S : Finset ι} (M : PerfectM
   · intro h
     exact hab (swap_eq_one_iff.1 (mul_eq_left.1 h))
 
-/-- **The signed count behind the expected determinant.** For a perfect matching `M` of `S`, the
-sum over all permutations `σ` of `sign σ` times `∏_{i ∉ S} c i δ_{σ i, i}` times the product over
-the edges `{a, b}` of `M` of `K (σ a) a (σ b) b` is `(∏_{i ∉ S} c i) (-1)^{|M|}`, whenever
-`K i j k l = ℰ(i, j, k, l) - δᵢⱼ δₖₗ` with `K` symmetric in its two pairs of indices and `ℰ`
-symmetric in the row indices `i, k`. -/
+/-- *The signed count behind the expected determinant.* For a perfect matching {lean}`M` of
+{lean}`S`, the sum over all permutations $`\sigma` of $`\operatorname{sign}(\sigma)` times
+$`\prod_{i \notin S} c i \delta_{\sigma i, i}` times the product over the edges $`\{a, b\}` of
+{lean}`M` of $`K(\sigma(a), a, \sigma(b), b)` is $`(\prod_{i \notin S} c i) (-1)^{|M|}`, whenever
+$`K i j k l = \mathcal{E}(i, j, k, l) - \delta_{ij} \delta_{kl}` with {lean}`K` symmetric in its two
+pairs of indices and $`\mathcal{E}` symmetric in the row indices $`i, k`. -/
 private lemma sum_sign_mul_prod_edgeFinset {S : Finset ι} (M : PerfectMatching S)
     {K E : ι → ι → ι → ι → R} (hK : ∀ i j k l, K i j k l = K k l i j)
     (hE : ∀ i j k l, E i j k l = E k j i l)
@@ -199,7 +205,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {Δ : Ω → Matrix 
 namespace ProbabilityTheory.HasGaussianLaw
 
 omit [Fintype ι] [DecidableEq ι] in
-/-- A product of entries `Δ (σ i) i` of a random matrix with jointly Gaussian entries is
+/-- A product of entries $`\Delta(\sigma(i), i)` of a random matrix with jointly Gaussian entries is
 integrable. -/
 private lemma integrable_prod_entries [Finite ι]
     (hY : HasGaussianLaw (fun ω (p : ι × ι) ↦ Δ ω p.1 p.2) P)
@@ -211,8 +217,8 @@ private lemma integrable_prod_entries [Finite ι]
     (fun _ ↦ (0 : ℝ))).comp_aemeasurable hY.aemeasurable).congr (.of_forall fun ω ↦ by simp)
 
 omit [Fintype ι] in
-/-- The Wick–Isserlis formula for a product of entries `Δ (σ i) i` of a centred random matrix with
-jointly Gaussian entries. -/
+/-- The Wick–Isserlis formula for a product of entries $`\Delta(\sigma(i), i)` of a centred random
+matrix with jointly Gaussian entries. -/
 private lemma integral_prod_entries_eq_sum_perfectMatching
     (hY : HasGaussianLaw (fun ω (p : ι × ι) ↦ Δ ω p.1 p.2) P) (hc : ∀ i j, ∫ ω, Δ ω i j ∂P = 0)
     (σ : Perm ι) (S : Finset ι) :
@@ -239,10 +245,11 @@ theorem integrable_det_sub_smul_one
   exact integrable_finsetSum _ fun σ _ ↦ (integrable_finsetSum _ fun S _ ↦
     (integrable_prod_entries hΔ.hasGaussianLaw_pi σ S).mul_const _).const_mul _
 
-/-- **The expected determinant of a Gaussian matrix.** If the entries of a random `n × n`
-matrix `Δ` are jointly Gaussian and centred with `E Δᵢⱼ Δₖₗ = ℰ(i, j, k, l) - δᵢⱼ δₖₗ` for a
-function `ℰ` unchanged by exchanging the row indices `i` and `k`, then
-`E det (Δ - x I) = (-1)ⁿ Hₙ(x)`, with `Hₙ` the probabilists' Hermite polynomial. -/
+/-- *The expected determinant of a Gaussian matrix.* If the entries of a random $`n \times n` matrix
+{lean}`Δ` are jointly Gaussian and centred with
+$`E \Delta_{ij} \Delta_{kl} = \mathcal{E}(i, j, k, l) - \delta_{ij} \delta_{kl}` for a function
+$`\mathcal{E}` unchanged by exchanging the row indices $`i` and $`k`, then
+$`E \det (\Delta - x I) = (-1)^n H_n(x)`, with $`H_n` the probabilists' Hermite polynomial. -/
 theorem integral_det_sub_smul_one
     (hΔ : IsGaussianProcess (fun (p : ι × ι) ω ↦ Δ ω p.1 p.2) P)
     (hc : ∀ i j, ∫ ω, Δ ω i j ∂P = 0) {E : ι → ι → ι → ι → ℝ}

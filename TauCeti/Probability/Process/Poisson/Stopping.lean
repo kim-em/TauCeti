@@ -9,6 +9,8 @@ public import TauCeti.Probability.Independence.Process.Stopping
 public import Mathlib.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Process.Poisson.Characterization
 
+set_option doc.verso true
+
 /-!
 # Poisson increments after a stopping time
 
@@ -19,7 +21,7 @@ conditional count identity used to obtain exponential waiting times after succes
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press (2018), Chapter 7.
 -/
 
@@ -32,7 +34,7 @@ namespace ProbabilityTheory
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ}
 
-/-- **Fresh Poisson increments at a stopping time.** On the finite-time event, the count
+/-- *Fresh Poisson increments at a stopping time.* On the finite-time event, the count
 over a fixed duration after a stopping time for a subfiltration of the natural filtration
 has its usual Poisson law, independently of the stopped history. Monotonicity and right
 continuity are only almost-sure path assumptions; the rate may be zero and the stopping time

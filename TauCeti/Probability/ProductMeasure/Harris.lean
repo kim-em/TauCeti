@@ -12,42 +12,45 @@ import Mathlib.Probability.Martingale.Convergence
 import TauCeti.Combinatorics.SetFamily.FourFunctions
 import TauCeti.Probability.ProductMeasure
 import TauCeti.Probability.ProductMeasure.CondExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Harris's inequality for product measures on `Prop`
+# Harris's inequality for product measures on {lean}`Prop`
 
-Let `μ` be a product of probability measures on `Prop`, indexed by a countable type `ι`: the
-coordinates of a random point of `ι → Prop` are independent, each true with its own probability.
-*Harris's inequality* says that two measurable increasing events `S` and `T` (upper sets for the
-pointwise order) are positively correlated: `μ S * μ T ≤ μ (S ∩ T)`. The Bernoulli random subsets
-`setBer(u, p)` of a countable set are an instance.
+Let $`\mu` be a product of probability measures on {lean}`Prop`, indexed by a countable type
+$`\iota`: the coordinates of a random point of {forward_lean}`ι → Prop` are independent, each true
+with its own probability. _Harris's inequality_ says that two measurable increasing events $`S` and
+$`T` (upper sets for the pointwise order) are positively correlated:
+$`\mu(S) \cdot \mu(T) \le \mu(S \cap T)`. The Bernoulli random subsets
+$`\operatorname{setBer}(u, p)` of a countable set are an instance.
 
 ## Main results
 
-* `TauCeti.integral_mul_integral_le_integral_mul_pi`: Harris's inequality for monotone functions
-  under a finite product of probability measures on `Prop`.
-* `TauCeti.infinitePi_mul_le_of_isUpperSet`: Harris's inequality for measurable upper sets under a
-  countable product of probability measures on `Prop`.
-* `ProbabilityTheory.setBernoulli_mul_le_of_isUpperSet`: Harris's inequality for Bernoulli random
-  subsets of a countable set.
+* {forward}`TauCeti.integral_mul_integral_le_integral_mul_pi`: Harris's inequality for monotone
+  functions under a finite product of probability measures on {lean}`Prop`.
+* {forward}`TauCeti.infinitePi_mul_le_of_isUpperSet`: Harris's inequality for measurable upper sets
+  under a countable product of probability measures on {lean}`Prop`.
+* {forward}`ProbabilityTheory.setBernoulli_mul_le_of_isUpperSet`: Harris's inequality for Bernoulli
+  random subsets of a countable set.
 
 ## Implementation notes
 
-The proof follows the classical route. For finitely many coordinates the product weights
-satisfy the lattice condition of the Fortuin–Kasteleyn–Ginibre inequality with equality, so the
-FKG inequality applies (`TauCeti.fkg_of_monotone`, Mathlib's `fkg` for functions of either
-sign). For all coordinates, enumerate `ι`; the conditional expectations of the indicators
-of `S` and `T` given the first `n` coordinates are increasing functions of these coordinates, to
-which the finite case applies, and Lévy's upward theorem makes them converge in `L¹` to the
-indicators.
+The proof follows the classical route. For finitely many coordinates the product weights satisfy the
+lattice condition of the Fortuin–Kasteleyn–Ginibre inequality with equality, so the FKG inequality
+applies ({name}`TauCeti.fkg_of_monotone`, Mathlib's {name}`fkg` for functions of either sign). For
+all coordinates, enumerate $`\iota`; the conditional expectations of the indicators of $`S` and $`T`
+given the first $`n` coordinates are increasing functions of these coordinates, to which the finite
+case applies, and Lévy's upward theorem makes them converge in $`L^1` to the indicators.
 
 ## References
 
-* T. E. Harris, *A lower bound for the critical probability in a certain percolation process*,
+* T. E. Harris, _A lower bound for the critical probability in a certain percolation process_,
   Proc. Cambridge Philos. Soc. 56 (1960), Lemma 4.1.
-* H. Duminil-Copin, *Introduction to Bernoulli percolation*, lecture notes, IHÉS, 2018,
+* H. Duminil-Copin, _Introduction to Bernoulli percolation_, lecture notes, IHÉS, 2018,
   Proposition 2.3.
-* G. Grimmett, *Probability on Graphs*, 2nd ed., Cambridge University Press, 2018, Section 4.2
+* G. Grimmett, _Probability on Graphs_, 2nd ed., Cambridge University Press, 2018, Section 4.2
   and Exercise 4.2.
 -/
 
@@ -58,8 +61,8 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- **Harris's inequality on finitely many coordinates.** Under a finite product of probability
-measures on `Prop`, two functions that are monotone for the pointwise order are positively
+/-- *Harris's inequality on finitely many coordinates.* Under a finite product of probability
+measures on {lean}`Prop`, two functions that are monotone for the pointwise order are positively
 correlated. -/
 theorem integral_mul_integral_le_integral_mul_pi {κ : Type*} [Fintype κ] (P : κ → Measure Prop)
     [∀ i, IsProbabilityMeasure (P i)] {f g : (κ → Prop) → ℝ} (hf : Monotone f)
@@ -80,8 +83,8 @@ theorem integral_mul_integral_le_integral_mul_pi {κ : Type*} [Fintype κ] (P : 
 
 variable {ι : Type*} [DecidableEq ι] (P : ι → Measure Prop) [∀ i, IsProbabilityMeasure (P i)]
 
-/-- For an upper set `A`, the probability that `A` holds once the coordinates outside `F` are
-resampled is monotone in the starting point. -/
+/-- For an upper set {lean}`A`, the probability that {lean}`A` holds once the coordinates outside
+{lean}`F` are resampled is monotone in the starting point. -/
 private theorem monotone_measureReal_piecewise_mem (F : Finset ι) {A : Set (ι → Prop)}
     (hA : IsUpperSet A) :
     Monotone fun x ↦ (Measure.infinitePi P).real {y | F.piecewise x y ∈ A} := by
@@ -89,8 +92,9 @@ private theorem monotone_measureReal_piecewise_mem (F : Finset ι) {A : Set (ι 
   refine measureReal_mono (fun y hy ↦ hA (fun i ↦ ?_) hy)
   by_cases hi : i ∈ F <;> simp [Finset.piecewise, hi, hx i]
 
-/-- The probability that `A` holds once the coordinates outside `F` are resampled is a version of
-the conditional expectation of the indicator of `A` given the coordinates in `F`. -/
+/-- The probability that {lean}`A` holds once the coordinates outside {lean}`F` are resampled is a
+version of the conditional expectation of the indicator of {lean}`A` given the coordinates in
+{lean}`F`. -/
 private theorem measureReal_piecewise_mem_ae_eq_condExp (F : Finset ι) {A : Set (ι → Prop)}
     (hA : MeasurableSet A) :
     (fun x ↦ (Measure.infinitePi P).real {y | F.piecewise x y ∈ A}) =ᵐ[Measure.infinitePi P]
@@ -103,7 +107,8 @@ private theorem measureReal_piecewise_mem_ae_eq_condExp (F : Finset ι) {A : Set
   simp_rw [← Set.indicator_comp_right (g := (1 : (ι → Prop) → ℝ)) (fun y ↦ F.piecewise x y)]
   exact integral_indicator_one (hx hA)
 
-/-- The resampling average of the indicator of `A` integrates to the probability of `A`. -/
+/-- The resampling average of the indicator of {lean}`A` integrates to the probability of {lean}`A`.
+-/
 private theorem integral_measureReal_piecewise_mem (F : Finset ι) {A : Set (ι → Prop)}
     (hA : MeasurableSet A) :
     ∫ x, (Measure.infinitePi P).real {y | F.piecewise x y ∈ A} ∂Measure.infinitePi P =
@@ -111,16 +116,16 @@ private theorem integral_measureReal_piecewise_mem (F : Finset ι) {A : Set (ι 
   rw [integral_congr_ae (measureReal_piecewise_mem_ae_eq_condExp P F hA),
     integral_condExp (Filtration.le _ F), integral_indicator_one hA]
 
-/-- The resampling average of the indicator of a measurable `A` is a measurable function. -/
+/-- The resampling average of the indicator of a measurable {lean}`A` is a measurable function. -/
 private theorem measurable_measureReal_piecewise_mem (F : Finset ι) {A : Set (ι → Prop)}
     (hA : MeasurableSet A) :
     Measurable fun x ↦ (Measure.infinitePi P).real {y | F.piecewise x y ∈ A} := by
   have hmp := measurePreserving_finset_piecewise_infinitePi P F
   exact (measurable_measure_prodMk_left (hmp.measurable hA)).ennreal_toReal
 
-/-- **Harris's inequality for the resampling averages.** For measurable upper sets `A` and `B`,
-the averages of their indicators over the coordinates outside a finite set `F` satisfy the
-finite form of Harris's inequality. -/
+/-- *Harris's inequality for the resampling averages.* For measurable upper sets {lean}`A` and
+{lean}`B`, the averages of their indicators over the coordinates outside a finite set {lean}`F`
+satisfy the finite form of Harris's inequality. -/
 private theorem measureReal_mul_le_integral_mul (F : Finset ι) {A B : Set (ι → Prop)}
     (hA : MeasurableSet A) (hB : MeasurableSet B) (hAu : IsUpperSet A) (hBu : IsUpperSet B) :
     (Measure.infinitePi P).real A * (Measure.infinitePi P).real B ≤
@@ -153,9 +158,9 @@ private theorem measureReal_mul_le_integral_mul (F : Finset ι) {A B : Set (ι �
         integral_mul_integral_le_integral_mul_pi _ (hmono A hAu) (hmono B hBu)
     _ = _ := by simp only [hmap, hΦ]
 
-/-- **Lévy's upward theorem for the resampling averages.** Along finite sets `F n` that increase
-to all of `ι`, the average of the indicator of a measurable `A` over the coordinates outside
-`F n` converges to the indicator of `A` in `L¹`. -/
+/-- *Lévy's upward theorem for the resampling averages.* Along finite sets $`F_n` that increase to
+all of {lean}`ι`, the average of the indicator of a measurable {lean}`A` over the coordinates
+outside $`F_n` converges to the indicator of {lean}`A` in $`L^1`. -/
 private theorem tendsto_lintegral_enorm_measureReal_piecewise_mem_sub {F : ℕ → Finset ι}
     (hF : Monotone F) (hcover : ∀ i, ∃ n, i ∈ F n) {A : Set (ι → Prop)} (hA : MeasurableSet A) :
     Tendsto (fun n ↦ ∫⁻ x, ‖(Measure.infinitePi P).real {y | (F n).piecewise x y ∈ A} -
@@ -187,9 +192,9 @@ private theorem tendsto_lintegral_enorm_measureReal_piecewise_mem_sub {F : ℕ �
   -- `ℱ n` is `Filtration.piFinset (F n)` by construction.
   rfl
 
-/-- Since the resampling averages take values in `[0, 1]`, the `L¹` convergence of the averages
-for `S` and for `T` gives the convergence of the integrals of their products to the probability
-of `S ∩ T`. -/
+/-- Since the resampling averages take values in $`[0, 1]`, the $`L^1` convergence of the averages
+for {lean}`S` and for {lean}`T` gives the convergence of the integrals of their products to the
+probability of $`S \cap T`. -/
 private theorem tendsto_integral_mul_measureReal_piecewise_mem {F : ℕ → Finset ι}
     (hF : Monotone F) (hcover : ∀ i, ∃ n, i ∈ F n) {S T : Set (ι → Prop)} (hS : MeasurableSet S)
     (hT : MeasurableSet T) :
@@ -235,9 +240,9 @@ private theorem tendsto_integral_mul_measureReal_piecewise_mem {F : ℕ → Fins
       ((hφm n).sub (measurable_const.indicator hS)).eNorm _).le
 
 omit [DecidableEq ι] in
-/-- **Harris's inequality.** Under a product of probability measures on `Prop` indexed by a
-countable type, two measurable upper sets `S` and `T` of `ι → Prop` are positively correlated:
-`μ S * μ T ≤ μ (S ∩ T)`. -/
+/-- *Harris's inequality.* Under a product of probability measures on {lean}`Prop` indexed by a
+countable type, two measurable upper sets {lean}`S` and {lean}`T` of {lean}`ι → Prop` are positively
+correlated: $`\mu(S) \cdot \mu(T) \le \mu(S \cap T)`. -/
 theorem infinitePi_mul_le_of_isUpperSet [Countable ι] {S T : Set (ι → Prop)}
     (hS : MeasurableSet S) (hT : MeasurableSet T) (hSu : IsUpperSet S) (hTu : IsUpperSet T) :
     Measure.infinitePi P S * Measure.infinitePi P T ≤ Measure.infinitePi P (S ∩ T) := by
@@ -263,9 +268,10 @@ open unitInterval
 
 variable {ι : Type*} [Countable ι] {S T : Set (Set ι)}
 
-/-- **Harris's inequality for Bernoulli random sets.** For a countable type `ι`, `u : Set ι` and
-`p ∈ [0, 1]`, two measurable increasing families of subsets of `ι` are positively correlated under
-`setBer(u, p)`: `setBer(u, p) S * setBer(u, p) T ≤ setBer(u, p) (S ∩ T)`. -/
+/-- *Harris's inequality for Bernoulli random sets.* For a countable type {lean}`ι`,
+{lean}`u : Set ι` and $`p \in [0, 1]`, two measurable increasing families of subsets of {lean}`ι`
+are positively correlated under {lean}`setBer(u, p)`:
+{lean}`setBer(u, p) S * setBer(u, p) T ≤ setBer(u, p) (S ∩ T)`. -/
 theorem setBernoulli_mul_le_of_isUpperSet (u : Set ι) (p : I) (hS : MeasurableSet S)
     (hT : MeasurableSet T) (hSu : IsUpperSet S) (hTu : IsUpperSet T) :
     setBer(u, p) S * setBer(u, p) T ≤ setBer(u, p) (S ∩ T) := by
@@ -276,7 +282,7 @@ theorem setBernoulli_mul_le_of_isUpperSet (u : Set ι) (p : I) (hS : MeasurableS
   exact TauCeti.infinitePi_mul_le_of_isUpperSet _ (hm hS) (hm hT) (hSu.preimage hmono)
     (hTu.preimage hmono)
 
-/-- **Harris's inequality for Bernoulli random sets**, for the real values of the measure. -/
+/-- *Harris's inequality for Bernoulli random sets*, for the real values of the measure. -/
 theorem setBernoulli_real_mul_le_of_isUpperSet (u : Set ι) (p : I) (hS : MeasurableSet S)
     (hT : MeasurableSet T) (hSu : IsUpperSet S) (hTu : IsUpperSet T) :
     setBer(u, p).real S * setBer(u, p).real T ≤ setBer(u, p).real (S ∩ T) := by

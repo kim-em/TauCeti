@@ -11,37 +11,44 @@ public import Mathlib.Probability.Process.HittingTime
 public import TauCeti.Probability.Process.SuccessiveVisits
 import Mathlib.Data.Int.CardIntervalMod
 import Mathlib.Dynamics.PeriodicPts.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hitting times and successive visits of deterministic iterate and cyclic orbits
 
-This module evaluates `Function.hittingAfter` for the coordinate process on `ℕ → β` along
-deterministic trajectories, and the successive visits, return gaps and excursions of the cyclic
-trajectory:
+This module evaluates {name}`Function.hittingAfter` for the coordinate process on
+$`\mathbb{N} \to \beta` along deterministic trajectories, and the successive visits, return gaps and
+excursions of the cyclic trajectory:
 
-* Along the forward iterate trajectory `n ↦ f^[n] x`, the first positive return time (`≥ 1`) to
-  `{x}` is `Function.minimalPeriod f x` when `x ∈ Function.periodicPts f` and `⊤` otherwise
-  (`MeasureTheory.hittingAfter_one_iterate`).
-* Along the cyclic trajectory `k ↦ x + (k : Fin n)` on `Fin n` (`n ≠ 0`), the first entrance
-  time (`≥ 0`) to `{y}` is `(y - x).val` (`MeasureTheory.hittingAfter_zero_add_natCast`), and the
-  first positive-time visit (`≥ 1`) to `{y}` is `n` when `y = x` and `(y - x).val` when `y ≠ x`
-  (`MeasureTheory.hittingAfter_one_add_natCast`).
-* Along the same cyclic trajectory, the times at `y` are those congruent to `(y - x).val` modulo
-  `n`. Hence the visit to `y` indexed by `j` (visit zero being the first entrance) occurs at time
-  `(y - x).val + n * j` (`TauCeti.visitTime_add_natCast`,
-  `TauCeti.Probability.successiveVisit_add_natCast`), every return gap is `n`
-  (`TauCeti.Probability.returnGap_add_natCast`), and every excursion from `y` is the word
-  `y + 1, …, y + (n - 1)` of length `n - 1` (`TauCeti.excursion_add_natCast`). The gap is the
-  excursion length plus one, the step that comes back to `y`.
+* Along the forward iterate trajectory $`n \mapsto f^n x`, the first positive return time ($`\ge 1`)
+  to $`\{x\}` is {forward_lean}`Function.minimalPeriod f x` when
+  {forward_lean}`x ∈ Function.periodicPts f` and {lean}`(⊤ : WithTop ℕ)` otherwise
+  ({forward}`MeasureTheory.hittingAfter_one_iterate`).
+* Along the cyclic trajectory $`k \mapsto x + k` on {forward_lean}`Fin n` ($`n \ne 0`), the first
+  entrance time ($`\ge 0`) to $`\{y\}` is {forward_lean}`((y : Fin n) - x).val`
+  ({forward}`MeasureTheory.hittingAfter_zero_add_natCast`), and the first positive-time visit
+  ($`\ge 1`) to $`\{y\}` is $`n` when $`y = x` and {forward_lean}`((y : Fin n) - x).val` when
+  $`y \ne x` ({forward}`MeasureTheory.hittingAfter_one_add_natCast`).
+* Along the same cyclic trajectory, the times at $`y` are those congruent to
+  {forward_lean}`((y : Fin n) - x).val` modulo $`n`. Hence the visit to $`y` indexed by $`j` (visit
+  zero being the first entrance) occurs at time {forward_lean}`((y : Fin n) - x).val + n * j`
+  ({forward}`TauCeti.visitTime_add_natCast`,
+  {forward}`TauCeti.Probability.successiveVisit_add_natCast`), every return gap is $`n`
+  ({forward}`TauCeti.Probability.returnGap_add_natCast`), and every excursion from $`y` is the word
+  $`y + 1, \ldots, y + (n - 1)` of length $`n - 1` ({forward}`TauCeti.excursion_add_natCast`). The
+  gap is the excursion length plus one, the step that comes back to $`y`.
 
 ## Main statements
 
-* `MeasureTheory.hittingAfter_one_iterate`
-* `MeasureTheory.hittingAfter_zero_add_natCast`
-* `MeasureTheory.hittingAfter_one_add_natCast`
-* `TauCeti.visitCount_add_natCast`, `TauCeti.visitTime_add_natCast`
-* `TauCeti.Probability.successiveVisit_add_natCast`, `TauCeti.Probability.returnGap_add_natCast`
-* `TauCeti.excursion_add_natCast`
+* {forward}`MeasureTheory.hittingAfter_one_iterate`
+* {forward}`MeasureTheory.hittingAfter_zero_add_natCast`
+* {forward}`MeasureTheory.hittingAfter_one_add_natCast`
+* {forward}`TauCeti.visitCount_add_natCast`, {forward}`TauCeti.visitTime_add_natCast`
+* {forward}`TauCeti.Probability.successiveVisit_add_natCast`,
+  {forward}`TauCeti.Probability.returnGap_add_natCast`
+* {forward}`TauCeti.excursion_add_natCast`
 -/
 
 public section
@@ -51,8 +58,9 @@ open scoped Fin.NatCast
 namespace MeasureTheory
 
 open scoped Classical in
-/-- Along the forward iterate trajectory `n ↦ f^[n] x`, the first positive return time to `x` is
-`Function.minimalPeriod f x` when `x` is a periodic point of `f`, and `⊤` otherwise. -/
+/-- Along the forward iterate trajectory $`n \mapsto f^n x`, the first positive return time to
+{lean}`x` is {lean}`Function.minimalPeriod f x` when {lean}`x` is a periodic point of {lean}`f`, and
+{lean}`(⊤ : WithTop ℕ)` otherwise. -/
 @[simp]
 theorem hittingAfter_one_iterate {β : Type*} (f : β → β) (x : β) :
     Function.hittingAfter (fun n => f^[n] x) {x} 1 =
@@ -72,8 +80,8 @@ theorem hittingAfter_one_iterate {β : Type*} (f : β → β) (x : β) :
     exact (Nat.cast_withTop _).symm
   · rw [ite_eq_right (mt hex.mp hx), ite_eq_right hx]
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, the first entrance time to `y` is
-`(y - x).val`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, the first entrance time to
+{lean}`y` is {lean}`(y - x).val`. -/
 @[simp]
 theorem hittingAfter_zero_add_natCast {n : ℕ} [NeZero n] (x y : Fin n) :
     Function.hittingAfter (fun k : ℕ => x + (k : Fin n)) {y} 0 =
@@ -88,8 +96,8 @@ theorem hittingAfter_zero_add_natCast {n : ℕ} [NeZero n] (x y : Fin n) :
   have hjval : (j : Fin n).val = j := Nat.mod_eq_of_lt (hjlt.trans (y - x).isLt)
   exact hjlt.ne (hjval.symm.trans (congrArg Fin.val hjeq))
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, the first positive-time visit to `y` is
-`n` when `y = x`, and `(y - x).val` when `y ≠ x`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, the first positive-time visit
+to {lean}`y` is {lean}`n` when $`y = x`, and {lean}`(y - x).val` when $`y \ne x`. -/
 @[simp]
 theorem hittingAfter_one_add_natCast {n : ℕ} [NeZero n] (x y : Fin n) :
     Function.hittingAfter (fun k : ℕ => x + (k : Fin n)) {y} 1 =
@@ -125,8 +133,9 @@ namespace TauCeti
 
 variable {n : ℕ} [NeZero n]
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, the number of visits to `y` strictly
-before time `m` is `m / n`, plus one when the residue `m % n` exceeds `(y - x).val`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, the number of visits to
+{lean}`y` strictly before time {lean}`m` is $`m / n`, plus one when the residue {lean}`m % n`
+exceeds {lean}`(y - x).val`. -/
 @[simp]
 theorem visitCount_add_natCast (x y : Fin n) (m : ℕ) :
     visitCount (fun k : ℕ => x + (k : Fin n)) y m =
@@ -138,8 +147,8 @@ theorem visitCount_add_natCast (x y : Fin n) (m : ℕ) :
   simp only [visitCount_eq_count, hp]
   rw [Nat.count_modEq_card _ (NeZero.pos n), Nat.mod_eq_of_lt (y - x).isLt]
 
-/-- At time `(y - x).val + n * j` the cyclic trajectory `k ↦ x + k` is at `y`, after exactly `j`
-earlier visits to `y`. -/
+/-- At time {lean}`(y - x).val + n * j` the cyclic trajectory $`k \mapsto x + k` is at {lean}`y`,
+after exactly {lean}`j` earlier visits to {lean}`y`. -/
 private theorem add_natCast_val_sub_add_mul (x y : Fin n) (j : ℕ) :
     x + (((y - x).val + n * j : ℕ) : Fin n) = y ∧
       visitCount (fun k : ℕ => x + (k : Fin n)) y ((y - x).val + n * j) = j := by
@@ -148,8 +157,9 @@ private theorem add_natCast_val_sub_add_mul (x y : Fin n) (j : ℕ) :
   · simp [Fin.natCast_eq_zero.mpr (dvd_mul_right n j)]
   · simp [Nat.add_mul_div_left _ _ (NeZero.pos n), Nat.div_eq_of_lt hv, Nat.mod_eq_of_lt hv]
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, the visit to `y` indexed by `j` occurs at
-time `(y - x).val + n * j`; visit zero is the first entrance, at time `(y - x).val`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, the visit to {lean}`y` indexed
+by {lean}`j` occurs at time {lean}`(y - x).val + n * j`; visit zero is the first entrance, at time
+{lean}`(y - x).val`. -/
 @[simp]
 theorem visitTime_add_natCast (x y : Fin n) (j : ℕ) :
     visitTime (fun k : ℕ => x + (k : Fin n)) y j = (y - x).val + n * j := by
@@ -157,8 +167,9 @@ theorem visitTime_add_natCast (x y : Fin n) (j : ℕ) :
   have h := visitTime_visitCount (x := fun k : ℕ => x + (k : Fin n)) hy
   rwa [hc] at h
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, every excursion from `y` is the word
-`y + 1, …, y + (n - 1)`, of length `n - 1`. In particular it is empty when `n = 1`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, every excursion from {lean}`y`
+is the word $`y + 1, \ldots, y + (n - 1)`, of length $`n - 1`. In particular it is empty when
+$`n = 1`. -/
 @[simp]
 theorem excursion_add_natCast (x y : Fin n) (j : ℕ) :
     excursion (fun k : ℕ => x + (k : Fin n)) y j =
@@ -173,16 +184,17 @@ theorem excursion_add_natCast (x y : Fin n) (j : ℕ) :
 
 namespace Probability
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, the visit to `y` indexed by `j` occurs at
-time `(y - x).val + n * j`. At `j = 0` this is the first entrance time of
-`MeasureTheory.hittingAfter_zero_add_natCast`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, the visit to {lean}`y` indexed
+by {lean}`j` occurs at time {lean}`(y - x).val + n * j`. At $`j = 0` this is the first entrance time
+of {name}`MeasureTheory.hittingAfter_zero_add_natCast`. -/
 @[simp]
 theorem successiveVisit_add_natCast (x y : Fin n) (j : ℕ) :
     successiveVisit (fun k (w : ℕ → Fin n) => w k) y j (fun k : ℕ => x + (k : Fin n)) =
       (((y - x).val + n * j : ℕ) : WithTop ℕ) :=
   successiveVisit_eq_coe_iff.mpr (add_natCast_val_sub_add_mul x y j)
 
-/-- Along the cyclic trajectory `k ↦ x + k` on `Fin n`, every return gap to `y` is `n`. -/
+/-- Along the cyclic trajectory $`k \mapsto x + k` on {lean}`Fin n`, every return gap to {lean}`y`
+is {lean}`n`. -/
 @[simp]
 theorem returnGap_add_natCast (x y : Fin n) (j : ℕ) :
     returnGap (fun k (w : ℕ → Fin n) => w k) y j (fun k : ℕ => x + (k : Fin n)) = n := by

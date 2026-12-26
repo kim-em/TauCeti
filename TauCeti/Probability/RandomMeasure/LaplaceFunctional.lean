@@ -11,12 +11,14 @@ public import Mathlib.Probability.IdentDistrib
 import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Laplace functionals of random measures
 
-The Laplace functional of `N : Ω → Measure X` is the expectation of
-`exp (-∫ f dN)` for a nonnegative extended-valued test function. Infinite test integrals
-contribute zero. No local finiteness or integrability assumption is needed to define it.
+The Laplace functional of $`N : \Omega \to \operatorname{Measure}(X)` is the expectation of
+$`\exp\left(-\int f \, dN\right)` for a nonnegative extended-valued test function. Infinite test
+integrals contribute zero. No local finiteness or integrability assumption is needed to define it.
 
 This file gives law transfer, restriction and mapping identities, continuity under increasing
 tests, and multiplicativity under independent superposition. These are the basic operations
@@ -25,7 +27,7 @@ and single occurrences are included as evaluation rules.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 2–3.
 -/
 
@@ -41,7 +43,7 @@ namespace MeasureTheory.Measure
 variable {Ω X Y : Type*} [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace Y]
   {P : Measure Ω} {N M : Ω → Measure X} {f g : X → ℝ≥0∞}
 
-/-- The Laplace functional of a random measure, with `exp (-∞) = 0`. -/
+/-- The Laplace functional of a random measure, with $`\exp (-\infty) = 0`. -/
 def laplaceFunctional (P : Measure Ω) (N : Ω → Measure X) (f : X → ℝ≥0∞) : ℝ≥0∞ :=
   ∫⁻ ω, (ENNReal.expNeg (∫⁻ x, f x ∂N ω) : ℝ≥0∞) ∂P
 

@@ -14,41 +14,45 @@ import Mathlib.Analysis.Calculus.Deriv.Shift
 import Mathlib.Analysis.Calculus.ParametricIntegral
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
 import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kac's first-order system for the telegraph process
 
-Let the holding times `T 0, T 1, …` be independent with the exponential law of rate `a`, let
-`X^c` be the position of the telegraph process with speed `c` and initial sign `1`
-(`TauCeti.Probability.telegraphPosition c (fun _ ↦ 1) T`), and for a function `f` let
-`u_c(t, x) = E f(x + X^c_t)`. For a continuously differentiable `f`, Kac's first-order system
+Let the holding times $`T 0, T 1, \ldots` be independent with the exponential law of rate $`a`, let
+$`X^c` be the position of the telegraph process with speed $`c` and initial sign $`1`
+({forward_lean}`TauCeti.Probability.telegraphPosition c (fun _ ↦ 1) T`), and for a function $`f` let
+$`u_c(t, x) = E f(x + X^c_t)`. For a continuously differentiable $`f`, Kac's first-order system
 
-`∂_t u_c(t, x) = c E f′(x + X^c_t) + a (u_(-c)(t, x) - u_c(t, x))`
+$`\partial_t u_c(t, x) = c E f'(x + X^c_t) + a (u_{-c}(t, x) - u_c(t, x))`
 
-holds at every time `t ≥ 0`, the derivative being taken within `[0, ∞)`. Since
-`E f′(x + X^c_t) = ∂_x u_c(t, x)`, this is the hyperbolic system `∂_t u_(±c) = ±c ∂_x u_(±c) +
-a (u_(∓c) - u_(±c))`: the particle is transported at velocity `±c` and switches direction at
-rate `a`. Eliminating `u_(-c)` from the two equations gives the telegraph equation.
+holds at every time $`t \ge 0`, the derivative being taken within $`[0, \infty)`. Since
+$`E f'(x + X^c_t) = \partial_x u_c(t, x)`, this is the hyperbolic system
+$`\partial_t u_{\pm c} = \pm c \, \partial_x u_{\pm c} + a (u_{\mp c} - u_{\pm c})`: the particle is
+transported at velocity $`\pm c` and switches direction at rate $`a`. Eliminating $`u_{-c}` from the
+two equations gives the telegraph equation.
 
 The system comes from the first-switch equation
-(`TauCeti.Probability.integral_comp_telegraphPosition_eq_of_continuous`). Along the line
-`x = y - c s`, followed at the velocity of the particle before its first switch, the first-switch
-equation reads `e^(as) u_c(s, y - c s) = f(y) + ∫₀ˢ a e^(ar) u_(-c)(r, y - c r) dr`; so `u_c`
-changes along that line at the rate `a (u_(-c) - u_c)`. The term `c E f′(x + X^c_t)` accounts for
-the motion of the line itself.
+({name}`TauCeti.Probability.integral_comp_telegraphPosition_eq_of_continuous`). Along the line
+$`x = y - c s`, followed at the velocity of the particle before its first switch, the first-switch
+equation reads $`e^{as} u_c(s, y - c s) = f(y) + \int_0^s a e^{ar} u_{-c}(r, y - c r) \, dr`; so
+$`u_c` changes along that line at the rate $`a (u_{-c} - u_c)`. The term $`c E f'(x + X^c_t)`
+accounts for the motion of the line itself.
 
 ## Main statements
 
-* `TauCeti.Probability.continuous_integral_comp_telegraphPosition`: for a continuous `g`, the
-  expectation `E g(y + X^c_s)` is jointly continuous in `(s, y)`.
-* `TauCeti.Probability.hasDerivAt_integral_comp_add_telegraphPosition`: for a continuously
-  differentiable `f`, `∂_y E f(y + X^c_s) = E f′(y + X^c_s)`.
-* `TauCeti.Probability.hasDerivWithinAt_integral_comp_telegraphPosition`: Kac's first-order
+* {forward}`TauCeti.Probability.continuous_integral_comp_telegraphPosition`: for a continuous $`g`,
+  the expectation $`E g(y + X^c_s)` is jointly continuous in $`(s, y)`.
+* {forward}`TauCeti.Probability.hasDerivAt_integral_comp_add_telegraphPosition`: for a continuously
+  differentiable $`f`, $`\partial_y E f(y + X^c_s) = E f'(y + X^c_s)`.
+* {forward}`TauCeti.Probability.hasDerivWithinAt_integral_comp_telegraphPosition`: Kac's first-order
   system.
 
 ## References
 
-* Mark Kac, *A stochastic model related to the telegrapher's equation*, Rocky Mountain J. Math.
+* Mark Kac, _A stochastic model related to the telegrapher's equation_, Rocky Mountain J. Math.
   4 (1974), no. 3, 497–510.
 -/
 
@@ -65,8 +69,8 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0} {a : ℝ≥0}
 
 omit [MeasurableSpace Ω] in
-/-- A continuous function is bounded on the values `y + X^c_s` of the shifted telegraph position
-for `|y| ≤ R` and `|s| ≤ R`. -/
+/-- A continuous function is bounded on the values $`y + X^c_s` of the shifted telegraph position
+for $`|y| \le R` and $`|s| \le R`. -/
 private theorem exists_bound_comp_add_telegraphPosition {g : ℝ → ℝ} (hg : Continuous g)
     (T : ℕ → Ω → ℝ≥0) (c R : ℝ) : ∃ M, ∀ y s ω, |y| ≤ R → |s| ≤ R →
       |g (y + telegraphPosition c (fun _ ↦ 1) T s ω)| ≤ M := by
@@ -78,16 +82,16 @@ private theorem exists_bound_comp_add_telegraphPosition {g : ℝ → ℝ} (hg : 
   rw [mul_one]
   exact add_le_add hy (mul_le_mul_of_nonneg_left hs (abs_nonneg c))
 
-/-- For measurable holding times and a measurable `g`, the map `ω ↦ g (y + X^c_s ω)` is almost
-everywhere strongly measurable. -/
+/-- For measurable holding times and a measurable {lean}`g`, the map
+$`\omega \mapsto g(y + X^c_s(\omega))` is almost everywhere strongly measurable. -/
 private theorem aestronglyMeasurable_comp_add_telegraphPosition (hT : ∀ n, Measurable (T n))
     {g : ℝ → ℝ} (hg : Measurable g) (c s y : ℝ) :
     AEStronglyMeasurable (fun ω ↦ g (y + telegraphPosition c (fun _ ↦ 1) T s ω)) P :=
   (hg.comp (measurable_const.add
     (measurable_telegraphPosition hT measurable_const s))).aestronglyMeasurable
 
-/-- For a finite measure, measurable holding times and a continuous `g`, the expectation
-`E g(y + X^c_s)` is jointly continuous in the time `s` and the starting point `y`. -/
+/-- For a finite measure, measurable holding times and a continuous {lean}`g`, the expectation
+$`E g(y + X^c_s)` is jointly continuous in the time $`s` and the starting point $`y`. -/
 theorem continuous_integral_comp_telegraphPosition [IsFiniteMeasure P]
     (hT : ∀ n, Measurable (T n)) {g : ℝ → ℝ} (hg : Continuous g) (c : ℝ) :
     Continuous fun p : ℝ × ℝ ↦ ∫ ω, g (p.2 + telegraphPosition c (fun _ ↦ 1) T p.1 ω) ∂P := by
@@ -105,9 +109,9 @@ theorem continuous_integral_comp_telegraphPosition [IsFiniteMeasure P]
   · exact (hg.comp (continuous_snd.add
       ((continuous_telegraphPosition c _ T ω).comp continuous_fst))).continuousAt
 
-/-- For a finite measure, measurable holding times and a continuously differentiable `f`, the
-expectation `E f(y + X^c_s)` is differentiable in the starting point `y`, with derivative
-`E f′(y + X^c_s)`. -/
+/-- For a finite measure, measurable holding times and a continuously differentiable {lean}`f`, the
+expectation $`E f(y + X^c_s)` is differentiable in the starting point {lean}`y`, with derivative
+$`E f'(y + X^c_s)`. -/
 theorem hasDerivAt_integral_comp_add_telegraphPosition [IsFiniteMeasure P]
     (hT : ∀ n, Measurable (T n)) {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (c s y : ℝ) :
     HasDerivAt (fun y ↦ ∫ ω, f (y + telegraphPosition c (fun _ ↦ 1) T s ω) ∂P)
@@ -131,10 +135,10 @@ theorem hasDerivAt_integral_comp_add_telegraphPosition [IsFiniteMeasure P]
       (by linarith [abs_nonneg y])
   · exact ((hf.differentiable one_ne_zero).differentiableAt.hasDerivAt).comp_add_const _ _
 
-/-- **Kac's equation along the characteristics.** For independent exponential holding times of
-rate `a` and a continuous `f`, along the line `y = x - c (s - t)` the function
-`s ↦ u_c(s, y) = E f(y + X^c_s)` has derivative `a (u_(-c)(t, x) - u_c(t, x))` at `s = t`, within
-`[0, ∞)`. -/
+/-- *Kac's equation along the characteristics.* For independent exponential holding times of rate
+{lean}`a` and a continuous {lean}`f`, along the line $`y = x - c(s - t)` the function
+$`s \mapsto u_c(s, y) = E f(y + X^c_s)` has derivative $`a (u_{-c}(t, x) - u_c(t, x))` at $`s = t`,
+within $`[0, \infty)`. -/
 private theorem hasDerivWithinAt_integral_comp_sub_mul_add_telegraphPosition
     (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
@@ -183,11 +187,11 @@ private theorem hasDerivWithinAt_integral_comp_sub_mul_add_telegraphPosition
     linear_combination (a : ℝ) * h₁ +
       (a : ℝ) * (∫ ω, f (x + telegraphPosition (-c) (fun _ ↦ 1) T t ω) ∂P) * h₂
 
-/-- **Kac's first-order system.** Let the holding times be independent with the exponential law of
-rate `a`, and for a continuously differentiable `f` let `u_c(t, x) = E f(x + X^c_t)`, where `X^c`
-is the position with speed `c` and initial sign `1`. At every time `t ≥ 0`, the function
-`s ↦ u_c(s, x)` has derivative `c E f′(x + X^c_t) + a (u_(-c)(t, x) - u_c(t, x))` within
-`[0, ∞)`. -/
+/-- *Kac's first-order system.* Let the holding times be independent with the exponential law of
+rate {lean}`a`, and for a continuously differentiable {lean}`f` let $`u_c(t, x) = E f(x + X^c_t)`,
+where $`X^c` is the position with speed {lean}`c` and initial sign $`1`. At every time $`t \ge 0`,
+the function $`s \mapsto u_c(s, x)` has derivative
+$`c E f'(x + X^c_t) + a (u_{-c}(t, x) - u_c(t, x))` within $`[0, \infty)`. -/
 theorem hasDerivWithinAt_integral_comp_telegraphPosition (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     {f : ℝ → ℝ} (hf : ContDiff ℝ 1 f) (c x : ℝ) {t : ℝ} (ht : 0 ≤ t) :

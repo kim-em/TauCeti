@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.PointProcess.Poisson.Basic
 public import TauCeti.Probability.RandomMeasure.Law
 
+set_option doc.verso true
+
 /-!
 # Uniqueness of Poisson random-measure laws
 
@@ -23,7 +25,7 @@ integer-valued carrier, or finiteness of the total intensity is required.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Proposition 3.2 (uniqueness in distribution from the Poisson counts).
 -/
 

@@ -15,6 +15,8 @@ import TauCeti.QuantumGroups.HalfAlgebra.RankOne
 import TauCeti.QuantumGroups.HalfAlgebra.Serre.Obstruction
 import TauCeti.QuantumGroups.HalfAlgebra.Serre.Pairing
 
+set_option doc.verso true
+
 /-!
 # The quantum Serre presentation of Lusztig's half
 
@@ -27,7 +29,7 @@ make this impossible. The argument works over fields of arbitrary characteristic
 The resulting algebra isomorphism intertwines the braided coproduct of the Serre presentation
 with the braided coproduct of Lusztig's half.
 
-See G. Lusztig, *Introduction to Quantum Groups*, §1.2 and Theorem 33.1.3, for the radical
+See G. Lusztig, _Introduction to Quantum Groups_, §1.2 and Theorem 33.1.3, for the radical
 construction and the Serre presentation over the rational function field.
 -/
 

@@ -10,6 +10,8 @@ public import TauCeti.Probability.Renewal.Lattice.Basic
 public import TauCeti.Probability.Renewal.Measure
 public import TauCeti.MeasureTheory.Group.Convolution.MeasureSupport
 
+set_option doc.verso true
+
 /-!
 # Lattice renewal measures and their increments
 
@@ -17,21 +19,21 @@ Convolution and convolution powers preserve concentration on the nonnegative mul
 fixed positive span. Consequently the renewal measure of a lattice law is concentrated on the
 same lattice. The span need not be maximal, and no moment assumption is needed.
 
-For span `a`, the interval `(n * a, (n + 1) * a]` contains only one possible renewal location.
-Its renewal mass is the atom at `(n + 1) * a`, and the renewal function increases by exactly
-that mass. This identifies the interval increments in the lattice renewal theorem with the
+For span $`a`, the interval $`(n \cdot a, (n + 1) \cdot a]` contains only one possible renewal
+location. Its renewal mass is the atom at $`(n + 1) \cdot a`, and the renewal function increases by
+exactly that mass. This identifies the interval increments in the lattice renewal theorem with the
 single-location masses represented by the renewal countdown chain.
 
 The additive identity is stated in extended nonnegative reals, without a finiteness assumption.
 The real subtraction identity requires local finiteness of the renewal measure. It therefore
 applies to every probability interarrival law with mass at zero less than one. The renewal
-function counts genuine arrivals after gaps of length zero, including the mass of `μ ∗ U` at
-zero, but excludes the initial unit mass of `U` at zero. This zero-time arrival mass occurs in
-both values and cancels in each difference, including the step from zero to `a`.
+function counts genuine arrivals after gaps of length zero, including the mass of $`\mu * U` at
+zero, but excludes the initial unit mass of $`U` at zero. This zero-time arrival mass occurs in
+both values and cancels in each difference, including the step from zero to $`a`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the lattice renewal equation.
 -/
 
@@ -76,8 +78,8 @@ theorem IsLatticeSpan.renewalFunction_eq_of_mem_Ico (hμ : μ.IsLatticeSpan a)
   simp only [renewalFunction_def]
   exact (hμ.conv hμ.renewalMeasure).measure_Iic_eq_of_mem_Ico ht
 
-/-- The renewal function increases from `n * a` to `(n + 1) * a` by the renewal mass of the
-latter location. This additive form remains valid for infinite renewal masses. -/
+/-- The renewal function increases from $`n \cdot a` to $`(n + 1) \cdot a` by the renewal mass of
+the latter location. This additive form remains valid for infinite renewal masses. -/
 theorem IsLatticeSpan.renewalFunction_succ_mul [SFinite μ] (hμ : μ.IsLatticeSpan a) (n : ℕ) :
     μ.renewalFunction ((n + 1 : ℕ) * a) =
       μ.renewalFunction ((n : ℝ≥0) * a) + μ.renewalMeasure {((n + 1 : ℕ) : ℝ≥0) * a} := by

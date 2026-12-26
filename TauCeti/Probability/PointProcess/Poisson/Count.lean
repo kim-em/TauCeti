@@ -14,14 +14,16 @@ import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.Probability.RandomMeasure.Cumulative
 import TauCeti.MeasureTheory.Measure.IntegerValued.Stieltjes
 
+set_option doc.verso true
+
 /-!
 # Counts of temporal Poisson random measures
 
-The natural-valued cumulative counts of a Poisson random measure with locally finite intensity
-are measurable, almost surely monotone, and have independent increments. The increment over
-`(s,t]` has Poisson law with parameter `(Λ (Ioc s t)).toNNReal`, equal to `r * (t-s)` for
-homogeneous rate `r`. Counts use `(0,t]`, so the initial count is zero. The rate may
-be zero; an inhomogeneous intensity may have atoms and hence simultaneous occurrences.
+The natural-valued cumulative counts of a Poisson random measure with locally finite intensity are
+measurable, almost surely monotone, and have independent increments. The increment over $`(s,t]` has
+Poisson law with parameter $`\Lambda((s,t])` (converted to a nonnegative real), equal to
+$`r \cdot (t-s)` for homogeneous rate $`r`. Counts use $`(0,t]`, so the initial count is zero. The
+rate may be zero; an inhomogeneous intensity may have atoms and hence simultaneous occurrences.
 
 The natural-valued representative is obtained by flooring the finite mass. On exceptional
 realizations with infinite mass the representative is zero. No pathwise integrality,
@@ -34,7 +36,7 @@ probability, simultaneously at every time. Local finiteness and integrality just
 identity despite the exceptional infinite masses being represented by zero.
 
 These are the count-process implications of the superposition theorem and real-line
-Poisson description in G. Last and M. Penrose, *Lectures on the Poisson Process*,
+Poisson description in G. Last and M. Penrose, _Lectures on the Poisson Process_,
 Cambridge University Press, 2018, Theorem 3.3 and Chapter 7.
 -/
 
@@ -48,9 +50,9 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {M : Ω → Measure ℝ≥0} {Λ : Measure ℝ≥0} {r : ℝ≥0}
 
-/-- The natural-valued cumulative count path `μ ↦ (t ↦ ⌊(μ (Ioc 0 t)).toNNReal⌋₊)` is
-measurable for the evaluation σ-algebra on measures over `ℝ≥0` and the product σ-algebra on
-paths. -/
+/-- The natural-valued cumulative count path
+{lean}`fun (μ : Measure ℝ≥0) ↦ (fun (t : ℝ≥0) ↦ ⌊(μ (Ioc 0 t)).toNNReal⌋₊)` is measurable for the
+evaluation σ-algebra on measures over $`\mathbb{R}\ge0` and the product σ-algebra on paths. -/
 theorem measurable_nat_count_path :
     Measurable fun (μ : Measure ℝ≥0) (t : ℝ≥0) ↦ ⌊(μ (Ioc 0 t)).toNNReal⌋₊ :=
   measurable_pi_iff.mpr fun _ ↦
@@ -155,9 +157,10 @@ theorem hasIndepIncrements_nat_count [IsLocallyFiniteMeasure Λ]
   have hfloor := hi.comp (fun _ x ↦ ⌊x.toNNReal⌋₊) (fun _ ↦ by fun_prop)
   exact hfloor.congr fun i ↦ (h.ae_nat_count_sub_eq (ht i.castSucc_le_succ)).symm
 
-/-- If the intensity vanishes on `(0, ∞)`, all natural-valued cumulative counts vanish
-simultaneously at every time `t` on a single event of probability one. In particular this covers
-zero intensity `Λ = 0` and rate `0 • nnvolume`, without local finiteness at the origin. -/
+/-- If the intensity vanishes on $`(0, \infty)`, all natural-valued cumulative counts vanish
+simultaneously at every time $`t` on a single event of probability one. In particular this covers
+zero intensity $`\Lambda = 0` and rate {lean}`0 • nnvolume`, without local finiteness at the origin.
+-/
 theorem ae_forall_nat_count_eq_zero (h : IsPoissonRandomMeasure P M Λ) (hΛ : Λ (Ioi 0) = 0) :
     ∀ᵐ ω ∂P, ∀ t : ℝ≥0, ⌊(M ω (Ioc 0 t)).toNNReal⌋₊ = 0 := by
   filter_upwards [h.ae_eq_zero hΛ] with ω hω t
@@ -169,9 +172,9 @@ variable {ι : Type*} {I : Finset ι} {N : ι → Ω → Measure ℝ≥0}
   {Λs : ι → Measure ℝ≥0}
 
 /-- If a finite family of temporal Poisson random measures with finite intensities on bounded
-`(0, n]` windows sums almost surely to `M₀`, then their natural cumulative counts sum to those of
-`M₀` simultaneously at all times `t` on a single event of full probability. Neither local
-finiteness at `0`, typeclass synthesis of `IsLocallyFiniteMeasure`, nor independence is
+$`(0, n]` windows sums almost surely to {lean}`M₀`, then their natural cumulative counts sum to
+those of {lean}`M₀` simultaneously at all times $`t` on a single event of full probability. Neither
+local finiteness at $`0`, typeclass synthesis of {name}`IsLocallyFiniteMeasure`, nor independence is
 required. -/
 theorem ae_forall_nat_count_finsetSum_eq (I : Finset ι) {M₀ : Ω → Measure ℝ≥0}
     (h : ∀ i ∈ I, IsPoissonRandomMeasure P (N i) (Λs i))
@@ -188,10 +191,10 @@ theorem ae_forall_nat_count_finsetSum_eq (I : Finset ι) {M₀ : Ω → Measure 
   rw [← hωsum, sum_apply]
   exact ENNReal.sum_lt_top.2 fun i hi ↦ hωfin ⟨i, hi⟩
 
-/-- If two temporal Poisson random measures with finite intensities on bounded `(0, n]` windows
-sum almost surely to `M₀`, then their natural cumulative counts add to those of `M₀`
-simultaneously at all times `t` on a single event of full probability. Neither local finiteness at
-`0` nor typeclass synthesis of `IsLocallyFiniteMeasure` is required. -/
+/-- If two temporal Poisson random measures with finite intensities on bounded $`(0, n]` windows
+sum almost surely to {lean}`M₀`, then their natural cumulative counts add to those of {lean}`M₀`
+simultaneously at all times $`t` on a single event of full probability. Neither local finiteness at
+$`0` nor typeclass synthesis of {name}`IsLocallyFiniteMeasure` is required. -/
 theorem IsPoissonRandomMeasure.ae_forall_nat_count_add_eq
     {M₁ M₂ M₀ : Ω → Measure ℝ≥0} {Λ₁ Λ₂ : Measure ℝ≥0}
     (h₁ : IsPoissonRandomMeasure P M₁ Λ₁) (h₂ : IsPoissonRandomMeasure P M₂ Λ₂)

@@ -15,6 +15,8 @@ import TauCeti.LinearAlgebra.Matrix.Determinant.Basic
 import TauCeti.Probability.Moments.SubGaussian.AntiConcentration
 import TauCeti.Probability.Moments.SubGaussian.Basic
 
+set_option doc.verso true
+
 /-!
 # Determinant lower bounds for random matrices
 
@@ -153,9 +155,9 @@ theorem mul_measureReal_abs_det_submatrix_le
   exact (h (-(fillTopLeft (x, 0)).det / a x)).trans
     (measureReal_mono fun ω hω ↦ abs_det_fillTopLeft_ge hu hx hω)
 
-/-- If every entry of an independent real square matrix has probability at least `b` of
-lying outside any open interval of radius `r`, its determinant has absolute value at least
-`r ^ n` with probability at least `b ^ n`. -/
+/-- If every entry of an independent real square matrix has probability at least {lean}`b` of
+lying outside any open interval of radius {lean}`r`, its determinant has absolute value at least
+$`r^n` with probability at least $`b^n`. -/
 theorem pow_le_measureReal_abs_det_ge {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {n : ℕ} {A : Ω → Matrix (Fin n) (Fin n) ℝ}
     (hind : iIndepFun (fun ij : Fin n × Fin n ↦ fun ω ↦ A ω ij.1 ij.2) P)
@@ -187,8 +189,8 @@ namespace TauCeti.Probability
 open ProbabilityTheory
 
 /-- A real square matrix with independent sub-Gaussian entries of second moments
-at least one has determinant of absolute value at least `(1 / 2) ^ n` with
-probability at least `b ^ n`. The base `b ∈ (0, 1]` depends only on the variance proxy. -/
+at least one has determinant of absolute value at least $`(1 / 2)^n` with
+probability at least $`b^n`. The base $`b \in (0, 1]` depends only on the variance proxy. -/
 theorem exists_pow_le_measureReal_abs_det_ge_of_subgaussian (K : ℝ≥0) :
     ∃ b : ℝ, 0 < b ∧ b ≤ 1 ∧
       ∀ {Ω n : Type*} [MeasurableSpace Ω] [Fintype n] [DecidableEq n]

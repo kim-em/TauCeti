@@ -8,29 +8,33 @@ module
 public import TauCeti.MeasureTheory.Measure.Measurability
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local finiteness from the intensity of a random measure
 
-The intensity of a random measure `N` on a measure space with measure `P` is the mixture
-`P.bind N`. If this intensity is finite on compact sets, then almost every realization is
-locally finite. The exceptional event is independent of the compact set: a compact exhaustion
-reduces the assertion to countably many evaluations. No probability normalization or topology
-on the sample space is needed.
+The intensity of a random measure $`N` on a measure space with measure $`P` is the mixture
+{name}`MeasureTheory.Measure.bind` applied to $`P` and $`N`. If this intensity is finite on compact
+sets, then almost every realization is locally finite. The exceptional event is independent of the
+compact set: a compact exhaustion reduces the assertion to countably many evaluations. No
+probability normalization or topology on the sample space is needed.
 
-`Measure.isFiniteMeasureOnCompacts_bind_iff` tests local finiteness of the intensity using
-expected masses on any compact exhaustion. The converse to the almost-sure assertion is not
-claimed: almost-sure local finiteness need not give finite expected masses.
+{forward (full := MeasureTheory.Measure.isFiniteMeasureOnCompacts_bind_iff)}`Measure.isFiniteMeasureOnCompacts_bind_iff`
+tests local finiteness of the intensity using expected masses on any compact exhaustion. The
+converse to the almost-sure assertion is not claimed: almost-sure local finiteness need not give
+finite expected masses.
 
 The measurable local-finiteness event is supplied by
-`MeasureTheory.measurableSet_isLocallyFiniteMeasure`. Together with
-`AEMeasurable.exists_ae_eq_range_subset`, it allows one to choose a measurable version all of
+{name}`MeasureTheory.measurableSet_isLocallyFiniteMeasure`. Together with
+{name}`AEMeasurable.exists_ae_eq_range_subset`, it allows one to choose a measurable version all of
 whose values are locally finite, without changing the law. These results are useful for
 passing from a measure-valued construction to locally finite configurations.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapter 2 (intensity measures and local finiteness).
 -/
 

@@ -9,15 +9,18 @@ public import TauCeti.Combinatorics.Enumerative.SuccessorArray
 public import TauCeti.Probability.Process.PathLaw.Shift
 public import Mathlib.Dynamics.BirkhoffSum.NormedSpace
 public import Mathlib.MeasureTheory.Integral.Bochner.Set
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occupation counts and finite shifts
 
-The expected occupation count is the sum of the individual visit probabilities.
-Deleting finitely many initial observations does not change a limiting visit frequency.
-This pathwise fact allows occupation limits to pass through a finite entrance time.
-The count `visitCount x y n` includes times zero through `n - 1`; shifting once gives the
-positive-time convention, counting times one through `n`.
+The expected occupation count is the sum of the individual visit probabilities. Deleting finitely
+many initial observations does not change a limiting visit frequency. This pathwise fact allows
+occupation limits to pass through a finite entrance time. The count
+{forward_lean (ns := TauCeti.Probability)}`visitCount x y n` includes times zero through $`n - 1`;
+shifting once gives the positive-time convention, counting times one through $`n`.
 -/
 
 public section
@@ -65,7 +68,7 @@ theorem tendsto_visitCount_shift_iterate_div_iff (x : ℕ → α) (y : α) (k : 
   | succ k ih =>
     simpa only [Function.iterate_succ_apply'] using (hone ((shift α)^[k] x)).trans ih
 
-/-- The expected number of visits in the first `n` observations is the sum of their
+/-- The expected number of visits in the first {lean}`n` observations is the sum of their
 probabilities. The initial observation is included. A finite measure suffices. -/
 theorem integral_visitCount {Ω : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
     [MeasurableSingletonClass α] {μ : Measure Ω} [IsFiniteMeasure μ]

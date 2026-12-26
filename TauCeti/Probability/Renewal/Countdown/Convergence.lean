@@ -14,6 +14,8 @@ public import TauCeti.Probability.Kernel.ClosedClass.Invariance
 public import TauCeti.Probability.MarkovChain.Equilibrium
 public import TauCeti.Probability.MarkovChain.Pointwise
 
+set_option doc.verso true
+
 /-!
 # Convergence of the renewal countdown chain
 
@@ -25,7 +27,7 @@ the ambient natural-number chain need not be irreducible when the gap law is bou
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the countdown-chain proof of the arithmetic renewal limit.
 -/
 
@@ -70,9 +72,9 @@ private theorem exists_invariant_countdownKernel_subtype (ν : Measure ℕ)
     (measurableSet_singleton z), image_singleton]
   simp [π, z, htotal]
 
-/-- The aperiodic countdown return probability tends to the reciprocal mean positive gap.
-The inverse is taken in `ℝ≥0∞` before conversion to `ℝ`, so infinite mean gives zero.
-No bounded-support or finite-moment assumption is needed. -/
+/-- The aperiodic countdown return probability tends to the reciprocal mean positive gap. The
+inverse is taken in $`\mathbb{R}\ge0\infty` before conversion to $`\mathbb{R}`, so infinite mean
+gives zero. No bounded-support or finite-moment assumption is needed. -/
 theorem tendsto_countdownKernel_map_pred_pow_apply_zero (ν : Measure ℕ) [IsProbabilityMeasure ν]
     (hν : ν {0} = 0) (hgcd : Nat.setGcd {n | 0 < ν {n}} = 1) :
     Tendsto (fun n : ℕ => (((ν.map Nat.pred).countdownKernel ^ n) 0).real {0})

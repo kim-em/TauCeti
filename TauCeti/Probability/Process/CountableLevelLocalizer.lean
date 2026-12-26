@@ -14,6 +14,9 @@ import Mathlib.MeasureTheory.Measure.WithDensityFinite
 import TauCeti.Data.Set.Countable
 import TauCeti.Probability.Process.HittingTime
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Countable-range level localizers on raw filtrations
@@ -32,12 +35,12 @@ sampling can therefore be applied without completing the filtration.
 
 ## Main results
 
-* `MeasureTheory.StronglyAdapted.exists_isLocalizingSequence_countable_range_level`
+* {forward}`MeasureTheory.StronglyAdapted.exists_isLocalizingSequence_countable_range_level`
   constructs a native localizing sequence with countable ranges and centered stopped-path bounds.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §5.
 -/
 

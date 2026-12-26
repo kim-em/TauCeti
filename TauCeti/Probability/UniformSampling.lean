@@ -10,62 +10,82 @@ public import Mathlib.Data.Fintype.CardEmbedding
 import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Data.Fintype.Card.Embedding
 import TauCeti.Probability.ConditionalProbability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniform sampling with and without replacement
 
 This file gives the finite sampling estimate underlying quantitative finite de Finetti theorems.
-When the finite function space `ι → κ` is nonempty, a uniform random map `x : ι → κ` has two
-coordinates collide with probability at most
+When the finite function space $`\iota \to \kappa` is nonempty, a uniform random map
+$`x : \iota \to \kappa` has two coordinates collide with probability at most
 
-`(Fintype.card ι).choose 2 / Fintype.card κ`.
+$`\binom{\operatorname{card}(\iota)}{2} / \operatorname{card}(\kappa)`.
 
 The exact collision probability on a nonempty function space is
-`1 - (Fintype.card κ).descFactorial (Fintype.card ι) / (Fintype.card κ) ^ Fintype.card ι`.
-When the function space is empty, Mathlib's `uniformOn` is instead the zero measure; the union
-bound remains valid under that convention, but the complement formula requires nonemptiness.
+$`1 - \operatorname{descFactorial}(\operatorname{card}(\kappa), \operatorname{card}(\iota)) / \operatorname{card}(\kappa)^{\operatorname{card}(\iota)}`.
+When the function space is empty, Mathlib's {name}`ProbabilityTheory.uniformOn` is instead the zero
+measure; the union bound remains valid under that convention, but the complement formula requires
+nonemptiness.
 
-When `ι` and `κ` are finite, singletons of `κ` are measurable and injective maps exist,
-conditioning the random map to be injective is uniform sampling without replacement.  The main
-results compare every event under the uniform measures on all maps and on injective maps.  The
-exact comparisons `uniformOn_injective_le_add` and `uniformOn_univ_le_injective_add`, whose error
-term is the collision measure, hold for Mathlib's `uniformOn` for all types `ι` and `κ` and every
-measurable structure on `κ`, including the degenerate cases where `uniformOn` is the zero measure
-(no injective map exists, or the set of maps is infinite); without measurable singletons they
-compare these measures, which need not be sampling probabilities.  The quantitative forms, with the
-collision bound `(Fintype.card ι).choose 2 / Fintype.card κ` as error, assume finite types with
-measurable singletons.  In the feasible case these inequalities are the coupling step used to
+When $`\iota` and $`\kappa` are finite, singletons of $`\kappa` are measurable and injective maps
+exist, conditioning the random map to be injective is uniform sampling without replacement. The main
+results compare every event under the uniform measures on all maps and on injective maps. The exact
+comparisons
+{forward (full := TauCeti.Probability.uniformOn_injective_le_add)}`uniformOn_injective_le_add` and
+{forward (full := TauCeti.Probability.uniformOn_univ_le_injective_add)}`uniformOn_univ_le_injective_add`,
+whose error term is the collision measure, hold for Mathlib's {name}`ProbabilityTheory.uniformOn`
+for all types $`\iota` and $`\kappa` and every measurable structure on $`\kappa`, including the
+degenerate cases where {name}`ProbabilityTheory.uniformOn` is the zero measure (no injective map
+exists, or the set of maps is infinite); without measurable singletons they compare these measures,
+which need not be sampling probabilities. The quantitative forms, with the collision bound
+$`\binom{\operatorname{card}(\iota)}{2} / \operatorname{card}(\kappa)` as error, assume finite types
+with measurable singletons. In the feasible case these inequalities are the coupling step used to
 compare a finite exchangeable law with the product of its empirical measure.
 
-The exact formula counts embeddings using Mathlib's `Fintype.card_embedding_eq`. The simpler
+The exact formula counts embeddings using Mathlib's {name}`Fintype.card_embedding_eq`. The simpler
 estimate is the classical union bound over unordered coordinate pairs, using
-`measure_biUnion_finset_le` and `Fintype.card_product_filter_lt`. Both use Mathlib's
-`ProbabilityTheory.uniformOn`; no sampling distribution is redefined here.
+{name (full := MeasureTheory.measure_biUnion_finset_le)}`measure_biUnion_finset_le` and
+{name}`Fintype.card_product_filter_lt`. Both use Mathlib's {name}`ProbabilityTheory.uniformOn`; no
+sampling distribution is redefined here.
 
 ## Main results
 
-* `sum_uniformOn_real_eq_of_card_filter_eq`: if every point of a finite nonempty set lies in
-  exactly `k` of finitely many events, their uniform masses sum to `k`;
-* `uniformOn_not_injective_le`, `uniformOn_not_injective_le_one_sub_descFactorial_div_pow`, and
-  their `.real` companions bound the uniform-measure mass of collisions;
-* `descFactorial_div_pow_le_one` and `one_sub_descFactorial_div_pow_eq_ofReal` bound the
-  injectivity probability `n.descFactorial m / n ^ m` by `1` and rewrite the collision error
-  `1 - n.descFactorial m / n ^ m` from `ℝ≥0∞` to `ENNReal.ofReal` of its real form;
-* `uniformOn_injective_apply_eq`, `uniformOn_not_injective_apply_eq`, and their `.real` forms
-  compute the exact uniform-measure masses;
-* `uniformOn_injective_eq_zero_of_isEmpty`,
-  `uniformOn_injective_eq_uniformOn_univ_of_subsingleton`, and
-  `uniformOn_not_injective_eq_zero_of_subsingleton` (with its `.real` companion) treat the
-  infeasible and subsingleton-sample regimes;
-* `uniformOn_injective_le_add` and `uniformOn_univ_le_injective_add` compare arbitrary events
-  under the uniform measures on injective maps and on all maps (sampling without and with
-  replacement, for finite types with measurable singletons); they specialise the conditioning
-  comparisons `MeasureTheory.Measure.cond_inter_le_add_compl` and
-  `MeasureTheory.Measure.cond_le_inter_add_compl` to the counting measure;
-* `uniformOn_injective_le_add_choose_two_div` and
-  `uniformOn_univ_le_injective_add_choose_two_div` give the quantitative forms.
-* `uniformOn_injective_mem_range_and_mem_range` computes the probability that a uniform
-  injective map hits two given distinct elements.
+* {forward (full := TauCeti.Probability.sum_uniformOn_real_eq_of_card_filter_eq)}`sum_uniformOn_real_eq_of_card_filter_eq`:
+  if every point of a finite nonempty set lies in exactly $`k` of finitely many events, their
+  uniform masses sum to $`k`;
+* {forward (full := TauCeti.Probability.uniformOn_not_injective_le)}`uniformOn_not_injective_le`,
+  {forward (full := TauCeti.Probability.uniformOn_not_injective_le_one_sub_descFactorial_div_pow)}`uniformOn_not_injective_le_one_sub_descFactorial_div_pow`,
+  and their {name}`MeasureTheory.Measure.real` companions bound the uniform-measure mass of
+  collisions;
+* {forward (full := TauCeti.Probability.descFactorial_div_pow_le_one)}`descFactorial_div_pow_le_one`
+  and
+  {forward (full := TauCeti.Probability.one_sub_descFactorial_div_pow_eq_ofReal)}`one_sub_descFactorial_div_pow_eq_ofReal`
+  bound the injectivity probability $`\operatorname{descFactorial}(n, m) / n^m` by $`1` and rewrite
+  the collision error $`1 - \operatorname{descFactorial}(n, m) / n^m` from $`\mathbb{R}\ge0\infty`
+  to {name}`ENNReal.ofReal` of its real form;
+* {forward (full := TauCeti.Probability.uniformOn_injective_apply_eq)}`uniformOn_injective_apply_eq`,
+  {forward (full := TauCeti.Probability.uniformOn_not_injective_apply_eq)}`uniformOn_not_injective_apply_eq`,
+  and their {name}`MeasureTheory.Measure.real` forms compute the exact uniform-measure masses;
+* {forward (full := TauCeti.Probability.uniformOn_injective_eq_zero_of_isEmpty)}`uniformOn_injective_eq_zero_of_isEmpty`,
+  {forward (full := TauCeti.Probability.uniformOn_injective_eq_uniformOn_univ_of_subsingleton)}`uniformOn_injective_eq_uniformOn_univ_of_subsingleton`,
+  and
+  {forward (full := TauCeti.Probability.uniformOn_not_injective_eq_zero_of_subsingleton)}`uniformOn_not_injective_eq_zero_of_subsingleton`
+  (with its {name}`MeasureTheory.Measure.real` companion) treat the infeasible and
+  subsingleton-sample regimes;
+* {forward (full := TauCeti.Probability.uniformOn_injective_le_add)}`uniformOn_injective_le_add` and
+  {forward (full := TauCeti.Probability.uniformOn_univ_le_injective_add)}`uniformOn_univ_le_injective_add`
+  compare arbitrary events under the uniform measures on injective maps and on all maps (sampling
+  without and with replacement, for finite types with measurable singletons); they specialise the
+  conditioning comparisons {name}`MeasureTheory.Measure.cond_inter_le_add_compl` and
+  {name}`MeasureTheory.Measure.cond_le_inter_add_compl` to the counting measure;
+* {forward (full := TauCeti.Probability.uniformOn_injective_le_add_choose_two_div)}`uniformOn_injective_le_add_choose_two_div`
+  and
+  {forward (full := TauCeti.Probability.uniformOn_univ_le_injective_add_choose_two_div)}`uniformOn_univ_le_injective_add_choose_two_div`
+  give the quantitative forms.
+* {forward (full := TauCeti.Probability.uniformOn_injective_mem_range_and_mem_range)}`uniformOn_injective_mem_range_and_mem_range`
+  computes the probability that a uniform injective map hits two given distinct elements.
 
 These comparisons feed quantitative finite de Finetti bounds.
 -/
@@ -104,8 +124,8 @@ theorem uniformOn_compl_self {Ω : Type*} [MeasurableSpace Ω] [MeasurableSingle
   simp
 
 open Classical in
-/-- **Double counting under a uniform law**: if every point of a finite nonempty set lies in
-exactly `k` of the sets `E i`, `i ∈ I`, the uniform masses of these sets sum to `k`. -/
+/-- *Double counting under a uniform law*: if every point of a finite nonempty set lies in exactly
+{lean}`k` of the sets $`E(i)`, $`i \in I`, the uniform masses of these sets sum to {lean}`k`. -/
 theorem sum_uniformOn_real_eq_of_card_filter_eq {Ω ι : Type*} [MeasurableSpace Ω]
     [MeasurableSingletonClass Ω] {s : Set Ω} (hs : s.Finite) (hne : s.Nonempty) (I : Finset ι)
     (E : ι → Set Ω) {k : ℕ} (hk : ∀ x ∈ s, (I.filter fun i ↦ x ∈ E i).card = k) :
@@ -137,7 +157,7 @@ variable [Fintype ι] [Fintype κ]
 
 /-- The uniform-measure mass of injective maps is the number of ordered injections divided by
 the number of maps. This is an injectivity probability when the function space is nonempty;
-when the function space is empty, `uniformOn` is the zero measure and both sides are zero. -/
+when the function space is empty, {name}`uniformOn` is the zero measure and both sides are zero. -/
 @[simp]
 theorem uniformOn_injective_apply_eq [MeasurableSpace κ] [MeasurableSingletonClass κ] :
     uniformOn (Set.univ : Set (ι → κ)) {f | Function.Injective f} =
@@ -147,7 +167,7 @@ theorem uniformOn_injective_apply_eq [MeasurableSpace κ] [MeasurableSingletonCl
   simp [uniformOn_univ, Measure.count_apply_finite _ (Set.toFinite _), ← Fintype.card_subtype,
     Fintype.card_subtype_injective]
 
-/-- Real-valued form of `uniformOn_injective_apply_eq`. -/
+/-- Real-valued form of {name}`uniformOn_injective_apply_eq`. -/
 @[simp]
 theorem uniformOn_real_injective_apply_eq [MeasurableSpace κ] [MeasurableSingletonClass κ] :
     (uniformOn (Set.univ : Set (ι → κ))).real {f | Function.Injective f} =
@@ -167,7 +187,7 @@ theorem uniformOn_not_injective_apply_eq [MeasurableSpace κ] [MeasurableSinglet
   rw [← Set.compl_ofPred, prob_compl_eq_one_sub (Set.toFinite _).measurableSet,
     uniformOn_injective_apply_eq]
 
-/-- Real-valued form of `uniformOn_not_injective_apply_eq`. -/
+/-- Real-valued form of {name}`uniformOn_not_injective_apply_eq`. -/
 @[simp]
 theorem uniformOn_real_not_injective_apply_eq [MeasurableSpace κ] [MeasurableSingletonClass κ]
     [Nonempty (ι → κ)] :
@@ -177,13 +197,13 @@ theorem uniformOn_real_not_injective_apply_eq [MeasurableSpace κ] [MeasurableSi
   rw [← Set.compl_ofPred, probReal_compl_eq_one_sub (Set.toFinite _).measurableSet,
     uniformOn_real_injective_apply_eq]
 
-/-- The injectivity probability `n.descFactorial m / n ^ m` of a uniform map from an `m`-element
-type to an `n`-element type is at most `1`. -/
+/-- The injectivity probability {lean}`n.descFactorial m / n ^ m` of a uniform map from an
+{lean}`m`-element type to an {lean}`n`-element type is at most $`1`. -/
 theorem descFactorial_div_pow_le_one (m n : ℕ) : (n.descFactorial m : ℝ) / (n : ℝ) ^ m ≤ 1 :=
   div_le_one_of_le₀ (by exact_mod_cast Nat.descFactorial_le_pow n m) (by positivity)
 
-/-- The collision error `1 - n.descFactorial m / n ^ m` in `ℝ≥0∞` is the `ENNReal.ofReal` of its
-real counterpart. -/
+/-- The collision error {lean}`1 - n.descFactorial m / n ^ m` in $`\mathbb{R}\ge0\infty` is the
+{name}`ENNReal.ofReal` of its real counterpart. -/
 theorem one_sub_descFactorial_div_pow_eq_ofReal (m n : ℕ) :
     1 - (n.descFactorial m : ℝ≥0∞) / (n : ℝ≥0∞) ^ m =
       ENNReal.ofReal (1 - n.descFactorial m / (n : ℝ) ^ m) := by
@@ -194,9 +214,9 @@ theorem one_sub_descFactorial_div_pow_eq_ofReal (m n : ℕ) :
   rw [← ENNReal.ofReal_toReal (ne_top_of_le_ne_top ENNReal.one_ne_top hle)]
   simp
 
-/-- Unconditional upper bound form of `uniformOn_not_injective_apply_eq`: when `ι → κ` is
-nonempty the two sides are equal, and when `ι → κ` is empty the uniform measure is zero while
-`1 - 0 / 0 = 1`. -/
+/-- Unconditional upper bound form of {name}`uniformOn_not_injective_apply_eq`: when
+$`\iota \to \kappa` is nonempty the two sides are equal, and when $`\iota \to \kappa` is empty the
+uniform measure is zero while $`1 - 0 / 0 = 1`. -/
 theorem uniformOn_not_injective_le_one_sub_descFactorial_div_pow [MeasurableSpace κ]
     [MeasurableSingletonClass κ] :
     uniformOn (Set.univ : Set (ι → κ)) {f | ¬ Function.Injective f} ≤
@@ -206,7 +226,7 @@ theorem uniformOn_not_injective_le_one_sub_descFactorial_div_pow [MeasurableSpac
   · simp [Measure.eq_zero_of_isEmpty (uniformOn (Set.univ : Set (ι → κ)))]
   · exact uniformOn_not_injective_apply_eq.le
 
-/-- Real-valued form of `uniformOn_not_injective_le_one_sub_descFactorial_div_pow`. -/
+/-- Real-valued form of {name}`uniformOn_not_injective_le_one_sub_descFactorial_div_pow`. -/
 theorem uniformOn_real_not_injective_le_one_sub_descFactorial_div_pow [MeasurableSpace κ]
     [MeasurableSingletonClass κ] :
     (uniformOn (Set.univ : Set (ι → κ))).real {f | ¬ Function.Injective f} ≤
@@ -221,8 +241,8 @@ end
 
 section Degenerate
 
-/-- When no embedding `ι ↪ κ` exists, there are no injective maps and the uniform measure on
-injective selections is zero. -/
+/-- When no embedding $`\iota \hookrightarrow \kappa` exists, there are no injective maps and the
+uniform measure on injective selections is zero. -/
 @[simp high]
 theorem uniformOn_injective_eq_zero_of_isEmpty [MeasurableSpace κ] [IsEmpty (ι ↪ κ)] :
     uniformOn {f : ι → κ | Function.Injective f} = 0 := by
@@ -230,8 +250,8 @@ theorem uniformOn_injective_eq_zero_of_isEmpty [MeasurableSpace κ] [IsEmpty (ι
     Set.eq_empty_of_forall_notMem fun f hf => isEmptyElim (⟨f, hf⟩ : ι ↪ κ)
   simp [h]
 
-/-- On a subsingleton sample index, every map `ι → κ` is injective, so the uniform measure on
-injective selections coincides with the uniform measure on all selections. -/
+/-- On a subsingleton sample index, every map $`\iota \to \kappa` is injective, so the uniform
+measure on injective selections coincides with the uniform measure on all selections. -/
 @[simp]
 theorem uniformOn_injective_eq_uniformOn_univ_of_subsingleton [Subsingleton ι] [MeasurableSpace κ] :
     uniformOn {f : ι → κ | Function.Injective f} = uniformOn (Set.univ : Set (ι → κ)) := by
@@ -247,7 +267,7 @@ theorem uniformOn_not_injective_eq_zero_of_subsingleton [Subsingleton ι] [Measu
     Set.eq_empty_of_forall_notMem fun f hf => hf (Function.injective_of_subsingleton f)
   simp [h]
 
-/-- Real-valued form of `uniformOn_not_injective_eq_zero_of_subsingleton`. -/
+/-- Real-valued form of {name}`uniformOn_not_injective_eq_zero_of_subsingleton`. -/
 @[simp high]
 theorem uniformOn_real_not_injective_eq_zero_of_subsingleton [Subsingleton ι] [MeasurableSpace κ]
     (s : Set (ι → κ)) :
@@ -261,10 +281,10 @@ section
 variable [Fintype κ]
 
 /-- Under uniform sampling with replacement, two distinct coordinates agree with probability
-`1 / Fintype.card κ`.
+{lean}`1 / Fintype.card κ`.
 
 The result is stated for arbitrary finite index and value types.  The only measurable structure
-needed is discreteness of finite sets, expressed by `MeasurableSingletonClass`. -/
+needed is discreteness of finite sets, expressed by {name}`MeasurableSingletonClass`. -/
 @[simp]
 theorem uniformOn_apply_eq_apply [Finite ι] [MeasurableSpace κ]
     [MeasurableSingletonClass κ] [Nonempty κ]
@@ -319,10 +339,10 @@ private theorem not_injective_set_eq_iUnion [LinearOrder ι] :
 
 variable [Fintype κ]
 
-/-- **Collision bound for uniform sampling.**  When the function space `ι → κ` is nonempty, a
-uniform map from `ι` to `κ` fails to be injective with probability at most
-`(Fintype.card ι).choose 2 / Fintype.card κ`.  When the function space is empty, `uniformOn` is the
-zero measure and the inequality remains valid under that convention.
+/-- *Collision bound for uniform sampling.* When the function space $`\iota \to \kappa` is nonempty,
+a uniform map from {lean}`ι` to {lean}`κ` fails to be injective with probability at most
+{lean}`(Fintype.card ι).choose 2 / Fintype.card κ`. When the function space is empty,
+{name}`uniformOn` is the zero measure and the inequality remains valid under that convention.
 
 This is the union bound over the unordered pairs of coordinates.  It remains valid when the
 right-hand side exceeds one, avoiding an unnecessary size assumption on the sample. -/
@@ -351,7 +371,7 @@ theorem uniformOn_not_injective_le [MeasurableSpace κ] [MeasurableSingletonClas
           rw [Finset.sum_const, nsmul_eq_mul, card_coordinatePairs]
           simp [div_eq_mul_inv]
 
-/-- Real-valued form of `uniformOn_not_injective_le`, valid without `[Nonempty κ]`. -/
+/-- Real-valued form of {name}`uniformOn_not_injective_le`, valid without {lean}`[Nonempty κ]`. -/
 theorem uniformOn_real_not_injective_le [MeasurableSpace κ] [MeasurableSingletonClass κ] :
     (uniformOn (Set.univ : Set (ι → κ))).real {x | ¬Function.Injective x} ≤
       (Fintype.card ι).choose 2 / (Fintype.card κ : ℝ) := by
@@ -366,16 +386,18 @@ theorem uniformOn_real_not_injective_le [MeasurableSpace κ] [MeasurableSingleto
 end
 
 /-- The uniform measure on injective maps differs from the uniform measure on all maps only on the
-collision event: for every event `A`, the former is at most the latter plus the collision measure.
+collision event: for every event {lean}`A`, the former is at most the latter plus the collision
+measure.
 
-This holds for Mathlib's `uniformOn` for all types `ι` and `κ` and every measurable structure on
-`κ`.  It includes the degenerate cases where the set of injective maps is empty or infinite, so
-that its `uniformOn` measure is zero; this covers an infinite index type, or a nonempty index type
-with an infinite codomain type.  When `ι` and `κ` are finite, singletons of `κ` are measurable and
-an injective map `ι → κ` exists, the left side is the probability of `A` under uniform sampling
-without replacement, and the right side is its probability under uniform sampling with
-replacement plus the collision probability.  Without measurable singletons the set of injective
-maps need not be measurable, and these measures need not be the sampling probabilities. -/
+This holds for Mathlib's {name}`uniformOn` for all types {lean}`ι` and {lean}`κ` and every
+measurable structure on {lean}`κ`. It includes the degenerate cases where the set of injective maps
+is empty or infinite, so that its {name}`uniformOn` measure is zero; this covers an infinite index
+type, or a nonempty index type with an infinite codomain type. When {lean}`ι` and {lean}`κ` are
+finite, singletons of {lean}`κ` are measurable and an injective map $`\iota \to \kappa` exists, the
+left side is the probability of {lean}`A` under uniform sampling without replacement, and the right
+side is its probability under uniform sampling with replacement plus the collision probability.
+Without measurable singletons the set of injective maps need not be measurable, and these measures
+need not be the sampling probabilities. -/
 theorem uniformOn_injective_le_add [MeasurableSpace κ] (A : Set (ι → κ)) :
     uniformOn {x : ι → κ | Function.Injective x} A ≤
       uniformOn Set.univ A + uniformOn Set.univ {x : ι → κ | ¬Function.Injective x} := by
@@ -400,16 +422,18 @@ theorem uniformOn_injective_le_add [MeasurableSpace κ] (A : Set (ι → κ)) :
       (measure_ne_top _ _)
 
 /-- The uniform measure on all maps differs from the uniform measure on injective maps only on the
-collision event: for every event `A`, the former is at most the latter plus the collision measure.
+collision event: for every event {lean}`A`, the former is at most the latter plus the collision
+measure.
 
-This holds for Mathlib's `uniformOn` for all types `ι` and `κ` and every measurable structure on
-`κ`, including the degenerate cases: when no injective map exists, the measure on injective maps is
-zero and every map is a collision; when `ι → κ` is infinite, the uniform measure on all maps is
-zero.  When `ι` and `κ` are finite, singletons of `κ` are measurable and an injective map `ι → κ`
-exists, the left side is the probability of `A` under uniform sampling with replacement, and the
-right side is its probability under uniform sampling without replacement plus the collision
-probability.  Without measurable singletons the set of injective maps and the collision event need
-not be measurable, and these measures need not be the sampling probabilities. -/
+This holds for Mathlib's {name}`uniformOn` for all types {lean}`ι` and {lean}`κ` and every
+measurable structure on {lean}`κ`, including the degenerate cases: when no injective map exists, the
+measure on injective maps is zero and every map is a collision; when $`\iota \to \kappa` is
+infinite, the uniform measure on all maps is zero. When {lean}`ι` and {lean}`κ` are finite,
+singletons of {lean}`κ` are measurable and an injective map $`\iota \to \kappa` exists, the left
+side is the probability of {lean}`A` under uniform sampling with replacement, and the right side is
+its probability under uniform sampling without replacement plus the collision probability. Without
+measurable singletons the set of injective maps and the collision event need not be measurable, and
+these measures need not be the sampling probabilities. -/
 theorem uniformOn_univ_le_injective_add [MeasurableSpace κ] (A : Set (ι → κ)) :
     uniformOn Set.univ A ≤ uniformOn {x : ι → κ | Function.Injective x} A +
       uniformOn Set.univ {x : ι → κ | ¬Function.Injective x} := by
@@ -418,12 +442,12 @@ theorem uniformOn_univ_le_injective_add [MeasurableSpace κ] (A : Set (ι → κ
 
 variable [Fintype ι] [Fintype κ]
 
-/-- **Quantitative finite-sampling bound, injective maps to all maps.**  For every event `A`, its
+/-- *Quantitative finite-sampling bound, injective maps to all maps.* For every event {lean}`A`, its
 uniform measure among injective maps is at most its uniform measure among all maps plus
-`(Fintype.card ι).choose 2 / Fintype.card κ`.
+{lean}`(Fintype.card ι).choose 2 / Fintype.card κ`.
 
-When an injective map `ι → κ` exists, this compares uniform sampling without replacement to uniform
-sampling with replacement.  The inequality also holds in the degenerate case. -/
+When an injective map $`\iota \to \kappa` exists, this compares uniform sampling without replacement
+to uniform sampling with replacement. The inequality also holds in the degenerate case. -/
 theorem uniformOn_injective_le_add_choose_two_div [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (A : Set (ι → κ)) :
     uniformOn {x : ι → κ | Function.Injective x} A ≤
@@ -431,12 +455,12 @@ theorem uniformOn_injective_le_add_choose_two_div [MeasurableSpace κ]
   (uniformOn_injective_le_add A).trans <|
     add_le_add le_rfl uniformOn_not_injective_le
 
-/-- **Quantitative finite-sampling bound, all maps to injective maps.**  For every event `A`, its
+/-- *Quantitative finite-sampling bound, all maps to injective maps.* For every event {lean}`A`, its
 uniform measure among all maps is at most its uniform measure among injective maps plus
-`(Fintype.card ι).choose 2 / Fintype.card κ`.
+{lean}`(Fintype.card ι).choose 2 / Fintype.card κ`.
 
-When an injective map `ι → κ` exists, this compares uniform sampling with replacement to uniform
-sampling without replacement.  The inequality also holds in the degenerate case. -/
+When an injective map $`\iota \to \kappa` exists, this compares uniform sampling with replacement to
+uniform sampling without replacement. The inequality also holds in the degenerate case. -/
 theorem uniformOn_univ_le_injective_add_choose_two_div [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (A : Set (ι → κ)) :
     uniformOn Set.univ A ≤ uniformOn {x : ι → κ | Function.Injective x} A +
@@ -448,12 +472,12 @@ section TwoHit
 
 variable {a b : κ}
 
-/-- **Two-hit mass.** For distinct indices `a b : κ` and `|ι| ≤ |κ|`, a uniform injective index
-map `k : ι → κ` has both `a` and `b` in its range with probability
-`|ι| (|ι| - 1) / (|κ| (|κ| - 1))`.
+/-- *Two-hit mass.* For distinct indices $`a b : \kappa` and $`|\iota| \le |\kappa|`, a uniform
+injective index map $`k : \iota \to \kappa` has both {lean}`a` and {lean}`b` in its range with
+probability $`|\iota| (|\iota| - 1) / (|\kappa| (|\kappa| - 1))`.
 
-Without `|ι| ≤ |κ|` there is no injective index map, the left side is `0`, and the right side is
-positive once `|ι| ≥ 2`. -/
+Without $`|\iota| \le |\kappa|` there is no injective index map, the left side is $`0`, and the
+right side is positive once $`|\iota| \ge 2`. -/
 theorem uniformOn_injective_mem_range_and_mem_range [MeasurableSpace κ]
     [MeasurableSingletonClass κ] (hab : a ≠ b) (hικ : Fintype.card ι ≤ Fintype.card κ) :
     uniformOn {k : ι → κ | Injective k} {k | a ∈ Set.range k ∧ b ∈ Set.range k} =

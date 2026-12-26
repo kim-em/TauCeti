@@ -19,54 +19,76 @@ import TauCeti.Probability.Independence.Completion
 import TauCeti.Probability.Independence.Filtration
 import TauCeti.Probability.Independence.Process.HasIndepIncrements
 import TauCeti.Probability.Process.Filtration.Natural
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous Poisson processes relative to a filtration
 
-`TauCeti.Probability.IsFilteredPoissonProcess ℱ α N P` says that the real process `N` is a
-homogeneous Poisson process of rate `α` relative to the filtration `ℱ`: it starts at `0` almost
-surely, it is adapted to `ℱ`, and for `s ≤ t` the increment `N t - N s` has the Poisson law of
-parameter `α * (t - s)` and is independent of `ℱ s`. A Poisson marginal law alone says nothing
-about the filtration; the independence clause is what makes stopping and martingale arguments
-relative to `ℱ` possible. No path regularity is part of the definition: an arbitrary version of a
-Poisson process need not have càdlàg paths.
+{forward_lean}`TauCeti.Probability.IsFilteredPoissonProcess ℱ α N P` says that the real process $`N`
+is a homogeneous Poisson process of rate $`\alpha` relative to the filtration $`\mathcal{F}`: it
+starts at $`0` almost surely, it is adapted to $`\mathcal{F}`, and for $`s \le t` the increment
+$`N(t) - N(s)` has the Poisson law of parameter $`\alpha \cdot (t - s)` and is independent of
+$`\mathcal{F} s`. A Poisson marginal law alone says nothing about the filtration; the independence
+clause is what makes stopping and martingale arguments relative to $`\mathcal{F}` possible. No path
+regularity is part of the definition: an arbitrary version of a Poisson process need not have càdlàg
+paths.
 
 The rate may be zero, in which case the process vanishes almost surely at every time
-(`IsFilteredPoissonProcess.eval_ae_eq_zero`).
+({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.eval_ae_eq_zero)}`IsFilteredPoissonProcess.eval_ae_eq_zero`).
 
 ## Main declarations
 
-* `TauCeti.Probability.IsFilteredPoissonProcess`: a Poisson process of rate `α` relative to a
-  filtration.
-* `IsFilteredPoissonProcess.zero`: the zero process is a Poisson process of rate zero.
-* `IsFilteredPoissonProcess.hasLaw_eval`, `integral_eval`, `variance_eval`, `memLp_eval`: `N t`
-  has the Poisson law of parameter `α * t`, hence every finite moment, mean `α * t` and variance
-  `α * t`.
-* `IsFilteredPoissonProcess.measureReal_sub_eq_zero`, `measure_eval_ne_le`, `ae_exists_nat_eq`,
-  `ae_le`: elementary zero-increment probabilities, deviation bounds, integer-valuedness, and
-  pairwise almost-sure monotonicity.
-* `IsFilteredPoissonProcess.adapted_nat`, `measurable_eval_nat`, `hasLaw_eval_nat`,
-  `hasLaw_sub_nat`: adaptedness and native `ℕ`-valued Poisson laws for counting processes whose
-  real cast is a filtered Poisson process.
-* `IsFilteredPoissonProcess.indepFun_sub_sub`, `hasIndepIncrements`, `hasIndepIncrements_nat`:
+* {forward}`TauCeti.Probability.IsFilteredPoissonProcess`: a Poisson process of rate $`\alpha`
+  relative to a filtration.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.zero)}`IsFilteredPoissonProcess.zero`:
+  the zero process is a Poisson process of rate zero.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasLaw_eval)}`IsFilteredPoissonProcess.hasLaw_eval`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.integral_eval)}`integral_eval`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.variance_eval)}`variance_eval`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.memLp_eval)}`memLp_eval`: $`N(t)`
+  has the Poisson law of parameter $`\alpha \cdot t`, hence every finite moment, mean
+  $`\alpha \cdot t` and variance $`\alpha \cdot t`.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.measureReal_sub_eq_zero)}`IsFilteredPoissonProcess.measureReal_sub_eq_zero`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.measure_eval_ne_le)}`measure_eval_ne_le`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.ae_exists_nat_eq)}`ae_exists_nat_eq`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.ae_le)}`ae_le`: elementary
+  zero-increment probabilities, deviation bounds, integer-valuedness, and pairwise almost-sure
+  monotonicity.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.adapted_nat)}`IsFilteredPoissonProcess.adapted_nat`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.measurable_eval_nat)}`measurable_eval_nat`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasLaw_eval_nat)}`hasLaw_eval_nat`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasLaw_sub_nat)}`hasLaw_sub_nat`:
+  adaptedness and native $`\mathbb{N}`-valued Poisson laws for counting processes whose real cast is
+  a filtered Poisson process.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.indepFun_sub_sub)}`IsFilteredPoissonProcess.indepFun_sub_sub`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasIndepIncrements)}`hasIndepIncrements`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.hasIndepIncrements_nat)}`hasIndepIncrements_nat`:
   increments over disjoint intervals are independent.
-* `IsFilteredPoissonProcess.identDistrib`: the law of the whole process on the product
-  σ-algebra is determined by the rate, whatever the filtration and the sample space.
-* `IsFilteredPoissonProcess.of_le`, `natural`, `sup_of_indep`, `ambientNullAugmentation`: the
-  property passes to every smaller filtration to which `N` is adapted, in particular to the natural
-  filtration, to the enlargement by an independent filtration, and to the augmentation by
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.identDistrib)}`IsFilteredPoissonProcess.identDistrib`:
+  the law of the whole process on the product σ-algebra is determined by the rate, whatever the
+  filtration and the sample space.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.of_le)}`IsFilteredPoissonProcess.of_le`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.natural)}`natural`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.sup_of_indep)}`sup_of_indep`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.ambientNullAugmentation)}`ambientNullAugmentation`:
+  the property passes to every smaller filtration to which $`N` is adapted, in particular to the
+  natural filtration, to the enlargement by an independent filtration, and to the augmentation by
   ambient-measurable null sets.
-* `IsFilteredPoissonProcess.indep_comap_shift`, `shift`: the future increment process
-  `(N (s + u) - N s)_u` is independent of `ℱ s` and is a Poisson process of the same rate for
-  its own natural filtration.
-* `ProbabilityTheory.HasIndepIncrements.isFilteredPoissonProcess_natural`: conversely, a process
-  with independent Poisson increments starting at `0` is a Poisson process relative to its
-  natural filtration; `isFilteredPoissonProcess_natural_natCast` is the same statement for the
-  real cast of a natural-valued counting process.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.indep_comap_shift)}`IsFilteredPoissonProcess.indep_comap_shift`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.shift)}`shift`: the future
+  increment process $`(N (s + u) - N s)_u` is independent of $`\mathcal{F} s` and is a Poisson
+  process of the same rate for its own natural filtration.
+* {forward}`ProbabilityTheory.HasIndepIncrements.isFilteredPoissonProcess_natural`: conversely, a
+  process with independent Poisson increments starting at $`0` is a Poisson process relative to its
+  natural filtration;
+  {forward (full := ProbabilityTheory.HasIndepIncrements.isFilteredPoissonProcess_natural_natCast)}`isFilteredPoissonProcess_natural_natCast`
+  is the same statement for the real cast of a natural-valued counting process.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3.
 -/
 
@@ -79,19 +101,19 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- `N` is a **homogeneous Poisson process of rate `α` relative to the filtration `ℱ`** under
-`P`: it starts at `0` almost surely, it is adapted to `ℱ`, and for `s ≤ t` the increment
-`N t - N s` has the law of a Poisson variable of parameter `α * (t - s)` and is independent of
-`ℱ s`. -/
+/-- {lean}`N` is a *homogeneous Poisson process of rate {lean}`α` relative to the filtration
+{lean}`ℱ`* under {lean}`P`: it starts at $`0` almost surely, it is adapted to {lean}`ℱ`, and for
+$`s \le t` the increment $`N(t) - N(s)` has the law of a Poisson variable of parameter
+$`\alpha \cdot (t - s)` and is independent of $`\mathcal{F} s`. -/
 structure IsFilteredPoissonProcess (ℱ : Filtration ℝ≥0 mΩ) (α : ℝ≥0) (N : ℝ≥0 → Ω → ℝ)
     (P : Measure Ω := by volume_tac) : Prop where
-  /-- `N t` is `ℱ t`-measurable. -/
+  /-- $`N(t)` is $`\mathcal{F} t`-measurable. -/
   stronglyAdapted : StronglyAdapted ℱ N
-  /-- The process starts at `0` almost surely. -/
+  /-- The process starts at $`0` almost surely. -/
   eval_zero_ae_eq_zero : ∀ᵐ ω ∂P, N 0 ω = 0
-  /-- The increment `N t - N s` has the Poisson law of parameter `α * (t - s)`. -/
+  /-- The increment {lean}`N t - N s` has the Poisson law of parameter $`\alpha \cdot (t - s)`. -/
   hasLaw_sub ⦃s t : ℝ≥0⦄ : s ≤ t → HasLaw (N t - N s) Po(ℝ, α * (t - s)) P
-  /-- The increment `N t - N s` is independent of `ℱ s`. -/
+  /-- The increment {lean}`N t - N s` is independent of {lean}`ℱ s`. -/
   indep_sub ⦃s t : ℝ≥0⦄ : s ≤ t → Indep (.comap (N t - N s) inferInstance) (ℱ s) P
 
 namespace IsFilteredPoissonProcess
@@ -108,7 +130,7 @@ protected theorem zero [IsProbabilityMeasure P] : IsFilteredPoissonProcess ℱ 0
   indep_sub s t _ := by
     simpa [Pi.zero_def] using indep_bot_left (ℱ s)
 
-/-- A Poisson process relative to `ℱ` is adapted to `ℱ`. -/
+/-- A Poisson process relative to {lean}`ℱ` is adapted to {lean}`ℱ`. -/
 theorem adapted (h : IsFilteredPoissonProcess ℱ α N P) : Adapted ℱ N :=
   h.stronglyAdapted.adapted
 
@@ -120,7 +142,7 @@ theorem measurable (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) : Mea
 theorem isProbabilityMeasure (h : IsFilteredPoissonProcess ℱ α N P) : IsProbabilityMeasure P :=
   (h.hasLaw_sub (le_refl 0)).isProbabilityMeasure
 
-/-- The value `N t` has the Poisson law of parameter `α * t`. -/
+/-- The value {lean}`N t` has the Poisson law of parameter $`\alpha \cdot t`. -/
 theorem hasLaw_eval (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) :
     HasLaw (N t) Po(ℝ, α * t) P := by
   refine (tsub_zero t ▸ h.hasLaw_sub (zero_le : 0 ≤ t)).congr ?_
@@ -132,17 +154,17 @@ theorem memLp_eval (h : IsFilteredPoissonProcess ℱ α N P) (t p : ℝ≥0) :
     MemLp (N t) p P :=
   (h.hasLaw_eval t).memLp_map_cast_poissonMeasure p
 
-/-- The mean of `N t` is `α * t`. -/
+/-- The mean of {lean}`N t` is $`\alpha \cdot t`. -/
 theorem integral_eval (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) :
     ∫ ω, N t ω ∂P = α * t := by
   rw [integral_of_hasLaw_map_cast_poissonMeasure (h.hasLaw_eval t), NNReal.coe_mul]
 
-/-- The variance of `N t` is `α * t`. -/
+/-- The variance of {lean}`N t` is $`\alpha \cdot t`. -/
 theorem variance_eval (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) :
     variance (N t) P = α * t := by
   rw [variance_of_hasLaw_map_cast_poissonMeasure (h.hasLaw_eval t), NNReal.coe_mul]
 
-/-- The probability that no event has occurred by time `t` is `exp (-(α * t))`. -/
+/-- The probability that no event has occurred by time {lean}`t` is {lean}`exp (-(α * t))`. -/
 theorem measureReal_eval_eq_zero (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) :
     P.real {ω | N t ω = 0} = exp (-(α * t)) := by
   rw [(h.hasLaw_eval t).measureReal_eq (measurableSet_singleton (0 : ℝ)),
@@ -152,7 +174,7 @@ theorem measureReal_eval_eq_zero (h : IsFilteredPoissonProcess ℱ α N P) (t : 
     simp
   rw [hpre, poissonMeasure_real_singleton_zero, NNReal.coe_mul]
 
-/-- The probability that no increment occurs across `[s, t]` is `exp (-(α * (t - s)))`. -/
+/-- The probability that no increment occurs across $`[s, t]` is {lean}`exp (-(α * (t - s)))`. -/
 theorem measureReal_sub_eq_zero (h : IsFilteredPoissonProcess ℱ α N P) {s t : ℝ≥0}
     (hst : s ≤ t) :
     P.real {ω | N t ω - N s ω = 0} = exp (-(α * (t - s) : ℝ)) := by
@@ -165,7 +187,8 @@ theorem measureReal_sub_eq_zero (h : IsFilteredPoissonProcess ℱ α N P) {s t :
   rw [hpre, poissonMeasure_real_singleton, NNReal.coe_mul, NNReal.coe_sub hst]
   simp
 
-/-- The measure of the event `{N t ≠ N s}` for `s ≤ t` is bounded by `α * (t - s)`. -/
+/-- The measure of the event $`\{N(t) \ne N(s)\}` for $`s \le t` is bounded by
+$`\alpha \cdot (t - s)`. -/
 theorem measure_eval_ne_le (h : IsFilteredPoissonProcess ℱ α N P) {s t : ℝ≥0} (hst : s ≤ t) :
     P {ω | N t ω ≠ N s ω} ≤ (α : ℝ≥0∞) * ((t - s : ℝ≥0) : ℝ≥0∞) := by
   have := h.isProbabilityMeasure
@@ -188,12 +211,13 @@ theorem eval_ae_eq_zero (h : IsFilteredPoissonProcess ℱ 0 N P) (t : ℝ≥0) :
   rw [zero_mul, poissonMeasure_zero, Measure.map_dirac, Nat.cast_zero] at hlaw
   exact hlaw.ae_eq_of_dirac
 
-/-- At each fixed time `t`, `N t` almost surely takes natural-number values. -/
+/-- At each fixed time {lean}`t`, {lean}`N t` almost surely takes natural-number values. -/
 theorem ae_exists_nat_eq (h : IsFilteredPoissonProcess ℱ α N P) (t : ℝ≥0) :
     ∀ᵐ ω ∂P, ∃ n : ℕ, N t ω = n :=
   (h.hasLaw_eval t).ae_exists_nat_eq_of_map_natCast
 
-/-- Between any two fixed times `s ≤ t`, a filtered Poisson process is almost surely nondecreasing.
+/-- Between any two fixed times $`s \le t`, a filtered Poisson process is almost surely
+nondecreasing.
 -/
 theorem ae_le (h : IsFilteredPoissonProcess ℱ α N P) {s t : ℝ≥0} (hst : s ≤ t) :
     ∀ᵐ ω ∂P, N s ω ≤ N t ω := by
@@ -201,29 +225,31 @@ theorem ae_le (h : IsFilteredPoissonProcess ℱ α N P) {s t : ℝ≥0} (hst : s
   rw [Pi.sub_apply] at hn
   linarith [Nat.cast_nonneg (α := ℝ) n]
 
-/-- A natural-valued process whose real cast is a filtered Poisson process relative to `ℱ` is
-adapted to `ℱ`. -/
+/-- A natural-valued process whose real cast is a filtered Poisson process relative to {lean}`ℱ` is
+adapted to {lean}`ℱ`. -/
 theorem adapted_nat {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P) :
     Adapted ℱ M := fun t ↦ by
   let : MeasurableSpace Ω := ℱ t
   simpa only [Nat.floor_natCast] using (h.adapted t).nat_floor
 
-/-- Each fixed-time count `M t` of a natural-valued filtered Poisson process is ambient-measurable.
+/-- Each fixed-time count $`M(t)` of a natural-valued filtered Poisson process is
+ambient-measurable.
 -/
 theorem measurable_eval_nat {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P) (t : ℝ≥0) :
     Measurable (M t) :=
   (h.adapted_nat t).mono (ℱ.le t) le_rfl
 
-/-- The count `M t` has the native Poisson law `Po(α * t)` on `ℕ`. -/
+/-- The count {lean}`M t` has the native Poisson law {lean}`Po(α * t)` on $`\mathbb{N}`. -/
 theorem hasLaw_eval_nat {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P) (t : ℝ≥0) :
     HasLaw (M t) Po(α * t) P := by
   simpa only [Nat.floor_natCast] using (h.hasLaw_eval t).natFloor_of_map_natCast
 
-/-- For any times `s` and `t`, the truncated natural-number increment `M t - M s` has the native
-Poisson law `Po(α * (t - s))` (both sides reducing to the point mass at `0` when `t ≤ s`). -/
+/-- For any times {lean}`s` and {lean}`t`, the truncated natural-number increment {lean}`M t - M s`
+has the native Poisson law {lean}`Po(α * (t - s))` (both sides reducing to the point mass at $`0`
+when $`t \le s`). -/
 theorem hasLaw_sub_nat {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P) (s t : ℝ≥0) :
     HasLaw (fun ω ↦ M t ω - M s ω) Po(α * (t - s)) P := by
@@ -240,8 +266,8 @@ theorem hasLaw_sub_nat {M : ℝ≥0 → Ω → ℕ}
     have hle : M t ω ≤ M s ω := Nat.cast_le.mp hω
     simp [Nat.sub_eq_zero_of_le hle]
 
-/-- Increments of a Poisson process over intervals `(s, t]` and `(u, v]` with `t ≤ u` are
-independent. Only `s ≤ u` and `t ≤ u` are used, so the first interval may also be reversed or
+/-- Increments of a Poisson process over intervals $`(s, t]` and $`(u, v]` with $`t \le u` are
+independent. Only $`s \le u` and $`t \le u` are used, so the first interval may also be reversed or
 empty. -/
 theorem indepFun_sub_sub (h : IsFilteredPoissonProcess ℱ α N P) {s t u v : ℝ≥0}
     (hsu : s ≤ u) (htu : t ≤ u) (huv : u ≤ v) :
@@ -259,10 +285,10 @@ theorem hasIndepIncrements_nat {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P) : HasIndepIncrements M P :=
   h.hasIndepIncrements.of_natCast
 
-/-- **The law of a Poisson process is determined by its rate.** Two Poisson processes of the same
+/-- *The law of a Poisson process is determined by its rate.* Two Poisson processes of the same
 rate, relative to arbitrary filtrations and possibly on different sample spaces, have the same law
-as processes indexed by `ℝ≥0`, that is, on the product σ-algebra of all time coordinates. No path
-regularity is needed. -/
+as processes indexed by $`\mathbb{R}\ge0`, that is, on the product σ-algebra of all time
+coordinates. No path regularity is needed. -/
 theorem identDistrib {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {𝒢 : Filtration ℝ≥0 mΩ'}
     {M : ℝ≥0 → Ω' → ℝ} {Q : Measure Ω'} (h : IsFilteredPoissonProcess ℱ α N P)
     (hM : IsFilteredPoissonProcess 𝒢 α M Q) :
@@ -271,8 +297,8 @@ theorem identDistrib {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {𝒢 : Filtrati
     h.eval_zero_ae_eq_zero hM.eval_zero_ae_eq_zero
     fun _ _ hst ↦ (h.hasLaw_sub hst).identDistrib (hM.hasLaw_sub hst)
 
-/-- A Poisson process relative to `ℱ` is a Poisson process relative to every smaller filtration
-to which it is adapted. -/
+/-- A Poisson process relative to {lean}`ℱ` is a Poisson process relative to every smaller
+filtration to which it is adapted. -/
 theorem of_le (h : IsFilteredPoissonProcess ℱ α N P) {𝒢 : Filtration ℝ≥0 mΩ} (h𝒢 : 𝒢 ≤ ℱ)
     (hN : StronglyAdapted 𝒢 N) : IsFilteredPoissonProcess 𝒢 α N P where
   stronglyAdapted := hN
@@ -288,8 +314,9 @@ theorem natural (h : IsFilteredPoissonProcess ℱ α N P)
   h.of_le ((Filtration.natural_le_iff N hmeas ℱ).mpr h.adapted)
     (Filtration.stronglyAdapted_natural hmeas)
 
-/-- A Poisson process relative to `ℱ` is a Poisson process of the same rate relative to the
-enlargement `ℱ ⊔ 𝒢` of `ℱ` by a filtration `𝒢` independent of it. -/
+/-- A Poisson process relative to {lean}`ℱ` is a Poisson process of the same rate relative to the
+enlargement $`\mathcal{F} \sqcup \mathcal{G}` of {lean}`ℱ` by a filtration {lean}`𝒢` independent of
+it. -/
 theorem sup_of_indep (h : IsFilteredPoissonProcess ℱ α N P)
     {𝒢 : Filtration ℝ≥0 mΩ} (hind : Indep (⨆ t, ℱ t) (⨆ t, 𝒢 t) P) :
     IsFilteredPoissonProcess (ℱ ⊔ 𝒢) α N P where
@@ -326,15 +353,15 @@ theorem congr (h : IsFilteredPoissonProcess ℱ α N P) {M : ℝ≥0 → Ω → 
     have hj := hi.congr ((hNM t).sub (hNM s)) (Filter.EventuallyEq.refl ..)
     simpa only [IndepFun_iff_Indep, MeasurableSpace.comap_id] using hj
 
-/-- The future increment process `(N (s + u) - N s)_u` of a Poisson process is independent of
-`ℱ s`. -/
+/-- The future increment process $`(N (s + u) - N s)_u` of a Poisson process is independent of
+{lean}`ℱ s`. -/
 theorem indep_comap_shift (h : IsFilteredPoissonProcess ℱ α N P) (s : ℝ≥0) :
     Indep (.comap (fun ω u ↦ N (s + u) ω - N s ω) inferInstance) (ℱ s) P := by
   have := h.isProbabilityMeasure
   exact h.adapted.indep_comap_shift_sub h.indep_sub s
 
-/-- The future increment process `(N (s + u) - N s)_u` of a Poisson process relative to `ℱ` is a
-Poisson process of the same rate relative to its own natural filtration. -/
+/-- The future increment process $`(N (s + u) - N s)_u` of a Poisson process relative to {lean}`ℱ`
+is a Poisson process of the same rate relative to its own natural filtration. -/
 theorem shift (h : IsFilteredPoissonProcess ℱ α N P) (s : ℝ≥0)
     (hmeas : ∀ u, StronglyMeasurable fun ω ↦ N (s + u) ω - N s ω) :
     IsFilteredPoissonProcess (Filtration.natural (fun u ω ↦ N (s + u) ω - N s ω) hmeas) α
@@ -364,9 +391,9 @@ open TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {α : ℝ≥0} {N : ℝ≥0 → Ω → ℝ}
 
-/-- A measurable process with independent increments, starting at `0` almost surely, whose
-increments `N t - N s` have the Poisson law of parameter `α * (t - s)` is a Poisson process of
-rate `α` relative to its natural filtration. -/
+/-- A measurable process with independent increments, starting at $`0` almost surely, whose
+increments $`N(t) - N(s)` have the Poisson law of parameter $`\alpha \cdot (t - s)` is a Poisson
+process of rate {lean}`α` relative to its natural filtration. -/
 theorem isFilteredPoissonProcess_natural (hN : HasIndepIncrements N P)
     (hmeas : ∀ t, StronglyMeasurable (N t)) (h0 : ∀ᵐ ω ∂P, N 0 ω = 0)
     (hlaw : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → HasLaw (N t - N s) Po(ℝ, α * (t - s)) P) :
@@ -376,10 +403,11 @@ theorem isFilteredPoissonProcess_natural (hN : HasIndepIncrements N P)
   hasLaw_sub := hlaw
   indep_sub _ _ hst := hN.indep_comap_sub_natural hmeas h0 hst
 
-/-- The counting form of `isFilteredPoissonProcess_natural`: if a natural-valued process `K` has
-independent increments, starts at `0` almost surely, is almost surely ordered at each pair of
-ordered times, and has increments `K t - K s` with the Poisson law of parameter `α * (t - s)`,
-then its real cast is a Poisson process of rate `α` relative to its natural filtration. -/
+/-- The counting form of {name}`isFilteredPoissonProcess_natural`: if a natural-valued process
+{lean}`K` has independent increments, starts at $`0` almost surely, is almost surely ordered at each
+pair of ordered times, and has increments $`K(t) - K(s)` with the Poisson law of parameter
+$`\alpha \cdot (t - s)`, then its real cast is a Poisson process of rate {lean}`α` relative to its
+natural filtration. -/
 theorem isFilteredPoissonProcess_natural_natCast {K : ℝ≥0 → Ω → ℕ} (hK : HasIndepIncrements K P)
     (hmeas : ∀ t, StronglyMeasurable fun ω ↦ (K t ω : ℝ)) (h0 : ∀ᵐ ω ∂P, K 0 ω = 0)
     (hmono : ∀ ⦃s t : ℝ≥0⦄, s ≤ t → ∀ᵐ ω ∂P, K s ω ≤ K t ω)

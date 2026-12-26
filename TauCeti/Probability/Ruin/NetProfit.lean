@@ -13,45 +13,49 @@ import Mathlib.Probability.Independence.Integrable
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.StrongLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The net-profit condition
 
-For a random walk `Sₙ = ∑ i ∈ Finset.range n, Y i` with independent, identically distributed real
-increments, the sign of the mean `∫ Y 0 dP` decides whether ruin is certain:
+For a random walk $`S_n = \sum_{i \in \operatorname{range}(n)} Y(i)` with independent, identically
+distributed real increments, the sign of the mean $`\int Y(0)\, dP` decides whether ruin is certain:
 
-* if the mean is positive, the walk tends to `+∞` and ruin is certain from every capital;
-* if the mean is negative, the walk tends to `-∞`, so its supremum is finite. Ruin from a
-  nonnegative capital `u` then has probability less than one, and this probability tends to zero
-  as `u → ∞`.
+* if the mean is positive, the walk tends to $`+\infty` and ruin is certain from every capital;
+* if the mean is negative, the walk tends to $`-\infty`, so its supremum is finite. Ruin from a
+  nonnegative capital $`u` then has probability less than one, and this probability tends to zero
+  as $`u \to \infty`.
 
-In the insurance reading `Y i` is a claim minus the premium earned since the previous claim, so a
+In the insurance reading $`Y(i)` is a claim minus the premium earned since the previous claim, so a
 negative mean is the net-profit condition: on average premiums exceed claims.
 
-Both signs of the mean contain the integrability of `Y 0`, since a Bochner integral of a
+Both signs of the mean contain the integrability of $`Y(0)`, since a Bochner integral of a
 non-integrable function is zero; the zero-mean case is not treated here. No measurability of the
 increments is assumed: identical distribution makes them almost everywhere measurable, and the ruin
 probability does not see the change to a measurable version.
 
-The bound below one at capital `0` restarts the walk. With positive probability the first `m`
-increments are all at most `-ε`, which brings the walk down to `-m ε` while keeping it at most `0`.
-The walk restarted at time `m` is independent of these increments and has the law of the original
-walk, so it stays at most `m ε` with positive probability once `m ε` exceeds a capital `u₀` with
-ruin probability less than one.
+The bound below one at capital $`0` restarts the walk. With positive probability the first $`m`
+increments are all at most $`-\varepsilon`, which brings the walk down to $`-m \varepsilon` while
+keeping it at most $`0`. The walk restarted at time $`m` is independent of these increments and has
+the law of the original walk, so it stays at most $`m \varepsilon` with positive probability once
+$`m \varepsilon` exceeds a capital $`u_0` with ruin probability less than one.
 
 ## Main results
 
-* `TauCeti.Probability.ruinProb_eq_one`: with positive mean, ruin is certain from every capital.
-* `TauCeti.Probability.tendsto_ruinProb_atTop_nhds_zero`: with negative mean, the ruin probability
-  tends to zero as the capital grows.
-* `TauCeti.Probability.ruinProb_lt_one`: with negative mean, ruin from a nonnegative capital has
-  probability less than one.
-* `TauCeti.Probability.ruinProb_shift`: the walk restarted at a fixed time has the same ruin
-  probability.
+* {forward}`TauCeti.Probability.ruinProb_eq_one`: with positive mean, ruin is certain from every
+  capital.
+* {forward}`TauCeti.Probability.tendsto_ruinProb_atTop_nhds_zero`: with negative mean, the ruin
+  probability tends to zero as the capital grows.
+* {forward}`TauCeti.Probability.ruinProb_lt_one`: with negative mean, ruin from a nonnegative
+  capital has probability less than one.
+* {forward}`TauCeti.Probability.ruinProb_shift`: the walk restarted at a fixed time has the same
+  ruin probability.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, Proposition 5, p. 72: the net-profit condition in the renewal model.
 -/
 
@@ -63,8 +67,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {Y : ℕ → Ω → ℝ}
 
-/-- **Positive drift makes ruin certain.** For pairwise independent, identically distributed
-increments of positive mean, the walk exceeds every capital `u` almost surely. -/
+/-- *Positive drift makes ruin certain.* For pairwise independent, identically distributed
+increments of positive mean, the walk exceeds every capital {lean}`u` almost surely. -/
 theorem ruinProb_eq_one (hindep : Pairwise fun i j ↦ IndepFun (Y i) (Y j) P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hmean : 0 < ∫ ω, Y 0 ω ∂P) (u : ℝ) :
     ruinProb P Y u = 1 := by
@@ -75,7 +79,7 @@ theorem ruinProb_eq_one (hindep : Pairwise fun i j ↦ IndepFun (Y i) (Y j) P)
   filter_upwards [ae_tendsto_sum_atTop_of_integral_pos hindep hident hmean] with ω hω
   simpa using (hω.eventually_gt_atTop u).exists
 
-/-- **Negative drift makes ruin from a large capital unlikely.** For pairwise independent,
+/-- *Negative drift makes ruin from a large capital unlikely.* For pairwise independent,
 identically distributed increments of negative mean, the ruin probability tends to zero as the
 capital tends to infinity. -/
 theorem tendsto_ruinProb_atTop_nhds_zero (hindep : Pairwise fun i j ↦ IndepFun (Y i) (Y j) P)
@@ -97,8 +101,8 @@ theorem tendsto_ruinProb_atTop_nhds_zero (hindep : Pairwise fun i j ↦ IndepFun
     exact ⟨b, fun n ↦ hb ⟨n, rfl⟩⟩
   rwa [hs, ← h0]
 
-/-- If every one of the first `m` increments is at most `-ε`, and the walk restarted at time `m`
-stays at most `m ε`, then the walk stays at most `0`. -/
+/-- If every one of the first {lean}`m` increments is at most $`-\varepsilon`, and the walk
+restarted at time {lean}`m` stays at most $`m \varepsilon`, then the walk stays at most $`0`. -/
 private theorem sum_range_nonpos_of_restart {y : ℕ → ℝ} {ε : ℝ} {m : ℕ} (hε : 0 < ε)
     (hy : ∀ i < m, y i ≤ -ε) (hrest : ∀ n, ∑ i ∈ Finset.range n, y (m + i) ≤ m * ε) (n : ℕ) :
     ∑ i ∈ Finset.range n, y i ≤ 0 := by
@@ -111,8 +115,8 @@ private theorem sum_range_nonpos_of_restart {y : ℕ → ℝ} {ε : ℝ} {m : �
     rw [Finset.sum_range_add]
     linarith [hrest k]
 
-/-- **Restarting the walk.** For independent, identically distributed increments, the walk
-restarted at time `m`, with increments `Y m, Y (m + 1), …`, has the same ruin probability as the
+/-- *Restarting the walk.* For independent, identically distributed increments, the walk restarted
+at time {lean}`m`, with increments $`Y m, Y (m + 1), \ldots`, has the same ruin probability as the
 original walk. -/
 theorem ruinProb_shift (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P)
     (m : ℕ) : ruinProb P (fun i ↦ Y (m + i)) = ruinProb P Y := by
@@ -122,8 +126,8 @@ theorem ruinProb_shift (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i
   rw [ruinProb_def, ruinProb_def]
   exact hid.measure_mem_eq (measurableSet_ruin (fun i (x : ℕ → ℝ) ↦ x i) measurable_pi_apply u)
 
-/-- The event that the first `m` increments are at most `-ε` is independent of the event that the
-walk restarted at time `m` never exceeds `u`. -/
+/-- The event that the first {lean}`m` increments are at most $`-\varepsilon` is independent of the
+event that the walk restarted at time {lean}`m` never exceeds {lean}`u`. -/
 private theorem measure_inter_restart_eq_mul (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (m : ℕ) (ε u : ℝ) :
     P ((⋂ i ∈ Finset.range m, {ω | Y i ω ≤ -ε}) ∩
@@ -138,7 +142,7 @@ private theorem measure_inter_restart_eq_mul (hY : ∀ i, Measurable (Y i)) (hin
   · exact (@measurableSet_ruin Ω (blockSigma Y {i | m ≤ i}) (fun i ↦ Y (m + i))
       (fun i ↦ measurable_blockSigma_of_mem (Nat.le_add_right m i)) u).compl
 
-/-- The ruin probability at capital `0` is less than one for measurable, independent, identically
+/-- The ruin probability at capital $`0` is less than one for measurable, independent, identically
 distributed increments of negative mean. -/
 private theorem ruinProb_zero_lt_one_of_measurable (hY : ∀ i, Measurable (Y i))
     (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P)
@@ -178,8 +182,8 @@ private theorem ruinProb_zero_lt_one_of_measurable (hY : ∀ i, Measurable (Y i)
   rw [prob_compl_eq_one_sub (measurableSet_ruin Y hY 0), ← ruinProb_def] at hpos
   exact tsub_pos_iff_lt.1 (pos_iff_ne_zero.2 hpos)
 
-/-- **The net-profit condition.** For independent, identically distributed increments of negative
-mean, ruin from a nonnegative capital has probability less than one. The restriction to `0 ≤ u`
+/-- *The net-profit condition.* For independent, identically distributed increments of negative
+mean, ruin from a nonnegative capital has probability less than one. The restriction to $`0 \le u`
 is needed, since ruin from a negative capital is certain. -/
 theorem ruinProb_lt_one (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P)
     (hmean : ∫ ω, Y 0 ω ∂P < 0) {u : ℝ} (hu : 0 ≤ u) : ruinProb P Y u < 1 := by

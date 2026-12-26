@@ -11,18 +11,20 @@ public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Generator
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 
+set_option doc.verso true
+
 /-!
 # Generator norms for Lusztig's form
 
-A choice of scalars `c i` changes the simple-generator norms of the half algebra pairing.
-On words this multiplies the original pairing by the product of `c i` over the letters in
+A choice of scalars $`c(i)` changes the simple-generator norms of the half algebra pairing.
+On words this multiplies the original pairing by the product of $`c(i)` over the letters in
 one word. When the norms are units, the radical is independent of this choice and the descended
 form is nondegenerate, also on each multidegree component. In particular one can use Lusztig's
-norms `(1 - qᵢ⁻²)⁻¹` on the same algebra.
+norms $`(1 - q_i^{-2})^{-1}` on the same algebra.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 -/
 
@@ -38,8 +40,8 @@ section Free
 
 variable {R I : Type*} [CommSemiring R] [DecidableEq I] (χ : I → I → R) (c : I → R)
 
-/-- The free pairing with generator norms `c i`, obtained by weighting the first argument
-by the diagonal scaling attached to `c`. -/
+/-- The free pairing with generator norms $`c(i)`, obtained by weighting the first argument
+by the diagonal scaling attached to {lean}`c`. -/
 def freePairingWithNorms : LinearMap.BilinForm R (FreeAlgebra R I) :=
   (freePairing χ).compLeft (diagScale c).toLinearMap
 
@@ -84,15 +86,15 @@ theorem freePairingWithNorms_ι_left (i : I) (y : FreeAlgebra R I) :
     freePairingWithNorms χ c (ι R i) y = c i * algebraMapInv (freeRemove χ i y) := by
   simp [freePairingWithNorms_apply]
 
-/-- For a braiding symmetric at `i`, right multiplication by generator `i` is adjoint to its
-right skew derivative times its norm. -/
+/-- For a braiding symmetric at {lean}`i`, right multiplication by generator {lean}`i` is adjoint to
+its right skew derivative times its norm. -/
 theorem freePairingWithNorms_mul_ι_left {i : I} (hχ : ∀ j, χ i j = χ j i)
     (x y : FreeAlgebra R I) :
     freePairingWithNorms χ c (x * ι R i) y =
       c i * freePairingWithNorms χ c x (freeRemoveRight χ i y) := by
   simp [freePairingWithNorms_apply, freePairing_mul_ι_left χ hχ]
 
-/-- The free generators are orthogonal with norms `c i`. -/
+/-- The free generators are orthogonal with norms {lean}`c i`. -/
 theorem freePairingWithNorms_ι_ι (i j : I) :
     freePairingWithNorms χ c (ι R i) (ι R j) = if i = j then c i else 0 := by
   simp
@@ -134,7 +136,7 @@ section Half
 variable {R I : Type*} [CommRing R] [DecidableEq I]
   (χ : I → I → R) (hχ : ∀ i j, χ i j = χ j i) (c : I → R)
 
-/-- The form on the half algebra with simple-generator norms `c i`. -/
+/-- The form on the half algebra with simple-generator norms $`c(i)`. -/
 def halfPairingWithNorms : LinearMap.BilinForm R (Half χ hχ) :=
   (halfPairing χ hχ).compLeft (halfScale χ hχ c).toLinearMap
 
@@ -155,7 +157,7 @@ theorem halfPairingWithNorms_halfMk (x y : FreeAlgebra R I) :
     halfPairingWithNorms χ hχ c (halfMk χ hχ x) (halfMk χ hχ y) = freePairingWithNorms χ c x y := by
   simp [halfPairingWithNorms_apply, freePairingWithNorms_apply]
 
-/-- The form with generator norms `c i` is symmetric. -/
+/-- The form with generator norms $`c(i)` is symmetric. -/
 theorem isSymm_halfPairingWithNorms : (halfPairingWithNorms χ hχ c).IsSymm := by
   refine ⟨fun x y => ?_⟩
   obtain ⟨x, rfl⟩ := halfMk_surjective χ hχ x
@@ -174,7 +176,7 @@ theorem halfPairingWithNorms_one_right (x : Half χ hχ) :
     halfPairingWithNorms χ hχ c x 1 = halfAugmentation χ hχ x := by
   simp [halfPairingWithNorms_apply]
 
-/-- The simple generators are orthogonal with norms `c i`. -/
+/-- The simple generators are orthogonal with norms {lean}`c i`. -/
 @[simp]
 theorem halfPairingWithNorms_generator_generator (i j : I) :
     halfPairingWithNorms χ hχ c (halfGenerator χ hχ i) (halfGenerator χ hχ j) =
@@ -237,18 +239,19 @@ namespace CartanDatum
 variable {K I X Y : Type*} [Field K] [DecidableEq I] [AddCommGroup X] [AddCommGroup Y]
   (D : CartanDatum I X Y) (q : K)
 
-/-- Lusztig's form on the Cartan half algebra, with simple-generator norms `(1 - qᵢ⁻²)⁻¹`. -/
+/-- Lusztig's form on the Cartan half algebra, with simple-generator norms $`(1 - q_i^{-2})^{-1}`.
+-/
 def lusztigHalfPairing :
     LinearMap.BilinForm K (Half (cartanBraiding D q) (cartanBraiding_symm D q)) :=
   halfPairingWithNorms (cartanBraiding D q) (cartanBraiding_symm D q)
     (fun i => (1 - ((q ^ D.symmetrizer i) ^ 2)⁻¹)⁻¹)
 
-/-- Lusztig's form is the weighted half pairing with norms `(1 - qᵢ⁻²)⁻¹`. -/
+/-- Lusztig's form is the weighted half pairing with norms $`(1 - q_i^{-2})^{-1}`. -/
 theorem lusztigHalfPairing_def : D.lusztigHalfPairing q =
     halfPairingWithNorms (cartanBraiding D q) (cartanBraiding_symm D q)
       (fun i => (1 - ((q ^ D.symmetrizer i) ^ 2)⁻¹)⁻¹) := (rfl)
 
-/-- The simple generators are orthogonal for Lusztig's form, with norms `(1 - qᵢ⁻²)⁻¹`. -/
+/-- The simple generators are orthogonal for Lusztig's form, with norms $`(1 - q_i^{-2})^{-1}`. -/
 @[simp]
 theorem lusztigHalfPairing_generator_generator (i j : I) :
     D.lusztigHalfPairing q (halfGenerator (cartanBraiding D q) (cartanBraiding_symm D q) i)
@@ -257,7 +260,7 @@ theorem lusztigHalfPairing_generator_generator (i j : I) :
   simp only [lusztigHalfPairing_def, halfPairingWithNorms_generator_generator]
 
 variable {q} in
-/-- Lusztig's form is nondegenerate when every `qᵢ²` differs from one. -/
+/-- Lusztig's form is nondegenerate when every $`q_i^2` differs from one. -/
 theorem lusztigHalfPairing_nondegenerate (hq : ∀ i, (q ^ D.symmetrizer i) ^ 2 ≠ 1) :
     (D.lusztigHalfPairing q).Nondegenerate := by
   rw [lusztigHalfPairing_def]

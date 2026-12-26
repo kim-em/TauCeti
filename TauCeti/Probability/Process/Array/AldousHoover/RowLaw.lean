@@ -10,57 +10,61 @@ public import TauCeti.Probability.Process.Array.AldousHoover.Basic
 public import TauCeti.Probability.Process.IIDMixture.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The random row law of a separate Aldous--Hoover coding
 
 In the separate Aldous--Hoover coding
 
-```text
-X i j = g (U, U_row i, U_col j, U_cell i j)
+$$`X_{ij} = g(U, U_{\operatorname{row}}(i), U_{\operatorname{col}}(j), U_{\operatorname{cell}}(i, j))`
+
+the global variable $`U` and the column variables $`U_{\operatorname{col}}(j)` are shared by all
+rows, while each row $`i` reads its own row variable and its own cells. Conditionally on
+$`z = (U, (U_{\operatorname{col}}(j))_j)`, the rows are therefore i.i.d., each distributed as
+
 ```
-
-the global variable `U` and the column variables `U_col j` are shared by all rows, while each row
-`i` reads its own row variable and its own cells. Conditionally on `z = (U, (U_col j)ⱼ)`, the rows
-are therefore i.i.d., each distributed as
-
-```text
 separateRowLaw g z = Law (j ↦ g (z.1, V, z.2 j, W j)),
 ```
 
-for a uniform `V` and an independent i.i.d. uniform sequence `W`. This file makes that precise as
+for a uniform $`V` and an independent i.i.d. uniform sequence $`W`. This file makes that precise as
 a statement about laws, with no symmetry hypothesis on an array law: the global and column noise,
 paired with the rows of the coding, has the parameter-retaining i.i.d. mixture law
-`iidMixtureLaw` with parameter law uniform and random probability measure `separateRowLaw g`
-(`map_arrayRow_separateArray_noiseMeasure`). The law of the random row law itself is its image
-under uniform noise, and that law is invariant under column permutations.
+{name (full := TauCeti.Probability.iidMixtureLaw)}`iidMixtureLaw` with parameter law uniform and
+random probability measure {forward}`TauCeti.Probability.AldousHoover.separateRowLaw` applied to
+$`g`
+({forward (full := TauCeti.Probability.AldousHoover.map_arrayRow_separateArray_noiseMeasure)}`map_arrayRow_separateArray_noiseMeasure`).
+The law of the random row law itself is its image under uniform noise, and that law is invariant
+under column permutations.
 
 Array representation theorems consume these identities to read off the row directing measure and
 the row mixing law of a coded array.
 
 ## Main definitions
 
-* `TauCeti.Probability.AldousHoover.separateRowLaw` — the law of one row of a separate coding given
-  its global and column noise.
+* {forward}`TauCeti.Probability.AldousHoover.separateRowLaw` — the law of one row of a separate
+  coding given its global and column noise.
 
 ## Main results
 
-* `TauCeti.Probability.AldousHoover.map_arrayRow_separateArray_noiseMeasure` — the global and
-  column noise together with the rows of a separate coding have the i.i.d. mixture law driven by
+* {forward}`TauCeti.Probability.AldousHoover.map_arrayRow_separateArray_noiseMeasure` — the global
+  and column noise together with the rows of a separate coding have the i.i.d. mixture law driven by
   the random row law;
-* `TauCeti.Probability.AldousHoover.map_separateRowLaw_noiseMeasure` — the law of the random row
-  law is its image under uniform noise;
-* `TauCeti.Probability.AldousHoover.separateRowLaw_colReindex` — permuting columns reindexes
-  the row law;
-* `TauCeti.Probability.AldousHoover.map_separateRowLaw_colReindex` — the row mixing law is
+* {forward}`TauCeti.Probability.AldousHoover.map_separateRowLaw_noiseMeasure` — the law of the
+  random row law is its image under uniform noise;
+* {forward}`TauCeti.Probability.AldousHoover.separateRowLaw_colReindex` — permuting columns
+  reindexes the row law;
+* {forward}`TauCeti.Probability.AldousHoover.map_separateRowLaw_colReindex` — the row mixing law is
   invariant under column permutations.
 
 ## References
 
-* D. Aldous, ["Representations for partially exchangeable arrays of random variables"]
-  (https://doi.org/10.1016/0047-259X(81)90099-3), *Journal of Multivariate Analysis* 11
+* D. Aldous, \["Representations for partially exchangeable arrays of random variables"\]
+  (https://doi.org/10.1016/0047-259X(81)90099-3), _Journal of Multivariate Analysis_ 11
   (1981), 581--598.
-* O. Kallenberg, [*Probabilistic Symmetries and Invariance Principles*]
+* O. Kallenberg, \[_Probabilistic Symmetries and Invariance Principles_\]
   (https://doi.org/10.1007/0-387-28836-4), Springer, 2005, Chapter 7.
 -/
 
@@ -76,7 +80,7 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-! ## The random row law -/
 
-/-- The row of a separate coding read from the global-and-column noise `z` and the row noise `r`
+/-- The row of a separate coding read from the global-and-column noise $`z` and the row noise $`r`
 (the row variable and the cells of the row). -/
 private theorem measurable_separateRow {g : I × I × I × I → α} (hg : Measurable g) :
     Measurable (Function.uncurry fun (z r : I × (ℕ → I)) (j : ℕ) =>
@@ -86,12 +90,13 @@ private theorem measurable_separateRow {g : I × I × I × I → α} (hg : Measu
       (((measurable_pi_apply j).comp measurable_snd).comp measurable_fst).prodMk
         (((measurable_pi_apply j).comp measurable_snd).comp measurable_snd)
 
-/-- **The random row law of a separate Aldous--Hoover coding.** Given the global variable `z.1` and
-the column variables `z.2 j`, this is the law of the row `j ↦ g (z.1, V, z.2 j, W j)` for a
-uniform row variable `V` and an independent i.i.d. uniform sequence `W` of cell variables.
+/-- *The random row law of a separate Aldous--Hoover coding.* Given the global variable {lean}`z.1`
+and the column variables {lean}`z.2` at $`j`, this is the law of the row
+$`j \mapsto g(z_1, V, z_2(j), W(j))` for a uniform row variable $`V` and an independent i.i.d.
+uniform sequence $`W` of cell variables.
 
-It is meaningful for a measurable `g`, which every statement about it assumes; the pushforward of a
-probability measure is a probability measure in any case. -/
+It is meaningful for a measurable {lean}`g`, which every statement about it assumes; the pushforward
+of a probability measure is a probability measure in any case. -/
 def separateRowLaw (g : I × I × I × I → α) (z : I × (ℕ → I)) : ProbabilityMeasure (ℕ → α) :=
   ⟨((volume : Measure I).prod (Measure.infinitePi fun _ : ℕ => (volume : Measure I))).map
       fun r j => g (z.1, r.1, z.2 j, r.2 j), inferInstance⟩
@@ -158,9 +163,9 @@ theorem separateRowLaw_colReindex {g : I × I × I × I → α} (hg : Measurable
 
 /-! ## Splitting the separate-coding noise by rows -/
 
-/-- The separate-coding noise indices as pairs of optional indices: the first slot is `none` for the
-global and column variables and `some i` for row `i`, and the second slot is `none` for the
-variable shared along the line and `some j` for column `j`. -/
+/-- The separate-coding noise indices as pairs of optional indices: the first slot is {name}`none`
+for the global and column variables and {forward_lean}`some i` for row $`i`, and the second slot is
+{name}`none` for the variable shared along the line and {forward_lean}`some j` for column $`j`. -/
 private def noiseIndexEquiv : NoiseIndex Axis (ℕ × ℕ) ≃ Option ℕ × Option ℕ where
   toFun
     | .global => (none, none)
@@ -186,7 +191,7 @@ private theorem measurable_splitNoise : Measurable splitNoise :=
     Measurable.of_eval fun _ =>
       (measurable_pi_apply _).prodMk (Measurable.of_eval fun _ => measurable_pi_apply _)
 
-/-- **The separate-coding noise splits into independent pieces**: the global-and-column noise and
+/-- *The separate-coding noise splits into independent pieces*: the global-and-column noise and
 the noise of each row are independent, each distributed as one uniform variable followed by an
 i.i.d. uniform sequence. -/
 private theorem map_splitNoise_noiseMeasure :
@@ -236,11 +241,11 @@ private theorem map_splitNoise_noiseMeasure :
 
 /-! ## The rows of a separate coding -/
 
-/-- **The rows of a separate Aldous--Hoover coding are an i.i.d. mixture.** The global variable
-and the column variables, paired with the rows of the separate coding through `g`, have the
+/-- *The rows of a separate Aldous--Hoover coding are an i.i.d. mixture.* The global variable and
+the column variables, paired with the rows of the separate coding through {lean}`g`, have the
 parameter-retaining i.i.d. mixture law whose parameter is uniform and whose random probability
-measure is the random row law `separateRowLaw g`: given the global and column noise, the rows are
-i.i.d. with that row law. -/
+measure is the random row law {lean}`separateRowLaw g`: given the global and column noise, the rows
+are i.i.d. with that row law. -/
 theorem map_arrayRow_separateArray_noiseMeasure {g : I × I × I × I → α} (hg : Measurable g) :
     (noiseMeasure Axis (ℕ × ℕ)).map
         (fun u => ((u .global, fun j => u (.vertex .column j)),
@@ -265,7 +270,7 @@ theorem map_arrayRow_separateArray_noiseMeasure {g : I × I × I × I → α} (h
   exact Measure.map_prod_infinitePi_eq_iidMixtureLaw _ (measurable_separateRow hg)
     fun z => (separateRowLaw_toMeasure g z).symm
 
-/-- **The row mixing law of a separate coding** is the law of the random row law under uniform
+/-- *The row mixing law of a separate coding* is the law of the random row law under uniform
 global and column noise. -/
 @[simp]
 theorem map_separateRowLaw_noiseMeasure {g : I × I × I × I → α} (hg : Measurable g) :

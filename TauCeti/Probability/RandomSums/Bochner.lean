@@ -11,13 +11,15 @@ import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.Lp.MixedNorm.Interchange
 import TauCeti.MeasureTheory.Measure.Typeclasses.SFinite
 
+set_option doc.verso true
+
 /-!
 # Moment comparison for random sums in Bochner spaces
 
-A comparison of the `q`-moment with the `p`-moment of every finite coefficient sum in `E`
-holds with the same constant in `Lˢ(μ; E)` whenever `p ≤ s ≤ q < ∞` and `1 ≤ s`.
-Conversely, if scalar `Lˢ(μ)` is nonzero, testing elementary tensors recovers the comparison
-in `E`. Thus passage to a Bochner space preserves every admissible multiplier in this range.
+A comparison of the $`q`-moment with the $`p`-moment of every finite coefficient sum in $`E`
+holds with the same constant in $`L^s(\mu; E)` whenever $`p \le s \le q < \infty` and $`1 \le s`.
+Conversely, if scalar $`L^s(\mu)` is nonzero, testing elementary tensors recovers the comparison
+in $`E`. Thus passage to a Bochner space preserves every admissible multiplier in this range.
 
 The coefficients may have any joint law. The spatial measure is arbitrary, and the fibre
 need not be complete. Localizing the finitely many Bochner functions to their common
@@ -25,7 +27,7 @@ need not be complete. Localizing the finitely many Bochner functions to their co
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Notes to §6.2, pp. 48–49.
 -/
 
@@ -41,8 +43,8 @@ variable {Ω T ι 𝕜 E : Type*} [MeasurableSpace Ω] [MeasurableSpace T] [Fint
   {P : Measure Ω} [SFinite P] {μ : Measure T} {a : ι → Ω → 𝕜}
   {p s q C : ℝ≥0∞} [Fact (1 ≤ s)]
 
-/-- A moment comparison for finite sums in a normed space passes to its Bochner `Lˢ` space
-with the same constant when `p ≤ s ≤ q < ∞`. The coefficients need not be independent,
+/-- A moment comparison for finite sums in a normed space passes to its Bochner $`L^s` space
+with the same constant when $`p \le s \le q < \infty`. The coefficients need not be independent,
 and the spatial measure need not be σ-finite. -/
 theorem eLpNorm_sum_smul_Lp_le_of_forall (ha : ∀ i, AEStronglyMeasurable (a i) P)
     (hps : p ≤ s) (hsq : s ≤ q) (hq : q ≠ ∞)
@@ -100,9 +102,9 @@ theorem eLpNorm_sum_smul_Lp_le_of_forall (ha : ∀ i, AEStronglyMeasurable (a i)
       eLpNorm_const_mul_ennreal hm
     _ ≤ _ := mul_le_mul' le_rfl hswap₂
 
-/-- If scalar `Lˢ(μ)` is nonzero, passage from a normed space to `Lˢ(μ; E)` preserves
+/-- If scalar $`L^s(\mu)` is nonzero, passage from a normed space to $`L^s(\mu; E)` preserves
 exactly the admissible moment comparison constants for every finite coefficient family,
-provided `p ≤ s ≤ q < ∞`. -/
+provided $`p \le s \le q < \infty`. -/
 theorem eLpNorm_sum_smul_Lp_le_iff [Nontrivial (Lp 𝕜 s μ)]
     (ha : ∀ i, AEStronglyMeasurable (a i) P)
     (hps : p ≤ s) (hsq : s ≤ q) (hq : q ≠ ∞) :

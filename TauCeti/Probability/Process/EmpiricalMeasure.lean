@@ -17,21 +17,29 @@ public import Mathlib.MeasureTheory.Measure.CharacteristicFunction.Basic
 import Mathlib.MeasureTheory.Group.LIntegral
 import Mathlib.MeasureTheory.Measure.Portmanteau
 import all Mathlib.Dynamics.Ergodic.EmpiricalMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Empirical measures of finite families and sequences
 
-This file defines the empirical finite measure `(card κ)⁻¹ ∑ᵢ δ_{x i}` of a family indexed by an
-arbitrary finite type (`empiricalFiniteMeasure`), which is the zero measure for an empty family.
-For a nonempty index type its underlying measure is a probability measure, packaged as
-`empiricalMeasureOfFintype`; as its `κ := Fin (n + 1)` case, `empiricalMeasure` is the empirical
-probability measure of the first `n + 1` terms of a sequence. The successor indexing is what
-supplies the `Nonempty` instance for the sequence form, so it needs no side condition, and it
-matches the shape used in limit theorems. For an orbit `i ↦ f^[i] x`, the underlying measure
-agrees with Mathlib's dynamical `MeasureTheory.empiricalMeasure`
-(`empiricalMeasure_iterate_toMeasure`), so Mathlib's Birkhoff-average results apply.
+This file defines the empirical finite measure
+$`(\operatorname{card} \kappa)^{-1} \sum_i \delta_{x(i)}` of a family indexed by an arbitrary finite
+type ({forward (full := TauCeti.Probability.empiricalFiniteMeasure)}`empiricalFiniteMeasure`), which
+is the zero measure for an empty family. For a nonempty index type its underlying measure is a
+probability measure, packaged as
+{forward (full := TauCeti.Probability.empiricalMeasureOfFintype)}`empiricalMeasureOfFintype`; as its
+$`\kappa := \operatorname{Fin}(n + 1)` case,
+{forward (full := TauCeti.Probability.empiricalMeasure)}`empiricalMeasure` is the empirical
+probability measure of the first $`n + 1` terms of a sequence. The successor indexing is what
+supplies the {name}`Nonempty` instance for the sequence form, so it needs no side condition, and it
+matches the shape used in limit theorems. For an orbit $`i \mapsto f^i x`, the underlying measure
+agrees with Mathlib's dynamical {name}`MeasureTheory.empiricalMeasure`
+({forward (full := TauCeti.Probability.empiricalMeasure_iterate_toMeasure)}`empiricalMeasure_iterate_toMeasure`),
+so Mathlib's Birkhoff-average results apply.
 
-There is one construction, not three: the probability measures are *defined* from the finite
+There is one construction, not three: the probability measures are _defined_ from the finite
 measure, and the sequence form as a specialization, so they can never drift apart.
 
 The API covers evaluation, integration, the characteristic function, pushforward, continuity,
@@ -39,15 +47,17 @@ measurability and finite support.
 Values are counted with multiplicity: the empirical measure depends only on the multiset of values,
 so it is invariant under reindexing. The empirical measure of a concatenation is the average of the
 empirical measures of its pieces weighted by their sizes. On a commutative additive group with
-jointly measurable addition and an s-finite translation-invariant measure `μ`, the convolution of
-the empirical measure with `μ.withDensity g`, for an almost everywhere measurable `g`, has density
-the average of the translates of `g` by the sample points. The finite-population form is used by
+jointly measurable addition and an s-finite translation-invariant measure $`\mu`, the convolution of
+the empirical measure with the measure of density $`g` with respect to $`\mu`
+({name}`MeasureTheory.Measure.withDensity`), for an almost everywhere measurable $`g`, has density
+the average of the translates of $`g` by the sample points. The finite-population form is used by
 quantitative sampling arguments and, applied to eigenvalues, defines empirical spectral measures of
 matrices. The sequence form is the process-level input to the empirical-measure form of de
 Finetti's theorem.
 
 When the empirical measures of a sequence converge weakly to a probability measure that charges
-every nonempty open set, the sequence has dense range (`denseRange_of_tendsto_empiricalMeasure`).
+every nonempty open set, the sequence has dense range
+({forward (full := TauCeti.Probability.denseRange_of_tendsto_empiricalMeasure)}`denseRange_of_tendsto_empiricalMeasure`).
 This is how a finite orbit is shown not to be equidistributed for a measure of full support.
 -/
 
@@ -69,10 +79,11 @@ section FiniteFamily
 
 variable {κ κ' : Type*} [Fintype κ] [Fintype κ']
 
-/-- The empirical finite measure `(card κ)⁻¹ ∑ᵢ δ_{x i}` of a finite family `x : κ → α`.
+/-- The empirical finite measure $`(\operatorname{card} \kappa)^{-1} \sum_i \delta_{x(i)}` of a
+finite family $`x : \kappa \to \alpha`.
 
 Values are counted with multiplicity. For a nonempty index type this is a probability measure, the
-one underlying `empiricalMeasureOfFintype`; for an empty family it is the zero measure. -/
+one underlying {forward}`empiricalMeasureOfFintype`; for an empty family it is the zero measure. -/
 def empiricalFiniteMeasure (x : κ → α) : FiniteMeasure α :=
   ⟨∑ i, ((Fintype.card κ : ℕ) : ℝ≥0∞)⁻¹ • Measure.dirac (x i), by
     refine ⟨?_⟩
@@ -273,10 +284,11 @@ open Finset
 variable {κ G : Type*} [Fintype κ] [AddCommGroup G] [MeasurableSpace G] [MeasurableAdd₂ G]
   {μ : Measure G} [SFinite μ] [μ.IsAddLeftInvariant]
 
-/-- The convolution of the empirical measure of `x` with `μ.withDensity g`, for an s-finite,
-translation-invariant measure `μ` on a commutative additive group with jointly measurable addition
-and an almost everywhere measurable density `g`, has density the average
-`(card κ)⁻¹ ∑ᵢ g (t - xᵢ)` of the translates of `g` by the sample points. -/
+/-- The convolution of the empirical measure of {lean}`x` with {lean}`μ.withDensity g`, for an
+s-finite, translation-invariant measure {lean}`μ` on a commutative additive group with jointly
+measurable addition and an almost everywhere measurable density {lean}`g`, has density the average
+$`(\operatorname{card} \kappa)^{-1} \sum_i g(t - x_i)` of the translates of {lean}`g` by the sample
+points. -/
 theorem empiricalFiniteMeasure_conv_withDensity (x : κ → G) {g : G → ℝ≥0∞}
     (hg : AEMeasurable g μ) :
     (empiricalFiniteMeasure x : Measure G) ∗ μ.withDensity g =
@@ -306,11 +318,11 @@ section FinitePopulation
 
 variable {κ : Type*} [Fintype κ] [Nonempty κ]
 
-/-- The empirical probability measure of a nonempty finite population `x : κ → α`.
+/-- The empirical probability measure of a nonempty finite population $`x : \kappa \to \alpha`.
 
-Its underlying finite measure is `empiricalFiniteMeasure x`. Unlike `empiricalMeasure`, its
-population can have an arbitrary nonempty finite index type rather than a natural-number
-prefix. -/
+Its underlying finite measure is {lean}`empiricalFiniteMeasure x`. Unlike
+{forward}`empiricalMeasure`, its population can have an arbitrary nonempty finite index type rather
+than a natural-number prefix. -/
 def empiricalMeasureOfFintype (x : κ → α) : ProbabilityMeasure α :=
   ⟨empiricalFiniteMeasure x, inferInstance⟩
 
@@ -478,14 +490,15 @@ theorem map_empiricalMeasureOfFintype_of_measurableSingletonClass [MeasurableSin
 
 end FinitePopulation
 
-/-- The empirical probability measure of the first `n + 1` terms of a sequence.
+/-- The empirical probability measure of the first $`n + 1` terms of a sequence.
 
-This is the `κ := Fin (n + 1)` case of `empiricalMeasureOfFintype`; the successor indexing is what
-supplies the `Nonempty` instance, so no side condition is needed. -/
+This is the $`\kappa := \operatorname{Fin}(n + 1)` case of {name}`empiricalMeasureOfFintype`; the
+successor indexing is what supplies the {name}`Nonempty` instance, so no side condition is needed.
+-/
 def empiricalMeasure (x : ℕ → α) (n : ℕ) : ProbabilityMeasure α :=
   empiricalMeasureOfFintype (fun i : Fin (n + 1) => x i)
 
-/-- The finite measure underlying the empirical measure of the first `n + 1` terms of a sequence is
+/-- The finite measure underlying the empirical measure of the first $`n + 1` terms of a sequence is
 the empirical finite measure of those terms. -/
 @[simp]
 theorem toFiniteMeasure_empiricalMeasure (x : ℕ → α) (n : ℕ) :
@@ -494,7 +507,7 @@ theorem toFiniteMeasure_empiricalMeasure (x : ℕ → α) (n : ℕ) :
   rw [empiricalMeasure]
   exact toFiniteMeasure_empiricalMeasureOfFintype _
 
-/-- The measure underlying the empirical measure of the first `n + 1` terms of a sequence is the
+/-- The measure underlying the empirical measure of the first $`n + 1` terms of a sequence is the
 measure underlying the empirical finite measure of those terms. -/
 theorem empiricalMeasure_toMeasure_eq_empiricalFiniteMeasure (x : ℕ → α) (n : ℕ) :
     (empiricalMeasure x n : Measure α) =
@@ -508,7 +521,7 @@ theorem map_empiricalMeasure {β : Type*} [MeasurableSpace β] {f : α → β} (
     (x : ℕ → α) (n : ℕ) : (empiricalMeasure x n).map f = empiricalMeasure (f ∘ x) n :=
   map_empiricalMeasureOfFintype hf _
 
-/-- The empirical measure of the first `n + 1` terms of a sequence is the empirical measure of
+/-- The empirical measure of the first $`n + 1` terms of a sequence is the empirical measure of
 the finite population of those terms. -/
 theorem empiricalMeasure_eq_empiricalMeasureOfFintype (x : ℕ → α) (n : ℕ) :
     empiricalMeasure x n = empiricalMeasureOfFintype (fun i : Fin (n + 1) => x i) :=
@@ -523,8 +536,8 @@ theorem empiricalMeasure_toMeasure (x : ℕ → α) (n : ℕ) : (empiricalMeasur
   exact Fin.sum_univ_eq_sum_range
     (fun i => ((n + 1 : ℕ) : ℝ≥0∞)⁻¹ • Measure.dirac (x i)) (n + 1)
 
-/-- The measure underlying the sequence empirical measure of the first `n + 1` iterates of
-`f` at `x` equals Mathlib's dynamical empirical measure. -/
+/-- The measure underlying the sequence empirical measure of the first $`n + 1` iterates of
+{lean}`f` at {lean}`x` equals Mathlib's dynamical empirical measure. -/
 @[simp high]
 theorem empiricalMeasure_iterate_toMeasure (f : α → α) (x : α) (n : ℕ) :
     (empiricalMeasure (fun i ↦ f^[i] x) n : Measure α) =
@@ -547,7 +560,7 @@ theorem empiricalMeasure_apply {x : ℕ → α} {n : ℕ} {s : Set α} (hs : Mea
   rw [empiricalMeasure, empiricalMeasureOfFintype_apply hs, Fintype.card_fin,
     Fin.sum_univ_eq_sum_range (fun i => s.indicator (1 : α → ℝ≥0∞) (x i))]
 
-/-- The real-valued form of `empiricalMeasure_apply`. -/
+/-- The real-valued form of {name}`empiricalMeasure_apply`. -/
 theorem empiricalMeasure_apply_toReal {x : ℕ → α} {n : ℕ} {s : Set α} (hs : MeasurableSet s) :
     ((empiricalMeasure x n : Measure α) s).toReal = ((n + 1 : ℕ) : ℝ)⁻¹ *
         ∑ i ∈ Finset.range (n + 1), s.indicator (1 : α → ℝ) (x i) := by
@@ -561,7 +574,7 @@ theorem empiricalMeasure_apply_toReal {x : ℕ → α} {n : ℕ} {s : Set α} (h
       by_cases hxi : x i ∈ s <;> simp [hxi]
 
 /-- The real-valued mass of a measurable set under an empirical measure is the proportion of the
-first `n + 1` terms lying in it, counted with multiplicity. -/
+first $`n + 1` terms lying in it, counted with multiplicity. -/
 theorem empiricalMeasure_real_apply_eq_card_filter {x : ℕ → α} {n : ℕ} {s : Set α}
     [DecidablePred (· ∈ s)] (hs : MeasurableSet s) :
     (empiricalMeasure x n : Measure α).real s =
@@ -589,8 +602,8 @@ theorem integral_empiricalMeasure [NormedAddCommGroup E] [NormedSpace ℝ E] [Co
   rw [empiricalMeasure, integral_empiricalMeasureOfFintype hf, Fintype.card_fin,
     Fin.sum_univ_eq_sum_range (fun i => f (x i))]
 
-/-- The characteristic function of the empirical measure of the first `n + 1` terms of a real
-sequence is the average of the exponentials `exp (i t x_k)`. -/
+/-- The characteristic function of the empirical measure of the first $`n + 1` terms of a real
+sequence is the average of the exponentials $`\exp(i(t, x_k))`. -/
 theorem charFun_empiricalMeasure (x : ℕ → ℝ) (n : ℕ) (t : ℝ) :
     charFun (empiricalMeasure x n : Measure ℝ) t =
       (∑ i ∈ Finset.range (n + 1), Complex.exp (t * x i * Complex.I)) / (n + 1 : ℂ) := by
@@ -598,8 +611,8 @@ theorem charFun_empiricalMeasure (x : ℕ → ℝ) (n : ℕ) (t : ℝ) :
     Complex.exp (t * y * Complex.I)).stronglyMeasurable]
   simp [Complex.real_smul, div_eq_inv_mul]
 
-/-- Integrating against the uniform probability measure on `{1, …, m + 1}` is averaging the values
-at `1, …, m + 1`. -/
+/-- Integrating against the uniform probability measure on $`\{1, \ldots, m + 1\}` is averaging the
+values at $`1, \ldots, m + 1`. -/
 theorem integral_empiricalMeasure_add_one [NormedAddCommGroup E] [NormedSpace ℝ E]
     [CompleteSpace E] (m : ℕ) (f : ℕ → E) :
     ∫ n, f n ∂(empiricalMeasure (· + 1) m : Measure ℕ) =
@@ -627,15 +640,15 @@ theorem measurable_empiricalMeasure {X : ℕ → Ω → α}
   exact measurable_empiricalMeasureOfFintype.comp <|
     .of_eval fun i : Fin (n + 1) => hX i (Finset.mem_range.2 i.isLt)
 
-/-- The `n`-th empirical measure gives no mass to a measurable set that contains none of the
-terms `x 0, …, x n`. -/
+/-- The {lean}`n`-th empirical measure gives no mass to a measurable set that contains none of the
+terms $`x 0, \ldots, x n`. -/
 theorem empiricalMeasure_apply_eq_zero {x : ℕ → α} {n : ℕ} {s : Set α} (hs : MeasurableSet s)
     (hx : ∀ i ≤ n, x i ∉ s) : (empiricalMeasure x n : Measure α) s = 0 := by
   rw [empiricalMeasure_apply hs]
   refine mul_eq_zero_of_right _ (Finset.sum_eq_zero fun i hi => ?_)
   simp [hx i (Nat.lt_succ_iff.1 (Finset.mem_range.1 hi))]
 
-/-- **Equidistribution forces dense range.** If the empirical measures of a sequence converge
+/-- *Equidistribution forces dense range.* If the empirical measures of a sequence converge
 weakly to a probability measure that charges every nonempty open set, the sequence has dense
 range. -/
 theorem denseRange_of_tendsto_empiricalMeasure [TopologicalSpace α] [OpensMeasurableSpace α]

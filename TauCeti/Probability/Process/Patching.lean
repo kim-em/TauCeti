@@ -9,6 +9,8 @@ public import Mathlib.Probability.Process.Indistinguishable
 public import Mathlib.Probability.Process.Stopping
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 
+set_option doc.verso true
+
 /-!
 # Patching compatible local processes
 
@@ -20,7 +22,7 @@ lifetime, including its right endpoint, outside one common null set. It is uniqu
 indistinguishability. A stopped-process form gives the identities needed to patch stopped
 stochastic integrals.
 
-The construction uses the native measurable `Filter.limUnder` selection, not a modification on
+The construction uses the native measurable {name}`Filter.limUnder` selection, not a modification on
 a future-measurable exceptional event. Thus neither completion nor right continuity of the
 filtration is needed. Lifetimes need only tend almost surely to infinity: their monotonicity
 and stopping-time property are unnecessary here. In particular one can use the lifetimes of a
@@ -28,7 +30,7 @@ native pre-localizing or localizing sequence.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 

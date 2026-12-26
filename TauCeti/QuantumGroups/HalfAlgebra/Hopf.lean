@@ -10,24 +10,26 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Coproduct
 public import TauCeti.QuantumGroups.HalfAlgebra.Grading
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Hopf
 
+set_option doc.verso true
+
 /-!
 # The braided bialgebra structure of Lusztig's half
 
-Let `ψ` be a bicharacter on multidegrees whose values on pairs of simple degrees are the
-symmetric generator braiding `χ`. When the half algebra `f` is projective over the base ring,
+Let $`\psi` be a bicharacter on multidegrees whose values on pairs of simple degrees are the
+symmetric generator braiding $`\chi`. When the half algebra $`f` is projective over the base ring,
 for instance over a field, the radical of Lusztig's form is a coideal for the free braided
 coproduct. The free coproduct therefore descends to a graded algebra map
-`r : f → f ⊗_ψ f` into the braided tensor square, sending each generator to the sum of its two
-tensor inclusions. It is coassociative, and the augmentation is a counit on both sides, so `f`
-is a coalgebra over the base ring.
+$`r : f \to f \otimes_\psi f` into the braided tensor square, sending each generator to the sum of
+its two tensor inclusions. It is coassociative, and the augmentation is a counit on both sides, so
+$`f` is a coalgebra over the base ring.
 
-For a symmetric matrix of braiding units, the signed braided reversal `S` satisfies both
-convolution identities `m ∘ (S ⊗ id) ∘ r = η ∘ ε` and `m ∘ (id ⊗ S) ∘ r = η ∘ ε`, so it is
-the braided antipode of `f`.
+For a symmetric matrix of braiding units, the signed braided reversal $`S` satisfies both
+convolution identities $`m \circ (S \otimes id) \circ r = \eta \circ \varepsilon` and
+$`m \circ (id \otimes S) \circ r = \eta \circ \varepsilon`, so it is the braided antipode of $`f`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 * M. Graña and I. Heckenberger, *On a factorization of graded Hopf algebras using Lyndon
   words*, J. Algebra 314 (2007), Remark 3.10.
@@ -75,7 +77,7 @@ theorem mapGraded_halfMkGraded_freeBraidedComul_eq_zero {x : FreeAlgebra R I}
   rw [GradedAlgHom.comp_apply, toTensorProduct_mapGraded, toTensorProduct_zero, hmk]
   exact map_halfMk_freeBraidedComul_eq_zero 𝒯 hgen ψ hχ hx
 
-/-- **The braided coproduct of Lusztig's half**, obtained by descending the free braided
+/-- *The braided coproduct of Lusztig's half*, obtained by descending the free braided
 coproduct along the projection to the half algebra. It preserves the multidegree and sends
 each simple generator to the sum of its two tensor inclusions. -/
 def halfComul : ℋ →ₐᵍ[R] grading ℋ ℋ ψ :=

@@ -7,32 +7,37 @@ module
 
 public import TauCeti.MeasureTheory.Measure.NNReal
 public import TauCeti.Probability.PointProcess.Temporal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The linear Hawkes intensity
 
-The linear Hawkes intensity with background rate `ν` and excitation kernel `h` of a temporal point
-measure `ω` is `λ(t) = ν + ∫_{[0, t) × E} h(t - s) ω(ds, dz)`: every event at a time `s < t` adds
-`h(t - s)` to the intensity at time `t`, and an event at time `t` itself does not count. The
-integrated intensity has the closed form
-`∫₀ᵀ λ(t) dt = ν T + ∫_{(0, T] × E} H(T - s) ω(ds, dz)` with `H(r) = ∫₀ʳ h`.
-This is an identity for every `ω`; the file does not construct a Hawkes process.
+The linear Hawkes intensity with background rate $`\nu` and excitation kernel $`h` of a temporal
+point measure $`\omega` is $`\lambda(t) = \nu + \int_{[0, t) \times E} h(t - s) \, \omega(ds, dz)`:
+every event at a time $`s < t` adds $`h(t - s)` to the intensity at time $`t`, and an event at time
+$`t` itself does not count. The integrated intensity has the closed form
+$`\int_0^T \lambda(t) \, dt = \nu T + \int_{(0, T] \times E} H(T - s) \, \omega(ds, dz)` with
+$`H(r) = \int_0^r h`. This is an identity for every $`\omega`; the file does not construct a Hawkes
+process.
 
 ## Main definitions
 
-* `TauCeti.temporalHawkesIntensity ν h ω t`: the linear Hawkes intensity, with values in `[0, ∞]`.
+* {forward}`TauCeti.temporalHawkesIntensity`: the linear Hawkes intensity $`\lambda(t)`, with
+  values in $`[0, \infty]`.
 
 ## Main results
 
-* `TauCeti.temporalHawkesIntensity_of_measure_eq_zero`: without events before time `t`, the
-  intensity at `t` is `ν`.
-* `TauCeti.measurable_temporalHawkesIntensity`: for a measurable kernel, the intensity is
+* {forward}`TauCeti.temporalHawkesIntensity_of_measure_eq_zero`: without events before time $`t`,
+  the intensity at $`t` is $`\nu`.
+* {forward}`TauCeti.measurable_temporalHawkesIntensity`: for a measurable kernel, the intensity is
   measurable in time.
-* `TauCeti.lintegral_temporalHawkesIntensity`: the closed form of the integrated intensity.
+* {forward}`TauCeti.lintegral_temporalHawkesIntensity`: the closed form of the integrated intensity.
 
 ## References
 
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*, Vol. I,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_, Vol. I,
   2nd ed., Springer, 2003, Example 7.2(b), (7.2.6), p. 234.
 -/
 
@@ -47,8 +52,9 @@ namespace TauCeti
 
 variable {E : Type*} [MeasurableSpace E]
 
-/-- The **linear Hawkes intensity** `ν + ∫_{[0, t) × E} h(t - s) ω(ds, dz)` at time `t` of a
-temporal point measure `ω`, with background rate `ν` and excitation kernel `h`. -/
+/-- The *linear Hawkes intensity* $`\nu + \int_{[0, t) \times E} h(t - s) \omega(ds, dz)` at time
+{lean}`t` of a temporal point measure {lean}`ω`, with background rate {lean}`ν` and excitation
+kernel {lean}`h`. -/
 def temporalHawkesIntensity (ν : ℝ≥0) (h : ℝ≥0 → ℝ≥0) (ω : TemporalPointMeasure E) (t : ℝ≥0) :
     ℝ≥0∞ :=
   ν + ∫⁻ q in Iio t ×ˢ univ, (h (t - q.1) : ℝ≥0∞) ∂(ω : Measure (ℝ≥0 × E))
@@ -58,14 +64,14 @@ theorem temporalHawkesIntensity_def (ν : ℝ≥0) (h : ℝ≥0 → ℝ≥0) (ω
       ν + ∫⁻ q in Iio t ×ˢ univ, (h (t - q.1) : ℝ≥0∞) ∂(ω : Measure (ℝ≥0 × E)) :=
   (rfl)
 
-/-- If there is no event before time `t`, then the Hawkes intensity at time `t` is the background
-rate. -/
+/-- If there is no event before time {lean}`t`, then the Hawkes intensity at time {lean}`t` is the
+background rate. -/
 theorem temporalHawkesIntensity_of_measure_eq_zero (ν : ℝ≥0) (h : ℝ≥0 → ℝ≥0)
     {ω : TemporalPointMeasure E} {t : ℝ≥0}
     (hω : (ω : Measure (ℝ≥0 × E)) (Iio t ×ˢ univ) = 0) : temporalHawkesIntensity ν h ω t = ν := by
   rw [temporalHawkesIntensity_def, setLIntegral_measure_zero _ _ hω, add_zero]
 
-/-- At time `0` the Hawkes intensity is the background rate. -/
+/-- At time $`0` the Hawkes intensity is the background rate. -/
 @[simp]
 theorem temporalHawkesIntensity_zero_right (ν : ℝ≥0) (h : ℝ≥0 → ℝ≥0)
     (ω : TemporalPointMeasure E) : temporalHawkesIntensity ν h ω 0 = ν :=
@@ -77,8 +83,8 @@ theorem temporalHawkesIntensity_zero_kernel (ν : ℝ≥0) (ω : TemporalPointMe
     temporalHawkesIntensity ν 0 ω t = ν := by
   simp [temporalHawkesIntensity_def]
 
-/-- The contribution `h(t - s)` of an event at time `s < t` to the Hawkes intensity at time `t`,
-extended by `0` to `s ≥ t`, is jointly measurable. -/
+/-- The contribution $`h(t - s)` of an event at time $`s < t` to the Hawkes intensity at time
+{lean}`t`, extended by $`0` to $`s \ge t`, is jointly measurable. -/
 private theorem measurable_hawkesContribution {h : ℝ≥0 → ℝ≥0} (hm : Measurable h) :
     Measurable fun p : ℝ≥0 × ℝ≥0 × E ↦
       (Ioi p.2.1).indicator (fun t ↦ (h (t - p.2.1) : ℝ≥0∞)) p.1 := by
@@ -101,9 +107,10 @@ theorem measurable_temporalHawkesIntensity (ν : ℝ≥0) {h : ℝ≥0 → ℝ�
   simp only [funext (temporalHawkesIntensity_eq_add_lintegral ν h ω)]
   exact measurable_const.add (measurable_hawkesContribution hm).lintegral_prod_right'
 
-/-- **The integrated Hawkes intensity in closed form**:
-`∫₀ᵀ λ(t) dt = ν T + ∫_{(0, T] × E} H(T - s) ω(ds, dz)` with `H(r) = ∫₀ʳ h`, for a measurable
-kernel `h` and every temporal point measure `ω`. Both sides may be infinite. -/
+/-- *The integrated Hawkes intensity in closed form*:
+$`\int_0^T \lambda(t) \, dt = \nu T + \int_{(0, T] \times E} H(T - s) \, \omega(ds, dz)` with
+$`H(r) = \int_0^r h`, for a measurable kernel {lean}`h` and every temporal point measure {lean}`ω`.
+Both sides may be infinite. -/
 theorem lintegral_temporalHawkesIntensity (ν : ℝ≥0) {h : ℝ≥0 → ℝ≥0} (hm : Measurable h)
     (ω : TemporalPointMeasure E) (T : ℝ≥0) :
     ∫⁻ t in Ioc 0 T, temporalHawkesIntensity ν h ω t ∂nnvolume =

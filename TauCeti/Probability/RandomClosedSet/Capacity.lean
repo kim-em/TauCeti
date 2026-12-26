@@ -8,35 +8,41 @@ module
 public import Mathlib.MeasureTheory.Measure.Typeclasses.Probability
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.Fell.Basic
 import Mathlib.MeasureTheory.Measure.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capacity functionals of random closed sets
 
-The **capacity functional** of a random closed set `Z : Ω → Closeds E` under `P` is
-`T(C) = P(Z ∩ C ≠ ∅)` (`TauCeti.RandomClosedSet.capacity`), and its **successive differences**
-are `S_0(C_0) = 1 − T(C_0)` and
-`S_k(C_0; C_1, …, C_k) = S_{k−1}(C_0; C_1, …, C_{k−1}) − S_{k−1}(C_0 ∪ C_k; C_1, …, C_{k−1})`
-(`TauCeti.RandomClosedSet.succDiff`). Random closed sets are measurable for the Fell σ-algebra
-`TauCeti.fellMeasurableSpace`, used here as a local instance.
+The *capacity functional* of a random closed set $`Z : \Omega \to \operatorname{Closeds}(E)` under
+$`P` is $`T(C) = P(Z \cap C \ne \emptyset)` ({forward}`TauCeti.RandomClosedSet.capacity`), and its
+*successive differences* are $`S_0(C_0) = 1 - T(C_0)` and
+$`S_k(C_0; C_1, \ldots, C_k) = S_{k-1}(C_0; C_1, \ldots, C_{k-1}) - S_{k-1}(C_0 \cup C_k; C_1, \ldots, C_{k-1})`
+({forward}`TauCeti.RandomClosedSet.succDiff`). Random closed sets are measurable for the Fell
+σ-algebra {name}`TauCeti.fellMeasurableSpace`, used here as a local instance.
 
 ## Main results
 
-* `TauCeti.RandomClosedSet.succDiff_eq`: for a probability measure and compact `C_0, …, C_k`,
-  `S_k(C_0; C_1, …, C_k) = P(Z ∩ C_0 = ∅, Z ∩ C_i ≠ ∅ for i = 1, …, k)`, in any topological space.
-* `TauCeti.RandomClosedSet.capacity_properties`: in a Hausdorff space, under a probability
-  measure, `0 ≤ T ≤ 1`, `T(∅) = 0`, `T` is upper semicontinuous along decreasing sequences of
-  compact sets, and `T` is completely alternating: `S_k ≥ 0` on compact sets.
-* `TauCeti.RandomClosedSet.map_eq_of_capacity_eq`: two random closed sets under probability
+* {forward}`TauCeti.RandomClosedSet.succDiff_eq`: for a probability measure and compact
+  $`C_0, \ldots, C_k`,
+  $`S_k(C_0; C_1, \ldots, C_k) = P(Z \cap C_0 = \emptyset,\ Z \cap C_i \ne \emptyset \text{ for } i = 1, \ldots, k)`,
+  in any topological space.
+* {forward}`TauCeti.RandomClosedSet.capacity_properties`: in a Hausdorff space, under a probability
+  measure, $`0 \le T \le 1`, $`T(\emptyset) = 0`, $`T` is upper semicontinuous along decreasing
+  sequences of compact sets, and $`T` is completely alternating: $`S_k \ge 0` on compact sets.
+* {forward}`TauCeti.RandomClosedSet.map_eq_of_capacity_eq`: two random closed sets under probability
   measures whose capacity functionals agree on compact sets have the same law.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Definition 2.1.3,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Definition 2.1.3,
   (2.1)–(2.2) and Theorem 2.1.2, p. 21, and Theorem 2.1.3, p. 22.
-* I. Molchanov, *Theory of Random Sets*, 2nd ed., Springer, 2017, Theorem 1.1.29, p. 15.
+* I. Molchanov, _Theory of Random Sets_, 2nd ed., Springer, 2017, Theorem 1.1.29, p. 15.
 
-Adapted from B. Braams, `lean-MSSS`, `MSSS/StochasticGeometry/ClosedSetCapacity.lean`
-(<https://github.com/bjbraams/lean-MSSS>), where the Fell σ-algebra is defined locally.
+Adapted from B. Braams, [bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS),
+MSSS/StochasticGeometry/ClosedSetCapacity.lean ({url}`https://github.com/bjbraams/lean-MSSS`), where
+the Fell σ-algebra is defined locally.
 -/
 
 public section
@@ -52,9 +58,9 @@ namespace TauCeti.RandomClosedSet
 
 variable {E : Type*} [TopologicalSpace E] {Ω : Type*} [MeasurableSpace Ω]
 
-/-- The **capacity functional** `T(C) = P(Z ∩ C ≠ ∅)` of a random closed set `Z` under `P`, the
-probability that `Z` hits `C`, as a real number (the junk value `0` if that probability is
-infinite). -/
+/-- The *capacity functional* $`T(C) = P(Z \cap C \ne \emptyset)` of a random closed set {lean}`Z`
+under {lean}`P`, the probability that {lean}`Z` hits {lean}`C`, as a real number (the junk value
+$`0` if that probability is infinite). -/
 def capacity (P : Measure Ω) (Z : Ω → Closeds E) (C : Set E) : ℝ :=
   (P {ω | ((Z ω : Set E) ∩ C).Nonempty}).toReal
 
@@ -62,7 +68,7 @@ theorem capacity_def (P : Measure Ω) (Z : Ω → Closeds E) (C : Set E) :
     capacity P Z C = (P {ω | ((Z ω : Set E) ∩ C).Nonempty}).toReal :=
   (rfl)
 
-/-- No closed set hits the empty set, so the capacity of `∅` is `0`. -/
+/-- No closed set hits the empty set, so the capacity of {lean}`(∅ : Set E)` is $`0`. -/
 @[simp]
 theorem capacity_empty (P : Measure Ω) (Z : Ω → Closeds E) : capacity P Z ∅ = 0 := by
   simp [capacity_def]
@@ -70,20 +76,21 @@ theorem capacity_empty (P : Measure Ω) (Z : Ω → Closeds E) : capacity P Z �
 theorem capacity_nonneg (P : Measure Ω) (Z : Ω → Closeds E) (C : Set E) : 0 ≤ capacity P Z C :=
   ENNReal.toReal_nonneg
 
-/-- Under a probability measure, or the zero measure, the capacity is at most `1`. -/
+/-- Under a probability measure, or the zero measure, the capacity is at most $`1`. -/
 theorem capacity_le_one (P : Measure Ω) [IsZeroOrProbabilityMeasure P] (Z : Ω → Closeds E)
     (C : Set E) : capacity P Z C ≤ 1 :=
   ENNReal.toReal_le_of_le_ofReal zero_le_one (by simpa using prob_le_one (μ := P))
 
-/-- Under a finite measure the capacity is monotone: a set containing `C` is hit whenever `C`
-is. -/
+/-- Under a finite measure the capacity is monotone: a set containing {lean}`C` is hit whenever
+{lean}`C` is. -/
 theorem capacity_mono (P : Measure Ω) [IsFiniteMeasure P] (Z : Ω → Closeds E) {C D : Set E}
     (h : C ⊆ D) : capacity P Z C ≤ capacity P Z D :=
   ENNReal.toReal_mono (measure_ne_top _ _)
     (measure_mono fun _ hω ↦ hω.mono (inter_subset_inter_right _ h))
 
-/-- The **successive differences** of a set function `T`: `S_0(C_0) = 1 − T(C_0)` and
-`S_k(C_0; C_1, …, C_k) = S_{k−1}(C_0; C_1, …, C_{k−1}) − S_{k−1}(C_0 ∪ C_k; C_1, …, C_{k−1})`. -/
+/-- The *successive differences* of a set function {lean}`T`: $`S_0(C_0) = 1 - T(C_0)` and
+$`S_k(C_0; C_1, \ldots, C_k) = S_{k-1}(C_0; C_1, \ldots, C_{k-1}) - S_{k-1}(C_0 \cup C_k; C_1, \ldots, C_{k-1})`.
+-/
 def succDiff (T : Set E → ℝ) : (k : ℕ) → Set E → (Fin k → Set E) → ℝ
   | 0, C₀, _ => 1 - T C₀
   | k + 1, C₀, C => succDiff T k C₀ (Fin.init C) - succDiff T k (C₀ ∪ C (Fin.last k)) (Fin.init C)
@@ -101,14 +108,14 @@ theorem succDiff_succ (T : Set E → ℝ) (k : ℕ) (C₀ : Set E) (C : Fin (k +
   rw [succDiff]
 
 omit [TopologicalSpace E] in
-/-- The first successive difference is the increment `S_1(C_0; C_1) = T(C_0 ∪ C_1) − T(C_0)`. -/
+/-- The first successive difference is the increment $`S_1(C_0; C_1) = T(C_0 \cup C_1) - T(C_0)`. -/
 theorem succDiff_one (T : Set E → ℝ) (C₀ : Set E) (C : Fin 1 → Set E) :
     succDiff T 1 C₀ C = T (C₀ ∪ C 0) - T C₀ := by
   simp only [succDiff_succ, succDiff_zero, Fin.last_zero]
   ring
 
-/-- For a random closed set and a compact set `C`, the probability of missing `C` is
-`1 − T(C)`. -/
+/-- For a random closed set and a compact set {lean}`C`, the probability of missing {lean}`C` is
+$`1 - T(C)`. -/
 theorem measureReal_setOf_inter_eq_empty_eq_one_sub_capacity {P : Measure Ω}
     [IsProbabilityMeasure P] {Z : Ω → Closeds E} (hZ : Measurable Z) {C : Set E}
     (hC : IsCompact C) : P.real {ω | (Z ω : Set E) ∩ C = ∅} = 1 - capacity P Z C := by
@@ -118,10 +125,10 @@ theorem measureReal_setOf_inter_eq_empty_eq_one_sub_capacity {P : Measure Ω}
   ext ω
   simp [not_nonempty_iff_eq_empty]
 
-/-- **Successive differences as probabilities.** For a random closed set `Z` under a
-probability measure and compact sets `C_0, …, C_k`, the successive difference
-`S_k(C_0; C_1, …, C_k)` of the capacity functional is the probability that `Z` misses `C_0` and
-hits each of `C_1, …, C_k`. -/
+/-- *Successive differences as probabilities.* For a random closed set {lean}`Z` under a probability
+measure and compact sets $`C_0, \ldots, C_k`, the successive difference
+$`S_k(C_0; C_1, \ldots, C_k)` of the capacity functional is the probability that {lean}`Z` misses
+$`C_0` and hits each of $`C_1, \ldots, C_k`. -/
 theorem succDiff_eq {P : Measure Ω} [IsProbabilityMeasure P] {Z : Ω → Closeds E}
     (hZ : Measurable Z) (k : ℕ) (C₀ : Set E) (C : Fin k → Set E) (hC₀ : IsCompact C₀)
     (hC : ∀ i, IsCompact (C i)) :
@@ -150,7 +157,7 @@ theorem succDiff_eq {P : Measure Ω} [IsProbabilityMeasure P] {Z : Ω → Closed
     tauto
 
 /-- In a Hausdorff space, the capacity functional of a random closed set is upper
-semicontinuous along decreasing sequences of compact sets: `T(C_n) → T(⋂ C_n)`. -/
+semicontinuous along decreasing sequences of compact sets: $`T(C_n) \to T(\bigcap C_n)`. -/
 theorem tendsto_capacity_iInter [T2Space E] {P : Measure Ω} [IsFiniteMeasure P]
     {Z : Ω → Closeds E} (hZ : Measurable Z) {C : ℕ → Set E} (hC : ∀ n, IsCompact (C n))
     (hanti : Antitone C) :
@@ -171,9 +178,9 @@ theorem tendsto_capacity_iInter [T2Space E] {P : Measure Ω} [IsFiniteMeasure P]
   rw [hi] at hlim
   exact (ENNReal.continuousAt_toReal (measure_ne_top P _)).tendsto.comp hlim
 
-/-- **Properties of capacity functionals.** In a Hausdorff space, the capacity functional `T` of
-a random closed set under a probability measure satisfies `0 ≤ T ≤ 1` and `T(∅) = 0`, is upper
-semicontinuous along decreasing sequences of compact sets, and is completely alternating: its
+/-- *Properties of capacity functionals.* In a Hausdorff space, the capacity functional $`T` of a
+random closed set under a probability measure satisfies $`0 \le T \le 1` and $`T(\emptyset) = 0`, is
+upper semicontinuous along decreasing sequences of compact sets, and is completely alternating: its
 successive differences on compact sets are nonnegative. -/
 theorem capacity_properties [T2Space E] {P : Measure Ω} [IsProbabilityMeasure P]
     {Z : Ω → Closeds E} (hZ : Measurable Z) :
@@ -186,7 +193,7 @@ theorem capacity_properties [T2Space E] {P : Measure Ω} [IsProbabilityMeasure P
     fun _ hC hanti ↦ tendsto_capacity_iInter hZ hC hanti,
     fun k C₀ C hC₀ hC ↦ by rw [succDiff_eq hZ k C₀ C hC₀ hC]; exact ENNReal.toReal_nonneg⟩
 
-/-- **Uniqueness of the law.** Two random closed sets, under probability measures, whose capacity
+/-- *Uniqueness of the law.* Two random closed sets, under probability measures, whose capacity
 functionals agree on compact sets have the same law. -/
 theorem map_eq_of_capacity_eq {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω}
     {P' : Measure Ω'} [IsProbabilityMeasure P] [IsProbabilityMeasure P'] {Z : Ω → Closeds E}

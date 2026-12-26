@@ -10,49 +10,55 @@ public import Mathlib.Topology.MetricSpace.Pseudo.Defs
 import Mathlib.MeasureTheory.Measure.Support
 import TauCeti.Analysis.SpecificLimits.Normed
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of the Strauss function
 
-The Strauss function `h(x) = β ^ n(x) * γ ^ s_R(x)` of
-`TauCeti/Probability/PointProcess/Finite/Strauss/Basic.lean` has a finite integral against the
-Poisson reference law for `γ ≤ 1`. This file treats the other cases.
+The Strauss function $`h(x) = \beta^n(x) \cdot \gamma^s_R(x)` of
+{module}`TauCeti.Probability.PointProcess.Finite.Strauss.Basic` has a finite integral against the
+Poisson reference law for $`\gamma \le 1`. This file treats the other cases.
 
-* **Non-integrability for `γ > 1`.** On a separable metric space, if `μ` gives no mass to points
-  of the window `W`, `0 < μ(W) < ∞`, `β > 0` and `R > 0`, then `∫ h d(poissonConfigLaw μ W) = ∞`
-  (Kelly and Ripley). Some ball `B` of radius `R / 2` has `μ(W ∩ B) > 0`, the configurations of
-  `n` points in `B` have `n (n - 1) / 2` close pairs, and the terms
-  `(β μ(W ∩ B))ⁿ γ^{n (n - 1) / 2} / n!` of the Poisson series are unbounded.
-* **A fixed number of points.** Against the tuple measure `(μ|W)ⁿ`, the function
-  `x ↦ h(toConfig x)` has finite integral for every `γ` when `μ(W) < ∞`, since it is at most
-  `max(1, β)ⁿ max(1, γ)^{n (n - 1) / 2}`; positive integral when `β, γ > 0` and `μ(W) > 0`, since
-  it is at least `min(1, β)ⁿ min(1, γ)^{n (n - 1) / 2}`; and for `γ = 0`, `β > 0` and `μ`
-  giving no mass to points of the window, positive integral exactly when the tuples whose
-  entries are pairwise more than `R` apart have positive measure.
+* *Non-integrability for $`\gamma > 1`.* On a separable metric space, if $`\mu` gives no mass to
+  points of the window $`W`, $`0 < \mu(W) < \infty`, $`\beta > 0` and $`R > 0`, then
+  $`\int h \, d(\operatorname{poissonConfigLaw}(\mu, W)) = \infty` (Kelly and Ripley). Some ball
+  $`B` of radius $`R / 2` has $`\mu(W \cap B) > 0`, the configurations of $`n` points in $`B` have
+  $`n(n - 1) / 2` close pairs, and the terms $`(\beta \mu(W \cap B))^n \gamma^{n (n - 1) / 2} / n!`
+  of the Poisson series are unbounded.
+* *A fixed number of points.* Against the tuple measure $`(\mu|W)^n`, the function
+  $`x \mapsto h(\operatorname{toConfig}(x))` has finite integral for every $`\gamma` when
+  $`\mu(W) < \infty`, since it is at most $`\max(1, \beta)^n \max(1, \gamma)^{n (n - 1) / 2}`;
+  positive integral when $`\beta, \gamma > 0` and $`\mu(W) > 0`, since it is at least
+  $`\min(1, \beta)^n \min(1, \gamma)^{n (n - 1) / 2}`; and for $`\gamma = 0`, $`\beta > 0` and
+  $`\mu` giving no mass to points of the window, positive integral exactly when the tuples whose
+  entries are pairwise more than $`R` apart have positive measure.
 
 ## Main results
 
-* `MeasureTheory.Measure.expNeg_mul_le_lintegral_straussDensity_poissonConfigLaw`: the lower
-  bound by the configurations of `n` points in a set of diameter at most `R`.
-* `MeasureTheory.Measure.strauss_lintegral_eq_top`: non-integrability for `γ > 1`.
-* `MeasureTheory.Measure.lintegral_straussDensity_toConfig_lt_top`,
-  `MeasureTheory.Measure.lintegral_straussDensity_toConfig_pos`,
-  `MeasureTheory.Measure.lintegral_straussDensity_zero_right_toConfig_pos_iff`,
-  and their conjunction `MeasureTheory.Measure.strauss_fixed_number`: a fixed number of points.
+* {forward}`MeasureTheory.Measure.expNeg_mul_le_lintegral_straussDensity_poissonConfigLaw`: the
+  lower bound by the configurations of $`n` points in a set of diameter at most $`R`.
+* {forward}`MeasureTheory.Measure.strauss_lintegral_eq_top`: non-integrability for $`\gamma > 1`.
+* {forward}`MeasureTheory.Measure.lintegral_straussDensity_toConfig_lt_top`,
+  {forward}`MeasureTheory.Measure.lintegral_straussDensity_toConfig_pos`,
+  {forward}`MeasureTheory.Measure.lintegral_straussDensity_zero_right_toConfig_pos_iff`, and their
+  conjunction {forward}`MeasureTheory.Measure.strauss_fixed_number`: a fixed number of points.
 
 ## References
 
-* F. P. Kelly, B. D. Ripley, *A note on Strauss' model for clustering*, Biometrika 63 (1976),
+* F. P. Kelly, B. D. Ripley, _A note on Strauss' model for clustering_, Biometrika 63 (1976),
   357–360.
 * J. Møller, R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman & Hall/CRC, 2004, Example 6.1 and (6.15).
-* M. N. M. van Lieshout, *Markov Point Processes and Their Applications*, Imperial College
+* M. N. M. van Lieshout, _Markov Point Processes and Their Applications_, Imperial College
   Press, 2000, Theorem 4.1 and its proof, pp. 117–118.
 
-The non-integrability and the finiteness for a fixed number of points are adapted from
-B. Braams, `lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>), file
-`MSSS/GibbsPointProcesses/Finite.lean` (`strauss_not_normalisable`,
-`strauss_fixed_number_integrable`, `tsum_ofReal_mul_pow_quadratic_div_factorial_eq_top`).
+The non-integrability and the finiteness for a fixed number of points are adapted from B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS) ({url}`https://github.com/bjbraams/lean-MSSS`),
+file MSSS/GibbsPointProcesses/Finite.lean (the source's non-normalisability lemma, its integrability
+lemma for a fixed number of points, its lemma that the series of terms $`c \cdot a^n b^{n^2} / n!`
+is infinite).
 -/
 
 public section
@@ -67,9 +73,9 @@ open scoped TauCeti.FiniteConfiguration
 
 variable {S : Type*}
 
-/-- **A fixed number of points, finiteness.** For a window of finite measure, the Strauss
-function of the configuration of an `n`-tuple has finite integral against `(μ|W)ⁿ`, for all
-`β`, `γ` and `R`. -/
+/-- *A fixed number of points, finiteness.* For a window of finite measure, the Strauss function of
+the configuration of an {lean}`n`-tuple has finite integral against $`(\mu|W)^n`, for all {lean}`β`,
+{lean}`γ` and {lean}`R`. -/
 theorem lintegral_straussDensity_toConfig_lt_top [Dist S] [MeasurableSpace S] (μ : Measure S)
     {W : Set S} (hW : μ W ≠ ∞) (β γ : ℝ≥0) (R : ℝ) (n : ℕ) :
     ∫⁻ x, straussDensity β γ R (toConfig x) ∂Measure.pi (fun _ : Fin n => μ.restrict W) < ∞ := by
@@ -79,9 +85,9 @@ theorem lintegral_straussDensity_toConfig_lt_top [Dist S] [MeasurableSpace S] (�
   rw [lintegral_const]
   exact ENNReal.mul_lt_top ENNReal.coe_lt_top (measure_lt_top _ _)
 
-/-- **A fixed number of points, positivity.** For `β, γ > 0` and a window of positive measure
-on which `μ` is σ-finite, the Strauss function of the configuration of an `n`-tuple has positive
-integral against `(μ|W)ⁿ`. -/
+/-- *A fixed number of points, positivity.* For $`\beta, \gamma > 0` and a window of positive
+measure on which {lean}`μ` is σ-finite, the Strauss function of the configuration of an
+{lean}`n`-tuple has positive integral against $`(\mu|W)^n`. -/
 theorem lintegral_straussDensity_toConfig_pos [Dist S] [MeasurableSpace S] (μ : Measure S)
     {W : Set S} [SigmaFinite (μ.restrict W)] (hW0 : μ W ≠ 0) {β γ : ℝ≥0} (R : ℝ) (hβ : β ≠ 0)
     (hγ : γ ≠ 0) (n : ℕ) :
@@ -93,10 +99,11 @@ theorem lintegral_straussDensity_toConfig_pos [Dist S] [MeasurableSpace S] (μ :
       (le_straussDensity_of_card_le β γ R (card_toConfig_le x))))
   simp [Measure.pi_univ, hW0]
 
-/-- **A fixed number of points, the hard-core case.** For `γ = 0`, `β > 0`, a window on which
-`μ` is σ-finite and `μ` giving no mass to points of the window, the Strauss function of the
-configuration of an `n`-tuple has positive integral against `(μ|W)ⁿ` exactly when the tuples
-whose entries are pairwise more than `R` apart have positive measure. -/
+/-- *A fixed number of points, the hard-core case.* For $`\gamma = 0`, $`\beta > 0`, a window on
+which {lean}`μ` is σ-finite and {lean}`μ` giving no mass to points of the window, the Strauss
+function of the configuration of an {lean}`n`-tuple has positive integral against $`(\mu|W)^n`
+exactly when the tuples whose entries are pairwise more than {lean}`R` apart have positive measure.
+-/
 theorem lintegral_straussDensity_zero_right_toConfig_pos_iff [MetricSpace S]
     [TopologicalSpace.SeparableSpace S] [MeasurableSpace S] [OpensMeasurableSpace S]
     (μ : Measure S) {W : Set S} [SigmaFinite (μ.restrict W)] [NullSingletonClass (μ.restrict W)]
@@ -126,11 +133,11 @@ theorem lintegral_straussDensity_zero_right_toConfig_pos_iff [MetricSpace S]
   rw [lintegral_congr_ae hae, lintegral_indicator_const hE, ENNReal.mul_pos_iff,
     and_iff_right (ENNReal.pow_pos (ENNReal.coe_pos.2 (pos_iff_ne_zero.2 hβ)) n)]
 
-/-- **A fixed number of points.** For `β > 0` and a window of finite measure to whose points `μ`
-gives no mass, the Strauss function of the configuration of an `n`-tuple has finite integral
-against `(μ|W)ⁿ` for every `γ`; positive integral for `γ > 0` when `μ(W) > 0`; and for `γ = 0`
-positive integral exactly when the tuples whose entries are pairwise more than `R` apart have
-positive measure. -/
+/-- *A fixed number of points.* For $`\beta > 0` and a window of finite measure to whose points
+{lean}`μ` gives no mass, the Strauss function of the configuration of an {lean}`n`-tuple has finite
+integral against $`(\mu|W)^n` for every {lean}`γ`; positive integral for $`\gamma > 0` when
+$`\mu(W) > 0`; and for $`\gamma = 0` positive integral exactly when the tuples whose entries are
+pairwise more than {lean}`R` apart have positive measure. -/
 theorem strauss_fixed_number [MetricSpace S] [TopologicalSpace.SeparableSpace S]
     [MeasurableSpace S] [OpensMeasurableSpace S] (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞) {β γ : ℝ≥0} (R : ℝ) (hβ : 0 < β)
@@ -151,10 +158,11 @@ theorem strauss_fixed_number [MetricSpace S] [TopologicalSpace.SeparableSpace S]
   subst hγ
   exact lintegral_straussDensity_zero_right_toConfig_pos_iff μ R hβ.ne' n
 
-/-- **Configurations in a set of diameter at most `R`.** If the points of a measurable set `B`
-are pairwise within distance `R`, the configurations of `n` points of `B` have `n.choose 2`
-close pairs, so the `n`-point term of the Poisson series bounds the integral of the Strauss
-function from below by `e^{-μ(W)} βⁿ γ^{n.choose 2} μ(W ∩ B)ⁿ / n!`. -/
+/-- *Configurations in a set of diameter at most {lean}`R`.* If the points of a measurable set
+{lean}`B` are pairwise within distance {lean}`R`, the configurations of {lean}`n` points of
+{lean}`B` have {lean}`n.choose 2` close pairs, so the {lean}`n`-point term of the Poisson series
+bounds the integral of the Strauss function from below by
+$`e^{-\mu(W)} \beta^n \gamma^{\binom{n}{2}} \mu(W \cap B)^n / n!`. -/
 theorem expNeg_mul_le_lintegral_straussDensity_poissonConfigLaw [PseudoMetricSpace S]
     [MeasurableSpace S] [MeasurableEq S] (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] {B : Set S} (hB : MeasurableSet B) {R : ℝ}
@@ -206,10 +214,10 @@ theorem expNeg_mul_le_lintegral_straussDensity_poissonConfigLaw [PseudoMetricSpa
   rw [ENNReal.div_eq_inv_mul, ENNReal.div_eq_inv_mul]
   ring
 
-/-- **Non-integrability of the Strauss function for `γ > 1`** (Kelly and Ripley). On a separable
-metric space, if `μ` gives no mass to points of the window `W`, `0 < μ(W) < ∞`, `β > 0` and
-`R > 0`, the Strauss function with `γ > 1` has infinite integral against the reference law
-`poissonConfigLaw μ W`. -/
+/-- *Non-integrability of the Strauss function for $`\gamma > 1`* (Kelly and Ripley). On a separable
+metric space, if {lean}`μ` gives no mass to points of the window {lean}`W`, $`0 < \mu(W) < \infty`,
+$`\beta > 0` and $`R > 0`, the Strauss function with $`\gamma > 1` has infinite integral against the
+reference law {lean}`poissonConfigLaw μ W`. -/
 theorem strauss_lintegral_eq_top [MetricSpace S] [TopologicalSpace.SeparableSpace S]
     [MeasurableSpace S] [OpensMeasurableSpace S] (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞) (hW0 : 0 < μ W) {β γ : ℝ≥0} {R : ℝ}

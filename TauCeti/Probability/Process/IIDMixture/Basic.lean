@@ -9,27 +9,31 @@ public import TauCeti.Probability.Process.PathLaw.FiniteMarginals
 public import TauCeti.MeasureTheory.Measure.ProductKernel
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Mixtures of i.i.d. path laws with a retained parameter
 
-For a measure `π` on a parameter space `T` and a measurable family
-`P : T → ProbabilityMeasure α`, `iidMixtureLaw π P` is the measure
-`∫ δ_t ⊗ (P t)^{⊗ℕ} dπ(t)` on `T × (ℕ → α)`. It describes sampling the parameter first,
-then sampling an i.i.d. path from its assigned probability measure.
+For a measure $`\pi` on a parameter space $`T` and a measurable family
+$`P : T \to \operatorname{ProbabilityMeasure}(\alpha)`, $`\operatorname{iidMixtureLaw}(\pi, P)` is
+the measure $`\int \delta_t \otimes P(t)^{\otimes\mathbb{N}} \, d\pi(t)` on
+$`T \times (\mathbb{N} \to \alpha)`. It describes sampling the parameter first, then sampling an
+i.i.d. path from its assigned probability measure.
 
-The parameter marginal is `π`, the random probability measure has law `π.map P`, and the
-path marginal is the corresponding mixture of infinite powers. Prefix projections retain
-the parameter and replace the infinite power by a finite product. The noise-realization
-theorem constructs this joint law by applying a measurable family of maps to independent
-i.i.d. noise. These facts require no symmetry assumption on a process and no standard-Borel
-hypothesis. Only probability preservation assumes that `π` is a probability measure.
+The parameter marginal is $`\pi`, the random probability measure has law
+$`\operatorname{map}(P, \pi)`, and the path marginal is the corresponding mixture of infinite
+powers. Prefix projections retain the parameter and replace the infinite power by a finite product.
+The noise-realization theorem constructs this joint law by applying a measurable family of maps to
+independent i.i.d. noise. These facts require no symmetry assumption on a process and no
+standard-Borel hypothesis. Only probability preservation assumes that $`\pi` is a probability
+measure.
 
 The conditional-independence and exchangeability properties of the coordinate process live
-in `TauCeti.Probability.Exchangeability.ConditionallyIID.Construct`.
+in {module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.Construct`.
 
 ## References
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, for the conditional-product representation.
 
 -/
@@ -46,16 +50,16 @@ namespace Probability
 
 variable {T α : Type*} [MeasurableSpace T] [MeasurableSpace α]
 
-/-- **The parameter-retaining mixture of i.i.d. laws.** Draw a parameter `t` from `π`, then sample
-the coordinates i.i.d. from `P t`, keeping `t` as the first coordinate of the sample space
-`T × (ℕ → α)`.
+/-- *The parameter-retaining mixture of i.i.d. laws.* Draw a parameter $`t` from {lean}`π`, then
+sample the coordinates i.i.d. from $`P(t)`, keeping $`t` as the first coordinate of the sample space
+$`T \times (\mathbb{N} \to \alpha)`.
 
 Retaining the parameter allows joint distribution statements about the sampled path and the
 probability measure that generated it. -/
 def iidMixtureLaw (π : Measure T) (P : T → ProbabilityMeasure α) : Measure (T × (ℕ → α)) :=
   π.bind fun t => (Measure.dirac t).prod (Measure.infinitePi fun _ : ℕ => (P t : Measure α))
 
-/-- The canonical law unfolded as the `π`-mixture of the parameter-tagged countable powers. -/
+/-- The canonical law unfolded as the {lean}`π`-mixture of the parameter-tagged countable powers. -/
 @[simp]
 theorem iidMixtureLaw_def (π : Measure T) (P : T → ProbabilityMeasure α) :
     iidMixtureLaw π P =
@@ -64,15 +68,15 @@ theorem iidMixtureLaw_def (π : Measure T) (P : T → ProbabilityMeasure α) :
 
 variable {π : Measure T} {P : T → ProbabilityMeasure α}
 
-/-- The canonical law is a probability measure. Measurability of `P` is needed, not decorative:
-`Measure.bind` against a non-measurable kernel is the zero measure. -/
+/-- The canonical law is a probability measure. Measurability of {lean}`P` is needed, not
+decorative: {name}`Measure.bind` against a non-measurable kernel is the zero measure. -/
 theorem isProbabilityMeasure_iidMixtureLaw [IsProbabilityMeasure π] (hP : Measurable P) :
     IsProbabilityMeasure (iidMixtureLaw π P) :=
   MeasureTheory.isProbabilityMeasure_bind
     (TauCeti.MeasureTheory.measurable_dirac_prod_infinitePi_const P hP).aemeasurable
     (.of_forall fun _ => inferInstance)
 
-/-- The parameter coordinate of the canonical law is distributed as `π`. -/
+/-- The parameter coordinate of the canonical law is distributed as {lean}`π`. -/
 theorem iidMixtureLaw_map_fst (hP : Measurable P) :
     (iidMixtureLaw π P).map Prod.fst = π := by
   have hfst : ∀ t : T,
@@ -84,15 +88,16 @@ theorem iidMixtureLaw_map_fst (hP : Measurable P) :
   simp_rw [hfst]
   exact Measure.bind_dirac
 
-/-- The directing measure of the canonical law has the prescribed mixing law `π.map P`. -/
+/-- The directing measure of the canonical law has the prescribed mixing law {lean}`π.map P`. -/
 theorem iidMixtureLaw_map_directing (hP : Measurable P) :
     (iidMixtureLaw π P).map (fun ω => P ω.1) = π.map P := by
   have hcomp : (fun ω : T × (ℕ → α) => P ω.1) = P ∘ Prod.fst := rfl
   rw [hcomp, ← Measure.map_map hP measurable_fst, iidMixtureLaw_map_fst hP]
 
-/-- **Transport of the canonical law.** If the path map `g` carries each power `(P t)^{⊗ℕ}` to
-`(Q (f t))^{⊗ℕ}`, then relabelling the parameter by `f` and the path by `g` carries
-`iidMixtureLaw π P` to `iidMixtureLaw (π.map f) Q`. -/
+/-- *Transport of the canonical law.* If the path map {lean}`g` carries each power
+$`(P t)^{\otimes\mathbb{N}}` to $`(Q (f t))^{\otimes\mathbb{N}}`, then relabelling the parameter by
+{lean}`f` and the path by {lean}`g` carries {lean}`iidMixtureLaw π P` to
+{lean}`iidMixtureLaw (π.map f) Q`. -/
 theorem map_prodMap_iidMixtureLaw {T' β : Type*} [MeasurableSpace T'] [MeasurableSpace β]
     {Q : T' → ProbabilityMeasure β} {f : T → T'} {g : (ℕ → α) → ℕ → β}
     (hP : Measurable P) (hQ : Measurable Q) (hf : Measurable f) (hg : Measurable g)
@@ -108,10 +113,11 @@ theorem map_prodMap_iidMixtureLaw {T' β : Type*} [MeasurableSpace T'] [Measurab
   refine congrArg π.bind (funext fun t => ?_)
   rw [← Measure.map_prod_map _ _ hf hg, Measure.map_dirac' hf, hfib]
 
-/-- **The canonical law from a parameter and i.i.d. noise.** Draw a parameter `t` from `π` and an
-independent i.i.d. sequence `r` from `ρ`, and apply a jointly measurable `h t` to each noise
-variable. If `h t` pushes `ρ` forward to `P t`, the resulting pair `(t, (h t (r i))ᵢ)` has the
-canonical law `iidMixtureLaw π P`: given the parameter, the coordinates are i.i.d. `P t`. -/
+/-- *The canonical law from a parameter and i.i.d. noise.* Draw a parameter $`t` from {lean}`π` and
+an independent i.i.d. sequence $`r` from {lean}`ρ`, and apply a jointly measurable $`h(t)` to each
+noise variable. If $`h(t)` pushes {lean}`ρ` forward to $`P(t)`, the resulting pair
+$`(t, (h t (r i))_i)` has the canonical law {lean}`iidMixtureLaw π P`: given the parameter, the
+coordinates are i.i.d. $`P(t)`. -/
 theorem _root_.MeasureTheory.Measure.map_prod_infinitePi_eq_iidMixtureLaw
     {R : Type*} [MeasurableSpace R]
     (ρ : Measure R) [IsProbabilityMeasure ρ] {h : T → R → α}
@@ -140,8 +146,8 @@ theorem _root_.MeasureTheory.Measure.map_prod_infinitePi_eq_iidMixtureLaw
   -- Both preimages are `{r | (t, fun i => h t (r i)) ∈ s}`.
   rfl
 
-/-- The path law of the canonical process is the `π.map P`-mixture of infinite product measures.
-The parameter is integrated out, leaving the mixture of the prescribed i.i.d. laws. -/
+/-- The path law of the canonical process is the {lean}`π.map P`-mixture of infinite product
+measures. The parameter is integrated out, leaving the mixture of the prescribed i.i.d. laws. -/
 theorem pathLaw_iidMixtureLaw (hP : Measurable P) :
     pathLaw (iidMixtureLaw π P) (fun n ω => ω.2 n)
       = (π.map P).bind fun Q => Measure.infinitePi fun _ : ℕ => (Q : Measure α) := by
@@ -152,8 +158,9 @@ theorem pathLaw_iidMixtureLaw (hP : Measurable P) :
   exact (Measure.bind_map hP.aemeasurable
     TauCeti.MeasureTheory.measurable_infinitePi_const.aemeasurable).symm
 
-/-- **The prefix pushforward of the canonical mixture law.** Projecting `δ_t ⊗ (P t)^{⊗ℕ}` onto the
-first `n` path coordinates leaves `δ_t ⊗ (P t)^{⊗ Fin n}`, fibre by fibre over the mixing law. -/
+/-- *The prefix pushforward of the canonical mixture law.* Projecting
+$`\delta_t \otimes (P t)^{\otimes\mathbb{N}}` onto the first {lean}`n` path coordinates leaves
+$`\delta_t \otimes P(t)^{\otimes \operatorname{Fin}(n)}`, fibre by fibre over the mixing law. -/
 theorem map_prefixProjPair_iidMixtureLaw {T : Type*} [MeasurableSpace T] {π : Measure T}
     {P : T → ProbabilityMeasure α} (hP : Measurable P) (n : ℕ) :
     (iidMixtureLaw π P).map (prefixProjPair T α n)

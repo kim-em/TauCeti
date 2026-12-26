@@ -13,9 +13,9 @@ set_option doc.verso true
 /-!
 # Normalised laws of finite configurations
 
-{forward}`TauCeti.configLaw` $`\mu\ W\ h` is the measure with density $`h / Z` against the Poisson reference
-law of the window $`W`, where $`Z = \int h`. It is a probability measure when $`0 < Z < \infty`,
-and is zero when $`Z = \infty`, or when $`Z = 0` and $`h` is a.e. measurable.
+{forward}`TauCeti.configLaw` $`\mu\ W\ h` is the measure with density $`h / Z` against the
+Poisson reference law of the window $`W`, where $`Z = \int h`. It is a probability measure when
+$`0 < Z < \infty`, and is zero when $`Z = \infty`, or when $`Z = 0` and $`h` is a.e. measurable.
 
 ## Main statements
 

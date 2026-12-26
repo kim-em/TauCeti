@@ -9,6 +9,9 @@ public import Mathlib.Analysis.Convex.Combination
 public import Mathlib.Analysis.Normed.Module.FiniteDimension
 public import TauCeti.Probability.RandomClosedSet.Operations
 import TauCeti.Topology.Algebra.Module.SecondCountable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Euclidean operations on random closed sets
@@ -16,26 +19,28 @@ import TauCeti.Topology.Algebra.Module.SecondCountable
 In a finite-dimensional real normed space (a seminorm suffices), scaling, Minkowski addition and
 convex hulls, followed by the closure, are measurable maps of closed sets for the Fell σ-algebra, so
 they turn random closed sets into random closed sets. The first two are instances of the general
-measurability of closures of continuous images (`TauCeti.measurable_fell_closure_image`,
-`TauCeti.measurable_fell_closure_image2`), the parallel sets `F + εB` of the measurability of the
-sum with a fixed set (`TauCeti.measurable_fell_closure_add_const`).
+measurability of closures of continuous images ({name}`TauCeti.measurable_fell_closure_image`,
+{name}`TauCeti.measurable_fell_closure_image2`), the parallel sets $`F + \varepsilon B` of the
+measurability of the sum with a fixed set ({name}`TauCeti.measurable_fell_closure_add_const`).
 
-For the closed convex hull, the convex hull of `F` hits an open set `U` exactly when some convex
-combination `∑ wᵢ yᵢ` of points of `F` lies in `U`, and then every combination with weights in a
-basic neighbourhood of `w` and points in basic neighbourhoods of the `yᵢ` does. Only countably many
-such neighbourhoods are needed, and hitting each of them is a measurable condition on `F`.
+For the closed convex hull, the convex hull of $`F` hits an open set $`U` exactly when some convex
+combination $`\sum w_i y_i` of points of $`F` lies in $`U`, and then every combination with weights
+in a basic neighbourhood of $`w` and points in basic neighbourhoods of the $`y_i` does. Only
+countably many such neighbourhoods are needed, and hitting each of them is a measurable condition on
+$`F`.
 
 ## Main results
 
-* `TauCeti.measurable_fell_closure_convexHull`: the closed convex hull is a measurable operation on
-  closed sets in a locally compact real topological vector space.
-* `TauCeti.measurable_euclidean_operations`: in a finite-dimensional real seminormed space, the
-  closures of `α F` for every real `α`, of `F + G` and of the convex hull of `F`, and the parallel
-  sets `F + εB` for every real `ε`, are measurable maps of closed sets.
+* {forward}`TauCeti.measurable_fell_closure_convexHull`: the closed convex hull is a measurable
+  operation on closed sets in a locally compact real topological vector space.
+* {forward}`TauCeti.measurable_euclidean_operations`: in a finite-dimensional real seminormed space,
+  the closures of $`\alpha F` for every real $`\alpha`, of $`F + G` and of the convex hull of $`F`,
+  and the parallel sets $`F + \varepsilon B` for every real $`\varepsilon`, are measurable maps of
+  closed sets.
 
 ## References
 
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 2.4.3
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 2.4.3
   and the remark after it, p. 39.
 -/
 
@@ -53,9 +58,10 @@ section Convex
 variable {E : Type*} [AddCommGroup E] [Module ℝ E] [TopologicalSpace E] [ContinuousAdd E]
   [ContinuousSMul ℝ E]
 
-/-- A point of the convex hull of `s` in an open set `U` is a convex combination `∑ wᵢ yᵢ` of
-points of `s`, and every combination with weights in a basic open neighbourhood `W` of `w` and
-points in members `Vᵢ ∋ yᵢ` of a family `B` that refines every open neighbourhood lies in `U`. -/
+/-- A point of the convex hull of {lean}`s` in an open set {lean}`U` is a convex combination
+$`\sum w_i y_i` of points of {lean}`s`, and every combination with weights in a basic open
+neighbourhood $`W` of $`w` and points in members $`V_i \ni y_i` of a family {lean}`B` that refines
+every open neighbourhood lies in {lean}`U`. -/
 private theorem exists_basic_of_mem_convexHull_inter {B : Set (Set E)}
     (hB : ∀ x, ∀ O, IsOpen O → x ∈ O → ∃ V ∈ B, x ∈ V ∧ V ⊆ O) {s U : Set E} (hU : IsOpen U)
     {x : E} (hx : x ∈ convexHull ℝ s) (hxU : x ∈ U) :
@@ -89,7 +95,7 @@ private theorem exists_basic_of_mem_convexHull_inter {B : Set (Set E)}
   rw [← hw₁]
   exact e.symm.sum_comp w₀
 
-/-- **The closed convex hull** is a measurable operation on the closed sets of a locally compact
+/-- *The closed convex hull* is a measurable operation on the closed sets of a locally compact
 real topological vector space. -/
 theorem measurable_fell_closure_convexHull [LocallyCompactSpace E] :
     Measurable fun F : Closeds E ↦ Closeds.closure (convexHull ℝ (F : Set E)) := by
@@ -120,10 +126,10 @@ theorem measurable_fell_closure_convexHull [LocallyCompactSpace E] :
 
 end Convex
 
-/-- **Euclidean operations on random closed sets.** In a finite-dimensional real seminormed space,
-the closures of `α F` for every real `α`, of `F + G` and of the convex hull of `F`, and the
-parallel sets `F + εB` for every real `ε` (the empty set for `ε < 0`), are measurable maps of
-closed sets for the Fell σ-algebra. -/
+/-- *Euclidean operations on random closed sets.* In a finite-dimensional real seminormed space, the
+closures of $`\alpha F` for every real $`\alpha`, of $`F + G` and of the convex hull of $`F`, and
+the parallel sets $`F + \varepsilon B` for every real $`\varepsilon` (the empty set for
+$`\varepsilon < 0`), are measurable maps of closed sets for the Fell σ-algebra. -/
 theorem measurable_euclidean_operations {E : Type*} [SeminormedAddCommGroup E] [NormedSpace ℝ E]
     [FiniteDimensional ℝ E] :
     (∀ α : ℝ, Measurable fun F : Closeds E ↦ Closeds.closure (α • (F : Set E))) ∧

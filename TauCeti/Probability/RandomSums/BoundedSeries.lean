@@ -17,46 +17,50 @@ import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.BoundedInProbability
 import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.Independence.Sign
 import TauCeti.Probability.IndependentSeries.LevyEquivalence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Bounded symmetric series in spaces without a copy of `c₀`
+# Bounded symmetric series in spaces without a copy of $`c_0`
 
-Let `Z₀, Z₁, …` be independent sign-symmetric random vectors in a real or complex Banach space
-`E`, with partial sums `S n = ∑ i < n, Z i`. In `c₀` the series `∑ rⱼ eⱼ` of the unit vectors with
-independent signs has partial sums of norm one at every outcome but does not converge. This
-file proves the theorem of Hoffmann-Jørgensen and Kwapień that this is the only obstruction:
+Let $`Z_0, Z_1, \ldots` be independent sign-symmetric random vectors in a real or complex Banach
+space $`E`, with partial sums $`S_n = \sum_{i < n} Z_i`. In $`c_0` the series $`\sum r_j e_j` of the
+unit vectors with independent signs has partial sums of norm one at every outcome but does not
+converge. This file proves the theorem of Hoffmann-Jørgensen and Kwapień that this is the only
+obstruction:
 
-* `ProbabilityTheory.iIndepFun.exists_ae_tendsto_partialSum_of_ae_bounded`: if `E` contains no
-  copy of `c₀`, that is admits no bounded-below continuous linear map `C₀(ℕ, 𝕜) →L[𝕜] E`, and the
-  partial sums are almost surely bounded, then they converge almost surely to a strongly
-  measurable limit;
-* `ProbabilityTheory.iIndepFun.exists_ae_tendsto_partialSum_of_isBoundedInProbabilityAlong`: the
-  same conclusion when the partial sums are only bounded in probability;
-* `ProbabilityTheory.iIndepFun.exists_memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded`: a
-  uniform bound on a positive finite moment of the partial sums gives almost sure convergence and
+* {forward}`ProbabilityTheory.iIndepFun.exists_ae_tendsto_partialSum_of_ae_bounded`: if $`E`
+  contains no copy of $`c_0`, that is admits no bounded-below continuous linear map from
+  $`C_0(\mathbb{N}, 𝕜)` to $`E`, and the partial sums are almost surely bounded, then they converge
+  almost surely to a strongly measurable limit;
+* {forward}`ProbabilityTheory.iIndepFun.exists_ae_tendsto_partialSum_of_isBoundedInProbabilityAlong`:
+  the same conclusion when the partial sums are only bounded in probability;
+* {forward}`ProbabilityTheory.iIndepFun.exists_memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded`:
+  a uniform bound on a positive finite moment of the partial sums gives almost sure convergence and
   convergence in that moment;
-* `ProbabilityTheory.iIndepFun.forall_exists_ae_tendsto_partialSum_iff_forall_not_antilipschitzWith`
-  shows that, on any probability space carrying an independent Rademacher sequence, convergence
-  of every almost surely bounded independent symmetric series characterizes the Banach spaces
-  containing no copy of `c₀`.
+* {forward}`ProbabilityTheory.iIndepFun.forall_exists_ae_tendsto_partialSum_iff_forall_not_antilipschitzWith`
+  shows that, on any probability space carrying an independent Rademacher sequence, convergence of
+  every almost surely bounded independent symmetric series characterizes the Banach spaces
+  containing no copy of $`c_0`.
 
-All summands are first moved into one closed separable subspace. If the partial sums were not
-Cauchy in probability, consecutive blocks of the series would form an independent symmetric
-sequence `Yⱼ` with almost surely bounded partial sums whose norms exceed a fixed `ε` with
-probability at least a fixed `η > 0`. For every fixed sign sequence `σ` the family `(σⱼ Yⱼ)ⱼ` has
-the law of `(Yⱼ)ⱼ`, so after integrating over independent Rademacher signs and applying Fubini's
-theorem, almost every realization `y = Y(ω)` is a deterministic sequence whose Rademacher series
-has almost surely bounded partial sums. Kwapień's sign test
-`TauCeti.Probability.tendsto_zero_of_ae_bounded_rademacher_partialSum` makes `yⱼ → 0`, so the
-blocks tend to zero almost surely, which is a contradiction. Lévy's equivalence theorem turns
+All summands are first moved into one closed separable subspace. If the partial sums were not Cauchy
+in probability, consecutive blocks of the series would form an independent symmetric sequence $`Y_j`
+with almost surely bounded partial sums whose norms exceed a fixed $`\varepsilon` with probability
+at least a fixed $`\eta > 0`. For every fixed sign sequence $`\sigma` the family $`(\sigma_j Y_j)_j`
+has the law of $`(Y_j)_j`, so after integrating over independent Rademacher signs and applying
+Fubini's theorem, almost every realization $`y = Y(\omega)` is a deterministic sequence whose
+Rademacher series has almost surely bounded partial sums. Kwapień's sign test
+{name}`TauCeti.Probability.tendsto_zero_of_ae_bounded_rademacher_partialSum` makes $`y_j \to 0`, so
+the blocks tend to zero almost surely, which is a contradiction. Lévy's equivalence theorem turns
 convergence in probability into almost sure convergence.
 
 ## References
 
-* J. Hoffmann-Jørgensen, *Sums of independent Banach space valued random variables*, Studia Math.
+* J. Hoffmann-Jørgensen, _Sums of independent Banach space valued random variables_, Studia Math.
   52 (1974), 159–186.
-* S. Kwapień, *On Banach spaces containing c₀*, Studia Math. 52 (1974), 187–188.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* S. Kwapień, _On Banach spaces containing c₀_, Studia Math. 52 (1974), 187–188.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Theorem 6.4.10, pp. 40–42.
 -/
 
@@ -80,8 +84,8 @@ section Separable
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] [MeasurableSpace E]
   [BorelSpace E] [SecondCountableTopology E]
 
-/-- **Terms of a bounded symmetric series tend to zero**, in a separable Banach space without a
-copy of `c₀`. -/
+/-- *Terms of a bounded symmetric series tend to zero*, in a separable Banach space without a
+copy of $`c_0`. -/
 private theorem ae_tendsto_zero_of_ae_bounded_of_separable
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] E) (K : ℝ≥0), ¬AntilipschitzWith K T)
     {Y : ℕ → Ω → E} (hi : iIndepFun Y μ) (hY : ∀ k, Measurable (Y k))
@@ -133,8 +137,8 @@ private theorem ae_tendsto_zero_of_ae_bounded_of_separable
   exact ⟨M, fun n ↦ by
     simpa only [partialSum_apply, F, Set.mem_ofPred_eq] using Set.mem_iInter.1 hM n⟩
 
-/-- In a separable Banach space without a copy of `c₀`, every increment of a bounded symmetric
-series beyond a suitable time `N` is small in probability. -/
+/-- In a separable Banach space without a copy of $`c_0`, every increment of a bounded symmetric
+series beyond a suitable time $`N` is small in probability. -/
 private theorem exists_forall_measure_le_norm_partialSum_sub_le_of_separable
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] E) (K : ℝ≥0), ¬AntilipschitzWith K T)
     {Z : ℕ → Ω → E} (hi : iIndepFun Z μ) (hZ : ∀ i, Measurable (Z i))
@@ -184,7 +188,7 @@ private theorem exists_forall_measure_le_norm_partialSum_sub_le_of_separable
   simp only [sub_zero, Y, hc] at hj
   exact lt_asymm (hlt (c j)) hj
 
-/-- **Hoffmann-Jørgensen–Kwapień in a separable Banach space.** -/
+/-- *Hoffmann-Jørgensen–Kwapień in a separable Banach space.* -/
 private theorem ae_exists_tendsto_partialSum_of_separable
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] E) (K : ℝ≥0), ¬AntilipschitzWith K T)
     {Z : ℕ → Ω → E} (hi : iIndepFun Z μ) (hZ : ∀ i, Measurable (Z i))
@@ -219,10 +223,11 @@ namespace ProbabilityTheory.iIndepFun
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] [MeasurableSpace E]
   [BorelSpace E] {Z : ℕ → Ω → E}
 
-/-- **Hoffmann-Jørgensen–Kwapień theorem.** In a real or complex Banach space containing no copy
-of `c₀`, that is admitting no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`, the partial
-sums of independent sign-symmetric a.e. strongly measurable summands that are almost surely
-bounded converge almost surely, to a strongly measurable limit. -/
+/-- *Hoffmann-Jørgensen–Kwapień theorem.* In a real or complex Banach space containing no copy of
+$`c_0`, that is admitting no bounded-below continuous linear map from
+$`C_0(\mathbb{N}, \mathbb{k})`, the partial sums of independent sign-symmetric a.e. strongly
+measurable summands that are almost surely bounded converge almost surely, to a strongly measurable
+limit. -/
 theorem exists_ae_tendsto_partialSum_of_ae_bounded (hi : iIndepFun Z μ)
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] E) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
@@ -267,8 +272,8 @@ theorem exists_ae_tendsto_partialSum_of_ae_bounded (hi : iIndepFun Z μ)
     hbV, hsum] with ω ⟨l, hl⟩ hω
   exact ⟨l, by simpa only [Function.comp_def, hω] using (continuous_subtypeVal.tendsto l).comp hl⟩
 
-/-- **Hoffmann-Jørgensen–Kwapień theorem, bounded in probability.** In a real or complex Banach
-space containing no copy of `c₀`, the partial sums of independent sign-symmetric a.e. strongly
+/-- *Hoffmann-Jørgensen–Kwapień theorem, bounded in probability.* In a real or complex Banach
+space containing no copy of $`c_0`, the partial sums of independent sign-symmetric a.e. strongly
 measurable summands that are bounded in probability converge almost surely, to a strongly
 measurable limit. -/
 theorem exists_ae_tendsto_partialSum_of_isBoundedInProbabilityAlong (hi : iIndepFun Z μ)
@@ -281,10 +286,10 @@ theorem exists_ae_tendsto_partialSum_of_isBoundedInProbabilityAlong (hi : iIndep
   hi.exists_ae_tendsto_partialSum_of_ae_bounded hX hZ hs
     ((hi.isBoundedInProbabilityAlong_partialSum_iff hZ le_rfl).1 hb)
 
-/-- **Moment bounds force convergence without `c₀`.** In a real or complex Banach space
-containing no copy of `c₀`, the partial sums of independent sign-symmetric a.e. strongly
+/-- *Moment bounds force convergence without $`c_0`.* In a real or complex Banach space
+containing no copy of $`c_0`, the partial sums of independent sign-symmetric a.e. strongly
 measurable summands with a uniform bound on a positive finite moment converge almost surely
-to a strongly measurable limit in `Lᵖ`, and they also converge to it in `Lᵖ`. -/
+to a strongly measurable limit in $`L^p`, and they also converge to it in $`L^p`. -/
 theorem exists_memLp_and_tendsto_eLpNorm_partialSum_sub_of_bounded (hi : iIndepFun Z μ)
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] E) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
@@ -310,11 +315,11 @@ namespace ProbabilityTheory.iIndepFun
 variable [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E] [MeasurableSpace E]
   [BorelSpace E] {r : ℕ → Ω → ℝ}
 
-/-- **Bounded symmetric series detect copies of `c₀`.** On a probability space carrying an
-independent Rademacher sequence `r`, a real or complex Banach space contains no copy of `c₀`,
-that is admits no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`, exactly when the partial
-sums of every independent sign-symmetric a.e. strongly measurable family that are almost surely
-bounded converge almost surely, to a strongly measurable limit. -/
+/-- *Bounded symmetric series detect copies of $`c_0`.* On a probability space carrying an
+independent Rademacher sequence {lean}`r`, a real or complex Banach space contains no copy of
+$`c_0`, that is admits no bounded-below continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`,
+exactly when the partial sums of every independent sign-symmetric a.e. strongly measurable family
+that are almost surely bounded converge almost surely, to a strongly measurable limit. -/
 theorem forall_exists_ae_tendsto_partialSum_iff_forall_not_antilipschitzWith
     (hri : iIndepFun r μ) (hr : ∀ i, HasLaw (r i) rademacherMeasure μ) :
     (∀ Z : ℕ → Ω → E, (∀ i, AEStronglyMeasurable (Z i) μ) → iIndepFun Z μ →

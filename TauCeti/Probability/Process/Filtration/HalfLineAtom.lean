@@ -8,24 +8,29 @@ module
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.Process.Filtration
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Collapse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half-line atom filtration
 
-For a step `δ`, level `-k ≤ 0` of `TauCeti.halfLineAtomFiltration δ` treats the interval
-`(0, k δ]` as a single atom and keeps all Borel sets of its complement, and the levels `n ≥ 0`
-are Borel, so the filtration generates the Borel σ-algebra. For `δ > 0` the atoms grow to the
-whole half-line `(0, ∞)` as `k → ∞`, so the tail σ-algebra only sees `(0, ∞)` as a whole and
-every tail event has Lebesgue measure `0` or `∞` on the half-line.
+For a step $`\delta`, level $`-k \le 0` of {forward_lean}`TauCeti.halfLineAtomFiltration δ` treats
+the interval $`(0, k \delta]` as a single atom and keeps all Borel sets of its complement, and the
+levels $`n \ge 0` are Borel, so the filtration generates the Borel σ-algebra. For $`\delta > 0` the
+atoms grow to the whole half-line $`(0, \infty)` as $`k \to \infty`, so the tail σ-algebra only sees
+$`(0, \infty)` as a whole and every tail event has Lebesgue measure $`0` or $`\infty` on the
+half-line.
 
 ## Main declarations
 
-* `TauCeti.halfLineAtomFiltration`: the filtration of the real line collapsing `(0, -n δ]` at
-  level `n`.
-* `TauCeti.iSup_halfLineAtomFiltration`: it generates the Borel σ-algebra.
-* `TauCeti.iInf_halfLineAtomFiltration`: for `δ > 0` its tail σ-algebra collapses `(0, ∞)`.
-* `TauCeti.measure_eq_zero_or_top_of_measurableSet_iInf_halfLineAtomFiltration`: for `δ > 0`
-  every tail event has Lebesgue measure `0` or `∞` on `(0, ∞)`.
+* {forward}`TauCeti.halfLineAtomFiltration`: the filtration of the real line collapsing
+  $`(0, -n \delta]` at level $`n`.
+* {forward}`TauCeti.iSup_halfLineAtomFiltration`: it generates the Borel σ-algebra.
+* {forward}`TauCeti.iInf_halfLineAtomFiltration`: for $`\delta > 0` its tail σ-algebra collapses
+  $`(0, \infty)`.
+* {forward}`TauCeti.measure_eq_zero_or_top_of_measurableSet_iInf_halfLineAtomFiltration`: for
+  $`\delta > 0` every tail event has Lebesgue measure $`0` or $`\infty` on $`(0, \infty)`.
 -/
 
 public section
@@ -35,23 +40,23 @@ open scoped ENNReal NNReal
 
 namespace TauCeti
 
-/-- The filtration of the real line, indexed by `ℤ`, whose level `n` collapses the interval
-`(0, -n δ]` to an atom and keeps every Borel set of its complement. Levels `n ≥ 0` are the Borel
-σ-algebra. For `δ > 0`, as `n → -∞` the atom grows to the whole half-line; for `δ = 0` every
-atom is empty and every level is the Borel σ-algebra. -/
+/-- The filtration of the real line, indexed by $`\mathbb{Z}`, whose level $`n` collapses the
+interval $`(0, -n \delta]` to an atom and keeps every Borel set of its complement. Levels $`n \ge 0`
+are the Borel σ-algebra. For $`\delta > 0`, as $`n \to -\infty` the atom grows to the whole
+half-line; for $`\delta = 0` every atom is empty and every level is the Borel σ-algebra. -/
 noncomputable def halfLineAtomFiltration (δ : ℝ≥0) :
     Filtration ℤ (inferInstance : MeasurableSpace ℝ) where
   seq n := MeasurableSpace.collapse (inferInstance : MeasurableSpace ℝ) (Ioc (0 : ℝ) (-n * δ))
   mono' _ _ hnm := MeasurableSpace.collapse_anti _ <| Ioc_subset_Ioc_right <| by gcongr
   le' _ := MeasurableSpace.collapse_le _ _
 
-/-- Level `n` of the half-line atom filtration collapses `(0, -n δ]`. -/
+/-- Level {lean}`n` of the half-line atom filtration collapses $`(0, -n \delta]`. -/
 theorem halfLineAtomFiltration_apply (δ : ℝ≥0) (n : ℤ) :
     halfLineAtomFiltration δ n =
       MeasurableSpace.collapse (inferInstance : MeasurableSpace ℝ) (Ioc (0 : ℝ) (-n * δ)) :=
   (rfl)
 
-/-- Levels `n ≥ 0` of the half-line atom filtration are the Borel σ-algebra. -/
+/-- Levels $`n \ge 0` of the half-line atom filtration are the Borel σ-algebra. -/
 @[simp]
 theorem halfLineAtomFiltration_of_nonneg (δ : ℝ≥0) {n : ℤ} (hn : 0 ≤ n) :
     halfLineAtomFiltration δ n = (inferInstance : MeasurableSpace ℝ) := by
@@ -65,8 +70,9 @@ theorem iSup_halfLineAtomFiltration (δ : ℝ≥0) :
   le_antisymm (iSup_le (halfLineAtomFiltration δ).le)
     (le_iSup_of_le 0 (halfLineAtomFiltration_of_nonneg δ le_rfl).ge)
 
-/-- For `δ > 0` the tail σ-algebra of the half-line atom filtration collapses the whole
-half-line `(0, ∞)`: its sets are the Borel sets that contain `(0, ∞)` or are disjoint from it. -/
+/-- For $`\delta > 0` the tail σ-algebra of the half-line atom filtration collapses the whole
+half-line $`(0, \infty)`: its sets are the Borel sets that contain $`(0, \infty)` or are disjoint
+from it. -/
 @[simp]
 theorem iInf_halfLineAtomFiltration {δ : ℝ≥0} (hδ : 0 < δ) :
     ⨅ n, halfLineAtomFiltration δ n =
@@ -82,8 +88,9 @@ theorem iInf_halfLineAtomFiltration {δ : ℝ≥0} (hδ : 0 < δ) :
   push_cast
   linarith
 
-/-- **The half-line is purely infinite for the tail.** For `δ > 0`, every event of the tail
-σ-algebra of the half-line atom filtration has Lebesgue measure `0` or `∞` on `(0, ∞)`. -/
+/-- *The half-line is purely infinite for the tail.* For $`\delta > 0`, every event of the tail
+σ-algebra of the half-line atom filtration has Lebesgue measure $`0` or $`\infty` on $`(0, \infty)`.
+-/
 theorem measure_eq_zero_or_top_of_measurableSet_iInf_halfLineAtomFiltration {δ : ℝ≥0}
     (hδ : 0 < δ) {A : Set ℝ} (hA : MeasurableSet[⨅ n, halfLineAtomFiltration δ n] A) :
     volume.restrict (Ioi 0) A = 0 ∨ volume.restrict (Ioi 0) A = ∞ := by

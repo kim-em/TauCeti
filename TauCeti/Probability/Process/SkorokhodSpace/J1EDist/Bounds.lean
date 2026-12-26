@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Process.SkorokhodSpace.J1EDist
 
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantitative bounds for the Ethier–Kurtz J1 distance
@@ -20,12 +23,12 @@ The final estimate chooses a J1 radius with prescribed clock log-slope and align
 
 ## Main declarations
 
-* `TauCeti.Cadlag.stoppedEDist_le_of_uIcc_edist_le`: bounds a stopped distance by two endpoint
-  errors and an aligned-state error.
-* `TauCeti.Cadlag.iSup_edist_le_of_lintegral_stoppedEDist_lt`: bounds the aligned-state discrepancy
-  on a bounded horizon using the exact exponential tail mass.
-* `TauCeti.Cadlag.exists_pos_forall_j1EDist_lt_exists_logSlope_lt_iSup_edist_le`: supplies a J1
-  radius yielding a clock with small log-slope and small aligned-state error through a horizon.
+* {forward}`TauCeti.Cadlag.stoppedEDist_le_of_uIcc_edist_le`: bounds a stopped distance by two
+  endpoint errors and an aligned-state error.
+* {forward}`TauCeti.Cadlag.iSup_edist_le_of_lintegral_stoppedEDist_lt`: bounds the aligned-state
+  discrepancy on a bounded horizon using the exact exponential tail mass.
+* {forward}`TauCeti.Cadlag.exists_pos_forall_j1EDist_lt_exists_logSlope_lt_iSup_edist_le`: supplies
+  a J1 radius yielding a clock with small log-slope and small aligned-state error through a horizon.
 -/
 
 public section
@@ -37,8 +40,8 @@ namespace TauCeti.Cadlag
 
 variable {E : Type*}
 
-/-- Bound a stopped distance by two endpoint errors on `uIcc u (clock.symm u)` and the aligned-state
-error up to `clock.symm u`. -/
+/-- Bound a stopped distance by two endpoint errors on {lean}`uIcc u (clock.symm u)` and the
+aligned-state error up to {lean}`clock.symm u`. -/
 theorem stoppedEDist_le_of_uIcc_edist_le [PseudoEMetricSpace E]
     {x y : Cadlag E} {clock : ℝ≥0 ≃o ℝ≥0} {u : ℝ≥0} {c d : ℝ≥0∞}
     (hy : ∀ r ∈ uIcc u (clock.symm u), edist (y r) (y u) ≤ c)
@@ -82,8 +85,8 @@ theorem stoppedEDist_le_of_uIcc_edist_le [PseudoEMetricSpace E]
     _ = c + c + d := (add_assoc _ _ _).symm
 
 /-- If the exponentially weighted stopped-distance integral is strictly below the tail mass from
-`A` times `min 1 ε`, then the aligned-state discrepancy is at most `ε` through any horizon `T ≤ A`
-whose image under the clock is also at most `A`. -/
+{lean}`A` times {lean}`min 1 ε`, then the aligned-state discrepancy is at most {lean}`ε` through any
+horizon $`T \le A` whose image under the clock is also at most {lean}`A`. -/
 theorem iSup_edist_le_of_lintegral_stoppedEDist_lt [PseudoEMetricSpace E]
     {x y : Cadlag E} {clock : ℝ≥0 ≃o ℝ≥0} {T A : ℝ≥0} {ε : ℝ≥0∞}
     (hTA : T ≤ A) (hclock : clock T ≤ A)
@@ -129,9 +132,9 @@ theorem iSup_edist_le_of_lintegral_stoppedEDist_lt [PseudoEMetricSpace E]
   · rw [edist_comm]
     exact he.le.trans (min_le_right 1 ε)
 
-/-- For every horizon `T` and positive error `ε`, there is a positive J1 radius `δ` such that,
-whenever `j1EDist x y < δ`, some clock has log-slope below `ε` and aligns `x` with `y` to within
-`ε` throughout `Iic T`. -/
+/-- For every horizon {lean}`T` and positive error {lean}`ε`, there is a positive J1 radius
+$`\delta` such that, whenever $`\operatorname{j1EDist}(x, y) < \delta`, some clock has log-slope
+below {lean}`ε` and aligns $`x` with $`y` to within {lean}`ε` throughout {lean}`Iic T`. -/
 theorem exists_pos_forall_j1EDist_lt_exists_logSlope_lt_iSup_edist_le [PseudoEMetricSpace E]
     (T : ℝ≥0) {ε : ℝ≥0∞} (hε : 0 < ε) : ∃ δ > (0 : ℝ≥0∞), ∀ x y : Cadlag E,
       j1EDist x y < δ → ∃ l : ℝ≥0 ≃o ℝ≥0, l.logSlope < ε ∧

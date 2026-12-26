@@ -8,52 +8,64 @@ module
 public import TauCeti.Probability.RandomMatrix.SpectralMoment.Second
 public import TauCeti.Probability.RandomMatrix.SpectralMoment.Variance
 import Mathlib.Analysis.PSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure convergence of Wigner spectral moments
 
-Summability of `∑ (n + 1)⁻²` applied to the `O((n + 1)⁻²)` variance bounds gives almost-sure
-convergence of empirical spectral moment fluctuations to zero via the Borel--Cantelli lemma
-(`ae_tendsto_sub_integral_of_summable_variance`).
+Summability of $`\sum (n + 1)^{-2}` applied to the $`O((n + 1)^{-2})` variance bounds gives
+almost-sure convergence of empirical spectral moment fluctuations to zero via the Borel--Cantelli
+lemma
+({name (full := TauCeti.Probability.ae_tendsto_sub_integral_of_summable_variance)}`ae_tendsto_sub_integral_of_summable_variance`).
 
 For the second empirical spectral moment, only pairwise independence of squared coordinate norms
 with uniformly bounded variances is needed, with no independence between matrices of different
 sizes. For unit off-diagonal second absolute moments and a common diagonal second moment, the mean
 tends to one, so the second empirical spectral moment tends almost surely to one.
 
-For general order `k`, under independent entries in `L^(2k)` for both entry families with centered
-off-diagonal coordinates and uniformly bounded `2k`-th absolute moments, the `O((n + 1)⁻²)`
-variance bound from `TauCeti.Probability.RandomMatrix.SpectralMoment.Variance` gives almost-sure
-vanishing of the fluctuations of the `k`-th empirical spectral moment (including for sequences of
-corner arrays with no independence assumed across matrix sizes). Combined with the general
-expected-moment convergence in `TauCeti.Probability.RandomMatrix.SpectralMoment.Expected`, the
-`k`-th empirical spectral moment converges almost surely to `∫ x, x ^ k ∂semicircleReal 0 s`
-(requiring common off-diagonal second absolute moment `s` only when `k` is positive and even,
-and in particular specializing directly to zero for odd orders `2m + 1`). When both entry families
-lie in `L^(2k)` with uniformly bounded `2k`-th absolute moments at every order `k`, the
-fluctuations vanish almost surely simultaneously for all orders on a single full-measure event (and,
-under common off-diagonal second absolute moment `s`, all `k`-th empirical spectral moments
-simultaneously converge almost surely to `∫ x, x ^ k ∂semicircleReal 0 s`).
+For general order $`k`, under independent entries in $`L^{2k}` for both entry families with centered
+off-diagonal coordinates and uniformly bounded $`2k`-th absolute moments, the $`O((n + 1)^{-2})`
+variance bound from {module}`TauCeti.Probability.RandomMatrix.SpectralMoment.Variance` gives
+almost-sure vanishing of the fluctuations of the $`k`-th empirical spectral moment (including for
+sequences of corner arrays with no independence assumed across matrix sizes). Combined with the
+general expected-moment convergence in
+{module}`TauCeti.Probability.RandomMatrix.SpectralMoment.Expected`, the $`k`-th empirical spectral
+moment converges almost surely to
+{forward_lean (ns := TauCeti.Probability)}`∫ x, x ^ k ∂semicircleReal 0 s` (requiring common
+off-diagonal second absolute moment $`s` only when $`k` is positive and even, and in particular
+specializing directly to zero for odd orders $`2m + 1`). When both entry families lie in $`L^{2k}`
+with uniformly bounded $`2k`-th absolute moments at every order $`k`, the fluctuations vanish almost
+surely simultaneously for all orders on a single full-measure event (and, under common off-diagonal
+second absolute moment $`s`, all $`k`-th empirical spectral moments simultaneously converge almost
+surely to {forward_lean (ns := TauCeti.Probability)}`∫ x, x ^ k ∂semicircleReal 0 s`).
 
 ## Main results
 
-* `ae_tendsto_second_spectralMoment_sub_mean` and `ae_tendsto_second_spectralMoment`: almost-sure
-  concentration and convergence to one of the second empirical spectral moment under pairwise
-  independence of squared coordinate norms.
-* `ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_of_seq`,
-  `ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean`, and
-  `ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean`: almost-sure vanishing of
-  empirical spectral moment fluctuations of general order via Borel--Cantelli.
-* `ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_of_seq`,
-  `ae_tendsto_integral_pow_spectralMeasure_wignerMatrix`, and
-  `ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix`: almost-sure convergence of
-  empirical spectral moments of every order `k` to `∫ x, x ^ k ∂semicircleReal 0 s`.
+* {forward (full := TauCeti.Probability.ae_tendsto_second_spectralMoment_sub_mean)}`ae_tendsto_second_spectralMoment_sub_mean`
+  and
+  {forward (full := TauCeti.Probability.ae_tendsto_second_spectralMoment)}`ae_tendsto_second_spectralMoment`:
+  almost-sure concentration and convergence to one of the second empirical spectral moment under
+  pairwise independence of squared coordinate norms.
+* {forward (full := TauCeti.Probability.ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_of_seq)}`ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_of_seq`,
+  {forward (full := TauCeti.Probability.ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean)}`ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean`,
+  and
+  {forward (full := TauCeti.Probability.ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean)}`ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean`:
+  almost-sure vanishing of empirical spectral moment fluctuations of general order via
+  Borel--Cantelli.
+* {forward (full := TauCeti.Probability.ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_of_seq)}`ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_of_seq`,
+  {forward (full := TauCeti.Probability.ae_tendsto_integral_pow_spectralMeasure_wignerMatrix)}`ae_tendsto_integral_pow_spectralMeasure_wignerMatrix`,
+  and
+  {forward (full := TauCeti.Probability.ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix)}`ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix`:
+  almost-sure convergence of empirical spectral moments of every order $`k` to
+  {forward_lean (ns := TauCeti.Probability)}`∫ x, x ^ k ∂semicircleReal 0 s`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §2.1, §2.1.4 Lemma 2.1.7.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.3.4.
 -/
 
@@ -156,11 +168,11 @@ section Seq
 
 variable {ξ : ℕ → StrictUpper → Ω → ℂ} {η : ℕ → ℕ → Ω → ℝ} {k : ℕ} {B : ℝ}
 
-/-- **Almost-sure vanishing of empirical spectral moment fluctuations for a sequence of arrays.**
-With no independence assumed across `n`, under independent corner entries with both diagonal and
-strictly upper-triangular entry families lying in `L^(2k)` with `2k`-th absolute moments uniformly
-bounded by `B`, and centered off-diagonal coordinates, the `k`-th empirical spectral moment minus
-its expectation converges almost surely to zero as `n → ∞`. -/
+/-- *Almost-sure vanishing of empirical spectral moment fluctuations for a sequence of arrays.* With
+no independence assumed across $`n`, under independent corner entries with both diagonal and
+strictly upper-triangular entry families lying in $`L^{2k}` with $`2k`-th absolute moments uniformly
+bounded by {lean}`B`, and centered off-diagonal coordinates, the {lean}`k`-th empirical spectral
+moment minus its expectation converges almost surely to zero as $`n \to \infty`. -/
 theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_of_seq
     (hindep : ∀ n, iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n + 1} ⊕ {i : ℕ // i < n + 1} ↦
@@ -195,12 +207,12 @@ theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_of_seq
         (hindep n) (hξzero n) (hξp n) (hηp n) (hξ n) (hη n)) hs
   exact ae_tendsto_sub_integral_of_summable_variance hmem hvar
 
-/-- **Almost-sure convergence of empirical spectral moments for a sequence of Wigner arrays.**
-With no independence assumed across `n`, under corner-local independence, both diagonal and
-strictly upper-triangular entry families lying in `L^(2k)` in each corner with uniformly bounded
-`2k`-th absolute moment integrals, and centered off-diagonal coordinates (with common second
-absolute moment `s` when `k` is positive and even), the `k`-th empirical spectral moment converges
-almost surely to `∫ x, x ^ k ∂semicircleReal 0 s`. -/
+/-- *Almost-sure convergence of empirical spectral moments for a sequence of Wigner arrays.* With no
+independence assumed across $`n`, under corner-local independence, both diagonal and strictly
+upper-triangular entry families lying in $`L^{2k}` in each corner with uniformly bounded $`2k`-th
+absolute moment integrals, and centered off-diagonal coordinates (with common second absolute moment
+{lean}`s` when {lean}`k` is positive and even), the {lean}`k`-th empirical spectral moment converges
+almost surely to {lean}`∫ x, x ^ k ∂semicircleReal 0 s`. -/
 theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_of_seq {s : ℝ≥0}
     (hindep : ∀ n, iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n + 1} ⊕ {i : ℕ // i < n + 1} ↦
@@ -226,10 +238,10 @@ end Seq
 
 variable {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- **Almost-sure vanishing of empirical spectral moment fluctuations.** If the entries of the
-Wigner array are independent, in `L^(2k)`, have centered off-diagonal coordinates, and have `2k`-th
-absolute moments uniformly bounded by `B`, then the `k`-th empirical spectral moment minus its
-expectation converges almost surely to zero as `n → ∞`. -/
+/-- *Almost-sure vanishing of empirical spectral moment fluctuations.* If the entries of the Wigner
+array are independent, in $`L^{2k}`, have centered off-diagonal coordinates, and have $`2k`-th
+absolute moments uniformly bounded by {lean}`B`, then the {lean}`k`-th empirical spectral moment
+minus its expectation converges almost surely to zero as $`n \to \infty`. -/
 theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean
     (hindep : iIndepFun (fun idx : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) idx) P)
     (hξzero : ∀ ij, ∫ ω, ξ ij ω ∂P = 0)
@@ -249,10 +261,10 @@ theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean
     (fun _ ij _ ↦ hξzero ij) (fun _ ij _ ↦ hξp ij) (fun _ i _ ↦ hηp i)
     (fun _ ij _ ↦ hξ ij) (fun _ i _ ↦ hη i)
 
-/-- **Simultaneous almost-sure vanishing of all empirical spectral moment fluctuations.** When every
-even moment order `2k` of the independent entries with centered off-diagonal coordinates is
-uniformly bounded across the array by `B k`, on a single full-measure event the fluctuations of all
-empirical spectral moments around their expectations vanish as `n → ∞`. -/
+/-- *Simultaneous almost-sure vanishing of all empirical spectral moment fluctuations.* When every
+even moment order $`2k` of the independent entries with centered off-diagonal coordinates is
+uniformly bounded across the array by $`B(k)`, on a single full-measure event the fluctuations of
+all empirical spectral moments around their expectations vanish as $`n \to \infty`. -/
 theorem ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean
     (hindep : iIndepFun (fun idx : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) idx) P)
     (hξzero : ∀ ij, ∫ ω, ξ ij ω ∂P = 0)
@@ -270,11 +282,11 @@ theorem ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean
   ae_all_iff.2 fun k ↦ ae_tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean
     hindep hξzero (hξp k) (hηp k) (hξ k) (hη k)
 
-/-- **Almost-sure convergence of empirical spectral moments for an infinite Wigner array.** Under
-independent entries, both diagonal and strictly upper-triangular entry families lying in `L^(2k)`
-with uniformly bounded `2k`-th absolute moment integrals, and centered off-diagonal entries (with
-common second absolute moment `s` when `k` is positive and even), the `k`-th empirical spectral
-moment converges almost surely to `∫ x, x ^ k ∂semicircleReal 0 s`. -/
+/-- *Almost-sure convergence of empirical spectral moments for an infinite Wigner array.* Under
+independent entries, both diagonal and strictly upper-triangular entry families lying in $`L^{2k}`
+with uniformly bounded $`2k`-th absolute moment integrals, and centered off-diagonal entries (with
+common second absolute moment {lean}`s` when {lean}`k` is positive and even), the {lean}`k`-th
+empirical spectral moment converges almost surely to {lean}`∫ x, x ^ k ∂semicircleReal 0 s`. -/
 theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix
     {k : ℕ} {B : ℝ} {s : ℝ≥0}
     (hindep : iIndepFun (fun r : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) r) P)
@@ -292,11 +304,11 @@ theorem ae_tendsto_integral_pow_spectralMeasure_wignerMatrix
     (fun _ ij _ ↦ hξzero ij) (fun hk heven _ ij _ ↦ hξsq hk heven ij)
     (fun _ ij _ ↦ hξp ij) (fun _ i _ ↦ hηp i) (fun _ ij _ ↦ hξ ij) (fun _ i _ ↦ hη i)
 
-/-- **Simultaneous almost-sure convergence of all empirical spectral moments.** When the entries are
-independent, both entry families lie in `L^(2k)` with `2k`-th absolute moment integrals uniformly
-bounded by `B k` at every order `k`, and the off-diagonal entries are centered with common second
-absolute moment `s`, on a single full-measure event every `k`-th empirical spectral moment converges
-to `∫ x, x ^ k ∂semicircleReal 0 s`. -/
+/-- *Simultaneous almost-sure convergence of all empirical spectral moments.* When the entries are
+independent, both entry families lie in $`L^{2k}` with $`2k`-th absolute moment integrals uniformly
+bounded by $`B(k)` at every order $`k`, and the off-diagonal entries are centered with common second
+absolute moment {lean}`s`, on a single full-measure event every $`k`-th empirical spectral moment
+converges to {forward_lean}`∫ x, x ^ k ∂semicircleReal 0 s`. -/
 theorem ae_forall_tendsto_integral_pow_spectralMeasure_wignerMatrix
     {B : ℕ → ℝ} {s : ℝ≥0}
     (hindep : iIndepFun (fun r : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) r) P)

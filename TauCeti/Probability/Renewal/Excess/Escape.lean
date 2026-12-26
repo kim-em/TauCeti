@@ -11,6 +11,8 @@ import TauCeti.Analysis.SpecificLimits.LatticeIncrements
 import TauCeti.MeasureTheory.Integral.Lebesgue.Support
 import TauCeti.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Excess escape from vanishing renewal increments and infinite mean
 
@@ -20,17 +22,17 @@ positive grid: monotonicity extends this input to all real observation times and
 all bounded windows.
 
 Combining this transfer with the vanishing fixed-window renewal increments for
-infinite-mean interarrival laws (`TauCeti.Probability.Renewal.InfiniteMean`) gives
-unconditional excess-life escape: whenever `∫⁻ u, u ∂F = ∞`, regardless of whether
-`F` is lattice or nonlattice, `P(E_t ≤ x) → 0` and `P(x < E_t) → 1` for every finite
-threshold `x` as `t → ∞` through all nonnegative real observation times. Genuine
+infinite-mean interarrival laws ({module}`TauCeti.Probability.Renewal.InfiniteMean`) gives
+unconditional excess-life escape: whenever $`\int u \, dF(u) = \infty`, regardless of whether
+$`F` is lattice or nonlattice, $`P(E_t \le x) \to 0` and $`P(x < E_t) \to 1` for every finite
+threshold $`x` as $`t \to \infty` through all nonnegative real observation times. Genuine
 atoms at zero are allowed throughout.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI.
-* V. Tassion, *Applied Stochastic Processes*, ETH Zürich lecture notes (2025), Chapter 6.
+* V. Tassion, _Applied Stochastic Processes_, ETH Zürich lecture notes (2025), Chapter 6.
 -/
 
 public section
@@ -42,10 +44,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0}
 
-/-- For i.i.d. nonnegative increments with `P {ω | T 0 ω = 0} < 1`, if the renewal-function
-increment over a window of length `x` tends to zero, then the probability of an excess at most `x`
-tends to zero. No finite-mean or strict increment-measurability assumption is needed, and genuine
-zero-time arrivals are allowed. -/
+/-- For i.i.d. nonnegative increments with {lean}`P {ω | T 0 ω = 0} < 1`, if the renewal-function
+increment over a window of length {lean}`x` tends to zero, then the probability of an excess at most
+{lean}`x` tends to zero. No finite-mean or strict increment-measurability assumption is needed, and
+genuine zero-time arrivals are allowed. -/
 theorem tendsto_measureReal_renewalExcess_le_of_tendsto_renewalFunction_sub
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hzero : P {ω | T 0 ω = 0} < 1) (x : ℝ≥0)
@@ -57,10 +59,10 @@ theorem tendsto_measureReal_renewalExcess_le_of_tendsto_renewalFunction_sub
   exact squeeze_zero (fun _ ↦ measureReal_nonneg)
     (fun t ↦ measureReal_renewalExcess_le_le_renewalFunction_sub hindep hid hF t x) hlim
 
-/-- For i.i.d. nonnegative increments with `P {ω | T 0 ω = 0} < 1`, vanishing successive renewal
-increments on one positive grid imply excess escape at all real observation times, for every
-bounded excess threshold. The increment hypothesis is exactly the zero-rate lattice Blackwell
-limit. -/
+/-- For i.i.d. nonnegative increments with {lean}`P {ω | T 0 ω = 0} < 1`, vanishing successive
+renewal increments on one positive grid imply excess escape at all real observation times, for every
+bounded excess threshold. The increment hypothesis is exactly the zero-rate lattice Blackwell limit.
+-/
 theorem tendsto_measureReal_renewalExcess_le_of_tendsto_renewalFunction_sub_lattice
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hzero : P {ω | T 0 ω = 0} < 1) {a : ℝ≥0} (ha : 0 < a)
@@ -75,9 +77,9 @@ theorem tendsto_measureReal_renewalExcess_le_of_tendsto_renewalFunction_sub_latt
     (((P.map (T 0)).monotone_toReal_renewalFunction hF).tendsto_sub_add_of_tendsto_sub_lattice
       ha hlim x)
 
-/-- **Infinite-mean excess-life escape.** For i.i.d. nonnegative increments of infinite
-extended mean, lattice or nonlattice, the probability that the excess life is at most `x`
-tends to zero as `t → ∞` through all nonnegative real observation times. -/
+/-- *Infinite-mean excess-life escape.* For i.i.d. nonnegative increments of infinite
+extended mean, lattice or nonlattice, the probability that the excess life is at most {lean}`x`
+tends to zero as $`t \to \infty` through all nonnegative real observation times. -/
 theorem tendsto_measureReal_renewalExcess_le_of_mean_eq_top
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hmean : (∫⁻ u, (u : ℝ≥0∞) ∂P.map (T 0)) = ∞) (x : ℝ≥0) :
@@ -91,9 +93,9 @@ theorem tendsto_measureReal_renewalExcess_le_of_mean_eq_top
     hindep hid hzero x
     ((P.map (T 0)).tendsto_renewalFunction_add_sub_of_mean_eq_top hmean x)
 
-/-- **Infinite-mean excess-tail escape.** For i.i.d. nonnegative increments of infinite
+/-- *Infinite-mean excess-tail escape.* For i.i.d. nonnegative increments of infinite
 extended mean, lattice or nonlattice, the probability that the excess life exceeds any
-fixed bound `x` tends to one as `t → ∞`. -/
+fixed bound {lean}`x` tends to one as $`t \to \infty`. -/
 theorem tendsto_measureReal_lt_renewalExcess_of_mean_eq_top
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hmean : (∫⁻ u, (u : ℝ≥0∞) ∂P.map (T 0)) = ∞) (x : ℝ≥0) :

@@ -12,6 +12,9 @@ public import TauCeti.Probability.Process.SkorokhodSpace.MaxJump
 import TauCeti.Probability.Process.SkorokhodSpace.Evaluation
 import TauCeti.Probability.Process.SkorokhodSpace.LogConvergence
 import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # J1 continuity of running suprema and largest jumps
@@ -21,20 +24,22 @@ continuous mapping theorem transfers J1 convergence in law to running suprema. T
 functionals are continuous at every path continuous at that time, the hypothesis of the
 almost-everywhere form of the continuous mapping theorem.
 
-The largest jump and its continuity in the horizon are in `MaxJump`; the running supremum and the
-continuity of the path `x.runningSup` are in `RunningSup`.
+The largest jump and its continuity in the horizon are in
+{module}`TauCeti.Probability.Process.SkorokhodSpace.MaxJump`; the running supremum and the
+continuity of the path $`\operatorname{runningSup}(x)` are in
+{module}`TauCeti.Probability.Process.SkorokhodSpace.RunningSup`.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.continuous_runningSup`: J1-continuity of the running supremum.
-* `TauCeti.Cadlag.continuousAt_runningSup_apply`: continuity of the running supremum at a fixed
-  time.
-* `TauCeti.Cadlag.continuousAt_maxJump_apply`: continuity of the largest jump at a fixed time as
-  a functional on paths.
+* {forward}`TauCeti.Cadlag.continuous_runningSup`: J1-continuity of the running supremum.
+* {forward}`TauCeti.Cadlag.continuousAt_runningSup_apply`: continuity of the running supremum at a
+  fixed time.
+* {forward}`TauCeti.Cadlag.continuousAt_maxJump_apply`: continuity of the largest jump at a fixed
+  time as a functional on paths.
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley, 1999, Example 12.1,
+* P. Billingsley, _Convergence of Probability Measures_, 2nd ed., Wiley, 1999, Example 12.1,
   p. 125, whose route to J1-continuity of the largest jump is followed here.
 -/
 
@@ -63,15 +68,15 @@ theorem continuous_runningSup : Continuous (runningSup : Cadlag ℝ → Cadlag �
     (iSup₂_le fun s (hs : s ≤ t) ↦ le_iSup₂_of_le s (hs.trans ht)
       (by rw [timeChange_apply, id_eq]))
 
-/-- Evaluation of the running supremum at `t` is J1-continuous at every path continuous at
-`t`. -/
+/-- Evaluation of the running supremum at {lean}`t` is J1-continuous at every path continuous at
+{lean}`t`. -/
 theorem continuousAt_runningSup_apply {x : Cadlag ℝ} {t : ℝ≥0} (hx : ContinuousAt x t) :
     ContinuousAt (fun y : Cadlag ℝ ↦ y.runningSup t) x := by
   have heval : ContinuousAt (fun z : Cadlag ℝ ↦ z t) x.runningSup :=
     continuousAt_eval_iff.2 (continuousAt_runningSup hx)
   simpa only [Function.comp_def] using heval.comp continuous_runningSup.continuousAt
 
-/-- The largest jump up to `t` is J1-continuous at every path continuous at `t`. -/
+/-- The largest jump up to {lean}`t` is J1-continuous at every path continuous at {lean}`t`. -/
 theorem continuousAt_maxJump_apply {E : Type*} [PseudoMetricSpace E]
     {x : Cadlag E} {t : ℝ≥0} (hx : ContinuousAt x t) :
     ContinuousAt (fun y : Cadlag E ↦ y.maxJump t) x := by

@@ -7,23 +7,25 @@ module
 
 public import TauCeti.Probability.PointProcess.OccurrenceTime.Reconstruction
 
+set_option doc.verso true
+
 /-!
 # Counts at occurrence times
 
-For a locally finite counting measure, at most `n` occurrences strictly precede
-occurrence `n`. If its location has multiplicity at most one, the cumulative count
-there is exactly `n + 1`, and the next occurrence is strictly later (possibly infinite).
+For a locally finite counting measure, at most $`n` occurrences strictly precede
+occurrence $`n`. If its location has multiplicity at most one, the cumulative count
+there is exactly $`n + 1`, and the next occurrence is strictly later (possibly infinite).
 Only simplicity at the selected location is required; earlier multiple points are allowed.
 
-Consequently an observation window `(T_n, b]` after a simple finite occurrence is empty
-exactly when the next occurrence is strictly after `b`. This is the pathwise link between
+Consequently an observation window $`(T_n, b]` after a simple finite occurrence is empty
+exactly when the next occurrence is strictly after $`b`. This is the pathwise link between
 waiting-time survival events and increments of a counting process.
 Finite configurations, an occurrence at zero, and zero observation durations are included.
 No value obtained by converting an infinite occurrence time to a finite time is used.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge
   University Press, 2018, Chapter 7, Theorem 7.2.
 -/
 
@@ -36,7 +38,7 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ≥0} [IsLocallyFiniteMeasure μ] {n : ℕ}
 
-/-- At most `n` occurrences strictly precede the finite occurrence with index `n`,
+/-- At most {lean}`n` occurrences strictly precede the finite occurrence with index {lean}`n`,
 even if that occurrence has multiplicity greater than one. -/
 theorem IsIntegerValued.apply_Iio_toNNReal_occurrenceTime_le (hμ : μ.IsIntegerValued)
     (hn : μ.occurrenceTime n ≠ ∞) :

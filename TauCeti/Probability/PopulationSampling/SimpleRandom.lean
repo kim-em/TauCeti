@@ -15,6 +15,9 @@ import TauCeti.Algebra.BigOperators.Finset.Powerset
 import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Probability.Distributions.Uniform.Finite.Inclusion
 import TauCeti.Probability.PopulationSampling.Reindex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The design and moments of simple random sampling without replacement
@@ -27,18 +30,20 @@ measure, expectation of a finset, covariance, and variance.
 
 ## Main results
 
-* `TauCeti.Probability.map_sampleImage_sampleWithoutReplacement_dirac_id`: the image-set law.
-* `Finset.integral_expect_uniformOn_powersetCard`: sample-mean unbiasedness.
-* `Finset.covariance_expect_uniformOn_powersetCard` and
-  `Finset.variance_expect_uniformOn_powersetCard`: exact moments.
+* {forward}`TauCeti.Probability.map_sampleImage_sampleWithoutReplacement_dirac_id`: the image-set
+  law.
+* {forward}`Finset.integral_expect_uniformOn_powersetCard`: sample-mean unbiasedness.
+* {forward}`Finset.covariance_expect_uniformOn_powersetCard` and
+  {forward}`Finset.variance_expect_uniformOn_powersetCard`: exact moments.
 
 ## References
 
-The finite-sum arguments are adapted from Colin Defant and contributors,
-[Axiom Math CycleCutoff, SampleSumMean](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumMean.lean#L58-L100)
-and [SampleSumVariance](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumVariance.lean#L95-L151).
-The arguments use Tau Ceti's uniform measure on subsets and extend to arbitrary finite
-supports and to the covariance of two observables.
+The finite-sum arguments are adapted from Colin Defant and contributors, [Axiom Math CycleCutoff,
+SampleSumMean](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumMean.lean#L58-L100)
+and
+[SampleSumVariance](https://github.com/AxiomMath/CycleCutoff/blob/4e849131d4de455192aaae9ef510b90a1e81fb2b/CycleCutoff/FiniteProbability/SampleSumVariance.lean#L95-L151).
+The arguments use Tau Ceti's uniform measure on subsets and extend to arbitrary finite supports and
+to the covariance of two observables.
 -/
 
 public section

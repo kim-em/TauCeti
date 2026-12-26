@@ -18,6 +18,9 @@ import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Probability.RandomMatrix.SampleCovariance.MarchenkoPastur
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.NonBacktracking
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Truncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower edge of a sample covariance matrix
@@ -31,20 +34,20 @@ bound once the walk blocks of the normalized truncated data have controlled grow
 Above aspect ratio one, applying the estimate to the adjoint yields a bound for the
 positive eigenvalues. The rank bound accounts for the remaining zero eigenvalues.
 
-Under a finite fourth moment, truncating the entries at `n ^ (1 / 3)` makes the normalized
-entries `O(n ^ (-1 / 6))`, which is `o(1 / log (n + 1) ^ 2)`. The almost-sure bound
-`TauCeti.Probability.ae_eventually_l2_opNorm_toBlocks₁₁_nonbacktrackingPow_lt` on the walk blocks
-then supplies the required growth, so the limits hold without further hypotheses.
+Under a finite fourth moment, truncating the entries at $`n^{1 / 3}` makes the normalized entries
+$`O(n^{-1 / 6})`, which is $`o(1 / \log (n + 1)^2)`. The almost-sure bound
+{name}`TauCeti.Probability.ae_eventually_l2_opNorm_toBlocks₁₁_nonbacktrackingPow_lt` on the walk
+blocks then supplies the required growth, so the limits hold without further hypotheses.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance`: for
-  `0 < y ≤ 1` the least eigenvalue tends to `(1 - √y)²` almost surely.
-* `TauCeti.Probability.ae_tendsto_sInf_pos_eigenvalues₀_sampleCovariance`: for `y > 1` the least
-  eigenvalue is eventually zero and the least positive eigenvalue tends to `(√y - 1)²` almost
-  surely.
-* `TauCeti.Probability.ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance_of_ratio_one`: for
-  `y = 1` the least eigenvalue tends to zero under a finite second moment.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance`: for
+  $`0 < y \le 1` the least eigenvalue tends to $`(1 - \sqrt{y})^2` almost surely.
+* {forward}`TauCeti.Probability.ae_tendsto_sInf_pos_eigenvalues₀_sampleCovariance`: for $`y > 1` the
+  least eigenvalue is eventually zero and the least positive eigenvalue tends to $`(\sqrt{y} - 1)^2`
+  almost surely.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance_of_ratio_one`:
+  for $`y = 1` the least eigenvalue tends to zero under a finite second moment.
 
 ## References
 
@@ -139,9 +142,9 @@ theorem ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance_of_ratio_one
     exact ((posSemidef_sampleCovariance X).eigenvalues₀_eq_zero_of_rank_le hrank _
       (by simpa only [Fintype.card_fin] using Nat.le_sub_one_of_lt hn)).symm
 
-/-- A sharp almost-sure bound `(2 * l + 1) * max √y (√y)⁻¹ * √y ^ l` on the row blocks of the
-non-backtracking walk matrices gives the growth bound `C * (l + 1) * √y ^ l` asked for by the
-non-backtracking estimate, with `C = 2 * max √y (√y)⁻¹ + 1`. -/
+/-- A sharp almost-sure bound {forward_lean}`(2 * l + 1) * max √y (√y)⁻¹ * √y ^ l` on the row blocks
+of the non-backtracking walk matrices gives the growth bound $`C \cdot (l + 1) \cdot \sqrt{y}^l`
+asked for by the non-backtracking estimate, with {forward_lean}`C = 2 * max √y (√y)⁻¹ + 1`. -/
 private theorem exists_forall_eventually_le_of_forall_lt {y : ℝ} (hy : 0 < y) {T : ℕ → ℕ → ℝ}
     (h : ∀ l : ℕ, ∀ r > (2 * l + 1) * max √y (√y)⁻¹ * √y ^ l, ∀ᶠ n in atTop, T l n < r) :
     ∃ (C : ℝ) (d : ℕ), ∀ l : ℕ, ∀ᶠ n in atTop, T l n ≤ C * ((l : ℝ) + 1) ^ d * √y ^ l := by
@@ -152,8 +155,8 @@ private theorem exists_forall_eventually_le_of_forall_lt {y : ℝ} (hy : 0 < y) 
   exact mul_lt_mul_of_pos_right (by nlinarith [l.cast_nonneg (α := ℝ)])
     (pow_pos (Real.sqrt_pos.2 hy) l)
 
-/-- With truncation radius `n ^ (1 / 3)`, the bound `2 * n ^ (1 / 3) / √n` on the normalized
-truncated entries is `o(1 / log (n + 1) ^ 2)`. -/
+/-- With truncation radius $`n^{1 / 3}`, the bound $`2 \cdot n^{1 / 3} / \sqrt{n}` on the normalized
+truncated entries is $`o(1 / \log (n + 1)^2)`. -/
 private theorem tendsto_log_sq_mul_inv_sqrt_mul_rpow :
     Tendsto (fun n : ℕ ↦ Real.log (n + 1) ^ 2 *
       ((√(n : ℝ))⁻¹ * (2 * (((n : ℝ≥0) ^ (1 / 3 : ℝ) : ℝ≥0) : ℝ)))) atTop (𝓝 0) := by
@@ -183,8 +186,8 @@ private theorem tendsto_log_sq_mul_inv_sqrt_mul_rpow :
     _ = _ := by rw [← hpow]; ring
 
 omit [∀ n, NeZero (p n)] in
-/-- After an isometry `g` of `ℂ`, a centered truncation of an entry of unit second absolute
-moment, scaled by `c`, has second absolute moment at most `c ^ 2`. -/
+/-- After an isometry {lean}`g` of $`\mathbb{C}`, a centered truncation of an entry of unit second
+absolute moment, scaled by {lean}`c`, has second absolute moment at most $`c^2`. -/
 private theorem integral_norm_smul_comp_centeredTruncation_sq_le (hx : ∀ ij, HasLaw (x ij) ν P)
     (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) [IsProbabilityMeasure P] {g : ℂ → ℂ} (hg : ∀ z, ‖g z‖ = ‖z‖)
     (c : ℝ) (R : ℝ≥0) (ij : ℕ × ℕ) :
@@ -198,11 +201,12 @@ private theorem integral_norm_smul_comp_centeredTruncation_sq_le (hx : ∀ ij, H
       ((hx _).integral_comp (f := fun z : ℂ ↦ ‖z‖ ^ 2) (by fun_prop) |>.trans hvar).le)
 
 omit [∀ n, NeZero (p n)] in
-/-- Let the entries of the random `m n × m' n` matrices `Y n` be the centered truncations at
-radius `R n` of the array entries along injective reindexings `σ n`, transformed by a real linear
-isometry `g` of `ℂ` and normalized by `√(m' n)`. If `m n / m' n → y > 0`, `m n` grows
-polynomially and `log (n + 1) ^ 2 * (2 * R n / √(m' n)) → 0`, then the row blocks of the
-non-backtracking walk matrices of `Y n` grow almost surely at the rate `√y`. -/
+/-- Let the entries of the random $`m n \times m' n` matrices $`Y_n` be the centered truncations at
+radius $`R(n)` of the array entries along injective reindexings $`\sigma n`, transformed by a real
+linear isometry {lean}`g` of $`\mathbb{C}` and normalized by $`\sqrt{m' n}`. If
+$`m n / m' n \to y > 0`, $`m(n)` grows polynomially and
+$`\log(n + 1)^2 \cdot (2 R(n) / \sqrt{m'(n)}) \to 0`, then the row blocks of the non-backtracking
+walk matrices of $`Y_n` grow almost surely at the rate $`\sqrt{y}`. -/
 private theorem ae_exists_nonbacktracking_le_of_centeredTruncation
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1)
     {m m' : ℕ → ℕ} (σ : ∀ n, Fin (m n) × Fin (m' n) → ℕ × ℕ)
@@ -249,8 +253,8 @@ private theorem ae_exists_nonbacktracking_le_of_centeredTruncation
   exact exists_forall_eventually_le_of_forall_lt (NNReal.coe_pos.2 hy) hω
 
 omit [∀ n, NeZero (p n)] in
-/-- At truncation radius `n ^ (1 / 3)`, the row blocks of the non-backtracking walk matrices of
-the normalized centered truncated `p n × n` corners grow almost surely at the rate `√y`. -/
+/-- At truncation radius $`n^{1 / 3}`, the row blocks of the non-backtracking walk matrices of the
+normalized centered truncated $`p n \times n` corners grow almost surely at the rate $`\sqrt{y}`. -/
 private theorem ae_exists_nonbacktracking_le (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (hy : 0 < y)
     (hp : Tendsto (fun n ↦ (p n : ℝ) / n) atTop (𝓝 (y : ℝ))) :
@@ -273,9 +277,9 @@ private theorem ae_exists_nonbacktracking_le (hx : ∀ ij, HasLaw (x ij) ν P)
   exact ((div_le_iff₀ (Nat.cast_pos.mpr hn₀)).1 hn.le).trans (by gcongr; linarith)
 
 /-- Under the fourth-moment hypotheses for the lower covariance edge, suppose the normalized
-centered truncations at `n ^ a`, with `1 / 4 < a < 1 / 2`, satisfy the almost-sure growth bound
-on row blocks of non-backtracking walk matrices. Then, for an aspect ratio `0 < y ≤ 1`, the least
-eigenvalue of the original sample covariance converges almost surely to `(1 - √y) ^ 2`. -/
+centered truncations at $`n^a`, with $`1 / 4 < a < 1 / 2`, satisfy the almost-sure growth bound
+on row blocks of non-backtracking walk matrices. Then, for an aspect ratio $`0 < y \le 1`, the least
+eigenvalue of the original sample covariance converges almost surely to $`(1 - \sqrt{y})^2`. -/
 theorem ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance_of_nonbacktracking
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P)
     (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (h4 : MemLp id 4 ν)
@@ -304,11 +308,12 @@ theorem ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance_of_nonbacktracki
   exact (tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_marchenkoPastur hMP).2
     fun c hc ↦ (hlow c hc).mono fun _ h ↦ h _
 
-/-- **Least eigenvalue of a sample covariance matrix.** Let the entries of an array indexed by
-`ℕ × ℕ` be independent with a common centred law `ν` of unit second absolute moment and finite
-fourth moment, let `p(n) ≥ 1` with `p(n) / n → y`, `0 < y ≤ 1`, and let `Xₙ` be the top-left
-`p(n) × n` corner. Then almost surely the least eigenvalue of the sample covariance `XₙXₙᴴ/n`
-converges to `(1 - √y)²`, the lower edge of the Marchenko–Pastur law `MP_y`. -/
+/-- *Least eigenvalue of a sample covariance matrix.* Let the entries of an array indexed by
+$`\mathbb{N} \times \mathbb{N}` be independent with a common centred law {lean}`ν` of unit second
+absolute moment and finite fourth moment, let $`p(n) \ge 1` with $`p(n) / n \to y`, $`0 < y \le 1`,
+and let $`X_n` be the top-left $`p(n) \times n` corner. Then almost surely the least eigenvalue of
+the sample covariance $`X_n X_n^H / n` converges to $`(1 - \sqrt{y})^2`, the lower edge of the
+Marchenko–Pastur law $`\operatorname{MP}_y`. -/
 theorem ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P)
     (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (h4 : MemLp id 4 ν)
@@ -322,11 +327,11 @@ theorem ae_tendsto_eigenvalues₀_card_sub_one_sampleCovariance
 
 section ConjTranspose
 
-/-- Under the fourth-moment hypotheses for the lower covariance edge and aspect ratio `y > 1`,
-normalize the adjoints of the centered truncated corners by `√(p n)`. Suppose the row blocks of
+/-- Under the fourth-moment hypotheses for the lower covariance edge and aspect ratio $`y > 1`,
+normalize the adjoints of the centered truncated corners by $`\sqrt{p n}`. Suppose the row blocks of
 their non-backtracking walk matrices satisfy the almost-sure growth bound for aspect ratio
-`y⁻¹`. Almost surely the least eigenvalue is eventually zero, the least positive eigenvalue
-is eventually defined, and the latter converges to `(√y - 1) ^ 2`. -/
+$`y^{-1}`. Almost surely the least eigenvalue is eventually zero, the least positive eigenvalue
+is eventually defined, and the latter converges to $`(\sqrt{y} - 1)^2`. -/
 theorem ae_tendsto_sInf_pos_eigenvalues₀_sampleCovariance_of_nonbacktracking
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P)
     (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (h4 : MemLp id 4 ν)
@@ -393,9 +398,9 @@ theorem ae_tendsto_sInf_pos_eigenvalues₀_sampleCovariance_of_nonbacktracking
     (by simpa only [Fintype.card_fin] using hp)).and hleast, hlim⟩
 
 omit [∀ n, NeZero (p n)] in
-/-- At truncation radius `n ^ (1 / 3)` and aspect ratio `y > 0`, the row blocks of the
-non-backtracking walk matrices of the adjoints of the centered truncated `p n × n` corners,
-normalized by `√(p n)`, grow almost surely at the rate `√(y⁻¹)`. -/
+/-- At truncation radius $`n^{1 / 3}` and aspect ratio $`y > 0`, the row blocks of the
+non-backtracking walk matrices of the adjoints of the centered truncated $`p n \times n` corners,
+normalized by $`\sqrt{p n}`, grow almost surely at the rate $`\sqrt{y^{-1}}`. -/
 private theorem ae_exists_nonbacktracking_conjTranspose_le (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (hy : 0 < y)
     (hp : Tendsto (fun n ↦ (p n : ℝ) / n) atTop (𝓝 (y : ℝ))) :
@@ -426,12 +431,13 @@ private theorem ae_exists_nonbacktracking_conjTranspose_le (hx : ∀ ij, HasLaw 
       RCLike.star_def])
     hK (inv_pos.2 hy) hratio (C := 1) (d := 1) (.of_forall fun n ↦ by simp)
 
-/-- **Least positive eigenvalue of a sample covariance matrix.** Let the entries of an array
-indexed by `ℕ × ℕ` be independent with a common centred law `ν` of unit second absolute moment and
-finite fourth moment, let `p(n) ≥ 1` with `p(n) / n → y > 1`, and let `Xₙ` be the top-left
-`p(n) × n` corner. Then almost surely the least eigenvalue of the sample covariance `XₙXₙᴴ/n` is
-eventually zero, its least positive eigenvalue is eventually defined, and the latter converges to
-`(√y - 1)²`, the lower edge of the continuous part of the Marchenko–Pastur law `MP_y`. -/
+/-- *Least positive eigenvalue of a sample covariance matrix.* Let the entries of an array indexed
+by $`\mathbb{N} \times \mathbb{N}` be independent with a common centred law {lean}`ν` of unit second
+absolute moment and finite fourth moment, let $`p(n) \ge 1` with $`p(n) / n \to y > 1`, and let
+$`X_n` be the top-left $`p(n) \times n` corner. Then almost surely the least eigenvalue of the
+sample covariance $`X_n X_n^H / n` is eventually zero, its least positive eigenvalue is eventually
+defined, and the latter converges to $`(\sqrt{y} - 1)^2`, the lower edge of the continuous part of
+the Marchenko–Pastur law $`\operatorname{MP}_y`. -/
 theorem ae_tendsto_sInf_pos_eigenvalues₀_sampleCovariance
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P)
     (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (h4 : MemLp id 4 ν)

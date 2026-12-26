@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.RandomSums.Norm
 import TauCeti.MeasureTheory.Constructions.Pi
 
+set_option doc.verso true
+
 /-!
 # Reindexing and zero padding of random sums
 
@@ -19,7 +21,7 @@ index types and compared at different lengths.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §§7.1 and 7.3.
 -/
 

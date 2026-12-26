@@ -17,84 +17,94 @@ import Mathlib.Probability.Kernel.MeasurableIntegral
 import Mathlib.MeasureTheory.Constructions.Polish.Basic
 import TauCeti.Analysis.SpecialFunctions.Choose
 import TauCeti.Data.Nat.Pairing.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of large numbers
 
-Mathlib's `ProbabilityTheory.strong_law_ae` takes a sequence of pairwise independent, identically
-distributed, integrable random variables on an abstract probability space. We apply it to an
-i.i.d. sequence with common law `P` (`TauCeti.IsIndependentIdenticallyDistributed`). For a
-`P`-integrable statistic `s` with values in a real Banach space, the sample means converge almost
-surely to `∫ s dP`. For real-valued `s`, we also prove convergence in measure to the same limit.
-The strong law on the canonical model is the special case where the sequence consists of the
-coordinate maps of `Measure.infinitePi fun _ : ℕ => P`.
+Mathlib's {name}`ProbabilityTheory.strong_law_ae` takes a sequence of pairwise independent,
+identically distributed, integrable random variables on an abstract probability space. We apply it
+to an i.i.d. sequence with common law $`P` ({name}`TauCeti.IsIndependentIdenticallyDistributed`).
+For a $`P`-integrable statistic $`s` with values in a real Banach space, the sample means converge
+almost surely to $`\int s \, dP`. For real-valued $`s`, we also prove convergence in measure to the
+same limit. The strong law on the canonical model is the special case where the sequence consists of
+the coordinate maps of {forward_lean}`MeasureTheory.Measure.infinitePi fun _ : ℕ => P`.
 
-We also state the strong law for the sample mean `TauCeti.finiteMean` and prove the
-infinite-mean extension for
-real variables whose positive part has infinite mean and whose negative part has finite mean: their
-averages tend almost surely to infinity. This form permits inverting sums in renewal and occupation
-limit theorems without a finite-mean hypothesis. For real variables of nonzero mean, the partial
-sums tend almost surely to `+∞` or `-∞` according to the sign of the mean; this controls the
-supremum of a random walk with drift.
+We also state the strong law for the sample mean {name}`TauCeti.finiteMean` and prove the
+infinite-mean extension for real variables whose positive part has infinite mean and whose negative
+part has finite mean: their averages tend almost surely to infinity. This form permits inverting
+sums in renewal and occupation limit theorems without a finite-mean hypothesis. For real variables
+of nonzero mean, the partial sums tend almost surely to $`+\infty` or $`-\infty` according to the
+sign of the mean; this controls the supremum of a random walk with drift.
 
 For variables with no moment assumptions, the fraction of coordinates whose norm exceeds a
 threshold tending to infinity still tends almost surely to zero. The event is simultaneous for
 all diverging thresholds; this is useful for removing large entries by rank bounds.
 
-For an array indexed by the strictly increasing pairs of natural numbers, the strictly upper
-entries of an `n × n` corner form an initial segment of length `n.choose 2` in column order. For an
-array indexed by `ℕ × ℕ`, the entries of the square corner `Fin n × Fin n` form the initial
-segment of length `n ^ 2` of the shell-by-shell enumeration `Nat.unpair`. In both cases the strong
-law then controls the averages over these corners.
+For an array indexed by the strictly increasing pairs of natural numbers, the strictly upper entries
+of an $`n \times n` corner form an initial segment of length {forward_lean}`Nat.choose n 2` in
+column order. For an array indexed by $`\mathbb{N} \times \mathbb{N}`, the entries of the square
+corner {forward_lean}`Fin n × Fin n` form the initial segment of length $`n^2` of the shell-by-shell
+enumeration {name}`Nat.unpair`. In both cases the strong law then controls the averages over these
+corners.
 
 ## Main results
 
-* `TauCeti.ae_tendsto_sampleMean_of_iid` and `TauCeti.tendstoInMeasure_sampleMean_of_iid` —
-  the strong and weak laws for statistics of an i.i.d. sequence.
-* `TauCeti.tendsto_finiteMean_ae` — the sample means of a pairwise independent, identically
+* {forward}`TauCeti.ae_tendsto_sampleMean_of_iid` and
+  {forward}`TauCeti.tendstoInMeasure_sampleMean_of_iid` — the strong and weak laws for statistics of
+  an i.i.d. sequence.
+* {forward}`TauCeti.tendsto_finiteMean_ae` — the sample means of a pairwise independent, identically
   distributed, integrable sequence converge almost surely to the common mean.
-* `TauCeti.Probability.strong_law_ae_infinitePi` — for `f` integrable against `Q`, the averages
-  `n⁻¹ • ∑_{i < n} f (xᵢ)` converge `Q^{⊗ℕ}`-almost everywhere to `∫ f dQ`.
-* `TauCeti.Probability.ae_tendsto_card_filter_mem_div` — the fraction of the first `n`
-  coordinates lying in a measurable set `s` tends `Q^{⊗ℕ}`-almost everywhere to `Q.real s`.
-* `TauCeti.Probability.measurableSet_tendsto_average_integral` — the corresponding convergence
-  event is measurable when the probability measure is allowed to vary.
-* `TauCeti.Probability.measure_compl_tendsto_average_integral_eq_zero` — the tagged product law
-  `δ_Q ⊗ Q^{⊗ℕ}` gives that event full measure.
-* `TauCeti.Probability.strong_law_ae_real_of_lintegral_eq_top` — real i.i.d. averages diverge
-  almost surely to `+∞` when the positive part has infinite extended mean and the negative part
-  finite extended mean; pairwise independence suffices.
-* `TauCeti.Probability.ae_tendsto_sum_atTop_of_integral_pos` and
-  `TauCeti.Probability.ae_tendsto_sum_atBot_of_integral_neg` — a random walk with pairwise
+* {forward}`TauCeti.Probability.strong_law_ae_infinitePi` — for $`f` integrable against $`Q`, the
+  averages $`n^{-1} \cdot \sum_{i < n} f (x_i)` converge $`Q^{\otimes\mathbb{N}}`-almost everywhere
+  to $`\int f \, dQ`.
+* {forward}`TauCeti.Probability.ae_tendsto_card_filter_mem_div` — the fraction of the first $`n`
+  coordinates lying in a measurable set $`s` tends $`Q^{\otimes\mathbb{N}}`-almost everywhere to
+  {name}`MeasureTheory.Measure.real` of $`Q` at $`s`.
+* {forward}`TauCeti.Probability.measurableSet_tendsto_average_integral` — the corresponding
+  convergence event is measurable when the probability measure is allowed to vary.
+* {forward}`TauCeti.Probability.measure_compl_tendsto_average_integral_eq_zero` — the tagged product
+  law $`\delta_Q \otimes Q^{\otimes\mathbb{N}}` gives that event full measure.
+* {forward}`TauCeti.Probability.strong_law_ae_real_of_lintegral_eq_top` — real i.i.d. averages
+  diverge almost surely to $`+\infty` when the positive part has infinite extended mean and the
+  negative part finite extended mean; pairwise independence suffices.
+* {forward}`TauCeti.Probability.ae_tendsto_sum_atTop_of_integral_pos` and
+  {forward}`TauCeti.Probability.ae_tendsto_sum_atBot_of_integral_neg` — a random walk with pairwise
   independent, identically distributed real increments of positive (negative) mean tends almost
-  surely to `+∞` (`-∞`).
-* `TauCeti.Probability.ae_tendsto_card_filter_norm_gt_div` — empirical tail frequencies at
+  surely to $`+\infty` ($`-\infty`).
+* {forward}`TauCeti.Probability.ae_tendsto_card_filter_norm_gt_div` — empirical tail frequencies at
   diverging thresholds tend almost surely to zero, without a moment assumption.
-* `TauCeti.Probability.ae_tendsto_inv_smul_sum_finStrictUpper` — the averages of a pairwise
+* {forward}`TauCeti.Probability.ae_tendsto_inv_smul_sum_finStrictUpper` — the averages of a pairwise
   independent, identically distributed Banach-valued array over the strictly upper corners
-  `FinStrictUpper n` converge almost surely to the common mean.
-* `TauCeti.Probability.ae_tendsto_inv_smul_sum_fin_prod_fin` — the same for the averages of an
-  array indexed by `ℕ × ℕ` over its square corners `Fin n × Fin n`.
+  {forward_lean (ns := TauCeti.Probability)}`FinStrictUpper n` converge almost surely to the common
+  mean.
+* {forward}`TauCeti.Probability.ae_tendsto_inv_smul_sum_fin_prod_fin` — the same for the averages of
+  an array indexed by $`\mathbb{N} \times \mathbb{N}` over its square corners
+  {forward_lean}`Fin n × Fin n`.
 
 ## Implementation
 
-The strong law for an i.i.d. sequence is Mathlib's, applied to `ω ↦ s (X i ω)`: integrability and
-the value `∫ s dP` of the limit are transported along the common law `P`. The coordinates of the
-countable power are i.i.d. by
-`MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_infinitePi`, so the strong law on
-the canonical model is a special case, and nothing is reproved about product measures.
+The strong law for an i.i.d. sequence is Mathlib's, applied to $`\omega \mapsto s(X(i, \omega))`:
+integrability and the value $`\int s \, dP` of the limit are transported along the common law $`P`.
+The coordinates of the countable power are i.i.d. by
+{name}`MeasureTheory.Measure.isIndependentIdenticallyDistributed_eval_infinitePi`, so the strong law
+on the canonical model is a special case, and nothing is reproved about product measures.
 
-The statistic `s` need only be almost-everywhere strongly measurable, as `Integrable s P` gives:
-since every `X i` has law `P`, `s` is almost-everywhere measurable for the law of each `X i`,
-which is what `IdentDistrib.comp_of_aemeasurable` and `iIndepFun.comp₀` need to transfer identical
+The statistic $`s` need only be almost-everywhere strongly measurable, as
+{name}`MeasureTheory.Integrable` for $`s` and $`P` gives: since every $`X(i)` has law $`P`, $`s` is
+almost-everywhere measurable for the law of each $`X(i)`, which is what
+{name (full := ProbabilityTheory.IdentDistrib.comp_of_aemeasurable)}`IdentDistrib.comp_of_aemeasurable`
+and {name (full := ProbabilityTheory.iIndepFun.comp₀)}`iIndepFun.comp₀` need to transfer identical
 distribution and independence to the summands. The measurable tagged form below still assumes its
 integrand measurable, as measurability of its convergence event requires.
 
 The measurable tagged form packages the same theorem for integration over a random law. This is
 general probability theory with no exchangeability in its statements. It is used by the conditional
 strong law for conditionally i.i.d. processes in
-`TauCeti.Probability.Exchangeability.ConditionallyIID.StrongLaw`, where the conditional statement is
-reduced fibrewise to this one over the mixing law.
+{module -checked}`TauCeti.Probability.Exchangeability.ConditionallyIID.StrongLaw`, where the
+conditional statement is reduced fibrewise to this one over the mixing law.
 
 The infinite-mean extension applies Mathlib's strong law to bounded truncations of the positive
 part and to the integrable negative part, and uses monotone convergence to make the truncated
@@ -102,9 +112,9 @@ expectations arbitrarily large.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §2.2,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §2.2,
   Proposition 2.16 and the remark following it, pp. 15–16.
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, §1 (infinite-mean renewal limits).
 -/
 
@@ -118,9 +128,9 @@ open scoped Topology
 
 namespace TauCeti
 
-/-- **Strong consistency of the sample mean.** For a pairwise independent, identically
+/-- *Strong consistency of the sample mean.* For a pairwise independent, identically
 distributed sequence of integrable random vectors in a real Banach space, the sample mean of the
-first `R` terms converges almost surely to the mean. This is Etemadi's strong law of large
+first $`R` terms converges almost surely to the mean. This is Etemadi's strong law of large
 numbers. -/
 theorem tendsto_finiteMean_ae {Ω : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
@@ -136,8 +146,8 @@ section IID
 
 variable {Ω E : Type*} [MeasurableSpace Ω] [MeasurableSpace E]
 
-/-- **The strong law for an i.i.d. sequence**. The sample mean of a `P`-integrable Banach-valued
-statistic `s` converges almost surely to `∫ s dP`. -/
+/-- *The strong law for an i.i.d. sequence*. The sample mean of a {lean}`P`-integrable Banach-valued
+statistic {lean}`s` converges almost surely to $`\int s \, dP`. -/
 theorem ae_tendsto_sampleMean_of_iid {G : Type*} [NormedAddCommGroup G] [NormedSpace ℝ G]
     [CompleteSpace G] {μ : Measure Ω} {P : Measure E} {X : ℕ → Ω → E}
     (hiid : IsIndependentIdenticallyDistributed μ X P) {s : E → G} (hint : Integrable s P) :
@@ -154,8 +164,8 @@ theorem ae_tendsto_sampleMean_of_iid {G : Type*} [NormedAddCommGroup G] [NormedS
       (fun _ _ hij ↦ hind.indepFun hij)
       (fun i ↦ (hiid.identDistrib i 0).comp_of_aemeasurable (hs i))
 
-/-- **The weak law of large numbers**: the sample mean `n⁻¹ ∑_{i<n} s (X i)` of an integrable
-statistic `s` of an i.i.d. sequence converges in probability to `∫ s dP`. -/
+/-- *The weak law of large numbers*: the sample mean $`n^{-1} \sum_{i<n} s(X(i))` of an integrable
+statistic {lean}`s` of an i.i.d. sequence converges in probability to $`\int s \, dP`. -/
 theorem tendstoInMeasure_sampleMean_of_iid (μ : Measure Ω) (P : Measure E) (X : ℕ → Ω → E)
     (hiid : IsIndependentIdenticallyDistributed μ X P) (s : E → ℝ) (hint : Integrable s P) :
     TendstoInMeasure μ (fun (n : ℕ) ω ↦ (n : ℝ)⁻¹ * ∑ i ∈ Finset.range n, s (X i ω)) atTop
@@ -174,13 +184,13 @@ variable {α : Type*} [MeasurableSpace α] {E : Type*} [NormedAddCommGroup E] [N
   [CompleteSpace E] [MeasurableSpace E] [BorelSpace E]
 
 omit [MeasurableSpace E] [BorelSpace E] in
-/-- **The strong law of large numbers on the canonical i.i.d. model.** For an `f` integrable
-against `Q`, the averages of `f` along the coordinates of `Q^{⊗ℕ}` converge almost
-everywhere to `∫ f dQ`.
+/-- *The strong law of large numbers on the canonical i.i.d. model.* For an {lean}`f` integrable
+against {lean}`Q`, the averages of {lean}`f` along the coordinates of $`Q^{\otimes\mathbb{N}}`
+converge almost everywhere to $`\int f \, dQ`.
 
-This is `TauCeti.ae_tendsto_sampleMean_of_iid` for the coordinate process of a countable power; it
-is the form in which a statement about *some* i.i.d. sequence becomes a statement about the product
-measure itself, and so can be integrated over a mixing law. -/
+This is {name}`TauCeti.ae_tendsto_sampleMean_of_iid` for the coordinate process of a countable
+power; it is the form in which a statement about _some_ i.i.d. sequence becomes a statement about
+the product measure itself, and so can be integrated over a mixing law. -/
 theorem strong_law_ae_infinitePi (Q : Measure α) [IsProbabilityMeasure Q] {f : α → E}
     (hint : Integrable f Q) :
     ∀ᵐ x ∂(Measure.infinitePi fun _ : ℕ => Q),
@@ -188,8 +198,9 @@ theorem strong_law_ae_infinitePi (Q : Measure α) [IsProbabilityMeasure Q] {f : 
         (𝓝 (∫ y, f y ∂Q)) :=
   ae_tendsto_sampleMean_of_iid Q.isIndependentIdenticallyDistributed_eval_infinitePi hint
 
-/-- **The strong law for empirical frequencies.** For a measurable set `s`, the fraction of the
-first `n` coordinates lying in `s` tends `Q^{⊗ℕ}`-almost everywhere to `Q.real s`. -/
+/-- *The strong law for empirical frequencies.* For a measurable set {lean}`s`, the fraction of the
+first $`n` coordinates lying in {lean}`s` tends $`Q^{\otimes\mathbb{N}}`-almost everywhere to
+{lean}`Q.real s`. -/
 theorem ae_tendsto_card_filter_mem_div (Q : Measure α) [IsProbabilityMeasure Q] {s : Set α}
     [DecidablePred (· ∈ s)] (hs : MeasurableSet s) :
     ∀ᵐ x ∂(Measure.infinitePi fun _ : ℕ => Q),
@@ -203,8 +214,8 @@ theorem ae_tendsto_card_filter_mem_div (Q : Measure α) [IsProbabilityMeasure Q]
 variable [SecondCountableTopology E]
 
 omit [CompleteSpace E] in
-/-- The set of a probability measure and a path for which the path averages of `f` converge to its
-integral against that measure is measurable. -/
+/-- The set of a probability measure and a path for which the path averages of {lean}`f` converge to
+its integral against that measure is measurable. -/
 theorem measurableSet_tendsto_average_integral {f : α → E} (hf : Measurable f) :
     MeasurableSet {z : ProbabilityMeasure α × (ℕ → α) |
       Tendsto (fun n : ℕ => (n : ℝ)⁻¹ • ∑ i ∈ Finset.range n, f (z.2 i)) atTop
@@ -216,8 +227,8 @@ theorem measurableSet_tendsto_average_integral {f : α → E} (hf : Measurable f
       (κ := ⟨((↑) : ProbabilityMeasure α → Measure α), measurable_subtypeVal⟩)).measurable.comp
         measurable_fst)
 
-/-- The tagged i.i.d. product law `δ_Q ⊗ Q^{⊗ℕ}` gives full measure to the event that the path
-averages of `f` converge to its integral against `Q`. -/
+/-- The tagged i.i.d. product law $`\delta_Q \otimes Q^{\otimes\mathbb{N}}` gives full measure to
+the event that the path averages of {lean}`f` converge to its integral against {lean}`Q`. -/
 theorem measure_compl_tendsto_average_integral_eq_zero {f : α → E} (hf : Measurable f)
     (Q : ProbabilityMeasure α) (hint : Integrable f (Q : Measure α)) :
     ((Measure.dirac Q).prod (Measure.infinitePi fun _ : ℕ => (Q : Measure α)))
@@ -240,7 +251,7 @@ variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} [IsFiniteMeasure μ
 
 /-- For pairwise independent identically distributed real random variables whose positive part
 has infinite extended mean and whose negative part has finite extended mean, the sample averages
-tend almost surely to infinity. This is the strong law with mean `+∞`. -/
+tend almost surely to infinity. This is the strong law with mean $`+\infty`. -/
 theorem strong_law_ae_real_of_lintegral_eq_top (X : ℕ → Ω → ℝ)
     (hindep : Pairwise fun i j ↦ IndepFun (X i) (X j) μ)
     (hid : ∀ i, IdentDistrib (X i) (X 0) μ μ)
@@ -315,8 +326,8 @@ section Drift
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → ℝ}
 
-/-- **A random walk with positive drift tends to `+∞`.** For pairwise independent, identically
-distributed real increments of positive mean, the partial sums tend almost surely to `+∞`.
+/-- *A random walk with positive drift tends to $`+\infty`.* For pairwise independent, identically
+distributed real increments of positive mean, the partial sums tend almost surely to $`+\infty`.
 Integrability is contained in the sign of the Bochner mean. -/
 theorem ae_tendsto_sum_atTop_of_integral_pos
     (hindep : Pairwise fun i j ↦ IndepFun (X i) (X j) μ)
@@ -327,8 +338,8 @@ theorem ae_tendsto_sum_atTop_of_integral_pos
   filter_upwards [eventually_ne_atTop 0] with n hn
   rw [smul_eq_mul, mul_inv_cancel_left₀ (Nat.cast_ne_zero.2 hn)]
 
-/-- **A random walk with negative drift tends to `-∞`.** For pairwise independent, identically
-distributed real increments of negative mean, the partial sums tend almost surely to `-∞`.
+/-- *A random walk with negative drift tends to $`-\infty`.* For pairwise independent, identically
+distributed real increments of negative mean, the partial sums tend almost surely to $`-\infty`.
 Integrability is contained in the sign of the Bochner mean. -/
 theorem ae_tendsto_sum_atBot_of_integral_neg
     (hindep : Pairwise fun i j ↦ IndepFun (X i) (X j) μ)
@@ -347,7 +358,7 @@ variable {Ω F : Type*} [MeasurableSpace Ω] [SeminormedAddCommGroup F]
   [MeasurableSpace F] [OpensMeasurableSpace F] {P : Measure Ω} [IsFiniteMeasure P]
 
 /-- For pairwise independent identically distributed random variables, the proportion of the
-first `n` coordinates whose norm exceeds any threshold tending to infinity tends almost surely
+first $`n` coordinates whose norm exceeds any threshold tending to infinity tends almost surely
 to zero. No moment assumption is needed. The full-measure event works simultaneously for all
 threshold sequences, so the thresholds may even be chosen after the sample point is fixed. -/
 theorem ae_tendsto_card_filter_norm_gt_div (X : ℕ → Ω → F)
@@ -438,7 +449,8 @@ end StrictUpper
 section SquareCorner
 
 /-- Strong law for the arithmetic means of the square corners of an identically distributed,
-pairwise independent array indexed by `ℕ × ℕ` with values in a Banach space. -/
+pairwise independent array indexed by $`\mathbb{N} \times \mathbb{N}` with values in a Banach space.
+-/
 theorem ae_tendsto_inv_smul_sum_fin_prod_fin {Ω F : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     [NormedAddCommGroup F] [NormedSpace ℝ F] [CompleteSpace F] [MeasurableSpace F] [BorelSpace F]
     {X : ℕ × ℕ → Ω → F} (hInt : Integrable (X (0, 0)) P)

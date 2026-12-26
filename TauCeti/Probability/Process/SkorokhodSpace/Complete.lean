@@ -11,29 +11,33 @@ import TauCeti.Probability.Process.SkorokhodSpace.LogConvergence
 import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Limit
 import TauCeti.Probability.Process.SkorokhodSpace.J1EDist.Bounds
 import TauCeti.Topology.Order.Cadlag.UniformLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the Ethier–Kurtz J1 distance, and Polishness
 
-The main declarations are `TauCeti.Cadlag.completeSpace_j1PseudoEMetricSpace`,
-`TauCeti.Cadlag.exists_tendsto_j1EDist_of_cauchy`, the complete-metrizability instance on
-`TauCeti.Cadlag`, and `TauCeti.Cadlag.polishSpace`: the half-line J1 space is Polish for a
-complete separable extended metric state space.
+The main declarations are {forward}`TauCeti.Cadlag.completeSpace_j1PseudoEMetricSpace`,
+{forward}`TauCeti.Cadlag.exists_tendsto_j1EDist_of_cauchy`, the complete-metrizability instance on
+{name}`TauCeti.Cadlag`, and {forward}`TauCeti.Cadlag.polishSpace`: the half-line J1 space is Polish
+for a complete separable extended metric state space.
 
 A fast controlled sequence supplies clocks with geometrically decaying log-slope and aligned-state
-errors. Their forward composites give clocks `μ k` satisfying the recurrence and tail bounds of
-`OrderIso.exists_eq_trans_of_tsum_logSlope_ne_top`, with log-slopes tending to zero. The paths
-realigned by `(μ k).symm` converge locally uniformly to a càdlàg limit, which is also the J1 limit.
+errors. Their forward composites give clocks $`\mu k` satisfying the recurrence and tail bounds of
+{name}`OrderIso.exists_eq_trans_of_tsum_logSlope_ne_top`, with log-slopes tending to zero. The paths
+realigned by the inverse of $`\mu k` converge locally uniformly to a càdlàg limit, which is also the
+J1 limit.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley, 1986,
   Chapter 3, Theorem 5.6, (5.23)–(5.28), pp. 121–122.
-* I. Kortchemski, *random-trees-lean* v1.0.1,
-  github.com/igor-kortchemski/random-trees-lean,
-  `BGW/Skorokhod/CompleteMetricLimits.lean` (`isCadlag_comp_timeChange`);
-  `BGW/Skorokhod/CompleteMetricCompleteness.lean` (`controlled_sequence_converges`).
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999,
+* I. Kortchemski, _random-trees-lean_ v1.0.1, github.com/igor-kortchemski/random-trees-lean,
+  the file BGW/Skorokhod/CompleteMetricLimits.lean (its lemma on càdlag paths composed with a
+  time change); the file BGW/Skorokhod/CompleteMetricCompleteness.lean (its lemma on convergence
+  of controlled sequences).
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999,
   Theorem 16.3, p. 170 (the Polish statement for real-valued paths).
 -/
 public section
@@ -45,9 +49,9 @@ namespace TauCeti.Cadlag
 
 variable {E : Type*}
 
-/-- A sequence whose adjacent errors on `Iic k` are at most `2⁻¹ ^ (k + 1)` has a locally uniform
-limit in a complete state space; shifted geometric tails give uniform convergence on bounded
-horizons. -/
+/-- A sequence whose adjacent errors on $`\operatorname{Iic}(k)` are at most $`{2^{-1}}^{k + 1}` has
+a locally uniform limit in a complete state space; shifted geometric tails give uniform convergence
+on bounded horizons. -/
 -- Shifted Cauchy tails implement EK (5.27), following random-trees-lean's
 -- `controlled_sequence_converges` in `BGW/Skorokhod/CompleteMetricCompleteness.lean`.
 private theorem exists_tendstoLocallyUniformly [PseudoEMetricSpace E] [CompleteSpace E]
@@ -208,7 +212,7 @@ private theorem exists_tendsto_of_controlled [PseudoEMetricSpace E] [CompleteSpa
   obtain ⟨y, hy⟩ := exists_tendstoLocallyUniformly z hz
   exact exists_tendsto_of_realigned x μ hμzero y hy
 
-/-- The J1 extended pseudometric `j1EDist` is complete when the state space is complete. -/
+/-- The J1 extended pseudometric {name}`j1EDist` is complete when the state space is complete. -/
 theorem completeSpace_j1PseudoEMetricSpace [PseudoEMetricSpace E] [CompleteSpace E] :
     @CompleteSpace (Cadlag E) (j1PseudoEMetricSpace (E := E)).toUniformSpace := by
   let := j1PseudoEMetricSpace (E := E)
@@ -224,8 +228,8 @@ theorem completeSpace_j1PseudoEMetricSpace [PseudoEMetricSpace E] [CompleteSpace
   exact hmatch k (x (k + 1)) (x k) (by
     simpa only [edist_j1PseudoEMetricSpace] using hx k (k + 1) k (Nat.le_succ k) le_rfl)
 
-/-- Every `j1EDist`-Cauchy sequence of càdlàg paths in a complete state space converges for
-`j1EDist`. -/
+/-- Every {name}`j1EDist`-Cauchy sequence of càdlàg paths in a complete state space converges for
+{name}`j1EDist`. -/
 -- EK, Theorem 5.6, p. 121.
 theorem exists_tendsto_j1EDist_of_cauchy [PseudoEMetricSpace E] [CompleteSpace E]
     {x : ℕ → Cadlag E}
@@ -249,8 +253,8 @@ instance isCompletelyMetrizableSpace [EMetricSpace E] [CompleteSpace E] :
 /-- The half-line J1 space is Polish for a complete separable extended metric state space
 (Ethier–Kurtz, Theorem 5.6, p. 121; Billingsley, Theorem 16.3, p. 170, for real-valued paths).
 
-Instance search finds `PolishSpace (Cadlag E)` under these assumptions, so this theorem need not
-be applied by hand. -/
+Instance search finds {lean}`PolishSpace (Cadlag E)` under these assumptions, so this theorem need
+not be applied by hand. -/
 theorem polishSpace [EMetricSpace E] [CompleteSpace E] [SeparableSpace E] :
     PolishSpace (Cadlag E) := by
   infer_instance

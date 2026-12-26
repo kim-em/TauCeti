@@ -10,26 +10,29 @@ import Mathlib.Analysis.PSeries
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Probability.Moments.Variance
 import TauCeti.Probability.RandomMatrices.Ginibre.Radial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius norms of complex Ginibre matrices
 
-The squared Frobenius norm of an `m × n` complex Ginibre matrix `X` is the real trace of its
-Gram matrix `X Xᴴ`, which has the gamma law of shape `m n` and rate one
-(`ProbabilityTheory.HasLaw.trace_re_gaussianGramComplex`), so its mean and variance are both
-`m n`. For square Ginibre matrices of sizes `n + 1`, the squared Frobenius norm divided by
-the number `(n + 1) ^ 2` of entries therefore has mean one and variance `(n + 1)⁻²`, which is
-summable in `n`. By Chebyshev's inequality and the Borel–Cantelli lemma
-(`TauCeti.Probability.ae_tendsto_sub_integral_of_summable_variance`) the normalized squared
+The squared Frobenius norm of an $`m \times n` complex Ginibre matrix $`X` is the real trace of its
+Gram matrix $`X X^{\mathsf{H}}`, which has the gamma law of shape $`m n` and rate one
+({name}`ProbabilityTheory.HasLaw.trace_re_gaussianGramComplex`), so its mean and variance are both
+$`m n`. For square Ginibre matrices of sizes $`n + 1`, the squared Frobenius norm divided by
+the number $`(n + 1)^2` of entries therefore has mean one and variance $`(n + 1)^{-2}`, which is
+summable in $`n`. By Chebyshev's inequality and the Borel–Cantelli lemma
+({name}`TauCeti.Probability.ae_tendsto_sub_integral_of_summable_variance`) the normalized squared
 Frobenius norms tend to one almost surely, whatever the coupling between different sizes.
 
-In the normalization `Xₙ / √(n + 1)`, this says that the second moments
-`‖Xₙ / √(n + 1)‖² / (n + 1)` of the singular-value measures tend to one almost surely, the
+In the normalization $`X_n / \sqrt{n + 1}`, this says that the second moments
+$`\|X_n / \sqrt{n + 1}\|^2 / (n + 1)` of the singular-value measures tend to one almost surely, the
 almost-sure Frobenius bound required by Girko's hermitization.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq_ginibreComplex`: the almost-sure
+* {forward}`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq_ginibreComplex`: the almost-sure
   limit of the squared Frobenius norms of square Ginibre matrices divided by their numbers of
   entries.
 -/
@@ -43,8 +46,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For complex Ginibre matrices `X n` of sizes `n + 1` on one probability space, the squared
-Frobenius norm divided by the number `(n + 1) ^ 2` of entries tends to one almost surely. The
+/-- For complex Ginibre matrices $`X(n)` of sizes $`n + 1` on one probability space, the squared
+Frobenius norm divided by the number $`(n + 1)^2` of entries tends to one almost surely. The
 matrices of different sizes may be dependent. -/
 theorem ae_tendsto_frobenius_norm_sq_div_sq_ginibreComplex
     {X : (n : ℕ) → Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}

@@ -8,6 +8,8 @@ module
 public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Algebra.BigOperators.Finset.SquaredDeviation
 
+set_option doc.verso true
+
 /-!
 # Finite-dimensional spectral oracle
 
@@ -145,7 +147,7 @@ theorem norm_sub_unitary_diagonal_sq {ι : Type*} [Fintype ι] [DecidableEq ι]
   rw [htrans] at h
   simpa only [diagonalOracleLoss] using h.symm
 
-/-- In a unitary basis, the real diagonal of `Uᴴ * T * U` minimizes Frobenius loss. -/
+/-- In a unitary basis, the real diagonal of {lean}`Uᴴ * T * U` minimizes Frobenius loss. -/
 theorem norm_sub_unitary_diagonal_sq_le {ι : Type*} [Fintype ι] [DecidableEq ι]
     (U T : Matrix ι ι ℂ) (hU : U ∈ Matrix.unitaryGroup ι ℂ) (d : ι → ℝ) :
     ‖T - U * Matrix.diagonal (fun i => (diagonalOracle (Uᴴ * T * U) i : ℂ)) * Uᴴ‖ ^ 2 ≤
@@ -188,7 +190,7 @@ theorem diagonalBlockAverage_eq_trace_compression {ι : Type*}
   congr 1
   exact Finset.sum_subtype s (by simp) (fun i => (T i i).re)
 
-/-- The diagonal squared-error contribution of assigning the common value `c` to a block. -/
+/-- The diagonal squared-error contribution of assigning the common value {lean}`c` to a block. -/
 def diagonalBlockLoss {ι : Type*} (T : Matrix ι ι ℂ) (s : Finset ι)
     (c : ℝ) : ℝ :=
   ∑ i ∈ s, ((T i i).re - c) ^ 2

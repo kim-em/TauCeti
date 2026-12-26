@@ -8,6 +8,8 @@ module
 public import Mathlib.Probability.Process.Filtration
 public import TauCeti.MeasureTheory.MeasurableSpace.Atom
 
+set_option doc.verso true
+
 /-!
 # Atom partitions of finite filtration levels
 
@@ -23,9 +25,9 @@ namespace MeasureTheory.Filtration
 
 variable {Ω : Type*}
 
-/-- The atoms of the levels `F 0, …, F n` of a filtration by finite σ-algebras, extended by the
-atoms of `F n` after time `n`. They form finite measurable partitions refining each other, and
-each part is a measurable atom of its level. -/
+/-- The atoms of the levels $`F 0, \ldots, F n` of a filtration by finite σ-algebras, extended by
+the atoms of {lean}`F n` after time {lean}`n`. They form finite measurable partitions refining each
+other, and each part is a measurable atom of its level. -/
 theorem exists_atom_partitions {m : MeasurableSpace Ω} (F : Filtration ℕ m) {n : ℕ}
     (hfin : ∀ j ≤ n, {A : Set Ω | MeasurableSet[F j] A}.Finite) :
     ∃ At : ℕ → Finset (Set Ω), (∀ k, (∀ A ∈ At k, MeasurableSet[m] A) ∧

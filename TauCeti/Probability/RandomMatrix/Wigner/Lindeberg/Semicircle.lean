@@ -18,6 +18,8 @@ import TauCeti.Analysis.Matrix.SpectralMeasure.ResolventStability
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.ResolventTransform.InProbability
 
+set_option doc.verso true
+
 /-!
 # The Wigner semicircle law for Lindeberg arrays
 
@@ -29,14 +31,14 @@ part of each quadratic form, and its discarded second moments appear in the Lind
 A diagonal with vanishing normalized mean-square norm contributes a separate error.
 
 The sample spaces can vary with the size of the matrix.
-`MeasureTheory.ProbabilityMeasure.tendsto_measure_integral_iff_resolventTransform`
+{name}`MeasureTheory.ProbabilityMeasure.tendsto_measure_integral_iff_resolventTransform`
 turns the transform bounds into weak convergence in probability.
 
 ## References
 
 * Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices,
   a review*, Statistica Sinica 9 (1999), §2.1, Theorem 2.4.
-* G. W. Anderson, A. Guionnet, and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, and O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.1.
 -/
 
@@ -198,7 +200,7 @@ private theorem integral_norm_resolventTransform_wignerMatrix_zero_sub_semicircl
 /-- At each upper-half-plane parameter, the mean absolute error of a Wigner resolvent
 transform is controlled by the matrix size, the off-diagonal Lindeberg sum and the
 diagonal second moments. Independence and the moment conditions concern the entries
-in the corner of size `n + 1` and ensure that the Lindeberg sum is finite. -/
+in the corner of size $`n + 1` and ensure that the Lindeberg sum is finite. -/
 theorem integral_norm_resolventTransform_wignerMatrix_sub_semicircleReal_le
     (hind : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n + 1} ↦ ξ ij.val) P)
     (hm : ∀ ij : StrictUpper, ij.val.2 < n + 1 → AEMeasurable (ξ ij) P)
@@ -295,7 +297,7 @@ theorem tendsto_integral_norm_resolventTransform_wignerMatrix_sub_semicircleReal
   exact (integral_norm_resolventTransform_wignerMatrix_sub_semicircleReal_le
     (hind n) (hm n) (hc n) (hv n) (hd n) hz r).trans_lt hn
 
-/-- **Semicircle law in probability for triangular Wigner arrays.** Centered independent
+/-- *Semicircle law in probability for triangular Wigner arrays.* Centered independent
 upper entries have unit second absolute moment before division by the square root of the
 dimension. The diagonal is real with negligible normalized mean-square size. Under the
 Lindeberg condition, each bounded continuous test integral converges in probability to

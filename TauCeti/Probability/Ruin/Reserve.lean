@@ -7,50 +7,54 @@ module
 
 public import TauCeti.Probability.Renewal.Basic
 public import TauCeti.Probability.Ruin.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ruin of the reserve happens at claim instants
 
-An insurance company starts with capital `u`, earns premiums at rate `c` and pays the claims
-`Z 0, Z 1, …`, the `i`-th of them at the arrival time `arrival T (i + 1)` of the renewal process
-with waiting times `T 0, T 1, …`. With `N t = renewalCount T t` the number of claims in `[0, t]`,
-its reserve at time `t ≥ 0` is
+An insurance company starts with capital $`u`, earns premiums at rate $`c` and pays the claims
+$`Z 0, Z 1, \ldots`, the $`i`-th of them at the arrival time
+{forward_lean (ns := TauCeti.Probability)}`arrival T (i + 1)` of the renewal process with waiting
+times $`T 0, T 1, \ldots`. With $`N(t) = \operatorname{renewalCount}(T, t)` the number of claims in
+$`[0, t]`, its reserve at time $`t \ge 0` is
 
-```text
+```
 u + c t − (Z 0 + ⋯ + Z (N t − 1)).
 ```
 
-Between two claims the reserve moves linearly. For `c ≥ 0` it can therefore first become
-negative only at a claim. For `c < 0` it falls between claims, so, when the claims are
+Between two claims the reserve moves linearly. For $`c \ge 0` it can therefore first become
+negative only at a claim. For $`c < 0` it falls between claims, so, when the claims are
 nonnegative, a reserve that is negative at some time is also negative at the next claim.
 This file shows that, for nonnegative claims, the reserve is strictly negative at some time
-exactly when the embedded walk with increments `Z i − c T i` strictly exceeds `u` at some time.
+exactly when the embedded walk with increments $`Z i - c T i` strictly exceeds $`u` at some time.
 This reduces ruin of the continuous-time reserve to the ruin probability
-`TauCeti.Probability.ruinProb` of a random walk.
+{name}`TauCeti.Probability.ruinProb` of a random walk.
 
 ## Main results
 
-* `TauCeti.Probability.exists_reserve_neg_iff_exists_lt_sum` — the reduction along one path,
-  for nonnegative claims and infinitely many positive waiting times.
-* `TauCeti.Probability.measure_exists_reserve_neg_eq_ruinProb_of_ae_frequently_pos` — when almost
-  surely infinitely many waiting times are positive and the claims are almost surely nonnegative,
-  the probability that the reserve is ever strictly negative is the ruin probability of the
-  embedded walk.
-* `TauCeti.Probability.measure_exists_reserve_neg_eq_ruinProb` — the same for independent,
+* {forward}`TauCeti.Probability.exists_reserve_neg_iff_exists_lt_sum` — the reduction along one
+  path, for nonnegative claims and infinitely many positive waiting times.
+* {forward}`TauCeti.Probability.measure_exists_reserve_neg_eq_ruinProb_of_ae_frequently_pos` — when
+  almost surely infinitely many waiting times are positive and the claims are almost surely
+  nonnegative, the probability that the reserve is ever strictly negative is the ruin probability of
+  the embedded walk.
+* {forward}`TauCeti.Probability.measure_exists_reserve_neg_eq_ruinProb` — the same for independent,
   identically distributed waiting times that are not almost surely zero.
 
-None of these results needs the claims or the event of a negative reserve, a union over
-uncountably many times, to be measurable. Both hypotheses on the claims and on the waiting times
-are needed. If `T 0 = 1` and `T i = 0` for every `i ≥ 1`, then from time `1` on every count is
-infinite, so the reserve is never read there; with capital `u = 1`, premium rate `c = 0` and
-claims `1`, the reserve stays nonnegative while the walk exceeds `u` at time two. If the claims
-can be negative, two claims arriving together can cancel in the reserve while the walk, which
-adds them one at a time, already exceeds the capital after the first. The process may explode:
-infinitely many positive waiting times allow bounded arrival times.
+None of these results needs the claims or the event of a negative reserve, a union over uncountably
+many times, to be measurable. Both hypotheses on the claims and on the waiting times are needed. If
+$`T(0) = 1` and $`T(i) = 0` for every $`i \ge 1`, then from time $`1` on every count is infinite, so
+the reserve is never read there; with capital $`u = 1`, premium rate $`c = 0` and claims $`1`, the
+reserve stays nonnegative while the walk exceeds $`u` at time two. If the claims can be negative,
+two claims arriving together can cancel in the reserve while the walk, which adds them one at a
+time, already exceeds the capital after the first. The process may explode: infinitely many positive
+waiting times allow bounded arrival times.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, §11.1, p. 72: ruin occurs at a claim, which reduces ruin to the
   embedded walk.
 -/
@@ -66,17 +70,17 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0} {Z : ℕ → Ω → ℝ} {c u : ℝ} {ω : Ω}
 
-/-- The embedded walk at time `n` is the total of the first `n` claims minus the premium earned
-up to the `n`-th arrival. -/
+/-- The embedded walk at time {lean}`n` is the total of the first {lean}`n` claims minus the premium
+earned up to the {lean}`n`-th arrival. -/
 private lemma sum_sub_mul_eq_sub_mul_arrival (n : ℕ) :
     ∑ i ∈ Finset.range n, (Z i ω - c * T i ω) =
       ∑ i ∈ Finset.range n, Z i ω - c * arrival T n ω := by
   simp [arrival_def, Finset.sum_sub_distrib, Finset.mul_sum]
 
-/-- **Ruin happens at claim instants**, along one path. If the claims are nonnegative and
-infinitely many waiting times are positive, the reserve `u + c t − (Z 0 + ⋯ + Z (N t − 1))` is
-strictly negative at some time `t ≥ 0` exactly when some partial sum of the increments
-`Z i − c T i` strictly exceeds `u`. The premium rate `c` may have either sign. -/
+/-- *Ruin happens at claim instants*, along one path. If the claims are nonnegative and infinitely
+many waiting times are positive, the reserve $`u + c t - (Z(0) + \cdots + Z(N(t) - 1))` is strictly
+negative at some time $`t \ge 0` exactly when some partial sum of the increments $`Z i - c T i`
+strictly exceeds {lean}`u`. The premium rate {lean}`c` may have either sign. -/
 theorem exists_reserve_neg_iff_exists_lt_sum (hZ : ∀ i, 0 ≤ Z i ω)
     (hT : ∃ᶠ i in atTop, 0 < T i ω) :
     (∃ t : ℝ≥0, ∃ n : ℕ, renewalCount T t ω = n ∧ u + c * t < ∑ i ∈ Finset.range n, Z i ω) ↔
@@ -115,9 +119,9 @@ theorem exists_reserve_neg_iff_exists_lt_sum (hZ : ∀ i, 0 ≤ Z i ω)
 variable [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- If almost surely infinitely many waiting times are positive and the claims are almost surely
-nonnegative, the probability that the reserve `u + c t − (Z 0 + ⋯ + Z (N t − 1))` is strictly
-negative at some time `t ≥ 0` is the ruin probability from capital `u` of the embedded walk with
-increments `Z i − c T i`. -/
+nonnegative, the probability that the reserve $`u + c t - (Z(0) + \cdots + Z(N(t) - 1))` is strictly
+negative at some time $`t \ge 0` is the ruin probability from capital {lean}`u` of the embedded walk
+with increments $`Z i - c T i`. -/
 theorem measure_exists_reserve_neg_eq_ruinProb_of_ae_frequently_pos
     (hT : ∀ᵐ ω ∂P, ∃ᶠ i in atTop, 0 < T i ω) (hZ : ∀ n, 0 ≤ᵐ[P] Z n) :
     P {ω | ∃ t : ℝ≥0, ∃ n : ℕ, renewalCount T t ω = n ∧
@@ -128,11 +132,11 @@ theorem measure_exists_reserve_neg_eq_ruinProb_of_ae_frequently_pos
   filter_upwards [hT, ae_all_iff.2 hZ] with ω hTω hZω
   exact exists_reserve_neg_iff_exists_lt_sum hZω hTω
 
-/-- **Ruin happens at claim instants.** Let the waiting times `T i` be independent, identically
-distributed and not almost surely zero, and let the claims `Z i` be almost surely nonnegative.
-Then the probability that the reserve `u + c t − (Z 0 + ⋯ + Z (N t − 1))`, with `N t` the number
-of claims in `[0, t]`, is strictly negative at some time `t ≥ 0` is the ruin probability from
-capital `u` of the embedded walk with increments `Z i − c T i`. -/
+/-- *Ruin happens at claim instants.* Let the waiting times $`T(i)` be independent, identically
+distributed and not almost surely zero, and let the claims $`Z(i)` be almost surely nonnegative.
+Then the probability that the reserve $`u + c t - (Z(0) + \cdots + Z(N(t) - 1))`, with $`N(t)` the
+number of claims in $`[0, t]`, is strictly negative at some time $`t \ge 0` is the ruin probability
+from capital {lean}`u` of the embedded walk with increments $`Z i - c T i`. -/
 theorem measure_exists_reserve_neg_eq_ruinProb (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1)
     (hZ : ∀ n, 0 ≤ᵐ[P] Z n) :

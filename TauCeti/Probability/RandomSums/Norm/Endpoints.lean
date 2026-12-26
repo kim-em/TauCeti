@@ -9,6 +9,8 @@ public import TauCeti.Probability.RandomSums.Norm
 public import TauCeti.Probability.Distributions.Steinhaus.Moment
 import TauCeti.Probability.Independence.Sign
 
+set_option doc.verso true
+
 /-!
 # Endpoint estimates for unimodular random sums
 
@@ -22,7 +24,7 @@ phases alike. No completeness of the vector space is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, pp. 54–56.
 -/
 

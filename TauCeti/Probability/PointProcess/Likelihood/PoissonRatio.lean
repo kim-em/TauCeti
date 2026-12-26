@@ -9,40 +9,44 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import TauCeti.Probability.PointProcess.Finite.Poisson.Density
 
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The likelihood ratio of two Poisson laws on a window
 
-For intensity functions `ρ₀, ρ₁ : S → ℝ≥0` against a reference measure `μ`, the Poisson law with
-intensity `ρ₁ · μ` on a window `W` has the density
-`poissonLikelihoodRatio μ W ρ₀ ρ₁ x = e^{∫_W (ρ₀ - ρ₁) dμ} ∏_{u ∈ x} ρ₁(u) / ρ₀(u)`
-against the Poisson law with intensity `ρ₀ · μ`, as soon as `ρ₀ > 0` on `W`, both intensities have
-finite integral over `W`, and `μ` has no atoms in `W`. This is the likelihood of a Poisson model
-against a Poisson reference law, from which maximum-likelihood estimation, the Hellinger affinity
-and the Kullback–Leibler divergence of Poisson laws are computed.
+For intensity functions $`\rho_0, \rho_1 : S \to \mathbb{R}\ge0` against a reference measure $`\mu`,
+the Poisson law with intensity $`\rho_1 \cdot \mu` on a window $`W` has the density
+$`\operatorname{poissonLikelihoodRatio}(\mu, W, \rho_0, \rho_1, x) = e^{\int_W (\rho_0 - \rho_1)\, d\mu} \prod_{u \in x} \rho_1(u) / \rho_0(u)`
+against the Poisson law with intensity $`\rho_0 \cdot \mu`, as soon as $`\rho_0 > 0` on $`W`, both
+intensities have finite integral over $`W`, and $`\mu` has no atoms in $`W`. This is the likelihood
+of a Poisson model against a Poisson reference law, from which maximum-likelihood estimation, the
+Hellinger affinity and the Kullback–Leibler divergence of Poisson laws are computed.
 
-The ratio is the density of `TauCeti.poissonConfigLaw_withDensity_eq` for the base measure
-`ρ₀ · μ` and the intensity function `ρ₁ / ρ₀`, since `ρ₀ · μ` weighted by `ρ₁ / ρ₀` is `ρ₁ · μ`
-on `W`.
+The ratio is the density of {name}`TauCeti.poissonConfigLaw_withDensity_eq` for the base measure
+$`\rho_0 \cdot \mu` and the intensity function $`\rho_1 / \rho_0`, since $`\rho_0 \cdot \mu`
+weighted by $`\rho_1 / \rho_0` is $`\rho_1 \cdot \mu` on $`W`.
 
 ## Main definitions
 
-* `TauCeti.poissonLikelihoodRatio μ W ρ₀ ρ₁`: the likelihood ratio
-  `e^{∫_W (ρ₀ - ρ₁) dμ} ∏_{u ∈ x} ρ₁(u) / ρ₀(u)`.
+* {forward}`TauCeti.poissonLikelihoodRatio` applied to $`\mu, W, \rho_0, \rho_1`: the likelihood
+  ratio $`e^{\int_W (\rho_0 - \rho_1)\, d\mu} \prod_{u \in x} \rho_1(u) / \rho_0(u)`.
 
 ## Main statements
 
-* `TauCeti.measurable_poissonLikelihoodRatio`: the likelihood ratio is measurable.
-* `TauCeti.poissonConfigLaw_withDensity_eq_withDensity_poissonLikelihoodRatio`: the Poisson law
-  with intensity `ρ₁ · μ` is `poissonLikelihoodRatio μ W ρ₀ ρ₁` times the Poisson law with
-  intensity `ρ₀ · μ`.
+* {forward}`TauCeti.measurable_poissonLikelihoodRatio`: the likelihood ratio is measurable.
+* {forward}`TauCeti.poissonConfigLaw_withDensity_eq_withDensity_poissonLikelihoodRatio`: the Poisson
+  law with intensity $`\rho_1 \cdot \mu` is
+  $`\operatorname{poissonLikelihoodRatio}(\mu, W, \rho_0, \rho_1)` times the Poisson law with
+  intensity $`\rho_0 \cdot \mu`.
 
 ## References
 
-* Yu. A. Kutoyants, *Statistical Inference for Spatial Poisson Processes*, Lecture Notes in
+* Yu. A. Kutoyants, _Statistical Inference for Spatial Poisson Processes_, Lecture Notes in
   Statistics 134, Springer, 1998, Theorem 1.3, (1.27), p. 28.
-* R.-D. Reiss, *A Course on Point Processes*, Springer, 1993, Theorem 3.1.1, p. 78.
-* P. Brémaud, *Point Process Calculus in Time and Space*, Springer, 2020, Theorem 3.5.2, p. 92.
+* R.-D. Reiss, _A Course on Point Processes_, Springer, 1993, Theorem 3.1.1, p. 78.
+* P. Brémaud, _Point Process Calculus in Time and Space_, Springer, 2020, Theorem 3.5.2, p. 92.
 -/
 
 public section
@@ -56,14 +60,16 @@ namespace TauCeti
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- The likelihood ratio `e^{∫_W (ρ₀ - ρ₁) dμ} ∏_{u ∈ x} ρ₁(u) / ρ₀(u)` of the Poisson law with
-intensity `ρ₁ · μ` against the Poisson law with intensity `ρ₀ · μ` on the window `W`. -/
+/-- The likelihood ratio
+$`e^{\int_W (\rho_0 - \rho_1)\, d\mu} \prod_{u \in x} \rho_1(u) / \rho_0(u)` of the Poisson law with
+intensity $`\rho_1 \cdot \mu` against the Poisson law with intensity $`\rho_0 \cdot \mu` on the
+window {lean}`W`. -/
 def poissonLikelihoodRatio (μ : Measure S) (W : Set S) (ρ₀ ρ₁ : S → ℝ≥0) (x : Finset S) :
     ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (∫ u in W, ((ρ₀ u : ℝ) - ρ₁ u) ∂μ)) *
     ∏ u ∈ x, ((ρ₁ u : ℝ≥0∞) / ρ₀ u)
 
-/-- The defining formula of `TauCeti.poissonLikelihoodRatio`. -/
+/-- The defining formula of {name}`TauCeti.poissonLikelihoodRatio`. -/
 theorem poissonLikelihoodRatio_def (μ : Measure S) (W : Set S) (ρ₀ ρ₁ : S → ℝ≥0)
     (x : Finset S) :
     poissonLikelihoodRatio μ W ρ₀ ρ₁ x =
@@ -72,14 +78,14 @@ theorem poissonLikelihoodRatio_def (μ : Measure S) (W : Set S) (ρ₀ ρ₁ : S
   (rfl)
 
 /-- At the empty configuration the likelihood ratio is the normalising constant
-`e^{∫_W (ρ₀ - ρ₁) dμ}`. -/
+$`e^{\int_W (\rho_0 - \rho_1)\, d\mu}`. -/
 @[simp] theorem poissonLikelihoodRatio_empty (μ : Measure S) (W : Set S) (ρ₀ ρ₁ : S → ℝ≥0) :
     poissonLikelihoodRatio μ W ρ₀ ρ₁ ∅ =
       ENNReal.ofReal (Real.exp (∫ u in W, ((ρ₀ u : ℝ) - ρ₁ u) ∂μ)) := by
   simp [poissonLikelihoodRatio_def]
 
-/-- Adding a new point `ξ` to a configuration multiplies the likelihood ratio by
-`ρ₁(ξ) / ρ₀(ξ)`. -/
+/-- Adding a new point {lean}`ξ` to a configuration multiplies the likelihood ratio by
+$`\rho_1(\xi) / \rho_0(\xi)`. -/
 theorem poissonLikelihoodRatio_insert [DecidableEq S] (μ : Measure S) (W : Set S)
     (ρ₀ ρ₁ : S → ℝ≥0) {x : Finset S} {ξ : S} (hξ : ξ ∉ x) :
     poissonLikelihoodRatio μ W ρ₀ ρ₁ (insert ξ x) =
@@ -95,10 +101,11 @@ for a measurable diagonal. -/
   measurable_const.mul (measurable_prod_config
     ((measurable_coe_nnreal_ennreal.comp hρ₁).div (measurable_coe_nnreal_ennreal.comp hρ₀)))
 
-/-- **The Poisson likelihood ratio.** For a reference measure `μ` without atoms in the
-measurable window `W`, and measurable intensity functions `ρ₀, ρ₁` with finite integrals over `W`
-and `ρ₀ > 0` on `W`, the Poisson law with intensity `ρ₁ · μ` on `W` has density
-`poissonLikelihoodRatio μ W ρ₀ ρ₁` against the Poisson law with intensity `ρ₀ · μ`. -/
+/-- *The Poisson likelihood ratio.* For a reference measure {lean}`μ` without atoms in the
+measurable window {lean}`W`, and measurable intensity functions $`\rho_0, \rho_1` with finite
+integrals over {lean}`W` and $`\rho_0 > 0` on {lean}`W`, the Poisson law with intensity
+$`\rho_1 \cdot \mu` on {lean}`W` has density {lean}`poissonLikelihoodRatio μ W ρ₀ ρ₁` against the
+Poisson law with intensity $`\rho_0 \cdot \mu`. -/
 theorem poissonConfigLaw_withDensity_eq_withDensity_poissonLikelihoodRatio [MeasurableEq S]
     (μ : Measure S) {W : Set S} [NullSingletonClass (μ.restrict W)] (hWm : MeasurableSet W)
     {ρ₀ ρ₁ : S → ℝ≥0} (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) (hpos : ∀ u ∈ W, 0 < ρ₀ u)

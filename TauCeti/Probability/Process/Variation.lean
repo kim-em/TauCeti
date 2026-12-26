@@ -11,6 +11,8 @@ public import Mathlib.MeasureTheory.Measure.Stieltjes
 public import Mathlib.Topology.EMetricSpace.VariationOnFromTo
 import TauCeti.Topology.EMetricSpace.VariationOnFromTo
 
+set_option doc.verso true
+
 /-!
 # Adapted variation processes
 
@@ -22,14 +24,14 @@ facts provide measurable increasing integrators for pathwise finite-variation ca
 Continuity here is required for every path; an arbitrary modification on a null set need not
 remain adapted to an incomplete filtration.
 
-A continuous adapted real process with locally bounded variation also decomposes, after
-subtracting its initial value, as the difference of two continuous increasing predictable
-processes starting at zero. Their sum is the accumulated variation. The construction uses
-Mathlib's `variationOnFromTo.add_self_monotoneOn` and `variationOnFromTo.sub_self_monotoneOn`.
+A continuous adapted real process with locally bounded variation also decomposes, after subtracting
+its initial value, as the difference of two continuous increasing predictable processes starting at
+zero. Their sum is the accumulated variation. The construction uses Mathlib's
+{name}`variationOnFromTo.add_self_monotoneOn` and {name}`variationOnFromTo.sub_self_monotoneOn`.
 
 ## References
 
-* Philip Protter, *Stochastic Integration and Differential Equations*, second edition, Chapter I.
+* Philip Protter, _Stochastic Integration and Differential Equations_, second edition, Chapter I.
 -/
 
 public section

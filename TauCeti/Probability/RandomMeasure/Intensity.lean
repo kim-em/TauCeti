@@ -9,27 +9,32 @@ public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 import TauCeti.MeasureTheory.Integral.Bind
 import TauCeti.MeasureTheory.Measure.GiryMonad
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intensity measure of a random measure
 
-A random measure on `X` is a map `N : Ω → Measure X` on a measure space `(Ω, P)`. Its
-**intensity** is the mixture `P.bind N`, which gives a measurable set `B` the mean mass `𝔼 N(B)`.
+A random measure on $`X` is a map $`N : \Omega \to \operatorname{Measure}(X)` on a measure space
+$`(\Omega, P)`. Its *intensity* is the mixture {name}`MeasureTheory.Measure.bind` of $`P` and $`N`,
+which gives a measurable set $`B` the mean mass $`\mathbb{E} N(B)`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.intensity P N`: the intensity measure `P.bind N`.
+* {forward}`MeasureTheory.Measure.intensity` of $`P` and $`N`: the intensity measure
+  {name}`MeasureTheory.Measure.bind` of $`P` and $`N`.
 
 ## Main results
 
-* `MeasureTheory.Measure.lintegral_intensity`: Campbell's formula
-  `∫ f d(intensity) = 𝔼 ∫ f dN`.
-* `MeasureTheory.Measure.integral_intensity`: Campbell's formula for Bochner integrals.
-* `MeasureTheory.Measure.integrable_integral_intensity`: `ω ↦ ∫ f d(N ω)` is integrable for `f`
-  integrable against the intensity.
-* `MeasureTheory.Measure.exists_partition_intensity_ne_top`: for σ-finite intensity, a countable
-  measurable partition of `X` into sets of finite intensity on each of which almost every `N ω`
-  is finite.
+* {forward}`MeasureTheory.Measure.lintegral_intensity`: Campbell's formula
+  $`\int f \, d(\operatorname{intensity}) = \mathbb{E} \int f \, dN`.
+* {forward}`MeasureTheory.Measure.integral_intensity`: Campbell's formula for Bochner integrals.
+* {forward}`MeasureTheory.Measure.integrable_integral_intensity`:
+  $`\omega \mapsto \int f \, d(N \omega)` is integrable for $`f` integrable against the intensity.
+* {forward}`MeasureTheory.Measure.exists_partition_intensity_ne_top`: for σ-finite intensity, a
+  countable measurable partition of $`X` into sets of finite intensity on each of which almost every
+  $`N \omega` is finite.
 
 ## References
 
@@ -49,21 +54,23 @@ namespace MeasureTheory.Measure
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω}
   {N N' : Ω → Measure X}
 
-/-- The **intensity measure** of a random measure `N` on `(Ω, P)`: the mixture `P.bind N`, so
-that `intensity P N B = 𝔼 N(B)` for measurable `B` and measurable `N`. -/
+/-- The *intensity measure* of a random measure {lean}`N` on $`(\Omega, P)`: the mixture
+{lean}`P.bind N`, so that $`\operatorname{intensity}(P, N)(B) = \mathbb{E} N(B)` for measurable $`B`
+and measurable {lean}`N`.
+-/
 def intensity (P : Measure Ω) (N : Ω → Measure X) : Measure X :=
   P.bind N
 
 theorem intensity_def (P : Measure Ω) (N : Ω → Measure X) : intensity P N = P.bind N :=
   (rfl)
 
-/-- The intensity of a measurable set is the mean mass `𝔼 N(B)`. -/
+/-- The intensity of a measurable set is the mean mass $`\mathbb{E} N(B)`. -/
 theorem intensity_apply (hN : AEMeasurable N P) {B : Set X} (hB : MeasurableSet B) :
     intensity P N B = ∫⁻ ω, N ω B ∂P :=
   bind_apply hB hN
 
-/-- **Campbell's formula**: `∫ f d(intensity P N) = 𝔼 ∫ f dN` for `f ≥ 0`, an identity in
-`ℝ≥0∞` with no integrability assumption. -/
+/-- *Campbell's formula*: $`\int f \, d(\operatorname{intensity}(P, N)) = \mathbb{E} \int f \, dN`
+for $`f \ge 0`, an identity in $`\mathbb{R}\ge0\infty` with no integrability assumption. -/
 theorem lintegral_intensity (hN : AEMeasurable N P) {f : X → ℝ≥0∞}
     (hf : AEMeasurable f (intensity P N)) :
     ∫⁻ x, f x ∂intensity P N = ∫⁻ ω, ∫⁻ x, f x ∂N ω ∂P :=
@@ -73,15 +80,16 @@ section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Campbell's formula** for Bochner integrals: `∫ f d(intensity P N) = 𝔼 ∫ f dN` for `f`
-integrable against the intensity. -/
+/-- *Campbell's formula* for Bochner integrals:
+$`\int f \, d(\operatorname{intensity}(P, N)) = \mathbb{E} \int f \, dN` for {lean}`f` integrable
+against the intensity. -/
 theorem integral_intensity (hN : AEMeasurable N P) {f : X → E}
     (hf : Integrable f (intensity P N)) :
     ∫ x, f x ∂intensity P N = ∫ ω, ∫ x, f x ∂N ω ∂P :=
   integral_bind hN hf
 
-/-- For `f` integrable against the intensity of a random measure `N`, the integral
-`ω ↦ ∫ f d(N ω)` is integrable. -/
+/-- For {lean}`f` integrable against the intensity of a random measure {lean}`N`, the integral
+$`\omega \mapsto \int f \, d(N \omega)` is integrable. -/
 theorem integrable_integral_intensity (hN : AEMeasurable N P) {f : X → E}
     (hf : Integrable f (intensity P N)) : Integrable (fun ω ↦ ∫ x, f x ∂N ω) P :=
   integrable_integral_bind hN hf
@@ -92,8 +100,8 @@ end Integral
 theorem intensity_congr (h : N =ᵐ[P] N') : intensity P N = intensity P N' :=
   bind_congr_right h
 
-/-- For σ-finite intensity there is a countable measurable partition of `X` into sets of finite
-intensity on each of which almost every `N ω` is finite. -/
+/-- For σ-finite intensity there is a countable measurable partition of {lean}`X` into sets of
+finite intensity on each of which almost every $`N \omega` is finite. -/
 theorem exists_partition_intensity_ne_top (hN : AEMeasurable N P)
     [SigmaFinite (intensity P N)] :
     ∃ C : ℕ → Set X, (∀ n, MeasurableSet (C n)) ∧ Pairwise (Disjoint on C) ∧

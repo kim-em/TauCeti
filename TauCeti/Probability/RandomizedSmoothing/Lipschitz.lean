@@ -8,54 +8,63 @@ module
 public import TauCeti.Algebra.Order.Group.Indicator
 public import TauCeti.Probability.Distributions.Gaussian.Quantile
 public import TauCeti.Probability.RandomizedSmoothing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lipschitz bounds for Gaussian smoothing
 
-Write `Φ = cdf (gaussianReal 0 1)` for the standard Gaussian cdf and `Φ⁻¹` for its quantile, the
-probit. For a function `f` with values in `[0, 1]` and a noise scale `σ ≠ 0`, the Gaussian shift
-inequality bounds how far the smoothing `smooth σ f` can move between two points, and it does so
-uniformly on the probit scale:
+Write $`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))` for the standard Gaussian cdf
+and $`\Phi^{-1}` for its quantile, the probit. For a function $`f` with values in $`[0, 1]` and a
+noise scale $`\sigma \ne 0`, the Gaussian shift inequality bounds how far the smoothing
+$`\operatorname{smooth}(\sigma, f)` can move between two points, and it does so uniformly on the
+probit scale:
 
-* if `smooth σ f` takes values in `(0, 1)`, then `x ↦ Φ⁻¹ (smooth σ f x)` is
-  `|σ|⁻¹`-Lipschitz;
-* if `f` is measurable, then `smooth σ f` itself is `(|σ| √(2π))⁻¹`-Lipschitz, since `Φ` is
-  `(√(2π))⁻¹`-Lipschitz and, by the positivity trichotomy, `smooth σ f` is either constant or
-  takes values in `(0, 1)`.
+* if $`\operatorname{smooth}(\sigma, f)` takes values in $`(0, 1)`, then
+  $`x \mapsto \Phi^{-1}(\operatorname{smooth}(\sigma, f, x))` is $`|\sigma|^{-1}`-Lipschitz;
+* if $`f` is measurable, then $`\operatorname{smooth}(\sigma, f)` itself is
+  $`(|\sigma| \sqrt{2\pi})^{-1}`-Lipschitz, since $`\Phi` is $`(\sqrt{2\pi})^{-1}`-Lipschitz and, by
+  the positivity trichotomy, $`\operatorname{smooth}(\sigma, f)` is either constant or takes values
+  in $`(0, 1)`.
 
-Both constants are the least ones valid for all such `f` once `E` is nontrivial. They are
-attained by the indicator of a closed half-space `{y | ⟪y, u⟫ ≤ b}` with unit normal `u`, whose
-smoothing is `x ↦ Φ ((b - ⟪x, u⟫) / |σ|)`: its probit is affine with slope `|σ|⁻¹` along `u`,
-and at the boundary its smoothing has derivative `-(|σ| √(2π))⁻¹` along `u`.
+Both constants are the least ones valid for all such $`f` once $`E` is nontrivial. They are attained
+by the indicator of a closed half-space $`\{y \mid \langle y, u\rangle \le b\}` with unit normal
+$`u`, whose smoothing is $`x \mapsto \Phi((b - \langle x, u\rangle) / |\sigma|)`: its probit is
+affine with slope $`|\sigma|^{-1}` along $`u`, and at the boundary its smoothing has derivative
+$`-(|\sigma| \sqrt{2\pi})^{-1}` along $`u`.
 
 The Lipschitz probit is the bound behind the certified radius of a smoothed classifier: a class
-probability that is at least `p` at `x` stays above `Φ (Φ⁻¹ p - ‖δ‖ / |σ|)` at `x + δ`.
+probability that is at least $`p` at $`x` stays above $`\Phi (\Phi^{-1} p - \|\delta\| / |\sigma|)`
+at $`x + \delta`.
 
 ## Main results
 
-* `TauCeti.Probability.RandomizedSmoothing.lipschitzWith_quantile_gaussianReal_smooth`: the
-  probit of a smoothing is `|σ|⁻¹`-Lipschitz.
-* `TauCeti.Probability.RandomizedSmoothing.lipschitzWith_smooth`: a smoothing is
-  `(|σ| √(2π))⁻¹`-Lipschitz.
-* `TauCeti.Probability.RandomizedSmoothing.quantile_gaussianReal_smooth_indicator_setOf_inner_le`:
+* {forward}`TauCeti.Probability.RandomizedSmoothing.lipschitzWith_quantile_gaussianReal_smooth`: the
+  probit of a smoothing is $`|\sigma|^{-1}`-Lipschitz.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.lipschitzWith_smooth`: a smoothing is
+  $`(|\sigma| \sqrt{2\pi})^{-1}`-Lipschitz.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.quantile_gaussianReal_smooth_indicator_setOf_inner_le`:
   the probit of a smoothed half-space indicator is affine.
-* `TauCeti.Probability.RandomizedSmoothing.hasDerivAt_smooth_indicator_setOf_inner_le_smul`: at
-  its boundary, a smoothed half-space indicator has derivative `-(|σ| √(2π))⁻¹` along the normal.
-* `TauCeti.Probability.RandomizedSmoothing.isLeast_lipschitzWith_quantile_gaussianReal_smooth`
-  and `TauCeti.Probability.RandomizedSmoothing.isLeast_lipschitzWith_smooth`: both Lipschitz
-  constants are sharp.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.hasDerivAt_smooth_indicator_setOf_inner_le_smul`:
+  at its boundary, a smoothed half-space indicator has derivative $`-(|\sigma| \sqrt{2\pi})^{-1}`
+  along the normal.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.isLeast_lipschitzWith_quantile_gaussianReal_smooth`
+  and {forward}`TauCeti.Probability.RandomizedSmoothing.isLeast_lipschitzWith_smooth`: both
+  Lipschitz constants are sharp.
 
 ## References
 
-* H. Salman, G. Yang, J. Li, P. Zhang, H. Zhang, I. Razenshteyn and S. Bubeck, *Provably robust
-  deep learning via adversarially trained smoothed classifiers*, NeurIPS 2019, arXiv:1906.04584,
-  Appendix A, Lemma 1 (the weaker constant `√(2/π) / σ` for the smoothing) and Lemma 2 (the
-  probit, for `σ = 1`).
+* H. Salman, G. Yang, J. Li, P. Zhang, H. Zhang, I. Razenshteyn and S. Bubeck, *Provably robust deep
+  learning via adversarially trained smoothed classifiers*, NeurIPS 2019, arXiv:1906.04584, Appendix
+  A, Lemma 1 (the weaker constant $`\sqrt{2/\pi} / \sigma` for the smoothing) and Lemma 2 (the
+  probit, for $`\sigma = 1`).
 * J. Cohen, E. Rosenfeld and J. Z. Kolter, *Certified adversarial robustness via randomized
   smoothing*, ICML 2019, arXiv:1902.02918, Lemma 4.
-* A prior formalization of the Lipschitz probit over `EuclideanSpace ℝ (Fin (n + 1))` is
-  `smoothing_probit_lipschitz` in lean4-mlir (https://github.com/brettkoonce/lean4-mlir,
-  `LeanMlir/Proofs/Certificates/Smoothing/Gaussian.lean`, BSD-3 licensed).
+* A prior formalization of the Lipschitz probit over {forward_lean}`EuclideanSpace ℝ (Fin (n + 1))`
+  is a lemma on the Lipschitz property of the smoothing probit in lean4-mlir
+  (https://github.com/brettkoonce/lean4-mlir, the file Gaussian.lean in the directory
+  LeanMlir/Proofs/Certificates/Smoothing, BSD-3 licensed).
 -/
 
 public section
@@ -72,9 +81,10 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 
 /-! ### Upper bounds -/
 
-/-- **The smoothed probit is Lipschitz.** If `f` takes values in `[0, 1]` and its smoothing at
-noise scale `σ ≠ 0` takes values in `(0, 1)`, then the probit `x ↦ Φ⁻¹ (smooth σ f x)` of the
-smoothing is `|σ|⁻¹`-Lipschitz. -/
+/-- *The smoothed probit is Lipschitz.* If {lean}`f` takes values in $`[0, 1]` and its smoothing at
+noise scale $`\sigma \ne 0` takes values in $`(0, 1)`, then the probit
+$`x \mapsto \Phi^{-1}(\operatorname{smooth}(\sigma, f, x))` of the smoothing is
+{lean}`|σ|⁻¹`-Lipschitz. -/
 theorem lipschitzWith_quantile_gaussianReal_smooth (hσ : σ ≠ 0) (h0 : ∀ z, 0 ≤ f z)
     (h1 : ∀ z, f z ≤ 1) (hp : ∀ x, smooth σ f x ∈ Ioo 0 1) :
     LipschitzWith |σ|⁻¹.toNNReal fun x => (gaussianReal 0 1).quantile (smooth σ f x) := by
@@ -92,8 +102,8 @@ theorem lipschitzWith_quantile_gaussianReal_smooth (hσ : σ ≠ 0) (h0 : ∀ z,
   rw [← dist_eq_norm, dist_comm, div_eq_inv_mul] at h'
   linarith
 
-/-- **Gaussian smoothing is Lipschitz.** At noise scale `σ ≠ 0`, the smoothing of a measurable
-function with values in `[0, 1]` is `(|σ| √(2π))⁻¹`-Lipschitz. -/
+/-- *Gaussian smoothing is Lipschitz.* At noise scale $`\sigma \ne 0`, the smoothing of a measurable
+function with values in $`[0, 1]` is $`(|\sigma| \sqrt{2\pi})^{-1}`-Lipschitz. -/
 theorem lipschitzWith_smooth (hσ : σ ≠ 0) (hf : Measurable f) (h0 : ∀ z, 0 ≤ f z)
     (h1 : ∀ z, f z ≤ 1) : LipschitzWith (|σ| * √(2 * π))⁻¹.toNNReal (smooth σ f) := by
   rcases smooth_trichotomy hf h0 h1 hσ with ⟨-, h⟩ | ⟨-, h⟩ | hp
@@ -112,18 +122,19 @@ theorem lipschitzWith_smooth (hσ : σ ≠ 0) (hf : Measurable f) (h0 : ∀ z, 0
 
 /-! ### Half-space indicators and sharpness -/
 
-/-- The probit of the smoothing at noise scale `σ ≠ 0` of the indicator of the closed
-half-space `{y | ⟪y, u⟫ ≤ b}` with unit normal `u` is the affine function
-`x ↦ (b - ⟪x, u⟫) / |σ|`. -/
+/-- The probit of the smoothing at noise scale $`\sigma \ne 0` of the indicator of the closed
+half-space {lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u` is the affine function
+{lean}`fun x => (b - ⟪x, u⟫) / |σ|`. -/
 theorem quantile_gaussianReal_smooth_indicator_setOf_inner_le {u : E} (hu : ‖u‖ = 1) (b : ℝ)
     (hσ : σ ≠ 0) (x : E) :
     (gaussianReal 0 1).quantile (smooth σ ({y : E | ⟪y, u⟫ ≤ b}.indicator 1) x) =
       (b - ⟪x, u⟫) / |σ| := by
   rw [smooth_indicator_setOf_inner_le hu b hσ, quantile_cdf_gaussianReal 0 one_ne_zero]
 
-/-- At noise scale `σ ≠ 0`, the smoothing of the indicator of the closed half-space
-`{y | ⟪y, u⟫ ≤ b}` with unit normal `u` has derivative `-(|σ| √(2π))⁻¹` along `u` at the boundary
-point `b • u`: as a function of `s`, its value at `s • u` is `Φ ((b - s) / |σ|)`. -/
+/-- At noise scale $`\sigma \ne 0`, the smoothing of the indicator of the closed half-space
+{lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u` has derivative $`-(|\sigma| \sqrt{2\pi})^{-1}`
+along {lean}`u` at the boundary point $`b \cdot u`: as a function of $`s`, its value at $`s \cdot u`
+is $`\Phi ((b - s) / |\sigma|)`. -/
 theorem hasDerivAt_smooth_indicator_setOf_inner_le_smul {u : E} (hu : ‖u‖ = 1) (b : ℝ)
     (hσ : σ ≠ 0) :
     HasDerivAt (fun s : ℝ => smooth σ ({y : E | ⟪y, u⟫ ≤ b}.indicator 1) (s • u))
@@ -141,9 +152,10 @@ theorem hasDerivAt_smooth_indicator_setOf_inner_le_smul {u : E} (hu : ‖u‖ = 
   rw [sub_self, zero_div, gaussianPDFReal_self, NNReal.coe_one, mul_one, mul_inv]
   ring
 
-/-- **The Lipschitz constant of the smoothed probit is sharp.** On a nontrivial space, `|σ|⁻¹` is
-the least constant `K` such that, for every `f` with values in `[0, 1]` whose smoothing at noise
-scale `σ ≠ 0` takes values in `(0, 1)`, the probit of the smoothing is `K`-Lipschitz. -/
+/-- *The Lipschitz constant of the smoothed probit is sharp.* On a nontrivial space, {lean}`|σ|⁻¹`
+is the least constant $`K` such that, for every $`f` with values in $`[0, 1]` whose smoothing at
+noise scale $`\sigma \ne 0` takes values in $`(0, 1)`, the probit of the smoothing is
+$`K`-Lipschitz. -/
 theorem isLeast_lipschitzWith_quantile_gaussianReal_smooth [Nontrivial E] (hσ : σ ≠ 0) :
     IsLeast {K : ℝ≥0 | ∀ f : E → ℝ, (∀ z, 0 ≤ f z) → (∀ z, f z ≤ 1) →
         (∀ x, smooth σ f x ∈ Ioo 0 1) →
@@ -160,10 +172,10 @@ theorem isLeast_lipschitzWith_quantile_gaussianReal_smooth [Nontrivial E] (hσ :
   rw [Real.toNNReal_le_iff_le_coe]
   simpa [abs_div] using h
 
-/-- **The Lipschitz constant of Gaussian smoothing is sharp.** On a nontrivial space,
-`(|σ| √(2π))⁻¹` is the least constant `K` such that, at noise scale `σ ≠ 0`, the smoothing of
-every measurable function with values in `[0, 1]` is `K`-Lipschitz. It is attained by the
-indicator of a half-space at its boundary. -/
+/-- *The Lipschitz constant of Gaussian smoothing is sharp.* On a nontrivial space,
+$`(|\sigma| \sqrt{2\pi})^{-1}` is the least constant $`K` such that, at noise scale $`\sigma \ne 0`,
+the smoothing of every measurable function with values in $`[0, 1]` is $`K`-Lipschitz. It is
+attained by the indicator of a half-space at its boundary. -/
 theorem isLeast_lipschitzWith_smooth [Nontrivial E] (hσ : σ ≠ 0) :
     IsLeast {K : ℝ≥0 | ∀ f : E → ℝ, Measurable f → (∀ z, 0 ≤ f z) → (∀ z, f z ≤ 1) →
         LipschitzWith K (smooth σ f)}

@@ -15,6 +15,8 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.QuantumGroups.HalfAlgebra.BaseChange
 import TauCeti.QuantumGroups.HalfAlgebra.Grading
 
+set_option doc.verso true
+
 /-!
 # Word Gram matrices of Lusztig's half algebra
 
@@ -23,14 +25,15 @@ equals the rank of the span of the images of those words in the half algebra.
 The restriction of Lusztig's form to each graded piece is nondegenerate, so the word evaluations
 detect vectors in that piece.
 
-The scalar-extension identity `freePairing_lift_ι_lift_ι` makes the Gram matrix commute
-with coefficient maps. The criterion `Matrix.rank_le_iff_forall_det_submatrix_eq_zero` then
-bounds the dimension after specialization by the dimension for a field-valued coefficient map
+The scalar-extension identity
+{name (full := TauCeti.freePairing_lift_ι_lift_ι)}`freePairing_lift_ι_lift_ι` makes the Gram matrix
+commute with coefficient maps. The criterion {name}`Matrix.rank_le_iff_forall_det_submatrix_eq_zero`
+then bounds the dimension after specialization by the dimension for a field-valued coefficient map
 whose kernel is contained in the kernel of the specialization.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 -/
 
@@ -47,7 +50,7 @@ variable {I : Type*}
 
 variable {R : Type*} [CommSemiring R] [DecidableEq I]
 
-/-- The Gram matrix of the free half pairing on the words of multidegree `ν`. -/
+/-- The Gram matrix of the free half pairing on the words of multidegree {lean}`ν`. -/
 def halfWordGram (χ : I → I → R) (ν : I →₀ ℕ) :
     Matrix (MultidegreeWords ν) (MultidegreeWords ν) R :=
   LinearMap.BilinForm.toMatrixAux (fun w => (w.val.map (ι R)).prod) (freePairing χ)

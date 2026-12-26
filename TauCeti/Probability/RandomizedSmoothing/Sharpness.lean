@@ -7,40 +7,46 @@ module
 
 public import Mathlib.MeasureTheory.Function.Floor
 public import TauCeti.Probability.RandomizedSmoothing.CertifiedRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sharpness of the certified radius
 
-Write `Φ` for the standard Gaussian cdf, `Φ⁻¹` for its quantile and `P_c(x)` for the class
-probability `classProb σ C c x` of a base classifier `C` under Gaussian noise of scale `σ`.
-Cohen's theorem, `smoothCertified_of_bounds`, certifies the smoothed classifier at `x` with
-class `A` and radius `(σ / 2) (Φ⁻¹ pA - Φ⁻¹ pB)` as soon as `pA ≤ P_A(x)` and `P_c(x) ≤ pB` for
-every `c ≠ A`. This file shows that the radius cannot be improved: the bounds `pA`, `pB` alone
+Write $`\Phi` for the standard Gaussian cdf, $`\Phi^{-1}` for its quantile and $`P_c(x)` for the
+class probability $`\operatorname{classProb}(\sigma, C, c, x)` of a base classifier $`C` under
+Gaussian noise of scale $`\sigma`. Cohen's theorem,
+{name (full := TauCeti.Probability.RandomizedSmoothing.smoothCertified_of_bounds)}`smoothCertified_of_bounds`,
+certifies the smoothed classifier at $`x` with class $`A` and radius
+$`(\sigma / 2) (\Phi^{-1}(pA) - \Phi^{-1}(pB))` as soon as $`pA \le P_A(x)` and $`P_c(x) \le pB` for
+every $`c \ne A`. This file shows that the radius cannot be improved: the bounds $`pA`, $`pB` alone
 never certify a larger radius.
 
-The extremal classifier is built from a unit vector `u`. A point `y` is sent to its *level*
-`Φ (⟪y - x, u⟫ / σ)`, which under the noise at `x` is uniformly distributed on `[0, 1]`. The
-class `A` is assigned to the levels at most `pA`, the class `B` to the levels above `1 - pB`, and
-the slab of levels in between is cut into consecutive pieces of length `pB`, each given its own
-class. Along `u`, the classes `A` and `B` are half-spaces, so their probabilities at `x + s • u`
-are `Φ (Φ⁻¹ pA - s / σ)` and `Φ (Φ⁻¹ pB + s / σ)`, and the second exceeds the first exactly
-beyond Cohen's radius.
+The extremal classifier is built from a unit vector $`u`. A point $`y` is sent to its _level_
+$`\Phi(\langle y - x, u \rangle / \sigma)`, which under the noise at $`x` is uniformly distributed
+on $`[0, 1]`. The class $`A` is assigned to the levels at most $`pA`, the class $`B` to the levels
+above $`1 - pB`, and the slab of levels in between is cut into consecutive pieces of length $`pB`,
+each given its own class. Along $`u`, the classes $`A` and $`B` are half-spaces, so their
+probabilities at $`x + s \cdot u` are $`\Phi(\Phi^{-1}(pA) - s / \sigma)` and
+$`\Phi(\Phi^{-1}(pB) + s / \sigma)`, and the second exceeds the first exactly beyond Cohen's radius.
 
-The slab uses `⌈(1 - pA - pB) / pB⌉₊` classes besides `A` and `B`, and this count is optimal:
-since the class probabilities sum to one, any classifier with `P_A(x) ≤ pA < 1` and
-`P_c(x) ≤ pB` for every `c ≠ A` has at least `2 + ⌈(1 - pA - pB) / pB⌉₊` classes.
+The slab uses $`\lceil (1 - pA - pB) / pB \rceil_+` classes besides $`A` and $`B`, and this count is
+optimal: since the class probabilities sum to one, any classifier with $`P_A(x) \le pA < 1` and
+$`P_c(x) \le pB` for every $`c \ne A` has at least $`2 + \lceil (1 - pA - pB) / pB \rceil_+`
+classes.
 
 ## Main results
 
-* `TauCeti.Probability.RandomizedSmoothing.exists_classifier_classProb_add_smul`: the slab
-  classifier, with its class probabilities at `x` and along `u`.
-* `TauCeti.Probability.RandomizedSmoothing.exists_classifier_not_certified`: beyond Cohen's
-  radius, some classifier with the same bounds at `x` prefers `B` to `A` at `x + δ`.
-* `TauCeti.Probability.RandomizedSmoothing.exists_classifier_isGreatest_smoothCertified`: for
-  `pB ≤ pA`, some classifier with these bounds is certified at exactly Cohen's radius and no
+* {forward}`TauCeti.Probability.RandomizedSmoothing.exists_classifier_classProb_add_smul`: the slab
+  classifier, with its class probabilities at $`x` and along $`u`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.exists_classifier_not_certified`: beyond Cohen's
+  radius, some classifier with the same bounds at $`x` prefers $`B` to $`A` at $`x + \delta`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.exists_classifier_isGreatest_smoothCertified`:
+  for $`pB \le pA`, some classifier with these bounds is certified at exactly Cohen's radius and no
   more.
-* `TauCeti.Probability.RandomizedSmoothing.two_add_ceil_le_card_of_classProb_le`: the number of
-  classes the construction uses is necessary.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.two_add_ceil_le_card_of_classProb_le`: the
+  number of classes the construction uses is necessary.
 
 ## References
 
@@ -66,13 +72,14 @@ section Level
 
 variable {pA pB : ℝ} {A B : ι} {e : ℕ → ι}
 
-/-- The class of the slab construction at the level `v`: `A` for `v ≤ pA`, `B` for `1 - pB < v`,
-and in between the class `e j` on the piece `(pA + j pB, pA + (j + 1) pB]`. -/
+/-- The class of the slab construction at the level {lean}`v`: {lean}`A` for {lean}`v ≤ pA`,
+{lean}`B` for {lean}`1 - pB < v`, and in between the class $`e(j)` on the piece
+$`(pA + j \, pB, pA + (j + 1) \, pB]`. -/
 private def levelClass (pA pB : ℝ) (A B : ι) (e : ℕ → ι) (v : ℝ) : ι :=
   if v ≤ pA then A else if 1 - pB < v then B else e (⌈(v - pA) / pB⌉₊ - 1)
 
-/-- Between the levels `pA` and `1 - pB`, the index of the piece is less than the number
-`⌈(1 - pA - pB) / pB⌉₊` of pieces. -/
+/-- Between the levels {lean}`pA` and {lean}`1 - pB`, the index of the piece is less than the number
+{lean}`⌈(1 - pA - pB) / pB⌉₊` of pieces. -/
 private theorem ceil_sub_one_lt (hpB : 0 < pB) {v : ℝ} (h1 : pA < v) (h2 : v ≤ 1 - pB) :
     ⌈(v - pA) / pB⌉₊ - 1 < ⌈(1 - pA - pB) / pB⌉₊ := by
   have hpos : 0 < ⌈(v - pA) / pB⌉₊ := Nat.ceil_pos.2 (div_pos (by linarith) hpB)
@@ -80,8 +87,8 @@ private theorem ceil_sub_one_lt (hpB : 0 < pB) {v : ℝ} (h1 : pA < v) (h2 : v �
     Nat.ceil_mono (div_le_div_of_nonneg_right (by linarith) hpB.le)
   omega
 
-/-- A level of a class other than `A` and `B` lies in the slab, and its class is that of its
-piece. -/
+/-- A level of a class other than {lean}`A` and {lean}`B` lies in the slab, and its class is that of
+its piece. -/
 private theorem levelClass_eq_of_ne {c : ι} (hcA : c ≠ A) (hcB : c ≠ B) {v : ℝ}
     (h : levelClass pA pB A B e v = c) :
     pA < v ∧ v ≤ 1 - pB ∧ e (⌈(v - pA) / pB⌉₊ - 1) = c := by
@@ -95,7 +102,7 @@ variable (hpB : 0 < pB) (hAB : A ≠ B)
   (he : ∀ j < ⌈(1 - pA - pB) / pB⌉₊, e j ≠ A ∧ e j ≠ B)
 include hpB hAB he
 
-/-- The levels of class `A` are those at most `pA`. -/
+/-- The levels of class {lean}`A` are those at most {lean}`pA`. -/
 private theorem levelClass_eq_left_iff {v : ℝ} : levelClass pA pB A B e v = A ↔ v ≤ pA := by
   unfold levelClass
   split_ifs with h1 h2
@@ -103,7 +110,7 @@ private theorem levelClass_eq_left_iff {v : ℝ} : levelClass pA pB A B e v = A 
   · simp [h1, hAB.symm]
   · simpa [h1] using (he _ (ceil_sub_one_lt hpB (not_le.1 h1) (not_lt.1 h2))).1
 
-/-- The levels of class `B` are those above `1 - pB`. -/
+/-- The levels of class {lean}`B` are those above {lean}`1 - pB`. -/
 private theorem levelClass_eq_right_iff (hsum : pA + pB ≤ 1) {v : ℝ} :
     levelClass pA pB A B e v = B ↔ 1 - pB < v := by
   unfold levelClass
@@ -114,8 +121,8 @@ private theorem levelClass_eq_right_iff (hsum : pA + pB ≤ 1) {v : ℝ} :
   · simpa [h2] using (he _ (ceil_sub_one_lt hpB (not_le.1 h1) (not_lt.1 h2))).2
 
 omit hAB he in
-/-- If the slab classes are distinct, the levels of any class other than `A` and `B` lie in one
-piece of length `pB`. -/
+/-- If the slab classes are distinct, the levels of any class other than {lean}`A` and {lean}`B` lie
+in one piece of length {lean}`pB`. -/
 private theorem exists_setOf_levelClass_eq_subset (hinj : InjOn e (Iio ⌈(1 - pA - pB) / pB⌉₊))
     {c : ι} (hcA : c ≠ A) (hcB : c ≠ B) :
     ∃ α, {v | levelClass pA pB A B e v = c} ⊆ Ioc α (α + pB) := by
@@ -148,8 +155,8 @@ private theorem measurable_levelClass [MeasurableSpace ι] {pA pB : ℝ} {A B : 
 
 /-! ### Gaussian probabilities of levels -/
 
-/-- At a level `p ∈ (0, 1)`, the Gaussian probability that the shifted level
-`Φ (⟪z, u⟫ + r)` is at most `p` is `Φ (Φ⁻¹ p - r)`. -/
+/-- At a level $`p \in (0, 1)`, the Gaussian probability that the shifted level
+$`\Phi(\langle z, u \rangle + r)` is at most {lean}`p` is $`\Phi(\Phi^{-1}(p) - r)`. -/
 private theorem measureReal_setOf_cdf_inner_add_le {u : E} (hu : ‖u‖ = 1) {p : ℝ}
     (hp : p ∈ Ioo 0 1) (r : ℝ) :
     (stdGaussian E).real {z | cdf (gaussianReal 0 1) (⟪z, u⟫ + r) ≤ p} =
@@ -162,8 +169,8 @@ private theorem measureReal_setOf_cdf_inner_add_le {u : E} (hu : ‖u‖ = 1) {p
       cdf_quantile_gaussianReal 0 one_ne_zero hp]
   rw [hset, measureReal_stdGaussian_setOf_inner_le hu]
 
-/-- At a level `p ∈ (0, 1)`, the Gaussian probability that the shifted level
-`Φ (⟪z, u⟫ + r)` exceeds `1 - p` is `Φ (Φ⁻¹ p + r)`. -/
+/-- At a level $`p \in (0, 1)`, the Gaussian probability that the shifted level
+$`\Phi(\langle z, u \rangle + r)` exceeds $`1 - p` is $`\Phi(\Phi^{-1}(p) + r)`. -/
 private theorem measureReal_setOf_one_sub_lt_cdf_inner_add {u : E} (hu : ‖u‖ = 1) {p : ℝ}
     (hp : p ∈ Ioo 0 1) (r : ℝ) :
     (stdGaussian E).real {z | 1 - p < cdf (gaussianReal 0 1) (⟪z, u⟫ + r)} =
@@ -179,8 +186,8 @@ private theorem measureReal_setOf_one_sub_lt_cdf_inner_add {u : E} (hu : ‖u‖
     constructor <;> intro h <;> linarith
   rw [hset, measureReal_stdGaussian_setOf_inner_lt (by rwa [norm_neg])]
 
-/-- Under the standard Gaussian the level `Φ ⟪z, u⟫` is uniform on `[0, 1]`, so it lies in a set
-contained in `(α, β]` with probability at most `β - α`. -/
+/-- Under the standard Gaussian the level $`\Phi(\langle z, u \rangle)` is uniform on $`[0, 1]`, so
+it lies in a set contained in $`(\alpha, \beta]` with probability at most $`\beta - \alpha`. -/
 private theorem measureReal_setOf_cdf_inner_mem_le {u : E} (hu : ‖u‖ = 1) {S : Set ℝ}
     {α β : ℝ} (hS : S ⊆ Ioc α β) (hαβ : α ≤ β) :
     (stdGaussian E).real {z | cdf (gaussianReal 0 1) ⟪z, u⟫ ∈ S} ≤ β - α := by
@@ -198,13 +205,14 @@ private theorem measureReal_setOf_cdf_inner_mem_le {u : E} (hu : ‖u‖ = 1) {S
 
 /-! ### The slab classifier -/
 
-/-- The slab classifier: the class of the level `Φ (⟪y - x, u⟫ / σ)` of `y`. -/
+/-- The slab classifier: the class of the level $`\Phi(\langle y - x, u \rangle / \sigma)` of
+{lean}`y`. -/
 private def slabClassifier (σ pA pB : ℝ) (A B : ι) (e : ℕ → ι) (x u y : E) : ι :=
   levelClass pA pB A B e (cdf (gaussianReal 0 1) (⟪y - x, u⟫ / σ))
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- At the noisy input `x + s • u + σ • z`, the level of the slab classifier is
-`Φ (⟪z, u⟫ + s / σ)`. -/
+/-- At the noisy input $`x + s \cdot u + \sigma \cdot z`, the level of the slab classifier is
+$`\Phi(\langle z, u \rangle + s / \sigma)`. -/
 private theorem slabClassifier_add_smul_add_smul {σ : ℝ} (hσ : σ ≠ 0) {pA pB : ℝ} {A B : ι}
     {e : ℕ → ι} {x u : E} (hu : ‖u‖ = 1) (s : ℝ) (z : E) :
     slabClassifier σ pA pB A B e x u (x + s • u + σ • z) =
@@ -216,12 +224,13 @@ private theorem slabClassifier_add_smul_add_smul {σ : ℝ} (hσ : σ ≠ 0) {pA
   field_simp
   ring
 
-/-- **The slab classifier.** Let `u` be a unit vector, `pA, pB > 0` with `pA + pB ≤ 1`, and
-suppose there are at least `2 + ⌈(1 - pA - pB) / pB⌉₊` classes. Then for any two classes
-`A ≠ B` there is a measurable classifier whose class probabilities under Gaussian noise of scale
-`σ ≠ 0` are `pA` for `A` and `pB` for `B` at `x`, are at most `pB` at `x` for every class other
-than `A`, and are `Φ (Φ⁻¹ pA - s / σ)` for `A` and `Φ (Φ⁻¹ pB + s / σ)` for `B` at every point
-`x + s • u`. -/
+/-- *The slab classifier.* Let {lean}`u` be a unit vector, $`pA, pB > 0` with {lean}`pA + pB ≤ 1`,
+and suppose there are at least {lean}`2 + ⌈(1 - pA - pB) / pB⌉₊` classes. Then for any two classes
+$`A \ne B` there is a measurable classifier whose class probabilities under Gaussian noise of scale
+$`\sigma \ne 0` are {lean}`pA` for {lean}`A` and {lean}`pB` for {lean}`B` at {lean}`x`, are at most
+{lean}`pB` at {lean}`x` for every class other than {lean}`A`, and are
+$`\Phi(\Phi^{-1}(pA) - s / \sigma)` for {lean}`A` and $`\Phi(\Phi^{-1}(pB) + s / \sigma)` for
+{lean}`B` at every point $`x + s \cdot u`. -/
 theorem exists_classifier_classProb_add_smul [Fintype ι] [MeasurableSpace ι] {σ : ℝ}
     (hσ : σ ≠ 0) {pA pB : ℝ} (hpA : 0 < pA) (hpB : 0 < pB) (hsum : pA + pB ≤ 1)
     (hk : 2 + ⌈(1 - pA - pB) / pB⌉₊ ≤ Fintype.card ι) {A B : ι} (hAB : A ≠ B) (x : E) {u : E}
@@ -282,8 +291,9 @@ theorem exists_classifier_classProb_add_smul [Fintype ι] [MeasurableSpace ι] {
 
 /-! ### Sharpness -/
 
-/-- Beyond Cohen's radius the probability of `B` overtakes that of `A`: if
-`(σ / 2) (a - b) < s` with `σ > 0`, then `Φ (a - s / σ) < Φ (b + s / σ)`. -/
+/-- Beyond Cohen's radius the probability of $`B` overtakes that of $`A`: if
+$`(\sigma / 2) (a - b) < s` with $`\sigma > 0`, then
+$`\Phi (a - s / \sigma) < \Phi (b + s / \sigma)`. -/
 private theorem cdf_sub_div_lt_cdf_add_div {σ : ℝ} (hσ : 0 < σ) {a b s : ℝ}
     (hs : σ / 2 * (a - b) < s) :
     cdf (gaussianReal 0 1) (a - s / σ) < cdf (gaussianReal 0 1) (b + s / σ) := by
@@ -293,11 +303,11 @@ private theorem cdf_sub_div_lt_cdf_add_div {σ : ℝ} (hσ : 0 < σ) {a b s : �
     linarith
   linarith
 
-/-- **Sharpness of Cohen's radius** (Cohen–Rosenfeld–Kolter, Theorem 2). Let `pA, pB > 0` with
-`pA + pB ≤ 1`, and suppose there are at least `2 + ⌈(1 - pA - pB) / pB⌉₊` classes. For every
-`δ` beyond the radius `(σ / 2) (Φ⁻¹ pA - Φ⁻¹ pB)` there is a measurable classifier with
-`P_A(x) = pA`, `P_B(x) = pB` and `P_c(x) ≤ pB` for every `c ≠ A`, for which `B` is strictly more
-probable than `A` at `x + δ`. -/
+/-- *Sharpness of Cohen's radius* (Cohen–Rosenfeld–Kolter, Theorem 2). Let $`pA, pB > 0` with
+{lean}`pA + pB ≤ 1`, and suppose there are at least {lean}`2 + ⌈(1 - pA - pB) / pB⌉₊` classes. For
+every {lean}`δ` beyond the radius $`(\sigma / 2) (\Phi^{-1}(pA) - \Phi^{-1}(pB))` there is a
+measurable classifier with $`P_A(x) = pA`, $`P_B(x) = pB` and $`P_c(x) \le pB` for every $`c \ne A`,
+for which {lean}`B` is strictly more probable than {lean}`A` at $`x + \delta`. -/
 theorem exists_classifier_not_certified [Nontrivial E] [Fintype ι] [MeasurableSpace ι] {σ : ℝ}
     (hσ : 0 < σ) {pA pB : ℝ} (hpA : 0 < pA) (hpB : 0 < pB) (hsum : pA + pB ≤ 1)
     (hk : 2 + ⌈(1 - pA - pB) / pB⌉₊ ≤ Fintype.card ι) {A B : ι} (hAB : A ≠ B) (x δ : E)
@@ -318,11 +328,11 @@ theorem exists_classifier_not_certified [Nontrivial E] [Fintype ι] [MeasurableS
   rw [hδu, (hs _).1, (hs _).2]
   exact cdf_sub_div_lt_cdf_add_div hσ hδ
 
-/-- **Cohen's radius is the exact certified radius of some classifier.** Let
-`0 < pB ≤ pA` with `pA + pB ≤ 1`, and suppose there are at least
-`2 + ⌈(1 - pA - pB) / pB⌉₊` classes. Then some measurable classifier with `P_A(x) = pA`,
-`P_B(x) = pB` and `P_c(x) ≤ pB` for every `c ≠ A` has `(σ / 2) (Φ⁻¹ pA - Φ⁻¹ pB)` as its
-greatest certified radius at `x` with class `A`. -/
+/-- *Cohen's radius is the exact certified radius of some classifier.* Let $`0 < pB \le pA` with
+{lean}`pA + pB ≤ 1`, and suppose there are at least {lean}`2 + ⌈(1 - pA - pB) / pB⌉₊` classes. Then
+some measurable classifier with $`P_A(x) = pA`, $`P_B(x) = pB` and $`P_c(x) \le pB` for every
+$`c \ne A` has $`(\sigma / 2) (\Phi^{-1}(pA) - \Phi^{-1}(pB))` as its greatest certified radius at
+{lean}`x` with class {lean}`A`. -/
 theorem exists_classifier_isGreatest_smoothCertified [Nontrivial E] [Fintype ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι] {σ : ℝ} (hσ : 0 < σ) {pA pB : ℝ}
     (hpB : 0 < pB) (hBA : pB ≤ pA) (hsum : pA + pB ≤ 1)
@@ -353,9 +363,9 @@ theorem exists_classifier_isGreatest_smoothCertified [Nontrivial E] [Fintype ι]
   rw [(hs _).1, (hs _).2] at hlt'
   exact hlt'.not_gt (cdf_sub_div_lt_cdf_add_div hσ (by rw [← hR₀def]; linarith))
 
-/-- **The number of classes is necessary.** If `P_A(x) ≤ pA < 1` and `P_c(x) ≤ pB` for every
-class `c ≠ A`, then there are at least `2 + ⌈(1 - pA - pB) / pB⌉₊` classes, since the class
-probabilities sum to one. These bounds force `pB > 0`. -/
+/-- *The number of classes is necessary.* If $`P_A(x) \le pA < 1` and $`P_c(x) \le pB` for every
+class $`c \ne A`, then there are at least {lean}`2 + ⌈(1 - pA - pB) / pB⌉₊` classes, since the class
+probabilities sum to one. These bounds force {lean}`pB > 0`. -/
 theorem two_add_ceil_le_card_of_classProb_le [Fintype ι] [MeasurableSpace ι]
     [MeasurableSingletonClass ι] {σ : ℝ} {C : E → ι} (hC : Measurable C) {x : E} {A : ι}
     {pA pB : ℝ} (hpA : pA < 1) (hA : classProb σ C A x ≤ pA)

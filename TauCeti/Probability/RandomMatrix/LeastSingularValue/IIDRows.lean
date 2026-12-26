@@ -12,86 +12,95 @@ public import TauCeti.Probability.RandomMatrix.LeastSingularValue.PoorVectors
 import TauCeti.Analysis.Normed.Lp.PiLp.Basic
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poor and rich vectors for a deterministic matrix plus a matrix with i.i.d. rows
 
-Let `M` be a deterministic complex `N × N` matrix and `X` a random matrix with independent rows,
-each of which has independent entries of law `ν`. Along a weight vector `u`, the scalar product
-of a row of `M + X` with `u` is a deterministic shift of the random walk `∑ⱼ uⱼ xⱼ` with steps of
-law `ν`. So its probability of lying in a closed disc of radius `r` is at most the small ball
-probability `p_{r,ν}(u) = sup_z P(|∑ⱼ uⱼ xⱼ - z| ≤ r)` of Tao and Vu.
+Let $`M` be a deterministic complex $`N \times N` matrix and $`X` a random matrix with independent
+rows, each of which has independent entries of law $`\nu`. Along a weight vector $`u`, the scalar
+product of a row of $`M + X` with $`u` is a deterministic shift of the random walk $`\sum_j u_j x_j`
+with steps of law $`\nu`. So its probability of lying in a closed disc of radius $`r` is at most the
+small ball probability $`p_{r,\nu}(u) = \sup_z P(|\sum_j u_j x_j - z| \le r)` of Tao and Vu.
 
-Tao and Vu bound the least singular value of `M + X` from below by splitting the unit sphere
-into *poor* vectors `v`, whose small ball probability is below a threshold `q`, and *rich*
-vectors. This file states both halves of that split in terms of `p_{r,ν}`:
+Tao and Vu bound the least singular value of $`M + X` from below by splitting the unit sphere
+into _poor_ vectors $`v`, whose small ball probability is below a threshold $`q`, and _rich_
+vectors. This file states both halves of that split in terms of $`p_{r,\nu}`:
 
-* poor vectors: `‖(M + X) v‖ < t` for some unit vector `v` with `p_{2 √N t, ν}(v) ≤ q` has
-  probability at most `N q`;
-* rich vectors: if every vector of a set `S` has `p_{r,ν}(v) ≤ q` and `S` has a finite `β`-net
-  `V` in the sup norm, and the entries are bounded by `T`, then `‖(M + X) v‖ ≤ t` for some
-  `v ∈ S` has probability at most `P(‖M + X‖ > L) + #V C(N, N - k) q ^ (N - k)`, provided
-  `0 ≤ s`, `s + T N β ≤ r` and `(t + L √N β) ^ 2 ≤ (k + 1) s ^ 2`.
+* poor vectors: $`\|(M + X) v\| < t` for some unit vector $`v` with
+  $`p_{2 \sqrt{N} t, \nu}(v) \le q` has probability at most $`N q`;
+* rich vectors: if every vector of a set $`S` has $`p_{r,\nu}(v) \le q` and $`S` has a finite
+  $`\beta`-net $`V` in the sup norm, and the entries are bounded by $`T`, then
+  $`\|(M + X) v\| \le t` for some $`v \in S` has probability at most
+  $`P(\|M + X\| > L) + \#V \, C(N, N - k) \, q^{N - k}`, provided $`0 \le s`, $`s + T N \beta \le r`
+  and $`(t + L \sqrt{N} \beta)^2 \le (k + 1) s^2`.
 
 The inverse Littlewood–Offord theorem of Tao and Vu supplies the sup-norm net of the vectors
 whose small ball probabilities lie in a fixed range, which is how the second bound is used.
 
 Tao and Vu's proof of the least singular value bound then sorts the rich vectors, those with
-`q₀ < p_{r 0,ν}(v)`, along increasing radii `r 0 ≤ r 1 ≤ ⋯ ≤ r J`. If `1 ≤ c ^ J q₀`, the
-small ball probability of a rich vector grows by at most the factor `c` from some radius `r j`
-to the next, since it cannot exceed `1`, and `p_{r j,ν}(v)` lies in one of the level intervals
-`[p (k + 1), p k]` of a grid with `p 0 ≥ 1` and `p K ≤ q₀`. On each such class the second bound
-applies with `q = min(c p k, d)`, where `d` bounds `p_{r J,ν}` on the unit sphere. This gives,
-for any finite sets `V j k` containing a point within sup distance `r j` of each unit vector `v`
-with `p (k + 1) ≤ p_{r j,ν}(v)`:
+$`q_0 < p_{r 0,\nu}(v)`, along increasing radii $`r 0 \le r 1 \le \cdots \le r J`. If
+$`1 \le c^J q_0`, the small ball probability of a rich vector grows by at most the factor $`c` from
+some radius $`r(j)` to the next, since it cannot exceed $`1`, and $`p_{r j,\nu}(v)` lies in one of
+the level intervals $`[p(k + 1), p(k)]` of a grid with $`p 0 \ge 1` and $`p K \le q_0`. On each such
+class the second bound applies with $`q = \min(c \, p(k), d)`, where $`d` bounds $`p_{r J,\nu}` on
+the unit sphere. This gives, for any finite sets $`V(j, k)` containing a point within sup distance
+$`r(j)` of each unit vector $`v` with $`p (k + 1) \le p_{r j,\nu}(v)`:
 
-* rich vectors: `‖(M + X) v‖ ≤ t` for some rich unit vector `v` has probability at most the sum
-  over `j < J` and `k < K` of `P(‖M + X‖ > L) + #(V j k) C(N, N - m) min(c p k, d) ^ (N - m)`,
-  provided `0 ≤ s j`, `s j + T N r j ≤ r (j + 1)` and `(t + L √N r j) ^ 2 ≤ (m + 1) s j ^ 2`;
-* least singular value: if `2 √N t ≤ r 0`, the least singular value of `M + X` is less than `t`
-  with probability at most `N q₀` plus the same sum.
+* rich vectors: $`\|(M + X) v\| \le t` for some rich unit vector $`v` has probability at most the
+  sum over $`j < J` and $`k < K` of
+  $`P(\|M + X\| > L) + \#V(j, k) \, C(N, N - m) \min(c \, p(k), d)^{N - m}`, provided $`0 \le s j`,
+  $`s j + T N r j \le r (j + 1)` and $`(t + L \sqrt{N} r j)^2 \le (m + 1) s j^2`;
+* least singular value: if $`2 \sqrt{N} t \le r 0`, the least singular value of $`M + X` is less
+  than $`t` with probability at most $`N q_0` plus the same sum.
 
-When the radii are positive, finite sets `V j k` with this covering property exist because the
+When the radii are positive, finite sets $`V(j, k)` with this covering property exist because the
 unit sphere is compact. For entries with controlled second moment, Tao and Vu's inverse
-Littlewood–Offord theorem gives such sets of size at most `N^{(ε - 1/2) N} p (k + 1)^{-N}` plus a
-subexponential term, and their crude second-moment bound gives some `d < 1` once `r J` is small.
+Littlewood–Offord theorem gives such sets of size at most
+$`N^{(\varepsilon - 1/2) N} p (k + 1)^{-N}` plus a subexponential term, and their crude
+second-moment bound gives some $`d < 1` once $`r(J)` is small.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measure_exists_norm_toEuclideanLin_add_lt_le`: the probability
-  that `‖(M + X) v‖ < t` for some unit vector `v` with `p_{2 √N t, ν}(v) ≤ q` is at most `N q`.
-* `ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_add_le_le`: if every
-  `v ∈ S` has `p_{r,ν}(v) ≤ q`, every point of `S` is within sup distance `β` of the finite set
-  `V`, the entries are bounded by `T`, `0 ≤ s`, `s + T N β ≤ r` and
-  `(t + L √N β) ^ 2 ≤ (k + 1) s ^ 2`, then the probability that `‖(M + X) v‖ ≤ t` for some
-  `v ∈ S` is at most `P(‖M + X‖ > L) + #V C(N, N - k) q ^ (N - k)`, where `‖M + X‖` is the
-  Euclidean operator norm.
-* `ProbabilityTheory.iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le`:
-  the probability that `‖(M + X) v‖ ≤ t` for some unit vector `v` with `q₀ < p_{r 0,ν}(v)` is at
-  most `∑_{j < J} ∑_{k < K} (P(‖M + X‖ > L) + #(V j k) C(N, N - m) min(c p k, d) ^ (N - m))`.
-* `ProbabilityTheory.iIndepFun.measure_minimalStretch_toEuclideanLin_add_lt_le`: if
-  `2 √N t ≤ r 0`, the least singular value of `M + X` is less than `t` with probability at most
-  `N q₀ + ∑_{j < J} ∑_{k < K} (P(‖M + X‖ > L) + #(V j k) C(N, N - m) min(c p k, d) ^ (N - m))`.
+* {forward}`ProbabilityTheory.iIndepFun.measure_exists_norm_toEuclideanLin_add_lt_le`: the
+  probability that $`\|(M + X) v\| < t` for some unit vector $`v` with
+  $`p_{2 \sqrt{N} t, \nu}(v) \le q` is at most $`N q`.
+* {forward}`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_add_le_le`: if every
+  $`v \in S` has $`p_{r,\nu}(v) \le q`, every point of $`S` is within sup distance $`\beta` of the
+  finite set $`V`, the entries are bounded by $`T`, $`0 \le s`, $`s + T N \beta \le r` and
+  $`(t + L \sqrt{N} \beta)^2 \le (k + 1) s^2`, then the probability that $`\|(M + X) v\| \le t` for
+  some $`v \in S` is at most $`P(\|M + X\| > L) + \#V \, C(N, N - k) \, q^{N - k}`, where
+  $`\|M + X\|` is the Euclidean operator norm.
+* {forward}`ProbabilityTheory.iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le`:
+  the probability that $`\|(M + X) v\| \le t` for some unit vector $`v` with $`q_0 < p_{r 0,\nu}(v)`
+  is at most
+  $`\sum_{j < J} \sum_{k < K} \left(P(\|M + X\| > L) + \#V(j, k) \, C(N, N - m) \min(c \, p(k), d)^{N - m}\right)`.
+* {forward}`ProbabilityTheory.iIndepFun.measure_minimalStretch_toEuclideanLin_add_lt_le`: if
+  $`2 \sqrt{N} t \le r 0`, the least singular value of $`M + X` is less than $`t` with probability
+  at most
+  $`N q_0 + \sum_{j < J} \sum_{k < K} \left(P(\|M + X\| > L) + \#V(j, k) \, C(N, N - m) \min(c \, p(k), d)^{N - m}\right)`.
 
 ## Implementation notes
 
 Both bounds specialise the matrix statements
-`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_lt_le` (poor vectors) and
-`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_le_le` (Euclidean nets) to the
-rows of `M + X`, which are independent by `ProbabilityTheory.iIndepFun.row_add`; a single row
-is handled by `ProbabilityTheory.HasLaw.measure_norm_add_dotProduct_le_le_smallBallProb`. For
-the net bound, only the points of `V` within sup distance `β` of `S` are used: such a point `u`
-is close to some `v ∈ S`, the walks along `u` and `v` differ by at most
-`T ∑ⱼ |uⱼ - vⱼ| ≤ T N β`, and so `p_{s,ν}(u) ≤ p_{r,ν}(v) ≤ q`.
+{name}`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_lt_le` (poor vectors) and
+{name}`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_le_le` (Euclidean nets) to
+the rows of $`M + X`, which are independent by {name}`ProbabilityTheory.iIndepFun.row_add`; a single
+row is handled by {name}`ProbabilityTheory.HasLaw.measure_norm_add_dotProduct_le_le_smallBallProb`.
+For the net bound, only the points of $`V` within sup distance $`\beta` of $`S` are used: such a
+point $`u` is close to some $`v \in S`, the walks along $`u` and $`v` differ by at most
+$`T \sum_j |u_j - v_j| \le T N \beta`, and so $`p_{s,\nu}(u) \le p_{r,\nu}(v) \le q`.
 
-For the rich vectors, if `p_{r (j + 1),ν}(v) > c p_{r j,ν}(v)` for every `j < J`, then
-`1 ≤ c ^ J q₀ < c ^ J p_{r 0,ν}(v) ≤ p_{r J,ν}(v) ≤ 1`, which is absurd. The level `k` is the
-first index with `p (k + 1) ≤ p_{r j,ν}(v)`. A least singular value below `t` is attained at a
-unit vector, which is either poor at radius `2 √N t` or rich.
+For the rich vectors, if $`p_{r (j + 1),\nu}(v) > c p_{r j,\nu}(v)` for every $`j < J`, then
+$`1 \le c^J q_0 < c^J p_{r 0,\nu}(v) \le p_{r J,\nu}(v) \le 1`, which is absurd. The level $`k` is
+the first index with $`p (k + 1) \le p_{r j,\nu}(v)`. A least singular value below $`t` is attained
+at a unit vector, which is either poor at radius $`2 \sqrt{N} t` or rich.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Lemmas 11.3 and 11.4 and the proof of Theorem 11.1, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -106,9 +115,9 @@ variable {Ω n : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ν : Measure ℂ}
   {X : Ω → Matrix n n ℂ} [Fintype n] [DecidableEq n]
 
 omit [DecidableEq n] in
-/-- The scalar product of row `i` of `M + X` with `u` is that of row `i` of `M`, a constant, plus
-that of row `i` of `X`, so it lies in the closed disc of radius `s` about `0` with probability at
-most `p_{s,ν}(u)`. -/
+/-- The scalar product of row {lean}`i` of $`M + X` with {lean}`u` is that of row {lean}`i` of
+{lean}`M`, a constant, plus that of row {lean}`i` of {lean}`X`, so it lies in the closed disc of
+radius {lean}`s` about $`0` with probability at most $`p_{s,\nu}(u)`. -/
 private theorem measure_norm_add_row_dotProduct_le_le {i : n}
     (hX : HasLaw (fun ω ↦ (X ω).row i) (Measure.pi fun _ : n ↦ ν) P) (M : Matrix n n ℂ)
     (u : n → ℂ) (s : ℝ) :
@@ -117,10 +126,10 @@ private theorem measure_norm_add_row_dotProduct_le_le {i : n}
     rw [← row_apply' (M + X ω) i, row_add, Pi.add_apply, add_dotProduct]
   simpa only [h] using hX.measure_norm_add_dotProduct_le_le_smallBallProb (M.row i ⬝ᵥ u) u s
 
-/-- **Poor vectors are negligible** (Tao–Vu). Let `M` be a deterministic `N × N` matrix and `X`
-a random matrix with independent rows, each with independent entries of law `ν`. Then the
-probability that `‖(M + X) v‖ < t` for some unit vector `v` whose small ball probability
-`p_{2 √N t, ν}(v)` is at most `q` is at most `N q`. -/
+/-- *Poor vectors are negligible* (Tao–Vu). Let {lean}`M` be a deterministic $`N \times N` matrix
+and {lean}`X` a random matrix with independent rows, each with independent entries of law {lean}`ν`.
+Then the probability that $`\|(M + X) v\| < t` for some unit vector $`v` whose small ball
+probability $`p_{2 \sqrt{N} t, \nu}(v)` is at most {lean}`q` is at most $`N q`. -/
 theorem iIndepFun.measure_exists_norm_toEuclideanLin_add_lt_le
     (hind : iIndepFun (fun i ω ↦ (X ω).row i) P)
     (hX : ∀ i, HasLaw (fun ω ↦ (X ω).row i) (Measure.pi fun _ : n ↦ ν) P) (M : Matrix n n ℂ)
@@ -142,13 +151,14 @@ theorem iIndepFun.measure_exists_norm_toEuclideanLin_add_lt_le
     ((measure_norm_add_row_dotProduct_le_le (hX i) M u _).trans hu.2)
   exact (hω.le : ‖(M + X ω) i ⬝ᵥ u‖ ≤ _)
 
-/-- **Net bound for vectors with small concentration** (Tao–Vu). Let `M` be a deterministic
-`N × N` matrix and `X` a random matrix with independent rows, each with independent entries of
-law `ν` bounded by `T`. Let `S` be a set of vectors whose small ball probabilities `p_{r,ν}(v)`
-are at most `q`, and `V` a finite set containing, for every `v ∈ S`, a point within sup distance
-`β` of `v`. If `0 ≤ s`, `s + T N β ≤ r` and `(t + L √N β) ^ 2 ≤ (k + 1) s ^ 2`, then the
-probability that `‖(M + X) v‖ ≤ t` for some `v ∈ S` is at most the probability that the
-Euclidean operator norm of `M + X` exceeds `L`, plus `#V C(N, N - k) q ^ (N - k)`. -/
+/-- *Net bound for vectors with small concentration* (Tao–Vu). Let {lean}`M` be a deterministic
+$`N \times N` matrix and {lean}`X` a random matrix with independent rows, each with independent
+entries of law {lean}`ν` bounded by {lean}`T`. Let {lean}`S` be a set of vectors whose small ball
+probabilities $`p_{r,\nu}(v)` are at most {lean}`q`, and {lean}`V` a finite set containing, for
+every $`v \in S`, a point within sup distance {lean}`β` of $`v`. If $`0 \le s`,
+$`s + T N \beta \le r` and $`(t + L \sqrt{N} \beta)^2 \le (k + 1) s^2`, then the probability that
+$`\|(M + X) v\| \le t` for some $`v \in S` is at most the probability that the Euclidean operator
+norm of $`M + X` exceeds {lean}`L`, plus $`\#V \, C(N, N - k) \, q^{N - k}`. -/
 theorem iIndepFun.measure_exists_mem_norm_toEuclideanLin_add_le_le [SigmaFinite ν]
     (hind : iIndepFun (fun i ω ↦ (X ω).row i) P)
     (hX : ∀ i, HasLaw (fun ω ↦ (X ω).row i) (Measure.pi fun _ : n ↦ ν) P) {T : ℝ}
@@ -193,11 +203,11 @@ theorem iIndepFun.measure_exists_mem_norm_toEuclideanLin_add_le_le [SigmaFinite 
     exact Finset.filter_subset _ V
 
 omit [DecidableEq n] in
-/-- Pigeonhole over scales and levels. Let the radii `r j` increase, let `1 ≤ c ^ J q₀`, and
-let the levels satisfy `1 ≤ p 0` and `p K ≤ q₀`. If `q₀ < p_{r 0,ν}(v)` for a probability law
-`ν`, then for some `j < J` the small ball probability grows by at most the factor `c` from
-radius `r j` to radius `r (j + 1)`, and `p_{r j,ν}(v)` lies between `p (k + 1)` and `p k` for
-some `k < K`. -/
+/-- Pigeonhole over scales and levels. Let the radii $`r(j)` increase, let $`1 \le c^J q_0`, and let
+the levels satisfy {lean}`1 ≤ p 0` and {lean}`p K ≤ q₀`. If $`q_0 < p_{r 0,\nu}(v)` for a
+probability law {lean}`ν`, then for some $`j < J` the small ball probability grows by at most the
+factor {lean}`c` from radius $`r(j)` to radius $`r(j + 1)`, and $`p_{r j,\nu}(v)` lies between
+$`p(k + 1)` and $`p(k)` for some $`k < K`. -/
 private theorem exists_smallBallProb_mem_level [IsProbabilityMeasure ν]
     {v : EuclideanSpace ℂ n} {J K : ℕ} {r : ℕ → ℝ≥0} (hr : Monotone r) {c : ℝ≥0} {q₀ : ℝ≥0∞}
     (hc : 1 ≤ (c : ℝ≥0∞) ^ J * q₀) {p : ℕ → ℝ≥0∞} (hp₀ : 1 ≤ p 0) (hpK : p K ≤ q₀)
@@ -238,16 +248,17 @@ private theorem exists_smallBallProb_mem_level [IsProbabilityMeasure ν]
     rw [Nat.sub_add_cancel hk] at hmin
     exact hmin.le
 
-/-- **Rich vectors are negligible, given nets of their level sets** (Tao–Vu, Lemma 11.4). Let
-`M` be a deterministic `N × N` matrix and `X` a random matrix with independent rows, each with
-independent entries of a σ-finite law `ν` bounded by `T`. Fix increasing radii
-`r 0 ≤ r 1 ≤ ⋯ ≤ r J`, a ratio `c` with `1 ≤ c ^ J q₀` and levels `p 0 ≥ 1` and `p K ≤ q₀`.
-Suppose that for all `j < J` and `k < K` the finite set `V j k` contains, for every unit
-vector `v` with `p (k + 1) ≤ p_{r j,ν}(v)`, a point within sup distance `r j` of `v`, and that
-every unit vector has `p_{r J,ν}(v) ≤ d`. If `0 ≤ s j`, `s j + T N r j ≤ r (j + 1)` and
-`(t + L √N r j) ^ 2 ≤ (m + 1) s j ^ 2` for all `j < J`, then the probability that
-`‖(M + X) v‖ ≤ t` for some unit vector `v` with `q₀ < p_{r 0,ν}(v)` is at most the sum over
-`j < J` and `k < K` of `P(‖M + X‖ > L) + #(V j k) C(N, N - m) min(c p k, d) ^ (N - m)`. -/
+/-- *Rich vectors are negligible, given nets of their level sets* (Tao–Vu, Lemma 11.4). Let
+{lean}`M` be a deterministic $`N \times N` matrix and {lean}`X` a random matrix with independent
+rows, each with independent entries of a σ-finite law {lean}`ν` bounded by {lean}`T`. Fix increasing
+radii $`r 0 \le r 1 \le \cdots \le r J`, a ratio {lean}`c` with $`1 \le c^J q_0` and levels
+{lean}`p 0 ≥ 1` and {lean}`p K ≤ q₀`. Suppose that for all $`j < J` and $`k < K` the finite set
+$`V(j, k)` contains, for every unit vector $`v` with $`p (k + 1) \le p_{r j,\nu}(v)`, a point within
+sup distance $`r(j)` of $`v`, and that every unit vector has $`p_{r J,\nu}(v) \le d`. If
+$`0 \le s j`, $`s j + T N r j \le r (j + 1)` and $`(t + L \sqrt{N} r j)^2 \le (m + 1) s j^2` for all
+$`j < J`, then the probability that $`\|(M + X) v\| \le t` for some unit vector $`v` with
+$`q_0 < p_{r 0,\nu}(v)` is at most the sum over $`j < J` and $`k < K` of
+$`P(\|M + X\| > L) + \#V(j, k) \, C(N, N - m) \min(c \, p(k), d)^{N - m}`. -/
 theorem iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le
     [SigmaFinite ν] (hind : iIndepFun (fun i ω ↦ (X ω).row i) P)
     (hX : ∀ i, HasLaw (fun ω ↦ (X ω).row i) (Measure.pi fun _ : n ↦ ν) P) {T : ℝ}
@@ -297,14 +308,14 @@ theorem iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le
   exact le_min (hv.2.2.2.trans (by gcongr; exact hv.2.2.1))
     ((smallBallProb_mono ν v (by exact_mod_cast hr hj)).trans (hd v hv.1))
 
-/-- **The least singular value, given nets of the rich level sets** (Tao–Vu, proof of
-Theorem 11.1). Let `M` be a deterministic `N × N` matrix with `N ≥ 1` and `X` a random matrix
-with independent rows, each with independent entries of a σ-finite law `ν` bounded by `T`.
-Under the hypotheses of
-`ProbabilityTheory.iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le`,
-with first radius `r 0 ≥ 2 √N t`, the least singular value of `M + X` is less than `t` with
-probability at most `N q₀` plus the sum over `j < J` and `k < K` of
-`P(‖M + X‖ > L) + #(V j k) C(N, N - m) min(c p k, d) ^ (N - m)`. -/
+/-- *The least singular value, given nets of the rich level sets* (Tao–Vu, proof of Theorem 11.1).
+Let {lean}`M` be a deterministic $`N \times N` matrix with $`N \ge 1` and {lean}`X` a random matrix
+with independent rows, each with independent entries of a σ-finite law {lean}`ν` bounded by
+{lean}`T`. Under the hypotheses of
+{name}`ProbabilityTheory.iIndepFun.measure_exists_lt_smallBallProb_norm_toEuclideanLin_add_le_le`,
+with first radius $`r 0 \ge 2 \sqrt{N} t`, the least singular value of $`M + X` is less than
+{lean}`t` with probability at most $`N q_0` plus the sum over $`j < J` and $`k < K` of
+$`P(\|M + X\| > L) + \#V(j, k) \, C(N, N - m) \min(c \, p(k), d)^{N - m}`. -/
 theorem iIndepFun.measure_minimalStretch_toEuclideanLin_add_lt_le [Nonempty n]
     [SigmaFinite ν] (hind : iIndepFun (fun i ω ↦ (X ω).row i) P)
     (hX : ∀ i, HasLaw (fun ω ↦ (X ω).row i) (Measure.pi fun _ : n ↦ ν) P) {T : ℝ}

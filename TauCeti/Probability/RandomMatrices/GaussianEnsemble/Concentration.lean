@@ -8,50 +8,57 @@ module
 public import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Multivariate
 public import TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargeDeviation
 import TauCeti.Analysis.SpecialFunctions.Exp.Limits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Concentration of the eigenvalues of the GOE and GUE
 
-Each entry of the matrix `TauCeti.Probability.gaussianEnsemble β N g` has squared modulus at most
-`(g (i, j) ² + g (j, i) ²) / N`, so its Frobenius norm is at most `√(2 / N)` times the Euclidean
-norm of the array `g` (`TauCeti.Probability.frobenius_norm_gaussianEnsemble_sq_le`). By Weyl's
-perturbation bound, every ordered eigenvalue and the largest eigenvalue `λ_max` of a Hermitian
-matrix move by at most the Euclidean operator norm of a Hermitian perturbation
-(`Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm` and
-`Matrix.IsHermitian.abs_iSup_eigenvalues_sub_le_norm`), which is at most its Frobenius norm
-(`Matrix.l2_opNorm_le_frobenius_norm`), so each of them is a `√2 / √N`-Lipschitz function
-of `g` (`TauCeti.Probability.lipschitzWith_eigenvalues₀_gaussianEnsemble` and
-`TauCeti.Probability.lipschitzWith_iSup_eigenvalues_gaussianEnsemble`). When `g` has independent
-standard Gaussian coordinates, the dimension-free Gaussian concentration inequality
-(`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`) shows
-that each of them deviates from its mean by at least `t` with probability at most
-`2 exp (-N t² / 4)`: the eigenvalues fluctuate on the scale `N^(-1/2)` at most, with tails at
-the speed `N` of the largest-eigenvalue large deviation principle (Anderson, Guionnet and
-Zeitouni, §2.3 and Theorem 2.6.6). The same bound holds for every `β`, since `gaussianEnsemble β`
-is the GOE for `β = 1` and the GUE otherwise.
+Each entry of the matrix {forward_lean}`TauCeti.Probability.gaussianEnsemble β N g` has squared
+modulus at most $`(g(i, j)^2 + g(j, i)^2) / N`, so its Frobenius norm is at most $`\sqrt{2 / N}`
+times the Euclidean norm of the array $`g`
+({name}`TauCeti.Probability.frobenius_norm_gaussianEnsemble_sq_le`). By Weyl's perturbation bound,
+every ordered eigenvalue and the largest eigenvalue $`\lambda_{\max}` of a Hermitian matrix move by
+at most the Euclidean operator norm of a Hermitian perturbation
+({name}`Matrix.IsHermitian.abs_eigenvalues₀_sub_le_norm` and
+{name}`Matrix.IsHermitian.abs_iSup_eigenvalues_sub_le_norm`), which is at most its Frobenius norm
+({name}`Matrix.l2_opNorm_le_frobenius_norm`), so each of them is a $`\sqrt{2} / \sqrt{N}`-Lipschitz
+function of $`g` ({name}`TauCeti.Probability.lipschitzWith_eigenvalues₀_gaussianEnsemble` and
+{name}`TauCeti.Probability.lipschitzWith_iSup_eigenvalues_gaussianEnsemble`). When $`g` has
+independent standard Gaussian coordinates, the dimension-free Gaussian concentration inequality
+({name}`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_pi`) shows that
+each of them deviates from its mean by at least $`t` with probability at most $`2 \exp(-N t^2 / 4)`:
+the eigenvalues fluctuate on the scale $`N^{-1/2}` at most, with tails at the speed $`N` of the
+largest-eigenvalue large deviation principle (Anderson, Guionnet and Zeitouni, §2.3 and Theorem
+2.6.6). The same bound holds for every $`\beta`, since
+{forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β` is the GOE for $`\beta = 1` and the
+GUE otherwise.
 
-Combined with the left tail of `λ_max` at speed `N²`
-(`TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`), the
-concentration places the mean of `λ_max` above every `x < 2` for all large `N`: if the mean
-were at most `x`, then `λ_max` would exceed `(x + 2) / 2` with probability at most
-`2 exp (-N (2 - x)² / 16)`, while it is at most `(x + 2) / 2` with probability at most
-`exp (-c N²)`, and the two probabilities add up to at least `1`.
+Combined with the left tail of $`\lambda_{\max}` at speed $`N^2`
+({name}`TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`), the
+concentration places the mean of $`\lambda_{\max}` above every $`x < 2` for all large $`N`: if the
+mean were at most $`x`, then $`\lambda_{\max}` would exceed $`(x + 2) / 2` with probability at most
+$`2 \exp (-N (2 - x)^2 / 16)`, while it is at most $`(x + 2) / 2` with probability at most
+$`\exp(-c(N^2))`, and the two probabilities add up to at least $`1`.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_sqrt_two_div`:
-  every `√2 / √N`-Lipschitz function of an array of independent standard Gaussians has tail
-  `2 exp (-N t² / 4)`.
-* `ProbabilityTheory.HasLaw.measureReal_abs_eigenvalues₀_gaussianEnsemble_sub_integral_ge_le` and
-  `ProbabilityTheory.HasLaw.measureReal_abs_iSup_eigenvalues_gaussianEnsemble_sub_integral_ge_le`:
-  Gaussian concentration of the ordered eigenvalues and of `λ_max` about their means, with
-  tail `2 exp (-N t² / 4)`.
-* `TauCeti.Probability.eventually_lt_integral_iSup_eigenvalues_gaussianEnsemble`: for `x < 2`
-  the mean of `λ_max` eventually exceeds `x`, so it is asymptotically at least the edge `2`.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_sqrt_two_div`:
+  every $`\sqrt{2} / \sqrt{N}`-Lipschitz function of an array of independent standard Gaussians has
+  tail $`2 \exp(-N t^2 / 4)`.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_abs_eigenvalues₀_gaussianEnsemble_sub_integral_ge_le`
+  and
+  {forward}`ProbabilityTheory.HasLaw.measureReal_abs_iSup_eigenvalues_gaussianEnsemble_sub_integral_ge_le`:
+  Gaussian concentration of the ordered eigenvalues and of $`\lambda_{\max}` about their means, with
+  tail $`2 \exp(-N t^2 / 4)`.
+* {forward}`TauCeti.Probability.eventually_lt_integral_iSup_eigenvalues_gaussianEnsemble`: for
+  $`x < 2` the mean of $`\lambda_{\max}` eventually exceeds $`x`, so it is asymptotically at least
+  the edge $`2`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.3 and §2.6.2.
 -/
 
@@ -68,12 +75,13 @@ open TauCeti.Probability
 
 variable {β n : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **Gaussian concentration at the scale of the GOE and GUE.** Let the array `G`, indexed by a
-finite type `ι`, have independent standard Gaussian coordinates, and let `F` be
-`√2 / √n`-Lipschitz for the Euclidean norm. Then `F` evaluated at `G` deviates from its mean by
-at least `t ≥ 0` with probability at most `2 exp (-n t² / 4)`. For `ι = Fin n × Fin n`, every
-ordered eigenvalue of `gaussianEnsemble β n` is such an `F`
-(`TauCeti.Probability.lipschitzWith_eigenvalues₀_gaussianEnsemble`). -/
+/-- *Gaussian concentration at the scale of the GOE and GUE.* Let the array {lean}`G`, indexed by a
+finite type {lean}`ι`, have independent standard Gaussian coordinates, and let {lean}`F` be
+$`\sqrt{2} / \sqrt{n}`-Lipschitz for the Euclidean norm. Then {lean}`F` evaluated at {lean}`G`
+deviates from its mean by at least $`t \ge 0` with probability at most $`2 \exp(-n t^2 / 4)`. For
+$`\iota = \operatorname{Fin}(n) \times \operatorname{Fin}(n)`, every ordered eigenvalue of
+{forward_lean}`gaussianEnsemble β n` is such an {lean}`F`
+({name}`TauCeti.Probability.lipschitzWith_eigenvalues₀_gaussianEnsemble`). -/
 theorem measureReal_abs_sub_integral_ge_le_of_lipschitzWith_sqrt_two_div {ι : Type*} [Fintype ι]
     {G : Ω → ι → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {F : EuclideanSpace ℝ ι → ℝ}
@@ -87,9 +95,10 @@ theorem measureReal_abs_sub_integral_ge_le_of_lipschitzWith_sqrt_two_div {ι : T
     div_div_eq_mul_div]
   ring
 
-/-- **Concentration of the ordered eigenvalues of the GOE and GUE.** If the array `G` has
-independent standard Gaussian coordinates, then each ordered eigenvalue of `gaussianEnsemble β n G`
-deviates from its mean by at least `t ≥ 0` with probability at most `2 exp (-n t² / 4)`. -/
+/-- *Concentration of the ordered eigenvalues of the GOE and GUE.* If the array {lean}`G` has
+independent standard Gaussian coordinates, then each ordered eigenvalue of
+{forward_lean}`gaussianEnsemble β n G` deviates from its mean by at least $`t \ge 0` with
+probability at most $`2 \exp(-n t^2 / 4)`. -/
 theorem measureReal_abs_eigenvalues₀_gaussianEnsemble_sub_integral_ge_le
     {G : Ω → Fin n × Fin n → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     (k : Fin (Fintype.card (Fin n))) {t : ℝ} (ht : 0 ≤ t) :
@@ -99,10 +108,10 @@ theorem measureReal_abs_eigenvalues₀_gaussianEnsemble_sub_integral_ge_le
   hG.measureReal_abs_sub_integral_ge_le_of_lipschitzWith_sqrt_two_div
     (lipschitzWith_eigenvalues₀_gaussianEnsemble β n k) ht
 
-/-- **Concentration of the largest eigenvalue of the GOE and GUE.** If the array `G` has
-independent standard Gaussian coordinates, then the largest eigenvalue `λ_max` of
-`gaussianEnsemble β n G` deviates from its mean by at least `t ≥ 0` with probability at most
-`2 exp (-n t² / 4)`. -/
+/-- *Concentration of the largest eigenvalue of the GOE and GUE.* If the array {lean}`G` has
+independent standard Gaussian coordinates, then the largest eigenvalue $`\lambda_{\max}` of
+{forward_lean}`gaussianEnsemble β n G` deviates from its mean by at least $`t \ge 0` with
+probability at most $`2 \exp(-n t^2 / 4)`. -/
 theorem measureReal_abs_iSup_eigenvalues_gaussianEnsemble_sub_integral_ge_le
     {G : Ω → Fin n × Fin n → ℝ} (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P)
     {t : ℝ} (ht : 0 ≤ t) :
@@ -119,7 +128,8 @@ namespace TauCeti.Probability
 variable {β : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
 /-- The two tail bounds combined in
-`TauCeti.Probability.eventually_lt_integral_iSup_eigenvalues_gaussianEnsemble` tend to `0`. -/
+{forward}`TauCeti.Probability.eventually_lt_integral_iSup_eigenvalues_gaussianEnsemble` tend to
+$`0`. -/
 private lemma tendsto_exp_neg_mul_sq_add_two_mul_exp_neg {c a : ℝ} (hc : 0 < c) (ha : 0 < a) :
     Tendsto (fun n : ℕ ↦ Real.exp (-c * ((n + 1 : ℝ) ^ 2)) +
       2 * Real.exp (-((n + 1 : ℕ) * a) / 4)) atTop (𝓝 0) := by
@@ -133,12 +143,12 @@ private lemma tendsto_exp_neg_mul_sq_add_two_mul_exp_neg {c a : ℝ} (hc : 0 < c
   push_cast
   ring_nf
 
-/-- **The mean of the GOE and GUE largest eigenvalue is asymptotically at least the edge `2`.**
-Let each array `G n` have independent standard Gaussian coordinates. For every `x < 2`, the mean
-of the largest eigenvalue of `gaussianEnsemble β N (G n)`, `N = n + 1`, eventually exceeds `x`:
-the left tail of `λ_max` at speed `N²` and its concentration at speed `N` leave no room for a mean
-at most `x`. This holds for every `β`, since `gaussianEnsemble β` is the GOE for `β = 1` and the
-GUE otherwise. -/
+/-- *The mean of the GOE and GUE largest eigenvalue is asymptotically at least the edge $`2`.* Let
+each array $`G(n)` have independent standard Gaussian coordinates. For every $`x < 2`, the mean of
+the largest eigenvalue of $`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`,
+eventually exceeds {lean}`x`: the left tail of $`\lambda_{\max}` at speed $`N^2` and its
+concentration at speed $`N` leave no room for a mean at most {lean}`x`. This holds for every
+{lean}`β`, since {lean}`gaussianEnsemble β` is the GOE for $`\beta = 1` and the GUE otherwise. -/
 theorem eventually_lt_integral_iSup_eigenvalues_gaussianEnsemble
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {x : ℝ} (hx : x < 2) :

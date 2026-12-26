@@ -10,39 +10,48 @@ public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Probability.CDF
 public import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.Probability.Cdf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hazard rate, reversed hazard rate, likelihood ratio and mean residual life orders
 
-For measures `μ, ν` on `ℝ` write `S_μ(x) = μ.real (Ioi x)` for the survival function and
-`F_μ(x) = μ.real (Iic x)` for the distribution function. This file defines four orders, each in
-cross-multiplied form so that no division is needed:
+For measures $`\mu, \nu` on $`\mathbb{R}` write $`S_{\mu}(x) = \mu(\operatorname{Ioi}(x))` for the
+survival function and $`F_{\mu}(x) = \mu(\operatorname{Iic}(x))` for the distribution function. This
+file defines four orders, each in cross-multiplied form so that no division is needed:
 
-* `TauCeti.HazardRateLE μ ν`: `S_μ(y) S_ν(x) ≤ S_μ(x) S_ν(y)` for `x ≤ y`, that is `S_ν / S_μ`
-  is nondecreasing;
-* `TauCeti.ReversedHazardRateLE μ ν`: `F_μ(y) F_ν(x) ≤ F_μ(x) F_ν(y)` for `x ≤ y`, that is
-  `F_ν / F_μ` is nondecreasing;
-* `TauCeti.LikelihoodRatioLE μ ν`: `μ(t) ν(s) ≤ μ(s) ν(t)` for measurable sets `s` lying below `t`;
-* `TauCeti.MeanResidualLifeLE μ ν`: both laws are integrable and
-  `S_ν(t) ∫ (x - t)⁺ dμ ≤ S_μ(t) ∫ (x - t)⁺ dν` for every `t`, that is the mean residual life
-  `E [X - t | X > t]` of `μ` is at most that of `ν` wherever both are defined.
+* {forward_lean}`TauCeti.HazardRateLE μ ν`: $`S_{\mu}(y) S_{\nu}(x) \le S_{\mu}(x) S_{\nu}(y)` for
+  $`x \le y`, that is $`S_{\nu} / S_{\mu}` is nondecreasing;
+* {forward_lean}`TauCeti.ReversedHazardRateLE μ ν`:
+  $`F_{\mu}(y) F_{\nu}(x) \le F_{\mu}(x) F_{\nu}(y)` for $`x \le y`, that is $`F_{\nu} / F_{\mu}` is
+  nondecreasing;
+* {forward_lean}`TauCeti.LikelihoodRatioLE μ ν`: $`\mu(t) \nu(s) \le \mu(s) \nu(t)` for measurable
+  sets $`s` lying below $`t`;
+* {forward_lean}`TauCeti.MeanResidualLifeLE μ ν`: both laws are integrable and
+  $`S_{\nu}(t) \int (x - t)^{+} \, d\mu \le S_{\mu}(t) \int (x - t)^{+} \, d\nu` for every $`t`,
+  that is the mean residual life $`E[X - t \mid X > t]` of $`\mu` is at most that of $`\nu` wherever
+  both are defined.
 
 ## Main results
 
-* `TauCeti.LikelihoodRatioLE.hazardRateLE` and `TauCeti.LikelihoodRatioLE.reversedHazardRateLE`:
-  the likelihood ratio order implies both hazard rate orders.
-* `TauCeti.HazardRateLE.cdf_le` and `TauCeti.ReversedHazardRateLE.cdf_le`: for probability
-  measures, either hazard rate order implies the usual stochastic order `cdf ν ≤ cdf μ`.
-* `TauCeti.HazardRateLE.meanResidualLifeLE`: for integrable laws, the hazard rate order implies the
-  mean residual life order. The proof writes `∫ (x - t)⁺ dμ = ∫ s in Ioi 0, S_μ(t + s)` by the
-  layer-cake formula.
+* {forward}`TauCeti.LikelihoodRatioLE.hazardRateLE` and
+  {forward}`TauCeti.LikelihoodRatioLE.reversedHazardRateLE`: the likelihood ratio order implies both
+  hazard rate orders.
+* {forward}`TauCeti.HazardRateLE.cdf_le` and {forward}`TauCeti.ReversedHazardRateLE.cdf_le`: for
+  probability measures, either hazard rate order implies the usual stochastic order
+  $`\operatorname{cdf}(\nu) \le \operatorname{cdf}(\mu)`.
+* {forward}`TauCeti.HazardRateLE.meanResidualLifeLE`: for integrable laws, the hazard rate order
+  implies the mean residual life order. The proof writes
+  $`\int (x - t)^{+} \, d\mu = \int_{\operatorname{Ioi}(0)} S_{\mu}(t + s) \, ds` by the layer-cake
+  formula.
 * Reflexivity of all four orders, and transitivity of the hazard rate, reversed hazard rate and
   mean residual life orders through a middle law with positive survival (respectively
   distribution) function.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007: (1.B.2)–(1.B.4), p. 16,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007: (1.B.2)–(1.B.4), p. 16,
   Theorem 1.B.1, p. 18, (1.B.39), p. 36, Theorem 1.B.42, p. 38, (1.C.1)–(1.C.3), p. 42,
   Theorem 1.C.1, p. 43, (2.A.2)–(2.A.6), p. 82, and Theorem 2.A.1, p. 83.
 -/
@@ -54,24 +63,26 @@ open scoped ENNReal
 
 namespace TauCeti
 
-/-- The hazard rate order `μ ≤hr ν`: `S_μ(y) S_ν(x) ≤ S_μ(x) S_ν(y)` for `x ≤ y`, where
-`S_μ(x) = μ.real (Ioi x)` is the survival function. -/
+/-- The hazard rate order $`\mu \le hr \nu`: $`S_{\mu}(y) S_{\nu}(x) \le S_{\mu}(x) S_{\nu}(y)` for
+$`x \le y`, where $`S_{\mu}(x) = \mu(\operatorname{Ioi}(x))` is the survival function. -/
 def HazardRateLE (μ ν : Measure ℝ) : Prop :=
   ∀ x y : ℝ, x ≤ y → μ.real (Ioi y) * ν.real (Ioi x) ≤ μ.real (Ioi x) * ν.real (Ioi y)
 
-/-- The reversed hazard rate order `μ ≤rh ν`: `F_μ(y) F_ν(x) ≤ F_μ(x) F_ν(y)` for `x ≤ y`, where
-`F_μ(x) = μ.real (Iic x)` is the distribution function. -/
+/-- The reversed hazard rate order $`\mu \le rh \nu`:
+$`F_{\mu}(y) F_{\nu}(x) \le F_{\mu}(x) F_{\nu}(y)` for $`x \le y`, where
+$`F_{\mu}(x) = \mu(\operatorname{Iic}(x))` is the distribution function. -/
 def ReversedHazardRateLE (μ ν : Measure ℝ) : Prop :=
   ∀ x y : ℝ, x ≤ y → μ.real (Iic y) * ν.real (Iic x) ≤ μ.real (Iic x) * ν.real (Iic y)
 
-/-- The likelihood ratio order `μ ≤lr ν`: for measurable `s` lying below `t`,
-`μ(t) ν(s) ≤ μ(s) ν(t)`. -/
+/-- The likelihood ratio order $`\mu \le lr \nu`: for measurable $`s` lying below $`t`,
+$`\mu(t) \nu(s) \le \mu(s) \nu(t)`. -/
 def LikelihoodRatioLE (μ ν : Measure ℝ) : Prop :=
   ∀ s t : Set ℝ, MeasurableSet s → MeasurableSet t → (∀ x ∈ s, ∀ y ∈ t, x ≤ y) →
     μ.real t * ν.real s ≤ μ.real s * ν.real t
 
-/-- The mean residual life order `μ ≤mrl ν` between laws with finite first moment:
-`S_ν(t) ∫ (x - t)⁺ dμ ≤ S_μ(t) ∫ (x - t)⁺ dν` for every `t`. -/
+/-- The mean residual life order $`\mu \le\operatorname{mrl}(\nu)` between laws with finite first
+moment: $`S_{\nu}(t) \int (x - t)^{+} \, d\mu \le S_{\mu}(t) \int (x - t)^{+} \, d\nu` for every
+$`t`. -/
 def MeanResidualLifeLE (μ ν : Measure ℝ) : Prop :=
   Integrable id μ ∧ Integrable id ν ∧
     ∀ t : ℝ, ν.real (Ioi t) * ∫ x, max (x - t) 0 ∂μ ≤ μ.real (Ioi t) * ∫ x, max (x - t) 0 ∂ν
@@ -94,8 +105,8 @@ theorem likelihoodRatioLE_def : LikelihoodRatioLE μ ν ↔
       μ.real t * ν.real s ≤ μ.real s * ν.real t :=
   Iff.rfl
 
-/-- The likelihood ratio order between finite measures, in terms of the `ℝ≥0∞`-valued
-measures. -/
+/-- The likelihood ratio order between finite measures, in terms of the
+$`\mathbb{R}\ge0\infty`-valued measures. -/
 theorem likelihoodRatioLE_iff_measure_mul_le [IsFiniteMeasure μ] [IsFiniteMeasure ν] :
     LikelihoodRatioLE μ ν ↔ ∀ s t : Set ℝ, MeasurableSet s → MeasurableSet t →
       (∀ x ∈ s, ∀ y ∈ t, x ≤ y) → μ t * ν s ≤ μ s * ν t := by
@@ -173,7 +184,8 @@ theorem MeanResidualLifeLE.trans (h₁ : MeanResidualLifeLE μ ν) (h₂ : MeanR
 
 /-! ### Implications -/
 
-/-- **The likelihood ratio order implies the hazard rate order.** Only `μ` needs to be finite. -/
+/-- *The likelihood ratio order implies the hazard rate order.* Only {lean}`μ` needs to be finite.
+-/
 theorem LikelihoodRatioLE.hazardRateLE [IsFiniteMeasure μ] (h : LikelihoodRatioLE μ ν) :
     HazardRateLE μ ν := by
   intro x y hxy
@@ -189,7 +201,7 @@ theorem LikelihoodRatioLE.hazardRateLE [IsFiniteMeasure μ] (h : LikelihoodRatio
     fun a ha b hb ↦ (ha.2.trans_lt hb).le
   nlinarith
 
-/-- **The likelihood ratio order implies the reversed hazard rate order.** Only `ν` needs to be
+/-- *The likelihood ratio order implies the reversed hazard rate order.* Only {lean}`ν` needs to be
 finite. -/
 theorem LikelihoodRatioLE.reversedHazardRateLE [IsFiniteMeasure ν] (h : LikelihoodRatioLE μ ν) :
     ReversedHazardRateLE μ ν := by
@@ -206,7 +218,7 @@ theorem LikelihoodRatioLE.reversedHazardRateLE [IsFiniteMeasure ν] (h : Likelih
     fun a ha b hb ↦ (mem_Iic.1 ha).trans hb.1.le
   nlinarith
 
-/-- **The hazard rate order implies the usual stochastic order.** -/
+/-- *The hazard rate order implies the usual stochastic order.* -/
 theorem HazardRateLE.cdf_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (h : HazardRateLE μ ν) (x : ℝ) : cdf ν x ≤ cdf μ x := by
   have hS (ρ : Measure ℝ) [IsProbabilityMeasure ρ] :
@@ -218,7 +230,7 @@ theorem HazardRateLE.cdf_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
   rw [Measure.measureReal_Ioi_eq_one_sub_cdf, Measure.measureReal_Ioi_eq_one_sub_cdf] at key
   linarith
 
-/-- **The reversed hazard rate order implies the usual stochastic order.** -/
+/-- *The reversed hazard rate order implies the usual stochastic order.* -/
 theorem ReversedHazardRateLE.cdf_le [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (h : ReversedHazardRateLE μ ν) (x : ℝ) : cdf ν x ≤ cdf μ x := by
   have hF (ρ : Measure ℝ) [IsProbabilityMeasure ρ] :
@@ -230,8 +242,8 @@ theorem ReversedHazardRateLE.cdf_le [IsProbabilityMeasure μ] [IsProbabilityMeas
   rw [cdf_eq_real, cdf_eq_real]
   linarith
 
-/-- **The hazard rate order implies the mean residual life order** between integrable laws. No
-finiteness of the measures is needed beyond the integrability of `id`. -/
+/-- *The hazard rate order implies the mean residual life order* between integrable laws. No
+finiteness of the measures is needed beyond the integrability of {name}`id`. -/
 theorem HazardRateLE.meanResidualLifeLE (h : HazardRateLE μ ν) (hμ : Integrable id μ)
     (hν : Integrable id ν) : MeanResidualLifeLE μ ν := by
   refine ⟨hμ, hν, fun t ↦ ?_⟩

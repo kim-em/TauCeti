@@ -9,6 +9,8 @@ public import TauCeti.Probability.Process.Stieltjes.Basic
 public import TauCeti.Probability.Process.Predictable.Basic
 public import TauCeti.Probability.Process.TimeIntegral
 
+set_option doc.verso true
+
 /-!
 # Progressive signed Stieltjes integrals
 
@@ -17,19 +19,19 @@ right-continuous process preserves strong progressivity on the original filtrati
 The assertion concerns ordinary pathwise Bochner integrals, including their zero value
 for nonintegrable sections; it requires no moment bounds or usual conditions.
 
-When the increasing paths are continuous after `a` and the integrand is pathwise locally integrable,
-the accumulated integral has continuous paths. For almost-sure hypotheses, a predictable
-indistinguishable representative is selected on the raw filtration. This gives measurable
-continuous finite-variation terms for stochastic change-of-variables formulas without
-requiring the signed integrand to be nonnegative or continuous.
+When the increasing paths are continuous after $`a` and the integrand is pathwise locally
+integrable, the accumulated integral has continuous paths. For almost-sure hypotheses, a predictable
+indistinguishable representative is selected on the raw filtration. This gives measurable continuous
+finite-variation terms for stochastic change-of-variables formulas without requiring the signed
+integrand to be nonnegative or continuous.
 
-The increasing paths are supplied as native `StieltjesFunction`s. The interval `(a,t]`
-excludes an initial atom and retains terminal jumps. Continuity of the integral requires
-continuity of the integrator only on `(a,∞)`; the progressivity result permits jumps everywhere.
+The increasing paths are supplied as native {name}`StieltjesFunction`s. The interval $`(a,t]`
+excludes an initial atom and retains terminal jumps. Continuity of the integral requires continuity
+of the integrator only on $`(a,\infty)`; the progressivity result permits jumps everywhere.
 
 ## References
 
-* P. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Springer, 2005, Chapter I (finite-variation processes).
 -/
 
@@ -67,7 +69,7 @@ variable {Ω E : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ
   [NormedAddCommGroup E] [NormedSpace ℝ E]
   {P : Measure Ω} {f : Ω → StieltjesFunction ℝ≥0} {H : ℝ≥0 → Ω → E}
 
-/-- With every increasing path continuous after `a` and pathwise local integrability, the
+/-- With every increasing path continuous after {lean}`a` and pathwise local integrability, the
 actual accumulated Stieltjes integral is predictable on the original filtration. -/
 theorem isStronglyPredictable_setIntegral_stieltjesFunction
     (hH : IsStronglyProgressive ℱ H) (hf : Adapted ℱ (fun t ω ↦ f ω t))
@@ -77,7 +79,7 @@ theorem isStronglyPredictable_setIntegral_stieltjesFunction
   exact (hH.setIntegral_stieltjesFunction hf a).stronglyAdapted.isStronglyPredictable_of_continuous
     (fun ω ↦ (f ω).continuous_setIntegral_Ioc a (hc ω) (hi ω))
 
-/-- Under almost-sure continuity after `a` and pathwise local integrability, an accumulated
+/-- Under almost-sure continuity after {lean}`a` and pathwise local integrability, an accumulated
 Stieltjes integral admits a predictable, almost-surely continuous indistinguishable representative.
 No completeness, right continuity, or moment hypothesis is imposed on the raw basis. -/
 theorem exists_isStronglyPredictable_indist_setIntegral_stieltjesFunction

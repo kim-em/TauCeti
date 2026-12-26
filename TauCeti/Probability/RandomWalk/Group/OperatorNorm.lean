@@ -9,46 +9,53 @@ public import TauCeti.Probability.RandomWalk.Group.Basic
 public import TauCeti.Analysis.Normed.Lp.DiscreteConvolution
 import TauCeti.Analysis.Convex.Sequence.LogConvex
 import TauCeti.Topology.Algebra.InfiniteSum.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral radius of a walk as an operator norm
 
-For a random walk on a group `G` whose step law `μ : G → ℝ` is nonnegative, summable and
-symmetric (`μ g⁻¹ = μ g`), the spectral radius `ρ(μ) = limsup p_n^(1/n)` of the walk is the norm
-of the convolution operator `f ↦ μ ⋆ᵣ f` on `ℓ²(G)`: it is the least upper bound of
-`‖μ ⋆ᵣ f‖₂ / ‖f‖₂` over the nonzero finitely supported `f`, and `‖μ ⋆ᵣ g‖₂ ≤ ρ(μ) ‖g‖₂` for every
-square-summable `g`. No total mass `1` and no generation of `G` by the support of `μ` are
-assumed.
+For a random walk on a group $`G` whose step law $`\mu : G \to \mathbb{R}` is nonnegative, summable
+and symmetric ($`\mu g^{-1} = \mu g`), the spectral radius $`\rho(\mu) = \limsup p_n^{1/n}` of the
+walk is the norm of the convolution operator $`f \mapsto \mu \star_r f` on $`\mathcal{l}^2(G)`: it
+is the least upper bound of $`\|\mu \star_r f\|_2 / \|f\|_2` over the nonzero finitely supported
+$`f`, and $`\|\mu \star_r g\|_2 \le \rho(\mu) \|g\|_2` for every square-summable $`g`. No total mass
+$`1` and no generation of $`G` by the support of $`\mu` are assumed.
 
 ## Main results
 
-* `TauCeti.isLUB_l2Norm_ringConvolution_div`: `ρ(μ)` is the least upper bound of
-  `‖μ ⋆ᵣ f‖₂ / ‖f‖₂` over the nonzero finitely supported `f`.
-* `TauCeti.l2Norm_ringConvolution_le_walkSpectralRadius_mul`: `‖μ ⋆ᵣ g‖₂ ≤ ρ(μ) ‖g‖₂` for every
-  square-summable `g`.
-* `TauCeti.walkSpectralRadius_le_of_forall_finsupp`: for any summable `μ`, if
-  `‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` for every finitely supported `f`, then `ρ(μ) ≤ r`.
-* `TauCeti.l2Norm_convPow`: for summable symmetric `μ`, `‖μ^{*n}‖₂ = √p_{2n}`.
+* {forward}`TauCeti.isLUB_l2Norm_ringConvolution_div`: $`\rho(\mu)` is the least upper bound of
+  $`\|\mu \star_r f\|_2 / \|f\|_2` over the nonzero finitely supported $`f`.
+* {forward}`TauCeti.l2Norm_ringConvolution_le_walkSpectralRadius_mul`:
+  $`\|\mu \star_r g\|_2 \le \rho(\mu) \|g\|_2` for every square-summable $`g`.
+* {forward}`TauCeti.walkSpectralRadius_le_of_forall_finsupp`: for any summable $`\mu`, if
+  $`\|\mu \star_r f\|_2 \le r \|f\|_2` for every finitely supported $`f`, then $`\rho(\mu) \le r`.
+* {forward}`TauCeti.l2Norm_convPow`: for summable symmetric $`\mu`,
+  $`\|\mu^{*n}\|_2 = \sqrt{p_{2n}}`.
 
 ## Implementation notes
 
-For the upper bound, fix a nonzero finitely supported `f` and put `b_n = ‖μ^{*n} ⋆ᵣ f‖₂`. Since
-convolution by `μ` is symmetric for the `ℓ²` pairing, `b_{n+1}² = ⟨μ^{*n} ⋆ᵣ f, μ^{*(n+2)} ⋆ᵣ f⟩
-≤ b_n b_{n+2}`, so the sequence is logarithmically convex and `b_1ⁿ ≤ b_0^(n-1) b_n`
-(`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`). Young's inequality gives
-`b_n ≤ ‖μ^{*n}‖₂ ‖f‖₁ = √p_{2n} ‖f‖₁`
-(`DiscreteConvolution.l2Norm_ringConvolution_le_of_summable_right`), so
-`(b_1 / b_0)^(2n) ≤ (‖f‖₁ / b_0)² p_{2n}` and `b_1 / b_0 ≤ ρ(μ)`
-(`TauCeti.le_walkSpectralRadius_of_pow_le_mul_returnProb`). The bound extends from finitely
-supported functions to `ℓ²` (`DiscreteConvolution.l2Norm_ringConvolution_le_of_forall_finsupp`).
+For the upper bound, fix a nonzero finitely supported $`f` and put
+$`b_n = \|\mu^{*n} \star_r f\|_2`. Since convolution by $`\mu` is symmetric for the $`\mathcal{l}^2`
+pairing, $`b_{n+1}^2 = \langle \mu^{*n} \star_r f, \mu^{*(n+2)} \star_r f \rangle \le b_n b_{n+2}`,
+so the sequence is logarithmically convex and $`b_1^n \le b_0^{n-1} b_n`
+({name}`TauCeti.pow_le_mul_pow_mul_pow_of_sq_le_mul`). Young's inequality gives
+$`b_n \le \|\mu^{*n}\|_2 \|f\|_1 = \sqrt{p_{2n}} \|f\|_1`
+({name}`DiscreteConvolution.l2Norm_ringConvolution_le_of_summable_right`), so
+$`(b_1 / b_0)^{2n} \le (\|f\|_1 / b_0)^2 p_{2n}` and $`b_1 / b_0 \le \rho(\mu)`
+({name}`TauCeti.le_walkSpectralRadius_of_pow_le_mul_returnProb`). The bound extends from finitely
+supported functions to $`\mathcal{l}^2`
+({name}`DiscreteConvolution.l2Norm_ringConvolution_le_of_forall_finsupp`).
 
-For the converse, a bound `‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` on finitely supported `f` extends to `ℓ²`, so
-`‖μ^{*(n+1)}‖₂ ≤ r ‖μ^{*n}‖₂`, hence `|p_n| ≤ ‖μ^{*n}‖₂ ≤ rⁿ` and `ρ(μ) ≤ r`. This direction
-needs neither symmetry nor nonnegativity of `μ`.
+For the converse, a bound $`\|\mu \star_r f\|_2 \le r \|f\|_2` on finitely supported $`f` extends to
+$`\mathcal{l}^2`, so $`\|\mu^{*(n+1)}\|_2 \le r \|\mu^{*n}\|_2`, hence
+$`|p_n| \le \|\mu^{*n}\|_2 \le r^n` and $`\rho(\mu) \le r`. This direction needs neither symmetry
+nor nonnegativity of $`\mu`.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press, 2016,
   Proposition 6.6 and its proof, pp. 184–185.
 -/
 
@@ -60,13 +67,13 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] {μ : G → ℝ}
 
-/-- For summable symmetric `μ`, `‖μ^{*n}‖₂ = √p_{2n}`. -/
+/-- For summable symmetric {lean}`μ`, $`\|\mu^{*n}\|_2 = \sqrt{p_{2n}}`. -/
 theorem l2Norm_convPow (hμ : Summable μ) (hs : ∀ g, μ g⁻¹ = μ g) (n : ℕ) :
     l2Norm (convPow μ n) = √(returnProb μ (2 * n)) := by
   rw [l2Norm_def, returnProb_two_mul hμ hs]
 
-/-- The norms `b_n = ‖μ^{*n} ⋆ᵣ f‖₂` of the iterates of a finitely supported `f` under a summable
-symmetric `μ` are logarithmically convex: `b_{n+1}² ≤ b_n b_{n+2}`. -/
+/-- The norms $`b_n = \|\mu^{*n} \star_r f\|_2` of the iterates of a finitely supported {lean}`f`
+under a summable symmetric {lean}`μ` are logarithmically convex: $`b_{n+1}^2 \le b_n b_{n+2}`. -/
 private theorem sq_l2Norm_convPow_ringConvolution_le (hμ : Summable μ) (hs : ∀ g, μ g⁻¹ = μ g)
     (f : G →₀ ℝ) (n : ℕ) :
     l2Norm (convPow μ (n + 1) ⋆ᵣ ⇑f) ^ 2 ≤
@@ -87,8 +94,8 @@ private theorem sq_l2Norm_convPow_ringConvolution_le (hμ : Summable μ) (hs : �
     _ ≤ l2Norm (u n) * l2Norm (u (n + 2)) :=
         (le_abs_self _).trans (abs_tsum_mul_le_l2Norm_mul_l2Norm (hu n) (hu (n + 2)))
 
-/-- **Upper bound on finitely supported functions.** For nonnegative, summable, symmetric `μ` and
-finitely supported `f`, `‖μ ⋆ᵣ f‖₂ ≤ ρ(μ) ‖f‖₂`. -/
+/-- *Upper bound on finitely supported functions.* For nonnegative, summable, symmetric {lean}`μ`
+and finitely supported {lean}`f`, $`\|\mu \star_r f\|_2 \le \rho(\mu) \|f\|_2`. -/
 private theorem l2Norm_ringConvolution_finsupp_le (h0 : ∀ g, 0 ≤ μ g) (hμ : Summable μ)
     (hs : ∀ g, μ g⁻¹ = μ g) (f : G →₀ ℝ) :
     l2Norm (μ ⋆ᵣ ⇑f) ≤ walkSpectralRadius μ * l2Norm ⇑f := by
@@ -131,15 +138,16 @@ private theorem l2Norm_ringConvolution_finsupp_le (h0 : ∀ g, 0 ≤ μ g) (hμ 
   calc b 1 = r * b 0 := (div_mul_cancel₀ _ hb0pos.ne').symm
     _ ≤ walkSpectralRadius μ * b 0 := mul_le_mul_of_nonneg_right hrρ hb0pos.le
 
-/-- **The walk operator is bounded by the spectral radius.** For nonnegative, summable, symmetric
-`μ` on a group, `‖μ ⋆ᵣ g‖₂ ≤ ρ(μ) ‖g‖₂` for every square-summable `g`. -/
+/-- *The walk operator is bounded by the spectral radius.* For nonnegative, summable, symmetric
+{lean}`μ` on a group, $`\|\mu \star_r g\|_2 \le \rho(\mu) \|g\|_2` for every square-summable
+{lean}`g`. -/
 theorem l2Norm_ringConvolution_le_walkSpectralRadius_mul (h0 : ∀ g, 0 ≤ μ g) (hμ : Summable μ)
     (hs : ∀ g, μ g⁻¹ = μ g) {g : G → ℝ} (hg : Summable fun x ↦ g x ^ 2) :
     l2Norm (μ ⋆ᵣ g) ≤ walkSpectralRadius μ * l2Norm g :=
   l2Norm_ringConvolution_le_of_forall_finsupp hμ (l2Norm_ringConvolution_finsupp_le h0 hμ hs) hg
 
-/-- **No smaller bound for the walk operator.** For summable `μ` on a group, if
-`‖μ ⋆ᵣ f‖₂ ≤ r ‖f‖₂` for every finitely supported `f`, then `ρ(μ) ≤ r`. -/
+/-- *No smaller bound for the walk operator.* For summable {lean}`μ` on a group, if
+$`\|\mu \star_r f\|_2 \le r \|f\|_2` for every finitely supported $`f`, then $`\rho(\mu) \le r`. -/
 theorem walkSpectralRadius_le_of_forall_finsupp (hμ : Summable μ) {r : ℝ}
     (hr : ∀ f : G →₀ ℝ, l2Norm (μ ⋆ᵣ ⇑f) ≤ r * l2Norm ⇑f) : walkSpectralRadius μ ≤ r := by
   have hr0 : 0 ≤ r := nonneg_of_forall_l2Norm_ringConvolution_le hr
@@ -165,9 +173,10 @@ theorem walkSpectralRadius_le_of_forall_finsupp (hμ : Summable μ) {r : ℝ}
       ((eventually_ne_atTop 0).mono fun n hn ↦ (neg_le_of_abs_le (hu n hn))))
     ((eventually_ne_atTop 0).mono fun n hn ↦ (le_abs_self _).trans (hu n hn))
 
-/-- **The spectral radius is the operator norm** (Lyons–Peres, Proposition 6.6). For nonnegative,
-summable, symmetric `μ` on a group, `ρ(μ)` is the least upper bound of `‖μ ⋆ᵣ f‖₂ / ‖f‖₂` over
-the nonzero finitely supported `f`, that is, the norm of convolution by `μ` on `ℓ²(G)`. -/
+/-- *The spectral radius is the operator norm* (Lyons–Peres, Proposition 6.6). For nonnegative,
+summable, symmetric {lean}`μ` on a group, $`\rho(\mu)` is the least upper bound of
+$`\|\mu \star_r f\|_2 / \|f\|_2` over the nonzero finitely supported $`f`, that is, the norm of
+convolution by {lean}`μ` on $`\mathcal{l}^2(G)`. -/
 theorem isLUB_l2Norm_ringConvolution_div (h0 : ∀ g, 0 ≤ μ g) (hμ : Summable μ)
     (hs : ∀ g, μ g⁻¹ = μ g) :
     IsLUB {r | ∃ f : G →₀ ℝ, f ≠ 0 ∧ r = l2Norm (μ ⋆ᵣ ⇑f) / l2Norm ⇑f}

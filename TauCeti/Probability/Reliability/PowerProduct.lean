@@ -10,52 +10,59 @@ public import TauCeti.Probability.Reliability.CoherentSystem
 import TauCeti.Algebra.Notation.Indicator
 import TauCeti.Algebra.Order.Ring.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Bounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The power and product inequalities for the reliability function
 
-For a system `W` closed upwards, the reliability function `h = reliability W` satisfies, on
-`[0, 1]^ι` and with powers and products of vectors taken coordinatewise,
+For a system $`W` closed upwards, the reliability function $`h = \operatorname{reliability}(W)`
+satisfies, on $`[0, 1]^{\iota}` and with powers and products of vectors taken coordinatewise,
 
-* the power inequality `h p ^ α ≤ h (p ^ α)` for `0 < α ≤ 1`, and
-* the product inequality `h (p * q) ≤ h p * h q`.
+* the power inequality $`h p^{\alpha} \le h (p^{\alpha})` for $`0 < \alpha \le 1`, and
+* the product inequality $`h(p \cdot q) \le h(p) \cdot h(q)`.
 
 These are the two inequalities through which the survival function of a monotone system of
 independent components inherits the ageing properties of its components: the power inequality
-transfers `S (t) ^ α ≤ S (α t)` (increasing failure rate in average) and the product inequality
-transfers `S (s + t) ≤ S s * S t` (new better than used). Neither holds without closure upwards:
-for the one-component family `{∅}`, which works exactly when the component fails, both fail at
-`p = q = 1 / 2`, `α = 1 / 2`.
+transfers $`S (t)^{\alpha} \le S (\alpha t)` (increasing failure rate in average) and the product
+inequality transfers $`S(s + t) \le S(s) \cdot S(t)` (new better than used). Neither holds without
+closure upwards: for the one-component family $`\{\emptyset\}`, which works exactly when the
+component fails, both fail at $`p = q = 1 / 2`, $`\alpha = 1 / 2`.
 
 ## Implementation notes
 
-Both are proved by induction on the set of coordinates of `p` (and `q`) that are not `0` or `1`.
-On `{0, 1}^ι` the reliability function is the structure function
-(`TauCeti.Reliability.reliability_indicator_one`). There the power inequality reduces to
-`c ^ α = c` for `c` in `{0, 1}`, and the product inequality, for `p = 1_s` and `q = 1_t`, reduces
-to `h (1_{s ∩ t}) ≤ h (1_s) * h (1_t)`, which holds because `s ∩ t ∈ W` forces `s, t ∈ W` when
-`W` is closed upwards. The induction step is the pivotal decomposition
-`h p = p i * h (update p i 1) + (1 - p i) * h (update p i 0)`, with
-`h (update p i 0) ≤ h (update p i 1)` by closure upwards, followed by an inequality for two
-numbers: for the power inequality,
-`(λ A + (1 - λ) B) ^ α ≤ λ ^ α A ^ α + (1 - λ ^ α) B ^ α` for `0 ≤ B ≤ A` and `λ ∈ [0, 1]`
-(`Real.rpow_mul_add_mul_le`), which is the concavity of `x ↦ x ^ α` comparing the pairs `(λ A, B)`
-and `(λ B, λ A + B - λ B)`, and for the product inequality
-`λ μ A A' + (1 - λ μ) B B' ≤ (λ A + (1 - λ) B) (μ A' + (1 - μ) B')`
-(`TauCeti.mul_add_mul_le_mul`).
+Both are proved by induction on the set of coordinates of $`p` (and $`q`) that are not $`0` or $`1`.
+On $`\{0, 1\}^{\iota}` the reliability function is the structure function
+({name}`TauCeti.Reliability.reliability_indicator_one`). There the power inequality reduces to
+$`c^{\alpha} = c` for $`c` in $`\{0, 1\}`, and the product inequality, for $`p = 1_s` and
+$`q = 1_t`, reduces to $`h(1_{s \cap t}) \le h(1_s) \cdot h(1_t)`, which holds because
+$`s \cap t \in W` forces $`s, t \in W` when $`W` is closed upwards. The induction step is the
+pivotal decomposition
+$`h(p) = p(i) \cdot h(\operatorname{update}(p, i, 1)) + (1 - p(i)) \cdot h(\operatorname{update}(p, i, 0))`,
+with $`h(\operatorname{update}(p, i, 0)) \le h(\operatorname{update}(p, i, 1))` by closure upwards,
+followed by an inequality for two numbers: for the power inequality,
+$`(\lambda A + (1 - \lambda) B)^{\alpha} \le \lambda^{\alpha} A^{\alpha} + (1 - \lambda^{\alpha}) B^{\alpha}`
+for $`0 \le B \le A` and $`\lambda \in [0, 1]` ({name}`Real.rpow_mul_add_mul_le`), which is the
+concavity of $`x \mapsto x^{\alpha}` comparing the pairs $`(\lambda A, B)` and
+$`(\lambda B, \lambda A + B - \lambda B)`, and for the product inequality
+$`\lambda \mu A A' + (1 - \lambda \mu) B B' \le (\lambda A + (1 - \lambda) B) (\mu A' + (1 - \mu) B')`
+({name}`TauCeti.mul_add_mul_le_mul`).
 
 ## Main statements
 
-* `TauCeti.Reliability.rpow_reliability_le`: for `W` closed upwards, `p ∈ [0, 1]^ι` and
-  `0 < α ≤ 1`, `reliability W p ^ α ≤ reliability W fun i ↦ p i ^ α`.
-* `TauCeti.Reliability.reliability_mul_le`: for `W` closed upwards and `p, q ∈ [0, 1]^ι`,
-  `reliability W (p * q) ≤ reliability W p * reliability W q`.
+* {forward}`TauCeti.Reliability.rpow_reliability_le`: for $`W` closed upwards,
+  $`p \in [0, 1]^{\iota}` and $`0 < \alpha \le 1`,
+  $`\operatorname{reliability}(W, p)^{\alpha} \le \operatorname{reliability}(W, i \mapsto p(i)^{\alpha})`.
+* {forward}`TauCeti.Reliability.reliability_mul_le`: for $`W` closed upwards and
+  $`p, q \in [0, 1]^{\iota}`,
+  $`\operatorname{reliability}(W, p \cdot q) \le \operatorname{reliability}(W, p) \cdot \operatorname{reliability}(W, q)`.
 
 ## References
 
-* J. Enger, *Om IFRA-fördelningar*, course note, Matematisk statistik, KTH (SF2937),
+* J. Enger, _Om IFRA-fördelningar_, course note, Matematisk statistik, KTH (SF2937),
   https://www.math.kth.se/matstat/gru/sf2937/ifra.pdf: Hjälpsats 1 and 2 (the power inequality
-  and its two-number inequality `z ^ α + u ^ α - v ^ α ≥ (z + u - v) ^ α`).
+  and its two-number inequality $`z^{\alpha} + u^{\alpha} - v^{\alpha} \ge (z + u - v)^{\alpha}`).
 -/
 
 public section
@@ -66,9 +73,9 @@ namespace TauCeti.Reliability
 
 variable {ι : Type*}
 
-/-- Setting coordinate `k` to `0` or `1` in a vector of `[0, 1]^ι` whose coordinates outside
-`insert k S` are `0` or `1` gives a vector of `[0, 1]^ι` whose coordinates outside `S` are `0` or
-`1`. -/
+/-- Setting coordinate {lean}`k` to $`0` or $`1` in a vector of $`[0, 1]^{\iota}` whose coordinates
+outside {lean}`insert k S` are $`0` or $`1` gives a vector of $`[0, 1]^{\iota}` whose coordinates
+outside {lean}`S` are $`0` or $`1`. -/
 private theorem update_mem_Icc_and_eq_zero_or_eq_one [DecidableEq ι] {p : ι → ℝ}
     (hp : ∀ i, p i ∈ Set.Icc 0 1) {k : ι} {S : Finset ι}
     (hS : ∀ i ∉ insert k S, p i = 0 ∨ p i = 1) {a : ℝ} (ha : a = 0 ∨ a = 1) :
@@ -84,8 +91,8 @@ private theorem update_mem_Icc_and_eq_zero_or_eq_one [DecidableEq ι] {p : ι �
 
 variable [Fintype ι] [DecidableEq ι]
 
-/-- The product inequality on `{0, 1}^ι`: for a system closed upwards, if `s ∩ t` works then so do
-`s` and `t`. -/
+/-- The product inequality on $`\{0, 1\}^{\iota}`: for a system closed upwards, if $`s \cap t` works
+then so do {lean}`s` and {lean}`t`. -/
 private theorem reliability_indicator_inter_le {W : Finset (Finset ι)}
     (hW : IsUpperSet (W : Set (Finset ι))) (s t : Finset ι) :
     reliability W (((s ∩ t : Finset ι) : Set ι).indicator 1) ≤
@@ -98,8 +105,9 @@ private theorem reliability_indicator_inter_le {W : Finset (Finset ι)}
   · simp only [h, ↓reduceIte]
     split_ifs <;> norm_num
 
-/-- **The power inequality.** For a system closed upwards, `p ∈ [0, 1]^ι` and `0 < α ≤ 1`, the
-reliability function satisfies `h p ^ α ≤ h (p ^ α)`, with the power of `p` taken coordinatewise. -/
+/-- *The power inequality.* For a system closed upwards, $`p \in [0, 1]^{\iota}` and
+$`0 < \alpha \le 1`, the reliability function satisfies $`h p^{\alpha} \le h (p^{\alpha})`, with the
+power of {lean}`p` taken coordinatewise. -/
 theorem rpow_reliability_le {W : Finset (Finset ι)} (hW : IsUpperSet (W : Set (Finset ι)))
     {p : ι → ℝ} (hp : ∀ i, p i ∈ Set.Icc 0 1) {α : ℝ} (hα₀ : 0 < α) (hα₁ : α ≤ 1) :
     reliability W p ^ α ≤ reliability W fun i ↦ p i ^ α := by
@@ -143,8 +151,9 @@ theorem rpow_reliability_le {W : Finset (Finset ι)} (hW : IsUpperSet (W : Set (
       _ ≤ _ := add_le_add (mul_le_mul_of_nonneg_left hA hpk)
           (mul_le_mul_of_nonneg_left hB (sub_nonneg.2 hpk₁))
 
-/-- **The product inequality.** For a system closed upwards and `p, q ∈ [0, 1]^ι`, the reliability
-function satisfies `h (p * q) ≤ h p * h q`, with the product of vectors taken coordinatewise. -/
+/-- *The product inequality.* For a system closed upwards and $`p, q \in [0, 1]^{\iota}`, the
+reliability function satisfies $`h(p \cdot q) \le h(p) \cdot h(q)`, with the product of vectors
+taken coordinatewise. -/
 theorem reliability_mul_le {W : Finset (Finset ι)} (hW : IsUpperSet (W : Set (Finset ι)))
     {p q : ι → ℝ} (hp : ∀ i, p i ∈ Set.Icc 0 1) (hq : ∀ i, q i ∈ Set.Icc 0 1) :
     reliability W (p * q) ≤ reliability W p * reliability W q := by

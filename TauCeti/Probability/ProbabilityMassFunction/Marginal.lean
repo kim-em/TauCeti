@@ -7,6 +7,9 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Probability.ProbabilityMassFunction.Constructions
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Marginals of a probability mass function on a product
@@ -18,12 +21,12 @@ product of two PMF measures.
 
 ## Main results
 
-* `PMF.map_fst_apply`, `PMF.map_snd_apply`: the two marginals of a product PMF are its infinite row
-  and column sums.
-* `PMF.map_fst_eq_iff`, `PMF.map_snd_eq_iff`: characterizations of prescribed marginals by those
-  sums.
-* `PMF.real_prod_toMeasure_singleton`: the real mass of a singleton with measurable factors under a
-  product of PMF measures.
+* {forward}`PMF.map_fst_apply`, {forward}`PMF.map_snd_apply`: the two marginals of a product PMF are
+  its infinite row and column sums.
+* {forward}`PMF.map_fst_eq_iff`, {forward}`PMF.map_snd_eq_iff`: characterizations of prescribed
+  marginals by those sums.
+* {forward}`PMF.real_prod_toMeasure_singleton`: the real mass of a singleton with measurable factors
+  under a product of PMF measures.
 -/
 
 public section
@@ -39,8 +42,9 @@ namespace PMF
 
 variable {ι : Type u} {κ : Type v} (π : PMF (ι × κ))
 
-/-- The real mass of a singleton `{(i, j)}` under the product of two PMF measures is the product
-of the point masses at `i` and `j`, provided `{i}` and `{j}` are measurable. -/
+/-- The real mass of a singleton {lean}`({(i, j)} : Set (ι × κ))` under the product of two PMF
+measures is the product of the point masses at {lean}`i` and {lean}`j`, provided
+{lean}`({i} : Set ι)` and {lean}`({j} : Set κ)` are measurable. -/
 @[simp]
 theorem real_prod_toMeasure_singleton [MeasurableSpace ι] [MeasurableSpace κ]
     (μ : PMF ι) (ν : PMF κ) (i : ι) (j : κ) (hi : MeasurableSet ({i} : Set ι))
@@ -59,7 +63,7 @@ theorem map_fst_apply (i : ι) : π.map Prod.fst i = ∑' j, π (i, j) := by
   · intro i' hi
     simp [hi.symm]
 
-/-- A product PMF has first marginal `μ` exactly when its infinite row sums are `μ`. -/
+/-- A product PMF has first marginal {lean}`μ` exactly when its infinite row sums are {lean}`μ`. -/
 theorem map_fst_eq_iff (μ : PMF ι) :
     π.map Prod.fst = μ ↔ ∀ i, ∑' j, π (i, j) = μ i := by
   rw [PMF.ext_iff]
@@ -72,7 +76,8 @@ theorem map_snd_apply (j : κ) : π.map Prod.snd j = ∑' i, π (i, j) := by
   rw [PMF.map_apply, _root_.tsum_prod']
   simp
 
-/-- A product PMF has second marginal `ν` exactly when its infinite column sums are `ν`. -/
+/-- A product PMF has second marginal {lean}`ν` exactly when its infinite column sums are {lean}`ν`.
+-/
 theorem map_snd_eq_iff (ν : PMF κ) :
     π.map Prod.snd = ν ↔ ∀ j, ∑' i, π (i, j) = ν j := by
   rw [PMF.ext_iff]

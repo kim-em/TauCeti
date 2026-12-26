@@ -9,6 +9,8 @@ public import Mathlib.Probability.Process.Stopping
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Topology.Order.SequenceMinimum
 
+set_option doc.verso true
+
 /-!
 # Attained minima of stopping times on raw filtrations
 
@@ -26,11 +28,11 @@ measure, as does the Borel–Cantelli lemma.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second
   edition, Chapter 1, §5, and Chapter 3, §2.D, for localization.
 
 The stopping-time proof uses Mathlib's comparison events in the stopping
-sigma-algebra, `MeasureTheory.IsStoppingTime.measurableSet_le_stopping_time`.
+sigma-algebra, {name}`MeasureTheory.IsStoppingTime.measurableSet_le_stopping_time`.
 -/
 
 public section

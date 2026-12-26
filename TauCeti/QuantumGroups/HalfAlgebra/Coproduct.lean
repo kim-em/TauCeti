@@ -18,6 +18,8 @@ import TauCeti.Algebra.Coalgebra.Contraction
 import TauCeti.LinearAlgebra.BilinearForm.TensorProduct
 import TauCeti.LinearAlgebra.BilinearForm.TensorProduct.BilinMap
 
+set_option doc.verso true
+
 /-!
 # The free braided coproduct for Lusztig's half
 
@@ -33,11 +35,11 @@ derivative for the original braiding. For symmetric generator braiding the copro
 to multiplication for Lusztig's form with any generator norms, so the radical is a coideal when
 the half algebra is projective over the base ring. The adjunction holds more generally for every
 bilinear map into a commutative algebra that obeys Lusztig's recursion with arbitrary generator
-norms, such as forms whose norms `(1 - qᵢ²)⁻¹` only exist after completing the base ring.
+norms, such as forms whose norms $`(1 - q_i^2)^{-1}` only exist after completing the base ring.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 -/
 
@@ -178,10 +180,11 @@ theorem freeBraidedComul_freeRemoveRight (i : I) (x : A) :
   rw [hc] at h
   exact DFunLike.congr_fun h x
 
-/-- **Multiplication is adjoint to the free braided coproduct** for every bilinear map `D` into a
-commutative `R`-algebra that obeys Lusztig's recursion with generator norms `c i`:
-if `D(1, z)` is the constant term of `z` and `D(θᵢ x, z) = c i · D(x, Lᵢ z)`, then
-`D(x y, z) = D(x, z₍₁₎) D(y, z₍₂₎)`, where `z₍₁₎ ⊗ z₍₂₎` is the coproduct of `z`. -/
+/-- *Multiplication is adjoint to the free braided coproduct* for every bilinear map {lean}`D` into
+a commutative {lean}`R`-algebra that obeys Lusztig's recursion with generator norms $`c(i)`: if
+$`D(1, z)` is the constant term of {lean}`z` and $`D(\theta_i x, z) = c i \cdot D(x, L_i z)`, then
+$`D(x y, z) = D(x, z_{(1)}) D(y, z_{(2)})`, where $`z_{(1)} \otimes z_{(2)}` is the coproduct of
+{lean}`z`. -/
 theorem mul_left_eq_tmul_freeBraidedComul_of_freeRemove
     (hχ : ∀ i j, χ (deg i) (deg j) = χ (deg j) (deg i)) {S : Type*} [CommSemiring S]
     [Algebra R S] (c : I → S) {D : A →ₗ[R] A →ₗ[R] S}
@@ -224,9 +227,9 @@ theorem mul_left_eq_tmul_freeBraidedComul_of_freeRemove
     simpa only [LinearMap.comp_apply, LinearMap.mulLeft_apply,
       freeBraidedComulLinear_apply 𝒯 hι χ] using (DFunLike.congr_fun h (δ z)).symm
 
-/-- In Lusztig's form with generator norms `c`, multiplication is adjoint to the free braided
-coproduct against the tensor product form: `B(x y, z) = (B ⊗ B)(x ⊗ y, Δ(z))`. Lusztig's form
-itself is the case `c = 1` (`freePairingWithNorms_one`). -/
+/-- In Lusztig's form with generator norms {lean}`c`, multiplication is adjoint to the free braided
+coproduct against the tensor product form: $`B(x y, z) = (B \otimes B)(x \otimes y, \Delta(z))`.
+Lusztig's form itself is the case $`c = 1` ({name}`freePairingWithNorms_one`). -/
 theorem freePairingWithNorms_mul_left_eq_tmul_freeBraidedComul (c : I → R)
     (hχ : ∀ i j, χ (deg i) (deg j) = χ (deg j) (deg i)) (x y z : A) :
     freePairingWithNorms β c (x * y) z =
@@ -279,7 +282,7 @@ theorem map_halfMk_freeBraidedComul_eq_zero {x : FreeAlgebra K I} (hx : x ∈ ha
 include hχ in
 /-- The pairing radical is a coideal. Its coproduct lies in the sum of the images of
 the radical tensored with the free algebra on either side. Its counit is zero by
-`algebraMapInv_eq_zero_of_mem_halfRadical`. -/
+{name}`algebraMapInv_eq_zero_of_mem_halfRadical`. -/
 theorem freeBraidedComul_mem_halfRadical_tensor_sup {x : FreeAlgebra K I} (hx : x ∈ halfRadical β) :
     (freeBraidedComul 𝒯 hι χ x).toTensorProduct ∈
       LinearMap.range ((halfRadical β).subtype.rTensor (FreeAlgebra K I)) ⊔
@@ -297,11 +300,11 @@ section Families
 variable {K B : Type*} [CommRing K] [DecidableEq I] [Semiring B] [Algebra K B]
 
 omit [DecidableEq G] in
-/-- **The sum of two braided commuting families.** If `a` and `b` satisfy the relations of
-Lusztig's radical for the bicharacter `ψ`, symmetric on generator degrees, the half algebra
-is projective over the base ring, and `bⱼ aᵢ = ψ(αⱼ, αᵢ) aᵢ bⱼ`, then the family `aᵢ + bᵢ`
-satisfies the relations of Lusztig's radical, as the radical is a coideal for the braided
-coproduct. -/
+/-- *The sum of two braided commuting families.* If {lean}`a` and {lean}`b` satisfy the relations of
+Lusztig's radical for the bicharacter {lean}`ψ`, symmetric on generator degrees, the half algebra is
+projective over the base ring, and $`b_j a_i = \psi(\alpha_j, \alpha_i) a_i b_j`, then the family
+$`a_i + b_i` satisfies the relations of Lusztig's radical, as the radical is a coideal for the
+braided coproduct. -/
 theorem _root_.AddChar.lift_add_eq_zero_of_mem_halfRadical (ψ : AddChar G (AddChar G K))
     (hψ : ∀ i j, ψ (deg i) (deg j) = ψ (deg j) (deg i))
     [Module.Projective K (Half (fun i j => ψ (deg i) (deg j)) hψ)] {a b : I → B}

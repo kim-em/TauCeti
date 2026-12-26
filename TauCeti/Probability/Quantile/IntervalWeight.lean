@@ -7,39 +7,43 @@ module
 
 public import TauCeti.Probability.Quantile
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interval weights and windows of levels
 
-Let `μ` be a probability measure on `ℝ` with quantile function `Q = μ.quantile`. By inverse
-transform sampling, `μ` is the law of `Q U` for a uniform level `U` on `(0, 1)`. A window
-`(a, b)` of levels therefore selects a part of `μ` of mass `b - a`, and this part is described by
-an *interval weight*: a measurable `w : ℝ → [0, 1]` equal to `1` on `(Q a, Q b)` and to `0`
-outside `[Q a, Q b]`, with `∫ g w dμ = ∫_{(a, b)} g (Q u) du` for every `μ`-integrable `g`. The
-values of `w` at the endpoints `Q a` and `Q b` are the fractions of the atoms of `μ` there that the
-window covers, `w t = P(U ∈ (a, b) | Q U = t)`.
+Let $`\mu` be a probability measure on $`\mathbb{R}` with quantile function
+$`Q = \operatorname{quantile}(\mu)`. By inverse transform sampling, $`\mu` is the law of $`Q(U)` for
+a uniform level $`U` on $`(0, 1)`. A window $`(a, b)` of levels therefore selects a part of $`\mu`
+of mass $`b - a`, and this part is described by an _interval weight_: a measurable
+$`w : \mathbb{R} \to [0, 1]` equal to $`1` on $`(Q(a), Q(b))` and to $`0` outside $`[Q(a), Q(b)]`,
+with $`\int g w \, d\mu = \int_{(a, b)} g(Q(u)) \, du` for every $`\mu`-integrable $`g`. The values
+of $`w` at the endpoints $`Q(a)` and $`Q(b)` are the fractions of the atoms of $`\mu` there that the
+window covers, $`w t = P(U \in (a, b) | Q U = t)`.
 
-For a strictly increasing `μ`-integrable `h` and a law `μ` that is not a point mass, the average
-of `h ∘ Q` over a window of length `α ∈ (0, 1)` is strictly below its overall average at the
-lowest window and strictly above at the highest; by the intermediate value theorem some window
-`(a, a + α)` strictly inside `(0, 1)` has exactly the overall average.
+For a strictly increasing $`\mu`-integrable $`h` and a law $`\mu` that is not a point mass, the
+average of $`h \circ Q` over a window of length $`\alpha \in (0, 1)` is strictly below its overall
+average at the lowest window and strictly above at the highest; by the intermediate value theorem
+some window $`(a, a + \alpha)` strictly inside $`(0, 1)` has exactly the overall average.
 
 Interval weights of windows with a prescribed integral are the randomized interval tests that are
 uniformly most powerful between two parameters of a one-parameter exponential family.
 
 ## Main statements
 
-* `MeasureTheory.Measure.exists_integral_mul_eq_setIntegral_Ioo_quantile`: interval weights
+* {forward}`MeasureTheory.Measure.exists_integral_mul_eq_setIntegral_Ioo_quantile`: interval weights
   exist.
-* `MeasureTheory.Measure.exists_setIntegral_Ioo_add_quantile_eq_mul`: a window of levels of
-  length `α` on which the integral of `h ∘ Q` is `α ∫ h dμ`.
+* {forward}`MeasureTheory.Measure.exists_setIntegral_Ioo_add_quantile_eq_mul`: a window of levels of
+  length $`\alpha` on which the integral of $`h \circ Q` is $`\alpha \int h \, d\mu`.
 
 ## References
 
-* M. J. Schervish, *Theory of Statistics*, Springer (1995), Lemma 4.81 and Theorem 4.82.
+* M. J. Schervish, _Theory of Statistics_, Springer (1995), Lemma 4.81 and Theorem 4.82.
 
-The construction follows the lean-CKSD project (<https://github.com/bjbraams/lean-CKSD>), file
-`CKSD/Inference/IntervalTestConstruction.lean`.
+The construction follows the lean-CKSD project ({url}`https://github.com/bjbraams/lean-CKSD`), file
+[CKSD/Inference/IntervalTestConstruction.lean](https://github.com/bjbraams/lean-CKSD/blob/HEAD/CKSD/Inference/IntervalTestConstruction.lean).
 -/
 
 public section
@@ -52,8 +56,8 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ) [IsProbabilityMeasure μ]
 
-/-- Under a finite measure, the indicator of `F` scaled by the fraction of `F` lying in `S` has
-the same integral as the indicator of `F ∩ S`. -/
+/-- Under a finite measure, the indicator of {lean}`F` scaled by the fraction of {lean}`F` lying in
+{lean}`S` has the same integral as the indicator of $`F \cap S`. -/
 private lemma integral_indicator_div_sub_indicator {L : Measure ℝ} [IsFiniteMeasure L]
     {F S : Set ℝ} (hF : MeasurableSet F) (hS : MeasurableSet S) :
     ∫ u, (F.indicator (fun _ ↦ L.real (F ∩ S) / L.real F) u -
@@ -66,9 +70,10 @@ private lemma integral_indicator_div_sub_indicator {L : Measure ℝ} [IsFiniteMe
     exact (le_antisymm (h0 ▸ measureReal_mono inter_subset_left) measureReal_nonneg).symm
   · field_simp
 
-/-- The integral identity of a weight `w` from its values along the quantile function: at the
-levels `u` whose quantile lies outside a finite set `s`, `w (Q u)` is the indicator of the window
-`(a, b)`, and at the others it is the fraction of the fibre `Q⁻¹ {Q u}` that lies in the window. -/
+/-- The integral identity of a weight {lean}`w` from its values along the quantile function: at the
+levels $`u` whose quantile lies outside a finite set {lean}`s`, $`w(Q(u))` is the indicator of the
+window $`(a, b)`, and at the others it is the fraction of the fibre $`Q^{-1}(\{Q(u)\})` that lies in
+the window. -/
 private lemma integral_mul_eq_setIntegral_Ioo_quantile_of_comp {a b : ℝ} (ha : 0 ≤ a)
     (hb : b ≤ 1) {w : ℝ → ℝ} (hwm : Measurable w) (s : Finset ℝ)
     (hw : ∀ u ∈ Ioo (0 : ℝ) 1, w (μ.quantile u) = if μ.quantile u ∈ s then
@@ -122,10 +127,10 @@ private lemma integral_mul_eq_setIntegral_Ioo_quantile_of_comp {a b : ℝ} (ha :
   rw [integral_indicator measurableSet_Ioo, Measure.restrict_restrict measurableSet_Ioo,
     inter_eq_left.2 (Ioo_subset_Ioo ha hb)]
 
-/-- **Interval weights.** For levels `0 < a ≤ b < 1` there is a measurable `w : ℝ → [0, 1]`, equal
-to `1` on `(Q a, Q b)` and to `0` outside `[Q a, Q b]`, such that `∫ g w dμ` is the integral of
-`g ∘ Q` over the window `(a, b)` of levels, for every `μ`-integrable `g`. In particular
-`∫ w dμ = b - a`. -/
+/-- *Interval weights.* For levels $`0 < a \le b < 1` there is a measurable
+$`w : \mathbb{R} \to [0, 1]`, equal to $`1` on $`(Q(a), Q(b))` and to $`0` outside $`[Q(a), Q(b)]`,
+such that $`\int g w \, d\mu` is the integral of $`g \circ Q` over the window $`(a, b)` of levels,
+for every {lean}`μ`-integrable $`g`. In particular $`\int w \, d\mu = b - a`. -/
 theorem exists_integral_mul_eq_setIntegral_Ioo_quantile {a b : ℝ} (ha : 0 < a) (hab : a ≤ b)
     (hb : b < 1) :
     ∃ w : ℝ → ℝ, Measurable w ∧ (∀ t, w t ∈ Icc 0 1) ∧
@@ -180,8 +185,8 @@ theorem exists_integral_mul_eq_setIntegral_Ioo_quantile {a b : ℝ} (ha : 0 < a)
       (hQ hu ha' hua).not_gt h.1, lt_of_not_ge fun hbu ↦ (hQ hb' hu hbu).not_gt h.2⟩
     simp only [w, hmem, hQu.1, hQu.2, indicator_of_notMem hab', ↓reduceIte]
 
-/-- For a strictly increasing `h` and a law that is not a point mass, `h ∘ Q` cannot be almost
-everywhere equal to its value at `β` on both sides of a level `β`. -/
+/-- For a strictly increasing {lean}`h` and a law that is not a point mass, $`h \circ Q` cannot be
+almost everywhere equal to its value at {lean}`β` on both sides of a level {lean}`β`. -/
 private lemma not_ae_comp_quantile_eq_of_split (hμ : ∀ c, ¬ ∀ᵐ t ∂μ, t = c) {h : ℝ → ℝ}
     (hh : StrictMono h) {β : ℝ}
     (h₀ : ∀ᵐ u ∂volume.restrict (Ioo 0 β), h (μ.quantile u) = h (μ.quantile β))
@@ -202,8 +207,9 @@ private lemma not_ae_comp_quantile_eq_of_split (hμ : ∀ c, ¬ ∀ᵐ t ∂μ, 
     exact hall
   exact hμ c (hμae.mono fun t ht ↦ hh.injective ht)
 
-/-- For a strictly increasing `h` and a law that is not a point mass, the average of `h ∘ Q` over
-the levels below `β` is strictly less than its average over the levels above `β`. -/
+/-- For a strictly increasing {lean}`h` and a law that is not a point mass, the average of
+$`h \circ Q` over the levels below {lean}`β` is strictly less than its average over the levels above
+{lean}`β`. -/
 private lemma one_sub_mul_setIntegral_lt (hμ : ∀ c, ¬ ∀ᵐ t ∂μ, t = c) {h : ℝ → ℝ}
     (hh : StrictMono h) (hi : IntegrableOn (fun u ↦ h (μ.quantile u)) (Ioo 0 1)) {β : ℝ}
     (hβ₀ : 0 < β) (hβ₁ : β < 1) :
@@ -251,10 +257,11 @@ private lemma one_sub_mul_setIntegral_lt (hμ : ∀ c, ¬ ∀ᵐ t ∂μ, t = c)
     simpa only [Pi.zero_apply, sub_eq_zero] using hu
   exact not_ae_comp_quantile_eq_of_split μ hμ hh h₀ h₁
 
-/-- **A window of levels with the overall average.** Let `μ` be a probability measure on `ℝ`
-that is not a point mass, `h` a strictly increasing `μ`-integrable function and `0 < α < 1`. Some
-window `(a, a + α)` strictly inside `(0, 1)` carries the fraction `α` of the integral of `h`:
-`∫_{(a, a + α)} h (Q u) du = α ∫ h dμ`. -/
+/-- *A window of levels with the overall average.* Let {lean}`μ` be a probability measure on
+$`\mathbb{R}` that is not a point mass, {lean}`h` a strictly increasing {lean}`μ`-integrable
+function and $`0 < \alpha < 1`. Some window $`(a, a + \alpha)` strictly inside $`(0, 1)` carries the
+fraction {lean}`α` of the integral of {lean}`h`:
+$`\int_{(a, a + \alpha)} h(Q(u)) \, du = \alpha \int h \, d\mu`. -/
 theorem exists_setIntegral_Ioo_add_quantile_eq_mul (hμ : ∀ c, ¬ ∀ᵐ t ∂μ, t = c) {h : ℝ → ℝ}
     (hh : StrictMono h) (hi : Integrable h μ) {α : ℝ} (hα₀ : 0 < α) (hα₁ : α < 1) :
     ∃ a, 0 < a ∧ a + α < 1 ∧ ∫ u in Ioo a (a + α), h (μ.quantile u) = α * ∫ t, h t ∂μ := by

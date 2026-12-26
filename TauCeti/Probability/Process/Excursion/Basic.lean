@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.MeasurableSpace.List
 public import TauCeti.Combinatorics.Enumerative.ExcursionProcess
 import TauCeti.Probability.Process.SuccessorArray
 
+set_option doc.verso true
+
 /-!
 # Excursion processes
 
@@ -20,11 +22,11 @@ its prescribed excursions, the excursion-prefix event agrees with a finite-path 
 
 These change-of-variables facts let excursion laws be studied independently of any symmetry
 of the original process. Concatenation and reconstruction of the path law are developed in
-`TauCeti.Probability.Process.Excursion.Reconstruction`.
+{module -checked}`TauCeti.Probability.Process.Excursion.Reconstruction`.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -40,8 +42,8 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- The excursion process of `X` away from `a₀`: its `k`-th value is the finite word the sample
-path traverses strictly between its `k`-th and `(k + 1)`-st visits to `a₀`. -/
+/-- The excursion process of {lean}`X` away from {lean}`a₀`: its $`k`-th value is the finite word
+the sample path traverses strictly between its $`k`-th and $`(k + 1)`-st visits to {lean}`a₀`. -/
 def excursionProcess (X : ℕ → Ω → α) (a₀ : α) : ℕ → Ω → List α :=
   fun k ω => excursion (fun n => X n ω) a₀ k
 
@@ -53,7 +55,7 @@ theorem excursionProcess_apply (X : ℕ → Ω → α) (a₀ : α) (k : ℕ) (ω
 
 section Measurability
 
-/-- **An excursion is a measurable function of the path.** The two endpoint visit times are
+/-- *An excursion is a measurable function of the path.* The two endpoint visit times are
 measurable and range over a countable set, and on each of their fibres the excursion reads a fixed
 finite list of coordinates. -/
 theorem measurable_excursion (a₀ : α) (k : ℕ) (ha₀ : MeasurableSet ({a₀} : Set α)) :
@@ -87,12 +89,13 @@ end Measurability
 variable {μ : Measure Ω} {X : ℕ → Ω → α} {a₀ : α}
 
 omit [MeasurableSpace α] in
-/-- **Prescribing the first excursions is a finite-path event.** For a process almost surely
-starting at `a₀` and almost surely making a `bs.length`-th visit to `a₀`, having `bs` as its first
-`bs.length` excursions is, up to a null set, spelling out the loop word of `bs`. Only the visit
-closing the last prescribed excursion is used, so this asks less than returning to `a₀` infinitely
-often, let alone recurrence of the whole process; `TauCeti.exists_visitCount_of_infinite` supplies
-the hypothesis from infinitely many returns. -/
+/-- *Prescribing the first excursions is a finite-path event.* For a process almost surely starting
+at {lean}`a₀` and almost surely making a {lean}`bs.length`-th visit to {lean}`a₀`, having {lean}`bs`
+as its first {lean}`bs.length` excursions is, up to a null set, spelling out the loop word of
+{lean}`bs`. Only the visit closing the last prescribed excursion is used, so this asks less than
+returning to {lean}`a₀` infinitely often, let alone recurrence of the whole process;
+{name}`TauCeti.exists_visitCount_of_infinite` supplies the hypothesis from infinitely many returns.
+-/
 theorem measure_setOf_excursionPrefix_eq {bs : List (List α)}
     (hvisit : ∀ᵐ ω ∂μ, ∃ n, X n ω = a₀ ∧ visitCount (fun n => X n ω) a₀ n = bs.length)
     (h0 : ∀ᵐ ω ∂μ, X 0 ω = a₀) (havoid : ∀ e ∈ bs, a₀ ∉ e) :

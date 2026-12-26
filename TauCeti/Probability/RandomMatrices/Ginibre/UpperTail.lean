@@ -14,24 +14,27 @@ import TauCeti.Analysis.Normed.Module.Ball
 import TauCeti.Probability.Concentration.Poincare.Gaussian.LogSobolev.Multivariate
 import TauCeti.Probability.Concentration.Poincare.Herbst
 import TauCeti.Probability.RandomMatrices.Ginibre.OperatorNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Upper tail of the largest singular value of a Gaussian matrix
 
-For an `m × s` matrix `G` of independent standard real Gaussians and `t ≥ 0`,
-`TauCeti.Probability.singularValues_toMatrix_upper_tail` bounds the probability that
-the largest singular value of `G / √m` is at least `1 + √(s/m) + t` by `exp (-m t² / 2)`.
-The finite-index form `TauCeti.Probability.singularValues_toMatrix_upper_tail_of_fintype`
+For an $`m \times s` matrix $`G` of independent standard real Gaussians and $`t \ge 0`,
+{forward}`TauCeti.Probability.singularValues_toMatrix_upper_tail` bounds the probability that the
+largest singular value of $`G / \sqrt{m}` is at least $`1 + \sqrt{s/m} + t` by $`\exp(-m(t^2) / 2)`.
+The finite-index form {forward}`TauCeti.Probability.singularValues_toMatrix_upper_tail_of_fintype`
 allows a fixed set of columns of a Gaussian measurement matrix to serve as the column index type.
-The threshold uses the mean bound `E ‖G‖ ≤ √m + √s` from
-`TauCeti.Probability.integral_l2_opNorm_toMatrix_le`.
+The threshold uses the mean bound $`E \|G\| \le \sqrt{m} + \sqrt{s}` from
+{name}`TauCeti.Probability.integral_l2_opNorm_toMatrix_le`.
 
 ## References
 
-* K. R. Davidson and S. J. Szarek, *Local operator theory, random matrices and Banach spaces*
+* K. R. Davidson and S. J. Szarek, _Local operator theory, random matrices and Banach spaces_
   (2001), Theorem II.13, upper estimate.
-* S. Foucart and H. Rauhut, *A Mathematical Introduction to Compressive Sensing* (2013),
-  Theorem 9.26, p. 291, upper tail. The bound here also covers `m ≤ s` and empty matrices.
+* S. Foucart and H. Rauhut, _A Mathematical Introduction to Compressive Sensing_ (2013),
+  Theorem 9.26, p. 291, upper tail. The bound here also covers $`m \le s` and empty matrices.
 -/
 
 public section
@@ -42,10 +45,10 @@ open scoped Matrix.Norms.L2Operator
 namespace TauCeti.Probability
 
 open Fintype (card) in
-/-- For a standard real Gaussian matrix with `m` rows and `s` columns indexed by arbitrary
-finite types, the largest singular value after scaling by `1 / √m` is at least
-`1 + √(s/m) + t` with probability at most `exp (-m t² / 2)` for `t ≥ 0`.
-At `m = 0` the scale and `s/m` are zero. The event is empty if either dimension is zero. -/
+/-- For a standard real Gaussian matrix with $`m` rows and $`s` columns indexed by arbitrary
+finite types, the largest singular value after scaling by $`1 / \sqrt{m}` is at least
+$`1 + \sqrt{s/m} + t` with probability at most $`\exp(-m(t^2) / 2)` for $`t \ge 0`.
+At $`m = 0` the scale and $`s/m` are zero. The event is empty if either dimension is zero. -/
 theorem singularValues_toMatrix_upper_tail_of_fintype {I J : Type*} [Fintype I] [Fintype J]
     [DecidableEq J] {t : ℝ} (ht : 0 ≤ t) :
     (stdGaussian (EuclideanSpace ℝ (I × J))).real
@@ -69,8 +72,9 @@ theorem singularValues_toMatrix_upper_tail_of_fintype {I J : Type*} [Fintype I] 
     exact (add_le_add_left integral_l2_opNorm_toMatrix_le _).trans hx
   · simp [mul_pow, Real.sq_sqrt, neg_mul]
 
-/-- For `t ≥ 0`, the largest singular value of an `m × s` standard real Gaussian matrix
-scaled by `1 / √m` is at least `1 + √(s/m) + t` with probability at most `exp (-m t² / 2)`. -/
+/-- For $`t \ge 0`, the largest singular value of an $`m \times s` standard real Gaussian matrix
+scaled by $`1 / \sqrt{m}` is at least $`1 + \sqrt{s/m} + t` with probability at most
+$`\exp(-m(t^2) / 2)`. -/
 theorem singularValues_toMatrix_upper_tail {m s : ℕ} {t : ℝ} (ht : 0 ≤ t) :
     (stdGaussian (EuclideanSpace ℝ (Fin m × Fin s))).real
       {x | 1 + √((s : ℝ) / m) + t ≤

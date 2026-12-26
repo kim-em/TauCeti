@@ -12,26 +12,29 @@ public import TauCeti.Probability.PointProcess.Poisson.IntegerValued
 import Mathlib.MeasureTheory.Function.Floor
 import TauCeti.MeasureTheory.Measure.IntegerValued.Stieltjes
 
+set_option doc.verso true
+
 /-!
 # Splitting marked temporal Poisson measures
 
-Disjoint measurable mark families of a Poisson random measure on `ℝ≥0 × E` have independent
-count paths for the whole product sigma-algebra, not just at individual observation times.
-Finite intensity on each selected positive-time window `Ioc 0 t ×ˢ A` gives monotonicity,
-independent increments, interval laws and simultaneous additivity for finite disjoint families,
-without product structure. Singleton selections need only intensity finite on compact sets.
-Cumulative counts retain multiplicities and count `(0,t]`, excluding the origin; interval
-counts use `(s,t]`.
+Disjoint measurable mark families of a Poisson random measure on $`\mathbb{R}\ge0 \times E` have
+independent count paths for the whole product sigma-algebra, not just at individual observation
+times. Finite intensity on each selected positive-time window
+{forward_lean}`(Set.Ioc (0 : NNReal) t ×ˢ A : Set (NNReal × E))` gives monotonicity, independent
+increments, interval laws and simultaneous additivity for finite disjoint families, without product
+structure. Singleton selections need only intensity finite on compact sets. Cumulative counts retain
+multiplicities and count $`(0,t]`, excluding the origin; interval counts use $`(s,t]`.
 
-For product intensity `ν.prod Q` with locally finite `ν`, finite-mass measurable mark selections
-have independent increments and simultaneous monotonicity and additivity. If `Q` is s-finite,
-their Poisson parameters are ground interval intensity times mark mass. Homogeneous intensity
-`r dt ⊗ Q` gives rate `r * Q A`. Bernoulli mark intensities give rates `p*r` and `(1-p)*r`,
-including `p = 0, 1` and zero ground rate. These statements start from a marked Poisson measure;
-they do not construct independent marks on a given uncoloured realization.
+For product intensity $`\nu \otimes Q` with locally finite $`\nu`, finite-mass measurable mark
+selections have independent increments and simultaneous monotonicity and additivity. If $`Q` is
+s-finite, their Poisson parameters are ground interval intensity times mark mass. Homogeneous
+intensity $`r dt \otimes Q` gives rate $`r \cdot Q(A)`. Bernoulli mark intensities give rates
+$`p\cdot r` and $`(1-p)\cdot r`, including $`p = 0, 1` and zero ground rate. These statements start
+from a marked Poisson measure; they do not construct independent marks on a given uncoloured
+realization.
 
 The proofs consume the random-measure restriction, acceptance and count APIs. See G. Last
-and M. Penrose, *Lectures on the Poisson Process* (2018), Chapters 5 and 7.
+and M. Penrose, _Lectures on the Poisson Process_ (2018), Chapters 5 and 7.
 -/
 
 public section
@@ -370,7 +373,7 @@ theorem ae_nat_count_prod_union_eq_add {E : Type*} [MeasurableSpace E]
     (ν.prod_Ioc_prod_lt_top Q hQA 0) (ν.prod_Ioc_prod_lt_top Q hQB 0)
 
 /-- Under homogeneous product intensity, a selected interval count has parameter
-`r * Q A` times elapsed time, including zero rates and empty intervals. -/
+{lean}`r * Q A` times elapsed time, including zero rates and empty intervals. -/
 theorem hasLaw_nat_count_prod_Ioc_smul_nnvolume {E : Type*} [MeasurableSpace E]
     {M : Ω → Measure (ℝ≥0 × E)} {Q : Measure E} [SFinite Q] {r : ℝ≥0}
     (h : IsPoissonRandomMeasure P M (((r : ℝ≥0∞) • nnvolume).prod Q))
@@ -380,7 +383,7 @@ theorem hasLaw_nat_count_prod_Ioc_smul_nnvolume {E : Type*} [MeasurableSpace E]
   simpa only [Measure.map_fst_restrict_prod_apply _ _ _ measurableSet_Ioc, inter_univ] using
     (h.acceptance_univ_prod_smul hA hQA).hasLaw_nat_count_Ioc_smul_nnvolume s t
 
-/-- A finite-mass mark-count increment has rate `r * Q A` under homogeneous product intensity.
+/-- A finite-mass mark-count increment has rate {lean}`r * Q A` under homogeneous product intensity.
 Zero mark mass, zero ground rate and equal observation endpoints are allowed. -/
 theorem hasLaw_nat_count_prod_sub_smul_nnvolume {E : Type*} [MeasurableSpace E]
     {M : Ω → Measure (ℝ≥0 × E)} {Q : Measure E} [SFinite Q] {r : ℝ≥0}
@@ -415,7 +418,7 @@ theorem ae_nat_count_prod_eq_zero_of_smul_prod_of_mul_eq_zero {E : Type*} [Measu
 
 variable {r : ℝ≥0}
 
-/-- Bernoulli colour interval counts have parameters `r*p` and `r*(1-p)` times elapsed
+/-- Bernoulli colour interval counts have parameters $`r\cdot p` and $`r\cdot(1-p)` times elapsed
 time, including endpoint parameters, zero ground rate, and empty intervals. -/
 theorem hasLaw_nat_count_prod_singleton_Ioc_of_bernoulliMeasure {p : unitInterval}
     (h : IsPoissonRandomMeasure P M
@@ -428,7 +431,7 @@ theorem hasLaw_nat_count_prod_singleton_Ioc_of_bernoulliMeasure {p : unitInterva
     (h.acceptance_univ_prod_singleton_smul_of_bernoulliMeasure b).hasLaw_nat_count_Ioc_smul_nnvolume
       s t
 
-/-- Bernoulli colour intensities split the temporal rate into `r*p` and `r*(1-p)`.
+/-- Bernoulli colour intensities split the temporal rate into $`r\cdot p` and $`r\cdot(1-p)`.
 The endpoint parameters produce a zero-rate colour, without any positive-rate assumption. -/
 theorem hasLaw_nat_count_prod_singleton_sub_of_bernoulliMeasure
     {p : unitInterval}

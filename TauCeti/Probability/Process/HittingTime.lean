@@ -17,6 +17,8 @@ import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Probability.Process.Version
 import TauCeti.Topology.Order.LeftRight
 
+set_option doc.verso true
+
 /-!
 # Closed-set hitting times of continuous and right-continuous processes
 
@@ -25,8 +27,8 @@ set is attained whenever it is finite, and is strictly after the starting time w
 value lies outside the target. Hitting a clopen set along an everywhere right-continuous adapted
 process on a densely ordered separable time axis is a stopping time on any raw filtration, without
 compact intervals, right continuity, or completion assumptions. When a natural-valued
-right-continuous path starts at or below `c` and jumps by at most one from earlier times, each
-finite closed-ray hit is attained with exact value `c` and strictly precedes the next level hit.
+right-continuous path starts at or below $`c` and jumps by at most one from earlier times, each
+finite closed-ray hit is attained with exact value $`c` and strictly precedes the next level hit.
 
 For general closed targets of continuous paths on a compact time interval, entrance is equivalent
 to the minimum distance to the target being zero. Measuring that minimum on a second-countable
@@ -35,18 +37,18 @@ continuity or completion assumptions, whereas ambient almost-everywhere measurab
 almost-surely continuous processes via an indistinguishable continuous version. For ordered-valued
 continuous paths, first entrance into a singleton coincides with first entrance into the
 corresponding closed half-line when the initial state lies on the opposite side, and a path
-starting in `[a, b]` remains in `[a, b]` up to its first exit from `(a, b)` (so the stopped path
-stays in `[a, b]` thereafter) and hits `{a, b}` when that exit is finite.
+starting in $`[a, b]` remains in $`[a, b]` up to its first exit from $`(a, b)` (so the stopped path
+stays in $`[a, b]` thereafter) and hits $`\{a, b\}` when that exit is finite.
 
 Without topology or path-continuity hypotheses, post-composition and negation (including negated
-shifted processes over a `SubtractionCommMonoid`) pull target sets back through preimages,
+shifted processes over a {name}`SubtractionCommMonoid`) pull target sets back through preimages,
 indistinguishable processes have a.e. equal hitting times, and entrance into a union of two sets
 is the minimum of the two entrances (on a conditionally complete linear order).
 
 ## References
 
-* Karatzas and Shreve, *Brownian Motion and Stochastic Calculus*, Chapter 1, §2.
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* Karatzas and Shreve, _Brownian Motion and Stochastic Calculus_, Chapter 1, §2.
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §§1 and 3.
 -/
 
@@ -69,14 +71,16 @@ end ProbabilityTheory.Indistinguishable
 
 namespace MeasureTheory
 
-/-- First entrance of `-X` into `s` equals first entrance of `X` into `Neg.neg ⁻¹' s`. -/
+/-- First entrance of $`-X` into {lean}`s` equals first entrance of {lean}`X` into
+{lean}`Neg.neg ⁻¹' s`. -/
 theorem hittingAfter_neg {Ω ι E : Type*} [Preorder ι] [InfSet ι] [Neg E]
     (X : ι → Ω → E) (s : Set E) (a : ι) :
     (fun ω ↦ Function.hittingAfter ((-X) · ω) s a) =
       fun ω ↦ Function.hittingAfter (X · ω) (Neg.neg ⁻¹' s) a :=
   rfl
 
-/-- First entrance of `-x + (-X)` into `s` equals that of `x + X` into `Neg.neg ⁻¹' s`. -/
+/-- First entrance of $`-x + (-X)` into {lean}`s` equals that of $`x + X` into
+{lean}`Neg.neg ⁻¹' s`. -/
 theorem hittingAfter_neg_const_add_neg {Ω ι E : Type*} [Preorder ι] [InfSet ι]
     [SubtractionCommMonoid E] (x : E) (X : ι → Ω → E) (s : Set E) (a : ι) :
     (fun ω ↦ Function.hittingAfter (fun t ↦ -x + (-X) t ω) s a) =
@@ -122,8 +126,8 @@ theorem hittingAfter_mem_set_of_isRightContinuous_of_ne_top (hs : IsClosed s)
   obtain ⟨u, hu, -, hus⟩ := hs.exists_hittingAfter_eq_of_isRightContinuous hX hfinite
   simpa [hu] using hus
 
-/-- For a right-continuous path and a closed target, entrance by time `t` means that an actual hit
-occurs between the starting time and `t`, including both endpoints. -/
+/-- For a right-continuous path and a closed target, entrance by time {lean}`t` means that an actual
+hit occurs between the starting time and {lean}`t`, including both endpoints. -/
 theorem hittingAfter_le_iff_of_isRightContinuous (hs : IsClosed s)
     (hX : IsRightContinuous (X · ω)) :
     Function.hittingAfter (X · ω) s a ≤ t ↔ ∃ u ∈ Icc a t, X u ω ∈ s := by
@@ -148,8 +152,9 @@ end IsClosed
 
 namespace IsRightContinuous
 
-/-- If a natural-valued right-continuous path starts at most at `c` and jumps by at most one from
-strictly earlier times in `[a, t)`, then at any finite hit of `Set.Ici c` its value equals `c`. -/
+/-- If a natural-valued right-continuous path starts at most at {lean}`c` and jumps by at most one
+from strictly earlier times in $`[a, t)`, then at any finite hit of {lean}`Set.Ici c` its value
+equals {lean}`c`. -/
 theorem apply_untopA_hittingAfter_Ici_of_le_add_one {X : ι → Ω → ℕ} {a : ι} {ω : Ω} {c : ℕ}
     (hrc : IsRightContinuous (X · ω)) (ha : X a ω ≤ c)
     (hjump : ∀ ⦃t⦄, a < t → ∃ s ∈ Ico a t, X t ω ≤ X s ω + 1)
@@ -168,9 +173,9 @@ theorem apply_untopA_hittingAfter_Ici_of_le_add_one {X : ι → Ω → ℕ} {a :
       Function.notMem_of_lt_hittingAfter has (hu ▸ WithTop.coe_lt_coe.mpr hsu)
     exact hfs.trans hlt
 
-/-- If a natural-valued right-continuous path starts at most at `c` (`X a ω ≤ c`) and jumps by at
-most one from strictly earlier times in `[a, t)`, then any finite hit of `Set.Ici c` strictly
-precedes the hit of `Set.Ici (c + 1)`. -/
+/-- If a natural-valued right-continuous path starts at most at {lean}`c` ({lean}`X a ω ≤ c`) and
+jumps by at most one from strictly earlier times in $`[a, t)`, then any finite hit of
+{lean}`Set.Ici c` strictly precedes the hit of {lean}`Set.Ici (c + 1)`. -/
 theorem hittingAfter_Ici_lt_hittingAfter_Ici_add_one_of_le_add_one {X : ι → Ω → ℕ}
     {a : ι} {ω : Ω} {c : ℕ}
     (hrc : IsRightContinuous (X · ω)) (ha : X a ω ≤ c)
@@ -221,8 +226,8 @@ theorem Continuous.ge_of_le_hittingAfter_Iic {a t : ι} {C : β} (hX : Continuou
     (ht : (t : WithTop ι) ≤ Function.hittingAfter (X · ω) (Set.Iic C) a) : C ≤ X t ω :=
   hX.le_of_le_hittingAfter_Ici (β := βᵒᵈ) hat hstart ht
 
-/-- A continuous ordered-valued path starting at or below `C` hits `{C}` at the same time as it
-hits `[C, ∞)`. -/
+/-- A continuous ordered-valued path starting at or below {lean}`C` hits {lean}`({C} : Set β)` at
+the same time as it hits $`[C, \infty)`. -/
 theorem Continuous.hittingAfter_singleton_eq_Ici {a : ι} {C : β} (hX : Continuous (X · ω))
     (hstart : X a ω ≤ C) :
     Function.hittingAfter (X · ω) {C} a = Function.hittingAfter (X · ω) (Set.Ici C) a := by
@@ -237,15 +242,15 @@ theorem Continuous.hittingAfter_singleton_eq_Ici {a : ι} {C : β} (hX : Continu
     exact (Function.hittingAfter_le_of_mem hv.1 hvC).trans (WithTop.coe_le_coe.mpr
       (hv.2.trans hu.2))
 
-/-- A continuous ordered-valued path starting at or above `C` hits `{C}` at the same time as
-`(-∞, C]`. -/
+/-- A continuous ordered-valued path starting at or above {lean}`C` hits {lean}`({C} : Set β)` at
+the same time as $`(-\infty, C]`. -/
 theorem Continuous.hittingAfter_singleton_eq_Iic {a : ι} {C : β} (hX : Continuous (X · ω))
     (hstart : C ≤ X a ω) :
     Function.hittingAfter (X · ω) {C} a = Function.hittingAfter (X · ω) (Set.Iic C) a :=
   hX.hittingAfter_singleton_eq_Ici (β := βᵒᵈ) hstart
 
-/-- A continuous ordered-valued path starting in `[a, b]` remains in `[a, b]` up to and including
-its first exit from `(a, b)`. -/
+/-- A continuous ordered-valued path starting in $`[a, b]` remains in $`[a, b]` up to and including
+its first exit from $`(a, b)`. -/
 theorem Continuous.mem_Icc_of_le_hittingAfter_compl_Ioo {u t : ι} {a b : β}
     (hX : Continuous (X · ω)) (hut : u ≤ t) (hstart : X u ω ∈ Icc a b)
     (ht : (t : WithTop ι) ≤ Function.hittingAfter (X · ω) (Ioo a b)ᶜ u) : X t ω ∈ Icc a b :=
@@ -254,8 +259,8 @@ theorem Continuous.mem_Icc_of_le_hittingAfter_compl_Ioo {u t : ι} {a b : β}
     hX.le_of_le_hittingAfter_Ici hut hstart.2
       (ht.trans (Function.hittingAfter_set_antitone (X · ω) u fun _ hy h ↦ hy.not_gt h.2))⟩
 
-/-- Stopping a continuous ordered-valued path at its first exit from `(a, b)` after `u` keeps it in
-`[a, b]` at every time `t ≥ u`, provided it starts in `[a, b]` at `u`. -/
+/-- Stopping a continuous ordered-valued path at its first exit from $`(a, b)` after {lean}`u` keeps
+it in $`[a, b]` at every time $`t \ge u`, provided it starts in $`[a, b]` at {lean}`u`. -/
 theorem Continuous.stoppedProcess_hittingAfter_compl_Ioo_mem_Icc [Nonempty ι] {u t : ι} {a b : β}
     (hX : Continuous (X · ω)) (hut : u ≤ t) (hstart : X u ω ∈ Icc a b) :
     MeasureTheory.stoppedProcess X (fun ω ↦ Function.hittingAfter (X · ω) (Ioo a b)ᶜ u) t ω ∈
@@ -273,8 +278,8 @@ theorem Continuous.stoppedProcess_hittingAfter_compl_Ioo_mem_Icc [Nonempty ι] {
           (hs ▸ (Function.start_le_hittingAfter _ _ _ : (u : WithTop ι) ≤ τ ω)))
         hstart hs.symm.le
 
-/-- A continuous ordered-valued path starting in `[a, b]` evaluates to `a` or `b` at any finite
-first exit time from `(a, b)`. -/
+/-- A continuous ordered-valued path starting in $`[a, b]` evaluates to {lean}`a` or {lean}`b` at
+any finite first exit time from $`(a, b)`. -/
 theorem Continuous.eval_untopA_hittingAfter_compl_Ioo_eq_or_eq [Nonempty ι] {u : ι} {a b : β}
     (hX : Continuous (X · ω)) (hstart : X u ω ∈ Icc a b)
     (hfin : Function.hittingAfter (X · ω) (Ioo a b)ᶜ u ≠ ⊤) :
@@ -318,9 +323,10 @@ theorem hittingAfter_union (X : ι → Ω → E) (s₁ s₂ : Set E) (a : ι) :
         (fun ω ↦ Function.hittingAfter (X · ω) s₂ a) :=
   funext fun ω ↦ hittingAfter_union_apply X s₁ s₂ a ω
 
-/-- First entrance into a clopen set `s` by an adapted process with everywhere right-continuous
-paths on a densely ordered separable time axis is a stopping time on any raw filtration. Neither
-compact intervals, right-continuity of the filtration, nor completeness is required. -/
+/-- First entrance into a clopen set {lean}`s` by an adapted process with everywhere
+right-continuous paths on a densely ordered separable time axis is a stopping time on any raw
+filtration. Neither compact intervals, right-continuity of the filtration, nor completeness is
+required. -/
 theorem Adapted.isStoppingTime_hittingAfter_of_isClopen_of_isRightContinuous
     [DenselyOrdered ι] [TopologicalSpace.SeparableSpace ι]
     [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E]

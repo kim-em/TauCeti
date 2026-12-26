@@ -16,66 +16,71 @@ import TauCeti.Combinatorics.TraceWord.Bipartite.NonBacktracking
 import TauCeti.Data.Matrix.Block
 import TauCeti.LinearAlgebra.Matrix.Block
 import TauCeti.Probability.RandomMatrix.SpectralMoment.Extremes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expected non-backtracking bipartite trace words
 
-Let `Y` be a rectangular matrix and `H = fromBlocks 0 Y Yᴴ 0` its Hermitian dilation. The row
-blocks `T(l)` of the non-backtracking walk matrices of `H` of even length `2 * l` are the matrices
-of Bai and Yin's proof of the lower edge of the Marchenko–Pastur law. Expanding the trace of the
-`r`-th power of `T(k + 1)` entrywise gives a sum over closed bipartite words `u, w` joined from `r`
-blocks (`Matrix.trace_pow_toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂`). Each block
-visits `k + 1` rows and `k + 1` columns alternately, consecutive rows are always distinct and
-consecutive columns are distinct within each block. Such a word reads the entry
-`Y (u t) (w t)` and the conjugate entry `star (Y (u (t + 1)) (w t))` at each step `t`.
+Let $`Y` be a rectangular matrix and $`H = \operatorname{fromBlocks}(0, Y, Y^{\mathsf{H}}, 0)` its
+Hermitian dilation. The row blocks $`T(l)` of the non-backtracking walk matrices of $`H` of even
+length $`2 \cdot l` are the matrices of Bai and Yin's proof of the lower edge of the
+Marchenko–Pastur law. Expanding the trace of the $`r`-th power of $`T(k + 1)` entrywise gives a sum
+over closed bipartite words $`u, w` joined from $`r` blocks
+({name}`Matrix.trace_pow_toBlocks₁₁_nonbacktrackingPow_fromBlocks_zero₁₁_zero₂₂`). Each block visits
+$`k + 1` rows and $`k + 1` columns alternately, consecutive rows are always distinct and consecutive
+columns are distinct within each block. Such a word reads the entry $`Y(u(t), w(t))` and the
+conjugate entry $`\operatorname{star}(Y(u(t + 1), w(t)))` at each step $`t`.
 
-This file bounds the expected sum over any family of these words when the entries of `Y` are
+This file bounds the expected sum over any family of these words when the entries of $`Y` are
 independent, centred and bounded. Only words reading each position at least twice contribute
-(`ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_star_apply`). A position read
-`d ≥ 2` times contributes at most `K ^ (d - 2) * min v (K ^ 2)` for entries bounded by `K` with
-second absolute moments at most `v`
-(`ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`). The resulting
-weighted sum over the admissible words is counted by the bipartite non-backtracking
-Füredi–Komlós enumeration `TauCeti.sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking`.
+({name}`ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_star_apply`). A position read
+$`d \ge 2` times contributes at most $`K^{d - 2} \cdot \min(v, K^2)` for entries bounded by $`K`
+with second absolute moments at most $`v`
+({name}`ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`). The resulting
+weighted sum over the admissible words is counted by the bipartite non-backtracking Füredi–Komlós
+enumeration {name}`TauCeti.sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking`.
 
-For a `p × n` matrix whose entries have second absolute moments at most `1 / n`, as for entries
-of unit variance divided by `√n`, the factor `(v * d) ^ (k + 1)` of each block in the bound is
-`√(p / n) ^ (k + 1)`. When moreover `r * γ` tends to zero with `k` fixed, the remaining factor of
-each block is `(2 * k + 3) * a` up to a factor tending to one, so it is linear in `k`. This is the
-growth in `k` and `p / n` that the non-backtracking estimate of the lower edge asks of the norms of
-the matrices `T(k + 1)`.
+For a $`p \times n` matrix whose entries have second absolute moments at most $`1 / n`, as for
+entries of unit variance divided by $`\sqrt{n}`, the factor $`(v \cdot d)^{k + 1}` of each block in
+the bound is $`\sqrt{p / n}^{k + 1}`. When moreover $`r \cdot \gamma` tends to zero with $`k` fixed,
+the remaining factor of each block is $`(2 \cdot k + 3) \cdot a` up to a factor tending to one, so
+it is linear in $`k`. This is the growth in $`k` and $`p / n` that the non-backtracking estimate of
+the lower edge asks of the norms of the matrices $`T(k + 1)`.
 
-For a sequence of such matrices whose entries are bounded by `o(1 / log (n + 1) ^ 2)`, with
-`p / n → y > 0` and `p` of polynomial size, Markov's inequality for the trace of
-`T(k + 1) ^ (2 * ⌈B * log (n + 1)⌉₊)` and the Borel–Cantelli lemma turn these expectations into an
-almost-sure bound: for every `l`, eventually `‖T(l)‖ < r` for every
-`r > (2 * l + 1) * max √y (√y)⁻¹ * √y ^ l`. The matrices of different sizes may be dependent.
+For a sequence of such matrices whose entries are bounded by $`o(1 / \log (n + 1)^2)`, with
+$`p / n \to y > 0` and $`p` of polynomial size, Markov's inequality for the trace of
+$`T(k + 1)^{2 \cdot \lceil B \cdot \log (n + 1)\rceil_+}` and the Borel–Cantelli lemma turn these
+expectations into an almost-sure bound: for every $`l`, eventually $`\|T(l)\| < r` for every
+{forward_lean}`r > (2 * l + 1) * max √y (√y)⁻¹ * √y ^ l`. The matrices of different sizes may be
+dependent.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.norm_integral_sum_prod_mul_star_le_of_nonbacktracking`: the bound
-  on the expected sum over a family of non-backtracking closed bipartite words.
-* `ProbabilityTheory.iIndepFun.norm_integral_trace_pow_toBlocks₁₁_nonbacktrackingPow_le`: the
-  resulting bound on the expected traces of the powers of `T(k + 1)`.
-* `TauCeti.Probability.integrable_trace_pow_toBlocks₁₁_nonbacktrackingPow`: these traces are
-  integrable for entries with enough moments.
-* `TauCeti.Probability.ae_eventually_l2_opNorm_toBlocks₁₁_nonbacktrackingPow_lt`: the almost-sure
-  bound on the norms of `T(l)` for a sequence of random matrices.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_sum_prod_mul_star_le_of_nonbacktracking`: the
+  bound on the expected sum over a family of non-backtracking closed bipartite words.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_toBlocks₁₁_nonbacktrackingPow_le`:
+  the resulting bound on the expected traces of the powers of $`T(k + 1)`.
+* {forward}`TauCeti.Probability.integrable_trace_pow_toBlocks₁₁_nonbacktrackingPow`: these traces
+  are integrable for entries with enough moments.
+* {forward}`TauCeti.Probability.ae_eventually_l2_opNorm_toBlocks₁₁_nonbacktrackingPow_lt`: the
+  almost-sure bound on the norms of $`T(l)` for a sequence of random matrices.
 
 ## Implementation notes
 
 The almost-sure bound follows the upper-edge argument of
-`TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_sampleCovariance`: the parameter `γ` of the
-Füredi–Komlós bound is a constant multiple of the square root of the entry bound, and the trace
-orders are `⌈B * log (n + 1)⌉₊`, so that Markov's inequality and the Borel–Cantelli lemma apply
-in the form of
-`TauCeti.Probability.ae_eventually_l2_opNorm_lt_of_integral_re_trace_pow_two_mul_le`.
+{name (scope := "TauCeti.Probability.RandomMatrix.SampleCovariance.Edge")}`TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_sampleCovariance`:
+the parameter $`\gamma` of the Füredi–Komlós bound is a constant multiple of the square root of the
+entry bound, and the trace orders are $`\lceil B \cdot \log (n + 1)\rceil_+`, so that Markov's
+inequality and the Borel–Cantelli lemma apply in the form of
+{name}`TauCeti.Probability.ae_eventually_l2_opNorm_lt_of_integral_re_trace_pow_two_mul_le`.
 
 ## References
 
 * Z. D. Bai and Y. Q. Yin, *Limit of the smallest eigenvalue of a large dimensional sample
   covariance matrix*, Ann. Probab. 21 (1993), 1275–1294.
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
 -/
 
@@ -91,16 +96,17 @@ open TauCeti TauCeti.Probability
 variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜] {P : Measure Ω}
   {X : Ω → Matrix p n 𝕜} [Fintype p] [Fintype n]
 
-/-- **Expected non-backtracking bipartite trace words.** Let the entries of a random `p × n`
-matrix `X` be independent, almost everywhere strongly measurable and centred, bounded by `K` in
-norm almost surely, and with second absolute moments at most `v`. Let `0 ≤ γ ≤ 1` with
-`K ^ 2 ≤ v * γ ^ 4 * √(p * n)`. Consider closed bipartite words `u, w` joined from `r > 0` blocks
-of `k + 1` rows and `k + 1` columns, in which consecutive rows are distinct and consecutive columns
-within a block are distinct. For every finite family `S` of such words, the expected sum over `S`
-of the products of the entries `X (u t) (w t)` and conjugate entries `star (X (u (t + 1)) (w t))`
-has norm at most
-`p * (v * d) ^ (r * (k + 1)) * ((l + 1) * a * (1 + (l + 1) * a * (2 * r * (k + 1) * γ)) ^ l) ^ r`,
-where `d = √(p * n)`, `a = max 1 (max (p / d) (n / d))` and `l = 2 * (k + 1)`. -/
+/-- *Expected non-backtracking bipartite trace words.* Let the entries of a random $`p \times n`
+matrix {lean}`X` be independent, almost everywhere strongly measurable and centred, bounded by
+{lean}`K` in norm almost surely, and with second absolute moments at most {lean}`v`. Let
+$`0 \le \gamma \le 1` with $`K^2 \le v \cdot \gamma^4 \cdot \sqrt{p \cdot n}`. Consider closed
+bipartite words $`u, w` joined from $`r > 0` blocks of $`k + 1` rows and $`k + 1` columns, in which
+consecutive rows are distinct and consecutive columns within a block are distinct. For every finite
+family {lean}`S` of such words, the expected sum over {lean}`S` of the products of the entries
+$`X(u(t), w(t))` and conjugate entries $`\operatorname{star}(X(u(t + 1), w(t)))` has norm at most
+$`p \cdot (v \cdot d)^{r \cdot (k + 1)} \cdot ((l + 1) \cdot a \cdot (1 + (l + 1) \cdot a \cdot (2 \cdot r \cdot (k + 1) \cdot \gamma))^l)^r`,
+where $`d = \sqrt{p \cdot n}`, {forward_lean}`a = max 1 (max (p / d) (n / d))` and
+$`l = 2 \cdot (k + 1)`. -/
 theorem norm_integral_sum_prod_mul_star_le_of_nonbacktracking
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
     (hXm : ∀ i j, AEStronglyMeasurable (fun ω ↦ X ω i j) P)
@@ -141,14 +147,15 @@ theorem norm_integral_sum_prod_mul_star_le_of_nonbacktracking
   exact sum_pow_card_bipartiteEdge_mul_pow_le_of_nonbacktracking hr k hγ₀ hγ₁ hv
     (by rwa [mul_right_comm])
 
-/-- **Expected traces of powers of the Bai–Yin matrices.** Let the entries of a random `p × n`
-matrix `X` be independent, almost everywhere strongly measurable and centred, bounded by `K` in
-norm almost surely, and with second absolute moments at most `v`. Let `0 ≤ γ ≤ 1` with
-`K ^ 2 ≤ v * γ ^ 4 * √(p * n)`. Let `T` be the row block of the non-backtracking walk matrix of
-length `2 * (k + 1)` of the Hermitian dilation `fromBlocks 0 X Xᴴ 0`. The expected trace of
-`T ^ r` has norm at most
-`p * (v * d) ^ (r * (k + 1)) * ((l + 1) * a * (1 + (l + 1) * a * (2 * r * (k + 1) * γ)) ^ l) ^ r`,
-where `d = √(p * n)`, `a = max 1 (max (p / d) (n / d))` and `l = 2 * (k + 1)`. -/
+/-- *Expected traces of powers of the Bai–Yin matrices.* Let the entries of a random $`p \times n`
+matrix {lean}`X` be independent, almost everywhere strongly measurable and centred, bounded by
+{lean}`K` in norm almost surely, and with second absolute moments at most {lean}`v`. Let
+$`0 \le \gamma \le 1` with $`K^2 \le v \cdot \gamma^4 \cdot \sqrt{p \cdot n}`. Let $`T` be the row
+block of the non-backtracking walk matrix of length $`2 \cdot (k + 1)` of the Hermitian dilation
+$`\operatorname{fromBlocks}(0, X, X^{\mathsf{H}}, 0)`. The expected trace of $`T^r` has norm at most
+$`p \cdot (v \cdot d)^{r \cdot (k + 1)} \cdot ((l + 1) \cdot a \cdot (1 + (l + 1) \cdot a \cdot (2 \cdot r \cdot (k + 1) \cdot \gamma))^l)^r`,
+where $`d = \sqrt{p \cdot n}`, {forward_lean}`a = max 1 (max (p / d) (n / d))` and
+$`l = 2 \cdot (k + 1)`. -/
 theorem norm_integral_trace_pow_toBlocks₁₁_nonbacktrackingPow_le [DecidableEq p] [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
     (hXm : ∀ i j, AEStronglyMeasurable (fun ω ↦ X ω i j) P)
@@ -182,10 +189,11 @@ section Integrable
 variable {p n : Type*} [Fintype p] [Fintype n] [DecidableEq p] [DecidableEq n]
   {X : Ω → Matrix p n 𝕜}
 
-/-- If the entries of a random `p × n` matrix `X` lie in `L^(2 * r * (k + 1))`, then the trace
-of the `r`-th power of the row block of the non-backtracking walk matrix of length `2 * (k + 1)`
-of the Hermitian dilation `fromBlocks 0 X Xᴴ 0` is integrable. The measure is assumed finite when
-`r = 0`. Neither independence nor centering is required. -/
+/-- If the entries of a random $`p \times n` matrix {lean}`X` lie in $`L^{2 \cdot r \cdot (k + 1)}`,
+then the trace of the {lean}`r`-th power of the row block of the non-backtracking walk matrix of
+length $`2 \cdot (k + 1)` of the Hermitian dilation
+$`\operatorname{fromBlocks}(0, X, X^{\mathsf{H}}, 0)` is integrable. The measure is assumed finite
+when $`r = 0`. Neither independence nor centering is required. -/
 theorem integrable_trace_pow_toBlocks₁₁_nonbacktrackingPow {r : ℕ} (hP : r = 0 → IsFiniteMeasure P)
     (k : ℕ) (hX : ∀ i j, MemLp (fun ω ↦ X ω i j) (2 * (r * (k + 1) : ℕ)) P) :
     Integrable (fun ω ↦ ((Matrix.nonbacktrackingPow (Matrix.fromBlocks 0 (X ω) (X ω)ᴴ 0)
@@ -205,11 +213,11 @@ section AlmostSure
 open Filter
 open scoped Topology Matrix.Norms.L2Operator
 
-/-- For row and column counts `p n` and `q n` with `p n / q n → y > 0`, the base
-`(v * d) ^ (k + 1) * ((l + 1) * a * (1 + (l + 1) * a * δ) ^ l)` of the bound on the expected trace
-moments of the Bai–Yin matrix `T (k + 1)`, with `v = q⁻¹`, `d = √(p * q)`,
-`a = max 1 (max (p / d) (q / d))` and `l = 2 * (k + 1)`, tends to
-`√y ^ (k + 1) * ((l + 1) * max 1 (max √y (√y)⁻¹))` when `δ → 0`. -/
+/-- For row and column counts $`p(n)` and $`q(n)` with $`p n / q n \to y > 0`, the base
+$`(v \cdot d)^{k + 1} \cdot ((l + 1) \cdot a \cdot (1 + (l + 1) \cdot a \cdot \delta)^l)` of the
+bound on the expected trace moments of the Bai–Yin matrix $`T(k + 1)`, with $`v = q^{-1}`,
+$`d = \sqrt{p \cdot q}`, {forward_lean}`a = max 1 (max (p / d) (q / d))` and $`l = 2 \cdot (k + 1)`,
+tends to {forward_lean}`√y ^ (k + 1) * ((l + 1) * max 1 (max √y (√y)⁻¹))` when $`\delta \to 0`. -/
 private theorem tendsto_trace_base {p q : ℕ → ℕ} {y : ℝ} (hy : 0 < y)
     (hpq : Tendsto (fun n ↦ (p n : ℝ) / q n) atTop (𝓝 y)) {δ : ℕ → ℝ}
     (hδ : Tendsto δ atTop (𝓝 0)) (k : ℕ) :
@@ -241,9 +249,10 @@ private theorem tendsto_trace_base {p q : ℕ → ℕ} {y : ℝ} (hy : 0 < y)
   have h₃ : (q n : ℝ) / d n = s⁻¹ := by rw [hd]; field_simp
   simp only [a, h₁, h₂, h₃]
 
-/-- The parameter `γ = (1 + 2 / √y) * √K` of the Füredi–Komlós bound for `p × q` matrices with
-entries bounded by `K ≥ 0` and second absolute moments at most `q⁻¹` satisfies its condition
-`K ^ 2 ≤ q⁻¹ * γ ^ 4 * √(p * q)` as soon as `√(p / q) > √y / 2`. -/
+/-- The parameter $`\gamma = (1 + 2 / \sqrt{y}) \cdot \sqrt{K}` of the Füredi–Komlós bound for
+$`p \times q` matrices with entries bounded by $`K \ge 0` and second absolute moments at most
+$`q^{-1}` satisfies its condition $`K^2 \le q^{-1} \cdot \gamma^4 \cdot \sqrt{p \cdot q}` as soon as
+$`\sqrt{p / q} > \sqrt{y} / 2`. -/
 private theorem sq_le_inv_mul_pow_four_mul_sqrt {p q y K : ℝ} (hy : 0 < y) (hq : 0 < q)
     (hK : 0 ≤ K) (hs : √y / 2 < √(p / q)) :
     K ^ 2 ≤ q⁻¹ * ((1 + 2 / √y) * √K) ^ 4 * √(p * q) := by
@@ -263,9 +272,10 @@ private theorem sq_le_inv_mul_pow_four_mul_sqrt {p q y K : ℝ} (hy : 0 < y) (hq
 variable {m m' : ℕ → Type*} [∀ n, Fintype (m n)] [∀ n, DecidableEq (m n)] [∀ n, Fintype (m' n)]
   [∀ n, DecidableEq (m' n)] {X : (n : ℕ) → Ω → Matrix (m n) (m' n) 𝕜}
 
-/-- At a scale `t` above `√y ^ (k + 1) * ((2 * (k + 1) + 1) * max 1 (max √y (√y)⁻¹))` and orders
-`⌈B * log (n + 1)⌉₊`, the expected real traces of the even powers of the Bai–Yin matrices
-`T (k + 1)` are eventually at most `C * (n + 1) ^ d * t ^ (2 * ⌈B * log (n + 1)⌉₊)`. -/
+/-- At a scale {lean}`t` above {lean}`√y ^ (k + 1) * ((2 * (k + 1) + 1) * max 1 (max √y (√y)⁻¹))`
+and orders $`\lceil B \cdot \log (n + 1)\rceil_+`, the expected real traces of the even powers of
+the Bai–Yin matrices $`T(k + 1)` are eventually at most
+$`C \cdot (n + 1)^d \cdot t^{2 \cdot \lceil B \cdot \log (n + 1)\rceil_+}`. -/
 private theorem eventually_integral_re_trace_pow_toBlocks₁₁_le
     (hindep : ∀ n, iIndepFun (fun ij : m n × m' n ↦ fun ω ↦ X n ω ij.1 ij.2) P)
     (hXm : ∀ n i j, AEStronglyMeasurable (fun ω ↦ X n ω i j) P)
@@ -331,13 +341,15 @@ private theorem eventually_integral_re_trace_pow_toBlocks₁₁_le
   exact mul_le_mul hmn (pow_le_pow_left₀ (by positivity) hb.le _) (by positivity)
     ((Nat.cast_nonneg _).trans hmn)
 
-/-- **Norms of the Bai–Yin matrices.** Let `Xₙ` be random `pₙ × qₙ` matrices whose entries are,
-for each `n`, independent, almost everywhere strongly measurable, centred, of second absolute
-moment at most `1 / qₙ` and bounded by `Kₙ` almost surely, with `log (n + 1) ^ 2 * Kₙ → 0`. Let
-`pₙ / qₙ → y > 0` and let `pₙ` grow at most polynomially in `n`. Let `Tₙ(l)` be the row block of the
-non-backtracking walk matrix of length `2 * l` of the Hermitian dilation `fromBlocks 0 Xₙ Xₙᴴ 0`.
-Then almost surely, for every `l`, the Euclidean operator norms `‖Tₙ(l)‖` are eventually below
-every `r > (2 * l + 1) * max √y (√y)⁻¹ * √y ^ l`. No independence across `n` is assumed. -/
+/-- *Norms of the Bai–Yin matrices.* Let $`X_n` be random $`p_n \times q_n` matrices whose entries
+are, for each $`n`, independent, almost everywhere strongly measurable, centred, of second absolute
+moment at most $`1 / q_n` and bounded by $`K_n` almost surely, with
+$`\log (n + 1)^2 \cdot K_n \to 0`. Let $`p_n / q_n \to y > 0` and let $`p_n` grow at most
+polynomially in $`n`. Let $`T_n(l)` be the row block of the non-backtracking walk matrix of length
+$`2 \cdot l` of the Hermitian dilation $`\operatorname{fromBlocks}(0, X_n, X_n^{\mathsf{H}}, 0)`.
+Then almost surely, for every $`l`, the Euclidean operator norms $`\|T_n(l)\|` are eventually below
+every {forward_lean}`r > (2 * l + 1) * max √y (√y)⁻¹ * √y ^ l`. No independence across $`n` is
+assumed. -/
 theorem ae_eventually_l2_opNorm_toBlocks₁₁_nonbacktrackingPow_lt
     (hindep : ∀ n, iIndepFun (fun ij : m n × m' n ↦ fun ω ↦ X n ω ij.1 ij.2) P)
     (hXm : ∀ n i j, AEStronglyMeasurable (fun ω ↦ X n ω i j) P)

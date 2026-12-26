@@ -10,51 +10,58 @@ import Mathlib.MeasureTheory.Function.StronglyMeasurable.Lp
 import TauCeti.MeasureTheory.Function.Lp.Basic
 import TauCeti.MeasureTheory.Function.Lp.Iterated
 import TauCeti.MeasureTheory.Function.LpSeminorm.Support
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square functions of random sums
 
-Let `ξ = (ξᵢ)` be finitely many random scalars on a probability space `(Ω, P)`, for instance
-independent real signs, Haar phases or standard Gaussians, and let `fᵢ : A → E` be functions on a
-measure space `(A, μ)` with values in a normed space `E`. For exponents `p` and `s` put
-`u = min p s` and `v = max p s`. This file proves that the scalar comparison of random sums with
-the Euclidean norm of their coefficients,
+Let $`\xi = (\xi_i)` be finitely many random scalars on a probability space $`(\Omega, P)`, for
+instance independent real signs, Haar phases or standard Gaussians, and let $`f_i : A \to E` be
+functions on a measure space $`(A, \mu)` with values in a normed space $`E`. For exponents $`p` and
+$`s` put $`u = \min(p, s)` and $`v = \max(p, s)`. This file proves that the scalar comparison of
+random sums with the Euclidean norm of their coefficients,
 
-`(∑ᵢ ‖cᵢ‖²)^{1/2} ≤ a ‖∑ᵢ ξᵢ cᵢ‖_{Lᵘ(P)}` and `‖∑ᵢ ξᵢ cᵢ‖_{Lᵛ(P)} ≤ b (∑ᵢ ‖cᵢ‖²)^{1/2}`
-for all `c : ι → E`,
+$`\left(\sum_i \|c_i\|^2\right)^{1/2} \le a \left\|\sum_i \xi_i c_i\right\|_{L^u(P)}` and
+$`\left\|\sum_i \xi_i c_i\right\|_{L^v(P)} \le b \left(\sum_i \|c_i\|^2\right)^{1/2}` for all
+$`c : \iota \to E`,
 
-passes to the square function in `Lˢ(μ)`:
+passes to the square function in $`L^s(\mu)`:
 
-`‖(∑ᵢ ‖fᵢ‖²)^{1/2}‖_{Lˢ(μ)} ≤ a ‖ω ↦ ‖∑ᵢ ξᵢ(ω) fᵢ‖_{Lˢ(μ)}‖_{Lᵖ(P)}`, and
-`‖ω ↦ ‖∑ᵢ ξᵢ(ω) fᵢ‖_{Lˢ(μ)}‖_{Lᵖ(P)} ≤ b ‖(∑ᵢ ‖fᵢ‖²)^{1/2}‖_{Lˢ(μ)}`.
+$`\left\|\left(\sum_i \|f_i\|^2\right)^{1/2}\right\|_{L^s(\mu)} \le a \left\|\omega \mapsto \left\|\sum_i \xi_i(\omega) f_i\right\|_{L^s(\mu)}\right\|_{L^p(P)}`,
+and
+$`\left\|\omega \mapsto \left\|\sum_i \xi_i(\omega) f_i\right\|_{L^s(\mu)}\right\|_{L^p(P)} \le b \left\|\left(\sum_i \|f_i\|^2\right)^{1/2}\right\|_{L^s(\mu)}`.
 
-For scalar `E` and an orthonormal system `ξ`, the comparisons in the hypotheses say that `a` is an
-admissible moment multiplier from `u` to `2` and `b` one from `2` to `v`: for independent signs,
-phases or Gaussians these are the Khintchine inequalities, and the conclusions are the
-corresponding square function estimates in `Lˢ`. The exponents are arbitrary, including `p < 1`.
+For scalar $`E` and an orthonormal system $`\xi`, the comparisons in the hypotheses say that $`a` is
+an admissible moment multiplier from $`u` to $`2` and $`b` one from $`2` to $`v`: for independent
+signs, phases or Gaussians these are the Khintchine inequalities, and the conclusions are the
+corresponding square function estimates in $`L^s`. The exponents are arbitrary, including $`p < 1`.
 For such product laws the comparisons assumed here follow from the scalar moment comparisons
-together with the second-moment identity `‖∑ᵢ ξᵢ cᵢ‖_{L²(P)} = (∑ᵢ ‖cᵢ‖²)^{1/2}`.
+together with the second-moment identity
+$`\left\|\sum_i \xi_i c_i\right\|_{L^2(P)} = \left(\sum_i \|c_i\|^2\right)^{1/2}`.
 
-The comparisons apply pointwise in `t ∈ A` to the coefficients `fᵢ(t)`. The two `Lˢ(μ)` and
-`Lᵖ(P)` norms are then exchanged by Minkowski's inequality for mixed norms
-(`TauCeti.eLpNorm_eLpNorm_swap_le`), valid as `u ≤ s ≤ v`, and the exponent is moved between `p`
-and `u` or `v` by monotonicity of moment norms on a probability space.
+The comparisons apply pointwise in $`t \in A` to the coefficients $`f_i(t)`. The two $`L^s(\mu)` and
+$`L^p(P)` norms are then exchanged by Minkowski's inequality for mixed norms
+({name}`TauCeti.eLpNorm_eLpNorm_swap_le`), valid as $`u \le s \le v`, and the exponent is moved
+between $`p` and $`u` or $`v` by monotonicity of moment norms on a probability space.
 
 ## Main declarations
 
-* `TauCeti.squareFunctionNorm μ s f`: the norm `‖(∑ᵢ ‖fᵢ‖²)^{1/2}‖_{Lˢ(μ)}`, with
-  `TauCeti.squareFunctionNorm_congr_ae`.
-* `TauCeti.squareFunctionNorm_le_mul_eLpNorm_eLpNorm_sum_smul`,
-  `TauCeti.eLpNorm_eLpNorm_sum_smul_le_mul_squareFunctionNorm`: the two estimates for functions
-  on an s-finite measure space, for all exponents.
-* `TauCeti.squareFunctionNorm_le_mul_eLpNorm_sum_smul`,
-  `TauCeti.eLpNorm_sum_smul_le_mul_squareFunctionNorm`: the two estimates for elements of the
-  Bochner space `Lˢ(μ; E)`, `1 ≤ s < ∞`, over an arbitrary measure space, with the random sum
-  measured in `Lᵖ(P; Lˢ(μ; E))`.
+* {forward}`TauCeti.squareFunctionNorm` μ s f: the norm
+  $`\left\|\left(\sum_i \|f_i\|^2\right)^{1/2}\right\|_{L^s(\mu)}`, with
+  {forward}`TauCeti.squareFunctionNorm_congr_ae`.
+* {forward}`TauCeti.squareFunctionNorm_le_mul_eLpNorm_eLpNorm_sum_smul`,
+  {forward}`TauCeti.eLpNorm_eLpNorm_sum_smul_le_mul_squareFunctionNorm`: the two estimates for
+  functions on an s-finite measure space, for all exponents.
+* {forward}`TauCeti.squareFunctionNorm_le_mul_eLpNorm_sum_smul`,
+  {forward}`TauCeti.eLpNorm_sum_smul_le_mul_squareFunctionNorm`: the two estimates for elements of
+  the Bochner space $`L^s(\mu; E)`, $`1 \le s < \infty`, over an arbitrary measure space, with the
+  random sum measured in $`L^p(P; L^s(\mu; E))`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.3, pp. 28–29.
 -/
 
@@ -69,24 +76,27 @@ variable {Ω A ι 𝕜 E : Type*} [MeasurableSpace Ω] [MeasurableSpace A] [Fint
   [NormedField 𝕜] [NormedAddCommGroup E] [NormedSpace 𝕜 E]
   {P : Measure Ω} {μ : Measure A} {ξ : ι → Ω → 𝕜} {f : ι → A → E} {p s : ℝ≥0∞}
 
-/-- The `Lˢ(μ)` norm `‖(∑ᵢ ‖fᵢ‖²)^{1/2}‖_{Lˢ(μ)}` of the square function of a finite family of
-functions. -/
+/-- The $`L^s(\mu)` norm $`\left\|\left(\sum_i \|f_i\|^2\right)^{1/2}\right\|_{L^s(\mu)}` of the
+square function of a finite family of functions. -/
 noncomputable def squareFunctionNorm (μ : Measure A) (s : ℝ≥0∞) (f : ι → A → E) : ℝ≥0∞ :=
   eLpNorm (fun t ↦ √(∑ i, ‖f i t‖ ^ 2)) s μ
 
-/-- The defining formula of `TauCeti.squareFunctionNorm`. -/
+/-- The defining formula of {name}`TauCeti.squareFunctionNorm`. -/
 theorem squareFunctionNorm_def (μ : Measure A) (s : ℝ≥0∞) (f : ι → A → E) :
     squareFunctionNorm μ s f = eLpNorm (fun t ↦ √(∑ i, ‖f i t‖ ^ 2)) s μ := (rfl)
 
-/-- `TauCeti.squareFunctionNorm` only depends on the almost everywhere classes of the functions,
-so it may be computed from any representatives, for instance of elements of `Lˢ(μ; E)`. -/
+/-- {name}`TauCeti.squareFunctionNorm` only depends on the almost everywhere classes of the
+functions, so it may be computed from any representatives, for instance of elements of
+$`L^s(\mu; E)`.
+-/
 theorem squareFunctionNorm_congr_ae {g : ι → A → E} (h : ∀ i, f i =ᵐ[μ] g i) :
     squareFunctionNorm μ s f = squareFunctionNorm μ s g := by
   refine eLpNorm_congr_ae ?_
   filter_upwards [ae_all_iff.2 h] with t ht
   simp only [ht]
 
-/-- The random sum `(ω, t) ↦ ∑ᵢ ξᵢ(ω) fᵢ(t)` is jointly almost everywhere strongly measurable. -/
+/-- The random sum $`(\omega, t) \mapsto \sum_i \xi_i(\omega) f_i(t)` is jointly almost everywhere
+strongly measurable. -/
 private theorem aestronglyMeasurable_sum_smul
     (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) (hf : ∀ i, AEStronglyMeasurable (f i) μ) :
     AEStronglyMeasurable (fun z : Ω × A ↦ ∑ i, ξ i z.1 • f i z.2) (P.prod μ) :=
@@ -94,9 +104,10 @@ private theorem aestronglyMeasurable_sum_smul
     ((hξ i).comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_fst).smul
       ((hf i).comp_quasiMeasurePreserving Measure.quasiMeasurePreserving_snd)
 
-/-- **Lower square function estimate.** If the random sums `∑ᵢ ξᵢ cᵢ` dominate the Euclidean norm
-of their coefficients in `L^{min p s}(P)` with constant `a`, then the square function of `f` in
-`Lˢ(μ)` is at most `a` times the `Lᵖ(P)` norm of `ω ↦ ‖∑ᵢ ξᵢ(ω) fᵢ‖_{Lˢ(μ)}`. -/
+/-- *Lower square function estimate.* If the random sums $`\sum_i \xi_i c_i` dominate the Euclidean
+norm of their coefficients in $`L^{\min p s}(P)` with constant {lean}`a`, then the square function
+of {lean}`f` in $`L^s(\mu)` is at most {lean}`a` times the $`L^p(P)` norm of
+$`\omega \mapsto \left\|\sum_i \xi_i(\omega) f_i\right\|_{L^s(\mu)}`. -/
 theorem squareFunctionNorm_le_mul_eLpNorm_eLpNorm_sum_smul [IsProbabilityMeasure P] [SFinite μ]
     (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     {a : ℝ≥0∞} (ha : ∀ c : ι → E, ENNReal.ofReal √(∑ i, ‖c i‖ ^ 2) ≤
@@ -118,9 +129,10 @@ theorem squareFunctionNorm_le_mul_eLpNorm_eLpNorm_sum_smul [IsProbabilityMeasure
         gcongr
         exact eLpNorm_le_eLpNorm_of_exponent_le (min_le_left _ _)
 
-/-- **Upper square function estimate.** If the random sums `∑ᵢ ξᵢ cᵢ` are dominated in
-`L^{max p s}(P)` by `b` times the Euclidean norm of their coefficients, then the `Lᵖ(P)` norm of
-`ω ↦ ‖∑ᵢ ξᵢ(ω) fᵢ‖_{Lˢ(μ)}` is at most `b` times the square function of `f` in `Lˢ(μ)`. -/
+/-- *Upper square function estimate.* If the random sums $`\sum_i \xi_i c_i` are dominated in
+$`L^{\max p s}(P)` by {lean}`b` times the Euclidean norm of their coefficients, then the $`L^p(P)`
+norm of $`\omega \mapsto \left\|\sum_i \xi_i(\omega) f_i\right\|_{L^s(\mu)}` is at most {lean}`b`
+times the square function of {lean}`f` in $`L^s(\mu)`. -/
 theorem eLpNorm_eLpNorm_sum_smul_le_mul_squareFunctionNorm [IsProbabilityMeasure P] [SFinite μ]
     (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) (hf : ∀ i, AEStronglyMeasurable (f i) μ)
     {b : ℝ≥0∞} (hb : ∀ c : ι → E, eLpNorm (fun ω ↦ ∑ i, ξ i ω • c i) (max p s) P ≤
@@ -146,10 +158,10 @@ theorem eLpNorm_eLpNorm_sum_smul_le_mul_squareFunctionNorm [IsProbabilityMeasure
 
 section Lp
 
-/-- Both sides of the square function estimates for finitely many `xᵢ ∈ Lˢ(μ; E)`, `s < ∞`, are
-unchanged when `μ` is replaced by its restriction to a set on which it is σ-finite and outside
-which all `xᵢ` vanish; there the random sum is measured by the mixed norm of its pointwise
-representative. -/
+/-- Both sides of the square function estimates for finitely many $`x_i \in L^s(\mu; E)`,
+$`s < \infty`, are unchanged when {lean}`μ` is replaced by its restriction to a set on which it is
+σ-finite and outside which all $`x_i` vanish; there the random sum is measured by the mixed norm of
+its pointwise representative. -/
 private theorem exists_sigmaFinite_restrict_eq [Fact (1 ≤ s)] (hs : s ≠ ∞)
     (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) (x : ι → Lp E s μ) :
     ∃ S, SigmaFinite (μ.restrict S) ∧
@@ -178,10 +190,11 @@ private theorem exists_sigmaFinite_restrict_eq [Fact (1 ≤ s)] (hs : s ≠ ∞)
     filter_upwards [hx] with t ht htS
     simp [ht htS]
 
-/-- **Lower square function estimate in the Bochner space `Lˢ(μ; E)`.** For `1 ≤ s < ∞` and an
-arbitrary measure `μ`, if the random sums `∑ᵢ ξᵢ cᵢ` dominate the Euclidean norm of their
-coefficients in `L^{min p s}(P)` with constant `a`, then the square function of finitely many
-`xᵢ ∈ Lˢ(μ; E)` is at most `a` times the `Lᵖ(P; Lˢ(μ; E))` norm of `∑ᵢ ξᵢ xᵢ`. -/
+/-- *Lower square function estimate in the Bochner space $`L^s(\mu; E)`.* For $`1 \le s < \infty`
+and an arbitrary measure {lean}`μ`, if the random sums $`\sum_i \xi_i c_i` dominate the Euclidean
+norm of their coefficients in $`L^{\min p s}(P)` with constant {lean}`a`, then the square function
+of finitely many $`x_i \in L^s(\mu; E)` is at most {lean}`a` times the $`L^p(P; L^s(\mu; E))` norm
+of $`\sum_i \xi_i x_i`. -/
 theorem squareFunctionNorm_le_mul_eLpNorm_sum_smul [Fact (1 ≤ s)] [IsProbabilityMeasure P]
     (hs : s ≠ ∞) (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) {a : ℝ≥0∞}
     (ha : ∀ c : ι → E, ENNReal.ofReal √(∑ i, ‖c i‖ ^ 2) ≤
@@ -192,10 +205,11 @@ theorem squareFunctionNorm_le_mul_eLpNorm_sum_smul [Fact (1 ≤ s)] [IsProbabili
   exact squareFunctionNorm_le_mul_eLpNorm_eLpNorm_sum_smul hξ
     (fun i ↦ (Lp.aestronglyMeasurable (x i)).restrict) ha
 
-/-- **Upper square function estimate in the Bochner space `Lˢ(μ; E)`.** For `1 ≤ s < ∞` and an
-arbitrary measure `μ`, if the random sums `∑ᵢ ξᵢ cᵢ` are dominated in `L^{max p s}(P)` by `b`
-times the Euclidean norm of their coefficients, then the `Lᵖ(P; Lˢ(μ; E))` norm of `∑ᵢ ξᵢ xᵢ` is
-at most `b` times the square function of the `xᵢ ∈ Lˢ(μ; E)`. -/
+/-- *Upper square function estimate in the Bochner space $`L^s(\mu; E)`.* For $`1 \le s < \infty`
+and an arbitrary measure {lean}`μ`, if the random sums $`\sum_i \xi_i c_i` are dominated in
+$`L^{\max p s}(P)` by {lean}`b` times the Euclidean norm of their coefficients, then the
+$`L^p(P; L^s(\mu; E))` norm of $`\sum_i \xi_i x_i` is at most {lean}`b` times the square function of
+the $`x_i \in L^s(\mu; E)`. -/
 theorem eLpNorm_sum_smul_le_mul_squareFunctionNorm [Fact (1 ≤ s)] [IsProbabilityMeasure P]
     (hs : s ≠ ∞) (hξ : ∀ i, AEStronglyMeasurable (ξ i) P) {b : ℝ≥0∞}
     (hb : ∀ c : ι → E, eLpNorm (fun ω ↦ ∑ i, ξ i ω • c i) (max p s) P ≤

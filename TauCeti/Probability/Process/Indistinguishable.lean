@@ -8,6 +8,9 @@ module
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.Probability.Process.Indistinguishable
 public import Mathlib.Topology.Bases
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Indistinguishability of continuous stochastic processes
@@ -20,10 +23,10 @@ measure on the time axis.
 
 ## Main results
 
-* `TauCeti.indist_of_ae_continuous`: almost surely continuous modifications on a separable index
-  space into a `T₂` space are indistinguishable.
-* `ProbabilityTheory.Indistinguishable.uncurry_ae_eq_prod`: indistinguishable processes agree
-  `(μ × P)`-almost everywhere.
+* {forward}`TauCeti.indist_of_ae_continuous`: almost surely continuous modifications on a separable
+  index space into a $`T_2` space are indistinguishable.
+* {forward}`ProbabilityTheory.Indistinguishable.uncurry_ae_eq_prod`: indistinguishable processes
+  agree $`(\mu \times P)`-almost everywhere.
 -/
 
 public section
@@ -32,8 +35,8 @@ open MeasureTheory ProbabilityTheory TopologicalSpace
 
 namespace TauCeti
 
-/-- Two modifications on a separable index space with almost surely continuous paths into a `T₂`
-space are indistinguishable. Neither finiteness of `P` nor measurability of the processes is
+/-- Two modifications on a separable index space with almost surely continuous paths into a $`T_2`
+space are indistinguishable. Neither finiteness of {lean}`P` nor measurability of the processes is
 needed. -/
 theorem indist_of_ae_continuous {ι Ω E : Type*} [TopologicalSpace ι] [SeparableSpace ι]
     [TopologicalSpace E] [T2Space E] {_ : MeasurableSpace Ω} {P : Measure Ω}

@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Probability.Renewal.Count
 
+set_option doc.verso true
+
 /-!
 # Renewal histories from completed increments
 
-On a path with `N t = n`, every count through time `t` is determined by
-only the first `n` increments. In particular, every event in the natural count history
+On a path with $`N(t) = n`, every count through time $`t` is determined by
+only the first $`n` increments. In particular, every event in the natural count history
 has, on this slice, a measurable representative in the completed increment prefix.
-The representative does not need the straddling increment `T n`.
+The representative does not need the straddling increment $`T(n)`.
 
 This reduction applies to the whole history, not just finite-dimensional cylinders.
 It permits identities proved for completed-prefix events on each count slice to be
@@ -23,7 +25,7 @@ are included via the count's convention of being zero at every time on those pat
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*,
+* William Feller, _An Introduction to Probability Theory and Its Applications_,
   vol. II, second edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -39,7 +41,7 @@ namespace TauCeti.Probability
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0}
 
 /-- On a fixed count slice, any measurable event of the whole count history through
-`t` is the pullback of a measurable set of the first `n` increments. No assumption
+{lean}`t` is the pullback of a measurable set of the first {lean}`n` increments. No assumption
 on the law of the increments is needed. -/
 theorem exists_measurableSet_prefix_renewalCountNat_history (t : ℝ≥0) (n : ℕ)
     {A : Set (Iic t → ℕ)} (hA : MeasurableSet A) :
@@ -97,7 +99,7 @@ theorem exists_measurableSet_prefix_of_mem_renewalCountNat_history (t : ℝ≥0)
     exact (hrepr n ω hn).2 h
 
 /-- Factorization on every completed-prefix count slice extends to the entire natural
-count history, with the same constant factor `c`. This permits identification of a
+count history, with the same constant factor {lean}`c`. This permits identification of a
 restart law before its marginal law has been established. No almost-sure path
 hypothesis is needed. -/
 theorem measure_inter_eq_mul_of_renewal_prefix_slices [MeasurableSpace Ω]

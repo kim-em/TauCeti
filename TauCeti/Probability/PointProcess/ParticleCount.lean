@@ -6,16 +6,20 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.MeasureTheory.Constructions.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Particle counts of finite labelled configurations
 
-A labelled configuration of finitely many particles in `E` is a map `x : ι → E`. The count of
-a window `B` is the number of labels whose particle lies in `B`, so coincident particles are
-counted with multiplicity. Counts are sums of indicators, are additive on disjoint windows
-(also over finite families, `particleCount_biUnion`), are subadditive over finite covers
-(`particleCount_le_sum`), ignore relabelling, and turn powers into products of one-particle
-factors.
+A labelled configuration of finitely many particles in $`E` is a map $`x : \iota \to E`. The count
+of a window $`B` is the number of labels whose particle lies in $`B`, so coincident particles are
+counted with multiplicity. Counts are sums of indicators, are additive on disjoint windows (also
+over finite families, {forward (full := TauCeti.particleCount_biUnion)}`particleCount_biUnion`), are
+subadditive over finite covers
+({forward (full := TauCeti.particleCount_le_sum)}`particleCount_le_sum`), ignore relabelling, and
+turn powers into products of one-particle factors.
 
 Counts are measurable for measurable windows. For a null-measurable window they are almost
 everywhere measurable under any product of sigma-finite measures, so finite point processes
@@ -130,7 +134,8 @@ theorem particleCount_le_sum (x : ι → E) {κ : Type*} (I : Finset κ) (B : κ
   obtain ⟨k, hk, hik⟩ := Set.mem_iUnion₂.1 (hC (Finset.mem_filter.1 hi).2)
   exact Finset.mem_biUnion.2 ⟨k, hk, Finset.mem_filter.2 ⟨Finset.mem_univ _, hik⟩⟩
 
-/-- Raising `z` to a particle count gives the product of the one-particle generating factors. -/
+/-- Raising {lean}`z` to a particle count gives the product of the one-particle generating factors.
+-/
 theorem pow_particleCount {M : Type*} [CommMonoid M] (x : ι → E) (B : Set E) (z : M) :
     z ^ particleCount x B = ∏ i, B.mulIndicator (fun _ ↦ z) (x i) := by
   classical

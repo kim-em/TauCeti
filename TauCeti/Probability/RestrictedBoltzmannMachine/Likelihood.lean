@@ -9,25 +9,30 @@ public import TauCeti.Probability.RestrictedBoltzmannMachine.Laws
 public import TauCeti.Statistics.ExponentialFamily.LogPartition
 
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The visible log-likelihood of a restricted Boltzmann machine
 
-The logarithm of the visible mass is the difference of two log partition functions, one
-with the visible configuration fixed and one over all pairs. Their derivatives are means
-of the sufficient statistic under the hidden conditional law and the joint law, respectively.
-The conditional mean `condStat` has logistic coordinates at the hidden biases, the observed
-bits at the visible biases, and products of the two at the weights.
+The logarithm of the visible mass is the difference of two log partition functions, one with the
+visible configuration fixed and one over all pairs. Their derivatives are means of the sufficient
+statistic under the hidden conditional law and the joint law, respectively. The conditional mean
+{forward (full := TauCeti.RestrictedBoltzmannMachine.condStat)}`condStat` has logistic coordinates
+at the hidden biases, the observed bits at the visible biases, and products of the two at the
+weights.
 
-The derivative for an arbitrary data law is obtained by averaging the pointwise derivatives.
-Its representing vector is the data mean minus the model mean of `condStat`; in particular it
-vanishes when the data law is the visible law itself, so every machine is a critical point of its
-own average log-likelihood.
+The derivative for an arbitrary data law is obtained by averaging the pointwise derivatives. Its
+representing vector is the data mean minus the model mean of
+{forward (full := TauCeti.RestrictedBoltzmannMachine.condStat)}`condStat`; in particular it vanishes
+when the data law is the visible law itself, so every machine is a critical point of its own average
+log-likelihood.
 
 ## References
 
-* A. Fischer and C. Igel, *Training restricted Boltzmann machines: an introduction*,
-  Pattern Recognition **47** (2014), 25–39, eqs. (26)–(31) of the preprint.
+* A. Fischer and C. Igel, _Training restricted Boltzmann machines: an introduction_,
+  Pattern Recognition *47* (2014), 25–39, eqs. (26)–(31) of the preprint.
 -/
 
 public section
@@ -42,7 +47,7 @@ namespace TauCeti.RestrictedBoltzmannMachine
 variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-- The mean of the sufficient statistic under the conditional law of the hidden layer
-given the visible configuration `v`. -/
+given the visible configuration {lean}`v`. -/
 def condStat (θ : Params ι κ) (v : ι → Bool) : Params ι κ :=
   ∫ h, suffStat v h ∂hiddenKernel θ v
 
@@ -92,14 +97,14 @@ theorem integral_suffStat_jointLaw (θ : Params ι κ) :
   simp only [condStat_def]
 
 /-- The joint law is the exponential family on pairs of configurations with counting
-reference measure and statistic `suffStat`. -/
+reference measure and statistic {name}`suffStat`. -/
 theorem jointLaw_eq_exponentialFamilyMeasure (θ : Params ι κ) :
     jointLaw θ = exponentialFamilyMeasure Measure.count (fun p ↦ suffStat p.1 p.2) θ := by
   rw [jointLaw_def, gibbs_eq_tilted, exponentialFamilyMeasure_def]
   simp only [one_mul, Function.uncurry_def, energy_eq_neg_inner_suffStat, neg_neg]
 
 /-- Holding the visible configuration fixed gives an exponential family on hidden
-configurations with counting reference measure and statistic `suffStat v`. -/
+configurations with counting reference measure and statistic {lean}`suffStat v`. -/
 theorem hiddenKernel_eq_exponentialFamilyMeasure (θ : Params ι κ) (v : ι → Bool) :
     hiddenKernel θ v = exponentialFamilyMeasure Measure.count (suffStat v) θ := by
   classical
@@ -161,8 +166,8 @@ theorem hasFDerivAt_integral_log_visibleLaw (θ : Params ι κ) (q : Measure (ι
   exact HasFDerivAt.fun_sum fun v _ ↦
     (hasFDerivAt_log_visibleLaw_real_singleton θ v).const_mul (q.real {v})
 
-/-- **A machine is a critical point of its own likelihood**: under the data law `visibleLaw θ`
-the average visible log-likelihood has derivative zero at `θ`. -/
+/-- *A machine is a critical point of its own likelihood*: under the data law {lean}`visibleLaw θ`
+the average visible log-likelihood has derivative zero at {lean}`θ`. -/
 theorem hasFDerivAt_integral_log_visibleLaw_self (θ : Params ι κ) :
     HasFDerivAt (fun η ↦ ∫ v, log ((visibleLaw η).real {v}) ∂visibleLaw θ)
       (0 : Params ι κ →L[ℝ] ℝ) θ := by

@@ -10,6 +10,8 @@ public import Mathlib.Analysis.Real.Sqrt
 public import Mathlib.Topology.Instances.Matrix
 public import TauCeti.Analysis.Matrix.Resolvent.NormalizedTrace
 
+set_option doc.verso true
+
 /-!
 # Shifted and scaled entry arrays
 
@@ -24,7 +26,7 @@ public section
 namespace Matrix
 
 /-- Scale a square array of entries by the reciprocal square root of its dimension and add
-the deterministic matrix `D`. -/
+the deterministic matrix {lean}`D`. -/
 noncomputable def addInvSqrtCardSmulEntries {n : Type*} [Fintype n]
     (D : Matrix n n ℂ) (x : n × n → ℂ) : Matrix n n ℂ :=
   D + (Real.sqrt (Fintype.card n))⁻¹ • Matrix.of (fun i j ↦ x (i, j))
@@ -49,8 +51,8 @@ theorem row_addInvSqrtCardSmulEntries {n : Type*} [Fintype n]
   funext j
   simp only [Matrix.row_apply, addInvSqrtCardSmulEntries_apply]
 
-/-- Shifting the entry array of a matrix `M` by the scalar matrix `-z` gives `M / √(card n) - z`,
-with the real scaling written as a complex scalar. -/
+/-- Shifting the entry array of a matrix {lean}`M` by the scalar matrix $`-z` gives
+$`M / \sqrt{\operatorname{card} n} - z`, with the real scaling written as a complex scalar. -/
 theorem addInvSqrtCardSmulEntries_neg_smul_one {n : Type*} [Fintype n] [DecidableEq n] (z : ℂ)
     (M : Matrix n n ℂ) :
     (-(z • 1) : Matrix n n ℂ).addInvSqrtCardSmulEntries (fun ij ↦ M ij.1 ij.2) =
@@ -64,8 +66,9 @@ theorem continuous_addInvSqrtCardSmulEntries {n : Type*} [Fintype n]
   unfold addInvSqrtCardSmulEntries
   fun_prop
 
-/-- The Hermitian dilation `[[0, Z], [Zᴴ, 0]]` of the shifted and rescaled array
-`Z = D.addInvSqrtCardSmulEntries x` is continuous in the entries `x`. -/
+/-- The Hermitian dilation $`\begin{pmatrix} 0 & Z \\ Z^{\mathsf{H}} & 0 \end{pmatrix}` of the
+shifted and rescaled array $`Z =` {name}`Matrix.addInvSqrtCardSmulEntries` of $`D` at $`x` is
+continuous in the entries $`x`. -/
 theorem continuous_fromBlocks_addInvSqrtCardSmulEntries {n : Type*} [Fintype n]
     (D : Matrix n n ℂ) :
     Continuous fun x ↦ fromBlocks 0 (D.addInvSqrtCardSmulEntries x)
@@ -74,8 +77,9 @@ theorem continuous_fromBlocks_addInvSqrtCardSmulEntries {n : Type*} [Fintype n]
   exact continuous_const.matrix_fromBlocks hZ hZ.matrix_conjTranspose continuous_const
 
 /-- At a nonreal spectral parameter, the normalized resolvent trace of the Hermitian dilation
-`[[0, Z], [Zᴴ, 0]]` of the shifted and rescaled array `Z = D.addInvSqrtCardSmulEntries x` is
-continuous in the entries `x`. -/
+$`\begin{pmatrix} 0 & Z \\ Z^{\mathsf{H}} & 0 \end{pmatrix}` of the shifted and rescaled array
+$`Z =` {name}`Matrix.addInvSqrtCardSmulEntries` of $`D` at $`x` is continuous in the entries $`x`.
+-/
 theorem continuous_normalizedResolventTrace_fromBlocks_addInvSqrtCardSmulEntries {n : Type*}
     [Fintype n] [DecidableEq n] (D : Matrix n n ℂ) {z : ℂ} (hz : z.im ≠ 0) :
     Continuous fun x ↦ (fromBlocks 0 (D.addInvSqrtCardSmulEntries x)

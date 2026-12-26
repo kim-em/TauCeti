@@ -11,6 +11,8 @@ import TauCeti.Analysis.Matrix.DeterminantBound.L2OpNorm
 import TauCeti.Probability.Moments.SubGaussian.Matrix
 import TauCeti.Probability.RandomMatrix.Determinant
 
+set_option doc.verso true
+
 /-!
 # Uniform invertibility in bounded dimension
 
@@ -30,7 +32,7 @@ open scoped Matrix.Norms.L2Operator NNReal
 namespace TauCeti.Probability
 
 /-- For independent real sub-Gaussian entries of second moments at least one, square matrices
-of positive size at most `N` have a uniformly positive probability of a least singular value
+of positive size at most {lean}`N` have a uniformly positive probability of a least singular value
 bounded below by a positive constant. No equality of entry laws is required. -/
 theorem exists_le_measureReal_singularValues_card_sub_one_ge_of_card_le (K : ℝ≥0) (N : ℕ) :
     ∃ u p : ℝ, 0 < u ∧ 0 < p ∧ p < 1 ∧

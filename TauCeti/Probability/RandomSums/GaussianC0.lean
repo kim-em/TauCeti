@@ -13,42 +13,46 @@ public import TauCeti.Topology.ContinuousMap.ZeroAtInfty.Discrete
 import Mathlib.Analysis.PSeries
 import TauCeti.Probability.Distributions.Gaussian.ChiSquared
 import TauCeti.Probability.Distributions.Gaussian.MillsRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A Gaussian series detecting copies of `c₀`
+# A Gaussian series detecting copies of $`c_0`
 
-Let `gⱼ` be standard real Gaussian variables and let `eⱼ` be the coordinate vectors of `c₀`.
-The vectors `eⱼ / √log (j + 2)` give a Gaussian series whose truncations are bounded in every
-`Lᵖ`, `p < ∞`, but which does not converge in probability. Indeed, the supremum of
-`|gⱼ| / √log (j + 2)` has finite moments of every order, while for independent `gⱼ` the
-probabilities `P(|gⱼ| > √log (j + 2))` have a divergent sum. Since the norm of a finite sum
-of coordinate vectors is the maximum of the coefficient moduli, the increments of the series
-stay large with probability tending to one.
+Let $`g_j` be standard real Gaussian variables and let $`e_j` be the coordinate vectors of $`c_0`.
+The vectors $`e_j / \sqrt{l}og (j + 2)` give a Gaussian series whose truncations are bounded in
+every $`L^p`, $`p < \infty`, but which does not converge in probability. Indeed, the supremum of
+$`|g_j| / \sqrt{l}og (j + 2)` has finite moments of every order, while for independent $`g_j` the
+probabilities $`P(|g_j| > \sqrt{l}og (j + 2))` have a divergent sum. Since the norm of a finite sum
+of coordinate vectors is the maximum of the coefficient moduli, the increments of the series stay
+large with probability tending to one.
 
-A bounded-below continuous linear map `T : C₀(ℕ, 𝕜) →L[𝕜] X` carries this witness into `X`.
-Consequently, if on some probability space carrying an independent standard Gaussian sequence
-every Gaussian series in `X` with uniformly bounded `Lᵖ` truncations converges in `Lᵖ`, then
-`X` contains no copy of `c₀`. The Gaussian coefficients are real and act through the real
-scalars of `𝕜`.
+A bounded-below continuous linear map $`T` from $`C_0(\mathbb{N}, \mathbb{k})` to $`X` (continuous
+and $`\mathbb{k}`-linear) carries this witness into $`X`. Consequently, if on some probability space
+carrying an independent standard Gaussian sequence every Gaussian series in $`X` with uniformly
+bounded $`L^p` truncations converges in $`L^p`, then $`X` contains no copy of $`c_0`. The Gaussian
+coefficients are real and act through the real scalars of $`\mathbb{k}`.
 
 ## Main results
 
-* `TauCeti.Probability.lintegral_iSup_ofReal_abs_div_sqrt_log_rpow_lt_top`: for standard
-  Gaussians `gⱼ`, independent or not, `supⱼ |gⱼ| / √log (j + 2)` has finite moments of every
-  nonnegative order.
-* `TauCeti.Probability.iSup_eLpNorm_partialSum_smul_map_single_lt_top`: the truncations of the
-  series `∑ gⱼ T(eⱼ / √log (j + 2))` are uniformly bounded in `Lᵖ` for every finite `p`.
-* `TauCeti.Probability.not_tendstoInMeasure_partialSum_smul_map_single`: for independent
-  Gaussians and bounded-below `T`, the series does not converge in probability.
-* `TauCeti.Probability.forall_not_antilipschitzWith_of_forall_tendsto_eLpNorm`: if every
-  Gaussian series with uniformly bounded `Lᵖ` truncations converges in `Lᵖ`, then there is no
-  bounded-below continuous linear map from `C₀(ℕ, 𝕜)`.
+* {forward}`TauCeti.Probability.lintegral_iSup_ofReal_abs_div_sqrt_log_rpow_lt_top`: for standard
+  Gaussians $`g_j`, independent or not, $`\sup_j |g_j| / \sqrt{l}og (j + 2)` has finite moments of
+  every nonnegative order.
+* {forward}`TauCeti.Probability.iSup_eLpNorm_partialSum_smul_map_single_lt_top`: the truncations of
+  the series $`\sum_j g_j T(e_j / \sqrt{\log(j + 2)})` are uniformly bounded in $`L^p` for every
+  finite $`p`.
+* {forward}`TauCeti.Probability.not_tendstoInMeasure_partialSum_smul_map_single`: for independent
+  Gaussians and bounded-below $`T`, the series does not converge in probability.
+* {forward}`TauCeti.Probability.forall_not_antilipschitzWith_of_forall_tendsto_eLpNorm`: if every
+  Gaussian series with uniformly bounded $`L^p` truncations converges in $`L^p`, then there is no
+  bounded-below continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Corollary 6.4.12, p. 42.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces I*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces I_,
   Springer, 2016, Appendix E, Lemma E.1.3, p. 487, Definition E.2.3, p. 497, and
   Lemma E.2.18, p. 506.
 -/
@@ -62,7 +66,7 @@ namespace TauCeti.Probability
 
 section Scalar
 
-/-- The logarithmic scale `log (j + 2)` is at least `log 2`. -/
+/-- The logarithmic scale {lean}`log (j + 2)` is at least {lean}`log 2`. -/
 private lemma log_two_le_log_add_two (j : ℕ) : Real.log 2 ≤ Real.log (j + 2) :=
   Real.log_le_log two_pos (by linarith [(j.cast_nonneg : (0 : ℝ) ≤ j)])
 
@@ -70,7 +74,7 @@ private lemma log_add_two_pos (j : ℕ) : 0 < Real.log (j + 2) :=
   (Real.log_pos one_lt_two).trans_le (log_two_le_log_add_two j)
 
 /-- Above three times the logarithmic scale, a normalized power is controlled by the summable
-weight `(j + 2) ^ (-9/5)` times a function integrable against the standard Gaussian. -/
+weight $`(j + 2)^{-9/5}` times a function integrable against the standard Gaussian. -/
 private lemma rpow_abs_div_sqrt_log_le {q : ℝ} (hq : 0 ≤ q) (j : ℕ) {x : ℝ}
     (hx : 3 < |x| / √(Real.log (j + 2))) :
     (|x| / √(Real.log (j + 2))) ^ q ≤
@@ -96,7 +100,7 @@ private lemma rpow_abs_div_sqrt_log_le {q : ℝ} (hq : 0 ≤ q) (j : ℕ) {x : �
         hdiv.trans (le_mul_of_one_le_right (by positivity) hw)
     _ = _ := by ring
 
-/-- The function `|x| ^ q exp (x² / 5)` is integrable against the standard Gaussian. -/
+/-- The function $`|x|^q \exp (x^2 / 5)` is integrable against the standard Gaussian. -/
 private lemma integrable_abs_rpow_mul_exp_sq_div_five {q : ℝ} (hq : 0 < q) :
     Integrable (fun x : ℝ ↦ |x| ^ q * Real.exp (x ^ 2 / 5)) (gaussianReal 0 1) := by
   have h₁ : MemLp (fun x : ℝ ↦ |x| ^ q) 2 (gaussianReal 0 1) := by
@@ -115,8 +119,8 @@ private lemma integrable_abs_rpow_mul_exp_sq_div_five {q : ℝ} (hq : 0 < q) :
     ring_nf
   exact h₁.integrable_mul h₂
 
-/-- The standard Gaussian upper tail at `√log (j + 2)` is at least a fixed multiple of
-`1 / (j + 2)`. -/
+/-- The standard Gaussian upper tail at $`\sqrt{l}og (j + 2)` is at least a fixed multiple of
+$`1 / (j + 2)`. -/
 private lemma inv_mul_inv_le_one_sub_cdf (j : ℕ) :
     (2 * √(2 * π))⁻¹ * ((j : ℝ) + 2)⁻¹ ≤
       1 - cdf (gaussianReal 0 1) (√(Real.log (j + 2))) := by
@@ -152,8 +156,8 @@ private lemma inv_mul_inv_le_one_sub_cdf (j : ℕ) :
     _ ≤ (x + 1)⁻¹ * ((√(2 * π))⁻¹ * (√n)⁻¹) := by gcongr
     _ ≤ millsRatio x * ((√(2 * π))⁻¹ * (√n)⁻¹) := by gcongr
 
-/-- A standard Gaussian stays within its logarithmic scale `√log (j + 2)` with probability at
-most `exp (-c / (j + 2))`, where `c = 1 / (2 √(2π))`. -/
+/-- A standard Gaussian stays within its logarithmic scale $`\sqrt{l}og (j + 2)` with probability at
+most $`\exp (-c / (j + 2))`, where $`c = 1 / (2 \sqrt{2\pi})`. -/
 private lemma gaussianReal_abs_div_sqrt_log_le_one_le (j : ℕ) :
     gaussianReal 0 1 {x | |x| / √(Real.log (j + 2)) ≤ 1} ≤
       ENNReal.ofReal (Real.exp (-((2 * √(2 * π))⁻¹ * ((j : ℝ) + 2)⁻¹))) := by
@@ -170,8 +174,8 @@ private lemma gaussianReal_abs_div_sqrt_log_le_one_le (j : ℕ) :
         linarith [inv_mul_inv_le_one_sub_cdf j,
           Real.add_one_le_exp (-((2 * √(2 * π))⁻¹ * ((j : ℝ) + 2)⁻¹))]
 
-/-- The part of the `q`-th power of a normalized standard Gaussian above three times its
-logarithmic scale has expectation at most the summable weight `(j + 2) ^ (-9/5)` times a fixed
+/-- The part of the {lean}`q`-th power of a normalized standard Gaussian above three times its
+logarithmic scale has expectation at most the summable weight $`(j + 2)^{-9/5}` times a fixed
 Gaussian integral. -/
 private lemma lintegral_indicator_rpow_abs_div_sqrt_log_le {q : ℝ} (hq : 0 ≤ q) (j : ℕ) :
     ∫⁻ x, {x | 3 < |x| / √(Real.log (j + 2))}.indicator
@@ -187,7 +191,7 @@ private lemma lintegral_indicator_rpow_abs_div_sqrt_log_le {q : ℝ} (hq : 0 ≤
     exact ENNReal.ofReal_le_ofReal (rpow_abs_div_sqrt_log_le hq j hx)
   · simp [hx]
 
-/-- The weights `(j + 2) ^ (-9/5)` are summable. -/
+/-- The weights $`(j + 2)^{-9/5}` are summable. -/
 private lemma summable_add_two_rpow_neg_nine_div_five :
     Summable fun j : ℕ ↦ ((j : ℝ) + 2) ^ (-(9 / 5 : ℝ)) := by
   refine ((summable_nat_add_iff 2).2 (Real.summable_nat_rpow_inv.2
@@ -196,7 +200,7 @@ private lemma summable_add_two_rpow_neg_nine_div_five :
   push_cast
   ring
 
-/-- The harmonic tails `∑_{m ≤ j < n} 1 / (j + 2)` diverge as `n → ∞`. -/
+/-- The harmonic tails $`\sum_{m \le j < n} 1 / (j + 2)` diverge as $`n \to \infty`. -/
 private lemma tendsto_sum_Ico_inv_add_two (m : ℕ) :
     Tendsto (fun n ↦ ∑ j ∈ Ico m n, ((j : ℝ) + 2)⁻¹) atTop atTop := by
   have hdiv : Tendsto (fun n ↦ ∑ j ∈ range n, ((j : ℝ) + 2)⁻¹) atTop atTop := by
@@ -213,8 +217,8 @@ end Scalar
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {g : ℕ → Ω → ℝ}
 
-/-- For standard real Gaussians `gⱼ`, independent or not, the supremum of the normalized
-moduli `|gⱼ| / √log (j + 2)` has a finite moment of every nonnegative order `q`. -/
+/-- For standard real Gaussians $`g_j`, independent or not, the supremum of the normalized
+moduli $`|g_j| / \sqrt{l}og (j + 2)` has a finite moment of every nonnegative order {lean}`q`. -/
 theorem lintegral_iSup_ofReal_abs_div_sqrt_log_rpow_lt_top
     (hg : ∀ j, HasLaw (g j) (gaussianReal 0 1) P) {q : ℝ} (hq : 0 ≤ q) :
     ∫⁻ ω, (⨆ j : ℕ, ENNReal.ofReal (|g j ω| / √(Real.log (j + 2)))) ^ q ∂P < ∞ := by
@@ -263,7 +267,7 @@ theorem lintegral_iSup_ofReal_abs_div_sqrt_log_rpow_lt_top
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- A finite sum of real multiples of the images `T (eⱼ / √log (j + 2))` is the image of the
+/-- A finite sum of real multiples of the images $`T (e_j / \sqrt{l}og (j + 2))` is the image of the
 corresponding finite sum of coordinate vectors. -/
 private lemma sum_smul_map_single (T : C₀(ℕ, 𝕜) →L[𝕜] X) (s : Finset ℕ) (a : ℕ → ℝ) :
     ∑ j ∈ s, (a j : 𝕜) • T (single j (√(Real.log (j + 2)) : 𝕜)⁻¹) =
@@ -273,9 +277,9 @@ private lemma sum_smul_map_single (T : C₀(ℕ, 𝕜) →L[𝕜] X) (s : Finset
   rw [← map_smul, ← single_smul, smul_eq_mul, div_eq_mul_inv, RCLike.ofReal_mul,
     RCLike.ofReal_inv]
 
-/-- For standard real Gaussians `gⱼ` and any continuous linear `T : C₀(ℕ, 𝕜) →L[𝕜] X`, the
-partial sums of `∑ gⱼ T(eⱼ / √log (j + 2))` are uniformly bounded in `Lᵖ` for every finite
-`p`. No independence is needed. -/
+/-- For standard real Gaussians $`g_j` and any continuous linear {lean}`T : C₀(ℕ, 𝕜) →L[𝕜] X`, the
+partial sums of $`\sum_j g_j T(e_j / \sqrt{\log(j + 2)})` are uniformly bounded in $`L^p` for every
+finite {lean}`p`. No independence is needed. -/
 theorem iSup_eLpNorm_partialSum_smul_map_single_lt_top (T : C₀(ℕ, 𝕜) →L[𝕜] X)
     (hg : ∀ j, HasLaw (g j) (gaussianReal 0 1) P) {p : ℝ≥0∞} (hp : p ≠ ∞) :
     ⨆ n, eLpNorm (partialSum (fun j ω ↦ (g j ω : 𝕜) • T (single j (√(Real.log (j + 2)) : 𝕜)⁻¹))
@@ -307,8 +311,8 @@ theorem iSup_eLpNorm_partialSum_smul_map_single_lt_top (T : C₀(ℕ, 𝕜) →L
   gcongr with ω
   exact hpt n ω
 
-/-- By independence, the probability that every normalized coefficient
-`|gⱼ| / √log (j + 2)` with `m ≤ j < n` is at most one tends to zero as `n → ∞`. -/
+/-- By independence, the probability that every normalized coefficient $`|g_j| / \sqrt{l}og (j + 2)`
+with $`m \le j < n` is at most one tends to zero as $`n \to \infty`. -/
 private lemma tendsto_measure_iInter_Ico_abs_div_sqrt_log_le_one (hind : iIndepFun g P)
     (hg : ∀ j, HasLaw (g j) (gaussianReal 0 1) P) (m : ℕ) :
     Tendsto (fun n ↦ P (⋂ j ∈ Ico m n, g j ⁻¹' {x | |x| / √(Real.log (j + 2)) ≤ 1})) atTop
@@ -336,9 +340,9 @@ private lemma tendsto_measure_iInter_Ico_abs_div_sqrt_log_le_one (hind : iIndepF
       ((tendsto_sum_Ico_inv_add_two m).const_mul_atTop (by positivity))))
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim (fun _ ↦ bot_le) hle
 
-/-- If `T` is bounded below with constant `K` and some normalized coefficient
-`|aⱼ| / √log (j + 2)` with `j ∈ s` exceeds one, then the image under `T` of
-`∑_{i ∈ s} (aᵢ / √log (i + 2)) eᵢ` has norm more than `1 / (K + 1)`. -/
+/-- If {lean}`T` is bounded below with constant {lean}`K` and some normalized coefficient
+$`|a_j| / \sqrt{l}og (j + 2)` with $`j \in s` exceeds one, then the image under {lean}`T` of
+$`\sum_{i \in s} (a_i / \sqrt{l}og (i + 2)) e_i` has norm more than $`1 / (K + 1)`. -/
 private lemma inv_add_one_lt_norm_map_sum_single {T : C₀(ℕ, 𝕜) →L[𝕜] X} {K : ℝ≥0}
     (hT : AntilipschitzWith K T) (a : ℕ → ℝ) {s : Finset ℕ} {j : ℕ} (hj : j ∈ s)
     (hgt : 1 < |a j| / √(Real.log (j + 2))) :
@@ -356,9 +360,9 @@ private lemma inv_add_one_lt_norm_map_sum_single {T : C₀(ℕ, 𝕜) →L[𝕜]
   rw [inv_lt_iff_one_lt_mul₀ (by positivity)]
   nlinarith [norm_nonneg (T v)]
 
-/-- For independent standard real Gaussians `gⱼ` and a bounded-below continuous linear map
-`T : C₀(ℕ, 𝕜) →L[𝕜] X`, the series `∑ gⱼ T(eⱼ / √log (j + 2))` does not converge in
-probability to any limit. -/
+/-- For independent standard real Gaussians $`g_j` and a bounded-below continuous linear map
+{lean}`T : C₀(ℕ, 𝕜) →L[𝕜] X`, the series $`\sum_j g_j T(e_j / \sqrt{\log(j + 2)})` does not converge
+in probability to any limit. -/
 theorem not_tendstoInMeasure_partialSum_smul_map_single {T : C₀(ℕ, 𝕜) →L[𝕜] X} {K : ℝ≥0}
     (hT : AntilipschitzWith K T) (hind : iIndepFun g P)
     (hg : ∀ j, HasLaw (g j) (gaussianReal 0 1) P) (S : Ω → X) :
@@ -400,10 +404,10 @@ theorem not_tendstoInMeasure_partialSum_smul_map_single {T : C₀(ℕ, 𝕜) →
   simp only [zero_add, add_zero] at this
   exact absurd this (not_le.2 hm)
 
-/-- If, on a probability space carrying independent standard real Gaussians `gⱼ`, every
-series `∑ gⱼ xⱼ` in `X` whose partial sums are uniformly bounded in `Lᵖ`, `0 < p < ∞`,
-converges in `Lᵖ`, then `X` contains no copy of `c₀`: there is no bounded-below continuous
-linear map `C₀(ℕ, 𝕜) →L[𝕜] X`. -/
+/-- If, on a probability space carrying independent standard real Gaussians $`g_j`, every series
+$`\sum_j g_j x_j` in {lean}`X` whose partial sums are uniformly bounded in $`L^p`,
+$`0 < p < \infty`, converges in $`L^p`, then {lean}`X` contains no copy of $`c_0`: there is no
+bounded-below continuous linear map {lean}`C₀(ℕ, 𝕜) →L[𝕜] X`. -/
 theorem forall_not_antilipschitzWith_of_forall_tendsto_eLpNorm (hind : iIndepFun g P)
     (hg : ∀ j, HasLaw (g j) (gaussianReal 0 1) P) {p : ℝ≥0∞} (hp0 : p ≠ 0) (hp : p ≠ ∞)
     (h : ∀ x : ℕ → X, ⨆ n, eLpNorm (partialSum (fun j ω ↦ (g j ω : 𝕜) • x j) n) p P < ∞ →

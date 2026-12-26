@@ -12,32 +12,35 @@ public import Mathlib.Probability.Independence.Basic
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.Distributions.ChiSquared.Tail
 import TauCeti.Probability.Distributions.Gaussian.QuadraticForm.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Gaussian estimator of the trace of a positive semidefinite matrix
 
-Let `A` be a positive semidefinite real matrix and let `z₁, ..., z_k` be random vectors whose
-coordinates are independent standard Gaussian variables. For `k > 0`, the average
-`k⁻¹ ∑ᵢ zᵢ ⬝ᵥ A *ᵥ zᵢ` has mean `tr A`. This file proves an exponential tail bound for its
-relative deviation from `tr A`.
+Let $`A` be a positive semidefinite real matrix and let $`z_1, \ldots, z_k` be random vectors whose
+coordinates are independent standard Gaussian variables. For $`k > 0`, the average
+$`k^{-1} \sum_i z_i \cdot (A z_i)` has mean $`\operatorname{tr} A`. This file proves an exponential
+tail bound for its relative deviation from $`\operatorname{tr} A`.
 
 ## Main statements
 
-* `TauCeti.Probability.gaussian_trace_estimator_tail`: with `g(ε) = ε² / 2 - ε³ / 3`, for every
-  `ε ≥ 0`,
-  `P(|k⁻¹ ∑ᵢ zᵢ ⬝ᵥ A *ᵥ zᵢ - tr A| > ε tr A) ≤ 2 exp (-k g(ε) / 2)`.
-* `TauCeti.Probability.measureReal_lt_abs_sum_dotProduct_mulVec_sub_trace_le`: the same bound
-  for the probes under the product of standard Gaussian laws.
+* {forward}`TauCeti.Probability.gaussian_trace_estimator_tail`: with
+  $`g(\varepsilon) = \varepsilon^2 / 2 - \varepsilon^3 / 3`, for every $`\varepsilon \ge 0`,
+  $`P(|k^{-1} \sum_i z_i \cdot (A z_i) - \operatorname{tr} A| > \varepsilon \operatorname{tr} A) \le 2 \exp(-k g(\varepsilon) / 2)`.
+* {forward}`TauCeti.Probability.measureReal_lt_abs_sum_dotProduct_mulVec_sub_trace_le`: the same
+  bound for the probes under the product of standard Gaussian laws.
 
-The moment-generating function of `∑ᵢ zᵢ ⬝ᵥ A *ᵥ zᵢ` is at most that of `tr A` times a
-chi-squared variable with `k` degrees of freedom
-(`TauCeti.Probability.mgf_sum_dotProduct_mulVec_pi_gaussianReal_le`), so the tails of
-`TauCeti.Probability.measureReal_one_add_mul_ge_le_exp_of_mgf_le` and
-`TauCeti.Probability.measureReal_lt_one_sub_mul_le_exp_of_mgf_le` apply.
+The moment-generating function of $`\sum_i z_i \cdot (A z_i)` is at most that of
+$`\operatorname{tr} A` times a chi-squared variable with $`k` degrees of freedom
+({name}`TauCeti.Probability.mgf_sum_dotProduct_mulVec_pi_gaussianReal_le`), so the tails of
+{name}`TauCeti.Probability.measureReal_one_add_mul_ge_le_exp_of_mgf_le` and
+{name}`TauCeti.Probability.measureReal_lt_one_sub_mul_le_exp_of_mgf_le` apply.
 
-The probes are indexed by an arbitrary finite type, `k` being its cardinality. The deviation
-event is strict, so it is empty for `A = 0`. For `k = 0` the bound is `2`. For `ε ≥ 1` the lower
-deviation event is empty, because the average is nonnegative.
+The probes are indexed by an arbitrary finite type, $`k` being its cardinality. The deviation event
+is strict, so it is empty for $`A = 0`. For $`k = 0` the bound is $`2`. For $`\varepsilon \ge 1` the
+lower deviation event is empty, because the average is nonnegative.
 
 ## References
 
@@ -56,9 +59,10 @@ namespace TauCeti.Probability
 variable {m n : Type*} [Fintype m] [Fintype n] {A : Matrix n n ℝ}
 
 /-- The Gaussian trace estimator on the space of probes: for a positive semidefinite real matrix
-`A`, `k` probes `W i` under the product of standard Gaussian laws and `ε ≥ 0`, the average
-`k⁻¹ ∑ᵢ W i ⬝ᵥ A *ᵥ W i` differs from `tr A` by more than `ε tr A` with probability at most
-`2 exp (-k (ε² / 2 - ε³ / 3) / 2)`. -/
+{lean}`A`, $`k` probes $`W(i)` under the product of standard Gaussian laws and $`\varepsilon \ge 0`,
+the average $`k^{-1} \sum_i W(i) \cdot (A W(i))` differs from $`\operatorname{tr} A` by more than
+$`\varepsilon tr A` with probability at most
+$`2 \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. -/
 theorem measureReal_lt_abs_sum_dotProduct_mulVec_sub_trace_le (hA : A.PosSemidef) {ε : ℝ}
     (hε : 0 ≤ ε) :
     (Measure.pi fun _ : m ↦ Measure.pi fun _ : n ↦ gaussianReal 0 1).real {W | ε * A.trace <
@@ -104,11 +108,12 @@ theorem measureReal_lt_abs_sum_dotProduct_mulVec_sub_trace_le (hA : A.PosSemidef
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {Z : Ω → m → n → ℝ}
 
-/-- **The Gaussian trace estimator.** Let `A` be a positive semidefinite real matrix and let
-`Z ω i`, for `i` in a finite type of cardinality `k`, be random vectors whose coordinates are
-independent standard Gaussian variables. For every `ε ≥ 0`, the average
-`k⁻¹ ∑ᵢ Z i ⬝ᵥ A *ᵥ Z i` differs from `tr A` by more than `ε tr A` with probability at most
-`2 exp (-k (ε² / 2 - ε³ / 3) / 2)`. -/
+/-- *The Gaussian trace estimator.* Let {lean}`A` be a positive semidefinite real matrix and let
+$`Z \omega i`, for $`i` in a finite type of cardinality $`k`, be random vectors whose coordinates
+are independent standard Gaussian variables. For every $`\varepsilon \ge 0`, the average
+$`k^{-1} \sum_i Z(i) \cdot (A Z(i))` differs from $`\operatorname{tr} A` by more than
+$`\varepsilon tr A` with probability at most
+$`2 \exp (-k (\varepsilon^2 / 2 - \varepsilon^3 / 3) / 2)`. -/
 theorem gaussian_trace_estimator_tail (hA : A.PosSemidef) {ε : ℝ} (hε : 0 ≤ ε)
     (hind : iIndepFun (fun (p : m × n) ω ↦ Z ω p.1 p.2) μ)
     (hlaw : ∀ p : m × n, HasLaw (fun ω ↦ Z ω p.1 p.2) (gaussianReal 0 1) μ) :

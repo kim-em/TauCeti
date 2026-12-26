@@ -14,53 +14,57 @@ import TauCeti.MeasureTheory.Measure.Tilted
 import TauCeti.Probability.Distributions.Chi.Gaussian
 import TauCeti.Probability.Distributions.Gaussian.Isotropic
 import TauCeti.Probability.Kernel.Composition.MeasureComp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Two-time laws and backward kernels of Gaussian noising paths
 
-Given a data law `μ₀` and two levels `(c₁, s₁)` and `(c₂, s₂)`, the two-time law
-`twoTimeLaw μ₀ c₁ s₁ c₂ s₂` is the joint law on `E × E` obtained by sampling `X₁` from the noised
-law at level `(c₁, s₁)` and transitioning to `X₂` through the Gaussian kernel
-`gaussianKernel (c₂ / c₁) (s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2)`.
+Given a data law $`\mu_0` and two levels $`(c_1, s_1)` and $`(c_2, s_2)`, the two-time law
+$`\operatorname{twoTimeLaw}(\mu_0, c_1, s_1, c_2, s_2)` is the joint law on $`E \times E` obtained
+by sampling $`X_1` from the noised law at level $`(c_1, s_1)` and transitioning to $`X_2` through
+the Gaussian kernel $`\operatorname{gaussianKernel}(c_2 / c_1, s_2^2 - (c_2 / c_1)^2 \cdot s_1^2)`.
 
-When `c₁ ≠ 0` and `(c₂ / c₁) ^ 2 * s₁ ^ 2 ≤ s₂ ^ 2`, the first and second marginals of the two-time
-law are the laws of the data at levels `(c₁, s₁)` and `(c₂, s₂)`. When the transition variance
-`v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2` is strictly positive, the backward kernel
-`backwardKernel μ₀ c₁ s₁ c₂ s₂` is the Gaussian posterior of the first-level law under the
-transition kernel. For a finite nonzero data law it is a Markov kernel. With `c₁ ≠ 0` it reverses
-the two-time law by Bayes' formula, and with `s₁ ≠ 0` as well it has an explicit Lebesgue density.
-If also `c₂ ≠ 0`, its mean and covariance are determined by the score at the second level and
-the score's Fréchet derivative. With `c₂ ≠ 0` and `s₁ ≠ 0` it is the Gaussian
-`N((c₂ / c₁)⁻¹ • y, (v / (c₂ / c₁) ^ 2) • 1)` tilted by the logarithm of the first-level density,
-and for a probability measure `μ₀` its mean squared distance to `(c₂ / c₁)⁻¹ • y` averages to
-`d v / (c₂ / c₁) ^ 2` over the second-level law, where `d` is the dimension.
+When $`c_1 \ne 0` and $`(c_2 / c_1)^2 \cdot s_1^2 \le s_2^2`, the first and second marginals of the
+two-time law are the laws of the data at levels $`(c_1, s_1)` and $`(c_2, s_2)`. When the transition
+variance $`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2` is strictly positive, the backward kernel
+$`\operatorname{backwardKernel}(\mu_0, c_1, s_1, c_2, s_2)` is the Gaussian posterior of the
+first-level law under the transition kernel. For a finite nonzero data law it is a Markov kernel.
+With $`c_1 \ne 0` it reverses the two-time law by Bayes' formula, and with $`s_1 \ne 0` as well it
+has an explicit Lebesgue density. If also $`c_2 \ne 0`, its mean and covariance are determined by
+the score at the second level and the score's Fréchet derivative. With $`c_2 \ne 0` and $`s_1 \ne 0`
+it is the Gaussian $`N((c_2 / c_1)^{-1} \cdot y, (v / (c_2 / c_1)^2) \cdot 1)` tilted by the
+logarithm of the first-level density, and for a probability measure $`\mu_0` its mean squared
+distance to $`(c_2 / c_1)^{-1} \cdot y` averages to $`d v / (c_2 / c_1)^2` over the second-level
+law, where $`d` is the dimension.
 
 ## Main definitions
 
-* `TauCeti.Probability.twoTimeLaw`: the joint law of a Gaussian noising path at two levels.
-* `TauCeti.Probability.backwardKernel`: the backward transition kernel from the second level to
-  the first.
+* {forward}`TauCeti.Probability.twoTimeLaw`: the joint law of a Gaussian noising path at two levels.
+* {forward}`TauCeti.Probability.backwardKernel`: the backward transition kernel from the second
+  level to the first.
 
 ## Main results
 
-* `TauCeti.Probability.fst_twoTimeLaw` and `TauCeti.Probability.snd_twoTimeLaw`: the two marginals
-  of `twoTimeLaw`.
-* `TauCeti.Probability.backwardKernel_apply`: Bayes' formula for the Lebesgue density of
-  `backwardKernel`.
-* `TauCeti.Probability.isMarkovKernel_backwardKernel` and
-  `TauCeti.Probability.compProd_backwardKernel_eq_map_swap`: the backward kernel is a Markov kernel
-  reversing the two-time law.
-* `TauCeti.Probability.integral_id_backwardKernel` and
-  `TauCeti.Probability.integral_rankOne_sub_backwardKernel`: the mean and covariance of the
+* {forward}`TauCeti.Probability.fst_twoTimeLaw` and {forward}`TauCeti.Probability.snd_twoTimeLaw`:
+  the two marginals of {forward (full := TauCeti.Probability.twoTimeLaw)}`twoTimeLaw`.
+* {forward}`TauCeti.Probability.backwardKernel_apply`: Bayes' formula for the Lebesgue density of
+  {forward (full := TauCeti.Probability.backwardKernel)}`backwardKernel`.
+* {forward}`TauCeti.Probability.isMarkovKernel_backwardKernel` and
+  {forward}`TauCeti.Probability.compProd_backwardKernel_eq_map_swap`: the backward kernel is a
+  Markov kernel reversing the two-time law.
+* {forward}`TauCeti.Probability.integral_id_backwardKernel` and
+  {forward}`TauCeti.Probability.integral_rankOne_sub_backwardKernel`: the mean and covariance of the
   backward kernel in terms of the score at the second level.
-* `TauCeti.Probability.backwardKernel_eq_tilted`: the backward kernel is a Gaussian tilted by the
-  log-density of the first-level law.
-* `TauCeti.Probability.lintegral_lintegral_enorm_sub_smul_sq_backwardKernel`: the averaged second
-  moment of the backward kernel about the rescaled observation.
+* {forward}`TauCeti.Probability.backwardKernel_eq_tilted`: the backward kernel is a Gaussian tilted
+  by the log-density of the first-level law.
+* {forward}`TauCeti.Probability.lintegral_lintegral_enorm_sub_smul_sq_backwardKernel`: the averaged
+  second moment of the backward kernel about the rescaled observation.
 
 ## References
 
-* J. Ho, A. Jain and P. Abbeel, *Denoising diffusion probabilistic models*, NeurIPS 2020,
+* J. Ho, A. Jain and P. Abbeel, _Denoising diffusion probabilistic models_, NeurIPS 2020,
   equation (11).
 * Y. Song, J. Sohl-Dickstein, D. P. Kingma, A. Kumar, S. Ermon and B. Poole, *Score-based
   generative modeling through stochastic differential equations*, ICLR 2021.
@@ -79,9 +83,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
 /-! ### Two-time law -/
 
-/-- The joint law on `E × E` of a Gaussian noising path at two levels `(c₁, s₁)` and `(c₂, s₂)`:
-the law at `(c₁, s₁)` followed by the transition kernel
-`gaussianKernel (c₂ / c₁) (s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2)`. -/
+/-- The joint law on $`E \times E` of a Gaussian noising path at two levels $`(c_1, s_1)` and
+$`(c_2, s_2)`: the law at $`(c_1, s_1)` followed by the transition kernel
+$`\operatorname{gaussianKernel}(c_2 / c_1, s_2^2 - (c_2 / c_1)^2 \cdot s_1^2)`. -/
 def twoTimeLaw (μ₀ : Measure (EuclideanSpace ℝ ι)) (c₁ s₁ c₂ s₂ : ℝ) :
     Measure (EuclideanSpace ℝ ι × EuclideanSpace ℝ ι) :=
   (μ₀.bind (gaussianKernel c₁ (s₁ ^ 2))) ⊗ₘ
@@ -158,10 +162,11 @@ theorem volume_absolutelyContinuous_twoTimeLaw {μ₀ : Measure (EuclideanSpace 
   rw [Kernel.const_apply, gaussianKernel_apply]
   exact multivariateGaussian_absolutelyContinuous' (Matrix.PosDef.one.smul (sub_pos.2 hv)) _
 
-/-- A product `f z.1 * g z.2` of a continuous compactly supported `f` and a Lebesgue
-a.e.-strongly measurable, essentially bounded `g` is integrable against the two-time law when the
-first noise level is nonzero and the transition variance is positive. This discharges the
-integrability hypothesis of `TauCeti.Probability.integral_mul_twoTimeLaw`. -/
+/-- A product {lean}`fun z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι ↦ f z.1 * g z.2` of a
+continuous compactly supported {lean}`f` and a Lebesgue a.e.-strongly measurable, essentially
+bounded {lean}`g` is integrable against the two-time law when the first noise level is nonzero and
+the transition variance is positive. This discharges the integrability hypothesis of
+{forward}`TauCeti.Probability.integral_mul_twoTimeLaw`. -/
 theorem integrable_mul_twoTimeLaw_of_ae_norm_le
     {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c₁ s₁ c₂ s₂ M : ℝ} (hs₁ : s₁ ≠ 0) (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2)
@@ -182,8 +187,9 @@ theorem integrable_mul_twoTimeLaw_of_ae_norm_le
   exact mul_le_mul ((hMf z.1).trans (le_max_left _ _))
     (hz.trans (le_max_left _ _)) (abs_nonneg _) (le_max_right _ _)
 
-/-- Disintegration of the integral of a product `f z.1 * g z.2` against the two-time law into a
-Lebesgue integral against the smoothed density at the first level. -/
+/-- Disintegration of the integral of a product
+{lean}`fun z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι ↦ f z.1 * g z.2` against the two-time law
+into a Lebesgue integral against the smoothed density at the first level. -/
 theorem integral_mul_twoTimeLaw {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c₁ s₁ c₂ s₂ : ℝ} (hs₁ : s₁ ≠ 0) {f g : EuclideanSpace ℝ ι → ℝ}
     (hint : Integrable (fun z : EuclideanSpace ℝ ι × EuclideanSpace ℝ ι ↦ f z.1 * g z.2)
@@ -202,7 +208,7 @@ theorem integral_mul_twoTimeLaw {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFin
 
 /-! ### Backward kernel -/
 
-/-- The backward transition kernel from level `(c₂, s₂)` to level `(c₁, s₁)`, defined as the
+/-- The backward transition kernel from level $`(c_2, s_2)` to level $`(c_1, s_1)`, defined as the
 Gaussian posterior of the first-level law under the forward transition kernel. -/
 def backwardKernel (μ₀ : Measure (EuclideanSpace ℝ ι)) [SFinite μ₀] (c₁ s₁ c₂ s₂ : ℝ) :
     Kernel (EuclideanSpace ℝ ι) (EuclideanSpace ℝ ι) :=
@@ -216,7 +222,7 @@ theorem backwardKernel_def (μ₀ : Measure (EuclideanSpace ℝ ι)) [SFinite μ
   (rfl)
 
 /-- In positive dimension, the backward kernel vanishes whenever the transition variance
-`s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2` is nonpositive. -/
+$`s_2^2 - (c_2 / c_1)^2 \cdot s_1^2` is nonpositive. -/
 @[simp]
 theorem backwardKernel_eq_zero_of_le {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [SFinite μ₀] [Nonempty ι] {c₁ s₁ c₂ s₂ : ℝ} (hv : s₂ ^ 2 ≤ (c₂ / c₁) ^ 2 * s₁ ^ 2)
@@ -225,10 +231,11 @@ theorem backwardKernel_eq_zero_of_le {μ₀ : Measure (EuclideanSpace ℝ ι)}
     Real.sqrt_eq_zero_of_nonpos (sub_nonpos.2 hv), zero_pow two_ne_zero, zero_smul]
   simp
 
-/-- **Bayes' formula for the backward kernel.** When `c₁ ≠ 0`, `s₁ ≠ 0`, and the transition
-variance `v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2` is nonnegative, the backward kernel at `y` has
-Lebesgue density `x ↦ p₁(x) φ_v(y - (c₂ / c₁) • x) / p₂(y)` (at `v = 0` both sides are `0` when
-`ι` is nonempty, and coincide on a singleton when `ι` is empty). -/
+/-- *Bayes' formula for the backward kernel.* When $`c_1 \ne 0`, $`s_1 \ne 0`, and the transition
+variance $`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2` is nonnegative, the backward kernel at {lean}`y`
+has Lebesgue density $`x \mapsto p_1(x) \varphi_v(y - (c_2 / c_1) \cdot x) / p_2(y)` (at $`v = 0`
+both sides are $`0` when {lean}`ι` is nonempty, and coincide on a singleton when {lean}`ι` is
+empty). -/
 theorem backwardKernel_apply {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀]
     {c₁ s₁ c₂ s₂ : ℝ} (hc₁ : c₁ ≠ 0) (hs₁ : s₁ ≠ 0)
     (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 ≤ s₂ ^ 2) (y : EuclideanSpace ℝ ι) :
@@ -258,16 +265,16 @@ theorem backwardKernel_apply {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFinite
     dsimp only [Pi.mul_apply]
     rw [← ENNReal.ofReal_mul (smoothedDensity_nonneg _ _ _ _), mul_div_assoc']
 
-/-- The backward kernel is a Markov kernel whenever `μ₀` is finite and nonzero and the transition
-variance is strictly positive. -/
+/-- The backward kernel is a Markov kernel whenever {lean}`μ₀` is finite and nonzero and the
+transition variance is strictly positive. -/
 theorem isMarkovKernel_backwardKernel {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] [NeZero μ₀] {c₁ s₁ c₂ s₂ : ℝ}
     (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2) :
     IsMarkovKernel (backwardKernel μ₀ c₁ s₁ c₂ s₂) := by
   exact isMarkovKernel_gaussianPosterior (Real.sqrt_pos.2 (sub_pos.2 hv)).ne'
 
-/-- **Time-reversal disintegration of the two-time law.** Sampling from the second-level law and
-then applying `backwardKernel` reproduces the two-time law with coordinates swapped. -/
+/-- *Time-reversal disintegration of the two-time law.* Sampling from the second-level law and
+then applying {name}`backwardKernel` reproduces the two-time law with coordinates swapped. -/
 theorem compProd_backwardKernel_eq_map_swap {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] {c₁ s₁ c₂ s₂ : ℝ} (hc₁ : c₁ ≠ 0)
     (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2) :
@@ -281,9 +288,9 @@ theorem compProd_backwardKernel_eq_map_swap {μ₀ : Measure (EuclideanSpace ℝ
   rw [Real.sq_sqrt hvpos.le, bind_gaussianKernel_div μ₀ hc₁ hv.le] at h
   exact h
 
-/-- **Mean of the backward kernel.** For `c₁ ≠ 0`, `c₂ ≠ 0`, and positive transition variance
-`v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2`, the mean of `backwardKernel μ₀ c₁ s₁ c₂ s₂ y` is
-`(c₂ / c₁)⁻¹ • (y + v • noisyScore μ₀ c₂ s₂ y)`. -/
+/-- *Mean of the backward kernel.* For $`c_1 \ne 0`, $`c_2 \ne 0`, and positive transition variance
+$`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2`, the mean of {lean}`backwardKernel μ₀ c₁ s₁ c₂ s₂ y` is
+$`(c_2 / c_1)^{-1} \cdot (y + v \cdot \operatorname{noisyScore}(\mu_0, c_2, s_2, y))`. -/
 theorem integral_id_backwardKernel {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] [NeZero μ₀] {c₁ s₁ c₂ s₂ : ℝ}
     (hc₁ : c₁ ≠ 0) (hc₂ : c₂ ≠ 0) (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2)
@@ -307,11 +314,12 @@ theorem integral_id_backwardKernel {μ₀ : Measure (EuclideanSpace ℝ ι)}
     rw [h1, add_sub_cancel]
   rw [← h2, inv_smul_smul₀ hm]
 
-/-- **Covariance of the backward kernel.** For `c₁ ≠ 0`, `c₂ ≠ 0`, and nonnegative transition
-variance `v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2`, the covariance operator of
-`backwardKernel μ₀ c₁ s₁ c₂ s₂ y` is `(v / m ^ 2) • (1 + v • fderiv ℝ (noisyScore μ₀ c₂ s₂) y)`,
-where `m = c₂ / c₁`. At `v = 0` both sides vanish (`backwardKernel` is zero in positive dimension
-and `EuclideanSpace ℝ ι` is a point when `ι` is empty). -/
+/-- *Covariance of the backward kernel.* For $`c_1 \ne 0`, $`c_2 \ne 0`, and nonnegative transition
+variance $`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2`, the covariance operator of
+{lean}`backwardKernel μ₀ c₁ s₁ c₂ s₂ y` is
+$`(v / m^2) \cdot (1 + v \cdot \operatorname{fderiv}(\mathbb{R}, \operatorname{noisyScore}(\mu_0, c_2, s_2), y))`,
+where $`m = c_2 / c_1`. At $`v = 0` both sides vanish ({name}`backwardKernel` is zero in positive
+dimension and {lean}`EuclideanSpace ℝ ι` is a point when {lean}`ι` is empty). -/
 theorem integral_rankOne_sub_backwardKernel {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] [NeZero μ₀] {c₁ s₁ c₂ s₂ : ℝ}
     (hc₁ : c₁ ≠ 0) (hc₂ : c₂ ≠ 0) (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 ≤ s₂ ^ 2)
@@ -354,11 +362,11 @@ theorem integral_rankOne_sub_backwardKernel {μ₀ : Measure (EuclideanSpace ℝ
     · have : IsEmpty ι := not_nonempty_iff.1 hι
       simp [sub_eq_zero.2 (Subsingleton.elim _ _)]
 
-/-- **The backward kernel is a tilted Gaussian.** For `c₁ ≠ 0`, `c₂ ≠ 0`, `s₁ ≠ 0` and positive
-transition variance `v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2`, the backward kernel at `y` is the
-Gaussian law `N((c₂ / c₁)⁻¹ • y, (v / (c₂ / c₁) ^ 2) • 1)` tilted by the logarithm of the
-smoothed density `p₁ = smoothedDensity μ₀ c₁ s₁` at the first level, that is, the law with
-density proportional to `p₁` against that Gaussian. -/
+/-- *The backward kernel is a tilted Gaussian.* For $`c_1 \ne 0`, $`c_2 \ne 0`, $`s_1 \ne 0` and
+positive transition variance $`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2`, the backward kernel at
+{lean}`y` is the Gaussian law $`N((c_2 / c_1)^{-1} \cdot y, (v / (c_2 / c_1)^2) \cdot 1)` tilted by
+the logarithm of the smoothed density $`p_1 = \operatorname{smoothedDensity}(\mu_0, c_1, s_1)` at
+the first level, that is, the law with density proportional to $`p_1` against that Gaussian. -/
 theorem backwardKernel_eq_tilted {μ₀ : Measure (EuclideanSpace ℝ ι)}
     [IsFiniteMeasure μ₀] [NeZero μ₀] {c₁ s₁ c₂ s₂ : ℝ} (hc₁ : c₁ ≠ 0) (hc₂ : c₂ ≠ 0)
     (hs₁ : s₁ ≠ 0) (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2) (y : EuclideanSpace ℝ ι) :
@@ -393,10 +401,10 @@ theorem backwardKernel_eq_tilted {μ₀ : Measure (EuclideanSpace ℝ ι)}
     exact (isMarkovKernel_backwardKernel hv).isProbabilityMeasure y
   rw [hB, Measure.tilted_eq_withDensity_of_isProbabilityMeasure (c := K) (by fun_prop)]
 
-/-- **Averaged second moment of the backward kernel.** For `c₁ ≠ 0`, `c₂ ≠ 0` and positive
-transition variance `v = s₂ ^ 2 - (c₂ / c₁) ^ 2 * s₁ ^ 2`, the mean squared distance of the
-backward kernel at `y` to `(c₂ / c₁)⁻¹ • y`, averaged over the second-level law, is
-`d v / (c₂ / c₁) ^ 2` times the mass of `μ₀`, where `d` is the dimension. -/
+/-- *Averaged second moment of the backward kernel.* For $`c_1 \ne 0`, $`c_2 \ne 0` and positive
+transition variance $`v = s_2^2 - (c_2 / c_1)^2 \cdot s_1^2`, the mean squared distance of the
+backward kernel at $`y` to $`(c_2 / c_1)^{-1} \cdot y`, averaged over the second-level law, is
+$`d v / (c_2 / c_1)^2` times the mass of {lean}`μ₀`, where $`d` is the dimension. -/
 theorem lintegral_lintegral_enorm_sub_smul_sq_backwardKernel
     {μ₀ : Measure (EuclideanSpace ℝ ι)} [IsFiniteMeasure μ₀] {c₁ s₁ c₂ s₂ : ℝ} (hc₁ : c₁ ≠ 0)
     (hc₂ : c₂ ≠ 0) (hv : (c₂ / c₁) ^ 2 * s₁ ^ 2 < s₂ ^ 2) :

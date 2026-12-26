@@ -10,6 +10,8 @@ public import TauCeti.Probability.RandomMeasure.Independence
 import TauCeti.MeasureTheory.Measure.BooleanPartition
 import Mathlib.Probability.Independence.InfinitePi
 
+set_option doc.verso true
+
 /-!
 # Independent restrictions of Poisson random measures
 
@@ -22,11 +24,11 @@ No local finiteness, atomlessness, or topological structure on the state space i
 Finite Boolean partitions reduce overlapping evaluation vectors within each restriction
 to disjoint counts. The evaluation criterion for random-measure independence extends this
 to the Giry sigma-field. The Boolean-partition reconstruction is shared with the
-law-determination proof in `TauCeti/Probability/RandomMeasure/Law.lean`.
+law-determination proof in {module -checked}`TauCeti.Probability.RandomMeasure.Law`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 3 and 5.
 -/
 
@@ -106,8 +108,8 @@ theorem IsPoissonRandomMeasure.iIndepFun_restrict (h : IsPoissonRandomMeasure P 
   funext i ω a
   exact (hrec (N ω) i a).symm
 
-/-- Projecting restrictions of a Poisson random measure on `X × E` to any pairwise-disjoint
-measurable family onto `X` gives mutually independent random measures for the full evaluation
+/-- Projecting restrictions of a Poisson random measure on $`X \times E` to any pairwise-disjoint
+measurable family onto {lean}`X` gives mutually independent random measures for the full evaluation
 sigma-field. -/
 theorem IsPoissonRandomMeasure.iIndepFun_map_fst_restrict
     {E : Type*} [MeasurableSpace E] {M : Ω → Measure (X × E)}

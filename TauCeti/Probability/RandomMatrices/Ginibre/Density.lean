@@ -8,23 +8,26 @@ module
 public import TauCeti.Probability.RandomMatrices.Ginibre.Basic
 public import TauCeti.MeasureTheory.Measure.Lebesgue.Matrix
 
+set_option doc.verso true
+
 /-!
 # The complex Ginibre density
 
 The complex Ginibre law has planar product density
-`π^(-m*n) exp(-∑ i j, ‖X i j‖²)`. The dimensions here are arbitrary natural numbers: when
-one dimension is zero, the matrix space has one point and the density is one.
+$`\pi^{-mn} \exp\left(-\sum_{i,j} \|X_{ij}\|^2\right)`. The dimensions here are arbitrary natural
+numbers: when one dimension is zero, the matrix space has one point and the density is one.
 
-The vectorization bridges in `Ginibre.Basic` identify the law with the centered
-identity-covariance proper complex Gaussian. Here this gives the explicit density and its
-normalization, absolute continuity for the rank results, and `HasPDF` and `pdf` identities for
-random matrices with the prescribed law.
+The vectorization bridges in {module}`TauCeti.Probability.RandomMatrices.Ginibre.Basic` identify the
+law with the centered identity-covariance proper complex Gaussian. Here this gives the explicit
+density and its normalization, absolute continuity for the rank results, and
+{name}`MeasureTheory.HasPDF` and {name}`MeasureTheory.pdf` identities for random matrices with the
+prescribed law.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §4.1.1.
-* T. Tao, *Topics in Random Matrix Theory*, AMS, 2012, §2.6.
+* T. Tao, _Topics in Random Matrix Theory_, AMS, 2012, §2.6.
 -/
 
 public section
@@ -83,7 +86,7 @@ theorem ginibreComplexPDFReal_pos (m n : ℕ) (X : Matrix (Fin m) (Fin n) ℂ) :
   rw [ginibreComplexPDFReal_def]
   positivity
 
-/-- Applying `ENNReal.toReal` to the extended density recovers the real-valued density. -/
+/-- Applying {name}`ENNReal.toReal` to the extended density recovers the real-valued density. -/
 @[simp]
 theorem toReal_ginibreComplexPDF (m n : ℕ) (X : Matrix (Fin m) (Fin n) ℂ) :
     (ginibreComplexPDF m n X).toReal = ginibreComplexPDFReal m n X := by
@@ -96,7 +99,7 @@ theorem measurable_ginibreComplexPDFReal (m n : ℕ) :
   unfold ginibreComplexPDFReal
   fun_prop
 
-/-- The real-valued Ginibre density depends only on the real trace of `X * Xᴴ`. -/
+/-- The real-valued Ginibre density depends only on the real trace of {lean}`X * Xᴴ`. -/
 theorem ginibreComplexPDFReal_eq_exp_neg_trace (m n : ℕ) (X : Matrix (Fin m) (Fin n) ℂ) :
     ginibreComplexPDFReal m n X =
       Real.exp (-(X * Xᴴ).trace.re) / Real.pi ^ (m * n) := by
@@ -105,7 +108,7 @@ theorem ginibreComplexPDFReal_eq_exp_neg_trace (m n : ℕ) (X : Matrix (Fin m) (
   simp only [RCLike.re_to_complex] at h
   rw [h]
 
-/-- The extended Ginibre density depends only on the real trace of `X * Xᴴ`. -/
+/-- The extended Ginibre density depends only on the real trace of {lean}`X * Xᴴ`. -/
 theorem ginibreComplexPDF_eq_exp_neg_trace (m n : ℕ) (X : Matrix (Fin m) (Fin n) ℂ) :
     ginibreComplexPDF m n X =
       ENNReal.ofReal (Real.exp (-(X * Xᴴ).trace.re) / Real.pi ^ (m * n)) := by
@@ -135,7 +138,7 @@ theorem measurable_ginibreComplexPDF (m n : ℕ) : Measurable (ginibreComplexPDF
   unfold ginibreComplexPDF
   exact (measurable_ginibreComplexPDFReal m n).ennreal_ofReal
 
-/-- The complex Ginibre law has density `π^(-m*n) exp(-∑ i j, ‖X i j‖²)`. -/
+/-- The complex Ginibre law has density $`\pi^{-mn} \exp\left(-\sum_{i,j} \|X_{ij}\|^2\right)`. -/
 theorem ginibreComplex_eq_withDensity (m n : ℕ) :
     ginibreComplex m n = volume.withDensity (ginibreComplexPDF m n) := by
   let e := (MeasurableEquiv.curry (Fin m) (Fin n) ℂ).trans

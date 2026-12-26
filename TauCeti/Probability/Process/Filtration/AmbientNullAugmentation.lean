@@ -7,27 +7,31 @@ module
 
 public import TauCeti.Probability.Process.Filtration.NullAugmentation
 public import Mathlib.Probability.Process.Adapted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Null augmentation without completing the ambient space
 
-`MeasureTheory.Filtration.ambientNullAugmentation` adjoins the ambient-measurable null
+{forward}`MeasureTheory.Filtration.ambientNullAugmentation` adjoins the ambient-measurable null
 sets to a filtration, while retaining the original ambient measurable space and measure.
 An event belongs to the augmented filtration exactly when it is ambient-measurable and
 agrees almost everywhere with an event of the original filtration. This is the least
 filtration containing the original information and all ambient-measurable null events.
 
-Unlike `Filtration.nullAugment`, this construction does not adjoin nonmeasurable subsets
-of null sets. Completing its sigma-algebras afterwards recovers `Filtration.nullAugment`.
-Equivalent measures give the same augmentation. Ambient-measurable versions of adapted
-processes become adapted after this augmentation; no path regularity is needed for that
-fixed-time assertion. On a first-countable linearly ordered time axis with the order topology,
-original-space null augmentation commutes with right-continuation
-(`MeasureTheory.Filtration.rightCont_ambientNullAugmentation`).
+Unlike {name (full := MeasureTheory.Filtration.nullAugment)}`Filtration.nullAugment`, this
+construction does not adjoin nonmeasurable subsets of null sets. Completing its sigma-algebras
+afterwards recovers {name (full := MeasureTheory.Filtration.nullAugment)}`Filtration.nullAugment`.
+Equivalent measures give the same augmentation. Ambient-measurable versions of adapted processes
+become adapted after this augmentation; no path regularity is needed for that fixed-time assertion.
+On a first-countable linearly ordered time axis with the order topology, original-space null
+augmentation commutes with right-continuation
+({forward}`MeasureTheory.Filtration.rightCont_ambientNullAugmentation`).
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §2.7.A.
 -/
 
@@ -40,13 +44,13 @@ namespace MeasureTheory.Filtration
 
 variable {Ω ι : Type*} {m : MeasurableSpace Ω} [Preorder ι]
 
-/-- Adjoin every ambient-measurable null event at every time, without changing the
-ambient measurable space. This is the closure operator on filtrations whose closed elements
-are the filtrations already containing every ambient-measurable `P`-null event
-(`MeasureTheory.Filtration.isClosed_ambientNullAugmentation_iff`), so inflation, minimality,
-monotonicity and idempotence are `ClosureOperator.le_closure`,
-`ClosureOperator.IsClosed.closure_le_iff`, `ClosureOperator.monotone` and
-`ClosureOperator.idempotent`. -/
+/-- Adjoin every ambient-measurable null event at every time, without changing the ambient
+measurable space. This is the closure operator on filtrations whose closed elements are the
+filtrations already containing every ambient-measurable {lean}`P`-null event
+({forward}`MeasureTheory.Filtration.isClosed_ambientNullAugmentation_iff`), so inflation,
+minimality, monotonicity and idempotence are {name}`ClosureOperator.le_closure`,
+{name}`ClosureOperator.IsClosed.closure_le_iff`, {name}`ClosureOperator.monotone` and
+{name}`ClosureOperator.idempotent`. -/
 noncomputable def ambientNullAugmentation (P : Measure Ω) : ClosureOperator (Filtration ι m) :=
   .ofPred
     (fun ℱ ↦
@@ -70,8 +74,8 @@ theorem ambientNullAugmentation_apply (P : Measure Ω) (ℱ : Filtration ι m) (
     ambientNullAugmentation P ℱ i = m ⊓ ℱ.nullAugment P i :=
   (rfl)
 
-/-- The filtrations fixed by `ambientNullAugmentation P` are those already containing every
-ambient-measurable `P`-null event. -/
+/-- The filtrations fixed by {lean}`ambientNullAugmentation (ι := ι) P` are those already containing
+every ambient-measurable {lean}`P`-null event. -/
 theorem isClosed_ambientNullAugmentation_iff (P : Measure Ω) (𝒢 : Filtration ι m) :
     (ambientNullAugmentation P).IsClosed 𝒢 ↔
       ∀ i (s : Set Ω), MeasurableSet s → P s = 0 → MeasurableSet[𝒢 i] s :=
@@ -139,7 +143,7 @@ end MeasureTheory.Filtration
 namespace MeasureTheory.Filtration
 
 /-- At every time of a partially ordered index set, the right-continuation of the original-space
-null augmentation is the ambient-measurable part of `(ℱ.nullAugment P).rightCont`. -/
+null augmentation is the ambient-measurable part of {lean}`(ℱ.nullAugment P).rightCont`. -/
 theorem rightCont_ambientNullAugmentation_apply_eq_inf {Ω ι : Type*} {m : MeasurableSpace Ω}
     [PartialOrder ι] (ℱ : Filtration ι m) (P : Measure Ω) (i : ι) :
     (ambientNullAugmentation P ℱ).rightCont i = m ⊓ (ℱ.nullAugment P).rightCont i := by
@@ -159,8 +163,8 @@ theorem rightCont_ambientNullAugmentation_apply_eq_inf {Ω ι : Type*} {m : Meas
 
 /-- On a first-countable linearly ordered time axis with the order topology, original-space null
 augmentation commutes with right-continuation (via
-`MeasureTheory.Filtration.rightCont_nullAugment_apply`). Neither density nor absence of a maximum
-time is required. -/
+{name}`MeasureTheory.Filtration.rightCont_nullAugment_apply`). Neither density nor absence of a
+maximum time is required. -/
 theorem rightCont_ambientNullAugmentation {Ω ι : Type*} {m : MeasurableSpace Ω}
     [LinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [FirstCountableTopology ι]
     (ℱ : Filtration ι m) (P : Measure Ω) :
@@ -178,8 +182,8 @@ instance isRightContinuous_ambientNullAugmentation {Ω ι : Type*} {m : Measurab
     (ambientNullAugmentation P ℱ).IsRightContinuous :=
   ⟨by rw [rightCont_ambientNullAugmentation, IsRightContinuous.eq]⟩
 
-/-- If every event of `ℱ.rightCont i` agrees `P`-almost everywhere with an event of `ℱ i`, then
-`ℱ.rightCont` is contained in `ambientNullAugmentation P ℱ`. -/
+/-- If every event of {lean}`ℱ.rightCont i` agrees {lean}`P`-almost everywhere with an event of
+{lean}`ℱ i`, then {lean}`ℱ.rightCont` is contained in {lean}`ambientNullAugmentation P ℱ`. -/
 theorem rightCont_le_ambientNullAugmentation_of_rightCont_le_nullAugment
     {Ω ι : Type*} {m : MeasurableSpace Ω} [PartialOrder ι]
     {ℱ : Filtration ι m} {P : Measure Ω} (h : ∀ i, ℱ.rightCont i ≤ ℱ.nullAugment P i) :
@@ -187,8 +191,8 @@ theorem rightCont_le_ambientNullAugmentation_of_rightCont_le_nullAugment
   fun i ↦ le_inf (ℱ.rightCont.le i) (h i)
 
 /-- On a first-countable linearly ordered time axis with the order topology, if every event of
-`ℱ.rightCont i` agrees `P`-almost everywhere with an event of `ℱ i`, then
-`ambientNullAugmentation P ℱ` is right-continuous. -/
+{lean}`ℱ.rightCont` at time $`i` agrees {lean}`P`-almost everywhere with an event of
+$`\mathcal{F} i`, then {lean}`ambientNullAugmentation P ℱ` is right-continuous. -/
 theorem isRightContinuous_ambientNullAugmentation_of_rightCont_le_nullAugment
     {Ω ι : Type*} {m : MeasurableSpace Ω} [LinearOrder ι] [TopologicalSpace ι]
     [OrderTopology ι] [FirstCountableTopology ι] {ℱ : Filtration ι m} {P : Measure Ω}

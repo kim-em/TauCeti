@@ -12,15 +12,17 @@ import Mathlib.Topology.Order.Compact
 import Mathlib.Topology.Instances.NNReal.Lemmas
 import TauCeti.Topology.Order.LeftRight
 
+set_option doc.verso true
+
 /-!
 # Countable descriptions of open-set and level hits
 
 For any right-continuous path on a conditionally complete, densely ordered linear order with the
-order topology, the first hit of an open set from any starting time `a` can be computed using any
+order topology, the first hit of an open set from any starting time $`a` can be computed using any
 dense cofinal family of sampling times (in particular, any dense family when there is no top
 element; when a maximum element exists, a dense family is cofinal precisely when it contains that
 maximum). When the time axis is also second-countable, a countable dense cofinal family exists for
-any starting time `a`, making open-set hitting times ambient-measurable for everywhere
+any starting time $`a`, making open-set hitting times ambient-measurable for everywhere
 right-continuous processes and almost-everywhere measurable under almost-sure right-continuity.
 
 For a continuous real path on nonnegative time, the first hit of a closed upper level is the
@@ -41,7 +43,7 @@ measurable for almost-surely continuous ones.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §§2 and 5.
 -/
 
@@ -70,10 +72,10 @@ end MeasureTheory
 namespace IsRightContinuous
 
 open scoped Classical in
-/-- Hits of an open set from a starting time `a` by a right-continuous path on a conditionally
+/-- Hits of an open set from a starting time {lean}`a` by a right-continuous path on a conditionally
 complete, densely ordered linear order can be computed from any dense, cofinal family of sampling
-times. Cofinality is necessary when the time axis has a maximum element `m`, since right-continuity
-at `m` is vacuous and a hit occurring only at `m` would otherwise be missed. -/
+times. Cofinality is necessary when the time axis has a maximum element $`m`, since right-continuity
+at $`m` is vacuous and a hit occurring only at $`m` would otherwise be missed. -/
 theorem hittingAfter_eq_iInf_of_isOpen_of_isCofinal {ι Ω E κ : Type*}
     [ConditionallyCompleteLinearOrder ι] [TopologicalSpace ι] [OrderTopology ι] [DenselyOrdered ι]
     [TopologicalSpace E] {X : ι → Ω → E} {ω : Ω} (hf : IsRightContinuous (fun t ↦ X t ω))
@@ -124,10 +126,11 @@ theorem hittingAfter_eq_iInf_of_isOpen_of_isCofinal {ι Ω E κ : Type*}
       exact (hle hak hUk).trans_lt (WithTop.coe_lt_coe.2 hkv)
 
 open scoped Classical in
-/-- Hits of an open set from a starting time `a` by a right-continuous path on a conditionally
-complete, densely ordered linear order without maximum element can be computed from any dense
-family of sampling times. In particular, a countable dense family suffices. See
-`hittingAfter_eq_iInf_of_isOpen_of_isCofinal` for the general version without `[NoMaxOrder ι]`. -/
+/-- Hits of an open set from a starting time {lean}`a` by a right-continuous path on a conditionally
+complete, densely ordered linear order without maximum element can be computed from any dense family
+of sampling times. In particular, a countable dense family suffices. See
+{name}`hittingAfter_eq_iInf_of_isOpen_of_isCofinal` for the general version without
+{lean}`[NoMaxOrder ι]`. -/
 theorem hittingAfter_eq_iInf_of_isOpen {ι Ω E κ : Type*} [ConditionallyCompleteLinearOrder ι]
     [TopologicalSpace ι] [OrderTopology ι] [DenselyOrdered ι] [NoMaxOrder ι] [TopologicalSpace E]
     {X : ι → Ω → E} {ω : Ω} (hf : IsRightContinuous (fun t ↦ X t ω)) {U : Set E}
@@ -139,8 +142,8 @@ theorem hittingAfter_eq_iInf_of_isOpen {ι Ω E κ : Type*} [ConditionallyComple
 end IsRightContinuous
 
 open scoped Classical in
-/-- Hits of an open set from starting time `a` by a continuous path can be computed from any
-dense family of sampling times in `Set.Ici a`, without assuming `[DenselyOrdered ι]`. -/
+/-- Hits of an open set from starting time {lean}`a` by a continuous path can be computed from any
+dense family of sampling times in {lean}`Set.Ici a`, without assuming {lean}`[DenselyOrdered ι]`. -/
 theorem Continuous.hittingAfter_eq_iInf_Ici_of_isOpen {ι Ω E κ : Type*}
     [ConditionallyCompleteLinearOrder ι] [TopologicalSpace ι] [OrderTopology ι]
     [TopologicalSpace E] {Y : ι → Ω → E} {ω : Ω} (hf : Continuous (Y · ω)) {U : Set E}
@@ -170,8 +173,8 @@ theorem Continuous.hittingAfter_eq_iInf_Ici_of_isOpen {ι Ω E κ : Type*}
       exact (ciInf_le hbdd k).trans_lt (by simp only [ite_eq_left hkU, WithTop.coe_lt_coe, hkc])
 
 open scoped Classical in
-/-- Hits of an open set from `⊥` by a continuous path can be computed from any dense family of
-sampling times, without assuming `[DenselyOrdered ι]`. -/
+/-- Hits of an open set from {lean}`(⊥ : ι)` by a continuous path can be computed from any dense
+family of sampling times, without assuming {lean}`[DenselyOrdered ι]`. -/
 theorem Continuous.hittingAfter_eq_iInf_of_isOpen {ι Ω E κ : Type*}
     [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι] [OrderTopology ι]
     [TopologicalSpace E] {X : ι → Ω → E} {ω : Ω} (hf : Continuous (X · ω)) {U : Set E}
@@ -186,7 +189,7 @@ namespace Continuous
 
 variable {Ω : Type*} {X : ℝ≥0 → Ω → ℝ} {ω : Ω} {c : ℝ} {θ : ℕ → ℝ}
 
-/-- On every compact interval strictly before the hit of `c`, all sufficiently close lower
+/-- On every compact interval strictly before the hit of {lean}`c`, all sufficiently close lower
 levels also remain unhit throughout that interval. -/
 theorem eventually_lt_hittingAfter_Ici (hf : Continuous (fun t ↦ X t ω))
     (hθ : Tendsto θ atTop (𝓝 c)) {t : ℝ≥0}
@@ -247,9 +250,9 @@ variable {ι Ω E : Type*} [ConditionallyCompleteLinearOrder ι] [TopologicalSpa
   [OrderTopology ι] [SecondCountableTopology ι] [DenselyOrdered ι] {mΩ : MeasurableSpace Ω}
   [TopologicalSpace E] [MeasurableSpace E] [OpensMeasurableSpace E] {X : ι → Ω → E}
 
-/-- For any open target `U` and starting time `a`, there is an ambient-measurable representative
-which agrees with the native hitting time `Function.hittingAfter (X · ω) U a` on every
-right-continuous path. -/
+/-- For any open target {lean}`U` and starting time {lean}`a`, there is an ambient-measurable
+representative which agrees with the native hitting time
+{lean}`fun ω ↦ Function.hittingAfter (X · ω) U a` on every right-continuous path. -/
 theorem exists_measurable_eq_hittingAfter_of_isOpen (hX : ∀ t, Measurable (X t))
     {U : Set E} (hU : IsOpen U) (a : ι) :
     ∃ τ : Ω → WithTop ι, Measurable τ ∧

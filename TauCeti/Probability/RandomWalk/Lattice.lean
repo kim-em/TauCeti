@@ -14,38 +14,47 @@ import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 import TauCeti.Data.Nat.Choose.Multinomial
 import TauCeti.MeasureTheory.Group.Arithmetic
 import Mathlib.Algebra.GroupWithZero.Units.Fintype
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The simple random walk on the lattice `ℤ^d`
+# The simple random walk on the lattice $`\mathbb{Z}^d`
 
-The simple random walk on `ℤ^d = Fin d → ℤ` moves at each step to one of the `2 d` neighbours
-`x ± eⱼ` of its position `x`, each with probability `(2 d)⁻¹`, where `eⱼ = Pi.single j 1`.
+The simple random walk on $`\mathbb{Z}^d = \operatorname{Fin}(d) \to \mathbb{Z}` moves at each step
+to one of the $`2 d` neighbours $`x \pm e_j` of its position $`x`, each with probability
+$`(2 d)^{-1}`, where $`e_j` = {name}`Pi.single` $`j` $`1`.
 
-* `TauCeti.Probability.latticeStepLaw d` is its step law `(2 d)⁻¹ ∑ⱼ (δ_{eⱼ} + δ_{-eⱼ})`. It is
-  the image of the uniform law on the pairs `(j, ε)` of a direction `j : Fin d` and a sign
-  `ε : ℤˣ` under `(j, ε) ↦ ε eⱼ`
-  (`TauCeti.Probability.uniformOn_univ_map_eq_latticeStepLaw`), and a probability measure for
-  `d ≠ 0`. For `d = 0` it is the zero measure.
-* `TauCeti.Probability.IsLatticeWalk d P ξ` says that the steps `ξ i` are independent under `P`,
-  each with law `latticeStepLaw d`. The position at time `n` is `partialSum ξ n`.
+* {forward_lean}`TauCeti.Probability.latticeStepLaw d` is its step law
+  $`(2 d)^{-1} \sum_j (\delta_{e_j} + \delta_{-e_j})`. It is the image of the uniform law on the
+  pairs $`(j, \varepsilon)` of a direction $`j : \operatorname{Fin}(d)` and a sign
+  $`\varepsilon : \mathbb{Z}^x` under $`(j, \varepsilon) \mapsto \varepsilon e_j`
+  ({forward}`TauCeti.Probability.uniformOn_univ_map_eq_latticeStepLaw`), and a probability measure
+  for $`d \ne 0`. For $`d = 0` it is the zero measure.
+* {forward}`TauCeti.Probability.IsLatticeWalk` $`d` $`P` $`\xi` says that the steps $`\xi i` are
+  independent under $`P`, each with law
+  {forward_lean (ns := TauCeti.Probability.IsLatticeWalk)}`latticeStepLaw d`. The position
+  at time $`n` is $`\operatorname{partialSum}(\xi, n)`.
 
-A path event of the first `n` steps has probability equal to the number of sequences of `n`
-direction–sign pairs realising it, divided by `(2 d)ⁿ`
-(`TauCeti.Probability.IsLatticeWalk.measure_steps_mem_eq_card`). A closed path takes as many steps
-`+eⱼ` as steps `-eⱼ` along each axis `j`, so it has even length; if it takes `mⱼ` steps each way
-along the axis `j`, where `∑ⱼ mⱼ = n`, then there are `(2n)! / ∏ⱼ (mⱼ!)²` such paths of length
-`2n`, which is `centralBinom n * multinomial(m)²`
-(`TauCeti.Probability.card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum`). Hence
-the return probabilities are `P(S₂ₙ₊₁ = 0) = 0` and
-`P(S₂ₙ = 0) = (2 d)⁻²ⁿ centralBinom n ∑_{m₁ + ⋯ + m_d = n} multinomial(m)²`, by
-`TauCeti.Probability.IsLatticeWalk.measure_partialSum_two_mul_eq_zero_eq_centralBinom_mul_sum_div`;
-these are the terms of the Green sum `∑ₙ P(Sₙ = 0)`, whose finiteness decides whether the walk is
-recurrent. For `d = 1` the coordinate of the walk is a simple random walk on `ℤ`
-(`TauCeti.Probability.IsLatticeWalk.isSimpleRandomWalk_eval_zero`).
+A path event of the first $`n` steps has probability equal to the number of sequences of $`n`
+direction–sign pairs realising it, divided by $`(2 d)^n`
+({forward}`TauCeti.Probability.IsLatticeWalk.measure_steps_mem_eq_card`). A closed path takes as
+many steps $`+e_j` as steps $`-e_j` along each axis $`j`, so it has even length; if it takes $`m_j`
+steps each way along the axis $`j`, where $`\sum_j m_j = n`, then there are
+$`(2n)! / \prod_j (m_j!)^2` such paths of length $`2n`, which is
+$`\operatorname{centralBinom}(n) \cdot \operatorname{multinomial}(m)^2`
+({forward}`TauCeti.Probability.card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum`).
+Hence the return probabilities are $`P(S_{2n+1} = 0) = 0` and
+$`P(S_{2n} = 0) = (2 d)^{-2n} \operatorname{centralBinom}(n) \sum_{m_1 + \cdots + m_d = n} \operatorname{multinomial}(m)^2`,
+by
+{forward}`TauCeti.Probability.IsLatticeWalk.measure_partialSum_two_mul_eq_zero_eq_centralBinom_mul_sum_div`;
+these are the terms of the Green sum $`\sum_n P(S_n = 0)`, whose finiteness decides whether the walk
+is recurrent. For $`d = 1` the coordinate of the walk is a simple random walk on $`\mathbb{Z}`
+({forward}`TauCeti.Probability.IsLatticeWalk.isSimpleRandomWalk_eval_zero`).
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press,
   2019, proof of Theorem 5.4.4, pp. 289–290.
 -/
 
@@ -58,24 +67,27 @@ namespace TauCeti.Probability
 
 section StepLaw
 
-/-- The step law of the simple random walk on `ℤ^d`: mass `(2 d)⁻¹` at each of the `2 d` unit
-vectors `± eⱼ`, where `eⱼ = Pi.single j 1`. For `d = 0` it is the zero measure. -/
+/-- The step law of the simple random walk on $`\mathbb{Z}^d`: mass $`(2 d)^{-1}` at each of the
+$`2 d` unit vectors $`\pm e_j`, where $`e_j` = {name}`Pi.single` $`j` $`1`. For $`d = 0` it is the
+zero measure. -/
 noncomputable def latticeStepLaw (d : ℕ) : Measure (Fin d → ℤ) :=
   (2 * d : ℝ≥0∞)⁻¹ • ∑ j, (Measure.dirac (Pi.single j 1) + Measure.dirac (-Pi.single j 1))
 
-/-- The defining formula `(2 d)⁻¹ ∑ⱼ (δ_{eⱼ} + δ_{-eⱼ})` of the lattice step law. -/
+/-- The defining formula $`(2 d)^{-1} \sum_j (\delta_{e_j} + \delta_{-e_j})` of the lattice step
+law. -/
 theorem latticeStepLaw_def (d : ℕ) :
     latticeStepLaw d =
       (2 * d : ℝ≥0∞)⁻¹ • ∑ j, (Measure.dirac (Pi.single j 1) + Measure.dirac (-Pi.single j 1)) :=
   (rfl)
 
-/-- In dimension zero the lattice step law is the zero measure: the factor `0⁻¹ = ∞` multiplies
-an empty sum. -/
+/-- In dimension zero the lattice step law is the zero measure: the factor $`0^{-1} = \infty`
+multiplies an empty sum. -/
 @[simp] theorem latticeStepLaw_zero : latticeStepLaw 0 = 0 := by
   simp [latticeStepLaw]
 
-/-- The lattice step law is the image of the uniform law on the pairs `(j, ε)` of a direction
-`j : Fin d` and a sign `ε : ℤˣ` under `(j, ε) ↦ ε eⱼ`. -/
+/-- The lattice step law is the image of the uniform law on the pairs $`(j, \varepsilon)` of a
+direction $`j : \operatorname{Fin}(d)` and a sign $`\varepsilon : \mathbb{Z}^x` under
+$`(j, \varepsilon) \mapsto \varepsilon e_j`. -/
 theorem uniformOn_univ_map_eq_latticeStepLaw (d : ℕ) :
     (uniformOn (Set.univ : Set (Fin d × ℤˣ))).map (fun c ↦ Pi.single c.1 (c.2 : ℤ)) =
       latticeStepLaw d := by
@@ -90,8 +102,8 @@ theorem uniformOn_univ_map_eq_latticeStepLaw (d : ℕ) :
   · simp [Fintype.card_units_int, mul_comm]
   · simp [UnitsInt.univ, Pi.single_neg]
 
-/-- A point has mass `(2 d)⁻¹` under the lattice step law if it is one of the unit vectors
-`± eⱼ`, and mass zero otherwise. -/
+/-- A point has mass $`(2 d)^{-1}` under the lattice step law if it is one of the unit vectors
+$`\pm e_j`, and mass zero otherwise. -/
 @[simp] theorem latticeStepLaw_singleton {d : ℕ} (x : Fin d → ℤ) :
     latticeStepLaw d {x} =
       if ∃ j, x = Pi.single j 1 ∨ x = -Pi.single j 1 then (2 * d : ℝ≥0∞)⁻¹ else 0 := by
@@ -115,7 +127,7 @@ theorem uniformOn_univ_map_eq_latticeStepLaw (d : ℕ) :
     · exact hx ⟨j, Or.inl rfl⟩
     · exact hx ⟨j, Or.inr (by simp [Pi.single_neg])⟩
 
-/-- For `d ≠ 0` the lattice step law is a probability measure. -/
+/-- For $`d \ne 0` the lattice step law is a probability measure. -/
 instance isProbabilityMeasure_latticeStepLaw (d : ℕ) [NeZero d] :
     IsProbabilityMeasure (latticeStepLaw d) := by
   have : Nonempty (Fin d × ℤˣ) := ⟨(0, 1)⟩
@@ -148,8 +160,8 @@ section ClosedPaths
 
 variable {d N : ℕ}
 
-/-- Coordinate `j` of the step `ε eₖ` is `1` if it is the step `+eⱼ`, `-1` if it is the step
-`-eⱼ`, and `0` otherwise. -/
+/-- Coordinate {lean}`j` of the step $`\varepsilon e_k` is $`1` if it is the step $`+e_j`, $`-1` if
+it is the step $`-e_j`, and $`0` otherwise. -/
 private theorem single_apply_eq (c : Fin d × ℤˣ) (j : Fin d) :
     (Pi.single c.1 (c.2 : ℤ) : Fin d → ℤ) j =
       (if c = (j, 1) then 1 else 0) - (if c = (j, -1) then 1 else 0) := by
@@ -178,10 +190,12 @@ private theorem eq_two_mul_sum_card (w : Fin N → Fin d × ℤˣ)
   refine sum_congr rfl fun j _ ↦ ?_
   rw [UnitsInt.univ, sum_pair (by decide), ← hw j, two_mul]
 
-/-- **Closed lattice paths.** The number of closed paths of length `2 n` in `ℤ^d`, encoded as
-sequences of direction–sign pairs, is `centralBinom n * ∑ₘ multinomial(m)²` over the
-`m : Fin d → ℕ` with `∑ⱼ mⱼ = n`. The term of `m` counts the paths taking `mⱼ` steps each way
-along the axis `j`; by `Nat.multinomial_spec` it is `(2 n)! / ∏ⱼ (mⱼ!)²`. -/
+/-- *Closed lattice paths.* The number of closed paths of length $`2 n` in $`\mathbb{Z}^d`, encoded
+as sequences of direction–sign pairs, is
+$`\operatorname{centralBinom}(n) \cdot \sum_m \operatorname{multinomial}(m)^2` over the
+$`m : \operatorname{Fin}(d) \to \mathbb{N}` with $`\sum_j m_j = n`. The term of $`m` counts the
+paths taking $`m_j` steps each way along the axis $`j`; by {name}`Nat.multinomial_spec` it is
+$`(2 n)! / \prod_j (m_j!)^2`. -/
 theorem card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum (n : ℕ) :
     #{w : Fin (2 * n) → Fin d × ℤˣ | ∑ i, (Pi.single (w i).1 ((w i).2 : ℤ) : Fin d → ℤ) = 0} =
       n.centralBinom * ∑ m ∈ (univ : Finset (Fin d)).piAntidiag n, Nat.multinomial univ m ^ 2 := by
@@ -213,7 +227,7 @@ theorem card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum (n : ℕ)
     Nat.multinomial_univ_comp_fst]
   simp [htot, hsum, hc, Fintype.card_units_int]
 
-/-- A closed lattice path has even length: there are no closed paths of length `2 n + 1`. -/
+/-- A closed lattice path has even length: there are no closed paths of length $`2 n + 1`. -/
 theorem card_filter_sum_single_eq_zero_two_mul_add_one (n : ℕ) :
     #{w : Fin (2 * n + 1) → Fin d × ℤˣ |
       ∑ i, (Pi.single (w i).1 ((w i).2 : ℤ) : Fin d → ℤ) = 0} = 0 := by
@@ -224,8 +238,8 @@ theorem card_filter_sum_single_eq_zero_two_mul_add_one (n : ℕ) :
 
 end ClosedPaths
 
-/-- The steps `ξ` in `ℤ^d` drive a simple random walk on the lattice under `P` if they are
-mutually independent and each has law `latticeStepLaw d`. -/
+/-- The steps {lean}`ξ` in $`\mathbb{Z}^d` drive a simple random walk on the lattice under {lean}`P`
+if they are mutually independent and each has law {lean}`latticeStepLaw d`. -/
 structure IsLatticeWalk (d : ℕ) {Ω : Type*} [MeasurableSpace Ω] (P : Measure Ω)
     (ξ : ℕ → Ω → Fin d → ℤ) : Prop where
   hasLaw : ∀ i, HasLaw (ξ i) (latticeStepLaw d) P
@@ -235,8 +249,8 @@ namespace IsLatticeWalk
 
 variable {d : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : ℕ → Ω → Fin d → ℤ}
 
-/-- Under `P`, the first `n` steps of a lattice walk form an almost everywhere measurable vector
-with law `Measure.pi (fun _ : Fin n ↦ latticeStepLaw d)`. -/
+/-- Under {lean}`P`, the first {lean}`n` steps of a lattice walk form an almost everywhere
+measurable vector with law {lean}`Measure.pi (fun _ : Fin n ↦ latticeStepLaw d)`. -/
 theorem hasLaw_steps_fin (h : IsLatticeWalk d P ξ) (n : ℕ) :
     HasLaw (fun ω (i : Fin n) ↦ ξ i ω) (Measure.pi (fun _ : Fin n ↦ latticeStepLaw d)) P :=
   (h.indep.precomp Fin.val_injective).hasLaw_pi fun i ↦ h.hasLaw i
@@ -247,9 +261,9 @@ theorem aemeasurable_partialSum (h : IsLatticeWalk d P ξ) (n : ℕ) :
   (aestronglyMeasurable_partialSum fun i _ ↦
     (h.hasLaw i).aemeasurable.aestronglyMeasurable).aemeasurable
 
-/-- Every event of the first `n` steps of a lattice walk has probability equal to the number of
-sequences of `n` direction–sign pairs `(j, ε)` whose steps `ε eⱼ` realise it, divided by
-`(2 d)ⁿ`. -/
+/-- Every event of the first {lean}`n` steps of a lattice walk has probability equal to the number
+of sequences of {lean}`n` direction–sign pairs $`(j, \varepsilon)` whose steps $`\varepsilon e_j`
+realise it, divided by $`(2 d)^n`. -/
 theorem measure_steps_mem_eq_card (h : IsLatticeWalk d P ξ) (n : ℕ)
     (s : Set (Fin n → Fin d → ℤ))
     [DecidablePred fun w : Fin n → Fin d × ℤˣ ↦ (fun i ↦ Pi.single (w i).1 ((w i).2 : ℤ)) ∈ s] :
@@ -261,8 +275,8 @@ theorem measure_steps_mem_eq_card (h : IsLatticeWalk d P ξ) (n : ℕ)
     Measure.count_apply_finite _ (Set.toFinite _)]
   simp [Fintype.card_units_int, mul_comm]
 
-/-- The probability that a lattice walk is at `x` at time `n` is the number of sequences of `n`
-direction–sign pairs whose steps add up to `x`, divided by `(2 d)ⁿ`. -/
+/-- The probability that a lattice walk is at {lean}`x` at time {lean}`n` is the number of sequences
+of {lean}`n` direction–sign pairs whose steps add up to {lean}`x`, divided by $`(2 d)^n`. -/
 theorem measure_partialSum_eq_card (h : IsLatticeWalk d P ξ) (n : ℕ) (x : Fin d → ℤ) :
     P {ω | partialSum ξ n ω = x} =
       #{w : Fin n → Fin d × ℤˣ | ∑ i, (Pi.single (w i).1 ((w i).2 : ℤ) : Fin d → ℤ) = x} /
@@ -274,11 +288,13 @@ theorem measure_partialSum_eq_card (h : IsLatticeWalk d P ξ) (n : ℕ) (x : Fin
   simp only [Set.mem_ofPred_eq, partialSum_apply]
   rw [Fin.sum_univ_eq_sum_range (fun i ↦ ξ i ω) n]
 
-/-- **Return probabilities of the lattice walk.** At time `2 n` the walk on `ℤ^d` is at the
-origin with probability `(2 d)⁻²ⁿ centralBinom n ∑ₘ multinomial(m)²`, the sum over the
-`m : Fin d → ℕ` with `∑ⱼ mⱼ = n`: the number of closed paths of length `2 n` counted by
-`TauCeti.Probability.card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum`, divided by
-`(2 d)²ⁿ`. -/
+/-- *Return probabilities of the lattice walk.* At time $`2 n` the walk on $`\mathbb{Z}^d` is at the
+origin with probability
+$`(2 d)^{-2n} \operatorname{centralBinom}(n) \sum_m \operatorname{multinomial}(m)^2`, the sum over
+the $`m : \operatorname{Fin}(d) \to \mathbb{N}` with $`\sum_j m_j = n`: the number of closed paths
+of length $`2 n` counted by
+{name}`TauCeti.Probability.card_filter_sum_single_eq_zero_two_mul_eq_centralBinom_mul_sum`, divided
+by $`(2 d)^{2n}`. -/
 theorem measure_partialSum_two_mul_eq_zero_eq_centralBinom_mul_sum_div (h : IsLatticeWalk d P ξ)
     (n : ℕ) :
     P {ω | partialSum ξ (2 * n) ω = 0} =
@@ -292,7 +308,7 @@ theorem measure_partialSum_two_mul_eq_zero_eq_centralBinom_mul_sum_div (h : IsLa
   rw [h.measure_partialSum_eq_card, card_filter_sum_single_eq_zero_two_mul_add_one,
     Nat.cast_zero, ENNReal.zero_div]
 
-/-- In dimension one the coordinate of a lattice walk is a simple random walk on `ℤ`. -/
+/-- In dimension one the coordinate of a lattice walk is a simple random walk on $`\mathbb{Z}`. -/
 theorem isSimpleRandomWalk_eval_zero {ξ : ℕ → Ω → Fin 1 → ℤ} (h : IsLatticeWalk 1 P ξ) :
     IsSimpleRandomWalk P fun i ω ↦ ξ i ω 0 where
   hasLaw i := HasLaw.comp ⟨Measurable.of_discrete.aemeasurable, latticeStepLaw_one_map_eval_zero⟩

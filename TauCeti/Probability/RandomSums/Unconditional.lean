@@ -9,14 +9,16 @@ public import TauCeti.Probability.Independence.Centered
 import TauCeti.Analysis.Normed.Group.InfiniteSum
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Unconditional expansions with independent centered coordinates
 
-For independent centered scalar coordinates in `Lᵖ`, ordered convergence of their vector
-coefficient sums to a specified `Lᵖ` function is equivalent to unconditional convergence.
+For independent centered scalar coordinates in $`L^p`, ordered convergence of their vector
+coefficient sums to a specified $`L^p` function is equivalent to unconditional convergence.
 The exponent may be infinity, the vector space may be incomplete, and coordinates may
 vanish. The summation uses Mathlib's elementary tensors
-`ContinuousLinearMap.toSpanSingleton` and `ContinuousLinearMap.compLp`.
+{name}`ContinuousLinearMap.toSpanSingleton` and {name}`ContinuousLinearMap.compLp`.
 
 Finite-subsum contraction makes the norms of finite sums monotone under inclusion.
 Consequently, a small ordered tail controls every finite subsum of that tail. This is the
@@ -24,7 +26,7 @@ step that allows ordered random series to be treated as unconditional coefficien
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Proposition 6.3.1 and (6.11), pp. 26–27.
 -/
 
@@ -39,7 +41,7 @@ variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] {μ : Measure Ω}
   {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- For independent centered scalar `Lᵖ` coordinates, ordered convergence to a specified
+/-- For independent centered scalar $`L^p` coordinates, ordered convergence to a specified
 limit is equivalent to unconditional convergence of their vector coefficient sums.
 This includes the exponent infinity and incomplete target spaces. -/
 theorem hasSum_compLp_toSpanSingleton_iff

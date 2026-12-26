@@ -11,40 +11,47 @@ public import Mathlib.LinearAlgebra.UnitaryGroup
 public import TauCeti.Analysis.Matrix.Frobenius.Transpose
 import TauCeti.Algebra.Order.Ring.Abs
 import TauCeti.Analysis.Matrix.GramFactorization.Uniqueness
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hilbert–Schmidt bound for matrices with `F * F.map star = c • 1`
+# The Hilbert–Schmidt bound for matrices with $`F \overline{F} = c \cdot 1`
 
-The free orthogonal quantum group `O_F^+` is defined for an invertible square matrix `F` whose
-product with its entrywise conjugate `F.map star` is a real scalar, `F * F.map star = c • 1`. Its
-fundamental representation has the cup `E(1) = ∑ᵢⱼ F_ji eᵢ ⊗ eⱼ`, of squared norm
-`∑ᵢⱼ ‖F_ij‖²`, whose zigzag is `c` times the identity. For `c ≠ 0`, the normalized cup
-`R = E / √|c|` has zigzag sign `sign(c)`, and the pair `(R, sign(c) R)` solves the conjugate
-equations. The norm product of this pair is `∑ᵢⱼ ‖F_ij‖² / |c|`, an upper bound for the intrinsic
-dimension of the fundamental representation.
+The free orthogonal quantum group $`O_F^+` is defined for an invertible square matrix $`F` whose
+product with its entrywise conjugate {name}`Matrix.map` of $`F` by {name}`star` is a real scalar,
+$`F \overline{F} = c \cdot 1`. Its fundamental representation has the cup
+$`E(1) = \sum_{ij} F_{ji} e_i \otimes e_j`, of squared norm $`\sum_{ij} \|F_{ij}\|^2`, whose zigzag
+is $`c` times the identity. For $`c \ne 0`, the normalized cup $`R = E / \sqrt{|}c|` has zigzag sign
+$`\operatorname{sign}(c)`, and the pair $`(R, \operatorname{sign}(c) R)` solves the conjugate
+equations. The norm product of this pair is $`\sum_{ij} \|F_{ij}\|^2 / |c|`, an upper bound for the
+intrinsic dimension of the fundamental representation.
 
-This file proves the arithmetic-geometric mean bound for that quantity: if `F * F.map star = c • 1`
-for an `n × n` matrix `F`, then `n |c| ≤ ∑ᵢⱼ ‖F_ij‖²`, with equality exactly when `F` is a scalar
-multiple of a unitary matrix. The proof rests on the identity
-`∑ᵢⱼ ‖F_ji - ε F_ij‖² = 2 (∑ᵢⱼ ‖F_ij‖² - ε re tr (F * F.map star))` for a sign `ε`
-(`Matrix.sum_norm_sub_mul_sq`, from `TauCeti.Analysis.Matrix.Frobenius.Transpose`):
-taking `ε = 1` for `c ≥ 0` and `ε = -1` otherwise, where `tr (F * F.map star) = n c`,
-the left side vanishes exactly when `Fᵀ = ε F`,
-which turns `F * F.map star = c • 1` into `F Fᴴ = |c| • 1`.
+This file proves the arithmetic-geometric mean bound for that quantity: if
+$`F \overline{F} = c \cdot 1` for an $`n \times n` matrix $`F`, then
+$`n |c| \le \sum_{ij} \|F_{ij}\|^2`, with equality exactly when $`F` is a scalar multiple of a
+unitary matrix. The proof rests on the identity
+$`\sum_{ij} \|F_{ji} - \varepsilon F_{ij}\|^2 = 2 \left(\sum_{ij} \|F_{ij}\|^2 - \varepsilon \operatorname{re} \operatorname{tr}(F \overline{F})\right)`
+for a sign $`\varepsilon` ({name}`Matrix.sum_norm_sub_mul_sq`, from
+{module}`TauCeti.Analysis.Matrix.Frobenius.Transpose`): taking $`\varepsilon = 1` for $`c \ge 0` and
+$`\varepsilon = -1` otherwise, where $`\operatorname{tr}(F \overline{F}) = n c`, the left side
+vanishes exactly when $`F^T = \varepsilon F`, which turns $`F \overline{F} = c \cdot 1` into
+$`F F^{H} = |c| \cdot 1`.
 
 ## Main statements
 
-* `Matrix.card_mul_abs_le_sum_norm_sq`: `n |c| ≤ ∑ᵢⱼ ‖F_ij‖²` when `F * F.map star = c • 1`.
-* `Matrix.sum_norm_sq_eq_card_mul_abs_iff`: equality holds exactly when `F` is a scalar multiple
-  of a unitary matrix. The intermediate identity `F Fᴴ = |c| • 1` from
-  `Matrix.mul_conjTranspose_eq_of_sum_norm_sq_eq` is used to establish the forward direction;
-  `Matrix.sum_norm_sq_smul_eq_card_mul_abs` proves the reverse direction.
+* {forward}`Matrix.card_mul_abs_le_sum_norm_sq`: $`n |c| \le \sum_{ij} \|F_{ij}\|^2` when
+  $`F \overline{F} = c \cdot 1`.
+* {forward}`Matrix.sum_norm_sq_eq_card_mul_abs_iff`: equality holds exactly when $`F` is a scalar
+  multiple of a unitary matrix. The intermediate identity $`F F^{H} = |c| \cdot 1` from
+  {forward}`Matrix.mul_conjTranspose_eq_of_sum_norm_sq_eq` is used to establish the forward
+  direction; {forward}`Matrix.sum_norm_sq_smul_eq_card_mul_abs` proves the reverse direction.
 
 ## References
 
-* T. Banica, *Théorie des représentations du groupe quantique compact libre O(n)*,
+* T. Banica, _Théorie des représentations du groupe quantique compact libre O(n)_,
   C. R. Acad. Sci. Paris Sér. I Math. 322 (1996), 241–244, Proposition 1 and Lemma 1.
-* S. Malacarne, *Woronowicz's Tannaka–Krein duality and free orthogonal quantum groups*,
+* S. Malacarne, _Woronowicz's Tannaka–Krein duality and free orthogonal quantum groups_,
   Math. Scand. 122 (2018), 151–160, §2 and Lemma 2.1.
 -/
 
@@ -58,14 +65,15 @@ variable {𝕜 : Type*} [RCLike 𝕜] {n : Type*} [Fintype n]
 
 variable [DecidableEq n] {c : ℝ}
 
-/-- The real part of `tr (F * F.map star)` is `c n` when `F * F.map star = c • 1`. -/
+/-- The real part of $`\operatorname{tr}(F \overline{F})` is $`c n` when
+{lean}`F * F.map star = c • 1`. -/
 private theorem re_trace_mul_map_star {F : Matrix n n 𝕜} (hF : F * F.map star = (c : 𝕜) • 1) :
     RCLike.re (F * F.map star).trace = c * Fintype.card n := by
   rw [hF, Matrix.trace_smul, Matrix.trace_one, smul_eq_mul, ← RCLike.ofReal_natCast,
     ← RCLike.ofReal_mul, RCLike.ofReal_re]
 
-/-- If `F * F.map star = c • 1` for an `n × n` matrix `F`, then `n |c|` is at most the squared
-Hilbert–Schmidt norm `∑ᵢⱼ ‖F_ij‖²` of `F`. -/
+/-- If {lean}`F * F.map star = c • 1` for an $`n \times n` matrix {lean}`F`, then $`n |c|` is at
+most the squared Hilbert–Schmidt norm $`\sum_{ij} \|F_{ij}\|^2` of {lean}`F`. -/
 theorem card_mul_abs_le_sum_norm_sq (F : Matrix n n 𝕜) (hF : F * F.map star = (c : 𝕜) • 1) :
     (Fintype.card n : ℝ) * |c| ≤ ∑ i, ∑ j, ‖F i j‖ ^ 2 := by
   have h := norm_trace_mul_le_frobenius_norm F (F.map star)
@@ -74,8 +82,8 @@ theorem card_mul_abs_le_sum_norm_sq (F : Matrix n n 𝕜) (hF : F * F.map star =
     frobenius_norm_sq_eq_sum_norm_sq] at h
   simpa only [mul_comm] using h
 
-/-- If `F * F.map star = c • 1` and the squared Hilbert–Schmidt norm of `F` is `n |c|`, then
-`F Fᴴ = |c| • 1`. -/
+/-- If {lean}`F * F.map star = c • 1` and the squared Hilbert–Schmidt norm of {lean}`F` is $`n |c|`,
+then $`F F^{H} = |c| \cdot 1`. -/
 theorem mul_conjTranspose_eq_of_sum_norm_sq_eq (F : Matrix n n 𝕜)
     (hF : F * F.map star = (c : 𝕜) • 1) (heq : ∑ i, ∑ j, ‖F i j‖ ^ 2 = Fintype.card n * |c|) :
     F * Fᴴ = ((|c| : ℝ) : 𝕜) • 1 := by
@@ -97,8 +105,8 @@ theorem mul_conjTranspose_eq_of_sum_norm_sq_eq (F : Matrix n n 𝕜)
   simp only [hbar, Matrix.mul_smul, smul_smul, ← RCLike.ofReal_mul, hεc] at h2
   rwa [← sq, hε, RCLike.ofReal_one, one_smul] at h2
 
-/-- If a scalar multiple `r • U` of a unitary matrix satisfies `F * F.map star = c • 1`, then its
-squared Hilbert–Schmidt norm is `n |c|`. -/
+/-- If a scalar multiple $`r \cdot U` of a unitary matrix satisfies $`F \overline{F} = c \cdot 1`,
+then its squared Hilbert–Schmidt norm is $`n |c|`. -/
 theorem sum_norm_sq_smul_eq_card_mul_abs {r : 𝕜} {U : Matrix n n 𝕜}
     (hU : U ∈ Matrix.unitaryGroup n 𝕜) (hF : r • U * (r • U).map star = (c : 𝕜) • 1) :
     ∑ i, ∑ j, ‖(r • U) i j‖ ^ 2 = Fintype.card n * |c| := by
@@ -119,8 +127,9 @@ theorem sum_norm_sq_smul_eq_card_mul_abs {r : 𝕜} {U : Matrix n n 𝕜}
     _ = Fintype.card n * |c| := by rw [h, mul_assoc, hn, mul_comm]
 
 open scoped ComplexOrder in
-/-- If `F * F.map star = c • 1` for an `n × n` matrix `F`, then the squared Hilbert–Schmidt norm of
-`F` equals `n |c|` exactly when `F` is a scalar multiple of a unitary matrix. -/
+/-- If {lean}`F * F.map star = c • 1` for an $`n \times n` matrix {lean}`F`, then the squared
+Hilbert–Schmidt norm of {lean}`F` equals $`n |c|` exactly when {lean}`F` is a scalar multiple of a
+unitary matrix. -/
 theorem sum_norm_sq_eq_card_mul_abs_iff (F : Matrix n n 𝕜) (hF : F * F.map star = (c : 𝕜) • 1) :
     ∑ i, ∑ j, ‖F i j‖ ^ 2 = Fintype.card n * |c| ↔
       ∃ r : 𝕜, ∃ U ∈ Matrix.unitaryGroup n 𝕜, F = r • U := by

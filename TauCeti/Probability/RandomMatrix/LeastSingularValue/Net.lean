@@ -9,40 +9,44 @@ public import Mathlib.Analysis.CStarAlgebra.Matrix
 public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Topology.MetricSpace.Cover
 import TauCeti.Probability.RandomMatrix.SmallBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Net bounds for small images of random matrices with independent rows
 
-Let `A` be a random `p × N` matrix with independent rows, `S` a set of vectors and `V` a finite
-`β`-net of `S` for the Euclidean norm. A union bound over `V` controls the probability that `A`
-maps some vector of `S` into the closed ball of radius `t`. Outside the event that the Euclidean
-operator norm of `A` exceeds `L`, such a vector has a net point mapped into the ball of radius
-`t + L β`. For each net point `u`, the single-scale bound
-`ProbabilityTheory.iIndepFun.measure_norm_toEuclideanLin_le_le` shows that `‖A u‖ ≤ t + L β` has
-probability at most `C(p, p - k) q ^ (p - k)` when `0 ≤ s`, `(t + L β) ^ 2 ≤ (k + 1) s ^ 2` and
-every row satisfies `|Aᵢ ⬝ u| ≤ s` with probability at most `q`. Hence the probability is at most
-`P(‖A‖ > L) + #V C(p, p - k) q ^ (p - k)`.
+Let $`A` be a random $`p \times N` matrix with independent rows, $`S` a set of vectors and $`V` a
+finite $`\beta`-net of $`S` for the Euclidean norm. A union bound over $`V` controls the probability
+that $`A` maps some vector of $`S` into the closed ball of radius $`t`. Outside the event that the
+Euclidean operator norm of $`A` exceeds $`L`, such a vector has a net point mapped into the ball of
+radius $`t + L \beta`. For each net point $`u`, the single-scale bound
+{name}`ProbabilityTheory.iIndepFun.measure_norm_toEuclideanLin_le_le` shows that
+$`\|A u\| \le t + L \beta` has probability at most $`C(p, p - k) q^{p - k}` when $`0 \le s`,
+$`(t + L \beta)^2 \le (k + 1) s^2` and every row satisfies $`|A_i \cdot u| \le s` with probability
+at most $`q`. Hence the probability is at most $`P(\|A\| > L) + \#V \, C(p, p - k) \, q^{p - k}`.
 
-In Tao and Vu's polynomial lower bound for the least singular value of `M + X`, with `M`
-deterministic and `X` an i.i.d. square matrix, this is the estimate that disposes of the *rich* unit
-vectors, those whose small-ball probabilities lie in a fixed range: the inverse Littlewood–Offord
-theorem supplies a small net of them, and the rows of `M + X` are anti-concentrated along each net
-point. Their net is in the sup norm, while `V` here is a net for the Euclidean norm. A sup-norm
-`β`-net in dimension `N` is a Euclidean `√N β`-net, so it enters with `√N β` in place of `β`, and
-the hypothesis becomes `(t + L √N β) ^ 2 ≤ (k + 1) s ^ 2`. The *poor* vectors are handled in
-`TauCeti.Probability.RandomMatrix.LeastSingularValue.PoorVectors`.
+In Tao and Vu's polynomial lower bound for the least singular value of $`M + X`, with $`M`
+deterministic and $`X` an i.i.d. square matrix, this is the estimate that disposes of the _rich_
+unit vectors, those whose small-ball probabilities lie in a fixed range: the inverse
+Littlewood–Offord theorem supplies a small net of them, and the rows of $`M + X` are
+anti-concentrated along each net point. Their net is in the sup norm, while $`V` here is a net for
+the Euclidean norm. A sup-norm $`\beta`-net in dimension $`N` is a Euclidean $`\sqrt{N} \beta`-net,
+so it enters with $`\sqrt{N} \beta` in place of $`\beta`, and the hypothesis becomes
+$`(t + L \sqrt{N} \beta)^2 \le (k + 1) s^2`. The _poor_ vectors are handled in
+{module -checked}`TauCeti.Probability.RandomMatrix.LeastSingularValue.PoorVectors`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_le_le`: if `V` is a
-  finite Euclidean `β`-net of `S`, `0 ≤ s` and `(t + L β) ^ 2 ≤ (k + 1) s ^ 2`, then the
-  probability that `‖A v‖ ≤ t` for some `v ∈ S` is at most
-  `P(‖A‖ > L) + #V C(p, p - k) q ^ (p - k)`, where `q` bounds the probabilities that
-  `|Aᵢ ⬝ u| ≤ s` for the points `u` of `V`.
+* {forward}`ProbabilityTheory.iIndepFun.measure_exists_mem_norm_toEuclideanLin_le_le`: if $`V` is a
+  finite Euclidean $`\beta`-net of $`S`, $`0 \le s` and $`(t + L \beta)^2 \le (k + 1) s^2`, then the
+  probability that $`\|A v\| \le t` for some $`v \in S` is at most
+  $`P(\|A\| > L) + \#V \, C(p, p - k) \, q^{p - k}`, where $`q` bounds the probabilities that
+  $`|A_i \cdot u| \le s` for the points $`u` of $`V`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, proof of Lemma 11.4, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -57,12 +61,12 @@ variable {Ω m n 𝕜 : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] [Dec
   [RCLike 𝕜] [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜] {P : Measure Ω}
   {A : Ω → Matrix m n 𝕜}
 
-/-- **Net bound for small images.** Let `A` be a `p × N` random matrix with independent rows,
-`S` a set of vectors and `V` a finite `β`-net of `S` for the Euclidean norm. If every row
-satisfies `|Aᵢ ⬝ u| ≤ s` with probability at most `q` for every net point `u ∈ V`, and if
-`0 ≤ s` and `(t + L β) ^ 2 ≤ (k + 1) s ^ 2`, then the probability that `‖A v‖ ≤ t` for some
-`v ∈ S` is at most the probability that the Euclidean operator norm of `A` exceeds `L`, plus
-`#V C(p, p - k) q ^ (p - k)`. -/
+/-- *Net bound for small images.* Let {lean}`A` be a $`p \times N` random matrix with independent
+rows, {lean}`S` a set of vectors and {lean}`V` a finite {lean}`β`-net of {lean}`S` for the Euclidean
+norm. If every row satisfies $`|A_i \cdot u| \le s` with probability at most {lean}`q` for every net
+point $`u \in V`, and if $`0 \le s` and $`(t + L \beta)^2 \le (k + 1) s^2`, then the probability
+that $`\|A v\| \le t` for some $`v \in S` is at most the probability that the Euclidean operator
+norm of {lean}`A` exceeds {lean}`L`, plus $`\#V \, C(p, p - k) \, q^{p - k}`. -/
 theorem measure_exists_mem_norm_toEuclideanLin_le_le
     (hind : iIndepFun (fun i ω ↦ (A ω).row i) P) {S : Set (EuclideanSpace 𝕜 n)}
     {V : Finset (EuclideanSpace 𝕜 n)} {β : ℝ≥0} (hV : IsCover β S V) {L s t : ℝ} {k : ℕ}

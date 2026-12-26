@@ -15,6 +15,8 @@ import TauCeti.LinearAlgebra.Matrix.Trace.Pow
 import TauCeti.Probability.Distributions.Gaussian.Wick
 import TauCeti.Probability.RandomMatrices.GaussianEnsemble.Covariance
 
+set_option doc.verso true
+
 /-!
 # Wick expansion of GUE trace moments
 
@@ -26,7 +28,7 @@ matching, giving a power of the dimension for each matching.
 
 ## References
 
-* R. Speicher, *Lecture Notes on Random Matrices*, arXiv:2009.05157, §2.2.
+* R. Speicher, _Lecture Notes on Random Matrices_, arXiv:2009.05157, §2.2.
 -/
 
 public section

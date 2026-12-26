@@ -10,6 +10,8 @@ public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.IdentDistrib.Basic
 
+set_option doc.verso true
+
 /-!
 # Operator norm of the Wigner diagonal perturbation
 

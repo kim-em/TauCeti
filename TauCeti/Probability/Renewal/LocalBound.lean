@@ -9,49 +9,53 @@ public import TauCeti.Probability.Independence.DisjointBlocks
 public import TauCeti.Probability.Renewal.Measure
 import Mathlib.Algebra.Order.Floor.Semiring
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The local renewal bound
 
-Let `U = ∑ n, F^{∗n}` be the renewal measure of a probability measure `F` on `ℝ≥0`, with the
-artificial arrival `F^{∗0} = δ₀` included. This file proves the local renewal bound
+Let $`U = \sum_n F^{*n}` be the renewal measure of a probability measure $`F` on $`\mathbb{R}\ge0`,
+with the artificial arrival $`F^{*0} = \delta_0` included. This file proves the local renewal bound
 
-```text
+```
 U [t, t + h] ≤ U [0, h]        for all t, h ≥ 0:
 ```
 
-among the intervals of length `h`, the one starting at zero has the largest renewal mass. No
-assumption is made on the atom of `F` at zero or on its mean; both sides may be infinite. In terms
-of the renewal function `m`, the bound controls the renewal increments uniformly in time,
-`m (t + h) ≤ m t + U [0, h]`. When `F {0} < 1` the right side is finite
-(`MeasureTheory.Measure.renewalMeasure_Iic_lt_top`), so the increments of `m` over intervals of
-length `h` are bounded independently of `t`. This is the a priori estimate behind Blackwell's
+among the intervals of length $`h`, the one starting at zero has the largest renewal mass. No
+assumption is made on the atom of $`F` at zero or on its mean; both sides may be infinite. In terms
+of the renewal function $`m`, the bound controls the renewal increments uniformly in time,
+$`m (t + h) \le m t + U [0, h]`. When $`F \{0\} < 1` the right side is finite
+({name}`MeasureTheory.Measure.renewalMeasure_Iic_lt_top`), so the increments of $`m` over intervals
+of length $`h` are bounded independently of $`t`. This is the a priori estimate behind Blackwell's
 renewal theorem and the key renewal theorem.
 
 ## Main results
 
-* `MeasureTheory.Measure.renewalMeasure_Icc_add_le` — the local renewal bound
-  `U [t, t + h] ≤ U [0, h]`.
-* `MeasureTheory.Measure.renewalFunction_add_le` — the uniform increment bound
-  `m (t + h) ≤ m t + U [0, h]`.
-* `MeasureTheory.Measure.renewalMeasure_Iic_le_add_one_mul` — the linear-growth bound
-  `U [0, u] ≤ (u + 1) * U [0, 1]`.
-* `MeasureTheory.Measure.lintegral_renewalMeasure_Iic_lt_top` — a finite-mean integrable
+* {forward}`MeasureTheory.Measure.renewalMeasure_Icc_add_le` — the local renewal bound
+  $`U [t, t + h] \le U [0, h]`.
+* {forward}`MeasureTheory.Measure.renewalFunction_add_le` — the uniform increment bound
+  $`m (t + h) \le m t + U [0, h]`.
+* {forward}`MeasureTheory.Measure.renewalMeasure_Iic_le_add_one_mul` — the linear-growth bound
+  $`U [0, u] \le (u + 1) \cdot U [0, 1]`.
+* {forward}`MeasureTheory.Measure.lintegral_renewalMeasure_Iic_lt_top` — a finite-mean integrable
   envelope for backward-window masses.
 
 ## Implementation notes
 
-The bound is proved by conditioning at the first arrival at or after `t`. Realize `F` as the law of
-independent increments `T 0, T 1, …` with arrival times `S n`, so that `U s` is the expected number
-of indices `n ≥ 0` with `S n ∈ s`. Let `E m` be the event that `m` is the first index with
-`t ≤ S m`; it depends only on `T 0, …, T (m - 1)`. On `E m`, an index `n` with `S n ∈ [t, t + h]`
-has the form `n = m + k` with `S (m + k) - S m ≤ h`, and `S (m + k) - S m` is the `k`-th arrival
-time of the process restarted at the `m`-th arrival, which is independent of `E m` and has the
-same law as `S k`. Summing over `m` and `k` gives `U [t, t + h] ≤ P (⋃ m, E m) * U [0, h]`.
+The bound is proved by conditioning at the first arrival at or after $`t`. Realize $`F` as the law
+of independent increments $`T 0, T 1, \ldots` with arrival times $`S n`, so that $`U s` is the
+expected number of indices $`n \ge 0` with $`S n \in s`. Let $`E m` be the event that $`m` is the
+first index with $`t \le S m`; it depends only on $`T 0, \ldots, T (m - 1)`. On $`E m`, an index
+$`n` with $`S n \in [t, t + h]` has the form $`n = m + k` with $`S (m + k) - S m \le h`, and
+$`S (m + k) - S m` is the $`k`-th arrival time of the process restarted at the $`m`-th arrival,
+which is independent of $`E m` and has the same law as $`S k`. Summing over $`m` and $`k` gives
+$`U [t, t + h] \le P \left(\bigcup_m E m\right) \cdot U [0, h]`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -66,7 +70,7 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0} {t h : ℝ≥0}
 
-/-- The event that `m` is the first index with `t ≤ arrival T m`. -/
+/-- The event that {lean}`m` is the first index with {forward_lean}`t ≤ arrival T m`. -/
 private def firstArrivalGE (T : ℕ → Ω → ℝ≥0) (t : ℝ≥0) (m : ℕ) : Set Ω :=
   {ω | t ≤ arrival T m ω ∧ ∀ j < m, arrival T j ω < t}
 
@@ -78,7 +82,8 @@ private theorem pairwise_disjoint_firstArrivalGE :
   · exact (hm'.2 m hlt).not_ge hm.1
   · exact (hm.2 m' hlt).not_ge hm'.1
 
-/-- The first index with `t ≤ arrival T m` is determined by the increments `T 0, …, T (m - 1)`. -/
+/-- The first index with {forward_lean}`t ≤ arrival T m` is determined by the increments
+$`T 0, \ldots, T (m - 1)`. -/
 private theorem measurableSet_firstArrivalGE (m : ℕ) :
     MeasurableSet[blockSigma T (Iio m)] (firstArrivalGE T t m) := by
   have harr {j : ℕ} (hj : j ≤ m) : Measurable[blockSigma T (Iio m)] (arrival T j) :=
@@ -88,7 +93,8 @@ private theorem measurableSet_firstArrivalGE (m : ℕ) :
   exact MeasurableSet.iInter fun j ↦ MeasurableSet.iInter fun hj ↦
     measurableSet_lt (harr hj.le) measurable_const
 
-/-- Every arrival time in `[t, t + h]` comes at or after the first index with `t ≤ arrival T m`. -/
+/-- Every arrival time in $`[t, t + h]` comes at or after the first index with
+{forward_lean}`t ≤ arrival T m`. -/
 private theorem preimage_arrival_Icc_subset_iUnion_firstArrivalGE (n : ℕ) :
     arrival T n ⁻¹' Icc t (t + h) ⊆ ⋃ m, firstArrivalGE T t m := by
   intro ω hω
@@ -99,8 +105,9 @@ private theorem preimage_arrival_Icc_inter_firstArrivalGE_of_lt {n m : ℕ} (hn 
     arrival T n ⁻¹' Icc t (t + h) ∩ firstArrivalGE T t m = ∅ :=
   eq_empty_iff_forall_notMem.2 fun _ hω ↦ (hω.2.2 n hn).not_ge hω.1.1
 
-/-- If `m` is the first index with `t ≤ arrival T m` and `arrival T (k + m) ≤ t + h`, then the
-restarted process has its `k`-th arrival by time `h`. -/
+/-- If {lean}`m` is the first index with {forward_lean}`t ≤ arrival T m` and
+{forward_lean}`arrival T (k + m) ≤ t + h`, then the restarted process has its {lean}`k`-th arrival
+by time {lean}`h`. -/
 private theorem preimage_arrival_Icc_inter_firstArrivalGE_subset (m k : ℕ) :
     arrival T (k + m) ⁻¹' Icc t (t + h) ∩ firstArrivalGE T t m ⊆
       firstArrivalGE T t m ∩ arrival (fun i ↦ T (m + i)) k ⁻¹' Iic h := by
@@ -173,10 +180,10 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ≥0) [IsProbabilityMeasure μ]
 
-/-- **The local renewal bound.** For a probability measure `μ` on `ℝ≥0`, the renewal measure `U` of
-`μ` gives the interval `[t, t + h]` at most the mass it gives `[0, h]`. Both sides count the point
-mass `μ^{∗0} = δ₀`, and both may be infinite: no assumption is made on the atom of `μ` at zero or on
-its mean. -/
+/-- *The local renewal bound.* For a probability measure {lean}`μ` on $`\mathbb{R}\ge0`, the renewal
+measure $`U` of {lean}`μ` gives the interval $`[t, t + h]` at most the mass it gives $`[0, h]`. Both
+sides count the point mass $`\mu^{*0} = \delta_0`, and both may be infinite: no assumption is made
+on the atom of {lean}`μ` at zero or on its mean. -/
 theorem renewalMeasure_Icc_add_le (t h : ℝ≥0) :
     μ.renewalMeasure (Icc t (t + h)) ≤ μ.renewalMeasure (Iic h) := by
   -- Realize i.i.d. increments with law `μ` as the coordinates of the product measure.
@@ -187,10 +194,10 @@ theorem renewalMeasure_Icc_add_le (t h : ℝ≥0) :
   have hmap : ∀ n, P.map (fun w ↦ w n) = μ := fun n ↦ infinitePi_map_eval _ n
   simpa only [hmap 0] using TauCeti.Probability.renewalMeasure_map_Icc_add_le hT hindep hid t h
 
-/-- **Uniform bound on the renewal increments.** For a probability measure `μ` on `ℝ≥0`, the
-renewal function grows by at most `U [0, h]` over any time interval of length `h`, where `U` is
-the renewal measure of `μ`. When `μ {0} < 1` the bound is finite
-(`MeasureTheory.Measure.renewalMeasure_Iic_lt_top`). -/
+/-- *Uniform bound on the renewal increments.* For a probability measure {lean}`μ` on
+$`\mathbb{R}\ge0`, the renewal function grows by at most $`U [0, h]` over any time interval of
+length {lean}`h`, where $`U` is the renewal measure of {lean}`μ`. When {lean}`μ {0} < 1` the bound
+is finite ({name}`MeasureTheory.Measure.renewalMeasure_Iic_lt_top`). -/
 theorem renewalFunction_add_le (t h : ℝ≥0) :
     μ.renewalFunction (t + h) ≤ μ.renewalFunction t + μ.renewalMeasure (Iic h) := by
   have hsplit : Iic (t + h) ⊆ Iic t ∪ Icc t (t + h) := fun x hx ↦
@@ -205,8 +212,8 @@ theorem renewalFunction_add_le (t h : ℝ≥0) :
     _ = 1 + (μ.renewalFunction t + μ.renewalMeasure (Iic h)) := by
         rw [renewalMeasure_Iic, add_assoc]
 
-/-- The renewal mass of `[0, u]` grows at most linearly, with bound
-`U [0, u] ≤ (u + 1) * U [0, 1]`. No assumption on the atom at zero or the mean is needed;
+/-- The renewal mass of $`[0, u]` grows at most linearly, with bound
+$`U [0, u] \le (u + 1) \cdot U [0, 1]`. No assumption on the atom at zero or the mean is needed;
 both sides may be infinite. -/
 theorem renewalMeasure_Iic_le_add_one_mul (u : ℝ≥0) :
     μ.renewalMeasure (Iic u) ≤ ((u : ℝ≥0∞) + 1) * μ.renewalMeasure (Iic 1) := by

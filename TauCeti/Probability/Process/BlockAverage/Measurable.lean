@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Process.BlockAverage.Basic
 public import Mathlib.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso true
+
 /-!
 # Measurability of block averages
 
-A finite block average is measurable whenever its sampled coordinates are measurable.
-This applies to arbitrary processes valued in a measurable `ℚ≥0`-module with measurable addition
-and constant `ℚ≥0`-scaling, and to arbitrary finite selections, including repeated coordinates and
-the empty block. No measure or symmetry hypothesis is needed.
+A finite block average is measurable whenever its sampled coordinates are measurable. This applies
+to arbitrary processes valued in a measurable $`\mathbb{Q}\ge0`-module with measurable addition and
+constant $`\mathbb{Q}\ge0`-scaling, and to arbitrary finite selections, including repeated
+coordinates and the empty block. No measure or symmetry hypothesis is needed.
 
 Keeping this API separate from integrability and conditional expectation lets arguments about
 future σ-algebras use it without importing those analytic dependencies.
@@ -41,7 +43,7 @@ theorem measurable_blockAverage {ι : Type*} {X : ι → Ω → E} {n : ℕ} (k 
 
 variable {X : ℕ → Ω → E}
 
-/-- A prefix average is measurable if its first `n` coordinates are measurable. -/
+/-- A prefix average is measurable if its first {lean}`n` coordinates are measurable. -/
 @[fun_prop]
 theorem measurable_prefixAverage (n : ℕ) (hX : ∀ i : Fin n, Measurable (X i)) :
     Measurable (prefixAverage X n) := by

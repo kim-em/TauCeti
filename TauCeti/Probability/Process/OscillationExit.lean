@@ -10,36 +10,41 @@ public import TauCeti.Probability.Process.Progressive
 public import TauCeti.Topology.Order.Cadlag.OscillationExit
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Topology.Metrizable.Urysohn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Oscillation exit stopping times and step-process ray measurability
 
-For a strongly adapted process `X : ι → Ω → E` on a second-countable conditionally complete
-linear order with bottom having everywhere càdlàg paths in a pseudometric space `E` and any
-threshold `ε > 0`, the pathwise `ε`-oscillation exit time
-`TauCeti.oscillationExitAfter (X · ω) ε (τ ω)` after a stopping time `τ` is a stopping time on
-the raw filtration `ℱ` (`MeasureTheory.StronglyAdapted.isStoppingTime_oscillationExitAfter`),
-assuming neither completeness nor right continuity of `ℱ`, no a priori measurable structure on
-`ι`, and neither separability nor algebraic structure on `E`. Iterating from `⊥` gives an
-increasing exhausting sequence of stopping times `TauCeti.oscillationExit (X · ω) ε n`
-(`MeasureTheory.StronglyAdapted.isStoppingTime_oscillationExit`), proved via right-continuous
-strong progressive measurability
-(`MeasureTheory.StronglyAdapted.isStronglyProgressive_of_isRightContinuous`)
-and specializing immediately to adapted càdlàg processes
-(`MeasureTheory.Adapted.isStoppingTime_oscillationExitAfter`,
-`MeasureTheory.Adapted.isStoppingTime_oscillationExit`).
+For a strongly adapted process $`X : \iota \to \Omega \to E` on a second-countable conditionally
+complete linear order with bottom having everywhere càdlàg paths in a pseudometric space $`E` and
+any threshold $`\varepsilon > 0`, the pathwise $`\varepsilon`-oscillation exit time
+{name}`TauCeti.oscillationExitAfter` of the path $`X(\cdot, \omega)` from $`\tau(\omega)`, after a
+stopping time $`\tau`, is a stopping time on the raw filtration $`\mathcal{F}`
+({forward}`MeasureTheory.StronglyAdapted.isStoppingTime_oscillationExitAfter`), assuming neither
+completeness nor right continuity of $`\mathcal{F}`, no a priori measurable structure on $`\iota`,
+and neither separability nor algebraic structure on $`E`. Iterating from $`\bot` gives an increasing
+exhausting sequence of stopping times $`n \mapsto \operatorname{oscillationExit}(X(\cdot, \omega),
+\varepsilon, n)` ({name}`TauCeti.oscillationExit`)
+({forward}`MeasureTheory.StronglyAdapted.isStoppingTime_oscillationExit`), proved via
+right-continuous strong progressive measurability
+({name}`MeasureTheory.StronglyAdapted.isStronglyProgressive_of_isRightContinuous`) and specializing
+immediately to adapted càdlàg processes
+({forward}`MeasureTheory.Adapted.isStoppingTime_oscillationExitAfter`,
+{forward}`MeasureTheory.Adapted.isStoppingTime_oscillationExit`).
 
-Specializing `MeasureTheory.Filtration.measurable_rayMeasurableSpace_of_eq_on_Ico` to the
-deterministic step approximation `TauCeti.oscillationApprox` (defined in
-`TauCeti.Topology.Order.Cadlag.OscillationExit`) yields joint ray measurability of
-`oscillationApprox`
-(`MeasureTheory.StronglyAdapted.measurable_rayMeasurableSpace_oscillationApprox`).
+Specializing {name}`MeasureTheory.Filtration.measurable_rayMeasurableSpace_of_eq_on_Ico` to the
+deterministic step approximation {name}`TauCeti.oscillationApprox` (defined in
+{module}`TauCeti.Topology.Order.Cadlag.OscillationExit`) yields joint ray measurability of
+{name (full := TauCeti.oscillationApprox)}`oscillationApprox`
+({forward}`MeasureTheory.StronglyAdapted.measurable_rayMeasurableSpace_oscillationApprox`).
 
 ## References
 
-* C. Dellacherie and P.-A. Meyer, *Probabilities and Potential*, Chapter IV, Theorem 64 (generation
+* C. Dellacherie and P.-A. Meyer, _Probabilities and Potential_, Chapter IV, Theorem 64 (generation
   of the optional σ-algebra by stopping-time intervals).
-* J. Jacod and A. N. Shiryaev, *Limit Theorems for Stochastic Processes*, second edition,
+* J. Jacod and A. N. Shiryaev, _Limit Theorems for Stochastic Processes_, second edition,
   Chapter I, Proposition 1.21.
 -/
 
@@ -56,9 +61,10 @@ variable {ι Ω E : Type*} [ConditionallyCompleteLinearOrderBot ι] [Topological
   [OrderTopology ι] [SecondCountableTopology ι] {m : MeasurableSpace Ω} [PseudoMetricSpace E]
   {ℱ : Filtration ι m} {X : ι → Ω → E}
 
-/-- For a strongly adapted process with everywhere càdlàg paths, the first `ε`-oscillation
-exit time (`ε > 0`) after a stopping time `τ` is a stopping time on the raw filtration `ℱ`, with no
-right-continuity or completeness assumption on `ℱ` and no separability assumption on `E`. -/
+/-- For a strongly adapted process with everywhere càdlàg paths, the first {lean}`ε`-oscillation
+exit time ($`\varepsilon > 0`) after a stopping time {lean}`τ` is a stopping time on the raw
+filtration {lean}`ℱ`, with no right-continuity or completeness assumption on {lean}`ℱ` and no
+separability assumption on {lean}`E`. -/
 theorem StronglyAdapted.isStoppingTime_oscillationExitAfter
     (hX : StronglyAdapted ℱ X) (hc : ∀ ω, IsCadlag (X · ω))
     {τ : Ω → WithTop ι} (hτ : IsStoppingTime ℱ τ) {ε : ℝ} (hε : 0 < ε) :
@@ -83,8 +89,8 @@ theorem StronglyAdapted.isStoppingTime_oscillationExitAfter
   have hsT : s ≤ T := hST hs
   exact (((hX s).mono (ℱ.mono hsT)).edist ((hstop s).mono (ℱ.mono hsT))).measurable
 
-/-- Iterated `ε`-oscillation exit times (`ε > 0`) of a strongly adapted càdlàg process are stopping
-times on the raw filtration `ℱ`. -/
+/-- Iterated {lean}`ε`-oscillation exit times ($`\varepsilon > 0`) of a strongly adapted càdlàg
+process are stopping times on the raw filtration {lean}`ℱ`. -/
 theorem StronglyAdapted.isStoppingTime_oscillationExit
     (hX : StronglyAdapted ℱ X) (hc : ∀ ω, IsCadlag (X · ω)) {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
     IsStoppingTime ℱ (fun ω ↦ TauCeti.oscillationExit (X · ω) ε n) := by
@@ -95,8 +101,8 @@ theorem StronglyAdapted.isStoppingTime_oscillationExit
       hX.isStoppingTime_oscillationExitAfter hc ih hε
 
 /-- For an adapted càdlàg process in a second-countable pseudometric space with measurable open
-sets, the first `ε`-oscillation exit time (`ε > 0`) after a stopping time `τ` is a stopping time on
-the raw filtration `ℱ`. -/
+sets, the first {lean}`ε`-oscillation exit time ($`\varepsilon > 0`) after a stopping time {lean}`τ`
+is a stopping time on the raw filtration {lean}`ℱ`. -/
 theorem Adapted.isStoppingTime_oscillationExitAfter
     [SecondCountableTopology E] [MeasurableSpace E] [OpensMeasurableSpace E]
     (hX : Adapted ℱ X) (hc : ∀ ω, IsCadlag (X · ω))
@@ -104,9 +110,9 @@ theorem Adapted.isStoppingTime_oscillationExitAfter
     IsStoppingTime ℱ (fun ω ↦ TauCeti.oscillationExitAfter (X · ω) ε (τ ω)) :=
   hX.stronglyAdapted.isStoppingTime_oscillationExitAfter hc hτ hε
 
-/-- Iterated `ε`-oscillation exit times (`ε > 0`) of an adapted càdlàg process in a
+/-- Iterated {lean}`ε`-oscillation exit times ($`\varepsilon > 0`) of an adapted càdlàg process in a
 second-countable pseudometric space with measurable open sets are stopping times on the raw
-filtration `ℱ`. -/
+filtration {lean}`ℱ`. -/
 theorem Adapted.isStoppingTime_oscillationExit
     [SecondCountableTopology E] [MeasurableSpace E] [OpensMeasurableSpace E]
     (hX : Adapted ℱ X) (hc : ∀ ω, IsCadlag (X · ω)) {ε : ℝ} (hε : 0 < ε) (n : ℕ) :
@@ -115,9 +121,9 @@ theorem Adapted.isStoppingTime_oscillationExit
 
 end StoppingTime
 
-/-- For a strongly adapted càdlàg process in a pseudometric Borel space and `ε > 0`, the pathwise
-step approximation `fun p ↦ TauCeti.oscillationApprox (X · p.2) ε p.1` is measurable with respect
-to `ℱ.rayMeasurableSpace` on the raw filtration `ℱ`. -/
+/-- For a strongly adapted càdlàg process in a pseudometric Borel space and $`\varepsilon > 0`, the
+pathwise step approximation {lean}`fun p : ι × Ω ↦ TauCeti.oscillationApprox (X · p.2) ε p.1` is
+measurable with respect to {lean}`ℱ.rayMeasurableSpace` on the raw filtration {lean}`ℱ`. -/
 theorem StronglyAdapted.measurable_rayMeasurableSpace_oscillationApprox
     {ι Ω E : Type*} [ConditionallyCompleteLinearOrderBot ι] [TopologicalSpace ι]
     [OrderTopology ι] [SecondCountableTopology ι] {m : MeasurableSpace Ω}

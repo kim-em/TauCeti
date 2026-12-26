@@ -10,14 +10,16 @@ public import TauCeti.Probability.MarkovChain.Period
 public import TauCeti.Probability.Renewal.Lattice.Gap
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+
 /-!
 # Period of the renewal countdown chain
 
-The period at zero of a countdown kernel with reset law `μ` is the gcd of the
-integers `k + 1` for which `μ {k} > 0`. The same period holds at every natural
-countdown state, both for the ambient chain and for its closed-state restriction.
-For a positive integer gap law `ν`, resetting with `ν.map Nat.pred` therefore
-gives the gcd of the support of `ν`.
+The period at zero of a countdown kernel with reset law $`\mu` is the gcd of the integers $`k + 1`
+for which $`\mu(\{k\}) > 0`. The same period holds at every natural countdown state, both for the
+ambient chain and for its closed-state restriction. For a positive integer gap law $`\nu`, resetting
+with the pushforward $`\nu` mapped along {name}`Nat.pred` therefore gives the gcd of the support of
+$`\nu`.
 
 Applied to the positive gaps of a lattice interarrival law, this proves that
 maximality of the span implies period one. In particular the countdown kernel on
@@ -26,7 +28,7 @@ increments and laws with infinite mean.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*,
+* William Feller, _An Introduction to Probability Theory and Its Applications_,
   vol. II, second edition (1971), Chapter XI, the residual-life chain for arithmetic renewals.
 -/
 
@@ -39,7 +41,7 @@ open scoped NNReal ENNReal ProbabilityTheory
 
 namespace MeasureTheory.Measure
 
-/-- A possible reset to `k` supplies a positive return of length `k + 1`. -/
+/-- A possible reset to {lean}`k` supplies a positive return of length $`k + 1`. -/
 theorem succ_mem_countdownKernel_returnLengths (μ : Measure ℕ) {k : ℕ}
     (hk : 0 < μ {k}) : k + 1 ∈ μ.countdownKernel.returnLengths 0 := by
   rw [Kernel.mem_returnLengths]

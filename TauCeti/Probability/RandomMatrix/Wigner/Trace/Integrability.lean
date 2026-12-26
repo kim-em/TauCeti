@@ -7,25 +7,29 @@ module
 
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 import TauCeti.Probability.RandomMatrix.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of traces of Wigner matrix powers
 
-The trace of the `k`-th power of a Wigner matrix of size `n` lies in `Lᵖ` when the corner entries
-lie in `L^(p * k)`, and is integrable when they lie in `Lᵏ`; so does the trace of a product of `k`
-matrices of a family of Wigner matrices. These are the Wigner cases of `TauCeti.memLp_trace_pow`
-and `TauCeti.memLp_trace_list_ofFn_prod`, which need only entrywise moments: neither independence
-nor centering is needed. The measure is assumed finite when `k = 0`.
+The trace of the $`k`-th power of a Wigner matrix of size $`n` lies in $`L^p` when the corner
+entries lie in $`L^{p \cdot k}`, and is integrable when they lie in $`L^k`; so does the trace of a
+product of $`k` matrices of a family of Wigner matrices. These are the Wigner cases of
+{name}`TauCeti.memLp_trace_pow` and {name}`TauCeti.memLp_trace_list_ofFn_prod`, which need only
+entrywise moments: neither independence nor centering is needed. The measure is assumed finite when
+$`k = 0`.
 
 ## Main results
 
-* `TauCeti.memLp_trace_pow_wignerMatrix`: with corner entries in `L^(p * k)`, `(Hₙ ^ k).trace`
-  lies in `Lᵖ`.
-* `TauCeti.integrable_trace_pow_wignerMatrix`: with corner entries in `Lᵏ`, `(Hₙ ^ k).trace` is
-  integrable.
-* `TauCeti.memLp_trace_list_ofFn_wignerMatrix` and
-  `TauCeti.integrable_trace_list_ofFn_wignerMatrix`: the same for the trace of a product of `k`
-  matrices of a family of Wigner matrices.
+* {forward}`TauCeti.memLp_trace_pow_wignerMatrix`: with corner entries in $`L^{p \cdot k}`,
+  $`\operatorname{tr}(H_n^k)` lies in $`L^p`.
+* {forward}`TauCeti.integrable_trace_pow_wignerMatrix`: with corner entries in $`L^k`,
+  $`\operatorname{tr}(H_n^k)` is integrable.
+* {forward}`TauCeti.memLp_trace_list_ofFn_wignerMatrix` and
+  {forward}`TauCeti.integrable_trace_list_ofFn_wignerMatrix`: the same for the trace of a product of
+  $`k` matrices of a family of Wigner matrices.
 -/
 
 public section
@@ -38,18 +42,19 @@ namespace TauCeti
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper → Ω → ℂ}
   {η : ℕ → Ω → ℝ}
 
-/-- The trace of the `k`th power of a Wigner matrix of size `n` lies in `Lᵖ` for every
-`p : ℝ≥0∞` whenever all coordinates of the `n × n` corner lie in `L^(p * k)`. The measure is
-assumed finite when `k = 0`. Neither independence nor centering is required. -/
+/-- The trace of the {lean}`k`th power of a Wigner matrix of size {lean}`n` lies in $`L^p` for every
+$`p : \mathbb{R}\ge0\infty` whenever all coordinates of the $`n \times n` corner lie in
+$`L^{p \cdot k}`. The measure is assumed finite when $`k = 0`. Neither independence nor centering is
+required. -/
 theorem memLp_trace_pow_wignerMatrix {p : ℝ≥0∞} {k n : ℕ} (hP : k = 0 → IsFiniteMeasure P)
     (hξp : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) (p * k) P)
     (hηp : ∀ i < n, MemLp (η i) (p * k) P) :
     MemLp (fun ω ↦ (wignerMatrix ξ η n ω ^ k).trace) p P :=
   memLp_trace_pow hP (memLp_wignerMatrix_apply hξp hηp)
 
-/-- The trace of the `k`th power of a Wigner matrix of size `n` is integrable whenever all
-coordinates of the `n × n` corner lie in `Lᵏ`. The measure is assumed finite when `k = 0`.
-Neither independence nor centering is required. -/
+/-- The trace of the {lean}`k`th power of a Wigner matrix of size {lean}`n` is integrable whenever
+all coordinates of the $`n \times n` corner lie in $`L^k`. The measure is assumed finite when
+$`k = 0`. Neither independence nor centering is required. -/
 theorem integrable_trace_pow_wignerMatrix {k n : ℕ} (hP : k = 0 → IsFiniteMeasure P)
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) k P)
     (hη : ∀ i < n, MemLp (η i) k P) :
@@ -62,10 +67,10 @@ section Family
 
 variable {κ : Type*} {ξ : κ → StrictUpper → Ω → ℂ} {η : κ → ℕ → Ω → ℝ}
 
-/-- The trace of a product of `k` Wigner matrices of size `n` taken from a family, the factor `t`
-being the matrix of index `c t`, lies in `Lᵖ` for every `p : ℝ≥0∞` whenever all coordinates of
-the `n × n` corners lie in `L^(p * k)`. The measure is assumed finite when `k = 0`. Neither
-independence nor centering is required. -/
+/-- The trace of a product of {lean}`k` Wigner matrices of size {lean}`n` taken from a family, the
+factor $`t` being the matrix of index $`c(t)`, lies in $`L^p` for every $`p : \mathbb{R}\ge0\infty`
+whenever all coordinates of the $`n \times n` corners lie in $`L^{p \cdot k}`. The measure is
+assumed finite when $`k = 0`. Neither independence nor centering is required. -/
 theorem memLp_trace_list_ofFn_wignerMatrix {p : ℝ≥0∞} {k n : ℕ}
     (hP : k = 0 → IsFiniteMeasure P)
     (hξp : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) (p * k) P)
@@ -73,10 +78,10 @@ theorem memLp_trace_list_ofFn_wignerMatrix {p : ℝ≥0∞} {k n : ℕ}
     MemLp (fun ω ↦ (List.ofFn fun t ↦ wignerMatrix (ξ (c t)) (η (c t)) n ω).prod.trace) p P :=
   memLp_trace_list_ofFn_prod hP fun t ↦ memLp_wignerMatrix_apply (hξp (c t)) (hηp (c t))
 
-/-- The trace of a product of `k` Wigner matrices of size `n` taken from a family, the factor `t`
-being the matrix of index `c t`, is integrable whenever all coordinates of the `n × n` corners lie
-in `Lᵏ`. The measure is assumed finite when `k = 0`. Neither independence nor centering is
-required. -/
+/-- The trace of a product of {lean}`k` Wigner matrices of size {lean}`n` taken from a family, the
+factor $`t` being the matrix of index $`c(t)`, is integrable whenever all coordinates of the
+$`n \times n` corners lie in $`L^k`. The measure is assumed finite when $`k = 0`. Neither
+independence nor centering is required. -/
 theorem integrable_trace_list_ofFn_wignerMatrix {k n : ℕ} (hP : k = 0 → IsFiniteMeasure P)
     (hξ : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) k P)
     (hη : ∀ a, ∀ i < n, MemLp (η a i) k P) (c : Fin k → κ) :

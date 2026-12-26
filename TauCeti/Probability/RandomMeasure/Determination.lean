@@ -9,6 +9,8 @@ public import TauCeti.Probability.RandomMeasure.LaplaceFunctional
 public import TauCeti.Probability.RandomMeasure.Law
 import TauCeti.Probability.Moments.LaplaceDeterminacy.Multivariate
 
+set_option doc.verso true
+
 /-!
 # Determination of random-measure laws by Laplace functionals
 
@@ -26,7 +28,7 @@ Laplace functionals, in particular Poisson random measures.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 2 and 13.
 -/
 

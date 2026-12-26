@@ -10,28 +10,33 @@ public import TauCeti.Probability.Distributions.DirichletMultinomial.Aggregation
 import Mathlib.MeasureTheory.Measure.Dirac.Basic
 import Mathlib.MeasureTheory.Measure.Real
 import TauCeti.Data.Nat.Choose.Multinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pólya urns: the laws of the colour counts
 
-For the draw sequence `X` of a Pólya urn with positive initial weights `a`, the vector of colour
-counts `c ↦ #{i < n | X i = c}` among the first `n` draws has the Dirichlet-multinomial law
-`dirichletMultinomialMeasure n a`, and the number of draws among the first `n` with colour in a
-nonempty proper set `s` of colours has the beta-binomial law with parameters
-`∑ c ∈ s, a c` and `∑ c ∈ sᶜ, a c`.
+For the draw sequence $`X` of a Pólya urn with positive initial weights $`a`, the vector of colour
+counts $`c \mapsto \#\{i < n \mid X(i) = c\}` among the first $`n` draws has the
+Dirichlet-multinomial law $`\operatorname{dirichletMultinomialMeasure}(n, a)`, and the number of
+draws among the first $`n` with colour in a nonempty proper set $`s` of colours has the
+beta-binomial law with parameters $`\sum_{c \in s} a(c)` and $`\sum_{c \in s^c} a(c)`.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_counts`: the count vector of measurable draws is measurable.
-* `IsPolyaUrn.map_counts_eq_dirichletMultinomialMeasure`: the count vector has the
-  Dirichlet-multinomial law.
-* `IsPolyaUrn.map_card_eq_betaBinomialMeasure`: a block count has the beta-binomial law.
+* {forward}`TauCeti.Probability.measurable_counts`: the count vector of measurable draws is
+  measurable.
+* {forward (full := TauCeti.Probability.IsPolyaUrn.map_counts_eq_dirichletMultinomialMeasure)}`IsPolyaUrn.map_counts_eq_dirichletMultinomialMeasure`:
+  the count vector has the Dirichlet-multinomial law.
+* {forward (full := TauCeti.Probability.IsPolyaUrn.map_card_eq_betaBinomialMeasure)}`IsPolyaUrn.map_card_eq_betaBinomialMeasure`:
+  a block count has the beta-binomial law.
 
 ## References
 
-* R. Pemantle, *A survey of random processes with reinforcement*, Probability Surveys 4 (2007),
+* R. Pemantle, _A survey of random processes with reinforcement_, Probability Surveys 4 (2007),
   §2.2.
-* N. L. Johnson, S. Kotz, N. Balakrishnan, *Discrete Multivariate Distributions*, Wiley,
+* N. L. Johnson, S. Kotz, N. Balakrishnan, _Discrete Multivariate Distributions_, Wiley,
   1997, Chapter 40.
 -/
 
@@ -47,9 +52,9 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] [MeasurableSpace ι] [Measur
   {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → ι} {a : ι → ℝ}
 
 omit [Fintype ι] in
-/-- For a sequence of measurable draws `X i` with values in a measurable space with measurable
-singletons, the vector of colour counts `c ↦ #{i < n | X i = c}` among the first `n` draws is
-measurable. -/
+/-- For a sequence of measurable draws $`X(i)` with values in a measurable space with measurable
+singletons, the vector of colour counts $`c \mapsto \#\{i < n \mid X(i) = c\}` among the first
+{lean}`n` draws is measurable. -/
 theorem measurable_counts (hX : ∀ i, Measurable (X i)) (n : ℕ) :
     Measurable fun ω c => #{i ∈ range n | X i ω = c} := by
   refine measurable_pi_iff.2 fun c => ?_
@@ -57,8 +62,9 @@ theorem measurable_counts (hX : ∀ i, Measurable (X i)) (n : ℕ) :
   exact Finset.measurable_sum _ fun i _ =>
     Measurable.ite (hX i (measurableSet_singleton c)) measurable_const measurable_const
 
-/-- The vector of colour counts `c ↦ #{i < n | X i = c}` among the first `n` draws of a Pólya urn
-with initial weights `a` has the Dirichlet-multinomial law with `n` trials and parameters `a`. -/
+/-- The vector of colour counts $`c \mapsto \#\{i < n \mid X(i) = c\}` among the first {lean}`n`
+draws of a Pólya urn with initial weights {lean}`a` has the Dirichlet-multinomial law with {lean}`n`
+trials and parameters {lean}`a`. -/
 theorem IsPolyaUrn.map_counts_eq_dirichletMultinomialMeasure [Nonempty ι]
     (h : IsPolyaUrn μ X a) (n : ℕ) :
     μ.map (fun ω c => #{i ∈ range n | X i ω = c}) = dirichletMultinomialMeasure n a := by
@@ -78,10 +84,11 @@ theorem IsPolyaUrn.map_counts_eq_dirichletMultinomialMeasure [Nonempty ι]
     sum_const, card_filter_forall_card_filter_eq, nsmul_eq_mul]
   split_ifs <;> simp
 
-/-- For a nonempty set `s` of colours with nonempty complement, the number of draws among the
-first `n` draws of a Pólya urn with colour in `s` has the beta-binomial law
-`BetaBin(n, ∑ c ∈ s, a c, ∑ c ∈ sᶜ, a c)`. Both conditions on `s` are needed: for `s = ∅` the
-count is `0`, while the beta-binomial measure with a vanishing shape is the zero measure. -/
+/-- For a nonempty set {lean}`s` of colours with nonempty complement, the number of draws among the
+first {lean}`n` draws of a Pólya urn with colour in {lean}`s` has the beta-binomial law
+$`\operatorname{BetaBin}\left(n, \sum_{c \in s} a(c), \sum_{c \in s^c} a(c)\right)`. Both conditions
+on {lean}`s` are needed: for $`s = \emptyset` the count is $`0`, while the beta-binomial measure
+with a vanishing shape is the zero measure. -/
 theorem IsPolyaUrn.map_card_eq_betaBinomialMeasure (h : IsPolyaUrn μ X a) (n : ℕ)
     {s : Finset ι} (hs : s.Nonempty) (hsc : sᶜ.Nonempty) :
     μ.map (fun ω => #{i ∈ range n | X i ω ∈ s}) =

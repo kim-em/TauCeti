@@ -7,41 +7,46 @@ module
 
 public import TauCeti.LinearAlgebra.RootSystem.FiniteType.Symmetrizable
 public import TauCeti.QuantumGroups.Frobenius.ModifiedDatum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-type modified Cartan data and the same-vs-dual dichotomy
 
-When a symmetrizable Cartan datum `A` is of finite type, Lusztig's modified datum `(A*, d*)` at any
-parameter order `L ≥ 1` remains of finite type:
+When a symmetrizable Cartan datum $`A` is of finite type, Lusztig's modified datum $`(A^*, d^*)` at
+any parameter order $`L \ge 1` remains of finite type:
 
-* positive definiteness of row-weighted matrices `(dᵢ aᵢⱼ)` (under `dᵢ ↦ ℓᵢ² dᵢ`) and of the
-  symmetrized matrix, `Matrix.IsFiniteCartan`, and `TauCeti.IsFiniteType` are all preserved by
-  `TauCeti.SymmetrizableDatum.modifiedDatum`
-  (`TauCeti.SymmetrizableDatum.posDef_mul_modifiedDatum_cartan_iff`,
-  `TauCeti.SymmetrizableDatum.posDef_symmetrizedMatrix_modifiedDatum_iff`,
-  `TauCeti.SymmetrizableDatum.isFiniteCartan_modifiedDatum`,
-  `TauCeti.SymmetrizableDatum.isFiniteType_modifiedDatum_iff`);
+* positive definiteness of row-weighted matrices $`(d_i a_{ij})` (under
+  $`d_i \mapsto \mathcal{l}_i^2 d_i`) and of the symmetrized matrix, {name}`Matrix.IsFiniteCartan`,
+  and {name}`TauCeti.IsFiniteType` are all preserved by
+  {name}`TauCeti.SymmetrizableDatum.modifiedDatum`
+  ({forward}`TauCeti.SymmetrizableDatum.posDef_mul_modifiedDatum_cartan_iff`,
+  {forward}`TauCeti.SymmetrizableDatum.posDef_symmetrizedMatrix_modifiedDatum_iff`,
+  {forward}`TauCeti.SymmetrizableDatum.isFiniteCartan_modifiedDatum`,
+  {forward}`TauCeti.SymmetrizableDatum.isFiniteType_modifiedDatum_iff`);
 * the diagram of any finite-type Cartan matrix is acyclic and hence bipartite, so the odd-cycle
-  clause of `TauCeti.SymmetrizableDatum.LusztigConditions` holds automatically in finite type
-  (`TauCeti.SymmetrizableDatum.lusztigConditions_iff_of_isFiniteType`);
-* for an indecomposable finite-type datum, whenever `dᵢ ≤ dⱼ` and `L > 0`, one has `dᵢ ∣ dⱼ`,
-  `ℓⱼ ∣ ℓᵢ`, and `ℓᵢ / ℓⱼ = gcd(L, dⱼ) / gcd(L, dᵢ) ∈ {1, dⱼ / dᵢ}`
-  (`TauCeti.SymmetrizableDatum.symmetrizer_dvd_and_frobeniusOrder_div_mem_of_isFiniteType`);
-* **the indecomposable finite-type dichotomy**
-  (`TauCeti.SymmetrizableDatum.modifiedDatum_cartan_eq_self_or_transpose`): for an indecomposable
-  finite-type datum, either all Frobenius orders `ℓᵢ` are equal and `A* = A` (same type), or the
-  Frobenius orders are non-constant and `A* = Aᵀ` (dual type, exchanging `Bₙ` with `Cₙ` and `G₂`,
-  `F₄` with their transposes).
+  clause of {name}`TauCeti.SymmetrizableDatum.LusztigConditions` holds automatically in finite type
+  ({forward}`TauCeti.SymmetrizableDatum.lusztigConditions_iff_of_isFiniteType`);
+* for an indecomposable finite-type datum, whenever $`d_i \le d_j` and $`L > 0`, one has
+  $`d_i \mid d_j`, $`\mathcal{l}_j \mid \mathcal{l}_i`, and
+  $`\mathcal{l}_i / \mathcal{l}_j = \gcd(L, d_j) / \gcd(L, d_i) \in \{1, d_j / d_i\}`
+  ({forward}`TauCeti.SymmetrizableDatum.symmetrizer_dvd_and_frobeniusOrder_div_mem_of_isFiniteType`);
+* *the indecomposable finite-type dichotomy*
+  ({forward}`TauCeti.SymmetrizableDatum.modifiedDatum_cartan_eq_self_or_transpose`): for an
+  indecomposable finite-type datum, either all Frobenius orders $`\mathcal{l}_i` are equal and
+  $`A^* = A` (same type), or the Frobenius orders are non-constant and $`A^* = A^T` (dual type,
+  exchanging $`B_n` with $`C_n` and $`G_2`, $`F_4` with their transposes).
 
-The final section verifies the explicit rank-`1` and rank-`2` test cases (`G₂`, `B₂`, `A₁`),
+The final section verifies the explicit rank-$`1` and rank-$`2` test cases ($`G_2`, $`B_2`, $`A_1`),
 including non-normalized symmetrizers and the failure of Lusztig's second inequality at small
 orders.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §2.2.4, §35.1.
-* K. McGerty, *Generalized `q`-Schur algebras and quantum Frobenius*, Adv. Math. 214 (2007),
+* K. McGerty, _Generalized $`q`-Schur algebras and quantum Frobenius_, Adv. Math. 214 (2007),
   116–131 (arXiv:math/0601511), §4.
 -/
 
@@ -55,9 +60,10 @@ variable {I : Type*} (A : SymmetrizableDatum I)
 
 /-! ### Preservation of positive definiteness and finite type -/
 
-/-- Scaling a rational row-weight `d` by `ℓᵢ²` preserves positive definiteness when passing from
-`A` to `A*`, since `(ℓᵢ² dᵢ) aᵢⱼ* = ℓᵢ (dᵢ aᵢⱼ) ℓⱼ` is congruent to `(dᵢ aᵢⱼ)` by the invertible
-diagonal matrix `diag(ℓᵢ)`. -/
+/-- Scaling a rational row-weight {lean}`d` by $`\mathcal{l}_i^2` preserves positive definiteness
+when passing from {lean}`A` to $`A^*`, since
+$`(\mathcal{l}_i^2 d_i) a_{ij}^* = \mathcal{l}_i (d_i a_{ij}) \mathcal{l}_j` is congruent to
+$`(d_i a_{ij})` by the invertible diagonal matrix $`\operatorname{diag}(\mathcal{l}_i)`. -/
 theorem posDef_mul_modifiedDatum_cartan_iff {L : ℕ} (hL : 0 < L) (d : I → ℚ) :
     (_root_.Matrix.of fun i j ↦
       (A.frobeniusOrder L i : ℚ) ^ 2 * d i * ((A.modifiedDatum L hL).cartan i j : ℚ)).PosDef ↔
@@ -82,8 +88,9 @@ theorem posDef_mul_modifiedDatum_cartan_iff {L : ℕ} (hL : 0 < L) (d : I → �
     linear_combination (A.frobeniusOrder L i : ℚ) * d i * hij
   rw [hcongr, _root_.Matrix.IsUnit.posDef_star_left_conjugate_iff hU]
 
-/-- For any symmetrizable datum and `L > 0`, the symmetrized matrix of the modified datum is
-positive definite over `ℤ` if and only if the original symmetrized matrix is positive definite. -/
+/-- For any symmetrizable datum and $`L > 0`, the symmetrized matrix of the modified datum is
+positive definite over $`\mathbb{Z}` if and only if the original symmetrized matrix is positive
+definite. -/
 @[simp]
 theorem posDef_symmetrizedMatrix_modifiedDatum_iff {L : ℕ} (hL : 0 < L) :
     (A.modifiedDatum L hL).symmetrizedMatrix.PosDef ↔ A.symmetrizedMatrix.PosDef := by
@@ -91,7 +98,7 @@ theorem posDef_symmetrizedMatrix_modifiedDatum_iff {L : ℕ} (hL : 0 < L) :
   convert A.posDef_mul_modifiedDatum_cartan_iff hL (fun i ↦ (A.symmetrizer i : ℚ)) using 2 <;>
     ext i j <;> simp
 
-/-- Modifying a symmetrizable datum preserves `TauCeti.IsFiniteType`. -/
+/-- Modifying a symmetrizable datum preserves {name}`TauCeti.IsFiniteType`. -/
 @[simp]
 theorem isFiniteType_modifiedDatum_iff {L : ℕ} (hL : 0 < L) :
     IsFiniteType (A.modifiedDatum L hL).cartan ↔ IsFiniteType A.cartan := by
@@ -115,7 +122,7 @@ theorem isFiniteType_modifiedDatum_iff {L : ℕ} (hL : 0 < L) :
       (fun i ↦ mul_pos (pow_pos (hw i) 2) (hd i))
       ((A.posDef_mul_modifiedDatum_cartan_iff hL d).mpr hpd)
 
-/-- Modifying a symmetrizable datum preserves Mathlib's `Matrix.IsFiniteCartan`. -/
+/-- Modifying a symmetrizable datum preserves Mathlib's {name}`Matrix.IsFiniteCartan`. -/
 theorem isFiniteCartan_modifiedDatum [Fintype I] [DecidableEq I]
     (hM : A.cartan.IsFiniteCartan) {L : ℕ} (hL : 0 < L) :
     (A.modifiedDatum L hL).cartan.IsFiniteCartan := by
@@ -132,7 +139,8 @@ theorem isFiniteCartan_modifiedDatum [Fintype I] [DecidableEq I]
   simp [mul_assoc]
 
 /-- In finite type, the diagram is automatically bipartite (since it is acyclic), so Lusztig's
-conditions reduce to the inequalities `1 - aᵢⱼ ≤ ℓᵢ` for `i ≠ j` with `2 ≤ ℓⱼ`. -/
+conditions reduce to the inequalities $`1 - a_{ij} \le \mathcal{l}_i` for $`i \ne j` with
+$`2 \le \mathcal{l}_j`. -/
 theorem lusztigConditions_iff_of_isFiniteType (h : IsFiniteType A.cartan) (L : ℕ) :
     A.LusztigConditions L ↔
       ∀ i j, i ≠ j → 2 ≤ A.frobeniusOrder L j → 1 - A.cartan i j ≤ A.frobeniusOrder L i := by
@@ -141,8 +149,9 @@ theorem lusztigConditions_iff_of_isFiniteType (h : IsFiniteType A.cartan) (L : �
 
 /-! ### Short/long Frobenius order ratios and the same-vs-dual dichotomy -/
 
-/-- In an indecomposable finite-type datum, whenever `dᵢ ≤ dⱼ` and `L > 0`, one has `dᵢ ∣ dⱼ`,
-`ℓⱼ ∣ ℓᵢ`, and the ratio `ℓᵢ / ℓⱼ = gcd(L, dⱼ) / gcd(L, dᵢ)` is either `1` or `dⱼ / dᵢ`. -/
+/-- In an indecomposable finite-type datum, whenever $`d_i \le d_j` and $`L > 0`, one has
+$`d_i \mid d_j`, $`\mathcal{l}_j \mid \mathcal{l}_i`, and the ratio
+$`\mathcal{l}_i / \mathcal{l}_j = \gcd(L, d_j) / \gcd(L, d_i)` is either $`1` or $`d_j / d_i`. -/
 theorem symmetrizer_dvd_and_frobeniusOrder_div_mem_of_isFiniteType
     (hft : IsFiniteType A.cartan) (hA : A.cartan.IsIndecomposable)
     {i j : I} (hle : A.symmetrizer i ≤ A.symmetrizer j) {L : ℕ} (hL : 0 < L) :
@@ -188,9 +197,9 @@ theorem symmetrizer_dvd_and_frobeniusOrder_div_mem_of_isFiniteType
   · rw [h2]; simpa using Nat.prime_two.eq_one_or_self_of_dvd _ (Nat.gcd_dvd_right _ 2)
   · rw [h3]; simpa using Nat.prime_three.eq_one_or_self_of_dvd _ (Nat.gcd_dvd_right _ 3)
 
-/-- **Dual-type branch of the finite-type dichotomy.** In an indecomposable finite-type datum,
-whenever two nodes have distinct Frobenius orders `ℓᵢ ≠ ℓⱼ` (`L > 0`), the modified Cartan matrix
-is the transpose `Aᵀ` of `A` (the dual root-system type). -/
+/-- *Dual-type branch of the finite-type dichotomy.* In an indecomposable finite-type datum,
+whenever two nodes have distinct Frobenius orders $`\mathcal{l}_i \ne \mathcal{l}_j` ($`L > 0`), the
+modified Cartan matrix is the transpose $`A^T` of {lean}`A` (the dual root-system type). -/
 theorem modifiedDatum_cartan_eq_transpose_of_frobeniusOrder_ne
     (hft : IsFiniteType A.cartan) (hA : A.cartan.IsIndecomposable)
     {L : ℕ} (hL : 0 < L) (hne : ∃ i j, A.frobeniusOrder L i ≠ A.frobeniusOrder L j) :
@@ -243,9 +252,9 @@ theorem modifiedDatum_cartan_eq_transpose_of_frobeniusOrder_ne
       (A.frobeniusOrder L i : ℤ) * A.cartan j i * hpj
   rw [modifiedDatum_cartan_apply, hnum, Int.mul_ediv_cancel_left _ hli, Matrix.transpose_apply]
 
-/-- **The indecomposable finite-type dichotomy.** For an indecomposable finite-type datum and
-`L > 0`, either all Frobenius orders `ℓᵢ` are equal and `A* = A`, or the Frobenius orders are not
-all equal and `A* = Aᵀ` (the dual Dynkin type). -/
+/-- *The indecomposable finite-type dichotomy.* For an indecomposable finite-type datum and
+$`L > 0`, either all Frobenius orders $`\mathcal{l}_i` are equal and $`A^* = A`, or the Frobenius
+orders are not all equal and $`A^* = A^T` (the dual Dynkin type). -/
 theorem modifiedDatum_cartan_eq_self_or_transpose
     (hft : IsFiniteType A.cartan) (hA : A.cartan.IsIndecomposable) {L : ℕ} (hL : 0 < L) :
     ((∀ i j, A.frobeniusOrder L i = A.frobeniusOrder L j) ∧
@@ -265,7 +274,7 @@ section Checks
 
 open TauCeti TauCeti.SymmetrizableDatum
 
-/-- Normalized `G₂` datum with `A = [[2, -3], [-1, 2]]` and `d = (1, 3)`. -/
+/-- Normalized $`G_2` datum with $`A = [[2, -3], [-1, 2]]` and $`d = (1, 3)`. -/
 private def g2NormDatum : SymmetrizableDatum (Fin 2) where
   cartan := !![2, -3; -1, 2]
   isGeneralizedCartan :=
@@ -276,7 +285,7 @@ private def g2NormDatum : SymmetrizableDatum (Fin 2) where
   symmetrizer_pos := by simp [Fin.forall_fin_two]
   symmetrizes := by decide
 
-/-- Non-normalized `G₂` datum with `d = (2, 6)`. -/
+/-- Non-normalized $`G_2` datum with $`d = (2, 6)`. -/
 private def g2ScaledDatum : SymmetrizableDatum (Fin 2) where
   cartan := !![2, -3; -1, 2]
   isGeneralizedCartan :=
@@ -287,7 +296,7 @@ private def g2ScaledDatum : SymmetrizableDatum (Fin 2) where
   symmetrizer_pos := by simp [Fin.forall_fin_two]
   symmetrizes := by decide
 
-/-- Normalized `B₂` datum with `A = [[2, -2], [-1, 2]]` and `d = (1, 2)`. -/
+/-- Normalized $`B_2` datum with $`A = [[2, -2], [-1, 2]]` and $`d = (1, 2)`. -/
 private def b2NormDatum : SymmetrizableDatum (Fin 2) where
   cartan := !![2, -2; -1, 2]
   isGeneralizedCartan :=
@@ -298,7 +307,7 @@ private def b2NormDatum : SymmetrizableDatum (Fin 2) where
   symmetrizer_pos := by simp [Fin.forall_fin_two]
   symmetrizes := by decide
 
-/-- Non-normalized `B₂` datum with `d = (2, 4)`. -/
+/-- Non-normalized $`B_2` datum with $`d = (2, 4)`. -/
 private def b2ScaledDatum : SymmetrizableDatum (Fin 2) where
   cartan := !![2, -2; -1, 2]
   isGeneralizedCartan :=
@@ -309,7 +318,7 @@ private def b2ScaledDatum : SymmetrizableDatum (Fin 2) where
   symmetrizer_pos := by simp [Fin.forall_fin_two]
   symmetrizes := by decide
 
-/-- Non-normalized `A₁` datum with `A = [[2]]` and `d = (2)`. -/
+/-- Non-normalized $`A_1` datum with $`A = [[2]]` and $`d = (2)`. -/
 private def a1ScaledDatum : SymmetrizableDatum (Fin 1) where
   cartan := !![2]
   isGeneralizedCartan :=

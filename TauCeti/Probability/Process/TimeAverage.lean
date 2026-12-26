@@ -11,6 +11,8 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.LebesgueDifferentiationTh
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Arctan
 
+set_option doc.verso true
+
 /-!
 # Predictable backward time averages
 
@@ -26,16 +28,17 @@ a predictable representative of every progressive process, equal at almost every
 time on every path. Fubini then gives equality for time × measure on every finite horizon.
 This permits progressive coefficients to be used as predictable stochastic integrands while
 preserving their time-product almost-everywhere identities. The differentiation step uses
-Mathlib's `LocallyIntegrable.ae_hasDerivAt_integral`.
+Mathlib's {name}`LocallyIntegrable.ae_hasDerivAt_integral`.
 
-Time is nonnegative real. In real time integrals the process is extended to negative times
-by its initial value. The backward averages use the interval `[(t - ε)⁺, t]` and the fixed
-normalization `1 / ε`; in particular, they vanish at time zero. No fixed-time modification or
-indistinguishability conclusion is asserted by almost-everywhere convergence in time.
+Time is nonnegative real. In real time integrals the process is extended to negative times by its
+initial value. The backward averages use the interval $`[(t - \varepsilon)^+, t]` and the fixed
+normalization $`1 / \varepsilon`; in particular, they vanish at time zero. No fixed-time
+modification or indistinguishability conclusion is asserted by almost-everywhere convergence in
+time.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.
 -/
 

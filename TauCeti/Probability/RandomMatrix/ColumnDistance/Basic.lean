@@ -11,13 +11,15 @@ import TauCeti.Analysis.InnerProductSpace.Projection.SupSpan
 import TauCeti.Analysis.Normed.Module.FiniteSpan
 import TauCeti.Probability.Independence.Integration
 
+set_option doc.verso true
+
 /-!
 # Distances of independent columns from the span of the other columns
 
 Conditioning on the remaining columns transfers a uniform bound for each fixed span to the
 distance from their random span. For real sub-Gaussian entries with second moments at least one,
 the fixed-subspace distance inequality gives an exponential bound in the minimal codimension
-`m - (n - 1)`. The bound applies at every rank of the remaining columns.
+$`m - (n - 1)`. The bound applies at every rank of the remaining columns.
 
 ## References
 
@@ -91,7 +93,7 @@ theorem measureReal_infDist_col_span_lt_le_add {𝕜 : Type*} [RCLike 𝕜]
     exact Set.ext_iff.mp (hs ω) ω
   rwa [hevent] at hSprob
 
-/-- For a matrix with independent entries, any bound uniform over fixed spans of `n - 1`
+/-- For a matrix with independent entries, any bound uniform over fixed spans of $`n - 1`
 vectors also bounds the probability that a column is close to the random span of the other
 columns. -/
 theorem measureReal_infDist_col_span_lt_le_of_forall {𝕜 : Type*} [RCLike 𝕜]

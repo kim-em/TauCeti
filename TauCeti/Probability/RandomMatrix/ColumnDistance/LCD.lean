@@ -11,11 +11,13 @@ import TauCeti.Probability.Independence.LeastCommonDenominator
 import TauCeti.Probability.Moments.SubGaussian.AntiConcentration
 import TauCeti.Probability.RandomMatrix.RandomSubspace
 
+set_option doc.verso true
+
 /-!
 # Small distances from a column to the span of the others
 
 Arithmetic anti-concentration for a unit normal to the other columns bounds the probability
-that a column lies within distance `t` of their span by a linear term in `t` plus an
+that a column lies within distance $`t` of their span by a linear term in $`t` plus an
 exponentially small error in the dimension.
 
 ## References
@@ -82,10 +84,10 @@ private theorem columnDistance_add_exp_le {c b M C t : ℝ} {d : ℕ}
     _ ≤ _ := add_le_add le_rfl
       (mul_le_mul_of_nonneg_right (le_add_of_nonneg_right (exp_pos _).le) (exp_pos _).le)
 
-/-- For a square real matrix, the probability that a column has distance
-less than `t` from the span of the others is at most `B t + D exp (-a n)`. Entries are independent,
-sub-Gaussian with a common upper variance proxy, have second moments at least one and have a
-common law within each column. -/
+/-- For a square real matrix, the probability that a column has distance less than $`t` from the
+span of the others is at most $`B t + D \exp(-a n)`. Entries are independent, sub-Gaussian with a
+common upper variance proxy, have second moments at least one and have a common law within each
+column. -/
 theorem exists_measureReal_infDist_col_span_lt_le (K : ℝ≥0) :
     ∃ B D a : ℝ, 0 < B ∧ 0 < D ∧ 0 < a ∧
       ∀ {Ω n : Type*} [MeasurableSpace Ω] [Fintype n] {P : Measure Ω}

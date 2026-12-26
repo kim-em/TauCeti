@@ -11,41 +11,45 @@ public import TauCeti.Probability.Determinantal.ExponentialMoment
 public import TauCeti.Probability.Determinantal.Map
 public import TauCeti.Probability.RandomMatrices.GaussianEnsemble.Eigenvalues
 import TauCeti.Probability.Determinantal.GeneratingFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rescaled GUE eigenvalues
 
-The eigenvalues of the GUE, counted with multiplicity, form a determinantal point process on `ℝ`
-with the Hermite kernel `Kₙ(x, y) = ∑_{k<n} φₖ(x) φₖ(y)` with respect to Lebesgue measure
-(Anderson–Guionnet–Zeitouni, Lemma 3.2.2), where `φₖ` are the dilated Hermite functions
-`TauCeti.Probability.hermiteEnsembleFunction n k`. Local limits look at the eigenvalues through an
-affine rescaling `λ ↦ c (λ - a)`: for the bulk, `a = E` and `c = n ρ_sc(E)`; for the soft edge,
-`a = 2` and `c = n ^ (2/3)` (Anderson–Guionnet–Zeitouni, Theorems 3.1.1 and 3.1.4). This file
-gives the exact finite-`n` structure of the rescaled eigenvalues, the input of those limits.
+The eigenvalues of the GUE, counted with multiplicity, form a determinantal point process on
+$`\mathbb{R}` with the Hermite kernel $`K_n(x, y) = \sum_{k<n} \varphi_k(x) \varphi_k(y)` with
+respect to Lebesgue measure (Anderson–Guionnet–Zeitouni, Lemma 3.2.2), where $`\varphi_k` are the
+dilated Hermite functions {forward_lean}`TauCeti.Probability.hermiteEnsembleFunction n k`. Local
+limits look at the eigenvalues through an affine rescaling $`\lambda \mapsto c(\lambda - a)`: for
+the bulk, $`a = E` and $`c = n \rho_{sc}(E)`; for the soft edge, $`a = 2` and $`c = n^{2/3}`
+(Anderson–Guionnet–Zeitouni, Theorems 3.1.1 and 3.1.4). This file gives the exact finite-$`n`
+structure of the rescaled eigenvalues, the input of those limits.
 
-The rescaled eigenvalues `c (λᵢ - a)`, `c ≠ 0`, form a determinantal point process with the
-rescaled kernel `|c|⁻¹ Kₙ(a + c⁻¹ x, a + c⁻¹ y)`, so their `k`-point correlation functions are
-`|c|⁻ᵏ det [Kₙ(a + c⁻¹ xᵢ, a + c⁻¹ xⱼ)]`. Their joint count law on any family of windows is the
-count law of the finite determinantal ensemble of the rescaled functions
-`|c|^(-1/2) φₖ(a + c⁻¹ y)`, and the probability that a bounded window holds no rescaled
-eigenvalue is the Fredholm series `∑ₖ (-1)ᵏ / k! ∫_{Bᵏ} det [K'ₙ(xᵢ, xⱼ)] dx` of the rescaled
-kernel, the finite-`n` form of the gap probabilities whose limits are Fredholm determinants of the
-sine and Airy kernels.
+The rescaled eigenvalues $`c(\lambda_i - a)`, $`c \ne 0`, form a determinantal point process with
+the rescaled kernel $`|c|^{-1} K_n(a + c^{-1} x, a + c^{-1} y)`, so their $`k`-point correlation
+functions are $`|c|^{-k} \det [K_n(a + c^{-1} x_i, a + c^{-1} x_j)]`. Their joint count law on any
+family of windows is the count law of the finite determinantal ensemble of the rescaled functions
+$`|c|^{-1/2} \varphi_k(a + c^{-1} y)`, and the probability that a bounded window holds no rescaled
+eigenvalue is the Fredholm series $`\sum_k \frac{(-1)^k}{k!} \int_{B^k} \det [K'_n(x_i, x_j)] \, dx`
+of the rescaled kernel, the finite-$`n` form of the gap probabilities whose limits are Fredholm
+determinants of the sine and Airy kernels.
 
 ## Main results
 
-* `TauCeti.Probability.isDeterminantal_ofTuple_orderedEigenvalues_gueMeasure`: the GUE eigenvalue
-  point process is determinantal with the Hermite kernel.
-* `TauCeti.Probability.isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure`: the
+* {forward}`TauCeti.Probability.isDeterminantal_ofTuple_orderedEigenvalues_gueMeasure`: the GUE
+  eigenvalue point process is determinantal with the Hermite kernel.
+* {forward}`TauCeti.Probability.isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure`: the
   rescaled eigenvalues form a determinantal point process with the rescaled Hermite kernel.
-* `TauCeti.Probability.map_particleCount_mul_sub_orderedEigenvalues_gueMeasure`: the joint count
-  law of the rescaled eigenvalues is the count law of the rescaled Hermite ensemble.
-* `measureReal_gueMeasure_particleCount_mul_sub_orderedEigenvalues_eq_zero_eq_tsum`: the gap
-  probability of the rescaled eigenvalues as a Fredholm series.
+* {forward}`TauCeti.Probability.map_particleCount_mul_sub_orderedEigenvalues_gueMeasure`: the joint
+  count law of the rescaled eigenvalues is the count law of the rescaled Hermite ensemble.
+* {forward (full := TauCeti.Probability.measureReal_gueMeasure_particleCount_mul_sub_orderedEigenvalues_eq_zero_eq_tsum)}`measureReal_gueMeasure_particleCount_mul_sub_orderedEigenvalues_eq_zero_eq_tsum`:
+  the gap probability of the rescaled eigenvalues as a Fredholm series.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemma 3.2.2, Theorems 3.1.1 and 3.1.4, and (3.1.6).
 -/
 
@@ -60,9 +64,10 @@ namespace TauCeti.Probability
 
 variable {n : ℕ}
 
-/-- **The GUE eigenvalues form a determinantal point process** (Anderson–Guionnet–Zeitouni,
-Lemma 3.2.2): the point measure `∑ᵢ δ_{λᵢ}` of the GUE eigenvalues, counted with multiplicity, is
-a determinantal point process with the Hermite kernel `Kₙ` with respect to Lebesgue measure. -/
+/-- *The GUE eigenvalues form a determinantal point process* (Anderson–Guionnet–Zeitouni, Lemma
+3.2.2): the point measure $`\sum_i \delta_{\lambda_i}` of the GUE eigenvalues, counted with
+multiplicity, is a determinantal point process with the Hermite kernel $`K_n` with respect to
+Lebesgue measure. -/
 theorem isDeterminantal_ofTuple_orderedEigenvalues_gueMeasure :
     IsDeterminantal (gueMeasure n) (fun H ↦ PointMeasure.ofTuple (orderedEigenvalues H))
       (hermiteKernel n) volume := by
@@ -83,9 +88,10 @@ theorem isDeterminantal_ofTuple_orderedEigenvalues_gueMeasure :
   rw [hlaw, hk]
   exact h.map
 
-/-- **Rescaled GUE eigenvalues form a determinantal point process.** For `c ≠ 0` and `a`, the
-point measure of the rescaled eigenvalues `c (λᵢ - a)` is a determinantal point process with the
-rescaled Hermite kernel `|c|⁻¹ Kₙ(a + c⁻¹ x, a + c⁻¹ y)` with respect to Lebesgue measure. -/
+/-- *Rescaled GUE eigenvalues form a determinantal point process.* For $`c \ne 0` and {lean}`a`, the
+point measure of the rescaled eigenvalues $`c(\lambda_i - a)` is a determinantal point process with
+the rescaled Hermite kernel $`|c|^{-1} K_n(a + c^{-1} x, a + c^{-1} y)` with respect to Lebesgue
+measure. -/
 theorem isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure {c : ℝ} (hc : c ≠ 0)
     (a : ℝ) :
     IsDeterminantal (gueMeasure n)
@@ -96,10 +102,10 @@ theorem isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure {c : ℝ} 
     RCLike.ofReal_real_eq_id, id, smul_eq_mul] using
     (isDeterminantal_ofTuple_orderedEigenvalues_gueMeasure (n := n)).map_smul_sub hc a
 
-/-- **Joint count laws of rescaled GUE eigenvalues.** For `c ≠ 0`, `a` and a family of measurable
-windows `B j`, the joint law of the numbers of rescaled eigenvalues `c (λᵢ - a)` in the windows is
-the count law of the finite determinantal ensemble of the rescaled dilated Hermite functions
-`|c|^(-1/2) φₖ(a + c⁻¹ y)`, `k < n`. -/
+/-- *Joint count laws of rescaled GUE eigenvalues.* For $`c \ne 0`, {lean}`a` and a family of
+measurable windows $`B(j)`, the joint law of the numbers of rescaled eigenvalues $`c(\lambda_i - a)`
+in the windows is the count law of the finite determinantal ensemble of the rescaled dilated Hermite
+functions $`|c|^{-1/2} \varphi_k(a + c^{-1} y)`, $`k < n`. -/
 theorem map_particleCount_mul_sub_orderedEigenvalues_gueMeasure {κ : Type*} {B : κ → Set ℝ}
     (hB : ∀ j, MeasurableSet (B j)) {c : ℝ} (hc : c ≠ 0) (a : ℝ) :
     (gueMeasure n).map (fun H j ↦ particleCount (fun i ↦ c * (orderedEigenvalues H i - a)) (B j)) =
@@ -123,10 +129,12 @@ theorem map_particleCount_mul_sub_orderedEigenvalues_gueMeasure {κ : Type*} {B 
   funext x j
   exact (particleCount_preimage (fun x ↦ c * (x - a)) x (B j)).symm
 
-/-- **Gap probabilities of rescaled GUE eigenvalues** as Fredholm series. For `c ≠ 0`, `a` and a
-measurable window `B` with compact closure, the probability that no rescaled eigenvalue
-`c (λᵢ - a)` lies in `B` is `∑ₖ (-1)ᵏ / k! ∫_{Bᵏ} det [K'ₙ(xᵢ, xⱼ)] dx` for the rescaled Hermite
-kernel `K'ₙ(x, y) = |c|⁻¹ Kₙ(a + c⁻¹ x, a + c⁻¹ y)` (Anderson–Guionnet–Zeitouni, (3.1.6)). -/
+/-- *Gap probabilities of rescaled GUE eigenvalues* as Fredholm series. For $`c \ne 0`, {lean}`a`
+and a measurable window {lean}`B` with compact closure, the probability that no rescaled eigenvalue
+$`c(\lambda_i - a)` lies in {lean}`B` is
+$`\sum_k \frac{(-1)^k}{k!} \int_{B^k} \det [K'_n(x_i, x_j)] \, dx` for the rescaled Hermite kernel
+$`K'_n(x, y) = |c|^{-1} K_n(a + c^{-1} x, a + c^{-1} y)` (Anderson–Guionnet–Zeitouni, (3.1.6)).
+-/
 theorem measureReal_gueMeasure_particleCount_mul_sub_orderedEigenvalues_eq_zero_eq_tsum
     {B : Set ℝ} (hB : MeasurableSet B) (hBc : IsCompact (closure B)) {c : ℝ} (hc : c ≠ 0) (a : ℝ) :
     (gueMeasure n).real {H | particleCount (fun i ↦ c * (orderedEigenvalues H i - a)) B = 0} =

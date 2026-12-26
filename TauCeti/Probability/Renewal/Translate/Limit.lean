@@ -14,53 +14,59 @@ import Mathlib.MeasureTheory.Group.IntegralConvolution
 import Mathlib.MeasureTheory.Integral.CompactlySupported
 import Mathlib.MeasureTheory.Integral.Prod
 import Mathlib.MeasureTheory.Integral.RieszMarkovKakutani.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Limits of translated renewal measures are harmonic
 
-Let `U = ∑ n, F^{∗n}` be the renewal measure of a probability measure `F` on `ℝ≥0` with
-`F {0} < 1`, and regard it as a measure on the real line. Translating it by `-t` gives the measure
-`Uₜ = U.map (s ↦ s - t)` (`MeasureTheory.Measure.translatedRenewalMeasure`), which sees the
-renewals near time `t`. The renewal equation `U = δ₀ + F ∗ U` translates to
+Let $`U = \sum_n F^{*n}` be the renewal measure of a probability measure $`F` on $`\mathbb{R}\ge0`
+with $`F\{0\} < 1`, and regard it as a measure on the real line. Translating it by $`-t` gives the
+measure $`U_t = U \circ (s \mapsto s - t)^{-1}`, the image of $`U` under $`s \mapsto s - t`
+({name}`MeasureTheory.Measure.translatedRenewalMeasure`), which sees the renewals near time $`t`.
+The renewal equation $`U = \delta_0 + F * U` translates to
 
-```text
+```
 Uₜ = δ_{-t} + F ∗ Uₜ
 ```
 
-(`MeasureTheory.Measure.translatedRenewalMeasure_eq_dirac_add_conv`).
+({name}`MeasureTheory.Measure.translatedRenewalMeasure_eq_dirac_add_conv`).
 
-As `t → ∞` the point mass `δ_{-t}` escapes to `-∞`. This file shows that consequently every vague
-limit `η` of translates `U_{t i}` with `t i → ∞` is `F`-harmonic, `F ∗ η = η`. Vague convergence
-is expressed directly by convergence of the integrals of all continuous compactly supported test
-functions, and `η` is assumed locally finite. No assumption on the mean of `F` or on its lattice
-structure is needed.
+As $`t \to \infty` the point mass $`\delta_{-t}` escapes to $`-\infty`. This file shows that
+consequently every vague limit $`\eta` of translates $`U_{t i}` with $`t i \to \infty` is
+$`F`-harmonic, $`F * \eta = \eta`. Vague convergence is expressed directly by convergence of the
+integrals of all continuous compactly supported test functions, and $`\eta` is assumed locally
+finite. No assumption on the mean of $`F` or on its lattice structure is needed.
 
-In Feller's proof of Blackwell's renewal theorem for nonlattice `F`, this harmonicity, combined
-with the theorem that a uniformly locally bounded `F`-harmonic measure is a multiple of Lebesgue
+In Feller's proof of Blackwell's renewal theorem for nonlattice $`F`, this harmonicity, combined
+with the theorem that a uniformly locally bounded $`F`-harmonic measure is a multiple of Lebesgue
 measure, identifies every limit of the translates.
 
 ## Main results
 
-* `MeasureTheory.Measure.measure_Icc_le_of_tendsto_integral`: a locally finite vague limit `η` of
-  translates `U_{t i}` inherits the local renewal bound, `η [a, b] ≤ U [0, b - a + 2]`, so its
-  masses of intervals of a fixed length are bounded uniformly in their position.
-* `MeasureTheory.Measure.map_coe_conv_eq_self_of_tendsto_integral`: a locally finite vague limit
-  `η` of translates `U_{t i}` with `t i → ∞` satisfies `F ∗ η = η`.
+* {forward}`MeasureTheory.Measure.measure_Icc_le_of_tendsto_integral`: a locally finite vague limit
+  $`\eta` of translates $`U_{t i}` inherits the local renewal bound,
+  $`\eta [a, b] \le U [0, b - a + 2]`, so its masses of intervals of a fixed length are bounded
+  uniformly in their position.
+* {forward}`MeasureTheory.Measure.map_coe_conv_eq_self_of_tendsto_integral`: a locally finite vague
+  limit $`\eta` of translates $`U_{t i}` with $`t i \to \infty` satisfies $`F * \eta = \eta`.
 
 ## Implementation notes
 
-Testing the translated renewal equation against `f` gives `∫ f dUₜ = f (-t) + ∫ ψ dUₜ` with
-`ψ z = ∫ f (x + z) dF(x)`. The difficulty is that `f` is compactly supported but `ψ` need not be,
-because `F` may have unbounded support. The local renewal bound `U [t, t + h] ≤ U [0, h]`
-(`MeasureTheory.Measure.translatedRenewalMeasure_Icc_add_le`) bounds the mass of the translates,
-and of their limit, on intervals of a fixed length uniformly in their position. Splitting `F` into
-its parts on `[0, M]` and on `(M, ∞)` then shows that the second part contributes at most a
-constant multiple of `F (M, ∞)` to every integral, uniformly along the translates, and the first
-part gives a compactly supported test function.
+Testing the translated renewal equation against $`f` gives
+$`\int f \, dU_t = f(-t) + \int \psi \, dU_t` with $`\psi(z) = \int f(x + z) \, dF(x)`. The
+difficulty is that $`f` is compactly supported but $`\psi` need not be, because $`F` may have
+unbounded support. The local renewal bound $`U [t, t + h] \le U [0, h]`
+({name}`MeasureTheory.Measure.translatedRenewalMeasure_Icc_add_le`) bounds the mass of the
+translates, and of their limit, on intervals of a fixed length uniformly in their position.
+Splitting $`F` into its parts on $`[0, M]` and on $`(M, \infty)` then shows that the second part
+contributes at most a constant multiple of $`F (M, \infty)` to every integral, uniformly along the
+translates, and the first part gives a compactly supported test function.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -76,7 +82,7 @@ namespace MeasureTheory.Measure
 variable {μ : Measure ℝ≥0}
 
 /-- A locally finite vague limit of translates of the renewal measure inherits the local renewal
-bound, up to enlarging the length of the interval by `2`. -/
+bound, up to enlarging the length of the interval by $`2`. -/
 theorem measure_Icc_le_of_tendsto_integral [IsProbabilityMeasure μ]
     {ι : Type*} {l : Filter ι} [l.NeBot] {t : ι → ℝ} {η : Measure ℝ} [IsLocallyFiniteMeasure η]
     (hη : ∀ f : C_c(ℝ, ℝ), Tendsto (fun i ↦ ∫ x, f x ∂μ.translatedRenewalMeasure (t i)) l
@@ -91,13 +97,14 @@ theorem measure_Icc_le_of_tendsto_integral [IsProbabilityMeasure μ]
 
 variable [IsProbabilityMeasure μ]
 
-/-- **Limits of translated renewal measures are harmonic.** Let `μ` be a probability measure on
-`ℝ≥0` with `μ {0} < 1` and renewal measure `U`. If the translates `U.map (s ↦ s - t i)` converge
-vaguely to a locally finite measure `η` on the real line, in the sense that the integrals of all
-continuous compactly supported functions converge, along translations `t i → ∞`, then
-`μ ∗ η = η`, with `μ` regarded as a measure on the real line.
+/-- *Limits of translated renewal measures are harmonic.* Let {lean}`μ` be a probability measure on
+$`\mathbb{R}\ge0` with {lean}`μ {0} < 1` and renewal measure $`U`. If the translates of $`U` under
+$`s \mapsto s - t(i)` converge vaguely to a locally finite measure {lean}`η` on the real line, in
+the sense that the integrals of all continuous compactly supported functions converge, along
+translations $`t i \to \infty`, then $`\mu * \eta = \eta`, with {lean}`μ` regarded as a measure on
+the real line.
 
-Neither a finite mean nor a nonlattice hypothesis is needed. Local finiteness of `η` cannot be
+Neither a finite mean nor a nonlattice hypothesis is needed. Local finiteness of {lean}`η` cannot be
 dropped: the integrals of compactly supported functions do not determine a measure that is
 infinite on compact sets. -/
 theorem map_coe_conv_eq_self_of_tendsto_integral (hμ : μ {0} < 1) {ι : Type*} {l : Filter ι}

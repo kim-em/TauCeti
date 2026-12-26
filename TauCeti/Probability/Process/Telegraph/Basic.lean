@@ -8,50 +8,57 @@ module
 public import TauCeti.Probability.Renewal.Count
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.Basic
 import Mathlib.MeasureTheory.Integral.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The random telegraph process
 
-A particle moves on the line at speed `|c|` and reverses its direction at the switching times of
-a renewal sequence. Let `T 0, T 1, …` be the holding times between switches and
-`N_t = renewalCountNat T t` the number of switches up to time `t`. With initial sign `σ`, the
-velocity of the particle is `V_t = c σ (-1)^(N_t)` (`TauCeti.Probability.telegraphVelocity`) and
-its position is `X_t = ∫₀ᵗ V_s ds` (`TauCeti.Probability.telegraphPosition`). Real times are passed
-to the count through `Real.toNNReal`, so the velocity at a negative time is the velocity at `0`.
-For holding times that are independent and exponential of a common rate, and a sign `±1`, this is
-the random telegraph process of Goldstein and Kac; its moments are computed in
-`TauCeti.Probability.Process.Telegraph.Moments`, its first-switch equation is proved in
-`TauCeti.Probability.Process.Telegraph.FirstSwitch`, and Kac's first-order system in
-`TauCeti.Probability.Process.Telegraph.KacSystem`.
+A particle moves on the line at speed $`|c|` and reverses its direction at the switching times of a
+renewal sequence. Let $`T 0, T 1, \ldots` be the holding times between switches and
+$`N_t = \operatorname{renewalCountNat}(T, t)` the number of switches up to time $`t`. With initial
+sign $`\sigma`, the velocity of the particle is $`V_t = c \sigma (-1)^{N_t}`
+({forward}`TauCeti.Probability.telegraphVelocity`) and its position is $`X_t = \int_0^t V_s \, ds`
+({forward}`TauCeti.Probability.telegraphPosition`). Real times are passed to the count through
+{name}`Real.toNNReal`, so the velocity at a negative time is the velocity at $`0`. For holding times
+that are independent and exponential of a common rate, and a sign $`\pm1`, this is the random
+telegraph process of Goldstein and Kac; its moments are computed in
+{module -checked}`TauCeti.Probability.Process.Telegraph.Moments`, its first-switch equation is
+proved in {module -checked}`TauCeti.Probability.Process.Telegraph.FirstSwitch`, and Kac's
+first-order system in {module -checked}`TauCeti.Probability.Process.Telegraph.KacSystem`.
 
-This file records the pathwise facts. The velocity and the position are the speed times the
-sign times those of the unit-speed process with sign `1`; the position vanishes at time `0` and
-is Lipschitz in time with constant `|c σ|`; up to the first switch, at time `T 0`, the particle
-moves at velocity `c σ`, and after it the particle moves as the telegraph process with speed `-c`
-driven by the holding times `T 1, T 2, …`; and, for measurable holding times and sign, the
-velocity and the position are jointly measurable in time and the sample point.
+This file records the pathwise facts. The velocity and the position are the speed times the sign
+times those of the unit-speed process with sign $`1`; the position vanishes at time $`0` and is
+Lipschitz in time with constant $`|c \sigma|`; up to the first switch, at time $`T 0`, the particle
+moves at velocity $`c \sigma`, and after it the particle moves as the telegraph process with speed
+$`-c` driven by the holding times $`T 1, T 2, \ldots`; and, for measurable holding times and sign,
+the velocity and the position are jointly measurable in time and the sample point.
 
 ## Main definitions
 
-* `TauCeti.Probability.telegraphVelocity c σ T t ω`: the velocity `c σ (-1)^(N_t)`.
-* `TauCeti.Probability.telegraphPosition c σ T t ω`: the position `∫₀ᵗ V_s ds`.
+* {forward_lean}`TauCeti.Probability.telegraphVelocity c σ T t ω`: the velocity
+  $`c \sigma (-1)^{N_t}`.
+* {forward_lean}`TauCeti.Probability.telegraphPosition c σ T t ω`: the position
+  $`\int_0^t V_s \, ds`.
 
 ## Main statements
 
-* `TauCeti.Probability.telegraphPosition_eq_mul`: `X_t = c σ X¹_t` for the unit-speed position
-  `X¹` with sign `1`.
-* `TauCeti.Probability.abs_telegraphPosition_sub_le`: `|X_t - X_s| ≤ |c σ| |t - s|`.
-* `TauCeti.Probability.telegraphPosition_eq_add_telegraphPosition_sub`: the first-switch
-  decomposition `X_t = c σ T 0 + X'_(t - T 0)` for `T 0 ≤ t`, where `X'` has speed `-c` and holding
-  times `T 1, T 2, …`.
-* `TauCeti.Probability.measurable_uncurry_telegraphVelocity`,
-  `TauCeti.Probability.measurable_uncurry_telegraphPosition`: joint measurability.
+* {forward}`TauCeti.Probability.telegraphPosition_eq_mul`: $`X_t = c \sigma X^1_t` for the
+  unit-speed position $`X^1` with sign $`1`.
+* {forward}`TauCeti.Probability.abs_telegraphPosition_sub_le`:
+  $`|X_t - X_s| \le |c \sigma| |t - s|`.
+* {forward}`TauCeti.Probability.telegraphPosition_eq_add_telegraphPosition_sub`: the first-switch
+  decomposition $`X_t = c \sigma T 0 + X'_{t - T 0}` for $`T 0 \le t`, where $`X'` has speed $`-c`
+  and holding times $`T 1, T 2, \ldots`.
+* {forward}`TauCeti.Probability.measurable_uncurry_telegraphVelocity`,
+  {forward}`TauCeti.Probability.measurable_uncurry_telegraphPosition`: joint measurability.
 
 ## References
 
-* Mark Kac, *A stochastic model related to the telegrapher's equation*, Rocky Mountain J. Math.
+* Mark Kac, _A stochastic model related to the telegrapher's equation_, Rocky Mountain J. Math.
   4 (1974), no. 3, 497–510.
-* S. Goldstein, *On diffusion by discontinuous movements, and on the telegraph equation*, Quart.
+* S. Goldstein, _On diffusion by discontinuous movements, and on the telegraph equation_, Quart.
   J. Mech. Appl. Math. 4 (1951), no. 2, 129–156.
 -/
 
@@ -66,14 +73,14 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*}
 
-/-- The velocity `c σ (-1)^(N_t)` of the telegraph process with speed `c`, initial sign `σ` and
-holding times `T`, where `N_t` is the number of switches up to time `t`. The real time `t` is
-passed to the count through `Real.toNNReal`. -/
+/-- The velocity $`c \sigma (-1)^{N_t}` of the telegraph process with speed {lean}`c`, initial sign
+{lean}`σ` and holding times {lean}`T`, where $`N_t` is the number of switches up to time {lean}`t`.
+The real time {lean}`t` is passed to the count through {name}`Real.toNNReal`. -/
 def telegraphVelocity (c : ℝ) (σ : Ω → ℝ) (T : ℕ → Ω → ℝ≥0) (t : ℝ) (ω : Ω) : ℝ :=
   c * σ ω * (-1) ^ renewalCountNat T t.toNNReal ω
 
-/-- The position `∫₀ᵗ V_s ds` of the telegraph process with speed `c`, initial sign `σ` and
-holding times `T`, started at `0`. -/
+/-- The position $`\int_0^t V_s \, ds` of the telegraph process with speed {lean}`c`, initial sign
+{lean}`σ` and holding times {lean}`T`, started at $`0`. -/
 def telegraphPosition (c : ℝ) (σ : Ω → ℝ) (T : ℕ → Ω → ℝ≥0) (t : ℝ) (ω : Ω) : ℝ :=
   ∫ s in (0 : ℝ)..t, telegraphVelocity c σ T s ω
 
@@ -87,12 +94,12 @@ theorem telegraphPosition_def (t : ℝ) (ω : Ω) :
     telegraphPosition c σ T t ω = ∫ s in (0 : ℝ)..t, telegraphVelocity c σ T s ω :=
   (rfl)
 
-/-- The velocity is the speed times the sign times the unit-speed velocity with sign `1`. -/
+/-- The velocity is the speed times the sign times the unit-speed velocity with sign $`1`. -/
 theorem telegraphVelocity_eq_mul (t : ℝ) (ω : Ω) :
     telegraphVelocity c σ T t ω = c * σ ω * telegraphVelocity 1 (fun _ ↦ 1) T t ω := by
   simp [telegraphVelocity_def]
 
-/-- The particle moves at speed `|c σ|`. -/
+/-- The particle moves at speed $`|c \sigma|`. -/
 @[simp]
 theorem abs_telegraphVelocity (t : ℝ) (ω : Ω) : |telegraphVelocity c σ T t ω| = |c * σ ω| := by
   simp [telegraphVelocity_def, abs_mul]
@@ -119,7 +126,7 @@ theorem intervalIntegrable_telegraphVelocity (ω : Ω) (a b : ℝ) :
     (measurable_telegraphVelocity_apply c σ T ω).aestronglyMeasurable (ae_of_all _ fun t ↦ ?_)
   simp
 
-/-- The position is the speed times the sign times the unit-speed position with sign `1`. -/
+/-- The position is the speed times the sign times the unit-speed position with sign $`1`. -/
 theorem telegraphPosition_eq_mul (t : ℝ) (ω : Ω) :
     telegraphPosition c σ T t ω = c * σ ω * telegraphPosition 1 (fun _ ↦ 1) T t ω := by
   simp only [telegraphPosition_def, telegraphVelocity_eq_mul c σ T _ ω,
@@ -136,7 +143,7 @@ theorem telegraphPosition_comp {Ω' : Type*} (f : Ω' → Ω) (t : ℝ) (ω : Ω
 theorem telegraphPosition_zero (ω : Ω) : telegraphPosition c σ T 0 ω = 0 := by
   simp [telegraphPosition_def]
 
-/-- The position is Lipschitz in time with constant `|c σ|`. -/
+/-- The position is Lipschitz in time with constant $`|c \sigma|`. -/
 theorem abs_telegraphPosition_sub_le (s t : ℝ) (ω : Ω) :
     |telegraphPosition c σ T t ω - telegraphPosition c σ T s ω| ≤ |c * σ ω| * |t - s| := by
   rw [telegraphPosition_def, telegraphPosition_def, intervalIntegral.integral_interval_sub_left
@@ -146,12 +153,12 @@ theorem abs_telegraphPosition_sub_le (s t : ℝ) (ω : Ω) :
     (f := fun r ↦ telegraphVelocity c σ T r ω) (a := s) (b := t) fun r _ ↦
       (abs_telegraphVelocity c σ T r ω).le
 
-/-- The particle stays within distance `|c σ| |t|` of its starting point. -/
+/-- The particle stays within distance $`|c \sigma| |t|` of its starting point. -/
 theorem abs_telegraphPosition_le (t : ℝ) (ω : Ω) :
     |telegraphPosition c σ T t ω| ≤ |c * σ ω| * |t| := by
   simpa using abs_telegraphPosition_sub_le c σ T 0 t ω
 
-/-- The particle started at `y` stays within distance `|y| + |c σ| |t|` of `0`. -/
+/-- The particle started at {lean}`y` stays within distance $`|y| + |c \sigma| |t|` of $`0`. -/
 theorem abs_add_telegraphPosition_le (y t : ℝ) (ω : Ω) :
     |y + telegraphPosition c σ T t ω| ≤ |y| + |c * σ ω| * |t| :=
   (abs_add_le _ _).trans (add_le_add_right (abs_telegraphPosition_le c σ T t ω) _)
@@ -163,7 +170,8 @@ theorem continuous_telegraphPosition (ω : Ω) : Continuous fun t ↦ telegraphP
 
 /-! ### The first switch -/
 
-/-- Up to the first switch, at time `T 0`, the particle moves at the constant velocity `c σ`. -/
+/-- Up to the first switch, at time {lean}`T 0`, the particle moves at the constant velocity
+$`c \sigma`. -/
 theorem telegraphPosition_of_nonneg_of_le {t : ℝ} {ω : Ω} (ht₀ : 0 ≤ t) (ht : t ≤ T 0 ω) :
     telegraphPosition c σ T t ω = c * σ ω * t := by
   have hV : EqOn (fun s ↦ telegraphVelocity c σ T s ω) (fun _ ↦ c * σ ω) (Ioo 0 t) :=
@@ -174,9 +182,9 @@ theorem telegraphPosition_of_nonneg_of_le {t : ℝ} {ω : Ω} (ht₀ : 0 ≤ t) 
     setIntegral_congr_fun measurableSet_Ioo hV, setIntegral_const]
   simp [ht₀, mul_comm]
 
-/-- **First-switch decomposition.** On a nonexplosive path, after the first switch at time `T 0`
-the particle has covered `c σ T 0` and continues as the telegraph process with speed `-c`
-driven by the remaining holding times `T 1, T 2, …`. -/
+/-- *First-switch decomposition.* On a nonexplosive path, after the first switch at time {lean}`T 0`
+the particle has covered $`c \sigma T 0` and continues as the telegraph process with speed $`-c`
+driven by the remaining holding times $`T 1, T 2, \ldots`. -/
 theorem telegraphPosition_eq_add_telegraphPosition_sub {ω : Ω}
     (hω : Filter.Tendsto (fun n ↦ arrival T n ω) Filter.atTop Filter.atTop) {t : ℝ}
     (ht : (T 0 ω : ℝ) ≤ t) :

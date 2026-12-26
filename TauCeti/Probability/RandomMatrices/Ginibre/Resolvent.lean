@@ -18,6 +18,8 @@ import TauCeti.MeasureTheory.Integral.Bochner.CauchySchwarz
 import TauCeti.Probability.Distributions.Gaussian.IntegrationByParts.Multivariate
 import TauCeti.Probability.Distributions.Gaussian.Poincare
 
+set_option doc.verso true
+
 /-!
 # Integration by parts for the shifted complex Ginibre resolvent
 
@@ -25,14 +27,14 @@ For a shifted complex Gaussian matrix, integration by parts expresses the expect
 of the Gaussian part of the Hermitian dilation and its resolvent through the diagonal block
 traces. Gaussian Poincaré controls the fluctuation of the normalized resolvent trace.
 For a scalar shift in positive dimension, the imaginary part of the expected normalized
-resolvent trace at `iη` satisfies an explicit cubic residual bound. This bound is motivated by
+resolvent trace at $`i\eta` satisfies an explicit cubic residual bound. This bound is motivated by
 the Stieltjes-transform approach to symmetrized singular values in Bordenave and Chafaï, §4.5.
 
 ## References
 
-* Anderson, Guionnet and Zeitouni, *An Introduction to Random Matrices*, Cambridge University
+* Anderson, Guionnet and Zeitouni, _An Introduction to Random Matrices_, Cambridge University
   Press, 2010, Lemma 2.4.5 (Gaussian integration by parts).
-* Bordenave and Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §4.5,
+* Bordenave and Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §4.5,
   proof of Corollary 4.10 (the Stieltjes transform of the symmetrized singular-value law
   and its cubic equation).
 -/
@@ -316,9 +318,9 @@ private theorem resolvent_ginibreComplexOfCoordinates {n : ℕ} (D : Matrix (Fin
     ginibreComplexOfCoordinates_eq_smul_rawGinibre x, smul_smul]
 
 /-- Gaussian integration by parts for the entries of the Hermitian dilation resolvent. For a
-standard complex Ginibre draw `G`, let `R` be the resolvent of the dilation of `D + a • G`.
-In an expectation against an entry of `R`, an entry of `a • G` differentiates in the conjugate
-entry direction and vice versa. The corresponding variance is `a²`. -/
+standard complex Ginibre draw $`G`, let $`R` be the resolvent of the dilation of $`D + a \cdot G`.
+In an expectation against an entry of $`R`, an entry of $`a \cdot G` differentiates in the conjugate
+entry direction and vice versa. The corresponding variance is $`a^2`. -/
 theorem integral_ginibreComplex_smul_mul_dilationResolvent {n : ℕ}
     (D : Matrix (Fin n) (Fin n) ℂ) (a : ℝ) {w : ℂ} (hw : w.im ≠ 0) (i j : Fin n)
     (k l : Fin n ⊕ Fin n) :
@@ -415,10 +417,10 @@ private theorem integral_dilationNoise_mul_ginibreResolvent_apply {n : ℕ}
         simp only [Matrix.trace, diag_apply, toBlocks₁₁_eq_submatrix, submatrix_apply,
           Finset.sum_mul]
 
-/-- The expected resolvent of a shifted complex Ginibre dilation satisfies a matrix equation
-whose right-hand side is the identity plus `a ^ 2` times the expectation of the resolvent
-weighted by its upper-left block trace. The shift matrix `D` and entry scale `a` are arbitrary,
-and the spectral parameter is nonreal. -/
+/-- The expected resolvent of a shifted complex Ginibre dilation satisfies a matrix equation whose
+right-hand side is the identity plus $`a^2` times the expectation of the resolvent weighted by its
+upper-left block trace. The shift matrix {lean}`D` and entry scale {lean}`a` are arbitrary, and the
+spectral parameter is nonreal. -/
 theorem mul_integral_ginibreComplex_dilationResolvent_eq {n : ℕ}
     (D : Matrix (Fin n) (Fin n) ℂ) (a : ℝ) {w : ℂ} (hw : w.im ≠ 0) :
     let P := ginibreComplex n n
@@ -578,8 +580,8 @@ private theorem variance_im_normalizedDilationTrace_resolvent_le {n : ℕ}
       ring
 
 /-- The variance of the imaginary part of the normalized dilation resolvent trace under the
-complex Ginibre law is bounded by `a ^ 2 / |w.im| ^ 4` for arbitrary deterministic shift
-`D` and noise scale `a`. -/
+complex Ginibre law is bounded by {lean}`a ^ 2 / |w.im| ^ 4` for arbitrary deterministic shift
+{lean}`D` and noise scale {lean}`a`. -/
 theorem variance_im_normalizedResolventTrace_ginibreComplex_le {n : ℕ}
     (D : Matrix (Fin n) (Fin n) ℂ) (a : ℝ) {w : ℂ} (hw : w.im ≠ 0) :
     let H (G : Matrix (Fin n) (Fin n) ℂ) := fromBlocks 0 (D + a • G)ᴴ (D + a • G) 0
@@ -607,8 +609,8 @@ theorem variance_im_normalizedResolventTrace_ginibreComplex_le {n : ℕ}
     refine (variance_im_normalizedDilationTrace_resolvent_le D _ hw).trans_eq ?_
     rw [two_mul_sq_mul_inv_sqrt_two]
 
-/-- At height `η > 0`, the expected absolute deviation of the normalized dilation
-resolvent trace from its mean under the complex Ginibre law is at most `|a| / η ^ 2`. -/
+/-- At height $`\eta > 0`, the expected absolute deviation of the normalized dilation
+resolvent trace from its mean under the complex Ginibre law is at most $`|a| / \eta^2`. -/
 theorem integral_norm_centered_normalizedResolventTrace_ginibreComplex_le {n : ℕ}
     (D : Matrix (Fin n) (Fin n) ℂ) (a : ℝ) {η : ℝ} (hη : 0 < η) :
     let P := ginibreComplex n n
@@ -659,8 +661,8 @@ theorem integral_norm_centered_normalizedResolventTrace_ginibreComplex_le {n : �
       have hh : a ^ 2 * η⁻¹ ^ 4 = (a * η⁻¹ ^ 2) ^ 2 := by ring
       rw [hh, Real.sqrt_sq_eq_abs, abs_mul, abs_of_nonneg (sq_nonneg η⁻¹)]
 
-/-- At height `η > 0`, the Euclidean operator norm of the expectation of the product of the
-centered normalized trace and the sample dilation resolvent is at most `|a| / η ^ 3` under the
+/-- At height $`\eta > 0`, the Euclidean operator norm of the expectation of the product of the
+centered normalized trace and the sample dilation resolvent is at most $`|a| / \eta^3` under the
 complex Ginibre law. -/
 theorem norm_integral_centered_normalizedResolventTrace_smul_ginibreComplex_dilationResolvent_le
     {n : ℕ}
@@ -803,11 +805,11 @@ private theorem norm_mean_normalizedDilationTrace_polynomial_le (n : ℕ) (z : �
       exact mul_le_of_le_one_right (norm_nonneg _) l2_opNorm_one_le)
     _ ≤ _ := by rw [add_assoc]; gcongr
 
-/-- For `η > 0`, let `u` be the imaginary part of the expected normalized dilation resolvent
-trace at `iη` for `G / √(n+1) - z • 1`. Then `u` is positive and the residual in
-`u * ((η + u)^2 + ‖z‖^2) = η + u` has an explicit bound of order `1 / √(n+1)` at fixed
-`η` and `z`. The motivation is the samplewise Stieltjes-transform interpretation for
-symmetrized singular values in Bordenave and Chafaï, §4.5. -/
+/-- For $`\eta > 0`, let $`u` be the imaginary part of the expected normalized dilation resolvent
+trace at $`i\eta` for $`G / \sqrt{n+1} - z \cdot 1`. Then $`u` is positive and the residual in
+$`u \cdot ((\eta + u)^2 + \|z\|^2) = \eta + u` has an explicit bound of order $`1 / \sqrt{n+1}` at
+fixed {lean}`η` and {lean}`z`. The motivation is the samplewise Stieltjes-transform interpretation
+for symmetrized singular values in Bordenave and Chafaï, §4.5. -/
 theorem ginibreComplex_normalizedResolventTrace_im_pos_and_le_and_abs_cubic_sub_le
     (n : ℕ) (z : ℂ) {η : ℝ} (hη : 0 < η) :
     let X (G : Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ) :=

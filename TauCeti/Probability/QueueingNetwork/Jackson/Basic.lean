@@ -13,46 +13,55 @@ import Mathlib.Topology.Algebra.InfiniteSum.Constructions
 import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.Logic.Function.Update
 import TauCeti.Topology.Algebra.InfiniteSum.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Jackson's theorem for open migration processes
 
-An open migration process (an open Jackson network) has `J` stations. Its states are the
-vectors `n : Fin J → ℕ` of station counts. A customer moves from station `j` to station `k ≠ j`
-at rate `lam j k * φ j (n j)`, leaves the network from `j` at rate `μ j * φ j (n j)` (both only
-when `n j > 0`), and enters station `k` from outside at rate `ν k`. The service function
-`φ j r` is read only at `r ≥ 1`. All data are in `ℝ≥0`, where `x / 0 = 0`.
+An open migration process (an open Jackson network) has $`J` stations. Its states are the vectors
+$`n : \operatorname{Fin}(J) \to \mathbb{N}` of station counts. A customer moves from station $`j` to
+station $`k \ne j` at rate $`\operatorname{lam}(j, k) \cdot \varphi(j, n(j))`, leaves the network
+from $`j` at rate $`\mu(j) \cdot \varphi(j, n(j))` (both only when $`n(j) > 0`), and enters station
+$`k` from outside at rate $`\nu k`. The service function $`\varphi j r` is read only at $`r \ge 1`.
+All data are in $`\mathbb{R}\ge0`, where $`x / 0 = 0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.jacksonRate lam μ ν φ n m`: the rate from `n` to `m`.
-* `TauCeti.Probability.nodeWeight α φ j n`: the weight `∏_{r = 1}^{n} α j / φ j r` of station
-  `j` with `n` customers.
-* `TauCeti.Probability.jacksonWeight α φ n`: the product weight `∏_j nodeWeight α φ j (n j)`.
+* {forward}`TauCeti.Probability.jacksonRate` lam μ ν φ n m: the rate from $`n` to $`m`.
+* {forward_lean}`TauCeti.Probability.nodeWeight α φ j n`: the weight
+  $`\prod_{r = 1}^n \alpha j / \varphi j r` of station $`j` with $`n` customers.
+* {forward_lean}`TauCeti.Probability.jacksonWeight α φ n`: the product weight
+  $`\prod_j \operatorname{nodeWeight}(\alpha, \varphi, j, n(j))`.
 
 ## Main statements
 
-* `TauCeti.Probability.sum_mul_eq_sum_of_traffic`: a solution `α` of the traffic equations
-  satisfies `∑_j α j * μ j = ∑_j ν j` (the exit flow equals the entry flow).
-* `TauCeti.Probability.isBalanced_jacksonWeight`: **Jackson's theorem**, part (a). Let
-  `φ j r ≠ 0` for `r ≥ 1` at every station with `α j ≠ 0`, and let `α` solve the traffic
-  equations `α j (μ j + ∑_{k ≠ j} lam j k) = ν j + ∑_{k ≠ j} α k lam k j`. Then the product
-  weights are balanced for the rates of the network. No positivity of `α` and no irreducibility
-  is assumed.
-* `TauCeti.Probability.reverseRate_jacksonRate`: if `φ j r ≠ 0` for `r ≥ 1` and `α j ≠ 0` for
-  every `j`, the reversed rates of the network with respect to the product weights are the rates
-  of the open migration process with routing `α k lam k j / α j`, exit rates `ν j / α j` and
-  entry rates `α k μ k`. The traffic equations are not assumed.
+* {forward}`TauCeti.Probability.sum_mul_eq_sum_of_traffic`: a solution $`\alpha` of the traffic
+  equations satisfies $`\sum_j \alpha(j) \mu(j) = \sum_j \nu(j)` (the exit flow equals the entry
+  flow).
+* {forward}`TauCeti.Probability.isBalanced_jacksonWeight`: *Jackson's theorem*, part (a). Let
+  $`\varphi j r \ne 0` for $`r \ge 1` at every station with $`\alpha j \ne 0`, and let $`\alpha`
+  solve the traffic equations
+  $`\alpha(j) \left(\mu(j) + \sum_{k \ne j} \operatorname{lam}(j, k)\right) = \nu(j) + \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`.
+  Then the product weights are balanced for the rates of the network. No positivity of $`\alpha` and
+  no irreducibility is assumed.
+* {forward}`TauCeti.Probability.reverseRate_jacksonRate`: if $`\varphi j r \ne 0` for $`r \ge 1` and
+  $`\alpha j \ne 0` for every $`j`, the reversed rates of the network with respect to the product
+  weights are the rates of the open migration process with routing
+  $`\alpha(k) \operatorname{lam}(k, j) / \alpha(j)`, exit rates $`\nu j / \alpha j` and entry rates
+  $`\alpha k \mu k`. The traffic equations are not assumed.
 
-The proof of balance follows Kelly's partial balance argument. For `n j ≥ 1` the product weights
-satisfy `w n * φ j (n j) = w (n - e_j) * α j` (`jacksonWeight_update_succ_mul`). With it, the flow
-into a state through arrivals at `j` and the flow out of it through departures from `j` are the two
-sides of the traffic equation at `j`, times `w (n - e_j)`. The entries and the exits agree since
-`∑_j α j * μ j = ∑_j ν j`.
+The proof of balance follows Kelly's partial balance argument. For $`n j \ge 1` the product weights
+satisfy $`w(n) \cdot \varphi(j, n(j)) = w(n - e_j) \cdot \alpha(j)`
+({forward (full := TauCeti.Probability.jacksonWeight_update_succ_mul)}`jacksonWeight_update_succ_mul`).
+With it, the flow into a state through arrivals at $`j` and the flow out of it through departures
+from $`j` are the two sides of the traffic equation at $`j`, times $`w (n - e_j)`. The entries and
+the exits agree since $`\sum_j \alpha(j) \mu(j) = \sum_j \nu(j)`.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979, (2.8) p. 48, (2.9) p. 49,
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979, (2.8) p. 48, (2.9) p. 49,
   Theorem 2.4, p. 49, with its proof on p. 50, and the proof of Theorem 2.5, p. 51.
 -/
 
@@ -65,10 +74,11 @@ namespace TauCeti.Probability
 
 variable {J : ℕ}
 
-/-- The rates of an **open migration process** (Jackson network) on `Fin J → ℕ`: a customer
-moves from station `j` to station `k ≠ j` at rate `lam j k * φ j (n j)`, leaves the network from
-`j` at rate `μ j * φ j (n j)` (both only when `n j > 0`), and enters station `k` from outside at
-rate `ν k`. -/
+/-- The rates of an *open migration process* (Jackson network) on {lean}`Fin J → ℕ`: a customer
+moves from station $`j` to station $`k \ne j` at rate
+$`\operatorname{lam}(j, k) \cdot \varphi(j, n(j))`, leaves the network from $`j` at rate
+$`\mu(j) \cdot \varphi(j, n(j))` (both only when $`n(j) > 0`), and enters station $`k` from outside
+at rate $`\nu k`. -/
 noncomputable def jacksonRate (lam : Fin J → Fin J → ℝ≥0) (μ ν : Fin J → ℝ≥0)
     (φ : Fin J → ℕ → ℝ≥0) (n m : Fin J → ℕ) : ℝ≥0∞ :=
   (∑ j, ∑ k, if j ≠ k ∧ 0 < n j ∧ m = update (update n j (n j - 1)) k (n k + 1)
@@ -77,7 +87,7 @@ noncomputable def jacksonRate (lam : Fin J → Fin J → ℝ≥0) (μ ν : Fin J
     then ((μ j * φ j (n j) : ℝ≥0) : ℝ≥0∞) else 0) +
   ∑ k, if m = update n k (n k + 1) then ((ν k : ℝ≥0) : ℝ≥0∞) else 0
 
-/-- The defining formula of `jacksonRate`. -/
+/-- The defining formula of {name}`jacksonRate`. -/
 theorem jacksonRate_def (lam : Fin J → Fin J → ℝ≥0) (μ ν : Fin J → ℝ≥0)
     (φ : Fin J → ℕ → ℝ≥0) (n m : Fin J → ℕ) :
     jacksonRate lam μ ν φ n m =
@@ -102,37 +112,39 @@ theorem jacksonRate_self (lam : Fin J → Fin J → ℝ≥0) (μ ν : Fin J → 
   have h₃ (k : Fin J) : ¬n = update n k (n k + 1) := key (by omega)
   simp only [jacksonRate_def, h₁, h₂, h₃, ite_false, sum_const_zero, add_zero]
 
-/-- The **weight of station `j` holding `n` customers**: `∏_{r = 1}^{n} α j / φ j r`. -/
+/-- The *weight of station {lean}`j` holding {lean}`n` customers*:
+$`\prod_{r = 1}^n \alpha j / \varphi j r`. -/
 noncomputable def nodeWeight (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (j : Fin J) (n : ℕ) :
     ℝ≥0∞ :=
   ∏ r ∈ Icc 1 n, ((α j / φ j r : ℝ≥0) : ℝ≥0∞)
 
-/-- The defining formula of `nodeWeight`. -/
+/-- The defining formula of {name}`nodeWeight`. -/
 theorem nodeWeight_def (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (j : Fin J) (n : ℕ) :
     nodeWeight α φ j n = ∏ r ∈ Icc 1 n, ((α j / φ j r : ℝ≥0) : ℝ≥0∞) := (rfl)
 
-/-- An empty station has weight `1`. -/
+/-- An empty station has weight $`1`. -/
 @[simp]
 theorem nodeWeight_zero (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (j : Fin J) :
     nodeWeight α φ j 0 = 1 := by
   simp [nodeWeight_def]
 
-/-- One more customer at station `j` multiplies its weight by `α j / φ j (n + 1)`. -/
+/-- One more customer at station {lean}`j` multiplies its weight by {lean}`α j / φ j (n + 1)`. -/
 theorem nodeWeight_succ (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (j : Fin J) (n : ℕ) :
     nodeWeight α φ j (n + 1) = nodeWeight α φ j n * ((α j / φ j (n + 1) : ℝ≥0) : ℝ≥0∞) := by
   rw [nodeWeight_def, nodeWeight_def, prod_Icc_succ_top (by omega)]
 
-/-- The **product weight** of a state: `∏_j nodeWeight α φ j (n j)`. -/
+/-- The *product weight* of a state: $`\prod_j \operatorname{nodeWeight}(\alpha, \varphi, j, n(j))`.
+-/
 noncomputable def jacksonWeight (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (n : Fin J → ℕ) :
     ℝ≥0∞ :=
   ∏ j, nodeWeight α φ j (n j)
 
-/-- The defining formula of `jacksonWeight`. -/
+/-- The defining formula of {name}`jacksonWeight`. -/
 theorem jacksonWeight_def (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0) (n : Fin J → ℕ) :
     jacksonWeight α φ n = ∏ j, nodeWeight α φ j (n j) := (rfl)
 
-/-- The product weight of a state that differs from `n` only at station `j` splits into the
-weight of station `j` and the weights of the other stations in `n`. -/
+/-- The product weight of a state that differs from {lean}`n` only at station {lean}`j` splits into
+the weight of station {lean}`j` and the weights of the other stations in {lean}`n`. -/
 private theorem jacksonWeight_update (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → ℝ≥0)
     (n : Fin J → ℕ) (j : Fin J) (v : ℕ) :
     jacksonWeight α φ (update n j v) =
@@ -141,9 +153,9 @@ private theorem jacksonWeight_update (α : Fin J → ℝ≥0) (φ : Fin J → �
     ← mul_prod_erase univ (fun i ↦ nodeWeight α φ i (update n j v i)) (mem_univ j), update_self]
   exact congrArg _ (prod_congr rfl fun i hi ↦ by rw [update_of_ne (ne_of_mem_erase hi)])
 
-/-- **The product weights shift by one customer**: if `φ j (n j + 1) ≠ 0` or `α j = 0`, then
-the weight of the state with one more customer at `j`, times the service rate `φ j (n j + 1)`, is
-the weight of `n` times `α j`. -/
+/-- *The product weights shift by one customer*: if {lean}`φ j (n j + 1) ≠ 0` or {lean}`α j = 0`,
+then the weight of the state with one more customer at {lean}`j`, times the service rate
+{lean}`φ j (n j + 1)`, is the weight of {lean}`n` times {lean}`α j`. -/
 theorem jacksonWeight_update_succ_mul {α : Fin J → ℝ≥0} {φ : Fin J → ℕ → ℝ≥0}
     {n : Fin J → ℕ} {j : Fin J} (hφ : α j ≠ 0 → φ j (n j + 1) ≠ 0) :
     jacksonWeight α φ (update n j (n j + 1)) * φ j (n j + 1) = jacksonWeight α φ n * α j := by
@@ -156,8 +168,8 @@ theorem jacksonWeight_update_succ_mul {α : Fin J → ℝ≥0} {φ : Fin J → �
   rw [jacksonWeight_update, jacksonWeight_update, nodeWeight_succ, ← h]
   ring
 
-/-- A state with a customer at `j`: its weight times `φ j (m j)` is the weight of the state with
-one customer fewer at `j`, times `α j`. -/
+/-- A state with a customer at {lean}`j`: its weight times {lean}`φ j (m j)` is the weight of the
+state with one customer fewer at {lean}`j`, times {lean}`α j`. -/
 private theorem jacksonWeight_mul_of_pos {α : Fin J → ℝ≥0} {φ : Fin J → ℕ → ℝ≥0}
     (hφ : ∀ j r, 1 ≤ r → α j ≠ 0 → φ j r ≠ 0) {m : Fin J → ℕ} {j : Fin J} (hj : 0 < m j) :
     jacksonWeight α φ m * φ j (m j) = jacksonWeight α φ (update m j (m j - 1)) * α j := by
@@ -165,9 +177,9 @@ private theorem jacksonWeight_mul_of_pos {α : Fin J → ℝ≥0} {φ : Fin J �
     (by rw [update_self]; exact hφ j _ (by omega))
   rwa [update_self, update_idem, Nat.sub_add_cancel hj, update_eq_self] at h
 
-/-- The total rate out of a state `m` of an open migration process: each occupied station `j`
-contributes `φ j (m j) * (μ j + ∑_{k ≠ j} lam j k)`, and each station `k` contributes the entry
-rate `ν k`. -/
+/-- The total rate out of a state {lean}`m` of an open migration process: each occupied station $`j`
+contributes $`\varphi(j, m(j)) \left(\mu(j) + \sum_{k \ne j} \operatorname{lam}(j, k)\right)`, and
+each station $`k` contributes the entry rate $`\nu k`. -/
 theorem outRate_jacksonRate (lam : Fin J → Fin J → ℝ≥0) (μ ν : Fin J → ℝ≥0)
     (φ : Fin J → ℕ → ℝ≥0) (m : Fin J → ℕ) :
     outRate (jacksonRate lam μ ν φ) m =
@@ -234,9 +246,10 @@ private theorem tsum_mul_jacksonRate {lam : Fin J → Fin J → ℝ≥0} {μ ν 
     rw [update_self, mul_left_comm, jacksonWeight_update_succ_mul (hφ j _ (by omega))]
     ring
 
-/-- **The exit flow equals the entry flow.** If `α` solves the traffic equations
-`α j (μ j + ∑_{k ≠ j} lam j k) = ν j + ∑_{k ≠ j} α k lam k j`, then
-`∑_j α j * μ j = ∑_j ν j`. The data may lie in any semiring with right-cancellative addition. -/
+/-- *The exit flow equals the entry flow.* If {lean}`α` solves the traffic equations
+$`\alpha(j) \left(\mu(j) + \sum_{k \ne j} \operatorname{lam}(j, k)\right) = \nu(j) + \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`,
+then $`\sum_j \alpha(j) \mu(j) = \sum_j \nu(j)`. The data may lie in any semiring with
+right-cancellative addition. -/
 theorem sum_mul_eq_sum_of_traffic {ι R : Type*} [Fintype ι] [DecidableEq ι]
     [NonUnitalNonAssocSemiring R] [IsRightCancelAdd R] {lam : ι → ι → R} {μ ν α : ι → R}
     (htraffic : ∀ j, α j * (μ j + ∑ k ∈ univ.erase j, lam j k) =
@@ -253,11 +266,11 @@ theorem sum_mul_eq_sum_of_traffic {ι R : Type*} [Fintype ι] [DecidableEq ι]
   rw [hswap] at h
   exact add_right_cancel h
 
-/-- **Jackson's theorem for open migration processes**, part (a). Let `φ j r ≠ 0` for `r ≥ 1`
-at every station with `α j ≠ 0`, and let `α` solve the traffic equations
-`α j (μ j + ∑_{k ≠ j} lam j k) = ν j + ∑_{k ≠ j} α k lam k j`. Then the product weights
-`jacksonWeight α φ` are balanced for the rates `jacksonRate lam μ ν φ`. The solution `α` may
-vanish at some stations. -/
+/-- *Jackson's theorem for open migration processes*, part (a). Let $`\varphi j r \ne 0` for
+$`r \ge 1` at every station with $`\alpha j \ne 0`, and let {lean}`α` solve the traffic equations
+$`\alpha(j) \left(\mu(j) + \sum_{k \ne j} \operatorname{lam}(j, k)\right) = \nu(j) + \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`.
+Then the product weights {lean}`jacksonWeight α φ` are balanced for the rates
+{lean}`jacksonRate lam μ ν φ`. The solution {lean}`α` may vanish at some stations. -/
 theorem isBalanced_jacksonWeight {lam : Fin J → Fin J → ℝ≥0} {μ ν : Fin J → ℝ≥0}
     {φ : Fin J → ℕ → ℝ≥0} {α : Fin J → ℝ≥0} (hφ : ∀ j r, 1 ≤ r → α j ≠ 0 → φ j r ≠ 0)
     (htraffic : ∀ j, α j * (μ j + ∑ k ∈ univ.erase j, lam j k) =
@@ -282,7 +295,8 @@ theorem jacksonWeight_ne_top (α : Fin J → ℝ≥0) (φ : Fin J → ℕ → �
   rw [nodeWeight_def]
   exact ENNReal.prod_ne_top fun r _ ↦ ENNReal.coe_ne_top
 
-/-- If `α j ≠ 0` and `φ j r ≠ 0` for `r ≥ 1`, then the product weights are nonzero. -/
+/-- If $`\alpha j \ne 0` and $`\varphi j r \ne 0` for $`r \ge 1`, then the product weights are
+nonzero. -/
 theorem jacksonWeight_ne_zero {α : Fin J → ℝ≥0} {φ : Fin J → ℕ → ℝ≥0}
     (hφ : ∀ j r, 1 ≤ r → φ j r ≠ 0) (hα : ∀ j, α j ≠ 0) (n : Fin J → ℕ) :
     jacksonWeight α φ n ≠ 0 := by
@@ -292,8 +306,9 @@ theorem jacksonWeight_ne_zero {α : Fin J → ℝ≥0} {φ : Fin J → ℕ → �
   exact prod_ne_zero_iff.2 fun r hr ↦
     ENNReal.coe_ne_zero.2 (div_ne_zero (hα j) (hφ j r (mem_Icc.1 hr).1))
 
-/-- The flow `w m * q m n` of the network equals the flow `w n * q' n m` of the reversed network
-with routing `α k lam k j / α j`, exit rates `ν j / α j` and entry rates `α k μ k`. -/
+/-- The flow $`w(m) \cdot q(m, n)` of the network equals the flow $`w(n) \cdot q'(n, m)` of the
+reversed network with routing $`\alpha(k) \operatorname{lam}(k, j) / \alpha(j)`, exit rates
+$`\nu j / \alpha j` and entry rates $`\alpha k \mu k`. -/
 private theorem jacksonWeight_mul_jacksonRate {lam : Fin J → Fin J → ℝ≥0}
     {μ ν : Fin J → ℝ≥0} {φ : Fin J → ℕ → ℝ≥0} {α : Fin J → ℝ≥0}
     (hφ : ∀ j r, 1 ≤ r → φ j r ≠ 0) (hα : ∀ j, α j ≠ 0) (m n : Fin J → ℕ) :
@@ -333,10 +348,11 @@ private theorem jacksonWeight_mul_jacksonRate {lam : Fin J → Fin J → ℝ≥0
     rw [mul_left_comm, jacksonWeight_update_succ_mul (α := α) fun _ ↦ hφ k _ (by omega),
       mul_left_comm, hdiv]
 
-/-- **The reversed open network.** Let `φ j r ≠ 0` for `r ≥ 1` and `α j ≠ 0` for every `j`;
-no traffic equations are assumed. The reversed rates of the open migration process with respect
-to the product weights are the rates of the open migration process with routing
-`α k lam k j / α j`, exit rates `ν j / α j` and entry rates `α k μ k`. -/
+/-- *The reversed open network.* Let $`\varphi j r \ne 0` for $`r \ge 1` and $`\alpha j \ne 0` for
+every $`j`; no traffic equations are assumed. The reversed rates of the open migration process with
+respect to the product weights are the rates of the open migration process with routing
+$`\alpha(k) \operatorname{lam}(k, j) / \alpha(j)`, exit rates $`\nu j / \alpha j` and entry rates
+$`\alpha k \mu k`. -/
 theorem reverseRate_jacksonRate {lam : Fin J → Fin J → ℝ≥0} {μ ν : Fin J → ℝ≥0}
     {φ : Fin J → ℕ → ℝ≥0} {α : Fin J → ℝ≥0} (hφ : ∀ j r, 1 ≤ r → φ j r ≠ 0)
     (hα : ∀ j, α j ≠ 0) (n m : Fin J → ℕ) :

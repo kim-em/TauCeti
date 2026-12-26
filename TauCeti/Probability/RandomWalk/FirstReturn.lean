@@ -10,17 +10,19 @@ public import TauCeti.Probability.RandomWalk.Ballot
 import TauCeti.Probability.Process.PathLaw.Filtration
 import TauCeti.Probability.RandomWalk.Endpoints
 
+set_option doc.verso true
+
 /-!
 # First returns of the simple random walk
 
-Write `S n = partialSum ξ n` and let `R` be the first visit to zero at or after time one,
-with value `⊤` if there is none. The probability that `R > 2 * n` equals
-the probability that `S (2 * n) = 0`. Since a return at an odd time has probability zero,
+Write $`S(n) = \operatorname{partialSum}(\xi, n)` and let $`R` be the first visit to zero at or
+after time one, with value {lean}`(⊤ : ℕ∞)` if there is none. The probability that $`R > 2 \cdot n`
+equals the probability that $`S(2 \cdot n) = 0`. Since a return at an odd time has probability zero,
 consecutive even tails determine the mass at every positive even time.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, fifth edition, Cambridge University Press,
+* R. Durrett, _Probability: Theory and Examples_, fifth edition, Cambridge University Press,
   2019, §4.9, Lemma 4.9.3 and equation (4.9.2).
 -/
 
@@ -56,9 +58,9 @@ theorem measure_lt_hittingAfter_zero (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
   rw [hω, Nat.cast_withTop, WithTop.untopA_eq_untop WithTop.coe_ne_top, WithTop.untop_coe] at hmem
   exact Set.mem_singleton_iff.mp hmem
 
-/-- The probability of a first return at time `2 * n` is the drop in the return probability
-from time `2 * (n - 1)` to time `2 * n`. At `n = 0` both sides vanish by the positive starting
-time and truncated subtraction. -/
+/-- The probability of a first return at time $`2 \cdot n` is the drop in the return probability
+from time $`2 \cdot (n - 1)` to time $`2 \cdot n`. At $`n = 0` both sides vanish by the positive
+starting time and truncated subtraction. -/
 theorem measure_hittingAfter_zero_eq_two_mul (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
     P {ω | Function.hittingAfter (partialSum ξ · ω) {0} 1 = ↑(2 * n)} =
       P {ω | partialSum ξ (2 * (n - 1)) ω = 0} - P {ω | partialSum ξ (2 * n) ω = 0} := by

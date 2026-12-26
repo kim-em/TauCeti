@@ -8,23 +8,27 @@ module
 public import TauCeti.Probability.Process.HittingTime
 public import TauCeti.Topology.Order.Cadlag
 import TauCeti.Topology.Order.Monotone.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Deterministic simple counting paths
 
-`TauCeti.Probability.IsSimpleCountingPath` packages the pathwise regularity of a standard counting
-trajectory `f : ℝ≥0 → ℕ`: it starts at `0`, is monotone and right-continuous, and has jumps from the
-left of size at most `1` at every positive time. From these four properties it follows that `f` is
-càdlàg, continuous at `0`, has only finitely many discontinuities on each bounded interval `[0, T]`,
-satisfies `leftLim f t + 1 = f t` at every discontinuity, and attains each level `c` at any finite
-first hitting time of `Set.Ici c`, which then strictly precedes the hit of `c + 1` (and of any
-higher level `c₂ > c`).
+{forward}`TauCeti.Probability.IsSimpleCountingPath` packages the pathwise regularity of a standard
+counting trajectory $`f : \mathbb{R}\ge0 \to \mathbb{N}`: it starts at $`0`, is monotone and
+right-continuous, and has jumps from the left of size at most $`1` at every positive time. From
+these four properties it follows that $`f` is càdlàg, continuous at $`0`, has only finitely many
+discontinuities on each bounded interval $`[0, T]`, satisfies
+$`\operatorname{leftLim}(f, t) + 1 = f(t)` at every discontinuity, and attains each level $`c` at
+any finite first hitting time of {name}`Set.Ici` $`c`, which then strictly precedes the hit of
+$`c + 1` (and of any higher level $`c_2 > c`).
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3.
-* O. Kallenberg, *Foundations of Modern Probability*, third edition, Springer, 2021, Theorem 15.2.
+* O. Kallenberg, _Foundations of Modern Probability_, third edition, Springer, 2021, Theorem 15.2.
 -/
 
 public section
@@ -34,16 +38,18 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- A trajectory `f : ℝ≥0 → ℕ` is a **simple counting path** if it starts at `0`, is monotone and
-right-continuous, and jumps from the left by at most `1` at every positive time. -/
+/-- A trajectory $`f : \mathbb{R}\ge0 \to \mathbb{N}` is a *simple counting path* if it starts at
+$`0`, is monotone and right-continuous, and jumps from the left by at most $`1` at every positive
+time. -/
 structure IsSimpleCountingPath (f : ℝ≥0 → ℕ) : Prop where
-  /-- The count at time `0` is `0`. -/
+  /-- The count at time $`0` is $`0`. -/
   apply_zero : f 0 = 0
   /-- The count is nondecreasing in time. -/
   monotone : Monotone f
   /-- The count is right-continuous at every time. -/
   isRightContinuous : IsRightContinuous f
-  /-- At every positive time `t`, some strictly earlier time `s < t` satisfies `f t ≤ f s + 1`. -/
+  /-- At every positive time {lean}`t`, some strictly earlier time $`s < t` satisfies
+  $`f t \le f s + 1`. -/
   le_add_one ⦃t : ℝ≥0⦄ : 0 < t → ∃ s < t, f t ≤ f s + 1
 
 namespace IsSimpleCountingPath
@@ -65,16 +71,16 @@ theorem fun_zero : IsSimpleCountingPath fun _ ↦ 0 :=
 theorem isCadlag {f : ℝ≥0 → ℕ} (hf : IsSimpleCountingPath f) : IsCadlag f :=
   hf.monotone.isCadlag hf.isRightContinuous
 
-/-- Coercing a simple counting path to `ℝ` preserves the càdlàg property. -/
+/-- Coercing a simple counting path to $`\mathbb{R}` preserves the càdlàg property. -/
 theorem isCadlag_natCast {f : ℝ≥0 → ℕ} (hf : IsSimpleCountingPath f) :
     IsCadlag fun t ↦ (f t : ℝ) :=
   hf.isCadlag.continuous_comp continuous_of_discreteTopology
 
-/-- A simple counting path is continuous at `0`. -/
+/-- A simple counting path is continuous at $`0`. -/
 theorem continuousAt_zero {f : ℝ≥0 → ℕ} (hf : IsSimpleCountingPath f) : ContinuousAt f 0 :=
   (hf.isRightContinuous 0).continuousAt_of_isBot fun _ ↦ zero_le
 
-/-- A simple counting path has only finitely many discontinuities on each interval `[0, T]`. -/
+/-- A simple counting path has only finitely many discontinuities on each interval $`[0, T]`. -/
 theorem finite_Iic_not_continuousAt {f : ℝ≥0 → ℕ} (hf : IsSimpleCountingPath f) (T : ℝ≥0) :
     {t ∈ Iic T | ¬ ContinuousAt f t}.Finite := by
   have hIic : (Iic T : Set ℝ≥0) = Icc 0 T := by
@@ -84,7 +90,7 @@ theorem finite_Iic_not_continuousAt {f : ℝ≥0 → ℕ} (hf : IsSimpleCounting
   exact hf.monotone.finite_Icc_not_continuousAt 0 T
 
 /-- At every discontinuity of a simple counting path, its left limit is one below its current
-value. Positivity of `t` is automatic because a simple counting path is continuous at `0`. -/
+value. Positivity of {lean}`t` is automatic because a simple counting path is continuous at $`0`. -/
 theorem leftLim_add_one_eq_of_not_continuousAt {f : ℝ≥0 → ℕ} (hf : IsSimpleCountingPath f)
     {t : ℝ≥0} (ht : ¬ ContinuousAt f t) :
     leftLim f t + 1 = f t := by
@@ -97,7 +103,8 @@ private lemma exists_Ico_le_add_one {f : ℝ≥0 → ℕ} (hf : IsSimpleCounting
   obtain ⟨s, hst, hfs⟩ := hf.le_add_one ht
   exact ⟨s, ⟨zero_le, hst⟩, hfs⟩
 
-/-- At a finite hitting time of `Set.Ici c`, a simple counting path takes the exact value `c`. -/
+/-- At a finite hitting time of {lean}`Set.Ici c`, a simple counting path takes the exact value
+{lean}`c`. -/
 theorem apply_untopA_hittingAfter_Ici {Ω : Type*} {M : ℝ≥0 → Ω → ℕ} {ω : Ω}
     (hf : IsSimpleCountingPath (M · ω)) {c : ℕ}
     (hfin : Function.hittingAfter (M · ω) (Ici c) 0 ≠ ⊤) :
@@ -105,8 +112,8 @@ theorem apply_untopA_hittingAfter_Ici {Ω : Type*} {M : ℝ≥0 → Ω → ℕ} 
   hf.isRightContinuous.apply_untopA_hittingAfter_Ici_of_le_add_one
     (by simp [hf.apply_zero]) hf.exists_Ico_le_add_one hfin
 
-/-- Along a simple counting path, any finite hitting time of `Set.Ici c` strictly precedes the
-hitting time of `Set.Ici (c + 1)`. -/
+/-- Along a simple counting path, any finite hitting time of {lean}`Set.Ici c` strictly precedes the
+hitting time of {lean}`Set.Ici (c + 1)`. -/
 theorem hittingAfter_Ici_lt_hittingAfter_Ici_add_one {Ω : Type*} {M : ℝ≥0 → Ω → ℕ} {ω : Ω}
     (hf : IsSimpleCountingPath (M · ω)) {c : ℕ}
     (hfin : Function.hittingAfter (M · ω) (Ici c) 0 ≠ ⊤) :
@@ -114,8 +121,8 @@ theorem hittingAfter_Ici_lt_hittingAfter_Ici_add_one {Ω : Type*} {M : ℝ≥0 �
   hf.isRightContinuous.hittingAfter_Ici_lt_hittingAfter_Ici_add_one_of_le_add_one
     (by simp [hf.apply_zero]) hf.exists_Ico_le_add_one hfin
 
-/-- Along a simple counting path, any finite hitting time of `Set.Ici c₁` strictly precedes the
-hitting time of `Set.Ici c₂` whenever `c₁ < c₂`. -/
+/-- Along a simple counting path, any finite hitting time of {lean}`Set.Ici c₁` strictly precedes
+the hitting time of {lean}`Set.Ici c₂` whenever $`c_1 < c_2`. -/
 theorem hittingAfter_Ici_lt_of_lt {Ω : Type*} {M : ℝ≥0 → Ω → ℕ} {ω : Ω}
     (hf : IsSimpleCountingPath (M · ω)) {c₁ c₂ : ℕ} (hc : c₁ < c₂)
     (hfin : Function.hittingAfter (M · ω) (Ici c₁) 0 ≠ ⊤) :

@@ -10,51 +10,59 @@ public import TauCeti.Probability.RandomMatrix.SpectralMoment.Expected
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.Probability.Moments.Variance
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance, variance, and concentration of Wigner empirical spectral moments
 
-For a Hermitian Wigner matrix `Hₙ₊₁`, the `k`-th moment of its empirical spectral measure embeds
-into `ℂ` as `(n + 1)⁻¹ tr(Hₙ₊₁ ^ k)` (`Matrix.ofReal_integral_pow_spectralMeasure`). Combining this
-identity with the connected two-trace covariance estimates in
-`TauCeti.Probability.RandomMatrix.Covariance` yields `O((n + 1)⁻²)` bounds for all empirical
-spectral moment covariances and variances under independent corner entries with centered
-off-diagonal coordinates and uniformly bounded moments.
+For a Hermitian Wigner matrix $`H_{n+1}`, the $`k`-th moment of its empirical spectral measure
+embeds into $`\mathbb{C}` as $`(n + 1)^{-1} tr(H_{n+1}^k)`
+({name}`Matrix.ofReal_integral_pow_spectralMeasure`). Combining this identity with the connected
+two-trace covariance estimates in {module}`TauCeti.Probability.RandomMatrix.Covariance` yields
+$`O((n + 1)^{-2})` bounds for all empirical spectral moment covariances and variances under
+independent corner entries with centered off-diagonal coordinates and uniformly bounded moments.
 
-Since `(n + 1)⁻² → 0`, the `O((n + 1)⁻²)` variance bound yields Chebyshev concentration in
+Since $`(n + 1)^{-2} \to 0`, the $`O((n + 1)^{-2})` variance bound yields Chebyshev concentration in
 probability for all empirical spectral moment fluctuations around their expectations, including for
 triangular arrays on varying probability spaces. Combined with the general expected-moment
-convergence in `TauCeti.Probability.RandomMatrix.SpectralMoment.Expected`, every `k`-th empirical
-spectral moment converges in probability to the `k`-th moment of `semicircleReal 0 s` when the
-diagonal and strictly upper-triangular entries are jointly independent within each corner, both
-entry families lie in `L^(2k)` in each corner with uniformly bounded `2k`-th absolute moment
-integrals, and the strictly upper-triangular entries are centered (with common second absolute
-moment `s` across all corners when `k` is positive and even; in particular, odd orders `2m + 1`
-specialize directly to zero without a common second-moment assumption).
-Almost-sure convergence on a fixed probability space via summability of `∑ (n + 1)⁻²` and the
-Borel--Cantelli lemma is established in
-`TauCeti.Probability.RandomMatrix.SpectralMoment.AlmostSure`.
+convergence in {module}`TauCeti.Probability.RandomMatrix.SpectralMoment.Expected`, every $`k`-th
+empirical spectral moment converges in probability to the $`k`-th moment of
+{forward_lean (ns := TauCeti.Probability)}`semicircleReal 0 s` when the diagonal and strictly
+upper-triangular entries are jointly independent within each corner, both entry families lie in
+$`L^{2k}` in each corner with uniformly bounded $`2k`-th absolute moment integrals, and the strictly
+upper-triangular entries are centered (with common second absolute moment $`s` across all corners
+when $`k` is positive and even; in particular, odd orders $`2m + 1` specialize directly to zero
+without a common second-moment assumption). Almost-sure convergence on a fixed probability space via
+summability of $`\sum_n (n + 1)^{-2}` and the Borel--Cantelli lemma is established in
+{module -checked}`TauCeti.Probability.RandomMatrix.SpectralMoment.AlmostSure`.
 
 ## Main results
 
-* `abs_covariance_integral_pow_spectralMeasure_wignerMatrix_le` and
-  `variance_integral_pow_spectralMeasure_wignerMatrix_le`: quantitative `O((n + 1)⁻²)` covariance
-  and variance bounds for empirical spectral moments of all orders without diagonal centering.
-* `measure_integral_pow_spectralMeasure_wignerMatrix_sub_mean_ge` and
-  `tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_probability`: Chebyshev tail bound
-  and convergence in probability of moment fluctuations to zero, allowing varying spaces.
-* `tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_semicircleReal_probability`: convergence in
-  probability of the `k`-th empirical spectral moment to `∫ x, x ^ k ∂semicircleReal 0 s` when
-  the diagonal and strictly upper-triangular entries are jointly independent within each corner,
-  both entry families lie in `L^(2k)` in each corner with uniformly bounded `2k`-th absolute moment
-  integrals, and the strictly upper-triangular entries are centered (with common second absolute
-  moment `s` when `k` is positive and even).
+* {forward (full := TauCeti.Probability.abs_covariance_integral_pow_spectralMeasure_wignerMatrix_le)}`abs_covariance_integral_pow_spectralMeasure_wignerMatrix_le`
+  and
+  {forward (full := TauCeti.Probability.variance_integral_pow_spectralMeasure_wignerMatrix_le)}`variance_integral_pow_spectralMeasure_wignerMatrix_le`:
+  quantitative $`O((n + 1)^{-2})` covariance and variance bounds for empirical spectral moments of
+  all orders without diagonal centering.
+* {forward (full := TauCeti.Probability.measure_integral_pow_spectralMeasure_wignerMatrix_sub_mean_ge)}`measure_integral_pow_spectralMeasure_wignerMatrix_sub_mean_ge`
+  and
+  {forward (full := TauCeti.Probability.tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_probability)}`tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_probability`:
+  Chebyshev tail bound and convergence in probability of moment fluctuations to zero, allowing
+  varying spaces.
+* {forward (full := TauCeti.Probability.tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_semicircleReal_probability)}`tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_semicircleReal_probability`:
+  convergence in probability of the $`k`-th empirical spectral moment to
+  {forward_lean (ns := TauCeti.Probability)}`∫ x, x ^ k ∂semicircleReal 0 s` when the diagonal and
+  strictly upper-triangular entries are jointly independent within each corner, both entry families
+  lie in $`L^{2k}` in each corner with uniformly bounded $`2k`-th absolute moment integrals, and the
+  strictly upper-triangular entries are centered (with common second absolute moment $`s` when $`k`
+  is positive and even).
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.4, Lemma 2.1.7.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.3.4.
 -/
 
@@ -70,11 +78,11 @@ section FixedSpace
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- **Empirical spectral moment covariance bound.** Under independent entries in the
-`(n + 1) × (n + 1)` corner in `L^(k₁ + k₂)` with centered strictly upper coordinates and
-`(k₁ + k₂)`-th absolute moments bounded by `B`, the covariance between the `k₁`-th and `k₂`-th
-empirical spectral moments of `Hₙ₊₁` has absolute value at most
-`2 * ((k₁ + k₂) / 2)^(k₁ + k₂) * B / (n + 1)²` for all `k₁, k₂, n : ℕ`. -/
+/-- *Empirical spectral moment covariance bound.* Under independent entries in the
+$`(n + 1) \times (n + 1)` corner in $`L^{k_1 + k_2}` with centered strictly upper coordinates and
+$`(k_1 + k_2)`-th absolute moments bounded by {lean}`B`, the covariance between the {lean}`k₁`-th
+and {lean}`k₂`-th empirical spectral moments of $`H_{n+1}` has absolute value at most
+$`2 \cdot ((k_1 + k_2) / 2)^{k_1 + k_2} \cdot B / (n + 1)^2` for all $`k_1, k_2, n : \mathbb{N}`. -/
 theorem abs_covariance_integral_pow_spectralMeasure_wignerMatrix_le {k₁ k₂ n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n + 1} ⊕ {i : ℕ // i < n + 1} ↦
@@ -120,10 +128,10 @@ theorem abs_covariance_integral_pow_spectralMeasure_wignerMatrix_le {k₁ k₂ n
   rw [← Real.norm_eq_abs, ← Complex.norm_real, hcov]
   simpa only [Nat.cast_add, Nat.cast_one] using hbound
 
-/-- **Empirical spectral moment variance bound (AGZ Lemma 2.1.7).** Under independent entries in
-the `(n + 1) × (n + 1)` corner in `L^(2k)` with centered strictly upper coordinates and `2k`-th
-absolute moments bounded by `B`, the variance of the `k`-th empirical spectral moment of `Hₙ₊₁` is
-at most `2 * k^(2k) * B / (n + 1)²` for every `k` and `n`. -/
+/-- *Empirical spectral moment variance bound (AGZ Lemma 2.1.7).* Under independent entries in the
+$`(n + 1) \times (n + 1)` corner in $`L^{2k}` with centered strictly upper coordinates and $`2k`-th
+absolute moments bounded by {lean}`B`, the variance of the {lean}`k`-th empirical spectral moment of
+$`H_{n+1}` is at most $`2 \cdot k^{2k} \cdot B / (n + 1)^2` for every {lean}`k` and {lean}`n`. -/
 theorem variance_integral_pow_spectralMeasure_wignerMatrix_le {k n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n + 1} ⊕ {i : ℕ // i < n + 1} ↦
@@ -150,11 +158,11 @@ theorem variance_integral_pow_spectralMeasure_wignerMatrix_le {k n : ℕ} {B : �
   rw [← covariance_self hm]
   exact (le_abs_self _).trans hcov
 
-/-- **Chebyshev tail bound for empirical spectral moments.** Under independent entries in the
-`(n + 1) × (n + 1)` corner in `L^(2k)` with centered strictly upper coordinates and `2k`-th
-absolute moments bounded by `B`, the probability that the `k`-th empirical spectral moment of
-`Hₙ₊₁` deviates from its expectation by at least `ε > 0` is bounded by
-`2 * k^(2k) * B / (n + 1)² / ε²`. -/
+/-- *Chebyshev tail bound for empirical spectral moments.* Under independent entries in the
+$`(n + 1) \times (n + 1)` corner in $`L^{2k}` with centered strictly upper coordinates and $`2k`-th
+absolute moments bounded by {lean}`B`, the probability that the {lean}`k`-th empirical spectral
+moment of $`H_{n+1}` deviates from its expectation by at least $`\varepsilon > 0` is bounded by
+$`2 \cdot k^{2k} \cdot B / (n + 1)^2 / \varepsilon^2`. -/
 theorem measure_integral_pow_spectralMeasure_wignerMatrix_sub_mean_ge {k n : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n + 1} ⊕ {i : ℕ // i < n + 1} ↦
@@ -183,8 +191,8 @@ end FixedSpace
 section VaryingSpaces
 
 /-- Empirical spectral moment fluctuations around their expectations vanish in probability under
-independent corner entries in `L^(2k)` with centered strictly upper coordinates and uniformly
-bounded `2k`-th absolute moments, including for triangular arrays on varying probability spaces. -/
+independent corner entries in $`L^{2k}` with centered strictly upper coordinates and uniformly
+bounded $`2k`-th absolute moments, including for triangular arrays on varying probability spaces. -/
 theorem tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_probability
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)]
     {P : (n : ℕ) → Measure (Ω n)}
@@ -223,12 +231,12 @@ theorem tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_mean_probability
             (tendsto_natCast_atTop_atTop.atTop_add tendsto_const_nhds)))
   exact tendsto_measure_abs_sub_integral_ge_of_tendsto_variance hmem hvar hε
 
-/-- **Convergence in probability of empirical spectral moments.** On possibly varying probability
+/-- *Convergence in probability of empirical spectral moments.* On possibly varying probability
 spaces, when the diagonal and strictly upper-triangular entries are jointly independent within each
-corner, both entry families lie in `L^(2k)` in each corner with uniformly bounded `2k`-th absolute
+corner, both entry families lie in $`L^{2k}` in each corner with uniformly bounded $`2k`-th absolute
 moment integrals, and the strictly upper-triangular entries are centered (with common second
-absolute moment `s` when `k` is positive and even), the `k`-th empirical spectral moment converges
-in probability to the `k`-th moment of `semicircleReal 0 s`. -/
+absolute moment {lean}`s` when {lean}`k` is positive and even), the {lean}`k`-th empirical spectral
+moment converges in probability to the {lean}`k`-th moment of {lean}`semicircleReal 0 s`. -/
 theorem tendsto_integral_pow_spectralMeasure_wignerMatrix_sub_semicircleReal_probability
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)]
     {P : (n : ℕ) → Measure (Ω n)}

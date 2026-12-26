@@ -6,43 +6,49 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.RandomizedSmoothing.CertifiedRadius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Half-space classifiers
 
-The *half-space classifier* with unit normal `u`, threshold `b` and classes `A ≠ B` returns `A`
-on the closed half-space `{y | ⟪y, u⟫ ≤ b}` and `B` elsewhere. It is the model case of
-randomized smoothing, where everything can be computed exactly. Write `Φ` for the standard
-Gaussian cdf and `Φ⁻¹` for its quantile. At noise scale `σ ≠ 0` its class probabilities are
+The _half-space classifier_ with unit normal $`u`, threshold $`b` and classes $`A \ne B` returns
+$`A` on the closed half-space $`\{y \mid \langle y, u\rangle \le b\}` and $`B` elsewhere. It is the
+model case of randomized smoothing, where everything can be computed exactly. Write $`\Phi` for the
+standard Gaussian cdf and $`\Phi^{-1}` for its quantile. At noise scale $`\sigma \ne 0` its class
+probabilities are
 
-* `classProb σ C A x = Φ ((b - ⟪x, u⟫) / |σ|)`, the smoothing of the half-space indicator;
-* `classProb σ C B x = Φ ((⟪x, u⟫ - b) / |σ|)`;
+* $`\operatorname{classProb}(\sigma, C, A, x) = \Phi((b - \langle x, u\rangle) / |\sigma|)`, the
+  smoothing of the half-space indicator;
+* $`\operatorname{classProb}(\sigma, C, B, x) = \Phi((\langle x, u\rangle - b) / |\sigma|)`;
 * zero for every other class.
 
-So the probit of `P_A(x)` is `(b - ⟪x, u⟫) / |σ|`, and for `σ > 0` the one-sided certified radius
-`σ Φ⁻¹ (P_A(x))`, computed from the exact class probability, is `b - ⟪x, u⟫`: the distance from
-`x` to the decision boundary when `x` lies on the side of `A`. At every noise scale the smoothed
-classifier is certified at `x` with class `A` and radius `R` exactly when
-`R ≤ max (b - ⟪x, u⟫) 0`. Hence, for `σ > 0` and `⟪x, u⟫ ≤ b`, the one-sided radius of Cohen,
-Rosenfeld and Kolter is the greatest certified radius, and it cannot be enlarged for half-space
-classifiers.
+So the probit of $`P_A(x)` is $`(b - \langle x, u\rangle) / |\sigma|`, and for $`\sigma > 0` the
+one-sided certified radius $`\sigma \Phi^{-1} (P_A(x))`, computed from the exact class probability,
+is $`b - \langle x, u\rangle`: the distance from $`x` to the decision boundary when $`x` lies on the
+side of $`A`. At every noise scale the smoothed classifier is certified at $`x` with class $`A` and
+radius $`R` exactly when $`R \le \max(b - \langle x, u\rangle, 0)`. Hence, for $`\sigma > 0` and
+$`\langle x, u\rangle \le b`, the one-sided radius of Cohen, Rosenfeld and Kolter is the greatest
+certified radius, and it cannot be enlarged for half-space classifiers.
 
 ## Main definitions
 
-* `TauCeti.Probability.RandomizedSmoothing.halfSpaceClassifier`: the half-space classifier.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.halfSpaceClassifier`: the half-space classifier.
 
 ## Main results
 
-* `TauCeti.Probability.RandomizedSmoothing.classProb_halfSpaceClassifier_left` and
-  `TauCeti.Probability.RandomizedSmoothing.classProb_halfSpaceClassifier_right`: the class
+* {forward}`TauCeti.Probability.RandomizedSmoothing.classProb_halfSpaceClassifier_left` and
+  {forward}`TauCeti.Probability.RandomizedSmoothing.classProb_halfSpaceClassifier_right`: the class
   probabilities in closed form.
-* `TauCeti.Probability.RandomizedSmoothing.smoothCertified_halfSpaceClassifier_left_iff` and
-  `TauCeti.Probability.RandomizedSmoothing.smoothCertified_halfSpaceClassifier_right_iff`: the
-  exact certified radius of either class is the distance from `x` to the decision boundary when
-  `x` lies on that class's side, and zero otherwise.
-* `TauCeti.Probability.RandomizedSmoothing.isGreatest_smoothCertified_halfSpaceClassifier`: for
-  `σ > 0` and `⟪x, u⟫ ≤ b`, the one-sided certified radius computed from the exact class
-  probability is the greatest certified radius.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.smoothCertified_halfSpaceClassifier_left_iff`
+  and
+  {forward}`TauCeti.Probability.RandomizedSmoothing.smoothCertified_halfSpaceClassifier_right_iff`:
+  the exact certified radius of either class is the distance from $`x` to the decision boundary when
+  $`x` lies on that class's side, and zero otherwise.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.isGreatest_smoothCertified_halfSpaceClassifier`:
+  for $`\sigma > 0` and $`\langle x, u\rangle \le b`, the one-sided certified radius computed from
+  the exact class probability is the greatest certified radius.
 
 ## References
 
@@ -61,8 +67,8 @@ namespace TauCeti.Probability.RandomizedSmoothing
 
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type*}
 
-/-- The *half-space classifier* with normal `u` and threshold `b` returns the class `A` on the
-closed half-space `{y | ⟪y, u⟫ ≤ b}` and the class `B` elsewhere. -/
+/-- The _half-space classifier_ with normal {lean}`u` and threshold {lean}`b` returns the class
+{lean}`A` on the closed half-space {lean}`{y | ⟪y, u⟫ ≤ b}` and the class {lean}`B` elsewhere. -/
 def halfSpaceClassifier (u : E) (b : ℝ) (A B : ι) (y : E) : ι :=
   if ⟪y, u⟫ ≤ b then A else B
 
@@ -120,11 +126,11 @@ theorem classProb_halfSpaceClassifier_of_ne (hA : c ≠ A) (hB : c ≠ B) (σ : 
     exacts [Ne.symm hA, Ne.symm hB]
   rw [classProb_def, this, measureReal_empty]
 
-/-- The exact radius of a classifier separated by a half-space: if every class other than `A`
-and `B` has probability zero, `A` is strictly more probable than `B` strictly inside the closed
-half-space `{y | ⟪y, u⟫ ≤ b}` with unit normal `u`, and `B` is strictly more probable than `A`
-strictly outside it, then `A` is certified at `x` with radius `R` exactly when
-`R ≤ max (b - ⟪x, u⟫) 0`. -/
+/-- The exact radius of a classifier separated by a half-space: if every class other than {lean}`A`
+and {lean}`B` has probability zero, {lean}`A` is strictly more probable than {lean}`B` strictly
+inside the closed half-space {lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u`, and {lean}`B` is
+strictly more probable than {lean}`A` strictly outside it, then {lean}`A` is certified at {lean}`x`
+with radius {lean}`R` exactly when {lean}`R ≤ max (b - ⟪x, u⟫) 0`. -/
 private theorem smoothCertified_iff_of_classProb_lt {f : E → ι} (hu : ‖u‖ = 1) (hAB : A ≠ B)
     (hother : ∀ c, c ≠ A → c ≠ B → ∀ y, classProb σ f c y = 0)
     (hin : ∀ y : E, ⟪y, u⟫ < b → classProb σ f B y < classProb σ f A y)
@@ -161,8 +167,8 @@ private theorem smoothCertified_iff_of_classProb_lt {f : E → ι} (hu : ‖u‖
 
 variable [BorelSpace E]
 
-/-- At noise scale `σ ≠ 0`, a half-space classifier with unit normal returns its first class
-`A` with probability `Φ ((b - ⟪x, u⟫) / |σ|)`. -/
+/-- At noise scale $`\sigma \ne 0`, a half-space classifier with unit normal returns its first class
+{lean}`A` with probability $`\Phi((b - \langle x, u\rangle) / |\sigma|)`. -/
 theorem classProb_halfSpaceClassifier_left (hu : ‖u‖ = 1) (hσ : σ ≠ 0) (hAB : A ≠ B) (x : E) :
     classProb σ (halfSpaceClassifier u b A B) A x =
       cdf (gaussianReal 0 1) ((b - ⟪x, u⟫) / |σ|) := by
@@ -170,8 +176,8 @@ theorem classProb_halfSpaceClassifier_left (hu : ‖u‖ = 1) (hσ : σ ≠ 0) (
     Set.ext fun _ => halfSpaceClassifier_eq_left_iff hAB
   rw [classProb_def, this, measureReal_stdGaussian_setOf_inner_add_smul_le hu b hσ]
 
-/-- At noise scale `σ ≠ 0`, a half-space classifier with unit normal returns its second class
-`B` with probability `Φ ((⟪x, u⟫ - b) / |σ|)`. -/
+/-- At noise scale $`\sigma \ne 0`, a half-space classifier with unit normal returns its second
+class {lean}`B` with probability $`\Phi((\langle x, u\rangle - b) / |\sigma|)`. -/
 theorem classProb_halfSpaceClassifier_right (hu : ‖u‖ = 1) (hσ : σ ≠ 0) (hAB : A ≠ B) (x : E) :
     classProb σ (halfSpaceClassifier u b A B) B x =
       cdf (gaussianReal 0 1) ((⟪x, u⟫ - b) / |σ|) := by
@@ -182,8 +188,8 @@ theorem classProb_halfSpaceClassifier_right (hu : ‖u‖ = 1) (hσ : σ ≠ 0) 
     measurable_const), measureReal_stdGaussian_setOf_inner_add_smul_le hu b hσ,
     ← cdf_gaussianReal_zero_one_neg, ← neg_div, neg_sub]
 
-/-- At noise scale `σ ≠ 0`, the probit of the probability of the first class of a half-space
-classifier with unit normal is the affine function `x ↦ (b - ⟪x, u⟫) / |σ|`. -/
+/-- At noise scale $`\sigma \ne 0`, the probit of the probability of the first class of a half-space
+classifier with unit normal is the affine function {lean}`fun x : E => (b - ⟪x, u⟫) / |σ|`. -/
 theorem quantile_gaussianReal_classProb_halfSpaceClassifier_left (hu : ‖u‖ = 1) (hσ : σ ≠ 0)
     (hAB : A ≠ B) (x : E) :
     (gaussianReal 0 1).quantile (classProb σ (halfSpaceClassifier u b A B) A x) =
@@ -214,7 +220,7 @@ theorem classProb_halfSpaceClassifier_left_lt_right (hu : ‖u‖ = 1) (hAB : A 
   exact strictMono_cdf_gaussianReal 0 one_ne_zero
     (div_lt_div_of_pos_right (by linarith) (abs_pos.2 hσ))
 
-/-- At noise scale `σ ≠ 0`, reflecting the unit normal and the threshold of a half-space
+/-- At noise scale $`\sigma \ne 0`, reflecting the unit normal and the threshold of a half-space
 classifier and swapping its two classes leaves every class probability unchanged. -/
 theorem classProb_halfSpaceClassifier_neg_neg (hu : ‖u‖ = 1) (hσ : σ ≠ 0) (A B c : ι) (x : E) :
     classProb σ (halfSpaceClassifier (-u) (-b) B A) c x =
@@ -235,10 +241,11 @@ theorem classProb_halfSpaceClassifier_neg_neg (hu : ‖u‖ = 1) (hσ : σ ≠ 0
     ring_nf
   rw [classProb_halfSpaceClassifier_of_ne hcB hcA, classProb_halfSpaceClassifier_of_ne hcA hcB]
 
-/-- **The exact certified radius of a half-space classifier.** At every noise scale, the
-smoothed half-space classifier with unit normal `u` is certified at `x` with its first class and
-radius `R` exactly when `R ≤ max (b - ⟪x, u⟫) 0`: the largest certified radius is the distance
-from `x` to the decision boundary when `x` lies in the closed half-space, and zero otherwise. -/
+/-- *The exact certified radius of a half-space classifier.* At every noise scale, the smoothed
+half-space classifier with unit normal {lean}`u` is certified at {lean}`x` with its first class and
+radius {lean}`R` exactly when {lean}`R ≤ max (b - ⟪x, u⟫) 0`: the largest certified radius is the
+distance from {lean}`x` to the decision boundary when {lean}`x` lies in the closed half-space, and
+zero otherwise. -/
 theorem smoothCertified_halfSpaceClassifier_left_iff (hu : ‖u‖ = 1) (hAB : A ≠ B) {x : E} :
     SmoothCertified σ (halfSpaceClassifier u b A B) x A R ↔ R ≤ max (b - ⟪x, u⟫) 0 :=
   smoothCertified_iff_of_classProb_lt hu hAB
@@ -246,10 +253,11 @@ theorem smoothCertified_halfSpaceClassifier_left_iff (hu : ‖u‖ = 1) (hAB : A
     (fun _ hy => classProb_halfSpaceClassifier_right_lt_left hu hAB hy σ)
     (fun _ hy => classProb_halfSpaceClassifier_left_lt_right hu hAB hy σ)
 
-/-- **The exact certified radius of the second class.** At every noise scale, the smoothed
-half-space classifier with unit normal `u` is certified at `x` with its second class and radius
-`R` exactly when `R ≤ max (⟪x, u⟫ - b) 0`: the largest certified radius is the distance from `x`
-to the decision boundary when `x` lies off the closed half-space, and zero otherwise. -/
+/-- *The exact certified radius of the second class.* At every noise scale, the smoothed half-space
+classifier with unit normal {lean}`u` is certified at {lean}`x` with its second class and radius
+{lean}`R` exactly when {lean}`R ≤ max (⟪x, u⟫ - b) 0`: the largest certified radius is the distance
+from {lean}`x` to the decision boundary when {lean}`x` lies off the closed half-space, and zero
+otherwise. -/
 theorem smoothCertified_halfSpaceClassifier_right_iff (hu : ‖u‖ = 1) (hAB : A ≠ B) {x : E} :
     SmoothCertified σ (halfSpaceClassifier u b A B) x B R ↔ R ≤ max (⟪x, u⟫ - b) 0 := by
   -- The second class is the first class of the half-space with normal `-u` and threshold `-b`.
@@ -262,11 +270,12 @@ theorem smoothCertified_halfSpaceClassifier_right_iff (hu : ‖u‖ = 1) (hAB : 
       (by rw [inner_neg_right] at hy; linarith) σ)
   rwa [inner_neg_right, neg_sub_neg] at h
 
-/-- **The one-sided radius is sharp for half-space classifiers.** For `σ > 0` and `x` in the
-closed half-space `{y | ⟪y, u⟫ ≤ b}` with unit normal `u`, the one-sided certified radius
-`σ Φ⁻¹ (P_A(x))` of `smoothCertified_of_lower_bound`, computed from the exact probability `P_A(x)`
-of the first class, is the greatest radius at which the smoothed half-space classifier is
-certified at `x` with that class. This radius is `b - ⟪x, u⟫`. -/
+/-- *The one-sided radius is sharp for half-space classifiers.* For $`\sigma > 0` and {lean}`x` in
+the closed half-space {lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u`, the one-sided certified
+radius $`\sigma \Phi^{-1} (P_A(x))` of {name}`smoothCertified_of_lower_bound`, computed from the
+exact probability $`P_A(x)` of the first class, is the greatest radius at which the smoothed
+half-space classifier is certified at {lean}`x` with that class. This radius is {lean}`b - ⟪x, u⟫`.
+-/
 theorem isGreatest_smoothCertified_halfSpaceClassifier (hu : ‖u‖ = 1) (hAB : A ≠ B)
     (hσ : 0 < σ) {x : E} (hx : ⟪x, u⟫ ≤ b) :
     IsGreatest {R | SmoothCertified σ (halfSpaceClassifier u b A B) x A R}

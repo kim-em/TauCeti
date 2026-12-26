@@ -11,6 +11,8 @@ import Mathlib.Topology.Order.LeftRightNhds
 import Mathlib.MeasureTheory.Measure.Prod
 import TauCeti.Probability.Process.Filtration.Progressive
 
+set_option doc.verso true
+
 /-!
 # Progressive measurability of stochastic processes
 
@@ -22,8 +24,8 @@ result applies to adapted càdlàg processes and permits use of the progressive 
 API. Restricting a strongly progressive process to an event measurable at every time also preserves
 strong progressivity.
 
-On each fixed horizon `T`, right-endpoint samples are taken in finite exhaustions of a countable
-dense set augmented with `T` and the right-isolated points below `T`. These approximations are
+On each fixed horizon $`T`, right-endpoint samples are taken in finite exhaustions of a countable
+dense set augmented with $`T` and the right-isolated points below $`T`. These approximations are
 measurable for the horizon's product sigma algebra; they need not be adapted at earlier times.
 Almost-sure path regularity alone does not give the literal conclusion for a raw version.
 
@@ -32,7 +34,7 @@ under arbitrary s-finite time and sample measures.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, Chapter 1, §1.
 -/
 
@@ -64,8 +66,8 @@ theorem MeasureTheory.IsStronglyProgressive.indicator
 section RightSample
 
 open Classical in
-/-- Given a finite horizon grid `F` containing `T`, `rightSample F T hTF t` picks the least point
-of `F` at or above `t ∈ (-∞, T]`. -/
+/-- Given a finite horizon grid {lean}`F` containing {lean}`T`, {lean}`rightSample F T hTF t` picks
+the least point of {lean}`F` at or above $`t \in (-\infty, T]`. -/
 private noncomputable def rightSample {ι : Type*} [LinearOrder ι] (F : Finset ι) (T : ι)
     (hTF : T ∈ F) (t : Iic T) : ι :=
   (F.filter fun x => (t : ι) ≤ x).min' ⟨T, Finset.mem_filter.mpr ⟨hTF, t.property⟩⟩

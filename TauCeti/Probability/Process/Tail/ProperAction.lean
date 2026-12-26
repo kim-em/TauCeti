@@ -10,36 +10,41 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.MeasureTheory.Constructions.Cylinder.Approximation
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.MeasureTheory.MeasurableSpace.MeasurablyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariant events of a proper action are almost surely tail events
 
-Let a group `Γ` act on a countable index set `ι`, properly in the sense that for finite sets
-`F, F' ⊆ ι` only finitely many `g ∈ Γ` move a point of `F` into `F'`, and let `Γ` act on
-configurations `ω : ι → S` by `(g • ω) i = ω (g⁻¹ • i)`. If `Γ` is infinite, every event that is
-almost invariant under a finite invariant measure `μ` coincides `μ`-almost everywhere with a tail
-event (`TauCeti.Probability.tailEvents`).
+Let a group $`\Gamma` act on a countable index set $`\iota`, properly in the sense that for finite
+sets $`F, F' \subseteq \iota` only finitely many $`g \in \Gamma` move a point of $`F` into $`F'`,
+and let $`\Gamma` act on configurations $`\omega : \iota \to S` by
+$`(g \cdot \omega) i = \omega (g^{-1} \cdot i)`. If $`\Gamma` is infinite, every event that is
+almost invariant under a finite invariant measure $`\mu` coincides $`\mu`-almost everywhere with a
+tail event ({name}`TauCeti.Probability.tailEvents`).
 
-The general statement, `TauCeti.Probability.exists_measurableSet_tailEvents_ae_eq`, only asks that
-for all finite `F, Λ ⊆ ι` some `g ∈ Γ` moves `F` off `Λ`; for an infinite group acting properly this
-holds because all but finitely many `g` do
-(`TauCeti.Probability.eventually_cofinite_forall_smul_notMem_of_proper`,
-`TauCeti.Probability.exists_forall_smul_notMem_of_proper`, used in
-`TauCeti.Probability.exists_measurableSet_tailEvents_ae_eq_of_proper`). Free actions, for instance
-a group acting on itself by left multiplication or an additive group acting on itself by
-translation, are proper (`TauCeti.Probability.finite_setOf_exists_smul_mem_of_injective`,
-`TauCeti.Probability.finite_setOf_exists_multiplicative_smul_mem`).
+The general statement, {forward}`TauCeti.Probability.exists_measurableSet_tailEvents_ae_eq`, only
+asks that for all finite $`F, \Lambda \subseteq \iota` some $`g \in \Gamma` moves $`F` off
+$`\Lambda`; for an infinite group acting properly this holds because all but finitely many $`g` do
+({forward}`TauCeti.Probability.eventually_cofinite_forall_smul_notMem_of_proper`,
+{forward}`TauCeti.Probability.exists_forall_smul_notMem_of_proper`, used in
+{forward}`TauCeti.Probability.exists_measurableSet_tailEvents_ae_eq_of_proper`). Free actions, for
+instance a group acting on itself by left multiplication or an additive group acting on itself by
+translation, are proper ({forward}`TauCeti.Probability.finite_setOf_exists_smul_mem_of_injective`,
+{forward}`TauCeti.Probability.finite_setOf_exists_multiplicative_smul_mem`).
 
 This is the ingredient of the face property of invariant Gibbs measures: Georgii, *Gibbs measures
-and phase transitions* (2nd ed., 2011), Theorem 14.15, and Sheffield, *Random surfaces*
-(Astérisque 304, 2005), Lemma 3.2.2. The argument approximates the event by measurable cylinders
-(`TauCeti.MeasureTheory.exists_cylinder_measure_symmDiff_lt`), uses that hypothesis to translate the
-`n`-th cylinder off the `n`-th set of an exhaustion of `ι` by finite sets, and takes the `limsup` of
-the translates, which is a tail event and, by the Borel–Cantelli lemma, almost equal to the event.
+and phase transitions* (2nd ed., 2011), Theorem 14.15, and Sheffield, _Random surfaces_ (Astérisque
+304, 2005), Lemma 3.2.2. The argument approximates the event by measurable cylinders
+({name}`TauCeti.MeasureTheory.exists_cylinder_measure_symmDiff_lt`), uses that hypothesis to
+translate the $`n`-th cylinder off the $`n`-th set of an exhaustion of $`\iota` by finite sets, and
+takes the $`\limsup` of the translates, which is a tail event and, by the Borel–Cantelli lemma,
+almost equal to the event.
 
-For proper actions the infinitude of `Γ` is needed: the trivial group acts properly on `ℕ`, every
-event is invariant for it, and the event `ω 0 = 1` is not almost surely a tail event under a
-nontrivial product measure.
+For proper actions the infinitude of $`\Gamma` is needed: the trivial group acts properly on
+$`\mathbb{N}`, every event is invariant for it, and the event $`\omega 0 = 1` is not almost surely a
+tail event under a nontrivial product measure.
 -/
 
 public section
@@ -55,8 +60,9 @@ namespace Probability
 variable {Γ ι S : Type*} [Group Γ] [MulAction Γ ι] [MeasurableSpace S]
   {μ : Measure (ι → S)} [IsFiniteMeasure μ] {A : Set (ι → S)}
 
-/-- Under the hypotheses of `exists_measurableSet_tailEvents_ae_eq`, an almost invariant event is
-approximated in measure by events depending only on the coordinates outside a given finite set. -/
+/-- Under the hypotheses of {forward}`exists_measurableSet_tailEvents_ae_eq`, an almost invariant
+event is approximated in measure by events depending only on the coordinates outside a given finite
+set. -/
 private lemma exists_measurableSet_cylinderEvents_compl_measure_symmDiff_lt
     (hmove : ∀ F Λ : Finset ι, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ)
     (hμ : ∀ g : Γ, MeasurePreserving (fun (ω : ι → S) i => ω (g⁻¹ • i)) μ μ)
@@ -83,12 +89,13 @@ private lemma exists_measurableSet_cylinderEvents_compl_measure_symmDiff_lt
           add_zero]
       _ < ε := hFC
 
-/-- **Invariant events are almost surely tail events.** Let a group `Γ` act on a countable index
-set `ι` so that every finite `F ⊆ ι` can be moved off every finite `Λ ⊆ ι` by some `g ∈ Γ`. Let `μ`
-be a finite measure on `ι → S` invariant under `(g • ω) i = ω (g⁻¹ • i)`. Then every
-null-measurable event `A` with `g • A` almost equal to `A` for every `g` is almost equal to a tail
-event. See `exists_measurableSet_tailEvents_ae_eq_of_proper` for proper actions of infinite
-groups. -/
+/-- *Invariant events are almost surely tail events.* Let a group {lean}`Γ` act on a countable index
+set {lean}`ι` so that every finite $`F \subseteq \iota` can be moved off every finite
+$`\Lambda \subseteq \iota` by some $`g \in \Gamma`. Let {lean}`μ` be a finite measure on
+$`\iota \to S` invariant under $`(g \cdot \omega) i = \omega (g^{-1} \cdot i)`. Then every
+null-measurable event {lean}`A` with $`g \cdot A` almost equal to {lean}`A` for every $`g` is almost
+equal to a tail event. See {forward}`exists_measurableSet_tailEvents_ae_eq_of_proper` for proper
+actions of infinite groups. -/
 theorem exists_measurableSet_tailEvents_ae_eq [Countable ι]
     (hmove : ∀ F Λ : Finset ι, ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ)
     (hμ : ∀ g : Γ, MeasurePreserving (fun (ω : ι → S) i => ω (g⁻¹ • i)) μ μ)
@@ -121,25 +128,27 @@ theorem exists_measurableSet_tailEvents_ae_eq [Countable ι]
     simp only [mem_symmDiff, not_or, not_and, not_not] at hn
     tauto
 
-/-- **A proper action moves every finite set off every finite set, cofinitely.** If only finitely
-many `g` move a point of `F` into `F'` for all finite `F, F' ⊆ ι`, then for all finite
-`F, Λ ⊆ ι`, all but finitely many `g` move every point of `F` outside `Λ`. -/
+/-- *A proper action moves every finite set off every finite set, cofinitely.* If only finitely many
+$`g` move a point of {lean}`F` into $`F'` for all finite $`F, F' \subseteq \iota`, then for all
+finite $`F, \Lambda \subseteq \iota`, all but finitely many $`g` move every point of {lean}`F`
+outside {lean}`Λ`. -/
 theorem eventually_cofinite_forall_smul_notMem_of_proper
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite) (F Λ : Finset ι) :
     ∀ᶠ g : Γ in cofinite, ∀ i ∈ F, g • i ∉ Λ :=
   eventually_cofinite.2 (by simpa using hproper F Λ)
 
-/-- **An infinite group acting properly moves every finite set off every finite set.** If only
-finitely many `g` move a point of `F` into `F'` for all finite `F, F' ⊆ ι`, then, `Γ` being
-infinite, for all finite `F, Λ ⊆ ι` some `g` moves every point of `F` outside `Λ`. -/
+/-- *An infinite group acting properly moves every finite set off every finite set.* If only
+finitely many $`g` move a point of {lean}`F` into $`F'` for all finite $`F, F' \subseteq \iota`,
+then, {lean}`Γ` being infinite, for all finite $`F, \Lambda \subseteq \iota` some $`g` moves every
+point of {lean}`F` outside {lean}`Λ`. -/
 theorem exists_forall_smul_notMem_of_proper [Infinite Γ]
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite) (F Λ : Finset ι) :
     ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ :=
   (eventually_cofinite_forall_smul_notMem_of_proper hproper F Λ).exists
 
-/-- **A free action is proper.** If every orbit map `g ↦ g • i` is injective, then for finite
-`F, F' ⊆ ι` only finitely many `g` move a point of `F` into `F'`: for each `i ∈ F` they form the
-preimage of `F'` under the orbit map of `i`. -/
+/-- *A free action is proper.* If every orbit map $`g \mapsto g \cdot i` is injective, then for
+finite $`F, F' \subseteq \iota` only finitely many $`g` move a point of {lean}`F` into {lean}`F'`:
+for each $`i \in F` they form the preimage of {lean}`F'` under the orbit map of $`i`. -/
 theorem finite_setOf_exists_smul_mem_of_injective
     (hfree : ∀ i : ι, Function.Injective (· • i : Γ → ι)) (F F' : Finset ι) :
     {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite := by
@@ -147,26 +156,27 @@ theorem finite_setOf_exists_smul_mem_of_injective
   rintro g ⟨i, hi, hg⟩
   exact mem_biUnion hi hg
 
-/-- **The translation action of an additive group on itself is proper.** For finite
-`F, F' ⊆ Λ`, only finitely many `g : Multiplicative Λ` move a point of `F` into `F'`, since
-`g • i = toAdd g + i` is injective in `g`. -/
+/-- *The translation action of an additive group on itself is proper.* For finite
+$`F, F' \subseteq \Lambda`, only finitely many $`g` of type {lean}`Multiplicative Λ` move a point of
+{lean}`F` into {lean}`F'`, since $`g \cdot i = \operatorname{toAdd}(g) + i` is injective in $`g`. -/
 theorem finite_setOf_exists_multiplicative_smul_mem {Λ : Type*} [AddGroup Λ] (F F' : Finset Λ) :
     {g : Multiplicative Λ | ∃ i ∈ F, g • i ∈ F'}.Finite :=
   finite_setOf_exists_smul_mem_of_injective
     (fun i => (add_left_injective i).comp Multiplicative.toAdd.injective) F F'
 
-/-- **An infinite group moves every finite subset of itself off every finite subset** by left
+/-- *An infinite group moves every finite subset of itself off every finite subset* by left
 multiplication. -/
 theorem exists_forall_smul_notMem_self [Infinite Γ] (F Λ : Finset Γ) :
     ∃ g : Γ, ∀ i ∈ F, g • i ∉ Λ :=
   exists_forall_smul_notMem_of_proper
     (finite_setOf_exists_smul_mem_of_injective fun i => mul_left_injective i) F Λ
 
-/-- **Invariant events of a proper action are almost surely tail events.** Let an infinite group
-`Γ` act properly on a countable index set `ι`: for finite `F, F' ⊆ ι`, only finitely many `g` move
-a point of `F` into `F'`. Let `μ` be a finite measure on `ι → S` invariant under
-`(g • ω) i = ω (g⁻¹ • i)`. Then every null-measurable event `A` with `g • A` almost equal to `A`
-for every `g` is almost equal to a tail event. -/
+/-- *Invariant events of a proper action are almost surely tail events.* Let an infinite group
+{lean}`Γ` act properly on a countable index set {lean}`ι`: for finite $`F, F' \subseteq \iota`, only
+finitely many $`g` move a point of $`F` into $`F'`. Let {lean}`μ` be a finite measure on
+$`\iota \to S` invariant under $`(g \cdot \omega) i = \omega (g^{-1} \cdot i)`. Then every
+null-measurable event {lean}`A` with $`g \cdot A` almost equal to {lean}`A` for every $`g` is almost
+equal to a tail event. -/
 theorem exists_measurableSet_tailEvents_ae_eq_of_proper [Countable ι] [Infinite Γ]
     (hproper : ∀ F F' : Finset ι, {g : Γ | ∃ i ∈ F, g • i ∈ F'}.Finite)
     (hμ : ∀ g : Γ, MeasurePreserving (fun (ω : ι → S) i => ω (g⁻¹ • i)) μ μ)

@@ -17,29 +17,32 @@ import Mathlib.Probability.Kernel.MeasurableLIntegral
 import TauCeti.MeasureTheory.Integral.Lebesgue.ExpNeg
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 import TauCeti.Probability.RandomMeasure.AeEq
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent marking of optional occurrence sequences
 
-`Kernel.optionalTupleMarking` attaches independent marks to the occurrences in a
-countable `Option`-valued tuple. A `none` entry contributes the zero measure, not a
-point at a chosen default location. Thus finite configurations, empty spaces, gaps
-in an enumeration, and repeated locations are all allowed.
+{forward (full := ProbabilityTheory.Kernel.optionalTupleMarking)}`Kernel.optionalTupleMarking`
+attaches independent marks to the occurrences in a countable {name}`Option`-valued tuple. A
+{name}`none` entry contributes the zero measure, not a point at a chosen default location. Thus
+finite configurations, empty spaces, gaps in an enumeration, and repeated locations are all allowed.
 
 The construction first samples zero or one marked occurrence at each index with
-`Kernel.optionalMark`, and then superposes the independently sampled measures.
-The intensity and infinite-product Laplace formula require neither local finiteness
-nor finite test integrals. These identities allow optional occurrence enumerations
-to be used for independent marking of integer-valued measures.
+{forward (full := ProbabilityTheory.Kernel.optionalMark)}`Kernel.optionalMark`, and then superposes
+the independently sampled measures. The intensity and infinite-product Laplace formula require
+neither local finiteness nor finite test integrals. These identities allow optional occurrence
+enumerations to be used for independent marking of integer-valued measures.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 5 (independent marking).
 
 Ordinary tuple marking is recovered by making every entry present. The construction uses
 Mathlib's infinite product measures and the countable Laplace factorization in
-`TauCeti.Probability.RandomMeasure.Superposition`.
+{module}`TauCeti.Probability.RandomMeasure.Superposition`.
 -/
 
 public section
@@ -284,11 +287,11 @@ theorem ae_map_fst_apply_optionalTupleMarking {ι : Type*} [Countable ι]
   ae_of_ae_map (Measure.measurable_map _ measurable_fst).aemeasurable
     (map_map_fst_optionalTupleMarking κ x ▸ ae_eq_dirac' (Measure.measurable_coe hA))
 
-/-- Setwise ground-projection recovery for optional tuple marking of an arbitrary random measure:
-if `e` is a measurable optional occurrence enumeration of `N` almost everywhere under `P`, then on
-any fixed measurable set `A`, projecting the marked realization back to `X` almost surely recovers
-`N z.1 A`. Neither s-finiteness of `P`, measurability of `N`, nor any Poisson assumption is
-required. -/
+/-- Setwise ground-projection recovery for optional tuple marking of an arbitrary random measure: if
+{lean}`e` is a measurable optional occurrence enumeration of {lean}`N` almost everywhere under
+{lean}`P`, then on any fixed measurable set {lean}`A`, projecting the marked realization back to
+{lean}`X` almost surely recovers {lean}`fun (z : Ω × Measure (X × E)) => N z.1 A`. Neither
+s-finiteness of {lean}`P`, measurability of {lean}`N`, nor any Poisson assumption is required. -/
 theorem ae_map_fst_apply_compProd_optionalTupleMarking {Ω ι : Type*} [MeasurableSpace Ω]
     [Countable ι] {P : Measure Ω} {N : Ω → Measure X}
     {e : Ω → ι → Option X} (he : Measurable e)
@@ -312,8 +315,9 @@ theorem ae_map_fst_apply_compProd_optionalTupleMarking {Ω ι : Type*} [Measurab
   rw [hz₁, hz₂]
 
 /-- Measure-level ground-projection recovery for optional tuple marking on a countably generated
-ground space: if `N` is almost surely finite on each piece of a countable measurable cover of `X`,
-projecting the marked realization onto the first coordinate recovers `N z.1` almost surely. -/
+ground space: if {lean}`N` is almost surely finite on each piece of a countable measurable cover of
+{lean}`X`, projecting the marked realization onto the first coordinate recovers
+{lean}`fun (z : Ω × Measure (X × E)) => N z.1` almost surely. -/
 theorem ae_map_fst_compProd_optionalTupleMarking [MeasurableSpace.CountablyGenerated X]
     {Ω ι ι' : Type*} [MeasurableSpace Ω] [Countable ι] [Countable ι']
     {P : Measure Ω} {N : Ω → Measure X}

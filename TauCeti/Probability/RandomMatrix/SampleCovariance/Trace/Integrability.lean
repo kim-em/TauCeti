@@ -9,22 +9,26 @@ public import TauCeti.Analysis.Matrix.SampleSecondMoment
 public import Mathlib.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.Data.ENNReal.Inv
 import TauCeti.Probability.RandomMatrix.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of traces of sample covariance powers
 
-Each entry of the sample covariance matrix `X Xᴴ / n` of a random rectangular matrix `X` is a
-scaled sum of products of an entry of `X` and a conjugate entry. By Hölder's inequality these
-entries lie in `L^(q * k)` when the entries of `X` lie in `L^(q * 2k)`, so the trace of the
-`k`th power of the sample covariance matrix lies in `L^q` (`TauCeti.memLp_trace_pow`). Neither
-independence nor centering is needed. The theorems assume a finite measure when `k = 0`.
+Each entry of the sample covariance matrix $`X X^{\mathsf{H}} / n` of a random rectangular matrix
+$`X` is a scaled sum of products of an entry of $`X` and a conjugate entry. By Hölder's inequality
+these entries lie in $`L^{q \cdot k}` when the entries of $`X` lie in $`L^{q \cdot 2k}`, so the
+trace of the $`k`th power of the sample covariance matrix lies in $`L^q`
+({name}`TauCeti.memLp_trace_pow`). Neither independence nor centering is needed. The theorems assume
+a finite measure when $`k = 0`.
 
 ## Main results
 
-* `TauCeti.Probability.memLp_trace_pow_sampleCovariance`: with entries in `L^(q * 2k)`, the
-  trace of the `k`th power of the sample covariance matrix lies in `L^q`.
-* `TauCeti.Probability.integrable_trace_pow_sampleCovariance`: with entries in `L^(2k)`, it is
-  integrable.
+* {forward}`TauCeti.Probability.memLp_trace_pow_sampleCovariance`: with entries in
+  $`L^{q \cdot 2k}`, the trace of the $`k`th power of the sample covariance matrix lies in $`L^q`.
+* {forward}`TauCeti.Probability.integrable_trace_pow_sampleCovariance`: with entries in $`L^{2k}`,
+  it is integrable.
 -/
 
 public section
@@ -37,9 +41,9 @@ namespace TauCeti.Probability
 variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜] {P : Measure Ω}
   {X : Ω → Matrix p n 𝕜} {k : ℕ}
 
-/-- The trace of the `k`th power of the sample covariance matrix of `X` lies in `L^q` whenever all
-entries of `X` lie in `L^(q * 2k)`. The measure is assumed finite when `k = 0`. Neither
-independence nor centering is required. -/
+/-- The trace of the {lean}`k`th power of the sample covariance matrix of {lean}`X` lies in $`L^q`
+whenever all entries of {lean}`X` lie in $`L^{q \cdot 2k}`. The measure is assumed finite when
+$`k = 0`. Neither independence nor centering is required. -/
 theorem memLp_trace_pow_sampleCovariance [Fintype p] [Fintype n] [DecidableEq p] {q : ℝ≥0∞}
     (hP : k = 0 → IsFiniteMeasure P) (hX : ∀ a b, MemLp (fun ω ↦ X ω a b) (q * (2 * k : ℕ)) P) :
     MemLp (fun ω ↦ ((X ω).sampleCovariance ^ k).trace) q P := by
@@ -56,9 +60,9 @@ theorem memLp_trace_pow_sampleCovariance [Fintype p] [Fintype n] [DecidableEq p]
   exact (memLp_finsetSum _ fun c _ ↦ (hX a c).mul (r := q * k) (hX b c).star).const_smul
     (1 / (Fintype.card n : ℝ))
 
-/-- The trace of the `k`th power of the sample covariance matrix of `X` is integrable whenever all
-entries of `X` lie in `L^(2k)`. The measure is assumed finite when `k = 0`. Neither independence
-nor centering is required. -/
+/-- The trace of the {lean}`k`th power of the sample covariance matrix of {lean}`X` is integrable
+whenever all entries of {lean}`X` lie in $`L^{2k}`. The measure is assumed finite when $`k = 0`.
+Neither independence nor centering is required. -/
 theorem integrable_trace_pow_sampleCovariance [Fintype p] [Fintype n] [DecidableEq p]
     (hP : k = 0 → IsFiniteMeasure P) (hX : ∀ a b, MemLp (fun ω ↦ X ω a b) (2 * k : ℕ) P) :
     Integrable (fun ω ↦ ((X ω).sampleCovariance ^ k).trace) P :=

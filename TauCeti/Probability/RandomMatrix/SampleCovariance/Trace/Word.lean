@@ -14,66 +14,70 @@ import TauCeti.Data.Fintype.SmallRange
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.MeanInequalities
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Trace words of sample covariance matrices
 
 The moment method for the Marchenko–Pastur law expands the expected moment
-`E trace (X Xᴴ) ^ k` of a random `p × n` matrix `X` into a sum over the closed bipartite words
-`u 0, v 0, u 1, v 1, …, v (k - 1), u 0` alternating between row indices `u : Fin k → p` and
-column indices `v : Fin k → n` (`Matrix.trace_mul_conjTranspose_pow_eq_sum_prod`). The word reads
-the entry `X (u t) (v t)` and the conjugate entry `star (X (u (t + 1)) (v t))` for each `t`; the
-positions it reads are `TauCeti.bipartiteEdge u v`.
+$`E \operatorname{trace}((X X^{\mathsf{H}})^k)` of a random $`p \times n` matrix $`X` into a sum
+over the closed bipartite words $`u 0, v 0, u 1, v 1, \ldots, v (k - 1), u 0` alternating between
+row indices $`u : \operatorname{Fin}(k) \to p` and column indices $`v : \operatorname{Fin}(k) \to n`
+({name}`Matrix.trace_mul_conjTranspose_pow_eq_sum_prod`). The word reads the entry $`X(u(t), v(t))`
+and the conjugate entry $`\operatorname{star}(X(u(t + 1), v(t)))` for each $`t`; the positions it
+reads are {forward_lean}`TauCeti.bipartiteEdge u v`.
 
 When the entries are independent and have zero integrals, the totalized Bochner integral of a
 word reading some position exactly once vanishes. For integrable word products this gives
 expectation zero, so only the words reading each position at least twice contribute to the
-expected moment. Such a word visits at most `k + 1` row and column indices
-(`TauCeti.card_image_add_card_image_le_add_one_of_no_singleton_edge`).
+expected moment. Such a word visits at most $`k + 1` row and column indices
+({name}`TauCeti.card_image_add_card_image_le_add_one_of_no_singleton_edge`).
 To show that words with fewer indices are asymptotically negligible after normalization,
 one also needs control of the word moments across dimensions.
 
-Under a bound `B` on the `2k`th absolute moments of the entries, every word contributes at most
-`B`, and there are at most `|p|ᵃ aᵏ |n|ᵇ bᵏ` words using at most `a` rows and `b` columns. These
-estimates suppress the words with fewer than `k + 1` row and column indices as the dimensions grow
-with `p / n` bounded.
+Under a bound $`B` on the $`2k`th absolute moments of the entries, every word contributes at most
+$`B`, and there are at most $`|p|^a a^k |n|^b b^k` words using at most $`a` rows and $`b` columns.
+These estimates suppress the words with fewer than $`k + 1` row and column indices as the dimensions
+grow with $`p / n` bounded.
 
 ## Main results
 
-* `TauCeti.Probability.integral_prod_apply_mul_star_apply_eq_zero`: for independent entries with
-  zero integrals, a bipartite word reading some position exactly once has integral zero.
-* `TauCeti.Probability.integrable_prod_apply_mul_star_apply`: for entries in `L²ᵏ`, the product
-  along a bipartite word of half-length `k` is integrable.
-* `ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_star_apply`: for independent
-  centred entries in `L²ᵏ`, the expected sum over a finite family of bipartite words is the sum
-  of the expectations of its words reading each of their positions at least twice.
-* `TauCeti.Probability.integral_trace_mul_conjTranspose_pow`: for independent centred entries in
-  `L²ᵏ`, the expected trace of `(X Xᴴ) ^ k` is the sum, over the bipartite words reading each of
-  their positions at least twice, of their expectations.
-* `TauCeti.Probability.integral_trace_sampleCovariance_pow`: the same expansion for the sample
-  covariance matrix `X Xᴴ / n`.
-* `TauCeti.Probability.norm_integral_prod_mul_star_le` and
-  `TauCeti.Probability.norm_sum_integral_prod_mul_star_le`: moment bounds for one bipartite word
-  and for a family of bipartite words with a bounded number of rows and columns.
-* `TauCeti.Probability.norm_integral_prod_mul_star_le_of_no_singleton_edge`: for independent
-  entries, a bipartite word of half-length `k` reading each of its `e` positions at least twice,
-  whose entries read `d` times have `d`-th absolute moments at most `b ^ (d - 2) * c`, has
-  expected product of norm at most `c ^ e * b ^ (2 * k - 2 * e)`.
-* `ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`: the same bound with
-  `c = min v (K ^ 2)` and `b = K` for entries bounded by `K` with second absolute moments at
-  most `v`.
-* `TauCeti.Probability.norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`: for
-  independent centred entries whose `2k`th absolute moments are bounded by `B`, the normalized
-  moment `(card p)⁻¹ E tr Sᵏ` minus the contribution of the words with `k + 1` row and column
-  indices has norm at most `k^(2k) B ∑_{a<k} (p/n)ᵃ / n`.
+* {forward}`TauCeti.Probability.integral_prod_apply_mul_star_apply_eq_zero`: for independent entries
+  with zero integrals, a bipartite word reading some position exactly once has integral zero.
+* {forward}`TauCeti.Probability.integrable_prod_apply_mul_star_apply`: for entries in $`L^{2k}`, the
+  product along a bipartite word of half-length $`k` is integrable.
+* {forward}`ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_star_apply`: for
+  independent centred entries in $`L^{2k}`, the expected sum over a finite family of bipartite words
+  is the sum of the expectations of its words reading each of their positions at least twice.
+* {forward}`TauCeti.Probability.integral_trace_mul_conjTranspose_pow`: for independent centred
+  entries in $`L^{2k}`, the expected trace of $`(X X^{\mathsf{H}})^k` is the sum, over the bipartite
+  words reading each of their positions at least twice, of their expectations.
+* {forward}`TauCeti.Probability.integral_trace_sampleCovariance_pow`: the same expansion for the
+  sample covariance matrix $`X X^{\mathsf{H}} / n`.
+* {forward}`TauCeti.Probability.norm_integral_prod_mul_star_le` and
+  {forward}`TauCeti.Probability.norm_sum_integral_prod_mul_star_le`: moment bounds for one bipartite
+  word and for a family of bipartite words with a bounded number of rows and columns.
+* {forward}`TauCeti.Probability.norm_integral_prod_mul_star_le_of_no_singleton_edge`: for
+  independent entries, a bipartite word of half-length $`k` reading each of its $`e` positions at
+  least twice, whose entries read $`d` times have $`d`-th absolute moments at most
+  $`b^{d - 2} \cdot c`, has expected product of norm at most $`c^e \cdot b^{2 \cdot k - 2 \cdot e}`.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`: the same bound
+  with $`c = \min v (K^2)` and $`b = K` for entries bounded by $`K` with second absolute moments at
+  most $`v`.
+* {forward}`TauCeti.Probability.norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`: for
+  independent centred entries whose $`2k`th absolute moments are bounded by $`B`, the normalized
+  moment $`(\operatorname{card} p)^{-1} E tr S^k` minus the contribution of the words with $`k + 1`
+  row and column indices has norm at most $`k^{2k} B \sum_{a<k} (p/n)^a / n`.
 
 ## References
 
 * Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a
   review*, Statistica Sinica 9 (1999), §2.2.1.
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*, second
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_, second
   edition, Springer (2010), §3.1.2: the moment method for the Marchenko–Pastur law.
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, the analogous reduction for Wigner matrices.
 -/
 
@@ -88,7 +92,7 @@ variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜] {P : Measure �
   {X : Ω → Matrix p n 𝕜}
 
 /-- The function applied to the entry read at a step of a bipartite word: the entry itself on
-the steps `inl t` and its conjugate on the steps `inr t`. -/
+the steps {name}`Sum.inl` $`t` and its conjugate on the steps {name}`Sum.inr` $`t`. -/
 private def readFactor {k : ℕ} : Fin k ⊕ Fin k → 𝕜 → 𝕜 :=
   Sum.elim (fun _ ↦ id) fun _ ↦ star
 
@@ -106,10 +110,10 @@ private theorem prod_mul_star_eq_prod_readFactor {k : ℕ} (A : Matrix p n 𝕜)
       ∏ s, readFactor s (A (bipartiteEdge u v s).1 (bipartiteEdge u v s).2) := by
   simp [Fintype.prod_sum_type, readFactor, Finset.prod_mul_distrib]
 
-/-- **Singleton positions vanish.** Let the entries of a random rectangular matrix `X` be
-independent with zero Bochner integrals. If a bipartite word `u, v` reads some position exactly
-once, then the product of the entries `X (u t) (v t)` and conjugate entries
-`star (X (u (t + 1)) (v t))` along the word has totalized Bochner integral zero.
+/-- *Singleton positions vanish.* Let the entries of a random rectangular matrix {lean}`X` be
+independent with zero Bochner integrals. If a bipartite word $`u, v` reads some position exactly
+once, then the product of the entries $`X(u(t), v(t))` and conjugate entries
+$`\operatorname{star}(X(u(t + 1), v(t)))` along the word has totalized Bochner integral zero.
 In particular, an integrable word product has expectation zero. -/
 theorem integral_prod_apply_mul_star_apply_eq_zero
     (hXm : ∀ i j, AEMeasurable (fun ω ↦ X ω i j) P)
@@ -127,14 +131,15 @@ theorem integral_prod_apply_mul_star_apply_eq_zero
     simp only [readFactor, Sum.elim_inr, RCLike.star_def]
     rw [integral_conj, hX, map_zero]
 
-/-- A bipartite word of half-length `k` has `2 * k` steps. -/
+/-- A bipartite word of half-length {lean}`k` has $`2 \cdot k` steps. -/
 private theorem card_univ_sum_fin {k : ℕ} :
     (Finset.univ : Finset (Fin k ⊕ Fin k)).card = 2 * k := by
   simp [two_mul]
 
-/-- If the entries of a random rectangular matrix `X` lie in `L²ᵏ`, `k ≠ 0`, then the product of
-the entries `X (u t) (v t)` and conjugate entries `star (X (u (t + 1)) (v t))` along a bipartite
-word of half-length `k` is integrable. -/
+/-- If the entries of a random rectangular matrix {lean}`X` lie in $`L^{2k}`, $`k \ne 0`, then the
+product of the entries $`X(u(t), v(t))` and conjugate entries
+$`\operatorname{star}(X(u(t + 1), v(t)))` along a bipartite word of half-length {lean}`k` is
+integrable. -/
 theorem integrable_prod_apply_mul_star_apply {k : ℕ} (hk : k ≠ 0)
     (hXk : ∀ i j, MemLp (fun ω ↦ X ω i j) (2 * k) P) (u : Fin k → p) (v : Fin k → n) :
     Integrable (fun ω ↦ ∏ t, X ω (u t) (v t) * star (X ω (u (finRotate k t)) (v t))) P := by
@@ -149,12 +154,12 @@ theorem integrable_prod_apply_mul_star_apply {k : ℕ} (hk : k ≠ 0)
     rw [card_univ_sum_fin]
     exact_mod_cast hfactor s
 
-/-- **Expected sums of bipartite words.** Let the entries of a random rectangular matrix `X` be
-independent, centred and in `L²ᵏ`. For every finite family `S` of bipartite words of half-length
-`k`, the expected sum over `S` of the products of the entries `X (u t) (v t)` and conjugate entries
-`star (X (u (t + 1)) (v t))` along the words is the sum of the expected products over the words of
-`S` reading each of their positions at least twice: the words reading some position exactly once
-contribute zero. -/
+/-- *Expected sums of bipartite words.* Let the entries of a random rectangular matrix {lean}`X` be
+independent, centred and in $`L^{2k}`. For every finite family {lean}`S` of bipartite words of
+half-length {lean}`k`, the expected sum over {lean}`S` of the products of the entries
+$`X(u(t), v(t))` and conjugate entries $`\operatorname{star}(X(u(t + 1), v(t)))` along the words is
+the sum of the expected products over the words of {lean}`S` reading each of their positions at
+least twice: the words reading some position exactly once contribute zero. -/
 theorem _root_.ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_star_apply
     [DecidableEq p] [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
@@ -174,12 +179,12 @@ theorem _root_.ProbabilityTheory.iIndepFun.integral_finsetSum_prod_apply_mul_sta
     · simp
     · exact integrable_prod_apply_mul_star_apply hk hXk w.1 w.2
 
-/-- **Trace-word expansion of sample covariance moments.** Let the entries of a random
-rectangular matrix `X` be independent, centred and in `L²ᵏ`, `k ≠ 0`. Then the expected trace of
-`(X Xᴴ) ^ k` is the sum, over the bipartite words `u, v` that read each of their positions at
-least twice, of the expected products of the entries `X (u t) (v t)` and conjugate entries
-`star (X (u (t + 1)) (v t))` along the word: the words reading some position exactly once
-contribute zero. -/
+/-- *Trace-word expansion of sample covariance moments.* Let the entries of a random rectangular
+matrix {lean}`X` be independent, centred and in $`L^{2k}`, $`k \ne 0`. Then the expected trace of
+$`(X X^{\mathsf{H}})^k` is the sum, over the bipartite words $`u, v` that read each of their
+positions at least twice, of the expected products of the entries $`X(u(t), v(t))` and conjugate
+entries $`\operatorname{star}(X(u(t + 1), v(t)))` along the word: the words reading some position
+exactly once contribute zero. -/
 theorem integral_trace_mul_conjTranspose_pow [Fintype p] [DecidableEq p] [Fintype n]
     [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
@@ -194,10 +199,11 @@ theorem integral_trace_mul_conjTranspose_pow [Fintype p] [DecidableEq p] [Fintyp
   simp_rw [trace_mul_conjTranspose_pow_eq_sum_prod _ hk, Finset.sum_filter]
   exact h
 
-/-- **Trace-word expansion of sample covariance moments**, normalized: under the hypotheses of
-`TauCeti.Probability.integral_trace_mul_conjTranspose_pow`, the expected trace of the `k`-th
-power of the sample covariance matrix `X Xᴴ / n` is `n⁻ᵏ` times the sum, over the bipartite
-words reading each of their positions at least twice, of their expectations. -/
+/-- *Trace-word expansion of sample covariance moments*, normalized: under the hypotheses of
+{name}`TauCeti.Probability.integral_trace_mul_conjTranspose_pow`, the expected trace of the
+{lean}`k`-th power of the sample covariance matrix $`X X^{\mathsf{H}} / n` is $`n^{-k}` times the
+sum, over the bipartite words reading each of their positions at least twice, of their expectations.
+-/
 theorem integral_trace_sampleCovariance_pow [Fintype p] [DecidableEq p] [Fintype n]
     [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
@@ -220,15 +226,15 @@ variable {k : ℕ}
 private theorem norm_readFactor (s : Fin k ⊕ Fin k) (z : 𝕜) : ‖readFactor s z‖ = ‖z‖ := by
   cases s <;> simp [readFactor]
 
-/-- A bound on the `2k`th absolute moments of the entries of a matrix with a nonempty set of
+/-- A bound on the $`2k`th absolute moments of the entries of a matrix with a nonempty set of
 positions is nonnegative. -/
 private theorem nonneg_of_integral_norm_pow_le [Nonempty p] [Nonempty n] {B : ℝ}
     (hB : ∀ a b, ∫ ω, ‖X ω a b‖ ^ (2 * k) ∂P ≤ B) : 0 ≤ B :=
   (integral_nonneg fun ω ↦ by positivity).trans (hB (Classical.arbitrary p) (Classical.arbitrary n))
 
-/-- A bound `B` on the `2k`th absolute moments of the entries of `X` bounds the expected product
-along every bipartite word of half-length `k ≠ 0`. The positions read may repeat, and no
-independence or centering is required. -/
+/-- A bound {lean}`B` on the $`2k`th absolute moments of the entries of {lean}`X` bounds the
+expected product along every bipartite word of half-length $`k \ne 0`. The positions read may
+repeat, and no independence or centering is required. -/
 theorem norm_integral_prod_mul_star_le (hk : k ≠ 0) {B : ℝ}
     (hX : ∀ a b, MemLp (fun ω ↦ X ω a b) (2 * k : ℕ) P)
     (hB : ∀ a b, ∫ ω, ‖X ω a b‖ ^ (2 * k) ∂P ≤ B) (u : Fin k → p) (v : Fin k → n) :
@@ -250,12 +256,12 @@ theorem norm_integral_prod_mul_star_le (hk : k ≠ 0) {B : ℝ}
       rw [sum_const, card_univ_sum_fin, nsmul_eq_mul]
       field_simp
 
-/-- **Expected bipartite words reading each position at least twice.** Let the entries of `X` be
-independent, and let the bipartite word `u, v` of half-length `k` read each of its positions at
-least twice, the entries read being almost everywhere measurable. If the entry at each position
-read `d` times has `d`-th absolute moment at most `b ^ (d - 2) * c`, then the expected product
-along the word has norm at most `c ^ e * b ^ (2 * k - 2 * e)`, where `e` is the number of distinct
-positions read. -/
+/-- *Expected bipartite words reading each position at least twice.* Let the entries of {lean}`X` be
+independent, and let the bipartite word $`u, v` of half-length {lean}`k` read each of its positions
+at least twice, the entries read being almost everywhere measurable. If the entry at each position
+read $`d` times has $`d`-th absolute moment at most $`b^{d - 2} \cdot c`, then the expected product
+along the word has norm at most $`c^e \cdot b^{2 \cdot k - 2 \cdot e}`, where $`e` is the number of
+distinct positions read. -/
 theorem norm_integral_prod_mul_star_le_of_no_singleton_edge [DecidableEq p] [DecidableEq n]
     {b c : ℝ} (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P) {u : Fin k → p}
     {v : Fin k → n}
@@ -273,11 +279,12 @@ theorem norm_integral_prod_mul_star_le_of_no_singleton_edge [DecidableEq p] [Dec
     fun a ↦ by simpa only [norm_readFactor, prod_const] using hmom a
   rwa [← card_univ, card_univ_sum_fin] at h
 
-/-- **Expected bipartite words with bounded entries.** Let the entries of `X` be independent, and
-let the bipartite word `u, w` of half-length `k` read each of its positions at least twice. If
-the entries read are almost everywhere measurable, bounded by `K` in norm almost surely and have
-second absolute moments at most `v`, then the expected product along the word has norm at most
-`min v (K ^ 2) ^ e * K ^ (2 * k - 2 * e)`, where `e` is the number of distinct positions read. -/
+/-- *Expected bipartite words with bounded entries.* Let the entries of {lean}`X` be independent,
+and let the bipartite word $`u, w` of half-length {lean}`k` read each of its positions at least
+twice. If the entries read are almost everywhere measurable, bounded by {lean}`K` in norm almost
+surely and have second absolute moments at most {lean}`v`, then the expected product along the word
+has norm at most $`\min(v, K^2)^e \cdot K^{2k - 2e}`, where $`e` is the number of distinct
+positions read. -/
 theorem _root_.ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le
     [DecidableEq p] [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P) {u : Fin k → p}
@@ -297,10 +304,10 @@ theorem _root_.ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_nor
   rw [hd, Nat.add_sub_cancel]
   exact integral_norm_pow_add_two_le (hXK a) (hXv a) d
 
-/-- Under a bound `B` on the `2k`th absolute moments of the entries of `X`, a family `S` of
-bipartite words of half-length `k ≠ 0`, each using at most `a` rows and at most `b` columns, has
-total expected product of norm at most `|p|ᵃ aᵏ |n|ᵇ bᵏ B`. No independence or centering is
-required. -/
+/-- Under a bound {lean}`B` on the $`2k`th absolute moments of the entries of {lean}`X`, a family
+{lean}`S` of bipartite words of half-length $`k \ne 0`, each using at most {lean}`a` rows and at
+most {lean}`b` columns, has total expected product of norm at most $`|p|^a a^k |n|^b b^k B`. No
+independence or centering is required. -/
 theorem norm_sum_integral_prod_mul_star_le [Fintype p] [Fintype n] [DecidableEq p]
     [DecidableEq n] (hk : k ≠ 0) {B : ℝ}
     (hX : ∀ a b, MemLp (fun ω ↦ X ω a b) (2 * k : ℕ) P)
@@ -339,9 +346,9 @@ theorem norm_sum_integral_prod_mul_star_le [Fintype p] [Fintype n] [DecidableEq 
     _ = #S * B := by rw [sum_const, nsmul_eq_mul]
     _ ≤ _ := by gcongr
 
-/-- Bipartite words using at most `k` rows and columns in total, grouped by their number `a + 1`
-of rows, have total expected product bounded by the sum over `a < k` of the bounds of
-`norm_sum_integral_prod_mul_star_le` for `a + 1` rows and `k - (a + 1)` columns. -/
+/-- Bipartite words using at most {lean}`k` rows and columns in total, grouped by their number
+$`a + 1` of rows, have total expected product bounded by the sum over $`a < k` of the bounds of
+{name}`norm_sum_integral_prod_mul_star_le` for $`a + 1` rows and $`k - (a + 1)` columns. -/
 private theorem norm_sum_integral_prod_mul_star_le_of_card_image_add_card_image_le [Fintype p]
     [Fintype n] [DecidableEq p] [DecidableEq n] (hk : k ≠ 0) {B : ℝ}
     (hX : ∀ a b, MemLp (fun ω ↦ X ω a b) (2 * k : ℕ) P)
@@ -363,12 +370,14 @@ private theorem norm_sum_integral_prod_mul_star_le_of_card_image_add_card_image_
   · intro w hw
     exact absurd (mem_filter.1 hw).2 (univ_nonempty.image _).card_pos.ne'
 
-/-- **Nonleading bipartite words are negligible.** Let the entries of `X` be independent and
-centred with `2k`th absolute moments bounded by `B`, `k ≠ 0`. Subtracting from the expected
-normalized trace `(card p)⁻¹ E tr Sᵏ` of the sample covariance matrix `S = X Xᴴ / n` the
-contribution of the bipartite words that read each of their positions at least twice and visit
-the maximal number `k + 1` of rows and columns leaves a remainder of norm at most
-`k^(2k) B ∑_{a < k} (p / n)ᵃ / n`. This is `O(n⁻¹)` when the ratio `p / n` stays bounded. -/
+/-- *Nonleading bipartite words are negligible.* Let the entries of {lean}`X` be independent and
+centred with $`2k`th absolute moments bounded by {lean}`B`, $`k \ne 0`. Subtracting from the
+expected normalized trace $`(\operatorname{card} p)^{-1} E tr S^k` of the sample covariance matrix
+$`S = X X^{\mathsf{H}} / n` the contribution of the bipartite words that read each of their
+positions at least twice and visit the maximal number $`k + 1` of rows and columns leaves a
+remainder of norm at most $`k^{2k} B \sum_{a < k} (p / n)^a / n`. This is $`O(n^{-1})` when the
+ratio $`p / n` stays bounded.
+-/
 theorem norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le [Fintype p] [Fintype n]
     [DecidableEq p] [DecidableEq n] [Nonempty p] (hk : k ≠ 0) {B : ℝ}
     (hindep : iIndepFun (fun e : p × n ↦ fun ω ↦ X ω e.1 e.2) P)

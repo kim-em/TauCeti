@@ -9,25 +9,29 @@ public import TauCeti.Probability.Process.SkorokhodSpace.TimeChange
 
 import TauCeti.Data.Real.Supremum
 import TauCeti.Data.Set.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The largest jump of a càdlàg path
 
-For a càdlàg path `x`, `TauCeti.Cadlag.maxJump x T` is the largest jump size on `[0, T]`. This
-module characterizes that supremum, proves that it is attained, and shows that it is nonnegative,
-zero at the initial horizon, nondecreasing and right-continuous in the horizon. It is continuous
-in its horizon at every continuity time of `x`.
+For a càdlàg path $`x`, {forward}`TauCeti.Cadlag.maxJump` of $`x` and $`T` is the largest jump size
+on $`[0, T]`. This module characterizes that supremum, proves that it is attained, and shows that it
+is nonnegative, zero at the initial horizon, nondecreasing and right-continuous in the horizon. It
+is continuous in its horizon at every continuity time of $`x`.
 
-A time order isomorphism transports the largest jump (`TauCeti.Cadlag.maxJump_timeChange`), and
-a uniform path-distance bound on `[0, T]` controls the distance between largest jumps, with a
-factor two (`TauCeti.Cadlag.dist_maxJump_le`). The largest jump is the functional through which J1
-limits control jumps; it is J1-continuous at paths continuous at the horizon
-(`TauCeti.Cadlag.continuousAt_maxJump_apply`, in `Extrema`).
+A time order isomorphism transports the largest jump ({forward}`TauCeti.Cadlag.maxJump_timeChange`),
+and a uniform path-distance bound on $`[0, T]` controls the distance between largest jumps, with a
+factor two ({forward}`TauCeti.Cadlag.dist_maxJump_le`). The largest jump is the functional through
+which J1 limits control jumps; it is J1-continuous at paths continuous at the horizon
+({name (scope := "TauCeti.Probability.Process.SkorokhodSpace.Extrema")}`TauCeti.Cadlag.continuousAt_maxJump_apply`,
+in the Extrema module).
 
 ## References
 
-* P. Billingsley, *Convergence of Probability Measures*, 2nd ed., Wiley, 1999, Example 12.1,
-  p. 125, for the largest jump on `[0, 1]`, its invariance under time changes and its bound by
+* P. Billingsley, _Convergence of Probability Measures_, 2nd ed., Wiley, 1999, Example 12.1,
+  p. 125, for the largest jump on $`[0, 1]`, its invariance under time changes and its bound by
   twice the uniform distance.
 -/
 
@@ -40,7 +44,7 @@ namespace TauCeti.Cadlag
 
 variable {E : Type*} [PseudoMetricSpace E]
 
-/-- The largest jump of `x` on `[0, T]`, including the jump at `T`. -/
+/-- The largest jump of {lean}`x` on $`[0, T]`, including the jump at {lean}`T`. -/
 noncomputable def maxJump (x : Cadlag E) (T : ℝ≥0) : ℝ :=
   ⨆ t : Set.Iic T, x.jumpSize t
 
@@ -48,7 +52,7 @@ noncomputable def maxJump (x : Cadlag E) (T : ℝ≥0) : ℝ :=
 theorem maxJump_def (x : Cadlag E) (T : ℝ≥0) :
     x.maxJump T = ⨆ t : Set.Iic T, x.jumpSize t := (rfl)
 
-/-- Time change transports the largest jump at `T` to the largest jump at `c T`. -/
+/-- Time change transports the largest jump at {lean}`T` to the largest jump at {lean}`c T`. -/
 @[simp] theorem maxJump_timeChange (x : Cadlag E) (c : ℝ≥0 ≃o ℝ≥0) (T : ℝ≥0) :
     (x.timeChange c).maxJump T = x.maxJump (c T) := by
   have hfun : (x.timeChange c).jumpSize = x.jumpSize ∘ c :=
@@ -68,14 +72,14 @@ private theorem bddAbove_jumpSize (x : Cadlag E) (T : ℝ≥0) :
     (p := fun t : ℝ≥0 ↦ t ≤ T) (f := x.jumpSize) (C := 1)
     (x.finite_setOf_jumpSize_gt T zero_lt_one).1
 
-/-- The largest jump is bounded by `a` exactly when every jump up to the horizon is. -/
+/-- The largest jump is bounded by {lean}`a` exactly when every jump up to the horizon is. -/
 theorem maxJump_le_iff {x : Cadlag E} {T : ℝ≥0} {a : ℝ} :
     x.maxJump T ≤ a ↔ ∀ t ≤ T, x.jumpSize t ≤ a := by
   rw [maxJump_def]
   simpa only [Set.mem_Iic] using
     ciSup_set_le_iff (a := a) Set.nonempty_Iic (bddAbove_jumpSize x T)
 
-/-- The largest jump exceeds `a` exactly when some jump up to the horizon does. -/
+/-- The largest jump exceeds {lean}`a` exactly when some jump up to the horizon does. -/
 theorem lt_maxJump_iff {x : Cadlag E} {T : ℝ≥0} {a : ℝ} :
     a < x.maxJump T ↔ ∃ t ≤ T, a < x.jumpSize t := by
   rw [← not_le, maxJump_le_iff, not_forall]

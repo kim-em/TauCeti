@@ -16,46 +16,54 @@ import TauCeti.Probability.PointProcess.Poisson.Intensity
 import TauCeti.Probability.PointProcess.Poisson.Law
 import TauCeti.Probability.PointProcess.Poisson.Sampling.Counts
 import TauCeti.Probability.PointProcess.Poisson.Sampling.Mecke
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Mecke equation for Poisson random measures
 
-For a Poisson random measure `N` with σ-finite intensity `Λ`, the Mecke equation is
-`𝔼 ∫ f(x, N) N(dx) = ∫ 𝔼 f(x, N + δ_x) Λ(dx)` for measurable `f ≥ 0`: integrating over the points
-of `N` is the same as adding a point with intensity `Λ`. The location space is an arbitrary
-measurable space, and `Λ` may have atoms.
+For a Poisson random measure $`N` with σ-finite intensity $`\Lambda`, the Mecke equation is
+$`\mathbb{E} \int f(x, N)\, N(dx) = \int \mathbb{E} f(x, N + \delta_x)\, \Lambda(dx)` for measurable
+$`f \ge 0`: integrating over the points of $`N` is the same as adding a point with intensity
+$`\Lambda`. The location space is an arbitrary measurable space, and $`\Lambda` may have atoms.
 
-The equation can fail for an s-finite `Λ`. On a part of `X` where `Λ` takes only the values `0` and
-`∞`, being a Poisson random measure only determines each value `N(A)` almost surely, so `N` may
-have extra mass at a point which depends on the rest of `N`, and `f` can detect that point.
+The equation can fail for an s-finite $`\Lambda`. On a part of $`X` where $`\Lambda` takes only the
+values $`0` and $`\infty`, being a Poisson random measure only determines each value $`N(A)` almost
+surely, so $`N` may have extra mass at a point which depends on the rest of $`N`, and $`f` can
+detect that point.
 
-The proof first treats functions `f(x, μ) = 1_B(x) g(μ)` with `Λ(B) < ∞`, where no σ-finiteness is
-needed. There `N` is the sum of its independent restrictions to `B` and to the complement of `B`,
-the first of which is a Poisson number of independent points, so that the Mecke identity for
-Poisson sampling applies. For σ-finite `Λ` this identifies the Campbell measure of `N`, the
-measure `C(B × L) = 𝔼[N(B) 1{N ∈ L}]` on `X × Measure X`, as the image of `Λ ⊗ P` under
-`(x, ω) ↦ (x, N ω + δ_x)`.
+The proof first treats functions $`f(x, \mu) = 1_B(x) g(\mu)` with $`\Lambda(B) < \infty`, where no
+σ-finiteness is needed. There $`N` is the sum of its independent restrictions to $`B` and to the
+complement of $`B`, the first of which is a Poisson number of independent points, so that the Mecke
+identity for Poisson sampling applies. For σ-finite $`\Lambda` this identifies the Campbell measure
+of $`N`, the measure $`C(B \times L) = \mathbb{E}[N(B) 1\{N \in L\}]` on $`X \times`
+{name}`MeasureTheory.Measure` $`X`, as the image of $`\Lambda \otimes P` under
+$`(x, \omega) \mapsto (x, N \omega + \delta_x)`.
 
 ## Main results
 
-* `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_measure_mul`:
-  `𝔼[N(B) g(N)] = ∫_B 𝔼 g(N + δ_x) Λ(dx)` for a measurable set `B` of finite intensity.
-* `TauCeti.Probability.IsPoissonRandomMeasure.campbellMeasure_eq_map`: the Campbell measure of a
-  Poisson random measure with σ-finite intensity.
-* `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_mecke`: the Mecke equation.
-* `TauCeti.Probability.IsPoissonRandomMeasure.ae_notMem_of_prod_eq_zero`: almost surely no two
-  distinct atoms of `N` form a pair in a given `Λ ⊗ Λ`-null set.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.lintegral_measure_mul`:
+  $`\mathbb{E}[N(B) g(N)] = \int_B \mathbb{E} g(N + \delta_x) \Lambda(dx)` for a measurable set $`B`
+  of finite intensity.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.campbellMeasure_eq_map`: the Campbell measure
+  of a Poisson random measure with σ-finite intensity.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.lintegral_mecke`: the Mecke equation.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.ae_notMem_of_prod_eq_zero`: almost surely no
+  two distinct atoms of $`N` form a pair in a given $`\Lambda \otimes \Lambda`-null set.
 
-Applied to `f(x, μ) = μ({y ≠ x | (x, y) ∈ B})`, the Mecke equation bounds the mean of
-`∫ f(x, N) N(dx)`, which counts the ordered pairs of distinct atoms in a set `B` of pairs, by
-`(Λ ⊗ Λ)(B)`: adding `δ_x` to `N` gives no mass to the points `y ≠ x`. So when `B` is
-`Λ ⊗ Λ`-null, almost surely no two distinct atoms form a pair in `B`. This is how general position
-of Poisson processes is proved: the exceptional configurations are null sets of pairs.
+Applied to $`f(x, \mu) = \mu(\{y \ne x \mid (x, y) \in B\})`, the Mecke equation bounds the mean of
+$`\int f(x, N)\, N(dx)`, which counts the ordered pairs of distinct atoms in a set $`B` of pairs, by
+$`(\Lambda \otimes \Lambda)(B)`: adding $`\delta_x` to $`N` gives no mass to the points $`y \ne x`.
+So when $`B` is $`\Lambda \otimes \Lambda`-null, almost surely no two distinct atoms form a pair in
+$`B`. This is how general position of Poisson processes is proved: the exceptional configurations
+are null sets of pairs.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
-  Theorem 4.1, p. 27, and, for the second factorial moment measure `Λ ⊗ Λ`, Corollary 4.10, p. 34.
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
+  Theorem 4.1, p. 27, and, for the second factorial moment measure $`\Lambda \otimes \Lambda`,
+  Corollary 4.10, p. 34.
 -/
 
 public section
@@ -147,9 +155,9 @@ private theorem IsPoissonRandomMeasure.lintegral_restrict_restrict_compl
     lintegral_map hG (by fun_prop), lintegral_prod_symm _ (by fun_prop)]
   rfl
 
-/-- **The Mecke equation on a set of finite intensity**: for a Poisson random measure `N` with
-intensity `Λ`, a measurable set `B` with `Λ B < ∞` and a measurable `g ≥ 0`,
-`𝔼[N(B) g(N)] = ∫_B 𝔼 g(N + δ_x) Λ(dx)`. -/
+/-- *The Mecke equation on a set of finite intensity*: for a Poisson random measure {lean}`N` with
+intensity {lean}`Λ`, a measurable set {lean}`B` with {lean}`Λ B < ∞` and a measurable $`g \ge 0`,
+$`\mathbb{E}[N(B) g(N)] = \int_B \mathbb{E} g(N + \delta_x) \Lambda(dx)`. -/
 theorem IsPoissonRandomMeasure.lintegral_measure_mul (h : IsPoissonRandomMeasure P N Λ)
     {B : Set X} (hB : MeasurableSet B) (hΛB : Λ B ≠ ∞) {g : Measure X → ℝ≥0∞}
     (hg : Measurable g) :
@@ -187,8 +195,8 @@ theorem IsPoissonRandomMeasure.lintegral_measure_mul (h : IsPoissonRandomMeasure
           refine lintegral_congr fun ω ↦ ?_
           rw [add_right_comm, hsum]
 
-/-- The image of `Λ ⊗ P` under `(x, ω) ↦ (x, N ω + δ_x)` agrees with the Campbell measure of `N`
-on rectangles whose first side has finite intensity. -/
+/-- The image of $`\Lambda \otimes P` under $`(x, \omega) \mapsto (x, N \omega + \delta_x)` agrees
+with the Campbell measure of {lean}`N` on rectangles whose first side has finite intensity. -/
 private theorem IsPoissonRandomMeasure.campbellMeasure_apply_prod [SigmaFinite Λ]
     (h : IsPoissonRandomMeasure P N Λ) {B : Set X} (hB : MeasurableSet B) (hΛB : Λ B ≠ ∞)
     {L : Set (Measure X)} (hL : MeasurableSet L) :
@@ -218,8 +226,8 @@ private theorem IsPoissonRandomMeasure.campbellMeasure_apply_prod [SigmaFinite �
         exact lintegral_indicator_one (hadd hL)
       · simp [hx]
 
-/-- **The Campbell measure of a Poisson random measure** `N` with σ-finite intensity `Λ` is the
-image of `Λ ⊗ P` under `(x, ω) ↦ (x, N ω + δ_x)`. -/
+/-- *The Campbell measure of a Poisson random measure* {lean}`N` with σ-finite intensity {lean}`Λ`
+is the image of $`\Lambda \otimes P` under $`(x, \omega) \mapsto (x, N \omega + \delta_x)`. -/
 theorem IsPoissonRandomMeasure.campbellMeasure_eq_map [SigmaFinite Λ]
     (h : IsPoissonRandomMeasure P N Λ) :
     Measure.campbellMeasure P N =
@@ -243,8 +251,9 @@ theorem IsPoissonRandomMeasure.campbellMeasure_eq_map [SigmaFinite Λ]
     inter_univ, h.campbellMeasure_apply_prod (hB.inter hSm)
       (measure_ne_top_of_subset inter_subset_right hS) hL]
 
-/-- **The Mecke equation**: for a Poisson random measure `N` with σ-finite intensity `Λ` and a
-measurable `f ≥ 0`, `𝔼 ∫ f(x, N) N(dx) = ∫ 𝔼 f(x, N + δ_x) Λ(dx)`. -/
+/-- *The Mecke equation*: for a Poisson random measure {lean}`N` with σ-finite intensity {lean}`Λ`
+and a measurable $`f \ge 0`,
+$`\mathbb{E} \int f(x, N)\, N(dx) = \int \mathbb{E} f(x, N + \delta_x)\, \Lambda(dx)`. -/
 theorem IsPoissonRandomMeasure.lintegral_mecke [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ)
     {f : X → Measure X → ℝ≥0∞} (hf : Measurable (uncurry f)) :
     ∫⁻ ω, ∫⁻ x, f x (N ω) ∂N ω ∂P = ∫⁻ x, ∫⁻ ω, f x (N ω + Measure.dirac x) ∂P ∂Λ := by
@@ -256,13 +265,13 @@ theorem IsPoissonRandomMeasure.lintegral_mecke [SigmaFinite Λ] (h : IsPoissonRa
   rw [h.campbellMeasure_eq_map, lintegral_map hf hm] at hC
   exact hC.symm.trans (lintegral_prod _ (hf.comp hm).aemeasurable)
 
-/-- The mass that `μ` restricted to `S` gives to the partners `y` of `x` in `T`, scaled by
-`(1 + μ S)⁻¹` so that it is the evaluation of a finite kernel. -/
+/-- The mass that {lean}`μ` restricted to {lean}`S` gives to the partners $`y` of {lean}`x` in
+{lean}`T`, scaled by {lean}`(1 + μ S)⁻¹` so that it is the evaluation of a finite kernel. -/
 private def pairMass (S : Set X) (T : Set (X × X)) (x : X) (μ : Measure X) : ℝ≥0∞ :=
   (1 + μ S)⁻¹ * μ.restrict S (Prod.mk x ⁻¹' T)
 
-/-- `pairMass S T` is jointly measurable: it is the evaluation on the sections of `T` of a finite
-kernel. -/
+/-- {lean}`pairMass S T` is jointly measurable: it is the evaluation on the sections of {lean}`T` of
+a finite kernel. -/
 private theorem measurable_pairMass {S : Set X} (hS : MeasurableSet S) {T : Set (X × X)}
     (hT : MeasurableSet T) : Measurable (uncurry (pairMass S T)) := by
   let κ : Kernel (Measure X) X := (Kernel.mk _ (Measure.measurable_restrict hS)).normalize
@@ -273,9 +282,9 @@ private theorem measurable_pairMass {S : Set X} (hS : MeasurableSet S) {T : Set 
   ext ⟨x, μ⟩
   simp [pairMass, κ, Kernel.normalize_apply, preimage]
 
-/-- By the Mecke equation, for a set `T` of pairs off the diagonal, the mean of
-`∫ pairMass S T x N N(dx)` is at most `(Λ ⊗ Λ)(T)`: adding the point `x` to `N` adds no partner
-of `x`. -/
+/-- By the Mecke equation, for a set {lean}`T` of pairs off the diagonal, the mean of
+$`\int \operatorname{pairMass}(S, T, x, N)\, N(dx)` is at most $`(\Lambda \otimes \Lambda)(T)`:
+adding the point $`x` to {lean}`N` adds no partner of $`x`. -/
 private theorem IsPoissonRandomMeasure.lintegral_lintegral_pairMass_le [SigmaFinite Λ]
     (h : IsPoissonRandomMeasure P N Λ) {S : Set X} (hS : MeasurableSet S) {T : Set (X × X)}
     (hT : MeasurableSet T) (hdiag : ∀ x, (x, x) ∉ T) :
@@ -289,8 +298,9 @@ private theorem IsPoissonRandomMeasure.lintegral_lintegral_pairMass_le [SigmaFin
   refine (Measure.restrict_le_self _).trans ?_
   simp [Measure.dirac_apply' _ (measurable_prodMk_left hT), hdiag x]
 
-/-- Inside a measurable set `S` of finite intensity, almost surely no two distinct atoms of a
-Poisson random measure with σ-finite intensity `Λ` form a pair in a measurable `Λ ⊗ Λ`-null set. -/
+/-- Inside a measurable set {lean}`S` of finite intensity, almost surely no two distinct atoms of a
+Poisson random measure with σ-finite intensity {lean}`Λ` form a pair in a measurable
+$`\Lambda \otimes \Lambda`-null set. -/
 private theorem IsPoissonRandomMeasure.ae_notMem_of_prod_eq_zero_of_mem [SigmaFinite Λ]
     [MeasurableEq X] (h : IsPoissonRandomMeasure P N Λ) {S : Set X} (hS : MeasurableSet S)
     (hΛS : Λ S ≠ ∞) {T : Set (X × X)} (hT : MeasurableSet T) (hΛT : Λ.prod Λ T = 0) :
@@ -334,9 +344,10 @@ private theorem IsPoissonRandomMeasure.ae_notMem_of_prod_eq_zero_of_mem [SigmaFi
   exact mul_ne_zero hpos ((Measure.mem_positiveSingletons_iff _ _).1 hx)
     (nonpos_iff_eq_zero.mp hle)
 
-/-- **Distinct atoms avoid null sets of pairs.** For a Poisson random measure `N` with σ-finite
-intensity `Λ` on a space with measurable diagonal, and a set `B` of pairs with
-`(Λ ⊗ Λ)(B) = 0`, almost surely no two distinct atoms `x ≠ y` of `N` form a pair `(x, y) ∈ B`. -/
+/-- *Distinct atoms avoid null sets of pairs.* For a Poisson random measure {lean}`N` with σ-finite
+intensity {lean}`Λ` on a space with measurable diagonal, and a set {lean}`B` of pairs with
+$`(\Lambda \otimes \Lambda)(B) = 0`, almost surely no two distinct atoms $`x \ne y` of {lean}`N`
+form a pair $`(x, y) \in B`. -/
 theorem IsPoissonRandomMeasure.ae_notMem_of_prod_eq_zero [SigmaFinite Λ] [MeasurableEq X]
     (h : IsPoissonRandomMeasure P N Λ) {B : Set (X × X)} (hB : Λ.prod Λ B = 0) :
     ∀ᵐ ω ∂P, ∀ x ∈ (N ω).positiveSingletons, ∀ y ∈ (N ω).positiveSingletons, x ≠ y →

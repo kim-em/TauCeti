@@ -16,55 +16,65 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Data.Nat.GCD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius order data and Lusztig's modified symmetrizable datum
 
-At a root of unity `ζ` whose square `ζ²` has multiplicative order `L ≥ 1`, the simple root
-parameters `ζᵢ = ζ^(dᵢ)` of a symmetrizable Cartan datum have `ζᵢ²` of node-dependent order
-`ℓᵢ = L / gcd(L, dᵢ)`, the least positive exponent `m` with `ζ^(2 m dᵢ) = 1`. When `L` is not
-coprime to every `dᵢ`, the exponents `ℓᵢ` may vary across the diagram; Lusztig's quantum Frobenius
-homomorphism lands in the algebra attached to the **modified datum** `(A*, d*)` with entries
-`aᵢⱼ* = ℓⱼ aᵢⱼ / ℓᵢ`, symmetrizer `dᵢ* = ℓᵢ² dᵢ`, and target parameters `ζᵢ* = ζ^(dᵢ ℓᵢ²)`
-satisfying `(ζᵢ*)² = 1` (and hence `ζᵢ* ∈ {1, -1}` in a ring without zero divisors). The modified
-Cartan matrix `A*` still equals `A` whenever the orders `ℓᵢ` are constant, and differs from `A`
-only when `ℓᵢ` varies across an edge.
+At a root of unity $`\zeta` whose square $`\zeta^2` has multiplicative order $`L \ge 1`, the simple
+root parameters $`\zeta_i = \zeta^{d_i}` of a symmetrizable Cartan datum have $`\zeta_i^2` of
+node-dependent order $`\mathcal{l}_i = L / \gcd(L, d_i)`, the least positive exponent $`m` with
+$`\zeta^{2 m d_i} = 1`. When $`L` is not coprime to every $`d_i`, the exponents $`\mathcal{l}_i` may
+vary across the diagram; Lusztig's quantum Frobenius homomorphism lands in the algebra attached to
+the *modified datum* $`(A^*, d^*)` with entries $`a_{ij}^* = \mathcal{l}_j a_{ij} / \mathcal{l}_i`,
+symmetrizer $`d_i^* = \mathcal{l}_i^2 d_i`, and target parameters
+$`\zeta_i^* = \zeta^{d_i \mathcal{l}_i^2}` satisfying $`(\zeta_i^*)^2 = 1` (and hence
+$`\zeta_i^* \in \{1, -1\}` in a ring without zero divisors). The modified Cartan matrix $`A^*` still
+equals $`A` whenever the orders $`\mathcal{l}_i` are constant, and differs from $`A` only when
+$`\mathcal{l}_i` varies across an edge.
 
 This file develops the matrix, arithmetic, graph and root-of-unity theory of these Frobenius order
-data for an arbitrary `TauCeti.SymmetrizableDatum`:
+data for an arbitrary {name}`TauCeti.SymmetrizableDatum`:
 
-* the Frobenius orders `ℓᵢ = L / gcd(L, dᵢ)` (`TauCeti.SymmetrizableDatum.frobeniusOrder`) and
-  their characterization as the multiplicative order of `ζ^(2 dᵢ)` and least positive solution of
-  `ζ^(2 m dᵢ) = 1`;
-* the target root-of-unity parameters `ζᵢ* = ζ^(dᵢ ℓᵢ²)`
-  (`TauCeti.SymmetrizableDatum.frobeniusTarget`), which satisfy `(ζᵢ*)² = 1` whenever
-  `ζ^(2 L) = 1` (and `ζᵢ* ∈ {1, -1}` in a ring without zero divisors);
-* the integrality `(ℓᵢ : ℤ) ∣ ℓⱼ aᵢⱼ` for every symmetrizable generalized Cartan matrix, with no
-  finite-type hypothesis
-  (`TauCeti.SymmetrizableDatum.frobeniusOrder_dvd_frobeniusOrder_mul_cartan`), and the resulting
-  modified `SymmetrizableDatum` (`TauCeti.SymmetrizableDatum.modifiedDatum`) with symmetrized
-  matrix `(dᵢ* aᵢⱼ*) = (ℓᵢ ℓⱼ dᵢ aᵢⱼ)`;
-* **nondivisibility** (`TauCeti.SymmetrizableDatum.Nondivisible`), where `L` is coprime to every
-  `dᵢ` so `ℓᵢ = L` and `A* = A`, and **Lusztig's conditions**
-  (`TauCeti.SymmetrizableDatum.LusztigConditions`), requiring a bipartite diagram (no odd cycle) and
-  `1 - aᵢⱼ ≤ ℓᵢ` whenever `i ≠ j` and `2 ≤ ℓⱼ`;
-* **symmetrizer rescaling and reduction to the normalized symmetrizer**: writing `d = c · d_norm`
-  with `c = gcdᵢ dᵢ` and `L' = L / gcd(L, c) = ord((ζ^c)²)`, the Frobenius orders `ℓᵢ`, the
-  modified Cartan matrix `A*`, the target parameters `ζᵢ*`, and Lusztig's conditions for `(A, d)`
-  at `(ζ, L)` agree with those for `(A, d_norm)` at `(ζ^c, L')`, while `L` is nondivisible for `d`
-  on a nonempty index type if and only if `gcd(L, c) = 1` and `L'` is nondivisible for `d_norm`.
+* the Frobenius orders $`\mathcal{l}_i = L / \gcd(L, d_i)`
+  ({forward}`TauCeti.SymmetrizableDatum.frobeniusOrder`) and their characterization as the
+  multiplicative order of $`\zeta^{2 d_i}` and least positive solution of $`\zeta^{2 m d_i} = 1`;
+* the target root-of-unity parameters $`\zeta_i^* = \zeta^{d_i \mathcal{l}_i^2}`
+  ({forward}`TauCeti.SymmetrizableDatum.frobeniusTarget`), which satisfy $`(\zeta_i^*)^2 = 1`
+  whenever $`\zeta^{2 L} = 1` (and $`\zeta_i^* \in \{1, -1\}` in a ring without zero divisors);
+* the integrality $`(\mathcal{l}_i : \mathbb{Z}) \mid \mathcal{l}_j a_{ij}` for every symmetrizable
+  generalized Cartan matrix, with no finite-type hypothesis
+  ({forward}`TauCeti.SymmetrizableDatum.frobeniusOrder_dvd_frobeniusOrder_mul_cartan`), and the
+  resulting modified
+  {forward_lean (ns := TauCeti.SymmetrizableDatum.Nondivisible)}`SymmetrizableDatum`
+  ({forward}`TauCeti.SymmetrizableDatum.modifiedDatum`) with symmetrized matrix
+  $`(d_i^* a_{ij}^*) = (\mathcal{l}_i \mathcal{l}_j d_i a_{ij})`;
+* *nondivisibility* ({forward}`TauCeti.SymmetrizableDatum.Nondivisible`), where $`L` is coprime to
+  every $`d_i` so $`\mathcal{l}_i = L` and $`A^* = A`, and *Lusztig's conditions*
+  ({forward}`TauCeti.SymmetrizableDatum.LusztigConditions`), requiring a bipartite diagram (no odd
+  cycle) and $`1 - a_{ij} \le \mathcal{l}_i` whenever $`i \ne j` and $`2 \le \mathcal{l}_j`;
+* *symmetrizer rescaling and reduction to the normalized symmetrizer*: writing
+  $`d = c \cdot d_{\mathrm{norm}}` with $`c = \gcd_i d_i` and
+  $`L' = L / \gcd(L, c) = \operatorname{ord}((\zeta^c)^2)`, the Frobenius orders $`\mathcal{l}_i`,
+  the modified Cartan matrix $`A^*`, the target parameters $`\zeta_i^*`, and Lusztig's conditions
+  for $`(A, d)` at $`(\zeta, L)` agree with those for $`(A, d_{\mathrm{norm}})` at $`(\zeta^c, L')`,
+  while $`L` is nondivisible for $`d` on a nonempty index type if and only if $`\gcd(L, c) = 1` and
+  $`L'` is nondivisible for $`d_{\mathrm{norm}}`.
 
-The accompanying lattice construction `(X*, Y*)` on a `TauCeti.CartanDatum` is in
-`TauCeti.QuantumGroups.Frobenius.ModifiedDatum`, and the finite-type preservation and same-vs-dual
-dichotomy are in `TauCeti.QuantumGroups.Frobenius.FiniteType`.
+The accompanying lattice construction $`(X^*, Y^*)` on a
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Basic")}`TauCeti.CartanDatum` is in
+{module -checked}`TauCeti.QuantumGroups.Frobenius.ModifiedDatum`, and the finite-type preservation
+and same-vs-dual dichotomy are in {module -checked}`TauCeti.QuantumGroups.Frobenius.FiniteType`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §2.2.4, §35.1.
-* K. McGerty, *Generalized `q`-Schur algebras and quantum Frobenius*, Adv. Math. 214 (2007),
+* K. McGerty, _Generalized $`q`-Schur algebras and quantum Frobenius_, Adv. Math. 214 (2007),
   116–131 (arXiv:math/0601511), §4.
-* S. Lentner, *Quantum groups and Nichols algebras acting on conformal field theories*, Adv. Math.
+* S. Lentner, _Quantum groups and Nichols algebras acting on conformal field theories_, Adv. Math.
   268 (2015), 610–673 (arXiv:1402.0964), Definition 2.3.
 -/
 
@@ -78,8 +88,9 @@ variable {I J I' : Type*} (A : SymmetrizableDatum I)
 
 /-! ### Frobenius orders -/
 
-/-- The **Frobenius order** `ℓᵢ = L / gcd(L, dᵢ)` at node `i` for a parameter order `L`. When `ζ²`
-has multiplicative order `L`, this is the multiplicative order of `ζ^(2 dᵢ)`. -/
+/-- The *Frobenius order* $`\mathcal{l}_i = L / \gcd(L, d_i)` at node {lean}`i` for a parameter
+order {lean}`L`. When $`\zeta^2` has multiplicative order {lean}`L`, this is the multiplicative
+order of $`\zeta^{2 d_i}`. -/
 def frobeniusOrder (L : ℕ) (i : I) : ℕ :=
   L / Nat.gcd L (A.symmetrizer i)
 
@@ -101,7 +112,8 @@ lemma frobeniusOrder_mul_gcd (L : ℕ) (i : I) :
 lemma frobeniusOrder_dvd (L : ℕ) (i : I) : A.frobeniusOrder L i ∣ L :=
   ⟨Nat.gcd L (A.symmetrizer i), (A.frobeniusOrder_mul_gcd L i).symm⟩
 
-/-- `L` divides `dᵢ ℓᵢ`, since `dᵢ ℓᵢ = L · (dᵢ / gcd(L, dᵢ))`. -/
+/-- {lean}`L` divides $`d_i \mathcal{l}_i`, since
+$`d_i \mathcal{l}_i = L \cdot (d_i / \gcd(L, d_i))`. -/
 lemma dvd_symmetrizer_mul_frobeniusOrder (L : ℕ) (i : I) :
     L ∣ A.symmetrizer i * A.frobeniusOrder L i := by
   refine ⟨A.symmetrizer i / Nat.gcd L (A.symmetrizer i), ?_⟩
@@ -149,20 +161,22 @@ section MonoidTarget
 
 variable {M : Type*} [Monoid M]
 
-/-- In any monoid, the multiplicative order of `ζ^(2 dᵢ)` is the Frobenius order of `ord(ζ²)`. -/
+/-- In any monoid, the multiplicative order of $`\zeta^{2 d_i}` is the Frobenius order of
+$`\operatorname{ord}(\zeta^2)`. -/
 theorem orderOf_pow_two_mul_symmetrizer (ζ : M) (i : I) :
     orderOf (ζ ^ (2 * A.symmetrizer i)) = A.frobeniusOrder (orderOf (ζ ^ 2)) i := by
   rw [pow_mul, orderOf_pow' (ζ ^ 2) (A.symmetrizer_ne_zero i), frobeniusOrder_def]
 
-/-- The **target parameter** `ζᵢ* = ζ^(dᵢ ℓᵢ²)` of the quantum Frobenius homomorphism at node `i`.
-When `ζ^(2 L) = 1`, its square is `1`, so in a ring without zero divisors it is `1` or `-1`. -/
+/-- The *target parameter* $`\zeta_i^* = \zeta^{d_i \mathcal{l}_i^2}` of the quantum Frobenius
+homomorphism at node {lean}`i`. When $`\zeta^{2 L} = 1`, its square is $`1`, so in a ring without
+zero divisors it is $`1` or $`-1`. -/
 def frobeniusTarget (ζ : M) (L : ℕ) (i : I) : M :=
   ζ ^ (A.symmetrizer i * A.frobeniusOrder L i ^ 2)
 
 lemma frobeniusTarget_def (ζ : M) (L : ℕ) (i : I) :
     A.frobeniusTarget ζ L i = ζ ^ (A.symmetrizer i * A.frobeniusOrder L i ^ 2) := (rfl)
 
-/-- If `ζ^(2 L) = 1`, then `(ζᵢ*)² = 1` at every node `i`. -/
+/-- If $`\zeta^{2 L} = 1`, then $`(\zeta_i^*)^2 = 1` at every node {lean}`i`. -/
 theorem frobeniusTarget_sq_eq_one {ζ : M} {L : ℕ} (hζ : ζ ^ (2 * L) = 1) (i : I) :
     A.frobeniusTarget ζ L i ^ 2 = 1 := by
   obtain ⟨k, hk⟩ := A.dvd_symmetrizer_mul_frobeniusOrder L i
@@ -174,7 +188,8 @@ theorem frobeniusTarget_sq_eq_one {ζ : M} {L : ℕ} (hζ : ζ ^ (2 * L) = 1) (i
       _ = 2 * L * (k * A.frobeniusOrder L i) := by ring
   rw [frobeniusTarget_def, ← pow_mul, hexp, pow_mul, hζ, one_pow]
 
-/-- If `ζ^L = 1` (for instance when `ζ` has odd order `L`), every target parameter `ζᵢ*` is `1`. -/
+/-- If $`\zeta^L = 1` (for instance when {lean}`ζ` has odd order {lean}`L`), every target parameter
+$`\zeta_i^*` is $`1`. -/
 theorem frobeniusTarget_eq_one_of_pow_eq_one {ζ : M} {L : ℕ} (hζ : ζ ^ L = 1) (i : I) :
     A.frobeniusTarget ζ L i = 1 := by
   obtain ⟨k, hk⟩ := A.dvd_symmetrizer_mul_frobeniusOrder L i
@@ -190,28 +205,30 @@ section PrimitiveRoots
 
 variable {M : Type*} [CommMonoid M]
 
-/-- If `ζ²` is a primitive `L`-th root of unity, then `ζ^(2 dᵢ)` has order `ℓᵢ`. -/
+/-- If $`\zeta^2` is a primitive {lean}`L`-th root of unity, then $`\zeta^{2 d_i}` has order
+$`\mathcal{l}_i`. -/
 theorem orderOf_pow_two_mul_symmetrizer_of_isPrimitiveRoot {ζ : M} {L : ℕ}
     (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) :
     orderOf (ζ ^ (2 * A.symmetrizer i)) = A.frobeniusOrder L i := by
   rw [A.orderOf_pow_two_mul_symmetrizer, ← hζ.eq_orderOf]
 
-/-- If `ζ²` is a primitive `L`-th root of unity, then `ζ^(2 dᵢ)` is a primitive `ℓᵢ`-th root of
-unity. -/
+/-- If $`\zeta^2` is a primitive {lean}`L`-th root of unity, then $`\zeta^{2 d_i}` is a primitive
+$`\mathcal{l}_i`-th root of unity. -/
 theorem isPrimitiveRoot_pow_two_mul_symmetrizer {ζ : M} {L : ℕ}
     (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) :
     IsPrimitiveRoot (ζ ^ (2 * A.symmetrizer i)) (A.frobeniusOrder L i) := by
   rw [IsPrimitiveRoot.iff_orderOf, A.orderOf_pow_two_mul_symmetrizer_of_isPrimitiveRoot hζ]
 
-/-- If `ζ²` is a primitive `L`-th root of unity, then `ζ^(2 m dᵢ) = 1` precisely when `ℓᵢ ∣ m`. -/
+/-- If $`\zeta^2` is a primitive {lean}`L`-th root of unity, then $`\zeta^{2 m d_i} = 1` precisely
+when $`\mathcal{l}_i \mid m`. -/
 theorem pow_two_mul_symmetrizer_eq_one_iff {ζ : M} {L : ℕ}
     (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) (m : ℕ) :
     ζ ^ (2 * m * A.symmetrizer i) = 1 ↔ A.frobeniusOrder L i ∣ m := by
   rw [mul_right_comm 2 m, pow_mul, ← orderOf_dvd_iff_pow_eq_one,
     A.orderOf_pow_two_mul_symmetrizer_of_isPrimitiveRoot hζ]
 
-/-- For `L > 0` and `ζ²` a primitive `L`-th root of unity, `ℓᵢ` is the least positive exponent `m`
-with `ζ^(2 m dᵢ) = 1`. -/
+/-- For $`L > 0` and $`\zeta^2` a primitive {lean}`L`-th root of unity, $`\mathcal{l}_i` is the
+least positive exponent $`m` with $`\zeta^{2 m d_i} = 1`. -/
 theorem isLeast_pow_two_mul_symmetrizer_eq_one {ζ : M} {L : ℕ} (hL : 0 < L)
     (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) :
     IsLeast {m : ℕ | 0 < m ∧ ζ ^ (2 * m * A.symmetrizer i) = 1} (A.frobeniusOrder L i) := by
@@ -220,7 +237,8 @@ theorem isLeast_pow_two_mul_symmetrizer_eq_one {ζ : M} {L : ℕ} (hL : 0 < L)
   rintro m ⟨hm, hpow⟩
   exact Nat.le_of_dvd hm ((A.pow_two_mul_symmetrizer_eq_one_iff hζ i m).mp hpow)
 
-/-- If `ζ²` is a primitive `L`-th root of unity, then `(ζᵢ*)² = 1` at every node `i`. -/
+/-- If $`\zeta^2` is a primitive {lean}`L`-th root of unity, then $`(\zeta_i^*)^2 = 1` at every node
+{lean}`i`. -/
 theorem frobeniusTarget_sq_eq_one_of_isPrimitiveRoot {ζ : M} {L : ℕ}
     (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) :
     A.frobeniusTarget ζ L i ^ 2 = 1 :=
@@ -230,15 +248,15 @@ end PrimitiveRoots
 
 section DomainTarget
 
-/-- In a ring without zero divisors, if `ζ^(2 L) = 1`, then each target parameter `ζᵢ*` lies in
-`{1, -1}`. -/
+/-- In a ring without zero divisors, if $`\zeta^{2 L} = 1`, then each target parameter $`\zeta_i^*`
+lies in $`\{1, -1\}`. -/
 theorem frobeniusTarget_eq_one_or_neg_one {R : Type*} [Ring R] [NoZeroDivisors R]
     {ζ : R} {L : ℕ} (hζ : ζ ^ (2 * L) = 1) (i : I) :
     A.frobeniusTarget ζ L i = 1 ∨ A.frobeniusTarget ζ L i = -1 :=
   sq_eq_one_iff.mp (A.frobeniusTarget_sq_eq_one hζ i)
 
-/-- In a commutative ring without zero divisors, if `ζ²` is a primitive `L`-th root of unity, then
-each target parameter `ζᵢ*` lies in `{1, -1}`. -/
+/-- In a commutative ring without zero divisors, if $`\zeta^2` is a primitive {lean}`L`-th root of
+unity, then each target parameter $`\zeta_i^*` lies in $`\{1, -1\}`. -/
 theorem frobeniusTarget_eq_one_or_neg_one_of_isPrimitiveRoot {R : Type*} [CommRing R]
     [NoZeroDivisors R] {ζ : R} {L : ℕ} (hζ : IsPrimitiveRoot (ζ ^ 2) L) (i : I) :
     A.frobeniusTarget ζ L i = 1 ∨ A.frobeniusTarget ζ L i = -1 :=
@@ -248,9 +266,10 @@ end DomainTarget
 
 /-! ### Integrality and Lusztig's modified symmetrizable datum -/
 
-/-- **Integrality of the modified Cartan matrix.** For every symmetrizable generalized Cartan
-matrix `A` and every `L : ℕ`, `ℓᵢ` divides `ℓⱼ aᵢⱼ` in `ℤ` with no finite-type hypothesis, so that
-`(ℓⱼ aᵢⱼ) / ℓᵢ` is an exact integer quotient. -/
+/-- *Integrality of the modified Cartan matrix.* For every symmetrizable generalized Cartan matrix
+{lean}`A` and every $`L : \mathbb{N}`, $`\mathcal{l}_i` divides $`\mathcal{l}_j a_{ij}` in
+$`\mathbb{Z}` with no finite-type hypothesis, so that $`(\mathcal{l}_j a_{ij}) / \mathcal{l}_i` is
+an exact integer quotient. -/
 theorem frobeniusOrder_dvd_frobeniusOrder_mul_cartan (L : ℕ) (i j : I) :
     (A.frobeniusOrder L i : ℤ) ∣ A.frobeniusOrder L j * A.cartan i j := by
   -- `gcd(L, dⱼ)` divides both `L |aᵢⱼ|` and `dⱼ |aⱼᵢ| = dᵢ |aᵢⱼ|`, hence `gcd(L, dᵢ) |aᵢⱼ|`.
@@ -277,8 +296,9 @@ theorem frobeniusOrder_dvd_frobeniusOrder_mul_cartan (L : ℕ) (i j : I) :
   have hLj : (A.frobeniusOrder L j : ℤ) * g j = L := by exact_mod_cast A.frobeniusOrder_mul_gcd L j
   linear_combination (A.frobeniusOrder L j : ℤ) * hk + k * (hLj - hLi)
 
-/-- **Lusztig's modified symmetrizable datum** `(A*, d*)` at parameter order `L > 0`, with Cartan
-entries `aᵢⱼ* = (ℓⱼ aᵢⱼ) / ℓᵢ` and symmetrizer `dᵢ* = ℓᵢ² dᵢ`. -/
+/-- *Lusztig's modified symmetrizable datum* $`(A^*, d^*)` at parameter order $`L > 0`, with Cartan
+entries $`a_{ij}^* = (\mathcal{l}_j a_{ij}) / \mathcal{l}_i` and symmetrizer
+$`d_i^* = \mathcal{l}_i^2 d_i`. -/
 def modifiedDatum (L : ℕ) (hL : 0 < L) : SymmetrizableDatum I where
   cartan := Matrix.of fun i j ↦ (A.frobeniusOrder L j * A.cartan i j) / A.frobeniusOrder L i
   isGeneralizedCartan :=
@@ -338,13 +358,15 @@ lemma modifiedDatum_cartan_apply (L : ℕ) (hL : 0 < L) (i j : I) :
 lemma modifiedDatum_symmetrizer_apply (L : ℕ) (hL : 0 < L) (i : I) :
     (A.modifiedDatum L hL).symmetrizer i = A.frobeniusOrder L i ^ 2 * A.symmetrizer i := (rfl)
 
-/-- Clearing the denominator of the modified Cartan entry: `ℓᵢ aᵢⱼ* = ℓⱼ aᵢⱼ`. -/
+/-- Clearing the denominator of the modified Cartan entry:
+$`\mathcal{l}_i a_{ij}^* = \mathcal{l}_j a_{ij}`. -/
 lemma frobeniusOrder_mul_modifiedDatum_cartan (L : ℕ) (hL : 0 < L) (i j : I) :
     (A.frobeniusOrder L i : ℤ) * (A.modifiedDatum L hL).cartan i j =
       A.frobeniusOrder L j * A.cartan i j :=
   Int.mul_ediv_cancel' (A.frobeniusOrder_dvd_frobeniusOrder_mul_cartan L i j)
 
-/-- The modified datum has the Cartan products of `A`: `aᵢⱼ* aⱼᵢ* = aᵢⱼ aⱼᵢ`. -/
+/-- The modified datum has the Cartan products of {lean}`A`: $`a_{ij}^* a_{ji}^* = a_{ij} a_{ji}`.
+-/
 theorem modifiedDatum_cartan_mul_cartan (L : ℕ) (hL : 0 < L) (i j : I) :
     (A.modifiedDatum L hL).cartan i j * (A.modifiedDatum L hL).cartan j i =
       A.cartan i j * A.cartan j i := by
@@ -355,8 +377,9 @@ theorem modifiedDatum_cartan_mul_cartan (L : ℕ) (hL : 0 < L) (i j : I) :
   linear_combination (A.frobeniusOrder L j * (A.modifiedDatum L hL).cartan j i : ℤ) * hi +
     (A.frobeniusOrder L j * A.cartan i j : ℤ) * hj
 
-/-- **Lusztig's modified inner product `i ∘ j = ℓᵢ ℓⱼ (i · j)`.** Entry `(i, j)` of the symmetrized
-matrix of the modified datum is `ℓᵢ ℓⱼ` times entry `(i, j)` of the original symmetrized matrix. -/
+/-- *Lusztig's modified inner product $`i \circ j = \mathcal{l}_i \mathcal{l}_j (i \cdot j)`.* Entry
+$`(i, j)` of the symmetrized matrix of the modified datum is $`\mathcal{l}_i \mathcal{l}_j` times
+entry $`(i, j)` of the original symmetrized matrix. -/
 theorem symmetrizedMatrix_modifiedDatum_apply (L : ℕ) (hL : 0 < L) (i j : I) :
     (A.modifiedDatum L hL).symmetrizedMatrix i j =
       A.frobeniusOrder L i * A.frobeniusOrder L j * A.symmetrizedMatrix i j := by
@@ -365,7 +388,8 @@ theorem symmetrizedMatrix_modifiedDatum_apply (L : ℕ) (hL : 0 < L) (i j : I) :
   push_cast
   linear_combination (A.frobeniusOrder L i : ℤ) * (A.symmetrizer i : ℤ) * hij
 
-/-- The target parameter `ζᵢ*` is `ζ` raised to the modified symmetrizer `dᵢ* = ℓᵢ² dᵢ`. -/
+/-- The target parameter $`\zeta_i^*` is {lean}`ζ` raised to the modified symmetrizer
+$`d_i^* = \mathcal{l}_i^2 d_i`. -/
 theorem frobeniusTarget_eq_pow_modifiedDatum_symmetrizer {M : Type*} [Monoid M] (ζ : M)
     (L : ℕ) (hL : 0 < L) (i : I) :
     A.frobeniusTarget ζ L i = ζ ^ (A.modifiedDatum L hL).symmetrizer i := by
@@ -394,7 +418,7 @@ theorem diagramGraph_modifiedDatum_cartan (L : ℕ) (hL : 0 < L) :
   simp only [diagramGraph_adj, ne_eq, modifiedDatum_cartan_eq_zero_iff]
 
 /-- Modifying the datum preserves the braid lengths: both Coxeter matrices only see the Cartan
-products `aᵢⱼ aⱼᵢ` (`TauCeti.SymmetrizableDatum.modifiedDatum_cartan_mul_cartan`). -/
+products $`a_{ij} a_{ji}` ({name}`TauCeti.SymmetrizableDatum.modifiedDatum_cartan_mul_cartan`). -/
 @[simp]
 theorem coxeterMatrixOfGeneralizedCartanMatrix_modifiedDatum_cartan [DecidableEq I] (L : ℕ)
     (hL : 0 < L) :
@@ -412,8 +436,8 @@ theorem isIndecomposable_modifiedDatum_cartan_iff [Finite I] (L : ℕ) (hL : 0 <
     (A.modifiedDatum L hL).cartan.IsIndecomposable ↔ A.cartan.IsIndecomposable := by
   simp only [Matrix.isIndecomposable_iff_reflTransGen, ne_eq, modifiedDatum_cartan_eq_zero_iff]
 
-/-- When all Frobenius orders `ℓᵢ` are equal, the modified Cartan matrix equals the original Cartan
-matrix `A`. -/
+/-- When all Frobenius orders $`\mathcal{l}_i` are equal, the modified Cartan matrix equals the
+original Cartan matrix {lean}`A`. -/
 theorem modifiedDatum_cartan_eq_of_frobeniusOrder_eq {L : ℕ} (hL : 0 < L)
     (h : ∀ i j, A.frobeniusOrder L i = A.frobeniusOrder L j) :
     (A.modifiedDatum L hL).cartan = A.cartan := by
@@ -459,8 +483,8 @@ theorem modifiedDatum_sum (A' : SymmetrizableDatum J) (L : ℕ) (hL : 0 < L) :
 
 /-! ### Nondivisibility and Lusztig's conditions -/
 
-/-- Parameter order `L` is **nondivisible** for `A` if `L` is coprime to every symmetrizer entry
-`dᵢ`. In that case `ℓᵢ = L` for every `i` and `A* = A`. -/
+/-- Parameter order {lean}`L` is *nondivisible* for {lean}`A` if {lean}`L` is coprime to every
+symmetrizer entry $`d_i`. In that case $`\mathcal{l}_i = L` for every $`i` and $`A^* = A`. -/
 def Nondivisible (L : ℕ) : Prop :=
   ∀ i, Nat.Coprime L (A.symmetrizer i)
 
@@ -487,21 +511,23 @@ theorem Nondivisible.modifiedDatum_symmetrizer {A : SymmetrizableDatum I} {L : �
     (A.modifiedDatum L hL).symmetrizer i = L ^ 2 * A.symmetrizer i := by
   rw [modifiedDatum_symmetrizer_apply, h.frobeniusOrder_eq i]
 
-/-- For a normalized simply-laced datum (`dᵢ = 1` for all `i`), every `L` is nondivisible. -/
+/-- For a normalized simply-laced datum ($`d_i = 1` for all {lean}`i`), every {lean}`L` is
+nondivisible. -/
 theorem nondivisible_of_symmetrizer_eq_one (hd : ∀ i, A.symmetrizer i = 1) (L : ℕ) :
     A.Nondivisible L :=
   fun i ↦ by rw [hd i]; exact Nat.coprime_one_right L
 
-/-- For a normalized simply-laced datum (`dᵢ = 1` for all `i`) and every `L > 0`, the modified
-Cartan matrix equals `A`. -/
+/-- For a normalized simply-laced datum ($`d_i = 1` for all $`i`) and every $`L > 0`, the modified
+Cartan matrix equals {lean}`A`. -/
 theorem modifiedDatum_cartan_of_symmetrizer_eq_one (hd : ∀ i, A.symmetrizer i = 1)
     {L : ℕ} (hL : 0 < L) :
     (A.modifiedDatum L hL).cartan = A.cartan :=
   (A.nondivisible_of_symmetrizer_eq_one hd L).modifiedDatum_cartan hL
 
-/-- **Lusztig's root-of-unity conditions** on `A` at parameter order `L` (Lusztig 1993, §35.1.2;
-McGerty 2007, §4): the diagram of `A` is bipartite (equivalently, every closed walk — in particular
-every cycle — has even length) and `1 - aᵢⱼ ≤ ℓᵢ` whenever `i ≠ j` and `2 ≤ ℓⱼ`. -/
+/-- *Lusztig's root-of-unity conditions* on {lean}`A` at parameter order {lean}`L` (Lusztig 1993,
+§35.1.2; McGerty 2007, §4): the diagram of {lean}`A` is bipartite (equivalently, every closed walk —
+in particular every cycle — has even length) and $`1 - a_{ij} \le \mathcal{l}_i` whenever $`i \ne j`
+and $`2 \le \mathcal{l}_j`. -/
 def LusztigConditions (L : ℕ) : Prop :=
   (diagramGraph A.cartan).IsBipartite ∧
     ∀ i j, i ≠ j → 2 ≤ A.frobeniusOrder L j → 1 - A.cartan i j ≤ A.frobeniusOrder L i
@@ -522,8 +548,8 @@ theorem LusztigConditions.one_sub_cartan_le {A : SymmetrizableDatum I} {L : ℕ}
     1 - A.cartan i j ≤ A.frobeniusOrder L i :=
   h.2 i j hij hj
 
-/-- Under Lusztig's conditions, every closed walk (in particular every cycle) in the diagram of `A`
-has even length. -/
+/-- Under Lusztig's conditions, every closed walk (in particular every cycle) in the diagram of
+{lean}`A` has even length. -/
 theorem LusztigConditions.even_length_walk {A : SymmetrizableDatum I} {L : ℕ}
     (h : A.LusztigConditions L) {v : I} (c : (diagramGraph A.cartan).Walk v v) :
     Even c.length :=
@@ -531,7 +557,8 @@ theorem LusztigConditions.even_length_walk {A : SymmetrizableDatum I} {L : ℕ}
 
 /-! ### Symmetrizer rescaling and reduction to the normalized symmetrizer -/
 
-/-- When `dᵢ ∣ dⱼ`, the Frobenius order `ℓᵢ` factors as `ℓⱼ · gcd(ℓᵢ, dⱼ / dᵢ)`. -/
+/-- When $`d_i \mid d_j`, the Frobenius order $`\mathcal{l}_i` factors as
+$`\mathcal{l}_j \cdot \gcd(\mathcal{l}_i, d_j / d_i)`. -/
 theorem frobeniusOrder_eq_mul_gcd_of_dvd_symmetrizer {i j : I}
     (hd : A.symmetrizer i ∣ A.symmetrizer j) (L : ℕ) :
     A.frobeniusOrder L i =
@@ -553,16 +580,16 @@ theorem frobeniusOrder_eq_mul_gcd_of_dvd_symmetrizer {i j : I}
           Nat.gcd (A.frobeniusOrder L i) (A.symmetrizer j / A.symmetrizer i) *
           Nat.gcd L (A.symmetrizer i) := by rw [hgj]; ring
 
-/-- When `dᵢ ∣ dⱼ`, the Frobenius order `ℓⱼ` divides `ℓᵢ`. -/
+/-- When $`d_i \mid d_j`, the Frobenius order $`\mathcal{l}_j` divides $`\mathcal{l}_i`. -/
 theorem frobeniusOrder_dvd_of_dvd_symmetrizer {i j : I}
     (hd : A.symmetrizer i ∣ A.symmetrizer j) (L : ℕ) :
     A.frobeniusOrder L j ∣ A.frobeniusOrder L i :=
   ⟨Nat.gcd (A.frobeniusOrder L i) (A.symmetrizer j / A.symmetrizer i),
     A.frobeniusOrder_eq_mul_gcd_of_dvd_symmetrizer hd L⟩
 
-/-- **Ratio of short-root and long-root Frobenius orders.** When `dᵢ ∣ dⱼ` and `L > 0`, the ratio
-`ℓᵢ / ℓⱼ` equals both `gcd(L, dⱼ) / gcd(L, dᵢ)` and `gcd(L / gcd(L, dᵢ), dⱼ / dᵢ)`, hence divides
-`dⱼ / dᵢ`. -/
+/-- *Ratio of short-root and long-root Frobenius orders.* When $`d_i \mid d_j` and $`L > 0`, the
+ratio $`\mathcal{l}_i / \mathcal{l}_j` equals both $`\gcd(L, d_j) / \gcd(L, d_i)` and
+$`\gcd(L / \gcd(L, d_i), d_j / d_i)`, hence divides $`d_j / d_i`. -/
 theorem frobeniusOrder_div_eq_of_dvd_symmetrizer {i j : I}
     (hd : A.symmetrizer i ∣ A.symmetrizer j) {L : ℕ} (hL : 0 < L) :
     A.frobeniusOrder L i / A.frobeniusOrder L j =
@@ -583,25 +610,25 @@ theorem frobeniusOrder_div_eq_of_dvd_symmetrizer {i j : I}
 
 section Rescale
 
-/-- Rescaling the symmetrizer of a datum by a factor `c` and replacing `L` by `L / gcd(L, c)`
-leaves every Frobenius order unchanged. This applies both to global normalization and componentwise
-on each indecomposable summand. -/
+/-- Rescaling the symmetrizer of a datum by a factor {lean}`c` and replacing {lean}`L` by
+$`L / \gcd(L, c)` leaves every Frobenius order unchanged. This applies both to global normalization
+and componentwise on each indecomposable summand. -/
 theorem frobeniusOrder_eq_of_symmetrizer_eq_mul {A' : SymmetrizableDatum I} {c : ℕ}
     (hd : ∀ i, A.symmetrizer i = c * A'.symmetrizer i) (L : ℕ) (i : I) :
     A'.frobeniusOrder (L / Nat.gcd L c) i = A.frobeniusOrder L i := by
   rw [frobeniusOrder_def, frobeniusOrder_def, hd i, Nat.gcd_mul_right_div_gcd,
     Nat.div_div_eq_div_mul]
 
-/-- Rescaling the symmetrizer by `c` and replacing `(ζ, L)` by `(ζ^c, L / gcd(L, c))` leaves every
-target parameter `ζᵢ*` unchanged. -/
+/-- Rescaling the symmetrizer by {lean}`c` and replacing $`(\zeta, L)` by
+$`(\zeta^c, L / \gcd(L, c))` leaves every target parameter $`\zeta_i^*` unchanged. -/
 theorem frobeniusTarget_eq_of_symmetrizer_eq_mul {M : Type*} [Monoid M] {A' : SymmetrizableDatum I}
     {c : ℕ} (hd : ∀ i, A.symmetrizer i = c * A'.symmetrizer i) (ζ : M) (L : ℕ) (i : I) :
     A'.frobeniusTarget (ζ ^ c) (L / Nat.gcd L c) i = A.frobeniusTarget ζ L i := by
   rw [frobeniusTarget_def, frobeniusTarget_def,
     A.frobeniusOrder_eq_of_symmetrizer_eq_mul hd L i, ← pow_mul, ← mul_assoc, ← hd i]
 
-/-- Rescaling the symmetrizer by `c` and replacing `L` by `L / gcd(L, c)` leaves the modified Cartan
-matrix unchanged. -/
+/-- Rescaling the symmetrizer by {lean}`c` and replacing {lean}`L` by $`L / \gcd(L, c)` leaves the
+modified Cartan matrix unchanged. -/
 theorem modifiedDatum_cartan_eq_of_symmetrizer_eq_mul {A' : SymmetrizableDatum I}
     (hcart : A'.cartan = A.cartan) {c : ℕ}
     (hd : ∀ i, A.symmetrizer i = c * A'.symmetrizer i) {L : ℕ} (hL : 0 < L) :
@@ -612,8 +639,8 @@ theorem modifiedDatum_cartan_eq_of_symmetrizer_eq_mul {A' : SymmetrizableDatum I
   ext i j
   simp [hcart, A.frobeniusOrder_eq_of_symmetrizer_eq_mul hd L]
 
-/-- Rescaling the symmetrizer by `c` and replacing `L` by `L / gcd(L, c)` preserves Lusztig's
-conditions. -/
+/-- Rescaling the symmetrizer by {lean}`c` and replacing {lean}`L` by $`L / \gcd(L, c)` preserves
+Lusztig's conditions. -/
 theorem lusztigConditions_iff_of_symmetrizer_eq_mul {A' : SymmetrizableDatum I}
     (hcart : A'.cartan = A.cartan) {c : ℕ}
     (hd : ∀ i, A.symmetrizer i = c * A'.symmetrizer i) (L : ℕ) :
@@ -626,9 +653,9 @@ section NormalizeSymmetrizer
 
 variable [Fintype I]
 
-/-- The **reduced parameter order** `L' = L / gcd(L, gcdᵢ dᵢ)` associated to the normalized
-symmetrizer `d_norm = d / gcdᵢ dᵢ`. When `ζ²` has order `L` and `I` is nonempty, `(ζ^c)²` has
-order `L'` for `c = gcdᵢ dᵢ`. -/
+/-- The *reduced parameter order* $`L' = L / \gcd(L, \gcd_i d_i)` associated to the normalized
+symmetrizer $`d_{\mathrm{norm}} = d / \gcd_i d_i`. When $`\zeta^2` has order {lean}`L` and {lean}`I`
+is nonempty, $`(\zeta^c)^2` has order $`L'` for $`c = \gcd_i d_i`. -/
 def reducedOrder (L : ℕ) : ℕ :=
   L / Nat.gcd L (Finset.univ.gcd A.symmetrizer)
 
@@ -641,20 +668,23 @@ lemma reducedOrder_pos {L : ℕ} (hL : 0 < L) : 0 < A.reducedOrder L :=
 lemma reducedOrder_dvd (L : ℕ) : A.reducedOrder L ∣ L :=
   Nat.div_dvd_of_dvd (Nat.gcd_dvd_left L _)
 
-/-- On a nonempty index type, `ord((ζ^c)²) = L'` for `c = gcdᵢ dᵢ` and `L = ord(ζ²)`. -/
+/-- On a nonempty index type, $`\operatorname{ord}((\zeta^c)^2) = L'` for $`c = \gcd_i d_i` and
+$`L = \operatorname{ord}(\zeta^2)`. -/
 theorem orderOf_pow_gcd_symmetrizer_sq [Nonempty I] {M : Type*} [Monoid M] (ζ : M) :
     orderOf ((ζ ^ Finset.univ.gcd A.symmetrizer) ^ 2) = A.reducedOrder (orderOf (ζ ^ 2)) := by
   rw [← pow_mul, mul_comm _ 2, pow_mul, orderOf_pow' (ζ ^ 2) A.gcd_symmetrizer_pos.ne',
     reducedOrder_def]
 
-/-- If `ζ²` is a primitive `L`-th root of unity on a nonempty index type, then `(ζ^c)²` is a
-primitive `L'`-th root of unity for `c = gcdᵢ dᵢ`. -/
+/-- If $`\zeta^2` is a primitive {lean}`L`-th root of unity on a nonempty index type, then
+$`(\zeta^c)^2` is a primitive $`L'`-th root of unity for $`c = \gcd_i d_i`. -/
 theorem isPrimitiveRoot_pow_gcd_symmetrizer_sq [Nonempty I] {M : Type*} [CommMonoid M]
     {ζ : M} {L : ℕ} (hζ : IsPrimitiveRoot (ζ ^ 2) L) :
     IsPrimitiveRoot ((ζ ^ Finset.univ.gcd A.symmetrizer) ^ 2) (A.reducedOrder L) := by
   rw [IsPrimitiveRoot.iff_orderOf, A.orderOf_pow_gcd_symmetrizer_sq, ← hζ.eq_orderOf]
 
-/-- `gcd(L, dᵢ) = gcd(L, c) · gcd(L', d_norm,i)` for `c = gcdⱼ dⱼ` and `L' = L / gcd(L, c)`. -/
+/-- $`\gcd(L, d_i) = \gcd(L, c) \cdot \gcd(L', d_{\mathrm{norm}, i})` for $`c = \gcd_j d_j` and
+$`L' = L / \gcd(L, c)`.
+-/
 theorem gcd_symmetrizer_eq (L : ℕ) (i : I) :
     Nat.gcd L (A.symmetrizer i) =
       Nat.gcd L (Finset.univ.gcd A.symmetrizer) *
@@ -662,14 +692,14 @@ theorem gcd_symmetrizer_eq (L : ℕ) (i : I) :
   rw [A.symmetrizer_eq_gcd_mul_normalizeSymmetrizer i, Nat.gcd_mul_right_div_gcd,
     reducedOrder_def]
 
-/-- **Invariance of Frobenius orders under normalization of the symmetrizer:**
-`ℓᵢ(L', d_norm) = ℓᵢ(L, d)`. -/
+/-- *Invariance of Frobenius orders under normalization of the symmetrizer:*
+$`\mathcal{l}_i(L', d_{\mathrm{norm}}) = \mathcal{l}_i(L, d)`. -/
 @[simp]
 theorem frobeniusOrder_normalizeSymmetrizer (L : ℕ) (i : I) :
     A.normalizeSymmetrizer.frobeniusOrder (A.reducedOrder L) i = A.frobeniusOrder L i :=
   A.frobeniusOrder_eq_of_symmetrizer_eq_mul A.symmetrizer_eq_gcd_mul_normalizeSymmetrizer L i
 
-/-- **Invariance of the modified Cartan matrix under normalization of the symmetrizer.** -/
+/-- *Invariance of the modified Cartan matrix under normalization of the symmetrizer.* -/
 @[simp]
 theorem modifiedDatum_normalizeSymmetrizer_cartan {L : ℕ} (hL : 0 < L) :
     (A.normalizeSymmetrizer.modifiedDatum (A.reducedOrder L) (A.reducedOrder_pos hL)).cartan =
@@ -677,8 +707,8 @@ theorem modifiedDatum_normalizeSymmetrizer_cartan {L : ℕ} (hL : 0 < L) :
   ext i j
   simp
 
-/-- The modified symmetrizer of `A` at `L` is `gcdⱼ dⱼ` times the modified symmetrizer of
-`A.normalizeSymmetrizer` at `L'`. -/
+/-- The modified symmetrizer of {lean}`A` at {lean}`L` is $`\gcd_j d_j` times the modified
+symmetrizer of {lean}`A.normalizeSymmetrizer` at $`L'`. -/
 theorem modifiedDatum_symmetrizer_eq_gcd_mul {L : ℕ} (hL : 0 < L) (i : I) :
     (A.modifiedDatum L hL).symmetrizer i =
       Finset.univ.gcd A.symmetrizer *
@@ -687,23 +717,23 @@ theorem modifiedDatum_symmetrizer_eq_gcd_mul {L : ℕ} (hL : 0 < L) (i : I) :
   simp only [modifiedDatum_symmetrizer_apply, frobeniusOrder_normalizeSymmetrizer]
   rw [mul_left_comm, ← A.symmetrizer_eq_gcd_mul_normalizeSymmetrizer i]
 
-/-- **Invariance of the target parameters `ζᵢ*` under normalization of the symmetrizer:**
-`ζᵢ*(ζ^c, L', d_norm) = ζᵢ*(ζ, L, d)`. -/
+/-- *Invariance of the target parameters $`\zeta_i^*` under normalization of the symmetrizer:*
+$`\zeta_i^*(\zeta^c, L', d_{\mathrm{norm}}) = \zeta_i^*(\zeta, L, d)`. -/
 @[simp]
 theorem frobeniusTarget_normalizeSymmetrizer {M : Type*} [Monoid M] (ζ : M) (L : ℕ) (i : I) :
     A.normalizeSymmetrizer.frobeniusTarget (ζ ^ Finset.univ.gcd A.symmetrizer)
       (A.reducedOrder L) i = A.frobeniusTarget ζ L i :=
   A.frobeniusTarget_eq_of_symmetrizer_eq_mul A.symmetrizer_eq_gcd_mul_normalizeSymmetrizer ζ L i
 
-/-- **Invariance of Lusztig's conditions under normalization of the symmetrizer.** -/
+/-- *Invariance of Lusztig's conditions under normalization of the symmetrizer.* -/
 @[simp]
 theorem lusztigConditions_normalizeSymmetrizer_iff (L : ℕ) :
     A.normalizeSymmetrizer.LusztigConditions (A.reducedOrder L) ↔ A.LusztigConditions L :=
   A.lusztigConditions_iff_of_symmetrizer_eq_mul A.normalizeSymmetrizer_cartan
     A.symmetrizer_eq_gcd_mul_normalizeSymmetrizer L
 
-/-- On a nonempty index type, `L` is nondivisible for `d` if and only if `gcd(L, gcdᵢ dᵢ) = 1` and
-the reduced order `L'` is nondivisible for `d_norm`. -/
+/-- On a nonempty index type, {lean}`L` is nondivisible for $`d` if and only if
+$`\gcd(L, \gcd_i d_i) = 1` and the reduced order $`L'` is nondivisible for $`d_{\mathrm{norm}}`. -/
 theorem nondivisible_iff_coprime_gcd_and_normalizeSymmetrizer [Nonempty I] (L : ℕ) :
     A.Nondivisible L ↔
       Nat.Coprime L (Finset.univ.gcd A.symmetrizer) ∧

@@ -6,25 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.ProbabilityMassFunction.Marginal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite sums for probability mass functions
 
 This file records summation identities for probability mass functions: the total mass on a finite
 type, bounds on weighted sums, and the finite-sum specializations of the
-marginal formulas of `TauCeti.Probability.ProbabilityMassFunction.Marginal`.
+marginal formulas of {module}`TauCeti.Probability.ProbabilityMassFunction.Marginal`.
 
 ## Main results
 
-* `PMF.sum_toReal_eq_one`: the real values of a PMF on a finite type sum to one.
-* `PMF.sum_toReal_mul_le`: a weighted sum over a finset of a function bounded above by `M ≥ 0`
-  on that finset is at most `M`.
-* `PMF.sum_toReal_mul_le_of_forall_le`, `PMF.abs_sum_toReal_mul_le`: on a finite type, a weighted
-  sum of a function bounded above, or in absolute value, by `C` obeys the same bound.
-* `PMF.map_fst_apply_fintype`, `PMF.map_snd_apply_fintype`: the two marginals of a product PMF are
-  its row and column sums whenever the factor being summed over is finite.
-* `PMF.map_fst_eq_iff_fintype`, `PMF.map_snd_eq_iff_fintype`: characterizations of prescribed
-  marginals by those finite sums.
+* {forward}`PMF.sum_toReal_eq_one`: the real values of a PMF on a finite type sum to one.
+* {forward}`PMF.sum_toReal_mul_le`: a weighted sum over a finset of a function bounded above by
+  $`M \ge 0` on that finset is at most $`M`.
+* {forward}`PMF.sum_toReal_mul_le_of_forall_le`, {forward}`PMF.abs_sum_toReal_mul_le`: on a finite
+  type, a weighted sum of a function bounded above, or in absolute value, by $`C` obeys the same
+  bound.
+* {forward}`PMF.map_fst_apply_fintype`, {forward}`PMF.map_snd_apply_fintype`: the two marginals of a
+  product PMF are its row and column sums whenever the factor being summed over is finite.
+* {forward}`PMF.map_fst_eq_iff_fintype`, {forward}`PMF.map_snd_eq_iff_fintype`: characterizations of
+  prescribed marginals by those finite sums.
 -/
 
 public section
@@ -45,8 +49,8 @@ theorem sum_toReal_eq_one [Fintype ι] (μ : PMF ι) : ∑ i, (μ i).toReal = 1 
   have h : ∑ i, μ i = 1 := (tsum_fintype fun i ↦ μ i).symm.trans μ.tsum_coe
   rw [← ENNReal.toReal_sum fun i _ ↦ μ.apply_ne_top i, h, ENNReal.toReal_one]
 
-/-- A `p`-weighted sum over a finset `s` of a function bounded above by `M ≥ 0` on `s` is at
-most `M`. -/
+/-- A {lean}`p`-weighted sum over a finset {lean}`s` of a function bounded above by $`M \ge 0` on
+{lean}`s` is at most {lean}`M`. -/
 theorem sum_toReal_mul_le (p : PMF ι) (s : Finset ι) {ψ : ι → ℝ} {M : ℝ}
     (hM0 : 0 ≤ M) (hψ : ∀ y ∈ s, ψ y ≤ M) : ∑ y ∈ s, (p y).toReal * ψ y ≤ M := by
   have hs : ∑ y ∈ s, (p y).toReal ≤ 1 := by
@@ -59,7 +63,8 @@ theorem sum_toReal_mul_le (p : PMF ι) (s : Finset ι) {ψ : ι → ℝ} {M : �
     _ ≤ 1 * M := mul_le_mul_of_nonneg_right hs hM0
     _ = M := one_mul M
 
-/-- On a finite type, a `p`-weighted sum of a function bounded above by `C` is at most `C`. -/
+/-- On a finite type, a {lean}`p`-weighted sum of a function bounded above by {lean}`C` is at most
+{lean}`C`. -/
 theorem sum_toReal_mul_le_of_forall_le [Fintype ι] (p : PMF ι) {ψ : ι → ℝ} {C : ℝ}
     (hψ : ∀ i, ψ i ≤ C) : ∑ i, (p i).toReal * ψ i ≤ C :=
   calc
@@ -67,8 +72,8 @@ theorem sum_toReal_mul_le_of_forall_le [Fintype ι] (p : PMF ι) {ψ : ι → �
       Finset.sum_le_sum fun i _ ↦ mul_le_mul_of_nonneg_left (hψ i) ENNReal.toReal_nonneg
     _ = C := by rw [← Finset.sum_mul, sum_toReal_eq_one, one_mul]
 
-/-- On a finite type, a `p`-weighted sum of a function bounded in absolute value by `C` is
-bounded in absolute value by `C`. -/
+/-- On a finite type, a {lean}`p`-weighted sum of a function bounded in absolute value by {lean}`C`
+is bounded in absolute value by {lean}`C`. -/
 theorem abs_sum_toReal_mul_le [Fintype ι] (p : PMF ι) {ψ : ι → ℝ} {C : ℝ}
     (hψ : ∀ i, |ψ i| ≤ C) : |∑ i, (p i).toReal * ψ i| ≤ C :=
   calc
@@ -84,8 +89,8 @@ of its matrix of point masses. -/
 theorem map_fst_apply_fintype [Fintype κ] (i : ι) : π.map Prod.fst i = ∑ j, π (i, j) := by
   rw [map_fst_apply, tsum_fintype]
 
-/-- A product PMF with finite second factor has first marginal `μ` exactly when its row sums are
-`μ`. -/
+/-- A product PMF with finite second factor has first marginal {lean}`μ` exactly when its row sums
+are {lean}`μ`. -/
 theorem map_fst_eq_iff_fintype [Fintype κ] (μ : PMF ι) :
     π.map Prod.fst = μ ↔ ∀ i, ∑ j, π (i, j) = μ i := by
   rw [map_fst_eq_iff]
@@ -96,8 +101,8 @@ column of its matrix of point masses. -/
 theorem map_snd_apply_fintype [Fintype ι] (j : κ) : π.map Prod.snd j = ∑ i, π (i, j) := by
   rw [map_snd_apply, tsum_fintype]
 
-/-- A product PMF with finite first factor has second marginal `ν` exactly when its column sums are
-`ν`. -/
+/-- A product PMF with finite first factor has second marginal {lean}`ν` exactly when its column
+sums are {lean}`ν`. -/
 theorem map_snd_eq_iff_fintype [Fintype ι] (ν : PMF κ) :
     π.map Prod.snd = ν ↔ ∀ j, ∑ i, π (i, j) = ν j := by
   rw [map_snd_eq_iff]

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Renewal.Translate.Bounds
 public import TauCeti.MeasureTheory.Measure.Prokhorov
 import TauCeti.MeasureTheory.Measure.Vague
 
+set_option doc.verso true
+
 /-!
 # Subsequential limits of translated renewal measures
 
@@ -24,7 +26,7 @@ expressed directly through its test functions.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI.
 -/
 

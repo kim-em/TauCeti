@@ -16,6 +16,9 @@ import TauCeti.MeasureTheory.Function.LpSeminorm.SquaredNorm
 import TauCeti.MeasureTheory.Integral.Bochner.UniformInMeasure
 import TauCeti.Probability.Process.StochasticInterval
 import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Predictable accumulated energy and finite-energy cutoffs
@@ -25,13 +28,13 @@ filtration. Under an atomless time measure its extended-valued paths are left-co
 hence predictable. Neither local finiteness of the integral nor usual conditions on the
 filtration are required.
 
-For a predictable process `H` valued in a normed additive commutative group, this makes the
-set where its accumulated square energy is finite predictable. Cutting `H` off on the complement
+For a predictable process $`H` valued in a normed additive commutative group, this makes the
+set where its accumulated square energy is finite predictable. Cutting $`H` off on the complement
 therefore preserves predictability, and changes no values or accumulated energies up to a
 horizon with finite square energy. Its accumulated energy is continuous, even on paths with
-immediate right-hand explosion of the original energy. Stopping `H` at an arbitrary random time
-identifies the stopped cutoff's `(0, T]` square energy with the stopped accumulated energy
-(`MeasureTheory.Measure.setLIntegral_enorm_sq_ite_le_eq_stoppedProcess_accumulatedEnergy`).
+immediate right-hand explosion of the original energy. Stopping $`H` at an arbitrary random time
+identifies the stopped cutoff's $`(0, T]` square energy with the stopped accumulated energy
+({forward}`MeasureTheory.Measure.setLIntegral_enorm_sq_ite_le_eq_stoppedProcess_accumulatedEnergy`).
 The lower integral retains infinite energy instead of the fallback zero of a nonintegrable
 Bochner integral.
 
@@ -41,12 +44,12 @@ corresponding convergence up to that horizon. This controls the quadratic normal
 when passing from elementary exponential densities to limits.
 
 The path-regularity results allow any s-finite atomless time measure; for Brownian integration use
-Lebesgue measure pulled back from `ℝ` to `ℝ≥0`. The closed initial segment can be replaced
-by `(0,t]`, since the time-zero singleton is null.
+Lebesgue measure pulled back from $`\mathbb{R}` to $`\mathbb{R}\ge0`. The closed initial segment can
+be replaced by $`(0,t]`, since the time-zero singleton is null.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -61,7 +64,7 @@ namespace MeasureTheory.Measure
 
 variable {Ω E : Type*} [NormedAddCommGroup E]
 
-/-- Square energy accumulated up to time `t`, retaining infinite energy as an extended value.
+/-- Square energy accumulated up to time {lean}`t`, retaining infinite energy as an extended value.
 Under an atomless time measure the time-zero contribution vanishes. -/
 def accumulatedEnergy (μ : Measure ℝ≥0) (H : ℝ≥0 → Ω → E) (t : ℝ≥0) (ω : Ω) : ℝ≥0∞ :=
   ∫⁻ s in Iic t, ‖H s ω‖ₑ ^ 2 ∂μ
@@ -69,7 +72,7 @@ def accumulatedEnergy (μ : Measure ℝ≥0) (H : ℝ≥0 → Ω → E) (t : ℝ
 theorem accumulatedEnergy_def (μ : Measure ℝ≥0) (H : ℝ≥0 → Ω → E) :
     accumulatedEnergy μ H = fun t ω ↦ ∫⁻ s in Iic t, ‖H s ω‖ₑ ^ 2 ∂μ := (rfl)
 
-/-- Restricting the time measure to `Iic T` caps the accumulated energy clock at `T`. -/
+/-- Restricting the time measure to {lean}`Iic T` caps the accumulated energy clock at {lean}`T`. -/
 theorem accumulatedEnergy_restrict_Iic (μ : Measure ℝ≥0) (H : ℝ≥0 → Ω → E)
     (t T : ℝ≥0) (ω : Ω) :
     (μ.restrict (Iic T)).accumulatedEnergy H t ω = μ.accumulatedEnergy H (min t T) ω := by
@@ -85,7 +88,7 @@ theorem toReal_accumulatedEnergy_eq_setIntegral (μ : Measure ℝ≥0) {H : ℝ�
   exact (integral_eq_lintegral_of_nonneg_ae (.of_forall fun _ ↦ sq_nonneg _) hH).symm
 
 /-- For an atomless time measure, accumulated energy is the square-energy integral over
-`(0,t]`; the time-zero section contributes no mass. -/
+$`(0,t]`; the time-zero section contributes no mass. -/
 theorem accumulatedEnergy_eq_setLIntegral_Ioc (μ : Measure ℝ≥0) [NullSingletonClass μ]
     (H : ℝ≥0 → Ω → E) (t : ℝ≥0) (ω : Ω) :
     μ.accumulatedEnergy H t ω = ∫⁻ s in Ioc 0 t, ‖H s ω‖ₑ ^ 2 ∂μ := by
@@ -94,8 +97,8 @@ theorem accumulatedEnergy_eq_setLIntegral_Ioc (μ : Measure ℝ≥0) [NullSingle
       (Ioc_ae_eq_Icc (μ := μ) (a := 0) (b := t)).symm
   simp only [accumulatedEnergy_def, Measure.restrict_congr_set heq]
 
-/-- Stopping an integrand at any random time equates its `(0, T]` square-energy integral with the
-stopped accumulated energy at `T` under any atomless time measure. -/
+/-- Stopping an integrand at any random time equates its $`(0, T]` square-energy integral with the
+stopped accumulated energy at {lean}`T` under any atomless time measure. -/
 theorem setLIntegral_enorm_sq_ite_le_eq_stoppedProcess_accumulatedEnergy
     (μ : Measure ℝ≥0) [NullSingletonClass μ] (H : ℝ≥0 → Ω → E)
     (τ : Ω → WithTop ℝ≥0) (T : ℝ≥0) (ω : Ω) :
@@ -190,7 +193,7 @@ theorem accumulatedEnergy_finiteEnergyCutoff_of_lt_top (μ : Measure ℝ≥0) [N
     rw [hfe]
 
 /-- Product-space L² convergence implies uniform convergence in outer probability over all
-times of the real-valued accumulated square energies obtained via `ENNReal.toReal`. -/
+times of the real-valued accumulated square energies obtained via {name}`ENNReal.toReal`. -/
 theorem tendsto_measure_exists_eNorm_toReal_accumulatedEnergy_sub_gt {K : Type*}
     [MeasurableSpace Ω] {μ : Measure ℝ≥0} {P : Measure Ω} [SFinite μ] [SFinite P]
     {H : ℝ≥0 → Ω → E} {F : K → ℝ≥0 → Ω → E} {l : Filter K}
@@ -322,8 +325,8 @@ theorem finiteEnergyCutoff (hH : IsStronglyPredictable ℱ H) :
   exact hH.ite (hH.isStronglyProgressive.measurableSet_accumulatedEnergy_lt_top μ)
     stronglyMeasurable_zero
 
-/-- Pathwise Bochner square energy on `timeMeasure t` equals the real part of the `nnvolume`
-accumulated energy. -/
+/-- Pathwise Bochner square energy on $`\operatorname{timeMeasure}(t)` equals the real part of the
+{name}`TauCeti.nnvolume` accumulated energy. -/
 theorem integral_sq_timeMeasure_eq_toReal_accumulatedEnergy {H : ℝ≥0 → Ω → ℝ}
     (hH : IsStronglyPredictable ℱ H) (t : ℝ≥0) (ω : Ω) :
     (∫ s, H s ω ^ 2 ∂TauCeti.Probability.timeMeasure t) =
@@ -333,8 +336,8 @@ theorem integral_sq_timeMeasure_eq_toReal_accumulatedEnergy {H : ℝ≥0 → Ω 
     TauCeti.Probability.timeMeasure_eq_nnvolume_restrict,
     TauCeti.nnvolume.accumulatedEnergy_eq_setLIntegral_Ioc]
 
-/-- Stopping the finite-energy cutoff at a random time equates its `timeMeasure t` Bochner
-square energy with the stopped elapsed square energy on any path with finite energy on every
+/-- Stopping the finite-energy cutoff at a random time equates its $`\operatorname{timeMeasure}(t)`
+Bochner square energy with the stopped elapsed square energy on any path with finite energy on every
 finite horizon. -/
 theorem stoppedProcess_integral_sq_timeMeasure_eq {H : ℝ≥0 → Ω → ℝ}
     (hH : IsStronglyPredictable ℱ H) (τ : Ω → WithTop ℝ≥0) (t : ℝ≥0) {ω : Ω}

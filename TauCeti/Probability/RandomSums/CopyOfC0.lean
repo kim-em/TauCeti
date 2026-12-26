@@ -16,58 +16,65 @@ import TauCeti.Analysis.InnerProductSpace.Orthonormal.WeakSpace
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure.BoundedInProbability
 import TauCeti.Probability.Distributions.Rademacher.Realization
 import TauCeti.Probability.IndependentSeries.BoundedPartialSums
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Random sign series and copies of `c₀`
+# Random sign series and copies of $`c_0`
 
-Let `r₀, r₁, …` be independent Rademacher signs and let `x₀, x₁, …` be vectors in a real or
-complex Banach space `X`. In `c₀` the coordinate vectors have signed partial sums of norm one,
-so the sign series `∑ rⱼ xⱼ` has bounded partial sums at every outcome although its terms do not
-tend to zero. This file proves that this is the only obstruction (Kwapień):
+Let $`r_0, r_1, \ldots` be independent Rademacher signs and let $`x_0, x_1, \ldots` be vectors in a
+real or complex Banach space $`X`. In $`c_0` the coordinate vectors have signed partial sums of norm
+one, so the sign series $`\sum_j r_j x_j` has bounded partial sums at every outcome although its
+terms do not tend to zero. This file proves that this is the only obstruction (Kwapień):
 
-* `TauCeti.Probability.tendsto_zero_of_ae_bounded_rademacher_partialSum`: if `X` contains no copy
-  of `c₀`, that is admits no bounded-below continuous linear map `C₀(ℕ, 𝕜) →L[𝕜] X`, and the
-  partial sums of `∑ rⱼ xⱼ` are almost surely bounded, then `xⱼ → 0`;
-* `forall_tendsto_zero_of_ae_bounded_rademacher_partialSum_iff_forall_not_antilipschitzWith`:
+* {forward}`TauCeti.Probability.tendsto_zero_of_ae_bounded_rademacher_partialSum`: if $`X` contains
+  no copy of $`c_0`, that is admits no bounded-below continuous linear map
+  $`C_0(\mathbb{N}, \Bbbk) \to_{L[\Bbbk]} X`, and the partial sums of $`\sum_j r_j x_j` are
+  almost surely bounded, then $`x_j \to 0`;
+* {forward (full := TauCeti.Probability.forall_tendsto_zero_of_ae_bounded_rademacher_partialSum_iff_forall_not_antilipschitzWith)}`forall_tendsto_zero_of_ae_bounded_rademacher_partialSum_iff_forall_not_antilipschitzWith`:
   on any probability space carrying an independent Rademacher sequence, this property of
-  deterministic sequences characterizes the Banach spaces containing no copy of `c₀`;
-* `TauCeti.Probability.tendsto_zero_of_bddAbove_rademacherMoment`: the moment form of the test, in
-  which uniformly bounded Rademacher `q`-th moments of the initial segments `x₀, …, xₙ₋₁`, for some
-  `0 < q`, force `xⱼ → 0` when `X` contains no copy of `c₀`.
+  deterministic sequences characterizes the Banach spaces containing no copy of $`c_0`;
+* {forward}`TauCeti.Probability.tendsto_zero_of_bddAbove_rademacherMoment`: the moment form of the
+  test, in which uniformly bounded Rademacher $`q`-th moments of the initial segments
+  $`x_0, \ldots, x_{n-1}`, for some $`0 < q`, force $`x_j \to 0` when $`X` contains no copy of
+  $`c_0`.
 
 The signs are real, and act through real scalars also on a complex space. The same test works
-with any independent scalar coefficients `uᵢ` whose laws are invariant under negation:
+with any independent scalar coefficients $`u_i` whose laws are invariant under negation:
 
-* `TauCeti.Probability.ae_tendsto_smul_zero_of_ae_bounded_partialSum`: if `X` contains no copy of
-  `c₀` and the partial sums of `∑ uᵢ xᵢ` are almost surely bounded, then `uᵢ xᵢ → 0` almost
-  surely;
-* `forall_tendsto_zero_of_ae_bounded_unit_partialSum_iff_forall_not_antilipschitzWith`: for
-  coefficients of modulus one, such as independent Haar phases on a complex space, the unit test
-  characterizes the Banach spaces containing no copy of `c₀`;
-* `TauCeti.Probability.forall_not_antilipschitzWith_of_forall_tendsto_zero_of_ae_bounded`: a copy
-  of `c₀` violates the test for any coefficients of modulus at most one.
+* {forward}`TauCeti.Probability.ae_tendsto_smul_zero_of_ae_bounded_partialSum`: if $`X` contains no
+  copy of $`c_0` and the partial sums of $`\sum_i u_i x_i` are almost surely bounded, then
+  $`u_i x_i \to 0` almost surely;
+* {forward (full := TauCeti.Probability.forall_tendsto_zero_of_ae_bounded_unit_partialSum_iff_forall_not_antilipschitzWith)}`forall_tendsto_zero_of_ae_bounded_unit_partialSum_iff_forall_not_antilipschitzWith`:
+  for coefficients of modulus one, such as independent Haar phases on a complex space, the unit test
+  characterizes the Banach spaces containing no copy of $`c_0`;
+* {forward}`TauCeti.Probability.forall_not_antilipschitzWith_of_forall_tendsto_zero_of_ae_bounded`:
+  a copy of $`c_0` violates the test for any coefficients of modulus at most one.
 
-The proof works with the law of the sign sequence on `ℕ → ℝ`, which is invariant under
-negation of any finite set of coordinates. Choose `M` such that the event `A` that every partial
-sum has norm at most `M` has probability greater than `1/2`. Reflecting the signs outside a
-finite set `F` of indices preserves the law and fixes each sign cylinder on `F`; if `A` occupies
-more than half of the cylinder of a sign pattern `ε` on `F`, the two events meet there, and the
-average of the two corresponding sums bounds `‖∑_{j ∈ F} εⱼ xⱼ‖` by `M`. The signs form an
-orthonormal family in `L²`, so by Bessel's inequality the correlation of each fixed event with
-`rⱼ` tends to zero. Inductively one can therefore choose indices along which `xⱼ` stays away from
-zero such that `A` keeps more than half of every sign cylinder. The resulting subsequence has
-uniformly bounded finite subsums, so the Bessaga–Pełczyński criterion
-`TauCeti.summable_of_forall_not_antilipschitzWith` makes it summable, which is impossible.
+The proof works with the law of the sign sequence on $`\mathbb{N} \to \mathbb{R}`, which is
+invariant under negation of any finite set of coordinates. Choose $`M` such that the event $`A` that
+every partial sum has norm at most $`M` has probability greater than $`1/2`. Reflecting the signs
+outside a finite set $`F` of indices preserves the law and fixes each sign cylinder on $`F`; if $`A`
+occupies more than half of the cylinder of a sign pattern $`\varepsilon` on $`F`, the two events
+meet there, and the average of the two corresponding sums bounds
+$`\|\sum_{j \in F} \varepsilon_j x_j\|` by $`M`. The signs form an orthonormal family in $`L^2`, so
+by Bessel's inequality the correlation of each fixed event with $`r_j` tends to zero. Inductively
+one can therefore choose indices along which $`x_j` stays away from zero such that $`A` keeps more
+than half of every sign cylinder. The resulting subsequence has uniformly bounded finite subsums, so
+the Bessaga–Pełczyński criterion {name}`TauCeti.summable_of_forall_not_antilipschitzWith` makes it
+summable, which is impossible.
 
-For sign-symmetric coefficients, independent Rademacher signs `σᵢ` on an auxiliary product
-space do not change the joint law of `(σᵢ uᵢ)ᵢ`. By Fubini's theorem, almost every realization
-`zᵢ = uᵢ(ω)` is then a deterministic coefficient sequence for which `∑ σᵢ zᵢ xᵢ` has almost
-surely bounded partial sums, and the sign test applies to the vectors `zᵢ xᵢ`.
+For sign-symmetric coefficients, independent Rademacher signs $`\sigma_i` on an auxiliary product
+space do not change the joint law of $`(\sigma_i u_i)_i`. By Fubini's theorem, almost every
+realization $`z_i = u_i(\omega)` is then a deterministic coefficient sequence for which
+$`\sum_i \sigma_i z_i x_i` has almost surely bounded partial sums, and the sign test applies to the
+vectors $`z_i x_i`.
 
 ## References
 
-* S. Kwapień, *On Banach spaces containing c₀*, Studia Math. 52 (1974), 187–188.
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* S. Kwapień, _On Banach spaces containing c₀_, Studia Math. 52 (1974), 187–188.
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Section 6.4, pp. 40–43.
 -/
 
@@ -84,14 +91,14 @@ section SignLaw
 
 /-! ### Laws of sign sequences invariant under finite reflections -/
 
-/-- Negation of the coordinates in `T`. -/
+/-- Negation of the coordinates in {lean}`T`. -/
 private def reflect (T : Finset ℕ) (σ : ℕ → ℝ) : ℕ → ℝ :=
   fun i ↦ if i ∈ T then -σ i else σ i
 
 private theorem measurable_reflect (T : Finset ℕ) : Measurable (reflect T) :=
   measurable_pi_iff.2 fun i ↦ by unfold reflect; split_ifs <;> fun_prop
 
-/-- The sign pattern equal to `1` on `S` and to `-1` off `S`. -/
+/-- The sign pattern equal to $`1` on {lean}`S` and to $`-1` off {lean}`S`. -/
 private def signPattern (S : Finset ℕ) (i : ℕ) : ℝ :=
   if i ∈ S then 1 else -1
 
@@ -99,7 +106,7 @@ private theorem signPattern_eq_one_or (S : Finset ℕ) (i : ℕ) :
     signPattern S i = 1 ∨ signPattern S i = -1 := by
   unfold signPattern; split_ifs <;> simp
 
-/-- The sign sequences following the pattern of `S` at the coordinates in `F`. -/
+/-- The sign sequences following the pattern of {lean}`S` at the coordinates in {lean}`F`. -/
 private def cyl (F S : Finset ℕ) : Set (ℕ → ℝ) :=
   ⋂ i ∈ F, {σ | σ i = signPattern S i}
 
@@ -125,7 +132,7 @@ private theorem cyl_insert (j : ℕ) (F S : Finset ℕ) :
   exact and_comm
 
 variable (𝕜) in
-/-- The sign sequences whose partial sums against `x` all have norm at most `M`. -/
+/-- The sign sequences whose partial sums against {lean}`x` all have norm at most {lean}`M`. -/
 private def boundedEvent (x : ℕ → X) (M : ℝ) : Set (ℕ → ℝ) :=
   {σ | ∀ n, ‖∑ i ∈ range n, (σ i : 𝕜) • x i‖ ≤ M}
 
@@ -141,9 +148,9 @@ private theorem measurableSet_boundedEvent (x : ℕ → X) (M : ℝ) :
 
 variable {ν : Measure (ℕ → ℝ)}
 
-/-- If the event of bounded partial sums occupies more than half of a sign cylinder on `F`, the
-sign pattern on `F` has a bounded sum: reflecting the signs outside `F` preserves the law and the
-cylinder, and the two sums at a common outcome average to the sum over `F`. -/
+/-- If the event of bounded partial sums occupies more than half of a sign cylinder on {lean}`F`,
+the sign pattern on {lean}`F` has a bounded sum: reflecting the signs outside {lean}`F` preserves
+the law and the cylinder, and the two sums at a common outcome average to the sum over {lean}`F`. -/
 private theorem norm_sum_signPattern_smul_le [IsFiniteMeasure ν]
     (hrefl : ∀ T : Finset ℕ, ν.map (reflect T) = ν) {x : ℕ → X} {M : ℝ} {F S : Finset ℕ}
     (h : ν.real (cyl F S) < 2 * ν.real (boundedEvent 𝕜 x M ∩ cyl F S)) :
@@ -187,7 +194,7 @@ private theorem norm_sum_signPattern_smul_le [IsFiniteMeasure ν]
   rw [norm_smul, RCLike.norm_ofNat] at hnorm
   linarith
 
-/-- The coordinates of a law of pairwise independent signs are orthonormal in `L²`, so by
+/-- The coordinates of a law of pairwise independent signs are orthonormal in $`L^2`, so by
 Bessel's inequality their integrals over a fixed event tend to zero. -/
 private theorem tendsto_setIntegral_coord (hν : HasKWiseIndepSigns ν (fun σ ↦ σ) 2)
     {D : Set (ℕ → ℝ)} (hD : MeasurableSet D) :
@@ -210,7 +217,7 @@ private theorem tendsto_setIntegral_coord (hν : HasKWiseIndepSigns ν (fun σ �
   filter_upwards [(hL j).coeFn_toLp] with σ h _
   exact h
 
-/-- Splitting an event by the value of the sign `σ j`. -/
+/-- Splitting an event by the value of the sign $`\sigma j`. -/
 private theorem two_mul_measureReal_inter_coord (hν : HasKWiseIndepSigns ν (fun σ ↦ σ) 2)
     {j : ℕ} {D : Set (ℕ → ℝ)} (hD : MeasurableSet D) {s : ℝ} (hs : s = 1 ∨ s = -1) :
     2 * ν.real (D ∩ {σ | σ j = s}) = ν.real D + s * ∫ σ in D, σ j ∂ν := by
@@ -232,8 +239,8 @@ private theorem two_mul_measureReal_inter_coord (hν : HasKWiseIndepSigns ν (fu
     rcases hσ with h | h <;> norm_num [S, Set.indicator_apply, h]
   rcases hs with rfl | rfl <;> linarith
 
-/-- If `D'` occupies more than half of `D`, then for all large `j` it occupies more than half of
-both halves of `D` cut out by the sign `σ j`. -/
+/-- If {lean}`D'` occupies more than half of {lean}`D`, then for all large $`j` it occupies more
+than half of both halves of {lean}`D` cut out by the sign $`\sigma j`. -/
 private theorem eventually_lt_two_mul_measureReal_inter
     (hν : HasKWiseIndepSigns ν (fun σ ↦ σ) 2)
     {D D' : Set (ℕ → ℝ)} (hD : MeasurableSet D) (hD' : MeasurableSet D')
@@ -249,8 +256,8 @@ private theorem eventually_lt_two_mul_measureReal_inter
   have e₂ := two_mul_measureReal_inter_coord (j := j) hν hD' hs
   rcases hs with rfl | rfl <;> linarith
 
-/-- If `A` occupies more than half of every sign cylinder on `F`, then for all large `j` it
-occupies more than half of every sign cylinder on `insert j F`. -/
+/-- If {lean}`A` occupies more than half of every sign cylinder on {lean}`F`, then for all large
+$`j` it occupies more than half of every sign cylinder on $`\{j\} \cup F`. -/
 private theorem eventually_forall_lt_two_mul_measureReal_cyl_insert
     (hν : HasKWiseIndepSigns ν (fun σ ↦ σ) 2)
     {A : Set (ℕ → ℝ)} (hA : MeasurableSet A) {F : Finset ℕ}
@@ -265,9 +272,9 @@ private theorem eventually_forall_lt_two_mul_measureReal_cyl_insert
   rw [cyl_inter] at this
   rwa [cyl_insert, ← Set.inter_assoc]
 
-/-- If the event of bounded partial sums occupies more than half of every sign cylinder on `F`,
-then every finite subsum over a subset of `F` is bounded: it is the average of the all-plus sum
-and the sum with signs `+1` on the subset and `-1` off it. -/
+/-- If the event of bounded partial sums occupies more than half of every sign cylinder on
+{lean}`F`, then every finite subsum over a subset of {lean}`F` is bounded: it is the average of the
+all-plus sum and the sum with signs $`+1` on the subset and $`-1` off it. -/
 private theorem norm_sum_le_of_forall_lt_two_mul_measureReal_cyl [IsFiniteMeasure ν]
     (hrefl : ∀ T : Finset ℕ, ν.map (reflect T) = ν) {x : ℕ → X} {M : ℝ} {F : Finset ℕ}
     (hF : ∀ S, ν.real (cyl F S) < 2 * ν.real (boundedEvent 𝕜 x M ∩ cyl F S)) {S : Finset ℕ}
@@ -286,9 +293,10 @@ private theorem norm_sum_le_of_forall_lt_two_mul_measureReal_cyl [IsFiniteMeasur
   rw [norm_smul, RCLike.norm_ofNat] at hnorm
   linarith
 
-/-- **Kwapień's sign test on the law of the signs.** In a Banach space without a copy of `c₀`,
-if the partial sums of `∑ σⱼ xⱼ` are bounded by `M` with probability greater than `1/2` under a
-law of pairwise independent signs invariant under finite reflections, then `xⱼ → 0`. -/
+/-- *Kwapień's sign test on the law of the signs.* In a Banach space without a copy of $`c_0`, if
+the partial sums of $`\sum_j \sigma_j x_j` are bounded by {lean}`M` with probability greater than
+$`1/2` under a law of pairwise independent signs invariant under finite reflections, then
+$`x_j \to 0`. -/
 private theorem tendsto_zero_of_lt_two_mul_measureReal_boundedEvent [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hν : HasKWiseIndepSigns ν (fun σ ↦ σ) 2) (hrefl : ∀ T : Finset ℕ, ν.map (reflect T) = ν)
@@ -352,7 +360,7 @@ private theorem map_reflect_map_eq (hi : iIndepFun r μ)
   exact (hi.identDistrib_smul_of_symmetricLaw hsym _ fun i ↦ by split_ifs <;> simp).map_eq
 
 /-- If the partial sums are almost surely bounded, then for some bound they are bounded with
-probability greater than `1/2`. -/
+probability greater than $`1/2`. -/
 private theorem exists_one_lt_two_mul_measureReal_boundedEvent {ν : Measure (ℕ → ℝ)}
     [IsProbabilityMeasure ν] {x : ℕ → X}
     (hx : ∀ᵐ σ ∂ν, σ ∈ ⋃ M : ℕ, boundedEvent 𝕜 x M) :
@@ -372,10 +380,10 @@ private theorem exists_one_lt_two_mul_measureReal_boundedEvent {ν : Measure (�
       (by simpa [ENNReal.ofReal_inv_of_pos] using hM)
   linarith
 
-/-- **Kwapień's sign test.** In a real or complex Banach space containing no copy of `c₀`, that
-is admitting no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`, a deterministic sequence
-whose series with independent Rademacher signs has almost surely bounded partial sums tends to
-zero. -/
+/-- *Kwapień's sign test.* In a real or complex Banach space containing no copy of $`c_0`, that is
+admitting no bounded-below continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`, a
+deterministic sequence whose series with independent Rademacher signs has almost surely bounded
+partial sums tends to zero. -/
 theorem tendsto_zero_of_ae_bounded_rademacher_partialSum [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hi : iIndepFun r μ) (hr : ∀ i, HasLaw (r i) rademacherMeasure μ) {x : ℕ → X}
@@ -405,10 +413,11 @@ theorem tendsto_zero_of_ae_bounded_rademacher_partialSum [CompleteSpace X]
   exact tendsto_zero_of_lt_two_mul_measureReal_boundedEvent hX hν
     (map_reflect_map_eq hi hr) hM
 
-/-- **A copy of `c₀` violates the coefficient test.** Suppose the random coefficients `uᵢ` have
-modulus at most one almost surely, and that every deterministic sequence `x` for which `∑ uᵢ xᵢ` has
-almost surely bounded partial sums tends to zero. Then `X` admits no bounded-below continuous linear
-map from `C₀(ℕ, 𝕜)`: the images of the unit vectors would be such a sequence. -/
+/-- *A copy of $`c_0` violates the coefficient test.* Suppose the random coefficients $`u_i` have
+modulus at most one almost surely, and that every deterministic sequence $`x` for which
+$`\sum_i u_i x_i` has almost surely bounded partial sums tends to zero. Then {lean}`X` admits no
+bounded-below continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`: the images of the unit
+vectors would be such a sequence. -/
 theorem forall_not_antilipschitzWith_of_forall_tendsto_zero_of_ae_bounded {u : ℕ → Ω → 𝕜}
     (hu : ∀ i, ∀ᵐ ω ∂μ, ‖u i ω‖ ≤ 1)
     (h : ∀ x : ℕ → X,
@@ -433,10 +442,11 @@ theorem forall_not_antilipschitzWith_of_forall_tendsto_zero_of_ae_bounded {u : �
   rw [(hK.isInducing T.continuous).tendsto_nhds_iff, comp_def, map_zero, Nat.cofinite_eq_atTop]
   exact hlim
 
-/-- **Kwapień's sign test for copies of `c₀`.** On a probability space carrying an independent
-Rademacher sequence `r`, a real or complex Banach space contains no copy of `c₀`, that is admits
-no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`, exactly when every deterministic
-sequence `x` for which `∑ rⱼ xⱼ` has almost surely bounded partial sums tends to zero. -/
+/-- *Kwapień's sign test for copies of $`c_0`.* On a probability space carrying an independent
+Rademacher sequence {lean}`r`, a real or complex Banach space contains no copy of $`c_0`, that is
+admits no bounded-below continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`, exactly when
+every deterministic sequence $`x` for which $`\sum_j r_j x_j` has almost surely bounded partial sums
+tends to zero. -/
 theorem forall_tendsto_zero_of_ae_bounded_rademacher_partialSum_iff_forall_not_antilipschitzWith
     [CompleteSpace X] (hi : iIndepFun r μ) (hr : ∀ i, HasLaw (r i) rademacherMeasure μ) :
     (∀ x : ℕ → X,
@@ -452,10 +462,10 @@ theorem forall_tendsto_zero_of_ae_bounded_rademacher_partialSum_iff_forall_not_a
 
 variable {u : ℕ → Ω → 𝕜}
 
-/-- **Kwapień's test with sign-symmetric coefficients.** In a real or complex Banach space
-containing no copy of `c₀`, let `uᵢ` be independent scalar coefficients whose laws are invariant
-under negation. If the partial sums of `∑ uᵢ xᵢ` are almost surely bounded, then almost surely
-`uᵢ xᵢ → 0`. -/
+/-- *Kwapień's test with sign-symmetric coefficients.* In a real or complex Banach space containing
+no copy of $`c_0`, let $`u_i` be independent scalar coefficients whose laws are invariant under
+negation. If the partial sums of $`\sum_i u_i x_i` are almost surely bounded, then almost surely
+$`u_i x_i \to 0`. -/
 theorem ae_tendsto_smul_zero_of_ae_bounded_partialSum [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hi : iIndepFun u μ) (hs : ∀ i, SymmetricLaw ℝ (u i) μ) {x : ℕ → X}
@@ -507,10 +517,10 @@ theorem ae_tendsto_smul_zero_of_ae_bounded_partialSum [CompleteSpace X]
   simpa only [partialSum_apply, R, Set.mem_ofPred_eq, RCLike.real_smul_eq_coe_mul, mul_smul] using
     Set.mem_iInter.1 hM n
 
-/-- **Kwapień's test with unit coefficients.** In a real or complex Banach space containing no
-copy of `c₀`, let `uᵢ` be independent sign-symmetric scalar coefficients of modulus one, such as
-real Rademacher signs or independent Haar phases. A deterministic sequence `x` for which
-`∑ uᵢ xᵢ` has almost surely bounded partial sums tends to zero. -/
+/-- *Kwapień's test with unit coefficients.* In a real or complex Banach space containing no
+copy of $`c_0`, let $`u_i` be independent sign-symmetric scalar coefficients of modulus one, such as
+real Rademacher signs or independent Haar phases. A deterministic sequence {lean}`x` for which
+$`\sum_i u_i x_i` has almost surely bounded partial sums tends to zero. -/
 theorem tendsto_zero_of_ae_bounded_unit_partialSum [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (hi : iIndepFun u μ) (hs : ∀ i, SymmetricLaw ℝ (u i) μ) (hu : ∀ i, ∀ᵐ ω ∂μ, ‖u i ω‖ = 1)
@@ -523,12 +533,12 @@ theorem tendsto_zero_of_ae_bounded_unit_partialSum [CompleteSpace X]
   rw [tendsto_zero_iff_norm_tendsto_zero] at hω ⊢
   simpa only [norm_smul, hu, one_mul] using hω
 
-/-- **Kwapień's unit test for copies of `c₀`.** On a probability space carrying independent
-sign-symmetric scalar coefficients `uᵢ` of modulus one, such as real Rademacher signs or
-independent Haar phases, a real or complex Banach space contains no copy of `c₀` exactly when
-every deterministic sequence `x` for which `∑ uᵢ xᵢ` has almost surely bounded partial sums tends
-to zero. Field-symmetric coefficients are sign-symmetric by
-`TauCeti.SymmetricLaw.restrictScalars`. -/
+/-- *Kwapień's unit test for copies of $`c_0`.* On a probability space carrying independent
+sign-symmetric scalar coefficients $`u_i` of modulus one, such as real Rademacher signs or
+independent Haar phases, a real or complex Banach space contains no copy of $`c_0` exactly when
+every deterministic sequence $`x` for which $`\sum_i u_i x_i` has almost surely bounded partial sums
+tends to zero. Field-symmetric coefficients are sign-symmetric by
+{name}`TauCeti.SymmetricLaw.restrictScalars`. -/
 theorem forall_tendsto_zero_of_ae_bounded_unit_partialSum_iff_forall_not_antilipschitzWith
     [CompleteSpace X] (hi : iIndepFun u μ) (hs : ∀ i, SymmetricLaw ℝ (u i) μ)
     (hu : ∀ i, ∀ᵐ ω ∂μ, ‖u i ω‖ = 1) :
@@ -540,10 +550,10 @@ theorem forall_tendsto_zero_of_ae_bounded_unit_partialSum_iff_forall_not_antilip
       (hu i).mono fun _ h ↦ h.le,
     fun hX _ hx ↦ tendsto_zero_of_ae_bounded_unit_partialSum hX hi hs hu hx⟩
 
-/-- **Kwapień's sign test with moments.** In a real or complex Banach space containing no copy of
-`c₀`, that is admitting no bounded-below continuous linear map from `C₀(ℕ, 𝕜)`, a sequence whose
-initial segments `x₀, …, xₙ₋₁` have uniformly bounded Rademacher `q`-th moments for some `0 < q`
-tends to zero. -/
+/-- *Kwapień's sign test with moments.* In a real or complex Banach space containing no copy of
+$`c_0`, that is admitting no bounded-below continuous linear map from
+$`C_0(\mathbb{N}, \mathbb{k})`, a sequence whose initial segments $`x_0, \ldots, x_{n-1}` have
+uniformly bounded Rademacher {lean}`q`-th moments for some $`0 < q` tends to zero. -/
 theorem tendsto_zero_of_bddAbove_rademacherMoment [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T) {q : ℝ} (hq : 0 < q)
     {x : ℕ → X} (hx : BddAbove (Set.range fun n ↦ rademacherMoment q fun i : range n ↦ x i)) :

@@ -9,6 +9,8 @@ public import Mathlib.MeasureTheory.Function.FactorsThrough
 public import TauCeti.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 
+set_option doc.verso true
+
 /-!
 # Finite observations and normalized increments
 
@@ -27,7 +29,7 @@ a grid starting at a positive date must retain its initial observation instead.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.4 (finite-dimensional Gaussian claims).
 -/
 

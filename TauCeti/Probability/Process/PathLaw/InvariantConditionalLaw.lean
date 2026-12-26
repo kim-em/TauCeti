@@ -9,13 +9,17 @@ public import TauCeti.Probability.Kernel.ProbabilityMeasure
 public import TauCeti.Probability.Process.PathLaw.Basic
 public import Mathlib.MeasureTheory.MeasurableSpace.Invariants
 public import Mathlib.Probability.Kernel.CondDistrib
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shift-invariant conditional laws on path space
 
 For a finite measure on one-sided path space, this file bundles the conditional law of the initial
-coordinate given `MeasurableSpace.invariants (shift α)` as a random probability measure. Its
-measurable-set evaluations are conditional expectations of initial-coordinate indicators.
+coordinate given {name}`MeasurableSpace.invariants` of $`\operatorname{shift}` on paths in $`\alpha`
+(written shift α) as a random probability measure. Its measurable-set evaluations are conditional
+expectations of initial-coordinate indicators.
 
 No stationarity or exchangeability assumption is needed. The construction supplies a conditional
 law for arguments that condition on shift-invariant events. It does not assert conditional
@@ -24,22 +28,28 @@ tail and shift-invariant σ-algebras need not agree.
 
 ## Main results
 
-* `invariantConditionalProbabilityMeasure` — the conditional law;
-* `invariantConditionalProbabilityMeasure_toMeasure` — its underlying measure, the abstraction
-  boundary that lets measure-level operations cross without unfolding the definition;
-* `measurable_invariants_invariantConditionalProbabilityMeasure` — measurability relative to the
-  invariant σ-algebra;
-* `measurable_invariantConditionalProbabilityMeasure` — the ambient corollary;
-* `invariantConditionalProbabilityMeasure_ae_eq_condExp` — the characteristic property: evaluated on
-  a measurable set, it is a version of the conditional expectation of that set's indicator at
-  coordinate `0`, given the invariant σ-algebra.
+* {forward (full := TauCeti.Probability.invariantConditionalProbabilityMeasure)}`invariantConditionalProbabilityMeasure`
+  — the conditional law;
+* {forward (full := TauCeti.Probability.invariantConditionalProbabilityMeasure_toMeasure)}`invariantConditionalProbabilityMeasure_toMeasure`
+  — its underlying measure, the abstraction boundary that lets measure-level operations cross
+  without unfolding the definition;
+* {forward (full := TauCeti.Probability.measurable_invariants_invariantConditionalProbabilityMeasure)}`measurable_invariants_invariantConditionalProbabilityMeasure`
+  — measurability relative to the invariant σ-algebra;
+* {forward (full := TauCeti.Probability.measurable_invariantConditionalProbabilityMeasure)}`measurable_invariantConditionalProbabilityMeasure`
+  — the ambient corollary;
+* {forward (full := TauCeti.Probability.invariantConditionalProbabilityMeasure_ae_eq_condExp)}`invariantConditionalProbabilityMeasure_ae_eq_condExp`
+  — the characteristic property: evaluated on a measurable set, it is a version of the conditional
+  expectation of that set's indicator at coordinate $`0`, given the invariant σ-algebra.
 
 Adapted from the tail-conditional-law construction in
-`TauCeti.Probability.Process.Tail.ConditionalLaw.Basic`, following
-`cameronfreer/exchangeability` (`DeFinetti/ViaMartingale/DirectingMeasure.lean`, pin
-`e0532e59ceff23edab44dda9ab0655debbc9cc22`). Here the conditioning σ-algebra is
-`MeasurableSpace.invariants (shift α)` rather than `tailProcess X`, and the bundling uses
-`Kernel.probabilityMeasure`.
+{module -checked}`TauCeti.Probability.Process.Tail.ConditionalLaw.Basic`, following
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability)
+([DeFinetti/ViaMartingale/DirectingMeasure.lean](https://github.com/cameronfreer/exchangeability/blob/e0532e59ceff23edab44dda9ab0655debbc9cc22/DeFinetti/ViaMartingale/DirectingMeasure.lean),
+pin
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22)).
+Here the conditioning σ-algebra is {name}`MeasurableSpace.invariants` of $`\operatorname{shift}` on
+paths in $`\alpha` (written shift α) rather than $`\operatorname{tailProcess}(X)`, and the bundling
+uses {name (full := ProbabilityTheory.Kernel.probabilityMeasure)}`Kernel.probabilityMeasure`.
 -/
 
 public section
@@ -54,18 +64,19 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α] [StandardBorelSpace α] [Nonempty α]
 
-/-- The **invariant conditional law**: the conditional law of the initial coordinate `x 0` given
-the shift-invariant σ-algebra, bundled as a `ProbabilityMeasure`.
+/-- The *invariant conditional law*: the conditional law of the initial coordinate $`x(0)` given
+the shift-invariant σ-algebra, bundled as a {name}`ProbabilityMeasure`.
 
-The invariant σ-algebra is a *non-ambient* `MeasurableSpace` on `ℕ → α`, so it must be pinned at
-every layer — both on the bundling wrapper and on the `condDistrib` whose fibres it bundles. -/
+The invariant σ-algebra is a _non-ambient_ {name}`MeasurableSpace` on $`\mathbb{N} \to \alpha`, so
+it must be pinned at every layer — both on the bundling wrapper and on the {name}`condDistrib` whose
+fibres it bundles. -/
 def invariantConditionalProbabilityMeasure (ρ : Measure (ℕ → α)) [IsFiniteMeasure ρ] :
     (ℕ → α) → ProbabilityMeasure α :=
   Kernel.probabilityMeasure (mβ := MeasurableSpace.invariants (shift α))
     (@condDistrib (ℕ → α) (ℕ → α) α _ _ _ _ (MeasurableSpace.invariants (shift α))
       (fun x => x 0) id ρ _)
 
-/-- The underlying measure is the invariant-indexed `condDistrib` fibre.
+/-- The underlying measure is the invariant-indexed {name}`condDistrib` fibre.
 
 This is the abstraction boundary: downstream measure-level reasoning goes through this lemma rather
 than unfolding the definition. -/
@@ -77,7 +88,7 @@ theorem invariantConditionalProbabilityMeasure_toMeasure {ρ : Measure (ℕ → 
           (fun x => x 0) id ρ _) x := by
   simp only [invariantConditionalProbabilityMeasure, Kernel.probabilityMeasure_toMeasure]
 
-/-- The invariant conditional law is measurable with respect to the **invariant** σ-algebra. -/
+/-- The invariant conditional law is measurable with respect to the *invariant* σ-algebra. -/
 theorem measurable_invariants_invariantConditionalProbabilityMeasure {ρ : Measure (ℕ → α)}
     [IsFiniteMeasure ρ] :
     Measurable[MeasurableSpace.invariants (shift α)] (invariantConditionalProbabilityMeasure ρ) :=
@@ -85,7 +96,7 @@ theorem measurable_invariants_invariantConditionalProbabilityMeasure {ρ : Measu
     (@condDistrib (ℕ → α) (ℕ → α) α _ _ _ _ (MeasurableSpace.invariants (shift α))
       (fun x => x 0) id ρ _)
 
-/-- The ambient corollary, by monotonicity along `MeasurableSpace.invariants_le`. -/
+/-- The ambient corollary, by monotonicity along {name}`MeasurableSpace.invariants_le`. -/
 @[fun_prop]
 theorem measurable_invariantConditionalProbabilityMeasure {ρ : Measure (ℕ → α)}
     [IsFiniteMeasure ρ] :
@@ -93,8 +104,9 @@ theorem measurable_invariantConditionalProbabilityMeasure {ρ : Measure (ℕ →
   measurable_invariants_invariantConditionalProbabilityMeasure.mono
     (MeasurableSpace.invariants_le _) le_rfl
 
-/-- **Characteristic property.** Evaluated on a measurable set `B`, the invariant conditional law
-is a version of the conditional expectation of `𝟙_B ∘ (· 0)` given the shift-invariant σ-algebra.
+/-- *Characteristic property.* Evaluated on a measurable set {lean}`B`, the invariant conditional
+law is a version of the conditional expectation of $`𝟙_B \circ (\cdot 0)` given the shift-invariant
+σ-algebra.
 
 This is what identifies the witness: everything the Koopman route needs to know about it is that
 its evaluations are these conditional expectations. -/

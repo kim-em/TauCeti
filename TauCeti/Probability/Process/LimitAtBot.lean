@@ -12,20 +12,24 @@ public import Mathlib.Topology.Separation.Hausdorff
 import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import Mathlib.Order.Filter.AtTopBot.Basic
 import Mathlib.Order.Filter.AtTopBot.CountablyGenerated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Limits of processes at `-∞`
+# Limits of processes at $`-\infty`
 
-A process `X : ℤ → Ω → E` with `X (k + 1) = X k` almost everywhere at all times `k < n` is
-almost everywhere constant on the past `{k ≤ n}`. If it has an almost everywhere limit
-`L` at `-∞`, then this constant is the limit: `X n = L` almost everywhere
-(`TauCeti.ae_eq_of_tendsto_atBot`). This identifies the value at a time before which a process
-indexed by `ℤ` was started with its limit at `-∞`, for instance for a process indexed by `ℕ`
-extended by its initial value before time `0`.
+A process $`X : \mathbb{Z} \to \Omega \to E` with $`X(k + 1) = X(k)` almost everywhere at all times
+$`k < n` is almost everywhere constant on the past $`\{k \le n\}`. If it has an almost everywhere
+limit $`L` at $`-\infty`, then this constant is the limit: $`X(n) = L` almost everywhere
+({forward}`TauCeti.ae_eq_of_tendsto_atBot`). This identifies the value at a time before which a
+process indexed by $`\mathbb{Z}` was started with its limit at $`-\infty`, for instance for a
+process indexed by $`\mathbb{N}` extended by its initial value before time $`0`.
 
-The pointwise limit at `-∞` of a strongly adapted process with countable linearly ordered time,
-`fun ω ↦ limUnder atBot (X · ω)`, is strongly measurable at every level of the filtration
-(`MeasureTheory.StronglyAdapted.stronglyMeasurable_limUnder_atBot`): it depends only on the
+The pointwise limit at $`-\infty` of a strongly adapted process with countable linearly ordered
+time, $`\omega \mapsto \operatorname{limUnder}(\operatorname{atBot}, X(\cdot, \omega))`, is strongly
+measurable at every level of the filtration
+({forward}`MeasureTheory.StronglyAdapted.stronglyMeasurable_limUnder_atBot`): it depends only on the
 values at the times up to that level.
 -/
 
@@ -36,9 +40,9 @@ open scoped Topology
 
 namespace MeasureTheory.StronglyAdapted
 
-/-- The pointwise limit at `-∞` of a strongly adapted process with countable time is strongly
-measurable at every level of the filtration. Where the limit does not exist, `limUnder` takes an
-arbitrary value. -/
+/-- The pointwise limit at $`-\infty` of a strongly adapted process with countable time is strongly
+measurable at every level of the filtration. Where the limit does not exist, {name}`limUnder` takes
+an arbitrary value. -/
 theorem stronglyMeasurable_limUnder_atBot {ι Ω E : Type*} [LinearOrder ι] [Countable ι]
     {m : MeasurableSpace Ω} [TopologicalSpace E] [Nonempty E]
     [TopologicalSpace.IsCompletelyMetrizableSpace E]
@@ -61,8 +65,8 @@ namespace TauCeti
 
 variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} [TopologicalSpace E] [T2Space E]
 
-/-- A process indexed by `ℤ` that does not move almost everywhere before time `n` is almost
-everywhere equal at time `n` to its almost everywhere limit at `-∞`. -/
+/-- A process indexed by $`\mathbb{Z}` that does not move almost everywhere before time {lean}`n` is
+almost everywhere equal at time {lean}`n` to its almost everywhere limit at $`-\infty`. -/
 theorem ae_eq_of_tendsto_atBot {X : ℤ → Ω → E} {L : Ω → E} {n : ℤ}
     (hX : ∀ k < n, X (k + 1) =ᵐ[μ] X k) (hL : ∀ᵐ ω ∂μ, Tendsto (X · ω) atBot (𝓝 (L ω))) :
     X n =ᵐ[μ] L := by

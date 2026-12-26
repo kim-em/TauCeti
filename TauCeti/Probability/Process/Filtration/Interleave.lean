@@ -9,39 +9,46 @@ public import Mathlib.Probability.Independence.Basic
 public import Mathlib.Probability.Process.Filtration
 import TauCeti.Probability.Independence.CondExp
 import TauCeti.Probability.Independence.Sup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interleaving a filtration with independent information
 
-Let `ℱ` be a filtration indexed by `ℕ` and let `𝓛 0, 𝓛 1, …` be σ-algebras. The filtration
-`ℱ.interleave 𝓛` reveals, after each level `ℱ j`, the σ-algebra `𝓛 j`:
+Let $`\mathcal{F}` be a filtration indexed by $`\mathbb{N}` and let
+$`\mathcal{L} 0, \mathcal{L} 1, \ldots` be σ-algebras. The filtration $`\mathcal{F}` interleaved
+with $`\mathcal{L}` ({forward}`MeasureTheory.Filtration.interleave`) reveals, after each level
+$`\mathcal{F} j`, the σ-algebra $`\mathcal{L} j`:
 
-`ℱ.interleave 𝓛 (2 j) = ℱ j ⊔ ⨆ i < j, 𝓛 i`,
-`ℱ.interleave 𝓛 (2 j + 1) = ℱ j ⊔ ⨆ i ≤ j, 𝓛 i`.
+$`\operatorname{interleave}(\mathcal{F}, \mathcal{L})(2 j) = \mathcal{F} j \sqcup \bigsqcup_{i < j} \mathcal{L} i`,
+$`\operatorname{interleave}(\mathcal{F}, \mathcal{L})(2 j + 1) = \mathcal{F} j \sqcup \bigsqcup_{i \le j} \mathcal{L} i`.
 
-When the `𝓛 i` are independent of each other and of a σ-algebra `ℬ` containing every level of
-`ℱ`, the step from `2 j` to `2 j + 1` reveals `𝓛 j` and nothing else. For a `ℬ`-measurable
-scalar `a` and a bounded `𝓛 j`-measurable vector `g`, the conditional difference of `a • g` at
-this step is, by `ProbabilityTheory.Indep.condExp_smul_sup_sub_eq`,
+When the $`\mathcal{L} i` are independent of each other and of a σ-algebra $`\mathcal{B}` containing
+every level of $`\mathcal{F}`, the step from $`2 j` to $`2 j + 1` reveals $`\mathcal{L} j` and
+nothing else. For a $`\mathcal{B}`-measurable scalar $`a` and a bounded $`\mathcal{L} j`-measurable
+vector $`g`, the conditional difference of $`a \cdot g` at this step is, by
+{name}`ProbabilityTheory.Indep.condExp_smul_sup_sub_eq`,
 
-`E[a • g | ℱ.interleave 𝓛 (2 j + 1)] - E[a • g | ℱ.interleave 𝓛 (2 j)] = E[a | ℱ j] • (g - E g)`.
+$`E[a \cdot g \mid \operatorname{interleave}(\mathcal{F}, \mathcal{L})(2 j + 1)] - E[a \cdot g \mid \operatorname{interleave}(\mathcal{F}, \mathcal{L})(2 j)] = E[a \mid \mathcal{F} j] \cdot (g - E g)`.
 
-Thus a scalar test on `ℱ` becomes a vector-valued test on the interleaved filtration whose
-conditional differences are the conditional expectations `E[a | ℱ j]` times the centred
-fresh vector `g - E g`. This is how the sharp constant of the dual Doob inequality transfers to
-conditional difference projections on mixed `Lʳ(ℓ¹)` norms.
+Thus a scalar test on $`\mathcal{F}` becomes a vector-valued test on the interleaved filtration
+whose conditional differences are the conditional expectations $`E[a | \mathcal{F} j]` times the
+centred fresh vector $`g - E g`. This is how the sharp constant of the dual Doob inequality
+transfers to conditional difference projections on mixed $`L^r(\mathcal{l}^1)` norms.
 
 ## Main declarations
 
-* `MeasureTheory.Filtration.interleave`: the interleaved filtration.
-* `MeasureTheory.Filtration.le_interleave`, `MeasureTheory.Filtration.le_interleave_of_lt`,
-  `MeasureTheory.Filtration.interleave_le_iff`: what a level contains and what contains it.
-* `MeasureTheory.Filtration.condExp_interleave_sub_ae_eq`: the conditional difference at the
-  step revealing `𝓛 j`.
+* {forward}`MeasureTheory.Filtration.interleave`: the interleaved filtration.
+* {forward}`MeasureTheory.Filtration.le_interleave`,
+  {forward}`MeasureTheory.Filtration.le_interleave_of_lt`,
+  {forward}`MeasureTheory.Filtration.interleave_le_iff`: what a level contains and what contains it.
+* {forward}`MeasureTheory.Filtration.condExp_interleave_sub_ae_eq`: the conditional difference at
+  the step revealing $`\mathcal{L} j`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Volume I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Volume I,
   Springer, 2016, §3.5.
 -/
 
@@ -57,8 +64,9 @@ namespace MeasureTheory.Filtration
 
 /-! ### The interleaved filtration -/
 
-/-- The filtration that reveals, after each level `ℱ j` of `ℱ`, the σ-algebra `𝓛 j`: its level
-`2 j` is `ℱ j ⊔ ⨆ i < j, 𝓛 i` and its level `2 j + 1` is `ℱ j ⊔ ⨆ i ≤ j, 𝓛 i`. -/
+/-- The filtration that reveals, after each level $`\mathcal{F} j` of {lean}`ℱ`, the σ-algebra
+$`\mathcal{L} j`: its level $`2 j` is $`\mathcal{F} j \sqcup \bigsqcup_{i < j} \mathcal{L} i` and
+its level $`2 j + 1` is $`\mathcal{F} j \sqcup \bigsqcup_{i \le j} \mathcal{L} i`. -/
 def interleave (ℱ : Filtration ℕ m₀) (𝓛 : ℕ → MeasurableSpace Ω) (h𝓛 : ∀ i, 𝓛 i ≤ m₀) :
     Filtration ℕ m₀ where
   seq n := ℱ (n / 2) ⊔ ⨆ i < (n + 1) / 2, 𝓛 i
@@ -68,22 +76,23 @@ def interleave (ℱ : Filtration ℕ m₀) (𝓛 : ℕ → MeasurableSpace Ω) (
 
 variable {ℱ : Filtration ℕ m₀} {𝓛 : ℕ → MeasurableSpace Ω} {h𝓛 : ∀ i, 𝓛 i ≤ m₀}
 
-/-- Level `n` of the interleaved filtration reveals `ℱ (n / 2)` and the `𝓛 i` with
-`i < (n + 1) / 2`. Simplification prefers the parity rules `interleave_two_mul` and
-`interleave_two_mul_add_one`, so this rule has low priority. -/
+/-- Level {lean}`n` of the interleaved filtration reveals {lean}`ℱ (n / 2)` and the $`\mathcal{L} i`
+with $`i < (n + 1) / 2`. Simplification prefers the parity rules {forward}`interleave_two_mul` and
+{forward}`interleave_two_mul_add_one`, so this rule has low priority. -/
 @[simp low]
 theorem interleave_apply (n : ℕ) :
     ℱ.interleave 𝓛 h𝓛 n = ℱ (n / 2) ⊔ ⨆ i < (n + 1) / 2, 𝓛 i := (rfl)
 
-/-- The even levels of the interleaved filtration: the level `ℱ j` together with the
-σ-algebras `𝓛 i` revealed before it. -/
+/-- The even levels of the interleaved filtration: the level {lean}`ℱ j` together with the
+σ-algebras $`\mathcal{L} i` revealed before it. -/
 @[simp]
 theorem interleave_two_mul (j : ℕ) : ℱ.interleave 𝓛 h𝓛 (2 * j) = ℱ j ⊔ ⨆ i < j, 𝓛 i := by
   have h₁ : 2 * j / 2 = j := by omega
   have h₂ : (2 * j + 1) / 2 = j := by omega
   rw [interleave_apply, h₁, h₂]
 
-/-- The odd levels of the interleaved filtration: the even level `2 j` together with `𝓛 j`. -/
+/-- The odd levels of the interleaved filtration: the even level $`2 j` together with {lean}`𝓛 j`.
+-/
 @[simp]
 theorem interleave_two_mul_add_one (j : ℕ) :
     ℱ.interleave 𝓛 h𝓛 (2 * j + 1) = ℱ.interleave 𝓛 h𝓛 (2 * j) ⊔ 𝓛 j := by
@@ -91,24 +100,25 @@ theorem interleave_two_mul_add_one (j : ℕ) :
   have h₂ : (2 * j + 1 + 1) / 2 = j + 1 := by omega
   rw [interleave_two_mul, interleave_apply, h₁, h₂, Nat.iSup_lt_succ, sup_assoc]
 
-/-- Level `n` of the interleaved filtration contains the level `ℱ (n / 2)`. -/
+/-- Level {lean}`n` of the interleaved filtration contains the level {lean}`ℱ (n / 2)`. -/
 theorem le_interleave (n : ℕ) : ℱ (n / 2) ≤ ℱ.interleave 𝓛 h𝓛 n := by
   rw [interleave_apply]
   exact le_sup_left
 
-/-- Level `n` of the interleaved filtration contains the σ-algebras `𝓛 i` with
-`i < (n + 1) / 2`. -/
+/-- Level {lean}`n` of the interleaved filtration contains the σ-algebras {lean}`𝓛 i` with
+$`i < (n + 1) / 2`. -/
 theorem le_interleave_of_lt {i n : ℕ} (hi : i < (n + 1) / 2) : 𝓛 i ≤ ℱ.interleave 𝓛 h𝓛 n := by
   rw [interleave_apply]
   exact le_sup_of_le_right (le_iSup₂_of_le i hi le_rfl)
 
-/-- Level `n` of the interleaved filtration lies below `m` if and only if `ℱ (n / 2)` and the
-`𝓛 i` with `i < (n + 1) / 2` do. -/
+/-- Level {lean}`n` of the interleaved filtration lies below {lean}`m` if and only if
+{lean}`ℱ (n / 2)` and the $`\mathcal{L} i` with $`i < (n + 1) / 2` do. -/
 theorem interleave_le_iff {n : ℕ} {m : MeasurableSpace Ω} :
     ℱ.interleave 𝓛 h𝓛 n ≤ m ↔ ℱ (n / 2) ≤ m ∧ ∀ i < (n + 1) / 2, 𝓛 i ≤ m := by
   rw [interleave_apply, sup_le_iff, iSup₂_le_iff]
 
-/-- Interleaving a σ-finite filtration keeps it σ-finite: level `n` contains `ℱ (n / 2)`. -/
+/-- Interleaving a σ-finite filtration keeps it σ-finite: level $`n` contains
+$`\mathcal{F} (n / 2)`. -/
 instance [SigmaFiniteFiltration μ ℱ] : SigmaFiniteFiltration μ (ℱ.interleave 𝓛 h𝓛) :=
   ⟨fun n => sigmaFiniteTrim_mono ((ℱ.interleave 𝓛 h𝓛).le n) (le_interleave n)⟩
 
@@ -118,11 +128,11 @@ section Independent
 
 variable {ℬ : MeasurableSpace Ω} {a : Ω → ℝ} {g : Ω → E}
 
-/-- **The conditional difference at a revealing step.** Let `ℬ` be a σ-algebra containing the
-level `ℱ j`, such that `ℬ, 𝓛 0, 𝓛 1, …` are independent. Let `a` be an integrable
-`ℬ`-measurable scalar and `g` a bounded `𝓛 j`-measurable vector. Then the conditional
-difference of `a • g` at the step of the interleaved filtration that reveals `𝓛 j` is
-`E[a | ℱ j] • (g - E g)`. -/
+/-- *The conditional difference at a revealing step.* Let {lean}`ℬ` be a σ-algebra containing the
+level {lean}`ℱ j`, such that $`\mathcal{B}, \mathcal{L} 0, \mathcal{L} 1, \ldots` are independent.
+Let {lean}`a` be an integrable {lean}`ℬ`-measurable scalar and {lean}`g` a bounded
+{lean}`𝓛 j`-measurable vector. Then the conditional difference of $`a \cdot g` at the step of the
+interleaved filtration that reveals {lean}`𝓛 j` is $`E[a | \mathcal{F} j] \cdot (g - E g)`. -/
 theorem condExp_interleave_sub_ae_eq {j : ℕ} (hℬ : ℬ ≤ m₀) (hℱ : ℱ j ≤ ℬ)
     (hind : iIndep (fun o : Option ℕ => o.elim ℬ 𝓛) μ)
     (ha : AEStronglyMeasurable[ℬ] a μ) (hai : Integrable a μ)

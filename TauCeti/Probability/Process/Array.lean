@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Probability.Process.PathLaw.Basic
 public import Mathlib.MeasureTheory.Measure.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Array processes and coordinate maps
 
-An array process has coordinates indexed by `ℕ × ℕ`. This file provides its row, column and
-diagonal processes, reindexing of both axes, and the measurability needed to pass between the
-entries and the entire array law. The column process `arrayCol` is stated more generally for an
-array indexed by `ι × ℕ`, read as a sequence of `ι`-indexed columns. These constructions apply to
-arbitrary array processes; the symmetry predicates using them are developed in
-`Probability.Exchangeability.Arrays.Basic` and `Probability.Exchangeability.RowExchangeable`.
+An array process has coordinates indexed by $`\mathbb{N} \times \mathbb{N}`. This file provides its
+row, column and diagonal processes, reindexing of both axes, and the measurability needed to pass
+between the entries and the entire array law. The column process
+{forward (full := TauCeti.Probability.arrayCol)}`arrayCol` is stated more generally for an array
+indexed by $`\iota \times \mathbb{N}`, read as a sequence of $`\iota`-indexed columns. These
+constructions apply to arbitrary array processes; the symmetry predicates using them are developed
+in the module Probability.Exchangeability.Arrays.Basic and the module
+Probability.Exchangeability.RowExchangeable.
 
-The set `symmetricArraysWithDiag α d` records symmetric arrays with a fixed diagonal and is
-stable under simultaneous reindexing of the two axes. It is useful for laws of undirected
-random graphs.
+The set {forward_lean (ns := TauCeti.Probability)}`symmetricArraysWithDiag α d` records symmetric
+arrays with a fixed diagonal and is stable under simultaneous reindexing of the two axes. It is
+useful for laws of undirected random graphs.
 -/
 
 public section
@@ -37,8 +42,10 @@ variable {α Ω ι : Type*}
 
 /-! ## Reindexing the two axes -/
 
-/-- Reindex an array-shaped path by a permutation of each axis: the `(i, j)`-entry of
-`pairReindex σ τ x` is `x (σ i, τ j)`. This is the two-axis analogue of `permReindex`. -/
+/-- Reindex an array-shaped path by a permutation of each axis: the $`(i, j)`-entry of
+{lean}`pairReindex σ τ x` is $`x(\sigma(i), \tau(j))`. This is the two-axis analogue of
+{name}`permReindex`.
+-/
 def pairReindex (σ τ : Equiv.Perm ℕ) (x : ℕ × ℕ → α) : ℕ × ℕ → α :=
   fun p ↦ x (σ p.1, τ p.2)
 
@@ -47,7 +54,7 @@ theorem pairReindex_apply (σ τ : Equiv.Perm ℕ) (x : ℕ × ℕ → α) (p : 
     pairReindex σ τ x p = x (σ p.1, τ p.2) :=
   (rfl)
 
-/-- The function form of `pairReindex`. -/
+/-- The function form of {name}`pairReindex`. -/
 theorem pairReindex_def (σ τ : Equiv.Perm ℕ) :
     pairReindex (α := α) σ τ = fun x p ↦ x (σ p.1, τ p.2) := by
   funext x p
@@ -68,12 +75,12 @@ theorem pairReindex_one_one : pairReindex (α := α) 1 1 = id := by
 
 /-! ## Rows, columns and the diagonal -/
 
-/-- The `i`-th row of an array, as a random element of path space. -/
+/-- The {lean}`i`-th row of an array, as a random element of path space. -/
 def arrayRow (X : ℕ × ℕ → Ω → α) (i : ℕ) : Ω → (ℕ → α) :=
   fun ω j ↦ X (i, j) ω
 
-/-- The `j`-th column of an array with rows indexed by `ι`, as an `ι`-indexed random vector. For
-`ι = ℕ` this is a random element of path space. -/
+/-- The {lean}`j`-th column of an array with rows indexed by {lean}`ι`, as an {lean}`ι`-indexed
+random vector. For $`\iota = \mathbb{N}` this is a random element of path space. -/
 def arrayCol (X : ι × ℕ → Ω → α) (j : ℕ) : Ω → (ι → α) :=
   fun ω i ↦ X (i, j) ω
 
@@ -95,19 +102,19 @@ theorem arrayCol_apply (X : ι × ℕ → Ω → α) (j : ℕ) (ω : Ω) (i : ι
 theorem arrayDiag_apply (X : ℕ × ℕ → Ω → α) (i : ℕ) : arrayDiag X i = X (i, i) :=
   (rfl)
 
-/-- The symmetric arrays with constant diagonal value `d`: `x (i, j) = x (j, i)` and
-`x (i, i) = d`. For `α = Bool` and `d = false` these are the adjacency arrays of the simple
-graphs on `ℕ`. -/
+/-- The symmetric arrays with constant diagonal value {lean}`d`: $`x(i, j) = x(j, i)` and
+$`x(i, i) = d`. For {forward_lean}`α = Bool` and {forward_lean}`d = false` these are the adjacency
+arrays of the simple graphs on $`\mathbb{N}`. -/
 def symmetricArraysWithDiag (α : Type*) (d : α) : Set (ℕ × ℕ → α) :=
   {x | (∀ i j, x (i, j) = x (j, i)) ∧ ∀ i, x (i, i) = d}
 
-/-- Membership in the symmetric arrays with diagonal `d`. -/
+/-- Membership in the symmetric arrays with diagonal {lean}`d`. -/
 @[simp]
 theorem mem_symmetricArraysWithDiag_iff {d : α} {x : ℕ × ℕ → α} :
     x ∈ symmetricArraysWithDiag α d ↔ (∀ i j, x (i, j) = x (j, i)) ∧ ∀ i, x (i, i) = d :=
   Iff.rfl
 
-/-- The symmetric arrays with diagonal `d` are stable under diagonal relabelling. -/
+/-- The symmetric arrays with diagonal {lean}`d` are stable under diagonal relabelling. -/
 @[simp]
 theorem preimage_pairReindex_symmetricArraysWithDiag (σ : Equiv.Perm ℕ) (d : α) :
     pairReindex σ σ ⁻¹' symmetricArraysWithDiag α d = symmetricArraysWithDiag α d := by
@@ -122,7 +129,7 @@ theorem preimage_pairReindex_symmetricArraysWithDiag (σ : Equiv.Perm ℕ) (d : 
 
 variable [MeasurableSpace α]
 
-/-- The symmetric arrays with diagonal `d` form a measurable set. -/
+/-- The symmetric arrays with diagonal {lean}`d` form a measurable set. -/
 @[simp, measurability]
 theorem measurableSet_symmetricArraysWithDiag [MeasurableEq α] (d : α) :
     MeasurableSet (symmetricArraysWithDiag α d) := by
@@ -158,24 +165,26 @@ theorem aemeasurable_arrayRow {μ : Measure Ω} {X : ℕ × ℕ → Ω → α}
   AEMeasurable.of_eval fun j ↦ hX (i, j)
 
 /-- If every entry of an array with countably many rows is almost everywhere measurable, each
-column is almost everywhere measurable as an `ι`-indexed random vector. -/
+column is almost everywhere measurable as an {lean}`ι`-indexed random vector. -/
 theorem aemeasurable_arrayCol [Countable ι] {μ : Measure Ω} {X : ι × ℕ → Ω → α}
     (hX : ∀ p, AEMeasurable (X p) μ) (j : ℕ) : AEMeasurable (arrayCol X j) μ :=
   AEMeasurable.of_eval fun i ↦ hX (i, j)
 
-/-- **Entry measurability from row measurability**, the converse of `aemeasurable_arrayRow`.  The
+/-- *Entry measurability from row measurability*, the converse of {name}`aemeasurable_arrayRow`. The
 entries are the coordinates of the rows, so this needs no probabilistic structure; a caller holding
-a mixed or conditional witness passes its `aemeasurable`. -/
+a mixed or conditional witness passes its
+{name (full := MeasureTheory.NullMeasurable.aemeasurable)}`aemeasurable`. -/
 theorem aemeasurable_entry_of_aemeasurable_arrayRow {μ : Measure Ω} {X : ℕ × ℕ → Ω → α}
     (h : ∀ i, AEMeasurable (arrayRow X i) μ) (p : ℕ × ℕ) : AEMeasurable (X p) μ := by
   simpa [arrayRow_apply] using (h p.1).eval p.2
 
-/-- **Entry measurability from column measurability**, the converse of `aemeasurable_arrayCol`. -/
+/-- *Entry measurability from column measurability*, the converse of {name}`aemeasurable_arrayCol`.
+-/
 theorem aemeasurable_entry_of_aemeasurable_arrayCol {μ : Measure Ω} {X : ι × ℕ → Ω → α}
     (h : ∀ j, AEMeasurable (arrayCol X j) μ) (p : ι × ℕ) : AEMeasurable (X p) μ := by
   simpa [arrayCol_apply] using (h p.2).eval p.1
 
-/-- Reading a measurable function `F` off the sample path of an array turns its law into a
+/-- Reading a measurable function {lean}`F` off the sample path of an array turns its law into a
 pushforward. This applies, for example, to taking rows, columns, or diagonal entries. -/
 theorem map_map_array {β : Type*} [MeasurableSpace β] {μ : Measure Ω} {X : ℕ × ℕ → Ω → α}
     (hX : ∀ p, AEMeasurable (X p) μ) {F : (ℕ × ℕ → α) → β} (hF : Measurable F) :

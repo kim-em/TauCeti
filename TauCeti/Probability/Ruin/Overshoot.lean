@@ -11,40 +11,44 @@ public import Mathlib.MeasureTheory.Integral.Average
 import TauCeti.Probability.Ruin.AdjustmentCoefficient
 import Mathlib.Probability.Martingale.OptionalSampling
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The overshoot identity
 
-Let `Sₙ = ∑ i ∈ Finset.range n, Y i` be a random walk with measurable, independent, identically
-distributed increments that are not almost surely zero, and let `R > 0` be an adjustment
-coefficient, `mgf (Y 0) P R = 1`. For a capital `u`, let `τ` be the time of ruin and
-`ξ = S_τ - u` the amount by which the walk overshoots `u` at that time, defined on `{τ ≠ ⊤}`.
-Then
+Let $`S_n = \sum_{i \in \operatorname{range}(n)} Y(i)` be a random walk with measurable,
+independent, identically distributed increments that are not almost surely zero, and let $`R > 0` be
+an adjustment coefficient, $`\operatorname{mgf}(Y(0), P, R) = 1`. For a capital $`u`, let $`\tau` be
+the time of ruin and $`\xi = S_{\tau} - u` the amount by which the walk overshoots $`u` at that
+time, defined on $`\{\tau \ne \top\}`. Then
 
-  `∫ ω in {τ ≠ ⊤}, exp (R ξ ω) ∂P = exp (-(R u))`.
+  $`\int_{\{\tau \ne \top\}} \exp(R \xi(\omega)) \, dP(\omega) = \exp(-(R u))`.
 
 Since the overshoot is strictly positive, this sharpens Lundberg's inequality to
-`0 < ruinProb P Y u < exp (-(R u))`, and expresses the ruin probability as
-`exp (-(R u))` divided by the mean of `exp (R ξ)` over the event of ruin. For exponential claims
-that conditional mean is explicit, which gives the exact ruin probability.
+$`0 < \operatorname{ruinProb}(P, Y, u) < \exp(-(R(u)))`, and expresses the ruin probability as
+$`\exp(-(R(u)))` divided by the mean of $`\exp(R(\xi))` over the event of ruin. For exponential
+claims that conditional mean is explicit, which gives the exact ruin probability.
 
-The proof applies optional stopping to the martingale `exp (R Sₙ)` at the bounded times
-`min τ n`. The part of the integral on `{n < τ}` is at most `exp (R u / 2) mgf (Y 0) P (R / 2) ^ n`,
-because `Sₙ ≤ u` there, and `mgf (Y 0) P (R / 2) < 1` by strict convexity of the
-moment-generating function. So this part vanishes as `n → ∞`, and monotone convergence on the
-increasing events `{τ ≤ n}` gives the identity.
+The proof applies optional stopping to the martingale $`\exp(R(S_n))` at the bounded times
+$`\min \tau n`. The part of the integral on $`\{n < \tau\}` is at most
+$`\exp(R u / 2) \operatorname{mgf}(Y(0), P, R / 2)^n`, because $`S_n \le u` there, and
+$`\operatorname{mgf}(Y(0), P, R / 2) < 1` by strict convexity of the moment-generating function. So
+this part vanishes as $`n \to \infty`, and monotone convergence on the increasing events
+$`\{\tau \le n\}` gives the identity.
 
 ## Main results
 
-* `TauCeti.Probability.setIntegral_exp_overshoot`: the overshoot identity.
-* `TauCeti.Probability.ruinProb_pos`: ruin has positive probability from every capital.
-* `TauCeti.Probability.ruinProb_lt_exp`: the strict form of Lundberg's inequality.
-* `TauCeti.Probability.ruinProb_eq_exp_div_setAverage`: the ruin probability as
-  `exp (-(R u))` divided by the conditional mean of `exp (R ξ)` given ruin.
+* {forward}`TauCeti.Probability.setIntegral_exp_overshoot`: the overshoot identity.
+* {forward}`TauCeti.Probability.ruinProb_pos`: ruin has positive probability from every capital.
+* {forward}`TauCeti.Probability.ruinProb_lt_exp`: the strict form of Lundberg's inequality.
+* {forward}`TauCeti.Probability.ruinProb_eq_exp_div_setAverage`: the ruin probability as
+  $`\exp(-(R(u)))` divided by the conditional mean of $`\exp(R(\xi))` given ruin.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, Proposition 7, p. 80: the identity in the Cramér–Lundberg model,
   by optional stopping of the continuous-time exponential martingale.
 -/
@@ -58,9 +62,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {Y : ℕ → Ω → ℝ} {R : ℝ}
 
-/-- Optional stopping at the bounded times `min τ n`: for an adjustment coefficient `R`, the
-exponential martingale `exp (R Sₙ)` stopped at the time of ruin has integral one. On `{τ ≤ n}` the
-stopped martingale is `exp (R S_τ)`, and on `{n < τ}` it is `exp (R Sₙ)`. -/
+/-- Optional stopping at the bounded times $`\min \tau n`: for an adjustment coefficient {lean}`R`,
+the exponential martingale $`\exp(R(S_n))` stopped at the time of ruin has integral one. On
+$`\{\tau \le n\}` the stopped martingale is $`\exp(R(S_{\tau}))`, and on $`\{n < \tau\}` it is
+$`\exp(R(S_n))`. -/
 private theorem setIntegral_exp_stoppedValue_add_setIntegral_compl (hY : ∀ i, Measurable (Y i))
     (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P)
     (hmgf : mgf (Y 0) P R = 1) (u : ℝ) (n : ℕ) :
@@ -102,8 +107,8 @@ private theorem setIntegral_exp_stoppedValue_add_setIntegral_compl (hY : ∀ i, 
   rw [setIntegral_congr_fun hA hon, setIntegral_congr_fun hA.compl hoff,
     integral_add_compl hA hint, hmean]
 
-/-- Before the time of ruin the walk is at most the capital, so the integral of `exp (R Sₙ)` over
-`{n < τ}` is at most `exp (R u / 2) mgf (Y 0) P (R / 2) ^ n`. -/
+/-- Before the time of ruin the walk is at most the capital, so the integral of $`\exp(R(S_n))` over
+$`\{n < \tau\}` is at most $`\exp(R u / 2) \operatorname{mgf}(Y(0), P, R / 2)^n`. -/
 private theorem setIntegral_exp_mul_sum_lt_ruinTime_le (hY : ∀ i, Measurable (Y i))
     (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hR : 0 ≤ R)
     (hmgf : mgf (Y 0) P R = 1) (u : ℝ) (n : ℕ) :
@@ -134,10 +139,10 @@ private theorem setIntegral_exp_mul_sum_lt_ruinTime_le (hY : ∀ i, Measurable (
     _ = exp (R * u / 2) * mgf (Y 0) P (R / 2) ^ n := by
         rw [integral_const_mul, ← hpow, mgf]
 
-/-- **The overshoot identity.** For measurable, independent, identically distributed increments
-that are not almost surely zero and an adjustment coefficient `R > 0`, the integral of
-`exp (R ξ)` over the event of ruin, where `ξ = S_τ - u` is the overshoot of the capital `u` at the
-time of ruin `τ`, is `exp (-(R u))`. -/
+/-- *The overshoot identity.* For measurable, independent, identically distributed increments that
+are not almost surely zero and an adjustment coefficient $`R > 0`, the integral of $`\exp(R(\xi))`
+over the event of ruin, where $`\xi = S_{\tau} - u` is the overshoot of the capital {lean}`u` at the
+time of ruin $`\tau`, is $`\exp(-(R(u)))`. -/
 theorem setIntegral_exp_overshoot (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hne : ¬ Y 0 =ᵐ[P] 0) (hR : 0 < R)
     (hmgf : mgf (Y 0) P R = 1) (u : ℝ) :
@@ -197,9 +202,9 @@ theorem ruinProb_pos (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
   rw [setIntegral_measure_zero _ h] at this
   exact (exp_pos _).ne' this.symm
 
-/-- **The strict form of Lundberg's inequality.** For measurable, independent, identically
-distributed increments that are not almost surely zero and an adjustment coefficient `R > 0`,
-the ruin probability from capital `u` is strictly less than `exp (-(R u))`. -/
+/-- *The strict form of Lundberg's inequality.* For measurable, independent, identically
+distributed increments that are not almost surely zero and an adjustment coefficient $`R > 0`,
+the ruin probability from capital {lean}`u` is strictly less than $`\exp(-(R(u)))`. -/
 theorem ruinProb_lt_exp (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hne : ¬ Y 0 =ᵐ[P] 0) (hR : 0 < R)
     (hmgf : mgf (Y 0) P R = 1) (u : ℝ) : ruinProb P Y u < ENNReal.ofReal (exp (-(R * u))) := by
@@ -227,9 +232,9 @@ theorem ruinProb_lt_exp (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
   exact (ENNReal.ofReal_lt_ofReal_iff (exp_pos _)).2 hlt
 
 /-- For measurable, independent, identically distributed increments that are not almost surely
-zero and an adjustment coefficient `R > 0`, the ruin probability from capital `u` is
-`exp (-(R u))` divided by the conditional mean of `exp (R ξ)` given ruin, where `ξ` is the
-overshoot of `u` at the time of ruin. -/
+zero and an adjustment coefficient $`R > 0`, the ruin probability from capital {lean}`u` is
+$`\exp(-(R(u)))` divided by the conditional mean of $`\exp(R(\xi))` given ruin, where $`\xi` is the
+overshoot of {lean}`u` at the time of ruin. -/
 theorem ruinProb_eq_exp_div_setAverage (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hne : ¬ Y 0 =ᵐ[P] 0) (hR : 0 < R)
     (hmgf : mgf (Y 0) P R = 1) (u : ℝ) :

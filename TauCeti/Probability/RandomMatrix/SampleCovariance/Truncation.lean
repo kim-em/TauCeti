@@ -17,48 +17,53 @@ import TauCeti.MeasureTheory.Integral.Bochner.Markov
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.IdentDistrib.Basic
 import TauCeti.Probability.Independence.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Operator-norm truncation of rectangular data matrices
 
-Let `x` be an array, indexed by `ℕ × ℕ`, of entries with a common law `ν` that are independent
-within each row and within each column, and let `Xₙ` be its top-left `p(n) × n` corner, where
-`p(n) ≤ K n` eventually. Cut off the entries at the unnormalized level `n^a`. If `ν` has a finite
-absolute moment of order `m` and `2 < q (m a - 1)`, then
-almost surely every row and every column of `Xₙ` eventually has fewer than `q` entries above the
-cutoff, by the union bound `TauCeti.Probability.measure_exists_le_card_filter_lt_norm_le` over
-`q`-element sets of positions and Borel–Cantelli. If `ν` has a
-finite fourth moment, the largest entry of `Xₙ` is almost surely `o(√n)`, without any
-independence.
+Let $`x` be an array, indexed by $`\mathbb{N} \times \mathbb{N}`, of entries with a common law
+$`\nu` that are independent within each row and within each column, and let $`X_n` be its top-left
+$`p(n) \times n` corner, where $`p(n) \le K n` eventually. Cut off the entries at the unnormalized
+level $`n^a`. If $`\nu` has a finite absolute moment of order $`m` and $`2 < q(m a - 1)`, then
+almost surely every row and every column of $`X_n` eventually has fewer than $`q` entries above the
+cutoff, by the union bound {name}`TauCeti.Probability.measure_exists_le_card_filter_lt_norm_le` over
+$`q`-element sets of positions and Borel–Cantelli. If $`\nu` has a finite fourth moment, the largest
+entry of $`X_n` is almost surely $`o(\sqrt{n})`, without any independence.
 
-For complex entries with a finite fourth moment and `a > 1/4`, the finite Schur test combines
-these two facts: the discarded part of `Xₙ`, its entrywise hard threshold at `n^a`, has
-operator norm `o(√n)` almost surely. When `ν` is centred, the mean subtracted in recentring
-the retained entries contributes `o(√n)` as well. Hence `Xₙ` and the matrix of centered
-truncations of its entries at `n^a` differ by `o(√n)` in operator norm almost surely. The
-centered truncations are bounded and centred, so this reduces operator-norm bounds for `Xₙ / √n`,
-and with them the upper edge of the sample covariance spectrum, to bounded centred entries.
+For complex entries with a finite fourth moment and $`a > 1/4`, the finite Schur test combines these
+two facts: the discarded part of $`X_n`, its entrywise hard threshold at $`n^a`, has operator norm
+$`o(\sqrt{n})` almost surely. When $`\nu` is centred, the mean subtracted in recentring the retained
+entries contributes $`o(\sqrt{n})` as well. Hence $`X_n` and the matrix of centered truncations of
+its entries at $`n^a` differ by $`o(\sqrt{n})` in operator norm almost surely. The centered
+truncations are bounded and centred, so this reduces operator-norm bounds for $`X_n / \sqrt{n}`, and
+with them the upper edge of the sample covariance spectrum, to bounded centred entries.
 
 ## Main results
 
-The results about the corners are filed under `TauCeti.Probability.SampleCovariance`.
+The results about the corners are filed under the namespace TauCeti.Probability.SampleCovariance.
 
-* `SampleCovariance.ae_eventually_card_filter_lt_norm_lt`: almost surely, every row and every
-  column of the corners eventually has fewer than `q` entries above `n^a`.
-* `SampleCovariance.ae_eventually_norm_le_mul_sqrt`: almost surely, the largest entry of the
-  corners is eventually below `ε √n` for every `ε > 0`.
-* `SampleCovariance.ae_tendsto_l2_opNorm_hardThreshold_div_sqrt`: the discarded part has
-  operator norm `o(√n)` almost surely.
-* `SampleCovariance.ae_tendsto_l2_opNorm_sub_centeredTruncation_div_sqrt`: the corners and
-  their centered truncations differ by `o(√n)` in operator norm almost surely.
+* {forward (full := TauCeti.Probability.SampleCovariance.ae_eventually_card_filter_lt_norm_lt)}`SampleCovariance.ae_eventually_card_filter_lt_norm_lt`:
+  almost surely, every row and every column of the corners eventually has fewer than $`q` entries
+  above $`n^a`.
+* {forward (full := TauCeti.Probability.SampleCovariance.ae_eventually_norm_le_mul_sqrt)}`SampleCovariance.ae_eventually_norm_le_mul_sqrt`:
+  almost surely, the largest entry of the corners is eventually below $`\varepsilon \sqrt{n}` for
+  every $`\varepsilon > 0`.
+* {forward (full := TauCeti.Probability.SampleCovariance.ae_tendsto_l2_opNorm_hardThreshold_div_sqrt)}`SampleCovariance.ae_tendsto_l2_opNorm_hardThreshold_div_sqrt`:
+  the discarded part has operator norm $`o(\sqrt{n})` almost surely.
+* {forward (full := TauCeti.Probability.SampleCovariance.ae_tendsto_l2_opNorm_sub_centeredTruncation_div_sqrt)}`SampleCovariance.ae_tendsto_l2_opNorm_sub_centeredTruncation_div_sqrt`:
+  the corners and their centered truncations differ by $`o(\sqrt{n})` in operator norm almost
+  surely.
 
 ## References
 
 * Y. Q. Yin, Z. D. Bai, P. R. Krishnaiah, *On the limit of the largest eigenvalue of the large
   dimensional sample covariance matrix*, Probab. Theory Related Fields 78 (1988).
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.2.
-* T. Tao, *Topics in Random Matrix Theory*, AMS (2012), §2.3.
+* T. Tao, _Topics in Random Matrix Theory_, AMS (2012), §2.3.
 -/
 
 public section
@@ -77,10 +82,10 @@ section Count
 variable [SeminormedAddGroup E] [MeasurableSpace E] [OpensMeasurableSpace E]
   {x : ℕ × ℕ → Ω → E} {ν : Measure E} {p : ℕ → ℕ}
 
-/-- In the `p(n) × n` corner of an array with common law `ν`, independent within each row and
-within each column, the measure of the set where some row or some column has at least `q` entries
-above a cutoff `R > 0` is at most `(p(n) n^q + n p(n)^q) τ^q`, where `τ` is the `m`-th absolute
-moment of `ν` divided by `R ^ m`. -/
+/-- In the $`p(n) \times n` corner of an array with common law {lean}`ν`, independent within each
+row and within each column, the measure of the set where some row or some column has at least
+{lean}`q` entries above a cutoff $`R > 0` is at most $`(p(n) n^q + n p(n)^q) \tau^q`, where $`\tau`
+is the {lean}`m`-th absolute moment of {lean}`ν` divided by $`R^m`. -/
 private theorem measure_exists_row_or_col_le_card_filter_le (hx : ∀ ij, HasLaw (x ij) ν P)
     (hrow : ∀ i, iIndepFun (fun j ↦ x (i, j)) P)
     (hcol : ∀ j, iIndepFun (fun i ↦ x (i, j)) P) {m : ℕ} (hm : Integrable (fun z ↦ ‖z‖ ^ m) ν)
@@ -107,8 +112,8 @@ private theorem measure_exists_row_or_col_le_card_filter_le (hx : ∀ ij, HasLaw
     _ ≤ _ := (measure_union_le _ _).trans (add_le_add hrow hcol)
     _ = _ := by ring
 
-/-- The real inequality behind the summable bound for row and column counts: if `0 ≤ P' ≤ K N`
-with `N > 0`, then `(P' N^q + N P'^q) (C / N^(a m))^q ≤ (K + K^q) C^q N^(q + 1 - a m q)`. -/
+/-- The real inequality behind the summable bound for row and column counts: if $`0 \le P' \le K N`
+with $`N > 0`, then $`(P' N^q + N P'^q) (C / N^{a m})^q \le (K + K^q) C^q N^{q + 1 - a m q}`. -/
 private theorem corner_count_bound_le {N P' K C a : ℝ} {m q : ℕ} (hN : 0 < N) (hP₀ : 0 ≤ P')
     (hP : P' ≤ K * N) (hC : 0 ≤ C) :
     (P' * N ^ q + N * P' ^ q) * (C / (N ^ a) ^ m) ^ q ≤
@@ -126,11 +131,11 @@ private theorem corner_count_bound_le {N P' K C a : ℝ} {m q : ℕ} (hN : 0 < N
       rw [pow_add_one_mul_div_rpow_pow_pow hN]
       ring
 
-/-- **Row and column counts of large entries.** Let the array have entries with a common law `ν`
-of finite `m`-th absolute moment, independent within each row and within each column, and let
-`p(n) ≤ K n` eventually. If
-`2 < q * (m * a - 1)`, then almost surely, eventually every row and every column of the
-`p(n) × n` corner has fewer than `q` entries of norm above `n ^ a`. -/
+/-- *Row and column counts of large entries.* Let the array have entries with a common law {lean}`ν`
+of finite {lean}`m`-th absolute moment, independent within each row and within each column, and let
+$`p(n) \le K n` eventually. If
+$`2 < q \cdot (m \cdot a - 1)`, then almost surely, eventually every row and every column of the
+$`p(n) \times n` corner has fewer than {lean}`q` entries of norm above $`n^a`. -/
 theorem ae_eventually_card_filter_lt_norm_lt (hx : ∀ ij, HasLaw (x ij) ν P)
     (hrow : ∀ i, iIndepFun (fun j ↦ x (i, j)) P)
     (hcol : ∀ j, iIndepFun (fun i ↦ x (i, j)) P) {m : ℕ} (hm : Integrable (fun z ↦ ‖z‖ ^ m) ν)
@@ -176,9 +181,10 @@ section Maximum
 variable [NormedAddCommGroup E] [MeasurableSpace E] [BorelSpace E]
   {x : ℕ × ℕ → Ω → E} {ν : Measure E} {p : ℕ → ℕ}
 
-/-- **Largest entry of the corners.** If the entries of the array share a law `ν` with finite
-fourth moment and `p(n) ≤ K n` eventually, then almost surely, for every `ε > 0`, every entry of
-the `p(n) × n` corner eventually has norm at most `ε √n`. Independence is unnecessary. -/
+/-- *Largest entry of the corners.* If the entries of the array share a law {lean}`ν` with finite
+fourth moment and $`p(n) \le K n` eventually, then almost surely, for every $`\varepsilon > 0`,
+every entry of the $`p(n) \times n` corner eventually has norm at most $`\varepsilon \sqrt{n}`.
+Independence is unnecessary. -/
 theorem ae_eventually_norm_le_mul_sqrt (hx : ∀ ij, HasLaw (x ij) ν P) (h4 : MemLp id 4 ν)
     {K : ℝ} (hp : ∀ᶠ n in atTop, (p n : ℝ) ≤ K * n) :
     ∀ᵐ ω ∂P, ∀ ε > (0 : ℝ), ∀ᶠ n in atTop, ∀ (i : Fin (p n)) (j : Fin n),
@@ -215,8 +221,8 @@ section OperatorNorm
 
 variable {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ} {p : ℕ → ℕ}
 
-/-- Entrywise, a corner minus the matrix of centered truncations of its entries at `n ^ a` is the
-hard threshold of the corner at `n ^ a` plus the constant matrix of the common truncated mean. -/
+/-- Entrywise, a corner minus the matrix of centered truncations of its entries at $`n^a` is the
+hard threshold of the corner at $`n^a` plus the constant matrix of the common truncated mean. -/
 private theorem of_sub_of_centeredTruncation_eq (hx : ∀ ij, HasLaw (x ij) ν P) (n : ℕ) (a : ℝ)
     (ω : Ω) :
     (Matrix.of fun (i : Fin (p n)) (j : Fin n) ↦ x (i, j) ω) -
@@ -233,11 +239,11 @@ private theorem of_sub_of_centeredTruncation_eq (hx : ∀ ij, HasLaw (x ij) ν P
   · simp [h, not_lt.2 h]
   · simp [h, lt_of_not_ge h]
 
-/-- **The discarded part of the corners.** Let the array have complex entries with a common law
-`ν` of finite fourth moment, independent within each row and within each column, and let
-`p(n) ≤ K n` eventually. For `a > 1/4`, the
-entrywise hard threshold at `n ^ a` of the `p(n) × n` corner, the matrix of its entries of norm
-above `n ^ a`, has operator norm `o(√n)` almost surely. -/
+/-- *The discarded part of the corners.* Let the array have complex entries with a common law
+{lean}`ν` of finite fourth moment, independent within each row and within each column, and let
+$`p(n) \le K n` eventually. For $`a > 1/4`, the
+entrywise hard threshold at $`n^a` of the $`p(n) \times n` corner, the matrix of its entries of norm
+above $`n^a`, has operator norm $`o(\sqrt{n})` almost surely. -/
 theorem ae_tendsto_l2_opNorm_hardThreshold_div_sqrt (hx : ∀ ij, HasLaw (x ij) ν P)
     (hrow : ∀ i, iIndepFun (fun j ↦ x (i, j)) P)
     (hcol : ∀ j, iIndepFun (fun i ↦ x (i, j)) P) (h4 : MemLp id 4 ν) {K : ℝ}
@@ -264,11 +270,11 @@ theorem ae_tendsto_l2_opNorm_hardThreshold_div_sqrt (hx : ∀ ij, HasLaw (x ij) 
     (q : ℝ) * (r / (q + 1) * √n) < (q + 1) * (r / (q + 1) * √n) := by gcongr; linarith
     _ = r * √n := by field_simp
 
-/-- **Operator-norm truncation of the corners.** Let the array have complex entries with a common
-centred law `ν` of finite fourth moment, independent within each row and within each column, and
-let `p(n) ≤ K n` eventually. For
-`a > 1/4`, the `p(n) × n` corner and the matrix of centered truncations of its entries at
-`n ^ a` differ by `o(√n)` in operator norm almost surely. -/
+/-- *Operator-norm truncation of the corners.* Let the array have complex entries with a common
+centred law {lean}`ν` of finite fourth moment, independent within each row and within each column,
+and let $`p(n) \le K n` eventually. For $`a > 1/4`, the $`p(n) \times n` corner and the matrix of
+centered truncations of its entries at $`n^a` differ by $`o(\sqrt{n})` in operator norm almost
+surely. -/
 theorem ae_tendsto_l2_opNorm_sub_centeredTruncation_div_sqrt (hx : ∀ ij, HasLaw (x ij) ν P)
     (hrow : ∀ i, iIndepFun (fun j ↦ x (i, j)) P)
     (hcol : ∀ j, iIndepFun (fun i ↦ x (i, j)) P) (h4 : MemLp id 4 ν)

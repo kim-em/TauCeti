@@ -13,73 +13,80 @@ import TauCeti.Probability.Distributions.BetaGas.Normalizability
 import TauCeti.Probability.Distributions.BetaGas.OneParticle
 import TauCeti.Probability.Distributions.BetaGas.Semicircle
 import TauCeti.Probability.Distributions.Semicircle.LogPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The lower bound for one particle above the bulk of the Gaussian beta gas
 
-For the Gaussian beta gas of `N` particles, with weight
-`exp (-(β N / 4) ∑ᵢ xᵢ²) ∏_{i<j} |xᵢ - xⱼ|^β`, the largest particle satisfies a large deviation
-principle at speed `N` with rate `J_β(x) = (β / 2) ∫₂ˣ √(t² - 4) dt` for `x ≥ 2` and `+∞` below
-`2` (Anderson–Guionnet–Zeitouni, Theorem 2.6.6). This file proves the estimate behind the lower
-bound of that principle: for `2 ≤ M < x` and `ε > 0`, one of the `N = n + 1` particles lies in
-`(x, x + δ)` while the others lie below `M` with probability at least
-`(Z'ₙ / Z_N) δ exp (-(β N / 4) (x + δ)²) exp (β (n (∫ log |x - u| dσ(u) - ε) - 1 / 2)) / 2` for
-large `n`, where `Z_N` is the partition function of the `N`-particle Gaussian gas, `Z'ₙ` that of
-the `n`-particle gas with potential `((n + 1) / n) s² / 2`, and `σ` the standard semicircle law.
+For the Gaussian beta gas of $`N` particles, with weight
+$`\exp\left(-\frac{\beta N}{4} \sum_i x_i^2\right) \prod_{i<j} |x_i - x_j|^{\beta}`, the largest
+particle satisfies a large deviation principle at speed $`N` with rate
+$`J_{\beta}(x) = \frac{\beta}{2} \int_2^x \sqrt{t^2 - 4}\, dt` for $`x \ge 2` and $`+\infty` below
+$`2` (Anderson–Guionnet–Zeitouni, Theorem 2.6.6). This file proves the estimate behind the lower
+bound of that principle: for $`2 \le M < x` and $`\varepsilon > 0`, one of the $`N = n + 1`
+particles lies in $`(x, x + \delta)` while the others lie below $`M` with probability at least
+$`(Z'_n / Z_N)\, \delta \exp(-(\beta N / 4)(x + \delta)^2) \exp(\beta (n (\int \log|x - u| \, d\sigma(u) - \varepsilon) - 1/2)) / 2`
+for large $`n`, where $`Z_N` is the partition function of the $`N`-particle Gaussian gas, $`Z'_n`
+that of the $`n`-particle gas with potential $`((n + 1) / n) s^2 / 2`, and $`\sigma` the standard
+semicircle law.
 
-The proof is that of Anderson, Guionnet and Zeitouni. Split one particle `t` off the gas of
-`N = n + 1` particles (`TauCeti.Probability.betaGasMeasure_sq_div_two_setOf_zero_mem_tail_mem`).
-This writes the probability as an integral over `t` and over a configuration `y` of the
-`n`-particle Gaussian gas, the other `n` particles being the dilated `√(n / (n + 1)) yⱼ`. Let `t`
-lie in `(x, x + δ)` while the undilated particles satisfy `yⱼ ≤ M`, for some `M` with
-`2 ≤ M < x`; then the dilated particles also lie below `M`, so `t` is the largest particle. As
-`x - yⱼ > 0`, the interaction `∏ⱼ |t - √(n / (n + 1)) yⱼ|^β` is at least
-`exp (β ∑ⱼ log (x - yⱼ) - β / 2)`.
-Under the `n`-particle gas the empirical measure of the `yⱼ` concentrates on the semicircle law
-`σ`, so `∑ⱼ log (x - yⱼ)` is at least `n (∫ log |x - u| dσ(u) - ε)` with probability tending to
-`1` (`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_sum_le`). The semicircle
+The proof is that of Anderson, Guionnet and Zeitouni. Split one particle $`t` off the gas of
+$`N = n + 1` particles
+({name}`TauCeti.Probability.betaGasMeasure_sq_div_two_setOf_zero_mem_tail_mem`). This writes the
+probability as an integral over $`t` and over a configuration $`y` of the $`n`-particle Gaussian
+gas, the other $`n` particles being the dilated $`\sqrt{n / (n + 1)}\, y_j`. Let $`t` lie in
+$`(x, x + \delta)` while the undilated particles satisfy $`y_j \le M`, for some $`M` with
+$`2 \le M < x`; then the dilated particles also lie below $`M`, so $`t` is the largest particle. As
+$`x - y_j > 0`, the interaction $`\prod_j |t - \sqrt{n/(n+1)}\, y_j|^{\beta}` is at least
+$`\exp(\beta \sum_j \log(x - y_j) - \beta / 2)`. Under the $`n`-particle gas the empirical measure
+of the $`y_j` concentrates on the semicircle law $`\sigma`, so $`\sum_j \log(x - y_j)` is at least
+$`n (\int \log|x - u| \, d\sigma(u) - \varepsilon)` with probability tending to $`1`
+({name}`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_sum_le`). The semicircle
 logarithmic potential off the support
-(`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs`) turns
-`β / 2 - (β / 4) x² + β ∫ log |x - u| dσ(u)` into `-J_β(x)`.
+({name}`TauCeti.Probability.integral_log_abs_sub_semicircleReal_zero_one_of_two_le_abs`) turns
+$`\beta/2 - (\beta/4) x^2 + \beta \int \log|x-u| \, d\sigma(u)` into $`-J_{\beta}(x)`.
 
-The estimate takes one input as a hypothesis: some particle of the `n`-particle gas exceeds `M`
-with probability tending to `0`. For every `M > 2` this is the convergence in probability of the
-largest particle to the edge `2`; at `β = 1` and `β = 2` it is
-`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_exists_lt`, as the largest particle
-of the gas then has the law of the largest eigenvalue of the Gaussian orthogonal or unitary
-ensemble.
+The estimate takes one input as a hypothesis: some particle of the $`n`-particle gas exceeds $`M`
+with probability tending to $`0`. For every $`M > 2` this is the convergence in probability of the
+largest particle to the edge $`2`; at $`\beta = 1` and $`\beta = 2` it is
+{name (scope := "TauCeti.Probability.RandomMatrices.GaussianEnsemble.EdgeLimit")}`TauCeti.Probability.tendsto_betaGasMeasure_sq_div_two_setOf_exists_lt`,
+as the largest particle of the gas then has the law of the largest eigenvalue of the Gaussian
+orthogonal or unitary ensemble.
 
-Since the probability in the estimate is at most `1`, the same bound, with `x ↓ 2`, shows that
-`N⁻¹ log (Z'ₙ / Z_N) ≤ β / 2 + o(1)` under the edge input alone
-(`TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`). This is the
-upper half of the limit of `N⁻¹ log (Z'ₙ / Z_N)` (their Lemma 2.6.7). The bound for one particle
-near the bulk completes it, for every `β > 0`, in
-`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`. Given that limit, the
-estimate becomes the asymptotic lower bound
-`exp (N (β / 2 - (β / 4) (x + δ)² + β (∫ log |x - u| dσ(u) - ε)) + o(N))`
-(`TauCeti.Probability.le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`). The local lower
-bound of the principle uses the limit, so it is proved after it, in
-`TauCeti.Probability.le_liminf_log_map_iSup_betaGasMeasure_sq_div_two_of_mem_nhds`.
+Since the probability in the estimate is at most $`1`, the same bound, with $`x \downarrow 2`, shows
+that $`N^{-1} \log (Z'_n / Z_N) \le \beta / 2 + o(1)` under the edge input alone
+({forward}`TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`). This is
+the upper half of the limit of $`N^{-1} \log (Z'_n / Z_N)` (their Lemma 2.6.7). The bound for one
+particle near the bulk completes it, for every $`\beta > 0`, in
+{name (scope := "TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.UpperBound")}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`.
+Given that limit, the estimate becomes the asymptotic lower bound
+$`\exp(N(\beta/2 - (\beta/4)(x+\delta)^2 + \beta(\int \log|x-u|\, d\sigma(u) - \varepsilon)) + o(N))`
+({forward}`TauCeti.Probability.le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`). The
+local lower bound of the principle uses the limit, so it is proved after it, in
+{name (scope := "TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.Principle")}`TauCeti.Probability.le_liminf_log_map_iSup_betaGasMeasure_sq_div_two_of_mem_nhds`.
 
 ## Main results
 
-* `TauCeti.Probability.ofReal_mul_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`: the
-  finite-`N` lower bound for the probability that the first particle lies in `(x, x + δ)` and the
-  others lie below `M`.
-* `TauCeti.Probability.eventually_ofReal_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`: the
-  same lower bound for large `n`, through the semicircle logarithmic potential, if some particle
-  exceeds `M` with probability tending to `0`.
-* `TauCeti.Probability.le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`: the
-  asymptotic lower bound at speed `N`, given the limit of `N⁻¹ log (Z'ₙ / Z_N)`.
-* `TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`: the upper half
-  of the limit of `N⁻¹ log (Z'ₙ / Z_N)`.
-* `TauCeti.Probability.toReal_gaussianLargestEigenvalueRate_eq_integral_log`: the rate through the
-  semicircle logarithmic potential: for `β ≥ 0` and `x ≥ 2`, the real value (`toReal`) of `J_β(x)`
-  is `(β / 4) x² - β / 2 - β ∫ log |x - u| dσ(u)`.
+* {forward}`TauCeti.Probability.ofReal_mul_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`: the
+  finite-$`N` lower bound for the probability that the first particle lies in $`(x, x + \delta)` and
+  the others lie below $`M`.
+* {forward}`TauCeti.Probability.eventually_ofReal_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`:
+  the same lower bound for large $`n`, through the semicircle logarithmic potential, if some
+  particle exceeds $`M` with probability tending to $`0`.
+* {forward}`TauCeti.Probability.le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo`: the
+  asymptotic lower bound at speed $`N`, given the limit of $`N^{-1} \log (Z'_n / Z_N)`.
+* {forward}`TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`: the
+  upper half of the limit of $`N^{-1} \log (Z'_n / Z_N)`.
+* {forward}`TauCeti.Probability.toReal_gaussianLargestEigenvalueRate_eq_integral_log`: the rate
+  through the semicircle logarithmic potential: for $`\beta \ge 0` and $`x \ge 2`, the real value
+  ({name}`ENNReal.toReal`) of $`J_{\beta}(x)` is
+  $`(\beta/4) x^2 - \beta/2 - \beta \int \log|x-u|\, d\sigma(u)`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.6.2, Theorem 2.6.6 and Lemma 2.6.7.
 -/
 
@@ -92,11 +99,12 @@ namespace TauCeti.Probability
 
 variable {β : ℝ}
 
-/-! ### The finite-`N` lower bound -/
+/-! ### The finite-$`N` lower bound -/
 
-/-- The interaction of a particle `t > x` with `n` particles below `M`, for `0 ≤ M < x`, after
-the dilation by `c = √(n / (n + 1))`: `∏ⱼ |t - c yⱼ|^β ≥ exp (β (∑ⱼ log (x - yⱼ) - 1 / 2))`. The
-dilation costs at most `exp (-β / 2)`, as `n log c ≥ -1 / 2`. -/
+/-- The interaction of a particle $`t > x` with {lean}`n` particles below {lean}`M`, for
+$`0 \le M < x`, after the dilation by {forward_lean}`c = √(n / (n + 1))`:
+$`\prod_j |t - c y_j|^{\beta} \ge \exp(\beta(\sum_j \log(x - y_j) - 1/2))`. The dilation costs at
+most {lean}`exp (-β / 2)`, as $`n \log c \ge -1 / 2`. -/
 private theorem exp_mul_sum_log_sub_le_prod_abs_sub_rpow (hβ : 0 < β) {n : ℕ} {x M t : ℝ}
     (hM : 0 ≤ M) (hMx : M < x) (ht : x < t) {y : Fin n → ℝ} (hy : ∀ j, y j ≤ M) :
     exp (β * (∑ j, log (x - y j) - 1 / 2)) ≤ ∏ j, |t - √(n / (n + 1) : ℝ) * y j| ^ β := by
@@ -130,14 +138,14 @@ private theorem exp_mul_sum_log_sub_le_prod_abs_sub_rpow (hβ : 0 < β) {n : ℕ
     _ ≤ ∏ j, |t - c * y j| ^ β :=
         Finset.prod_le_prod₀ (fun _ _ ↦ (exp_pos _).le) fun j _ ↦ hfac j
 
-/-- **The finite-`N` lower bound for the right tail** (Anderson, Guionnet and Zeitouni, proof of
-Theorem 2.6.6). Let `β > 0` and `0 ≤ M < x`, and let `E` be a measurable set of
-configurations of `n` particles that all lie below `M` and satisfy `a ≤ ∑ⱼ log (x - yⱼ)`. Then the
-first particle of the `(n + 1)`-particle Gaussian beta gas lies in `(x, x + δ)` while the others lie
-below `M` with probability at least
-`(Z' / Z) δ exp (-(β (n + 1) / 4) (x + δ)²) exp (β (a - 1 / 2)) P(E)`, where `Z` is the partition
-function of the `(n + 1)`-particle gas, `Z'` that of the `n`-particle gas with potential
-`((n + 1) / n) s² / 2`, and `P` the `n`-particle Gaussian gas. -/
+/-- *The finite-$`N` lower bound for the right tail* (Anderson, Guionnet and Zeitouni, proof of
+Theorem 2.6.6). Let $`\beta > 0` and $`0 \le M < x`, and let {lean}`E` be a measurable set of
+configurations of {lean}`n` particles that all lie below {lean}`M` and satisfy
+$`a \le \sum_j \log(x - y_j)`. Then the first particle of the $`(n + 1)`-particle Gaussian beta gas
+lies in $`(x, x + \delta)` while the others lie below {lean}`M` with probability at least
+$`(Z' / Z) \delta \exp (-(\beta (n + 1) / 4) (x + \delta)^2) \exp (\beta (a - 1 / 2)) P(E)`, where
+$`Z` is the partition function of the $`(n + 1)`-particle gas, $`Z'` that of the {lean}`n`-particle
+gas with potential $`((n + 1) / n) s^2 / 2`, and $`P` the {lean}`n`-particle Gaussian gas. -/
 theorem ofReal_mul_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ : 0 < β) {n : ℕ}
     {x M δ a : ℝ} (hM : 0 ≤ M) (hMx : M < x) {E : Set (Fin n → ℝ)}
     (hE : MeasurableSet E) (hEM : ∀ y ∈ E, ∀ j, y j ≤ M)
@@ -190,11 +198,12 @@ theorem ofReal_mul_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ : 0 < β
         · refine (setLIntegral_mono' hE fun y hy ↦ ENNReal.ofReal_le_ofReal (hkey y hy t ht)).trans
             (lintegral_mono_set hsub)
 
-/-! ### The lower bound for large `n` -/
+/-! ### The lower bound for large $`n` -/
 
-/-- For `2 ≤ M < x`, the truncation `min (log (x + 2)) (log (max (x - u) (x - M)))` is a bounded
-continuous minorant of `log (x - u)` on `(-∞, M]`. It agrees with `log |x - u|` on the support
-`[-2, 2]` of the semicircle law, so it has the same semicircle integral. -/
+/-- For $`2 \le M < x`, the truncation {forward_lean}`min (log (x + 2)) (log (max (x - u) (x - M)))`
+is a bounded continuous minorant of $`\log (x - u)` on $`(-\infty, M]`. It agrees with
+$`\log |x - u|` on the support $`[-2, 2]` of the semicircle law, so it has the same semicircle
+integral. -/
 private theorem exists_continuous_le_log_sub_integral_semicircleReal_eq {x M : ℝ} (h2M : 2 ≤ M)
     (hMx : M < x) :
     ∃ φ : ℝ → ℝ, Continuous φ ∧ (∃ C, ∀ u, ‖φ u‖ ≤ C) ∧ (∀ u ≤ M, φ u ≤ log (x - u)) ∧
@@ -221,10 +230,11 @@ private theorem exists_continuous_le_log_sub_integral_semicircleReal_eq {x M : �
     rw [max_eq_left (by linarith), min_eq_right (log_le_log hxu (by linarith)), abs_of_pos hxu]
 
 /-- The good event of the bound for one particle above the bulk. If some particle of the Gaussian
-gas exceeds `M` with probability tending to `0`, then for a bounded continuous `φ` with
-`a < ∫ φ dσ`, the `n` particles all lie below `M` and satisfy `n a < ∑ⱼ φ (yⱼ)` with probability
-at least `1 / 2` for large `n`: some particle exceeds `M`, or the linear statistic of `φ` is at
-most `n a`, with probability tending to `0`. -/
+gas exceeds {lean}`M` with probability tending to $`0`, then for a bounded continuous {lean}`φ` with
+$`a < \int \varphi \, d\sigma`, the $`n` particles all lie below {lean}`M` and satisfy
+$`n a < \sum_j \varphi(y_j)` with probability at least $`1 / 2` for large $`n`: some particle
+exceeds {lean}`M`, or the linear statistic of {lean}`φ` is at most $`n a`, with probability tending
+to $`0`. -/
 private theorem eventually_one_half_le_betaGasMeasure_sq_div_two_setOf_forall_le (hβ : 0 < β)
     {M : ℝ} (hM : Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
       {y | ∃ j, M < y j}) atTop (𝓝 0)) {φ : ℝ → ℝ} (hφ : Continuous φ) {C : ℝ} (hC : ∀ u, ‖φ u‖ ≤ C)
@@ -250,14 +260,16 @@ private theorem eventually_one_half_le_betaGasMeasure_sq_div_two_setOf_forall_le
   calc (1 / 2 : ℝ≥0∞) = 1 - 1 / 2 := by rw [one_div, ENNReal.one_sub_inv_two]
     _ ≤ 1 - betaGasMeasure n β (fun s ↦ s ^ 2 / 2) (A n) := tsub_le_tsub_left hn.le 1
 
-/-- **The lower bound for one particle above the bulk, eventually.** Let `β > 0` and
-`2 ≤ M < x`, and assume that some particle of the `n`-particle Gaussian beta gas exceeds `M` with
-probability tending to `0`. For `ε > 0`, eventually in `n` the first of `n + 1` particles lies
-in `(x, x + δ)` while the others lie below `M` with probability at least
-`(Z' / Z) δ exp (-(β (n + 1) / 4) (x + δ)²) exp (β (n (∫ log |x - u| dσ(u) - ε) - 1 / 2)) / 2`,
-where `Z` is the partition function of the `(n + 1)`-particle Gaussian gas, `Z'` that of the
-`n`-particle gas with potential `((n + 1) / n) s² / 2`, and `σ` the standard semicircle law: the
-finite-`N` lower bound applies on the good event, which has probability at least `1 / 2`. -/
+/-- *The lower bound for one particle above the bulk, eventually.* Let $`\beta > 0` and
+$`2 \le M < x`, and assume that some particle of the $`n`-particle Gaussian beta gas exceeds
+{lean}`M` with probability tending to $`0`. For $`\varepsilon > 0`, eventually in $`n` the first of
+$`n + 1` particles lies in $`(x, x + \delta)` while the others lie below {lean}`M` with probability
+at least
+$`(Z' / Z)\, \delta \exp(-(\beta (n + 1) / 4)(x + \delta)^2) \exp(\beta (n (\int \log|x - u| \, d\sigma(u) - \varepsilon) - 1/2)) / 2`,
+where $`Z` is the partition function of the $`(n + 1)`-particle Gaussian gas, $`Z'` that of the
+$`n`-particle gas with potential $`((n + 1) / n) s^2 / 2`, and $`\sigma` the standard semicircle
+law: the finite-$`N` lower bound applies on the good event, which has probability at least $`1 / 2`.
+-/
 theorem eventually_ofReal_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ : 0 < β)
     {x M δ ε : ℝ} (h2M : 2 ≤ M) (hMx : M < x)
     (hM : Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
@@ -283,9 +295,9 @@ theorem eventually_ofReal_le_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ :
     ENNReal.ofReal_ofNat]
   exact (mul_le_mul_of_nonneg_left hn bot_le).trans hmain
 
-/-- The exponent of the finite-`N` lower bound, normalized by `N = n + 1`: for
-`r = N⁻¹ log q + N⁻¹ (log δ - β / 2 + log (1 / 2)) + β a n / N - (β / 4) (x + δ)²`,
-`exp (N r) = q δ exp (-(β N / 4) (x + δ)²) exp (β (n a - 1 / 2)) / 2`. -/
+/-- The exponent of the finite-$`N` lower bound, normalized by $`N = n + 1`: for
+$`r = N^{-1} \log q + N^{-1} (\log \delta - \beta / 2 + \log (1 / 2)) + \beta a n / N - (\beta / 4) (x + \delta)^2`,
+$`\exp (N r) = q \delta \exp (-(\beta N / 4) (x + \delta)^2) \exp (\beta (n a - 1 / 2)) / 2`. -/
 private theorem exp_div_inv_natCast_add_one_eq {n : ℕ} {q δ a x : ℝ} (hq : 0 < q) (hδ : 0 < δ) :
     exp ((log q / (n + 1) + (log δ - β / 2 + log (1 / 2)) / (n + 1) + β * a * (n / (n + 1)) -
         β / 4 * (x + δ) ^ 2) / (((n + 1 : ℝ≥0)⁻¹ : ℝ≥0) : ℝ)) =
@@ -301,16 +313,17 @@ private theorem exp_div_inv_natCast_add_one_eq {n : ℕ} {q δ a x : ℝ} (hq : 
   simp only [exp_add, exp_log hq, exp_log hδ, exp_log (by norm_num : (0 : ℝ) < 1 / 2)]
   ring
 
-/-- **The asymptotic lower bound for one particle above the bulk.** Let `β > 0` and `2 ≤ M < x`,
-and assume that the normalized ratio `N⁻¹ log (Z'ₙ / Z_N)` of partition functions tends to `β / 2`
-and that some particle of the `n`-particle Gaussian beta gas exceeds `M` with probability tending
-to `0`. Here `Z_N` is the partition function of the `N = n + 1`-particle Gaussian gas and `Z'ₙ`
-that of the `n`-particle gas with potential `((n + 1) / n) s² / 2`; the limit holds under the edge
-limit, by `TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`. Then for
-`δ > 0` and `ε > 0`, the first of the `N` particles lies in `(x, x + δ)` while the others lie below
-`M` with probability at least
-`exp (N (β / 2 - (β / 4) (x + δ)² + β (∫ log |x - u| dσ(u) - ε)) + o(N))`, where `σ` is the
-standard semicircle law. -/
+/-- *The asymptotic lower bound for one particle above the bulk.* Let $`\beta > 0` and
+$`2 \le M < x`, and assume that the normalized ratio $`N^{-1} \log (Z'_n / Z_N)` of partition
+functions tends to $`\beta / 2` and that some particle of the $`n`-particle Gaussian beta gas
+exceeds {lean}`M` with probability tending to $`0`. Here $`Z_N` is the partition function of the
+$`N = n + 1`-particle Gaussian gas and $`Z'_n` that of the $`n`-particle gas with potential
+$`((n + 1) / n) s^2 / 2`; the limit holds under the edge limit, by
+{name (scope := "TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.UpperBound")}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`.
+Then for $`\delta > 0` and $`\varepsilon > 0`, the first of the $`N` particles lies in
+$`(x, x + \delta)` while the others lie below {lean}`M` with probability at least
+$`\exp(N(\beta/2 - (\beta/4)(x+\delta)^2 + \beta(\int \log|x-u|\, d\sigma(u) - \varepsilon)) + o(N))`,
+where $`\sigma` is the standard semicircle law. -/
 theorem le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ : 0 < β)
     (hZ : Tendsto (fun n : ℕ ↦
       log (betaGasPartitionFunction n β (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /
@@ -345,9 +358,11 @@ theorem le_liminf_log_betaGasMeasure_sq_div_two_setOf_zero_mem_Ioo (hβ : 0 < β
 
 /-! ### The upper half of the limit of the ratio of partition functions -/
 
-/-- The exponent per particle `(β / 4) (x + δ)² - β (∫ log |x - u| dσ(u) - ε)` of the bound on
-`N⁻¹ log (Z'ₙ / Z_N)`, at `δ = ε = x - 2`, tends to `β / 2` as `x ↓ 2`: the semicircle logarithmic
-potential is continuous at the edge `2`, where it equals `1 / 2`. -/
+/-- The exponent per particle
+$`(\beta/4)(x+\delta)^2 - \beta(\int \log|x-u|\, d\sigma(u) - \varepsilon)` of the bound on
+$`N^{-1} \log (Z'_n / Z_N)`, at $`\delta = \varepsilon = x - 2`, tends to $`\beta / 2` as
+$`x \downarrow 2`: the semicircle logarithmic potential is continuous at the edge $`2`, where it
+equals $`1 / 2`. -/
 private theorem tendsto_sq_sub_integral_log_abs_sub :
     Tendsto (fun x : ℝ ↦ β / 4 * (x + (x - 2)) ^ 2 -
       β * ((∫ u, log |x - u| ∂semicircleReal 0 1) - (x - 2))) (𝓝[>] 2) (𝓝 (β / 2)) := by
@@ -369,15 +384,17 @@ private theorem tendsto_sq_sub_integral_log_abs_sub :
     ((hI.sub (hid.sub_const 2)).const_mul β) using 2
   ring
 
-/-- **The normalized logarithm of the ratio of partition functions is at most `β / 2 + o(1)`**
-(Anderson, Guionnet and Zeitouni, Lemma 2.6.7, upper half). Let `β > 0`, and assume that the
-largest particle of the `n`-particle Gaussian beta gas exceeds any `M > 2` with probability tending
-to `0`. Then for every `η > 0`, eventually `N⁻¹ log (Z'ₙ / Z_N) ≤ β / 2 + η`, where `Z_N` is the
-partition function of the `N = n + 1`-particle Gaussian gas and `Z'ₙ` that of the `n`-particle gas
-with potential `((n + 1) / n) s² / 2`. The probability in the eventual lower bound for one particle
-in `(x, x + δ)` is at most `1`, which bounds `N⁻¹ log (Z'ₙ / Z_N)` above by the exponent per
-particle `(β / 4) (x + δ)² - β (∫ log |x - u| dσ(u) - ε)` plus `O(1 / N)`; that exponent tends to
-`β / 2` as `x ↓ 2` and `δ, ε ↓ 0`. -/
+/-- *The normalized logarithm of the ratio of partition functions is at most $`\beta / 2 + o(1)`*
+(Anderson, Guionnet and Zeitouni, Lemma 2.6.7, upper half). Let $`\beta > 0`, and assume that the
+largest particle of the $`n`-particle Gaussian beta gas exceeds any $`M > 2` with probability
+tending to $`0`. Then for every $`\eta > 0`, eventually
+$`N^{-1} \log (Z'_n / Z_N) \le \beta / 2 + \eta`, where $`Z_N` is the partition function of the
+$`N = n + 1`-particle Gaussian gas and $`Z'_n` that of the $`n`-particle gas with potential
+$`((n + 1) / n) s^2 / 2`. The probability in the eventual lower bound for one particle in
+$`(x, x + \delta)` is at most $`1`, which bounds $`N^{-1} \log (Z'_n / Z_N)` above by the exponent
+per particle $`(\beta/4)(x+\delta)^2 - \beta(\int \log|x-u|\, d\sigma(u) - \varepsilon)` plus
+$`O(1 / N)`; that exponent tends to $`\beta / 2` as $`x \downarrow 2` and
+$`\delta, \varepsilon \downarrow 0`. -/
 theorem eventually_log_betaGasPartitionFunction_sq_div_two_div_le (hβ : 0 < β)
     (hedge : ∀ M > 2, Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
       {y | ∃ j, M < y j}) atTop (𝓝 0))
@@ -419,10 +436,12 @@ theorem eventually_log_betaGasPartitionFunction_sq_div_two_div_le (hβ : 0 < β)
 
 /-! ### The rate through the semicircle logarithmic potential -/
 
-/-- **The rate through the semicircle logarithmic potential.** For `β ≥ 0` and `x ≥ 2`,
-`J_β(x) = (β / 4) x² - β / 2 - β ∫ log |x - u| dσ(u)`, where `σ` is the standard semicircle law:
-`J_β(x)` is the excess of the effective potential `(β / 2) (x² / 2 - 2 ∫ log |x - u| dσ(u))` over
-its value `β / 2` on the support of `σ`. -/
+/-- *The rate through the semicircle logarithmic potential.* For $`\beta \ge 0` and $`x \ge 2`,
+$`J_{\beta}(x) = (\beta/4) x^2 - \beta/2 - \beta \int \log|x-u|\, d\sigma(u)`, where $`\sigma` is
+the standard semicircle law: $`J_{\beta}(x)` is the excess of the effective potential
+$`(\beta/2)(x^2/2 - 2 \int \log|x-u|\, d\sigma(u))` over its value $`\beta / 2` on the support of
+$`\sigma`.
+-/
 theorem toReal_gaussianLargestEigenvalueRate_eq_integral_log (hβ : 0 ≤ β) {x : ℝ} (hx : 2 ≤ x) :
     (gaussianLargestEigenvalueRate β x).toReal =
       β / 4 * x ^ 2 - β / 2 - β * ∫ u, log |x - u| ∂semicircleReal 0 1 := by

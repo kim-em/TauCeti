@@ -8,44 +8,52 @@ module
 public import TauCeti.Probability.Process.JohnNirenberg.Oscillation
 import TauCeti.MeasureTheory.Integral.Average
 import TauCeti.MeasureTheory.Integral.Average.PowerMean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Centered conditional oscillations and regular filtrations
 
-The conditional oscillation `A_p` of a sequence `f : ℤ → Ω → E`
-(`TauCeti.conditionalOscillation`) tests an `ℱₖ`-measurable set `A` against the increments
-`fₙ - fₖ₋₁` from the value *preceding* time `k`. A test therefore also sees the jump `fₖ - fₖ₋₁`
-that the information at time `k` reveals. Centering at the conditioning time instead tests `A`
-against the increments `fₙ - fₖ` with `n > k`. This file defines the two centered oscillations
+The conditional oscillation $`A_p` of a sequence $`f : \mathbb{Z} \to \Omega \to E`
+({name}`TauCeti.conditionalOscillation`) tests an $`\mathcal{F}_k`-measurable set $`A` against the
+increments $`f_n - f_{k-1}` from the value _preceding_ time $`k`. A test therefore also sees the
+jump $`f_k - f_{k-1}` that the information at time $`k` reveals. Centering at the conditioning time
+instead tests $`A` against the increments $`f_n - f_k` with $`n > k`. This file defines the two
+centered oscillations
 
-* `TauCeti.centeredConditionalOscillation μ ℱ f p`, the supremum of the power means
-  `(⨍_A ‖fₙ - fₖ‖^p)^(1/p)` over `k < n` and `ℱₖ`-measurable sets `A` of positive finite measure;
-* `TauCeti.centeredMaximalConditionalOscillation μ ℱ f p`, the same supremum with the running
-  oscillation `⨆ n > k, ‖fₙ - fₖ‖` inside the average,
+* {forward}`TauCeti.centeredConditionalOscillation` of $`\mu`, $`\mathcal{F}`, $`f` and $`p`, the
+  supremum of the power means
+  $`\left(\frac{1}{\mu(A)}\int_A \|f_n - f_k\|^p \, d\mu\right)^{1/p}` over $`k < n` and
+  $`\mathcal{F}_k`-measurable sets $`A` of positive finite measure;
+* {forward}`TauCeti.centeredMaximalConditionalOscillation` of $`\mu`, $`\mathcal{F}`, $`f` and
+  $`p`, the same supremum with the running oscillation $`\sup_{n > k} \|f_n - f_k\|` inside the
+  average,
 
-and compares them with `A_p` and its maximal version `B_p`
-(`TauCeti.maximalConditionalOscillation`). As for `A_p ≤ B_p`, the centered oscillation is at most
-its maximal version
-(`TauCeti.centeredConditionalOscillation_le_centeredMaximalConditionalOscillation`).
+and compares them with $`A_p` and its maximal version $`B_p`
+({name}`TauCeti.maximalConditionalOscillation`). As for $`A_p \le B_p`, the centered oscillation is
+at most its maximal version
+({forward}`TauCeti.centeredConditionalOscillation_le_centeredMaximalConditionalOscillation`).
 
-A centered test at time `k` is a test of `A_p` or `B_p` at time `k + 1`, since `ℱₖ ⊆ ℱₖ₊₁`, so
-the centered oscillations are never larger
-(`TauCeti.centeredConditionalOscillation_le_conditionalOscillation` and
-`TauCeti.centeredMaximalConditionalOscillation_le_maximalConditionalOscillation`).
+A centered test at time $`k` is a test of $`A_p` or $`B_p` at time $`k + 1`, since
+$`\mathcal{F}_k \subseteq \mathcal{F}_{k+1}`, so the centered oscillations are never larger
+({forward}`TauCeti.centeredConditionalOscillation_le_conditionalOscillation` and
+{forward}`TauCeti.centeredMaximalConditionalOscillation_le_maximalConditionalOscillation`).
 
-Conversely, suppose the filtration is regular with constant `K`: every `ℱₖ`-measurable set `A` of
-positive finite measure lies in an `ℱₖ₋₁`-measurable set `G` with `μ G ≤ K μ A`. The increments
-`fₙ - fₖ₋₁` with `n ≥ k` are centered at the conditioning time `k - 1` of `G`, so a test of `A_q`
-on `A` is bounded by the same increment averaged over `G`, at the cost of the factor
-`μ G / μ A ≤ K` inside the power mean. Hence, for `q ≥ 0`, `A_q ≤ K^(1/q)` times the centered
-oscillation (`TauCeti.conditionalOscillation_le_mul_centeredConditionalOscillation`), and likewise
-for the running oscillations
-(`TauCeti.maximalConditionalOscillation_le_mul_centeredMaximalConditionalOscillation`). On a
-regular filtration the two normalizations are thus equivalent up to the factor `K^(1/q)`.
+Conversely, suppose the filtration is regular with constant $`K`: every $`\mathcal{F}_k`-measurable
+set $`A` of positive finite measure lies in an $`\mathcal{F}_{k-1}`-measurable set $`G` with
+$`\mu G \le K \mu A`. The increments $`f_n - f_{k-1}` with $`n \ge k` are centered at the
+conditioning time $`k - 1` of $`G`, so a test of $`A_q` on $`A` is bounded by the same increment
+averaged over $`G`, at the cost of the factor $`\mu G / \mu A \le K` inside the power mean. Hence,
+for $`q \ge 0`, $`A_q \le K^{1/q}` times the centered oscillation
+({forward}`TauCeti.conditionalOscillation_le_mul_centeredConditionalOscillation`), and likewise for
+the running oscillations
+({forward}`TauCeti.maximalConditionalOscillation_le_mul_centeredMaximalConditionalOscillation`). On
+a regular filtration the two normalizations are thus equivalent up to the factor $`K^{1/q}`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Section 3.2.d, pp. 187–191.
 -/
 
@@ -59,30 +67,31 @@ namespace TauCeti
 variable {Ω E : Type*} {m : MeasurableSpace Ω} [SeminormedAddCommGroup E] {μ : Measure Ω}
   {F : Filtration ℤ m} {f : ℤ → Ω → E} {p q : ℝ} {k : ℤ} {A : Set Ω}
 
-/-- The centered conditional `p`-oscillation of a sequence `f` indexed by `ℤ`: the supremum, over
-times `k < n` and `ℱₖ`-measurable sets `A` of positive finite measure, of the `p`-th power mean
-over `A` of the increment `‖fₙ - fₖ‖` from the conditioning time `k`. -/
+/-- The centered conditional {lean}`p`-oscillation of a sequence {lean}`f` indexed by $`\mathbb{Z}`:
+the supremum, over times $`k < n` and $`\mathcal{F}_k`-measurable sets $`A` of positive finite
+measure, of the {lean}`p`-th power mean over $`A` of the increment $`\|f_n - f_k\|` from the
+conditioning time $`k`. -/
 noncomputable def centeredConditionalOscillation (μ : Measure Ω) (F : Filtration ℤ m)
     (f : ℤ → Ω → E) (p : ℝ) : ℝ≥0∞ :=
   ⨆ (k : ℤ) (A : Set Ω) (_ : MeasurableSet[F k] A) (_ : 0 < μ A) (_ : μ A < ∞) (n : ℤ)
     (_ : k < n), (⨍⁻ ω in A, ‖f n ω - f k ω‖ₑ ^ p ∂μ) ^ p⁻¹
 
-/-- The centered maximal conditional `p`-oscillation of a sequence `f` indexed by `ℤ`: the
-supremum, over times `k` and `ℱₖ`-measurable sets `A` of positive finite measure, of the `p`-th
-power mean over `A` of the running oscillation `⨆ n > k, ‖fₙ - fₖ‖` after the conditioning time
-`k`. -/
+/-- The centered maximal conditional {lean}`p`-oscillation of a sequence {lean}`f` indexed by
+$`\mathbb{Z}`: the supremum, over times $`k` and $`\mathcal{F}_k`-measurable sets $`A` of positive
+finite measure, of the {lean}`p`-th power mean over $`A` of the running oscillation
+$`\sup_{n > k} \|f_n - f_k\|` after the conditioning time $`k`. -/
 noncomputable def centeredMaximalConditionalOscillation (μ : Measure Ω) (F : Filtration ℤ m)
     (f : ℤ → Ω → E) (p : ℝ) : ℝ≥0∞ :=
   ⨆ (k : ℤ) (A : Set Ω) (_ : MeasurableSet[F k] A) (_ : 0 < μ A) (_ : μ A < ∞),
     (⨍⁻ ω in A, (⨆ n > k, ‖f n ω - f k ω‖ₑ) ^ p ∂μ) ^ p⁻¹
 
-/-- The centered conditional oscillation is at most `c` exactly when every test of it is. -/
+/-- The centered conditional oscillation is at most {lean}`c` exactly when every test of it is. -/
 theorem centeredConditionalOscillation_le_iff {c : ℝ≥0∞} :
     centeredConditionalOscillation μ F f p ≤ c ↔ ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A →
       0 < μ A → μ A < ∞ → ∀ n, k < n → (⨍⁻ ω in A, ‖f n ω - f k ω‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ c := by
   simp only [centeredConditionalOscillation, iSup_le_iff]
 
-/-- The centered maximal conditional oscillation is at most `c` exactly when every test of it
+/-- The centered maximal conditional oscillation is at most {lean}`c` exactly when every test of it
 is. -/
 theorem centeredMaximalConditionalOscillation_le_iff {c : ℝ≥0∞} :
     centeredMaximalConditionalOscillation μ F f p ≤ c ↔ ∀ (k : ℤ) (A : Set Ω),
@@ -104,8 +113,8 @@ theorem le_centeredMaximalConditionalOscillation (hA : MeasurableSet[F k] A) (h�
   centeredMaximalConditionalOscillation_le_iff.1 le_rfl k A hA h₀ h_top
 
 /-- The centered conditional oscillation is at most the centered maximal conditional
-oscillation: each increment `‖fₙ - fₖ‖` with `n > k` is at most the running oscillation after
-time `k`. -/
+oscillation: each increment $`\|f_n - f_k\|` with $`n > k` is at most the running oscillation after
+time $`k`. -/
 theorem centeredConditionalOscillation_le_centeredMaximalConditionalOscillation
     (μ : Measure Ω) (F : Filtration ℤ m) (f : ℤ → Ω → E) (p : ℝ) :
     centeredConditionalOscillation μ F f p ≤ centeredMaximalConditionalOscillation μ F f p := by
@@ -116,7 +125,7 @@ theorem centeredConditionalOscillation_le_centeredMaximalConditionalOscillation
   exact laverage_rpow_rpow_inv_mono_ae (ae_of_all _ hle)
 
 /-- The centered conditional oscillation is at most the conditional oscillation: a centered test
-at time `k` is a test of the conditional oscillation at time `k + 1`. -/
+at time $`k` is a test of the conditional oscillation at time $`k + 1`. -/
 theorem centeredConditionalOscillation_le_conditionalOscillation (μ : Measure Ω)
     (F : Filtration ℤ m) (f : ℤ → Ω → E) (p : ℝ) :
     centeredConditionalOscillation μ F f p ≤ conditionalOscillation μ F f p := by
@@ -126,7 +135,7 @@ theorem centeredConditionalOscillation_le_conditionalOscillation (μ : Measure �
   rwa [add_sub_cancel_right] at h
 
 /-- The centered maximal conditional oscillation is at most the maximal conditional oscillation:
-a centered test at time `k` is a test of the maximal conditional oscillation at time `k + 1`. -/
+a centered test at time $`k` is a test of the maximal conditional oscillation at time $`k + 1`. -/
 theorem centeredMaximalConditionalOscillation_le_maximalConditionalOscillation (μ : Measure Ω)
     (F : Filtration ℤ m) (f : ℤ → Ω → E) (p : ℝ) :
     centeredMaximalConditionalOscillation μ F f p ≤ maximalConditionalOscillation μ F f p := by
@@ -136,9 +145,10 @@ theorem centeredMaximalConditionalOscillation_le_maximalConditionalOscillation (
   -- The running oscillation from time `k + 1` is the one after time `k`.
   simpa only [ge_iff_le, gt_iff_lt, Order.add_one_le_iff, add_sub_cancel_right] using h
 
-/-- **Regular filtrations.** Suppose that every `ℱₖ`-measurable set `A` of positive finite
-measure lies in an `ℱₖ₋₁`-measurable set `G` with `μ G ≤ K μ A`. Then for `q ≥ 0` the conditional
-`q`-oscillation is at most `K^(1/q)` times the centered conditional `q`-oscillation. -/
+/-- *Regular filtrations.* Suppose that every $`\mathcal{F}_k`-measurable set $`A` of positive
+finite measure lies in an $`\mathcal{F}_{k-1}`-measurable set $`G` with $`\mu G \le K \mu A`. Then
+for $`q \ge 0` the conditional {lean}`q`-oscillation is at most $`K^{1/q}` times the centered
+conditional {lean}`q`-oscillation. -/
 theorem conditionalOscillation_le_mul_centeredConditionalOscillation (hq : 0 ≤ q) {K : ℝ≥0}
     (hK : ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A → 0 < μ A → μ A < ∞ →
       ∃ G, MeasurableSet[F (k - 1)] G ∧ A ⊆ G ∧ μ G ≤ K * μ A) :
@@ -151,10 +161,10 @@ theorem conditionalOscillation_le_mul_centeredConditionalOscillation (hq : 0 ≤
   gcongr
   exact le_centeredConditionalOscillation hG (h₀.trans_le (measure_mono hAG)) hG_top (by omega)
 
-/-- **Regular filtrations.** Suppose that every `ℱₖ`-measurable set `A` of positive finite
-measure lies in an `ℱₖ₋₁`-measurable set `G` with `μ G ≤ K μ A`. Then for `q ≥ 0` the maximal
-conditional `q`-oscillation is at most `K^(1/q)` times the centered maximal conditional
-`q`-oscillation. -/
+/-- *Regular filtrations.* Suppose that every $`\mathcal{F}_k`-measurable set $`A` of positive
+finite measure lies in an $`\mathcal{F}_{k-1}`-measurable set $`G` with $`\mu G \le K \mu A`. Then
+for $`q \ge 0` the maximal conditional {lean}`q`-oscillation is at most $`K^{1/q}` times the
+centered maximal conditional {lean}`q`-oscillation. -/
 theorem maximalConditionalOscillation_le_mul_centeredMaximalConditionalOscillation (hq : 0 ≤ q)
     {K : ℝ≥0} (hK : ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A → 0 < μ A → μ A < ∞ →
       ∃ G, MeasurableSet[F (k - 1)] G ∧ A ⊆ G ∧ μ G ≤ K * μ A) :

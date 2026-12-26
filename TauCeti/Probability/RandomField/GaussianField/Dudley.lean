@@ -16,62 +16,69 @@ import TauCeti.Probability.Moments.SubGaussian.Basic
 import TauCeti.Probability.Moments.SubGaussian.Gaussian.Real
 import TauCeti.Probability.Moments.SubGaussian.Maximum
 import TauCeti.Probability.RandomField.GaussianField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dudley's entropy bound
 
-For a centred Gaussian field `f : T → Ω → ℝ` with canonical pseudometric
-`d(s, t) = (E (f s − f t)²)^{1/2}`, covering numbers `N(ε)` and entropy integral
-`J(δ) = ∫_0^δ (log N(ε))^{1/2} dε`, Dudley's bound controls the expected size of the field by the
-metric entropy of its index set:
+For a centred Gaussian field $`f : T \to \Omega \to \mathbb{R}` with canonical pseudometric
+$`d(s, t) = (E (f s - f t)^2)^{1/2}`, covering numbers $`N(\varepsilon)` and entropy integral
+$`J(\delta) = \int_0^\delta (\log N(\varepsilon))^{1/2} \, d\varepsilon`, Dudley's bound controls
+the expected size of the field by the metric entropy of its index set:
 
-* the expected maximum over every finite nonempty `F ⊆ T` satisfies
-  `E max_F f ≤ 12 J(diam T / 2)`;
+* the expected maximum over every finite nonempty $`F \subseteq T` satisfies
+  $`E \max_F f \le 12 J(\operatorname{diam} T / 2)`;
 * the expected modulus over every finite nonempty set of pairs at canonical distance at most
-  `δ` satisfies `E max |f t − f s| ≤ 30 J(δ)`.
+  $`\delta` satisfies $`E \max |f t - f s| \le 30 J(\delta)`.
 
 Suprema over the uncountable index set are replaced by suprema over finite subsets, so no
-separability or compactness of `T` is assumed; both bounds are vacuous when the entropy integral
+separability or compactness of $`T` is assumed; both bounds are vacuous when the entropy integral
 is infinite. They are the upper bounds behind the continuity criteria for Gaussian fields: a
-finite entropy integral makes the expected modulus tend to `0` with `δ`.
+finite entropy integral makes the expected modulus tend to $`0` with $`\delta`.
 
 ## Main results
 
-* `TauCeti.ofReal_integral_sup'_sub_le_entropyIntegral_of_hasSubgaussianMGF` and
-  `TauCeti.ofReal_integral_sup'_abs_sub_le_entropyIntegral_of_hasSubgaussianMGF`: both bounds,
-  `E max_{t ∈ F} (X t − X c) ≤ 12 J(diam T / 2)` and `E max |X t − X s| ≤ 30 J(δ)`, for every
-  process `X` whose increments are sub-Gaussian with variance proxy `d(s, t)²`.
-* `ProbabilityTheory.IsGaussianProcess.hasSubgaussianMGF_fun_sub`: an increment `f s − f t` of a
-  Gaussian field with `E f s = E f t` is sub-Gaussian with variance proxy `d(s, t)²`.
-* `ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_le_entropyIntegral`: Dudley's bound
-  `E max_F f ≤ 12 J(diam T / 2)` for a centred Gaussian field, in `ℝ≥0∞`.
-* `ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_abs_sub_le_entropyIntegral`: Dudley's
-  bound `E max |f t − f s| ≤ 30 J(δ)` on the modulus of continuity, for a Gaussian field with
-  constant mean.
-* `TauCeti.dudley_entropy_bound`: both bounds with one unspecified absolute constant.
+* {forward}`TauCeti.ofReal_integral_sup'_sub_le_entropyIntegral_of_hasSubgaussianMGF` and
+  {forward}`TauCeti.ofReal_integral_sup'_abs_sub_le_entropyIntegral_of_hasSubgaussianMGF`: both
+  bounds, $`E \max_{t \in F} (X t - X c) \le 12 J(\operatorname{diam} T / 2)` and
+  $`E \max |X t - X s| \le 30 J(\delta)`, for every process $`X` whose increments are sub-Gaussian
+  with variance proxy $`d(s, t)^2`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.hasSubgaussianMGF_fun_sub`: an increment
+  $`f s - f t` of a Gaussian field with $`E f(s) = E f(t)` is sub-Gaussian with variance proxy
+  $`d(s, t)^2`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_le_entropyIntegral`: Dudley's
+  bound $`E \max_F f \le 12 J(\operatorname{diam} T / 2)` for a centred Gaussian field, in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_abs_sub_le_entropyIntegral`:
+  Dudley's bound $`E \max |f t - f s| \le 30 J(\delta)` on the modulus of continuity, for a Gaussian
+  field with constant mean.
+* {forward}`TauCeti.dudley_entropy_bound`: both bounds with one unspecified absolute constant.
 
 ## Implementation notes
 
-The proof is the chaining argument. Choose minimal covers of `T` at the dyadic radii
-`ε / 2ᵏ` and send each point to a nearest centre at each scale. An increment `f t − f (π₀ t)` from
-a starting centre is the telescoping sum of the links between consecutive scales plus a remainder
-at a fine scale. At scale `k` there are at most `N(ε / 2ᵏ)²` distinct links, each sub-Gaussian
-with proxy `(3 ε / 2ᵏ)²`, so the finite sub-Gaussian maximal inequality
-`TauCeti.integral_sup'_le_of_hasSubgaussianMGF` bounds their expected maximum by
-`6 (ε / 2ᵏ) (log N(ε / 2ᵏ))^{1/2}`, which is at most `12` times the entropy integral over
-`(ε / 2ᵏ⁺¹, ε / 2ᵏ]`. The remainder is a maximum of `|F|` increments of proxy at most
-`(2 ε / 2ᴷ)²` and vanishes as `K → ∞`, because `F` is finite. The only property of the field the
-argument uses is that its increments are sub-Gaussian with proxy the squared canonical distance, so
-both bounds are proved for any such process and the Gaussian forms follow from
-`ProbabilityTheory.IsGaussianProcess.hasSubgaussianMGF_fun_sub`.
+The proof is the chaining argument. Choose minimal covers of $`T` at the dyadic radii
+$`\varepsilon / 2^k` and send each point to a nearest centre at each scale. An increment
+$`f(t) - f(\pi_0(t))` from a starting centre is the telescoping sum of the links between consecutive
+scales plus a remainder at a fine scale. At scale $`k` there are at most $`N(\varepsilon / 2^k)^2`
+distinct links, each sub-Gaussian with proxy $`(3 \varepsilon / 2^k)^2`, so the finite sub-Gaussian
+maximal inequality {name}`TauCeti.integral_sup'_le_of_hasSubgaussianMGF` bounds their expected
+maximum by $`6 (\varepsilon / 2^k) (\log N(\varepsilon / 2^k))^{1/2}`, which is at most $`12` times
+the entropy integral over $`(\varepsilon / 2^{k+1}, \varepsilon / 2^k]`. The remainder is a maximum
+of $`|F|` increments of proxy at most $`(2 \varepsilon / 2^K)^2` and vanishes as $`K \to \infty`,
+because $`F` is finite. The only property of the field the argument uses is that its increments are
+sub-Gaussian with proxy the squared canonical distance, so both bounds are proved for any such
+process and the Gaussian forms follow from
+{forward}`ProbabilityTheory.IsGaussianProcess.hasSubgaussianMGF_fun_sub`.
 
 ## References
 
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, Theorem 1.3.3 and
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, Theorem 1.3.3 and
   Corollary 1.3.4, p. 14.
 * R. M. Dudley, *The sizes of compact subsets of Hilbert space and continuity of Gaussian
   processes*, J. Funct. Anal. 1 (1967), 290–330.
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018, Section 8.1
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018, Section 8.1
   (Dudley's inequality).
 -/
 
@@ -88,12 +95,13 @@ variable {Ω T : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f X : T → Ω �
 
 /-! ### Chaining for a process with sub-Gaussian increments
 
-Throughout, `X` is a process whose increments are sub-Gaussian with variance proxy the squared
-canonical distance of a second-order field `f`. For a centred Gaussian field one takes `X = f`
-and `X = -f`. -/
+Throughout, $`X` is a process whose increments are sub-Gaussian with variance proxy the squared
+canonical distance of a second-order field $`f`. For a centred Gaussian field one takes $`X = f`
+and $`X = -f`. -/
 
-/-- A maximum of increments of `X` over pairs of indices at canonical distance at most `r`, all
-lying in a set of at most `n` pairs, has expectation at most `r (2 log n)^{1/2}`. -/
+/-- A maximum of increments of {lean}`X` over pairs of indices at canonical distance at most
+{lean}`r`, all lying in a set of at most {lean}`n` pairs, has expectation at most
+$`r (2 \log n)^{1/2}`. -/
 private theorem integral_sup'_sub_le [IsProbabilityMeasure P]
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {a b : ι → T} {r : ℝ} (hr : 0 ≤ r)
@@ -123,8 +131,9 @@ private theorem integral_sup'_sub_le [IsProbabilityMeasure P]
         exact Real.sqrt_le_sqrt (by linarith)
     _ = r * √(2 * Real.log n) := by rw [Real.sqrt_mul (sq_nonneg r), Real.sqrt_sq hr]
 
-/-- A maximum of increments of `X` over pairs of indices at canonical distance at most `r`, all
-lying in a set of at most `m ^ 2` pairs, has expectation at most `2 r (log m)^{1/2}`. -/
+/-- A maximum of increments of {lean}`X` over pairs of indices at canonical distance at most
+{lean}`r`, all lying in a set of at most $`m^2` pairs, has expectation at most
+$`2 r (\log m)^{1/2}`. -/
 private theorem integral_sup'_sub_le_of_card_le_sq [IsProbabilityMeasure P]
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) {a b : ι → T} {r : ℝ} (hr : 0 ≤ r)
@@ -139,18 +148,18 @@ private theorem integral_sup'_sub_le_of_card_le_sq [IsProbabilityMeasure P]
   rw [hlog, Real.sqrt_mul (by positivity), Real.sqrt_sq zero_le_two]
   ring
 
-/-- A maximum of finitely many increments of `X` is integrable. -/
+/-- A maximum of finitely many increments of {lean}`X` is integrable. -/
 private theorem integrable_sup'_sub
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {ι : Type*} {s : Finset ι} (hs : s.Nonempty) (a b : ι → T) :
     Integrable (fun ω ↦ s.sup' hs (fun j ↦ X (a j) ω - X (b j) ω)) P :=
   integrable_finset_sup' hs fun j _ ↦ (hX (a j) (b j)).integrable
 
-/-- **The chaining inequality at depth `K`.** Let `q k` send every point to a centre in `D k`
-at canonical distance at most `2 ε / 2ᵏ`, with at most `m k` centres at scales `k` and `k + 1`.
-Then the expected maximum of the increments `X t − X (q 0 t)` over a finite family is at most the
-remainder `(2 ε / 2ᴷ) (2 log |s|)^{1/2}` plus the sum over `k < K` of the link bounds
-`6 (ε / 2ᵏ) (log m k)^{1/2}`. -/
+/-- *The chaining inequality at depth {lean}`K`.* Let $`q(k)` send every point to a centre in
+$`D(k)` at canonical distance at most $`2 \varepsilon / 2^k`, with at most $`m(k)` centres at scales
+$`k` and $`k + 1`. Then the expected maximum of the increments $`X t - X (q 0 t)` over a finite
+family is at most the remainder $`(2 \varepsilon / 2^K) (2 \log |s|)^{1/2}` plus the sum over
+$`k < K` of the link bounds $`6 (\varepsilon / 2^k) (\log m k)^{1/2}`. -/
 private theorem integral_sup'_sub_le_sum [IsProbabilityMeasure P] (hf : IsSecondOrderField f P)
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {ε : ℝ} (hε : 0 ≤ ε) {q : ℕ → T → T} {D : ℕ → Finset T} (hqD : ∀ k t, q k t ∈ D k)
@@ -204,9 +213,10 @@ private theorem integral_sup'_sub_le_sum [IsProbabilityMeasure P] (hf : IsSecond
           integral_finsetSum _ fun k _ ↦ hBi k]
     _ ≤ _ := add_le_add hA (sum_le_sum fun k _ ↦ hB k)
 
-/-- The link bounds of the chaining inequality, summed over the scales `k < K`, are at most twice
-the entropy integral up to `ε`: `ε / 2ᵏ (log N(ε / 2ᵏ))^{1/2}` is at most twice the integral of
-the antitone `H^{1/2}` over `(ε / 2ᵏ⁺¹, ε / 2ᵏ]`. -/
+/-- The link bounds of the chaining inequality, summed over the scales $`k < K`, are at most twice
+the entropy integral up to {lean}`ε`: $`\varepsilon / 2^k (\log N(\varepsilon / 2^k))^{1/2}` is at
+most twice the integral of the antitone $`H^{1/2}` over
+$`(\varepsilon / 2^{k+1}, \varepsilon / 2^k]`. -/
 private theorem sum_ofReal_le_entropyIntegral
     (hN : ∀ x, 0 < x → canonicalCoveringNumber f P x ≠ ⊤) {ε : ℝ} (hε : 0 < ε) (K : ℕ) :
     ∑ k ∈ range K, ENNReal.ofReal
@@ -241,8 +251,8 @@ private theorem sum_ofReal_le_entropyIntegral
         refine lintegral_mono_set fun x hx ↦ ?_
         exact ⟨(div_pos hε (by positivity)).trans hx.1, ENNReal.ofReal_le_ofReal hx.2⟩
 
-/-- The increments of `-X` are those of `X` with the indices swapped, so they are sub-Gaussian
-with the same variance proxies. -/
+/-- The increments of $`-X` are those of {lean}`X` with the indices swapped, so they are
+sub-Gaussian with the same variance proxies. -/
 private theorem hasSubgaussianMGF_neg_sub
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     (s t : T) :
@@ -250,8 +260,9 @@ private theorem hasSubgaussianMGF_neg_sub
   rw [canonicalDist_comm]
   exact (hX t s).congr (ae_of_all _ fun ω ↦ by ring)
 
-/-- If a finite set `G` of pairs contains each pair of `F` and its swap, the expected maximum of
-`|X t − X s|` over `F` is at most the expected maximum of `X t − X s` over `G`. -/
+/-- If a finite set {lean}`G` of pairs contains each pair of {lean}`F` and its swap, the expected
+maximum of $`|X t - X s|` over {lean}`F` is at most the expected maximum of $`X t - X s` over
+{lean}`G`. -/
 private theorem integral_sup'_abs_sub_le
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {F G : Finset (T × T)} (hF : F.Nonempty) (hG : G.Nonempty)
@@ -263,8 +274,8 @@ private theorem integral_sup'_abs_sub_le
   · exact le_sup'_of_le _ (hFG p hp).1 le_rfl
   · exact le_sup'_of_le _ (hFG p hp).2 (by simp)
 
-/-- Over a finite set of pairs at canonical distance `0`, the increments of `X` vanish almost
-surely, so the expected maximum of their absolute values is `0`. -/
+/-- Over a finite set of pairs at canonical distance $`0`, the increments of {lean}`X` vanish almost
+surely, so the expected maximum of their absolute values is $`0`. -/
 private theorem integral_sup'_abs_sub_eq_zero
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {F : Finset (T × T)} (hF : F.Nonempty) (hd : ∀ p ∈ F, canonicalDist f P p.1 p.2 = 0) :
@@ -277,9 +288,10 @@ private theorem integral_sup'_abs_sub_eq_zero
   exact integral_eq_zero_of_ae <| hae.mono fun ω hω ↦ le_antisymm
     (sup'_le _ _ fun p hp ↦ by simp [hω p hp]) (le_sup'_of_le _ hF.choose_spec (abs_nonneg _))
 
-/-- **Passing through centres.** For every map `π₀ : T → T` and every finite nonempty set `G` of
-pairs, the expected maximum of `X t − X s` over `G` is at most the sum of the expected maxima of
-`X t − X (π₀ t)`, of `X (π₀ t) − X (π₀ s)` and of `−X s − (−X (π₀ s))`. -/
+/-- *Passing through centres.* For every map $`\pi_0 : T \to T` and every finite nonempty set
+{lean}`G` of pairs, the expected maximum of $`X t - X s` over {lean}`G` is at most the sum of the
+expected maxima of $`X(t) - X(\pi_0(t))`, of $`X(\pi_0(t)) - X(\pi_0(s))` and of
+$`-X(s) - (-X(\pi_0(s)))`. -/
 private theorem integral_sup'_sub_le_add_add
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     {G : Finset (T × T)} (hG : G.Nonempty) (π₀ : T → T) :
@@ -305,10 +317,10 @@ private theorem integral_sup'_sub_le_add_add
     _ = _ := by
         rw [integral_add (f := fun ω ↦ A₁ ω + A₂ ω) (hA₁.add hA₂) hA₃, integral_add hA₁ hA₂]
 
-/-- **The chaining inequality.** Let `π₀` send every point of `T` to a centre in a set `C₀` of
-at most `N(ε)` points, at canonical distance at most `2 ε`. If the covering numbers are finite at
-every positive radius, the expected maximum over a finite family of the increments
-`X t − X (π₀ t)` is at most `12 J(ε)`. -/
+/-- *The chaining inequality.* Let {lean}`π₀` send every point of {lean}`T` to a centre in a set
+{lean}`C₀` of at most $`N(\varepsilon)` points, at canonical distance at most $`2 \varepsilon`. If
+the covering numbers are finite at every positive radius, the expected maximum over a finite family
+of the increments $`X(t) - X(\pi_0(t))` is at most $`12 J(\varepsilon)`. -/
 private theorem ofReal_integral_sup'_sub_centre_le_entropyIntegral [IsProbabilityMeasure P]
     (hf : IsSecondOrderField f P)
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
@@ -365,11 +377,13 @@ private theorem ofReal_integral_sup'_sub_centre_le_entropyIntegral [IsProbabilit
     _ = _ := by rw [← mul_assoc, add_comm]; norm_num
 
 
-/-- **Dudley's entropy bound** for the supremum of a process with sub-Gaussian increments: if every
-increment `X s − X t` is sub-Gaussian with variance proxy `d(s, t)²` for the canonical pseudometric
-`d` of a second-order field `f`, then for every point `c` and every finite nonempty `F ⊆ T`,
-`E max_{t ∈ F} (X t − X c) ≤ 12 ∫_0^{diam T / 2} H(ε)^{1/2} dε`, as an inequality in `ℝ≥0∞` with
-`H(ε) = log N(ε)` the metric entropy of `T` for `d`. -/
+/-- *Dudley's entropy bound* for the supremum of a process with sub-Gaussian increments: if every
+increment $`X s - X t` is sub-Gaussian with variance proxy $`d(s, t)^2` for the canonical
+pseudometric $`d` of a second-order field {lean}`f`, then for every point {lean}`c` and every finite
+nonempty $`F \subseteq T`,
+$`E \max_{t \in F} (X(t) - X(c)) \le 12 \int_0^{\operatorname{diam} T / 2} H(\varepsilon)^{1/2} \, d\varepsilon`,
+as an inequality in $`\mathbb{R}\ge0\infty` with $`H(\varepsilon) = \log N(\varepsilon)` the metric
+entropy of {lean}`T` for $`d`. -/
 theorem ofReal_integral_sup'_sub_le_entropyIntegral_of_hasSubgaussianMGF [IsProbabilityMeasure P]
     (hf : IsSecondOrderField f P)
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
@@ -401,8 +415,9 @@ theorem ofReal_integral_sup'_sub_le_entropyIntegral_of_hasSubgaussianMGF [IsProb
     rwa [ENNReal.ofReal_div_of_pos two_pos, ENNReal.ofReal_toReal hD.ne,
       ENNReal.ofReal_ofNat] at h
 
-/-- The expected maximum, over a finite set of pairs at canonical distance at most `δ`, of the
-increments of `X` between nearest centres of a minimal `δ`-cover is at most `6 J(δ)`. -/
+/-- The expected maximum, over a finite set of pairs at canonical distance at most {lean}`δ`, of the
+increments of {lean}`X` between nearest centres of a minimal {lean}`δ`-cover is at most
+$`6 J(\delta)`. -/
 private theorem ofReal_integral_sup'_sub_cover_le [IsProbabilityMeasure P]
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
     (hf : IsSecondOrderField f P) {δ : ℝ} (hδ : 0 < δ) {C₀ : Finset T}
@@ -438,12 +453,13 @@ private theorem ofReal_integral_sup'_sub_cover_le [IsProbabilityMeasure P]
         gcongr
         exact mul_ofReal_le_entropyIntegral le_rfl fun x hx ↦ sqrtEntropy_antitone hx.2
 
-/-- **Dudley's entropy bound** for the modulus of continuity of a process with sub-Gaussian
-increments: if every increment `X s − X t` is sub-Gaussian with variance proxy `d(s, t)²` for the
-canonical pseudometric `d` of a second-order field `f`, then for every `δ` and every finite
-nonempty set `F` of pairs at canonical distance at most `δ`,
-`E max_{(s, t) ∈ F} |X t − X s| ≤ 30 ∫_0^δ H(ε)^{1/2} dε`, as an inequality in `ℝ≥0∞` with
-`H(ε) = log N(ε)` the metric entropy of `T` for `d`. -/
+/-- *Dudley's entropy bound* for the modulus of continuity of a process with sub-Gaussian
+increments: if every increment $`X s - X t` is sub-Gaussian with variance proxy $`d(s, t)^2` for the
+canonical pseudometric $`d` of a second-order field {lean}`f`, then for every {lean}`δ` and every
+finite nonempty set {lean}`F` of pairs at canonical distance at most {lean}`δ`,
+$`E \max_{(s, t) \in F} |X(t) - X(s)| \le 30 \int_0^\delta H(\varepsilon)^{1/2} \, d\varepsilon`, as
+an inequality in $`\mathbb{R}\ge0\infty` with $`H(\varepsilon) = \log N(\varepsilon)` the metric
+entropy of {lean}`T` for $`d`. -/
 theorem ofReal_integral_sup'_abs_sub_le_entropyIntegral_of_hasSubgaussianMGF
     [IsProbabilityMeasure P] (hf : IsSecondOrderField f P)
     (hX : ∀ s t, HasSubgaussianMGF (fun ω ↦ X s ω - X t ω) (canonicalDist f P s t ^ 2).toNNReal P)
@@ -506,9 +522,9 @@ open TauCeti
 
 variable {Ω T : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f : T → Ω → ℝ}
 
-/-- An increment `f s − f t` of a Gaussian field whose values at `s` and `t` have the same mean is
-centred Gaussian with variance `d(s, t)²`, so it is sub-Gaussian with variance proxy the squared
-canonical distance. -/
+/-- An increment $`f s - f t` of a Gaussian field whose values at {lean}`s` and {lean}`t` have the
+same mean is centred Gaussian with variance $`d(s, t)^2`, so it is sub-Gaussian with variance proxy
+the squared canonical distance. -/
 theorem hasSubgaussianMGF_fun_sub (hf : IsGaussianProcess f P) {s t : T}
     (hst : P[f s] = P[f t]) :
     HasSubgaussianMGF (fun ω ↦ f s ω - f t ω) (canonicalDist f P s t ^ 2).toNNReal P := by
@@ -523,9 +539,11 @@ theorem hasSubgaussianMGF_fun_sub (hf : IsGaussianProcess f P) {s t : T}
   rw [hmean, hvar] at hlaw
   exact hlaw.hasSubgaussianMGF
 
-/-- **Dudley's entropy bound** for the supremum of a centred Gaussian field: for every finite
-nonempty `F ⊆ T`, `E max_F f ≤ 12 ∫_0^{diam T / 2} H(ε)^{1/2} dε`, as an inequality in `ℝ≥0∞`
-with `H(ε) = log N(ε)` the metric entropy of `T` for the canonical pseudometric. -/
+/-- *Dudley's entropy bound* for the supremum of a centred Gaussian field: for every finite nonempty
+$`F \subseteq T`,
+$`E \max_F f \le 12 \int_0^{\operatorname{diam} T / 2} H(\varepsilon)^{1/2} \, d\varepsilon`, as an
+inequality in $`\mathbb{R}\ge0\infty` with $`H(\varepsilon) = \log N(\varepsilon)` the metric
+entropy of {lean}`T` for the canonical pseudometric. -/
 theorem ofReal_integral_sup'_le_entropyIntegral (hf : IsGaussianProcess f P)
     (h0 : ∀ t, P[f t] = 0) {F : Finset T} (hF : F.Nonempty) :
     ENNReal.ofReal (∫ ω, F.sup' hF (fun t ↦ f t ω) ∂P) ≤
@@ -544,10 +562,12 @@ theorem ofReal_integral_sup'_le_entropyIntegral (hf : IsGaussianProcess f P)
   exact ofReal_integral_sup'_sub_le_entropyIntegral_of_hasSubgaussianMGF hf.isSecondOrderField hX
     hF c
 
-/-- **Dudley's entropy bound** for the modulus of continuity of a Gaussian field with constant
-mean: for every `δ` and every finite nonempty set `F` of pairs at canonical distance at most `δ`,
-`E max_{(s, t) ∈ F} |f t − f s| ≤ 30 ∫_0^δ H(ε)^{1/2} dε`, as an inequality in `ℝ≥0∞` with
-`H(ε) = log N(ε)` the metric entropy of `T` for the canonical pseudometric. -/
+/-- *Dudley's entropy bound* for the modulus of continuity of a Gaussian field with constant mean:
+for every {lean}`δ` and every finite nonempty set {lean}`F` of pairs at canonical distance at most
+{lean}`δ`,
+$`E \max_{(s, t) \in F} |f(t) - f(s)| \le 30 \int_0^\delta H(\varepsilon)^{1/2} \, d\varepsilon`, as
+an inequality in $`\mathbb{R}\ge0\infty` with $`H(\varepsilon) = \log N(\varepsilon)` the metric
+entropy of {lean}`T` for the canonical pseudometric. -/
 theorem ofReal_integral_sup'_abs_sub_le_entropyIntegral (hf : IsGaussianProcess f P)
     (hmean : ∀ s t, P[f s] = P[f t]) {δ : ℝ} {F : Finset (T × T)} (hF : F.Nonempty)
     (hFδ : ∀ p ∈ F, canonicalDist f P p.1 p.2 ≤ δ) :
@@ -563,13 +583,14 @@ namespace TauCeti
 
 open ProbabilityTheory
 
-/-- **Dudley's entropy bound**: there is an absolute constant `K > 0` such that, for every
-centred Gaussian field `f`, the expected maximum over every finite nonempty `F ⊆ T` is at most
-`K ∫_0^{diam T / 2} H(ε)^{1/2} dε`, and for every `δ > 0` the expected maximum of `|f t − f s|`
-over every finite nonempty set of pairs at canonical distance at most `δ` is at most
-`K ∫_0^δ H(ε)^{1/2} dε`. One may take `K = 30`
-(`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_le_entropyIntegral` and
-`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_abs_sub_le_entropyIntegral`). -/
+/-- *Dudley's entropy bound*: there is an absolute constant $`K > 0` such that, for every centred
+Gaussian field $`f`, the expected maximum over every finite nonempty $`F \subseteq T` is at most
+$`K \int_0^{\operatorname{diam} T / 2} H(\varepsilon)^{1/2} \, d\varepsilon`, and for every
+$`\delta > 0` the expected maximum of $`|f t - f s|` over every finite nonempty set of pairs at
+canonical distance at most $`\delta` is at most
+$`K \int_0^\delta H(\varepsilon)^{1/2} \, d\varepsilon`. One may take $`K = 30`
+({name}`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_le_entropyIntegral` and
+{name}`ProbabilityTheory.IsGaussianProcess.ofReal_integral_sup'_abs_sub_le_entropyIntegral`). -/
 theorem dudley_entropy_bound :
     ∃ K : ℝ, 0 < K ∧ ∀ (Ω T : Type*) [MeasurableSpace Ω] (P : Measure Ω)
       [IsProbabilityMeasure P] (f : T → Ω → ℝ), IsGaussianProcess f P → (∀ t, P[f t] = 0) →

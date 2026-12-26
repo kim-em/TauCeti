@@ -16,6 +16,8 @@ import TauCeti.Algebra.Star.BigOperators
 import TauCeti.Algebra.Star.Free
 import TauCeti.LinearAlgebra.FreeAlgebra
 
+set_option doc.verso true
+
 /-!
 # Braided reversal on Lusztig's half
 
@@ -24,13 +26,13 @@ product of the braiding units over pairs of positions. For a symmetric braiding,
 preserves the radical in both directions and descends to a linear equivalence of the half
 algebra. An adjoint identity relates the reversal to the pairing for the inverse braiding.
 
-The descended reversal `S` preserves each homogeneous word span. For homogeneous `x` and
-`y` of degrees `m` and `n` and a compatible bicharacter `ψ`, it satisfies
-`S (x * y) = ψ m n • (S y * S x)`.
+The descended reversal $`S` preserves each homogeneous word span. For homogeneous $`x` and
+$`y` of degrees $`m` and $`n` and a compatible bicharacter $`\psi`, it satisfies
+$`S(x \cdot y) = \psi(m, n) \cdot (S(y) \cdot S(x))`.
 
 For the braided antimultiplicative rule in a tensor algebra, see M. Graña and I. Heckenberger,
-*On a factorization of graded Hopf algebras using Lyndon words*, Remark 3.10.
-The pairing is that of G. Lusztig, *Introduction to Quantum Groups*, §1.2.
+_On a factorization of graded Hopf algebras using Lyndon words_, Remark 3.10.
+The pairing is that of G. Lusztig, _Introduction to Quantum Groups_, §1.2.
 -/
 
 public section

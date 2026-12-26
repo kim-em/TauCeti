@@ -20,63 +20,67 @@ import TauCeti.Probability.RandomMatrix.ColumnDistance.AlmostSure
 import TauCeti.Probability.RandomMatrix.Frobenius
 import TauCeti.Probability.RandomMatrix.LeastSingularValue.FiniteSecondMoment
 import Mathlib.Probability.Moments.CovarianceBilinDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The circular law for matrices with i.i.d. entries
 
-Let `ξ` be an infinite array of independent complex random variables with a common law `μ` of
-mean zero and `E |ξ|² = 1`, and let `Xₙ` be its top-left `n × n` corner. Almost surely the
-empirical eigenvalue measures of `Xₙ / √n` converge weakly to the circular law, the uniform
-probability measure on the unit disc (`ProbabilityTheory.iIndepFun.circular_law_ae`).
+Let $`\xi` be an infinite array of independent complex random variables with a common law $`\mu` of
+mean zero and $`E |\xi|^2 = 1`, and let $`X_n` be its top-left $`n \times n` corner. Almost surely
+the empirical eigenvalue measures of $`X_n / \sqrt{n}` converge weakly to the circular law, the
+uniform probability measure on the unit disc
+({forward}`ProbabilityTheory.iIndepFun.circular_law_ae`).
 
 The proof is Girko's hermitization,
-`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`, which needs three
-almost-sure inputs for the shifted matrices `Xₙ / √n - z`.
+{name}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`, which needs three
+almost-sure inputs for the shifted matrices $`X_n / \sqrt{n} - z`.
 
-* **Weak limits of singular values.** At every shift `z`, the singular-value measures converge to
+* *Weak limits of singular values.* At every shift $`z`, the singular-value measures converge to
   a deterministic law whose logarithmic integral is the logarithmic potential of the circular law
-  at `z` (`TauCeti.Probability.exists_ae_tendsto_singularValueMeasure_of_hasLaw`).
-* **Small singular values.** At every shift the logarithmic tails at zero of the singular-value
+  at $`z` ({name}`TauCeti.Probability.exists_ae_tendsto_singularValueMeasure_of_hasLaw`).
+* *Small singular values.* At every shift the logarithmic tails at zero of the singular-value
   measures vanish
-  (`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one`).
-  Tao and Vu's polynomial lower bound on the least singular value holds almost surely for all
-  large `n`, by
-  `exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul` in the
-  namespace `TauCeti.Probability`. After deleting the last `k` rows, for any
-  `k ≥ 2 ⌈(n + 1)^(7/8)⌉₊`, each remaining row is almost surely eventually at distance at least
-  of order `√(k / n)` from the span of the other remaining rows. Together these control the small
-  singular values
-  (`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries`).
-* **Large singular values.** The normalized squared Frobenius norms stay bounded.
+  ({forward}`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one`).
+  Tao and Vu's polynomial lower bound on the least singular value holds almost surely for all large
+  $`n`, by
+  {name (full := TauCeti.Probability.exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul)}`exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul`
+  in the namespace TauCeti.Probability. After deleting the last $`k` rows, for any
+  $`k \ge 2 \lceil(n + 1)^{7/8}\rceil_+`, each remaining row is almost surely eventually at distance
+  at least of order $`\sqrt{k / n}` from the span of the other remaining rows. Together these
+  control the small singular values
+  ({name}`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_addInvSqrtCardSmulEntries`).
+* *Large singular values.* The normalized squared Frobenius norms stay bounded.
 
-The first two inputs hold for matrices with i.i.d. entries however the matrices of different
-sizes are coupled, which gives the circular law for any such sequence with almost surely bounded
+The first two inputs hold for matrices with i.i.d. entries however the matrices of different sizes
+are coupled, which gives the circular law for any such sequence with almost surely bounded
 normalized Frobenius norms
-(`TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`). For the corners of one
-array the third input is the strong law of large numbers
-(`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq`). For matrices of different sizes
+({forward}`TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`). For the corners of
+one array the third input is the strong law of large numbers
+({name}`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq`). For matrices of different sizes
 coupled in another way, a finite second moment alone does not give it.
 
 ## Main results
 
-* `TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one`: almost
-  surely the logarithmic tails at zero of the singular-value measures of `Xₙ / √n - z` vanish,
-  for square matrices with i.i.d. entries of finite nonzero variance, coupled in any way across
-  sizes, and any fixed shift `z`.
-* `TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`: the almost-sure circular
-  law for square matrices with i.i.d. entries of mean zero and `E |ξ|² = 1`, coupled in any way
-  across sizes, whose squared Frobenius norms divided by the number of entries are almost surely
-  eventually bounded.
-* `ProbabilityTheory.iIndepFun.circular_law_ae`: the almost-sure circular law for the square
-  corners of an infinite array of i.i.d. entries of mean zero and `E |ξ|² = 1`.
+* {forward}`TauCeti.Probability.ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one`:
+  almost surely the logarithmic tails at zero of the singular-value measures of
+  $`X_n / \sqrt{n} - z` vanish, for square matrices with i.i.d. entries of finite nonzero variance,
+  coupled in any way across sizes, and any fixed shift $`z`.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalueMeasure_of_frobenius_le`: the almost-sure
+  circular law for square matrices with i.i.d. entries of mean zero and $`E |\xi|^2 = 1`, coupled in
+  any way across sizes, whose squared Frobenius norms divided by the number of entries are almost
+  surely eventually bounded.
+* {forward}`ProbabilityTheory.iIndepFun.circular_law_ae`: the almost-sure circular law for the
+  square corners of an infinite array of i.i.d. entries of mean zero and $`E |\xi|^2 = 1`.
 
 ## References
 
-* T. Tao, *Topics in random matrix theory*, Graduate Studies in Mathematics 132, AMS, 2012,
+* T. Tao, _Topics in random matrix theory_, Graduate Studies in Mathematics 132, AMS, 2012,
   Theorem 2.8.1.
-* T. Tao, V. Vu, and M. Krishnapur, *Random matrices: universality of ESDs and the circular law*,
+* T. Tao, V. Vu, and M. Krishnapur, _Random matrices: universality of ESDs and the circular law_,
   Ann. Probab. 38 (2010), Theorem 1.13, https://arxiv.org/abs/0807.4898.
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89,
   Theorem 2.2 and Lemma 4.3.
 -/
 
@@ -92,16 +96,17 @@ universe u
 variable {Ω : Type u} [MeasurableSpace Ω] {P : Measure Ω}
 
 open scoped Matrix.Norms.L2Operator in
-/-- **Logarithmic tails at zero for i.i.d. entries.** For every `n` let `X n` be an
-`(n + 1) × (n + 1)` random matrix with independent entries of a common law `μ` on `ℂ` of nonzero
-variance `∫ ‖w - ∫ w dμ‖² dμ`, all on one probability space, with any coupling between different
-sizes, and fix a shift `z`. Almost surely, for every `ε > 0` there is `a > 0` such that for all
-large `n` the integral of `-log x` over `0 < x < a` against the singular-value measure of
-`X n / √(n + 1) - z` is at most `ε`.
+/-- *Logarithmic tails at zero for i.i.d. entries.* For every $`n` let $`X(n)` be an
+$`(n + 1) \times (n + 1)` random matrix with independent entries of a common law {lean}`μ` on
+$`\mathbb{C}` of nonzero variance $`\int \|w - \int w \, d\mu\|^2 \, d\mu`, all on one probability
+space, with any coupling between different sizes, and fix a shift {lean}`z`. Almost surely, for
+every $`\varepsilon > 0` there is $`a > 0` such that for all large $`n` the integral of $`-\log x`
+over $`0 < x < a` against the singular-value measure of $`X n / \sqrt{n + 1} - z` is at most
+$`\varepsilon`.
 
 Tao and Vu's polynomial lower bound on the least singular value holds almost surely for all large
-`n`. Together with lower bounds, after deleting the last `k` rows for `k` at least of order
-`n ^ (7 / 8)`, on the distance from each remaining row to the span of the other remaining rows, it
+$`n`. Together with lower bounds, after deleting the last $`k` rows for $`k` at least of order
+$`n^{7 / 8}`, on the distance from each remaining row to the span of the other remaining rows, it
 controls the small singular values. -/
 theorem ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one {μ : Measure ℂ}
     {X : (n : ℕ) → Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
@@ -160,12 +165,12 @@ theorem ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one {μ : M
       using hω
 
 open scoped Matrix.Norms.Frobenius in
-/-- **The circular law for i.i.d. entries under bounded Frobenius norms.** For every `n` let
-`X n` be an `(n + 1) × (n + 1)` random matrix with independent entries of a common law `μ` on
-`ℂ` of mean zero and `E |ξ|² = 1`, all on one probability space, with any coupling between
-different sizes. If almost surely the squared Frobenius norms of `X n` divided by the number
-`(n + 1) ^ 2` of entries are bounded for all large `n`, then almost surely the empirical
-eigenvalue measures of `X n / √(n + 1)` converge weakly to the circular law. -/
+/-- *The circular law for i.i.d. entries under bounded Frobenius norms.* For every $`n` let $`X(n)`
+be an $`(n + 1) \times (n + 1)` random matrix with independent entries of a common law {lean}`μ` on
+$`\mathbb{C}` of mean zero and $`E |\xi|^2 = 1`, all on one probability space, with any coupling
+between different sizes. If almost surely the squared Frobenius norms of $`X(n)` divided by the
+number $`(n + 1)^2` of entries are bounded for all large $`n`, then almost surely the empirical
+eigenvalue measures of $`X n / \sqrt{n + 1}` converge weakly to the circular law. -/
 theorem ae_tendsto_eigenvalueMeasure_of_frobenius_le {μ : Measure ℂ}
     {X : (n : ℕ) → Ω → Matrix (Fin (n + 1)) (Fin (n + 1)) ℂ}
     (hind : ∀ n, iIndepFun (fun (ij : Fin (n + 1) × Fin (n + 1)) ω ↦ X n ω ij.1 ij.2) P)
@@ -206,10 +211,10 @@ theorem ae_tendsto_eigenvalueMeasure_of_frobenius_le {μ : Measure ℂ}
     exact ae_of_all _ fun z ↦ ae_log_tail_zero_singularValueMeasure_inv_sqrt_smul_sub_smul_one
       hind hX (by simp only [hmean, sub_zero, hvar, zero_lt_one]) z
 
-/-- **The circular law** (Tao–Vu–Krishnapur). Let `ξ` be an infinite array of independent
-complex random variables with a common law `μ` of mean zero and `E |ξ|² = 1`. Almost surely the
-empirical eigenvalue measures of the top-left `(n + 1) × (n + 1)` corners of `ξ`, divided by
-`√(n + 1)`, converge weakly to the circular law. -/
+/-- *The circular law* (Tao–Vu–Krishnapur). Let {lean}`ξ` be an infinite array of independent
+complex random variables with a common law {lean}`μ` of mean zero and $`E |\xi|^2 = 1`. Almost
+surely the empirical eigenvalue measures of the top-left $`(n + 1) \times (n + 1)` corners of
+{lean}`ξ`, divided by $`\sqrt{n + 1}`, converge weakly to the circular law. -/
 theorem _root_.ProbabilityTheory.iIndepFun.circular_law_ae {μ : Measure ℂ} {ξ : ℕ × ℕ → Ω → ℂ}
     (hind : iIndepFun ξ P) (hξ : ∀ ij, HasLaw (ξ ij) μ P) (hmean : ∫ w, w ∂μ = 0)
     (hvar : ∫ w, ‖w‖ ^ 2 ∂μ = 1) :

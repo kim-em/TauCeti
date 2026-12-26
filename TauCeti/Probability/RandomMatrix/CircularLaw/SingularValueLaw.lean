@@ -17,49 +17,54 @@ import TauCeti.Probability.RandomMatrix.CircularLaw.LogarithmicPotential
 import TauCeti.Probability.RandomMatrix.CircularLaw.PseudoVariance
 import TauCeti.Probability.RandomMatrix.CircularLaw.Replacement.AlmostSure
 import Mathlib.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure limits of shifted singular-value laws
 
-Let `X` be a `(k + 1) × (k + 1)` matrix of independent complex entries with a common law, and
-let `z ∈ ℂ`. The spectral measure of the Hermitian dilation `[[0, Y], [Yᴴ, 0]]` of
-`Y = X / √(k + 1) - z • 1` is the symmetrized empirical law of the singular values of `Y`, the
-input of Girko's hermitization for the circular law. This file proves that these measures
-converge weakly almost surely to a deterministic probability measure. Its resolvent transform at
-`iη`, `η > 0`, is `i` times `TauCeti.shiftedSingularValueResolventIm ‖z‖ η`, which determines it
-by `MeasureTheory.Measure.ext_of_resolventTransform_mul_I`.
+Let $`X` be a $`(k + 1) \times (k + 1)` matrix of independent complex entries with a common law, and
+let $`z \in \mathbb{C}`. The spectral measure of the Hermitian dilation
+$`\begin{pmatrix} 0 & Y \\ Y^{\mathsf{H}} & 0 \end{pmatrix}` of $`Y = X / \sqrt{k + 1} - z \cdot 1`
+is the symmetrized empirical law of the singular values of $`Y`, the input of Girko's hermitization
+for the circular law. This file proves that these measures converge weakly almost surely to a
+deterministic probability measure. Its resolvent transform at $`i\eta`, $`\eta > 0`, is $`i` times
+$`\operatorname{shiftedSingularValueResolventIm}(\|z\|, \eta)`, which determines it by
+{name}`MeasureTheory.Measure.ext_of_resolventTransform_mul_I`.
 
 For standard proper complex Gaussian entries, the almost-sure limits of the resolvent traces at
-fixed heights hold simultaneously on a countable dense set of heights. The uniform Lipschitz
-bound of resolvent transforms extends them to every positive height, and tightness together with
-analytic uniqueness gives a weak limit, the same for almost every sample. Gaussian interpolation
-(`ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar`)
-transfers this limit to complex Gaussian entries of variance `1` and any pseudo-variance `E w²`.
+fixed heights hold simultaneously on a countable dense set of heights. The uniform Lipschitz bound
+of resolvent transforms extends them to every positive height, and tightness together with analytic
+uniqueness gives a weak limit, the same for almost every sample. Gaussian interpolation
+({name (full := TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar)}`ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar`)
+transfers this limit to complex Gaussian entries of variance $`1` and any pseudo-variance $`E w^2`.
 The replacement theorem
-`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar` then
-transfers it to every entry law with mean `0` and `E |w|² = 1`, through the Gaussian law with the
-same pseudo-variance.
+{name (full := TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar)}`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar`
+then transfers it to every entry law with mean $`0` and $`E |w|^2 = 1`, through the Gaussian law
+with the same pseudo-variance.
 
-The logarithmic integral of the limit is the logarithmic potential of the circular law at `z`,
-by `TauCeti.integrable_log_and_integral_log_eq_logarithmicPotential_circularLaw`. Taking absolute
-values in the dilation spectrum gives the singular-value measures of `Y` themselves, so their
+The logarithmic integral of the limit is the logarithmic potential of the circular law at $`z`, by
+{name}`TauCeti.integrable_log_and_integral_log_eq_logarithmicPotential_circularLaw`. Taking absolute
+values in the dilation spectrum gives the singular-value measures of $`Y` themselves, so their
 almost-sure weak limit has an integrable logarithm whose integral is that potential. This is the
 singular-value input of Girko's hermitization lemma
-`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`.
+{name (scope := "TauCeti.Analysis.Matrix.SpectralMeasure.Hermitization")}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_ae_tendsto_singularValueMeasure`.
 
 ## Main results
 
-* `exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_properComplexGaussianScalar`:
+* {forward (full := TauCeti.Probability.exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_properComplexGaussianScalar)}`exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_properComplexGaussianScalar`:
   the almost-sure weak limit for standard proper complex Gaussian entries.
-* `exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw`: the same limit for i.i.d. entries
-  of mean `0` and variance `E |w|² = 1`, with any pseudo-variance `E w²`.
-* `exists_ae_tendsto_singularValueMeasure_of_hasLaw`: for these entries, the almost-sure weak
-  limit of the singular-value measures of `Y`, with logarithmic integral equal to the logarithmic
-  potential of the circular law at `z`.
+* {forward (full := TauCeti.Probability.exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw)}`exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw`:
+  the same limit for i.i.d. entries of mean $`0` and variance $`E |w|^2 = 1`, with any
+  pseudo-variance $`E w^2`.
+* {forward (full := TauCeti.Probability.exists_ae_tendsto_singularValueMeasure_of_hasLaw)}`exists_ae_tendsto_singularValueMeasure_of_hasLaw`:
+  for these entries, the almost-sure weak limit of the singular-value measures of $`Y`, with
+  logarithmic integral equal to the logarithmic potential of the circular law at $`z`.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §4.5,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §4.5,
   proof of Corollary 4.10, and §5.1.
 -/
 
@@ -73,10 +78,10 @@ open scoped Topology
 namespace TauCeti.Probability
 
 /-- Along arrays of independent standard proper complex Gaussian entries, scaled by
-`1 / √(k + 1)` and shifted by `-z • 1` as in `Matrix.addInvSqrtCardSmulEntries`, the spectral
-measures of the Hermitian dilations converge weakly almost surely to a deterministic probability
-measure. Its resolvent transform at `iη`, `η > 0`, is `i` times
-`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`. The arrays of different sizes may be
+$`1 / \sqrt{k + 1}` and shifted by $`-z \cdot 1` as in {name}`Matrix.addInvSqrtCardSmulEntries`, the
+spectral measures of the Hermitian dilations converge weakly almost surely to a deterministic
+probability measure. Its resolvent transform at $`i\eta`, $`\eta > 0`, is $`i` times
+$`\operatorname{shiftedSingularValueResolventIm}(\|z\|, \eta)`. The arrays of different sizes may be
 dependent. -/
 theorem exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_properComplexGaussianScalar
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
@@ -128,12 +133,12 @@ theorem exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_properComplexGaus
   rwa [ProbabilityMeasure.toMeasure_injective (Measure.ext_of_resolventTransform_mul_I
     fun η hη ↦ (hρ η hη).trans (hμρ η hη).symm)]
 
-/-- Let the entries of each array be independent with a common law `μ` of mean `0` and
-`E |w|² = 1`; the pseudo-variance `E w²` is arbitrary. Scaled by `1 / √(k + 1)` and shifted by
-`-z • 1` as in `Matrix.addInvSqrtCardSmulEntries`, the spectral measures of the Hermitian
-dilations converge weakly almost surely to the deterministic Gaussian limit: the probability
-measure whose resolvent transform at `iη`, `η > 0`, is `i` times
-`TauCeti.shiftedSingularValueResolventIm ‖z‖ η`. The arrays of different sizes may be
+/-- Let the entries of each array be independent with a common law {lean}`μ` of mean $`0` and
+$`E |w|^2 = 1`; the pseudo-variance $`E w^2` is arbitrary. Scaled by $`1 / \sqrt{k + 1}` and shifted
+by $`-z \cdot 1` as in {name}`Matrix.addInvSqrtCardSmulEntries`, the spectral measures of the
+Hermitian dilations converge weakly almost surely to the deterministic Gaussian limit: the
+probability measure whose resolvent transform at $`i\eta`, $`\eta > 0`, is $`i` times
+$`\operatorname{shiftedSingularValueResolventIm}(\|z\|, \eta)`. The arrays of different sizes may be
 dependent. -/
 theorem exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {μ : Measure ℂ} [IsProbabilityMeasure μ]
@@ -170,12 +175,12 @@ theorem exists_ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw
   exact ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar
     hσ hW hY (fun k ↦ -(z • 1)) hlim
 
-/-- Let the entries of each array be independent with a common law `μ` of mean `0` and
-`E |w|² = 1`; the pseudo-variance `E w²` is arbitrary. Scaled by `1 / √(k + 1)` and shifted by
-`-z • 1` as in `Matrix.addInvSqrtCardSmulEntries`, the singular-value measures converge weakly
-almost surely to a deterministic probability measure with integrable logarithm, whose
-logarithmic integral is the logarithmic potential of the circular law at `z`. The arrays of
-different sizes may be dependent. -/
+/-- Let the entries of each array be independent with a common law {lean}`μ` of mean $`0` and
+$`E |w|^2 = 1`; the pseudo-variance $`E w^2` is arbitrary. Scaled by $`1 / \sqrt{k + 1}` and shifted
+by $`-z \cdot 1` as in {name}`Matrix.addInvSqrtCardSmulEntries`, the singular-value measures
+converge weakly almost surely to a deterministic probability measure with integrable logarithm,
+whose logarithmic integral is the logarithmic potential of the circular law at {lean}`z`. The arrays
+of different sizes may be dependent. -/
 theorem exists_ae_tendsto_singularValueMeasure_of_hasLaw
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {μ : Measure ℂ} [IsProbabilityMeasure μ]
     {X : (k : ℕ) → Ω → (Fin (k + 1) × Fin (k + 1) → ℂ)}

@@ -10,18 +10,20 @@ public import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 
 import TauCeti.MeasureTheory.Measure.Real
 
+set_option doc.verso true
+
 /-!
 # Invertibility on incompressible vectors via column distances
 
 If a linear combination with incompressible unit coefficients is small, many columns are close
 to the spans of the remaining columns. The bad-event measure is bounded by the sum of the
-column-distance measures divided by `k + 1`. When `k` is proportional to the number of columns,
+column-distance measures divided by $`k + 1`. When $`k` is proportional to the number of columns,
 this avoids the column-count factor of a union bound. The columns may be dependent and need
 not have the same law.
 
 We work with finite families in a seminormed space, so the result applies to rectangular real or
-complex matrices. The threshold is `ε ρ / √n` for the unnormalized matrix, where
-`n = Fintype.card ι` is the number of columns.
+complex matrices. The threshold is $`\varepsilon \rho / \sqrt{n}` for the unnormalized matrix, where
+{lean}`∀ (ι : Type) [Fintype ι] (n : ℕ), n = Fintype.card ι → True` is the number of columns.
 
 ## References
 
@@ -41,9 +43,9 @@ variable {𝕜 E ι : Type*} [RCLike 𝕜] [SeminormedAddCommGroup E] [NormedSpa
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **Invertibility via distance.** The outer measure of a small linear combination with
+/-- *Invertibility via distance.* The outer measure of a small linear combination with
 incompressible unit coefficients is bounded by the sum of the column-distance outer measures
-divided by `k + 1`. No measurability or finiteness assumptions are needed. -/
+divided by $`k + 1`. No measurability or finiteness assumptions are needed. -/
 theorem measure_exists_isIncompressibleVector_norm_sum_lt_le
     {k : ℕ} {ρ a ε : ℝ} (hρ : 0 ≤ ρ) (ha : 0 ≤ a)
     (haρ : (Fintype.card ι : ℝ) * a ^ 2 ≤ ρ ^ 2) (v : Ω → ι → E) :
@@ -56,7 +58,7 @@ theorem measure_exists_isIncompressibleVector_norm_sum_lt_le
   rintro ω ⟨x, hx, hsmall⟩
   exact hx.lt_card_filter_infDist_span_range_ne hρ ha haρ (v ω) hsmall
 
-/-- The `ε ρ / √n` outer-measure bound, also valid for an empty column type. -/
+/-- The $`\varepsilon \rho / \sqrt{n}` outer-measure bound, also valid for an empty column type. -/
 theorem measure_exists_isIncompressibleVector_norm_sum_lt_div_sqrt_mul_le
     {k : ℕ} {ρ ε : ℝ} (hρ : 0 ≤ ρ) (v : Ω → ι → E) :
     P {ω | ∃ x : EuclideanSpace 𝕜 ι, IsIncompressibleVector k ρ x ∧
@@ -94,7 +96,7 @@ theorem measure_exists_isIncompressibleVector_norm_toEuclideanLin_lt_le
 variable [IsFiniteMeasure P]
 
 /-- The real-valued finite-measure form of invertibility via distance. The bad-event measure
-is bounded by the sum of the column-distance measures divided by `k + 1`. -/
+is bounded by the sum of the column-distance measures divided by $`k + 1`. -/
 theorem measureReal_exists_isIncompressibleVector_norm_sum_lt_le
     {k : ℕ} {ρ a ε : ℝ} (hρ : 0 ≤ ρ) (ha : 0 ≤ a)
     (haρ : (Fintype.card ι : ℝ) * a ^ 2 ≤ ρ ^ 2) (v : Ω → ι → E) :
@@ -108,8 +110,8 @@ theorem measureReal_exists_isIncompressibleVector_norm_sum_lt_le
     (measure_exists_isIncompressibleVector_norm_sum_lt_le
       (𝕜 := 𝕜) (k := k) (ε := ε) hρ ha haρ v)
 
-/-- The real-valued `ε ρ / √n` bound, valid also for an empty column type. In that case there
-are no unit coefficient vectors and both sides vanish. -/
+/-- The real-valued $`\varepsilon \rho / \sqrt{n}` bound, valid also for an empty column type. In
+that case there are no unit coefficient vectors and both sides vanish. -/
 theorem measureReal_exists_isIncompressibleVector_norm_sum_lt_div_sqrt_mul_le
     {k : ℕ} {ρ ε : ℝ} (hρ : 0 ≤ ρ) (v : Ω → ι → E) :
     P.real {ω | ∃ x : EuclideanSpace 𝕜 ι, IsIncompressibleVector k ρ x ∧
@@ -123,7 +125,8 @@ theorem measureReal_exists_isIncompressibleVector_norm_sum_lt_div_sqrt_mul_le
       (𝕜 := 𝕜) (k := k) (ε := ε) hρ v)
 
 /-- The real-valued matrix bound for rectangular real or complex matrices. The distances are
-Euclidean distances between columns and the spans of the other columns; `A` is unnormalized. -/
+Euclidean distances between columns and the spans of the other columns; {lean}`A` is unnormalized.
+-/
 theorem measureReal_exists_isIncompressibleVector_norm_toEuclideanLin_lt_le
     {κ : Type*} [Fintype κ] [DecidableEq ι]
     {k : ℕ} {ρ ε : ℝ} (hρ : 0 ≤ ρ) (A : Ω → Matrix κ ι 𝕜) :

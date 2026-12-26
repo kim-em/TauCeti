@@ -11,23 +11,26 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Quotient
 
 import Mathlib.LinearAlgebra.Quotient.Bilinear
 import TauCeti.Algebra.FreeAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The half quantum algebra
 
-For a symmetric matrix `χ` over a commutative ring, `Half χ hχ` is the free algebra on the
-simple generators modulo the radical of `freePairing χ`. Its pairing is symmetric and
-nondegenerate, and its left and right skew derivatives descend from the free algebra.
-The construction works over arbitrary commutative coefficient rings and symmetric parameter
-matrices.
+For a symmetric matrix $`\chi` over a commutative ring, $`\operatorname{Half}(\chi, h\chi)` is the
+free algebra on the simple generators modulo the radical of $`\operatorname{freePairing}(\chi)`. Its
+pairing is symmetric and nondegenerate, and its left and right skew derivatives descend from the
+free algebra. The construction works over arbitrary commutative coefficient rings and symmetric
+parameter matrices.
 
-The normalization is that of `freePairing`: the simple generators have pairing one with
-themselves. The symmetry proof is a parameter of the quotient so that its two-sided ideal
-instance is available to callers. The caller's `DecidableEq I` is retained throughout.
+The normalization is that of {name}`TauCeti.freePairing`: the simple generators have pairing one
+with themselves. The symmetry proof is a parameter of the quotient so that its two-sided ideal
+instance is available to callers. The caller's {forward_lean}`DecidableEq I` is retained throughout.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Birkhäuser, 1993, §1.2.
+* G. Lusztig, _Introduction to Quantum Groups_, Birkhäuser, 1993, §1.2.
 * I. Heckenberger, *Lusztig isomorphisms for Drinfel'd doubles of bosonizations of Nichols
   algebras*, Journal of Algebra 323 (2010), 2130–2182, for skew derivatives.
 -/

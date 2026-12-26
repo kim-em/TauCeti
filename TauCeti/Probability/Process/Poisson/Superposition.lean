@@ -8,30 +8,40 @@ module
 public import TauCeti.Probability.Process.Poisson.Filtered
 import TauCeti.Probability.Independence.Filtration
 import TauCeti.Probability.Process.Filtration.Natural
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Superposition of Poisson processes relative to filtrations
 
-The sum of two Poisson processes of rates `α` and `β`, relative to independent filtrations `ℱ`
-and `𝒢`, is a Poisson process of rate `α + β` relative to the join `ℱ ⊔ 𝒢`
-(`IsFilteredPoissonProcess.add`). The join records the histories of both summands, so this is
-stronger than the Poisson property of the sum for its own natural filtration, which follows by
-`IsFilteredPoissonProcess.natural`. For processes given without filtrations, independence of the
-two whole paths suffices, and the join is that of the two natural filtrations
-(`IsFilteredPoissonProcess.add_of_indepFun`). Finite sums of Poisson processes relative to
-independent filtrations are treated in `IsFilteredPoissonProcess.finsetSum`.
+The sum of two Poisson processes of rates $`\alpha` and $`\beta`, relative to independent
+filtrations $`\mathcal{F}` and $`\mathcal{G}`, is a Poisson process of rate $`\alpha + \beta`
+relative to the join $`\mathcal{F} \sqcup \mathcal{G}`
+({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.add)}`IsFilteredPoissonProcess.add`).
+The join records the histories of both summands, so this is stronger than the Poisson property of
+the sum for its own natural filtration, which follows by
+{name (full := TauCeti.Probability.IsFilteredPoissonProcess.natural)}`IsFilteredPoissonProcess.natural`.
+For processes given without filtrations, independence of the two whole paths suffices, and the join
+is that of the two natural filtrations
+({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.add_of_indepFun)}`IsFilteredPoissonProcess.add_of_indepFun`).
+Finite sums of Poisson processes relative to independent filtrations are treated in
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.finsetSum)}`IsFilteredPoissonProcess.finsetSum`.
 
 No path regularity is assumed, and zero rates are allowed.
 
 ## Main declarations
 
-* `IsFilteredPoissonProcess.add`, `add_of_indepFun`, `finsetSum`: superposition.
+* {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.add)}`IsFilteredPoissonProcess.add`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.add_of_indepFun)}`add_of_indepFun`,
+  {forward (full := TauCeti.Probability.IsFilteredPoissonProcess.finsetSum)}`finsetSum`:
+  superposition.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Theorem 3.3.
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3.
 -/
 
@@ -45,9 +55,9 @@ namespace TauCeti.Probability.IsFilteredPoissonProcess
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ 𝒢 : Filtration ℝ≥0 mΩ} {α β : ℝ≥0}
   {M N : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
 
-/-- **Superposition of Poisson processes.** If `M` and `N` are Poisson processes of rates `α` and
-`β` relative to independent filtrations `ℱ` and `𝒢`, then `M + N` is a Poisson process of rate
-`α + β` relative to `ℱ ⊔ 𝒢`. -/
+/-- *Superposition of Poisson processes.* If {lean}`M` and {lean}`N` are Poisson processes of rates
+{lean}`α` and {lean}`β` relative to independent filtrations {lean}`ℱ` and {lean}`𝒢`, then $`M + N`
+is a Poisson process of rate $`\alpha + \beta` relative to $`\mathcal{F} \sqcup \mathcal{G}`. -/
 theorem add (hM : IsFilteredPoissonProcess ℱ α M P) (hN : IsFilteredPoissonProcess 𝒢 β N P)
     (hind : Indep (⨆ t, ℱ t) (⨆ t, 𝒢 t) P) :
     IsFilteredPoissonProcess (ℱ ⊔ 𝒢) (α + β) (M + N) P where
@@ -67,9 +77,10 @@ theorem add (hM : IsFilteredPoissonProcess ℱ α M P) (hN : IsFilteredPoissonPr
     have := hM.isProbabilityMeasure
     hM.adapted.indep_comap_add_sub_add_sup hN.adapted hind (hM.indep_sub hst) (hN.indep_sub hst)
 
-/-- **Superposition of independent Poisson processes.** If `M` and `N` are Poisson processes of
-rates `α` and `β`, relative to any filtrations, and their whole paths are independent, then `M + N`
-is a Poisson process of rate `α + β` relative to the joint history of `M` and `N`. -/
+/-- *Superposition of independent Poisson processes.* If {lean}`M` and {lean}`N` are Poisson
+processes of rates {lean}`α` and {lean}`β`, relative to any filtrations, and their whole paths are
+independent, then $`M + N` is a Poisson process of rate $`\alpha + \beta` relative to the joint
+history of {lean}`M` and {lean}`N`. -/
 theorem add_of_indepFun (hM : IsFilteredPoissonProcess ℱ α M P)
     (hN : IsFilteredPoissonProcess 𝒢 β N P)
     (hMN : IndepFun (fun ω t ↦ M t ω) (fun ω t ↦ N t ω) P)
@@ -79,9 +90,10 @@ theorem add_of_indepFun (hM : IsFilteredPoissonProcess ℱ α M P)
   (hM.natural hMm).add (hN.natural hNm) <| by
     rwa [Filtration.iSup_natural_eq_comap, Filtration.iSup_natural_eq_comap, ← IndepFun_iff_Indep]
 
-/-- **Superposition of finitely many Poisson processes.** If the processes `N i` are Poisson of
-rates `α i` relative to independent filtrations `ℱ i`, then `∑ i ∈ s, N i` is a Poisson process of
-rate `∑ i ∈ s, α i` relative to the join of the filtrations `ℱ i` over `i ∈ s`. -/
+/-- *Superposition of finitely many Poisson processes.* If the processes $`N_i` are Poisson of rates
+$`\alpha i` relative to independent filtrations $`\mathcal{F} i`, then {lean}`∑ i ∈ s, N i` is a
+Poisson process of rate {lean}`∑ i ∈ s, α i` relative to the join of the filtrations
+$`\mathcal{F} i` over $`i \in s`. -/
 theorem finsetSum {ι : Type*} {ℱ : ι → Filtration ℝ≥0 mΩ} {α : ι → ℝ≥0} {N : ι → ℝ≥0 → Ω → ℝ}
     [IsProbabilityMeasure P] (s : Finset ι)
     (hN : ∀ i ∈ s, IsFilteredPoissonProcess (ℱ i) (α i) (N i) P)

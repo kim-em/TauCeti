@@ -10,23 +10,25 @@ public import Mathlib.MeasureTheory.Measure.ProbabilityMeasure
 import TauCeti.MeasureTheory.Measure.ProductKernel
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Mixtures of i.i.d. path laws
 
-The de Finetti barycenter of a measure `π` on `ProbabilityMeasure α` is the path-space measure
-`∫ P^{⊗ℕ} dπ(P)`. This construction needs only a measurable state space and an arbitrary mixing
-measure. It is useful independently of any representation theorem: draw a probability measure,
-then draw an i.i.d. path from it.
+The de Finetti barycenter of a measure $`\pi` on $`\operatorname{ProbabilityMeasure}(\alpha)` is the
+path-space measure $`\int P^{\otimes \mathbb{N}} \, d\pi(P)`. This construction needs only a
+measurable state space and an arbitrary mixing measure. It is useful independently of any
+representation theorem: draw a probability measure, then draw an i.i.d. path from it.
 
 This file supplies evaluation on measurable events, the point-mass and zero cases, the total mass
 and preservation of finite and probability measures, additivity and homogeneity in the mixing
 measure, measurability in the mixing measure, and compatibility with coordinatewise measurable
 pushforwards. The symmetry and uniqueness properties of the mixture belong in
-`TauCeti.Probability.DeFinetti.Barycenter`.
+{module -checked}`TauCeti.Probability.DeFinetti.Barycenter`.
 
 ## References
 
-* Olav Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005,
+* Olav Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005,
   Chapter 1, Theorem 1.1.
 -/
 
@@ -42,29 +44,30 @@ namespace MeasureTheory.Measure
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- The **de Finetti barycenter** of a mixing law `π` on `ProbabilityMeasure α`: the measure
-`∫ P^{⊗ℕ} dπ(P)` on `ℕ → α` mixing the countable powers against `π`. For `π` a probability
-measure this is the law of a sequence drawn i.i.d. from a `π`-random probability measure. -/
+/-- The *de Finetti barycenter* of a mixing law {lean}`π` on {lean}`ProbabilityMeasure α`: the
+measure $`\int P^{\otimes \mathbb{N}} \, d\pi(P)` on $`\mathbb{N} \to \alpha` mixing the countable
+powers against {lean}`π`. For {lean}`π` a probability measure this is the law of a sequence drawn
+i.i.d. from a {lean}`π`-random probability measure. -/
 def deFinettiBarycenter (π : Measure (ProbabilityMeasure α)) : Measure (ℕ → α) :=
   π.bind fun P => Measure.infinitePi fun _ : ℕ => (P : Measure α)
 
-/-- The barycenter unfolded as a `Measure.bind` against the countable-power kernel. This is the
-form used to evaluate mixtures and to compare their finite-dimensional marginals. -/
+/-- The barycenter unfolded as a {name}`Measure.bind` against the countable-power kernel. This is
+the form used to evaluate mixtures and to compare their finite-dimensional marginals. -/
 theorem deFinettiBarycenter_def (π : Measure (ProbabilityMeasure α)) :
     deFinettiBarycenter π = π.bind fun P => Measure.infinitePi fun _ : ℕ => (P : Measure α) :=
   (rfl)
 
-/-- The barycenter as the `Measure.join` of the pushforward of the mixing measure along
-`P ↦ P^{⊗ℕ}`: the mixture representation read as a barycenter of measures on `ℕ → α` rather than
-of measures on `α`. For `π` a probability measure this pushforward is the law of `P^{⊗ℕ}` under a
-`π`-random `P`. -/
+/-- The barycenter as the {name}`Measure.join` of the pushforward of the mixing measure along
+$`P \mapsto P^{\otimes\mathbb{N}}`: the mixture representation read as a barycenter of measures on
+$`\mathbb{N} \to \alpha` rather than of measures on {lean}`α`. For {lean}`π` a probability measure
+this pushforward is the law of $`P^{\otimes\mathbb{N}}` under a {lean}`π`-random $`P`. -/
 theorem deFinettiBarycenter_eq_join_map (π : Measure (ProbabilityMeasure α)) :
     deFinettiBarycenter π =
       (π.map fun P : ProbabilityMeasure α =>
         Measure.infinitePi fun _ : ℕ => (P : Measure α)).join :=
   (rfl)
 
-/-- Evaluation of a barycenter on a measurable set: the `π`-average of the countable-power
+/-- Evaluation of a barycenter on a measurable set: the {lean}`π`-average of the countable-power
 masses. -/
 theorem deFinettiBarycenter_apply (π : Measure (ProbabilityMeasure α)) {s : Set (ℕ → α)}
     (hs : MeasurableSet s) :
@@ -79,7 +82,7 @@ theorem deFinettiBarycenter_dirac (P : ProbabilityMeasure α) :
   Measure.dirac_bind TauCeti.MeasureTheory.measurable_infinitePi_const P
 
 /-- The barycenter of a probability mixing law is a probability measure: every countable power of
-a probability measure is one, so the mixture keeps the total mass of `π`. -/
+a probability measure is one, so the mixture keeps the total mass of {lean}`π`. -/
 instance isProbabilityMeasure_deFinettiBarycenter (π : Measure (ProbabilityMeasure α))
     [IsProbabilityMeasure π] : IsProbabilityMeasure (deFinettiBarycenter π) :=
   isProbabilityMeasure_bind TauCeti.MeasureTheory.measurable_infinitePi_const.aemeasurable
@@ -111,12 +114,12 @@ theorem isFiniteMeasure_deFinettiBarycenter_iff (π : Measure (ProbabilityMeasur
   ⟨fun h => ⟨by rw [← deFinettiBarycenter_univ]; exact h.measure_univ_lt_top⟩,
     fun _ => inferInstance⟩
 
-/-- **The zero mixing law has the zero barycenter.** -/
+/-- *The zero mixing law has the zero barycenter.* -/
 @[simp]
 theorem deFinettiBarycenter_zero : deFinettiBarycenter (0 : Measure (ProbabilityMeasure α)) = 0 :=
   Measure.bind_zero_left _
 
-/-- **The barycenter is additive in the mixing law.** -/
+/-- *The barycenter is additive in the mixing law.* -/
 @[simp]
 theorem deFinettiBarycenter_add (π₁ π₂ : Measure (ProbabilityMeasure α)) :
     deFinettiBarycenter (π₁ + π₂) = deFinettiBarycenter π₁ + deFinettiBarycenter π₂ := by
@@ -126,23 +129,24 @@ theorem deFinettiBarycenter_add (π₁ π₂ : Measure (ProbabilityMeasure α)) 
     Measure.sum_bool]
   rfl
 
-/-- **The barycenter is homogeneous in the mixing law.** -/
+/-- *The barycenter is homogeneous in the mixing law.* -/
 @[simp]
 theorem deFinettiBarycenter_smul (c : ℝ≥0∞) (π : Measure (ProbabilityMeasure α)) :
     deFinettiBarycenter (c • π) = c • deFinettiBarycenter π :=
   Measure.bind_smul c π TauCeti.MeasureTheory.measurable_infinitePi_const.aemeasurable
 
-/-- **The barycenter is measurable in the mixing law**, for the Giry measurable spaces: it is the
-Giry bind with the measurable power kernel `P ↦ P^{⊗ℕ}`. -/
+/-- *The barycenter is measurable in the mixing law*, for the Giry measurable spaces: it is the
+Giry bind with the measurable power kernel $`P \mapsto P^{\otimes\mathbb{N}}`. -/
 @[fun_prop]
 theorem measurable_deFinettiBarycenter :
     Measurable (deFinettiBarycenter : Measure (ProbabilityMeasure α) → Measure (ℕ → α)) :=
   Measure.measurable_bind' TauCeti.MeasureTheory.measurable_infinitePi_const
 
-/-- **The barycenter is natural in the state space.** Pushing every coordinate of a barycenter
-forward by a measurable `f : α → β` gives the barycenter of the mixing law pushed forward by
-`P ↦ P.map f`: drawing `P` from `π` and then an i.i.d. `P`-sequence, and afterwards applying `f`
-to each term, is the same as drawing `P.map f` and then an i.i.d. sequence from it. -/
+/-- *The barycenter is natural in the state space.* Pushing every coordinate of a barycenter forward
+by a measurable $`f : \alpha \to \beta` gives the barycenter of the mixing law pushed forward by
+{lean}`fun P : ProbabilityMeasure α ↦ P.map f`: drawing $`P` from {lean}`π` and then an i.i.d.
+$`P`-sequence, and afterwards applying {lean}`f` to each term, is the same as drawing
+{name}`MeasureTheory.ProbabilityMeasure.map` of $`P` by $`f` and then an i.i.d. sequence from it. -/
 theorem map_pi_deFinettiBarycenter {β : Type*} [MeasurableSpace β]
     (π : Measure (ProbabilityMeasure α)) {f : α → β} (hf : Measurable f) :
     (deFinettiBarycenter π).map (fun x i => f (x i))

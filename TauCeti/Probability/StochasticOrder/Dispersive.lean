@@ -8,33 +8,38 @@ module
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import TauCeti.Probability.Quantile
 import TauCeti.Probability.Quantile.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The dispersive and star orders
 
-For a measure `μ` on `ℝ` write `Q_μ = μ.quantile` for its lower quantile function. This file
-defines two orders through the quantile functions at interior levels `0 < u ≤ v < 1`:
+For a measure $`\mu` on $`\mathbb{R}` write $`Q_\mu = \operatorname{quantile}(\mu)` for its lower
+quantile function. This file defines two orders through the quantile functions at interior levels
+$`0 < u \le v < 1`:
 
-* `TauCeti.DispersiveLE μ ν`: `Q_μ(v) - Q_μ(u) ≤ Q_ν(v) - Q_ν(u)`, that is `Q_ν - Q_μ` is
-  nondecreasing on `(0, 1)` (Shaked–Shanthikumar, (3.B.1), p. 148);
-* `TauCeti.StarOrderLE μ ν`: `Q_ν(u) Q_μ(v) ≤ Q_ν(v) Q_μ(u)`, that is `Q_ν / Q_μ` is nondecreasing
-  on `(0, 1)`, for laws carried by `(0, ∞)` (Shaked–Shanthikumar, (4.B.1), p. 214).
+* {forward_lean}`TauCeti.DispersiveLE μ ν`: $`Q_{\mu}(v) - Q_{\mu}(u) \le Q_{\nu}(v) - Q_{\nu}(u)`,
+  that is $`Q_{\nu} - Q_{\mu}` is nondecreasing on $`(0, 1)` (Shaked–Shanthikumar, (3.B.1), p. 148);
+* {forward_lean}`TauCeti.StarOrderLE μ ν`: $`Q_{\nu}(u) Q_{\mu}(v) \le Q_{\nu}(v) Q_{\mu}(u)`, that
+  is $`Q_{\nu} / Q_{\mu}` is nondecreasing on $`(0, 1)`, for laws carried by $`(0, \infty)`
+  (Shaked–Shanthikumar, (4.B.1), p. 214).
 
 Shaked–Shanthikumar use the right-continuous inverse; the lower quantile gives the same orders,
 since the two inverses differ only at countably many levels and both are monotone.
 
 ## Main results
 
-* `TauCeti.DispersiveLE.cdf_le_of_tendsto_quantile`: laws in the dispersive order whose quantile
-  functions have the same finite limit at `0+` are in the usual stochastic order
+* {forward}`TauCeti.DispersiveLE.cdf_le_of_tendsto_quantile`: laws in the dispersive order whose
+  quantile functions have the same finite limit at $`0+` are in the usual stochastic order
   (Shaked–Shanthikumar, Theorem 3.B.13(a), p. 154).
-* `TauCeti.starOrderLE_iff_dispersiveLE_map_log`: for probability laws carried by `(0, ∞)`, the
-  star order is the dispersive order of the laws of the logarithms (Shaked–Shanthikumar,
-  Theorem 4.B.1, p. 214).
+* {forward}`TauCeti.starOrderLE_iff_dispersiveLE_map_log`: for probability laws carried by
+  $`(0, \infty)`, the star order is the dispersive order of the laws of the logarithms
+  (Shaked–Shanthikumar, Theorem 4.B.1, p. 214).
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, §§ 3.B and 4.B.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, §§ 3.B and 4.B.
 -/
 
 public section
@@ -43,14 +48,15 @@ open MeasureTheory ProbabilityTheory Set Filter Topology
 
 namespace TauCeti
 
-/-- The dispersive order `μ ≤disp ν`: every spread between two interior quantiles of `μ` is at
-most the corresponding spread of `ν`. -/
+/-- The dispersive order $`\mu \le\operatorname{disp}(\nu)`: every spread between two interior
+quantiles of {lean}`μ` is at most the corresponding spread of {lean}`ν`. -/
 def DispersiveLE (μ ν : Measure ℝ) : Prop :=
   ∀ u v : ℝ, 0 < u → u ≤ v → v < 1 →
     μ.quantile v - μ.quantile u ≤ ν.quantile v - ν.quantile u
 
-/-- The star order `μ ≤* ν` for laws carried by `(0, ∞)`: the ratio of the quantile functions
-`ν.quantile / μ.quantile` is nondecreasing on `(0, 1)`, written without division. -/
+/-- The star order $`\mu \le\cdot \nu` for laws carried by $`(0, \infty)`: the ratio of the quantile
+functions {lean}`ν.quantile / μ.quantile` is nondecreasing on $`(0, 1)`, written without division.
+-/
 def StarOrderLE (μ ν : Measure ℝ) : Prop :=
   ∀ u v : ℝ, 0 < u → u ≤ v → v < 1 →
     ν.quantile u * μ.quantile v ≤ ν.quantile v * μ.quantile u
@@ -83,9 +89,10 @@ theorem DispersiveLE.trans (hμν : DispersiveLE μ ν) (hνρ : DispersiveLE ν
 @[simp] theorem starOrderLE_refl (μ : Measure ℝ) : StarOrderLE μ μ :=
   starOrderLE_def.2 fun _ _ _ _ _ ↦ (mul_comm _ _).le
 
-/-- **Common left endpoint.** Laws in the dispersive order whose quantile functions tend to the
-same finite `a` at `0+` are in the usual stochastic order: `cdf ν ≤ cdf μ`
-(Shaked–Shanthikumar, Theorem 3.B.13(a), p. 154). -/
+/-- *Common left endpoint.* Laws in the dispersive order whose quantile functions tend to the same
+finite {lean}`a` at $`0+` are in the usual stochastic order:
+$`\operatorname{cdf}(\nu) \le \operatorname{cdf}(\mu)` (Shaked–Shanthikumar, Theorem 3.B.13(a), p.
+154). -/
 theorem DispersiveLE.cdf_le_of_tendsto_quantile (h : DispersiveLE μ ν) {a : ℝ}
     (hμ : Tendsto μ.quantile (𝓝[>] 0) (𝓝 a)) (hν : Tendsto ν.quantile (𝓝[>] 0) (𝓝 a))
     (x : ℝ) : cdf ν x ≤ cdf μ x := by
@@ -98,9 +105,9 @@ theorem DispersiveLE.cdf_le_of_tendsto_quantile (h : DispersiveLE μ ν) {a : �
     linarith [dispersiveLE_def.1 h u v hu.1 hu.2.le hv1]
   linarith [le_of_tendsto hlim hev]
 
-/-- **Star order and logarithms.** For probability laws carried by `(0, ∞)`, `μ ≤* ν` exactly
-when the laws of the logarithms are in the dispersive order (Shaked–Shanthikumar,
-Theorem 4.B.1, p. 214). -/
+/-- *Star order and logarithms.* For probability laws carried by $`(0, \infty)`, $`\mu \le\cdot \nu`
+exactly when the laws of the logarithms are in the dispersive order (Shaked–Shanthikumar, Theorem
+4.B.1, p. 214). -/
 theorem starOrderLE_iff_dispersiveLE_map_log [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : μ (Iic 0) = 0) (hν : ν (Iic 0) = 0) :
     StarOrderLE μ ν ↔ DispersiveLE (μ.map Real.log) (ν.map Real.log) := by

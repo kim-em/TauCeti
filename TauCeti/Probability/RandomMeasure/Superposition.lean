@@ -9,6 +9,8 @@ public import TauCeti.Probability.RandomMeasure.LaplaceFunctional
 public import Mathlib.Probability.Independence.Integration
 import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 
+set_option doc.verso true
+
 /-!
 # Laplace functionals of independent superpositions
 
@@ -24,7 +26,7 @@ assumption on the test function.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 3–4.
 -/
 

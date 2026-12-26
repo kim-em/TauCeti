@@ -11,10 +11,12 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Serre.Grading
 
 import TauCeti.Algebra.Star.Free
 
+set_option doc.verso true
+
 /-!
 # The braided reversal on the Serre half algebra
 
-The braided antipode formula on the Serre presentation `T / I_S` reverses each word, changes
+The braided antipode formula on the Serre presentation $`T / I_S` reverses each word, changes
 the sign of each letter, and multiplies by the product of the braiding coefficients between
 pairs of letters. The coefficient depends only on the multidegree because the Cartan braiding
 is symmetric. The resulting linear map has a scalar square on each homogeneous piece.
@@ -22,9 +24,9 @@ Identifying this map as an antipode requires the convolution identities with the
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §§1.1–1.2.
-* M. Graña and I. Heckenberger, *On a factorization of graded Hopf algebras using Lyndon words*,
+* M. Graña and I. Heckenberger, _On a factorization of graded Hopf algebras using Lyndon words_,
   Remark 3.10 (braided reversal in the tensor algebra).
 -/
 
@@ -37,9 +39,9 @@ variable {I : Type*} (A : SymmetrizableDatum I)
 local notation "B" => A.symmetrizedMatrix.finsuppBilinForm
 local notation "toRootLattice" => Finsupp.mapRange.addMonoidHom (Nat.castAddMonoidHom ℤ)
 
-/-- The exponent in the braided antipode square formula for root degree `ν`.
-It is the square norm of `ν` minus the sum of the simple-root square norms
-weighted by their coefficients in `ν`. -/
+/-- The exponent in the braided antipode square formula for root degree {lean}`ν`.
+It is the square norm of {lean}`ν` minus the sum of the simple-root square norms
+weighted by their coefficients in {lean}`ν`. -/
 noncomputable def braidedAntipodeSquareExponent (ν : I →₀ ℤ) : ℤ :=
   B ν ν - 2 * Finsupp.weight (fun i => (A.symmetrizer i : ℤ)) ν
 

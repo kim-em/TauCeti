@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Quantile
 public import Mathlib.Data.Finset.Max
 import TauCeti.MeasureTheory.Measure.FiniteMeasure.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantiles of finite labelled laws
@@ -17,26 +20,27 @@ real label to every outcome. This file characterizes its quantiles directly from
 and at a proposed label. The characterization automatically sorts the distinct labels and
 aggregates outcomes carrying equal labels.
 
-For any real probability law carried by a finite set, a quantile at a level in `(0, 1]`
-belongs to that set and is its least cumulative crossing, the endpoint level `1` included. A
+For any real probability law carried by a finite set, a quantile at a level in $`(0, 1]`
+belongs to that set and is its least cumulative crossing, the endpoint level $`1` included. A
 finite minimum therefore computes it. The lower (upper) endpoint limit is the smallest (largest)
 candidate whenever that candidate has positive mass.
 
 ## Main results
 
-* `MeasureTheory.Measure.quantile_mem_finset` places a quantile at a level in `(0, 1]` in a
-  carrying set, and `MeasureTheory.Measure.quantile_eq_min'_of_ae_mem_finset` computes it by a
-  finite minimum over that set;
-* `MeasureTheory.Measure.quantile_eq_iff_measureReal_Iio_lt_of_ae_mem_finset` characterizes it by
-  the strict cumulative crossing below a point and the weak crossing at it;
-* `MeasureTheory.Measure.tendsto_quantile_nhdsGT_zero_of_ae_mem_finset` and
-  `MeasureTheory.Measure.tendsto_quantile_nhdsLT_one_of_ae_mem_finset` give its endpoint limits;
+* {forward}`MeasureTheory.Measure.quantile_mem_finset` places a quantile at a level in $`(0, 1]` in
+  a carrying set, and {forward}`MeasureTheory.Measure.quantile_eq_min'_of_ae_mem_finset` computes it
+  by a finite minimum over that set;
+* {forward}`MeasureTheory.Measure.quantile_eq_iff_measureReal_Iio_lt_of_ae_mem_finset` characterizes
+  it by the strict cumulative crossing below a point and the weak crossing at it;
+* {forward}`MeasureTheory.Measure.tendsto_quantile_nhdsGT_zero_of_ae_mem_finset` and
+  {forward}`MeasureTheory.Measure.tendsto_quantile_nhdsLT_one_of_ae_mem_finset` give its endpoint
+  limits;
 
-* `MeasureTheory.Measure.quantile_map_finite_eq_iff` is its labelled form, characterizing the
-  quantile at a level in `(0, 1]` by the mass below and at a label;
-* `MeasureTheory.Measure.tendsto_quantile_map_finite_nhdsGT_zero` and
-  `MeasureTheory.Measure.tendsto_quantile_map_finite_nhdsLT_one` give the endpoint limits at the
-  least and greatest labels of positive mass.
+* {forward}`MeasureTheory.Measure.quantile_map_finite_eq_iff` is its labelled form, characterizing
+  the quantile at a level in $`(0, 1]` by the mass below and at a label;
+* {forward}`MeasureTheory.Measure.tendsto_quantile_map_finite_nhdsGT_zero` and
+  {forward}`MeasureTheory.Measure.tendsto_quantile_map_finite_nhdsLT_one` give the endpoint limits
+  at the least and greatest labels of positive mass.
 -/
 
 public section
@@ -52,15 +56,15 @@ section FiniteSupport
 variable (μ : Measure ℝ) [IsProbabilityMeasure μ] {s : Finset ℝ} {u x : ℝ}
 
 /-- A law carried by a finite set reaches full cumulative mass at the largest point of that set,
-so every level at most `1` is reached. -/
+so every level at most $`1` is reached. -/
 theorem nonempty_setOf_le_cdf_of_ae_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ≤ 1) :
     {x : ℝ | u ≤ cdf μ x}.Nonempty := by
   obtain ⟨y, hy⟩ := hs.exists
   exact μ.nonempty_setOf_le_cdf_of_ae_le (b := s.max' ⟨y, hy⟩)
     (hs.mono fun z hz ↦ s.le_max' z hz) hu
 
-/-- A quantile at a level in `(0, 1]` of a law carried by a finite set belongs to that set,
-including the endpoint level `1`. The set may include points of zero mass. -/
+/-- A quantile at a level in $`(0, 1]` of a law carried by a finite set belongs to that set,
+including the endpoint level $`1`. The set may include points of zero mass. -/
 theorem quantile_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ∈ Ioc 0 1) :
     μ.quantile u ∈ s := by
   have hreach := μ.nonempty_setOf_le_cdf_of_ae_mem_finset hs hu.2
@@ -70,7 +74,7 @@ theorem quantile_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ∈ Ioc 0 1) 
   rw [← cdf_eq_real] at hz
   rwa [le_antisymm ((μ.quantile_le_iff_of_nonempty hu.1 hreach).2 (hz ▸ hcdf)) hzle]
 
-/-- At a level in `(0, 1]`, the endpoint level `1` included, the quantile is characterized by the
+/-- At a level in $`(0, 1]`, the endpoint level $`1` included, the quantile is characterized by the
 least cumulative crossing among a finite set carrying the law, including levels equal to a
 cumulative mass. -/
 theorem quantile_eq_iff_of_ae_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ∈ Ioc 0 1) :
@@ -85,7 +89,7 @@ theorem quantile_eq_iff_of_ae_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u 
       (hx.2 ⟨μ.quantile_mem_finset hs hu, le_cdf_quantile_of_nonempty μ hreach⟩)
 
 open Classical in
-/-- The finite set of cumulative crossings at a level at most `1` is nonempty: it contains the
+/-- The finite set of cumulative crossings at a level at most $`1` is nonempty: it contains the
 largest point of the carrying set, where the law reaches full cumulative mass. -/
 theorem nonempty_filter_le_cdf (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ≤ 1) :
     (s.filter fun y ↦ u ≤ cdf μ y).Nonempty := by
@@ -94,7 +98,7 @@ theorem nonempty_filter_le_cdf (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ≤ 1) :
     hu.trans_eq (cdf_eq_one_of_ae_le μ (hs.mono fun z hz ↦ s.le_max' z hz)).symm⟩⟩
 
 open Classical in
-/-- A finite minimum computes the quantile at a level in `(0, 1]`, the endpoint level `1`
+/-- A finite minimum computes the quantile at a level in $`(0, 1]`, the endpoint level $`1`
 included. -/
 theorem quantile_eq_min'_of_ae_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u ∈ Ioc 0 1) :
     μ.quantile u = (s.filter fun y ↦ u ≤ cdf μ y).min'
@@ -103,7 +107,7 @@ theorem quantile_eq_min'_of_ae_mem_finset (hs : ∀ᵐ y ∂μ, y ∈ s) (hu : u
   simpa only [Finset.coe_filter, Finset.mem_coe] using
     (s.filter fun y ↦ u ≤ cdf μ y).isLeast_min' (μ.nonempty_filter_le_cdf hs hu.2)
 
-/-- At a level in `(0, 1]`, the endpoint level `1` included, the quantile of a law carried by a
+/-- At a level in $`(0, 1]`, the endpoint level $`1` included, the quantile of a law carried by a
 finite set is the point strictly below which the mass is less than the level and at which the
 cumulative distribution function reaches it. Unlike for a general law, the strict crossing below
 the quantile holds because the mass below it is the cumulative mass at the largest point of the
@@ -158,9 +162,9 @@ end FiniteSupport
 
 variable {I : Type*} [Finite I] [MeasurableSpace I] [MeasurableSingletonClass I]
 
-/-- A real number is the quantile at a level in `(0, 1]` of a probability measure on a finite
+/-- A real number is the quantile at a level in $`(0, 1]` of a probability measure on a finite
 labelled type exactly when the level lies strictly above the mass below that label and at most the
-mass at or below it. The endpoint level `1` is included. In particular, the strict inequality
+mass at or below it. The endpoint level $`1` is included. In particular, the strict inequality
 forces the answer to be one of the supplied labels with positive total mass. -/
 @[simp]
 theorem quantile_map_finite_eq_iff (μ : Measure I) [IsProbabilityMeasure μ] (label : I → ℝ)

@@ -8,54 +8,69 @@ module
 public import TauCeti.Probability.Distributions.PoissonBinomial.Count
 public import TauCeti.Probability.RandomizedSmoothing.CertifiedRadius
 public import TauCeti.Probability.RandomizedSmoothing.ClopperPearson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monte Carlo certification of a smoothed classifier
 
-The class probabilities `P_c(x) = classProb σ C c x` of a Gaussian-smoothed classifier cannot be
-computed exactly; the certification procedure of Cohen, Rosenfeld and Kolter estimates them by
-sampling. Given a class `A`, it draws `N` independent standard Gaussian vectors
-`ω : Fin N → E`, counts the *hits* `K(ω) = hitCount σ C x A ω`, the samples on which the base
-classifier returns `A` at the noisy input `x + σ • ω i`, and computes the Clopper–Pearson lower
-bound `q(ω) = cpLower α N (K ω)`. If `q(ω) > 1 / 2` it returns the certificate "the smoothed
-classifier predicts `A` on the ball of radius `σ Φ⁻¹ q(ω)` about `x`".
+The class probabilities $`P_c(x) = \operatorname{classProb}(\sigma, C, c, x)` of a Gaussian-smoothed
+classifier cannot be computed exactly; the certification procedure of Cohen, Rosenfeld and Kolter
+estimates them by sampling. Given a class $`A`, it draws $`N` independent standard Gaussian vectors
+$`\omega : \operatorname{Fin}(N) \to E`, counts the _hits_
+$`K(\omega) = \operatorname{hitCount}(\sigma, C, x, A, \omega)`, the samples on which the base
+classifier returns $`A` at the noisy input $`x + \sigma \cdot \omega i`, and computes the
+Clopper–Pearson lower bound $`q(\omega) = \operatorname{cpLower}(\alpha, N, K(\omega))`. If
+$`q(\omega) > 1 / 2` it returns the certificate "the smoothed classifier predicts $`A` on the ball
+of radius $`\sigma \Phi^{-1} q(\omega)` about $`x`".
 
-This file proves the guarantee of that procedure. The hit count has law `Bin(N, P_A(x))`
-(`hasLaw_hitCount`). A false certificate, the event `certifyFailure σ C x A α N`, forces
-`P_A(x) < q(ω)` by the one-sided certified radius, and that event has probability at most `α` by
-the coverage of the Clopper–Pearson bound. Hence the procedure returns a false certificate with
-probability at most `α` (`measureReal_certifyFailure_le`). The same bound holds when `A` is
-selected from a second, independent sample (`measureReal_prod_certifyFailure_le`), by Fubini's
-theorem. The independence is needed: if no class is strictly the most probable at `x` and the
-class is read off the single estimation sample itself, the procedure at a level `α ∈ (1 / 2, 1)`
-returns a false certificate with probability one (`measureReal_certifyFailure_self_eq_one`).
-Finally, for `σ ≥ 0` and `α ∈ [0, 1)` every returned radius is at most
-`σ Φ⁻¹ (α ^ (1 / N))`, the radius after `N` hits in `N` samples
-(`mul_quantile_cpLower_hitCount_le`). Some radius is returned for some classifier and samples
-exactly when `N ≥ 1` and `α ^ (1 / N) > 1 / 2` (`exists_half_lt_cpLower_hitCount_iff`), so none is
-ever returned when `α ^ (1 / N) ≤ 1 / 2`; when some radius is returned, this bound is the greatest
-returned radius (`isGreatest_mul_quantile_cpLower_hitCount`).
+This file proves the guarantee of that procedure. The hit count has law
+$`\operatorname{Bin}(N, P_A(x))`
+({forward (full := TauCeti.Probability.RandomizedSmoothing.hasLaw_hitCount)}`hasLaw_hitCount`). A
+false certificate, the event $`\operatorname{certifyFailure}(\sigma, C, x, A, \alpha, N)`, forces
+$`P_A(x) < q(\omega)` by the one-sided certified radius, and that event has probability at most
+$`\alpha` by the coverage of the Clopper–Pearson bound. Hence the procedure returns a false
+certificate with probability at most $`\alpha`
+({forward (full := TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_le)}`measureReal_certifyFailure_le`).
+The same bound holds when $`A` is selected from a second, independent sample
+({forward (full := TauCeti.Probability.RandomizedSmoothing.measureReal_prod_certifyFailure_le)}`measureReal_prod_certifyFailure_le`),
+by Fubini's theorem. The independence is needed: if no class is strictly the most probable at $`x`
+and the class is read off the single estimation sample itself, the procedure at a level
+$`\alpha \in (1 / 2, 1)` returns a false certificate with probability one
+({forward (full := TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_self_eq_one)}`measureReal_certifyFailure_self_eq_one`).
+Finally, for $`\sigma \ge 0` and $`\alpha \in [0, 1)` every returned radius is at most
+$`\sigma \Phi^{-1} (\alpha^{1 / N})`, the radius after $`N` hits in $`N` samples
+({forward (full := TauCeti.Probability.RandomizedSmoothing.mul_quantile_cpLower_hitCount_le)}`mul_quantile_cpLower_hitCount_le`).
+Some radius is returned for some classifier and samples exactly when $`N \ge 1` and
+$`\alpha^{1 / N} > 1 / 2`
+({forward (full := TauCeti.Probability.RandomizedSmoothing.exists_half_lt_cpLower_hitCount_iff)}`exists_half_lt_cpLower_hitCount_iff`),
+so none is ever returned when $`\alpha^{1 / N} \le 1 / 2`; when some radius is returned, this bound
+is the greatest returned radius
+({forward (full := TauCeti.Probability.RandomizedSmoothing.isGreatest_mul_quantile_cpLower_hitCount)}`isGreatest_mul_quantile_cpLower_hitCount`).
 
 ## Main definitions
 
-* `TauCeti.Probability.RandomizedSmoothing.hitCount`: the number of samples classified as `A`.
-* `TauCeti.Probability.RandomizedSmoothing.certifyFailure`: the samples on which the procedure
-  returns a false certificate.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.hitCount`: the number of samples classified as
+  $`A`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.certifyFailure`: the samples on which the
+  procedure returns a false certificate.
 
 ## Main results
 
-* `TauCeti.Probability.RandomizedSmoothing.hasLaw_hitCount`: the hit count is binomial.
-* `TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_le`: a false certificate
-  has probability at most `α`.
-* `TauCeti.Probability.RandomizedSmoothing.measureReal_prod_certifyFailure_le`: the same, with
-  the class selected from an independent sample.
-* `TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_self_eq_one`: without that
-  independence, a false certificate can have probability one.
-* `TauCeti.Probability.RandomizedSmoothing.isGreatest_mul_quantile_cpLower_hitCount`: for
-  `σ ≥ 0`, `α ∈ [0, 1)`, `N ≥ 1` and `α ^ (1 / N) > 1 / 2`, the greatest radius the procedure
-  returns with `N` samples is `σ Φ⁻¹ (α ^ (1 / N))`.
-* `TauCeti.Probability.RandomizedSmoothing.exists_half_lt_cpLower_hitCount_iff`: for
-  `α ∈ [0, 1)`, some radius is returned exactly when `N ≥ 1` and `α ^ (1 / N) > 1 / 2`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.hasLaw_hitCount`: the hit count is binomial.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_le`: a false
+  certificate has probability at most $`\alpha`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.measureReal_prod_certifyFailure_le`: the same,
+  with the class selected from an independent sample.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.measureReal_certifyFailure_self_eq_one`: without
+  that independence, a false certificate can have probability one.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.isGreatest_mul_quantile_cpLower_hitCount`: for
+  $`\sigma \ge 0`, $`\alpha \in [0, 1)`, $`N \ge 1` and $`\alpha^{1 / N} > 1 / 2`, the greatest
+  radius the procedure returns with $`N` samples is $`\sigma \Phi^{-1} (\alpha^{1 / N})`.
+* {forward}`TauCeti.Probability.RandomizedSmoothing.exists_half_lt_cpLower_hitCount_iff`: for
+  $`\alpha \in [0, 1)`, some radius is returned exactly when $`N \ge 1` and
+  $`\alpha^{1 / N} > 1 / 2`.
 
 ## References
 
@@ -63,8 +78,10 @@ returned radius (`isGreatest_mul_quantile_cpLower_hitCount`).
   smoothing*, ICML 2019, arXiv:1902.02918, the CERTIFY procedure and Proposition 2 in Section 3.2,
   with the proof in the Appendix; the limit on the returned radius is discussed in Section 3.2.2.
 * A prior formalization of the law of the hit count and of the Monte Carlo guarantee is in
-  lean4-mlir (https://github.com/brettkoonce/lean4-mlir,
-  `LeanMlir/Proofs/Certificates/Smoothing/MC.lean` and `Smoothing/CP.lean`, BSD-3 licensed).
+  lean4-mlir (https://github.com/brettkoonce/lean4-mlir, the file MC.lean in the directory
+  LeanMlir/Proofs/Certificates/Smoothing and
+  [Smoothing/CP.lean](https://github.com/brettkoonce/lean4-mlir/blob/HEAD/LeanMlir/Proofs/Certificates/Smoothing/CP.lean),
+  BSD-3 licensed).
 -/
 
 public section
@@ -79,7 +96,8 @@ section HitCount
 
 variable {E : Type*} [Add E] [SMul ℝ E] {ι : Type*}
 
-/-- The number of noisy inputs in the sample `ω` on which `C` returns the class `A`. -/
+/-- The number of noisy inputs in the sample {lean}`ω` on which {lean}`C` returns the class
+{lean}`A`. -/
 def hitCount {N : ℕ} (σ : ℝ) (C : E → ι) (x : E) (A : ι) (ω : Fin N → E) : ℕ := by
   classical
   exact (Finset.univ.filter fun i => C (x + σ • ω i) = A).card
@@ -100,13 +118,13 @@ theorem hitCount_eq_sum_indicator {N : ℕ} (σ : ℝ) (C : E → ι) (x : E) (A
   rw [hitCount_def, Finset.card_filter]
   simp [indicator_apply]
 
-/-- A sample of size `N` contains at most `N` hits. -/
+/-- A sample of size {lean}`N` contains at most {lean}`N` hits. -/
 theorem hitCount_le {N : ℕ} (σ : ℝ) (C : E → ι) (x : E) (A : ι) (ω : Fin N → E) :
     hitCount σ C x A ω ≤ N := by
   classical
   exact (Finset.card_filter_le _ _).trans_eq (Finset.card_fin N)
 
-/-- The class that the base classifier returns on the sample `ω i` has at least one hit. -/
+/-- The class that the base classifier returns on the sample {lean}`ω i` has at least one hit. -/
 theorem hitCount_self_pos {N : ℕ} (σ : ℝ) (C : E → ι) (x : E) (ω : Fin N → E) (i : Fin N) :
     0 < hitCount σ C x (C (x + σ • ω i)) ω := by
   classical
@@ -155,13 +173,15 @@ variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] {ι : Type
 
 /-! ### Limits of the procedure
 
-The procedure returns the radius `σ Φ⁻¹ q(ω)` exactly when `q(ω) = cpLower α N (hitCount σ C x A ω)`
-exceeds `1 / 2`. Since the hit count is at most `N`, the bound `q(ω)` is at most `α ^ (1 / N)`,
-its value after `N` hits in `N` samples. -/
+The procedure returns the radius $`\sigma \Phi^{-1} q(\omega)` exactly when
+$`q(\omega) = \operatorname{cpLower}(\alpha, N, \operatorname{hitCount}(\sigma, C, x, A, \omega))`
+exceeds $`1 / 2`. Since the hit count is at most $`N`, the bound $`q(\omega)` is at most
+$`\alpha^{1 / N}`, its value after $`N` hits in $`N` samples. -/
 
-/-- **A bound on the returned radius.** For `σ ≥ 0` and `α ∈ [0, 1)`, every radius
-`σ Φ⁻¹ (cpLower α N K)` computed from a hit count `K` with positive Clopper–Pearson bound is at
-most `σ Φ⁻¹ (α ^ (1 / N))`, whatever the classifier and the samples. -/
+/-- *A bound on the returned radius.* For $`\sigma \ge 0` and $`\alpha \in [0, 1)`, every radius
+$`\sigma(\Phi^{-1}, \operatorname{cpLower}(\alpha, N, K))` computed from a hit count $`K` with
+positive Clopper–Pearson bound is at most $`\sigma \Phi^{-1} (\alpha^{1 / N})`, whatever the
+classifier and the samples. -/
 theorem mul_quantile_cpLower_hitCount_le (hσ : 0 ≤ σ) (hα : α ∈ Ico 0 1) (ω : Fin N → E)
     (h : 0 < cpLower α N (hitCount σ C x A ω)) :
     σ * (gaussianReal 0 1).quantile (cpLower α N (hitCount σ C x A ω)) ≤
@@ -169,10 +189,10 @@ theorem mul_quantile_cpLower_hitCount_le (hσ : 0 ≤ σ) (hα : α ∈ Ico 0 1)
   mul_le_mul_of_nonneg_left
     (quantile_cpLower_le_quantile_rpow _ hα (hitCount_le σ C x A ω) h) hσ
 
-/-- **When a radius can be returned.** For `α ∈ [0, 1)`, the procedure with `N` samples returns
-a radius for some classifier and some samples, that is, the Clopper–Pearson bound of the hit
-count exceeds `1 / 2`, exactly when `N ≥ 1` and `α ^ (1 / N) > 1 / 2`. In particular no radius
-is ever returned when `α ^ (1 / N) ≤ 1 / 2`. -/
+/-- *When a radius can be returned.* For $`\alpha \in [0, 1)`, the procedure with {lean}`N` samples
+returns a radius for some classifier and some samples, that is, the Clopper–Pearson bound of the hit
+count exceeds $`1 / 2`, exactly when $`N \ge 1` and $`\alpha^{1 / N} > 1 / 2`. In particular no
+radius is ever returned when $`\alpha^{1 / N} \le 1 / 2`. -/
 theorem exists_half_lt_cpLower_hitCount_iff (hα : α ∈ Ico 0 1) (σ : ℝ) (x : E) (A : ι) :
     (∃ (C : E → ι) (ω : Fin N → E), 1 / 2 < cpLower α N (hitCount σ C x A ω)) ↔
       1 ≤ N ∧ 1 / 2 < α ^ ((1 : ℝ) / N) := by
@@ -188,9 +208,10 @@ theorem exists_half_lt_cpLower_hitCount_iff (hα : α ∈ Ico 0 1) (σ : ℝ) (x
     rintro ⟨hN, h⟩
     exact ⟨fun _ => A, 0, by rwa [hitCount_const_self, cpLower_self hα.1 hα.2.le hN]⟩
 
-/-- **The largest returned radius is attained.** For `σ ≥ 0`, `α ∈ [0, 1)`, `N ≥ 1` and
-`α ^ (1 / N) > 1 / 2`, the greatest radius that the procedure with `N` samples returns, over all
-classifiers and samples, is `σ Φ⁻¹ (α ^ (1 / N))`, which a constant classifier returns. -/
+/-- *The largest returned radius is attained.* For $`\sigma \ge 0`, $`\alpha \in [0, 1)`, $`N \ge 1`
+and $`\alpha^{1 / N} > 1 / 2`, the greatest radius that the procedure with {lean}`N` samples
+returns, over all classifiers and samples, is $`\sigma \Phi^{-1} (\alpha^{1 / N})`, which a constant
+classifier returns. -/
 theorem isGreatest_mul_quantile_cpLower_hitCount (hσ : 0 ≤ σ) (hα : α ∈ Ico 0 1) (hN : 1 ≤ N)
     (h : 1 / 2 < α ^ ((1 : ℝ) / N)) (x : E) (A : ι) :
     IsGreatest {r | ∃ (C : E → ι) (ω : Fin N → E), 1 / 2 < cpLower α N (hitCount σ C x A ω) ∧
@@ -206,10 +227,11 @@ theorem isGreatest_mul_quantile_cpLower_hitCount (hσ : 0 ≤ σ) (hα : α ∈ 
 
 variable [FiniteDimensional ℝ E] [MeasurableSpace E]
 
-/-- The *failure event* of the Monte Carlo certification with `N` samples at level `α`: the
-samples `ω` whose Clopper–Pearson lower bound `q = cpLower α N (hitCount σ C x A ω)` exceeds
-`1 / 2`, so that the procedure returns the radius `σ Φ⁻¹ q`, while the smoothed classifier is
-not certified at `x` with class `A` and that radius. -/
+/-- The _failure event_ of the Monte Carlo certification with {lean}`N` samples at level {lean}`α`:
+the samples $`\omega` whose Clopper–Pearson lower bound
+$`q = \operatorname{cpLower}(\alpha, N, \operatorname{hitCount}(\sigma, C, x, A, \omega))` exceeds
+$`1 / 2`, so that the procedure returns the radius $`\sigma \Phi^{-1} q`, while the smoothed
+classifier is not certified at {lean}`x` with class {lean}`A` and that radius. -/
 def certifyFailure (σ : ℝ) (C : E → ι) (x : E) (A : ι) (α : ℝ) (N : ℕ) : Set (Fin N → E) :=
   {ω | 1 / 2 < cpLower α N (hitCount σ C x A ω) ∧
     ¬ SmoothCertified σ C x A (σ * (gaussianReal 0 1).quantile (cpLower α N (hitCount σ C x A ω)))}
@@ -252,8 +274,8 @@ theorem measurableSet_certifyFailure (hC : Measurable C) (σ : ℝ) (x : E) (A :
   measurable_hitCount hC (.of_discrete (s := {k | 1 / 2 < cpLower α N k ∧
     ¬ SmoothCertified σ C x A (σ * (gaussianReal 0 1).quantile (cpLower α N k))}))
 
-/-- **The law of the hit count.** Under `N` independent standard Gaussian samples, the number of
-hits for the class `A` has the binomial law `Bin(N, P_A(x))`. -/
+/-- *The law of the hit count.* Under {lean}`N` independent standard Gaussian samples, the number of
+hits for the class {lean}`A` has the binomial law $`\operatorname{Bin}(N, P_A(x))`. -/
 theorem hasLaw_hitCount (hC : Measurable C) (σ : ℝ) (x : E) (A : ι) (N : ℕ) :
     HasLaw (fun ω : Fin N → E => hitCount σ C x A ω)
       Bin(N, ⟨classProb σ C A x, classProb_nonneg σ C A x, classProb_le_one σ C A x⟩)
@@ -274,8 +296,8 @@ theorem hasLaw_hitCount (hC : Measurable C) (σ : ℝ) (x : E) (A : ι) (N : ℕ
 
 /-! ### The certification guarantee -/
 
-/-- A false certificate is only returned when the Clopper–Pearson bound overshoots the true
-class probability: if `q ≤ P_A(x)`, the one-sided certified radius `σ Φ⁻¹ q` is valid. -/
+/-- A false certificate is only returned when the Clopper–Pearson bound overshoots the true class
+probability: if $`q \le P_A(x)`, the one-sided certified radius $`\sigma \Phi^{-1} q` is valid. -/
 theorem certifyFailure_subset (hC : Measurable C) (hα : α < 1) :
     certifyFailure σ C x A α N ⊆ {ω | classProb σ C A x < cpLower α N (hitCount σ C x A ω)} := by
   intro ω ⟨hhalf, hnot⟩
@@ -290,9 +312,9 @@ theorem certifyFailure_subset (hC : Measurable C) (hα : α < 1) :
   refine ((Measure.lt_quantile_iff _ hp.1 hp.2).2 ?_).le
   rwa [cdf_gaussianReal_self 0 one_ne_zero]
 
-/-- **The Monte Carlo certification guarantee.** For every level `α ≥ 0`, the procedure with
-`N` independent standard Gaussian samples returns a false certificate with probability at most
-`α`. -/
+/-- *The Monte Carlo certification guarantee.* For every level $`\alpha \ge 0`, the procedure with
+{lean}`N` independent standard Gaussian samples returns a false certificate with probability at most
+{lean}`α`. -/
 theorem measureReal_certifyFailure_le (hC : Measurable C) (σ : ℝ) (x : E) (A : ι) (N : ℕ)
     (hα : 0 ≤ α) :
     (Measure.pi fun _ : Fin N => stdGaussian E).real (certifyFailure σ C x A α N) ≤ α := by
@@ -308,10 +330,10 @@ theorem measureReal_certifyFailure_le (hC : Measurable C) (σ : ℝ) (x : E) (A 
           preimage_ofPred_eq]
     _ ≤ α := binomial_real_lt_cpLower_le hα N _
 
-/-- **The guarantee with a selection stage.** Let the class `A = s ω₀` be selected by a
-measurable rule `s` from a first sample `ω₀` of size `N₀`, and certified from a second,
-independent sample `ω` of size `N`. For every level `α ≥ 0`, the procedure returns a false
-certificate with probability at most `α`. -/
+/-- *The guarantee with a selection stage.* Let the class $`A = s \omega_0` be selected by a
+measurable rule {lean}`s` from a first sample $`\omega_0` of size {lean}`N₀`, and certified from a
+second, independent sample $`\omega` of size {lean}`N`. For every level $`\alpha \ge 0`, the
+procedure returns a false certificate with probability at most {lean}`α`. -/
 theorem measureReal_prod_certifyFailure_le [Countable ι] (hC : Measurable C) (σ : ℝ) (x : E)
     {N₀ : ℕ} {s : (Fin N₀ → E) → ι} (hs : Measurable s) (N : ℕ) (hα : 0 ≤ α) :
     ((Measure.pi fun _ : Fin N₀ => stdGaussian E).prod
@@ -341,11 +363,12 @@ theorem measureReal_prod_certifyFailure_le [Countable ι] (hC : Measurable C) (�
 /-! ### The selection sample must be independent -/
 
 omit [BorelSpace E] [MeasurableSpace ι] [MeasurableSingletonClass ι] in
-/-- **Selecting the class from the estimation sample breaks the guarantee.** Suppose no class
-is strictly the most probable at `x`. Read the class `A = C (x + σ • ω 0)` off the single
-estimation sample `ω` itself. Then that sample is a hit, the Clopper–Pearson bound is `α`, and
-for `α ∈ (1 / 2, 1)` the procedure returns the positive radius `σ Φ⁻¹ α`. No class is certified
-at a positive radius, so every sample lies in the failure event. -/
+/-- *Selecting the class from the estimation sample breaks the guarantee.* Suppose no class is
+strictly the most probable at {lean}`x`. Read the class $`A = C (x + \sigma \cdot \omega 0)` off the
+single estimation sample {lean}`ω` itself. Then that sample is a hit, the Clopper–Pearson bound is
+{lean}`α`, and for $`\alpha \in (1 / 2, 1)` the procedure returns the positive radius
+$`\sigma \Phi^{-1} \alpha`. No class is certified at a positive radius, so every sample lies in the
+failure event. -/
 theorem mem_certifyFailure_self (hσ : 0 < σ) (hα : α ∈ Ioo (1 / 2) 1)
     (hC : ∀ c, ∃ d ≠ c, classProb σ C c x ≤ classProb σ C d x) (ω : Fin 1 → E) :
     ω ∈ certifyFailure σ C x (C (x + σ • ω 0)) α 1 := by
@@ -364,10 +387,10 @@ theorem mem_certifyFailure_self (hσ : 0 < σ) (hα : α ∈ Ioo (1 / 2) 1)
   exact (hcert.classProb_lt hR hd).not_ge hle
 
 omit [BorelSpace E] [MeasurableSpace ι] [MeasurableSingletonClass ι] in
-/-- **Selecting the class from the estimation sample breaks the guarantee.** If no class is
-strictly the most probable at `x` and the class is read off the single estimation sample, the
-procedure at a level `α ∈ (1 / 2, 1)` returns a false certificate with probability one, which
-exceeds `α`. Compare `measureReal_prod_certifyFailure_le`, where the class is selected from an
+/-- *Selecting the class from the estimation sample breaks the guarantee.* If no class is strictly
+the most probable at {lean}`x` and the class is read off the single estimation sample, the procedure
+at a level $`\alpha \in (1 / 2, 1)` returns a false certificate with probability one, which exceeds
+{lean}`α`. Compare {name}`measureReal_prod_certifyFailure_le`, where the class is selected from an
 independent sample. -/
 theorem measureReal_certifyFailure_self_eq_one (hσ : 0 < σ) (hα : α ∈ Ioo (1 / 2) 1)
     (hC : ∀ c, ∃ d ≠ c, classProb σ C c x ≤ classProb σ C d x) :

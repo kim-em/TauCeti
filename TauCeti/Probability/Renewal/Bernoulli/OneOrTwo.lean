@@ -9,46 +9,50 @@ public import TauCeti.Probability.Renewal.Nat
 public import Mathlib.Probability.Distributions.Bernoulli
 import TauCeti.MeasureTheory.Measure.Multiples
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Renewal masses for increments of one or two lattice steps
 
-Let the increments equal `2a` with probability `q` and `a` otherwise, that is, have the law
-`Ber(2a, a, q)`. The renewal measure is carried by the multiples of `a`, and its masses
-`uₙ := U({n a})` solve the two-step linear recursion
+Let the increments equal $`2a` with probability $`q` and $`a` otherwise, that is, have the law
+$`\operatorname{Ber}(2a, a, q)`. The renewal measure is carried by the multiples of $`a`, and its
+masses $`u_n := U(\{n a\})` solve the two-step linear recursion
 
-```text
+```
 u₀ = 1,   u₁ = 1 - q,   uₙ₊₂ = (1 - q) uₙ₊₁ + q uₙ,
 ```
 
-whose characteristic roots are `1` and `-q`. Hence
+whose characteristic roots are $`1` and $`-q`. Hence
 
-```text
+```
 U({n a}) = (1 + q (-q)ⁿ) / (1 + q)   for every n ≥ 0 and every q ∈ [0, 1].
 ```
 
-For `q < 1` the masses converge to `1 / (1 + q)`, alternately from above and below when `q > 0`.
-The limit is the greatest span `a` divided by the mean `a (1 + q)`, as the lattice renewal theorem
+For $`q < 1` the masses converge to $`1 / (1 + q)`, alternately from above and below when $`q > 0`.
+The limit is the greatest span $`a` divided by the mean $`a(1 + q)`, as the lattice renewal theorem
 predicts; the greatest span is computed in
-`TauCeti.Probability.isGreatest_setOf_isLatticeSpan_bernoulliMeasure_two_mul`. For `q = 1/2` the
-masses are `2/3 + (1/3) (-1/2)ⁿ`: `1, 1/2, 3/4, 5/8, …`. For `q = 1` the law is the point mass at
-`2a`, whose greatest span is `2a`, and the masses alternate between `1` and `0`.
+{name (scope := "TauCeti.Probability.Renewal.Bernoulli.Lattice")}`TauCeti.Probability.isGreatest_setOf_isLatticeSpan_bernoulliMeasure_two_mul`.
+For $`q = 1/2` the masses are $`2/3 + (1/3) (-1/2)^n`: $`1, 1/2, 3/4, 5/8, \ldots`. For $`q = 1` the
+law is the point mass at $`2a`, whose greatest span is $`2a`, and the masses alternate between $`1`
+and $`0`.
 
 ## Main results
 
-* `TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_one_apply_singleton` — the closed form
-  on `ℕ` for the law `Ber(2, 1, q)`.
-* `TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_nsmul_apply_singleton_nsmul` — the
-  closed form at the multiples `n • a` of a step `a` in an additive monoid.
-* `TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_mul_real_singleton_mul` — the closed
-  form at the multiples `n a` of a nonzero step `a` in `ℝ≥0`, as real masses.
+* {forward}`TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_one_apply_singleton` — the
+  closed form on $`\mathbb{N}` for the law $`\operatorname{Ber}(2, 1, q)`.
+* {forward}`TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_nsmul_apply_singleton_nsmul` —
+  the closed form at the multiples $`n \cdot a` of a step $`a` in an additive monoid.
+* {forward}`TauCeti.Probability.renewalMeasure_bernoulliMeasure_two_mul_real_singleton_mul` — the
+  closed form at the multiples $`n a` of a nonzero step $`a` in $`\mathbb{R}\ge0`, as real masses.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, third
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, third
   edition (1968), Chapter XIII, recurrent events and the renewal equation for integer-valued
   waiting times.
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, 2025, Theorem 5.12.
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, 2025, Theorem 5.12.
 -/
 
 public section
@@ -62,7 +66,7 @@ namespace TauCeti.Probability
 
 variable (q : unitInterval)
 
-/-- The closed form `(1 + q (-q)ⁿ) / (1 + q)` is nonnegative. -/
+/-- The closed form $`(1 + q (-q)^n) / (1 + q)` is nonnegative. -/
 private theorem renewalMass_nonneg (n : ℕ) : 0 ≤ (1 + q * (-q : ℝ) ^ n) / (1 + q) := by
   have hq0 : (0 : ℝ) ≤ q := unitInterval.nonneg q
   have hq1 : (q : ℝ) ≤ 1 := unitInterval.le_one q
@@ -75,19 +79,20 @@ private theorem renewalMass_nonneg (n : ℕ) : 0 ≤ (1 + q * (-q : ℝ) ^ n) / 
     nlinarith
   exact div_nonneg (by linarith) (by linarith)
 
-/-- The law `Ber(2, 1, q)` on `ℕ` is `Ber(1, 0, q)` shifted by one. -/
+/-- The law {lean}`Ber(2, 1, q)` on $`\mathbb{N}` is {lean}`Ber(1, 0, q)` shifted by one. -/
 private theorem map_succ_bernoulliMeasure_one_zero :
     (bernoulliMeasure (1 : ℕ) 0 q).map Nat.succ = bernoulliMeasure (2 : ℕ) 1 q := by
   simp
 
-/-- The mass of `Ber(1, 0, q)` at zero is `1 - q`. -/
+/-- The mass of {lean}`Ber(1, 0, q)` at zero is $`1 - q`. -/
 private theorem bernoulliMeasure_one_zero_singleton_zero :
     bernoulliMeasure (1 : ℕ) 0 q {0} = ENNReal.ofReal (1 - q) := by
   rw [bernoulliMeasure_apply_of_notMem_of_mem q (measurableSet_singleton _) (by simp) rfl,
     ← ENNReal.ofReal_coe_nnreal, unitInterval.coe_toNNReal, unitInterval.coe_symm_eq]
 
-/-- The two-step recursion `uₙ₊₂ = (1 - q) uₙ₊₁ + q uₙ` of the renewal masses of `Ber(2, 1, q)`
-on `ℕ`, with `Ber(1, 0, q)` as the law of the increment minus one. -/
+/-- The two-step recursion $`u_{n+2} = (1 - q) u_{n+1} + q u_n` of the renewal masses of
+{lean}`Ber(2, 1, q)` on $`\mathbb{N}`, with {lean}`Ber(1, 0, q)` as the law of the increment minus
+one. -/
 private theorem renewalMeasure_bernoulliMeasure_two_one_apply_add_two (n : ℕ) :
     (bernoulliMeasure (2 : ℕ) 1 q).renewalMeasure {n + 2} =
       ENNReal.ofReal (1 - q) * (bernoulliMeasure (2 : ℕ) 1 q).renewalMeasure {n + 1} +
@@ -104,9 +109,9 @@ private theorem renewalMeasure_bernoulliMeasure_two_one_apply_add_two (n : ℕ) 
     bernoulliMeasure_one_zero_singleton_zero, h1, Nat.sub_zero]
   rw [add_comm, Nat.add_sub_cancel]
 
-/-- **Renewal masses for increments one or two.** For increments equal to `2` with probability `q`
-and `1` otherwise, the renewal mass at `n` is `(1 + q (-q)ⁿ) / (1 + q)`. It counts the artificial
-arrival at time zero, so it is `1` at `n = 0`. -/
+/-- *Renewal masses for increments one or two.* For increments equal to $`2` with probability
+{lean}`q` and $`1` otherwise, the renewal mass at {lean}`n` is $`(1 + q (-q)^n) / (1 + q)`. It
+counts the artificial arrival at time zero, so it is $`1` at $`n = 0`. -/
 theorem renewalMeasure_bernoulliMeasure_two_one_apply_singleton (n : ℕ) :
     (bernoulliMeasure (2 : ℕ) 1 q).renewalMeasure {n} =
       ENNReal.ofReal ((1 + q * (-q : ℝ) ^ n) / (1 + q)) := by
@@ -137,10 +142,10 @@ section AddMonoid
 
 variable {α : Type*} [MeasurableSpace α] [AddMonoid α] [MeasurableAdd₂ α] {a : α}
 
-/-- **Renewal masses for increments of one or two steps.** In an additive monoid with jointly
-measurable addition, take increments equal to `2 • a` with probability `q` and `a` otherwise. A
-measurable singleton `{n • a}` whose index `n` is unique has renewal mass
-`(1 + q (-q)ⁿ) / (1 + q)`. -/
+/-- *Renewal masses for increments of one or two steps.* In an additive monoid with jointly
+measurable addition, take increments equal to $`2 \cdot a` with probability {lean}`q` and {lean}`a`
+otherwise. A measurable singleton {lean}`({n • a} : Set α)` whose index {lean}`n` is unique has
+renewal mass $`(1 + q (-q)^n) / (1 + q)`. -/
 theorem renewalMeasure_bernoulliMeasure_two_nsmul_apply_singleton_nsmul (n : ℕ)
     (hs : MeasurableSet ({n • a} : Set α)) (hn : ∀ m : ℕ, m • a = n • a → m = n) :
     (bernoulliMeasure (2 • a) a q).renewalMeasure {n • a} =
@@ -155,10 +160,11 @@ theorem renewalMeasure_bernoulliMeasure_two_nsmul_apply_singleton_nsmul (n : ℕ
 
 end AddMonoid
 
-/-- For a nonzero step `a` in `ℝ≥0` and increments equal to `2a` with probability `q` and `a`
-otherwise, the renewal mass at `n a` is `(1 + q (-q)ⁿ) / (1 + q)`. The renewal measure is carried
-by the multiples of `a` (`MeasureTheory.Measure.IsLatticeSpan.renewalMeasure`), so these masses
-determine it. -/
+/-- For a nonzero step {lean}`a` in $`\mathbb{R}\ge0` and increments equal to $`2a` with probability
+{lean}`q` and {lean}`a` otherwise, the renewal mass at $`n a` is $`(1 + q (-q)^n) / (1 + q)`. The
+renewal measure is carried by the multiples of {lean}`a`
+({name (scope := "TauCeti.Probability.Renewal.Lattice.Renewal")}`MeasureTheory.Measure.IsLatticeSpan.renewalMeasure`),
+so these masses determine it. -/
 theorem renewalMeasure_bernoulliMeasure_two_mul_real_singleton_mul {a : ℝ≥0} (ha : a ≠ 0)
     (n : ℕ) :
     (bernoulliMeasure (2 * a) a q).renewalMeasure.real {(n : ℝ≥0) * a} =

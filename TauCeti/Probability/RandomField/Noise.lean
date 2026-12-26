@@ -8,13 +8,15 @@ module
 public import TauCeti.Probability.Independence.IdenticallyDistributed
 public import TauCeti.Probability.RandomField.Stationary
 
+set_option doc.verso true
+
 /-!
 # I.i.d. noise
 
 Independent identically distributed noise is weakly stationary, with autocovariance supported
 at lag zero. We specify the moments at the origin and transport them by equality in law.
 
-See Brockwell and Davis, *Time Series: Theory and Methods*, Definition 1.3.2.
+See Brockwell and Davis, _Time Series: Theory and Methods_, Definition 1.3.2.
 -/
 
 public section
@@ -30,7 +32,7 @@ section Moments
 
 variable {I : Type*} [Zero I] {Y : I → Ω → ℝ}
 
-/-- I.i.d. noise of variance `v` has mean zero and positive second moment `v`.
+/-- I.i.d. noise of variance {lean}`v` has mean zero and positive second moment {lean}`v`.
 The common law is the law at the origin. -/
 def IsIIDNoise (μ : Measure Ω) (Y : I → Ω → ℝ) (v : ℝ) : Prop :=
   IsIndependentIdenticallyDistributed μ Y (μ.map (Y 0)) ∧
@@ -65,7 +67,7 @@ theorem integrable (h : IsIIDNoise μ Y v) (t : I) : Integrable (Y t) μ := by
   have := h.iid.iIndepFun.isProbabilityMeasure
   exact (h.isSecondOrderField.memLp t).integrable (by norm_num)
 
-/-- The covariance of i.i.d. noise is diagonal with constant diagonal `v`. -/
+/-- The covariance of i.i.d. noise is diagonal with constant diagonal {lean}`v`. -/
 theorem covariance_eq (h : IsIIDNoise μ Y v) (s t : I) [Decidable (s = t)] :
     cov[Y s, Y t; μ] = if s = t then v else 0 := by
   split_ifs with hst

@@ -10,51 +10,56 @@ public import TauCeti.Probability.Independence.LeastCommonDenominator
 public import TauCeti.Probability.Independence.SmallBall
 import TauCeti.Analysis.Matrix.EuclideanLin.Rows
 import TauCeti.Probability.Independence.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Small-ball bounds for the image of a fixed vector
 
-For a matrix `A` with independent rows, indexed by a finite type of cardinality `m`, the
-coordinates of the image `A x` of a fixed vector are independent. Tensorization of small-ball
-probabilities (`ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le`) turns small-ball
-bounds `P(‖(A x) i‖ < r) ≤ K r + a` at every radius `r ≥ ε` into
-`P(‖A x‖ < ε √m) ≤ (2 e (2 K ε + a)) ^ m`. This is the tensorization step of the single-vector
-estimate of invertibility arguments on level sets of the least common denominator.
+For a matrix $`A` with independent rows, indexed by a finite type of cardinality $`m`, the
+coordinates of the image $`A x` of a fixed vector are independent. Tensorization of small-ball
+probabilities ({name}`ProbabilityTheory.iIndepFun.measureReal_sum_norm_sq_lt_le`) turns small-ball
+bounds $`P(\|(A x) i\| < r) \le K r + a` at every radius $`r \ge \varepsilon` into
+$`P(\|A x\| < \varepsilon \sqrt{m}) \le (2 e (2 K \varepsilon + a))^m`. This is the tensorization
+step of the single-vector estimate of invertibility arguments on level sets of the least common
+denominator.
 
-A single-scale form needs the coordinate bound at one radius `s` only. If every row satisfies
-`|Aᵢ ⬝ x| ≤ s` with probability at most `q`, where `0 ≤ s`, and if `t ^ 2 ≤ (k + 1) s ^ 2`, then
-`‖A x‖ ≤ t` has probability at most `C(m, m - k) q ^ (m - k)`: at most `k` rows can satisfy
-`s < |Aᵢ ⬝ x|`. This is the single-scale tensorization
-`ProbabilityTheory.iIndepFun.measure_sum_norm_sq_le_le` applied to the scalar products of the
-rows with `x`. Tao and Vu use it for each point of a net of rich vectors in their
-least-singular-value bound (`TauCeti.Probability.RandomMatrix.LeastSingularValue.Net`).
+A single-scale form needs the coordinate bound at one radius $`s` only. If every row satisfies
+$`|A_i \cdot x| \le s` with probability at most $`q`, where $`0 \le s`, and if
+$`t^2 \le (k + 1) s^2`, then $`\|A x\| \le t` has probability at most $`C(m, m - k) q^{m - k}`: at
+most $`k` rows can satisfy $`s < |A_i \cdot x|`. This is the single-scale tensorization
+{name}`ProbabilityTheory.iIndepFun.measure_sum_norm_sq_le_le` applied to the scalar products of the
+rows with $`x`. Tao and Vu use it for each point of a net of rich vectors in their
+least-singular-value bound
+({module -checked}`TauCeti.Probability.RandomMatrix.LeastSingularValue.Net`).
 
-When the entries are independent and each row has identically distributed entries, the
-coordinate bounds come from the small-ball inequality through the least common denominator,
-`iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`. If the LCD
-`LCD_{α,γ}(x)` is at least `L > 0` and the row laws put mass at most `1 - b` in every open
-interval of length `2`, then
-`P(‖A x‖ < t √m) ≤ (2 e (16 π (2 t + L⁻¹) / (γ ‖x‖ √b) + 4 exp (1 - α² b / 2))) ^ m`.
-Once the base of this power is below `1`, the probability that the matrix maps a vector with a
-large LCD close to `0` decays exponentially in the number of rows.
+When the entries are independent and each row has identically distributed entries, the coordinate
+bounds come from the small-ball inequality through the least common denominator,
+{name (full := ProbabilityTheory.iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator)}`iIndepFun.measureReal_abs_sum_mul_sub_le_le_of_ofReal_le_leastCommonDenominator`.
+If the LCD $`\operatorname{LCD}_{\alpha,\gamma}(x)` is at least $`L > 0` and the row laws put mass
+at most $`1 - b` in every open interval of length $`2`, then
+$`P(\|A x\| < t \sqrt{m}) \le (2 e (16 \pi (2 t + L^{-1}) / (\gamma \|x\| \sqrt{b}) + 4 \exp (1 - \alpha^2 b / 2)))^m`.
+Once the base of this power is below $`1`, the probability that the matrix maps a vector with a
+large LCD close to $`0` decays exponentially in the number of rows.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_norm_toEuclideanLin_lt_mul_sqrt_le`: the small-ball
-  bound for the image of a fixed vector under a matrix with independent rows.
-* `ProbabilityTheory.iIndepFun.measure_norm_toEuclideanLin_le_le`: if `0 ≤ s`,
-  `t ^ 2 ≤ (k + 1) s ^ 2` and each row satisfies `|Aᵢ ⬝ x| ≤ s` with probability at most `q`,
-  then `‖A x‖ ≤ t` has probability at most `C(m, m - k) q ^ (m - k)`.
-* `iIndepFun.measureReal_norm_toEuclideanLin_lt_mul_sqrt_le_of_ofReal_le_leastCommonDenominator`:
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_norm_toEuclideanLin_lt_mul_sqrt_le`: the
+  small-ball bound for the image of a fixed vector under a matrix with independent rows.
+* {forward}`ProbabilityTheory.iIndepFun.measure_norm_toEuclideanLin_le_le`: if $`0 \le s`,
+  $`t^2 \le (k + 1) s^2` and each row satisfies $`|A_i \cdot x| \le s` with probability at most
+  $`q`, then $`\|A x\| \le t` has probability at most $`C(m, m - k) q^{m - k}`.
+* {forward (full := ProbabilityTheory.iIndepFun.measureReal_norm_toEuclideanLin_lt_mul_sqrt_le_of_ofReal_le_leastCommonDenominator)}`iIndepFun.measureReal_norm_toEuclideanLin_lt_mul_sqrt_le_of_ofReal_le_leastCommonDenominator`:
   the small-ball bound for the image of a vector with a large least common denominator.
 
 ## References
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), Lemma 5.5.
-* M. Rudelson and R. Vershynin, *The smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _The smallest singular value of a random rectangular matrix_,
   Communications on Pure and Applied Mathematics 62 (2009), Lemma 4.6.
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, proof of Lemma 11.4, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -65,11 +70,11 @@ open scoped ENNReal NNReal
 
 namespace ProbabilityTheory.iIndepFun
 
-/-- **Small-ball bound for the image of a fixed vector.** Let `A` be a random matrix with
-independent rows, indexed by a finite type of cardinality `m`, let `x` be a fixed vector and let
-`ε ≥ 0`. If every coordinate of `A x` satisfies the linear small-ball bound
-`P(‖(A x) i‖ < r) ≤ K * r + a` at every radius `r ≥ ε`, then
-`P(‖A x‖ < ε √m) ≤ (2 e (2 K ε + a)) ^ m`. -/
+/-- *Small-ball bound for the image of a fixed vector.* Let {lean}`A` be a random matrix with
+independent rows, indexed by a finite type of cardinality {lean}`m`, let {lean}`x` be a fixed vector
+and let $`\varepsilon \ge 0`. If every coordinate of $`A x` satisfies the linear small-ball bound
+$`P(\|(A x) i\| < r) \le K \cdot r + a` at every radius $`r \ge \varepsilon`, then
+$`P(\|A x\| < \varepsilon \sqrt{m}) \le (2 e (2 K \varepsilon + a))^m`. -/
 theorem measureReal_norm_toEuclideanLin_lt_mul_sqrt_le {Ω m n 𝕜 : Type*} [MeasurableSpace Ω]
     [Fintype m] [Fintype n] [DecidableEq n] [RCLike 𝕜] [MeasurableSpace 𝕜]
     [OpensMeasurableSpace 𝕜] {P : Measure Ω} {A : Ω → Matrix m n 𝕜}
@@ -87,10 +92,10 @@ theorem measureReal_norm_toEuclideanLin_lt_mul_sqrt_le {Ω m n 𝕜 : Type*} [Me
   have hsq := pow_lt_pow_left₀ hω (norm_nonneg _) two_ne_zero
   rwa [norm_toEuclideanLin_sq, mul_pow, Real.sq_sqrt (Nat.cast_nonneg _)] at hsq
 
-/-- **Single-scale tensorization for the rows of a random matrix.** Let `A` be a `p × N`
-random matrix with independent rows, `v` a vector and `0 ≤ s`. If each row satisfies
-`|Aᵢ ⬝ v| ≤ s` with probability at most `q` and `t ^ 2 ≤ (k + 1) s ^ 2`, then `‖A v‖ ≤ t` has
-probability at most `C(p, p - k) q ^ (p - k)`. -/
+/-- *Single-scale tensorization for the rows of a random matrix.* Let {lean}`A` be a $`p \times N`
+random matrix with independent rows, {lean}`v` a vector and $`0 \le s`. If each row satisfies
+$`|A_i \cdot v| \le s` with probability at most {lean}`q` and $`t^2 \le (k + 1) s^2`, then
+$`\|A v\| \le t` has probability at most $`C(p, p - k) q^{p - k}`. -/
 theorem measure_norm_toEuclideanLin_le_le {Ω m n 𝕜 : Type*} [MeasurableSpace Ω] [Fintype m]
     [Fintype n] [DecidableEq n] [RCLike 𝕜] [MeasurableSpace 𝕜] [OpensMeasurableSpace 𝕜]
     {P : Measure Ω} {A : Ω → Matrix m n 𝕜} (hind : iIndepFun (fun i ω ↦ (A ω).row i) P)
@@ -106,13 +111,13 @@ theorem measure_norm_toEuclideanLin_le_le {Ω m n 𝕜 : Type*} [MeasurableSpace
   rw [Set.mem_ofPred_eq, ← norm_toEuclideanLin_sq]
   exact pow_le_pow_left₀ (norm_nonneg _) hω 2
 
-/-- **Small-ball bound for a vector with a large least common denominator.** Let `A` be a random
-matrix whose entries are independent, with the entries of row `i` distributed according to
-`μ i`, and suppose every `μ i` gives mass at most `1 - b` to each open interval of length `2`. If
-the least common denominator `LCD_{α,γ}(x)` of a vector `x ≠ 0` is at least `L > 0`, with
-`γ > 0`, then for every `t ≥ 0`,
-`P(‖A x‖ < t √m) ≤ (2 e (16 π (2 t + L⁻¹) / (γ ‖x‖ √b) + 4 exp (1 - α² b / 2))) ^ m`,
-where `m` is the number of rows. -/
+/-- *Small-ball bound for a vector with a large least common denominator.* Let {lean}`A` be a random
+matrix whose entries are independent, with the entries of row $`i` distributed according to
+$`\mu i`, and suppose every $`\mu i` gives mass at most $`1 - b` to each open interval of length
+$`2`. If the least common denominator $`\operatorname{LCD}_{\alpha,\gamma}(x)` of a vector
+$`x \ne 0` is at least $`L > 0`, with $`\gamma > 0`, then for every $`t \ge 0`,
+$`P(\|A x\| < t \sqrt{m}) \le (2 e (16 \pi (2 t + L^{-1}) / (\gamma \|x\| \sqrt{b}) + 4 \exp (1 - \alpha^2 b / 2)))^m`,
+where {lean}`m` is the number of rows. -/
 theorem measureReal_norm_toEuclideanLin_lt_mul_sqrt_le_of_ofReal_le_leastCommonDenominator
     {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] [DecidableEq n]
     {P : Measure Ω} {A : Ω → Matrix m n ℝ}

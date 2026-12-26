@@ -9,25 +9,30 @@ public import TauCeti.Probability.Distributions.Gaussian.NullSets
 public import TauCeti.Probability.Distributions.Gaussian.ShiftInequality
 public import Mathlib.MeasureTheory.Integral.Prod
 
+set_option doc.verso true
+
 /-!
 # Gaussian smoothing of bounded functions
 
-Gaussian smoothing averages a function at `x + σ • z`, where `z` has standard Gaussian law.
-For a measurable function taking values in `[0, 1]`, its smoothing takes values in the same
-interval. At nonzero noise scale, attaining either endpoint at even one point forces the
-original function to equal that endpoint almost everywhere and the smoothing to equal it
-everywhere. Otherwise the smoothing lies strictly between zero and one at every point.
+Gaussian smoothing averages a function at $`x + \sigma \cdot z`, where $`z` has standard Gaussian
+law. For a measurable function taking values in $`[0, 1]`, its smoothing takes values in the same
+interval. At nonzero noise scale, attaining either endpoint at even one point forces the original
+function to equal that endpoint almost everywhere and the smoothing to equal it everywhere.
+Otherwise the smoothing lies strictly between zero and one at every point.
 
 These endpoint characterizations separate the constant cases from the interior case needed
 when composing smoothed probabilities with the Gaussian quantile.
 
-Translating the point of evaluation by `δ` translates the Gaussian noise by `δ / σ`, so the
-Gaussian shift inequality bounds how far a smoothing can move: with `Φ = cdf (gaussianReal 0 1)`,
-if `Φ t ≤ smooth σ f x` then `Φ (t - ‖δ‖ / |σ|) ≤ smooth σ f (x + δ)`, and symmetrically for
-upper bounds.
+Translating the point of evaluation by $`\delta` translates the Gaussian noise by
+$`\delta / \sigma`, so the Gaussian shift inequality bounds how far a smoothing can move: with
+$`\Phi = \operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`, if
+$`\Phi(t) \le \operatorname{smooth}(\sigma, f, x)` then
+$`\Phi(t - \|\delta\| / |\sigma|) \le \operatorname{smooth}(\sigma, f, x + \delta)`, and
+symmetrically for upper bounds.
 
-The smoothing of the indicator of a closed half-space `{y | ⟪y, u⟫ ≤ b}` with unit normal `u`
-has the closed form `x ↦ Φ ((b - ⟪x, u⟫) / |σ|)`, the equality case of the shift inequality.
+The smoothing of the indicator of a closed half-space $`\{y \mid \langle y, u \rangle \le b\}` with
+unit normal $`u` has the closed form $`x \mapsto \Phi((b - \langle x, u \rangle) / |\sigma|)`, the
+equality case of the shift inequality.
 -/
 
 public section
@@ -42,7 +47,8 @@ namespace TauCeti.Probability.RandomizedSmoothing
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [FiniteDimensional ℝ E] [MeasurableSpace E]
 
-/-- Gaussian smoothing with noise scale `σ`. For probabilistic applications `σ` is positive. -/
+/-- Gaussian smoothing with noise scale {lean}`σ`. For probabilistic applications {lean}`σ` is
+positive. -/
 def smooth (σ : ℝ) (f : E → ℝ) (x : E) : ℝ :=
   ∫ z, f (x + σ • z) ∂stdGaussian E
 
@@ -169,10 +175,11 @@ theorem smooth_trichotomy {f : E → ℝ} (hf : Measurable f)
   · exact Or.inr (Or.inl ⟨ho, fun x => (smooth_eq_one_iff hf h0 h1 hσ x).2 ho⟩)
   exact Or.inr (Or.inr fun x => (smooth_mem_Ioo_iff hf h0 h1 hσ x).2 ⟨hz, ho⟩)
 
-/-! ### Translating the point of evaluation -/
+/-! ## Translating the point of evaluation -/
 
 omit [BorelSpace E] in
-/-- Smoothing at `x + δ` is the Gaussian mean of the integrand at `x`, translated by `σ⁻¹ • δ`. -/
+/-- Smoothing at $`x + \delta` is the Gaussian mean of the integrand at {lean}`x`, translated by
+$`\sigma^{-1} \cdot \delta`. -/
 private theorem smooth_add_eq_integral_comp_add {σ : ℝ} (hσ : σ ≠ 0) (f : E → ℝ) (x δ : E) :
     smooth σ f (x + δ) = ∫ z, f (x + σ • (z + σ⁻¹ • δ)) ∂stdGaussian E := by
   simp only [smooth_def, smul_add, smul_inv_smul₀ hσ]
@@ -181,13 +188,13 @@ private theorem smooth_add_eq_integral_comp_add {σ : ℝ} (hσ : σ ≠ 0) (f :
   abel
 
 omit [FiniteDimensional ℝ E] [MeasurableSpace E] [BorelSpace E] in
-/-- The shift `σ⁻¹ • δ` has norm `‖δ‖ / |σ|`. -/
+/-- The shift $`\sigma^{-1} \cdot \delta` has norm $`\|\delta\| / |\sigma|`. -/
 private theorem norm_inv_smul_eq_div (σ : ℝ) (δ : E) : ‖σ⁻¹ • δ‖ = ‖δ‖ / |σ| := by
   simp [norm_smul, div_eq_inv_mul]
 
-/-- **Gaussian shift inequality for smoothings, lower form.** If the smoothing of a
-`[0, 1]`-valued function at `x` is at least `Φ t`, then its smoothing at `x + δ` is at least
-`Φ (t - ‖δ‖ / |σ|)`. -/
+/-- *Gaussian shift inequality for smoothings, lower form.* If the smoothing of a $`[0, 1]`-valued
+function at {lean}`x` is at least $`\Phi t`, then its smoothing at $`x + \delta` is at least
+$`\Phi (t - \|\delta\| / |\sigma|)`. -/
 theorem cdf_gaussianReal_sub_norm_div_le_smooth_add {f : E → ℝ} (h0 : ∀ z, 0 ≤ f z)
     (h1 : ∀ z, f z ≤ 1) {σ : ℝ} (hσ : σ ≠ 0) {t : ℝ} {x : E}
     (ht : cdf (gaussianReal 0 1) t ≤ smooth σ f x) (δ : E) :
@@ -196,9 +203,9 @@ theorem cdf_gaussianReal_sub_norm_div_le_smooth_add {f : E → ℝ} (h0 : ∀ z,
   exact cdf_gaussianReal_sub_norm_le_integral_comp_add_right (g := fun z => f (x + σ • z))
     (.of_forall fun _ => h0 _) (.of_forall fun _ => h1 _) ht _
 
-/-- **Gaussian shift inequality for smoothings, upper form.** If the smoothing of a
-`[0, 1]`-valued function at `x` is at most `Φ t`, then its smoothing at `x + δ` is at most
-`Φ (t + ‖δ‖ / |σ|)`. -/
+/-- *Gaussian shift inequality for smoothings, upper form.* If the smoothing of a $`[0, 1]`-valued
+function at {lean}`x` is at most $`\Phi t`, then its smoothing at $`x + \delta` is at most
+$`\Phi (t + \|\delta\| / |\sigma|)`. -/
 theorem smooth_add_le_cdf_gaussianReal_add_norm_div {f : E → ℝ} (h0 : ∀ z, 0 ≤ f z)
     (h1 : ∀ z, f z ≤ 1) {σ : ℝ} (hσ : σ ≠ 0) {t : ℝ} {x : E}
     (ht : smooth σ f x ≤ cdf (gaussianReal 0 1) t) (δ : E) :
@@ -209,8 +216,9 @@ theorem smooth_add_le_cdf_gaussianReal_add_norm_div {f : E → ℝ} (h0 : ∀ z,
 
 /-! ### Half-space indicators -/
 
-/-- The smoothing at noise scale `σ ≠ 0` of the indicator of the closed half-space
-`{y | ⟪y, u⟫ ≤ b}` with unit normal `u` is `x ↦ Φ ((b - ⟪x, u⟫) / |σ|)`. -/
+/-- The smoothing at noise scale $`\sigma \ne 0` of the indicator of the closed half-space
+{lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u` is
+$`x \mapsto \Phi((b - \langle x, u \rangle) / |\sigma|)`. -/
 theorem smooth_indicator_setOf_inner_le {σ : ℝ} {u : E} (hu : ‖u‖ = 1) (b : ℝ) (hσ : σ ≠ 0)
     (x : E) :
     smooth σ ({y : E | ⟪y, u⟫ ≤ b}.indicator 1) x =
@@ -220,8 +228,8 @@ theorem smooth_indicator_setOf_inner_le {σ : ℝ} {u : E} (hu : ‖u‖ = 1) (b
   rw [Pi.one_comp, integral_indicator_one (measurableSet_le (by fun_prop) measurable_const)]
   exact measureReal_stdGaussian_setOf_inner_add_smul_le hu b hσ x
 
-/-- At noise scale `σ ≠ 0`, the smoothing of the indicator of the closed half-space
-`{y | ⟪y, u⟫ ≤ b}` with unit normal `u` takes values in `(0, 1)`. -/
+/-- At noise scale $`\sigma \ne 0`, the smoothing of the indicator of the closed half-space
+{lean}`{y | ⟪y, u⟫ ≤ b}` with unit normal {lean}`u` takes values in $`(0, 1)`. -/
 theorem smooth_indicator_setOf_inner_le_mem_Ioo {σ : ℝ} {u : E} (hu : ‖u‖ = 1) (b : ℝ)
     (hσ : σ ≠ 0) (x : E) : smooth σ ({y : E | ⟪y, u⟫ ≤ b}.indicator 1) x ∈ Ioo 0 1 := by
   rw [smooth_indicator_setOf_inner_le hu b hσ]

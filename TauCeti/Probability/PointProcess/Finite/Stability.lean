@@ -8,48 +8,56 @@ module
 public import TauCeti.Probability.PointProcess.Finite.Papangelou
 public import Mathlib.Algebra.Order.GroupWithZero.Canonical
 import Mathlib.Algebra.Order.BigOperators.Group.Finset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Local and Ruelle stability
 
-Let `W` be a set of points and `φ` a function on points. A function `h` on the finite subsets
-of `α`, such as the unnormalised density of a finite point process in the window `W`, is
-*locally stable* on `W` with bound `φ` if adding a point `ξ ∈ W` to a configuration `x ⊆ W`
-multiplies `h` by at most `φ ξ`: `h (x ∪ {ξ}) ≤ φ ξ * h x`. It is *Ruelle stable* on `W` with
-bound `φ` if `h x ≤ a * ∏_{ξ ∈ x} φ ξ` for a constant `a` and all `x ⊆ W` (Møller and
-Waagepetersen, Definition 6.2 and (6.10)). With `φ` integrable these bounds make `h` integrable
-against the Poisson law of the window, which is how the densities of the Strauss, multiscale
-and area-interaction processes are shown to be normalisable.
+Let $`W` be a set of points and $`\varphi` a function on points. A function $`h` on the finite
+subsets of $`\alpha`, such as the unnormalised density of a finite point process in the window $`W`,
+is _locally stable_ on $`W` with bound $`\varphi` if adding a point $`\xi \in W` to a configuration
+$`x \subseteq W` multiplies $`h` by at most $`\varphi \xi`:
+$`h(x \cup \{\xi\}) \le \varphi(\xi) \cdot h(x)`. It is _Ruelle stable_ on $`W` with bound
+$`\varphi` if $`h(x) \le a \cdot \prod_{\xi \in x} \varphi(\xi)` for a constant $`a` and all
+$`x \subseteq W` (Møller and Waagepetersen, Definition 6.2 and (6.10)). With $`\varphi` integrable
+these bounds make $`h` integrable against the Poisson law of the window, which is how the densities
+of the Strauss, multiscale and area-interaction processes are shown to be normalisable.
 
-The values lie in a commutative monoid whose multiplication is monotone, such as `ℝ≥0`, `ℝ≥0∞`
-or any linearly ordered commutative monoid with zero; heredity also needs `0` to be the least
-element, and the statements involving the Papangelou intensity need a linearly ordered group with
-zero, such as `ℝ≥0`.
+The values lie in a commutative monoid whose multiplication is monotone, such as $`\mathbb{R}\ge0`,
+$`\mathbb{R}\ge0\infty` or any linearly ordered commutative monoid with zero; heredity also needs
+$`0` to be the least element, and the statements involving the Papangelou intensity need a linearly
+ordered group with zero, such as $`\mathbb{R}\ge0`.
 
 ## Main results
 
-* `TauCeti.Probability.IsLocallyStable`, `TauCeti.Probability.IsRuelleStable`: local and Ruelle
-  stability on a window.
-* `TauCeti.Probability.IsLocallyStable.le_mul_prod`: a locally stable `h` satisfies
-  `h x ≤ h ∅ * ∏_{ξ ∈ x} φ ξ` on `W`, so it is Ruelle stable with constant `h ∅`
-  (`TauCeti.Probability.IsLocallyStable.isRuelleStable`).
-* `TauCeti.Probability.IsLocallyStable.ne_zero`: a locally stable function is hereditary on `W`.
-* `TauCeti.Probability.IsLocallyStable.papangelou_le`: its Papangelou intensity satisfies
-  `papangelou h x ξ ≤ φ ξ` for `x ⊆ W` and `ξ ∈ W \ x`.
-* `TauCeti.Probability.IsHereditary.isLocallyStable_iff`: for a hereditary function, local
-  stability is exactly the bound `papangelou h x ξ ≤ φ ξ` for `x ⊆ W` and `ξ ∈ W \ x`.
-* `TauCeti.Probability.isLocallyStable_prod`, `TauCeti.Probability.isLocallyStable_pow_card`:
-  the Poisson densities `∏_{ξ ∈ x} φ ξ` and `β ^ n(x)` are locally stable, with equality.
+* {forward}`TauCeti.Probability.IsLocallyStable`, {forward}`TauCeti.Probability.IsRuelleStable`:
+  local and Ruelle stability on a window.
+* {forward}`TauCeti.Probability.IsLocallyStable.le_mul_prod`: a locally stable $`h` satisfies
+  $`h(x) \le h(\emptyset) \cdot \prod_{\xi \in x} \varphi(\xi)` on $`W`, so it is Ruelle stable with
+  constant $`h \emptyset` ({forward}`TauCeti.Probability.IsLocallyStable.isRuelleStable`).
+* {forward}`TauCeti.Probability.IsLocallyStable.ne_zero`: a locally stable function is hereditary on
+  $`W`.
+* {forward}`TauCeti.Probability.IsLocallyStable.papangelou_le`: its Papangelou intensity satisfies
+  $`\operatorname{papangelou}(h, x, \xi) \le \varphi(\xi)` for $`x \subseteq W` and
+  $`\xi \in W \setminus x`.
+* {forward}`TauCeti.Probability.IsHereditary.isLocallyStable_iff`: for a hereditary function, local
+  stability is exactly the bound $`\operatorname{papangelou}(h, x, \xi) \le \varphi(\xi)` for
+  $`x \subseteq W` and $`\xi \in W \setminus x`.
+* {forward}`TauCeti.Probability.isLocallyStable_prod`,
+  {forward}`TauCeti.Probability.isLocallyStable_pow_card`: the Poisson densities
+  $`\prod_{\xi \in x} \varphi \xi` and $`\beta^n(x)` are locally stable, with equality.
 
 ## References
 
 * J. Møller and R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman & Hall/CRC, 2004, Section 6.1.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics*, Chapman & Hall/CRC, 2019,
+* M. N. M. van Lieshout, _Theory of Spatial Statistics_, Chapman & Hall/CRC, 2019,
   Proposition 4.2.
 
-A counterpart of these consequences of local stability, `isLocallyStable_consequences`, is
-proved for real-valued functions in `MSSS/GibbsPointProcesses/Finite/Reference.lean` of
+A counterpart of these consequences of local stability, a lemma of that project, is
+proved for real-valued functions in the module MSSS.GibbsPointProcesses.Finite.Reference of
 https://github.com/bjbraams/lean-MSSS.
 -/
 
@@ -61,15 +69,16 @@ variable {α M : Type*}
 
 section Defs
 
-/-- A function `h` on finite sets is *locally stable* on `W` with bound `φ` if adding a point
-`ξ ∈ W` to a configuration `x ⊆ W` not containing it multiplies `h` by at most `φ ξ`:
-`h (x ∪ {ξ}) ≤ φ ξ * h x`. -/
+/-- A function {lean}`h` on finite sets is _locally stable_ on {lean}`W` with bound {lean}`φ` if
+adding a point $`\xi \in W` to a configuration $`x \subseteq W` not containing it multiplies
+{lean}`h` by at most $`\varphi \xi`: $`h(x \cup \{\xi\}) \le \varphi(\xi) \cdot h(x)`. -/
 def IsLocallyStable [DecidableEq α] [Mul M] [LE M] (W : Set α) (φ : α → M)
     (h : Finset α → M) : Prop :=
   ∀ x : Finset α, (x : Set α) ⊆ W → ∀ ξ ∈ W, ξ ∉ x → h (insert ξ x) ≤ φ ξ * h x
 
-/-- A function `h` on finite sets is *Ruelle stable* on `W` with bound `φ` if
-`h x ≤ a * ∏_{ξ ∈ x} φ ξ` for some constant `a` and every configuration `x ⊆ W`. -/
+/-- A function {lean}`h` on finite sets is _Ruelle stable_ on {lean}`W` with bound {lean}`φ` if
+$`h(x) \le a \cdot \prod_{\xi \in x} \varphi(\xi)` for some constant $`a` and every configuration
+$`x \subseteq W`. -/
 def IsRuelleStable [CommMonoid M] [LE M] (W : Set α) (φ : α → M) (h : Finset α → M) : Prop :=
   ∃ a : M, ∀ x : Finset α, (x : Set α) ⊆ W → h x ≤ a * ∏ ξ ∈ x, φ ξ
 
@@ -100,13 +109,14 @@ section Preorder
 
 variable [CommMonoid M] [Preorder M] [DecidableEq α]
 
-/-- The product `∏_{ξ ∈ x} φ ξ`, the shape of the density of a Poisson process, is locally
-stable with bound `φ`, with equality. -/
+/-- The product $`\prod_{\xi \in x} \varphi \xi`, the shape of the density of a Poisson process, is
+locally stable with bound {lean}`φ`, with equality. -/
 theorem isLocallyStable_prod (W : Set α) (φ : α → M) :
     IsLocallyStable W φ (fun x ↦ ∏ ξ ∈ x, φ ξ) := fun _ _ _ _ hξx ↦
   (Finset.prod_insert hξx).le
 
-/-- The function `β ^ n(x)` is locally stable with the constant bound `β`, with equality. -/
+/-- The function $`\beta^n(x)` is locally stable with the constant bound {lean}`β`, with equality.
+-/
 theorem isLocallyStable_pow_card (W : Set α) (β : M) :
     IsLocallyStable W (fun _ ↦ β) (fun x : Finset α ↦ β ^ x.card) := by
   simpa only [Finset.prod_const] using isLocallyStable_prod W fun _ ↦ β
@@ -120,7 +130,7 @@ variable [CommMonoid M] [Preorder M] [MulLeftMono M] {W : Set α} {φ ψ : α �
 
 section RuelleStable
 
-/-- Ruelle stability passes to a bound that is larger on `W`. -/
+/-- Ruelle stability passes to a bound that is larger on {lean}`W`. -/
 theorem IsRuelleStable.mono (hR : IsRuelleStable W φ h) (hφ : ∀ ξ ∈ W, φ ξ ≤ ψ ξ) :
     IsRuelleStable W ψ h := by
   obtain ⟨a, ha⟩ := hR
@@ -144,7 +154,7 @@ variable [DecidableEq α]
 
 section LocallyStable
 
-/-- Local stability passes to a bound that is larger on `W`. -/
+/-- Local stability passes to a bound that is larger on {lean}`W`. -/
 theorem IsLocallyStable.mono (hls : IsLocallyStable W φ h) (hφ : ∀ ξ ∈ W, φ ξ ≤ ψ ξ) :
     IsLocallyStable W ψ h :=
   fun x hx ξ hξ hξx ↦ (hls x hx ξ hξ hξx).trans (by gcongr; exact hφ ξ hξ)
@@ -162,8 +172,9 @@ theorem IsLocallyStable.const_mul (hls : IsLocallyStable W φ h) (c : M) :
   calc c * h (insert ξ x) ≤ c * (φ ξ * h x) := by gcongr; exact hls x hx ξ hξ hξx
     _ = φ ξ * (c * h x) := mul_left_comm _ _ _
 
-/-- A locally stable function is bounded by its value at a subconfiguration `y` times the bound
-at the remaining points: `h x ≤ h y * ∏_{ξ ∈ x \ y} φ ξ` for `y ⊆ x ⊆ W`. -/
+/-- A locally stable function is bounded by its value at a subconfiguration {lean}`y` times the
+bound at the remaining points: $`h(x) \le h(y) \cdot \prod_{\xi \in x \setminus y} \varphi(\xi)` for
+$`y \subseteq x \subseteq W`. -/
 theorem IsLocallyStable.le_mul_prod_sdiff (hls : IsLocallyStable W φ h) {x y : Finset α}
     (hxW : (x : Set α) ⊆ W) (hyx : y ⊆ x) : h x ≤ h y * ∏ ξ ∈ x \ y, φ ξ := by
   -- Add the points of `d = x \ y` to `y` one at a time.
@@ -187,13 +198,14 @@ theorem IsLocallyStable.le_mul_prod_sdiff (hls : IsLocallyStable W φ h) {x y : 
     gcongr
     exact ih (Finset.disjoint_of_subset_left (Finset.subset_insert a d) hdy) hW'
 
-/-- A locally stable function is bounded by its value at `∅` times the bound at the points:
-`h x ≤ h ∅ * ∏_{ξ ∈ x} φ ξ` for `x ⊆ W`. -/
+/-- A locally stable function is bounded by its value at {lean}`(∅ : Finset α)` times the bound at
+the points: $`h(x) \le h(\emptyset) \cdot \prod_{\xi \in x} \varphi(\xi)` for $`x \subseteq W`. -/
 theorem IsLocallyStable.le_mul_prod (hls : IsLocallyStable W φ h) {x : Finset α}
     (hxW : (x : Set α) ⊆ W) : h x ≤ h ∅ * ∏ ξ ∈ x, φ ξ := by
   simpa using hls.le_mul_prod_sdiff hxW (Finset.empty_subset x)
 
-/-- A locally stable function is Ruelle stable with the same bound and the constant `h ∅`. -/
+/-- A locally stable function is Ruelle stable with the same bound and the constant $`h \emptyset`.
+-/
 theorem IsLocallyStable.isRuelleStable (hls : IsLocallyStable W φ h) : IsRuelleStable W φ h :=
   ⟨h ∅, fun _ hx ↦ hls.le_mul_prod hx⟩
 
@@ -206,19 +218,19 @@ section MonoidWithZero
 variable [CommMonoidWithZero M] [PartialOrder M] [MulLeftMono M] [IsBotZeroClass M]
   [DecidableEq α] {W : Set α} {φ : α → M} {h : Finset α → M}
 
-/-- A locally stable function is hereditary on `W`: if `h x ≠ 0` for `x ⊆ W`, then `h y ≠ 0`
-for every `y ⊆ x`. -/
+/-- A locally stable function is hereditary on {lean}`W`: if {lean}`h x ≠ 0` for $`x \subseteq W`,
+then {lean}`h y ≠ 0` for every $`y \subseteq x`. -/
 theorem IsLocallyStable.ne_zero (hls : IsLocallyStable W φ h) {x y : Finset α}
     (hxW : (x : Set α) ⊆ W) (hyx : y ⊆ x) (hx : h x ≠ 0) : h y ≠ 0 := fun hy ↦
   hx <| nonpos_iff_eq_zero.1 <| by simpa [hy] using hls.le_mul_prod_sdiff hxW hyx
 
-/-- A locally stable function vanishes on every configuration in `W` containing one where it
+/-- A locally stable function vanishes on every configuration in {lean}`W` containing one where it
 vanishes. -/
 theorem IsLocallyStable.eq_zero_of_subset (hls : IsLocallyStable W φ h) {x y : Finset α}
     (hxW : (x : Set α) ⊆ W) (hyx : y ⊆ x) (hy : h y = 0) : h x = 0 :=
   not_not.mp fun hx ↦ hls.ne_zero hxW hyx hx hy
 
-/-- A locally stable function that vanishes off the configurations in `W` is hereditary. -/
+/-- A locally stable function that vanishes off the configurations in {lean}`W` is hereditary. -/
 theorem IsLocallyStable.isHereditary (hls : IsLocallyStable W φ h)
     (hW : ∀ x, h x ≠ 0 → (x : Set α) ⊆ W) : IsHereditary h :=
   isHereditary_def.2 fun x _ hyx hx ↦ hls.ne_zero (hW x hx) hyx hx
@@ -230,8 +242,8 @@ section GroupWithZero
 variable [LinearOrderedCommGroupWithZero M] [DecidableEq α] {W : Set α} {φ : α → M}
   {h : Finset α → M}
 
-/-- The Papangelou intensity of a locally stable function at a point `ξ ∈ W \ x`, for `x ⊆ W`, is
-at most the bound `φ ξ`. -/
+/-- The Papangelou intensity of a locally stable function at a point {lean}`ξ ∈ W \ x`, for
+$`x \subseteq W`, is at most the bound {lean}`φ ξ`. -/
 theorem IsLocallyStable.papangelou_le (hls : IsLocallyStable W φ h) {x : Finset α}
     (hxW : (x : Set α) ⊆ W) {ξ : α} (hξ : ξ ∈ W) (hξx : ξ ∉ x) : papangelou h x ξ ≤ φ ξ := by
   by_cases hx : h x = 0
@@ -240,8 +252,9 @@ theorem IsLocallyStable.papangelou_le (hls : IsLocallyStable W φ h) {x : Finset
   · rw [papangelou_def, div_le_iff₀ (pos_iff_ne_zero.2 hx)]
     exact hls x hxW ξ hξ hξx
 
-/-- A hereditary function is locally stable on `W` with bound `φ` exactly when its Papangelou
-intensity satisfies `papangelou h x ξ ≤ φ ξ` for every `x ⊆ W` and `ξ ∈ W \ x`. -/
+/-- A hereditary function is locally stable on {lean}`W` with bound {lean}`φ` exactly when its
+Papangelou intensity satisfies $`\operatorname{papangelou}(h, x, \xi) \le \varphi(\xi)` for every
+$`x \subseteq W` and $`\xi \in W \setminus x`. -/
 theorem IsHereditary.isLocallyStable_iff (hh : IsHereditary h) :
     IsLocallyStable W φ h ↔
       ∀ x : Finset α, (x : Set α) ⊆ W → ∀ ξ ∈ W, ξ ∉ x → papangelou h x ξ ≤ φ ξ := by

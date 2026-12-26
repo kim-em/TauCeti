@@ -8,31 +8,36 @@ module
 public import Mathlib.Probability.Process.Filtration
 import TauCeti.Dynamics.Ergodic.MeasurePreserving
 import TauCeti.MeasureTheory.MeasurableSpace.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pulling a filtration back along a measurable map
 
-A filtration `ℱ` on `β` and a measurable map `f : Ω → β` give the filtration on `Ω` whose level
-`i` is the pullback `(ℱ i).comap f`. It describes the information about a sample point of `Ω` that
-`ℱ` reveals about its image under `f`, for instance on a product space when `f` is the first
-projection.
+A filtration $`\mathcal{F}` on $`\beta` and a measurable map $`f : \Omega \to \beta` give the
+filtration on $`\Omega` whose level $`i` is the pullback $`\operatorname{comap}(f, \mathcal{F}(i))`.
+It describes the information about a sample point of $`\Omega` that $`\mathcal{F}` reveals about its
+image under $`f`, for instance on a product space when $`f` is the first projection.
 
-Conversely, when the levels of a filtration `ℱ` on `Ω` up to some time `N` are all pulled back
-along `f`, they are the levels of the pullback of a filtration on `β`. Together
-with `MeasureTheory.MeasurePreserving.condExp_comap`, this transports conditional expectations of
-functions of `f` up to time `N` to the image measure on `β`. When `β` is finite, it reduces a finite
-test of a martingale inequality on any probability space to a test on a finite probability space.
+Conversely, when the levels of a filtration $`\mathcal{F}` on $`\Omega` up to some time $`N` are all
+pulled back along $`f`, they are the levels of the pullback of a filtration on $`\beta`. Together
+with
+{name (scope := "TauCeti.MeasureTheory.Function.ConditionalExpectation.MeasurePreserving")}`MeasureTheory.MeasurePreserving.condExp_comap`,
+this transports conditional expectations of functions of $`f` up to time $`N` to the image measure
+on $`\beta`. When $`\beta` is finite, it reduces a finite test of a martingale inequality on any
+probability space to a test on a finite probability space.
 
 ## Main definitions
 
-* `MeasureTheory.Filtration.comap`: the pullback of a filtration along a measurable map.
+* {forward}`MeasureTheory.Filtration.comap`: the pullback of a filtration along a measurable map.
 
 ## Main results
 
-* `MeasureTheory.Filtration.comap_id`, `MeasureTheory.Filtration.comap_comap`: pulling back along
-  the identity, and along a composite map.
-* `MeasureTheory.Filtration.exists_comap_eq_of_le_comap`: levels pulled back along a measurable map
-  up to a fixed time are the levels of the pullback of a filtration on its target.
+* {forward}`MeasureTheory.Filtration.comap_id`, {forward}`MeasureTheory.Filtration.comap_comap`:
+  pulling back along the identity, and along a composite map.
+* {forward}`MeasureTheory.Filtration.exists_comap_eq_of_le_comap`: levels pulled back along a
+  measurable map up to a fixed time are the levels of the pullback of a filtration on its target.
 -/
 
 public section
@@ -41,8 +46,9 @@ namespace MeasureTheory.Filtration
 
 variable {Ω β ι : Type*} {m : MeasurableSpace Ω} {mβ : MeasurableSpace β}
 
-/-- The pullback of a filtration `ℱ` on `β` along a measurable map `f : Ω → β`: its level `i` is
-the σ-algebra `(ℱ i).comap f` of the preimages of `ℱ i`-measurable sets. -/
+/-- The pullback of a filtration {lean}`ℱ` on {lean}`β` along a measurable map
+$`f : \Omega \to \beta`: its level $`i` is the σ-algebra $`\operatorname{comap}(f, \mathcal{F}(i))`
+of the preimages of $`\mathcal{F} i`-measurable sets. -/
 def comap [Preorder ι] (ℱ : Filtration ι mβ) {f : Ω → β} (hf : Measurable f) : Filtration ι m where
   seq i := (ℱ i).comap f
   mono' _ _ hij := MeasurableSpace.comap_mono (ℱ.mono hij)
@@ -57,16 +63,18 @@ theorem comap_apply [Preorder ι] (ℱ : Filtration ι mβ) {f : Ω → β} (hf 
 theorem comap_id [Preorder ι] (ℱ : Filtration ι m) : ℱ.comap (@measurable_id Ω m) = ℱ :=
   Filtration.ext <| funext fun _ => MeasurableSpace.comap_id
 
-/-- Pulling a filtration back along `g` and then along `f` is pulling it back along `g ∘ f`. -/
+/-- Pulling a filtration back along {lean}`g` and then along {lean}`f` is pulling it back along
+$`g \circ f`. -/
 @[simp]
 theorem comap_comap [Preorder ι] {γ : Type*} {mγ : MeasurableSpace γ} (ℱ : Filtration ι mγ)
     {g : β → γ} (hg : Measurable g) {f : Ω → β} (hf : Measurable f) :
     (ℱ.comap hg).comap hf = ℱ.comap (hg.comp hf) :=
   Filtration.ext <| funext fun _ => MeasurableSpace.comap_comp
 
-/-- **Pulled back levels form a pullback filtration.** Let `f : Ω → β` be measurable. If the levels
-`ℱ i`, `i ≤ N`, of a filtration on `Ω` are pulled back along `f`, then they are the levels up to
-time `N` of the pullback along `f` of a filtration on `β`. -/
+/-- *Pulled back levels form a pullback filtration.* Let $`f : \Omega \to \beta` be measurable. If
+the levels $`\mathcal{F} i`, $`i \le N`, of a filtration on {lean}`Ω` are pulled back along
+{lean}`f`, then they are the levels up to time {lean}`N` of the pullback along {lean}`f` of a
+filtration on {lean}`β`. -/
 theorem exists_comap_eq_of_le_comap [LinearOrder ι]
     (ℱ : Filtration ι m) {f : Ω → β} (hf : Measurable f) {N : ι}
     (h : ∀ i ≤ N, ℱ i ≤ mβ.comap f) : ∃ 𝒢 : Filtration ι mβ, ∀ i ≤ N, 𝒢.comap hf i = ℱ i := by

@@ -17,75 +17,96 @@ public import TauCeti.Analysis.Matrix.Frobenius
 public import TauCeti.Algebra.BigOperators.Finset.Pairs
 import TauCeti.MeasureTheory.Function.L1Space.Integrable
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Wigner matrices
 
-A Wigner matrix of size `n` is read off the top-left `n × n` corner of an infinite array of
-random entries: complex entries `ξ (i, j)` at the strictly upper positions `i < j`, their complex
-conjugates below the diagonal, and real entries `η i` on the diagonal. The normalised matrix
-`Hₙ = Wₙ/√n` built this way is Hermitian at every sample point. Placing all sizes on one infinite
-array is the coupling used by almost-sure global laws such as the semicircle law.
+A Wigner matrix of size $`n` is read off the top-left $`n \times n` corner of an infinite array of
+random entries: complex entries $`\xi (i, j)` at the strictly upper positions $`i < j`, their
+complex conjugates below the diagonal, and real entries $`\eta i` on the diagonal. The normalised
+matrix $`H_n = W_n/\sqrt{n}` built this way is Hermitian at every sample point. Placing all sizes on
+one infinite array is the coupling used by almost-sure global laws such as the semicircle law.
 
-This file defines `TauCeti.wignerMatrix` and proves the structural facts consumed by the moment
-and resolvent methods:
+This file defines {forward}`TauCeti.wignerMatrix` and proves the structural facts consumed by the
+moment and resolvent methods:
 
-* the entry formulas and `wignerMatrix_isHermitian`;
-* the finite-coordinate constructor is Hermitian (`wignerMatrixOfCoordinates_isHermitian`)
+* the entry formulas and
+  {forward (full := TauCeti.wignerMatrix_isHermitian)}`wignerMatrix_isHermitian`;
+* the finite-coordinate constructor is Hermitian
+  ({forward (full := TauCeti.wignerMatrixOfCoordinates_isHermitian)}`wignerMatrixOfCoordinates_isHermitian`)
   and its Frobenius distance is controlled by the coordinate differences
-  (`norm_wignerMatrixOfCoordinates_sub_sq`, `lipschitzWith_wignerMatrixOfCoordinates`);
-* the Hermitian trace-square identity `Matrix.IsHermitian.trace_mul_self_eq_sum_norm_sq`;
-* the matrix depends only on the entries in its corner (`wignerMatrix_congr`,
-  `wignerMatrix_ite_lt`), and the top-left `m × m` corner of `Hₙ` is `√(m/n) Hₘ`
-  (`submatrix_castLE_wignerMatrix`);
-* measurability in the sample point from corner entries (`measurable_wignerMatrix`,
-  `aemeasurable_wignerMatrix`);
-* the fixed-size product-law characterization `hasLaw_wignerMatrix_of_iIndepFun`;
-* when the entries are independent, the minor `Hₙ` is independent of the off-diagonal entries of
-  the row and column removed from `Hₙ₊₁` (`indepFun_wignerMatrix_column`); the same holds for
-  the actual principal submatrix of `Hₙ₊₁` (`indepFun_submatrix_castSucc_wignerMatrix`),
-  independence restricts to the `< n` corner (`iIndepFun_sumElim_ofReal_subtype_lt`), and the law
-  of `Hₙ` depends only on the laws of the entries (`identDistrib_wignerMatrix`). For zero
-  diagonal and jointly independent, a.e.-measurable upper entries in the finite corner, deleting
-  any index gives a minor independent of the removed off-diagonal column
-  (`indepFun_submatrix_wignerMatrix_zero_column`);
+  ({forward (full := TauCeti.norm_wignerMatrixOfCoordinates_sub_sq)}`norm_wignerMatrixOfCoordinates_sub_sq`,
+  {forward (full := TauCeti.lipschitzWith_wignerMatrixOfCoordinates)}`lipschitzWith_wignerMatrixOfCoordinates`);
+* the Hermitian trace-square identity {name}`Matrix.IsHermitian.trace_mul_self_eq_sum_norm_sq`;
+* the matrix depends only on the entries in its corner
+  ({forward (full := TauCeti.wignerMatrix_congr)}`wignerMatrix_congr`,
+  {forward (full := TauCeti.wignerMatrix_ite_lt)}`wignerMatrix_ite_lt`), and the top-left
+  $`m \times m` corner of $`H_n` is $`\sqrt{m/n} H_m`
+  ({forward (full := TauCeti.submatrix_castLE_wignerMatrix)}`submatrix_castLE_wignerMatrix`);
+* measurability in the sample point from corner entries
+  ({forward (full := TauCeti.measurable_wignerMatrix)}`measurable_wignerMatrix`,
+  {forward (full := TauCeti.aemeasurable_wignerMatrix)}`aemeasurable_wignerMatrix`);
+* the fixed-size product-law characterization
+  {forward (full := TauCeti.hasLaw_wignerMatrix_of_iIndepFun)}`hasLaw_wignerMatrix_of_iIndepFun`;
+* when the entries are independent, the minor $`H_n` is independent of the off-diagonal entries of
+  the row and column removed from $`H_{n+1}`
+  ({forward (full := TauCeti.indepFun_wignerMatrix_column)}`indepFun_wignerMatrix_column`); the same
+  holds for the actual principal submatrix of $`H_{n+1}`
+  ({forward (full := TauCeti.indepFun_submatrix_castSucc_wignerMatrix)}`indepFun_submatrix_castSucc_wignerMatrix`),
+  independence restricts to the $`< n` corner
+  ({forward (full := TauCeti.iIndepFun_sumElim_ofReal_subtype_lt)}`iIndepFun_sumElim_ofReal_subtype_lt`),
+  and the law of $`H_n` depends only on the laws of the entries
+  ({forward (full := TauCeti.identDistrib_wignerMatrix)}`identDistrib_wignerMatrix`). For zero
+  diagonal and jointly independent, a.e.-measurable upper entries in the finite corner, deleting any
+  index gives a minor independent of the removed off-diagonal column
+  ({forward (full := TauCeti.indepFun_submatrix_wignerMatrix_zero_column)}`indepFun_submatrix_wignerMatrix_zero_column`);
 * entries at distinct off-diagonal unordered positions, and their squared absolute values, are
-  independent whenever the corner upper entries are (`iIndepFun_wignerMatrix_apply_of_ne`,
-  `iIndepFun_norm_wignerMatrix_apply_sq_of_ne`); in particular so are the off-diagonal entries of
-  each row and of each column (`iIndepFun_wignerMatrix_offDiag_row`,
-  `iIndepFun_wignerMatrix_offDiag_column`);
+  independent whenever the corner upper entries are
+  ({forward (full := TauCeti.iIndepFun_wignerMatrix_apply_of_ne)}`iIndepFun_wignerMatrix_apply_of_ne`,
+  {forward (full := TauCeti.iIndepFun_norm_wignerMatrix_apply_sq_of_ne)}`iIndepFun_norm_wignerMatrix_apply_sq_of_ne`);
+  in particular so are the off-diagonal entries of each row and of each column
+  ({forward (full := TauCeti.iIndepFun_wignerMatrix_offDiag_row)}`iIndepFun_wignerMatrix_offDiag_row`,
+  {forward (full := TauCeti.iIndepFun_wignerMatrix_offDiag_column)}`iIndepFun_wignerMatrix_offDiag_column`);
 * entries at the same unordered position have the same norm
-  (`norm_wignerMatrix_apply_eq_of_mk_eq`);
+  ({forward (full := TauCeti.norm_wignerMatrix_apply_eq_of_mk_eq)}`norm_wignerMatrix_apply_eq_of_mk_eq`);
 * centred upper corner entries give centred off-diagonal matrix entries
-  (`integral_wignerMatrix_apply_eq_zero_of_ne`), centred corner entries give centred matrix entries
-  (`integral_wignerMatrix_apply_eq_zero`), `Lᵖ` corner entries give `Lᵖ` matrix entries
-  (`memLp_wignerMatrix_apply`), bounded corner entries of
-  second absolute moment at most `σ ^ 2` give matrix entries whose higher absolute moments are
-  controlled by the entry bound and `σ ^ 2 / n` (`integral_norm_wignerMatrix_apply_pow_add_two_le`),
-  and a product of `k` entries of matrices of a family is integrable when the corner entries lie
-  in `Lᵏ` (`integrable_prod_wignerMatrix_family_apply`);
-* the normalisation check `E trₙ Hₙ² = (σ² + (n - 1) s)/n` when the diagonal entries have second
-  moment `σ²` and the off-diagonal ones second absolute moment `s`
-  (`integral_re_trace_wignerMatrix_mul_self`);
-* the squared entry norms of a Wigner matrix of size `n` sum to `1/n` times the squared diagonal
+  ({forward (full := TauCeti.integral_wignerMatrix_apply_eq_zero_of_ne)}`integral_wignerMatrix_apply_eq_zero_of_ne`),
+  centred corner entries give centred matrix entries
+  ({forward (full := TauCeti.integral_wignerMatrix_apply_eq_zero)}`integral_wignerMatrix_apply_eq_zero`),
+  $`L^p` corner entries give $`L^p` matrix entries
+  ({forward (full := TauCeti.memLp_wignerMatrix_apply)}`memLp_wignerMatrix_apply`), bounded corner
+  entries of second absolute moment at most $`\sigma^2` give matrix entries whose higher absolute
+  moments are controlled by the entry bound and $`\sigma^2 / n`
+  ({forward (full := TauCeti.integral_norm_wignerMatrix_apply_pow_add_two_le)}`integral_norm_wignerMatrix_apply_pow_add_two_le`),
+  and a product of $`k` entries of matrices of a family is integrable when the corner entries lie in
+  $`L^k`
+  ({forward (full := TauCeti.integrable_prod_wignerMatrix_family_apply)}`integrable_prod_wignerMatrix_family_apply`);
+* the normalisation check $`E tr_n H_n^2 = (\sigma^2 + (n - 1) s)/n` when the diagonal entries have
+  second moment $`\sigma^2` and the off-diagonal ones second absolute moment $`s`
+  ({forward (full := TauCeti.integral_re_trace_wignerMatrix_mul_self)}`integral_re_trace_wignerMatrix_mul_self`);
+* the squared entry norms of a Wigner matrix of size $`n` sum to $`1/n` times the squared diagonal
   coordinates plus twice the squared upper coordinates of the corner
-  (`sum_norm_wignerMatrix_apply_sq`);
-* the squared Frobenius distance of two Wigner matrices sharing a diagonal is `2/n` times the sum
+  ({forward (full := TauCeti.sum_norm_wignerMatrix_apply_sq)}`sum_norm_wignerMatrix_apply_sq`);
+* the squared Frobenius distance of two Wigner matrices sharing a diagonal is $`2/n` times the sum
   of the squared upper differences in the corner
-  (`norm_wignerMatrix_sub_sq_eq_sum_finStrictUpper`), so its expectation is
-  `2/n` times the sum of their second absolute moments
-  (`integral_norm_wignerMatrix_sub_sq_eq_sum`). Hence, if the upper differences in the corner of
-  size `n + 1` have second absolute moment `s`, the matrices differ by expected squared Frobenius
-  norm `n s` (`integral_norm_wignerMatrix_sub_sq`).
+  ({forward (full := TauCeti.norm_wignerMatrix_sub_sq_eq_sum_finStrictUpper)}`norm_wignerMatrix_sub_sq_eq_sum_finStrictUpper`),
+  so its expectation is $`2/n` times the sum of their second absolute moments
+  ({forward (full := TauCeti.integral_norm_wignerMatrix_sub_sq_eq_sum)}`integral_norm_wignerMatrix_sub_sq_eq_sum`).
+  Hence, if the upper differences in the corner of size $`n + 1` have second absolute moment $`s`,
+  the matrices differ by expected squared Frobenius norm $`n s`
+  ({forward (full := TauCeti.integral_norm_wignerMatrix_sub_sq)}`integral_norm_wignerMatrix_sub_sq`).
 
 Centring, the second-moment normalisation and independence of the entries are not properties of
 the constructor: each theorem that uses one states it as a hypothesis.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §2.4.
 -/
 
@@ -98,9 +119,9 @@ namespace TauCeti
 
 variable {Ω : Type*}
 
-/-- The normalised Wigner matrix `Wₙ/√n` built from the top-left `n × n` corner of an infinite
-array: complex entries `ξ` above the diagonal, their conjugates below it, and real entries `η` on
-it. A real symmetric Wigner matrix is the case of real-valued `ξ`. -/
+/-- The normalised Wigner matrix $`W_n/\sqrt{n}` built from the top-left $`n \times n` corner of an
+infinite array: complex entries {lean}`ξ` above the diagonal, their conjugates below it, and real
+entries {lean}`η` on it. A real symmetric Wigner matrix is the case of real-valued {lean}`ξ`. -/
 noncomputable def wignerMatrix (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
     Matrix (Fin n) (Fin n) ℂ :=
   Matrix.of fun i j ↦ ((Real.sqrt n)⁻¹ : ℂ) *
@@ -209,7 +230,7 @@ theorem wignerMatrixOfCoordinates_apply {n : ℕ}
       else (x (Sum.inr i) : ℂ) := by
   simp [wignerMatrixOfCoordinates]
 
-/-- The coordinate construction agrees with `wignerMatrix`. -/
+/-- The coordinate construction agrees with {name}`wignerMatrix`. -/
 theorem wignerMatrix_eq_wignerMatrixOfCoordinates {Ω : Type*}
     (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (n : ℕ) (ω : Ω) :
     wignerMatrix ξ η n ω =
@@ -292,19 +313,19 @@ theorem wignerMatrix_sub (ξ' : StrictUpper → Ω → ℂ) (η' : ℕ → Ω �
   simp only [wignerMatrix, of_apply, Matrix.sub_apply]
   split_ifs <;> simp_all [mul_sub, -Fin.val_fin_lt]
 
-/-- Above the diagonal the Wigner matrix has entry `ξ (i, j)/√n`. -/
+/-- Above the diagonal the Wigner matrix has entry $`\xi (i, j)/\sqrt{n}`. -/
 @[simp]
 theorem wignerMatrix_apply_of_lt {i j : Fin n} (h : i.val < j.val) :
     wignerMatrix ξ η n ω i j = (Real.sqrt n : ℂ)⁻¹ * ξ ⟨(i.val, j.val), h⟩ ω := by
   rw [wignerMatrix, of_apply, dite_eq_left h]
 
-/-- Below the diagonal the Wigner matrix has entry `conj (ξ (j, i))/√n`. -/
+/-- Below the diagonal the Wigner matrix has entry $`\operatorname{conj}(\xi(j, i))/\sqrt{n}`. -/
 @[simp]
 theorem wignerMatrix_apply_of_gt {i j : Fin n} (h : j.val < i.val) :
     wignerMatrix ξ η n ω i j = (Real.sqrt n : ℂ)⁻¹ * star (ξ ⟨(j.val, i.val), h⟩ ω) := by
   rw [wignerMatrix, of_apply, dite_eq_right h.not_gt, dite_eq_left h]
 
-/-- On the diagonal the Wigner matrix has entry `η i/√n`. -/
+/-- On the diagonal the Wigner matrix has entry $`\eta i/\sqrt{n}`. -/
 @[simp]
 theorem wignerMatrix_apply_self (i : Fin n) :
     wignerMatrix ξ η n ω i i = (Real.sqrt n : ℂ)⁻¹ * η i.val ω := by
@@ -403,7 +424,8 @@ theorem norm_wignerMatrix_apply_eq_of_mk_eq {i j i' j' : Fin n} (h : s(i, j) = s
   · rfl
   · rw [← (wignerMatrix_isHermitian ξ η ω n).apply, norm_star]
 
-/-- The Wigner matrix of size `n` depends only on the entries of the top-left `n × n` corner. -/
+/-- The Wigner matrix of size {lean}`n` depends only on the entries of the top-left $`n \times n`
+corner. -/
 theorem wignerMatrix_congr {Ω' : Type*} {ξ' : StrictUpper → Ω' → ℂ} {η' : ℕ → Ω' → ℝ}
     {ω' : Ω'} (hξ : ∀ ij : StrictUpper, ij.val.2 < n → ξ ij ω = ξ' ij ω')
     (hη : ∀ i < n, η i ω = η' i ω') :
@@ -415,16 +437,16 @@ theorem wignerMatrix_congr {Ω' : Type*} {ξ' : StrictUpper → Ω' → ℂ} {η
     rw [wignerMatrix_apply_self, wignerMatrix_apply_self, hη _ i.isLt]
   · rw [wignerMatrix_apply_of_gt _ _ _ h, wignerMatrix_apply_of_gt _ _ _ h, hξ ⟨_, h⟩ i.isLt]
 
-/-- Zeroing the array coordinates outside the top-left `n × n` corner leaves the Wigner matrix of
-size `n` unchanged. -/
+/-- Zeroing the array coordinates outside the top-left $`n \times n` corner leaves the Wigner matrix
+of size {lean}`n` unchanged. -/
 @[simp]
 theorem wignerMatrix_ite_lt (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (n : ℕ) :
     wignerMatrix (fun ij ↦ if ij.val.2 < n then ξ ij else 0)
       (fun i ↦ if i < n then η i else 0) n = wignerMatrix ξ η n :=
   funext fun ω' ↦ wignerMatrix_congr ω' (fun _ hij ↦ by simp [hij]) (fun _ hi ↦ by simp [hi])
 
-/-- The top-left `m × m` corner of the normalised Wigner matrix of size `n ≥ m` is `√(m/n)`
-times the normalised Wigner matrix of size `m`. -/
+/-- The top-left $`m \times m` corner of the normalised Wigner matrix of size $`n \ge m` is
+$`\sqrt{m/n}` times the normalised Wigner matrix of size {lean}`m`. -/
 theorem submatrix_castLE_wignerMatrix {m : ℕ} (hmn : m ≤ n) :
     (wignerMatrix ξ η n ω).submatrix (Fin.castLE hmn) (Fin.castLE hmn) =
       ((Real.sqrt m / Real.sqrt n : ℝ) : ℂ) • wignerMatrix ξ η m ω := by
@@ -452,8 +474,9 @@ section Frobenius
 
 open scoped Matrix.Norms.Frobenius
 
-/-- The squared entry norms of a Wigner matrix of size `n` sum to the squared diagonal
-coordinates plus twice the squared strictly upper coordinates of the corner, divided by `n`. -/
+/-- The squared entry norms of a Wigner matrix of size {lean}`n` sum to the squared diagonal
+coordinates plus twice the squared strictly upper coordinates of the corner, divided by {lean}`n`.
+-/
 theorem sum_norm_wignerMatrix_apply_sq (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (n : ℕ)
     (ω : Ω) :
     ∑ i : Fin n, ∑ j : Fin n, ‖wignerMatrix ξ η n ω i j‖ ^ 2 =
@@ -488,7 +511,7 @@ theorem norm_wignerMatrix_sub_sq_eq_sum_finStrictUpper
 
 /-- The squared Frobenius distance of two normalized Wigner matrices counts the squared
 diagonal errors once and the squared strictly upper errors twice, with an overall factor
-`1/n`. -/
+$`1/n`. -/
 theorem norm_wignerMatrixOfCoordinates_sub_sq {n : ℕ}
     (x y : (k : WignerCoordinateIndex n) → WignerCoordinateType k) :
     ‖wignerMatrixOfCoordinates x - wignerMatrixOfCoordinates y‖ ^ 2 =
@@ -500,8 +523,8 @@ theorem norm_wignerMatrixOfCoordinates_sub_sq {n : ℕ}
     wignerMatrix_sub, Matrix.frobenius_norm_sq_eq_sum_norm_sq, sum_norm_wignerMatrix_apply_sq]
   simp only [wignerCoordinates_inl, wignerCoordinates_inr]
 
-/-- With the Frobenius norm, the normalized Wigner constructor is `√2 / √n`-Lipschitz on
-the unscaled Hilbert coordinates. -/
+/-- With the Frobenius norm, the normalized Wigner constructor is $`\sqrt{2} / \sqrt{n}`-Lipschitz
+on the unscaled Hilbert coordinates. -/
 theorem lipschitzWith_wignerMatrixOfCoordinates {n : ℕ} :
     LipschitzWith (NNReal.sqrt 2 / NNReal.sqrt n)
       (fun x : PiLp 2 (@WignerCoordinateType n) ↦ wignerMatrixOfCoordinates x.ofLp) := by
@@ -526,7 +549,8 @@ section Measurability
 
 variable [MeasurableSpace Ω] {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- The Wigner matrix of size `n` as a function of the whole entry array, embedded in `ℂ`. -/
+/-- The Wigner matrix of size {lean}`n` as a function of the whole entry array, embedded in
+$`\mathbb{C}`. -/
 private noncomputable def wignerOfArray (n : ℕ) (g : StrictUpper ⊕ ℕ → ℂ) :
     Matrix (Fin n) (Fin n) ℂ :=
   wignerMatrix (fun ij g ↦ g (.inl ij)) (fun i g ↦ (g (.inr i)).re) n g
@@ -548,8 +572,8 @@ private theorem wignerOfArray_comp (n : ℕ) :
   ext1 ω
   exact wignerMatrix_congr ω (fun _ _ ↦ rfl) (fun _ _ ↦ by simp)
 
-/-- The coordinates of the entry array `Sum.elim ξ (ofReal ∘ η)`, indexed by `StrictUpper ⊕ ℕ`,
-are a.e.-measurable when the entries `ξ` and `η` are. -/
+/-- The coordinates of the entry array {lean}`Sum.elim ξ (fun i ω ↦ (η i ω : ℂ))`, indexed by
+{lean}`StrictUpper ⊕ ℕ`, are a.e.-measurable when the entries {lean}`ξ` and {lean}`η` are. -/
 theorem aemeasurable_sumElim_ofReal {P : Measure Ω} (hξ : ∀ ij, AEMeasurable (ξ ij) P)
     (hη : ∀ i, AEMeasurable (η i) P) (k : StrictUpper ⊕ ℕ) :
     AEMeasurable (Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) k) P := by
@@ -557,7 +581,7 @@ theorem aemeasurable_sumElim_ofReal {P : Measure Ω} (hξ : ∀ ij, AEMeasurable
   | inl ij => exact hξ ij
   | inr i => exact Complex.measurable_ofReal.comp_aemeasurable (hη i)
 
-/-- A Wigner matrix of size `n` whose corner entries are measurable is a measurable random
+/-- A Wigner matrix of size {lean}`n` whose corner entries are measurable is a measurable random
 matrix. -/
 theorem measurable_wignerMatrix {n : ℕ} (hξ : ∀ ij : StrictUpper, ij.val.2 < n → Measurable (ξ ij))
     (hη : ∀ i < n, Measurable (η i)) : Measurable (wignerMatrix ξ η n) := by
@@ -571,8 +595,8 @@ theorem measurable_wignerMatrix {n : ℕ} (hξ : ∀ ij : StrictUpper, ij.val.2 
   · simp only [wignerMatrix_apply_of_gt _ _ _ h]
     exact measurable_const.mul (continuous_star.measurable.comp (hξ _ i.isLt))
 
-/-- A Wigner matrix of size `n` whose corner entries are almost everywhere measurable is almost
-everywhere measurable. -/
+/-- A Wigner matrix of size {lean}`n` whose corner entries are almost everywhere measurable is
+almost everywhere measurable. -/
 theorem aemeasurable_wignerMatrix {P : Measure Ω} {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ ij) P)
     (hη : ∀ i < n, AEMeasurable (η i) P) : AEMeasurable (wignerMatrix ξ η n) P := by
@@ -594,11 +618,11 @@ section Independence
 
 variable [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- The indices of the entries of the top-left `n × n` corner. -/
+/-- The indices of the entries of the top-left $`n \times n` corner. -/
 private noncomputable def cornerIndices (n : ℕ) : Finset (StrictUpper ⊕ ℕ) :=
   ((Finset.range n ×ˢ Finset.range n).subtype fun ij ↦ ij.1 < ij.2).disjSum (Finset.range n)
 
-/-- The indices of the strictly upper entries of column `n`. -/
+/-- The indices of the strictly upper entries of column {lean}`n`. -/
 private noncomputable def columnIndices (n : ℕ) : Finset (StrictUpper ⊕ ℕ) :=
   ((Finset.range n ×ˢ {n}).subtype fun ij ↦ ij.1 < ij.2).disjSum ∅
 
@@ -618,9 +642,9 @@ private theorem disjoint_cornerIndices_columnIndices (n : ℕ) :
     omega
   · simp [columnIndices] at h₂
 
-/-- For independent entries, the Wigner matrix of size `n` (the scaled top-left minor of the
-matrix of size `n + 1`) is independent of the strictly upper entries `ξ (i, n)`, `i < n`, of the
-row and column removed from the matrix of size `n + 1`. -/
+/-- For independent entries, the Wigner matrix of size {lean}`n` (the scaled top-left minor of the
+matrix of size $`n + 1`) is independent of the strictly upper entries $`\xi (i, n)`, $`i < n`, of
+the row and column removed from the matrix of size $`n + 1`. -/
 theorem indepFun_wignerMatrix_column (hξ : ∀ ij, AEMeasurable (ξ ij) P)
     (hη : ∀ i, AEMeasurable (η i) P)
     (hindep : iIndepFun (fun k : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) k) P)
@@ -752,8 +776,8 @@ theorem identDistrib_wignerMatrix {Ω' : Type*} [MeasurableSpace Ω'] {P' : Meas
   rw [← wignerOfArray_comp, ← wignerOfArray_comp]
   exact (IdentDistrib.pi h hindep hindep').comp (measurable_wignerOfArray n)
 
-/-- Restricting an independent `StrictUpper ⊕ ℕ`-indexed entry array to the `n × n` corner
-preserves independence. -/
+/-- Restricting an independent {lean}`StrictUpper ⊕ ℕ`-indexed entry array to the $`n \times n`
+corner preserves independence. -/
 theorem iIndepFun_sumElim_ofReal_subtype_lt {n : ℕ}
     (hindep : iIndepFun (fun r : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) r) P) :
     iIndepFun
@@ -777,7 +801,7 @@ theorem iIndepFun_prod_sumElim_ofReal_subtype_lt {κ : Type*} {n : ℕ}
   refine (hindep.precomp hinj).congr fun r ↦ ?_
   rcases r with ⟨a, ij | i⟩ <;> rfl
 
-/-- View independent corner entries of one Wigner array as a family indexed by `Unit`. -/
+/-- View independent corner entries of one Wigner array as a family indexed by {name}`Unit`. -/
 theorem iIndepFun_unit_family_of_iIndepFun {n : ℕ}
     (hindep : iIndepFun
       (fun r : {ij : StrictUpper // ij.val.2 < n} ⊕ {i : ℕ // i < n} ↦
@@ -857,8 +881,8 @@ section Entries
 
 variable [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- A bound on the `k`th absolute moments of the entries in the `n × n` corner passes to Wigner
-entries with normalization factor `(√n)⁻ᵏ`. -/
+/-- A bound on the {lean}`k`th absolute moments of the entries in the $`n \times n` corner passes to
+Wigner entries with normalization factor $`(\sqrt{n})^{-k}`. -/
 theorem integral_norm_wignerMatrix_apply_pow_le {k n : ℕ} {B : ℝ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → ∫ ω, ‖ξ ij ω‖ ^ k ∂P ≤ B)
     (hη : ∀ i < n, ∫ ω, ‖η i ω‖ ^ k ∂P ≤ B) (i j : Fin n) :
@@ -871,8 +895,8 @@ theorem integral_norm_wignerMatrix_apply_pow_le {k n : ℕ} {B : ℝ}
   · simp only [norm_wignerMatrix_apply_of_ne _ _ _ h, mul_pow, integral_const_mul]
     exact mul_le_mul_of_nonneg_left (hξ _ (max_lt i.isLt j.isLt)) (by positivity)
 
-/-- If the upper corner entries of size `n` are centred, every off-diagonal entry of the `n × n`
-Wigner matrix has expectation zero. -/
+/-- If the upper corner entries of size {lean}`n` are centred, every off-diagonal entry of the
+$`n \times n` Wigner matrix has expectation zero. -/
 theorem integral_wignerMatrix_apply_eq_zero_of_ne {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → ∫ ω, ξ ij ω ∂P = 0)
     {i j : Fin n} (hne : i ≠ j) :
@@ -882,8 +906,8 @@ theorem integral_wignerMatrix_apply_eq_zero_of_ne {n : ℕ}
   · simp [wignerMatrix_apply_of_gt _ _ _ h, integral_const_mul, integral_conj,
       hξ ⟨(j.val, i.val), h⟩ i.isLt]
 
-/-- If the corner entries of size `n` are centred, every entry of the `n × n` Wigner matrix has
-expectation zero. -/
+/-- If the corner entries of size {lean}`n` are centred, every entry of the $`n \times n` Wigner
+matrix has expectation zero. -/
 theorem integral_wignerMatrix_apply_eq_zero {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → ∫ ω, ξ ij ω ∂P = 0)
     (hη : ∀ i < n, ∫ ω, η i ω ∂P = 0) (i j : Fin n) :
@@ -893,8 +917,8 @@ theorem integral_wignerMatrix_apply_eq_zero {n : ℕ}
     simp [integral_const_mul, integral_complex_ofReal, hη _ i.isLt]
   · exact integral_wignerMatrix_apply_eq_zero_of_ne hξ hne
 
-/-- If the corner entries of size `n` lie in `Lᵖ`, so does every entry of the `n × n` Wigner
-matrix. -/
+/-- If the corner entries of size {lean}`n` lie in $`L^p`, so does every entry of the $`n \times n`
+Wigner matrix. -/
 theorem memLp_wignerMatrix_apply {p : ℝ≥0∞} {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) p P)
     (hη : ∀ i < n, MemLp (η i) p P) (i j : Fin n) :
@@ -908,10 +932,10 @@ theorem memLp_wignerMatrix_apply {p : ℝ≥0∞} {n : ℕ}
   · simp only [wignerMatrix_apply_of_gt _ _ _ h]
     exact (hξ _ i.isLt).star.const_mul _
 
-/-- If the corner entries of size `n` are bounded by `K` in norm almost surely and have second
-absolute moments at most `σ ^ 2`, every entry of the `n × n` Wigner matrix has absolute moment of
-order `m + 2` at most `b ^ m * min (σ ^ 2 / n) (b ^ 2)`, where `b = K / √n` bounds the normalized
-entries. -/
+/-- If the corner entries of size {lean}`n` are bounded by {lean}`K` in norm almost surely and have
+second absolute moments at most $`\sigma^2`, every entry of the $`n \times n` Wigner matrix has
+absolute moment of order $`m + 2` at most $`b^m \cdot \min(\sigma^2 / n, b^2)`, where
+$`b = K / \sqrt{n}` bounds the normalized entries. -/
 theorem integral_norm_wignerMatrix_apply_pow_add_two_le [IsProbabilityMeasure P] {n : ℕ}
     {K σ : ℝ} (hξK : ∀ ij : StrictUpper, ij.val.2 < n → ∀ᵐ ω ∂P, ‖ξ ij ω‖ ≤ K)
     (hηK : ∀ i < n, ∀ᵐ ω ∂P, ‖η i ω‖ ≤ K)
@@ -939,8 +963,8 @@ theorem integral_norm_wignerMatrix_apply_pow_add_two_le [IsProbabilityMeasure P]
   exact integral_norm_pow_add_two_le hent hσn m
 
 open scoped Matrix.Norms.Frobenius in
-/-- If the corner entries of size `n` are square-integrable, the squared Frobenius norm of the
-`n × n` Wigner matrix is integrable. -/
+/-- If the corner entries of size {lean}`n` are square-integrable, the squared Frobenius norm of the
+$`n \times n` Wigner matrix is integrable. -/
 theorem integrable_norm_wignerMatrix_sq {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) 2 P)
     (hη : ∀ i < n, MemLp (η i) 2 P) :
@@ -951,9 +975,10 @@ theorem integrable_norm_wignerMatrix_sq {n : ℕ}
       (memLp_wignerMatrix_apply hξ hη i j).aestronglyMeasurable).mp
         (memLp_wignerMatrix_apply hξ hη i j)
 
-/-- A product of `k` entries of matrices of a family of `n × n` Wigner matrices, indexed by a
-finite type `ι` of cardinality `k`, the factor `s` reading the matrix of index `c s`, is integrable
-when the corner entries of size `n` lie in `Lᵏ`. The positions and indices may repeat. -/
+/-- A product of $`k` entries of matrices of a family of $`n \times n` Wigner matrices, indexed by a
+finite type {lean}`ι` of cardinality $`k`, the factor $`s` reading the matrix of index $`c(s)`, is
+integrable when the corner entries of size {lean}`n` lie in $`L^k`. The positions and indices may
+repeat. -/
 theorem integrable_prod_wignerMatrix_family_apply [IsFiniteMeasure P] {κ ι : Type*} [Fintype ι]
     {ξ : κ → StrictUpper → Ω → ℂ} {η : κ → ℕ → Ω → ℝ} {n : ℕ}
     (hξ : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ a ij) (Fintype.card ι) P)
@@ -1001,10 +1026,11 @@ private theorem integrable_norm_wignerMatrix_apply_sq
   · simp only [norm_wignerMatrix_apply_sq_of_ne _ _ _ hij]
     exact (hξ _).const_mul _
 
-/-- **Normalisation of Wigner matrices.** If the diagonal entries have second moment `σ²` and
-the strictly upper entries have second absolute moment `s`, then the expected normalised trace of
-`Hₙ²` is `(σ² + (n - 1) s)/n`. With `s = 1` this is `E trₙ Hₙ² = (nσ² + n(n - 1))/n² → 1`; no
-independence or centring is needed. -/
+/-- *Normalisation of Wigner matrices.* If the diagonal entries have second moment $`\sigma^2` and
+the strictly upper entries have second absolute moment {lean}`s`, then the expected normalised trace
+of $`H_n^2` is $`(\sigma^2 + (n - 1) s)/n`. With $`s = 1` this is
+$`E \operatorname{tr}_n H_n^2 = (n\sigma^2 + n(n - 1))/n^2 \to 1`; no independence or centring is
+needed. -/
 theorem integral_re_trace_wignerMatrix_mul_self {σ2 s : ℝ}
     (hξi : ∀ ij, Integrable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P) (hξ : ∀ ij, ∫ ω, ‖ξ ij ω‖ ^ 2 ∂P = s)
     (hηi : ∀ i, Integrable (fun ω ↦ η i ω ^ 2) P) (hη : ∀ i, ∫ ω, η i ω ^ 2 ∂P = σ2) (n : ℕ) :
@@ -1030,10 +1056,10 @@ theorem integral_re_trace_wignerMatrix_mul_self {σ2 s : ℝ}
   · field_simp
 
 open scoped Matrix.Norms.Frobenius in
-/-- Keeping the same diagonal, the expected squared Frobenius error at size `n` is `2 / n` times
-the sum of the second absolute moments of the upper-coordinate differences in the corner.
-Only the squared distances need to be integrable, so the differences themselves need not be
-measurable. They may have different laws, and entries outside the corner are unrestricted. -/
+/-- Keeping the same diagonal, the expected squared Frobenius error at size {lean}`n` is $`2 / n`
+times the sum of the second absolute moments of the upper-coordinate differences in the corner. Only
+the squared distances need to be integrable, so the differences themselves need not be measurable.
+They may have different laws, and entries outside the corner are unrestricted. -/
 theorem integral_norm_wignerMatrix_sub_sq_eq_sum {ξ' : StrictUpper → Ω → ℂ} {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → Integrable (fun ω ↦ ‖ξ ij ω - ξ' ij ω‖ ^ 2) P) :
     ∫ ω, ‖wignerMatrix ξ η n ω - wignerMatrix ξ' η n ω‖ ^ 2 ∂P =
@@ -1044,8 +1070,8 @@ theorem integral_norm_wignerMatrix_sub_sq_eq_sum {ξ' : StrictUpper → Ω → �
     integral_finsetSum _ fun u _ ↦ hξ _ (FinStrictUpper.toStrictUpper_val_snd_lt u)]
 
 open scoped Matrix.Norms.Frobenius in
-/-- Keeping the same diagonal, a common second absolute moment `s` of the upper-coordinate
-differences in the corner gives expected squared Frobenius error `n * s` at size `n + 1`.
+/-- Keeping the same diagonal, a common second absolute moment {lean}`s` of the upper-coordinate
+differences in the corner gives expected squared Frobenius error $`n \cdot s` at size $`n + 1`.
 Entries outside the corner are unrestricted. -/
 theorem integral_norm_wignerMatrix_sub_sq {ξ' : StrictUpper → Ω → ℂ} {n : ℕ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n + 1 →

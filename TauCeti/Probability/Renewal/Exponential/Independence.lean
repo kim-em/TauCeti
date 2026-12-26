@@ -11,6 +11,8 @@ import TauCeti.MeasureTheory.Measure.Restrict
 import TauCeti.Probability.Renewal.History
 import TauCeti.Probability.Renewal.Restart.Basic
 
+set_option doc.verso true
+
 /-!
 # Independence of the future of exponential renewals
 
@@ -24,7 +26,7 @@ sigma-algebra. All statements apply to arbitrary measurable realizations, includ
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapters I and XI.
 -/
 

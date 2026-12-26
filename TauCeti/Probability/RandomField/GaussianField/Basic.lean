@@ -16,38 +16,46 @@ import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import Mathlib.Probability.Moments.Variance
 import TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess
 import TauCeti.Probability.Distributions.Gaussian.Multivariate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian fields with given mean and covariance
 
-A real random field indexed by a set `T` is a family `Z : T → Ω → ℝ` of random variables on one
-probability space. It is a second-order field when every `Z t` is square integrable; its
-covariance kernel `(s, t) ↦ cov[Z s, Z t; P]` is then positive semidefinite, in Mathlib's sense
-for the infinite matrix `Matrix.of C` (finitely supported coefficient vectors). Conversely every
-mean function and every positive semidefinite kernel are the mean and covariance of a Gaussian
-field, realized as the coordinate process on `T → ℝ`. The law on `T → ℝ` of a Gaussian field
-with an almost everywhere measurable path map is determined by its mean and covariance.
+A real random field indexed by a set $`T` is a family $`Z : T \to \Omega \to \mathbb{R}` of random
+variables on one probability space. It is a second-order field when every $`Z(t)` is square
+integrable; its covariance kernel $`(s, t) \mapsto \operatorname{cov}[Z(s), Z(t); P]` is then
+positive semidefinite, in Mathlib's sense for the infinite matrix {forward_lean}`Matrix.of C`
+(finitely supported coefficient vectors). Conversely every mean function and every positive
+semidefinite kernel are the mean and covariance of a Gaussian field, realized as the coordinate
+process on $`T \to \mathbb{R}`. The law on $`T \to \mathbb{R}` of a Gaussian field with an almost
+everywhere measurable path map is determined by its mean and covariance.
 
 ## Main results
 
-* `TauCeti.exists_isGaussianProcess_coord`: for every `m : T → ℝ` and positive semidefinite
-  `C : T → T → ℝ` there is a probability measure on `T → ℝ` under which the coordinate process
-  is Gaussian with mean `m` and covariance `C`.
-* `TauCeti.map_eq_of_isGaussianProcess`: two Gaussian fields with almost everywhere measurable
-  path maps and the same means and covariances have the same law on `T → ℝ`.
-* `ProbabilityTheory.IsGaussianProcess.isSecondOrderField`: a Gaussian field is a second-order
-  field.
+* {forward}`TauCeti.exists_isGaussianProcess_coord`: for every $`m : T \to \mathbb{R}` and positive
+  semidefinite $`C : T \to T \to \mathbb{R}` there is a probability measure on $`T \to \mathbb{R}`
+  under which the coordinate process is Gaussian with mean $`m` and covariance $`C`.
+* {forward}`TauCeti.map_eq_of_isGaussianProcess`: two Gaussian fields with almost everywhere
+  measurable path maps and the same means and covariances have the same law on $`T \to \mathbb{R}`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.isSecondOrderField`: a Gaussian field is a
+  second-order field.
 
-The second-order-field API is provided by `TauCeti.Probability.RandomField.Basic`.
+The second-order-field API is provided by {module}`TauCeti.Probability.RandomField.Basic`.
 
-The existence and uniqueness proofs are adapted from the file `MSSS/RandomFields/Basic.lean` of
-`https://github.com/bjbraams/lean-MSSS`. Existence uses Mathlib's Kolmogorov extension theorem
-for the projective family of multivariate Gaussian laws, as Mathlib does for Brownian motion.
+The existence and uniqueness proofs are adapted from the file
+[MSSS/RandomFields/Basic.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/RandomFields/Basic.lean)
+of [https://github.com/bjbraams/lean-MSSS][leanMSSS]. Existence uses Mathlib's Kolmogorov extension
+theorem for the projective family of multivariate Gaussian laws, as Mathlib does for Brownian
+motion.
 
 ## References
 
-* M. N. M. van Lieshout, *Theory of Spatial Statistics*, CRC Press, 2019, Proposition 2.1.
-* C. Gaetan, X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Definition 1.3.
+* M. N. M. van Lieshout, _Theory of Spatial Statistics_, CRC Press, 2019, Proposition 2.1.
+* C. Gaetan, X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Definition 1.3.
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -60,9 +68,9 @@ namespace TauCeti
 
 variable {Ω T : Type*} [MeasurableSpace Ω]
 
-/-- **Gaussian fields with given mean and covariance.** For every set `T`, mean `m` and positive
-semidefinite kernel `C` there is a probability measure on `T → ℝ` under which the coordinate
-process is Gaussian with mean `m` and covariance `C`. -/
+/-- *Gaussian fields with given mean and covariance.* For every set {lean}`T`, mean {lean}`m` and
+positive semidefinite kernel {lean}`C` there is a probability measure on $`T \to \mathbb{R}` under
+which the coordinate process is Gaussian with mean {lean}`m` and covariance {lean}`C`. -/
 theorem exists_isGaussianProcess_coord (m : T → ℝ) (C : T → T → ℝ)
     (hC : (Matrix.of C).PosSemidef) :
     ∃ P : Measure (T → ℝ), IsProbabilityMeasure P ∧
@@ -92,9 +100,9 @@ theorem exists_isGaussianProcess_coord (m : T → ℝ) (C : T → T → ℝ)
     rw [Probability.covariance_eval_gaussianProjectiveFamily m hC] at hcov
     simpa [i, j, Finset.restrict_def] using hcov
 
-/-- **The law of a Gaussian field is determined by its mean and covariance**: two real Gaussian
+/-- *The law of a Gaussian field is determined by its mean and covariance*: two real Gaussian
 processes with almost everywhere measurable paths, the same means and the same covariances have
-the same law on `T → ℝ`. -/
+the same law on $`T \to \mathbb{R}`. -/
 theorem map_eq_of_isGaussianProcess {Ω' : Type*} [MeasurableSpace Ω'] {P : Measure Ω}
     {P' : Measure Ω'} {Z : T → Ω → ℝ} {Z' : T → Ω' → ℝ}
     (hZm : AEMeasurable (fun ω t ↦ Z t ω) P) (hZm' : AEMeasurable (fun ω t ↦ Z' t ω) P')

@@ -11,45 +11,53 @@ public import Mathlib.Analysis.Convex.SpecificFunctions.Basic
 public import Mathlib.Probability.Moments.Basic
 public import TauCeti.Probability.PopulationSampling.Reindex
 import TauCeti.Algebra.BigOperators.Perm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hoeffding's comparison of sampling without and with replacement
 
-Let `x : κ → E` be a finite population in a real vector space and let `f : E → ℝ` be convex.
-Hoeffding's comparison theorem says that the sample sum of a sample drawn without replacement is
-smaller in the convex order than the sample sum of a sample of the same size drawn with
-replacement: the mean of `f` of the first is at most the mean of `f` of the second. Applied to
-`f = exp (t ·)`, it transfers every bound on the moment generating function of a sum of
-independent draws to sampling without replacement, and with it the Chernoff tail bounds that are
-derived from such bounds.
+Let $`x : \kappa \to E` be a finite population in a real vector space and let
+$`f : E \to \mathbb{R}` be convex. Hoeffding's comparison theorem says that the sample sum of a
+sample drawn without replacement is smaller in the convex order than the sample sum of a sample of
+the same size drawn with replacement: the mean of $`f` of the first is at most the mean of $`f` of
+the second. Applied to $`f = \exp (t \cdot)`, it transfers every bound on the moment generating
+function of a sum of independent draws to sampling without replacement, and with it the Chernoff
+tail bounds that are derived from such bounds.
 
-The proof is by symmetrization over permutations. For an embedding `e : ι ↪ κ`, reading the
-population along `σ ∘ e` for a uniform permutation `σ` of `κ` samples it without replacement. Any
-index map `k : ι → κ` factors as `e' ∘ g` with `e'` an embedding and `g : ι → ι`. Averaging the
-word `x ∘ σ ∘ e' ∘ π ∘ g` over the permutations `π` of `ι` returns `x ∘ σ ∘ e'` on summing, since
-every position is hit equally often; Jensen's inequality then compares `f` of the sample sum along
-`σ ∘ e'` with the mean over `π`, and the reindexing `σ ↦ σ ∘ π'`, with `π'` the permutation of `κ`
-that `π` induces through `e'`, removes `π`. Averaging the result over all index maps `k`, and
-reindexing `k ↦ σ ∘ k`, gives the comparison. This argument is finite, and the finite-average
-lemmas are stated for convex `f : E → 𝕜` on a module over any linearly ordered field `𝕜`; only the
-statements about measures specialize to `ℝ`.
+The proof is by symmetrization over permutations. For an embedding
+$`e : \iota \hookrightarrow \kappa`, reading the population along $`\sigma \circ e` for a uniform
+permutation $`\sigma` of $`\kappa` samples it without replacement. Any index map
+$`k : \iota \to \kappa` factors as $`e' \circ g` with $`e'` an embedding and $`g : \iota \to \iota`.
+Averaging the word $`x \circ \sigma \circ e' \circ \pi \circ g` over the permutations $`\pi` of
+$`\iota` returns $`x \circ \sigma \circ e'` on summing, since every position is hit equally often;
+Jensen's inequality then compares $`f` of the sample sum along $`\sigma \circ e'` with the mean over
+$`\pi`, and the reindexing $`\sigma \mapsto \sigma \circ \pi'`, with $`\pi'` the permutation of
+$`\kappa` that $`\pi` induces through $`e'`, removes $`\pi`. Averaging the result over all index
+maps $`k`, and reindexing $`k \mapsto \sigma \circ k`, gives the comparison. This argument is
+finite, and the finite-average lemmas are stated for convex $`f : E \to \mathbb{k}` on a module over
+any linearly ordered field $`\mathbb{k}`; only the statements about measures specialize to
+$`\mathbb{R}`.
 
 ## Main results
 
-* `ConvexOn.map_sum_le_expect_perm_sum_comp`: `f (∑ yᵢ)` is at most the average over the
-  permutations `π` of `f (∑ y (π (g i)))`, for any self-map `g` of the index type;
-* `ConvexOn.expect_perm_map_sum_embedding_le`: the average over permutations `σ` of `κ` of
-  `f (∑ x (σ (e i)))` is at most that of `f (∑ x (σ (k i)))`, for any index map `k`;
-* `ConvexOn.expect_perm_map_sum_embedding_le_expect_pi`: the finite-average form of Hoeffding's
-  comparison;
-* `TauCeti.Probability.integral_sum_sampleWithoutReplacement_le`: Hoeffding's comparison for the
-  laws `sampleWithoutReplacement` and `sampleWithReplacement` of a deterministic population;
-* `TauCeti.Probability.mgf_sum_sampleWithoutReplacement_le`: its consequence for the moment
+* {forward}`ConvexOn.map_sum_le_expect_perm_sum_comp`: $`f(\sum_i y_i)` is at most the average over
+  the permutations $`\pi` of $`f(\sum_i y(\pi(g(i))))`, for any self-map $`g` of the index type;
+* {forward}`ConvexOn.expect_perm_map_sum_embedding_le`: the average over permutations $`\sigma` of
+  $`\kappa` of $`f(\sum_i x(\sigma(e(i))))` is at most that of $`f(\sum_i x(\sigma(k(i))))`, for any
+  index map $`k`;
+* {forward}`ConvexOn.expect_perm_map_sum_embedding_le_expect_pi`: the finite-average form of
+  Hoeffding's comparison;
+* {forward}`TauCeti.Probability.integral_sum_sampleWithoutReplacement_le`: Hoeffding's comparison
+  for the laws {name}`TauCeti.Probability.sampleWithoutReplacement` and
+  {name}`TauCeti.Probability.sampleWithReplacement` of a deterministic population;
+* {forward}`TauCeti.Probability.mgf_sum_sampleWithoutReplacement_le`: its consequence for the moment
   generating functions of real sample sums.
 
 ## References
 
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer. Statist.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer. Statist.
   Assoc. 58 (1963), 13–30, Theorem 4.
 * D. Gross and V. Nesme, *Note on sampling without replacing from a finite collection of
   matrices*, arXiv:1001.2738.
@@ -67,9 +75,9 @@ namespace ConvexOn
 variable {𝕜 ι κ E : Type*} [Field 𝕜] [LinearOrder 𝕜] [IsStrictOrderedRing 𝕜] [Fintype ι] [Fintype κ]
   [AddCommGroup E] [Module 𝕜 E] {f : E → 𝕜}
 
-/-- **Symmetrization by permutations.** For a convex `f`, a word `y : ι → E` and any self-map
-`g : ι → ι`, `f (∑ yᵢ)` is at most the average over the permutations `π` of `ι` of
-`f (∑ᵢ y (π (g i)))`. -/
+/-- *Symmetrization by permutations.* For a convex {lean}`f`, a word $`y : \iota \to E` and any
+self-map $`g : \iota \to \iota`, $`f(\sum_i y_i)` is at most the average over the permutations
+$`\pi` of {lean}`ι` of $`f(\sum_i y(\pi(g(i))))`. -/
 theorem map_sum_le_expect_perm_sum_comp [DecidableEq ι] (hf : ConvexOn 𝕜 Set.univ f)
     (y : ι → E) (g : ι → ι) :
     f (∑ i, y i) ≤ 𝔼 π : Equiv.Perm ι, f (∑ i, y (π (g i))) := by
@@ -91,10 +99,11 @@ theorem map_sum_le_expect_perm_sum_comp [DecidableEq ι] (hf : ConvexOn 𝕜 Set
       rw [expect_eq_sum_div_card, card_univ, div_eq_inv_mul, mul_sum]
       simp [P, smul_eq_mul]
 
-/-- **Hoeffding's comparison, one index map at a time.** For a convex `f`, a population
-`x : κ → E`, an embedding `e : ι ↪ κ` and any index map `k : ι → κ`, the average over the
-permutations `σ` of `κ` of `f (∑ x (σ (e i)))`, the mean of `f` of a sample sum without
-replacement, is at most the average of `f (∑ x (σ (k i)))`. -/
+/-- *Hoeffding's comparison, one index map at a time.* For a convex {lean}`f`, a population
+$`x : \kappa \to E`, an embedding $`e : \iota \hookrightarrow \kappa` and any index map
+$`k : \iota \to \kappa`, the average over the permutations $`\sigma` of {lean}`κ` of
+$`f(\sum_i x(\sigma(e(i))))`, the mean of {lean}`f` of a sample sum without replacement, is at most
+the average of $`f(\sum_i x(\sigma(k(i))))`. -/
 theorem expect_perm_map_sum_embedding_le [DecidableEq κ] (hf : ConvexOn 𝕜 Set.univ f)
     (x : κ → E) (e : ι ↪ κ) (k : ι → κ) :
     𝔼 σ : Equiv.Perm κ, f (∑ i, x (σ (e i))) ≤ 𝔼 σ : Equiv.Perm κ, f (∑ i, x (σ (k i))) := by
@@ -123,10 +132,11 @@ theorem expect_perm_map_sum_embedding_le [DecidableEq κ] (hf : ConvexOn 𝕜 Se
       _ = 𝔼 π : Equiv.Perm ι, 𝔼 σ : Equiv.Perm κ, f (∑ i, x (σ (e' (π (g i))))) := expect_comm ..
       _ = 𝔼 σ : Equiv.Perm κ, f (∑ i, x (σ (k i))) := by simp_rw [hπ, Fintype.expect_const]
 
-/-- **Hoeffding's comparison, finite-average form.** For a convex `f`, a population
-`x : κ → E` and an embedding `e : ι ↪ κ`, the average over the permutations `σ` of `κ` of
-`f (∑ x (σ (e i)))` is at most the average over all index maps `k : ι → κ` of `f (∑ x (k i))`:
-the mean of `f` of a sample sum without replacement is at most its mean with replacement. -/
+/-- *Hoeffding's comparison, finite-average form.* For a convex {lean}`f`, a population
+$`x : \kappa \to E` and an embedding $`e : \iota \hookrightarrow \kappa`, the average over the
+permutations $`\sigma` of {lean}`κ` of $`f(\sum_i x(\sigma(e(i))))` is at most the average over all
+index maps $`k : \iota \to \kappa` of $`f(\sum_i x(k(i)))`: the mean of {lean}`f` of a sample sum
+without replacement is at most its mean with replacement. -/
 theorem expect_perm_map_sum_embedding_le_expect_pi [DecidableEq ι] [DecidableEq κ]
     (hf : ConvexOn 𝕜 Set.univ f) (x : κ → E) (e : ι ↪ κ) :
     𝔼 σ : Equiv.Perm κ, f (∑ i, x (σ (e i))) ≤ 𝔼 k : ι → κ, f (∑ i, x (k i)) := by
@@ -145,11 +155,11 @@ end ConvexOn
 
 namespace TauCeti.Probability
 
-/-- **Hoeffding's comparison of sampling without and with replacement.** For a population
-`x : κ → E` in a real vector space whose points are measurable, a sample index `ι` that embeds in
-`κ`, and a convex `f : E → ℝ`, the mean of `f` of the sample sum under sampling without
-replacement is at most its mean under sampling with replacement. No measurability of `f` is
-assumed. -/
+/-- *Hoeffding's comparison of sampling without and with replacement.* For a population
+$`x : \kappa \to E` in a real vector space whose points are measurable, a sample index {lean}`ι`
+that embeds in {lean}`κ`, and a convex $`f : E \to \mathbb{R}`, the mean of {lean}`f` of the sample
+sum under sampling without replacement is at most its mean under sampling with replacement. No
+measurability of {lean}`f` is assumed. -/
 theorem integral_sum_sampleWithoutReplacement_le {ι κ E : Type*} [Fintype ι] [Finite κ]
     [MeasurableSpace κ] [MeasurableSingletonClass κ] [AddCommGroup E] [Module ℝ E]
     [MeasurableSpace E] [MeasurableSingletonClass E] (x : κ → E) (e : ι ↪ κ) {f : E → ℝ}
@@ -165,10 +175,10 @@ theorem integral_sum_sampleWithoutReplacement_le {ι κ E : Type*} [Fintype ι] 
   simpa [expect_eq_sum_div_card, div_eq_inv_mul] using
     hf.expect_perm_map_sum_embedding_le_expect_pi x e
 
-/-- **Moment generating functions without and with replacement.** For a real population
-`x : κ → ℝ` and a sample index `ι` that embeds in `κ`, the moment generating function of the
-sample sum under sampling without replacement is at most its moment generating function under
-sampling with replacement, at every real `t`. -/
+/-- *Moment generating functions without and with replacement.* For a real population
+$`x : \kappa \to \mathbb{R}` and a sample index {lean}`ι` that embeds in {lean}`κ`, the moment
+generating function of the sample sum under sampling without replacement is at most its moment
+generating function under sampling with replacement, at every real {lean}`t`. -/
 theorem mgf_sum_sampleWithoutReplacement_le {ι κ : Type*} [Fintype ι] [Finite κ]
     [MeasurableSpace κ] [MeasurableSingletonClass κ] (x : κ → ℝ) (e : ι ↪ κ) (t : ℝ) :
     mgf (fun y : ι → ℝ ↦ ∑ i, y i) (sampleWithoutReplacement (ι := ι) (Measure.dirac x)) t ≤

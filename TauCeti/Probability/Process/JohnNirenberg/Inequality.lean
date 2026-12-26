@@ -8,45 +8,54 @@ module
 public import TauCeti.Probability.Process.JohnNirenberg.Oscillation
 public import TauCeti.Probability.Process.JohnNirenberg.StoppedOscillation
 import TauCeti.Probability.Process.Adapted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The John–Nirenberg inequality for adapted sequences
 
-Let `f : ℤ → Ω → E` be strongly adapted to a filtration `ℱ` indexed by `ℤ`, on a measure space
-that is σ-finite on every level of `ℱ`. Write `A_q` for the conditional oscillation
-`TauCeti.conditionalOscillation μ ℱ f q` and `B_p` for the maximal conditional oscillation
-`TauCeti.maximalConditionalOscillation μ ℱ f p`. The **John–Nirenberg inequality for adapted
-sequences** (`TauCeti.maximalConditionalOscillation_le_johnNirenbergFactor_mul`) states that for
-all exponents `p, q > 0`,
+Let $`f : \mathbb{Z} \to \Omega \to E` be strongly adapted to a filtration $`\mathcal{F}` indexed by
+$`\mathbb{Z}`, on a measure space that is σ-finite on every level of $`\mathcal{F}`. Write $`A_q`
+for the conditional oscillation {name}`TauCeti.conditionalOscillation` of $`\mu, \mathcal{F}, f, q`
+and $`B_p` for the maximal conditional oscillation {name}`TauCeti.maximalConditionalOscillation` of
+$`\mu, \mathcal{F}, f, p`. The *John–Nirenberg
+inequality for adapted sequences*
+({forward}`TauCeti.maximalConditionalOscillation_le_johnNirenbergFactor_mul`) states that for all
+exponents $`p, q > 0`,
 
-`B_p ≤ K(p, q) A_q`, where `K(p, q) = 2^max(1, 1/q) (1 + q/m)^(m/q) (1 + m/q)` and `m = max(p, 1)`.
+$`B_p \le K(p, q) A_q`, where $`K(p, q) = 2^{\max(1, 1/q)} (1 + q/m)^{m/q} (1 + m/q)` and
+$`m = \max(p, 1)`.
 
-The constant `K(p, q)` is `TauCeti.johnNirenbergFactor p q`; for instance `K(1, 1) = 8`
-(`TauCeti.johnNirenbergFactor_one_one`). For `1 ≤ q` it is at most `2e (1 + m/q)`
-(`TauCeti.johnNirenbergFactor_le_of_one_le`), so it grows linearly in `p / q` for `1 ≤ q ≤ p`:
-`K(p, q) ≤ 4e p/q` (`TauCeti.johnNirenbergFactor_le_mul_div`). Together with `A_p ≤ B_p`
-(`TauCeti.conditionalOscillation_le_maximalConditionalOscillation`), any one of the oscillations
-controls all the others: a bound on the increments `fₙ - fₖ₋₁` in one `L^q` average on the sets of
-`ℱₖ` gives bounds in every `L^p` average, even for the running oscillation `⨆ n ≥ k, ‖fₙ - fₖ₋₁‖`.
+The constant $`K(p, q)` is {forward_lean}`TauCeti.johnNirenbergFactor p q`; for instance
+$`K(1, 1) = 8` ({forward}`TauCeti.johnNirenbergFactor_one_one`). For $`1 \le q` it is at most
+$`2e (1 + m/q)` ({forward}`TauCeti.johnNirenbergFactor_le_of_one_le`), so it grows linearly in
+$`p / q` for $`1 \le q \le p`: $`K(p, q) \le 4e p/q`
+({forward}`TauCeti.johnNirenbergFactor_le_mul_div`). Together with $`A_p \le B_p`
+({name}`TauCeti.conditionalOscillation_le_maximalConditionalOscillation`), any one of the
+oscillations controls all the others: a bound on the increments $`f_n - f_{k-1}` in one $`L^q`
+average on the sets of $`\mathcal{F}_k` gives bounds in every $`L^p` average, even for the running
+oscillation $`\sup_{n \ge k} \|f_n - f_{k-1}\|`.
 
 The proof combines two steps.
 
-* **Markov.** By the stopped moment bound `∫_A ‖f_τ - fₖ₋₁‖^q ≤ 2^max(q, 1) A_q^q μ(A)`, the
-  stopped oscillation exceeds the height `a` on at most the fraction `η` of each `A ∈ ℱₖ` as soon
-  as `2^max(q, 1) A_q^q ≤ η a^q`
-  (`TauCeti.stoppedOscillationBound_of_two_rpow_mul_conditionalOscillation_rpow_le`).
-* **Recursion.** Such a stopped oscillation bound gives `B_p ≤ a (1 - η^(1/p))⁻¹` for `p ≥ 1`
-  (`TauCeti.StoppedOscillationBound.maximalConditionalOscillation_le`), through the geometric
-  decay of the distribution of the running oscillation.
+* *Markov.* By the stopped moment bound
+  $`\int_A \|f_\tau - f_{k-1}\|^q \le 2^{\max(q, 1)} A_q^q \mu(A)`, the stopped oscillation exceeds
+  the height $`a` on at most the fraction $`\eta` of each $`A \in \mathcal{F}_k` as soon as
+  $`2^{\max(q, 1)} A_q^q \le \eta a^q`
+  ({forward}`TauCeti.stoppedOscillationBound_of_two_rpow_mul_conditionalOscillation_rpow_le`).
+* *Recursion.* Such a stopped oscillation bound gives $`B_p \le a (1 - \eta^{1/p})^{-1}` for
+  $`p \ge 1` ({forward}`TauCeti.StoppedOscillationBound.maximalConditionalOscillation_le`), through
+  the geometric decay of the distribution of the running oscillation.
 
-With `m = max(p, 1)` choose `η = (m / (m + q))^m` and `a = 2^max(1, 1/q) η^(-1/q) c` for `c > A_q`.
-Then `η^(-1/q) = (1 + q/m)^(m/q)` and `(1 - η^(1/m))⁻¹ = 1 + m/q`, so `B_m ≤ K(p, q) c`. Since
-power means increase with the exponent, `B_p ≤ B_m`, and letting `c` decrease to `A_q` gives the
-inequality.
+With $`m = \max(p, 1)` choose $`\eta = (m / (m + q))^m` and $`a = 2^{\max(1, 1/q)} \eta^{-1/q} c`
+for $`c > A_q`. Then $`\eta^{-1/q} = (1 + q/m)^{m/q}` and $`(1 - \eta^{1/m})^{-1} = 1 + m/q`, so
+$`B_m \le K(p, q) c`. Since power means increase with the exponent, $`B_p \le B_m`, and letting $`c`
+decrease to $`A_q` gives the inequality.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Section 3.2.d, pp. 187–191.
 -/
 
@@ -60,9 +69,9 @@ namespace TauCeti
 variable {Ω E : Type*} {m : MeasurableSpace Ω} [SeminormedAddCommGroup E] {μ : Measure Ω}
   {F : Filtration ℤ m} {f : ℤ → Ω → E} {a : ℝ≥0} {η : ℝ≥0∞} {p q : ℝ}
 
-/-- **Markov's step.** On a filtration with σ-finite levels, if
-`2^max(q, 1) A_q^q ≤ η a^q` for the conditional oscillation `A_q`, then `f` satisfies the stopped
-oscillation bound with height `a` and fraction `η`. -/
+/-- *Markov's step.* On a filtration with σ-finite levels, if $`2^{\max(q, 1)} A_q^q \le \eta a^q`
+for the conditional oscillation $`A_q`, then {lean}`f` satisfies the stopped oscillation bound with
+height {lean}`a` and fraction {lean}`η`. -/
 theorem stoppedOscillationBound_of_two_rpow_mul_conditionalOscillation_rpow_le
     [SigmaFiniteFiltration μ F] (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hq : 0 ≤ q)
     (ha : 0 < a) (h : 2 ^ max q 1 * conditionalOscillation μ F f q ^ q ≤ η * (a : ℝ≥0∞) ^ q) :
@@ -78,9 +87,9 @@ theorem stoppedOscillationBound_of_two_rpow_mul_conditionalOscillation_rpow_le
     _ ≤ η * (a : ℝ≥0∞) ^ q * μ A := by gcongr
     _ = (a : ℝ≥0∞) ^ q * (η * μ A) := by ring
 
-/-- **Moments of the running oscillation from a stopped bound.** If `f` satisfies the stopped
-oscillation bound with height `a > 0` and fraction `η`, then its maximal conditional
-`p`-oscillation is at most `a (1 - η^(1/p))⁻¹`, for every `p ≥ 1`. -/
+/-- *Moments of the running oscillation from a stopped bound.* If {lean}`f` satisfies the stopped
+oscillation bound with height $`a > 0` and fraction {lean}`η`, then its maximal conditional
+{lean}`p`-oscillation is at most $`a (1 - \eta^{1/p})^{-1}`, for every $`p \ge 1`. -/
 theorem StoppedOscillationBound.maximalConditionalOscillation_le (hf : StronglyAdapted F f)
     (h : StoppedOscillationBound μ F f a η) (ha : 0 < a) (hp : 1 ≤ p) :
     maximalConditionalOscillation μ F f p ≤ a * (1 - η ^ p⁻¹)⁻¹ := by
@@ -97,30 +106,30 @@ theorem StoppedOscillationBound.maximalConditionalOscillation_le (hf : StronglyA
   calc _ ≤ a * (1 - η ^ p⁻¹)⁻¹ * μ A ^ p⁻¹ / μ A ^ p⁻¹ := by gcongr
     _ = a * (1 - η ^ p⁻¹)⁻¹ := ENNReal.mul_div_cancel_right hA0 hAtop
 
-/-- The constant `K(p, q) = 2^max(1, 1/q) (1 + q/m)^(m/q) (1 + m/q)`, with `m = max(p, 1)`, of the
-John–Nirenberg inequality `B_p ≤ K(p, q) A_q` for adapted sequences. The three factors come from
-the stopped moment bound, the choice of the height and the geometric decay. -/
+/-- The constant $`K(p, q) = 2^{\max(1, 1/q)} (1 + q/m)^{m/q} (1 + m/q)`, with $`m = \max(p, 1)`, of
+the John–Nirenberg inequality $`B_p \le K(p, q) A_q` for adapted sequences. The three factors come
+from the stopped moment bound, the choice of the height and the geometric decay. -/
 noncomputable def johnNirenbergFactor (p q : ℝ) : ℝ :=
   2 ^ max 1 (1 / q) * (1 + q / max p 1) ^ (max p 1 / q) * (1 + max p 1 / q)
 
-/-- Unfolding of `TauCeti.johnNirenbergFactor` into its three factors. -/
+/-- Unfolding of {name}`TauCeti.johnNirenbergFactor` into its three factors. -/
 theorem johnNirenbergFactor_def (p q : ℝ) : johnNirenbergFactor p q =
     2 ^ max 1 (1 / q) * (1 + q / max p 1) ^ (max p 1 / q) * (1 + max p 1 / q) := by
   rw [johnNirenbergFactor]
 
-/-- The John–Nirenberg factor is positive for `q > 0`. -/
+/-- The John–Nirenberg factor is positive for $`q > 0`. -/
 theorem johnNirenbergFactor_pos (p : ℝ) (hq : 0 < q) : 0 < johnNirenbergFactor p q := by
   have : 0 < max p 1 := lt_max_of_lt_right one_pos
   rw [johnNirenbergFactor_def]
   positivity
 
-/-- The John–Nirenberg factor at `p = q = 1` is `2 · 2 · 2 = 8`. -/
+/-- The John–Nirenberg factor at $`p = q = 1` is $`2 \cdot 2 \cdot 2 = 8`. -/
 @[simp]
 theorem johnNirenbergFactor_one_one : johnNirenbergFactor 1 1 = 8 := by
   norm_num [johnNirenbergFactor_def]
 
-/-- For `1 ≤ q`, the John–Nirenberg factor satisfies `K(p, q) ≤ 2e (1 + m/q)`, with
-`m = max(p, 1)`. -/
+/-- For $`1 \le q`, the John–Nirenberg factor satisfies $`K(p, q) \le 2e (1 + m/q)`, with
+$`m = \max(p, 1)`. -/
 theorem johnNirenbergFactor_le_of_one_le (p : ℝ) (hq : 1 ≤ q) :
     johnNirenbergFactor p q ≤ 2 * Real.exp 1 * (1 + max p 1 / q) := by
   have hq0 : 0 < q := one_pos.trans_le hq
@@ -136,8 +145,8 @@ theorem johnNirenbergFactor_le_of_one_le (p : ℝ) (hq : 1 ≤ q) :
   rw [johnNirenbergFactor_def, htwo]
   gcongr
 
-/-- **Linear growth of the John–Nirenberg factor.** For `1 ≤ q ≤ p`,
-`K(p, q) ≤ 4e p/q`. -/
+/-- *Linear growth of the John–Nirenberg factor.* For $`1 \le q \le p`,
+$`K(p, q) \le 4e p/q`. -/
 theorem johnNirenbergFactor_le_mul_div (hq : 1 ≤ q) (hqp : q ≤ p) :
     johnNirenbergFactor p q ≤ 4 * Real.exp 1 * (p / q) := by
   have hpq : 1 ≤ p / q := (one_le_div (one_pos.trans_le hq)).2 hqp
@@ -146,8 +155,8 @@ theorem johnNirenbergFactor_le_mul_div (hq : 1 ≤ q) (hqp : q ≤ p) :
     _ ≤ 2 * Real.exp 1 * (p / q + p / q) := by gcongr
     _ = 4 * Real.exp 1 * (p / q) := by ring
 
-/-- The fraction `η = (m / (m + q))^m` and the height `2^max(1, 1/q) (1 + q/m)^(m/q) c` balance
-the Markov step: `η a^q = 2^max(q, 1) c^q`. -/
+/-- The fraction $`\eta = (m / (m + q))^m` and the height $`2^{\max(1, 1/q)} (1 + q/m)^{m/q} c`
+balance the Markov step: $`\eta a^q = 2^{\max(q, 1)} c^q`. -/
 private theorem rpow_mul_height_rpow {m c : ℝ} (hm : 0 < m) (hq : 0 < q) (hc : 0 ≤ c) :
     (m / (m + q)) ^ m * (2 ^ max 1 (1 / q) * (1 + q / m) ^ (m / q) * c) ^ q =
       2 ^ max q 1 * c ^ q := by
@@ -165,25 +174,25 @@ private theorem rpow_mul_height_rpow {m c : ℝ} (hm : 0 < m) (hq : 0 < q) (hc :
         ring
     _ = 2 ^ max q 1 * c ^ q := by rw [hprod, Real.one_rpow, one_mul]
 
-/-- The fraction `η = (m / (m + q))^m` satisfies `1 - η^(1/m) = q / (m + q)`. -/
+/-- The fraction $`\eta = (m / (m + q))^m` satisfies $`1 - \eta^{1/m} = q / (m + q)`. -/
 private theorem one_sub_rpow_rpow_inv {m : ℝ} (hm : 0 < m) (hq : 0 < q) :
     1 - ((m / (m + q)) ^ m) ^ m⁻¹ = q / (m + q) := by
   rw [Real.rpow_rpow_inv (by positivity) hm.ne']
   field_simp
   ring
 
-/-- The geometric factor of the fraction `η = (m / (m + q))^m` is
-`(1 - η^(1/m))⁻¹ = 1 + m/q`. -/
+/-- The geometric factor of the fraction $`\eta = (m / (m + q))^m` is
+$`(1 - \eta^{1/m})^{-1} = 1 + m/q`. -/
 private theorem inv_one_sub_rpow_rpow_inv {m : ℝ} (hm : 0 < m) (hq : 0 < q) :
     (1 - ((m / (m + q)) ^ m) ^ m⁻¹)⁻¹ = 1 + m / q := by
   rw [one_sub_rpow_rpow_inv hm hq]
   field_simp
   ring
 
-/-- **The John–Nirenberg inequality for adapted sequences.** Let `f` be strongly adapted to a
-filtration indexed by `ℤ` with σ-finite levels. For all exponents `p, q > 0`, the maximal
-conditional `p`-oscillation is bounded by the conditional `q`-oscillation:
-`B_p ≤ K(p, q) A_q`, with `K(p, q) = TauCeti.johnNirenbergFactor p q`. -/
+/-- *The John–Nirenberg inequality for adapted sequences.* Let {lean}`f` be strongly adapted to a
+filtration indexed by $`\mathbb{Z}` with σ-finite levels. For all exponents $`p, q > 0`, the maximal
+conditional {lean}`p`-oscillation is bounded by the conditional {lean}`q`-oscillation:
+$`B_p \le K(p, q) A_q`, with $`K(p, q)` = {lean}`TauCeti.johnNirenbergFactor p q`. -/
 theorem maximalConditionalOscillation_le_johnNirenbergFactor_mul [SigmaFiniteFiltration μ F]
     (hf : StronglyAdapted F f) (hp : 0 < p) (hq : 0 < q) :
     maximalConditionalOscillation μ F f p ≤

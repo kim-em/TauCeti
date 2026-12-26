@@ -9,38 +9,44 @@ public import TauCeti.MeasureTheory.Measure.IntegerValued.Enumeration.Basic
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Finset
 public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
 import TauCeti.MeasureTheory.Measure.Measurability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurability of the conversions between finite configurations and point measures
 
-The point measure `TauCeti.PointMeasure.ofFinset x` of a finite configuration and the local
-configuration `MeasureTheory.Measure.localConfig γ Δ` of a point measure are measurable for the
-σ-algebra `TauCeti.configMeasurableSpace` of finite configurations.
+The point measure {name}`TauCeti.PointMeasure.ofFinset` x of a finite configuration and the local
+configuration {name}`MeasureTheory.Measure.localConfig` γ Δ of a point measure are measurable for
+the σ-algebra {name}`TauCeti.configMeasurableSpace` of finite configurations.
 
-For a measurable diagonal, `ofFinset` is measurable: the count of `ofFinset x` in a measurable set
-`A` is the number of points of `x` in `A` (`TauCeti.measurable_card_filter_mem`).
+For a measurable diagonal, {name (full := TauCeti.PointMeasure.ofFinset)}`ofFinset` is measurable:
+the count of $`\operatorname{ofFinset}(x)` in a measurable set $`A` is the number of points of $`x`
+in $`A` ({name}`TauCeti.measurable_card_filter_mem`).
 
-On a σ-compact standard Borel space, the local configuration in a measurable window is a
-measurable function of the point measure. Where the mass in the window is finite, its atoms there
-are the entries of the measurable enumeration of occurrences
-(`Measurable.exists_finite_occurrence_enumeration`) of the restriction to the window; where it is
-infinite, there are infinitely many atoms
-(`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons_iff`) and the local
+On a σ-compact standard Borel space, the local configuration in a measurable window is a measurable
+function of the point measure. Where the mass in the window is finite, its atoms there are the
+entries of the measurable enumeration of occurrences
+({name}`Measurable.exists_finite_occurrence_enumeration`) of the restriction to the window; where it
+is infinite, there are infinitely many atoms
+({name}`MeasureTheory.Measure.IsIntegerValued.finite_inter_positiveSingletons_iff`) and the local
 configuration is empty.
 
 ## Main statements
 
-* `TauCeti.PointMeasure.measurable_ofFinset`: for a measurable diagonal, `ofFinset` is measurable
-  for the σ-algebra of finite configurations.
-* `TauCeti.PointMeasure.measurable_localConfig`, `TauCeti.PointMeasure.measurable_toFinset`: on a
-  σ-compact standard Borel space, the local configuration in a measurable window, and the finite
-  set of atoms, are measurable functions of the point measure.
+* {forward}`TauCeti.PointMeasure.measurable_ofFinset`: for a measurable diagonal,
+  {name (full := TauCeti.PointMeasure.ofFinset)}`ofFinset` is measurable for the σ-algebra of finite
+  configurations.
+* {forward}`TauCeti.PointMeasure.measurable_localConfig`,
+  {forward}`TauCeti.PointMeasure.measurable_toFinset`: on a σ-compact standard Borel space, the
+  local configuration in a measurable window, and the finite set of atoms, are measurable functions
+  of the point measure.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 6 (simple point processes and the atoms of point measures).
-* David Dereudre, *Introduction to the theory of Gibbs point processes*, in *Stochastic Geometry*,
+* David Dereudre, _Introduction to the theory of Gibbs point processes_, in _Stochastic Geometry_,
   Lecture Notes in Mathematics 2237, Springer, 2019, Section 5.2 (finite configurations of a
   configuration in a bounded set).
 -/
@@ -58,7 +64,7 @@ variable {S : Type*} [TopologicalSpace S] [MeasurableSpace S]
 
 /-! ### Measurability -/
 
-/-- For a measurable diagonal, `ofFinset` is measurable for the σ-algebra of finite
+/-- For a measurable diagonal, {name}`ofFinset` is measurable for the σ-algebra of finite
 configurations. -/
 @[fun_prop]
 theorem measurable_ofFinset [MeasurableEq S] :
@@ -68,9 +74,10 @@ theorem measurable_ofFinset [MeasurableEq S] :
   simp_rw [count_ofFinset _ hA]
   exact (Measurable.of_discrete (f := ((↑) : ℕ → ℕ∞))).comp (measurable_card_filter_mem hA)
 
-/-- For measurable singletons, if the restriction of `ξ` to `Δ` is the Dirac sum of an optional
-sequence whose first `N` entries are present and whose later entries are absent, the local
-configuration of `ξ` in `Δ` is the configuration of the first `N` entries. -/
+/-- For measurable singletons, if the restriction of {lean}`ξ` to {lean}`Δ` is the Dirac sum of an
+optional sequence whose first {lean}`N` entries are present and whose later entries are absent, the
+local configuration of {lean}`ξ` in {lean}`Δ` is the configuration of the first {lean}`N` entries.
+-/
 private theorem localConfig_eq_toConfig [MeasurableSingletonClass S] (ξ : PointMeasure S)
     {Δ : Set S} {N : ℕ} (hN : (ξ : Measure S) Δ = N) {e : ℕ → Option S}
     (hlt : ∀ n, e n ≠ none ↔ n < N)
@@ -98,9 +105,9 @@ private theorem localConfig_eq_toConfig [MeasurableSingletonClass S] (ξ : Point
     simp only [hy, Option.elim_some, id_eq] at hi
     simp [hy, hi]
 
-/-- On a standard Borel space, there is a measurable family `e γ` of optional sequences whose
-first `N` entries list the atoms in a measurable window `Δ` of every point measure `γ` with `N`
-points in `Δ`. -/
+/-- On a standard Borel space, there is a measurable family $`e \gamma` of optional sequences whose
+first $`N` entries list the atoms in a measurable window {lean}`Δ` of every point measure $`\gamma`
+with $`N` points in {lean}`Δ`. -/
 private theorem exists_measurable_localConfig_eq_toConfig [StandardBorelSpace S] {Δ : Set S}
     (hΔ : MeasurableSet Δ) (x₀ : S) :
     ∃ e : PointMeasure S → ℕ → Option S, Measurable e ∧ ∀ (γ : PointMeasure S) (N : ℕ),
@@ -128,9 +135,10 @@ private theorem exists_measurable_localConfig_eq_toConfig [StandardBorelSpace S]
   refine γ.localConfig_eq_toConfig hN (fun n ↦ ?_) (hνγ.symm.trans (hsum γ)) x₀
   rw [ne_eq, hnone, hνγ, Measure.restrict_apply_univ, hN, not_le, Nat.cast_lt]
 
-/-- On a σ-compact standard Borel space, the local configuration `γ ↦ localConfig γ Δ` in a
-measurable window is a measurable map from point measures into finite configurations. It is empty
-where the mass of `γ` in `Δ` is infinite. -/
+/-- On a σ-compact standard Borel space, the local configuration
+{lean}`fun γ : PointMeasure S ↦ Measure.localConfig (γ : Measure S) Δ` in a measurable window is a
+measurable map from point measures into finite configurations. It is empty where the mass of
+$`\gamma` in {lean}`Δ` is infinite. -/
 theorem measurable_localConfig [StandardBorelSpace S] [SigmaCompactSpace S] {Δ : Set S}
     (hΔ : MeasurableSet Δ) : Measurable fun γ : PointMeasure S ↦ (γ : Measure S).localConfig Δ := by
   obtain hS | ⟨⟨x₀⟩⟩ := isEmpty_or_nonempty S

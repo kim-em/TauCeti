@@ -10,38 +10,44 @@ public import TauCeti.Probability.PointProcess.Finite.Poisson.ConfigLaw
 import TauCeti.MeasureTheory.Measure.PiWithDensity
 import TauCeti.MeasureTheory.Measure.WithDensity.Restrict
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Densities of inhomogeneous Poisson laws
 
-For an intensity `ρ : S → ℝ≥0` a.e. measurable on a window `W` of finite reference measure `μ`,
-the Poisson law with intensity `ρ · μ` on `W` has an explicit density against the Poisson law with
-intensity `μ` on the same window:
-`poissonConfigDensity μ W ρ x = e^{μ(W) - ∫_W ρ dμ} ∏_{u ∈ x} ρ(u)`.
-This is the basic formula behind every Poisson likelihood: the likelihood ratio of two Poisson
-laws on a window, their Hellinger affinity and their Kullback–Leibler divergence are all computed
-from it.
+For an intensity $`\rho : S \to \mathbb{R}\ge0` a.e. measurable on a window $`W` of finite reference
+measure $`\mu`, the Poisson law with intensity $`\rho \cdot \mu` on $`W` has an explicit density
+against the Poisson law with intensity $`\mu` on the same window:
+$`\operatorname{poissonConfigDensity}(\mu, W, \rho, x) = e^{\mu(W) - \int_W \rho \, d\mu} \prod_{u \in x} \rho(u)`.
+This is the basic formula behind every Poisson likelihood: the likelihood ratio of two Poisson laws
+on a window, their Hellinger affinity and their Kullback–Leibler divergence are all computed from
+it.
 
-The density is stated on the carrier `Finset S` with the σ-algebra `configMeasurableSpace`, and
-needs the reference measure to be atomless on the window: with atoms, `toConfig` merges repeated
-points and the two Poisson sums no longer match term by term.
+The density is stated on the carrier {forward_lean}`Finset S` with the σ-algebra
+{name}`TauCeti.configMeasurableSpace`, and needs the reference measure to be atomless on the window:
+with atoms, {forward_lean (ns := TauCeti)}`toConfig` merges repeated points and the two Poisson sums
+no longer match term by term.
 
 ## Main definitions
 
-* `TauCeti.poissonConfigDensity μ W ρ`: the density `e^{μ(W) - ∫_W ρ dμ} ∏_{u ∈ x} ρ(u)`.
+* $`\operatorname{poissonConfigDensity}(\mu, W, \rho)`: the density
+  $`e^{\mu(W) - \int_W \rho \, d\mu} \prod_{u \in x} \rho(u)`.
 
 ## Main statements
 
-* `TauCeti.poissonConfigLaw_withDensity_eq`: the Poisson law with intensity `ρ · μ` is
-  `poissonConfigDensity μ W ρ · poissonConfigLaw μ W`.
-* `TauCeti.lintegral_poissonConfigDensity_eq_one`: for `∫_W ρ dμ < ∞` the density has integral one
-  against `poissonConfigLaw μ W`.
+* {forward}`TauCeti.poissonConfigLaw_withDensity_eq`: the Poisson law with intensity
+  $`\rho \cdot \mu` is
+  $`\operatorname{poissonConfigDensity}(\mu, W, \rho) \cdot \operatorname{poissonConfigLaw}(\mu, W)`.
+* {forward}`TauCeti.lintegral_poissonConfigDensity_eq_one`: for $`\int_W \rho \, d\mu < \infty` the
+  density has integral one against $`\operatorname{poissonConfigLaw}(\mu, W)`.
 
 ## References
 
 * J. Møller and R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman & Hall/CRC, 2004, Proposition 3.8(ii), (3.11) and (6.2).
-* M. N. M. van Lieshout, *Theory of Spatial Statistics*, CRC Press, 2019, Example 4.9 and (4.8),
+* M. N. M. van Lieshout, _Theory of Spatial Statistics_, CRC Press, 2019, Example 4.9 and (4.8),
   p. 105.
 -/
 
@@ -56,27 +62,28 @@ namespace TauCeti
 
 variable {S : Type*} [MeasurableSpace S]
 
-/-- The density `e^{μ(W) - ∫_W ρ dμ} ∏_{u ∈ x} ρ(u)` of the Poisson law with intensity `ρ · μ`
-against the Poisson law with intensity `μ` on the window `W`. The factor `e^{-∫_W ρ dμ}` is
-`ENNReal.expNeg`, so the density vanishes when `ρ` has infinite integral over `W`. -/
+/-- The density $`e^{\mu(W) - \int_W \rho \, d\mu} \prod_{u \in x} \rho(u)` of the Poisson law with
+intensity $`\rho \cdot \mu` against the Poisson law with intensity {lean}`μ` on the window
+{lean}`W`. The factor $`e^{-\int_W \rho \, d\mu}` is {name}`ENNReal.expNeg`, so the density vanishes
+when {lean}`ρ` has infinite integral over {lean}`W`. -/
 def poissonConfigDensity (μ : Measure S) (W : Set S) (ρ : S → ℝ≥0) (x : Finset S) : ℝ≥0∞ :=
   ENNReal.ofReal (Real.exp (μ W).toReal) * ENNReal.expNeg (∫⁻ u in W, ρ u ∂μ) *
     ∏ u ∈ x, (ρ u : ℝ≥0∞)
 
-/-- The defining formula of `TauCeti.poissonConfigDensity`. -/
+/-- The defining formula of {name}`TauCeti.poissonConfigDensity`. -/
 theorem poissonConfigDensity_def (μ : Measure S) (W : Set S) (ρ : S → ℝ≥0) (x : Finset S) :
     poissonConfigDensity μ W ρ x = ENNReal.ofReal (Real.exp (μ W).toReal) *
       ENNReal.expNeg (∫⁻ u in W, ρ u ∂μ) * ∏ u ∈ x, (ρ u : ℝ≥0∞) :=
   (rfl)
 
 /-- At the empty configuration the density is the normalising constant
-`e^{μ(W) - ∫_W ρ dμ}`. -/
+$`e^{\mu(W) - \int_W \rho \, d\mu}`. -/
 @[simp] theorem poissonConfigDensity_empty (μ : Measure S) (W : Set S) (ρ : S → ℝ≥0) :
     poissonConfigDensity μ W ρ ∅ =
       ENNReal.ofReal (Real.exp (μ W).toReal) * ENNReal.expNeg (∫⁻ u in W, ρ u ∂μ) := by
   simp [poissonConfigDensity_def]
 
-/-- Adding a new point `ξ` to a configuration multiplies the density by `ρ(ξ)`. -/
+/-- Adding a new point {lean}`ξ` to a configuration multiplies the density by $`\rho(\xi)`. -/
 theorem poissonConfigDensity_insert [DecidableEq S] (μ : Measure S) (W : Set S) (ρ : S → ℝ≥0)
     {x : Finset S} {ξ : S} (hξ : ξ ∉ x) :
     poissonConfigDensity μ W ρ (insert ξ x) = ρ ξ * poissonConfigDensity μ W ρ x := by
@@ -151,10 +158,11 @@ private theorem poissonConfigLaw_withDensity_eq_of_measurable [MeasurableEq S]
   simp only [div_eq_mul_inv]
   ring
 
-/-- **Poisson densities.** For a reference measure `μ` without atoms in the window `W` and
-`μ(W) < ∞`, and an intensity `ρ` a.e. measurable on `W`, the Poisson law with intensity
-`ρ · μ` on `W` is `poissonConfigDensity μ W ρ · poissonConfigLaw μ W`. When `∫_W ρ dμ = ∞`
-both sides are zero. -/
+/-- *Poisson densities.* For a reference measure {lean}`μ` without atoms in the window {lean}`W` and
+$`\mu(W) < \infty`, and an intensity {lean}`ρ` a.e. measurable on {lean}`W`, the Poisson law with
+intensity $`\rho \cdot \mu` on {lean}`W` is
+$`\operatorname{poissonConfigDensity}(\mu, W, \rho) \cdot \operatorname{poissonConfigLaw}(\mu, W)`.
+When $`\int_W \rho \, d\mu = \infty` both sides are zero. -/
 theorem poissonConfigLaw_withDensity_eq [MeasurableEq S] (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞)
     {ρ : S → ℝ≥0} (hρ : AEMeasurable ρ (μ.restrict W)) :
@@ -174,9 +182,10 @@ theorem poissonConfigLaw_withDensity_eq [MeasurableEq S] (μ : Measure S) {W : S
   rw [poissonConfigDensity_def, poissonConfigDensity_def, lintegral_congr_ae hmk,
     Finset.prod_congr rfl hxmk]
 
-/-- **Normalisation of Poisson densities.** For a reference measure `μ` without atoms in the
-window `W`, `μ(W) < ∞`, and an intensity `ρ` a.e. measurable on `W` with `∫_W ρ dμ < ∞`, the density
-`poissonConfigDensity μ W ρ` has integral one against `poissonConfigLaw μ W`. -/
+/-- *Normalisation of Poisson densities.* For a reference measure {lean}`μ` without atoms in the
+window {lean}`W`, $`\mu(W) < \infty`, and an intensity {lean}`ρ` a.e. measurable on {lean}`W` with
+$`\int_W \rho \, d\mu < \infty`, the density {lean}`poissonConfigDensity μ W ρ` has integral one
+against {lean}`poissonConfigLaw μ W`. -/
 theorem lintegral_poissonConfigDensity_eq_one [MeasurableEq S] (μ : Measure S) {W : Set S}
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞) {ρ : S → ℝ≥0}
     (hρ : AEMeasurable ρ (μ.restrict W)) (hρW : ∫⁻ u in W, ρ u ∂μ ≠ ∞) :

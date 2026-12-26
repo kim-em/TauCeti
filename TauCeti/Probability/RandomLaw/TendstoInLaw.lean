@@ -7,44 +7,51 @@ module
 
 public import TauCeti.MeasureTheory.Measure.BoundedLipschitzDist
 import Mathlib.MeasureTheory.Integral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional convergence in law of random laws
 
-A random law is a map `L : Ω → Measure Y` from a measure space `(Ω, μ)` to the measures on a
-pseudoemetric space `Y`; no measurability in `ω` is required. A sequence of random laws `L n`
-converges in law to a measure `ν`
+A random law is a map $`L : \Omega \to \operatorname{Measure}(Y)` from a measure space
+$`(\Omega, \mu)` to the measures on a pseudoemetric space $`Y`; no measurability in $`\omega` is
+required. A sequence of random laws $`L(n)` converges in law to a measure $`\nu`
 
-* *in outer probability* if, for every `ε > 0`, `μ {ω | ε < boundedLipschitzDist (L n ω) ν}`
-  tends to `0`;
-* *outer almost surely* if `boundedLipschitzDist (L n ω) ν` tends to `0` for `μ`-almost every
-  `ω`.
+* _in outer probability_ if, for every $`\varepsilon > 0`,
+  $`\mu\{\omega \mid \varepsilon < \operatorname{boundedLipschitzDist}(L(n, \omega), \nu)\}` tends
+  to $`0`;
+* _outer almost surely_ if $`\operatorname{boundedLipschitzDist}(L(n, \omega), \nu)` tends to $`0`
+  for $`\mu`-almost every $`\omega`.
 
-Since Mathlib's `μ s` of a set `s` that need not be measurable is its outer measure, the first
+Since Mathlib's $`\mu s` of a set $`s` that need not be measurable is its outer measure, the first
 mode needs no measurability hypothesis, and the second asks for a null set containing the
 exceptional set. This is how conditional statements, such as the consistency of the bootstrap,
 are stated: the bootstrap law of a statistic given the data is a random law.
 
-If the distances `ω ↦ boundedLipschitzDist (L n ω) ν` are almost everywhere measurable and `μ`
-is finite, the almost sure mode implies the mode in outer probability. Without measurability this
-is not claimed: outer measure is not continuous along decreasing sequences of nonmeasurable sets.
+If the distances $`\omega \mapsto \operatorname{boundedLipschitzDist}(L(n, \omega), \nu)` are almost
+everywhere measurable and $`\mu` is finite, the almost sure mode implies the mode in outer
+probability. Without measurability this is not claimed: outer measure is not continuous along
+decreasing sequences of nonmeasurable sets.
 
 ## Main definitions
 
-* `TauCeti.TendstoInLawInProbability μ L ν`: conditional convergence in law in outer
-  probability.
-* `TauCeti.TendstoInLawAlmostSurely μ L ν`: conditional convergence in law outer almost surely.
+* {forward}`TauCeti.TendstoInLawInProbability` applied to μ, L and ν: conditional convergence in law
+  in outer probability.
+* {forward}`TauCeti.TendstoInLawAlmostSurely` applied to μ, L and ν: conditional convergence in law
+  outer almost surely.
 
 ## Main results
 
-* `TauCeti.TendstoInLawAlmostSurely.tendstoInLawInProbability`: for a finite measure and almost
-  everywhere measurable distances, the almost sure mode implies the mode in outer probability.
+* {forward}`TauCeti.TendstoInLawAlmostSurely.tendstoInLawInProbability`: for a finite measure and
+  almost everywhere measurable distances, the almost sure mode implies the mode in outer
+  probability.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, §23.2.1,
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, §23.2.1,
   pp. 332–333.
-* A. W. van der Vaart, J. A. Wellner, *Weak Convergence and Empirical Processes*, Springer, 1996,
+* A. W. van der Vaart, J. A. Wellner, _Weak Convergence and Empirical Processes_, Springer, 1996,
   Section 1.9.
 -/
 
@@ -59,15 +66,17 @@ variable {Ω Y : Type*} [MeasurableSpace Ω]
 
 variable [MeasurableSpace Y] [PseudoEMetricSpace Y]
 
-/-- Random laws `L n ω` on a pseudoemetric space **converge in law to `ν` in outer probability**
-under `μ` if, for every `ε > 0`, the outer probability that the bounded Lipschitz distance from
-`L n ω` to `ν` exceeds `ε` tends to `0`. No measurability in `ω` is required. -/
+/-- Random laws $`L n \omega` on a pseudoemetric space *converge in law to {lean}`ν` in outer
+probability* under {lean}`μ` if, for every $`\varepsilon > 0`, the outer probability that the
+bounded Lipschitz distance from $`L n \omega` to {lean}`ν` exceeds $`\varepsilon` tends to $`0`. No
+measurability in $`\omega` is required. -/
 def TendstoInLawInProbability (μ : Measure Ω) (L : ℕ → Ω → Measure Y) (ν : Measure Y) : Prop :=
   ∀ ε : ℝ≥0∞, 0 < ε → Tendsto (fun n ↦ μ {ω | ε < boundedLipschitzDist (L n ω) ν}) atTop (𝓝 0)
 
-/-- Random laws `L n ω` on a pseudoemetric space **converge in law to `ν` outer almost surely**
-under `μ` if the bounded Lipschitz distance from `L n ω` to `ν` tends to `0` for `μ`-almost
-every `ω`, that is, outside a `μ`-null set. No measurability in `ω` is required. -/
+/-- Random laws $`L n \omega` on a pseudoemetric space *converge in law to {lean}`ν` outer almost
+surely* under {lean}`μ` if the bounded Lipschitz distance from $`L n \omega` to {lean}`ν` tends to
+$`0` for {lean}`μ`-almost every $`\omega`, that is, outside a {lean}`μ`-null set. No measurability
+in $`\omega` is required. -/
 def TendstoInLawAlmostSurely (μ : Measure Ω) (L : ℕ → Ω → Measure Y) (ν : Measure Y) : Prop :=
   ∀ᵐ ω ∂μ, Tendsto (fun n ↦ boundedLipschitzDist (L n ω) ν) atTop (𝓝 0)
 
@@ -85,9 +94,9 @@ theorem tendstoInLawAlmostSurely_def :
       ∀ᵐ ω ∂μ, Tendsto (fun n ↦ boundedLipschitzDist (L n ω) ν) atTop (𝓝 0) :=
   Iff.rfl
 
-/-- For a finite measure `μ` and almost everywhere measurable distances
-`ω ↦ boundedLipschitzDist (L n ω) ν`, conditional convergence in law outer almost surely implies
-conditional convergence in law in outer probability. -/
+/-- For a finite measure {lean}`μ` and almost everywhere measurable distances
+$`\omega \mapsto \operatorname{boundedLipschitzDist}(L(n, \omega), \nu)`, conditional convergence in
+law outer almost surely implies conditional convergence in law in outer probability. -/
 theorem TendstoInLawAlmostSurely.tendstoInLawInProbability [IsFiniteMeasure μ]
     (hL : ∀ n, AEMeasurable (fun ω ↦ boundedLipschitzDist (L n ω) ν) μ)
     (h : TendstoInLawAlmostSurely μ L ν) : TendstoInLawInProbability μ L ν := by

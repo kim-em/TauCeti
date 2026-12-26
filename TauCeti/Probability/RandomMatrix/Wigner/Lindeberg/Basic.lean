@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 
+set_option doc.verso true
+
 /-!
 # Lindeberg sums of Wigner matrices
 
@@ -41,10 +43,10 @@ section LindebergSum
 
 variable {ι E : Type*} [Fintype ι] [DecidableEq ι] [Norm E]
 
-/-- Integrate the squared modulus above the cutoff, sum over ordered off-diagonal pairs and
-divide by the dimension `N`. The sum is infinite if any discarded second moment is infinite.
-For Wigner matrices the entries already include the normalization, so the cutoff `r` corresponds
-to an unnormalized norm cutoff `√(r * N)` in dimension `N`. -/
+/-- Integrate the squared modulus above the cutoff, sum over ordered off-diagonal pairs and divide
+by the dimension $`N`. The sum is infinite if any discarded second moment is infinite. For Wigner
+matrices the entries already include the normalization, so the cutoff {lean}`r` corresponds to an
+unnormalized norm cutoff $`\sqrt{r \cdot N}` in dimension $`N`. -/
 def wignerLindebergSum (A : Ω → Matrix ι ι E) (P : Measure Ω)
     (r : ℝ≥0) : ℝ≥0∞ :=
   (Fintype.card ι : ℝ≥0∞)⁻¹ * ∑ i : ι, ∑ j : {j : ι // j ≠ i},
@@ -256,7 +258,7 @@ theorem wignerLindebergSum_wignerMatrix_eq_sum {N : ℕ} (ξ : StrictUpper → �
         rfl
       _ = _ := by rw [hordered, pow_two]; ac_rfl
 
-/-- Square-integrable upper entries in the corner of size `n` give a finite Lindeberg sum,
+/-- Square-integrable upper entries in the corner of size {lean}`n` give a finite Lindeberg sum,
 whatever the diagonal. -/
 theorem wignerLindebergSum_wignerMatrix_ne_top
     (hLp : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) 2 P) (η : ℕ → Ω → ℝ) (r : ℝ≥0) :

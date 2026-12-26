@@ -16,48 +16,59 @@ import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.Prod
 import TauCeti.Probability.Kernel.Disintegration.SigmaFinite
 import TauCeti.Probability.Kernel.Sub
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Campbell measure and Palm kernels of a random measure
 
-A random measure on `X` is a map `N : Ω → Measure X` on a measure space `(Ω, P)`. Its
-**intensity** (`MeasureTheory.Measure.intensity`) is the mixture `B ↦ 𝔼 N(B)` and its
-**Campbell measure** is the measure on `X × Measure X` with `C(B × L) = 𝔼[N(B) 1{N ∈ L}]`. A
-**Palm kernel** is a Markov kernel `κ` with `C = intensity ⊗ κ`; a **reduced Palm kernel**
-satisfies the Campbell–Little–Mecke formula for `N - δ_x` in place of `N`.
+A random measure on $`X` is a map $`N : \Omega \to \operatorname{Measure}(X)` on a measure space
+$`(\Omega, P)`. Its *intensity* ({name}`MeasureTheory.Measure.intensity`) is the mixture
+$`B \mapsto \mathbb{E} N(B)` and its *Campbell measure* is the measure on
+$`X \times \operatorname{Measure}(X)` with
+$`C(B \times L) = \mathbb{E}[N(B) \mathbf{1}\{N \in L\}]`. A *Palm kernel* is a Markov kernel
+$`\kappa` with $`C = \operatorname{intensity} \otimes \kappa`; a *reduced Palm kernel* satisfies the
+Campbell–Little–Mecke formula for $`N - \delta_x` in place of $`N`.
 
-The Campbell measure is defined as a `Measure.bind`, which is an unspecified junk measure (not
-necessarily `0`) unless `ω ↦ (N ω).map (x ↦ (x, N ω))` is almost everywhere measurable. When
-the intensity is σ-finite, almost every `N ω` is finite on each piece of a fixed countable
-measurable partition, and there this map is measurable
-(`MeasureTheory.Measure.aemeasurable_map_prodMk`).
+The Campbell measure is defined as a {name (full := MeasureTheory.Measure.bind)}`Measure.bind`,
+which is an unspecified junk measure (not necessarily $`0`) unless
+$`\omega \mapsto \operatorname{map}(x \mapsto (x, N(\omega)), N(\omega))` is almost everywhere
+measurable. When the intensity is σ-finite, almost every $`N \omega` is finite on each piece of a
+fixed countable measurable partition, and there this map is measurable
+({forward}`MeasureTheory.Measure.aemeasurable_map_prodMk`).
 
 ## Main definitions
 
-* `MeasureTheory.Measure.campbellMeasure P N`: the Campbell measure.
-* `MeasureTheory.Measure.IsPalmKernel P N κ`, `MeasureTheory.Measure.IsReducedPalmKernel P N κ`.
+* {forward}`MeasureTheory.Measure.campbellMeasure` of $`P` and $`N`: the Campbell measure.
+* {forward}`MeasureTheory.Measure.IsPalmKernel` of $`P`, $`N` and $`κ`,
+  {forward}`MeasureTheory.Measure.IsReducedPalmKernel` of $`P`, $`N` and $`κ`.
 
 ## Main results
 
-* `MeasureTheory.Measure.campbellMeasure_prod`: for σ-finite intensity, the Campbell measure of a
-  rectangle is `𝔼[N(B) 1{N ∈ L}]` and its first marginal is the intensity.
-* `MeasureTheory.Measure.IsPalmKernel.lintegral`: the Campbell–Little–Mecke formula
-  `𝔼 ∫ g(x, N) N(dx) = ∫∫ g(x, μ) κ(x, dμ) intensity(dx)`.
-* `MeasureTheory.Measure.exists_isPalmKernel`, `MeasureTheory.Measure.exists_isReducedPalmKernel`:
-  existence on a standard Borel space for σ-finite intensity.
-* `MeasureTheory.Measure.IsPalmKernel.ae_eq`, `MeasureTheory.Measure.IsReducedPalmKernel.ae_eq`:
-  uniqueness up to intensity-null sets.
+* {forward}`MeasureTheory.Measure.campbellMeasure_prod`: for σ-finite intensity, the Campbell
+  measure of a rectangle is $`\mathbb{E}[N(B) \mathbf{1}\{N \in L\}]` and its first marginal is the
+  intensity.
+* {forward}`MeasureTheory.Measure.IsPalmKernel.lintegral`: the Campbell–Little–Mecke formula
+  $`\mathbb{E} \int g(x, N) \, N(dx) = \iint g(x, \mu) \, \kappa(x, d\mu) \, \operatorname{intensity}(dx)`.
+* {forward}`MeasureTheory.Measure.exists_isPalmKernel`,
+  {forward}`MeasureTheory.Measure.exists_isReducedPalmKernel`: existence on a standard Borel space
+  for σ-finite intensity.
+* {forward}`MeasureTheory.Measure.IsPalmKernel.ae_eq`,
+  {forward}`MeasureTheory.Measure.IsReducedPalmKernel.ae_eq`: uniqueness up to intensity-null sets.
 
 ## References
 
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, 2024, Lemma 3.1.1, Theorem 3.1.9 and Definition 3.1.13.
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*, Vol. II,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_, Vol. II,
   2nd ed., Springer, 2008, Proposition 13.1.IV.
 
-The existence and uniqueness proofs are adapted from `MSSS.exists_palmKernel` and
-`MSSS.palmKernel_ae_eq` in the file `MSSS/PointProcesses/Palm.lean` of
-`https://github.com/bjbraams/lean-MSSS`.
+The existence and uniqueness proofs are adapted from the source's existence lemma for Palm kernels
+and the source's uniqueness lemma for Palm kernels in the file MSSS/PointProcesses/Palm.lean of
+[https://github.com/bjbraams/lean-MSSS][leanMSSS].
+
+[leanMSSS]: https://github.com/bjbraams/lean-MSSS
 -/
 
 public section
@@ -74,8 +85,9 @@ variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] {P : Measure Ω
 
 /-! ### The Campbell measure -/
 
-/-- The **Campbell measure** of a random measure `N` on `(Ω, P)`: the measure on `X × Measure X`
-with `C(B × L) = 𝔼[N(B) 1{N ∈ L}]`, defined as the mixture of `(N ω).map (x ↦ (x, N ω))`. -/
+/-- The *Campbell measure* of a random measure {lean}`N` on $`(\Omega, P)`: the measure on
+{lean}`X × Measure X` with $`C(B \times L) = \mathbb{E}[N(B) \mathbf{1}\{N \in L\}]`, defined as the
+mixture of {lean}`fun ω ↦ (N ω).map fun x ↦ (x, N ω)`. -/
 def campbellMeasure (P : Measure Ω) (N : Ω → Measure X) : Measure (X × Measure X) :=
   P.bind fun ω ↦ (N ω).map fun x ↦ (x, N ω)
 
@@ -87,8 +99,9 @@ theorem campbellMeasure_def (P : Measure Ω) (N : Ω → Measure X) :
 theorem campbellMeasure_congr (h : N =ᵐ[P] N') : campbellMeasure P N = campbellMeasure P N' :=
   bind_congr_right (h.mono fun ω hω ↦ by simp only [hω])
 
-/-- For σ-finite intensity, `ω ↦ (N ω).map (x ↦ (x, N ω))` is almost everywhere measurable, so
-the Campbell measure is the honest mixture of these measures. -/
+/-- For σ-finite intensity,
+$`\omega \mapsto \operatorname{map}(x \mapsto (x, N(\omega)), N(\omega))` is almost everywhere
+measurable, so the Campbell measure is the honest mixture of these measures. -/
 theorem aemeasurable_map_prodMk (hN : AEMeasurable N P) [SigmaFinite (intensity P N)] :
     AEMeasurable (fun ω ↦ (N ω).map fun x ↦ (x, N ω)) P := by
   classical
@@ -112,16 +125,16 @@ theorem aemeasurable_map_prodMk (hN : AEMeasurable N P) [SigmaFinite (intensity 
     have hg : ω ∈ good := fun n ↦ hω' ▸ hω n
     simp only [ite_eq_left hg, hω']
 
-/-- Integration against the Campbell measure: `∫ g dC = 𝔼 ∫ g(x, N) N(dx)` for measurable
-`g ≥ 0`, when the intensity is σ-finite. -/
+/-- Integration against the Campbell measure: $`\int g \, dC = \mathbb{E} \int g(x, N) \, N(dx)` for
+measurable $`g \ge 0`, when the intensity is σ-finite. -/
 theorem lintegral_campbellMeasure (hN : AEMeasurable N P) [SigmaFinite (intensity P N)]
     {g : X × Measure X → ℝ≥0∞} (hg : Measurable g) :
     ∫⁻ p, g p ∂campbellMeasure P N = ∫⁻ ω, ∫⁻ x, g (x, N ω) ∂N ω ∂P := by
   rw [campbellMeasure, lintegral_bind (aemeasurable_map_prodMk hN) hg.aemeasurable]
   exact lintegral_congr fun ω ↦ lintegral_map hg measurable_prodMk_right
 
-/-- The Campbell measure of a rectangle `B × L` is `𝔼[N(B) 1{N ∈ L}]`, when the intensity is
-σ-finite. -/
+/-- The Campbell measure of a rectangle $`B \times L` is $`\mathbb{E}[N(B) \mathbf{1}\{N \in L\}]`,
+when the intensity is σ-finite. -/
 theorem campbellMeasure_apply_prod (hN : AEMeasurable N P) [SigmaFinite (intensity P N)] {B : Set X}
     (hB : MeasurableSet B) {L : Set (Measure X)} (hL : MeasurableSet L) :
     campbellMeasure P N (B ×ˢ L) = ∫⁻ ω in N ⁻¹' L, N ω B ∂P := by
@@ -138,16 +151,17 @@ theorem map_fst_campbellMeasure (hN : AEMeasurable N P) [SigmaFinite (intensity 
   rw [map_apply measurable_fst hA, ← prod_univ, campbellMeasure_apply_prod hN hA .univ,
     preimage_univ, restrict_univ, intensity_apply hN hA]
 
-/-- **The Campbell measure of rectangles and its marginal**: for σ-finite intensity,
-`C(B × L) = 𝔼[N(B) 1{N ∈ L}]`, and the first marginal of `C` is the intensity. -/
+/-- *The Campbell measure of rectangles and its marginal*: for σ-finite intensity,
+$`C(B \times L) = \mathbb{E}[N(B) \mathbf{1}\{N \in L\}]`, and the first marginal of $`C` is the
+intensity. -/
 theorem campbellMeasure_prod (hN : AEMeasurable N P) [SigmaFinite (intensity P N)] {B : Set X}
     (hB : MeasurableSet B) {L : Set (Measure X)} (hL : MeasurableSet L) :
     campbellMeasure P N (B ×ˢ L) = ∫⁻ ω in N ⁻¹' L, N ω B ∂P ∧
       (campbellMeasure P N).map Prod.fst = intensity P N :=
   ⟨campbellMeasure_apply_prod hN hB hL, map_fst_campbellMeasure hN⟩
 
-/-- If almost every `N ω` lies in a measurable set `S` of measures, then so does the second
-coordinate of almost every point of the Campbell measure. -/
+/-- If almost every $`N \omega` lies in a measurable set {lean}`S` of measures, then so does the
+second coordinate of almost every point of the Campbell measure. -/
 theorem ae_campbellMeasure_snd_mem (hN : AEMeasurable N P) [SigmaFinite (intensity P N)]
     {S : Set (Measure X)} (hS : MeasurableSet S) (h : ∀ᵐ ω ∂P, N ω ∈ S) :
     ∀ᵐ p ∂campbellMeasure P N, p.2 ∈ S := by
@@ -157,16 +171,17 @@ theorem ae_campbellMeasure_snd_mem (hN : AEMeasurable N P) [SigmaFinite (intensi
 
 /-! ### Palm kernels -/
 
-/-- `κ` is a **Palm kernel** of `N`: a Markov kernel with
-`campbellMeasure P N = intensity P N ⊗ₘ κ`, a disintegration of the Campbell measure against
+/-- {lean}`κ` is a *Palm kernel* of {lean}`N`: a Markov kernel with
+{lean}`campbellMeasure P N = intensity P N ⊗ₘ κ`, a disintegration of the Campbell measure against
 the intensity. -/
 def IsPalmKernel (P : Measure Ω) (N : Ω → Measure X) (κ : Kernel X (Measure X)) :
     Prop :=
   IsMarkovKernel κ ∧ campbellMeasure P N = intensity P N ⊗ₘ κ
 
-/-- `κ` is a **reduced Palm kernel** of `N`: a Markov kernel satisfying the Campbell–Little–Mecke
-formula with the point `x` removed from `N`,
-`𝔼 ∫ g(x, N - δ_x) N(dx) = ∫∫ g(x, μ) κ(x, dμ) intensity(dx)` for measurable `g ≥ 0`. -/
+/-- {lean}`κ` is a *reduced Palm kernel* of {lean}`N`: a Markov kernel satisfying the
+Campbell–Little–Mecke formula with the point $`x` removed from {lean}`N`,
+$`\mathbb{E} \int g(x, N - \delta_x) \, N(dx) = \iint g(x, \mu) \, \kappa(x, d\mu) \, \operatorname{intensity}(dx)`
+for measurable $`g \ge 0`. -/
 def IsReducedPalmKernel (P : Measure Ω) (N : Ω → Measure X)
     (κ : Kernel X (Measure X)) : Prop :=
   IsMarkovKernel κ ∧
@@ -183,12 +198,12 @@ theorem isReducedPalmKernel_iff {κ : Kernel X (Measure X)} :
         ∫⁻ ω, ∫⁻ x, g x (N ω - dirac x) ∂N ω ∂P = ∫⁻ x, ∫⁻ μ, g x μ ∂κ x ∂intensity P N :=
   Iff.rfl
 
-/-- Being a Palm kernel depends on `N` only up to almost everywhere equality. -/
+/-- Being a Palm kernel depends on {lean}`N` only up to almost everywhere equality. -/
 theorem isPalmKernel_congr (h : N =ᵐ[P] N') {κ : Kernel X (Measure X)} :
     IsPalmKernel P N κ ↔ IsPalmKernel P N' κ := by
   rw [isPalmKernel_iff, isPalmKernel_iff, campbellMeasure_congr h, intensity_congr h]
 
-/-- Being a reduced Palm kernel depends on `N` only up to almost everywhere equality. -/
+/-- Being a reduced Palm kernel depends on {lean}`N` only up to almost everywhere equality. -/
 theorem isReducedPalmKernel_congr (h : N =ᵐ[P] N') {κ : Kernel X (Measure X)} :
     IsReducedPalmKernel P N κ ↔ IsReducedPalmKernel P N' κ := by
   have hL (g : X → Measure X → ℝ≥0∞) : ∫⁻ ω, ∫⁻ x, g x (N ω - dirac x) ∂N ω ∂P =
@@ -196,9 +211,10 @@ theorem isReducedPalmKernel_congr (h : N =ᵐ[P] N') {κ : Kernel X (Measure X)}
     lintegral_congr_ae (h.mono fun ω hω ↦ by simp only [hω])
   simp only [isReducedPalmKernel_iff, hL, intensity_congr h]
 
-/-- **The Campbell–Little–Mecke formula**: for a Palm kernel `κ` of a measurable `N` with
-σ-finite intensity, `𝔼 ∫ g(x, N) N(dx) = ∫∫ g(x, μ) κ(x, dμ) intensity(dx)` for measurable
-`g ≥ 0`. -/
+/-- *The Campbell–Little–Mecke formula*: for a Palm kernel {lean}`κ` of a measurable {lean}`N` with
+σ-finite intensity,
+$`\mathbb{E} \int g(x, N) \, N(dx) = \iint g(x, \mu) \, \kappa(x, d\mu) \, \operatorname{intensity}(dx)`
+for measurable $`g \ge 0`. -/
 theorem IsPalmKernel.lintegral {κ : Kernel X (Measure X)} [SigmaFinite (intensity P N)]
     (hκ : IsPalmKernel P N κ) (hN : AEMeasurable N P) {g : X → Measure X → ℝ≥0∞}
     (hg : Measurable (uncurry g)) :
@@ -208,7 +224,7 @@ theorem IsPalmKernel.lintegral {κ : Kernel X (Measure X)} [SigmaFinite (intensi
   rw [h, lintegral_compProd hg] at h'
   exact h'.symm
 
-/-- **Existence of Palm kernels**: an almost everywhere measurable random measure on a standard
+/-- *Existence of Palm kernels*: an almost everywhere measurable random measure on a standard
 Borel space with σ-finite intensity has a Palm kernel. -/
 theorem exists_isPalmKernel [StandardBorelSpace X] (hN : AEMeasurable N P)
     [SigmaFinite (intensity P N)] : ∃ κ : Kernel X (Measure X), IsPalmKernel P N κ := by
@@ -229,9 +245,9 @@ theorem exists_isPalmKernel [StandardBorelSpace X] (hN : AEMeasurable N P)
       fun p hp ↦ Prod.ext rfl (hD _ hp)
   rw [map_congr hae, map_id]
 
-/-- **Existence of reduced Palm kernels**: an almost everywhere measurable random measure on a
+/-- *Existence of reduced Palm kernels*: an almost everywhere measurable random measure on a
 standard Borel space with σ-finite intensity has a reduced Palm kernel, the image of a Palm
-kernel under `μ ↦ μ - δ_x`. -/
+kernel under $`\mu \mapsto \mu - \delta_x`. -/
 theorem exists_isReducedPalmKernel [StandardBorelSpace X] (hN : AEMeasurable N P)
     [SigmaFinite (intensity P N)] : ∃ κ : Kernel X (Measure X), IsReducedPalmKernel P N κ := by
   obtain ⟨κ, hκ⟩ := exists_isPalmKernel hN
@@ -255,9 +271,9 @@ theorem exists_isReducedPalmKernel [StandardBorelSpace X] (hN : AEMeasurable N P
   refine lintegral_congr_ae (hfin.mono fun ω hω ↦ ?_)
   simp only [φ, hD _ hω]
 
-/-- **Uniqueness of Palm kernels**: two Palm kernels of an almost everywhere measurable random
+/-- *Uniqueness of Palm kernels*: two Palm kernels of an almost everywhere measurable random
 measure on a standard Borel space with σ-finite intensity agree for intensity-almost every
-`x`. -/
+$`x`. -/
 theorem IsPalmKernel.ae_eq [StandardBorelSpace X] (hN : AEMeasurable N P)
     [SigmaFinite (intensity P N)] {κ κ' : Kernel X (Measure X)} (hκ : IsPalmKernel P N κ)
     (hκ' : IsPalmKernel P N κ') : κ =ᵐ[intensity P N] κ' := by
@@ -272,8 +288,8 @@ theorem IsPalmKernel.ae_eq [StandardBorelSpace X] (hN : AEMeasurable N P)
   · rw [h'] at hae
     exact (ae_compProd_iff (measurable_snd hS)).1 hae
 
-/-- A reduced Palm kernel is carried, for intensity-almost every `x`, by the measures that are
-finite on each piece of a countable family on which almost every `N ω` is finite. -/
+/-- A reduced Palm kernel is carried, for intensity-almost every $`x`, by the measures that are
+finite on each piece of a countable family on which almost every $`N \omega` is finite. -/
 private lemma IsReducedPalmKernel.ae_ae_ne_top {κ : Kernel X (Measure X)}
     (hκ : IsReducedPalmKernel P N κ) {C : ℕ → Set X} (hC : ∀ n, MeasurableSet (C n))
     (hfin : ∀ᵐ ω ∂P, ∀ n, N ω (C n) ≠ ∞) :
@@ -292,9 +308,9 @@ private lemma IsReducedPalmKernel.ae_ae_ne_top {κ : Kernel X (Measure X)}
   filter_upwards [(lintegral_eq_zero_iff (κ.measurable_coe hS.compl)).1 h₀.symm] with x hx
   exact measure_eq_zero_iff_ae_notMem.1 hx |>.mono fun ν hν ↦ not_not.1 hν
 
-/-- **Uniqueness of reduced Palm kernels**: two reduced Palm kernels of an almost everywhere
+/-- *Uniqueness of reduced Palm kernels*: two reduced Palm kernels of an almost everywhere
 measurable random measure on a standard Borel space with σ-finite intensity agree for
-intensity-almost every `x`. -/
+intensity-almost every $`x`. -/
 theorem IsReducedPalmKernel.ae_eq [StandardBorelSpace X] (hN : AEMeasurable N P)
     [SigmaFinite (intensity P N)] {κ κ' : Kernel X (Measure X)} (hκ : IsReducedPalmKernel P N κ)
     (hκ' : IsReducedPalmKernel P N κ') : κ =ᵐ[intensity P N] κ' := by

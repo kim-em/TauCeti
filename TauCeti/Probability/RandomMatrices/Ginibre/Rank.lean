@@ -10,27 +10,31 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.MeasureTheory.Measure.Matrix.Basic
 public import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Distributions.Wishart.Agreement
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact rank of Gaussian Gram matrices
 
 A complex Ginibre matrix is absolutely continuous with respect to product planar volume.
-Consequently an `m × n` Ginibre matrix and its Gram matrix both have rank `min m n` almost
-surely. The Gram matrix is almost surely positive definite exactly in the regime `m ≤ n`;
-when `n < m` and `m > 0`, its spectral measure almost surely has the deterministic atom
-`(m - n) / m` at zero. These statements include
+Consequently an $`m \times n` Ginibre matrix and its Gram matrix both have rank $`\min(m, n)` almost
+surely. The Gram matrix is almost surely positive definite exactly in the regime $`m \le n`;
+when $`n < m` and $`m > 0`, its spectral measure almost surely has the deterministic atom
+$`(m - n) / m` at zero. These statements include
 zero sample size and distinguish the number of samples from the matrix dimension.
 
 The argument uses the almost-sure maximal rank theorem for absolutely continuous matrix laws,
-followed by the deterministic equality `rank (X * Xᴴ) = rank X`.
+followed by the deterministic equality $`\operatorname{rank}(X X^{H}) = \operatorname{rank}(X)`.
 
-For a real Ginibre `m × n` matrix `X` with `m ≤ n`, the Gram matrix `X Xᵀ` is the Gram sum of the
-`n` columns of `X`, which has the Wishart law; hence it is almost surely positive definite
-(`TauCeti.Probability.ae_posDef_mul_transpose_self_ginibreReal`), and `X` has full row rank.
+For a real Ginibre $`m \times n` matrix $`X` with $`m \le n`, the Gram matrix $`X X^T` is the Gram
+sum of the $`n` columns of $`X`, which has the Wishart law; hence it is almost surely positive
+definite ({forward}`TauCeti.Probability.ae_posDef_mul_transpose_self_ginibreReal`), and $`X` has
+full row rank.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §4.1.1.
 -/
 
@@ -50,7 +54,7 @@ theorem ae_rank_eq_min_ginibreComplex (m n : ℕ) :
   simpa only [Fintype.card_fin] using
     Measure.ae_rank_eq_min_matrix (ginibreComplex m n) (ginibreComplex_absolutelyContinuous m n)
 
-/-- A standard complex Gaussian Gram matrix has rank `min m n` almost surely. -/
+/-- A standard complex Gaussian Gram matrix has rank {lean}`min m n` almost surely. -/
 theorem ae_rank_eq_min_gaussianGramComplex (m n : ℕ) :
     ∀ᵐ A ∂gaussianGramComplex m n, A.rank = min m n := by
   rw [gaussianGramComplex_def, ae_map_iff (by fun_prop)
@@ -77,7 +81,7 @@ theorem ae_det_eq_zero_iff_lt_gaussianGramComplex (m n : ℕ) :
   simpa only [hA.posDef_iff_det_ne_zero, ne_eq, not_not, not_le] using not_congr h
 
 /-- The spectral measure of a complex Gaussian Gram matrix almost surely has the zero atom
-forced by its dimension `m > 0` and sample size `n`. The witness also records that the matrix
+forced by its dimension $`m > 0` and sample size {lean}`n`. The witness also records that the matrix
 is Hermitian. -/
 theorem ae_spectralMeasure_apply_singleton_zero_gaussianGramComplex (m n : ℕ) [NeZero m] :
     ∀ᵐ A ∂gaussianGramComplex m n, ∃ hA : A.IsHermitian,
@@ -89,7 +93,7 @@ theorem ae_spectralMeasure_apply_singleton_zero_gaussianGramComplex (m n : ℕ) 
 
 /-- The spectral measure of the Gram matrix of a complex Ginibre matrix has the exact
 zero atom forced by its rectangular shape almost surely. The spectral probability measure
-requires `m > 0`. -/
+requires $`m > 0`. -/
 theorem ae_spectralMeasure_mul_conjTranspose_self_apply_singleton_zero_ginibreComplex
     (m n : ℕ) [NeZero m] :
     ∀ᵐ X ∂ginibreComplex m n,
@@ -99,8 +103,8 @@ theorem ae_spectralMeasure_mul_conjTranspose_self_apply_singleton_zero_ginibreCo
   rw [Matrix.spectralMeasure_apply_singleton_zero, Fintype.card_fin,
     Matrix.rank_self_mul_conjTranspose, hX, tsub_min]
 
-/-- **A real Ginibre matrix with at least as many columns as rows has full row rank almost
-surely**: `X Xᵀ` is almost surely positive definite. -/
+/-- *A real Ginibre matrix with at least as many columns as rows has full row rank almost
+surely*: $`X X^T` is almost surely positive definite. -/
 theorem ae_posDef_mul_transpose_self_ginibreReal {m n : ℕ} (hmn : m ≤ n) :
     ∀ᵐ X ∂ginibreReal m n, (X * Xᵀ).PosDef := by
   have h := ae_of_ae_map measurable_wishartGram_columns.aemeasurable
@@ -123,7 +127,7 @@ theorem HasLaw.ae_rank_eq_min_ginibreComplex {X : Ω → Matrix (Fin m) (Fin n) 
     ∀ᵐ ω ∂P, (X ω).rank = min m n :=
   hX.ae (TauCeti.Probability.ae_rank_eq_min_ginibreComplex m n)
 
-/-- A random matrix with the complex Gaussian Gram law has rank `min m n` almost surely. -/
+/-- A random matrix with the complex Gaussian Gram law has rank {lean}`min m n` almost surely. -/
 theorem HasLaw.ae_rank_eq_min_gaussianGramComplex {A : Ω → Matrix (Fin m) (Fin m) ℂ}
     (hA : HasLaw A (gaussianGramComplex m n) P) :
     ∀ᵐ ω ∂P, (A ω).rank = min m n :=
@@ -144,7 +148,7 @@ theorem HasLaw.ae_det_eq_zero_iff_lt_gaussianGramComplex {A : Ω → Matrix (Fin
   hA.ae (TauCeti.Probability.ae_det_eq_zero_iff_lt_gaussianGramComplex m n)
 
 /-- A complex Gaussian Gram random matrix almost surely has the prescribed spectral atom at
-zero, for dimension `m > 0` and sample size `n`, on any probability space. -/
+zero, for dimension $`m > 0` and sample size {lean}`n`, on any probability space. -/
 theorem HasLaw.ae_spectralMeasure_apply_singleton_zero_gaussianGramComplex [NeZero m]
     {A : Ω → Matrix (Fin m) (Fin m) ℂ} (hA : HasLaw A (gaussianGramComplex m n) P) :
     ∀ᵐ ω ∂P, ∃ h : (A ω).IsHermitian,

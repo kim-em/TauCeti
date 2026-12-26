@@ -11,42 +11,48 @@ public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Sum
 
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.Algebra.Star.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum Serre elements lie in the radical of the form
 
-Let `D` be a symmetrizable Cartan datum and `q` an element of a field `K`. The bicharacter
-`χ(αᵢ, αⱼ) = q^(dᵢ aᵢⱼ) = qᵢ^(aᵢⱼ)` (`TauCeti.cartanBraiding`) is symmetric, and the positive
-part `f` of the quantized enveloping algebra is the free algebra `T = K⟨θᵢ⟩` modulo the radical
-`J` of Lusztig's form for this `χ` (`TauCeti.Half`).
+Let $`D` be a symmetrizable Cartan datum and $`q` an element of a field $`K`. The bicharacter
+$`\chi(\alpha_i, \alpha_j) = q^{d_i a_{ij}} = q_i^{a_{ij}}` ({name}`TauCeti.cartanBraiding`) is
+symmetric, and the positive part $`f` of the quantized enveloping algebra is the free algebra
+$`T = K\langle\theta_i\rangle` modulo the radical $`J` of Lusztig's form for this $`\chi`
+({name}`TauCeti.Half`).
 
-For `i ≠ j` and `m = 1 - aᵢⱼ`, the quantum Serre element of `T` is
-`Sᵢⱼ = ∑_(r + s = m) (-1)^r θᵢ^(r) θⱼ θᵢ^(s)`, with divided powers in `qᵢ`; it is
-`QuantizedEnvelopingAlgebra.serreSum D q (FreeAlgebra.ι K) i j`. This file shows that every left
-skew derivative `Lₖ` kills `Sᵢⱼ`, provided `[m]_(qᵢ)! ≠ 0`. Since `Sᵢⱼ` has no constant term and
-the common kernel of the `Lₖ` modulo `J` consists of the scalars, `Sᵢⱼ` lies in `J`: the quantum
-Serre relations hold in `f`. It also records how `Sᵢⱼ` transforms under word reversal and the
-diagonal scalings, from which the right skew derivatives kill it as well.
+For $`i \ne j` and $`m = 1 - a_{ij}`, the quantum Serre element of $`T` is
+$`S_{ij} = \sum_{r + s = m} (-1)^r \theta_i^r \theta_j \theta_i^s`, with divided powers in $`q_i`;
+it is {name}`QuantizedEnvelopingAlgebra.serreSum` applied to $`D`, $`q`, {name}`FreeAlgebra.ι` $`K`, $`i` and $`j`. This file shows that every
+left skew derivative $`L_k` kills $`S_{ij}`, provided $`[m]_{q_i}! \ne 0`. Since $`S_{ij}` has no
+constant term and the common kernel of the $`L_k` modulo $`J` consists of the scalars, $`S_{ij}`
+lies in $`J`: the quantum Serre relations hold in $`f`. It also records how $`S_{ij}` transforms
+under word reversal and the diagonal scalings, from which the right skew derivatives kill it as
+well.
 
-The two computations behind the vanishing are the alternating `q`-binomial identity, for `Lⱼ`,
-and the rank-one formula `Lᵢ θᵢ^(n + 1) = qᵢ^n θᵢ^(n)`, which makes the contributions of
-neighbouring summands to `Lᵢ Sᵢⱼ` cancel in pairs.
+The two computations behind the vanishing are the alternating $`q`-binomial identity, for $`L_j`,
+and the rank-one formula $`L_i \theta_i^{n + 1} = q_i^n \theta_i^n`, which makes the contributions
+of neighbouring summands to $`L_i S_{ij}` cancel in pairs.
 
 ## Main results
 
-* `TauCeti.freeRemove_quantumDividedPower_succ`: `Lᵢ θᵢ^(n + 1) = t^n θᵢ^(n)` when `χ i i = t²`
-  and `[n + 1]_t! ≠ 0`.
-* `TauCeti.freeRemove_serreSum`, `TauCeti.freeRemoveRight_serreSum`: the left and right skew
-  derivatives kill the quantum Serre elements.
-* `TauCeti.serreSum_mem_halfRadical`: the quantum Serre elements lie in the radical `J`.
-* `TauCeti.serreSum_halfGenerator_eq_zero`: the quantum Serre relations hold in `f`.
-* `TauCeti.star_serreSum`, `TauCeti.diagScale_serreSum`: word reversal and the diagonal
-  scalings send `Sᵢⱼ` to a scalar multiple of itself; `TauCeti.diagScale_quantumDividedPower_ι`
-  does the same for the divided powers `θᵢ^(r)`.
+* {forward}`TauCeti.freeRemove_quantumDividedPower_succ`: $`L_i \theta_i^{n + 1} = t^n \theta_i^n`
+  when $`\chi i i = t^2` and $`[n + 1]_t! \ne 0`.
+* {forward}`TauCeti.freeRemove_serreSum`, {forward}`TauCeti.freeRemoveRight_serreSum`: the left and
+  right skew derivatives kill the quantum Serre elements.
+* {forward}`TauCeti.serreSum_mem_halfRadical`: the quantum Serre elements lie in the radical $`J`.
+* {forward}`TauCeti.serreSum_halfGenerator_eq_zero`: the quantum Serre relations hold in $`f`.
+* {forward}`TauCeti.star_serreSum`, {forward}`TauCeti.diagScale_serreSum`: word reversal and the
+  diagonal scalings send $`S_{ij}` to a scalar multiple of itself;
+  {forward}`TauCeti.diagScale_quantumDividedPower_ι` does the same for the divided powers
+  $`\theta_i^r`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.4.
 * I. Heckenberger, *Lusztig isomorphisms for Drinfel'd doubles of bosonizations of Nichols
   algebras of diagonal type*, J. Algebra 323 (2010), Lemma 4.23.
@@ -69,7 +75,7 @@ section DividedPower
 variable [DecidableEq I] (χ : I → I → K)
 
 /-- In rank one, the left skew derivative lowers a divided power:
-`Lᵢ θᵢ^(n + 1) = t^n θᵢ^(n)` when `χ i i = t²` and `[n + 1]_t! ≠ 0`. -/
+$`L_i \theta_i^{n + 1} = t^n \theta_i^n` when $`\chi i i = t^2` and $`[n + 1]_t! \ne 0`. -/
 theorem freeRemove_quantumDividedPower_succ {i : I} {t : K} (ht : χ i i = t ^ 2) {n : ℕ}
     (hn : quantumFactorial t (n + 1) ≠ 0) :
     freeRemove χ i (quantumDividedPower t (ι K i) (n + 1)) =
@@ -89,20 +95,21 @@ section Symmetry
 
 variable (D : CartanDatum I X Y) (q : K)
 
-/-- Word reversal sends the quantum Serre element `Sᵢⱼ` to `(-1)^(1 - aᵢⱼ) Sᵢⱼ`. -/
+/-- Word reversal sends the quantum Serre element $`S_{ij}` to $`(-1)^{1 - a_{ij}} S_{ij}`. -/
 theorem star_serreSum (i j : I) :
     star (serreSum D q (ι K) i j) = (-1 : K) ^ D.serreLength i j • serreSum D q (ι K) i j := by
   rw [← MulOpposite.unop_op (star _), ← FreeAlgebra.starHom_apply, map_serreSum]
   simp only [FreeAlgebra.starHom_apply, star_ι, unop_serreSum]
 
-/-- A diagonal scaling `θₗ ↦ cₗ θₗ` multiplies the divided power `θᵢ^(r)` by `cᵢ^r`. -/
+/-- A diagonal scaling $`\theta_l \mapsto c_l \theta_l` multiplies the divided power $`\theta_i^r`
+by $`c_i^r`. -/
 theorem diagScale_quantumDividedPower_ι (c : I → K) (t : K) (i : I) (r : ℕ) :
     diagScale c (quantumDividedPower t (ι K i) r) =
       c i ^ r • quantumDividedPower t (ι K i) r := by
   simp only [map_quantumDividedPower, diagScale_ι, quantumDividedPower_smul]
 
-/-- A diagonal scaling `θₗ ↦ cₗ θₗ` multiplies the quantum Serre element `Sᵢⱼ` by
-`cᵢ^(1 - aᵢⱼ) cⱼ`, its value on the degree of `Sᵢⱼ`. -/
+/-- A diagonal scaling $`\theta_l \mapsto c_l \theta_l` multiplies the quantum Serre element
+$`S_{ij}` by $`c_i^{1 - a_{ij}} c_j`, its value on the degree of $`S_{ij}`. -/
 theorem diagScale_serreSum (c : I → K) (i j : I) :
     diagScale c (serreSum D q (ι K) i j) =
       (c i ^ D.serreLength i j * c j) • serreSum D q (ι K) i j := by
@@ -117,8 +124,9 @@ section Serre
 
 variable [DecidableEq I] (D : CartanDatum I X Y) (q : K)
 
-/-- The left skew derivative `Lⱼ` kills the quantum Serre element `Sᵢⱼ`: it removes the single
-`θⱼ`, and the resulting coefficient of `θᵢ^(m)` is the alternating `q`-binomial sum. -/
+/-- The left skew derivative $`L_j` kills the quantum Serre element $`S_{ij}`: it removes the single
+$`\theta_j`, and the resulting coefficient of $`\theta_i^m` is the alternating {lean}`q`-binomial
+sum. -/
 private theorem freeRemove_serreSum_right {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     freeRemove (cartanBraiding D q) j (serreSum D q (ι K) i j) = 0 := by
@@ -149,9 +157,9 @@ private theorem freeRemove_serreSum_right {i j : I} (hij : i ≠ j)
     sum_neg_one_pow_mul_zpow_one_sub_mul_quantumBinomial ht (D.serreLength_ne_zero hij),
     zero_smul]
 
-/-- The left skew derivative `Lᵢ` kills the quantum Serre element `Sᵢⱼ`: the contribution of
-differentiating the left factor `θᵢ^(r + 1)` cancels that of differentiating the right factor
-`θᵢ^(m - r)` in the neighbouring summand. -/
+/-- The left skew derivative $`L_i` kills the quantum Serre element $`S_{ij}`: the contribution of
+differentiating the left factor $`\theta_i^{r + 1}` cancels that of differentiating the right factor
+$`\theta_i^{m - r}` in the neighbouring summand. -/
 private theorem freeRemove_serreSum_left {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     freeRemove (cartanBraiding D q) i (serreSum D q (ι K) i j) = 0 := by
@@ -200,9 +208,9 @@ private theorem freeRemove_serreSum_left {i j : I} (hij : i ≠ j)
   convert zero_smul K (P r * ι K j * P (n - r)) using 2
   linear_combination (-1 : K) ^ r * hexp
 
-/-- **The left skew derivatives kill the quantum Serre elements.** For `i ≠ j` and
-`[1 - aᵢⱼ]_(qᵢ)! ≠ 0`, every `Lₖ` for `χ = cartanBraiding D q` vanishes on
-`Sᵢⱼ = ∑_(r + s = 1 - aᵢⱼ) (-1)^r θᵢ^(r) θⱼ θᵢ^(s)`. -/
+/-- *The left skew derivatives kill the quantum Serre elements.* For $`i \ne j` and
+$`[1 - a_{ij}]_{q_i}! \ne 0`, every $`L_k` for $`\chi = \operatorname{cartanBraiding}(D, q)`
+vanishes on $`S_{ij} = \sum_{r + s = 1 - a_{ij}} (-1)^r \theta_i^r \theta_j \theta_i^s`. -/
 theorem freeRemove_serreSum {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) (k : I) :
     freeRemove (cartanBraiding D q) k (serreSum D q (ι K) i j) = 0 := by
@@ -216,17 +224,19 @@ theorem freeRemove_serreSum {i j : I} (hij : i ≠ j)
   refine sum_eq_zero fun r _ => ?_
   simp [quantumDividedPower_def, SigmaDerivation.leibniz, freeRemove_ι_pow_of_ne _ hki, hkj]
 
-/-- **The right skew derivatives kill the quantum Serre elements.** For `i ≠ j` and
-`[1 - aᵢⱼ]_(qᵢ)! ≠ 0`, every `Rₖ` for `χ = cartanBraiding D q` vanishes on `Sᵢⱼ`. -/
+/-- *The right skew derivatives kill the quantum Serre elements.* For $`i \ne j` and
+$`[1 - a_{ij}]_{q_i}! \ne 0`, every $`R_k` for $`\chi = \operatorname{cartanBraiding}(D, q)`
+vanishes on $`S_{ij}`. -/
 theorem freeRemoveRight_serreSum {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) (k : I) :
     freeRemoveRight (cartanBraiding D q) k (serreSum D q (ι K) i j) = 0 := by
   rw [freeRemoveRight_eq_star, star_serreSum, map_smul, freeRemove_serreSum D q hij hfac,
     smul_zero, star_zero]
 
-/-- **The quantum Serre elements lie in the radical of the form.** For `i ≠ j` and
-`[1 - aᵢⱼ]_(qᵢ)! ≠ 0`, the element `Sᵢⱼ = ∑_(r + s = 1 - aᵢⱼ) (-1)^r θᵢ^(r) θⱼ θᵢ^(s)` of the
-free algebra lies in the radical `J` of Lusztig's form for `χ = cartanBraiding D q`. -/
+/-- *The quantum Serre elements lie in the radical of the form.* For $`i \ne j` and
+$`[1 - a_{ij}]_{q_i}! \ne 0`, the element
+$`S_{ij} = \sum_{r + s = 1 - a_{ij}} (-1)^r \theta_i^r \theta_j \theta_i^s` of the free algebra lies
+in the radical $`J` of Lusztig's form for $`\chi = \operatorname{cartanBraiding}(D, q)`. -/
 theorem serreSum_mem_halfRadical {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     serreSum D q (ι K) i j ∈ halfRadical (cartanBraiding D q) := by
@@ -236,8 +246,9 @@ theorem serreSum_mem_halfRadical {i j : I} (hij : i ≠ j)
     simp [serreSum_def, quantumDividedPower_def, algebraMapInv_ι]
   simpa [h0] using h
 
-/-- **The quantum Serre relations hold in the half quantum algebra `f`.** For `i ≠ j` and
-`[1 - aᵢⱼ]_(qᵢ)! ≠ 0`, `∑_(r + s = 1 - aᵢⱼ) (-1)^r θᵢ^(r) θⱼ θᵢ^(s) = 0` in `f`. -/
+/-- *The quantum Serre relations hold in the half quantum algebra $`f`.* For $`i \ne j` and
+$`[1 - a_{ij}]_{q_i}! \ne 0`, $`\sum_{r + s = 1 - a_{ij}} (-1)^r \theta_i^r \theta_j \theta_i^s = 0`
+in $`f`. -/
 theorem serreSum_halfGenerator_eq_zero {i j : I} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     serreSum D q (halfGenerator (cartanBraiding D q) (cartanBraiding_symm D q)) i j = 0 := by

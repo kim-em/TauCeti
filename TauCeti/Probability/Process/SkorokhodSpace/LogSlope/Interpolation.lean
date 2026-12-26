@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Limit
 
+set_option doc.verso true
+
 /-!
 # Interpolating time changes on a finite grid
 
@@ -15,8 +17,8 @@ of vanishing log-slope that agree with them on the grid when they converge point
 identity. In particular, time changes converging pointwise to the identity admit such interpolants.
 
 The construction follows the finite grid argument of S. N. Ethier and T. G. Kurtz,
-*Markov Processes: Characterization and Convergence*, Wiley, 1986, Chapter 3, Proposition 5.3
-and (5.17), pp. 119–120. As in `OrderIso.exists_logSlope_lt_forall_apply_mem`, we
+_Markov Processes: Characterization and Convergence_, Wiley, 1986, Chapter 3, Proposition 5.3
+and (5.17), pp. 119–120. As in {name}`OrderIso.exists_logSlope_lt_forall_apply_mem`, we
 interpolate by composing kinks in order of increasing time.
 -/
 

@@ -9,24 +9,25 @@ public import TauCeti.MeasureTheory.Measure.Stieltjes
 public import TauCeti.Probability.Kernel.Finite
 public import Mathlib.Probability.Process.Adapted
 
+set_option doc.verso true
+
 /-!
 # Adapted random Stieltjes measures and integrals
 
 An adapted increasing right-continuous real-valued process gives a random Stieltjes measure. Its
-restriction to `(a,t]` is measurable for the original sigma algebra at time `t`. Integrating a
+restriction to $`(a,t]` is measurable for the original sigma algebra at time $`t`. Integrating a
 nonnegative progressive process against these measures preserves adaptation, without moment
 bounds, completeness or right continuity of the filtration. Infinite integral values are
 allowed. The open initial endpoint excludes any initial atom, while terminal jumps are retained.
 
-The time order can be `ℝ` or `ℝ≥0`. The paths are supplied as native Stieltjes functions, so
-monotonicity and right continuity hold everywhere; no unproved repair on a future-measurable
-null event is used.
-These positive random measures are the integrators for the increasing parts of finite-variation
-processes.
+The time order can be $`\mathbb{R}` or $`\mathbb{R}\ge0`. The paths are supplied as native Stieltjes
+functions, so monotonicity and right continuity hold everywhere; no unproved repair on a
+future-measurable null event is used. These positive random measures are the integrators for the
+increasing parts of finite-variation processes.
 
 ## References
 
-* P. Protter, *Stochastic Integration and Differential Equations*, second edition, Chapter I.
+* P. Protter, _Stochastic Integration and Differential Equations_, second edition, Chapter I.
 -/
 
 public section
@@ -42,7 +43,7 @@ variable {Ω R : Type*} {mΩ : MeasurableSpace Ω}
   {ℱ : Filtration R mΩ} {f : Ω → StieltjesFunction R}
 
 /-- The past restriction of an adapted Stieltjes measure is measurable in the current sigma
-algebra. The measure has mass `f ω t - f ω a` on `(a,t]` when `a ≤ t`. -/
+algebra. The measure has mass $`f \omega t - f \omega a` on $`(a,t]` when $`a \le t`. -/
 theorem Adapted.measurable_restrict_measure_Ioc
     (hf : Adapted ℱ (fun t ω ↦ f ω t)) (a t : R) :
     Measurable[ℱ t] (fun ω ↦ (f ω).measure.restrict (Ioc a t)) :=

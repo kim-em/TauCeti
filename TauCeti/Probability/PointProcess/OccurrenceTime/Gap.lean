@@ -6,27 +6,32 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.PointProcess.OccurrenceTime.Count
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Interarrival gaps of measures on the half-line
 
-`Measure.occurrenceGap μ n` is the `n`-th interarrival gap extracted from the ordered
-`Measure.occurrenceTime`s of `μ`, indexed from zero: gap `0` is the first occurrence time,
-and gap `n + 1` is the difference `μ.occurrenceTime (n + 1) - μ.occurrenceTime n` whenever
-occurrence `n` is finite, and `∞` once occurrences have terminated. Retaining `∞` after the
-last finite occurrence avoids spurious zero gaps on finite configurations.
+{forward_lean (ns := MeasureTheory.Measure.IsIntegerValued)}`Measure.occurrenceGap μ n` is the
+$`n`-th interarrival gap extracted from the ordered
+{name (full := MeasureTheory.Measure.occurrenceTime)}`Measure.occurrenceTime`s of $`\mu`, indexed
+from zero: gap $`0` is the first occurrence time, and gap $`n + 1` is the difference
+{forward_lean (ns := MeasureTheory.Measure)}`(μ : MeasureTheory.Measure NNReal).occurrenceTime (n + 1) - μ.occurrenceTime n`
+whenever occurrence $`n` is finite, and $`\infty` once occurrences have terminated. Retaining
+$`\infty` after the last finite occurrence avoids spurious zero gaps on finite configurations.
 
-Unconditionally, partial sums of gaps telescope back to occurrence times, and gap extraction
-is measurable for the evaluation σ-algebra on measures. For locally finite integer-valued
-measures, the gap sequence determines the measure and its law; positivity of the first gap is
-equivalent to having no mass at zero; positivity of all subsequent gaps is equivalent to
-simplicity (`∀ t, μ {t} ≤ 1`); and, when occurrence `n` is finite and its location is simple
-(`μ {T_n} ≤ 1`), survival of gap `n + 1` past `s` is equivalent to emptiness of `(T_n, T_n + s]`,
-including when occurrence `n + 1` is infinite.
+Unconditionally, partial sums of gaps telescope back to occurrence times, and gap extraction is
+measurable for the evaluation σ-algebra on measures. For locally finite integer-valued measures, the
+gap sequence determines the measure and its law; positivity of the first gap is equivalent to having
+no mass at zero; positivity of all subsequent gaps is equivalent to simplicity
+($`\forall t,\ \mu(\{t\}) \le 1`); and, when occurrence $`n` is finite and its location is simple
+($`\mu(\{T_n\}) \le 1`), survival of gap $`n + 1` past $`s` is equivalent to emptiness of
+$`(T_n, T_n + s]`, including when occurrence $`n + 1` is infinite.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 7.
 -/
 
@@ -37,9 +42,9 @@ open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory.Measure
 
-/-- The `n`-th interarrival gap of a measure on the half-line, indexed from zero.
-Gap `0` is the first occurrence time; gap `n + 1` is the elapsed time from occurrence `n` to
-occurrence `n + 1`, or `∞` if occurrence `n` never happens. -/
+/-- The $`n`-th interarrival gap of a measure on the half-line, indexed from zero.
+Gap $`0` is the first occurrence time; gap $`n + 1` is the elapsed time from occurrence $`n` to
+occurrence $`n + 1`, or $`\infty` if occurrence $`n` never happens. -/
 noncomputable def occurrenceGap (μ : Measure ℝ≥0) : ℕ → ℝ≥0∞
   | 0 => μ.occurrenceTime 0
   | n + 1 =>
@@ -50,24 +55,24 @@ noncomputable def occurrenceGap (μ : Measure ℝ≥0) : ℕ → ℝ≥0∞
 theorem occurrenceGap_zero (μ : Measure ℝ≥0) :
     μ.occurrenceGap 0 = μ.occurrenceTime 0 := (rfl)
 
-/-- Subsequent gaps are consecutive differences of occurrence times, remaining `∞` once
+/-- Subsequent gaps are consecutive differences of occurrence times, remaining $`\infty` once
 occurrences terminate. -/
 theorem occurrenceGap_succ (μ : Measure ℝ≥0) (n : ℕ) :
     μ.occurrenceGap (n + 1) =
       if μ.occurrenceTime n = ∞ then ∞ else μ.occurrenceTime (n + 1) - μ.occurrenceTime n :=
   (rfl)
 
-/-- When occurrence `n` is finite, gap `n + 1` is the difference to the next occurrence. -/
+/-- When occurrence {lean}`n` is finite, gap $`n + 1` is the difference to the next occurrence. -/
 theorem occurrenceGap_succ_of_ne_top {μ : Measure ℝ≥0} {n : ℕ} (hn : μ.occurrenceTime n ≠ ∞) :
     μ.occurrenceGap (n + 1) = μ.occurrenceTime (n + 1) - μ.occurrenceTime n := by
   simp [occurrenceGap_succ, hn]
 
-/-- Once occurrence `n` is infinite, gap `n + 1` is also infinite. -/
+/-- Once occurrence {lean}`n` is infinite, gap $`n + 1` is also infinite. -/
 theorem occurrenceGap_succ_of_eq_top {μ : Measure ℝ≥0} {n : ℕ} (hn : μ.occurrenceTime n = ∞) :
     μ.occurrenceGap (n + 1) = ∞ := by
   simp [occurrenceGap_succ, hn]
 
-/-- Gap `n` is infinite if and only if occurrence `n` never happens. -/
+/-- Gap {lean}`n` is infinite if and only if occurrence {lean}`n` never happens. -/
 @[simp]
 theorem occurrenceGap_eq_top_iff (μ : Measure ℝ≥0) (n : ℕ) :
     μ.occurrenceGap n = ∞ ↔ μ.occurrenceTime n = ∞ := by
@@ -81,13 +86,13 @@ theorem occurrenceGap_eq_top_iff (μ : Measure ℝ≥0) (n : ℕ) :
       simp [hn, hnext]
     · simp [hn, ENNReal.sub_eq_top_iff]
 
-/-- Gap `n` is finite if and only if occurrence `n` is finite. -/
+/-- Gap {lean}`n` is finite if and only if occurrence {lean}`n` is finite. -/
 @[simp]
 theorem occurrenceGap_lt_top_iff (μ : Measure ℝ≥0) (n : ℕ) :
     μ.occurrenceGap n < ∞ ↔ μ.occurrenceTime n < ∞ := by
   simp only [lt_top_iff_ne_top, ne_eq, occurrenceGap_eq_top_iff]
 
-/-- When occurrence `n` is finite, gap `n + 1` is positive if and only if the next occurrence
+/-- When occurrence {lean}`n` is finite, gap $`n + 1` is positive if and only if the next occurrence
 (possibly infinite) is strictly later. -/
 theorem occurrenceGap_succ_pos_iff {μ : Measure ℝ≥0} {n : ℕ} (hn : μ.occurrenceTime n ≠ ∞) :
     0 < μ.occurrenceGap (n + 1) ↔ μ.occurrenceTime n < μ.occurrenceTime (n + 1) := by
@@ -109,8 +114,8 @@ theorem toReal_occurrenceGap_succ {μ : Measure ℝ≥0} {n : ℕ}
 theorem occurrenceGap_zero_measure (n : ℕ) : (0 : Measure ℝ≥0).occurrenceGap n = ∞ :=
   (occurrenceGap_eq_top_iff 0 n).2 (occurrenceTime_zero_measure n)
 
-/-- A location with multiplicity `k` has initial gap `t`, followed by `k - 1` zero gaps and
-then infinite gaps. -/
+/-- A location with multiplicity {lean}`k` has initial gap {lean}`t`, followed by $`k - 1` zero gaps
+and then infinite gaps. -/
 @[simp]
 theorem occurrenceGap_nsmul_dirac (k : ℕ) (t : ℝ≥0) (n : ℕ) :
     (k • dirac t).occurrenceGap n =
@@ -126,7 +131,7 @@ theorem occurrenceGap_nsmul_dirac (k : ℕ) (t : ℝ≥0) (n : ℕ) :
       · simp [hnk, hn]
       · simp [hnk, hn]
 
-/-- A single atom at `t` has initial gap `t` and all subsequent gaps infinite. -/
+/-- A single atom at {lean}`t` has initial gap {lean}`t` and all subsequent gaps infinite. -/
 @[simp]
 theorem occurrenceGap_dirac (t : ℝ≥0) (n : ℕ) :
     (dirac t).occurrenceGap n = if n = 0 then (t : ℝ≥0∞) else ∞ := by
@@ -150,8 +155,8 @@ theorem sum_range_succ_occurrenceGap (μ : Measure ℝ≥0) (n : ℕ) :
       simp [hn, hnext]
     · rw [ite_eq_right hn, add_tsub_cancel_of_le (μ.monotone_occurrenceTime (Nat.le_succ n))]
 
-/-- When occurrence `n` is finite, casting the sum of the `ℝ≥0`-valued interarrival gaps up to
-index `n` recovers occurrence time `n`. -/
+/-- When occurrence {lean}`n` is finite, casting the sum of the $`\mathbb{R}\ge0`-valued
+interarrival gaps up to index {lean}`n` recovers occurrence time {lean}`n`. -/
 theorem coe_sum_range_succ_toNNReal_occurrenceGap {μ : Measure ℝ≥0} {n : ℕ}
     (hn : μ.occurrenceTime n ≠ ∞) :
     ((∑ i ∈ Finset.range (n + 1), (μ.occurrenceGap i).toNNReal : ℝ≥0) : ℝ≥0∞) =
@@ -259,8 +264,8 @@ theorem IsIntegerValued.forall_singleton_le_one_iff_forall_occurrenceGap_succ_po
     · push Not at hex
       simp [P, hex]
 
-/-- After a simple finite occurrence `n`, gap `n + 1` exceeds `s` exactly when the window
-`(T_n, T_n + s]` is empty. This includes the case where occurrence `n + 1` is infinite. -/
+/-- After a simple finite occurrence {lean}`n`, gap $`n + 1` exceeds {lean}`s` exactly when the
+window $`(T_n, T_n + s]` is empty. This includes the case where occurrence $`n + 1` is infinite. -/
 theorem IsIntegerValued.lt_occurrenceGap_succ_iff (hμ : μ.IsIntegerValued) {n : ℕ}
     (hn : μ.occurrenceTime n ≠ ∞) (hs : μ {(μ.occurrenceTime n).toNNReal} ≤ 1) (s : ℝ≥0) :
     (s : ℝ≥0∞) < μ.occurrenceGap (n + 1) ↔
@@ -279,8 +284,8 @@ end MeasureTheory.Measure
 
 namespace TauCeti.Probability
 
-/-- Reading interarrival gaps from the measure placed at partial sums of `g` recovers `g`,
-except that every gap after an infinite entry becomes `∞`. -/
+/-- Reading interarrival gaps from the measure placed at partial sums of {lean}`g` recovers
+{lean}`g`, except that every gap after an infinite entry becomes $`\infty`. -/
 theorem occurrenceGap_occurrenceTimeMeasure_sum (g : ℕ → ℝ≥0∞) (n : ℕ) :
     (occurrenceTimeMeasure (fun k => ∑ i ∈ Finset.range (k + 1), g i)).occurrenceGap n =
       if (∑ i ∈ Finset.range n, g i) = ∞ then ∞ else g n := by

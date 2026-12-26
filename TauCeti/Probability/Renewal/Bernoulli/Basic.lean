@@ -13,22 +13,25 @@ public import TauCeti.Probability.Distributions.NegativeBinomial.Transforms
 import TauCeti.Probability.Distributions.Bernoulli.Basic
 import TauCeti.Probability.Distributions.Geometric.Basic
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Renewal processes with two-point increments
 
-For increments equal to `a > 0` with probability `q > 0` and zero otherwise, the count at
-time `t` is a shifted negative-binomial variable. Write `k = ⌊t / a⌋₊`. The count includes the
-zero increments before the `(k + 1)`-st positive increment, so its law is that of
-`k + NegativeBinomial(k + 1, q)`. In particular, arrivals at time zero are counted.
+For increments equal to $`a > 0` with probability $`q > 0` and zero otherwise, the count at time
+$`t` is a shifted negative-binomial variable. Write $`k = \lfloor t / a\rfloor_+`. The count
+includes the zero increments before the $`(k + 1)`-st positive increment, so its law is that of
+$`k + \operatorname{NegativeBinomial}(k + 1, q)`. In particular, arrivals at time zero are counted.
 
-The renewal measure gives `[0,t]` mass `(k + 1) / q`, and the renewal function is
-`(k + 1) / q - 1`. These formulas include deterministic increments at `q = 1`, whose renewal
-function is `⌊t / a⌋₊` (`TauCeti.Probability.renewalFunction_dirac`).
+The renewal measure gives $`[0,t]` mass $`(k + 1) / q`, and the renewal function is
+$`(k + 1) / q - 1`. These formulas include deterministic increments at $`q = 1`, whose renewal
+function is $`\lfloor t / a\rfloor_+` ({forward}`TauCeti.Probability.renewalFunction_dirac`).
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Chapter XI, §1.
 -/
 
@@ -66,7 +69,7 @@ theorem ae_tendsto_arrival_atTop_of_bernoulliMeasure
   rw [(hlaw 0).measure_eq (p := fun x ↦ x = 0) (measurableSet_singleton 0)]
   exact bernoulliMeasure_singleton_zero_lt_one ha.ne' hq
 
-/-- The cdf of a two-point renewal count is the upper binomial tail at `⌊t/a⌋₊`.
+/-- The cdf of a two-point renewal count is the upper binomial tail at $`\lfloor t/a\rfloor_+`.
 This includes both endpoints of the time interval and all zero-time arrivals. -/
 theorem measure_renewalCountNat_le_of_bernoulliMeasure
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (T n) (bernoulliMeasure a 0 q) P)
@@ -88,8 +91,9 @@ theorem measure_renewalCountNat_le_of_bernoulliMeasure
   simp only [mem_preimage, mem_Ioi]
   rw [Nat.floor_lt (by positivity), div_lt_iff₀ ha]
 
-/-- The renewal count for increments in `{0,a}` is a shifted negative-binomial variable.
-With `k = ⌊t/a⌋₊`, it counts `k` positive increments and the failures preceding the next one. -/
+/-- The renewal count for increments in $`\{0, a\}` is a shifted negative-binomial variable. With
+$`k = \lfloor t/a\rfloor_+`, it counts $`k` positive increments and the failures preceding the next
+one. -/
 theorem hasLaw_renewalCountNat_negativeBinomialMeasure
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (T n) (bernoulliMeasure a 0 q) P)
     (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) :
@@ -132,9 +136,9 @@ theorem hasLaw_renewalCountNat_negativeBinomialMeasure
     simp only [mem_Ioi, not_lt]
     exact hj.trans (by omega)
 
-/-- The renewal count for increments in `{0,a}` has mass `C(j, k) q^(k+1) (1-q)^(j-k)` at `j`,
-where `k = ⌊t/a⌋₊`: the `(k + 1)`-st positive increment is the `(j + 1)`-st increment. The mass
-vanishes for `j < k`, where `C(j, k) = 0`. -/
+/-- The renewal count for increments in $`\{0, a\}` has mass $`C(j, k) q^{k+1} (1-q)^{j-k}` at
+{lean}`j`, where $`k = \lfloor t/a\rfloor_+`: the $`(k + 1)`-st positive increment is the
+$`(j + 1)`-st increment. The mass vanishes for $`j < k`, where $`C(j, k) = 0`. -/
 theorem measureReal_renewalCountNat_eq_of_bernoulliMeasure
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (T n) (bernoulliMeasure a 0 q) P)
     (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) (j : ℕ) :
@@ -160,9 +164,9 @@ theorem measureReal_renewalCountNat_eq_of_bernoulliMeasure
     simp
 
 /-- Arrivals at zero have a geometric law: they are the zero increments preceding the first
-positive increment. The artificial arrival `arrival T 0 = 0` is excluded. At `q = 0` every
-increment vanishes almost surely, so the count takes its explosive-path value `0`, and the
-geometric law is `dirac 0`. -/
+positive increment. The artificial arrival {lean}`arrival T 0 = 0` is excluded. At $`q = 0` every
+increment vanishes almost surely, so the count takes its explosive-path value $`0`, and the
+geometric law is $`\operatorname{dirac}(0)`. -/
 theorem hasLaw_renewalCountNat_zero_geometricMeasure
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (T n) (bernoulliMeasure a 0 q) P)
     (ha : 0 < a) :
@@ -184,8 +188,8 @@ theorem hasLaw_renewalCountNat_zero_geometricMeasure
     simpa [geometricMeasure_eq_negativeBinomialMeasure_one q hq0] using
       hasLaw_renewalCountNat_negativeBinomialMeasure hindep hlaw ha hq 0
 
-/-- The expected number of two-point renewal arrivals through time `t` is
-`(⌊t/a⌋₊ + 1) / q - 1`. In particular the mean at time zero is `(1-q)/q`. -/
+/-- The expected number of two-point renewal arrivals through time {lean}`t` is
+$`(\lfloor t/a\rfloor_+ + 1) / q - 1`. In particular the mean at time zero is $`(1-q)/q`. -/
 theorem integral_renewalCountNat_of_bernoulliMeasure
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (T n) (bernoulliMeasure a 0 q) P)
     (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) :
@@ -210,8 +214,9 @@ theorem integral_renewalCountNat_of_bernoulliMeasure
     hcast.integral_eq, integral_id_map_cast_negativeBinomialMeasure hk hq q.property.2]
   field_simp; ring
 
-/-- The renewal function of a two-point law, as a real number, is `(⌊t/a⌋₊ + 1) / q - 1`.
-It counts genuine zero increments but excludes the artificial point mass `δ₀`. -/
+/-- The renewal function of a two-point law, as a real number, is
+$`(\lfloor t/a\rfloor_+ + 1) / q - 1`. It counts genuine zero increments but excludes the artificial
+point mass $`\delta_0`. -/
 theorem toReal_renewalFunction_bernoulliMeasure (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) :
     ((bernoulliMeasure a 0 q).renewalFunction t).toReal =
       (⌊t / a⌋₊ + 1) / (q : ℝ) - 1 := by
@@ -230,7 +235,7 @@ theorem toReal_renewalFunction_bernoulliMeasure (ha : 0 < a) (hq : 0 < (q : ℝ)
   exact hmean.symm.trans
     (integral_renewalCountNat_of_bernoulliMeasure hindep hlaw ha hq t)
 
-/-- The renewal function of a two-point law is `(⌊t/a⌋₊ + 1) / q - 1`. -/
+/-- The renewal function of a two-point law is $`(\lfloor t/a\rfloor_+ + 1) / q - 1`. -/
 @[simp]
 theorem renewalFunction_bernoulliMeasure (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) :
     (bernoulliMeasure a 0 q).renewalFunction t =
@@ -238,8 +243,9 @@ theorem renewalFunction_bernoulliMeasure (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : 
   rw [← toReal_renewalFunction_bernoulliMeasure ha hq, ENNReal.ofReal_toReal
     (Measure.renewalFunction_lt_top _ (bernoulliMeasure_singleton_zero_lt_one ha.ne' hq) t).ne]
 
-/-- The cumulative renewal mass of a two-point law through `t` is `(⌊t/a⌋₊ + 1) / q`,
-including the artificial arrival and all genuine arrivals at zero. -/
+/-- The cumulative renewal mass of a two-point law through {lean}`t` is
+$`(\lfloor t/a\rfloor_+ + 1) / q`, including the artificial arrival and all genuine arrivals at
+zero. -/
 theorem renewalMeasure_bernoulliMeasure_real_Iic (ha : 0 < a) (hq : 0 < (q : ℝ)) (t : ℝ≥0) :
     (bernoulliMeasure a 0 q).renewalMeasure.real (Iic t) =
       (⌊t / a⌋₊ + 1) / (q : ℝ) := by
@@ -250,8 +256,8 @@ theorem renewalMeasure_bernoulliMeasure_real_Iic (ha : 0 < a) (hq : 0 < (q : ℝ
     toReal_renewalFunction_bernoulliMeasure ha hq]
   ring
 
-/-- Deterministic increments `a > 0` have renewal function `⌊t / a⌋₊`: the expected number of
-arrivals `a, 2a, …` in `[0, t]`, with no artificial arrival at zero. -/
+/-- Deterministic increments $`a > 0` have renewal function $`\lfloor t / a\rfloor_+`: the expected
+number of arrivals $`a, 2a, \ldots` in $`[0, t]`, with no artificial arrival at zero. -/
 @[simp]
 theorem renewalFunction_dirac (ha : 0 < a) (t : ℝ≥0) :
     (Measure.dirac a).renewalFunction t = ⌊t / a⌋₊ := by

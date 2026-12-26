@@ -8,42 +8,48 @@ module
 public import Mathlib.Algebra.Order.GroupWithZero.OrderIso
 public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.Basic.ENNReal.Real
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The log-slope of a time change of the half-line
 
-A time change of the half-line is an order automorphism `λ : ℝ≥0 ≃o ℝ≥0`; it is an increasing
-homeomorphism fixing `0`. Its log-slope
+A time change of the half-line is an order automorphism
+$`\lambda : \mathbb{R}_{\ge 0} \simeq_o \mathbb{R}_{\ge 0}`; it is an increasing homeomorphism
+fixing $`0`. Its log-slope
 
-`γ(λ) = sup_{t < s} |log ((λ s - λ t) / (s - t))| ∈ [0, ∞]`
+$`\gamma(\lambda) = \sup_{t < s} \left|\log \frac{\lambda(s) - \lambda(t)}{s - t}\right| \in [0, \infty]`
 
-measures how far `λ` is from the identity, multiplicatively in the slopes of its chords. It is the
-time-change penalty in Ethier and Kurtz's form of Skorokhod's J1 metric on càdlàg paths, which
-`TauCeti.Cadlag.j1EDist` builds on top of it.
+measures how far $`\lambda` is from the identity, multiplicatively in the slopes of its chords. It
+is the time-change penalty in Ethier and Kurtz's form of Skorokhod's J1 metric on càdlàg paths,
+which {name (scope := "TauCeti.Probability.Process.SkorokhodSpace.J1EDist")}`TauCeti.Cadlag.j1EDist`
+builds on top of it.
 
 ## Main declarations
 
-* `OrderIso.logSlope`: the log-slope of a time change, with values in `ℝ≥0∞`.
-* `OrderIso.logSlope_le_coe_iff`: a finite log-slope bound is equivalent to exponential secant
-  bounds.
-* `OrderIso.logSlope_refl`, `OrderIso.logSlope_symm`, `OrderIso.logSlope_trans_le`: the identity
-  has log-slope `0`, inversion preserves the log-slope, and the log-slope of a composite is at most
-  the sum of the log-slopes.
-* `OrderIso.logSlope_mulLeft₀`: the dilation `t ↦ c t` has log-slope `|log c|`.
-* `OrderIso.abs_sub_le_mul_exp_logSlope`: a time change of finite log-slope `γ` moves `t` by at
-  most `t (exp γ - 1)`.
-* `OrderIso.coe_le_exp_mul_of_logSlope_le`: a time change with log-slope at most a finite `c`
-  satisfies `l t ≤ exp c.toReal * t`.
-* `OrderIso.exists_forall_logSlope_lt_apply_mem`: time changes of small enough log-slope move a
-  given time into any prescribed neighbourhood of it.
-* `NNReal.kinkOrderIso`, `OrderIso.logSlope_kinkOrderIso`: the time change that is the identity up
-  to `c` and has slope `σ` after `c`, of log-slope `|log σ|`.
-* `OrderIso.exists_logSlope_lt_forall_apply_mem`: time changes of arbitrarily small log-slope move
-  finitely many positive times into a given dense set.
+* {forward}`OrderIso.logSlope`: the log-slope of a time change, with values in
+  $`\mathbb{R}\ge0\infty`.
+* {forward}`OrderIso.logSlope_le_coe_iff`: a finite log-slope bound is equivalent to exponential
+  secant bounds.
+* {forward}`OrderIso.logSlope_refl`, {forward}`OrderIso.logSlope_symm`,
+  {forward}`OrderIso.logSlope_trans_le`: the identity has log-slope $`0`, inversion preserves the
+  log-slope, and the log-slope of a composite is at most the sum of the log-slopes.
+* {forward}`OrderIso.logSlope_mulLeft₀`: the dilation $`t \mapsto c t` has log-slope $`|\log c|`.
+* {forward}`OrderIso.abs_sub_le_mul_exp_logSlope`: a time change of finite log-slope $`\gamma` moves
+  $`t` by at most $`t(\exp \gamma - 1)`.
+* {forward}`OrderIso.coe_le_exp_mul_of_logSlope_le`: a time change with log-slope at most a finite
+  $`c` satisfies $`l(t) \le \exp(c) \cdot t`.
+* {forward}`OrderIso.exists_forall_logSlope_lt_apply_mem`: time changes of small enough log-slope
+  move a given time into any prescribed neighbourhood of it.
+* {forward}`NNReal.kinkOrderIso`, {forward}`OrderIso.logSlope_kinkOrderIso`: the time change that is
+  the identity up to $`c` and has slope $`\sigma` after $`c`, of log-slope $`|\log \sigma|`.
+* {forward}`OrderIso.exists_logSlope_lt_forall_apply_mem`: time changes of arbitrarily small
+  log-slope move finitely many positive times into a given dense set.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, §5, (5.1), p. 117, and the proof of Proposition 5.3, p. 119.
 -/
 
@@ -54,8 +60,8 @@ open scoped NNReal ENNReal
 
 namespace NNReal
 
-/-- The time change of the half-line that is the identity on `[0, c]` and has slope `σ > 0` after
-`c`: `t ↦ min t c + σ (t - c)`. -/
+/-- The time change of the half-line that is the identity on $`[0, c]` and has slope $`\sigma > 0`
+after {lean}`c`: $`t \mapsto \min t c + \sigma (t - c)`. -/
 noncomputable def kinkOrderIso (c σ : ℝ≥0) (hσ : 0 < σ) : ℝ≥0 ≃o ℝ≥0 :=
   have kink_kink {σ τ : ℝ≥0} (h : τ * σ = 1) (t : ℝ≥0) :
       min (min t c + σ * (t - c)) c + τ * (min t c + σ * (t - c) - c) = t := by
@@ -74,21 +80,22 @@ noncomputable def kinkOrderIso (c σ : ℝ≥0) (hσ : 0 < σ) : ℝ≥0 ≃o �
 
 variable {c σ t : ℝ≥0} {hσ : 0 < σ}
 
-/-- The kink of slope `σ` at `c` sends `t` to `min t c + σ (t - c)`. -/
+/-- The kink of slope {lean}`σ` at {lean}`c` sends {lean}`t` to $`\min t c + \sigma (t - c)`. -/
 @[simp] theorem kinkOrderIso_apply (c σ : ℝ≥0) (hσ : 0 < σ) (t : ℝ≥0) :
     kinkOrderIso c σ hσ t = min t c + σ * (t - c) := (rfl)
 
-/-- The inverse of the kink of slope `σ` at `c` is the kink of slope `σ⁻¹` at `c`. -/
+/-- The inverse of the kink of slope {lean}`σ` at {lean}`c` is the kink of slope $`\sigma^{-1}` at
+{lean}`c`. -/
 @[simp] theorem kinkOrderIso_symm (c σ : ℝ≥0) (hσ : 0 < σ) :
     (kinkOrderIso c σ hσ).symm = kinkOrderIso c σ⁻¹ (inv_pos.2 hσ) := by
   ext
   rfl
 
-/-- The kink at `c` fixes every time up to `c`. -/
+/-- The kink at {lean}`c` fixes every time up to {lean}`c`. -/
 theorem kinkOrderIso_of_le (h : t ≤ c) : kinkOrderIso c σ hσ t = t := by
   simp [h, tsub_eq_zero_of_le h]
 
-/-- After `c`, the kink at `c` is affine of slope `σ`. -/
+/-- After {lean}`c`, the kink at {lean}`c` is affine of slope {lean}`σ`. -/
 theorem kinkOrderIso_of_ge (h : c ≤ t) : kinkOrderIso c σ hσ t = c + σ * (t - c) := by
   rw [kinkOrderIso_apply, min_eq_right h]
 
@@ -96,8 +103,9 @@ end NNReal
 
 namespace OrderIso
 
-/-- The log-slope `γ(λ) = sup_{t < s} |log ((λ s - λ t) / (s - t))|` of a time change `λ` of the
-half-line, with values in `[0, ∞]`. -/
+/-- The log-slope
+$`\gamma(\lambda) = \sup_{t < s} \left|\log \frac{\lambda(s) - \lambda(t)}{s - t}\right|` of a time
+change $`\lambda` of the half-line, with values in $`[0, \infty]`. -/
 noncomputable def logSlope (l : ℝ≥0 ≃o ℝ≥0) : ℝ≥0∞ :=
   ⨆ (t : ℝ≥0) (s : ℝ≥0) (_ : t < s),
     ENNReal.ofReal |Real.log (((l s : ℝ) - l t) / ((s : ℝ) - t))|
@@ -109,14 +117,15 @@ theorem ofReal_abs_log_le_logSlope (l : ℝ≥0 ≃o ℝ≥0) (hts : t < s) :
     ENNReal.ofReal |Real.log (((l s : ℝ) - l t) / ((s : ℝ) - t))| ≤ l.logSlope :=
   le_iSup₂_of_le t s (le_iSup_of_le hts le_rfl)
 
-/-- The log-slope of a time change is at most `c` iff every chord has log-slope at most `c`. -/
+/-- The log-slope of a time change is at most {lean}`c` iff every chord has log-slope at most
+{lean}`c`. -/
 theorem logSlope_le_iff {c : ℝ≥0∞} :
     l.logSlope ≤ c ↔
       ∀ t s : ℝ≥0, t < s → ENNReal.ofReal |Real.log (((l s : ℝ) - l t) / ((s : ℝ) - t))| ≤ c := by
   simp only [logSlope, iSup_le_iff]
 
-/-- A time change has log-slope at most `r` exactly when every chord has slope between
-`exp (-r)` and `exp r`. -/
+/-- A time change has log-slope at most {lean}`r` exactly when every chord has slope between
+$`\exp (-r)` and $`\exp r`. -/
 theorem logSlope_le_coe_iff {l : ℝ≥0 ≃o ℝ≥0} {r : ℝ≥0} :
     l.logSlope ≤ r ↔ ∀ s t : ℝ≥0, s < t →
       Real.exp (-r) * ((t : ℝ) - s) ≤ (l t : ℝ) - l s ∧
@@ -132,7 +141,7 @@ theorem logSlope_le_coe_iff {l : ℝ≥0 ≃o ℝ≥0} {r : ℝ≥0} :
   rw [abs_le, Real.le_log_iff_exp_le hratio, Real.log_le_iff_le_exp hratio,
     le_div_iff₀ hpos, div_le_iff₀ hpos]
 
-/-- The identity time change has log-slope `0`. -/
+/-- The identity time change has log-slope $`0`. -/
 @[simp] theorem logSlope_refl : (OrderIso.refl ℝ≥0).logSlope = 0 := by
   refine le_antisymm (logSlope_le_iff.2 fun t s hts ↦ ?_) (zero_le)
   have hst : (s : ℝ) - t ≠ 0 := sub_ne_zero.2 (NNReal.coe_injective.ne hts.ne')
@@ -171,8 +180,8 @@ theorem logSlope_trans_le (l m : ℝ≥0 ≃o ℝ≥0) :
     _ ≤ l.logSlope + m.logSlope :=
         add_le_add (ofReal_abs_log_le_logSlope l hts) (ofReal_abs_log_le_logSlope m hlts)
 
-/-- The dilation `t ↦ c t` of the half-line by `c > 0` has log-slope `|log c|`; for instance
-`t ↦ 2 t` has log-slope `log 2`. -/
+/-- The dilation $`t \mapsto c t` of the half-line by $`c > 0` has log-slope $`|\log c|`; for
+instance $`t \mapsto 2 t` has log-slope $`\log 2`. -/
 @[simp] theorem logSlope_mulLeft₀ (c : ℝ≥0) (hc : 0 < c) :
     (OrderIso.mulLeft₀ c hc).logSlope = ENNReal.ofReal |Real.log c| := by
   have hchord : ∀ t s : ℝ≥0, t < s →
@@ -185,8 +194,8 @@ theorem logSlope_trans_le (l m : ℝ≥0 ≃o ℝ≥0) :
   simpa only [hchord 0 1 zero_lt_one] using
     ofReal_abs_log_le_logSlope (mulLeft₀ c hc) zero_lt_one
 
-/-- The kink of slope `σ` at `c`, the identity on `[0, c]` and affine of slope `σ` after `c`, has
-log-slope `|log σ|`. -/
+/-- The kink of slope {lean}`σ` at {lean}`c`, the identity on $`[0, c]` and affine of slope
+{lean}`σ` after {lean}`c`, has log-slope $`|\log \sigma|`. -/
 @[simp] theorem logSlope_kinkOrderIso (c σ : ℝ≥0) (hσ : 0 < σ) :
     (NNReal.kinkOrderIso c σ hσ).logSlope = ENNReal.ofReal |Real.log σ| := by
   have hσR : (0 : ℝ) < σ := hσ
@@ -221,7 +230,8 @@ log-slope `|log σ|`. -/
     have h := ofReal_abs_log_le_logSlope (NNReal.kinkOrderIso c σ hσ) (lt_add_one c)
     simpa using h
 
-/-- A time change of finite log-slope `γ` moves each time `t` by at most `t (exp γ - 1)`. -/
+/-- A time change of finite log-slope $`\gamma` moves each time {lean}`t` by at most
+$`t(\exp \gamma - 1)`. -/
 theorem abs_sub_le_mul_exp_logSlope (hl : l.logSlope ≠ ∞) (t : ℝ≥0) :
     |(l t : ℝ) - t| ≤ t * (Real.exp l.logSlope.toReal - 1) := by
   have h0 : l 0 = 0 := by simpa [bot_eq_zero'] using l.map_bot
@@ -245,7 +255,7 @@ theorem abs_sub_le_mul_exp_logSlope (hl : l.logSlope ≠ ∞) (t : ℝ≥0) :
   rw [hlr, abs_mul, abs_of_pos htR]
   refine mul_le_mul_of_nonneg_left (abs_le.2 ⟨by linarith, by linarith⟩) htR.le
 
-/-- A time change with finite log-slope at most `c` satisfies `l t ≤ exp c.toReal * t`. -/
+/-- A time change with finite log-slope at most {lean}`c` satisfies $`l(t) \le \exp(c) \cdot t`. -/
 theorem coe_le_exp_mul_of_logSlope_le {l : ℝ≥0 ≃o ℝ≥0} {c : ℝ≥0∞}
     (hc : c ≠ ∞) (hl : l.logSlope ≤ c) (t : ℝ≥0) :
     (l t : ℝ) ≤ Real.exp c.toReal * t := by
@@ -259,8 +269,8 @@ theorem coe_le_exp_mul_of_logSlope_le {l : ℝ≥0 ≃o ℝ≥0} {c : ℝ≥0∞
     _ ≤ Real.exp c.toReal * t :=
       mul_le_mul_of_nonneg_right (Real.exp_le_exp.2 hreal) t.coe_nonneg
 
-/-- Time changes of small enough log-slope move a time `s` into any prescribed neighbourhood
-of `s`. -/
+/-- Time changes of small enough log-slope move a time {lean}`s` into any prescribed neighbourhood
+of {lean}`s`. -/
 theorem exists_forall_logSlope_lt_apply_mem (s : ℝ≥0) {U : Set ℝ≥0} (hU : U ∈ nhds s) :
     ∃ c : ℝ≥0∞, 0 < c ∧ ∀ l : ℝ≥0 ≃o ℝ≥0, l.logSlope < c → l s ∈ U := by
   obtain ⟨ρ, hρ, hball⟩ := Metric.mem_nhds_iff.1 hU

@@ -12,23 +12,26 @@ import Mathlib.Algebra.Order.Floor.Semiring
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Metrizable
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dyadic approximation of stopping times
 
-Round a nonnegative stopping time upwards to the grid of mesh `2⁻ⁿ`, leaving infinity
-unchanged. The resulting times have countable range, remain stopping times on the original
-filtration, decrease to the original time, and preserve zero. No completeness or right
-continuity of the filtration is needed. These approximations allow countable-range sampling
-identities to be passed to right-continuous processes at bounded stopping times, and show
-that the restarted increment path `t ↦ X (τ + t) - X τ` of an almost-surely right-continuous
-process into a pseudo-metrizable Borel group whose shifted increment paths are a.e.-measurable is
-almost-everywhere measurable in the product σ-algebra on path space
-(`MeasureTheory.IsStoppingTime.aemeasurable_stoppedValue_add_const_sub_stoppedValue`).
-The same approximation shows that a process with measurable coordinates and pseudo-metrizable
-Borel values is almost-everywhere measurable at any stopping time when its paths are almost surely
+Round a nonnegative stopping time upwards to the grid of mesh $`2^{-n}`, leaving infinity unchanged.
+The resulting times have countable range, remain stopping times on the original filtration, decrease
+to the original time, and preserve zero. No completeness or right continuity of the filtration is
+needed. These approximations allow countable-range sampling identities to be passed to
+right-continuous processes at bounded stopping times, and show that the restarted increment path
+$`t \mapsto X (\tau + t) - X \tau` of an almost-surely right-continuous process into a
+pseudo-metrizable Borel group whose shifted increment paths are a.e.-measurable is almost-everywhere
+measurable in the product σ-algebra on path space
+({forward}`MeasureTheory.IsStoppingTime.aemeasurable_stoppedValue_add_const_sub_stoppedValue`). The
+same approximation shows that a process with measurable coordinates and pseudo-metrizable Borel
+values is almost-everywhere measurable at any stopping time when its paths are almost surely
 right-continuous at the finite stopped time
-(`MeasureTheory.IsStoppingTime.aemeasurable_stoppedValue`), without adaptation or a
+({forward}`MeasureTheory.IsStoppingTime.aemeasurable_stoppedValue`), without adaptation or a
 finite-measure assumption.
 
 Stopped-value convergence is asserted only at finite times: the native value at infinity
@@ -36,7 +39,7 @@ is a fallback, not a terminal path limit.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §3.
 -/
 
@@ -49,13 +52,13 @@ open scoped NNReal Topology
 
 namespace TauCeti
 
-/-- Upward rounding to the nonnegative dyadic grid of mesh `2⁻ⁿ`, preserving infinity.
+/-- Upward rounding to the nonnegative dyadic grid of mesh $`2^{-n}`, preserving infinity.
 Grid points, including zero, are unchanged. -/
 def dyadicCeilTime (n : ℕ) : WithTop ℝ≥0 → WithTop ℝ≥0 :=
   WithTop.map (fun t => (⌈t * 2 ^ n⌉₊ : ℝ≥0) / 2 ^ n)
 
-/-- The finite-time formula for dyadic ceiling in the native stopping-time carrier.
-Use this as a rewrite: simplification normalizes this carrier's coercions through `ENNReal`. -/
+/-- The finite-time formula for dyadic ceiling in the native stopping-time carrier. Use this as a
+rewrite: simplification normalizes this carrier's coercions through {name}`ENNReal`. -/
 theorem dyadicCeilTime_coe (n : ℕ) (t : ℝ≥0) :
     dyadicCeilTime n t = (↑((⌈t * 2 ^ n⌉₊ : ℝ≥0) / 2 ^ n) : WithTop ℝ≥0) := by
   exact WithTop.map_coe _ _
@@ -70,8 +73,8 @@ theorem dyadicCeilTime_top (n : ℕ) : dyadicCeilTime n ⊤ = ⊤ := by
 theorem dyadicCeilTime_zero (n : ℕ) : dyadicCeilTime n 0 = 0 := by
   simp [dyadicCeilTime]
 
-/-- A rounded time is at or before `t` exactly when the original time is at or before the last grid
-point at or before `t`. This is the sublevel-event identity used for stopping times. -/
+/-- A rounded time is at or before {lean}`t` exactly when the original time is at or before the last
+grid point at or before {lean}`t`. This is the sublevel-event identity used for stopping times. -/
 theorem dyadicCeilTime_le_coe_iff (n : ℕ) (u : WithTop ℝ≥0) (t : ℝ≥0) :
     dyadicCeilTime n u ≤ t ↔ u ≤ (↑((⌊t * 2 ^ n⌋₊ : ℝ≥0) / 2 ^ n) : WithTop ℝ≥0) := by
   cases u with
@@ -171,8 +174,8 @@ theorem countable_range_dyadicCeilTime {Ω : Type*} (τ : Ω → WithTop ℝ≥0
     rw [dyadicCeilTime_coe]
     exact mem_insert_of_mem _ ⟨⌈t * 2 ^ n⌉₊, by simp only [coe_dyadicNNRat]⟩
 
-/-- If `dyadicCeilTime k v < s`, then `v` is finite and `dyadicCeilTime k v` is the dyadic
-grid point `dyadicNNRat k ⌈u * 2 ^ k⌉₊`. -/
+/-- If {lean}`dyadicCeilTime k v < s`, then {lean}`v` is finite and {lean}`dyadicCeilTime k v` is
+the dyadic grid point {forward_lean}`dyadicNNRat k ⌈u * 2 ^ k⌉₊`. -/
 theorem exists_eq_coe_dyadicCeilTime_of_lt {k : ℕ} {v s : WithTop ℝ≥0}
     (hv : dyadicCeilTime k v < s) :
     ∃ u : ℝ≥0, v = u ∧ dyadicCeilTime k v = ((dyadicNNRat k ⌈u * 2 ^ k⌉₊ : ℝ≥0) : WithTop ℝ≥0) := by
@@ -180,8 +183,8 @@ theorem exists_eq_coe_dyadicCeilTime_of_lt {k : ℕ} {v s : WithTop ℝ≥0}
   | top => rw [dyadicCeilTime_top] at hv; exact (not_top_lt hv).elim
   | coe u => exact ⟨u, rfl, by rw [dyadicCeilTime_coe, coe_dyadicNNRat]⟩
 
-/-- Clipping the upward dyadic approximation of any random time at a deterministic horizon `T`
-leaves only finitely many values in `ℝ≥0`. -/
+/-- Clipping the upward dyadic approximation of any random time at a deterministic horizon {lean}`T`
+leaves only finitely many values in $`\mathbb{R}\ge0`. -/
 theorem finite_range_untopA_min_dyadicCeilTime {Ω : Type*}
     (τ : Ω → WithTop ℝ≥0) (n : ℕ) (T : ℝ≥0) :
     (range fun ω => (min (T : WithTop ℝ≥0) (dyadicCeilTime n (τ ω))).untopA).Finite := by
@@ -265,11 +268,12 @@ theorem dyadicCeilTime (hτ : IsStoppingTime ℱ τ) (n : ℕ) :
     rw [div_le_iff₀ (by positivity)]
     exact Nat.floor_le (by positivity)) _ (hτ _)
 
-/-- At any stopping time `τ` on a raw filtration indexed by `ℝ≥0`, the restarted increment path
-`t ↦ stoppedValue X (fun ω' ↦ τ ω' + t) ω - stoppedValue X τ ω` of an almost-surely
-right-continuous process into a pseudo-metrizable Borel additive group whose deterministic shifted
-increment paths are almost-everywhere measurable is almost-everywhere measurable as a map into path
-space `ℝ≥0 → E`. -/
+/-- At any stopping time {lean}`τ` on a raw filtration indexed by $`\mathbb{R}\ge0`, the restarted
+increment path
+{lean}`fun (ω : Ω) (t : ℝ≥0) ↦ stoppedValue X (fun ω' ↦ τ ω' + t) ω - stoppedValue X τ ω` of an
+almost-surely right-continuous process into a pseudo-metrizable Borel additive group whose
+deterministic shifted increment paths are almost-everywhere measurable is almost-everywhere
+measurable as a map into path space $`\mathbb{R}\ge0 \to E`. -/
 theorem aemeasurable_stoppedValue_add_const_sub_stoppedValue {E : Type*} [TopologicalSpace E]
     [TopologicalSpace.PseudoMetrizableSpace E] [AddGroup E] [ContinuousSub E]
     [MeasurableSpace E] [BorelSpace E] {P : Measure Ω} {X : ℝ≥0 → Ω → E}

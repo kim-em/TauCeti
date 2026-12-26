@@ -11,6 +11,8 @@ public import TauCeti.Probability.Renewal.UnusedTail
 public import Mathlib.Probability.IdentDistribIndep
 import TauCeti.Probability.Independence.Basic
 
+set_option doc.verso true
+
 /-!
 # Stationary future laws of exponential renewals
 
@@ -18,8 +20,8 @@ At a deterministic observation time, the residual exponential waiting time and t
 increment sequence together have the original i.i.d. increment law. Thus restarting an
 exponential renewal process preserves the law of the entire increment sequence, not just
 each coordinate's marginal distribution. The corresponding future count process
-`s ↦ N (t + s) - N t` has the original count-process law, and each increment over a time
-interval of length `s` is Poisson with mean `r * s`.
+$`s \mapsto N (t + s) - N t` has the original count-process law, and each increment over a time
+interval of length $`s` is Poisson with mean $`r \cdot s`.
 
 The results apply to arbitrary measurable realizations. They include observation at zero
 and intervals of length zero. They assert stationarity of future laws, not independence
@@ -27,7 +29,7 @@ from the observed history; that requires a separate history factorization.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter I, §4 and Chapter XI, §1.
 -/
 
@@ -109,8 +111,8 @@ theorem identDistrib_renewalCountNat_sub_of_expMeasure
     (Measurable.of_eval fun s ↦ measurable_renewalCountNat hT s).aemeasurable,
     hcounts.map_eq.trans hmap⟩
 
-/-- Every count increment over an interval of length `s` has Poisson law with mean `r * s`,
-independently of the deterministic starting time. -/
+/-- Every count increment over an interval of length {lean}`s` has Poisson law with mean
+$`r \cdot s`, independently of the deterministic starting time. -/
 theorem hasLaw_renewalCountNat_sub_poissonMeasure
     (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (t s : ℝ≥0) :
@@ -120,8 +122,8 @@ theorem hasLaw_renewalCountNat_sub_poissonMeasure
     (measurable_pi_apply s)
   exact h.symm.hasLaw (hasLaw_renewalCountNat_poissonMeasure hindep hlaw s)
 
-/-- The count increment `N t - N s` has Poisson law with mean `r * (t - s)`. For `t ≤ s` both
-sides are degenerate: the truncated difference of counts and the mean both vanish. -/
+/-- The count increment $`N(t) - N(s)` has Poisson law with mean $`r \cdot (t - s)`. For $`t \le s`
+both sides are degenerate: the truncated difference of counts and the mean both vanish. -/
 theorem hasLaw_renewalCountNat_sub_renewalCountNat_poissonMeasure
     (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure r) P) (s t : ℝ≥0) :

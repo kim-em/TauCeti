@@ -13,6 +13,9 @@ import TauCeti.MeasureTheory.MeasurableSpace.Graph
 import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Probability.Distributions.Poisson.SmallRate
 import Mathlib.Order.Interval.Set.Union
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simplicity of Poisson random measures with atomless intensity
@@ -28,21 +31,24 @@ times.
 
 The assertion is not obtained by intersecting the individual full-measure events at
 uncountably many locations. Finite intensity pieces are injected into Cantor space and
-transported to a constant multiple of Lebesgue measure on `(0,1]`. There a multiple point
+transported to a constant multiple of Lebesgue measure on $`(0,1]`. There a multiple point
 belongs to a cell with at least two occurrences at every equal-mesh subdivision. The
 Poisson factorial-moment bound makes the probability of any such cell tend to zero.
 Outer measures handle the possibly nonmeasurable event that a multiple point exists.
 
-Conversely, an atom of the intensity forces multiple points: the count on a measurable set is
-almost surely at most one only if the set has intensity zero
-(`IsPoissonRandomMeasure.ae_apply_le_one_iff`), so for σ-finite intensity on a countably separated
-space there are almost surely no multiple points exactly when every singleton has intensity zero
-(`IsPoissonRandomMeasure.ae_forall_singleton_le_one_iff`; Last and Penrose, Proposition 6.9).
+Conversely, an atom of the intensity forces multiple points: the count on a measurable set is almost
+surely at most one only if the set has intensity zero
+({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.ae_apply_le_one_iff)}`IsPoissonRandomMeasure.ae_apply_le_one_iff`),
+so for σ-finite intensity on a countably separated space there are almost surely no multiple points
+exactly when every singleton has intensity zero
+({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.ae_forall_singleton_le_one_iff)}`IsPoissonRandomMeasure.ae_forall_singleton_le_one_iff`;
+Last and Penrose, Proposition 6.9).
 
-See G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University
-Press, 2018, Chapters 6–7. The subdivision argument also parallels the existing
-`ae_count_le_add_one_of_small_time` for natural-valued count processes; here it works
-on measures, using natural-valued versions only for the countably many mesh cells.
+See G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
+Chapters 6–7. The subdivision argument also parallels the existing
+{name (scope := "TauCeti.Probability.Process.Poisson.Simplicity")}`ae_count_le_add_one_of_small_time`
+for natural-valued count processes; here it works on measures, using natural-valued versions only
+for the countably many mesh cells.
 -/
 
 public section
@@ -178,7 +184,7 @@ theorem IsPoissonRandomMeasure.ae_forall_singleton_le_one_smul_nnvolume
   exact h.ae_forall_singleton_le_one
 
 /-- The count of a Poisson random measure on a measurable set is almost surely at most one
-exactly when the set has intensity zero: a Poisson law of positive rate charges `2`, and on a set
+exactly when the set has intensity zero: a Poisson law of positive rate charges $`2`, and on a set
 of infinite intensity the count is almost surely infinite. -/
 theorem IsPoissonRandomMeasure.ae_apply_le_one_iff
     {X : Type*} [MeasurableSpace X] {N : Ω → Measure X} {Λ : Measure X}

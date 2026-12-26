@@ -9,15 +9,17 @@ public import TauCeti.Probability.Independence.Process.HasIndepIncrements
 public import Mathlib.Probability.Distributions.Poisson.Basic
 public import Mathlib.Probability.HasLaw
 
+set_option doc.verso true
+
 /-!
 # Deterministic shifts of Poisson counts
 
-A nondecreasing count process starting at zero, with independent rate-`r` Poisson increments,
+A nondecreasing count process starting at zero, with independent rate-$`r` Poisson increments,
 has the same full path law after any deterministic shift and subtraction of its current count.
 The conclusion is equality on the product sigma-algebra of all time coordinates.
 
 Independence of that full shifted process from the natural history is supplied, without any
-Poisson-law assumption, by `ProbabilityTheory.HasIndepIncrements.indepFun_shift_nat`.
+Poisson-law assumption, by {name}`ProbabilityTheory.HasIndepIncrements.indepFun_shift_nat`.
 The rate may be zero, and no continuity or moment assumptions are used.
 -/
 

@@ -12,70 +12,86 @@ import TauCeti.Data.Finsupp.Single
 import TauCeti.MeasureTheory.Function.StronglyMeasurable.Basic
 import TauCeti.Probability.Process.Predictable.Basic
 import TauCeti.Topology.Order.Cadlag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Simple processes and the elementary integral
 
-A *simple process* `V : SimpleProcess E 𝓕`, for a filtration `𝓕` on a time index `ι` with a
-least element `⊥`, is the data of a value `valueBot` at `⊥`, strongly measurable for `𝓕 ⊥`,
-and of finitely many heights `value (s, t)` on intervals `(s, t]` with `s ≤ t`, each strongly
-measurable for `𝓕 s`; all of them are bounded uniformly in `ω`. The heights take values in an
-arbitrary real normed space `E`, with no separability, so that operator-valued integrands
-`E = F →L[ℝ] G` are covered. The process it defines is
-`V t ω = 1_{t = ⊥} valueBot ω + ∑_{(s, t')} 1_{(s, t']}(t) value (s, t') ω`.
+A _simple process_ $`V : \operatorname{SimpleProcess}(E, \mathcal{F})`, for a filtration
+$`\mathcal{F}` on a time index $`\iota` with a least element $`\bot`, is the data of a value
+{forward (full := TauCeti.SimpleProcess.valueBot)}`valueBot` at $`\bot`, strongly measurable for
+$`\mathcal{F} \bot`, and of finitely many heights $`\operatorname{value}(s, t)` on intervals
+$`(s, t]` with $`s \le t`, each strongly measurable for $`\mathcal{F} s`; all of them are bounded
+uniformly in $`\omega`. The heights take values in an arbitrary real normed space $`E`, with no
+separability, so that operator-valued integrands (with $`E` the space of continuous
+$`\mathbb{R}`-linear maps from $`F` to $`G`) are covered. The process it defines is
+$`V(t, \omega) = 1_{t = \bot} \operatorname{valueBot}(\omega) + \sum_{(s, t')} 1_{(s, t']}(t) \operatorname{value}((s, t'), \omega)`.
 
-A simple process is a *presentation*, not a process: the intervals may overlap (their heights
-then add up) and the coercion to processes is not injective. The algebraic operations act on the
-data, which makes `SimpleProcess E 𝓕` a real vector space and the coercion to processes additive
-and homogeneous.
+A simple process is a _presentation_, not a process: the intervals may overlap (their heights then
+add up) and the coercion to processes is not injective. The algebraic operations act on the data,
+which makes $`\operatorname{SimpleProcess}(E, \mathcal{F})` a real vector space and the coercion to
+processes additive and homogeneous.
 
-The *elementary integral* of `V` against a process `X : ι → Ω → F`, paired by a continuous
-bilinear map `B : E →L[ℝ] F →L[ℝ] G`, is
-`(V ●[B] X) t ω = ∑_{(s, t')} B (value (s, t') ω) (X (min t' t) ω - X (min s t) ω)`,
-with the notation `V ● X` for real `V` and `X` and `B` the multiplication, and `V ●L X` for
-operator-valued `V` and `B` the evaluation. The value at `⊥` plays no role. These are the
-integrands and the integral which the stochastic integrals against martingales and
-semimartingales extend.
+The _elementary integral_ of $`V` against a process $`X : \iota \to \Omega \to F`, paired by a
+continuous bilinear map $`B : E \to_{L[\mathbb{R}]} F \to_{L[\mathbb{R}]} G`, is
+$`(V \mathbin{\bullet[B]} X)(t, \omega) = \sum_{(s, t')} B(\operatorname{value}((s, t'), \omega), X(\min(t', t), \omega) - X(\min(s, t), \omega))`,
+with the notation $`V \bullet X` for real $`V` and $`X` and $`B` the multiplication, and
+$`V \mathbin{\bullet\mathrm{L}} X` for operator-valued $`V` and $`B` the evaluation. The value at
+$`\bot` plays no role. These are the integrands and the integral which the stochastic integrals
+against martingales and semimartingales extend.
 
 ## Main definitions
 
-* `TauCeti.SimpleProcess E 𝓕`: simple processes with values in `E`.
-* `TauCeti.SimpleProcess.toFun`: the process of a simple process (a coercion).
-* `TauCeti.SimpleProcess.integral B V X`: the elementary integral `V ●[B] X`.
-* `TauCeti.SimpleProcess.integralEval V X`: the elementary integral `V ●L X` of an
-  operator-valued simple process, paired with `X` by evaluation.
-* `TauCeti.SimpleProcess.ofNat`: on `ℕ`, the simple process of a sequence of heights on the
-  intervals `(k, k + 1]`.
+* $`\operatorname{SimpleProcess}(E, \mathcal{F})`: simple processes with values in $`E`.
+* {forward}`TauCeti.SimpleProcess.toFun`: the process of a simple process (a coercion).
+* {forward}`TauCeti.SimpleProcess.integral` applied to $`B`, $`V` and $`X`: the elementary integral
+  $`V \mathbin{\bullet[B]} X`.
+* {forward}`TauCeti.SimpleProcess.integralEval` applied to $`V` and $`X`: the elementary integral
+  $`V \mathbin{\bullet\mathrm{L}} X` of an operator-valued simple process, paired with $`X` by
+  evaluation.
+* {forward}`TauCeti.SimpleProcess.ofNat`: on $`\mathbb{N}`, the simple process of a sequence of
+  heights on the intervals $`(k, k + 1]`.
 
 ## Main statements
 
-* `TauCeti.SimpleProcess.coe_add`, `coe_smul`: the coercion to processes is linear.
-* `TauCeti.SimpleProcess.integral_add_left`, `integral_add_right`, …: the elementary integral is
-  bilinear in the simple process and in the integrator.
-* `TauCeti.SimpleProcess.integral_apply_congr`: `(V ●[B] X) t ω` depends only on the path of `X`
-  at `ω` up to time `t`.
-* `TauCeti.SimpleProcess.stoppedProcess_integral`: the elementary integral commutes with
+* {forward}`TauCeti.SimpleProcess.coe_add`,
+  {forward (full := TauCeti.SimpleProcess.coe_smul)}`coe_smul`: the coercion to processes is linear.
+* {forward}`TauCeti.SimpleProcess.integral_add_left`,
+  {forward (full := TauCeti.SimpleProcess.integral_add_right)}`integral_add_right`, …: the
+  elementary integral is bilinear in the simple process and in the integrator.
+* {forward}`TauCeti.SimpleProcess.integral_apply_congr`: $`(V \mathbin{\bullet[B]} X)(t, \omega)`
+  depends only on the path of $`X` at $`\omega` up to time $`t`.
+* {forward}`TauCeti.SimpleProcess.stoppedProcess_integral`: the elementary integral commutes with
   stopping at any random time.
-* `TauCeti.SimpleProcess.stronglyAdapted_integral`,
-  `TauCeti.SimpleProcess.isRightContinuous_integral`: the elementary integral of an adapted
+* {forward}`TauCeti.SimpleProcess.stronglyAdapted_integral`,
+  {forward}`TauCeti.SimpleProcess.isRightContinuous_integral`: the elementary integral of an adapted
   (resp. right-continuous) process is adapted (resp. right-continuous).
-* `TauCeti.SimpleProcess.isStronglyPredictable`: simple processes are strongly predictable.
-* `TauCeti.SimpleProcess.integral_ofNat_apply`: on `ℕ`, the elementary integral is the discrete
-  martingale transform `∑_{k < min n t} B (W (k + 1)) (X (k + 1) - X k)`.
+* {forward}`TauCeti.SimpleProcess.isStronglyPredictable`: simple processes are strongly predictable.
+* {forward}`TauCeti.SimpleProcess.integral_ofNat_apply`: on $`\mathbb{N}`, the elementary integral
+  is the discrete martingale transform $`\sum_{k < \min n t} B (W (k + 1)) (X (k + 1) - X k)`.
 
 ## References
 
-* M. Métivier, *Semimartingales: a course on stochastic processes*, de Gruyter, 1982.
+* M. Métivier, _Semimartingales: a course on stochastic processes_, de Gruyter, 1982.
 
 ## Provenance
 
-The definitions of `SimpleProcess`, of its vector space structure, of `toFun`, `integral` and
-`ofNat` follow brownian-motion (https://github.com/RemyDegenne/brownian-motion, commit
-`3d15729500be9c7306cd6afa050b24e05d0d98f5`, Apache 2.0), file
-`BrownianMotion/StochasticIntegral/SimpleProcess.lean`, by Rémy Degenne and Thomas Zhu. Here the
-integral is written with `min` rather than with a process stopped at a constant time, and the
-heights of `ofNat` are a finite sum of single intervals. The statements and proofs about them
-were written for this file from the mathematics.
+The definitions of {forward (full := TauCeti.SimpleProcess)}`SimpleProcess`, of its vector space
+structure, of {forward (full := TauCeti.SimpleProcess.toFun)}`toFun`,
+{forward (full := TauCeti.SimpleProcess.integral)}`integral` and
+{forward (full := TauCeti.SimpleProcess.ofNat)}`ofNat` follow brownian-motion
+(https://github.com/RemyDegenne/brownian-motion, commit
+[3d15729500be9c7306cd6afa050b24e05d0d98f5][brownianmotion-3d15729], Apache 2.0), file
+[BrownianMotion/StochasticIntegral/SimpleProcess.lean][SimpleProcess], by Rémy Degenne and Thomas
+Zhu. Here the integral is written with {name}`min` rather than with a process stopped at a constant
+time, and the heights of {forward (full := TauCeti.SimpleProcess.ofNat)}`ofNat` are a finite sum of
+single intervals. The statements and proofs about them were written for this file from the
+mathematics.
+
+[brownianmotion-3d15729]: https://github.com/RemyDegenne/brownian-motion/tree/3d15729500be9c7306cd6afa050b24e05d0d98f5
+[SimpleProcess]: https://github.com/RemyDegenne/brownian-motion/blob/3d15729500be9c7306cd6afa050b24e05d0d98f5/BrownianMotion/StochasticIntegral/SimpleProcess.lean
 -/
 
 public section
@@ -90,24 +106,24 @@ section Defs
 
 variable {ι Ω : Type*} [Preorder ι] [OrderBot ι] {mΩ : MeasurableSpace Ω}
 
-/-- A **simple process**: a value at `⊥` and a finitely supported family of heights on intervals
-`(s, t]` with `s ≤ t`, the height on `(s, t]` being strongly measurable for `𝓕 s`, all bounded
-uniformly in `ω`. This is a presentation of a process: the intervals need not be disjoint, and
-different simple processes can define the same process. -/
+/-- A *simple process*: a value at $`\bot` and a finitely supported family of heights on intervals
+$`(s, t]` with $`s \le t`, the height on $`(s, t]` being strongly measurable for $`\mathcal{F} s`,
+all bounded uniformly in $`\omega`. This is a presentation of a process: the intervals need not be
+disjoint, and different simple processes can define the same process. -/
 @[ext]
 structure SimpleProcess (E : Type*) [NormedAddCommGroup E] [NormedSpace ℝ E]
     (𝓕 : Filtration ι mΩ) where
-  /-- The value at `⊥`. -/
+  /-- The value at $`\bot`. -/
   valueBot : Ω → E
-  /-- The height on each interval `(s, t]`. The intervals are not necessarily disjoint. -/
+  /-- The height on each interval $`(s, t]`. The intervals are not necessarily disjoint. -/
   value : ι × ι →₀ Ω → E
-  /-- Every interval `(s, t]` of the support has `s ≤ t`. -/
+  /-- Every interval $`(s, t]` of the support has $`s \le t`. -/
   le_of_mem_support_value : ∀ p ∈ value.support, p.1 ≤ p.2
-  /-- The value at `⊥` is known at time `⊥`. -/
+  /-- The value at $`\bot` is known at time $`\bot`. -/
   stronglyMeasurable_valueBot : StronglyMeasurable[𝓕 ⊥] valueBot
-  /-- The height on `(s, t]` is known at time `s`. -/
+  /-- The height on $`(s, t]` is known at time $`s`. -/
   stronglyMeasurable_value' : ∀ p ∈ value.support, StronglyMeasurable[𝓕 p.1] (value p)
-  /-- The value at `⊥` is bounded. -/
+  /-- The value at $`\bot` is bounded. -/
   bounded_valueBot : ∃ C : ℝ, ∀ ω, ‖valueBot ω‖ ≤ C
   /-- The heights are bounded, uniformly over the intervals. -/
   bounded_value : ∃ C : ℝ, ∀ p ∈ value.support, ∀ ω, ‖value p ω‖ ≤ C
@@ -116,8 +132,8 @@ namespace SimpleProcess
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] {𝓕 : Filtration ι mΩ}
 
-/-- The height of a simple process on any interval `(s, t]`, in or out of the support, is
-strongly measurable for `𝓕 s`. -/
+/-- The height of a simple process on any interval $`(s, t]`, in or out of the support, is
+strongly measurable for $`\mathcal{F} s`. -/
 theorem stronglyMeasurable_value (V : SimpleProcess E 𝓕) (p : ι × ι) :
     StronglyMeasurable[𝓕 p.1] (V.value p) := by
   by_cases hp : p ∈ V.value.support
@@ -239,7 +255,7 @@ instance instModule : Module ℝ (SimpleProcess E 𝓕) where
 /-! ### The process of a simple process -/
 
 /-- The process defined by a simple process:
-`V t ω = 1_{t = ⊥} valueBot ω + ∑_{(s, t')} 1_{(s, t']}(t) value (s, t') ω`.
+$`V(t, \omega) = 1_{t = \bot} \operatorname{valueBot}(\omega) + \sum_{(s, t')} 1_{(s, t']}(t) \operatorname{value}((s, t'), \omega)`.
 This coercion is not injective. -/
 @[coe] def toFun (V : SimpleProcess E 𝓕) (t : ι) (ω : Ω) : E :=
   ({⊥} : Set ι).indicator (fun _ ↦ V.valueBot ω) t
@@ -254,13 +270,13 @@ theorem coe_apply (V : SimpleProcess E 𝓕) (t : ι) (ω : Ω) :
       + ∑ p ∈ V.value.support, (Set.Ioc p.1 p.2).indicator (fun _ ↦ V.value p ω) t :=
   (rfl)
 
-/-- At `⊥`, the process of a simple process is its value at `⊥`. -/
+/-- At $`\bot`, the process of a simple process is its value at $`\bot`. -/
 @[simp]
 theorem apply_bot (V : SimpleProcess E 𝓕) (ω : Ω) : V ⊥ ω = V.valueBot ω := by
   rw [coe_apply, Set.indicator_of_mem rfl, Finset.sum_eq_zero, add_zero]
   exact fun p _ ↦ Set.indicator_of_notMem (fun h : ⊥ ∈ Set.Ioc p.1 p.2 ↦ not_lt_bot h.1) _
 
-/-- Away from `⊥`, the process of a simple process is the sum of the heights of the intervals
+/-- Away from $`\bot`, the process of a simple process is the sum of the heights of the intervals
 containing the time. -/
 theorem apply_of_ne_bot (V : SimpleProcess E 𝓕) {t : ι} (ht : t ≠ ⊥) (ω : Ω) :
     V t ω = ∑ p ∈ V.value.support, (Set.Ioc p.1 p.2).indicator (fun _ ↦ V.value p ω) t := by
@@ -299,7 +315,7 @@ theorem coe_smul (c : ℝ) (V : SimpleProcess E 𝓕) : ⇑(c • V) = c • ⇑
   · exact Set.indicator_const_smul_apply _ c _ t
   · exact Finsupp.sum_congr fun p _ ↦ Set.indicator_const_smul_apply _ c _ t
 
-/-- The process of a simple process is bounded, uniformly in time and in `ω`. -/
+/-- The process of a simple process is bounded, uniformly in time and in $`\omega`. -/
 theorem exists_norm_coe_le (V : SimpleProcess E 𝓕) : ∃ C, ∀ t ω, ‖V t ω‖ ≤ C := by
   obtain ⟨C₀, h₀⟩ := V.bounded_valueBot
   obtain ⟨C, h⟩ := V.exists_norm_value_le
@@ -324,10 +340,10 @@ variable {ι Ω E F G : Type*} [LinearOrder ι] [OrderBot ι] {mΩ : MeasurableS
   [NormedAddCommGroup E] [NormedSpace ℝ E] [NormedAddCommGroup F] [NormedSpace ℝ F]
   [NormedAddCommGroup G] [NormedSpace ℝ G] {𝓕 : Filtration ι mΩ}
 
-/-- The **elementary integral** of a simple process `V` against a process `X`, paired by a
-continuous bilinear map `B`:
-`(V ●[B] X) t ω = ∑_{(s, t')} B (value (s, t') ω) (X (min t' t) ω - X (min s t) ω)`.
-The value of `V` at `⊥` plays no role. -/
+/-- The *elementary integral* of a simple process {lean}`V` against a process {lean}`X`, paired by a
+continuous bilinear map {lean}`B`:
+$`(V \mathbin{\bullet[B]} X)(t, \omega) = \sum_{(s, t')} B(\operatorname{value}((s, t'), \omega), X(\min(t', t), \omega) - X(\min(s, t), \omega))`.
+The value of {lean}`V` at $`\bot` plays no role. -/
 def integral (B : E →L[ℝ] F →L[ℝ] G) (V : SimpleProcess E 𝓕) (X : ι → Ω → F) :
     ι → Ω → G :=
   fun t ω ↦ V.value.sum fun p v ↦ B (v ω) (X (min p.2 t) ω - X (min p.1 t) ω)
@@ -338,8 +354,9 @@ scoped notation:25 V " ●[" B "] " X => integral B V X
 /-- The elementary integral of a real simple process against a real process. -/
 scoped notation:25 V " ● " X => integral (ContinuousLinearMap.mul ℝ ℝ) V X
 
-/-- The elementary integral of an operator-valued simple process `V` against a process `X`,
-paired by evaluation: `(V ●L X) t ω = ∑_{(s, t')} value (s, t') ω (X (min t' t) ω - X (min s t) ω)`.
+/-- The elementary integral of an operator-valued simple process {lean}`V` against a process
+{lean}`X`, paired by evaluation:
+$`(V \mathbin{\bullet\mathrm{L}} X)(t, \omega) = \sum_{(s, t')} \operatorname{value}((s, t'), \omega)(X(\min(t', t), \omega) - X(\min(s, t), \omega))`.
 -/
 abbrev integralEval (V : SimpleProcess (E →L[ℝ] F) 𝓕) (X : ι → Ω → E) : ι → Ω → F :=
   V ●[ContinuousLinearMap.id ℝ (E →L[ℝ] F)] X
@@ -349,21 +366,22 @@ scoped notation:25 V " ●L " X => integralEval V X
 
 variable {B : E →L[ℝ] F →L[ℝ] G}
 
-/-- The elementary integral is the finite sum, over the intervals `(s, t']` of `V`, of the
-heights paired with the increments of `X` over `(s ∧ t, t' ∧ t]`. -/
+/-- The elementary integral is the finite sum, over the intervals $`(s, t']` of {lean}`V`, of the
+heights paired with the increments of {lean}`X` over $`(s \land t, t' \land t]`. -/
 theorem integral_apply (V : SimpleProcess E 𝓕) (X : ι → Ω → F) (t : ι) (ω : Ω) :
     (V ●[B] X) t ω =
       ∑ p ∈ V.value.support, B (V.value p ω) (X (min p.2 t) ω - X (min p.1 t) ω) :=
   (rfl)
 
 /-- The elementary integral of an operator-valued simple process is the finite sum, over the
-intervals `(s, t']` of `V`, of the heights applied to the increments of `X` over `(s ∧ t, t' ∧ t]`.
+intervals $`(s, t']` of {lean}`V`, of the heights applied to the increments of {lean}`X` over
+$`(s \land t, t' \land t]`.
 -/
 theorem integralEval_apply (V : SimpleProcess (E →L[ℝ] F) 𝓕) (X : ι → Ω → E) (t : ι) (ω : Ω) :
     (V ●L X) t ω = ∑ p ∈ V.value.support, V.value p ω (X (min p.2 t) ω - X (min p.1 t) ω) := by
   simp only [integralEval, integral_apply, ContinuousLinearMap.id_apply]
 
-/-- The elementary integral vanishes at `⊥`. -/
+/-- The elementary integral vanishes at $`\bot`. -/
 @[simp]
 theorem integral_bot (V : SimpleProcess E 𝓕) (X : ι → Ω → F) : (V ●[B] X) ⊥ = 0 := by
   ext ω
@@ -453,13 +471,13 @@ theorem integral_sub_const_right (V : SimpleProcess E 𝓕) (X : ι → Ω → F
 
 /-! #### Pathwise dependence -/
 
-/-- `(V ●[B] X) t ω` depends only on the path of `X` at `ω` on `[⊥, t]`. -/
+/-- {lean}`(V ●[B] X) t ω` depends only on the path of {lean}`X` at {lean}`ω` on $`[\bot, t]`. -/
 theorem integral_apply_congr (V : SimpleProcess E 𝓕) {X Y : ι → Ω → F} {t : ι} {ω : Ω}
     (h : ∀ s ≤ t, X s ω = Y s ω) : (V ●[B] X) t ω = (V ●[B] Y) t ω := by
   simp only [integral_apply, h _ (min_le_right _ t)]
 
-/-- The elementary integral at a fixed time and `ω` is continuous for the pointwise convergence
-of the paths of the integrator. -/
+/-- The elementary integral at a fixed time and {lean}`ω` is continuous for the pointwise
+convergence of the paths of the integrator. -/
 theorem tendsto_integral_apply (V : SimpleProcess E 𝓕) {α : Type*} {l : Filter α}
     {X : α → ι → Ω → F} {Y : ι → Ω → F} {t : ι} {ω : Ω}
     (h : ∀ s ≤ t, Tendsto (fun n ↦ X n s ω) l (𝓝 (Y s ω))) :
@@ -469,7 +487,7 @@ theorem tendsto_integral_apply (V : SimpleProcess E 𝓕) {α : Type*} {l : Filt
     ((h _ (min_le_right _ t)).sub (h _ (min_le_right _ t)))
 
 /-- The elementary integral commutes with stopping at any random time:
-`(V ●[B] X)^τ = V ●[B] X^τ`. -/
+$`(V \mathbin{\bullet[B]} X)^{\tau} = V \mathbin{\bullet[B]} X^{\tau}`. -/
 theorem stoppedProcess_integral (V : SimpleProcess E 𝓕) (X : ι → Ω → F)
     (τ : Ω → WithTop ι) :
     stoppedProcess (V ●[B] X) τ = (V ●[B] stoppedProcess X τ) := by
@@ -482,14 +500,14 @@ theorem stoppedProcess_integral (V : SimpleProcess E 𝓕) (X : ι → Ω → F)
 
 /-! #### Measurability and path regularity -/
 
-/-- The elementary integral at time `t`, as a finite sum of random variables. -/
+/-- The elementary integral at time {lean}`t`, as a finite sum of random variables. -/
 private theorem integral_eq_sum (V : SimpleProcess E 𝓕) (X : ι → Ω → F) (t : ι) :
     (V ●[B] X) t =
       ∑ p ∈ V.value.support, fun ω ↦ B (V.value p ω) (X (min p.2 t) ω - X (min p.1 t) ω) := by
   ext ω
   simp [integral_apply]
 
-/-- If every `X t` is strongly measurable, so is every `(V ●[B] X) t`. -/
+/-- If every {lean}`X t` is strongly measurable, so is every {lean}`(V ●[B] X) t`. -/
 theorem stronglyMeasurable_integral (V : SimpleProcess E 𝓕) {X : ι → Ω → F}
     (hX : ∀ t, StronglyMeasurable (X t)) (t : ι) : StronglyMeasurable ((V ●[B] X) t) := by
   rw [integral_eq_sum]
@@ -511,7 +529,7 @@ theorem stronglyAdapted_integral (V : SimpleProcess E 𝓕) {X : ι → Ω → F
       (((V.stronglyMeasurable_value p).mono (𝓕.mono hpt)).prodMk
         (((hX _).mono (𝓕.mono (min_le_right _ _))).sub ((hX _).mono (𝓕.mono (min_le_right _ _)))))
 
-/-- If the paths of `X` are right-continuous, so are the paths of `V ●[B] X`. -/
+/-- If the paths of {lean}`X` are right-continuous, so are the paths of {lean}`V ●[B] X`. -/
 theorem isRightContinuous_integral [TopologicalSpace ι] [OrderClosedTopology ι]
     (V : SimpleProcess E 𝓕) {X : ι → Ω → F} {ω : Ω} (hX : IsRightContinuous (X · ω)) :
     IsRightContinuous ((V ●[B] X) · ω) := by
@@ -540,16 +558,17 @@ theorem isStronglyPredictable (V : SimpleProcess E 𝓕) : IsStronglyPredictable
     (Finset.stronglyMeasurable_sum _ fun q _ ↦
       𝓕.stronglyMeasurable_indicator_Ioc_predictable q.1 q.2 (V.stronglyMeasurable_value q))
 
-/-! ### Simple processes on `ℕ` -/
+/-! ### Simple processes on $`\mathbb{N}` -/
 
 section Nat
 
 variable {𝓕 : Filtration ℕ mΩ}
 
 omit [NormedSpace ℝ E] in
-/-- The heights of `ofNat W n` at `p`: `W (k + 1)` at `(k, k + 1)` for `k < n`, and `0`
-elsewhere. This specialises `Finsupp.finsetSum_single_apply_of_injOn` and
-`Finsupp.finsetSum_single_apply_of_forall_ne` to the intervals `(k, k + 1]`. -/
+/-- The heights of {forward (full := TauCeti.SimpleProcess.ofNat)}`ofNat` applied to {lean}`W` and
+{lean}`n` at {lean}`p`: $`W(k + 1)` at $`(k, k + 1)` for $`k < n`, and $`0` elsewhere.
+This specialises {name}`Finsupp.finsetSum_single_apply_of_injOn` and
+{name}`Finsupp.finsetSum_single_apply_of_forall_ne` to the intervals $`(k, k + 1]`. -/
 private theorem sum_range_single_succ_apply (W : ℕ → Ω → E) (n : ℕ) (p : ℕ × ℕ) :
     (∑ k ∈ Finset.range n, Finsupp.single (k, k + 1) (W (k + 1))) p =
       if p.1 < n ∧ p.2 = p.1 + 1 then W (p.1 + 1) else 0 := by
@@ -563,8 +582,8 @@ private theorem sum_range_single_succ_apply (W : ℕ → Ω → E) (n : ℕ) (p 
     obtain ⟨rfl, rfl⟩ := Prod.mk.inj e
     exact ⟨Finset.mem_range.1 hk, rfl⟩
 
-/-- On `ℕ`, the simple process with value `W 0` at `0` and height `W (k + 1)` on `(k, k + 1]`
-for `k < n`, for heights `W (k + 1)` known at time `k` and bounded uniformly. -/
+/-- On $`\mathbb{N}`, the simple process with value {lean}`W 0` at $`0` and height $`W(k + 1)` on
+$`(k, k + 1]` for $`k < n`, for heights $`W(k + 1)` known at time $`k` and bounded uniformly. -/
 def ofNat (W : ℕ → Ω → E) (n : ℕ) (hW0 : StronglyMeasurable[𝓕 0] (W 0))
     (hW : ∀ k < n, StronglyMeasurable[𝓕 k] (W (k + 1))) {C : ℝ}
     (hC : ∀ k ≤ n, ∀ ω, ‖W k ω‖ ≤ C) : SimpleProcess E 𝓕 where
@@ -598,14 +617,14 @@ variable (W : ℕ → Ω → E) (n : ℕ) (hW0 : StronglyMeasurable[𝓕 0] (W 0
     (ofNat W n hW0 hW hC).value = ∑ k ∈ Finset.range n, Finsupp.single (k, k + 1) (W (k + 1)) :=
   (rfl)
 
-/-- A sum over the intervals of `ofNat W n`, of a function additive in the height, is the sum over
-the intervals `(k, k + 1]` for `k < n`. -/
+/-- A sum over the intervals of {lean}`ofNat W n`, of a function additive in the height, is the sum
+over the intervals $`(k, k + 1]` for $`k < n`. -/
 theorem sum_value_ofNat {M : Type*} [AddCommMonoid M] {g : ℕ × ℕ → (Ω → E) → M}
     (h_zero : ∀ p, g p 0 = 0) (h_add : ∀ p v w, g p (v + w) = g p v + g p w) :
     (ofNat W n hW0 hW hC).value.sum g = ∑ k ∈ Finset.range n, g (k, k + 1) (W (k + 1)) :=
   Finsupp.sum_finsetSum_single_index h_zero h_add
 
-/-- The process of `ofNat W n` is `W` up to time `n`, and `0` after `n`. -/
+/-- The process of {lean}`ofNat W n` is {lean}`W` up to time {lean}`n`, and $`0` after {lean}`n`. -/
 theorem ofNat_apply (t : ℕ) (ω : Ω) :
     ofNat W n hW0 hW hC t ω = if t ≤ n then W t ω else 0 := by
   rcases t with _ | j
@@ -623,8 +642,8 @@ theorem ofNat_apply (t : ℕ) (ω : Ω) :
   simp only [hsingle, Finset.sum_ite_eq, Finset.mem_range]
   exact if_congr (by omega) rfl rfl
 
-/-- On `ℕ`, the elementary integral of `ofNat W n` is the discrete martingale transform
-`∑_{k < min n t} B (W (k + 1)) (X (k + 1) - X k)`. -/
+/-- On $`\mathbb{N}`, the elementary integral of {lean}`ofNat W n` is the discrete martingale
+transform $`\sum_{k < \min n t} B (W (k + 1)) (X (k + 1) - X k)`. -/
 theorem integral_ofNat_apply (X : ℕ → Ω → F) (t : ℕ) (ω : Ω) :
     (ofNat W n hW0 hW hC ●[B] X) t ω =
       ∑ k ∈ Finset.range (min n t), B (W (k + 1) ω) (X (k + 1) ω - X k ω) := by

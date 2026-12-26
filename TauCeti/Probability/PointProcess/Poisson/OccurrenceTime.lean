@@ -12,12 +12,14 @@ public import TauCeti.Probability.Distributions.Gamma.Cdf
 public import TauCeti.Probability.Distributions.Poisson.Tail
 public import Mathlib.Probability.Distributions.Exponential
 
+set_option doc.verso true
+
 /-!
 # Erlang occurrence times of a homogeneous Poisson random measure
 
-For intensity `r • nnvolume`, with `r > 0`, occurrence `n` (indexed from zero)
-has the Gamma law of shape `n + 1` and rate `r`. The first occurrence therefore
-has the exponential law. All occurrence times are simultaneously positive and
+For intensity {forward_lean (ns := TauCeti.Probability)}`(r : ENNReal) • nnvolume`, with $`r > 0`,
+occurrence $`n` (indexed from zero) has the Gamma law of shape $`n + 1` and rate $`r`. The first
+occurrence therefore has the exponential law. All occurrence times are simultaneously positive and
 finite almost surely.
 
 The extended-valued law retains the possible value infinity until the law itself
@@ -28,12 +30,12 @@ assert independence of the gaps.
 
 The occurrence-time cumulative mass is a Poisson tail, equal to the regularized
 lower incomplete Gamma function, as in the scalar identities of
-`TauCeti.Probability.Distributions.Poisson.Tail` and
-`TauCeti.Probability.Distributions.Gamma.Cdf`.
+{module}`TauCeti.Probability.Distributions.Poisson.Tail` and
+{module}`TauCeti.Probability.Distributions.Gamma.Cdf`.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge
   University Press, 2018, Chapter 7.
 -/
 
@@ -47,8 +49,8 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {N : Ω → Measure ℝ≥0} {r : ℝ≥0}
 
-/-- The probability that occurrence `n` has happened by time `t` is the Gamma
-cumulative mass of shape `n + 1`, including the endpoint `t`. -/
+/-- The probability that occurrence {lean}`n` has happened by time {lean}`t` is the Gamma
+cumulative mass of shape $`n + 1`, including the endpoint {lean}`t`. -/
 theorem IsPoissonRandomMeasure.measureReal_occurrenceTime_le
     (h : IsPoissonRandomMeasure P N ((r : ℝ≥0∞) • nnvolume)) (n : ℕ) (t : ℝ≥0) :
     P.real {ω | (N ω).occurrenceTime n ≤ t} =
@@ -81,7 +83,7 @@ theorem IsPoissonRandomMeasure.measureReal_occurrenceTime_le
   rw [hpre]
   exact (poissonMeasure_tail_eq_regularizedGamma (r * t) n).trans (by simp)
 
-/-- Occurrence `n` of a positive-rate homogeneous Poisson random measure has the
+/-- Occurrence {lean}`n` of a positive-rate homogeneous Poisson random measure has the
 Erlang law, as an extended nonnegative variable. Index zero is the first occurrence,
 not an artificial occurrence at the origin. -/
 theorem IsPoissonRandomMeasure.hasLaw_occurrenceTime
@@ -124,8 +126,8 @@ theorem IsPoissonRandomMeasure.ae_forall_occurrenceTime_pos_lt_top
   filter_upwards [ae_pos_gammaMeasure (n + 1) r] with x hx
   simp [ENNReal.ofReal_pos.mpr hx]
 
-/-- The real-valued version of occurrence `n` has Gamma shape `n + 1` and rate `r`.
-The exceptional value assigned by `toReal` at infinity does not affect this law. -/
+/-- The real-valued version of occurrence {lean}`n` has Gamma shape $`n + 1` and rate {lean}`r`.
+The exceptional value assigned by {name}`ENNReal.toReal` at infinity does not affect this law. -/
 theorem IsPoissonRandomMeasure.hasLaw_toReal_occurrenceTime
     (h : IsPoissonRandomMeasure P N ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) (n : ℕ) :
     HasLaw (fun ω => ((N ω).occurrenceTime n).toReal) (gammaMeasure (n + 1) r) P := by

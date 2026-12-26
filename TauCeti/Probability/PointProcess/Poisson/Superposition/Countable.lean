@@ -9,6 +9,8 @@ public import TauCeti.Probability.PointProcess.Poisson.Laplace
 public import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
 public import TauCeti.Probability.RandomMeasure.Superposition
 
+set_option doc.verso true
+
 /-!
 # Countable independent superposition of Poisson random measures
 
@@ -24,7 +26,7 @@ superposition formula for Laplace functionals with the Poisson Laplace character
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 3.3 (superposition).
 -/
 
@@ -34,7 +36,7 @@ open MeasureTheory ProbabilityTheory
 
 namespace TauCeti.Probability
 
-/-- **Countable Poisson superposition.** Independent Poisson random measures sum to a
+/-- *Countable Poisson superposition.* Independent Poisson random measures sum to a
 Poisson random measure whose intensity is the sum of their intensities. No finiteness,
 sigma-finiteness, simplicity or topological hypothesis is required. -/
 theorem isPoissonRandomMeasure_sum {ι Ω X : Type*} [Countable ι]

@@ -14,39 +14,43 @@ import TauCeti.Probability.Distributions.Exponential.Basic
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Renewal.Exponential.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first-switch equation of the telegraph process
 
-Let the holding times `T 0, T 1, …` be independent with the exponential law of rate `a`, and let
-`X^c` be the position of the telegraph process with speed `c` and initial sign `1`
-(`TauCeti.Probability.telegraphPosition c (fun _ ↦ 1) T`). Conditioning on the first switch time
-`T 0` gives, for a bounded measurable `f`, real `c`, `x` and a time `t ≥ 0`,
+Let the holding times $`T 0, T 1, \ldots` be independent with the exponential law of rate $`a`, and
+let $`X^c` be the position of the telegraph process with speed $`c` and initial sign $`1`
+({forward_lean}`TauCeti.Probability.telegraphPosition c (fun _ ↦ 1) T`). Conditioning on the first
+switch time $`T 0` gives, for a bounded measurable $`f`, real $`c`, $`x` and a time $`t \ge 0`,
 
-`E f(x + X^c_t) = e^(-at) f(x + ct) + ∫₀ᵗ a e^(-as) E f(x + cs + X^(-c)_(t-s)) ds`.
+$`E f(x + X^c_t) = e^{-at} f(x + ct) + \int_0^t a e^{-as} E f(x + cs + X^{-c}_{t-s}) \, ds`.
 
-Before the first switch the particle moves at velocity `c`, which gives the first term, the
-contribution of the event `{T 0 > t}` of probability `e^(-at)`. If the first switch happens at a
-time `s ≤ t`, the particle is at `cs` and then moves as the telegraph process with speed `-c`
-driven by the remaining holding times `T 1, T 2, …`
-(`TauCeti.Probability.telegraphPosition_eq_add_telegraphPosition_sub`). These are independent of
-`T 0` and have the law of the whole sequence, and `T 0` has density `a e^(-as)`, which gives the
-second term.
+Before the first switch the particle moves at velocity $`c`, which gives the first term, the
+contribution of the event $`\{T 0 > t\}` of probability $`e^{-at}`. If the first switch happens at a
+time $`s \le t`, the particle is at $`cs` and then moves as the telegraph process with speed $`-c`
+driven by the remaining holding times $`T 1, T 2, \ldots`
+({name}`TauCeti.Probability.telegraphPosition_eq_add_telegraphPosition_sub`). These are independent
+of $`T 0` and have the law of the whole sequence, and $`T 0` has density $`a e^{-as}`, which gives
+the second term.
 
 This renewal equation in the time variable is the starting point of Kac's derivation of the
-telegraph equation: differentiating it in `t` gives the first-order system satisfied by
-`u_(±c)(t, x) = E f(x + X^(±c)_t)` (`TauCeti.Probability.Process.Telegraph.KacSystem`).
+telegraph equation: differentiating it in $`t` gives the first-order system satisfied by
+$`u_{\pm c}(t, x) = E f(x + X^{\pm c}_t)`
+({module -checked}`TauCeti.Probability.Process.Telegraph.KacSystem`).
 
 ## Main statements
 
-* `TauCeti.Probability.integral_comp_telegraphPosition_eq`: the first-switch equation.
-* `TauCeti.Probability.integral_comp_telegraphPosition_eq_of_continuous`: the same equation for a
-  continuous `f`, which need not be bounded, since only its values on the bounded interval
-  `[x - |c| t, x + |c| t]` enter.
+* {forward}`TauCeti.Probability.integral_comp_telegraphPosition_eq`: the first-switch equation.
+* {forward}`TauCeti.Probability.integral_comp_telegraphPosition_eq_of_continuous`: the same equation
+  for a continuous $`f`, which need not be bounded, since only its values on the bounded interval
+  $`[x - |c| t, x + |c| t]` enter.
 
 ## References
 
-* Mark Kac, *A stochastic model related to the telegrapher's equation*, Rocky Mountain J. Math.
+* Mark Kac, _A stochastic model related to the telegrapher's equation_, Rocky Mountain J. Math.
   4 (1974), no. 3, 497–510.
 -/
 
@@ -61,8 +65,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0} {a : ℝ≥0}
 
-/-- The value of `f (x + X^c_t)` on a path whose first switch happens at time `p.1` and whose
-remaining holding times are `p.2`. -/
+/-- The value of $`f (x + X^c_t)` on a path whose first switch happens at time {lean}`p.1` and whose
+remaining holding times are {lean}`p.2`. -/
 private def firstSwitchValue (f : ℝ → ℝ) (c x t : ℝ) (p : ℝ × (ℕ → ℝ≥0)) : ℝ :=
   if t < p.1 then f (x + c * t) else
     f (x + c * p.1 + telegraphPosition (-c) (fun _ ↦ 1) (fun n w ↦ w n) (t - p.1) p.2)
@@ -79,9 +83,9 @@ private theorem norm_firstSwitchValue_le {f : ℝ → ℝ} {M : ℝ} (hM : ∀ y
   simp only [firstSwitchValue, Real.norm_eq_abs]
   split_ifs <;> exact hM _
 
-/-- Averaging over the holding times after a first switch at time `y`: for `y > t` the value is
-`f (x + c t)`, and for `y ≤ t` it is the expectation of `f` at the position of the telegraph
-process with speed `-c`, shifted by `x + c y`, at time `t - y`. -/
+/-- Averaging over the holding times after a first switch at time {lean}`y`: for $`y > t` the value
+is {lean}`f (x + c * t)`, and for $`y \le t` it is the expectation of {lean}`f` at the position of
+the telegraph process with speed $`-c`, shifted by {lean}`x + c * y`, at time $`t - y`. -/
 private theorem integral_firstSwitchValue [IsProbabilityMeasure P] (hT : ∀ n, Measurable (T n))
     {f : ℝ → ℝ}
     (hf : Measurable f) (c x t y : ℝ) :
@@ -97,7 +101,7 @@ private theorem integral_firstSwitchValue [IsProbabilityMeasure P] (hT : ∀ n, 
   · simp_rw [← telegraphPosition_comp (-c) (fun _ ↦ 1) (fun n (w : ℕ → ℝ≥0) ↦ w n)
       (fun ω n ↦ T n ω)]
 
-/-- Conditioning on the first switch: `E f(x + X^c_t)` is the integral of `firstSwitchValue`
+/-- Conditioning on the first switch: $`E f(x + X^c_t)` is the integral of {name}`firstSwitchValue`
 against the law of the first holding time times the law of the whole sequence. -/
 private theorem integral_comp_telegraphPosition_eq_integral_integral (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
@@ -131,10 +135,10 @@ private theorem integral_comp_telegraphPosition_eq_integral_integral (hT : ∀ n
     ← (indepFun_iff_map_prod_eq_prod_map_map (hlaw 0).aemeasurable hU).1 hind,
     integral_map ((hlaw 0).aemeasurable.prodMk hU) hm.aestronglyMeasurable]
 
-/-- **The first-switch equation.** For independent exponential holding times of rate `a`, the
-initial sign `1`, a bounded measurable `f`, real `c`, `x` and a time `t ≥ 0`,
-`E f(x + X^c_t) = e^(-at) f(x + ct) + ∫₀ᵗ a e^(-as) E f(x + cs + X^(-c)_(t-s)) ds`, where `X^c`
-is the position with speed `c`. -/
+/-- *The first-switch equation.* For independent exponential holding times of rate {lean}`a`, the
+initial sign $`1`, a bounded measurable {lean}`f`, real {lean}`c`, {lean}`x` and a time $`t \ge 0`,
+$`E f(x + X^c_t) = e^{-at} f(x + ct) + \int_0^t a e^{-as} E f(x + cs + X^{-c}_{t-s}) \, ds`, where
+$`X^c` is the position with speed {lean}`c`. -/
 theorem integral_comp_telegraphPosition_eq (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     {f : ℝ → ℝ} (hf : Measurable f) (hfb : ∃ M, ∀ y, |f y| ≤ M) (c x t : ℝ) (ht : 0 ≤ t) :
@@ -173,10 +177,12 @@ theorem integral_comp_telegraphPosition_eq (hT : ∀ n, Measurable (T n)) (hinde
   rw [integral_comp_telegraphPosition_eq_integral_integral hT hindep hlaw hf hM c x ht,
     ← integral_add_compl (measurableSet_Ioi (a := t)) hK, compl_Ioi, hIoi, hIic]
 
-/-- **The first-switch equation for a continuous function.** For independent exponential holding
-times of rate `a`, the initial sign `1`, a continuous `f`, real `c`, `x` and a time `t ≥ 0`,
-`E f(x + X^c_t) = e^(-at) f(x + ct) + ∫₀ᵗ a e^(-as) E f(x + cs + X^(-c)_(t-s)) ds`. Every value of
-`f` in this equation is taken in `[x - |c| t, x + |c| t]`, on which `f` is bounded. -/
+/-- *The first-switch equation for a continuous function.* For independent exponential holding times
+of rate {lean}`a`, the initial sign $`1`, a continuous {lean}`f`, real {lean}`c`, {lean}`x` and a
+time $`t \ge 0`,
+$`E f(x + X^c_t) = e^{-at} f(x + ct) + \int_0^t a e^{-as} E f(x + cs + X^{-c}_{t-s}) \, ds`. Every
+value of {lean}`f` in this equation is taken in $`[x - |c| t, x + |c| t]`, on which {lean}`f` is
+bounded. -/
 theorem integral_comp_telegraphPosition_eq_of_continuous (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hlaw : ∀ n, HasLaw (fun ω ↦ (T n ω : ℝ)) (expMeasure a) P)
     {f : ℝ → ℝ} (hf : Continuous f) (c x t : ℝ) (ht : 0 ≤ t) :

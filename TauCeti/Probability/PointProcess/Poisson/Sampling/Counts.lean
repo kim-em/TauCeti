@@ -10,6 +10,8 @@ public import TauCeti.Probability.PointProcess.Poisson.Finite
 import TauCeti.Probability.Distributions.Multinomial.Sampling
 import TauCeti.MeasureTheory.Measure.Measurability
 
+set_option doc.verso true
+
 /-!
 # Independent counts in finite Poisson sampling
 
@@ -18,14 +20,15 @@ random measure with intensity equal to the sampling rate times the location law.
 Counts on disjoint measurable sets have the product of their Poisson laws, including
 zero rates, null sets and repeated locations. No topology on the location space is needed.
 
-The proof assigns a category to each tested set and one further category to its complement,
-then uses the Poisson allocation theorem for categorical samples in
-`TauCeti.Probability.Distributions.Multinomial.Sampling`. This verifies the independent-count
-criterion for the finite-intensity building block of the general Poisson construction.
+The proof assigns a category to each tested set and one further category to its complement, then
+uses the Poisson allocation theorem for categorical samples in
+{module}`TauCeti.Probability.Distributions.Multinomial.Sampling`. This verifies the
+independent-count criterion for the finite-intensity building block of the general Poisson
+construction.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process* (2018), Theorem 3.6.
+* G. Last and M. Penrose, _Lectures on the Poisson Process_ (2018), Theorem 3.6.
 -/
 
 public section

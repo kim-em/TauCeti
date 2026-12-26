@@ -6,14 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Kernel.ClosedClass.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The renewal countdown chain
 
-Given a probability law `μ` on `ℕ`, the countdown chain moves deterministically from `j + 1`
-to `j`, and at zero samples a fresh value from `μ`. Thus `μ` represents the law of a strictly
-positive renewal gap minus one. Its natural state space is `countdownStates μ`, the states
-`j` with `μ [j, ∞) > 0`. We prove that this set is closed and that the restricted chain is
+Given a probability law $`\mu` on $`\mathbb{N}`, the countdown chain moves deterministically from
+$`j + 1` to $`j`, and at zero samples a fresh value from $`\mu`. Thus $`\mu` represents the law of a
+strictly positive renewal gap minus one. Its natural state space is
+{forward_lean (ns := MeasureTheory.Measure)}`countdownStates μ`, the states $`j` with
+$`\mu [j, \infty) > 0`. We prove that this set is closed and that the restricted chain is
 irreducible, including bounded gap laws and deterministic gaps.
 
 Before the countdown reaches zero its transitions are deterministic. Every state reaches zero,
@@ -23,7 +27,7 @@ or aperiodicity is assumed.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the residual-life chain for arithmetic renewals.
 -/
 
@@ -35,7 +39,8 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace MeasureTheory.Measure
 
-/-- The countdown kernel with reset law `μ`: sample `μ` at zero and otherwise subtract one. -/
+/-- The countdown kernel with reset law {lean}`μ`: sample {lean}`μ` at zero and otherwise subtract
+one. -/
 def countdownKernel (μ : Measure ℕ) : Kernel ℕ ℕ :=
   Kernel.ofFunOfCountable fun j => if j = 0 then μ else Measure.dirac (j - 1)
 
@@ -185,9 +190,9 @@ theorem map_succ_map_pred {μ : Measure ℕ} (hμ : μ {0} = 0) :
   filter_upwards [hpos] with j hj
   exact Nat.succ_pred_eq_of_ne_zero hj
 
-/-- For a positive integer gap law `ν`, resetting with the law of the gap minus one gives
-exactly the states `j` with positive gap tail `ν (j, ∞)`. In particular zero gaps are excluded,
-but no upper bound or moment assumption on the gaps is needed. -/
+/-- For a positive integer gap law {lean}`ν`, resetting with the law of the gap minus one gives
+exactly the states $`j` with positive gap tail $`\nu (j, \infty)`. In particular zero gaps are
+excluded, but no upper bound or moment assumption on the gaps is needed. -/
 theorem countdownStates_map_pred (ν : Measure ℕ) (hν : ν {0} = 0) :
     (ν.map Nat.pred).countdownStates = {j | 0 < ν (Ioi j)} := by
   have hpos : ∀ᵐ n ∂ν, n ≠ 0 := by

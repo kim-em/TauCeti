@@ -9,32 +9,39 @@ public import TauCeti.Probability.PointProcess.OccurrenceTime.CountingPath
 public import TauCeti.Probability.PointProcess.Poisson.Temporal
 public import TauCeti.Probability.PointProcess.Poisson.Thinning
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson count processes as Poisson random measures
 
-A natural-valued process `N` with measurable coordinates whose paths are almost surely
+A natural-valued process $`N` with measurable coordinates whose paths are almost surely
 nondecreasing and right-continuous determines the measurable random measure
-`ω ↦ countingPathMeasure (N · ω)`. This random measure is Poisson with a locally finite intensity
-`Λ` without an atom at zero exactly when `N` starts at zero almost surely and has independent
-increments with Poisson laws of parameters `Λ (s,t]`. For intensity `r` times Lebesgue measure,
-the increment over `(s,t]` has parameter `r * (t - s)`: `N` is a rate-`r` Poisson process.
+$`\omega \mapsto \operatorname{countingPathMeasure}(N(\cdot, \omega))`. This random measure is
+Poisson with a locally finite intensity $`\Lambda` without an atom at zero exactly when $`N` starts
+at zero almost surely and has independent increments with Poisson laws of parameters
+$`\Lambda (s,t]`. For intensity $`r` times Lebesgue measure, the increment over $`(s,t]` has
+parameter $`r \cdot (t - s)`: $`N` is a rate-$`r` Poisson process.
 
 Through this identification the thinning of point processes applies to count processes. Deleting
-each occurrence of a Poisson count process of intensity `Λ` independently with probability `1 - p`
-(`HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure`) gives two independent
-Poisson random measures of intensities `p • Λ` and `(1 - p) • Λ`, whose cumulative counts on
-`(0,t]` add up to `N t` simultaneously at all times almost surely. The randomization depends only on
-the path of `N`. For a rate-`r` process the rates are `p * r` and `(1 - p) * r`
-(`HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure_smul_nnvolume`).
+each occurrence of a Poisson count process of intensity $`\Lambda` independently with probability
+$`1 - p`
+({forward (full := ProbabilityTheory.HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure)}`HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure`)
+gives two independent Poisson random measures of intensities $`p \cdot \Lambda` and
+$`(1 - p) \cdot \Lambda`, whose cumulative counts on $`(0,t]` add up to $`N(t)` simultaneously at
+all times almost surely. The randomization depends only on the path of $`N`. For a rate-$`r` process
+the rates are $`p \cdot r` and $`(1 - p) \cdot r`
+({forward (full := ProbabilityTheory.HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure_smul_nnvolume)}`HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure_smul_nnvolume`).
 
-Rate zero and the probabilities `p = 0, 1` are included. A rate-zero Poisson count process is
-identically zero almost surely, by `isPoissonRandomMeasure_zero_iff_ae_count_eq_zero`; no
-exponential waiting-time law is used.
+Rate zero and the probabilities $`p = 0, 1` are included. A rate-zero Poisson count process is
+identically zero almost surely, by
+{name (full := TauCeti.Probability.isPoissonRandomMeasure_zero_iff_ae_count_eq_zero)}`isPoissonRandomMeasure_zero_iff_ae_count_eq_zero`;
+no exponential waiting-time law is used.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Corollary 5.9 (thinning) and Chapter 7.
 -/
 
@@ -56,9 +63,9 @@ private theorem ae_forall_countingPathMeasure_Iic
   filter_upwards [hmono, hrc] with ω h₁ h₂ t using countingPathMeasure_Iic h₁ h₂ t
 
 /-- A natural-valued process with measurable coordinates and almost surely nondecreasing
-right-continuous paths is a Poisson count process with locally finite intensity `Λ`, without
+right-continuous paths is a Poisson count process with locally finite intensity {lean}`Λ`, without
 mass at zero, exactly when the counting measures of its paths form a Poisson random measure of
-intensity `Λ`. Atoms of `Λ` at positive times are allowed. -/
+intensity {lean}`Λ`. Atoms of {lean}`Λ` at positive times are allowed. -/
 theorem isPoissonRandomMeasure_countingPathMeasure_iff {Λ : Measure ℝ≥0}
     [IsLocallyFiniteMeasure Λ] (hΛ : Λ {0} = 0) (hm : ∀ t, Measurable (N t))
     (hmono : ∀ᵐ ω ∂P, Monotone fun t ↦ N t ω)
@@ -72,8 +79,8 @@ theorem isPoissonRandomMeasure_countingPathMeasure_iff {Λ : Measure ℝ≥0}
     (ae_forall_countingPathMeasure_Iic hmono hrc)
 
 /-- A natural-valued process with measurable coordinates and almost surely nondecreasing
-right-continuous paths is a rate-`r` Poisson process exactly when the counting measures of its
-paths form a homogeneous Poisson random measure of rate `r`. Rate zero is included. -/
+right-continuous paths is a rate-{lean}`r` Poisson process exactly when the counting measures of its
+paths form a homogeneous Poisson random measure of rate {lean}`r`. Rate zero is included. -/
 theorem isPoissonRandomMeasure_countingPathMeasure_smul_nnvolume_iff
     (hm : ∀ t, Measurable (N t)) (hmono : ∀ᵐ ω ∂P, Monotone fun t ↦ N t ω)
     (hrc : ∀ᵐ ω ∂P, IsRightContinuous fun t ↦ N t ω) {r : ℝ≥0} :
@@ -93,18 +100,19 @@ open TauCeti TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ}
 
-/-- **Bernoulli thinning of a Poisson count process.** Let `N` be a Poisson count process with
-locally finite intensity `Λ` without mass at zero, with measurable coordinates and almost surely
-nondecreasing right-continuous paths. Some Markov kernel `η`, acting on its paths, produces
-under `P ⊗ₘ η.comap (fun ω t ↦ N t ω) _` two independent Poisson random measures of
-intensities `p • Λ` and `(1 - p) • Λ`, whose cumulative counts on `(0,t]` add up to `N t`
-simultaneously at all times almost surely.
+/-- *Bernoulli thinning of a Poisson count process.* Let {lean}`N` be a Poisson count process with
+locally finite intensity {lean}`Λ` without mass at zero, with measurable coordinates and almost
+surely nondecreasing right-continuous paths. Some Markov kernel $`\eta`, acting on its paths,
+produces under $`P \otimes_m \eta'`, where $`\eta'` is $`\eta` pulled back along
+$`\omega \mapsto (t \mapsto N(t, \omega))` two independent Poisson random measures of intensities
+$`p \cdot \Lambda` and $`(1 - p) \cdot \Lambda`, whose cumulative counts on $`(0,t]` add up to
+$`N(t)` simultaneously at all times almost surely.
 
-The cumulative counts of the two random measures are independent processes with independent
-Poisson increments, by `IndepFun.natFloor_toNNReal`,
-`IsPoissonRandomMeasure.hasIndepIncrements_nat_count` and
-`IsPoissonRandomMeasure.hasLaw_nat_count_sub`. The probabilities `p = 0, 1` and zero intensity
-are included. -/
+The cumulative counts of the two random measures are independent processes with independent Poisson
+increments, by {name}`IndepFun.natFloor_toNNReal`,
+{name}`IsPoissonRandomMeasure.hasIndepIncrements_nat_count` and
+{name}`IsPoissonRandomMeasure.hasLaw_nat_count_sub`. The probabilities $`p = 0, 1` and zero
+intensity are included. -/
 theorem HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure {Λ : Measure ℝ≥0}
     [IsLocallyFiniteMeasure Λ] (hN : HasIndepIncrements N P) (hm : ∀ t, Measurable (N t))
     (h0 : ∀ᵐ ω ∂P, N 0 ω = 0) (hmono : ∀ᵐ ω ∂P, Monotone fun t ↦ N t ω)
@@ -145,17 +153,18 @@ theorem HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure {�
   rw [hz t]
   simp [countingPathMeasure_Ioc hzmono hzrc, hz0]
 
-/-- **Bernoulli thinning of a homogeneous Poisson count process.** Let `N` be a rate-`r` Poisson
-process with measurable coordinates and almost surely nondecreasing right-continuous paths.
-Some Markov kernel `η`, acting on its paths, produces under `P ⊗ₘ η.comap (fun ω t ↦ N t ω) _`
-two independent homogeneous Poisson random measures of rates `p * r` and `(1 - p) * r`, whose
-cumulative counts on `(0,t]` add up to `N t` simultaneously at all times almost surely.
+/-- *Bernoulli thinning of a homogeneous Poisson count process.* Let {lean}`N` be a rate-{lean}`r`
+Poisson process with measurable coordinates and almost surely nondecreasing right-continuous paths.
+Some Markov kernel $`\eta`, acting on its paths, produces under $`P \otimes_m \eta'`, where $`\eta'`
+is $`\eta` pulled back along $`\omega \mapsto (t \mapsto N(t, \omega))` two independent homogeneous
+Poisson random measures of rates $`p \cdot r` and $`(1 - p) \cdot r`, whose cumulative counts on
+$`(0,t]` add up to $`N(t)` simultaneously at all times almost surely.
 
-The cumulative counts of the two random measures are independent processes with independent
-Poisson increments of rates `p * r` and `(1 - p) * r`, by `IndepFun.natFloor_toNNReal`,
-`IsPoissonRandomMeasure.hasIndepIncrements_nat_count` and
-`IsPoissonRandomMeasure.hasLaw_nat_count_sub_smul_nnvolume`. The probabilities `p = 0, 1` and
-rate `r = 0` are included. -/
+The cumulative counts of the two random measures are independent processes with independent Poisson
+increments of rates $`p \cdot r` and $`(1 - p) \cdot r`, by {name}`IndepFun.natFloor_toNNReal`,
+{name}`IsPoissonRandomMeasure.hasIndepIncrements_nat_count` and
+{name}`IsPoissonRandomMeasure.hasLaw_nat_count_sub_smul_nnvolume`. The probabilities $`p = 0, 1` and
+rate $`r = 0` are included. -/
 theorem HasIndepIncrements.exists_bernoulli_thinning_of_hasLaw_poissonMeasure_smul_nnvolume
     (hN : HasIndepIncrements N P) (hm : ∀ t, Measurable (N t))
     (h0 : ∀ᵐ ω ∂P, N 0 ω = 0) (hmono : ∀ᵐ ω ∂P, Monotone fun t ↦ N t ω)

@@ -9,39 +9,49 @@ public import TauCeti.Probability.Moments.Poisson.MGF
 public import TauCeti.Probability.PopulationSampling.Finite
 import Mathlib.MeasureTheory.Integral.Pi
 import TauCeti.Probability.PopulationSampling.ConvexOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson moment bounds for sample sums of finite populations
 
-Let `x : κ → ℝ` be a finite population with values in `[0, 1]`, and draw a sample indexed by a
-finite type `ι` from it, with or without replacement. This file proves that the sample sum
-`∑ i, y i` has the upper and the lower Poisson moment bounds (`HasPoissonUpperMGF`,
-`HasPoissonLowerMGF`) with parameter `m = |ι| (∑ k, x k) / |κ|`, the mean of the sample sum.
-Every Chernoff tail bound derived from these predicates therefore applies to sample sums, for
-instance to a hypergeometric count (a population of zeros and ones sampled without replacement).
+Let $`x : \kappa \to \mathbb{R}` be a finite population with values in $`[0, 1]`, and draw a sample
+indexed by a finite type $`\iota` from it, with or without replacement. This file proves that the
+sample sum $`\sum_i y(i)` has the upper and the lower Poisson moment bounds
+({forward_lean (ns := TauCeti.Probability)}`HasPoissonUpperMGF`,
+{forward_lean (ns := TauCeti.Probability)}`HasPoissonLowerMGF`) with parameter
+$`m = |\iota| \left(\sum_k x(k)\right) / |\kappa|`, the mean of the sample sum. Every Chernoff tail
+bound derived from these predicates therefore applies to sample sums, for instance to a
+hypergeometric count (a population of zeros and ones sampled without replacement).
 
-With replacement, the sample is a family of `|ι|` independent draws from the empirical measure of
-`x`, each with values in `[0, 1]` and mean `(∑ k, x k) / |κ|`, so the bound for independent
-bounded sums applies. Without replacement, Hoeffding's comparison of the convex means of the two
-sampling laws, applied to `y ↦ exp (t y)`, bounds the moment generating function by the one with
-replacement. Both results hold without any condition on the sizes of `ι` and `κ`: when no
-(injective) index map exists, the corresponding sampling law is the zero measure.
+With replacement, the sample is a family of $`|\iota|` independent draws from the empirical measure
+of $`x`, each with values in $`[0, 1]` and mean $`\left(\sum_k x(k)\right) / |\kappa|`, so the bound
+for independent bounded sums applies. Without replacement, Hoeffding's comparison of the convex
+means of the two sampling laws, applied to $`y \mapsto \exp(t y)`, bounds the moment generating
+function by the one with replacement. Both results hold without any condition on the sizes of
+$`\iota` and $`\kappa`: when no (injective) index map exists, the corresponding sampling law is the
+zero measure.
 
 ## Main statements
 
-* `TauCeti.Probability.hasPoissonMGF_sum_sampleWithReplacement`: the bounds with replacement;
-* `TauCeti.Probability.hasPoissonMGF_sum_sampleWithoutReplacement`: the bounds without
+* {forward}`TauCeti.Probability.hasPoissonMGF_sum_sampleWithReplacement`: the bounds with
+  replacement;
+* {forward}`TauCeti.Probability.hasPoissonMGF_sum_sampleWithoutReplacement`: the bounds without
   replacement.
 
 ## References
 
-* W. Hoeffding, *Probability inequalities for sums of bounded random variables*, J. Amer. Statist.
+* W. Hoeffding, _Probability inequalities for sums of bounded random variables_, J. Amer. Statist.
   Assoc. 58 (1963), 13–30, Section 6.
-* For populations of zeros and ones, the PaperLib library of google-deepmind/formal-papers
-  (commit `91adefe`) bounds the moment generating function of the hypergeometric law by the
-  binomial one (`PaperLib.Probability.Concentration.hypergeometricMGF_le_binomial`,
-  `WithoutReplacement.lean`), and cslib-frontier (commit `25d6133`) proves the upper Chernoff tail
-  without replacement as a count of subsets (`Cslib.Hypergeometric.without_replacement_chernoff`).
+* For populations of zeros and ones, the PaperLib library of google-deepmind/formal-papers (commit
+  91adefe) bounds the moment generating function of the hypergeometric law by the binomial one
+  ([PaperLib.Probability.Concentration.hypergeometricMGF\_le\_binomial][PaperLib-396], the
+  library's file on sampling without replacement), and cslib-frontier (commit 25d6133) proves the
+  upper Chernoff tail without replacement as a count of subsets (the library's Chernoff bound for
+  hypergeometric sampling without replacement).
+
+[PaperLib-396]: https://github.com/google-deepmind/formal-papers/blob/91adefe6461210c45db016e24d90cbff62062886/PaperLib/Probability/Concentration/WithoutReplacement.lean#L396
 -/
 
 public section
@@ -54,9 +64,10 @@ namespace TauCeti.Probability
 
 variable {ι κ : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace κ] [MeasurableSingletonClass κ]
 
-/-- **Poisson moment bounds with replacement.** For a population `x : κ → ℝ` with values in
-`[0, 1]`, the sum of a sample drawn with replacement has the upper and the lower Poisson moment
-bounds with parameter `|ι| (∑ k, x k) / |κ|`, its mean. -/
+/-- *Poisson moment bounds with replacement.* For a population $`x : \kappa \to \mathbb{R}` with
+values in $`[0, 1]`, the sum of a sample drawn with replacement has the upper and the lower Poisson
+moment bounds with parameter {lean}`(Fintype.card ι * (∑ k, x k) / Fintype.card κ : ℝ)`, its mean.
+-/
 theorem hasPoissonMGF_sum_sampleWithReplacement {x : κ → ℝ} (hx : ∀ k, x k ∈ Set.Icc 0 1) :
     HasPoissonUpperMGF (fun y : ι → ℝ ↦ ∑ i, y i)
         (Fintype.card ι * (∑ k, x k) / Fintype.card κ)
@@ -92,10 +103,10 @@ theorem hasPoissonMGF_sum_sampleWithReplacement {x : κ → ℝ} (hx : ∀ k, x 
     hind.mgf_sum_le_prod_of_mem_Icc (fun i _ ↦ (measurable_pi_apply i).aemeasurable) h01
   exact ⟨hup _ hmean.le, hlow _ hmean.ge⟩
 
-/-- **Poisson moment bounds without replacement.** For a population `x : κ → ℝ` with values in
-`[0, 1]`, the sum of a sample drawn without replacement has the upper and the lower Poisson moment
-bounds with parameter `|ι| (∑ k, x k) / |κ|`, its mean. When `|ι| > |κ|` the law is the zero
-measure and the bounds hold trivially. -/
+/-- *Poisson moment bounds without replacement.* For a population $`x : \kappa \to \mathbb{R}` with
+values in $`[0, 1]`, the sum of a sample drawn without replacement has the upper and the lower
+Poisson moment bounds with parameter {lean}`(Fintype.card ι * (∑ k, x k) / Fintype.card κ : ℝ)`, its
+mean. When $`|\iota| > |\kappa|` the law is the zero measure and the bounds hold trivially. -/
 theorem hasPoissonMGF_sum_sampleWithoutReplacement {x : κ → ℝ} (hx : ∀ k, x k ∈ Set.Icc 0 1) :
     HasPoissonUpperMGF (fun y : ι → ℝ ↦ ∑ i, y i)
         (Fintype.card ι * (∑ k, x k) / Fintype.card κ)

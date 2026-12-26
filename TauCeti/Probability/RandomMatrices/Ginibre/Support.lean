@@ -10,6 +10,8 @@ public import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Support
 public import TauCeti.Analysis.Matrix.GramFactorization
 public import TauCeti.LinearAlgebra.Matrix.Rank.Closed
 
+set_option doc.verso true
+
 /-!
 # Topological support of complex Gaussian Gram laws
 
@@ -21,7 +23,7 @@ sample size.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §4.1.1.
 -/
 

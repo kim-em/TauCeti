@@ -12,56 +12,64 @@ import Mathlib.Analysis.SpecialFunctions.ContinuousFunctionalCalculus.ExpLog.Ord
 import Mathlib.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Analysis.Matrix.Exponential.Order
 import TauCeti.Analysis.Matrix.Exponential.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix Chernoff inequality
 
-For independent random Hermitian `d × d` matrices `Yₖ` with `0 ≤ Yₖ ≤ L` (in the Loewner order),
-the extreme eigenvalues of the sum `∑ₖ Yₖ` concentrate around those of its mean `∑ₖ E Yₖ`. Write
-`μ_max` and `μ_min` for upper and lower bounds on the eigenvalues of `∑ₖ E Yₖ`. Tropp's matrix
-Chernoff inequality states, for `L > 0`,
+For independent random Hermitian $`d \times d` matrices $`Y_k` with $`0 \le Y_k \le L` (in the
+Loewner order), the extreme eigenvalues of the sum $`\sum_k Y_k` concentrate around those of its
+mean $`\sum_k E Y_k`. Write $`\mu_{\max}` and $`\mu_{\min}` for upper and lower bounds on the
+eigenvalues of $`\sum_k E Y_k`. Tropp's matrix Chernoff inequality states, for $`L > 0`,
 
-`P(λ_max(∑ₖ Yₖ) ≥ (1 + δ) μ_max) ≤ d [e^δ / (1 + δ)^(1 + δ)]^(μ_max / L)` for `δ ≥ 0`, and
+$`P(\lambda_{\max}(\sum_k Y_k) \ge (1 + \delta) \mu_{\max}) \le d [e^\delta / (1 + \delta)^{1 + \delta}]^{\mu_{\max} / L}`
+for $`\delta \ge 0`, and
 
-`P(λ_min(∑ₖ Yₖ) ≤ (1 - δ) μ_min) ≤ d [e^(-δ) / (1 - δ)^(1 - δ)]^(μ_min / L)` for `0 ≤ δ ≤ 1`.
+$`P(\lambda_{\min}(\sum_k Y_k) \le (1 - \delta) \mu_{\min}) \le d [e^{-\delta} / (1 - \delta)^{1 - \delta}]^{\mu_{\min} / L}`
+for $`0 \le \delta \le 1`.
 
-At `δ = 1` the second bound, `d e^{-μ_min / L}`, controls the probability that `∑ₖ Yₖ` is singular;
-for `L > 0` it is the limit `θ → ∞` of the Laplace-transform bound. The theorems also allow
-`L = 0`, where every `Yₖ` vanishes almost surely: Lean's convention `x / 0 = 0` makes the exponent
-`μ / L` zero, so both right-hand sides are `d`.
+At $`\delta = 1` the second bound, $`d e^{-\mu_{\min} / L}`, controls the probability that
+$`\sum_k Y_k` is singular; for $`L > 0` it is the limit $`\theta \to \infty` of the
+Laplace-transform bound. The theorems also allow $`L = 0`, where every $`Y_k` vanishes almost
+surely: Lean's convention $`x / 0 = 0` makes the exponent $`\mu / L` zero, so both right-hand sides
+are $`d`.
 
 The proof feeds a semidefinite bound on each matrix cumulant generating function into the master
-tail bound `ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`. The chord bound
-`Matrix.exp_smul_le_one_add_smul`, `exp (θ Y) ≤ 1 + g(θ) Y` with `g(θ) = (e^{θ L} - 1) / L`, is the
-matrix Chernoff moment generating function bound of Ahlswede and Winter (Tropp's Lemma 5.8).
-Taking expectations and using `1 + A ≤ exp A` and the operator monotonicity of the logarithm gives
-`log E exp (θ Y) ≤ g(θ) E Y`. This is the route of Tropp's Remark 5.9 to his Corollary 5.2.
+tail bound {name}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`. The chord
+bound {name}`Matrix.exp_smul_le_one_add_smul`, $`\exp(\theta Y) \le 1 + g(\theta) Y` with
+$`g(\theta) = (e^{\theta L} - 1) / L`, is the matrix Chernoff moment generating function bound of
+Ahlswede and Winter (Tropp's Lemma 5.8). Taking expectations and using $`1 + A \le \exp A` and the
+operator monotonicity of the logarithm gives $`\log E \exp(\theta Y) \le g(\theta) E Y`. This is the
+route of Tropp's Remark 5.9 to his Corollary 5.2.
 
-As in the master tail bound, `λ_max(Y) ≥ t` is written as the existence of an eigenvalue
-`x ∈ spectrum ℝ Y` with `t ≤ x`, and `λ_min(Y) ≤ t` as the existence of one with `x ≤ t`. The
-bounds `μ_max` and `μ_min` are hypotheses on the spectrum of `∑ₖ E Yₖ`, so the extreme eigenvalues
-themselves are the sharpest choices.
+As in the master tail bound, $`\lambda_{\max}(Y) \ge t` is written as the existence of an eigenvalue
+$`x \in \operatorname{spectrum}(\mathbb{R}, Y)` with $`t \le x`, and $`\lambda_{\min}(Y) \le t` as
+the existence of one with $`x \le t`. The bounds $`\mu_{\max}` and $`\mu_{\min}` are hypotheses on
+the spectrum of $`\sum_k E Y_k`, so the extreme eigenvalues themselves are the sharpest choices.
 
 ## Main results
 
-* `TauCeti.Probability.cfc_log_integral_exp_smul_le`: the **matrix Chernoff cumulant bound**
-  `log E exp (θ Y) ≤ ((e^{θ L} - 1) / L) E Y` for a random matrix with `0 ≤ Y ≤ L`.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_card_mul_exp` and
-  `ProbabilityTheory.iIndepFun.measureReal_exists_mem_spectrum_sum_le_le_card_mul_exp`: the
-  upper and lower tails `d exp (-θ t + g(θ) μ_max)` and `d exp (θ t + g(-θ) μ_min)` for every
-  `θ ≥ 0`.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_one_add_mul_le_mem_spectrum_sum_le`: the
-  **matrix Chernoff inequality** for the largest eigenvalue.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_mem_spectrum_sum_le_one_sub_mul_le`: the
-  **matrix Chernoff inequality** for the least eigenvalue.
+* {forward}`TauCeti.Probability.cfc_log_integral_exp_smul_le`: the *matrix Chernoff cumulant bound*
+  $`\log E \exp(\theta Y) \le ((e^{\theta L} - 1) / L) E Y` for a random matrix with
+  $`0 \le Y \le L`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le_card_mul_exp` and
+  {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_mem_spectrum_sum_le_le_card_mul_exp`: the
+  upper and lower tails $`d \exp(-\theta t + g(\theta) \mu_{\max})` and
+  $`d \exp(\theta t + g(-\theta) \mu_{\min})` for every $`\theta \ge 0`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_one_add_mul_le_mem_spectrum_sum_le`: the
+  *matrix Chernoff inequality* for the largest eigenvalue.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_mem_spectrum_sum_le_one_sub_mul_le`: the
+  *matrix Chernoff inequality* for the least eigenvalue.
 
 ## References
 
-* J. A. Tropp, *User-friendly tail bounds for sums of random matrices*, Foundations of
-  Computational Mathematics **12** (2012), 389–434, Theorem 1.1, Corollary 5.2 and its proof,
+* J. A. Tropp, _User-friendly tail bounds for sums of random matrices_, Foundations of
+  Computational Mathematics *12* (2012), 389–434, Theorem 1.1, Corollary 5.2 and its proof,
   Lemma 5.8 and Remark 5.9.
-* R. Ahlswede and A. Winter, *Strong converse for identification via quantum channels*, IEEE
-  Transactions on Information Theory **48** (2002), 569–579, Theorem 19.
+* R. Ahlswede and A. Winter, _Strong converse for identification via quantum channels_, IEEE
+  Transactions on Information Theory *48* (2002), 569–579, Theorem 19.
 -/
 
 public section
@@ -77,8 +85,8 @@ namespace TauCeti.Probability
 
 variable {Y : Ω → Matrix n n ℂ} {L : ℝ}
 
-/-- An almost-everywhere measurable random matrix `Y` with `0 ≤ Y ≤ L` almost surely has an
-integrable exponential `exp (θ Y)` for every real `θ`, under a finite measure. -/
+/-- An almost-everywhere measurable random matrix {lean}`Y` with $`0 \le Y \le L` almost surely has
+an integrable exponential $`\exp(\theta(Y))` for every real {lean}`θ`, under a finite measure. -/
 theorem integrable_exp_smul [IsFiniteMeasure μ] (hYm : AEMeasurable Y μ)
     (hY : ∀ᵐ ω ∂μ, 0 ≤ Y ω ∧ Y ω ≤ L • 1) (θ : ℝ) :
     Integrable (fun ω ↦ NormedSpace.exp (θ • Y ω)) μ := by
@@ -90,10 +98,10 @@ theorem integrable_exp_smul [IsFiniteMeasure μ] (hYm : AEMeasurable Y μ)
   exact (CStarAlgebra.norm_le_iff_le_algebraMap _ (Real.exp_pos _).le
     ((isStrictlyPositive_algebraMap (Real.exp_pos _)).nonneg.trans hI.1)).2 hI.2
 
-/-- **The matrix Chernoff cumulant bound**, the logarithmic form of the moment generating function
-bound of Tropp 2012, Lemma 5.8 (due to Ahlswede and Winter). If `0 ≤ Y ≤ L` almost surely, then
-the matrix cumulant generating function satisfies `log E exp (θ Y) ≤ ((e^{θ L} - 1) / L) E Y` for
-every real `θ`. -/
+/-- *The matrix Chernoff cumulant bound*, the logarithmic form of the moment generating function
+bound of Tropp 2012, Lemma 5.8 (due to Ahlswede and Winter). If $`0 \le Y \le L` almost surely, then
+the matrix cumulant generating function satisfies
+$`\log E \exp(\theta Y) \le ((e^{\theta L} - 1) / L) E Y` for every real {lean}`θ`. -/
 theorem cfc_log_integral_exp_smul_le [IsProbabilityMeasure μ] (hYm : AEMeasurable Y μ)
     (hY : ∀ᵐ ω ∂μ, 0 ≤ Y ω ∧ Y ω ≤ L • 1) (θ : ℝ) :
     cfc Real.log (∫ ω, NormedSpace.exp (θ • Y ω) ∂μ) ≤
@@ -144,9 +152,9 @@ theorem cfc_log_integral_exp_smul_le [IsProbabilityMeasure μ] (hYm : AEMeasurab
           (Matrix.isHermitian_iff_isSelfAdjoint.2 hcE).posDef_exp) hle
     _ = c • ∫ ω, Y ω ∂μ := (Matrix.isHermitian_iff_isSelfAdjoint.2 hcE).cfc_log_exp
 
-/-- The scalar identity behind both Chernoff forms: for `0 < b`, the exponent of the
-Laplace-transform tail at `θ = log b / L` and threshold `b m` is the Chernoff factor
-`(e^{b - 1} / b^b)^(m / L)`. At `L = 0` both sides are `1`. -/
+/-- The scalar identity behind both Chernoff forms: for $`0 < b`, the exponent of the
+Laplace-transform tail at $`\theta = \log b / L` and threshold $`b m` is the Chernoff factor
+$`(e^{b - 1} / b^b)^{m / L}`. At $`L = 0` both sides are $`1`. -/
 private theorem exp_neg_mul_add_div_mul_eq_rpow {b : ℝ} (hb : 0 < b) (L m : ℝ) :
     Real.exp (-(Real.log b / L) * (b * m) + (Real.exp (Real.log b / L * L) - 1) / L * m) =
       (Real.exp (b - 1) / b ^ b) ^ (m / L) := by
@@ -166,9 +174,9 @@ namespace ProbabilityTheory.iIndepFun
 variable {Y : ι → Ω → Matrix n n ℂ} {L : ℝ}
 
 /-- The common part of both Laplace-transform tails: the master tail bound for the independent
-matrices `k Yᵢ`, whose cumulants the Chernoff cumulant bound controls by `c E Yᵢ` with
-`c = (e^{θ k L} - 1) / L`, together with the bound `c x ≤ c m` for every eigenvalue `x` of
-`∑ᵢ E Yᵢ`. At `θ = 0` it is the trivial bound `d`. -/
+matrices $`k Y_i`, whose cumulants the Chernoff cumulant bound controls by $`c E Y_i` with
+$`c = (e^{\theta k L} - 1) / L`, together with the bound $`c x \le c m` for every eigenvalue $`x` of
+$`\sum_i E Y_i`. At $`\theta = 0` it is the trivial bound $`d`. -/
 private theorem measureReal_exists_le_mem_spectrum_sum_smul_le (hind : iIndepFun Y μ)
     (hYm : ∀ i, AEMeasurable (Y i) μ) (hY : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ L • 1)
     (s : Finset ι) (k : ℝ) {m θ : ℝ} (hθ : 0 ≤ θ)
@@ -206,11 +214,11 @@ private theorem measureReal_exists_le_mem_spectrum_sum_smul_le (hind : iIndepFun
   exact mul_le_mul_of_nonneg_left (hH.re_trace_exp_le_card_mul_exp
     ((le_algebraMap_iff_spectrum_le hH.isSelfAdjoint).1 hsum)) (Real.exp_pos _).le
 
-/-- **The matrix Chernoff bound for the largest eigenvalue**, in Laplace-transform form (Tropp 2012,
-proof of Corollary 5.2). Let `Yₖ` be independent random `d × d` matrices with `0 ≤ Yₖ ≤ L`, and
-let `m` bound every eigenvalue of `∑ₖ E Yₖ` from above. Then for every `θ ≥ 0` and every `t`,
-the probability that `∑ₖ Yₖ` has an eigenvalue at least `t` is at most
-`d exp (-θ t + ((e^{θ L} - 1) / L) m)`. -/
+/-- *The matrix Chernoff bound for the largest eigenvalue*, in Laplace-transform form (Tropp 2012,
+proof of Corollary 5.2). Let $`Y_k` be independent random $`d \times d` matrices with
+$`0 \le Y_k \le L`, and let {lean}`m` bound every eigenvalue of $`\sum_k E Y_k` from above. Then for
+every $`\theta \ge 0` and every {lean}`t`, the probability that $`\sum_k Y_k` has an eigenvalue at
+least {lean}`t` is at most $`d \exp (-\theta t + ((e^{\theta L} - 1) / L) m)`. -/
 theorem measureReal_exists_le_mem_spectrum_sum_le_card_mul_exp (hind : iIndepFun Y μ)
     (hYm : ∀ i, AEMeasurable (Y i) μ) (hY : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ L • 1)
     (s : Finset ι) {m : ℝ} (hm : ∀ x ∈ spectrum ℝ (∑ i ∈ s, ∫ ω, Y i ω ∂μ), x ≤ m) {θ : ℝ}
@@ -225,11 +233,11 @@ theorem measureReal_exists_le_mem_spectrum_sum_le_card_mul_exp (hind : iIndepFun
   simpa using hind.measureReal_exists_le_mem_spectrum_sum_smul_le hYm hY s 1 hθ
     (fun x hx ↦ by rw [mul_one]; exact mul_le_mul_of_nonneg_left (hm x hx) hc) t
 
-/-- **The matrix Chernoff bound for the least eigenvalue**, in Laplace-transform form (Tropp 2012,
-proof of Corollary 5.2). Let `Yₖ` be independent random `d × d` matrices with `0 ≤ Yₖ ≤ L`, and
-let `m` bound every eigenvalue of `∑ₖ E Yₖ` from below. Then for every `θ ≥ 0` and every `t`,
-the probability that `∑ₖ Yₖ` has an eigenvalue at most `t` is at most
-`d exp (θ t + ((e^{-θ L} - 1) / L) m)`. -/
+/-- *The matrix Chernoff bound for the least eigenvalue*, in Laplace-transform form (Tropp 2012,
+proof of Corollary 5.2). Let $`Y_k` be independent random $`d \times d` matrices with
+$`0 \le Y_k \le L`, and let {lean}`m` bound every eigenvalue of $`\sum_k E Y_k` from below. Then for
+every $`\theta \ge 0` and every {lean}`t`, the probability that $`\sum_k Y_k` has an eigenvalue at
+most {lean}`t` is at most $`d \exp (\theta t + ((e^{-\theta L} - 1) / L) m)`. -/
 theorem measureReal_exists_mem_spectrum_sum_le_le_card_mul_exp (hind : iIndepFun Y μ)
     (hYm : ∀ i, AEMeasurable (Y i) μ) (hY : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ L • 1)
     (s : Finset ι) {m : ℝ} (hm : ∀ x ∈ spectrum ℝ (∑ i ∈ s, ∫ ω, Y i ω ∂μ), m ≤ x) {θ : ℝ}
@@ -257,11 +265,13 @@ theorem measureReal_exists_mem_spectrum_sum_le_le_card_mul_exp (hind : iIndepFun
     (fun x hx ↦ by rw [hk]; exact mul_le_mul_of_nonpos_left (hm x hx) hc) (-t)).trans_eq ?_
   rw [hk, neg_mul_neg]
 
-/-- **The matrix Chernoff inequality for the largest eigenvalue** (Tropp 2012, Theorem 1.1 and
-Corollary 5.2). Let `Yₖ` be independent random `d × d` matrices with `0 ≤ Yₖ ≤ L`, `L ≥ 0`, and let
-`m` bound every eigenvalue of `∑ₖ E Yₖ` from above (for instance `m = λ_max(∑ₖ E Yₖ)`). Then for
-every `δ ≥ 0`, `P(λ_max(∑ₖ Yₖ) ≥ (1 + δ) m) ≤ d [e^δ / (1 + δ)^(1 + δ)]^(m / L)`. At `L = 0` the
-exponent `m / L` is `0` by Lean's convention `x / 0 = 0`, so the bound is `d`. -/
+/-- *The matrix Chernoff inequality for the largest eigenvalue* (Tropp 2012, Theorem 1.1 and
+Corollary 5.2). Let $`Y_k` be independent random $`d \times d` matrices with $`0 \le Y_k \le L`,
+$`L \ge 0`, and let {lean}`m` bound every eigenvalue of $`\sum_k E Y_k` from above (for instance
+$`m = \lambda_{\max}(\sum_k E Y_k)`). Then for every $`\delta \ge 0`,
+$`P(\lambda_{\max}(\sum_k Y_k) \ge (1 + \delta) m) \le d [e^\delta / (1 + \delta)^{1 + \delta}]^{m / L}`.
+At $`L = 0` the exponent $`m / L` is $`0` by Lean's convention $`x / 0 = 0`, so the bound is $`d`.
+-/
 theorem measureReal_exists_one_add_mul_le_mem_spectrum_sum_le (hind : iIndepFun Y μ)
     (hYm : ∀ i, AEMeasurable (Y i) μ) (hY : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ L • 1)
     (hL : 0 ≤ L) (s : Finset ι) {m : ℝ}
@@ -278,12 +288,14 @@ theorem measureReal_exists_one_add_mul_le_mem_spectrum_sum_le (hind : iIndepFun 
   rw [TauCeti.Probability.exp_neg_mul_add_div_mul_eq_rpow (by linarith),
     add_sub_cancel_left]
 
-/-- **The matrix Chernoff inequality for the least eigenvalue** (Tropp 2012, Theorem 1.1 and
-Corollary 5.2). Let `Yₖ` be independent random `d × d` matrices with `0 ≤ Yₖ ≤ L`, `L ≥ 0`, and let
-`m` bound every eigenvalue of `∑ₖ E Yₖ` from below (for instance `m = λ_min(∑ₖ E Yₖ)`). Then for
-`0 ≤ δ ≤ 1`, `P(λ_min(∑ₖ Yₖ) ≤ (1 - δ) m) ≤ d [e^(-δ) / (1 - δ)^(1 - δ)]^(m / L)`. At `δ = 1`,
-where `0 ^ 0 = 1`, this bounds the probability that `∑ₖ Yₖ` is singular by `d e^{-m / L}`. At
-`L = 0` the exponent `m / L` is `0` by Lean's convention `x / 0 = 0`, so the bound is `d`. -/
+/-- *The matrix Chernoff inequality for the least eigenvalue* (Tropp 2012, Theorem 1.1 and Corollary
+5.2). Let $`Y_k` be independent random $`d \times d` matrices with $`0 \le Y_k \le L`, $`L \ge 0`,
+and let {lean}`m` bound every eigenvalue of $`\sum_k E Y_k` from below (for instance
+$`m = \lambda_{\min}(\sum_k E Y_k)`). Then for $`0 \le \delta \le 1`,
+$`P(\lambda_{\min}(\sum_k Y_k) \le (1 - \delta) m) \le d [e^{-\delta} / (1 - \delta)^{1 - \delta}]^{m / L}`.
+At $`\delta = 1`, where $`0^0 = 1`, this bounds the probability that $`\sum_k Y_k` is singular by
+$`d e^{-m / L}`. At $`L = 0` the exponent $`m / L` is $`0` by Lean's convention $`x / 0 = 0`, so the
+bound is $`d`. -/
 theorem measureReal_exists_mem_spectrum_sum_le_one_sub_mul_le (hind : iIndepFun Y μ)
     (hYm : ∀ i, AEMeasurable (Y i) μ) (hY : ∀ i, ∀ᵐ ω ∂μ, 0 ≤ Y i ω ∧ Y i ω ≤ L • 1)
     (hL : 0 ≤ L) (s : Finset ι) {m : ℝ}

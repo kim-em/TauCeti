@@ -15,17 +15,19 @@ import TauCeti.MeasureTheory.Measure.ResolventTransform.Expansion
 import TauCeti.MeasureTheory.Measure.ResolventTransform.LogIntegral
 import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
+set_option doc.verso true
+
 /-!
 # Logarithmic integral of the limiting shifted singular-value law
 
 The scalar resolvent equation for the symmetrized singular-value law of a shifted Ginibre
-matrix is given in Bordenave and Chafaï, *Around the circular law*, §4.5. A measure whose
+matrix is given in Bordenave and Chafaï, _Around the circular law_, §4.5. A measure whose
 imaginary transform satisfies this equation has mass one, a finite second moment and an
 integrable logarithm. Its logarithmic integral equals the logarithmic potential of the
 circular law at the shift. Since the real logarithm is even, this also gives the logarithmic
 integral of the pushforward under absolute value used in Girko's hermitization, by
-`MeasureTheory.Measure.integrable_log_map_abs_iff` and
-`MeasureTheory.Measure.integral_log_map_abs`.
+{name}`MeasureTheory.Measure.integrable_log_map_abs_iff` and
+{name}`MeasureTheory.Measure.integral_log_map_abs`.
 -/
 
 public section

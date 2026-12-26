@@ -10,15 +10,17 @@ import Mathlib.Analysis.Convex.Slope
 import Mathlib.Analysis.Calculus.Deriv.Slope
 import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # The adjustment coefficient
 
-The adjustment coefficient of a real increment `X` is a positive solution of
-`mgf X P R = 1`. It is unique unless `X` vanishes almost surely. For an integrable,
-nonzero increment, a positive solution forces strictly negative mean. Conversely, negative
-mean and an exponential moment at a positive rate `r` with `1 ≤ mgf X P r` give a solution
-in `(0, r]`. Strictly between zero and an adjustment coefficient, the moment-generating function
-is strictly below one.
+The adjustment coefficient of a real increment $`X` is a positive solution of
+$`\operatorname{mgf}(X, P, R) = 1`. It is unique unless $`X` vanishes almost surely. For an
+integrable, nonzero increment, a positive solution forces strictly negative mean. Conversely,
+negative mean and an exponential moment at a positive rate $`r` with
+$`1 \le \operatorname{mgf}(X, P, r)` give a solution in $`(0, r]`. Strictly between zero and an
+adjustment coefficient, the moment-generating function is strictly below one.
 
 These statements concern the increment law alone; they need no independent sequence of
 increments. They identify the exponential rate used in bounds for ruin probabilities.
@@ -27,7 +29,7 @@ point of the domain of the moment-generating function.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, Lemma 15, p. 79, and the remark after (50), p. 80.
 -/
 

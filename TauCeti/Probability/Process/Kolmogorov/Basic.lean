@@ -13,19 +13,23 @@ public import Mathlib.Probability.Process.Kolmogorov
 
 import TauCeti.Probability.Distributions.Gaussian.Moments
 import TauCeti.Probability.Distributions.Gaussian.PolynomialMemLp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov bounds from moment and Gaussian increment laws
 
-This file provides constructors for Mathlib's `ProbabilityTheory.IsKolmogorovProcess`:
+This file provides constructors for Mathlib's {name}`ProbabilityTheory.IsKolmogorovProcess`:
 
-* `ProbabilityTheory.IsKolmogorovProcess.of_integral_dist_rpow_le` and
-  `ProbabilityTheory.IsKolmogorovProcess.of_secondCountableTopology_integral_dist_rpow_le`:
-  build `IsKolmogorovProcess` from Bochner `dist`-moment bounds on pseudometric spaces.
-* `ProbabilityTheory.isKolmogorovProcess_of_hasLaw_sub_gaussianReal`: a real process whose
-  increments have centered Gaussian laws with variance equal to the parameter distance satisfies
-  the even-moment Kolmogorov bounds with exponents `2 * n` and `n` and constant `(2 * n - 1)‼` for
-  every positive integer `n` (in particular `(4, 2, 3)` for `n = 2`).
+* {forward}`ProbabilityTheory.IsKolmogorovProcess.of_integral_dist_rpow_le` and
+  {forward}`ProbabilityTheory.IsKolmogorovProcess.of_secondCountableTopology_integral_dist_rpow_le`:
+  build {name}`ProbabilityTheory.IsKolmogorovProcess` from Bochner {name}`dist`-moment bounds on
+  pseudometric spaces.
+* {forward}`ProbabilityTheory.isKolmogorovProcess_of_hasLaw_sub_gaussianReal`: a real process whose
+  increments have centered Gaussian laws with variance equal to the parameter distance satisfies the
+  even-moment Kolmogorov bounds with exponents $`2 \cdot n` and $`n` and constant
+  $`(2 \cdot n - 1)!!` for every positive integer $`n` (in particular $`(4, 2, 3)` for $`n = 2`).
 
 These bounds are moment inputs for continuous-modification arguments; they do not themselves
 construct a continuous modification.
@@ -41,7 +45,8 @@ open scoped ENNReal NNReal Nat
 
 namespace ProbabilityTheory
 
-/-- Construct `IsKolmogorovProcess` from Bochner `p`-th moment bounds on `dist`. -/
+/-- Construct {name}`IsKolmogorovProcess` from Bochner {lean}`p`-th moment bounds on {name}`dist`.
+-/
 theorem IsKolmogorovProcess.of_integral_dist_rpow_le {T Ω E : Type*} [PseudoMetricSpace T]
     {_ : MeasurableSpace Ω} [PseudoMetricSpace E] {X : T → Ω → E} {P : Measure Ω}
     {p q : ℝ} {M : ℝ≥0}
@@ -66,8 +71,8 @@ theorem IsKolmogorovProcess.of_integral_dist_rpow_le {T Ω E : Type*} [PseudoMet
         rw [ENNReal.ofReal_mul M.coe_nonneg, ENNReal.ofReal_coe_nnreal, edist_dist,
           ENNReal.ofReal_rpow_of_nonneg dist_nonneg hq.le]
 
-/-- In a second-countable Borel space, coordinatewise measurability and Bochner `p`-th moment
-bounds on `dist` imply `IsKolmogorovProcess`. -/
+/-- In a second-countable Borel space, coordinatewise measurability and Bochner {lean}`p`-th moment
+bounds on {name}`dist` imply {name}`IsKolmogorovProcess`. -/
 theorem IsKolmogorovProcess.of_secondCountableTopology_integral_dist_rpow_le {T Ω E : Type*}
     [PseudoMetricSpace T] {_ : MeasurableSpace Ω} [PseudoMetricSpace E]
     [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
@@ -81,9 +86,10 @@ theorem IsKolmogorovProcess.of_secondCountableTopology_integral_dist_rpow_le {T 
   rw [← Prod.borelSpace.measurable_eq]
   exact (hmeas s).prodMk (hmeas t)
 
-/-- Centered Gaussian increments with variance `nndist s t` satisfy the Kolmogorov bound
-with exponents `2 * n` and `n` and constant `(2 * n - 1)‼` for every positive `n`.
-Only coordinate measurability, not joint process measurability or path regularity, is needed. -/
+/-- Centered Gaussian increments with variance $`\operatorname{nndist}(s, t)` satisfy the Kolmogorov
+bound with exponents $`2 \cdot n` and {lean}`n` and constant {lean}`(2 * n - 1)‼` for every positive
+{lean}`n`. Only coordinate measurability, not joint process measurability or path regularity, is
+needed. -/
 theorem isKolmogorovProcess_of_hasLaw_sub_gaussianReal {T Ω : Type*}
     [PseudoMetricSpace T] [MeasurableSpace Ω] {P : Measure Ω} {X : T → Ω → ℝ}
     (hX : ∀ t, Measurable (X t))

@@ -9,54 +9,68 @@ public import Mathlib.Analysis.SpecialFunctions.Log.Basic
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import Mathlib.Topology.MetricSpace.CoveringNumbers
 public import TauCeti.Probability.RandomField.CanonicalDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covering numbers and the entropy integral of a random field
 
-For a real random field `f : T → Ω → ℝ` under a measure `P`, with canonical distance
-`d = TauCeti.canonicalDist f P`, this file defines the quantities measuring the size of `T`
-for `d` on which the sample-path theory of Gaussian fields rests:
+For a real random field $`f : T \to \Omega \to \mathbb{R}` under a measure $`P`, with canonical
+distance $`d`, given by {name}`TauCeti.canonicalDist` applied to $`f` and $`P`, this file defines
+the quantities measuring the size of $`T` for $`d` on which the sample-path theory of Gaussian
+fields rests:
 
-* `TauCeti.canonicalCoveringNumber f P ε`: the covering number `N(ε)`, the least number of
-  closed `d`-balls of radius `ε` centred in `T` that cover `T`, valued in `ℕ∞` and `⊤` when no
+* {forward}`TauCeti.canonicalCoveringNumber` applied to $`f`, $`P` and $`\varepsilon`: the
+  covering number $`N(\varepsilon)`, the least number of closed $`d`-balls of radius
+  $`\varepsilon` centred in $`T` that cover $`T`, valued in {lean}`ℕ∞` and $`\top` when no
   finite cover exists;
-* `TauCeti.sqrtEntropy f P ε`: the square root `H(ε)^{1/2} = (log N(ε))^{1/2}` of the metric
-  entropy, valued in `ℝ≥0∞` and `⊤` exactly where `N(ε) = ⊤`;
-* `TauCeti.canonicalDiam f P`: the diameter `sup d(s, t)` of `T`, valued in `ℝ≥0∞`;
-* `TauCeti.entropyIntegral f P δ`: the entropy integral `∫_0^δ H(ε)^{1/2} dε`, a lower
-  Lebesgue integral valued in `ℝ≥0∞`.
+* {forward}`TauCeti.sqrtEntropy` applied to $`f`, $`P` and $`\varepsilon`: the square root
+  $`H(\varepsilon)^{1/2} = (\log N(\varepsilon))^{1/2}` of the metric entropy, valued in
+  $`\mathbb{R}\ge0\infty` and $`\top` exactly where $`N(\varepsilon) = \top`;
+* {forward}`TauCeti.canonicalDiam` applied to $`f` and $`P`: the diameter $`\sup d(s, t)` of
+  $`T`, valued in $`\mathbb{R}\ge0\infty`;
+* {forward}`TauCeti.entropyIntegral` applied to $`f`, $`P` and $`\delta`: the entropy integral
+  $`\int_0^\delta H(\varepsilon)^{1/2}\,d\varepsilon`, a lower Lebesgue integral valued in
+  $`\mathbb{R}\ge0\infty`.
 
-These quantities have their intended meaning only for second-order fields: `canonicalDist`
-takes the junk value `0` on increments `f s − f t` that are not square integrable, so for other
-fields they can degenerate (for instance the diameter can be `0`, giving `N(ε) = 1` and a zero
-entropy integral).
+These quantities have their intended meaning only for second-order fields:
+{name}`TauCeti.canonicalDist` takes the junk value $`0` on increments $`f s - f t` that are not
+square integrable, so for other fields they can degenerate (for instance the diameter can be $`0`,
+giving $`N(\varepsilon) = 1` and a zero entropy integral).
 
 The entropy integral is the quantity in Dudley's bound on the expected supremum of a centred
 Gaussian field and in the continuity criteria derived from it.
 
 ## Main results
 
-* `TauCeti.canonicalCoveringNumber_antitone`: `N` is antitone.
-* `TauCeti.canonicalCoveringNumber_eq_one`: `N(ε) = 1` for nonempty `T` and `ε ≥ diam T`.
-* `TauCeti.canonicalCoveringNumber_lt_top_of_entropyIntegral_lt_top`: a finite entropy
-  integral up to `diam T / 2` forces `N(ε) < ⊤` for every `ε > 0`; more generally
-  `TauCeti.entropyIntegral_eq_top_of_canonicalCoveringNumber_eq_top`: if `N(ε) = ⊤` for some
-  `ε > 0`, the entropy integral up to every `δ > 0` is `⊤`.
-* `TauCeti.exists_cover_card_eq_canonicalCoveringNumber`: a finite covering number is attained
-  by a cover.
-* `TauCeti.IsSecondOrderField.canonicalDiam_lt_top_of_entropyIntegral_lt_top`: for a
-  second-order field, a finite entropy integral up to `diam T / 2` forces a finite diameter.
-* `TauCeti.entropyIntegral_eq_of_canonicalDiam_le`: the entropy integral does not grow beyond
-  the diameter.
-* `TauCeti.IsSecondOrderField.canonicalCoveringNumber_eq_coveringNumber`: for a second-order
-  field and `ε ≥ 0`, `N(ε)` is Mathlib's `Metric.coveringNumber` of `T` for the canonical
-  pseudometric, so Mathlib's comparisons with packing numbers apply.
-* `TauCeti.exists_card_eq_of_le_canonicalCoveringNumber`: a covering number `N(ε) ≥ n` at a
-  radius `ε ≥ 0` yields `n` points pairwise at canonical distance greater than `ε`.
+* {forward}`TauCeti.canonicalCoveringNumber_antitone`: $`N` is antitone.
+* {forward}`TauCeti.canonicalCoveringNumber_eq_one`: $`N(\varepsilon) = 1` for nonempty $`T` and
+  $`\varepsilon \ge \operatorname{diam} T`.
+* {forward}`TauCeti.canonicalCoveringNumber_lt_top_of_entropyIntegral_lt_top`: a finite entropy
+  integral up to $`\operatorname{diam} T / 2` forces $`N(\varepsilon) < \top` for every
+  $`\varepsilon > 0`; more generally
+  {forward}`TauCeti.entropyIntegral_eq_top_of_canonicalCoveringNumber_eq_top`: if
+  $`N(\varepsilon) = \top` for some $`\varepsilon > 0`, the entropy integral up to every
+  $`\delta > 0` is $`\top`.
+* {forward}`TauCeti.exists_cover_card_eq_canonicalCoveringNumber`: a finite covering number is
+  attained by a cover.
+* {forward}`TauCeti.IsSecondOrderField.canonicalDiam_lt_top_of_entropyIntegral_lt_top`: for a
+  second-order field, a finite entropy integral up to $`\operatorname{diam} T / 2` forces a finite
+  diameter.
+* {forward}`TauCeti.entropyIntegral_eq_of_canonicalDiam_le`: the entropy integral does not grow
+  beyond the diameter.
+* {forward}`TauCeti.IsSecondOrderField.canonicalCoveringNumber_eq_coveringNumber`: for a
+  second-order field and $`\varepsilon \ge 0`, $`N(\varepsilon)` is Mathlib's
+  {name}`Metric.coveringNumber` of $`T` for the canonical pseudometric, so Mathlib's comparisons
+  with packing numbers apply.
+* {forward}`TauCeti.exists_card_eq_of_le_canonicalCoveringNumber`: a covering number
+  $`N(\varepsilon) \ge n` at a radius $`\varepsilon \ge 0` yields $`n` points pairwise at canonical
+  distance greater than $`\varepsilon`.
 
 ## References
 
-* R. J. Adler, J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, Definition 1.3.2
+* R. J. Adler, J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, Definition 1.3.2
   and (1.3.4), pp. 13–14.
 -/
 
@@ -73,9 +87,9 @@ variable {Ω T : Type*} [MeasurableSpace Ω] {f : T → Ω → ℝ} {P : Measure
 
 /-! ### The diameter -/
 
-/-- The diameter `sup_{s, t} d(s, t)` of the index set of a field `f` for its canonical
-pseudometric `d`, in `[0, ∞]`. It is infinite only when `d` is unbounded; increments that are
-not square integrable contribute the junk value `d = 0` rather than `∞`. -/
+/-- The diameter $`\sup_{s, t} d(s, t)` of the index set of a field {lean}`f` for its canonical
+pseudometric $`d`, in $`[0, \infty]`. It is infinite only when $`d` is unbounded; increments that
+are not square integrable contribute the junk value $`d = 0` rather than $`\infty`. -/
 def canonicalDiam (f : T → Ω → ℝ) (P : Measure Ω) : ℝ≥0∞ :=
   ⨆ (s : T) (t : T), ENNReal.ofReal (canonicalDist f P s t)
 
@@ -87,13 +101,14 @@ theorem canonicalDiam_le_iff {r : ℝ≥0∞} :
     canonicalDiam f P ≤ r ↔ ∀ s t, ENNReal.ofReal (canonicalDist f P s t) ≤ r :=
   iSup₂_le_iff
 
-/-- If the canonical diameter is at most `ε ≥ 0`, every canonical distance is at most `ε`. -/
+/-- If the canonical diameter is at most $`\varepsilon \ge 0`, every canonical distance is at most
+{lean}`ε`. -/
 theorem canonicalDist_le_of_canonicalDiam_le {ε : ℝ} (hε : 0 ≤ ε)
     (h : canonicalDiam f P ≤ ENNReal.ofReal ε) (s t : T) : canonicalDist f P s t ≤ ε :=
   (ENNReal.ofReal_le_ofReal_iff hε).mp ((ofReal_canonicalDist_le_canonicalDiam s t).trans h)
 
-/-- For a second-order field, the canonical diameter is Mathlib's `Metric.ediam` of `T` for the
-canonical pseudometric. -/
+/-- For a second-order field, the canonical diameter is Mathlib's {name}`Metric.ediam` of {lean}`T`
+for the canonical pseudometric. -/
 theorem IsSecondOrderField.canonicalDiam_eq_ediam (hf : IsSecondOrderField f P) :
     letI := hf.canonicalPseudoMetricSpace
     canonicalDiam f P = Metric.ediam (univ : Set T) := by
@@ -104,13 +119,13 @@ theorem IsSecondOrderField.canonicalDiam_eq_ediam (hf : IsSecondOrderField f P) 
 
 /-! ### Covering numbers -/
 
-/-- The **covering number** `N(ε)` of the index set of a field `f` for its canonical
-pseudometric `d`: the least number of closed `d`-balls of radius `ε`, centred in `T`, that
-cover `T`, and `⊤` when there is no finite cover. -/
+/-- The *covering number* $`N(\varepsilon)` of the index set of a field {lean}`f` for its canonical
+pseudometric $`d`: the least number of closed $`d`-balls of radius {lean}`ε`, centred in {lean}`T`,
+that cover {lean}`T`, and $`\top` when there is no finite cover. -/
 def canonicalCoveringNumber (f : T → Ω → ℝ) (P : Measure Ω) (ε : ℝ) : ℕ∞ :=
   ⨅ (C : Finset T) (_ : ∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε), (C.card : ℕ∞)
 
-/-- A finite cover by closed balls of radius `ε` bounds the covering number. -/
+/-- A finite cover by closed balls of radius {lean}`ε` bounds the covering number. -/
 theorem canonicalCoveringNumber_le_card {ε : ℝ} {C : Finset T}
     (hC : ∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε) :
     canonicalCoveringNumber f P ε ≤ C.card :=
@@ -121,8 +136,8 @@ theorem le_canonicalCoveringNumber_iff {ε : ℝ} {n : ℕ∞} :
       ∀ C : Finset T, (∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε) → n ≤ C.card :=
   le_iInf₂_iff
 
-/-- The covering number is less than `n` exactly when there is a cover by fewer than `n` closed
-balls of radius `ε`. -/
+/-- The covering number is less than {lean}`n` exactly when there is a cover by fewer than {lean}`n`
+closed balls of radius {lean}`ε`. -/
 theorem canonicalCoveringNumber_lt_iff {ε : ℝ} {n : ℕ∞} :
     canonicalCoveringNumber f P ε < n ↔
       ∃ C : Finset T, (∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε) ∧ (C.card : ℕ∞) < n := by
@@ -134,7 +149,7 @@ theorem canonicalCoveringNumber_lt_top_iff {ε : ℝ} :
       ∃ C : Finset T, ∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε := by
   simp [canonicalCoveringNumber_lt_iff]
 
-/-- The covering number `N` is antitone in the radius. -/
+/-- The covering number $`N` is antitone in the radius. -/
 theorem canonicalCoveringNumber_antitone : Antitone (canonicalCoveringNumber f P) :=
   fun _ _ hεε' ↦ le_canonicalCoveringNumber_iff.mpr fun _ hC ↦
     canonicalCoveringNumber_le_card fun t ↦ (hC t).imp fun _ hc ↦ ⟨hc.1, hc.2.trans hεε'⟩
@@ -145,7 +160,7 @@ theorem canonicalCoveringNumber_of_isEmpty [IsEmpty T] (ε : ℝ) :
   nonpos_iff_eq_zero.mp <| (canonicalCoveringNumber_le_card (C := ∅) isEmptyElim).trans_eq (by simp)
 
 /-- No closed ball of negative radius is nonempty, so the covering number of a nonempty index
-set at a negative radius is `⊤`. -/
+set at a negative radius is $`\top`. -/
 theorem canonicalCoveringNumber_of_neg [Nonempty T] {ε : ℝ} (hε : ε < 0) :
     canonicalCoveringNumber f P ε = ⊤ := by
   rw [← not_lt_top_iff, canonicalCoveringNumber_lt_top_iff]
@@ -159,7 +174,8 @@ theorem one_le_canonicalCoveringNumber [Nonempty T] (ε : ℝ) : 1 ≤ canonical
     obtain ⟨c, hc, -⟩ := hC (Classical.arbitrary T)
     exact_mod_cast Finset.one_le_card.mpr ⟨c, hc⟩
 
-/-- A nonempty index set is covered by a single ball of any radius `ε ≥ diam T`. -/
+/-- A nonempty index set is covered by a single ball of any radius
+$`\varepsilon \ge \operatorname{diam} T`. -/
 theorem canonicalCoveringNumber_eq_one [Nonempty T] {ε : ℝ} (hε : 0 ≤ ε)
     (h : canonicalDiam f P ≤ ENNReal.ofReal ε) : canonicalCoveringNumber f P ε = 1 := by
   obtain t₀ := Classical.arbitrary T
@@ -167,8 +183,8 @@ theorem canonicalCoveringNumber_eq_one [Nonempty T] {ε : ℝ} (hε : 0 ≤ ε)
   simpa using canonicalCoveringNumber_le_card (C := {t₀}) fun t ↦
     ⟨t₀, Finset.mem_singleton_self _, canonicalDist_le_of_canonicalDiam_le hε h t t₀⟩
 
-/-- A finite covering number is attained: if `N(ε) < ⊤`, there is a cover of `T` by exactly
-`N(ε)` closed balls of radius `ε` centred in `T`. -/
+/-- A finite covering number is attained: if $`N(\varepsilon) < \top`, there is a cover of {lean}`T`
+by exactly $`N(\varepsilon)` closed balls of radius {lean}`ε` centred in {lean}`T`. -/
 theorem exists_cover_card_eq_canonicalCoveringNumber {ε : ℝ}
     (h : canonicalCoveringNumber f P ε ≠ ⊤) :
     ∃ C : Finset T, (∀ t, ∃ c ∈ C, canonicalDist f P t c ≤ ε) ∧
@@ -176,8 +192,8 @@ theorem exists_cover_card_eq_canonicalCoveringNumber {ε : ℝ}
   obtain ⟨C, hC, hcard⟩ := canonicalCoveringNumber_lt_iff.mp (ENat.lt_add_one_iff h |>.mpr le_rfl)
   exact ⟨C, hC, le_antisymm (Order.le_of_lt_add_one hcard) (canonicalCoveringNumber_le_card hC)⟩
 
-/-- For a second-order field, if a single ball of radius `ε` covers `T`, the diameter of `T` is
-at most `2ε`. -/
+/-- For a second-order field, if a single ball of radius {lean}`ε` covers {lean}`T`, the diameter of
+{lean}`T` is at most $`2\varepsilon`. -/
 theorem IsSecondOrderField.canonicalDiam_le_of_canonicalCoveringNumber_le_one
     (hf : IsSecondOrderField f P) {ε : ℝ} (h : canonicalCoveringNumber f P ε ≤ 1) :
     canonicalDiam f P ≤ ENNReal.ofReal (2 * ε) := by
@@ -194,8 +210,8 @@ theorem IsSecondOrderField.canonicalDiam_le_of_canonicalCoveringNumber_le_one
 
 /-! ### The square root of the metric entropy -/
 
-/-- The square root of the metric entropy, `H(ε)^{1/2} = (log N(ε))^{1/2}`, with value `⊤`
-when `N(ε) = ⊤`. -/
+/-- The square root of the metric entropy, $`H(\varepsilon)^{1/2} = (\log N(\varepsilon))^{1/2}`,
+with value $`\top` when $`N(\varepsilon) = \top`. -/
 def sqrtEntropy (f : T → Ω → ℝ) (P : Measure Ω) (ε : ℝ) : ℝ≥0∞ :=
   if canonicalCoveringNumber f P ε = ⊤ then ⊤
   else ENNReal.ofReal √(Real.log (canonicalCoveringNumber f P ε).toNat)
@@ -210,8 +226,8 @@ theorem sqrtEntropy_of_ne_top {ε : ℝ} (h : canonicalCoveringNumber f P ε ≠
     sqrtEntropy f P ε = ENNReal.ofReal √(Real.log (canonicalCoveringNumber f P ε).toNat) := by
   simp [sqrtEntropy, h]
 
-/-- A lower bound `n ≤ N(ε)` on the covering number gives the lower bound `(log n)^{1/2}` on
-`H(ε)^{1/2}`. -/
+/-- A lower bound $`n \le N(\varepsilon)` on the covering number gives the lower bound
+$`(\log n)^{1/2}` on $`H(\varepsilon)^{1/2}`. -/
 theorem ofReal_sqrt_log_le_sqrtEntropy {ε : ℝ} {n : ℕ}
     (h : (n : ℕ∞) ≤ canonicalCoveringNumber f P ε) :
     ENNReal.ofReal √(Real.log n) ≤ sqrtEntropy f P ε := by
@@ -225,7 +241,7 @@ theorem ofReal_sqrt_log_le_sqrtEntropy {ε : ℝ} {n : ℕ}
   · simpa using Real.log_natCast_nonneg _
   · exact Real.log_le_log (by exact_mod_cast h0) (by exact_mod_cast hn)
 
-/-- `H^{1/2}` is antitone in the radius. -/
+/-- $`H^{1/2}` is antitone in the radius. -/
 theorem sqrtEntropy_antitone : Antitone (sqrtEntropy f P) := by
   intro ε ε' hεε'
   have hle := canonicalCoveringNumber_antitone (f := f) (P := P) hεε'
@@ -234,7 +250,7 @@ theorem sqrtEntropy_antitone : Antitone (sqrtEntropy f P) := by
   rw [sqrtEntropy_of_ne_top h']
   exact ofReal_sqrt_log_le_sqrtEntropy ((ENat.natCast_toNat h').trans_le hle)
 
-/-- `H(ε)^{1/2} = 0` once `ε ≥ diam T`. -/
+/-- $`H(\varepsilon)^{1/2} = 0` once $`\varepsilon \ge \operatorname{diam} T`. -/
 theorem sqrtEntropy_eq_zero_of_canonicalDiam_le {ε : ℝ} (hε : 0 ≤ ε)
     (h : canonicalDiam f P ≤ ENNReal.ofReal ε) : sqrtEntropy f P ε = 0 := by
   cases isEmpty_or_nonempty T
@@ -243,8 +259,8 @@ theorem sqrtEntropy_eq_zero_of_canonicalDiam_le {ε : ℝ} (hε : 0 ≤ ε)
 
 /-! ### The entropy integral -/
 
-/-- The **entropy integral** `∫_0^δ H(ε)^{1/2} dε` of a field, for `δ ∈ [0, ∞]`, as a lower
-Lebesgue integral. -/
+/-- The *entropy integral* $`\int_0^\delta H(\varepsilon)^{1/2}\,d\varepsilon` of a field, for
+$`\delta \in [0, \infty]`, as a lower Lebesgue integral. -/
 def entropyIntegral (f : T → Ω → ℝ) (P : Measure Ω) (δ : ℝ≥0∞) : ℝ≥0∞ :=
   ∫⁻ ε in {ε : ℝ | 0 < ε ∧ ENNReal.ofReal ε ≤ δ}, sqrtEntropy f P ε
 
@@ -255,8 +271,8 @@ theorem entropyIntegral_def (f : T → Ω → ℝ) (P : Measure Ω) (δ : ℝ≥
 theorem entropyIntegral_mono : Monotone (entropyIntegral f P) :=
   fun _ _ hδ ↦ lintegral_mono_set fun _ hε ↦ ⟨hε.1, hε.2.trans hδ⟩
 
-/-- A lower bound `c ≤ H(ε)^{1/2}` on `(0, b]` gives the lower bound `c b` for the entropy
-integral up to any `δ ≥ b`. -/
+/-- A lower bound $`c \le H(\varepsilon)^{1/2}` on $`(0, b]` gives the lower bound $`c\,b` for the
+entropy integral up to any $`\delta \ge b`. -/
 theorem mul_ofReal_le_entropyIntegral {c : ℝ≥0∞} {b : ℝ} {δ : ℝ≥0∞}
     (hb : ENNReal.ofReal b ≤ δ) (h : ∀ ε ∈ Ioc 0 b, c ≤ sqrtEntropy f P ε) :
     c * ENNReal.ofReal b ≤ entropyIntegral f P δ :=
@@ -266,8 +282,8 @@ theorem mul_ofReal_le_entropyIntegral {c : ℝ≥0∞} {b : ℝ} {δ : ℝ≥0�
     _ ≤ entropyIntegral f P δ :=
         lintegral_mono_set fun _ hε ↦ ⟨hε.1, (ENNReal.ofReal_le_ofReal hε.2).trans hb⟩
 
-/-- The entropy integral does not grow beyond the diameter: `H(ε)^{1/2} = 0` for
-`ε ≥ diam T`. -/
+/-- The entropy integral does not grow beyond the diameter: $`H(\varepsilon)^{1/2} = 0` for
+$`\varepsilon \ge \operatorname{diam} T`. -/
 theorem entropyIntegral_eq_of_canonicalDiam_le {δ : ℝ≥0∞} (h : canonicalDiam f P ≤ δ) :
     entropyIntegral f P δ = entropyIntegral f P (canonicalDiam f P) := by
   have hS (δ : ℝ≥0∞) : MeasurableSet {ε : ℝ | 0 < ε ∧ ENNReal.ofReal ε ≤ δ} :=
@@ -285,8 +301,9 @@ theorem entropyIntegral_eq_of_canonicalDiam_le {δ : ℝ≥0∞} (h : canonicalD
       h₂ ⟨h₁.1, h₁.2.trans h⟩
     rw [indicator_of_notMem h₂, indicator_of_notMem h₁]
 
-/-- An infinite covering number at some radius `ε > 0` makes the entropy integral up to every
-`δ > 0` infinite: `N = ⊤`, hence `H^{1/2} = ⊤`, on the interval `(0, min ε δ]`. -/
+/-- An infinite covering number at some radius $`\varepsilon > 0` makes the entropy integral up to
+every $`\delta > 0` infinite: $`N = \top`, hence $`H^{1/2} = \top`, on the interval
+$`(0, \min \varepsilon \delta]`. -/
 theorem entropyIntegral_eq_top_of_canonicalCoveringNumber_eq_top {δ : ℝ≥0∞} (hδ : δ ≠ 0)
     {ε : ℝ} (hε : 0 < ε) (htop : canonicalCoveringNumber f P ε = ⊤) :
     entropyIntegral f P δ = ⊤ := by
@@ -299,8 +316,8 @@ theorem entropyIntegral_eq_top_of_canonicalCoveringNumber_eq_top {δ : ℝ≥0�
   rw [ENNReal.top_mul (ENNReal.ofReal_pos.mpr hb).ne'] at hle
   exact top_unique hle
 
-/-- A finite entropy integral up to `diam T / 2` forces finite covering numbers at every
-positive radius. -/
+/-- A finite entropy integral up to $`\operatorname{diam} T / 2` forces finite covering numbers at
+every positive radius. -/
 theorem canonicalCoveringNumber_lt_top_of_entropyIntegral_lt_top
     (h : entropyIntegral f P (canonicalDiam f P / 2) < ⊤) {ε : ℝ} (hε : 0 < ε) :
     canonicalCoveringNumber f P ε < ⊤ := by
@@ -312,9 +329,9 @@ theorem canonicalCoveringNumber_lt_top_of_entropyIntegral_lt_top
   exact lt_top_iff_ne_top.mpr fun htop ↦ h.ne
     (entropyIntegral_eq_top_of_canonicalCoveringNumber_eq_top (ENNReal.half_pos h0).ne' hε htop)
 
-/-- For a second-order field, a finite entropy integral up to `diam T / 2` forces a finite
-diameter: if `diam T = ∞`, no single ball covers `T`, so `H^{1/2} ≥ (log 2)^{1/2}` on
-`(0, ∞)`. -/
+/-- For a second-order field, a finite entropy integral up to $`\operatorname{diam} T / 2` forces a
+finite diameter: if $`\operatorname{diam} T = \infty`, no single ball covers {lean}`T`, so
+$`H^{1/2} \ge (\log 2)^{1/2}` on $`(0, \infty)`. -/
 theorem IsSecondOrderField.canonicalDiam_lt_top_of_entropyIntegral_lt_top
     (hf : IsSecondOrderField f P) (h : entropyIntegral f P (canonicalDiam f P / 2) < ⊤) :
     canonicalDiam f P < ⊤ := by
@@ -333,8 +350,8 @@ theorem IsSecondOrderField.canonicalDiam_lt_top_of_entropyIntegral_lt_top
         rw [← ENNReal.ofReal_mul hlog.le, mul_div_cancel₀ _ hlog.ne', ENNReal.ofReal_coe_nnreal]
     _ ≤ entropyIntegral f P ⊤ := mul_ofReal_le_entropyIntegral le_top fun ε _ ↦ hH ε
 
-/-- For a second-order field and `ε ≥ 0`, the covering number `N(ε)` is Mathlib's
-`Metric.coveringNumber` of `T` for the canonical pseudometric. -/
+/-- For a second-order field and $`\varepsilon \ge 0`, the covering number $`N(\varepsilon)` is
+Mathlib's {name}`Metric.coveringNumber` of {lean}`T` for the canonical pseudometric. -/
 theorem IsSecondOrderField.canonicalCoveringNumber_eq_coveringNumber
     (hf : IsSecondOrderField f P) {ε : ℝ} (hε : 0 ≤ ε) :
     letI := hf.canonicalPseudoMetricSpace
@@ -356,10 +373,11 @@ theorem IsSecondOrderField.canonicalCoveringNumber_eq_coveringNumber
       ⟨c, hc, (key t c).mpr htc⟩
     simpa using hcov.coveringNumber_le_encard (subset_univ _)
 
-/-- A covering number `N(ε) ≥ n` at a radius `ε ≥ 0` yields `n` points of `T` at canonical
-distance greater than `ε` from each other: a set of fewer than `N(ε)` points is not an
-`ε`-cover, so some point is farther than `ε` from all of them. The hypothesis `ε ≥ 0` is needed:
-for `ε < 0` and nonempty `T` the covering number is `⊤`, even for a single point. -/
+/-- A covering number $`N(\varepsilon) \ge n` at a radius $`\varepsilon \ge 0` yields {lean}`n`
+points of {lean}`T` at canonical distance greater than {lean}`ε` from each other: a set of fewer
+than $`N(\varepsilon)` points is not an {lean}`ε`-cover, so some point is farther than {lean}`ε`
+from all of them. The hypothesis $`\varepsilon \ge 0` is needed: for $`\varepsilon < 0` and nonempty
+{lean}`T` the covering number is $`\top`, even for a single point. -/
 theorem exists_card_eq_of_le_canonicalCoveringNumber {ε : ℝ} (hε : 0 ≤ ε) {n : ℕ}
     (h : (n : ℕ∞) ≤ canonicalCoveringNumber f P ε) :
     ∃ F : Finset T, F.card = n ∧ ∀ s ∈ F, ∀ t ∈ F, s ≠ t → ε < canonicalDist f P s t := by

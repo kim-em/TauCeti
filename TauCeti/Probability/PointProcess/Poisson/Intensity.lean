@@ -10,38 +10,47 @@ public import TauCeti.Probability.RandomMeasure.Intensity
 public import Mathlib.MeasureTheory.Integral.Bochner.Basic
 
 import TauCeti.Probability.Distributions.Poisson.SizeBias
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The intensity measure of a Poisson random measure
 
-The parameter `Λ` of a Poisson random measure `N` is its intensity measure: the mean count
-`𝔼 N(B)` of every measurable set `B` is `Λ(B)`. No finiteness assumption on `Λ` is needed: on a
-set of finite intensity the count is Poisson with mean `Λ(B)`, and on a set of infinite intensity
-the count is almost surely infinite. For `f` integrable against `Λ`, the integral
-`ω ↦ ∫ f d(N ω)` is integrable with mean `∫ f dΛ`.
+The parameter $`\Lambda` of a Poisson random measure $`N` is its intensity measure: the mean count
+$`\mathbb{E} N(B)` of every measurable set $`B` is $`\Lambda(B)`. No finiteness assumption on
+$`\Lambda` is needed: on a set of finite intensity the count is Poisson with mean $`\Lambda(B)`, and
+on a set of infinite intensity the count is almost surely infinite. For $`f` integrable against
+$`\Lambda`, the integral $`\omega \mapsto \int f \, d(N(\omega))` is integrable with mean
+$`\int f \, d\Lambda`.
 
 ## Main results
 
-* `TauCeti.Probability.IsPoissonRandomMeasure.lintegral_apply`: `∫⁻ ω, N ω B ∂P = Λ B` for
-  measurable `B`.
-* `TauCeti.Probability.IsPoissonRandomMeasure.intensity_eq`: `intensity P N = Λ`.
-* `TauCeti.Probability.IsPoissonRandomMeasure.integrable_integral`: `ω ↦ ∫ f d(N ω)` is
-  integrable for `f` integrable against `Λ`.
-* `TauCeti.Probability.IsPoissonRandomMeasure.integral_integral`: Campbell's formula
-  `𝔼 ∫ f dN = ∫ f dΛ` for `f` integrable against `Λ`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.lintegral_apply`:
+  $`\int^{-} N(\omega)(B) \, dP(\omega) = \Lambda(B)` for measurable $`B`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.intensity_eq`:
+  $`\operatorname{intensity}(P, N) = \Lambda`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.integrable_integral`:
+  $`\omega \mapsto \int f \, d(N(\omega))` is integrable for $`f` integrable against $`\Lambda`.
+* {forward}`TauCeti.Probability.IsPoissonRandomMeasure.integral_integral`: Campbell's formula
+  $`\mathbb{E} \int f \, dN = \int f \, d\Lambda` for $`f` integrable against $`\Lambda`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Chapter 3 and Proposition 2.7.
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, manuscript, 2024, Definition 2.1.1, p. 29.
-* The real-valued case of `IsPoissonRandomMeasure.integrable_integral` and
-  `IsPoissonRandomMeasure.integral_integral`, with a measurability hypothesis, is formalized as
-  `integrable_integral` and `integral_integral_eq` in PaperLib, file
-  `PaperLib/Probability/StochasticGeometry/CampbellMecke/Basic.lean` of
-  `google-deepmind/formal-papers` at commit `73c76b4ba5589d4214cc55baeacc7d3984d29c86`, released
-  under the Apache 2.0 license.
+* The real-valued case of
+  {forward (full := TauCeti.Probability.IsPoissonRandomMeasure.integrable_integral)}`IsPoissonRandomMeasure.integrable_integral`
+  and
+  {forward (full := TauCeti.Probability.IsPoissonRandomMeasure.integral_integral)}`IsPoissonRandomMeasure.integral_integral`,
+  with a measurability hypothesis, is formalized as
+  {forward (full := TauCeti.Probability.IsPoissonRandomMeasure.integrable_integral)}`integrable_integral`
+  and the source's corresponding mean-identity lemma in PaperLib, file
+  [PaperLib/Probability/StochasticGeometry/CampbellMecke/Basic.lean](https://github.com/google-deepmind/formal-papers/blob/73c76b4ba5589d4214cc55baeacc7d3984d29c86/PaperLib/Probability/StochasticGeometry/CampbellMecke/Basic.lean)
+  of [google-deepmind/formal-papers](https://github.com/google-deepmind/formal-papers) at commit
+  73c76b4ba5589d4214cc55baeacc7d3984d29c86, released under the Apache 2.0 license.
 -/
 
 public section
@@ -54,8 +63,8 @@ namespace TauCeti.Probability
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X]
   {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X}
 
-/-- The mean count of a Poisson random measure on a measurable set is the intensity of the set,
-as an identity in `ℝ≥0∞`: both sides are infinite on a set of infinite intensity. -/
+/-- The mean count of a Poisson random measure on a measurable set is the intensity of the set, as
+an identity in $`\mathbb{R}\ge0\infty`: both sides are infinite on a set of infinite intensity. -/
 theorem IsPoissonRandomMeasure.lintegral_apply (h : IsPoissonRandomMeasure P N Λ) {B : Set X}
     (hB : MeasurableSet B) : ∫⁻ ω, N ω B ∂P = Λ B := by
   rcases eq_top_or_lt_top (Λ B) with hΛ | hΛ
@@ -79,15 +88,17 @@ section Integral
 
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- For `f` integrable against the intensity `Λ` of a Poisson random measure `N`, the integral
-`ω ↦ ∫ f d(N ω)` is integrable. No σ-finiteness of `Λ` is needed. -/
+/-- For {lean}`f` integrable against the intensity {lean}`Λ` of a Poisson random measure {lean}`N`,
+the integral $`\omega \mapsto \int f \, d(N(\omega))` is integrable. No σ-finiteness of {lean}`Λ` is
+needed. -/
 theorem IsPoissonRandomMeasure.integrable_integral (h : IsPoissonRandomMeasure P N Λ)
     {f : X → E} (hf : Integrable f Λ) : Integrable (fun ω ↦ ∫ x, f x ∂N ω) P := by
   rw [← h.intensity_eq] at hf
   exact Measure.integrable_integral_intensity h.measurable.aemeasurable hf
 
-/-- **Campbell's formula** for the mean: for `f` integrable against the intensity `Λ` of a Poisson
-random measure `N`, `𝔼 ∫ f dN = ∫ f dΛ`. No σ-finiteness of `Λ` is needed. -/
+/-- *Campbell's formula* for the mean: for {lean}`f` integrable against the intensity {lean}`Λ` of a
+Poisson random measure {lean}`N`, $`\mathbb{E} \int f \, dN = \int f \, d\Lambda`. No σ-finiteness
+of {lean}`Λ` is needed. -/
 theorem IsPoissonRandomMeasure.integral_integral (h : IsPoissonRandomMeasure P N Λ)
     {f : X → E} (hf : Integrable f Λ) : ∫ ω, ∫ x, f x ∂N ω ∂P = ∫ x, f x ∂Λ := by
   rw [← h.intensity_eq] at hf ⊢

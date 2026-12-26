@@ -12,18 +12,20 @@ import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import Mathlib.Analysis.SpecialFunctions.Log.Basic
 import TauCeti.Probability.Moments.SubGaussian.SubExponential
 
+set_option doc.verso true
+
 /-!
 # Entrywise concentration of sample covariances
 
 For independent observations with a common second-moment matrix and sub-Gaussian coordinates,
 each sample covariance entry has a Bernstein tail. A finite union bound gives simultaneous
-control of all entries at scale `√(log p / n)`. Independence is required across observations.
+control of all entries at scale $`\sqrt{\log p / n}`. Independence is required across observations.
 The coordinates of each observation may be dependent.
 
 ## References
 
-* M. J. Wainwright, *High-Dimensional Statistics* (2019), Lemma 6.26, p. 183.
-* R. Vershynin, *High-Dimensional Probability* (2018), Lemma 2.7.7 and Theorem 2.8.1.
+* M. J. Wainwright, _High-Dimensional Statistics_ (2019), Lemma 6.26, p. 183.
+* R. Vershynin, _High-Dimensional Probability_ (2018), Lemma 2.7.7 and Theorem 2.8.1.
 -/
 
 public section

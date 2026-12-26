@@ -9,11 +9,13 @@ public import TauCeti.Probability.Independence.Sign
 public import TauCeti.Probability.RandomSums.Symmetry
 public import TauCeti.Probability.IndependentSeries.Reflection
 
+set_option doc.verso true
+
 /-!
 # Deleting terms from independent symmetric sums
 
 Deleting sign-symmetric terms from a finite independent sum cannot increase its
-extended `Lᵖ` norm for `1 ≤ p ≤ ∞`. The retained terms may have arbitrary laws.
+extended $`L^p` norm for $`1 \le p \le \infty`. The retained terms may have arbitrary laws.
 No moment assumption is needed. For an independent sign-symmetric series whose
 partial sums converge in measure to a specified random vector, every finite
 subsum is bounded by the norm of that limit, and their supremum equals its norm.
@@ -21,11 +23,11 @@ The upper bound needs only convergence in measure against each continuous linear
 functional. This also applies to complex spaces through their real scalar action.
 
 These estimates control finite truncations of convergent random series without
-assuming convergence in `Lᵖ`, or completeness or separability of the target space.
+assuming convergence in $`L^p`, or completeness or separability of the target space.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 5–10, and proof of Theorem 6.4.5.
 -/
 
@@ -42,7 +44,7 @@ variable {Ω ι E : Type*} [MeasurableSpace Ω]
   {μ : Measure Ω} {p : ℝ≥0∞}
 
 /-- Deleting sign-symmetric terms from a finite independent sum cannot increase its
-extended `Lᵖ` norm for `1 ≤ p ≤ ∞`, even when the larger sum has infinite norm.
+extended $`L^p` norm for $`1 \le p \le \infty`, even when the larger sum has infinite norm.
 The retained terms may have arbitrary laws. -/
 theorem eLpNorm_finsetSum_le_of_subset {Z : ι → Ω → E} {s t : Finset ι}
     (hi : iIndepFun (t.restrict Z) μ)
@@ -82,7 +84,7 @@ theorem eLpNorm_finsetSum_le_of_subset {Z : ι → Ω → E} {s t : Finset ι}
       norm_num [Real.eNorm_eq_ofReal, ENNReal.ofReal_div_of_pos, ← mul_assoc,
         ENNReal.inv_mul_cancel]
 
-/-- Every finite subsum of an independent symmetric series is bounded in `Lᵖ` by a
+/-- Every finite subsum of an independent symmetric series is bounded in $`L^p` by a
 prescribed weak scalar limit. Scalar convergence is in measure separately for every
 continuous real linear functional; no moment assumption is imposed on the limit. -/
 theorem eLpNorm_finsetSum_le_of_tendstoInMeasure_dual {Z : ℕ → Ω → E}
@@ -119,7 +121,7 @@ theorem eLpNorm_finsetSum_le_of_tendstoInMeasure_dual {Z : ℕ → Ω → E}
 
 /-- The norm of a limit in measure of an independent symmetric series equals the
 supremum of the norms of all its finite subsums, including at the exponent infinity.
-In particular, convergence in `Lᵖ` is not needed for this identity. -/
+In particular, convergence in $`L^p` is not needed for this identity. -/
 theorem eLpNorm_eq_iSup_finsetSum_of_tendstoInMeasure {Z : ℕ → Ω → E}
     (hi : iIndepFun Z μ) (hZ : ∀ i, AEStronglyMeasurable (Z i) μ)
     (hs : ∀ i, (μ.map (Z i)).IsNegInvariant)

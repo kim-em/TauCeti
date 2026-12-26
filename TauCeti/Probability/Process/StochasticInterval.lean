@@ -9,25 +9,27 @@ public import Mathlib.Probability.Process.Predictable
 public import Mathlib.Probability.Process.Stopping
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Basic
 
+set_option doc.verso true
+
 /-!
 # Predictable stochastic intervals
 
-For stopping times `σ` and `τ` on a raw filtration, the stochastic intervals `(σ,τ]`
-and `[0,τ]` are predictable. An event known at `σ` can also be imposed on `(σ,τ]`.
-Consequently, cutting a predictable integrand off at a stopping time preserves
-predictability. No right continuity or completeness of the filtration is needed.
-On any linearly ordered time index, half-open stochastic intervals `[σ, τ)` (and their
-restrictions to an event) equal differences of closed stochastic rays `[σ, ∞) \ [τ, ∞)`.
+For stopping times $`\sigma` and $`\tau` on a raw filtration, the stochastic intervals
+$`(\sigma,\tau]` and $`[0,\tau]` are predictable. An event known at $`\sigma` can also be imposed on
+$`(\sigma,\tau]`. Consequently, cutting a predictable integrand off at a stopping time preserves
+predictability. No right continuity or completeness of the filtration is needed. On any linearly
+ordered time index, half-open stochastic intervals $`[\sigma, \tau)` (and their restrictions to an
+event) equal differences of closed stochastic rays $`[\sigma, \infty) \setminus [\tau, \infty)`.
 
-The lower integral of a nonnegative integrand cut off at `τ` is the stopped cumulative
+The lower integral of a nonnegative integrand cut off at $`\tau` is the stopped cumulative
 integral. This pathwise identity includes infinite energies and infinite stopping times;
-taking `f s ω = ‖H s ω‖ₑ ^ 2` identifies the square energy of the cutoff integrand
+taking $`f(s, \omega) = \|H(s, \omega)\|_e^2` identifies the square energy of the cutoff integrand
 with the stopped square energy. In particular, it does not replace an infinite energy
 by the fallback value of a Bochner integral.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §2 and Chapter 3, §2.
 -/
 
@@ -43,7 +45,8 @@ variable {Ω ι : Type*} {m : MeasurableSpace Ω}
   [SecondCountableTopology ι]
   {ℱ : Filtration ι m} {σ τ : Ω → WithTop ι}
 
-/-- The part of the stochastic ray `(σ,∞)` lying over an event known at `σ` is predictable. -/
+/-- The part of the stochastic ray $`(\sigma,\infty)` lying over an event known at {lean}`σ` is
+predictable. -/
 theorem IsStoppingTime.measurableSet_predictable_lt_inter (hσ : IsStoppingTime ℱ σ)
     {A : Set Ω} (hA : MeasurableSet[hσ.measurableSpace] A) :
     MeasurableSet[ℱ.predictable] {p : ι × Ω | σ p.2 < p.1 ∧ p.2 ∈ A} := by
@@ -71,24 +74,25 @@ theorem IsStoppingTime.measurableSet_predictable_lt_inter (hσ : IsStoppingTime 
   exact MeasurableSet.biUnion hSc fun q _ ↦
     measurableSet_predictable_Ioi_prod (((hσ.measurableSet A).mp hA).2 q)
 
-/-- The stochastic ray `(τ,∞)` is predictable, even when `τ` is not a predictable time. -/
+/-- The stochastic ray $`(\tau,\infty)` is predictable, even when {lean}`τ` is not a predictable
+time. -/
 theorem IsStoppingTime.measurableSet_predictable_lt (hτ : IsStoppingTime ℱ τ) :
     MeasurableSet[ℱ.predictable] {p : ι × Ω | τ p.2 < p.1} := by
   simpa using hτ.measurableSet_predictable_lt_inter (A := univ) MeasurableSet.univ
 
-/-- The stochastic interval `[0,τ]` is predictable, including its time-zero section. -/
+/-- The stochastic interval $`[0,\tau]` is predictable, including its time-zero section. -/
 theorem IsStoppingTime.measurableSet_predictable_ge (hτ : IsStoppingTime ℱ τ) :
     MeasurableSet[ℱ.predictable] {p : ι × Ω | (p.1 : WithTop ι) ≤ τ p.2} := by
   simpa only [compl_ofPred, not_lt] using hτ.measurableSet_predictable_lt.compl
 
-/-- The stochastic interval `(σ,τ]` is predictable. No ordering between the two times
-is assumed; the interval is empty on paths where `τ ≤ σ`. -/
+/-- The stochastic interval $`(\sigma,\tau]` is predictable. No ordering between the two times
+is assumed; the interval is empty on paths where $`\tau \le \sigma`. -/
 theorem IsStoppingTime.measurableSet_predictable_Ioc (hσ : IsStoppingTime ℱ σ)
     (hτ : IsStoppingTime ℱ τ) :
     MeasurableSet[ℱ.predictable] {p : ι × Ω | σ p.2 < p.1 ∧ (p.1 : WithTop ι) ≤ τ p.2} :=
   hσ.measurableSet_predictable_lt.inter hτ.measurableSet_predictable_ge
 
-/-- An event known at the left stopping time can be imposed on `(σ,τ]` while retaining
+/-- An event known at the left stopping time can be imposed on $`(\sigma,\tau]` while retaining
 predictable measurability. -/
 theorem IsStoppingTime.measurableSet_predictable_Ioc_inter (hσ : IsStoppingTime ℱ σ)
     (hτ : IsStoppingTime ℱ τ) {A : Set Ω} (hA : MeasurableSet[hσ.measurableSpace] A) :
@@ -110,7 +114,7 @@ theorem IsStronglyPredictable.ite_le (hH : IsStronglyPredictable ℱ H)
   classical
   exact StronglyMeasurable.ite hτ.measurableSet_predictable_ge hH stronglyMeasurable_const
 
-/-- Restricting a predictable integrand to a stochastic interval `(σ,τ]` preserves
+/-- Restricting a predictable integrand to a stochastic interval $`(\sigma,\tau]` preserves
 predictability. The left endpoint is excluded and the right endpoint is included. -/
 theorem IsStronglyPredictable.ite_Ioc (hH : IsStronglyPredictable ℱ H)
     (hσ : IsStoppingTime ℱ σ) (hτ : IsStoppingTime ℱ τ) :
@@ -155,8 +159,9 @@ end TauCeti
 
 namespace TauCeti
 
-/-- A half-open stochastic interval `[σ, τ)` restricted to an event `A` is the difference of the
-closed stochastic ray `[σ, ∞)` restricted to `A` and the closed stochastic ray `[τ, ∞)`. -/
+/-- A half-open stochastic interval $`[\sigma, \tau)` restricted to an event {lean}`A` is the
+difference of the closed stochastic ray $`[\sigma, \infty)` restricted to {lean}`A` and the closed
+stochastic ray $`[\tau, \infty)`. -/
 theorem stochasticIco_inter_eq_sdiff {ι Ω : Type*} [LinearOrder ι]
     (σ τ : Ω → WithTop ι) (A : Set Ω) :
     {p : ι × Ω | σ p.2 ≤ p.1 ∧ (p.1 : WithTop ι) < τ p.2 ∧ p.2 ∈ A} =
@@ -165,8 +170,8 @@ theorem stochasticIco_inter_eq_sdiff {ι Ω : Type*} [LinearOrder ι]
   simp only [mem_ofPred_eq, mem_sdiff, not_le]
   tauto
 
-/-- A half-open stochastic interval `[σ, τ)` is the difference of the closed stochastic rays
-`[σ, ∞)` and `[τ, ∞)`. -/
+/-- A half-open stochastic interval $`[\sigma, \tau)` is the difference of the closed stochastic
+rays $`[\sigma, \infty)` and $`[\tau, \infty)`. -/
 theorem stochasticIco_eq_sdiff {ι Ω : Type*} [LinearOrder ι]
     (σ τ : Ω → WithTop ι) :
     {p : ι × Ω | σ p.2 ≤ p.1 ∧ (p.1 : WithTop ι) < τ p.2} =

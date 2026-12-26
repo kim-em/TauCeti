@@ -17,21 +17,23 @@ import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 
+set_option doc.verso true
+
 /-!
 # The shifted singular-value resolvent on the imaginary axis
 
-For a shift of modulus `r`, the limiting transform of the Hermitian dilation at `iη`
-has imaginary part `u > 0` satisfying `u = (η + u) / ((η + u)^2 + r^2)`.
+For a shift of modulus $`r`, the limiting transform of the Hermitian dilation at $`i\eta`
+has imaginary part $`u > 0` satisfying $`u = (\eta + u) / ((\eta + u)^2 + r^2)`.
 Solving this scalar equation on the nonnegative half-line gives a residual bound that turns
 approximate resolvent identities into convergence at each positive height. The solution's
 normalization at infinity gives tightness, so convergence on the imaginary axis then yields
 weak convergence by analytic uniqueness of the resolvent transform.
-At the boundary the solution tends to `√(1 - r^2)`, with the square root taken to be zero
-when `r^2 ≥ 1`.
+At the boundary the solution tends to $`\sqrt{1 - r^2}`, with the square root taken to be zero
+when $`r^2 \ge 1`.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89,
   Corollary 4.10 and §4.6.
 -/
 
@@ -45,7 +47,7 @@ open scoped Topology
 namespace TauCeti
 
 /-- The left side of the shifted equation after multiplying by its denominator and
-dividing by the positive factor `η + u`. -/
+dividing by the positive factor $`\eta + u`. -/
 private def shiftedResolventEquation (r η u : ℝ) : ℝ :=
   u * (η + u) + r ^ 2 * (u / (η + u))
 
@@ -77,9 +79,9 @@ private theorem exists_shiftedResolventEquation_eq_one (r : ℝ) {η : ℝ} (hη
     have : 0 ≤ r ^ 2 * (1 / (η + 1)) := by positivity
     linarith
 
-/-- Imaginary part of the shifted singular-value resolvent at height `η > 0`.
-At nonpositive heights use its limiting value at zero. The parameter `r` is the modulus
-of the shift, and only `r^2` enters the equation. -/
+/-- Imaginary part of the shifted singular-value resolvent at height $`\eta > 0`.
+At nonpositive heights use its limiting value at zero. The parameter {lean}`r` is the modulus
+of the shift, and only $`r^2` enters the equation. -/
 def shiftedSingularValueResolventIm (r η : ℝ) : ℝ :=
   if hη : 0 < η then (exists_shiftedResolventEquation_eq_one r hη).choose
   else √(1 - r ^ 2)
@@ -172,7 +174,7 @@ private theorem mul_abs_sub_le_abs_shiftedResolventEquation_sub (r η : ℝ) {u 
   · exact (mul_nonpos_of_nonpos_of_nonneg hη.le (abs_nonneg _)).trans (abs_nonneg _)
 
 /-- The deviation from the solution is bounded by the absolute residual of the cubic equation
-`v * ((η + v)^2 + r^2) = η + v`, divided by the squared height. -/
+$`v \cdot ((\eta + v)^2 + r^2) = \eta + v`, divided by the squared height. -/
 theorem abs_sub_shiftedSingularValueResolventIm_le (r : ℝ) {η v : ℝ}
     (hη : 0 < η) (hv : 0 ≤ v) :
     |v - shiftedSingularValueResolventIm r η| ≤
@@ -246,8 +248,8 @@ theorem tendsto_mul_shiftedSingularValueResolventIm (r : ℝ) :
   field_simp [hη.ne']
   linear_combination -shiftedSingularValueResolventIm_mul_sub r hη.le
 
-/-- Probability laws whose resolvent transforms converge at each point `iη`, `η > 0`, of the
-imaginary axis to `i` times the shifted singular-value solution have a weak limit, whose transform
+/-- Probability laws whose resolvent transforms converge at each point $`i\eta`, $`\eta > 0`, of the
+imaginary axis to $`i` times the shifted singular-value solution have a weak limit, whose transform
 on the positive imaginary axis is this solution. The normalized solution at infinity supplies
 tightness. -/
 theorem exists_tendsto_of_tendsto_resolventTransform_mul_I (r : ℝ)
@@ -354,7 +356,7 @@ private theorem shiftedSingularValueResolventIm_le_sqrt_add (r : ℝ) {η ε : �
   linarith
 
 /-- As the height decreases to zero, the positive solution converges to the square root
-of `1 - r^2` inside the unit disc and to zero on and outside its boundary. -/
+of $`1 - r^2` inside the unit disc and to zero on and outside its boundary. -/
 theorem tendsto_shiftedSingularValueResolventIm_nhdsGT_zero (r : ℝ) :
     Tendsto (shiftedSingularValueResolventIm r) (𝓝[>] 0) (𝓝 (√(1 - r ^ 2))) := by
   refine Metric.tendsto_nhds.2 fun ε hε ↦ ?_

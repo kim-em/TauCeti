@@ -10,14 +10,16 @@ public import Mathlib.Analysis.Asymptotics.Lemmas
 public import Mathlib.Analysis.SpecificLimits.Basic
 public import Mathlib.Order.Interval.Set.Union
 
+set_option doc.verso true
+
 /-!
 # Excluding multiple jumps from microscopic increment probabilities
 
 For a nondecreasing natural-valued process with stationary increment laws,
-`P(N h - N 0 ≥ 2) = o(h)` implies, on one event of full measure, that no positive
+$`P(N h - N 0 \ge 2) = o(h)` implies, on one event of full measure, that no positive
 time has a jump from the left of size two or more. The conclusion is expressed without choosing left
-limits: at each `t > 0` some `s < t` satisfies `N t ≤ N s + 1`. Monotonicity then
-gives the same bound for every time between `s` and `t`.
+limits: at each $`t > 0` some $`s < t` satisfies $`N t \le N s + 1`. Monotonicity then
+gives the same bound for every time between $`s` and $`t`.
 
 Neither independence nor right continuity is needed for this implication. In
 particular, it applies directly to the simplicity part of the microscopic
@@ -32,7 +34,7 @@ uncountable union of jump events is assumed.
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025,
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025,
   §9.5, microscopic characterization of the Poisson process.
 -/
 
@@ -97,9 +99,9 @@ private theorem tendsto_mesh_multiple_probability
     field_simp [ne_of_gt (NNReal.coe_pos.mpr hb)]
   · simp
 
-/-- Stationary increments and `P(N h - N 0 ≥ 2) = o(h)` exclude all multiple jumps
+/-- Stationary increments and $`P(N h - N 0 \ge 2) = o(h)` exclude all multiple jumps
 from the left at positive times, simultaneously almost surely. The existential bound expresses
-that the jump from the left at `t` is at most one, without requiring left limits
+that the jump from the left at $`t` is at most one, without requiring left limits
 as additional data. Neither independence nor right continuity is assumed, and the
 initial count is unrestricted. -/
 theorem ae_count_le_add_one_of_small_time

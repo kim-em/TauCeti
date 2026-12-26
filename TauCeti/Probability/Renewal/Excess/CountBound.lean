@@ -7,21 +7,23 @@ module
 
 public import TauCeti.Probability.Renewal.Excess.Basic
 
+set_option doc.verso true
+
 /-!
 # Bounding excess life by renewal increments
 
-On a nonexplosive path, the excess at time `t` is at most `x` exactly when the count
-increases between `t` and `t + x`. The increment counts arrivals in `(t, t + x]`, so
-arrivals exactly at the upper endpoint are included, whereas arrivals at `t` are not.
+On a nonexplosive path, the excess at time $`t` is at most $`x` exactly when the count
+increases between $`t` and $`t + x`. The increment counts arrivals in $`(t, t + x]`, so
+arrivals exactly at the upper endpoint are included, whereas arrivals at $`t` are not.
 This remains valid when several arrivals coincide and when there are arrivals at zero.
 
-Taking expectations bounds the excess distribution function by `m(t + x) - m(t)`.
+Taking expectations bounds the excess distribution function by $`m(t + x) - m(t)`.
 Thus vanishing renewal increments imply that the excess escapes every bounded interval;
 no finite-mean assumption is needed for this bound.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -34,8 +36,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {T : ℕ → Ω → ℝ≥0}
 
-/-- The next arrival is within `x` of `t` exactly when the count increases by time `t + x`.
-This includes an arrival exactly at `t + x`, even in the presence of zero increments. -/
+/-- The next arrival is within {lean}`x` of {lean}`t` exactly when the count increases by time
+$`t + x`. This includes an arrival exactly at $`t + x`, even in the presence of zero increments. -/
 lemma renewalExcess_le_iff_renewalCountNat_lt {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) {t x : ℝ≥0} :
     renewalExcess T t ω ≤ x ↔ renewalCountNat T t ω < renewalCountNat T (t + x) ω := by
@@ -44,9 +46,9 @@ lemma renewalExcess_le_iff_renewalCountNat_lt {ω : Ω}
 
 variable [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- For an almost surely nonexplosive process, the measure of `{renewalExcess T t ≤ x}` plus the
-extended expected count at time `t` is bounded by the extended expected count at `t + x`. Neither
-finiteness of `P`, independence, nor identical distribution is required. -/
+/-- For an almost surely nonexplosive process, the measure of {lean}`{ω | renewalExcess T t ω ≤ x}`
+plus the extended expected count at time {lean}`t` is bounded by the extended expected count at
+$`t + x`. Neither finiteness of {lean}`P`, independence, nor identical distribution is required. -/
 theorem measure_renewalExcess_le_add_lintegral_renewalCount_le {t x : ℝ≥0}
     (hnull : NullMeasurableSet {ω | renewalExcess T t ω ≤ x} P)
     (hne : ∀ᵐ ω ∂P, Tendsto (fun n ↦ arrival T n ω) atTop atTop) :
@@ -65,10 +67,10 @@ theorem measure_renewalExcess_le_add_lintegral_renewalCount_le {t x : ℝ≥0}
   · simp only [Set.indicator_apply, Set.mem_ofPred_eq, hx, ↓reduceIte, zero_add]
     exact_mod_cast monotone_renewalCountNat T ω le_self_add
 
-/-- For an almost surely nonexplosive process with integrable counts at both endpoints,
-the measure of the event of an excess at most `x` is bounded by the integral of the count increment.
-Independence, identical distribution, strict increment measurability, and finiteness of `P` are not
-required. -/
+/-- For an almost surely nonexplosive process with integrable counts at both endpoints, the measure
+of the event of an excess at most {lean}`x` is bounded by the integral of the count increment.
+Independence, identical distribution, strict increment measurability, and finiteness of {lean}`P`
+are not required. -/
 theorem measureReal_renewalExcess_le_le_integral_sub
     (hne : ∀ᵐ ω ∂P, Tendsto (fun n ↦ arrival T n ω) atTop atTop)
     (t x : ℝ≥0)
@@ -105,7 +107,7 @@ theorem measureReal_renewalExcess_le_le_integral_sub
     ← measureReal_def] at hreal
   linarith
 
-/-- For i.i.d. nonnegative increments with `(P.map (T 0)) {0} < 1`, the excess distribution
+/-- For i.i.d. nonnegative increments with {lean}`(P.map (T 0)) {0} < 1`, the excess distribution
 function is bounded by the renewal-function increment. The bound applies also to infinite-mean
 interarrival laws, laws with an atom at zero, and almost-everywhere measurable increments. -/
 theorem measureReal_renewalExcess_le_le_renewalFunction_sub

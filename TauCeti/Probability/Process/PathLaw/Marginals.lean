@@ -11,53 +11,60 @@ public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Coding
 public import TauCeti.Probability.Process.PathLaw.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Process.PathLaw.FiniteMarginals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinate and block marginals of a probability measure on path space
 
-A probability measure `P` on a family `ι → α` has coordinate marginals
-`P.coordinateMarginals : ι → ProbabilityMeasure α`, with `i ↦ P.map (x ↦ x i)`. For sequences
-indexed by `ℕ`, each positive width `m` also gives consecutive block marginals
-`P.blockMarginals m`, whose `i`-th entry
-is the law of the coordinates `i * m, …, i * m + m - 1`. Both paths depend measurably on `P`, so a
-random path measure induces random measure-valued sequences.
+A probability measure $`P` on a family $`\iota \to \alpha` has coordinate marginals
+$`\operatorname{coordinateMarginals}(P) : \iota \to \operatorname{ProbabilityMeasure}(\alpha)`, with
+$`i \mapsto \operatorname{map}(x \mapsto x(i))(P)`. For sequences indexed by $`\mathbb{N}`, each
+positive width $`m` also gives consecutive block marginals
+{forward}`MeasureTheory.ProbabilityMeasure.blockMarginals` of $`P` at width $`m`, whose $`i`-th
+entry is the law of the coordinates $`i \cdot m, \ldots, i \cdot m + m - 1`. Both paths depend
+measurably on $`P`, so a random path measure induces random measure-valued sequences.
 
-Both paths are equivariant under reindexing. Permuting the path coordinates by `τ` permutes the
-coordinate marginals by `τ`. Permuting the blocks of width `m` by `τ` and keeping the position
-inside each block fixed is the permutation `Nat.blockPerm m τ` of path coordinates, and it permutes
-the block marginals by `τ`. This equivariance is what transfers invariance in law of a random
-path measure under coordinate permutations to its sequences of marginals.
+Both paths are equivariant under reindexing. Permuting the path coordinates by $`\tau` permutes the
+coordinate marginals by $`\tau`. Permuting the blocks of width $`m` by $`\tau` and keeping the
+position inside each block fixed is the permutation {name}`Nat.blockPerm` of path coordinates at
+width $`m` and $`\tau`, and it permutes the block marginals by $`\tau`. This equivariance is what
+transfers invariance in law of a random path measure under coordinate permutations to its sequences
+of marginals.
 
-The coordinate marginals do not determine `P` in general, since they forget its higher
-finite-dimensional marginals. The block marginals do. A block of width `n * m` splits into `n`
-consecutive blocks of width `m` along `TauCeti.MeasureTheory.blockSplitEquiv`, which makes the
-block marginals at different widths compatible, and the zeroth blocks at all positive widths
-determine `P`, also almost surely when the equalities hold on width-dependent null sets.
+The coordinate marginals do not determine $`P` in general, since they forget its higher
+finite-dimensional marginals. The block marginals do. A block of width $`n \cdot m` splits into $`n`
+consecutive blocks of width $`m` along {name}`TauCeti.MeasureTheory.blockSplitEquiv`, which makes
+the block marginals at different widths compatible, and the zeroth blocks at all positive widths
+determine $`P`, also almost surely when the equalities hold on width-dependent null sets.
 
 Measure-valued sequences are represented in the measurable injective code
-`TauCeti.MeasureTheory.probabilityMeasureCode` when a standard Borel value space is needed, because
-Mathlib does not equip the Giry measurable space on `ProbabilityMeasure α` with a standard-Borel
-instance. The coded paths `codedCoordinateMarginals` and `codedBlockMarginals` lose no
-information.
+{name}`TauCeti.MeasureTheory.probabilityMeasureCode` when a standard Borel value space is needed,
+because Mathlib does not equip the Giry measurable space on
+$`\operatorname{ProbabilityMeasure}(\alpha)` with a standard-Borel instance. The coded paths
+{forward (full := MeasureTheory.ProbabilityMeasure.codedCoordinateMarginals)}`codedCoordinateMarginals`
+and {forward (full := MeasureTheory.ProbabilityMeasure.codedBlockMarginals)}`codedBlockMarginals`
+lose no information.
 
 ## Main definitions and results
 
-* `TauCeti.Probability.map_map_permReindex_eq_of_map_eq` -- invariance in law of a random path
-  measure under reindexing is invariance of its law under the induced action;
-* `MeasureTheory.ProbabilityMeasure.coordinateMarginals` and its coded form
-  `MeasureTheory.ProbabilityMeasure.codedCoordinateMarginals`, with their equivariance under
-  `permReindex`;
-* `MeasureTheory.ProbabilityMeasure.blockMarginals` and its coded form
-  `MeasureTheory.ProbabilityMeasure.codedBlockMarginals`;
-* `MeasureTheory.ProbabilityMeasure.blockMarginals_map_permReindex_blockPerm` and its coded form
-  `MeasureTheory.ProbabilityMeasure.codedBlockMarginals_map_permReindex_blockPerm` -- equivariance
-  of the block marginals under the block permutations `Nat.blockPerm`;
-* `MeasureTheory.ProbabilityMeasure.map_blockSplitEquiv_blockMarginals_mul` and
-  `MeasureTheory.ProbabilityMeasure.map_blockRestriction_blockMarginals_mul` -- compatibility
-  between block widths;
-* `MeasureTheory.ProbabilityMeasure.eq_of_blockMarginals_zero_eq` and
-  `MeasureTheory.ProbabilityMeasure.eq_of_codedBlockMarginals_zero_eq`, with their almost-sure
-  forms -- the zeroth block marginals determine the path measure.
+* {forward}`TauCeti.Probability.map_map_permReindex_eq_of_map_eq` -- invariance in law of a random
+  path measure under reindexing is invariance of its law under the induced action;
+* {forward}`MeasureTheory.ProbabilityMeasure.coordinateMarginals` and its coded form
+  {forward}`MeasureTheory.ProbabilityMeasure.codedCoordinateMarginals`, with their equivariance
+  under {forward_lean (ns := TauCeti.Probability)}`permReindex`;
+* {forward}`MeasureTheory.ProbabilityMeasure.blockMarginals` and its coded form
+  {forward}`MeasureTheory.ProbabilityMeasure.codedBlockMarginals`;
+* {forward}`MeasureTheory.ProbabilityMeasure.blockMarginals_map_permReindex_blockPerm` and its coded
+  form {forward}`MeasureTheory.ProbabilityMeasure.codedBlockMarginals_map_permReindex_blockPerm` --
+  equivariance of the block marginals under the block permutations {name}`Nat.blockPerm`;
+* {forward}`MeasureTheory.ProbabilityMeasure.map_blockSplitEquiv_blockMarginals_mul` and
+  {forward}`MeasureTheory.ProbabilityMeasure.map_blockRestriction_blockMarginals_mul` --
+  compatibility between block widths;
+* {forward}`MeasureTheory.ProbabilityMeasure.eq_of_blockMarginals_zero_eq` and
+  {forward}`MeasureTheory.ProbabilityMeasure.eq_of_codedBlockMarginals_zero_eq`, with their
+  almost-sure forms -- the zeroth block marginals determine the path measure.
 -/
 
 public section
@@ -174,12 +181,13 @@ open MeasureTheory.ProbabilityMeasure
 
 /-! ### Block marginals -/
 
-/-- The index in the `i`-th consecutive block of width `m` at within-block position `j`. -/
+/-- The index in the {lean}`i`-th consecutive block of width {lean}`m` at within-block position
+{lean}`j`. -/
 private def blockIndex (m : ℕ) [NeZero m] (i : ℕ) (j : Fin m) : ℕ :=
   (Nat.divModEquiv m).symm (i, j)
 
-/-- The path of consecutive `m`-coordinate marginals of a probability measure on path space.
-The positive-width hypothesis is exactly what identifies `ℕ` with `ℕ × Fin m`. -/
+/-- The path of consecutive {lean}`m`-coordinate marginals of a probability measure on path space.
+The positive-width hypothesis is exactly what identifies $`\mathbb{N}` with {lean}`ℕ × Fin m`. -/
 def _root_.MeasureTheory.ProbabilityMeasure.blockMarginals
     (P : ProbabilityMeasure (ℕ → α)) (m : ℕ) [NeZero m] :
     ℕ → ProbabilityMeasure (Fin m → α) :=
@@ -202,7 +210,7 @@ theorem measurable_blockMarginals (m : ℕ) [NeZero m] :
       (Measurable.of_eval fun j => measurable_pi_apply (blockIndex m i j))
 
 /-- Block marginals are equivariant when a block permutation is extended to all path
-coordinates by `Nat.blockPerm`. -/
+coordinates by {name}`Nat.blockPerm`. -/
 @[simp]
 theorem _root_.MeasureTheory.ProbabilityMeasure.blockMarginals_map_permReindex_blockPerm
     (P : ProbabilityMeasure (ℕ → α)) (m : ℕ) [NeZero m] (τ : Equiv.Perm ℕ) :
@@ -221,9 +229,9 @@ theorem _root_.MeasureTheory.ProbabilityMeasure.blockMarginals_map_permReindex_b
 
 /-! ### Compatibility between block widths -/
 
-/-- **A large block is the joint law of its consecutive smaller blocks.** Splitting the `i`-th
-block of width `n * m` gives the `n` consecutive width-`m` blocks numbered
-`i * n, ..., i * n + n - 1`, with their dependence retained. -/
+/-- *A large block is the joint law of its consecutive smaller blocks.* Splitting the {lean}`i`-th
+block of width $`n \cdot m` gives the {lean}`n` consecutive width-{lean}`m` blocks numbered
+$`i \cdot n, \ldots, i \cdot n + n - 1`, with their dependence retained. -/
 theorem _root_.MeasureTheory.ProbabilityMeasure.map_blockSplitEquiv_blockMarginals_mul
     (P : ProbabilityMeasure (ℕ → α)) (m n : ℕ) [NeZero m] [NeZero n] (i : ℕ) :
     (P.blockMarginals (n * m) i).map (blockSplitEquiv α m n) =
@@ -238,8 +246,8 @@ theorem _root_.MeasureTheory.ProbabilityMeasure.map_blockSplitEquiv_blockMargina
   · exact (blockSplitEquiv α m n).measurable
   · exact Measurable.of_eval fun j => measurable_pi_apply (blockIndex (n * m) i j)
 
-/-- **Restriction compatibility for block marginals.** The `r`-th width-`m` subblock of the
-`i`-th width-`n * m` block is the width-`m` block numbered `i * n + r`. -/
+/-- *Restriction compatibility for block marginals.* The {lean}`r`-th width-{lean}`m` subblock of
+the {lean}`i`-th width-$`n \cdot m` block is the width-{lean}`m` block numbered $`i \cdot n + r`. -/
 theorem _root_.MeasureTheory.ProbabilityMeasure.map_blockRestriction_blockMarginals_mul
     (P : ProbabilityMeasure (ℕ → α)) (m n : ℕ) [NeZero m] (i : ℕ) (r : Fin n) :
     (@ProbabilityMeasure.blockMarginals α _ P (n * m)
@@ -266,8 +274,8 @@ theorem _root_.MeasureTheory.ProbabilityMeasure.map_blockRestriction_blockMargin
 
 /-! ### Reconstruction from the block marginals -/
 
-/-- The zeroth block marginal of positive width `m` is the ordinary first-`m` prefix marginal.
-This identifies the consecutive-block API with the finite-marginal uniqueness API. -/
+/-- The zeroth block marginal of positive width {lean}`m` is the ordinary first-{lean}`m` prefix
+marginal. This identifies the consecutive-block API with the finite-marginal uniqueness API. -/
 -- `blockMarginals_apply` simplifies the left side, so `simpNF` rejects a `@[simp]` tag here.
 theorem _root_.MeasureTheory.ProbabilityMeasure.blockMarginals_zero_eq_map_prefixProj
     (P : ProbabilityMeasure (ℕ → α)) (m : ℕ) [NeZero m] :

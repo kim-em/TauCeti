@@ -8,45 +8,52 @@ module
 public import Mathlib.Analysis.SpecificLimits.Normed
 public import TauCeti.Probability.Moments.Basic
 public import TauCeti.Probability.Renewal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite moments of the renewal counts
 
-Let `T 0, T 1, …` be independent, identically distributed nonnegative increments that are not
-almost surely zero, with arrival times `arrival T n` and counts `renewalCount T t` as in
-`TauCeti.Probability.Renewal.Basic`. This file shows that every count has finite moments of every
-order, without any assumption on the mean of the increments: the mean may be infinite.
+Let $`T 0, T 1, \ldots` be independent, identically distributed nonnegative increments that are not
+almost surely zero, with arrival times {forward_lean (ns := TauCeti.Probability)}`arrival T n` and
+counts {forward_lean (ns := TauCeti.Probability)}`renewalCount T t` as in
+{module}`TauCeti.Probability.Renewal.Basic`. This file shows that every count has finite moments of
+every order, without any assumption on the mean of the increments: the mean may be infinite.
 
 The argument is a Chernoff bound for the lower tail of the arrival times. Writing
-`ρ(s) = 𝔼[exp (-s T 0)]` for the Laplace transform of the increment law at rate `s ≥ 0`, Markov's
-inequality and independence give
+$`\rho(s) = \mathbb{E}[\exp(-s(T, 0))]` for the Laplace transform of the increment law at rate
+$`s \ge 0`, Markov's inequality and independence give
 
-```text
+```
 P(n ≤ N t) = P(arrival T n ≤ t) ≤ exp (s t) · ρ(s) ^ n,
 ```
 
-and `ρ(s) < 1` for `s > 0` because the increments are not almost surely zero. So the tail of
-`N t` decays geometrically. Past `M ≈ L t` arrivals, with `L` chosen so that `e · ρ(1) ^ L ≤ 1`,
-the factor `exp t` is absorbed, which gives `𝔼[(N t) ^ p] ≤ C (t + 1) ^ p` with `C` independent
-of `t`. Since the count is nondecreasing in time, these moments also bound the counts on every
-bounded time interval. Finite moments supply the local integrability used for the renewal function
-`m t = 𝔼[N t]`, and their polynomial growth gives the uniform integrability of `N t / t` behind
-the elementary renewal theorem.
+and $`\rho(s) < 1` for $`s > 0` because the increments are not almost surely zero. So the tail of
+$`N(t)` decays geometrically. Past $`M \approx L t` arrivals, with $`L` chosen so that
+$`e \cdot \rho(1)^L \le 1`, the factor $`\exp t` is absorbed, which gives
+$`\mathbb{E}[(N t)^p] \le C (t + 1)^p` with $`C` independent of $`t`. Since the count is
+nondecreasing in time, these moments also bound the counts on every bounded time interval. Finite
+moments supply the local integrability used for the renewal function $`m t = \mathbb{E}[N t]`, and
+their polynomial growth gives the uniform integrability of $`N(t) / t` behind the elementary renewal
+theorem.
 
 ## Main results
 
-* `TauCeti.Probability.measureReal_arrival_le_le_exp_mul_mgf_pow` — the Chernoff bound
-  `P(arrival T n ≤ t) ≤ exp (s t) · mgf (T 0) P (-s) ^ n`.
-* `TauCeti.Probability.exists_lintegral_renewalCount_pow_le` — `∫⁻ (N t) ^ p ≤ C (t + 1) ^ p`
-  for a constant `C` independent of `t`.
-* `TauCeti.Probability.lintegral_renewalCount_pow_lt_top` — `∫⁻ (N t) ^ p < ∞` for every `p : ℕ`.
-* `TauCeti.Probability.memLp_toReal_renewalCount` — the real-valued count lies in `Lᵖ` for every
-  finite `p`.
-* `TauCeti.Probability.integrable_toReal_renewalCount` — the real-valued count is integrable.
+* {forward}`TauCeti.Probability.measureReal_arrival_le_le_exp_mul_mgf_pow` — the Chernoff bound
+  $`P(\operatorname{arrival}(T, n) \le t) \le \exp(s t) \cdot \operatorname{mgf}(T(0), P, -s)^n`.
+* {forward}`TauCeti.Probability.exists_lintegral_renewalCount_pow_le` —
+  $`\int^{-} N(t)^p \le C (t + 1)^p` for a constant $`C` independent of $`t`.
+* {forward}`TauCeti.Probability.lintegral_renewalCount_pow_lt_top` — $`\int^{-} N(t)^p < \infty` for
+  every $`p : \mathbb{N}`.
+* {forward}`TauCeti.Probability.memLp_toReal_renewalCount` — the real-valued count lies in $`L^p`
+  for every finite $`p`.
+* {forward}`TauCeti.Probability.integrable_toReal_renewalCount` — the real-valued count is
+  integrable.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -61,10 +68,11 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0}
 
-/-- **Chernoff bound for the arrival times.** For independent, identically distributed increments
-and every rate `s ≥ 0`, the probability that the `n`-th arrival is at most `t` is at most
-`exp (s t)` times the `n`-th power of the Laplace transform `mgf (T 0) P (-s)` of the increment
-law. By `natCast_le_renewalCount_iff` this is also a bound on `P(n ≤ renewalCount T t)`. -/
+/-- *Chernoff bound for the arrival times.* For independent, identically distributed increments and
+every rate $`s \ge 0`, the probability that the {lean}`n`-th arrival is at most {lean}`t` is at most
+$`\exp(s(t))` times the {lean}`n`-th power of the Laplace transform
+$`\operatorname{mgf}(T(0), P, -s)` of the increment law. By {name}`natCast_le_renewalCount_iff` this
+is also a bound on $`P(n \le \operatorname{renewalCount}(T, t))`. -/
 theorem measureReal_arrival_le_le_exp_mul_mgf_pow (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P) {s : ℝ} (hs : 0 ≤ s)
     (t : ℝ≥0) (n : ℕ) :
@@ -88,8 +96,8 @@ theorem measureReal_arrival_le_le_exp_mul_mgf_pow (hT : ∀ n, Measurable (T n))
     mgf_congr_of_identDistrib (X i) (fun ω ↦ (T 0 ω : ℝ))
       ((hid i).comp measurable_coe_nnreal_real) (-s), Finset.card_range]
 
-/-- Off a null set the count is a natural number `m`. A count below `M` contributes at most
-`M ^ p`, and a count `M + j` is the `j`-th term of a series of weighted tail probabilities. -/
+/-- Off a null set the count is a natural number $`m`. A count below {lean}`M` contributes at most
+$`M^p`, and a count $`M + j` is the $`j`-th term of a series of weighted tail probabilities. -/
 private theorem lintegral_renewalCount_pow_le_add_tsum (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hzero : P {ω | T 0 ω = 0} < 1) (t : ℝ≥0) (p M : ℕ) :
@@ -113,8 +121,9 @@ private theorem lintegral_renewalCount_pow_le_add_tsum (hT : ∀ n, Measurable (
     lintegral_tsum fun j ↦ (measurable_const.indicator (hmeas _)).aemeasurable]
   simp [lintegral_indicator_const (hmeas _)]
 
-/-- If `exp 1 * ρ ^ L ≤ 1` for the Laplace transform `ρ` of the increment law at rate `1`, the
-Chernoff bound at rate `1` absorbs the factor `exp t` after `L * ⌈t⌉₊` arrivals. -/
+/-- If $`\exp 1 \cdot \rho^L \le 1` for the Laplace transform $`\rho` of the increment law at rate
+$`1`, the Chernoff bound at rate $`1` absorbs the factor {lean}`exp t` after
+$`L \cdot \lceil t\rceil_+` arrivals. -/
 private theorem measureReal_arrival_le_le_pow_succ (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P) {L : ℕ}
     (hL : exp 1 * mgf (fun ω ↦ (T 0 ω : ℝ)) P (-1) ^ L ≤ 1) (t : ℝ≥0) (j : ℕ) :
@@ -131,10 +140,11 @@ private theorem measureReal_arrival_le_le_pow_succ (hT : ∀ n, Measurable (T n)
     _ ≤ 1 ^ ⌈t⌉₊ * ρ ^ (j + 1) := by gcongr
     _ = ρ ^ (j + 1) := by simp
 
-/-- **Polynomial growth of the moments of the renewal counts.** For independent, identically
-distributed increments that are not almost surely zero, the `p`-th moment of the count grows at most
-like the `p`-th power of time: there is a constant `C` with `∫⁻ (N t) ^ p ≤ C * (t + 1) ^ p` for
-every `t`. No assumption is made on the mean of the increments. -/
+/-- *Polynomial growth of the moments of the renewal counts.* For independent, identically
+distributed increments that are not almost surely zero, the {lean}`p`-th moment of the count grows
+at most like the {lean}`p`-th power of time: there is a constant $`C` with
+$`\int^{-} N(t)^p \le C \cdot (t + 1)^p` for every $`t`. No assumption is made on the mean of the
+increments. -/
 theorem exists_lintegral_renewalCount_pow_le (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (p : ℕ) :
     ∃ C : ℝ≥0, ∀ t : ℝ≥0, ∫⁻ ω, renewalCount T t ω ^ p ∂P ≤ C * ((t + 1 : ℝ≥0) : ℝ≥0∞) ^ p := by
@@ -210,9 +220,9 @@ theorem exists_lintegral_renewalCount_pow_le (hT : ∀ n, Measurable (T n)) (hin
         rw [ENNReal.ofReal_mul (by positivity), ENNReal.ofReal_pow (by positivity), ht,
           ENNReal.ofReal_eq_coe_nnreal hC]
 
-/-- **Finite moments of the renewal counts.** For independent, identically distributed increments
-that are not almost surely zero, every count `renewalCount T t` has a finite moment of every
-order `p`. No assumption is made on the mean of the increments. -/
+/-- *Finite moments of the renewal counts.* For independent, identically distributed increments
+that are not almost surely zero, every count {lean}`renewalCount T t` has a finite moment of every
+order {lean}`p`. No assumption is made on the mean of the increments. -/
 theorem lintegral_renewalCount_pow_lt_top (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (t : ℝ≥0)
     (p : ℕ) : ∫⁻ ω, renewalCount T t ω ^ p ∂P < ∞ := by
@@ -220,8 +230,8 @@ theorem lintegral_renewalCount_pow_lt_top (hT : ∀ n, Measurable (T n)) (hindep
   exact (hC t).trans_lt (by finiteness)
 
 /-- For independent, identically distributed increments that are not almost surely zero, the
-real-valued count `(renewalCount T t).toReal` lies in `Lᵖ` for every finite exponent `p`. It
-agrees almost surely with the count, which is almost surely finite. -/
+real-valued count {lean}`fun ω => (renewalCount T t ω).toReal` lies in $`L^p` for every finite
+exponent {lean}`p`. It agrees almost surely with the count, which is almost surely finite. -/
 theorem memLp_toReal_renewalCount (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (t : ℝ≥0)
     {p : ℝ≥0∞} (hp : p ≠ ∞) : MemLp (fun ω ↦ (renewalCount T t ω).toReal) p P := by
@@ -242,7 +252,7 @@ theorem memLp_toReal_renewalCount (hT : ∀ n, Measurable (T n)) (hindep : iInde
   exact ENNReal.ofReal_le_ofReal ((Nat.le_ceil _).trans (by simp [k]))
 
 /-- For independent, identically distributed increments that are not almost surely zero, the
-real-valued count `(renewalCount T t).toReal` is integrable. -/
+real-valued count {lean}`fun ω => (renewalCount T t ω).toReal` is integrable. -/
 theorem integrable_toReal_renewalCount (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (t : ℝ≥0) :
     Integrable (fun ω ↦ (renewalCount T t ω).toReal) P :=

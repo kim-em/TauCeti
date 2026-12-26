@@ -9,6 +9,8 @@ public import Mathlib.Probability.Process.Adapted
 public import Mathlib.Probability.Kernel.MeasurableIntegral
 import Mathlib.Probability.Kernel.Composition.MapComap
 
+set_option doc.verso true
+
 /-!
 # Progressive time integrals
 
@@ -24,7 +26,7 @@ continuity assertion.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, for progressive measurability.
 -/
 
@@ -39,7 +41,7 @@ variable {ι Ω E : Type*} [LinearOrder ι] [TopologicalSpace ι] [OrderTopology
   [MeasurableSpace Ω] [NormedAddCommGroup E] [NormedSpace ℝ E]
   {F : Filtration ι ‹MeasurableSpace Ω›} {H : ι → Ω → E}
 
-/-- Integration over `(a,t]` against a sample-dependent measure preserves strong
+/-- Integration over $`(a,t]` against a sample-dependent measure preserves strong
 progressivity if each finite-horizon restriction is an s-finite kernel measurable at that
 horizon. No pathwise or expected integrability is required. -/
 theorem IsStronglyProgressive.integral_Ioc_kernel (hH : IsStronglyProgressive F H)
@@ -76,7 +78,7 @@ theorem IsStronglyProgressive.integral_Ioc_kernel (hH : IsStronglyProgressive F 
   exact setIntegral_congr_fun measurableSet_Ioc fun s hs ↦ by
     rw [min_eq_left (hs.2.trans p.1.prop)]
 
-/-- Integrating a strongly progressive process over `(a,t]` preserves strong progressivity.
+/-- Integrating a strongly progressive process over $`(a,t]` preserves strong progressivity.
 No pathwise or expected integrability is required for this measurability assertion. -/
 theorem IsStronglyProgressive.integral_Ioc (hH : IsStronglyProgressive F H)
     (μ : Measure ι) [SFinite μ] (a : ι) :

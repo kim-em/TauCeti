@@ -17,6 +17,9 @@ import TauCeti.Topology.Order.Cadlag
 import TauCeti.MeasureTheory.MeasurableSpace.Comap
 import TauCeti.Topology.Order.IsLUB
 import TauCeti.Topology.Order.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Measurable functionals of càdlàg paths
@@ -26,10 +29,10 @@ including taking its left limit at that time. For an ordered state space, the su
 makes the running supremum of a random path measurable at each fixed time.
 
 Fixed-time evaluation, joint evaluation in path and time, and the left-limit functional are Borel
-measurable on half-line càdlàg paths with their J1 topology. For ordered paths, `sSup (x '' J)` is
-measurable for every set of times `J`; conditionally complete orders use `sSup ∅` for an empty image
-or one unbounded above (zero in the real case). Evaluation and left limits need no separability or
-completeness of the state space.
+measurable on half-line càdlàg paths with their J1 topology. For ordered paths,
+$`\operatorname{sSup}(x '' J)` is measurable for every set of times $`J`; conditionally complete
+orders use $`\operatorname{sSup}(\emptyset)` for an empty image or one unbounded above (zero in the
+real case). Evaluation and left limits need no separability or completeness of the state space.
 
 For a pseudo-emetric Borel state space, without separability, evaluations at any dense set of
 times generate the same σ-algebra as evaluations at all times. With second countability, this is
@@ -41,58 +44,67 @@ of the first measure.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.measurable_eval`: measurability of evaluation at a fixed time.
-* `TauCeti.Cadlag.measurable_finsetRestrict_eval`: measurability of evaluation at finitely many
-  times, from the J1 Borel σ-algebra to `MeasurableSpace.pi`, which can differ from
-  `borel (J → E)` without second countability.
-* `TauCeti.Cadlag.measurable_eval₂`: joint measurability of path and time evaluation.
-* `TauCeti.Cadlag.measurable_leftLim₂`: joint measurability of the left limit in path and time.
-* `TauCeti.Cadlag.measurable_leftLim`: measurability of the left-limit functional at a fixed time.
-* `TauCeti.Cadlag.measurable_sSup_image`: measurability of arbitrary suprema of ordered paths.
-* `TauCeti.Cadlag.iSup_comap_eval_eq_iSup_of_dense`: dense-time evaluations generate the same
-  σ-algebra as evaluations at all times, without second countability.
-* `TauCeti.Cadlag.measurableSpace_eq_iSup_comap_eval`: evaluations on a dense set generate the
-  Borel σ-algebra.
-* `TauCeti.Cadlag.measure_ext_of_eval`: finite-dimensional laws at a dense set of times determine
-  a finite law.
-* `TauCeti.Cadlag.isPiSystem_eval`, `TauCeti.Cadlag.generateFrom_eval`: the separating π-system of
-  finite-dimensional cylinders and its generation theorem.
-* `TauCeti.Cadlag.measurable_iff_eval`: a map into path space is measurable iff every evaluation is.
+* {forward}`TauCeti.Cadlag.measurable_eval`: measurability of evaluation at a fixed time.
+* {forward}`TauCeti.Cadlag.measurable_finsetRestrict_eval`: measurability of evaluation at finitely
+  many times, from the J1 Borel σ-algebra to {name}`MeasurableSpace.pi`, which can differ from
+  $`\operatorname{borel}(J \to E)` without second countability.
+* {forward}`TauCeti.Cadlag.measurable_eval₂`: joint measurability of path and time evaluation.
+* {forward}`TauCeti.Cadlag.measurable_leftLim₂`: joint measurability of the left limit in path and
+  time.
+* {forward}`TauCeti.Cadlag.measurable_leftLim`: measurability of the left-limit functional at a
+  fixed time.
+* {forward}`TauCeti.Cadlag.measurable_sSup_image`: measurability of arbitrary suprema of ordered
+  paths.
+* {forward}`TauCeti.Cadlag.iSup_comap_eval_eq_iSup_of_dense`: dense-time evaluations generate the
+  same σ-algebra as evaluations at all times, without second countability.
+* {forward}`TauCeti.Cadlag.measurableSpace_eq_iSup_comap_eval`: evaluations on a dense set generate
+  the Borel σ-algebra.
+* {forward}`TauCeti.Cadlag.measure_ext_of_eval`: finite-dimensional laws at a dense set of times
+  determine a finite law.
+* {forward}`TauCeti.Cadlag.isPiSystem_eval`, {forward}`TauCeti.Cadlag.generateFrom_eval`: the
+  separating π-system of finite-dimensional cylinders and its generation theorem.
+* {forward}`TauCeti.Cadlag.measurable_iff_eval`: a map into path space is measurable iff every
+  evaluation is.
 
 ## Implementation notes
 
 Fixed-time evaluation is recovered from Ethier–Kurtz's right-hand time averages (7.2),
-`ε⁻¹ ∫_t^{t+ε} f(x(s)) ds` for bounded continuous real test functions, applying Mathlib's
-limit-of-measurable argument `measurable_of_tendsto_metrizable'`. Their limit comes from Tau
-Ceti's `intervalIntegral.tendsto_sub_inv_smul_integral_nhdsGT`, with right continuity transported
-through nonnegative-time truncation by `IsRightContinuous.comp_monotone`.
-Joint evaluation applies `IsStoppingTime.aemeasurable_stoppedValue` to the constant filtration and
-counting measure; `Measure.ae_count_iff` makes equality with its measurable representative
-pointwise. Left limits use evaluations at `t - 1 / (n + 1)`. Suprema use Mathlib's
-`exists_countable_subset_mem_closure_inter_Ici`, as in
-`IsRightContinuousOn.separableSpace_image`, to choose a countable subset whose rightward closure
-contains every time in `J`, and Tau Ceti's `csSup_eq_of_subset_of_subset_closure` to compare the two
-suprema. Second countability is derived locally from the ordered pseudo-emetric space's
-σ-compactness, proved in `TauCeti.Topology.Order.SigmaCompact`.
+$`\varepsilon^{-1} \int_t^{t+\varepsilon} f(x(s)) ds` for bounded continuous real test functions,
+applying Mathlib's limit-of-measurable argument {name}`measurable_of_tendsto_metrizable'`. Their
+limit comes from Tau Ceti's
+{name (full := TauCeti.intervalIntegral.tendsto_sub_inv_smul_integral_nhdsGT)}`intervalIntegral.tendsto_sub_inv_smul_integral_nhdsGT`,
+with right continuity transported through nonnegative-time truncation by
+{name}`IsRightContinuous.comp_monotone`. Joint evaluation applies
+{name (full := MeasureTheory.IsStoppingTime.aemeasurable_stoppedValue)}`IsStoppingTime.aemeasurable_stoppedValue`
+to the constant filtration and counting measure;
+{name (full := MeasureTheory.Measure.ae_count_iff)}`Measure.ae_count_iff` makes equality with its
+measurable representative pointwise. Left limits use evaluations at $`t - 1 / (n + 1)`. Suprema use
+Mathlib's {name}`exists_countable_subset_mem_closure_inter_Ici`, as in
+{name}`IsRightContinuousOn.separableSpace_image`, to choose a countable subset whose rightward
+closure contains every time in $`J`, and Tau Ceti's
+{name (full := TauCeti.csSup_eq_of_subset_of_subset_closure)}`csSup_eq_of_subset_of_subset_closure`
+to compare the two suprema. Second countability is derived locally from the ordered pseudo-emetric
+space's σ-compactness, proved in {module}`TauCeti.Topology.Order.SigmaCompact`.
 
 For dense-time generation, right-continuity along a decreasing sequence from the dense set makes
 every fixed-time evaluation measurable for the supremum σ-algebra. The grid step paths, continuous
 in their finite-dimensional values and converging in J1, then approximate the identity on path
-space; limits of measurable maps finish the generation argument. Second countability of `E` is
-used only through `Pi.opensMeasurableSpace`: open sets of the finite products of copies of `E` are
+space; limits of measurable maps finish the generation argument. Second countability of $`E` is used
+only through {name}`Pi.opensMeasurableSpace`: open sets of the finite products of copies of $`E` are
 measurable for the product σ-algebra, so the continuous step-path map is measurable. Uniqueness
-applies Mathlib's `MeasureTheory.ext_of_generate_finite` directly to finite-dimensional cylinders,
-with the empty marginal identifying total masses.
+applies Mathlib's {name}`MeasureTheory.ext_of_generate_finite` directly to finite-dimensional
+cylinders, with the empty marginal identifying total masses.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, (7.2) and Proposition 7.1 with (7.1), (7.4)–(7.6), pp. 127–128.
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999, p. 134,
-  and Theorem 16.6(ii)–(iii), p. 172, for the case `E = ℝ`.
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999, p. 134,
+  and Theorem 16.6(ii)–(iii), p. 172, for the case $`E = \mathbb{R}`.
 
-The all-times reduction adapts `ContinuousMap.borel_eq_iSup_comap_eval_of_dense`; uniqueness uses
-Mathlib's `MeasureTheory.ext_of_generate_finite`.
+The all-times reduction adapts
+{name (scope := "TauCeti.MeasureTheory.Constructions.BorelSpace.ContinuousMap")}`ContinuousMap.borel_eq_iSup_comap_eval_of_dense`;
+uniqueness uses Mathlib's {name}`MeasureTheory.ext_of_generate_finite`.
 -/
 
 public section
@@ -110,8 +122,8 @@ private theorem measurable_time_comp [TopologicalSpace E] (f : E →ᵇ ℝ) (x 
   (x.isCadlag.isRightContinuous.continuous_comp f.continuous).measurable.comp
     continuous_real_toNNReal.measurable
 
-/-- For bounded continuous `f`, `x ↦ ∫ u in a..b, f (x u.toNNReal)` is J1-continuous,
-for any endpoints `a`, `b`. -/
+/-- For bounded continuous {lean}`f`, {lean}`fun x : Cadlag E ↦ ∫ u in a..b, f (x u.toNNReal)` is
+J1-continuous, for any endpoints {lean}`a`, {lean}`b`. -/
 private theorem continuous_intervalIntegral_comp [PseudoEMetricSpace E] (f : E →ᵇ ℝ) (a b : ℝ) :
     Continuous fun x : Cadlag E ↦ ∫ u in a..b, f (x u.toNNReal) := by
   rw [continuous_iff_continuousAt]
@@ -163,7 +175,8 @@ theorem measurable_eval [PseudoEMetricSpace E] [MeasurableSpace E] [BorelSpace E
   exact hm (measurableSet_singleton 0)
 
 /-- Finite evaluation is measurable from the J1 Borel σ-algebra to the product σ-algebra
-`MeasurableSpace.pi`, which can differ from `borel (J → E)` without second countability. -/
+{name}`MeasurableSpace.pi`, which can differ from {lean}`borel (J → E)` without second countability.
+-/
 theorem measurable_finsetRestrict_eval [PseudoEMetricSpace E] [MeasurableSpace E] [BorelSpace E]
     (J : Finset ℝ≥0) : Measurable fun (x : Cadlag E) (t : J) ↦ x t :=
   Measurable.of_eval fun _ ↦ measurable_eval _
@@ -220,10 +233,10 @@ theorem measurable_leftLim [PseudoEMetricSpace E] [MeasurableSpace E] [BorelSpac
     (t : ℝ≥0) : Measurable fun x : Cadlag E ↦ Function.leftLim x t :=
   measurable_leftLim₂.comp (measurable_id.prodMk measurable_const)
 
-/-- For every set of times `J`, `x ↦ sSup (x '' J)` is Borel measurable on ordered càdlàg paths.
-It is the supremum of `x` over `J` when `J` is nonempty and `x` is bounded above on `J`;
-conditional completeness uses `sSup ∅` for an empty image or one unbounded above
-(so `0` for `ℝ`). -/
+/-- For every set of times {lean}`J`, {lean}`fun x : Cadlag E ↦ sSup (x '' J)` is Borel measurable
+on ordered càdlàg paths. It is the supremum of $`x` over {lean}`J` when {lean}`J` is nonempty and
+$`x` is bounded above on {lean}`J`; conditional completeness uses $`\operatorname{sSup}(\emptyset)`
+for an empty image or one unbounded above (so $`0` for $`\mathbb{R}`). -/
 theorem measurable_sSup_image [PseudoEMetricSpace E] [ConditionallyCompleteLinearOrder E]
     [OrderTopology E] [MeasurableSpace E] [BorelSpace E]
     (J : Set ℝ≥0) : Measurable fun x : Cadlag E ↦ sSup (x '' J) := by
@@ -291,7 +304,7 @@ theorem iSup_comap_eval_eq_iSup_of_dense [TopologicalSpace E] [PseudoMetrizableS
   · exact iSup₂_le_iSup (fun t ↦ t ∈ S) _
   · exact iSup_le fun t ↦ (measurable_eval_iSup_of_dense hS t).comap_le
 
-/-- **The Borel σ-algebra is generated by the evaluations** at the times of any dense set. -/
+/-- *The Borel σ-algebra is generated by the evaluations* at the times of any dense set. -/
 theorem measurableSpace_eq_iSup_comap_eval [PseudoEMetricSpace E] [SecondCountableTopology E]
     [MeasurableSpace E] [BorelSpace E] {S : Set ℝ≥0} (hS : Dense S) :
     (inferInstance : MeasurableSpace (Cadlag E)) =
@@ -342,7 +355,7 @@ theorem generateFrom_eval [PseudoEMetricSpace E] [SecondCountableTopology E]
     have hB' : MeasurableSet B' := hD.preimage (measurable_pi_apply _)
     exact ⟨{t}, B', by simpa, hB', rfl⟩
 
-/-- **Finite-dimensional laws determine a law** on half-line càdlàg paths, already on a dense
+/-- *Finite-dimensional laws determine a law* on half-line càdlàg paths, already on a dense
 set of times. The empty marginal forces equality of total masses. -/
 theorem measure_ext_of_eval [PseudoEMetricSpace E] [SecondCountableTopology E]
     [MeasurableSpace E] [BorelSpace E] {P Q : Measure (Cadlag E)} [IsFiniteMeasure P]

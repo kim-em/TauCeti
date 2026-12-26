@@ -8,23 +8,25 @@ module
 public import TauCeti.Probability.PointProcess.OccurrenceTime.Reconstruction
 public import Mathlib.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Occurrence times and the information in cumulative counts
 
 An adapted cumulative-mass process has stopping times given by its ordered
-`Measure.occurrenceTime`s. Local finiteness ensures that the threshold is attained,
-so this holds for the original filtration, without a right-continuity or completeness
-assumption. For integer-valued measures the converse holds as well: the count process
-is adapted exactly when all the occurrence times are stopping times.
+{name (full := MeasureTheory.Measure.occurrenceTime)}`Measure.occurrenceTime`s. Local finiteness
+ensures that the threshold is attained, so this holds for the original filtration, without a
+right-continuity or completeness assumption. For integer-valued measures the converse holds as well:
+the count process is adapted exactly when all the occurrence times are stopping times.
 
-The finite prefix through occurrence `n` is measurable for the sigma-algebra at
+The finite prefix through occurrence $`n` is measurable for the sigma-algebra at
 that occurrence. This supplies the past arrival coordinates used when restarting a
 counting process to identify successive interarrival laws. Missing occurrences retain
 the value infinity; atoms at zero and multiple occurrences are allowed.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge
   University Press, 2018, Chapter 7, especially Theorem 7.2.
 -/
 
@@ -55,7 +57,7 @@ theorem isStoppingTime_occurrenceTime
   rw [heq]
   exact measurableSet_le measurable_const (hN t)
 
-/-- At occurrence `n`, the entire prefix of occurrence times through index `n`
+/-- At occurrence {lean}`n`, the entire prefix of occurrence times through index {lean}`n`
 is measurable for the stopped sigma-algebra. This includes infinite occurrence times
 and retains multiplicities rather than requiring strictly increasing times. -/
 theorem measurable_occurrenceTime_prefix

@@ -12,17 +12,21 @@ import TauCeti.Probability.Distributions.MarchenkoPastur.Moments
 import TauCeti.Probability.Moments.WeakConvergence
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Integrability
 
+set_option doc.verso true
+
 /-!
 # The Marchenko–Pastur moment limit for sample covariance matrices
 
 For almost everywhere measurable random matrices with independent centred entries of unit second
 absolute moment, the expected spectral moments converge to the Marchenko–Pastur moments when the
 column dimension tends to infinity and the ratio of rows to columns converges. The row type is
-nonempty at every index, including when this ratio tends to zero. At each degree `k > 1`,
-the entries must eventually lie in `L^(2k)` with a uniform bound on their absolute moments of
-order `2k`. The formula `integral_pow_marchenkoPastur` identifies the limits of the leading counts,
-and `ProbabilityMeasure.tendsto_of_tendsto_integral_pow` turns moment convergence into weak
-convergence of the expected spectral measures.
+nonempty at every index, including when this ratio tends to zero. At each degree $`k > 1`, the
+entries must eventually lie in $`L^{2k}` with a uniform bound on their absolute moments of order
+$`2k`. The formula
+{name (full := TauCeti.Probability.integral_pow_marchenkoPastur)}`integral_pow_marchenkoPastur`
+identifies the limits of the leading counts, and
+{name (full := MeasureTheory.ProbabilityMeasure.tendsto_of_tendsto_integral_pow)}`ProbabilityMeasure.tendsto_of_tendsto_integral_pow`
+turns moment convergence into weak convergence of the expected spectral measures.
 
 ## References
 
@@ -39,7 +43,7 @@ namespace TauCeti.Probability
 
 /-- The leading covariance moment tends to the Marchenko–Pastur moment of the same degree
 when the column count tends to infinity, the row count is eventually positive and the ratio
-of rows to columns tends to `y`. -/
+of rows to columns tends to {lean}`y`. -/
 theorem tendsto_leadingCovarianceMoment {ι : Type*} {l : Filter ι} {p n : ι → ℕ}
     {y : ℝ≥0} (hn : Tendsto n l atTop) (hp : ∀ᶠ i in l, p i ≠ 0)
     (hy : Tendsto (fun i ↦ (p i : ℝ) / n i) l (𝓝 (y : ℝ))) (k : ℕ) :
@@ -79,12 +83,12 @@ variable {ι : Type*} {l : Filter ι} {Ω : ι → Type*} [∀ i, MeasurableSpac
   [∀ i, DecidableEq (p i)] [∀ i, Nonempty (p i)]
   {X : (i : ι) → Ω i → Matrix (p i) (n i) 𝕜} {y : ℝ≥0}
 
-/-- If the column dimension tends to infinity and the ratio of rows to columns tends to `y`, the
-`k`th expected spectral moment tends to the `k`th Marchenko–Pastur moment. The row types are
-nonempty and the matrices are almost everywhere measurable at every index. For positive `k`, the
-entries eventually have unit second absolute moment. For `k > 1`, they are also eventually
-independent, centred and in `L^(2k)`, with a uniform bound on their absolute moments of order
-`2k`. -/
+/-- If the column dimension tends to infinity and the ratio of rows to columns tends to {lean}`y`,
+the {lean}`k`th expected spectral moment tends to the {lean}`k`th Marchenko–Pastur moment. The row
+types are nonempty and the matrices are almost everywhere measurable at every index. For positive
+{lean}`k`, the entries eventually have unit second absolute moment. For $`k > 1`, they are also
+eventually independent, centred and in $`L^{2k}`, with a uniform bound on their absolute moments of
+order $`2k`. -/
 theorem tendsto_integral_pow_expectedCovarianceSpectralMeasure_marchenkoPastur (k : ℕ)
     (hn : Tendsto (fun i ↦ Fintype.card (n i)) l atTop)
     (hy : Tendsto (fun i ↦ (Fintype.card (p i) : ℝ) / Fintype.card (n i)) l (𝓝 (y : ℝ)))
@@ -123,10 +127,10 @@ theorem tendsto_integral_pow_expectedCovarianceSpectralMeasure_marchenkoPastur (
   have hlead := tendsto_leadingCovarianceMoment hn (.of_forall fun _ ↦ Fintype.card_ne_zero) hy k
   simpa only [sub_add_cancel, zero_add] using herror.add hlead
 
-/-- **Marchenko–Pastur convergence of the expected spectral measures by moments.** The row types
+/-- *Marchenko–Pastur convergence of the expected spectral measures by moments.* The row types
 are nonempty and the matrices are almost everywhere measurable at every index. The entries are
-eventually independent and centred with unit second absolute moment. For each degree `k > 1`, the
-entries eventually lie in `L^(2k)` and have uniformly bounded absolute moments of order `2k`. The
+eventually independent and centred with unit second absolute moment. For each degree $`k > 1`, the
+entries eventually lie in $`L^{2k}` and have uniformly bounded absolute moments of order $`2k`. The
 expected spectral measures converge weakly when the column dimension tends to infinity and the
 ratio of rows to columns converges. Sample spaces and entry laws may vary. At aspect ratio zero the
 limit is the point mass at one. -/

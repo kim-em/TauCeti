@@ -12,45 +12,50 @@ public import TauCeti.Probability.RandomField.Excursion.Upcrossings
 import Mathlib.Topology.Order.IntermediateValue
 import Mathlib.Order.Interval.Set.Basic
 import TauCeti.Topology.ConnectedComponents
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Components of a one-dimensional excursion set
 
-For `g : ℝ → ℝ`, a level `u` and `L : ℝ`, the *excursion set* of `g` above `u` in `[0, L]` is
-`{t ∈ [0, L] | u ≤ g t}`, and `excursionComponents g u L` is the set of its connected components,
-through Mathlib's `connectedComponentIn`.
+For $`g : \mathbb{R} \to \mathbb{R}`, a level $`u` and $`L : \mathbb{R}`, the _excursion set_ of
+$`g` above $`u` in $`[0, L]` is $`\{t \in [0, L] \mid u \le g(t)\}`, and
+{forward_lean (ns := TauCeti.LevelCrossing)}`excursionComponents g u L` is the set of its connected
+components, through Mathlib's {name}`connectedComponentIn`.
 
-If `0 ≤ L`, `g` is continuous on `[0, L]`, `g 0 ≠ u`, and the derivative of `g` does not
-vanish at the points of `[0, L]` on the level `u`, then the excursion set has
-`1_{g 0 ≥ u} + #upcrossings` components, where the upcrossings are those of
-`TauCeti.LevelCrossing.upcrossings`. The left end of every component is either `0` or an
-upcrossing: at a left end `a > 0` with `u < g a`, or with `g a = u` and a negative derivative, the
-excursion set would extend to the left of `a`. Conversely, `0` (when `u ≤ g 0`) and every
-upcrossing are left ends of their components, since `g < u` just before an upcrossing. So the map
-sending a point to its component is a bijection from these points onto the components, and the
-proof does not require a separate finiteness argument. An upcrossing at `L` gives the one-point
-component `{L}`.
+If $`0 \le L`, $`g` is continuous on $`[0, L]`, $`g 0 \ne u`, and the derivative of $`g` does not
+vanish at the points of $`[0, L]` on the level $`u`, then the excursion set has
+$`1_{g(0) \ge u} + \#\text{upcrossings}` components, where the upcrossings are those of
+{name}`TauCeti.LevelCrossing.upcrossings`. The left end of every component is either $`0` or an
+upcrossing: at a left end $`a > 0` with $`u < g(a)`, or with $`g(a) = u` and a negative derivative,
+the excursion set would extend to the left of $`a`. Conversely, $`0` (when $`u \le g 0`) and every
+upcrossing are left ends of their components, since $`g < u` just before an upcrossing. So the map
+sending a point to its component is a bijection from these points onto the components, and the proof
+does not require a separate finiteness argument. An upcrossing at $`L` gives the one-point component
+$`\{L\}`.
 
-The hypothesis `g 0 ≠ u` cannot be dropped: for `g t = t`, `u = 0` and `L = 1` the excursion set
-`[0, 1]` has one component, but `0` is an upcrossing and `u ≤ g 0`.
+The hypothesis $`g 0 \ne u` cannot be dropped: for $`g(t) = t`, $`u = 0` and $`L = 1` the excursion
+set $`[0, 1]` has one component, but $`0` is an upcrossing and $`u \le g 0`.
 
 ## Main definitions
 
-* `TauCeti.LevelCrossing.excursionComponents g u L`: the components of the excursion set, with
-  `TauCeti.LevelCrossing.mem_excursionComponents`.
+* {forward_lean}`TauCeti.LevelCrossing.excursionComponents g u L`: the components of the excursion
+  set, with {forward}`TauCeti.LevelCrossing.mem_excursionComponents`.
 
 ## Main results
 
-* `TauCeti.LevelCrossing.encard_excursionComponents_eq_of_continuousOn`: the component count
-  for `g` continuous on `[0, L]`.
-* `TauCeti.LevelCrossing.encard_excursionComponents_eq`: the same for `C¹` functions.
+* {forward}`TauCeti.LevelCrossing.encard_excursionComponents_eq_of_continuousOn`: the component
+  count for $`g` continuous on $`[0, L]`.
+* {forward}`TauCeti.LevelCrossing.encard_excursionComponents_eq`: the same for $`C^1` functions.
 
 ## References
 
-The definition `excursionComponents` follows `MSSS/RandomFields/Excursion.lean` of B. Braams,
-`lean-MSSS`, <https://github.com/bjbraams/lean-MSSS>.
+The definition {forward (full := TauCeti.LevelCrossing.excursionComponents)}`excursionComponents`
+follows the file MSSS/RandomFields/Excursion.lean of B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS), {url}`https://github.com/bjbraams/lean-MSSS`.
 
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer Monographs in
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer Monographs in
   Mathematics, Springer, 2007, (11.1.5), p. 265.
 -/
 
@@ -62,8 +67,8 @@ namespace TauCeti
 
 namespace LevelCrossing
 
-/-- The connected components of the excursion set `{t ∈ [0, L] | u ≤ g t}` of `g` above the
-level `u` in `[0, L]`. -/
+/-- The connected components of the excursion set {lean}`{t ∈ [0, L] | u ≤ g t}` of {lean}`g` above
+the level {lean}`u` in $`[0, L]`. -/
 def excursionComponents (g : ℝ → ℝ) (u L : ℝ) : Set (Set ℝ) :=
   {c | ∃ t ∈ {t ∈ Icc 0 L | u ≤ g t}, c = connectedComponentIn {t ∈ Icc 0 L | u ≤ g t} t}
 
@@ -76,7 +81,7 @@ theorem mem_excursionComponents {c : Set ℝ} :
       ∃ t ∈ {t ∈ Icc 0 L | u ≤ g t}, c = connectedComponentIn {t ∈ Icc 0 L | u ≤ g t} t := by
   rw [excursionComponents, mem_ofPred_eq]
 
-/-- `0`, when it lies in the excursion set, and every upcrossing are the least points of their
+/-- $`0`, when it lies in the excursion set, and every upcrossing are the least points of their
 components. -/
 private theorem le_of_mem_connectedComponentIn {a s : ℝ}
     (ha : a ∈ {t ∈ {t ∈ Icc 0 L | u ≤ g t} | t = 0} ∪ upcrossings g u L)
@@ -94,7 +99,7 @@ private theorem le_of_mem_connectedComponentIn {a s : ℝ}
   exact (hleft r ⟨(le_max_right _ _).trans_lt hr.1, hr.2⟩).not_ge
     (connectedComponentIn_subset _ _ hrC).2
 
-/-- The least point of the component of a point of the excursion set is `0` or an upcrossing. -/
+/-- The least point of the component of a point of the excursion set is $`0` or an upcrossing. -/
 private theorem sInf_mem_connectedComponentIn (hg : ContinuousOn g (Icc 0 L))
     (hreg : ∀ t ∈ Icc 0 L, g t = u → deriv g t ≠ 0) {t : ℝ}
     (ht : t ∈ {t ∈ Icc 0 L | u ≤ g t}) :
@@ -136,10 +141,10 @@ private theorem sInf_mem_connectedComponentIn (hg : ContinuousOn g (Icc 0 L))
     exact this.mono fun s hs => by rw [heq]; exact (neg_lt_neg_iff.1 hs).le
   · exact mem_upcrossings_of_hasDerivAt haS.1 heq.symm hda hpos
 
-/-- **Components and upcrossings**: if `0 ≤ L`, `g` is continuous on `[0, L]`, `g 0 ≠ u`, and the
-derivative of `g` does not vanish at the points of `[0, L]` on the level `u`, then the excursion
-set `{t ∈ [0, L] | u ≤ g t}` has `1_{u ≤ g 0}` plus the number of upcrossings of `u` in `[0, L]`
-connected components. -/
+/-- *Components and upcrossings*: if $`0 \le L`, {lean}`g` is continuous on $`[0, L]`,
+{lean}`g 0 ≠ u`, and the derivative of {lean}`g` does not vanish at the points of $`[0, L]` on the
+level {lean}`u`, then the excursion set {lean}`{t ∈ [0, L] | u ≤ g t}` has $`1_{u \le g 0}` plus the
+number of upcrossings of {lean}`u` in $`[0, L]` connected components. -/
 theorem encard_excursionComponents_eq_of_continuousOn
     (hg : ContinuousOn g (Icc 0 L)) (hL : 0 ≤ L) (h0 : g 0 ≠ u)
     (hreg : ∀ t ∈ Icc 0 L, g t = u → deriv g t ≠ 0) :
@@ -177,10 +182,10 @@ theorem encard_excursionComponents_eq_of_continuousOn
     rintro _ ⟨⟨-, ht⟩, rfl⟩
     exact h ht
 
-/-- **Components and upcrossings** for a `C¹` function: if `0 ≤ L`, `g 0 ≠ u`, and the derivative
-of `g` does not vanish at the points of `[0, L]` on the level `u`, then the excursion set
-`{t ∈ [0, L] | u ≤ g t}` has `1_{u ≤ g 0}` plus the number of upcrossings of `u` in `[0, L]`
-connected components. -/
+/-- *Components and upcrossings* for a $`C^1` function: if $`0 \le L`, {lean}`g 0 ≠ u`, and the
+derivative of {lean}`g` does not vanish at the points of $`[0, L]` on the level {lean}`u`, then the
+excursion set {lean}`{t ∈ [0, L] | u ≤ g t}` has $`1_{u \le g 0}` plus the number of upcrossings of
+{lean}`u` in $`[0, L]` connected components. -/
 theorem encard_excursionComponents_eq (hg : ContDiff ℝ 1 g) (hL : 0 ≤ L) (h0 : g 0 ≠ u)
     (hreg : ∀ t ∈ Icc 0 L, g t = u → deriv g t ≠ 0) :
     (excursionComponents g u L).encard =

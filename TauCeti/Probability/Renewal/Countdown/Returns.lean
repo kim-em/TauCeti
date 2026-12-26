@@ -9,14 +9,16 @@ public import TauCeti.Probability.Renewal.Countdown.Basic
 public import TauCeti.Probability.Process.MarkovChain
 public import Mathlib.Probability.Process.HittingTime
 
+set_option doc.verso true
+
 /-!
 # First returns of the renewal countdown chain
 
-For the countdown chain with reset law `μ`, the first entrance to zero at or after time `m`
-is almost surely `m + X m`. In particular the positive return time to zero is `1 + X 1`.
-Started at zero, `X 1` has law `μ`, so the return time has the law of the reset plus one.
+For the countdown chain with reset law $`\mu`, the first entrance to zero at or after time $`m`
+is almost surely $`m + X_m`. In particular the positive return time to zero is $`1 + X_1`.
+Started at zero, $`X_1` has law $`\mu`, so the return time has the law of the reset plus one.
 If the reset is obtained by subtracting one from a positive integer gap law, the first return
-has exactly that gap law, viewed in `WithTop ℕ`.
+has exactly that gap law, viewed in {lean}`WithTop ℕ`.
 
 These identities identify the return cycles of the residual-life chain with renewal gaps.
 They use no bounded-support or moment assumption; the extended return mean can be infinite.
@@ -25,7 +27,7 @@ Law transfer permits the same return-law assertion on arbitrary measurable sampl
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the residual-life chain for arithmetic renewals.
 -/
 
@@ -98,7 +100,7 @@ theorem hasLaw_hittingAfter_countdownKernel :
   filter_upwards [μ.ae_hittingAfter_countdownKernel (dirac 0) 1] with ω hω
   simpa only [Nat.add_comm] using hω
 
-/-- The probability of a positive return at time `j + 1` equals the reset mass at `j`,
+/-- The probability of a positive return at time $`j + 1` equals the reset mass at {lean}`j`,
 including an immediate return when the reset is zero. -/
 @[simp] theorem markovChainLaw_countdownKernel_hittingAfter_eq_succ (j : ℕ) :
     markovChainLaw (dirac 0) μ.countdownKernel
@@ -124,7 +126,7 @@ theorem hasLaw_hittingAfter_countdownKernel_map_pred (hμ : μ {0} = 0) :
   simpa only [heq] using (μ.map Nat.pred).hasLaw_hittingAfter_countdownKernel
 
 /-- The extended mean positive return time is the extended mean gap. This identity includes
-infinite means and uses the return time in `WithTop ℕ`, not a real-valued integral. -/
+infinite means and uses the return time in {lean}`WithTop ℕ`, not a real-valued integral. -/
 theorem lintegral_hittingAfter_countdownKernel_map_pred (hμ : μ {0} = 0) :
     ∫⁻ ω, ENat.toENNReal (Function.hittingAfter ω {0} 1)
         ∂markovChainLaw (dirac 0) (μ.map Nat.pred).countdownKernel =

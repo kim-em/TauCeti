@@ -9,13 +9,18 @@ public import Mathlib.MeasureTheory.Function.ConvergenceInMeasure
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import TauCeti.Analysis.QuadraticSums.BoundedVariation
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quadratic sums and continuous finite-variation perturbations
 
-The quadratic sum of a real process is its sum of squared increments along a finite grid.
-Repeated dates and grids with no intervals are allowed.
-`covariationSum` sums products of increments, and `tendstoInMeasure_covariationSum`
+The quadratic sum of a real process is its sum of squared increments along a finite grid. Repeated
+dates and grids with no intervals are allowed.
+{forward (full := TauCeti.Probability.covariationSum)}`covariationSum` sums products of increments,
+and
+{forward (full := TauCeti.Probability.tendstoInMeasure_covariationSum)}`tendstoInMeasure_covariationSum`
 transfers convergence of quadratic sums to convergence of these cross-increment sums by
 polarization.
 
@@ -31,7 +36,7 @@ hold outside a common sample-null set; no moment bound on total variation is ass
 
 ## References
 
-* D. Revuz and M. Yor, *Continuous Martingales and Brownian Motion*, third edition,
+* D. Revuz and M. Yor, _Continuous Martingales and Brownian Motion_, third edition,
   Chapter IV, §1.
 -/
 
@@ -70,7 +75,7 @@ theorem quadraticSum_nonneg {Ω : Type*} {n : ℕ} (B : ℝ≥0 → Ω → ℝ)
 def covariationSum {Ω : Type*} {n : ℕ} (X Y : ℝ≥0 → Ω → ℝ) (t : Fin (n + 1) → ℝ≥0) (ω : Ω) : ℝ :=
   ∑ i : Fin n, (X (t i.succ) ω - X (t i.castSucc) ω) * (Y (t i.succ) ω - Y (t i.castSucc) ω)
 
-/-- Evaluating `covariationSum` gives the finite sum of cross-increment products. -/
+/-- Evaluating {name}`covariationSum` gives the finite sum of cross-increment products. -/
 theorem covariationSum_def {Ω : Type*} {n : ℕ} (X Y : ℝ≥0 → Ω → ℝ)
     (t : Fin (n + 1) → ℝ≥0) (ω : Ω) : covariationSum X Y t ω =
       ∑ i : Fin n, (X (t i.succ) ω - X (t i.castSucc) ω) * (Y (t i.succ) ω - Y (t i.castSucc) ω) :=
@@ -99,7 +104,7 @@ theorem covariationSum_eq_quadraticSum_sub {Ω : Type*} {n : ℕ}
     Pi.add_apply, Pi.sub_apply]
   exact Finset.sum_congr rfl fun i _ ↦ by ring
 
-/-- If the quadratic sums of `X + Y` and `X - Y` converge in measure, then the cross-increment
+/-- If the quadratic sums of $`X + Y` and $`X - Y` converge in measure, then the cross-increment
 sums converge in measure to one quarter of the difference of the limits. -/
 theorem tendstoInMeasure_covariationSum {Ω ι : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {l : Filter ι} {N : ι → ℕ} {grid : ∀ k, Fin (N k + 1) → ℝ≥0}

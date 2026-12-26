@@ -10,23 +10,26 @@ public import TauCeti.Probability.Finance.SimpleStrategy.Congruence
 import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 import Mathlib.Order.Fin.Clamp
 import Mathlib.Topology.Order.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded elementary predictable integrands
 
-`TauCeti.ElementaryIntegrand` records a finite nondecreasing trading grid and bounded
+{forward}`TauCeti.ElementaryIntegrand` records a finite nondecreasing trading grid and bounded
 real positions measurable at the left endpoints. These are presentations, not a quotient
 by equality of processes: repeated dates and the empty grid are allowed. The associated
 process uses intervals open on the left and closed on the right, and is zero at time zero.
 
-The elementary integral is the existing `TauCeti.Finance.simpleGains`, not a new
+The elementary integral is the existing {name}`TauCeti.Finance.simpleGains`, not a new
 integration operator. Its finite-sum formula, path continuity, martingale property and
 finite-time Lᵖ membership provide the starting objects for stochastic-integral completion.
 Neither completion nor an integral of an arbitrary predictable process is asserted here.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.2: elementary predictable processes and their stochastic integrals.
 -/
 
@@ -41,18 +44,19 @@ namespace TauCeti
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- A finite-grid presentation of a bounded elementary real predictable integrand.
-The height on `(grid i, grid (i+1)]` is measurable at `grid i`. Boundedness is
-pointwise; no probability measure or usual-filtration condition is needed. -/
+/-- A finite-grid presentation of a bounded elementary real predictable integrand. The height on
+$`(\operatorname{grid}(i), \operatorname{grid}(i+1)]` is measurable at
+{forward_lean (ns := TauCeti.ElementaryIntegrand)}`grid i`. Boundedness is pointwise; no probability
+measure or usual-filtration condition is needed. -/
 @[ext]
 structure ElementaryIntegrand (ℱ : Filtration ℝ≥0 mΩ) where
   /-- Number of trading intervals. -/
   n : ℕ
-  /-- The `n+1` endpoints, including the terminal endpoint. -/
+  /-- The $`n+1` endpoints, including the terminal endpoint. -/
   grid : Fin (n + 1) → ℝ≥0
   /-- Endpoints are nondecreasing; empty intervals are permitted. -/
   monotone_grid : Monotone grid
-  /-- The positions on the `n` intervals. -/
+  /-- The positions on the {name (full := TauCeti.ElementaryIntegrand.n)}`n` intervals. -/
   height : Fin n → Ω → ℝ
   /-- Every position is known at its left endpoint. -/
   measurable_height : ∀ i, StronglyMeasurable[ℱ (grid i.castSucc)] (height i)
@@ -63,14 +67,14 @@ namespace ElementaryIntegrand
 
 variable {ℱ : Filtration ℝ≥0 mΩ} (K : ElementaryIntegrand ℱ)
 
-/-- Canonical total-index grid dates, clamped at the terminal endpoint beyond `K.n`. -/
+/-- Canonical total-index grid dates, clamped at the terminal endpoint beyond {lean}`K.n`. -/
 def dates (j : ℕ) : ℝ≥0 := K.grid (Fin.clamp j K.n)
 
-/-- Canonical total-index positions, extended by zero beyond `K.n`. -/
+/-- Canonical total-index positions, extended by zero beyond {lean}`K.n`. -/
 def positions (j : ℕ) : Ω → ℝ :=
   if h : j < K.n then K.height ⟨j, h⟩ else 0
 
-/-- The extended grid dates are nondecreasing on `ℕ`. -/
+/-- The extended grid dates are nondecreasing on $`\mathbb{N}`. -/
 theorem monotone_dates : Monotone K.dates :=
   K.monotone_grid.comp Fin.clamp_monotone
 
@@ -79,12 +83,12 @@ theorem dates_of_le {j : ℕ} (hj : j ≤ K.n) :
     K.dates j = K.grid ⟨j, Nat.lt_succ_of_le hj⟩ := by
   simp [dates, Fin.clamp, Nat.min_eq_left hj]
 
-/-- On `Fin (K.n + 1)`, the extended grid dates agree with `K.grid`. -/
+/-- On {lean}`Fin (K.n + 1)`, the extended grid dates agree with {lean}`K.grid`. -/
 @[simp]
 theorem dates_coe (i : Fin (K.n + 1)) : K.dates i = K.grid i :=
   K.dates_of_le (Fin.is_le i)
 
-/-- At or beyond `K.n`, the extended grid dates are clamped at the terminal grid point. -/
+/-- At or beyond {lean}`K.n`, the extended grid dates are clamped at the terminal grid point. -/
 @[simp]
 theorem dates_of_ge {j : ℕ} (hj : K.n ≤ j) : K.dates j = K.grid (Fin.last K.n) := by
   rw [dates, Fin.clamp_eq_last j K.n hj]
@@ -93,17 +97,17 @@ theorem dates_of_ge {j : ℕ} (hj : K.n ≤ j) : K.dates j = K.grid (Fin.last K.
 theorem positions_of_lt {j : ℕ} (hj : j < K.n) : K.positions j = K.height ⟨j, hj⟩ := by
   simp [positions, hj]
 
-/-- On `Fin K.n`, the extended positions agree with `K.height`. -/
+/-- On {lean}`Fin K.n`, the extended positions agree with {lean}`K.height`. -/
 @[simp]
 theorem positions_coe (i : Fin K.n) : K.positions i = K.height i :=
   K.positions_of_lt i.isLt
 
-/-- At or beyond `K.n`, the extended positions vanish. -/
+/-- At or beyond {lean}`K.n`, the extended positions vanish. -/
 @[simp]
 theorem positions_of_ge {j : ℕ} (hj : K.n ≤ j) : K.positions j = 0 := by
   simp [positions, not_lt.mpr hj]
 
-/-- Each extended position up to `K.n` is strongly measurable at its left grid date. -/
+/-- Each extended position up to {lean}`K.n` is strongly measurable at its left grid date. -/
 theorem measurable_positions (j : ℕ) (hj : j < K.n) :
     StronglyMeasurable[ℱ (K.dates j)] (K.positions j) := by
   have hd : K.dates j = K.grid (⟨j, hj⟩ : Fin K.n).castSucc := by
@@ -111,7 +115,7 @@ theorem measurable_positions (j : ℕ) (hj : j < K.n) :
   rw [hd, K.positions_of_lt hj]
   exact K.measurable_height ⟨j, hj⟩
 
-/-- Each extended position up to `K.n` lies in `Lᵖ(P)` on any finite measure space. -/
+/-- Each extended position up to {lean}`K.n` lies in $`L^p(P)` on any finite measure space. -/
 theorem memLp_positions {P : Measure Ω} [IsFiniteMeasure P] {p : ℝ≥0∞} (j : ℕ)
     (hj : j < K.n) : MemLp (K.positions j) p P := by
   obtain ⟨C, hC⟩ := K.bounded_height ⟨j, hj⟩
@@ -123,23 +127,25 @@ trading intervals. It vanishes outside the finite grid. -/
 def toProcess : ℝ≥0 → Ω → ℝ :=
   Finance.simpleHolding K.dates K.n K.positions
 
-/-- Defining equation for `ElementaryIntegrand.toProcess` in terms of `Finance.simpleHolding`. -/
+/-- Defining equation for {name}`ElementaryIntegrand.toProcess` in terms of
+{name}`Finance.simpleHolding`. -/
 theorem toProcess_eq_simpleHolding :
     K.toProcess = Finance.simpleHolding K.dates K.n K.positions := by
   rw [toProcess]
 
-/-- The elementary integral against an arbitrary real process `X`, with terminal partial
+/-- The elementary integral against an arbitrary real process {lean}`X`, with terminal partial
 intervals truncated at the evaluation time. -/
 def integral (X : ℝ≥0 → Ω → ℝ) : ℝ≥0 → Ω → ℝ :=
   Finance.simpleGains K.dates K.n K.positions X
 
-/-- Defining equation for `ElementaryIntegrand.integral` in terms of `Finance.simpleGains`. -/
+/-- Defining equation for {name}`ElementaryIntegrand.integral` in terms of
+{name}`Finance.simpleGains`. -/
 theorem integral_eq_simpleGains (X : ℝ≥0 → Ω → ℝ) :
     K.integral X = Finance.simpleGains K.dates K.n K.positions X := by
   rw [integral]
 
-/-- Presentations whose represented holdings agree `TauCeti.nnvolume`-almost everywhere along a
-sample path have identical elementary integrals at every time against any integrator. -/
+/-- Presentations whose represented holdings agree {name}`TauCeti.nnvolume`-almost everywhere along
+a sample path have identical elementary integrals at every time against any integrator. -/
 theorem integral_congr_of_ae_eq_nnvolume {K' : ElementaryIntegrand ℱ} {X : ℝ≥0 → Ω → ℝ} {ω : Ω}
     (h : (fun u ↦ K.toProcess u ω) =ᵐ[TauCeti.nnvolume] fun u ↦ K'.toProcess u ω)
     (t : ℝ≥0) :
@@ -147,7 +153,8 @@ theorem integral_congr_of_ae_eq_nnvolume {K' : ElementaryIntegrand ℱ} {X : ℝ
   Finance.simpleGains_congr_of_ae_eq_nnvolume
     (K.monotone_dates.monotoneOn _) (K'.monotone_dates.monotoneOn _) ω h t
 
-/-- Construct an `ElementaryIntegrand` from total-index grid and height data on `ℕ`. -/
+/-- Construct an {name}`ElementaryIntegrand` from total-index grid and height data on $`\mathbb{N}`.
+-/
 def ofTotal (n : ℕ) (τ : ℕ → ℝ≥0) (a : ℕ → Ω → ℝ)
     (hτ : MonotoneOn τ (Set.Iic n))
     (ha : ∀ j < n, StronglyMeasurable[ℱ (τ j)] (a j))
@@ -160,7 +167,7 @@ def ofTotal (n : ℕ) (τ : ℕ → ℝ≥0) (a : ℕ → Ω → ℝ)
   measurable_height := fun i ↦ ha i.val i.isLt
   bounded_height := fun i ↦ hb i.val i.isLt
 
-/-- The number of intervals of `ofTotal` equals `n`. -/
+/-- The number of intervals of {name}`ofTotal` equals {name}`n`. -/
 @[simp]
 theorem n_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -169,7 +176,8 @@ theorem n_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (ofTotal n τ a hτ ha hb).n = n := by
   rw [ofTotal]
 
-/-- The grid points of `ofTotal` agree with `τ` on `Fin ((ofTotal n τ a hτ ha hb).n + 1)`. -/
+/-- The grid points of {name}`ofTotal` agree with {lean}`τ` on
+{lean}`Fin ((ofTotal n τ a hτ ha hb).n + 1)`. -/
 @[simp]
 theorem grid_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -180,7 +188,8 @@ theorem grid_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
   unfold ofTotal
   rfl
 
-/-- The heights of `ofTotal` agree with `a` on `Fin (ofTotal n τ a hτ ha hb).n`. -/
+/-- The heights of {name}`ofTotal` agree with {lean}`a` on {lean}`Fin (ofTotal n τ a hτ ha hb).n`.
+-/
 @[simp]
 theorem height_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -191,7 +200,8 @@ theorem height_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
   unfold ofTotal
   rfl
 
-/-- The extended grid dates of `ofTotal` clamp `j` at `n` and evaluate `τ`. -/
+/-- The extended grid dates of {name}`ofTotal` clamp {lean}`j` at {name}`n` and evaluate {lean}`τ`.
+-/
 @[simp]
 theorem dates_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -200,7 +210,8 @@ theorem dates_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (ofTotal n τ a hτ ha hb).dates j = τ (min j n) := by
   simp [dates, ofTotal, Fin.clamp]
 
-/-- The extended positions of `ofTotal` agree with `a` below `n` and vanish from `n` onward. -/
+/-- The extended positions of {name}`ofTotal` agree with {lean}`a` below {name}`n` and vanish from
+{name}`n` onward. -/
 @[simp]
 theorem positions_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -211,8 +222,8 @@ theorem positions_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → �
   · simp [positions_of_lt, hj]
   · simp [positions_of_ge, not_lt.mp hj]
 
-/-- Rebuilding an elementary integrand from `K.n`, `K.dates`, and `K.positions` recovers `K`
-for any valid monotonicity, measurability, and boundedness proofs. -/
+/-- Rebuilding an elementary integrand from {lean}`K.n`, {lean}`K.dates`, and {lean}`K.positions`
+recovers {lean}`K` for any valid monotonicity, measurability, and boundedness proofs. -/
 @[simp]
 theorem ofTotal_dates_positions
     (hτ : MonotoneOn K.dates (Set.Iic K.n))
@@ -246,7 +257,7 @@ theorem integral_def (X : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω : Ω) :
   rw [← K.dates_coe i.castSucc, ← K.dates_coe i.succ, ← K.positions_coe i]
   simp only [Fin.val_castSucc, Fin.val_succ]
 
-/-- The predictable process of `ofTotal` equals `Finance.simpleHolding τ n a`. -/
+/-- The predictable process of {name}`ofTotal` equals {lean}`Finance.simpleHolding τ n a`. -/
 @[simp]
 theorem toProcess_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -259,7 +270,7 @@ theorem toProcess_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → �
     (fun j hj ↦ by simp [dates_ofTotal, hj])
     (fun j hj ↦ by simp [positions_ofTotal, hj]) t
 
-/-- The elementary integral of `ofTotal` equals `Finance.simpleGains τ n a X`. -/
+/-- The elementary integral of {name}`ofTotal` equals {lean}`Finance.simpleGains τ n a X`. -/
 @[simp]
 theorem integral_ofTotal {n : ℕ} {τ : ℕ → ℝ≥0} {a : ℕ → Ω → ℝ}
     (hτ : MonotoneOn τ (Set.Iic n))
@@ -351,7 +362,7 @@ theorem martingale_integral {P : Measure Ω} [SigmaFiniteFiltration P ℱ]
   exact ⟨C, Filter.Eventually.of_forall fun ω ↦ by simpa [positions, hj] using hC ω⟩
 
 /-- Finite-time Lᵖ membership is preserved by elementary integration with bounded heights.
-This includes `p = ∞`; only values of the integrator on the truncated finite grid are used. -/
+This includes $`p = \infty`; only values of the integrator on the truncated finite grid are used. -/
 theorem memLp_integral {P : Measure Ω} {p : ℝ≥0∞}
     {X : ℝ≥0 → Ω → ℝ} (hX : ∀ t, MemLp (X t) p P) (t : ℝ≥0) :
     MemLp (K.integral X t) p P := by
@@ -460,7 +471,7 @@ theorem integral_smul (c : ℝ) (X : ℝ≥0 → Ω → ℝ) (t : ℝ≥0) (ω :
   simpa only [integral, n_smul, dates_smul, positions_smul] using
     Finance.simpleGains_smul K.dates K.n c K.positions X t ω
 
-/-- A one-interval elementary integrand. The height is selected at `s`, not at `t`. -/
+/-- A one-interval elementary integrand. The height is selected at {lean}`s`, not at {lean}`t`. -/
 def single (s t : ℝ≥0) (hst : s ≤ t) (a : Ω → ℝ)
     (ha : StronglyMeasurable[ℱ s] a) (hb : ∃ C : ℝ, ∀ ω, |a ω| ≤ C) :
     ElementaryIntegrand ℱ where
@@ -481,7 +492,7 @@ theorem n_single (s t : ℝ≥0) (hst : s ≤ t) (a : Ω → ℝ)
     (single s t hst a ha hb).n = 1 := by
   simp [single]
 
-/-- The extended grid dates of a single interval equal `s` at `0` and `t` elsewhere. -/
+/-- The extended grid dates of a single interval equal {lean}`s` at $`0` and {lean}`t` elsewhere. -/
 @[simp]
 theorem dates_single (s t : ℝ≥0) (hst : s ≤ t) (a : Ω → ℝ)
     (ha : StronglyMeasurable[ℱ s] a) (hb : ∃ C : ℝ, ∀ ω, |a ω| ≤ C) (j : ℕ) :
@@ -492,7 +503,7 @@ theorem dates_single (s t : ℝ≥0) (hst : s ≤ t) (a : Ω → ℝ)
     rw [(single s t hst a ha hb).dates_of_ge (by simp [n_single])]
     simp [single]
 
-/-- The extended positions of a single interval equal `a` at `0` and `0` elsewhere. -/
+/-- The extended positions of a single interval equal {lean}`a` at $`0` and $`0` elsewhere. -/
 @[simp]
 theorem positions_single (s t : ℝ≥0) (hst : s ≤ t) (a : Ω → ℝ)
     (ha : StronglyMeasurable[ℱ s] a) (hb : ∃ C : ℝ, ∀ ω, |a ω| ≤ C) (j : ℕ) :

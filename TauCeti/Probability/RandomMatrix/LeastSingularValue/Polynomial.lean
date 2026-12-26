@@ -12,63 +12,69 @@ import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Analysis.Matrix.EntrywiseOpNorm
 import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A polynomial lower bound for the least singular value of `M + X`
+# A polynomial lower bound for the least singular value of $`M + X`
 
-Let `X` be an `N × N` random matrix with independent rows, each with independent entries of a
-law `ν` on `ℂ` with `κ`-controlled second moment and support in the disc `|x| ≤ N ^ C₂`, and
-let `M` be a deterministic matrix with `‖M‖ ≤ N ^ C₁`. Tao and Vu's least singular value
-theorem says that the least singular value of `M + X` is polynomially small only with
-polynomially small probability: for every `A` there is `B`, depending only on `κ`, `A`, `C₁` and
-`C₂`, with `P(s_min(M + X) < N ^ (-B)) ≤ N ^ (-A)` for all large `N`.
+Let $`X` be an $`N \times N` random matrix with independent rows, each with independent entries of a
+law $`\nu` on $`\mathbb{C}` with $`\kappa`-controlled second moment and support in the disc
+$`|x| \le N^C_2`, and let $`M` be a deterministic matrix with $`\|M\| \le N^C_1`. Tao and Vu's least
+singular value theorem says that the least singular value of $`M + X` is polynomially small only
+with polynomially small probability: for every $`A` there is $`B`, depending only on $`\kappa`,
+$`A`, $`C_1` and $`C_2`, with $`P(s_{\min}(M + X) < N^{-B}) \le N^{-A}` for all large $`N`.
 
 This is the polynomial bound that the circular law needs to control the logarithm of the least
-singular value of `Xₙ / √n - z I`, here for entries of polynomially bounded size. The
-truncation level `N ^ C₂` and the norm bound `N ^ C₁` may grow polynomially, which is what the
+singular value of $`X_n / \sqrt{n} - z I`, here for entries of polynomially bounded size. The
+truncation level $`N^C_2` and the norm bound $`N^C_1` may grow polynomially, which is what the
 truncation of an entry law of finite second moment produces
-(`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`).
+({name}`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`).
 
 ## Main results
 
-* `TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le`: for
-  `κ`, `A`, `C₁` and `C₂` there is `B` such that for all large `N`, every matrix `X` with
-  independent rows of independent entries of a law `ν` with `κ`-controlled second moment and
-  `|x| ≤ N ^ C₂` almost surely, and every `M` with `‖M‖ ≤ N ^ C₁`, the least singular value of
-  `M + X` is below `N ^ (-B)` with probability at most `N ^ (-A)`.
+* {forward}`TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le`: for
+  $`\kappa`, $`A`, $`C_1` and $`C_2` there is $`B` such that for all large $`N`, every matrix $`X`
+  with independent rows of independent entries of a law $`\nu` with $`\kappa`-controlled second
+  moment and $`|x| \le N^C_2` almost surely, and every $`M` with $`\|M\| \le N^C_1`, the least
+  singular value of $`M + X` is below $`N^{-B}` with probability at most $`N^{-A}`.
 
 ## Implementation notes
 
 The proof combines the conditional bound
-`ProbabilityTheory.iIndepFun.measure_minimalStretch_toEuclideanLin_add_lt_le`, which splits the
-unit sphere into poor and rich vectors and sums over level sets of the small ball probability,
+{name}`ProbabilityTheory.iIndepFun.measure_minimalStretch_toEuclideanLin_add_lt_le`, which splits
+the unit sphere into poor and rich vectors and sums over level sets of the small ball probability,
 with nets of the level sets from the inverse Littlewood–Offord theorem
-`TauCeti.Probability.eventually_exists_finset_isCover_setOf_le_smallBallProb` (exponent
-`ε = 1 / 8`) and the crude bound
-`TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`, which caps
-every small ball probability at a small radius by `1 - η`, `η = (2²² κ¹²)⁻¹`.
+{name}`TauCeti.Probability.eventually_exists_finset_isCover_setOf_le_smallBallProb` (exponent
+$`\varepsilon = 1 / 8`) and the crude bound
+{name}`TauCeti.Probability.HasControlledSecondMoment.smallBallProb_le_ofReal_one_sub`, which caps
+every small ball probability at a small radius by $`1 - \eta`, $`\eta = (2^{22} \kappa^{12})^{-1}`.
 
-The parameters are as follows, with `A' = max A 0`.
+The parameters are as follows, with {forward_lean}`A' = max A 0`.
 
-* Poor vectors have small ball probability at most `q₀ = N ^ (-(A' + 2))`; they contribute
-  `N q₀ = N ^ (-(A' + 1))`.
-* The levels are `p k = max (2 ^ (-k)) (q₀ / 2)` for `k ≤ N`, so consecutive levels differ by at
-  most the factor `2` and every level is at least `N ^ (-(A' + 3))`.
-* The ratio is `c = N ^ (1 / 8)` and there are `J = ⌈8 (A' + 2)⌉₊` radii, so `c ^ J q₀ ≥ 1`.
-* The radii are `r j = 2 √N t R ^ j` with `t = N ^ (-B)` and `R = 1 + L √N + N ^ (C₂ + 1)`, where
-  `L = N ^ C₁ + N ^ (C₂ + 1)` bounds `‖M + X‖` almost surely; with `m = 0` exceptional rows the
-  slack radii are `s j = t + L √N r j`. Since `R ≤ 4 N ^ D` with
-  `D = max (C₁ + 1 / 2) (C₂ + 3 / 2) ⊔ 0`, the choice `B = D J + 3 / 2` makes
-  `r J ≤ 2 · 4 ^ J / N`, below the radius `1 / (8 κ²)` of the crude bound.
+* Poor vectors have small ball probability at most $`q_0 = N^{-(A' + 2)}`; they contribute
+  $`N q_0 = N^{-(A' + 1)}`.
+* The levels are $`p k = \max (2^{-k}) (q_0 / 2)` for $`k \le N`, so consecutive levels differ by at
+  most the factor $`2` and every level is at least $`N^{-(A' + 3)}`.
+* The ratio is $`c = N^{1 / 8}` and there are $`J = \lceil8 (A' + 2)\rceil_+` radii, so
+  $`c^J q_0 \ge 1`.
+* The radii are $`r j = 2 \sqrt{N} t R^j` with $`t = N^{-B}` and
+  $`R = 1 + L \sqrt{N} + N^{C_2 + 1}`, where $`L = N^C_1 + N^{C_2 + 1}` bounds $`\|M + X\|` almost
+  surely; with $`m = 0` exceptional rows the slack radii are $`s j = t + L \sqrt{N} r j`. Since
+  $`R \le 4 N^D` with $`D = \max (C_1 + 1 / 2) (C_2 + 3 / 2) \sqcup 0`, the choice
+  $`B = D J + 3 / 2` makes $`r J \le 2 \cdot 4^J / N`, below the radius $`1 / (8 \kappa^2)` of the
+  crude bound.
 
-On the level `k` at radius `r j` a net has at most `N ^ (-3 N / 8) / p (k + 1) ^ N + exp (η N / 2)`
-points and each point fails with probability at most `min (c p k, 1 - η) ^ N`, so the level
-contributes at most `(2 N ^ (-1 / 4)) ^ N + exp (-η N / 2)`. There are `J N` levels, and the
-norm event has probability zero.
+On the level $`k` at radius $`r j` a net has at most
+$`N^{-3 N / 8} / p (k + 1)^N + \exp (\eta N / 2)` points and each point fails with probability at
+most $`\min (c p k, 1 - \eta)^N`, so the level contributes at most
+$`(2 N^{-1 / 4})^N + \exp (-\eta N / 2)`. There are $`J N` levels, and the norm event has
+probability zero.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Theorem 2.1 and its proof in §11, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -120,7 +126,7 @@ private theorem eventually_parameters (s : ℝ) {η B κ : ℝ} (hη : 0 < η) (
             ((div_le_one (by positivity)).2 (by linarith))
     linarith [mul_comm (log N) (-B)]
 
-/-- The level `max (2 ^ (-k)) (q / 2)` is at most twice the next one. -/
+/-- The level $`\max (2^{-k}) (q / 2)` is at most twice the next one. -/
 private theorem max_half_pow_le_two_mul (q : ℝ) (k : ℕ) :
     max ((1 / 2 : ℝ) ^ k) (q / 2) ≤ 2 * max ((1 / 2 : ℝ) ^ (k + 1)) (q / 2) := by
   have hleft := le_max_left ((1 / 2 : ℝ) ^ (k + 1)) (q / 2)
@@ -130,9 +136,9 @@ private theorem max_half_pow_le_two_mul (q : ℝ) (k : ℕ) :
   calc (1 / 2 : ℝ) ^ k = 2 * (1 / 2) ^ (k + 1) := by rw [pow_succ]; ring
     _ ≤ 2 * max ((1 / 2 : ℝ) ^ (k + 1)) (q / 2) := by gcongr
 
-/-- One level of the sum over level sets: a net of size `N ^ (-3 N / 8) / P' ^ N + exp (η N / 2)`,
-where each point fails with probability `min (N ^ (1 / 8) P, 1 - η) ^ N` and `P ≤ 2 P'`,
-contributes at most `2 ^ (-N) + exp (-η N / 2)` once `N ^ (-1 / 4) ≤ 1 / 4`. -/
+/-- One level of the sum over level sets: a net of size $`N^{-3 N / 8} / P'^N + \exp(\eta(N) / 2)`,
+where each point fails with probability $`\min (N^{1 / 8} P, 1 - \eta)^N` and $`P \le 2 P'`,
+contributes at most $`2^{-N} + \exp(-\eta(N) / 2)` once $`N^{-1 / 4} \le 1 / 4`. -/
 private theorem card_mul_min_pow_le {N : ℕ} {η P P' a : ℝ} (hN : 0 < (N : ℝ)) (hη1 : η ≤ 1)
     (hP : 0 ≤ P) (hP' : 0 < P') (hPP : P ≤ 2 * P')
     (hquart : (N : ℝ) ^ (-(1 / 4 : ℝ)) ≤ 1 / 4)
@@ -181,8 +187,8 @@ private theorem card_mul_min_pow_le {N : ℕ} {η P P' a : ℝ} (hN : 0 < (N : �
     ← ENNReal.ofReal_mul' (pow_nonneg hm N)]
   exact ENNReal.ofReal_le_ofReal hreal
 
-/-- The final count: if `q y = 1`, `a y = N ²` and `y ρ ≤ 2 / (4 J + 4)` with `N ≥ 2`, then
-`N q + J N ρ ≤ a`. -/
+/-- The final count: if {lean}`q * y = 1`, $`a y = N^2` and $`y \rho \le 2 / (4 J + 4)` with
+$`N \ge 2`, then $`N q + J N \rho \le a`. -/
 private theorem mul_add_mul_mul_le {x q a y ρ J : ℝ} (hx : 2 ≤ x) (hJ : 0 ≤ J) (ha : 0 < a)
     (hqy : q * y = 1) (hay : a * y = x ^ 2) (hyρ : y * ρ ≤ 2 / (4 * J + 4)) :
     x * q + J * (x * ρ) ≤ a := by
@@ -204,8 +210,8 @@ private theorem mul_add_mul_mul_le {x q a y ρ J : ℝ} (hx : 2 ≤ x) (hJ : 0 �
         exact (mul_le_mul_of_nonneg_left hyρ hJ).trans hJ2
     _ ≤ a := by linarith
 
-/-- The ratio of consecutive radii, `R = 1 + (N ^ C₁ + N N ^ C₂) √N + N ^ C₂ N`, is at most
-`4 N ^ D` for `D = max (C₁ + 1 / 2) (C₂ + 3 / 2) ⊔ 0` once `N ≥ 1`. -/
+/-- The ratio of consecutive radii, $`R = 1 + (N^C_1 + N N^C_2) \sqrt{N} + N^C_2 N`, is at most
+$`4 N^D` for $`D = \max (C_1 + 1 / 2) (C_2 + 3 / 2) \sqcup 0` once $`N \ge 1`. -/
 private theorem one_add_mul_sqrt_add_le {x : ℝ} (hx1 : 1 ≤ x) (C₁ C₂ : ℝ) :
     1 + (x ^ C₁ + x * x ^ C₂) * √x + x ^ C₂ * x ≤
       4 * x ^ max (max (C₁ + 1 / 2) (C₂ + 3 / 2)) 0 := by
@@ -224,21 +230,22 @@ private theorem one_add_mul_sqrt_add_le {x : ℝ} (hx1 : 1 ≤ x) (C₁ C₂ : �
   have := rpow_le_rpow_of_exponent_le hx1 (show C₂ + 1 ≤ D by linarith)
   linarith
 
-/-- With the ratio `R = 1 + L √N + T N`, a radius `r ≥ t` grows in one step enough to cover the
-slack radius `t + L √N r` plus the shift `T N r` of the small ball radius caused by moving to a net
-point within `r` in each coordinate: `t + L √N r + T N r ≤ r R`. -/
+/-- With the ratio $`R = 1 + L \sqrt{N} + T N`, a radius $`r \ge t` grows in one step enough to
+cover the slack radius $`t + L \sqrt{N} r` plus the shift $`T N r` of the small ball radius caused
+by moving to a net point within {lean}`r` in each coordinate: $`t + L \sqrt{N} r + T N r \le r R`.
+-/
 private theorem add_mul_add_mul_le_mul {t L T x r R : ℝ} (htr : t ≤ r)
     (hR : R = 1 + L * √x + T * x) : t + L * (√x * r) + T * (x * r) ≤ r * R := by
   rw [hR]
   linear_combination htr
 
-/-- **A polynomial lower bound for the least singular value** (Tao–Vu, Theorem 2.1, for entries
-of polynomially bounded size). For all `κ`, `A`, `C₁` and `C₂` there is `B` such that for all
-large `N` the following holds. Let `X` be a random `N × N` matrix with independent rows, each
-with independent entries of a law `ν` on `ℂ` with `κ`-controlled second moment and
-`|x| ≤ N ^ C₂` for `ν`-almost every `x`, and let `M` be a deterministic matrix with
-`‖M‖ ≤ N ^ C₁`. Then the least singular value of `M + X` is below `N ^ (-B)` with probability at
-most `N ^ (-A)`. -/
+/-- *A polynomial lower bound for the least singular value* (Tao–Vu, Theorem 2.1, for entries of
+polynomially bounded size). For all {lean}`κ`, {lean}`A`, {lean}`C₁` and {lean}`C₂` there is $`B`
+such that for all large $`N` the following holds. Let $`X` be a random $`N \times N` matrix with
+independent rows, each with independent entries of a law $`\nu` on $`\mathbb{C}` with
+{lean}`κ`-controlled second moment and $`|x| \le N^C_2` for $`\nu`-almost every $`x`, and let $`M`
+be a deterministic matrix with $`\|M\| \le N^C_1`. Then the least singular value of $`M + X` is
+below $`N^{-B}` with probability at most $`N^{-A}`. -/
 theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le (κ A C₁ C₂ : ℝ) :
     ∃ B : ℝ, ∀ᶠ N : ℕ in atTop, ∀ {Ω : Type u} {n : Type v} [MeasurableSpace Ω] [Fintype n]
       [DecidableEq n] {P : Measure Ω} {X : Ω → Matrix n n ℂ} {ν : Measure ℂ},

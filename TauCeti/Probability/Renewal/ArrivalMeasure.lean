@@ -10,31 +10,35 @@ public import TauCeti.Probability.Renewal.Measure
 public import TauCeti.Probability.PointProcess.OccurrenceTime.Gap
 public import Mathlib.MeasureTheory.Measure.GiryMonad
 import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The random measure of renewal arrivals
 
-`renewalArrivalMeasure T ω` places one Dirac mass at each positive-index arrival of the
-renewal process with increments `T`. It omits the artificial arrival at index zero, but
-retains genuine arrivals at zero and repeated arrivals. Its evaluation on `[0,t]` is the
-extended renewal count, interarrival extraction recovers the increments pointwise, and local
-finiteness is equivalent to nonexplosion.
+{forward_lean (ns := TauCeti.Probability)}`renewalArrivalMeasure T ω` places one Dirac mass at each
+positive-index arrival of the renewal process with increments $`T`. It omits the artificial arrival
+at index zero, but retains genuine arrivals at zero and repeated arrivals. Its evaluation on
+$`[0,t]` is the extended renewal count, interarrival extraction recovers the increments pointwise,
+and local finiteness is equivalent to nonexplosion.
 
-The construction is measurable into Mathlib's space of measures with its evaluation
-σ-algebra. Its entire law transfers to the canonical product realization of i.i.d.
-increments. Its intensity, expressed using `Measure.bind`, is `F ∗ F.renewalMeasure`, not
-the renewal measure itself: the latter also includes the artificial initial arrival.
+The construction is measurable into Mathlib's space of measures with its evaluation σ-algebra. Its
+entire law transfers to the canonical product realization of i.i.d. increments. Its intensity,
+expressed using {name (full := MeasureTheory.Measure.bind)}`Measure.bind`, is
+$`F \ast \operatorname{renewalMeasure}(F)`, not the renewal measure itself: the latter also includes
+the artificial initial arrival.
 
 Pointwise positivity lemmas rule out mass at zero and bound singleton masses by one.
-For exponential increments, counts on `(0,t]` almost surely agree with the existing
+For exponential increments, counts on $`(0,t]` almost surely agree with the existing
 natural-valued renewal counts; the corresponding natural-valued counts have Poisson laws.
 No independent increment or Poisson random-measure characterization is asserted here.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, §1, for renewal arrivals and the renewal measure.
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2017, Chapters 2 and 7, for occurrence measures and exponential arrival times.
 -/
 
@@ -79,7 +83,7 @@ theorem renewalArrivalMeasure_apply (ω : Ω) (s : Set ℝ≥0) :
   simp [renewalArrivalMeasure_def, Measure.sum_apply_of_countable, Measure.dirac_apply,
     Pi.one_def]
 
-/-- Counting arrivals on `[0,t]` recovers the extended renewal count, including at zero. -/
+/-- Counting arrivals on $`[0,t]` recovers the extended renewal count, including at zero. -/
 @[simp]
 theorem renewalArrivalMeasure_Iic (ω : Ω) (t : ℝ≥0) :
     renewalArrivalMeasure T ω (Iic t) = renewalCount T t ω := by
@@ -108,9 +112,9 @@ theorem occurrenceGap_renewalArrivalMeasure (ω : Ω) (n : ℕ) :
       occurrenceTime_renewalArrivalMeasure, occurrenceTime_renewalArrivalMeasure,
       arrival_succ, ENNReal.coe_add, ENNReal.add_sub_cancel_left ENNReal.coe_ne_top]
 
-/-- When the `n`-th interarrival gap of `N ω` is finite, casting the `(n + 1)`-th arrival of its
-nonnegative-real gaps recovers its `n`-th occurrence time, without assuming local finiteness or
-integrality. -/
+/-- When the {lean}`n`-th interarrival gap of {lean}`N ω` is finite, casting the $`(n + 1)`-th
+arrival of its nonnegative-real gaps recovers its {lean}`n`-th occurrence time, without assuming
+local finiteness or integrality. -/
 theorem coe_arrival_succ_toNNReal_occurrenceGap {N : Ω → Measure ℝ≥0} {ω : Ω} {n : ℕ}
     (hn : (N ω).occurrenceGap n ≠ ∞) :
     (arrival (fun k ω => ((N ω).occurrenceGap k).toNNReal) (n + 1) ω : ℝ≥0∞) =
@@ -144,7 +148,7 @@ theorem renewalArrivalMeasure_comp {Ω' : Type*} (g : Ω' → Ω) (ω : Ω') :
   simp only [renewalArrivalMeasure_def, arrival_def]
 
 /-- Any renewal arrival measure factors through the coordinate evaluation arrival measure on
-`ℕ → ℝ≥0`. -/
+$`\mathbb{N} \to \mathbb{R}\ge0`. -/
 theorem renewalArrivalMeasure_eq_comp_eval :
     renewalArrivalMeasure T =
       renewalArrivalMeasure (fun n (w : ℕ → ℝ≥0) => w n) ∘ (fun ω n => T n ω) :=
@@ -170,7 +174,7 @@ theorem renewalArrivalMeasure_singleton_zero {ω : Ω} (hT : 0 < T 0 ω) :
     simpa only [hfirst] using monotone_arrival T ω (Nat.succ_le_succ (Nat.zero_le n))
   simpa only [mem_singleton_iff] using ne_of_gt (hT.trans_le hle)
 
-/-- If the first increment is positive, counting on `(0,t]` agrees with counting on `[0,t]`.
+/-- If the first increment is positive, counting on $`(0,t]` agrees with counting on $`[0,t]`.
 No nonexplosion assumption is needed, and the count may be infinite. -/
 theorem renewalArrivalMeasure_Ioc {ω : Ω} (hT : 0 < T 0 ω) (t : ℝ≥0) :
     renewalArrivalMeasure T ω (Ioc 0 t) = renewalCount T t ω := by
@@ -268,7 +272,7 @@ theorem map_renewalArrivalMeasure_eq_infinitePi_map (hT : ∀ n, Measurable (T n
   simp_rw [fun n => (hid n).map_eq]
 
 /-- The intensity of the arrival measure is the renewal measure with the artificial initial
-arrival removed, expressed without subtraction as `F ∗ U`. This includes explosive laws. -/
+arrival removed, expressed without subtraction as $`F * U`. This includes explosive laws. -/
 theorem bind_renewalArrivalMeasure (hT : ∀ n, Measurable (T n))
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P) :
     P.bind (renewalArrivalMeasure T) = (P.map (T 0)) ∗ (P.map (T 0)).renewalMeasure := by
@@ -285,7 +289,7 @@ theorem bind_renewalArrivalMeasure (hT : ∀ n, Measurable (T n))
     Measure.bind_dirac_eq_map P (measurable_arrival hT (n + 1)),
     (hasLaw_arrival hindep hid (n + 1)).map_eq]
 
-/-- For exponential increments the arrival-measure counts on `(0,t]` agree with the natural
+/-- For exponential increments the arrival-measure counts on $`(0,t]` agree with the natural
 renewal counts, on one event for every time. -/
 theorem ae_renewalArrivalMeasure_Ioc_eq_of_expMeasure {r : ℝ≥0}
     (hindep : iIndepFun T P)
@@ -296,7 +300,7 @@ theorem ae_renewalArrivalMeasure_Ioc_eq_of_expMeasure {r : ℝ≥0}
   intro t
   rw [renewalArrivalMeasure_Ioc T (by exact_mod_cast hpos), natCast_renewalCountNat hω]
 
-/-- The natural counts of exponential renewal arrivals on `(0,t]` have the Poisson law.
+/-- The natural counts of exponential renewal arrivals on $`(0,t]` have the Poisson law.
 Taking the natural floor of the real mass only changes the count on a null set. -/
 theorem hasLaw_renewalArrivalMeasure_Ioc_poissonMeasure {r : ℝ≥0}
     (hindep : iIndepFun T P)
@@ -307,8 +311,8 @@ theorem hasLaw_renewalArrivalMeasure_Ioc_poissonMeasure {r : ℝ≥0}
   filter_upwards [ae_renewalArrivalMeasure_Ioc_eq_of_expMeasure hindep hlaw] with ω hω
   simp [hω t]
 
-/-- For independent exponential increments of rate `r`, the arrival-measure mass of `(0, t]`
-divided by `t` converges almost surely to `r` along all nonnegative real times. -/
+/-- For independent exponential increments of rate {lean}`r`, the arrival-measure mass of $`(0, t]`
+divided by $`t` converges almost surely to {lean}`r` along all nonnegative real times. -/
 theorem ae_tendsto_renewalArrivalMeasure_Ioc_div_of_expMeasure {r : ℝ≥0}
     (hindep : iIndepFun T P)
     (hlaw : ∀ n, HasLaw (fun ω => (T n ω : ℝ)) (expMeasure r) P) :

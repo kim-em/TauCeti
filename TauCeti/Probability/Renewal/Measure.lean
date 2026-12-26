@@ -11,56 +11,64 @@ public import TauCeti.Probability.Renewal.Count
 public import TauCeti.Probability.Renewal.Moments
 import TauCeti.MeasureTheory.Measure.Dirac
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The renewal measure and the renewal function
 
-For a measure `F` on an additive monoid, the renewal measure is the sum of its convolution powers,
+For a measure $`F` on an additive monoid, the renewal measure is the sum of its convolution powers,
 
-```text
+```
 U = ∑ n, F^{∗n} = δ₀ + F + F ∗ F + ⋯,
 ```
 
-where `F^{∗0} = δ₀` is `Measure.convolutionPower F 0`. It satisfies the renewal equation
-`U = δ₀ + F ∗ U`. When `F` is the law of the increments of a renewal process, `F^{∗n}` is the law
-of the `n`-th arrival time, so `U s` is the expected number of arrival times in `s`, counting the
-artificial arrival at time zero. This file proves that identity for the intervals `[0, t]`.
+where $`F^{*0} = \delta_0` is {name}`MeasureTheory.Measure.convolutionPower` applied to $`F` and
+$`0`. It satisfies the renewal equation $`U = \delta_0 + F * U`. When $`F` is the law of the
+increments of a renewal process, $`F^{*n}` is the law of the $`n`-th arrival time, so $`U s` is the
+expected number of arrival times in $`s`, counting the artificial arrival at time zero. This file
+proves that identity for the intervals $`[0, t]`.
 
-On the half-line `ℝ≥0`, the renewal function is `m t = (F ∗ U) [0, t] = ∑_{n ≥ 1} F^{∗n} [0, t]`.
-For independent increments with law `F`, it is the expected count `𝔼[N t]` of the renewal process,
-and `U [0, t] = 1 + m t`; this holds also when `F` has an atom at zero. If `F` is a probability
-measure with `F {0} < 1`, the finite moments of the renewal counts show that `m t` is finite. Hence
-`U` is finite on bounded intervals, and `m` is nondecreasing and right-continuous. The renewal
-measure and the renewal function are the objects of the renewal limit theorems and of the solution
-`g = h ∗ U` of the renewal equation `g = h + g ∗ F`.
+On the half-line $`\mathbb{R}\ge0`, the renewal function is
+$`m t = (F * U) [0, t] = \sum_{n \ge 1} F^{*n} [0, t]`. For independent increments with law $`F`, it
+is the expected count $`\mathbb{E}[N t]` of the renewal process, and $`U [0, t] = 1 + m t`; this
+holds also when $`F` has an atom at zero. If $`F` is a probability measure with $`F \{0\} < 1`, the
+finite moments of the renewal counts show that $`m t` is finite. Hence $`U` is finite on bounded
+intervals, and $`m` is nondecreasing and right-continuous. The renewal measure and the renewal
+function are the objects of the renewal limit theorems and of the solution $`g = h * U` of the
+renewal equation $`g = h + g * F`.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.renewalMeasure` — the renewal measure `∑ n, F^{∗n}`.
-* `MeasureTheory.Measure.renewalFunction` — the renewal function `t ↦ (F ∗ U) [0, t]` on `ℝ≥0`.
+* {forward}`MeasureTheory.Measure.renewalMeasure` — the renewal measure $`\sum_n F^{*n}`.
+* {forward}`MeasureTheory.Measure.renewalFunction` — the renewal function
+  $`t \mapsto (F * U) [0, t]` on $`\mathbb{R}\ge0`.
 
 ## Main results
 
-* `MeasureTheory.Measure.convolutionPower_le_renewalMeasure`,
-  `MeasureTheory.Measure.summable_convolutionPower_real` — each `F^{∗n}` is dominated by `U`, and
-  the masses `F^{∗n} s` are summable when `U s` is finite.
-* `MeasureTheory.Measure.isLocallyFiniteMeasure_of_renewalMeasure` — `F` is locally finite when
-  `U` is.
-* `MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv` — the renewal equation
-  `U = δ₀ + F ∗ U`, and `MeasureTheory.Measure.renewalMeasure_sub_dirac`, identifying
-  `U - δ₀` with `F ∗ U`.
-* `MeasureTheory.Measure.renewalFunction_eq_tsum` — `m t = ∑_{n ≥ 1} F^{∗n} [0, t]`.
-* `MeasureTheory.Measure.renewalMeasure_Iic` — `U [0, t] = 1 + m t`.
-* `TauCeti.Probability.lintegral_renewalCount` — `𝔼[N t] = m t` for i.i.d. increments, and
-  `TauCeti.Probability.integral_renewalCountNat`, its real form for the natural-valued count.
-* `MeasureTheory.Measure.renewalFunction_lt_top`,
-  `MeasureTheory.Measure.isLocallyFiniteMeasure_renewalMeasure` — local finiteness when
-  `F {0} < 1`.
-* `MeasureTheory.Measure.continuousWithinAt_renewalFunction_Ici` — right continuity of `m`.
+* {forward}`MeasureTheory.Measure.convolutionPower_le_renewalMeasure`,
+  {forward}`MeasureTheory.Measure.summable_convolutionPower_real` — each $`F^{*n}` is dominated by
+  $`U`, and the masses $`F^{*n} s` are summable when $`U s` is finite.
+* {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_of_renewalMeasure` — $`F` is locally finite
+  when $`U` is.
+* {forward}`MeasureTheory.Measure.renewalMeasure_eq_dirac_add_conv` — the renewal equation
+  $`U = \delta_0 + F * U`, and {forward}`MeasureTheory.Measure.renewalMeasure_sub_dirac`,
+  identifying $`U - \delta_0` with $`F * U`.
+* {forward}`MeasureTheory.Measure.renewalFunction_eq_tsum` — $`m t = \sum_{n \ge 1} F^{*n} [0, t]`.
+* {forward}`MeasureTheory.Measure.renewalMeasure_Iic` — $`U [0, t] = 1 + m t`.
+* {forward}`TauCeti.Probability.lintegral_renewalCount` — $`\mathbb{E}[N t] = m t` for i.i.d.
+  increments, and {forward}`TauCeti.Probability.integral_renewalCountNat`, its real form for the
+  natural-valued count.
+* {forward}`MeasureTheory.Measure.renewalFunction_lt_top`,
+  {forward}`MeasureTheory.Measure.isLocallyFiniteMeasure_renewalMeasure` — local finiteness when
+  $`F \{0\} < 1`.
+* {forward}`MeasureTheory.Measure.continuousWithinAt_renewalFunction_Ici` — right continuity of
+  $`m`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -79,10 +87,11 @@ section RenewalMeasure
 
 variable {α : Type*} [MeasurableSpace α] [AddMonoid α]
 
-/-- The renewal measure `∑ n, μ^{∗n}` of a measure `μ`: the sum of all its convolution powers,
-including the point mass `μ^{∗0} = δ₀`. For the law `μ` of the increments of a renewal process,
-its mass on `[0, t]` is one more than the expected number of arrivals in `[0, t]`
-(`renewalMeasure_Iic` and `TauCeti.Probability.lintegral_renewalCount`). -/
+/-- The renewal measure $`\sum_n \mu^{*n}` of a measure {lean}`μ`: the sum of all its convolution
+powers, including the point mass $`\mu^{*0} = \delta_0`. For the law {lean}`μ` of the increments of
+a renewal process, its mass on $`[0, t]` is one more than the expected number of arrivals in
+$`[0, t]` ({forward}`renewalMeasure_Iic` and {forward}`TauCeti.Probability.lintegral_renewalCount`).
+-/
 def renewalMeasure (μ : Measure α) : Measure α :=
   Measure.sum μ.convolutionPower
 
@@ -106,7 +115,7 @@ theorem convolutionPower_le_renewalMeasure (μ : Measure α) (n : ℕ) :
     μ.convolutionPower n ≤ μ.renewalMeasure :=
   le_sum _ n
 
-/-- An s-finite measure is dominated by its renewal measure, of which it is the term `μ^{∗1}`. -/
+/-- An s-finite measure is dominated by its renewal measure, of which it is the term $`\mu^{*1}`. -/
 theorem le_renewalMeasure [MeasurableAdd₂ α] (μ : Measure α) [SFinite μ] :
     μ ≤ μ.renewalMeasure :=
   (convolutionPower_one μ).ge.trans (convolutionPower_le_renewalMeasure μ 1)
@@ -117,8 +126,8 @@ theorem isLocallyFiniteMeasure_of_renewalMeasure [MeasurableAdd₂ α] [Topologi
     IsLocallyFiniteMeasure μ :=
   isLocallyFiniteMeasure_of_le (le_renewalMeasure μ)
 
-/-- The masses of a set `s` under the convolution powers are summable when the renewal measure
-gives `s` finite mass. No measurability of `s` is needed. -/
+/-- The masses of a set {lean}`s` under the convolution powers are summable when the renewal measure
+gives {lean}`s` finite mass. No measurability of {lean}`s` is needed. -/
 theorem summable_convolutionPower_real {μ : Measure α} {s : Set α}
     (hU : μ.renewalMeasure s ≠ ∞) : Summable fun n ↦ (μ.convolutionPower n).real s :=
   ENNReal.summable_toReal (ne_top_of_le_ne_top hU (le_sum_apply _ s))
@@ -128,13 +137,13 @@ instance sfinite_renewalMeasure (μ : Measure α) : SFinite μ.renewalMeasure :=
   rw [renewalMeasure_def]
   infer_instance
 
-/-- Convolving the renewal measure with `μ` removes the term `μ^{∗0} = δ₀`:
-`μ ∗ U = ∑ n, μ^{∗(n + 1)}`. -/
+/-- Convolving the renewal measure with {lean}`μ` removes the term $`\mu^{*0} = \delta_0`:
+$`\mu * U = \sum_n \mu^{*(n + 1)}`. -/
 theorem conv_renewalMeasure [MeasurableAdd₂ α] (μ : Measure α) [SFinite μ] :
     μ ∗ μ.renewalMeasure = Measure.sum fun n ↦ μ.convolutionPower (n + 1) := by
   simp_rw [renewalMeasure_def, conv_sum, convolutionPower_succ']
 
-/-- **The renewal equation** `U = δ₀ + μ ∗ U` for the renewal measure `U` of `μ`. -/
+/-- *The renewal equation* $`U = \delta_0 + \mu * U` for the renewal measure $`U` of {lean}`μ`. -/
 theorem renewalMeasure_eq_dirac_add_conv [MeasurableAdd₂ α] (μ : Measure α) [SFinite μ] :
     μ.renewalMeasure = dirac 0 + μ ∗ μ.renewalMeasure := by
   ext s hs
@@ -142,7 +151,7 @@ theorem renewalMeasure_eq_dirac_add_conv [MeasurableAdd₂ α] (μ : Measure α)
     renewalMeasure_apply _,
     tsum_eq_zero_add' CompleteLattice.summable, convolutionPower_zero]
 
-/-- Removing the artificial point mass at zero from the renewal measure leaves `μ ∗ U`. -/
+/-- Removing the artificial point mass at zero from the renewal measure leaves $`\mu * U`. -/
 theorem renewalMeasure_sub_dirac [MeasurableAdd₂ α] (μ : Measure α) [SFinite μ] :
     μ.renewalMeasure - dirac 0 = μ ∗ μ.renewalMeasure := by
   conv_lhs => rw [renewalMeasure_eq_dirac_add_conv, add_comm, Measure.add_sub_cancel]
@@ -155,24 +164,24 @@ section RenewalFunction
 
 variable (μ : Measure ℝ≥0)
 
-/-- The renewal function `t ↦ (μ ∗ U) [0, t]` of a measure `μ` on `ℝ≥0`, where `U` is the
-renewal measure of `μ`. It equals `∑_{n ≥ 1} μ^{∗n} [0, t]` (`renewalFunction_eq_tsum`), and for
-independent increments with law `μ` it is the expected count of the renewal process
-(`TauCeti.Probability.lintegral_renewalCount`). -/
+/-- The renewal function $`t \mapsto (\mu * U) [0, t]` of a measure {lean}`μ` on $`\mathbb{R}\ge0`,
+where $`U` is the renewal measure of {lean}`μ`. It equals $`\sum_{n \ge 1} \mu^{*n} [0, t]`
+({forward}`renewalFunction_eq_tsum`), and for independent increments with law {lean}`μ` it is the
+expected count of the renewal process ({forward}`TauCeti.Probability.lintegral_renewalCount`). -/
 def renewalFunction (t : ℝ≥0) : ℝ≥0∞ :=
   (μ ∗ μ.renewalMeasure) (Iic t)
 
 theorem renewalFunction_def (t : ℝ≥0) :
     μ.renewalFunction t = (μ ∗ μ.renewalMeasure) (Iic t) := (rfl)
 
-/-- The renewal function is the sum of the masses of `[0, t]` under the positive convolution
+/-- The renewal function is the sum of the masses of $`[0, t]` under the positive convolution
 powers. -/
 theorem renewalFunction_eq_tsum [SFinite μ] (t : ℝ≥0) :
     μ.renewalFunction t = ∑' n, μ.convolutionPower (n + 1) (Iic t) := by
   rw [renewalFunction_def, conv_renewalMeasure, MeasureTheory.Measure.sum_apply _ measurableSet_Iic]
 
-/-- The renewal measure of `[0, t]` is one more than the renewal function at `t`: the extra unit
-is the point mass `μ^{∗0} = δ₀`. -/
+/-- The renewal measure of $`[0, t]` is one more than the renewal function at {lean}`t`: the extra
+unit is the point mass $`\mu^{*0} = \delta_0`. -/
 theorem renewalMeasure_Iic [SFinite μ] (t : ℝ≥0) :
     μ.renewalMeasure (Iic t) = 1 + μ.renewalFunction t := by
   rw [renewalMeasure_eq_dirac_add_conv, _root_.add_apply,
@@ -220,8 +229,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {T : ℕ → Ω → ℝ≥0}
 
-/-- **The renewal function is the expected count.** For independent, identically distributed
-increments, the expected number of arrivals in `[0, t]` is the renewal function of the common law
+/-- *The renewal function is the expected count.* For independent, identically distributed
+increments, the expected number of arrivals in $`[0, t]` is the renewal function of the common law
 of the increments. No assumption is made on the atom of the law at zero, and both sides may be
 infinite. -/
 theorem lintegral_renewalCount (hindep : iIndepFun T P)
@@ -242,9 +251,9 @@ theorem lintegral_renewalCount (hindep : iIndepFun T P)
   rw [lintegral_indicator_const₀ (hnull n), one_mul, ← (hS (n + 1)).map_eq,
     Measure.map_apply_of_aemeasurable (hS (n + 1)).aemeasurable measurableSet_Iic]
 
-/-- The real form of `TauCeti.Probability.lintegral_renewalCount`: for independent, identically
-distributed increments that are not almost surely zero, the mean of the natural-valued count at
-time `t` is the renewal function of the increment law. -/
+/-- The real form of {name}`TauCeti.Probability.lintegral_renewalCount`: for independent,
+identically distributed increments that are not almost surely zero, the mean of the natural-valued
+count at time {lean}`t` is the renewal function of the increment law. -/
 theorem integral_renewalCountNat (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (t : ℝ≥0) :
     ∫ ω, (renewalCountNat T t ω : ℝ) ∂P = ((P.map (T 0)).renewalFunction t).toReal := by
@@ -261,9 +270,9 @@ namespace MeasureTheory.Measure
 
 variable (μ : Measure ℝ≥0) [IsProbabilityMeasure μ]
 
-/-- **The renewal function is finite.** For a probability measure `μ` on `ℝ≥0` that is not the
-point mass at zero, the renewal function is finite at every time. No assumption is made on the
-mean of `μ`. -/
+/-- *The renewal function is finite.* For a probability measure {lean}`μ` on $`\mathbb{R}\ge0` that
+is not the point mass at zero, the renewal function is finite at every time. No assumption is made
+on the mean of {lean}`μ`. -/
 theorem renewalFunction_lt_top (hμ : μ {0} < 1) (t : ℝ≥0) : μ.renewalFunction t < ∞ := by
   -- Realize i.i.d. increments with law `μ` as the coordinates of the product measure.
   set P := Measure.infinitePi fun _ : ℕ ↦ μ
@@ -283,20 +292,20 @@ theorem monotone_toReal_renewalFunction (hμ : μ {0} < 1) :
   fun _ t h ↦ ENNReal.toReal_mono (μ.renewalFunction_lt_top hμ t).ne
     (μ.monotone_renewalFunction h)
 
-/-- The renewal measure of a probability measure on `ℝ≥0` other than the point mass at zero is
-finite on every bounded interval `[0, t]`. -/
+/-- The renewal measure of a probability measure on $`\mathbb{R}\ge0` other than the point mass at
+zero is finite on every bounded interval $`[0, t]`. -/
 theorem renewalMeasure_Iic_lt_top (hμ : μ {0} < 1) (t : ℝ≥0) : μ.renewalMeasure (Iic t) < ∞ := by
   rw [renewalMeasure_Iic]
   exact ENNReal.add_lt_top.2 ⟨ENNReal.one_lt_top, renewalFunction_lt_top μ hμ t⟩
 
-/-- The renewal measure of a probability measure on `ℝ≥0` other than the point mass at zero is
-locally finite. -/
+/-- The renewal measure of a probability measure on $`\mathbb{R}\ge0` other than the point mass at
+zero is locally finite. -/
 theorem isLocallyFiniteMeasure_renewalMeasure (hμ : μ {0} < 1) :
     IsLocallyFiniteMeasure μ.renewalMeasure :=
   ⟨fun t ↦ ⟨Iic (t + 1), Iic_mem_nhds (lt_add_one t), renewalMeasure_Iic_lt_top μ hμ _⟩⟩
 
-/-- **Right continuity of the renewal function** of a probability measure on `ℝ≥0`. For the point
-mass at zero the renewal function is constantly infinite. -/
+/-- *Right continuity of the renewal function* of a probability measure on $`\mathbb{R}\ge0`. For
+the point mass at zero the renewal function is constantly infinite. -/
 theorem continuousWithinAt_renewalFunction_Ici (t : ℝ≥0) :
     ContinuousWithinAt μ.renewalFunction (Ici t) t := by
   by_cases hμ : μ {0} < 1

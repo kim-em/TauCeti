@@ -9,15 +9,18 @@ public import Mathlib.Probability.Process.HittingTime
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Topology.Order.WithTop
 
+set_option doc.verso true
+
 /-!
 # Exhaustion of first exits from expanding open domains
 
 A continuous path remains in one member of an increasing open cover on each compact time
-interval. Consequently, its native `Function.hittingAfter` times for the complements
+interval. Consequently, its native {name}`Function.hittingAfter` times for the complements
 eventually exceed every finite horizon. This is the pathwise exhaustion step in localization
 arguments; it asserts neither measurability nor a stopping-time property of the exits.
 
-The proof uses `IsCompact.elim_directed_cover`, applied to the image of a compact time interval.
+The proof uses {name}`IsCompact.elim_directed_cover`, applied to the image of a compact time
+interval.
 -/
 
 public section

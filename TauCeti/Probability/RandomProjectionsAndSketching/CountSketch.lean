@@ -11,40 +11,51 @@ public import TauCeti.Probability.Distributions.Uniform.Finite.Basic
 public import Mathlib.Probability.Moments.Variance
 import Mathlib.Probability.Independence.Integration
 import TauCeti.Algebra.BigOperators.Finset.OffDiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # CountSketch matrices
 
-`countSketchMatrix` places each column's sign in its assigned bucket, as expressed by
-`countSketchMatrix_col`.
-`countSketchMatrix_mulVec_apply` sums the signed coordinates in each bucket, and
-`norm_countSketchMatrix_single` gives the Euclidean norm of a column.
+{forward (full := TauCeti.Probability.countSketchMatrix)}`countSketchMatrix` places each column's
+sign in its assigned bucket, as expressed by
+{forward (full := TauCeti.Probability.countSketchMatrix_col)}`countSketchMatrix_col`.
+{forward (full := TauCeti.Probability.countSketchMatrix_mulVec_apply)}`countSketchMatrix_mulVec_apply`
+sums the signed coordinates in each bucket, and
+{forward (full := TauCeti.Probability.norm_countSketchMatrix_single)}`norm_countSketchMatrix_single`
+gives the Euclidean norm of a column.
 
-`HasKWiseIndepSigns` uses `rademacherMeasure` for the sign marginals.
-`HasPairwiseUniformBuckets` uses Mathlib's `uniformOn` for the bucket marginals.
-The two predicates impose no independence between the signs and the buckets; the moment
-theorems below assume it separately, as independence of the random bucket vector and the random
-sign vector.
+{forward (full := TauCeti.Probability.HasKWiseIndepSigns)}`HasKWiseIndepSigns` uses
+{forward_lean (ns := TauCeti.Probability.HasPairwiseUniformBuckets)}`rademacherMeasure` for the sign
+marginals.
+{forward (full := TauCeti.Probability.HasPairwiseUniformBuckets)}`HasPairwiseUniformBuckets` uses
+Mathlib's {name (full := ProbabilityTheory.uniformOn)}`uniformOn` for the bucket marginals. The two
+predicates impose no independence between the signs and the buckets; the moment theorems below
+assume it separately, as independence of the random bucket vector and the random sign vector.
 
-The squared Euclidean norm of a CountSketch image is the squared norm of the input plus a sum
-over the pairs of distinct columns sharing a bucket (`countSketchMatrix_mulVec_dotProduct_self`).
+The squared Euclidean norm of a CountSketch image is the squared norm of the input plus a sum over
+the pairs of distinct columns sharing a bucket
+({forward (full := TauCeti.Probability.countSketchMatrix_mulVec_dotProduct_self)}`countSketchMatrix_mulVec_dotProduct_self`).
 Under these hypotheses it is an unbiased estimator of the squared norm with an explicit variance:
 
-* `integral_countSketch`: with pairwise independent signs, and no hypothesis on the law of the
-  buckets, `‖Sx‖²` has mean `‖x‖²`;
-* `HasPairwiseUniformBuckets.measureReal_setOf_eq`: two distinct columns collide with
-  probability `1 / k`, so the collision indicator has mean `1 / k`
-  (`HasPairwiseUniformBuckets.integral_ite_eq`);
-* `variance_countSketch`: with `4`-wise independent signs and pairwise independent uniform
-  buckets, `‖Sx‖²` has variance `(2 / k) (‖x‖⁴ - ∑ⱼ xⱼ⁴)`, so at most `2 ‖x‖⁴ / k`
-  (`variance_countSketch_le`).
+* {forward (full := TauCeti.Probability.integral_countSketch)}`integral_countSketch`: with pairwise
+  independent signs, and no hypothesis on the law of the buckets, $`\|Sx\|^2` has mean $`\|x\|^2`;
+* {forward (full := TauCeti.Probability.HasPairwiseUniformBuckets.measureReal_setOf_eq)}`HasPairwiseUniformBuckets.measureReal_setOf_eq`:
+  two distinct columns collide with probability $`1 / k`, so the collision indicator has mean
+  $`1 / k`
+  ({forward (full := TauCeti.Probability.HasPairwiseUniformBuckets.integral_ite_eq)}`HasPairwiseUniformBuckets.integral_ite_eq`);
+* {forward (full := TauCeti.Probability.variance_countSketch)}`variance_countSketch`: with $`4`-wise
+  independent signs and pairwise independent uniform buckets, $`\|Sx\|^2` has variance
+  $`(2 / k) (\|x\|^4 - \sum_j x_j^4)`, so at most $`2 \|x\|^4 / k`
+  ({forward (full := TauCeti.Probability.variance_countSketch_le)}`variance_countSketch_le`).
 
 ## References
 
-* M. Charikar, K. Chen and M. Farach-Colton, *Finding Frequent Items in Data Streams* (2002).
-* D. P. Woodruff, *Sketching as a Tool for Numerical Linear Algebra*, Foundations and Trends in
+* M. Charikar, K. Chen and M. Farach-Colton, _Finding Frequent Items in Data Streams_ (2002).
+* D. P. Woodruff, _Sketching as a Tool for Numerical Linear Algebra_, Foundations and Trends in
   Theoretical Computer Science 10 (2014), Theorem 14; the variance identity is the computation
-  of `E‖Sx‖⁴` in its proof, which Woodruff attributes to M. Thorup and Y. Zhang.
+  of $`E\|Sx\|^4` in its proof, which Woodruff attributes to M. Thorup and Y. Zhang.
 -/
 
 public section
@@ -54,51 +65,54 @@ open scoped BigOperators ENNReal
 
 namespace TauCeti.Probability
 
-/-- The CountSketch matrix with value `σ j` in row `h j` of column `j` and zero elsewhere. -/
+/-- The CountSketch matrix with value $`\sigma j` in row $`h(j)` of column $`j` and zero elsewhere.
+-/
 def countSketchMatrix {ι κ R : Type*} [DecidableEq κ] [Zero R]
     (h : ι → κ) (σ : ι → R) : Matrix κ ι R :=
   Matrix.of fun i j ↦ (Pi.single (h j) (σ j) : κ → R) i
 
-/-- The bucket assignments `h` have uniform marginals on `Fin k`, and the assignments
-of distinct columns are independent under `μ`. -/
+/-- The bucket assignments {lean}`h` have uniform marginals on {lean}`Fin k`, and the assignments
+of distinct columns are independent under {lean}`μ`. -/
 structure HasPairwiseUniformBuckets {Ω ι : Type*} [MeasurableSpace Ω] {k : ℕ}
     (μ : Measure Ω) (h : Ω → ι → Fin k) : Prop where
-  /-- Each bucket assignment has the uniform law `uniformOn Set.univ`. -/
+  /-- Each bucket assignment has the uniform law {lean}`(uniformOn Set.univ : Measure (Fin k))`. -/
   hasLaw (j : ι) : HasLaw (fun ω ↦ h ω j) (uniformOn Set.univ) μ
-  /-- Assignments at distinct columns are independent as measured by `IndepFun`. -/
+  /-- Assignments at distinct columns are independent as measured by {name}`IndepFun`. -/
   pairwise_indepFun : Pairwise fun j l ↦ (fun ω ↦ h ω j) ⟂ᵢ[μ] (fun ω ↦ h ω l)
 
-/-- Entry `(i,j)` of the CountSketch matrix is the sign of `j` if `j` hashes to `i`. -/
+/-- Entry $`(i,j)` of the CountSketch matrix is the sign of {lean}`j` if {lean}`j` hashes to
+{lean}`i`. -/
 @[simp] theorem countSketchMatrix_apply {ι κ R : Type*} [DecidableEq κ] [Zero R]
     (h : ι → κ) (σ : ι → R) (i : κ) (j : ι) :
     countSketchMatrix h σ i j = if h j = i then σ j else 0 := by
   rw [countSketchMatrix, Matrix.of_apply]
   simp only [Pi.single_apply, eq_comm]
 
-/-- Column `j` of `countSketchMatrix h σ` is supported at its assigned bucket `h j`
-with value `σ j`. -/
+/-- Column {lean}`j` of {lean}`countSketchMatrix h σ` is supported at its assigned bucket
+{lean}`h j` with value {lean}`σ j`. -/
 @[simp] theorem countSketchMatrix_col {ι κ R : Type*} [DecidableEq κ] [Zero R]
     (h : ι → κ) (σ : ι → R) (j : ι) :
     (countSketchMatrix h σ).col j = Pi.single (h j) (σ j) := by
   funext i
   rw [Matrix.col_apply, countSketchMatrix, Matrix.of_apply]
 
-/-- The `i`th output coordinate of CountSketch sums the signed inputs assigned to bucket `i`. -/
+/-- The {lean}`i`th output coordinate of CountSketch sums the signed inputs assigned to bucket
+{lean}`i`. -/
 @[simp] theorem countSketchMatrix_mulVec_apply {ι κ R : Type*} [Fintype ι] [DecidableEq κ]
     [NonUnitalNonAssocSemiring R] (h : ι → κ) (σ x : ι → R) (i : κ) :
     (countSketchMatrix h σ *ᵥ x) i = ∑ j ∈ Finset.univ.filter (fun j ↦ h j = i), σ j * x j := by
   simp only [Matrix.mulVec_apply_eq_sum, Finset.sum_filter, countSketchMatrix_apply,
     ite_mul, zero_mul]
 
-/-- The Euclidean norm of CountSketch applied to the coordinate vector at `j` is `|σ j|`;
-in particular, a sign of absolute value one gives a unit column. -/
+/-- The Euclidean norm of CountSketch applied to the coordinate vector at {lean}`j` is
+{lean}`|σ j|`; in particular, a sign of absolute value one gives a unit column. -/
 theorem norm_countSketchMatrix_single {ι κ : Type*} [Fintype ι] [Fintype κ]
     [DecidableEq ι] [DecidableEq κ] (h : ι → κ) (σ : ι → ℝ) (j : ι) :
     ‖(toLp 2 (countSketchMatrix h σ *ᵥ Pi.single j 1) : EuclideanSpace ℝ κ)‖ = |σ j| := by
   rw [Matrix.mulVec_single_one, countSketchMatrix_col, PiLp.toLp_single, PiLp.norm_single,
     Real.norm_eq_abs]
 
-/-- Under `HasPairwiseUniformBuckets`, distinct columns hit any prescribed pair of buckets
+/-- Under {name}`HasPairwiseUniformBuckets`, distinct columns hit any prescribed pair of buckets
 with mass equal to the product of the uniform singleton masses. -/
 theorem HasPairwiseUniformBuckets.measure_setOf_eq_and_eq {Ω ι : Type*} [MeasurableSpace Ω] {k : ℕ}
     {μ : Measure Ω} {h : Ω → ι → Fin k} (hh : HasPairwiseUniformBuckets μ h)
@@ -115,7 +129,7 @@ theorem HasPairwiseUniformBuckets.measure_setOf_eq_and_eq {Ω ι : Type*} [Measu
       (measurableSet_singleton b)
   rw [hjoint, hmass j a, hmass l b]
 
-/-- Under `HasPairwiseUniformBuckets`, the random bucket vector is almost everywhere
+/-- Under {name}`HasPairwiseUniformBuckets`, the random bucket vector is almost everywhere
 measurable. -/
 theorem HasPairwiseUniformBuckets.aemeasurable {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
     {k : ℕ} {μ : Measure Ω} {h : Ω → ι → Fin k} (hh : HasPairwiseUniformBuckets μ h) :
@@ -136,8 +150,8 @@ theorem countSketchMatrix_mulVec_dotProduct_self {ι κ R : Type*} [Fintype ι] 
   simp only [ite_mul, mul_ite, zero_mul, mul_zero, Finset.sum_ite_eq, Finset.mem_univ, ite_true]
   split_ifs <;> ring
 
-/-- Under `HasPairwiseUniformBuckets`, two distinct columns are assigned to the same bucket with
-probability `1 / k`. -/
+/-- Under {name}`HasPairwiseUniformBuckets`, two distinct columns are assigned to the same bucket
+with probability $`1 / k`. -/
 theorem HasPairwiseUniformBuckets.measureReal_setOf_eq {Ω ι : Type*} [MeasurableSpace Ω] {k : ℕ}
     {μ : Measure Ω} {h : Ω → ι → Fin k} (hh : HasPairwiseUniformBuckets μ h)
     {j l : ι} (hjl : j ≠ l) :
@@ -163,8 +177,8 @@ theorem HasPairwiseUniformBuckets.measureReal_setOf_eq {Ω ι : Type*} [Measurab
     · exact fun a _ ↦ (hnull j a).inter (hnull l a)
   rw [measureReal_def, hmeas, ENNReal.toReal_inv, ENNReal.toReal_natCast]
 
-/-- Under `HasPairwiseUniformBuckets`, the indicator that two distinct columns collide has
-mean `1 / k`. -/
+/-- Under {name}`HasPairwiseUniformBuckets`, the indicator that two distinct columns collide has
+mean $`1 / k`. -/
 theorem HasPairwiseUniformBuckets.integral_ite_eq {Ω ι : Type*} [MeasurableSpace Ω] [Countable ι]
     {k : ℕ} {μ : Measure Ω} {h : Ω → ι → Fin k} (hh : HasPairwiseUniformBuckets μ h)
     {j l : ι} (hjl : j ≠ l) :
@@ -183,7 +197,7 @@ section Moments
 
 variable {Ω ι κ : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {h : Ω → ι → κ} {σ : Ω → ι → ℝ}
 
-/-- The contribution of the ordered pair of columns `p` to the squared CountSketch norm. -/
+/-- The contribution of the ordered pair of columns {lean}`p` to the squared CountSketch norm. -/
 private noncomputable def collision [DecidableEq κ] (g : ι → κ) (v x : ι → ℝ) (p : ι × ι) : ℝ :=
   (if g p.1 = g p.2 then 1 else 0) * (v p.1 * v p.2) * (x p.1 * x p.2)
 
@@ -260,10 +274,10 @@ private lemma integral_collision [Countable ι] (hhm : AEMeasurable h μ) (hind 
     (G := fun v ↦ v p.1 * v p.2) hind hhm hσ.aemeasurable (measurable_ite_eq _ _)
     (by fun_prop), hσ.integral_mul le_rfl, ite_eq_right hp, mul_zero, zero_mul]
 
-/-- **Mean of CountSketch.** If the buckets are almost everywhere measurable and independent
-of the signs, and distinct signs are pairwise independent with law `rademacherMeasure`, then
-the squared Euclidean norm of the CountSketch image of `x` has mean `x ⬝ᵥ x`. No hypothesis on
-the law of the buckets is needed (Woodruff, Theorem 14). -/
+/-- *Mean of CountSketch.* If the buckets are almost everywhere measurable and independent of the
+signs, and distinct signs are pairwise independent with law {name}`rademacherMeasure`, then the
+squared Euclidean norm of the CountSketch image of {lean}`x` has mean {lean}`x ⬝ᵥ x`. No hypothesis
+on the law of the buckets is needed (Woodruff, Theorem 14). -/
 theorem integral_countSketch [Fintype ι] [Fintype κ] (hhm : AEMeasurable h μ)
     (hind : h ⟂ᵢ[μ] σ) (hσ : HasKWiseIndepSigns μ σ 2) (x : ι → ℝ) :
     ∫ ω, (countSketchMatrix (h ω) (σ ω) *ᵥ x) ⬝ᵥ (countSketchMatrix (h ω) (σ ω) *ᵥ x) ∂μ =
@@ -289,9 +303,9 @@ private lemma integrable_collision_mul [Countable ι] [IsFiniteMeasure μ] {m : 
     ((measurable_ite_eq _ _).mul (measurable_ite_eq _ _)) (by fun_prop)
     (fun g ↦ by split_ifs <;> simp) (fun v hv ↦ by simp only [abs_mul, hv, mul_one, le_refl]) _
 
-/-- Two collisions of distinct columns, at the pairs `p` and `q`, are uncorrelated unless `q` is
-`p` or its transpose, in which case the mean of their product is the collision probability
-times `x p.1 ^ 2 * x p.2 ^ 2`. -/
+/-- Two collisions of distinct columns, at the pairs {lean}`p` and {lean}`q`, are uncorrelated
+unless {lean}`q` is {lean}`p` or its transpose, in which case the mean of their product is the
+collision probability times {lean}`x p.1 ^ 2 * x p.2 ^ 2`. -/
 private lemma integral_collision_mul [Countable ι] [DecidableEq ι] {k : ℕ} {h : Ω → ι → Fin k}
     (hh : HasPairwiseUniformBuckets μ h) (hind : h ⟂ᵢ[μ] σ) (hσ : HasKWiseIndepSigns μ σ 4)
     (x : ι → ℝ) {p q : ι × ι} (hp : p.1 ≠ p.2) (hq : q.1 ≠ q.2) :
@@ -319,8 +333,8 @@ private lemma integral_collision_mul [Countable ι] [DecidableEq ι] {k : ℕ} {
     · exact hpq (Or.inl (Prod.ext h₁ h₂))
     · exact hpq (Or.inr (Prod.ext h₁ h₂))
 
-/-- Summed over the off-diagonal pairs `q`, the correlations of the collision at an off-diagonal
-pair `p` come from `q = p` and `q = p.swap` alone. -/
+/-- Summed over the off-diagonal pairs $`q`, the correlations of the collision at an off-diagonal
+pair {lean}`p` come from $`q = p` and $`q` equal to {lean}`p.swap` alone. -/
 private lemma sum_integral_collision_mul [Fintype ι] {k : ℕ} {h : Ω → ι → Fin k}
     (hh : HasPairwiseUniformBuckets μ h) (hind : h ⟂ᵢ[μ] σ) (hσ : HasKWiseIndepSigns μ σ 4)
     (x : ι → ℝ) {p : ι × ι} (hp : p ∈ Finset.univ.offDiag) :
@@ -343,10 +357,10 @@ private lemma sum_integral_collision_mul [Fintype ι] {k : ℕ} {h : Ω → ι �
   rw [hfilter, Finset.card_pair fun he ↦ hp' (congrArg Prod.fst he), nsmul_eq_mul]
   norm_num
 
-/-- **Variance of CountSketch.** If the buckets are pairwise independent and uniform on `Fin k`,
-the signs are `4`-wise independent with law `rademacherMeasure`, and the buckets are
-independent of the signs, then the squared Euclidean norm of the CountSketch image of `x` has
-variance `(2 / k) ((x ⬝ᵥ x) ^ 2 - ∑ⱼ xⱼ⁴)` (Woodruff, proof of Theorem 14). -/
+/-- *Variance of CountSketch.* If the buckets are pairwise independent and uniform on {lean}`Fin k`,
+the signs are $`4`-wise independent with law {name}`rademacherMeasure`, and the buckets are
+independent of the signs, then the squared Euclidean norm of the CountSketch image of {lean}`x` has
+variance $`(2 / k) ((x \cdot x)^2 - \sum_j x_j^4)` (Woodruff, proof of Theorem 14). -/
 theorem variance_countSketch [Fintype ι] {k : ℕ} {h : Ω → ι → Fin k}
     (hh : HasPairwiseUniformBuckets μ h) (hind : h ⟂ᵢ[μ] σ) (hσ : HasKWiseIndepSigns μ σ 4)
     (x : ι → ℝ) :
@@ -387,7 +401,7 @@ theorem variance_countSketch [Fintype ι] {k : ℕ} {h : Ω → ι → Fin k}
         simp only [← pow_mul]
         ring
 
-/-- The variance of the squared CountSketch norm is at most `2 (x ⬝ᵥ x) ^ 2 / k`. -/
+/-- The variance of the squared CountSketch norm is at most {lean}`2 * (x ⬝ᵥ x) ^ 2 / k`. -/
 theorem variance_countSketch_le [Fintype ι] {k : ℕ} {h : Ω → ι → Fin k}
     (hh : HasPairwiseUniformBuckets μ h) (hind : h ⟂ᵢ[μ] σ) (hσ : HasKWiseIndepSigns μ σ 4)
     (x : ι → ℝ) :

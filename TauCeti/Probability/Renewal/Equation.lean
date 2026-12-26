@@ -9,83 +9,94 @@ public import TauCeti.MeasureTheory.Measure.NNReal
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 public import TauCeti.Probability.Renewal.Measure
 import Mathlib.MeasureTheory.Integral.IntegralEqImproper
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution with a measure on the half-line and the renewal equation
 
-For a function `h : ℝ≥0 → ℝ` and a measure `μ` on `ℝ≥0`, the convolution
+For a function $`h : \mathbb{R}\ge0 \to \mathbb{R}` and a measure $`\mu` on $`\mathbb{R}\ge0`, the
+convolution
 
-```text
+```
 (h ∗ μ) t = ∫_{[0, t]} h (t - s) μ(ds)
 ```
 
-integrates over both endpoints of `[0, t]`. It is the operation in the renewal equation
-`g = h + g ∗ F` of renewal theory, where `F` is the law of the increments of a renewal process,
-`h` is a known forcing term and `g` is the unknown.
+integrates over both endpoints of $`[0, t]`. It is the operation in the renewal equation
+$`g = h + g * F` of renewal theory, where $`F` is the law of the increments of a renewal process,
+$`h` is a known forcing term and $`g` is the unknown.
 
-The first part of the file develops the convolution for measurable `h` that are bounded on each
-interval `[0, t]` and measures that are finite on each such interval: measurability in `t`, the
-bound `|(h ∗ μ) t| ≤ C · μ [0, T]` for `t ≤ T` when `|h| ≤ C` on `[0, T]`, linearity in `h` and in
-the measure, and the associativity `(h ∗ μ) ∗ ν = h ∗ (μ ∗ ν)`. When the renewal measure
-`U = ∑ n, F^{∗n}` of `F` is finite on `[0, T]`, the series `∑ n, (h ∗ F^{∗n}) t` converges
-absolutely, uniformly for `t ∈ [0, T]`, and its sum is `(h ∗ U) t`. Against `c` times Lebesgue
-measure on the half-line the convolution is `c ∫₀ᵗ h` for every `h`, and it converges to
-`c ∫₀^∞ h` when `h` is integrable on the half-line.
+The first part of the file develops the convolution for measurable $`h` that are bounded on each
+interval $`[0, t]` and measures that are finite on each such interval: measurability in $`t`, the
+bound $`|(h * \mu) t| \le C \cdot \mu [0, T]` for $`t \le T` when $`|h| \le C` on $`[0, T]`,
+linearity in $`h` and in the measure, and the associativity $`(h * \mu) * \nu = h * (\mu * \nu)`.
+When the renewal measure $`U = \sum_n F^{*n}` of $`F` is finite on $`[0, T]`, the series
+$`\sum_n (h * F^{*n})(t)` converges absolutely, uniformly for $`t \in [0, T]`, and its sum is
+$`(h * U) t`. Against $`c` times Lebesgue measure on the half-line the convolution is
+$`c \int_0^t h` for every $`h`, and it converges to $`c \int_0^\infty h` when $`h` is integrable on
+the half-line.
 
-The second part solves the renewal equation. If the renewal measure of `F` is locally finite,
-which holds for a probability measure `F` with `F {0} < 1`
-(`MeasureTheory.Measure.isLocallyFiniteMeasure_renewalMeasure`), then `g = h ∗ U` solves
-`g = h + g ∗ F`, and it is the only solution that is measurable and bounded on each interval
-`[0, t]`. At zero, any solution satisfies `g 0 = h 0 / (1 - F.real {0})` when
-`F.real {0} ≠ 1`. Uniqueness iterates the equation: the difference `d` of two solutions satisfies
-`d = d ∗ F^{∗n}` for every `n`, and `F^{∗n} [0, t] → 0` because these masses sum to `U [0, t]`.
+The second part solves the renewal equation. If the renewal measure of $`F` is locally finite, which
+holds for a probability measure $`F` with $`F\{0\} < 1`
+({name}`MeasureTheory.Measure.isLocallyFiniteMeasure_renewalMeasure`), then $`g = h * U` solves
+$`g = h + g * F`, and it is the only solution that is measurable and bounded on each interval
+$`[0, t]`. At zero, any solution satisfies $`g(0) = h(0) / (1 - F(\{0\}))`, with the real-valued
+mass of $`F` at zero when the real-valued mass $`F(\{0\}) \ne 1`. Uniqueness iterates the equation:
+the difference $`d` of two solutions satisfies $`d = d * F^{*n}` for every $`n`, and
+$`F^{*n} [0, t] \to 0` because these masses sum to $`U [0, t]`.
 
-The final part gives the tail identity `∫_{[0, t]} F((t - s, ∞)) U(ds) = 1`, which follows from
-`U = δ₀ + F ∗ U` by associativity. It normalizes the law of the excess of a renewal process, and
-it is the identity from which the constant in Blackwell's renewal theorem is computed.
-The identity is also given in `ℝ≥0∞` form and rewritten, by Tonelli, as
-`∫ U({s | s ≤ t ∧ t < s + u}) F(du) = 1`, the backward-window form used to identify
-renewal-limit coefficients. For `u ≤ t`, the window is `(t - u, t]`; for `t < u`, it is `[0, t]`.
+The final part gives the tail identity $`\int_{[0, t]} F((t - s, \infty)) U(ds) = 1`, which follows
+from $`U = \delta_0 + F * U` by associativity. It normalizes the law of the excess of a renewal
+process, and it is the identity from which the constant in Blackwell's renewal theorem is computed.
+The identity is also given in $`\mathbb{R}\ge0\infty` form and rewritten, by Tonelli, as
+$`\int U(\{s \mid s \le t \land t < s + u\}) F(du) = 1`, the backward-window form used to identify
+renewal-limit coefficients. For $`u \le t`, the window is $`(t - u, t]`; for $`t < u`, it is
+$`[0, t]`.
 
 ## Main definitions
 
-* `TauCeti.Probability.renewalConv` — the convolution `(h ∗ μ) t = ∫_{[0, t]} h (t - s) μ(ds)`.
+* {forward}`TauCeti.Probability.renewalConv` — the convolution
+  $`(h * \mu) t = \int_{[0, t]} h (t - s) \mu(ds)`.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_renewalConv` — measurability in time.
-* `TauCeti.Probability.abs_renewalConv_le` — the bound by the mass of `[0, T]`.
-* `TauCeti.Probability.renewalConv_renewalConv` — associativity `(h ∗ μ) ∗ ν = h ∗ (μ ∗ ν)`.
-* `TauCeti.Probability.renewalConv_smul_nnvolume`,
-  `TauCeti.Probability.tendsto_renewalConv_smul_nnvolume` — convolution with `c` times
-  Lebesgue measure on the half-line is `c ∫₀ᵗ h`, with limit `c ∫₀^∞ h` for integrable `h`.
-* `TauCeti.Probability.tendstoUniformlyOn_sum_renewalConv_convolutionPower` — uniform convergence
-  of `∑ n, h ∗ F^{∗n}` on `[0, T]`, and `TauCeti.Probability.renewalConv_renewalMeasure`,
-  identifying its sum with `h ∗ U`.
-* `TauCeti.Probability.apply_zero_of_eq_add_renewalConv` — the initial value
-  `g 0 = h 0 / (1 - F.real {0})`.
-* `TauCeti.Probability.renewalConv_renewalMeasure_eq_add` — `h ∗ U` solves `g = h + g ∗ F`.
-* `TauCeti.Probability.renewalConv_eq_add_sub_dirac`,
-  `TauCeti.Probability.renewalConv_renewalMeasure_eq_add_conv`,
-  `TauCeti.Probability.renewalConv_renewalMeasure_eq_add_sub_dirac` — splitting off the initial
-  point mass `δ₀` as `h ∗ ν = h + h ∗ (ν - δ₀)`, and for renewal measures
-  `h ∗ U = h + h ∗ (F ∗ U) = h + h ∗ (U - δ₀)`.
-* `MeasureTheory.Measure.renewalConv_measureReal_Iic_renewalMeasure` — the convolution of
-  `F [0, ·]` with `U` is the real-valued renewal function.
-* `TauCeti.Probability.eq_zero_of_renewalConv_eq_self` — the homogeneous equation `d = d ∗ F`
-  has no nonzero locally bounded measurable solution.
-* `TauCeti.Probability.eq_renewalConv_renewalMeasure`,
-  `TauCeti.Probability.eq_add_renewalConv_sub_dirac` — uniqueness of locally bounded measurable
-  solutions, in both `h ∗ U` and `h + h ∗ (U - δ₀)` forms.
-* `TauCeti.Probability.renewalConv_measureReal_Ioi_renewalMeasure`: the tail identity
-  `∫_{[0, t]} F((t - s, ∞)) U(ds) = 1`.
-* `MeasureTheory.Measure.lintegral_tail_renewalMeasure`: its extended nonnegative form.
-* `MeasureTheory.Measure.lintegral_renewalMeasure_backwardWindow`: the equivalent
+* {forward}`TauCeti.Probability.measurable_renewalConv` — measurability in time.
+* {forward}`TauCeti.Probability.abs_renewalConv_le` — the bound by the mass of $`[0, T]`.
+* {forward}`TauCeti.Probability.renewalConv_renewalConv` — associativity
+  $`(h * \mu) * \nu = h * (\mu * \nu)`.
+* {forward}`TauCeti.Probability.renewalConv_smul_nnvolume`,
+  {forward}`TauCeti.Probability.tendsto_renewalConv_smul_nnvolume` — convolution with $`c` times
+  Lebesgue measure on the half-line is $`c \int_0^t h`, with limit $`c \int_0^\infty h` for
+  integrable $`h`.
+* {forward}`TauCeti.Probability.tendstoUniformlyOn_sum_renewalConv_convolutionPower` — uniform
+  convergence of $`\sum_n h * F^{*n}` on $`[0, T]`, and
+  {forward}`TauCeti.Probability.renewalConv_renewalMeasure`, identifying its sum with $`h * U`.
+* {forward}`TauCeti.Probability.apply_zero_of_eq_add_renewalConv` — the initial value
+  $`g(0) = h(0) / (1 - F(\{0\}))`, with the real-valued mass of $`F` at zero.
+* {forward}`TauCeti.Probability.renewalConv_renewalMeasure_eq_add` — $`h * U` solves
+  $`g = h + g * F`.
+* {forward}`TauCeti.Probability.renewalConv_eq_add_sub_dirac`,
+  {forward}`TauCeti.Probability.renewalConv_renewalMeasure_eq_add_conv`,
+  {forward}`TauCeti.Probability.renewalConv_renewalMeasure_eq_add_sub_dirac` — splitting off the
+  initial point mass $`\delta_0` as $`h * \nu = h + h * (\nu - \delta_0)`, and for renewal measures
+  $`h * U = h + h * (F * U) = h + h * (U - \delta_0)`.
+* {forward}`MeasureTheory.Measure.renewalConv_measureReal_Iic_renewalMeasure` — the convolution of
+  $`F [0, \cdot]` with $`U` is the real-valued renewal function.
+* {forward}`TauCeti.Probability.eq_zero_of_renewalConv_eq_self` — the homogeneous equation
+  $`d = d * F` has no nonzero locally bounded measurable solution.
+* {forward}`TauCeti.Probability.eq_renewalConv_renewalMeasure`,
+  {forward}`TauCeti.Probability.eq_add_renewalConv_sub_dirac` — uniqueness of locally bounded
+  measurable solutions, in both $`h * U` and $`h + h * (U - \delta_0)` forms.
+* {forward}`TauCeti.Probability.renewalConv_measureReal_Ioi_renewalMeasure`: the tail identity
+  $`\int_{[0, t]} F((t - s, \infty)) U(ds) = 1`.
+* {forward}`MeasureTheory.Measure.lintegral_tail_renewalMeasure`: its extended nonnegative form.
+* {forward}`MeasureTheory.Measure.lintegral_renewalMeasure_backwardWindow`: the equivalent
   identity obtained by integrating backward-window masses against the interarrival law.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -102,16 +113,18 @@ variable {h g : ℝ≥0 → ℝ} {μ ν : Measure ℝ≥0} {s t T : ℝ≥0} {C 
 
 /-! ### Convolution of a function with a measure on the half-line -/
 
-/-- The convolution `(h ∗ μ) t = ∫_{[0, t]} h (t - s) μ(ds)` of a function `h` on the half-line
-with a measure `μ` on `ℝ≥0`. Both endpoints of `[0, t]` are included, so an atom of `μ` at zero
-contributes `μ {0} · h t`. This is the convolution in the renewal equation `g = h + g ∗ F`. -/
+/-- The convolution $`(h * \mu) t = \int_{[0, t]} h (t - s) \mu(ds)` of a function {lean}`h` on the
+half-line with a measure {lean}`μ` on $`\mathbb{R}\ge0`. Both endpoints of $`[0, t]` are included,
+so an atom of {lean}`μ` at zero contributes $`\mu\{0\} \cdot h(t)`. This is the convolution in the
+renewal equation $`g = h + g * F`. -/
 def renewalConv (h : ℝ≥0 → ℝ) (μ : Measure ℝ≥0) (t : ℝ≥0) : ℝ :=
   ∫ s in Iic t, h (t - s) ∂μ
 
 theorem renewalConv_def (h : ℝ≥0 → ℝ) (μ : Measure ℝ≥0) (t : ℝ≥0) :
     renewalConv h μ t = ∫ s in Iic t, h (t - s) ∂μ := (rfl)
 
-/-- The convolution as an integral over the whole half-line of the integrand cut off at `t`. -/
+/-- The convolution as an integral over the whole half-line of the integrand cut off at {lean}`t`.
+-/
 theorem renewalConv_eq_integral_indicator (h : ℝ≥0 → ℝ) (μ : Measure ℝ≥0) (t : ℝ≥0) :
     renewalConv h μ t = ∫ s, (Iic t).indicator (fun s ↦ h (t - s)) s ∂μ := by
   rw [renewalConv_def, integral_indicator measurableSet_Iic]
@@ -149,7 +162,8 @@ theorem renewalConv_dirac_zero (h : ℝ≥0 → ℝ) (t : ℝ≥0) :
   classical
   simp [renewalConv_def, setIntegral_dirac]
 
-/-- Convolution of a constant `c` with `μ` at time `t` is `c` times the mass `μ [0, t]`. -/
+/-- Convolution of a constant {lean}`c` with {lean}`μ` at time {lean}`t` is {lean}`c` times the mass
+$`\mu [0, t]`. -/
 @[simp]
 theorem renewalConv_const (c : ℝ) (μ : Measure ℝ≥0) (t : ℝ≥0) :
     renewalConv (fun _ ↦ c) μ t = μ.real (Iic t) * c := by
@@ -157,9 +171,9 @@ theorem renewalConv_const (c : ℝ) (μ : Measure ℝ≥0) (t : ℝ≥0) :
 
 /-! ### Convolution with Lebesgue measure on the half-line -/
 
-/-- Convolution with `c` times Lebesgue measure on the half-line is `c ∫₀ᵗ h`, written as an
-interval integral on the real line. The identity holds for every `h`, with no measurability or
-integrability hypothesis. -/
+/-- Convolution with {lean}`c` times Lebesgue measure on the half-line is $`c \int_0^t h`, written
+as an interval integral on the real line. The identity holds for every {lean}`h`, with no
+measurability or integrability hypothesis. -/
 theorem renewalConv_smul_nnvolume (c : ℝ≥0∞) (h : ℝ≥0 → ℝ) (t : ℝ≥0) :
     renewalConv h (c • nnvolume) t = c.toReal * ∫ x in (0 : ℝ)..t, h x.toNNReal := by
   have he : MeasurableEmbedding ((↑) : ℝ≥0 → ℝ) :=
@@ -184,9 +198,9 @@ theorem renewalConv_smul_nnvolume (c : ℝ≥0∞) (h : ℝ≥0 → ℝ) (t : �
           simp [intervalIntegral.integral_comp_sub_left (fun x ↦ h x.toNNReal) (t : ℝ)]
   rw [renewalConv_def, Measure.restrict_smul, integral_smul_measure, hint, smul_eq_mul]
 
-/-- Convolution with `c` times Lebesgue measure on the half-line converges to `c ∫₀^∞ h`
-whenever `h` is integrable on the half-line. Neither monotonicity nor a sign of `h` is
-needed. -/
+/-- Convolution with {lean}`c` times Lebesgue measure on the half-line converges to
+$`c \int_0^\infty h` whenever {lean}`h` is integrable on the half-line. Neither monotonicity nor a
+sign of {lean}`h` is needed. -/
 theorem tendsto_renewalConv_smul_nnvolume (c : ℝ≥0∞) {h : ℝ≥0 → ℝ}
     (hint : IntegrableOn (fun x : ℝ ↦ h x.toNNReal) (Ioi 0)) :
     Tendsto (renewalConv h (c • nnvolume)) atTop
@@ -214,8 +228,8 @@ namespace TauCeti.Probability
 
 variable {h g : ℝ≥0 → ℝ} {μ ν : Measure ℝ≥0} {s t T : ℝ≥0} {C : ℝ}
 
-/-- The integrand of `renewalConv h μ t` is integrable when `h` is measurable and bounded on
-`[0, t]` and `μ` is finite on `[0, t]`. -/
+/-- The integrand of {lean}`renewalConv h μ t` is integrable when {lean}`h` is measurable and
+bounded on $`[0, t]` and {lean}`μ` is finite on $`[0, t]`. -/
 theorem integrableOn_Iic_sub (hh : Measurable h) (hC : ∀ s ≤ t, |h s| ≤ C)
     (hμ : μ (Iic t) ≠ ∞) : IntegrableOn (fun s ↦ h (t - s)) (Iic t) μ := by
   refine Measure.integrableOn_of_bounded hμ (hh.comp (by fun_prop)).aestronglyMeasurable
@@ -236,7 +250,7 @@ theorem integrableOn_Ioc_sub_of_antitoneOn {b : ℝ≥0} (hh : AntitoneOn h (Iic
     (isGreatest_Icc tsub_le_self) (ne_top_of_le_ne_top hμ (measure_mono Icc_subset_Iic_self))
     measurableSet_Icc).mono_set Ioc_subset_Icc_self
 
-/-- The convolution is measurable in time. No boundedness of `h` is needed. -/
+/-- The convolution is measurable in time. No boundedness of {lean}`h` is needed. -/
 @[fun_prop]
 theorem measurable_renewalConv (hh : Measurable h) (μ : Measure ℝ≥0) [SFinite μ] :
     Measurable (renewalConv h μ) := by
@@ -252,8 +266,8 @@ theorem measurable_renewalConv (hh : Measurable h) (μ : Measure ℝ≥0) [SFini
   have := hf.integral_prod_right (ν := μ)
   simpa only [← renewalConv_eq_integral_indicator] using this.measurable
 
-/-- **Local bound for the convolution.** If `|h| ≤ C` on `[0, T]` and `μ` is finite on `[0, T]`,
-then `|(h ∗ μ) t| ≤ C · μ [0, T]` for every `t ≤ T`. -/
+/-- *Local bound for the convolution.* If $`|h| \le C` on $`[0, T]` and {lean}`μ` is finite on
+$`[0, T]`, then $`|(h * \mu) t| \le C \cdot \mu [0, T]` for every $`t \le T`. -/
 theorem abs_renewalConv_le (hC : ∀ s ≤ T, |h s| ≤ C) (hμ : μ (Iic T) ≠ ∞) (ht : t ≤ T) :
     |renewalConv h μ t| ≤ C * μ.real (Iic T) := by
   have hC0 : 0 ≤ C := (abs_nonneg _).trans (hC 0 zero_le)
@@ -268,8 +282,8 @@ theorem abs_renewalConv_le (hC : ∀ s ≤ T, |h s| ≤ C) (hμ : μ (Iic T) ≠
 
 /-! ### Linearity -/
 
-/-- The convolution is additive in the function at time `t`, provided both shifted functions
-`s ↦ h₁ (t - s)` and `s ↦ h₂ (t - s)` are integrable on `[0, t]`. -/
+/-- The convolution is additive in the function at time {lean}`t`, provided both shifted functions
+$`s \mapsto h_1 (t - s)` and $`s \mapsto h_2 (t - s)` are integrable on $`[0, t]`. -/
 theorem renewalConv_add {h₁ h₂ : ℝ≥0 → ℝ}
     (hi₁ : IntegrableOn (fun s ↦ h₁ (t - s)) (Iic t) μ)
     (hi₂ : IntegrableOn (fun s ↦ h₂ (t - s)) (Iic t) μ) :
@@ -277,8 +291,9 @@ theorem renewalConv_add {h₁ h₂ : ℝ≥0 → ℝ}
   simp only [renewalConv_def, Pi.add_apply]
   exact integral_add hi₁ hi₂
 
-/-- The convolution of a difference is the difference of the convolutions at time `t`, provided
-both shifted functions `s ↦ h₁ (t - s)` and `s ↦ h₂ (t - s)` are integrable on `[0, t]`. -/
+/-- The convolution of a difference is the difference of the convolutions at time {lean}`t`,
+provided both shifted functions $`s \mapsto h_1 (t - s)` and $`s \mapsto h_2 (t - s)` are integrable
+on $`[0, t]`. -/
 theorem renewalConv_sub {h₁ h₂ : ℝ≥0 → ℝ}
     (hi₁ : IntegrableOn (fun s ↦ h₁ (t - s)) (Iic t) μ)
     (hi₂ : IntegrableOn (fun s ↦ h₂ (t - s)) (Iic t) μ) :
@@ -301,16 +316,16 @@ theorem renewalConv_neg (h : ℝ≥0 → ℝ) (μ : Measure ℝ≥0) :
     renewalConv (-h) μ = -renewalConv h μ := by
   simpa using renewalConv_smul (-1) h μ
 
-/-- The convolution is additive in the measure at time `t`, provided the shifted function
-`s ↦ h (t - s)` is integrable on `[0, t]` for both measures. -/
+/-- The convolution is additive in the measure at time {lean}`t`, provided the shifted function
+$`s \mapsto h (t - s)` is integrable on $`[0, t]` for both measures. -/
 theorem renewalConv_add_measure (hμ : IntegrableOn (fun s ↦ h (t - s)) (Iic t) μ)
     (hν : IntegrableOn (fun s ↦ h (t - s)) (Iic t) ν) :
     renewalConv h (μ + ν) t = renewalConv h μ t + renewalConv h ν t := by
   simp only [renewalConv_def, Measure.restrict_add]
   exact integral_add_measure hμ hν
 
-/-- If `ν` dominates `δ₀` and the shifted forcing is integrable on `[0, t]` under `ν`, then
-`(h ∗ ν) t = h t + (h ∗ (ν - δ₀)) t`. -/
+/-- If {lean}`ν` dominates $`\delta_0` and the shifted forcing is integrable on $`[0, t]` under
+{lean}`ν`, then $`(h * \nu) t = h t + (h * (\nu - \delta_0)) t`. -/
 theorem renewalConv_eq_add_sub_dirac (hν : Measure.dirac 0 ≤ ν)
     (hint : IntegrableOn (fun s ↦ h (t - s)) (Iic t) ν) :
     renewalConv h ν t = h t + renewalConv h (ν - Measure.dirac 0) t := by
@@ -322,7 +337,8 @@ theorem renewalConv_eq_add_sub_dirac (hν : Measure.dirac 0 ≤ ν)
 /-! ### Associativity -/
 
 /-- The inner integral of the iterated convolution: integrating the integrand of
-`renewalConv h μ t` shifted by `s` gives `(h ∗ μ) (t - s)` for `s ≤ t` and zero otherwise. -/
+{lean}`renewalConv h μ t` shifted by {lean}`s` gives $`(h * \mu) (t - s)` for $`s \le t` and zero
+otherwise. -/
 private theorem integral_indicator_add_eq (h : ℝ≥0 → ℝ) (μ : Measure ℝ≥0) (t s : ℝ≥0) :
     ∫ u, (Iic t).indicator (fun v ↦ h (t - v)) (s + u) ∂μ =
       (Iic t).indicator (fun s ↦ renewalConv h μ (t - s)) s := by
@@ -334,9 +350,9 @@ private theorem integral_indicator_add_eq (h : ℝ≥0 → ℝ) (μ : Measure �
     refine (integral_congr_ae (ae_of_all _ fun u ↦ ?_)).trans (integral_zero _ _)
     exact indicator_of_notMem (fun h' ↦ hs (le_self_add.trans (mem_Iic.1 h'))) _
 
-/-- **Associativity of the convolution**, `(h ∗ μ) ∗ ν = h ∗ (μ ∗ ν)`, for `h` measurable and
-bounded on `[0, t]` and measures finite on `[0, t]`. Iterating it with
-`MeasureTheory.Measure.convolutionPower_succ` gives `(h ∗ F^{∗n}) ∗ F = h ∗ F^{∗(n + 1)}`. -/
+/-- *Associativity of the convolution*, $`(h * \mu) * \nu = h * (\mu * \nu)`, for {lean}`h`
+measurable and bounded on $`[0, t]` and measures finite on $`[0, t]`. Iterating it with
+{name}`MeasureTheory.Measure.convolutionPower_succ` gives $`(h * F^{*n}) * F = h * F^{*(n + 1)}`. -/
 theorem renewalConv_renewalConv [SFinite μ] [SFinite ν] (hh : Measurable h)
     (hC : ∀ s ≤ t, |h s| ≤ C) (hμ : μ (Iic t) ≠ ∞) (hν : ν (Iic t) ≠ ∞) :
     renewalConv (renewalConv h μ) ν t = renewalConv h (μ ∗ ν) t := by
@@ -348,28 +364,29 @@ theorem renewalConv_renewalConv [SFinite μ] [SFinite ν] (hh : Measurable h)
     renewalConv_eq_integral_indicator]
   simp_rw [integral_indicator_add_eq]
 
-/-! ### The series `∑ n, h ∗ F^{∗n}` -/
+/-! ### The series $`\sum_n h * F^{*n}` -/
 
 section Series
 
-/-- The terms of `∑ n, h ∗ F^{∗n}` are dominated, uniformly on `[0, T]`, by a summable sequence. -/
+/-- The terms of $`\sum_n h * F^{*n}` are dominated, uniformly on $`[0, T]`, by a summable sequence.
+-/
 private theorem abs_renewalConv_convolutionPower_le (hC : ∀ s ≤ T, |h s| ≤ C)
     (hU : μ.renewalMeasure (Iic T) ≠ ∞) (n : ℕ) (ht : t ≤ T) :
     |renewalConv h (μ.convolutionPower n) t| ≤ C * (μ.convolutionPower n).real (Iic T) :=
   abs_renewalConv_le hC
     (ne_top_of_le_ne_top hU (Measure.convolutionPower_le_renewalMeasure μ n _)) ht
 
-/-- **Absolute convergence of `∑ n, (h ∗ F^{∗n}) t`** when `h` is bounded on `[0, T]`, the
-renewal measure of `F` is finite on `[0, T]`, and `t ≤ T`. -/
+/-- *Absolute convergence of $`\sum_n (h * F^{*n})(t)`* when {lean}`h` is bounded on $`[0, T]`, the
+renewal measure of $`F` is finite on $`[0, T]`, and $`t \le T`. -/
 theorem summable_abs_renewalConv_convolutionPower (hC : ∀ s ≤ T, |h s| ≤ C)
     (hU : μ.renewalMeasure (Iic T) ≠ ∞) (ht : t ≤ T) :
     Summable fun n ↦ |renewalConv h (μ.convolutionPower n) t| :=
   ((Measure.summable_convolutionPower_real hU).mul_left C).of_nonneg_of_le (fun _ ↦ abs_nonneg _)
     fun n ↦ abs_renewalConv_convolutionPower_le hC hU n ht
 
-/-- **Uniform convergence of `∑ n, h ∗ F^{∗n}` on bounded intervals**: if `h` is bounded on
-`[0, T]` and the renewal measure of `F` is finite on `[0, T]`, the partial sums converge
-uniformly on `[0, T]`. -/
+/-- *Uniform convergence of $`\sum_n h * F^{*n}` on bounded intervals*: if {lean}`h` is bounded on
+$`[0, T]` and the renewal measure of $`F` is finite on $`[0, T]`, the partial sums converge
+uniformly on $`[0, T]`. -/
 theorem tendstoUniformlyOn_sum_renewalConv_convolutionPower (hC : ∀ s ≤ T, |h s| ≤ C)
     (hU : μ.renewalMeasure (Iic T) ≠ ∞) :
     TendstoUniformlyOn (fun N t ↦ ∑ n ∈ Finset.range N, renewalConv h (μ.convolutionPower n) t)
@@ -379,9 +396,9 @@ theorem tendstoUniformlyOn_sum_renewalConv_convolutionPower (hC : ∀ s ≤ T, |
       rw [Real.norm_eq_abs]
       exact abs_renewalConv_convolutionPower_le hC hU n ht
 
-/-- **The sum of the series is the convolution with the renewal measure**:
-`(h ∗ U) t = ∑ n, (h ∗ F^{∗n}) t` for `h` measurable and bounded on `[0, t]`, when the renewal
-measure `U` of `F` is finite on `[0, t]`. -/
+/-- *The sum of the series is the convolution with the renewal measure*:
+$`(h * U)(t) = \sum_n (h * F^{*n})(t)` for {lean}`h` measurable and bounded on $`[0, t]`, when the
+renewal measure $`U` of $`F` is finite on $`[0, t]`. -/
 theorem renewalConv_renewalMeasure (hh : Measurable h) (hC : ∀ s ≤ t, |h s| ≤ C)
     (hU : μ.renewalMeasure (Iic t) ≠ ∞) :
     renewalConv h μ.renewalMeasure t = ∑' n, renewalConv h (μ.convolutionPower n) t := by
@@ -393,9 +410,9 @@ theorem renewalConv_renewalMeasure (hh : Measurable h) (hC : ∀ s ≤ t, |h s| 
 
 end Series
 
-/-- The convolution `h ∗ U` equals the forcing plus its convolution with `U - δ₀`, the renewal
-measure with the artificial initial point mass removed, whenever `s ↦ h (t - s)` is integrable
-on `[0, t]` under `U`. -/
+/-- The convolution $`h * U` equals the forcing plus its convolution with $`U - \delta_0`, the
+renewal measure with the artificial initial point mass removed, whenever $`s \mapsto h (t - s)` is
+integrable on $`[0, t]` under $`U`. -/
 theorem renewalConv_renewalMeasure_eq_add_sub_dirac
     (hint : IntegrableOn (fun s ↦ h (t - s)) (Iic t) μ.renewalMeasure) :
     renewalConv h μ.renewalMeasure t =
@@ -409,14 +426,15 @@ section RenewalEquation
 
 variable [IsLocallyFiniteMeasure μ.renewalMeasure]
 
-/-- `h ∗ U` is bounded on each `[0, T]` when `h` is, for a locally finite renewal measure `U`. -/
+/-- $`h * U` is bounded on each $`[0, T]` when {lean}`h` is, for a locally finite renewal measure
+$`U`. -/
 private theorem abs_renewalConv_renewalMeasure_le (hC : ∀ s ≤ T, |h s| ≤ C) :
     ∀ s ≤ T, |renewalConv h μ.renewalMeasure s| ≤ C * μ.renewalMeasure.real (Iic T) :=
   fun _ ↦ abs_renewalConv_le hC measure_Iic_lt_top.ne
 
-/-- **Existence for the renewal equation.** If the renewal measure `U` of `F` is locally finite
-and `h` is measurable and bounded on `[0, t]`, then `g = h ∗ U` satisfies the renewal equation
-`g t = h t + (g ∗ F) t`. -/
+/-- *Existence for the renewal equation.* If the renewal measure $`U` of $`F` is locally finite and
+{lean}`h` is measurable and bounded on $`[0, t]`, then $`g = h * U` satisfies the renewal equation
+$`g t = h t + (g * F) t`. -/
 theorem renewalConv_renewalMeasure_eq_add [SFinite μ] (hh : Measurable h)
     (hC : ∀ s ≤ t, |h s| ≤ C) :
     renewalConv h μ.renewalMeasure t =
@@ -434,7 +452,7 @@ theorem renewalConv_renewalMeasure_eq_add [SFinite μ] (hh : Measurable h)
     (integrableOn_Iic_sub hh hC hconv), renewalConv_dirac_zero]
 
 /-- The solution is the forcing plus its convolution with the positive-arrival measure
-`F ∗ U`, that is, with the renewal measure after removing the artificial arrival at zero. -/
+$`F * U`, that is, with the renewal measure after removing the artificial arrival at zero. -/
 theorem renewalConv_renewalMeasure_eq_add_conv [SFinite μ] (hh : Measurable h)
     (hC : ∀ s ≤ t, |h s| ≤ C) :
     renewalConv h μ.renewalMeasure t = h t + renewalConv h (μ ∗ μ.renewalMeasure) t := by
@@ -443,9 +461,9 @@ theorem renewalConv_renewalMeasure_eq_add_conv [SFinite μ] (hh : Measurable h)
     renewalConv_renewalConv hh hC measure_Iic_lt_top.ne measure_Iic_lt_top.ne,
     Measure.conv_comm]
 
-/-- **The homogeneous renewal equation has only the trivial solution.** If the renewal measure of
-`F` is locally finite and `d` is measurable, bounded on each `[0, t]`, and satisfies `d = d ∗ F`,
-then `d = 0`. -/
+/-- *The homogeneous renewal equation has only the trivial solution.* If the renewal measure of $`F`
+is locally finite and {lean}`d` is measurable, bounded on each $`[0, t]`, and satisfies
+$`d = d * F`, then $`d = 0`. -/
 theorem eq_zero_of_renewalConv_eq_self [SFinite μ] {d : ℝ≥0 → ℝ} (hd : Measurable d)
     (hdb : ∀ t, ∃ C, ∀ s ≤ t, |d s| ≤ C) (hfix : renewalConv d μ = d) : d = 0 := by
   have := Measure.isLocallyFiniteMeasure_of_renewalMeasure μ
@@ -471,9 +489,9 @@ theorem eq_zero_of_renewalConv_eq_self [SFinite μ] {d : ℝ≥0 → ℝ} (hd : 
     exact abs_renewalConv_convolutionPower_le hC measure_Iic_lt_top.ne n le_rfl
   simpa using ge_of_tendsto' hlim hle
 
-/-- **Uniqueness for the renewal equation.** If the renewal measure `U` of `F` is locally finite,
-`h` is measurable and bounded on each `[0, t]`, and `g` is a measurable solution of
-`g = h + g ∗ F` that is bounded on each `[0, t]`, then `g = h ∗ U`. -/
+/-- *Uniqueness for the renewal equation.* If the renewal measure $`U` of $`F` is locally finite,
+{lean}`h` is measurable and bounded on each $`[0, t]`, and {lean}`g` is a measurable solution of
+$`g = h + g * F` that is bounded on each $`[0, t]`, then $`g = h * U`. -/
 theorem eq_renewalConv_renewalMeasure [SFinite μ] (hh : Measurable h)
     (hhb : ∀ t, ∃ C, ∀ s ≤ t, |h s| ≤ C) (hg : Measurable g)
     (hgb : ∀ t, ∃ C, ∀ s ≤ t, |g s| ≤ C) (hgeq : g = h + renewalConv g μ) :
@@ -494,8 +512,8 @@ theorem eq_renewalConv_renewalMeasure [SFinite μ] (hh : Measurable h)
       Pi.sub_apply, renewalConv_renewalMeasure_eq_add hh hC₂, congrFun hgeq t, Pi.add_apply]
     ring
 
-/-- Any measurable, locally bounded solution of `g = h + g ∗ F` equals `h + h ∗ (U - δ₀)`, where
-`U` is the locally finite renewal measure of `F`. -/
+/-- Any measurable, locally bounded solution of $`g = h + g * F` equals $`h + h * (U - \delta_0)`,
+where $`U` is the locally finite renewal measure of $`F`. -/
 theorem eq_add_renewalConv_sub_dirac [SFinite μ] (hh : Measurable h)
     (hhb : ∀ t, ∃ C, ∀ s ≤ t, |h s| ≤ C) (hg : Measurable g)
     (hgb : ∀ t, ∃ C, ∀ s ≤ t, |g s| ≤ C) (hgeq : g = h + renewalConv g μ) :
@@ -531,9 +549,10 @@ namespace TauCeti.Probability
 
 /-! ### The tail identity -/
 
-/-- **The tail of `F` integrates to one against the renewal measure**:
-`∫_{[0, t]} F((t - s, ∞)) U(ds) = 1` for a probability measure `F` on `ℝ≥0` other than the point
-mass at zero. Probabilistically, exactly one index `n ≥ 0` has `S n ≤ t < S (n + 1)`. -/
+/-- *The tail of $`F` integrates to one against the renewal measure*:
+$`\int_{[0, t]} F((t - s, \infty)) U(ds) = 1` for a probability measure $`F` on $`\mathbb{R}\ge0`
+other than the point mass at zero. Probabilistically, exactly one index $`n \ge 0` has
+$`S n \le t < S (n + 1)`. -/
 theorem renewalConv_measureReal_Ioi_renewalMeasure [IsProbabilityMeasure μ] (hμ : μ {0} < 1)
     (t : ℝ≥0) : renewalConv (fun u ↦ μ.real (Ioi u)) μ.renewalMeasure t = 1 := by
   have hU := (Measure.renewalMeasure_Iic_lt_top μ hμ t).ne

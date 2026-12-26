@@ -12,16 +12,19 @@ public import TauCeti.Probability.Distributions.CompoundPoisson.RandomSum
 public import TauCeti.Probability.Distributions.Poisson.SizeBias
 public import TauCeti.Probability.RandomMeasure.LaplaceFunctional
 
+set_option doc.verso true
+
 /-!
 # Finite Poisson sampling laws
 
-Sample a Poisson number of independent locations with probability law `Q`, retaining repeated
-locations as separate Dirac occurrences. The resulting law on `Measure X` has intensity `r • Q`.
-Its exponential formula is the finite-intensity building block for countable superposition
+Sample a Poisson number of independent locations with probability law $`Q`, retaining repeated
+locations as separate Dirac occurrences. The resulting law on
+{name (full := MeasureTheory.Measure)}`Measure` $`X` has intensity $`r \cdot Q`. Its
+exponential formula is the finite-intensity building block for countable superposition
 constructions of Poisson random measures. No topology or atomlessness is required.
 
-The construction follows Last–Penrose, *Lectures on the Poisson Process* (2018), Theorem 3.6.
-The exponential formula uses Mathlib's extended exponential `EReal.exp`, so infinite test
+The construction follows Last–Penrose, _Lectures on the Poisson Process_ (2018), Theorem 3.6.
+The exponential formula uses Mathlib's extended exponential {name}`EReal.exp`, so infinite test
 values are allowed and contribute a zero factor.
 -/
 
@@ -38,10 +41,10 @@ private theorem measurable_sum_dirac (n : ℕ) :
     Measurable fun x : ℕ → X => ∑ i ∈ Finset.range n, Measure.dirac (x i) :=
   Finset.measurable_sum _ fun i _ => Measure.measurable_dirac.comp (measurable_pi_apply i)
 
-/-- The law of a Poisson number of independent locations with probability law `Q`, retaining
-multiplicities; `r` is the mean of the Poisson count. It specializes `compoundPoissonMeasure`
-to Dirac-measure jumps. For non-probability `Q`, this still denotes the convolution-power mixture,
-not necessarily a probability measure. -/
+/-- The law of a Poisson number of independent locations with probability law {lean}`Q`, retaining
+multiplicities; {lean}`r` is the mean of the Poisson count. It specializes
+{name}`compoundPoissonMeasure` to Dirac-measure jumps. For non-probability {lean}`Q`, this still
+denotes the convolution-power mixture, not necessarily a probability measure. -/
 noncomputable def finitePoissonLaw (r : ℝ≥0) (Q : Measure X) : Measure (Measure X) :=
   compoundPoissonMeasure r (Q.map Measure.dirac)
 
@@ -116,7 +119,7 @@ private theorem exp_neg_lintegral_sum_dirac {f : X → ℝ≥0∞} (hf : Measura
     exact congrArg (EReal.exp (-(f (x n)).toEReal) * ·) ih
 
 /-- The exponential formula for the finite Poisson sampling law, including infinite tests.
-The right side is `exp (r * (∫ exp(-f) dQ - 1))`. -/
+The right side is $`\exp\left(r \left(\int \exp(-f)\, dQ - 1\right)\right)`. -/
 theorem lintegral_exp_neg_finitePoissonLaw (r : ℝ≥0) (Q : Measure X)
     [IsProbabilityMeasure Q] {f : X → ℝ≥0∞} (hf : Measurable f) :
     ∫⁻ ξ, EReal.exp (-(∫⁻ x, f x ∂ξ).toEReal) ∂finitePoissonLaw r Q =
@@ -174,7 +177,7 @@ theorem finitePoissonLaw_apply (r : ℝ≥0) (Q : Measure X) [IsProbabilityMeasu
       (measurable_subtypeVal.comp measurable_snd)).subtype_mk
   exact measurable_compoundPoissonMeasure_probability.comp (measurable_fst.prodMk hQ)
 
-/-- The mean random measure of the sampling construction is `r • Q`. -/
+/-- The mean random measure of the sampling construction is $`r \cdot Q`. -/
 @[simp] theorem join_finitePoissonLaw (r : ℝ≥0) (Q : Measure X) [IsProbabilityMeasure Q] :
     (finitePoissonLaw r Q).join = (r : ℝ≥0∞) • Q := by
   ext s hs
@@ -289,8 +292,8 @@ open TauCeti.Probability
 
 variable {X : Type*} [MeasurableSpace X]
 
-/-- Use the total mass of `μ` as Poisson rate and its normalization as location law.
-For finite `μ`, this samples with intensity `μ`. Zero or infinite total mass gives the empty
+/-- Use the total mass of {lean}`μ` as Poisson rate and its normalization as location law. For
+finite {lean}`μ`, this samples with intensity {lean}`μ`. Zero or infinite total mass gives the empty
 configuration; the intensity identities below require finite mass. -/
 noncomputable def finitePoissonLawOf (μ : Measure X) : Measure (Measure X) :=
   finitePoissonLaw (μ univ).toNNReal ((μ univ)⁻¹ • μ)

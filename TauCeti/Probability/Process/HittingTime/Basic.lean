@@ -7,68 +7,75 @@ module
 
 public import Mathlib.Probability.Process.HittingTime
 import Mathlib.Order.Int.ConditionallyCompleteOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic properties and composition identities for hitting times
 
-General order-theoretic and set-theoretic properties of Mathlib's `Function.hittingAfter` for
+General order-theoretic and set-theoretic properties of Mathlib's {name}`Function.hittingAfter` for
 arbitrary processes, without measurability, filtration, or topological assumptions, together with
 the stopping-time property on integer time.
 
-Postcomposing a process `u` with a state-space map `f` pulls back the target set in
-`Function.hittingAfter` along `f` (`MeasureTheory.hittingAfter_comp`), and whenever `f` maps
-`s` into `t`, the postcomposed process hits `t` no later than the original process hits `s`
-(`Set.MapsTo.hittingAfter_comp_le`). Applying an injective map (such as `Subtype.val`) to the
-state space preserves the hitting time of a singleton. In discrete time, a process outside the
-target at time `m` hits it after time `m` exactly when it hits it after time `m + 1`
-(`MeasureTheory.hittingAfter_succ_of_notMem`), and likewise for hitting times before a horizon
-(`MeasureTheory.hittingBtwn_succ_of_notMem`). The event `MeasureTheory.firstCrossingSet` that a
-process first reaches a height at a given time is measurable at that time for an adapted process
-with countable time, and on linearly ordered time these events are pairwise disjoint. On `ℕ` they
-cover the event that the height is reached by a given time
-(`MeasureTheory.biUnion_firstCrossingSet`). The hitting time
-`Function.hittingBtwn` of a set between two times depends only on the path at the times in
-between (`MeasureTheory.hittingBtwn_congr`). At a time `i ∈ [n, m]` at which the process lies in
-the target, the hitting time between `n` and `m` is `i` exactly when the process avoids the target
-at the times in `[n, i)` (`MeasureTheory.hittingBtwn_eq_iff_of_mem`). Stopping a process at its
-hitting time after time `n` of the set where its extended norm exceeds a level `a` (the infimum of
-the crossing times, which need not be attained in a general order) keeps the norm of the stopped
-value at each time `j` with `n ≤ j ≤ k` at most `a` or at most that of the stopped value at `k`
-(`MeasureTheory.eNorm_stoppedProcess_hittingAfter_le_max`).
+Postcomposing a process $`u` with a state-space map $`f` pulls back the target set in
+{name}`Function.hittingAfter` along $`f` ({forward}`MeasureTheory.hittingAfter_comp`), and whenever
+$`f` maps $`s` into $`t`, the postcomposed process hits $`t` no later than the original process hits
+$`s` ({forward}`Set.MapsTo.hittingAfter_comp_le`). Applying an injective map (such as
+{name}`Subtype.val`) to the state space preserves the hitting time of a singleton. In discrete time,
+a process outside the target at time $`m` hits it after time $`m` exactly when it hits it after time
+$`m + 1` ({forward}`MeasureTheory.hittingAfter_succ_of_notMem`), and likewise for hitting times
+before a horizon ({forward}`MeasureTheory.hittingBtwn_succ_of_notMem`). The event
+{forward}`MeasureTheory.firstCrossingSet` that a process first reaches a height at a given time is
+measurable at that time for an adapted process with countable time, and on linearly ordered time
+these events are pairwise disjoint. On $`\mathbb{N}` they cover the event that the height is reached
+by a given time ({forward}`MeasureTheory.biUnion_firstCrossingSet`). The hitting time
+{name}`Function.hittingBtwn` of a set between two times depends only on the path at the times in
+between ({forward}`MeasureTheory.hittingBtwn_congr`). At a time $`i \in [n, m]` at which the process
+lies in the target, the hitting time between $`n` and $`m` is $`i` exactly when the process avoids
+the target at the times in $`[n, i)` ({forward}`MeasureTheory.hittingBtwn_eq_iff_of_mem`). Stopping
+a process at its hitting time after time $`n` of the set where its extended norm exceeds a level
+$`a` (the infimum of the crossing times, which need not be attained in a general order) keeps the
+norm of the stopped value at each time $`j` with $`n \le j \le k` at most $`a` or at most that of
+the stopped value at $`k` ({forward}`MeasureTheory.eNorm_stoppedProcess_hittingAfter_le_max`).
 
-Mathlib's attainment and stopping-time lemmas for `Function.hittingAfter` assume well-founded
-time, which excludes the integers. On `ℤ` the entrance times after `n` are bounded below by `n`, so
-a process that enters `s` after `n` lies in `s` at its first entrance time
-(`MeasureTheory.hittingAfter_mem_set_int`). The first entrance time is at most `i` exactly when
-the process enters `s` during `[n, i]` (`MeasureTheory.hittingAfter_le_iff_int`), and equals `j`
-exactly when `j` is an entrance time preceded by none (`MeasureTheory.hittingAfter_eq_iff_int`).
-It is a stopping time once the entrance events after `n` are measurable at their own times
-(`MeasureTheory.isStoppingTime_hittingAfter_int`).
+Mathlib's attainment and stopping-time lemmas for {name}`Function.hittingAfter` assume well-founded
+time, which excludes the integers. On $`\mathbb{Z}` the entrance times after $`n` are bounded below
+by $`n`, so a process that enters $`s` after $`n` lies in $`s` at its first entrance time
+({forward}`MeasureTheory.hittingAfter_mem_set_int`). The first entrance time is at most $`i` exactly
+when the process enters $`s` during $`[n, i]` ({forward}`MeasureTheory.hittingAfter_le_iff_int`),
+and equals $`j` exactly when $`j` is an entrance time preceded by none
+({forward}`MeasureTheory.hittingAfter_eq_iff_int`). It is a stopping time once the entrance events
+after $`n` are measurable at their own times
+({forward}`MeasureTheory.isStoppingTime_hittingAfter_int`).
 
 ## Main statements
 
-* `MeasureTheory.hittingAfter_comp`: postcomposing the process pulls back the target set.
-* `Set.MapsTo.hittingAfter_comp_le`: monotonicity under `Set.MapsTo`.
-* `Function.Injective.hittingAfter_singleton`: singleton hitting times under injective state
-  maps.
-* `MeasureTheory.hittingAfter_succ_of_notMem`, `MeasureTheory.hittingBtwn_succ_of_notMem`:
-  starting the search one step later does not change the hitting time of a set the process is
-  not in.
-* `MeasureTheory.firstCrossingSet`, `MeasureTheory.Adapted.measurableSet_firstCrossingSet`,
-  `MeasureTheory.pairwise_disjoint_firstCrossingSet`, `MeasureTheory.biUnion_firstCrossingSet`:
-  the event of first reaching a height at a given time, with its measurability, disjointness and
-  covering lemma.
-* `MeasureTheory.hittingAfter_mem_set_int`, `MeasureTheory.hittingAfter_le_iff_int`,
-  `MeasureTheory.hittingAfter_eq_iff_int`, `MeasureTheory.isStoppingTime_hittingAfter_int`:
-  attainment, sublevel and exact-hit characterizations, and the stopping-time property on integer
-  time.
-* `MeasureTheory.hittingBtwn_congr`: processes agreeing at the times in `[n, m]` have the same
-  hitting time between `n` and `m`.
-* `MeasureTheory.hittingBtwn_eq_iff_of_mem`: the hitting time between `n` and `m` is a time
-  `i ∈ [n, m]` at which the process lies in the target exactly when it avoids the target before.
-* `MeasureTheory.eNorm_stoppedProcess_hittingAfter_le_max`: at times `j` with `n ≤ j ≤ k`,
-  the process stopped at its hitting time after `n` of norms above `a` is bounded in norm by the
-  maximum of `a` and its stopped value at `k`.
+* {forward}`MeasureTheory.hittingAfter_comp`: postcomposing the process pulls back the target set.
+* {forward}`Set.MapsTo.hittingAfter_comp_le`: monotonicity under {name}`Set.MapsTo`.
+* {forward}`Function.Injective.hittingAfter_singleton`: singleton hitting times under injective
+  state maps.
+* {forward}`MeasureTheory.hittingAfter_succ_of_notMem`,
+  {forward}`MeasureTheory.hittingBtwn_succ_of_notMem`: starting the search one step later does not
+  change the hitting time of a set the process is not in.
+* {forward}`MeasureTheory.firstCrossingSet`,
+  {forward}`MeasureTheory.Adapted.measurableSet_firstCrossingSet`,
+  {forward}`MeasureTheory.pairwise_disjoint_firstCrossingSet`,
+  {forward}`MeasureTheory.biUnion_firstCrossingSet`: the event of first reaching a height at a given
+  time, with its measurability, disjointness and covering lemma.
+* {forward}`MeasureTheory.hittingAfter_mem_set_int`,
+  {forward}`MeasureTheory.hittingAfter_le_iff_int`,
+  {forward}`MeasureTheory.hittingAfter_eq_iff_int`,
+  {forward}`MeasureTheory.isStoppingTime_hittingAfter_int`: attainment, sublevel and exact-hit
+  characterizations, and the stopping-time property on integer time.
+* {forward}`MeasureTheory.hittingBtwn_congr`: processes agreeing at the times in $`[n, m]` have the
+  same hitting time between $`n` and $`m`.
+* {forward}`MeasureTheory.hittingBtwn_eq_iff_of_mem`: the hitting time between $`n` and $`m` is a
+  time $`i \in [n, m]` at which the process lies in the target exactly when it avoids the target
+  before.
+* {forward}`MeasureTheory.eNorm_stoppedProcess_hittingAfter_le_max`: at times $`j` with
+  $`n \le j \le k`, the process stopped at its hitting time after $`n` of norms above $`a` is
+  bounded in norm by the maximum of $`a` and its stopped value at $`k`.
 -/
 
 public section
@@ -91,8 +98,9 @@ section Composition
 
 variable {ι Ω α β : Type*} [Preorder ι] [InfSet ι]
 
-/-- Hitting a set `t` after time `n` along a post-composed process `i ↦ f (u i ·)` is the same
-as hitting the preimage `f ⁻¹' t` after time `n` along `u`. -/
+/-- Hitting a set {lean}`t` after time {lean}`n` along a post-composed process
+{lean}`fun i ω ↦ f (u i ω)` is the same as hitting the preimage {lean}`f ⁻¹' t` after time {lean}`n`
+along {lean}`u`. -/
 theorem hittingAfter_comp (u : ι → Ω → α) (f : α → β) (t : Set β) (n : ι) :
     (fun ω ↦ Function.hittingAfter (fun i ↦ f (u i ω)) t n) =
       fun ω ↦ Function.hittingAfter (u · ω) (f ⁻¹' t) n :=
@@ -112,8 +120,8 @@ section Congruence
 
 variable {ι Ω β : Type*} [Preorder ι] [InfSet ι]
 
-/-- The hitting time of `s` between times `n` and `m` depends only on the values of the process
-at the times in `[n, m]`. -/
+/-- The hitting time of {lean}`s` between times {lean}`n` and {lean}`m` depends only on the values
+of the process at the times in $`[n, m]`. -/
 theorem hittingBtwn_congr {u v : ι → Ω → β} {s : Set β} {n m : ι} {ω : Ω}
     (h : ∀ k, n ≤ k → k ≤ m → u k ω = v k ω) :
     Function.hittingBtwn (u · ω) s n m = Function.hittingBtwn (v · ω) s n m := by
@@ -132,8 +140,9 @@ section ExactHit
 variable {ι Ω β : Type*} [ConditionallyCompleteLinearOrder ι] [WellFoundedLT ι] {u : ι → Ω → β}
   {s : Set β} {n m i : ι} {ω : Ω}
 
-/-- At a time `i ∈ [n, m]` at which the process lies in `s`, the hitting time of `s` between `n`
-and `m` is `i` exactly when the process avoids `s` at every time in `[n, i)`. -/
+/-- At a time $`i \in [n, m]` at which the process lies in {lean}`s`, the hitting time of {lean}`s`
+between {lean}`n` and {lean}`m` is {lean}`i` exactly when the process avoids {lean}`s` at every time
+in $`[n, i)`. -/
 theorem hittingBtwn_eq_iff_of_mem (hni : n ≤ i) (him : i ≤ m) (his : u i ω ∈ s) :
     Function.hittingBtwn (u · ω) s n m = i ↔ ∀ j, n ≤ j → j < i → u j ω ∉ s := by
   refine ⟨fun h j hnj hji ↦ Function.notMem_of_lt_hittingBtwn (f := (u · ω)) hnj (h ▸ hji),
@@ -148,8 +157,8 @@ section DiscreteTime
 
 variable {Ω β : Type*} {u : ℕ → Ω → β} {s : Set β} {m : ℕ} {ω : Ω}
 
-/-- A process outside `s` at time `m` enters `s` after time `m` exactly when it enters it after
-time `m + 1`. -/
+/-- A process outside {lean}`s` at time {lean}`m` enters {lean}`s` after time {lean}`m` exactly when
+it enters it after time $`m + 1`. -/
 theorem hittingAfter_succ_of_notMem (h : u m ω ∉ s) :
     Function.hittingAfter (u · ω) s (m + 1) = Function.hittingAfter (u · ω) s m := by
   refine eq_of_forall_ge_iff fun c => ?_
@@ -163,8 +172,8 @@ theorem hittingAfter_succ_of_notMem (h : u m ω ∉ s) :
     · exact absurd hjs h
     · exact hlt
 
-/-- A process outside `s` at time `m` has the same hitting time of `s` between `m` and `n` as
-between `m + 1` and `n`. -/
+/-- A process outside {lean}`s` at time {lean}`m` has the same hitting time of {lean}`s` between
+{lean}`m` and {lean}`n` as between $`m + 1` and {lean}`n`. -/
 theorem hittingBtwn_succ_of_notMem {n : ℕ} (h : u m ω ∉ s) :
     Function.hittingBtwn (u · ω) s (m + 1) n = Function.hittingBtwn (u · ω) s m n := by
   refine eq_of_forall_ge_iff fun i => ?_
@@ -184,7 +193,8 @@ section FirstCrossingSet
 
 variable {Ω ι β : Type*} {mΩ : MeasurableSpace Ω}
 
-/-- The event that the process `X` reaches the height `ε` for the first time at time `j`. -/
+/-- The event that the process {lean}`X` reaches the height {lean}`ε` for the first time at time
+{lean}`j`. -/
 def firstCrossingSet [Preorder ι] [Preorder β] (X : ι → Ω → β) (ε : β) (j : ι) : Set Ω :=
   {ω | ε ≤ X j ω ∧ ∀ i < j, X i ω < ε}
 
@@ -203,8 +213,8 @@ theorem pairwise_disjoint_firstCrossingSet [LinearOrder ι] [Preorder β] (X : �
   · exact (hj.2 i h).not_ge hi.1
   · exact (hi.2 j h).not_ge hj.1
 
-/-- The first-crossing events up to time `n` cover the event that the process reaches `ε` at
-some time `j ≤ n`. -/
+/-- The first-crossing events up to time {lean}`n` cover the event that the process reaches
+{lean}`ε` at some time $`j \le n`. -/
 theorem biUnion_firstCrossingSet [LinearOrder β] (X : ℕ → Ω → β) (ε : β) (n : ℕ) :
     ⋃ j ∈ Finset.range (n + 1), firstCrossingSet X ε j = {ω | ∃ j ≤ n, ε ≤ X j ω} := by
   classical
@@ -219,8 +229,8 @@ theorem biUnion_firstCrossingSet [LinearOrder β] (X : ℕ → Ω → β) (ε : 
     exact ⟨Nat.find hex, Nat.lt_succ_of_le ((Nat.find_min' hex h).trans hi), Nat.find_spec hex,
       fun i' hi' ↦ not_le.1 (Nat.find_min hex hi')⟩
 
-/-- For an adapted process with countable time, the event that it first reaches `ε` at time `j`
-is `ℱ j`-measurable. -/
+/-- For an adapted process with countable time, the event that it first reaches {lean}`ε` at time
+{lean}`j` is {lean}`ℱ j`-measurable. -/
 theorem Adapted.measurableSet_firstCrossingSet [Preorder ι] [Countable ι] [LinearOrder β]
     [TopologicalSpace β] [ClosedIciTopology β] [MeasurableSpace β] [OpensMeasurableSpace β]
     {ℱ : Filtration ι mΩ} {X : ι → Ω → β} (hX : Adapted ℱ X) (ε : β) (j : ι) :
@@ -235,16 +245,16 @@ section Integers
 
 variable {Ω β : Type*} {u : ℤ → Ω → β} {s : Set β} {n : ℤ}
 
-/-- On the integers, a process that enters `s` at some time after `n` lies in `s` at its first
-entrance time after `n`. The integers are not well-founded, but the entrance times after `n` are
-bounded below by `n`. -/
+/-- On the integers, a process that enters {lean}`s` at some time after {lean}`n` lies in {lean}`s`
+at its first entrance time after {lean}`n`. The integers are not well-founded, but the entrance
+times after {lean}`n` are bounded below by {lean}`n`. -/
 theorem hittingAfter_mem_set_int {ω : Ω} (h : ∃ j, n ≤ j ∧ u j ω ∈ s) :
     u (Function.hittingAfter (u · ω) s n).untopA ω ∈ s := by
   rw [Function.hittingAfter_eq_sInf_of_exists h]
   simpa using (Int.csInf_mem (s := {i | n ≤ i ∧ u i ω ∈ s}) h ⟨n, fun _ hi ↦ hi.1⟩).2
 
-/-- On the integers, the first entrance time into `s` after time `n` is at most `i` exactly when
-the process enters `s` at some time in `[n, i]`. -/
+/-- On the integers, the first entrance time into {lean}`s` after time {lean}`n` is at most
+{lean}`i` exactly when the process enters {lean}`s` at some time in $`[n, i]`. -/
 theorem hittingAfter_le_iff_int {ω : Ω} {i : ℤ} :
     Function.hittingAfter (u · ω) s n ≤ i ↔ ∃ j ∈ Set.Icc n i, u j ω ∈ s := by
   have hle : Function.hittingAfter (u · ω) s n ≤ i ↔
@@ -254,8 +264,9 @@ theorem hittingAfter_le_iff_int {ω : Ω} {i : ℤ} :
     | coe x => norm_cast; omega
   simp only [hle, Function.hittingAfter_lt_iff, Set.mem_Ico, Set.mem_Icc, Int.lt_add_one_iff]
 
-/-- On the integers, the first entrance time into `s` after time `n` equals `j` exactly when the
-process lies in `s` at a time `j ≥ n` and outside `s` at every time in `[n, j)`. -/
+/-- On the integers, the first entrance time into {lean}`s` after time {lean}`n` equals {lean}`j`
+exactly when the process lies in {lean}`s` at a time $`j \ge n` and outside {lean}`s` at every time
+in $`[n, j)`. -/
 theorem hittingAfter_eq_iff_int {ω : Ω} {j : ℤ} :
     Function.hittingAfter (u · ω) s n = j ↔
       n ≤ j ∧ u j ω ∈ s ∧ ∀ i ∈ Set.Ico n j, u i ω ∉ s := by
@@ -273,8 +284,9 @@ theorem hittingAfter_eq_iff_int {ω : Ω} {j : ℤ} :
     obtain ⟨i, hi, his⟩ := Function.hittingAfter_lt_iff.1 hlt
     exact hbefore i hi his
 
-/-- On the integers, the first entrance time of a process into `s` after time `n` is a stopping
-time as soon as each entrance event `{u i ∈ s}` with `n ≤ i` is `ℱᵢ`-measurable. -/
+/-- On the integers, the first entrance time of a process into {lean}`s` after time {lean}`n` is a
+stopping time as soon as each entrance event $`\{u(i) \in s\}` with $`n \le i` is
+$`\mathcal{F}_i`-measurable. -/
 theorem isStoppingTime_hittingAfter_int {m : MeasurableSpace Ω} {F : Filtration ℤ m}
     (hu : ∀ i, n ≤ i → MeasurableSet[F i] {ω | u i ω ∈ s}) :
     IsStoppingTime F (fun ω ↦ Function.hittingAfter (u · ω) s n) := by
@@ -292,12 +304,12 @@ section FirstCrossing
 
 variable {ι Ω E : Type*} [ConditionallyCompleteLinearOrder ι] [ENorm E]
 
-/-- Stop `u` at its hitting time after `n` of the set where its extended norm exceeds `a`, that
-is, at the infimum of the times after `n` at which `‖u i ω‖ₑ > a` (which need not itself be a
-crossing time in a general order). Between `n` and any later time `k`, each stopped value has
-extended norm at most the maximum of `a` and the extended norm of the stopped value at `k`:
-strictly before the hitting time the norm is at most `a`, and from the hitting time on the
-stopped process is constant. -/
+/-- Stop {lean}`u` at its hitting time after {lean}`n` of the set where its extended norm exceeds
+{lean}`a`, that is, at the infimum of the times after {lean}`n` at which $`\|u(i, \omega)\|_e > a`
+(which need not itself be a crossing time in a general order). Between {lean}`n` and any later time
+{lean}`k`, each stopped value has extended norm at most the maximum of {lean}`a` and the extended
+norm of the stopped value at {lean}`k`: strictly before the hitting time the norm is at most
+{lean}`a`, and from the hitting time on the stopped process is constant. -/
 theorem eNorm_stoppedProcess_hittingAfter_le_max (u : ι → Ω → E) (a : ℝ≥0∞) {n j k : ι}
     (hnj : n ≤ j) (hjk : j ≤ k) (ω : Ω) :
     ‖stoppedProcess u (fun ω ↦ Function.hittingAfter (fun i ↦ ‖u i ω‖ₑ) (Set.Ioi a) n) j ω‖ₑ ≤
@@ -314,8 +326,9 @@ end FirstCrossing
 
 end MeasureTheory
 
-/-- If `f` maps `s` into `t`, then the post-composed process `i ↦ f (u i ·)` hits `t` after time
-`n` no later than `u` hits `s` after time `n`. -/
+/-- If {lean}`f` maps {lean}`s` into {lean}`t`, then the post-composed process
+{lean}`fun i ω ↦ f (u i ω)` hits {lean}`t` after time {lean}`n` no later than {lean}`u` hits
+{lean}`s` after time {lean}`n`. -/
 theorem Set.MapsTo.hittingAfter_comp_le {ι Ω α β : Type*} [ConditionallyCompleteLinearOrder ι]
     {f : α → β} {s : Set α} {t : Set β} (hf : Set.MapsTo f s t) (u : ι → Ω → α) (n : ι) :
     (fun ω ↦ Function.hittingAfter (fun i ↦ f (u i ω)) t n) ≤

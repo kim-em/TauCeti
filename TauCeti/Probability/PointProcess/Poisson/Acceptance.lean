@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.Measure.NNReal
 public import Mathlib.Probability.Distributions.Bernoulli
 public import TauCeti.Topology.UnitInterval.NNReal
 
+set_option doc.verso true
+
 /-!
 # Poisson acceptance regions and monotone coupling
 
@@ -24,7 +26,7 @@ measures on the original sample space. This is the acceptance-region constructio
 Poisson coupling; it does not assert independence of the two outputs or construct the driver.
 No simplicity, atomlessness of the ground intensity, or topology on its space is required.
 
-The construction follows G. Last and M. Penrose, *Lectures on the Poisson Process* (2018),
+The construction follows G. Last and M. Penrose, _Lectures on the Poisson Process_ (2018),
 Chapter 5 (restriction, mapping, and thinning).
 -/
 
@@ -71,7 +73,7 @@ theorem IsPoissonRandomMeasure.acceptance_univ_prod_smul [SFinite Q] {r : ℝ≥
     rw [smul_smul, ENNReal.coe_mul, ENNReal.coe_toNNReal hQA, mul_comm]
   simpa only [hscale] using h.acceptance_univ_prod hA
 
-/-- Bernoulli mark selection scales an arbitrary ground intensity by `p` or `1-p`,
+/-- Bernoulli mark selection scales an arbitrary ground intensity by {lean}`p` or $`1-p`,
 including both endpoint parameters. -/
 theorem IsPoissonRandomMeasure.acceptance_univ_prod_singleton_of_bernoulliMeasure
     {M : Ω → Measure (X × Bool)} {p : unitInterval}
@@ -87,8 +89,8 @@ theorem IsPoissonRandomMeasure.acceptance_univ_prod_singleton_of_bernoulliMeasur
   simpa only [← hb, ENNReal.coe_toNNReal (measure_ne_top _ _)] using
     h.acceptance_univ_prod (measurableSet_singleton b)
 
-/-- Bernoulli colour selection splits a scaled ground intensity into scales `r*p` and
-`r*(1-p)`, including both endpoint parameters and scale zero. -/
+/-- Bernoulli colour selection splits a scaled ground intensity into scales $`r\cdot p` and
+$`r\cdot(1-p)`, including both endpoint parameters and scale zero. -/
 theorem IsPoissonRandomMeasure.acceptance_univ_prod_singleton_smul_of_bernoulliMeasure
     {M : Ω → Measure (X × Bool)} {r : ℝ≥0} {p : unitInterval}
     (h : IsPoissonRandomMeasure P M
@@ -99,8 +101,8 @@ theorem IsPoissonRandomMeasure.acceptance_univ_prod_singleton_smul_of_bernoulliM
   simpa only [smul_smul, ENNReal.coe_mul, mul_comm] using
     h.acceptance_univ_prod_singleton_of_bernoulliMeasure b
 
-/-- Accepting a Lebesgue mark `u` exactly when `u ≤ f x` produces a Poisson random measure
-with intensity `Λ.withDensity f`, including at zero and infinite values of `f`. -/
+/-- Accepting a Lebesgue mark $`u` exactly when $`u \le f x` produces a Poisson random measure
+with intensity {lean}`Λ.withDensity f`, including at zero and infinite values of {lean}`f`. -/
 theorem IsPoissonRandomMeasure.acceptance_le
     {M : Ω → Measure (X × ℝ≥0)}
     (hM : IsPoissonRandomMeasure P M (Λ.prod nnvolume))

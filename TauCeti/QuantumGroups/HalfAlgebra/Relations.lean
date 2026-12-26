@@ -11,19 +11,22 @@ import TauCeti.Algebra.BigOperators.Group.List
 import TauCeti.Data.Finsupp.Multiset
 import TauCeti.LinearAlgebra.LinearIndependent.NonnegCombination
 
+set_option doc.verso true
+
 /-!
 # Families satisfying the relations of Lusztig's radical
 
-A family `a : I → A` of elements of an algebra satisfies the relations of Lusztig's radical `J`
-when the algebra map `θᵢ ↦ aᵢ` from the free algebra vanishes on `J`. These are the families of
-images of the generators under algebra maps out of the half algebra. Twisting such a family by
-pairwise commuting elements `κᵢ` preserves this property when
-`aᵢ κⱼ = c i j κⱼ aᵢ` for a symmetric matrix `c`. In each multidegree the scalar from reordering
-the factors is the same for every word. The antipode and coproduct constructions use this twisting.
+A family $`a : I \to A` of elements of an algebra satisfies the relations of Lusztig's radical $`J`
+when the algebra map $`\theta_i \mapsto a_i` from the free algebra vanishes on $`J`. These are the
+families of images of the generators under algebra maps out of the half algebra. Twisting such a
+family by pairwise commuting elements $`\kappa_i` preserves this property when
+$`a_i \kappa_j = c i j \kappa_j a_i` for a symmetric matrix $`c`. In each multidegree the scalar
+from reordering the factors is the same for every word. The antipode and coproduct constructions use
+this twisting.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §§3.1 and 3.3.
 -/
 
@@ -39,9 +42,10 @@ section Families
 
 variable [CommSemiring R] [DecidableEq I] [Semiring A] [Algebra R A] {χ : I → I → R}
 
-/-- **Twisting a family by commuting elements.** If `a` satisfies the relations of Lusztig's
-radical and the commuting elements `κⱼ` satisfy `aᵢ κⱼ = c i j κⱼ aᵢ` for a symmetric matrix `c`,
-then the family `κᵢ aᵢ` satisfies the relations of Lusztig's radical. -/
+/-- *Twisting a family by commuting elements.* If {lean}`a` satisfies the relations of Lusztig's
+radical and the commuting elements $`\kappa_j` satisfy $`a_i \kappa_j = c i j \kappa_j a_i` for a
+symmetric matrix {lean}`c`, then the family $`\kappa_i a_i` satisfies the relations of Lusztig's
+radical. -/
 theorem lift_mul_eq_zero_of_mem_halfRadical {a κ : I → A} {c : I → I → R}
     (hc : ∀ i j, c i j = c j i) (hκ : ∀ i j, Commute (κ i) (κ j))
     (haκ : ∀ i j, a i * κ j = c i j • (κ j * a i))

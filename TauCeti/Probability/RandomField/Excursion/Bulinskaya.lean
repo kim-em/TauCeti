@@ -7,49 +7,54 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Lebesgue.Basic
 public import TauCeti.Analysis.Calculus.Deriv.GridIncrements
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bulinskaya's lemma
 
-Let `f : ℝ → Ω → ℝ` be a process on a measure space `(Ω, P)`, and suppose that the laws of the
-variables `f t`, `t ∈ [a, b]`, have densities bounded by one constant `M < ∞`, in the form
-`P.map (f t) ≤ M • volume`. Then, for every level `u`, almost surely there is no `t ∈ [a, b]` at
-which the path `s ↦ f s ω` has the value `u` and derivative `0`: the paths have no tangency with
-the level `u`. For paths which are differentiable on `[a, b]` this says that almost surely no
-`t ∈ [a, b]` has `f t = u` and `f' t = 0`, which is the regularity that makes the upcrossings and
-downcrossings of `u` the only level points, as Rice's formula needs.
+Let $`f : \mathbb{R} \to \Omega \to \mathbb{R}` be a process on a measure space $`(\Omega, P)`, and
+suppose that the laws of the variables $`f(t)`, $`t \in [a, b]`, have densities bounded by one
+constant $`M < \infty`, in the form $`(f(t))_{*} P \le M \cdot \operatorname{volume}`. Then, for
+every level $`u`, almost surely there is no $`t \in [a, b]` at which the path
+$`s \mapsto f s \omega` has the value $`u` and derivative $`0`: the paths have no tangency with the
+level $`u`. For paths which are differentiable on $`[a, b]` this says that almost surely no
+$`t \in [a, b]` has $`f(t) = u` and $`f'(t) = 0`, which is the regularity that makes the upcrossings
+and downcrossings of $`u` the only level points, as Rice's formula needs.
 
 The event is an uncountable union and need not be measurable; the statement is that its (outer)
-measure is zero. The measure `P` need not be finite, and the tangency is tested with the
-derivative within `[a, b]`, so that only the values of the process on `[a, b]` enter.
+measure is zero. The measure $`P` need not be finite, and the tangency is tested with the
+derivative within $`[a, b]`, so that only the values of the process on $`[a, b]` enter.
 
-The proof covers the event. Fix `ρ > 0`. On a path with a tangency at `t`, the difference
-`f s - u` is `o(s - t)`, so on every sufficiently fine uniform grid with `n + 1` cells the grid
-point `s` just left of `t` has `|f s - u| ≤ ρ / (n + 1)`; how fine the grid must be depends on the
-path. The set `A n` of the `ω` for which some point of the `n`-th grid has this property has
-measure at most `(n + 2) * M * 2 * ρ / (n + 1) ≤ 4 * M * ρ`, and the event lies in the increasing
-union over `N` of the sets `⋂ n ≥ N, A n`, whose measure is therefore at most `4 * M * ρ`. Let `ρ`
-tend to `0`. Since the fineness may depend on the path, no uniformity of the derivative, and so no
-continuity of it, is needed.
+The proof covers the event. Fix $`\rho > 0`. On a path with a tangency at $`t`, the difference
+$`f(s) - u` is $`o(s - t)`, so on every sufficiently fine uniform grid with $`n + 1` cells the grid
+point $`s` just left of $`t` has $`|f s - u| \le \rho / (n + 1)`; how fine the grid must be depends
+on the path. The set $`A(n)` of the $`\omega` for which some point of the $`n`-th grid has this
+property has measure at most
+$`(n + 2) \cdot M \cdot 2 \cdot \rho / (n + 1) \le 4 \cdot M \cdot \rho`, and the event lies in the
+increasing union over $`N` of the sets $`\bigcap n \ge N, A n`, whose measure is therefore at most
+$`4 \cdot M \cdot \rho`. Let $`\rho` tend to $`0`. Since the fineness may depend on the path, no
+uniformity of the derivative, and so no continuity of it, is needed.
 
-Differentiability cannot be dropped from the form with `deriv`: on `Ω = [0, 1]` with Lebesgue
-measure, the process `f t ω = ω + t + 1_ℚ(t)` has uniform laws and nowhere continuous paths, so
-that `deriv` is its junk value `0` everywhere, and for every irrational `ω` the point `t = 1 - ω`
-of `[0, 1]` has `f t ω = 1`.
+Differentiability cannot be dropped from the form with {name}`deriv`: on $`\Omega = [0, 1]` with
+Lebesgue measure, the process $`f t \omega = \omega + t + 1_{\mathbb{Q}}(t)` has uniform laws and
+nowhere continuous paths, so that {name}`deriv` is its junk value $`0` everywhere, and for every
+irrational $`\omega` the point $`t = 1 - \omega` of $`[0, 1]` has $`f t \omega = 1`.
 
 ## Main results
 
-* `TauCeti.measure_exists_eq_and_hasDerivWithinAt_eq_zero`: Bulinskaya's lemma, with the
-  tangency stated by `HasDerivWithinAt` and no hypothesis on the paths.
-* `TauCeti.measure_exists_eq_and_deriv_eq_zero`: Bulinskaya's lemma for paths almost surely
-  differentiable at the points of `[a, b]`, with the tangency stated by `deriv`.
+* {forward}`TauCeti.measure_exists_eq_and_hasDerivWithinAt_eq_zero`: Bulinskaya's lemma, with the
+  tangency stated by {name}`HasDerivWithinAt` and no hypothesis on the paths.
+* {forward}`TauCeti.measure_exists_eq_and_deriv_eq_zero`: Bulinskaya's lemma for paths almost surely
+  differentiable at the points of $`[a, b]`, with the tangency stated by {name}`deriv`.
 
 ## References
 
-* R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer Monographs in
+* R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer Monographs in
   Mathematics, Springer, 2007, Lemma 11.2.10, p. 277, which under a bounded joint density of
-  `(f t, f' t)` gives a variant; the form here needs only the densities of the `f t`.
-* E. V. Bulinskaya, *On the mean number of crossings of a level by a stationary Gaussian process*,
+  $`(f(t), f'(t))` gives a variant; the form here needs only the densities of the $`f(t)`.
+* E. V. Bulinskaya, _On the mean number of crossings of a level by a stationary Gaussian process_,
   Theory Probab. Appl. 6 (1961), 435–438.
 -/
 
@@ -62,8 +67,8 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f : ℝ → Ω → ℝ} {a b : ℝ} {M : ℝ≥0∞}
 
-/-- The covering bound in Bulinskaya's lemma: the event of a tangency with the level `u` on
-`[a, b]` has measure at most `M * (4 * ρ)`, for every `ρ > 0`. -/
+/-- The covering bound in Bulinskaya's lemma: the event of a tangency with the level {lean}`u` on
+$`[a, b]` has measure at most $`M \cdot (4 \cdot \rho)`, for every $`\rho > 0`. -/
 private theorem measure_exists_eq_and_hasDerivWithinAt_le
     (hm : ∀ t ∈ Icc a b, AEMeasurable (f t) P)
     (hdens : ∀ t ∈ Icc a b, P.map (f t) ≤ M • volume) (u : ℝ) {ρ : ℝ} (hρ : 0 < ρ) :
@@ -114,10 +119,10 @@ private theorem measure_exists_eq_and_hasDerivWithinAt_le
     _ ≤ M * ENNReal.ofReal (4 * ρ) := iSup_le fun N ↦
         (measure_mono (iInter₂_subset N le_rfl)).trans (hPA N)
 
-/-- **Bulinskaya's lemma.** Let the laws of the variables `f t`, `t ∈ [a, b]`, be bounded by
-`M • volume` with `M < ∞`. Then the set of `ω` for which the path `s ↦ f s ω` has, at some
-`t ∈ [a, b]`, the value `u` and derivative `0` within `[a, b]`, has measure zero. No regularity
-of the paths is assumed. -/
+/-- *Bulinskaya's lemma.* Let the laws of the variables $`f(t)`, $`t \in [a, b]`, be bounded by
+{lean}`(M • volume : Measure ℝ)` with $`M < \infty`. Then the set of $`\omega` for which the path
+$`s \mapsto f s \omega` has, at some $`t \in [a, b]`, the value {lean}`u` and derivative $`0` within
+$`[a, b]`, has measure zero. No regularity of the paths is assumed. -/
 theorem measure_exists_eq_and_hasDerivWithinAt_eq_zero
     (hm : ∀ t ∈ Icc a b, AEMeasurable (f t) P) (hM : M ≠ ⊤)
     (hdens : ∀ t ∈ Icc a b, P.map (f t) ≤ M • volume) (u : ℝ) :
@@ -132,10 +137,11 @@ theorem measure_exists_eq_and_hasDerivWithinAt_eq_zero
   exact le_antisymm (ge_of_tendsto hlim (eventually_mem_nhdsWithin.mono fun ρ hρ ↦
     measure_exists_eq_and_hasDerivWithinAt_le hm hdens u hρ)) zero_le
 
-/-- **Bulinskaya's lemma** for almost surely differentiable paths: if almost every path
-`s ↦ f s ω` is differentiable at the points of `[a, b]` and the laws of the `f t`, `t ∈ [a, b]`,
-are bounded by `M • volume` with `M < ∞`, then for every level `u` the set of `ω` for which some
-`t ∈ [a, b]` has `f t ω = u` and vanishing derivative of the path at `t` has measure zero. -/
+/-- *Bulinskaya's lemma* for almost surely differentiable paths: if almost every path
+$`s \mapsto f s \omega` is differentiable at the points of $`[a, b]` and the laws of the $`f(t)`,
+$`t \in [a, b]`, are bounded by {lean}`(M • volume : Measure ℝ)` with $`M < \infty`, then for every
+level {lean}`u` the set of $`\omega` for which some $`t \in [a, b]` has $`f t \omega = u` and
+vanishing derivative of the path at $`t` has measure zero. -/
 theorem measure_exists_eq_and_deriv_eq_zero (hm : ∀ t ∈ Icc a b, AEMeasurable (f t) P)
     (hd : ∀ᵐ ω ∂P, ∀ t ∈ Icc a b, DifferentiableAt ℝ (fun s ↦ f s ω) t) (hM : M ≠ ⊤)
     (hdens : ∀ t ∈ Icc a b, P.map (f t) ≤ M • volume) (u : ℝ) :

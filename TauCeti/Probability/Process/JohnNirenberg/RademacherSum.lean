@@ -11,54 +11,61 @@ import Mathlib.Probability.HasLawExists
 import TauCeti.Analysis.Normed.Module.RademacherSum.Contraction
 import TauCeti.Probability.Process.Adapted
 import TauCeti.Probability.Process.Filtration.Natural
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional oscillation of Rademacher partial sums
 
-Let `ε : ℤ → Ω → ℝ` be random signs, adapted to a filtration `ℱ` indexed by `ℤ`, such that for
-each time `k` the signs after `k` are independent of `ℱₖ`, and let `x : ℤ → E` be vectors of a
-real normed space. For a finite set of times `s`, the partial sums
+Let $`\varepsilon : \mathbb{Z} \to \Omega \to \mathbb{R}` be random signs, adapted to a filtration
+$`\mathcal{F}` indexed by $`\mathbb{Z}`, such that for each time $`k` the signs after $`k` are
+independent of $`\mathcal{F}_k`, and let $`x : \mathbb{Z} \to E` be vectors of a real normed space.
+For a finite set of times $`s`, the partial sums
 
-`Sₙ = ∑ j ∈ s, j ≤ n, εⱼ xⱼ`
+$`S_n = \sum_{j \in s,\, j \le n} \varepsilon_j x_j`
 
-form a strongly adapted sequence (`MeasureTheory.StronglyAdapted.sum_smul`). This file computes
-the tests of its conditional oscillation `A_q` (`TauCeti.conditionalOscillation`) exactly: for
-`k ≤ n` and an `ℱₖ`-measurable set `A`,
+form a strongly adapted sequence ({name}`MeasureTheory.StronglyAdapted.sum_smul`). This file
+computes the tests of its conditional oscillation $`A_q` ({name}`TauCeti.conditionalOscillation`)
+exactly: for $`k \le n` and an $`\mathcal{F}_k`-measurable set $`A`,
 
-`∫_A ‖Sₙ - Sₖ₋₁‖ ^ q = μ(A) K_q(x|T) ^ q`,  `T = {j ∈ s | k ≤ j ≤ n}`,
+$`\int_A \|S_n - S_{k-1}\|^q = \mu(A) K_q(x|T)^q`,  $`T = \{j \in s \mid k \le j \le n\}`,
 
-where `K_q` is the Rademacher moment `TauCeti.rademacherMoment`
-(`TauCeti.setLIntegral_enorm_sum_smul_rpow_eq_mul_rademacherMoment`, in
-`TauCeti.Probability.Process.RademacherSum`). Since `K_q(x|T) ^ q ≤ 2 K_q(x|s) ^ q` for every
-`0 < q`, with constant `1` for `1 ≤ q`, this gives
+where $`K_q` is the Rademacher moment {name}`TauCeti.rademacherMoment`
+({name}`TauCeti.setLIntegral_enorm_sum_smul_rpow_eq_mul_rademacherMoment`, in
+{module}`TauCeti.Probability.Process.RademacherSum`). Since $`K_q(x|T)^q \le 2 K_q(x|s)^q` for every
+$`0 < q`, with constant $`1` for $`1 \le q`, this gives
 
-* `TauCeti.conditionalOscillation_sum_smul_le`: `A_q(S) ≤ 2 ^ (1 / q) K_q(x|s)` for `0 < q`;
-* `TauCeti.conditionalOscillation_sum_smul_le_of_one_le`: `A_q(S) ≤ K_q(x|s)` for `1 ≤ q`;
-* `TauCeti.ofReal_rademacherMoment_le_conditionalOscillation`: `K_q(x|s) ≤ A_q(S)`, by testing
-  on the whole space.
+* {forward}`TauCeti.conditionalOscillation_sum_smul_le`: $`A_q(S) \le 2^{1 / q} K_q(x|s)` for
+  $`0 < q`;
+* {forward}`TauCeti.conditionalOscillation_sum_smul_le_of_one_le`: $`A_q(S) \le K_q(x|s)` for
+  $`1 \le q`;
+* {forward}`TauCeti.ofReal_rademacherMoment_le_conditionalOscillation`: $`K_q(x|s) \le A_q(S)`, by
+  testing on the whole space.
 
 The independence hypothesis holds for mutually independent signs and the filtration they generate
-(`TauCeti.indep_iSup_comap_of_iIndepFun`).
+({name}`TauCeti.indep_iSup_comap_of_iIndepFun`).
 
 Combined with the John–Nirenberg inequality for adapted sequences, which bounds the maximal
-conditional oscillation `B_p ≥ A_p` by `K(p, q) A_q`, where `K(p, q)` is
-`TauCeti.johnNirenbergFactor p q`
-(`TauCeti.maximalConditionalOscillation_le_johnNirenbergFactor_mul`), these estimates give the
-**Kahane–Khintchine inequality** for every finite family `x` of vectors in a real normed space:
+conditional oscillation $`B_p \ge A_p` by $`K(p, q) A_q`, where $`K(p, q)` is
+{forward_lean}`TauCeti.johnNirenbergFactor p q`
+({name}`TauCeti.maximalConditionalOscillation_le_johnNirenbergFactor_mul`), these estimates give the
+*Kahane–Khintchine inequality* for every finite family $`x` of vectors in a real normed space:
 
-* `TauCeti.rademacherMoment_le_two_rpow_inv_mul_johnNirenbergFactor_mul`:
-  `K_p(x) ≤ 2 ^ (1 / q) K(p, q) K_q(x)` for `0 < p, q`;
-* `TauCeti.rademacherMoment_le_johnNirenbergFactor_mul`: `K_p(x) ≤ K(p, q) K_q(x)` for `0 < p` and
-  `1 ≤ q`;
-* `TauCeti.rademacherMoment_le_mul_div_mul`: `K_p(x) ≤ 4e (p / q) K_q(x)` for
-  `1 ≤ q ≤ p`, a constant growing linearly in `p / q`.
+* {forward}`TauCeti.rademacherMoment_le_two_rpow_inv_mul_johnNirenbergFactor_mul`:
+  $`K_p(x) \le 2^{1 / q} K(p, q) K_q(x)` for $`0 < p, q`;
+* {forward}`TauCeti.rademacherMoment_le_johnNirenbergFactor_mul`: $`K_p(x) \le K(p, q) K_q(x)` for
+  $`0 < p` and $`1 \le q`;
+* {forward}`TauCeti.rademacherMoment_le_mul_div_mul`: $`K_p(x) \le 4e (p / q) K_q(x)` for
+  $`1 \le q \le p`, a constant growing linearly in $`p / q`.
 
-To apply the estimates to a given family, realize it as a Rademacher sum indexed by `ℤ` over
-independent signs with their natural filtration, and chain `K_p ≤ A_p ≤ B_p ≤ K(p, q) A_q`.
+To apply the estimates to a given family, realize it as a Rademacher sum indexed by $`\mathbb{Z}`
+over independent signs with their natural filtration, and chain
+$`K_p \le A_p \le B_p \le K(p, q) A_q`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Section 3.2.d, pp. 187–193.
 -/
 
@@ -76,7 +83,8 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {F : Filtrati
 
 /-! ### The partial sums and their conditional oscillation -/
 
-/-- The increment `Sₙ - Sₖ₋₁` of the partial sums is the block of terms with times in `[k, n]`. -/
+/-- The increment $`S_n - S_{k-1}` of the partial sums is the block of terms with times in
+$`[k, n]`. -/
 private theorem sum_smul_sub_sum_smul (s : Finset ℤ) (x : ℤ → E) (ω : Ω) {k n : ℤ}
     (hkn : k ≤ n) :
     (∑ j ∈ s with j ≤ n, ε j ω • x j) - ∑ j ∈ s with j ≤ k - 1, ε j ω • x j =
@@ -85,8 +93,8 @@ private theorem sum_smul_sub_sum_smul (s : Finset ℤ) (x : ℤ → E) (ω : Ω)
   refine sum_congr rfl fun j _ ↦ ?_
   split_ifs <;> first | omega | simp
 
-/-- Each test of the conditional `q`-oscillation of the partial sums is the Rademacher moment of
-the block of vectors it sees. -/
+/-- Each test of the conditional {lean}`q`-oscillation of the partial sums is the Rademacher moment
+of the block of vectors it sees. -/
 private theorem setLAverage_rpow_inv_eq (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -101,10 +109,11 @@ private theorem setLAverage_rpow_inv_eq (hε : StronglyAdapted F ε)
     (filter_subset _ s) (fun j hj ↦ (mem_filter.1 hj).2.1) x hq.le,
     mul_div_assoc, ENNReal.mul_div_cancel h₀.ne' h_top.ne, ENNReal.rpow_rpow_inv hq.ne']
 
-/-- **Conditional oscillation of a Rademacher sum.** Let the signs `ε` be adapted to `ℱ` with
-Rademacher laws on the finite set of times `s`, and let the signs of `s` after each time `k` be
-independent of `ℱₖ`. For `0 < q`, the conditional `q`-oscillation of the partial sums
-`Sₙ = ∑ j ∈ s, j ≤ n, εⱼ xⱼ` is at most `2 ^ (1 / q) K_q(x|s)`. -/
+/-- *Conditional oscillation of a Rademacher sum.* Let the signs {lean}`ε` be adapted to
+$`\mathcal{F}` with Rademacher laws on the finite set of times {lean}`s`, and let the signs of
+{lean}`s` after each time $`k` be independent of $`\mathcal{F}_k`. For $`0 < q`, the conditional
+{lean}`q`-oscillation of the partial sums $`S_n = \sum_{j \in s,\, j \le n} \varepsilon_j x_j` is at
+most $`2^{1 / q} K_q(x|s)`. -/
 theorem conditionalOscillation_sum_smul_le (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -123,9 +132,9 @@ theorem conditionalOscillation_sum_smul_le (hε : StronglyAdapted F ε)
     (Real.rpow_nonneg (rademacherMoment_nonneg _ _) _),
     Real.rpow_rpow_inv (rademacherMoment_nonneg _ _) hq.ne'] at h
 
-/-- **Conditional oscillation of a Rademacher sum for `1 ≤ q`.** Under the hypotheses of
-`TauCeti.conditionalOscillation_sum_smul_le`, for `1 ≤ q` the conditional `q`-oscillation of the
-partial sums is at most `K_q(x|s)`. -/
+/-- *Conditional oscillation of a Rademacher sum for $`1 \le q`.* Under the hypotheses of
+{name}`TauCeti.conditionalOscillation_sum_smul_le`, for $`1 \le q` the conditional
+{lean}`q`-oscillation of the partial sums is at most $`K_q(x|s)`. -/
 theorem conditionalOscillation_sum_smul_le_of_one_le (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -137,9 +146,10 @@ theorem conditionalOscillation_sum_smul_le_of_one_le (hε : StronglyAdapted F ε
   rw [setLAverage_rpow_inv_eq hε hlaw hfut x (by linarith) hkn hA h₀ h_top]
   exact ENNReal.ofReal_le_ofReal (rademacherMoment_subtype_monotone hq x (filter_subset _ s))
 
-/-- **The Rademacher moment as a test of the conditional oscillation.** Under the hypotheses of
-`TauCeti.conditionalOscillation_sum_smul_le`, for `0 < q` the Rademacher moment `K_q(x|s)`, the
-`q`-th moment of the full sum, is at most the conditional `q`-oscillation of the partial sums. -/
+/-- *The Rademacher moment as a test of the conditional oscillation.* Under the hypotheses of
+{name}`TauCeti.conditionalOscillation_sum_smul_le`, for $`0 < q` the Rademacher moment $`K_q(x|s)`,
+the {lean}`q`-th moment of the full sum, is at most the conditional {lean}`q`-oscillation of the
+partial sums. -/
 theorem ofReal_rademacherMoment_le_conditionalOscillation (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -166,8 +176,8 @@ theorem ofReal_rademacherMoment_le_conditionalOscillation (hε : StronglyAdapted
 
 omit [NormedSpace ℝ E] in
 /-- Every finite family of vectors is realized, with the same Rademacher moments, by a Rademacher
-sum indexed by `ℤ` on a probability space, whose signs after each time `k` are independent of
-`ℱₖ`. -/
+sum indexed by $`\mathbb{Z}` on a probability space, whose signs after each time $`k` are
+independent of $`\mathcal{F}_k`. -/
 private theorem exists_rademacherSum_model {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → E) :
     ∃ (Ω' : Type) (m' : MeasurableSpace Ω') (μ' : Measure Ω') (F' : Filtration ℤ m')
       (ε' : ℤ → Ω' → ℝ) (s' : Finset ℤ) (y : ℤ → E), IsProbabilityMeasure μ' ∧
@@ -194,9 +204,10 @@ private theorem exists_rademacherSum_model {ι : Type*} [Fintype ι] [DecidableE
   ext i
   exact hψ.extend_apply x 0 i
 
-/-- If the conditional `q`-oscillation of the partial sums of every Rademacher sum with
-independent future signs is at most `c K_q`, then `K_p(x) ≤ c K(p, q) K_q(x)` for every finite
-family `x`: realize `x` as such a sum and chain `K_p ≤ A_p ≤ B_p ≤ K(p, q) A_q`. -/
+/-- If the conditional {lean}`q`-oscillation of the partial sums of every Rademacher sum with
+independent future signs is at most $`c K_q`, then $`K_p(x) \le c K(p, q) K_q(x)` for every finite
+family {lean}`x`: realize {lean}`x` as such a sum and chain $`K_p \le A_p \le B_p \le K(p, q) A_q`.
+-/
 private theorem rademacherMoment_le_mul_johnNirenbergFactor_mul_of_conditionalOscillation_le
     {ι : Type*} [Fintype ι] [DecidableEq ι] (x : ι → E) {p q c : ℝ} (hp : 0 < p) (hq : 0 < q)
     (hc : 0 ≤ c)
@@ -227,18 +238,20 @@ private theorem rademacherMoment_le_mul_johnNirenbergFactor_mul_of_conditionalOs
         rw [← ENNReal.ofReal_mul hK.le]
         ring_nf
 
-/-- **Kahane–Khintchine inequality with the John–Nirenberg constant.** For a finite family `x` of
-vectors of a real normed space and exponents `0 < p` and `0 < q`, the Rademacher moments satisfy
-`K_p(x) ≤ 2 ^ (1 / q) K(p, q) K_q(x)`, where `K(p, q)` is `TauCeti.johnNirenbergFactor p q`. -/
+/-- *Kahane–Khintchine inequality with the John–Nirenberg constant.* For a finite family {lean}`x`
+of vectors of a real normed space and exponents $`0 < p` and $`0 < q`, the Rademacher moments
+satisfy $`K_p(x) \le 2^{1 / q} K(p, q) K_q(x)`, where $`K(p, q)` is
+{lean}`TauCeti.johnNirenbergFactor p q`. -/
 theorem rademacherMoment_le_two_rpow_inv_mul_johnNirenbergFactor_mul {ι : Type*} [Fintype ι]
     [DecidableEq ι] (x : ι → E) {p q : ℝ} (hp : 0 < p) (hq : 0 < q) :
     rademacherMoment p x ≤ 2 ^ q⁻¹ * johnNirenbergFactor p q * rademacherMoment q x :=
   rademacherMoment_le_mul_johnNirenbergFactor_mul_of_conditionalOscillation_le x hp hq
     (by positivity) fun hε hlaw hfut y ↦ conditionalOscillation_sum_smul_le hε hlaw hfut y hq
 
-/-- **Kahane–Khintchine inequality with the John–Nirenberg constant for `1 ≤ q`.** For a finite
-family `x` of vectors of a real normed space and exponents `0 < p` and `1 ≤ q`, the Rademacher
-moments satisfy `K_p(x) ≤ K(p, q) K_q(x)`, where `K(p, q)` is `TauCeti.johnNirenbergFactor p q`. -/
+/-- *Kahane–Khintchine inequality with the John–Nirenberg constant for $`1 \le q`.* For a finite
+family {lean}`x` of vectors of a real normed space and exponents $`0 < p` and $`1 \le q`, the
+Rademacher moments satisfy $`K_p(x) \le K(p, q) K_q(x)`, where $`K(p, q)` is
+{lean}`TauCeti.johnNirenbergFactor p q`. -/
 theorem rademacherMoment_le_johnNirenbergFactor_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (x : ι → E) {p q : ℝ} (hp : 0 < p) (hq : 1 ≤ q) :
     rademacherMoment p x ≤ johnNirenbergFactor p q * rademacherMoment q x := by
@@ -246,9 +259,9 @@ theorem rademacherMoment_le_johnNirenbergFactor_mul {ι : Type*} [Fintype ι] [D
     (one_pos.trans_le hq) zero_le_one fun hε hlaw hfut y ↦ by
       simpa using conditionalOscillation_sum_smul_le_of_one_le hε hlaw hfut y hq
 
-/-- **Kahane–Khintchine inequality with linear growth.** For a finite family `x` of vectors of a
-real normed space and exponents `1 ≤ q ≤ p`, the Rademacher moments satisfy
-`K_p(x) ≤ 4e (p / q) K_q(x)`. -/
+/-- *Kahane–Khintchine inequality with linear growth.* For a finite family {lean}`x` of vectors of a
+real normed space and exponents $`1 \le q \le p`, the Rademacher moments satisfy
+$`K_p(x) \le 4e (p / q) K_q(x)`. -/
 theorem rademacherMoment_le_mul_div_mul {ι : Type*} [Fintype ι] [DecidableEq ι]
     (x : ι → E) {p q : ℝ} (hq : 1 ≤ q) (hqp : q ≤ p) :
     rademacherMoment p x ≤ 4 * Real.exp 1 * (p / q) * rademacherMoment q x :=

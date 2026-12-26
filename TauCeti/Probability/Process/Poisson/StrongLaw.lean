@@ -9,11 +9,13 @@ public import TauCeti.Probability.Renewal.Exponential.Process
 public import TauCeti.Analysis.SpecificLimits.Monotone
 import Mathlib.Probability.IdentDistribIndep
 
+set_option doc.verso true
+
 /-!
 # The long-run rate of Poisson counts
 
 A nondecreasing count process with stationary independent Poisson
-increments satisfies `N t / t → r` almost surely, along all nonnegative real times.
+increments satisfies $`N t / t \to r` almost surely, along all nonnegative real times.
 The rate may be zero. No path continuity or canonical sample space is required.
 
 For positive rate, comparison of unit increments with exponential-renewal counts transfers
@@ -26,7 +28,7 @@ may be arbitrary, and coordinate measurability is not required.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter I, §4 and Chapter XI, §1.
 -/
 
@@ -85,8 +87,8 @@ private theorem ae_tendsto_natCast_div_of_pos (hN : HasIndepIncrements N P)
   exact (Monotone.tendsto_sum_range_sub_div_iff
     (hmω.comp (Nat.mono_cast (α := ℝ≥0)))).mp hω
 
-/-- **Strong law for Poisson counts.** Stationary independent rate-`r` Poisson increments
-and almost-sure monotonicity imply `N t / t → r` on one full-measure event along all
+/-- *Strong law for Poisson counts.* Stationary independent rate-{lean}`r` Poisson increments
+and almost-sure monotonicity imply $`N t / t \to r` on one full-measure event along all
 nonnegative real times, with arbitrary initial counts. This includes rate zero, and needs
 no coordinate measurability, path continuity, or usual conditions on a filtration. -/
 theorem ae_tendsto_div_of_hasLaw_poissonMeasure (hN : HasIndepIncrements N P)

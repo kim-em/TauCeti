@@ -10,25 +10,30 @@ public import TauCeti.Probability.Process.IIDMixture.Coding
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.MeasureTheory.Measure.Mixture.Injective
 
+set_option doc.verso true
+
 /-!
 # Sampling array rows from a random path law
 
-Draw a probability measure `P` on `ℕ → α` with law `π`, and sample independent rows from `P`
-using one uniform variable per row. The coupled law `arrayRowCodingLaw π` retains `P` as a
-coordinate; `rowCodingArrayLaw π` is its array marginal. No symmetry of `π` is required.
+Draw a probability measure $`P` on $`\mathbb{N} \to \alpha` with law $`\pi`, and sample independent
+rows from $`P` using one uniform variable per row. The coupled law
+{forward}`TauCeti.Probability.arrayRowCodingLaw` of $`\pi` retains $`P` as a coordinate;
+{forward}`TauCeti.Probability.rowCodingArrayLaw` of $`\pi` is its array marginal. No symmetry of
+$`\pi` is required.
 
-The parameter marginal is `π`, and currying the array marginal gives the mixture of infinite
-powers `Measure.deFinettiBarycenter π`. Consequently the array marginal determines every finite
-mixing law. When `π` is invariant under a column permutation `τ`, the coupled law is
-equivariant for reindexing the rows by any `σ` and the columns by `τ`, with `τ` also acting on
-the retained path law by pushforward. These constructions provide the sampling laws used by array
-representation theorems, independently of any exchangeability assumption.
+The parameter marginal is $`\pi`, and currying the array marginal gives the mixture of infinite
+powers {name}`MeasureTheory.Measure.deFinettiBarycenter` of $`\pi`. Consequently the array
+marginal determines every finite mixing law. When $`\pi` is invariant under a column
+permutation $`\tau`, the coupled law is equivariant for reindexing the rows by any $`\sigma` and
+the columns by $`\tau`, with $`\tau` also acting on the retained path law by pushforward.
+These constructions provide the sampling laws used by array representation theorems,
+independently of any exchangeability assumption.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581–598.
-* O. Kallenberg, *Foundations of Modern Probability*, 3rd ed., Lemma 4.22, for randomization
+  _Journal of Multivariate Analysis_ 11 (1981), 581–598.
+* O. Kallenberg, _Foundations of Modern Probability_, 3rd ed., Lemma 4.22, for randomization
   by a uniform variable.
 -/
 
@@ -65,7 +70,7 @@ def arrayRowCodingLaw (π : Measure (ProbabilityMeasure (ℕ → α))) :
     fun q ↦ (q.1,
       fun p : ℕ × ℕ ↦ unitIntervalCoding (ℕ → α) q.1 (q.2 p.1) p.2)
 
-/-- The defining pushforward formula for `arrayRowCodingLaw`. -/
+/-- The defining pushforward formula for {name}`arrayRowCodingLaw`. -/
 theorem arrayRowCodingLaw_def (π : Measure (ProbabilityMeasure (ℕ → α))) :
     arrayRowCodingLaw π =
       (π.prod (Measure.infinitePi fun _ : ℕ ↦ (volume : Measure unitInterval))).map
@@ -138,8 +143,8 @@ theorem map_snd_arrayRowCodingLaw (π : Measure (ProbabilityMeasure (ℕ → α)
   funext q p
   rfl
 
-/-- The array law obtained by drawing a random path measure with law `π`, then using independent
-uniform variables to sample one row from that path measure at each row index. -/
+/-- The array law obtained by drawing a random path measure with law {lean}`π`, then using
+independent uniform variables to sample one row from that path measure at each row index. -/
 def rowCodingArrayLaw (π : Measure (ProbabilityMeasure (ℕ → α))) : Measure (ℕ × ℕ → α) :=
   (arrayRowCodingLaw π).map Prod.snd
 
@@ -154,7 +159,7 @@ theorem rowCodingArrayLaw_zero :
     rowCodingArrayLaw (0 : Measure (ProbabilityMeasure (ℕ → α))) = 0 := by
   rw [rowCodingArrayLaw_eq_map_snd, arrayRowCodingLaw_zero, Measure.map_zero]
 
-/-- The defining pushforward expression for `rowCodingArrayLaw`. -/
+/-- The defining pushforward expression for {name}`rowCodingArrayLaw`. -/
 theorem rowCodingArrayLaw_def (π : Measure (ProbabilityMeasure (ℕ → α))) :
     rowCodingArrayLaw π =
       (π.prod (Measure.infinitePi fun _ : ℕ ↦ (volume : Measure unitInterval))).map
@@ -209,9 +214,9 @@ theorem rowCodingArrayLaw_inj {π₁ π₂ : Measure (ProbabilityMeasure (ℕ �
     rowCodingArrayLaw π₁ = rowCodingArrayLaw π₂ ↔ π₁ = π₂ :=
   ⟨eq_of_rowCodingArrayLaw_eq, fun h ↦ congrArg rowCodingArrayLaw h⟩
 
-/-- If the mixing law `π` is invariant under pushing path laws forward by the column permutation
-`τ`, the canonical coupled law is invariant under reindexing the rows by `σ` and the columns by `τ`
-while pushing the retained path law forward by `τ`. -/
+/-- If the mixing law {lean}`π` is invariant under pushing path laws forward by the column
+permutation {lean}`τ`, the canonical coupled law is invariant under reindexing the rows by {lean}`σ`
+and the columns by {lean}`τ` while pushing the retained path law forward by {lean}`τ`. -/
 theorem map_pairReindex_arrayRowCodingLaw_eq_of_col_invariant
     (π : Measure (ProbabilityMeasure (ℕ → α)))
     (σ τ : Equiv.Perm ℕ)

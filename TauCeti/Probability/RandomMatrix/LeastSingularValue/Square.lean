@@ -11,12 +11,14 @@ import TauCeti.Analysis.SpecialFunctions.Log.ScaledExp
 import TauCeti.Probability.RandomMatrix.ColumnDistance.LCD
 import TauCeti.Probability.RandomMatrix.LeastSingularValue.SmallDimensions
 
+set_option doc.verso true
+
 /-!
 # The least singular value of a square sub-Gaussian matrix
 
 Arithmetic anti-concentration for a unit normal to the other columns bounds the probability
 that a column is close to their span. Averaging these bounds in the least-singular-value
-reduction gives the lower tail on the scale `1 / √n`.
+reduction gives the lower tail on the scale $`1 / \sqrt{n}`.
 
 ## References
 
@@ -110,11 +112,11 @@ private theorem measureReal_singularValues_card_sub_one_le_le_of_measureReal_ge
   refine (measureReal_mono (s₂ := {ω | u ≤ s ω}ᶜ) fun ω hω ↦ ?_).trans hrest
   exact not_le.mpr ((mem_ofPred.mp hω).trans_lt ((div_le_self ht hone).trans_lt htu))
 
-/-- **Rudelson–Vershynin least-singular-value bound.** For independent real sub-Gaussian
+/-- *Rudelson–Vershynin least-singular-value bound.* For independent real sub-Gaussian
 entries with common upper variance proxy and second moments at least one, assume the entries
 within each column have a common law. The probability that the least singular value of the
-unnormalized square matrix is at most `t / √n` is bounded by `C * t + c ^ n`, where
-`C > 0` and `0 < c < 1` depend only on the proxy. -/
+unnormalized square matrix is at most $`t / \sqrt{n}` is bounded by $`C \cdot t + c^n`, where
+$`C > 0` and $`0 < c < 1` depend only on the proxy. -/
 theorem exists_measureReal_singularValues_card_sub_one_le_le (K : ℝ≥0) :
     ∃ C c : ℝ, 0 < C ∧ 0 < c ∧ c < 1 ∧
       ∀ {Ω n : Type*} [MeasurableSpace Ω] [Fintype n] [DecidableEq n] {P : Measure Ω}

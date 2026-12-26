@@ -8,23 +8,27 @@ module
 public import TauCeti.MeasureTheory.Measure.Stieltjes
 public import TauCeti.Probability.Renewal.Measure
 
+set_option doc.verso true
+
 /-!
 # The Stieltjes measure of the renewal function
 
-The renewal function on the half-line extends by zero to negative real times. For a probability
-law `μ` with `μ {0} < 1`, this extension is a real-valued Stieltjes function. Its measure is the
-pushforward of `μ ∗ μ.renewalMeasure`, or equivalently of `μ.renewalMeasure - dirac 0`, to the
-real line. Pulling it back along the inclusion of the half-line recovers precisely that measure.
+The renewal function on the half-line extends by zero to negative real times. For a probability law
+$`\mu` with $`\mu(\{0\}) < 1`, this extension is a real-valued Stieltjes function. Its measure is
+the pushforward of $`\mu \ast \operatorname{renewalMeasure}(\mu)`, or equivalently of
+$`\operatorname{renewalMeasure}(\mu) - \delta_0`, to the real line. Pulling it back along the
+inclusion of the half-line recovers precisely that measure.
 
-The extension is made on `ℝ`, not directly on `ℝ≥0`: a Stieltjes measure on an order with a
-least element assigns zero mass to that element. Extending to the real line retains the genuine
-arrivals at zero. In particular the atom at zero has mass `μ.renewalFunction 0`, which need not
-vanish. This identifies the renewal function with the cumulative measure used in renewal
-integrals, including both endpoints of `[0, t]`.
+The extension is made on $`\mathbb{R}`, not directly on $`\mathbb{R}\ge0`: a Stieltjes measure on an
+order with a least element assigns zero mass to that element. Extending to the real line retains the
+genuine arrivals at zero. In particular the atom at zero has mass
+$`\operatorname{renewalFunction}(\mu)(0)`, which need not vanish. This identifies the renewal
+function with the cumulative measure used in renewal integrals, including both endpoints of
+$`[0, t]`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, §1.
 -/
 

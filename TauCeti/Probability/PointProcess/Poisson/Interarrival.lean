@@ -10,37 +10,45 @@ public import TauCeti.Probability.PointProcess.Poisson.Temporal
 import TauCeti.Probability.Independence.Basic
 import TauCeti.Probability.Independence.InfinitePi
 
+set_option doc.verso true
+
 /-!
 # Exponential interarrival characterization of homogeneous Poisson random measures
 
-For positive rate `r > 0`, a measurable random measure `M : Ω → Measure ℝ≥0` is a homogeneous
-Poisson random measure of intensity `r • nnvolume` if and only if almost every realization is
-integer-valued and its interarrival gaps `Measure.occurrenceGap (M ω)` are independent with
-rate-`r` exponential law. No separate local-finiteness, no-point-at-zero, or simplicity
-assumption is needed for the converse: positivity of exponential gaps rules out infinite gaps
-and ensures divergence of arrival times, hence local finiteness, almost surely. Independence of
-the interarrival gaps (and of consecutive real-valued occurrence-time differences) also holds
-at rate zero, where every occurrence time and gap is almost surely infinite.
+For positive rate $`r > 0`, a measurable random measure
+$`M : \Omega \to \operatorname{Measure}(\mathbb{R}_{\ge 0})` is a homogeneous Poisson random measure
+of intensity $`r \cdot \operatorname{nnvolume}` if and only if almost every realization is
+integer-valued and its interarrival gaps $`\operatorname{occurrenceGap}(M(\omega))` are independent
+with rate-$`r` exponential law. No separate local-finiteness, no-point-at-zero, or simplicity
+assumption is needed for the converse: positivity of exponential gaps rules out infinite gaps and
+ensures divergence of arrival times, hence local finiteness, almost surely. Independence of the
+interarrival gaps (and of consecutive real-valued occurrence-time differences) also holds at rate
+zero, where every occurrence time and gap is almost surely infinite.
 
-Combining this with `isPoissonRandomMeasure_smul_nnvolume_iff_count_increments` yields the
-three-way equivalence between:
+Combining this with
+{name (full := TauCeti.Probability.isPoissonRandomMeasure_smul_nnvolume_iff_count_increments)}`isPoissonRandomMeasure_smul_nnvolume_iff_count_increments`
+yields the three-way equivalence between:
 
-1. `IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)` (homogeneous Poisson random measure),
-2. stationary independent rate-`r` Poisson increments of a cumulative count process `N`
+1. $`\operatorname{IsPoissonRandomMeasure}(P, M, r \cdot \operatorname{nnvolume})` (homogeneous
+   Poisson random measure),
+2. stationary independent rate-$`r` Poisson increments of a cumulative count process $`N`
    starting at zero, and
-3. independent rate-`r` exponential interarrival gaps `Measure.occurrenceGap (M ω)`.
+3. independent rate-$`r` exponential interarrival gaps $`\operatorname{occurrenceGap}(M(\omega))`.
 
-The positive-rate hypothesis `0 < r` is essential for the exponential-gap characterization
-because `expMeasure 0 = 0` is not a probability measure. Zero intensity is handled separately
-in `Poisson/Basic.lean` (`isPoissonRandomMeasure_zero_iff`) and `Poisson/Temporal.lean`
-(`isPoissonRandomMeasure_zero_iff_ae_count_eq_zero`): a zero-rate Poisson random measure is
-simply the identically zero measure (and identically zero count process) almost surely.
+The positive-rate hypothesis $`0 < r` is essential for the exponential-gap characterization because
+$`\operatorname{expMeasure}(0) = 0` is not a probability measure. Zero intensity is handled
+separately in {module}`TauCeti.Probability.PointProcess.Poisson.Basic`
+({name (full := TauCeti.Probability.isPoissonRandomMeasure_zero_iff)}`isPoissonRandomMeasure_zero_iff`)
+and {module}`TauCeti.Probability.PointProcess.Poisson.Temporal`
+({name (full := TauCeti.Probability.isPoissonRandomMeasure_zero_iff_ae_count_eq_zero)}`isPoissonRandomMeasure_zero_iff_ae_count_eq_zero`):
+a zero-rate Poisson random measure is simply the identically zero measure (and identically zero
+count process) almost surely.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter I, §4 and Chapter XI, §1.
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 7, Theorem 7.2.
 -/
 
@@ -64,9 +72,9 @@ private theorem ae_forall_occurrenceGap_pos_lt_top_of_hasLaw
 
 namespace IsPoissonRandomMeasure
 
-/-- **Joint product law of interarrival gaps.** For positive rate `r`, the `ℝ≥0`-valued
-interarrival gaps of a homogeneous Poisson random measure have the countable product law
-`Measure.infinitePi (fun _ ↦ nnrealExpMeasure r)`. -/
+/-- *Joint product law of interarrival gaps.* For positive rate {lean}`r`, the
+$`\mathbb{R}\ge0`-valued interarrival gaps of a homogeneous Poisson random measure have the
+countable product law {lean}`Measure.infinitePi (fun _ ↦ nnrealExpMeasure r)`. -/
 theorem hasLaw_toNNReal_occurrenceGap_infinitePi
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) :
     HasLaw (fun ω n ↦ ((M ω).occurrenceGap n).toNNReal)
@@ -83,8 +91,8 @@ theorem hasLaw_toNNReal_occurrenceGap_infinitePi
     hindep hlaw h
   exact hid.hasLaw ⟨measurable_id.aemeasurable, Measure.map_id⟩
 
-/-- Each `ℝ≥0`-valued interarrival gap of a positive-rate homogeneous Poisson random measure has
-law `nnrealExpMeasure r`. -/
+/-- Each $`\mathbb{R}\ge0`-valued interarrival gap of a positive-rate homogeneous Poisson random
+measure has law {lean}`nnrealExpMeasure r`. -/
 theorem hasLaw_toNNReal_occurrenceGap
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) (n : ℕ) :
     HasLaw (fun ω ↦ ((M ω).occurrenceGap n).toNNReal) (nnrealExpMeasure r) P :=
@@ -93,14 +101,14 @@ theorem hasLaw_toNNReal_occurrenceGap
     (h.hasLaw_toNNReal_occurrenceGap_infinitePi hr)
 
 /-- Each real-valued interarrival gap of a positive-rate homogeneous Poisson random measure has
-the exponential law `expMeasure r`. -/
+the exponential law {lean}`expMeasure r`. -/
 theorem hasLaw_toReal_occurrenceGap
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) (n : ℕ) :
     HasLaw (fun ω ↦ ((M ω).occurrenceGap n).toReal) (expMeasure r) P :=
   hasLaw_nnrealExpMeasure_iff.mp (h.hasLaw_toNNReal_occurrenceGap hr n)
 
 /-- For a positive-rate homogeneous Poisson random measure, the real-valued interarrival-gap
-sequence has the countable product law `Measure.infinitePi (fun _ ↦ expMeasure r)`. -/
+sequence has the countable product law {lean}`Measure.infinitePi (fun _ ↦ expMeasure r)`. -/
 theorem hasLaw_toReal_occurrenceGap_infinitePi
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) :
     HasLaw (fun ω n ↦ ((M ω).occurrenceGap n).toReal)
@@ -110,7 +118,7 @@ theorem hasLaw_toReal_occurrenceGap_infinitePi
     (h.hasLaw_toNNReal_occurrenceGap_infinitePi hr).infinitePi_map_pi
       (f := fun _ : ℕ ↦ ((↑) : ℝ≥0 → ℝ)) fun _ ↦ measurable_coe_nnreal_real
 
-/-- Simultaneously for all `n`, every interarrival gap of a positive-rate homogeneous Poisson
+/-- Simultaneously for all $`n`, every interarrival gap of a positive-rate homogeneous Poisson
 random measure is strictly positive and finite almost surely. -/
 theorem ae_forall_occurrenceGap_pos_lt_top
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) :
@@ -119,7 +127,7 @@ theorem ae_forall_occurrenceGap_pos_lt_top
 
 /-- For a positive-rate homogeneous Poisson random measure, the extended-valued interarrival-gap
 sequence has the countable product law
-`Measure.infinitePi (fun _ ↦ (expMeasure r).map ENNReal.ofReal)`. -/
+{lean}`Measure.infinitePi (fun _ ↦ (expMeasure r).map ENNReal.ofReal)`. -/
 theorem hasLaw_occurrenceGap_infinitePi
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) :
     HasLaw (fun ω n ↦ (M ω).occurrenceGap n)
@@ -134,7 +142,7 @@ theorem hasLaw_occurrenceGap_infinitePi
   exact (ENNReal.coe_toNNReal (hω n).2.ne).symm
 
 /-- Each extended-valued interarrival gap of a positive-rate homogeneous Poisson random measure
-has law `(expMeasure r).map ENNReal.ofReal`. -/
+has law {lean}`(expMeasure r).map ENNReal.ofReal`. -/
 theorem hasLaw_occurrenceGap
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) (n : ℕ) :
     HasLaw (fun ω ↦ (M ω).occurrenceGap n) ((expMeasure r).map ENNReal.ofReal) P :=
@@ -166,8 +174,8 @@ theorem iIndepFun_occurrenceGap
     exact (iIndepFun_iff_hasLaw_Pi_infinitePi (h.hasLaw_occurrenceGap hr)
       hm.aemeasurable).mpr (h.hasLaw_occurrenceGap_infinitePi hr)
 
-/-- The `ℝ≥0`-valued interarrival gaps of a homogeneous Poisson random measure are mutually
-independent, including at rate zero where every gap is almost surely zero. -/
+/-- The $`\mathbb{R}\ge0`-valued interarrival gaps of a homogeneous Poisson random measure are
+mutually independent, including at rate zero where every gap is almost surely zero. -/
 theorem iIndepFun_toNNReal_occurrenceGap
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) :
     ProbabilityTheory.iIndepFun (fun n ω ↦ ((M ω).occurrenceGap n).toNNReal) P :=
@@ -205,8 +213,8 @@ private theorem ae_toReal_occurrenceGap_succ_eq
       ((Measure.occurrenceGap_lt_top_iff _ _).mp (hω (n + 1)).2).ne
 
 /-- Consecutive real-valued occurrence-time differences
-`((M ω).occurrenceTime (n + 1)).toReal - ((M ω).occurrenceTime n).toReal` of a homogeneous
-temporal Poisson random measure are mutually independent, including at rate zero. -/
+{lean}`fun n ω ↦ ((M ω).occurrenceTime (n + 1)).toReal - ((M ω).occurrenceTime n).toReal` of a
+homogeneous temporal Poisson random measure are mutually independent, including at rate zero. -/
 theorem iIndepFun_toReal_occurrenceTime_sub
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) :
     ProbabilityTheory.iIndepFun (fun n ω ↦
@@ -215,7 +223,7 @@ theorem iIndepFun_toReal_occurrenceTime_sub
     (ae_toReal_occurrenceGap_succ_eq h)
 
 /-- Each consecutive real-valued occurrence-time difference of a positive-rate homogeneous
-temporal Poisson random measure has law `expMeasure r`. -/
+temporal Poisson random measure has law {lean}`expMeasure r`. -/
 theorem hasLaw_toReal_occurrenceTime_sub
     (h : IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume)) (hr : 0 < r) (n : ℕ) :
     HasLaw (fun ω ↦ ((M ω).occurrenceTime (n + 1)).toReal - ((M ω).occurrenceTime n).toReal)
@@ -235,10 +243,10 @@ theorem ae_eq_renewalArrivalMeasure_toNNReal_occurrenceGap
 
 end IsPoissonRandomMeasure
 
-/-- **Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps (real form).**
-A measurable random measure that is almost surely integer-valued and whose real-valued
-interarrival gaps are independent rate-`r` exponentials is a homogeneous Poisson random measure
-of intensity `r • nnvolume`. Neither `0 < r`, local finiteness, simplicity, nor absence of mass
+/-- *Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps (real form).* A
+measurable random measure that is almost surely integer-valued and whose real-valued interarrival
+gaps are independent rate-{lean}`r` exponentials is a homogeneous Poisson random measure of
+intensity {lean}`r • nnvolume`. Neither $`0 < r`, local finiteness, simplicity, nor absence of mass
 at zero needs to be assumed separately. -/
 theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toReal_occurrenceGap
     (hM : Measurable M) (hint : ∀ᵐ ω ∂P, (M ω).IsIntegerValued)
@@ -266,8 +274,9 @@ theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toReal_occurrenceGap
       ((Filter.tendsto_add_atTop_iff_nat (f := fun n ↦ arrival T n ω) 1).mpr hωtop)
   exact renewalArrivalMeasure_toNNReal_occurrenceGap_eq hloc hωint hfin
 
-/-- **Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps (`ℝ≥0` form).**
-No separate `0 < r`, local-finiteness, simplicity, or absence of mass at zero is needed. -/
+/-- *Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps
+($`\mathbb{R}\ge0` form).* No separate $`0 < r`, local-finiteness, simplicity, or absence of mass at
+zero is needed. -/
 theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toNNReal_occurrenceGap
     (hM : Measurable M) (hint : ∀ᵐ ω ∂P, (M ω).IsIntegerValued)
     (hind : iIndepFun (fun n ω ↦ ((M ω).occurrenceGap n).toNNReal) P)
@@ -280,8 +289,9 @@ theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toNNReal_occurrenceGap
   · simpa only [ENNReal.coe_toNNReal_eq_toReal] using
       hasLaw_nnrealExpMeasure_iff.mp (hlaw n)
 
-/-- **Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps (`ℝ≥0∞` form).**
-No separate `0 < r`, local-finiteness, simplicity, or absence of mass at zero is needed. -/
+/-- *Recognizing a homogeneous Poisson random measure from i.i.d. exponential gaps
+($`\mathbb{R}\ge0\infty` form).* No separate $`0 < r`, local-finiteness, simplicity, or absence of
+mass at zero is needed. -/
 theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_occurrenceGap
     (hM : Measurable M) (hint : ∀ᵐ ω ∂P, (M ω).IsIntegerValued)
     (hind : iIndepFun (fun n ω ↦ (M ω).occurrenceGap n) P)
@@ -293,10 +303,10 @@ theorem isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_occurrenceGap
     ENNReal.measurable_toReal.aemeasurable).comp (hlaw n)
   simpa only [expMeasure_map_ofReal_map_toReal, Function.comp_def] using h
 
-/-- **Exponential-gap characterization of a homogeneous Poisson random measure (real form).**
-For positive rate `r`, a measurable random measure on `ℝ≥0` is a homogeneous Poisson random
-measure of intensity `r • nnvolume` if and only if it is almost surely integer-valued and its
-real-valued interarrival gaps are independent rate-`r` exponentials. -/
+/-- *Exponential-gap characterization of a homogeneous Poisson random measure (real form).* For
+positive rate {lean}`r`, a measurable random measure on $`\mathbb{R}\ge0` is a homogeneous Poisson
+random measure of intensity {lean}`r • nnvolume` if and only if it is almost surely integer-valued
+and its real-valued interarrival gaps are independent rate-{lean}`r` exponentials. -/
 theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_toReal_occurrenceGap
     (hr : 0 < r) (hM : Measurable M) :
     IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume) ↔
@@ -308,7 +318,8 @@ theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_toReal_occurrenceGap
     fun ⟨hint, hind, hlaw⟩ ↦
       isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toReal_occurrenceGap hM hint hind hlaw⟩
 
-/-- **Exponential-gap characterization of a homogeneous Poisson random measure (`ℝ≥0` form).** -/
+/-- *Exponential-gap characterization of a homogeneous Poisson random measure ($`\mathbb{R}\ge0`
+form).* -/
 theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_toNNReal_occurrenceGap
     (hr : 0 < r) (hM : Measurable M) :
     IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume) ↔
@@ -320,7 +331,8 @@ theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_toNNReal_occurrenceGa
     fun ⟨hint, hind, hlaw⟩ ↦
       isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_toNNReal_occurrenceGap hM hint hind hlaw⟩
 
-/-- **Exponential-gap characterization of a homogeneous Poisson random measure (`ℝ≥0∞` form).** -/
+/-- *Exponential-gap characterization of a homogeneous Poisson random measure
+($`\mathbb{R}\ge0\infty` form).* -/
 theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_occurrenceGap
     (hr : 0 < r) (hM : Measurable M) :
     IsPoissonRandomMeasure P M ((r : ℝ≥0∞) • nnvolume) ↔
@@ -331,12 +343,12 @@ theorem isPoissonRandomMeasure_smul_nnvolume_iff_iIndepFun_occurrenceGap
     fun ⟨hint, hind, hlaw⟩ ↦
       isPoissonRandomMeasure_smul_nnvolume_of_iIndepFun_occurrenceGap hM hint hind hlaw⟩
 
-/-- **Equivalence between Poisson count increments and i.i.d. exponential interarrival gaps.**
-For a measurable random measure with a natural-valued cumulative count process and positive
-rate `r`, having a zero initial count and independent stationary rate-`r` Poisson increments is
-equivalent to having independent rate-`r` exponential interarrival gaps. Combined with
-`isPoissonRandomMeasure_smul_nnvolume_iff_count_increments`, both are equivalent to being a
-homogeneous Poisson random measure of intensity `r • nnvolume`. -/
+/-- *Equivalence between Poisson count increments and i.i.d. exponential interarrival gaps.* For a
+measurable random measure with a natural-valued cumulative count process and positive rate
+{lean}`r`, having a zero initial count and independent stationary rate-{lean}`r` Poisson increments
+is equivalent to having independent rate-{lean}`r` exponential interarrival gaps. Combined with
+{name}`isPoissonRandomMeasure_smul_nnvolume_iff_count_increments`, both are equivalent to being a
+homogeneous Poisson random measure of intensity {lean}`r • nnvolume`. -/
 theorem count_increments_iff_iIndepFun_toReal_occurrenceGap
     (hr : 0 < r) (hM : Measurable M)
     (hcount : ∀ᵐ ω ∂P, ∀ t, M ω (Iic t) = (N t ω : ℝ≥0∞)) :

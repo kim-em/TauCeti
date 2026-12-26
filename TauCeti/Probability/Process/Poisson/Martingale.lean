@@ -12,27 +12,30 @@ import Mathlib.MeasureTheory.Function.LpSpace.Basic
 import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Martingale.Basic
 
+set_option doc.verso true
+
 /-!
 # Compensated Poisson martingales
 
-For a rate-`α` Poisson process relative to a filtration, the compensated count
-`M t = N t - α * t` and its compensated square `M t ^ 2 - α * t` are martingales.
-Both processes have every finite moment. The conditional mean and conditional square
-of a compensated increment are zero and `α * (t - s)`, respectively.
+For a rate-$`\alpha` Poisson process relative to a filtration, the compensated count
+$`M(t) = N(t) - \alpha \cdot t` and its compensated square $`M(t)^2 - \alpha \cdot t` are
+martingales. Both processes have every finite moment. The conditional mean and conditional square of
+a compensated increment are zero and $`\alpha \cdot (t - s)`, respectively.
 
-These identities identify the deterministic compensator of a Poisson count and the
-predictable bracket of its compensated martingale once path regularity is available.
-They use independence from the
-entire earlier sigma algebra, not just the Poisson marginal laws. No path regularity,
-completeness or right continuity of the filtration is assumed. In particular the results
-apply after ambient-null augmentation through `IsFilteredPoissonProcess.ambientNullAugmentation`.
+These identities identify the deterministic compensator of a Poisson count and the predictable
+bracket of its compensated martingale once path regularity is available. They use independence from
+the entire earlier sigma algebra, not just the Poisson marginal laws. No path regularity,
+completeness or right continuity of the filtration is assumed. In particular the results apply after
+ambient-null augmentation through
+{name (full := TauCeti.Probability.IsFilteredPoissonProcess.ambientNullAugmentation)}`IsFilteredPoissonProcess.ambientNullAugmentation`.
 The conditional square follows from the martingale identity
-`MeasureTheory.Martingale.condExp_sq`, shared with
-`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_sq`, using centered Poisson increments.
+{name}`MeasureTheory.Martingale.condExp_sq`, shared with
+{name (scope := "TauCeti.Probability.BrownianMotion.Martingale")}`TauCeti.Probability.IsFilteredPreBrownianReal.condExp_sq`,
+using centered Poisson increments.
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition,
   Springer, 2005, Chapter I, §3.
 -/
 
@@ -102,7 +105,7 @@ theorem condExp_sub_sub_mul_sq (hN : IsFilteredPoissonProcess ℱ α N P) (hst :
     (f := fun x : ℝ ↦ (x - (α : ℝ) * ((t : ℝ) - s)) ^ 2) (by fun_prop)
   exact h.trans (Filter.Eventually.of_forall fun _ ↦ hN.integral_sub_sub_mul_sq hst)
 
-/-- The compensated Poisson process `N t - α * t` is a martingale. -/
+/-- The compensated Poisson process $`N(t) - \alpha \cdot t` is a martingale. -/
 theorem martingale_compensated (hN : IsFilteredPoissonProcess ℱ α N P) :
     Martingale (fun t ω ↦ N t ω - (α : ℝ) * t) ℱ P := by
   have := hN.isProbabilityMeasure
@@ -144,7 +147,7 @@ theorem condExp_compensated_sq (hN : IsFilteredPoissonProcess ℱ α N P) (hst :
   filter_upwards [hsq, hN.condExp_sub_sub_mul_sq hst] with ω h₁ h₂
   rw [h₁, h₂]
 
-/-- The compensated square `(N t - α * t)² - α * t` is a martingale. -/
+/-- The compensated square $`(N(t) - \alpha t)^2 - \alpha t` is a martingale. -/
 theorem martingale_compensated_sq_sub (hN : IsFilteredPoissonProcess ℱ α N P) :
     Martingale (fun t ω ↦ (N t ω - (α : ℝ) * t) ^ 2 - (α : ℝ) * t) ℱ P := by
   have := hN.isProbabilityMeasure

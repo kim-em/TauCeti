@@ -8,27 +8,30 @@ module
 public import TauCeti.MeasureTheory.Function.Lp.Iterated
 public import TauCeti.Probability.RandomSums.Norm
 public import TauCeti.Probability.RandomSums.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Random norms after multiplication by independent units
 
-Let `g` be a field-symmetric coefficient law, that is, a law on `𝕜` invariant under
-multiplication by every scalar of norm one, and let `u` be a law of scalars of norm one.
-Multiplying independent `g`-distributed coefficients `zᵢ` by independent `u`-distributed
-coefficients `wᵢ` does not change their joint law
-(`ProbabilityTheory.iIndepFun.randomize_joint`). Conditioning on the `zᵢ` then expresses the
-random norm with law `g` as an iterated norm:
-`lawNorm g p y` is the `Lᵖ(g)` norm of `z ↦ lawNorm u p (fun i ↦ zᵢ • yᵢ)`
-(`MeasureTheory.Measure.lawNorm_eq_eLpNorm_lawNorm_smul`). This holds at every exponent,
-including `p = ∞`, and for every finite family of vectors in a normed space.
+Let $`g` be a field-symmetric coefficient law, that is, a law on $`\mathbb{k}` invariant under
+multiplication by every scalar of norm one, and let $`u` be a law of scalars of norm one.
+Multiplying independent $`g`-distributed coefficients $`z_i` by independent $`u`-distributed
+coefficients $`w_i` does not change their joint law
+({name}`ProbabilityTheory.iIndepFun.randomize_joint`). Conditioning on the $`z_i` then expresses the
+random norm with law $`g` as an iterated norm: $`\operatorname{lawNorm}(g, p, y)` is the $`L^p(g)`
+norm of $`z \mapsto \operatorname{lawNorm}(u, p, (i \mapsto z_i \cdot y_i))`
+({forward}`MeasureTheory.Measure.lawNorm_eq_eLpNorm_lawNorm_smul`). This holds at every exponent,
+including $`p = \infty`, and for every finite family of vectors in a normed space.
 
-Typical choices are a standard real or complex Gaussian law for `g` and the law of a uniform
-sign or a uniform phase for `u`. The identity lets estimates for unit coefficients, applied for
-each fixed value of the `zᵢ`, be integrated into estimates for Gaussian coefficients.
+Typical choices are a standard real or complex Gaussian law for $`g` and the law of a uniform
+sign or a uniform phase for $`u`. The identity lets estimates for unit coefficients, applied for
+each fixed value of the $`z_i`, be integrated into estimates for Gaussian coefficients.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 2–8, and §8.1.a, pp. 165–167.
 -/
 
@@ -44,8 +47,8 @@ variable {𝕜 E ι : Type*} [RCLike 𝕜]
   {g u : Measure 𝕜} [IsProbabilityMeasure g] [IsProbabilityMeasure u] {p : ℝ≥0∞}
 
 /-- Conditioning on field-symmetric coefficients: the random norm with a field-symmetric law
-`g` is the `Lᵖ(g)` norm of the random norms, with an almost surely unimodular law `u`, of the
-tuples rescaled by the `g`-coefficients. -/
+{lean}`g` is the $`L^p(g)` norm of the random norms, with an almost surely unimodular law {lean}`u`,
+of the tuples rescaled by the {lean}`g`-coefficients. -/
 theorem lawNorm_eq_eLpNorm_lawNorm_smul (hg : TauCeti.SymmetricLaw 𝕜 id g)
     (hu : ∀ᵐ c ∂u, ‖c‖ = 1) (y : ι → E) :
     lawNorm g p y = eLpNorm (fun z : ι → 𝕜 ↦ lawNorm u p (fun i ↦ z i • y i)) p

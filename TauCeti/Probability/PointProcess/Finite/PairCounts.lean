@@ -8,48 +8,61 @@ module
 public import TauCeti.Probability.PointProcess.Finite.Markov
 public import Mathlib.Topology.MetricSpace.Defs
 import Mathlib.Data.Finset.Powerset
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pair counts of finite configurations
 
-For a finite configuration `x` in a space with a distance, `closePairs R x` is the number of pairs
-of points of `x` at distance at most `R`, and `pairsIn a b x` the number of pairs at a distance in
-`(a, b]`. These are the statistics of pairwise interaction point processes: the Strauss function
-(`Finite/Strauss/Basic.lean`) is built from `closePairs`, the multiscale function
-(`Finite/Multiscale.lean`) from `pairsIn`.
+For a finite configuration $`x` in a space with a distance, $`\operatorname{closePairs}(R, x)` is
+the number of pairs of points of $`x` at distance at most $`R`, and
+$`\operatorname{pairsIn}(a, b, x)` the number of pairs at a distance in $`(a, b]`. These are the
+statistics of pairwise interaction point processes: the Strauss function
+({module -checked}`TauCeti.Probability.PointProcess.Finite.Strauss.Basic`) is built from
+{forward (full := TauCeti.Probability.closePairs)}`closePairs`, the multiscale function
+({module -checked}`TauCeti.Probability.PointProcess.Finite.Multiscale`) from
+{forward (full := TauCeti.Probability.pairsIn)}`pairsIn`.
 
 Adding a point increases both counts by at most the number of points. In a pseudometric space,
-adding a point `ξ ∉ x` adds one pair for every point of `x` at a distance in the given range from
-`ξ`, and `pairsIn a b` is the difference `closePairs b - closePairs (min a b)`. In a metric space,
-distinct points are at a positive distance, so `pairsIn a b = closePairs b` for `a ≤ 0`.
+adding a point $`\xi \notin x` adds one pair for every point of $`x` at a distance in the given
+range from $`\xi`, and $`\operatorname{pairsIn}(a, b)` is the difference
+$`\operatorname{closePairs}(b) - \operatorname{closePairs}(\min(a, b))`. In a metric space, distinct
+points are at a positive distance, so $`\operatorname{pairsIn}(a, b) = \operatorname{closePairs}(b)`
+for $`a \le 0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.closePairs R x`: the number of pairs of points of `x` at distance at most
-  `R`.
-* `TauCeti.Probability.pairsIn a b x`: the number of pairs of points of `x` at a distance in
-  `(a, b]`.
+* {forward}`TauCeti.Probability.closePairs` $`R` $`x`: the number of pairs of points of $`x` at
+  distance at most $`R`.
+* {forward}`TauCeti.Probability.pairsIn` $`a` $`b` $`x`: the number of pairs of points of $`x` at a
+  distance in $`(a, b]`.
 
 ## Main results
 
-* `TauCeti.Probability.closePairs_le_choose`, `TauCeti.Probability.closePairs_eq_choose`: there
-  are at most `n(x).choose 2` close pairs, with equality when all distinct points are within `R`.
-* `TauCeti.Probability.closePairs_insert`, `TauCeti.Probability.pairsIn_insert`: adding a point
-  `ξ ∉ x` adds one pair for every point of `x` in the given distance range from `ξ`.
-* `TauCeti.Probability.pairsIn_insert_le`, `TauCeti.Probability.pow_pairsIn_insert_le`: for any
-  distance, adding a point increases `pairsIn a b` by at most the number of points.
-* `TauCeti.Probability.closePairs_eq_zero_iff`, `TauCeti.Probability.pairsIn_eq_zero_iff`: there
-  is no pair exactly when the distances of distinct points lie outside the given range.
-* `TauCeti.Probability.closePairs_min_add_pairsIn`: in a pseudometric space, the pairs at
-  distance at most `min a b` together with those at a distance in `(a, b]` are the pairs at
-  distance at most `b`.
-* `TauCeti.Probability.pairsIn_of_nonpos`: in a metric space, `pairsIn a b = closePairs b` for
-  `a ≤ 0`.
+* {forward}`TauCeti.Probability.closePairs_le_choose`,
+  {forward}`TauCeti.Probability.closePairs_eq_choose`: there are at most $`\binom{n(x)}{2}` close
+  pairs, with equality when all distinct points are within $`R`.
+* {forward}`TauCeti.Probability.closePairs_insert`, {forward}`TauCeti.Probability.pairsIn_insert`:
+  adding a point $`\xi \notin x` adds one pair for every point of $`x` in the given distance range
+  from $`\xi`.
+* {forward}`TauCeti.Probability.pairsIn_insert_le`,
+  {forward}`TauCeti.Probability.pow_pairsIn_insert_le`: for any distance, adding a point increases
+  $`\operatorname{pairsIn}(a, b)` by at most the number of points.
+* {forward}`TauCeti.Probability.closePairs_eq_zero_iff`,
+  {forward}`TauCeti.Probability.pairsIn_eq_zero_iff`: there is no pair exactly when the distances of
+  distinct points lie outside the given range.
+* {forward}`TauCeti.Probability.closePairs_min_add_pairsIn`: in a pseudometric space, the pairs at
+  distance at most $`\min(a, b)` together with those at a distance in $`(a, b]` are the pairs at
+  distance at most $`b`.
+* {forward}`TauCeti.Probability.pairsIn_of_nonpos`: in a metric space,
+  $`\operatorname{pairsIn}(a, b) = \operatorname{closePairs}(b)` for $`a \le 0`.
 
-The insertion formula `TauCeti.Probability.closePairs_insert` is adapted from B. Braams,
-`lean-MSSS` (<https://github.com/bjbraams/lean-MSSS>), file
-`MSSS/GibbsPointProcesses/Finite.lean` (`straussDensity`, `strauss_properties`); the formula for
-`pairsIn` is derived from it at two radii.
+The insertion formula {forward}`TauCeti.Probability.closePairs_insert` is adapted from B. Braams,
+lean-MSSS ({url}`https://github.com/bjbraams/lean-MSSS`), file
+MSSS/GibbsPointProcesses/Finite.lean (its Strauss density and the lemma on its properties);
+the formula for {forward (full := TauCeti.Probability.pairsIn)}`pairsIn` is derived
+from it at two radii.
 -/
 
 public section
@@ -65,10 +78,10 @@ section Dist
 variable {S : Type*} [Dist S] {x y : Finset S}
 
 open Classical in
-/-- The number of pairs of points of `x` at distance at most `R`: the number of two-point subsets
-of `x` all of whose distances, in both orders and from each point to itself, are at most `R`. In a
-pseudometric space it is the number of unordered pairs of distinct points at distance at most
-`R`, and it is `0` for `R < 0`. -/
+/-- The number of pairs of points of {lean}`x` at distance at most {lean}`R`: the number of
+two-point subsets of {lean}`x` all of whose distances, in both orders and from each point to itself,
+are at most {lean}`R`. In a pseudometric space it is the number of unordered pairs of distinct
+points at distance at most {lean}`R`, and it is $`0` for $`R < 0`. -/
 noncomputable def closePairs (R : ℝ) (x : Finset S) : ℕ :=
   #{y ∈ x.powersetCard 2 | IsClique (fun a b ↦ dist a b ≤ R) y}
 
@@ -94,17 +107,17 @@ theorem closePairs_mono (R : ℝ) (hyx : y ⊆ x) : closePairs R y ≤ closePair
   classical
   exact card_le_card (filter_subset_filter _ (powersetCard_mono hyx))
 
-/-- There are at most `(#x).choose 2` close pairs in a configuration. -/
+/-- There are at most {lean}`(#x).choose 2` close pairs in a configuration. -/
 theorem closePairs_le_choose (R : ℝ) (x : Finset S) : closePairs R x ≤ (#x).choose 2 := by
   classical
   rw [closePairs_def, ← card_powersetCard]
   exact card_filter_le _ _
 
 open Classical in
-/-- The number of pairs of points of `x` at a distance in `(a, b]`: the number of two-point
-subsets of `x` any two distinct points of which are at a distance in `(a, b]`, in both orders.
-In a pseudometric space it is the number of unordered pairs of distinct points at a distance in
-`(a, b]`. -/
+/-- The number of pairs of points of {lean}`x` at a distance in $`(a, b]`: the number of two-point
+subsets of {lean}`x` any two distinct points of which are at a distance in $`(a, b]`, in both
+orders. In a pseudometric space it is the number of unordered pairs of distinct points at a distance
+in $`(a, b]`. -/
 noncomputable def pairsIn (a b : ℝ) (x : Finset S) : ℕ :=
   #{y ∈ x.powersetCard 2 | ((y : Finset S) : Set S).Pairwise fun u v ↦ a < dist u v ∧ dist u v ≤ b}
 
@@ -126,12 +139,12 @@ theorem pairsIn_empty (a b : ℝ) : pairsIn a b (∅ : Finset S) = 0 :=
 theorem pairsIn_singleton (a b : ℝ) (ξ : S) : pairsIn a b {ξ} = 0 :=
   pairsIn_of_card_le_one a b (by simp)
 
-/-- The number of pairs at a distance in `(a, b]` is monotone in the configuration. -/
+/-- The number of pairs at a distance in $`(a, b]` is monotone in the configuration. -/
 theorem pairsIn_mono (a b : ℝ) (hyx : y ⊆ x) : pairsIn a b y ≤ pairsIn a b x := by
   classical
   exact card_le_card (filter_subset_filter _ (powersetCard_mono hyx))
 
-/-- Adding a point to a configuration adds at most one pair at a distance in `(a, b]` for every
+/-- Adding a point to a configuration adds at most one pair at a distance in $`(a, b]` for every
 point of the configuration. -/
 theorem pairsIn_insert_le [DecidableEq S] (a b : ℝ) (ξ : S) (x : Finset S) :
     pairsIn a b (insert ξ x) ≤ pairsIn a b x + #x := by
@@ -143,8 +156,8 @@ theorem pairsIn_insert_le [DecidableEq S] (a b : ℝ) (ξ : S) (x : Finset S) :
   refine (card_union_le _ _).trans (add_le_add le_rfl ?_)
   exact (card_filter_le _ _).trans (card_image_le.trans (by simp))
 
-/-- Adding a point to a configuration `x` of at most `d` points multiplies `c ^ pairsIn a b x` by
-at most `max 1 c ^ d`, for `c ≥ 0`. -/
+/-- Adding a point to a configuration {lean}`x` of at most {lean}`d` points multiplies
+{lean}`c ^ pairsIn a b x` by at most {lean}`max 1 c ^ d`, for $`c \ge 0`. -/
 theorem pow_pairsIn_insert_le [DecidableEq S] {α : Type*} [MonoidWithZero α]
     [LinearOrder α] [ZeroLEOneClass α] [PosMulMono α] {c : α} (hc : 0 ≤ c)
     (a b : ℝ) (ξ : S) {d : ℕ} (hx : #x ≤ d) :
@@ -163,7 +176,7 @@ section PseudoMetric
 
 variable {S : Type*} [PseudoMetricSpace S] {a b R : ℝ} {x : Finset S} {ξ : S}
 
-/-- If all distinct points of a configuration are within distance `R`, every unordered pair
+/-- If all distinct points of a configuration are within distance {lean}`R`, every unordered pair
 is a close pair. -/
 theorem closePairs_eq_choose (hx : (x : Set S).Pairwise fun ξ η ↦ dist ξ η ≤ R) :
     closePairs R x = (#x).choose 2 := by
@@ -175,8 +188,8 @@ theorem closePairs_eq_choose (hx : (x : Set S).Pairwise fun ξ η ↦ dist ξ η
   have hd := hx (hyx (by simp)) (hyx (by simp)) hab
   simpa [isClique_insert, isClique_singleton, dist_comm, dist_nonneg.trans hd] using hd
 
-/-- Adding a point `ξ ∉ x` to a configuration adds one close pair for every point of `x` within
-distance `R` of `ξ`. -/
+/-- Adding a point $`\xi \notin x` to a configuration adds one close pair for every point of
+{lean}`x` within distance {lean}`R` of {lean}`ξ`. -/
 theorem closePairs_insert [DecidableEq S] (R : ℝ) (hξ : ξ ∉ x) :
     closePairs R (insert ξ x) = closePairs R x + #{η ∈ x | dist ξ η ≤ R} := by
   classical
@@ -201,7 +214,7 @@ theorem closePairs_insert [DecidableEq S] (R : ℝ) (hξ : ξ ∉ x) :
     obtain ⟨z, -, rfl⟩ := mem_image.1 hy'
     exact hξ ((mem_powersetCard.1 hy).1 (mem_insert_self ξ z))
 
-/-- A configuration has no close pair exactly when its distinct points are more than `R`
+/-- A configuration has no close pair exactly when its distinct points are more than {lean}`R`
 apart. -/
 theorem closePairs_eq_zero_iff :
     closePairs R x = 0 ↔ (x : Set S).Pairwise fun ξ η ↦ R < dist ξ η := by
@@ -215,8 +228,9 @@ theorem closePairs_eq_zero_iff :
     exact (h (hyx (by simp)) (hyx (by simp)) hab).not_ge
       ((isClique_insert.1 hd).2.1 b (mem_singleton_self b)).1
 
-/-- The pairs at distance at most `b` are those at distance at most `min a b` and those at a
-distance in `(a, b]`: `pairsIn a b` is the difference of two close pair counts. -/
+/-- The pairs at distance at most {lean}`b` are those at distance at most {lean}`min a b` and those
+at a distance in $`(a, b]`: $`\operatorname{pairsIn}(a, b)` is the difference of two close pair
+counts. -/
 theorem closePairs_min_add_pairsIn (a b : ℝ) (x : Finset S) :
     closePairs (min a b) x + pairsIn a b x = closePairs b x := by
   classical
@@ -239,8 +253,8 @@ theorem closePairs_min_add_pairsIn (a b : ℝ) (x : Finset S) :
     rw [coe_pair, Set.pairwise_pair, hp, hp]
     simp [huv, dist_comm v u, and_comm]
 
-/-- Adding a point `ξ ∉ x` to a configuration adds one pair at a distance in `(a, b]` for every
-point of `x` at a distance in `(a, b]` from `ξ`. -/
+/-- Adding a point $`\xi \notin x` to a configuration adds one pair at a distance in $`(a, b]` for
+every point of {lean}`x` at a distance in $`(a, b]` from {lean}`ξ`. -/
 theorem pairsIn_insert [DecidableEq S] (a b : ℝ) (hξ : ξ ∉ x) :
     pairsIn a b (insert ξ x) = pairsIn a b x + #{η ∈ x | a < dist ξ η ∧ dist ξ η ≤ b} := by
   have h := closePairs_min_add_pairsIn a b (insert ξ x)
@@ -254,8 +268,8 @@ theorem pairsIn_insert [DecidableEq S] (a b : ℝ) (hξ : ξ ∉ x) :
   rw [filter_filter, filter_filter, hmin, hinterval] at split
   omega
 
-/-- A configuration has no pair at a distance in `(a, b]` exactly when the distance of any two
-distinct points lies outside `(a, b]`. -/
+/-- A configuration has no pair at a distance in $`(a, b]` exactly when the distance of any two
+distinct points lies outside $`(a, b]`. -/
 theorem pairsIn_eq_zero_iff :
     pairsIn a b x = 0 ↔ (x : Set S).Pairwise fun u v ↦ ¬(a < dist u v ∧ dist u v ≤ b) := by
   classical
@@ -276,8 +290,8 @@ section Metric
 
 variable {S : Type*} [MetricSpace S]
 
-/-- In a metric space, for `a ≤ 0`, the pairs at a distance in `(a, b]` are the pairs at distance
-at most `b`, since distinct points are at a positive distance. -/
+/-- In a metric space, for $`a \le 0`, the pairs at a distance in $`(a, b]` are the pairs at
+distance at most {lean}`b`, since distinct points are at a positive distance. -/
 theorem pairsIn_of_nonpos {a : ℝ} (ha : a ≤ 0) (b : ℝ) (x : Finset S) :
     pairsIn a b x = closePairs b x := by
   have h : closePairs (min a b) x = 0 := closePairs_eq_zero_iff.2 fun u _ v _ huv ↦

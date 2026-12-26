@@ -9,25 +9,27 @@ public import TauCeti.Probability.Renewal.Lattice.Basic
 public import TauCeti.Probability.ConditionalProbability
 public import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+
 /-!
 # Positive lattice gaps in integer units
 
-For an interarrival law with span `a`, division by `a` gives a natural-valued law.
+For an interarrival law with span $`a`, division by $`a` gives a natural-valued law.
 The floor map makes this conversion total without changing any almost-sure values.
-We compute its singleton masses and prove that multiplication by `a` recovers the
+We compute its singleton masses and prove that multiplication by $`a` recovers the
 original measure.
 
-When `μ {0} < 1`, conditioning away from zero first gives the natural-valued law of
-positive gaps in units of `a`. Its atoms are precisely the positive lattice atoms
-of the original law, with normalization factor `1 / (1 - μ {0})`.
+When $`\mu(\{0\}) < 1`, conditioning away from zero first gives the natural-valued law of
+positive gaps in units of $`a`. Its atoms are precisely the positive lattice atoms
+of the original law, with normalization factor $`1 / (1 - \mu(\{0\}))`.
 The formulas also cover the degenerate law at zero, whose conditioning is the zero measure.
-Consequently the gcd of its support is one exactly when `a` is the greatest span.
+Consequently the gcd of its support is one exactly when $`a` is the greatest span.
 This supplies the gcd-one condition needed in lattice renewal aperiodicity arguments,
 without excluding zero increments or requiring a finite mean.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*,
+* William Feller, _An Introduction to Probability Theory and Its Applications_,
   vol. II, second edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -40,7 +42,7 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ≥0} {a : ℝ≥0}
 
-/-- In integer lattice units, the mass at `n` is the original mass at `n * a`. -/
+/-- In integer lattice units, the mass at {lean}`n` is the original mass at $`n \cdot a`. -/
 @[simp]
 theorem IsLatticeSpan.map_floor_div_apply_singleton (ha : μ.IsLatticeSpan a) (n : ℕ) :
     (μ.map (fun x ↦ ⌊x / a⌋₊)) {n} = μ {(n : ℝ≥0) * a} := by

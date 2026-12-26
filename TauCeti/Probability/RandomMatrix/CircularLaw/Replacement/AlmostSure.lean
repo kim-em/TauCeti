@@ -11,28 +11,32 @@ public import TauCeti.Probability.RandomMatrix.Concentration.Resolvent
 
 import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 import TauCeti.Probability.RandomMatrix.CircularLaw.Replacement.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-sure replacement for Hermitian dilation resolvents
 
 Concentration of the normalized resolvent trace upgrades
-`TauCeti.tendsto_integral_normalized_trace_inv_fromBlocks_sub_smul_one_sub_integral_of_hasLaw`
+{name}`TauCeti.tendsto_integral_normalized_trace_inv_fromBlocks_sub_smul_one_sub_integral_of_hasLaw`
 from replacement in expectation to almost-sure comparison.
-`MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_resolventTransform`
-then transfers deterministic weak spectral limits of shifted Hermitian dilations. The transfer
-`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub` needs only that the
-expected normalized resolvent traces become close, however this is proved.
+{name}`MeasureTheory.ProbabilityMeasure.ae_tendsto_of_ae_tendsto_resolventTransform` then transfers
+deterministic weak spectral limits of shifted Hermitian dilations. The transfer
+{forward (full := TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub)}`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub`
+needs only that the expected normalized resolvent traces become close, however this is proved.
 
-Every centred entry law `μ` with finite second moment has a Gaussian partner with the same
-moments through degree two: `TauCeti.Probability.complexGaussianScalar` with variance
-`E |w|²` and pseudo-variance `E w²`. These parameters are admissible because
-`‖E w²‖ ≤ E |w|²`. Thus
-`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar` reduces
-the almost-sure limit for `μ` to the limit for this Gaussian, without assuming `E w² = 0`.
+Every centred entry law $`\mu` with finite second moment has a Gaussian partner with the same
+moments through degree two: {name}`TauCeti.Probability.complexGaussianScalar` with variance
+$`E |w|^2` and pseudo-variance $`E w^2`. These parameters are admissible because
+$`\|E w^2\| \le E |w|^2`. Thus
+{forward (full := TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar)}`ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar`
+reduces the almost-sure limit for $`\mu` to the limit for this Gaussian, without assuming
+$`E w^2 = 0`.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §5.1.
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §5.1.
 -/
 
 public section
@@ -44,11 +48,11 @@ open scoped Topology
 
 namespace TauCeti.Probability
 
-/-- At a fixed nonreal spectral parameter, if the expected normalized resolvent traces of two
-array families become close, then the traces themselves become close on a product of measurable
-conull sets. For each array of size `k + 1`, the entries are multiplied by `1 / √(k + 1)` before
-adding the shared deterministic shift. The entries of each array are i.i.d. with a fixed law,
-with arbitrary coupling across dimensions. -/
+/-- At a fixed nonreal spectral parameter, if the expected normalized resolvent traces of two array
+families become close, then the traces themselves become close on a product of measurable conull
+sets. For each array of size $`k + 1`, the entries are multiplied by $`1 / \sqrt{k + 1}` before
+adding the shared deterministic shift. The entries of each array are i.i.d. with a fixed law, with
+arbitrary coupling across dimensions. -/
 theorem exists_measurableSet_mem_ae_tendsto_normalizedResolventTrace_fromBlocks_sub_of_hasLaw
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
     {μ ν : Measure ℂ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -75,11 +79,11 @@ theorem exists_measurableSet_mem_ae_tendsto_normalizedResolventTrace_fromBlocks_
     ring
   · simp
 
-/-- Almost-sure weak convergence of the spectral measures of shifted Hermitian dilations
-transfers between fixed i.i.d. entry laws whose expected normalized resolvent traces become
-close at every spectral parameter in the upper half-plane. For each array of size `k + 1`, the
-entries are multiplied by `1 / √(k + 1)` before adding the shared deterministic shift. The arrays
-may be realized on different spaces. The limiting probability measure is deterministic. -/
+/-- Almost-sure weak convergence of the spectral measures of shifted Hermitian dilations transfers
+between fixed i.i.d. entry laws whose expected normalized resolvent traces become close at every
+spectral parameter in the upper half-plane. For each array of size $`k + 1`, the entries are
+multiplied by $`1 / \sqrt{k + 1}` before adding the shared deterministic shift. The arrays may be
+realized on different spaces. The limiting probability measure is deterministic. -/
 theorem ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
     {μ ν : Measure ℂ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -119,11 +123,11 @@ theorem ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub
     exact hreplace ω hω ω' hω't
   simpa only [sub_add_cancel, zero_add] using hdiff'.add hRef
 
-/-- Almost-sure weak convergence of the spectral measures of shifted Hermitian dilations
-transfers between fixed i.i.d. entry laws with matching finite mixed moments through degree
-two. For each array of size `k + 1`, the entries are multiplied by `1 / √(k + 1)` before adding
-the shared deterministic shift. The arrays may be realized on different spaces. The limiting
-probability measure is deterministic. -/
+/-- Almost-sure weak convergence of the spectral measures of shifted Hermitian dilations transfers
+between fixed i.i.d. entry laws with matching finite mixed moments through degree two. For each
+array of size $`k + 1`, the entries are multiplied by $`1 / \sqrt{k + 1}` before adding the shared
+deterministic shift. The arrays may be realized on different spaces. The limiting probability
+measure is deterministic. -/
 theorem ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}
     {μ ν : Measure ℂ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
@@ -146,11 +150,11 @@ theorem ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto
     tendsto_integral_normalized_trace_inv_fromBlocks_sub_smul_one_sub_integral_of_hasLaw
       hX hY hμ hν hmean hsq habs D hz.ne'
 
-/-- Let the entries have a common law `μ` with mean `0` and finite second moment. Almost-sure
+/-- Let the entries have a common law {lean}`μ` with mean $`0` and finite second moment. Almost-sure
 weak convergence of the spectral measures of shifted Hermitian dilations transfers to these
-arrays from arrays of complex Gaussian entries with the same variance `E |w|²` and the same
-pseudo-variance `E w²`. For each array of size `k + 1`, the entries are multiplied by
-`1 / √(k + 1)` before adding the shared deterministic shift. The arrays may be realized on
+arrays from arrays of complex Gaussian entries with the same variance $`E |w|^2` and the same
+pseudo-variance $`E w^2`. For each array of size $`k + 1`, the entries are multiplied by
+$`1 / \sqrt{k + 1}` before adding the shared deterministic shift. The arrays may be realized on
 different spaces. The limiting probability measure is deterministic. -/
 theorem ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_ae_tendsto_complexGaussianScalar
     {Ω Ω' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] {P : Measure Ω} {Q : Measure Ω'}

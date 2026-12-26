@@ -17,7 +17,7 @@ set_option doc.verso true
 The _multiscale function_ with activity $`\beta`, interaction parameters
 $`\gamma_0, \ldots, \gamma_k` and change points $`R_0 < R_1 < \cdots < R_{k+1}` is
 
-`h x = β ^ n(x) * ∏ᵢ γᵢ ^ sᵢ(x)`
+$`h(x) = \beta^{n(x)} \prod_i \gamma_i^{s_i(x)}`
 
 on the finite subsets $`x` of a space with a distance, where $`n(x)` is the number of points of $`x`
 and $`s_i(x)` the number of pairs of points of $`x` at a distance in $`(R_i, R_{i+1}]`; here
@@ -34,7 +34,7 @@ $`R_1 > 0`, a window with compact closure therefore gives such a bound $`n_0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.multiscaleDensity β γ R`: the multiscale function.
+* {forward}`TauCeti.Probability.multiscaleDensity` $`\beta` $`\gamma` $`R`: the multiscale function.
 
 ## Main results
 
@@ -42,7 +42,8 @@ $`R_1 > 0`, a window with compact closure therefore gives such a bound $`n_0`.
   $`R_0 \le 0`, the multiscale function with one interaction parameter is the Strauss function with
   range $`R_1`.
 * {forward}`TauCeti.Probability.multiscaleDensity_insert`: in a pseudometric space, adding a point
-  $`\xi \notin x` multiplies the multiscale function by `β ∏ᵢ γᵢ ^ #{η ∈ x | Rᵢ < dist ξ η ≤ Rᵢ₊₁}`.
+  $`\xi \notin x` multiplies the multiscale function by
+  $`\beta \prod_i \gamma_i^{\#\{\eta \in x \mid R_i < \operatorname{dist}(\xi, \eta) \le R_{i+1}\}}`.
 * {forward}`TauCeti.Probability.isLocallyStable_multiscaleDensity`: if every $`\gamma_i \le 1`, the
   multiscale function is locally stable with the constant bound $`\beta`, on every window.
 * {forward}`TauCeti.Probability.isLocallyStable_multiscaleDensity_of_card_le`: if $`\gamma_0 \le 1`
@@ -83,9 +84,9 @@ variable {S : Type*} [Dist S] {x : Finset S}
 
 variable {k : ℕ} {β : ℝ≥0} {γ : Fin (k + 1) → ℝ≥0} {R : Fin (k + 2) → ℝ}
 
-/-- The multiscale function `β ^ n(x) * ∏ᵢ γᵢ ^ sᵢ(x)`, where $`n(x)` is the number of points of the
-configuration {lean}`x` and $`s_i(x) = \operatorname{pairsIn}(R(i), R(i + 1), x)` counts the pairs
-at a distance in $`(R_i, R_{i+1}]`. The convention is $`0^0 = 1`. -/
+/-- The multiscale function $`\beta^{n(x)} \prod_i \gamma_i^{s_i(x)}`, where $`n(x)` is the number
+of points of the configuration {lean}`x` and $`s_i(x) = \operatorname{pairsIn}(R(i), R(i + 1), x)`
+counts the pairs at a distance in $`(R_i, R_{i+1}]`. The convention is $`0^0 = 1`. -/
 noncomputable def multiscaleDensity (β : ℝ≥0) (γ : Fin (k + 1) → ℝ≥0) (R : Fin (k + 2) → ℝ)
     (x : Finset S) : ℝ≥0 :=
   β ^ #x * ∏ i, γ i ^ pairsIn (R i.castSucc) (R i.succ) x
@@ -172,7 +173,8 @@ section PseudoMetric
 variable {S : Type*} [PseudoMetricSpace S] {x : Finset S} {ξ : S} {k : ℕ}
 
 /-- Adding a point $`\xi \notin x` multiplies the multiscale function by
-`β * ∏ᵢ γᵢ ^ #{η ∈ x | Rᵢ < dist ξ η ≤ Rᵢ₊₁}`. -/
+$`\beta \prod_i \gamma_i^{\#\{\eta \in x \mid R_i < \operatorname{dist}(\xi, \eta) \le R_{i+1}\}}`.
+-/
 theorem multiscaleDensity_insert [DecidableEq S] (β : ℝ≥0) (γ : Fin (k + 1) → ℝ≥0)
     (R : Fin (k + 2) → ℝ) (hξ : ξ ∉ x) :
     multiscaleDensity β γ R (insert ξ x) =

@@ -8,22 +8,24 @@ module
 public import TauCeti.Probability.RandomMatrices.Ginibre.Basic
 import Mathlib.LinearAlgebra.Matrix.Vec
 
+set_option doc.verso true
+
 /-!
 # Symmetries of Ginibre and complex Gaussian Gram laws
 
 A rectangular standard complex Ginibre matrix is invariant under multiplication by deterministic
-unitaries on either side. More generally, rectangular matrices with orthonormal rows on the left
-and orthonormal columns on the right send it to the standard law in the target shape. Its Gram
-matrix therefore has a unitary-conjugation-invariant law and obeys orthonormal compression.
-Transpose and conjugate transpose swap the Ginibre dimensions; the companion Gram matrix
-`Xᴴ * X` has the Gaussian Gram law with dimension and sample size exchanged.
-The proofs use the proper complex Gaussian covariance transformation under the vectorized
-matrix map `X ↦ U * X * V`. The invariance is stated both as equality of pushforward measures
-and for random matrices with the prescribed law.
+unitaries on either side. More generally, rectangular matrices with orthonormal rows on the left and
+orthonormal columns on the right send it to the standard law in the target shape. Its Gram matrix
+therefore has a unitary-conjugation-invariant law and obeys orthonormal compression. Transpose and
+conjugate transpose swap the Ginibre dimensions; the companion Gram matrix $`X^{\mathsf{H}} X` has
+the Gaussian Gram law with dimension and sample size exchanged. The proofs use the proper complex
+Gaussian covariance transformation under the vectorized matrix map $`X \mapsto U \cdot X \cdot V`.
+The invariance is stated both as equality of pushforward measures and for random matrices with the
+prescribed law.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, AMS, 2012, §2.6.
+* T. Tao, _Topics in Random Matrix Theory_, AMS, 2012, §2.6.
 -/
 
 public section
@@ -60,8 +62,8 @@ theorem map_conjTranspose_ginibreComplex (m n : ℕ) :
     ext i j
     simp)
 
-/-- The companion Gram matrix of an `m × n` complex Ginibre matrix has dimension `n` and
-sample size `m`. -/
+/-- The companion Gram matrix of an $`m \times n` complex Ginibre matrix has dimension {lean}`n` and
+sample size {lean}`m`. -/
 theorem map_conjTranspose_mul_self_ginibreComplex (m n : ℕ) :
     (ginibreComplex m n).map (fun X ↦ Xᴴ * X) = gaussianGramComplex n m := by
   rw [gaussianGramComplex_def, ← map_conjTranspose_ginibreComplex m n,

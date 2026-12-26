@@ -13,46 +13,53 @@ import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Centre
 import TauCeti.Analysis.SpecialFunctions.Hermite.Function.Oscillator
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.Bounds
 import TauCeti.Analysis.SpecialFunctions.Trigonometric.CosSinCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bulk scaling limit of the GUE at the centre
 
-The GUE of size `n`, normalized so that its spectrum fills `[-2, 2]`, has semicircle density
-`ρ_sc(0) = 1 / π` at the centre of the spectrum. Rescaled by `n ρ_sc(0) = n / π`, its eigenvalues
-form a determinantal point process with kernel `(π / n) Kₙ(π x / n, π y / n)`, where `Kₙ` is the
-Hermite kernel `TauCeti.Probability.hermiteKernel` (see
-`TauCeti.Probability.isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure`). This file
-proves that these kernels converge to the sine kernel `TauCeti.sineKernel`,
-`sin (π (x - y)) / (π (x - y))`, uniformly on compact subsets of `ℝ²`, and deduces the bulk gap
-probability limit at the centre: for every bounded measurable window `A`, the probability that no
-rescaled eigenvalue lies in `A` tends to the Fredholm determinant `det (I - K_sine)` on `L²(A)`
-(Anderson–Guionnet–Zeitouni, Theorem 3.1.1), both for the GUE measure and for the GUE matrices
-`gaussianEnsemble 2 n` built from independent standard Gaussian coordinates.
+The GUE of size $`n`, normalized so that its spectrum fills $`[-2, 2]`, has semicircle density
+$`\rho_{\mathrm{sc}}(0) = 1 / \pi` at the centre of the spectrum. Rescaled by
+$`n \rho_{\mathrm{sc}}(0) = n / \pi`, its eigenvalues form a determinantal point process with kernel
+$`(\pi / n) K_n(\pi x / n, \pi y / n)`, where $`K_n` is the Hermite kernel
+{name}`TauCeti.Probability.hermiteKernel` (see
+{name}`TauCeti.Probability.isDeterminantal_ofTuple_mul_sub_orderedEigenvalues_gueMeasure`). This
+file proves that these kernels converge to the sine kernel {name}`TauCeti.sineKernel`,
+$`\sin (\pi (x - y)) / (\pi (x - y))`, uniformly on compact subsets of $`\mathbb{R}^2`, and deduces
+the bulk gap probability limit at the centre: for every bounded measurable window $`A`, the
+probability that no rescaled eigenvalue lies in $`A` tends to the Fredholm determinant
+$`\det (I - K_{\mathrm{sine}})` on $`L^2(A)` (Anderson–Guionnet–Zeitouni, Theorem 3.1.1), both for
+the GUE measure and for the GUE matrices
+{forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble 2 n` built from independent standard
+Gaussian coordinates.
 
-The proof follows the route through the Christoffel–Darboux formula. With `s = √(2n)`,
-`f(t) = s^(1/2) ψₙ(t / s)` and `g(t) = s^(1/2) ψ_{n-1}(t / s)` for the Hermite functions `ψₖ`,
-the rescaled kernel off the diagonal is `(f(πx) g(πy) - g(πx) f(πy)) / (2 (x - y))`. Near the
-centre `f` and `g` are perturbations of the trigonometric functions `a cos t + b sin t` and
-`b cos t - a sin t`, with `a = s^(1/2) ψₙ(0)` and `b = s^(1/2) ψ_{n-1}(0)`, uniformly on compact
-sets together with their derivatives
-(`TauCeti.abs_hermiteFunction_div_sub_le`, `TauCeti.abs_deriv_hermiteFunction_div_sub_le`), and
-the trigonometric functions give exactly `(a² + b²) sin (π (x - y)) / (2 (x - y))`. The mean
-value inequality bounds the difference quotient uniformly, including near the diagonal, and
-`a² + b² → 2 / π` by Wallis' product
-(`TauCeti.tendsto_sqrt_mul_hermiteFunction_apply_zero_sq_add_sq`).
+The proof follows the route through the Christoffel–Darboux formula. With $`s = \sqrt{2n}`,
+$`f(t) = s^{1/2} \psi_n(t / s)` and $`g(t) = s^{1/2} \psi_{n-1}(t / s)` for the Hermite functions
+$`\psi_k`, the rescaled kernel off the diagonal is
+$`(f(\pi x) g(\pi y) - g(\pi x) f(\pi y)) / (2 (x - y))`. Near the centre $`f` and $`g` are
+perturbations of the trigonometric functions $`a \cos t + b \sin t` and $`b \cos t - a \sin t`, with
+$`a = s^{1/2} \psi_n(0)` and $`b = s^{1/2} \psi_{n-1}(0)`, uniformly on compact sets together with
+their derivatives ({name}`TauCeti.abs_hermiteFunction_div_sub_le`,
+{name}`TauCeti.abs_deriv_hermiteFunction_div_sub_le`), and the trigonometric functions give exactly
+$`(a^2 + b^2) \sin (\pi (x - y)) / (2 (x - y))`. The mean value inequality bounds the difference
+quotient uniformly, including near the diagonal, and $`a^2 + b^2 \to 2 / \pi` by Wallis' product
+({name}`TauCeti.tendsto_sqrt_mul_hermiteFunction_apply_zero_sq_add_sq`).
 
 ## Main results
 
-* `TauCeti.Probability.tendstoLocallyUniformly_hermiteKernel_bulk`: the rescaled Hermite kernels
-  `(π / n) Kₙ(π x / n, π y / n)` converge locally uniformly to the sine kernel.
-* `TauCeti.Probability.tendsto_measureReal_gueMeasure_particleCount_bulk_eq_zero`: the bulk gap
-  probability of the GUE at the centre tends to the Fredholm determinant of the sine kernel.
-* `TauCeti.Probability.tendsto_measureReal_forall_eigenvalues_gaussianEnsemble_bulk_notMem`: the
-  same limit for the eigenvalues of `gaussianEnsemble 2 (n + 1)` with Gaussian coordinates.
+* {forward}`TauCeti.Probability.tendstoLocallyUniformly_hermiteKernel_bulk`: the rescaled Hermite
+  kernels $`(\pi / n) K_n(\pi x / n, \pi y / n)` converge locally uniformly to the sine kernel.
+* {forward}`TauCeti.Probability.tendsto_measureReal_gueMeasure_particleCount_bulk_eq_zero`: the bulk
+  gap probability of the GUE at the centre tends to the Fredholm determinant of the sine kernel.
+* {forward}`TauCeti.Probability.tendsto_measureReal_forall_eigenvalues_gaussianEnsemble_bulk_notMem`:
+  the same limit for the eigenvalues of
+  {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble 2 (n + 1)` with Gaussian coordinates.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Theorem 3.1.1, Lemma 3.2.7 and §3.5.
 -/
 
@@ -64,28 +71,28 @@ open MeasureTheory ProbabilityTheory Filter Topology Set Real Function Matrix se
 
 namespace TauCeti.Probability
 
-/-- The scale `s = √(2(n + 1))` of the size `n + 1` kernel near the centre. -/
+/-- The scale $`s = \sqrt{2(n + 1)}` of the size $`n + 1` kernel near the centre. -/
 private def bulkScale (n : ℕ) : ℝ := √(2 * ((n : ℝ) + 1))
 
-/-- The rescaled Hermite function `t ↦ s^(1/2) ψₖ(t / s)` with `s = √(2(n + 1))`. -/
+/-- The rescaled Hermite function $`t \mapsto s^{1/2} \psi_k(t / s)` with $`s = \sqrt{2(n + 1)}`. -/
 private def bulkFn (n k : ℕ) (t : ℝ) : ℝ :=
   √(bulkScale n) * hermiteFunction k (t / bulkScale n)
 
-/-- The derivative of `TauCeti.Probability.bulkFn n k`. -/
+/-- The derivative of {lean}`TauCeti.Probability.bulkFn n k`. -/
 private def bulkDeriv (n k : ℕ) (t : ℝ) : ℝ :=
   √(bulkScale n) * (deriv (hermiteFunction k) (t / bulkScale n) / bulkScale n)
 
-/-- The coefficient `a = s^(1/2) ψ_{n+1}(0)`. -/
+/-- The coefficient $`a = s^{1/2} \psi_{n+1}(0)`. -/
 private def bulkA (n : ℕ) : ℝ := √(bulkScale n) * hermiteFunction (n + 1) 0
 
-/-- The coefficient `b = s^(1/2) ψₙ(0)`. -/
+/-- The coefficient $`b = s^{1/2} \psi_n(0)`. -/
 private def bulkB (n : ℕ) : ℝ := √(bulkScale n) * hermiteFunction n 0
 
-/-- The size `1 / (2(n + 1)) + T² / (4(n + 1)²)` of the perturbation on `[-T, T]`. -/
+/-- The size $`1 / (2(n + 1)) + T^2 / (4(n + 1)^2)` of the perturbation on $`[-T, T]`. -/
 private def bulkDelta (n : ℕ) (T : ℝ) : ℝ :=
   1 / (2 * ((n : ℝ) + 1)) + T ^ 2 / (4 * ((n : ℝ) + 1) ^ 2)
 
-/-- The error bound `δ (|a| + |b|) exp ((1 + δ) T)` of the comparison on `[-T, T]`. -/
+/-- The error bound $`\delta (|a| + |b|) \exp ((1 + \delta) T)` of the comparison on $`[-T, T]`. -/
 private def bulkEta (n : ℕ) (T : ℝ) : ℝ :=
   bulkDelta n T * (|bulkA n| + |bulkB n|) * exp ((1 + bulkDelta n T) * T)
 
@@ -98,8 +105,8 @@ private theorem hasDerivAt_bulkFn (n k : ℕ) (t : ℝ) :
     HasDerivAt (bulkFn n k) (bulkDeriv n k t) t :=
   (hasDerivAt_hermiteFunction_div k (bulkScale n) t).const_mul _
 
-/-- The comparison of `bulkFn n k` and its derivative with trigonometric functions, when the
-perturbation coefficient `|(2k + 1) / s² - 1|` is `1 / (2(n + 1))`. -/
+/-- The comparison of {lean}`bulkFn n k` and its derivative with trigonometric functions, when the
+perturbation coefficient $`|(2k + 1) / s^2 - 1|` is $`1 / (2(n + 1))`. -/
 private theorem abs_bulk_sub_le (n k : ℕ)
     (hk : |(2 * (k : ℝ) + 1) / bulkScale n ^ 2 - 1| = 1 / (2 * ((n : ℝ) + 1))) {T t : ℝ}
     (ht : t ∈ Icc (-T) T) :
@@ -133,8 +140,8 @@ private theorem abs_bulk_sub_le (n k : ℕ)
     rw [bulkDeriv]
     ring
 
-/-- The rescaled Hermite function `f = bulkFn n (n + 1)` is close to `a cos t + b sin t`, and
-its derivative to `b cos t - a sin t`. -/
+/-- The rescaled Hermite function $`f = \operatorname{bulkFn}(n, n + 1)` is close to
+$`a \cos t + b \sin t`, and its derivative to $`b \cos t - a \sin t`. -/
 private theorem abs_bulkFn_succ_sub_le (n : ℕ) {T t : ℝ} (ht : t ∈ Icc (-T) T) :
     |bulkFn n (n + 1) t - (bulkA n * cos t + bulkB n * sin t)| ≤ bulkEta n T ∧
       |bulkDeriv n (n + 1) t - (bulkB n * cos t - bulkA n * sin t)| ≤ bulkEta n T := by
@@ -152,8 +159,8 @@ private theorem abs_bulkFn_succ_sub_le (n : ℕ) {T t : ℝ} (ht : t ∈ Icc (-T
     field_simp
   simpa only [hc, bulkEta, bulkA, bulkB] using abs_bulk_sub_le n (n + 1) hk ht
 
-/-- The rescaled Hermite function `g = bulkFn n n` is close to `b cos t - a sin t`, and its
-derivative to `-a cos t - b sin t`. -/
+/-- The rescaled Hermite function $`g = \operatorname{bulkFn}(n, n)` is close to
+$`b \cos t - a \sin t`, and its derivative to $`-a \cos t - b \sin t`. -/
 private theorem abs_bulkFn_sub_le (n : ℕ) {T t : ℝ} (ht : t ∈ Icc (-T) T) :
     |bulkFn n n t - (bulkB n * cos t - bulkA n * sin t)| ≤ bulkEta n T ∧
       |bulkDeriv n n t - (-bulkA n * cos t - bulkB n * sin t)| ≤ bulkEta n T := by
@@ -190,8 +197,8 @@ private theorem sqrt_half_eq_bulkScale (n : ℕ) : √(((n + 1 : ℕ) : ℝ) / 2
   push_cast
   ring
 
-/-- At the bulk scale, the Hermite kernel of size `N = n + 1` is
-`(s / 2) ∑_{k<N} ψₖ(π x / s) ψₖ(π y / s)`. -/
+/-- At the bulk scale, the Hermite kernel of size $`N = n + 1` is
+$`(s / 2) \sum_{k<N} \psi_k(\pi x / s) \psi_k(\pi y / s)`. -/
 private theorem hermiteKernel_bulk_eq_sum (n : ℕ) (x y : ℝ) :
     hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y) =
       bulkScale n / 2 * ∑ k ∈ Finset.range (n + 1),
@@ -210,8 +217,9 @@ private theorem hermiteKernel_bulk_eq_sum (n : ℕ) (x y : ℝ) :
   linear_combination hermiteFunction k (π * x / bulkScale n) *
     hermiteFunction k (π * y / bulkScale n) * hsq
 
-/-- The **Christoffel–Darboux form of the rescaled Hermite kernel**: off the diagonal,
-`(π / N) K_N(π x / N, π y / N) = (f(πx) g(πy) - g(πx) f(πy)) / (2 (x - y))` for `N = n + 1`. -/
+/-- The *Christoffel–Darboux form of the rescaled Hermite kernel*: off the diagonal,
+$`(\pi / N) K_N(\pi x / N, \pi y / N) = (f(\pi x) g(\pi y) - g(\pi x) f(\pi y)) / (2 (x - y))` for
+$`N = n + 1`. -/
 private theorem bulk_hermiteKernel_eq (n : ℕ) {x y : ℝ} (hxy : x ≠ y) :
     π / (n + 1) * hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y) =
       (bulkFn n (n + 1) (π * x) * bulkFn n n (π * y) -
@@ -239,16 +247,16 @@ private theorem bulk_hermiteKernel_eq (n : ℕ) {x y : ℝ} (hxy : x ≠ y) :
         field_simp
     _ = _ := by linear_combination -N * mul_self_sqrt hs.le
 
-/-- The uniform error bound `C = 2 (η (A + η) + A η)` of the difference quotient, with
-`A = |a| + |b|`. -/
+/-- The uniform error bound $`C = 2 (\eta (A + \eta) + A \eta)` of the difference quotient, with
+$`A = |a| + |b|`. -/
 private def bulkC (n : ℕ) (T : ℝ) : ℝ :=
   2 * (bulkEta n T * (|bulkA n| + |bulkB n| + bulkEta n T) +
     (|bulkA n| + |bulkB n|) * bulkEta n T)
 
-/-- The trigonometric approximant `F(r) = a cos r + b sin r` of `bulkFn n (n + 1)`. -/
+/-- The trigonometric approximant $`F(r) = a \cos r + b \sin r` of {lean}`bulkFn n (n + 1)`. -/
 private def bulkF (n : ℕ) (r : ℝ) : ℝ := bulkA n * cos r + bulkB n * sin r
 
-/-- The trigonometric approximant `G(r) = b cos r - a sin r` of `bulkFn n n`. -/
+/-- The trigonometric approximant $`G(r) = b \cos r - a \sin r` of {lean}`bulkFn n n`. -/
 private def bulkG (n : ℕ) (r : ℝ) : ℝ := bulkB n * cos r - bulkA n * sin r
 
 private theorem abs_bulkF_le (n : ℕ) (r : ℝ) : |bulkF n r| ≤ |bulkA n| + |bulkB n| := by
@@ -260,7 +268,7 @@ private theorem abs_bulkG_le (n : ℕ) (r : ℝ) : |bulkG n r| ≤ |bulkA n| + |
   rw [abs_neg, add_comm |bulkB n|, neg_mul, ← sub_eq_add_neg] at h
   rwa [bulkG]
 
-/-- The four comparison bounds of `f`, `g` and their derivatives on `[-T, T]`. -/
+/-- The four comparison bounds of $`f`, $`g` and their derivatives on $`[-T, T]`. -/
 private theorem abs_bulk_approx_le (n : ℕ) {T r : ℝ} (hr : r ∈ Icc (-T) T) :
     |bulkFn n (n + 1) r - bulkF n r| ≤ bulkEta n T ∧ |bulkFn n n r - bulkG n r| ≤ bulkEta n T ∧
       |bulkDeriv n (n + 1) r - bulkG n r| ≤ bulkEta n T ∧
@@ -273,12 +281,12 @@ private theorem abs_bulk_approx_le (n : ℕ) {T r : ℝ} (hr : r ∈ Icc (-T) T)
   ring
 
 /-- The Christoffel–Darboux numerator minus its trigonometric approximant, as a function of the
-first variable `r` with the second variable `v` fixed. -/
+first variable {lean}`r` with the second variable {lean}`v` fixed. -/
 private def bulkNum (n : ℕ) (v r : ℝ) : ℝ :=
   (bulkFn n (n + 1) r * bulkFn n n v - bulkFn n n r * bulkFn n (n + 1) v) -
     (bulkF n r * bulkG n v - bulkG n r * bulkF n v)
 
-/-- The derivative of `TauCeti.Probability.bulkNum n v` in `r`. -/
+/-- The derivative of {lean}`TauCeti.Probability.bulkNum n v` in {lean}`r`. -/
 private def bulkNum' (n : ℕ) (v r : ℝ) : ℝ :=
   (bulkDeriv n (n + 1) r * bulkFn n n v - bulkDeriv n n r * bulkFn n (n + 1) v) -
     (bulkG n r * bulkG n v + bulkF n r * bulkF n v)
@@ -296,7 +304,7 @@ private theorem hasDerivAt_bulkNum (n : ℕ) (v r : ℝ) :
   simp only [bulkNum', bulkF, bulkG]
   ring
 
-/-- The derivative of the numerator difference is bounded by `C` on `[-T, T]`. -/
+/-- The derivative of the numerator difference is bounded by $`C` on $`[-T, T]`. -/
 private theorem abs_bulkNum'_le (n : ℕ) {T r v : ℝ} (hr : r ∈ Icc (-T) T) (hv : v ∈ Icc (-T) T) :
     |bulkNum' n v r| ≤ bulkC n T := by
   obtain ⟨-, -, h3, h4⟩ := abs_bulk_approx_le n hr
@@ -330,8 +338,8 @@ private theorem abs_bulkNum'_le (n : ℕ) {T r v : ℝ} (hr : r ∈ Icc (-T) T) 
           (add_le_add (abs_add_le _ _) le_rfl)) le_rfl)
     _ ≤ _ := by linarith
 
-/-- Off the diagonal, the difference between the rescaled Hermite kernel and `(π / 2)(a² + b²)`
-times the sine kernel is the numerator difference divided by `2 (x - y)`. -/
+/-- Off the diagonal, the difference between the rescaled Hermite kernel and $`(\pi / 2)(a^2 + b^2)`
+times the sine kernel is the numerator difference divided by {lean}`2 * (x - y)`. -/
 private theorem bulk_hermiteKernel_sub_eq (n : ℕ) {x y : ℝ} (hxy : x ≠ y) :
     π / (n + 1) * hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y) -
       π / 2 * (bulkA n ^ 2 + bulkB n ^ 2) * sineKernel x y =
@@ -341,9 +349,9 @@ private theorem bulk_hermiteKernel_sub_eq (n : ℕ) {x y : ℝ} (hxy : x ≠ y) 
     Real.mul_sub_mul_eq_mul_sin_sub, ← mul_sub]
   field_simp
 
-/-- Off the diagonal, the rescaled Hermite kernel is within `(π / 2) C` of `(π / 2)(a² + b²)`
-times the sine kernel, by the mean value inequality applied to the Christoffel–Darboux
-numerator. -/
+/-- Off the diagonal, the rescaled Hermite kernel is within $`(\pi / 2) C` of
+$`(\pi / 2)(a^2 + b^2)` times the sine kernel, by the mean value inequality applied to the
+Christoffel–Darboux numerator. -/
 private theorem abs_bulk_hermiteKernel_sub_le_of_ne (n : ℕ) {T x y : ℝ} (hx : π * x ∈ Icc (-T) T)
     (hy : π * y ∈ Icc (-T) T) (hxy : x ≠ y) :
     |π / (n + 1) * hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y) -
@@ -367,9 +375,9 @@ private theorem continuous_bulk_hermiteKernel (n : ℕ) (x : ℝ) :
   simp only [hermiteKernel_eq_sum]
   fun_prop
 
-/-- On the square `[-T, T]²`, including its diagonal, the rescaled Hermite kernel is within
-`(π / 2) C` of `(π / 2)(a² + b²)` times the sine kernel, with `C` computed on
-`[-π (T + 1), π (T + 1)]`. -/
+/-- On the square $`[-T, T]^2`, including its diagonal, the rescaled Hermite kernel is within
+$`(\pi / 2) C` of $`(\pi / 2)(a^2 + b^2)` times the sine kernel, with $`C` computed on
+$`[-\pi (T + 1), \pi (T + 1)]`. -/
 private theorem abs_bulk_hermiteKernel_sub_le (n : ℕ) {T x y : ℝ} (hx : |x| ≤ T) (hy : |y| ≤ T) :
     |π / (n + 1) * hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y) -
         π / 2 * (bulkA n ^ 2 + bulkB n ^ 2) * sineKernel x y| ≤
@@ -395,15 +403,15 @@ private theorem abs_bulk_hermiteKernel_sub_le (n : ℕ) {T x y : ℝ} (hx : |x| 
     calc |x + 1 / ((j : ℝ) + 1)| ≤ |x| + |1 / ((j : ℝ) + 1)| := abs_add_le _ _
       _ ≤ T + 1 := by rw [abs_of_pos hj]; linarith
 
-/-- The coefficients satisfy `a² + b² = √(2(n+1)) (ψ_{n+1}(0)² + ψₙ(0)²)`, which tends to
-`2 / π`. -/
+/-- The coefficients satisfy $`a^2 + b^2 = \sqrt{2(n+1)} (\psi_{n+1}(0)^2 + \psi_n(0)^2)`, which
+tends to $`2 / \pi`. -/
 private theorem tendsto_bulkA_sq_add_bulkB_sq :
     Tendsto (fun n ↦ bulkA n ^ 2 + bulkB n ^ 2) atTop (𝓝 (2 / π)) := by
   refine tendsto_sqrt_mul_hermiteFunction_apply_zero_sq_add_sq.congr fun n ↦ ?_
   rw [bulkA, bulkB, mul_pow, mul_pow, sq_sqrt (bulkScale_pos n).le, bulkScale]
   ring
 
-/-- The comparison error tends to `0`. -/
+/-- The comparison error tends to $`0`. -/
 private theorem tendsto_bulkC (T : ℝ) : Tendsto (fun n ↦ bulkC n T) atTop (𝓝 0) := by
   have hinv : Tendsto (fun n : ℕ ↦ 1 / ((n : ℝ) + 1)) atTop (𝓝 0) :=
     tendsto_one_div_add_atTop_nhds_zero_nat
@@ -444,11 +452,11 @@ private theorem tendsto_bulkC (T : ℝ) : Tendsto (fun n ↦ bulkC n T) atTop (�
   rw [zero_mul, mul_zero, add_zero, mul_zero] at hlim
   exact tendsto_of_tendsto_of_tendsto_of_le_of_le tendsto_const_nhds hlim hC0 hCU
 
-/-- **The bulk scaling limit of the Hermite kernel at the centre** (Anderson–Guionnet–Zeitouni,
-Theorem 3.1.1 and §3.5): the Hermite kernels `K_N` of the GUE of size `N = n + 1`, rescaled by
-the semicircle density `ρ_sc(0) = 1 / π` at the centre, converge to the sine kernel uniformly on
-compact subsets of `ℝ²`:
-`(π / N) K_N(π x / N, π y / N) → sin (π (x - y)) / (π (x - y))`. -/
+/-- *The bulk scaling limit of the Hermite kernel at the centre* (Anderson–Guionnet–Zeitouni,
+Theorem 3.1.1 and §3.5): the Hermite kernels $`K_N` of the GUE of size $`N = n + 1`, rescaled by the
+semicircle density $`\rho_{\mathrm{sc}}(0) = 1 / \pi` at the centre, converge to the sine kernel
+uniformly on compact subsets of $`\mathbb{R}^2`:
+$`(\pi / N) K_N(\pi x / N, \pi y / N) \to \sin (\pi (x - y)) / (\pi (x - y))`. -/
 theorem tendstoLocallyUniformly_hermiteKernel_bulk :
     TendstoLocallyUniformly (fun n : ℕ ↦ uncurry fun x y ↦
       π / (n + 1) * hermiteKernel (n + 1) (π / (n + 1) * x) (π / (n + 1) * y))
@@ -486,11 +494,11 @@ theorem tendstoLocallyUniformly_hermiteKernel_bulk :
     _ ≤ _ := abs_add_le _ _
     _ < ε := by linarith
 
-/-- **The bulk gap probability of the GUE at the centre** (Anderson–Guionnet–Zeitouni,
-Theorem 3.1.1): for a bounded measurable `A`, the probability that no eigenvalue of the GUE of size
-`N = n + 1`, rescaled by `N ρ_sc(0) = N / π`, lies in `A` tends to the Fredholm determinant
-`det (I - K_sine)` on `L²(A)`, Fredholm's series
-`∑ₖ (-1)ᵏ / k! ∫_{Aᵏ} det [K_sine(xᵢ, xⱼ)] dx` of the sine kernel. -/
+/-- *The bulk gap probability of the GUE at the centre* (Anderson–Guionnet–Zeitouni, Theorem 3.1.1):
+for a bounded measurable {lean}`A`, the probability that no eigenvalue of the GUE of size
+$`N = n + 1`, rescaled by $`N \rho_{\mathrm{sc}}(0) = N / \pi`, lies in {lean}`A` tends to the
+Fredholm determinant $`\det (I - K_{\mathrm{sine}})` on $`L^2(A)`, Fredholm's series
+$`\sum_k (-1)^k / k! \int_{A^k} \det [K_{\mathrm{sine}}(x_i, x_j)] \, dx` of the sine kernel. -/
 theorem tendsto_measureReal_gueMeasure_particleCount_bulk_eq_zero {A : Set ℝ}
     (hA : MeasurableSet A) (hAb : Bornology.IsBounded A) :
     Tendsto (fun n : ℕ ↦ (gueMeasure (n + 1)).real
@@ -517,11 +525,12 @@ theorem tendsto_measureReal_gueMeasure_particleCount_bulk_eq_zero {A : Set ℝ}
   rw [hgap, fredholmDet_restrict]
   simp only [volume_pi]
 
-/-- **The bulk gap probability of the GUE at the centre, in Gaussian coordinates**
-(Anderson–Guionnet–Zeitouni, Theorem 3.1.1). Let `G n` have independent standard Gaussian
-coordinates, so that `gaussianEnsemble 2 (n + 1) (G n)` is a GUE matrix of size `N = n + 1`. For
-bounded measurable `A`, the probability that none of its eigenvalues, rescaled by
-`N ρ_sc(0) = N / π`, lies in `A` tends to the Fredholm determinant of the sine kernel on `L²(A)`. -/
+/-- *The bulk gap probability of the GUE at the centre, in Gaussian coordinates*
+(Anderson–Guionnet–Zeitouni, Theorem 3.1.1). Let $`G(n)` have independent standard Gaussian
+coordinates, so that $`\operatorname{gaussianEnsemble}(2, n + 1, G(n))` is a GUE matrix of size
+$`N = n + 1`. For bounded measurable {lean}`A`, the probability that none of its eigenvalues,
+rescaled by $`N \rho_{\mathrm{sc}}(0) = N / \pi`, lies in {lean}`A` tends to the Fredholm
+determinant of the sine kernel on $`L^2(A)`. -/
 theorem tendsto_measureReal_forall_eigenvalues_gaussianEnsemble_bulk_notMem {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {A : Set ℝ}

@@ -22,42 +22,48 @@ import TauCeti.Probability.Distributions.Gaussian.ClosedSpan
 import TauCeti.Probability.Distributions.Gaussian.MeanVariance
 import TauCeti.Probability.Distributions.Gaussian.Tilted
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Admissible mean shifts of Gaussian field laws
 
-Let `H` be a Hilbert space of real functions on a set `D` with reproducing kernel `K`
-(Mathlib's `RKHS`). Two Gaussian field laws on `D → ℝ` with the same covariance `K` and means
-`m₀`, `m₁` are either mutually absolutely continuous or mutually singular, and the first case occurs
-exactly when `m₁ - m₀` is a function of `H`. When `m₁ - m₀ = h ∈ H`, the second law has the
-Cameron–Martin density `exp (ψ - ‖h‖² / 2)` with respect to the first, with `ψ` centered Gaussian of
-variance `‖h‖²`. The set `D` is arbitrary: no topology and no countability is assumed.
+Let $`H` be a Hilbert space of real functions on a set $`D` with reproducing kernel $`K` (Mathlib's
+{name}`RKHS`). Two Gaussian field laws on $`D \to \mathbb{R}` with the same covariance $`K` and
+means $`m_0`, $`m_1` are either mutually absolutely continuous or mutually singular, and the first
+case occurs exactly when $`m_1 - m_0` is a function of $`H`. When $`m_1 - m_0 = h \in H`, the second
+law has the Cameron–Martin density $`\exp(\psi - \|h\|^2 / 2)` with respect to the first, with
+$`\psi` centered Gaussian of variance $`\|h\|^2`. The set $`D` is arbitrary: no topology and no
+countability is assumed.
 
 ## Main results
 
-* `TauCeti.IsGaussianFieldLaw.tilted`: the Cameron–Martin formula. Tilting by a variable `ψ` jointly
-  Gaussian with the coordinates adds `cov(x t, ψ)` to the mean and keeps the covariance.
-* `TauCeti.IsGaussianFieldLaw.exists_eq_withDensity_exp`: the density when the means differ by a
-  function of `H`.
-* `TauCeti.IsGaussianFieldLaw.mutuallySingular_of_forall_coe_ne`: mutual singularity when they do
-  not.
-* `TauCeti.gaussianFieldLaw_absolutelyContinuous_iff_exists_rkhs`,
-  `TauCeti.gaussianFieldLaw_equiv_zero_iff_exists_rkhs`: the criteria for absolute continuity of two
-  mean shifts, and for equivalence of the laws with means `m` and `0`.
+* {forward}`TauCeti.IsGaussianFieldLaw.tilted`: the Cameron–Martin formula. Tilting by a variable
+  $`\psi` jointly Gaussian with the coordinates adds $`\operatorname{cov}(x(t), \psi)` to the mean
+  and keeps the covariance.
+* {forward}`TauCeti.IsGaussianFieldLaw.exists_eq_withDensity_exp`: the density when the means differ
+  by a function of $`H`.
+* {forward}`TauCeti.IsGaussianFieldLaw.mutuallySingular_of_forall_coe_ne`: mutual singularity when
+  they do not.
+* {forward}`TauCeti.gaussianFieldLaw_absolutelyContinuous_iff_exists_rkhs`,
+  {forward}`TauCeti.gaussianFieldLaw_equiv_zero_iff_exists_rkhs`: the criteria for absolute
+  continuity of two mean shifts, and for equivalence of the laws with means $`m` and $`0`.
 
 ## Implementation notes
 
-The variance of `∑ t, a t * x t` is the squared norm in `H` of `∑ t, a t • K(·, t)`, so `m₁ - m₀` is
-a function of `H` exactly when `∑ t, a t * (m₁ t - m₀ t)` is bounded by a multiple of the standard
-deviation (`RKHS.exists_norm_le_and_coe_eq_iff`). If it is, `ψ` is the Riesz representative of the
-shift on the closed span of the centered coordinates in `L²`. If it is not, normalized linear
-combinations converge in measure to different constants under the two laws.
+The variance of $`\sum_t a(t) x(t)` is the squared norm in $`H` of $`\sum_t a(t) K(\cdot, t)`, so
+$`m_1 - m_0` is a function of $`H` exactly when $`\sum_t a(t) (m_1(t) - m_0(t))` is bounded by a
+multiple of the standard deviation ({name}`RKHS.exists_norm_le_and_coe_eq_iff`). If it is, $`\psi`
+is the Riesz representative of the shift on the closed span of the centered coordinates in $`L^2`.
+If it is not, normalized linear combinations converge in measure to different constants under the
+two laws.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer Series in
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer Series in
   Statistics, Springer, 1999, Chapter 4.
-* S. Janson, *Gaussian Hilbert Spaces*, Cambridge Tracts in Mathematics 129, Cambridge University
+* S. Janson, _Gaussian Hilbert Spaces_, Cambridge Tracts in Mathematics 129, Cambridge University
   Press, 1997, Chapter XIV.
 -/
 
@@ -75,7 +81,8 @@ variable {D : Type*} {m m₀ m₁ : D → ℝ} {K : D → D → ℝ} {μ μ₀ �
 
 namespace IsGaussianFieldLaw
 
-/-- If `⟪v s, v t⟫ = K s t`, the variance of `∑ t, a t * x t` is `‖∑ t, a t • v t‖ ^ 2`. -/
+/-- If $`\langle v(s), v(t) \rangle = K(s, t)`, the variance of $`\sum_t a(t) x(t)` is
+$`\left\|\sum_t a(t) v(t)\right\|^2`. -/
 private theorem hasLaw_linearCombination_of_inner {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] (h : IsGaussianFieldLaw m K μ) {v : D → E}
     (hv : ∀ s t, ⟪v s, v t⟫ = K s t) (a : D →₀ ℝ) :
@@ -85,10 +92,11 @@ private theorem hasLaw_linearCombination_of_inner {E : Type*} [SeminormedAddComm
   rw [nnNorm_sq_eq_toNNReal_inner, inner_linearCombination_linearCombination]
   simp [hv]
 
-/-- **Cameron–Martin formula for Gaussian field laws.** Let `ψ` be jointly Gaussian with every
-finite linear combination of the coordinates under a Gaussian field law `μ` with mean `m` and
-covariance `K`. Then the probability measure with density `exp ψ / E[exp ψ]` with respect to `μ` is
-the Gaussian field law with mean `t ↦ m t + cov(x t, ψ)` and the same covariance `K`. -/
+/-- *Cameron–Martin formula for Gaussian field laws.* Let {lean}`ψ` be jointly Gaussian with every
+finite linear combination of the coordinates under a Gaussian field law {lean}`μ` with mean
+{lean}`m` and covariance {lean}`K`. Then the probability measure with density
+$`\exp \psi / E[\exp \psi]` with respect to {lean}`μ` is the Gaussian field law with mean
+$`t \mapsto m(t) + \operatorname{cov}(x(t), \psi)` and the same covariance {lean}`K`. -/
 theorem tilted (h : IsGaussianFieldLaw m K μ) {ψ : (D → ℝ) → ℝ}
     (hψ : ∀ a : D →₀ ℝ, HasGaussianLaw (fun x ↦ (linearCombination ℝ x a, ψ x)) μ) :
     IsGaussianFieldLaw (fun t ↦ m t + cov[fun x : D → ℝ ↦ x t, ψ; μ]) K (μ.tilted ψ) := by
@@ -108,9 +116,9 @@ theorem tilted (h : IsGaussianFieldLaw m K μ) {ψ : (D → ℝ) → ℝ}
   rw [covariance_fun_sum_left' (fun t _ ↦ (hL t).const_mul (a t)) (hψ a).snd.memLp_two]
   simp_rw [covariance_const_mul_left]
 
-/-- If `∑ t, a t * (m₁ t - m₀ t)` is not bounded by a multiple of the standard deviation
-`‖∑ t, a t • v t‖` of `∑ t, a t * x t`, then the Gaussian field laws with means `m₀` and `m₁` and
-covariance `⟪v s, v t⟫` are mutually singular. -/
+/-- If $`\sum_t a(t) (m_1(t) - m_0(t))` is not bounded by a multiple of the standard deviation
+$`\left\|\sum_t a(t) v(t)\right\|` of $`\sum_t a(t) x(t)`, then the Gaussian field laws with means
+{lean}`m₀` and {lean}`m₁` and covariance $`\langle v(s), v(t) \rangle` are mutually singular. -/
 private theorem mutuallySingular_of_forall_exists_lt {E : Type*} [SeminormedAddCommGroup E]
     [InnerProductSpace ℝ E] (h₀ : IsGaussianFieldLaw m₀ K μ₀) (h₁ : IsGaussianFieldLaw m₁ K μ₁)
     {v : D → E} (hv : ∀ s t, ⟪v s, v t⟫ = K s t)
@@ -151,7 +159,7 @@ private theorem mutuallySingular_of_forall_exists_lt {E : Type*} [SeminormedAddC
   have h0 := key h₀ (c := 0) fun n ↦ sub_self _
   exact h1.mutuallySingular h0 (.of_forall fun _ ↦ one_ne_zero)
 
-/-- The centered coordinates of a Gaussian field law have classes in `L²` whose inner products are
+/-- The centered coordinates of a Gaussian field law have classes in $`L^2` whose inner products are
 the covariances. -/
 private theorem exists_Lp_eq_sub (h : IsGaussianFieldLaw m K μ) :
     ∃ w : D → Lp ℝ 2 μ, (∀ t, w t =ᵐ[μ] fun x ↦ x t - m t) ∧ ∀ s t, ⟪w s, w t⟫ = K s t := by
@@ -211,9 +219,10 @@ private theorem integral_eq_zero_of_mem (h : IsGaussianFieldLaw m K μ) {w : D �
   rw [← L2.inner_const_one (𝕜 := ℝ)]
   exact mem_orthogonal_singleton_iff_inner_right.1 (hle hf)
 
-/-- If `|∑ t, a t * (m₁ t - m₀ t)| ≤ M * ‖∑ t, a t • v t‖` for all finitely supported `a`, then
-some centered Gaussian variable `ψ` of standard deviation `σ ≤ M` satisfies `μ₁ = μ₀.tilted ψ`, and
-the bound holds with `σ` in place of `M`. -/
+/-- If $`\left|\sum_t a(t) (m_1(t) - m_0(t))\right| \le M \left\|\sum_t a(t) v(t)\right\|` for all
+finitely supported $`a`, then some centered Gaussian variable $`\psi` of standard deviation
+$`\sigma \le M` satisfies $`\mu_1 = \operatorname{tilted}(\mu_0, \psi)`
+({name}`MeasureTheory.Measure.tilted`), and the bound holds with $`\sigma` in place of {lean}`M`. -/
 private theorem exists_eq_tilted {E : Type*} [SeminormedAddCommGroup E] [InnerProductSpace ℝ E]
     (h₀ : IsGaussianFieldLaw m₀ K μ₀) (h₁ : IsGaussianFieldLaw m₁ K μ₁)
     {v : D → E} (hv : ∀ s t, ⟪v s, v t⟫ = K s t) {M : ℝ} (hM : 0 ≤ M)
@@ -274,10 +283,11 @@ section RKHS
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace ℝ H] [CompleteSpace H]
   [RKHS ℝ H D ℝ]
 
-/-- **Cameron–Martin theorem for Gaussian field laws.** Let `H` be a reproducing kernel Hilbert
-space on `D` with kernel `K`, and let `μ₀` and `μ₁` be Gaussian field laws with covariance `K` whose
-means differ by a function `h ∈ H`. Then `μ₁` has the density `exp (ψ - ‖h‖ ^ 2 / 2)` with respect
-to `μ₀`, for a random variable `ψ` of law `N(0, ‖h‖ ^ 2)` under `μ₀`. -/
+/-- *Cameron–Martin theorem for Gaussian field laws.* Let {lean}`H` be a reproducing kernel Hilbert
+space on {lean}`D` with kernel {lean}`K`, and let {lean}`μ₀` and {lean}`μ₁` be Gaussian field laws
+with covariance {lean}`K` whose means differ by a function $`h \in H`. Then {lean}`μ₁` has the
+density $`\exp (\psi - \|h\|^2 / 2)` with respect to {lean}`μ₀`, for a random variable $`\psi` of
+law $`N(0, \|h\|^2)` under {lean}`μ₀`. -/
 theorem IsGaussianFieldLaw.exists_eq_withDensity_exp (hH : ∀ s t, RKHS.kernel H s t 1 = K s t)
     (h₀ : IsGaussianFieldLaw m₀ K μ₀) (h₁ : IsGaussianFieldLaw m₁ K μ₁) {h : H}
     (hh : ⇑h = m₁ - m₀) :
@@ -298,9 +308,9 @@ theorem IsGaussianFieldLaw.exists_eq_withDensity_exp (hH : ∀ s t, RKHS.kernel 
     hψ.variance_gaussianReal]
   simp [Real.exp_sub]
 
-/-- **Singular mean shifts.** Let `H` be a reproducing kernel Hilbert space on `D` with kernel `K`.
-Two Gaussian field laws with covariance `K` whose means do not differ by a function of `H` are
-mutually singular. -/
+/-- *Singular mean shifts.* Let {lean}`H` be a reproducing kernel Hilbert space on {lean}`D` with
+kernel {lean}`K`. Two Gaussian field laws with covariance {lean}`K` whose means do not differ by a
+function of {lean}`H` are mutually singular. -/
 theorem IsGaussianFieldLaw.mutuallySingular_of_forall_coe_ne
     (hH : ∀ s t, RKHS.kernel H s t 1 = K s t) (h₀ : IsGaussianFieldLaw m₀ K μ₀)
     (h₁ : IsGaussianFieldLaw m₁ K μ₁) (hm : ∀ h : H, ⇑h ≠ m₁ - m₀) : μ₁ ⟂ₘ μ₀ := by
@@ -311,9 +321,9 @@ theorem IsGaussianFieldLaw.mutuallySingular_of_forall_coe_ne
     (by simpa only [conj_trivial] using hn)
   exact hm h hh
 
-/-- **Absolute continuity of mean shifts.** For a reproducing kernel Hilbert space `H` on `D` with
-kernel `K`, `G_D(m₁, K)` is absolutely continuous with respect to `G_D(m₀, K)` if and only if
-`m₁ - m₀` is a function of `H`. -/
+/-- *Absolute continuity of mean shifts.* For a reproducing kernel Hilbert space {lean}`H` on
+{lean}`D` with kernel {lean}`K`, $`G_D(m_1, K)` is absolutely continuous with respect to
+$`G_D(m_0, K)` if and only if $`m_1 - m_0` is a function of {lean}`H`. -/
 theorem gaussianFieldLaw_absolutelyContinuous_iff_exists_rkhs (m₀ m₁ : D → ℝ)
     (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [RKHS ℝ H D ℝ]
@@ -334,9 +344,10 @@ theorem gaussianFieldLaw_absolutelyContinuous_iff_exists_rkhs (m₀ m₁ : D →
     rw [hψ]
     exact withDensity_absolutelyContinuous _ _
 
-/-- **Admissible mean shifts.** For a reproducing kernel Hilbert space `H` on `D` with kernel `K`,
-the Gaussian field laws `G_D(m, K)` and `G_D(0, K)` are mutually absolutely continuous if and only
-if `m` is a function of `H`. No topology on `D` is involved, and `D` may be uncountable. -/
+/-- *Admissible mean shifts.* For a reproducing kernel Hilbert space {lean}`H` on {lean}`D` with
+kernel {lean}`K`, the Gaussian field laws $`G_D(m, K)` and $`G_D(0, K)` are mutually absolutely
+continuous if and only if {lean}`m` is a function of {lean}`H`. No topology on {lean}`D` is
+involved, and {lean}`D` may be uncountable. -/
 theorem gaussianFieldLaw_equiv_zero_iff_exists_rkhs (m : D → ℝ) (H : Type*) [NormedAddCommGroup H]
     [InnerProductSpace ℝ H] [CompleteSpace H] [RKHS ℝ H D ℝ]
     (hH : ∀ s t, RKHS.kernel H s t 1 = K s t) :

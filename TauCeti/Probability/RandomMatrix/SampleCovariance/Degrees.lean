@@ -14,20 +14,22 @@ import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.Moments.Bernstein.Basic
 
+set_option doc.verso true
+
 /-!
 # Uniform row and column norms of truncated sample covariance data
 
-Let `Yₙ` be a `p(n) × n` corner with entries independent within each row and column and a common
-law of mean zero and unit second absolute moment, truncated at `n ^ a`, recentered and divided
-by `√n`. When `0 < a < 1 / 2` and
-`p(n) / n → y`, almost surely the squared row norms converge uniformly to `1` and the squared
-column norms converge uniformly to `y`. These sums are the weighted degrees of the Hermitian
-dilation of `Yₙ` in Bai and Yin's argument for the lower covariance edge.
+Let $`Y_n` be a $`p(n) \times n` corner with entries independent within each row and column and a
+common law of mean zero and unit second absolute moment, truncated at $`n^a`, recentered and divided
+by $`\sqrt{n}`. When $`0 < a < 1 / 2` and $`p(n) / n \to y`, almost surely the squared row norms
+converge uniformly to $`1` and the squared column norms converge uniformly to $`y`. These sums are
+the weighted degrees of the Hermitian dilation of $`Y_n` in Bai and Yin's argument for the lower
+covariance edge.
 
-The square of a truncated entry is bounded by `4 * n ^ (2 * a)`, and its variance is at most
+The square of a truncated entry is bounded by $`4 \cdot n^{2 \cdot a}`, and its variance is at most
 that bound times its expectation. Bernstein's inequality thus makes the exceptional
 probabilities summable even after taking a union over all rows or all columns. The truncated
-second moment tends to `1` by mean-square convergence of the centered truncations.
+second moment tends to $`1` by mean-square convergence of the centered truncations.
 
 ## References
 
@@ -45,8 +47,8 @@ namespace TauCeti.Probability.SampleCovariance
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] [SecondCountableTopology E] {P : Measure Ω} {ν : Measure E}
 
-/-- Bernstein's bound for one row of centered truncations, normalized by the size index `n`.
-The length of the row may differ from `n` by a bounded factor. -/
+/-- Bernstein's bound for one row of centered truncations, normalized by the size index {lean}`n`.
+The length of the row may differ from {lean}`n` by a bounded factor. -/
 private theorem measureReal_abs_sum_norm_sq_centeredTruncation_sub_ge_le {n m : ℕ} {a C ε : ℝ}
     (hn : 0 < n) (hm : (m : ℝ) ≤ C * n) (hε : 0 < ε)
     {X : Fin m → Ω → E} (hind : iIndepFun X P) (hX : ∀ j, HasLaw (X j) ν P)
@@ -104,7 +106,7 @@ private theorem measureReal_abs_sum_norm_sq_centeredTruncation_sub_ge_le {n m : 
         ring
 
 /-- Uniform concentration within rows about the truncated second moment, with the same
-normalization `n` for every row. Only a linear upper bound on both dimensions is needed. -/
+normalization $`n` for every row. Only a linear upper bound on both dimensions is needed. -/
 private theorem ae_eventually_abs_sum_norm_sq_centeredTruncation_sub_le
     {x : ℕ × ℕ → Ω → E} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hind : ∀ i, iIndepFun (fun j ↦ x (i, j)) P) (hunit : ∫ z, ‖z‖ ^ 2 ∂ν = 1)
@@ -160,10 +162,11 @@ private theorem ae_eventually_abs_sum_norm_sq_centeredTruncation_sub_le
   obtain ⟨k, hk⟩ := exists_nat_one_div_lt hε
   exact (hω k).mono fun n hn i ↦ (hn i).trans (by simpa [one_div] using hk.le)
 
-/-- In the `p(n) × n` corner of an array with common centered law of unit second absolute moment
-and independence within each row and column, truncate at `n ^ a`, recenter, and divide by `√n`.
-If `0 < a < 1 / 2` and `p(n) / n → y`, the entries tend uniformly to zero, and almost surely the
-squared row norms tend uniformly to `1` and the squared column norms tend uniformly to `y`. -/
+/-- In the $`p(n) \times n` corner of an array with common centered law of unit second absolute
+moment and independence within each row and column, truncate at $`n^a`, recenter, and divide by
+$`\sqrt{n}`. If $`0 < a < 1 / 2` and $`p(n) / n \to y`, the entries tend uniformly to zero, and
+almost surely the squared row norms tend uniformly to $`1` and the squared column norms tend
+uniformly to {lean}`y`. -/
 theorem ae_eventually_row_col_norm_sq_centeredTruncation
     {x : ℕ × ℕ → Ω → E} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hrow : ∀ i, iIndepFun (fun j ↦ x (i, j)) P) (hcol : ∀ j, iIndepFun (fun i ↦ x (i, j)) P)

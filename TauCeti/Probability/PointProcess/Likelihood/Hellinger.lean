@@ -9,40 +9,50 @@ public import TauCeti.InformationTheory.Hellinger.Basic
 public import TauCeti.Probability.PointProcess.Finite.Poisson.Density
 import TauCeti.Data.ENNReal.Sqrt
 import TauCeti.MeasureTheory.Measure.WithDensity.Restrict
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hellinger affinity of two Poisson laws on a window
 
-For intensity functions `ρ₀, ρ₁ : S → ℝ≥0` against a reference measure `μ`, the Poisson laws on
-a window `W` with intensities `ρ₀ · μ` and `ρ₁ · μ` have the Hellinger affinity
-`exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`, provided `μ(W) < ∞`, `μ` has no atoms in `W`, and both `ρ₀` and
-`ρ₁` have finite integral over `W`. The identity `∫ √(f₀ f₁) dπ = exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`
-in `ℝ≥0∞` for the Poisson densities `fᵢ` needs only `ρ₀` to have finite integral over `W`.
-Neither formula requires `W` to be measurable. The affinity is therefore `1` exactly when `ρ₀ = ρ₁`
-almost everywhere on `W`, and it decays with the
-`L²(μ|W)` distance of the square roots of the intensities. It is the quantity behind the
-large-deviation bounds for Poisson likelihoods, and on pieces of finite mass it drives the
+For intensity functions $`\rho_0, \rho_1 : S \to \mathbb{R}\ge0` against a reference measure $`\mu`,
+the Poisson laws on a window $`W` with intensities $`\rho_0 \cdot \mu` and $`\rho_1 \cdot \mu` have
+the Hellinger affinity
+$`\exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)`, provided
+$`\mu(W) < \infty`, $`\mu` has no atoms in $`W`, and both $`\rho_0` and $`\rho_1` have finite
+integral over $`W`. The identity
+$`\int \sqrt{f_0 f_1} \, d\pi = \exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)`
+in $`\mathbb{R}\ge0\infty` for the Poisson densities $`f_i` needs only $`\rho_0` to have finite
+integral over $`W`. Neither formula requires $`W` to be measurable. The affinity is therefore $`1`
+exactly when $`\rho_0 = \rho_1` almost everywhere on $`W`, and it decays with the $`L^2(\mu|W)`
+distance of the square roots of the intensities. It is the quantity behind the large-deviation
+bounds for Poisson likelihoods, and on pieces of finite mass it drives the
 equivalence-or-singularity dichotomy for Poisson laws of infinite mass.
 
-The identity behind the computation is pointwise: with `g = √(ρ₀ ρ₁)`, the geometric mean
-`√(f₀ f₁)` of the Poisson densities `fᵢ = poissonConfigDensity μ W ρᵢ` is the constant
-`exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)` times the Poisson density of `g`, because
-`(√ρ₁ - √ρ₀)² + 2 g = ρ₀ + ρ₁`. The Poisson density of `g` integrates to the total mass of the
-Poisson law with intensity `g · μ`, which is `1`.
+The identity behind the computation is pointwise: with $`g = \sqrt{\rho_0 \rho_1}`, the geometric
+mean $`\sqrt{f_0 f_1}` of the Poisson densities
+$`f_i = \operatorname{poissonConfigDensity}(\mu, W, \rho_i)` is the constant
+$`\exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)` times the Poisson
+density of $`g`, because $`(\sqrt{\rho}_1 - \sqrt{\rho}_0)^2 + 2 g = \rho_0 + \rho_1`. The Poisson
+density of $`g` integrates to the total mass of the Poisson law with intensity $`g \cdot \mu`, which
+is $`1`.
 
 ## Main statements
 
-* `TauCeti.lintegral_sqrt_poissonConfigDensity_mul`: `∫ √(f₀ f₁) dπ = exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`
-  for the Poisson reference law `π = poissonConfigLaw μ W`, in `ℝ≥0∞`. When `ρ₁` has infinite
-  integral over `W` both sides vanish.
-* `TauCeti.hellingerAffinity_poissonConfigLaw`: the same identity for `TauCeti.hellingerAffinity`
-  of the two Poisson laws, as a real number, when both intensities have finite integral over `W`.
+* {forward}`TauCeti.lintegral_sqrt_poissonConfigDensity_mul`:
+  $`\int \sqrt{f_0 f_1} \, d\pi = \exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)`
+  for the Poisson reference law $`\pi = \operatorname{poissonConfigLaw}(\mu, W)`, in
+  $`\mathbb{R}\ge0\infty`. When $`\rho_1` has infinite integral over $`W` both sides vanish.
+* {forward}`TauCeti.hellingerAffinity_poissonConfigLaw`: the same identity for
+  {name}`TauCeti.hellingerAffinity` of the two Poisson laws, as a real number, when both intensities
+  have finite integral over $`W`.
 
 ## References
 
-* Yu. A. Kutoyants, *Statistical Inference for Spatial Poisson Processes*, Lecture Notes in
+* Yu. A. Kutoyants, _Statistical Inference for Spatial Poisson Processes_, Lecture Notes in
   Statistics 134, Springer, 1998, Lemma 1.5, (1.31), p. 29.
-* R.-D. Reiss, *A Course on Point Processes*, Springer, 1993, Theorem 3.2.1, p. 86.
+* R.-D. Reiss, _A Course on Point Processes_, Springer, 1993, Theorem 3.2.1, p. 86.
 -/
 
 public section
@@ -58,7 +68,8 @@ variable {S : Type*} [MeasurableSpace S]
 
 variable {μ : Measure S} {W : Set S} {ρ₀ ρ₁ : S → ℝ≥0}
 
-/-- Integrating the pointwise identity `(√ρ₁ - √ρ₀)² + 2 √(ρ₀ ρ₁) = ρ₀ + ρ₁` over `W`. -/
+/-- Integrating the pointwise identity
+$`(\sqrt{\rho}_1 - \sqrt{\rho}_0)^2 + 2 \sqrt{\rho_0 \rho_1} = \rho_0 + \rho_1` over {lean}`W`. -/
 private theorem lintegral_sq_sub_sqrt_add_two_mul (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) :
     ∫⁻ u in W, ENNReal.ofReal ((√(ρ₁ u : ℝ) - √(ρ₀ u : ℝ)) ^ 2) ∂μ +
         2 * ∫⁻ u in W, (NNReal.sqrt (ρ₀ u * ρ₁ u) : ℝ≥0∞) ∂μ =
@@ -67,8 +78,9 @@ private theorem lintegral_sq_sub_sqrt_add_two_mul (hρ₀ : Measurable ρ₀) (h
     ← lintegral_add_left (by fun_prop)]
   exact lintegral_congr fun u ↦ ENNReal.ofReal_sq_sqrt_sub_sqrt_add_two_mul_sqrt (ρ₀ u) (ρ₁ u)
 
-/-- The geometric mean of two Poisson densities is `exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)` times the
-Poisson density of the geometric mean `√(ρ₀ ρ₁)` of the intensities. -/
+/-- The geometric mean of two Poisson densities is
+$`\exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)` times the Poisson
+density of the geometric mean $`\sqrt{\rho_0 \rho_1}` of the intensities. -/
 private theorem poissonConfigDensity_mul_eq_sq (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁)
     (x : Finset S) :
     poissonConfigDensity μ W ρ₀ x * poissonConfigDensity μ W ρ₁ x =
@@ -100,11 +112,13 @@ private theorem poissonConfigDensity_mul_eq_sq (hρ₀ : Measurable ρ₀) (hρ�
             ENNReal.expNeg (∫⁻ u in W, ρ₁ u ∂μ) : ℝ≥0∞) := by ring
     _ = _ := by rw [← hexp']; ring
 
-/-- **The Hellinger affinity of two Poisson laws.** For a reference measure `μ` with
-`μ(W) < ∞` and no atoms in the window `W`, and measurable intensity functions
-`ρ₀, ρ₁` with `∫_W ρ₀ dμ < ∞`, the Poisson densities `fᵢ = poissonConfigDensity μ W ρᵢ` against
-the Poisson reference law `π = poissonConfigLaw μ W` satisfy
-`∫ √(f₀ f₁) dπ = exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`. When `∫_W ρ₁ dμ = ∞` both sides are `0`. -/
+/-- *The Hellinger affinity of two Poisson laws.* For a reference measure {lean}`μ` with
+$`\mu(W) < \infty` and no atoms in the window {lean}`W`, and measurable intensity functions
+$`\rho_0, \rho_1` with $`\int_W \rho_0 \, d\mu < \infty`, the Poisson densities
+$`f_i = \operatorname{poissonConfigDensity}(\mu, W, \rho_i)` against the Poisson reference law
+$`\pi = \operatorname{poissonConfigLaw}(\mu, W)` satisfy
+$`\int \sqrt{f_0 f_1} \, d\pi = \exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)`.
+When $`\int_W \rho_1 \, d\mu = \infty` both sides are $`0`. -/
 theorem lintegral_sqrt_poissonConfigDensity_mul [MeasurableEq S]
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞)
     (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) (hρ₀W : ∫⁻ u in W, ρ₀ u ∂μ ≠ ∞) :
@@ -136,10 +150,11 @@ theorem lintegral_sqrt_poissonConfigDensity_mul [MeasurableEq S]
       ⟨ENNReal.mul_ne_top ENNReal.ofNat_ne_top hρ₀W, hD⟩) hle
   rw [lintegral_poissonConfigDensity_eq_one μ hW hg.aemeasurable hgW, mul_one]
 
-/-- **The Hellinger affinity of two Poisson laws**, for `TauCeti.hellingerAffinity`. For a
-reference measure `μ` with `μ(W) < ∞` and no atoms in the window `W`, and measurable
-intensity functions `ρ₀, ρ₁` with finite integrals over `W`, the Poisson laws on `W` with
-intensities `ρ₀ · μ` and `ρ₁ · μ` have Hellinger affinity `exp (-½ ∫_W (√ρ₁ - √ρ₀)² dμ)`. -/
+/-- *The Hellinger affinity of two Poisson laws*, for {name}`TauCeti.hellingerAffinity`. For a
+reference measure {lean}`μ` with $`\mu(W) < \infty` and no atoms in the window {lean}`W`, and
+measurable intensity functions $`\rho_0, \rho_1` with finite integrals over {lean}`W`, the Poisson
+laws on {lean}`W` with intensities $`\rho_0 \cdot \mu` and $`\rho_1 \cdot \mu` have Hellinger
+affinity $`\exp\left(-\tfrac{1}{2} \int_W (\sqrt{\rho_1} - \sqrt{\rho_0})^2 \, d\mu\right)`. -/
 theorem hellingerAffinity_poissonConfigLaw [MeasurableEq S]
     [NullSingletonClass (μ.restrict W)] (hW : μ W ≠ ∞)
     (hρ₀ : Measurable ρ₀) (hρ₁ : Measurable ρ₁) (hρ₀W : ∫⁻ u in W, ρ₀ u ∂μ ≠ ∞)

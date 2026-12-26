@@ -7,38 +7,51 @@ module
 
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 public import TauCeti.Probability.PopulationSampling.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total-variation and excess bounds for finite population sampling
 
-For a random population `ρ : Measure (κ → α)`, `sampleWithoutReplacement ρ` and
-`sampleWithReplacement ρ` are both instances of `samplePopulation` along uniform selection laws on
-`ι → κ`. Conditioning on the drawn population integrates deterministic-population collision bounds
-into bounds on eventwise excess, extended total variation distance (`etvDist`), real total
-variation distance (`tvDist`), and real event probabilities (`Measure.real`).
+For a random population $`\rho : \operatorname{Measure}(\kappa \to \alpha)`,
+$`\operatorname{sampleWithoutReplacement}(\rho)` and $`\operatorname{sampleWithReplacement}(\rho)`
+are both instances of {name}`TauCeti.Probability.samplePopulation` along uniform selection laws on
+$`\iota \to \kappa`. Conditioning on the drawn population integrates deterministic-population
+collision bounds into bounds on eventwise excess, extended total variation distance
+({name (full := MeasureTheory.etvDist)}`etvDist`), real total variation distance
+({name (full := MeasureTheory.tvDist)}`tvDist`), and real event probabilities
+({name (full := MeasureTheory.Measure.real)}`Measure.real`).
 
-This file develops random-population collision bounds for `sampleWithoutReplacement ρ` against
-`sampleWithReplacement ρ`: one-sided measurable-event excesses, `etvDist`, `tvDist`, and real
-eventwise differences `|P.real A - Q.real A|` in the collision-event form, the exact
-falling-factorial form `1 - (|κ|)_|ι| / |κ| ^ |ι|`, and the pairwise union-bound form
-`choose |ι| 2 / |κ|`, with no nonemptiness or embedding assumptions needed on the upper bounds.
+This file develops random-population collision bounds for
+$`\operatorname{sampleWithoutReplacement}(\rho)` against
+$`\operatorname{sampleWithReplacement}(\rho)`: one-sided measurable-event excesses,
+{name (full := MeasureTheory.etvDist)}`etvDist`, {name (full := MeasureTheory.tvDist)}`tvDist`, and
+real eventwise differences $`|P(A) - Q(A)|` (via
+{name (full := MeasureTheory.Measure.real)}`Measure.real`) in the collision-event form, the exact
+falling-factorial form $`1 - (|\kappa|)_{|\iota|} / |\kappa|^{|\iota|}`, and the pairwise
+union-bound form $`\operatorname{choose}(|\iota|, 2) / |\kappa|`, with no nonemptiness or embedding
+assumptions needed on the upper bounds.
 
 ## Main declarations
 
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision`,
-  `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_exact_collision`,
-  `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le` (and reversed companions):
-  measurable-event excess bounds;
-* `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm`: symmetry of the largest
-  measurable-event excess when an embedding `ι ↪ κ` exists;
-* `etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_le`: random-population `etvDist` bounds,
-  together with their `tvDist` and `Measure.real` companions.
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_exact_collision)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_exact_collision`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le`
+  (and reversed companions): measurable-event excess bounds;
+* {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm`:
+  symmetry of the largest measurable-event excess when an embedding $`\iota \hookrightarrow \kappa`
+  exists;
+* {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_le)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le`:
+  random-population {name (full := MeasureTheory.etvDist)}`etvDist` bounds, together with their
+  {name (full := MeasureTheory.tvDist)}`tvDist` and
+  {name (full := MeasureTheory.Measure.real)}`Measure.real` companions.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 -/
 
@@ -57,8 +70,9 @@ variable {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace κ]
   [MeasurableSingletonClass κ] [MeasurableSpace α]
 
 omit [Fintype κ] in
-/-- The largest measurable-event excess of `sampleWithoutReplacement ρ` over
-`sampleWithReplacement ρ` is at most the uniform-measure mass of colliding selections. -/
+/-- The largest measurable-event excess of {lean}`sampleWithoutReplacement ρ` over
+$`\operatorname{sampleWithReplacement}(\rho)` is at most the uniform-measure mass of colliding
+selections. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision [Finite κ]
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -68,8 +82,8 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision [Fi
     tsub_le_iff_left.2 (sampleWithoutReplacement_le_sampleWithReplacement_add_collision A)
 
 omit [Fintype κ] in
-/-- The largest measurable-event excess of `sampleWithReplacement ρ` over
-`sampleWithoutReplacement ρ` is at most the uniform-measure mass of colliding selections. -/
+/-- The largest measurable-event excess of $`\operatorname{sampleWithReplacement}(\rho)` over
+{lean}`sampleWithoutReplacement ρ` is at most the uniform-measure mass of colliding selections. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le_collision [Finite κ]
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -79,7 +93,7 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le_collision [Fi
     tsub_le_iff_left.2 (sampleWithReplacement_le_sampleWithoutReplacement_add_collision A)
 
 /-- Exact-collision upper bound on the largest measurable-event excess of
-`sampleWithoutReplacement ρ` over `sampleWithReplacement ρ`. -/
+{lean}`sampleWithoutReplacement ρ` over $`\operatorname{sampleWithReplacement}(\rho)`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_exact_collision
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -90,7 +104,7 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_exact_collisi
     uniformOn_not_injective_le_one_sub_descFactorial_div_pow
 
 /-- Exact-collision upper bound on the largest measurable-event excess of
-`sampleWithReplacement ρ` over `sampleWithoutReplacement ρ`. -/
+$`\operatorname{sampleWithReplacement}(\rho)` over {lean}`sampleWithoutReplacement ρ`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le_exact_collision
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -100,8 +114,8 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le_exact_collisi
   (iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le_collision ρ).trans
     uniformOn_not_injective_le_one_sub_descFactorial_div_pow
 
-/-- Pairwise union-bound form of the excess of `sampleWithoutReplacement ρ` over
-`sampleWithReplacement ρ`. -/
+/-- Pairwise union-bound form of the excess of {lean}`sampleWithoutReplacement ρ` over
+$`\operatorname{sampleWithReplacement}(\rho)`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -110,8 +124,8 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le
   (iSup_sampleWithoutReplacement_sub_sampleWithReplacement_le_collision ρ).trans
     uniformOn_not_injective_le
 
-/-- Pairwise union-bound form of the excess of `sampleWithReplacement ρ` over
-`sampleWithoutReplacement ρ`. -/
+/-- Pairwise union-bound form of the excess of $`\operatorname{sampleWithReplacement}(\rho)` over
+{lean}`sampleWithoutReplacement ρ`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -121,9 +135,10 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_le
     uniformOn_not_injective_le
 
 omit [Fintype κ] in
-/-- When an embedding `ι ↪ κ` exists, both sampling laws of a probability population law `ρ` are
-probability measures, so the largest eventwise excess of sampling with replacement over sampling
-without replacement equals the largest excess in the opposite direction. -/
+/-- When an embedding $`\iota \hookrightarrow \kappa` exists, both sampling laws of a probability
+population law {lean}`ρ` are probability measures, so the largest eventwise excess of sampling with
+replacement over sampling without replacement equals the largest excess in the opposite direction.
+-/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm
     [Finite κ] (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] (e : ι ↪ κ) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -136,11 +151,11 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm
   exact iSup_measure_sub_comm (by rw [measure_univ, measure_univ])
 
 omit [Fintype κ] in
-/-- **Total-variation collision bound for random populations.** For any probability population law
-`ρ`, `etvDist` between sampling without and with replacement is at most twice the uniform-measure
-mass of colliding selections. No embedding `ι ↪ κ` is needed: when none exists,
-`sampleWithoutReplacement ρ` is zero and the collision mass is `1` (or `0` when `ι → κ` is empty),
-so the inequality still holds. -/
+/-- *Total-variation collision bound for random populations.* For any probability population law
+{lean}`ρ`, {name}`etvDist` between sampling without and with replacement is at most twice the
+uniform-measure mass of colliding selections. No embedding $`\iota \hookrightarrow \kappa` is
+needed: when none exists, {lean}`sampleWithoutReplacement ρ` is zero and the collision mass is $`1`
+(or $`0` when $`\iota \to \kappa` is empty), so the inequality still holds. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision [Finite κ]
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     etvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -150,9 +165,9 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision [Fin
     (fun A _ => sampleWithoutReplacement_le_sampleWithReplacement_add_collision A)
     (fun A _ => sampleWithReplacement_le_sampleWithoutReplacement_add_collision A)
 
-/-- **Exact-collision `etvDist` bound for random populations.** For any probability population law
-`ρ`, `etvDist` between sampling without and with replacement is at most
-`2 * (1 - (|κ|)_|ι| / |κ| ^ |ι|)`. -/
+/-- *Exact-collision {name}`etvDist` bound for random populations.* For any probability population
+law {lean}`ρ`, {name}`etvDist` between sampling without and with replacement is at most
+$`2 (1 - (|\kappa|)_{|\iota|} / |\kappa|^{|\iota|})`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     etvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -161,9 +176,9 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collisio
   (etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision ρ).trans
     (mul_le_mul_of_nonneg_left uniformOn_not_injective_le_one_sub_descFactorial_div_pow zero_le)
 
-/-- **Pairwise union-bound `etvDist` bound for random populations.** For any probability population
-law `ρ`, `etvDist` between sampling without and with replacement is at most
-`2 * (choose |ι| 2 / |κ|)`. -/
+/-- *Pairwise union-bound {name}`etvDist` bound for random populations.* For any probability
+population law {lean}`ρ`, {name}`etvDist` between sampling without and with replacement is at most
+$`2 (\operatorname{choose}(|\iota|, 2) / |\kappa|)`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     etvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -172,8 +187,8 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_le
     (mul_le_mul_of_nonneg_left uniformOn_not_injective_le zero_le)
 
 omit [Fintype κ] in
-/-- Real total-variation (`tvDist`) form of
-`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision`. -/
+/-- Real total-variation ({name}`tvDist`) form of
+{name}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision [Finite κ]
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     tvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -182,8 +197,8 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision [Fini
     (etvDist_sampleWithoutReplacement_sampleWithReplacement_le_collision (ι := ι) ρ)
   simpa [tvDist, measureReal_def] using hr
 
-/-- Real total-variation (`tvDist`) form of
-`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision`. -/
+/-- Real total-variation ({name}`tvDist`) form of
+{name}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     tvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -193,10 +208,11 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le_exact_collision
     (mul_le_mul_of_nonneg_left
       uniformOn_real_not_injective_le_one_sub_descFactorial_div_pow zero_le_two)
 
-/-- Real total-variation (`tvDist`) form of
-`etvDist_sampleWithoutReplacement_sampleWithReplacement_le`. No `[Nonempty κ]` assumption is
-needed: when `κ` is empty, either `ι` is empty and both sampling laws coincide, or `ι` is nonempty
-and both sampling laws vanish while division by `0` in `ℝ` evaluates to `0`. -/
+/-- Real total-variation ({name}`tvDist`) form of
+{name}`etvDist_sampleWithoutReplacement_sampleWithReplacement_le`. No {lean}`[Nonempty κ]`
+assumption is needed: when {lean}`κ` is empty, either {lean}`ι` is empty and both sampling laws
+coincide, or {lean}`ι` is nonempty and both sampling laws vanish while division by $`0` in
+$`\mathbb{R}` evaluates to $`0`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] :
     tvDist (sampleWithoutReplacement (ι := ι) ρ) (sampleWithReplacement (ι := ι) ρ) ≤
@@ -205,9 +221,9 @@ theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_le
     (mul_le_mul_of_nonneg_left uniformOn_real_not_injective_le zero_le_two)
 
 omit [Fintype κ] in
-/-- For every subset `A` (measurable or not), the real masses of `A` under sampling without and
-with replacement differ by at most the real collision mass — without the factor of `2` present in
-Mathlib's `tvDist`. -/
+/-- For every subset {lean}`A` (measurable or not), the real masses of {lean}`A` under sampling
+without and with replacement differ by at most the real collision mass — without the factor of $`2`
+present in Mathlib's {name}`tvDist`. -/
 theorem abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le_collision [Finite κ]
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     |(sampleWithoutReplacement (ι := ι) ρ).real A -
@@ -221,8 +237,8 @@ theorem abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le_coll
       (sampleWithReplacement_le_sampleWithoutReplacement_add_collision (ρ := ρ) A)
       (by finiteness) (by finiteness)⟩
 
-/-- Real eventwise bound with the exact falling-factorial collision error (factor `1`, for
-arbitrary subsets `A`). -/
+/-- Real eventwise bound with the exact falling-factorial collision error (factor $`1`, for
+arbitrary subsets {lean}`A`). -/
 theorem abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le_exact_collision
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     |(sampleWithoutReplacement (ι := ι) ρ).real A -
@@ -232,8 +248,9 @@ theorem abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le_exac
   (abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le_collision ρ A).trans
     uniformOn_real_not_injective_le_one_sub_descFactorial_div_pow
 
-/-- Real eventwise bound with the pairwise union-bound error `choose |ι| 2 / |κ|` (factor `1`, for
-arbitrary subsets `A` and without `[Nonempty κ]`). -/
+/-- Real eventwise bound with the pairwise union-bound error
+$`\operatorname{choose}(|\iota|, 2) / |\kappa|` (factor $`1`, for arbitrary subsets {lean}`A` and
+without {lean}`[Nonempty κ]`). -/
 theorem abs_sampleWithoutReplacement_real_sub_sampleWithReplacement_real_le
     (ρ : Measure (κ → α)) [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     |(sampleWithoutReplacement (ι := ι) ρ).real A -

@@ -10,49 +10,55 @@ public import Mathlib.Probability.Process.Stopping
 public import Mathlib.Probability.Process.Indistinguishable
 public import TauCeti.Topology.Order.Cadlag
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopping times and stopped paths
 
-A stopping time remains a stopping time for a larger filtration. This transports stopping
-arguments and localizing sequences when augmenting a filtration. Finite suprema preserve
-the stopping-time property, as does gluing two stopping times along an event measurable in both
-stopping σ-algebras (`MeasureTheory.IsStoppingTime.piecewise`); in particular, restricting a
-stopping time to an event known at that time by setting it to `⊤` outside (`piecewise_top`) yields
-a stopping time. When the filtration is trivial at a time `i`, a stopping time is at most `i`
-either everywhere or nowhere (`MeasureTheory.IsStoppingTime.forall_le_or_forall_not_le_of_eq_bot`).
-For a stopping time with values in `WithTop ℕ`, the events `{τ = t}` and
-`{τ ≤ t}` at a natural time `t` are known at time `t`
-(`MeasureTheory.IsStoppingTime.measurableSet_le_natCast`), and under a probability measure
-`P(τ > t) = 1 - P(τ ≤ t)`.
+A stopping time remains a stopping time for a larger filtration. This transports stopping arguments
+and localizing sequences when augmenting a filtration. Finite suprema preserve the stopping-time
+property, as does gluing two stopping times along an event measurable in both stopping σ-algebras
+({forward}`MeasureTheory.IsStoppingTime.piecewise`); in particular, restricting a stopping time to
+an event known at that time by setting it to $`\top` outside
+({forward (full := MeasureTheory.IsStoppingTime.piecewise_top)}`piecewise_top`) yields a stopping
+time. When the filtration is trivial at a time $`i`, a stopping time is at most $`i` either
+everywhere or nowhere
+({forward}`MeasureTheory.IsStoppingTime.forall_le_or_forall_not_le_of_eq_bot`). For a stopping time
+with values in {lean}`WithTop ℕ`, the events $`\{\tau = t\}` and $`\{\tau \le t\}` at a natural time
+$`t` are known at time $`t` ({forward}`MeasureTheory.IsStoppingTime.measurableSet_le_natCast`), and
+under a probability measure $`P(\tau > t) = 1 - P(\tau \le t)`.
 
 Stopping preserves path continuity, right continuity at each time, and the càdlàg property globally
-(`IsCadlag.stoppedProcess`), including when the stopping time is infinite. These pathwise facts
-require no measurability or stopping-time hypothesis and let local-martingale, stochastic-integral,
-and optional-ray arguments retain the continuity, right continuity, or càdlàg regularity of stopped
-stages. On a time order with successors, the increment of the stopped process `u^τ` from `i` to
-`Order.succ i` is the increment of `u` on the event `{i < τ}`
-(`MeasureTheory.stoppedProcess_succ_sub_stoppedProcess`), and the increment of the started process
-`u - u^τ` is the increment of `u` on `{τ ≤ i}`
-(`MeasureTheory.sub_stoppedProcess_succ_sub_sub_stoppedProcess`).
+({forward}`IsCadlag.stoppedProcess`), including when the stopping time is infinite. These pathwise
+facts require no measurability or stopping-time hypothesis and let local-martingale,
+stochastic-integral, and optional-ray arguments retain the continuity, right continuity, or càdlàg
+regularity of stopped stages. On a time order with successors, the increment of the stopped process
+$`u^{\tau}` from $`i` to {name}`Order.succ` $`i` is the increment of $`u` on the event
+$`\{i < \tau\}` ({forward}`MeasureTheory.stoppedProcess_succ_sub_stoppedProcess`), and the increment
+of the started process $`u - u^{\tau}` is the increment of $`u` on $`\{\tau \le i\}`
+({forward}`MeasureTheory.sub_stoppedProcess_succ_sub_sub_stoppedProcess`).
 
-Simultaneous almost-surely diverging random times eventually leave every deterministic time
-below the stopping horizon (`MeasureTheory.ae_eventuallyEq_stoppedProcess`). Simultaneous
-almost-sure nonnegativity controls random-time evaluations, including stopped processes
-restricted by an indicator (`MeasureTheory.ae_nonneg_stoppedProcess_indicator`). Pathwise set
-membership up to the random time also passes to the stopped process, and, under a finite
-measure, almost-sure agreements with almost-everywhere strongly measurable stage variables along
-random times diverging to `⊤` converge in measure to the unstopped slice
-(`MeasureTheory.tendstoInMeasure_of_stoppedProcess_ae_eq`). Under a finite measure, stopping a
-sequence that converges in measure at a null measurable random time `τ` with values in
-`WithTop ℕ` gives a sequence converging in measure to the limit where `τ = ⊤` and to the stopped
-value elsewhere (`MeasureTheory.TendstoInMeasure.stoppedProcess`). Stopping also preserves
-indistinguishability (`ProbabilityTheory.Indistinguishable.stoppedProcess`). Under a finite
-measure, truncating an almost-everywhere measurable `WithTop ℝ≥0`-valued time at a deterministic
-bound `T : ℝ≥0` yields an integrable finite approximation
-(`MeasureTheory.integrable_untopA_const_min`). For a real sequence adapted to a discrete filtration,
-the event that its partial sums up to time `j` are at most a `𝒢 j`-measurable threshold lies in
-`𝒢 j` (`TauCeti.MeasureTheory.measurableSet_sum_range_le`), so stopping before these partial sums
+Simultaneous almost-surely diverging random times eventually leave every deterministic time below
+the stopping horizon ({forward}`MeasureTheory.ae_eventuallyEq_stoppedProcess`). Simultaneous
+almost-sure nonnegativity controls random-time evaluations, including stopped processes restricted
+by an indicator ({forward}`MeasureTheory.ae_nonneg_stoppedProcess_indicator`). Pathwise set
+membership up to the random time also passes to the stopped process, and, under a finite measure,
+almost-sure agreements with almost-everywhere strongly measurable stage variables along random times
+diverging to $`\top` converge in measure to the unstopped slice
+({forward}`MeasureTheory.tendstoInMeasure_of_stoppedProcess_ae_eq`). Under a finite measure,
+stopping a sequence that converges in measure at a null measurable random time $`\tau` with values
+in {lean}`WithTop ℕ` gives a sequence converging in measure to the limit where $`\tau = \top` and to
+the stopped value elsewhere ({forward}`MeasureTheory.TendstoInMeasure.stoppedProcess`). Stopping
+also preserves indistinguishability ({forward}`ProbabilityTheory.Indistinguishable.stoppedProcess`).
+Under a finite measure, truncating an almost-everywhere measurable
+$`\operatorname{WithTop}(\mathbb{R}_{\ge 0})`-valued time at a deterministic bound
+$`T : \mathbb{R}\ge0` yields an integrable finite approximation
+({forward}`MeasureTheory.integrable_untopA_const_min`). For a real sequence adapted to a discrete
+filtration, the event that its partial sums up to time $`j` are at most a
+$`\mathcal{G} j`-measurable threshold lies in $`\mathcal{G} j`
+({forward}`TauCeti.MeasureTheory.measurableSet_sum_range_le`), so stopping before these partial sums
 first exceed the threshold is predictable.
 -/
 
@@ -73,7 +79,7 @@ theorem mono_filtration {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
     (hτ : IsStoppingTime ℱ τ) (h : ℱ ≤ 𝒢) : IsStoppingTime 𝒢 τ :=
   fun t => h t _ (hτ.measurableSet_le t)
 
-/-- The stopping σ-algebra of the identically infinite stopping time is `⨆ t, ℱ t`. -/
+/-- The stopping σ-algebra of the identically infinite stopping time is {lean}`⨆ t, ℱ t`. -/
 @[simp]
 theorem measurableSpace_top {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
     (ℱ : Filtration ι mΩ) :
@@ -96,9 +102,9 @@ theorem piecewise {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
   rw [heq]
   exact (((hτ.measurableSet s).mp hsτ).2 t).union (((hη.measurableSet sᶜ).mp hsη.compl).2 t)
 
-/-- Restricting a stopping time `τ` to an event known at `τ` (setting it to `⊤` on the complement)
-produces a stopping time; this is the restriction `τ_A` of `τ` to `A` (Dellacherie–Meyer,
-Chapter IV). -/
+/-- Restricting a stopping time {lean}`τ` to an event known at {lean}`τ` (setting it to $`\top` on
+the complement) produces a stopping time; this is the restriction $`\tau_A` of {lean}`τ` to $`A`
+(Dellacherie–Meyer, Chapter IV). -/
 theorem piecewise_top {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ι mΩ} {τ : Ω → WithTop ι} {s : Set Ω} [DecidablePred (· ∈ s)]
     (hτ : IsStoppingTime ℱ τ) (hs : MeasurableSet[hτ.measurableSpace] s) :
@@ -106,22 +112,22 @@ theorem piecewise_top {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
   hτ.piecewise (isStoppingTime_top ℱ) hs
     (hτ.measurableSpace_mono (isStoppingTime_top ℱ) (fun _ ↦ le_top) s hs)
 
-/-- For a stopping time with values in `WithTop ℕ`, the event `{τ = t}` is known at time `t`,
-with `t` cast to `WithTop ℕ` as a natural number. -/
+/-- For a stopping time with values in {lean}`WithTop ℕ`, the event $`\{\tau = t\}` is known at time
+{lean}`t`, with {lean}`t` cast to {lean}`WithTop ℕ` as a natural number. -/
 theorem measurableSet_eq_natCast {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℕ mΩ}
     {τ : Ω → WithTop ℕ} (hτ : IsStoppingTime ℱ τ) (t : ℕ) :
     MeasurableSet[ℱ t] {ω | τ ω = t} := by
   simpa only [Nat.cast_withTop] using hτ.measurableSet_eq t
 
-/-- For a stopping time with values in `WithTop ℕ`, the event `{τ ≤ t}` is known at time `t`,
-with `t` cast to `WithTop ℕ` as a natural number. -/
+/-- For a stopping time with values in {lean}`WithTop ℕ`, the event $`\{\tau \le t\}` is known at
+time {lean}`t`, with {lean}`t` cast to {lean}`WithTop ℕ` as a natural number. -/
 theorem measurableSet_le_natCast {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℕ mΩ}
     {τ : Ω → WithTop ℕ} (hτ : IsStoppingTime ℱ τ) (t : ℕ) :
     MeasurableSet[ℱ t] {ω | τ ω ≤ t} := by
   simpa only [Nat.cast_withTop] using hτ.measurableSet_le t
 
-/-- Under a probability measure, the probability that a stopping time with values in `WithTop ℕ`
-has not occurred by time `t` is one minus the probability that it has. -/
+/-- Under a probability measure, the probability that a stopping time with values in
+{lean}`WithTop ℕ` has not occurred by time {lean}`t` is one minus the probability that it has. -/
 theorem measureReal_setOf_lt_eq_one_sub {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ℕ mΩ} {τ : Ω → WithTop ℕ} {μ : Measure Ω} [IsProbabilityMeasure μ]
     (hτ : IsStoppingTime ℱ τ) (t : ℕ) :
@@ -131,8 +137,8 @@ theorem measureReal_setOf_lt_eq_one_sub {Ω : Type*} {mΩ : MeasurableSpace Ω}
   ext ω
   simp [not_le]
 
-/-- If the σ-algebra of a filtration at time `i` is trivial, a stopping time is either at most `i`
-at every outcome or at no outcome. -/
+/-- If the σ-algebra of a filtration at time {lean}`i` is trivial, a stopping time is either at most
+{lean}`i` at every outcome or at no outcome. -/
 theorem forall_le_or_forall_not_le_of_eq_bot {ι Ω : Type*} [Preorder ι] {mΩ : MeasurableSpace Ω}
     {ℱ : Filtration ι mΩ} {τ : Ω → WithTop ι} (hτ : IsStoppingTime ℱ τ) {i : ι}
     (hi : ℱ i = ⊥) : (∀ ω, τ ω ≤ i) ∨ ∀ ω, ¬τ ω ≤ i := by
@@ -199,8 +205,8 @@ theorem ContinuousWithinAt.stoppedProcess {ι Ω E : Type*} [LinearOrder ι] [No
 
 /-- Stopping preserves the càdlàg property of a path globally, without any measurability or
 stopping-time assumption on the random time. At an infinite time the path is unchanged, and at a
-finite time `u` it freezes at `X u ω` on `[u, ∞)` while retaining the existence of left limits
-everywhere. -/
+finite time $`u` it freezes at $`X u \omega` on $`[u, \infty)` while retaining the existence of left
+limits everywhere. -/
 theorem IsCadlag.stoppedProcess {ι Ω E : Type*} [LinearOrder ι] [Nonempty ι]
     [TopologicalSpace ι] [OrderClosedTopology ι] [TopologicalSpace E]
     {X : ι → Ω → E} {τ : Ω → WithTop ι} {ω : Ω}
@@ -239,8 +245,8 @@ theorem stoppedProcess_indicator_pos_apply {ι Ω E : Type*} [LinearOrder ι] [O
   rw [stoppedProcess_indicator_comm]
   simp only [Set.indicator_apply, Set.mem_ofPred_eq, stoppedProcess]
 
-/-- Stopping the `{⊥ < τ}`-indicator restriction of a process agrees with stopping the process
-itself when `τ` is everywhere strictly positive. -/
+/-- Stopping the $`\{\bot < \tau\}`-indicator restriction of a process agrees with stopping the
+process itself when {lean}`τ` is everywhere strictly positive. -/
 theorem stoppedProcess_indicator_pos {ι Ω E : Type*} [LinearOrder ι] [OrderBot ι]
     [Zero E] (X : ι → Ω → E) {τ : Ω → WithTop ι} (hτ : ∀ ω, (⊥ : WithTop ι) < τ ω) :
     stoppedProcess (fun t ↦ {ω | (⊥ : WithTop ι) < τ ω}.indicator (X t)) τ =
@@ -254,7 +260,7 @@ theorem stoppedProcess_apply {ι Ω E : Type*} [LinearOrder ι] [Nonempty ι]
     (u : ι → Ω → E) (τ : Ω → WithTop ι) (i : ι) (ω : Ω) :
     stoppedProcess u τ i ω = u (min (i : WithTop ι) (τ ω)).untopA ω := rfl
 
-/-- Two processes that agree on a path up to the random time `τ ω` have equal stopped values
+/-- Two processes that agree on a path up to the random time {lean}`τ ω` have equal stopped values
 on that path. -/
 theorem stoppedProcess_congr {ι Ω E : Type*} [LinearOrder ι] [Nonempty ι]
     {X Y : ι → Ω → E} {τ : Ω → WithTop ι} {t : ι} {ω : Ω}
@@ -281,8 +287,9 @@ theorem stoppedProcess_zero {ι Ω E : Type*} [LinearOrder ι] [Zero ι] [IsBotZ
   let := IsBotZeroClass.toOrderBot ι
   exact stoppedProcess_bot u τ
 
-/-- The increment of a stopped process from `i` to `Order.succ i` is the increment of the process
-on the event `{i < τ}` that the process has not stopped by time `i`, and zero elsewhere. -/
+/-- The increment of a stopped process from {lean}`i` to {lean}`Order.succ i` is the increment of
+the process on the event $`\{i < \tau\}` that the process has not stopped by time {lean}`i`, and
+zero elsewhere. -/
 theorem stoppedProcess_succ_sub_stoppedProcess {ι Ω β : Type*} [LinearOrder ι] [SuccOrder ι]
     [Nonempty ι] [AddGroup β] (u : ι → Ω → β) (τ : Ω → WithTop ι) (i : ι) :
     stoppedProcess u τ (Order.succ i) - stoppedProcess u τ i =
@@ -295,16 +302,17 @@ theorem stoppedProcess_succ_sub_stoppedProcess {ι Ω β : Type*} [LinearOrder �
     · simp [stoppedProcess, hτ, hik, hik.le, Order.succ_le_of_lt hik]
     · simp [stoppedProcess, hτ, hki.not_gt, hki, hki.trans (Order.le_succ i)]
 
-/-- The decrease of a stopped process from `i` to `Order.succ i` is the decrease of the process
-on the event `{i < τ}` and zero elsewhere. -/
+/-- The decrease of a stopped process from {lean}`i` to {lean}`Order.succ i` is the decrease of the
+process on the event $`\{i < \tau\}` and zero elsewhere. -/
 theorem stoppedProcess_sub_stoppedProcess_succ {ι Ω β : Type*} [LinearOrder ι] [SuccOrder ι]
     [Nonempty ι] [AddGroup β] (u : ι → Ω → β) (τ : Ω → WithTop ι) (i : ι) :
     stoppedProcess u τ i - stoppedProcess u τ (Order.succ i) =
       {ω | (i : WithTop ι) < τ ω}.indicator (u i - u (Order.succ i)) := by
   rw [← neg_sub, stoppedProcess_succ_sub_stoppedProcess u τ i, ← Set.indicator_neg', neg_sub]
 
-/-- The increment of a started process `u - u^τ` from `i` to `Order.succ i` is the increment of the
-process on the event `{τ ≤ i}` that the process has stopped by time `i`, and zero elsewhere. -/
+/-- The increment of a started process $`u - u^{\tau}` from {lean}`i` to {lean}`Order.succ i` is the
+increment of the process on the event $`\{\tau \le i\}` that the process has stopped by time
+{lean}`i`, and zero elsewhere. -/
 theorem sub_stoppedProcess_succ_sub_sub_stoppedProcess {ι Ω β : Type*} [LinearOrder ι]
     [SuccOrder ι] [Nonempty ι] [AddCommGroup β] (u : ι → Ω → β) (τ : Ω → WithTop ι) (i : ι) :
     (u (Order.succ i) - stoppedProcess u τ (Order.succ i)) - (u i - stoppedProcess u τ i) =
@@ -330,8 +338,9 @@ theorem ae_nonneg_stoppedProcess_indicator
   · rw [stoppedProcess_eq_of_ge (le_of_not_ge ht)]
     exact Set.indicator_apply_nonneg (fun _ ↦ hω _)
 
-/-- If random times `τ` diverge almost surely to `⊤` along a filter `l`, then at any fixed time
-`t` the stopped process `stoppedProcess X (τ k) t` eventually agrees with `X t` almost surely. -/
+/-- If random times {lean}`τ` diverge almost surely to $`\top` along a filter {lean}`l`, then at any
+fixed time {lean}`t` the stopped process $`\operatorname{stoppedProcess}(X, \tau(k), t)` eventually
+agrees with {lean}`X t` almost surely. -/
 theorem ae_eventuallyEq_stoppedProcess {ι α Ω E : Type*} [LinearOrder ι] [Nonempty ι]
     [TopologicalSpace ι] [OrderTopology ι] [MeasurableSpace Ω] {P : Measure Ω}
     {l : Filter α} (X : ι → Ω → E) {τ : α → Ω → WithTop ι} (t : ι)
@@ -340,10 +349,11 @@ theorem ae_eventuallyEq_stoppedProcess {ι α Ω E : Type*} [LinearOrder ι] [No
   hτ_top.mono fun _ hω ↦ ((WithTop.tendsto_nhds_top_iff _).mp hω t).mono fun _ hk ↦
     stoppedProcess_eq_of_le hk.le
 
-/-- If random times `τ k` diverge almost surely to `⊤` and each stopped slice
-`stoppedProcess X (τ k) t` agrees almost everywhere with an `AEStronglyMeasurable` variable `U k`,
-then `U k` converges to `X t` in `P`-measure on a finite measure space. No measurability or
-stopping-time assumption on `X` or `τ k` is needed. -/
+/-- If random times $`\tau k` diverge almost surely to $`\top` and each stopped slice
+$`\operatorname{stoppedProcess}(X, \tau(k), t)` agrees almost everywhere with an
+{name}`AEStronglyMeasurable` variable $`U(k)`, then $`U(k)` converges to {lean}`X t` in
+{lean}`P`-measure on a finite measure space. No measurability or stopping-time assumption on
+{lean}`X` or $`\tau k` is needed. -/
 theorem tendstoInMeasure_of_stoppedProcess_ae_eq {ι Ω E : Type*} [LinearOrder ι] [Nonempty ι]
     [TopologicalSpace ι] [OrderTopology ι] [PseudoEMetricSpace E]
     [MeasurableSpace Ω] {P : Measure Ω} [IsFiniteMeasure P]
@@ -356,10 +366,10 @@ theorem tendstoInMeasure_of_stoppedProcess_ae_eq {ι Ω E : Type*} [LinearOrder 
     ((ae_eventuallyEq_stoppedProcess X t hτ_top).mono fun _ hω ↦
       tendsto_const_nhds.congr' (hω.mono fun _ hk ↦ hk.symm))).congr_left hX_stop
 
-/-- **Stopping preserves convergence in measure.** On a finite measure space, let `u n` converge in
-measure to `v` and let `τ` be a null measurable random time valued in `WithTop ℕ`. Then the
-stopped process `u (min n τ)` converges in measure to the function equal to `v` where `τ = ⊤` and
-to the stopped value `u τ` where `τ` is finite. -/
+/-- *Stopping preserves convergence in measure.* On a finite measure space, let $`u(n)` converge in
+measure to {lean}`v` and let {lean}`τ` be a null measurable random time valued in {lean}`WithTop ℕ`.
+Then the stopped process $`u(\min(n, \tau))` converges in measure to the function equal to {lean}`v`
+where $`\tau = \top` and to the stopped value $`u \tau` where {lean}`τ` is finite. -/
 theorem TendstoInMeasure.stoppedProcess {Ω E : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω}
     [IsFiniteMeasure μ] [PseudoEMetricSpace E] {τ : Ω → WithTop ℕ} {u : ℕ → Ω → E} {v : Ω → E}
     (h : TendstoInMeasure μ u atTop v) (hτ : NullMeasurable τ μ) :
@@ -395,8 +405,9 @@ theorem TendstoInMeasure.stoppedProcess {Ω E : Type*} {mΩ : MeasurableSpace Ω
 
 open scoped NNReal
 
-/-- For any almost everywhere measurable `WithTop ℝ≥0`-valued function and deterministic horizon
-`T`, the truncated value `(min T (τ ω)).untopA` is integrable under any finite measure. -/
+/-- For any almost everywhere measurable {lean}`WithTop ℝ≥0`-valued function and deterministic
+horizon {lean}`T`, the truncated value {lean}`fun ω ↦ (min (T : WithTop ℝ≥0) (τ ω)).untopA` is
+integrable under any finite measure. -/
 theorem integrable_untopA_const_min {Ω : Type*} {_ : MeasurableSpace Ω} {P : Measure Ω}
     [IsFiniteMeasure P] {τ : Ω → WithTop ℝ≥0} (hτ : AEMeasurable τ P) (T : ℝ≥0) :
     Integrable (fun ω ↦ ((min (T : WithTop ℝ≥0) (τ ω)).untopA : ℝ)) P :=
@@ -414,10 +425,12 @@ namespace TauCeti.MeasureTheory
 
 open _root_.MeasureTheory Finset
 
-/-- For a real sequence `p` strongly adapted to a filtration `𝒢` indexed by `ℕ` and a
-`𝒢 j`-measurable `δ`, the event `{∑_{i ≤ j} p i ≤ δ}` lies in `𝒢 j`. For a threshold `δ` known at
-time `0`, the decision to keep the term `p j` in the sum stopped before its partial sums first
-exceed `δ` is thus known at time `j`. -/
+/-- For a real sequence {lean}`p` strongly adapted to a filtration {lean}`𝒢` indexed by
+$`\mathbb{N}` and a {lean}`𝒢 j`-measurable {lean}`δ`, the event
+$`\{\sum_{i \le j} p(i) \le \delta\}` lies in {lean}`𝒢 j`. For a threshold {lean}`δ` known at time
+$`0`, the decision to keep the term {lean}`p j` in the sum stopped before its partial sums first
+exceed {lean}`δ` is thus known at time {lean}`j`.
+-/
 theorem measurableSet_sum_range_le {Ω : Type*} {m₀ : MeasurableSpace Ω} {𝒢 : Filtration ℕ m₀}
     {p : ℕ → Ω → ℝ} (hp : StronglyAdapted 𝒢 p) {δ : Ω → ℝ} {j : ℕ}
     (hδ : StronglyMeasurable[𝒢 j] δ) :

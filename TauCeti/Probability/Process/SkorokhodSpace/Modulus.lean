@@ -10,41 +10,47 @@ public import TauCeti.Topology.Order.Cadlag.Modulus
 
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.Probability.Process.SkorokhodSpace.LogConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The càdlàg modulus along J1 convergence
 
-Write `w'(x, δ, T)` for `TauCeti.cadlagModulus x δ T`, the càdlàg modulus of Ethier and
-Kurtz. If `x i → y` in the J1 topology along a filter and `0 < T < T'`, every strict upper
-bound of `w'(y, δ, T')` is eventually a strict upper bound of `w'(x i, δ, T)`; hence
-`limsup w'(x i, δ, T) ≤ w'(y, δ, T')`. At a fixed horizon (`T = T'`) this fails.
-With `l = 𝓝 y`, the eventual form says that `{z | w'(z, δ, T) < c}` is a neighbourhood of `y`
-whenever `w'(y, δ, T') < c`. Together with the left-continuity of `w'` in `T`
-(`TauCeti.tendsto_cadlagModulus_nhdsLT`) this makes `x ↦ w'(x, δ, T)` Borel measurable, which
-is what lets the tightness criteria for laws on the Skorokhod space speak of the probability
-that `w'` is large.
+Write $`w'(x, \delta, T)` for {name}`TauCeti.cadlagModulus` applied to $`x`, $`\delta` and $`T`, the
+càdlàg modulus of Ethier and Kurtz.
+If $`x i \to y` in the J1 topology along a filter and $`0 < T < T'`, every strict upper bound of
+$`w'(y, \delta, T')` is eventually a strict upper bound of $`w'(x i, \delta, T)`; hence
+$`\limsup w'(x i, \delta, T) \le w'(y, \delta, T')`. At a fixed horizon ($`T = T'`) this fails. With
+$`l = \mathcal{N} y`, the eventual form says that $`\{z \mid w'(z, \delta, T) < c\}` is a
+neighbourhood of $`y` whenever $`w'(y, \delta, T') < c`. Together with the left-continuity of $`w'`
+in $`T` ({name}`TauCeti.tendsto_cadlagModulus_nhdsLT`) this makes $`x \mapsto w'(x, \delta, T)`
+Borel measurable, which is what lets the tightness criteria for laws on the Skorokhod space speak of
+the probability that $`w'` is large.
 
 ## Main declarations
 
-* `Filter.Tendsto.eventually_cadlagModulus_lt`: the eventual strict-bound form.
-* `Filter.Tendsto.limsup_cadlagModulus_le`: the limsup form on a longer horizon.
-* `TauCeti.Cadlag.measurable_cadlagModulus`: for all `δ` and `T`, `x ↦ w'(x, δ, T)` is Borel
-  measurable on the J1 space, for every pseudo-emetric space of values.
+* {forward}`Filter.Tendsto.eventually_cadlagModulus_lt`: the eventual strict-bound form.
+* {forward}`Filter.Tendsto.limsup_cadlagModulus_le`: the limsup form on a longer horizon.
+* {forward}`TauCeti.Cadlag.measurable_cadlagModulus`: for all $`\delta` and $`T`,
+  $`x \mapsto w'(x, \delta, T)` is Borel measurable on the J1 space, for every pseudo-emetric space
+  of values.
 
-Taking `T' = T + ε` gives Ethier and Kurtz's form
-`limsup w'(x i, δ, T) ≤ w'(y, δ, T + ε)` for every `ε > 0`.
+Taking $`T' = T + \varepsilon` gives Ethier and Kurtz's form
+$`\limsup w'(x i, \delta, T) \le w'(y, \delta, T + \varepsilon)` for every $`\varepsilon > 0`.
 
 ## Implementation notes
 
 Measurability follows Ethier and Kurtz's remark that it comes from the limsup form and the
-monotonicity of `w'` in `T`. The right limit `⨅ r > S, w'(x, δ, r)` is upper semicontinuous in `x`
-by the eventual form, hence Borel. For `T > 0`, `w'(x, δ, T)` is the supremum of these right limits
-over `S` in a countable dense subset of `(0, T)`: each is at most `w'(x, δ, T)` and at least
-`w'(x, δ, S)`, and `w'(x, δ, S) → w'(x, δ, T)` as `S ↑ T` by left-continuity.
+monotonicity of $`w'` in $`T`. The right limit $`\inf_{r > S} w'(x, \delta, r)` is upper
+semicontinuous in $`x` by the eventual form, hence Borel. For $`T > 0`, $`w'(x, \delta, T)` is the
+supremum of these right limits over $`S` in a countable dense subset of $`(0, T)`: each is at most
+$`w'(x, \delta, T)` and at least $`w'(x, \delta, S)`, and $`w'(x, \delta, S) \to w'(x, \delta, T)`
+as $`S \uparrow T` by left-continuity.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, (6.3), p. 122, and Lemma 6.2(b)–(c), p. 123.
 -/
 
@@ -58,8 +64,9 @@ namespace TauCeti.Cadlag
 variable {E ι : Type*} [PseudoEMetricSpace E] {l : Filter ι} {x : ι → Cadlag E} {y : Cadlag E}
   {δ T T' : ℝ≥0}
 
-/-- **The càdlàg modulus along J1 convergence**, eventual form: if `x i → y` in the J1 topology
-along `l`, `0 < T < T'` and `w'(y, δ, T') < c`, then eventually `w'(x i, δ, T) < c`. -/
+/-- *The càdlàg modulus along J1 convergence*, eventual form: if $`x i \to y` in the J1 topology
+along {lean}`l`, $`0 < T < T'` and $`w'(y, \delta, T') < c`, then eventually
+$`w'(x i, \delta, T) < c`. -/
 theorem _root_.Filter.Tendsto.eventually_cadlagModulus_lt (hx : Tendsto x l (𝓝 y)) (hT : 0 < T)
     (hTT' : T < T') {c : ℝ≥0∞} (hc : cadlagModulus y δ T' < c) :
     ∀ᶠ i in l, cadlagModulus (x i) δ T < c := by
@@ -112,16 +119,16 @@ theorem _root_.Filter.Tendsto.eventually_cadlagModulus_lt (hx : Tendsto x l (�
         (f := fun j (_ : j < n) ↦ ediam (y '' Ico (p j) (p (j + 1)))) k hk le_rfl
   exact ((monotoneOn_cadlagModulus (x i) δ hT (hT.trans_le hTi) hTi).trans hbound).trans_lt hMi
 
-/-- **The càdlàg modulus along J1 convergence** (Ethier and Kurtz, Lemma 6.2(b), p. 123):
-if `x i → y` in the J1 topology along `l` and `0 < T < T'`, then
-`limsup w'(x i, δ, T) ≤ w'(y, δ, T')`. -/
+/-- *The càdlàg modulus along J1 convergence* (Ethier and Kurtz, Lemma 6.2(b), p. 123):
+if $`x i \to y` in the J1 topology along {lean}`l` and $`0 < T < T'`, then
+$`\limsup w'(x i, \delta, T) \le w'(y, \delta, T')`. -/
 theorem _root_.Filter.Tendsto.limsup_cadlagModulus_le (hx : Tendsto x l (𝓝 y)) (δ : ℝ≥0)
     (hT : 0 < T) (hTT' : T < T') :
     limsup (fun i ↦ cadlagModulus (x i) δ T) l ≤ cadlagModulus y δ T' :=
   (limsup_le_iff).2 fun _ hc ↦ hx.eventually_cadlagModulus_lt hT hTT' hc
 
-/-- The right limit `⨅ r > S, w'(x, δ, r)` of the modulus in the horizon is upper semicontinuous
-in the path. -/
+/-- The right limit $`\inf_{r > S} w'(x, \delta, r)` of the modulus in the horizon is upper
+semicontinuous in the path. -/
 private theorem upperSemicontinuous_iInf_cadlagModulus (δ S : ℝ≥0) :
     UpperSemicontinuous fun z : Cadlag E ↦ ⨅ r ∈ Ioi S, cadlagModulus z δ r := by
   intro z c hc
@@ -131,8 +138,8 @@ private theorem upperSemicontinuous_iInf_cadlagModulus (δ S : ℝ≥0) :
     with w hw
   exact (iInf₂_le r' hSr').trans_lt hw
 
-/-- **The càdlàg modulus is Borel** (Ethier and Kurtz, Lemma 6.2(c), p. 123): for all `δ` and
-`T`, `x ↦ w'(x, δ, T)` is Borel measurable on the J1 space of càdlàg paths. -/
+/-- *The càdlàg modulus is Borel* (Ethier and Kurtz, Lemma 6.2(c), p. 123): for all {lean}`δ` and
+{lean}`T`, $`x \mapsto w'(x, \delta, T)` is Borel measurable on the J1 space of càdlàg paths. -/
 theorem measurable_cadlagModulus (δ T : ℝ≥0) :
     Measurable fun x : Cadlag E ↦ cadlagModulus x δ T := by
   rcases eq_zero_or_pos T with rfl | hT

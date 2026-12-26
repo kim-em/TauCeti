@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Process.BlockAverage.Measurable
 public import TauCeti.Probability.Process.Tail.Basic
 
+set_option doc.verso true
+
 /-!
 # Future measurability of block averages
 
@@ -28,8 +30,9 @@ namespace TauCeti.Probability
 variable {Ω α E : Type*} [MeasurableSpace α] [AddCommMonoid E] [Module ℚ≥0 E]
   [MeasurableSpace E] [MeasurableAdd₂ E] [MeasurableConstSMul ℚ≥0 E]
 
-/-- A measurable observable averaged over indices at least `r` is `tailFamily X r`-measurable.
-The selection may repeat coordinates or be empty; no ambient measurability of `X` is needed. -/
+/-- A measurable observable averaged over indices at least {lean}`r` is
+{lean}`tailFamily X r`-measurable. The selection may repeat coordinates or be empty; no ambient
+measurability of {lean}`X` is needed. -/
 theorem measurable_tailFamily_blockAverage {X : ℕ → Ω → α} {f : α → E}
     (hf : Measurable f) {r n : ℕ} {k : Fin n → ℕ} (hk : ∀ j, r ≤ k j) :
     Measurable[tailFamily X r] (blockAverage (fun i ω => f (X i ω)) k) :=

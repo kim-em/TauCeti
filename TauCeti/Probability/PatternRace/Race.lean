@@ -17,53 +17,60 @@ set_option doc.verso true
 /-!
 # The race between patterns and its fair-game identity
 
-Letters `X 0, X 1, …` are drawn independently with law `μ` (`IsIIDLetters P X μ`), and the
-word seen after `n` draws, started from a history `h`, is
-`observed h X ω n = h ++ [X 0 ω, …, X (n - 1) ω]`. For a family of patterns `A : ι → List α`,
-the race ends at the first `n ≥ 1` for which some `A i` is a suffix of the word seen;
-`raceTime A h X ω : ℕ∞` is that time, and `⊤` if no pattern ever occurs.
+Letters $`X(0), X(1), \ldots` are drawn independently with law $`\mu`
+({forward}`TauCeti.Probability.PatternRace.IsIIDLetters`), and the word seen after $`n` draws,
+started from a history $`h`, is
+$`\operatorname{observed}(h, X, \omega, n) = h \mathbin{+\!\!+} [X(0, \omega), \ldots, X(n - 1, \omega)]`.
+For a family of patterns $`A : \iota \to \operatorname{List}(\alpha)`, the race ends at the first
+$`n \geq 1` for which some $`A(i)` is a suffix of the word seen;
+{forward_lean (ns := TauCeti.Probability.PatternRace)}`(raceTime A h X ω : ℕ∞)` is that time, and
+{lean}`(⊤ : ℕ∞)` if no pattern ever occurs.
 
-The fair-game identity concerns a countable family of patterns and one pattern `A j` whose
-letters have positive probability under `μ` and which is not a suffix of the history `h`. It says
-that the gamblers betting at fair odds on the letters of `A j`, one gambler starting at each
-draw, play a fair game until the race ends: the mean money they hold at the race stopped at `n`,
-which is the correlation of the word seen with `A j`, equals their money `correlation μ h (A j)`
-at the start plus the mean number of draws, each of which costs the team one unit. For a finite
-family of patterns, none of which is a factor of another, letting `n → ∞` leads to Li's linear
-system for the winning probabilities and the mean length of the race; that application is not
-part of this file.
+The fair-game identity concerns a countable family of patterns and one pattern $`A(j)` whose
+letters have positive probability under $`\mu` and which is not a suffix of the history $`h`. It
+says that the gamblers betting at fair odds on the letters of $`A(j)`, one gambler starting at
+each draw, play a fair game until the race ends: the mean money they hold at the race stopped at
+$`n`, which is the correlation of the word seen with $`A(j)`, equals their money
+$`\operatorname{correlation}(\mu, h, A(j))` at the start plus the mean number of draws, each of
+which costs the team one unit. For a finite family of patterns, none of which is a factor of
+another, letting $`n \to \infty` leads to Li's linear system for the winning probabilities and the
+mean length of the race; that application is not part of this file.
 
 The identity is proved directly from independence, without an optional stopping theorem: with
-`τ = raceTime A h X ω` and `o = observed h X ω`, the increment at draw `m` is
-`1_{m < τ} · (c(o(m+1), A j) - c(o(m), A j))`, and the new letter `X m` is independent of the
-event `{m < τ}` and of the word `o(m)` seen before it.
+{forward_lean (ns := TauCeti.Probability.PatternRace)}`τ = raceTime A h X ω` and
+{forward_lean (ns := TauCeti.Probability.PatternRace)}`o = observed h X ω`, the increment at draw
+$`m` is $`\mathbf{1}_{m < \tau} \cdot (c(o(m+1), A(j)) - c(o(m), A(j)))`, and the new letter
+$`X(m)` is independent of the event $`\{m < \tau\}` and of the word $`o(m)` seen before it.
 
 ## Main definitions
 
-* `TauCeti.Probability.PatternRace.IsIIDLetters`: the letters are measurable, independent and
-  each has law `μ`.
-* `TauCeti.Probability.PatternRace.observed`: the word seen after `n` draws.
-* `TauCeti.Probability.PatternRace.raceTime`: the length of the race between the patterns.
+* {forward}`TauCeti.Probability.PatternRace.IsIIDLetters`: the letters are measurable,
+  independent and each has law $`\mu`.
+* {forward}`TauCeti.Probability.PatternRace.observed`: the word seen after $`n` draws.
+* {forward}`TauCeti.Probability.PatternRace.raceTime`: the length of the race between the
+  patterns.
 
 ## Main statements
 
-* `TauCeti.Probability.PatternRace.lt_raceTime_iff`: the race lasts more than `m` draws iff no
-  pattern is a suffix of the word seen after `n` draws for any `1 ≤ n ≤ m`.
-* `TauCeti.Probability.PatternRace.exists_isSuffix_observed_raceTime`: a race that ends is won by
-  some pattern at the time it ends.
-* `TauCeti.Probability.PatternRace.measurableSet_lt_raceTime`: for a countable family, the
-  events `{m < raceTime}` are measurable.
-* `TauCeti.Probability.PatternRace.integral_correlation_stopped`: the fair-game identity
-  `E[c(o(min τ n), A j)] = c(h, A j) + E[min τ n]`, for a countable family and a pattern `A j`
-  whose letters have positive probability and which is not a suffix of `h`.
+* {forward}`TauCeti.Probability.PatternRace.lt_raceTime_iff`: the race lasts more than $`m` draws
+  iff no pattern is a suffix of the word seen after $`n` draws for any $`1 \leq n \leq m`.
+* {forward}`TauCeti.Probability.PatternRace.exists_isSuffix_observed_raceTime`: a race that ends
+  is won by some pattern at the time it ends.
+* {forward}`TauCeti.Probability.PatternRace.measurableSet_lt_raceTime`: for a countable family,
+  the events $`\{m < \operatorname{raceTime}\}` are measurable.
+* {forward}`TauCeti.Probability.PatternRace.integral_correlation_stopped`: the fair-game identity
+  $`\mathbb{E}[c(o(\min(\tau, n)), A(j))] = c(h, A(j)) + \mathbb{E}[\min(\tau, n)]`, for a
+  countable family and a pattern $`A(j)` whose letters have positive probability and which is not
+  a suffix of $`h`.
 
 ## References
 
 * D. H. Kang, *A martingale approach to the study of occurrence of sequence patterns in repeated
   experiments*, notes for MATH 833, University of Wisconsin-Madison, Fall 2012,
-  [DaeHanKang.pdf](https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf), Lemma 2.4 and its
-  proof sketch; a presentation of S.-Y. R. Li, *A martingale approach to the study of
-  occurrence of sequence patterns in repeated experiments*, Ann. Probab. 8 (1980), 1171-1176.
+  [DaeHanKang.pdf](https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf),
+  Lemma 2.4 and its proof sketch; a presentation of S.-Y. R. Li, *A martingale approach to the
+  study of occurrence of sequence patterns in repeated experiments*, Ann. Probab. 8 (1980),
+  1171-1176.
 -/
 
 public section

@@ -10,68 +10,74 @@ public import TauCeti.QuantumGroups.HalfAlgebra.SkewDerivative
 
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.Algebra.Star.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bilinear form on the free algebra and its radical
 
-Let `T = R⟨θᵢ : i ∈ I⟩` and `χ : I → I → R` be as in
-`TauCeti.QuantumGroups.HalfAlgebra.SkewDerivative`. Lusztig's bilinear form on `T` is the
-bilinear form `B` determined by `B(1, z) = ε(z)`, the constant term of `z`, and
+Let $`T = R\langle\theta_i : i \in I\rangle` and $`\chi : I \to I \to R` be as in
+{module}`TauCeti.QuantumGroups.HalfAlgebra.SkewDerivative`. Lusztig's bilinear form on $`T` is the
+bilinear form $`B` determined by $`B(1, z) = \varepsilon(z)`, the constant term of $`z`, and
 
-`B(θᵢ y, z) = B(y, Lᵢ z)`,
+$`B(\theta_i y, z) = B(y, L_i z)`,
 
-so that `B(θᵢ₁ ⋯ θᵢₙ, z) = ε(Lᵢₙ ⋯ Lᵢ₁ z)`. It has `B(θᵢ, θⱼ) = δᵢⱼ`, and when `χ` is symmetric it
-is symmetric and also satisfies `B(y θᵢ, z) = B(y, Rᵢ z)`. Lusztig normalizes the generators
-differently, with `B(θᵢ, θᵢ) = (1 - vᵢ⁻²)⁻¹`. The positive part `f` of the quantized enveloping
-algebra attached to a Cartan datum is the quotient of `T` by the radical `J` of `B`, for
-`χ(αᵢ, αⱼ) = q^(dᵢ aᵢⱼ)`.
+so that $`B(\theta_{i1} \cdots \theta_{in}, z) = \varepsilon(L_{in} \cdots L_{i1} z)`. It has
+$`B(\theta_i, \theta_j) = \delta_{ij}`, and when $`\chi` is symmetric it is symmetric and also
+satisfies $`B(y \theta_i, z) = B(y, R_i z)`. Lusztig normalizes the generators differently, with
+$`B(\theta_i, \theta_i) = (1 - v_i^{-2})^{-1}`. The positive part $`f` of the quantized enveloping
+algebra attached to a Cartan datum is the quotient of $`T` by the radical $`J` of $`B`, for
+$`\chi(\alpha_i, \alpha_j) = q^{d_i a_{ij}}`.
 
-This file constructs `B` and proves the properties of `J` that make `f = T / J` an algebra with
-skew derivatives, a torus action and word reversal: `J` is a left ideal stable under the skew
-derivatives `Rᵢ` and every diagonal scaling, and when `χ` is symmetric it is also a right ideal
-stable under the skew derivatives `Lᵢ` and word reversal. For symmetric `χ` over a commutative
-ring, it also proves that the common kernel of the `Lᵢ` modulo `J` consists of the scalars modulo
-`J`, the basic tool for showing that an element of `f` vanishes.
+This file constructs $`B` and proves the properties of $`J` that make $`f = T / J` an algebra with
+skew derivatives, a torus action and word reversal: $`J` is a left ideal stable under the skew
+derivatives $`R_i` and every diagonal scaling, and when $`\chi` is symmetric it is also a right
+ideal stable under the skew derivatives $`L_i` and word reversal. For symmetric $`\chi` over a
+commutative ring, it also proves that the common kernel of the $`L_i` modulo $`J` consists of the
+scalars modulo $`J`, the basic tool for showing that an element of $`f` vanishes.
 
 ## Main definitions
 
-* `TauCeti.freePairing χ`: the bilinear form `B` on the free algebra.
-* `TauCeti.halfRadical χ`: its (left) radical `J`.
+* `TauCeti.freePairing χ`: the bilinear form $`B` on the free algebra.
+* `TauCeti.halfRadical χ`: its (left) radical $`J`.
 
 ## Main results
 
-* `TauCeti.freePairing_ι_mul_left`, `TauCeti.freePairing_mul_ι_left`: `B(θᵢ y, z) = B(y, Lᵢ z)` and
-  `B(y θᵢ, z) = B(y, Rᵢ z)`, the second when `χ i j = χ j i` for all `j`.
-* `TauCeti.eq_freePairing_iff`: `B` is the unique bilinear form with `B(1, z) = ε(z)` and
-  `B(θᵢ y, z) = B(y, Lᵢ z)`.
-* `TauCeti.freePairing_ι_ι`: the generators are orthonormal.
-* `TauCeti.freePairing_freeRemove_left`: `B(Lᵢ x, y) = B(x, θᵢ y)` when `χ i j = χ j i` for all
-  `j`.
-* `TauCeti.isSymm_freePairing`: `B` is symmetric when `χ` is.
-* `TauCeti.freePairing_diagScale_left`: every diagonal scaling is self-adjoint for `B`.
-* `TauCeti.freePairing_star_star`: `B` is invariant under word reversal when `χ` is symmetric.
-* `TauCeti.freePairing_ι_pow_ι_pow`: in rank one,
-  `B(θᵢⁿ, θᵢⁿ) = ∏_(k < n) (1 + χ i i + ⋯ + χ i iᵏ)`.
-* `TauCeti.mul_mem_halfRadical_left`, `TauCeti.mul_mem_halfRadical_right`: `J` is a left
-  ideal, and a two-sided ideal when `χ` is symmetric.
-* `TauCeti.freeRemove_mem_halfRadical`, `TauCeti.freeRemoveRight_mem_halfRadical`,
-  `TauCeti.diagScale_mem_halfRadical`, `TauCeti.star_mem_halfRadical_iff`: stability of `J`,
-  under `Lᵢ` and word reversal only for symmetric `χ`.
-* `TauCeti.forall_freeRemove_mem_halfRadical_iff`: for symmetric `χ` over a commutative ring, all
-  `Lᵢ x` lie in `J` exactly when `x` is congruent modulo `J` to its constant term.
+* {forward}`TauCeti.freePairing_ι_mul_left`, {forward}`TauCeti.freePairing_mul_ι_left`:
+  $`B(\theta_i y, z) = B(y, L_i z)` and $`B(y \theta_i, z) = B(y, R_i z)`, the second when
+  $`\chi i j = \chi j i` for all $`j`.
+* {forward}`TauCeti.eq_freePairing_iff`: $`B` is the unique bilinear form with
+  $`B(1, z) = \varepsilon(z)` and $`B(\theta_i y, z) = B(y, L_i z)`.
+* {forward}`TauCeti.freePairing_ι_ι`: the generators are orthonormal.
+* {forward}`TauCeti.freePairing_freeRemove_left`: $`B(L_i x, y) = B(x, \theta_i y)` when
+  $`\chi i j = \chi j i` for all $`j`.
+* {forward}`TauCeti.isSymm_freePairing`: $`B` is symmetric when $`\chi` is.
+* {forward}`TauCeti.freePairing_diagScale_left`: every diagonal scaling is self-adjoint for $`B`.
+* {forward}`TauCeti.freePairing_star_star`: $`B` is invariant under word reversal when $`\chi` is
+  symmetric.
+* {forward}`TauCeti.freePairing_ι_pow_ι_pow`: in rank one,
+  $`B(\theta_i^n, \theta_i^n) = \prod_{k < n} (1 + \chi i i + \cdots + \chi i i^k)`.
+* {forward}`TauCeti.mul_mem_halfRadical_left`, {forward}`TauCeti.mul_mem_halfRadical_right`: $`J` is
+  a left ideal, and a two-sided ideal when $`\chi` is symmetric.
+* {forward}`TauCeti.freeRemove_mem_halfRadical`, {forward}`TauCeti.freeRemoveRight_mem_halfRadical`,
+  {forward}`TauCeti.diagScale_mem_halfRadical`, {forward}`TauCeti.star_mem_halfRadical_iff`:
+  stability of $`J`, under $`L_i` and word reversal only for symmetric $`\chi`.
+* {forward}`TauCeti.forall_freeRemove_mem_halfRadical_iff`: for symmetric $`\chi` over a commutative
+  ring, all $`L_i x` lie in $`J` exactly when $`x` is congruent modulo $`J` to its constant term.
 
 ## Implementation notes
 
-The form is defined through the algebra map `θᵢ ↦ Lᵢ` from `T` to the opposite of the
-endomorphism algebra of `T`, followed by the constant term, so linearity in both arguments and the
-recursion `B(θᵢ y, z) = B(y, Lᵢ z)` hold by construction. Symmetry is then proved from the
-adjunction `B(Lᵢ x, y) = B(x, θᵢ y)`, by induction on words.
+The form is defined through the algebra map $`\theta_i \mapsto L_i` from $`T` to the opposite of the
+endomorphism algebra of $`T`, followed by the constant term, so linearity in both arguments and the
+recursion $`B(\theta_i y, z) = B(y, L_i z)` hold by construction. Symmetry is then proved from the
+adjunction $`B(L_i x, y) = B(x, \theta_i y)`, by induction on words.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, American
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, American
   Mathematical Society, 1996, Chapter 6.
 -/
 
@@ -87,14 +93,14 @@ section CommSemiring
 
 variable {R I : Type*} [CommSemiring R] [DecidableEq I] (χ : I → I → R)
 
-/-- The algebra map `θᵢ ↦ Lᵢ` into the opposite of the endomorphism algebra: a word
-`θᵢ₁ ⋯ θᵢₙ` acts by `Lᵢₙ ∘ ⋯ ∘ Lᵢ₁`. -/
+/-- The algebra map $`\theta_i \mapsto L_i` into the opposite of the endomorphism algebra: a word
+$`\theta_{i1} \cdots \theta_{in}` acts by $`L_{in} \circ \cdots \circ L_{i1}`. -/
 private def removeAction : FreeAlgebra R I →ₐ[R] (Module.End R (FreeAlgebra R I))ᵐᵒᵖ :=
   lift R fun i => MulOpposite.op (freeRemove χ i).toLinearMap
 
 /-- Lusztig's bilinear form on the free algebra on the simple generators: the bilinear form with
-`B(1, z) = ε(z)` and `B(θᵢ y, z) = B(y, Lᵢ z)`, where `ε` is the constant term and `Lᵢ` the left
-skew derivative `TauCeti.freeRemove χ i`. -/
+$`B(1, z) = \varepsilon(z)` and $`B(\theta_i y, z) = B(y, L_i z)`, where $`\varepsilon` is the
+constant term and $`L_i` the left skew derivative `TauCeti.freeRemove χ i`. -/
 def freePairing : LinearMap.BilinForm R (FreeAlgebra R I) :=
   LinearMap.compRight R (algebraMapInv : FreeAlgebra R I →ₐ[R] R).toLinearMap ∘ₗ
     (MulOpposite.opLinearEquiv R).symm.toLinearMap ∘ₗ (removeAction χ).toLinearMap
@@ -117,7 +123,7 @@ theorem freePairing_algebraMap_left (r : R) (z : FreeAlgebra R I) :
     freePairing χ (algebraMap R (FreeAlgebra R I) r) z = r * algebraMapInv z := by
   simp [Algebra.algebraMap_eq_smul_one]
 
-/-- **The defining recursion of the form**: `B(θᵢ y, z) = B(y, Lᵢ z)`. -/
+/-- *The defining recursion of the form*: $`B(\theta_i y, z) = B(y, L_i z)`. -/
 @[simp]
 theorem freePairing_ι_mul_left (i : I) (y z : FreeAlgebra R I) :
     freePairing χ (ι R i * y) z = freePairing χ y (freeRemove χ i z) := by
@@ -136,8 +142,8 @@ theorem freePairing_one_right (x : FreeAlgebra R I) : freePairing χ x 1 = algeb
   | add a b ha hb => simp [ha, hb]
   | ι_mul i a _ => simp
 
-/-- **Uniqueness of the form**: `freePairing χ` is the only bilinear form `B` with
-`B(1, z) = ε(z)` and `B(θᵢ y, z) = B(y, Lᵢ z)`. -/
+/-- *Uniqueness of the form*: {lean}`freePairing χ` is the only bilinear form {lean}`B` with
+$`B(1, z) = \varepsilon(z)` and $`B(\theta_i y, z) = B(y, L_i z)`. -/
 theorem eq_freePairing_iff {B : LinearMap.BilinForm R (FreeAlgebra R I)} :
     B = freePairing χ ↔
       (∀ z, B 1 z = algebraMapInv z) ∧ ∀ i y z, B (ι R i * y) z = B y (freeRemove χ i z) := by
@@ -148,7 +154,7 @@ theorem eq_freePairing_iff {B : LinearMap.BilinForm R (FreeAlgebra R I)} :
   | add a b ha hb => simp [ha, hb]
   | ι_mul i a ha => simp [ι_mul, ha]
 
-/-- The simple generators are orthonormal: `B(θᵢ, θⱼ) = δᵢⱼ`. -/
+/-- The simple generators are orthonormal: $`B(\theta_i, \theta_j) = \delta_{ij}`. -/
 theorem freePairing_ι_ι (i j : I) :
     freePairing χ (ι R i) (ι R j) = if i = j then 1 else 0 := by
   simp only [freePairing_ι_left, freeRemove_ι]
@@ -170,8 +176,8 @@ theorem freePairing_ι_mul_ι (i j : I) (a : FreeAlgebra R I) :
   rw [freePairing_ι_left, ← algebraMapInv_freeRemoveRight, freeRemoveRight_mul_ι]
   by_cases hij : i = j <;> simp [hij]
 
-/-- **Adjunction of the left skew derivative and left multiplication**:
-`B(Lᵢ x, y) = B(x, θᵢ y)`, when `χ i j = χ j i` for every `j`. -/
+/-- *Adjunction of the left skew derivative and left multiplication*:
+$`B(L_i x, y) = B(x, \theta_i y)`, when $`\chi i j = \chi j i` for every $`j`. -/
 theorem freePairing_freeRemove_left {i : I} (hχ : ∀ j, χ i j = χ j i) (x y : FreeAlgebra R I) :
     freePairing χ (freeRemove χ i x) y = freePairing χ x (ι R i * y) := by
   induction x using FreeAlgebra.induction_ι_mul generalizing y with
@@ -181,8 +187,8 @@ theorem freePairing_freeRemove_left {i : I} (hχ : ∀ j, χ i j = χ j i) (x y 
   | ι_mul j a ha =>
     simp [freeRemove_ι_mul, ← ha, hχ j, apply_ite, ite_apply, eq_comm (a := j)]
 
-/-- The operator by which a word acts in `removeAction` commutes with `Rᵢ` when `χ` is symmetric
-at `i`. -/
+/-- The operator by which a word acts in {name}`removeAction` commutes with $`R_i` when {lean}`χ` is
+symmetric at {lean}`i`. -/
 private theorem removeAction_freeRemoveRight {i : I} (hχ : ∀ j, χ i j = χ j i)
     (x z : FreeAlgebra R I) :
     (removeAction χ x).unop (freeRemoveRight χ i z) =
@@ -193,14 +199,14 @@ private theorem removeAction_freeRemoveRight {i : I} (hχ : ∀ j, χ i j = χ j
   | mul a b ha hb => simp [ha, hb]
   | add a b ha hb => simp [ha, hb]
 
-/-- **The recursion of the form on the right**: `B(y θᵢ, z) = B(y, Rᵢ z)`, when `χ i j = χ j i`
-for every `j`. -/
+/-- *The recursion of the form on the right*: $`B(y \theta_i, z) = B(y, R_i z)`, when
+$`\chi i j = \chi j i` for every $`j`. -/
 theorem freePairing_mul_ι_left {i : I} (hχ : ∀ j, χ i j = χ j i) (y z : FreeAlgebra R I) :
     freePairing χ (y * ι R i) z = freePairing χ y (freeRemoveRight χ i z) := by
   rw [freePairing_mul_left, freePairing_ι_left, freePairing_apply,
     removeAction_freeRemoveRight χ hχ, algebraMapInv_freeRemoveRight]
 
-/-- **The form is symmetric** when `χ` is. -/
+/-- *The form is symmetric* when {lean}`χ` is. -/
 theorem isSymm_freePairing (hχ : ∀ i j, χ i j = χ j i) : (freePairing χ).IsSymm := by
   refine ⟨fun x z => ?_⟩
   induction x using FreeAlgebra.induction_ι_mul generalizing z with
@@ -209,8 +215,9 @@ theorem isSymm_freePairing (hχ : ∀ i j, χ i j = χ j i) : (freePairing χ).I
   | add a b ha hb => simp [ha, hb]
   | ι_mul i a ha => rw [freePairing_ι_mul_left, ha, freePairing_freeRemove_left χ (hχ i)]
 
-/-- Every diagonal scaling is self-adjoint for the form: `B(c · x, z) = B(x, c · z)`. Both sides
-vanish unless `x` and `z` have the same multidegree `β`, where they are multiplied by `c^β`. -/
+/-- Every diagonal scaling is self-adjoint for the form: $`B(c \cdot x, z) = B(x, c \cdot z)`. Both
+sides vanish unless {lean}`x` and {lean}`z` have the same multidegree $`\beta`, where they are
+multiplied by $`c^{\beta}`. -/
 theorem freePairing_diagScale_left (c : I → R) (x z : FreeAlgebra R I) :
     freePairing χ (diagScale c x) z = freePairing χ x (diagScale c z) := by
   induction x using FreeAlgebra.induction_ι_mul generalizing z with
@@ -228,8 +235,8 @@ theorem freePairing_ι_diagScale (c : I → R) (i : I) (z : FreeAlgebra R I) :
   rw [← freePairing_diagScale_left, diagScale_ι, map_smul,
     LinearMap.smul_apply, smul_eq_mul]
 
-/-- **Adjunction of the right skew derivative and right multiplication**:
-`B(Rᵢ x, y) = B(x, y θᵢ)`. -/
+/-- *Adjunction of the right skew derivative and right multiplication*:
+$`B(R_i x, y) = B(x, y \theta_i)`. -/
 theorem freePairing_freeRemoveRight_left (i : I) (x y : FreeAlgebra R I) :
     freePairing χ (freeRemoveRight χ i x) y = freePairing χ x (y * ι R i) := by
   induction x using FreeAlgebra.induction_ι_mul generalizing y with
@@ -242,7 +249,7 @@ theorem freePairing_freeRemoveRight_left (i : I) (x y : FreeAlgebra R I) :
         add_comm]
     · simp [freeRemoveRight_mul, SigmaDerivation.leibniz, ha, h, h.symm]
 
-/-- The form is invariant under word reversal, when `χ` is symmetric. -/
+/-- The form is invariant under word reversal, when {lean}`χ` is symmetric. -/
 theorem freePairing_star_star (hχ : ∀ i j, χ i j = χ j i) (x z : FreeAlgebra R I) :
     freePairing χ (star x) (star z) = freePairing χ x z := by
   induction x using FreeAlgebra.induction_ι_mul generalizing z with
@@ -253,8 +260,9 @@ theorem freePairing_star_star (hχ : ∀ i j, χ i j = χ j i) (x z : FreeAlgebr
     rw [star_mul, star_ι, freePairing_mul_ι_left χ (hχ i), freeRemoveRight_eq_star, star_star,
       ha, freePairing_ι_mul_left]
 
-/-- In rank one, `B(θᵢⁿ, θᵢⁿ) = ∏_(k < n) (1 + χ i i + ⋯ + χ i iᵏ)`. For `χ i i = q²` this is
-`q^(n(n-1)/2) [n]_q!`, so the powers of `θᵢ` are not in the radical at a generic parameter. -/
+/-- In rank one, $`B(\theta_i^n, \theta_i^n) = \prod_{k < n} (1 + \chi i i + \cdots + \chi i i^k)`.
+For $`\chi i i = q^2` this is $`q^{n(n-1)/2} [n]_q!`, so the powers of $`\theta_i` are not in the
+radical at a generic parameter. -/
 theorem freePairing_ι_pow_ι_pow (i : I) (n : ℕ) :
     freePairing χ (ι R i ^ n) (ι R i ^ n) =
       ∏ k ∈ Finset.range n, ∑ m ∈ Finset.range (k + 1), χ i i ^ m := by
@@ -266,9 +274,9 @@ theorem freePairing_ι_pow_ι_pow (i : I) (n : ℕ) :
 
 /-! ### The radical -/
 
-/-- The radical `J` of the form: the elements `x` with `B(x, z) = 0` for every `z`. When `χ` is
-symmetric it is a two-sided ideal, and the positive part of the quantum group is the quotient of
-the free algebra by it. -/
+/-- The radical $`J` of the form: the elements $`x` with $`B(x, z) = 0` for every $`z`. When
+{lean}`χ` is symmetric it is a two-sided ideal, and the positive part of the quantum group is the
+quotient of the free algebra by it. -/
 def halfRadical : Submodule R (FreeAlgebra R I) :=
   LinearMap.ker (freePairing χ)
 
@@ -287,7 +295,7 @@ theorem algebraMapInv_eq_zero_of_mem_halfRadical {x : FreeAlgebra R I} (hx : x �
     algebraMapInv x = 0 := by
   simpa using (mem_halfRadical.mp hx) 1
 
-/-- For symmetric `χ`, the left radical of the form is also its right radical. -/
+/-- For symmetric {lean}`χ`, the left radical of the form is also its right radical. -/
 theorem mem_halfRadical_iff_right (hχ : ∀ i j, χ i j = χ j i) {x : FreeAlgebra R I} :
     x ∈ halfRadical χ ↔ ∀ z, freePairing χ z x = 0 := by
   simp [mem_halfRadical, (isSymm_freePairing χ hχ).eq _ x]
@@ -299,7 +307,7 @@ theorem mul_mem_halfRadical_left (x : FreeAlgebra R I) {y : FreeAlgebra R I}
   intro z
   rw [freePairing_mul_left, hy]
 
-/-- The radical is a right ideal, when `χ` is symmetric. -/
+/-- The radical is a right ideal, when {lean}`χ` is symmetric. -/
 theorem mul_mem_halfRadical_right (hχ : ∀ i j, χ i j = χ j i) {x : FreeAlgebra R I}
     (hx : x ∈ halfRadical χ) (y : FreeAlgebra R I) : x * y ∈ halfRadical χ := by
   induction y using FreeAlgebra.induction_ι_mul generalizing x with
@@ -313,15 +321,15 @@ theorem mul_mem_halfRadical_right (hχ : ∀ i j, χ i j = χ j i) {x : FreeAlge
     intro z
     rw [freePairing_mul_ι_left χ (hχ i), hx]
 
-/-- The radical is stable under the left skew derivative `Lᵢ`, when `χ i j = χ j i` for every
-`j`. -/
+/-- The radical is stable under the left skew derivative $`L_i`, when $`\chi i j = \chi j i` for
+every $`j`. -/
 theorem freeRemove_mem_halfRadical {i : I} (hχ : ∀ j, χ i j = χ j i) {x : FreeAlgebra R I}
     (hx : x ∈ halfRadical χ) : freeRemove χ i x ∈ halfRadical χ := by
   rw [mem_halfRadical] at hx ⊢
   intro z
   rw [freePairing_freeRemove_left χ hχ, hx]
 
-/-- The radical is stable under the right skew derivative `Rᵢ`. -/
+/-- The radical is stable under the right skew derivative $`R_i`. -/
 theorem freeRemoveRight_mem_halfRadical {i : I} {x : FreeAlgebra R I} (hx : x ∈ halfRadical χ) :
     freeRemoveRight χ i x ∈ halfRadical χ := by
   rw [mem_halfRadical] at hx ⊢
@@ -335,7 +343,7 @@ theorem diagScale_mem_halfRadical (c : I → R) {x : FreeAlgebra R I}
   intro z
   rw [freePairing_diagScale_left, hx]
 
-/-- The radical is stable under word reversal, when `χ` is symmetric. -/
+/-- The radical is stable under word reversal, when {lean}`χ` is symmetric. -/
 theorem star_mem_halfRadical_iff (hχ : ∀ i j, χ i j = χ j i) {x : FreeAlgebra R I} :
     star x ∈ halfRadical χ ↔ x ∈ halfRadical χ := by
   simp only [mem_halfRadical]
@@ -352,8 +360,8 @@ theorem lift_zero_eq_zero_of_mem_halfRadical {x : FreeAlgebra R I} (hx : x ∈ h
     FreeAlgebra.hom_ext (funext fun i => by simp)
   rw [h, AlgHom.comp_apply, algebraMapInv_eq_zero_of_mem_halfRadical hx, map_zero]
 
-/-- A family satisfying the relations of Lusztig's radical for a symmetric `χ` satisfies them in
-the opposite algebra. -/
+/-- A family satisfying the relations of Lusztig's radical for a symmetric {lean}`χ` satisfies them
+in the opposite algebra. -/
 theorem lift_op_eq_zero_of_mem_halfRadical (hχ : ∀ i j, χ i j = χ j i) {a : I → A}
     (ha : ∀ x ∈ halfRadical χ, lift R a x = 0) {x : FreeAlgebra R I} (hx : x ∈ halfRadical χ) :
     lift R (fun i => MulOpposite.op (a i)) x = 0 := by
@@ -369,9 +377,9 @@ section CommRing
 
 variable {R I : Type*} [CommRing R] [DecidableEq I] {χ : I → I → R}
 
-/-- **Modulo the radical, the common kernel of the left skew derivatives is the scalars**: for
-symmetric `χ`, every `Lᵢ x` lies in `J` exactly when `x` is congruent modulo `J` to its constant
-term. -/
+/-- *Modulo the radical, the common kernel of the left skew derivatives is the scalars*: for
+symmetric {lean}`χ`, every $`L_i x` lies in $`J` exactly when {lean}`x` is congruent modulo $`J` to
+its constant term. -/
 theorem forall_freeRemove_mem_halfRadical_iff (hχ : ∀ i j, χ i j = χ j i)
     {x : FreeAlgebra R I} :
     (∀ i, freeRemove χ i x ∈ halfRadical χ) ↔
@@ -387,7 +395,8 @@ theorem forall_freeRemove_mem_halfRadical_iff (hχ : ∀ i j, χ i j = χ j i)
       exact (mem_halfRadical_iff_right hχ).1 (h i) a
   · simpa using freeRemove_mem_halfRadical (hχ i) h
 
-/-- When `χ i j = χ j i = 1`, the commutator of `θᵢ` and `θⱼ` lies in the radical. -/
+/-- When $`\chi i j = \chi j i = 1`, the commutator of $`\theta_i` and $`\theta_j` lies in the
+radical. -/
 theorem ι_mul_ι_sub_mem_halfRadical {i j : I} (hij : χ i j = 1) (hji : χ j i = 1) :
     ι R i * ι R j - ι R j * ι R i ∈ halfRadical χ := by
   refine mem_halfRadical.2 fun z => ?_

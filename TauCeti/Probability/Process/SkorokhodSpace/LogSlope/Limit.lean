@@ -8,32 +8,39 @@ module
 public import TauCeti.Probability.Process.SkorokhodSpace.LogSlope
 
 import Mathlib.Analysis.SpecialFunctions.ExpDeriv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 
 /-!
 # Limits of time changes with bounded log-slope
 
-The main declarations are `OrderIso.logSlope_le_of_tendsto`, `OrderIso.exists_coe_eq_of_tendsto`,
-and `OrderIso.exists_eq_trans_of_tsum_logSlope_ne_top`. They pass frequent log-slope bounds to
-pointwise limits. The final theorem constructs time changes `μ k` satisfying
-`μ k = (l k).trans (μ (k + 1))`, bounds the log-slope of `μ k` by the corresponding tail sum, and
-proves that these log-slopes tend to zero.
-`OrderIso.tendsto_apply_of_tendsto_logSlope` and
-`OrderIso.tendsto_symm_apply_of_tendsto_logSlope` show that time changes whose log-slopes tend
-to `0`, and their inverses, converge at every fixed time.
-`OrderIso.tendsto_iSup_Iic_edist_of_tendsto_logSlope` gives uniform convergence to the identity
-on each bounded interval.
+The main declarations are {forward}`OrderIso.logSlope_le_of_tendsto`,
+{forward}`OrderIso.exists_coe_eq_of_tendsto`, and
+{forward}`OrderIso.exists_eq_trans_of_tsum_logSlope_ne_top`. They pass frequent log-slope bounds to
+pointwise limits. The final theorem constructs time changes $`\mu k` satisfying
+$`\mu(k) = \operatorname{trans}(l(k), \mu(k + 1))`, bounds the log-slope of $`\mu k` by the
+corresponding tail sum, and proves that these log-slopes tend to zero.
+{forward}`OrderIso.tendsto_apply_of_tendsto_logSlope` and
+{forward}`OrderIso.tendsto_symm_apply_of_tendsto_logSlope` show that time changes whose log-slopes
+tend to $`0`, and their inverses, converge at every fixed time.
+{forward}`OrderIso.tendsto_iSup_Iic_edist_of_tendsto_logSlope` gives uniform convergence to the
+identity on each bounded interval.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley, 1986,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley, 1986,
   Chapter 3, Theorem 5.6, (5.25)–(5.26), pp. 121–122.
-* I. Kortchemski, *random-trees-lean* v1.0.1,
-  github.com/igor-kortchemski/random-trees-lean,
-  `BGW/Skorokhod/CompleteMetricLimits.lean` (`TimeChange.secant_bounds_of_logSlope_le`,
-  `TimeChange.logSlope_le_of_tendsto`, and `exists_timeChange_of_tendsto_bounded_logSlope`);
-  `BGW/Skorokhod/CompleteMetricInterpolation.lean` (`TimeChange.logSlope_le_of_secant_bounds`);
-  `BGW/Skorokhod/CompleteMetricCompleteness.lean` (`controlled_sequence_converges`).
+* I. Kortchemski, _random-trees-lean_ v1.0.1, github.com/igor-kortchemski/random-trees-lean,
+  [BGW/Skorokhod/CompleteMetricLimits.lean](https://github.com/igor-kortchemski/random-trees-lean/blob/main/BGW/Skorokhod/CompleteMetricLimits.lean)
+  (the source's lemma giving secant bounds for a time change with bounded log-slope, the
+  source's lemma bounding the log-slope of a pointwise limit of time changes, and the source's
+  lemma constructing a limiting time change from time changes with bounded log-slopes);
+  [BGW/Skorokhod/CompleteMetricInterpolation.lean](https://github.com/igor-kortchemski/random-trees-lean/blob/main/BGW/Skorokhod/CompleteMetricInterpolation.lean)
+  (the source's lemma bounding the log-slope of a time change by secant bounds);
+  [BGW/Skorokhod/CompleteMetricCompleteness.lean](https://github.com/igor-kortchemski/random-trees-lean/blob/main/BGW/Skorokhod/CompleteMetricCompleteness.lean)
+  (the source's lemma on convergence of controlled sequences).
 -/
 public section
 
@@ -42,7 +49,7 @@ open scoped ENNReal NNReal Topology
 
 namespace OrderIso
 
-/-- Time changes whose log-slopes tend to `0` converge at every fixed time. -/
+/-- Time changes whose log-slopes tend to $`0` converge at every fixed time. -/
 theorem tendsto_apply_of_tendsto_logSlope {ι : Type*} {l : Filter ι}
     {clocks : ι → ℝ≥0 ≃o ℝ≥0} (hlog : Tendsto (fun i ↦ (clocks i).logSlope) l (𝓝 0)) (s : ℝ≥0) :
     Tendsto (fun i ↦ clocks i s) l (𝓝 s) := by
@@ -52,7 +59,7 @@ theorem tendsto_apply_of_tendsto_logSlope {ι : Type*} {l : Filter ι}
   filter_upwards [hlog.eventually_lt_const hc] with i hi
   exact hcU (clocks i) hi
 
-/-- The inverses of time changes whose log-slopes tend to `0` converge at every fixed time. -/
+/-- The inverses of time changes whose log-slopes tend to $`0` converge at every fixed time. -/
 theorem tendsto_symm_apply_of_tendsto_logSlope {ι : Type*} {l : Filter ι}
     {clocks : ι → ℝ≥0 ≃o ℝ≥0} (hlog : Tendsto (fun i ↦ (clocks i).logSlope) l (𝓝 0)) (s : ℝ≥0) :
     Tendsto (fun i ↦ (clocks i).symm s) l (𝓝 s) := by
@@ -98,8 +105,8 @@ private theorem secant_bounds_of_tendsto {ι : Type*} {F : Filter ι}
   exact ⟨ge_of_tendsto_of_frequently hd (hb.mono fun _ h ↦ h.1),
     le_of_tendsto_of_frequently hd (hb.mono fun _ h ↦ h.2)⟩
 
-/-- If time changes converge pointwise and their log-slopes are frequently at most `c`, then the
-limit time change also has log-slope at most `c`. -/
+/-- If time changes converge pointwise and their log-slopes are frequently at most {lean}`c`, then
+the limit time change also has log-slope at most {lean}`c`. -/
 theorem logSlope_le_of_tendsto {ι : Type*} {F : Filter ι}
     {l : ι → ℝ≥0 ≃o ℝ≥0} {m : ℝ≥0 ≃o ℝ≥0} (hlim : ∀ t, Tendsto (fun i ↦ l i t) F (𝓝 (m t)))
     {c : ℝ≥0∞} (hlog : ∃ᶠ i in F, (l i).logSlope ≤ c) : m.logSlope ≤ c := by
@@ -110,8 +117,8 @@ theorem logSlope_le_of_tendsto {ι : Type*} {F : Filter ι}
   simpa only [ENNReal.coe_toNNReal_eq_toReal] using
     (secant_bounds_of_tendsto (f := ⇑m) hlim hc hlog hst)
 
-/-- A pointwise limit of time changes whose log-slopes are frequently bounded by a finite `c` is
-itself a time change with log-slope at most `c`. -/
+/-- A pointwise limit of time changes whose log-slopes are frequently bounded by a finite {lean}`c`
+is itself a time change with log-slope at most {lean}`c`. -/
 theorem exists_coe_eq_of_tendsto {ι : Type*} {F : Filter ι}
     {l : ι → ℝ≥0 ≃o ℝ≥0} {f : ℝ≥0 → ℝ≥0} (hlim : ∀ t, Tendsto (fun i ↦ l i t) F (𝓝 (f t)))
     {c : ℝ≥0∞} (hc : c ≠ ∞) (hlog : ∃ᶠ i in F, (l i).logSlope ≤ c) :
@@ -226,9 +233,10 @@ private theorem exists_compFrom_limit (l : ℕ → ℝ≥0 ≃o ℝ≥0)
   choose hnonneg hf using fun t ↦ NNReal.tendsto_coe'.1 (hf t)
   exact ⟨fun t ↦ ⟨f t, hnonneg t⟩, hf⟩
 
-/-- A sequence of time changes with summable log-slopes has time changes `μ k` satisfying the
-forward recurrence `μ k = (l k).trans (μ (k + 1))`. Each `(μ k).logSlope` is at most the
-corresponding tail sum, and the log-slopes tend to zero. -/
+/-- A sequence of time changes with summable log-slopes has time changes $`\mu k` satisfying the
+forward recurrence $`\mu(k) = \operatorname{trans}(l(k), \mu(k + 1))`. Each
+$`\operatorname{logSlope}(\mu k)` is at most the corresponding tail sum, and the log-slopes tend to
+zero. -/
 theorem exists_eq_trans_of_tsum_logSlope_ne_top (l : ℕ → ℝ≥0 ≃o ℝ≥0)
     (hl : ∑' n, (l n).logSlope ≠ ∞) :
     ∃ μ : ℕ → ℝ≥0 ≃o ℝ≥0, (∀ k, μ k = (l k).trans (μ (k + 1))) ∧

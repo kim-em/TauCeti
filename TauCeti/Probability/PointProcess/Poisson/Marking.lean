@@ -17,32 +17,40 @@ import TauCeti.MeasureTheory.Measure.IntegerValued.Enumeration.LocallyFinite
 import TauCeti.Probability.PointProcess.Poisson.IntegerValued
 import TauCeti.Probability.PointProcess.Poisson.Laplace
 import TauCeti.Probability.PointProcess.Poisson.LaplaceCharacterization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson Marking Theorem
 
-Attaching mutually independent marks with location-dependent Markov kernel `κ : Kernel X E` to the
-occurrences of a Poisson random measure `N` with intensity `Λ` yields a Poisson random measure on
-`X × E` with composition-product intensity `Λ ⊗ₘ κ`, whose ground projection recovers `N` almost
-surely.
+Attaching mutually independent marks with location-dependent Markov kernel
+$`\kappa : \operatorname{Kernel}(X, E)` to the occurrences of a Poisson random measure $`N` with
+intensity $`\Lambda` yields a Poisson random measure on $`X \times E` with composition-product
+intensity $`\Lambda \otimes_m \kappa`, whose ground projection recovers $`N` almost surely.
 
 Two levels of generality are provided:
 
-* Given a measurable optional occurrence enumeration `e : Ω → ι → Option X` representing `N`
-  almost everywhere, `IsPoissonRandomMeasure.compProd_optionalTupleMarking` constructs the marked
-  Poisson random measure directly on `P ⊗ₘ (κ.optionalTupleMarking ι).comap e he` for any s-finite
-  intensity `Λ` on an arbitrary measurable space `X`, with no standard Borel or simplicity
-  assumption.
-* On a standard Borel ground space `X` with σ-finite intensity `Λ`,
-  `IsPoissonRandomMeasure.exists_isMarkovKernel_marking` constructs a realization-level Markov
-  kernel `η : Kernel (Measure X) (Measure (X × E))` (without assuming an enumeration in advance) by
-  combining almost-sure integrality and measurable occurrence enumeration on the spanning sets of
-  `Λ`, applied to `(Ω, P)` via `P ⊗ₘ η.comap N hN.measurable`. Atomic intensities and repeated
-  occurrences at one location are allowed.
+* Given a measurable optional occurrence enumeration
+  $`e : \Omega \to \iota \to \operatorname{Option}(X)` representing $`N` almost everywhere,
+  {forward (full := TauCeti.Probability.IsPoissonRandomMeasure.compProd_optionalTupleMarking)}`IsPoissonRandomMeasure.compProd_optionalTupleMarking`
+  constructs the marked Poisson random measure directly on
+  $`P \otimes_m \operatorname{comap}(\operatorname{optionalTupleMarking}(\kappa, \iota), e)` (the
+  pullback along $`e`, measurable by he, of the optional-tuple marking kernel of $`\kappa` indexed
+  by $`\iota`) for any s-finite intensity $`\Lambda` on an arbitrary measurable space $`X`, with no
+  standard Borel or simplicity assumption.
+* On a standard Borel ground space $`X` with σ-finite intensity $`\Lambda`,
+  {forward (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_isMarkovKernel_marking)}`IsPoissonRandomMeasure.exists_isMarkovKernel_marking`
+  constructs a realization-level Markov kernel
+  $`\eta : \operatorname{Kernel}(\operatorname{Measure}(X), \operatorname{Measure}(X \times E))`
+  (without assuming an enumeration in advance) by combining almost-sure integrality and measurable
+  occurrence enumeration on the spanning sets of $`\Lambda`, applied to $`(\Omega, P)` via
+  $`P \otimes_m \operatorname{comap}(\eta, N)` (the pullback of $`\eta` along $`N`, measurable by
+  hN). Atomic intensities and repeated occurrences at one location are allowed.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapter 5, Theorem 5.6 (Marking Theorem).
 -/
 
@@ -60,10 +68,10 @@ section Enumeration
 variable {Ω X E ι : Type*} [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
   [Countable ι] {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X}
 
-/-- **Enumeration-relative Poisson Marking Theorem.** Independently marking an almost-everywhere
-optional occurrence enumeration of a Poisson random measure with s-finite intensity `Λ` by a
-Markov kernel `κ` produces a Poisson random measure with intensity `Λ ⊗ₘ κ`. Neither standard
-Borel structure on `X` nor simplicity of `N` is required. -/
+/-- *Enumeration-relative Poisson Marking Theorem.* Independently marking an almost-everywhere
+optional occurrence enumeration of a Poisson random measure with s-finite intensity {lean}`Λ` by a
+Markov kernel {lean}`κ` produces a Poisson random measure with intensity {lean}`Λ ⊗ₘ κ`. Neither
+standard Borel structure on {lean}`X` nor simplicity of {lean}`N` is required. -/
 theorem IsPoissonRandomMeasure.compProd_optionalTupleMarking [SFinite Λ]
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X E) [IsMarkovKernel κ]
     {e : Ω → ι → Option X} (he : Measurable e)
@@ -85,9 +93,9 @@ theorem IsPoissonRandomMeasure.compProd_optionalTupleMarking [SFinite Λ]
       (ae_of_all _ fun _ ↦ ENNReal.coe_le_one_iff.mpr (ENNReal.expNeg_le_one _)),
     lintegral_const, measure_univ, one_mul]
 
-/-- Marginal form of `IsPoissonRandomMeasure.compProd_optionalTupleMarking`: the mixture of
-marked laws over `P` along an almost-everywhere measurable optional enumeration is a canonical
-Poisson random measure on `Measure (X × E)` with intensity `Λ ⊗ₘ κ`. -/
+/-- Marginal form of {name}`IsPoissonRandomMeasure.compProd_optionalTupleMarking`: the mixture of
+marked laws over {lean}`P` along an almost-everywhere measurable optional enumeration is a canonical
+Poisson random measure on {lean}`Measure (X × E)` with intensity {lean}`Λ ⊗ₘ κ`. -/
 theorem IsPoissonRandomMeasure.bind_optionalTupleMarking [SFinite Λ]
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X E) [IsMarkovKernel κ]
     {e : Ω → ι → Option X} (he : AEMeasurable e P)
@@ -108,9 +116,9 @@ theorem IsPoissonRandomMeasure.bind_optionalTupleMarking [SFinite Λ]
   exact (hN.compProd_optionalTupleMarking κ he.measurable_mk hae').of_identDistrib measurable_id
     ⟨measurable_snd.aemeasurable, measurable_id.aemeasurable, by rw [Measure.map_id, hmap]⟩
 
-/-- On a countably generated ground space with σ-finite intensity `Λ`, projecting an optional-tuple
-marked realization onto the first coordinate recovers the entire ground realization `N z.1` almost
-surely. -/
+/-- On a countably generated ground space with σ-finite intensity {lean}`Λ`, projecting an
+optional-tuple marked realization onto the first coordinate recovers the entire ground realization
+$`N(z_1)`, with $`z_1` the first component of $`z`, almost surely. -/
 theorem IsPoissonRandomMeasure.ae_map_fst_compProd_optionalTupleMarking
     [MeasurableSpace.CountablyGenerated X] [SigmaFinite Λ]
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X E) [IsMarkovKernel κ]
@@ -127,13 +135,15 @@ section StandardBorel
 variable {Ω X E : Type*} [MeasurableSpace Ω] [MeasurableSpace X] [StandardBorelSpace X]
   [MeasurableSpace E] {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X} [SigmaFinite Λ]
 
-/-- **The Poisson Marking Theorem** (Last–Penrose, Theorem 5.6). For any Poisson random measure `N`
-with σ-finite intensity `Λ` on a standard Borel space `X` and any Markov kernel `κ : Kernel X E`,
-there exists a realization-level Markov kernel `η : Kernel (Measure X) (Measure (X × E))` such that
-under `P ⊗ₘ η.comap N hN.measurable`, the second coordinate is a Poisson random measure with
-intensity `Λ ⊗ₘ κ` whose ground projection almost surely equals `N`. Because `η` acts on `Measure X`
-alone, the marked realization is conditionally independent of `Ω` given `N`. Atomic intensities and
-multiple occurrences at one location are allowed. -/
+/-- *The Poisson Marking Theorem* (Last–Penrose, Theorem 5.6). For any Poisson random measure
+{lean}`N` with σ-finite intensity {lean}`Λ` on a standard Borel space {lean}`X` and any Markov
+kernel {lean}`κ : Kernel X E`, there exists a realization-level Markov kernel
+$`\eta : \operatorname{Kernel}(\operatorname{Measure}(X), \operatorname{Measure}(X \times E))` such
+that under $`P \otimes_{\mathrm{m}} (\eta \circ N)`, the second coordinate is a Poisson random
+measure with intensity {lean}`Λ ⊗ₘ κ` whose ground projection almost surely equals {lean}`N`.
+Because $`\eta` acts on {lean}`Measure X` alone, the marked realization is conditionally
+independent of {lean}`Ω` given {lean}`N`. Atomic intensities and multiple occurrences at one
+location are allowed. -/
 theorem IsPoissonRandomMeasure.exists_isMarkovKernel_marking
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X E) [IsMarkovKernel κ] :
     ∃ η : Kernel (Measure X) (Measure (X × E)),
@@ -155,9 +165,10 @@ theorem IsPoissonRandomMeasure.exists_isMarkovKernel_marking
     exact hN.ae_map_fst_compProd_optionalTupleMarking κ (he.comp hN.measurable) haeN
 
 /-- Independent i.i.d. marking specialization of
-`IsPoissonRandomMeasure.exists_isMarkovKernel_marking`: attaching independent marks with common
-probability law `Q` via a realization-level Markov kernel produces a Poisson random measure with
-product intensity `Λ.prod Q` whose ground projection recovers `N` almost surely. -/
+{name}`IsPoissonRandomMeasure.exists_isMarkovKernel_marking`: attaching independent marks with
+common probability law {lean}`Q` via a realization-level Markov kernel produces a Poisson random
+measure with product intensity {lean}`Λ.prod Q` whose ground projection recovers {lean}`N` almost
+surely. -/
 theorem IsPoissonRandomMeasure.exists_isMarkovKernel_marking_prod
     (hN : IsPoissonRandomMeasure P N Λ) (Q : Measure E) [IsProbabilityMeasure Q] :
     ∃ η : Kernel (Measure X) (Measure (X × E)),

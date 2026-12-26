@@ -14,29 +14,33 @@ import TauCeti.Probability.Independence.DisjointBlocks
 import TauCeti.Probability.Moments.Basic
 import TauCeti.Probability.Process.StoppedValue
 import TauCeti.Probability.Ruin.Overshoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact ruin probabilities for exponential claims
 
-Let the increments of the walk be `Y i = Z i - W i`, where the pairs `(Z i, W i)` are
-independent and identically distributed, the claim `Z 0` has the exponential law of rate `δ`,
-the income `W 0` is nonnegative and independent of the claim, and `R > 0` is an adjustment
-coefficient, `mgf (Y 0) P R = 1`. Then for every capital `u ≥ 0`
+Let the increments of the walk be $`Y(i) = Z(i) - W(i)`, where the pairs $`(Z(i), W(i))` are
+independent and identically distributed, the claim $`Z(0)` has the exponential law of rate
+$`\delta`, the income $`W(0)` is nonnegative and independent of the claim, and $`R > 0` is an
+adjustment coefficient, $`\operatorname{mgf}(Y(0), P, R) = 1`. Then for every capital $`u \ge 0`
 
-  `ruinProb P Y u = ENNReal.ofReal ((1 - R / δ) * exp (-(R * u)))`.
+  $$`\operatorname{ruinProb}(P, Y, u) = \operatorname{ofReal}((1 - R / \delta) \exp(-(R u))).`
 
-Write `Sₙ = ∑ i ∈ Finset.range n, Y i` for the walk and `ξ = S_τ - u` for its overshoot at the
-time of ruin `τ`. On the event that all partial sums through time `n` are at most `u`, the
-threshold `u - Sₙ + W n` is almost surely nonnegative, and it is independent of `Z n`; ruin
-happens at time `n + 1` exactly when the claim `Z n` exceeds it. By the memoryless property,
-`ProbabilityTheory.HasLaw.setLIntegral_comp_sub_expMeasure_of_indepFun`, the overshoot is again
-exponential of rate `δ`, so the integral of `exp (R ξ)` over the event of ruin is `δ / (δ - R)`
-times its probability. The overshoot identity `TauCeti.Probability.setIntegral_exp_overshoot`
-then gives the formula.
+Write $`S_n = \sum_{i < n} Y(i)` for the walk and $`\xi = S_{\tau} - u` for its overshoot at
+the time of ruin $`\tau`. On the event that all partial sums through time $`n` are at most $`u`, the
+threshold $`u - S_n + W n` is almost surely nonnegative, and it is independent of $`Z(n)`; ruin
+happens at time $`n + 1` exactly when the claim $`Z(n)` exceeds it. By the memoryless property,
+{name}`ProbabilityTheory.HasLaw.setLIntegral_comp_sub_expMeasure_of_indepFun`, the overshoot is
+again exponential of rate $`\delta`, so the integral of $`\exp(R(\xi))` over the event of ruin is
+$`\delta / (\delta - R)` times its probability. The overshoot identity
+{name}`TauCeti.Probability.setIntegral_exp_overshoot` then gives the formula.
 
-With exponential waiting times `T i` of rate `λ` and premium rate `c`, so that `W i = c * T i`,
-the adjustment coefficient is `δ - λ / c` and the ruin probability is
-`λ / (c δ) * exp (-((δ - λ / c) * u))`: the Cramér–Lundberg model with exponential claims.
+With exponential waiting times $`T(i)` of rate $`\lambda` and premium rate $`c`, so that
+$`W(i) = c \cdot T(i)`, the adjustment coefficient is $`\delta - \lambda / c` and the ruin
+probability is $`\lambda / (c \delta) \cdot \exp(-((\delta - \lambda / c) \cdot u))`: the
+Cramér–Lundberg model with exponential claims.
 
 Neither formula assumes that the claims and incomes are measurable: the proofs pass to a
 measurable version of the independent, identically distributed pairs, which changes neither the
@@ -44,14 +48,14 @@ hypotheses nor the ruin probability.
 
 ## Main results
 
-* `TauCeti.Probability.ruinProb_eq_of_hasLaw_expMeasure`: the exact ruin probability for
+* {forward}`TauCeti.Probability.ruinProb_eq_of_hasLaw_expMeasure`: the exact ruin probability for
   exponential claims and any nonnegative income independent of the claim.
-* `TauCeti.Probability.ruinProb_eq_of_exponential_claims_and_waiting_times`: the exact ruin
+* {forward}`TauCeti.Probability.ruinProb_eq_of_exponential_claims_and_waiting_times`: the exact ruin
   probability for exponential claims and exponential waiting times.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, Corollary 3, pp. 80–81: the ruin probability of the Cramér–Lundberg
   model with exponential claims, by the memoryless overshoot.
 -/
@@ -65,7 +69,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {δ R u : ℝ} {Z W : ℕ → Ω → ℝ}
 
-/-- The partial sums up to time `n` and the income `W n` are independent of the claim `Z n`. -/
+/-- The partial sums up to time {lean}`n` and the income {lean}`W n` are independent of the claim
+{lean}`Z n`. -/
 private theorem indepFun_sums_prodMk (hZ : ∀ i, Measurable (Z i)) (hW : ∀ i, Measurable (W i))
     (hind : iIndepFun (fun i ω ↦ (Z i ω, W i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, W i ω)) (fun ω ↦ (Z 0 ω, W 0 ω)) P P)
@@ -90,8 +95,9 @@ private theorem indepFun_sums_prodMk (hZ : ∀ i, Measurable (Z i)) (hW : ∀ i,
   exact (hind.indepFun_prefix_prodMk_of_indepFun hZ hW
     (indepFun_of_identDistrib_pair hZW (hident n).symm)).comp hφ measurable_id
 
-/-- On the event that ruin happens at time `n + 1`, the integral of `exp (R ξ)`, where
-`ξ = Sₙ₊₁ - u` is the overshoot, is `δ / (δ - R)` times the probability of the event. -/
+/-- On the event that ruin happens at time $`n + 1`, the integral of $`\exp(R(\xi))`, where
+$`\xi = S_{n+1} - u` is the overshoot, is $`\delta / (\delta - R)` times the probability of the
+event. -/
 private theorem setLIntegral_exp_overshoot_ruinTime_eq_succ (hZ : ∀ i, Measurable (Z i))
     (hW : ∀ i, Measurable (W i)) (hind : iIndepFun (fun i ω ↦ (Z i ω, W i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, W i ω)) (fun ω ↦ (Z 0 ω, W 0 ω)) P P)
@@ -148,8 +154,9 @@ private theorem setLIntegral_exp_overshoot_ruinTime_eq_succ (hZ : ∀ i, Measura
     simp only [mgf, id_eq]
   rw [hξ, hset, key, hmgf, mul_comm]
 
-/-- Summing over the ruin times `n + 1`: the integral of `exp (R ξ)` over the event of ruin, where
-`ξ = S_τ - u` is the overshoot, is `δ / (δ - R)` times the probability of ruin. -/
+/-- Summing over the ruin times $`n + 1`: the integral of $`\exp(R(\xi))` over the event of ruin,
+where $`\xi = S_{\tau} - u` is the overshoot, is $`\delta / (\delta - R)` times the probability of
+ruin. -/
 private theorem setLIntegral_exp_overshoot_eq_mul (hZ : ∀ i, Measurable (Z i))
     (hW : ∀ i, Measurable (W i)) (hind : iIndepFun (fun i ω ↦ (Z i ω, W i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, W i ω)) (fun ω ↦ (Z 0 ω, W 0 ω)) P P)
@@ -178,7 +185,7 @@ private theorem setLIntegral_exp_overshoot_eq_mul (hZ : ∀ i, Measurable (Z i))
   exact tsum_congr fun n ↦ setLIntegral_exp_overshoot_ruinTime_eq_succ hZ hW hind hident hZW hZ0
     hW0 hRδ u n
 
-/-- **The ruin probability for exponential claims, for measurable claims and incomes.** -/
+/-- *The ruin probability for exponential claims, for measurable claims and incomes.* -/
 private theorem ruinProb_eq_of_hasLaw_expMeasure_of_measurable (hZ : ∀ i, Measurable (Z i))
     (hW : ∀ i, Measurable (W i)) (hind : iIndepFun (fun i ω ↦ (Z i ω, W i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, W i ω)) (fun ω ↦ (Z 0 ω, W 0 ω)) P P)
@@ -222,11 +229,11 @@ private theorem ruinProb_eq_of_hasLaw_expMeasure_of_measurable (hZ : ∀ i, Meas
     _ = ENNReal.ofReal ((1 - R / δ) * exp (-(R * u))) := by
         rw [← hlin, ← ENNReal.ofReal_mul hpos, hcoef]
 
-/-- **The ruin probability for exponential claims.** Let the pairs `(Z i, W i)` of claims and
-incomes be independent and identically distributed, with `Z 0` and `W 0` independent, `Z 0` of law
-`expMeasure δ` and `W 0 ≥ 0` almost surely, and let `R > 0` be an adjustment coefficient of the
-increments `Z i - W i`. Then the ruin probability from every capital `u ≥ 0` is
-`(1 - R / δ) * exp (-(R * u))`. -/
+/-- *The ruin probability for exponential claims.* Let the pairs $`(Z(i), W(i))` of claims and
+incomes be independent and identically distributed, with {lean}`Z 0` and {lean}`W 0` independent,
+{lean}`Z 0` of law {lean}`expMeasure δ` and {lean}`W 0 ≥ 0` almost surely, and let $`R > 0` be an
+adjustment coefficient of the increments $`Z(i) - W(i)`. Then the ruin probability from every
+capital $`u \ge 0` is {lean}`(1 - R / δ) * exp (-(R * u))`. -/
 theorem ruinProb_eq_of_hasLaw_expMeasure (hind : iIndepFun (fun i ω ↦ (Z i ω, W i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, W i ω)) (fun ω ↦ (Z 0 ω, W 0 ω)) P P)
     (hZW : IndepFun (Z 0) (W 0) P) (hZ0 : HasLaw (Z 0) (expMeasure δ) P) (hW0 : 0 ≤ᵐ[P] W 0)
@@ -244,12 +251,12 @@ theorem ruinProb_eq_of_hasLaw_expMeasure (hind : iIndepFun (fun i ω ↦ (Z i ω
     (by filter_upwards [hW0, hW 0] with ω h h' using h.trans_eq h')
     hR ((mgf_congr ((hZ 0).sub (hW 0))).symm.trans hmgf) hu
 
-/-- **The ruin probability with exponential claims and exponential waiting times.** Let the pairs
-`(Z i, T i)` of claims and waiting times be independent and identically distributed, with `Z 0`
-and `T 0` independent of laws `expMeasure δ` and `expMeasure lam`, and let the premium rate `c`
-satisfy the net-profit condition `lam < c * δ`. Then the ruin probability of the walk with
-increments `Z i - c * T i` from every capital `u ≥ 0` is
-`lam / (c * δ) * exp (-((δ - lam / c) * u))`. -/
+/-- *The ruin probability with exponential claims and exponential waiting times.* Let the pairs
+$`(Z(i), T(i))` of claims and waiting times be independent and identically distributed, with
+{lean}`Z 0` and {lean}`T 0` independent of laws {lean}`expMeasure δ` and {lean}`expMeasure lam`, and
+let the premium rate {lean}`c` satisfy the net-profit condition {lean}`lam < c * δ`. Then the ruin
+probability of the walk with increments $`Z(i) - c \cdot T(i)` from every capital $`u \ge 0` is
+{lean}`lam / (c * δ) * exp (-((δ - lam / c) * u))`. -/
 theorem ruinProb_eq_of_exponential_claims_and_waiting_times {T : ℕ → Ω → ℝ} {lam c : ℝ}
     (hind : iIndepFun (fun i ω ↦ (Z i ω, T i ω)) P)
     (hident : ∀ i, IdentDistrib (fun ω ↦ (Z i ω, T i ω)) (fun ω ↦ (Z 0 ω, T 0 ω)) P P)

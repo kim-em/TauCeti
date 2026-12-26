@@ -19,16 +19,18 @@ import TauCeti.Probability.Moments.Complex
 import Mathlib.Analysis.Normed.Module.HahnBanach
 import Mathlib.MeasureTheory.Integral.Bochner.ContinuousLinearMap
 
+set_option doc.verso true
+
 /-!
 # Lindeberg replacement for resolvent traces
 
-Consider a Hermitian matrix `H(x) = A + ∑ i, x i • B i` with independent real coordinates.
-Replacing their laws by laws with the same moments through degree `r` changes the expectation of
+Consider a Hermitian matrix $`H(x) = A + \sum_i x_i B_i` with independent real coordinates.
+Replacing their laws by laws with the same moments through degree $`r` changes the expectation of
 the normalized resolvent trace by at most
 
-`∑ i, (rank(B i) / card n) ‖B i‖^(r+1) |Im z|^(-r-2) (E |X i|^(r+1) + E |Y i|^(r+1))`.
+$`\sum_i \frac{\operatorname{rank}(B_i)}{\operatorname{card}(n)} \|B_i\|^{r+1} |\operatorname{Im} z|^{-r-2} \left(\mathbb{E}|X_i|^{r+1} + \mathbb{E}|Y_i|^{r+1}\right)`.
 
-The norm of `B i` is the Euclidean operator norm. The coordinate laws can differ, the matrices
+The norm of $`B_i` is the Euclidean operator norm. The coordinate laws can differ, the matrices
 need not commute, and the coordinates need not be centered. All integrability and smoothness of
 the resolvent test are consequences of Hermitian symmetry and the nonreal spectral parameter.
 The comparison controls the complex expectation itself, and hence both its real and imaginary
@@ -36,16 +38,18 @@ parts, retaining the rank-to-dimension improvement for low-rank coordinate pertu
 coordinate and matrix index types are allowed.
 
 The proof combines
-`Matrix.IsHermitian.norm_iteratedDeriv_succ_normalized_trace_inv_add_smul_sub_smul_one_le` with
-the scalar Lindeberg theorem `TauCeti.Probability.abs_integral_pi_sub_integral_pi_le_of_bounded`.
+{name}`Matrix.IsHermitian.norm_iteratedDeriv_succ_normalized_trace_inv_add_smul_sub_smul_one_le`
+with the scalar Lindeberg theorem
+{name}`TauCeti.Probability.abs_integral_pi_sub_integral_pi_le_of_bounded`.
 
-For complex coordinates, each perturbation has the form `x i • B i + conj (x i) • (B i)ᴴ`.
-Matching mixed moments through degree two gives a rank-sensitive bound in terms of truncated
-second moments, allowing entry laws with just a finite second moment.
+For complex coordinates, each perturbation has the form
+$`x_i B_i + \overline{x_i} B_i^{\mathsf{H}}`. Matching mixed moments through degree two gives a
+rank-sensitive bound in terms of truncated second moments, allowing entry laws with just a finite
+second moment.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, American
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, American
   Mathematical Society (2012), §§2.2, 2.4.
 -/
 
@@ -103,10 +107,11 @@ private theorem resolvent_test_coordinate [DecidableEq ι] (hA : A.IsHermitian)
     (hC.norm_iteratedDeriv_succ_normalized_trace_inv_add_smul_sub_smul_one_le (hB i) r t hz)
     (norm_nonneg _))
 
-/-- **Resolvent Lindeberg comparison.** For an affine Hermitian matrix in independent real
-coordinates indexed by any finite type, replacing their laws by laws whose moments agree through
-order `r` changes its expected normalized resolvent trace by at most the sum of the `(r+1)`st
-absolute moments weighted by `(rank(B i) / card n) ‖B i‖^(r+1) / |Im z|^(r+2)`.
+/-- *Resolvent Lindeberg comparison.* For an affine Hermitian matrix in independent real coordinates
+indexed by any finite type, replacing their laws by laws whose moments agree through order {lean}`r`
+changes its expected normalized resolvent trace by at most the sum of the $`(r+1)`st absolute
+moments weighted by
+$`(\operatorname{rank}(B i) / \operatorname{card} n) \|B i\|^{r+1} / |\operatorname{Im} z|^{r+2}`.
 The norm is the Euclidean operator norm. -/
 theorem norm_integral_pi_normalized_trace_inv_add_sum_smul_sub_smul_one_sub_integral_pi_le
     (hA : A.IsHermitian) (hB : ∀ i, (B i).IsHermitian)
@@ -388,7 +393,7 @@ variable {n ι : Type*} [Fintype n] [DecidableEq n] [Fintype ι] {r : ℕ}
 
 /-- Resolvent Lindeberg comparison on arbitrary sample spaces. The two joint product-law
 hypotheses encode independence within each coordinate family, and can be obtained with
-`iIndepFun.hasLaw_pi`. No coupling between the two families is required. -/
+{name}`iIndepFun.hasLaw_pi`. No coupling between the two families is required. -/
 theorem norm_integral_normalized_trace_inv_add_sum_smul_sub_smul_one_sub_integral_le
     (hX : HasLaw X (Measure.pi μ) P) (hY : HasLaw Y (Measure.pi ν) Q)
     (hA : A.IsHermitian) (hB : ∀ i, (B i).IsHermitian)

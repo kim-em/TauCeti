@@ -10,20 +10,24 @@ public import TauCeti.Probability.Process.SkorokhodSpace.Topology
 import Mathlib.Topology.UniformSpace.UniformApproximation
 import TauCeti.Probability.Process.SkorokhodSpace.Convergence
 import TauCeti.Topology.UniformSpace.LocallyUniformConvergence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous paths in the half-line Skorokhod space
 
-`TauCeti.Cadlag.tendsto_iff_tendstoLocallyUniformly` identifies J1 convergence to a continuous
-limit with locally uniform convergence, even when the approximating paths jump. In particular
-the inclusion of continuous paths with the compact-open topology is a closed embedding
-(`TauCeti.Cadlag.isClosedEmbedding_ofContinuous`). This lets one transfer convergence in law
-of continuous processes to the space of càdlàg paths.
+{forward}`TauCeti.Cadlag.tendsto_iff_tendstoLocallyUniformly` identifies J1 convergence to a
+continuous limit with locally uniform convergence, even when the approximating paths jump. In
+particular the inclusion of continuous paths with the compact-open topology is a closed embedding
+({forward}`TauCeti.Cadlag.isClosedEmbedding_ofContinuous`). This lets one transfer convergence in
+law of continuous processes to the space of càdlàg paths.
 
-For the compact-interval analogue see P. Billingsley, *Convergence of Probability Measures*,
-second edition, §12, p. 124. A related statement for compact intervals is
-`BGW.Skorokhod.isClosedEmbedding_ofContinuous` in igor-kortchemski/random-trees-lean,
-commit `3fe0ebb65a83f140bcdc288df6a00d659476cba3`, `BGW/Skorokhod/ContinuousEmbedding.lean`
+For the compact-interval analogue see P. Billingsley, _Convergence of Probability Measures_, second
+edition, §12, p. 124. A related statement for compact intervals is the source's closed-embedding
+lemma for continuous paths in igor-kortchemski/random-trees-lean, commit
+3fe0ebb65a83f140bcdc288df6a00d659476cba3,
+[BGW/Skorokhod/ContinuousEmbedding.lean](https://github.com/igor-kortchemski/random-trees-lean/blob/3fe0ebb65a83f140bcdc288df6a00d659476cba3/BGW/Skorokhod/ContinuousEmbedding.lean)
 (statement reference only).
 -/
 

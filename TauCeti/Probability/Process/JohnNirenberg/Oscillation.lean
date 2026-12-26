@@ -10,44 +10,51 @@ public import Mathlib.Probability.Process.Stopping
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 import TauCeti.MeasureTheory.Integral.Average.PowerMean
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional oscillations of adapted sequences
 
-Let `f : ℤ → Ω → E` be a sequence indexed by `ℤ` and `ℱ` a filtration. A test of the
-oscillation of `f` consists of a time `k`, an `ℱₖ`-measurable set `A` of positive finite measure,
-and the increment `‖fₙ - fₖ₋₁‖` from the last value `fₖ₋₁` known before time `k`, averaged over
-`A` in the `p`-th power mean. This file defines the two conditional oscillations
+Let $`f : \mathbb{Z} \to \Omega \to E` be a sequence indexed by $`\mathbb{Z}` and $`\mathcal{F}` a
+filtration. A test of the oscillation of $`f` consists of a time $`k`, an
+$`\mathcal{F}_k`-measurable set $`A` of positive finite measure, and the increment
+$`\|f_n - f_{k-1}\|` from the last value $`f_{k-1}` known before time $`k`, averaged over $`A` in
+the $`p`-th power mean. This file defines the two conditional oscillations
 
-* `TauCeti.conditionalOscillation μ ℱ f p` (`A_p`), the supremum of these power means over all
-  tests and all deterministic times `n ≥ k`;
-* `TauCeti.maximalConditionalOscillation μ ℱ f p` (`B_p`), the same supremum with the running
-  oscillation `⨆ n ≥ k, ‖fₙ - fₖ₋₁‖` inside the average,
+* {forward}`TauCeti.conditionalOscillation` applied to μ, ℱ, f and p ($`\mu`, $`\mathcal{F}`, $`f`,
+  $`p`) ($`A_p`), the supremum of these power means over all tests and all deterministic times
+  $`n \ge k`;
+* {forward}`TauCeti.maximalConditionalOscillation` applied to μ, ℱ, f and p ($`\mu`, $`\mathcal{F}`,
+  $`f`, $`p`) ($`B_p`), the same supremum with the running oscillation
+  $`\sup_{n \ge k} \|f_n - f_{k-1}\|` inside the average,
 
-and proves `A_p ≤ B_p` (`TauCeti.conditionalOscillation_le_maximalConditionalOscillation`). Both
-increase with the exponent
-(`TauCeti.conditionalOscillation_le_conditionalOscillation_of_exponent_le`,
-`TauCeti.maximalConditionalOscillation_le_maximalConditionalOscillation_of_exponent_le`). The
-John–Nirenberg inequality for adapted sequences bounds `B_p` in turn by a multiple of `A_q`, for
-all exponents `p, q > 0`.
+and proves $`A_p \le B_p`
+({forward}`TauCeti.conditionalOscillation_le_maximalConditionalOscillation`). Both increase with the
+exponent ({forward}`TauCeti.conditionalOscillation_le_conditionalOscillation_of_exponent_le`,
+{forward}`TauCeti.maximalConditionalOscillation_le_maximalConditionalOscillation_of_exponent_le`).
+The John–Nirenberg inequality for adapted sequences bounds $`B_p` in turn by a multiple of $`A_q`,
+for all exponents $`p, q > 0`.
 
-The first step of that bound tests `A_q` at a stopping time. If `τ ≥ k` is a stopping time on
-`A ∈ ℱₖ`, then counting only the finite values of `τ`,
+The first step of that bound tests $`A_q` at a stopping time. If $`\tau \ge k` is a stopping time on
+$`A \in \mathcal{F}_k`, then counting only the finite values of $`\tau`,
 
-`∫_A ‖f_τ - fₖ₋₁‖^q ≤ 2^max(q, 1) A_q^q μ(A)`
+$`\int_A \|f_\tau - f_{k-1}\|^q \le 2^{\max(q, 1)} A_q^q \mu(A)`
 
-(`TauCeti.setLIntegral_eNorm_stoppedValue_sub_rpow_le`). Indeed, on `A ∩ {τ = j}` with `j < N`
-compare `f_j` with `f_N`: the set lies in `ℱⱼ`, so the increment `f_N - f_j` is a test of `A_q`
-starting at time `j + 1`, and these sets are disjoint. The remaining increment `f_N - fₖ₋₁` is a
-test on `A` itself, and the constant comes from `(x + y)^q ≤ 2^(max(q, 1) - 1) (x^q + y^q)`.
-Markov's inequality turns the moment bound into a bound on the part of `A` where the stopped
-oscillation exceeds a given height
-(`TauCeti.rpow_mul_measure_inter_lt_eNorm_sub_le_conditionalOscillation`). Both statements hold
-for sets of finite measure, and for all of `ℱₖ` when `μ` is σ-finite on `ℱₖ`.
+({forward}`TauCeti.setLIntegral_eNorm_stoppedValue_sub_rpow_le`). Indeed, on $`A \cap \{\tau = j\}`
+with $`j < N` compare $`f_j` with $`f_N`: the set lies in $`\mathcal{F}_j`, so the increment
+$`f_N - f_j` is a test of $`A_q` starting at time $`j + 1`, and these sets are disjoint. The
+remaining increment $`f_N - f_{k-1}` is a test on $`A` itself, and the constant comes from
+$`(x + y)^q \le 2^{\max(q, 1) - 1} (x^q + y^q)`. Markov's inequality turns the moment bound into a
+bound on the part of $`A` where the stopped oscillation exceeds a given height
+({forward}`TauCeti.rpow_mul_measure_inter_lt_eNorm_sub_le_conditionalOscillation`). Both statements
+hold for sets of finite measure, and for all of $`\mathcal{F}_k` when $`\mu` is σ-finite on
+$`\mathcal{F}_k`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Section 3.2.d, pp. 187–191.
 -/
 
@@ -61,29 +68,30 @@ namespace TauCeti
 variable {Ω E : Type*} {m : MeasurableSpace Ω} [SeminormedAddCommGroup E] {μ : Measure Ω}
   {F : Filtration ℤ m} {f : ℤ → Ω → E} {p q : ℝ} {k : ℤ} {A : Set Ω}
 
-/-- The conditional `p`-oscillation `A_p` of a sequence `f` indexed by `ℤ`: the supremum, over
-times `k ≤ n` and `ℱₖ`-measurable sets `A` of positive finite measure, of the `p`-th power mean
-over `A` of the increment `‖fₙ - fₖ₋₁‖`. -/
+/-- The conditional {lean}`p`-oscillation $`A_p` of a sequence {lean}`f` indexed by $`\mathbb{Z}`:
+the supremum, over times $`k \le n` and $`\mathcal{F}_k`-measurable sets $`A` of positive finite
+measure, of the {lean}`p`-th power mean over $`A` of the increment $`\|f_n - f_{k-1}\|`. -/
 noncomputable def conditionalOscillation (μ : Measure Ω) (F : Filtration ℤ m) (f : ℤ → Ω → E)
     (p : ℝ) : ℝ≥0∞ :=
   ⨆ (k : ℤ) (A : Set Ω) (_ : MeasurableSet[F k] A) (_ : 0 < μ A) (_ : μ A < ∞) (n : ℤ)
     (_ : k ≤ n), (⨍⁻ ω in A, ‖f n ω - f (k - 1) ω‖ₑ ^ p ∂μ) ^ p⁻¹
 
-/-- The maximal conditional `p`-oscillation `B_p` of a sequence `f` indexed by `ℤ`: the supremum,
-over times `k` and `ℱₖ`-measurable sets `A` of positive finite measure, of the `p`-th power mean
-over `A` of the running oscillation `⨆ n ≥ k, ‖fₙ - fₖ₋₁‖`. -/
+/-- The maximal conditional {lean}`p`-oscillation $`B_p` of a sequence {lean}`f` indexed by
+$`\mathbb{Z}`: the supremum, over times $`k` and $`\mathcal{F}_k`-measurable sets $`A` of positive
+finite measure, of the {lean}`p`-th power mean over $`A` of the running oscillation
+$`\sup_{n \ge k} \|f_n - f_{k-1}\|`. -/
 noncomputable def maximalConditionalOscillation (μ : Measure Ω) (F : Filtration ℤ m)
     (f : ℤ → Ω → E) (p : ℝ) : ℝ≥0∞ :=
   ⨆ (k : ℤ) (A : Set Ω) (_ : MeasurableSet[F k] A) (_ : 0 < μ A) (_ : μ A < ∞),
     (⨍⁻ ω in A, (⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ) ^ p ∂μ) ^ p⁻¹
 
-/-- The conditional oscillation is at most `c` exactly when every test of it is. -/
+/-- The conditional oscillation is at most {lean}`c` exactly when every test of it is. -/
 theorem conditionalOscillation_le_iff {c : ℝ≥0∞} :
     conditionalOscillation μ F f p ≤ c ↔ ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A → 0 < μ A →
       μ A < ∞ → ∀ n, k ≤ n → (⨍⁻ ω in A, ‖f n ω - f (k - 1) ω‖ₑ ^ p ∂μ) ^ p⁻¹ ≤ c := by
   simp only [conditionalOscillation, iSup_le_iff]
 
-/-- The maximal conditional oscillation is at most `c` exactly when every test of it is. -/
+/-- The maximal conditional oscillation is at most {lean}`c` exactly when every test of it is. -/
 theorem maximalConditionalOscillation_le_iff {c : ℝ≥0∞} :
     maximalConditionalOscillation μ F f p ≤ c ↔ ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A →
       0 < μ A → μ A < ∞ → (⨍⁻ ω in A, (⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ) ^ p ∂μ) ^ p⁻¹ ≤ c := by
@@ -113,16 +121,16 @@ theorem conditionalOscillation_le_maximalConditionalOscillation (μ : Measure Ω
     le_iSup₂_of_le n hkn le_rfl
   exact laverage_rpow_rpow_inv_mono_ae (ae_of_all _ hle)
 
-/-- The conditional oscillation increases with the exponent: `A_p ≤ A_r` for `0 < p ≤ r`, since
-power means do. -/
+/-- The conditional oscillation increases with the exponent: $`A_p \le A_r` for $`0 < p \le r`,
+since power means do. -/
 theorem conditionalOscillation_le_conditionalOscillation_of_exponent_le {r : ℝ} (hp : 0 < p)
     (hpr : p ≤ r) : conditionalOscillation μ F f p ≤ conditionalOscillation μ F f r :=
   conditionalOscillation_le_iff.2 fun _ _ hA h₀ h_top _ hkn ↦
     (laverage_rpow_rpow_inv_le_of_exponent_le hp hpr).trans
       (le_conditionalOscillation hA h₀ h_top hkn)
 
-/-- The maximal conditional oscillation increases with the exponent: `B_p ≤ B_r` for
-`0 < p ≤ r`, since power means do. -/
+/-- The maximal conditional oscillation increases with the exponent: $`B_p \le B_r` for
+$`0 < p \le r`, since power means do. -/
 theorem maximalConditionalOscillation_le_maximalConditionalOscillation_of_exponent_le {r : ℝ}
     (hp : 0 < p) (hpr : p ≤ r) :
     maximalConditionalOscillation μ F f p ≤ maximalConditionalOscillation μ F f r :=
@@ -130,8 +138,9 @@ theorem maximalConditionalOscillation_le_maximalConditionalOscillation_of_expone
     (laverage_rpow_rpow_inv_le_of_exponent_le hp hpr).trans
       (le_maximalConditionalOscillation hA h₀ h_top)
 
-/-- A test of the conditional `q`-oscillation, written as a set integral: for `k ≤ n` and an
-`ℱₖ`-measurable set `A` of finite measure, `∫_A ‖fₙ - fₖ₋₁‖^q ≤ A_q^q μ(A)`. -/
+/-- A test of the conditional {lean}`q`-oscillation, written as a set integral: for $`k \le n` and
+an $`\mathcal{F}_k`-measurable set {lean}`A` of finite measure,
+$`\int_A \|f_n - f_{k-1}\|^q \le A_q^q \mu(A)`. -/
 theorem setLIntegral_eNorm_sub_rpow_le_conditionalOscillation (hq : 0 ≤ q) {n : ℤ} (hkn : k ≤ n)
     (hA : MeasurableSet[F k] A) (hA_top : μ A ≠ ∞) :
     ∫⁻ ω in A, ‖f n ω - f (k - 1) ω‖ₑ ^ q ∂μ ≤ conditionalOscillation μ F f q ^ q * μ A := by
@@ -147,9 +156,10 @@ theorem setLIntegral_eNorm_sub_rpow_le_conditionalOscillation (hq : 0 ≤ q) {n 
         (ENNReal.div_mul_cancel h₀ hA_top).symm
     _ ≤ conditionalOscillation μ F f q ^ q * μ A := by gcongr
 
-/-- Compare an increment `fⱼ - fₗ` on an `ℱⱼ`-measurable set `B` of finite measure with the
-increment `f_N - fₗ` from a later time `N`: the difference `f_N - fⱼ` is a test of the conditional
-oscillation starting at time `j + 1`, and `(x + y)^q ≤ 2^(max(q, 1) - 1) (x^q + y^q)`. -/
+/-- Compare an increment $`f_j - f_l` on an $`\mathcal{F}_j`-measurable set {lean}`B` of finite
+measure with the increment $`f_N - f_l` from a later time {lean}`N`: the difference $`f_N - f_j` is
+a test of the conditional oscillation starting at time $`j + 1`, and
+$`(x + y)^q \le 2^{\max(q, 1) - 1} (x^q + y^q)`. -/
 private theorem setLIntegral_eNorm_sub_rpow_le_of_lt (hf : ∀ n, AEStronglyMeasurable (f n) μ)
     (hq : 0 ≤ q) {j N l : ℤ} (hjN : j < N) {B : Set Ω} (hB : MeasurableSet[F j] B)
     (hB_top : μ B ≠ ∞) :
@@ -174,9 +184,9 @@ private theorem setLIntegral_eNorm_sub_rpow_le_of_lt (hf : ∀ n, AEStronglyMeas
     _ ≤ _ := by gcongr
 
 /-- The finite partial sums of the decomposition of the stopped moment along the sets
-`A ∩ {τ = k + i}` (`MeasureTheory.setLIntegral_stoppedValue_eq_tsum_add`) are bounded
-by `2^max(q, 1) A_q^q μ(A)`: compare each stopped increment with the increment from the time
-`k + N`, which is a test of the conditional oscillation on `A` itself. -/
+$`A \cap \{\tau = k + i\}` ({name}`MeasureTheory.setLIntegral_stoppedValue_eq_tsum_add`) are bounded
+by $`2^{\max(q, 1)} A_q^q \mu(A)`: compare each stopped increment with the increment from the time
+$`k + N`, which is a test of the conditional oscillation on {lean}`A` itself. -/
 private theorem sum_setLIntegral_inter_eq_le (hf : ∀ n, AEStronglyMeasurable (f n) μ)
     (hq : 0 ≤ q) {τ : Ω → WithTop ℤ} (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A)
     (hA_top : μ A ≠ ∞) (N : ℕ) :
@@ -210,9 +220,10 @@ private theorem sum_setLIntegral_inter_eq_le (hf : ∀ n, AEStronglyMeasurable (
           ENNReal.rpow_add _ _ two_ne_zero ENNReal.ofNat_ne_top, ENNReal.rpow_one]
         ring
 
-/-- **Stopped oscillation moment.** Let `τ ≥ k` be a stopping time on an `ℱₖ`-measurable set
-`A` of finite measure. Counting only the finite values of `τ`, the stopped increment
-`‖f_τ - fₖ₋₁‖` satisfies `∫_A ‖f_τ - fₖ₋₁‖^q ≤ 2^max(q, 1) A_q^q μ(A)`. -/
+/-- *Stopped oscillation moment.* Let $`\tau \ge k` be a stopping time on an
+$`\mathcal{F}_k`-measurable set {lean}`A` of finite measure. Counting only the finite values of
+{lean}`τ`, the stopped increment $`\|f_{\tau} - f_{k-1}\|` satisfies
+$`\int_A \|f_\tau - f_{k-1}\|^q \le 2^{\max(q, 1)} A_q^q \mu(A)`. -/
 theorem setLIntegral_eNorm_stoppedValue_sub_rpow_le_of_ne_top
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hq : 0 ≤ q) {τ : Ω → WithTop ℤ}
     (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A) (hA_top : μ A ≠ ∞)
@@ -224,9 +235,10 @@ theorem setLIntegral_eNorm_stoppedValue_sub_rpow_le_of_ne_top
     fun n ω ↦ ‖f n ω - f (k - 1) ω‖ₑ ^ q).trans_le
     (ENNReal.tsum_le_of_sum_range_le (sum_setLIntegral_inter_eq_le hf hq hτ hA hA_top))
 
-/-- **Stopped oscillation moment.** Let `τ ≥ k` be a stopping time on an `ℱₖ`-measurable set
-`A`, and let `μ` be σ-finite on `ℱₖ`. Counting only the finite values of `τ`, the stopped
-increment `‖f_τ - fₖ₋₁‖` satisfies `∫_A ‖f_τ - fₖ₋₁‖^q ≤ 2^max(q, 1) A_q^q μ(A)`. -/
+/-- *Stopped oscillation moment.* Let $`\tau \ge k` be a stopping time on an
+$`\mathcal{F}_k`-measurable set {lean}`A`, and let {lean}`μ` be σ-finite on $`\mathcal{F}_k`.
+Counting only the finite values of {lean}`τ`, the stopped increment $`\|f_{\tau} - f_{k-1}\|`
+satisfies $`\int_A \|f_\tau - f_{k-1}\|^q \le 2^{\max(q, 1)} A_q^q \mu(A)`. -/
 theorem setLIntegral_eNorm_stoppedValue_sub_rpow_le [SigmaFinite (μ.trim (F.le k))]
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hq : 0 ≤ q) {τ : Ω → WithTop ℤ}
     (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A)
@@ -252,8 +264,9 @@ theorem setLIntegral_eNorm_stoppedValue_sub_rpow_le [SigmaFinite (μ.trim (F.le 
         gcongr
         exact inter_subset_left
 
-/-- Markov's inequality for the stopped increments: the part of `A` where `τ` is finite and
-`‖f_τ - fₖ₋₁‖ > a` has `a^q` times its measure bounded by `∫_A ‖f_τ - fₖ₋₁‖^q`. -/
+/-- Markov's inequality for the stopped increments: the part of {lean}`A` where {lean}`τ` is finite
+and $`\|f_{\tau} - f_{k-1}\| > a` has $`a^q` times its measure bounded by
+$`\int_A \|f_{\tau} - f_{k-1}\|^q`. -/
 private theorem rpow_mul_measure_inter_lt_eNorm_sub_le_setLIntegral
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hq : 0 ≤ q) {τ : Ω → WithTop ℤ}
     (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A) (a : ℝ≥0∞) :
@@ -269,9 +282,10 @@ private theorem rpow_mul_measure_inter_lt_eNorm_sub_le_setLIntegral
         (g := fun n ω ↦ ‖f n ω - f (k - 1) ω‖ₑ ^ q)
         (fun n ↦ ((hf n).sub (hf _)).eNorm.pow_const q) (a ^ q)
 
-/-- **Stopped oscillation tail.** Let `τ ≥ k` be a stopping time on an `ℱₖ`-measurable set `A`
-of finite measure. The part of `A` where `τ` is finite and the stopped increment `‖f_τ - fₖ₋₁‖`
-exceeds `a` has measure at most `2^max(q, 1) (A_q / a)^q μ(A)`, written without division. -/
+/-- *Stopped oscillation tail.* Let $`\tau \ge k` be a stopping time on an
+$`\mathcal{F}_k`-measurable set {lean}`A` of finite measure. The part of {lean}`A` where {lean}`τ`
+is finite and the stopped increment $`\|f_{\tau} - f_{k-1}\|` exceeds {lean}`a` has measure at most
+$`2^{\max(q, 1)} (A_q / a)^q \mu(A)`, written without division. -/
 theorem rpow_mul_measure_inter_lt_eNorm_sub_le_conditionalOscillation_of_ne_top
     (hf : ∀ n, AEStronglyMeasurable (f n) μ) (hq : 0 ≤ q) {τ : Ω → WithTop ℤ}
     (hτ : IsStoppingTime F τ) (hA : MeasurableSet[F k] A) (hA_top : μ A ≠ ∞)
@@ -281,9 +295,10 @@ theorem rpow_mul_measure_inter_lt_eNorm_sub_le_conditionalOscillation_of_ne_top
   (rpow_mul_measure_inter_lt_eNorm_sub_le_setLIntegral hf hq hτ hA a).trans
     (setLIntegral_eNorm_stoppedValue_sub_rpow_le_of_ne_top hf hq hτ hA hA_top hk)
 
-/-- **Stopped oscillation tail.** Let `τ ≥ k` be a stopping time on an `ℱₖ`-measurable set `A`,
-and let `μ` be σ-finite on `ℱₖ`. The part of `A` where `τ` is finite and the stopped increment
-`‖f_τ - fₖ₋₁‖` exceeds `a` has measure at most `2^max(q, 1) (A_q / a)^q μ(A)`, written without
+/-- *Stopped oscillation tail.* Let $`\tau \ge k` be a stopping time on an
+$`\mathcal{F}_k`-measurable set {lean}`A`, and let {lean}`μ` be σ-finite on $`\mathcal{F}_k`. The
+part of {lean}`A` where {lean}`τ` is finite and the stopped increment $`\|f_{\tau} - f_{k-1}\|`
+exceeds {lean}`a` has measure at most $`2^{\max(q, 1)} (A_q / a)^q \mu(A)`, written without
 division. -/
 theorem rpow_mul_measure_inter_lt_eNorm_sub_le_conditionalOscillation
     [SigmaFinite (μ.trim (F.le k))]

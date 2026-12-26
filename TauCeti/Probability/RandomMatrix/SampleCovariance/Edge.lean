@@ -19,42 +19,46 @@ import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Bound
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Integrability
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Truncation
 import TauCeti.Probability.RandomMatrix.SpectralMoment.Extremes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The largest eigenvalue of a sample covariance matrix
 
-Let `Xₙ` be the top-left `p(n) × n` corner of an array of independent complex entries with a
+Let $`X_n` be the top-left $`p(n) \times n` corner of an array of independent complex entries with a
 common centred law of unit second absolute moment and finite fourth moment, where
-`p(n) / n → y > 0`. The largest eigenvalue of the sample covariance `Sₙ = XₙXₙᴴ/n` converges
-almost surely to the upper edge `(1 + √y)²` of the Marchenko–Pastur law `MP_y`.
+$`p(n) / n \to y > 0`. The largest eigenvalue of the sample covariance
+$`S_n = X_n X_n^{\mathsf{H}} / n` converges almost surely to the upper edge $`(1 + \sqrt{y})^2` of
+the Marchenko–Pastur law $`\operatorname{MP}_y`.
 
-The proof first reduces the limit to a growing trace bound on the matrices `Tₙ` of centered
-truncations of the entries at `n^a`, with `a > 1/4`: for each threshold `r > (1 + √y)²`, the
-expected real trace of the `2 kₙ`-th power of the sample covariance of `Tₙ` is eventually at most
-`C (n + 1)^d t^(2 kₙ)` with `0 < t < r`, where the orders satisfy `kₙ ≥ B log (n + 1)` eventually
-and `2 B log (r / t) > d + 1`. The lower half, that the largest eigenvalue eventually exceeds every
-`c < (1 + √y)²`, is a consequence of the almost-sure Marchenko–Pastur law
-`TauCeti.Probability.marchenkoPastur_ae`. For the upper half, the trace bound and Borel–Cantelli
-give operator-norm bounds for the sample covariance of the truncated corners. These transfer to
-`Xₙ / √n`, since the corners and their truncations differ by `o(√n)` in operator norm, and the
-largest eigenvalue of `Sₙ` is `‖Xₙ‖² / n`.
+The proof first reduces the limit to a growing trace bound on the matrices $`T_n` of centered
+truncations of the entries at $`n^a`, with $`a > 1/4`: for each threshold $`r > (1 + \sqrt{y})^2`,
+the expected real trace of the $`2 k_n`-th power of the sample covariance of $`T_n` is eventually at
+most $`C (n + 1)^d t^{2 k_n}` with $`0 < t < r`, where the orders satisfy $`k_n \ge B \log (n + 1)`
+eventually and $`2 B \log (r / t) > d + 1`. The lower half, that the largest eigenvalue eventually
+exceeds every $`c < (1 + \sqrt{y})^2`, is a consequence of the almost-sure Marchenko–Pastur law
+{name}`TauCeti.Probability.marchenkoPastur_ae`. For the upper half, the trace bound and
+Borel–Cantelli give operator-norm bounds for the sample covariance of the truncated corners. These
+transfer to $`X_n / \sqrt{n}`, since the corners and their truncations differ by $`o(\sqrt{n})` in
+operator norm, and the largest eigenvalue of $`S_n` is $`\|X_n\|^2 / n`.
 
-The trace bound holds at truncation radius `n ^ (1 / 3)` and orders of logarithmic size, by the
-Füredi–Komlós bound `ProbabilityTheory.iIndepFun.norm_integral_trace_pow_sampleCovariance_le`
-with the parameter `γ` a constant multiple of `n ^ (-1 / 12)`.
+The trace bound holds at truncation radius $`n^{1 / 3}` and orders of logarithmic size, by the
+Füredi–Komlós bound {name}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_sampleCovariance_le`
+with the parameter $`\gamma` a constant multiple of $`n^{-1 / 12}`.
 
 ## Main results
 
-* `TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_sampleCovariance`: the almost-sure limit of
-  the largest eigenvalue.
-* `ae_tendsto_eigenvalues₀_zero_sampleCovariance_of_integral_re_trace_pow_two_mul_le`, in the
-  same namespace: its reduction to a growing trace bound.
+* {forward}`TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_sampleCovariance`: the almost-sure
+  limit of the largest eigenvalue.
+* {forward (full := TauCeti.Probability.ae_tendsto_eigenvalues₀_zero_sampleCovariance_of_integral_re_trace_pow_two_mul_le)}`ae_tendsto_eigenvalues₀_zero_sampleCovariance_of_integral_re_trace_pow_two_mul_le`,
+  in the same namespace: its reduction to a growing trace bound.
 
 ## References
 
 * Y. Q. Yin, Z. D. Bai, P. R. Krishnaiah, *On the limit of the largest eigenvalue of the large
   dimensional sample covariance matrix*, Probab. Theory Related Fields 78 (1988).
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), Theorem 2.15.
 -/
 
@@ -68,15 +72,17 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {p : ℕ → ℕ} [∀ n, NeZero (p n)]
   {y : ℝ≥0}
 
-/-- Let the entries of an array indexed by `ℕ × ℕ` be independent with a common centred law `ν`
-of unit second absolute moment and finite fourth moment, let `p(n) ≥ 1` with `p(n) / n → y > 0`,
-and let `Xₙ` be the top-left `p(n) × n` corner. Then the largest eigenvalue of the sample
-covariance `XₙXₙᴴ/n` converges almost surely to `(1 + √y)²`, provided the following trace bound
-holds at each threshold `r > (1 + √y)²`. For all sufficiently large `n`, the expected real trace
-of the `2 * k n`-th power of the sample covariance of the matrix of centered truncations of the
-entries of `Xₙ` at `n ^ a`, with `a > 1/4`, is at most `C * (n + 1)^d * t^(2 * k n)`. The scale
-`0 < t < r`, the constants `B`, `C`, `d` and the orders `k n` may depend on `r`; the orders
-satisfy `k n ≥ B * log (n + 1)` eventually and `2 * B * log (r / t) > d + 1`. -/
+/-- Let the entries of an array indexed by $`\mathbb{N} \times \mathbb{N}` be independent with a
+common centred law {lean}`ν` of unit second absolute moment and finite fourth moment, let
+$`p(n) \ge 1` with $`p(n) / n \to y > 0`, and let $`X_n` be the top-left $`p(n) \times n` corner.
+Then the largest eigenvalue of the sample covariance $`X_n X_n^{\mathsf{H}} / n` converges almost
+surely to $`(1 + \sqrt{y})^2`, provided the following trace bound holds at each threshold
+$`r > (1 + \sqrt{y})^2`. For all sufficiently large $`n`, the expected real trace of the
+$`2 \cdot k(n)`-th power of the sample covariance of the matrix of centered truncations of the
+entries of $`X_n` at $`n^a`, with $`a > 1/4`, is at most
+$`C \cdot (n + 1)^d \cdot t^{2 \cdot k(n)}`. The scale $`0 < t < r`, the constants $`B`, $`C`, $`d`
+and the orders $`k(n)` may depend on $`r`; the orders satisfy $`k(n) \ge B \cdot \log(n + 1)`
+eventually and $`2 \cdot B \cdot \log (r / t) > d + 1`. -/
 theorem ae_tendsto_eigenvalues₀_zero_sampleCovariance_of_integral_re_trace_pow_two_mul_le
     {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1)
@@ -139,9 +145,10 @@ theorem ae_tendsto_eigenvalues₀_zero_sampleCovariance_of_integral_re_trace_pow
     _ < √c ^ 2 := pow_lt_pow_left₀ hX (by positivity) two_ne_zero
     _ = c := Real.sq_sqrt hc₀
 
-/-- At a truncation radius `R` with `(2 * R) ^ 2 ≤ γ ^ 4 * √(m * n)` and `0 ≤ γ ≤ 1`, the
-expected real traces of the powers of the sample covariance of the matrices of centered
-truncations of the `m × n` corner obey the Füredi–Komlós bound with variance `1`. -/
+/-- At a truncation radius {lean}`R` with $`(2 \cdot R)^2 \le \gamma^4 \cdot \sqrt{m \cdot n}` and
+$`0 \le \gamma \le 1`, the expected real traces of the powers of the sample covariance of the
+matrices of centered truncations of the $`m \times n` corner obey the Füredi–Komlós bound with
+variance $`1`. -/
 private theorem integral_re_trace_pow_sampleCovariance_centeredTruncation_le
     {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) {m n : ℕ} {γ : ℝ} {R : ℝ≥0}
@@ -172,9 +179,9 @@ private theorem integral_re_trace_pow_sampleCovariance_centeredTruncation_le
   exact (RCLike.re_le_norm _).trans hbound
 
 omit [∀ n, NeZero (p n)] in
-/-- The bases `(1 + sₙ + δₙ * sₙ) * (1 + sₙ + δₙ)` of the trace bounds, with `sₙ = √(p n / n)`,
-`δₙ = 2 * (2 * kₙ) * C / n ^ (1 / 12)` and `kₙ = ⌈B * log (n + 1)⌉₊`, tend to the upper edge
-`(1 + √y)²`. -/
+/-- The bases $`(1 + s_n + \delta_n \cdot s_n) \cdot (1 + s_n + \delta_n)` of the trace bounds, with
+$`s_n = \sqrt{p n / n}`, $`\delta_n = 2 \cdot (2 \cdot k_n) \cdot C / n^{1 / 12}` and
+$`k_n = \lceil B \cdot \log (n + 1)\rceil_+`, tend to the upper edge $`(1 + \sqrt{y})^2`. -/
 private theorem tendsto_one_add_sqrt_mul_one_add_sqrt (hp : Tendsto (fun n ↦ (p n : ℝ) / n)
     atTop (𝓝 y)) (B C : ℝ) :
     Tendsto (fun n : ℕ ↦ 1 * (1 + √((p n : ℝ) / n) +
@@ -198,9 +205,10 @@ private theorem tendsto_one_add_sqrt_mul_one_add_sqrt (hp : Tendsto (fun n ↦ (
   simpa [sq] using ((h₁.add (hδ.mul hs)).mul (h₁.add hδ)).const_mul 1
 
 omit [∀ n, NeZero (p n)] in
-/-- At truncation radius `n ^ (1 / 3)` and orders `kₙ = ⌈B * log (n + 1)⌉₊`, the expected real
-traces of the `2 * kₙ`-th powers of the sample covariances of the centered truncated corners are
-eventually at most `(y + 1) * (n + 1) * t ^ (2 * kₙ)`, for every `t > (1 + √y)²`. -/
+/-- At truncation radius $`n^{1 / 3}` and orders $`k_n = \lceil B \cdot \log (n + 1)\rceil_+`, the
+expected real traces of the $`2 \cdot k_n`-th powers of the sample covariances of the centered
+truncated corners are eventually at most $`(y + 1) \cdot (n + 1) \cdot t^{2 \cdot k_n}`, for every
+$`t > (1 + \sqrt{y})^2`. -/
 private theorem eventually_integral_re_trace_pow_sampleCovariance_centeredTruncation_le
     {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1) (hy : 0 < y)
@@ -255,11 +263,12 @@ private theorem eventually_integral_re_trace_pow_sampleCovariance_centeredTrunca
   exact mul_le_mul (hpy.trans (mul_le_mul_of_nonneg_left (by linarith) (by positivity)))
     (pow_le_pow_left₀ (by positivity) hb.le _) (by positivity) (by positivity)
 
-/-- **Largest eigenvalue of a sample covariance matrix.** Let the entries of an array indexed by
-`ℕ × ℕ` be independent with a common centred law `ν` of unit second absolute moment and finite
-fourth moment, let `p(n) ≥ 1` with `p(n) / n → y > 0`, and let `Xₙ` be the top-left `p(n) × n`
-corner. Then almost surely the largest eigenvalue of the sample covariance `XₙXₙᴴ/n` converges to
-`(1 + √y)²`, the upper edge of the Marchenko–Pastur law `MP_y`. -/
+/-- *Largest eigenvalue of a sample covariance matrix.* Let the entries of an array indexed by
+$`\mathbb{N} \times \mathbb{N}` be independent with a common centred law {lean}`ν` of unit second
+absolute moment and finite fourth moment, let $`p(n) \ge 1` with $`p(n) / n \to y > 0`, and let
+$`X_n` be the top-left $`p(n) \times n` corner. Then almost surely the largest eigenvalue of the
+sample covariance $`X_n X_n^{\mathsf{H}} / n` converges to $`(1 + \sqrt{y})^2`, the upper edge of
+the Marchenko–Pastur law $`\operatorname{MP}_y`. -/
 theorem ae_tendsto_eigenvalues₀_zero_sampleCovariance
     {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ} (hx : ∀ ij, HasLaw (x ij) ν P)
     (hindep : iIndepFun x P) (hmean : ∫ z, z ∂ν = 0) (hvar : ∫ z, ‖z‖ ^ 2 ∂ν = 1)

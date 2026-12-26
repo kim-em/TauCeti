@@ -12,18 +12,21 @@ import TauCeti.Algebra.BigOperators.Ring.Int
 import TauCeti.Data.Set.Pi
 import TauCeti.MeasureTheory.Group.Arithmetic
 
+set_option doc.verso true
+
 /-!
 # Endpoint probabilities of a simple random walk
 
-The position of the walk driven by `ξ` is `partialSum ξ n`, the sum of its first `n` steps.
-Finite path events have probability equal to their number of sign vectors divided by `2 ^ n`.
-In particular, the endpoint `n - 2 * k` has probability `n.choose k / 2 ^ n`, and the return
-probability at time `2 * n` is `n.centralBinom / 4 ^ n`.
-Almost surely the position at time `n` is `n - 2 * j` for some `j ≤ n`. A path event determined
-by finitely many steps has the same probability for every simple random walk.
+The position of the walk driven by $`\xi` is $`\operatorname{partialSum}(\xi, n)`, the sum of its
+first $`n` steps. Finite path events have probability equal to their number of sign vectors divided
+by $`2^n`. In particular, the endpoint $`n - 2 \cdot k` has probability
+{forward_lean (ns := TauCeti)}`((n : ℕ).choose k : ℝ) / 2 ^ n`, and the return probability at time
+$`2 \cdot n` is {forward_lean (ns := TauCeti)}`((n : ℕ).centralBinom : ℝ) / 4 ^ n`. Almost surely
+the position at time $`n` is $`n - 2 \cdot j` for some $`j \le n`. A path event determined by
+finitely many steps has the same probability for every simple random walk.
 
-The counting input is `TauCeti.card_filter_sum_units_eq_card_sub_two_mul_eq_choose`.
-The probabilistic formulas are those of R. Durrett, *Probability: Theory and Examples*,
+The counting input is {name}`TauCeti.card_filter_sum_units_eq_card_sub_two_mul_eq_choose`.
+The probabilistic formulas are those of R. Durrett, _Probability: Theory and Examples_,
 fifth edition, §4.9, equation (4.9.1).
 -/
 
@@ -42,7 +45,7 @@ theorem IsSimpleRandomWalk.aemeasurable_partialSum (h : IsSimpleRandomWalk P ξ)
   (aestronglyMeasurable_partialSum fun i _ ↦
     (h.hasLaw i).aemeasurable.aestronglyMeasurable).aemeasurable
 
-/-- Almost surely, the position at time `n` is `n - 2 * j` for some number `j ≤ n` of
+/-- Almost surely, the position at time {lean}`n` is $`n - 2 \cdot j` for some number $`j \le n` of
 down-steps. -/
 theorem IsSimpleRandomWalk.ae_exists_partialSum_eq_sub_two_mul (h : IsSimpleRandomWalk P ξ)
     (n : ℕ) : ∀ᵐ ω ∂P, ∃ j ≤ n, partialSum ξ n ω = n - 2 * j := by
@@ -58,7 +61,7 @@ theorem IsSimpleRandomWalk.ae_exists_partialSum_eq_sub_two_mul (h : IsSimpleRand
     · exact ⟨j + 1, by omega, by rw [h1]; push_cast; ring⟩
 
 /-- Every finite path event has the uniform sign-counting probability. The predicate may depend
-on the whole vector of the first `n` steps, rather than just their sum. -/
+on the whole vector of the first {lean}`n` steps, rather than just their sum. -/
 theorem IsSimpleRandomWalk.measure_steps_mem_eq_card (h : IsSimpleRandomWalk P ξ) (n : ℕ)
     (s : Set (Fin n → ℤ))
     [DecidablePred fun ε : Fin n → ℤˣ ↦ (fun i ↦ (ε i : ℤ)) ∈ s] :
@@ -72,7 +75,7 @@ theorem IsSimpleRandomWalk.measure_steps_mem_eq_card (h : IsSimpleRandomWalk P �
     Measure.uniformOfFinset_apply]
   simp
 
-/-- A path event determined by the first `n` steps has the same probability for every simple
+/-- A path event determined by the first {lean}`n` steps has the same probability for every simple
 random walk, on whatever probability space it is defined. -/
 theorem IsSimpleRandomWalk.measure_setOf_eq_of_isSimpleRandomWalk
     (h : IsSimpleRandomWalk P ξ) {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
@@ -100,7 +103,7 @@ theorem IsSimpleRandomWalk.measure_partialSum_eq_card
   simp only [Set.mem_ofPred_eq, partialSum_apply]
   rw [Fin.sum_univ_eq_sum_range (fun i ↦ ξ i ω) n]
 
-/-- The probability of the endpoint with `k` down-steps. This holds also for `k > n`,
+/-- The probability of the endpoint with {lean}`k` down-steps. This holds also for $`k > n`,
 when the binomial coefficient and the event both vanish. -/
 theorem IsSimpleRandomWalk.measure_partialSum_eq_sub_two_mul
     (h : IsSimpleRandomWalk P ξ) (n k : ℕ) :
@@ -112,7 +115,7 @@ theorem IsSimpleRandomWalk.measure_partialSum_eq_sub_two_mul
   rw [h.measure_partialSum_eq_card, hc]
 
 /-- The binomial law of a simple random walk, including the zero mass of endpoints outside
-`[-n, n]` or of the wrong parity. The binomial index is the number of up-steps. -/
+$`[-n, n]` or of the wrong parity. The binomial index is the number of up-steps. -/
 theorem IsSimpleRandomWalk.measure_partialSum_eq
     (h : IsSimpleRandomWalk P ξ) (n : ℕ) (x : ℤ) :
     P {ω | partialSum ξ n ω = x} =
@@ -141,7 +144,7 @@ theorem IsSimpleRandomWalk.measure_partialSum_eq
       exact ⟨abs_le.mpr (by constructor <;> omega), Int.even_iff.mpr (by omega)⟩
     simp only [hempty, Finset.card_empty, Nat.cast_zero, ENNReal.zero_div]
 
-/-- At even times, the return probability is the central binomial coefficient divided by `4^n`. -/
+/-- At even times, the return probability is the central binomial coefficient divided by $`4^n`. -/
 theorem IsSimpleRandomWalk.measure_partialSum_two_mul_eq_zero_eq_centralBinom_div
     (h : IsSimpleRandomWalk P ξ) (n : ℕ) :
     P {ω | partialSum ξ (2 * n) ω = 0} = (n.centralBinom : ℝ≥0∞) / 4 ^ n := by

@@ -9,13 +9,15 @@ public import Mathlib.MeasureTheory.Measure.Filter
 public import Mathlib.Topology.Order.Cadlag
 import TauCeti.Topology.Closure
 
+set_option doc.verso true
+
 /-!
 # Simultaneous almost-sure monotonicity of right-continuous processes
 
-If a process `X : ι → Ω → β` on a densely ordered separable linear order is almost surely
-nondecreasing between each fixed pair of times `s ≤ t` and has almost surely right-continuous paths
-into an order-closed topological preorder `β`, then almost surely the entire sample path `X · ω` is
-monotone simultaneously across all times.
+If a process $`X : \iota \to \Omega \to \beta` on a densely ordered separable linear order is almost
+surely nondecreasing between each fixed pair of times $`s \le t` and has almost surely
+right-continuous paths into an order-closed topological preorder $`\beta`, then almost surely the
+entire sample path $`X \cdot \omega` is monotone simultaneously across all times.
 -/
 
 public section

@@ -7,12 +7,14 @@ module
 
 public import TauCeti.Probability.RandomMatrices.Ginibre.Basic
 
+set_option doc.verso true
+
 /-!
 # Gamma marginals of complex Gaussian Gram matrices
 
-The diagonal entries of an `m`-dimensional complex Gaussian Gram matrix with `n > 0` samples
-are independent gamma variables with shape `n` and rate one. Its trace has gamma law with
-shape `m * n` when both dimensions are positive. In dimension one this identifies the Gram
+The diagonal entries of an $`m`-dimensional complex Gaussian Gram matrix with $`n > 0` samples
+are independent gamma variables with shape $`n` and rate one. Its trace has gamma law with
+shape $`m \cdot n` when both dimensions are positive. In dimension one this identifies the Gram
 eigenvalue law explicitly, including the exponential law for one sample.
 
 The independence is a joint-law statement: each diagonal is the squared norm of a different
@@ -21,7 +23,7 @@ Gram matrix is zero, rather than a gamma variable of shape zero.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §4.1.1.
 -/
 
@@ -70,7 +72,7 @@ theorem map_apply_diag_re_gaussianGramComplex (m n : ℕ) [NeZero n] (i : Fin m)
     ← map_diag_re_gaussianGramComplex m n, Measure.map_map (by fun_prop) (by fun_prop)]
   rfl
 
-/-- The trace of a standard complex Gaussian Gram matrix is gamma with shape `m * n`
+/-- The trace of a standard complex Gaussian Gram matrix is gamma with shape $`m \cdot n`
 and rate one when both dimensions are positive. -/
 theorem map_trace_re_gaussianGramComplex (m n : ℕ) [NeZero m] [NeZero n] :
     (gaussianGramComplex m n).map (fun A ↦ A.trace.re) = gammaMeasure (m * n) 1 := by
@@ -94,8 +96,8 @@ open TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {m n : ℕ}
   {A : Ω → Matrix (Fin m) (Fin m) ℂ}
 
-/-- For positive sample size `n`, the real diagonal entries of a complex Gaussian Gram random
-matrix are independent gamma variables with shape `n` and rate one. -/
+/-- For positive sample size {lean}`n`, the real diagonal entries of a complex Gaussian Gram random
+matrix are independent gamma variables with shape {lean}`n` and rate one. -/
 theorem HasLaw.diag_re_gaussianGramComplex [NeZero n]
     (hA : HasLaw A (gaussianGramComplex m n) P) :
     HasLaw (fun ω i ↦ (A ω i i).re) (Measure.pi fun _ : Fin m ↦ gammaMeasure n 1) P :=
@@ -113,7 +115,7 @@ theorem HasLaw.apply_diag_re_gaussianGramComplex [NeZero n]
     (fun A : Matrix (Fin m) (Fin m) ℂ ↦ (A i i).re)).aemeasurable)
     (map_apply_diag_re_gaussianGramComplex m n i)).comp hA
 
-/-- The trace of a complex Gaussian Gram random matrix has gamma law with shape `m * n`.
+/-- The trace of a complex Gaussian Gram random matrix has gamma law with shape $`m \cdot n`.
 Both dimensions must be positive. -/
 theorem HasLaw.trace_re_gaussianGramComplex [NeZero m] [NeZero n]
     (hA : HasLaw A (gaussianGramComplex m n) P) :

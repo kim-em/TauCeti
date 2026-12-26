@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.PointProcess.Poisson.Superposition.Countable
 
+set_option doc.verso true
+
 /-!
 # Finite independent superposition of Poisson random measures
 
@@ -22,7 +24,7 @@ their pairwise independence, is computed directly from their Laplace functionals
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Theorem 3.3 (superposition).
 -/
 

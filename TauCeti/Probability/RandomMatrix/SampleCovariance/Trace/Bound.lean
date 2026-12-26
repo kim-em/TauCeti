@@ -9,35 +9,40 @@ public import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Word
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Combinatorics.TraceWord.Bipartite.Coding
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Füredi–Komlós bound on growing sample covariance traces
 
-Let `X` be a random `p × n` matrix with independent, almost everywhere strongly measurable,
-centred entries, bounded by `K` almost surely and with second absolute moments at most `v ≥ 0`,
-and let `S = X Xᴴ / n`. If `K ^ 2 ≤ v * γ ^ 4 * √(p * n)` with `0 ≤ γ ≤ 1`, then for every `k`,
-writing `y = p / n`,
+Let $`X` be a random $`p \times n` matrix with independent, almost everywhere strongly measurable,
+centred entries, bounded by $`K` almost surely and with second absolute moments at most $`v \ge 0`,
+and let $`S = X X^{\mathsf{H}} / n`. If $`K^2 \le v \cdot \gamma^4 \cdot \sqrt{p \cdot n}` with
+$`0 \le \gamma \le 1`, then for every $`k`, writing $`y = p / n`,
 
-`‖E trace S ^ k‖ ≤ p * (v * (1 + √y + 2 * k * γ * √y) * (1 + √y + 2 * k * γ)) ^ k`.
+$`\|\mathbb{E} \operatorname{trace}(S^k)\| \le p \cdot (v \cdot (1 + \sqrt{y} + 2 \cdot k \cdot \gamma \cdot \sqrt{y}) \cdot (1 + \sqrt{y} + 2 \cdot k \cdot \gamma))^k`.
 
-The bound is uniform in `k`. For entries truncated at a power `n ^ a` with `a < 1/2`, a fixed
-variance bound `v > 0` and `p / n` bounded away from `0` and `∞`, the parameter `γ` can be chosen
-to decay like a negative power of `n`, so that `k * γ` tends to zero along orders `k` of
-logarithmic size. Then the expected trace grows at most like `p * (v * (1 + √y) ^ 2) ^ k`, the
-`k`-th power of the upper edge of the Marchenko–Pastur law of ratio `y` and scale `v`. This is
-the input of the moment method for the largest eigenvalue of a sample covariance matrix.
+The bound is uniform in $`k`. For entries truncated at a power $`n^a` with $`a < 1/2`, a fixed
+variance bound $`v > 0` and $`p / n` bounded away from $`0` and $`\infty`, the parameter $`\gamma`
+can be chosen to decay like a negative power of $`n`, so that $`k \cdot \gamma` tends to zero along
+orders $`k` of logarithmic size. Then the expected trace grows at most like
+$`p \cdot (v \cdot (1 + \sqrt{y})^2)^k`, the $`k`-th power of the upper edge of the Marchenko–Pastur
+law of ratio $`y` and scale $`v`. This is the input of the moment method for the largest eigenvalue
+of a sample covariance matrix.
 
 The proof expands the trace into closed bipartite words reading each position at least twice
-(`TauCeti.Probability.integral_trace_sampleCovariance_pow`). A position read `d` times contributes
-at most `K ^ (d - 2) * min v (K ^ 2)`
-(`ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`). The word weights are
-put in the form of the weighted bipartite Füredi–Komlós enumeration
-`TauCeti.sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge` by
-`TauCeti.pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge` and counted by it.
+({name}`TauCeti.Probability.integral_trace_sampleCovariance_pow`). A position read $`d` times
+contributes at most $`K^{d - 2} \cdot \min(v, K^2)`
+({name}`ProbabilityTheory.iIndepFun.norm_integral_prod_mul_star_le_of_norm_le`). The word weights
+are put in the form of the weighted bipartite Füredi–Komlós enumeration
+{name}`TauCeti.sum_pow_div_sqrt_mul_pow_le_of_no_singleton_edge` by
+{name}`TauCeti.pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge` and counted by it.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.norm_integral_trace_pow_sampleCovariance_le`: the trace bound.
+* {forward}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_sampleCovariance_le`: the trace
+  bound.
 
 ## References
 
@@ -45,7 +50,7 @@ put in the form of the weighted bipartite Füredi–Komlós enumeration
   dimensional sample covariance matrix*, Probab. Theory Related Fields 78 (1988), 509–521.
 * Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a
   review*, Statistica Sinica 9 (1999), Theorem 2.15.
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
 -/
 
@@ -60,9 +65,9 @@ open TauCeti TauCeti.Probability
 variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜] {P : Measure Ω}
   {X : Ω → Matrix p n 𝕜} [Fintype p] [Fintype n] [DecidableEq p]
 
-/-- With rows and columns, the expected trace of the `k`-th power of the sample covariance,
-`k ≠ 0`, is bounded by `n⁻ᵏ * (v * m) ^ k * m` times the weighted count of bipartite words of the
-bipartite Füredi–Komlós enumeration, where `m = √(p * n)`. -/
+/-- With rows and columns, the expected trace of the {lean}`k`-th power of the sample covariance,
+$`k \ne 0`, is bounded by $`n^{-k} \cdot (v \cdot m)^k \cdot m` times the weighted count of
+bipartite words of the bipartite Füredi–Komlós enumeration, where $`m = \sqrt{p \cdot n}`. -/
 private theorem norm_integral_trace_pow_sampleCovariance_le_mul_sum [DecidableEq n]
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
     (hXm : ∀ i j, AEStronglyMeasurable (fun ω ↦ X ω i j) P)
@@ -92,12 +97,14 @@ private theorem norm_integral_trace_pow_sampleCovariance_le_mul_sum [DecidableEq
   exact pow_card_bipartiteEdge_mul_pow_le_of_no_singleton_edge hk huw hv
     (by rwa [mul_right_comm])
 
-/-- **Füredi–Komlós bound on sample covariance traces.** Let the entries of a random `p × n`
-matrix `X` be independent, almost everywhere strongly measurable and centred, bounded by `K` in
-norm almost surely, and with second absolute moments at most `v ≥ 0`. If `0 ≤ γ ≤ 1` and
-`K ^ 2 ≤ v * γ ^ 4 * √(p * n)`, then for every `k` the expected trace of the `k`-th power of the
-sample covariance `X Xᴴ / n` has norm at most
-`p * (v * (1 + √y + 2 * k * γ * √y) * (1 + √y + 2 * k * γ)) ^ k`, where `y = p / n`. -/
+/-- *Füredi–Komlós bound on sample covariance traces.* Let the entries of a random $`p \times n`
+matrix {lean}`X` be independent, almost everywhere strongly measurable and centred, bounded by
+{lean}`K` in norm almost surely, and with second absolute moments at most $`v \ge 0`. If
+$`0 \le \gamma \le 1` and $`K^2 \le v \cdot \gamma^4 \cdot \sqrt{p \cdot n}`, then for every
+{lean}`k` the expected trace of the {lean}`k`-th power of the sample covariance
+$`X X^{\mathsf{H}} / n` has norm at most
+$`p \cdot (v \cdot (1 + \sqrt{y} + 2 \cdot k \cdot \gamma \cdot \sqrt{y}) \cdot (1 + \sqrt{y} + 2 \cdot k \cdot \gamma))^k`,
+where $`y = p / n`. -/
 theorem norm_integral_trace_pow_sampleCovariance_le
     (hindep : iIndepFun (fun ij : p × n ↦ fun ω ↦ X ω ij.1 ij.2) P)
     (hXm : ∀ i j, AEStronglyMeasurable (fun ω ↦ X ω i j) P)

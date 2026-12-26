@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 public import TauCeti.Probability.Moments.CenteredTruncation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounded centered approximation of Wigner off-diagonal entries
 
-Replacing the upper entries by their centered truncations at a cutoff `R` gives bounded entries,
+Replacing the upper entries by their centered truncations at a cutoff $`R` gives bounded entries,
 and preserves the joint independence of the upper and diagonal coordinates. The general facts that
 identically distributed variables and their centered truncations have the same joint law, and that
 on a probability space the centered truncation of an almost everywhere strongly measurable
-variable has zero mean, are `ProbabilityTheory.IdentDistrib.prodMk_centeredTruncation` and
-`MeasureTheory.AEStronglyMeasurable.integral_centeredTruncation` in
-`TauCeti.Probability.Moments.CenteredTruncation`.
+variable has zero mean, are {name}`ProbabilityTheory.IdentDistrib.prodMk_centeredTruncation` and
+{name}`MeasureTheory.AEStronglyMeasurable.integral_centeredTruncation` in
+{module}`TauCeti.Probability.Moments.CenteredTruncation`.
 
-On a probability space, every normalized entry of the zero-diagonal truncated corner of size `n`
-has norm at most `2R/√n`. When the upper entries of the corner are square-integrable with second
-moments at most `M ≥ 0`, each absolute entry moment of order `k + 2` is at most
-`(2R/√n)^k * (M/n)`, and a common square-integrable upper law gives the same bound with `M` its
-second moment. These entry bounds are the input that moment-method estimates of growing traces
-of the truncated corners need.
+On a probability space, every normalized entry of the zero-diagonal truncated corner of size $`n`
+has norm at most $`2R/\sqrt{n}`. When the upper entries of the corner are square-integrable with
+second moments at most $`M \ge 0`, each absolute entry moment of order $`k + 2` is at most
+$`(2R/\sqrt{n})^k \cdot (M/n)`, and a common square-integrable upper law gives the same bound with
+$`M` its second moment. These entry bounds are the input that moment-method estimates of growing
+traces of the truncated corners need.
 
-The expected normalized squared Frobenius error is at most the discarded second absolute moment
-when the upper entries of the corner have a common centered, square-integrable law on a probability
+The expected normalized squared Frobenius error is at most the discarded second absolute moment when
+the upper entries of the corner have a common centered, square-integrable law on a probability
 space. Through the Lipschitz perturbation bound, this controls the spectral statistics of the
-truncated corners in `TauCeti.Probability.RandomMatrix.Wigner.Truncation.SpectralMeasure`.
+truncated corners in
+{module -checked}`TauCeti.Probability.RandomMatrix.Wigner.Truncation.SpectralMeasure`.
 
 The diagonal is kept unchanged: it needs no moment assumption and may depend on the upper
 entries. Independence is needed only to assert independence of the approximating coordinates,
@@ -38,18 +42,20 @@ extending the moment method to finite-second-moment entry laws.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.wignerCoordinates_centeredTruncation` — truncating and centering
-  the upper coordinates of a corner preserves the joint independence of its Wigner coordinates.
-* `TauCeti.norm_wignerMatrix_centeredTruncation_zero_apply_le` — the entry bound `2R/√n`.
-* `TauCeti.integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le` and
-  `TauCeti.integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le_of_identDistrib` —
-  the bounds on absolute entry moments of order `k + 2`.
-* `TauCeti.Probability.inv_mul_integral_norm_wignerMatrix_sub_centeredTruncation_sq_le` — the
-  normalized mean-square Frobenius error bound.
+* {forward}`ProbabilityTheory.iIndepFun.wignerCoordinates_centeredTruncation` — truncating and
+  centering the upper coordinates of a corner preserves the joint independence of its Wigner
+  coordinates.
+* {forward}`TauCeti.norm_wignerMatrix_centeredTruncation_zero_apply_le` — the entry bound
+  $`2R/\sqrt{n}`.
+* {forward}`TauCeti.integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le` and
+  {forward}`TauCeti.integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le_of_identDistrib`
+  — the bounds on absolute entry moments of order $`k + 2`.
+* {forward}`TauCeti.Probability.inv_mul_integral_norm_wignerMatrix_sub_centeredTruncation_sq_le` —
+  the normalized mean-square Frobenius error bound.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), §2.1 and Lemma 2.1.19.
 -/
 
@@ -65,7 +71,7 @@ namespace TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {ξ : StrictUpper → Ω → ℂ} {η : ℕ → Ω → ℝ}
 
-/-- Truncating and centering the upper coordinates of the `n × n` corner preserves the joint
+/-- Truncating and centering the upper coordinates of the $`n \times n` corner preserves the joint
 independence of its Wigner coordinates, with the diagonal coordinates unchanged. -/
 theorem _root_.ProbabilityTheory.iIndepFun.wignerCoordinates_centeredTruncation {n : ℕ}
     (h : iIndepFun (fun k ω ↦ wignerCoordinates ξ η n ω k) P) (R : ℝ≥0) :
@@ -101,8 +107,8 @@ theorem norm_wignerMatrix_centeredTruncation_zero_apply_le [IsProbabilityMeasure
     exact div_le_div_of_nonneg_right (norm_centeredTruncation_le R ω) (Real.sqrt_nonneg _)
 
 /-- In a zero-diagonal centered truncated Wigner corner on a probability space with
-square-integrable upper entries, the absolute entry moment of order `k+2` is bounded
-by the upper-entry second-moment bound divided by the dimension, times `(2 * R / √n)^k`. -/
+square-integrable upper entries, the absolute entry moment of order $`k+2` is bounded by the
+upper-entry second-moment bound divided by the dimension, times $`(2 \cdot R / \sqrt{n})^k`. -/
 theorem integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le
     [IsProbabilityMeasure P] {n : ℕ} {M : ℝ} (hM : 0 ≤ M)
     (hLp : ∀ ij : StrictUpper, ij.val.2 < n → MemLp (ξ ij) 2 P)
@@ -124,8 +130,8 @@ theorem integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le
   ring
 
 /-- In a zero-diagonal centered truncated Wigner corner on a probability space, if the upper
-entries share a square-integrable law, the absolute entry moment of order `k+2` is bounded by
-`(2 * R / √n)^k` times the common second moment divided by the dimension. -/
+entries share a square-integrable law, the absolute entry moment of order $`k+2` is bounded by
+$`(2 \cdot R / \sqrt{n})^k` times the common second moment divided by the dimension. -/
 theorem integral_norm_wignerMatrix_centeredTruncation_zero_apply_pow_le_of_identDistrib
     {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'} {X : Ω' → ℂ}
     [IsProbabilityMeasure P] {n : ℕ}

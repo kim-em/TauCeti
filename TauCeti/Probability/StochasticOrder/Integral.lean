@@ -8,19 +8,21 @@ module
 public import TauCeti.Probability.StochasticOrder.Basic
 import TauCeti.MeasureTheory.Measure.Interval
 
+set_option doc.verso true
+
 /-!
 # Monotone tests for the usual stochastic order
 
-The usual stochastic order of real probability laws is equivalent to comparison of the
-expectations of all integrable nondecreasing real functions. For two laws in this order,
-equality of expectations for a single strictly increasing test function identifies the laws.
-In particular, if real random variables `Z` and `W`, integrable under probability measures `P` and
-`Q` respectively, have tail probabilities `P {τ ≤ Z} ≤ Q {τ ≤ W}` for every real `τ`, then the
-expectation of `Z` under `P` is at most the expectation of `W` under `Q`.
+The usual stochastic order of real probability laws is equivalent to comparison of the expectations
+of all integrable nondecreasing real functions. For two laws in this order, equality of expectations
+for a single strictly increasing test function identifies the laws. In particular, if real random
+variables $`Z` and $`W`, integrable under probability measures $`P` and $`Q` respectively, have tail
+probabilities $`P\{\tau \le Z\} \le Q\{\tau \le W\}` for every real $`\tau`, then the expectation of
+$`Z` under $`P` is at most the expectation of $`W` under $`Q`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, (1.A.7) and Theorem 1.A.8.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, (1.A.7) and Theorem 1.A.8.
 -/
 
 public section
@@ -79,9 +81,10 @@ namespace MeasureTheory.Integrable
 variable {X Y : Type*} [MeasurableSpace X] [MeasurableSpace Y] {P : Measure X} {Q : Measure Y}
   [IsProbabilityMeasure P] [IsProbabilityMeasure Q]
 
-/-- **Expectations from a comparison of tails.** If real random variables `Z` and `W`, integrable
-under probability measures `P` and `Q` respectively, satisfy `P {τ ≤ Z} ≤ Q {τ ≤ W}` for every
-real `τ`, then the expectation of `Z` under `P` is at most the expectation of `W` under `Q`. -/
+/-- *Expectations from a comparison of tails.* If real random variables {lean}`Z` and {lean}`W`,
+integrable under probability measures {lean}`P` and {lean}`Q` respectively, satisfy
+$`P\{\tau \le Z\} \le Q\{\tau \le W\}` for every real $`\tau`, then the expectation of {lean}`Z`
+under {lean}`P` is at most the expectation of {lean}`W` under {lean}`Q`. -/
 theorem integral_le_integral_of_forall_measureReal_le {Z : X → ℝ} {W : Y → ℝ}
     (hZ : Integrable Z P) (hW : Integrable W Q)
     (h : ∀ τ, P.real {x | τ ≤ Z x} ≤ Q.real {y | τ ≤ W y}) :

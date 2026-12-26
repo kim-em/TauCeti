@@ -7,30 +7,35 @@ module
 
 public import TauCeti.Probability.Hazard
 public import TauCeti.Probability.StochasticOrder.HazardRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The hazard rate order for laws with densities
 
-For laws `μ, ν` on `ℝ` with Lebesgue densities `f, g`, the hazard rates are `f / (1 - cdf μ)` and
-`g / (1 - cdf ν)`. This file shows that a pointwise comparison of the hazard rates gives the hazard
-rate order `μ ≤hr ν`: the larger hazard rate belongs to the smaller law.
+For laws $`\mu, \nu` on $`\mathbb{R}` with Lebesgue densities $`f, g`, the hazard rates are
+$`f / (1 - \operatorname{cdf}(\mu))` and $`g / (1 - \operatorname{cdf}(\nu))`. This file shows that
+a pointwise comparison of the hazard rates gives the hazard rate order $`\mu \le hr \nu`: the larger
+hazard rate belongs to the smaller law.
 
 ## Main results
 
-* `TauCeti.hazardRateLE_of_hazard_le`: if `ν` survives wherever `μ` does, and the hazard rate of `ν`
-  is almost everywhere at most that of `μ` where `μ` survives, then `μ ≤hr ν`.
+* {forward}`TauCeti.hazardRateLE_of_hazard_le`: if $`\nu` survives wherever $`\mu` does, and the
+  hazard rate of $`\nu` is almost everywhere at most that of $`\mu` where $`\mu` survives, then
+  $`\mu \le hr \nu`.
 
 ## Implementation notes
 
-On an interval `[x, y]` where `μ` survives, both survival functions are reconstructed from their
-hazard rates by `TauCeti.Probability.one_sub_cdf_eq_mul_exp_neg_integral`, so the ratio
-`S_ν(y) / S_μ(y)` is `S_ν(x) / S_μ(x)` times the exponential of the integral of the difference of
-the hazard rates over `[x, y]`, which is nonnegative. Where `μ` has no mass beyond `y`, the
-inequality defining the order is trivial.
+On an interval $`[x, y]` where $`\mu` survives, both survival functions are reconstructed from their
+hazard rates by {name}`TauCeti.Probability.one_sub_cdf_eq_mul_exp_neg_integral`, so the ratio
+$`S_{\nu}(y) / S_{\mu}(y)` is $`S_{\nu}(x) / S_{\mu}(x)` times the exponential of the integral of
+the difference of the hazard rates over $`[x, y]`, which is nonnegative. Where $`\mu` has no mass
+beyond $`y`, the inequality defining the order is trivial.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007: (1.B.2), p. 16.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007: (1.B.2), p. 16.
 -/
 
 public section
@@ -41,10 +46,11 @@ namespace TauCeti
 
 variable {μ ν : Measure ℝ} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
 
-/-- **A comparison of hazard rates gives the hazard rate order.** Let `μ, ν` have nonnegative
-Lebesgue densities `f, g`. If `cdf ν t < 1` wherever `cdf μ t < 1`, and the hazard rates satisfy
-`g t / (1 - cdf ν t) ≤ f t / (1 - cdf μ t)` for almost every `t` with `cdf μ t < 1`, then
-`μ ≤hr ν`. -/
+/-- *A comparison of hazard rates gives the hazard rate order.* Let $`\mu, \nu` have nonnegative
+Lebesgue densities $`f, g`. If {forward_lean}`cdf ν t < 1` wherever {forward_lean}`cdf μ t < 1`, and
+the hazard rates satisfy
+$`g(t) / (1 - \operatorname{cdf}(\nu, t)) \le f(t) / (1 - \operatorname{cdf}(\mu, t))` for almost
+every $`t` with {forward_lean}`cdf μ t < 1`, then $`\mu \le hr \nu`. -/
 theorem hazardRateLE_of_hazard_le {f g : ℝ → ℝ}
     (hμ : μ = volume.withDensity fun t ↦ ENNReal.ofReal (f t))
     (hν : ν = volume.withDensity fun t ↦ ENNReal.ofReal (g t)) (hfm : AEMeasurable f)

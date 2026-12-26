@@ -8,19 +8,21 @@ module
 public import TauCeti.QuantumGroups.HalfAlgebra.Hopf
 public import TauCeti.QuantumGroups.HalfAlgebra.Normalization
 
+set_option doc.verso true
+
 /-!
 # Lusztig's form is a Hopf pairing for the braided coproduct
 
-For any choice of simple-generator norms `cᵢ`, the form `B` on Lusztig's half `f` with
-`B(θᵢ, θⱼ) = δᵢⱼ cᵢ` is adjoint to the braided coproduct `r`:
-`B(x x′, z) = Σ B(x, z₁) B(x′, z₂)` where `r(z) = Σ z₁ ⊗ z₂`. The form exists unconditionally;
-the coproduct `r`, and so the adjunction, is stated when `f` is a projective module over the
-coefficient ring, which holds over a field. This is the half-algebra form of
+For any choice of simple-generator norms $`c_i`, the form $`B` on Lusztig's half $`f` with
+$`B(\theta_i, \theta_j) = \delta_{ij} c_i` is adjoint to the braided coproduct $`r`:
+$`B(x x', z) = \Sigma B(x, z_1) B(x', z_2)` where $`r(z) = \Sigma z_1 \otimes z_2`. The form exists
+unconditionally; the coproduct $`r`, and so the adjunction, is stated when $`f` is a projective
+module over the coefficient ring, which holds over a field. This is the half-algebra form of
 Lusztig's characterization of the form in §1.2.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
 -/
 
@@ -48,8 +50,8 @@ local notation "𝒯" =>
 local notation "hgen" =>
   GradedAlgebra.mem_wordSpan_self (R := R) (ι R) (fun i : I => Finsupp.single i (1 : ℕ))
 
-/-- **The form is a Hopf pairing.** Multiplication in the first argument is adjoint to the
-braided coproduct: `B(x y, z) = (B ⊗ B)(x ⊗ y, r(z))`. -/
+/-- *The form is a Hopf pairing.* Multiplication in the first argument is adjoint to the
+braided coproduct: $`B(x y, z) = (B \otimes B)(x \otimes y, r(z))`. -/
 theorem halfPairingWithNorms_mul_left (x y z : Half χ hχ) :
     B (x * y) z = LinearMap.BilinForm.tmul B B (x ⊗ₜ[R] y)
       (halfComul χ hχ ψ hψ z).toTensorProduct := by

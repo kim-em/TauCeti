@@ -10,6 +10,9 @@ public import TauCeti.Analysis.Matrix.SpectralMeasure.ExtremeEigenvalues
 public import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 public import TauCeti.Probability.RandomMatrix.Wigner.SemicircleLaw
 import TauCeti.Analysis.Matrix.SampleCovariance.Eigenvalues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extreme eigenvalues beyond the edges of global laws
@@ -18,40 +21,40 @@ A weak spectral limit forces eigenvalues near every point of its support. Applie
 of the Marchenko–Pastur and semicircle laws, this gives the lower halves of the edge limit
 theorems for sample covariance and Wigner matrices.
 
-For Hermitian matrices whose empirical spectral measures converge weakly to `MP_y`, the largest
-eigenvalue eventually exceeds every `c < (1 + √y)²`, and the smallest is eventually below every
-`c > (1 - √y)²`. There are also eventually positive
-eigenvalues in `(0, c)` for every `c > (1 - √y)²`. For `y > 1` a `p × p` sample covariance
-matrix `XXᴴ/n` with `p > n` has the eigenvalue zero, and this bounds its smallest positive
-eigenvalue instead. These statements are deterministic: their hypothesis is the global law
-itself.
+For Hermitian matrices whose empirical spectral measures converge weakly to $`\operatorname{MP}_y`,
+the largest eigenvalue eventually exceeds every $`c < (1 + \sqrt{y})^2`, and the smallest is
+eventually below every $`c > (1 - \sqrt{y})^2`. There are also eventually positive eigenvalues in
+$`(0, c)` for every $`c > (1 - \sqrt{y})^2`. For $`y > 1` a $`p \times p` sample covariance matrix
+$`XX^H/n` with $`p > n` has the eigenvalue zero, and this bounds its smallest positive eigenvalue
+instead. These statements are deterministic: their hypothesis is the global law itself.
 
 For the corners of a Wigner array under the hypotheses of the almost-sure semicircle law,
-almost surely the largest eigenvalue eventually exceeds every `c < 2` and the smallest is
-eventually below every `c > -2`.
+almost surely the largest eigenvalue eventually exceeds every $`c < 2` and the smallest is
+eventually below every $`c > -2`.
 
-The matching bounds in the other direction, `limsup λ_max ≤ (1 + √y)²` and
-`limsup λ_max(Hₙ) ≤ 2`, are not consequences of the global laws and need moment hypotheses.
+The matching bounds in the other direction, $`\limsup \lambda_{\max} \le (1 + \sqrt{y})^2` and
+$`\limsup \lambda_{\max}(H_n) \le 2`, are not consequences of the global laws and need moment
+hypotheses.
 
 ## Main statements
 
-* `TauCeti.Probability.eventually_lt_eigenvalues₀_zero_of_tendsto_marchenkoPastur`,
-  `TauCeti.Probability.eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_marchenkoPastur`,
-  `TauCeti.Probability.eventually_exists_eigenvalues₀_mem_Ioo_of_tendsto_marchenkoPastur`:
+* {forward}`TauCeti.Probability.eventually_lt_eigenvalues₀_zero_of_tendsto_marchenkoPastur`,
+  {forward}`TauCeti.Probability.eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_marchenkoPastur`,
+  {forward}`TauCeti.Probability.eventually_exists_eigenvalues₀_mem_Ioo_of_tendsto_marchenkoPastur`:
   the Marchenko–Pastur edges.
-* `TauCeti.Probability.tendsto_eigenvalues₀_zero_iff_of_tendsto_marchenkoPastur`,
-  `TauCeti.Probability.tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_marchenkoPastur`: given
-  the global law, convergence of the largest or smallest eigenvalue to the corresponding edge is
-  equivalent to the remaining one-sided bound.
-* `TauCeti.Probability.tendsto_sInf_pos_eigenvalues₀_sampleCovariance_of_tendsto_marchenkoPastur`:
+* {forward}`TauCeti.Probability.tendsto_eigenvalues₀_zero_iff_of_tendsto_marchenkoPastur`,
+  {forward}`TauCeti.Probability.tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_marchenkoPastur`:
+  given the global law, convergence of the largest or smallest eigenvalue to the corresponding edge
+  is equivalent to the remaining one-sided bound.
+* {forward}`TauCeti.Probability.tendsto_sInf_pos_eigenvalues₀_sampleCovariance_of_tendsto_marchenkoPastur`:
   a matching lower bound gives convergence of the least positive sample covariance eigenvalue.
-* `TauCeti.Probability.ae_eventually_lt_eigenvalues₀_zero_wignerMatrix`,
-  `TauCeti.Probability.ae_eventually_eigenvalues₀_card_sub_one_lt_wignerMatrix`: the semicircle
-  edges for Wigner matrices.
+* {forward}`TauCeti.Probability.ae_eventually_lt_eigenvalues₀_zero_wignerMatrix`,
+  {forward}`TauCeti.Probability.ae_eventually_eigenvalues₀_card_sub_one_lt_wignerMatrix`: the
+  semicircle edges for Wigner matrices.
 
 ## References
 
-* Z. Bai and J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   2nd ed., Springer, 2010, Chapter 5.
 -/
 
@@ -69,8 +72,8 @@ variable {ι 𝕜 : Type*} {n : ι → Type*} [∀ i, Fintype (n i)] [∀ i, Dec
   {hA : ∀ i, (A i).IsHermitian} {y : ℝ≥0}
 
 /-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to the
-Marchenko–Pastur law `MP_y`, then the largest eigenvalue eventually exceeds every
-`c < (1 + √y)²`. -/
+Marchenko–Pastur law $`\operatorname{MP}_y`, then the largest eigenvalue eventually exceeds every
+$`c < (1 + \sqrt{y})^2`. -/
 theorem eventually_lt_eigenvalues₀_zero_of_tendsto_marchenkoPastur
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l
       (𝓝 ⟨marchenkoPastur y, inferInstance⟩))
@@ -80,8 +83,8 @@ theorem eventually_lt_eigenvalues₀_zero_of_tendsto_marchenkoPastur
     (one_add_sqrt_sq_mem_support_marchenkoPastur y) hc
 
 /-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to the
-Marchenko–Pastur law `MP_y`, then the smallest eigenvalue is eventually below every
-`c > (1 - √y)²`. -/
+Marchenko–Pastur law $`\operatorname{MP}_y`, then the smallest eigenvalue is eventually below every
+$`c > (1 - \sqrt{y})^2`. -/
 theorem eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_marchenkoPastur
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l
       (𝓝 ⟨marchenkoPastur y, inferInstance⟩))
@@ -92,8 +95,8 @@ theorem eventually_eigenvalues₀_card_sub_one_lt_of_tendsto_marchenkoPastur
     (one_sub_sqrt_sq_mem_support_marchenkoPastur y) hc
 
 /-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to the
-Marchenko–Pastur law `MP_y`, then the largest eigenvalue tends to the upper edge `(1 + √y)²` if
-and only if it is eventually below every `c > (1 + √y)²`. -/
+Marchenko–Pastur law $`\operatorname{MP}_y`, then the largest eigenvalue tends to the upper edge
+$`(1 + \sqrt{y})^2` if and only if it is eventually below every $`c > (1 + \sqrt{y})^2`. -/
 theorem tendsto_eigenvalues₀_zero_iff_of_tendsto_marchenkoPastur
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l
       (𝓝 ⟨marchenkoPastur y, inferInstance⟩)) :
@@ -103,8 +106,8 @@ theorem tendsto_eigenvalues₀_zero_iff_of_tendsto_marchenkoPastur
     (one_add_sqrt_sq_mem_support_marchenkoPastur y)
 
 /-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to the
-Marchenko–Pastur law `MP_y`, then the smallest eigenvalue tends to the lower edge `(1 - √y)²` if
-and only if it eventually exceeds every `c < (1 - √y)²`. -/
+Marchenko–Pastur law $`\operatorname{MP}_y`, then the smallest eigenvalue tends to the lower edge
+$`(1 - \sqrt{y})^2` if and only if it eventually exceeds every $`c < (1 - \sqrt{y})^2`. -/
 theorem tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_marchenkoPastur
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l
       (𝓝 ⟨marchenkoPastur y, inferInstance⟩)) :
@@ -117,10 +120,10 @@ theorem tendsto_eigenvalues₀_card_sub_one_iff_of_tendsto_marchenkoPastur
     (one_sub_sqrt_sq_mem_support_marchenkoPastur y)
 
 /-- If the empirical spectral measures of a family of Hermitian matrices converge weakly to the
-Marchenko–Pastur law `MP_y`, then for every `c > (1 - √y)²` there is eventually an
-eigenvalue in `(0, c)`. For `y > 1` this bounds the smallest positive eigenvalue, which is the
-relevant edge for `p × p` sample covariance matrices `XXᴴ/n` with `p > n`, whose smallest
-eigenvalue is zero. -/
+Marchenko–Pastur law $`\operatorname{MP}_y`, then for every $`c > (1 - \sqrt{y})^2` there is
+eventually an eigenvalue in $`(0, c)`. For $`y > 1` this bounds the smallest positive eigenvalue,
+which is the relevant edge for $`p \times p` sample covariance matrices $`XX^H/n` with $`p > n`,
+whose smallest eigenvalue is zero. -/
 theorem eventually_exists_eigenvalues₀_mem_Ioo_of_tendsto_marchenkoPastur
     (h : Tendsto (fun i ↦ (A i).spectralMeasure (hA i)) l
       (𝓝 ⟨marchenkoPastur y, inferInstance⟩))
@@ -146,7 +149,7 @@ section SampleCovariance
 
 /-- If the sample covariance spectral measures converge to the Marchenko–Pastur law and the
 eigenvalues indexed below the sample size have the matching asymptotic lower bound, the least
-positive eigenvalue eventually exists and tends to `(√y - 1) ^ 2`. -/
+positive eigenvalue eventually exists and tends to $`(\sqrt{y} - 1)^2`. -/
 theorem tendsto_sInf_pos_eigenvalues₀_sampleCovariance_of_tendsto_marchenkoPastur
     {ι 𝕜 : Type*} [RCLike 𝕜] {p q : ι → Type*} [∀ i, Fintype (p i)] [∀ i, Fintype (q i)]
     [∀ i, DecidableEq (p i)] [∀ i, Nonempty (p i)] {l : Filter ι} {y : ℝ≥0}
@@ -189,9 +192,9 @@ variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper �
 
 local notation "e₀" => (⟨(0, 1), by decide⟩ : StrictUpper)
 
-/-- **Lower bound for the largest Wigner eigenvalue.** Under the hypotheses of the almost-sure
+/-- *Lower bound for the largest Wigner eigenvalue.* Under the hypotheses of the almost-sure
 semicircle law, almost surely the largest eigenvalue of the normalized Wigner corners eventually
-exceeds every `c < 2`. -/
+exceeds every $`c < 2`. -/
 theorem ae_eventually_lt_eigenvalues₀_zero_wignerMatrix (η : ℕ → Ω → ℝ)
     (hind : iIndepFun ξ P) (hid : ∀ i, IdentDistrib (ξ i) (ξ e₀) P P)
     (hv : ∫ ω, ‖ξ e₀ ω - ∫ ω', ξ e₀ ω' ∂P‖ ^ 2 ∂P = 1)
@@ -203,9 +206,9 @@ theorem ae_eventually_lt_eigenvalues₀_zero_wignerMatrix (η : ℕ → Ω → �
   exact eventually_lt_eigenvalues₀_zero_of_tendsto_spectralMeasure hω
     (by norm_num [support_semicircleReal]) hc
 
-/-- **Upper bound for the smallest Wigner eigenvalue.** Under the hypotheses of the almost-sure
+/-- *Upper bound for the smallest Wigner eigenvalue.* Under the hypotheses of the almost-sure
 semicircle law, almost surely the smallest eigenvalue of the normalized Wigner corners is
-eventually below every `c > -2`. -/
+eventually below every $`c > -2`. -/
 theorem ae_eventually_eigenvalues₀_card_sub_one_lt_wignerMatrix (η : ℕ → Ω → ℝ)
     (hind : iIndepFun ξ P) (hid : ∀ i, IdentDistrib (ξ i) (ξ e₀) P P)
     (hv : ∫ ω, ‖ξ e₀ ω - ∫ ω', ξ e₀ ω' ∂P‖ ^ 2 ∂P = 1)

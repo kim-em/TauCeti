@@ -10,27 +10,29 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Lebesgue.Markov
 import TauCeti.Analysis.SpecialFunctions.Pow.NNReal
 
+set_option doc.verso true
+
 /-!
 # Geometric edge estimates for Kolmogorov processes
 
-A moment bound on increments controls all edges in a sequence of finite nets at once.
-At level `n`, allow at most `C * a^n` edges of length at most `r^n`, and normalize
-their increments by `c^n`. For `c > 0`, if `a * r^q / c^p < 1`, the supremum of the normalized
-`p`th powers has a finite moment, bounded by a geometric series. Consequently one
-finite random constant bounds every edge at every level, outside one common null set.
+A moment bound on increments controls all edges in a sequence of finite nets at once. At level $`n`,
+allow at most $`C \cdot a^n` edges of length at most $`r^n`, and normalize their increments by
+$`c^n`. For $`c > 0`, if $`a \cdot r^q / c^p < 1`, the supremum of the normalized $`p`th powers has
+a finite moment, bounded by a geometric series. Consequently one finite random constant bounds every
+edge at every level, outside one common null set.
 
 These estimates are the probabilistic input to chaining: they do not assume that the
 edges form nets, and do not by themselves assert continuity of a modification. In the
-single-edge case (`d = 0`), they also imply almost-sure convergence `X (u n) → X t` along
-any sequence approaching `t` at a geometric rate `r ^ n` (`r < 1`).
+single-edge case ($`d = 0`), they also imply almost-sure convergence $`X(u(n)) \to X(t)` along
+any sequence approaching $`t` at a geometric rate $`r^n` ($`r < 1`).
 Neither independence nor probability normalization is needed. The value space may be
 an extended pseudometric space, and the estimates also apply to almost-everywhere
 modifications of native Kolmogorov processes.
 
-The argument is the weighted edge-sum estimate underlying Kolmogorov--Chentsov
-continuity proofs; see Krätschmer--Urusov, *A general Kolmogorov--Chentsov type theorem
-on general metric spaces*, arXiv:2107.13837v2, Theorem 1.1. We use Mathlib's
-`IsAEKolmogorovProcess`, nonnegative Tonelli theorem and geometric-series formula.
+The argument is the weighted edge-sum estimate underlying Kolmogorov--Chentsov continuity proofs;
+see Krätschmer--Urusov, *A general Kolmogorov--Chentsov type theorem on general metric spaces*,
+arXiv:2107.13837v2, Theorem 1.1. We use Mathlib's {name}`ProbabilityTheory.IsAEKolmogorovProcess`,
+nonnegative Tonelli theorem and geometric-series formula.
 -/
 
 public section
@@ -135,8 +137,8 @@ theorem ae_exists_edist_le_mul_pow (hX : IsAEKolmogorovProcess X P p q M)
     (inv_pos.mpr hX.p_pos).le] at hroot
   exact (ENNReal.div_le_iff (pow_ne_zero _ (by exact_mod_cast hc)) (by simp)).mp hroot
 
-/-- Entropy growth of dimension `d` permits every edge exponent `γ` with
-`d + p * γ < q`, giving a Hölder bound when `γ > 0`.
+/-- Entropy growth of dimension {lean}`d` permits every edge exponent {lean}`γ` with
+$`d + p \cdot \gamma < q`, giving a Hölder bound when $`\gamma > 0`.
 This is a bound on the supplied edges, not yet on arbitrary pairs
 of parameter points. No topology or completeness assumption beyond the native
 Kolmogorov condition is required. -/
@@ -159,9 +161,9 @@ theorem ae_exists_edist_le_mul_pow_rpow (hX : IsAEKolmogorovProcess X P p q M)
 
 end EdgeFamily
 
-/-- Along any sequence `u : ℕ → T` approaching `t` at a geometric rate `r ^ n` (`r < 1`), an
-`IsAEKolmogorovProcess` converges almost surely to `X t`. Neither finiteness of `P` nor
-completeness or separation of `E` is needed. -/
+/-- Along any sequence $`u : \mathbb{N} \to T` approaching {lean}`t` at a geometric rate $`r^n`
+($`r < 1`), an {name}`IsAEKolmogorovProcess` converges almost surely to {lean}`X t`. Neither
+finiteness of {lean}`P` nor completeness or separation of {lean}`E` is needed. -/
 theorem ae_tendsto_of_edist_le_pow (hX : IsAEKolmogorovProcess X P p q M)
     {u : ℕ → T} {t : T} {r : ℝ≥0} (hr : r < 1)
     (hu : ∀ n, edist (u n) t ≤ (r : ℝ≥0∞) ^ n) :

@@ -8,20 +8,22 @@ module
 public import TauCeti.Probability.Process.Tail.ConditionalLaw.Basic
 public import TauCeti.Probability.Process.Cylinder
 import TauCeti.Probability.Process.Tail.ConditionalLaw.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Testing a conditional block factorization on tail events
 
-If the conditional expectation of a block indicator given `tailProcess X` factors into the
-tail-conditioned laws, then its integral on any tail-measurable event `A` is the mass of
-`A ∩ blockCylinder X k B`:
+If the conditional expectation of a block indicator given $`\operatorname{tailProcess}(X)` factors
+into the tail-conditioned laws, then its integral on any tail-measurable event $`A` is the mass of
+{forward_lean (ns := TauCeti.Probability)}`A ∩ blockCylinder X k B`:
 
-```text
-μ (A ∩ blockCylinder X k B) = ∫⁻ ω in A, ∏ i, tailConditionalMeasure μ X ω (B i) ∂μ.
-```
+$$`\mu(A \cap \operatorname{blockCylinder}(X, k, B)) = \int^{-}_{A} \prod_i \operatorname{tailConditionalMeasure}(\mu, X, \omega)(B_i) \, d\mu(\omega).`
 
-The conditional factorization is supplied as a hypothesis. This identity converts it into a
-measure identity, for example when `A` is an event defined by `tailConditionalProbabilityMeasure`.
+The conditional factorization is supplied as a hypothesis. This identity converts it into a measure
+identity, for example when $`A` is an event defined by
+{name}`TauCeti.Probability.tailConditionalProbabilityMeasure`.
 -/
 
 public section
@@ -36,10 +38,11 @@ namespace Probability
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- Given the conditional factorization of a block indicator along `k`, the mass of its cylinder
-intersected with any tail-measurable event `A` is the integral of the product of tail-conditioned
-law evaluations over `A`. The factorization is a hypothesis; no symmetry assumption on the process
-or standard Borel assumption on the sample space is needed to integrate it. -/
+/-- Given the conditional factorization of a block indicator along {lean}`k`, the mass of its
+cylinder intersected with any tail-measurable event {lean}`A` is the integral of the product of
+tail-conditioned law evaluations over {lean}`A`. The factorization is a hypothesis; no symmetry
+assumption on the process or standard Borel assumption on the sample space is needed to integrate
+it. -/
 theorem measure_inter_blockCylinder_eq_setLIntegral_of_condExp [StandardBorelSpace α] [Nonempty α]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX_meas : ∀ n, Measurable (X n))
     {r : ℕ} {k : Fin r → ℕ} {B : Fin r → Set α} (hB : ∀ i, MeasurableSet (B i))

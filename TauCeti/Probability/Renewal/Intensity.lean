@@ -8,13 +8,15 @@ module
 public import TauCeti.MeasureTheory.Measure.NNReal
 public import TauCeti.Probability.Renewal.ArrivalMeasure
 
+set_option doc.verso true
+
 /-!
 # Intensity of exponential renewal arrivals
 
-The expected arrival measure of an exponential renewal process of rate `r` is
-`r • nnvolume`. This identifies the intensity on every measurable set, not just on
-initial time intervals. The artificial arrival at time zero is excluded, and the
-intensity has no atom there.
+The expected arrival measure of an exponential renewal process of rate $`r` is
+$`r \cdot \operatorname{nnvolume}`. This identifies the intensity on every measurable set, not just
+on initial time intervals. The artificial arrival at time zero is excluded, and the intensity has no
+atom there.
 
 The result holds on any measurable probability realization of the independent
 increments. It identifies the intensity, not the full Poisson random-measure law:
@@ -22,7 +24,7 @@ independence of counts on disjoint sets is a separate assertion.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 7, for intensities and exponential arrival constructions.
 -/
 

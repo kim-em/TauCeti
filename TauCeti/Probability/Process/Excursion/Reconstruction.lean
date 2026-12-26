@@ -7,37 +7,40 @@ module
 
 public import TauCeti.Probability.Process.Excursion.Basic
 public import TauCeti.Probability.Process.PathLaw.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reconstructing a recurrent path from its excursions
 
-A recurrent process that starts at `a₀` returns to it infinitely often, so concatenating its
-excursions recovers the path: `pathOfExcursions_excursion` is the identity used here, and it needs
-exactly that recurrence.  This file turns it into an identity of laws,
+A recurrent process that starts at $`a_0` returns to it infinitely often, so concatenating its
+excursions recovers the path:
+{name (full := TauCeti.pathOfExcursions_excursion)}`pathOfExcursions_excursion` is the identity used
+here, and it needs exactly that recurrence. This file turns it into an identity of laws,
 
-```text
-pathLaw μ X = (pathLaw of the excursion process).map (pathOfExcursions a₀)
-```
+$$`\operatorname{pathLaw}\ \mu\ X = \bigl(\text{pathLaw of the excursion process}\bigr).\operatorname{map}\ (\operatorname{pathOfExcursions}\ a_0)`
 
 and nothing more.
 
-Only that direction is established.  Concatenation is not injective on arbitrary excursion
-sequences — a word containing `a₀` is split further when the excursions are read back — so the
-converse `excursion_pathOfExcursions` carries the hypothesis that the words avoid `a₀`, and is not
-used here.  What the identity above needs is a pushforward along a measurable map that is a.e. left
-inverse to reading the excursions off, not a bijection.
+Only that direction is established. Concatenation is not injective on arbitrary excursion sequences
+— a word containing $`a_0` is split further when the excursions are read back — so the converse
+{name (full := TauCeti.excursion_pathOfExcursions)}`excursion_pathOfExcursions` carries the
+hypothesis that the words avoid $`a_0`, and is not used here. What the identity above needs is a
+pushforward along a measurable map that is a.e. left inverse to reading the excursions off, not a
+bijection.
 
 This change of variables does not require any symmetry or mixture representation of the process.
 
 ## Main results
 
-* `TauCeti.Probability.measurable_pathOfExcursions` — concatenation is measurable;
-* `TauCeti.Probability.pathLaw_eq_map_pathOfExcursions` — the path law is the pushforward of the
-  excursion path law along concatenation.
+* {forward}`TauCeti.Probability.measurable_pathOfExcursions` — concatenation is measurable;
+* {forward}`TauCeti.Probability.pathLaw_eq_map_pathOfExcursions` — the path law is the pushforward
+  of the excursion path law along concatenation.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -54,9 +57,10 @@ namespace Probability
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
   {μ : Measure Ω} {X : ℕ → Ω → α} {a₀ : α}
 
-/-- **Finite concatenations of excursions are measurable coordinatewise.** For every fixed
-coordinate `i`, the map sending `n` list-valued inputs to the `i`-th point of the path obtained
-by concatenating them from `a₀` is measurable, with no discreteness assumption on `α`. -/
+/-- *Finite concatenations of excursions are measurable coordinatewise.* For every fixed coordinate
+{lean}`i`, the map sending {lean}`n` list-valued inputs to the {lean}`i`-th point of the path
+obtained by concatenating them from {lean}`a₀` is measurable, with no discreteness assumption on
+{lean}`α`. -/
 theorem measurable_loopPathAt_ofFn (a₀ : α) (n i : ℕ) :
     Measurable fun v : Fin n → List α => loopPathAt a₀ (List.ofFn v) i := by
   classical
@@ -95,7 +99,7 @@ theorem measurable_loopPathAt_ofFn (a₀ : α) (n i : ℕ) :
         have heq : i + 1 = (v 0).length + 1 + (i - (v 0).length) := by omega
         rw [heq, loopPathAt_cons_add]
 
-/-- **Concatenating a sequence of excursions is measurable.** Each coordinate of the concatenated
+/-- *Concatenating a sequence of excursions is measurable.* Each coordinate of the concatenated
 sequence depends on finitely many excursions. Their measurable lengths determine which word and
 coordinate to read, so no discreteness assumption on the state space is needed. -/
 theorem measurable_pathOfExcursions (a₀ : α) :
@@ -121,9 +125,9 @@ theorem measurable_pathOfExcursions (a₀ : α) :
 
 /-! ## Reconstructing the path law -/
 
-/-- **The path law of a process returning infinitely often to `a₀` is the image of its excursion
-law.** Almost every sample path starts at and returns infinitely often to `a₀`, so concatenating
-its excursions recovers it. Only the base state's singleton needs to be measurable. -/
+/-- *The path law of a process returning infinitely often to {lean}`a₀` is the image of its
+excursion law.* Almost every sample path starts at and returns infinitely often to {lean}`a₀`, so
+concatenating its excursions recovers it. Only the base state's singleton needs to be measurable. -/
 theorem pathLaw_eq_map_pathOfExcursions
     (hX : ∀ i, AEMeasurable (X i) μ) (ha₀ : MeasurableSet ({a₀} : Set α))
     (hreturns : ∀ᵐ ω ∂μ, {n | X n ω = a₀}.Infinite)

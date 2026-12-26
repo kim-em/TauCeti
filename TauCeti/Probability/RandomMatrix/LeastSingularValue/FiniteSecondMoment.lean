@@ -11,56 +11,62 @@ import TauCeti.MeasureTheory.Constructions.Pi
 import TauCeti.MeasureTheory.Constructions.Pi.Cond
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The polynomial least singular value bound for entries of finite second moment
 
-Let `X` be an `N × N` random matrix with independent rows, each with independent entries of a
-fixed law `ν` on `ℂ` of finite second moment that is not a point mass, and let `M` be a
-deterministic matrix with `‖M‖ ≤ N ^ C₁`. Tao and Vu's least singular value theorem says that for
-every `A` there is `B` with `P(s_min(M + X) < N ^ (-B)) ≤ N ^ (-A)` for all large `N`.
+Let $`X` be an $`N \times N` random matrix with independent rows, each with independent entries of a
+fixed law $`\nu` on $`\mathbb{C}` of finite second moment that is not a point mass, and let $`M` be
+a deterministic matrix with $`\|M\| \le N^C_1`. Tao and Vu's least singular value theorem says that
+for every $`A` there is $`B` with $`P(s_{\min}(M + X) < N^{-B}) \le N^{-A}` for all large $`N`.
 
 The bounded case is
-`TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le`, for entries
-of `κ`-controlled second moment bounded by `N ^ C₂`. This file removes both restrictions, and
-derives the forms at the scale `X / √N` of the circular law, in probability and almost surely.
+{name}`TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le`, for
+entries of $`\kappa`-controlled second moment bounded by $`N^C_2`. This file removes both
+restrictions, and derives the forms at the scale $`X / \sqrt{N}` of the circular law, in probability
+and almost surely.
 
-* **Truncation.** Conditioning `ν` on the disc `|x| ≤ T` keeps a controlled second moment with
-  constant `2 κ` (`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`), and by
-  Chebyshev's inequality the `N²` entries all lie in the disc except with probability at most
-  `N² κ / T²`. With `T = N ^ (A / 2 + 2)` this costs `κ N ^ (-A - 2)`.
-* **Phase.** Every law of finite nonzero variance has controlled second moment after a rotation
-  `x ↦ exp(i θ) x` (`TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`), and
-  multiplying `M + X` by a unimodular scalar does not change its least singular value.
+* *Truncation.* Conditioning $`\nu` on the disc $`|x| \le T` keeps a controlled second moment with
+  constant $`2 \kappa` ({name}`TauCeti.Probability.HasControlledSecondMoment.cond_closedBall`), and
+  by Chebyshev's inequality the $`N^2` entries all lie in the disc except with probability at most
+  $`N^2 \kappa / T^2`. With $`T = N^{A / 2 + 2}` this costs $`\kappa N^{-A - 2}`.
+* *Phase.* Every law of finite nonzero variance has controlled second moment after a rotation
+  $`x \mapsto \exp(i \theta) x`
+  ({name}`TauCeti.Probability.exists_hasControlledSecondMoment_map_mul`), and multiplying $`M + X`
+  by a unimodular scalar does not change its least singular value.
 
 ## Main results
 
-* `exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_hasControlledSecondMoment`:
-  for `κ`, `A` and `C₁` there is `B` such that for all large `N`, every matrix `X` with
-  independent rows of independent entries of a law with `κ`-controlled second moment, and every
-  `M` with `‖M‖ ≤ N ^ C₁`, the least singular value of `M + X` is below `N ^ (-B)` with
-  probability at most `N ^ (-A)`.
-* `exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_memLp`: the same for a fixed
-  entry law of finite second moment that is not a point mass, with `B` depending on the law.
-* `exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp`: the
-  same bound for the least singular value of `D + X / √N` with `‖D‖ ≤ N ^ C₁`, such as
-  `X / √N - z I`.
-* `exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul`: for random
-  matrices `X N` of every size on one probability space, almost surely the least singular value
-  of `D N + X N / √N` is at least `N ^ (-B)` for all large `N`.
+* {forward (full := TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_hasControlledSecondMoment)}`exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_hasControlledSecondMoment`:
+  for $`\kappa`, $`A` and $`C_1` there is $`B` such that for all large $`N`, every matrix $`X` with
+  independent rows of independent entries of a law with $`\kappa`-controlled second moment, and
+  every $`M` with $`\|M\| \le N^C_1`, the least singular value of $`M + X` is below $`N^{-B}` with
+  probability at most $`N^{-A}`.
+* {forward (full := TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_memLp)}`exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_memLp`:
+  the same for a fixed entry law of finite second moment that is not a point mass, with $`B`
+  depending on the law.
+* {forward (full := TauCeti.Probability.exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp)}`exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp`:
+  the same bound for the least singular value of $`D + X / \sqrt{N}` with $`\|D\| \le N^C_1`, such
+  as $`X / \sqrt{N} - z I`.
+* {forward (full := TauCeti.Probability.exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul)}`exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul`:
+  for random matrices $`X N` of every size on one probability space, almost surely the least
+  singular value of $`D N + X N / \sqrt{N}` is at least $`N^{-B}` for all large $`N`.
 
 ## Implementation notes
 
-The truncation is carried out on the canonical space `n → n → ℂ` of matrix entries, where the
-law of `X` is the product measure `(ν ^ n) ^ n`. Currying identifies it with the product of
-`N²` copies of `ν`, for which `MeasureTheory.Measure.pi_le_pi_cond_add_card_mul` bounds the cost
-of conditioning every entry on the disc. The bounded theorem then applies to the coordinate
-matrix under the product of the conditioned laws, which needs no measurability of the event
-`s_min < t`.
+The truncation is carried out on the canonical space $`n \to n \to \mathbb{C}` of matrix entries,
+where the law of $`X` is the product measure $`(\nu^n)^n`. Currying identifies it with the product
+of $`N^2` copies of $`\nu`, for which {name}`MeasureTheory.Measure.pi_le_pi_cond_add_card_mul`
+bounds the cost of conditioning every entry on the disc. The bounded theorem then applies to the
+coordinate matrix under the product of the conditioned laws, which needs no measurability of the
+event $`s_{\min} < t`.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Commun. Contemp. Math. 10 (2008),
+* T. Tao and V. Vu, _Random matrices: the circular law_, Commun. Contemp. Math. 10 (2008),
   261–307, Theorem 2.1 and Lemma 2.4, https://arxiv.org/abs/0708.2895.
 -/
 
@@ -73,10 +79,10 @@ universe u v
 
 namespace TauCeti.Probability
 
-/-- The parameters of the truncation: with `A' = max A 0`, for all large `N`, `2 ≤ N`, the
-truncation level `T = N ^ (A' / 2 + 2)` is at least `κ`, and the bound `N ^ (-(A' + 1))` on the
-truncated matrix plus the Chebyshev bound `N² κ / T²` on the truncation event is at most
-`N ^ (-A)`. -/
+/-- The parameters of the truncation: with {forward_lean}`A' = max A 0`, for all large $`N`,
+$`2 \le N`, the truncation level $`T = N^{A' / 2 + 2}` is at least {lean}`κ`, and the bound
+$`N^{-(A' + 1)}` on the truncated matrix plus the Chebyshev bound $`N^2 \kappa / T^2` on the
+truncation event is at most $`N^{-A}`. -/
 private theorem eventually_truncation_parameters (κ A : ℝ) :
     ∀ᶠ N : ℕ in atTop, 2 ≤ (N : ℝ) ∧ κ ≤ (N : ℝ) ^ (max A 0 / 2 + 2) ∧
       (N : ℝ) ^ (-(max A 0 + 1)) + (N : ℝ) ^ 2 * (κ / ((N : ℝ) ^ (max A 0 / 2 + 2)) ^ 2) ≤
@@ -111,9 +117,9 @@ private theorem eventually_truncation_parameters (κ A : ℝ) :
     _ = x ^ (-A') := mul_one e
     _ ≤ x ^ (-A) := rpow_le_rpow_of_exponent_le (by linarith) (neg_le_neg hA')
 
-/-- Replacing the law `ν` of each of the `N²` entries of an `N × N` array by its conditioning on
-the disc `|x| ≤ T` lowers the probability of any event by at most `N² κ / T²`, by Chebyshev's
-inequality `P(|x| > T) ≤ κ / T²` for each entry. -/
+/-- Replacing the law {lean}`ν` of each of the $`N^2` entries of an $`N \times N` array by its
+conditioning on the disc $`|x| \le T` lowers the probability of any event by at most
+$`N^2 \kappa / T^2`, by Chebyshev's inequality $`P(|x| > T) \le \kappa / T^2` for each entry. -/
 private theorem pi_pi_le_pi_pi_cond_closedBall_add {n : Type*} [Fintype n] {ν : Measure ℂ}
     [IsProbabilityMeasure ν] {κ : ℝ} (hκ : HasControlledSecondMoment ν κ) {T : ℝ} (hκT : κ ≤ T)
     (S : Set (n → n → ℂ)) :
@@ -136,12 +142,12 @@ private theorem pi_pi_le_pi_pi_cond_closedBall_add {n : Type*} [Fintype n] {ν :
   gcongr
   exact hκ.measure_compl_closedBall_le (hκ.pos.trans_le hκT)
 
-/-- **Tao–Vu's least singular value bound for entries of controlled second moment** (Tao–Vu,
-Theorem 2.1, without the bounded support). For all `κ`, `A` and `C₁` there is `B` such that for
-all large `N` the following holds. Let `X` be a random `N × N` matrix with independent rows, each
-with independent entries of a law `ν` on `ℂ` with `κ`-controlled second moment, and let `M` be a
-deterministic matrix with `‖M‖ ≤ N ^ C₁`. Then the least singular value of `M + X` is below
-`N ^ (-B)` with probability at most `N ^ (-A)`. -/
+/-- *Tao–Vu's least singular value bound for entries of controlled second moment* (Tao–Vu, Theorem
+2.1, without the bounded support). For all {lean}`κ`, {lean}`A` and {lean}`C₁` there is $`B` such
+that for all large $`N` the following holds. Let $`X` be a random $`N \times N` matrix with
+independent rows, each with independent entries of a law $`\nu` on $`\mathbb{C}` with
+{lean}`κ`-controlled second moment, and let $`M` be a deterministic matrix with $`\|M\| \le N^C_1`.
+Then the least singular value of $`M + X` is below $`N^{-B}` with probability at most $`N^{-A}`. -/
 theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_hasControlledSecondMoment
     (κ A C₁ : ℝ) :
     ∃ B : ℝ, ∀ᶠ N : ℕ in atTop, ∀ {Ω : Type u} {n : Type v} [MeasurableSpace Ω] [Fintype n]
@@ -202,12 +208,12 @@ theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_hasCont
           (mul_nonneg (by positivity) (div_nonneg hκ.pos.le (by positivity)))).symm
     _ ≤ ENNReal.ofReal (x ^ (-A)) := ENNReal.ofReal_le_ofReal hsum
 
-/-- **Tao–Vu's least singular value bound for a law of finite second moment** (Tao–Vu,
-Theorem 2.1). Let `ν` be a probability law on `ℂ` of finite second moment that is not a point
-mass. For all `A` and `C₁` there is `B` such that for all large `N` the following holds. Let `X`
-be a random `N × N` matrix with independent rows, each with independent entries of law `ν`, and
-let `M` be a deterministic matrix with `‖M‖ ≤ N ^ C₁`. Then the least singular value of `M + X`
-is below `N ^ (-B)` with probability at most `N ^ (-A)`. -/
+/-- *Tao–Vu's least singular value bound for a law of finite second moment* (Tao–Vu, Theorem 2.1).
+Let {lean}`ν` be a probability law on $`\mathbb{C}` of finite second moment that is not a point
+mass. For all {lean}`A` and {lean}`C₁` there is $`B` such that for all large $`N` the following
+holds. Let $`X` be a random $`N \times N` matrix with independent rows, each with independent
+entries of law {lean}`ν`, and let $`M` be a deterministic matrix with $`\|M\| \le N^C_1`. Then the
+least singular value of $`M + X` is below $`N^{-B}` with probability at most $`N^{-A}`. -/
 theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_memLp {ν : Measure ℂ}
     [IsProbabilityMeasure ν] (hν2 : MemLp id 2 ν) (hν : ∀ c, ν ≠ Measure.dirac c) (A C₁ : ℝ) :
     ∃ B : ℝ, ∀ᶠ N : ℕ in atTop, ∀ {Ω : Type u} {n : Type v} [MeasurableSpace Ω] [Fintype n]
@@ -246,12 +252,13 @@ theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_lt_le_of_memLp {
   · simp only [row_smul, Pi.smul_apply]
     exact hlaw.comp (hX i)
 
-/-- **Tao–Vu's least singular value bound at the scale of the circular law.** Let `ν` be a
-probability law on `ℂ` of finite second moment that is not a point mass. For all `A` and `C₁`
-there is `B` such that for all large `N` the following holds. Let `X` be a random `N × N` matrix
-with independent rows, each with independent entries of law `ν`, and let `D` be a deterministic
-matrix with `‖D‖ ≤ N ^ C₁`. Then the least singular value of `D + X / √N` is below `N ^ (-B)`
-with probability at most `N ^ (-A)`. The shift `D = -z • 1` gives `X / √N - z I`. -/
+/-- *Tao–Vu's least singular value bound at the scale of the circular law.* Let {lean}`ν` be a
+probability law on $`\mathbb{C}` of finite second moment that is not a point mass. For all {lean}`A`
+and {lean}`C₁` there is $`B` such that for all large $`N` the following holds. Let $`X` be a random
+$`N \times N` matrix with independent rows, each with independent entries of law {lean}`ν`, and let
+$`D` be a deterministic matrix with $`\|D\| \le N^C_1`. Then the least singular value of
+$`D + X / \sqrt{N}` is below $`N^{-B}` with probability at most $`N^{-A}`. The shift
+$`D = -z \cdot 1` gives $`X / \sqrt{N} - z I`. -/
 theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp
     {ν : Measure ℂ} [IsProbabilityMeasure ν] (hν2 : MemLp id 2 ν)
     (hν : ∀ c, ν ≠ Measure.dirac c) (A C₁ : ℝ) :
@@ -286,17 +293,17 @@ theorem exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt
   · rw [norm_smul, norm_of_nonneg hr0.le, hrx, add_comm C₁, rpow_add hx0]
     gcongr
 
-/-- **Tao–Vu's least singular value bound, almost surely** (the form used for the circular law).
-Let `ν` be a probability law on `ℂ` of finite second moment that is not a point mass. For every
-`C₁` there is `B` such that the following holds. For each `N` let `X N` be a random `N × N`
-matrix with independent rows, each with independent entries of law `ν`, and let `D N` be
-deterministic matrices with `‖D N‖ ≤ N ^ C₁` for all large `N`. Then almost surely the least
-singular value of `D N + X N / √N` is at least `N ^ (-B)` for all large `N`.
+/-- *Tao–Vu's least singular value bound, almost surely* (the form used for the circular law). Let
+{lean}`ν` be a probability law on $`\mathbb{C}` of finite second moment that is not a point mass.
+For every {lean}`C₁` there is $`B` such that the following holds. For each $`N` let $`X N` be a
+random $`N \times N` matrix with independent rows, each with independent entries of law {lean}`ν`,
+and let $`D N` be deterministic matrices with $`\|D N\| \le N^C_1` for all large $`N`. Then almost
+surely the least singular value of $`D N + X N / \sqrt{N}` is at least $`N^{-B}` for all large $`N`.
 
-The matrices `X N` may live on one probability space in any way, for example as the top-left
+The matrices $`X N` may live on one probability space in any way, for example as the top-left
 corners of one infinite array: the probability bounds of
-`exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp`
-with `A = 2` are summable, and the Borel–Cantelli lemma applies. -/
+{name}`exists_forall_measure_minimalStretch_toEuclideanLin_add_inv_sqrt_smul_lt_le_of_memLp`
+with $`A = 2` are summable, and the Borel–Cantelli lemma applies. -/
 theorem exists_ae_eventually_rpow_neg_le_minimalStretch_toEuclideanLin_add_inv_sqrt_smul
     {ν : Measure ℂ} [IsProbabilityMeasure ν] (hν2 : MemLp id 2 ν)
     (hν : ∀ c, ν ≠ Measure.dirac c) (C₁ : ℝ) :

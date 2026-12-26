@@ -7,6 +7,8 @@ module
 
 public import Mathlib.Probability.Process.Filtration
 
+set_option doc.verso true
+
 /-!
 # Bounds for right-continuous filtrations
 
@@ -21,7 +23,8 @@ namespace MeasureTheory.Filtration
 
 variable {Ω ι : Type*} {m : MeasurableSpace Ω}
 
-/-- The right-continuation at `i` is contained in the filtration at every later time `j`. -/
+/-- The right-continuation at {lean}`i` is contained in the filtration at every later time
+{lean}`j`. -/
 theorem rightCont_le_of_lt [PartialOrder ι]
     (ℱ : Filtration ι m) {i j : ι} (hij : i < j) : ℱ.rightCont i ≤ ℱ j := by
   classical

@@ -10,23 +10,26 @@ import TauCeti.MeasureTheory.Integral.Bochner.Set
 import TauCeti.MeasureTheory.Integral.DominatedConvergence
 import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 
+set_option doc.verso true
+
 /-!
 # Additive drift and the mean of a stopping time
 
-For an adapted real process with conditional expected decrease at least `δ > 0` per step,
-the initial mean divided by `δ` bounds the mean stopping time from above if the process
+For an adapted real process with conditional expected decrease at least $`\delta > 0` per step,
+the initial mean divided by $`\delta` bounds the mean stopping time from above if the process
 stays nonnegative through the stopping step. The reverse drift inequality gives a lower
 bound if the potential ends nonpositive and the conditional expected absolute step is bounded.
 
-These are versions of T. Kötzing and M. S. Krejca, *First-hitting times under additive drift*
-(arXiv:1805.09415v1), Theorems 5 and 7, for arbitrary discrete stopping times. Integrating
-over any event known at time zero gives bounds conditional on the initial information.
-The drift assumptions compare the conditional expectation of the next value directly with
-the current value, so adaptedness of the potential is unnecessary. Throughout, drift means
-`X t - μ[X (t + 1) | ℱ t]`. For an adapted process this is the conditional expected decrease.
+These are versions of T. Kötzing and M. S. Krejca, _First-hitting times under additive drift_
+(arXiv:1805.09415v1), Theorems 5 and 7, for arbitrary discrete stopping times. Integrating over any
+event known at time zero gives bounds conditional on the initial information. The drift assumptions
+compare the conditional expectation of the next value directly with the current value, so
+adaptedness of the potential is unnecessary. Throughout, drift means
+$`X t - \mu[X (t + 1) | \mathcal{F} t]`. For an adapted process this is the conditional expected
+decrease.
 
-We use `MeasureTheory.stoppedProcess_sub_stoppedProcess_succ` to isolate the steps taken
-before stopping and `MeasureTheory.lintegral_enat_eq_tsum` to count them in expectation.
+We use {name}`MeasureTheory.stoppedProcess_sub_stoppedProcess_succ` to isolate the steps taken
+before stopping and {name}`MeasureTheory.lintegral_enat_eq_tsum` to count them in expectation.
 -/
 
 public section
@@ -42,7 +45,7 @@ section OneStep
 variable {ι : Type*} [LinearOrder ι] [SuccOrder ι] [Nonempty ι]
   {ℱ : Filtration ι m} {τ : Ω → WithTop ι}
 
-/-- The integral of the stopped process's decrease over an event known at time `t` equals
+/-- The integral of the stopped process's decrease over an event known at time {lean}`t` equals
 the integral of the one-step drift over the part of that event where the process is still
 running. -/
 theorem setIntegral_stoppedProcess_sub_succ {E : Type*} [NormedAddCommGroup E]
@@ -73,8 +76,8 @@ private theorem setIntegral_stoppedProcess_sub_succ_le
     (ℱ.le t _ (hτ.measurableSet_gt t)) hfin ?_
   filter_upwards [hdrift] with ω hω hlt using sub_le_comm.mp (hω hlt)
 
-/-- If the conditional expected step length is at most `c` before stopping, the integral of
-the stopped step length over an event known at time `t` is at most `c` times the mass
+/-- If the conditional expected step length is at most {lean}`c` before stopping, the integral of
+the stopped step length over an event known at time {lean}`t` is at most {lean}`c` times the mass
 of the paths still running there, provided this mass is finite. -/
 theorem setIntegral_norm_stoppedProcess_sub_succ_le {E : Type*} [SeminormedAddGroup E]
     {Y : ι → Ω → E} (hτ : IsStoppingTime ℱ τ) {t : ι} {c : ℝ}
@@ -99,9 +102,9 @@ end OneStep
 -- The two simpa using! steps identify their orders and casts (see ENat.some_eq_natCast).
 variable {ℱ : Filtration ℕ m} [SigmaFiniteFiltration μ ℱ] {τ : Ω → ℕ∞} {X : ℕ → Ω → ℝ} {δ : ℝ}
 
-/-- **Additive drift upper bound.** If the potential is nonnegative up to and including
-`τ` and has drift at least `δ > 0` before `τ`, the integral of `τ` over any event known
-at time zero is at most the integral of `X 0` over the same event divided by `δ`. -/
+/-- *Additive drift upper bound.* If the potential is nonnegative up to and including {lean}`τ` and
+has drift at least $`\delta > 0` before {lean}`τ`, the integral of {lean}`τ` over any event known at
+time zero is at most the integral of {lean}`X 0` over the same event divided by {lean}`δ`. -/
 theorem additiveDrift_upper (hτ : IsStoppingTime ℱ τ) (hint : ∀ t, Integrable (X t) μ)
     (hδ : 0 < δ) (hnonneg : ∀ t : ℕ, ∀ᵐ ω ∂μ, (t : ℕ∞) ≤ τ ω → 0 ≤ X t ω)
     (hdrift : ∀ t : ℕ, ∀ᵐ ω ∂μ, (t : ℕ∞) < τ ω → μ[X (t + 1) | ℱ t] ω ≤ X t ω - δ)
@@ -146,10 +149,10 @@ theorem additiveDrift_upper (hτ : IsStoppingTime ℱ τ) (hint : ∀ t, Integra
     stoppedProcess_zero X τ]
   exact sub_le_self _ (hpos n)
 
-/-- **Additive drift lower bound.** Suppose the potential is nonpositive when stopping
-at any finite time. If before stopping its drift is at most `δ > 0` and its conditional
-expected absolute step is bounded, the integral of `τ` over any event known at time zero
-is at least the integral of `X 0` over the same event divided by `δ`. -/
+/-- *Additive drift lower bound.* Suppose the potential is nonpositive when stopping
+at any finite time. If before stopping its drift is at most $`\delta > 0` and its conditional
+expected absolute step is bounded, the integral of {lean}`τ` over any event known at time zero
+is at least the integral of {lean}`X 0` over the same event divided by {lean}`δ`. -/
 theorem additiveDrift_lower (hτ : IsStoppingTime ℱ τ) (hint : ∀ t, Integrable (X t) μ)
     {c : ℝ} (hδ : 0 < δ) (hstop : ∀ᵐ ω ∂μ, ∀ t : ℕ, τ ω = t → X t ω ≤ 0)
     (hdrift : ∀ t : ℕ, ∀ᵐ ω ∂μ, (t : ℕ∞) < τ ω → X t ω - δ ≤ μ[X (t + 1) | ℱ t] ω)

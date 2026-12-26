@@ -9,38 +9,46 @@ public import TauCeti.Probability.RandomClosedSet.BooleanModel.Basic
 
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Group.Measure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance and contact distribution of the Boolean model
 
-For a Boolean model `Ξ` in `ℝ^d` with intensity `γ` and grain law `Q`, write
-`p = 1 − exp(−γ ∫ λ_d(K) dQ)` for its volume fraction. This file computes
+For a Boolean model $`\Xi` in $`\mathbb{R}^d` with intensity $`\gamma` and grain law $`Q`, write
+$`p = 1 - \exp\left(-\gamma \int \lambda_d(K) \, dQ\right)` for its volume fraction. This file
+computes
 
-* the **covariance**, the probability that two points lie in `Ξ`:
-  `P(x ∈ Ξ, y ∈ Ξ) = 2p − 1 + (1 − p)² exp(γ ∫ λ_d(K ∩ (K + x − y)) dQ)`;
-* the **contact distribution** for a compact structuring element `B`: for every real `r`,
-  `p < 1` and `1 − P(0 ∉ Ξ + r B) / P(0 ∉ Ξ) = 1 − exp(−γ [∫ λ_d(K + r B) dQ − ∫ λ_d(K) dQ])`.
+* the *covariance*, the probability that two points lie in $`\Xi`:
+  $`P(x \in \Xi, y \in \Xi) = 2p - 1 + (1 - p)^2 \exp\left(\gamma \int \lambda_d(K \cap (K + x - y)) \, dQ\right)`;
+* the *contact distribution* for a compact structuring element $`B`: for every real $`r`, $`p < 1`
+  and
+  $`1 - P(0 \notin \Xi + r B) / P(0 \notin \Xi) = 1 - \exp\left(-\gamma \left[\int \lambda_d(K + r B) \, dQ - \int \lambda_d(K) \, dQ\right]\right)`.
 
-Both follow from the probability `exp(−γ ∫ λ_d(K − C) dQ)` that `Ξ` misses a compact set `C`
-(`TauCeti.IsBooleanModel.measureReal_setOf_disjoint`), with `C = {x, y}` and `C = −r B`.
+Both follow from the probability $`\exp\left(-\gamma \int \lambda_d(K - C) \, dQ\right)` that $`\Xi`
+misses a compact set $`C` ({name}`TauCeti.IsBooleanModel.measureReal_setOf_disjoint`), with
+$`C = \{x, y\}` and $`C = -r B`.
 
 ## Main results
 
-* `TauCeti.IsBooleanModel.covariance`: the covariance of the Boolean model.
-* `TauCeti.IsBooleanModel.contactDistribution`: the contact distribution of the Boolean model.
+* {forward}`TauCeti.IsBooleanModel.covariance`: the covariance of the Boolean model.
+* {forward}`TauCeti.IsBooleanModel.contactDistribution`: the contact distribution of the Boolean
+  model.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, IMS Textbooks 7, Cambridge
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, IMS Textbooks 7, Cambridge
   University Press, 2018, Theorem 17.8 and (17.13), p. 183.
 * S. N. Chiu, D. Stoyan, W. S. Kendall and J. Mecke, *Stochastic Geometry and its
   Applications*, 3rd ed., Wiley, 2013, (3.18), p. 74, and (3.28)–(3.30), pp. 77–78.
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 9.1.1
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 9.1.1
   and (9.5), p. 380.
 
-The covariance and the contact distribution are adapted from B. Braams, `lean-MSSS`,
-`MSSS/StochasticGeometry/RandomClosedSets.lean` (<https://github.com/bjbraams/lean-MSSS>),
-where the grains are closed sets with the Fell σ-algebra.
+The covariance and the contact distribution are adapted from B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS), the file
+MSSS/StochasticGeometry/RandomClosedSets.lean ({url}`https://github.com/bjbraams/lean-MSSS`), where
+the grains are closed sets with the Fell σ-algebra.
 -/
 
 public section
@@ -57,9 +65,10 @@ variable {Ω : Type*} [MeasurableSpace Ω] {d : ℕ} {P : Measure Ω} [IsProbabi
   {G : Ω → ℕ → NonemptyCompacts (EuclideanSpace ℝ (Fin d))} {γ : ℝ}
   {Q : Measure (NonemptyCompacts (EuclideanSpace ℝ (Fin d)))}
 
-/-- **Covariance of a Boolean model.** With `p = 1 − exp(−γ ∫ λ_d(K) dQ)` the volume fraction,
-two points `x` and `y` both lie in the closed union set with probability
-`2p − 1 + (1 − p)² exp(γ ∫ λ_d(K ∩ (K + x − y)) dQ)`. -/
+/-- *Covariance of a Boolean model.* With
+$`p = 1 - \exp\left(-\gamma \int \lambda_d(K) \, dQ\right)` the volume fraction, two points
+{lean}`x` and {lean}`y` both lie in the closed union set with probability
+$`2p - 1 + (1 - p)^2 \exp\left(\gamma \int \lambda_d(K \cap (K + x - y)) \, dQ\right)`. -/
 theorem covariance (h : IsBooleanModel P κ X G γ Q) (x y : EuclideanSpace ℝ (Fin d)) :
     (P {ω | x ∈ (booleanClosed κ X G ω : Set (EuclideanSpace ℝ (Fin d))) ∧
         y ∈ (booleanClosed κ X G ω : Set (EuclideanSpace ℝ (Fin d)))}).toReal =
@@ -102,11 +111,11 @@ theorem covariance (h : IsBooleanModel P κ X G γ Q) (x y : EuclideanSpace ℝ 
   rw [← measureReal_def, ofPred_and]
   linarith
 
-/-- **Contact distribution of a Boolean model.** For a compact set `B` and every real `r`, the
-volume fraction is below `1`, and
-`1 − P(0 ∉ Ξ + r B) / P(0 ∉ Ξ) = 1 − exp(−γ [∫ λ_d(K + r B) dQ − ∫ λ_d(K) dQ])`. For `B` convex
-with `0 ∈ B` and `r ≥ 0` this is the contact distribution function `H_B(r)`; for `B = ∅` the left
-side is not a probability. -/
+/-- *Contact distribution of a Boolean model.* For a compact set {lean}`B` and every real {lean}`r`,
+the volume fraction is below $`1`, and
+$`1 - P(0 \notin \Xi + r B) / P(0 \notin \Xi) = 1 - \exp\left(-\gamma \left[\int \lambda_d(K + r B) \, dQ - \int \lambda_d(K) \, dQ\right]\right)`.
+For {lean}`B` convex with $`0 \in B` and $`r \ge 0` this is the contact distribution function
+$`H_B(r)`; for $`B = \emptyset` the left side is not a probability. -/
 theorem contactDistribution (h : IsBooleanModel P κ X G γ Q)
     {B : Set (EuclideanSpace ℝ (Fin d))} (hB : IsCompact B) (r : ℝ) :
     (P {ω | (0 : EuclideanSpace ℝ (Fin d)) ∈

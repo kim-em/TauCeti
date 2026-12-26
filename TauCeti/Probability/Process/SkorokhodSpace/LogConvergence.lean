@@ -11,6 +11,9 @@ import Mathlib.MeasureTheory.Integral.Lebesgue.DominatedConvergence
 import TauCeti.Analysis.SpecialFunctions.ImproperIntegrals
 import TauCeti.Probability.Process.SkorokhodSpace.J1EDist.Bounds
 import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Limit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Log-slope characterization of convergence in the J1 topology
@@ -27,12 +30,13 @@ hypothesis on the index filter nor a metrizability hypothesis on the state space
 
 ## Main declarations
 
-* `TauCeti.Cadlag.tendsto_iff_exists_logSlope`: the log-slope and bounded-horizon criterion.
-* `TauCeti.Cadlag.nhds_basis_logSlope`: the corresponding J1 neighborhood basis.
+* {forward}`TauCeti.Cadlag.tendsto_iff_exists_logSlope`: the log-slope and bounded-horizon
+  criterion.
+* {forward}`TauCeti.Cadlag.nhds_basis_logSlope`: the corresponding J1 neighborhood basis.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, Proposition 5.3(a)–(b), Remark 5.4, and (5.15)–(5.16), p. 119. The global
   displacement construction beginning with (5.17)–(5.18) on p. 120 is outside this module.
 -/

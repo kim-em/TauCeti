@@ -10,13 +10,15 @@ public import Mathlib.Dynamics.BirkhoffSum.Average
 import Mathlib.Algebra.BigOperators.Fin
 import TauCeti.Dynamics.BirkhoffSum.Average
 
+set_option doc.verso true
+
 /-!
 # Birkhoff averages as prefix averages
 
-Identifies Mathlib's `birkhoffAverage` of an arbitrary self-map `T` and observable `F` with the
-`prefixAverage` of the iterated observable `i ↦ F ∘ T^[i]`. Keeping this bridge separate from
-`TauCeti.Probability.Process.BlockAverage.Basic` lets elementary block-average consumers avoid
-importing dynamical systems.
+Identifies Mathlib's {name}`birkhoffAverage` of an arbitrary self-map $`T` and observable $`F` with
+the {name}`TauCeti.Probability.prefixAverage` of the iterated observable $`i \mapsto F \circ T^i`.
+Keeping this bridge separate from {module}`TauCeti.Probability.Process.BlockAverage.Basic` lets
+elementary block-average consumers avoid importing dynamical systems.
 -/
 
 public section
@@ -25,8 +27,9 @@ namespace TauCeti
 
 namespace Probability
 
-/-- **A Birkhoff average is a prefix average of the iterated observable.** For any self-map `T` and
-any observable `F`, `birkhoffAverage R T F n` is the prefix average of `i ↦ F ∘ T^[i]`.
+/-- *A Birkhoff average is a prefix average of the iterated observable.* For any self-map {lean}`T`
+and any observable {lean}`F`, {lean}`birkhoffAverage R T F n` is the prefix average of
+$`i \mapsto F \circ T^i`.
 
 Nothing about any particular dynamical system enters: both sides are the same normalised sum. This
 is the bridge from Mathlib's mean-ergodic theory, which speaks of Birkhoff averages, to the

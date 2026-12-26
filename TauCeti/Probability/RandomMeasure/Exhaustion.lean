@@ -8,39 +8,42 @@ module
 public import TauCeti.Probability.RandomMeasure.Law
 import Mathlib.MeasureTheory.Function.ConvergenceInDistribution
 import Mathlib.Topology.Compactness.SigmaCompact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relatively compact windows determine the law of a random measure
 
-Two almost everywhere measurable random measures on a σ-compact R₁ space `S` whose open sets
+Two almost everywhere measurable random measures on a σ-compact R₁ space $`S` whose open sets
 are measurable, for instance a locally compact Polish space with its Borel σ-algebra, have the same
 law as soon as they have the same joint mass laws on all finite families of
 pairwise disjoint measurable windows with compact closure
-(`MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_isCompact_closure`). The two random
+({forward}`MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_isCompact_closure`). The two random
 measures may live on different sample spaces; only the first sample measure needs to be finite,
 since the empty family of windows forces their finite total masses to agree. When that common
 mass is nonzero, both sample measures are normalized to probability measures.
 
-The result `MeasureTheory.Measure.map_eq_iff_forall_map_eval_eq_of_pairwise_disjoint` (in
-`TauCeti.Probability.RandomMeasure.Law`) reduces the law to the joint laws of the masses of finite
-families of pairwise disjoint measurable windows, which need not have compact closure. More
-generally, `MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_exhaustion` tests windows
-contained in members of any increasing measurable exhaustion. For the relatively compact case,
-cut each window by the closures of the members of a compact exhaustion of `S`: the truncated mass
+The result {name}`MeasureTheory.Measure.map_eq_iff_forall_map_eval_eq_of_pairwise_disjoint` (in
+{module}`TauCeti.Probability.RandomMeasure.Law`) reduces the law to the joint laws of the masses of
+finite families of pairwise disjoint measurable windows, which need not have compact closure. More
+generally, {forward}`MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_exhaustion` tests windows
+contained in members of any increasing measurable exhaustion. For the relatively compact case, cut
+each window by the closures of the members of a compact exhaustion of $`S`: the truncated mass
 vectors have equal laws by hypothesis, and they converge to the full mass vector for every
 realization, by continuity from below. Almost sure convergence implies convergence in distribution,
 and limits in distribution are unique.
 
 ## Main results
 
-* `MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_exhaustion`: the joint mass laws on
-  disjoint windows in a measurable exhaustion determine the law of a random measure.
-* `MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_isCompact_closure`: the joint mass laws
-  on disjoint relatively compact windows determine the law of a random measure.
+* {forward}`MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_exhaustion`: the joint mass laws
+  on disjoint windows in a measurable exhaustion determine the law of a random measure.
+* {forward}`MeasureTheory.Measure.map_eq_of_forall_map_eval_eq_of_isCompact_closure`: the joint mass
+  laws on disjoint relatively compact windows determine the law of a random measure.
 
 ## References
 
-* D. J. Daley and D. Vere-Jones, *An Introduction to the Theory of Point Processes*, Vol. II,
+* D. J. Daley and D. Vere-Jones, _An Introduction to the Theory of Point Processes_, Vol. II,
   2nd ed., Springer, 2008, Proposition 9.2.III, p. 26.
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, manuscript, 2024, Corollary 1.3.4, p. 10.
@@ -140,7 +143,7 @@ theorem map_eq_of_forall_map_eval_eq_of_exhaustion {K : ℕ → Set S}
 
 variable [TopologicalSpace S] [R1Space S] [SigmaCompactSpace S] [OpensMeasurableSpace S]
 
-/-- **Relatively compact windows determine the law of a random measure.** Two almost everywhere
+/-- *Relatively compact windows determine the law of a random measure.* Two almost everywhere
 measurable random measures on a σ-compact R₁ space whose open sets are measurable have the same
 law if their joint mass laws agree on all finite families of pairwise disjoint measurable
 windows with compact closure. Only the first sample measure needs to be finite. -/

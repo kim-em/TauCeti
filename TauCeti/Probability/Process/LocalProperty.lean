@@ -9,17 +9,19 @@ public import Mathlib.Probability.Process.LocalProperty
 public import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 public import TauCeti.Probability.Process.Progressive
 public import TauCeti.Probability.Process.Stopping
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adapted representatives of local processes and filtration enlargement
 
 A native local property controls the stopped processes
-`stoppedProcess (fun t ↦ {ω | ⊥ < τ n ω}.indicator (X t)) (τ n)`.
-It does not force literal adaptation of `X` on exceptional sample points.
-When those stopped processes are strongly adapted, we construct a strongly adapted
-representative agreeing with `X` simultaneously at every time almost surely.
-In particular this applies to local martingales, without completing the filtration
-or assuming any path regularity or integrability of the initial value.
+$`\operatorname{stoppedProcess}(t \mapsto \mathbf{1}_{\{\omega \mid \bot < \tau_n(\omega)\}} X_t, \tau_n)`.
+It does not force literal adaptation of $`X` on exceptional sample points. When those stopped
+processes are strongly adapted, we construct a strongly adapted representative agreeing with $`X`
+simultaneously at every time almost surely. In particular this applies to local martingales, without
+completing the filtration or assuming any path regularity or integrability of the initial value.
 
 The key observation is stronger than fixed-time convergence: on one common full-measure
 event, the native stopped stages eventually equal the original path on each bounded
@@ -31,13 +33,13 @@ merely adapted replacement at a general stopping time requires additional measur
 
 For any pre-localizing sequence or native local property, the stopped stages converge almost
 surely at each fixed time to the original process
-(`ProbabilityTheory.IsPreLocalizingSequence.ae_tendsto_stoppedProcess`,
-`ProbabilityTheory.Locally.ae_tendsto_stoppedProcess_localSeq`).
+({forward}`ProbabilityTheory.IsPreLocalizingSequence.ae_tendsto_stoppedProcess`,
+{forward}`ProbabilityTheory.Locally.ae_tendsto_stoppedProcess_localSeq`).
 
 Cutting localizing times off at the initial time outside increasing, exhausting initial events
-preserves localization (`ProbabilityTheory.IsLocalizingSequence.piecewise_bot`). The corresponding
-indicator-restricted stopped stages suffice to establish any local property
-(`ProbabilityTheory.IsLocalizingSequence.locally_of_indicator`).
+preserves localization ({forward}`ProbabilityTheory.IsLocalizingSequence.piecewise_bot`). The
+corresponding indicator-restricted stopped stages suffice to establish any local property
+({forward}`ProbabilityTheory.IsLocalizingSequence.locally_of_indicator`).
 
 For strongly progressive processes with almost-surely continuous or right-continuous paths,
 adding these regularity requirements to any local property does not change locality.
@@ -50,7 +52,7 @@ This does not assert preservation of the martingale property of stopped processe
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §5, for local martingales and their localization.
 -/
 
@@ -144,7 +146,9 @@ theorem IsPreLocalizingSequence.ae_eventually_eqOn_stoppedProcess
 /-- If a process locally has a property implying strong adaptation, it has a strongly
 adapted representative equal to it at all times outside one common null set.
 
-For a local martingale, take `hp := fun _ h ↦ h.stronglyAdapted`. No continuity,
+For a local martingale, take {lean}`hp` to apply
+{name (scope := "Mathlib.Probability.Martingale.Basic")}`MeasureTheory.Martingale.stronglyAdapted`
+to each hypothesis. No continuity,
 usual-filtration condition, finite-measure condition, or initial moment is required.
 The conclusion is indistinguishability, not literal adaptation of the original process. -/
 theorem Locally.exists_stronglyAdapted_ae_eq [TopologicalSpace E]

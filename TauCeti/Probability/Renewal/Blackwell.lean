@@ -11,6 +11,8 @@ public import TauCeti.Probability.Renewal.HarmonicMeasure
 public import TauCeti.Probability.Renewal.VagueLimit
 public import TauCeti.Probability.Renewal.LimitCoefficient
 
+set_option doc.verso true
+
 /-!
 # The nonlattice Blackwell renewal theorem
 
@@ -19,7 +21,7 @@ an interval of fixed length tends to its length times the reciprocal extended me
 Equivalently, the corresponding increment of the renewal function has this limit.
 The inverse is taken before conversion to a real number, so infinite mean gives
 limit zero. Interarrival laws with an atom at zero are allowed; nonlattice probability
-laws automatically satisfy `F {0} < 1`.
+laws automatically satisfy {forward_lean}`(F : MeasureTheory.Measure NNReal) {0} < 1`.
 Intervals are left-open and right-closed, retaining arrivals at the upper endpoint.
 
 The compactness of translated renewal measures, harmonicity of their vague limits,
@@ -29,7 +31,7 @@ These interval limits supply the input for the key renewal and excess-life theor
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI, the proof of Blackwell's renewal theorem.
 -/
 
@@ -42,9 +44,9 @@ namespace MeasureTheory.Measure
 
 variable (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 
-/-- **Nonlattice Blackwell theorem, backward windows.** The mass of `(t - u, t]`
-tends to the window length times the reciprocal extended mean. The subtraction
-is truncated on `ℝ≥0`, which is immaterial as `t → ∞`. Infinite mean gives zero. -/
+/-- *Nonlattice Blackwell theorem, backward windows.* The mass of $`(t - u, t]` tends to the window
+length times the reciprocal extended mean. The subtraction is truncated on $`\mathbb{R}\ge0`, which
+is immaterial as $`t \to \infty`. Infinite mean gives zero. -/
 theorem tendsto_renewalMeasure_Ioc_sub (hNL : ¬ F.IsLattice)
     (u : ℝ≥0) :
     Tendsto (fun t : ℝ≥0 => F.renewalMeasure (Ioc (t - u) t)) atTop
@@ -73,8 +75,8 @@ theorem tendsto_renewalMeasure_Ioc_sub (hNL : ¬ F.IsLattice)
   have hrate := F.eq_inv_mean_of_tendsto_renewalMeasure_Ioc hF htφ hwindows
   exact ⟨φ, by simpa only [hrate] using hwindows u⟩
 
-/-- **Nonlattice Blackwell theorem, forward windows.** The real renewal mass of
-`(t, t + u]` tends to `u` times the reciprocal extended mean, including infinite mean. -/
+/-- *Nonlattice Blackwell theorem, forward windows.* The real renewal mass of
+$`(t, t + u]` tends to {lean}`u` times the reciprocal extended mean, including infinite mean. -/
 theorem tendsto_renewalMeasure_real_Ioc (hNL : ¬ F.IsLattice)
     (u : ℝ≥0) :
     Tendsto (fun t : ℝ≥0 => F.renewalMeasure.real (Ioc t (t + u))) atTop
@@ -94,8 +96,8 @@ theorem tendsto_renewalMeasure_real_Ioc (hNL : ¬ F.IsLattice)
   simpa only [Function.comp_def, measureReal_def, ENNReal.toReal_mul,
     ENNReal.coe_toReal] using (ENNReal.tendsto_toReal hfinite).comp hlim
 
-/-- **Nonlattice Blackwell theorem.** The increase in the expected renewal count
-from `t` to `t + u` tends to `u` times the real value of the reciprocal extended mean.
+/-- *Nonlattice Blackwell theorem.* The increase in the expected renewal count
+from $`t` to $`t + u` tends to {lean}`u` times the real value of the reciprocal extended mean.
 The artificial arrival at zero is excluded, while genuine zero-time arrivals cancel
 in the difference. No finite-mean assumption is required. -/
 theorem tendsto_renewalFunction_add_sub (hNL : ¬ F.IsLattice)

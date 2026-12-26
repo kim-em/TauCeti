@@ -11,29 +11,33 @@ import TauCeti.Analysis.SpecialFunctions.Gamma.FractionalMoment
 import TauCeti.Analysis.SpecialFunctions.Pow.Real
 import TauCeti.Probability.Distributions.BetaGas.PartitionFunction
 import TauCeti.Probability.RandomMatrices.BetaEnsemble.Determinantal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hermite beta Selberg normalization constant
 
-For `c > 0` and `β ≥ 0`, the Mehta–Selberg formula evaluates the integral of the weight
-`∏_{i<j} |xᵢ - xⱼ| ^ β * exp (-(c / 2) * ∑ᵢ xᵢ²)` on `Fin n → ℝ`. The Lean definition is the
-explicit Gamma-product expression for arbitrary real inputs `β` and `c`; this file proves its
-identity with the existing partition function for `β = 2` at every particle count, for `n = 1`
-for every `β`, and for `n = 2` when `β > 0`. It does not formalize the general integral identity.
+For $`c > 0` and $`\beta \ge 0`, the Mehta–Selberg formula evaluates the integral of the weight
+$`\prod_{i<j} |x_i - x_j|^{\beta} \exp\left(-\frac{c}{2} \sum_i x_i^2\right)` on
+{forward_lean}`Fin n → ℝ`. The Lean definition is the explicit Gamma-product expression for
+arbitrary real inputs $`\beta` and $`c`; this file proves its identity with the existing partition
+function for $`\beta = 2` at every particle count, for $`n = 1` for every $`\beta`, and for $`n = 2`
+when $`\beta > 0`. It does not formalize the general integral identity.
 
 ## Main results
 
-* `TauCeti.Probability.hermiteBetaSelbergConst`: the explicit Mehta–Selberg formula.
-* `TauCeti.Probability.hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst`: the β = 2
+* {forward}`TauCeti.Probability.hermiteBetaSelbergConst`: the explicit Mehta–Selberg formula.
+* {forward}`TauCeti.Probability.hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst`: the β = 2
   identification with the existing partition function, for every particle count.
-* `TauCeti.Probability.hermiteBetaPartition_one_eq_hermiteBetaSelbergConst`: the general-β,
+* {forward}`TauCeti.Probability.hermiteBetaPartition_one_eq_hermiteBetaSelbergConst`: the general-β,
   one-particle identity.
-* `TauCeti.Probability.hermiteBetaPartition_two_particles_eq_hermiteBetaSelbergConst`: the
-  general-β, two-particle identity for `β > 0`.
+* {forward}`TauCeti.Probability.hermiteBetaPartition_two_particles_eq_hermiteBetaSelbergConst`: the
+  general-β, two-particle identity for $`\beta > 0`.
 
 ## References
 
-* P. J. Forrester, *Log-Gases and Random Matrices*, Princeton University Press, 2010, section 4.7.
+* P. J. Forrester, _Log-Gases and Random Matrices_, Princeton University Press, 2010, section 4.7.
 -/
 
 public section
@@ -46,19 +50,19 @@ namespace Probability
 
 /-! ### Normalization constant -/
 
-/-- The explicit Gamma-product expression for the classical Mehta–Selberg normalizing constant
-for the weight `∏_{i<j} |xᵢ - xⱼ| ^ β * exp (-(c / 2) * ∑ᵢ xᵢ²)`.
-For `c > 0` and `β ≥ 0`, the classical integral of this weight is this constant. The Lean
-definition accepts arbitrary real `β` and `c`:
-`c ^ (-(n / 2 + β * n * (n - 1) / 4)) * (2 * π) ^ (n / 2) *
-  ∏ j ∈ Finset.Icc 1 n, (Real.Gamma (1 + j * β / 2) / Real.Gamma (1 + β / 2))`.
-At `β = 2` and `c = n` (the Hermite ensemble scaling `c = β * n / 2`), this agrees with
-`hermiteBetaPartition 2 n`; see `hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst`. -/
+/-- The explicit Gamma-product expression for the classical Mehta–Selberg normalizing constant for
+the weight $`\prod_{i<j} |x_i - x_j|^{\beta} \exp\left(-\frac{c}{2} \sum_i x_i^2\right)`. For
+$`c > 0` and $`\beta \ge 0`, the classical integral of this weight is this constant. The Lean
+definition accepts arbitrary real {lean}`β` and {lean}`c`:
+$`c^{-(n/2 + \beta n (n-1)/4)} (2\pi)^{n/2} \prod_{j=1}^{n} \frac{\Gamma(1 + j\beta/2)}{\Gamma(1 + \beta/2)}`.
+At $`\beta = 2` and $`c = n` (the Hermite ensemble scaling $`c = \beta \cdot n / 2`), this agrees
+with {lean}`hermiteBetaPartition 2 n`; see
+{forward}`hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst`. -/
 def hermiteBetaSelbergConst (β c : ℝ) (n : ℕ) : ℝ :=
   c ^ (-((n : ℝ) / 2 + β * n * ((n : ℝ) - 1) / 4)) * (2 * Real.pi) ^ ((n : ℝ) / 2) *
     ∏ j ∈ Finset.Icc 1 n, (Real.Gamma (1 + (j : ℝ) * β / 2) / Real.Gamma (1 + β / 2))
 
-/-- Defining formula for `TauCeti.Probability.hermiteBetaSelbergConst`. -/
+/-- Defining formula for {name}`TauCeti.Probability.hermiteBetaSelbergConst`. -/
 theorem hermiteBetaSelbergConst_def (β c : ℝ) (n : ℕ) :
     hermiteBetaSelbergConst β c n =
       c ^ (-((n : ℝ) / 2 + β * n * ((n : ℝ) - 1) / 4)) * (2 * Real.pi) ^ ((n : ℝ) / 2) *
@@ -67,7 +71,7 @@ theorem hermiteBetaSelbergConst_def (β c : ℝ) (n : ℕ) :
   unfold hermiteBetaSelbergConst
   rfl
 
-/-- The Mehta–Selberg constant is strictly positive for `0 ≤ β` and `c > 0`. -/
+/-- The Mehta–Selberg constant is strictly positive for $`0 \le \beta` and $`c > 0`. -/
 theorem hermiteBetaSelbergConst_pos {β c : ℝ} (hβ : 0 ≤ β) (hc : 0 < c) (n : ℕ) :
     0 < hermiteBetaSelbergConst β c n := by
   unfold hermiteBetaSelbergConst
@@ -75,12 +79,12 @@ theorem hermiteBetaSelbergConst_pos {β c : ℝ} (hβ : 0 ≤ β) (hc : 0 < c) (
     (Finset.prod_pos fun j _ => div_pos (Real.Gamma_pos_of_pos (by positivity))
       (Real.Gamma_pos_of_pos (by positivity)))
 
-/-- At `n = 0`, the Mehta–Selberg constant is `1`. -/
+/-- At $`n = 0`, the Mehta–Selberg constant is $`1`. -/
 @[simp]
 theorem hermiteBetaSelbergConst_zero (β c : ℝ) : hermiteBetaSelbergConst β c 0 = 1 := by
   simp [hermiteBetaSelbergConst]
 
-/-- At `n = 1`, the Mehta–Selberg constant is `√(2 * π / c)` when `β > -2`. -/
+/-- At $`n = 1`, the Mehta–Selberg constant is $`\sqrt{2 \cdot \pi / c}` when $`\beta > -2`. -/
 @[simp]
 theorem hermiteBetaSelbergConst_one {β c : ℝ} (hβ : -2 < β) :
     hermiteBetaSelbergConst β c 1 = Real.sqrt (2 * Real.pi / c) := by
@@ -100,8 +104,8 @@ theorem hermiteBetaSelbergConst_one {β c : ℝ} (hβ : -2 < β) :
     rw [hcos]
     ring
 
-/-- At `β = 2`, the Mehta–Selberg constant with `c = β * n / 2` is the existing Hermite beta
-partition function. -/
+/-- At $`\beta = 2`, the Mehta–Selberg constant with $`c = \beta \cdot n / 2` is the existing
+Hermite beta partition function. -/
 theorem hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst (n : ℕ) :
     hermiteBetaPartition 2 n = hermiteBetaSelbergConst 2 n n := by
   rw [hermiteBetaPartition_two]
@@ -135,8 +139,9 @@ theorem hermiteBetaPartition_beta_two_eq_hermiteBetaSelbergConst (n : ℕ) :
     rw [hexp, hprod, hpi, hpow]
     field_simp [hsqrt]
 
-/-- For every real `β`, the one-particle partition function equals the explicit Gamma-product
-expression at `c = β / 2`. For `β > 0`, this is the classical one-particle normalization. -/
+/-- For every real {lean}`β`, the one-particle partition function equals the explicit Gamma-product
+expression at $`c = \beta / 2`. For $`\beta > 0`, this is the classical one-particle normalization.
+-/
 theorem hermiteBetaPartition_one_eq_hermiteBetaSelbergConst (β : ℝ) :
     hermiteBetaPartition β 1 = hermiteBetaSelbergConst β (β / 2) 1 := by
   by_cases hβ : 0 < β
@@ -151,8 +156,8 @@ theorem hermiteBetaPartition_one_eq_hermiteBetaSelbergConst (β : ℝ) :
       (div_nonpos_of_nonneg_of_nonpos (by positivity) hβ')]
     simp [hermiteBetaSelbergConst, hpow]
 
-/-- At `n = 2` and positive `β`, the Hermite beta partition function matches the Mehta–Selberg
-constant with the quadratic weight convention `c = β * n / 2`. -/
+/-- At $`n = 2` and positive {lean}`β`, the Hermite beta partition function matches the
+Mehta–Selberg constant with the quadratic weight convention $`c = \beta \cdot n / 2`. -/
 theorem hermiteBetaPartition_two_particles_eq_hermiteBetaSelbergConst {β : ℝ} (hβ : 0 < β) :
     hermiteBetaPartition β 2 = hermiteBetaSelbergConst β β 2 := by
   rw [← betaGasPartitionFunction_quadratic_eq_hermite,

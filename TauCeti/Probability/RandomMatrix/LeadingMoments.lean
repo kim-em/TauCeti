@@ -8,41 +8,49 @@ module
 public import TauCeti.Combinatorics.TreeWalk.Leading
 public import TauCeti.Data.Nat.Factorial.NatCast
 public import TauCeti.Probability.RandomMatrix.MomentBounds
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Leading trace words and expected even moments of Wigner matrices
 
-In a leading cyclic word `w : Fin (2 * m) → Fin n` — a closed walk of length `2 * m` with no
-singleton unordered edge that visits `m + 1` vertices — pairing each discovery step of
-`TreeWalk.cyclicPath w` with its reverse (`integral_prod_wignerMatrix_apply_leading`) reduces the
-expected product of Wigner entries along `w` to the product of the second absolute moments at its
-`m` discovery steps. Since each discovery step reads an off-diagonal entry whose squared norm has
-expectation `n⁻¹ s`, every leading word contributes `((n : ℂ)⁻¹ * s) ^ m` whenever the off-diagonal
-coordinates in the `n × n` corner have common second absolute moment `s`
-(`integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq`).
+In a leading cyclic word $`w` of type {forward_lean}`Fin (2 * m) → Fin n` — a closed walk of length
+$`2 \cdot m` with no singleton unordered edge that visits $`m + 1` vertices — pairing each discovery
+step of {name}`TauCeti.TreeWalk.cyclicPath` applied to $`w` with its reverse
+({name (full := TauCeti.integral_prod_wignerMatrix_apply_leading)}`integral_prod_wignerMatrix_apply_leading`)
+reduces the expected product of Wigner entries along $`w` to the product of the second absolute
+moments at its $`m` discovery steps. Since each discovery step reads an off-diagonal entry whose
+squared norm has expectation $`n^{-1} s`, every leading word contributes
+$`((n : \mathbb{C})^{-1} \cdot s)^m` whenever the off-diagonal coordinates in the $`n \times n`
+corner have common second absolute moment $`s`
+({name (full := TauCeti.integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq)}`integral_prod_wignerMatrix_apply_leading_of_integral_norm_sq_eq`).
 
-Summing over the `catalan m * n.descFactorial (m + 1)` leading cyclic words and combining with the
-nonleading trace-word bound from `TauCeti.Probability.RandomMatrix.MomentBounds` and the
-falling-factorial collision estimate `n ^ (m + 1) - n.descFactorial (m + 1) ≤ ((m + 1).choose 2) *
-n ^ m` gives an explicit `O(n⁻¹)` finite-`n` bound on the distance between the expected normalized
-even trace `n⁻¹ E[tr(Hₙ ^ (2 * m))]` and `s ^ m * catalan m`, valid for every `m : ℕ` (including
-`m = 0`) and without assuming identically distributed entries.
+Summing over the {forward_lean}`catalan m * (n : ℕ).descFactorial (m + 1)` leading cyclic words and
+combining with the nonleading trace-word bound from
+{module}`TauCeti.Probability.RandomMatrix.MomentBounds` and the falling-factorial collision estimate
+{forward_lean}`n ^ (m + 1) - n.descFactorial (m + 1) ≤ ((m + 1).choose 2) * n ^ m` gives an explicit
+$`O(n^{-1})` finite-$`n` bound on the distance between the expected normalized even trace
+$`n^{-1} E[tr(H_n^{2 \cdot m})]` and {forward_lean}`s ^ m * catalan m`, valid for every
+$`m : \mathbb{N}` (including $`m = 0`) and without assuming identically distributed entries.
 
 ## Main results
 
-* `TauCeti.sum_integral_prod_wignerMatrix_leading` and
-  `TauCeti.norm_inv_mul_sum_integral_prod_wignerMatrix_leading_sub_le`: for `m ≠ 0`, the sum of
-  expected Wigner entry products over all leading cyclic words of length `2 * m` is
-  `(catalan m * n.descFactorial (m + 1)) * ((n : ℂ)⁻¹ * s) ^ m`, so its `n⁻¹`-normalized value lies
-  within `s ^ m * catalan m * (m + 1).choose 2 / n` of `s ^ m * catalan m`.
-* `TauCeti.norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_le`: quantitative `O(n⁻¹)`
-  bound between `n⁻¹ E[tr(Hₙ ^ (2 * m))]` and `s ^ m * catalan m`.
-* `TauCeti.tendsto_inv_mul_integral_trace_pow_two_mul_wignerMatrix`: `n⁻¹ E[tr(Hₙ ^ (2 * m))]`
-  converges to `s ^ m * catalan m` as `n → ∞`.
+* {forward}`TauCeti.sum_integral_prod_wignerMatrix_leading` and
+  {forward}`TauCeti.norm_inv_mul_sum_integral_prod_wignerMatrix_leading_sub_le`: for $`m \ne 0`, the
+  sum of expected Wigner entry products over all leading cyclic words of length $`2 \cdot m` is
+  {forward_lean}`((catalan m * (n : ℕ).descFactorial (m + 1) : ℕ) : ℂ) * ((n : ℂ)⁻¹ * (s : ℂ)) ^ m`,
+  so its $`n^{-1}`-normalized value lies within
+  {forward_lean}`s ^ m * catalan m * (m + 1).choose 2 / n` of {forward_lean}`s ^ m * catalan m`.
+* {forward}`TauCeti.norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_le`: quantitative
+  $`O(n^{-1})` bound between $`n^{-1} E[tr(H_n^{2 \cdot m})]` and {forward_lean}`s ^ m * catalan m`.
+* {forward}`TauCeti.tendsto_inv_mul_integral_trace_pow_two_mul_wignerMatrix`:
+  $`n^{-1} E[tr(H_n^{2 \cdot m})]` converges to {forward_lean}`s ^ m * catalan m` as
+  $`n \to \infty`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, Lemma 2.1.6.
 -/
 
@@ -56,10 +64,10 @@ namespace TauCeti
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {ξ : StrictUpper → Ω → ℂ}
   {η : ℕ → Ω → ℝ}
 
-/-- For `m ≠ 0`, the sum of expected Wigner entry products over all leading cyclic words of length
-`2 * m` is `(catalan m * n.descFactorial (m + 1)) * ((n : ℂ)⁻¹ * s) ^ m` whenever the strictly
-upper coordinates in the `n × n` corner are independent and have common second absolute moment
-`s`. -/
+/-- For $`m \ne 0`, the sum of expected Wigner entry products over all leading cyclic words of
+length $`2 \cdot m` is {lean}`(catalan m * n.descFactorial (m + 1)) * ((n : ℂ)⁻¹ * s) ^ m` whenever
+the strictly upper coordinates in the $`n \times n` corner are independent and have common second
+absolute moment {lean}`s`. -/
 theorem sum_integral_prod_wignerMatrix_leading {m n : ℕ} (hm : m ≠ 0) {s : ℝ}
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEStronglyMeasurable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
     (hξindep : iIndepFun (fun ij : {ij : StrictUpper // ij.val.2 < n} ↦ ξ ij.val) P)
@@ -74,11 +82,11 @@ theorem sum_integral_prod_wignerMatrix_leading {m n : ℕ} (hm : m ≠ 0) {s : �
       (mem_filter.mp hw).2.1 (mem_filter.mp hw).2.2,
     sum_const, nsmul_eq_mul, TreeWalk.card_filter_leading_cyclic_word hm, Fintype.card_fin]
 
-/-- For `m ≠ 0` and `n ≠ 0`, normalizing the leading Wigner trace-word sum by `n⁻¹` approximates
-`s ^ m * catalan m` up to the vertex-collision error `s ^ m * catalan m * (m + 1).choose 2 / n`
-whenever `0 ≤ s` and the strictly upper coordinates in the `n × n` corner are independent with
-common second absolute moment `s`. Neither centering nor any assumption on the diagonal entries is
-needed. -/
+/-- For $`m \ne 0` and $`n \ne 0`, normalizing the leading Wigner trace-word sum by $`n^{-1}`
+approximates {lean}`s ^ m * catalan m` up to the vertex-collision error
+{lean}`s ^ m * catalan m * (m + 1).choose 2 / n` whenever $`0 \le s` and the strictly upper
+coordinates in the $`n \times n` corner are independent with common second absolute moment
+{lean}`s`. Neither centering nor any assumption on the diagonal entries is needed. -/
 theorem norm_inv_mul_sum_integral_prod_wignerMatrix_leading_sub_le {m n : ℕ} (hm : m ≠ 0)
     (hn : n ≠ 0) {s : ℝ} (hs : 0 ≤ s)
     (hξ : ∀ ij : StrictUpper, ij.val.2 < n → AEStronglyMeasurable (fun ω ↦ ‖ξ ij ω‖ ^ 2) P)
@@ -117,13 +125,13 @@ theorem norm_inv_mul_sum_integral_prod_wignerMatrix_leading_sub_le {m n : ℕ} (
         have hnm : (n : ℝ) ^ m ≠ 0 := (pow_pos hn_pos m).ne'
         field_simp [hnm, hn_pos.ne']
 
-/-- **Quantitative expected even-moment bound for Wigner matrices.** For independent entries in
-the `n × n` corner whose `2m`th absolute moments are uniformly bounded by `B` and whose strictly
-upper entries are centered with common second absolute moment `s ≥ 0`, the normalized expected
-`2m`th trace of the `n × n` Wigner matrix (`n ≠ 0`) lies within
-`((m ^ (2 * m) * B + s ^ m * catalan m * (m + 1).choose 2) / n)` of `s ^ m * catalan m`. All
-`m : ℕ` (including `m = 0`) are covered, and neither diagonal centering nor identical distribution
-is required. -/
+/-- *Quantitative expected even-moment bound for Wigner matrices.* For independent entries in the
+$`n \times n` corner whose $`2m`th absolute moments are uniformly bounded by {lean}`B` and whose
+strictly upper entries are centered with common second absolute moment $`s \ge 0`, the normalized
+expected $`2m`th trace of the $`n \times n` Wigner matrix ($`n \ne 0`) lies within
+{lean}`((m ^ (2 * m) * B + s ^ m * catalan m * (m + 1).choose 2) / n)` of {lean}`s ^ m * catalan m`.
+All $`m : \mathbb{N}` (including $`m = 0`) are covered, and neither diagonal centering nor identical
+distribution is required. -/
 theorem norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_le {m n : ℕ} (hn : n ≠ 0)
     {B s : ℝ} (hs : 0 ≤ s)
     (hindep : iIndepFun
@@ -173,10 +181,10 @@ theorem norm_inv_mul_integral_trace_pow_two_mul_wignerMatrix_sub_le {m n : ℕ} 
       _ = ((m : ℝ) ^ (2 * m) * B + s ^ m * catalan m * (m + 1).choose 2) / n :=
           (add_div _ _ _).symm
 
-/-- **Expected even Wigner trace moments converge to Catalan numbers.** Under independent entries
-with centered off-diagonal coordinates, uniformly bounded `2m`th absolute moments, and common
-off-diagonal second absolute moment `s`, `n⁻¹ E[tr(Hₙ ^ (2 * m))]` tends to `s ^ m * catalan m` as
-`n → ∞` (for every `m : ℕ`). -/
+/-- *Expected even Wigner trace moments converge to Catalan numbers.* Under independent entries with
+centered off-diagonal coordinates, uniformly bounded $`2m`th absolute moments, and common
+off-diagonal second absolute moment {lean}`s`, $`n^{-1} E[tr(H_n^{2 \cdot m})]` tends to
+{lean}`s ^ m * catalan m` as $`n \to \infty` (for every $`m : \mathbb{N}`). -/
 theorem tendsto_inv_mul_integral_trace_pow_two_mul_wignerMatrix {m : ℕ} {B s : ℝ}
     (hindep : iIndepFun (fun k : StrictUpper ⊕ ℕ ↦ Sum.elim ξ (fun i ω ↦ (η i ω : ℂ)) k) P)
     (hξzero : ∀ ij, ∫ ω, ξ ij ω ∂P = 0)

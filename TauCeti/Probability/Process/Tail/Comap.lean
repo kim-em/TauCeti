@@ -8,12 +8,14 @@ module
 public import TauCeti.Probability.Process.Tail.Basic
 import TauCeti.MeasureTheory.MeasurableSpace.Antitone
 
+set_option doc.verso true
+
 /-!
 # The tail of a process as a pullback
 
-The future and tail σ-algebras of a process composed with a map are the pullbacks of the
-original future and tail σ-algebras. In particular, `tailProcess X` is the pullback of
-`pathTail α` by the path map `ω ↦ (X i ω)ᵢ`.
+The future and tail σ-algebras of a process composed with a map are the pullbacks of the original
+future and tail σ-algebras. In particular, $`\operatorname{tailProcess}(X)` is the pullback of
+$`\operatorname{pathTail}(\alpha)` by the path map $`\omega \mapsto (X i \omega)_i`.
 
 These identities connect events on path space with events on the original sample space. They
 require no measure, no measurable structure on the sample space and no standard Borel hypothesis

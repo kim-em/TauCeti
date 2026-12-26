@@ -15,34 +15,38 @@ import TauCeti.Analysis.Matrix.SpectralMeasure.ExtremeEigenvalues
 import TauCeti.Analysis.Normed.Group.Basic
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.Probability.RandomMatrix.Wigner.Trace.Bound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Edge limits of Wigner matrices
 
-Let the upper entries of a Wigner matrix be i.i.d. with mean zero, second absolute moment `v` and
+Let the upper entries of a Wigner matrix be i.i.d. with mean zero, second absolute moment $`v` and
 finite fourth moment, and let the diagonal entries share a law of finite second moment. Then the
-largest and smallest eigenvalues of the normalized corners converge almost surely to `2 * √v`
-and `-(2 * √v)`, the edges of the semicircle law of variance `v`.
+largest and smallest eigenvalues of the normalized corners converge almost surely to
+$`2 \cdot \sqrt{v}` and $`-(2 \cdot \sqrt{v})`, the edges of the semicircle law of variance $`v`.
 
 The zero-diagonal semicircle law forces eigenvalues arbitrarily close to both edges from
 inside. A growing trace bound on centered truncated corners controls the operator norm
 from above. This upper bound transfers to the original matrices by the operator-norm
 truncation result. The diagonal perturbation also transfers the lower edge estimates,
 so the diagonal entries can be dependent. The growing trace bound holds at truncation radius
-`(n + 1) ^ (1 / 3)` and orders of logarithmic size, by the Füredi–Komlós bound
-`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_centeredTruncation_le`.
+$`(n + 1)^{1 / 3}` and orders of logarithmic size, by the Füredi–Komlós bound
+{name}`ProbabilityTheory.iIndepFun.norm_integral_trace_pow_wignerMatrix_centeredTruncation_le`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.ae_tendsto_eigenvalues₀_zero_and_card_sub_one_wignerMatrix`: the
-  almost-sure edge limits. The variant with the suffix `_of_integral_re_trace_pow_two_mul_le`
+* {forward}`ProbabilityTheory.iIndepFun.ae_tendsto_eigenvalues₀_zero_and_card_sub_one_wignerMatrix`:
+  the almost-sure edge limits. The variant
+  {forward}`ProbabilityTheory.iIndepFun.ae_tendsto_eigenvalues₀_zero_and_card_sub_one_wignerMatrix_of_integral_re_trace_pow_two_mul_le`
   reduces them to a growing trace bound.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), Theorem 2.12.
-* Z. Füredi and J. Komlós, *The eigenvalues of random symmetric matrices*, Combinatorica 1
+* Z. Füredi and J. Komlós, _The eigenvalues of random symmetric matrices_, Combinatorica 1
   (1981), 233–241.
 -/
 
@@ -55,9 +59,9 @@ open scoped Topology ENNReal NNReal Matrix.Norms.L2Operator
 
 namespace TauCeti
 
-/-- At truncation radius `(n + 1) ^ (1 / 3)` and orders `⌈B * log (n + 1)⌉₊`, the parameter `γ` of
-the Füredi–Komlós bound eventually lies in `[0, 1]`, and its product with the orders tends to
-zero. -/
+/-- At truncation radius $`(n + 1)^{1 / 3}` and orders $`\lceil B \cdot \log (n + 1)\rceil_+`, the
+parameter $`\gamma` of the Füredi–Komlós bound eventually lies in $`[0, 1]`, and its product with
+the orders tends to zero. -/
 private theorem eventually_sqrt_le_one_and_ceil_mul_sqrt_le {σ δ : ℝ} (hσ : 0 < σ) (B : ℝ)
     (hδ : 0 < δ) :
     ∀ᶠ n : ℕ in atTop,
@@ -109,10 +113,11 @@ variable {Ω Ω' Ω'' : Type*} [MeasurableSpace Ω] [MeasurableSpace Ω'] [Measu
 
 local notation "e₀" => (⟨(0, 1), by decide⟩ : StrictUpper)
 
-/-- At truncation radius `(n + 1) ^ (1 / 3)`, the expected real traces of the `2 * k`th powers of
-the zero-diagonal centered truncated corners of size `n + 1` are at most `(n + 1) * t₂ ^ (2 * k)`.
-This holds once the parameter `γ` of the Füredi–Komlós bound for the second-moment scale
-`t₁ / 2` satisfies `γ ≤ 1` and `k * γ ≤ t₂ / t₁ - 1`. -/
+/-- At truncation radius $`(n + 1)^{1 / 3}`, the expected real traces of the $`2 \cdot k`th powers
+of the zero-diagonal centered truncated corners of size $`n + 1` are at most
+$`(n + 1) \cdot t_2^{2 \cdot k}`. This holds once the parameter $`\gamma` of the Füredi–Komlós bound
+for the second-moment scale $`t_1 / 2` satisfies $`\gamma \le 1` and
+$`k \cdot \gamma \le t_2 / t_1 - 1`. -/
 private theorem integral_re_trace_pow_wignerMatrix_centeredTruncation_le
     (hind : iIndepFun ξ P) (hid : ∀ ij, IdentDistrib (ξ ij) X P Q) (hX : MemLp X 2 Q)
     {t₁ t₂ : ℝ} (ht₁ : 0 < t₁) (hσ : ∫ ω, ‖X ω‖ ^ 2 ∂Q ≤ (t₁ / 2) ^ 2) {n k : ℕ}
@@ -159,16 +164,16 @@ private theorem integral_re_trace_pow_wignerMatrix_centeredTruncation_le
   refine hre.trans_le ((Complex.re_le_norm _).trans (htrace.trans ?_))
   exact mul_le_mul_of_nonneg_left (pow_le_pow_left₀ (by positivity) hbase _) (Nat.cast_nonneg _)
 
-/-- Let the upper entries be independent with a common centered law of second moment `v` and
-finite fourth moment, and let the diagonal entries, possibly dependent, share a law of finite
-second moment. Then the largest and smallest eigenvalues of the normalized corners converge
-almost surely to `2 * √v` and `-(2 * √v)`, provided the following trace bound holds at each
-threshold `r > 2 * √v`. For all sufficiently large `n`, the expected real trace of the
-`2 * k n`-th power of the zero-diagonal centered truncation of size `n + 1` at radius `(n+1)^a`,
-with `a > 1/4`, is at most `C * (n + 1)^d * t^(2 * k n)`; the bound need not hold for small `n`.
-The scale `0 < t < r`, the constants `B`, `C`, `d` and the orders `k n` may depend on `r`. The
-orders satisfy `k n ≥ B * log (n + 1)` eventually and `2 * B * log (r/t) > d+1`. At `v = 1` the
-limits are `2` and `-2`. -/
+/-- Let the upper entries be independent with a common centered law of second moment {lean}`v` and
+finite fourth moment, and let the diagonal entries, possibly dependent, share a law of finite second
+moment. Then the largest and smallest eigenvalues of the normalized corners converge almost surely
+to $`2 \cdot \sqrt{v}` and $`-(2 \cdot \sqrt{v})`, provided the following trace bound holds at each
+threshold $`r > 2 \cdot \sqrt{v}`. For all sufficiently large $`n`, the expected real trace of the
+$`2 \cdot k(n)`-th power of the zero-diagonal centered truncation of size $`n + 1` at radius
+$`(n+1)^a`, with $`a > 1/4`, is at most $`C \cdot (n + 1)^d \cdot t^{2 \cdot k(n)}`; the bound need
+not hold for small $`n`. The scale $`0 < t < r`, the constants $`B`, $`C`, $`d` and the orders
+$`k(n)` may depend on $`r`. The orders satisfy $`k(n) \ge B \cdot \log(n + 1)` eventually and
+$`2 \cdot B \cdot \log (r/t) > d+1`. At $`v = 1` the limits are $`2` and $`-2`. -/
 theorem
     ae_tendsto_eigenvalues₀_zero_and_card_sub_one_wignerMatrix_of_integral_re_trace_pow_two_mul_le
     (hind : iIndepFun ξ P) (hid : ∀ ij, IdentDistrib (ξ ij) X P Q)
@@ -232,11 +237,11 @@ theorem
     hmin.eigenvalues₀_of_tendsto_l2_opNorm_sub_zero
       (fun n ↦ wignerMatrix_isHermitian ξ η ω (n + 1)) hdω⟩
 
-/-- **Edge limits of Wigner matrices.** Let the upper entries be independent with a common
-centered law of second moment `v` and finite fourth moment, and let the diagonal entries, possibly
+/-- *Edge limits of Wigner matrices.* Let the upper entries be independent with a common centered
+law of second moment {lean}`v` and finite fourth moment, and let the diagonal entries, possibly
 dependent, share a law of finite second moment. Then almost surely the largest and smallest
-eigenvalues of the normalized corners converge to `2 * √v` and `-(2 * √v)`. At `v = 1` the limits
-are `2` and `-2`. -/
+eigenvalues of the normalized corners converge to $`2 \cdot \sqrt{v}` and $`-(2 \cdot \sqrt{v})`. At
+$`v = 1` the limits are $`2` and $`-2`. -/
 theorem ae_tendsto_eigenvalues₀_zero_and_card_sub_one_wignerMatrix
     (hind : iIndepFun ξ P) (hid : ∀ ij, IdentDistrib (ξ ij) X P Q)
     (hξ : MemLp X 4 Q) (hmean : ∫ ω, X ω ∂Q = 0) {v : ℝ≥0} (hvar : ∫ ω, ‖X ω‖ ^ 2 ∂Q = v)

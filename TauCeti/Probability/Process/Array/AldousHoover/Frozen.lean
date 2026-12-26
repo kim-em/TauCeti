@@ -8,14 +8,17 @@ module
 public import TauCeti.Probability.Process.Array.AldousHoover.Basic
 import TauCeti.MeasureTheory.Measure.Measurability
 import TauCeti.Probability.Independence.DisjointBlocks
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freezing the global variable of an Aldous--Hoover coding
 
-Freezing the global argument of an Aldous--Hoover coding `f` at a value `t` leaves the *frozen
-coding* `(a, b, c) ↦ f (t, a, b, c)`, which reads no global noise.  Since the global noise
+Freezing the global argument of an Aldous--Hoover coding $`f` at a value $`t` leaves the *frozen
+coding* $`(a, b, c) \mapsto f (t, a, b, c)`, which reads no global noise.  Since the global noise
 coordinate is uniform and independent of the coordinates the frozen codings read, the law of the
-array coded by `f` is the mixture, over a uniform `t`, of the laws of the arrays coded by its
+array coded by $`f` is the mixture, over a uniform $`t`, of the laws of the arrays coded by its
 frozen codings.  Read from right to left, the same identity assembles one coding out of a
 measurable family of global-free ones.
 
@@ -25,21 +28,22 @@ variable, and how the graph law of a joint coding is written as a mixture of gra
 
 ## Main results
 
-* `TauCeti.Probability.AldousHoover.measurable_map_jointArray_frozen` and
-  `TauCeti.Probability.AldousHoover.measurable_map_separateArray_frozen`: the laws of the frozen
-  codings depend measurably on the frozen value;
-* `TauCeti.Probability.AldousHoover.map_jointArray_eq_bind_frozen` and
-  `TauCeti.Probability.AldousHoover.map_separateArray_eq_bind_frozen`: the law of a coding is the
-  uniform mixture of the laws of its frozen codings.
+* {forward}`TauCeti.Probability.AldousHoover.measurable_map_jointArray_frozen` and
+  {forward}`TauCeti.Probability.AldousHoover.measurable_map_separateArray_frozen`: the laws of the
+  frozen codings depend measurably on the frozen value;
+* {forward}`TauCeti.Probability.AldousHoover.map_jointArray_eq_bind_frozen` and
+  {forward}`TauCeti.Probability.AldousHoover.map_separateArray_eq_bind_frozen`: the law of a coding
+  is the uniform mixture of the laws of its frozen codings.
 
 ## References
 
-* D. Aldous, ["Representations for partially exchangeable arrays of random variables"]
-  (https://doi.org/10.1016/0047-259X(81)90099-3), *Journal of Multivariate Analysis* 11
+* D. Aldous, \["Representations for partially exchangeable arrays of random variables"\]
+  (https://doi.org/10.1016/0047-259X(81)90099-3), _Journal of Multivariate Analysis_ 11
   (1981), 581--598.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -58,14 +62,14 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β] {κ ι : Type
 
 /-! ## Mixing over the global coordinate -/
 
-/-- Aldous--Hoover noise with its global coordinate reset to `0`. A coding that ignores its global
-variable reads the same values from `u` and from `resetGlobal u`. -/
+/-- Aldous--Hoover noise with its global coordinate reset to $`0`. A coding that ignores its global
+variable reads the same values from {lean}`u` and from {lean}`resetGlobal u`. -/
 private def resetGlobal (u : NoiseIndex κ ι → I) : NoiseIndex κ ι → I
   | .global => 0
   | .vertex a i => u (.vertex a i)
   | .cell p => u (.cell p)
 
-/-- `resetGlobal` reads only the non-global noise coordinates. -/
+/-- {name}`resetGlobal` reads only the non-global noise coordinates. -/
 private theorem measurable_resetGlobal :
     Measurable[blockSigma (fun (q : NoiseIndex κ ι) u => u q) {q | q ≠ .global}]
       (resetGlobal (κ := κ) (ι := ι)) := by
@@ -96,8 +100,8 @@ private theorem map_global_resetGlobal_noiseMeasure :
       le_rfl).aemeasurable,
     map_eval_noiseMeasure]
 
-/-- **The law of a noise-driven family read at its own global coordinate is the mixture of the
-laws of its frozen sections** over the uniform global variable: the global coordinate is
+/-- *The law of a noise-driven family read at its own global coordinate is the mixture of the
+laws of its frozen sections* over the uniform global variable: the global coordinate is
 independent of the coordinates the frozen sections read. -/
 private theorem bind_map_eq_map_global {Φ : I → (NoiseIndex κ ι → I) → β}
     (hΦ : Measurable (Function.uncurry Φ))
@@ -150,17 +154,17 @@ private theorem measurable_uncurry_jointArray_frozen {f : I × I × I × I → �
   simp only [Function.uncurry_def, jointArray_apply]
   fun_prop
 
-/-- The laws of the frozen joint codings `(a, b, c) ↦ f (t, a, b, c)` depend measurably on the
-frozen value `t`. -/
+/-- The laws of the frozen joint codings $`(a, b, c) \mapsto f (t, a, b, c)` depend measurably on
+the frozen value {lean}`t`. -/
 theorem measurable_map_jointArray_frozen {f : I × I × I × I → α} (hf : Measurable f) :
     Measurable fun t : I =>
       (noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray (fun q => f (t, q.2)) p u :=
   MeasureTheory.measurable_map_of_measurable_uncurry (measurable_uncurry_jointArray_frozen hf)
 
-/-- **The law of a joint Aldous--Hoover coding is the uniform mixture of the laws of its frozen
-codings.** Freezing the global argument of `f` at `t` leaves the coding
-`(a, b, c) ↦ f (t, a, b, c)`, which reads no global noise; averaging the law of the array it codes
-over a uniform `t` returns the law of the original coding. -/
+/-- *The law of a joint Aldous--Hoover coding is the uniform mixture of the laws of its frozen
+codings.* Freezing the global argument of {lean}`f` at $`t` leaves the coding
+$`(a, b, c) \mapsto f (t, a, b, c)`, which reads no global noise; averaging the law of the array it
+codes over a uniform $`t` returns the law of the original coding. -/
 theorem map_jointArray_eq_bind_frozen {f : I × I × I × I → α} (hf : Measurable f) :
     ((noiseMeasure Unit (Sym2 ℕ)).map fun u p => jointArray f p u) =
       (volume : Measure I).bind fun t =>
@@ -188,15 +192,15 @@ private theorem measurable_uncurry_separateArray_frozen {f : I × I × I × I �
   simp only [Function.uncurry_def, separateArray_apply]
   fun_prop
 
-/-- The laws of the frozen separate codings `(a, b, c) ↦ f (t, a, b, c)` depend measurably on the
-frozen value `t`. -/
+/-- The laws of the frozen separate codings $`(a, b, c) \mapsto f (t, a, b, c)` depend measurably on
+the frozen value {lean}`t`. -/
 theorem measurable_map_separateArray_frozen {f : I × I × I × I → α} (hf : Measurable f) :
     Measurable fun t : I =>
       (noiseMeasure Axis (ℕ × ℕ)).map fun u p => separateArray (fun q => f (t, q.2)) p u :=
   MeasureTheory.measurable_map_of_measurable_uncurry (measurable_uncurry_separateArray_frozen hf)
 
-/-- **The law of a separate Aldous--Hoover coding is the uniform mixture of the laws of its frozen
-codings**, the separate form of `map_jointArray_eq_bind_frozen`. -/
+/-- *The law of a separate Aldous--Hoover coding is the uniform mixture of the laws of its frozen
+codings*, the separate form of {name}`map_jointArray_eq_bind_frozen`. -/
 theorem map_separateArray_eq_bind_frozen {f : I × I × I × I → α} (hf : Measurable f) :
     ((noiseMeasure Axis (ℕ × ℕ)).map fun u p => separateArray f p u) =
       (volume : Measure I).bind fun t =>

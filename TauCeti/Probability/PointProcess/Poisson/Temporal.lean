@@ -11,31 +11,34 @@ import TauCeti.Probability.Independence.Process.HasIndepIncrements
 import TauCeti.Probability.PointProcess.Poisson.Construction
 import TauCeti.Probability.RandomMeasure.Cumulative
 import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognizing temporal Poisson random measures from their counts
 
-A measurable random measure on the half-line is Poisson if and only if its natural-valued
-cumulative count process has independent Poisson increments. The increment parameters are the
-masses of the corresponding intervals under a locally finite intensity. The intensity must
-give zero mass to `{0}`, but may have atoms at positive times and need not be homogeneous.
-Simultaneous occurrences and zero intensity are allowed. No topology on the sample space is
-required. A specialization gives the homogeneous parameter `r * (t - s)`, and
-`isPoissonRandomMeasure_zero_iff_ae_count_eq_zero` characterizes zero intensity directly as
-an identically zero count process almost surely.
+A measurable random measure on the half-line is Poisson if and only if its natural-valued cumulative
+count process has independent Poisson increments. The increment parameters are the masses of the
+corresponding intervals under a locally finite intensity. The intensity must give zero mass to
+$`\{0\}`, but may have atoms at positive times and need not be homogeneous. Simultaneous occurrences
+and zero intensity are allowed. No topology on the sample space is required. A specialization gives
+the homogeneous parameter $`r \cdot (t - s)`, and
+{forward (full := TauCeti.Probability.isPoissonRandomMeasure_zero_iff_ae_count_eq_zero)}`isPoissonRandomMeasure_zero_iff_ae_count_eq_zero`
+characterizes zero intensity directly as an identically zero count process almost surely.
 
 The count representation is required on one event of full measure for all times. It implies
 local finiteness of the realizations. The initial count is zero almost surely, excluding
-realization mass at the origin; separately, the intensity must satisfy `Λ {0} = 0`.
+realization mass at the origin; separately, the intensity must satisfy $`\Lambda(\{0\}) = 0`.
 The conclusion concerns counts on arbitrary Borel sets, not just temporal intervals.
 
 This supplies the converse to the count-increment properties in
-`TauCeti.Probability.PointProcess.Poisson.Count`, allowing random measures represented by
+{module}`TauCeti.Probability.PointProcess.Poisson.Count`, allowing random measures represented by
 counting processes or arrival times to be recognized as Poisson random measures.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 3 and 7.
 -/
 
@@ -46,12 +49,12 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- A cumulative count process with independent Poisson increments makes its underlying
-random measure Poisson. The cumulative identity includes the origin, while increments count
-`(s,t]`. Both `N 0 = 0` almost surely and `Λ {0} = 0` are required: they exclude realization
-mass and intensity mass at the origin respectively. The cumulative identity need hold only
-almost surely, simultaneously at every time. Atoms at positive times and zero intensity are
-allowed; measurability of the given count process is not required. -/
+/-- A cumulative count process with independent Poisson increments makes its underlying random
+measure Poisson. The cumulative identity includes the origin, while increments count $`(s,t]`. Both
+{lean}`N 0 = 0` almost surely and {lean}`Λ {0} = 0` are required: they exclude realization mass and
+intensity mass at the origin respectively. The cumulative identity need hold only almost surely,
+simultaneously at every time. Atoms at positive times and zero intensity are allowed; measurability
+of the given count process is not required. -/
 theorem isPoissonRandomMeasure_of_count_increments
     {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {M : Ω → Measure ℝ≥0} {N : ℝ≥0 → Ω → ℕ} {Λ : Measure ℝ≥0}
@@ -152,7 +155,7 @@ theorem isPoissonRandomMeasure_smul_nnvolume_iff_count_increments
     isPoissonRandomMeasure_iff_count_increments (Λ := (r : ℝ≥0∞) • nnvolume)
       (by simp) hM hcount
 
-/-- **Zero-rate temporal Poisson characterization.** A measurable random measure with a
+/-- *Zero-rate temporal Poisson characterization.* A measurable random measure with a
 natural-valued cumulative count process on a probability space has zero Poisson intensity if and
 only if its count process is identically zero simultaneously at all times almost surely. -/
 theorem isPoissonRandomMeasure_zero_iff_ae_count_eq_zero

@@ -14,73 +14,85 @@ public import TauCeti.Combinatorics.Optimization.QuadraticBinary.Basic
 
 import TauCeti.Combinatorics.Optimization.QuadraticBinary.Exp
 import TauCeti.Probability.Distributions.Bernoulli.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted Boltzmann machines: energy, free energy and the conditional laws
 
-A restricted Boltzmann machine with visible units `ι` and hidden units `κ` has binary
-configurations `v : ι → Bool` and `h : κ → Bool`, read as `{0, 1}` vectors through
-`TauCeti.bit`, and the energy
-`E(v, h) = -∑ i, ∑ j, W i j * h i * v j - ∑ j, b j * v j - ∑ i, c i * h i`,
-with weights `W`, visible biases `b` and hidden biases `c`; there is no coupling inside a layer.
-All parameters form one vector of the Euclidean space `Params ι κ` indexed by
-`(κ × ι) ⊕ ι ⊕ κ`. The machine's joint law is proportional to `exp (-E(v, h))`.
+A restricted Boltzmann machine with visible units $`\iota` and hidden units $`\kappa` has binary
+configurations $`v : \iota \to \mathrm{Bool}` and $`h : \kappa \to \mathrm{Bool}`, read as
+$`\{0, 1\}` vectors through {name}`TauCeti.bit`, and the energy
+$`E(v, h) = -\sum_i \sum_j W(i, j) h(i) v(j) - \sum_j b(j) v(j) - \sum_i c(i) h(i)`, with weights
+$`W`, visible biases $`b` and hidden biases $`c`; there is no coupling inside a layer. All
+parameters form one vector of the Euclidean space
+{forward_lean (ns := TauCeti.RestrictedBoltzmannMachine)}`Params ι κ` indexed by
+$`(\kappa \times \iota) \oplus \iota \oplus \kappa`. The machine's joint law is proportional to
+$`\exp (-E(v, h))`.
 
 Because the energy is affine in each layer separately, it can be written as
-`-(∑ j, b j * v j) - ∑ i, h i * hiddenField θ v i`, where
-`hiddenField θ v i = c i + ∑ j, W i j * v j` is the input of hidden unit `i`, and symmetrically
-with `visibleField θ h j = b j + ∑ i, W i j * h i`. Hence, for a fixed visible configuration,
-the weights `exp (-E(v, h))` factor over the hidden units, and normalising each factor shows that
-the hidden units are independent given `v`, unit `i` being on with probability
-`sigmoid (hiddenField θ v i)`; symmetrically for the visible units given `h`. This file defines
-these two conditional laws as the kernels `hiddenKernel θ` and `visibleKernel θ` (products of
+$`-\left(\sum_j b(j) v(j)\right) - \sum_i h(i) \cdot \operatorname{hiddenField}(\theta, v, i)`,
+where $`\operatorname{hiddenField}(\theta, v, i) = c(i) + \sum_j W(i, j) v(j)` is the input of
+hidden unit $`i`, and symmetrically with
+$`\operatorname{visibleField}(\theta, h, j) = b(j) + \sum_i W(i, j) h(i)`. Hence, for a fixed
+visible configuration, the weights $`\exp (-E(v, h))` factor over the hidden units, and normalising
+each factor shows that the hidden units are independent given $`v`, unit $`i` being on with
+probability $`\operatorname{sigmoid}(\operatorname{hiddenField}(\theta, v, i))`; symmetrically for
+the visible units given $`h`. This file defines these two conditional laws as the kernels
+$`\operatorname{hiddenKernel}(\theta)` and $`\operatorname{visibleKernel}(\theta)` (products of
 Bernoulli laws) and identifies their masses with the normalised weights,
-`hiddenKernel θ v {h} = exp (-E(v, h)) / ∑ h', exp (-E(v, h'))` and symmetrically. Summing the
-weights over the hidden layer gives the free energy:
-`∑ h, exp (-E(v, h)) = exp (-freeEnergy θ v)`, with
-`freeEnergy θ v = -∑ j, b j * v j - ∑ i, log (1 + exp (hiddenField θ v i))`.
+$`\operatorname{hiddenKernel}(\theta, v)(\{h\}) = \exp(-E(v, h)) / \sum_{h'} \exp(-E(v, h'))` and
+symmetrically. Summing the weights over the hidden layer gives the free energy:
+$`\sum_h \exp(-E(v, h)) = \exp(-\operatorname{freeEnergy}(\theta, v))`, with
+$`\operatorname{freeEnergy}(\theta, v) = -\sum_j b(j) v(j) - \sum_i \log(1 + \exp(\operatorname{hiddenField}(\theta, v, i)))`.
 
 ## Main definitions
 
-* `TauCeti.RestrictedBoltzmannMachine.Params`: the parameter space.
-* `TauCeti.RestrictedBoltzmannMachine.energy`: the energy of a pair of configurations.
-* `TauCeti.RestrictedBoltzmannMachine.suffStat`: the sufficient statistic, with
-  `energy θ v h = -⟪θ, suffStat v h⟫`.
-* `TauCeti.RestrictedBoltzmannMachine.hiddenField`,
-  `TauCeti.RestrictedBoltzmannMachine.visibleField`: the inputs of the units of one layer given
-  the other layer.
-* `TauCeti.RestrictedBoltzmannMachine.hiddenKernel`,
-  `TauCeti.RestrictedBoltzmannMachine.visibleKernel`: the conditional laws of one layer given the
-  other, as Markov kernels.
-* `TauCeti.RestrictedBoltzmannMachine.freeEnergy`: the free energy of a visible configuration.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.Params`: the parameter space.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.energy`: the energy of a pair of configurations.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.suffStat`: the sufficient statistic, with
+  $`\operatorname{energy}(\theta, v, h) = -\langle \theta, \operatorname{suffStat}(v, h) \rangle`.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenField`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.visibleField`: the inputs of the units of one layer
+  given the other layer.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenKernel`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.visibleKernel`: the conditional laws of one layer
+  given the other, as Markov kernels.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.freeEnergy`: the free energy of a visible
+  configuration.
 
 ## Main results
 
-* `TauCeti.RestrictedBoltzmannMachine.energy_eq_neg_inner_suffStat`: the energy is linear in the
-  parameters.
-* `TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_singleton`,
-  `TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_setOf_eq_true`: the mass of a hidden
-  configuration is `∏ i, sigmoid (±hiddenField θ v i)`, and unit `i` is on with probability
-  `sigmoid (hiddenField θ v i)`; similarly for `visibleKernel`.
-* `TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_singleton_eq_exp_div`,
-  `TauCeti.RestrictedBoltzmannMachine.visibleKernel_real_singleton_eq_exp_div`: the kernels are
-  the normalised Boltzmann weights of one layer with the other layer fixed.
-* `TauCeti.RestrictedBoltzmannMachine.sum_exp_neg_energy_eq_exp_neg_freeEnergy`: the hidden
+* {forward}`TauCeti.RestrictedBoltzmannMachine.energy_eq_neg_inner_suffStat`: the energy is linear
+  in the parameters.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_singleton`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_setOf_eq_true`: the mass of a
+  hidden configuration is
+  $`\prod_i \operatorname{sigmoid}(\pm \operatorname{hiddenField}(\theta, v, i))`, and unit $`i` is
+  on with probability $`\operatorname{sigmoid}(\operatorname{hiddenField}(\theta, v, i))`; similarly
+  for {forward (full := TauCeti.RestrictedBoltzmannMachine.visibleKernel)}`visibleKernel`.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenKernel_real_singleton_eq_exp_div`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.visibleKernel_real_singleton_eq_exp_div`: the kernels
+  are the normalised Boltzmann weights of one layer with the other layer fixed.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.sum_exp_neg_energy_eq_exp_neg_freeEnergy`: the hidden
   layer sums out to the free energy.
 
 ## References
 
-* A. Fischer and C. Igel, *Training restricted Boltzmann machines: an introduction*, Pattern
-  Recognition **47** (2014), 25–39, eqs. (18)–(25).
+* A. Fischer and C. Igel, _Training restricted Boltzmann machines: an introduction_, Pattern
+  Recognition *47* (2014), 25–39, eqs. (18)–(25).
 * N. Le Roux and Y. Bengio, *Representational power of restricted Boltzmann machines and deep
-  belief networks*, Neural Computation **20** (2008), 1631–1649, §1.1.1.
+  belief networks*, Neural Computation *20* (2008), 1631–1649, §1.1.1.
 
-Prior formalization: M. Cipollina, M. Karatarakis and F. Wiedijk, *Formalized Hopfield Networks
-and Boltzmann Machines*, LPAR-26, EPiC Series in Computing **112** (2026), 250–270,
-doi:10.29007/25fj, arXiv:2512.07766, with the Lean 4 repository `mkaratarakis/HNBM`. That
-development treats fully connected Boltzmann machines; its parameter space
-`Θ U = EuclideanSpace ℝ (U × U ⊕ U)` has the shape of `Params ι κ` here, a Euclidean space indexed
-by a sum type of weights and biases.
+Prior formalization: M. Cipollina, M. Karatarakis and F. Wiedijk, *Formalized Hopfield Networks and
+Boltzmann Machines*, LPAR-26, EPiC Series in Computing *112* (2026), 250–270, doi:10.29007/25fj,
+arXiv:2512.07766, with the Lean 4 repository
+[mkaratarakis/HNBM](https://github.com/mkaratarakis/HNBM). That development treats fully connected
+Boltzmann machines; its parameter space
+$`\Theta(U) = \operatorname{EuclideanSpace}(\mathbb{R}, U \times U \oplus U)` has the shape of
+{forward_lean (ns := TauCeti.RestrictedBoltzmannMachine)}`Params ι κ` here, a Euclidean space
+indexed by a sum type of weights and biases.
 -/
 
 public section
@@ -91,10 +103,10 @@ open MeasureTheory ProbabilityTheory Real
 
 namespace TauCeti.RestrictedBoltzmannMachine
 
-/-- The parameters of a restricted Boltzmann machine with visible units `ι` and hidden units `κ`:
-the weight between hidden unit `i` and visible unit `j` is the coordinate `Sum.inl (i, j)`, the
-bias of visible unit `j` is `Sum.inr (Sum.inl j)` and the bias of hidden unit `i` is
-`Sum.inr (Sum.inr i)`. -/
+/-- The parameters of a restricted Boltzmann machine with visible units {lean}`ι` and hidden units
+{lean}`κ`: the weight between hidden unit $`i` and visible unit $`j` is the coordinate
+{forward_lean}`Sum.inl (i, j)`, the bias of visible unit $`j` is {forward_lean}`Sum.inr (Sum.inl j)`
+and the bias of hidden unit $`i` is {forward_lean}`Sum.inr (Sum.inr i)`. -/
 abbrev Params (ι κ : Type*) : Type _ :=
   EuclideanSpace ℝ ((κ × ι) ⊕ ι ⊕ κ)
 
@@ -102,28 +114,32 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-! ### The energy and the fields -/
 
-/-- The energy `E(v, h) = -∑ i, ∑ j, W i j * h i * v j - ∑ j, b j * v j - ∑ i, c i * h i` of a
-visible configuration `v` and a hidden configuration `h`. -/
+/-- The energy $`E(v, h) = -\sum_i \sum_j W(i, j) h(i) v(j) - \sum_j b(j) v(j) - \sum_i c(i) h(i)`
+of a visible configuration {lean}`v` and a hidden configuration {lean}`h`. -/
 def energy (θ : Params ι κ) (v : ι → Bool) (h : κ → Bool) : ℝ :=
   -(∑ i, ∑ j, θ (Sum.inl (i, j)) * bit h i * bit v j) - ∑ j, θ (Sum.inr (Sum.inl j)) * bit v j
     - ∑ i, θ (Sum.inr (Sum.inr i)) * bit h i
 
-/-- The sufficient statistic of a pair of configurations: `h i * v j` at the weight
-`Sum.inl (i, j)`, `v j` at the visible bias of `j` and `h i` at the hidden bias of `i`. -/
+/-- The sufficient statistic of a pair of configurations: $`h(i) \cdot v(j)` at the weight
+{forward_lean}`Sum.inl (i, j)`, $`v(j)` at the visible bias of $`j` and $`h(i)` at the hidden bias
+of $`i`. -/
 def suffStat (v : ι → Bool) (h : κ → Bool) : Params ι κ :=
   WithLp.toLp 2 (Sum.elim (fun p ↦ bit h p.1 * bit v p.2) (Sum.elim (bit v) (bit h)))
 
-/-- The input `c i + ∑ j, W i j * v j` of hidden unit `i` given the visible configuration `v`. -/
+/-- The input $`c(i) + \sum_j W(i, j) v(j)` of hidden unit {lean}`i` given the visible configuration
+{lean}`v`. -/
 def hiddenField (θ : Params ι κ) (v : ι → Bool) (i : κ) : ℝ :=
   θ (Sum.inr (Sum.inr i)) + ∑ j, θ (Sum.inl (i, j)) * bit v j
 
-/-- The input `b j + ∑ i, W i j * h i` of visible unit `j` given the hidden configuration `h`. -/
+/-- The input $`b(j) + \sum_i W(i, j) h(i)` of visible unit {lean}`j` given the hidden configuration
+{lean}`h`. -/
 def visibleField (θ : Params ι κ) (h : κ → Bool) (j : ι) : ℝ :=
   θ (Sum.inr (Sum.inl j)) + ∑ i, θ (Sum.inl (i, j)) * bit h i
 
-/-- The free energy `F(v) = -∑ j, b j * v j - ∑ i, log (1 + exp (hiddenField θ v i))` of a
-visible configuration: `exp (-F(v))` is the total weight `∑ h, exp (-E(v, h))` of `v`
-(`sum_exp_neg_energy_eq_exp_neg_freeEnergy`). -/
+/-- The free energy
+$`F(v) = -\sum_j b(j) v(j) - \sum_i \log(1 + \exp(\operatorname{hiddenField}(\theta, v, i)))` of a
+visible configuration: $`\exp (-F(v))` is the total weight $`\sum_h \exp(-E(v, h))` of {lean}`v`
+({forward}`sum_exp_neg_energy_eq_exp_neg_freeEnergy`). -/
 def freeEnergy (θ : Params ι κ) (v : ι → Bool) : ℝ :=
   -(∑ j, θ (Sum.inr (Sum.inl j)) * bit v j) - ∑ i, log (1 + exp (hiddenField θ v i))
 
@@ -165,9 +181,9 @@ theorem suffStat_inr_inr (v : ι → Bool) (h : κ → Bool) (i : κ) :
     suffStat v h (Sum.inr (Sum.inr i)) = bit h i :=
   (rfl)
 
-/-- The energy is minus the inner product of the parameters with the sufficient statistic, so
-the Boltzmann weight `exp (-E(v, h))` is `exp ⟪θ, suffStat v h⟫`, exponential-linear in the
-parameters. -/
+/-- The energy is minus the inner product of the parameters with the sufficient statistic, so the
+Boltzmann weight $`\exp (-E(v, h))` is {lean}`exp (inner ℝ θ (suffStat v h))`, exponential-linear in
+the parameters. -/
 theorem energy_eq_neg_inner_suffStat (θ : Params ι κ) (v : ι → Bool) (h : κ → Bool) :
     energy θ v h = -inner ℝ θ (suffStat v h) := by
   simp only [energy_def, PiLp.inner_apply, Fintype.sum_sum_type, Fintype.sum_prod_type,
@@ -195,8 +211,8 @@ theorem energy_eq_sub_sum_bit_mul_visibleField (θ : Params ι κ) (v : ι → B
   ring
 
 omit [Fintype ι] in
-/-- Switching on a hidden unit `i` that is off adds the weight `W i j` to the field of every
-visible unit `j`. -/
+/-- Switching on a hidden unit {lean}`i` that is off adds the weight $`W(i, j)` to the field of
+every visible unit {lean}`j`. -/
 theorem visibleField_update_true [DecidableEq κ] (θ : Params ι κ) {h : κ → Bool} {i : κ}
     (hi : h i = false) (j : ι) :
     visibleField θ (Function.update h i true) j = visibleField θ h j + θ (Sum.inl (i, j)) := by
@@ -209,8 +225,8 @@ theorem visibleField_update_true [DecidableEq κ] (θ : Params ι κ) {h : κ �
 
 /-! ### Summing out one layer -/
 
-/-- Summing the Boltzmann weights over the hidden layer: `∑ h, exp (-E(v, h))` is
-`exp (∑ j, b j * v j)` times `∏ i, (1 + exp (hiddenField θ v i))`. -/
+/-- Summing the Boltzmann weights over the hidden layer: $`\sum_h \exp(-E(v, h))` is
+$`\exp\left(\sum_j b(j) v(j)\right)` times {lean}`∏ i, (1 + exp (hiddenField θ v i))`. -/
 theorem sum_exp_neg_energy_eq_mul_prod_hiddenField [DecidableEq κ] (θ : Params ι κ)
     (v : ι → Bool) :
     ∑ h, exp (-energy θ v h) =
@@ -218,8 +234,8 @@ theorem sum_exp_neg_energy_eq_mul_prod_hiddenField [DecidableEq κ] (θ : Params
   simp_rw [energy_eq_sub_sum_bit_mul_hiddenField, neg_sub, sub_neg_eq_add, exp_add,
     ← Finset.sum_mul, ← sum_exp_sum_bit_mul, mul_comm]
 
-/-- Summing the Boltzmann weights over the visible layer: `∑ v, exp (-E(v, h))` is
-`exp (∑ i, c i * h i)` times `∏ j, (1 + exp (visibleField θ h j))`. -/
+/-- Summing the Boltzmann weights over the visible layer: $`\sum_v \exp(-E(v, h))` is
+$`\exp\left(\sum_i c(i) h(i)\right)` times {lean}`∏ j, (1 + exp (visibleField θ h j))`. -/
 theorem sum_exp_neg_energy_eq_mul_prod_visibleField [DecidableEq ι] (θ : Params ι κ)
     (h : κ → Bool) :
     ∑ v, exp (-energy θ v h) =
@@ -227,7 +243,7 @@ theorem sum_exp_neg_energy_eq_mul_prod_visibleField [DecidableEq ι] (θ : Param
   simp_rw [energy_eq_sub_sum_bit_mul_visibleField, neg_sub, sub_neg_eq_add, exp_add,
     ← Finset.sum_mul, ← sum_exp_sum_bit_mul, mul_comm]
 
-/-- The hidden layer sums out to the free energy: `∑ h, exp (-E(v, h)) = exp (-F(v))`. -/
+/-- The hidden layer sums out to the free energy: $`\sum_h \exp(-E(v, h)) = \exp(-F(v))`. -/
 theorem sum_exp_neg_energy_eq_exp_neg_freeEnergy [DecidableEq κ] (θ : Params ι κ)
     (v : ι → Bool) :
     ∑ h, exp (-energy θ v h) = exp (-freeEnergy θ v) := by
@@ -241,14 +257,16 @@ theorem sum_exp_neg_energy_eq_exp_neg_freeEnergy [DecidableEq κ] (θ : Params �
 
 /-! ### The conditional laws -/
 
-/-- The conditional law of the hidden layer given the visible configuration `v`: the hidden units
-are independent, unit `i` being on with probability `sigmoid (hiddenField θ v i)`. -/
+/-- The conditional law of the hidden layer given the visible configuration $`v`: the hidden units
+are independent, unit $`i` being on with probability
+$`\operatorname{sigmoid}(\operatorname{hiddenField}(\theta, v, i))`. -/
 def hiddenKernel (θ : Params ι κ) : Kernel (ι → Bool) (κ → Bool) :=
   Kernel.ofFunOfCountable fun v ↦
     Measure.pi fun i ↦ bernoulliMeasure true false (unitInterval.sigmoid (hiddenField θ v i))
 
-/-- The conditional law of the visible layer given the hidden configuration `h`: the visible
-units are independent, unit `j` being on with probability `sigmoid (visibleField θ h j)`. -/
+/-- The conditional law of the visible layer given the hidden configuration $`h`: the visible units
+are independent, unit $`j` being on with probability
+$`\operatorname{sigmoid}(\operatorname{visibleField}(\theta, h, j))`. -/
 def visibleKernel (θ : Params ι κ) : Kernel (κ → Bool) (ι → Bool) :=
   Kernel.ofFunOfCountable fun h ↦
     Measure.pi fun j ↦ bernoulliMeasure true false (unitInterval.sigmoid (visibleField θ h j))
@@ -269,8 +287,9 @@ instance (θ : Params ι κ) : IsMarkovKernel (hiddenKernel θ) :=
 instance (θ : Params ι κ) : IsMarkovKernel (visibleKernel θ) :=
   ⟨fun h ↦ by rw [visibleKernel_apply]; infer_instance⟩
 
-/-- Given `v`, the hidden configuration `h` has probability
-`∏ i, sigmoid (±hiddenField θ v i)`, with sign `+` where `h i` is true. -/
+/-- Given {lean}`v`, the hidden configuration {lean}`h` has probability
+$`\prod_i \operatorname{sigmoid}(\pm \operatorname{hiddenField}(\theta, v, i))`, with sign $`+`
+where $`h(i)` is true. -/
 theorem hiddenKernel_real_singleton (θ : Params ι κ) (v : ι → Bool) (h : κ → Bool) :
     (hiddenKernel θ v).real {h} =
       ∏ i, sigmoid (if h i then hiddenField θ v i else -hiddenField θ v i) := by
@@ -278,8 +297,9 @@ theorem hiddenKernel_real_singleton (θ : Params ι κ) (v : ι → Bool) (h : �
   exact Finset.prod_congr rfl fun i _ ↦
     Probability.measureReal_bernoulliMeasure_sigmoid_singleton _ _
 
-/-- Given `h`, the visible configuration `v` has probability
-`∏ j, sigmoid (±visibleField θ h j)`, with sign `+` where `v j` is true. -/
+/-- Given {lean}`h`, the visible configuration {lean}`v` has probability
+$`\prod_j \operatorname{sigmoid}(\pm \operatorname{visibleField}(\theta, h, j))`, with sign $`+`
+where $`v(j)` is true. -/
 theorem visibleKernel_real_singleton (θ : Params ι κ) (h : κ → Bool) (v : ι → Bool) :
     (visibleKernel θ h).real {v} =
       ∏ j, sigmoid (if v j then visibleField θ h j else -visibleField θ h j) := by
@@ -287,7 +307,7 @@ theorem visibleKernel_real_singleton (θ : Params ι κ) (h : κ → Bool) (v : 
   exact Finset.prod_congr rfl fun j _ ↦
     Probability.measureReal_bernoulliMeasure_sigmoid_singleton _ _
 
-/-- Given `v`, every hidden configuration has positive conditional probability. -/
+/-- Given {lean}`v`, every hidden configuration has positive conditional probability. -/
 theorem hiddenKernel_singleton_pos (θ : Params ι κ) (v : ι → Bool) (h : κ → Bool) :
     0 < hiddenKernel θ v {h} := by
   have hpos : 0 < (hiddenKernel θ v).real {h} := by
@@ -295,7 +315,7 @@ theorem hiddenKernel_singleton_pos (θ : Params ι κ) (v : ι → Bool) (h : κ
     exact Finset.prod_pos fun i _ ↦ sigmoid_pos _
   exact (ENNReal.toReal_pos_iff.1 hpos).1
 
-/-- Given `h`, every visible configuration has positive conditional probability. -/
+/-- Given {lean}`h`, every visible configuration has positive conditional probability. -/
 theorem visibleKernel_singleton_pos (θ : Params ι κ) (h : κ → Bool) (v : ι → Bool) :
     0 < visibleKernel θ h {v} := by
   have hpos : 0 < (visibleKernel θ h).real {v} := by
@@ -303,20 +323,22 @@ theorem visibleKernel_singleton_pos (θ : Params ι κ) (h : κ → Bool) (v : �
     exact Finset.prod_pos fun j _ ↦ sigmoid_pos _
   exact (ENNReal.toReal_pos_iff.1 hpos).1
 
-/-- Given `v`, hidden unit `i` is on with probability `sigmoid (hiddenField θ v i)`. -/
+/-- Given {lean}`v`, hidden unit {lean}`i` is on with probability
+{lean}`sigmoid (hiddenField θ v i)`. -/
 theorem hiddenKernel_real_setOf_eq_true (θ : Params ι κ) (v : ι → Bool) (i : κ) :
     (hiddenKernel θ v).real {h | h i = true} = sigmoid (hiddenField θ v i) := by
   rw [hiddenKernel_apply, Probability.measureReal_pi_bernoulliMeasure_eval_eq_true]
   simp [unitInterval.sigmoid]
 
-/-- Given `h`, visible unit `j` is on with probability `sigmoid (visibleField θ h j)`. -/
+/-- Given {lean}`h`, visible unit {lean}`j` is on with probability
+{lean}`sigmoid (visibleField θ h j)`. -/
 theorem visibleKernel_real_setOf_eq_true (θ : Params ι κ) (h : κ → Bool) (j : ι) :
     (visibleKernel θ h).real {v | v j = true} = sigmoid (visibleField θ h j) := by
   rw [visibleKernel_apply, Probability.measureReal_pi_bernoulliMeasure_eval_eq_true]
   simp [unitInterval.sigmoid]
 
-/-- The conditional law of the hidden layer is the normalised Boltzmann weight with `v` fixed:
-`hiddenKernel θ v {h} = exp (-E(v, h)) / ∑ h', exp (-E(v, h'))`. -/
+/-- The conditional law of the hidden layer is the normalised Boltzmann weight with {lean}`v` fixed:
+$`\operatorname{hiddenKernel}(\theta, v)(\{h\}) = \exp(-E(v, h)) / \sum_{h'} \exp(-E(v, h'))`. -/
 theorem hiddenKernel_real_singleton_eq_exp_div [DecidableEq κ] (θ : Params ι κ) (v : ι → Bool)
     (h : κ → Bool) :
     (hiddenKernel θ v).real {h} = exp (-energy θ v h) / ∑ h', exp (-energy θ v h') := by
@@ -327,8 +349,9 @@ theorem hiddenKernel_real_singleton_eq_exp_div [DecidableEq κ] (θ : Params ι 
   rw [neg_sub, sub_neg_eq_add, exp_add]
   field_simp
 
-/-- The conditional law of the visible layer is the normalised Boltzmann weight with `h` fixed:
-`visibleKernel θ h {v} = exp (-E(v, h)) / ∑ v', exp (-E(v', h))`. -/
+/-- The conditional law of the visible layer is the normalised Boltzmann weight with {lean}`h`
+fixed:
+$`\operatorname{visibleKernel}(\theta, h)(\{v\}) = \exp(-E(v, h)) / \sum_{v'} \exp(-E(v', h))`. -/
 theorem visibleKernel_real_singleton_eq_exp_div [DecidableEq ι] (θ : Params ι κ) (h : κ → Bool)
     (v : ι → Bool) :
     (visibleKernel θ h).real {v} = exp (-energy θ v h) / ∑ v', exp (-energy θ v' h) := by

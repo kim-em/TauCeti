@@ -9,6 +9,8 @@ public import TauCeti.Probability.Process.Predictable.Measure
 public import TauCeti.MeasureTheory.Function.L2Space
 public import TauCeti.MeasureTheory.Integral.PiSystem
 
+set_option doc.verso true
+
 /-!
 # Density of elementary predictable integrands
 
@@ -18,7 +20,7 @@ Their indicators have dense real linear span in L² of any predictable measure f
 these elementary sets.
 If the initial slice is null, bounded rectangles alone suffice. Thus finite sums of bounded
 predictable step processes suffice for completion of an elementary stochastic integral.
-For nonnegative real time, the measure can be Brownian expected energy (`dt ⊗ P`),
+For nonnegative real time, the measure can be Brownian expected energy ($`dt \otimes P`),
 its finite-horizon restriction, or a Doléans measure finite on elementary sets; no Brownian
 law or usual-filtration assumptions are needed.
 
@@ -27,7 +29,7 @@ each elementary set with zero integral on all elementary sets is zero almost eve
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   §3.2, elementary predictable processes and completion.
 -/
 
@@ -159,8 +161,8 @@ theorem ext_indicatorConstLp_Ioc_prod
   · exact h hst hA
   · simp [Ioc_eq_empty hst]
 
-/-- For a finite predictable measure with no initial mass or mass after `T`, continuous
-linear maps agree if they agree on nonempty rectangle indicators ending at or before `T`. -/
+/-- For a finite predictable measure with no initial mass or mass after {lean}`T`, continuous
+linear maps agree if they agree on nonempty rectangle indicators ending at or before {lean}`T`. -/
 theorem ext_indicatorConstLp_Ioc_prod_of_measure_Ioi_prod_eq_zero
     (μ : @Measure (ι × Ω) ℱ.predictable) [IsFiniteMeasure μ] (T : ι)
     (hzero : μ ({⊥} ×ˢ (univ : Set Ω)) = 0)

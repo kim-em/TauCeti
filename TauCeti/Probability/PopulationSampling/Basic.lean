@@ -7,38 +7,54 @@ module
 
 public import Mathlib.MeasureTheory.Measure.Prod
 public import Mathlib.MeasureTheory.Measure.WithDensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling a random population along a random selection
 
-A *population* is a map `x : κ → α`, and a *selection* is an index map `k : ι → κ`; reading the
-selected entries gives the sample `x ∘ k : ι → α`. This file builds the law of that sample when
-the population and the selection are drawn independently: for a population law
-`ρ : Measure (κ → α)` and a selection law `σ : Measure (ι → κ)`, `samplePopulation σ ρ` is the
-pushforward of `σ.prod ρ` along `(k, x) ↦ x ∘ k`.
+A _population_ is a map $`x : \kappa \to \alpha`, and a _selection_ is an index map
+$`k : \iota \to \kappa`; reading the selected entries gives the sample
+$`x \circ k : \iota \to \alpha`. This file builds the law of that sample when the population and the
+selection are drawn independently: for a population law
+$`\rho : \operatorname{Measure}(\kappa \to \alpha)` and a selection law
+$`\sigma : \operatorname{Measure}(\iota \to \kappa)`,
+$`\operatorname{samplePopulation}(\sigma, \rho)` is the pushforward of the product measure
+$`\sigma \times \rho` along $`(k, x) \mapsto x \circ k`.
 
-Its evaluation and mixture lemmas take the population index countable with measurable
-singletons, which is what makes the reindexing map measurable for an arbitrary state space `α`.
-Finite sampling with and without replacement are the cases where `σ` is uniform on all index maps,
-respectively on the injective ones (`TauCeti.Probability.sampleWithReplacement`,
-`TauCeti.Probability.sampleWithoutReplacement`).
+Its evaluation and mixture lemmas take the population index countable with measurable singletons,
+which is what makes the reindexing map measurable for an arbitrary state space $`\alpha`. Finite
+sampling with and without replacement are the cases where $`\sigma` is uniform on all index maps,
+respectively on the injective ones
+({name (scope := "TauCeti.Probability.PopulationSampling.Finite")}`TauCeti.Probability.sampleWithReplacement`,
+{name (scope := "TauCeti.Probability.PopulationSampling.Finite")}`TauCeti.Probability.sampleWithoutReplacement`).
 
 ## Main declarations
 
-* `measurable_reindexPopulation` — measurability of the joint selection/population evaluation;
-* `samplePopulation` — sample a random population along an independent random selection;
-* `samplePopulation_add_right`, `samplePopulation_smul_right` — sampling is linear in the
-  population law;
-* `samplePopulation_map` — measurable observations commute with sampling;
-* `samplePopulation_dirac_comp` — its deterministic-population composition form;
-* `samplePopulation_assoc` — iterated population sampling composes selection laws via
-  `samplePopulation`;
-* `samplePopulation_apply`, `samplePopulation_apply_population` — its evaluation by
-  conditioning on the selection or on the population;
-* `samplePopulation_eq_bind`, `samplePopulation_eq_bind_population` — its form as a mixture,
-  over the selection law or over the population law, of the samples with that input fixed;
-* `samplePopulation_le_add_lintegral` — integrating deterministic-population eventwise bounds
-  across a random population law.
+* {forward (full := TauCeti.Probability.measurable_reindexPopulation)}`measurable_reindexPopulation`
+  — measurability of the joint selection/population evaluation;
+* {forward (full := TauCeti.Probability.samplePopulation)}`samplePopulation` — sample a random
+  population along an independent random selection;
+* {forward (full := TauCeti.Probability.samplePopulation_add_right)}`samplePopulation_add_right`,
+  {forward (full := TauCeti.Probability.samplePopulation_smul_right)}`samplePopulation_smul_right` —
+  sampling is linear in the population law;
+* {forward (full := TauCeti.Probability.samplePopulation_map)}`samplePopulation_map` — measurable
+  observations commute with sampling;
+* {forward (full := TauCeti.Probability.samplePopulation_dirac_comp)}`samplePopulation_dirac_comp` —
+  its deterministic-population composition form;
+* {forward (full := TauCeti.Probability.samplePopulation_assoc)}`samplePopulation_assoc` — iterated
+  population sampling composes selection laws via
+  {forward (full := TauCeti.Probability.samplePopulation)}`samplePopulation`;
+* {forward (full := TauCeti.Probability.samplePopulation_apply)}`samplePopulation_apply`,
+  {forward (full := TauCeti.Probability.samplePopulation_apply_population)}`samplePopulation_apply_population`
+  — its evaluation by conditioning on the selection or on the population;
+* {forward (full := TauCeti.Probability.samplePopulation_eq_bind)}`samplePopulation_eq_bind`,
+  {forward (full := TauCeti.Probability.samplePopulation_eq_bind_population)}`samplePopulation_eq_bind_population`
+  — its form as a mixture, over the selection law or over the population law, of the samples with
+  that input fixed;
+* {forward (full := TauCeti.Probability.samplePopulation_le_add_lintegral)}`samplePopulation_le_add_lintegral`
+  — integrating deterministic-population eventwise bounds across a random population law.
 -/
 
 public section
@@ -71,20 +87,24 @@ variable {ι κ : Type*} [MeasurableSpace κ]
 
 /-- Sampling a random population along an independent random selection of its indices.
 
-First draw a population `x : κ → α` with law `ρ`; independently draw an index map `k : ι → κ` with
-law `σ`; then return the sample `i ↦ x (k i)`. Sampling without replacement
-(`sampleWithoutReplacement`) and with replacement (`sampleWithReplacement`) are the cases where
-`σ` is uniform on the injective index maps, respectively on all of them.
+First draw a population $`x : \kappa \to \alpha` with law {lean}`ρ`; independently draw an index map
+$`k : \iota \to \kappa` with law {lean}`σ`; then return the sample $`i \mapsto x(k(i))`. Sampling
+without replacement
+({name (scope := "TauCeti.Probability.PopulationSampling.Finite") (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement`)
+and with replacement
+({name (scope := "TauCeti.Probability.PopulationSampling.Finite") (full := TauCeti.Probability.sampleWithReplacement)}`sampleWithReplacement`)
+are the cases where {lean}`σ` is uniform on the injective index maps, respectively on all of them.
 
-The definition is the pushforward `Measure.map` of `σ.prod ρ` along `(k, x) ↦ x ∘ k`. Following
-`Measure.map`, when that map is not almost everywhere measurable the result is an arbitrary Dirac
-mass, or zero if `σ.prod ρ = 0`. When the population index is countable with measurable singletons
-the map is measurable for an arbitrary `α` (`measurable_reindexPopulation`), and the evaluation
-and mixture lemmas below assume this. -/
+The definition is the pushforward {name}`Measure.map` of {lean}`σ.prod ρ` along
+$`(k, x) \mapsto x \circ k`. Following {name}`Measure.map`, when that map is not almost everywhere
+measurable the result is an arbitrary Dirac mass, or zero if {lean}`σ.prod ρ = 0`. When the
+population index is countable with measurable singletons the map is measurable for an arbitrary
+{lean}`α` ({name}`measurable_reindexPopulation`), and the evaluation and mixture lemmas below assume
+this. -/
 def samplePopulation (σ : Measure (ι → κ)) (ρ : Measure (κ → α)) : Measure (ι → α) :=
   (σ.prod ρ).map fun p i => p.2 (p.1 i)
 
-/-- The defining pushforward form of `samplePopulation`. -/
+/-- The defining pushforward form of {name}`samplePopulation`. -/
 theorem samplePopulation_def (σ : Measure (ι → κ)) (ρ : Measure (κ → α)) :
     samplePopulation σ ρ = (σ.prod ρ).map fun p i => p.2 (p.1 i) :=
   (rfl)
@@ -207,8 +227,8 @@ theorem samplePopulation_apply_population {σ : Measure (ι → κ)} [SFinite σ
   -- The section of the joint preimage at `x` is, by definition, the reindexed preimage.
   rfl
 
-/-- Iterated population sampling is associative: sampling along `σ` and then independently along
-`τ` is sampling once along the composite selection law `samplePopulation τ σ`. -/
+/-- Iterated population sampling is associative: sampling along {lean}`σ` and then independently
+along {lean}`τ` is sampling once along the composite selection law {lean}`samplePopulation τ σ`. -/
 theorem samplePopulation_assoc {ν : Type*} [MeasurableSpace ν] [Countable ν]
     [MeasurableSingletonClass ν] (τ : Measure (ι → κ)) (σ : Measure (κ → ν)) [SFinite σ]
     (ρ : Measure (ν → α)) [SFinite ρ] :
@@ -247,7 +267,7 @@ theorem samplePopulation_eq_bind_population (σ : Measure (ι → κ)) [SFinite 
   simp_rw [Measure.map_map hswap measurable_prodMk_left, Function.comp_def, Prod.swap_prod_mk]
 
 /-- Integrating a populationwise upper bound on a measurable event across an s-finite population
-law. No measurability hypothesis is required on the error function `g`. -/
+law. No measurability hypothesis is required on the error function {lean}`g`. -/
 theorem samplePopulation_le_add_lintegral_of_measurableSet
     {σ₁ σ₂ : Measure (ι → κ)} [SFinite σ₁] [SFinite σ₂] {ρ : Measure (κ → α)} [SFinite ρ]
     {g : (κ → α) → ℝ≥0∞} {A : Set (ι → α)} (hA : MeasurableSet A)
@@ -266,7 +286,7 @@ theorem samplePopulation_le_add_lintegral_of_measurableSet
           lintegral_add_left hf g
 
 /-- Integrating populationwise upper bounds on measurable events across an s-finite population law
-yields an upper bound on every subset `A` (measurable or not). -/
+yields an upper bound on every subset {lean}`A` (measurable or not). -/
 theorem samplePopulation_le_add_lintegral
     {σ₁ σ₂ : Measure (ι → κ)} [SFinite σ₁] [SFinite σ₂] {ρ : Measure (κ → α)} [SFinite ρ]
     {g : (κ → α) → ℝ≥0∞}

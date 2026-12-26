@@ -8,6 +8,9 @@ module
 public import TauCeti.MeasureTheory.Measure.BooleanPartition
 public import TauCeti.MeasureTheory.Measure.GiryMonad
 public import Mathlib.MeasureTheory.Constructions.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Laws of random measures from evaluations
@@ -22,14 +25,16 @@ It suffices to test disjoint finite families: overlapping evaluations are sums o
 masses of the atoms of their finite Boolean partition. This form is useful for identifying
 random measures specified by independent counts on disjoint sets.
 
-We use Mathlib's evaluation measurable space on `Measure` and uniqueness of projective
-limits, rather than imposing a topology on the configuration space. The corresponding
-finite-evaluation argument for random probability measures is developed in
-`TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext`; here infinite masses are retained.
+We use Mathlib's evaluation measurable space on
+{forward_lean (ns := MeasureTheory.Measure)}`Measure` and uniqueness of projective limits, rather
+than imposing a topology on the configuration space. The corresponding finite-evaluation argument
+for random probability measures is developed in
+{module -checked}`TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Ext`; here infinite masses are
+retained.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 2 (distribution of a point process).
 -/
 

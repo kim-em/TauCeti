@@ -12,6 +12,8 @@ import Mathlib.MeasureTheory.Constructions.Polish.StronglyMeasurable
 import Mathlib.Analysis.Normed.Group.FunctionSeries
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 
+set_option doc.verso true
+
 /-!
 # Continuous adapted limits from summable uniform errors
 
@@ -33,11 +35,12 @@ finite horizons. This gives a construction from a Cauchy criterion, without pres
 fixed-time limits or summable errors for the original approximants.
 
 The proofs use Mathlib's Borel–Cantelli lemma, uniform convergence of telescoping series, and
-`StronglyMeasurable.limUnder` for a literally measurable choice at each time.
+{name (full := MeasureTheory.StronglyMeasurable.limUnder)}`StronglyMeasurable.limUnder` for a
+literally measurable choice at each time.
 
 ## References
 
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2, construction of the continuous stochastic integral.
 -/
 

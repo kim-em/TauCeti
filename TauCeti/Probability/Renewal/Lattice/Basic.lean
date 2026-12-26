@@ -13,72 +13,79 @@ public import Mathlib.MeasureTheory.Measure.Support
 public import Mathlib.NumberTheory.FrobeniusNumber
 public import Mathlib.Probability.ConditionalProbability
 public import Mathlib.Topology.Algebra.Order.Archimedean
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice laws on the half-line and their maximal span
 
-A measure `μ` on `ℝ≥0` is *lattice with span `a`* if `a > 0` and `μ` is concentrated on the
-lattice `a ℕ = {0, a, 2a, …}`. No translation is allowed: the lattice always contains `0`. This is
-the dichotomy of renewal theory. Blackwell's renewal theorem has a lattice form, stated along the
-multiples of a span, and a nonlattice form, stated for intervals of every length, and the
-excess-life limit splits the same way.
+A measure $`\mu` on $`\mathbb{R}\ge0` is _lattice with span $`a`_ if $`a > 0` and $`\mu` is
+concentrated on the lattice $`a\mathbb{N} = \{0, a, 2a, \ldots\}`. No translation is allowed: the
+lattice always contains $`0`. This is the dichotomy of renewal theory. Blackwell's renewal theorem
+has a lattice form, stated along the multiples of a span, and a nonlattice form, stated for
+intervals of every length, and the excess-life limit splits the same way.
 
-The lattice form is stated along the multiples of the *maximal* span. Dividing the increments by
-a span gives an integer-valued law, and its positive support has gcd one exactly when the span is
+The lattice form is stated along the multiples of the _maximal_ span. Dividing the increments by a
+span gives an integer-valued law, and its positive support has gcd one exactly when the span is
 maximal; this is the aperiodicity behind the lattice renewal theorem. This file shows that the
-maximal span exists and identifies it arithmetically. Let `μ` be lattice with span `a`, and
-suppose that `μ` is not concentrated at `0`. Let `d` be the gcd of the positive integers `n` with
-`μ {n * a} > 0`. Then `d * a` is the greatest span of `μ`, and the spans of `μ` are exactly the
-numbers `(d * a) / k` for positive integers `k`. In particular, a span `a` is maximal exactly when
-the multiples of `a` carrying mass have gcd one. A greatest span is unique
-(`IsGreatest.unique`). A measure concentrated at `0`, such as `δ₀`, has every positive number as a
-span, and therefore no greatest one; conversely, a measure all of whose positive numbers are spans
-is concentrated at `0`.
+maximal span exists and identifies it arithmetically. Let $`\mu` be lattice with span $`a`, and
+suppose that $`\mu` is not concentrated at $`0`. Let $`d` be the gcd of the positive integers $`n`
+with $`\mu(\{n \cdot a\}) > 0`. Then $`d \cdot a` is the greatest span of $`\mu`, and the spans of
+$`\mu` are exactly the numbers $`(d \cdot a) / k` for positive integers $`k`. In particular, a span
+$`a` is maximal exactly when the multiples of $`a` carrying mass have gcd one. A greatest span is
+unique ({name}`IsGreatest.unique`). A measure concentrated at $`0`, such as $`\delta_0`, has every
+positive number as a span, and therefore no greatest one; conversely, a measure all of whose
+positive numbers are spans is concentrated at $`0`.
 
-At the other end of the dichotomy, a lattice measure lives on the countable set `a ℕ`, so it is
-mutually singular with every measure without atoms. In particular a law with a nonzero absolutely
-continuous part, such as an exponential law, is nonlattice, whatever atoms it may also have.
+At the other end of the dichotomy, a lattice measure lives on the countable set $`a \mathbb{N}`, so
+it is mutually singular with every measure without atoms. In particular a law with a nonzero
+absolutely continuous part, such as an exponential law, is nonlattice, whatever atoms it may also
+have.
 
 ## Main definitions
 
-* `MeasureTheory.Measure.IsLatticeSpan μ a`: `a > 0` and `μ` is concentrated on `a ℕ`.
-* `MeasureTheory.Measure.IsLattice μ`: `μ` has some span.
+* {forward_lean}`MeasureTheory.Measure.IsLatticeSpan μ a`: $`a > 0` and $`\mu` is concentrated on
+  $`a \mathbb{N}`.
+* {forward_lean}`MeasureTheory.Measure.IsLattice μ`: $`\mu` has some span.
 
 ## Main statements
 
-* `MeasureTheory.Measure.IsLatticeSpan.measure_Ioc_mul_eq_measure_singleton`: an interval between
-  consecutive lattice points carries only its right endpoint.
-* `MeasureTheory.Measure.IsLatticeSpan.measure_Iic_eq_of_mem_Ico`: cumulative mass is constant
-  between consecutive lattice points.
-* `MeasureTheory.Measure.IsLattice.isLatticeSpan_iff`: for a lattice measure, `b` is a span
-  exactly when `b > 0` and every atom of `μ` is a multiple of `b`.
-* `MeasureTheory.Measure.IsLatticeSpan.isGreatest_setGcd_mul`: if `a` is a span and
-  `μ {0}ᶜ ≠ 0`, then `d * a` is the greatest span, where `d` is the gcd of the positive `n` with
-  `μ {n * a} > 0`.
-* `MeasureTheory.Measure.isGreatest_setOf_isLatticeSpan_iff`: a span is greatest exactly when
-  this gcd is one.
-* `MeasureTheory.Measure.setOf_isLatticeSpan_eq_Ioi_iff`: every positive number is a span exactly
-  when the measure is concentrated at `0`; `MeasureTheory.Measure.isLatticeSpan_dirac_zero_iff` is
-  the case of `δ₀`.
-* `MeasureTheory.Measure.IsLattice.exists_isGreatest`: a lattice measure not concentrated at `0`
-  has a greatest span; `MeasureTheory.Measure.IsLattice.exists_isGreatest_of_measure_zero_lt_one`
-  is the form for a probability measure `F` with `F {0} < 1`.
-* `MeasureTheory.Measure.isLatticeSpan_iff_exists_nat_mul_eq`: the spans are the quotients of
-  the greatest span by positive integers.
-* `MeasureTheory.Measure.IsLatticeSpan.isGreatest_of_measure_singleton_pos`: a span carrying
-  positive mass is the greatest span. For instance, `c` is the greatest span of `δ_c`.
-* `MeasureTheory.Measure.IsLattice.mutuallySingular`: a lattice measure is mutually singular with
-  every measure without atoms.
-* `MeasureTheory.Measure.not_isLattice_of_withDensity_rnDeriv_ne_zero`: a measure whose Lebesgue
-  decomposition against an atomless measure has a nonzero absolutely continuous part is
+* {forward}`MeasureTheory.Measure.IsLatticeSpan.measure_Ioc_mul_eq_measure_singleton`: an interval
+  between consecutive lattice points carries only its right endpoint.
+* {forward}`MeasureTheory.Measure.IsLatticeSpan.measure_Iic_eq_of_mem_Ico`: cumulative mass is
+  constant between consecutive lattice points.
+* {forward}`MeasureTheory.Measure.IsLattice.isLatticeSpan_iff`: for a lattice measure, $`b` is a
+  span exactly when $`b > 0` and every atom of $`\mu` is a multiple of $`b`.
+* {forward}`MeasureTheory.Measure.IsLatticeSpan.isGreatest_setGcd_mul`: if $`a` is a span and
+  $`\mu(\{0\}^c) \ne 0`, then $`d \cdot a` is the greatest span, where $`d` is the gcd of the
+  positive $`n` with $`\mu(\{n \cdot a\}) > 0`.
+* {forward}`MeasureTheory.Measure.isGreatest_setOf_isLatticeSpan_iff`: a span is greatest exactly
+  when this gcd is one.
+* {forward}`MeasureTheory.Measure.setOf_isLatticeSpan_eq_Ioi_iff`: every positive number is a span
+  exactly when the measure is concentrated at $`0`;
+  {forward}`MeasureTheory.Measure.isLatticeSpan_dirac_zero_iff` is the case of $`\delta_0`.
+* {forward}`MeasureTheory.Measure.IsLattice.exists_isGreatest`: a lattice measure not concentrated
+  at $`0` has a greatest span;
+  {forward}`MeasureTheory.Measure.IsLattice.exists_isGreatest_of_measure_zero_lt_one` is the form
+  for a probability measure $`F` with $`F(\{0\}) < 1`.
+* {forward}`MeasureTheory.Measure.isLatticeSpan_iff_exists_nat_mul_eq`: the spans are the quotients
+  of the greatest span by positive integers.
+* {forward}`MeasureTheory.Measure.IsLatticeSpan.isGreatest_of_measure_singleton_pos`: a span
+  carrying positive mass is the greatest span. For instance, $`c` is the greatest span of
+  $`\delta_c`.
+* {forward}`MeasureTheory.Measure.IsLattice.mutuallySingular`: a lattice measure is mutually
+  singular with every measure without atoms.
+* {forward}`MeasureTheory.Measure.not_isLattice_of_withDensity_rnDeriv_ne_zero`: a measure whose
+  Lebesgue decomposition against an atomless measure has a nonzero absolutely continuous part is
   nonlattice.
-* `MeasureTheory.Measure.not_isLattice`: a nonzero measure without atoms is nonlattice.
-* `MeasureTheory.Measure.dense_addSubgroupClosure_support_map_coe_iff`: `μ` is nonlattice exactly
-  when the additive subgroup of `ℝ` generated by its support is dense.
+* {forward}`MeasureTheory.Measure.not_isLattice`: a nonzero measure without atoms is nonlattice.
+* {forward}`MeasureTheory.Measure.dense_addSubgroupClosure_support_map_coe_iff`: $`\mu` is
+  nonlattice exactly when the additive subgroup of $`\mathbb{R}` generated by its support is dense.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, §V.2 and Chapter XI.
 -/
 
@@ -91,19 +98,19 @@ namespace MeasureTheory.Measure
 
 variable {μ : Measure ℝ≥0} {a b : ℝ≥0}
 
-/-- A measure `μ` on `ℝ≥0` is lattice with span `a` if `a > 0` and `μ` is concentrated on the
-multiples `{0, a, 2a, …}` of `a`. -/
+/-- A measure {lean}`μ` on $`\mathbb{R}\ge0` is lattice with span {lean}`a` if $`a > 0` and
+{lean}`μ` is concentrated on the multiples $`\{0, a, 2a, \ldots\}` of {lean}`a`. -/
 structure IsLatticeSpan (μ : Measure ℝ≥0) (a : ℝ≥0) : Prop where
   /-- A span is positive. -/
   pos : 0 < a
   /-- Almost every point is a natural multiple of the span. -/
   ae_mem_range : ∀ᵐ x ∂μ, x ∈ range fun n : ℕ ↦ (n : ℝ≥0) * a
 
-/-- A measure on `ℝ≥0` is lattice if it is concentrated on `a ℕ` for some `a > 0`. A measure that
-is not lattice is called nonlattice. -/
+/-- A measure on $`\mathbb{R}\ge0` is lattice if it is concentrated on $`a \mathbb{N}` for some
+$`a > 0`. A measure that is not lattice is called nonlattice. -/
 def IsLattice (μ : Measure ℝ≥0) : Prop := ∃ a, μ.IsLatticeSpan a
 
-/-- Unbundled form of `MeasureTheory.Measure.IsLatticeSpan`. -/
+/-- Unbundled form of {name}`MeasureTheory.Measure.IsLatticeSpan`. -/
 theorem isLatticeSpan_iff :
     μ.IsLatticeSpan a ↔ 0 < a ∧ ∀ᵐ x ∂μ, x ∈ range fun n : ℕ ↦ (n : ℝ≥0) * a :=
   ⟨fun h ↦ ⟨h.pos, h.ae_mem_range⟩, fun h ↦ ⟨h.1, h.2⟩⟩
@@ -113,19 +120,20 @@ theorem isLattice_iff : μ.IsLattice ↔ ∃ a, μ.IsLatticeSpan a := Iff.rfl
 
 theorem IsLatticeSpan.isLattice (h : μ.IsLatticeSpan a) : μ.IsLattice := ⟨a, h⟩
 
-/-- A measure concentrated at `0` has every positive number as a span. -/
+/-- A measure concentrated at $`0` has every positive number as a span. -/
 theorem isLatticeSpan_of_measure_compl_singleton_zero_eq_zero (h0 : μ {0}ᶜ = 0) (ha : 0 < a) :
     μ.IsLatticeSpan a := by
   refine ⟨ha, ?_⟩
   filter_upwards [mem_ae_iff.2 h0] with x hx
   exact ⟨0, by simp [mem_singleton_iff.1 hx]⟩
 
-/-- Every positive number is a span of the point mass `δ₀`. In particular `δ₀` is lattice. -/
+/-- Every positive number is a span of the point mass $`\delta_0`. In particular $`\delta_0` is
+lattice. -/
 @[simp]
 theorem isLatticeSpan_dirac_zero_iff : (dirac (0 : ℝ≥0)).IsLatticeSpan a ↔ 0 < a :=
   ⟨IsLatticeSpan.pos, isLatticeSpan_of_measure_compl_singleton_zero_eq_zero (by simp)⟩
 
-/-- The point mass `δ₀` is lattice. -/
+/-- The point mass $`\delta_0` is lattice. -/
 @[simp]
 theorem isLattice_dirac_zero : (dirac (0 : ℝ≥0)).IsLattice :=
   ⟨1, isLatticeSpan_dirac_zero_iff.2 one_pos⟩
@@ -146,7 +154,8 @@ theorem IsLatticeSpan.cond (h : μ.IsLatticeSpan a) (s : Set ℝ≥0) :
     μ[|s].IsLatticeSpan a :=
   h.of_absolutelyContinuous ProbabilityTheory.cond_absolutelyContinuous
 
-/-- The span condition as a null set: `μ` gives no mass to the complement of `a ℕ`. -/
+/-- The span condition as a null set: {lean}`μ` gives no mass to the complement of $`a \mathbb{N}`.
+-/
 theorem IsLatticeSpan.measure_compl_range (h : μ.IsLatticeSpan a) :
     μ (range fun n : ℕ ↦ (n : ℝ≥0) * a)ᶜ = 0 :=
   mem_ae_iff.1 h.ae_mem_range
@@ -186,14 +195,14 @@ theorem IsLatticeSpan.measure_Iic_eq_of_mem_Ico (h : μ.IsLatticeSpan a) {t : �
     exact mul_le_mul_of_nonneg_right (by exact_mod_cast (by omega : k ≤ n)) zero_le
   · exact fun hk ↦ hk.trans ht.1
 
-/-- Every atom of a measure with span `a` is a multiple of `a`. -/
+/-- Every atom of a measure with span {lean}`a` is a multiple of {lean}`a`. -/
 theorem IsLatticeSpan.exists_nat_mul_eq_of_measure_singleton_ne_zero (h : μ.IsLatticeSpan a)
     {x : ℝ≥0} (hx : μ {x} ≠ 0) : ∃ n : ℕ, (n : ℝ≥0) * a = x := by
   by_contra hcon
   exact hx <| measure_mono_null (singleton_subset_iff.2 hcon) h.measure_compl_range
 
-/-- For a lattice measure, `b` is a span exactly when `b > 0` and every atom is a multiple of
-`b`. -/
+/-- For a lattice measure, {lean}`b` is a span exactly when $`b > 0` and every atom is a multiple of
+{lean}`b`. -/
 theorem IsLattice.isLatticeSpan_iff (hμ : μ.IsLattice) :
     μ.IsLatticeSpan b ↔ 0 < b ∧ ∀ x, μ {x} ≠ 0 → ∃ n : ℕ, (n : ℝ≥0) * b = x := by
   refine ⟨fun h ↦ ⟨h.pos, fun x hx ↦ h.exists_nat_mul_eq_of_measure_singleton_ne_zero hx⟩, ?_⟩
@@ -209,8 +218,8 @@ theorem IsLattice.isLatticeSpan_iff (hμ : μ.IsLattice) :
   filter_upwards [ha.ae_mem_range, hnull] with x ⟨n, hn⟩ h
   exact h n hn.symm
 
-/-- If `μ` has span `a` and is not concentrated at `0`, some positive multiple of `a` is an atom
-of `μ`. -/
+/-- If {lean}`μ` has span {lean}`a` and is not concentrated at $`0`, some positive multiple of
+{lean}`a` is an atom of {lean}`μ`. -/
 theorem IsLatticeSpan.exists_measure_singleton_pos (h : μ.IsLatticeSpan a) (h0 : μ {0}ᶜ ≠ 0) :
     ∃ n : ℕ, 0 < n ∧ 0 < μ {(n : ℝ≥0) * a} := by
   by_contra! hcon
@@ -223,9 +232,10 @@ theorem IsLatticeSpan.exists_measure_singleton_pos (h : μ.IsLatticeSpan a) (h0 
   · simpa using hn.symm
   · exact (hx n hpos hn.symm).elim
 
-/-- If `b` is a span of `μ`, then `d * a` is an integer multiple of `b` for every `a`, where `d`
-is the gcd of the positive `n` with `μ {n * a} > 0`. The proof writes `d` as an integer
-combination of such `n` (Bézout), each of which has `n * a ∈ b ℕ`. -/
+/-- If {lean}`b` is a span of {lean}`μ`, then $`d \cdot a` is an integer multiple of {lean}`b` for
+every {lean}`a`, where $`d` is the gcd of the positive $`n` with $`\mu(\{n \cdot a\}) > 0`. The
+proof writes $`d` as an integer combination of such $`n` (Bézout), each of which has
+$`n \cdot a \in b(\mathbb{N})`. -/
 private theorem IsLatticeSpan.setGcd_mul_mem_zmultiples (hb : μ.IsLatticeSpan b) (a : ℝ≥0) :
     ((Nat.setGcd {n : ℕ | 0 < n ∧ 0 < μ {(n : ℝ≥0) * a}} : ℝ≥0) * a : ℝ) ∈
       AddSubgroup.zmultiples (b : ℝ) := by
@@ -247,15 +257,16 @@ private theorem IsLatticeSpan.setGcd_mul_mem_zmultiples (hb : μ.IsLatticeSpan b
   | add z w _ _ hz hw => simpa [add_mul] using add_mem hz hw
   | smul c z _ hz => simpa [mul_assoc] using AddSubgroup.zsmul_mem _ hz c
 
-/-- If `μ` has span `a` and is not concentrated at `0`, the gcd of the positive `n` with
-`μ {n * a} > 0` is positive. -/
+/-- If {lean}`μ` has span {lean}`a` and is not concentrated at $`0`, the gcd of the positive $`n`
+with $`\mu(\{n \cdot a\}) > 0` is positive. -/
 private theorem IsLatticeSpan.setGcd_pos (ha : μ.IsLatticeSpan a) (h0 : μ {0}ᶜ ≠ 0) :
     0 < Nat.setGcd {n : ℕ | 0 < n ∧ 0 < μ {(n : ℝ≥0) * a}} := by
   obtain ⟨n, hn, hμn⟩ := ha.exists_measure_singleton_pos h0
   exact Nat.pos_of_dvd_of_pos (Nat.setGcd_dvd_of_mem ⟨hn, hμn⟩) hn
 
-/-- If `a` and `b` are spans of a measure not concentrated at `0`, then `d * a = k * b` for a
-positive integer `k`, where `d` is the gcd of the positive `n` with `μ {n * a} > 0`. -/
+/-- If {lean}`a` and {lean}`b` are spans of a measure not concentrated at $`0`, then
+$`d \cdot a = k \cdot b` for a positive integer $`k`, where $`d` is the gcd of the positive $`n`
+with $`\mu(\{n \cdot a\}) > 0`. -/
 private theorem IsLatticeSpan.exists_nat_mul_eq_setGcd_mul (hb : μ.IsLatticeSpan b)
     (ha : μ.IsLatticeSpan a) (h0 : μ {0}ᶜ ≠ 0) :
     ∃ k : ℕ, 0 < k ∧
@@ -273,9 +284,9 @@ private theorem IsLatticeSpan.exists_nat_mul_eq_setGcd_mul (hb : μ.IsLatticeSpa
   push_cast at hk' ⊢
   exact hk'
 
-/-- **Maximal span.** If `a` is a span of `μ` and `μ` is not concentrated at `0`, then `d * a` is
-the greatest span of `μ`, where `d` is the gcd of the positive integers `n` with
-`μ {n * a} > 0`. -/
+/-- *Maximal span.* If {lean}`a` is a span of {lean}`μ` and {lean}`μ` is not concentrated at $`0`,
+then $`d \cdot a` is the greatest span of {lean}`μ`, where $`d` is the gcd of the positive integers
+$`n` with $`\mu(\{n \cdot a\}) > 0`. -/
 theorem IsLatticeSpan.isGreatest_setGcd_mul (ha : μ.IsLatticeSpan a) (h0 : μ {0}ᶜ ≠ 0) :
     IsGreatest {b | μ.IsLatticeSpan b}
       (Nat.setGcd {n : ℕ | 0 < n ∧ 0 < μ {(n : ℝ≥0) * a}} * a) := by
@@ -293,29 +304,30 @@ theorem IsLatticeSpan.isGreatest_setGcd_mul (ha : μ.IsLatticeSpan a) (h0 : μ {
     obtain ⟨k, hk, hkb⟩ := hb.exists_nat_mul_eq_setGcd_mul ha h0
     exact hkb ▸ le_mul_of_one_le_left (by simp) (Nat.one_le_cast.2 hk)
 
-/-- A lattice measure that is not concentrated at `0` has a greatest span. It is unique by
-`IsGreatest.unique`. -/
+/-- A lattice measure that is not concentrated at $`0` has a greatest span. It is unique by
+{name}`IsGreatest.unique`. -/
 theorem IsLattice.exists_isGreatest (hμ : μ.IsLattice) (h0 : μ {0}ᶜ ≠ 0) :
     ∃ a, IsGreatest {b | μ.IsLatticeSpan b} a :=
   let ⟨_, ha⟩ := hμ
   ⟨_, ha.isGreatest_setGcd_mul h0⟩
 
-/-- A lattice probability law `F` with `F {0} < 1` has a greatest span. -/
+/-- A lattice probability law $`F` with $`F(\{0\}) < 1` has a greatest span. -/
 theorem IsLattice.exists_isGreatest_of_measure_zero_lt_one [IsProbabilityMeasure μ]
     (hμ : μ.IsLattice) (h0 : μ {0} < 1) : ∃ a, IsGreatest {b | μ.IsLatticeSpan b} a :=
   hμ.exists_isGreatest <| by
     rw [prob_compl_eq_one_sub (measurableSet_singleton 0)]
     exact (tsub_pos_of_lt h0).ne'
 
-/-- A measure with a greatest span is not concentrated at `0`: if it were, `2 * g` would be a
-span exceeding every span `g`. -/
+/-- A measure with a greatest span is not concentrated at $`0`: if it were, $`2 \cdot g` would be a
+span exceeding every span {lean}`g`. -/
 theorem measure_compl_singleton_zero_ne_zero_of_isGreatest_isLatticeSpan {g : ℝ≥0}
     (hg : IsGreatest {b | μ.IsLatticeSpan b} g) : μ {0}ᶜ ≠ 0 := fun h0 ↦
   (hg.2 (isLatticeSpan_of_measure_compl_singleton_zero_eq_zero h0
     (mul_pos two_pos hg.1.pos))).not_gt (lt_two_mul_self hg.1.pos)
 
-/-- Every positive number is a span of `μ` exactly when `μ` is concentrated at `0`. Otherwise
-`μ` either is nonlattice or has a greatest span `g`, and then `2 * g` is not a span. -/
+/-- Every positive number is a span of {lean}`μ` exactly when {lean}`μ` is concentrated at $`0`.
+Otherwise {lean}`μ` either is nonlattice or has a greatest span $`g`, and then $`2 \cdot g` is not a
+span. -/
 theorem setOf_isLatticeSpan_eq_Ioi_iff : {b | μ.IsLatticeSpan b} = Ioi 0 ↔ μ {0}ᶜ = 0 := by
   refine ⟨fun h ↦ ?_, fun h0 ↦ Set.ext fun b ↦
     ⟨IsLatticeSpan.pos, isLatticeSpan_of_measure_compl_singleton_zero_eq_zero h0⟩⟩
@@ -324,7 +336,7 @@ theorem setOf_isLatticeSpan_eq_Ioi_iff : {b | μ.IsLatticeSpan b} = Ioi 0 ↔ μ
   obtain ⟨g, hg⟩ := (hspan 1 one_pos).isLattice.exists_isGreatest h0
   exact (hg.2 (hspan _ (mul_pos two_pos hg.1.pos))).not_gt (lt_two_mul_self hg.1.pos)
 
-/-- A probability measure with a greatest lattice span has mass strictly below one at `0`. -/
+/-- A probability measure with a greatest lattice span has mass strictly below one at $`0`. -/
 theorem measure_singleton_zero_lt_one_of_isGreatest_isLatticeSpan [IsProbabilityMeasure μ]
     {g : ℝ≥0} (hg : IsGreatest {b | μ.IsLatticeSpan b} g) : μ {0} < 1 := by
   apply tsub_pos_iff_lt.mp
@@ -332,8 +344,8 @@ theorem measure_singleton_zero_lt_one_of_isGreatest_isLatticeSpan [IsProbability
   exact pos_iff_ne_zero.mpr
     (measure_compl_singleton_zero_ne_zero_of_isGreatest_isLatticeSpan hg)
 
-/-- A span `a` is the greatest span exactly when the positive `n` with `μ {n * a} > 0` have gcd
-one. -/
+/-- A span {lean}`a` is the greatest span exactly when the positive $`n` with
+$`\mu(\{n \cdot a\}) > 0` have gcd one. -/
 theorem isGreatest_setOf_isLatticeSpan_iff :
     IsGreatest {b | μ.IsLatticeSpan b} a ↔
       μ.IsLatticeSpan a ∧ Nat.setGcd {n : ℕ | 0 < n ∧ 0 < μ {(n : ℝ≥0) * a}} = 1 := by
@@ -349,14 +361,14 @@ theorem isGreatest_setOf_isLatticeSpan_iff :
       mul_ne_zero (Nat.cast_ne_zero.2 hn.ne') ha.pos.ne').ne'
     simpa [hd] using ha.isGreatest_setGcd_mul h0
 
-/-- A span at which `μ` has an atom is the greatest span. -/
+/-- A span at which {lean}`μ` has an atom is the greatest span. -/
 theorem IsLatticeSpan.isGreatest_of_measure_singleton_pos (ha : μ.IsLatticeSpan a)
     (hμa : 0 < μ {a}) : IsGreatest {b | μ.IsLatticeSpan b} a :=
   isGreatest_setOf_isLatticeSpan_iff.2
     ⟨ha, Nat.dvd_one.1 <| Nat.setGcd_dvd_of_mem ⟨one_pos, by simpa using hμa⟩⟩
 
-/-- If `g` is the greatest span of `μ`, the spans of `μ` are exactly the numbers `b` with
-`g = k * b` for a positive integer `k`. -/
+/-- If {lean}`g` is the greatest span of {lean}`μ`, the spans of {lean}`μ` are exactly the numbers
+{lean}`b` with $`g = k \cdot b` for a positive integer $`k`. -/
 theorem isLatticeSpan_iff_exists_nat_mul_eq {g : ℝ≥0}
     (hg : IsGreatest {b | μ.IsLatticeSpan b} g) :
     μ.IsLatticeSpan b ↔ ∃ k : ℕ, 0 < k ∧ (k : ℝ≥0) * b = g := by
@@ -370,34 +382,35 @@ theorem isLatticeSpan_iff_exists_nat_mul_eq {g : ℝ≥0}
     filter_upwards [hg.1.ae_mem_range] with x ⟨n, hn⟩
     exact ⟨n * k, by rw [← hn]; push_cast; ring⟩
 
-/-- `δ_c` has span `c` for `c > 0`. -/
+/-- $`\delta_c` has span {lean}`c` for $`c > 0`. -/
 theorem isLatticeSpan_dirac {c : ℝ≥0} (hc : 0 < c) : (dirac c).IsLatticeSpan c :=
   ⟨hc, by simpa [ae_dirac_eq] using ⟨1, by simp⟩⟩
 
-/-- The deterministic law `δ_c` with `c > 0` has greatest span `c`. -/
+/-- The deterministic law $`\delta_c` with $`c > 0` has greatest span {lean}`c`. -/
 theorem isGreatest_setOf_isLatticeSpan_dirac {c : ℝ≥0} (hc : 0 < c) :
     IsGreatest {b | (dirac c).IsLatticeSpan b} c :=
   (isLatticeSpan_dirac hc).isGreatest_of_measure_singleton_pos (by simp)
 
-/-- A measure with span `a` is mutually singular with every measure without atoms: it is carried
-by the countable set `a ℕ`, to which such a measure gives no mass. -/
+/-- A measure with span {lean}`a` is mutually singular with every measure without atoms: it is
+carried by the countable set $`a \mathbb{N}`, to which such a measure gives no mass. -/
 theorem IsLatticeSpan.mutuallySingular (h : μ.IsLatticeSpan a) (ν : Measure ℝ≥0)
     [NullSingletonClass ν] : μ ⟂ₘ ν :=
   ⟨(range fun n : ℕ ↦ (n : ℝ≥0) * a)ᶜ, (countable_range _).measurableSet.compl,
     h.measure_compl_range, by simpa using (countable_range _).measure_zero ν⟩
 
 /-- A lattice measure is mutually singular with every measure without atoms, for instance with
-Lebesgue measure `TauCeti.nnvolume`. -/
+Lebesgue measure {name (scope := "TauCeti.MeasureTheory.Measure.NNReal")}`TauCeti.nnvolume`. -/
 theorem IsLattice.mutuallySingular (h : μ.IsLattice) (ν : Measure ℝ≥0) [NullSingletonClass ν] :
     μ ⟂ₘ ν :=
   let ⟨_, ha⟩ := h
   ha.mutuallySingular ν
 
-/-- **A law with a nonzero absolutely continuous part is nonlattice.** If the Lebesgue
-decomposition of `μ` against a measure `ν` without atoms, for instance Lebesgue measure
-`TauCeti.nnvolume`, has a nonzero absolutely continuous part `ν.withDensity (μ.rnDeriv ν)`, then
-`μ` is nonlattice. Atoms of `μ` are allowed. Without a Lebesgue decomposition `μ.rnDeriv ν` is
-zero, so the hypothesis already fails. -/
+/-- *A law with a nonzero absolutely continuous part is nonlattice.* If the Lebesgue decomposition
+of {lean}`μ` against a measure {lean}`ν` without atoms, for instance Lebesgue measure
+{name (scope := "TauCeti.MeasureTheory.Measure.NNReal")}`TauCeti.nnvolume`, has a nonzero absolutely
+continuous part {lean}`ν.withDensity (μ.rnDeriv ν)`, then {lean}`μ` is nonlattice. Atoms of
+{lean}`μ` are allowed. Without a Lebesgue decomposition {lean}`μ.rnDeriv ν` is zero, so the
+hypothesis already fails. -/
 theorem not_isLattice_of_withDensity_rnDeriv_ne_zero (ν : Measure ℝ≥0) [NullSingletonClass ν]
     (h : ν.withDensity (μ.rnDeriv ν) ≠ 0) : ¬ μ.IsLattice := fun hμ ↦ by
   by_cases hd : μ.HaveLebesgueDecomposition ν
@@ -408,8 +421,8 @@ theorem not_isLattice_of_withDensity_rnDeriv_ne_zero (ν : Measure ℝ≥0) [Nul
 theorem not_isLattice [NullSingletonClass μ] (hμ : μ ≠ 0) : ¬ μ.IsLattice :=
   fun h ↦ hμ ((MutuallySingular.self_iff μ).1 (h.mutuallySingular μ))
 
-/-- `μ` has span `a > 0` exactly when its image in `ℝ` is concentrated on the integer multiples of
-`a`. -/
+/-- {lean}`μ` has span $`a > 0` exactly when its image in $`\mathbb{R}` is concentrated on the
+integer multiples of {lean}`a`. -/
 theorem isLatticeSpan_iff_ae_mem_zmultiples (ha : 0 < a) :
     μ.IsLatticeSpan a ↔ ∀ᵐ x : ℝ≥0 ∂μ, (x : ℝ) ∈ AddSubgroup.zmultiples (a : ℝ) := by
   rw [isLatticeSpan_iff, and_iff_right ha]
@@ -424,10 +437,10 @@ theorem isLatticeSpan_iff_ae_mem_zmultiples (ha : 0 < a) :
     refine ⟨k.toNat, NNReal.coe_injective ?_⟩
     simp [← hk, zsmul_eq_mul, hcast]
 
-/-- A measure `μ` on `ℝ≥0` is nonlattice exactly when the additive subgroup of `ℝ` generated by
-the support of its image in `ℝ` is dense. Points of the support are the possible increments of a
-renewal process, so this says that differences of finite sums of increments come arbitrarily
-close to every real number. -/
+/-- A measure {lean}`μ` on $`\mathbb{R}\ge0` is nonlattice exactly when the additive subgroup of
+$`\mathbb{R}` generated by the support of its image in $`\mathbb{R}` is dense. Points of the support
+are the possible increments of a renewal process, so this says that differences of finite sums of
+increments come arbitrarily close to every real number. -/
 theorem dense_addSubgroupClosure_support_map_coe_iff :
     Dense (AddSubgroup.closure (μ.map ((↑) : ℝ≥0 → ℝ)).support : Set ℝ) ↔ ¬ μ.IsLattice := by
   set ν := μ.map ((↑) : ℝ≥0 → ℝ)

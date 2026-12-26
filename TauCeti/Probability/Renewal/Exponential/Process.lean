@@ -10,6 +10,9 @@ public import TauCeti.Probability.Renewal.Restart.Exponential
 public import TauCeti.Probability.Independence.Process.HasIndepIncrements
 public import TauCeti.Probability.Process.Poisson.Filtered
 import TauCeti.Probability.Independence.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Poisson count-process law of exponential renewals
@@ -20,20 +23,21 @@ nondecreasing count process starting at zero with independent Poisson increments
 rate, even on a different sample space. Equality is on the product sigma-algebra of all
 nonnegative time coordinates; no path continuity assumption is needed for this equality.
 
-In the language of `TauCeti.Probability.IsFilteredPoissonProcess`, the real cast of the count
+In the language of {name}`TauCeti.Probability.IsFilteredPoissonProcess`, the real cast of the count
 process is a Poisson process of the same rate relative to its natural filtration
-(`isFilteredPoissonProcess_renewalCountNat_of_expMeasure`). Since the law of a Poisson process is
-determined by its rate, every natural-valued process whose real cast is a Poisson process of that
-rate, relative to any filtration, has the law of the renewal count path
-(`identDistrib_renewalCountNat_of_isFilteredPoissonProcess`).
+({forward (full := TauCeti.Probability.isFilteredPoissonProcess_renewalCountNat_of_expMeasure)}`isFilteredPoissonProcess_renewalCountNat_of_expMeasure`).
+Since the law of a Poisson process is determined by its rate, every natural-valued process whose
+real cast is a Poisson process of that rate, relative to any filtration, has the law of the renewal
+count path
+({forward (full := TauCeti.Probability.identDistrib_renewalCountNat_of_isFilteredPoissonProcess)}`identDistrib_renewalCountNat_of_isFilteredPoissonProcess`).
 
 The natural-valued renewal count uses its existing value zero on explosive paths.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter I, §4 and Chapter XI, §1.
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich (2025),
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich (2025),
   Theorem 9.3.
 -/
 
@@ -64,7 +68,7 @@ theorem hasIndepIncrements_renewalCountNat_of_expMeasure
     ((IndepFun_iff_Indep _ _ _).mp hi)
 
 /-- The entire exponential-renewal count path has the law of any nondecreasing process
-starting at zero with independent rate-`r` Poisson increments. This compares realizations
+starting at zero with independent rate-{lean}`r` Poisson increments. This compares realizations
 on arbitrary, possibly different, sample spaces. -/
 theorem identDistrib_renewalCountNat_of_hasLaw_poissonMeasure
     {Ω' : Type*} [MeasurableSpace Ω'] {Q : Measure Ω'} {N : ℝ≥0 → Ω' → ℕ}
@@ -83,8 +87,8 @@ theorem identDistrib_renewalCountNat_of_hasLaw_poissonMeasure
       (hasLaw_renewalCountNat_sub_renewalCountNat_poissonMeasure hT hindep hlaw s t).identDistrib
         (hlawN s t hst)
 
-/-- **Exponential renewals are Poisson processes.** The count process of independent rate-`r`
-exponential waiting times, cast to the reals, is a rate-`r` Poisson process relative to its
+/-- *Exponential renewals are Poisson processes.* The count process of independent rate-{lean}`r`
+exponential waiting times, cast to the reals, is a rate-{lean}`r` Poisson process relative to its
 natural filtration. -/
 theorem isFilteredPoissonProcess_renewalCountNat_of_expMeasure
     (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)
@@ -99,11 +103,11 @@ theorem isFilteredPoissonProcess_renewalCountNat_of_expMeasure
     (fun _ _ hst ↦ ae_of_all _ fun ω ↦ monotone_renewalCountNat T ω hst)
     fun s t _ ↦ hasLaw_renewalCountNat_sub_renewalCountNat_poissonMeasure hT hindep hlaw s t
 
-/-- **Every Poisson process with natural-number values has the law of the exponential renewal
-count.** If the real cast of a natural-valued process `N` is a rate-`r` Poisson process relative
-to some filtration, possibly on another sample space, then the paths `t ↦ N t` have the same law,
-on the product σ-algebra of all time coordinates, as the renewal count paths of independent
-rate-`r` exponential waiting times. No path regularity of `N` is assumed. -/
+/-- *Every Poisson process with natural-number values has the law of the exponential renewal count.*
+If the real cast of a natural-valued process {lean}`N` is a rate-{lean}`r` Poisson process relative
+to some filtration, possibly on another sample space, then the paths $`t \mapsto N t` have the same
+law, on the product σ-algebra of all time coordinates, as the renewal count paths of independent
+rate-{lean}`r` exponential waiting times. No path regularity of {lean}`N` is assumed. -/
 theorem identDistrib_renewalCountNat_of_isFilteredPoissonProcess
     {Ω' : Type*} {mΩ' : MeasurableSpace Ω'} {Q : Measure Ω'} {ℱ : Filtration ℝ≥0 mΩ'}
     {N : ℝ≥0 → Ω' → ℕ} (hT : ∀ n, Measurable (T n)) (hindep : iIndepFun T P)

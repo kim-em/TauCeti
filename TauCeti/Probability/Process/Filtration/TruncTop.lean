@@ -6,20 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Probability.Process.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ending a filtration at the ambient σ-algebra
 
-`ℱ.truncTop n` agrees with a filtration `ℱ` indexed by `ℕ` before time `n` and is the ambient
-σ-algebra from time `n` on. Relative to it, every function is known at time `n`, so a
-conditional expectation at that time can be taken to be the function itself. This closes a
-finite martingale at its terminal value. It stays σ-finite whenever `ℱ` is.
+{forward_lean (ns := MeasureTheory)}`Filtration.truncTop ℱ n` agrees with a filtration
+$`\mathcal{F}` indexed by $`\mathbb{N}` before time $`n` and is the ambient σ-algebra from time $`n`
+on. Relative to it, every function is known at time $`n`, so a conditional expectation at that time
+can be taken to be the function itself. This closes a finite martingale at its terminal value. It
+stays σ-finite whenever $`\mathcal{F}` is.
 
 ## Main declarations
 
-* `MeasureTheory.Filtration.truncTop`: the filtration ending at the ambient σ-algebra.
-* `MeasureTheory.Filtration.truncTop_of_lt`, `MeasureTheory.Filtration.truncTop_of_le`: its
-  levels before and from time `n`.
+* {forward}`MeasureTheory.Filtration.truncTop`: the filtration ending at the ambient σ-algebra.
+* {forward}`MeasureTheory.Filtration.truncTop_of_lt`,
+  {forward}`MeasureTheory.Filtration.truncTop_of_le`: its levels before and from time $`n`.
 -/
 
 public section
@@ -28,8 +32,8 @@ namespace MeasureTheory.Filtration
 
 variable {Ω : Type*} {m : MeasurableSpace Ω}
 
-/-- The filtration that agrees with `ℱ` before time `n` and is the ambient σ-algebra from
-time `n` on. -/
+/-- The filtration that agrees with {lean}`ℱ` before time {lean}`n` and is the ambient σ-algebra
+from time {lean}`n` on. -/
 def truncTop (ℱ : Filtration ℕ m) (n : ℕ) : Filtration ℕ m where
   seq i := if i < n then ℱ i else m
   mono' i j hij := by
@@ -39,22 +43,23 @@ def truncTop (ℱ : Filtration ℕ m) (n : ℕ) : Filtration ℕ m where
     split_ifs
     exacts [ℱ.le i, le_rfl]
 
-/-- Level `i` of `ℱ.truncTop n` is `ℱ i` before time `n` and the ambient σ-algebra after. -/
+/-- Level {lean}`i` of {lean}`ℱ.truncTop n` is {lean}`ℱ i` before time {lean}`n` and the ambient
+σ-algebra after. -/
 theorem truncTop_apply (ℱ : Filtration ℕ m) (n i : ℕ) :
     ℱ.truncTop n i = if i < n then ℱ i else m := (rfl)
 
-/-- Before time `n`, `ℱ.truncTop n` agrees with `ℱ`. -/
+/-- Before time {lean}`n`, {lean}`ℱ.truncTop n` agrees with {lean}`ℱ`. -/
 @[simp]
 theorem truncTop_of_lt {ℱ : Filtration ℕ m} {n i : ℕ} (hi : i < n) : ℱ.truncTop n i = ℱ i := by
   rw [truncTop_apply, ite_eq_left hi]
 
-/-- From time `n` on, `ℱ.truncTop n` is the ambient σ-algebra. -/
+/-- From time {lean}`n` on, {lean}`ℱ.truncTop n` is the ambient σ-algebra. -/
 @[simp]
 theorem truncTop_of_le {ℱ : Filtration ℕ m} {n i : ℕ} (hi : n ≤ i) : ℱ.truncTop n i = m := by
   rw [truncTop_apply, ite_eq_right (Nat.not_lt.mpr hi)]
 
 /-- Ending a σ-finite filtration at the ambient σ-algebra keeps it σ-finite: the ambient
-measure is σ-finite because already its trim to `ℱ 0` is. -/
+measure is σ-finite because already its trim to {lean}`ℱ 0` is. -/
 instance {μ : Measure Ω} {ℱ : Filtration ℕ m} [SigmaFiniteFiltration μ ℱ] {n : ℕ} :
     SigmaFiniteFiltration μ (ℱ.truncTop n) := by
   have : SigmaFinite μ := SigmaFinite.of_trim (ℱ.le 0)

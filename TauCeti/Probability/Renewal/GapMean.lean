@@ -9,26 +9,30 @@ public import TauCeti.Probability.ConditionalProbability
 public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Map
 
+set_option doc.verso true
+
 /-!
 # The mean positive lattice gap
 
-For an interarrival probability law `F` supported on `a ℕ`, with `a > 0` and `F {0} < 1`,
-remove zero increments and measure the remaining gaps in units of `a`. The resulting law is the
-image of `F[|{0}ᶜ]` under `t ↦ ⌊t / a⌋₊`. It is concentrated on positive integers and its extended
-mean is the original extended mean divided by `a * F {0}ᶜ`. For a probability law,
-`F {0}ᶜ = 1 - F {0}`. These are the positive integer gaps used in the renewal countdown
+For an interarrival probability law $`F` supported on $`a \mathbb{N}`, with $`a > 0` and
+$`F(\{0\}) < 1`, remove zero increments and measure the remaining gaps in units of $`a`. The
+resulting law is the image of $`F[\,\cdot \mid \{0\}^{c}]` under
+$`t \mapsto \lfloor t / a\rfloor_+`. It is concentrated on positive integers and its extended mean
+is the original extended mean divided by $`a \cdot F(\{0\}^{c})`. For a probability law,
+$`F(\{0\}^{c}) = 1 - F(\{0\})`. These are the positive integer gaps used in the renewal countdown
 chain; the normalization retains the effect of zero-increment clusters.
 
-No finite-mean assumption is made: an infinite original mean gives an infinite gap mean.
-The identities also apply to arbitrary measures, with Mathlib's totalized conditioning when
-no positive mass remains. Probability normalization follows from `cond_isProbabilityMeasure`
-and the image-measure instance. We use these existing measures rather than another law object.
-The lattice support hypothesis is stated directly as almost-everywhere membership in `a ℕ`;
-maximality of the spacing is not needed for the mean calculation.
+No finite-mean assumption is made: an infinite original mean gives an infinite gap mean. The
+identities also apply to arbitrary measures, with Mathlib's totalized conditioning when no positive
+mass remains. Probability normalization follows from
+{name (full := ProbabilityTheory.cond_isProbabilityMeasure)}`cond_isProbabilityMeasure` and the
+image-measure instance. We use these existing measures rather than another law object. The lattice
+support hypothesis is stated directly as almost-everywhere membership in $`a \mathbb{N}`; maximality
+of the spacing is not needed for the mean calculation.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -41,8 +45,8 @@ namespace MeasureTheory.Measure
 
 variable (F : Measure ℝ≥0) {a : ℝ≥0}
 
-/-- For a law supported on `a ℕ`, conditioning on a positive increment and counting its lattice
-units gives a law concentrated on positive integers. -/
+/-- For a law supported on $`a \mathbb{N}`, conditioning on a positive increment and counting its
+lattice units gives a law concentrated on positive integers. -/
 theorem ae_pos_floor_div_cond (ha : a ≠ 0)
     (hF : ∀ᵐ t ∂F, ∃ n : ℕ, t = n * a) :
     ∀ᵐ n ∂(F[|{0}ᶜ]).map (fun t ↦ ⌊t / a⌋₊), 0 < n := by
@@ -56,8 +60,8 @@ theorem ae_pos_floor_div_cond (ha : a ≠ 0)
     simp [hn] at ht0
   simpa [ha] using Nat.pos_of_ne_zero hn
 
-/-- **The lattice mean-gap identity.** The mean of the positive integer gap law is
-`μ / (a q)`, where `μ` is the original extended mean and `q` is the mass of positive
+/-- *The lattice mean-gap identity.* The mean of the positive integer gap law is
+$`\mu / (a q)`, where $`\mu` is the original extended mean and $`q` is the mass of positive
 increments. The identity remains valid when the mean is infinite. -/
 theorem lintegral_natCast_map_floor_div_cond (ha : a ≠ 0)
     (hF : ∀ᵐ t ∂F, ∃ n : ℕ, t = n * a) :

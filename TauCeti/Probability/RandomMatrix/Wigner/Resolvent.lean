@@ -11,6 +11,8 @@ public import TauCeti.Analysis.Matrix.Resolvent.Semicircle
 import TauCeti.MeasureTheory.Measure.ResolventTransform.WeakConvergence
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 
+set_option doc.verso true
+
 /-!
 # The Wigner resolvent equation
 
@@ -21,7 +23,7 @@ imaginary part of the resolvent trace selects the stable root of the semicircle 
 
 ## References
 
-* G. W. Anderson, A. Guionnet, and O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, and O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press, 2010, §2.4.
 -/
 
@@ -217,7 +219,7 @@ theorem ae_tendsto_resolventTransform_wignerMatrix_zero_of_hasSubgaussianMGF
 
 include hξ in
 /-- The Wigner empirical spectral measures converge weakly almost surely for independent
-directionally sub-Gaussian upper entries with common second absolute moment `v`. -/
+directionally sub-Gaussian upper entries with common second absolute moment {lean}`v`. -/
 theorem ae_tendsto_spectralMeasure_wignerMatrix_zero_of_hasSubgaussianMGF
     (hind : iIndepFun ξ P) (hv : ∀ ij, ∫ ω, ‖ξ ij ω‖ ^ 2 ∂P = v) :
     ∀ᵐ ω ∂P, Tendsto (fun n ↦ (wignerMatrix ξ (fun _ _ ↦ 0) (n + 1) ω).spectralMeasure

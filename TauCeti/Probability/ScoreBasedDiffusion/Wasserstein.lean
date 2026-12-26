@@ -8,32 +8,38 @@ module
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Basic
 public import TauCeti.Probability.Distributions.Gaussian.Conditional.BayesUpdate
 import TauCeti.MeasureTheory.OptimalTransport.Disintegration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Wasserstein distance from the data to a Gaussian noising of it
 
-Let `X` have law `μ₀` on `EuclideanSpace ℝ ι` and let `Z` be a standard Gaussian vector independent
-of `X`. The noised observation `c • X + s • Z` has the law `μ₀.bind (gaussianKernel c (s ^ 2))`.
-The joint law of `(X, c • X + s • Z)` is the composition-product `μ₀ ⊗ₘ gaussianKernel c (s ^ 2)`,
-a coupling of `μ₀` and the noised law, and its quadratic transport cost is computed exactly:
+Let $`X` have law $`\mu_0` on {forward_lean}`EuclideanSpace ℝ ι` and let $`Z` be a standard Gaussian
+vector independent of $`X`. The noised observation $`c \cdot X + s \cdot Z` has the law
+$`\operatorname{bind}(\mu_0, \operatorname{gaussianKernel}(c, s^2))`. The joint law of
+$`(X, c \cdot X + s \cdot Z)` is the composition-product
+$`\mu_0 \otimes_m \operatorname{gaussianKernel}(c, s^2)`, a coupling of $`\mu_0` and the noised law,
+and its quadratic transport cost is computed exactly:
 
-`E ‖X - (c • X + s • Z)‖² = (1 - c)² E ‖X‖² + s² d`, with `d` the dimension,
+$`E \|X - (c \cdot X + s \cdot Z)\|^2 = (1 - c)^2 E \|X\|^2 + s^2 d`, with $`d` the dimension,
 
-because `Z` is centered and independent of `X` and `E ‖Z‖² = d`. Consequently the quadratic
-Wasserstein distance from the data to the noised law is at most `√((1 - c)² M + s² d)` whenever
-`E ‖X‖² ≤ M`. No assumption is made on the support of `μ₀`. As `c → 1` and `s → 0` the bound tends
-to `0`: a Gaussian noising of the data at a small noise level is close to the data in the
-Wasserstein distance of order two.
+because $`Z` is centered and independent of $`X` and $`E \|Z\|^2 = d`. Consequently the quadratic
+Wasserstein distance from the data to the noised law is at most $`\sqrt{(1 - c)^2 M + s^2 d}`
+whenever $`E \|X\|^2 \le M`. No assumption is made on the support of $`\mu_0`. As $`c \to 1` and
+$`s \to 0` the bound tends to $`0`: a Gaussian noising of the data at a small noise level is close
+to the data in the Wasserstein distance of order two.
 
 ## Main results
 
-* `TauCeti.Probability.wassersteinEDist_bind_gaussianKernel_le`: the bound
-  `W₂(μ₀, μ₀.bind (gaussianKernel c (s ^ 2))) ≤ √((1 - c)² M + s² d)` when `∫ ‖x‖² ∂μ₀ ≤ M`.
+* {forward}`TauCeti.Probability.wassersteinEDist_bind_gaussianKernel_le`: the bound
+  $`W_2(\mu_0, \operatorname{bind}(\mu_0, \operatorname{gaussianKernel}(c, s^2))) \le \sqrt{(1 - c)^2 M + s^2 d}`
+  when $`\int \|x\|^2 \, d\mu_0 \le M`.
 
 It is a consequence of the exact quadratic transport cost of the coupling
-`μ₀ ⊗ₘ gaussianKernel c v`, `TauCeti.Probability.eLpNorm_edist_compProd_gaussianKernel_sq`, proved
-next to the Gaussian observation kernel in
-`TauCeti.Probability.Distributions.Gaussian.Conditional.BayesUpdate`.
+$`\mu_0 \otimes_m \operatorname{gaussianKernel}(c, v)`,
+{name}`TauCeti.Probability.eLpNorm_edist_compProd_gaussianKernel_sq`, proved next to the Gaussian
+observation kernel in {module}`TauCeti.Probability.Distributions.Gaussian.Conditional.BayesUpdate`.
 
 ## References
 
@@ -53,11 +59,11 @@ namespace TauCeti.Probability
 
 variable {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The distance from the data.** Let `μ₀` be a probability measure on `EuclideanSpace ℝ ι`
-with finite second moment `∫ ‖x‖² ∂μ₀ ≤ M`. For every signal level `c` and noise level `s`, the
-quadratic Wasserstein distance from `μ₀` to its Gaussian noising
-`μ₀.bind (gaussianKernel c (s ^ 2))`, the law of `c • X + s • Z`, is at most
-`√((1 - c)² M + s² d)`, where `d` is the dimension. -/
+/-- *The distance from the data.* Let {lean}`μ₀` be a probability measure on
+{lean}`EuclideanSpace ℝ ι` with finite second moment $`\int \|x\|^2 \, d\mu_0 \le M`. For every
+signal level {lean}`c` and noise level {lean}`s`, the quadratic Wasserstein distance from {lean}`μ₀`
+to its Gaussian noising {lean}`μ₀.bind (gaussianKernel c (s ^ 2))`, the law of
+$`c \cdot X + s \cdot Z`, is at most $`\sqrt{(1 - c)^2 M + s^2 d}`, where $`d` is the dimension. -/
 theorem wassersteinEDist_bind_gaussianKernel_le (μ₀ : Measure (EuclideanSpace ℝ ι))
     [IsProbabilityMeasure μ₀] (hμ₀ : Integrable (fun x ↦ ‖x‖ ^ 2) μ₀) {M : ℝ}
     (hM : ∫ x, ‖x‖ ^ 2 ∂μ₀ ≤ M) (c s : ℝ) :

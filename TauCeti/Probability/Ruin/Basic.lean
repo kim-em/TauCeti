@@ -8,14 +8,18 @@ module
 public import Mathlib.Probability.Martingale.BorelCantelli
 public import Mathlib.Basic.ENNReal.Real
 import TauCeti.Probability.Process.StoppedValue
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ruin of an embedded random walk
 
-For real increments `Y i`, the walk at time `n` is `∑ i ∈ Finset.range n, Y i`.
-Ruin from capital `u` means that this sum strictly exceeds `u` at some time, including time
-zero. We define its probability `ruinProb` and its first occurrence `ruinTime`, using Mathlib's
-strict level-crossing time `MeasureTheory.leastGT`. In particular the time is `⊤` when ruin
+For real increments $`Y(i)`, the walk at time $`n` is $`\sum_{i < n} Y(i)`. Ruin from capital
+$`u` means that this sum strictly exceeds $`u` at some time, including time zero. We define its
+probability {forward (full := TauCeti.Probability.ruinProb)}`ruinProb` and its first occurrence
+{forward (full := TauCeti.Probability.ruinTime)}`ruinTime`, using Mathlib's strict level-crossing
+time {name}`MeasureTheory.leastGT`. In particular the time is {lean}`(⊤ : WithTop ℕ)` when ruin
 never occurs.
 
 The ruin probability is nonincreasing in the capital and is the strict tail of the supremum
@@ -29,7 +33,7 @@ ruin at time zero for every walk.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, §11.1, pp. 71–72: ruin of the embedded walk and its supremum.
 -/
 
@@ -44,8 +48,9 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} (Y : ℕ → Ω → ℝ) (u : ℝ)
 
-/-- The first time the partial sums of `Y` strictly exceed the initial capital `u`, or `⊤`
-if this never happens. The walk starts at zero, so negative capital gives ruin at time zero. -/
+/-- The first time the partial sums of {lean}`Y` strictly exceed the initial capital {lean}`u`, or
+{lean}`(⊤ : WithTop ℕ)` if this never happens. The walk starts at zero, so negative capital gives
+ruin at time zero. -/
 def ruinTime : Ω → WithTop ℕ :=
   leastGT (fun n ω ↦ ∑ i ∈ Finset.range n, Y i ω) u
 
@@ -65,7 +70,7 @@ theorem ruinTime_ne_top_iff : ruinTime Y u ω ≠ ⊤ ↔
     ∃ n, u < ∑ i ∈ Finset.range n, Y i ω := by
   simp [ruinTime_eq_top_iff]
 
-/-- Ruin has occurred by time `n` exactly when one of the first `n + 1` partial sums exceeds
+/-- Ruin has occurred by time {lean}`n` exactly when one of the first $`n + 1` partial sums exceeds
 the capital. -/
 theorem ruinTime_le_iff : ruinTime Y u ω ≤ n ↔
     ∃ k ≤ n, u < ∑ i ∈ Finset.range k, Y i ω := by
@@ -100,8 +105,8 @@ theorem lt_stoppedValue_ruinTime (h : ruinTime Y u ω ≠ ⊤) :
   exact Function.hittingAfter_mem_of_ne_top (f := fun n ↦
     ∑ i ∈ Finset.range n, Y i ω) h
 
-/-- Ruin happens at time `n + 1` exactly when the partial sums up to time `n` are at most the
-initial capital and the partial sum at time `n + 1` exceeds it. -/
+/-- Ruin happens at time $`n + 1` exactly when the partial sums up to time {lean}`n` are at most the
+initial capital and the partial sum at time $`n + 1` exceeds it. -/
 @[simp]
 theorem ruinTime_eq_add_one_iff : ruinTime Y u ω = n + 1 ↔
     (∀ j ≤ n, ∑ i ∈ Finset.range j, Y i ω ≤ u) ∧ u < ∑ i ∈ Finset.range (n + 1), Y i ω := by
@@ -134,7 +139,7 @@ theorem ruinTime_zero {u : ℝ} (hu : 0 ≤ u) :
 
 variable [MeasurableSpace Ω]
 
-/-- The probability that the partial sums of `Y` strictly exceed `u` at some time. -/
+/-- The probability that the partial sums of {lean}`Y` strictly exceed {lean}`u` at some time. -/
 def ruinProb (P : Measure Ω) (Y : ℕ → Ω → ℝ) (u : ℝ) : ℝ≥0∞ :=
   P {ω | ∃ n, u < ∑ i ∈ Finset.range n, Y i ω}
 
@@ -175,9 +180,9 @@ theorem ruinProb_zero (P : Measure Ω) {u : ℝ} (hu : 0 ≤ u) :
   rw [ruinProb_eq_measure_ruinTime_ne_top, ruinTime_zero hu]
   simp
 
-/-- For nonnegative capital, ruin is the strict tail of the supremum of the nonnegative parts
-of the walk, taken in `[0, ∞]`. The value at time zero ensures this is the supremum of the walk;
-no boundedness assumption is needed. -/
+/-- For nonnegative capital, ruin is the strict tail of the supremum of the nonnegative parts of the
+walk, taken in $`[0, \infty]`. The value at time zero ensures this is the supremum of the walk; no
+boundedness assumption is needed. -/
 theorem ruinProb_eq_measure_iSup (P : Measure Ω) (Y : ℕ → Ω → ℝ) {u : ℝ} (hu : 0 ≤ u) :
     ruinProb P Y u = P {ω | ENNReal.ofReal u <
       ⨆ n, ENNReal.ofReal (∑ i ∈ Finset.range n, Y i ω)} := by
@@ -196,13 +201,13 @@ theorem nullMeasurableSet_ruin {P : Measure Ω} {Y : ℕ → Ω → ℝ} (hY : �
     nullMeasurableSet_lt aemeasurable_const (Finset.aemeasurable_fun_sum _ fun i _ ↦ hY i)
 
 /-- The time of ruin is a stopping time for the natural filtration of the partial sums.
-At time `n`, this filtration observes only increments with index less than `n`. -/
+At time $`n`, this filtration observes only increments with index less than $`n`. -/
 theorem isStoppingTime_ruinTime (Y : ℕ → Ω → ℝ) (hY : ∀ i, Measurable (Y i)) (u : ℝ) :
     IsStoppingTime (Filtration.natural (fun n ω ↦ ∑ i ∈ Finset.range n, Y i ω)
       (fun n ↦ (Finset.measurable_sum _ fun i _ ↦ hY i).stronglyMeasurable)) (ruinTime Y u) := by
   exact (Filtration.stronglyAdapted_natural _).isStoppingTime_leastGT u
 
-/-- With measurable increments, the event that ruin has occurred by time `n` is measurable. -/
+/-- With measurable increments, the event that ruin has occurred by time {lean}`n` is measurable. -/
 theorem measurableSet_ruinTime_le (Y : ℕ → Ω → ℝ) (hY : ∀ i, Measurable (Y i)) (u : ℝ)
     (n : ℕ) : MeasurableSet {ω | ruinTime Y u ω ≤ n} :=
   Filtration.le _ n _ ((isStoppingTime_ruinTime Y hY u).measurableSet_le n)

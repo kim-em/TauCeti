@@ -9,40 +9,46 @@ public import Mathlib.Probability.Distributions.Geometric
 public import TauCeti.LinearAlgebra.Matrix.BirthDeath
 import Mathlib.Analysis.SpecificLimits.Normed
 import TauCeti.Algebra.BigOperators.Intervals
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The single-server queue with a finite waiting room
 
-The M/M/1/N queue has one exponential server of rate `μ`, Poisson arrivals of rate `a` and room
-for `N` customers in the system; an arrival that finds the system full is lost. The number of
-customers is a birth–death chain on `{0, …, N}` with constant birth rate `a` and constant death
-rate `μ`. Its stationary law depends only on the traffic intensity `ρ = a / μ`: it is the
-truncated geometric law
+The M/M/1/N queue has one exponential server of rate $`\mu`, Poisson arrivals of rate $`a` and room
+for $`N` customers in the system; an arrival that finds the system full is lost. The number of
+customers is a birth–death chain on $`\{0, \ldots, N\}` with constant birth rate $`a` and constant
+death rate $`\mu`. Its stationary law depends only on the traffic intensity $`\rho = a / \mu`: it is
+the truncated geometric law
 
-`mm1nLaw N ρ n = ρ ^ n / ∑_(k ≤ N) ρ ^ k` for `n ≤ N`, and `0` for `n > N`.
+$`\operatorname{mm1nLaw}(N, \rho, n) = \rho^n / \sum_{k \le N} \rho^k` for $`n \le N`, and $`0` for
+$`n > N`.
 
 ## Main results
 
-* `TauCeti.stationary_iff_eq_mm1nLaw`: for `a ≥ 0` and `μ > 0`, a vector on `Fin (N + 1)` is a
-  stationary probability vector of the birth–death generator with rates `a` and `μ` if and only
-  if it is `mm1nLaw N (a / μ)`.
-* `TauCeti.mm1nLaw_of_ne_one`, `TauCeti.mm1nLaw_one`: the closed forms
-  `(1 - ρ) ρ ^ n / (1 - ρ ^ (N + 1))` for `ρ ≠ 1` and `1 / (N + 1)` for `ρ = 1`.
-* `TauCeti.sum_mul_mm1nLaw`: for `ρ ≥ 0`, `ρ ≠ 1`, the mean number in the system is
-  `ρ / (1 - ρ) - (N + 1) ρ ^ (N + 1) / (1 - ρ ^ (N + 1))`.
-* `TauCeti.tendsto_mm1nLaw_geometric`: for a success probability `p ≠ 0` and `ρ = 1 - p`, as
-  `N → ∞` each mass tends to the mass `(1 - p) ^ n p` of the geometric law and the mean tends to
-  its mean `(1 - p) / p`.
-* `TauCeti.tendsto_mm1nLaw_of_one_le`, `TauCeti.tendsto_sum_mul_mm1nLaw_of_one_le`: for `ρ ≥ 1`
-  every mass tends to `0` and the mean tends to `+∞`.
-* `TauCeti.tendsto_mm1nLaw_self_of_le_one`, `TauCeti.tendsto_mm1nLaw_self_of_one_le`: the
-  probability of a full system tends to `0` for `0 ≤ ρ ≤ 1` and to `1 - 1 / ρ` for `ρ ≥ 1`.
+* {forward}`TauCeti.stationary_iff_eq_mm1nLaw`: for $`a \ge 0` and $`\mu > 0`, a vector on
+  {forward_lean}`Fin (N + 1)` is a stationary probability vector of the birth–death generator with
+  rates $`a` and $`\mu` if and only if it is {forward_lean (ns := TauCeti)}`mm1nLaw N (a / μ)`.
+* {forward}`TauCeti.mm1nLaw_of_ne_one`, {forward}`TauCeti.mm1nLaw_one`: the closed forms
+  $`(1 - \rho) \rho^n / (1 - \rho^{N + 1})` for $`\rho \ne 1` and $`1 / (N + 1)` for $`\rho = 1`.
+* {forward}`TauCeti.sum_mul_mm1nLaw`: for $`\rho \ge 0`, $`\rho \ne 1`, the mean number in the
+  system is $`\rho / (1 - \rho) - (N + 1) \rho^{N + 1} / (1 - \rho^{N + 1})`.
+* {forward}`TauCeti.tendsto_mm1nLaw_geometric`: for a success probability $`p \ne 0` and
+  $`\rho = 1 - p`, as $`N \to \infty` each mass tends to the mass $`(1 - p)^n p` of the geometric
+  law and the mean tends to its mean $`(1 - p) / p`.
+* {forward}`TauCeti.tendsto_mm1nLaw_of_one_le`,
+  {forward}`TauCeti.tendsto_sum_mul_mm1nLaw_of_one_le`: for $`\rho \ge 1` every mass tends to $`0`
+  and the mean tends to $`+\infty`.
+* {forward}`TauCeti.tendsto_mm1nLaw_self_of_le_one`,
+  {forward}`TauCeti.tendsto_mm1nLaw_self_of_one_le`: the probability of a full system tends to $`0`
+  for $`0 \le \rho \le 1` and to $`1 - 1 / \rho` for $`\rho \ge 1`.
 
 ## References
 
-* M. Zukerman, *Introduction to Queueing Theory and Stochastic Teletraffic Models*,
+* M. Zukerman, _Introduction to Queueing Theory and Stochastic Teletraffic Models_,
   arXiv:1307.2968, §12.3, equations (416)–(422), and Homework 12.1–12.3.
-* I. Adan and J. Resing, *Queueing Systems*, lecture notes, Eindhoven University of Technology,
+* I. Adan and J. Resing, _Queueing Systems_, lecture notes, Eindhoven University of Technology,
   §4.2.1, equation (4.6), and §4.3.
 -/
 
@@ -53,9 +59,9 @@ open scoped unitInterval
 
 namespace TauCeti
 
-/-- The **truncated geometric law** of the M/M/1/N queue with traffic intensity `ρ`:
-`ρ ^ n / ∑_(k ≤ N) ρ ^ k` for `n ≤ N`, and `0` for `n > N`. For `ρ ≥ 0` it is the stationary law
-of the number of customers in the system. -/
+/-- The *truncated geometric law* of the M/M/1/N queue with traffic intensity {lean}`ρ`:
+$`\rho^n / \sum_{k \le N} \rho^k` for $`n \le N`, and $`0` for $`n > N`. For $`\rho \ge 0` it is the
+stationary law of the number of customers in the system. -/
 def mm1nLaw (N : ℕ) (ρ : ℝ) (n : ℕ) : ℝ :=
   if n ≤ N then ρ ^ n / ∑ k ∈ range (N + 1), ρ ^ k else 0
 
@@ -66,60 +72,61 @@ theorem mm1nLaw_def (N : ℕ) (ρ : ℝ) (n : ℕ) :
     mm1nLaw N ρ n = if n ≤ N then ρ ^ n / ∑ k ∈ range (N + 1), ρ ^ k else 0 :=
   (rfl)
 
-/-- On the states `n ≤ N` the truncated geometric law is `ρ ^ n` over the normalizing sum. -/
+/-- On the states $`n \le N` the truncated geometric law is $`\rho^n` over the normalizing sum. -/
 theorem mm1nLaw_of_le (h : n ≤ N) : mm1nLaw N ρ n = ρ ^ n / ∑ k ∈ range (N + 1), ρ ^ k := by
   simp [mm1nLaw, h]
 
-/-- The truncated geometric law vanishes beyond the largest state `N`. -/
+/-- The truncated geometric law vanishes beyond the largest state {lean}`N`. -/
 @[simp]
 theorem mm1nLaw_eq_zero_of_lt (h : N < n) : mm1nLaw N ρ n = 0 := by
   simp [mm1nLaw, h.not_ge]
 
-/-- For `ρ ≥ 0` every mass of the truncated geometric law is nonnegative. -/
+/-- For $`\rho \ge 0` every mass of the truncated geometric law is nonnegative. -/
 theorem mm1nLaw_nonneg (hρ : 0 ≤ ρ) (N n : ℕ) : 0 ≤ mm1nLaw N ρ n := by
   unfold mm1nLaw
   split_ifs
   · exact div_nonneg (pow_nonneg hρ n) (geom_sum_pos hρ N.succ_ne_zero).le
   · exact le_rfl
 
-/-- For `ρ ≥ 0` the truncated geometric law is a probability vector on `{0, …, N}`. -/
+/-- For $`\rho \ge 0` the truncated geometric law is a probability vector on $`\{0, \ldots, N\}`. -/
 theorem sum_mm1nLaw (hρ : 0 ≤ ρ) (N : ℕ) : ∑ n ∈ range (N + 1), mm1nLaw N ρ n = 1 := by
   rw [sum_congr rfl fun n hn => mm1nLaw_of_le (Nat.lt_succ_iff.1 (mem_range.1 hn)),
     ← sum_div, div_self (geom_sum_pos hρ N.succ_ne_zero).ne']
 
-/-- The truncated geometric law in closed form for `ρ ≠ 1`:
-`(1 - ρ) ρ ^ n / (1 - ρ ^ (N + 1))` on the states `n ≤ N`. -/
+/-- The truncated geometric law in closed form for $`\rho \ne 1`:
+$`(1 - \rho) \rho^n / (1 - \rho^{N + 1})` on the states $`n \le N`. -/
 theorem mm1nLaw_of_ne_one (hρ : ρ ≠ 1) (h : n ≤ N) :
     mm1nLaw N ρ n = (1 - ρ) * ρ ^ n / (1 - ρ ^ (N + 1)) := by
   rw [mm1nLaw_of_le h, geom_sum_eq hρ, div_div_eq_mul_div,
     show ρ ^ (N + 1) - 1 = -(1 - ρ ^ (N + 1)) by ring,
     show ρ ^ n * (ρ - 1) = -((1 - ρ) * ρ ^ n) by ring, neg_div_neg_eq]
 
-/-- For `ρ = 1` the truncated geometric law is uniform on `{0, …, N}`. -/
+/-- For $`\rho = 1` the truncated geometric law is uniform on $`\{0, \ldots, N\}`. -/
 theorem mm1nLaw_one (h : n ≤ N) : mm1nLaw N 1 n = ((N : ℝ) + 1)⁻¹ := by
   simp [mm1nLaw_of_le h]
 
-/-- The birth–death law with constant birth rate `a` and constant death rate `μ` is the
-truncated geometric law with traffic intensity `a / μ`, for all real rates. -/
+/-- The birth–death law with constant birth rate {lean}`a` and constant death rate {lean}`μ` is the
+truncated geometric law with traffic intensity $`a / \mu`, for all real rates. -/
 theorem birthDeathLaw_const (a μ : ℝ) :
     birthDeathLaw N (fun _ => a) (fun _ => μ) = fun n : Fin (N + 1) => mm1nLaw N (a / μ) n := by
   ext n
   simp only [birthDeathLaw_apply, productWeight_def, prod_const, card_range,
     Fin.sum_univ_eq_sum_range (fun m => (a / μ) ^ m), mm1nLaw_of_le (Nat.lt_succ_iff.1 n.isLt)]
 
-/-- **Stationary law of the M/M/1/N queue.** For an arrival rate `a ≥ 0` and a service rate
-`μ > 0`, a vector on `Fin (N + 1)` is a stationary probability vector of the birth–death
-generator with birth rate `a` and death rate `μ` if and only if it is the truncated geometric law
-with traffic intensity `a / μ`. -/
+/-- *Stationary law of the M/M/1/N queue.* For an arrival rate $`a \ge 0` and a service rate
+$`\mu > 0`, a vector on {lean}`Fin (N + 1)` is a stationary probability vector of the birth–death
+generator with birth rate {lean}`a` and death rate {lean}`μ` if and only if it is the truncated
+geometric law with traffic intensity $`a / \mu`. -/
 theorem stationary_iff_eq_mm1nLaw {a μ : ℝ} (ha : 0 ≤ a) (hμ : 0 < μ) (π : Fin (N + 1) → ℝ) :
     ((∀ i, 0 ≤ π i) ∧ ∑ i, π i = 1 ∧
         π ᵥ* birthDeathGenerator N (fun _ => a) (fun _ => μ) = 0) ↔
       π = fun n : Fin (N + 1) => mm1nLaw N (a / μ) n := by
   rw [stationary_iff_eq_birthDeathLaw (fun _ _ => ha) (fun _ _ _ => hμ), birthDeathLaw_const]
 
-/-- **Mean number in the M/M/1/N system.** For `ρ ≥ 0` with `ρ ≠ 1`,
-`∑_(n ≤ N) n · mm1nLaw N ρ n = ρ / (1 - ρ) - (N + 1) ρ ^ (N + 1) / (1 - ρ ^ (N + 1))`. Both
-hypotheses are needed: at `ρ = 1` the mean is `N / 2`, and at `ρ = -1`, `N = 1` the law is `0`. -/
+/-- *Mean number in the M/M/1/N system.* For $`\rho \ge 0` with $`\rho \ne 1`,
+$`\sum_{n \le N} n \cdot \operatorname{mm1nLaw}(N, \rho, n) = \rho / (1 - \rho) - (N + 1) \rho^{N + 1} / (1 - \rho^{N + 1})`.
+Both hypotheses are needed: at $`\rho = 1` the mean is $`N / 2`, and at $`\rho = -1`, $`N = 1` the
+law is $`0`. -/
 theorem sum_mul_mm1nLaw (hρ : 0 ≤ ρ) (hρ1 : ρ ≠ 1) (N : ℕ) :
     ∑ n ∈ range (N + 1), (n : ℝ) * mm1nLaw N ρ n =
       ρ / (1 - ρ) - (N + 1) * ρ ^ (N + 1) / (1 - ρ ^ (N + 1)) := by
@@ -145,10 +152,10 @@ theorem sum_mul_mm1nLaw (hρ : 0 ≤ ρ) (hρ1 : ρ ≠ 1) (N : ℕ) :
   field_simp
   linear_combination (1 - ρ) * key + ρ * mul_neg_geom_sum ρ (N + 1)
 
-/-- **Infinite waiting room, stable case.** For a success probability `p ≠ 0` and the traffic
-intensity `ρ = 1 - p < 1`, as `N → ∞` the truncated geometric law converges at every state to the
-geometric law of parameter `p`, and its mean converges to the geometric mean `(1 - p) / p`. The
-hypothesis `p ≠ 0` is needed: at `ρ = 1` every mass tends to `0`. -/
+/-- *Infinite waiting room, stable case.* For a success probability $`p \ne 0` and the traffic
+intensity $`\rho = 1 - p < 1`, as $`N \to \infty` the truncated geometric law converges at every
+state to the geometric law of parameter {lean}`p`, and its mean converges to the geometric mean
+$`(1 - p) / p`. The hypothesis $`p \ne 0` is needed: at $`\rho = 1` every mass tends to $`0`. -/
 theorem tendsto_mm1nLaw_geometric (p : I) (hp : p ≠ 0) :
     (∀ n : ℕ, Tendsto (fun N => mm1nLaw N (1 - p) n) atTop
         (𝓝 ((geometricMeasure p).real {n}))) ∧
@@ -180,8 +187,8 @@ theorem tendsto_mm1nLaw_geometric (p : I) (hp : p ≠ 0) :
     rw [show (1 - (p : ℝ)) / (1 - (1 - p)) - 0 / 1 = (1 - p) / p by ring] at hlim
     exact hlim.congr fun N => (sum_mul_mm1nLaw hρ0 hρ1.ne N).symm
 
-/-- For `ρ ≥ 1` and `n ≤ N`, every mass of the truncated geometric law is at most
-`ρ ^ n / (N + 1)`, since every term of the normalizing sum is at least `1`. -/
+/-- For $`\rho \ge 1` and $`n \le N`, every mass of the truncated geometric law is at most
+$`\rho^n / (N + 1)`, since every term of the normalizing sum is at least $`1`. -/
 theorem mm1nLaw_le_pow_div (hρ : 1 ≤ ρ) (N n : ℕ) : mm1nLaw N ρ n ≤ ρ ^ n / ((N : ℝ) + 1) := by
   rcases le_or_gt n N with h | h
   · rw [mm1nLaw_of_le h]
@@ -190,8 +197,8 @@ theorem mm1nLaw_le_pow_div (hρ : 1 ≤ ρ) (N n : ℕ) : mm1nLaw N ρ n ≤ ρ 
   · rw [mm1nLaw_eq_zero_of_lt h]
     positivity
 
-/-- **Infinite waiting room, unstable case.** For `ρ ≥ 1` every mass of the truncated geometric
-law tends to `0` as `N → ∞`. -/
+/-- *Infinite waiting room, unstable case.* For $`\rho \ge 1` every mass of the truncated geometric
+law tends to $`0` as $`N \to \infty`. -/
 theorem tendsto_mm1nLaw_of_one_le (hρ : 1 ≤ ρ) (n : ℕ) :
     Tendsto (fun N => mm1nLaw N ρ n) atTop (𝓝 0) := by
   have hlim : Tendsto (fun N : ℕ => ρ ^ n / ((N : ℝ) + 1)) atTop (𝓝 0) :=
@@ -199,7 +206,7 @@ theorem tendsto_mm1nLaw_of_one_le (hρ : 1 ≤ ρ) (n : ℕ) :
   exact squeeze_zero (fun N => mm1nLaw_nonneg (zero_le_one.trans hρ) N n)
     (fun N => mm1nLaw_le_pow_div hρ N n) hlim
 
-/-- For `ρ = 1` the mean of the truncated geometric law is `N / 2`. -/
+/-- For $`\rho = 1` the mean of the truncated geometric law is $`N / 2`. -/
 theorem sum_mul_mm1nLaw_one (N : ℕ) :
     ∑ n ∈ range (N + 1), (n : ℝ) * mm1nLaw N 1 n = N / 2 := by
   rw [sum_congr rfl fun n hn => by rw [mm1nLaw_one (Nat.lt_succ_iff.1 (mem_range.1 hn))],
@@ -209,8 +216,8 @@ theorem sum_mul_mm1nLaw_one (N : ℕ) :
   field_simp
   linear_combination h'
 
-/-- **Infinite waiting room, unstable case.** For `ρ ≥ 1` the mean of the truncated geometric
-law tends to `+∞` as `N → ∞`. -/
+/-- *Infinite waiting room, unstable case.* For $`\rho \ge 1` the mean of the truncated geometric
+law tends to $`+\infty` as $`N \to \infty`. -/
 theorem tendsto_sum_mul_mm1nLaw_of_one_le (hρ : 1 ≤ ρ) :
     Tendsto (fun N => ∑ n ∈ range (N + 1), (n : ℝ) * mm1nLaw N ρ n) atTop atTop := by
   rcases hρ.eq_or_lt with rfl | hρ
@@ -227,8 +234,8 @@ theorem tendsto_sum_mul_mm1nLaw_of_one_le (hρ : 1 ≤ ρ) :
       nlinarith
     linarith
 
-/-- **Full system, light traffic.** For `0 ≤ ρ ≤ 1` the probability `mm1nLaw N ρ N` that the
-system is full is at most `1 / (N + 1)`. -/
+/-- *Full system, light traffic.* For $`0 \le \rho \le 1` the probability {lean}`mm1nLaw N ρ N` that
+the system is full is at most $`1 / (N + 1)`. -/
 theorem mm1nLaw_self_le (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (N : ℕ) :
     mm1nLaw N ρ N ≤ ((N : ℝ) + 1)⁻¹ := by
   rw [mm1nLaw_of_le le_rfl, div_le_iff₀ (geom_sum_pos hρ0 N.succ_ne_zero), inv_mul_eq_div,
@@ -236,16 +243,16 @@ theorem mm1nLaw_self_le (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) (N : ℕ) :
   simpa [mul_comm] using card_nsmul_le_sum (range (N + 1)) (fun k => ρ ^ k) (ρ ^ N)
     fun k hk => pow_le_pow_of_le_one hρ0 hρ1 (Nat.lt_succ_iff.1 (mem_range.1 hk))
 
-/-- **Full system, light traffic.** For `0 ≤ ρ ≤ 1` the probability that the system is full
-tends to `0` as `N → ∞`. The hypothesis `0 ≤ ρ` is needed: at `ρ = -1` this probability
-alternates between `1` and `0`. -/
+/-- *Full system, light traffic.* For $`0 \le \rho \le 1` the probability that the system is full
+tends to $`0` as $`N \to \infty`. The hypothesis $`0 \le \rho` is needed: at $`\rho = -1` this
+probability alternates between $`1` and $`0`. -/
 theorem tendsto_mm1nLaw_self_of_le_one (hρ0 : 0 ≤ ρ) (hρ1 : ρ ≤ 1) :
     Tendsto (fun N => mm1nLaw N ρ N) atTop (𝓝 0) :=
   squeeze_zero (fun N => mm1nLaw_nonneg hρ0 N N) (mm1nLaw_self_le hρ0 hρ1)
     (tendsto_inv_atTop_zero.comp (tendsto_atTop_add_const_right _ 1 tendsto_natCast_atTop_atTop))
 
-/-- **Full system, heavy traffic.** For `ρ ≥ 1` the probability that the system is full tends to
-`1 - 1 / ρ` as `N → ∞`; at `ρ = 1` the limit is `0`. -/
+/-- *Full system, heavy traffic.* For $`\rho \ge 1` the probability that the system is full tends to
+$`1 - 1 / \rho` as $`N \to \infty`; at $`\rho = 1` the limit is $`0`. -/
 theorem tendsto_mm1nLaw_self_of_one_le (hρ : 1 ≤ ρ) :
     Tendsto (fun N => mm1nLaw N ρ N) atTop (𝓝 (1 - ρ⁻¹)) := by
   rcases hρ.eq_or_lt with rfl | hρ

@@ -8,6 +8,9 @@ module
 public import Mathlib.Probability.Process.PartitionFiltration
 public import TauCeti.MeasureTheory.MeasurableSpace.Finpartition
 import TauCeti.MeasureTheory.MeasurableSpace.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square filtrations from finite measurable partitions
@@ -19,11 +22,11 @@ approximations of measurable kernels.
 
 ## Main results
 
-* `TauCeti.MeasureTheory.countableSquareFiltration` is the filtration by equal-level
+* {forward}`TauCeti.MeasureTheory.countableSquareFiltration` is the filtration by equal-level
   product partitions.
-* `TauCeti.MeasureTheory.iSup_countableSquareFiltration` says that it generates the
+* {forward}`TauCeti.MeasureTheory.iSup_countableSquareFiltration` says that it generates the
   product σ-algebra.
-* `TauCeti.MeasureTheory.countableSquareFiltration_eq_comap` identifies each level with
+* {forward}`TauCeti.MeasureTheory.countableSquareFiltration_eq_comap` identifies each level with
   the information carried by the pair of finite-partition indices.
 -/
 
@@ -37,8 +40,8 @@ namespace TauCeti.MeasureTheory
 
 variable {Ω : Type*} [m : MeasurableSpace Ω] [CountablyGenerated Ω]
 
-/-- The filtration on `Ω × Ω` whose level `n` is the product of the level-`n` canonical finite
-σ-algebra on each coordinate. -/
+/-- The filtration on $`\Omega \times \Omega` whose level $`n` is the product of the level-$`n`
+canonical finite σ-algebra on each coordinate. -/
 def countableSquareFiltration (Ω : Type*) [m : MeasurableSpace Ω]
     [CountablyGenerated Ω] : MeasureTheory.Filtration ℕ (m.prod m) where
   seq n := (countableFiltration Ω n).prod (countableFiltration Ω n)

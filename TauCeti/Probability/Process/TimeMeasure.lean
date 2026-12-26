@@ -12,24 +12,29 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Indicator
 public import TauCeti.MeasureTheory.Function.Lp.ExtendByZero
 public import TauCeti.MeasureTheory.Measure.NNReal
 public import Mathlib.MeasureTheory.Function.L2Space
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lebesgue time measure on a finite nonnegative horizon
 
-`TauCeti.Probability.timeMeasure T` is Lebesgue measure on `(0,T]` in nonnegative real
-time, obtained by pulling back real Lebesgue measure along the coercion to `ℝ`.
-The origin has zero mass. Interval masses, monotonicity in the horizon and restriction to
-shorter horizons are recorded explicitly for time-product measures used in stochastic
-integration; on `(0, t]` (and `(0, t] × Ω`), cutting off at `(s, ∞)` agrees almost everywhere
-with cutting off at `(s, t]` (`indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure`,
-`indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure_prod`). Integrals for time measure are interval
-integrals over `(0,T]` (`TauCeti.Probability.integral_timeMeasure`), and continuous functions lie
-in every `Lᵖ` space of a finite horizon (`Continuous.memLp_timeMeasure`).
-The isometry `timeMeasureExtendLp` extends finite-horizon `Lᵖ` functions by zero to
-longer horizons. Initial-interval indicator classes depend only on their endpoint
-clipped to the horizon; the extension lemmas describe their images. The `L²` inner product of
-the extensions of two representatives of one function is the integral of its square up to the
-shorter horizon (`TauCeti.Probability.inner_timeMeasureExtendLp`).
+{forward_lean}`TauCeti.Probability.timeMeasure T` is Lebesgue measure on $`(0,T]` in nonnegative
+real time, obtained by pulling back real Lebesgue measure along the coercion to $`\mathbb{R}`. The
+origin has zero mass. Interval masses, monotonicity in the horizon and restriction to shorter
+horizons are recorded explicitly for time-product measures used in stochastic integration; on
+$`(0, t]` (and $`(0, t] \times \Omega`), cutting off at $`(s, \infty)` agrees almost everywhere with
+cutting off at $`(s, t]`
+({forward (full := TauCeti.Probability.indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure)}`indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure`,
+{forward (full := TauCeti.Probability.indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure_prod)}`indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure_prod`).
+Integrals for time measure are interval integrals over $`(0,T]`
+({forward}`TauCeti.Probability.integral_timeMeasure`), and continuous functions lie in every $`L^p`
+space of a finite horizon ({forward}`Continuous.memLp_timeMeasure`). The isometry
+{forward (full := TauCeti.Probability.timeMeasureExtendLp)}`timeMeasureExtendLp` extends
+finite-horizon $`L^p` functions by zero to longer horizons. Initial-interval indicator classes
+depend only on their endpoint clipped to the horizon; the extension lemmas describe their images.
+The $`L^2` inner product of the extensions of two representatives of one function is the integral of
+its square up to the shorter horizon ({forward}`TauCeti.Probability.inner_timeMeasureExtendLp`).
 -/
 
 public section
@@ -39,7 +44,7 @@ open scoped NNReal ENNReal InnerProductSpace
 
 namespace TauCeti.Probability
 
-/-- Lebesgue measure on the finite time horizon `(0,T]`, with no atom at time zero. -/
+/-- Lebesgue measure on the finite time horizon $`(0,T]`, with no atom at time zero. -/
 noncomputable def timeMeasure (T : ℝ≥0) : Measure ℝ≥0 :=
   (Measure.comap ((↑) : ℝ≥0 → ℝ) volume).restrict (Ioc 0 T)
 
@@ -48,8 +53,8 @@ theorem timeMeasure_def (T : ℝ≥0) :
     timeMeasure T = (Measure.comap ((↑) : ℝ≥0 → ℝ) volume).restrict (Ioc 0 T) :=
   (rfl)
 
-/-- Finite-horizon Lebesgue time `timeMeasure T` equals `TauCeti.nnvolume` restricted to
-`(0, T]`. -/
+/-- Finite-horizon Lebesgue time {lean}`timeMeasure T` equals {name}`TauCeti.nnvolume` restricted to
+$`(0, T]`. -/
 theorem timeMeasure_eq_nnvolume_restrict (T : ℝ≥0) :
     timeMeasure T = TauCeti.nnvolume.restrict (Ioc 0 T) := by
   rw [timeMeasure_def, TauCeti.nnvolume_def]
@@ -85,7 +90,8 @@ theorem timeMeasure_uIoc (T s t : ℝ≥0) :
       neg_zero, ENNReal.ofReal_zero]
     exact ENNReal.ofReal_eq_zero.mpr (sub_nonpos.mpr (by exact_mod_cast le_of_not_ge hsT))
 
-/-- The real-valued mass of a half-open interval `(s, t]` under `timeMeasure T` when `s ≤ t`. -/
+/-- The real-valued mass of a half-open interval $`(s, t]` under {lean}`timeMeasure T` when
+$`s \le t`. -/
 theorem toReal_timeMeasure_Ioc_of_le (T : ℝ≥0) {s t : ℝ≥0} (hst : s ≤ t) :
     (timeMeasure T (Ioc s t)).toReal = (min t T : ℝ≥0) - (min s T : ℝ≥0) := by
   have hmin : ((min s T : ℝ≥0) : ℝ) ≤ ((min t T : ℝ≥0) : ℝ) :=
@@ -107,7 +113,7 @@ theorem timeMeasure_univ (T : ℝ≥0) : timeMeasure T univ = T := by
       rw [timeMeasure_def, Measure.restrict_apply_univ, Measure.restrict_apply_self]
     _ = T := by simp
 
-/-- Integration against time measure is the interval integral over `(0,T]` of the function
+/-- Integration against time measure is the interval integral over $`(0,T]` of the function
 extended to real time by truncation at zero. -/
 theorem integral_timeMeasure {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] (T : ℝ≥0)
     (g : ℝ≥0 → E) : ∫ s, g s ∂timeMeasure T = ∫ r in (0 : ℝ)..T, g r.toNNReal := by
@@ -143,7 +149,7 @@ theorem ae_mem_Ioc_timeMeasure_prod {Ω : Type*} [MeasurableSpace Ω] (P : Measu
   (Measure.quasiMeasurePreserving_fst (μ := timeMeasure T) (ν := P)).ae
     (ae_mem_Ioc_timeMeasure T)
 
-/-- A continuous function on time lies in every `Lᵖ` space of a finite horizon. -/
+/-- A continuous function on time lies in every $`L^p` space of a finite horizon. -/
 theorem _root_.Continuous.memLp_timeMeasure {E : Type*} [NormedAddCommGroup E] {f : ℝ≥0 → E}
     (hf : Continuous f) (p : ℝ≥0∞) (T : ℝ≥0) : MemLp f p (timeMeasure T) := by
   obtain ⟨C, hC⟩ := (isCompact_Icc (a := (0 : ℝ≥0)) (b := T)).exists_bound_of_continuousOn
@@ -178,17 +184,17 @@ theorem timeMeasure_mono {S T : ℝ≥0} (hST : S ≤ T) : timeMeasure S ≤ tim
   rw [← timeMeasure_restrict_of_le hST]
   exact Measure.restrict_le_self
 
-/-- On the finite horizon `(0, t]`, cutting off at `(s, ∞)` agrees almost everywhere with cutting
-off at `(s, t]`. -/
+/-- On the finite horizon $`(0, t]`, cutting off at $`(s, \infty)` agrees almost everywhere with
+cutting off at $`(s, t]`. -/
 theorem indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure {E : Type*} [Zero E]
     (f : ℝ≥0 → E) (s t : ℝ≥0) :
     (Ioi s).indicator f =ᵐ[timeMeasure t] (Ioc s t).indicator f := by
   filter_upwards [ae_mem_Ioc_timeMeasure t] with u hu
   by_cases hus : s < u <;> simp [hus, hu.2]
 
-/-- On `(0, t] × Ω`, cutting off a process in time at `(s, ∞)` agrees
-`(timeMeasure t).prod P`-almost everywhere with cutting it off at `(s, t]`, for any measure
-`P`. -/
+/-- On $`(0, t] \times \Omega`, cutting off a process in time at $`(s, \infty)` agrees
+{lean}`(timeMeasure t).prod P`-almost everywhere with cutting it off at $`(s, t]`, for any measure
+{lean}`P`. -/
 theorem indicator_Ioi_ae_eq_indicator_Ioc_timeMeasure_prod {Ω E : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} [Zero E]
     (H : ℝ≥0 → Ω → E) (s t : ℝ≥0) :
@@ -218,14 +224,14 @@ variable {𝕜 E : Type*} [NormedRing 𝕜] [NormedAddCommGroup E] [Module 𝕜 
   [IsBoundedSMul 𝕜 E] {p : ℝ≥0∞} [Fact (1 ≤ p)] {S T U : ℝ≥0}
 
 variable (𝕜) in
-/-- Extend a finite-horizon `Lᵖ` function by zero to a longer horizon, isometrically. -/
+/-- Extend a finite-horizon $`L^p` function by zero to a longer horizon, isometrically. -/
 noncomputable def timeMeasureExtendLp (hST : S ≤ T) :
     Lp E p (timeMeasure S) →ₗᵢ[𝕜] Lp E p (timeMeasure T) :=
   extendByZeroLpₗᵢ 𝕜 (Measure.comap ((↑) : ℝ≥0 → ℝ) volume)
     measurableSet_Ioc.nullMeasurableSet (Ioc_subset_Ioc_right hST)
 
-/-- The horizon extension agrees `timeMeasure T`-almost everywhere with `f` on
-`(0,S]`, extended by zero outside that interval. -/
+/-- The horizon extension agrees {lean}`timeMeasure T`-almost everywhere with {lean}`f` on
+$`(0,S]`, extended by zero outside that interval. -/
 theorem coeFn_timeMeasureExtendLp (hST : S ≤ T) (f : Lp E p (timeMeasure S)) :
     ⇑(timeMeasureExtendLp 𝕜 hST f) =ᵐ[timeMeasure T] (Ioc 0 S).indicator ⇑f := by
   exact coeFn_extendByZeroLpₗᵢ 𝕜 measurableSet_Ioc.nullMeasurableSet
@@ -295,8 +301,8 @@ theorem timeMeasureExtendLp_indicatorConstLp_Ioc (hST : S ≤ T) (s t : ℝ≥0)
 
 end ExtendLp
 
-/-- The inner product of the extensions of two square-integrable representatives of `k` to a
-common horizon is the integral of `k²` up to the smaller of their horizons. -/
+/-- The inner product of the extensions of two square-integrable representatives of {lean}`k` to a
+common horizon is the integral of $`k^2` up to the smaller of their horizons. -/
 theorem inner_timeMeasureExtendLp {k : ℝ≥0 → ℝ} {S S' T : ℝ≥0} (hS : S ≤ T)
     (hS' : S' ≤ T) {f : Lp ℝ 2 (timeMeasure S)} {f' : Lp ℝ 2 (timeMeasure S')}
     (hf : f =ᵐ[timeMeasure S] k) (hf' : f' =ᵐ[timeMeasure S'] k) :

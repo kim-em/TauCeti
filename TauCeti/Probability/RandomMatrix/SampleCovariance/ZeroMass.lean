@@ -9,6 +9,8 @@ public import TauCeti.Analysis.Matrix.SampleCovariance.Rank
 public import TauCeti.Probability.Distributions.MarchenkoPastur.Basic
 import Mathlib.MeasureTheory.Measure.Portmanteau
 
+set_option doc.verso true
+
 /-!
 # The zero atom of sample covariance spectra
 
@@ -18,7 +20,7 @@ Portmanteau bound give convergence of the mass at zero, including when it is non
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.
 -/
 

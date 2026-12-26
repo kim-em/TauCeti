@@ -6,51 +6,57 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Process.Array.AldousHoover.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Assembling directed joint Aldous--Hoover codings
 
-A jointly exchangeable directed array uses one cell variable for each *unordered* pair of
+A jointly exchangeable directed array uses one cell variable for each _unordered_ pair of
 vertices.  A conditional cell coder naturally returns both directed entries at once.  This file
 provides the deterministic bridge from that pair-valued coder to the scalar function used by
-`AldousHoover.jointArray`.
+{name (full := TauCeti.Probability.AldousHoover.jointArray)}`AldousHoover.jointArray`.
 
 Independent continuous vertex variables orient each off-diagonal pair: the smaller variable is
 fed to the pair coder first, and reversing the two vertices reads the other component of the same
 output.  The diagonal is supplied separately.  Thus a single scalar function simultaneously
 produces
 
-```text
+```
 X i i = d(U, U_i),
 U_i < U_j  →  (X i j, X j i) = g(U, U_i, U_j, U_{\{i,j\}}),
 U_j < U_i  →  (X j i, X i j) = g(U, U_j, U_i, U_{\{i,j\}}).
 ```
 
-away from the null event `U_i = U_j`.  The characteristic lemmas below are pointwise and keep
+away from the null event $`U_i = U_j`.  The characteristic lemmas below are pointwise and keep
 that exceptional case explicit.  The accompanying almost-everywhere result proves that independent
 continuous vertex marks avoid the exceptional case simultaneously for every pair of vertices.
 
 ## Main definitions
 
-* `TauCeti.Probability.AldousHoover.orientPairCoding` canonically orients a pair-valued coder;
-* `TauCeti.Probability.AldousHoover.assembleJointCoding` adds the diagonal and returns the scalar
-  coding function used by `jointArray`.
+* {forward}`TauCeti.Probability.AldousHoover.orientPairCoding` canonically orients a pair-valued
+  coder;
+* {forward}`TauCeti.Probability.AldousHoover.assembleJointCoding` adds the diagonal and returns the
+  scalar coding function used by
+  {forward_lean (ns := TauCeti.Probability.AldousHoover)}`jointArray`.
 
 ## Main results
 
-* `TauCeti.Probability.AldousHoover.ae_injective_vertexNoise` shows that the vertex coordinates of
-  the canonical joint noise are almost surely pairwise distinct;
-* `TauCeti.Probability.AldousHoover.assembleJointCoding_pair` shows that opposite directed entries
-  read the two components of one oriented pair output.
+* {forward}`TauCeti.Probability.AldousHoover.ae_injective_vertexNoise` shows that the vertex
+  coordinates of the canonical joint noise are almost surely pairwise distinct;
+* {forward}`TauCeti.Probability.AldousHoover.assembleJointCoding_pair` shows that opposite directed
+  entries read the two components of one oriented pair output.
 
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 
-No material is adapted from `cameronfreer/exchangeability`, which treats sequences rather than
-exchangeable arrays.
+No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+sequences rather than exchangeable arrays.
 -/
 
 public section
@@ -132,7 +138,7 @@ theorem measurable_orientPairCoding [MeasurableSpace α] {g : I → I → I → 
       (measurable_fst.comp measurable_snd).prodMk <|
         measurable_snd.comp (measurable_snd.comp measurable_snd))
 
-/-- Assemble the scalar function used by `jointArray` from a diagonal coder and a pair-valued
+/-- Assemble the scalar function used by {name}`jointArray` from a diagonal coder and a pair-valued
 off-diagonal coder.  Equality of the two vertex marks identifies the diagonal. -/
 def assembleJointCoding (d : I → I → α) (g : I → I → I → I → α × α)
     (q : I × I × I × I) : α :=
@@ -170,8 +176,9 @@ theorem measurable_assembleJointCoding [MeasurableSpace α] {d : I → I → α}
       (measurable_fst.comp measurable_snd))
   · exact measurable_fst.comp (measurable_orientPairCoding hg)
 
-/-- For distinct vertex-noise coordinates, a `jointArray` built from `assembleJointCoding` reads
-one oriented pair output at the two opposite directed positions. -/
+/-- For distinct vertex-noise coordinates, a {name}`jointArray` built from
+{name}`assembleJointCoding` reads one oriented pair output at the two opposite directed positions.
+-/
 theorem jointArray_assembleJointCoding_pair (d : I → I → α)
     (g : I → I → I → I → α × α) (u : NoiseIndex Unit (Sym2 ℕ) → I) {i j : ℕ}
     (hij : u (.vertex () i) ≠ u (.vertex () j)) :

@@ -10,22 +10,25 @@ public import TauCeti.Probability.Renewal.LocalBound
 public import TauCeti.Probability.Renewal.Equation
 import Mathlib.Analysis.SumIntegralComparisons
 
+set_option doc.verso true
+
 /-!
 # Uniform truncation of monotone renewal forcing
 
 For nonnegative, nonincreasing, integrable forcing on the half-line, the part of the renewal
-convolution where the age is at least `N` tends to zero uniformly in time. This permits
+convolution where the age is at least $`N` tends to zero uniformly in time. This permits
 compact-support truncation before approximating the forcing by step functions. The estimate
 uses the local renewal bound and the integral test, not a renewal limit theorem.
 
-For a forcing function `h : ℝ≥0 → ℝ`, Lebesgue integrability on the half-line is expressed as
-`IntegrableOn (fun x : ℝ => h x.toNNReal) (Ioi 0)`. Its value at zero is retained: the renewal
-measure includes the artificial arrival at zero and may also have genuine zero-gap clusters.
-No finite-mean or nonlattice assumption is needed.
+For a forcing function $`h : \mathbb{R}\ge0 \to \mathbb{R}`, Lebesgue integrability on the half-line
+is expressed as
+{lean}`fun h : NNReal → ℝ => MeasureTheory.IntegrableOn (fun x : ℝ => h x.toNNReal) (Set.Ioi 0)`.
+Its value at zero is retained: the renewal measure includes the artificial arrival at zero and may
+also have genuine zero-gap clusters. No finite-mean or nonlattice assumption is needed.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI, the monotone-forcing approximation in renewal theory.
 -/
 

@@ -10,16 +10,19 @@ public import TauCeti.LinearAlgebra.Matrix.Cartan.RootForm
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Symmetrizable
 
 import TauCeti.Algebra.Group.AddChar.Bilinear
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Cartan bicharacter on multidegrees
 
-The symmetrized Cartan form exponentiates to the bicharacter for the braided tensor square
-of Lusztig's half. Its values on simple degrees recover the scalars used for the skew derivatives.
-Any bicharacter with the Cartan braiding on simple degrees is, for `q ≠ 0`, the scalar
-`q^⟨μ, κ(ν)⟩` by which `K_(κ(ν))` conjugates elements of degree `μ`
-(`TauCeti.bicharacter_eq_zpow_pairing`). See G. Lusztig, *Introduction to Quantum Groups*,
-§§1.1–1.2.
+The symmetrized Cartan form exponentiates to the bicharacter for the braided tensor square of
+Lusztig's half. Its values on simple degrees recover the scalars used for the skew derivatives. Any
+bicharacter with the Cartan braiding on simple degrees is, for $`q \ne 0`, the scalar
+$`q^{\langle \mu, \kappa(\nu) \rangle}` by which $`K_{\kappa(\nu)}` conjugates elements of degree
+$`\mu` ({forward}`TauCeti.bicharacter_eq_zpow_pairing`). See G. Lusztig, _Introduction to Quantum
+Groups_, §§1.1–1.2.
 -/
 
 public section
@@ -33,7 +36,7 @@ local notation "castDegree" => Finsupp.mapRange.addMonoidHom (Nat.castAddMonoidH
 local notation "B" => A.symmetrizedMatrix.finsuppBilinForm
 
 /-- The bicharacter on positive multidegrees given by the symmetrized Cartan form: the
-bicharacter `AddChar.zpowBichar` of the form on the casts of the degrees to `I →₀ ℤ`. -/
+bicharacter {name}`AddChar.zpowBichar` of the form on the casts of the degrees to {lean}`I →₀ ℤ`. -/
 noncomputable def cartanBicharacter : AddChar (I →₀ ℕ) (AddChar (I →₀ ℕ) R) :=
   AddChar.zpowBichar
     (((LinearMap.toAddMonoidHom'.comp (LinearMap.toAddMonoidHom B)).comp castDegree).compl₂
@@ -71,7 +74,8 @@ section ConjugationScalar
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- On simple multiples, `q^⟨l αⱼ, κ(k αᵢ)⟩ = χ(i, j)^(k l)`. -/
+/-- On simple multiples, $`q^{\langle l \alpha_j, \kappa(k \alpha_i) \rangle} = \chi(i, j)^{k l}`.
+-/
 private theorem zpow_pairing_single_single (i j : ι) (k l : ℕ) :
     q ^ D.pairing (Finsupp.linearCombination ℤ D.root (castDegree (Finsupp.single j l)))
       (D.degreeTorus (Finsupp.single i k)) = cartanBraiding D q i j ^ (k * l) := by
@@ -79,8 +83,9 @@ private theorem zpow_pairing_single_single (i j : ι) (k l : ℕ) :
   simp [cartanBraiding_apply, D.pairing_root_simpleTorus, ← zpow_natCast, ← zpow_mul]
   ring_nf
 
-/-- **The Cartan bicharacter as a conjugation scalar.** For `q ≠ 0`, a bicharacter on positive
-degrees with the Cartan braiding on simple degrees has value `q^⟨μ, κ(ν)⟩` at `(ν, μ)`. -/
+/-- *The Cartan bicharacter as a conjugation scalar.* For $`q \ne 0`, a bicharacter on positive
+degrees with the Cartan braiding on simple degrees has value $`q^{\langle \mu, \kappa(\nu) \rangle}`
+at $`(\nu, \mu)`. -/
 theorem bicharacter_eq_zpow_pairing (hq : q ≠ 0)
     (ψ : AddChar (ι →₀ ℕ) (AddChar (ι →₀ ℕ) K))
     (hψ : ∀ i j, ψ (Finsupp.single i 1) (Finsupp.single j 1) = cartanBraiding D q i j)

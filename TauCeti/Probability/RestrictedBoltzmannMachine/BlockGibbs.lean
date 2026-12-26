@@ -10,60 +10,64 @@ public import Mathlib.Probability.Kernel.Invariance
 public import TauCeti.Probability.RestrictedBoltzmannMachine.Laws
 
 import TauCeti.Probability.Kernel.Invariance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted Boltzmann machines: block Gibbs sampling
 
 Block Gibbs sampling for a restricted Boltzmann machine resamples a whole layer at once from its
-conditional law given the other layer. On pairs of configurations this gives two kernels: the
-hidden update keeps the visible configuration `v` and draws a new hidden configuration from
-`hiddenKernel θ v`, and the visible update keeps `h` and draws a new visible configuration from
-`visibleKernel θ h`. Both satisfy detailed balance for the joint law: by the disintegration
-`p(v, h) = p(v) p(h | v)`, the flux `p(v, h) p(h' | v)` from `(v, h)` to `(v, h')` is
-`p(v) p(h | v) p(h' | v)`, which is symmetric in `h` and `h'`, and pairs with different visible
-configurations exchange no mass. Hence both updates, and the alternating update that applies the
-hidden update first, leave the joint law invariant.
+conditional law given the other layer. On pairs of configurations this gives two kernels: the hidden
+update keeps the visible configuration $`v` and draws a new hidden configuration from
+$`\operatorname{hiddenKernel}(\theta, v)`, and the visible update keeps $`h` and draws a new visible
+configuration from $`\operatorname{visibleKernel}(\theta, h)`. Both satisfy detailed balance for the
+joint law: by the disintegration $`p(v, h) = p(v)\, p(h \mid v)`, the flux $`p(v, h)\, p(h' \mid v)`
+from $`(v, h)` to $`(v, h')` is $`p(v)\, p(h \mid v)\, p(h' \mid v)`, which is symmetric in $`h` and
+$`h'`, and pairs with different visible configurations exchange no mass. Hence both updates, and the
+alternating update that applies the hidden update first, leave the joint law invariant.
 
-One round of alternating block Gibbs sampling, read on the visible layer alone, is the visible
-chain `visibleKernel θ ∘ₖ hiddenKernel θ`, with `Q(v, v') = ∑ h, p(h | v) p(v' | h)`. It satisfies
-detailed balance for the visible law, since `p(v) Q(v, v') = ∑ h, p(h) p(v | h) p(v' | h)` is
-symmetric in `v` and `v'`, and all its transition probabilities are positive.
+One round of alternating block Gibbs sampling, read on the visible layer alone, is the visible chain
+$`\operatorname{visibleKernel}(\theta) \circ \operatorname{hiddenKernel}(\theta)`, with
+$`Q(v, v') = \sum_h p(h \mid v)\, p(v' \mid h)`. It satisfies detailed balance for the visible law,
+since $`p(v)\, Q(v, v') = \sum_h p(h)\, p(v \mid h)\, p(v' \mid h)` is symmetric in $`v` and $`v'`,
+and all its transition probabilities are positive.
 
 ## Main definitions
 
-* `TauCeti.RestrictedBoltzmannMachine.hiddenUpdate`,
-  `TauCeti.RestrictedBoltzmannMachine.visibleUpdate`: the two block updates, as Markov kernels on
-  pairs of configurations.
-* `TauCeti.RestrictedBoltzmannMachine.visibleChain`: the visible chain of alternating block Gibbs
-  sampling.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.hiddenUpdate`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.visibleUpdate`: the two block updates, as Markov
+  kernels on pairs of configurations.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.visibleChain`: the visible chain of alternating block
+  Gibbs sampling.
 
 ## Main results
 
-* `TauCeti.RestrictedBoltzmannMachine.isReversible_hiddenUpdate`,
-  `TauCeti.RestrictedBoltzmannMachine.isReversible_visibleUpdate`: the block updates are
+* {forward}`TauCeti.RestrictedBoltzmannMachine.isReversible_hiddenUpdate`,
+  {forward}`TauCeti.RestrictedBoltzmannMachine.isReversible_visibleUpdate`: the block updates are
   reversible for the joint law.
-* `TauCeti.RestrictedBoltzmannMachine.invariant_visibleUpdate_comp_hiddenUpdate`: the
+* {forward}`TauCeti.RestrictedBoltzmannMachine.invariant_visibleUpdate_comp_hiddenUpdate`: the
   alternating update leaves the joint law invariant.
-* `TauCeti.RestrictedBoltzmannMachine.not_isReversible_visibleUpdate_comp_hiddenUpdate`: the
-  alternating update is not reversible for the joint law as soon as some weight is nonzero.
-* `TauCeti.RestrictedBoltzmannMachine.isReversible_visibleUpdate_comp_hiddenUpdate_iff`: it is
-  reversible exactly when all weights vanish.
-* `visibleUpdate_comp_hiddenUpdate_eq_const_of_forall_weight_eq_zero`, in the namespace
-  `TauCeti.RestrictedBoltzmannMachine`: with all weights zero it draws every new pair from the
-  joint law.
-* `TauCeti.RestrictedBoltzmannMachine.fst_visibleUpdate_comp_hiddenUpdate`: read on the visible
-  layer, the alternating update is the visible chain.
-* `TauCeti.RestrictedBoltzmannMachine.isReversible_visibleChain`: the visible chain is reversible
-  for the visible law.
-* `TauCeti.RestrictedBoltzmannMachine.visibleChain_singleton_pos`: every transition probability
-  of the visible chain is positive.
-* `TauCeti.RestrictedBoltzmannMachine.visibleChain_eq_const_of_forall_weight_eq_zero`: with all
-  weights zero the visible chain draws every new visible configuration from the visible law.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.not_isReversible_visibleUpdate_comp_hiddenUpdate`:
+  the alternating update is not reversible for the joint law as soon as some weight is nonzero.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.isReversible_visibleUpdate_comp_hiddenUpdate_iff`: it
+  is reversible exactly when all weights vanish.
+* {forward (full := TauCeti.RestrictedBoltzmannMachine.visibleUpdate_comp_hiddenUpdate_eq_const_of_forall_weight_eq_zero)}`visibleUpdate_comp_hiddenUpdate_eq_const_of_forall_weight_eq_zero`,
+  in the namespace TauCeti.RestrictedBoltzmannMachine: with all weights zero it draws every new pair
+  from the joint law.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.fst_visibleUpdate_comp_hiddenUpdate`: read on the
+  visible layer, the alternating update is the visible chain.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.isReversible_visibleChain`: the visible chain is
+  reversible for the visible law.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.visibleChain_singleton_pos`: every transition
+  probability of the visible chain is positive.
+* {forward}`TauCeti.RestrictedBoltzmannMachine.visibleChain_eq_const_of_forall_weight_eq_zero`: with
+  all weights zero the visible chain draws every new visible configuration from the visible law.
 
 ## References
 
-* A. Fischer and C. Igel, *Training restricted Boltzmann machines: an introduction*, Pattern
-  Recognition **47** (2014), 25–39, §4, the paragraph after eq. (19), where block Gibbs sampling
+* A. Fischer and C. Igel, _Training restricted Boltzmann machines: an introduction_, Pattern
+  Recognition *47* (2014), 25–39, §4, the paragraph after eq. (19), where block Gibbs sampling
   is described.
 -/
 
@@ -79,14 +83,14 @@ variable {ι κ : Type*} [Fintype ι] [Fintype κ]
 
 /-! ### The two block updates -/
 
-/-- The block update of the hidden layer: from the pair `(v, h)`, keep `v` and draw a new hidden
-configuration from `hiddenKernel θ v`. -/
+/-- The block update of the hidden layer: from the pair $`(v, h)`, keep $`v` and draw a new hidden
+configuration from $`\operatorname{hiddenKernel}(\theta, v)`. -/
 def hiddenUpdate (θ : Params ι κ) :
     Kernel ((ι → Bool) × (κ → Bool)) ((ι → Bool) × (κ → Bool)) :=
   Kernel.deterministic Prod.fst measurable_fst ×ₖ Kernel.prodMkRight (κ → Bool) (hiddenKernel θ)
 
-/-- The block update of the visible layer: from the pair `(v, h)`, keep `h` and draw a new
-visible configuration from `visibleKernel θ h`. -/
+/-- The block update of the visible layer: from the pair $`(v, h)`, keep $`h` and draw a new
+visible configuration from $`\operatorname{visibleKernel}(\theta, h)`. -/
 def visibleUpdate (θ : Params ι κ) :
     Kernel ((ι → Bool) × (κ → Bool)) ((ι → Bool) × (κ → Bool)) :=
   Kernel.prodMkLeft (ι → Bool) (visibleKernel θ) ×ₖ Kernel.deterministic Prod.snd measurable_snd
@@ -111,35 +115,37 @@ instance (θ : Params ι κ) : IsMarkovKernel (visibleUpdate θ) := by
   rw [visibleUpdate_def]
   infer_instance
 
-/-- From `(v, h)`, the hidden update has law `δ_v ⊗ hiddenKernel θ v`. -/
+/-- From $`(v, h)`, the hidden update has law
+$`\delta_v \otimes \operatorname{hiddenKernel}(\theta, v)`. -/
 theorem hiddenUpdate_apply (θ : Params ι κ) (p : (ι → Bool) × (κ → Bool)) :
     hiddenUpdate θ p = (Measure.dirac p.1).prod (hiddenKernel θ p.1) := by
   rw [hiddenUpdate_def, Kernel.prod_apply, Kernel.deterministic_apply, Kernel.prodMkRight_apply]
 
-/-- From `(v, h)`, the visible update has law `visibleKernel θ h ⊗ δ_h`. -/
+/-- From $`(v, h)`, the visible update has law
+$`\operatorname{visibleKernel}(\theta, h) \otimes \delta_h`. -/
 theorem visibleUpdate_apply (θ : Params ι κ) (p : (ι → Bool) × (κ → Bool)) :
     visibleUpdate θ p = (visibleKernel θ p.2).prod (Measure.dirac p.2) := by
   rw [visibleUpdate_def, Kernel.prod_apply, Kernel.deterministic_apply, Kernel.prodMkLeft_apply]
 
-/-- The hidden update moves `(v, h)` to `(v', h')` with probability `p(h' | v)` if `v' = v`, and
-`0` otherwise. -/
+/-- The hidden update moves $`(v, h)` to $`(v', h')` with probability $`p(h' \mid v)` if $`v' = v`,
+and $`0` otherwise. -/
 theorem hiddenUpdate_singleton (θ : Params ι κ) (v v' : ι → Bool) (h h' : κ → Bool) :
     hiddenUpdate θ (v, h) {(v', h')} = if v' = v then hiddenKernel θ v {h'} else 0 := by
   rw [hiddenUpdate_apply, ← Set.singleton_prod_singleton, Measure.prod_prod,
     Measure.dirac_apply' _ (measurableSet_singleton v')]
   by_cases hv : v' = v <;> simp [hv]
 
-/-- The visible update moves `(v, h)` to `(v', h')` with probability `p(v' | h)` if `h' = h`, and
-`0` otherwise. -/
+/-- The visible update moves $`(v, h)` to $`(v', h')` with probability $`p(v' \mid h)` if $`h' = h`,
+and $`0` otherwise. -/
 theorem visibleUpdate_singleton (θ : Params ι κ) (v v' : ι → Bool) (h h' : κ → Bool) :
     visibleUpdate θ (v, h) {(v', h')} = if h' = h then visibleKernel θ h {v'} else 0 := by
   rw [visibleUpdate_apply, ← Set.singleton_prod_singleton, Measure.prod_prod,
     Measure.dirac_apply' _ (measurableSet_singleton h')]
   by_cases hh : h' = h <;> simp [hh]
 
-/-- **The hidden block update is reversible for the joint law**: the flux
-`p(v, h) p(h' | v) = p(v) p(h | v) p(h' | v)` is symmetric in `h` and `h'`, and pairs with
-different visible configurations exchange no mass. -/
+/-- *The hidden block update is reversible for the joint law*: the flux
+$`p(v, h)\, p(h' \mid v) = p(v)\, p(h \mid v)\, p(h' \mid v)` is symmetric in $`h` and $`h'`, and
+pairs with different visible configurations exchange no mass. -/
 theorem isReversible_hiddenUpdate (θ : Params ι κ) :
     (hiddenUpdate θ).IsReversible (jointLaw θ) := by
   refine Kernel.isReversible_iff_singleton.2 fun ⟨v, h⟩ ⟨v', h'⟩ ↦ ?_
@@ -150,9 +156,9 @@ theorem isReversible_hiddenUpdate (θ : Params ι κ) :
     ring
   · simp [hv, Ne.symm hv]
 
-/-- **The visible block update is reversible for the joint law**: the flux
-`p(v, h) p(v' | h) = p(h) p(v | h) p(v' | h)` is symmetric in `v` and `v'`, and pairs with
-different hidden configurations exchange no mass. -/
+/-- *The visible block update is reversible for the joint law*: the flux
+$`p(v, h)\, p(v' \mid h) = p(h)\, p(v \mid h)\, p(v' \mid h)` is symmetric in $`v` and $`v'`, and
+pairs with different hidden configurations exchange no mass. -/
 theorem isReversible_visibleUpdate (θ : Params ι κ) :
     (visibleUpdate θ).IsReversible (jointLaw θ) := by
   refine Kernel.isReversible_iff_singleton.2 fun ⟨v, h⟩ ⟨v', h'⟩ ↦ ?_
@@ -169,8 +175,8 @@ theorem invariant_visibleUpdate_comp_hiddenUpdate (θ : Params ι κ) :
     (visibleUpdate θ ∘ₖ hiddenUpdate θ).Invariant (jointLaw θ) :=
   (isReversible_visibleUpdate θ).invariant.comp (isReversible_hiddenUpdate θ).invariant
 
-/-- A kernel run after the hidden update from `(v, h)` averages its value at `(v, h')` over `h'`
-drawn from `hiddenKernel θ v`. -/
+/-- A kernel run after the hidden update from $`(v, h)` averages its value at $`(v, h')` over $`h'`
+drawn from {lean}`hiddenKernel θ v`. -/
 theorem comp_hiddenUpdate_apply {γ : Type*} [MeasurableSpace γ]
     (η : Kernel ((ι → Bool) × (κ → Bool)) γ) (θ : Params ι κ) (v : ι → Bool) (h : κ → Bool)
     {s : Set γ} (hs : MeasurableSet s) :
@@ -178,8 +184,9 @@ theorem comp_hiddenUpdate_apply {γ : Type*} [MeasurableSpace γ]
   rw [Kernel.comp_apply' _ _ _ hs, hiddenUpdate_apply, Measure.dirac_prod,
     lintegral_map (Kernel.measurable_coe _ hs) measurable_prodMk_left]
 
-/-- The alternating update moves `(v, h)` to `(v', h')` with probability `p(h' | v) p(v' | h')`:
-it first draws `h'` given `v`, then `v'` given `h'`. -/
+/-- The alternating update moves $`(v, h)` to $`(v', h')` with probability
+$`p(h' \mid v)\, p(v' \mid h')`: it first draws {lean}`h'` given {lean}`v`, then {lean}`v'` given
+{lean}`h'`. -/
 theorem visibleUpdate_comp_hiddenUpdate_singleton (θ : Params ι κ) (v v' : ι → Bool)
     (h h' : κ → Bool) :
     (visibleUpdate θ ∘ₖ hiddenUpdate θ) (v, h) {(v', h')} =
@@ -188,10 +195,11 @@ theorem visibleUpdate_comp_hiddenUpdate_singleton (θ : Params ι κ) (v v' : ι
   rw [comp_hiddenUpdate_apply _ _ _ _ (measurableSet_singleton _), lintegral_fintype]
   simp [visibleUpdate_singleton, mul_comm]
 
-/-- **The alternating update is not reversible as soon as some weight is nonzero.** Detailed
-balance between `(v, h₀)` and `(v, h₁)`, where `h₀` is the all-off hidden configuration and `h₁`
-switches on unit `i` alone, would force `p(v | h₁) = p(v | h₀)` for every `v`, so that the visible
-fields `visibleField θ h₁ j = b j + W i j` and `visibleField θ h₀ j = b j` agree. -/
+/-- *The alternating update is not reversible as soon as some weight is nonzero.* Detailed balance
+between $`(v, h_0)` and $`(v, h_1)`, where $`h_0` is the all-off hidden configuration and $`h_1`
+switches on unit {lean}`i` alone, would force $`p(v | h_1) = p(v | h_0)` for every $`v`, so that the
+visible fields $`\operatorname{visibleField}(\theta, h_1, j) = b(j) + W(i, j)` and
+$`\operatorname{visibleField}(\theta, h_0, j) = b(j)` agree. -/
 theorem not_isReversible_visibleUpdate_comp_hiddenUpdate {θ : Params ι κ} {i : κ} {j : ι}
     (hW : θ (Sum.inl (i, j)) ≠ 0) :
     ¬(visibleUpdate θ ∘ₖ hiddenUpdate θ).IsReversible (jointLaw θ) := by
@@ -227,10 +235,11 @@ theorem not_isReversible_visibleUpdate_comp_hiddenUpdate {θ : Params ι κ} {i 
 
 /-! ### The visible chain -/
 
-/-- The visible chain of alternating block Gibbs sampling: from the visible configuration `v`,
-draw a hidden configuration from `hiddenKernel θ v`, then a new visible configuration from
-`visibleKernel θ` at it. Its transition probabilities are
-`Q(v, v') = ∑ h, p(h | v) p(v' | h)` (`TauCeti.RestrictedBoltzmannMachine.visibleChain_singleton`).
+/-- The visible chain of alternating block Gibbs sampling: from the visible configuration $`v`, draw
+a hidden configuration from $`\operatorname{hiddenKernel}(\theta, v)`, then a new visible
+configuration from {lean}`visibleKernel θ` at it. Its transition probabilities are
+$`Q(v, v') = \sum_h p(h \mid v)\, p(v' \mid h)`
+({forward}`TauCeti.RestrictedBoltzmannMachine.visibleChain_singleton`).
 -/
 def visibleChain (θ : Params ι κ) : Kernel (ι → Bool) (ι → Bool) :=
   visibleKernel θ ∘ₖ hiddenKernel θ
@@ -242,15 +251,16 @@ instance (θ : Params ι κ) : IsMarkovKernel (visibleChain θ) := by
   rw [visibleChain_def]
   infer_instance
 
-/-- The transition probabilities of the visible chain: `Q(v, v') = ∑ h, p(h | v) p(v' | h)`. -/
+/-- The transition probabilities of the visible chain:
+$`Q(v, v') = \sum_h p(h \mid v)\, p(v' \mid h)`. -/
 theorem visibleChain_singleton [DecidableEq κ] (θ : Params ι κ) (v v' : ι → Bool) :
     visibleChain θ v {v'} = ∑ h, hiddenKernel θ v {h} * visibleKernel θ h {v'} := by
   rw [visibleChain_def, Kernel.comp_apply' _ _ _ (measurableSet_singleton v'), lintegral_fintype]
   simp_rw [mul_comm]
 
 /-- One round of alternating block Gibbs sampling, read on the visible layer, is the visible
-chain: from `(v, h)`, the visible configuration after the alternating update has law
-`visibleChain θ v`. -/
+chain: from $`(v, h)`, the visible configuration after the alternating update has law
+{lean}`visibleChain θ` at $`v`. -/
 theorem fst_visibleUpdate_comp_hiddenUpdate (θ : Params ι κ) :
     (visibleUpdate θ ∘ₖ hiddenUpdate θ).fst = Kernel.prodMkRight (κ → Bool) (visibleChain θ) := by
   -- Read on the visible layer, the visible update from `(v, h')` draws from `visibleKernel θ h'`.
@@ -272,8 +282,8 @@ theorem visibleChain_singleton_pos (θ : Params ι κ) (v v' : ι → Bool) :
     (Finset.single_le_sum (f := fun h ↦ hiddenKernel θ v {h} * visibleKernel θ h {v'})
       (fun _ _ ↦ zero_le) (Finset.mem_univ _))
 
-/-- **The visible chain is reversible for the visible law**: the flux
-`p(v) Q(v, v') = ∑ h, p(h) p(v | h) p(v' | h)` is symmetric in `v` and `v'`. -/
+/-- *The visible chain is reversible for the visible law*: the flux
+$`p(v)\, Q(v, v') = \sum_h p(h)\, p(v \mid h)\, p(v' \mid h)` is symmetric in $`v` and $`v'`. -/
 theorem isReversible_visibleChain (θ : Params ι κ) :
     (visibleChain θ).IsReversible (visibleLaw θ) := by
   classical
@@ -300,7 +310,7 @@ theorem visibleUpdate_comp_hiddenUpdate_eq_const_of_forall_weight_eq_zero {θ : 
     jointLaw_singleton_eq_mul_visibleKernel, hiddenKernel_eq_const_of_forall_weight_eq_zero hθ,
     visibleKernel_eq_const_of_forall_weight_eq_zero hθ, Kernel.const_apply, Kernel.const_apply]
 
-/-- **The alternating update is reversible exactly when all weights vanish**: it satisfies
+/-- *The alternating update is reversible exactly when all weights vanish*: it satisfies
 detailed balance for the joint law if and only if every weight is zero. -/
 theorem isReversible_visibleUpdate_comp_hiddenUpdate_iff {θ : Params ι κ} :
     (visibleUpdate θ ∘ₖ hiddenUpdate θ).IsReversible (jointLaw θ) ↔

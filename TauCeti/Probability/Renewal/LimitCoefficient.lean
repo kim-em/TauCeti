@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.Renewal.Equation
 public import TauCeti.Probability.Renewal.LocalBound
 
+set_option doc.verso true
+
 /-!
 # Constant local renewal limits
 
@@ -25,7 +27,7 @@ at the observation time and treats zero increments without discarding their clus
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI, identification of the constant in renewal limits.
 -/
 
@@ -78,10 +80,10 @@ private theorem eq_inv_mean_of_tendsto_backwardWindow
       exact tendsto_nhds_unique hdom tendsto_const_nhds
     exact ENNReal.eq_inv_of_mul_eq_one_left hone
 
-/-- If `F {0} < 1`, `t n → ∞`, and `U((t n - u, t n]) → c * u` for every `u`, then
-`c` is the inverse extended mean `(∫⁻ u, u ∂F)⁻¹`. The statement applies along subsequences
-and needs neither a nonlattice nor a finite-mean assumption. In particular `c = 0` for
-infinite mean. -/
+/-- If {lean}`F {0} < 1`, $`t n \to \infty`, and $`U((t(n) - u, t(n)]) \to c \cdot u` for every
+$`u`, then {lean}`c` is the inverse extended mean {lean}`(∫⁻ u, u ∂F)⁻¹`. The statement applies
+along subsequences and needs neither a nonlattice nor a finite-mean assumption. In particular
+$`c = 0` for infinite mean. -/
 theorem eq_inv_mean_of_tendsto_renewalMeasure_Ioc
     (hF : F {0} < 1) {t : ℕ → ℝ≥0} (ht : Tendsto t atTop atTop) {c : ℝ≥0∞}
     (hlim : ∀ u : ℝ≥0, Tendsto

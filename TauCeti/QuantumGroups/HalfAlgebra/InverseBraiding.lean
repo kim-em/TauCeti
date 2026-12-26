@@ -12,22 +12,25 @@ import TauCeti.Algebra.Star.Free
 import TauCeti.Data.List.OfFn
 import TauCeti.LinearAlgebra.FreeAlgebra
 import TauCeti.QuantumGroups.HalfAlgebra.WordPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverting the braiding on Lusztig's half
 
-For a matrix `χ` of units in the coefficient ring, reversing the second word in Lusztig's
-pairing and inverting `χ` changes the pairing by a unit depending only on the first word.
-In the word formula, reversing the target positions interchanges inversions and noninversions,
-so the factor relating the two forms is the product of `χ` over the increasing pairs of positions
-of the first word. For symmetric `χ`, the forms have the same radical. Thus the halves for the two
-braidings have a canonical algebra equivalence carrying each generator to itself. It preserves
-the multidegree, so it is also a homomorphism of graded algebras (`TauCeti.halfEquivInvGraded`).
-This allows both braidings to be used on the same quotient in the pairing of the positive and
-negative halves.
+For a matrix $`\chi` of units in the coefficient ring, reversing the second word in Lusztig's
+pairing and inverting $`\chi` changes the pairing by a unit depending only on the first word. In the
+word formula, reversing the target positions interchanges inversions and noninversions, so the
+factor relating the two forms is the product of $`\chi` over the increasing pairs of positions of
+the first word. For symmetric $`\chi`, the forms have the same radical. Thus the halves for the two
+braidings have a canonical algebra equivalence carrying each generator to itself. It preserves the
+multidegree, so it is also a homomorphism of graded algebras
+({forward}`TauCeti.halfEquivInvGraded`). This allows both braidings to be used on the same quotient
+in the pairing of the positive and negative halves.
 
-The form is that of G. Lusztig, *Introduction to Quantum Groups*, §1.2. The comparison uses
-the permutation formula `TauCeti.freePairing_prod_ofFn_prod_ofFn`.
+The form is that of G. Lusztig, _Introduction to Quantum Groups_, §1.2. The comparison uses
+the permutation formula {name}`TauCeti.freePairing_prod_ofFn_prod_ofFn`.
 -/
 
 public section
@@ -121,7 +124,7 @@ theorem halfRadical_inv (hχ : ∀ i j, χ i j = χ j i) :
     (fun i j => congrArg Inv.inv (hχ i j))
 
 /-- The radical of Lusztig's form is unchanged when a symmetric braiding is replaced by its
-pointwise inverse, given as a second matrix `χ'` with `χ' i j * χ i j = 1`. -/
+pointwise inverse, given as a second matrix {lean}`χ'` with $`\chi'(i, j) \cdot \chi(i, j) = 1`. -/
 theorem halfRadical_eq_of_mul_eq_one {χ χ' : I → I → R} (hχ : ∀ i j, χ i j = χ j i)
     (hinv : ∀ i j, χ' i j * χ i j = 1) : halfRadical χ' = halfRadical χ :=
   halfRadical_inv (fun i j => ⟨χ i j, χ' i j, by rw [mul_comm, hinv], hinv i j⟩)
@@ -132,8 +135,8 @@ end Semiring
 variable {K I : Type*} [CommRing K] [DecidableEq I] {χ χ' : I → I → K}
   (hχ : ∀ i j, χ i j = χ j i) (hχ' : ∀ i j, χ' i j = χ' j i) (hinv : ∀ i j, χ' i j * χ i j = 1)
 
-/-- The canonical equivalence between the halves for a symmetric braiding `χ` and its pointwise
-inverse `χ'`, acting as the identity on free-algebra representatives. -/
+/-- The canonical equivalence between the halves for a symmetric braiding {lean}`χ` and its
+pointwise inverse {lean}`χ'`, acting as the identity on free-algebra representatives. -/
 def halfEquivInv : Half χ hχ ≃ₐ[K] Half χ' hχ' :=
   Ideal.quotientEquivAlgOfEq K <| Ideal.ext fun x => by
     simp only [mem_halfIdeal, halfRadical_eq_of_mul_eq_one hχ hinv]
@@ -163,7 +166,7 @@ theorem halfEquivInv_symm_generator (i : I) :
     (halfEquivInv hχ hχ' hinv).symm (halfGenerator χ' hχ' i) = halfGenerator χ hχ i := by
   simpa only [halfMk_ι] using halfEquivInv_symm_halfMk hχ hχ' hinv (ι K i)
 
-/-- The comparison of the halves for `χ` and its inverse preserves the multidegree. -/
+/-- The comparison of the halves for {lean}`χ` and its inverse preserves the multidegree. -/
 theorem halfEquivInv_mem_halfGradedPiece {ν : I →₀ ℕ} {x : Half χ hχ}
     (hx : x ∈ halfGradedPiece χ hχ ν) : halfEquivInv hχ hχ' hinv x ∈ halfGradedPiece χ' hχ' ν := by
   obtain ⟨a, ha, rfl⟩ := (mem_halfGradedPiece_iff _ _).mp hx
@@ -176,12 +179,13 @@ theorem halfEquivInv_symm_mem_halfGradedPiece {ν : I →₀ ℕ} {x : Half χ' 
   obtain ⟨a, ha, rfl⟩ := (mem_halfGradedPiece_iff _ _).mp hx
   exact (mem_halfGradedPiece_iff _ _).mpr ⟨a, ha, (halfEquivInv_symm_halfMk hχ hχ' hinv a).symm⟩
 
-/-- The comparison of the halves for `χ` and its inverse, as a homomorphism of graded algebras. -/
+/-- The comparison of the halves for {lean}`χ` and its inverse, as a homomorphism of graded
+algebras. -/
 def halfEquivInvGraded : halfGradedPiece χ hχ →ₐᵍ[K] halfGradedPiece χ' hχ' where
   toAlgHom := (halfEquivInv hχ hχ' hinv).toAlgHom
   map_mem := halfEquivInv_mem_halfGradedPiece hχ hχ' hinv
 
-/-- The graded comparison of the halves is the comparison `halfEquivInv`. -/
+/-- The graded comparison of the halves is the comparison {name}`halfEquivInv`. -/
 @[simp]
 theorem halfEquivInvGraded_apply (x : Half χ hχ) :
     halfEquivInvGraded hχ hχ' hinv x = halfEquivInv hχ hχ' hinv x := (rfl)

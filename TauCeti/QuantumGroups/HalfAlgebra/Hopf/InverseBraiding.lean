@@ -8,23 +8,25 @@ module
 public import TauCeti.Algebra.Group.AddChar.Nat
 public import TauCeti.QuantumGroups.HalfAlgebra.Hopf
 
+set_option doc.verso true
+
 /-!
 # The braided coproducts for inverse braidings
 
-For a symmetric braiding `χ` with pointwise inverse `χ'`, the half algebras for `χ` and `χ'` are
-the same quotient of the free algebra (`TauCeti.halfEquivInv`). The map
-`a ⊗ b ↦ ψ(|a|, |b|)⁻¹ b ⊗ a` is an algebra map `τ` from the tensor square braided by a
-bicharacter `ψ` with values `χ` to the square braided by a bicharacter `ψ'` with values `χ'`.
-When both halves are projective over the coefficient ring, as over a field, each carries its own
-braided coproduct, `r` into the first square and `r'` into the second, and `r' = τ ∘ r`. This is
-how the positive and negative halves of the quantized enveloping algebra, braided by `χ` and its
-inverse, are compared in Lusztig's pairing.
+For a symmetric braiding $`\chi` with pointwise inverse $`\chi'`, the half algebras for $`\chi` and
+$`\chi'` are the same quotient of the free algebra ({name}`TauCeti.halfEquivInv`). The map
+$`a \otimes b \mapsto \psi(|a|, |b|)^{-1} b \otimes a` is an algebra map $`\tau` from the tensor
+square braided by a bicharacter $`\psi` with values $`\chi` to the square braided by a bicharacter
+$`\psi'` with values $`\chi'`. When both halves are projective over the coefficient ring, as over a
+field, each carries its own braided coproduct, $`r` into the first square and $`r'` into the second,
+and $`r' = \tau \circ r`. This is how the positive and negative halves of the quantized enveloping
+algebra, braided by $`\chi` and its inverse, are compared in Lusztig's pairing.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
   1993, §1.2.
-* K. McGerty, *Hall algebras and quantum Frobenius*, Duke Math. J. 154 (2010), §2.
+* K. McGerty, _Hall algebras and quantum Frobenius_, Duke Math. J. 154 (2010), §2.
 -/
 
 public section
@@ -49,17 +51,19 @@ variable (ψ ψ' : AddChar (I →₀ ℕ) (AddChar (I →₀ ℕ) R))
 variable (hψ : ∀ i j, ψ (Finsupp.single i 1) (Finsupp.single j 1) = χ i j)
 variable (hψ' : ∀ i j, ψ' (Finsupp.single i 1) (Finsupp.single j 1) = χ' i j)
 
-/-- **The braiding between the inverse braided squares.** The algebra map
-`a ⊗ b ↦ ψ(|a|, |b|)⁻¹ e(b) ⊗ e(a)` from the square braided by `ψ` to the square braided by `ψ'`,
-where `e` is the comparison of the halves. It is the comparison of the halves in each factor
-(`BraidedTensorProduct.map`) followed by the braided swap (`BraidedTensorProduct.comm`). -/
+/-- *The braiding between the inverse braided squares.* The algebra map
+$`a \otimes b \mapsto \psi(|a|, |b|)^{-1} e(b) \otimes e(a)` from the square braided by {lean}`ψ` to
+the square braided by {lean}`ψ'`, where $`e` is the comparison of the halves. It is the comparison
+of the halves in each factor ({name}`BraidedTensorProduct.map`) followed by the braided swap
+({name}`BraidedTensorProduct.comm`). -/
 def halfBraidedFlip :
     BraidedTensorProduct R ℋ ℋ ψ →ₐ[R] BraidedTensorProduct R ℋ' ℋ' ψ' :=
   (comm ℋ' ℋ' fun i j =>
       AddChar.apply_swap_mul_apply_eq_one_of_mul_eq_one hχ hinv hψ hψ' i j).comp
     (map ψ (halfEquivInvGraded hχ hχ' hinv) (halfEquivInvGraded hχ hχ' hinv))
 
-/-- The braiding sends a pure tensor `a ⊗ b` to `(1 ⊗ e a)(e b ⊗ 1)` in the other square. -/
+/-- The braiding sends a pure tensor $`a \otimes b` to $`(1 \otimes e a)(e b \otimes 1)` in the
+other square. -/
 @[simp]
 theorem halfBraidedFlip_tmul (a b : Half χ hχ) :
     halfBraidedFlip hχ hχ' hinv ψ ψ' hψ hψ' (tmul ℋ ℋ ψ a b) =
@@ -67,8 +71,9 @@ theorem halfBraidedFlip_tmul (a b : Half χ hχ) :
   rw [← tmul_one_mul_one_tmul, map_mul]
   simp [halfBraidedFlip]
 
-/-- On homogeneous pure tensors, the braiding is `a ⊗ b ↦ ψ(|a|, |b|)⁻¹ b ⊗ a`, written with the
-inverse bicharacter `ψ'`. -/
+/-- On homogeneous pure tensors, the braiding is
+$`a \otimes b \mapsto \psi(|a|, |b|)^{-1} b \otimes a`, written with the inverse bicharacter
+{lean}`ψ'`. -/
 theorem halfBraidedFlip_tmul_of_mem {m n : I →₀ ℕ} {a : Half χ hχ} (ha : a ∈ ℋ m)
     {b : Half χ hχ} (hb : b ∈ ℋ n) :
     halfBraidedFlip hχ hχ' hinv ψ ψ' hψ hψ' (tmul ℋ ℋ ψ a b) =
@@ -80,8 +85,8 @@ theorem halfBraidedFlip_tmul_of_mem {m n : I →₀ ℕ} {a : Half χ hχ} (ha :
 
 variable [Module.Projective R (Half χ hχ)] [Module.Projective R (Half χ' hχ')]
 
-/-- **The coproduct for the inverse braiding is the braided flip of the coproduct.** Under the
-comparison of the halves, `r'(x) = τ(r(x))`. -/
+/-- *The coproduct for the inverse braiding is the braided flip of the coproduct.* Under the
+comparison of the halves, $`r'(x) = \tau(r(x))`. -/
 theorem halfComul_halfEquivInv (x : Half χ hχ) :
     halfComul χ' hχ' ψ' hψ' (e x) =
       halfBraidedFlip hχ hχ' hinv ψ ψ' hψ hψ' (halfComul χ hχ ψ hψ x) := by

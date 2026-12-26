@@ -12,76 +12,91 @@ import TauCeti.MeasureTheory.Function.TendstoInDistribution
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 import TauCeti.Probability.Moments.Variance
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The renewal central limit theorem
 
-Let `T 0, T 1, …` be independent, identically distributed nonnegative waiting times on a
-probability space `(Ω, P)` whose common law has finite second moment and strictly positive variance
-`σ² = Var[T 0; P] ≠ 0` (in Mathlib, `Var[X; P]` vanishes outside `L²`, so `Var[T 0; P] ≠ 0` encodes
-both `MemLp (T 0) 2 P` and `0 < σ²`). Then the increments are not almost surely zero, their
-extended mean `∫⁻ ω, (T 0 ω : ℝ≥0∞) ∂P` is finite and strictly positive, and its real value agrees
-with the Bochner expectation `μ = P[fun ω ↦ (T 0 ω : ℝ)] > 0`.
+Let $`T 0, T 1, \ldots` be independent, identically distributed nonnegative waiting times on a
+probability space $`(\Omega, P)` whose common law has finite second moment and strictly positive
+variance $`\sigma^2 = \operatorname{Var}[T(0); P] \ne 0` (in Mathlib, $`\operatorname{Var}[X; P]`
+vanishes outside $`L^2`, so $`\operatorname{Var}[T(0); P] \ne 0` encodes both $`T(0) \in L^2(P)` and
+$`0 < \sigma^2`). Then the increments are not almost surely zero, their extended mean
+$`\int^{-} T(0, \omega) \, \partial P(\omega)` is finite and strictly positive, and its real value
+agrees with the Bochner expectation $`\mu = P[\omega \mapsto T(0, \omega)] > 0`.
 
-Writing `N_t = renewalCountNat T t` for the natural-valued renewal count at time `t : ℝ≥0`, this
-file proves that as `t → ∞`,
+Writing $`N_t = \operatorname{renewalCountNat}(T, t)` for the natural-valued renewal count at time
+$`t : \mathbb{R}\ge0`, this file proves that as $`t \to \infty`,
 
-```text
+```
 ((N_t : ℝ) - t / μ) / (σ * √(t / μ ^ 3))  ⟶  𝒩(0, 1)
 ```
 
-in distribution (`MeasureTheory.TendstoInDistribution`).
+in distribution ({name}`MeasureTheory.TendstoInDistribution`).
 
 ## Proof outline
 
-Following Feller's inversion argument, fix `x : ℝ` and set
+Following Feller's inversion argument, fix $`x : \mathbb{R}` and set
 
-```text
+```
 u(t) = t / μ + x * σ * √(t / μ ^ 3),     m(t) = ⌊u(t)⌋₊ + 1.
 ```
 
-1. **Pathwise inversion** (`renewalCountNat_sub_div_le_iff`): on a nonexplosive path, once `t > 0`
-   and `u(t) ≥ 0`, the count inequality `((N_t : ℝ) - t / μ) / (σ * √(t / μ ^ 3)) ≤ x` is
-   equivalent to `N_t < m(t)`, hence by `le_renewalCountNat_iff` to `t < arrival T (m(t))`, which
-   after centering by `m(t) * μ` and scaling by `σ * √(m(t))` becomes
-   `-(arrival T (m(t)) - m(t) * μ) / (σ * √(m(t))) < (m(t) * μ - t) / (σ * √(m(t)))`.
-2. **Rounding asymptotics** (`tendsto_natFloor_add_one_div_add_mul_sqrt_atTop`,
-   `tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop`): as `t → ∞`, `m(t) → ∞`,
-   `m(t) / (t / μ) → 1`, and the rounding remainder `m(t) - u(t) ∈ (0, 1]` becomes negligible when
-   divided by `√(m(t))`, so the threshold `(m(t) * μ - t) / (σ * √(m(t)))` converges to `x`.
-3. **Comparison with the scalar i.i.d. central limit theorem**: applying Mathlib's
-   `ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum` to the standardized negated
-   increments `-(T k - μ) / σ` and sandwiching the threshold via
-   `MeasureTheory.tendsto_cdf_of_eventually_ae_le_iff_lt` and continuity of the standard Gaussian
-   cumulative distribution function yields pointwise CDF convergence
-   (`tendsto_cdf_renewalCountNat_sub_div`), from which weak convergence follows by
-   `MeasureTheory.TendstoInDistribution.of_tendsto_cdf`.
+1. *Pathwise inversion*
+   ({forward (full := TauCeti.Probability.renewalCountNat_sub_div_le_iff)}`renewalCountNat_sub_div_le_iff`):
+   on a nonexplosive path, once $`t > 0` and $`u(t) \ge 0`, the count inequality
+   $`((N_t : \mathbb{R}) - t / \mu) / (\sigma \cdot \sqrt{t / \mu^3}) \le x` is equivalent to
+   $`N_t < m(t)`, hence by
+   {name (full := TauCeti.Probability.le_renewalCountNat_iff)}`le_renewalCountNat_iff` to
+   $`t < \operatorname{arrival}(T, m(t))`, which after centering by $`m(t) \cdot \mu` and scaling by
+   $`\sigma \cdot \sqrt{m(t)}` becomes
+   $`-(\operatorname{arrival}(T, m(t)) - m(t) \cdot \mu) / (\sigma \cdot \sqrt{m(t)}) < (m(t) \cdot \mu - t) / (\sigma \cdot \sqrt{m(t)})`.
+2. *Rounding asymptotics*
+   ({forward (full := TauCeti.Probability.tendsto_natFloor_add_one_div_add_mul_sqrt_atTop)}`tendsto_natFloor_add_one_div_add_mul_sqrt_atTop`,
+   {forward (full := TauCeti.Probability.tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop)}`tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop`):
+   as $`t \to \infty`, $`m(t) \to \infty`, $`m(t) / (t / \mu) \to 1`, and the rounding remainder
+   $`m(t) - u(t) \in (0, 1]` becomes negligible when divided by $`\sqrt{m(t)}`, so the threshold
+   $`(m(t) \cdot \mu - t) / (\sigma \cdot \sqrt{m(t)})` converges to $`x`.
+3. *Comparison with the scalar i.i.d. central limit theorem*: applying Mathlib's
+   {name}`ProbabilityTheory.tendstoInDistribution_inv_sqrt_mul_sum` to the standardized negated
+   increments $`-(T k - \mu) / \sigma` and sandwiching the threshold via
+   {name}`MeasureTheory.tendsto_cdf_of_eventually_ae_le_iff_lt` and continuity of the standard
+   Gaussian cumulative distribution function yields pointwise CDF convergence
+   ({forward (full := TauCeti.Probability.tendsto_cdf_renewalCountNat_sub_div)}`tendsto_cdf_renewalCountNat_sub_div`),
+   from which weak convergence follows by
+   {name}`MeasureTheory.TendstoInDistribution.of_tendsto_cdf`.
 
-Both the `ℝ≥0` real-time limit (with both `P[T 0]` and `(∫⁻ T 0 ∂P).toReal` formulations) and the
-`ℝ` real-time limit are provided; precomposing with
-`MeasureTheory.TendstoInDistribution.comp_tendsto` specializes them along any time family `t_i → ∞`
-(in particular any sequence `t_n → ∞`). Zero waiting times are permitted.
+Both the $`\mathbb{R}\ge0` real-time limit (with both $`P[T(0)]` and
+$`\operatorname{toReal}(\int^{-} T(0) \, \partial P)` formulations) and the $`\mathbb{R}` real-time
+limit are provided; precomposing with {name}`MeasureTheory.TendstoInDistribution.comp_tendsto`
+specializes them along any time family $`t_i \to \infty` (in particular any sequence
+$`t_n \to \infty`). Zero waiting times are permitted.
 
 ## Main statements
 
-* `TauCeti.Probability.renewalCountNat_sub_div_le_iff` — pathwise inversion of the standardized
-  count sublevel event into a standardized arrival-time event.
-* `TauCeti.Probability.tendsto_natFloor_add_one_div_add_mul_sqrt_atTop`,
-  `TauCeti.Probability.tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop` — divergence of the
-  arrival index `m(s) = ⌊s / μ + x * σ * √(s / μ ^ 3)⌋₊ + 1` and convergence of the threshold
-  `(m(s) * μ - s) / (σ * √(m(s)))` to `x`.
-* `TauCeti.Probability.tendsto_cdf_renewalCountNat_sub_div` — pointwise convergence of the CDFs of
-  the standardized renewal counts to `cdf (gaussianReal 0 1)`.
-* `TauCeti.Probability.tendstoInDistribution_renewalCountNat_sub_div` — **the renewal central limit
-  theorem** along `atTop : Filter ℝ≥0`, together with its extended-mean form
-  `tendstoInDistribution_renewalCountNat_sub_div_toReal_lintegral` and its real-axis form
-  `tendstoInDistribution_renewalCountNat_toNNReal_sub_div`.
+* {forward}`TauCeti.Probability.renewalCountNat_sub_div_le_iff` — pathwise inversion of the
+  standardized count sublevel event into a standardized arrival-time event.
+* {forward}`TauCeti.Probability.tendsto_natFloor_add_one_div_add_mul_sqrt_atTop`,
+  {forward}`TauCeti.Probability.tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop` — divergence of the
+  arrival index $`m(s) = \lfloor s / \mu + x \cdot \sigma \cdot \sqrt{s / \mu^3}\rfloor_+ + 1` and
+  convergence of the threshold $`(m(s) \cdot \mu - s) / (\sigma \cdot \sqrt{m(s)})` to $`x`.
+* {forward}`TauCeti.Probability.tendsto_cdf_renewalCountNat_sub_div` — pointwise convergence of the
+  CDFs of the standardized renewal counts to
+  $`\operatorname{cdf}(\operatorname{gaussianReal}(0, 1))`.
+* {forward}`TauCeti.Probability.tendstoInDistribution_renewalCountNat_sub_div` — *the renewal
+  central limit theorem* along {lean}`(Filter.atTop : Filter NNReal)`,
+  together with its extended-mean form
+  {forward (full := TauCeti.Probability.tendstoInDistribution_renewalCountNat_sub_div_toReal_lintegral)}`tendstoInDistribution_renewalCountNat_sub_div_toReal_lintegral`
+  and its real-axis form
+  {forward (full := TauCeti.Probability.tendstoInDistribution_renewalCountNat_toNNReal_sub_div)}`tendstoInDistribution_renewalCountNat_toNNReal_sub_div`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI, §5, Theorem 5.
-* Vincent Tassion, *Applied Stochastic Processes*, lecture notes, ETH Zürich, 2025, Chapter 5.
+* Vincent Tassion, _Applied Stochastic Processes_, lecture notes, ETH Zürich, 2025, Chapter 5.
 -/
 
 public section
@@ -97,10 +112,11 @@ namespace TauCeti.Probability
 
 section InversionAndRounding
 
-/-- **Pathwise inversion for the standardized renewal count.** On a nonexplosive path, once `t > 0`
-and `u = t / μ + x * σ * √(t / μ ^ 3) ≥ 0`, the standardized count at time `t` is at most `x` if
-and only if the standardized negated `m`-th arrival time (with `m = ⌊u⌋₊ + 1`) lies strictly below
-the rounded threshold `(m * μ - t) / (σ * √m)`. -/
+/-- *Pathwise inversion for the standardized renewal count.* On a nonexplosive path, once $`t > 0`
+and $`u = t / \mu + x \cdot \sigma \cdot \sqrt{t / \mu^3} \ge 0`, the standardized count at time
+{lean}`t` is at most {lean}`x` if and only if the standardized negated $`m`-th arrival time (with
+$`m = \lfloor u\rfloor_+ + 1`) lies strictly below the rounded threshold
+$`(m \cdot \mu - t) / (\sigma \cdot \sqrt{m})`. -/
 theorem renewalCountNat_sub_div_le_iff {Ω : Type*} {T : ℕ → Ω → ℝ≥0} {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) {μ σ : ℝ} (hμ : 0 < μ) (hσ : 0 < σ)
     (x : ℝ) {t : ℝ≥0} (ht : 0 < t) (hu : 0 ≤ (t : ℝ) / μ + x * σ * √((t : ℝ) / μ ^ 3)) :
@@ -144,8 +160,9 @@ private lemma tendsto_target_atTop {μ σ : ℝ} (hμ : 0 < μ) (x : ℝ) :
   rw [sqrt_div_cube_eq hμ hs, mul_add, Real.mul_self_sqrt (div_nonneg hs hμ.le)]
   ring
 
-/-- The integer arrival index `⌊s / μ + x * σ * √(s / μ ^ 3)⌋₊ + 1` in the renewal inversion tends
-to infinity as `s → ∞`. -/
+/-- The integer arrival index
+$`\lfloor s / \mu + x \cdot \sigma \cdot \sqrt{s / \mu^3}\rfloor_+ + 1` in the renewal inversion
+tends to infinity as $`s \to \infty`. -/
 theorem tendsto_natFloor_add_one_div_add_mul_sqrt_atTop {μ σ : ℝ} (hμ : 0 < μ) (x : ℝ) :
     Tendsto (fun s : ℝ ↦ ⌊s / μ + x * σ * √(s / μ ^ 3)⌋₊ + 1) atTop atTop := by
   rw [← tendsto_natCast_atTop_iff (R := ℝ)]
@@ -199,9 +216,11 @@ private lemma tendsto_sqrt_div_sqrt_index_one {μ σ : ℝ} (hμ : 0 < μ) (x : 
   filter_upwards [eventually_gt_atTop (0 : ℝ)] with s hs
   rw [inv_div, Real.sqrt_div (div_pos hs hμ).le]
 
-/-- **Rounding estimate for the renewal central limit theorem.** For `μ > 0`, `σ > 0`, and `x : ℝ`,
-setting `m(s) = ⌊s / μ + x * σ * √(s / μ ^ 3)⌋₊ + 1`, the standardized threshold
-`(m(s) * μ - s) / (σ * √(m(s)))` converges to `x` as `s → ∞`. -/
+/-- *Rounding estimate for the renewal central limit theorem.* For $`\mu > 0`, $`\sigma > 0`, and
+$`x : \mathbb{R}`, setting
+$`m(s) = \lfloor s / \mu + x \cdot \sigma \cdot \sqrt{s / \mu^3}\rfloor_+ + 1`, the standardized
+threshold $`(m(s) \cdot \mu - s) / (\sigma \cdot \sqrt{m(s)})` converges to {lean}`x` as
+$`s \to \infty`. -/
 theorem tendsto_natFloor_add_one_mul_sub_div_sqrt_atTop {μ σ : ℝ} (hμ : 0 < μ) (hσ : 0 < σ)
     (x : ℝ) :
     Tendsto (fun s : ℝ ↦
@@ -306,9 +325,10 @@ private theorem tendstoInDistribution_neg_arrival_sub_div
   ring
 
 omit [IsProbabilityMeasure P] in
-/-- **Pointwise CDF convergence in the renewal central limit theorem.** For i.i.d. nonnegative
+/-- *Pointwise CDF convergence in the renewal central limit theorem.* For i.i.d. nonnegative
 increments with nonzero variance, the cumulative distribution function of the standardized renewal
-count at `x` converges to `cdf (gaussianReal 0 1) x` as `t → ∞` in `ℝ≥0`. -/
+count at {lean}`x` converges to {lean}`cdf (gaussianReal 0 1) x` as $`t \to \infty` in
+$`\mathbb{R}\ge0`. -/
 theorem tendsto_cdf_renewalCountNat_sub_div
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
     (hvar : Var[fun ω ↦ (T 0 ω : ℝ); P] ≠ 0) (x : ℝ) :
@@ -360,12 +380,14 @@ theorem tendsto_cdf_renewalCountNat_sub_div
   filter_upwards [hnonexp] with ω hω
   exact renewalCountNat_sub_div_le_iff hω hμ hσ x ht hu0
 
-/-- **The renewal central limit theorem.** Let `T 0, T 1, …` be independent, identically distributed
-nonnegative waiting times with nonzero variance `σ² = Var[T 0; P]` and expectation `μ = P[T 0]`. As
-`t → ∞` in `ℝ≥0`, the standardized renewal count `((N_t : ℝ) - t / μ) / (σ * √(t / μ ^ 3))`
-converges in distribution to any standard normal random variable `Z`. Precomposing with
-`MeasureTheory.TendstoInDistribution.comp_tendsto` gives convergence along any time family (in
-particular any sequence) tending to `atTop`. -/
+/-- *The renewal central limit theorem.* Let $`T 0, T 1, \ldots` be independent, identically
+distributed nonnegative waiting times with nonzero variance
+$`\sigma^2 = `{lean}`Var[fun ω ↦ (T 0 ω : ℝ); P]` and expectation $`\mu = P[T 0]`. As
+$`t \to \infty` in $`\mathbb{R}\ge0`, the standardized renewal count
+$`((N_t : \mathbb{R}) - t / \mu) / (\sigma \cdot \sqrt{t / \mu^3})` converges in distribution to any
+standard normal random variable {lean}`Z`. Precomposing with
+{name}`MeasureTheory.TendstoInDistribution.comp_tendsto` gives convergence along any time family (in
+particular any sequence) tending to {name}`atTop`. -/
 theorem tendstoInDistribution_renewalCountNat_sub_div
     (hZ : HasLaw Z (gaussianReal 0 1) P')
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
@@ -383,9 +405,9 @@ theorem tendstoInDistribution_renewalCountNat_sub_div
   rw [hZ.map_eq]
   exact tendsto_cdf_renewalCountNat_sub_div hindep hid hvar x
 
-/-- **The renewal central limit theorem (extended-mean formulation).** Same limit as
-`tendstoInDistribution_renewalCountNat_sub_div`, written in terms of the extended mean
-`(∫⁻ ω, (T 0 ω : ℝ≥0∞) ∂P).toReal` of the waiting-time distribution. -/
+/-- *The renewal central limit theorem (extended-mean formulation).* Same limit as
+{name}`tendstoInDistribution_renewalCountNat_sub_div`, written in terms of the extended mean
+{lean}`(∫⁻ ω, (T 0 ω : ℝ≥0∞) ∂P).toReal` of the waiting-time distribution. -/
 theorem tendstoInDistribution_renewalCountNat_sub_div_toReal_lintegral
     (hZ : HasLaw Z (gaussianReal 0 1) P')
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)
@@ -399,8 +421,10 @@ theorem tendstoInDistribution_renewalCountNat_sub_div_toReal_lintegral
   rw [TauCeti.MeasureTheory.toReal_lintegral_coe_eq_integral (hid 0).aemeasurable_fst]
   exact tendstoInDistribution_renewalCountNat_sub_div hZ hindep hid hvar
 
-/-- **The renewal central limit theorem on the real time axis.** As `t → ∞` in `ℝ`, the
-standardized renewal count at `t.toNNReal` converges in distribution to a standard normal law. -/
+/-- *The renewal central limit theorem on the real time axis.* As $`t \to \infty` in $`\mathbb{R}`,
+the standardized renewal count at {name}`Real.toNNReal` of $`t` converges in distribution to a
+standard normal law.
+-/
 theorem tendstoInDistribution_renewalCountNat_toNNReal_sub_div
     (hZ : HasLaw Z (gaussianReal 0 1) P')
     (hindep : iIndepFun T P) (hid : ∀ n, IdentDistrib (T n) (T 0) P P)

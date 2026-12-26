@@ -10,6 +10,9 @@ public import TauCeti.Probability.RandomMatrix.Compressible
 import TauCeti.Analysis.Matrix.EuclideanLin
 import TauCeti.Probability.Moments.SubGaussian.AntiConcentration
 import TauCeti.Probability.RandomMatrix.SmallBall
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Random subspaces are incompressible and have no arithmetic structure
@@ -27,32 +30,32 @@ span of the other columns. The proof applies invertibility on compressible vecto
 transposed matrix, whose kernel is the orthogonal complement of the column span.
 
 If in addition the entries of each column are identically distributed, these unit normals have an
-exponentially large least common denominator `TauCeti.leastCommonDenominator`: for constants
-`c, C > 0` depending only on the variance proxy, outside an event of outer probability at most
-`C exp (-c N)`, every unit normal `x` in the `N`-dimensional column space has
-`LCD_{c √N, c}(x) ≥ c √N exp (c N / d)`, where `d = N - (n - 1)` bounds the codimension of the
-span of the other `n - 1` columns from below
-(`exists_measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator_lt_le`). Through the
-small-ball inequality for the least common denominator, this controls the distance from a
-column to the span of the others, the key step of the lower bound for the least singular value of
+exponentially large least common denominator {name}`TauCeti.leastCommonDenominator`: for constants
+$`c, C > 0` depending only on the variance proxy, outside an event of outer probability at most
+$`C \exp(-c N)`, every unit normal $`x` in the $`N`-dimensional column space has
+$`\operatorname{LCD}_{c \sqrt{N}, c}(x) \ge c \sqrt{N} \exp(c N / d)`, where $`d = N - (n - 1)`
+bounds the codimension of the span of the other $`n - 1` columns from below
+({forward (full := TauCeti.Probability.exists_measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator_lt_le)}`exists_measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator_lt_le`).
+Through the small-ball inequality for the least common denominator, this controls the distance from
+a column to the span of the others, the key step of the lower bound for the least singular value of
 a square random matrix.
 
-The proof splits the unit vectors of small LCD into compressible vectors and the dyadic level
-sets `D ≤ LCD < 2 D` of incompressible ones. A matrix with independent rows maps a fixed vector of
-a level set close to `0` only with probability exponentially small in the number of rows; a net of
-the level set with about `(C D / √N)^N` points, an operator-norm bound and a union bound over the
-net and the levels conclude.
+The proof splits the unit vectors of small LCD into compressible vectors and the dyadic level sets
+$`D \le \operatorname{LCD} < 2 D` of incompressible ones. A matrix with independent rows maps a
+fixed vector of a level set close to $`0` only with probability exponentially small in the number of
+rows; a net of the level set with about $`(C D / \sqrt{N})^N` points, an operator-norm bound and a
+union bound over the net and the levels conclude.
 
 ## References
 
 * M. Rudelson and R. Vershynin, *The Littlewood–Offord problem and invertibility of random
   matrices*, Advances in Mathematics 218 (2008), Lemma 3.6 and §5 (Theorem 5.3).
-* M. Rudelson and R. Vershynin, *The smallest singular value of a random rectangular matrix*,
+* M. Rudelson and R. Vershynin, _The smallest singular value of a random rectangular matrix_,
   Communications on Pure and Applied Mathematics 62 (2009); Lemma 4.4, Theorem 4.3 and
   Lemmas 4.6–4.8 of the preprint arXiv:0802.3956v4. Theorem 4.3 is stated there for
   identically distributed entries of unit variance and a codimension below a small multiple of
-  `N`; here the entries of each column share a law, the variance is at least `1`, and the
-  codimension bound only needs `N ≤ 2 (n - 1)`.
+  $`N`; here the entries of each column share a law, the variance is at least $`1`, and the
+  codimension bound only needs $`N \le 2 (n - 1)`.
 -/
 
 public section
@@ -67,7 +70,7 @@ namespace TauCeti.Probability
 /-- For a real random matrix with independent, uniformly sub-Gaussian entries of second moments
 at least one and at least half as many columns as rows, the outer probability that some
 compressible unit vector is orthogonal to every column is exponentially small in the number of
-columns. The constants depend only on the common variance proxy `K`. -/
+columns. The constants depend only on the common variance proxy {lean}`K`. -/
 theorem exists_measureReal_exists_mem_orthogonal_span_isCompressibleVector_le (K : ℝ≥0) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∃ ρ : ℝ≥0, 0 < ρ ∧ ρ ≤ 1 / 4 ∧ ∃ a : ℝ, 0 < a ∧
       ∀ {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n]
@@ -107,7 +110,7 @@ theorem exists_measureReal_exists_mem_orthogonal_span_isCompressibleVector_le (K
 at least one, whose columns other than a fixed one number at least half its rows, the outer
 probability that some compressible unit vector is orthogonal to every column other than the
 fixed one is exponentially small in the number of columns. A matrix with a single column needs
-no bound on its rows. The constants depend only on the common variance proxy `K`. -/
+no bound on its rows. The constants depend only on the common variance proxy {lean}`K`. -/
 theorem exists_measureReal_exists_mem_orthogonal_span_ne_isCompressibleVector_le (K : ℝ≥0) :
     ∃ δ : ℝ, 0 < δ ∧ δ ≤ 1 ∧ ∃ ρ : ℝ≥0, 0 < ρ ∧ ρ ≤ 1 / 4 ∧ ∃ a : ℝ, 0 < a ∧
       ∀ {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n]
@@ -160,9 +163,9 @@ open Metric Real
 open scoped ENNReal Matrix.Norms.L2Operator
 
 /-- The union bound over a net of one level set of the LCD: the probability that a matrix of
-operator norm at most `M` annihilates a unit vector whose LCD lies in `[D, 2 D)` is at most the
-cardinality bound of a `4α/D`-net of the level set times the single-vector small-ball bound at
-radius `t`, provided `M (4α/D) < t √(card ι)`. -/
+operator norm at most {lean}`M` annihilates a unit vector whose LCD lies in $`[D, 2 D)` is at most
+the cardinality bound of a $`4\alpha/D`-net of the level set times the single-vector small-ball
+bound at radius {lean}`t`, provided $`M (4\alpha/D) < t \sqrt{\operatorname{card} \iota}`. -/
 private theorem measureReal_exists_leastCommonDenominator_mem_Ico_toEuclideanLin_eq_zero_le
     {Ω ι m : Type*} [MeasurableSpace Ω] [Fintype ι] [Fintype m] [DecidableEq m]
     {P : Measure Ω} {B : Ω → Matrix ι m ℝ}
@@ -215,10 +218,11 @@ private theorem measureReal_exists_leastCommonDenominator_mem_Ico_toEuclideanLin
     _ = N.card * q ^ Fintype.card ι := by simp
     _ ≤ _ := mul_le_mul_of_nonneg_right hcard (by positivity)
 
-/-- The constants of the structure theorem, for the compressibility constants `δ` and `ρ`, the
-anti-concentration level `b` and the operator-norm level `M`: `η` from the union bound over the
-level sets, `μ` from the approximation by nets, and `c₁` from the exponential threshold. The
-lemmas below take this bundle instead of threading the inequalities one by one. -/
+/-- The constants of the structure theorem, for the compressibility constants {lean}`δ` and
+{lean}`ρ`, the anti-concentration level {lean}`b` and the operator-norm level {lean}`M`: {lean}`η`
+from the union bound over the level sets, {lean}`μ` from the approximation by nets, and {lean}`c₁`
+from the exponential threshold. The lemmas below take this bundle instead of threading the
+inequalities one by one. -/
 private structure IsLCDConstants (δ ρ b M η μ c₁ : ℝ) : Prop where
   δ_pos : 0 < δ
   ρ_pos : 0 < ρ
@@ -234,14 +238,15 @@ private structure IsLCDConstants (δ ρ b M η μ c₁ : ℝ) : Prop where
   c₁_le_one : c₁ ≤ 1
   M_mul_μ_le : 9 * M * μ ≤ η
 
-/-- The factor `K₁ = 16 π / (ρ √b)` of the single-vector bound is positive. -/
+/-- The factor $`K_1 = 16 \pi / (\rho \sqrt{b})` of the single-vector bound is positive. -/
 private theorem IsLCDConstants.K₁_pos {δ ρ b M η μ c₁ : ℝ} (h : IsLCDConstants δ ρ b M η μ c₁) :
     0 < 16 * π / (ρ * √b) :=
   div_pos (by positivity) (mul_pos h.ρ_pos (Real.sqrt_pos.2 h.b_pos))
 
-/-- The net factor of a level set: for `D ≥ √δ √N / 2` and `μ ≤ √δ / 2`, the base
-`e (1 + √π (2 D + μ √N) / √N)` of the net cardinality is at most `e C₀ D / √N`, where
-`C₀ = 2 / √δ + 3 √π`. -/
+/-- The net factor of a level set: for $`D \ge \sqrt{\delta} \sqrt{N} / 2` and
+$`\mu \le \sqrt{\delta} / 2`, the base $`e (1 + \sqrt{\pi} (2 D + \mu \sqrt{N}) / \sqrt{N})` of the
+net cardinality is at most $`e C_0 D / \sqrt{N}`, where $`C_0 = 2 / \sqrt{\delta} + 3 \sqrt{\pi}`.
+-/
 private theorem exp_one_mul_one_add_div_le {N : ℕ} {δ μ D : ℝ} (hN : 0 < (N : ℝ)) (hδ : 0 < δ)
     (hμδ : μ ≤ √δ / 2) (hD₀ : √δ / 2 * √N ≤ D) :
     exp 1 * (1 + √π * (2 * D + μ * √N) / √N) ≤ exp 1 * (2 / √δ + 3 * √π) * (D / √N) := by
@@ -256,9 +261,10 @@ private theorem exp_one_mul_one_add_div_le {N : ℕ} {δ μ D : ℝ} (hN : 0 < (
     rw [mul_div_assoc', div_le_div_iff_of_pos_right hs]; nlinarith [Real.sqrt_nonneg π]
   nlinarith
 
-/-- The single-vector factor of a level set: at the radius `t = η √N / D`, with `η √N ≥ 1`,
-both error terms of the single-vector small-ball bound are dominated by `K₁ t`, where
-`K₁ = 16 π / (ρ √b)`, as long as `D` is below the exponential threshold. -/
+/-- The single-vector factor of a level set: at the radius $`t = \eta \sqrt{N} / D`, with
+$`\eta \sqrt{N} \ge 1`, both error terms of the single-vector small-ball bound are dominated by
+$`K_1 t`, where $`K_1 = 16 \pi / (\rho \sqrt{b})`, as long as {lean}`D` is below the exponential
+threshold. -/
 private theorem two_mul_exp_one_mul_add_le {N R : ℕ} {δ ρ b M η μ c₁ D : ℝ}
     (h : IsLCDConstants δ ρ b M η μ c₁) (hRN : R < N) (hηN : 1 ≤ η * √N) (hD : 0 < D)
     (hDL : D < c₁ * √N * exp (c₁ * N / (N - R : ℕ))) :
@@ -294,9 +300,9 @@ private theorem two_mul_exp_one_mul_add_le {N R : ℕ} {δ ρ b M η μ c₁ D :
         gcongr
     _ = 8 * exp 1 * K₁ * η * (√N / D) := by ring
 
-/-- The power bookkeeping of a level set: with `w = (e⁴ C₀)⁻²`, `N ≤ 2 R`, `R ≤ N` and
-`u^(N - R) ≤ exp (c₁ N)` for some `c₁ ≤ 1`, the product `(e C₀ u)^N (w / u)^R` is at most
-`exp (-2 N)`. -/
+/-- The power bookkeeping of a level set: with $`w = (e^4 C_0)^{-2}`, $`N \le 2 R`, $`R \le N` and
+$`u^{N - R} \le \exp(c_1(N))` for some $`c_1 \le 1`, the product $`(e C_0 u)^N (w / u)^R` is at most
+$`\exp(-2 N)`. -/
 private theorem mul_pow_mul_pow_le_exp {N R : ℕ} {C₀ u c₁ : ℝ} (hNR : N ≤ 2 * R) (hRN : R ≤ N)
     (hC₀ : 1 ≤ C₀) (hu : 0 < u) (hud : u ^ (N - R) ≤ exp (c₁ * N)) (hc₁1 : c₁ ≤ 1) :
     (exp 1 * C₀ * u) ^ N * ((exp 4 * C₀)⁻¹ ^ 2 * u⁻¹) ^ R ≤ exp (-(2 * N)) := by
@@ -321,9 +327,9 @@ private theorem mul_pow_mul_pow_le_exp {N R : ℕ} {C₀ u c₁ : ℝ} (hNR : N 
         ring_nf
     _ ≤ exp (-(2 * N)) := exp_le_exp.2 (by nlinarith [(Nat.cast_nonneg N : (0 : ℝ) ≤ N)])
 
-/-- The union bound over one level set is exponentially small: with the constants of the
-structure theorem, the product of the net cardinality and the single-vector bound is at most
-`exp (-2 N)` for every level `D` between `√δ √N / 2` and the exponential threshold. -/
+/-- The union bound over one level set is exponentially small: with the constants of the structure
+theorem, the product of the net cardinality and the single-vector bound is at most $`\exp(-2 N)` for
+every level {lean}`D` between $`\sqrt{\delta} \sqrt{N} / 2` and the exponential threshold. -/
 private theorem pow_mul_pow_le_exp_neg_two_mul {N R : ℕ} {δ ρ b M η μ c₁ D : ℝ}
     (h : IsLCDConstants δ ρ b M η μ c₁) (hNR : N ≤ 2 * R) (hηN : 1 ≤ η * √N)
     (hD₀ : √δ / 2 * √N ≤ D) (hDL : D < c₁ * √N * exp (c₁ * N / (N - R : ℕ))) :
@@ -372,10 +378,10 @@ private theorem pow_mul_pow_le_exp_neg_two_mul {N R : ℕ} {δ ρ b M η μ c₁
         rw [hw]
         exact mul_pow_mul_pow_le_exp hNR hRN.le hC₀ (div_pos hD hs) hud h.c₁_le_one
 
-/-- The exceptional event of the structure theorem, for the kernel of a matrix, is covered by
-the compressible event, the event of a large operator norm, and the dyadic level sets of the LCD
-between `√(k + 1) / 2` and the threshold `L`. Incompressible unit vectors have LCD at least
-`√(k + 1) / 2`, so these level sets account for every other vector of LCD below `L`. -/
+/-- The exceptional event of the structure theorem, for the kernel of a matrix, is covered by the
+compressible event, the event of a large operator norm, and the dyadic level sets of the LCD between
+$`\sqrt{k + 1} / 2` and the threshold {lean}`L`. Incompressible unit vectors have LCD at least
+$`\sqrt{k + 1} / 2`, so these level sets account for every other vector of LCD below {lean}`L`. -/
 private theorem setOf_exists_leastCommonDenominator_lt_subset {Ω ι m : Type*} [Fintype ι]
     [Fintype m] [DecidableEq m] (B : Ω → Matrix ι m ℝ) (k : ℕ) (α ρ M L : ℝ) :
     {ω | ∃ x, toEuclideanLin (B ω) x = 0 ∧ ‖x‖ = 1 ∧
@@ -412,9 +418,9 @@ private theorem setOf_exists_leastCommonDenominator_lt_subset {Ω ι m : Type*} 
   rw [hℓ, ← ENNReal.ofReal_ofNat 2, ← ENNReal.ofReal_mul (by norm_num)]
   exact ⟨ENNReal.ofReal_le_ofReal hj1, ENNReal.ofReal_lt_ofReal_iff'.2 ⟨by linarith, by positivity⟩⟩
 
-/-- One dyadic level set of the LCD: outside an event of probability `exp (-2 N)`, a matrix of
-operator norm at most `M √R` annihilates no unit vector whose LCD lies in `[D, 2 D)`, for every
-level `D` between `√δ √N / 2` and the exponential threshold. -/
+/-- One dyadic level set of the LCD: outside an event of probability $`\exp(-2 N)`, a matrix of
+operator norm at most $`M \sqrt{R}` annihilates no unit vector whose LCD lies in $`[D, 2 D)`, for
+every level {lean}`D` between $`\sqrt{\delta} \sqrt{N} / 2` and the exponential threshold. -/
 private theorem measureReal_exists_leastCommonDenominator_mem_Ico_le_exp {Ω ι m : Type*}
     [MeasurableSpace Ω] [Fintype ι] [Fintype m] [DecidableEq m] {P : Measure Ω}
     {B : Ω → Matrix ι m ℝ}
@@ -456,9 +462,10 @@ private theorem measureReal_exists_leastCommonDenominator_mem_Ico_le_exp {Ω ι 
   rw [hEe, hα, hE] at hunion
   exact hunion.trans (pow_mul_pow_le_exp_neg_two_mul h hNR hηN hD₀ hDL)
 
-/-- The number of dyadic levels: with `D₀ ≥ √δ √N / 2` and `c₁ ≤ min (√δ / 2) 1`, the
-`⌈L / D₀⌉₊` levels below the threshold `L = c₁ √N exp (c₁ N / (N - R))` contribute at most
-`2 exp (-N)` when each has probability at most `exp (-2 N)`. -/
+/-- The number of dyadic levels: with $`D_0 \ge \sqrt{\delta} \sqrt{N} / 2` and
+{lean}`c₁ ≤ min (√δ / 2) 1`, the $`\lceil L / D_0\rceil_+` levels below the threshold
+$`L = c_1 \sqrt{N} \exp (c_1 N / (N - R))` contribute at most $`2 \exp(-N)` when each has
+probability at most $`\exp(-2 N)`. -/
 private theorem natCeil_mul_exp_le {N R : ℕ} {δ c₁ D₀ : ℝ} (hc₁ : 0 < c₁)
     (hc₁δ : c₁ ≤ √δ / 2) (hc₁1 : c₁ ≤ 1) (hD₀ : √δ / 2 * √N ≤ D₀) :
     (⌈c₁ * √N * exp (c₁ * N / (N - R : ℕ)) / D₀⌉₊ : ℝ) * exp (-(2 * N)) ≤
@@ -482,10 +489,10 @@ private theorem natCeil_mul_exp_le {N R : ℕ} {δ c₁ D₀ : ℝ} (hc₁ : 0 <
     _ = 2 * exp (c₁ * N - 2 * N) := by rw [sub_eq_add_neg, exp_add]; ring
     _ ≤ 2 * exp (-(N : ℝ)) := by gcongr; nlinarith [hN]
 
-/-- The structure theorem for the kernel of one random matrix `B`, with explicit constants: the
-probability that `B` annihilates a unit vector whose LCD is below the exponential threshold is
-at most the probability of a compressible vector in the kernel, plus the operator-norm tail
-`2 exp (-R)` and the sum `2 exp (-N)` of the dyadic level sets. -/
+/-- The structure theorem for the kernel of one random matrix {lean}`B`, with explicit constants:
+the probability that {lean}`B` annihilates a unit vector whose LCD is below the exponential
+threshold is at most the probability of a compressible vector in the kernel, plus the operator-norm
+tail $`2 \exp(-R)` and the sum $`2 \exp(-N)` of the dyadic level sets. -/
 private theorem measureReal_exists_toEuclideanLin_eq_zero_leastCommonDenominator_lt_le
     {Ω ι m : Type*} [MeasurableSpace Ω] [Fintype ι] [Fintype m] [DecidableEq m]
     {P : Measure Ω} {B : Ω → Matrix ι m ℝ}
@@ -539,10 +546,10 @@ private theorem measureReal_exists_toEuclideanLin_eq_zero_leastCommonDenominator
         ((Finset.sum_le_sum fun j _ ↦ hlevel j).trans (by
           rw [Finset.sum_const, Finset.card_range, nsmul_eq_mul]; exact hcount))
 
-/-- The structure theorem for the unit normals to the span of the columns other than `i`, with
-explicit constants. It applies the kernel version to `B = 2 Aᵀ` restricted to the other columns:
-`B` has the same kernel as the transpose, and the entries `2 A r j` give mass at most `1 - b` to
-every open interval of length `2`, by the anti-concentration of sub-Gaussian variables. -/
+/-- The structure theorem for the unit normals to the span of the columns other than {lean}`i`, with
+explicit constants. It applies the kernel version to $`B = 2 A^T` restricted to the other columns:
+$`B` has the same kernel as the transpose, and the entries $`2 A(r, j)` give mass at most $`1 - b`
+to every open interval of length $`2`, by the anti-concentration of sub-Gaussian variables. -/
 private theorem measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator_lt_le_add
     {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] {P : Measure Ω}
     {A : Ω → Matrix m n ℝ} {ν : n → Measure ℝ} {K : ℝ≥0}
@@ -607,8 +614,9 @@ private theorem measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator
     ext ω
     simp only [Set.mem_ofPred_eq, hker]
 
-/-- The final exponential bookkeeping: for `0 ≤ c ≤ min (a / 2) (1 / 2)` and `N ≤ 2 (n - 1)`, the
-three error terms of the structure theorem sum to at most `8 exp (-c N)`. -/
+/-- The final exponential bookkeeping: for $`0 \le c \le \min (a / 2) (1 / 2)` and
+$`N \le 2 (n - 1)`, the three error terms of the structure theorem sum to at most $`8 \exp(-c N)`.
+-/
 private theorem four_mul_exp_add_two_mul_exp_add_two_mul_exp_le {N n : ℕ} {a c : ℝ}
     (hc : 0 ≤ c) (hca : c ≤ a / 2) (hc1 : c ≤ 1 / 2) (hdim : N ≤ 2 * (n - 1)) :
     4 * exp (-a * n) + 2 * exp (-((n - 1 : ℕ) : ℝ)) + 2 * exp (-(N : ℝ)) ≤
@@ -621,9 +629,9 @@ private theorem four_mul_exp_add_two_mul_exp_add_two_mul_exp_le {N n : ℕ} {a c
   have h3 : exp (-(N : ℝ)) ≤ exp (-c * N) := exp_le_exp.2 (by nlinarith [hN])
   linarith
 
-/-- The constants of the structure theorem, chosen from the variance proxy `K` and the
-compressibility constants `δ` and `ρ`: `b` from anti-concentration, `M` from the operator norm,
-and `η`, `μ` and `c₁` satisfying `IsLCDConstants`. -/
+/-- The constants of the structure theorem, chosen from the variance proxy {lean}`K` and the
+compressibility constants {lean}`δ` and {lean}`ρ`: $`b` from anti-concentration, $`M` from the
+operator norm, and $`\eta`, $`\mu` and $`c_1` satisfying {name}`IsLCDConstants`. -/
 private theorem exists_structure_constants (K : ℝ≥0) {δ ρ : ℝ} (hδ : 0 < δ) (hρ : 0 < ρ) :
     ∃ b η μ c₁ M : ℝ, b ≤ 9 / (4096 * √2 * ((K : ℝ) + 1) ^ 2) ∧ 56 * √(K : ℝ) ≤ M ∧
       IsLCDConstants δ ρ b M η μ c₁ := by
@@ -648,8 +656,8 @@ private theorem exists_structure_constants (K : ℝ≥0) {δ ρ : ℝ} (hδ : 0 
   · have h : μ ≤ η / (9 * M) := min_le_left _ _
     rw [le_div_iff₀ (by positivity)] at h; linarith
 
-/-- In small dimensions the structure theorem is trivial: if `η √N < 1`, then `N < η⁻²`, so
-`8 exp (η⁻²) exp (-c N) ≥ 1` for `c ≤ 1`. -/
+/-- In small dimensions the structure theorem is trivial: if $`\eta \sqrt{N} < 1`, then
+$`N < \eta^{-2}`, so $`8 \exp(\eta^{-2}) \exp(-c N) \ge 1` for $`c \le 1`. -/
 private theorem one_le_mul_exp_inv_sq_mul_exp {N : ℕ} {η c : ℝ} (hη : 0 < η) (hc1 : c ≤ 1)
     (hηN : ¬1 ≤ η * √N) : 1 ≤ 8 * exp (η⁻¹ ^ 2) * exp (-c * N) := by
   have hs : √(N : ℝ) < η⁻¹ := by
@@ -663,15 +671,15 @@ private theorem one_le_mul_exp_inv_sq_mul_exp {N : ℕ} {η c : ℝ} (hη : 0 < 
     nlinarith [(Nat.cast_nonneg _ : (0 : ℝ) ≤ N)]
   nlinarith
 
-/-- **Random subspaces have no arithmetic structure** (Rudelson–Vershynin). For every variance
-proxy `K` there are constants `c, C > 0` with the following property. Let `A` be a real random
-`N × n` matrix with independent entries, each sub-Gaussian with variance proxy `K` and of second
-moment at least `1`, whose column `j` has identically distributed entries of law `ν j`, and with
-`N ≤ 2 (n - 1)`. Then for every column `i`, outside an event of outer probability at most
-`C exp (-c N)`, every unit vector orthogonal to the columns other than `i` has least common
-denominator `LCD_{c √N, c}` at least `c √N exp (c N / d)`, where `d = N - (n - 1)` bounds the
-codimension of their span from below. For square matrices `d = 1`, so the LCD of the unit normals
-is exponentially large in `N`. -/
+/-- *Random subspaces have no arithmetic structure* (Rudelson–Vershynin). For every variance proxy
+{lean}`K` there are constants $`c, C > 0` with the following property. Let $`A` be a real random
+$`N \times n` matrix with independent entries, each sub-Gaussian with variance proxy {lean}`K` and
+of second moment at least $`1`, whose column $`j` has identically distributed entries of law
+$`\nu j`, and with $`N \le 2 (n - 1)`. Then for every column $`i`, outside an event of outer
+probability at most $`C \exp(-c N)`, every unit vector orthogonal to the columns other than $`i` has
+least common denominator $`\operatorname{LCD}_{c \sqrt{N}, c}` at least $`c \sqrt{N} \exp(c N / d)`,
+where $`d = N - (n - 1)` bounds the codimension of their span from below. For square matrices
+$`d = 1`, so the LCD of the unit normals is exponentially large in $`N`. -/
 theorem exists_measureReal_exists_mem_orthogonal_span_ne_leastCommonDenominator_lt_le
     (K : ℝ≥0) :
     ∃ c C : ℝ, 0 < c ∧ 0 < C ∧

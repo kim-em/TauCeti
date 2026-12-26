@@ -8,46 +8,52 @@ module
 public import Mathlib.MeasureTheory.Function.L2Space
 public import Mathlib.Probability.Moments.Covariance
 public import TauCeti.Probability.RandomField.CanonicalDist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-square continuity of random fields
 
-A real random field `Z : T → Ω → ℝ` on a topological space `T` is *mean-square continuous* when
-`E (Z t − Z s)² → 0` as `t → s`, for every `s`. This is the regularity under which the
-covariance of a stationary field on `ℝ^d` is continuous, so that Bochner's theorem gives its
-spectral measure. Mean-square continuity says nothing about the paths: `Z t = 1{t ≥ U}` with `U`
-uniform on `[0, 1]` is mean-square continuous on `[0, 1]`, while every path jumps at `U`.
+A real random field $`Z : T \to \Omega \to \mathbb{R}` on a topological space $`T` is _mean-square
+continuous_ when $`E (Z t - Z s)^2 \to 0` as $`t \to s`, for every $`s`. This is the regularity
+under which the covariance of a stationary field on $`\mathbb{R}^d` is continuous, so that Bochner's
+theorem gives its spectral measure. Mean-square continuity says nothing about the paths:
+$`Z(t) = 1\{t \ge U\}` with $`U` uniform on $`[0, 1]` is mean-square continuous on $`[0, 1]`, while
+every path jumps at $`U`.
 
 For a second-order field under a probability measure, mean-square continuity is read off the
-mean `m t = E Z t` and the covariance kernel `C(s, t) = cov(Z s, Z t)` through
-`E (Z t − Z s)² = C(t, t) + C(s, s) − 2 C(t, s) + (m t − m s)²`: the field is mean-square
-continuous if and only if `C` is continuous at every diagonal point `(s, s)` and `m` is
-continuous. Continuity of `C` on the diagonal then propagates to joint continuity everywhere.
-The mean condition cannot be dropped: the deterministic field `Z t = 1{t ≥ 0}` has covariance
-`0` and is not mean-square continuous at `0`.
+mean $`m(t) = E Z(t)` and the covariance kernel $`C(s, t) = \operatorname{cov}(Z(s), Z(t))` through
+$`E (Z t - Z s)^2 = C(t, t) + C(s, s) - 2 C(t, s) + (m t - m s)^2`: the field is mean-square
+continuous if and only if $`C` is continuous at every diagonal point $`(s, s)` and $`m` is
+continuous. Continuity of $`C` on the diagonal then propagates to joint continuity everywhere.
+The mean condition cannot be dropped: the deterministic field $`Z(t) = 1\{t \ge 0\}` has covariance
+$`0` and is not mean-square continuous at $`0`.
 
 ## Main definitions
 
-* `TauCeti.IsMeanSquareContinuous Z P`: `E (Z t − Z s)² → 0` as `t → s`, for every `s`.
+* {forward}`TauCeti.IsMeanSquareContinuous` of $`Z` and $`P`: $`E (Z t - Z s)^2 \to 0` as
+  $`t \to s`, for every $`s`.
 
 ## Main results
 
-* `TauCeti.isMeanSquareContinuous_iff_tendsto_canonicalDist`: mean-square continuity is the
-  convergence `d(t, s) → 0` of the canonical distance as `t → s`.
-* `TauCeti.IsSecondOrderField.isMeanSquareContinuous_iff_continuous_toLp`: a second-order field
-  is mean-square continuous if and only if `t ↦ Z t` is continuous into `L²(P)`.
-* `TauCeti.IsMeanSquareContinuous.continuous_integral` and
-  `TauCeti.IsMeanSquareContinuous.continuous_covariance`: the mean and the covariance kernel of a
-  mean-square continuous second-order field are continuous, the kernel jointly on `T × T`.
-* `TauCeti.IsSecondOrderField.isMeanSquareContinuous_iff`: a second-order field is mean-square
-  continuous if and only if its covariance kernel is continuous at every diagonal point and its
-  mean is continuous.
+* {forward}`TauCeti.isMeanSquareContinuous_iff_tendsto_canonicalDist`: mean-square continuity is the
+  convergence $`d(t, s) \to 0` of the canonical distance as $`t \to s`.
+* {forward}`TauCeti.IsSecondOrderField.isMeanSquareContinuous_iff_continuous_toLp`: a second-order
+  field is mean-square continuous if and only if $`t \mapsto Z t` is continuous into $`L^2(P)`.
+* {forward}`TauCeti.IsMeanSquareContinuous.continuous_integral` and
+  {forward}`TauCeti.IsMeanSquareContinuous.continuous_covariance`: the mean and the covariance
+  kernel of a mean-square continuous second-order field are continuous, the kernel jointly on
+  $`T \times T`.
+* {forward}`TauCeti.IsSecondOrderField.isMeanSquareContinuous_iff`: a second-order field is
+  mean-square continuous if and only if its covariance kernel is continuous at every diagonal point
+  and its mean is continuous.
 
 ## References
 
-* C. Gaetan, X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Definition 1.7 and
+* C. Gaetan, X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Definition 1.7 and
   Proposition 1.3, p. 16.
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer, 1999, §2.4,
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer, 1999, §2.4,
   p. 20.
 -/
 
@@ -60,28 +66,29 @@ namespace TauCeti
 variable {Ω T : Type*} [MeasurableSpace Ω] [TopologicalSpace T] {Z : T → Ω → ℝ}
   {P : Measure Ω}
 
-/-- A real random field `Z` on a topological space is **mean-square continuous** under `P` when
-`E (Z t − Z s)² → 0` as `t → s`, for every `s`. The expectation is a Bochner integral, so the
-definition is meant for second-order fields, for which every `(Z t − Z s)²` is integrable. -/
+/-- A real random field {lean}`Z` on a topological space is *mean-square continuous* under {lean}`P`
+when $`E (Z t - Z s)^2 \to 0` as $`t \to s`, for every $`s`. The expectation is a Bochner integral,
+so the definition is meant for second-order fields, for which every $`(Z t - Z s)^2` is integrable.
+-/
 def IsMeanSquareContinuous (Z : T → Ω → ℝ) (P : Measure Ω) : Prop :=
   ∀ s, Tendsto (fun t ↦ ∫ ω, (Z t ω - Z s ω) ^ 2 ∂P) (𝓝 s) (𝓝 0)
 
-/-- Unfolds `TauCeti.IsMeanSquareContinuous`. -/
+/-- Unfolds {name}`TauCeti.IsMeanSquareContinuous`. -/
 theorem isMeanSquareContinuous_def :
     IsMeanSquareContinuous Z P ↔
       ∀ s, Tendsto (fun t ↦ ∫ ω, (Z t ω - Z s ω) ^ 2 ∂P) (𝓝 s) (𝓝 0) :=
   Iff.rfl
 
-/-- A field is mean-square continuous exactly when its canonical distance `d(t, s)` tends to `0`
-as `t → s`, for every `s`. -/
+/-- A field is mean-square continuous exactly when its canonical distance $`d(t, s)` tends to $`0`
+as $`t \to s`, for every $`s`. -/
 theorem isMeanSquareContinuous_iff_tendsto_canonicalDist :
     IsMeanSquareContinuous Z P ↔ ∀ s, Tendsto (fun t ↦ canonicalDist Z P t s) (𝓝 s) (𝓝 0) := by
   simp_rw [isMeanSquareContinuous_def, ← canonicalDist_sq]
   refine forall_congr' fun s ↦ ⟨fun h ↦ ?_, fun h ↦ by simpa using h.pow 2⟩
   simpa [Real.sqrt_sq (canonicalDist_nonneg _ _ _ _)] using h.sqrt
 
-/-- A second-order field is mean-square continuous exactly when `t ↦ Z t` is continuous as a map
-into `L²(P)`. -/
+/-- A second-order field is mean-square continuous exactly when $`t \mapsto Z t` is continuous as a
+map into $`L^2(P)`. -/
 theorem IsSecondOrderField.isMeanSquareContinuous_iff_continuous_toLp
     (hZ : IsSecondOrderField Z P) :
     IsMeanSquareContinuous Z P ↔ Continuous fun t ↦ (hZ.memLp t).toLp (Z t) := by
@@ -94,7 +101,7 @@ namespace IsMeanSquareContinuous
 
 variable [IsProbabilityMeasure P]
 
-/-- The mean `t ↦ E Z t` of a mean-square continuous second-order field is continuous. -/
+/-- The mean $`t \mapsto E Z t` of a mean-square continuous second-order field is continuous. -/
 theorem continuous_integral (h : IsMeanSquareContinuous Z P) (hZ : IsSecondOrderField Z P) :
     Continuous fun t ↦ P[Z t] := by
   refine continuous_iff_continuousAt.2 fun s ↦ tendsto_iff_dist_tendsto_zero.2 ?_
@@ -103,8 +110,8 @@ theorem continuous_integral (h : IsMeanSquareContinuous Z P) (hZ : IsSecondOrder
   rw [Real.dist_eq]
   exact hZ.abs_integral_sub_integral_le_canonicalDist t s
 
-/-- The covariance kernel `(s, t) ↦ cov(Z s, Z t)` of a mean-square continuous second-order
-field is jointly continuous on `T × T`. -/
+/-- The covariance kernel $`(s, t) \mapsto \operatorname{cov}(Z(s), Z(t))` of a mean-square
+continuous second-order field is jointly continuous on $`T \times T`. -/
 theorem continuous_covariance (h : IsMeanSquareContinuous Z P) (hZ : IsSecondOrderField Z P) :
     Continuous fun p : T × T ↦ cov[Z p.1, Z p.2; P] := by
   set F : T → Lp ℝ 2 P := fun t ↦ (hZ.memLp t).toLp (Z t)
@@ -124,10 +131,10 @@ theorem continuous_covariance (h : IsMeanSquareContinuous Z P) (hZ : IsSecondOrd
 
 end IsMeanSquareContinuous
 
-/-- **Mean-square continuity through the covariance.** Under a probability measure, a
-second-order field is mean-square continuous if and only if its covariance kernel
-`(s, t) ↦ cov(Z s, Z t)` is continuous at every diagonal point `(s, s)` and its mean
-`t ↦ E Z t` is continuous. -/
+/-- *Mean-square continuity through the covariance.* Under a probability measure, a second-order
+field is mean-square continuous if and only if its covariance kernel
+$`(s, t) \mapsto \operatorname{cov}(Z(s), Z(t))` is continuous at every diagonal point $`(s, s)` and
+its mean $`t \mapsto E Z t` is continuous. -/
 theorem IsSecondOrderField.isMeanSquareContinuous_iff [IsProbabilityMeasure P]
     (hZ : IsSecondOrderField Z P) :
     IsMeanSquareContinuous Z P ↔

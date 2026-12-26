@@ -8,6 +8,8 @@ module
 public import TauCeti.QuantumGroups.HalfAlgebra.Coproduct
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Generator
 
+set_option doc.verso true
+
 /-!
 # The coideal property for the Cartan bicharacter
 

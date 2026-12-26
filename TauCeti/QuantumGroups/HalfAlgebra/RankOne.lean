@@ -14,6 +14,8 @@ import Mathlib.RingTheory.Adjoin.Polynomial.Basic
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.RingTheory.Algebraic.LinearIndependent
 
+set_option doc.verso true
+
 /-!
 # Lusztig's half algebra on one generator
 
@@ -25,7 +27,7 @@ The radical also vanishes for empty index types, with no restriction on the para
 
 The rank-one norm is the quantum factorial times a power of the parameter in Lusztig's
 form with generator norm one.
-See G. Lusztig, *Introduction to Quantum Groups*, §1.2 for the form and its normalization.
+See G. Lusztig, _Introduction to Quantum Groups_, §1.2 for the form and its normalization.
 -/
 
 public section
@@ -41,8 +43,8 @@ section Pairing
 variable {R I : Type*} [CommRing R] [DecidableEq I] (χ : I → I → R)
 variable (hχ : ∀ i j, χ i j = χ j i)
 
-/-- Pairing with the `n`th power of a simple generator extracts the `n`th coefficient of a
-polynomial in that generator, weighted by the norm of the power. -/
+/-- Pairing with the {lean}`n`th power of a simple generator extracts the {lean}`n`th coefficient of
+a polynomial in that generator, weighted by the norm of the power. -/
 theorem halfPairing_generator_pow_aeval (i : I) (n : ℕ) (p : Polynomial R) :
     halfPairing χ hχ (halfGenerator χ hχ i ^ n) (aeval (halfGenerator χ hχ i) p) =
       freePairing χ (ι R i ^ n) (ι R i ^ n) * p.coeff n := by
@@ -127,7 +129,7 @@ variable {R I : Type*} [CommRing R] [DecidableEq I] [Subsingleton I] (χ : I →
 variable (hχ : ∀ i j, χ i j = χ j i)
 
 /-- In rank one with zero radical, the polynomial algebra identifies with Lusztig's half algebra,
-with `X` mapped to the simple generator. -/
+with {name}`X` mapped to the simple generator. -/
 def polynomialEquivHalf (h : halfIdeal χ hχ = ⊥) (i : I) : Polynomial R ≃ₐ[R] Half χ hχ := by
   let f : Polynomial R →ₐ[R] Half χ hχ := aeval (halfGenerator χ hχ i)
   let g := halfLift χ hχ (FreeAlgebra.lift R (fun _ => (Polynomial.X : Polynomial R))) (by
@@ -145,7 +147,7 @@ theorem polynomialEquivHalf_apply (h : halfIdeal χ hχ = ⊥) (i : I) (p : Poly
     polynomialEquivHalf χ hχ h i p = aeval (halfGenerator χ hχ i) p :=
   (rfl)
 
-/-- The inverse polynomial comparison sends the simple generator to `X`. -/
+/-- The inverse polynomial comparison sends the simple generator to {name}`X`. -/
 @[simp]
 theorem polynomialEquivHalf_symm_generator (h : halfIdeal χ hχ = ⊥) (i j : I) :
     (polynomialEquivHalf χ hχ h i).symm (halfGenerator χ hχ j) = Polynomial.X := by
@@ -158,8 +160,8 @@ section QuantumFactorial
 
 variable {K I : Type*} [Field K] [DecidableEq I] (χ : I → I → K)
 
-/-- If the diagonal braiding at `i` is `t²`, the norm of `θᵢⁿ` is
-`t^(n(n-1)/2) [n]_t!` in the form with generator norm one. -/
+/-- If the diagonal braiding at {lean}`i` is $`t^2`, the norm of $`\theta_i^n` is
+$`t^{n(n-1)/2} [n]_t!` in the form with generator norm one. -/
 theorem freePairing_ι_pow_ι_pow_quantumFactorial (i : I) {t : K}
     (ht : t - t⁻¹ ≠ 0) (hχ : χ i i = t ^ 2) (n : ℕ) :
     freePairing χ (ι K i ^ n) (ι K i ^ n) = t ^ (n.choose 2) * quantumFactorial t n := by
@@ -188,7 +190,7 @@ theorem freePairing_ι_pow_ι_pow_ne_zero {i : I}
   exact mul_ne_zero (pow_ne_zero _ hi.ne_zero) (quantumFactorial_ne_zero hi n)
 
 /-- At a generic Cartan parameter the radical vanishes for a datum of rank at most one.
-In rank one this gives the polynomial comparison `polynomialEquivHalf`. -/
+In rank one this gives the polynomial comparison {name}`polynomialEquivHalf`. -/
 theorem halfIdeal_cartanBraiding_eq_bot [Subsingleton I] (hq : IsGenericQuantumParameter q) :
     halfIdeal (cartanBraiding D q) (cartanBraiding_symm D q) = ⊥ :=
   halfIdeal_eq_bot_of_subsingleton _ _ fun i n =>

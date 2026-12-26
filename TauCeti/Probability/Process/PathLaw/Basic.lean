@@ -14,39 +14,56 @@ public import Mathlib.Dynamics.SymbolicDynamics.Basic
 public import Mathlib.Tactic.Measurability
 public import Mathlib.Probability.ConditionalProbability
 public import TauCeti.MeasureTheory.MeasurableSpace.Pi.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional and path laws of a process
 
-For a process `X : ℕ → Ω → α` on a measure space `(Ω, μ)`, this file defines its laws as measures
-on finite tuples and on path space `ℕ → α`, together with the elementary path-space maps used to
-compare them:
+For a process $`X : \mathbb{N} \to \Omega \to \alpha` on a measure space $`(\Omega, \mu)`, this file
+defines its laws as measures on finite tuples and on path space $`\mathbb{N} \to \alpha`, together
+with the elementary path-space maps used to compare them:
 
-* `blockLaw μ X k` — the law of the finite selection `(X (k 0), …, X (k (m - 1)))`, for an
-  arbitrary index type;
-* `prefixLaw μ X n` — the law of the first `n` coordinates;
-* `pathLaw μ X` — the law of the whole path `ω ↦ (i ↦ X i ω)`;
-* `blockLaw_congr`, `prefixLaw_congr`, `pathLaw_congr` — invariance of these laws under
-  coordinatewise almost-everywhere equality;
-* `prefixLaw_singleton_eq_measure`, `prefixLaw_singleton_cond_initial_mem` — the mass of a finite
-  path, and its mass after conditioning on an event of the initial state;
-* `prefixProj α n`, `shift α`, `permReindex π` — the prefix projection, the one-sided left shift,
-  and reindexing by a permutation of time; the left shift is the one-step symbolic shift
-  (`fullShift_shift_one_eq_shift`);
-* `prefixSplitEquiv r` — the measurable equivalence splitting a path into its length-`r` prefix
-  and its tail from index `r`;
-* `map_finSnoc_map_prefix_eval` — appending the coordinate at time `n` to the first `n`
-  coordinates with `Fin.snoc` turns their joint law into the law of the first `n + 1`.
+* {forward (full := TauCeti.Probability.blockLaw)}`blockLaw` $`\mu\,X\,k` — the law of the finite
+  selection $`(X (k 0), \ldots, X (k (m - 1)))`, for an arbitrary index type;
+* {forward (full := TauCeti.Probability.prefixLaw)}`prefixLaw` $`\mu\,X\,n` — the law of the first
+  $`n` coordinates;
+* {forward (full := TauCeti.Probability.pathLaw)}`pathLaw` $`\mu\,X` — the law of the whole path
+  $`\omega \mapsto (i \mapsto X i \omega)`;
+* {forward (full := TauCeti.Probability.blockLaw_congr)}`blockLaw_congr`,
+  {forward (full := TauCeti.Probability.prefixLaw_congr)}`prefixLaw_congr`,
+  {forward (full := TauCeti.Probability.pathLaw_congr)}`pathLaw_congr` — invariance of these laws
+  under coordinatewise almost-everywhere equality;
+* {forward (full := TauCeti.Probability.prefixLaw_singleton_eq_measure)}`prefixLaw_singleton_eq_measure`,
+  {forward (full := TauCeti.Probability.prefixLaw_singleton_cond_initial_mem)}`prefixLaw_singleton_cond_initial_mem`
+  — the mass of a finite path, and its mass after conditioning on an event of the initial state;
+* {forward_lean (ns := TauCeti.Probability)}`prefixProj α n`,
+  {forward_lean (ns := TauCeti.Probability)}`shift α`,
+  {forward_lean (ns := TauCeti.Probability)}`permReindex π` — the prefix projection, the one-sided
+  left shift, and reindexing by a permutation of time; the left shift is the one-step symbolic shift
+  ({forward (full := TauCeti.Probability.fullShift_shift_one_eq_shift)}`fullShift_shift_one_eq_shift`);
+* {forward (full := TauCeti.Probability.prefixSplitEquiv)}`prefixSplitEquiv` $`r` — the measurable
+  equivalence splitting a path into its length-$`r` prefix and its tail from index $`r`;
+* {forward (full := TauCeti.Probability.map_finSnoc_map_prefix_eval)}`map_finSnoc_map_prefix_eval` —
+  appending the coordinate at time $`n` to the first $`n` coordinates with {name}`Fin.snoc` turns
+  their joint law into the law of the first $`n + 1`.
 
-The definitions are hypothesis-light; measurability hypotheses enter only in the lemmas that
-compose `Measure.map`s (`map_prefixProj_pathLaw`, `map_blockLaw`, `map_reindex_pathLaw`,
-`MeasureTheory.Measure.map_permReindex_pathLaw`, …).
-Nothing here mentions a symmetry of the process: the exchangeability predicates built on these
-laws live in `TauCeti.Probability.Exchangeability.Basic`.
+The definitions are hypothesis-light; measurability hypotheses enter only in the lemmas that compose
+{name (full := MeasureTheory.Measure.map)}`Measure.map`s
+({forward (full := TauCeti.Probability.map_prefixProj_pathLaw)}`map_prefixProj_pathLaw`,
+{forward (full := TauCeti.Probability.map_blockLaw)}`map_blockLaw`,
+{forward (full := TauCeti.Probability.map_reindex_pathLaw)}`map_reindex_pathLaw`,
+{forward}`MeasureTheory.Measure.map_permReindex_pathLaw`, …). Nothing here mentions a symmetry of
+the process: the exchangeability predicates built on these laws live in
+{module -checked}`TauCeti.Probability.Exchangeability.Basic`.
 
-The laws and path-space maps are adapted from the `cameronfreer/exchangeability` sources pinned
-at `e0532e59ceff23edab44dda9ab0655debbc9cc22`, with Tau Ceti API names and hypotheses;
-`prefixSplitEquiv` is not taken from those sources.
+The laws and path-space maps are adapted from the
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability) sources pinned at
+[e0532e59ceff23edab44dda9ab0655debbc9cc22](https://github.com/cameronfreer/exchangeability/commit/e0532e59ceff23edab44dda9ab0655debbc9cc22),
+with Tau Ceti API names and hypotheses;
+{forward (full := TauCeti.Probability.prefixSplitEquiv)}`prefixSplitEquiv` is not taken from those
+sources.
 -/
 
 public section
@@ -65,16 +82,16 @@ section
 
 variable [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- The finite-dimensional law of a family along a coordinate selection `k`.
+/-- The finite-dimensional law of a family along a coordinate selection {lean}`k`.
 
 The index type is arbitrary: nothing about a finite selection needs the indices to be natural
 numbers, so families over an arbitrary index type can select from it. Sequence-level users get
-the `ι = ℕ` case by unification. -/
+the $`\iota = \mathbb{N}` case by unification. -/
 def blockLaw (μ : Measure Ω) (X : ι → Ω → α) {m : ℕ} (k : Fin m → ι) :
     Measure (Fin m → α) :=
   μ.map fun ω i => X (k i) ω
 
-/-- The law of the first `n` coordinates of a process. -/
+/-- The law of the first {lean}`n` coordinates of a process. -/
 @[expose]
 def prefixLaw (μ : Measure Ω) (X : ℕ → Ω → α) (n : ℕ) : Measure (Fin n → α) :=
   blockLaw μ X fun i : Fin n => i.val
@@ -92,18 +109,19 @@ theorem blockLaw_def (μ : Measure Ω) (X : ι → Ω → α) {m : ℕ} (k : Fin
 -- Annotated `@[grind =>]` rather than `@[simp]`: `blockLaw_def` already simp-normalizes
 -- `blockLaw μ X k` to `μ.map …` (so a `@[simp]` here would be shadowed), and the preimage form
 -- needs the a.e.-measurability side condition `hXk`, which `simp` cannot discharge.
-/-- The block law of `X` along `k`, evaluated on any measurable set `S`, is the measure of its
-coordinate-wise preimage. This is the characteristic evaluation of `blockLaw` as a pushforward;
-`blockLaw_apply_rectangle` is the rectangle specialization. -/
+/-- The block law of {lean}`X` along {lean}`k`, evaluated on any measurable set {lean}`S`, is the
+measure of its coordinate-wise preimage. This is the characteristic evaluation of {name}`blockLaw`
+as a pushforward; {forward}`blockLaw_apply_rectangle` is the rectangle specialization. -/
 @[grind =>]
 theorem blockLaw_apply_of_measurable (μ : Measure Ω) (X : ι → Ω → α) {m : ℕ} (k : Fin m → ι)
     (hXk : ∀ i, AEMeasurable (X (k i)) μ) {S : Set (Fin m → α)} (hS : MeasurableSet S) :
     blockLaw μ X k S = μ ((fun ω i => X (k i) ω) ⁻¹' S) := by
   rw [blockLaw_def, Measure.map_apply_of_aemeasurable (AEMeasurable.of_eval hXk) hS]
 
-/-- The block law of `X` along `k`, evaluated on a measurable rectangle `Set.univ.pi B`, is the
-measure of the coordinate-wise preimage `{ω | ∀ i, X (k i) ω ∈ B i}` — the rectangle specialization
-of `blockLaw_apply_of_measurable`. -/
+/-- The block law of {lean}`X` along {lean}`k`, evaluated on a measurable rectangle
+{lean}`Set.univ.pi B`, is the measure of the coordinate-wise preimage
+{lean}`{ω | ∀ i, X (k i) ω ∈ B i}` — the rectangle specialization of
+{name}`blockLaw_apply_of_measurable`. -/
 @[grind =>]
 theorem blockLaw_apply_rectangle (μ : Measure Ω) (X : ι → Ω → α) {m : ℕ} (k : Fin m → ι)
     (hXk : ∀ i, AEMeasurable (X (k i)) μ) (B : Fin m → Set α) (hB : ∀ i, MeasurableSet (B i)) :
@@ -139,8 +157,8 @@ instance isProbabilityMeasure_prefixLaw (μ : Measure Ω) [IsProbabilityMeasure 
   isProbabilityMeasure_blockLaw μ X _
 
 /-- The mass of a finite path, as the measure of the event that the process spells it out:
-`prefixLaw μ X n {w} = μ {ω | ∀ i, X i.val ω = w i}`. The singleton specialization of
-`blockLaw_apply_of_measurable` along the prefix selection. -/
+{lean}`prefixLaw μ X n {w} = μ {ω | ∀ i, X i.val ω = w i}`. The singleton specialization of
+{name}`blockLaw_apply_of_measurable` along the prefix selection. -/
 theorem prefixLaw_singleton_eq_measure [MeasurableSingletonClass α] {μ : Measure Ω}
     {X : ℕ → Ω → α} {n : ℕ} (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) (w : Fin n → α) :
     prefixLaw μ X n {w} = μ {ω | ∀ i : Fin n, X i.val ω = w i} := by
@@ -148,8 +166,8 @@ theorem prefixLaw_singleton_eq_measure [MeasurableSingletonClass α] {μ : Measu
     (measurableSet_singleton w)]
   exact congrArg μ (Set.ext fun ω => by simp [funext_iff, eq_comm])
 
-/-- The law of the first `n` states at a single finite path `w` is the measure of the event that
-the process follows any sequence `w'` extending that path. -/
+/-- The law of the first {lean}`n` states at a single finite path {lean}`w` is the measure of the
+event that the process follows any sequence {lean}`w'` extending that path. -/
 theorem prefixLaw_singleton_eq_measure_setOf [MeasurableSingletonClass α] {μ : Measure Ω}
     {X : ℕ → Ω → α} {n : ℕ} (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) (w : Fin n → α)
     (w' : ℕ → α) (hfin : ∀ (j : ℕ) (hj : j < n), w' j = w ⟨j, hj⟩) :
@@ -220,7 +238,7 @@ theorem pathLaw_coord (ρ : Measure (ℕ → α)) : pathLaw ρ (fun i (x : ℕ �
 
 end
 
-/-- Projection from path space to the first `n` coordinates. -/
+/-- Projection from path space to the first {lean}`n` coordinates. -/
 @[expose]
 def prefixProj (α : Type*) (n : ℕ) (x : ℕ → α) : Fin n → α :=
   fun i => x i.val
@@ -255,7 +273,7 @@ theorem permReindex_apply (π : Equiv.Perm ℕ) (x : ℕ → α) (n : ℕ) :
     permReindex π x n = x (π n) :=
   rfl
 
-/-- Composing `permReindex π` after `permReindex σ` reindexes by `σ * π`. -/
+/-- Composing {lean}`permReindex π` after {lean}`permReindex σ` reindexes by $`\sigma \cdot \pi`. -/
 @[simp]
 theorem permReindex_permReindex (π σ : Equiv.Perm ℕ) (x : ℕ → α) :
     permReindex π (permReindex σ x) = permReindex (σ * π) x :=
@@ -273,16 +291,17 @@ theorem measurable_shift : Measurable (shift α) := by
   unfold shift
   measurability
 
-/-- Split a sequence into its length-`r` prefix `Fin r → α` and the tail `ℕ → α` from index `r`, as
-a measurable equivalence.  The forward map sends `f` to `(fun i => f i.val, fun j => f (r + j))`;
-its inverse glues a prefix/tail pair back into a sequence, taking coordinates below `r` from the
-prefix and the rest (reindexed by `· - r`) from the tail. -/
+/-- Split a sequence into its length-{lean}`r` prefix {lean}`Fin r → α` and the tail
+$`\mathbb{N} \to \alpha` from index {lean}`r`, as a measurable equivalence. The forward map sends
+$`f` to $`(i \mapsto f(i), j \mapsto f(r + j))`; its inverse glues a prefix/tail pair back into a
+sequence, taking coordinates below {lean}`r` from the prefix and the rest (reindexed by
+$`\cdot - r`) from the tail. -/
 def prefixSplitEquiv (r : ℕ) : (ℕ → α) ≃ᵐ (Fin r → α) × (ℕ → α) :=
   (MeasurableEquiv.arrowCongr' (finSumNatEquiv r).symm (.refl α)).trans
     (MeasurableEquiv.sumPiEquivProdPi fun _ => α)
 
-/-- **Applying `prefixSplitEquiv`**: it reads off the length-`r` prefix and the tail from index
-`r`. -/
+/-- *Applying {name}`prefixSplitEquiv`*: it reads off the length-{lean}`r` prefix and the tail from
+index {lean}`r`. -/
 -- This is the one place that depends on the definitional form of `MeasurableEquiv.arrowCongr'` and
 -- `sumPiEquivProdPi`, neither of which exposes an apply lemma. Everything else about the
 -- equivalence is derived from here, so the fragile step is isolated rather than repeated.
@@ -291,8 +310,9 @@ theorem prefixSplitEquiv_apply (r : ℕ) (f : ℕ → α) :
     prefixSplitEquiv r f = (fun i : Fin r => f (i : ℕ), fun j : ℕ => f (r + j)) := by
   rfl
 
-/-- The inverse of `prefixSplitEquiv` glues a prefix/tail pair into a sequence: coordinates below
-`r` come from the prefix `p.1`, the rest (reindexed by `· - r`) from the tail `p.2`. -/
+/-- The inverse of {name}`prefixSplitEquiv` glues a prefix/tail pair into a sequence: coordinates
+below {lean}`r` come from the prefix {lean}`p.1`, the rest (reindexed by $`\cdot - r`) from the tail
+{lean}`p.2`. -/
 @[simp]
 theorem prefixSplitEquiv_symm_apply (r : ℕ) (p : (Fin r → α) × (ℕ → α)) (n : ℕ) :
     (prefixSplitEquiv r).symm p n = if h : n < r then p.1 ⟨n, h⟩ else p.2 (n - r) := by
@@ -301,7 +321,7 @@ theorem prefixSplitEquiv_symm_apply (r : ℕ) (p : (Fin r → α) × (ℕ → α
   rw [MeasurableEquiv.symm_apply_eq, prefixSplitEquiv_apply]
   ext <;> simp
 
-/-- The prefix law is the pushforward of the path law by `prefixProj`. -/
+/-- The prefix law is the pushforward of the path law by {name}`prefixProj`. -/
 theorem map_prefixProj_pathLaw (μ : Measure Ω) {X : ℕ → Ω → α}
     (hX : AEMeasurable (fun ω => fun i => X i ω) μ) (n : ℕ) :
     (pathLaw μ X).map (prefixProj α n) = prefixLaw μ X n := by
@@ -317,8 +337,8 @@ theorem prefixLaw_pathLaw {μ : Measure Ω} {X : ℕ → Ω → α} (hX : ∀ i,
     ← map_prefixProj_pathLaw μ (AEMeasurable.of_eval hX) n]
   rfl
 
-/-- Appending the coordinate at time `n` to the first `n` coordinates with `Fin.snoc` turns their
-joint law into the law of the first `n + 1` coordinates. -/
+/-- Appending the coordinate at time {lean}`n` to the first {lean}`n` coordinates with
+{name}`Fin.snoc` turns their joint law into the law of the first $`n + 1` coordinates. -/
 theorem map_finSnoc_map_prefix_eval (μ : Measure Ω) {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ) (n : ℕ) :
     (μ.map fun ω ↦ ((fun i : Fin n ↦ X i ω), X n ω)).map
@@ -363,7 +383,7 @@ theorem map_pathLaw (μ : Measure Ω) {X : ℕ → Ω → α}
   · exact AEMeasurable.of_eval hX
 
 /-- Push a block law forward along a coordinate reindexing: selecting the coordinates of
-`blockLaw μ X k` through `g : Fin p → Fin n` yields the block law along `k ∘ g`. -/
+{lean}`blockLaw μ X k` through {lean}`g : Fin p → Fin n` yields the block law along $`k \circ g`. -/
 theorem map_blockLaw_reindex (μ : Measure Ω) {X : ι → Ω → α} {n p : ℕ}
     (k : Fin n → ι) (g : Fin p → Fin n) (hXk : ∀ j : Fin n, AEMeasurable (X (k j)) μ) :
     (blockLaw μ X k).map (fun x : Fin n → α => fun i : Fin p => x (g i)) =
@@ -374,7 +394,7 @@ theorem map_blockLaw_reindex (μ : Measure Ω) {X : ι → Ω → α} {n p : ℕ
       (AEMeasurable.of_eval hXk)]
   rfl
 
-/-- Reindexing the coordinates of path space along `φ` is measurable. -/
+/-- Reindexing the coordinates of path space along {lean}`φ` is measurable. -/
 theorem measurable_reindex (φ : ℕ → ℕ) :
     Measurable (fun x : ℕ → α => fun k => x (φ k)) :=
   Measurable.of_eval fun k => measurable_pi_apply (φ k)
@@ -401,9 +421,10 @@ theorem _root_.MeasureTheory.Measure.map_permReindex_pathLaw (μ : Measure Ω) {
   rw [hperm]
   exact map_reindex_pathLaw μ hX π
 
-/-- The first-`n` prefix marginal of a path-space measure reindexed by `φ : ℕ → ℕ` is its
-finite coordinate marginal along `i ↦ φ i`. This only uses coordinate reindexing, so it holds
-for an arbitrary function `φ`, not just a permutation. -/
+/-- The first-{lean}`n` prefix marginal of a path-space measure reindexed by
+$`\varphi : \mathbb{N} \to \mathbb{N}` is its finite coordinate marginal along
+$`i \mapsto \varphi i`. This only uses coordinate reindexing, so it holds for an arbitrary function
+{lean}`φ`, not just a permutation. -/
 theorem _root_.MeasureTheory.Measure.map_reindex_prefixProj
     (ρ : Measure (ℕ → α)) (φ : ℕ → ℕ) (n : ℕ) :
     (ρ.map (fun x : ℕ → α => fun k => x (φ k))).map (prefixProj α n) =
@@ -411,8 +432,8 @@ theorem _root_.MeasureTheory.Measure.map_reindex_prefixProj
   rw [Measure.map_map (measurable_prefixProj n) (measurable_reindex φ)]
   rfl
 
-/-- Projecting the `φ`-reindexed path law onto its first `n` coordinates gives the law of the
-block `(X (φ 0), …, X (φ (n-1)))`. -/
+/-- Projecting the {lean}`φ`-reindexed path law onto its first {lean}`n` coordinates gives the law
+of the block $`(X (\varphi 0), \ldots, X (\varphi (n-1)))`. -/
 theorem map_reindex_prefixProj_pathLaw (μ : Measure Ω) {X : ℕ → Ω → α}
     (hX : ∀ i, AEMeasurable (X i) μ) (φ : ℕ → ℕ) (n : ℕ) :
     ((pathLaw μ X).map (fun x : ℕ → α => fun k => x (φ k))).map (prefixProj α n) =
@@ -421,8 +442,8 @@ theorem map_reindex_prefixProj_pathLaw (μ : Measure Ω) {X : ℕ → Ω → α}
     map_prefixProj_pathLaw μ (AEMeasurable.of_eval fun i => hX (φ i)) n]
   rw [prefixLaw_def, blockLaw_def, blockLaw_def]
 
-/-- Projecting the prefix law on `Fin n` onto its first `m ≤ n` coordinates (via `Fin.castLE`)
-gives the prefix law on `Fin m`. -/
+/-- Projecting the prefix law on {lean}`Fin n` onto its first $`m \le n` coordinates (via
+{name}`Fin.castLE`) gives the prefix law on {lean}`Fin m`. -/
 theorem map_prefixLaw_castLE (μ : Measure Ω) {X : ℕ → Ω → α} {m n : ℕ} (hmn : m ≤ n)
     (hX : ∀ i : Fin n, AEMeasurable (X i.val) μ) :
     (prefixLaw μ X n).map (fun x : Fin n → α => fun i : Fin m => x (Fin.castLE hmn i)) =

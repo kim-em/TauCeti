@@ -8,35 +8,44 @@ module
 public import TauCeti.MeasureTheory.Function.L2Space.PlaneWave
 public import TauCeti.Probability.RandomField.Stationary
 import TauCeti.Analysis.InnerProductSpace.Gram.Rigidity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral representation of a stationary random field
 
-Let `Z` be a centred second-order stationary random field on a complete second-countable real inner
-product space `E`, with spectral measure `F`: a finite measure with
-`C(h) = cov(Z h, Z 0) = ∫ exp(i⟪h, ω⟫) dF(ω)` (`charFun F h`). Then there is a linear isometry
-`I : L²(F) → L²(P)` with centred values and `I(exp(i⟪t, ·⟫)) = Z t` almost surely for every
-`t`, and it is the only linear isometry with this property
-(`TauCeti.exists_spectralRepresentation`).
+Let $`Z` be a centred second-order stationary random field on a complete second-countable real inner
+product space $`E`, with spectral measure $`F`: a finite measure with
+$`C(h) = \operatorname{cov}(Z(h), Z(0)) = \int \exp(i\langle h, \omega\rangle)\, dF(\omega)`
+($`\operatorname{charFun}(F, h)`). Then there is a linear isometry $`I : L^2(F) \to L^2(P)` with
+centred values and $`I(\exp(i\langle t, \cdot\rangle)) = Z(t)` almost surely for every $`t`, and it
+is the only linear isometry with this property ({forward}`TauCeti.exists_spectralRepresentation`).
 
-An orthogonally scattered random measure `W` with control measure `F` is encoded by `I` through
-`W(A) = I(1_A)`, so this is the representation `Z t = ∫ exp(i⟪t, ω⟫) W(dω)`.
+An orthogonally scattered random measure $`W` with control measure $`F` is encoded by $`I` through
+$`W(A) = I(1_A)`, so this is the representation
+$`Z(t) = \int \exp(i\langle t, \omega\rangle)\, W(d\omega)`.
 
-The proof follows M. L. Stein, *Interpolation of Spatial Data*, Springer, 1999, (7), p. 23, and
-§2.6, p. 26: the plane waves `expLp F t` and the field values `Z t` have the same Gram kernel,
-`⟪expLp F s, expLp F t⟫ = C(t − s) = cov(Z s, Z t)`, and the plane waves span a dense subspace of
-`L²(F)`, so `expLp F t ↦ Z t` extends uniquely to a linear isometry
-(`TauCeti.linearIsometryOfInnerEq`). Its values are centred because integration against `P` is
-the continuous functional `⟪1, ·⟫` on `L²(P)`, which vanishes on the plane waves. See also
-R. J. Adler and J. E. Taylor, *Random Fields and Geometry*, Springer, 2007, Theorem 5.4.2, p. 110.
+The proof follows M. L. Stein, _Interpolation of Spatial Data_, Springer, 1999, (7), p. 23, and
+§2.6, p. 26: the plane waves $`\operatorname{expLp}(F, t)` and the field values $`Z(t)` have the
+same Gram kernel,
+$`\langle \operatorname{expLp}(F, s), \operatorname{expLp}(F, t)\rangle = C(t - s) = \operatorname{cov}(Z(s), Z(t))`,
+and the plane waves span a dense subspace of $`L^2(F)`, so
+$`\operatorname{expLp}(F, t) \mapsto Z(t)` extends uniquely to a linear isometry
+({name}`TauCeti.linearIsometryOfInnerEq`). Its values are centred because integration against $`P`
+is the continuous functional $`\langle 1, \cdot\rangle` on $`L^2(P)`, which vanishes on the plane
+waves. See also R. J. Adler and J. E. Taylor, _Random Fields and Geometry_, Springer, 2007, Theorem
+5.4.2, p. 110.
 
-Adapted from `exists_spectralRepresentation` in B. Braams, `lean-MSSS`
-(<https://github.com/bjbraams/lean-MSSS>), file `MSSS/RandomFields/Spectral.lean`; uniqueness is
+Adapted from
+{forward (full := TauCeti.exists_spectralRepresentation)}`exists_spectralRepresentation` in B.
+Braams, [bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS)
+({url}`https://github.com/bjbraams/lean-MSSS`), file MSSS/RandomFields/Spectral.lean; uniqueness is
 added here.
 
 ## Main results
 
-* `TauCeti.exists_spectralRepresentation`: the spectral representation and its uniqueness.
+* {forward}`TauCeti.exists_spectralRepresentation`: the spectral representation and its uniqueness.
 -/
 
 public section
@@ -49,10 +58,11 @@ namespace TauCeti
 variable {Ω E : Type*} [MeasurableSpace Ω] [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [CompleteSpace E] [SecondCountableTopology E] [MeasurableSpace E] [BorelSpace E]
 
-/-- **Spectral representation.** A centred second-order stationary field `Z` with spectral
-measure `F` is `Z t = I(exp(i⟪t, ·⟫))` almost surely, for a linear isometry `I : L²(F) → L²(P)`
-with centred values; `I` is the only linear isometry with `I(exp(i⟪t, ·⟫)) = Z t` for every `t`.
-Mean-square continuity of `Z` is not assumed: it follows from the continuity of `charFun F`. -/
+/-- *Spectral representation.* A centred second-order stationary field {lean}`Z` with spectral
+measure {lean}`F` is $`Z(t) = I(\exp(i\langle t, \cdot\rangle))` almost surely, for a linear
+isometry $`I : L^2(F) \to L^2(P)` with centred values; {name}`I` is the only linear isometry with
+$`I(\exp(i\langle t, \cdot\rangle)) = Z(t)` for every $`t`. Mean-square continuity of {lean}`Z` is
+not assumed: it follows from the continuity of {lean}`charFun F`. -/
 theorem exists_spectralRepresentation {P : Measure Ω} [IsFiniteMeasure P]
     {Z : E → Ω → ℝ} (hZ : IsSecondOrderStationary Z P) (hcent : ∀ t, P[Z t] = 0)
     (F : Measure E) [IsFiniteMeasure F]

@@ -7,36 +7,45 @@ module
 
 public import TauCeti.Probability.Distributions.Truncation
 public import TauCeti.Probability.StochasticOrder.HazardRate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional characterisations of the likelihood ratio and hazard rate orders
 
-For finite measures `μ, ν` on `ℝ` and a measurable set `s` of positive mass under both, the
-conditional laws `μ[|s]` and `ν[|s]` are probability measures. This file shows that the likelihood
-ratio order and the hazard rate order are the usual stochastic order `cdf ν[|s] ≤ cdf μ[|s]` of
-conditional laws, for all measurable `s` and for the right half-lines `s = Ioi t` respectively.
+For finite measures $`\mu, \nu` on $`\mathbb{R}` and a measurable set $`s` of positive mass under
+both, the conditional laws $`\mu[|s]` and $`\nu[|s]` are probability measures. This file shows that
+the likelihood ratio order and the hazard rate order are the usual stochastic order
+$`\operatorname{cdf}(\nu[|s]) \le \operatorname{cdf}(\mu[|s])` of conditional laws, for all
+measurable $`s` and for the right half-lines $`s = \operatorname{Ioi}(t)` respectively.
 
 ## Main results
 
-* `TauCeti.cdf_cond_le_cdf_cond_iff`: the usual order of two conditional laws at `x`, in
+* {forward}`TauCeti.cdf_cond_le_cdf_cond_iff`: the usual order of two conditional laws at $`x`, in
   cross-multiplied form.
-* `TauCeti.likelihoodRatioLE_iff_cond`: `μ ≤lr ν` exactly when `μ[|s] ≤st ν[|s]` for every
-  measurable `s` with `μ s ≠ 0` and `ν s ≠ 0`.
-* `TauCeti.hazardRateLE_iff_cond_Ioi`: `μ ≤hr ν` exactly when the residual lives at every
-  threshold `t` are ordered, `μ[|Ioi t] ≤st ν[|Ioi t]`, wherever both are defined.
+* {forward}`TauCeti.likelihoodRatioLE_iff_cond`: $`\mu \le lr \nu` exactly when
+  $`\mu[|s] \le st \nu[|s]` for every measurable $`s` with $`\mu s \ne 0` and $`\nu s \ne 0`.
+* {forward}`TauCeti.hazardRateLE_iff_cond_Ioi`: $`\mu \le hr \nu` exactly when the residual lives at
+  every threshold $`t` are ordered,
+  $`\mu[|\operatorname{Ioi}(t)] \le_{\mathrm{st}} \nu[|\operatorname{Ioi}(t)]`, wherever both are
+  defined.
 
 ## Implementation notes
 
-Comparing the conditional distribution functions at `x` is, after cross-multiplication, the
-inequality defining the likelihood ratio order for the pair `s ∩ Iic x` below `s ∩ Ioi x`. For the
-converse, a pair `s` below `t` is separated by `a = sSup s`: either `s ⊆ Iic a` and `t ⊆ Ioi a`,
-which is one cut of `s ∪ t`; or `s ⊆ Iio a` and `t ⊆ Ici a`, a limit of the cuts at points
-increasing to `a`; or `a` is a common point of `s` and `t`, and the inequality is the sum of the
-three inequalities for the pieces `s \ {a}`, `{a}` and `t \ {a}`.
+Comparing the conditional distribution functions at $`x` is, after cross-multiplication, the
+inequality defining the likelihood ratio order for the pair $`s \cap \operatorname{Iic}(x)` below
+$`s \cap \operatorname{Ioi}(x)`. For the converse, a pair $`s` below $`t` is separated by
+$`a = \operatorname{sSup}(s)`: either $`s \subseteq \operatorname{Iic}(a)` and
+$`t \subseteq \operatorname{Ioi}(a)`, which is one cut of $`s \cup t`; or
+$`s \subseteq \operatorname{Iio}(a)` and $`t \subseteq \operatorname{Ici}(a)`, a limit of the cuts
+at points increasing to $`a`; or $`a` is a common point of $`s` and $`t`, and the inequality is the
+sum of the three inequalities for the pieces $`s \setminus \{a\}`, $`\{a\}` and
+$`t \setminus \{a\}`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007: (1.B.7), p. 17, and
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007: (1.B.7), p. 17, and
   Theorem 1.C.6, p. 45.
 -/
 
@@ -50,7 +59,7 @@ namespace TauCeti
 variable {μ ν : Measure ℝ} [IsFiniteMeasure μ] [IsFiniteMeasure ν]
 
 /-- The usual order of two conditional laws at a point, cross-multiplied: it compares the masses
-of the two pieces of `s` cut at `x`. -/
+of the two pieces of {lean}`s` cut at {lean}`x`. -/
 theorem cdf_cond_le_cdf_cond_iff {s : Set ℝ} (hμs : μ s ≠ 0) (hνs : ν s ≠ 0) (x : ℝ) :
     cdf (ν[|s]) x ≤ cdf (μ[|s]) x ↔
       μ.real (s ∩ Ioi x) * ν.real (s ∩ Iic x) ≤ μ.real (s ∩ Iic x) * ν.real (s ∩ Ioi x) := by
@@ -66,7 +75,7 @@ theorem cdf_cond_le_cdf_cond_iff {s : Set ℝ} (hμs : μ s ≠ 0) (hνs : ν s 
 section LikelihoodRatio
 
 /-- The cut form of the conditional usual order, for every measurable set, including those of zero
-mass under `μ` or `ν`. -/
+mass under {lean}`μ` or {lean}`ν`. -/
 private theorem cut_le_of_cond
     (h : ∀ s : Set ℝ, MeasurableSet s → μ s ≠ 0 → ν s ≠ 0 → ∀ x, cdf (ν[|s]) x ≤ cdf (μ[|s]) x)
     {u : Set ℝ} (hu : MeasurableSet u) (x : ℝ) :
@@ -79,8 +88,8 @@ private theorem cut_le_of_cond
     positivity
   exact (cdf_cond_le_cdf_cond_iff hμu hνu x).1 (h u hu hμu hνu x)
 
-/-- A pair `s ⊆ Iic a` below `t ⊆ Ioi a` satisfies the likelihood ratio inequality: it is the cut
-of `s ∪ t` at `a`. -/
+/-- A pair {lean}`s ⊆ Iic a` below {lean}`t ⊆ Ioi a` satisfies the likelihood ratio inequality: it
+is the cut of $`s \cup t` at {lean}`a`. -/
 private theorem le_of_cond_of_subset_Iic_of_subset_Ioi
     (h : ∀ s : Set ℝ, MeasurableSet s → μ s ≠ 0 → ν s ≠ 0 → ∀ x, cdf (ν[|s]) x ≤ cdf (μ[|s]) x)
     {s t : Set ℝ} (hs : MeasurableSet s) (ht : MeasurableSet t) {a : ℝ} (hsa : s ⊆ Iic a)
@@ -93,8 +102,8 @@ private theorem le_of_cond_of_subset_Iic_of_subset_Ioi
       (disjoint_left.2 fun y hy hy' ↦ not_lt_of_ge (hsa hy) hy').inter_eq, empty_union]
   simpa [h₁, h₂] using cut_le_of_cond h (hs.union ht) a
 
-/-- A pair `s ⊆ Iio a` below `t ⊆ Ici a` satisfies the likelihood ratio inequality, as the limit
-of the inequalities for `s ∩ Iic (a - 1 / (n + 1))` below `t`. -/
+/-- A pair {lean}`s ⊆ Iio a` below {lean}`t ⊆ Ici a` satisfies the likelihood ratio inequality, as
+the limit of the inequalities for {forward_lean}`s ∩ Iic (a - 1 / (n + 1))` below {lean}`t`. -/
 private theorem le_of_cond_of_subset_Iio_of_subset_Ici
     (h : ∀ s : Set ℝ, MeasurableSet s → μ s ≠ 0 → ν s ≠ 0 → ∀ x, cdf (ν[|s]) x ≤ cdf (μ[|s]) x)
     {s t : Set ℝ} (hs : MeasurableSet s) (ht : MeasurableSet t) {a : ℝ} (hsa : s ⊆ Iio a)
@@ -118,9 +127,9 @@ private theorem le_of_cond_of_subset_Iio_of_subset_Ici
     inter_subset_right fun y hy ↦ ?_
   exact lt_of_lt_of_le (sub_lt_self a (by positivity)) (hta hy)
 
-/-- **The likelihood ratio order is the usual order of all conditional laws.** For finite
-measures `μ, ν` on `ℝ`, `μ ≤lr ν` exactly when `μ[|s] ≤st ν[|s]` for every measurable `s` of
-positive mass under both. -/
+/-- *The likelihood ratio order is the usual order of all conditional laws.* For finite measures
+$`\mu, \nu` on $`\mathbb{R}`, $`\mu \le lr \nu` exactly when $`\mu[|s] \le st \nu[|s]` for every
+measurable $`s` of positive mass under both. -/
 theorem likelihoodRatioLE_iff_cond :
     LikelihoodRatioLE μ ν ↔
       ∀ s : Set ℝ, MeasurableSet s → μ s ≠ 0 → ν s ≠ 0 →
@@ -163,9 +172,10 @@ theorem likelihoodRatioLE_iff_cond :
 
 end LikelihoodRatio
 
-/-- **The hazard rate order is the usual order of the residual lives.** For finite measures
-`μ, ν` on `ℝ`, `μ ≤hr ν` exactly when `μ[|Ioi t] ≤st ν[|Ioi t]` for every threshold `t` at which
-both survival functions are positive. -/
+/-- *The hazard rate order is the usual order of the residual lives.* For finite measures
+$`\mu, \nu` on $`\mathbb{R}`, $`\mu \le hr \nu` exactly when
+$`\mu[|\operatorname{Ioi}(t)] \le_{\mathrm{st}} \nu[|\operatorname{Ioi}(t)]` for every threshold
+$`t` at which both survival functions are positive. -/
 theorem hazardRateLE_iff_cond_Ioi :
     HazardRateLE μ ν ↔
       ∀ t : ℝ, μ (Ioi t) ≠ 0 → ν (Ioi t) ≠ 0 → ∀ x, cdf (ν[|Ioi t]) x ≤ cdf (μ[|Ioi t]) x := by

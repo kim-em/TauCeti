@@ -7,30 +7,43 @@ module
 
 public import TauCeti.Probability.Process.PathLaw.Basic
 import Mathlib.MeasureTheory.Constructions.Projective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite-dimensional marginal uniqueness
 
-A finite measure on path space `ℕ → α` is determined by its finite prefix marginals: any measure
-agreeing with it on every prefix projection (`prefixProj α n`, the projection to the first `n`
+A finite measure on path space $`\mathbb{N} \to \alpha` is determined by its finite prefix
+marginals: any measure agreeing with it on every prefix projection
+({forward_lean (ns := TauCeti.Probability)}`prefixProj α n`, the projection to the first $`n`
 coordinates) is equal to it. This is a thin ℕ-prefix wrapper over Mathlib's projective-limit
-machinery (`IsProjectiveLimit.unique`), not new measure theory.
+machinery ({name (full := MeasureTheory.IsProjectiveLimit.unique)}`IsProjectiveLimit.unique`), not
+new measure theory.
 
 The public API:
-* `measure_eq_of_prefixProj_map_eq` — the map-equality form;
-* `measure_eq_of_fin_marginals_eq` — the setwise form;
-* `prefixProjPair`, `measurable_prefixProjPair`, `prefixProjPair_comp` — the same prefix
+* {forward (full := TauCeti.Probability.measure_eq_of_prefixProj_map_eq)}`measure_eq_of_prefixProj_map_eq`
+  — the map-equality form;
+* {forward (full := TauCeti.Probability.measure_eq_of_fin_marginals_eq)}`measure_eq_of_fin_marginals_eq`
+  — the setwise form;
+* {forward (full := TauCeti.Probability.prefixProjPair)}`prefixProjPair`,
+  {forward (full := TauCeti.Probability.measurable_prefixProjPair)}`measurable_prefixProjPair`,
+  {forward (full := TauCeti.Probability.prefixProjPair_comp)}`prefixProjPair_comp` — the same prefix
   projection, carrying an extra factor along;
-* `measure_eq_of_prefixProjPair_map_eq` — paired finite-marginal uniqueness on `T × (ℕ → α)`.
+* {forward (full := TauCeti.Probability.measure_eq_of_prefixProjPair_map_eq)}`measure_eq_of_prefixProjPair_map_eq`
+  — paired finite-marginal uniqueness on $`T \times (\mathbb{N} \to \alpha)`.
 
 The paired form reduces to the unpaired one rather than reproving it. Mathlib's
-`IsProjectiveLimit` is stated for dependent products `∀ i, α i`, and `T × (ℕ → α)` is not of that
-shape — but replicating the first factor at every coordinate, `(t, x) ↦ fun n => (t, x n)`, embeds
-it in `ℕ → T × α`, which is. That map has an explicit measurable left inverse, so it is injective on
-measures, and each of its prefix marginals is read off the paired prefix marginal one step longer.
+{name}`MeasureTheory.IsProjectiveLimit` is stated for dependent products $`\forall i, \alpha(i)`,
+and $`T \times (\mathbb{N} \to \alpha)` is not of that shape — but replicating the first factor at
+every coordinate, $`(t, x) \mapsto (n \mapsto (t, x(n)))`, embeds it in
+$`\mathbb{N} \to T \times \alpha`, which is. That map has an explicit measurable left inverse, so it
+is injective on measures, and each of its prefix marginals is read off the paired prefix marginal
+one step longer.
 
-Both apply directly to probability measures, since `IsProbabilityMeasure` provides
-`IsFiniteMeasure`, so no separate probability-measure theorem is needed.
+Both apply directly to probability measures, since {name}`MeasureTheory.IsProbabilityMeasure`
+provides {name}`MeasureTheory.IsFiniteMeasure`, so no separate probability-measure theorem is
+needed.
 -/
 
 public section
@@ -46,8 +59,8 @@ namespace Probability
 variable {α : Type*} [MeasurableSpace α]
 
 omit [MeasurableSpace α] in
-/-- The restriction to a finite index set `I ⊆ {0, …, n-1}` factors through the prefix projection
-to the first `n` coordinates. -/
+/-- The restriction to a finite index set $`I \subseteq \{0, \ldots, n-1\}` factors through the
+prefix projection to the first {lean}`n` coordinates. -/
 private theorem finsetRestrict_eq_comp_prefixProj (I : Finset ℕ) {n : ℕ}
     (hn : ∀ i ∈ I, i < n) :
     (Finset.restrict I : (ℕ → α) → ((i : I) → α)) =
@@ -55,10 +68,10 @@ private theorem finsetRestrict_eq_comp_prefixProj (I : Finset ℕ) {n : ℕ}
   funext x i
   simp [prefixProj_apply]
 
-/-- **Finite-marginal uniqueness.** Two measures on `ℕ → α`, with `μ` finite, that have the same
-law under every finite prefix projection `prefixProj α n` are equal. (Finiteness of `ν` is not
-needed: projective-limit uniqueness only requires the prefix-marginal family, supplied by `μ`, to
-be finite.) -/
+/-- *Finite-marginal uniqueness.* Two measures on $`\mathbb{N} \to \alpha`, with {lean}`μ` finite,
+that have the same law under every finite prefix projection {forward_lean}`prefixProj α n` are
+equal. (Finiteness of {lean}`ν` is not needed: projective-limit uniqueness only requires the
+prefix-marginal family, supplied by {lean}`μ`, to be finite.) -/
 theorem measure_eq_of_prefixProj_map_eq {μ ν : Measure (ℕ → α)} [IsFiniteMeasure μ]
     (h : ∀ n, μ.map (prefixProj α n) = ν.map (prefixProj α n)) : μ = ν := by
   -- The two `Finset ℕ`-restriction families agree: a finite index set `I` sits inside the
@@ -81,15 +94,15 @@ theorem measure_eq_of_prefixProj_map_eq {μ ν : Measure (ℕ → α)} [IsFinite
   exact IsProjectiveLimit.unique (P := fun I => μ.map I.restrict)
     (fun I => rfl) (fun I => (key I).symm)
 
-/-- **Finite-marginal uniqueness, setwise form**: two measures on `ℕ → α`, with `μ` finite,
-agreeing on every measurable prefix-cylinder are equal. It assumes only `μ` is finite; `ν`'s
-finiteness is forced by the conclusion. -/
+/-- *Finite-marginal uniqueness, setwise form*: two measures on $`\mathbb{N} \to \alpha`, with
+{lean}`μ` finite, agreeing on every measurable prefix-cylinder are equal. It assumes only {lean}`μ`
+is finite; {lean}`ν`'s finiteness is forced by the conclusion. -/
 theorem measure_eq_of_fin_marginals_eq {μ ν : Measure (ℕ → α)} [IsFiniteMeasure μ]
     (h : ∀ (n : ℕ) (S : Set (Fin n → α)), MeasurableSet S →
       μ.map (prefixProj α n) S = ν.map (prefixProj α n) S) : μ = ν :=
   measure_eq_of_prefixProj_map_eq fun n => Measure.ext fun S hS => h n S hS
 
-/-- The prefix map onto the first `n` path coordinates, keeping the first factor. -/
+/-- The prefix map onto the first {lean}`n` path coordinates, keeping the first factor. -/
 def prefixProjPair (T α : Type*) (n : ℕ) : T × (ℕ → α) → T × (Fin n → α) :=
   fun q => (q.1, fun i : Fin n => q.2 i)
 
@@ -117,12 +130,12 @@ theorem prefixProjPair_comp {T α : Type*} {m n : ℕ} (hmn : m ≤ n) : prefixP
   funext q
   simp only [prefixProjPair, Function.comp_apply, Fin.val_castLE]
 
-/-- **Paired finite-marginal uniqueness.** Two measures on `T × (ℕ → α)` that agree under every
-prefix projection — keeping the `T` coordinate — are equal.
+/-- *Paired finite-marginal uniqueness.* Two measures on $`T \times (\mathbb{N} \to \alpha)` that
+agree under every prefix projection — keeping the {lean}`T` coordinate — are equal.
 
-As with `measure_eq_of_prefixProj_map_eq`, only one of the two measures need be assumed finite: the
-`n = 0` projection already forces the total masses to agree, since `prefixProjPair` retains the
-first factor even at the empty prefix. -/
+As with {name}`measure_eq_of_prefixProj_map_eq`, only one of the two measures need be assumed
+finite: the $`n = 0` projection already forces the total masses to agree, since
+{name}`prefixProjPair` retains the first factor even at the empty prefix. -/
 theorem measure_eq_of_prefixProjPair_map_eq {T : Type*} [MeasurableSpace T]
     {μ ν : Measure (T × (ℕ → α))} [IsFiniteMeasure μ]
     (h : ∀ n, μ.map (prefixProjPair T α n) = ν.map (prefixProjPair T α n)) : μ = ν := by

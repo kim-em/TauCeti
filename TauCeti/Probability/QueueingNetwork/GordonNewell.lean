@@ -10,56 +10,66 @@ public import TauCeti.LinearAlgebra.Matrix.Communication
 public import TauCeti.Data.Fin.Tuple.NatAntidiagonal
 public import TauCeti.Combinatorics.WeightedDigraph.OutLaplacian
 import TauCeti.Logic.Function.Update
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Closed migration processes and the Gordon–Newell product form
 
-A closed migration process (a closed Jackson network) has `J` stations and a fixed number `N` of
-customers, none of whom enter or leave. A customer moves from station `j` to station `k ≠ j` at
-rate `lam j k * φ j (n j)` when `n j > 0`. The states are the vectors `n : Fin J → ℕ` with
-`∑_j n j = N`, the finite type `ClosedState J N`. The data are real: the routing matrix `lam` is
-Metzler, and the service function `φ j r` is read only at `r ≥ 1`. The rates are those of the
-open migration process `TauCeti.Probability.jacksonRate` with no entries and no exits
-(`ofReal_closedRate`).
+A closed migration process (a closed Jackson network) has $`J` stations and a fixed number $`N` of
+customers, none of whom enter or leave. A customer moves from station $`j` to station $`k \ne j` at
+rate $`\operatorname{lam}(j, k) \cdot \varphi(j, n(j))` when $`n(j) > 0`. The states are the vectors
+$`n : \operatorname{Fin}(J) \to \mathbb{N}` with $`\sum_j n j = N`, the finite type
+{forward_lean (ns := TauCeti.Probability)}`ClosedState J N`. The data are real: the routing matrix
+$`\operatorname{lam}` is Metzler, and the service function $`\varphi j r` is read only at
+$`r \ge 1`. The rates are those of the open migration process
+{name}`TauCeti.Probability.jacksonRate` with no entries and no exits
+({forward (full := TauCeti.Probability.ofReal_closedRate)}`ofReal_closedRate`).
 
 ## Main definitions
 
-* `TauCeti.Probability.closedRate lam φ n m`: the rate from `n` to `m`.
-* `TauCeti.Probability.ClosedState J N`: the states with `J` stations and `N` customers.
-* `TauCeti.Probability.closedGenerator lam φ N`: the generator on `ClosedState J N`, the
-  negative of the out-degree Laplacian `TauCeti.outLaplacian` of the rates: the rates off the
-  diagonal and minus the row sums of the rates on it.
-* `TauCeti.Probability.closedWeight α φ n`: the product weight
-  `∏_j α j ^ n j / ∏_{r = 1}^{n j} φ j r`.
-* `TauCeti.Probability.normalizingConstant α φ N`: the sum `G(N)` of the product weights over
-  the states with `N` customers.
-* `TauCeti.Probability.closedLaw α φ N n`: the **Gordon–Newell law**, `closedWeight α φ n / G(N)`
-  on the states with `N` customers and `0` elsewhere.
+* $`\operatorname{closedRate}(\operatorname{lam}, \varphi, n, m)`: the rate from $`n` to $`m`.
+* {forward_lean}`TauCeti.Probability.ClosedState J N`: the states with $`J` stations and $`N`
+  customers.
+* $`\operatorname{closedGenerator}(\operatorname{lam}, \varphi, N)`: the generator on
+  {forward_lean (ns := TauCeti.Probability)}`ClosedState J N`, the negative of the out-degree
+  Laplacian {name}`TauCeti.outLaplacian` of the rates: the rates off the diagonal and minus the row
+  sums of the rates on it.
+* {forward_lean}`TauCeti.Probability.closedWeight α φ n`: the product weight
+  $`\prod_j \alpha j^n j / \prod_{r = 1}^{n j} \varphi j r`.
+* {forward_lean}`TauCeti.Probability.normalizingConstant α φ N`: the sum $`G(N)` of the product
+  weights over the states with $`N` customers.
+* {forward_lean}`TauCeti.Probability.closedLaw α φ N n`: the *Gordon–Newell law*,
+  $`\operatorname{closedWeight}(\alpha, \varphi, n) / G(N)` on the states with $`N` customers and
+  $`0` elsewhere.
 
 ## Main statements
 
-* `TauCeti.Probability.isQMatrix_closedGenerator`: for a Metzler routing matrix and nonnegative
-  service rates the generator is a Q-matrix.
-* `TauCeti.Probability.isIrreducibleGenerator_closedGenerator`: if the routing matrix is an
+* {forward}`TauCeti.Probability.isQMatrix_closedGenerator`: for a Metzler routing matrix and
+  nonnegative service rates the generator is a Q-matrix.
+* {forward}`TauCeti.Probability.isIrreducibleGenerator_closedGenerator`: if the routing matrix is an
   irreducible generator and the service rates are positive, so is the generator of the closed
   network with any number of customers.
-* `TauCeti.Probability.vecMul_closedLaw_closedGenerator_eq_zero`: if `α ≥ 0` solves the traffic
-  equations `α j ∑_{k ≠ j} lam j k = ∑_{k ≠ j} α k lam k j`, the Gordon–Newell law is annihilated
-  by the generator. With `α > 0` and at least one station it is a probability vector
-  (`sum_closedLaw`, `closedLaw_nonneg`).
+* {forward}`TauCeti.Probability.vecMul_closedLaw_closedGenerator_eq_zero`: if $`\alpha \ge 0` solves
+  the traffic equations
+  $`\alpha(j) \sum_{k \ne j} \operatorname{lam}(j, k) = \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`,
+  the Gordon–Newell law is annihilated by the generator. With $`\alpha > 0` and at least one station
+  it is a probability vector ({forward (full := TauCeti.Probability.sum_closedLaw)}`sum_closedLaw`,
+  {forward (full := TauCeti.Probability.closedLaw_nonneg)}`closedLaw_nonneg`).
 
-The irreducibility proof moves one customer at a time along a chain of stations of positive
-routing rate, each move bringing the state closer to the target in `ℓ¹` distance. Stationarity is
-Jackson's theorem (`TauCeti.Probability.isBalanced_jacksonWeight`) for the open network with no
-entries and no exits, restricted to the closed class of states with `N` customers
-(`TauCeti.Probability.IsBalanced.subtype`), and read as `p ᵥ* Q = 0` through
-`TauCeti.Probability.isBalanced_ofReal_iff_vecMul_eq_zero`.
+The irreducibility proof moves one customer at a time along a chain of stations of positive routing
+rate, each move bringing the state closer to the target in $`\mathcal{l}^1` distance. Stationarity
+is Jackson's theorem ({name}`TauCeti.Probability.isBalanced_jacksonWeight`) for the open network
+with no entries and no exits, restricted to the closed class of states with $`N` customers
+({name}`TauCeti.Probability.IsBalanced.subtype`), and read as $`p \, Q = 0` (with $`p` a row vector)
+through {name}`TauCeti.Probability.isBalanced_ofReal_iff_vecMul_eq_zero`.
 
 ## References
 
-* F. P. Kelly, *Reversibility and Stochastic Networks*, Wiley, 1979, (2.1) p. 40, (2.2) p. 41,
+* F. P. Kelly, _Reversibility and Stochastic Networks_, Wiley, 1979, (2.1) p. 40, (2.2) p. 41,
   Theorem 2.3, p. 41, with its proof on p. 42.
-* W. J. Gordon and G. F. Newell, *Closed queuing systems with exponential servers*, Operations
+* W. J. Gordon and G. F. Newell, _Closed queuing systems with exponential servers_, Operations
   Research 15 (1967), 254–265.
 -/
 
@@ -72,20 +82,21 @@ namespace TauCeti.Probability
 
 variable {J : ℕ}
 
-/-- The rates of a **closed migration process** on `Fin J → ℕ`: a customer moves from station
-`j` to station `k ≠ j` at rate `lam j k * φ j (n j)` when `n j > 0`. -/
+/-- The rates of a *closed migration process* on {lean}`Fin J → ℕ`: a customer moves from station
+$`j` to station $`k \ne j` at rate $`\operatorname{lam}(j, k) \cdot \varphi(j, n(j))` when
+$`n(j) > 0`. -/
 noncomputable def closedRate (lam : Fin J → Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (n m : Fin J → ℕ) :
     ℝ :=
   ∑ j, ∑ k, if j ≠ k ∧ 0 < n j ∧ m = update (update n j (n j - 1)) k (n k + 1)
     then lam j k * φ j (n j) else 0
 
-/-- The defining formula of `closedRate`. -/
+/-- The defining formula of {name}`closedRate`. -/
 theorem closedRate_def (lam : Fin J → Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (n m : Fin J → ℕ) :
     closedRate lam φ n m =
       ∑ j, ∑ k, if j ≠ k ∧ 0 < n j ∧ m = update (update n j (n j - 1)) k (n k + 1)
         then lam j k * φ j (n j) else 0 := (rfl)
 
-/-- The rate of moving one customer from `a` to `b ≠ a` is `lam a b * φ a (n a)`. -/
+/-- The rate of moving one customer from {lean}`a` to $`b \ne a` is {lean}`lam a b * φ a (n a)`. -/
 theorem closedRate_update_update (lam : Fin J → Fin J → ℝ) (φ : Fin J → ℕ → ℝ)
     {n : Fin J → ℕ} {a b : Fin J} (hab : a ≠ b) (ha : 0 < n a) :
     closedRate lam φ n (update (update n a (n a - 1)) b (n b + 1)) = lam a b * φ a (n a) := by
@@ -116,7 +127,7 @@ theorem closedRate_nonneg {lam : Fin J → Fin J → ℝ} (hlam : IsMetzler lam)
   split_ifs with h
   exacts [mul_nonneg (hlam.apply_nonneg h.1) (hφ j _ h.2.1), le_rfl]
 
-/-- Through `Real.toNNReal`, the rates of a closed migration process are those of the open
+/-- Through {name}`Real.toNNReal`, the rates of a closed migration process are those of the open
 migration process with the same routing and service rates and no entries or exits. -/
 theorem ofReal_closedRate {lam : Fin J → Fin J → ℝ} (hlam : IsMetzler lam)
     {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 ≤ φ j r) (n m : Fin J → ℕ) :
@@ -136,11 +147,11 @@ theorem ofReal_closedRate {lam : Fin J → Fin J → ℝ} (hlam : IsMetzler lam)
   · rw [ENNReal.ofReal, Real.toNNReal_mul (hlam.apply_nonneg h.1), ENNReal.coe_mul]
   · exact ENNReal.ofReal_zero
 
-/-- The **states of a closed network** with `J` stations and `N` customers. -/
+/-- The *states of a closed network* with {lean}`J` stations and {lean}`N` customers. -/
 abbrev ClosedState (J N : ℕ) := {n : Fin J → ℕ // n ∈ Nat.antidiagonalTuple J N}
 
-/-- A rate of a closed migration process vanishes from a state with `N` customers to a state with
-a different number of customers. -/
+/-- A rate of a closed migration process vanishes from a state with {lean}`N` customers to a state
+with a different number of customers. -/
 private theorem closedRate_eq_zero_of_mem_of_notMem (lam : Fin J → Fin J → ℝ)
     (φ : Fin J → ℕ → ℝ) {N : ℕ} {n m : Fin J → ℕ} (hn : n ∈ Nat.antidiagonalTuple J N)
     (hm : m ∉ Nat.antidiagonalTuple J N) : closedRate lam φ n m = 0 := by
@@ -148,8 +159,8 @@ private theorem closedRate_eq_zero_of_mem_of_notMem (lam : Fin J → Fin J → �
   rintro ⟨hjk, hj, rfl⟩
   exact hm (Nat.update_update_sub_one_add_one_mem_antidiagonalTuple hn hjk hj)
 
-/-- A rate of a closed migration process vanishes from a state with other than `N` customers to a
-state with `N` customers. -/
+/-- A rate of a closed migration process vanishes from a state with other than {lean}`N` customers
+to a state with {lean}`N` customers. -/
 private theorem closedRate_eq_zero_of_notMem_of_mem (lam : Fin J → Fin J → ℝ)
     (φ : Fin J → ℕ → ℝ) {N : ℕ} {n m : Fin J → ℕ} (hn : n ∉ Nat.antidiagonalTuple J N)
     (hm : m ∈ Nat.antidiagonalTuple J N) : closedRate lam φ n m = 0 := by
@@ -158,14 +169,14 @@ private theorem closedRate_eq_zero_of_notMem_of_mem (lam : Fin J → Fin J → �
   obtain ⟨⟨hkj, hk⟩, rfl⟩ := update_update_sub_one_add_one_eq_iff.1 h
   exact hn (Nat.update_update_sub_one_add_one_mem_antidiagonalTuple hm hkj.symm hk)
 
-/-- The **generator of a closed migration process** with `N` customers, on its finite state
+/-- The *generator of a closed migration process* with {lean}`N` customers, on its finite state
 space: the negative of the out-degree Laplacian of the rates, so the rates off the diagonal, and
 minus the row sums of the rates on it. -/
 noncomputable def closedGenerator (lam : Fin J → Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) :
     Matrix (ClosedState J N) (ClosedState J N) ℝ :=
   -outLaplacian fun n m : ClosedState J N ↦ closedRate lam φ n m
 
-/-- The defining formula of `closedGenerator`. -/
+/-- The defining formula of {name}`closedGenerator`. -/
 theorem closedGenerator_def (lam : Fin J → Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) :
     closedGenerator lam φ N = -outLaplacian fun n m : ClosedState J N ↦ closedRate lam φ n m :=
   (rfl)
@@ -185,7 +196,7 @@ theorem closedGenerator_apply_self (lam : Fin J → Fin J → ℝ) (φ : Fin J �
     sum_erase (f := fun m : ClosedState J N ↦ closedRate lam φ n m) _ (closedRate_self lam φ n)]
 
 /-- For a Metzler routing matrix and nonnegative service rates, the generator of a closed
-migration process is a **Q-matrix**. -/
+migration process is a *Q-matrix*. -/
 theorem isQMatrix_closedGenerator {lam : Fin J → Fin J → ℝ} (hlam : IsMetzler lam)
     {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 ≤ φ j r) (N : ℕ) :
     (closedGenerator lam φ N).IsQMatrix := by
@@ -195,9 +206,10 @@ theorem isQMatrix_closedGenerator {lam : Fin J → Fin J → ℝ} (hlam : IsMetz
   · simp only [closedGenerator_def, Matrix.neg_apply, sum_neg_distrib, sum_outLaplacian_apply,
       neg_zero]
 
-/-- If station `c` leads to station `b` for the routing matrix and the state `x` has a customer
-at `c`, then `x` leads, for the generator, to the state `y` with `y + e_c = x + e_b`: one customer
-travels from `c` to `b` along a chain of positive routing rates. -/
+/-- If station {lean}`c` leads to station {lean}`b` for the routing matrix and the state {lean}`x`
+has a customer at {lean}`c`, then {lean}`x` leads, for the generator, to the state {lean}`y` with
+$`y + e_c = x + e_b`: one customer travels from {lean}`c` to {lean}`b` along a chain of positive
+routing rates. -/
 private theorem leadsTo_closedGenerator_of_leadsTo {lam : Fin J → Fin J → ℝ}
     {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 < φ j r) {N : ℕ} {c b : Fin J}
     (hcb : LeadsTo lam c b) :
@@ -226,9 +238,9 @@ private theorem leadsTo_closedGenerator_of_leadsTo {lam : Fin J → Fin J → �
     · refine add_right_cancel (b := Pi.single c 1) ?_
       rw [add_right_comm, hxy, add_right_comm z.val, hz, add_right_comm]
 
-/-- If the routing matrix is an irreducible generator and the service rates are positive, then
-the generator of the closed migration process with `N` customers is an **irreducible generator**:
-every state with `N` customers leads to every other. -/
+/-- If the routing matrix is an irreducible generator and the service rates are positive, then the
+generator of the closed migration process with {lean}`N` customers is an *irreducible generator*:
+every state with {lean}`N` customers leads to every other. -/
 theorem isIrreducibleGenerator_closedGenerator {lam : Fin J → Fin J → ℝ}
     (hirr : IsIrreducibleGenerator lam) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 < φ j r) (N : ℕ) : (closedGenerator lam φ N).IsIrreducibleGenerator := by
@@ -259,27 +271,27 @@ theorem isIrreducibleGenerator_closedGenerator {lam : Fin J → Fin J → ℝ}
   · simp only [n', update_of_ne hab, update_self]
     omega
 
-/-- The **product weight** of a state: `∏_j α j ^ n j / ∏_{r = 1}^{n j} φ j r`. -/
+/-- The *product weight* of a state: $`\prod_j \alpha j^n j / \prod_{r = 1}^{n j} \varphi j r`. -/
 noncomputable def closedWeight (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (n : Fin J → ℕ) : ℝ :=
   ∏ j, α j ^ n j / ∏ r ∈ Icc 1 (n j), φ j r
 
-/-- The defining formula of `closedWeight`. -/
+/-- The defining formula of {name}`closedWeight`. -/
 theorem closedWeight_def (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (n : Fin J → ℕ) :
     closedWeight α φ n = ∏ j, α j ^ n j / ∏ r ∈ Icc 1 (n j), φ j r := (rfl)
 
-/-- For `α ≥ 0` and nonnegative service rates, the product weights are nonnegative. -/
+/-- For $`\alpha \ge 0` and nonnegative service rates, the product weights are nonnegative. -/
 theorem closedWeight_nonneg {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 ≤ φ j r) (n : Fin J → ℕ) : 0 ≤ closedWeight α φ n :=
   prod_nonneg fun j _ ↦ div_nonneg (pow_nonneg (hα j) _)
     (prod_nonneg fun r hr ↦ hφ j r (mem_Icc.1 hr).1)
 
-/-- For `α > 0` and positive service rates, the product weights are positive. -/
+/-- For $`\alpha > 0` and positive service rates, the product weights are positive. -/
 theorem closedWeight_pos {α : Fin J → ℝ} (hα : ∀ j, 0 < α j) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 < φ j r) (n : Fin J → ℕ) : 0 < closedWeight α φ n :=
   prod_pos fun j _ ↦ div_pos (pow_pos (hα j) _) (prod_pos fun r hr ↦ hφ j r (mem_Icc.1 hr).1)
 
-/-- Through `Real.toNNReal`, the product weights of a closed migration process are the product
-weights `TauCeti.Probability.jacksonWeight` of the open migration process. -/
+/-- Through {name}`Real.toNNReal`, the product weights of a closed migration process are the product
+weights {name}`TauCeti.Probability.jacksonWeight` of the open migration process. -/
 theorem ofReal_closedWeight {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 ≤ φ j r) (n : Fin J → ℕ) :
     ENNReal.ofReal (closedWeight α φ n) =
@@ -296,16 +308,16 @@ theorem ofReal_closedWeight {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j) {φ :
   refine prod_congr rfl fun r _ ↦ ?_
   rw [ENNReal.ofReal, Real.toNNReal_div (hα j)]
 
-/-- The **normalising constant** `G(N)`: the sum of the product weights over the states with `N`
-customers. -/
+/-- The *normalising constant* $`G(N)`: the sum of the product weights over the states with
+{lean}`N` customers. -/
 noncomputable def normalizingConstant (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) : ℝ :=
   ∑ n ∈ Nat.antidiagonalTuple J N, closedWeight α φ n
 
-/-- The defining formula of `normalizingConstant`. -/
+/-- The defining formula of {name}`normalizingConstant`. -/
 theorem normalizingConstant_def (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) :
     normalizingConstant α φ N = ∑ n ∈ Nat.antidiagonalTuple J N, closedWeight α φ n := (rfl)
 
-/-- With at least one station, `α > 0` and positive service rates, the normalising constant is
+/-- With at least one station, $`\alpha > 0` and positive service rates, the normalising constant is
 positive. -/
 theorem normalizingConstant_pos [NeZero J] {α : Fin J → ℝ} (hα : ∀ j, 0 < α j)
     {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 < φ j r) (N : ℕ) :
@@ -314,30 +326,32 @@ theorem normalizingConstant_pos [NeZero J] {α : Fin J → ℝ} (hα : ∀ j, 0 
   rw [Nat.mem_antidiagonalTuple, sum_pi_single']
   simp
 
-/-- The **Gordon–Newell law** with `N` customers: `closedWeight α φ n / G(N)` on the states with
-`N` customers, and `0` elsewhere. -/
+/-- The *Gordon–Newell law* with {lean}`N` customers:
+$`\operatorname{closedWeight}(\alpha, \varphi, n) / G(N)` on the states with {lean}`N` customers,
+and $`0` elsewhere. -/
 noncomputable def closedLaw (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) (n : Fin J → ℕ) : ℝ :=
   if n ∈ Nat.antidiagonalTuple J N then closedWeight α φ n / normalizingConstant α φ N else 0
 
-/-- The defining formula of `closedLaw`. -/
+/-- The defining formula of {name}`closedLaw`. -/
 theorem closedLaw_def (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) (N : ℕ) (n : Fin J → ℕ) :
     closedLaw α φ N n = if n ∈ Nat.antidiagonalTuple J N then
       closedWeight α φ n / normalizingConstant α φ N else 0 := (rfl)
 
-/-- On the states with `N` customers, the Gordon–Newell law is the normalised product weight. -/
+/-- On the states with {lean}`N` customers, the Gordon–Newell law is the normalised product weight.
+-/
 @[simp]
 theorem closedLaw_of_mem (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) {N : ℕ} {n : Fin J → ℕ}
     (hn : n ∈ Nat.antidiagonalTuple J N) :
     closedLaw α φ N n = closedWeight α φ n / normalizingConstant α φ N := by
   rw [closedLaw_def, ite_eq_left hn]
 
-/-- The Gordon–Newell law vanishes off the states with `N` customers. -/
+/-- The Gordon–Newell law vanishes off the states with {lean}`N` customers. -/
 @[simp]
 theorem closedLaw_of_notMem (α : Fin J → ℝ) (φ : Fin J → ℕ → ℝ) {N : ℕ} {n : Fin J → ℕ}
     (hn : n ∉ Nat.antidiagonalTuple J N) : closedLaw α φ N n = 0 := by
   rw [closedLaw_def, ite_eq_right hn]
 
-/-- For `α ≥ 0` and nonnegative service rates, the Gordon–Newell law is nonnegative. -/
+/-- For $`\alpha \ge 0` and nonnegative service rates, the Gordon–Newell law is nonnegative. -/
 theorem closedLaw_nonneg {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 ≤ φ j r) (N : ℕ) (n : Fin J → ℕ) : 0 ≤ closedLaw α φ N n := by
   by_cases hn : n ∈ Nat.antidiagonalTuple J N
@@ -346,24 +360,24 @@ theorem closedLaw_nonneg {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j) {φ : Fi
       (sum_nonneg fun m _ ↦ closedWeight_nonneg hα hφ m)
   · rw [closedLaw_of_notMem α φ hn]
 
-/-- If the normalising constant is nonzero, the Gordon–Newell law sums to `1` over the states
-with `N` customers. -/
+/-- If the normalising constant is nonzero, the Gordon–Newell law sums to $`1` over the states
+with {lean}`N` customers. -/
 theorem sum_closedLaw_of_ne_zero {α : Fin J → ℝ} {φ : Fin J → ℕ → ℝ} {N : ℕ}
     (hG : normalizingConstant α φ N ≠ 0) : ∑ n : ClosedState J N, closedLaw α φ N n = 1 := by
   rw [sum_coe_sort (Nat.antidiagonalTuple J N) (closedLaw α φ N),
     sum_congr rfl fun n hn ↦ closedLaw_of_mem α φ hn, ← sum_div, ← normalizingConstant_def,
     div_self hG]
 
-/-- With at least one station, `α > 0` and positive service rates, the Gordon–Newell law sums to
-`1` over the states with `N` customers. -/
+/-- With at least one station, $`\alpha > 0` and positive service rates, the Gordon–Newell law sums
+to $`1` over the states with {lean}`N` customers. -/
 theorem sum_closedLaw [NeZero J] {α : Fin J → ℝ} (hα : ∀ j, 0 < α j) {φ : Fin J → ℕ → ℝ}
     (hφ : ∀ j r, 1 ≤ r → 0 < φ j r) (N : ℕ) : ∑ n : ClosedState J N, closedLaw α φ N n = 1 :=
   sum_closedLaw_of_ne_zero (normalizingConstant_pos hα hφ N).ne'
 
-/-- **The product weights are stationary.** For a Metzler routing matrix,
-positive service rates and a solution `α ≥ 0` of the traffic equations
-`α j ∑_{k ≠ j} lam j k = ∑_{k ≠ j} α k lam k j`, the product weights on the states with `N`
-customers are annihilated by the generator. -/
+/-- *The product weights are stationary.* For a Metzler routing matrix, positive service rates and a
+solution $`\alpha \ge 0` of the traffic equations
+$`\alpha(j) \sum_{k \ne j} \operatorname{lam}(j, k) = \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`,
+the product weights on the states with {lean}`N` customers are annihilated by the generator. -/
 theorem vecMul_closedWeight_closedGenerator_eq_zero {lam : Fin J → Fin J → ℝ}
     (hlam : IsMetzler lam) {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 < φ j r)
     {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j)
@@ -395,10 +409,11 @@ theorem vecMul_closedWeight_closedGenerator_eq_zero {lam : Fin J → Fin J → �
   simp_rw [← ofReal_closedWeight hα hφ', ← ofReal_closedRate hlam hφ'] at hbal
   exact (isBalanced_congr fun n m h ↦ by rw [closedGenerator_apply_of_ne lam φ h]).2 hbal
 
-/-- **The Gordon–Newell law is stationary.** For a Metzler routing matrix, positive service
-rates and a solution `α ≥ 0` of the traffic equations
-`α j ∑_{k ≠ j} lam j k = ∑_{k ≠ j} α k lam k j`, the Gordon–Newell law with `N` customers is
-annihilated by the generator of the closed migration process. -/
+/-- *The Gordon–Newell law is stationary.* For a Metzler routing matrix, positive service rates and
+a solution $`\alpha \ge 0` of the traffic equations
+$`\alpha(j) \sum_{k \ne j} \operatorname{lam}(j, k) = \sum_{k \ne j} \alpha(k) \operatorname{lam}(k, j)`,
+the Gordon–Newell law with {lean}`N` customers is annihilated by the generator of the closed
+migration process. -/
 theorem vecMul_closedLaw_closedGenerator_eq_zero {lam : Fin J → Fin J → ℝ}
     (hlam : IsMetzler lam) {φ : Fin J → ℕ → ℝ} (hφ : ∀ j r, 1 ≤ r → 0 < φ j r)
     {α : Fin J → ℝ} (hα : ∀ j, 0 ≤ α j)

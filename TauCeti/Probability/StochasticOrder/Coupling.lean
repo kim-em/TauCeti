@@ -9,6 +9,8 @@ public import TauCeti.Probability.StochasticOrder.UpperSets
 import TauCeti.MeasureTheory.OptimalTransport.Cost.Constraint
 import TauCeti.MeasureTheory.OptimalTransport.Duality.LowerSemicontinuous
 
+set_option doc.verso true
+
 /-!
 # Ordered couplings on Polish spaces
 
@@ -23,9 +25,9 @@ which gives a coupling with zero mass on unordered pairs.
 
 ## References
 
-* S. T. Rachev and L. Rüschendorf, *Mass Transportation Problems*, vol. I, Springer, 1998,
+* S. T. Rachev and L. Rüschendorf, _Mass Transportation Problems_, vol. I, Springer, 1998,
   Theorem 3.5.5, pp. 146–147.
-* T. M. Liggett, *Interacting Particle Systems*, Springer, 1985, Chapter II, Theorem 2.4.
+* T. M. Liggett, _Interacting Particle Systems_, Springer, 1985, Chapter II, Theorem 2.4.
 -/
 
 public section
@@ -69,7 +71,7 @@ private theorem transportCost_constraint_le_eq_zero (h : StochasticLE μ ν) :
   rw [kantorovichDualValue_def]
   linarith
 
-/-- **The ordered-coupling theorem.** For Borel probability measures on a Polish space whose
+/-- *The ordered-coupling theorem.* For Borel probability measures on a Polish space whose
 order relation is closed, stochastic comparison is equivalent to the existence of an almost
 surely ordered coupling. A preorder suffices; antisymmetry is not required. -/
 theorem stochasticLE_iff_exists_isCoupling (μ ν : Measure α) [IsProbabilityMeasure μ]

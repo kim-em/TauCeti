@@ -10,51 +10,57 @@ public import TauCeti.Probability.Distributions.MultivariateT.Basic
 import TauCeti.Probability.Distributions.Mixture.Basic
 import TauCeti.Probability.Distributions.MultivariateT.GaussianLimit
 import TauCeti.Probability.Distributions.MultivariateT.PDF
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral measure of the Matérn correlation
 
-For a smoothness `ν > 0` and a scale `θ > 0`, the Matérn spectral measure on `ℝ^d` has the density
-`Γ(ν + d/2) / (Γ(ν) π^{d/2}) θ^d (1 + θ² ‖ω‖²)^{-ν - d/2}` with respect to Lebesgue measure. It is a
-probability measure, and its characteristic function is the Matérn correlation
-`h ↦ φ_{ν,θ}(‖h‖)`, in every dimension `d`.
+For a smoothness $`\nu > 0` and a scale $`\theta > 0`, the Matérn spectral measure on
+$`\mathbb{R}^d` has the density
+$`\frac{\Gamma(\nu + d/2)}{\Gamma(\nu) \pi^{d/2}} \theta^d (1 + \theta^2 \|\omega\|^2)^{-\nu - d/2}`
+with respect to Lebesgue measure. It is a probability measure, and its characteristic function is
+the Matérn correlation $`h \mapsto \varphi_{\nu,\theta}(\|h\|)`, in every dimension $`d`.
 
-The Matérn spectral measure is the centred multivariate t law with `2 ν` degrees of freedom and
-scale matrix `(2 ν θ²)⁻¹ • 1`. Both facts above follow from this: the t law is a mixture of
-centred Gaussian laws over a gamma-distributed precision, so its characteristic function is the
-same mixture of Gaussian functions, and this mixture is the Macdonald integral for `K_ν`,
-`φ_{ν,θ}(t) = E exp (-t² / (4 θ² V))` with `V` of law `Γ(ν, 1)`. The convergence of t laws to a
-Gaussian law for large degrees of freedom gives the Gaussian limit
-`φ_{ν,1/(2√ν)}(t) → exp (-t²)` as `ν → ∞`.
+The Matérn spectral measure is the centred multivariate t law with $`2 \nu` degrees of freedom and
+scale matrix $`(2 \nu \theta^2)^{-1} \cdot 1`. Both facts above follow from this: the t law is a
+mixture of centred Gaussian laws over a gamma-distributed precision, so its characteristic function
+is the same mixture of Gaussian functions, and this mixture is the Macdonald integral for
+$`K_{\nu}`, $`\varphi_{\nu,\theta}(t) = E \exp (-t^2 / (4 \theta^2 V))` with $`V` of law
+$`\Gamma(\nu, 1)`. The convergence of t laws to a Gaussian law for large degrees of freedom gives
+the Gaussian limit $`\varphi_{\nu,1/(2\sqrt{\nu})}(t) \to \exp (-t^2)` as $`\nu \to \infty`.
 
 ## Main definitions
 
-* `TauCeti.maternSpectralDensity`, `TauCeti.maternSpectralMeasure`: the Matérn spectral density
-  and the Matérn spectral measure on `EuclideanSpace ℝ (Fin d)`.
+* {forward}`TauCeti.maternSpectralDensity`, {forward}`TauCeti.maternSpectralMeasure`: the Matérn
+  spectral density and the Matérn spectral measure on {forward_lean}`EuclideanSpace ℝ (Fin d)`.
 
 ## Main results
 
-* `TauCeti.maternCorrelation_eq_integral_gammaMeasure`: the Matérn correlation is a gamma mixture
-  of Gaussian functions.
-* `TauCeti.maternSpectralMeasure_eq_multivariateTMeasure`: the Matérn spectral measure is a
+* {forward}`TauCeti.maternCorrelation_eq_integral_gammaMeasure`: the Matérn correlation is a gamma
+  mixture of Gaussian functions.
+* {forward}`TauCeti.maternSpectralMeasure_eq_multivariateTMeasure`: the Matérn spectral measure is a
   multivariate t law.
-* `TauCeti.isProbabilityMeasure_maternSpectralMeasure`, `TauCeti.charFun_maternSpectralMeasure`:
-  the Matérn spectral measure is a probability measure with characteristic function
-  `φ_{ν,θ}(‖h‖)`.
-* `TauCeti.tendsto_maternCorrelation_gaussian`: the Gaussian limit.
+* {forward}`TauCeti.isProbabilityMeasure_maternSpectralMeasure`,
+  {forward}`TauCeti.charFun_maternSpectralMeasure`: the Matérn spectral measure is a probability
+  measure with characteristic function $`\varphi_{\nu,\theta}(\|h\|)`.
+* {forward}`TauCeti.tendsto_maternCorrelation_gaussian`: the Gaussian limit.
 
 ## References
 
-* M. L. Stein, *Interpolation of Spatial Data: Some Theory for Kriging*, Springer, 1999, (14),
+* M. L. Stein, _Interpolation of Spatial Data: Some Theory for Kriging_, Springer, 1999, (14),
   p. 31, (32), p. 49, and p. 50.
 * T. Gneiting and P. Guttorp, Continuous parameter stochastic process theory, in *Handbook of
   Spatial Statistics* (A. E. Gelfand, P. J. Diggle, M. Fuentes and P. Guttorp, eds.), CRC Press,
   2010, (2.13) and p. 24.
 
 The statements, and the route through the gamma mixture, are adapted from
-`maternCorrelation_eq_integral_gammaMeasure`, `charFun_maternSpectralMeasure` and
-`tendsto_maternCorrelation_gaussian` of B. Braams, `lean-MSSS`, file
-`MSSS/RandomFields/Matern/Basic.lean` (<https://github.com/bjbraams/lean-MSSS>).
+{forward (full := TauCeti.maternCorrelation_eq_integral_gammaMeasure)}`maternCorrelation_eq_integral_gammaMeasure`,
+{forward (full := TauCeti.charFun_maternSpectralMeasure)}`charFun_maternSpectralMeasure` and
+{forward (full := TauCeti.tendsto_maternCorrelation_gaussian)}`tendsto_maternCorrelation_gaussian`
+of B. Braams, [lean-MSSS](https://github.com/bjbraams/lean-MSSS), file
+MSSS/RandomFields/Matern/Basic.lean ({url}`https://github.com/bjbraams/lean-MSSS`).
 -/
 
 public section
@@ -69,8 +75,9 @@ namespace TauCeti
 
 /-! ### The gamma mixture -/
 
-/-- **The Matérn correlation is a gamma mixture of Gaussian functions**: for `ν, θ > 0`,
-`φ_{ν,θ}(t) = E exp (-t² / (4 θ² V))`, where `V` has the gamma law of shape `ν` and rate `1`. -/
+/-- *The Matérn correlation is a gamma mixture of Gaussian functions*: for $`\nu, \theta > 0`,
+$`\varphi_{\nu,\theta}(t) = E \exp (-t^2 / (4 \theta^2 V))`, where $`V` has the gamma law of shape
+{lean}`ν` and rate $`1`. -/
 theorem maternCorrelation_eq_integral_gammaMeasure {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ) (t : ℝ) :
     maternCorrelation ν θ t =
       ∫ u, Real.exp (-(t ^ 2 / (4 * θ ^ 2 * u))) ∂gammaMeasure ν 1 := by
@@ -96,8 +103,9 @@ theorem maternCorrelation_eq_integral_gammaMeasure {ν θ : ℝ} (hν : 0 < ν) 
 
 /-! ### The spectral measure -/
 
-/-- The **Matérn spectral density** on `ℝ^d`,
-`Γ(ν + d/2) / (Γ(ν) π^{d/2}) θ^d (1 + θ² ‖ω‖²)^{-ν - d/2}`. It is used for `ν, θ > 0`. -/
+/-- The *Matérn spectral density* on $`\mathbb{R}^d`,
+$`\frac{\Gamma(\nu + d/2)}{\Gamma(\nu) \pi^{d/2}} \theta^d (1 + \theta^2 \|\omega\|^2)^{-\nu - d/2}`.
+It is used for $`\nu, \theta > 0`. -/
 def maternSpectralDensity (ν θ : ℝ) (d : ℕ) (ω : EuclideanSpace ℝ (Fin d)) : ℝ :=
   Real.Gamma (ν + d / 2) / (Real.Gamma ν * Real.pi ^ ((d : ℝ) / 2)) * θ ^ d *
     (1 + θ ^ 2 * ‖ω‖ ^ 2) ^ (-ν - d / 2)
@@ -109,7 +117,7 @@ theorem maternSpectralDensity_def (ν θ : ℝ) (d : ℕ) (ω : EuclideanSpace �
         (1 + θ ^ 2 * ‖ω‖ ^ 2) ^ (-ν - d / 2) :=
   (rfl)
 
-/-- The Matérn spectral density is positive for `ν, θ > 0`. -/
+/-- The Matérn spectral density is positive for $`\nu, \theta > 0`. -/
 theorem maternSpectralDensity_pos {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ) (d : ℕ)
     (ω : EuclideanSpace ℝ (Fin d)) : 0 < maternSpectralDensity ν θ d ω := by
   rw [maternSpectralDensity_def]
@@ -124,8 +132,8 @@ theorem continuous_maternSpectralDensity (ν θ : ℝ) (d : ℕ) :
   exact continuous_const.mul <|
     Continuous.rpow_const (by fun_prop) fun ω ↦ Or.inl (h ω)
 
-/-- The **Matérn spectral measure** on `ℝ^d`: the measure with density `maternSpectralDensity ν θ d`
-with respect to Lebesgue measure. -/
+/-- The *Matérn spectral measure* on $`\mathbb{R}^d`: the measure with density
+{lean}`maternSpectralDensity ν θ d` with respect to Lebesgue measure. -/
 def maternSpectralMeasure (ν θ : ℝ) (d : ℕ) : Measure (EuclideanSpace ℝ (Fin d)) :=
   volume.withDensity fun ω ↦ ENNReal.ofReal (maternSpectralDensity ν θ d ω)
 
@@ -135,8 +143,9 @@ theorem maternSpectralMeasure_def (ν θ : ℝ) (d : ℕ) :
       volume.withDensity fun ω ↦ ENNReal.ofReal (maternSpectralDensity ν θ d ω) :=
   (rfl)
 
-/-- **The Matérn spectral measure is a multivariate t law**: for `ν, θ > 0` it is the centred
-multivariate t law with `2 ν` degrees of freedom and scale matrix `(2 ν θ²)⁻¹ • 1`. -/
+/-- *The Matérn spectral measure is a multivariate t law*: for $`\nu, \theta > 0` it is the centred
+multivariate t law with $`2 \nu` degrees of freedom and scale matrix
+$`(2 \nu \theta^2)^{-1} \cdot 1`. -/
 theorem maternSpectralMeasure_eq_multivariateTMeasure {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ)
     (d : ℕ) :
     maternSpectralMeasure ν θ d = multivariateTMeasure 0 ((2 * ν * θ ^ 2)⁻¹ • 1) (2 * ν) := by
@@ -177,15 +186,15 @@ theorem maternSpectralMeasure_eq_multivariateTMeasure {ν θ : ℝ} (hν : 0 < �
   congr 2
   field_simp
 
-/-- The Matérn spectral measure is a probability measure for `ν, θ > 0`. -/
+/-- The Matérn spectral measure is a probability measure for $`\nu, \theta > 0`. -/
 theorem isProbabilityMeasure_maternSpectralMeasure {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ) (d : ℕ) :
     IsProbabilityMeasure (maternSpectralMeasure ν θ d) := by
   rw [maternSpectralMeasure_eq_multivariateTMeasure hν hθ]
   exact isProbabilityMeasure_multivariateTMeasure _ (by positivity)
     (Matrix.PosSemidef.one.smul (by positivity))
 
-/-- **The characteristic function of the Matérn spectral measure is the Matérn correlation**: for
-`ν, θ > 0` and every dimension `d` it is `h ↦ φ_{ν,θ}(‖h‖)`. -/
+/-- *The characteristic function of the Matérn spectral measure is the Matérn correlation*: for
+$`\nu, \theta > 0` and every dimension {lean}`d` it is $`h \mapsto \varphi_{\nu,\theta}(\|h\|)`. -/
 theorem charFun_maternSpectralMeasure {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ) (d : ℕ)
     (h : EuclideanSpace ℝ (Fin d)) :
     charFun (maternSpectralMeasure ν θ d) h = (maternCorrelation ν θ ‖h‖ : ℂ) := by
@@ -217,8 +226,8 @@ theorem charFun_maternSpectralMeasure {ν θ : ℝ} (hν : 0 < ν) (hθ : 0 < θ
 
 /-! ### The Gaussian limit -/
 
-/-- **The Gaussian limit of the Matérn correlation**: for the scale `θ = 1 / (2 √ν)`,
-`φ_{ν,θ}(t) → exp (-t²)` as `ν → ∞`. -/
+/-- *The Gaussian limit of the Matérn correlation*: for the scale $`\theta = 1 / (2 \sqrt{\nu})`,
+$`\varphi_{\nu,\theta}(t) \to \exp (-t^2)` as $`\nu \to \infty`. -/
 theorem tendsto_maternCorrelation_gaussian (t : ℝ) :
     Tendsto (fun ν ↦ maternCorrelation ν (1 / (2 * √ν)) t) atTop (𝓝 (Real.exp (-t ^ 2))) := by
   have hS : ((2 : ℝ) • (1 : Matrix (Fin 1) (Fin 1) ℝ)).PosSemidef :=

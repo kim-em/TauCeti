@@ -9,26 +9,30 @@ public import TauCeti.Probability.Process.Tail.Product
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.Probability.Independence.ZeroOne
 import TauCeti.Probability.Independence.InfinitePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kolmogorov's zero-one law for product measures
 
-Over any index set `ι`, a product of probability measures (Mathlib's `Measure.infinitePi`) is
-trivial on the tail σ-algebra `TauCeti.Probability.tailEvents`: every tail event has measure `0`
-or `1`. The coordinates are independent under the product measure, and the tail σ-algebra lies
-below the limit superior along the cofinite filter of the σ-algebras they generate, so
-Mathlib's zero-one law `ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup` applies.
-The ergodicity of Bernoulli product measures under group actions, which follows from it, is in
-`TauCeti.Probability.Ergodic.Bernoulli.Action`.
+Over any index set $`\iota`, a product of probability measures (Mathlib's
+{name (full := MeasureTheory.Measure.infinitePi)}`Measure.infinitePi`) is trivial on the tail
+σ-algebra {name}`TauCeti.Probability.tailEvents`: every tail event has measure $`0` or $`1`. The
+coordinates are independent under the product measure, and the tail σ-algebra lies below the limit
+superior along the cofinite filter of the σ-algebras they generate, so Mathlib's zero-one law
+{name}`ProbabilityTheory.measure_zero_or_one_of_measurableSet_limsup` applies. The ergodicity of
+Bernoulli product measures under group actions, which follows from it, is in
+{module -checked}`TauCeti.Probability.Ergodic.Bernoulli.Action`.
 
 ## Main results
 
-* `TauCeti.Probability.infinitePi_eq_zero_or_one_of_measurableSet_tailEvents`: Kolmogorov's
+* {forward}`TauCeti.Probability.infinitePi_eq_zero_or_one_of_measurableSet_tailEvents`: Kolmogorov's
   zero-one law for a product measure.
 
 ## References
 
-* H.-O. Georgii, *Gibbs measures and phase transitions* (2nd ed., 2011), Chapter 14.
+* H.-O. Georgii, _Gibbs measures and phase transitions_ (2nd ed., 2011), Chapter 14.
 -/
 
 public section
@@ -41,7 +45,7 @@ namespace Probability
 
 variable {ι : Type*}
 
-/-- **Kolmogorov's zero-one law** for a product measure: every tail event has measure `0` or `1`
+/-- *Kolmogorov's zero-one law* for a product measure: every tail event has measure $`0` or $`1`
 under a product of probability measures. -/
 theorem infinitePi_eq_zero_or_one_of_measurableSet_tailEvents {X : ι → Type*}
     [mX : ∀ i, MeasurableSpace (X i)] {P : ∀ i, Measure (X i)} [∀ i, IsProbabilityMeasure (P i)]

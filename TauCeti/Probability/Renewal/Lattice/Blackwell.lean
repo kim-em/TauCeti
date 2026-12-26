@@ -10,11 +10,13 @@ public import TauCeti.Probability.Renewal.Lattice.Mass
 public import TauCeti.Probability.Renewal.Lattice.Renewal
 public import TauCeti.Probability.Renewal.GapMean
 
+set_option doc.verso true
+
 /-!
 # The lattice Blackwell renewal theorem
 
-At greatest lattice span `a`, successive increments of the renewal function converge to
-`a` times the reciprocal extended mean gap. Infinite mean gives limit zero. Zero increments
+At greatest lattice span $`a`, successive increments of the renewal function converge to
+$`a` times the reciprocal extended mean gap. Infinite mean gives limit zero. Zero increments
 are allowed: conditioning them away changes both the renewal mass and the positive-gap mean,
 and the two normalization factors cancel.
 
@@ -24,7 +26,7 @@ individual lattice locations, including for laws with an atom at zero.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the arithmetic renewal theorem.
 -/
 
@@ -39,8 +41,8 @@ namespace MeasureTheory.Measure
 
 variable {F : Measure ℝ≥0} [IsProbabilityMeasure F] {a : ℝ≥0}
 
-/-- **Lattice renewal density theorem.** At greatest span, the real mass of the renewal
-measure at `n * a` tends to `a` times the reciprocal extended interarrival mean.
+/-- *Lattice renewal density theorem.* At greatest span, the real mass of the renewal
+measure at $`n \cdot a` tends to {lean}`a` times the reciprocal extended interarrival mean.
 Zero gaps and infinite means are included. -/
 theorem IsLatticeSpan.tendsto_renewalMeasure_real_mul (ha : F.IsLatticeSpan a)
     (hmax : IsGreatest {b | F.IsLatticeSpan b} a) :
@@ -84,11 +86,11 @@ theorem IsLatticeSpan.tendsto_renewalMeasure_real_mul (ha : F.IsLatticeSpan a)
     rw [← ENNReal.toReal_mul, hrate, ENNReal.toReal_mul, ENNReal.coe_toReal]
   simpa only [← hmass, hrateReal] using hlim
 
-/-- **Lattice Blackwell theorem.** At greatest span `a`, the increase in expected renewal
-count from `n * a` to `(n + 1) * a` tends to `a` times the real value of the reciprocal
-(in `ℝ≥0∞`) of the mean `∫⁻ t, (t : ℝ≥0∞) ∂F`.
-The initial artificial arrival is excluded from the renewal function, while genuine
-zero-time arrivals are retained. Infinite mean gives limit zero. -/
+/-- *Lattice Blackwell theorem.* At greatest span {lean}`a`, the increase in expected renewal count
+from $`n \cdot a` to $`(n + 1) \cdot a` tends to {lean}`a` times the real value of the reciprocal
+(in $`\mathbb{R}\ge0\infty`) of the mean {lean}`∫⁻ t, (t : ℝ≥0∞) ∂F`. The initial artificial arrival
+is excluded from the renewal function, while genuine zero-time arrivals are retained. Infinite mean
+gives limit zero. -/
 theorem IsLatticeSpan.tendsto_renewalFunction_succ_mul_sub (ha : F.IsLatticeSpan a)
     (hmax : IsGreatest {b | F.IsLatticeSpan b} a) :
     Tendsto (fun n : ℕ => (F.renewalFunction ((n + 1 : ℕ) * a)).toReal -

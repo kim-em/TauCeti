@@ -9,6 +9,9 @@ public import Mathlib.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Almost-everywhere equality of random measures from set evaluations
@@ -18,13 +21,15 @@ surely as measures when the ground σ-algebra is uncountably generated or when r
 infinite mass on every generating family. On a countably generated measurable space, however, a
 countable measurable cover on which one of the random measures is almost surely finite reduces
 equality of measures to countably many intersections with a countable generating π-system
-(`MeasureTheory.Measure.ae_eq_of_forall_ae_eq_of_cover`), including when comparing a random measure
-on a composition-product `P ⊗ₘ η` against a base random measure pulled back along `Prod.fst`
-(`MeasureTheory.Measure.ae_eq_compProd_of_forall_ae_eq_of_cover`).
+({forward}`MeasureTheory.Measure.ae_eq_of_forall_ae_eq_of_cover`), including when comparing a random
+measure on a composition-product $`P \otimes_{m} \eta` against a base random measure pulled back
+along {name}`Prod.fst` ({forward}`MeasureTheory.Measure.ae_eq_compProd_of_forall_ae_eq_of_cover`).
 
-Unlike `MeasureTheory.Measure.map_eq_iff_forall_finset_map_eval_eq`, which identifies laws on the
-Giry space, the criterion here upgrades individual setwise almost-everywhere equalities to a single
-event of full measure on which the two realizations coincide on all measurable sets simultaneously.
+Unlike
+{name (scope := "TauCeti.Probability.RandomMeasure.Law")}`MeasureTheory.Measure.map_eq_iff_forall_finset_map_eval_eq`,
+which identifies laws on the Giry space, the criterion here upgrades individual setwise
+almost-everywhere equalities to a single event of full measure on which the two realizations
+coincide on all measurable sets simultaneously.
 -/
 
 public section
@@ -55,10 +60,10 @@ theorem ae_eq_of_forall_ae_eq_of_cover {Ω X ι : Type*} [MeasurableSpace Ω] [M
     (forall_mem_range.2 fun i ↦ by simpa using hωeq i univ huniv)
 
 /-- On a countably generated measurable space, setwise almost-everywhere equality on a
-composition-product `P ⊗ₘ η` against a base random measure `N` upgrades to almost-everywhere
-equality of measures whenever `N` is `P`-almost surely finite on each piece of a countable
-measurable cover. Neither s-finiteness of `P`, any typeclass on `η`, nor measurability of the
-random measures is required. -/
+composition-product {lean}`P ⊗ₘ η` against a base random measure {lean}`N` upgrades to
+almost-everywhere equality of measures whenever {lean}`N` is {lean}`P`-almost surely finite on each
+piece of a countable measurable cover. Neither s-finiteness of {lean}`P`, any typeclass on
+{lean}`η`, nor measurability of the random measures is required. -/
 theorem ae_eq_compProd_of_forall_ae_eq_of_cover {Ω β X ι : Type*} [MeasurableSpace Ω]
     [MeasurableSpace β] [MeasurableSpace X] [MeasurableSpace.CountablyGenerated X] [Countable ι]
     {P : Measure Ω} {η : Kernel Ω β} {N : Ω → Measure X} {M : Ω × β → Measure X}

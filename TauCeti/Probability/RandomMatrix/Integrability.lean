@@ -14,25 +14,28 @@ import TauCeti.Analysis.Matrix.Exponential.Order
 import TauCeti.Analysis.Matrix.L2OpNorm
 import TauCeti.LinearAlgebra.Matrix.Trace.Pow
 import TauCeti.MeasureTheory.Function.LpSeminorm.CompareExp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrability of random matrix powers and exponentials
 
-The trace of a product of `k` square matrices is a finite sum, over the closed walks of length
-`k`, of the products of the `k` entries read along the walk (`Matrix.trace_list_ofFn_prod`). For
-`k ≠ 0`, Hölder's inequality therefore puts the trace of a product of `k` random matrices, and in
-particular of `A ^ k`, in `Lᵖ` for any measure when every entry lies in `L^(p * k)`. For `k = 0`
-the trace is the constant `card ι`, and the theorems assume a finite measure in that case. Neither
-independence nor centering is needed.
+The trace of a product of $`k` square matrices is a finite sum, over the closed walks of length
+$`k`, of the products of the $`k` entries read along the walk ({name}`Matrix.trace_list_ofFn_prod`).
+For $`k \ne 0`, Hölder's inequality therefore puts the trace of a product of $`k` random matrices,
+and in particular of $`A^k`, in $`L^p` for any measure when every entry lies in $`L^{p \cdot k}`.
+For $`k = 0` the trace is the constant $`\operatorname{card} \iota`, and the theorems assume a
+finite measure in that case. Neither independence nor centering is needed.
 
 ## Main results
 
-* `TauCeti.memLp_trace_list_ofFn_prod` and `TauCeti.memLp_trace_pow`: with entries in
-  `L^(p * k)`, the trace of a product of `k` random matrices, and `(A ^ k).trace`, lie in `Lᵖ`;
-  the measure is assumed finite when `k = 0`.
-* `MeasureTheory.AEStronglyMeasurable.integrable_exp_smul_of_spectrum_le`: integrability of
-  `exp (θ X)` for a random Hermitian matrix with eigenvalues bounded above and `0 ≤ θ`,
-  under a finite measure.
+* {forward}`TauCeti.memLp_trace_list_ofFn_prod` and {forward}`TauCeti.memLp_trace_pow`: with entries
+  in $`L^{p \cdot k}`, the trace of a product of $`k` random matrices, and
+  $`\operatorname{trace}(A^k)`, lie in $`L^p`; the measure is assumed finite when $`k = 0`.
+* {forward}`MeasureTheory.AEStronglyMeasurable.integrable_exp_smul_of_spectrum_le`: integrability of
+  $`\exp(\theta(X))` for a random Hermitian matrix with eigenvalues bounded above and
+  $`0 \le \theta`, under a finite measure.
 -/
 
 public section
@@ -45,10 +48,10 @@ namespace TauCeti
 variable {Ω ι 𝕜 : Type*} [MeasurableSpace Ω] {P : Measure Ω} [Fintype ι] [DecidableEq ι]
   [NormedCommRing 𝕜]
 
-/-- The trace of a product of `k` random square matrices lies in `Lᵖ` for every `p : ℝ≥0∞`
-whenever all of their entries lie in `L^(p * k)`. The measure is assumed finite when `k = 0`,
-where the product is the identity matrix and the trace is constant. Neither independence nor
-centering is required. -/
+/-- The trace of a product of {lean}`k` random square matrices lies in $`L^p` for every
+$`p : \mathbb{R}\ge0\infty` whenever all of their entries lie in $`L^{p \cdot k}`. The measure is
+assumed finite when $`k = 0`, where the product is the identity matrix and the trace is constant.
+Neither independence nor centering is required. -/
 theorem memLp_trace_list_ofFn_prod {k : ℕ} {A : Fin k → Ω → Matrix ι ι 𝕜} {p : ℝ≥0∞}
     (hP : k = 0 → IsFiniteMeasure P) (hA : ∀ t i j, MemLp (fun ω ↦ A t ω i j) (p * k) P) :
     MemLp (fun ω ↦ (List.ofFn fun t ↦ A t ω).prod.trace) p P := by
@@ -63,9 +66,10 @@ theorem memLp_trace_list_ofFn_prod {k : ℕ} {A : Fin k → Ω → Matrix ι ι 
     rw [Finset.card_univ, Fintype.card_fin]
     exact hA _ _ _
 
-/-- The trace of the `k`th power of a random square matrix lies in `Lᵖ` for every `p : ℝ≥0∞`
-whenever all of its entries lie in `L^(p * k)`. The measure is assumed finite when `k = 0`, where
-the trace is constant. Neither independence nor centering is required. -/
+/-- The trace of the {lean}`k`th power of a random square matrix lies in $`L^p` for every
+$`p : \mathbb{R}\ge0\infty` whenever all of its entries lie in $`L^{p \cdot k}`. The measure is
+assumed finite when $`k = 0`, where the trace is constant. Neither independence nor centering is
+required. -/
 theorem memLp_trace_pow {A : Ω → Matrix ι ι 𝕜} {p : ℝ≥0∞} {k : ℕ}
     (hP : k = 0 → IsFiniteMeasure P) (hA : ∀ i j, MemLp (fun ω ↦ A ω i j) (p * k) P) :
     MemLp (fun ω ↦ (A ω ^ k).trace) p P := by
@@ -81,8 +85,9 @@ namespace MeasureTheory.AEStronglyMeasurable
 variable {Ω n : Type*} {mΩ : MeasurableSpace Ω} {μ : Measure Ω} [Fintype n] [DecidableEq n]
   {𝕜 : Type*} [RCLike 𝕜] {X : Ω → Matrix n n 𝕜}
 
-/-- A random Hermitian matrix `X` with eigenvalues at most `b` almost surely has an integrable
-exponential `exp (θ X)` for every `0 ≤ θ`, under a finite measure: `‖exp (θ X)‖ ≤ e^{θ b}`. -/
+/-- A random Hermitian matrix {lean}`X` with eigenvalues at most {lean}`b` almost surely has an
+integrable exponential $`\exp(\theta(X))` for every $`0 \le \theta`, under a finite measure:
+$`\|\exp(\theta(X))\| \le e^{\theta b}`. -/
 theorem integrable_exp_smul_of_spectrum_le [IsFiniteMeasure μ] (hXm : AEStronglyMeasurable X μ)
     (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian) {b θ : ℝ}
     (hXb : ∀ᵐ ω ∂μ, ∀ x ∈ spectrum ℝ (X ω), x ≤ b) (hθ : 0 ≤ θ) :

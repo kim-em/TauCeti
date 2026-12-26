@@ -9,23 +9,25 @@ public import TauCeti.Probability.Process.Poisson.Characterization
 public import TauCeti.Probability.Process.Poisson.Simplicity
 public import TauCeti.Probability.Independence.Process.HasIndepIncrements
 
+set_option doc.verso true
+
 /-!
 # The microscopic characterization of Poisson counts
 
 For a natural-valued process starting at zero and almost surely nondecreasing at each fixed
 pair of times,
-independent increments have the rate-`r` Poisson laws exactly when the increments are
+independent increments have the rate-$`r` Poisson laws exactly when the increments are
 stationary and the one- and multiple-occurrence probabilities satisfy
 
-```text
+```
 P(N h = 1) / h → r,       P(N h ≥ 2) / h → 0       as h ↓ 0.
 ```
 
 This connects the scalar convolution-semigroup characterization with Mathlib's
-`HasIndepIncrements`, rather than assuming independence from the current count separately.
-It also proves simplicity simultaneously at every positive time: almost surely, for each
-`t > 0` there is an `s < t` with `N t ≤ N s + 1`. For nondecreasing paths this excludes a
-jump from the left of size two or more.
+{name}`ProbabilityTheory.HasIndepIncrements`, rather than assuming independence from the current
+count separately. It also proves simplicity simultaneously at every positive time: almost surely,
+for each $`t > 0` there is an $`s < t` with $`N t \le N s + 1`. For nondecreasing paths this
+excludes a jump from the left of size two or more.
 
 The assertions apply in particular to right-continuous count processes, but the increment-law
 characterization and the no-multiple-jumps conclusion do not themselves require right
@@ -36,7 +38,7 @@ Rate zero is included, without invoking an exponential waiting-time law at zero 
 
 ## References
 
-* Vincent Tassion, *Applied Stochastic Processes*, ETH Zürich, Spring 2025,
+* Vincent Tassion, _Applied Stochastic Processes_, ETH Zürich, Spring 2025,
   §9.5, microscopic characterization of the Poisson process.
 -/
 
@@ -52,7 +54,7 @@ open TauCeti.Probability
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {N : ℝ≥0 → Ω → ℕ}
 
 /-- Stationary independent increments with the microscopic one- and multiple-occurrence
-limits have rate-`r` Poisson laws on every interval. Only pairwise almost-sure monotonicity
+limits have rate-{lean}`r` Poisson laws on every interval. Only pairwise almost-sure monotonicity
 is assumed; no right continuity or moment hypothesis is needed. -/
 theorem HasIndepIncrements.hasLaw_sub_poissonMeasure_of_small_time
     (hN : HasIndepIncrements N P)
@@ -73,9 +75,9 @@ theorem HasIndepIncrements.hasLaw_sub_poissonMeasure_of_small_time
   rw [add_tsub_cancel_of_le hst] at hd
   exact hd.symm.hasLaw hlaw
 
-/-- **The microscopic characterization of Poisson counts.** For a count process starting at
+/-- *The microscopic characterization of Poisson counts.* For a count process starting at
 zero with independent increments and pairwise almost-sure monotonicity, all increments have
-rate-`r` Poisson laws if and only if they are stationary and satisfy the one- and
+rate-{lean}`r` Poisson laws if and only if they are stationary and satisfy the one- and
 multiple-occurrence limits at zero. The rate may be zero. -/
 theorem HasIndepIncrements.hasLaw_sub_poissonMeasure_iff_stationary_small_time
     (hN : HasIndepIncrements N P)

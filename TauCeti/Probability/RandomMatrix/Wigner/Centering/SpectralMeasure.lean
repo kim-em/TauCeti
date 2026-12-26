@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.RandomMatrix.Wigner.Centering.Basic
 public import TauCeti.Analysis.Matrix.SpectralMeasure.ConstantOffDiagonal
 
+set_option doc.verso true
+
 /-!
 # Removing a complex Wigner mean
 
@@ -16,11 +18,11 @@ weak convergence of its empirical spectral measures, pointwise and almost surely
 one may subtract the common mean before proving a semicircle law. The real diagonal is kept,
 and no assumption is made on its moments or its dependence on the upper entries.
 
-The difference is the Hermitian matrix with upper entries `c / √n`. Its imaginary part generally
-has large rank and operator norm, so rank-one centering alone does not suffice. The block
-approximation of `TauCeti.hermitianOffDiagonal` gives vanishing spectral-transform error for the
-whole complex shift. This argument is deterministic and places no independence, distribution,
-or moment assumptions on the arrays.
+The difference is the Hermitian matrix with upper entries $`c / \sqrt{n}`. Its imaginary part
+generally has large rank and operator norm, so rank-one centering alone does not suffice. The block
+approximation of {name}`TauCeti.hermitianOffDiagonal` gives vanishing spectral-transform error for
+the whole complex shift. This argument is deterministic and places no independence, distribution, or
+moment assumptions on the arrays.
 
 ## References
 

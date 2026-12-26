@@ -7,26 +7,29 @@ module
 
 public import TauCeti.Probability.Process.Array
 public import TauCeti.Probability.Process.PathLaw.Joint
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Array laws as laws of row and column processes
 
-An array process `X : ℕ × ℕ → Ω → α` can be read either as a process of row paths or as a
-process of column paths. Currying identifies the row-path law with the array law, while currying
-followed by transposition does the same for columns. The corresponding identities also retain an
-auxiliary random element in a joint path law.
+An array process $`X : \mathbb{N} \times \mathbb{N} \to \Omega \to \alpha` can be read either as a
+process of row paths or as a process of column paths. Currying identifies the row-path law with the
+array law, while currying followed by transposition does the same for columns. The corresponding
+identities also retain an auxiliary random element in a joint path law.
 
 These transport results require only coordinatewise almost-everywhere measurability. In particular,
 they apply independently of any exchangeability or conditional-independence hypothesis.
 
 ## Main results
 
-* `TauCeti.Probability.map_uncurry_pathLaw_arrayRow` and
-  `TauCeti.Probability.map_uncurrySwap_pathLaw_arrayCol` identify the array law with the path law
-  of its row and column processes;
-* `TauCeti.Probability.map_uncurry_jointPathLaw_arrayRow` and
-  `TauCeti.Probability.map_uncurrySwap_jointPathLaw_arrayCol` give the corresponding identities
-  while retaining an auxiliary random element.
+* {forward}`TauCeti.Probability.map_uncurry_pathLaw_arrayRow` and
+  {forward}`TauCeti.Probability.map_uncurrySwap_pathLaw_arrayCol` identify the array law with the
+  path law of its row and column processes;
+* {forward}`TauCeti.Probability.map_uncurry_jointPathLaw_arrayRow` and
+  {forward}`TauCeti.Probability.map_uncurrySwap_jointPathLaw_arrayCol` give the corresponding
+  identities while retaining an auxiliary random element.
 -/
 
 public section
@@ -42,7 +45,7 @@ namespace Probability
 variable {Ω α β : Type*} [MeasurableSpace Ω] [MeasurableSpace α] [MeasurableSpace β]
   {μ : Measure Ω} {X : ℕ × ℕ → Ω → α} {Y : Ω → β}
 
-/-- **An array law is the uncurried path law of its row process.** A statement about the law of
+/-- *An array law is the uncurried path law of its row process.* A statement about the law of
 the row process therefore transports to one about the law of the array. -/
 theorem map_uncurry_pathLaw_arrayRow (hX : ∀ p, AEMeasurable (X p) μ) :
     (pathLaw μ (arrayRow X)).map Function.uncurry = μ.map fun ω p ↦ X p ω := by
@@ -52,7 +55,7 @@ theorem map_uncurry_pathLaw_arrayRow (hX : ∀ p, AEMeasurable (X p) μ) :
   funext ω ⟨i, j⟩
   simp
 
-/-- **An array law is the transposed uncurried path law of its column process.** A statement about
+/-- *An array law is the transposed uncurried path law of its column process.* A statement about
 the law of the column process therefore transports to one about the law of the array. -/
 theorem map_uncurrySwap_pathLaw_arrayCol (hX : ∀ p, AEMeasurable (X p) μ) :
     (pathLaw μ (arrayCol X)).map

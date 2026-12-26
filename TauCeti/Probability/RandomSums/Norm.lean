@@ -9,23 +9,26 @@ public import Mathlib.MeasureTheory.Constructions.Pi
 public import Mathlib.MeasureTheory.Function.LpSeminorm.TriangleInequality
 public import Mathlib.MeasureTheory.Function.LpSeminorm.CompareExp
 public import TauCeti.MeasureTheory.Function.Lp.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Moments of finite sums with a common coefficient law
 
-`MeasureTheory.Measure.lawNorm ν s x` is the extended Lˢ norm of a finite linear combination with
-independent coefficients of law `ν`. The product model makes sense for arbitrary laws,
-including laws without finite moments. It provides the random norm used in type and
-cotype tests. A finite scalar moment makes every finite-vector test finite
-(`MeasureTheory.MemLp.lawNorm_ne_top`), and a tuple supported at one coordinate has the scalar
-moment times the norm of its vector (`MeasureTheory.Measure.lawNorm_single`).
+$`\operatorname{lawNorm}(\nu, s, x)` is the extended Lˢ norm of a finite linear combination with
+independent coefficients of law $`\nu`. The product model makes sense for arbitrary laws, including
+laws without finite moments. It provides the random norm used in type and cotype tests. A finite
+scalar moment makes every finite-vector test finite ({forward}`MeasureTheory.MemLp.lawNorm_ne_top`),
+and a tuple supported at one coordinate has the scalar moment times the norm of its vector
+({forward}`MeasureTheory.Measure.lawNorm_single`).
 
 The definition and its basic API adapt an earlier formalization by Emiel Lorist in Tau Ceti pull
 request 61691.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §§6.2 and 7.1.
 -/
 
@@ -43,7 +46,7 @@ section
 
 variable {E : Type*} [SeminormedAddCommGroup E] [NormedSpace 𝕜 E]
 
-/-- The extended Lˢ norm of a finite sum with independent coefficients of law `ν`. -/
+/-- The extended Lˢ norm of a finite sum with independent coefficients of law {lean}`ν`. -/
 def lawNorm (ν : Measure 𝕜) (s : ℝ≥0∞) (x : ι → E) : ℝ≥0∞ :=
   eLpNorm (fun z : ι → 𝕜 ↦ ∑ i, z i • x i) s (Measure.pi fun _ : ι ↦ ν)
 
@@ -100,8 +103,8 @@ theorem _root_.MeasureTheory.MemLp.sum_smul_pi [IsProbabilityMeasure ν]
     hν.comp_measurePreserving (measurePreserving_eval (fun _ : ι ↦ ν) i)
   exact hi.smul (memLp_top_const (x i))
 
-/-- A finite scalar moment `MemLp id s ν` makes the random norm of every finite tuple finite,
-including at `s = ∞` for bounded laws. -/
+/-- A finite scalar moment {lean}`MemLp id s ν` makes the random norm of every finite tuple finite,
+including at $`s = \infty` for bounded laws. -/
 theorem _root_.MeasureTheory.MemLp.lawNorm_ne_top [IsProbabilityMeasure ν]
     (hν : MemLp id s ν) (x : ι → E) :
     lawNorm ν s x ≠ ∞ :=

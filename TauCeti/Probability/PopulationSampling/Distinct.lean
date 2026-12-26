@@ -8,32 +8,39 @@ module
 public import TauCeti.Probability.PopulationSampling.Finite
 public import TauCeti.MeasureTheory.Measure.TotalVariation.Basic
 import TauCeti.Data.ENNReal.Inv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Distinct populations attain the exact sampling discrepancy
 
-For a population `x : κ → α` of distinct values, a sampled word has distinct values exactly
-when its index selection is injective. If an injective selection exists, the all-distinct event
-has probability one under sampling without replacement. Its with-replacement probability is
-`(n)_m / n^m`, where `m = Fintype.card ι` and `n = Fintype.card κ`.
+For a population $`x : \kappa \to \alpha` of distinct values, a sampled word has distinct values
+exactly when its index selection is injective. If an injective selection exists, the all-distinct
+event has probability one under sampling without replacement. Its with-replacement probability is
+$`(n)_m / n^m`, where $`m` is {name}`Fintype.card` of $`\iota` and $`n` is {name}`Fintype.card` of
+$`\kappa`.
 
-When an embedding `ι ↪ κ` exists, this event attains the largest excess of the
-without-replacement law over the with-replacement law. Consequently the exact collision bound
-is sharp, and Mathlib's total variation distance `etvDist` is twice the collision probability.
-The value space is arbitrary; the all-distinct event is explicitly assumed measurable.
+When an embedding $`\iota \hookrightarrow \kappa` exists, this event attains the largest excess of
+the without-replacement law over the with-replacement law. Consequently the exact collision bound is
+sharp, and Mathlib's total variation distance {name}`MeasureTheory.etvDist` is twice the collision
+probability. The value space is arbitrary; the all-distinct event is explicitly assumed measurable.
 
 ## Main declarations
 
-* `sampleWithoutReplacement_dirac_injective_apply_eq_one`: the all-distinct event has mass one.
-* `sampleWithReplacement_dirac_injective_apply_eq`: its mass is the exact injective-selection ratio.
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq`: the exact excess.
-* `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`: twice that excess in `ℝ≥0∞`
-  and in `ℝ`.
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_injective_apply_eq_one)}`sampleWithoutReplacement_dirac_injective_apply_eq_one`:
+  the all-distinct event has mass one.
+* {forward (full := TauCeti.Probability.sampleWithReplacement_dirac_injective_apply_eq)}`sampleWithReplacement_dirac_injective_apply_eq`:
+  its mass is the exact injective-selection ratio.
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq`:
+  the exact excess.
+* {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`:
+  twice that excess in $`\mathbb{R}\ge0\infty` and in $`\mathbb{R}`.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764, Theorem 13.
 -/
 
@@ -122,8 +129,8 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq {x : κ 
   rw [etvDist_eq_two_mul_iSup_sub (by rw [measure_univ, measure_univ]),
     iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq hx e hI]
 
-/-- Real total-variation (`tvDist`) form of
-`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`. -/
+/-- Real total-variation ({name}`tvDist`) form of
+{name}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq {x : κ → α}
     (hx : Function.Injective x) (e : ι ↪ κ)
     (hI : MeasurableSet {f : ι → α | Function.Injective f}) :

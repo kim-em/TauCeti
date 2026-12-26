@@ -11,13 +11,15 @@ public import TauCeti.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.Probability.IdentDistrib
 public import Mathlib.MeasureTheory.Integral.Lebesgue.Countable
 
+set_option doc.verso true
+
 /-!
 # Reconstruction from ordered occurrence times
 
-A locally finite integer-valued measure on the half-line is the sum of the Dirac
-occurrences at its finite `Measure.occurrenceTime`s. Infinite entries contribute the
-zero measure, not a spurious occurrence at zero. The times tend to infinity, even
-when the total mass is finite, and retain repeated locations when there are multiple
+A locally finite integer-valued measure on the half-line is the sum of the Dirac occurrences at its
+finite {name (full := MeasureTheory.Measure.occurrenceTime)}`Measure.occurrenceTime`s. Infinite
+entries contribute the zero measure, not a spurious occurrence at zero. The times tend to infinity,
+even when the total mass is finite, and retain repeated locations when there are multiple
 occurrences. An atom at zero is allowed.
 
 Consequently ordered occurrence times determine both a counting measure and its law.
@@ -27,7 +29,7 @@ arrival-sequence laws without choosing an arbitrary enumeration of atoms.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge
   University Press, 2018, Chapters 2 and 7.
 -/
 

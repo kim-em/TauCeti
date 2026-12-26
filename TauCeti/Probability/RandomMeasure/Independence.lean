@@ -10,6 +10,8 @@ public import TauCeti.MeasureTheory.Measure.GiryMonad
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Real
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+
 /-!
 # Independence of random measures from evaluations
 
@@ -17,21 +19,21 @@ Random measures are independent exactly when their finite vectors of measurable-
 masses are independent. Within each vector the test sets may overlap: individual
 (or pairwise) independence of evaluations is not sufficient.
 
-These criteria extend independence from count coordinates to the entire evaluation
-sigma-algebra. In particular, they allow independent restrictions and color classes of
-point processes to be identified as independent random measures, not merely as processes
-with independent single counts. Conversely, independent random measures induce independent
-natural-valued set-count processes `t ↦ ⌊(M ω (A t)).toNNReal⌋₊` along any measurable families of
-test sets. No topology, local finiteness, integrality, or finiteness of the masses is required.
-Almost-everywhere measurability suffices, and different random measures may have different state
-spaces.
+These criteria extend independence from count coordinates to the entire evaluation sigma-algebra. In
+particular, they allow independent restrictions and color classes of point processes to be
+identified as independent random measures, not merely as processes with independent single counts.
+Conversely, independent random measures induce independent natural-valued set-count processes
+$`t \mapsto \lfloor \operatorname{toNNReal}(M(\omega)(A(t))) \rfloor_{+}` along any measurable
+families of test sets. No topology, local finiteness, integrality, or finiteness of the masses is
+required. Almost-everywhere measurability suffices, and different random measures may have different
+state spaces.
 
 The proofs use Mathlib's finite-dimensional independence criteria for stochastic
 processes and the Giry evaluation measurable space on measures.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 2 and 5.
 -/
 
@@ -66,8 +68,8 @@ theorem iIndepFun_measure_iff (hN : ∀ i, AEMeasurable (N i) P) :
     exact fun i ↦ (Measure.measurableSpace_comap_eq_comap_eval (N i)).le
 
 /-- Mutually independent random measures induce mutually independent natural-valued set-count
-processes `t ↦ ⌊(N i ω (A i t)).toNNReal⌋₊` along any measurable families of test sets, with
-possibly distinct state spaces and parameter types. -/
+processes {lean}`fun (i : ι) (ω : Ω) (t : T i) ↦ ⌊(N i ω (A i t)).toNNReal⌋₊` along any measurable
+families of test sets, with possibly distinct state spaces and parameter types. -/
 theorem iIndepFun.natFloor_toNNReal {T : ι → Type*} {A : (i : ι) → T i → Set (X i)}
     (h : iIndepFun N P) (hA : ∀ i t, MeasurableSet (A i t)) :
     iIndepFun (fun i ω t ↦ ⌊(N i ω (A i t)).toNNReal⌋₊) P :=

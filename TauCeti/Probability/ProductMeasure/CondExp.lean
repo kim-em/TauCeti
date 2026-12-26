@@ -10,21 +10,24 @@ public import Mathlib.Probability.Process.Filtration
 public import Mathlib.Probability.ProductMeasure
 import Mathlib.MeasureTheory.Integral.Prod
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional expectation given finitely many coordinates of an infinite product
 
-Let `μ = Measure.infinitePi P` be a product of probability measures and `F` a finite set of
-indices. Given the coordinates in `F`, the conditional expectation of an integrable function `f`
-integrates out the other coordinates: it is the function
-`x ↦ ∫ f (F.piecewise x y) dμ(y)`, which keeps the coordinates of `x` in `F` and resamples the
-others independently. The σ-algebra of events depending only on the coordinates in `F` is
-Mathlib's `MeasureTheory.Filtration.piFinset F`.
+Let $`\mu =` {name}`MeasureTheory.Measure.infinitePi` $`P` be a product of probability measures and
+$`F` a finite set of indices. Given the coordinates in $`F`, the conditional expectation of an
+integrable function $`f` integrates out the other coordinates: it is the function
+$`x \mapsto \int f(\operatorname{piecewise}_F(x, y)) \, d\mu(y)`, which keeps the coordinates of
+$`x` in $`F` and resamples the others independently. The σ-algebra of events depending only on the
+coordinates in $`F` is Mathlib's {name}`MeasureTheory.Filtration.piFinset` $`F`.
 
 ## Main results
 
-* `TauCeti.condExp_piFinset_infinitePi_ae_eq`: the conditional expectation given the coordinates
-  in a finite set `F` is the partial integral over the coordinates outside `F`.
+* {forward}`TauCeti.condExp_piFinset_infinitePi_ae_eq`: the conditional expectation given the
+  coordinates in a finite set $`F` is the partial integral over the coordinates outside $`F`.
 -/
 
 public section
@@ -35,8 +38,8 @@ namespace TauCeti
 
 variable {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- The conditional expectation given the coordinates in `F` of a strongly measurable integrable
-function is the partial integral over the other coordinates. -/
+/-- The conditional expectation given the coordinates in {lean}`F` of a strongly measurable
+integrable function is the partial integral over the other coordinates. -/
 private theorem condExp_piFinset_infinitePi_ae_eq_of_stronglyMeasurable [DecidableEq ι]
     {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [CompleteSpace E] (P : ∀ i, Measure (X i))
     [∀ i, IsProbabilityMeasure (P i)] (F : Finset ι) {f : (∀ i, X i) → E}
@@ -84,10 +87,11 @@ private theorem condExp_piFinset_infinitePi_ae_eq_of_stronglyMeasurable [Decidab
     ← integral_map hmp.measurable.aemeasurable
       (hmp.map_eq ▸ (hfi.indicator hs).aestronglyMeasurable), hmp.map_eq]
 
-/-- **Conditional expectation given finitely many coordinates.** Under a product `μ` of
-probability measures, the conditional expectation of an integrable function `f` given the
-coordinates in a finite set `F` is almost everywhere the partial integral
-`x ↦ ∫ f (F.piecewise x y) dμ(y)`, which integrates out the coordinates outside `F`. -/
+/-- *Conditional expectation given finitely many coordinates.* Under a product $`\mu` of probability
+measures, the conditional expectation of an integrable function {lean}`f` given the coordinates in a
+finite set {lean}`F` is almost everywhere the partial integral
+$`x \mapsto \int f(\operatorname{piecewise}_F(x, y)) \, d\mu(y)`, which integrates out the
+coordinates outside {lean}`F`. -/
 theorem condExp_piFinset_infinitePi_ae_eq [DecidableEq ι] {E : Type*} [NormedAddCommGroup E]
     [NormedSpace ℝ E] [CompleteSpace E] (P : ∀ i, Measure (X i))
     [∀ i, IsProbabilityMeasure (P i)] (F : Finset ι) {f : (∀ i, X i) → E}

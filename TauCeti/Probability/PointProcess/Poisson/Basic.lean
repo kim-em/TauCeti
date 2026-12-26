@@ -13,6 +13,8 @@ public import TauCeti.Probability.Distributions.Poisson.Basic
 import TauCeti.Probability.Independence.Basic
 import Mathlib.MeasureTheory.Function.Floor
 
+set_option doc.verso true
+
 /-!
 # Poisson random measures
 
@@ -27,7 +29,7 @@ sample-space extensions, and preservation by measurable mapping and restriction.
 are the elementary ingredients of thinning and displacement constructions.
 
 The definition and the mapping and restriction results follow Chapters 3 and 5 of G. Last and
-M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018.
+M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018.
 -/
 
 public section
@@ -149,8 +151,8 @@ theorem IsPoissonRandomMeasure.ae_natCast_natFloor_eq (h : IsPoissonRandomMeasur
   filter_upwards [h.ae_exists_eq_natCast hA hfin] with ω ⟨n, hn⟩
   simp [hn]
 
-/-- A measurable function `g` of the count on a measurable set of finite intensity has as law the
-Poisson law pushed forward by `g ∘ Nat.cast`. -/
+/-- A measurable function {lean}`g` of the count on a measurable set of finite intensity has as law
+the Poisson law pushed forward by {lean}`g ∘ Nat.cast`. -/
 theorem IsPoissonRandomMeasure.hasLaw_comp (h : IsPoissonRandomMeasure P N Λ)
     {A : Set X} (hA : MeasurableSet A) (hfin : Λ A < ∞) {g : ℝ≥0∞ → Y} (hg : Measurable g) :
     HasLaw (fun ω ↦ g (N ω A)) ((poissonMeasure (Λ A).toNNReal).map (g ∘ Nat.cast)) P := by
@@ -237,8 +239,9 @@ theorem IsPoissonRandomMeasure.congr (h : IsPoissonRandomMeasure P N Λ)
     IsPoissonRandomMeasure P M Λ :=
   h.of_identDistrib hM (.of_ae_eq h.measurable.aemeasurable hNM)
 
-/-- Extending the sample space along a Markov kernel `η : Kernel Ω β` preserves the Poisson
-random-measure property of the ground realization `z ↦ N z.1` with the same intensity `Λ`. -/
+/-- Extending the sample space along a Markov kernel {lean}`η : Kernel Ω β` preserves the Poisson
+random-measure property of the ground realization {lean}`fun z : Ω × β ↦ N z.1` with the same
+intensity {lean}`Λ`. -/
 theorem IsPoissonRandomMeasure.compProd_fst {β : Type*} [MeasurableSpace β]
     (h : IsPoissonRandomMeasure P N Λ) (η : Kernel Ω β) [IsMarkovKernel η] :
     IsPoissonRandomMeasure (P ⊗ₘ η) (fun z ↦ N z.1) Λ := by

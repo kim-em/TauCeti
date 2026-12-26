@@ -9,34 +9,41 @@ public import TauCeti.Probability.StochasticOrder.HazardRate
 import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 import TauCeti.MeasureTheory.Measure.Interval
 import TauCeti.Order.UpperLower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Monotone maps preserve the likelihood ratio and hazard rate orders
 
-For a nondecreasing map `φ : ℝ → ℝ` and finite measures `μ, ν` on `ℝ`, the image measures
-`μ.map φ` and `ν.map φ` are in the likelihood ratio order, respectively the hazard rate order,
-when `μ` and `ν` are.
+For a nondecreasing map $`\varphi : \mathbb{R} \to \mathbb{R}` and finite measures $`\mu, \nu` on
+$`\mathbb{R}`, the image measures {forward_lean}`(μ : MeasureTheory.Measure ℝ).map (φ : ℝ → ℝ)` and
+{forward_lean}`(ν : MeasureTheory.Measure ℝ).map (φ : ℝ → ℝ)` are in the likelihood ratio order,
+respectively the hazard rate order, when $`\mu` and $`\nu` are.
 
 ## Main results
 
-* `TauCeti.LikelihoodRatioLE.map`: nondecreasing maps preserve the likelihood ratio order.
-* `TauCeti.HazardRateLE.measureReal_mul_le_of_isUpperSet`: the hazard rate inequality
-  `μ(V) ν(U) ≤ μ(U) ν(V)` holds for all upper sets `V ⊆ U` of `ℝ`.
-* `TauCeti.HazardRateLE.map`: nondecreasing maps preserve the hazard rate order.
+* {forward}`TauCeti.LikelihoodRatioLE.map`: nondecreasing maps preserve the likelihood ratio order.
+* {forward}`TauCeti.HazardRateLE.measureReal_mul_le_of_isUpperSet`: the hazard rate inequality
+  $`\mu(V) \nu(U) \le \mu(U) \nu(V)` holds for all upper sets $`V \subseteq U` of $`\mathbb{R}`.
+* {forward}`TauCeti.HazardRateLE.map`: nondecreasing maps preserve the hazard rate order.
 
 ## Implementation notes
 
-The preimages `A = φ ⁻¹' s` and `B = φ ⁻¹' t` of sets `s` below `t` need not lie one below the
-other: when `φ` is not injective, a fibre of `φ` over a point of `s ∩ t` lies in both. The proof
-splits them into `A \ B`, `A ∩ B` and `B \ A`; each of these three sets lies below each later
-one, and three instances of the order on `μ, ν` add up to the claim.
+The preimages {forward_lean}`A = φ ⁻¹' s` and {forward_lean}`B = φ ⁻¹' t` of sets $`s` below $`t`
+need not lie one below the other: when $`\varphi` is not injective, a fibre of $`\varphi` over a
+point of $`s \cap t` lies in both. The proof splits them into $`A \setminus B`, $`A \cap B` and
+$`B \setminus A`; each of these three sets lies below each later one, and three instances of the
+order on $`\mu, \nu` add up to the claim.
 
-For the hazard rate order, `φ ⁻¹' Ioi x` is an upper set of `ℝ`: empty, all of `ℝ`, `Ioi a` or
-`Ici a`. The masses of `Ici a` and of `ℝ` are limits of masses of rays `Ioi w`.
+For the hazard rate order, {forward_lean}`(φ : ℝ → ℝ) ⁻¹' Set.Ioi (x : ℝ)` is an upper set of
+$`\mathbb{R}`: empty, all of $`\mathbb{R}`, {forward_lean}`Set.Ioi (a : ℝ)` or
+{forward_lean}`Set.Ici (a : ℝ)`. The masses of {forward_lean}`Set.Ici (a : ℝ)` and of $`\mathbb{R}`
+are limits of masses of rays {forward_lean}`Set.Ioi (w : ℝ)`.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer Series in Statistics,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer Series in Statistics,
   Springer, New York, 2007: Theorem 1.B.2, p. 18, and Theorem 1.C.8, p. 46.
 -/
 
@@ -81,7 +88,7 @@ theorem LikelihoodRatioLE.map (h : LikelihoodRatioLE μ ν) {φ : ℝ → ℝ} (
 
 /-! ### The hazard rate order -/
 
-/-- The hazard rate inequality for a ray `Ioi x` and an upper set inside it. -/
+/-- The hazard rate inequality for a ray {lean}`Ioi x` and an upper set inside it. -/
 private theorem HazardRateLE.measureReal_mul_le_of_subset_Ioi (h : HazardRateLE μ ν) {x : ℝ}
     {V : Set ℝ} (hV : IsUpperSet V) (hVx : V ⊆ Ioi x) :
     μ.real V * ν.real (Ioi x) ≤ μ.real (Ioi x) * ν.real V := by
@@ -95,8 +102,8 @@ private theorem HazardRateLE.measureReal_mul_le_of_subset_Ioi (h : HazardRateLE 
     filter_upwards [Ioo_mem_nhdsLT hxb] with w hw
     exact hazardRateLE_def.1 h x w hw.1.le
 
-/-- The hazard rate inequality holds for all upper sets `V ⊆ U` of `ℝ`, not only for the rays
-`Ioi y ⊆ Ioi x`. -/
+/-- The hazard rate inequality holds for all upper sets $`V \subseteq U` of $`\mathbb{R}`, not only
+for the rays {forward_lean}`Set.Ioi (y : ℝ) ⊆ Set.Ioi (x : ℝ)`. -/
 theorem HazardRateLE.measureReal_mul_le_of_isUpperSet (h : HazardRateLE μ ν) {U V : Set ℝ}
     (hU : IsUpperSet U) (hV : IsUpperSet V) (hVU : V ⊆ U) :
     μ.real V * ν.real U ≤ μ.real U * ν.real V := by

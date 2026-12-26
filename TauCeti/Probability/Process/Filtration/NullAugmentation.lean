@@ -10,16 +10,20 @@ public import Mathlib.MeasureTheory.Measure.AbsolutelyContinuous
 public import Mathlib.MeasureTheory.MeasurableSpace.EventuallyMeasurable
 import Mathlib.MeasureTheory.OuterMeasure.BorelCantelli
 import Mathlib.Topology.Order.IsLUB
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmenting a filtration by ambient null sets
 
-`MeasureTheory.Filtration.nullAugment` adjoins all ambient null sets at every time,
-not just the null sets of the measure restricted to that time's σ-algebra.
-Its events are exactly those equal almost everywhere to an event of the original filtration.
-Taking its `Filtration.rightCont` gives the usual right-continuous augmentation. On a
-first-countable linearly ordered time axis with the order topology, this commutes with null
-augmentation (`MeasureTheory.Filtration.rightCont_nullAugment_apply`), without requiring density or
+{forward}`MeasureTheory.Filtration.nullAugment` adjoins all ambient null sets at every time, not
+just the null sets of the measure restricted to that time's σ-algebra. Its events are exactly those
+equal almost everywhere to an event of the original filtration. Taking its
+{name (full := MeasureTheory.Filtration.rightCont)}`Filtration.rightCont` gives the usual
+right-continuous augmentation. On a first-countable linearly ordered time axis with the order
+topology, this commutes with null augmentation
+({forward}`MeasureTheory.Filtration.rightCont_nullAugment_apply`), without requiring density or
 absence of a last time.
 
 Equivalent measures give the same augmented σ-algebras, including after right-continuation.
@@ -42,7 +46,7 @@ section Preorder
 
 variable [Preorder ι]
 
-/-- Adjoin all ambient `P`-null sets to each σ-algebra of `ℱ`. The resulting filtration
+/-- Adjoin all ambient {lean}`P`-null sets to each σ-algebra of {lean}`ℱ`. The resulting filtration
 lives on the completion of the ambient measurable space. -/
 def nullAugment (ℱ : Filtration ι m) (P : Measure Ω) :
     Filtration ι (eventuallyMeasurableSpace m (ae P)) where
@@ -166,8 +170,8 @@ instance isRightContinuous_nullAugment [LinearOrder ι] [TopologicalSpace ι] [O
   ⟨fun i => by rw [ℱ.rightCont_nullAugment_apply P i, IsRightContinuous.eq]⟩
 
 /-- On a first-countable linearly ordered time axis with the order topology, if every event of
-`ℱ.rightCont i` agrees `P`-almost everywhere with an event of `ℱ i`, then `ℱ.nullAugment P` is
-right-continuous. -/
+{lean}`ℱ.rightCont` at time $`i` agrees {lean}`P`-almost everywhere with an event of
+$`\mathcal{F} i`, then {lean}`ℱ.nullAugment P` is right-continuous. -/
 theorem isRightContinuous_nullAugment_of_rightCont_le_nullAugment [LinearOrder ι]
     [TopologicalSpace ι] [OrderTopology ι] [FirstCountableTopology ι]
     {ℱ : Filtration ι m} {P : Measure Ω}

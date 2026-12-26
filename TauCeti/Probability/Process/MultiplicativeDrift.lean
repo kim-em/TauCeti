@@ -13,36 +13,40 @@ import Mathlib.MeasureTheory.Function.ConditionalExpectation.PullOut
 import Mathlib.MeasureTheory.Function.SpecialFunctions.Basic
 import Mathlib.Order.SuccPred.ENat
 import TauCeti.Probability.Process.AdditiveDrift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicative drift
 
-Let `X` be a real process adapted to a filtration `ℱ` and let `T` be the first time that `X`
-drops below `xmin > 0`. Multiplicative drift `δ` means `δ * X t ≤ X t - μ[X (t + 1) | ℱ t]`
-almost everywhere on `{t < T}`.
+Let $`X` be a real process adapted to a filtration $`\mathcal{F}` and let $`T` be the first time
+that $`X` drops below $`\mathit{xmin} > 0`. Multiplicative drift $`\delta` means
+$`\delta \cdot X(t) \le X(t) - \mu[X(t + 1) \mid \mathcal{F}(t)]` almost everywhere on $`\{t < T\}`.
 
 ## Main statements
 
-* `MeasureTheory.IsStoppingTime.setIntegral_inter_lt_le_exp_mul`: for a stopping time `τ`, a
-  process that is nonnegative up to `τ` and has multiplicative drift `δ` before `τ`, and an event
-  `A ∈ ℱ 0`, the integral of `X t` over `A ∩ {t < τ}` is at most
-  `exp (-δ * t) * ∫ ω in A, X 0 ω ∂μ`.
-* `MeasureTheory.Adapted.multiplicativeDrift_tail`: under multiplicative drift with any real
-  `δ`, `μ (A ∩ {t < T}) ≤ ofReal (exp (-δ * t) * (∫ ω in A, X 0 ω ∂μ) / xmin)` for each
-  `t : ℕ` and each `A ∈ ℱ 0`.
-* `MeasureTheory.Adapted.multiplicativeDrift_upper`: if moreover `δ > 0` and `xmin ≤ X 0`
-  almost everywhere, then for each `A ∈ ℱ 0`,
-  `∫⁻ ω in A, T ω ∂μ ≤ ofReal ((μ.real A + ∫ ω in A, log (X 0 ω / xmin) ∂μ) / δ)`.
+* {forward}`MeasureTheory.IsStoppingTime.setIntegral_inter_lt_le_exp_mul`: for a stopping time
+  $`\tau`, a process that is nonnegative up to $`\tau` and has multiplicative drift $`\delta` before
+  $`\tau`, and an event $`A \in \mathcal{F} 0`, the integral of $`X(t)` over $`A \cap \{t < \tau\}`
+  is at most $`\exp(-\delta t) \cdot \int_{A} X(0, \omega) \, d\mu(\omega)`.
+* {forward}`MeasureTheory.Adapted.multiplicativeDrift_tail`: under multiplicative drift with any
+  real $`\delta`,
+  $`\mu(A \cap \{t < T\}) \le \operatorname{ofReal}\left(\exp(-\delta t) \cdot \left(\int_{A} X(0, \omega) \, d\mu(\omega)\right) / \mathit{xmin}\right)`
+  for each $`t : \mathbb{N}` and each $`A \in \mathcal{F} 0`.
+* {forward}`MeasureTheory.Adapted.multiplicativeDrift_upper`: if moreover $`\delta > 0` and
+  $`\mathit{xmin} \le X(0)` almost everywhere, then for each $`A \in \mathcal{F} 0`,
+  $`\int^{-}_{A} T(\omega) \, d\mu(\omega) \le \operatorname{ofReal}\left(\left(\mu_{\mathrm{real}}(A) + \int_{A} \log(X(0, \omega) / \mathit{xmin}) \, d\mu(\omega)\right) / \delta\right)`.
 
-The upper bound applies `MeasureTheory.IsStoppingTime.additiveDrift_upper` to the potential
-`1 + log (y / xmin)` for `y ≥ xmin`, extended below `xmin` by the line `y / xmin`; this potential
-has additive drift `δ` before `T`.
+The upper bound applies {name}`MeasureTheory.IsStoppingTime.additiveDrift_upper` to the potential
+$`1 + \log(y / \mathit{xmin})` for $`y \ge \mathit{xmin}`, extended below $`\mathit{xmin}` by the
+line $`y / \mathit{xmin}`; this potential has additive drift $`\delta` before $`T`.
 
 ## References
 
-* T. Kötzing and M. S. Krejca, *First-hitting times under additive drift*, arXiv:1805.09415v1
+* T. Kötzing and M. S. Krejca, _First-hitting times under additive drift_, arXiv:1805.09415v1
   (2018), Corollary 11, p. 11.
-* J. Lengler, *Drift analysis*, arXiv:1712.00964v2 (2018), Theorem 18, p. 28.
+* J. Lengler, _Drift analysis_, arXiv:1712.00964v2 (2018), Theorem 18, p. 28.
 -/
 
 public section
@@ -53,8 +57,9 @@ namespace MeasureTheory
 
 variable {Ω : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {δ : ℝ} {A : Set Ω}
 
-/-- One step of multiplicative drift: the integral of `X (Order.succ t)` over
-`A ∩ {Order.succ t < τ}` is at most `1 - δ` times the integral of `X t` over `A ∩ {t < τ}`. -/
+/-- One step of multiplicative drift: the integral of {lean}`X (Order.succ t)` over
+$`A \cap \{\operatorname{succ}(t) < \tau\}` is at most $`1 - \delta` times the integral of
+{lean}`X t` over $`A \cap \{t < \tau\}`. -/
 theorem IsStoppingTime.setIntegral_inter_lt_succ_le {ι : Type*} [LinearOrder ι] [SuccOrder ι]
     {ℱ : Filtration ι m} {τ : Ω → WithTop ι} {X : ι → Ω → ℝ} (hτ : IsStoppingTime ℱ τ) {t : ι}
     [SigmaFinite (μ.trim (ℱ.le t))]
@@ -98,10 +103,10 @@ namespace IsStoppingTime
 
 variable {τ : Ω → ℕ∞}
 
-/-- **Multiplicative drift, integral form.** If `X` is nonnegative up to a stopping time `τ`
-and `δ * X t ≤ X t - μ[X (t + 1) | ℱ t]` before `τ`, then for every `A ∈ ℱ 0` and every
-`t : ℕ`, the integral of `X t` over `A ∩ {t < τ}` is at most
-`exp (-δ * t) * ∫ ω in A, X 0 ω ∂μ`. -/
+/-- *Multiplicative drift, integral form.* If {lean}`X` is nonnegative up to a stopping time
+{lean}`τ` and $`\delta \cdot X(t) \le X(t) - \mu[X(t + 1) \mid \mathcal{F}(t)]` before {lean}`τ`,
+then for every $`A \in \mathcal{F} 0` and every $`t : \mathbb{N}`, the integral of {lean}`X t` over
+$`A \cap \{t < \tau\}` is at most $`\exp(-\delta t) \cdot \int_{A} X(0, \omega) \, d\mu(\omega)`. -/
 theorem setIntegral_inter_lt_le_exp_mul [SigmaFiniteFiltration μ ℱ] (hτ : IsStoppingTime ℱ τ)
     (hint : ∀ t, Integrable (X t) μ)
     (hnonneg : ∀ t : ℕ, ∀ᵐ ω ∂μ, (t : ℕ∞) ≤ τ ω → 0 ≤ X t ω)
@@ -139,8 +144,8 @@ end IsStoppingTime
 
 section Potential
 
-/-- The potential `1 + log (y / xmin)` for `y ≥ xmin`, extended below `xmin` by the tangent line
-`y / xmin`. -/
+/-- The potential $`1 + \log(y / \mathit{xmin})` for {lean}`y ≥ xmin`, extended below {lean}`xmin`
+by the tangent line {lean}`y / xmin`. -/
 private noncomputable def potential (xmin y : ℝ) : ℝ :=
   1 + Real.log (max y xmin / xmin) + (min y xmin - xmin) / xmin
 
@@ -171,7 +176,7 @@ private theorem abs_potential_le (hxmin : 0 < xmin) (y : ℝ) : |potential xmin 
     linarith
   · rw [potential_of_lt hxmin h, abs_div, abs_of_pos hxmin]
 
-/-- The potential lies below each of its tangent lines at points `x ≥ xmin`. -/
+/-- The potential lies below each of its tangent lines at points {lean}`x ≥ xmin`. -/
 private theorem potential_le (hxmin : 0 < xmin) {x : ℝ} (hx : xmin ≤ x) (y : ℝ) :
     potential xmin y ≤ potential xmin x - 1 + x⁻¹ * y := by
   have hx0 : 0 < x := hxmin.trans_le hx
@@ -203,8 +208,8 @@ private theorem integrable_potential_comp (hxmin : 0 < xmin) {f : Ω → ℝ} (h
     (measurable_potential.comp_aemeasurable hf.aemeasurable).aestronglyMeasurable
     (ae_of_all _ fun ω ↦ by simpa only [Real.norm_eq_abs] using abs_potential_le hxmin (f ω))
 
-/-- Under multiplicative drift `δ`, the potential has additive drift `δ` before the first time
-that `X` drops below `xmin`. -/
+/-- Under multiplicative drift {lean}`δ`, the potential has additive drift {lean}`δ` before the
+first time that {lean}`X` drops below {lean}`xmin`. -/
 private theorem condExp_potential_le [IsFiniteMeasure μ] {t : ℕ} (hX : Measurable[ℱ t] (X t))
     (hint : Integrable (X t) μ) (hint' : Integrable (X (t + 1)) μ) (hxmin : 0 < xmin)
     (hdrift : ∀ᵐ ω ∂μ, (t : ℕ∞) < Function.hittingAfter (X · ω) (Set.Iio xmin) 0 →
@@ -245,10 +250,11 @@ end Potential
 
 namespace Adapted
 
-/-- **Multiplicative drift, upper tail.** Let `T` be the first time that `X` drops below
-`xmin > 0`. If `X` is nonnegative up to `T` and `δ * X t ≤ X t - μ[X (t + 1) | ℱ t]` before `T`,
-then `μ (A ∩ {t < T}) ≤ ofReal (exp (-δ * t) * (∫ ω in A, X 0 ω ∂μ) / xmin)` for every `t : ℕ`
-and every `A ∈ ℱ 0`. -/
+/-- *Multiplicative drift, upper tail.* Let $`T` be the first time that {lean}`X` drops below
+{lean}`xmin > 0`. If {lean}`X` is nonnegative up to $`T` and
+$`\delta \cdot X(t) \le X(t) - \mu[X(t + 1) \mid \mathcal{F}(t)]` before $`T`, then
+$`\mu(A \cap \{t < T\}) \le \operatorname{ofReal}\left(\exp(-\delta t) \cdot \left(\int_{A} X(0, \omega) \, d\mu(\omega)\right) / \mathit{xmin}\right)`
+for every $`t : \mathbb{N}` and every $`A \in \mathcal{F} 0`. -/
 theorem multiplicativeDrift_tail [SigmaFiniteFiltration μ ℱ] (hX : Adapted ℱ X)
     (hint : ∀ t, Integrable (X t) μ) (hxmin : 0 < xmin)
     (hnonneg : ∀ t : ℕ, ∀ᵐ ω ∂μ,
@@ -272,10 +278,12 @@ theorem multiplicativeDrift_tail [SigmaFiniteFiltration μ ℱ] (hX : Adapted �
   exact (setIntegral_ge_of_const_le_real hS hfin hge (hint t).integrableOn).trans
     (hT.setIntegral_inter_lt_le_exp_mul hint hnonneg hdrift hA t)
 
-/-- **Multiplicative drift, upper bound.** Let `T` be the first time that `X` drops below
-`xmin > 0`. If `X 0 ≥ xmin`, `X` is nonnegative up to `T` and
-`δ * X t ≤ X t - μ[X (t + 1) | ℱ t]` before `T` with `δ > 0`, then for every `A ∈ ℱ 0`,
-`∫⁻ ω in A, T ω ∂μ ≤ ofReal ((μ.real A + ∫ ω in A, log (X 0 ω / xmin) ∂μ) / δ)`. -/
+/-- *Multiplicative drift, upper bound.* Let $`T` be the first time that {lean}`X` drops below
+{lean}`xmin > 0`. If $`X(0) \ge \mathit{xmin}`, {lean}`X` is nonnegative up to $`T` and
+$`\delta \cdot X(t) \le X(t) - \mu[X(t + 1) \mid \mathcal{F}(t)]` before $`T` with $`\delta > 0`,
+then for every $`A \in \mathcal{F} 0`,
+$`\int^{-}_{A} T(\omega) \, d\mu(\omega) \le \operatorname{ofReal}\left(\left(\mu_{\mathrm{real}}(A) + \int_{A} \log(X(0, \omega) / \mathit{xmin}) \, d\mu(\omega)\right) / \delta\right)`.
+-/
 theorem multiplicativeDrift_upper (hX : Adapted ℱ X) (hint : ∀ t, Integrable (X t) μ)
     (hxmin : 0 < xmin) (hδ : 0 < δ) (hstart : ∀ᵐ ω ∂μ, xmin ≤ X 0 ω)
     (hnonneg : ∀ t : ℕ, ∀ᵐ ω ∂μ,

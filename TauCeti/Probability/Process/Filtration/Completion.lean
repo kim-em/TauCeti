@@ -8,14 +8,17 @@ module
 public import Mathlib.Probability.Process.LocalProperty
 public import Mathlib.Probability.Process.Predictable
 public import TauCeti.MeasureTheory.Function.ConditionalExpectation.Completion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Raw filtrations on completed ambient spaces
 
-`Filtration.monoAmbient` regards a filtration as a filtration on a larger ambient
-measurable space, without adding any events to its time slices. In particular, this
-allows a raw filtration to be used on the completion of its underlying measure space.
-This operation is distinct from null augmentation of the filtration.
+{forward (full := MeasureTheory.Filtration.monoAmbient)}`Filtration.monoAmbient` regards a
+filtration as a filtration on a larger ambient measurable space, without adding any events to its
+time slices. In particular, this allows a raw filtration to be used on the completion of its
+underlying measure space. This operation is distinct from null augmentation of the filtration.
 
 Ambient completion preserves the sigma-finiteness of raw filtration trims and
 preserves and reflects native localizing sequences, with exactly the same stopping

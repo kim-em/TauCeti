@@ -7,40 +7,47 @@ module
 
 public import TauCeti.Probability.StochasticOrder.UpperSets
 public import Mathlib.Probability.Kernel.Composition.MeasureCompProd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sequential construction in the usual stochastic order
 
-**Sequential construction.** Let `α` have a closed preorder and measurable open sets, let
-`μ₁ ≤st ν₁` with `μ₁` inner regular and `ν₁` s-finite, and let `κ`, `η` be kernels from `α`
-into a preordered measurable space `β`, with `η` s-finite, whose conditional measures satisfy
-`κ x ≤st η y` whenever `x ≤ y`. Then the composition-product measures are ordered:
-`μ₁ ⊗ₘ κ ≤st ν₁ ⊗ₘ η` for the product order on `α × β`. For Markov kernels into `ℝ`,
-the hypothesis on the conditional laws is the reversed comparison `cdf (η y) ≤ cdf (κ x)`
-of their cdfs (`TauCeti.stochasticLE_iff_cdf_le`).
+*Sequential construction.* Let $`\alpha` have a closed preorder and measurable open sets, let
+$`\mu_1 \le st \nu_1` with $`\mu_1` inner regular and $`\nu_1` s-finite, and let $`\kappa`, $`\eta`
+be kernels from $`\alpha` into a preordered measurable space $`\beta`, with $`\eta` s-finite, whose
+conditional measures satisfy $`\kappa x \le st \eta y` whenever $`x \le y`. Then the
+composition-product measures are ordered: $`\mu_1 \otimes_m \kappa \le_{st} \nu_1 \otimes_m \eta`
+for the product order on $`\alpha \times \beta`. For Markov kernels into $`\mathbb{R}`, the
+hypothesis on the conditional laws is the reversed comparison
+$`\operatorname{cdf}(\eta(y)) \le \operatorname{cdf}(\kappa(x))` of their cdfs
+({name}`TauCeti.stochasticLE_iff_cdf_le`).
 
-If `μ₁` or `κ` is not s-finite, `μ₁ ⊗ₘ κ = 0` by Mathlib's definition, and the comparison is
-trivial. Otherwise, for a measurable upper set `s`, its mass under `μ₁ ⊗ₘ κ` is the integral
-of the section masses `κ x {b | (x, b) ∈ s}` (`MeasureTheory.Measure.compProd_apply`).
-On ordered pairs `x ≤ y`, the section at `x` is an upper set contained in the section at `y`,
-so its mass under `κ x` is at most the latter section's mass under `η y`.
-`TauCeti.StochasticLE.map_of_forall_le` compares the pushforwards of `μ₁` and `ν₁` by these two
-measurable section-mass functions. The layer-cake comparison `TauCeti.StochasticLE.lintegral_le`
-then orders their integrals, giving the comparison of composition-product measures.
+If $`\mu_1` or $`\kappa` is not s-finite, $`\mu_1 \otimes_m \kappa = 0` by Mathlib's definition, and
+the comparison is trivial. Otherwise, for a measurable upper set $`s`, its mass under
+$`\mu_1 \otimes_m \kappa` is the integral of the section masses
+$`\kappa(x)(\{b \mid (x, b) \in s\})` ({name}`MeasureTheory.Measure.compProd_apply`). On ordered
+pairs $`x \le y`, the section at $`x` is an upper set contained in the section at $`y`, so its mass
+under $`\kappa x` is at most the latter section's mass under $`\eta y`.
+{name}`TauCeti.StochasticLE.map_of_forall_le` compares the pushforwards of $`\mu_1` and $`\nu_1` by
+these two measurable section-mass functions. The layer-cake comparison
+{name}`TauCeti.StochasticLE.lintegral_le` then orders their integrals, giving the comparison of
+composition-product measures.
 
-Products of ordered laws are compared by `TauCeti.StochasticLE.prod` and
-`TauCeti.StochasticLE.pi`. Consequently, for two finite families of real random variables,
-each independent within itself, coordinatewise stochastic comparison of their marginal laws
-implies stochastic comparison of the output laws under the same measurable coordinatewise
-nondecreasing function (`TauCeti.StochasticLE.map`; Shaked–Shanthikumar, Theorem 1.A.3(b), p. 6).
+Products of ordered laws are compared by {name}`TauCeti.StochasticLE.prod` and
+{name}`TauCeti.StochasticLE.pi`. Consequently, for two finite families of real random variables,
+each independent within itself, coordinatewise stochastic comparison of their marginal laws implies
+stochastic comparison of the output laws under the same measurable coordinatewise nondecreasing
+function ({name}`TauCeti.StochasticLE.map`; Shaked–Shanthikumar, Theorem 1.A.3(b), p. 6).
 
 ## Main results
 
-* `TauCeti.StochasticLE.compProd`: the sequential construction.
+* {forward}`TauCeti.StochasticLE.compProd`: the sequential construction.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007,
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007,
   Theorem 1.A.3(b), p. 6, and Theorem 6.B.3, p. 268.
 -/
 
@@ -50,12 +57,13 @@ open MeasureTheory ProbabilityTheory Set
 
 namespace TauCeti
 
-/-- **Sequential construction of ordered composition-product measures.** Let `α` have a closed
-preorder and measurable open sets, and let `μ₁ ≤st ν₁` with `μ₁` inner regular and `ν₁` s-finite.
-Let `κ`, `η` be kernels from `α` into a preordered measurable space `β`, with `η` s-finite,
-such that `κ x ≤st η y` whenever `x ≤ y`. Then `μ₁ ⊗ₘ κ ≤st ν₁ ⊗ₘ η` for the product order
-on `α × β`. If `μ₁` or `κ` is not s-finite, the left composition-product is zero and the
-comparison is trivial. -/
+/-- *Sequential construction of ordered composition-product measures.* Let {lean}`α` have a closed
+preorder and measurable open sets, and let $`\mu_1 \le st \nu_1` with {lean}`μ₁` inner regular and
+{lean}`ν₁` s-finite. Let {lean}`κ`, {lean}`η` be kernels from {lean}`α` into a preordered measurable
+space {lean}`β`, with {lean}`η` s-finite, such that $`\kappa x \le st \eta y` whenever $`x \le y`.
+Then $`\mu_1 \otimes_m \kappa \le_{st} \nu_1 \otimes_m \eta` for the product order on
+$`\alpha \times \beta`. If {lean}`μ₁` or {lean}`κ` is not s-finite, the left composition-product is
+zero and the comparison is trivial. -/
 theorem StochasticLE.compProd {α β : Type*} [TopologicalSpace α]
     [MeasurableSpace α] [OpensMeasurableSpace α] [Preorder α] [OrderClosedTopology α]
     [MeasurableSpace β] [Preorder β] {μ₁ ν₁ : Measure α} [μ₁.InnerRegular] [SFinite ν₁]

@@ -7,27 +7,32 @@ module
 
 public import TauCeti.Probability.Renewal.Blackwell
 public import TauCeti.Probability.Renewal.IntervalLimit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The key renewal theorem for decreasing forcing
 
-For a nonlattice probability law `F` on the nonnegative half-line and a nonnegative,
-decreasing, Lebesgue-integrable real forcing function `h`, convolution against the
-renewal measure converges to the integral of `h` times the reciprocal extended mean
-of `F`. The same limit holds after removing the artificial arrival at zero, and transfers
-by uniqueness to every measurable locally bounded solution of the renewal equation
-`g = h + g ∗ F`. Bounded-age monotone forcing `(Iio A).indicator h` needs neither
-nonnegativity nor global integrability.
+For a nonlattice probability law $`F` on the nonnegative half-line and a nonnegative, decreasing,
+Lebesgue-integrable real forcing function $`h`, convolution against the renewal measure converges to
+the integral of $`h` times the reciprocal extended mean of $`F`. The same limit holds after removing
+the artificial arrival at zero, and transfers by uniqueness to every measurable locally bounded
+solution of the renewal equation $`g = h + g * F`. Bounded-age monotone forcing
+{forward_lean (ns := TauCeti.Probability)}`(Set.Iio (A : NNReal)).indicator (h : NNReal → ℝ)` needs
+neither nonnegativity nor global integrability.
 
-The inverse is taken in `ℝ≥0∞` before conversion to `ℝ`, so infinite mean gives
-limit zero. An atom of `F` at zero is allowed: removing `dirac 0` removes only the
-artificial arrival, not genuine zero-increment arrivals. No continuity of `h` is
-required, and both endpoints are retained in the convolution integral.
+The inverse is taken in $`\mathbb{R}\ge0\infty` before conversion to $`\mathbb{R}`, so infinite mean
+gives limit zero. An atom of $`F` at zero is allowed: removing
+{forward_lean (ns := MeasureTheory.Measure)}`dirac 0` removes only the artificial arrival, not
+genuine zero-increment arrivals. No continuity of $`h` is required, and both endpoints are retained
+in the convolution integral.
 
-For a forcing function that is merely decreasing up to a finite age cutoff `A`, without
-any sign or global integrability assumption, convolution of its truncation
-`(Iio A).indicator h` with the renewal measure converges to the reciprocal extended mean
-times `∫ x in 0..A, h x.toNNReal`.
+For a forcing function that is merely decreasing up to a finite age cutoff $`A`, without any sign or
+global integrability assumption, convolution of its truncation
+{forward_lean (ns := TauCeti.Probability)}`(Set.Iio (A : NNReal)).indicator (h : NNReal → ℝ)` with
+the renewal measure converges to the reciprocal extended mean times
+{forward_lean (ns := TauCeti.Probability)}`∫ x in (0 : ℝ)..A, (h : NNReal → ℝ) x.toNNReal`.
 
 The nonlattice Blackwell theorem supplies interval limits; the monotone-forcing
 transfer theorem supplies the step-function approximation and uniform tail control.
@@ -36,20 +41,20 @@ excess-life tail probabilities.
 
 ## Main statements
 
-* `MeasureTheory.Measure.tendsto_renewalConv_indicator_Iio`: bounded-age decreasing
+* {forward}`MeasureTheory.Measure.tendsto_renewalConv_indicator_Iio`: bounded-age decreasing
   forcing limit for nonlattice interarrival laws.
-* `MeasureTheory.Measure.tendsto_renewalConv_sub_dirac`: **key renewal theorem**
-  excluding the artificial arrival `dirac 0`.
-* `MeasureTheory.Measure.tendsto_renewalConv`: **key renewal theorem** for the full
+* {forward}`MeasureTheory.Measure.tendsto_renewalConv_sub_dirac`: *key renewal theorem*
+  excluding the artificial arrival {forward_lean (ns := MeasureTheory.Measure)}`dirac 0`.
+* {forward}`MeasureTheory.Measure.tendsto_renewalConv`: *key renewal theorem* for the full
   renewal measure.
-* `TauCeti.Probability.tendsto_of_eq_add_renewalConv`: convergence at infinity of
-  measurable, locally bounded solutions of `g = h + g ∗ F`.
+* {forward}`TauCeti.Probability.tendsto_of_eq_add_renewalConv`: convergence at infinity of
+  measurable, locally bounded solutions of $`g = h + g * F`.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI, the key renewal theorem.
-* V. Tassion, *Applied Stochastic Processes*, ETH Zürich lecture notes (2025), Chapter 6.
+* V. Tassion, _Applied Stochastic Processes_, ETH Zürich lecture notes (2025), Chapter 6.
 -/
 
 public section
@@ -63,10 +68,11 @@ open TauCeti.Probability
 
 variable (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 
-/-- **Key renewal limit for bounded-age monotone forcing.** For a nonlattice interarrival law
-`F` and a forcing function `h` that is nonincreasing on `[0, A]`, the convolution of
-`(Iio A).indicator h` with `F.renewalMeasure` converges to the reciprocal extended mean times
-`∫ x in 0..A, h x.toNNReal`. Neither nonnegativity nor global integrability of `h` is needed. -/
+/-- *Key renewal limit for bounded-age monotone forcing.* For a nonlattice interarrival law
+{lean}`F` and a forcing function {lean}`h` that is nonincreasing on $`[0, A]`, the convolution of
+{lean}`(Iio A).indicator h` with {lean}`F.renewalMeasure` converges to the reciprocal extended mean
+times {lean}`∫ x in 0..A, h x.toNNReal`. Neither nonnegativity nor global integrability of {lean}`h`
+is needed. -/
 theorem tendsto_renewalConv_indicator_Iio (hNL : ¬ F.IsLattice)
     {h : ℝ≥0 → ℝ} (A : ℝ≥0) (hh : AntitoneOn h (Iic A)) :
     Tendsto (renewalConv ((Iio A).indicator h) F.renewalMeasure) atTop
@@ -77,8 +83,8 @@ theorem tendsto_renewalConv_indicator_Iio (hNL : ¬ F.IsLattice)
   exact F.renewalMeasure.tendsto_renewalConv_indicator_Iio_of_tendsto_measureReal_Ioc
     (F.tendsto_renewalMeasure_real_Ioc hNL) A hh
 
-/-- **Key renewal theorem, excluding the artificial arrival.** For nonnegative decreasing
-integrable forcing and a nonlattice interarrival law, convolution against `U - δ₀`
+/-- *Key renewal theorem, excluding the artificial arrival.* For nonnegative decreasing
+integrable forcing and a nonlattice interarrival law, convolution against $`U - \delta_0`
 converges to the forcing integral times the reciprocal extended mean. Infinite mean
 gives limit zero; genuine arrivals at zero are retained. -/
 theorem tendsto_renewalConv_sub_dirac (hNL : ¬ F.IsLattice)
@@ -91,7 +97,7 @@ theorem tendsto_renewalConv_sub_dirac (hNL : ¬ F.IsLattice)
     (measure_singleton_zero_lt_one_of_not_isLattice hNL)
     (F.tendsto_renewalMeasure_real_Ioc hNL) hh h₀ hint
 
-/-- **Key renewal theorem.** For nonnegative decreasing integrable forcing and a
+/-- *Key renewal theorem.* For nonnegative decreasing integrable forcing and a
 nonlattice interarrival law, convolution against the full renewal measure converges
 to the forcing integral times the reciprocal extended mean. This includes infinite
 mean and interarrival laws with an atom at zero. -/
@@ -109,10 +115,11 @@ end MeasureTheory.Measure
 
 namespace TauCeti.Probability
 
-/-- **Asymptotics of solutions to the renewal equation.** For a nonlattice probability law `F`
-and a nonnegative, nonincreasing, Lebesgue-integrable forcing function `h`, every measurable
-solution `g` of `g = h + renewalConv g F` that is bounded on bounded intervals converges as
-`t → ∞` to `((∫⁻ x, (x : ℝ≥0∞) ∂F)⁻¹).toReal * ∫ x in Ioi 0, h x.toNNReal`. -/
+/-- *Asymptotics of solutions to the renewal equation.* For a nonlattice probability law {lean}`F`
+and a nonnegative, nonincreasing, Lebesgue-integrable forcing function {lean}`h`, every measurable
+solution {lean}`g` of {lean}`g = h + renewalConv g F` that is bounded on bounded intervals converges
+as $`t \to \infty` to {lean}`((∫⁻ x, (x : ℝ≥0∞) ∂F)⁻¹).toReal * ∫ x in Ioi (0 : ℝ), h x.toNNReal`.
+-/
 theorem tendsto_of_eq_add_renewalConv {F : Measure ℝ≥0} [IsProbabilityMeasure F]
     (hNL : ¬ F.IsLattice) {h g : ℝ≥0 → ℝ} (hh : Antitone h) (h₀ : ∀ x, 0 ≤ h x)
     (hint : IntegrableOn (fun x : ℝ => h x.toNNReal) (Ioi 0))

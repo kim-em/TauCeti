@@ -8,11 +8,14 @@ module
 public import TauCeti.Probability.Process.Tail.Basic
 public import TauCeti.Probability.Martingale.Reverse
 
+set_option doc.verso true
+
 /-!
 # Process tails as infima of reverse filtrations
 
 This file specializes finite-horizon reverse filtrations to the process-tail family
-`tailFamily X`, and identifies the process tail σ-algebra as the infimum of their time-zero levels.
+$`\operatorname{tailFamily}(X)`, and identifies the process tail σ-algebra as the infimum of their
+time-zero levels.
 -/
 
 public section
@@ -27,7 +30,7 @@ namespace Probability
 
 variable {Ω : Type*} {β : ℕ → Type*} [MeasurableSpace Ω] [∀ k, MeasurableSpace (β k)]
 
-/-- Reverse filtration of the process-tail family on the finite horizon `N`. -/
+/-- Reverse filtration of the process-tail family on the finite horizon {lean}`N`. -/
 def tailReverseFiltration (X : (k : ℕ) → Ω → β k) (hX : ∀ k, Measurable (X k))
     (N : ℕ) : Filtration ℕ (inferInstance : MeasurableSpace Ω) :=
   MeasureTheory.revFiltration (tailFamily X) (tailFamily_antitone X)
@@ -40,7 +43,7 @@ theorem tailReverseFiltration_apply (X : (k : ℕ) → Ω → β k) (hX : ∀ k,
   simp only [tailReverseFiltration, MeasureTheory.revFiltration_apply]
 
 /-- The process tail is the infimum of the time-zero levels of the finite-horizon reverse
-filtrations attached to `tailFamily X`. -/
+filtrations attached to {lean}`tailFamily X`. -/
 theorem tailProcess_eq_iInf_revFiltration (X : (k : ℕ) → Ω → β k) (hX : ∀ k, Measurable (X k)) :
     tailProcess X = ⨅ N : ℕ, (tailReverseFiltration X hX N) 0 := by
   rw [tailProcess_eq_iInf_tailFamily]

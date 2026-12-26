@@ -8,46 +8,53 @@ module
 public import TauCeti.Probability.Cdf.BoundedLipschitzDist
 public import TauCeti.Probability.RandomLaw.TendstoInLaw
 import TauCeti.MeasureTheory.Function.ConvergenceInMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conditional convergence in law on the real line and the Kolmogorov distance
 
-For random probability laws `L n ω` on `ℝ` and a probability measure `ν` whose distribution
-function is continuous, conditional convergence in law can be read off the Kolmogorov distance:
-`TendstoInLawInProbability μ L ν` holds if and only if `kolmogorovDist (L n ω) ν → 0` in outer
-probability, and `TendstoInLawAlmostSurely μ L ν` holds if and only if
-`kolmogorovDist (L n ω) ν → 0` outer almost surely. The proof is deterministic: for probability
-measures, closeness to `ν` in either distance forces closeness in the other, uniformly
-(`ProbabilityTheory.exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt` and, for a
-continuous `cdf ν`,
-`ProbabilityTheory.exists_pos_forall_boundedLipschitzDist_lt_kolmogorovDist_lt`), and
+For random probability laws $`L n \omega` on $`\mathbb{R}` and a probability measure $`\nu` whose
+distribution function is continuous, conditional convergence in law can be read off the Kolmogorov
+distance: $`\operatorname{TendstoInLawInProbability}(\mu, L, \nu)` holds if and only if
+$`\operatorname{kolmogorovDist}(L(n, \omega), \nu) \to 0` in outer probability, and
+$`\operatorname{TendstoInLawAlmostSurely}(\mu, L, \nu)` holds if and only if
+$`\operatorname{kolmogorovDist}(L(n, \omega), \nu) \to 0` outer almost surely. The proof is
+deterministic: for probability measures, closeness to $`\nu` in either distance forces closeness in
+the other, uniformly
+({name}`ProbabilityTheory.exists_pos_forall_kolmogorovDist_lt_boundedLipschitzDist_lt` and, for a
+continuous $`\operatorname{cdf}(\nu)`,
+{name}`ProbabilityTheory.exists_pos_forall_boundedLipschitzDist_lt_kolmogorovDist_lt`), and
 monotonicity of outer measure transfers the statements.
 
-The continuity of `cdf ν` cannot be dropped: the point masses at `1 / n` converge to the point
-mass at `0` in the bounded Lipschitz distance, while their Kolmogorov distance to it is `1`.
+The continuity of $`\operatorname{cdf}(\nu)` cannot be dropped: the point masses at $`1 / n`
+converge to the point mass at $`0` in the bounded Lipschitz distance, while their Kolmogorov
+distance to it is $`1`.
 
-The Kolmogorov distance to a deterministic sequence of probability laws `νₙ` converging weakly to
-a probability law `ν` with continuous distribution function may replace the Kolmogorov distance
-to `ν`: by Pólya's theorem `kolmogorovDist νₙ ν → 0`, and the triangle inequality transfers
-convergence in outer probability. Without the continuity of `cdf ν` weak convergence does not
-give `kolmogorovDist νₙ ν → 0`, by the point masses above; the comparison then needs
-`kolmogorovDist νₙ ν → 0` as a hypothesis.
+The Kolmogorov distance to a deterministic sequence of probability laws $`\nu_n` converging weakly
+to a probability law $`\nu` with continuous distribution function may replace the Kolmogorov
+distance to $`\nu`: by Pólya's theorem $`\operatorname{kolmogorovDist}(\nu_n, \nu) \to 0`, and the
+triangle inequality transfers convergence in outer probability. Without the continuity of
+$`\operatorname{cdf}(\nu)` weak convergence does not give
+$`\operatorname{kolmogorovDist}(\nu_n, \nu) \to 0`, by the point masses above; the comparison then
+needs $`\operatorname{kolmogorovDist}(\nu_n, \nu) \to 0` as a hypothesis.
 
 ## Main results
 
-* `TauCeti.tendstoInLawInProbability_iff_tendsto_measure_kolmogorovDist`: the Kolmogorov form of
-  conditional convergence in law in outer probability.
-* `TauCeti.tendstoInLawAlmostSurely_iff_ae_tendsto_kolmogorovDist`: the Kolmogorov form of
+* {forward}`TauCeti.tendstoInLawInProbability_iff_tendsto_measure_kolmogorovDist`: the Kolmogorov
+  form of conditional convergence in law in outer probability.
+* {forward}`TauCeti.tendstoInLawAlmostSurely_iff_ae_tendsto_kolmogorovDist`: the Kolmogorov form of
   conditional convergence in law outer almost surely.
-* `TauCeti.tendstoInLawInProbability_iff_kolmogorovDist`: both forms together.
-* `TauCeti.tendsto_measure_kolmogorovDist_iff_of_tendsto_kolmogorovDist`,
-  `TauCeti.tendsto_measure_kolmogorovDist_iff_of_tendsto`: comparison with a deterministic
-  sequence of laws converging to `ν` in Kolmogorov distance, or weakly when `cdf ν` is
-  continuous.
+* {forward}`TauCeti.tendstoInLawInProbability_iff_kolmogorovDist`: both forms together.
+* {forward}`TauCeti.tendsto_measure_kolmogorovDist_iff_of_tendsto_kolmogorovDist`,
+  {forward}`TauCeti.tendsto_measure_kolmogorovDist_iff_of_tendsto`: comparison with a deterministic
+  sequence of laws converging to $`\nu` in Kolmogorov distance, or weakly when
+  $`\operatorname{cdf}(\nu)` is continuous.
 
 ## References
 
-* A. W. van der Vaart, *Asymptotic Statistics*, Cambridge University Press, 1998, Lemma 2.11 and
+* A. W. van der Vaart, _Asymptotic Statistics_, Cambridge University Press, 1998, Lemma 2.11 and
   §23.2.1, pp. 332–333.
 -/
 
@@ -60,10 +67,10 @@ namespace TauCeti
 
 variable {Ω : Type*} [MeasurableSpace Ω]
 
-/-- **Kolmogorov form of conditional convergence in law in outer probability.** For random
-probability laws on `ℝ` and a probability measure `ν` with continuous distribution function,
-`L n` converges in law to `ν` in outer probability if and only if `kolmogorovDist (L n ω) ν`
-tends to `0` in outer probability. -/
+/-- *Kolmogorov form of conditional convergence in law in outer probability.* For random probability
+laws on $`\mathbb{R}` and a probability measure {lean}`ν` with continuous distribution function,
+$`L(n)` converges in law to {lean}`ν` in outer probability if and only if
+$`\operatorname{kolmogorovDist}(L(n, \omega), \nu)` tends to $`0` in outer probability. -/
 theorem tendstoInLawInProbability_iff_tendsto_measure_kolmogorovDist (μ : Measure Ω)
     (L : ℕ → Ω → Measure ℝ) (hL : ∀ n ω, IsProbabilityMeasure (L n ω)) (ν : Measure ℝ)
     [IsProbabilityMeasure ν] (hν : Continuous (cdf ν)) :
@@ -84,10 +91,10 @@ theorem tendstoInLawInProbability_iff_tendsto_measure_kolmogorovDist (μ : Measu
     have := hL n ω
     exact (half_lt_self hδ).trans_le (not_lt.1 fun hlt ↦ (hQ _ hlt).not_gt hω)
 
-/-- **Kolmogorov form of conditional convergence in law outer almost surely.** For random
-probability laws on `ℝ` and a probability measure `ν` with continuous distribution function,
-`L n` converges in law to `ν` outer almost surely if and only if `kolmogorovDist (L n ω) ν`
-tends to `0` for almost every `ω`. -/
+/-- *Kolmogorov form of conditional convergence in law outer almost surely.* For random probability
+laws on $`\mathbb{R}` and a probability measure {lean}`ν` with continuous distribution function,
+$`L(n)` converges in law to {lean}`ν` outer almost surely if and only if
+$`\operatorname{kolmogorovDist}(L(n, \omega), \nu)` tends to $`0` for almost every $`\omega`. -/
 theorem tendstoInLawAlmostSurely_iff_ae_tendsto_kolmogorovDist (μ : Measure Ω)
     (L : ℕ → Ω → Measure ℝ) (hL : ∀ n ω, IsProbabilityMeasure (L n ω)) (ν : Measure ℝ)
     [IsProbabilityMeasure ν] (hν : Continuous (cdf ν)) :
@@ -98,9 +105,9 @@ theorem tendstoInLawAlmostSurely_iff_ae_tendsto_kolmogorovDist (μ : Measure Ω)
     (ProbabilityMeasure.tendsto_kolmogorovDist_iff_tendsto_boundedLipschitzDist
       (μs := fun n ↦ ⟨L n ω, hL n ω⟩) (μ := ⟨ν, inferInstance⟩) hν).symm
 
-/-- For random probability laws on `ℝ` and a probability measure `ν` with continuous
+/-- For random probability laws on $`\mathbb{R}` and a probability measure {lean}`ν` with continuous
 distribution function, conditional convergence in law in outer probability, respectively outer
-almost surely, is convergence of the Kolmogorov distance to `ν` to `0` in outer probability,
+almost surely, is convergence of the Kolmogorov distance to {lean}`ν` to $`0` in outer probability,
 respectively outer almost surely. -/
 theorem tendstoInLawInProbability_iff_kolmogorovDist (μ : Measure Ω) (L : ℕ → Ω → Measure ℝ)
     (hL : ∀ n ω, IsProbabilityMeasure (L n ω)) (ν : Measure ℝ) [IsProbabilityMeasure ν]
@@ -114,9 +121,10 @@ theorem tendstoInLawInProbability_iff_kolmogorovDist (μ : Measure Ω) (L : ℕ 
 
 variable {ι : Type*} {l : Filter ι}
 
-/-- If measures `νs i` on `ℝ` converge to `ν` in the Kolmogorov distance, then the Kolmogorov
-distance from random measures `L i ω` to `νs i` tends to `0` in outer probability if and only if
-the Kolmogorov distance from `L i ω` to `ν` does. -/
+/-- If measures {lean}`νs` at $`i` on $`\mathbb{R}` converge to {lean}`ν` in the Kolmogorov
+distance, then the Kolmogorov distance from random measures $`L i \omega` to {lean}`νs` at $`i`
+tends to $`0` in outer probability if and only if the Kolmogorov distance from $`L i \omega` to
+{lean}`ν` does. -/
 theorem tendsto_measure_kolmogorovDist_iff_of_tendsto_kolmogorovDist (μ : Measure Ω)
     (L : ι → Ω → Measure ℝ) {νs : ι → Measure ℝ} {ν : Measure ℝ}
     (h : Tendsto (fun i ↦ kolmogorovDist (νs i) ν) l (𝓝 0)) :
@@ -126,10 +134,10 @@ theorem tendsto_measure_kolmogorovDist_iff_of_tendsto_kolmogorovDist (μ : Measu
     tendsto_measure_lt_of_le_add μ h fun i ω ↦ by
       simpa only [kolmogorovDist_comm (νs i)] using kolmogorovDist_triangle (L i ω) ν (νs i)⟩
 
-/-- If probability measures `νs i` on `ℝ` converge weakly to a probability measure `ν` with
-continuous distribution function, then the Kolmogorov distance from random measures `L i ω` to
-`νs i` tends to `0` in outer probability if and only if the Kolmogorov distance from `L i ω` to
-`ν` does. -/
+/-- If probability measures {lean}`νs` at $`i` on $`\mathbb{R}` converge weakly to a probability
+measure {lean}`ν` with continuous distribution function, then the Kolmogorov distance from random
+measures $`L i \omega` to {lean}`νs` at $`i` tends to $`0` in outer probability if and only if the
+Kolmogorov distance from $`L i \omega` to {lean}`ν` does. -/
 theorem tendsto_measure_kolmogorovDist_iff_of_tendsto (μ : Measure Ω) (L : ι → Ω → Measure ℝ)
     {νs : ι → ProbabilityMeasure ℝ} {ν : ProbabilityMeasure ℝ}
     (hν : Continuous (cdf (ν : Measure ℝ)))

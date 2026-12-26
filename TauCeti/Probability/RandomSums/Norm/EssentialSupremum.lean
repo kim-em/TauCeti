@@ -12,6 +12,8 @@ import TauCeti.MeasureTheory.Measure.Support
 import TauCeti.Probability.Independence.PhaseContraction
 import TauCeti.Probability.RandomSums.UnitRandomization
 
+set_option doc.verso true
+
 /-!
 # Essential suprema of symmetric random sums
 
@@ -26,7 +28,7 @@ contraction gives the upper estimate.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 12–14.
 -/
 
@@ -90,8 +92,8 @@ theorem eLpNorm_mul_lawNorm_top_le_of_symmetricLaw {g u : Measure 𝕜}
 
 /-- For a field-symmetric scalar law, the essential supremum of a finite
 random sum is the scalar essential supremum times the Haar-unit sum norm.
-The scalar law may be unbounded. Over `ℂ` the unit law is uniform phase measure;
-over `ℝ` it is the fair-sign law. -/
+The scalar law may be unbounded. Over $`\mathbb{C}` the unit law is uniform phase measure;
+over $`\mathbb{R}` it is the fair-sign law. -/
 theorem lawNorm_top_eq_mul_of_symmetricLaw {g u : Measure 𝕜}
     [IsProbabilityMeasure g] [IsProbabilityMeasure u]
     (hg : TauCeti.SymmetricLaw 𝕜 id g) (hu : IsUnitLaw u)

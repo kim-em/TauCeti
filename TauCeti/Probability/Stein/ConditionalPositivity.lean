@@ -12,18 +12,20 @@ import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 import TauCeti.MeasureTheory.Function.ConditionalExpectation.ContinuousTest
 import TauCeti.MeasureTheory.Integral.IntervalIntegral.Primitive
 
+set_option doc.verso true
+
 /-!
 # Conditional positivity of Stein factors
 
-A real random variable `T` representing the covariance of `X` with smooth functions of
-itself by `E[(X - E X) φ(X)] = E[φ'(X) T]` need not have a pointwise sign. Its conditional
-expectation given `X` is nonnegative. The same argument works with an arbitrary centre
-`c` in place of `E X`.
+A real random variable $`T` representing the covariance of $`X` with smooth functions of itself by
+$`E[(X - E X) \varphi(X)] = E[\varphi'(X) T]` need not have a pointwise sign. Its conditional
+expectation given $`X` is nonnegative. The same argument works with an arbitrary centre $`c` in
+place of $`E X`.
 
 The sign argument is due to Nourdin and Peccati. A nonnegative continuous test has an
 increasing primitive vanishing at the centre. The product of this primitive with the
 centred variable is nonnegative. The continuous-test criterion
-`MeasureTheory.Integrable.condExp_comap_nonneg_iff` then gives the conditional sign,
+{name}`MeasureTheory.Integrable.condExp_comap_nonneg_iff` then gives the conditional sign,
 including for laws with atoms.
 
 ## References
@@ -38,9 +40,9 @@ open MeasureTheory
 
 namespace TauCeti.Probability
 
-/-- **Conditional positivity of a Stein factor.** If `T` represents the integration-by-parts
-identity for `X - c` against `C¹` functions of `X` with bounded derivative, then `E[T | X] ≥ 0`
-almost surely. The centre `c` can in particular be the mean of `X`. -/
+/-- *Conditional positivity of a Stein factor.* If {lean}`T` represents the integration-by-parts
+identity for $`X - c` against $`C^1` functions of {lean}`X` with bounded derivative, then
+$`E[T | X] \ge 0` almost surely. The centre {lean}`c` can in particular be the mean of {lean}`X`. -/
 theorem condExp_nonneg_of_stein_identity {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω}
     {X T : Ω → ℝ} {c : ℝ}
     (h : ∀ φ : ℝ → ℝ, ContDiff ℝ 1 φ → (∃ C, ∀ x, |deriv φ x| ≤ C) →

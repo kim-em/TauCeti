@@ -15,6 +15,8 @@ import TauCeti.MeasureTheory.Function.L2Space
 import Mathlib.Data.Nat.Choose.Cast
 import Mathlib.MeasureTheory.Function.SimpleFuncDenseLp
 
+set_option doc.verso true
+
 /-!
 # The almost-sure semicircle law
 
@@ -26,7 +28,7 @@ with no moment assumption.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), Theorem 2.1.
 -/
 
@@ -168,7 +170,7 @@ private theorem ae_tendsto_spectralMeasure_wignerMatrix_zero_of_bounded_approxim
       (hs k).trans_lt hk₁])
 
 /-- Almost-sure weak convergence of the zero-diagonal Wigner corners for centred i.i.d.
-upper entries with finite second moment `v`. -/
+upper entries with finite second moment {lean}`v`. -/
 theorem ae_tendsto_spectralMeasure_wignerMatrix_zero_of_memLp
     (hind : iIndepFun ξ P) (hid : ∀ i, IdentDistrib (ξ i) (ξ e₀) P P)
     (hξ : MemLp (ξ e₀) 2 P) (hmean : ∫ ω, ξ e₀ ω ∂P = 0)
@@ -227,7 +229,7 @@ theorem ae_tendsto_spectralMeasure_wignerMatrix_zero_of_memLp
       simp [c]
     exact hcenter_mean
 
-/-- **Wigner's semicircle law.** The empirical spectral measures of the corners of a single
+/-- *Wigner's semicircle law.* The empirical spectral measures of the corners of a single
 array converge almost surely to the standard semicircle law if the complex upper entries
 are i.i.d. with finite second moment and centred variance one. The real diagonal entries
 may have any common law and need only be pairwise independent. -/

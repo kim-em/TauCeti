@@ -8,13 +8,16 @@ module
 public import TauCeti.MeasureTheory.Measure.Interval
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 public import Mathlib.MeasureTheory.Measure.GiryMonad
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Occurrence times on the half-line
 
-`Measure.occurrenceTime μ n` is the infimum of times at which the cumulative mass of
-`μ` reaches `n + 1`, with value infinity if this never happens. For a locally finite
-counting measure this enumerates occurrences, starting at index zero and retaining
+{forward_lean (ns := MeasureTheory.Measure)}`Measure.occurrenceTime μ n` is the infimum of times at
+which the cumulative mass of $`\mu` reaches $`n + 1`, with value infinity if this never happens. For
+a locally finite counting measure this enumerates occurrences, starting at index zero and retaining
 multiplicities. It does not insert an artificial occurrence at zero.
 
 The construction is measurable for the evaluation σ-algebra on measures. For locally
@@ -24,7 +27,7 @@ inverse rather than an enumeration of atoms.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge
   University Press, 2018, Chapters 2 and 7, for counting measures and arrival times.
 -/
 
@@ -35,8 +38,8 @@ open scoped ENNReal NNReal Topology
 
 namespace MeasureTheory.Measure
 
-/-- The infimum of times with cumulative mass at least `n + 1`, or infinity if
-there are none. For locally finite counting measures this is occurrence `n`, indexed
+/-- The infimum of times with cumulative mass at least $`n + 1`, or infinity if
+there are none. For locally finite counting measures this is occurrence {lean}`n`, indexed
 from zero, with repeated locations retained. -/
 noncomputable def occurrenceTime (μ : Measure ℝ≥0) (n : ℕ) : ℝ≥0∞ :=
   ⨅ (t : ℝ≥0) (_ : (n + 1 : ℝ≥0∞) ≤ μ (Iic t)), (t : ℝ≥0∞)
@@ -84,7 +87,7 @@ theorem occurrenceTime_eq_top_iff (μ : Measure ℝ≥0) (n : ℕ) :
 theorem occurrenceTime_zero_measure (n : ℕ) : (0 : Measure ℝ≥0).occurrenceTime n = ∞ := by
   simp [occurrenceTime_eq_top_iff]
 
-/-- The occurrence threshold is attained at `t` whenever the measure is finite on
+/-- The occurrence threshold is attained at {lean}`t` whenever the measure is finite on
 some larger closed observation window. No global local finiteness is required. -/
 theorem occurrenceTime_le_iff_of_measure_Iic_ne_top (μ : Measure ℝ≥0)
     (n : ℕ) (t : ℝ≥0) (hfin : ∃ s > t, μ (Iic s) ≠ ∞) :
@@ -184,7 +187,7 @@ theorem measurable_occurrenceTime (n : ℕ) :
     MeasurableSet.inter (MeasurableSet.const _)
       (measurableSet_le measurable_const (measurable_coe measurableSet_Iic))
 
-/-- A location with multiplicity `k` occurs exactly `k` times, all at the same time. -/
+/-- A location with multiplicity {lean}`k` occurs exactly {lean}`k` times, all at the same time. -/
 @[simp]
 theorem occurrenceTime_nsmul_dirac (k : ℕ) (t : ℝ≥0) (n : ℕ) :
     (k • dirac t).occurrenceTime n =

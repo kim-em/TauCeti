@@ -15,58 +15,63 @@ import TauCeti.MeasureTheory.Function.ConditionalExpectation.Order
 import TauCeti.Probability.Ergodic.Bernoulli.Shift
 import TauCeti.Probability.Ergodic.InvariantSigma
 import TauCeti.Probability.Ergodic.PointwiseErgodic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The range of a random walk
 
-Let `G` be a commutative additive monoid, `ω : ℕ → G` the increments of a walk started at `0` and
-`S_k = ω 0 + ⋯ + ω (k - 1)` its position at time `k`. This file studies the number `R_n` of
-distinct sites among `S_1, …, S_n`. The definitions, subadditivity and the upper bound need no
-more; the lower bound and the limit theorems assume `G` cancellative (`AddCancelCommMonoid`, for
-instance an abelian group). The measure-theoretic results assume measurable singletons and a
-measurable addition (as for a countable `G`, or for `ℝ^d` with its Borel σ-algebra), and the
-measurability of `R_n` uses either cancellation or countability of `G`.
+Let $`G` be a commutative additive monoid, $`\omega : \mathbb{N} \to G` the increments of a walk
+started at $`0` and $`S_k = \omega 0 + \cdots + \omega (k - 1)` its position at time $`k`. This file
+studies the number $`R_n` of distinct sites among $`S_1, \ldots, S_n`. The definitions,
+subadditivity and the upper bound need no more; the lower bound and the limit theorems assume $`G`
+cancellative ({name}`AddCancelCommMonoid`, for instance an abelian group). The measure-theoretic
+results assume measurable singletons and a measurable addition (as for a countable $`G`, or for
+$`\mathbb{R}^d` with its Borel σ-algebra), and the measurability of $`R_n` uses either cancellation
+or countability of $`G`.
 
 ## Main definitions
 
-* `TauCeti.rangeCard ω n`: the number `R_n` of distinct sites among `S_1, …, S_n`, with
-  `TauCeti.rangeCard_def`.
-* `TauCeti.noReturn G`: the event that `S_k ≠ 0` for every `k ≥ 1`, with
-  `TauCeti.mem_noReturn_iff`.
-* `TauCeti.noReturnWithin G k`: the event that `S_j ≠ 0` for `1 ≤ j ≤ k`, with
-  `TauCeti.mem_noReturnWithin_iff`; these events decrease to `noReturn G`
-  (`TauCeti.iInter_noReturnWithin`).
+* {forward}`TauCeti.rangeCard` applied to ω and $`n`: the number $`R_n` of distinct sites among
+  $`S_1, \ldots, S_n`, with {forward}`TauCeti.rangeCard_def`.
+* {forward}`TauCeti.noReturn` for $`G`: the event that $`S_k \ne 0` for every $`k \ge 1`, with
+  {forward}`TauCeti.mem_noReturn_iff`.
+* {forward}`TauCeti.noReturnWithin` for $`G` and $`k`: the event that $`S_j \ne 0` for
+  $`1 \le j \le k`, with {forward}`TauCeti.mem_noReturnWithin_iff`; these events decrease to
+  {forward}`TauCeti.noReturn` for $`G` ({forward}`TauCeti.iInter_noReturnWithin`).
 
 ## Main results
 
-* `TauCeti.rangeCard_add_le`: `R_{m+n} ≤ R_m + R_n ∘ shift^m`; hence
-  `MeasureTheory.Measure.isSubadditiveProcess_rangeCard`: for cancellative `G` with measurable
-  addition and singletons, `n ↦ R_n` is a subadditive process over the shift for every law of the
-  increments (Durrett, Example 6.4.3). The countable, possibly noncancellative case is covered by
-  `MeasureTheory.Measure.isSubadditiveProcess_rangeCard_of_countable`.
-* `TauCeti.tendsto_rangeCard_div_of_tendsto`: the deterministic core: if the Birkhoff averages
-  of the indicators of `noReturn G` and of `noReturnWithin G k` along `ω` converge, to `a` and to
-  values `b k` with `inf_k b k ≤ a`, then `R_n / n → a`.
-* `MeasureTheory.Measure.tendsto_rangeCard_div`: **Kesten–Spitzer–Whitman, stationary form.** For
-  cancellative `G` and a finite shift-invariant law of the increments, `R_n / n` converges almost
-  surely to the conditional expectation of the indicator of `noReturn G` given the
-  shift-invariant σ-algebra (Durrett, Theorem 6.3.1).
-* `MeasureTheory.Measure.tendsto_rangeCard_div_of_ergodic`: for an ergodic shift on a probability
-  space of increments, the limit is the probability of never returning.
-* `MeasureTheory.Measure.tendsto_rangeCard_div_iid`: **Kesten–Spitzer–Whitman.** For i.i.d.
-  increments, `R_n / n` converges almost surely to the probability of never returning.
-* `MeasureTheory.Measure.ae_notMem_noReturn_iff_tendsto_rangeCard_div`: for a shift-ergodic
-  probability law, the walk returns almost surely exactly when `R_n / n → 0` almost surely.
+* {forward}`TauCeti.rangeCard_add_le`: $`R_{m+n} \le R_m + R_n \circ \operatorname{shift}^m`; hence
+  {forward}`MeasureTheory.Measure.isSubadditiveProcess_rangeCard`: for cancellative $`G` with
+  measurable addition and singletons, $`n \mapsto R_n` is a subadditive process over the shift for
+  every law of the increments (Durrett, Example 6.4.3). The countable, possibly noncancellative case
+  is covered by {forward}`MeasureTheory.Measure.isSubadditiveProcess_rangeCard_of_countable`.
+* {forward}`TauCeti.tendsto_rangeCard_div_of_tendsto`: the deterministic core: if the Birkhoff
+  averages of the indicators of {forward}`TauCeti.noReturn` for $`G` and of
+  $`\operatorname{noReturnWithin}(G, k)` along $`\omega` converge, to $`a` and to values $`b(k)`
+  with $`\inf_k b k \le a`, then $`R_n / n \to a`.
+* {forward}`MeasureTheory.Measure.tendsto_rangeCard_div`: *Kesten–Spitzer–Whitman, stationary form.*
+  For cancellative $`G` and a finite shift-invariant law of the increments, $`R_n / n` converges
+  almost surely to the conditional expectation of the indicator of {forward}`TauCeti.noReturn` for
+  $`G` given the shift-invariant σ-algebra (Durrett, Theorem 6.3.1).
+* {forward}`MeasureTheory.Measure.tendsto_rangeCard_div_of_ergodic`: for an ergodic shift on a
+  probability space of increments, the limit is the probability of never returning.
+* {forward}`MeasureTheory.Measure.tendsto_rangeCard_div_iid`: *Kesten–Spitzer–Whitman.* For i.i.d.
+  increments, $`R_n / n` converges almost surely to the probability of never returning.
+* {forward}`MeasureTheory.Measure.ae_notMem_noReturn_iff_tendsto_rangeCard_div`: for a shift-ergodic
+  probability law, the walk returns almost surely exactly when $`R_n / n \to 0` almost surely.
 
-The proof is Durrett's: a site `S_j` with `1 ≤ j ≤ n` is counted once at its last visit at
-or before time `n`, so
-`∑_{1 ≤ j ≤ n} 1_{noReturn} ∘ shift^j ≤ R_n ≤ (k + 1) + ∑_{j < n} 1_{A_k} ∘ shift^j`
-with `A_k = noReturnWithin G k`. Birkhoff's theorem applies to both sides, and the conditional
-probabilities of `A_k` decrease to that of `noReturn G`.
+The proof is Durrett's: a site $`S_j` with $`1 \le j \le n` is counted once at its last visit at or
+before time $`n`, so
+$`\sum_{1 \le j \le n} 1_{\operatorname{noReturn}} \circ \operatorname{shift}^j \le R_n \le (k + 1) + \sum_{j < n} 1_{A_k} \circ \operatorname{shift}^j`
+with $`A_k = \operatorname{noReturnWithin}(G, k)`. Birkhoff's theorem applies to both sides, and the
+conditional probabilities of $`A_k` decrease to that of {forward}`TauCeti.noReturn` for $`G`.
 
 ## References
 
-* R. Durrett, *Probability: Theory and Examples*, 5th ed., Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, 5th ed., Cambridge University Press, 2019,
   Theorem 6.3.1, p. 294, and Example 6.4.3, p. 297.
 -/
 
@@ -81,12 +86,12 @@ section Walk
 variable {G : Type*} [AddCommMonoid G]
 
 open scoped Classical in
-/-- The number of distinct sites `S_1, …, S_n` visited by the walk with increments `ω`, where
-`S_k = ω 0 + ⋯ + ω (k - 1)`. -/
+/-- The number of distinct sites $`S_1, \ldots, S_n` visited by the walk with increments {lean}`ω`,
+where $`S_k = \omega 0 + \cdots + \omega (k - 1)`. -/
 noncomputable def rangeCard (ω : ℕ → G) (n : ℕ) : ℕ :=
   ((Finset.Icc 1 n).image fun k ↦ ∑ i ∈ Finset.range k, ω i).card
 
-/-- Unfolding lemma for `rangeCard`. -/
+/-- Unfolding lemma for {name}`rangeCard`. -/
 theorem rangeCard_def [DecidableEq G] (ω : ℕ → G) (n : ℕ) :
     rangeCard ω n = ((Finset.Icc 1 n).image fun k ↦ ∑ i ∈ Finset.range k, ω i).card := by
   unfold rangeCard
@@ -109,7 +114,7 @@ theorem rangeCard_succ [DecidableEq G] (ω : ℕ → G) (n : ℕ) :
     (Finset.insert_Icc_right_eq_Icc_succ (a := 1) (b := n) (Nat.succ_pos n)).symm
   simp only [rangeCard_def, hI, Finset.image_insert, Finset.card_insert_eq_ite]
 
-/-- At most `n` distinct sites are visited in the first `n` steps. -/
+/-- At most {lean}`n` distinct sites are visited in the first {lean}`n` steps. -/
 theorem rangeCard_le (ω : ℕ → G) (n : ℕ) : rangeCard ω n ≤ n := by
   classical
   rw [rangeCard_def]
@@ -126,28 +131,28 @@ theorem rangeCard_mono (ω : ℕ → G) : Monotone (rangeCard ω) := by
 def noReturn (G : Type*) [AddCommMonoid G] : Set (ℕ → G) :=
   {ω | ∀ k, 1 ≤ k → ∑ i ∈ Finset.range k, ω i ≠ 0}
 
-/-- The event that the walk does not return to its starting point within `k` steps. -/
+/-- The event that the walk does not return to its starting point within {lean}`k` steps. -/
 def noReturnWithin (G : Type*) [AddCommMonoid G] (k : ℕ) : Set (ℕ → G) :=
   {ω | ∀ j, 1 ≤ j → j ≤ k → ∑ i ∈ Finset.range j, ω i ≠ 0}
 
-/-- Membership in `noReturn G`: `S_k ≠ 0` for every `k ≥ 1`. -/
+/-- Membership in {lean}`noReturn G`: $`S_k \ne 0` for every $`k \ge 1`. -/
 @[simp]
 theorem mem_noReturn_iff {ω : ℕ → G} :
     ω ∈ noReturn G ↔ ∀ k, 1 ≤ k → ∑ i ∈ Finset.range k, ω i ≠ 0 :=
   Iff.rfl
 
-/-- Membership in `noReturnWithin G k`: `S_j ≠ 0` for `1 ≤ j ≤ k`. -/
+/-- Membership in {lean}`noReturnWithin G k`: $`S_j \ne 0` for $`1 \le j \le k`. -/
 @[simp]
 theorem mem_noReturnWithin_iff {ω : ℕ → G} {k : ℕ} :
     ω ∈ noReturnWithin G k ↔ ∀ j, 1 ≤ j → j ≤ k → ∑ i ∈ Finset.range j, ω i ≠ 0 :=
   Iff.rfl
 
-/-- Never returning implies not returning within `k` steps. -/
+/-- Never returning implies not returning within {lean}`k` steps. -/
 theorem noReturn_subset_noReturnWithin (k : ℕ) : noReturn G ⊆ noReturnWithin G k :=
   fun _ hω j hj _ ↦ hω j hj
 
-/-- Not returning within `k` steps is a stronger condition as `k` grows: the events
-`noReturnWithin G k` decrease. -/
+/-- Not returning within $`k` steps is a stronger condition as $`k` grows: the events
+$`\operatorname{noReturnWithin}(G, k)` decrease. -/
 theorem antitone_noReturnWithin : Antitone (noReturnWithin G) :=
   fun _ _ hkl _ hω j hj hjk ↦ hω j hj (hjk.trans hkl)
 
@@ -157,7 +162,7 @@ theorem iInter_noReturnWithin : ⋂ k, noReturnWithin G k = noReturn G := by
   simp only [Set.mem_iInter]
   exact ⟨fun h j hj ↦ h j j hj le_rfl, fun h k ↦ noReturn_subset_noReturnWithin k h⟩
 
-/-- The range only depends on the first `n` increments. -/
+/-- The range only depends on the first {lean}`n` increments. -/
 theorem rangeCard_congr {ω ω' : ℕ → G} {n : ℕ} (h : ∀ i < n, ω i = ω' i) :
     rangeCard ω n = rangeCard ω' n := by
   classical
@@ -166,8 +171,8 @@ theorem rangeCard_congr {ω ω' : ℕ → G} {n : ℕ} (h : ∀ i < n, ω i = ω
   refine Finset.image_congr fun k hk ↦ Finset.sum_congr rfl fun i hi ↦ h i ?_
   exact (Finset.mem_range.1 hi).trans_le (Finset.mem_Icc.1 hk).2
 
-/-- **Subadditivity of the range.** The sites visited at times `m + 1, …, m + n` are the sites
-of the shifted walk, translated by `S_m`. -/
+/-- *Subadditivity of the range.* The sites visited at times $`m + 1, \ldots, m + n` are the sites
+of the shifted walk, translated by $`S_m`. -/
 theorem rangeCard_add_le (ω : ℕ → G) (m n : ℕ) :
     rangeCard ω (m + n) ≤ rangeCard ω m + rangeCard ((shift G)^[m] ω) n := by
   classical
@@ -187,7 +192,9 @@ theorem rangeCard_add_le (ω : ℕ → G) (m n : ℕ) :
   exact (Finset.card_le_card hsub).trans ((Finset.card_union_le _ _).trans
     (Nat.add_le_add_left Finset.card_image_le _))
 
-/-- **Upper bound for the range:** `R_n ≤ k + 1 + ∑_{j < n} 1_{noReturnWithin G k} ∘ shift^j`. -/
+/-- *Upper bound for the range:*
+$`R_n \le k + 1 + \sum_{j < n} 1_{\operatorname{noReturnWithin}(G, k)} \circ \operatorname{shift}^j`.
+-/
 theorem rangeCard_le_add_birkhoffSum_noReturnWithin (k n : ℕ) (ω : ℕ → G) :
     (rangeCard ω n : ℝ) ≤
       k + 1 + birkhoffSum (shift G) ((noReturnWithin G k).indicator fun _ ↦ (1 : ℝ)) n ω := by
@@ -232,8 +239,8 @@ section Cancel
 
 variable {G : Type*} [AddCancelCommMonoid G]
 
-/-- **Lower bound for the range.** The number of times `j < n` after which the shifted walk
-never returns is at most `R_n + 1`. -/
+/-- *Lower bound for the range.* The number of times $`j < n` after which the shifted walk
+never returns is at most $`R_n + 1`. -/
 theorem birkhoffSum_noReturn_le (n : ℕ) (ω : ℕ → G) :
     birkhoffSum (shift G) ((noReturn G).indicator fun _ ↦ (1 : ℝ)) n ω ≤ rangeCard ω n + 1 := by
   classical
@@ -264,9 +271,10 @@ theorem birkhoffSum_noReturn_le (n : ℕ) (ω : ℕ → G) :
   have := (Finset.card_le_card hrange).trans (Finset.card_insert_le _ _)
   exact_mod_cast this.trans (Nat.add_le_add_right hcard 1)
 
-/-- **Deterministic Kesten–Spitzer–Whitman.** If the frequencies of the times at which the
-shifted walk never returns tend to `a`, those at which it does not return within `k` steps tend
-to `b k`, and for every `ε > 0` some `b k` is below `a + ε`, then `R_n / n → a`. -/
+/-- *Deterministic Kesten–Spitzer–Whitman.* If the frequencies of the times at which the shifted
+walk never returns tend to {lean}`a`, those at which it does not return within $`k` steps tend to
+$`b(k)`, and for every $`\varepsilon > 0` some $`b(k)` is below $`a + \varepsilon`, then
+$`R_n / n \to a`. -/
 theorem tendsto_rangeCard_div_of_tendsto {ω : ℕ → G} {a : ℝ} {b : ℕ → ℝ}
     (ha : Tendsto (fun n ↦ birkhoffAverage ℝ (shift G)
       ((noReturn G).indicator fun _ ↦ (1 : ℝ)) n ω) atTop (𝓝 a))
@@ -302,7 +310,7 @@ section Measure
 variable {G : Type*} [AddCommMonoid G] [MeasurableSpace G] [MeasurableAdd₂ G]
   [MeasurableSingletonClass G]
 
-/-- Not returning within `k` steps is a measurable event. -/
+/-- Not returning within {lean}`k` steps is a measurable event. -/
 theorem measurableSet_noReturnWithin (k : ℕ) : MeasurableSet (noReturnWithin G k) := by
   have hset : noReturnWithin G k = ⋂ j ∈ Finset.Icc 1 k,
       (fun ω : ℕ → G ↦ ∑ i ∈ Finset.range j, ω i) ⁻¹' {0}ᶜ := by
@@ -323,7 +331,7 @@ section Countable
 variable {G : Type*} [AddCommMonoid G] [MeasurableSpace G] [MeasurableSingletonClass G]
   [Countable G]
 
-/-- For countable `G`, the range at a fixed time is a measurable function of the
+/-- For countable {lean}`G`, the range at a fixed time is a measurable function of the
 increments. -/
 theorem measurable_rangeCard_of_countable (n : ℕ) : Measurable fun ω : ℕ → G ↦ rangeCard ω n :=
   -- The range is a function of the first `n` increments, which range over a countable type.
@@ -336,7 +344,7 @@ section MeasureCancel
 variable {G : Type*} [AddCancelCommMonoid G] [MeasurableSpace G] [MeasurableAdd₂ G]
   [MeasurableSingletonClass G]
 
-/-- For cancellative `G` with measurable addition and singletons, the range at a fixed time is
+/-- For cancellative {lean}`G` with measurable addition and singletons, the range at a fixed time is
 measurable, without a countability assumption. -/
 theorem measurable_rangeCard (n : ℕ) : Measurable fun ω : ℕ → G ↦ rangeCard ω n := by
   classical
@@ -376,7 +384,7 @@ section Add
 
 variable {G : Type*} [AddCommMonoid G] [MeasurableSpace G] [MeasurableSingletonClass G]
 
-/-- The measure of not returning within `k` steps decreases to that of never returning. -/
+/-- The measure of not returning within $`k` steps decreases to that of never returning. -/
 theorem tendsto_measureReal_noReturnWithin [MeasurableAdd₂ G] (m : Measure (ℕ → G))
     [IsFiniteMeasure m] :
     Tendsto (fun k ↦ m.real (noReturnWithin G k)) atTop (𝓝 (m.real (noReturn G))) := by
@@ -386,7 +394,7 @@ theorem tendsto_measureReal_noReturnWithin [MeasurableAdd₂ G] (m : Measure (�
   rw [iInter_noReturnWithin] at h
   exact (ENNReal.tendsto_toReal (measure_ne_top _ _)).comp h
 
-/-- **The range is a subadditive process** over the shift, for every law of the increments
+/-- *The range is a subadditive process* over the shift, for every law of the increments
 (Durrett, Example 6.4.3). -/
 theorem isSubadditiveProcess_rangeCard_of_countable [Countable G] (m : Measure (ℕ → G)) :
     IsSubadditiveProcess m (shift G) (fun n ω ↦ (rangeCard ω n : ℝ)) where
@@ -401,7 +409,7 @@ section Cancel
 variable {G : Type*} [AddCancelCommMonoid G] [MeasurableSpace G] [MeasurableAdd₂ G]
   [MeasurableSingletonClass G]
 
-/-- **The range is a subadditive process** over the shift for every law of cancellative increments
+/-- *The range is a subadditive process* over the shift for every law of cancellative increments
 with measurable addition and singletons (Durrett, Example 6.4.3). -/
 theorem isSubadditiveProcess_rangeCard (m : Measure (ℕ → G)) :
     IsSubadditiveProcess m (shift G) (fun n ω ↦ (rangeCard ω n : ℝ)) where
@@ -409,8 +417,8 @@ theorem isSubadditiveProcess_rangeCard (m : Measure (ℕ → G)) :
     (measurable_from_nat.comp (measurable_rangeCard n)).aestronglyMeasurable
   ae_le a b _ _ := ae_of_all _ fun ω ↦ by exact_mod_cast rangeCard_add_le ω a b
 
-/-- **Kesten–Spitzer–Whitman, stationary form.** For stationary increments, that is, a finite
-shift-invariant law `m` of the increments, `R_n / n` converges `m`-almost surely to the
+/-- *Kesten–Spitzer–Whitman, stationary form.* For stationary increments, that is, a finite
+shift-invariant law {lean}`m` of the increments, $`R_n / n` converges {lean}`m`-almost surely to the
 conditional expectation of the indicator of never returning given the shift-invariant σ-algebra
 (for a probability measure: the invariant conditional probability of never returning). -/
 theorem tendsto_rangeCard_div (m : Measure (ℕ → G)) [IsFiniteMeasure m]
@@ -449,8 +457,8 @@ theorem tendsto_rangeCard_div (m : Measure (ℕ → G)) [IsFiniteMeasure m]
   rw [hsub k, Pi.sub_apply] at hk'
   exact ⟨k, by linarith⟩
 
-/-- **Kesten–Spitzer–Whitman, ergodic form.** For a shift-ergodic probability law of the
-increments, `R_n / n` converges almost surely to the probability of never returning. -/
+/-- *Kesten–Spitzer–Whitman, ergodic form.* For a shift-ergodic probability law of the
+increments, $`R_n / n` converges almost surely to the probability of never returning. -/
 theorem tendsto_rangeCard_div_of_ergodic (m : Measure (ℕ → G)) [IsProbabilityMeasure m]
     (hm : Ergodic (shift G) m) :
     ∀ᵐ ω ∂m, Tendsto (fun n : ℕ ↦ (rangeCard ω n : ℝ) / n) atTop (𝓝 (m.real (noReturn G))) := by
@@ -462,7 +470,7 @@ theorem tendsto_rangeCard_div_of_ergodic (m : Measure (ℕ → G)) [IsProbabilit
   rw [← integral_indicator_one measurableSet_noReturn, ← heq]
   exact hlim
 
-/-- **Kesten–Spitzer–Whitman.** For i.i.d. increments, `R_n / n` converges almost surely to the
+/-- *Kesten–Spitzer–Whitman.* For i.i.d. increments, $`R_n / n` converges almost surely to the
 probability of never returning. -/
 theorem tendsto_rangeCard_div_iid (ν : Measure G) [IsProbabilityMeasure ν] :
     ∀ᵐ ω ∂(Measure.infinitePi fun _ : ℕ ↦ ν), Tendsto (fun n : ℕ ↦ (rangeCard ω n : ℝ) / n)
@@ -470,8 +478,8 @@ theorem tendsto_rangeCard_div_iid (ν : Measure G) [IsProbabilityMeasure ν] :
   simpa only [measureReal_def] using
     tendsto_rangeCard_div_of_ergodic _ (Measure.ergodic_shift_infinitePi_const ν)
 
-/-- **Recurrence criterion.** For a shift-ergodic probability law of the increments, the walk
-returns to its starting point almost surely exactly when `R_n / n → 0` almost surely. -/
+/-- *Recurrence criterion.* For a shift-ergodic probability law of the increments, the walk
+returns to its starting point almost surely exactly when $`R_n / n \to 0` almost surely. -/
 theorem ae_notMem_noReturn_iff_tendsto_rangeCard_div (m : Measure (ℕ → G))
     [IsProbabilityMeasure m] (hm : Ergodic (shift G) m) :
     (∀ᵐ ω ∂m, ω ∉ noReturn G) ↔

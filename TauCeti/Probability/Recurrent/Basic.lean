@@ -9,44 +9,49 @@ public import Mathlib.Dynamics.Ergodic.MeasurePreserving
 public import TauCeti.Probability.Process.PathLaw.Shift
 -- Non-public: Poincaré recurrence for a conservative map is used only inside proofs.
 import Mathlib.Dynamics.Ergodic.Conservative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recurrent processes
 
-A process `X : ℕ → Ω → α` is **recurrent** when, almost surely, every state it ever visits it
-visits infinitely often:
+A process $`X : \mathbb{N} \to \Omega \to \alpha` is *recurrent* when, almost surely, every state it
+ever visits it visits infinitely often:
 
-```text
-∀ᵐ ω ∂μ, ∀ k, ∃ᶠ n in atTop, X n ω = X k ω
-```
+$$`\text{for } \mu\text{-a.e. } \omega,\ \forall k,\ \exists^{\infty} n,\ X(n)(\omega) = X(k)(\omega)`
 
-The main theorem is that recurrence is automatic for a stationary process on a countable state
-space (`recurrent_of_measurePreserving_shift`): it is Poincaré recurrence for the one-sided
-shift, applied to the countably many coordinate events `{x | x 0 = a}` at once. The
-exchangeability-specific corollaries of that theorem live in
-`TauCeti.Probability.Exchangeability.Recurrence.Basic`.
+The main theorem is that recurrence is automatic for a stationary process on a countable state space
+({forward (full := TauCeti.Probability.recurrent_of_measurePreserving_shift)}`recurrent_of_measurePreserving_shift`):
+it is Poincaré recurrence for the one-sided shift, applied to the countably many coordinate events
+$`\{x \mid x(0) = a\}` at once. The exchangeability-specific corollaries of that theorem live in
+{module -checked}`TauCeti.Probability.Exchangeability.Recurrence.Basic`.
 
 ## Main results
 
-* `TauCeti.Probability.recurrent_def` — the defining equation of `Recurrent`, which is not
-  `@[expose]`, so this is the unfolding interface downstream.
-* `TauCeti.Probability.recurrent_iff_ae_forall_state` — the state-indexed reading of recurrence.
-* `TauCeti.Probability.recurrent_of_measurePreserving_shift` — a process with a shift-invariant
-  path law on a countable state space is recurrent.
-* `TauCeti.Probability.recurrent_pathLaw_iff` — the process-level and path-law readings agree.
+* {forward}`TauCeti.Probability.recurrent_def` — the defining equation of
+  {forward (full := TauCeti.Probability.Recurrent)}`Recurrent`, which is not {attr}`@[expose]`, so
+  this is the unfolding interface downstream.
+* {forward}`TauCeti.Probability.recurrent_iff_ae_forall_state` — the state-indexed reading of
+  recurrence.
+* {forward}`TauCeti.Probability.recurrent_of_measurePreserving_shift` — a process with a
+  shift-invariant path law on a countable state space is recurrent.
+* {forward}`TauCeti.Probability.recurrent_pathLaw_iff` — the process-level and path-law readings
+  agree.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 * N. Halberstam and T. Hutchcroft, "Proof of the Diaconis–Freedman conjecture on
   partially-exchangeable processes", arXiv:2405.20276 (2024), §1, which restates the
   Diaconis–Freedman theorem with recurrence meaning return to the starting state infinitely often.
 
-Mathlib's `MeasureTheory.Conservative` is recurrence of a map — the Poincaré recurrence theorem
-— and is consumed here rather than reproved; recurrence of a process in the above sense is not in
-Mathlib. No material is adapted from `cameronfreer/exchangeability`, which treats exchangeable
-rather than Markov exchangeable sequences.
+Mathlib's {name}`MeasureTheory.Conservative` is recurrence of a map — the Poincaré recurrence
+theorem — and is consumed here rather than reproved; recurrence of a process in the above sense is
+not in Mathlib. No material is adapted from
+[cameronfreer/exchangeability](https://github.com/cameronfreer/exchangeability), which treats
+exchangeable rather than Markov exchangeable sequences.
 -/
 
 public section
@@ -65,28 +70,28 @@ section Defs
 
 variable {Ω α : Type*} [MeasurableSpace Ω]
 
-/-- A process is **recurrent** when, almost surely, every state it visits it visits infinitely
+/-- A process is *recurrent* when, almost surely, every state it visits it visits infinitely
 often.
 
-The recurrence hypothesis of the Diaconis–Freedman theorem asks less: that the process return to
-its initial state infinitely often, the case `k = 0` of `recurrent_def`. In general this is strictly
-weaker, as the path `0, 1, 0, 2, 0, 3, …` shows. For a Markov exchangeable process under a finite
-measure, started at a fixed state, the two agree
-(`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
+The recurrence hypothesis of the Diaconis–Freedman theorem asks less: that the process return to its
+initial state infinitely often, the case $`k = 0` of {forward}`recurrent_def`. In general this is
+strictly weaker, as the path $`0, 1, 0, 2, 0, 3, \ldots` shows. For a Markov exchangeable process
+under a finite measure, started at a fixed state, the two agree
+({name (scope := "TauCeti.Probability.Exchangeability.Recurrence.Excursion")}`TauCeti.Probability.MarkovExchangeable.recurrent_of_ae_initial_eq`).
 
-The body is not exposed; `recurrent_def` is the unfolding interface. -/
+The body is not exposed; {forward}`recurrent_def` is the unfolding interface. -/
 def Recurrent (μ : Measure Ω) (X : ℕ → Ω → α) : Prop :=
   ∀ᵐ ω ∂μ, ∀ k : ℕ, ∃ᶠ n in atTop, X n ω = X k ω
 
 variable {μ : Measure Ω} {X Y : ℕ → Ω → α}
 
-/-- **The defining equation of recurrence.** `Recurrent` is not `@[expose]`, so this is how
-downstream modules unfold it. -/
+/-- *The defining equation of recurrence.* {name}`Recurrent` is not {attr}`@[expose]`, so this is
+how downstream modules unfold it. -/
 theorem recurrent_def :
     Recurrent μ X ↔ ∀ᵐ ω ∂μ, ∀ k : ℕ, ∃ᶠ n in atTop, X n ω = X k ω :=
   Iff.rfl
 
-/-- **The state-indexed reading of recurrence.** Almost surely, every state the process attains
+/-- *The state-indexed reading of recurrence.* Almost surely, every state the process attains
 it attains infinitely often. -/
 theorem recurrent_iff_ae_forall_state :
     Recurrent μ X ↔
@@ -136,12 +141,12 @@ section Stationary
 
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
-/-- **Poincaré recurrence on path space.** A shift-invariant law on the paths of a countable
+/-- *Poincaré recurrence on path space.* A shift-invariant law on the paths of a countable
 state space gives full mass to the paths that revisit each of their states infinitely often.
 
 The one-sided shift is measure preserving, hence conservative, so almost every path whose orbit
-meets the coordinate event `{x | x 0 = a}` meets it infinitely often; countability of the state
-space lets a single null set serve all `a` at once. -/
+meets the coordinate event $`\{x \mid x(0) = a\}` meets it infinitely often; countability of the
+state space lets a single null set serve all $`a` at once. -/
 theorem ae_forall_frequently_apply_eq_of_measurePreserving_shift
     [Countable α] [MeasurableSingletonClass α] {ρ : Measure (ℕ → α)} [IsFiniteMeasure ρ]
     (h : MeasurePreserving (shift α) ρ ρ) :
@@ -163,7 +168,7 @@ theorem ae_forall_frequently_apply_eq_of_measurePreserving_shift
   filter_upwards [ae_all_iff.2 key] with x hx k
   exact hx (x k) k rfl
 
-/-- **A stationary process on a countable state space is recurrent.** -/
+/-- *A stationary process on a countable state space is recurrent.* -/
 theorem recurrent_of_measurePreserving_shift [Countable α] [MeasurableSingletonClass α]
     {μ : Measure Ω} [IsFiniteMeasure μ] {X : ℕ → Ω → α} (hX : ∀ i, AEMeasurable (X i) μ)
     (h : MeasurePreserving (shift α) (pathLaw μ X) (pathLaw μ X)) :
@@ -181,7 +186,7 @@ section PathLaw
 variable {Ω α : Type*} [MeasurableSpace Ω] [MeasurableSpace α]
 
 /-- The recurrent paths form a measurable set: they are cut out by countably many coordinate
-coincidences, each measurable by Mathlib's `measurableSet_eq_fun`. -/
+coincidences, each measurable by Mathlib's {name}`measurableSet_eq_fun`. -/
 theorem measurableSet_setOf_forall_frequently_apply_eq [MeasurableEq α] :
     MeasurableSet {x : ℕ → α | ∀ k : ℕ, ∃ᶠ n in atTop, x n = x k} := by
   have hcover : {x : ℕ → α | ∀ k : ℕ, ∃ᶠ n in atTop, x n = x k} =
@@ -193,7 +198,7 @@ theorem measurableSet_setOf_forall_frequently_apply_eq [MeasurableEq α] :
     MeasurableSet.iUnion fun n => MeasurableSet.iUnion fun _ =>
       measurableSet_eq_fun (measurable_pi_apply n) (measurable_pi_apply k)
 
-/-- **The process-level and path-law formulations of recurrence agree.** -/
+/-- *The process-level and path-law formulations of recurrence agree.* -/
 theorem recurrent_pathLaw_iff [MeasurableEq α] {μ : Measure Ω}
     {X : ℕ → Ω → α} (hX : ∀ i, AEMeasurable (X i) μ) :
     Recurrent (pathLaw μ X) (fun n (x : ℕ → α) => x n) ↔ Recurrent μ X := by

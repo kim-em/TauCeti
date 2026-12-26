@@ -7,33 +7,36 @@ module
 
 public import TauCeti.Probability.RandomWalk.Group.Basic
 import TauCeti.Analysis.Subadditive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The spectral radius as a limit of even return probabilities
 
-For a random walk on a group `G` whose step law `μ : G → ℝ` is nonnegative, summable and
-symmetric (`μ g⁻¹ = μ g`), the spectral radius `ρ(μ) = limsup p_n^(1/n)` is a limit along the
-even times: `p_{2n}^(1/(2n)) → ρ(μ)`. Along all times the roots need not converge, since a
-periodic walk has `p_n = 0` at every odd `n`. No total mass `1` and no generation of `G` by the
-support of `μ` are assumed.
+For a random walk on a group $`G` whose step law $`\mu : G \to \mathbb{R}` is nonnegative, summable
+and symmetric ($`\mu g^{-1} = \mu g`), the spectral radius $`\rho(\mu) = \limsup p_n^{1/n}` is a
+limit along the even times: $`p_{2n}^{1/(2n)} \to \rho(\mu)`. Along all times the roots need not
+converge, since a periodic walk has $`p_n = 0` at every odd $`n`. No total mass $`1` and no
+generation of $`G` by the support of $`\mu` are assumed.
 
 ## Main results
 
-* `TauCeti.tendsto_returnProb_two_mul_rpow`: `p_{2n}^(1/(2n)) → ρ(μ)`.
+* {forward}`TauCeti.tendsto_returnProb_two_mul_rpow`: $`p_{2n}^{1/(2n)} \to \rho(\mu)`.
 
-The even return probabilities `q_n = p_{2n}` are supermultiplicative
-(`TauCeti.returnProb_mul_returnProb_le`), positive unless `μ = 0`
-(`TauCeti.returnProb_two_mul_pos`), and at most `m^{2n}` for the
-total mass `m`, so by Fekete's lemma `q_n^(1/n)` converges
-(`TauCeti.exists_tendsto_rpow_inv_of_supermultiplicative`). Since `p_n² ≤ p_{2n}`,
-`p_n^(1/n) ≤ p_{2n}^(1/(2n))` (`TauCeti.returnProb_rpow_inv_le_returnProb_two_mul_rpow_inv`), so
-the `limsup` of all roots is
-at most the limit along the even times, and at least it since the even times are a subsequence.
-For `μ = 0` both sides vanish.
+The even return probabilities $`q_n = p_{2n}` are supermultiplicative
+({name}`TauCeti.returnProb_mul_returnProb_le`), positive unless $`\mu = 0`
+({name}`TauCeti.returnProb_two_mul_pos`), and at most $`m^{2n}` for the total mass $`m`, so by
+Fekete's lemma $`q_n^{1/n}` converges
+({name}`TauCeti.exists_tendsto_rpow_inv_of_supermultiplicative`). Since $`p_n^2 \le p_{2n}`,
+$`p_n^{1/n} \le p_{2n}^{1/(2n)}`
+({name}`TauCeti.returnProb_rpow_inv_le_returnProb_two_mul_rpow_inv`), so the $`\limsup` of all roots
+is at most the limit along the even times, and at least it since the even times are a subsequence.
+For $`\mu = 0` both sides vanish.
 
 ## References
 
-* R. Lyons and Y. Peres, *Probability on Trees and Networks*, Cambridge University Press, 2016,
+* R. Lyons and Y. Peres, _Probability on Trees and Networks_, Cambridge University Press, 2016,
   Proposition 6.6 and its proof, pp. 184–185.
 -/
 
@@ -45,10 +48,10 @@ namespace TauCeti
 
 variable {G : Type*} [Group G]
 
-/-- **Even return probabilities.** If the step law `μ` of a random walk on a group is
-nonnegative, summable and symmetric, then `p_{2n}^(1/(2n))` converges to the spectral radius
-`ρ(μ) = limsup p_n^(1/n)`. No total mass `1` and no generation of the group by the support of `μ`
-are needed. -/
+/-- *Even return probabilities.* If the step law {lean}`μ` of a random walk on a group is
+nonnegative, summable and symmetric, then $`p_{2n}^{1/(2n)}` converges to the spectral radius
+$`\rho(\mu) = \limsup p_n^{1/n}`. No total mass $`1` and no generation of the group by the support
+of {lean}`μ` are needed. -/
 theorem tendsto_returnProb_two_mul_rpow (μ : G → ℝ) (h0 : ∀ g, 0 ≤ μ g) (hμ : Summable μ)
     (hs : ∀ g, μ g⁻¹ = μ g) :
     Tendsto (fun n : ℕ ↦ returnProb μ (2 * n) ^ (((2 * n : ℕ) : ℝ)⁻¹)) atTop

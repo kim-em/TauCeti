@@ -10,44 +10,50 @@ public import TauCeti.Probability.RandomClosedSet.Capacity
 
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.MeasureTheory.Constructions.BorelSpace.Fell.NonemptyCompacts
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Capacity functional and identifiability of the Boolean model
 
-The closed union set of a Boolean model in `ℝ^d` is a random closed set, that is, it is measurable
-for the Fell σ-algebra `TauCeti.fellMeasurableSpace`. For a model with intensity `γ` and grain law
-`Q`, its capacity functional is `T(C) = 1 − exp(−γ ∫ λ_d(K − C) dQ)` on compact sets `C`.
+The closed union set of a Boolean model in $`\mathbb{R}^d` is a random closed set, that is, it is
+measurable for the Fell σ-algebra {name}`TauCeti.fellMeasurableSpace`. For a model with intensity
+$`\gamma` and grain law $`Q`, its capacity functional is
+$`T(C) = 1 - \exp\left(-\gamma \int \lambda_d(K - C) \, dQ\right)` on compact sets $`C`.
 
-The capacity functional determines the intensity `γ`. It does not determine `Q`, since shifting
-every grain by a fixed vector does not change the law of the union set, but it does determine the
-law of the centred grain `K − c(K)`, for every measurable centre map `c` with
-`c(K + x) = c(K) + x`. Indeed `−log(1 − T(C))` is the mass that the intensity measure of the
-translated grains, the image of `γ λ_d ⊗ Q` under the shift map
-`TopologicalSpace.NonemptyCompacts.shift`, `(x, K) ↦ K + x`, gives to the grains hitting `C`. These
-masses determine that measure, and the centre map `K ↦ (c(K), K − c(K))` carries it to the product
-of `γ λ_d` and the law of the centred grain `TopologicalSpace.NonemptyCompacts.center c K`
-(`MeasureTheory.Measure.map_center_map_prod`).
+The capacity functional determines the intensity $`\gamma`. It does not determine $`Q`, since
+shifting every grain by a fixed vector does not change the law of the union set, but it does
+determine the law of the centred grain $`K - c(K)`, for every measurable centre map $`c` with
+$`c(K + x) = c(K) + x`. Indeed $`-\log(1 - T(C))` is the mass that the intensity measure of the
+translated grains, the image of $`\gamma \lambda_d \otimes Q` under the shift map
+{name}`TopologicalSpace.NonemptyCompacts.shift`, $`(x, K) \mapsto K + x`, gives to the grains
+hitting $`C`. These masses determine that measure, and the centre map $`K \mapsto (c(K), K - c(K))`
+carries it to the product of $`\gamma \lambda_d` and the law of the centred grain
+{name}`TopologicalSpace.NonemptyCompacts.center` applied to $`c` and $`K`
+({name}`MeasureTheory.Measure.map_center_map_prod`).
 
 ## Main results
 
-* `TauCeti.measurable_booleanClosed`: the closed union set of a measurable enumerated germ-grain
-  process is a random closed set.
-* `TauCeti.IsBooleanModel.capacity_eq`: the capacity functional of a Boolean model.
-* `TauCeti.IsBooleanModel.identifiable`: Boolean models with the same capacity functional have the
-  same intensity and the same law of the centred grain.
+* {forward}`TauCeti.measurable_booleanClosed`: the closed union set of a measurable enumerated
+  germ-grain process is a random closed set.
+* {forward}`TauCeti.IsBooleanModel.capacity_eq`: the capacity functional of a Boolean model.
+* {forward}`TauCeti.IsBooleanModel.identifiable`: Boolean models with the same capacity functional
+  have the same intensity and the same law of the centred grain.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, IMS Textbooks 7, Cambridge
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, IMS Textbooks 7, Cambridge
   University Press, 2018: Proposition 17.6, p. 182, (17.6), p. 180, Lemma 17.9, p. 183, and
   Theorem 17.10 with (17.17), p. 184.
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008, Theorem 9.1.1,
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008, Theorem 9.1.1,
   p. 380.
 
-The capacity functional is adapted from B. Braams, `lean-MSSS`,
-`MSSS/StochasticGeometry/RandomClosedSets.lean` (<https://github.com/bjbraams/lean-MSSS>), which
-also proves an identifiability theorem, for grains that are closed sets with coordinatewise
-infimum `0`.
+The capacity functional is adapted from B. Braams,
+[bjbraams/lean-MSSS](https://github.com/bjbraams/lean-MSSS), the file
+MSSS/StochasticGeometry/RandomClosedSets.lean ({url}`https://github.com/bjbraams/lean-MSSS`), which
+also proves an identifiability theorem, for grains that are closed sets with coordinatewise infimum
+$`0`.
 -/
 
 public section
@@ -59,7 +65,7 @@ attribute [local instance] TauCeti.compactsMeasurableSpace TauCeti.fellMeasurabl
 
 namespace TauCeti
 
-/-- **The closed union set is a random closed set.** If the count, the germs and the nonempty
+/-- *The closed union set is a random closed set.* If the count, the germs and the nonempty
 compact grains of an enumerated germ-grain process are measurable, then the closure of its union
 set is measurable for the Fell σ-algebra. -/
 theorem measurable_booleanClosed {Ω E : Type*} [MeasurableSpace Ω] [TopologicalSpace E]
@@ -94,8 +100,8 @@ theorem measurable_booleanClosed (h : IsBooleanModel P κ X G γ Q) :
     Measurable (booleanClosed κ X G) :=
   TauCeti.measurable_booleanClosed h.measurable_count h.measurable_germ h.measurable_grain
 
-/-- **Capacity functional of a Boolean model.** The closed union set hits a compact set `C` with
-probability `T(C) = 1 - exp (-γ ∫⁻ λ_d(K - C) dQ)`. -/
+/-- *Capacity functional of a Boolean model.* The closed union set hits a compact set {lean}`C` with
+probability $`T(C) = 1 - \exp\left(-\gamma \int^{-} \lambda_d(K - C) \, dQ\right)`. -/
 theorem capacity_eq (h : IsBooleanModel P κ X G γ Q) {C : Set (EuclideanSpace ℝ (Fin d))}
     (hC : IsCompact C) :
     capacity P (booleanClosed κ X G) C =
@@ -105,9 +111,9 @@ theorem capacity_eq (h : IsBooleanModel P κ X G γ Q) {C : Set (EuclideanSpace 
     ← measureReal_setOf_inter_eq_empty_eq_one_sub_capacity h.measurable_booleanClosed hC]
   simp only [disjoint_iff_inter_eq_empty]
 
-/-- For a Boolean model and a compact set `C`, the intensity measure of the translated grains, the
-image of `γ λ_d ⊗ Q` under `(x, K) ↦ K + x`, gives the grains that hit `C` the finite mass
-`-log (1 - T(C))`. -/
+/-- For a Boolean model and a compact set {lean}`C`, the intensity measure of the translated grains,
+the image of $`\gamma \lambda_d \otimes Q` under $`(x, K) \mapsto K + x`, gives the grains that hit
+{lean}`C` the finite mass $`-\log (1 - T(C))`. -/
 theorem map_prod_setOf_inter_nonempty (h : IsBooleanModel P κ X G γ Q)
     {C : Set (EuclideanSpace ℝ (Fin d))} (hC : IsCompact C) :
     ((ENNReal.ofReal γ • (volume : Measure (EuclideanSpace ℝ (Fin d)))).prod Q).map
@@ -132,10 +138,10 @@ theorem map_prod_setOf_inter_nonempty (h : IsBooleanModel P κ X G γ Q)
       (measurableSet_setOf_vadd_inter_nonempty hC.isClosed), h.capacity_eq hC, hlog,
     ENNReal.ofReal_mul h.intensity_pos.le, ENNReal.ofReal_toReal hfin]
 
-/-- **Identifiability of the Boolean model.** If two Boolean models have the same capacity
-functional on compact sets, then they have the same intensity, and for every measurable centre map
-`c` with `c (K + x) = c K + x` the laws of the centred grains `K - c K` under their grain laws
-agree. -/
+/-- *Identifiability of the Boolean model.* If two Boolean models have the same capacity functional
+on compact sets, then they have the same intensity, and for every measurable centre map {lean}`c`
+with $`c(K + x) = c(K) + x` the laws of the centred grains $`K - c(K)` under their grain laws agree.
+-/
 theorem identifiable {Ω' : Type*} [MeasurableSpace Ω'] {P' : Measure Ω'}
     [IsProbabilityMeasure P'] {κ' : Ω' → ℕ∞} {X' : Ω' → ℕ → EuclideanSpace ℝ (Fin d)}
     {G' : Ω' → ℕ → NonemptyCompacts (EuclideanSpace ℝ (Fin d))} {γ' : ℝ}

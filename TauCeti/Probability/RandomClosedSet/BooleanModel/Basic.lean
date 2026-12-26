@@ -10,56 +10,65 @@ public import TauCeti.Probability.PointProcess.Poisson.Basic
 
 import Mathlib.MeasureTheory.Measure.Haar.Unique
 import TauCeti.Probability.PointProcess.Poisson.Laplace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Boolean model: hitting numbers and volume fraction
 
-An enumerated germ-grain process consists of a count `κ : Ω → ℕ∞`, germs `X ω n` and grains
-`G ω n`, of which those with `n < κ ω` are present. Its germ-grain measure is the counting
-measure `∑_{n < κ} δ_{(X n, G n)}`, and its union set is `⋃_{n < κ} (X n + G n)` when the grains
-are nonempty compact sets. The process is a *Boolean model* in `ℝ^d` with intensity `γ` and grain
-law `Q` when the germ-grain measure is a Poisson random measure with intensity `γ λ_d ⊗ Q` and
-the grains have finite mean parallel volumes, `∫⁻ λ_d(K + C) dQ < ∞` for every compact `C`. The
-nonempty compact sets carry the Borel σ-algebra of the Hausdorff metric,
-`TauCeti.compactsMeasurableSpace`.
+An enumerated germ-grain process consists of a count $`\kappa : \Omega \to \mathbb{N}_\infty`, germs
+$`X \omega n` and grains $`G \omega n`, of which those with $`n < \kappa \omega` are present. Its
+germ-grain measure is the counting measure $`\sum_{n < \kappa} \delta_{(X n, G n)}`, and its union
+set is $`\bigcup_{n < \kappa} (X(n) + G(n))` when the grains are nonempty compact sets. The process
+is a _Boolean model_ in $`\mathbb{R}^d` with intensity $`\gamma` and grain law $`Q` when the
+germ-grain measure is a Poisson random measure with intensity $`\gamma \lambda_d \otimes Q` and the
+grains have finite mean parallel volumes, $`\int^{-} \lambda_d(K + C) \, dQ < \infty` for every
+compact $`C`. The nonempty compact sets carry the Borel σ-algebra of the Hausdorff metric,
+{name}`TauCeti.compactsMeasurableSpace`.
 
 ## Main definitions
 
-* `TauCeti.germGrainMeasure κ X G ω`: the germ-grain measure, for germs and marks in arbitrary
-  measurable spaces.
-* `TauCeti.booleanSet κ X G ω`: the union set, and `TauCeti.booleanClosed κ X G ω`: its closure
-  as a closed set.
-* `TauCeti.IsBooleanModel P κ X G γ Q`: the Boolean model.
+* {forward}`TauCeti.germGrainMeasure` $`\kappa\ X\ G\ \omega`: the germ-grain measure, for germs
+  and marks in arbitrary measurable spaces.
+* {forward}`TauCeti.booleanSet` $`\kappa\ X\ G\ \omega`: the union set, and
+  {forward}`TauCeti.booleanClosed` $`\kappa\ X\ G\ \omega`: its closure as a closed set.
+* {forward}`TauCeti.IsBooleanModel` $`P\ \kappa\ X\ G\ \gamma\ Q`: the Boolean model.
 
 ## Main results
 
-* `TauCeti.germGrainMeasure_apply`: the germ-grain measure of a measurable set is the number of
-  present indices whose germ-grain pair lies in the set; `germGrainMeasure_apply_lt_top_iff` and
-  `germGrainMeasure_apply_eq_zero_iff` are its two consequences used here.
-* `TauCeti.isClosed_booleanSet_of_finite_hits_closedBall`: if every closed ball about the origin
-  is hit by finitely many of the translated grains, the union set is closed.
-* `MeasureTheory.Measure.prod_smul_setOf_vadd_inter_nonempty` computes the intensity of
-  germ-grain pairs whose translated grain hits a closed set `C` as `γ ∫⁻ λ_d(K - C) dQ`.
-* `TauCeti.IsBooleanModel.hasLaw_hitCount`: the number of translated grains hitting a compact set
-  `C` is Poisson with the finite mean `γ ∫⁻ λ_d(K - C) dQ`.
-* `TauCeti.IsBooleanModel.ae_isClosed_booleanSet`: the union set is almost surely closed.
-* `TauCeti.IsBooleanModel.measureReal_setOf_disjoint`: the closed union set misses a compact set
-  `C` with probability `exp (-γ ∫⁻ λ_d(K - C) dQ)`.
-* `TauCeti.IsBooleanModel.volumeFraction`: every point lies in the closed union set with
-  probability `1 - exp (-γ ∫⁻ λ_d(K) dQ)`.
+* {forward}`TauCeti.germGrainMeasure_apply`: the germ-grain measure of a measurable set is the
+  number of present indices whose germ-grain pair lies in the set;
+  {forward (full := TauCeti.germGrainMeasure_apply_lt_top_iff)}`germGrainMeasure_apply_lt_top_iff`
+  and
+  {forward (full := TauCeti.germGrainMeasure_apply_eq_zero_iff)}`germGrainMeasure_apply_eq_zero_iff`
+  are its two consequences used here.
+* {forward}`TauCeti.isClosed_booleanSet_of_finite_hits_closedBall`: if every closed ball about the
+  origin is hit by finitely many of the translated grains, the union set is closed.
+* {name}`MeasureTheory.Measure.prod_smul_setOf_vadd_inter_nonempty` computes the intensity of
+  germ-grain pairs whose translated grain hits a closed set $`C` as
+  $`\gamma \int^{-} \lambda_d(K - C) \, dQ`.
+* {forward}`TauCeti.IsBooleanModel.hasLaw_hitCount`: the number of translated grains hitting a
+  compact set $`C` is Poisson with the finite mean $`\gamma \int^{-} \lambda_d(K - C) \, dQ`.
+* {forward}`TauCeti.IsBooleanModel.ae_isClosed_booleanSet`: the union set is almost surely closed.
+* {forward}`TauCeti.IsBooleanModel.measureReal_setOf_disjoint`: the closed union set misses a
+  compact set $`C` with probability $`\exp(-\gamma \int^{-} \lambda_d(K - C) \, dQ)`.
+* {forward}`TauCeti.IsBooleanModel.volumeFraction`: every point lies in the closed union set with
+  probability $`1 - \exp(-\gamma \int^{-} \lambda_d(K) \, dQ)`.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, IMS Textbooks 7, Cambridge
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, IMS Textbooks 7, Cambridge
   University Press, 2018: Definition 17.1, p. 179, Theorem 17.3 and (17.6), p. 180, (17.8),
   p. 181, and Exercise 17.1, p. 185.
-* R. Schneider and W. Weil, *Stochastic and Integral Geometry*, Springer, 2008: (9.3)–(9.4),
+* R. Schneider and W. Weil, _Stochastic and Integral Geometry_, Springer, 2008: (9.3)–(9.4),
   p. 379, and Theorem 9.1.1, p. 380.
 
-The hitting number and the volume fraction are adapted from B. Braams, `lean-MSSS`,
-`MSSS/StochasticGeometry/RandomClosedSets.lean` (<https://github.com/bjbraams/lean-MSSS>), where
-the grains are closed sets with the Fell σ-algebra and the germs and grains are given by their
-joint law.
+The hitting number and the volume fraction are adapted from B. Braams,
+[lean-MSSS](https://github.com/bjbraams/lean-MSSS),
+[MSSS/StochasticGeometry/RandomClosedSets.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/StochasticGeometry/RandomClosedSets.lean)
+({url}`https://github.com/bjbraams/lean-MSSS`), where the grains are closed sets with the Fell
+σ-algebra and the germs and grains are given by their joint law.
 -/
 
 public section
@@ -80,21 +89,21 @@ section Measure
 variable [MeasurableSpace E] [MeasurableSpace M] {κ : Ω → ℕ∞} {X : Ω → ℕ → E} {G : Ω → ℕ → M}
   {ω : Ω} {A : Set (E × M)}
 
-/-- The germ-grain measure `∑_{n < κ} δ_{(X n, G n)}` of an enumerated germ-grain process with
-count `κ`, germs `X` and grains (or marks) `G`. -/
+/-- The germ-grain measure $`\sum_{n < \kappa} \delta_{(X n, G n)}` of an enumerated germ-grain
+process with count {lean}`κ`, germs {lean}`X` and grains (or marks) {lean}`G`. -/
 noncomputable def germGrainMeasure (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω → ℕ → M) (ω : Ω) :
     Measure (E × M) :=
   Measure.sum fun n : ℕ ↦ if (n : ℕ∞) < κ ω then Measure.dirac (X ω n, G ω n) else 0
 
-/-- The germ-grain measure is the sum over `n` of the Dirac measure at `(X n, G n)` when
-`n < κ`, and of zero otherwise. -/
+/-- The germ-grain measure is the sum over $`n` of the Dirac measure at $`(X(n), G(n))` when
+$`n < \kappa`, and of zero otherwise. -/
 theorem germGrainMeasure_def (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω → ℕ → M) (ω : Ω) :
     germGrainMeasure κ X G ω =
       Measure.sum fun n : ℕ ↦ if (n : ℕ∞) < κ ω then Measure.dirac (X ω n, G ω n) else 0 :=
   (rfl)
 
-/-- The germ-grain measure of a measurable set `A` is the number of indices `n < κ` whose
-germ-grain pair `(X n, G n)` lies in `A`. -/
+/-- The germ-grain measure of a measurable set {lean}`A` is the number of indices $`n < \kappa`
+whose germ-grain pair $`(X(n), G(n))` lies in {lean}`A`. -/
 theorem germGrainMeasure_apply (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω → ℕ → M) (ω : Ω)
     (hA : MeasurableSet A) :
     germGrainMeasure κ X G ω A = {n : ℕ | (n : ℕ∞) < κ ω ∧ (X ω n, G ω n) ∈ A}.encard := by
@@ -104,14 +113,14 @@ theorem germGrainMeasure_apply (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : 
   by_cases hn : (n : ℕ∞) < κ ω <;> by_cases hm : (X ω n, G ω n) ∈ A <;>
     simp [hn, hm, Measure.dirac_apply' _ hA]
 
-/-- The germ-grain measure of a measurable set `A` is finite exactly when finitely many indices
-`n < κ` have their germ-grain pair in `A`. -/
+/-- The germ-grain measure of a measurable set {lean}`A` is finite exactly when finitely many
+indices $`n < \kappa` have their germ-grain pair in {lean}`A`. -/
 theorem germGrainMeasure_apply_lt_top_iff (hA : MeasurableSet A) :
     germGrainMeasure κ X G ω A < ∞ ↔ {n : ℕ | (n : ℕ∞) < κ ω ∧ (X ω n, G ω n) ∈ A}.Finite := by
   rw [germGrainMeasure_apply κ X G ω hA, ← Set.encard_lt_top_iff, ENat.toENNReal_lt_top]
 
-/-- The germ-grain measure of a measurable set `A` vanishes exactly when no index `n < κ` has
-its germ-grain pair in `A`. -/
+/-- The germ-grain measure of a measurable set {lean}`A` vanishes exactly when no index
+$`n < \kappa` has its germ-grain pair in {lean}`A`. -/
 theorem germGrainMeasure_apply_eq_zero_iff (hA : MeasurableSet A) :
     germGrainMeasure κ X G ω A = 0 ↔ ∀ n : ℕ, (n : ℕ∞) < κ ω → (X ω n, G ω n) ∉ A := by
   rw [germGrainMeasure_apply κ X G ω hA, ENat.toENNReal_eq_zero, Set.encard_eq_zero,
@@ -125,18 +134,18 @@ section UnionSet
 variable [TopologicalSpace E] [Add E] {κ : Ω → ℕ∞} {X : Ω → ℕ → E}
   {G : Ω → ℕ → NonemptyCompacts E} {ω : Ω}
 
-/-- The union set `⋃_{n < κ} (X n + G n)` of an enumerated germ-grain process with nonempty
-compact grains. -/
+/-- The union set $`\bigcup_{n < \kappa} (X(n) + G(n))` of an enumerated germ-grain process with
+nonempty compact grains. -/
 def booleanSet (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω → ℕ → NonemptyCompacts E) (ω : Ω) : Set E :=
   ⋃ n : ℕ, ⋃ (_ : (n : ℕ∞) < κ ω), X ω n +ᵥ (G ω n : Set E)
 
-/-- The union set is the union of the translated grains `X n + G n` over `n < κ`. -/
+/-- The union set is the union of the translated grains $`X(n) + G(n)` over $`n < \kappa`. -/
 theorem booleanSet_def (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω → ℕ → NonemptyCompacts E) (ω : Ω) :
     booleanSet κ X G ω = ⋃ n : ℕ, ⋃ (_ : (n : ℕ∞) < κ ω), X ω n +ᵥ (G ω n : Set E) :=
   (rfl)
 
-/-- A point lies in the union set exactly when it lies in a translated grain `X n + G n` with
-`n < κ`. -/
+/-- A point lies in the union set exactly when it lies in a translated grain $`X(n) + G(n)` with
+$`n < \kappa`. -/
 @[simp]
 theorem mem_booleanSet_iff {x : E} :
     x ∈ booleanSet κ X G ω ↔ ∃ n : ℕ, (n : ℕ∞) < κ ω ∧ x ∈ X ω n +ᵥ (G ω n : Set E) := by
@@ -158,7 +167,8 @@ theorem coe_booleanClosed (κ : Ω → ℕ∞) (X : Ω → ℕ → E) (G : Ω �
     (ω : Ω) : (booleanClosed κ X G ω : Set E) = closure (booleanSet κ X G ω) := by
   rw [booleanClosed_def, Closeds.coe_closure]
 
-/-- A point lies in the closed union set exactly when that set does not miss `{x}`. -/
+/-- A point lies in the closed union set exactly when that set does not miss {lean}`({x} : Set E)`.
+-/
 theorem setOf_mem_booleanClosed_eq_compl (κ : Ω → ℕ∞) (X : Ω → ℕ → E)
     (G : Ω → ℕ → NonemptyCompacts E) (x : E) :
     {ω | x ∈ (booleanClosed κ X G ω : Set E)} =
@@ -169,7 +179,7 @@ theorem setOf_mem_booleanClosed_eq_compl (κ : Ω → ℕ∞) (X : Ω → ℕ �
 end UnionSet
 
 /-- In a normed group, if every closed ball about the origin is hit by only finitely many of the
-translated grains `X n + G n`, `n < κ`, then their union is closed: the family is locally
+translated grains $`X(n) + G(n)`, $`n < \kappa`, then their union is closed: the family is locally
 finite. -/
 theorem isClosed_booleanSet_of_finite_hits_closedBall [NormedAddGroup E] {κ : Ω → ℕ∞}
     {X : Ω → ℕ → E} {G : Ω → ℕ → NonemptyCompacts E} {ω : Ω}
@@ -192,9 +202,10 @@ section Model
 
 variable {Ω : Type*} [MeasurableSpace Ω] {d : ℕ}
 
-/-- A **Boolean model** in `ℝ^d` with intensity `γ` and grain law `Q`: the germ-grain measure of
-the enumerated germ-grain process `(κ, X, G)` is a Poisson random measure with intensity
-`γ λ_d ⊗ Q`, and the grains have finite mean parallel volumes. -/
+/-- A *Boolean model* in $`\mathbb{R}^d` with intensity {lean}`γ` and grain law {lean}`Q`: the
+germ-grain measure of the enumerated germ-grain process $`(\kappa, X, G)` is a Poisson random
+measure with intensity $`\gamma \lambda_d \otimes Q`, and the grains have finite mean parallel
+volumes. -/
 structure IsBooleanModel (P : Measure Ω) [IsProbabilityMeasure P] (κ : Ω → ℕ∞)
     (X : Ω → ℕ → EuclideanSpace ℝ (Fin d))
     (G : Ω → ℕ → NonemptyCompacts (EuclideanSpace ℝ (Fin d))) (γ : ℝ)
@@ -209,10 +220,12 @@ structure IsBooleanModel (P : Measure Ω) [IsProbabilityMeasure P] (κ : Ω → 
   measurable_germ : ∀ n, Measurable fun ω ↦ X ω n
   /-- The grains are measurable, for the Borel σ-algebra of the Hausdorff metric. -/
   measurable_grain : ∀ n, Measurable fun ω ↦ G ω n
-  /-- The germ-grain measure is a Poisson random measure with intensity `γ λ_d ⊗ Q`. -/
+  /-- The germ-grain measure is a Poisson random measure with intensity
+  $`\gamma \lambda_d \otimes Q`. -/
   poisson : IsPoissonRandomMeasure P (germGrainMeasure κ X G)
     ((ENNReal.ofReal γ • (volume : Measure (EuclideanSpace ℝ (Fin d)))).prod Q)
-  /-- The mean parallel volume `∫⁻ λ_d(K + C) dQ` is finite for every compact set `C`. -/
+  /-- The mean parallel volume $`\int^{-} \lambda_d(K + C) \, dQ` is finite for every compact set
+  {lean}`C`. -/
   meanVolume_lt_top : ∀ C : Set (EuclideanSpace ℝ (Fin d)), IsCompact C →
     ∫⁻ K, volume ((K : Set (EuclideanSpace ℝ (Fin d))) + C) ∂Q < ∞
 
@@ -223,7 +236,8 @@ variable {P : Measure Ω} [IsProbabilityMeasure P] {κ : Ω → ℕ∞}
 
 namespace IsBooleanModel
 
-/-- For a Boolean model and a compact set `C`, the mean `γ ∫⁻ λ_d(K - C) dQ` is finite. -/
+/-- For a Boolean model and a compact set {lean}`C`, the mean
+$`\gamma \int^{-} \lambda_d(K - C) \, dQ` is finite. -/
 theorem ofReal_mul_lintegral_volume_sub_lt_top (h : IsBooleanModel P κ X G γ Q)
     {C : Set (EuclideanSpace ℝ (Fin d))} (hC : IsCompact C) :
     ENNReal.ofReal γ * ∫⁻ K, volume ((K : Set (EuclideanSpace ℝ (Fin d))) - C) ∂Q < ∞ := by
@@ -241,8 +255,9 @@ theorem prod_setOf_vadd_inter_nonempty_lt_top (h : IsBooleanModel P κ X G γ Q)
     (measurableSet_setOf_vadd_inter_nonempty hC.isClosed)]
   exact h.ofReal_mul_lintegral_volume_sub_lt_top hC
 
-/-- **Hitting numbers of a Boolean model.** The number of translated grains `X n + G n`, `n < κ`,
-that hit a compact set `C` is Poisson with the finite mean `γ ∫⁻ λ_d(K - C) dQ`. -/
+/-- *Hitting numbers of a Boolean model.* The number of translated grains $`X(n) + G(n)`,
+$`n < \kappa`, that hit a compact set {lean}`C` is Poisson with the finite mean
+$`\gamma \int^{-} \lambda_d(K - C) \, dQ`. -/
 theorem hasLaw_hitCount (h : IsBooleanModel P κ X G γ Q) {C : Set (EuclideanSpace ℝ (Fin d))}
     (hC : IsCompact C) :
     ENNReal.ofReal γ * ∫⁻ K, volume ((K : Set (EuclideanSpace ℝ (Fin d))) - C) ∂Q < ∞ ∧
@@ -282,8 +297,8 @@ theorem ae_coe_booleanClosed_eq_booleanSet (h : IsBooleanModel P κ X G γ Q) :
   filter_upwards [h.ae_isClosed_booleanSet] with ω hω
   rw [coe_booleanClosed, hω.closure_eq]
 
-/-- For a Boolean model and a closed set `C`, the closed union set misses `C` almost surely
-exactly when no translated grain hits `C`. -/
+/-- For a Boolean model and a closed set {lean}`C`, the closed union set misses {lean}`C` almost
+surely exactly when no translated grain hits {lean}`C`. -/
 theorem setOf_disjoint_ae_eq (h : IsBooleanModel P κ X G γ Q)
     {C : Set (EuclideanSpace ℝ (Fin d))} (hC : IsClosed C) :
     {ω | Disjoint (booleanClosed κ X G ω : Set (EuclideanSpace ℝ (Fin d))) C} =ᵐ[P]
@@ -297,8 +312,8 @@ theorem setOf_disjoint_ae_eq (h : IsBooleanModel P κ X G γ Q)
   simp only [Set.disjoint_iUnion_left, mem_ofPred_eq, Set.not_nonempty_iff_eq_empty,
     ← disjoint_iff_inter_eq_empty]
 
-/-- For a Boolean model and a closed set `C`, the event that the closed union set misses `C`
-is null measurable. -/
+/-- For a Boolean model and a closed set {lean}`C`, the event that the closed union set misses
+{lean}`C` is null measurable. -/
 theorem nullMeasurableSet_setOf_disjoint (h : IsBooleanModel P κ X G γ Q)
     {C : Set (EuclideanSpace ℝ (Fin d))} (hC : IsClosed C) :
     NullMeasurableSet
@@ -315,8 +330,8 @@ theorem nullMeasurableSet_setOf_mem (h : IsBooleanModel P κ X G γ Q)
   rw [setOf_mem_booleanClosed_eq_compl]
   exact (h.nullMeasurableSet_setOf_disjoint isClosed_singleton).compl
 
-/-- **Miss probabilities of a Boolean model.** The closed union set misses a compact set `C`
-with probability `exp (-γ ∫⁻ λ_d(K - C) dQ)`. -/
+/-- *Miss probabilities of a Boolean model.* The closed union set misses a compact set {lean}`C`
+with probability $`\exp(-\gamma \int^{-} \lambda_d(K - C) \, dQ)`. -/
 theorem measureReal_setOf_disjoint (h : IsBooleanModel P κ X G γ Q)
     {C : Set (EuclideanSpace ℝ (Fin d))} (hC : IsCompact C) :
     P.real {ω | Disjoint (booleanClosed κ X G ω : Set (EuclideanSpace ℝ (Fin d))) C} =
@@ -330,8 +345,8 @@ theorem measureReal_setOf_disjoint (h : IsBooleanModel P κ X G γ Q)
     Measure.prod_smul_setOf_vadd_inter_nonempty volume _ Q hmeas, ENNReal.toReal_mul,
     ENNReal.toReal_ofReal h.intensity_pos.le]
 
-/-- **Volume fraction of a Boolean model.** Every point `x` lies in the closed union set with
-probability `1 - exp (-γ ∫⁻ λ_d(K) dQ)`. -/
+/-- *Volume fraction of a Boolean model.* Every point {lean}`x` lies in the closed union set with
+probability $`1 - \exp(-\gamma \int^{-} \lambda_d(K) \, dQ)`. -/
 theorem volumeFraction (h : IsBooleanModel P κ X G γ Q) (x : EuclideanSpace ℝ (Fin d)) :
     (P {ω | x ∈ (booleanClosed κ X G ω : Set (EuclideanSpace ℝ (Fin d)))}).toReal =
       1 - Real.exp (-(γ * (∫⁻ K, volume (K : Set (EuclideanSpace ℝ (Fin d))) ∂Q).toReal)) := by

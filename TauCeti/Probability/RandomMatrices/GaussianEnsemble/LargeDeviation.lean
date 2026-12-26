@@ -11,73 +11,83 @@ import Mathlib.Analysis.SpecialFunctions.Stirling
 import TauCeti.Analysis.SpecialFunctions.Log.ENNRealLog.Basic
 import TauCeti.Data.Nat.Factorial.SuperFactorial
 import TauCeti.Probability.Distributions.BetaGas.OneParticle
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Large deviations of the GOE and GUE empirical spectral measures
 
-For `β = 1` (GOE) and `β = 2` (GUE), the empirical spectral measure of the matrix
-`TauCeti.Probability.gaussianEnsemble β N g` built from independent standard Gaussian coordinates
-`g` has the law of the empirical measure of the Gaussian beta gas of `N` particles with potential
-`x ² / 2`: its eigenvalues in uniformly random order form the Hermite beta ensemble
-(`TauCeti.Probability.map_spectralMeasure_gaussianEnsemble`), which is that gas
-(`TauCeti.Probability.betaGasMeasure_quadratic_eq_hermite`); together these give
-`TauCeti.Probability.hasLaw_spectralMeasure_gaussianEnsemble`. The large deviation principle of the
-Gaussian beta gas (`TauCeti.Probability.hasLDP_betaGasMeasure_sq_div_two`) therefore transfers to
-the spectral measures: at speed `N²` they satisfy the large deviation principle with the good rate
-function `(β / 2) (E_V(μ) - 3 / 4)` for `V x = x ^ 2 / 2`, which vanishes only at the standard
-semicircle law (Anderson–Guionnet–Zeitouni, Theorem 2.6.1).
+For $`\beta = 1` (GOE) and $`\beta = 2` (GUE), the empirical spectral measure of the matrix
+{forward_lean}`TauCeti.Probability.gaussianEnsemble β N g` built from independent standard Gaussian
+coordinates $`g` has the law of the empirical measure of the Gaussian beta gas of $`N` particles
+with potential $`x^2 / 2`: its eigenvalues in uniformly random order form the Hermite beta ensemble
+({name}`TauCeti.Probability.map_spectralMeasure_gaussianEnsemble`), which is that gas
+({name}`TauCeti.Probability.betaGasMeasure_quadratic_eq_hermite`); together these give
+{name}`TauCeti.Probability.hasLaw_spectralMeasure_gaussianEnsemble`. The large deviation principle
+of the Gaussian beta gas ({name}`TauCeti.Probability.hasLDP_betaGasMeasure_sq_div_two`) therefore
+transfers to the spectral measures: at speed $`N^2` they satisfy the large deviation principle with
+the good rate function $`(\beta / 2) (E_V(\mu) - 3 / 4)` for $`V x = x^2 / 2`, which vanishes only
+at the standard semicircle law (Anderson–Guionnet–Zeitouni, Theorem 2.6.1).
 
-Since the probabilities of leaving a neighbourhood of the semicircle law decay like `exp (-c N²)`,
-the Borel–Cantelli lemma gives the semicircle law almost surely for the spectral measures of
-matrices `gaussianEnsemble β (n + 1) (G n)` built on one probability space from arrays `G n` with
-independent standard Gaussian coordinates, whatever the joint law of the arrays `G n` for
-different `n`.
+Since the probabilities of leaving a neighbourhood of the semicircle law decay like
+$`\exp(-c(N^2))`, the Borel–Cantelli lemma gives the semicircle law almost surely for the spectral
+measures of matrices $`\operatorname{gaussianEnsemble}(\beta, n + 1, G(n))` built on one probability
+space from arrays $`G(n)` with independent standard Gaussian coordinates, whatever the joint law of
+the arrays $`G(n)` for different $`n`.
 
-For `β = 1, 2` the largest eigenvalue `λ_max` has the law of the largest particle of the Gaussian
-beta gas (`TauCeti.Probability.hasLaw_iSup_eigenvalues_gaussianEnsemble`), so the left-tail bounds
-for the gas transfer to it. For `x < 2`, the event `λ_max ≤ x` puts every eigenvalue in
-`(-∞, x]`, so the spectral measure does not charge `(x, ∞)`, which the semicircle law charges; the
-event therefore has probability at most `exp (-c N²)`. Conversely, sampling the eigenvalues from a
-measure `μ` with a bounded density carried by `(-∞, x]` shows that the probability is at least
-`exp (-(β / 2) N² (E_V(μ) - 3 / 4) + o(N²))`, on the same scale `N²` when `E_V(μ)` is finite. At
-the speed `N` of the largest-eigenvalue principle (Anderson–Guionnet–Zeitouni, Theorem 2.6.6),
-whose rate `TauCeti.Probability.gaussianLargestEigenvalueRate β` is `+∞` below `2`, the normalized
-logarithms `N⁻¹ log P(λ_max ≤ x)` therefore tend to `-∞`.
+For $`\beta = 1, 2` the largest eigenvalue $`\lambda_{\max}` has the law of the largest particle of
+the Gaussian beta gas ({name}`TauCeti.Probability.hasLaw_iSup_eigenvalues_gaussianEnsemble`), so the
+left-tail bounds for the gas transfer to it. For $`x < 2`, the event $`\lambda_{\max} \le x` puts
+every eigenvalue in $`(-\infty, x]`, so the spectral measure does not charge $`(x, \infty)`, which
+the semicircle law charges; the event therefore has probability at most $`\exp(-c(N^2))`.
+Conversely, sampling the eigenvalues from a measure $`\mu` with a bounded density carried by
+$`(-\infty, x]` shows that the probability is at least
+$`\exp (-(\beta / 2) N^2 (E_V(\mu) - 3 / 4) + o(N^2))`, on the same scale $`N^2` when $`E_V(\mu)` is
+finite. At the speed $`N` of the largest-eigenvalue principle (Anderson–Guionnet–Zeitouni, Theorem
+2.6.6), whose rate {forward}`TauCeti.Probability.gaussianLargestEigenvalueRate` β is $`+\infty`
+below $`2`, the normalized logarithms $`N^{-1} \log P(\lambda_{\max} \le x)` therefore tend to
+$`-\infty`.
 
-For the right tail, the largest eigenvalue is at least `x` only if some particle of the gas is, so
-splitting one particle off the gas bounds `P(λ_max ≥ x)` by `N` times an integral over `[x, ∞)` of
-the one-particle density, written with the `(N - 1)`-particle Gaussian gas. The normalizing
-constant of that density is the ratio `Z'ₙ / Z_N` of the partition function of the `n`-particle gas
-with potential `((n + 1) / n) s² / 2` to that of the `N = n + 1`-particle Gaussian gas. At `β = 2`
-both partition functions are explicit (`TauCeti.Probability.hermiteBetaPartition_two`), and
-Stirling's formula gives `N⁻¹ log (Z'ₙ / Z_N) → 1 = β / 2` (Anderson–Guionnet–Zeitouni,
-Lemma 2.6.7, at `β = 2`).
+For the right tail, the largest eigenvalue is at least $`x` only if some particle of the gas is, so
+splitting one particle off the gas bounds $`P(\lambda_{\max} \ge x)` by $`N` times an integral over
+$`[x, \infty)` of the one-particle density, written with the $`(N - 1)`-particle Gaussian gas. The
+normalizing constant of that density is the ratio $`Z'_n / Z_N` of the partition function of the
+$`n`-particle gas with potential $`((n + 1) / n) s^2 / 2` to that of the $`N = n + 1`-particle
+Gaussian gas. At $`\beta = 2` both partition functions are explicit
+({name}`TauCeti.Probability.hermiteBetaPartition_two`), and Stirling's formula gives
+$`N^{-1} \log (Z'_n / Z_N) \to 1 = \beta / 2` (Anderson–Guionnet–Zeitouni, Lemma 2.6.7, at
+$`\beta = 2`).
 
 ## Main results
 
-* `TauCeti.Probability.hasLDP_map_spectralMeasure_gaussianEnsemble`: the large deviation principle
-  for the laws of the GOE and GUE spectral measures.
-* `TauCeti.Probability.hasLDP_map_spectralMeasure_gaussianEnsemble_of_hasLaw`: the same principle
-  for matrices built from arrays with independent standard Gaussian coordinates on any probability
-  space.
-* `TauCeti.Probability.ae_tendsto_spectralMeasure_gaussianEnsemble_of_hasLaw`: the almost sure
-  semicircle law for such matrices on one probability space, for any coupling of the arrays and
-  every `β` (for `β ≠ 1`, `gaussianEnsemble β` is the GUE).
-* `TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`: for
-  `x < 2`, the largest eigenvalue is at most `x` with probability at most `exp (-c N²)`.
-* `TauCeti.Probability.le_liminf_map_iSup_eigenvalues_gaussianEnsemble_Iic`: conversely, this
-  probability is at least `exp (-(β / 2) N² (E_V(μ) - 3 / 4) + o(N²))` for every measure `μ` with
-  a bounded density and finite second moment that does not charge `(x, ∞)`.
-* `TauCeti.Probability.tendsto_log_map_iSup_eigenvalues_gaussianEnsemble_Iic`: the lower-tail
-  half of the largest-eigenvalue principle at speed `N`, where the rate is `+∞` below `2`.
-* `TauCeti.Probability.map_iSup_eigenvalues_gaussianEnsemble_Ici_le_lintegral`: the one-particle
-  bound on the right tail of the largest eigenvalue.
-* `TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div_two`: at `β = 2`, the
-  normalized ratio `N⁻¹ log (Z'ₙ / Z_N)` of the partition functions in that bound tends to `1`.
+* {forward}`TauCeti.Probability.hasLDP_map_spectralMeasure_gaussianEnsemble`: the large deviation
+  principle for the laws of the GOE and GUE spectral measures.
+* {forward}`TauCeti.Probability.hasLDP_map_spectralMeasure_gaussianEnsemble_of_hasLaw`: the same
+  principle for matrices built from arrays with independent standard Gaussian coordinates on any
+  probability space.
+* {forward}`TauCeti.Probability.ae_tendsto_spectralMeasure_gaussianEnsemble_of_hasLaw`: the almost
+  sure semicircle law for such matrices on one probability space, for any coupling of the arrays and
+  every $`\beta` (for $`\beta \ne 1`, {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β`
+  is the GUE).
+* {forward}`TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`: for
+  $`x < 2`, the largest eigenvalue is at most $`x` with probability at most $`\exp(-c(N^2))`.
+* {forward}`TauCeti.Probability.le_liminf_map_iSup_eigenvalues_gaussianEnsemble_Iic`: conversely,
+  this probability is at least $`\exp (-(\beta / 2) N^2 (E_V(\mu) - 3 / 4) + o(N^2))` for every
+  measure $`\mu` with a bounded density and finite second moment that does not charge
+  $`(x, \infty)`.
+* {forward}`TauCeti.Probability.tendsto_log_map_iSup_eigenvalues_gaussianEnsemble_Iic`: the
+  lower-tail half of the largest-eigenvalue principle at speed $`N`, where the rate is $`+\infty`
+  below $`2`.
+* {forward}`TauCeti.Probability.map_iSup_eigenvalues_gaussianEnsemble_Ici_le_lintegral`: the
+  one-particle bound on the right tail of the largest eigenvalue.
+* {forward}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div_two`: at
+  $`\beta = 2`, the normalized ratio $`N^{-1} \log (Z'_n / Z_N)` of the partition functions in that
+  bound tends to $`1`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet and O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet and O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Theorem 2.5.2, Theorem 2.6.1, Theorem 2.6.6 and Lemma 2.6.7.
 -/
 
@@ -92,12 +102,12 @@ namespace TauCeti.Probability
 
 variable {β : ℕ} {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **Large deviations of the GOE and GUE spectral measures** (Anderson–Guionnet–Zeitouni,
-Theorem 2.6.1). For `β = 1` (GOE) and `β = 2` (GUE), the laws of the empirical spectral measures of
-`TauCeti.Probability.gaussianEnsemble β N g`, for arrays `g` of independent standard Gaussian
-coordinates and `N = n + 1`, satisfy the large deviation principle at inverse speed `N⁻²` with the
-good rate function `(β / 2) (E_V(μ) - 3 / 4)` for `V x = x ^ 2 / 2`, which vanishes only at the
-standard semicircle law. -/
+/-- *Large deviations of the GOE and GUE spectral measures* (Anderson–Guionnet–Zeitouni, Theorem
+2.6.1). For $`\beta = 1` (GOE) and $`\beta = 2` (GUE), the laws of the empirical spectral measures
+of {forward_lean}`TauCeti.Probability.gaussianEnsemble β N g`, for arrays $`g` of independent
+standard Gaussian coordinates and $`N = n + 1`, satisfy the large deviation principle at inverse
+speed $`N^{-2}` with the good rate function $`(\beta / 2) (E_V(\mu) - 3 / 4)` for $`V x = x^2 / 2`,
+which vanishes only at the standard semicircle law. -/
 theorem hasLDP_map_spectralMeasure_gaussianEnsemble (hβ : β = 1 ∨ β = 2) :
     HasLDP atTop (fun n : ℕ ↦ ((n + 1 : ℝ≥0) ^ 2)⁻¹)
       (fun n ↦ (Measure.pi fun _ : Fin (n + 1) × Fin (n + 1) ↦ gaussianReal 0 1).map
@@ -108,12 +118,12 @@ theorem hasLDP_map_spectralMeasure_gaussianEnsemble (hβ : β = 1 ∨ β = 2) :
   (hasLDP_betaGasMeasure_sq_div_two (by rcases hβ with rfl | rfl <;> norm_num)).congr
     (.of_forall fun _ ↦ (hasLaw_spectralMeasure_gaussianEnsemble hβ HasLaw.id).map_eq.symm)
 
-/-- **Large deviations of the GOE and GUE spectral measures on a probability space**
-(Anderson–Guionnet–Zeitouni, Theorem 2.6.1). For `β = 1` (GOE) and `β = 2` (GUE), if each array
-`G n` has independent standard Gaussian coordinates, the laws of the empirical spectral measures of
-`TauCeti.Probability.gaussianEnsemble β (n + 1) (G n)` satisfy the large deviation principle at
-inverse speed `(n + 1)⁻²` with the good rate function `(β / 2) (E_V(μ) - 3 / 4)` for
-`V x = x ^ 2 / 2`. -/
+/-- *Large deviations of the GOE and GUE spectral measures on a probability space*
+(Anderson–Guionnet–Zeitouni, Theorem 2.6.1). For $`\beta = 1` (GOE) and $`\beta = 2` (GUE), if each
+array $`G(n)` has independent standard Gaussian coordinates, the laws of the empirical spectral
+measures of {name}`TauCeti.Probability.gaussianEnsemble` applied to β, $`n + 1` and $`G(n)` satisfy
+the large deviation principle at inverse speed $`(n + 1)^{-2}` with the good rate function
+$`(\beta / 2) (E_V(\mu) - 3 / 4)` for $`V x = x^2 / 2`. -/
 theorem hasLDP_map_spectralMeasure_gaussianEnsemble_of_hasLaw (hβ : β = 1 ∨ β = 2)
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) :
@@ -126,13 +136,13 @@ theorem hasLDP_map_spectralMeasure_gaussianEnsemble_of_hasLaw (hβ : β = 1 ∨ 
     (hasLaw_spectralMeasure_gaussianEnsemble hβ HasLaw.id).map_eq.trans
       (hasLaw_spectralMeasure_gaussianEnsemble hβ (hG n)).map_eq.symm)
 
-/-- **Almost sure semicircle law for the GOE and GUE on one probability space.** If each array
-`G n` on one probability space has independent standard Gaussian coordinates, then almost surely
-the empirical spectral measures of `TauCeti.Probability.gaussianEnsemble β (n + 1) (G n)` converge
-weakly to the standard semicircle law. This holds for every `β`, since `gaussianEnsemble β` is the
-GOE for `β = 1` and the GUE `gaussianEnsemble 2` otherwise. No relation between the arrays for
-different `n` is assumed: the large deviation bounds `exp (-c (n + 1)²)` are summable, so the
-Borel–Cantelli lemma applies whatever the coupling. -/
+/-- *Almost sure semicircle law for the GOE and GUE on one probability space.* If each array $`G(n)`
+on one probability space has independent standard Gaussian coordinates, then almost surely the
+empirical spectral measures of {name}`TauCeti.Probability.gaussianEnsemble` applied to β, $`n + 1`
+and $`G(n)` converge weakly to the standard semicircle law. This holds for every {lean}`β`, since
+{lean}`gaussianEnsemble β` is the GOE for $`\beta = 1` and the GUE {lean}`gaussianEnsemble 2`
+otherwise. No relation between the arrays for different $`n` is assumed: the large deviation bounds
+$`\exp (-c (n + 1)^2)` are summable, so the Borel–Cantelli lemma applies whatever the coupling. -/
 theorem ae_tendsto_spectralMeasure_gaussianEnsemble_of_hasLaw
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) :
@@ -148,13 +158,14 @@ theorem ae_tendsto_spectralMeasure_gaussianEnsemble_of_hasLaw
     (fun _ h ↦ isMinOn_logarithmicEnergy_sq_div_two_iff.1 h) fun n ↦
       hasLaw_spectralMeasure_gaussianEnsemble hβ (hG n)
 
-/-- **The left tail of the GOE and GUE largest eigenvalue at speed `N²`.** Let each array `G n`
-have independent standard Gaussian coordinates. For `x < 2` there is `c > 0` such that the largest
-eigenvalue of `gaussianEnsemble β N (G n)`, `N = n + 1`, is at most `x` with probability
-eventually at most `exp (-c N²)`. On this event the empirical spectral measure does not charge
-`(x, ∞)`, while the semicircle law does, since `2` lies in its support: the event is a large
-deviation of the spectral measure, at speed `N²`. This holds for every `β`, since
-`gaussianEnsemble β` is the GOE for `β = 1` and the GUE `gaussianEnsemble 2` otherwise. -/
+/-- *The left tail of the GOE and GUE largest eigenvalue at speed $`N^2`.* Let each array $`G(n)`
+have independent standard Gaussian coordinates. For $`x < 2` there is $`c > 0` such that the largest
+eigenvalue of $`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, is at most {lean}`x`
+with probability eventually at most $`\exp(-c(N^2))`. On this event the empirical spectral measure
+does not charge $`(x, \infty)`, while the semicircle law does, since $`2` lies in its support: the
+event is a large deviation of the spectral measure, at speed $`N^2`. This holds for every {lean}`β`,
+since {lean}`gaussianEnsemble β` is the GOE for $`\beta = 1` and the GUE {lean}`gaussianEnsemble 2`
+otherwise. -/
 theorem exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {x : ℝ} (hx : x < 2) :
@@ -174,15 +185,15 @@ theorem exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le
     Measure.map_apply (.iSup measurable_pi_apply) measurableSet_Iic]
   exact (measure_mono fun y hy ↦ (ciSup_le_iff (Set.finite_range _).bddAbove).1 hy).trans hn
 
-/-- **The left tail of the GOE and GUE largest eigenvalue at speed `N²`: the lower bound.** For
-`β = 1` (GOE) and `β = 2` (GUE), let each array `G n` have independent standard Gaussian
-coordinates, and let a probability measure `μ ≤ c • volume`, for a finite `c`, have finite second
-moment and not charge `(x, ∞)`. Then the largest eigenvalue of `gaussianEnsemble β N (G n)`,
-`N = n + 1`, is at most `x` with probability at least
-`exp (-(β / 2) N² (E_V(μ) - 3 / 4) + o(N²))` for `V x = x ^ 2 / 2`. With
-`TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`, for `x < 2`
-this places the left tail of the largest eigenvalue on the exponential scale `N²` whenever such a
-`μ` has finite energy. -/
+/-- *The left tail of the GOE and GUE largest eigenvalue at speed $`N^2`: the lower bound.* For
+$`\beta = 1` (GOE) and $`\beta = 2` (GUE), let each array $`G(n)` have independent standard Gaussian
+coordinates, and let a probability measure {lean}`(μ : Measure ℝ) ≤ c • volume`, for a finite
+{lean}`c`, have finite second moment and not charge $`(x, \infty)`. Then the largest eigenvalue of
+$`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, is at most {lean}`x` with
+probability at least $`\exp (-(\beta / 2) N^2 (E_V(\mu) - 3 / 4) + o(N^2))` for $`V x = x^2 / 2`.
+With {name}`TauCeti.Probability.exists_eventually_map_iSup_eigenvalues_gaussianEnsemble_Iic_le`, for
+$`x < 2` this places the left tail of the largest eigenvalue on the exponential scale $`N^2`
+whenever such a {lean}`μ` has finite energy. -/
 theorem le_liminf_map_iSup_eigenvalues_gaussianEnsemble_Iic (hβ : β = 1 ∨ β = 2)
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {x : ℝ}
@@ -202,14 +213,14 @@ theorem le_liminf_map_iSup_eigenvalues_gaussianEnsemble_Iic (hβ : β = 1 ∨ β
     Measure.map_apply (.iSup measurable_pi_apply) measurableSet_Iic]
   exact measure_mono fun y hy ↦ ciSup_le hy
 
-/-- **The left tail of the GOE and GUE largest eigenvalue at speed `N`.** For arrays `G n` with
-independent standard Gaussian coordinates and `x < 2`, the normalized logarithms
-`N⁻¹ log P(λ_max ≤ x)` of the largest eigenvalue of `gaussianEnsemble β N (G n)`, `N = n + 1`,
-tend to `-∞`. This is the lower-tail half of the largest-eigenvalue large deviation principle
-(Anderson–Guionnet–Zeitouni, Theorem 2.6.6), whose rate
-`TauCeti.Probability.gaussianLargestEigenvalueRate β` is `+∞` below `2`; it holds since these
-probabilities even decay at speed `N²`. As `gaussianEnsemble β` is the GUE for `β ≠ 1`, it holds
-for every `β`. -/
+/-- *The left tail of the GOE and GUE largest eigenvalue at speed $`N`.* For arrays $`G(n)` with
+independent standard Gaussian coordinates and $`x < 2`, the normalized logarithms
+$`N^{-1} \log P(\lambda_{\max} \le x)` of the largest eigenvalue of
+$`\operatorname{gaussianEnsemble}(\beta, N, G(n))`, $`N = n + 1`, tend to $`-\infty`. This is the
+lower-tail half of the largest-eigenvalue large deviation principle (Anderson–Guionnet–Zeitouni,
+Theorem 2.6.6), whose rate {forward}`TauCeti.Probability.gaussianLargestEigenvalueRate` β is
+$`+\infty` below $`2`; it holds since these probabilities even decay at speed $`N^2`. As
+{lean}`gaussianEnsemble β` is the GUE for $`\beta \ne 1`, it holds for every {lean}`β`. -/
 theorem tendsto_log_map_iSup_eigenvalues_gaussianEnsemble_Iic
     {G : ∀ n : ℕ, Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : ∀ n, HasLaw (G n) (Measure.pi fun _ ↦ gaussianReal 0 1) P) {x : ℝ} (hx : x < 2) :
@@ -227,14 +238,14 @@ theorem tendsto_log_map_iSup_eigenvalues_gaussianEnsemble_Iic
     (integrable_exp_neg_mul_sq_div_two (by rcases hβ with rfl | rfl <;> norm_num))
     (pos_apply_Ioi_of_isMinOn_logarithmicEnergy_sq_div_two hx)
 
-/-- **The right tail of the GOE and GUE largest eigenvalue: the one-particle bound**
-(Anderson–Guionnet–Zeitouni, proof of Theorem 2.6.6). For `β = 1` (GOE) and `β = 2` (GUE) and
-an array `G` with independent standard Gaussian coordinates, the largest eigenvalue of
-`gaussianEnsemble β (n + 1) G` is at least `x` with probability at most
-`(n + 1) ∫_x^∞ (Z' / Z) exp (-(β (n + 1) / 4) t²) E[∏ⱼ |t - √(n / (n + 1)) yⱼ|^β] dt`. Here `Z` is
-the partition function of the `(n + 1)`-particle Gaussian beta gas, `Z'` that of the `n`-particle
-gas with potential `((n + 1) / n) s² / 2`, and `E` the expectation under the `n`-particle Gaussian
-beta gas. -/
+/-- *The right tail of the GOE and GUE largest eigenvalue: the one-particle bound*
+(Anderson–Guionnet–Zeitouni, proof of Theorem 2.6.6). For $`\beta = 1` (GOE) and $`\beta = 2` (GUE)
+and an array {lean}`G` with independent standard Gaussian coordinates, the largest eigenvalue of
+{forward_lean}`gaussianEnsemble β (n + 1) G` is at least {lean}`x` with probability at most
+$`(n + 1) \int_x^\infty (Z' / Z) \exp(-(\beta (n + 1) / 4) t^2) E[\prod_j |t - \sqrt{n / (n + 1)}\, y_j|^\beta] \, dt`.
+Here $`Z` is the partition function of the $`(n + 1)`-particle Gaussian beta gas, $`Z'` that of the
+{lean}`n`-particle gas with potential $`((n + 1) / n) s^2 / 2`, and $`E` the expectation under the
+{lean}`n`-particle Gaussian beta gas. -/
 theorem map_iSup_eigenvalues_gaussianEnsemble_Ici_le_lintegral (hβ : β = 1 ∨ β = 2) {n : ℕ}
     {G : Ω → Fin (n + 1) × Fin (n + 1) → ℝ}
     (hG : HasLaw G (Measure.pi fun _ ↦ gaussianReal 0 1) P) (x : ℝ) :
@@ -254,9 +265,9 @@ theorem map_iSup_eigenvalues_gaussianEnsemble_Ici_le_lintegral (hβ : β = 1 ∨
   exact ⟨i, hi ▸ hy⟩
 
 open Real in
-/-- The normalized ratio of partition functions at `β = 2` in closed form:
-`log (Z'ₙ / Z_N) = N - log N - log s_N - log (4π) / 2` with `N = n + 1` and `s_N` the Stirling
-sequence `N! / (√(2N) (N / e)^N)`. -/
+/-- The normalized ratio of partition functions at $`\beta = 2` in closed form:
+$`\log (Z'_n / Z_N) = N - \log N - \log s_N - \log (4\pi) / 2` with $`N = n + 1` and $`s_N` the
+Stirling sequence $`N! / (\sqrt{2N} (N / e)^N)`. -/
 private theorem log_betaGasPartitionFunction_sq_div_two_div_two (n : ℕ) :
     log (betaGasPartitionFunction n 2 (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /
         betaGasPartitionFunction (n + 1) 2 (fun s ↦ s ^ 2 / 2)) =
@@ -300,11 +311,12 @@ private theorem log_betaGasPartitionFunction_sq_div_two_div_two (n : ℕ) :
   linear_combination hst
 
 open Real in
-/-- **The normalized ratio of partition functions at `β = 2`** (Anderson, Guionnet and Zeitouni,
-Lemma 2.6.7, at `β = 2`). For the partition function `Z_N` of the Gaussian beta gas of `N = n + 1`
-particles at `β = 2` and the partition function `Z'ₙ` of the `n`-particle gas with potential
-`((n + 1) / n) s² / 2`, `N⁻¹ log (Z'ₙ / Z_N) → 1 = β / 2`. Both are explicit
-(`TauCeti.Probability.hermiteBetaPartition_two`), and Stirling's formula evaluates the limit. -/
+/-- *The normalized ratio of partition functions at $`\beta = 2`* (Anderson, Guionnet and Zeitouni,
+Lemma 2.6.7, at $`\beta = 2`). For the partition function $`Z_N` of the Gaussian beta gas of
+$`N = n + 1` particles at $`\beta = 2` and the partition function $`Z'_n` of the $`n`-particle gas
+with potential $`((n + 1) / n) s^2 / 2`, $`N^{-1} \log (Z'_n / Z_N) \to 1 = \beta / 2`. Both are
+explicit ({name}`TauCeti.Probability.hermiteBetaPartition_two`), and Stirling's formula evaluates
+the limit. -/
 theorem tendsto_log_betaGasPartitionFunction_sq_div_two_div_two :
     Tendsto (fun n : ℕ ↦
       log (betaGasPartitionFunction n 2 (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /

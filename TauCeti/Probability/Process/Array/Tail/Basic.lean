@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Independence.DisjointBlocks
 
+set_option doc.verso true
+
 /-!
 # Corner tails of array processes
 
@@ -30,15 +32,17 @@ namespace Probability
 variable {Ω α : Type*} [MeasurableSpace α]
   {X : ℕ × ℕ → Ω → α}
 
-/-- The **tail family** of an array at time `n`: the events readable from the entries `X (i, j)`
-with `n ≤ i` and `n ≤ j`. It is the array analogue of the future σ-algebra `tailFamily` of a
-process, cutting both index axes at once. -/
+/-- The *tail family* of an array at time {lean}`n`: the events readable from the entries $`X(i, j)`
+with $`n \le i` and $`n \le j`. It is the array analogue of the future σ-algebra
+{name (scope := "TauCeti.Probability.Process.Tail.Basic")}`tailFamily` of a process, cutting both
+index axes at once. -/
 @[implicit_reducible]
 def arrayTailFamily (X : ℕ × ℕ → Ω → α) (n : ℕ) : MeasurableSpace Ω :=
   blockSigma X (Set.Ici n ×ˢ Set.Ici n)
 
-/-- The **tail σ-algebra of an array**: the events readable from the entries with both indices
-arbitrarily large. It is the array analogue of `tailProcess`. -/
+/-- The *tail σ-algebra of an array*: the events readable from the entries with both indices
+arbitrarily large. It is the array analogue of
+{name (scope := "TauCeti.Probability.Process.Tail.Basic")}`tailProcess`. -/
 @[implicit_reducible]
 def arrayTail (X : ℕ × ℕ → Ω → α) : MeasurableSpace Ω :=
   ⨅ n, arrayTailFamily X n
@@ -55,13 +59,14 @@ theorem arrayTail_eq_iInf_arrayTailFamily (X : ℕ × ℕ → Ω → α) :
     arrayTail X = ⨅ n, arrayTailFamily X n :=
   (rfl)
 
-/-- An entry with both indices at least `n` is measurable for the array tail family at `n`. -/
+/-- An entry with both indices at least {lean}`n` is measurable for the array tail family at
+{lean}`n`. -/
 theorem measurable_arrayTailFamily_of_le {n i j : ℕ} (hi : n ≤ i) (hj : n ≤ j) :
     Measurable[arrayTailFamily X n] (X (i, j)) := by
   rw [arrayTailFamily_eq_blockSigma]
   exact measurable_blockSigma_of_mem ⟨hi, hj⟩
 
-/-- Universal property of the array tail family at `n`. -/
+/-- Universal property of the array tail family at {lean}`n`. -/
 theorem arrayTailFamily_le_iff {n : ℕ} {m : MeasurableSpace Ω} :
     arrayTailFamily X n ≤ m ↔
       ∀ i j, n ≤ i → n ≤ j → Measurable[m] (X (i, j)) := by
@@ -77,7 +82,7 @@ theorem arrayTailFamily_antitone (X : ℕ × ℕ → Ω → α) : Antitone (arra
   exact blockSigma_mono
     (Set.prod_mono (Set.Ici_subset_Ici.mpr hnm) (Set.Ici_subset_Ici.mpr hnm))
 
-/-- The finite corners above `n` exhaust the array tail family at `n`. -/
+/-- The finite corners above {lean}`n` exhaust the array tail family at {lean}`n`. -/
 theorem arrayTailFamily_eq_iSup_Icc (X : ℕ × ℕ → Ω → α) (n : ℕ) :
     arrayTailFamily X n =
       ⨆ k, blockSigma X (Set.Icc n (n + k) ×ˢ Set.Icc n (n + k)) := by

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Process.StochasticInterval
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Order.MonotoneConvergence
 
+set_option doc.verso true
+
 /-!
 # Pointwise announcing sequences
 
@@ -18,14 +20,15 @@ convergence to infinity; these are not almost-sure announcing sequences. No prob
 completion, or right continuity of the filtration is assumed.
 
 Announced times are stopping times. Deterministic times, including zero and infinity, are
-predictable. Finite minima, finite maxima, countable suprema and pasting along `ℱ 0`-measurable
-events preserve predictability. Announcing sequences also make the closed stochastic ray
-`{(t, ω) | τ ω ≤ t}` predictable; this ray contains `(0, ω)` whenever `τ ω = 0`.
-These operations are elementary input to predictable-section constructions.
+predictable. Finite minima, finite maxima, countable suprema and pasting along
+$`\mathcal{F} 0`-measurable events preserve predictability. Announcing sequences also make the
+closed stochastic ray $`\{(t, \omega) \mid \tau \omega \le t\}` predictable; this ray contains
+$`(0, \omega)` whenever $`\tau \omega = 0`. These operations are elementary input to
+predictable-section constructions.
 
 ## References
 
-* S. Theodorakopoulos, *New proofs to measurable, predictable and optional section theorems*,
+* S. Theodorakopoulos, _New proofs to measurable, predictable and optional section theorems_,
   arXiv:2310.13086v2, §4.
 -/
 
@@ -119,7 +122,7 @@ theorem max (hσ : IsAnnouncingSequence ℱ σ τ) (hρ : IsAnnouncingSequence �
       · exact (hρ.lt n ω hη).trans_le (le_max_right _ _)
       · exact (hρ.le n ω).trans_lt ((not_lt.mp hη).trans_lt h)
 
-/-- The finite diagonal maxima announce the supremum of an `ℕ`-indexed family of times,
+/-- The finite diagonal maxima announce the supremum of an $`\mathbb{N}`-indexed family of times,
 even when some or all of the announced times are infinite. -/
 theorem iSup {θ : ℕ → Ω → WithTop ℝ≥0} {a : ℕ → ℕ → Ω → WithTop ℝ≥0}
     (ha : ∀ i, IsAnnouncingSequence ℱ (a i) (θ i)) :
@@ -158,7 +161,8 @@ theorem iSup {θ : ℕ → Ω → WithTop ℝ≥0} {a : ℕ → ℕ → Ω → W
     · exact ((ha i).le n ω).trans_lt
         (lt_of_le_of_lt (not_lt.mp hi) hpos)
 
-/-- The deterministic times approaching `t` from below announce the finite constant time `t`. -/
+/-- The deterministic times approaching {lean}`t` from below announce the finite constant time
+{lean}`t`. -/
 theorem _root_.NNReal.isAnnouncingSequence_const (t : ℝ≥0) :
     IsAnnouncingSequence ℱ (fun n _ ↦ (t - 1 / (n + 1 : ℝ≥0) : ℝ≥0))
       (fun _ ↦ (t : WithTop ℝ≥0)) := by
@@ -303,7 +307,7 @@ variable {Ω : Type*} {m : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 m}
   {τ : Ω → WithTop ℝ≥0}
 
 /-- The closed stochastic ray of a pointwise predictable time is predictable, including
-`(0, ω)` whenever `τ ω = 0`. No completeness assumption is used. -/
+$`(0, \omega)` whenever $`\tau \omega = 0`. No completeness assumption is used. -/
 theorem measurableSet_predictable_le (hτ : IsPredictableTime ℱ τ) :
     MeasurableSet[ℱ.predictable] {p : ℝ≥0 × Ω | τ p.2 ≤ p.1} := by
   obtain ⟨σ, hσ⟩ := hτ

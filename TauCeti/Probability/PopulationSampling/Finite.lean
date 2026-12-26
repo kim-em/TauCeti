@@ -9,29 +9,35 @@ public import TauCeti.Probability.PopulationSampling.Basic
 public import TauCeti.Probability.Process.EmpiricalMeasure
 public import TauCeti.Probability.UniformSampling
 public import Mathlib.MeasureTheory.Measure.FiniteMeasurePi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling finite populations with and without replacement
 
-For a random finite population `x : κ → α` with law `ρ`, both sampling laws use
-`samplePopulation`: draw an independent selection `k : ι → κ` and return `x ∘ k`.
-`sampleWithoutReplacement` uses the uniform law on injective selections;
-`sampleWithReplacement` uses independent uniform indices, equivalently the uniform law on all
-selections. Neither construction assumes symmetry of the population law.
+For a random finite population $`x : \kappa \to \alpha` with law $`\rho`, both sampling laws use
+{forward}`TauCeti.Probability.samplePopulation`: draw an independent selection
+$`k : \iota \to \kappa` and return $`x \circ k`.
+{forward (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement` uses the
+uniform law on injective selections;
+{forward (full := TauCeti.Probability.sampleWithReplacement)}`sampleWithReplacement` uses
+independent uniform indices, equivalently the uniform law on all selections. Neither construction
+assumes symmetry of the population law.
 
-For a nonempty population index, sampling with replacement is the mixture over `ρ` of the finite
-product laws of the empirical measures `empiricalMeasureOfFintype x`. The collision bound gives the
-two eventwise comparisons between sampling with and without replacement, with error equal to
-the uniform-measure mass of colliding index selections, and hence at most `choose |ι| 2 / |κ|`.
-This mass is a collision probability when the selection space is nonempty.
-These comparisons apply to arbitrary probability population laws and feed
-quantitative approximation results for finite exchangeable processes.
+For a nonempty population index, sampling with replacement is the mixture over $`\rho` of the finite
+product laws of the empirical measures $`\operatorname{empiricalMeasureOfFintype}(x)`. The collision
+bound gives the two eventwise comparisons between sampling with and without replacement, with error
+equal to the uniform-measure mass of colliding index selections, and hence at most
+$`\operatorname{choose}(|\iota|, 2) / |\kappa|`. This mass is a collision probability when the
+selection space is nonempty. These comparisons apply to arbitrary probability population laws and
+feed quantitative approximation results for finite exchangeable processes.
 
-If no injective selection exists, sampling without replacement is the zero measure. Sampling
-with replacement is also zero when the population index is empty and the sample index is not.
-Probability preservation is therefore stated with an embedding into the population index for
-sampling without replacement, and with a nonempty selection space `ι → κ` for sampling with
-replacement, including when both index types are empty.
+If no injective selection exists, sampling without replacement is the zero measure. Sampling with
+replacement is also zero when the population index is empty and the sample index is not. Probability
+preservation is therefore stated with an embedding into the population index for sampling without
+replacement, and with a nonempty selection space $`\iota \to \kappa` for sampling with replacement,
+including when both index types are empty.
 
 Measurable observations of population values commute with both sampling laws. For deterministic
 populations, this expresses sampling a population that factors through another as a pushforward
@@ -39,34 +45,44 @@ of the latter's sampling law, without separation assumptions on the value space.
 
 ## Main declarations
 
-* `sampleWithoutReplacement`, `sampleWithReplacement`: the two finite sampling laws;
-* `sampleWithoutReplacement_dirac_apply`, `sampleWithoutReplacement_dirac_apply_singleton`,
-  `sampleWithReplacement_dirac_apply`, `sampleWithReplacement_dirac_apply_singleton`:
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement)}`sampleWithReplacement`: the two
+  finite sampling laws;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_apply)}`sampleWithoutReplacement_dirac_apply`,
+  {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_apply_singleton)}`sampleWithoutReplacement_dirac_apply_singleton`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_dirac_apply)}`sampleWithReplacement_dirac_apply`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_dirac_apply_singleton)}`sampleWithReplacement_dirac_apply_singleton`:
   event and singleton masses of sampled words as selection counts;
-* `sampleWithoutReplacement_map`, `sampleWithReplacement_map`: measurable observations commute
-  with sampling;
-* `sampleWithoutReplacement_dirac_comp`, `sampleWithReplacement_dirac_comp`: their
-  deterministic-population composition forms;
-* `sampleWithoutReplacement_dirac_const`, `sampleWithReplacement_dirac_const`: a constant
-  population is sampled as its constant word;
-* `pi_empiricalMeasureOfFintype_eq_map_uniformOn`: independent empirical draws as uniform
-  selections;
-* `sampleWithReplacement_eq_bind_pi_empiricalMeasureOfFintype`: the empirical-product mixture;
-* `sampleWithoutReplacement_le_sampleWithReplacement_add`,
-  `sampleWithReplacement_le_sampleWithoutReplacement_add`: the eventwise collision bounds;
-* `sampleWithoutReplacement_le_sampleWithReplacement_add_collision`,
-  `sampleWithReplacement_le_sampleWithoutReplacement_add_collision`,
-  `sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision`,
-  `sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision`: the stronger bounds
-  retaining the exact index-collision event and its falling-factorial formula;
-* `sampleWithoutReplacement_eq_zero_of_isEmpty`, `sampleWithoutReplacement_eq_zero_of_card_lt`,
-  `sampleWithReplacement_eq_zero_of_isEmpty`,
-  `sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton`: the infeasible and
-  subsingleton-sample regimes.
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_map)}`sampleWithoutReplacement_map`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_map)}`sampleWithReplacement_map`:
+  measurable observations commute with sampling;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_comp)}`sampleWithoutReplacement_dirac_comp`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_dirac_comp)}`sampleWithReplacement_dirac_comp`:
+  their deterministic-population composition forms;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_dirac_const)}`sampleWithoutReplacement_dirac_const`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_dirac_const)}`sampleWithReplacement_dirac_const`:
+  a constant population is sampled as its constant word;
+* {forward (full := TauCeti.Probability.pi_empiricalMeasureOfFintype_eq_map_uniformOn)}`pi_empiricalMeasureOfFintype_eq_map_uniformOn`:
+  independent empirical draws as uniform selections;
+* {forward (full := TauCeti.Probability.sampleWithReplacement_eq_bind_pi_empiricalMeasureOfFintype)}`sampleWithReplacement_eq_bind_pi_empiricalMeasureOfFintype`:
+  the empirical-product mixture;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_add)}`sampleWithoutReplacement_le_sampleWithReplacement_add`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_le_sampleWithoutReplacement_add)}`sampleWithReplacement_le_sampleWithoutReplacement_add`:
+  the eventwise collision bounds;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_add_collision)}`sampleWithoutReplacement_le_sampleWithReplacement_add_collision`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_le_sampleWithoutReplacement_add_collision)}`sampleWithReplacement_le_sampleWithoutReplacement_add_collision`,
+  {forward (full := TauCeti.Probability.sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision)}`sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision)}`sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision`:
+  the stronger bounds retaining the exact index-collision event and its falling-factorial formula;
+* {forward (full := TauCeti.Probability.sampleWithoutReplacement_eq_zero_of_isEmpty)}`sampleWithoutReplacement_eq_zero_of_isEmpty`,
+  {forward (full := TauCeti.Probability.sampleWithoutReplacement_eq_zero_of_card_lt)}`sampleWithoutReplacement_eq_zero_of_card_lt`,
+  {forward (full := TauCeti.Probability.sampleWithReplacement_eq_zero_of_isEmpty)}`sampleWithReplacement_eq_zero_of_isEmpty`,
+  {forward (full := TauCeti.Probability.sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton)}`sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton`:
+  the infeasible and subsingleton-sample regimes.
 
 ## References
 
-* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, *Annals of Probability* 8
+* P. Diaconis and D. Freedman, “Finite exchangeable sequences”, _Annals of Probability_ 8
   (1980), 745–764.
 -/
 
@@ -85,21 +101,22 @@ variable {α β : Type*} [MeasurableSpace α] [MeasurableSpace β]
 
 /-- The law obtained by sampling a random finite population without replacement.
 
-First draw a population `x : κ → α` with law `ρ`; independently and uniformly draw an injective
-selection `k : ι → κ`; then return the sample `i ↦ x (k i)`. This is `samplePopulation` along the
-uniform law on injective index maps. If no injective selection exists, Mathlib's `uniformOn`
-convention makes this the zero measure.
+First draw a population $`x : \kappa \to \alpha` with law {lean}`ρ`; independently and uniformly
+draw an injective selection $`k : \iota \to \kappa`; then return the sample $`i \mapsto x(k(i))`.
+This is {name}`samplePopulation` along the uniform law on injective index maps. If no injective
+selection exists, Mathlib's {name}`uniformOn` convention makes this the zero measure.
 
 Deterministic evaluation, probability-mass preservation, subsingleton-sample agreement, and
-collision bounds below take `[Finite κ] [MeasurableSingletonClass κ]` (with `[Countable κ]`
-sufficing for measurable observations), whereas finite-measure preservation and
-infeasible-selection vanishing (`sampleWithoutReplacement_eq_zero_of_isEmpty`) require neither
-(and `sampleWithoutReplacement_eq_zero_of_card_lt` needs only `[Fintype κ]`). -/
+collision bounds below take {lean}`[Finite κ]` {lean}`[MeasurableSingletonClass κ]` (with
+{lean}`[Countable κ]` sufficing for measurable observations), whereas finite-measure preservation
+and infeasible-selection vanishing ({forward}`sampleWithoutReplacement_eq_zero_of_isEmpty`) require
+neither (and {forward}`sampleWithoutReplacement_eq_zero_of_card_lt` needs only {lean}`[Fintype κ]`).
+-/
 def sampleWithoutReplacement {ι κ : Type*} [MeasurableSpace κ] (ρ : Measure (κ → α)) :
     Measure (ι → α) :=
   samplePopulation (uniformOn {k : ι → κ | Function.Injective k}) ρ
 
-/-- Sampling without replacement is `samplePopulation` along uniform injective selections. -/
+/-- Sampling without replacement is {name}`samplePopulation` along uniform injective selections. -/
 theorem sampleWithoutReplacement_def {ι κ : Type*} [MeasurableSpace κ] (ρ : Measure (κ → α)) :
     sampleWithoutReplacement (ι := ι) ρ =
       samplePopulation (uniformOn {k : ι → κ | Function.Injective k}) ρ :=
@@ -112,7 +129,8 @@ instance isFiniteMeasure_sampleWithoutReplacement {ι κ : Type*} [MeasurableSpa
   rw [sampleWithoutReplacement_def]
   infer_instance
 
-/-- When no embedding `ι ↪ κ` exists, sampling without replacement is the zero measure. -/
+/-- When no embedding $`\iota \hookrightarrow \kappa` exists, sampling without replacement is the
+zero measure. -/
 @[simp high]
 theorem sampleWithoutReplacement_eq_zero_of_isEmpty {ι κ : Type*} [MeasurableSpace κ]
     [IsEmpty (ι ↪ κ)] (ρ : Measure (κ → α)) :
@@ -136,9 +154,11 @@ theorem sampleWithoutReplacement_dirac {ι κ : Type*} [Finite κ] [MeasurableSp
       (uniformOn {k : ι → κ | Function.Injective k}).map (fun k i => x (k i)) := by
   rw [sampleWithoutReplacement_def, samplePopulation_dirac]
 
-/-- Under without-replacement sampling from a deterministic finite population `x : κ → α`, the
-mass of a measurable event `A` is the number of embeddings `f : ι ↪ κ` with `x ∘ f ∈ A` divided
-by `|κ|.descFactorial |ι|`. When `|κ| < |ι|`, both sides are zero (`0 / 0 = 0` in `ℝ≥0∞`). -/
+/-- Under without-replacement sampling from a deterministic finite population
+$`x : \kappa \to \alpha`, the mass of a measurable event {lean}`A` is the number of embeddings
+$`f : \iota \hookrightarrow \kappa` with $`x \circ f \in A` divided by
+{lean}`(Fintype.card κ).descFactorial (Fintype.card ι)`. When $`|\kappa| < |\iota|`, both sides are
+zero ($`0 / 0 = 0` in $`\mathbb{R}\ge0\infty`). -/
 theorem sampleWithoutReplacement_dirac_apply {ι κ : Type*} [Fintype ι] [Fintype κ]
     [MeasurableSpace κ] [MeasurableSingletonClass κ] (x : κ → α) {A : Set (ι → α)}
     (hA : MeasurableSet A) :
@@ -161,9 +181,11 @@ theorem sampleWithoutReplacement_dirac_apply {ι κ : Type*} [Fintype ι] [Finty
   simp [← Finset.filter_and, ← Fintype.card_subtype,
     Fintype.card_congr (Equiv.subtypeInjectiveEquivEmbedding ι κ)]
 
-/-- Under without-replacement sampling from a deterministic finite population `x : κ → α`, the
-mass of a word `y : ι → α` is the number of embeddings `f : ι ↪ κ` with `x ∘ f = y` divided by
-`|κ|.descFactorial |ι|`. When `|κ| < |ι|`, both sides are zero (`0 / 0 = 0` in `ℝ≥0∞`). -/
+/-- Under without-replacement sampling from a deterministic finite population
+$`x : \kappa \to \alpha`, the mass of a word $`y : \iota \to \alpha` is the number of embeddings
+$`f : \iota \hookrightarrow \kappa` with $`x \circ f = y` divided by
+{lean}`(Fintype.card κ).descFactorial (Fintype.card ι)`. When $`|\kappa| < |\iota|`, both sides are
+zero ($`0 / 0 = 0` in $`\mathbb{R}\ge0\infty`). -/
 theorem sampleWithoutReplacement_dirac_apply_singleton {ι κ : Type*} [Fintype ι] [Fintype κ]
     [MeasurableSpace κ] [MeasurableSingletonClass κ] [MeasurableSingletonClass α]
     (x : κ → α) (y : ι → α) :
@@ -241,22 +263,24 @@ variable {ι κ : Type*} [MeasurableSpace κ]
 
 /-- Sampling with replacement from a random finite population.
 
-First draw a population `x : κ → α` with law `ρ`; independently draw the indices `k i : κ`,
-`i : ι`, independently and uniformly; then return the sample `i ↦ x (k i)`. This is
-`samplePopulation` along the `ι`-fold product of the uniform law on `κ`, which is the uniform law
-on all index maps (`sampleWithReplacement_eq_samplePopulation_uniformOn`): the same construction
-as `sampleWithoutReplacement` without the injectivity constraint. If `κ` is empty but `ι` is not,
-no index map exists, and Mathlib's `uniformOn` convention makes this the zero measure.
+First draw a population $`x : \kappa \to \alpha` with law {lean}`ρ`; independently draw the indices
+$`k i : \kappa`, $`i : \iota`, independently and uniformly; then return the sample
+$`i \mapsto x(k(i))`. This is {name}`samplePopulation` along the {lean}`ι`-fold product of the
+uniform law on {lean}`κ`, which is the uniform law on all index maps
+({forward}`sampleWithReplacement_eq_samplePopulation_uniformOn`): the same construction as
+{name}`sampleWithoutReplacement` without the injectivity constraint. If {lean}`κ` is empty but
+{lean}`ι` is not, no index map exists, and Mathlib's {name}`uniformOn` convention makes this the
+zero measure.
 
-The sample index is finite because the selection law is a finite product. Deterministic
-evaluation, subsingleton-sample agreement, the empirical-product mixture, probability-mass
-preservation, and collision bounds below take `[Finite κ] [MeasurableSingletonClass κ]` (with
-`[Countable κ]` sufficing for measurable observations), whereas finite-measure preservation and
-infeasible-selection vanishing require neither. -/
+The sample index is finite because the selection law is a finite product. Deterministic evaluation,
+subsingleton-sample agreement, the empirical-product mixture, probability-mass preservation, and
+collision bounds below take {lean}`[Finite κ]` {lean}`[MeasurableSingletonClass κ]` (with
+{lean}`[Countable κ]` sufficing for measurable observations), whereas finite-measure preservation
+and infeasible-selection vanishing require neither. -/
 def sampleWithReplacement [Fintype ι] (ρ : Measure (κ → α)) : Measure (ι → α) :=
   samplePopulation (Measure.pi fun _ : ι => uniformOn (Set.univ : Set κ)) ρ
 
-/-- Sampling with replacement is `samplePopulation` along independent uniform indices. -/
+/-- Sampling with replacement is {name}`samplePopulation` along independent uniform indices. -/
 theorem sampleWithReplacement_def [Fintype ι] (ρ : Measure (κ → α)) :
     sampleWithReplacement (ι := ι) ρ =
       samplePopulation (Measure.pi fun _ : ι => uniformOn (Set.univ : Set κ)) ρ :=
@@ -268,8 +292,8 @@ instance isFiniteMeasure_sampleWithReplacement [Fintype ι] (ρ : Measure (κ �
   rw [sampleWithReplacement_def]
   infer_instance
 
-/-- When no selection `ι → κ` exists (i.e. `ι` is nonempty and `κ` is empty), sampling with
-replacement is the zero measure. -/
+/-- When no selection $`\iota \to \kappa` exists (i.e. {lean}`ι` is nonempty and {lean}`κ` is
+empty), sampling with replacement is the zero measure. -/
 @[simp high]
 theorem sampleWithReplacement_eq_zero_of_isEmpty [Fintype ι] [IsEmpty (ι → κ)]
     (ρ : Measure (κ → α)) :
@@ -279,14 +303,15 @@ theorem sampleWithReplacement_eq_zero_of_isEmpty [Fintype ι] [IsEmpty (ι → �
 
 variable [MeasurableSingletonClass κ]
 
-/-- Sampling with replacement is `samplePopulation` along the uniform law on all index maps. -/
+/-- Sampling with replacement is {name}`samplePopulation` along the uniform law on all index maps.
+-/
 theorem sampleWithReplacement_eq_samplePopulation_uniformOn [Fintype ι] [Finite κ]
     (ρ : Measure (κ → α)) :
     sampleWithReplacement (ι := ι) ρ = samplePopulation (uniformOn (Set.univ : Set (ι → κ))) ρ := by
   rw [sampleWithReplacement_def, ← uniformOn_pi, Set.pi_univ]
 
-/-- On a subsingleton sample index (samples of size `0` or `1`), sampling without replacement and
-sampling with replacement have the exact same law for every population law `ρ`. -/
+/-- On a subsingleton sample index (samples of size $`0` or $`1`), sampling without replacement and
+sampling with replacement have the exact same law for every population law {lean}`ρ`. -/
 @[simp]
 theorem sampleWithoutReplacement_eq_sampleWithReplacement_of_subsingleton [Fintype ι]
     [Subsingleton ι] [Finite κ] (ρ : Measure (κ → α)) :
@@ -302,9 +327,10 @@ theorem sampleWithReplacement_dirac [Fintype ι] [Finite κ] (x : κ → α) :
       (uniformOn (Set.univ : Set (ι → κ))).map (fun k i => x (k i)) := by
   rw [sampleWithReplacement_eq_samplePopulation_uniformOn, samplePopulation_dirac]
 
-/-- Under with-replacement sampling from a deterministic finite population `x : κ → α`, the
-mass of a measurable event `A` is the number of index maps `f : ι → κ` with `x ∘ f ∈ A` divided
-by `|κ| ^ |ι|`. When `ι → κ` is empty, both sides are zero (`0 / 0 = 0` in `ℝ≥0∞`). -/
+/-- Under with-replacement sampling from a deterministic finite population $`x : \kappa \to \alpha`,
+the mass of a measurable event {lean}`A` is the number of index maps $`f : \iota \to \kappa` with
+$`x \circ f \in A` divided by $`|\kappa|^{|\iota|}`. When $`\iota \to \kappa` is empty, both sides
+are zero ($`0 / 0 = 0` in $`\mathbb{R}\ge0\infty`). -/
 theorem sampleWithReplacement_dirac_apply [Fintype ι] [Fintype κ] (x : κ → α)
     {A : Set (ι → α)} (hA : MeasurableSet A) :
     sampleWithReplacement (ι := ι) (Measure.dirac x) A =
@@ -316,9 +342,10 @@ theorem sampleWithReplacement_dirac_apply [Fintype ι] [Fintype κ] (x : κ → 
   simp [Measure.map_apply (measurable_readPopulation x) hA, hpre, uniformOn_univ,
     Measure.count_apply_finite _ (Set.toFinite _), ← Fintype.card_subtype]
 
-/-- Under with-replacement sampling from a deterministic finite population `x : κ → α`, the
-mass of a word `y : ι → α` is the number of index maps `f : ι → κ` with `x ∘ f = y` divided by
-`|κ| ^ |ι|`. When `ι → κ` is empty, both sides are zero (`0 / 0 = 0` in `ℝ≥0∞`). -/
+/-- Under with-replacement sampling from a deterministic finite population $`x : \kappa \to \alpha`,
+the mass of a word $`y : \iota \to \alpha` is the number of index maps $`f : \iota \to \kappa` with
+$`x \circ f = y` divided by $`|\kappa|^{|\iota|}`. When $`\iota \to \kappa` is empty, both sides are
+zero ($`0 / 0 = 0` in $`\mathbb{R}\ge0\infty`). -/
 theorem sampleWithReplacement_dirac_apply_singleton [Fintype ι] [Fintype κ]
     [MeasurableSingletonClass α] (x : κ → α) (y : ι → α) :
     sampleWithReplacement (ι := ι) (Measure.dirac x) {y} =
@@ -404,10 +431,11 @@ theorem sampleWithReplacement_le_sampleWithoutReplacement_add_collision [Finite 
             exact uniformOn_univ_le_injective_add _) A
     _ = samplePopulation (uniformOn {k : ι → κ | Function.Injective k}) ρ A + c := by simp
 
-/-- **Exact-collision finite sampling bound, without replacement to with replacement.** For every
+/-- *Exact-collision finite sampling bound, without replacement to with replacement.* For every
 event, sampling without replacement from a random finite population exceeds sampling with
-replacement by at most `1 - (|κ|)_|ι| / |κ| ^ |ι|`. No nonemptiness assumption on `ι → κ` is
-needed: when `ι → κ` is empty both sampling laws are zero and the error term is `1`. -/
+replacement by at most $`1 - (|\kappa|)_{|\iota|} / |\kappa|^{|\iota|}`. No nonemptiness assumption
+on $`\iota \to \kappa` is needed: when $`\iota \to \kappa` is empty both sampling laws are zero and
+the error term is $`1`. -/
 theorem sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision
     {ρ : Measure (κ → α)} [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     sampleWithoutReplacement ρ A ≤ sampleWithReplacement ρ A +
@@ -416,9 +444,9 @@ theorem sampleWithoutReplacement_le_sampleWithReplacement_add_exact_collision
   (sampleWithoutReplacement_le_sampleWithReplacement_add_collision A).trans
     (add_le_add le_rfl uniformOn_not_injective_le_one_sub_descFactorial_div_pow)
 
-/-- **Exact-collision finite sampling bound, with replacement to without replacement.** For every
+/-- *Exact-collision finite sampling bound, with replacement to without replacement.* For every
 event, sampling with replacement from a random finite population exceeds sampling without
-replacement by at most `1 - (|κ|)_|ι| / |κ| ^ |ι|`. -/
+replacement by at most $`1 - (|\kappa|)_{|\iota|} / |\kappa|^{|\iota|}`. -/
 theorem sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision
     {ρ : Measure (κ → α)} [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     sampleWithReplacement ρ A ≤ sampleWithoutReplacement ρ A +
@@ -427,9 +455,9 @@ theorem sampleWithReplacement_le_sampleWithoutReplacement_add_exact_collision
   (sampleWithReplacement_le_sampleWithoutReplacement_add_collision A).trans
     (add_le_add le_rfl uniformOn_not_injective_le_one_sub_descFactorial_div_pow)
 
-/-- **Finite sampling bound, without replacement to with replacement.** For every event,
+/-- *Finite sampling bound, without replacement to with replacement.* For every event,
 sampling without replacement from a random finite population has mass at most its
-with-replacement mass plus the collision bound `choose |ι| 2 / |κ|`. -/
+with-replacement mass plus the collision bound $`\operatorname{choose}(|\iota|, 2) / |\kappa|`. -/
 theorem sampleWithoutReplacement_le_sampleWithReplacement_add
     {ρ : Measure (κ → α)} [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     sampleWithoutReplacement ρ A ≤ sampleWithReplacement ρ A +
@@ -437,9 +465,9 @@ theorem sampleWithoutReplacement_le_sampleWithReplacement_add
   (sampleWithoutReplacement_le_sampleWithReplacement_add_collision A).trans
     (add_le_add le_rfl uniformOn_not_injective_le)
 
-/-- **Finite sampling bound, with replacement to without replacement.** For every event,
-sampling with replacement from a random finite population has mass at most its
-without-replacement mass plus the collision bound `choose |ι| 2 / |κ|`. -/
+/-- *Finite sampling bound, with replacement to without replacement.* For every event, sampling with
+replacement from a random finite population has mass at most its without-replacement mass plus the
+collision bound $`\operatorname{choose}(|\iota|, 2) / |\kappa|`. -/
 theorem sampleWithReplacement_le_sampleWithoutReplacement_add
     {ρ : Measure (κ → α)} [IsProbabilityMeasure ρ] (A : Set (ι → α)) :
     sampleWithReplacement ρ A ≤ sampleWithoutReplacement ρ A +

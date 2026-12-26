@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Basic.NNReal.Interval
 public import TauCeti.Probability.Renewal.Equation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Darboux bounds for renewal convolutions
@@ -24,13 +27,13 @@ The cutoff itself is excluded; it can be included in a separate tail estimate.
 Partitions may have repeated endpoints, and the empty partition is allowed.
 
 This is the step-function comparison used in renewal theory; see W. Feller,
-*An Introduction to Probability Theory and Its Applications*, volume II,
+_An Introduction to Probability Theory and Its Applications_, volume II,
 second edition, Chapter XI. The results apply to any measure finite on the
 observation interval, not only to renewal measures.
 
-For the renewal measure `U` of an increment law not concentrated at zero,
-`MeasureTheory.Measure.renewalConv_indicator_Iio_one_renewalMeasure` evaluates the window
-forcing `1_{[0, c)}` at a time `t ≥ c` as the renewal-function increment `m(t) - m(t - c)`.
+For the renewal measure $`U` of an increment law not concentrated at zero,
+{forward}`MeasureTheory.Measure.renewalConv_indicator_Iio_one_renewalMeasure` evaluates the window
+forcing $`1_{[0, c)}` at a time $`t \ge c` as the renewal-function increment $`m(t) - m(t - c)`.
 -/
 
 public section
@@ -168,8 +171,8 @@ open TauCeti.Probability
 
 variable (F : Measure ℝ≥0) [IsProbabilityMeasure F]
 
-/-- The convolution of the window forcing `1_{[0, c)}` with the renewal measure at a time
-`t ≥ c` is the increment `m(t) - m(t - c)` of the renewal function, for every increment law not
+/-- The convolution of the window forcing $`1_{[0, c)}` with the renewal measure at a time
+$`t \ge c` is the increment $`m(t) - m(t - c)` of the renewal function, for every increment law not
 concentrated at zero. -/
 theorem renewalConv_indicator_Iio_one_renewalMeasure (hF : F {0} < 1) {c t : ℝ≥0}
     (hct : c ≤ t) :

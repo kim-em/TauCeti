@@ -13,22 +13,26 @@ import Mathlib.Tactic.Linarith
 import Mathlib.Tactic.Positivity
 import Mathlib.Tactic.Ring
 import TauCeti.Geometry.Convex.ConvexSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hardy–Weinberg law
 
-We use `Convexity.StdSimplex` to represent genotype frequencies at a single diploid locus.
-The `GenotypeDistribution.randomMating` map averages Mendelian crosses over two independently
-sampled parental genotypes. The theorem `GenotypeDistribution.weights_randomMating_apply`
-identifies the resulting weights as the Hardy–Weinberg proportions.
-Random mating preserves the frequency of A.
-Consequently, a second mating generation leaves the resulting distribution unchanged.
+We use {name}`Convexity.StdSimplex` to represent genotype frequencies at a single diploid locus. The
+{forward (full := TauCeti.GenotypeDistribution.randomMating)}`GenotypeDistribution.randomMating` map
+averages Mendelian crosses over two independently sampled parental genotypes. The theorem
+{forward (full := TauCeti.GenotypeDistribution.weights_randomMating_apply)}`GenotypeDistribution.weights_randomMating_apply`
+identifies the resulting weights as the Hardy–Weinberg proportions. Random mating preserves the
+frequency of A. Consequently, a second mating generation leaves the resulting distribution
+unchanged.
 -/
 
 namespace TauCeti
 
 /-- Genotype frequencies at one locus with two alleles A and a. The index counts copies of A:
-`0` is aa, `1` is Aa, and `2` is AA. -/
+$`0` is aa, $`1` is Aa, and $`2` is AA. -/
 public abbrev GenotypeDistribution := Convexity.StdSimplex ℝ (Fin 3)
 
 namespace GenotypeDistribution

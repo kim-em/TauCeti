@@ -10,71 +10,95 @@ import Mathlib.Analysis.Matrix.Hermitian
 import TauCeti.Analysis.Complex.Sqrt
 import TauCeti.Analysis.Matrix.DotProduct
 import TauCeti.Data.Matrix.DotProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Covariance identities for the coordinate directions of the Gaussian ensembles
 
-The Gaussian ensemble `gaussianEnsemble β n g` is real-linear in the array `g`, so it is the
-combination `∑ ab, g ab • E ab` of the coordinate directions `E ab = gaussianEnsemble β n
-(Pi.single ab 1)` (`gaussianEnsemble_eq_sum_smul_single` in `GaussianEnsemble/Basic.lean`).
-With independent standard Gaussian coordinates, or with independent standard Brownian coordinates
-as in matrix Brownian motion `H(t) = H₀ + ∑ ab, B ab t • E ab`, every covariance and every
-quadratic covariation of linear functionals of the matrix is therefore a sum over `ab` of products
-of the values of these functionals on the directions `E ab`. This file evaluates those sums.
+The Gaussian ensemble {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β n g` is
+real-linear in the array $`g`, so it is the combination $`\sum_{ab} g(ab) \cdot E_{ab}` of the
+coordinate directions $`E_{ab}`, the value of {name}`TauCeti.Probability.gaussianEnsemble` at
+$`\beta`, $`n` and {name}`Pi.single` $`(ab, 1)`
+({name (full := TauCeti.Probability.gaussianEnsemble_eq_sum_smul_single)}`gaussianEnsemble_eq_sum_smul_single`
+in {module}`TauCeti.Probability.RandomMatrices.GaussianEnsemble.Basic`). With independent standard
+Gaussian coordinates, or with independent standard Brownian coordinates as in matrix Brownian motion
+$`H(t) = H_0 + \sum_{ab} B(ab, t) \cdot E_{ab}`, every covariance and every quadratic covariation of
+linear functionals of the matrix is therefore a sum over $`ab` of products of the values of these
+functionals on the directions $`E_{ab}`. This file evaluates those sums.
 
-The basic identities are the entry covariances. Summed over `ab`, the products
-`E ab k l * E ab k' l'` equal `n⁻¹` when `(k, l) = (l', k')` and vanish otherwise for `β ≠ 1`
-(`sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one`). For `β = 1` they equal `n⁻¹` times the
-number of the two conditions `(k, l) = (l', k')` and `(k, l) = (k', l')` that hold
-(`sum_gaussianEnsemble_one_single_apply_mul_apply`). Contracting against arbitrary complex
-matrices `X` and `Y` gives the trace identities
+The basic identities are the entry covariances. Summed over $`ab`, the products
+$`E_{ab}(k, l) \cdot E_{ab}(k', l')` equal $`n^{-1}` when $`(k, l) = (l', k')` and vanish otherwise
+for $`\beta \ne 1`
+({forward (full := TauCeti.Probability.sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one)}`sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one`).
+For $`\beta = 1` they equal $`n^{-1}` times the number of the two conditions $`(k, l) = (l', k')`
+and $`(k, l) = (k', l')` that hold
+({forward (full := TauCeti.Probability.sum_gaussianEnsemble_one_single_apply_mul_apply)}`sum_gaussianEnsemble_one_single_apply_mul_apply`).
+Contracting against arbitrary complex matrices $`X` and $`Y` gives the trace identities
 
-* `∑ ab, tr (X E ab) * tr (Y E ab) = n⁻¹ tr (X Y)` for `β ≠ 1`,
-* `∑ ab, tr (X E ab) * tr (Y E ab) = n⁻¹ (tr (X Y) + tr (X Yᵀ))` for `β = 1`,
+* $`\sum_{ab} \operatorname{tr}(X E_{ab}) \cdot \operatorname{tr}(Y E_{ab}) = n^{-1} \operatorname{tr}(X Y)`
+  for $`\beta \ne 1`,
+* $`\sum_{ab} \operatorname{tr}(X E_{ab}) \cdot \operatorname{tr}(Y E_{ab}) = n^{-1} (\operatorname{tr}(X Y) + \operatorname{tr}(X Y^T))`
+  for $`\beta = 1`,
 
-which give the coefficient `n⁻¹ Re tr (X Y)` for Hermitian `X`, `Y` and `β ≠ 1`, and the
-coefficient `(2 / n) tr (X Y)` for real symmetric `X`, `Y` and `β = 1`. At `β = 2` and `β = 1`
-these are the coefficient `2 / (β n)` of the bracket formula
-`[tr (X H), tr (Y H)]_t = (2 / (β n)) Re tr (X Y) t` of matrix Brownian motion
-(Anderson–Guionnet–Zeitouni, Definition 4.3.1). Taking rank-one matrices `X = vecMulVec v w`
-gives the same identities for the bilinear expressions `w ⬝ᵥ E ab *ᵥ v`.
+which give the coefficient $`n^{-1} \operatorname{Re} \operatorname{tr}(X Y)` for Hermitian $`X`,
+$`Y` and $`\beta \ne 1`, and the coefficient $`(2 / n) \operatorname{tr}(X Y)` for real symmetric
+$`X`, $`Y` and $`\beta = 1`. At $`\beta = 2` and $`\beta = 1` these are the coefficient
+$`2 / (\beta n)` of the bracket formula
+$`[tr (X H), tr (Y H)]_t = (2 / (\beta n)) \operatorname{Re} tr (X Y) t` of matrix Brownian motion
+(Anderson–Guionnet–Zeitouni, Definition 4.3.1). Taking rank-one matrices
+$`X = \operatorname{vecMulVec}(v, w)` gives the same identities for the bilinear expressions
+$`w \cdot E_{ab} v`.
 
-Write `⟪u, w⟫ = star u ⬝ᵥ w`. In the Itô computation for the eigenvalues of matrix Brownian motion
-(the proof of Anderson–Guionnet–Zeitouni, Theorem 4.3.2), the eigenvalue `λᵢ` has first derivative
-`Re ⟪uᵢ, E uᵢ⟫` in the direction `E` and second derivative `2 ∑_{j ≠ i} ‖⟪uⱼ, E uᵢ⟫‖² / (λᵢ - λⱼ)`,
-for an orthonormal eigenbasis `u`. The last four theorems evaluate the two sums over the directions
-that this computation needs. For `β ≠ 1` and unit vectors `u`, `v`, the sum of `‖⟪u, E ab v⟫‖²` is
-`n⁻¹`, which turns the second derivatives into the drift `n⁻¹ ∑_{j ≠ i} (λᵢ - λⱼ)⁻¹`. The sum of
-`Re ⟪u, E ab u⟫ * Re ⟪v, E ab v⟫` is `n⁻¹ ‖⟪u, v⟫‖²` for `β ≠ 1`, so the martingale parts of
-distinct eigenvalues have zero bracket and each has bracket `n⁻¹` per unit time, which is the value
-`2 / (β n)` at `β = 2`. For `β = 1` both sums carry the extra term `n⁻¹ ‖u ⬝ᵥ v‖²`, which vanishes
-for real orthogonal vectors.
+Write $`\langle u, w \rangle = \operatorname{star}(u) \cdot w`. In the Itô computation for the
+eigenvalues of matrix Brownian motion (the proof of Anderson–Guionnet–Zeitouni, Theorem 4.3.2), the
+eigenvalue $`\lambda_i` has first derivative $`\operatorname{Re} \langle u_i, E u_i \rangle` in the
+direction $`E` and second derivative
+$`2 \sum_{j \ne i} \|\langle u_j, E u_i \rangle\|^2 / (\lambda_i - \lambda_j)`, for an orthonormal
+eigenbasis $`u`. The last four theorems evaluate the two sums over the directions that this
+computation needs. For $`\beta \ne 1` and unit vectors $`u`, $`v`, the sum of
+$`\|\langle u, E_{ab} v \rangle\|^2` is $`n^{-1}`, which turns the second derivatives into the drift
+$`n^{-1} \sum_{j \ne i} (\lambda_i - \lambda_j)^{-1}`. The sum of
+$`\operatorname{Re} \langle u, E_{ab} u \rangle \cdot \operatorname{Re} \langle v, E_{ab} v \rangle`
+is $`n^{-1} \|\langle u, v \rangle\|^2` for $`\beta \ne 1`, so the martingale parts of distinct
+eigenvalues have zero bracket and each has bracket $`n^{-1}` per unit time, which is the value
+$`2 / (\beta n)` at $`\beta = 2`. For $`\beta = 1` both sums carry the extra term
+$`n^{-1} \|u \cdot v\|^2`, which vanishes for real orthogonal vectors.
 
 ## Main results
 
-* `TauCeti.Probability.sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one` and
-  `TauCeti.Probability.sum_gaussianEnsemble_one_single_apply_mul_apply`: entry covariances.
-* `TauCeti.Probability.sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_of_ne_one` and
-  `TauCeti.Probability.sum_trace_mul_gaussianEnsemble_one_single_mul_trace_mul`: trace identities.
-* `TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one` and
-  `TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul`: the same
-  sums for the real parts `Re tr (X E ab)`, the coefficients of the real linear functionals
-  `Re tr (X H)`, in closed form for all complex `X` and `Y`; their corollaries
-  `..._of_ne_one_of_isHermitian` and `..._one_single_mul_re_trace_mul_of_isHermitian_of_isSymm`
-  give `n⁻¹ Re tr (X Y)` for Hermitian `Y` and `(2 / n) Re tr (X Y)` for real symmetric `Y`.
-* `TauCeti.Probability.sum_dotProduct_mulVec_gaussianEnsemble_single_mul_of_ne_one` and
-  `TauCeti.Probability.sum_dotProduct_mulVec_gaussianEnsemble_one_single_mul`: bilinear forms.
-* `TauCeti.Probability.sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_sq_of_ne_one`,
-  `TauCeti.Probability.sum_norm_star_dotProduct_mulVec_gaussianEnsemble_one_single_sq`,
-  `TauCeti.Probability.sum_re_star_dotProduct_mulVec_gaussianEnsemble_single_mul_re_of_ne_one`
-  and `TauCeti.Probability.sum_re_star_dotProduct_mulVec_gaussianEnsemble_one_single_mul_re`: the
-  sums entering the eigenvalue equation.
+* {forward}`TauCeti.Probability.sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one` and
+  {forward}`TauCeti.Probability.sum_gaussianEnsemble_one_single_apply_mul_apply`: entry covariances.
+* {forward}`TauCeti.Probability.sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_of_ne_one` and
+  {forward}`TauCeti.Probability.sum_trace_mul_gaussianEnsemble_one_single_mul_trace_mul`: trace
+  identities.
+* {forward}`TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one`
+  and {forward}`TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul`:
+  the same sums for the real parts $`\operatorname{Re} \operatorname{tr}(X E_{ab})`, the
+  coefficients of the real linear functionals $`\operatorname{Re} \operatorname{tr}(X H)`, in closed
+  form for all complex $`X` and $`Y`; their corollaries
+  {forward}`TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one_of_isHermitian`
+  and
+  {forward}`TauCeti.Probability.sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul_of_isHermitian_of_isSymm`
+  give
+  $`n^{-1} \operatorname{Re} \operatorname{tr}(X Y)` for Hermitian $`Y` and
+  $`(2 / n) \operatorname{Re} \operatorname{tr}(X Y)` for real symmetric $`Y`.
+* {forward}`TauCeti.Probability.sum_dotProduct_mulVec_gaussianEnsemble_single_mul_of_ne_one` and
+  {forward}`TauCeti.Probability.sum_dotProduct_mulVec_gaussianEnsemble_one_single_mul`: bilinear
+  forms.
+* {forward}`TauCeti.Probability.sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_sq_of_ne_one`,
+  {forward}`TauCeti.Probability.sum_norm_star_dotProduct_mulVec_gaussianEnsemble_one_single_sq`,
+  {forward}`TauCeti.Probability.sum_re_star_dotProduct_mulVec_gaussianEnsemble_single_mul_re_of_ne_one`
+  and
+  {forward}`TauCeti.Probability.sum_re_star_dotProduct_mulVec_gaussianEnsemble_one_single_mul_re`:
+  the sums entering the eigenvalue equation.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Definition 4.3.1 and the proof of Theorem 4.3.2.
-* T. Tao, *Topics in Random Matrix Theory*, Graduate Studies in Mathematics 132, AMS (2012),
+* T. Tao, _Topics in Random Matrix Theory_, Graduate Studies in Mathematics 132, AMS (2012),
   §3.1.
 -/
 
@@ -90,11 +114,13 @@ namespace Probability
 
 variable {β n : ℕ}
 
-/-- **Entry covariances of the complex Hermitian ensemble.** For `β ≠ 1`, summing the products
-`E ab k l * E ab k' l'` of entries of the directions `E ab = gaussianEnsemble β n (Pi.single ab 1)`
-over all `ab` gives `n⁻¹` when `k = l'` and `l = k'`, and `0` otherwise. Equivalently, since
-`E ab l' k'` is the conjugate of `E ab k' l'`, the sum of `E ab k l * conj (E ab k' l')` is `n⁻¹`
-exactly when `(k, l) = (k', l')`. -/
+/-- *Entry covariances of the complex Hermitian ensemble.* For $`\beta \ne 1`, summing the products
+$`E_{ab}(k, l) \cdot E_{ab}(k', l')` of entries of the directions $`E_{ab}`, the value of
+{name}`TauCeti.Probability.gaussianEnsemble` at $`\beta`, $`n` and {name}`Pi.single` $`(ab, 1)` over
+all $`ab` gives $`n^{-1}` when $`k = l'` and $`l = k'`, and $`0` otherwise. Equivalently, since
+$`E_{ab}(l', k')` is the conjugate of $`E_{ab}(k', l')`, the sum of
+$`E_{ab}(k, l) \cdot \operatorname{conj}(E_{ab}(k', l'))` is $`n^{-1}` exactly when
+$`(k, l) = (k', l')`. -/
 theorem sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one (hβ : β ≠ 1) (k l k' l' : Fin n) :
     ∑ ab, gaussianEnsemble β n (Pi.single ab 1) k l *
         gaussianEnsemble β n (Pi.single ab 1) k' l' =
@@ -116,11 +142,12 @@ theorem sum_gaussianEnsemble_single_apply_mul_apply_of_ne_one (hβ : β ≠ 1) (
       Prod.mk.injEq, mul_one] <;>
     split_ifs <;> simp only [Fin.ext_iff, Fin.lt_def] at * <;> first | omega | grind
 
-/-- **Entry covariances of the real symmetric ensemble.** For `β = 1`, summing the products
-`E ab k l * E ab k' l'` of entries of the directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)`
-over all `ab` gives `n⁻¹` times the number of the conditions `(k, l) = (l', k')` and
-`(k, l) = (k', l')` that hold. In particular the diagonal entries have variance `2 / n` and the
-off-diagonal ones `1 / n`. -/
+/-- *Entry covariances of the real symmetric ensemble.* For $`\beta = 1`, summing the products
+$`E_{ab}(k, l) \cdot E_{ab}(k', l')` of entries of the directions $`E_{ab}`, the value of
+{name}`TauCeti.Probability.gaussianEnsemble` at $`1`, $`n` and {name}`Pi.single` $`(ab, 1)` over all
+$`ab` gives $`n^{-1}` times the number of the conditions $`(k, l) = (l', k')` and
+$`(k, l) = (k', l')` that hold. In particular the diagonal entries have variance $`2 / n` and the
+off-diagonal ones $`1 / n`. -/
 theorem sum_gaussianEnsemble_one_single_apply_mul_apply (k l k' l' : Fin n) :
     ∑ ab, gaussianEnsemble 1 n (Pi.single ab 1) k l *
         gaussianEnsemble 1 n (Pi.single ab 1) k' l' =
@@ -137,7 +164,8 @@ theorem sum_gaussianEnsemble_one_single_apply_mul_apply (k l k' l' : Fin n) :
       Prod.mk.injEq, mul_one] <;>
     split_ifs <;> simp only [Fin.ext_iff, Fin.lt_def] at * <;> first | omega | grind
 
-/-- The sum over the directions of products of traces, expanded in the entries of `X` and `Y`. -/
+/-- The sum over the directions of products of traces, expanded in the entries of {lean}`X` and
+{lean}`Y`. -/
 private theorem sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_eq_sum (β n : ℕ)
     (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble β n (Pi.single ab 1)).trace *
@@ -152,11 +180,13 @@ private theorem sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_eq_sum (β n
   rw [Finset.sum_comm]; refine Finset.sum_congr rfl fun l _ ↦ ?_
   exact Finset.sum_congr rfl fun ab _ ↦ by ring
 
-/-- **Trace identity for the complex Hermitian ensemble.** For `β ≠ 1` and all complex matrices
-`X` and `Y`, the sum over the directions `E ab = gaussianEnsemble β n (Pi.single ab 1)` of
-`tr (X E ab) * tr (Y E ab)` is `n⁻¹ tr (X Y)`. For Hermitian `X` and `Y` both traces on the left
-are real, and this is the covariance `n⁻¹ Re tr (X Y)` of `tr (X H)` and `tr (Y H)` for the GUE
-`H`. -/
+/-- *Trace identity for the complex Hermitian ensemble.* For $`\beta \ne 1` and all complex matrices
+{lean}`X` and {lean}`Y`, the sum over the directions $`E_{ab}`, the values of
+{lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+$`\operatorname{tr}(X E_{ab}) \cdot \operatorname{tr}(Y E_{ab})` is
+$`n^{-1} \operatorname{tr}(X Y)`. For Hermitian {lean}`X` and {lean}`Y` both traces on the left are
+real, and this is the covariance $`n^{-1} \operatorname{Re} \operatorname{tr}(X Y)` of
+$`\operatorname{tr}(X(H))` and $`\operatorname{tr}(Y(H))` for the GUE $`H`. -/
 theorem sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_of_ne_one (hβ : β ≠ 1)
     (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble β n (Pi.single ab 1)).trace *
@@ -168,10 +198,13 @@ theorem sum_trace_mul_gaussianEnsemble_single_mul_trace_mul_of_ne_one (hβ : β 
   rw [Finset.sum_comm]
   exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- **Trace identity for the real symmetric ensemble.** For `β = 1` and all complex matrices `X`
-and `Y`, the sum over the directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)` of
-`tr (X E ab) * tr (Y E ab)` is `n⁻¹ (tr (X Y) + tr (X Yᵀ))`. For real symmetric `X` and `Y` this
-is the covariance `(2 / n) tr (X Y)` of `tr (X H)` and `tr (Y H)` for the GOE `H`. -/
+/-- *Trace identity for the real symmetric ensemble.* For $`\beta = 1` and all complex matrices
+{lean}`X` and {lean}`Y`, the sum over the directions $`E_{ab}`, the values of
+{lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of
+$`\operatorname{tr}(X E_{ab}) \cdot \operatorname{tr}(Y E_{ab})` is
+$`n^{-1}(tr(X(Y)) + tr(X(Y^T)))`. For real symmetric {lean}`X` and {lean}`Y` this is the covariance
+$`(2 / n) \operatorname{tr}(X Y)` of $`\operatorname{tr}(X(H))` and $`\operatorname{tr}(Y(H))` for
+the GOE $`H`. -/
 theorem sum_trace_mul_gaussianEnsemble_one_single_mul_trace_mul (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble 1 n (Pi.single ab 1)).trace *
         (Y * gaussianEnsemble 1 n (Pi.single ab 1)).trace =
@@ -185,8 +218,9 @@ theorem sum_trace_mul_gaussianEnsemble_one_single_mul_trace_mul (X Y : Matrix (F
     exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
   · exact Finset.sum_congr rfl fun _ _ ↦ Finset.sum_congr rfl fun _ _ ↦ by ring
 
-/-- For Hermitian directions, the sum of the products of the real parts of `tr (X E ab)` and
-`tr (Y E ab)` is half the real part of the two complex sums with `Y` and with `Yᴴ`. -/
+/-- For Hermitian directions, the sum of the products of the real parts of
+$`\operatorname{tr}(X E_{ab})` and $`\operatorname{tr}(Y E_{ab})` is half the real part of the two
+complex sums with {lean}`Y` and with {lean}`Yᴴ`. -/
 private theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul (β n : ℕ)
     (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble β n (Pi.single ab 1)).trace.re *
@@ -206,11 +240,14 @@ private theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul (β n 
     Complex.conj_im]
   ring
 
-/-- **Real trace covariances of the complex Hermitian ensemble.** For `β ≠ 1` and all complex
-matrices `X` and `Y`, the sum over the directions `E ab = gaussianEnsemble β n (Pi.single ab 1)`
-of `Re tr (X E ab) * Re tr (Y E ab)` is `(2 n)⁻¹ Re (tr (X Y) + tr (X Yᴴ))`. This is the
-covariance of the real linear functionals `Re tr (X H)` and `Re tr (Y H)` of the GUE `H`; it is
-`n⁻¹ Re tr (X Y)` for Hermitian `Y`. -/
+/-- *Real trace covariances of the complex Hermitian ensemble.* For $`\beta \ne 1` and all complex
+matrices {lean}`X` and {lean}`Y`, the sum over the directions
+$`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+$`\operatorname{Re} \operatorname{tr}(X E_{ab}) \cdot \operatorname{Re} \operatorname{tr}(Y E_{ab})`
+is $`(2 n)^{-1} \operatorname{Re}(\operatorname{tr}(X Y) + \operatorname{tr}(X Y^H))`. This is the
+covariance of the real linear functionals $`\operatorname{Re} \operatorname{tr}(X H)` and
+$`\operatorname{Re} \operatorname{tr}(Y H)` of the GUE $`H`; it is
+$`n^{-1} \operatorname{Re} \operatorname{tr}(X Y)` for Hermitian {lean}`Y`. -/
 theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one (hβ : β ≠ 1)
     (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble β n (Pi.single ab 1)).trace.re *
@@ -222,10 +259,12 @@ theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one (hβ
   simp only [Complex.add_re, inv_mul_eq_div, Complex.div_natCast_re]
   ring
 
-/-- **Real trace covariances of the complex Hermitian ensemble**, with one matrix Hermitian. For
-`β ≠ 1`, a complex matrix `X` and a Hermitian matrix `Y`, the sum over the directions
-`E ab = gaussianEnsemble β n (Pi.single ab 1)` of `Re tr (X E ab) * Re tr (Y E ab)` is
-`n⁻¹ Re tr (X Y)`, which is `(2 / (β n)) Re tr (X Y)` at `β = 2`. -/
+/-- *Real trace covariances of the complex Hermitian ensemble*, with one matrix Hermitian. For
+$`\beta \ne 1`, a complex matrix {lean}`X` and a Hermitian matrix {lean}`Y`, the sum over the
+directions $`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+$`\operatorname{Re} \operatorname{tr}(X E_{ab}) \cdot \operatorname{Re} \operatorname{tr}(Y E_{ab})`
+is $`n^{-1} \operatorname{Re} \operatorname{tr}(X Y)`, which is
+$`(2 / (\beta n)) \operatorname{Re} \operatorname{tr}(X Y)` at $`\beta = 2`. -/
 theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one_of_isHermitian
     (hβ : β ≠ 1) (X : Matrix (Fin n) (Fin n) ℂ) {Y : Matrix (Fin n) (Fin n) ℂ}
     (hY : Y.IsHermitian) :
@@ -235,12 +274,15 @@ theorem sum_re_trace_mul_gaussianEnsemble_single_mul_re_trace_mul_of_ne_one_of_i
     Complex.add_re]
   ring
 
-/-- **Real trace covariances of the real symmetric ensemble.** For `β = 1` and all complex
-matrices `X` and `Y`, the sum over the directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)`
-of `Re tr (X E ab) * Re tr (Y E ab)` is
-`(2 n)⁻¹ Re (tr (X Y) + tr (X Yᵀ) + tr (X Yᴴ) + tr (X Yᴴᵀ))`. This is the covariance of the real
-linear functionals `Re tr (X H)` and `Re tr (Y H)` of the GOE `H`; it is `(2 / n) Re tr (X Y)` for
-real symmetric `Y`. -/
+/-- *Real trace covariances of the real symmetric ensemble.* For $`\beta = 1` and all complex
+matrices {lean}`X` and {lean}`Y`, the sum over the directions
+$`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of
+$`\operatorname{Re} \operatorname{tr}(X E_{ab}) \cdot \operatorname{Re} \operatorname{tr}(Y E_{ab})`
+is
+$`(2 n)^{-1} \operatorname{Re}(\operatorname{tr}(X Y) + \operatorname{tr}(X Y^T) + \operatorname{tr}(X Y^H) + \operatorname{tr}(X Y^{HT}))`.
+This is the covariance of the real linear functionals $`\operatorname{Re} \operatorname{tr}(X H)`
+and $`\operatorname{Re} \operatorname{tr}(Y H)` of the GOE $`H`; it is
+$`(2 / n) \operatorname{Re} \operatorname{tr}(X Y)` for real symmetric {lean}`Y`. -/
 theorem sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul
     (X Y : Matrix (Fin n) (Fin n) ℂ) :
     ∑ ab, (X * gaussianEnsemble 1 n (Pi.single ab 1)).trace.re *
@@ -253,10 +295,12 @@ theorem sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul
   simp only [Complex.add_re, inv_mul_eq_div, Complex.div_natCast_re]
   ring
 
-/-- **Real trace covariances of the real symmetric ensemble**, with one matrix real symmetric.
-For `β = 1`, a complex matrix `X` and a matrix `Y` that is Hermitian and symmetric, that is real
-symmetric, the sum over the directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)` of
-`Re tr (X E ab) * Re tr (Y E ab)` is `(2 / n) Re tr (X Y)`. -/
+/-- *Real trace covariances of the real symmetric ensemble*, with one matrix real symmetric. For
+$`\beta = 1`, a complex matrix {lean}`X` and a matrix {lean}`Y` that is Hermitian and symmetric,
+that is real symmetric, the sum over the directions $`E_{ab}`, the values of
+{lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of
+$`\operatorname{Re} \operatorname{tr}(X E_{ab}) \cdot \operatorname{Re} \operatorname{tr}(Y E_{ab})`
+is $`(2 / n) \operatorname{Re} \operatorname{tr}(X Y)`. -/
 theorem sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul_of_isHermitian_of_isSymm
     (X : Matrix (Fin n) (Fin n) ℂ) {Y : Matrix (Fin n) (Fin n) ℂ} (hY : Y.IsHermitian)
     (hYt : Y.IsSymm) :
@@ -267,9 +311,10 @@ theorem sum_re_trace_mul_gaussianEnsemble_one_single_mul_re_trace_mul_of_isHermi
   simp only [Complex.add_re]
   ring
 
-/-- **Bilinear forms of the complex Hermitian directions.** For `β ≠ 1` and all vectors, the sum
-over the directions `E ab = gaussianEnsemble β n (Pi.single ab 1)` of
-`(w ⬝ᵥ E ab *ᵥ v) * (w' ⬝ᵥ E ab *ᵥ v')` is `n⁻¹ (w ⬝ᵥ v') (w' ⬝ᵥ v)`. -/
+/-- *Bilinear forms of the complex Hermitian directions.* For $`\beta \ne 1` and all vectors, the
+sum over the directions $`E_{ab}`, the values of
+{lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+$`(w \cdot E_{ab} v) \cdot (w' \cdot E_{ab} v')` is {lean}`(n : ℂ)⁻¹ * ((w ⬝ᵥ v') * (w' ⬝ᵥ v))`. -/
 theorem sum_dotProduct_mulVec_gaussianEnsemble_single_mul_of_ne_one (hβ : β ≠ 1)
     (w v w' v' : Fin n → ℂ) :
     ∑ ab, (w ⬝ᵥ gaussianEnsemble β n (Pi.single ab 1) *ᵥ v) *
@@ -281,9 +326,11 @@ theorem sum_dotProduct_mulVec_gaussianEnsemble_single_mul_of_ne_one (hβ : β �
   simp only [vecMulVec_mul_vecMulVec, trace_vecMulVec, smul_dotProduct, smul_eq_mul,
     dotProduct_comm v]
 
-/-- **Bilinear forms of the real symmetric directions.** For `β = 1` and all vectors, the sum
-over the directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)` of
-`(w ⬝ᵥ E ab *ᵥ v) * (w' ⬝ᵥ E ab *ᵥ v')` is `n⁻¹ ((w ⬝ᵥ v') (w' ⬝ᵥ v) + (w ⬝ᵥ w') (v ⬝ᵥ v'))`. -/
+/-- *Bilinear forms of the real symmetric directions.* For $`\beta = 1` and all vectors, the sum
+over the directions $`E_{ab}`, the values of
+{lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of
+$`(w \cdot E_{ab} v) \cdot (w' \cdot E_{ab} v')` is
+{lean}`(n : ℂ)⁻¹ * ((w ⬝ᵥ v') * (w' ⬝ᵥ v) + (w ⬝ᵥ w') * (v ⬝ᵥ v'))`. -/
 theorem sum_dotProduct_mulVec_gaussianEnsemble_one_single_mul (w v w' v' : Fin n → ℂ) :
     ∑ ab, (w ⬝ᵥ gaussianEnsemble 1 n (Pi.single ab 1) *ᵥ v) *
         (w' ⬝ᵥ gaussianEnsemble 1 n (Pi.single ab 1) *ᵥ v') =
@@ -294,8 +341,11 @@ theorem sum_dotProduct_mulVec_gaussianEnsemble_one_single_mul (w v w' v' : Fin n
   simp only [transpose_vecMulVec, vecMulVec_mul_vecMulVec, trace_vecMulVec, smul_dotProduct,
     smul_eq_mul, dotProduct_comm v]
 
-/-- A sum of squared norms of the bilinear forms `star u ⬝ᵥ E ab *ᵥ v` of Hermitian directions,
-written as the sum of the products `(star u ⬝ᵥ E ab *ᵥ v) * (star v ⬝ᵥ E ab *ᵥ u)` in `ℂ`. -/
+/-- A sum of squared norms of the bilinear forms $`\operatorname{star}(u) \cdot E_{ab} v` of
+Hermitian directions, written as the sum of the products
+$`(\operatorname{star}(u) \cdot E_{ab} v) \cdot (\operatorname{star}(v) \cdot E_{ab} u)` in
+$`\mathbb{C}`.
+-/
 private theorem ofReal_sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_sq (β n : ℕ)
     (u v : Fin n → ℂ) :
     ((∑ ab, ‖star u ⬝ᵥ gaussianEnsemble β n (Pi.single ab 1) *ᵥ v‖ ^ 2 : ℝ) : ℂ) =
@@ -306,9 +356,10 @@ private theorem ofReal_sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_s
   rw [← Complex.mul_conj', ← Complex.star_def,
     (isHermitian_gaussianEnsemble β n _).star_dotProduct_mulVec_comm]
 
-/-- **The drift sum for the complex Hermitian ensemble.** For `β ≠ 1`, the sum over the directions
-`E ab = gaussianEnsemble β n (Pi.single ab 1)` of `‖star u ⬝ᵥ E ab *ᵥ v‖²` is
-`n⁻¹ (star u ⬝ᵥ u) (star v ⬝ᵥ v)`, so it is `n⁻¹` for unit vectors. -/
+/-- *The drift sum for the complex Hermitian ensemble.* For $`\beta \ne 1`, the sum over the
+directions $`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+$`\|\operatorname{star}(u) \cdot E_{ab} v\|^2` is {lean}`(n : ℂ)⁻¹ * (star u ⬝ᵥ u) * (star v ⬝ᵥ v)`,
+so it is $`n^{-1}` for unit vectors. -/
 theorem sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_sq_of_ne_one (hβ : β ≠ 1)
     (u v : Fin n → ℂ) :
     ∑ ab, ‖star u ⬝ᵥ gaussianEnsemble β n (Pi.single ab 1) *ᵥ v‖ ^ 2 =
@@ -319,10 +370,12 @@ theorem sum_norm_star_dotProduct_mulVec_gaussianEnsemble_single_sq_of_ne_one (h�
     RCLike.re_to_complex, RCLike.re_to_complex, RCLike.ofReal_eq_complex_ofReal] at h
   exact Complex.ofReal_injective (by rw [h]; push_cast; ring)
 
-/-- **The drift sum for the real symmetric ensemble.** For `β = 1`, the sum over the directions
-`E ab = gaussianEnsemble 1 n (Pi.single ab 1)` of `‖star u ⬝ᵥ E ab *ᵥ v‖²` is
-`n⁻¹ ((star u ⬝ᵥ u) (star v ⬝ᵥ v) + ‖u ⬝ᵥ v‖²)`, so it is `n⁻¹` for unit vectors with
-`u ⬝ᵥ v = 0`, for instance real orthogonal unit vectors. -/
+/-- *The drift sum for the real symmetric ensemble.* For $`\beta = 1`, the sum over the directions
+$`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of
+$`\|\operatorname{star}(u) \cdot E_{ab} v\|^2` is
+$`n^{-1} ((\operatorname{star}(u) \cdot u) (\operatorname{star}(v) \cdot v) + \|u \cdot v\|^2)`, so
+it is $`n^{-1}` for unit vectors with {lean}`u ⬝ᵥ v = 0`, for instance real orthogonal unit vectors.
+-/
 theorem sum_norm_star_dotProduct_mulVec_gaussianEnsemble_one_single_sq (u v : Fin n → ℂ) :
     ∑ ab, ‖star u ⬝ᵥ gaussianEnsemble 1 n (Pi.single ab 1) *ᵥ v‖ ^ 2 =
       (n : ℝ)⁻¹ * ((star u ⬝ᵥ u).re * (star v ⬝ᵥ v).re + ‖u ⬝ᵥ v‖ ^ 2) := by
@@ -334,7 +387,8 @@ theorem sum_norm_star_dotProduct_mulVec_gaussianEnsemble_one_single_sq (u v : Fi
   exact Complex.ofReal_injective (by rw [h]; push_cast; ring)
 
 /-- For Hermitian directions, the sum of products of the real parts of the quadratic forms
-`star u ⬝ᵥ E ab *ᵥ u` and `star v ⬝ᵥ E ab *ᵥ v` is the real part of the sum of their products. -/
+$`\operatorname{star}(u) \cdot E_{ab} u` and $`\operatorname{star}(v) \cdot E_{ab} v` is the real
+part of the sum of their products. -/
 private theorem sum_re_mul_re_star_dotProduct_mulVec_gaussianEnsemble_single (β n : ℕ)
     (u v : Fin n → ℂ) :
     ∑ ab, (star u ⬝ᵥ gaussianEnsemble β n (Pi.single ab 1) *ᵥ u).re *
@@ -347,10 +401,12 @@ private theorem sum_re_mul_re_star_dotProduct_mulVec_gaussianEnsemble_single (β
   rw [RCLike.im_to_complex] at hu
   rw [Complex.mul_re, hu, zero_mul, sub_zero]
 
-/-- **The bracket sum for the complex Hermitian ensemble.** For `β ≠ 1`, the sum over the
-directions `E ab = gaussianEnsemble β n (Pi.single ab 1)` of the products of the real parts of
-`star u ⬝ᵥ E ab *ᵥ u` and `star v ⬝ᵥ E ab *ᵥ v` is `n⁻¹ ‖star u ⬝ᵥ v‖²`: it is `n⁻¹` for a unit
-vector `u = v` and vanishes for orthogonal `u` and `v`. -/
+/-- *The bracket sum for the complex Hermitian ensemble.* For $`\beta \ne 1`, the sum over the
+directions $`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble β n (Pi.single ab 1)`, of
+the products of the real parts of $`\operatorname{star}(u) \cdot E_{ab} u` and
+$`\operatorname{star}(v) \cdot E_{ab} v` is
+$`n^{-1} \|\operatorname{star}(u) \cdot v\|^2`: it is $`n^{-1}` for a unit vector $`u = v` and
+vanishes for orthogonal {lean}`u` and {lean}`v`. -/
 theorem sum_re_star_dotProduct_mulVec_gaussianEnsemble_single_mul_re_of_ne_one (hβ : β ≠ 1)
     (u v : Fin n → ℂ) :
     ∑ ab, (star u ⬝ᵥ gaussianEnsemble β n (Pi.single ab 1) *ᵥ u).re *
@@ -362,10 +418,13 @@ theorem sum_re_star_dotProduct_mulVec_gaussianEnsemble_single_mul_re_of_ne_one (
   rw [← Complex.ofReal_natCast, ← Complex.ofReal_inv, Complex.re_ofReal_mul]
   norm_cast
 
-/-- **The bracket sum for the real symmetric ensemble.** For `β = 1`, the sum over the
-directions `E ab = gaussianEnsemble 1 n (Pi.single ab 1)` of the products of the real parts of
-`star u ⬝ᵥ E ab *ᵥ u` and `star v ⬝ᵥ E ab *ᵥ v` is `n⁻¹ (‖star u ⬝ᵥ v‖² + ‖u ⬝ᵥ v‖²)`: it is
-`2 / n` for a real unit vector `u = v` and vanishes for real orthogonal `u` and `v`. -/
+/-- *The bracket sum for the real symmetric ensemble.* For $`\beta = 1`, the sum over the directions
+$`E_{ab}`, the values of {lean}`fun ab ↦ gaussianEnsemble 1 n (Pi.single ab 1)`, of the products of
+the real parts of $`\operatorname{star}(u) \cdot E_{ab} u` and
+$`\operatorname{star}(v) \cdot E_{ab} v` is
+$`n^{-1} (\|\operatorname{star}(u) \cdot v\|^2 + \|u \cdot v\|^2)`: it is $`2 / n` for a real unit
+vector $`u = v` and vanishes for real orthogonal {lean}`u` and {lean}`v`.
+-/
 theorem sum_re_star_dotProduct_mulVec_gaussianEnsemble_one_single_mul_re (u v : Fin n → ℂ) :
     ∑ ab, (star u ⬝ᵥ gaussianEnsemble 1 n (Pi.single ab 1) *ᵥ u).re *
         (star v ⬝ᵥ gaussianEnsemble 1 n (Pi.single ab 1) *ᵥ v).re =

@@ -13,14 +13,17 @@ import TauCeti.Probability.Process.SkorokhodSpace.LogSlope.Interpolation
 import TauCeti.Topology.Instances.NNReal.UniformGrid
 import TauCeti.Topology.Instances.NNReal.OrderIso
 import TauCeti.Topology.Order.Cadlag.Jumps
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # J1 convergence by uniformly small time changes
 
-`TauCeti.Cadlag.tendsto_iff_exists_orderIso` characterizes J1 convergence on the half-line
+{forward}`TauCeti.Cadlag.tendsto_iff_exists_orderIso` characterizes J1 convergence on the half-line
 by time changes approaching the identity uniformly on the whole half-line and aligning the
 paths uniformly on bounded intervals. For sufficiency even pointwise convergence of the time
-changes is enough (`TauCeti.Cadlag.tendsto_of_tendsto_orderIso`).
+changes is enough ({forward}`TauCeti.Cadlag.tendsto_of_tendsto_orderIso`).
 
 The log-slope criterion gives a neighborhood basis using a single bounded horizon at a time.
 On such a horizon it suffices to interpolate the time changes at the endpoints of a partition
@@ -28,25 +31,26 @@ of small oscillation of the limit path. Conversely, a translation beyond a growi
 turns locally small displacement into globally small displacement.
 
 The module also gives the J1 continuity of finite step paths with fixed jump times and proves
-`TauCeti.Cadlag.tendsto_gridStepPath`: the grid paths defined in `StepPath` converge to the
-original path, using the same small-oscillation partition and interpolation machinery.
+{forward}`TauCeti.Cadlag.tendsto_gridStepPath`: the grid paths defined in
+{module}`TauCeti.Probability.Process.SkorokhodSpace.StepPath` converge to the original path, using
+the same small-oscillation partition and interpolation machinery.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.tendsto_iff_exists_orderIso`: the characterization of J1 convergence by time
-  changes with uniformly small displacement and aligned paths.
-* `TauCeti.Cadlag.tendsto_of_tendsto_orderIso`: pointwise convergence of the time changes suffices
-  for the reverse implication.
-* `TauCeti.Cadlag.continuous_finStepPath`: fixed-jump step paths depend continuously on their
-  finite-dimensional values.
-* `TauCeti.Cadlag.tendsto_gridStepPath`: convergence in J1 of approximations on the grid of
-  mesh `1 / (m + 1)`.
+* {forward}`TauCeti.Cadlag.tendsto_iff_exists_orderIso`: the characterization of J1 convergence by
+  time changes with uniformly small displacement and aligned paths.
+* {forward}`TauCeti.Cadlag.tendsto_of_tendsto_orderIso`: pointwise convergence of the time changes
+  suffices for the reverse implication.
+* {forward}`TauCeti.Cadlag.continuous_finStepPath`: fixed-jump step paths depend continuously on
+  their finite-dimensional values.
+* {forward}`TauCeti.Cadlag.tendsto_gridStepPath`: convergence in J1 of approximations on the grid of
+  mesh $`1 / (m + 1)`.
 
 ## References
 
-* S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization and Convergence*, Wiley,
+* S. N. Ethier and T. G. Kurtz, _Markov Processes: Characterization and Convergence_, Wiley,
   1986, Chapter 3, Proposition 5.3 and Remark 5.4, pp. 119–120, and (7.4)–(7.6), pp. 127–128.
-* P. Billingsley, *Convergence of Probability Measures*, second edition, Wiley, 1999,
+* P. Billingsley, _Convergence of Probability Measures_, second edition, Wiley, 1999,
   §12, Lemma 1, p. 122, and Theorem 16.1, p. 168.
 -/
 
@@ -77,8 +81,8 @@ private theorem exists_finset_edist_le_of_eqOn (y : Cadlag E) (T : ℝ≥0) {ε 
   refine ⟨hs.2.le.trans ((hp.monotone (Fin.le_last _)).trans_eq hpT), ?_⟩
   exact (hosc j _ hs _ ⟨hj, hj'⟩).le
 
-/-- For fixed jump times `r`, the step path `finStepPath r a` depends continuously on its values
-`a` in the J1 topology. -/
+/-- For fixed jump times {lean}`r`, the step path $`\operatorname{finStepPath}(r, a)` depends
+continuously on its values $`a` in the J1 topology. -/
 theorem continuous_finStepPath {v : ℕ} (r : Fin v → ℝ≥0) :
     Continuous (fun a : Fin (v + 1) → E ↦ finStepPath r a) := by
   let _ := j1PseudoEMetricSpace (E := E)
@@ -135,7 +139,7 @@ private theorem exists_gridStepPath_eq_of_eqOn (x : Cadlag E) (T : ℝ≥0) {v :
 
 end GridCell
 
-/-- **Grid approximation in J1.** The step paths sampling a càdlàg path on increasingly fine
+/-- *Grid approximation in J1.* The step paths sampling a càdlàg path on increasingly fine
 grids converge to it. -/
 theorem tendsto_gridStepPath (x : Cadlag E) :
     Tendsto (fun m : ℕ ↦ gridStepPath m x) atTop (𝓝 x) := by
@@ -196,7 +200,7 @@ theorem tendsto_of_tendsto_orderIso {r : ι → ℝ≥0 ≃o ℝ≥0}
       (iSup₂_le_iff.1 hxi ((r i).symm (m i t)) hs)
   exact (edist_triangle _ _ _).trans ((add_le_add hxy hy).trans_eq (ENNReal.add_halves δ))
 
-/-- **J1 convergence on the half-line.** A family converges exactly when some time changes
+/-- *J1 convergence on the half-line.* A family converges exactly when some time changes
 with globally vanishing displacement align the paths uniformly on every bounded horizon. -/
 theorem tendsto_iff_exists_orderIso :
     Tendsto x l (𝓝 y) ↔ ∃ r : ι → ℝ≥0 ≃o ℝ≥0,

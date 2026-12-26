@@ -12,35 +12,41 @@ import Mathlib.MeasureTheory.Measure.Decomposition.RadonNikodym
 import TauCeti.Algebra.Order.Rearrangement
 import TauCeti.Analysis.Convolution.Density
 import TauCeti.Probability.StochasticOrder.LikelihoodRatio
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Convolution and the likelihood ratio order
 
-If `μ ≤lr ν` and `ρ` has a log-concave Lebesgue density `k`, then `μ ∗ ρ ≤lr ν ∗ ρ`
-(`TauCeti.LikelihoodRatioLE.conv_withDensity`). The laws `μ` and `ν` need not have densities.
+If $`\mu \le lr \nu` and $`\rho` has a log-concave Lebesgue density $`k`, then
+$`\mu * \rho \le lr \nu * \rho` ({forward}`TauCeti.LikelihoodRatioLE.conv_withDensity`). The laws
+$`\mu` and $`\nu` need not have densities.
 
-The convolution `μ ∗ ρ` has the Lebesgue density `p_μ(x) = ∫⁻ y, k (x - y) ∂μ`
-(`MeasureTheory.conv_withDensity_eq_withDensity_lintegral`), so it suffices that
-`p_μ(x') p_ν(x) ≤ p_μ(x) p_ν(x')` for `x ≤ x'`. Log-concavity of `k` makes the kernel
-`(x, y) ↦ k (x - y)` totally positive of order two (`TauCeti.LogConcave.mul_le_mul_add_sub`), and
-the basic composition formula for such kernels against a pair of laws in the likelihood ratio
-order is `TauCeti.LikelihoodRatioLE.lintegral_mul_lintegral_le`: for functions `K, L ≥ 0` with
-`K y₁ L y₂ ≤ L y₁ K y₂` whenever `y₁ ≤ y₂`,
-`(∫⁻ K dμ) (∫⁻ L dν) ≤ (∫⁻ L dμ) (∫⁻ K dν)`. It is proved by writing `μ` and `ν` with densities
-`f, g` with respect to `μ + ν`, for which the order says `f y₂ g y₁ ≤ f y₁ g y₂` almost
-everywhere on `y₁ ≤ y₂`, and symmetrising the double integral under the swap of coordinates:
-pointwise, this is the rearrangement inequality.
+The convolution $`\mu * \rho` has the Lebesgue density $`p_{\mu}(x) = \int^{-} k(x - y) \, d\mu(y)`
+({name}`MeasureTheory.conv_withDensity_eq_withDensity_lintegral`), so it suffices that
+$`p_{\mu}(x') p_{\nu}(x) \le p_{\mu}(x) p_{\nu}(x')` for $`x \le x'`. Log-concavity of $`k` makes
+the kernel $`(x, y) \mapsto k (x - y)` totally positive of order two
+({name}`TauCeti.LogConcave.mul_le_mul_add_sub`), and the basic composition formula for such kernels
+against a pair of laws in the likelihood ratio order is
+{forward}`TauCeti.LikelihoodRatioLE.lintegral_mul_lintegral_le`: for functions $`K, L \ge 0` with
+$`K y_1 L y_2 \le L y_1 K y_2` whenever $`y_1 \le y_2`,
+$`\left(\int^{-} K \, d\mu\right) \left(\int^{-} L \, d\nu\right) \le \left(\int^{-} L \, d\mu\right) \left(\int^{-} K \, d\nu\right)`.
+It is proved by writing $`\mu` and $`\nu` with densities $`f, g` with respect to $`\mu + \nu`, for
+which the order says $`f y_2 g y_1 \le f y_1 g y_2` almost everywhere on $`y_1 \le y_2`, and
+symmetrising the double integral under the swap of coordinates: pointwise, this is the rearrangement
+inequality.
 
 ## Main results
 
-* `TauCeti.LikelihoodRatioLE.lintegral_mul_lintegral_le`: the composition inequality above.
-* `TauCeti.LikelihoodRatioLE.conv_withDensity`: convolution with a log-concave density preserves
-  the likelihood ratio order.
+* {forward}`TauCeti.LikelihoodRatioLE.lintegral_mul_lintegral_le`: the composition inequality above.
+* {forward}`TauCeti.LikelihoodRatioLE.conv_withDensity`: convolution with a log-concave density
+  preserves the likelihood ratio order.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Theorem 1.C.9, p. 46.
-* S. Karlin, *Total Positivity*, Vol. I, Stanford University Press, 1968, Chapter 3, Lemma 3.1.1
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Theorem 1.C.9, p. 46.
+* S. Karlin, _Total Positivity_, Vol. I, Stanford University Press, 1968, Chapter 3, Lemma 3.1.1
   (the basic composition formula).
 -/
 
@@ -53,9 +59,11 @@ namespace TauCeti
 
 variable {μ ν : Measure ℝ}
 
-/-- **Composition with a totally positive pair.** If `μ ≤lr ν` for finite measures, and
-`K, L : ℝ → ℝ≥0∞` satisfy `K y₁ L y₂ ≤ L y₁ K y₂` whenever `y₁ ≤ y₂`, then
-`(∫⁻ K dμ) (∫⁻ L dν) ≤ (∫⁻ L dμ) (∫⁻ K dν)`. -/
+/-- *Composition with a totally positive pair.* If $`\mu \le lr \nu` for finite measures, and
+$`K, L : \mathbb{R} \to \mathbb{R}\ge0\infty` satisfy $`K y_1 L y_2 \le L y_1 K y_2` whenever
+$`y_1 \le y_2`, then
+$`\left(\int^{-} K \, d\mu\right) \left(\int^{-} L \, d\nu\right) \le \left(\int^{-} L \, d\mu\right) \left(\int^{-} K \, d\nu\right)`.
+-/
 theorem LikelihoodRatioLE.lintegral_mul_lintegral_le [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : LikelihoodRatioLE μ ν) {K L : ℝ → ℝ≥0∞} (hK : Measurable K) (hL : Measurable L)
     (hKL : ∀ ⦃y₁ y₂⦄, y₁ ≤ y₂ → K y₁ * L y₂ ≤ L y₁ * K y₂) :
@@ -106,8 +114,8 @@ theorem LikelihoodRatioLE.lintegral_mul_lintegral_le [IsFiniteMeasure μ] [IsFin
   rw [htwo A hA, htwo B hB] at hle
   exact (ENNReal.mul_le_mul_iff_right two_ne_zero ENNReal.ofNat_ne_top).1 hle
 
-/-- **Log-concave convolution.** If `μ ≤lr ν` for finite measures and the finite measure `ρ` has
-a log-concave Lebesgue density `k`, then `μ ∗ ρ ≤lr ν ∗ ρ`. -/
+/-- *Log-concave convolution.* If $`\mu \le lr \nu` for finite measures and the finite measure
+{lean}`ρ` has a log-concave Lebesgue density {lean}`k`, then $`\mu * \rho \le lr \nu * \rho`. -/
 theorem LikelihoodRatioLE.conv_withDensity [IsFiniteMeasure μ] [IsFiniteMeasure ν]
     (h : LikelihoodRatioLE μ ν) {ρ : Measure ℝ} [IsFiniteMeasure ρ] {k : ℝ → ℝ≥0∞}
     (hlc : LogConcave k) (hρ : ρ = volume.withDensity k) :

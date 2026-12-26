@@ -8,14 +8,19 @@ module
 public import TauCeti.MeasureTheory.Measure.IntegerValued.Stieltjes
 public import TauCeti.Probability.PointProcess.OccurrenceTime.Reconstruction
 public import TauCeti.Topology.Order.Cadlag
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The counting measure of a counting path
 
-A nondecreasing right-continuous natural-valued path `N : ℝ≥0 → ℕ` is the cumulative count of
-exactly one measure on the half-line. `countingPathMeasure N` constructs it explicitly, with one
-occurrence at each `pathOccurrenceTime N n`, the first time at which the path exceeds `n`.
-Jumps larger than one give repeated occurrences, and the mass at zero is `N 0`.
+A nondecreasing right-continuous natural-valued path $`N : \mathbb{R}\ge0 \to \mathbb{N}` is the
+cumulative count of exactly one measure on the half-line.
+{forward_lean (ns := TauCeti.Probability)}`countingPathMeasure N` constructs it explicitly, with one
+occurrence at each {forward_lean (ns := TauCeti.Probability)}`pathOccurrenceTime N n`, the first
+time at which the path exceeds $`n`. Jumps larger than one give repeated occurrences, and the mass
+at zero is $`N(0)`.
 
 Occurrence times are infima over rational times. For a nondecreasing right-continuous path this
 is the first passage time, and for an arbitrary path it makes the construction measurable for
@@ -24,13 +29,14 @@ coordinates gives a measurable random measure, whose cumulative counts recover t
 all times simultaneously wherever the path is nondecreasing and right-continuous. This is how
 count processes are recognized as random measures, for instance as Poisson random measures.
 
-Conversely, the count path `t ↦ ⌊μ (0,t]⌋` of a locally finite integer-valued measure `μ`
-without an atom at zero has counting measure `μ` (`countingPathMeasure_nat_count`), so every such
-measure is the counting measure of a counting path.
+Conversely, the count path $`t \mapsto \lfloor\mu (0,t]\rfloor` of a locally finite integer-valued
+measure $`\mu` without an atom at zero has counting measure $`\mu`
+({forward (full := TauCeti.Probability.countingPathMeasure_nat_count)}`countingPathMeasure_nat_count`),
+so every such measure is the counting measure of a counting path.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapters 2 and 7.
 -/
 
@@ -41,10 +47,10 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- Occurrence `n`, indexed from zero, of a natural-valued path: the infimum of the rational
-times `q` (read in `ℝ≥0` through `Real.toNNReal`) at which the path exceeds `n`, or `∞` if
-there are none. For a nondecreasing right-continuous path it is the first time at which the
-path exceeds `n` (`pathOccurrenceTime_le_iff`). -/
+/-- Occurrence {lean}`n`, indexed from zero, of a natural-valued path: the infimum of the rational
+times $`q` (read in $`\mathbb{R}\ge0` through {name}`Real.toNNReal`) at which the path exceeds
+{lean}`n`, or $`\infty` if there are none. For a nondecreasing right-continuous path it is the first
+time at which the path exceeds {lean}`n` ({forward}`pathOccurrenceTime_le_iff`). -/
 noncomputable def pathOccurrenceTime (N : ℝ≥0 → ℕ) (n : ℕ) : ℝ≥0∞ :=
   ⨅ (q : ℚ) (_ : n < N (Real.toNNReal q)), (Real.toNNReal q : ℝ≥0∞)
 
@@ -66,8 +72,8 @@ theorem measurable_pathOccurrenceTime (n : ℕ) :
   exact Measurable.iInf fun q ↦ Measurable.ite
     (measurableSet_lt measurable_const (measurable_pi_apply _)) measurable_const measurable_const
 
-/-- For a nondecreasing right-continuous path, occurrence `n` has happened by time `t` exactly
-when the path exceeds `n` at `t`. -/
+/-- For a nondecreasing right-continuous path, occurrence {lean}`n` has happened by time {lean}`t`
+exactly when the path exceeds {lean}`n` at {lean}`t`. -/
 theorem pathOccurrenceTime_le_iff {N : ℝ≥0 → ℕ} (hmono : Monotone N)
     (hrc : IsRightContinuous N) {n : ℕ} {t : ℝ≥0} :
     pathOccurrenceTime N n ≤ t ↔ n < N t := by
@@ -92,8 +98,8 @@ theorem pathOccurrenceTime_le_iff {N : ℝ≥0 → ℕ} (hmono : Monotone N)
     exact (iInf₂_le q hN).trans (hqc.le.trans (min_le_right _ _))
 
 /-- The counting measure of a natural-valued path, with one occurrence at each finite
-`pathOccurrenceTime`. For a nondecreasing right-continuous path it is the unique measure whose
-mass on `[0,t]` is the value of the path at `t` (`eq_countingPathMeasure_iff`). -/
+{name}`pathOccurrenceTime`. For a nondecreasing right-continuous path it is the unique measure whose
+mass on $`[0,t]` is the value of the path at $`t` ({forward}`eq_countingPathMeasure_iff`). -/
 noncomputable def countingPathMeasure (N : ℝ≥0 → ℕ) : Measure ℝ≥0 :=
   occurrenceTimeMeasure (pathOccurrenceTime N)
 
@@ -120,8 +126,8 @@ theorem occurrenceTime_countingPathMeasure (N : ℝ≥0 → ℕ) :
     (countingPathMeasure N).occurrenceTime = pathOccurrenceTime N :=
   occurrenceTime_occurrenceTimeMeasure (monotone_pathOccurrenceTime N)
 
-/-- The counting measure of a nondecreasing right-continuous path gives `[0,t]` the mass `N t`,
-including occurrences at zero. -/
+/-- The counting measure of a nondecreasing right-continuous path gives $`[0,t]` the mass
+{lean}`N t`, including occurrences at zero. -/
 theorem countingPathMeasure_Iic {N : ℝ≥0 → ℕ} (hmono : Monotone N) (hrc : IsRightContinuous N)
     (t : ℝ≥0) : countingPathMeasure N (Iic t) = N t := by
   classical
@@ -130,8 +136,8 @@ theorem countingPathMeasure_Iic {N : ℝ≥0 → ℕ} (hmono : Monotone N) (hrc 
   rw [tsum_eq_sum (s := Finset.range (N t)) (fun n hn ↦ by simp_all)]
   simp [← Finset.mem_range]
 
-/-- The counting measure of a nondecreasing right-continuous path gives `(s,t]` the mass
-`N t - N s`, which is zero when `t ≤ s`. -/
+/-- The counting measure of a nondecreasing right-continuous path gives $`(s,t]` the mass
+{lean}`N t - N s`, which is zero when $`t \le s`. -/
 theorem countingPathMeasure_Ioc {N : ℝ≥0 → ℕ} (hmono : Monotone N) (hrc : IsRightContinuous N)
     (s t : ℝ≥0) : countingPathMeasure N (Ioc s t) = (N t - N s : ℕ) := by
   rcases le_total s t with hst | hts
@@ -146,9 +152,9 @@ theorem isLocallyFiniteMeasure_countingPathMeasure {N : ℝ≥0 → ℕ} (hmono 
   (countingPathMeasure N).isLocallyFiniteMeasure_of_measure_Iic_lt_top fun t ↦ by
     simp [countingPathMeasure_Iic hmono hrc]
 
-/-- **Characterization of the counting measure of a path.** For a nondecreasing
-right-continuous path, a measure is its counting measure exactly when its mass on each `[0,t]`
-is the value of the path at `t`. No finiteness or integrality is assumed of the measure. -/
+/-- *Characterization of the counting measure of a path.* For a nondecreasing
+right-continuous path, a measure is its counting measure exactly when its mass on each $`[0,t]`
+is the value of the path at $`t`. No finiteness or integrality is assumed of the measure. -/
 theorem eq_countingPathMeasure_iff {N : ℝ≥0 → ℕ} (hmono : Monotone N)
     (hrc : IsRightContinuous N) {μ : Measure ℝ≥0} :
     μ = countingPathMeasure N ↔ ∀ t, μ (Iic t) = N t := by
@@ -156,8 +162,8 @@ theorem eq_countingPathMeasure_iff {N : ℝ≥0 → ℕ} (hmono : Monotone N)
   exact Measure.ext_of_Iic' _ _ (fun t ↦ by simp [h t]) fun t ↦ by
     rw [h t, countingPathMeasure_Iic hmono hrc]
 
-/-- The counting measure of the count path `t ↦ ⌊μ (0,t]⌋` of a locally finite integer-valued
-measure without an atom at zero is the measure itself. -/
+/-- The counting measure of the count path $`t \mapsto \lfloor\mu (0,t]\rfloor` of a locally finite
+integer-valued measure without an atom at zero is the measure itself. -/
 theorem countingPathMeasure_nat_count {μ : Measure ℝ≥0} [IsLocallyFiniteMeasure μ]
     (hμ : μ.IsIntegerValued) (h0 : μ {0} = 0) :
     countingPathMeasure (fun t ↦ ⌊(μ (Ioc 0 t)).toNNReal⌋₊) = μ := by

@@ -6,37 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.Algebra.BigOperators.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Hereditary functions and the Papangelou intensity
 
-A function `f` on the finite subsets of a type `α`, such as the unnormalised density of a finite
-point process, is *hereditary* if its support is closed under taking subsets: `f x ≠ 0` and
-`y ⊆ x` give `f y ≠ 0` (Møller and Waagepetersen, (6.9)). Its *Papangelou intensity*
-`papangelou f x ξ` is the ratio `f (x ∪ {ξ}) / f x`; the configuration comes first and the point
-second, and in a group with zero the ratio is `0` where `f x = 0` (Møller and Waagepetersen,
-Definition 6.1). The values may lie in any group with zero, such as `ℝ≥0` or `ℝ`.
+A function $`f` on the finite subsets of a type $`\alpha`, such as the unnormalised density of a
+finite point process, is _hereditary_ if its support is closed under taking subsets: $`f x \ne 0`
+and $`y \subseteq x` give $`f y \ne 0` (Møller and Waagepetersen, (6.9)). Its _Papangelou intensity_
+$`\operatorname{papangelou}(f, x, \xi)` is the ratio $`f(x \cup \{\xi\}) / f(x)`; the configuration
+comes first and the point second, and in a group with zero the ratio is $`0` where $`f(x) = 0`
+(Møller and Waagepetersen, Definition 6.1). The values may lie in any group with zero, such as
+$`\mathbb{R}\ge0` or $`\mathbb{R}`.
 
 ## Main results
 
-* `TauCeti.Probability.IsHereditary`: hereditary functions on finite sets.
-* `TauCeti.Probability.papangelou`: the Papangelou intensity.
-* `TauCeti.Probability.IsHereditary.papangelou_mul`: for hereditary `f`,
-  `papangelou f x ξ * f x = f (x ∪ {ξ})`.
-* `TauCeti.Probability.eq_mul_prod_papangelou`: a hereditary `f` is `f ∅` times the product of
-  its Papangelou intensities along any list of points, repetitions allowed (van Lieshout (2019),
-  Theorem 4.3, p. 109).
-* `TauCeti.Probability.IsHereditary.mul_apply_empty_eq_of_papangelou_eq`: hereditary functions
-  with the same Papangelou intensities at `x` are proportional there, `f x * g ∅ = g x * f ∅`.
+* {forward}`TauCeti.Probability.IsHereditary`: hereditary functions on finite sets.
+* {forward}`TauCeti.Probability.papangelou`: the Papangelou intensity.
+* {forward}`TauCeti.Probability.IsHereditary.papangelou_mul`: for hereditary $`f`,
+  $`\operatorname{papangelou}(f, x, \xi) \cdot f(x) = f(x \cup \{\xi\})`.
+* {forward}`TauCeti.Probability.eq_mul_prod_papangelou`: a hereditary $`f` is $`f \emptyset` times
+  the product of its Papangelou intensities along any list of points, repetitions allowed (van
+  Lieshout (2019), Theorem 4.3, p. 109).
+* {forward}`TauCeti.Probability.IsHereditary.mul_apply_empty_eq_of_papangelou_eq`: hereditary
+  functions with the same Papangelou intensities at $`x` are proportional there,
+  $`f(x) \cdot g \emptyset = g(x) \cdot f \emptyset`.
 
 ## References
 
 * J. Møller and R. P. Waagepetersen, *Statistical Inference and Simulation for Spatial Point
   Processes*, Chapman & Hall/CRC, 2004, Chapter 6.
-* M. N. M. van Lieshout, *Theory of Spatial Statistics*, Chapman & Hall/CRC, 2019, Chapter 4.
+* M. N. M. van Lieshout, _Theory of Spatial Statistics_, Chapman & Hall/CRC, 2019, Chapter 4.
 
-The definitions are adapted from `MSSS/GibbsPointProcesses/Finite.lean` of
-https://github.com/bjbraams/lean-MSSS.
+The definitions are adapted from
+[MSSS/GibbsPointProcesses/Finite.lean](https://github.com/bjbraams/lean-MSSS/blob/main/MSSS/GibbsPointProcesses/Finite.lean)
+of https://github.com/bjbraams/lean-MSSS.
 -/
 
 public section
@@ -49,8 +55,8 @@ section Hereditary
 
 variable [Zero M] {f : Finset α → M}
 
-/-- A function on finite sets is *hereditary* if its support is closed under taking subsets:
-`f x ≠ 0` and `y ⊆ x` give `f y ≠ 0`. -/
+/-- A function on finite sets is _hereditary_ if its support is closed under taking subsets:
+$`f x \ne 0` and $`y \subseteq x` give $`f y \ne 0`. -/
 def IsHereditary (f : Finset α → M) : Prop :=
   ∀ x y, y ⊆ x → f x ≠ 0 → f y ≠ 0
 
@@ -73,8 +79,9 @@ section Papangelou
 
 variable [DecidableEq α]
 
-/-- The *Papangelou intensity* `f (x ∪ {ξ}) / f x` of a function `f` on finite sets, at the
-configuration `x` and the point `ξ`. In a group with zero it is `0` where `f x = 0`. -/
+/-- The _Papangelou intensity_ {lean}`f (x ∪ {ξ}) / f x` of a function {lean}`f` on finite sets, at
+the configuration {lean}`x` and the point {lean}`ξ`. In a group with zero it is $`0` where
+{lean}`f x = 0`. -/
 def papangelou [GroupWithZero M] (f : Finset α → M) (x : Finset α) (ξ : α) : M :=
   f (insert ξ x) / f x
 
@@ -86,17 +93,17 @@ theorem papangelou_def : papangelou f x ξ = f (insert ξ x) / f x :=
   (rfl)
 
 /-- The Papangelou intensity vanishes where the function vanishes, whatever its value at
-`x ∪ {ξ}`. -/
+{lean}`x ∪ {ξ}`. -/
 theorem papangelou_of_eq_zero (hx : f x = 0) : papangelou f x ξ = 0 := by
   rw [papangelou_def, hx, div_zero]
 
-/-- The Papangelou intensity at a point already in the configuration is `1` where the function
+/-- The Papangelou intensity at a point already in the configuration is $`1` where the function
 is nonzero. -/
 theorem papangelou_of_mem (hξ : ξ ∈ x) (hx : f x ≠ 0) : papangelou f x ξ = 1 := by
   rw [papangelou_def, Finset.insert_eq_of_mem hξ, div_self hx]
 
 /-- For a hereditary function, multiplying by the Papangelou intensity adds the point:
-`papangelou f x ξ * f x = f (x ∪ {ξ})`. -/
+{lean}`papangelou f x ξ * f x = f (x ∪ {ξ})`. -/
 theorem IsHereditary.papangelou_mul (hf : IsHereditary f) (x : Finset α) (ξ : α) :
     papangelou f x ξ * f x = f (insert ξ x) := by
   by_cases hx : f x = 0
@@ -105,9 +112,10 @@ theorem IsHereditary.papangelou_mul (hf : IsHereditary f) (x : Finset α) (ξ : 
 
 end GroupWithZero
 
-/-- A hereditary function is `f ∅` times the product of its Papangelou intensities along any
-list of points: `f {x₁, …, xₙ} = f ∅ * ∏ᵢ papangelou f {x₁, …, x_{i-1}} xᵢ`. Repeated entries
-are allowed; where `f {x₁, …, xₙ} = 0` both sides vanish. -/
+/-- A hereditary function is $`f \emptyset` times the product of its Papangelou intensities along
+any list of points:
+$`f(\{x_1, \ldots, x_n\}) = f(\emptyset) \cdot \prod_i \operatorname{papangelou}(f, \{x_1, \ldots, x_{i-1}\}, x_i)`.
+Repeated entries are allowed; where $`f(\{x_1, \ldots, x_n\}) = 0` both sides vanish. -/
 theorem eq_mul_prod_papangelou [CommGroupWithZero M] {f : Finset α → M}
     (hf : IsHereditary f) (l : List α) :
     f l.toFinset = f ∅ * ∏ i : Fin l.length, papangelou f (l.take i).toFinset l[i] := by
@@ -124,8 +132,9 @@ theorem eq_mul_prod_papangelou [CommGroupWithZero M] {f : Finset α → M}
       simp [List.take_append_of_le_length i.isLt.le, List.getElem_append_left]
     · simp
 
-/-- Two hereditary functions whose Papangelou intensities agree at each point `ξ` of `x` and
-each subset of `x` not containing `ξ` are proportional at `x`: `f x * g ∅ = g x * f ∅`. -/
+/-- Two hereditary functions whose Papangelou intensities agree at each point $`\xi` of {lean}`x`
+and each subset of {lean}`x` not containing $`\xi` are proportional at {lean}`x`:
+{lean}`f x * g ∅ = g x * f ∅`. -/
 theorem IsHereditary.mul_apply_empty_eq_of_papangelou_eq [CommGroupWithZero M]
     {f g : Finset α → M} (hf : IsHereditary f) (hg : IsHereditary g) {x : Finset α}
     (h : ∀ ξ ∈ x, ∀ y ⊆ x, ξ ∉ y → papangelou f y ξ = papangelou g y ξ) :

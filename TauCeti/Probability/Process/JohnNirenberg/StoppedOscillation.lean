@@ -9,43 +9,50 @@ public import Mathlib.Probability.Process.Stopping
 import TauCeti.MeasureTheory.Function.LpSeminorm.GeometricTail
 import TauCeti.Probability.Process.Adapted
 import TauCeti.Probability.Process.HittingTime.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stopped oscillation bounds and their geometric tails
 
-Let `f : ℤ → Ω → E` be strongly adapted to a filtration `ℱ` indexed by `ℤ`. For a time `k`, the
-*running oscillation after `k`* is `⨆ n ≥ k, ‖fₙ - fₖ₋₁‖`: it measures how far the sequence moves
-from the last value `fₖ₋₁` known before time `k`.
+Let $`f : \mathbb{Z} \to \Omega \to E` be strongly adapted to a filtration $`\mathcal{F}` indexed by
+$`\mathbb{Z}`. For a time $`k`, the _running oscillation after $`k`_ is
+$`\sup_{n \ge k} \|f_n - f_{k-1}\|`: it measures how far the sequence moves from the last value
+$`f_{k-1}` known before time $`k`.
 
-`TauCeti.StoppedOscillationBound μ ℱ f a η` says that the oscillation from time `k` stopped at an
-arbitrary stopping time `τ ≥ k` exceeds the height `a` on at most the fraction `η` of every
-`ℱₖ`-measurable set. Only finite values of `τ` count. The bound is unfolded by
-`TauCeti.stoppedOscillationBound_def` and applied to a given stopping time by
-`TauCeti.StoppedOscillationBound.measure_inter_le`. Testing with the first time the oscillation
-exceeds `a`, this is equivalent to the same bound for the running oscillation itself
-(`TauCeti.stoppedOscillationBound_iff`). A bound at deterministic times `n ≥ k` alone gives the
-stopped bound at double the height and fraction
-(`TauCeti.stoppedOscillationBound_two_mul_of_measure_inter_lt_le`): above height `2a` at the
-stopping time `j`, the oscillation exceeds `a` either at a later deterministic time `L` or from
-`j` to `L`, and the second event is controlled on the `ℱⱼ`-measurable stopping sets.
+For a measure $`\mu`, {forward}`TauCeti.StoppedOscillationBound` $`\mu\ \mathcal{F}\ f\ a\ \eta`
+says that the oscillation from time $`k` stopped at an arbitrary stopping time $`\tau \ge k`
+exceeds the height $`a` on at most the fraction $`\eta` of every $`\mathcal{F}_k`-measurable set.
+Only finite values of $`\tau` count. The bound is unfolded by
+{forward}`TauCeti.stoppedOscillationBound_def` and applied to a given stopping time by
+{forward}`TauCeti.StoppedOscillationBound.measure_inter_le`. Testing with the first time the
+oscillation exceeds $`a`, this is equivalent to the same bound for the running oscillation itself
+({forward}`TauCeti.stoppedOscillationBound_iff`). A bound at deterministic times $`n \ge k` alone
+gives the stopped bound at double the height and fraction
+({forward}`TauCeti.stoppedOscillationBound_two_mul_of_measure_inter_lt_le`): above height $`2a` at
+the stopping time $`j`, the oscillation exceeds $`a` either at a later deterministic time $`L` or
+from $`j` to $`L`, and the second event is controlled on the $`\mathcal{F}_j`-measurable stopping
+sets.
 
 Successive crossings turn such a bound into recursive decay of the running oscillation
-(`TauCeti.StoppedOscillationBound.measure_inter_add_lt_iSup_le`): on `A ∈ ℱₖ`,
+({forward}`TauCeti.StoppedOscillationBound.measure_inter_add_lt_iSup_le`): on
+$`A \in \mathcal{F}_k`,
 
-`μ (A ∩ {t + a < ⨆ n ≥ k, ‖fₙ - fₖ₋₁‖}) ≤ η μ (A ∩ {t < ⨆ n ≥ k, ‖fₙ - fₖ₋₁‖})`
+$`\mu(A \cap \{t + a < \sup_{n \ge k} \|f_n - f_{k-1}\|\}) \le \eta\, \mu(A \cap \{t < \sup_{n \ge k} \|f_n - f_{k-1}\|\})`
 
-for every level `t`. Indeed, split according to the first time `j` the oscillation exceeds `t`.
-Before `j` the oscillation stays below `t`, so exceeding `t + a` afterwards forces the oscillation
-restarted at `j` to exceed `a`. The bound applies to each crossing set, which lies in `ℱⱼ`.
-Combined with `TauCeti.eLpNorm_le_of_measure_lt_add_le`, this bounds every moment of the running
-oscillation on `A` by `a (1 - η^(1/p))⁻¹ μ(A)^(1/p)`
-(`TauCeti.StoppedOscillationBound.eLpNorm_restrict_iSup_le`). This is the recursive half of the
-John–Nirenberg inequality for adapted sequences, in which a bound on stopped moments of the
+for every level $`t`. Indeed, split according to the first time $`j` the oscillation exceeds $`t`.
+Before $`j` the oscillation stays below $`t`, so exceeding $`t + a` afterwards forces the
+oscillation restarted at $`j` to exceed $`a`. The bound applies to each crossing set, which lies in
+$`\mathcal{F}_j`. Combined with {name}`TauCeti.eLpNorm_le_of_measure_lt_add_le`, this bounds every
+moment of the running oscillation on $`A` by $`a (1 - \eta^{1/p})^{-1} \mu(A)^{1/p}`
+({forward}`TauCeti.StoppedOscillationBound.eLpNorm_restrict_iSup_le`). This is the recursive half of
+the John–Nirenberg inequality for adapted sequences, in which a bound on stopped moments of the
 oscillation produces the stopped bound by Markov's inequality.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Section 3.2.d, pp. 187–191.
 -/
 
@@ -59,17 +66,17 @@ namespace TauCeti
 variable {Ω E : Type*} {m : MeasurableSpace Ω} [SeminormedAddCommGroup E] {μ : Measure Ω}
   {F : Filtration ℤ m} {f : ℤ → Ω → E} {a : ℝ≥0} {η : ℝ≥0∞}
 
-/-- A distributional bound on the oscillation of `f`, tested at arbitrary stopping times. For every
-time `k`, every `ℱₖ`-measurable set `A` and every stopping time `τ ≥ k` on `A`, the stopped
-oscillation `‖f_τ - fₖ₋₁‖` exceeds `a` on at most the fraction `η` of `A`. Only finite values of
-the stopping time count. -/
+/-- A distributional bound on the oscillation of {lean}`f`, tested at arbitrary stopping times. For
+every time $`k`, every $`\mathcal{F}_k`-measurable set $`A` and every stopping time $`\tau \ge k` on
+$`A`, the stopped oscillation $`\|f_{\tau} - f_{k-1}\|` exceeds {lean}`a` on at most the fraction
+{lean}`η` of $`A`. Only finite values of the stopping time count. -/
 def StoppedOscillationBound (μ : Measure Ω) (F : Filtration ℤ m) (f : ℤ → Ω → E) (a : ℝ≥0)
     (η : ℝ≥0∞) : Prop :=
   ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A → ∀ τ : Ω → WithTop ℤ, IsStoppingTime F τ →
     (∀ ω ∈ A, (k : WithTop ℤ) ≤ τ ω) →
     μ (A ∩ {ω | ∃ j : ℤ, τ ω = j ∧ (a : ℝ≥0∞) < ‖f j ω - f (k - 1) ω‖ₑ}) ≤ η * μ A
 
-/-- Unfolding of `TauCeti.StoppedOscillationBound`, for proving the bound directly from its
+/-- Unfolding of {name}`TauCeti.StoppedOscillationBound`, for proving the bound directly from its
 stopped-tail estimate. -/
 theorem stoppedOscillationBound_def : StoppedOscillationBound μ F f a η ↔
     ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A → ∀ τ : Ω → WithTop ℤ, IsStoppingTime F τ →
@@ -77,24 +84,25 @@ theorem stoppedOscillationBound_def : StoppedOscillationBound μ F f a η ↔
       μ (A ∩ {ω | ∃ j : ℤ, τ ω = j ∧ (a : ℝ≥0∞) < ‖f j ω - f (k - 1) ω‖ₑ}) ≤ η * μ A :=
   Iff.rfl
 
-/-- Apply a stopped oscillation bound at a time `k`, a set `A ∈ ℱₖ` and a stopping time `τ ≥ k`
-on `A`: the oscillation stopped at `τ` exceeds `a` on at most the fraction `η` of `A`. -/
+/-- Apply a stopped oscillation bound at a time {lean}`k`, a set $`A \in \mathcal{F}_k` and a
+stopping time $`\tau \ge k` on {lean}`A`: the oscillation stopped at {lean}`τ` exceeds {lean}`a` on
+at most the fraction {lean}`η` of {lean}`A`. -/
 theorem StoppedOscillationBound.measure_inter_le (h : StoppedOscillationBound μ F f a η)
     {k : ℤ} {A : Set Ω} (hA : MeasurableSet[F k] A) {τ : Ω → WithTop ℤ} (hτ : IsStoppingTime F τ)
     (hk : ∀ ω ∈ A, (k : WithTop ℤ) ≤ τ ω) :
     μ (A ∩ {ω | ∃ j : ℤ, τ ω = j ∧ (a : ℝ≥0∞) < ‖f j ω - f (k - 1) ω‖ₑ}) ≤ η * μ A :=
   h k A hA τ hτ hk
 
-/-- The first time after `k` at which the oscillation `‖fₙ - fₖ₋₁‖` exceeds `t` is a stopping
-time. -/
+/-- The first time after {lean}`k` at which the oscillation $`\|f_n - f_{k-1}\|` exceeds {lean}`t`
+is a stopping time. -/
 private theorem isStoppingTime_firstCrossing (hf : StronglyAdapted F f) (k : ℤ) (t : ℝ≥0∞) :
     IsStoppingTime F
       (fun ω ↦ Function.hittingAfter (fun n ↦ ‖f n ω - f (k - 1) ω‖ₑ) (Ioi t) k) :=
   isStoppingTime_hittingAfter_int fun n hn ↦
     measurableSet_lt measurable_const (hf.measurable_eNorm_sub_of_le le_rfl (by omega))
 
-/-- Where the running oscillation after `k` exceeds `t`, the first time after `k` at which the
-oscillation `‖fₙ - fₖ₋₁‖` exceeds `t` is finite. -/
+/-- Where the running oscillation after {lean}`k` exceeds {lean}`t`, the first time after {lean}`k`
+at which the oscillation $`\|f_n - f_{k-1}\|` exceeds {lean}`t` is finite. -/
 private theorem exists_firstCrossing_eq {k : ℤ} {t : ℝ≥0∞} {ω : Ω}
     (h : t < ⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ) :
     ∃ j : ℤ, Function.hittingAfter (fun n ↦ ‖f n ω - f (k - 1) ω‖ₑ) (Ioi t) k = j := by
@@ -105,15 +113,16 @@ private theorem exists_firstCrossing_eq {k : ℤ} {t : ℝ≥0∞} {ω : Ω}
   obtain ⟨j, hj⟩ := WithTop.ne_top_iff_exists.1 hne
   exact ⟨j, hj.symm⟩
 
-/-- The first time after `k` at which the oscillation `‖fₙ - fₖ₋₁‖` exceeds `t` is `j` exactly
-when the oscillation exceeds `t` at `j ≥ k` and at no time in `[k, j)`. -/
+/-- The first time after {lean}`k` at which the oscillation $`\|f_n - f_{k-1}\|` exceeds {lean}`t`
+is {lean}`j` exactly when the oscillation exceeds {lean}`t` at $`j \ge k` and at no time in
+$`[k, j)`. -/
 private theorem firstCrossing_eq_iff {k j : ℤ} {t : ℝ≥0∞} {ω : Ω} :
     Function.hittingAfter (fun n ↦ ‖f n ω - f (k - 1) ω‖ₑ) (Ioi t) k = j ↔
       k ≤ j ∧ t < ‖f j ω - f (k - 1) ω‖ₑ ∧ ∀ i ∈ Ico k j, ¬t < ‖f i ω - f (k - 1) ω‖ₑ :=
   hittingAfter_eq_iff_int (u := fun n ω ↦ ‖f n ω - f (k - 1) ω‖ₑ)
 
 /-- A stopped oscillation bound controls the running oscillation itself: test it with the first
-time the oscillation exceeds `a`. -/
+time the oscillation exceeds {lean}`a`. -/
 theorem StoppedOscillationBound.measure_inter_lt_iSup_le (hf : StronglyAdapted F f)
     (h : StoppedOscillationBound μ F f a η) {k : ℤ} {A : Set Ω} (hA : MeasurableSet[F k] A) :
     μ (A ∩ {ω | (a : ℝ≥0∞) < ⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ}) ≤ η * μ A := by
@@ -136,15 +145,16 @@ theorem stoppedOscillationBound_of_measure_inter_lt_iSup_le
   exact ⟨hωA, lt_of_lt_of_le hlt (le_iSup₂_of_le j hkj le_rfl)⟩
 
 /-- For a strongly adapted sequence, a stopped oscillation bound is equivalent to the same bound
-for the running oscillation `⨆ n ≥ k, ‖fₙ - fₖ₋₁‖`. -/
+for the running oscillation $`\sup_{n \ge k} \|f_n - f_{k-1}\|`. -/
 theorem stoppedOscillationBound_iff (hf : StronglyAdapted F f) :
     StoppedOscillationBound μ F f a η ↔ ∀ (k : ℤ) (A : Set Ω), MeasurableSet[F k] A →
       μ (A ∩ {ω | (a : ℝ≥0∞) < ⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ}) ≤ η * μ A :=
   ⟨fun h _ _ hA ↦ h.measure_inter_lt_iSup_le hf hA,
     stoppedOscillationBound_of_measure_inter_lt_iSup_le⟩
 
-/-- The part of `A` where the oscillation `‖fₙ - fₖ₋₁‖` first exceeds the level `t` at time `j`:
-the fibre over `j` of the first time after `k` at which the oscillation exceeds `t`. -/
+/-- The part of {lean}`A` where the oscillation $`\|f_n - f_{k-1}\|` first exceeds the level
+{lean}`t` at time {lean}`j`: the fibre over {lean}`j` of the first time after {lean}`k` at which the
+oscillation exceeds {lean}`t`. -/
 private def firstCrossing (f : ℤ → Ω → E) (k : ℤ) (t : ℝ≥0∞) (A : Set Ω) (j : ℤ) : Set Ω :=
   A ∩ {ω | Function.hittingAfter (fun n ↦ ‖f n ω - f (k - 1) ω‖ₑ) (Ioi t) k = j}
 
@@ -161,7 +171,8 @@ private theorem pairwise_disjoint_firstCrossing (k : ℤ) (t : ℝ≥0∞) (A : 
     Pairwise (Function.onFun Disjoint (firstCrossing f k t A)) := fun _ _ hij ↦
   disjoint_left.2 fun _ hi hj ↦ hij (WithTop.coe_injective (hi.2.symm.trans hj.2))
 
-/-- The first-crossing sets exhaust the part of `A` where the running oscillation exceeds `t`. -/
+/-- The first-crossing sets exhaust the part of {lean}`A` where the running oscillation exceeds
+{lean}`t`. -/
 private theorem iUnion_firstCrossing (k : ℤ) (t : ℝ≥0∞) (A : Set Ω) :
     ⋃ j, firstCrossing f k t A j = A ∩ {ω | t < ⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ} := by
   simp only [firstCrossing, ← inter_iUnion]
@@ -172,8 +183,8 @@ private theorem iUnion_firstCrossing (k : ℤ) (t : ℝ≥0∞) (A : Set Ω) :
   obtain ⟨hkj, hjt, -⟩ := firstCrossing_eq_iff.1 hj
   exact lt_of_lt_of_le hjt (le_iSup₂_of_le j hkj le_rfl)
 
-/-- After the first crossing of `t` at time `j`, exceeding `t + a` forces the oscillation
-restarted at `j` above `a`. -/
+/-- After the first crossing of {lean}`t` at time {lean}`j`, exceeding $`t + a` forces the
+oscillation restarted at {lean}`j` above {lean}`a`. -/
 private theorem firstCrossing_inter_subset (k : ℤ) (t : ℝ≥0∞) (A : Set Ω) (j : ℤ) :
     firstCrossing f k t A j ∩ {ω | t + a < ⨆ n ≥ k, ‖f n ω - f (k - 1) ω‖ₑ} ⊆
       firstCrossing f k t A j ∩ {ω | (a : ℝ≥0∞) < ⨆ n ≥ j, ‖f n ω - f (j - 1) ω‖ₑ} := by
@@ -196,9 +207,9 @@ private theorem firstCrossing_inter_subset (k : ℤ) (t : ℝ≥0∞) (A : Set �
   rw [add_comm] at this
   exact lt_irrefl _ this
 
-/-- **Successive crossings.** Under a stopped oscillation bound with height `a` and fraction `η`,
-raising the level of the running oscillation after time `k` by `a` multiplies the measure of its
-superlevel set inside any `A ∈ ℱₖ` by at most `η`. -/
+/-- *Successive crossings.* Under a stopped oscillation bound with height {lean}`a` and fraction
+{lean}`η`, raising the level of the running oscillation after time {lean}`k` by {lean}`a` multiplies
+the measure of its superlevel set inside any $`A \in \mathcal{F}_k` by at most {lean}`η`. -/
 theorem StoppedOscillationBound.measure_inter_add_lt_iSup_le (hf : StronglyAdapted F f)
     (h : StoppedOscillationBound μ F f a η) {k : ℤ} {A : Set Ω} (hA : MeasurableSet[F k] A)
     (t : ℝ≥0∞) :
@@ -225,10 +236,10 @@ theorem StoppedOscillationBound.measure_inter_add_lt_iSup_le (hf : StronglyAdapt
           (pairwise_disjoint_firstCrossing k t A)
           fun j ↦ F.le j _ (measurableSet_firstCrossing hf hA t j)]
 
-/-- **Moments of the running oscillation.** Under a stopped oscillation bound with height `a > 0`
-and fraction `η`, the `Lᵖ` norm on `A ∈ ℱₖ` of the running oscillation after time `k` is at most
-`a (1 - η^(1/p))⁻¹ μ(A)^(1/p)`, for every `1 ≤ p`. The bound is finite when `η < 1`, `p < ∞` and
-`μ A < ∞`. -/
+/-- *Moments of the running oscillation.* Under a stopped oscillation bound with height $`a > 0` and
+fraction {lean}`η`, the $`L^p` norm on $`A \in \mathcal{F}_k` of the running oscillation after time
+{lean}`k` is at most $`a (1 - \eta^{1/p})^{-1} \mu(A)^{1/p}`, for every $`1 \le p`. The bound is
+finite when $`\eta < 1`, $`p < \infty` and {lean}`μ A < ∞`. -/
 theorem StoppedOscillationBound.eLpNorm_restrict_iSup_le (hf : StronglyAdapted F f)
     (h : StoppedOscillationBound μ F f a η) (ha : 0 < a) {k : ℤ} {A : Set Ω}
     (hA : MeasurableSet[F k] A) {p : ℝ≥0∞} (hp : 1 ≤ p) :
@@ -243,8 +254,8 @@ theorem StoppedOscillationBound.eLpNorm_restrict_iSup_le (hf : StronglyAdapted F
     rw [Measure.restrict_apply' hA']
     exact measure_mono inter_subset_right
 
-/-- Above height `2a` at a time `j ≤ L`, the oscillation from `k` exceeds `a` either at the horizon
-`L` or from `j` to `L`. -/
+/-- Above height $`2a` at a time $`j \le L`, the oscillation from {lean}`k` exceeds {lean}`a` either
+at the horizon {lean}`L` or from $`j` to {lean}`L`. -/
 private theorem stopped_two_mul_subset {k L : ℤ} {A : Set Ω} {τ : Ω → WithTop ℤ}
     (hk : ∀ ω ∈ A, (k : WithTop ℤ) ≤ τ ω) :
     A ∩ {ω | ∃ j : ℤ, j ≤ L ∧ τ ω = j ∧ ((2 * a : ℝ≥0) : ℝ≥0∞) < ‖f j ω - f (k - 1) ω‖ₑ} ⊆
@@ -271,9 +282,9 @@ private theorem stopped_two_mul_subset {k L : ℤ} {A : Set Ω} {τ : Ω → Wit
           eNorm_add_le (f j ω - f L ω) (f L ω - f (k - 1) ω)
     _ ≤ a + a := add_le_add hle (not_lt.1 hL)
 
-/-- At a fixed horizon `k + N`, a deterministic-time oscillation bound with height `a` and fraction
-`η` controls the oscillation stopped at a time `τ ≥ k` that is at most the horizon, at height `2a`
-and fraction `2η`. -/
+/-- At a fixed horizon $`k + N`, a deterministic-time oscillation bound with height {lean}`a` and
+fraction {lean}`η` controls the oscillation stopped at a time $`\tau \ge k` that is at most the
+horizon, at height $`2a` and fraction $`2\eta`. -/
 private theorem measure_stopped_le_horizon (hf : StronglyAdapted F f)
     (h : ∀ k n : ℤ, k ≤ n → ∀ A : Set Ω, MeasurableSet[F k] A →
       μ (A ∩ {ω | (a : ℝ≥0∞) < ‖f n ω - f (k - 1) ω‖ₑ}) ≤ η * μ A)
@@ -308,9 +319,10 @@ private theorem measure_stopped_le_horizon (hf : StronglyAdapted F f)
         exact iUnion₂_subset fun j _ ↦ inter_subset_left.trans inter_subset_left
     _ = 2 * η * μ A := by ring
 
-/-- **Stopping a deterministic-time oscillation bound.** If for all times `k ≤ n` and all
-`A ∈ ℱₖ` the oscillation `‖fₙ - fₖ₋₁‖` exceeds `a` on at most the fraction `η` of `A`, then `f`
-satisfies the stopped oscillation bound at height `2a` with fraction `2η`. -/
+/-- *Stopping a deterministic-time oscillation bound.* If for all times $`k \le n` and all
+$`A \in \mathcal{F}_k` the oscillation $`\|f_n - f_{k-1}\|` exceeds {lean}`a` on at most the
+fraction {lean}`η` of {lean}`A`, then {lean}`f` satisfies the stopped oscillation bound at height
+$`2a` with fraction $`2\eta`. -/
 theorem stoppedOscillationBound_two_mul_of_measure_inter_lt_le (hf : StronglyAdapted F f)
     (h : ∀ k n : ℤ, k ≤ n → ∀ A : Set Ω, MeasurableSet[F k] A →
       μ (A ∩ {ω | (a : ℝ≥0∞) < ‖f n ω - f (k - 1) ω‖ₑ}) ≤ η * μ A) :

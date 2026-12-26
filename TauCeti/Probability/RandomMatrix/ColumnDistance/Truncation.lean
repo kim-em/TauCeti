@@ -10,53 +10,59 @@ public import TauCeti.Probability.RandomMatrix.ColumnDistance.Basic
 import TauCeti.Analysis.InnerProductSpace.Projection.SupSpan
 import TauCeti.MeasureTheory.Measure.Real
 import TauCeti.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Row distances of shifted matrices with i.i.d. entries of an arbitrary law
 
-Let the entries of a random matrix `X` be independent with a common law `μ` on `ℂ`, of which no
-moment is assumed, and let `A = D + a • X` for a deterministic matrix `D` and a scalar `a`.
-This file bounds the probability that some row of `A`, among `card r` distinct chosen rows, has
-distance strictly less than `‖a‖ (1 - ε) σ √(d - (M + 1))` to the span of the other chosen rows,
-where `d` is the number of columns minus the number of chosen rows. As in
-`ProbabilityTheory.measure_pi_infDist_lt_le`, a measurable set `S` describes the truncation:
-under `μ[|S]` deviations from the mean are bounded by `b` and have second moment at least
-`σ ^ 2`. The bound is `card r * (β + γ)`: the number of chosen rows times the sum of the binomial
-term `β = (card n).choose (M + 1) * μ Sᶜ ^ (M + 1)` and the exponential term
-`γ = 2 exp (-c min (ε² d' / K²) (ε d' / K))`, with `d' = d - (M + 1)`, `K = (b / σ) ^ 2` and
-`c = 1 / 150528`. Both `d` and `d'` use natural subtraction, so they are zero when the subtracted
-count is at least the dimension.
+Let the entries of a random matrix $`X` be independent with a common law $`\mu` on $`\mathbb{C}`, of
+which no moment is assumed, and let $`A = D + a \cdot X` for a deterministic matrix $`D` and a
+scalar $`a`. This file bounds the probability that some row of $`A`, among $`\operatorname{card} r`
+distinct chosen rows, has distance strictly less than
+$`\|a\| (1 - \varepsilon) \sigma \sqrt{d - (M + 1)}` to the span of the other chosen rows, where
+$`d` is the number of columns minus the number of chosen rows. As in
+{name}`ProbabilityTheory.measure_pi_infDist_lt_le`, a measurable set $`S` describes the truncation:
+under $`\mu[|S]` deviations from the mean are bounded by $`b` and have second moment at least
+$`\sigma^2`. The bound is $`\operatorname{card} r \cdot (\beta + \gamma)`: the number of chosen rows
+times the sum of the binomial term
+$`\beta = \binom{\operatorname{card} n}{M + 1} \cdot \mu(S^c)^{M + 1}` and the exponential term
+$`\gamma = 2 \exp(-c \min(\varepsilon^2 d' / K^2, \varepsilon d' / K))`, with $`d' = d - (M + 1)`,
+$`K = (b / \sigma)^2` and $`c = 1 / 150528`. Both $`d` and $`d'` use natural subtraction, so they
+are zero when the subtracted count is at least the dimension.
 
-For square matrices of size `N + 1`, these finite-dimensional bounds, with a truncation level
-growing with the dimension, are only the input to a summability (Borel–Cantelli) argument over
-`N`. That argument is what gives, for almost every realization, the row-distance hypothesis of
-`Matrix.log_tail_zero_of_row_distances`: for all large `N` and every number `k` of deleted rows
-with `k₀ N ≤ k ≤ N / 2`, for a cutoff function `k₀ : ℕ → ℕ`, one family of all but `k` rows,
-with all columns kept, whose distances to the spans of the other rows of the family are at least
-`c₀ √((k + 1) / (N + 1))` for a constant `c₀ > 0`. That theorem turns these distances into lower
-bounds on the intermediate singular values through
-`Matrix.le_singularValues_rev_of_le_infDist_row_span`. When, in addition, the cutoff satisfies
-`k₀ N log (N + 1) / (N + 1) → 0` and the least singular value is eventually at least
-`(N + 1) ^ (-B)` for some `B`, it shows that the logarithmic tails of the singular-value measures
-vanish at zero, as needed in Girko's hermitization.
+For square matrices of size $`N + 1`, these finite-dimensional bounds, with a truncation level
+growing with the dimension, are only the input to a summability (Borel–Cantelli) argument over $`N`.
+That argument is what gives, for almost every realization, the row-distance hypothesis of
+{name (scope := "TauCeti.Analysis.Matrix.SpectralMeasure.LogarithmicTail")}`Matrix.log_tail_zero_of_row_distances`:
+for all large $`N` and every number $`k` of deleted rows with $`k_0 N \le k \le N / 2`, for a cutoff
+function $`k_0 : \mathbb{N} \to \mathbb{N}`, one family of all but $`k` rows, with all columns kept,
+whose distances to the spans of the other rows of the family are at least
+$`c_0 \sqrt{(k + 1) / (N + 1)}` for a constant $`c_0 > 0`. That theorem turns these distances into
+lower bounds on the intermediate singular values through
+{name (scope := "TauCeti.Analysis.Matrix.SingularValues.RowDistance")}`Matrix.le_singularValues_rev_of_le_infDist_row_span`.
+When, in addition, the cutoff satisfies $`k_0 N \log (N + 1) / (N + 1) \to 0` and the least singular
+value is eventually at least $`(N + 1)^{-B}` for some $`B`, it shows that the logarithmic tails of
+the singular-value measures vanish at zero, as needed in Girko's hermitization.
 
-The rows of `X` are independent, so given the other chosen rows of `A`, the row `Y` of `X` behind
-a chosen row still has i.i.d. coordinates of law `μ`; that row of `A` is `u + a • Y`, where `u` is
-the corresponding deterministic row of `D`.
-`ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi` applies to it; absorbing the
-shift costs at most one dimension.
+The rows of $`X` are independent, so given the other chosen rows of $`A`, the row $`Y` of $`X`
+behind a chosen row still has i.i.d. coordinates of law $`\mu`; that row of $`A` is
+$`u + a \cdot Y`, where $`u` is the corresponding deterministic row of $`D`.
+{name}`ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi` applies to it; absorbing
+the shift costs at most one dimension.
 
 ## Main results
 
-* `ProbabilityTheory.HasLaw.measureReal_exists_infDist_row_span_add_smul_lt_le_of_pi`: an upper
-  bound on the probability that some row of `D + a • X`, among an injective family of chosen
-  rows, has distance strictly less than the threshold to the span of the other chosen rows.
+* {forward}`ProbabilityTheory.HasLaw.measureReal_exists_infDist_row_span_add_smul_lt_le_of_pi`: an
+  upper bound on the probability that some row of $`D + a \cdot X`, among an injective family of
+  chosen rows, has distance strictly less than the threshold to the span of the other chosen rows.
 
 ## References
 
-* T. Tao and V. Vu, *Random matrices: the circular law*, Communications in Contemporary
+* T. Tao and V. Vu, _Random matrices: the circular law_, Communications in Contemporary
   Mathematics 10 (2008), Proposition 5.1.
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probability Surveys 9 (2012),
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probability Surveys 9 (2012),
   Lemma 4.13 and §4.2.
 -/
 
@@ -72,15 +78,17 @@ namespace ProbabilityTheory.HasLaw
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω} {μ : Measure ℂ} [IsProbabilityMeasure μ]
   {S : Set ℂ} {b σ : ℝ≥0}
 
-/-- **Row distances of a shifted matrix with i.i.d. entries.** Let `X` have i.i.d. entries of
-law `μ`, let `S`, `b` and `σ` describe the truncation as in
-`ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi`, and let `A = D + a • X`
-for a deterministic matrix `D` and a scalar `a`. For an injective family `e` of rows, the
-probability that some row `e j` has distance strictly less than `‖a‖ (1 - ε) σ √(d - (M + 1))` to
-the span of the other rows of the family, where `d = card n - card r`, is at most
-`card r * (β + γ)`, with the binomial term `β = (card n).choose (M + 1) * μ Sᶜ ^ (M + 1)`, the
-exponential term `γ = 2 exp (-c min (ε² d' / K²) (ε d' / K))`, `d' = d - (M + 1)`,
-`K = (b / σ) ^ 2` and `c = 1 / 150528`. Both `d` and `d'` use natural subtraction. -/
+/-- *Row distances of a shifted matrix with i.i.d. entries.* Let {lean}`X` have i.i.d. entries of
+law {lean}`μ`, let {lean}`S`, {lean}`b` and {lean}`σ` describe the truncation as in
+{name}`ProbabilityTheory.HasLaw.measureReal_infDist_add_smul_lt_le_of_pi`, and let
+$`A = D + a \cdot X` for a deterministic matrix {lean}`D` and a scalar {lean}`a`. For an injective
+family {lean}`e` of rows, the probability that some row $`e(j)` has distance strictly less than
+$`\|a\| (1 - \varepsilon) \sigma \sqrt{d - (M + 1)}` to the span of the other rows of the family,
+where $`d = \operatorname{card} n - \operatorname{card} r`, is at most
+$`\operatorname{card} r \cdot (\beta + \gamma)`, with the binomial term
+$`\beta = \binom{\operatorname{card} n}{M + 1} \cdot \mu(S^c)^{M + 1}`, the exponential term
+$`\gamma = 2 \exp(-c \min(\varepsilon^2 d' / K^2, \varepsilon d' / K))`, $`d' = d - (M + 1)`,
+$`K = (b / \sigma)^2` and $`c = 1 / 150528`. Both $`d` and $`d'` use natural subtraction. -/
 theorem measureReal_exists_infDist_row_span_add_smul_lt_le_of_pi {m n r : Type*} [Fintype m]
     [Fintype n] [Fintype r] {X : Ω → m × n → ℂ} (hX : HasLaw X (Measure.pi fun _ ↦ μ) P)
     (hS : MeasurableSet S) (hb : ∀ᵐ w ∂μ[|S], ‖w - ∫ v, v ∂μ[|S]‖ ≤ b)

@@ -8,25 +8,28 @@ module
 public import TauCeti.Analysis.Matrix.HoffmanWielandt
 public import TauCeti.Probability.Moments.Chebyshev
 public import TauCeti.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean-square perturbations of random spectral statistics
 
-The Hoffman–Wielandt bound transfers a small expected normalized squared Frobenius
-perturbation to a small difference of the empirical spectral averages of a Lipschitz test
-function, and to a tail bound for their difference. The matrices may be dependent, and only the
-squared Frobenius perturbation needs to be integrable. Without measurability, the event of a large
-difference need not be measurable, and the tail bound controls its outer measure; on a probability
-space it is an ordinary probability bound whenever that event is measurable. Likewise, the bound
-for the squared difference of the averages is an inequality between Bochner integrals: if that
-squared difference is not integrable, its integral is zero by convention. Almost-everywhere
-measurability of the matrices makes it integrable
-(`integrable_norm_integral_spectralMeasure_sub_sq`), and the bound is then genuine mean-square
-control. All matrix norms here are Frobenius norms.
+The Hoffman–Wielandt bound transfers a small expected normalized squared Frobenius perturbation to a
+small difference of the empirical spectral averages of a Lipschitz test function, and to a tail
+bound for their difference. The matrices may be dependent, and only the squared Frobenius
+perturbation needs to be integrable. Without measurability, the event of a large difference need not
+be measurable, and the tail bound controls its outer measure; on a probability space it is an
+ordinary probability bound whenever that event is measurable. Likewise, the bound for the squared
+difference of the averages is an inequality between Bochner integrals: if that squared difference is
+not integrable, its integral is zero by convention. Almost-everywhere measurability of the matrices
+makes it integrable
+({forward (full := TauCeti.Probability.integrable_norm_integral_spectralMeasure_sub_sq)}`integrable_norm_integral_spectralMeasure_sub_sq`),
+and the bound is then genuine mean-square control. All matrix norms here are Frobenius norms.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*,
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_,
   Cambridge University Press (2010), Lemma 2.1.19.
 -/
 
@@ -80,7 +83,7 @@ of the empirical spectral averages of every Lipschitz test function, with the no
 matrix dimension. The
 matrices need not be measurable, but then the squared difference may fail to be integrable and
 its integral is zero by convention. For almost everywhere measurable matrices,
-`integrable_norm_integral_spectralMeasure_sub_sq` gives integrability, and this is mean-square
+{name}`integrable_norm_integral_spectralMeasure_sub_sq` gives integrability, and this is mean-square
 control. -/
 theorem integral_norm_integral_spectralMeasure_sub_sq_le :
     ∫ ω, ‖(∫ x, f x ∂((A ω).spectralMeasure (hA ω) : Measure ℝ)) -
@@ -101,7 +104,7 @@ theorem integral_norm_integral_spectralMeasure_sub_sq_le :
 /-- A quantitative tail bound for the difference of the empirical spectral averages of a
 Lipschitz test function. The event need not be measurable, so this bounds its outer measure; on a
 probability space it is an ordinary probability bound whenever the event is measurable. The
-estimate includes constant test functions (`K = 0`). -/
+estimate includes constant test functions ($`K = 0`). -/
 theorem measure_norm_integral_spectralMeasure_sub_ge_le {ε : ℝ} (hε : 0 < ε) :
     P {ω | ε ≤ ‖(∫ x, f x ∂((A ω).spectralMeasure (hA ω) : Measure ℝ)) -
       ∫ x, f x ∂((B ω).spectralMeasure (hB ω) : Measure ℝ)‖} ≤

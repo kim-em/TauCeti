@@ -14,52 +14,58 @@ public import TauCeti.Probability.Distributions.Rademacher.Basic
 public import TauCeti.Probability.Distributions.Steinhaus.PhaseLaw
 public import TauCeti.Probability.RandomSums.Norm
 public import TauCeti.Probability.RandomSums.Symmetry
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Standard coefficient laws of random sums
 
-Random sums over `𝕜 = ℝ` or `ℂ` are mostly built from two kinds of scalar coefficients:
-*unit laws*, namely independent real signs over `ℝ` and uniform phases over `ℂ`, and
-*standard Gaussian laws*, the real standard normal law over `ℝ` and the circular complex
-Gaussian law with second absolute moment one over `ℂ`. This file gives field-uniform
-descriptions of both, so that statements about random sums can be made once over an
-`RCLike` field.
+Random sums over $`\mathbb{k} = \mathbb{R}` or $`\mathbb{C}` are mostly built from two kinds of
+scalar coefficients: _unit laws_, namely independent real signs over $`\mathbb{R}` and uniform
+phases over $`\mathbb{C}`, and _standard Gaussian laws_, the real standard normal law over
+$`\mathbb{R}` and the circular complex Gaussian law with second absolute moment one over
+$`\mathbb{C}`. This file gives field-uniform descriptions of both, so that statements about random
+sums can be made once over an {name}`RCLike` field.
 
-* `MeasureTheory.Measure.IsUnitLaw ν`: `ν` is concentrated on the scalars of norm one and
-  invariant under multiplication by each of them.
-* `MeasureTheory.Measure.IsStandardGaussianLaw ν`: each real projection `z ↦ re (a * z)` of
-  `ν` is a centred real Gaussian law with variance `‖a‖ ^ 2` over `ℝ` and `‖a‖ ^ 2 / 2` over
-  `ℂ`.
-* `MeasureTheory.Measure.isUnitLaw_phaseLaw`: the uniform law on the complex unit circle,
-  `TauCeti.Probability.phaseLaw` from `TauCeti.Probability.Distributions.Steinhaus.PhaseLaw`,
-  is a unit law.
+* {forward}`MeasureTheory.Measure.IsUnitLaw` $`\nu`: $`\nu` is concentrated on the scalars of
+  norm one and invariant under multiplication by each of them.
+* {forward}`MeasureTheory.Measure.IsStandardGaussianLaw` $`\nu`: each real projection
+  $`z \mapsto \operatorname{re}(a z)` of $`\nu` is a centred real Gaussian law with variance
+  $`\|a\|^2` over $`\mathbb{R}` and $`\|a\|^2 / 2` over $`\mathbb{C}`.
+* {forward}`MeasureTheory.Measure.isUnitLaw_phaseLaw`: the uniform law on the complex unit circle,
+  {name}`TauCeti.Probability.phaseLaw` from
+  {module}`TauCeti.Probability.Distributions.Steinhaus.PhaseLaw`, is a unit law.
 
-Both predicates determine the law: any two probability measures with `IsUnitLaw` agree
-(`MeasureTheory.Measure.IsUnitLaw.unique`), and so do any two laws with
-`IsStandardGaussianLaw` (`MeasureTheory.Measure.IsStandardGaussianLaw.unique`). The concrete
-witnesses are `TauCeti.Probability.rademacherMeasure` and `TauCeti.Probability.phaseLaw` for the
-unit laws, and `ProbabilityTheory.gaussianReal 0 1` and
-`TauCeti.Probability.properComplexGaussianScalar` for the Gaussian laws, which gives the
-characterizations `MeasureTheory.Measure.isUnitLaw_iff_eq_rademacherMeasure`,
-`MeasureTheory.Measure.isUnitLaw_iff_eq_phaseLaw`,
-`MeasureTheory.Measure.isStandardGaussianLaw_iff_eq_gaussianReal` and
-`MeasureTheory.Measure.isStandardGaussianLaw_iff_eq_properComplexGaussianScalar`.
+Both predicates determine the law: any two probability measures with
+{forward (full := MeasureTheory.Measure.IsUnitLaw)}`IsUnitLaw` agree
+({forward}`MeasureTheory.Measure.IsUnitLaw.unique`), and so do any two laws with
+{forward (full := MeasureTheory.Measure.IsStandardGaussianLaw)}`IsStandardGaussianLaw`
+({forward}`MeasureTheory.Measure.IsStandardGaussianLaw.unique`). The concrete witnesses are
+{name}`TauCeti.Probability.rademacherMeasure` and {name}`TauCeti.Probability.phaseLaw` for the unit
+laws, and {lean}`ProbabilityTheory.gaussianReal 0 1` and
+{name}`TauCeti.Probability.properComplexGaussianScalar` for the Gaussian laws, which gives the
+characterizations {forward}`MeasureTheory.Measure.isUnitLaw_iff_eq_rademacherMeasure`,
+{forward}`MeasureTheory.Measure.isUnitLaw_iff_eq_phaseLaw`,
+{forward}`MeasureTheory.Measure.isStandardGaussianLaw_iff_eq_gaussianReal` and
+{forward}`MeasureTheory.Measure.isStandardGaussianLaw_iff_eq_properComplexGaussianScalar`.
 
 Every positive moment of a unit probability law is one
-(`MeasureTheory.Measure.IsUnitLaw.eLpNorm_id`); a unit law of finite mass has finite moments at
-every exponent (`MeasureTheory.Measure.IsUnitLaw.memLp_id`), and every unit law is centred
-(`MeasureTheory.Measure.IsUnitLaw.integral_id`). A standard Gaussian law has finite moments of all
-finite orders (`MeasureTheory.Measure.IsStandardGaussianLaw.memLp_id`) and second absolute moment
-one (`MeasureTheory.Measure.IsStandardGaussianLaw.integral_norm_sq`). Together with
-`MeasureTheory.MemLp.lawNorm_ne_top` these make the random norms finite at every exponent for
+({forward}`MeasureTheory.Measure.IsUnitLaw.eLpNorm_id`); a unit law of finite mass has finite
+moments at every exponent ({forward}`MeasureTheory.Measure.IsUnitLaw.memLp_id`), and every unit law
+is centred ({forward}`MeasureTheory.Measure.IsUnitLaw.integral_id`). A standard Gaussian law has
+finite moments of all finite orders
+({forward}`MeasureTheory.Measure.IsStandardGaussianLaw.memLp_id`) and second absolute moment one
+({forward}`MeasureTheory.Measure.IsStandardGaussianLaw.integral_norm_sq`). Together with
+{name}`MeasureTheory.MemLp.lawNorm_ne_top` these make the random norms finite at every exponent for
 unit laws and at every finite exponent for standard Gaussian laws.
 
-Finally, `MeasureTheory.Measure.lawNorm_phaseLaw` identifies the random norm with independent
-phase coefficients with the torus model `TauCeti.steinhausMoment`.
+Finally, {forward}`MeasureTheory.Measure.lawNorm_phaseLaw` identifies the random norm with
+independent phase coefficients with the torus model {name}`TauCeti.steinhausMoment`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.1, pp. 2–14.
 -/
 
@@ -80,10 +86,11 @@ variable {𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace 𝕜]
 
 section UnitLaw
 
-/-- A *unit law* on `𝕜` is concentrated on the scalars of norm one and invariant under
-multiplication by each of them: over `ℝ` a symmetric law on `{-1, 1}`, over `ℂ` a
-rotation-invariant law on the unit circle. Probability mass one is not part of the predicate;
-a unit probability law is unique (`MeasureTheory.Measure.IsUnitLaw.unique`). -/
+/-- A _unit law_ on {lean}`𝕜` is concentrated on the scalars of norm one and invariant under
+multiplication by each of them: over $`\mathbb{R}` a symmetric law on {lean}`({-1, 1} : Set ℝ)`,
+over $`\mathbb{C}` a rotation-invariant law on the unit circle. Probability mass one is not part of
+the predicate; a unit probability law is unique ({forward}`MeasureTheory.Measure.IsUnitLaw.unique`).
+-/
 structure IsUnitLaw (ν : Measure 𝕜) : Prop where
   /-- A unit law is concentrated on the scalars of norm one. -/
   ae_norm_eq_one : ∀ᵐ z ∂ν, ‖z‖ = 1
@@ -132,7 +139,7 @@ theorem isUnitLaw_iff {ν : Measure 𝕜} :
   refine ⟨(measurable_const_mul a).aemeasurable, aemeasurable_id, ?_⟩
   simpa [smul_eq_mul] using h₂ a ha
 
-/-- There is only one unit probability law on `𝕜`. -/
+/-- There is only one unit probability law on {lean}`𝕜`. -/
 theorem IsUnitLaw.unique {μ ν : Measure 𝕜} [IsProbabilityMeasure μ] [IsProbabilityMeasure ν]
     (hμ : IsUnitLaw μ) (hν : IsUnitLaw ν) : μ = ν := by
   -- Both laws are the image of the product measure under multiplication.
@@ -145,7 +152,7 @@ theorem IsUnitLaw.unique {μ ν : Measure 𝕜} [IsProbabilityMeasure μ] [IsPro
       simpa [Function.comp_def, smul_eq_mul, mul_comm] using hright.symm
     _ = ν := hleft
 
-/-- The Rademacher law, the symmetric law on `{-1, 1}`, is a unit law. -/
+/-- The Rademacher law, the symmetric law on {lean}`({-1, 1} : Set ℝ)`, is a unit law. -/
 @[simp]
 theorem isUnitLaw_rademacherMeasure : IsUnitLaw rademacherMeasure where
   ae_norm_eq_one := (show HasLaw id rademacherMeasure rademacherMeasure from
@@ -171,16 +178,17 @@ end UnitLaw
 
 /-! ### Standard Gaussian laws -/
 
-/-- A *standard Gaussian law* on `𝕜` is specified by its real projections: for every `a : 𝕜`,
-the law of `z ↦ re (a * z)` is centred Gaussian with variance `‖a‖ ^ 2` over `ℝ` and
-`‖a‖ ^ 2 / 2` over `ℂ`. The denominator `1 + ‖I‖` equals `1` over `ℝ` and `2` over `ℂ`, so in
-both cases the law has second absolute moment one. Over `ℂ` this is the circular law of
-`(g + i g') / √2` for independent real standard Gaussians `g` and `g'`. -/
+/-- A _standard Gaussian law_ on {lean}`𝕜` is specified by its real projections: for every
+$`a : \mathbb{k}`, the law of $`z \mapsto \operatorname{re}(a z)` is centred Gaussian with variance
+$`\|a\|^2` over $`\mathbb{R}` and $`\|a\|^2 / 2` over $`\mathbb{C}`. The denominator $`1 + \|I\|`
+equals $`1` over $`\mathbb{R}` and $`2` over $`\mathbb{C}`, so in both cases the law has second
+absolute moment one. Over $`\mathbb{C}` this is the circular law of $`(g + i g') / \sqrt{2}` for
+independent real standard Gaussians $`g` and $`g'`. -/
 def IsStandardGaussianLaw (ν : Measure 𝕜) : Prop :=
   ∀ a : 𝕜, ν.map (fun z ↦ RCLike.re (a * z)) =
     gaussianReal 0 (‖a‖₊ ^ 2 / (1 + ‖(RCLike.I : 𝕜)‖₊))
 
-/-- The defining property of `MeasureTheory.Measure.IsStandardGaussianLaw`. -/
+/-- The defining property of {name}`MeasureTheory.Measure.IsStandardGaussianLaw`. -/
 theorem isStandardGaussianLaw_iff {ν : Measure 𝕜} :
     IsStandardGaussianLaw ν ↔ ∀ a : 𝕜, ν.map (fun z ↦ RCLike.re (a * z)) =
       gaussianReal 0 (‖a‖₊ ^ 2 / (1 + ‖(RCLike.I : 𝕜)‖₊)) := Iff.rfl
@@ -193,7 +201,7 @@ theorem IsStandardGaussianLaw.isProbabilityMeasure {ν : Measure 𝕜}
 
 variable [BorelSpace 𝕜]
 
-/-- There is only one standard Gaussian law on `𝕜`. -/
+/-- There is only one standard Gaussian law on {lean}`𝕜`. -/
 theorem IsStandardGaussianLaw.unique {μ ν : Measure 𝕜} (hμ : IsStandardGaussianLaw μ)
     (hν : IsStandardGaussianLaw ν) : μ = ν := by
   have := hμ.isProbabilityMeasure
@@ -289,7 +297,7 @@ theorem isStandardGaussianLaw_iff_eq_properComplexGaussianScalar {ν : Measure �
 variable {ι E : Type*} [Fintype ι] [NormedAddCommGroup E] [NormedSpace ℂ E]
 
 /-- The random norm with independent uniform phase coefficients is the moment of the
-corresponding Fourier-character sum on the torus `ι → AddCircle 1` with its product Haar
+corresponding Fourier-character sum on the torus {lean}`ι → AddCircle (1 : ℝ)` with its product Haar
 probability measure. -/
 theorem lawNorm_phaseLaw_eq_eLpNorm (s : ℝ≥0∞) (x : ι → E) :
     phaseLaw.lawNorm s x = eLpNorm (fun ω : ι → AddCircle (1 : ℝ) ↦

@@ -12,6 +12,8 @@ import TauCeti.Data.Matrix.Basis
 import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.MeasureTheory.Integral.TruncatedMoment
 
+set_option doc.verso true
+
 /-!
 # Finite-variance replacement for Hermitian block resolvents
 
@@ -25,8 +27,8 @@ moment.
 
 ## References
 
-* T. Tao, *Topics in Random Matrix Theory*, AMS, 2012, §2.2.4 (Lindeberg swapping).
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §5.
+* T. Tao, _Topics in Random Matrix Theory_, AMS, 2012, §2.2.4 (Lindeberg swapping).
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §5.
 -/
 
 public section

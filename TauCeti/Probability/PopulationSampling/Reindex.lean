@@ -7,6 +7,9 @@ module
 
 public import TauCeti.Probability.Distributions.Uniform.Permutation
 public import TauCeti.Probability.PopulationSampling.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation representation and invariance of finite population sampling
@@ -15,20 +18,25 @@ Sampling a finite population without replacement can be realized by uniformly pe
 population indices, and sampling with replacement depends only on the multiset of population
 entries rather than their ordering:
 
-* **Permutation representation:** reading a fixed finite population along an embedding composed
-  with a uniformly random permutation has law `sampleWithoutReplacement`; in particular,
-  uniformly permuting a deterministic population gives its full-population without-replacement
-  law.
-* **Reordering invariance:** uniformly reordering a random finite population via
-  `sampleWithoutReplacement (ι := κ)` is absorbed on the left by `sampleWithReplacement` without
+* *Permutation representation:* reading a fixed finite population along an embedding composed with a
+  uniformly random permutation has law
+  {name (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement`; in
+  particular, uniformly permuting a deterministic population gives its full-population
+  without-replacement law.
+* *Reordering invariance:* uniformly reordering a random finite population via
+  {name (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement`, with
+  sample index type equal to the population index type $`\kappa`, is absorbed on the left by
+  {name (full := TauCeti.Probability.sampleWithReplacement)}`sampleWithReplacement` without
   nonemptiness assumptions.
 
 ## Main declarations
 
-* `map_readPopulation_comp_uniformOn_perm`, `map_readPopulation_uniformOn_perm`: reading a fixed
-  population along a uniform permutation as `sampleWithoutReplacement`.
-* `sampleWithReplacement_sampleWithoutReplacement_self`: uniformly reordering a random finite
-  population preserves subsequent sampling with replacement.
+* {forward (full := TauCeti.Probability.map_readPopulation_comp_uniformOn_perm)}`map_readPopulation_comp_uniformOn_perm`,
+  {forward (full := TauCeti.Probability.map_readPopulation_uniformOn_perm)}`map_readPopulation_uniformOn_perm`:
+  reading a fixed population along a uniform permutation as
+  {name (full := TauCeti.Probability.sampleWithoutReplacement)}`sampleWithoutReplacement`.
+* {forward (full := TauCeti.Probability.sampleWithReplacement_sampleWithoutReplacement_self)}`sampleWithReplacement_sampleWithoutReplacement_self`:
+  uniformly reordering a random finite population preserves subsequent sampling with replacement.
 -/
 
 public section

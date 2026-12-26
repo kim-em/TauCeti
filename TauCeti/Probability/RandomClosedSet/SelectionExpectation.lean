@@ -8,50 +8,57 @@ module
 public import Mathlib.Analysis.Convex.Integral
 public import Mathlib.MeasureTheory.Function.L2Space
 public import TauCeti.Analysis.Convex.SupportFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrable selections and the selection expectation
 
-Let `X : Ω → Set E` be a set-valued map on a measure space `(Ω, P)` with values in a real normed
-space `E`. An *integrable selection* of `X` is an integrable map `ξ : Ω → E` with `ξ ω ∈ X ω` for
-`P`-almost every `ω` (`MeasureTheory.Measure.integrableSelections`). The map is *integrably
-bounded* when the lower integral of `ω ↦ sup_{x ∈ X ω} ‖x‖` is finite
-(`MeasureTheory.Measure.IsIntegrablyBounded`). The *selection expectation* (or Aumann
-expectation) of `X` is the closure of the set of means of its integrable selections
-(`MeasureTheory.Measure.selectionExpectation`). For a random closed set this is the standard
-notion of expectation of a random set.
+Let $`X : \Omega \to \operatorname{Set}(E)` be a set-valued map on a measure space $`(\Omega, P)`
+with values in a real normed space $`E`. An _integrable selection_ of $`X` is an integrable map
+$`\xi : \Omega \to E` with $`\xi \omega \in X \omega` for $`P`-almost every $`\omega`
+({forward}`MeasureTheory.Measure.integrableSelections`). The map is *integrably bounded* when the
+lower integral of $`\omega \mapsto \sup_{x \in X \omega} \|x\|` is finite
+({forward}`MeasureTheory.Measure.IsIntegrablyBounded`). The _selection expectation_ (or Aumann
+expectation) of $`X` is the closure of the set of means of its integrable selections
+({forward}`MeasureTheory.Measure.selectionExpectation`). For a random closed set this is the
+standard notion of expectation of a random set.
 
-This file develops the part of the theory that needs no measurability of `X`:
+This file develops the part of the theory that needs no measurability of $`X`:
 
-* the integrable selections are monotone in `X`, depend only on the almost-everywhere class of
-  `X`, are *decomposable* (gluing two selections along a measurable set gives a selection), and
-  form a convex set when `X` is almost surely convex;
+* the integrable selections are monotone in $`X`, depend only on the almost-everywhere class of
+  $`X`, are _decomposable_ (gluing two selections along a measurable set gives a selection), and
+  form a convex set when $`X` is almost surely convex;
 * for an integrably bounded map, the integrable selections are exactly the almost-everywhere
   strongly measurable almost-sure selections, and the selection expectation lies in the closed
   ball whose radius is the integral of the bound, so it is compact in a proper space;
-* the selection expectation is convex when `X` is almost surely convex; for a probability
-  measure on a complete space, it lies in the closed convex hull of any set containing `X`
-  almost surely and contains the closure of any set contained in `X` almost surely, and a
+* the selection expectation is convex when $`X` is almost surely convex; for a probability
+  measure on a complete space, it lies in the closed convex hull of any set containing $`X`
+  almost surely and contains the closure of any set contained in $`X` almost surely, and a
   deterministic convex set has the closure of that set as its selection expectation;
-* in a real Hilbert space, when the selection expectation is nonempty, the support function of
-  the selection expectation in a direction `u` is bounded above by the mean support function of
-  `X` in direction `u`, provided `x ↦ ⟪x, u⟫` is almost surely bounded above on `X ω` and
-  `ω ↦ h_{X ω}(u)` is integrable.
+* in a real Hilbert space, when the selection expectation is nonempty, the support function of the
+  selection expectation in a direction $`u` is bounded above by the mean support function of $`X` in
+  direction $`u`, provided $`x \mapsto \langle x, u \rangle` is almost surely bounded above on
+  $`X \omega` and $`\omega \mapsto h_{X \omega}(u)` is integrable.
 
 ## Main declarations
 
-* `MeasureTheory.Measure.integrableSelections P X`, `MeasureTheory.Measure.IsIntegrablyBounded P X`
-  and `MeasureTheory.Measure.selectionExpectation P X`.
-* `MeasureTheory.Measure.piecewise_mem_integrableSelections`: decomposability.
-* `MeasureTheory.Measure.IsIntegrablyBounded.mem_integrableSelections_iff`.
-* `MeasureTheory.Measure.isCompact_selectionExpectation`.
-* `MeasureTheory.Measure.convex_selectionExpectation_of_ae_convex`.
-* `MeasureTheory.Measure.selectionExpectation_const`: `E K = closure K` for convex `K`.
-* `MeasureTheory.Measure.realSupportFunction_selectionExpectation_le`: `h_{E X} ≤ E h_X`.
+* {forward}`MeasureTheory.Measure.integrableSelections`,
+  {forward}`MeasureTheory.Measure.IsIntegrablyBounded` and
+  {forward}`MeasureTheory.Measure.selectionExpectation`, each applied to $`P` and $`X`.
+* {forward}`MeasureTheory.Measure.piecewise_mem_integrableSelections`: decomposability.
+* {forward}`MeasureTheory.Measure.IsIntegrablyBounded.mem_integrableSelections_iff`.
+* {forward}`MeasureTheory.Measure.isCompact_selectionExpectation`.
+* {forward}`MeasureTheory.Measure.convex_selectionExpectation_of_ae_convex`.
+* {forward}`MeasureTheory.Measure.selectionExpectation_const`: $`E(K) = \operatorname{closure}(K)`
+  for convex $`K`.
+* {forward}`MeasureTheory.Measure.realSupportFunction_selectionExpectation_le`:
+  $`h_{E X} \le E h_X`.
 
 ## References
 
-* I. Molchanov, *Theory of Random Sets*, 2nd ed., Springer, Probability Theory and Stochastic
+* I. Molchanov, _Theory of Random Sets_, 2nd ed., Springer, Probability Theory and Stochastic
   Modelling 87, 2017, §2.1.2: Definition 2.1.21, Proposition 2.1.25 and Theorem 2.1.35.
 -/
 
@@ -72,8 +79,8 @@ variable {E : Type*} [NormedAddCommGroup E] {X Y : Ω → Set E} {ξ η : Ω →
 
 /-! ### Integrable selections -/
 
-/-- The **integrable selections** of a set-valued map `X`: the `P`-integrable maps `ξ` with
-`ξ ω ∈ X ω` for `P`-almost every `ω`. -/
+/-- The *integrable selections* of a set-valued map {lean}`X`: the {lean}`P`-integrable maps $`\xi`
+with $`\xi \omega \in X \omega` for {lean}`P`-almost every $`\omega`. -/
 def integrableSelections (P : Measure Ω) (X : Ω → Set E) : Set (Ω → E) :=
   {ξ | Integrable ξ P ∧ ∀ᵐ ω ∂P, ξ ω ∈ X ω}
 
@@ -92,7 +99,7 @@ theorem integrableSelections_congr (h : X =ᵐ[P] Y) :
   (integrableSelections_mono (h.mono fun _ hω ↦ hω.subset)).antisymm
     (integrableSelections_mono (h.mono fun _ hω ↦ hω.symm.subset))
 
-/-- For a finite measure, a point lying almost surely in `X` gives a constant integrable
+/-- For a finite measure, a point lying almost surely in {lean}`X` gives a constant integrable
 selection. -/
 theorem const_mem_integrableSelections [IsFiniteMeasure P] {x : E} (h : ∀ᵐ ω ∂P, x ∈ X ω) :
     (fun _ ↦ x) ∈ P.integrableSelections X :=
@@ -103,7 +110,7 @@ theorem ae_nonempty_of_mem_integrableSelections (hξ : ξ ∈ P.integrableSelect
     ∀ᵐ ω ∂P, (X ω).Nonempty :=
   hξ.2.mono fun _ hω ↦ ⟨_, hω⟩
 
-/-- **Decomposability**: two integrable selections glued along a null measurable set form an
+/-- *Decomposability*: two integrable selections glued along a null measurable set form an
 integrable selection. -/
 theorem piecewise_mem_integrableSelections {A : Set Ω} [DecidablePred (· ∈ A)]
     (hA : NullMeasurableSet A P) (hξ : ξ ∈ P.integrableSelections X)
@@ -124,8 +131,8 @@ theorem convex_integrableSelections [NormedSpace ℝ E] (h : ∀ᵐ ω ∂P, Con
 
 /-! ### Integrably bounded set-valued maps -/
 
-/-- A set-valued map is **integrably bounded** when the lower integral of
-`ω ↦ sup_{x ∈ X ω} ‖x‖` is finite. -/
+/-- A set-valued map is *integrably bounded* when the lower integral of
+$`\omega \mapsto \sup_{x \in X \omega} \|x\|` is finite. -/
 def IsIntegrablyBounded (P : Measure Ω) (X : Ω → Set E) : Prop :=
   ∫⁻ ω, ⨆ x ∈ X ω, ‖x‖ₑ ∂P < ∞
 
@@ -173,7 +180,7 @@ theorem IsIntegrablyBounded.mem_integrableSelections_iff (hX : P.IsIntegrablyBou
 
 variable [NormedSpace ℝ E]
 
-/-- The **selection expectation** of a set-valued map: the closure of the set of means of its
+/-- The *selection expectation* of a set-valued map: the closure of the set of means of its
 integrable selections. -/
 def selectionExpectation (P : Measure Ω) (X : Ω → Set E) : Set E :=
   closure ((fun ξ : Ω → E ↦ ∫ ω, ξ ω ∂P) '' P.integrableSelections X)
@@ -216,7 +223,7 @@ theorem selectionExpectation_congr (h : X =ᵐ[P] Y) :
   rw [selectionExpectation_def, selectionExpectation_def, integrableSelections_congr h]
 
 /-- The selection expectation of an integrably bounded set-valued map lies in the closed ball
-about `0` whose radius is the integral of `ω ↦ sup_{x ∈ X ω} ‖x‖`. -/
+about $`0` whose radius is the integral of $`\omega \mapsto \sup_{x \in X \omega} \|x\|`. -/
 theorem selectionExpectation_subset_closedBall (hX : P.IsIntegrablyBounded X) :
     P.selectionExpectation X ⊆ closedBall 0 (∫⁻ ω, ⨆ x ∈ X ω, ‖x‖ₑ ∂P).toReal := by
   refine (selectionExpectation_subset_iff isClosed_closedBall).2 fun ξ hξ ↦ ?_
@@ -245,7 +252,7 @@ theorem convex_selectionExpectation_of_ae_convex (h : ∀ᵐ ω ∂P, Convex ℝ
   simp only [integral_add' (hξ.1.smul a) (hη.1.smul b), Pi.smul_apply, integral_smul]
 
 /-- For a probability measure, the selection expectation of a set-valued map almost surely
-contained in `K` lies in the closed convex hull of `K`. -/
+contained in {lean}`K` lies in the closed convex hull of {lean}`K`. -/
 theorem selectionExpectation_subset_closedConvexHull [CompleteSpace E] [IsProbabilityMeasure P]
     {K : Set E}
     (h : ∀ᵐ ω ∂P, X ω ⊆ K) : P.selectionExpectation X ⊆ closedConvexHull ℝ K :=
@@ -254,7 +261,7 @@ theorem selectionExpectation_subset_closedConvexHull [CompleteSpace E] [IsProbab
       ((hξ.2.and h).mono fun _ hω ↦ subset_closedConvexHull (hω.2 hω.1)) hξ.1
 
 /-- For a probability measure, the selection expectation of a set-valued map almost surely
-containing `K` contains the closure of `K`. -/
+containing {lean}`K` contains the closure of {lean}`K`. -/
 theorem closure_subset_selectionExpectation [CompleteSpace E] [IsProbabilityMeasure P]
     {K : Set E}
     (h : ∀ᵐ ω ∂P, K ⊆ X ω) : closure K ⊆ P.selectionExpectation X := by
@@ -281,9 +288,9 @@ section InnerProductSpace
 variable {E : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E] [CompleteSpace E]
   {X : Ω → Set E} {ξ : Ω → E}
 
-/-- The mean of an integrable selection is bounded in each direction `u` by the mean support
+/-- The mean of an integrable selection is bounded in each direction {lean}`u` by the mean support
 function of the set-valued map, when the latter is integrable and the inner products in
-direction `u` are almost surely bounded above on `X ω`. -/
+direction {lean}`u` are almost surely bounded above on $`X \omega`. -/
 theorem inner_integral_le_integral_realSupportFunction (hξ : ξ ∈ P.integrableSelections X)
     {u : E} (hb : ∀ᵐ ω ∂P, BddAbove ((fun x ↦ ⟪x, u⟫) '' X ω))
     (hi : Integrable (fun ω ↦ (X ω).realSupportFunction u) P) :
@@ -296,7 +303,7 @@ theorem inner_integral_le_integral_realSupportFunction (hξ : ξ ∈ P.integrabl
 
 /-- The support function of a nonempty selection expectation is bounded above by the mean
 support function of the set-valued map, when the latter is integrable and the inner products in
-direction `u` are almost surely bounded above on `X ω`. -/
+direction {lean}`u` are almost surely bounded above on $`X \omega`. -/
 theorem realSupportFunction_selectionExpectation_le (hne : (P.selectionExpectation X).Nonempty)
     {u : E} (hb : ∀ᵐ ω ∂P, BddAbove ((fun x ↦ ⟪x, u⟫) '' X ω))
     (hi : Integrable (fun ω ↦ (X ω).realSupportFunction u) P) :

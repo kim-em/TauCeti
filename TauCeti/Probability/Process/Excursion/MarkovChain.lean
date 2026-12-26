@@ -11,70 +11,73 @@ public import TauCeti.Probability.Process.MarkovChain
 public import TauCeti.Probability.Process.PathLaw.Basic
 -- Non-public: the reconstruction of a path from its excursions is used only inside a proof.
 import TauCeti.Probability.Process.Excursion.Reconstruction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excursions of a recurrent Markov chain are i.i.d.
 
-Fix a transition kernel `κ` on a countable discrete state space and a state `a₀` that the chain
-started at `a₀` returns to infinitely often almost surely. Cutting a path at its returns to `a₀`
-turns it into the sequence of its excursions, and this file proves that **that sequence is
-i.i.d.**: the excursions are independent (`TauCeti.Probability.iIndepFun_excursionProcess`), and
-each of them is distributed as the first one
-(`TauCeti.Probability.map_excursionProcess_eq_excursionLaw`). Concatenating the excursions back
-therefore recovers the chain from an infinite product measure,
+Fix a transition kernel $`\kappa` on a countable discrete state space and a state $`a_0` that the
+chain started at $`a_0` returns to infinitely often almost surely. Cutting a path at its returns to
+$`a_0` turns it into the sequence of its excursions, and this file proves that *that sequence is
+i.i.d.*: the excursions are independent ({forward}`TauCeti.Probability.iIndepFun_excursionProcess`),
+and each of them is distributed as the first one
+({forward}`TauCeti.Probability.map_excursionProcess_eq_excursionLaw`). Concatenating the excursions
+back therefore recovers the chain from an infinite product measure,
 
-```text
-markovChainLaw (Measure.dirac a₀) κ
-  = (Measure.infinitePi fun _ : ℕ => excursionLaw κ a₀).map (pathOfExcursions a₀)
-```
+$$`\operatorname{markovChainLaw}(\delta_{a_0}, \kappa) = \Big(\bigotimes_{n \in \mathbb{N}} \operatorname{excursionLaw}(\kappa, a_0)\Big).\operatorname{map}(\operatorname{pathOfExcursions}\ a_0)`
 
-(`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`), which is the regenerative
+({forward}`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`), which is the regenerative
 structure of a Markov chain at a recurrent state. Nothing here involves any distributional
 symmetry; the excursion process and the reconstruction of a path from its excursions are those of
-`TauCeti.Probability.Process.Excursion.Basic` and
-`TauCeti.Probability.Process.Excursion.Reconstruction`.
+{module}`TauCeti.Probability.Process.Excursion.Basic` and
+{module}`TauCeti.Probability.Process.Excursion.Reconstruction`.
 
 ## The mechanism
 
-The mass a Markov chain gives a finite path is a product of transition weights, and the
-consecutive pairs of a loop word are the consecutive pairs of its excursion loops, gathered
-excursion by excursion (`TauCeti.consecutivePairs_loopPath`). So the mass of a loop factors as the
-product of the masses of its individual excursion loops
-(`TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`), a product of
-`TauCeti.Probability.excursionWeight`s. Once the chain has made the return closing the last of
-them, prescribing the first excursions of a path is exactly prescribing the loop word it spells out
-(`TauCeti.Probability.measure_setOf_excursionPrefix_eq`), so the finite-dimensional laws of the
-excursion process are products and the excursions are independent with a common law.
+The mass a Markov chain gives a finite path is a product of transition weights, and the consecutive
+pairs of a loop word are the consecutive pairs of its excursion loops, gathered excursion by
+excursion ({name}`TauCeti.consecutivePairs_loopPath`). So the mass of a loop factors as the product
+of the masses of its individual excursion loops
+({forward}`TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`), a product of
+{forward}`TauCeti.Probability.excursionWeight`s. Once the chain has made the return closing the last
+of them, prescribing the first excursions of a path is exactly prescribing the loop word it spells
+out ({name}`TauCeti.Probability.measure_setOf_excursionPrefix_eq`), so the finite-dimensional laws
+of the excursion process are products and the excursions are independent with a common law.
 
-Recurrence is a genuine hypothesis, not a technicality: a chain that leaves `a₀` and is absorbed
+Recurrence is a genuine hypothesis, not a technicality: a chain that leaves $`a_0` and is absorbed
 elsewhere never returns, and its excursion process is junk.
 
 ## Main definitions
 
-* `TauCeti.Probability.excursionWeight`: the product of transition weights along a given finite
-  word followed by a return to `a₀`; for a Markov kernel, this is the corresponding path mass.
-* `TauCeti.Probability.excursionLaw`: the law of the first excursion of the chain started at `a₀`.
+* {forward}`TauCeti.Probability.excursionWeight`: the product of transition weights along a given
+  finite word followed by a return to $`a_0`; for a Markov kernel, this is the corresponding path
+  mass.
+* {forward}`TauCeti.Probability.excursionLaw`: the law of the first excursion of the chain started
+  at $`a_0`.
 
 ## Main results
 
-* `TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`: the mass of a loop is the
+* {forward}`TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`: the mass of a loop is the
   product of the weights of its excursions.
-* `TauCeti.Probability.excursionLaw_apply_singleton`: once the chain returns to the base state,
-  the law of an excursion is given by the excursion weights.
-* `TauCeti.Probability.prefixLaw_excursionProcess_eq_pi`: the finite-dimensional laws of the
-  excursion process are products.
-* `TauCeti.Probability.iIndepFun_excursionProcess` and
-  `TauCeti.Probability.map_excursionProcess_eq_excursionLaw`: **the excursions of a recurrent
-  Markov chain are i.i.d.**, with common law `excursionLaw`.
-* `TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`: **the chain is the concatenation of
-  i.i.d. excursions.**
-* `TauCeti.Probability.ae_infinite_setOf_eq_markovChainLaw_const` and
-  `TauCeti.Probability.excursionLaw_const`: the returning hypothesis is satisfiable, and on the
-  chain that never leaves `a₀` the excursion law is the point mass at the empty word.
+* {forward}`TauCeti.Probability.excursionLaw_apply_singleton`: once the chain returns to the base
+  state, the law of an excursion is given by the excursion weights.
+* {forward}`TauCeti.Probability.prefixLaw_excursionProcess_eq_pi`: the finite-dimensional laws of
+  the excursion process are products.
+* {forward}`TauCeti.Probability.iIndepFun_excursionProcess` and
+  {forward}`TauCeti.Probability.map_excursionProcess_eq_excursionLaw`: *the excursions of a
+  recurrent Markov chain are i.i.d.*, with common law
+  {forward (full := TauCeti.Probability.excursionLaw)}`excursionLaw`.
+* {forward}`TauCeti.Probability.markovChainLaw_eq_map_pathOfExcursions`: *the chain is the
+  concatenation of i.i.d. excursions.*
+* {forward}`TauCeti.Probability.ae_infinite_setOf_eq_markovChainLaw_const` and
+  {forward}`TauCeti.Probability.excursionLaw_const`: the returning hypothesis is satisfiable, and on
+  the chain that never leaves $`a_0` the excursion law is the point mass at the empty word.
 
 ## References
 
-* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", *Annals of Probability*
+* P. Diaconis and D. Freedman, "de Finetti's theorem for Markov chains", _Annals of Probability_
   8 (1980), 115–130.
 -/
 
@@ -94,9 +97,9 @@ variable {α : Type*} [MeasurableSpace α]
 
 /-! ## The weight of a single excursion -/
 
-/-- The **excursion weight** of a finite word `e` at the base state `a₀`: the product of the
-transition weights along the loop word `a₀, e, a₀`. For a Markov kernel, this is the probability
-mass of traversing `e` from `a₀` and then returning to `a₀`. -/
+/-- The *excursion weight* of a finite word {lean}`e` at the base state {lean}`a₀`: the product of
+the transition weights along the loop word $`a_0, e, a_0`. For a Markov kernel, this is the
+probability mass of traversing {lean}`e` from {lean}`a₀` and then returning to {lean}`a₀`. -/
 def excursionWeight (κ : Kernel α α) (a₀ : α) (e : List α) : ℝ≥0∞ :=
   ((loopPath a₀ [e]).consecutivePairs.map fun q => κ q.1 {q.2}).prod
 
@@ -113,9 +116,9 @@ section LoopMass
 
 variable [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {a₀ : α}
 
-/-- **The mass of a loop word factors over its excursions**, in the finite-prefix encoding. This
-is the working form behind `TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`, which is
-the public loop-mass interface. -/
+/-- *The mass of a loop word factors over its excursions*, in the finite-prefix encoding. This is
+the working form behind {forward}`TauCeti.Probability.markovChainLaw_apply_setOf_loopPathAt`, which
+is the public loop-mass interface. -/
 private theorem markovChainLaw_map_prefix_apply_singleton_loopPathAt (bs : List (List α)) :
     ((markovChainLaw (Measure.dirac a₀) κ).map
         fun x (i : Fin (loopSteps bs + 1)) => x i.val) {fun i => loopPathAt a₀ bs i.val}
@@ -140,7 +143,7 @@ private theorem markovChainLaw_map_prefix_apply_singleton_loopPathAt (bs : List 
     consecutivePairs_loopPath, hweight, List.map_flatMap]
   simp only [List.flatMap, List.prod_flatten, List.map_map, Function.comp_def]
 
-/-- **The probability that the chain traverses a prescribed loop** is the product of the excursion
+/-- *The probability that the chain traverses a prescribed loop* is the product of the excursion
 weights of that loop. -/
 theorem markovChainLaw_apply_setOf_loopPathAt (bs : List (List α)) :
     markovChainLaw (Measure.dirac a₀) κ {x | ∀ i ≤ loopSteps bs, x i = loopPathAt a₀ bs i}
@@ -162,7 +165,7 @@ section ExcursionPrefix
 
 variable [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {a₀ : α}
 
-/-- **The excursions of a chain started at `a₀` have prescribed masses.** Once the chain almost
+/-- *The excursions of a chain started at {lean}`a₀` have prescribed masses.* Once the chain almost
 surely makes the visit closing the last prescribed excursion, prescribing the first excursions is
 prescribing the loop word they spell out, whose mass factors over the excursions. -/
 theorem markovChainLaw_apply_setOf_excursionPrefix_eq {bs : List (List α)}
@@ -177,10 +180,10 @@ theorem markovChainLaw_apply_setOf_excursionPrefix_eq {bs : List (List α)}
 
 end ExcursionPrefix
 
-/-- The law of the first excursion of the chain started at `a₀`. Under the returning hypothesis,
-this is the law of the word traversed strictly between the first two visits to `a₀`. If either
-visit is absent, `visitTime` uses its junk value `0`, so the interval used by `excursion` may be
-empty. -/
+/-- The law of the first excursion of the chain started at {lean}`a₀`. Under the returning
+hypothesis, this is the law of the word traversed strictly between the first two visits to
+{lean}`a₀`. If either visit is absent, {name}`visitTime` uses its junk value $`0`, so the interval
+used by {name}`excursion` may be empty. -/
 def excursionLaw (κ : Kernel α α) [IsMarkovKernel κ] (a₀ : α) : Measure (List α) :=
   (markovChainLaw (Measure.dirac a₀) κ).map fun x => excursion x a₀ 0
 
@@ -202,8 +205,8 @@ theorem excursionLaw_apply (A : Set (List α)) :
   Measure.map_apply (measurable_excursion a₀ 0 (measurableSet_singleton a₀))
     (MeasurableSet.of_discrete)
 
-/-- **An excursion never visits its base state**, so the excursion law charges no word through
-`a₀`. -/
+/-- *An excursion never visits its base state*, so the excursion law charges no word through
+{lean}`a₀`. -/
 @[simp]
 theorem excursionLaw_apply_singleton_of_mem {e : List α} (he : a₀ ∈ e) :
     excursionLaw κ a₀ {e} = 0 := by
@@ -215,7 +218,7 @@ theorem excursionLaw_apply_singleton_of_mem {e : List α} (he : a₀ ∈ e) :
     exact not_mem_excursion x a₀ 0 (hx ▸ he)
   rw [hempty, measure_empty]
 
-/-- **The excursion law is given by the excursion weights.** One return to `a₀` is enough: it is
+/-- *The excursion law is given by the excursion weights.* One return to {lean}`a₀` is enough: it is
 what makes the first excursion the word between the first two visits. -/
 theorem excursionLaw_apply_singleton
     (hvisit : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ), ∃ n, x n = a₀ ∧ visitCount x a₀ n = 1)
@@ -254,7 +257,7 @@ private theorem aemeasurable_excursionProcess_pi (μ : Measure (ℕ → α)) (a�
 end Measurability
 
 omit [MeasurableSpace α] in
-/-- Prescribing the first `m` excursions of a path is prescribing them coordinatewise. -/
+/-- Prescribing the first {lean}`m` excursions of a path is prescribing them coordinatewise. -/
 private theorem excursionPrefix_eq_ofFn_iff (x : ℕ → α) (a₀ : α) {m : ℕ} (w : Fin m → List α) :
     excursionPrefix x a₀ m = List.ofFn w ↔ ∀ i : Fin m, excursion x a₀ i.val = w i := by
   rw [List.ext_getElem_iff]
@@ -264,9 +267,9 @@ section IID
 
 variable [Countable α] [MeasurableSingletonClass α] {κ : Kernel α α} [IsMarkovKernel κ] {a₀ : α}
 
-/-- **The finite-dimensional laws of the excursion process are products.** Once the chain almost
-surely makes its `m`-th return, its first `m` excursions are independent, each with law
-`TauCeti.Probability.excursionLaw`. -/
+/-- *The finite-dimensional laws of the excursion process are products.* Once the chain almost
+surely makes its {lean}`m`-th return, its first {lean}`m` excursions are independent, each with law
+{name}`TauCeti.Probability.excursionLaw`. -/
 theorem prefixLaw_excursionProcess_eq_pi (m : ℕ)
     (hvisit : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ),
       ∃ n, x n = a₀ ∧ visitCount x a₀ n = m) :
@@ -307,7 +310,7 @@ theorem prefixLaw_excursionProcess_eq_pi (m : ℕ)
     exact (Finset.prod_eq_zero (Finset.mem_univ i₀)
       (excursionLaw_apply_singleton_of_mem hi₀)).symm
 
-/-- **The excursion process gives finite boxes their product mass.** It is enough that the chain
+/-- *The excursion process gives finite boxes their product mass.* It is enough that the chain
 almost surely makes all returns needed by the coordinates in the box. -/
 theorem pathLaw_excursionProcess_apply_pi (s : Finset ℕ) (t : ℕ → Set (List α))
     (hvisit : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ),
@@ -341,7 +344,7 @@ theorem pathLaw_excursionProcess_apply_pi (s : Finset ℕ) (t : ℕ → Set (Lis
   simp only [apply_ite (excursionLaw κ a₀), measure_univ]
   rw [Finset.prod_ite_mem, Finset.inter_eq_right.2 hm]
 
-/-- **The excursion process of the chain has the infinite product law.** -/
+/-- *The excursion process of the chain has the infinite product law.* -/
 theorem pathLaw_excursionProcess_eq_infinitePi
     (hret : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ), {n | x n = a₀}.Infinite) :
     pathLaw (markovChainLaw (Measure.dirac a₀) κ)
@@ -351,8 +354,8 @@ theorem pathLaw_excursionProcess_eq_infinitePi
     pathLaw_excursionProcess_apply_pi s t
       (hret.mono fun _ hx => exists_visitCount_of_infinite hx (s.sup fun i => i + 1))
 
-/-- **Every realized excursion of the chain has the excursion law.** For coordinate `k`, it is
-enough that the chain almost surely makes its `(k + 1)`-st return. -/
+/-- *Every realized excursion of the chain has the excursion law.* For coordinate {lean}`k`, it is
+enough that the chain almost surely makes its $`(k + 1)`-st return. -/
 theorem map_excursionProcess_eq_excursionLaw (k : ℕ)
     (hvisit : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ),
       ∃ n, x n = a₀ ∧ visitCount x a₀ n = k + 1) :
@@ -371,7 +374,7 @@ theorem map_excursionProcess_eq_excursionLaw (k : ℕ)
     hcoord, Measure.pi_map_eval] at h
   simpa using h
 
-/-- **The excursions of the chain are independent.** -/
+/-- *The excursions of the chain are independent.* -/
 theorem iIndepFun_excursionProcess
     (hret : ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ), {n | x n = a₀}.Infinite) :
     iIndepFun (excursionProcess (fun n (x : ℕ → α) => x n) a₀)
@@ -384,7 +387,7 @@ theorem iIndepFun_excursionProcess
   rw [iIndepFun_iff_map_fun_eq_infinitePi_map₀ hX, hlaw, ← pathLaw_def]
   exact pathLaw_excursionProcess_eq_infinitePi hret
 
-/-- **A recurrent Markov chain is the concatenation of i.i.d. excursions.** Drawing excursions
+/-- *A recurrent Markov chain is the concatenation of i.i.d. excursions.* Drawing excursions
 independently from the excursion law and concatenating them reproduces the chain: the chain is
 regenerative at a recurrent state. -/
 theorem markovChainLaw_eq_map_pathOfExcursions
@@ -408,7 +411,7 @@ end IID
 
 section ReturningChain
 
-/-- **The chain that jumps to `a₀` from every state sits at `a₀` at every time.** -/
+/-- *The chain that jumps to {lean}`a₀` from every state sits at {lean}`a₀` at every time.* -/
 @[simp]
 theorem markovChainLaw_const_map_eval (a₀ : α) (n : ℕ) :
     (markovChainLaw (Measure.dirac a₀) (Kernel.const α (Measure.dirac a₀))).map (fun x => x n)
@@ -421,8 +424,9 @@ theorem markovChainLaw_const_map_eval (a₀ : α) (n : ℕ) :
 
 variable [MeasurableSingletonClass α]
 
-/-- **A chain with a recurrent base state exists.** The chain that jumps to `a₀` from every state
-returns to `a₀` at every time, so the returning hypothesis of this file is not vacuous. -/
+/-- *A chain with a recurrent base state exists.* The chain that jumps to {lean}`a₀` from every
+state returns to {lean}`a₀` at every time, so the returning hypothesis of this file is not vacuous.
+-/
 theorem ae_infinite_setOf_eq_markovChainLaw_const (a₀ : α) :
     ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) (Kernel.const α (Measure.dirac a₀))),
       {n | x n = a₀}.Infinite := by
@@ -435,8 +439,8 @@ theorem ae_infinite_setOf_eq_markovChainLaw_const (a₀ : α) :
   rw [Set.eq_univ_of_forall (s := {n | x n = a₀}) hx]
   exact Set.infinite_univ
 
-/-- **The excursions of that chain are empty.** Its excursion law is the point mass at the empty
-word: a chain that never leaves `a₀` returns to `a₀` at every step. -/
+/-- *The excursions of that chain are empty.* Its excursion law is the point mass at the empty
+word: a chain that never leaves {lean}`a₀` returns to {lean}`a₀` at every step. -/
 @[simp]
 theorem excursionLaw_const (a₀ : α) :
     excursionLaw (Kernel.const α (Measure.dirac a₀)) a₀ = Measure.dirac ([] : List α) := by

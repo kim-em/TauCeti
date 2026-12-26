@@ -8,42 +8,47 @@ module
 public import TauCeti.MeasureTheory.Constructions.Cylinder.Events
 public import TauCeti.Probability.Process.Tail.Basic
 public import Mathlib.Probability.Process.Filtration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tail σ-algebra of a product space
 
-For a product `∀ i, X i` over an arbitrary index set, `tailEvents` is the σ-algebra of events that,
-for every finite set `Λ` of coordinates, depend only on the coordinates outside `Λ`: the infimum
-over finite `Λ` of Mathlib's `cylinderEvents Λᶜ`, which is also the infimum of Mathlib's
-decreasing family `MeasureTheory.Filtration.cylinderEventsCompl`. This is the tail σ-field of a
-random field in Georgii, *Gibbs measures and phase transitions* (2nd ed., 2011), Section 7.1, and
-of a configuration space in Sheffield, *Random surfaces* (Astérisque 304, 2005), Section 3.2.
+For a product $`\forall i, X(i)` over an arbitrary index set,
+{forward (full := TauCeti.Probability.tailEvents)}`tailEvents` is the σ-algebra of events that, for
+every finite set $`\Lambda` of coordinates, depend only on the coordinates outside $`\Lambda`: the
+infimum over finite $`\Lambda` of Mathlib's $`\operatorname{cylinderEvents}(\Lambda^c)`, which is
+also the infimum of Mathlib's decreasing family
+{name}`MeasureTheory.Filtration.cylinderEventsCompl`. This is the tail σ-field of a random field in
+Georgii, _Gibbs measures and phase transitions_ (2nd ed., 2011), Section 7.1, and of a configuration
+space in Sheffield, _Random surfaces_ (Astérisque 304, 2005), Section 3.2.
 
-Tail events are unchanged by a modification of finitely many coordinates. For a finite index set
-the tail σ-algebra is trivial. Reindexing a product `ι → S` along a finite-to-one map of index
+Tail events are unchanged by a modification of finitely many coordinates. For a finite index set the
+tail σ-algebra is trivial. Reindexing a product $`\iota \to S` along a finite-to-one map of index
 sets is measurable for the tail σ-algebras, and reindexing along a bijection pulls the tail
-σ-algebra back to itself, so a group acting on the index set maps the tail σ-algebra onto
-itself. For a countably infinite index set read along an enumeration `e : ℕ ≃ ι`, the tail
-σ-algebra is the tail σ-algebra `TauCeti.Probability.tailProcess` of the coordinate process
-`k ↦ ω (e k)`; in particular it does not depend on the enumeration, and it is the `limsup` form
-consumed by Kolmogorov's zero-one law.
+σ-algebra back to itself, so a group acting on the index set maps the tail σ-algebra onto itself.
+For a countably infinite index set read along an enumeration $`e : \mathbb{N} \simeq \iota`, the
+tail σ-algebra is the tail σ-algebra {name}`TauCeti.Probability.tailProcess` of the coordinate
+process $`k \mapsto \omega(e(k))`; in particular it does not depend on the enumeration, and it is
+the $`\limsup` form consumed by Kolmogorov's zero-one law.
 
 ## Main results
 
-* `TauCeti.Probability.tailEvents`: the tail σ-algebra.
-* `TauCeti.Probability.measurableSet_tailEvents_iff`, `TauCeti.Probability.le_tailEvents_iff`:
-  its characterisations.
-* `Measurable.dependsOn_of_tailEvents`, `MeasurableSet.dependsOn_of_tailEvents`: tail-measurable
-  functions and tail events do not see finitely many coordinates.
-* `TauCeti.Probability.measurableSet_tailEvents_iff_dependsOn`: conversely, the tail events are the
-  measurable events that do not see finitely many coordinates.
-* `TauCeti.Probability.measurable_comp_tailEvents`: reindexing along a finite-to-one map is
+* {forward}`TauCeti.Probability.tailEvents`: the tail σ-algebra.
+* {forward}`TauCeti.Probability.measurableSet_tailEvents_iff`,
+  {forward}`TauCeti.Probability.le_tailEvents_iff`: its characterisations.
+* {forward}`Measurable.dependsOn_of_tailEvents`, {forward}`MeasurableSet.dependsOn_of_tailEvents`:
+  tail-measurable functions and tail events do not see finitely many coordinates.
+* {forward}`TauCeti.Probability.measurableSet_tailEvents_iff_dependsOn`: conversely, the tail events
+  are the measurable events that do not see finitely many coordinates.
+* {forward}`TauCeti.Probability.measurable_comp_tailEvents`: reindexing along a finite-to-one map is
   measurable for the tail σ-algebras.
-* `TauCeti.Probability.comap_comp_tailEvents`, `TauCeti.Probability.comap_comp_smul_tailEvents`:
-  reindexing along a bijection, in particular along the action of a group element, pulls the tail
-  σ-algebra back to itself.
-* `TauCeti.Probability.tailEvents_eq_tailProcess`: along an enumeration of the index set, the tail
-  σ-algebra is the tail σ-algebra of the coordinate process.
+* {forward}`TauCeti.Probability.comap_comp_tailEvents`,
+  {forward}`TauCeti.Probability.comap_comp_smul_tailEvents`: reindexing along a bijection, in
+  particular along the action of a group element, pulls the tail σ-algebra back to itself.
+* {forward}`TauCeti.Probability.tailEvents_eq_tailProcess`: along an enumeration of the index set,
+  the tail σ-algebra is the tail σ-algebra of the coordinate process.
 -/
 
 public section
@@ -56,22 +61,23 @@ namespace Probability
 
 variable {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- The tail σ-algebra of the product `∀ i, X i`: the events that, for every finite set `Λ` of
-coordinates, are generated by the coordinates outside `Λ`. -/
+/-- The tail σ-algebra of the product {lean}`∀ i, X i`: the events that, for every finite set
+$`\Lambda` of coordinates, are generated by the coordinates outside $`\Lambda`. -/
 @[implicit_reducible]
 def tailEvents : MeasurableSpace (∀ i, X i) :=
   ⨅ Λ : Finset ι, cylinderEvents (↑Λ)ᶜ
 
-/-- Unfolding lemma for `tailEvents`. -/
+/-- Unfolding lemma for {name}`tailEvents`. -/
 theorem tailEvents_def : tailEvents (X := X) = ⨅ Λ : Finset ι, cylinderEvents (↑Λ)ᶜ := (rfl)
 
-/-- A σ-algebra is below the tail σ-algebra iff it is below `cylinderEvents Λᶜ` for every finite
-`Λ`. -/
+/-- A σ-algebra is below the tail σ-algebra iff it is below
+$`\operatorname{cylinderEvents}(\Lambda^c)` for every finite $`\Lambda`. -/
 theorem le_tailEvents_iff {m : MeasurableSpace (∀ i, X i)} :
     m ≤ tailEvents ↔ ∀ Λ : Finset ι, m ≤ cylinderEvents (↑Λ)ᶜ :=
   tailEvents_def (X := X) ▸ le_iInf_iff
 
-/-- An event is a tail event iff it is measurable for `cylinderEvents Λᶜ` for every finite `Λ`. -/
+/-- An event is a tail event iff it is measurable for $`\operatorname{cylinderEvents}(\Lambda^c)`
+for every finite $`\Lambda`. -/
 theorem measurableSet_tailEvents_iff {s : Set (∀ i, X i)} :
     MeasurableSet[tailEvents] s ↔ ∀ Λ : Finset ι, MeasurableSet[cylinderEvents (↑Λ)ᶜ] s := by
   rw [tailEvents_def, MeasurableSpace.measurableSet_iInf]
@@ -92,7 +98,7 @@ theorem tailEvents_eq_bot [Finite ι] : tailEvents (X := X) = ⊥ :=
   le_bot_iff.1 <| by simpa using tailEvents_le_cylinderEvents_compl (X := X) finite_univ
 
 /-- The tail σ-algebra is the infimum of Mathlib's decreasing family of σ-algebras
-`Filtration.cylinderEventsCompl` generated by the coordinates outside the finite sets. -/
+{name}`Filtration.cylinderEventsCompl` generated by the coordinates outside the finite sets. -/
 theorem tailEvents_eq_iInf_cylinderEventsCompl {S : Type*} [MeasurableSpace S] :
     tailEvents (X := fun _ : ι => S) =
       ⨅ Λ, Filtration.cylinderEventsCompl (m := ‹MeasurableSpace S›) Λ := by
@@ -129,16 +135,16 @@ namespace Probability
 
 variable {ι : Type*} {X : ι → Type*} [∀ i, MeasurableSpace (X i)]
 
-/-- **Tail events are the events insensitive to finitely many coordinates.** An event is a tail
-event iff it is measurable for the product σ-algebra and, for every finite set `Λ` of coordinates,
-depends only on the coordinates outside `Λ`. -/
+/-- *Tail events are the events insensitive to finitely many coordinates.* An event is a tail event
+iff it is measurable for the product σ-algebra and, for every finite set $`\Lambda` of coordinates,
+depends only on the coordinates outside $`\Lambda`. -/
 theorem measurableSet_tailEvents_iff_dependsOn {s : Set (∀ i, X i)} :
     MeasurableSet[tailEvents] s ↔ MeasurableSet s ∧ ∀ Λ : Finset ι, DependsOn (· ∈ s) (↑Λ)ᶜ := by
   simp only [measurableSet_tailEvents_iff, measurableSet_cylinderEvents_iff_dependsOn, forall_and,
     forall_const]
 
-/-- Reindexing a product `ι → S` along a finite-to-one map `σ : ι' → ι`, `ω ↦ ω ∘ σ`, is measurable
-for the tail σ-algebras. -/
+/-- Reindexing a product $`\iota \to S` along a finite-to-one map $`\sigma : \iota' \to \iota`,
+$`\omega \mapsto \omega \circ \sigma`, is measurable for the tail σ-algebras. -/
 theorem measurable_comp_tailEvents {ι' S : Type*} [MeasurableSpace S] {σ : ι' → ι}
     (hσ : Tendsto σ cofinite cofinite) :
     Measurable[tailEvents (X := fun _ : ι => S), tailEvents (X := fun _ : ι' => S)]
@@ -155,15 +161,15 @@ theorem measurable_comp_tailEvents {ι' S : Type*} [MeasurableSpace S] {σ : ι'
         exact image_preimage_subset _ _
 
 /-- A group acting on the index set maps tail events to tail events: each reindexing
-`ω ↦ (i ↦ ω (g • i))` is measurable for the tail σ-algebras. -/
+$`\omega \mapsto (i \mapsto \omega (g \cdot i))` is measurable for the tail σ-algebras. -/
 theorem measurable_comp_smul_tailEvents {Γ S : Type*} [Group Γ] [MulAction Γ ι]
     [MeasurableSpace S] (g : Γ) :
     Measurable[tailEvents (X := fun _ : ι => S), tailEvents (X := fun _ : ι => S)]
       (fun (ω : ι → S) i => ω (g • i)) :=
   measurable_comp_tailEvents (MulAction.injective g).tendsto_cofinite
 
-/-- Reindexing a product `ι → S` along a bijection `e : ι' ≃ ι` pulls the tail σ-algebra of
-`ι' → S` back to the tail σ-algebra of `ι → S`. -/
+/-- Reindexing a product $`\iota \to S` along a bijection $`e : \iota' \simeq \iota` pulls the tail
+σ-algebra of $`\iota' \to S` back to the tail σ-algebra of $`\iota \to S`. -/
 @[simp]
 theorem comap_comp_tailEvents {ι' S : Type*} [MeasurableSpace S] (e : ι' ≃ ι) :
     (tailEvents (X := fun _ : ι' => S)).comap (fun ω : ι → S => ω ∘ e) =
@@ -176,7 +182,7 @@ theorem comap_comp_tailEvents {ι' S : Type*} [MeasurableSpace S] (e : ι' ≃ �
     = id from funext fun ω => by simp [Function.comp_assoc], MeasurableSpace.comap_id] at h
 
 /-- A group acting on the index set maps the tail σ-algebra onto itself: pulling it back along
-the reindexing `ω ↦ (i ↦ ω (g • i))` gives the tail σ-algebra again. -/
+the reindexing $`\omega \mapsto (i \mapsto \omega (g \cdot i))` gives the tail σ-algebra again. -/
 @[simp]
 theorem comap_comp_smul_tailEvents {Γ S : Type*} [Group Γ] [MulAction Γ ι] [MeasurableSpace S]
     (g : Γ) :
@@ -184,8 +190,8 @@ theorem comap_comp_smul_tailEvents {Γ S : Type*} [Group Γ] [MulAction Γ ι] [
       tailEvents (X := fun _ : ι => S) :=
   comap_comp_tailEvents (MulAction.toPerm g)
 
-/-- Along an enumeration `e : ℕ ≃ ι` of the index set, the tail σ-algebra of the product is the
-tail σ-algebra of the coordinate process `k ↦ ω (e k)`. -/
+/-- Along an enumeration $`e : \mathbb{N} \simeq \iota` of the index set, the tail σ-algebra of the
+product is the tail σ-algebra of the coordinate process $`k \mapsto \omega(e(k))`. -/
 theorem tailEvents_eq_tailProcess (e : ℕ ≃ ι) :
     tailEvents (X := X) = tailProcess (β := fun k => X (e k)) (fun k ω => ω (e k)) := by
   refine le_antisymm ?_ ?_

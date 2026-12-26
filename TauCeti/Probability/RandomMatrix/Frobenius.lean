@@ -11,6 +11,9 @@ public import Mathlib.MeasureTheory.Function.L2Space
 
 import TauCeti.Analysis.Matrix.Frobenius
 import TauCeti.Probability.StrongLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Mean squared Frobenius norms of random matrices
@@ -19,21 +22,22 @@ Square-integrability of the entries controls the expected squared Frobenius norm
 For entries with the same law, the mean squared Frobenius norm is the number of entries
 times the second absolute moment of that law, regardless of dependence.
 
-For the `n × n` corners of an array with pairwise independent, identically distributed,
+For the $`n \times n` corners of an array with pairwise independent, identically distributed,
 square-integrable entries, the strong law of large numbers upgrades this to an almost-sure
-statement: the squared Frobenius norm divided by the number `n ^ 2` of entries converges almost
-surely to the second absolute moment of an entry. In the normalization `Xₙ / √n` of non-Hermitian
-random matrices this says that `‖Xₙ / √n‖_F ^ 2 / n`, the second moment of the singular-value
-measure of `Xₙ / √n`, stays almost surely bounded. This is the almost-sure form of hypothesis (i)
-of the replacement principle (Tao–Vu–Krishnapur 2010, Theorem 2.1), and the bounded-Frobenius
-hypothesis of `Matrix.ae_tendsto_eigenvalueMeasure_of_ae_tendsto_singularValueMeasure`.
+statement: the squared Frobenius norm divided by the number $`n^2` of entries converges almost
+surely to the second absolute moment of an entry. In the normalization $`X_n / \sqrt{n}` of
+non-Hermitian random matrices this says that $`\|X_n / \sqrt{n}\|_F^2 / n`, the second moment of the
+singular-value measure of $`X_n / \sqrt{n}`, stays almost surely bounded. This is the almost-sure
+form of hypothesis (i) of the replacement principle (Tao–Vu–Krishnapur 2010, Theorem 2.1), and the
+bounded-Frobenius hypothesis of
+{name (scope := "TauCeti.Analysis.Matrix.SpectralMeasure.Hermitization")}`Matrix.ae_tendsto_eigenvalueMeasure_of_ae_tendsto_singularValueMeasure`.
 
 ## Main results
 
-* `TauCeti.Probability.integrable_frobenius_norm_sq` and
-  `TauCeti.Probability.integral_frobenius_norm_sq_of_identDistrib`: integrability and the mean
-  of the squared Frobenius norm.
-* `TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq`: the almost-sure limit of the
+* {forward}`TauCeti.Probability.integrable_frobenius_norm_sq` and
+  {forward}`TauCeti.Probability.integral_frobenius_norm_sq_of_identDistrib`: integrability and the
+  mean of the squared Frobenius norm.
+* {forward}`TauCeti.Probability.ae_tendsto_frobenius_norm_sq_div_sq`: the almost-sure limit of the
   normalized squared Frobenius norms of the square corners of an i.i.d. array.
 
 ## References
@@ -93,10 +97,10 @@ theorem integral_frobenius_norm_sq_of_identDistrib [MeasurableSpace E] [OpensMea
     (Finset.single_le_sum (fun k _ ↦ Finset.sum_nonneg fun l _ ↦ sq_nonneg (‖X ω k l‖))
       (Finset.mem_univ i))
 
-/-- **Strong law for normalized Frobenius norms.** If the entries of an array indexed by `ℕ × ℕ`
-are pairwise independent and identically distributed with finite second moment, then almost surely
-the squared Frobenius norms of the `n × n` corners, divided by the number `n ^ 2` of entries,
-converge to the second absolute moment of an entry. -/
+/-- *Strong law for normalized Frobenius norms.* If the entries of an array indexed by
+$`\mathbb{N} \times \mathbb{N}` are pairwise independent and identically distributed with finite
+second moment, then almost surely the squared Frobenius norms of the $`n \times n` corners, divided
+by the number $`n^2` of entries, converge to the second absolute moment of an entry. -/
 theorem ae_tendsto_frobenius_norm_sq_div_sq [MeasurableSpace E] [OpensMeasurableSpace E]
     {x : ℕ × ℕ → Ω → E} (h2 : MemLp (x (0, 0)) 2 P)
     (hind : Pairwise fun ij kl ↦ IndepFun (x ij) (x kl) P)

@@ -8,18 +8,20 @@ module
 public import TauCeti.Probability.Renewal.Countdown.Basic
 public import TauCeti.Probability.Renewal.Nat
 
+set_option doc.verso true
+
 /-!
 # Renewal masses as countdown return probabilities
 
-For a reset law `μ` on `ℕ`, the countdown chain has positive gap law `μ.map Nat.succ`.
-Its time-`n` transition mass at zero, when started at zero, equals the renewal mass at `n`
-for that gap law. Both quantities solve the same finite renewal recursion
-(`MeasureTheory.Measure.renewalMeasure_map_succ_apply_succ`). For probability reset laws this is
-a return probability. No moment assumption or aperiodicity is needed.
+For a reset law $`\mu` on $`\mathbb{N}`, the countdown chain has positive gap law
+{forward_lean}`MeasureTheory.Measure.map Nat.succ μ`. Its time-$`n` transition mass at zero, when
+started at zero, equals the renewal mass at $`n` for that gap law. Both quantities solve the same
+finite renewal recursion ({name}`MeasureTheory.Measure.renewalMeasure_map_succ_apply_succ`). For
+probability reset laws this is a return probability. No moment assumption or aperiodicity is needed.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI.
 -/
 

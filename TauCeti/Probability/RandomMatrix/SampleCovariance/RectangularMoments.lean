@@ -12,17 +12,19 @@ import TauCeti.Probability.RandomMatrix.SampleCovariance.Moment
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Word
 import TauCeti.Probability.RandomMatrix.SampleCovariance.Trace.Integrability
 
+set_option doc.verso true
+
 /-!
 # The rectangular trace-word method for sample covariance moments
 
-For positive degree `k` and independent centred entries in `L^(2k)`,
-`integral_trace_sampleCovariance_pow` supplies the expected trace expansion with no
-singleton-edge terms.
-A leading word matches each entry with its conjugate, and its expectation is the product of
-the corresponding second absolute moments. The leading words are counted by noncrossing
-column partitions with injective row and column labellings. By
-`norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`, the remaining words contribute
-an error controlled by the absolute entry moment of order `2k`.
+For positive degree $`k` and independent centred entries in $`L^{2k}`,
+{name (full := TauCeti.Probability.integral_trace_sampleCovariance_pow)}`integral_trace_sampleCovariance_pow`
+supplies the expected trace expansion with no singleton-edge terms. A leading word matches each
+entry with its conjugate, and its expectation is the product of the corresponding second absolute
+moments. The leading words are counted by noncrossing column partitions with injective row and
+column labellings. By
+{name (full := TauCeti.Probability.norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le)}`norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`,
+the remaining words contribute an error controlled by the absolute entry moment of order $`2k`.
 
 ## References
 
@@ -38,11 +40,11 @@ open scoped ENNReal NNReal
 namespace TauCeti.Probability
 
 open Classical in
-/-- The leading covariance moment for `p` rows and `n` columns. At positive degree `k`,
-each noncrossing column partition contributes the count of its injective row and column
-labellings, weighted by `p⁻¹ * (n⁻¹)^k`. Since zero has inverse zero, the positive-degree
+/-- The leading covariance moment for {lean}`p` rows and {lean}`n` columns. At positive degree
+{lean}`k`, each noncrossing column partition contributes the count of its injective row and column
+labellings, weighted by $`p^{-1} \cdot (n^{-1})^k`. Since zero has inverse zero, the positive-degree
 moment vanishes when either dimension is zero. At degree zero the moment is one for positive
-`p` and zero for `p = 0`. -/
+{lean}`p` and zero for $`p = 0`. -/
 noncomputable def leadingCovarianceMoment (k p n : ℕ) : ℝ :=
   (p : ℝ)⁻¹ * (n : ℝ)⁻¹ ^ k * ∑ π : NoncrossingPartition (univ : Finset (Fin k)),
     (p.descFactorial (k + 1 - #π.val.parts) : ℝ) * n.descFactorial #π.val.parts
@@ -56,8 +58,8 @@ theorem leadingCovarianceMoment_def (k p n : ℕ) :
   (rfl)
 
 /-- For positive degree, the falling-factorial sum is the number of leading bipartite words
-multiplied by `p⁻¹ * (n⁻¹)^k` for row and column dimensions `p` and `n`. This is zero
-when either index type is empty. -/
+multiplied by $`p^{-1} \cdot (n^{-1})^k` for row and column dimensions {lean}`p` and {lean}`n`. This
+is zero when either index type is empty. -/
 theorem leadingCovarianceMoment_eq_normalized_card_leadingBipartiteWord {p n : Type*}
     [Fintype p] [Fintype n] [DecidableEq p] [DecidableEq n] {k : ℕ} (hk : k ≠ 0) :
     leadingCovarianceMoment k (Fintype.card p) (Fintype.card n) =
@@ -146,12 +148,12 @@ variable {Ω 𝕜 p n : Type*} [MeasurableSpace Ω] [RCLike 𝕜]
   [Fintype p] [DecidableEq p] [Nonempty p] [Fintype n]
   {P : Measure Ω} [IsProbabilityMeasure P] {k : ℕ} {X : Ω → Matrix p n 𝕜}
 
-/-- The expected spectral moment at positive degree `k` differs from the normalized leading-word
-count by at most `k^(2k) B ∑_{a<k} (p/n)ᵃ / n`. The matrix is almost everywhere measurable and its
-entries have unit second absolute moment. For `k > 1` the entries are also independent, centred
-and in `L^(2k)`, with absolute moments of order `2k` bounded by `B`. For `k > 1` this is
-`norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`, in which each leading word
-contributes one. For `k = 1` the two sides agree. -/
+/-- The expected spectral moment at positive degree {lean}`k` differs from the normalized
+leading-word count by at most $`k^{2k} B \sum_{a<k} (p/n)^a / n`. The matrix is almost everywhere
+measurable and its entries have unit second absolute moment. For $`k > 1` the entries are also
+independent, centred and in $`L^{2k}`, with absolute moments of order $`2k` bounded by {lean}`B`.
+For $`k > 1` this is {name}`norm_inv_mul_integral_trace_pow_sampleCovariance_sub_sum_le`, in which
+each leading word contributes one. For $`k = 1` the two sides agree. -/
 theorem norm_integral_pow_expectedCovarianceSpectralMeasure_sub_leadingCovarianceMoment_le
     (hk : k ≠ 0)
     (hXm : AEMeasurable X P)

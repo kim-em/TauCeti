@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.MeasureTheory.OptimalTransport.Wasserstein.Quantile.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # First-order stochastic comparison of real probability laws
@@ -21,19 +24,20 @@ measures while still providing the characteristic forms used in stochastic-order
 
 ## Main results
 
-* `TauCeti.IsCoupling.cdf_le_of_ae_fst_le_snd` shows that any coupling concentrated on ordered
-  pairs forces the reversed cdf inequality.
-* `MeasureTheory.Measure.exists_isCoupling_ae_fst_le_snd_iff_cdf_le` packages the coupling
+* {forward}`TauCeti.IsCoupling.cdf_le_of_ae_fst_le_snd` shows that any coupling concentrated on
+  ordered pairs forces the reversed cdf inequality.
+* {forward}`MeasureTheory.Measure.exists_isCoupling_ae_fst_le_snd_iff_cdf_le` packages the coupling
   characterization.
-* `MeasureTheory.Measure.cdf_map_le_cdf_map_of_monotone` shows that nondecreasing images preserve
-  the comparison.
-* `MeasureTheory.Measure.cdf_conv_le_cdf_conv` shows that convolution preserves the comparison in
-  both arguments.
-* `ProbabilityTheory.HasLaw.cdf_le_of_ae_le` gives the random-variable form of the converse.
+* {forward}`MeasureTheory.Measure.cdf_map_le_cdf_map_of_monotone` shows that nondecreasing images
+  preserve the comparison.
+* {forward}`MeasureTheory.Measure.cdf_conv_le_cdf_conv` shows that convolution preserves the
+  comparison in both arguments.
+* {forward}`ProbabilityTheory.HasLaw.cdf_le_of_ae_le` gives the random-variable form of the
+  converse.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Chapter 1.
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Chapter 1.
 -/
 
 public section

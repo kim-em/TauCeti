@@ -10,6 +10,8 @@ public import TauCeti.Probability.RandomMatrix.InvertibilityViaDistance
 public import TauCeti.Analysis.InnerProductSpace.SingularValues.Least
 import TauCeti.Probability.RandomMatrix.ColumnDistance.Basic
 
+set_option doc.verso true
+
 /-!
 # Reduction for the least singular value
 
@@ -54,11 +56,12 @@ private theorem leastSingularValue_event_subset
   · exact Or.inl ⟨x, h, hsmall.trans_le htu⟩
   · exact Or.inr ⟨x, h, hsmall⟩
 
-/-- The least source-indexed singular value of a square or tall real random matrix has
-a lower tail bounded by an exponentially small error plus a multiple of the mean
-column-distance probability. Here `ε` is the threshold for column distances and
-`ρ * ε / √(card n)` is the singular-value threshold for the unnormalized matrix. The bound
-applies whenever the singular-value threshold is at most `√(card m) / 4`. -/
+/-- The least source-indexed singular value of a square or tall real random matrix has a lower tail
+bounded by an exponentially small error plus a multiple of the mean column-distance probability.
+Here $`\varepsilon` is the threshold for column distances and
+$`\rho \cdot \varepsilon / \sqrt{\operatorname{card} n}` is the singular-value threshold for the
+unnormalized matrix. The bound applies whenever the singular-value threshold is at most
+$`\sqrt{\operatorname{card} m} / 4`. -/
 theorem exists_measureReal_singularValues_card_sub_one_lt_le (K : ℝ≥0) :
     ∃ ρ : ℝ≥0, 0 < ρ ∧ ρ ≤ 1 / 4 ∧ ∃ a C : ℝ, 0 < a ∧ 0 < C ∧
       ∀ {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] [DecidableEq n]

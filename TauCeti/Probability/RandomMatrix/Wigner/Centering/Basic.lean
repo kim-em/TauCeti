@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 public import TauCeti.Analysis.Matrix.ConstantOffDiagonal
 
+set_option doc.verso true
+
 /-!
 # Centering Wigner matrices
 
@@ -25,7 +27,7 @@ namespace TauCeti
 variable {Ω : Type*}
 
 /-- Centering only the upper entries changes a Wigner matrix by the constant-upper-entry
-Hermitian matrix with upper entry `c / √n`. The identity also holds at dimension zero. -/
+Hermitian matrix with upper entry $`c / \sqrt{n}`. The identity also holds at dimension zero. -/
 theorem wignerMatrix_eq_center_add_hermitianOffDiagonal
     (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (c : ℂ) (n : ℕ) (ω : Ω) :
     wignerMatrix ξ η n ω = wignerMatrix (fun ij ω ↦ ξ ij ω - c) η n ω +
@@ -48,7 +50,7 @@ theorem wignerMatrix_eq_center_add_hermitianOffDiagonal
 
 open scoped Matrix.Norms.L2Operator in
 /-- Subtracting a common constant from the upper entries changes the normalized Wigner
-matrix by at most `√n * ‖c‖` in operator norm. -/
+matrix by at most $`\sqrt{n} \cdot \|c\|` in operator norm. -/
 theorem l2_opNorm_wignerMatrix_sub_center_le
     (ξ : StrictUpper → Ω → ℂ) (η : ℕ → Ω → ℝ) (c : ℂ) (n : ℕ) (ω : Ω) :
     ‖wignerMatrix ξ η n ω - wignerMatrix (fun ij ω' ↦ ξ ij ω' - c) η n ω‖ ≤

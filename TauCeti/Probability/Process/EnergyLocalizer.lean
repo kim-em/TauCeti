@@ -9,6 +9,8 @@ public import TauCeti.Probability.Process.AccumulatedEnergy
 public import TauCeti.Probability.Process.HittingTime
 public import TauCeti.Probability.Process.Stopping
 
+set_option doc.verso true
+
 /-!
 # Closed-level raw energy localizers
 
@@ -23,7 +25,7 @@ actual closed-level hits, not strict-level infima or augmented-filtration stoppi
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -70,8 +72,8 @@ theorem energyLocalizer_zero (μ : Measure ℝ≥0) {C : ℝ≥0} (hC : 0 < C) :
 
 variable (μ : Measure ℝ≥0) [NullSingletonClass μ] (H : ℝ≥0 → Ω → E)
 
-/-- A closed-level energy hit occurs by `t` exactly when the repaired clock has reached
-that level at `t`. Both endpoints are included. -/
+/-- A closed-level energy hit occurs by {lean}`t` exactly when the repaired clock has reached
+that level at {lean}`t`. Both endpoints are included. -/
 -- Like the native hitting-time equivalence, this is an explicit rewrite rule. Simplification
 -- normalizes the time coercion through ENNReal, losing the native WithTop stopping-time form.
 theorem energyLocalizer_le_iff (C : ℝ≥0) (t : ℝ≥0) (ω : Ω) :

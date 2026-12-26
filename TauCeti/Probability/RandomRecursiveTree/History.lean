@@ -8,54 +8,67 @@ module
 public import TauCeti.Combinatorics.SimpleGraph.Arborescence
 public import Mathlib.Logic.Function.DependsOn
 public import TauCeti.MeasureTheory.Constructions.Cylinder.Events
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Histories of growing recursive trees
 
-A recursive tree grows from its root `0` by attaching one new vertex at each step, the vertices
-being labelled in order of birth. Such a growth is recorded by a *history*
-`h : TauCeti.RandomRecursiveTree.History`, the sequence whose entry `h n ∈ {0, …, n}` is the
-parent of the vertex `n + 1`. Every model of random recursive trees and preferential attachment
-on birth labels is a probability measure on histories, so this file provides the deterministic
-combinatorics shared by all of them.
+A recursive tree grows from its root $`0` by attaching one new vertex at each step, the vertices
+being labelled in order of birth. Such a growth is recorded by a _history_ $`h` of type
+{forward}`TauCeti.RandomRecursiveTree.History`, the sequence whose entry
+$`h(n) \in \{0, \ldots, n\}` is the parent of the vertex $`n + 1`. Every model of random recursive
+trees and preferential attachment on birth labels is a probability measure on histories, so this
+file provides the deterministic combinatorics shared by all of them.
 
-The undirected tree `h.tree n` on the labels `0, …, n` joins every positive label to its parent.
-Since parents have smaller labels, iterating the parent map leads every label to the root. We
-prove that `h.tree n` is a tree, that the distance from the root to `i` is the number
-`h.depth i` of positive labels on the ancestral line of `i`, and that the degree of `i` is its
-number of children `h.children n i`, plus one for the edge to its parent when `i ≠ 0`.
+The undirected tree {forward_lean (ns := TauCeti.RandomRecursiveTree)}`(h : History).tree n` on the
+labels $`0, \ldots, n` joins every positive label to its parent. Since parents have smaller labels,
+iterating the parent map leads every label to the root. We prove that
+{forward_lean (ns := TauCeti.RandomRecursiveTree)}`(h : History).tree n` is a tree, that the
+distance from the root to $`i` is the number
+{forward_lean (ns := TauCeti.RandomRecursiveTree)}`(h : History).depth i` of positive labels on the
+ancestral line of $`i`, and that the degree of $`i` is its number of children
+{forward_lean (ns := TauCeti.RandomRecursiveTree)}`(h : History).children n i`, plus one for the
+edge to its parent when $`i \ne 0`.
 
-Each positive vertex has a unique smaller neighbour, its parent, so the tree at time `n`
-determines the first `n` entries of the history; conversely the tree, the child counts at time
-`n` and the depth of `i` depend only on the entries before `n`, respectively `i`. In particular
+Each positive vertex has a unique smaller neighbour, its parent, so the tree at time $`n`
+determines the first $`n` entries of the history; conversely the tree, the child counts at time
+$`n` and the depth of $`i` depend only on the entries before $`n`, respectively $`i`. In particular
 the depths and child counts are measurable for the product σ-algebra on histories, the setting
 in which the growth laws are probability measures.
 
 ## Main definitions
 
-* `TauCeti.RandomRecursiveTree.History`: sequences of parents, entry `n` in `Fin (n + 1)`.
-* `TauCeti.RandomRecursiveTree.History.parent`: the parent of a label, the root being fixed.
-* `TauCeti.RandomRecursiveTree.History.depth`: the number of positive labels among the first `i`
-  iterates of the parent map at `i`.
-* `TauCeti.RandomRecursiveTree.History.children`: the number of children of `i` at time `n`.
-* `TauCeti.RandomRecursiveTree.History.tree`: the tree on the labels `0, …, n`.
+* {forward}`TauCeti.RandomRecursiveTree.History`: sequences of parents, entry $`n` in
+  {forward_lean}`Fin (n + 1)`.
+* {forward}`TauCeti.RandomRecursiveTree.History.parent`: the parent of a label, the root being
+  fixed.
+* {forward}`TauCeti.RandomRecursiveTree.History.depth`: the number of positive labels among the
+  first $`i` iterates of the parent map at $`i`.
+* {forward}`TauCeti.RandomRecursiveTree.History.children`: the number of children of $`i` at time
+  $`n`.
+* {forward}`TauCeti.RandomRecursiveTree.History.tree`: the tree on the labels $`0, \ldots, n`.
 
 ## Main results
 
-* `TauCeti.RandomRecursiveTree.History.isTree_tree`: `h.tree n` is a tree.
-* `TauCeti.RandomRecursiveTree.History.dist_tree_zero`: graph distance to the root is the depth.
-* `TauCeti.RandomRecursiveTree.History.degree_tree`: the degree of a label is its number of
+* {forward}`TauCeti.RandomRecursiveTree.History.isTree_tree`:
+  {forward_lean (ns := TauCeti.RandomRecursiveTree)}`(h : History).tree n` is a tree.
+* {forward}`TauCeti.RandomRecursiveTree.History.dist_tree_zero`: graph distance to the root is the
+  depth.
+* {forward}`TauCeti.RandomRecursiveTree.History.degree_tree`: the degree of a label is its number of
   children, plus one away from the root.
-* `TauCeti.RandomRecursiveTree.History.tree_eq_tree_iff`: two histories give the same tree at
-  time `n` exactly when their first `n` entries agree.
-* `TauCeti.RandomRecursiveTree.History.sum_children`: the child counts at time `n` add up to `n`.
-* `TauCeti.RandomRecursiveTree.History.measurable_depth`,
-  `TauCeti.RandomRecursiveTree.History.measurable_children`: measurability in the history.
+* {forward}`TauCeti.RandomRecursiveTree.History.tree_eq_tree_iff`: two histories give the same tree
+  at time $`n` exactly when their first $`n` entries agree.
+* {forward}`TauCeti.RandomRecursiveTree.History.sum_children`: the child counts at time $`n` add up
+  to $`n`.
+* {forward}`TauCeti.RandomRecursiveTree.History.measurable_depth`,
+  {forward}`TauCeti.RandomRecursiveTree.History.measurable_children`: measurability in the history.
 
 ## References
 
-* N. Curien, *A random walk among random graphs*, version 1 (2024), Chapter X.
-* M. Drmota, *Random Trees. An Interplay between Combinatorics and Probability*, Springer, 2009,
+* N. Curien, _A random walk among random graphs_, version 1 (2024), Chapter X.
+* M. Drmota, _Random Trees. An Interplay between Combinatorics and Probability_, Springer, 2009,
   §1.3.
 -/
 
@@ -65,15 +78,15 @@ open Finset Function
 
 namespace TauCeti.RandomRecursiveTree
 
-/-- A history of a growing recursive tree: entry `n` is the parent, among the labels
-`0, …, n`, of the vertex `n + 1`. -/
+/-- A history of a growing recursive tree: entry $`n` is the parent, among the labels
+$`0, \ldots, n`, of the vertex $`n + 1`. -/
 abbrev History := (n : ℕ) → Fin (n + 1)
 
 namespace History
 
 variable {g h : History} {n i : ℕ}
 
-/-- The parent of a label: the label `i + 1` has parent `h i`, and the root `0` is its own
+/-- The parent of a label: the label $`i + 1` has parent $`h(i)`, and the root $`0` is its own
 parent. -/
 def parent (h : History) : ℕ → ℕ
   | 0 => 0
@@ -83,7 +96,7 @@ def parent (h : History) : ℕ → ℕ
 @[simp]
 theorem parent_zero (h : History) : h.parent 0 = 0 := (rfl)
 
-/-- The parent of `i + 1` is the entry `h i` of the history. -/
+/-- The parent of $`i + 1` is the entry {lean}`h i` of the history. -/
 @[simp]
 theorem parent_succ (h : History) (i : ℕ) : h.parent (i + 1) = h i := (rfl)
 
@@ -98,7 +111,7 @@ theorem parent_le (h : History) (i : ℕ) : h.parent i ≤ i := by
   · simp
   · exact (h.parent_lt hi).le
 
-/-- After `j` parent steps from `i` the label is at most `i - j`. -/
+/-- After {lean}`j` parent steps from {lean}`i` the label is at most $`i - j`. -/
 theorem iterate_parent_le (h : History) (i j : ℕ) : h.parent^[j] i ≤ i - j := by
   induction j with
   | zero => simp
@@ -109,13 +122,13 @@ theorem iterate_parent_le (h : History) (i j : ℕ) : h.parent^[j] i ≤ i - j :
     · have := h.parent_lt h0
       omega
 
-/-- The depth of `i`: the number of positive labels among the iterates
-`i, parent i, …, parent^[i - 1] i` of the parent map. These are the vertices other than the
-root on the ancestral line of `i`. -/
+/-- The depth of {lean}`i`: the number of positive labels among the iterates
+$`i, \operatorname{parent}(i), \ldots, \operatorname{parent}^{[i - 1]}(i)` of the parent map. These
+are the vertices other than the root on the ancestral line of {lean}`i`. -/
 def depth (h : History) (i : ℕ) : ℕ :=
   #{j ∈ range i | h.parent^[j] i ≠ 0}
 
-/-- Counting the positive iterates over any range containing `range i` gives the depth. -/
+/-- Counting the positive iterates over any range containing {lean}`range i` gives the depth. -/
 private theorem depth_eq_card_filter (h : History) {i m : ℕ} (him : i ≤ m) :
     h.depth i = #{j ∈ range m | h.parent^[j] i ≠ 0} := by
   rw [depth]
@@ -142,12 +155,12 @@ theorem depth_of_ne_zero (h : History) (hi : i ≠ 0) :
     (show h.parent (k + 1) ≤ k from Nat.lt_succ_iff.mp (h.parent_lt hi)), card_filter]
   simp [iterate_succ_apply]
 
-/-- The label `i + 1` lies one level below its parent `h i`. -/
+/-- The label $`i + 1` lies one level below its parent {lean}`h i`. -/
 @[simp]
 theorem depth_succ (h : History) (i : ℕ) : h.depth (i + 1) = h.depth (h i) + 1 :=
   h.depth_of_ne_zero i.succ_ne_zero
 
-/-- The depth of `i` is at most `i`, since labels decrease along ancestral lines. -/
+/-- The depth of {lean}`i` is at most {lean}`i`, since labels decrease along ancestral lines. -/
 theorem depth_le (h : History) (i : ℕ) : h.depth i ≤ i := by
   simpa [depth] using card_filter_le (range i) _
 
@@ -159,7 +172,7 @@ theorem depth_eq_zero_iff (h : History) : h.depth i = 0 ↔ i = 0 := by
   rw [h.depth_of_ne_zero hi] at hd
   omega
 
-/-- The depth of `i` depends only on the entries of the history before `i`. -/
+/-- The depth of {lean}`i` depends only on the entries of the history before {lean}`i`. -/
 theorem dependsOn_depth (i : ℕ) : DependsOn (fun h : History ↦ h.depth i) (Set.Iio i) := by
   intro g h hgh
   induction i using Nat.strong_induction_on with
@@ -176,8 +189,8 @@ theorem dependsOn_depth (i : ℕ) : DependsOn (fun h : History ↦ h.depth i) (S
 theorem measurable_depth (i : ℕ) : Measurable fun h : History ↦ h.depth i :=
   (dependsOn_depth i).measurable (Set.finite_Iio i)
 
-/-- The number of children of the label `i` among the labels `1, …, n`, that is, in the tree
-at time `n`. It vanishes when `i` is not yet born or has no children. -/
+/-- The number of children of the label {lean}`i` among the labels $`1, \ldots, n`, that is, in the
+tree at time {lean}`n`. It vanishes when {lean}`i` is not yet born or has no children. -/
 def children (h : History) (n i : ℕ) : ℕ :=
   #{k ∈ range n | (h k : ℕ) = i}
 
@@ -186,7 +199,7 @@ def children (h : History) (n i : ℕ) : ℕ :=
 theorem children_zero (h : History) (i : ℕ) : h.children 0 i = 0 := by
   simp [children]
 
-/-- Step `n + 1` gives one more child to the parent `h n` of the new label. -/
+/-- Step $`n + 1` gives one more child to the parent {lean}`h n` of the new label. -/
 theorem children_succ (h : History) (n i : ℕ) :
     h.children (n + 1) i = h.children n i + if (h n : ℕ) = i then 1 else 0 := by
   rw [children, children, range_add_one, filter_insert]
@@ -194,7 +207,7 @@ theorem children_succ (h : History) (n i : ℕ) :
   · rw [card_insert_of_notMem (by simp)]
   · rfl
 
-/-- Up to the time `i` of its birth, and before it, the label `i` has no children. -/
+/-- Up to the time {lean}`i` of its birth, and before it, the label {lean}`i` has no children. -/
 theorem children_eq_zero_of_le (h : History) (hni : n ≤ i) : h.children n i = 0 := by
   rw [children, card_eq_zero, filter_eq_empty_iff]
   intro k hk
@@ -202,8 +215,8 @@ theorem children_eq_zero_of_le (h : History) (hni : n ≤ i) : h.children n i = 
   simp only [mem_range] at hk
   omega
 
-/-- The tree at time `n` has `n` edges: the child counts of the labels `0, …, n` add up to
-`n`. -/
+/-- The tree at time {lean}`n` has {lean}`n` edges: the child counts of the labels $`0, \ldots, n`
+add up to {lean}`n`. -/
 theorem sum_children (h : History) (n : ℕ) : ∑ i ∈ range (n + 1), h.children n i = n := by
   have hmaps : ∀ k ∈ range n, (h k : ℕ) ∈ range (n + 1) := fun k hk ↦ by
     have := (h k).isLt
@@ -211,7 +224,7 @@ theorem sum_children (h : History) (n : ℕ) : ∑ i ∈ range (n + 1), h.childr
     omega
   simpa [children] using (card_eq_sum_card_fiberwise hmaps).symm
 
-/-- The child counts at time `n` depend only on the first `n` entries of the history. -/
+/-- The child counts at time {lean}`n` depend only on the first {lean}`n` entries of the history. -/
 theorem dependsOn_children (n i : ℕ) :
     DependsOn (fun h : History ↦ h.children n i) (Set.Iio n) := by
   intro g h hgh
@@ -225,7 +238,7 @@ history. -/
 theorem measurable_children (n i : ℕ) : Measurable fun h : History ↦ h.children n i :=
   (dependsOn_children n i).measurable (Set.finite_Iio n)
 
-/-- The parent map restricted to the labels `0, …, n`. -/
+/-- The parent map restricted to the labels $`0, \ldots, n`. -/
 def parentFin (h : History) (n : ℕ) (i : Fin (n + 1)) : Fin (n + 1) :=
   ⟨h.parent i, (h.parent_le i).trans_lt i.isLt⟩
 
@@ -247,12 +260,12 @@ theorem isArborescence_parentFin (h : History) (n : ℕ) : IsArborescence 0 (h.p
   simp only [Fin.val_zero]
   omega
 
-/-- The tree at time `n`: the labels `0, …, n`, with every positive label joined to its
+/-- The tree at time {lean}`n`: the labels $`0, \ldots, n`, with every positive label joined to its
 parent. -/
 def tree (h : History) (n : ℕ) : SimpleGraph (Fin (n + 1)) :=
   parentGraph 0 (h.parentFin n)
 
-/-- The tree at time `n` is the parent graph of the restricted parent map. -/
+/-- The tree at time {lean}`n` is the parent graph of the restricted parent map. -/
 theorem tree_def (h : History) (n : ℕ) : h.tree n = parentGraph 0 (h.parentFin n) := (rfl)
 
 /-- Two labels are adjacent in the tree exactly when one of them is positive and has the other
@@ -274,12 +287,12 @@ theorem tree_adj {i j : Fin (n + 1)} :
 instance (h : History) (n : ℕ) : DecidableRel (h.tree n).Adj :=
   fun _ _ ↦ decidable_of_iff _ tree_adj.symm
 
-/-- **The tree property.** The graph of a history at time `n` is a tree. -/
+/-- *The tree property.* The graph of a history at time {lean}`n` is a tree. -/
 theorem isTree_tree (h : History) (n : ℕ) : (h.tree n).IsTree :=
   (h.isArborescence_parentFin n).isTree_parentGraph
 
-/-- **Depth is distance to the root.** In the tree at time `n`, the graph distance from the
-root to `i` is the depth of `i`. -/
+/-- *Depth is distance to the root.* In the tree at time {lean}`n`, the graph distance from the
+root to {lean}`i` is the depth of {lean}`i`. -/
 @[simp]
 theorem dist_tree_zero (h : History) (n : ℕ) (i : Fin (n + 1)) :
     (h.tree n).dist 0 i = h.depth i := by
@@ -287,7 +300,8 @@ theorem dist_tree_zero (h : History) (n : ℕ) (i : Fin (n + 1)) :
   exact dist_parentGraph_root (r := 0) (p := h.parentFin n) (d := fun j ↦ h.depth j) (by simp)
     (fun j hj ↦ by simpa using h.depth_of_ne_zero (Fin.val_ne_zero_iff.mpr hj)) i
 
-/-- The children of `i` at time `n` are the positive labels `u ≤ n` whose parent is `i`. -/
+/-- The children of {lean}`i` at time {lean}`n` are the positive labels $`u \le n` whose parent is
+{lean}`i`. -/
 private theorem card_filter_parentFin (h : History) (n : ℕ) (i : Fin (n + 1)) :
     #{u : Fin (n + 1) | u ≠ 0 ∧ h.parentFin n u = i} = h.children n i := by
   rw [children]
@@ -308,8 +322,8 @@ private theorem card_filter_parentFin (h : History) (n : ℕ) (i : Fin (n + 1)) 
   · simp only [mem_filter, mem_univ, true_and, ← Fin.val_ne_zero_iff] at hu
     exact Fin.ext (by simp only; omega)
 
-/-- **Degrees.** In the tree at time `n`, the degree of `i` is its number of children, plus one
-for the edge to its parent when `i` is not the root. -/
+/-- *Degrees.* In the tree at time {lean}`n`, the degree of {lean}`i` is its number of children,
+plus one for the edge to its parent when {lean}`i` is not the root. -/
 @[simp]
 theorem degree_tree (h : History) (n : ℕ) (i : Fin (n + 1)) :
     (h.tree n).degree i = h.children n i + if i = 0 then 0 else 1 := by
@@ -320,9 +334,9 @@ theorem degree_tree (h : History) (n : ℕ) (i : Fin (n + 1)) :
   rw [← h.card_filter_parentFin]
   exact (h.isArborescence_parentFin n).degree_parentGraph i
 
-/-- **Recovering the history from the tree.** Two histories give the same tree at time `n`
-exactly when their first `n` entries agree. Indeed `i + 1` has a unique smaller neighbour, its
-parent. -/
+/-- *Recovering the history from the tree.* Two histories give the same tree at time {lean}`n`
+exactly when their first {lean}`n` entries agree. Indeed $`i + 1` has a unique smaller neighbour,
+its parent. -/
 theorem tree_eq_tree_iff : g.tree n = h.tree n ↔ ∀ k < n, g k = h k := by
   constructor
   · intro hgh k hk
@@ -338,7 +352,7 @@ theorem tree_eq_tree_iff : g.tree n = h.tree n ↔ ∀ k < n, g k = h k := by
     · simp
     · simp [hgh k (by omega)]
 
-/-- The tree at time `n` depends only on the first `n` entries of the history. -/
+/-- The tree at time {lean}`n` depends only on the first {lean}`n` entries of the history. -/
 theorem dependsOn_tree (n : ℕ) : DependsOn (fun h : History ↦ h.tree n) (Set.Iio n) :=
   fun _ _ hgh ↦ tree_eq_tree_iff.mpr fun k hk ↦ hgh k hk
 

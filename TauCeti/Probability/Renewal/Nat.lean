@@ -8,24 +8,28 @@ module
 public import TauCeti.Probability.Renewal.Measure
 import TauCeti.MeasureTheory.Group.Convolution.Nat
 
+set_option doc.verso true
+
 /-!
 # The renewal recursion for positive integer gaps
 
-For a law `μ` on `ℕ`, the gap law `μ.map Nat.succ` has strictly positive integer gaps. Its renewal
-measure has unit mass at zero, and its masses at positive integers satisfy the finite renewal
-recursion
+For a law $`\mu` on $`\mathbb{N}`, the gap law
+{forward_lean}`(μ : MeasureTheory.Measure ℕ).map Nat.succ` has strictly positive integer gaps. Its
+renewal measure has unit mass at zero, and its masses at positive integers satisfy the finite
+renewal recursion
 
-```text
+```
 U({n + 1}) = ∑_{j ≤ n} μ({j}) U({n - j}),
 ```
 
-obtained by decomposing at the first gap. Every measure on `ℕ` is s-finite, so no finiteness
-assumption is needed. These masses are the zero-state transition masses of the countdown chain
-(`MeasureTheory.Measure.renewalMeasure_map_succ_apply_singleton`).
+obtained by decomposing at the first gap. Every measure on $`\mathbb{N}` is s-finite, so no
+finiteness assumption is needed. These masses are the zero-state transition masses of the countdown
+chain
+({name (scope := "TauCeti.Probability.Renewal.Countdown.Mass")}`MeasureTheory.Measure.renewalMeasure_map_succ_apply_singleton`).
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. I, third
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. I, third
   edition (1968), Chapter XIII.
 -/
 

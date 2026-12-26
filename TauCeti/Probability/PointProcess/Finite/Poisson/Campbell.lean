@@ -11,6 +11,8 @@ import Mathlib.Analysis.Normed.Module.Completion
 import Mathlib.Probability.Kernel.Composition.IntegralCompProd
 import TauCeti.Probability.PointProcess.Finite.GNZ
 
+set_option doc.verso true
+
 /-!
 # Campbell's formula for finite Poisson configurations
 
@@ -19,8 +21,9 @@ is integrable exactly when the function is integrable against the intensity. Its
 then the integral against the intensity. The converse integrability implication matters for
 log-likelihood ratios, whose expectations can diverge even for two finite intensities.
 
-We use the Mecke identity `TauCeti.lintegral_sum_erase_poissonConfigLaw` to compute the mean
-counting measure, and Mathlib's `ProbabilityTheory.Kernel.integral_comp` to integrate against it.
+We use the Mecke identity {name}`TauCeti.lintegral_sum_erase_poissonConfigLaw` to compute the mean
+counting measure, and Mathlib's {name}`ProbabilityTheory.Kernel.integral_comp` to integrate against
+it.
 -/
 
 public section
@@ -97,7 +100,7 @@ theorem integrable_sum_poissonConfigLaw_iff (hW : μ W ≠ ∞) :
     (integrable_and_integral_sum_poissonConfigLaw hW (f := e ∘ f)
       (e.toContinuousLinearMap.integrable_comp hf)).1
 
-/-- **Campbell's formula** for the Poisson law on a window of finite diffuse intensity.
+/-- *Campbell's formula* for the Poisson law on a window of finite diffuse intensity.
 When the summand is not integrable, both Bochner integrals take the value zero. -/
 theorem integral_sum_poissonConfigLaw (hW : μ W ≠ ∞) (f : S → E) :
     (∫ x, ∑ u ∈ x, f u ∂poissonConfigLaw μ W) = ∫ u in W, f u ∂μ := by

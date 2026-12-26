@@ -18,46 +18,50 @@ set_option doc.verso true
 /-!
 # Correlations of words with letter weights
 
-Letters of an alphabet `α` are drawn with law `μ`, and words are lists `List α`. The fair payoff
-of a chain of bets on a word `w` is `chainPayoff μ w`, the product of the reciprocal letter
-probabilities `(μ.real {a})⁻¹` over the letters of `w` (with Lean's convention `0⁻¹ = 0`). It
-equals `1 / P(w)` for the probability `P(w)` of the word.
+Letters of an alphabet $`\alpha` are drawn with law $`\mu`, and words are lists
+{forward_lean (ns := TauCeti.Probability.PatternRace)}`List α`. The fair payoff of a chain of bets
+on a word $`w` is $`\operatorname{chainPayoff}(\mu, w)`, the product of the reciprocal letter
+probabilities $`(\mu(\{a\}))^{-1}` over the letters $`a` of $`w` (with Lean's convention
+$`0^{-1} = 0`). It equals $`1 / P(w)` for the probability $`P(w)` of the word.
 
-The correlation `correlation μ u v` of a word `u` with a word `v` is the sum, over the lengths
-`1 ≤ k ≤ min u.length v.length` for which the last `k` letters of `u` are the first `k` letters of
-`v`, of `chainPayoff μ (v.take k)`. It is the money held at the end of `u` by a team of gamblers
-who bet at fair odds on the successive letters of `v`, one gambler starting at each draw. It is
-not symmetric, and it vanishes when `u` or `v` is empty. These correlations express the winning
-probabilities and the mean length of a race between patterns of letters drawn independently with
-law `μ`.
+The correlation $`\operatorname{correlation}(\mu, u, v)` of a word $`u` with a word $`v` is the
+sum, over the lengths $`1 \le k \le \min(\operatorname{length}(u), \operatorname{length}(v))` for
+which the last $`k` letters of $`u` are the first $`k` letters of $`v`, of
+$`\operatorname{chainPayoff}(\mu, \operatorname{take}(v, k))`. It is the money held at the end of
+$`u` by a team of gamblers who bet at fair odds on the successive letters of $`v`, one gambler
+starting at each draw. It is not symmetric, and it vanishes when $`u` or $`v` is empty. These
+correlations express the winning probabilities and the mean length of a race between patterns of
+letters drawn independently with law $`\mu`.
 
 ## Main definitions
 
-* `TauCeti.Probability.PatternRace.chainPayoff`: the fair payoff of a chain of bets on a word.
-* `TauCeti.Probability.PatternRace.correlation`: the correlation of two words.
+* {forward}`TauCeti.Probability.PatternRace.chainPayoff`: the fair payoff of a chain of bets on a
+  word.
+* {forward}`TauCeti.Probability.PatternRace.correlation`: the correlation of two words.
 
 ## Main statements
 
-* `TauCeti.Probability.PatternRace.correlation_eq_of_isSuffix`: if `u` is a suffix of `s`, and
-  either `v` is not longer than `u` or `u` is not a factor of `v`, then
-  `correlation μ s v = correlation μ u v`.
-* `TauCeti.Probability.PatternRace.correlation_append_singleton` and
-  `TauCeti.Probability.PatternRace.one_add_correlation_eq_sum_range`: the correlation after one
-  more letter, term by term. When `v` is not a suffix of `w` and every letter of `v` has
-  positive probability, averaging the first over the law of the new letter gives the second,
+* {forward}`TauCeti.Probability.PatternRace.correlation_eq_of_isSuffix`: if $`u` is a suffix of
+  $`s`, and either $`v` is not longer than $`u` or $`u` is not a factor of $`v`, then
+  $`\operatorname{correlation}(\mu, s, v) = \operatorname{correlation}(\mu, u, v)`.
+* {forward}`TauCeti.Probability.PatternRace.correlation_append_singleton` and
+  {forward}`TauCeti.Probability.PatternRace.one_add_correlation_eq_sum_range`: the correlation
+  after one more letter, term by term. When $`v` is not a suffix of $`w` and every letter of $`v`
+  has positive probability, averaging the first over the law of the new letter gives the second,
   which is the fair-game step of the gamblers.
-* `TauCeti.Probability.PatternRace.correlation_uniformOn_bool_add_two_le`: for a fair coin,
-  `correlation u v + 2 ≤ 2 ^ (v.length + 1)`.
+* {forward}`TauCeti.Probability.PatternRace.correlation_uniformOn_bool_add_two_le`: for a fair
+  coin,
+  {forward_lean (ns := TauCeti.Probability.PatternRace)}`correlation (ProbabilityTheory.uniformOn Set.univ) (u : List Bool) v + 2 ≤ 2 ^ (v.length + 1)`.
 
 ## References
 
 * J. B. Miller, _Penney's game odds from no-arbitrage_, arXiv:1904.09888v3 (31 May 2026),
-  https://arxiv.org/abs/1904.09888v3, Section 3, eqs. (3)-(5) (the correlation `R_A(B)` with
+  https://arxiv.org/abs/1904.09888v3, Section 3, eqs. (3)-(5) (the correlation $`R_A(B)` with
   general letter probabilities).
 * D. H. Kang, _A martingale approach to the study of occurrence of sequence patterns in repeated
   experiments_, notes for MATH 833, University of Wisconsin-Madison, Fall 2012,
   [PDF](https://people.math.wisc.edu/~roch/teaching_files/833.f12/DaeHanKang.pdf), Definition 2.2
-  and (2.3) (the correlation `A * B`).
+  and (2.3) (the correlation $`A * B`).
 -/
 
 public section

@@ -10,6 +10,9 @@ public import TauCeti.Probability.Process.SkorokhodSpace.Basic
 import TauCeti.Topology.Order.Cadlag
 import TauCeti.Topology.Order.LeftRightLim
 import Mathlib.Topology.Order.MonotoneContinuity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Time changes of càdlàg paths
@@ -19,9 +22,9 @@ module defines that time change and computes its values and jump sizes.
 
 ## Main declarations
 
-* `TauCeti.Cadlag.timeChange`: precomposition by a time order isomorphism.
-* `TauCeti.Cadlag.timeChange_apply` and `TauCeti.Cadlag.jumpSize_timeChange`: values and jump
-  sizes after a time change.
+* {forward}`TauCeti.Cadlag.timeChange`: precomposition by a time order isomorphism.
+* {forward}`TauCeti.Cadlag.timeChange_apply` and {forward}`TauCeti.Cadlag.jumpSize_timeChange`:
+  values and jump sizes after a time change.
 -/
 
 public section
@@ -33,8 +36,8 @@ namespace TauCeti.Cadlag
 
 variable {E : Type*}
 
-/-- Precomposition of `x` by an order isomorphism `c` of the time axis. This is a time change,
-not general composition with a clock path. -/
+/-- Precomposition of {lean}`x` by an order isomorphism {lean}`c` of the time axis. This is a time
+change, not general composition with a clock path. -/
 noncomputable def timeChange [TopologicalSpace E] (x : Cadlag E) (c : ℝ≥0 ≃o ℝ≥0) : Cadlag E :=
   ⟨fun t ↦ x (c t), x.isCadlag.comp_strictMono c.strictMono c.continuous⟩
 
@@ -52,7 +55,8 @@ variable [TopologicalSpace E]
 
 end Eval
 
-/-- The jump size of `x.timeChange c` at `t` equals the jump size of `x` at `c t`. -/
+/-- The jump size of {lean}`x.timeChange c` at {lean}`t` equals the jump size of {lean}`x` at
+{lean}`c t`. -/
 @[simp] theorem jumpSize_timeChange [PseudoMetricSpace E] (x : Cadlag E)
     (c : ℝ≥0 ≃o ℝ≥0) (t : ℝ≥0) :
     (x.timeChange c).jumpSize t = x.jumpSize (c t) := by

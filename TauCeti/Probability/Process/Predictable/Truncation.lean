@@ -9,23 +9,25 @@ public import TauCeti.Probability.Process.Predictable.Measure
 import TauCeti.MeasureTheory.Function.Lp.DominatedConvergence
 import Mathlib.MeasureTheory.Function.LpSpace.Complete
 
+set_option doc.verso true
+
 /-!
 # Continuous time truncation of predictable integrands
 
-On a fixed finite horizon, the predictable `Lᵖ` class of `1_(0,t] H` depends continuously
-on `t` for every `1 ≤ p < ∞`. In particular, applying a continuous linear stochastic-integral
-map to these truncations gives a mean-square continuous family when `p = 2`. This is
-continuity in the space of random variables, not a selection of continuous sample paths.
+On a fixed finite horizon, the predictable $`L^p` class of $`1_{0,t]}` depends continuously on $`t`
+for every $`1 \le p < \infty`. In particular, applying a continuous linear stochastic-integral map
+to these truncations gives a mean-square continuous family when $`p = 2`. This is continuity in the
+space of random variables, not a selection of continuous sample paths.
 
-The general result applies to any predictable measure whose time slices have zero mass.
-For the time-product measure, continuity holds for every truncation time `t : ℝ≥0` and horizon
-`T : ℝ≥0`, including `T = 0`; the horizon measure clips truncations past `T`.
-No finiteness of the sample measure, path regularity, Brownian process, completion, or
-usual-filtration assumption is needed.
+The general result applies to any predictable measure whose time slices have zero mass. For the
+time-product measure, continuity holds for every truncation time $`t : \mathbb{R}\ge0` and horizon
+$`T : \mathbb{R}\ge0`, including $`T = 0`; the horizon measure clips truncations past $`T`. No
+finiteness of the sample measure, path regularity, Brownian process, completion, or usual-filtration
+assumption is needed.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.B.
 -/
 
@@ -40,7 +42,7 @@ namespace MeasureTheory.Filtration
 
 variable {Ω : Type*} {m : MeasurableSpace Ω}
 
-/-- Truncating a predictable finite-exponent `Lᵖ` integrand to `(0,t]` is continuous in
+/-- Truncating a predictable finite-exponent $`L^p` integrand to $`(0,t]` is continuous in
 the truncation time whenever every time slice has zero mass. -/
 theorem continuous_toLp_indicator_Ioc (ℱ : Filtration ℝ≥0 m)
     (μ : @Measure (ℝ≥0 × Ω) ℱ.predictable)

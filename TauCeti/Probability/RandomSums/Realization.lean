@@ -7,13 +7,16 @@ module
 
 public import TauCeti.Probability.RandomSums.Norm
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizations of finite coefficient norms
 
-The product-law norm `MeasureTheory.Measure.lawNorm` can be evaluated on any independent
+The product-law norm {name}`MeasureTheory.Measure.lawNorm` can be evaluated on any independent
 realization of the coefficient law. The identity
-`ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_eq_lawNorm` transfers finite coefficient
+{forward}`ProbabilityTheory.iIndepFun.eLpNorm_sum_smul_eq_lawNorm` transfers finite coefficient
 estimates to random sums on an arbitrary underlying probability space.
 
 Coefficients need only be almost everywhere measurable. All extended moment exponents
@@ -22,7 +25,7 @@ may be seminormed and incomplete, and needs no chosen measurable-space structure
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §§6.1–6.2.
 -/
 
@@ -33,7 +36,7 @@ open scoped ENNReal
 
 namespace ProbabilityTheory.iIndepFun
 
-/-- A sum with independent coefficients of law `ν` has the product-law coefficient norm
+/-- A sum with independent coefficients of law {lean}`ν` has the product-law coefficient norm
 at every extended moment exponent. No moment assumption on the coefficients is needed. -/
 theorem eLpNorm_sum_smul_eq_lawNorm
     {Ω ι 𝕜 E : Type*} [MeasurableSpace Ω] [Fintype ι]

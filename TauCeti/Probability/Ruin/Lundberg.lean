@@ -8,37 +8,42 @@ module
 public import TauCeti.Probability.Ruin.Basic
 public import TauCeti.Probability.Ruin.ExponentialMartingale
 import TauCeti.Probability.IndependentSeries.MaximalChernoff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lundberg's inequality
 
-For a random walk `Sₙ = ∑ i ∈ Finset.range n, Y i` with measurable, independent, identically
-distributed increments, and a rate `R ≥ 0` with `exp (R Y 0)` integrable and
-`mgf (Y 0) P R ≤ 1`, the probability that the walk ever reaches a level `u` is at most
-`exp (-(R u))`, for every real `u`. In particular the ruin probability from capital `u` is at most
-`exp (-(R u))`. The adjustment coefficient, a positive solution of `mgf (Y 0) P R = 1`, is an
-admissible rate, but every rate with `mgf (Y 0) P R ≤ 1` gives an exponential bound.
+For a random walk $`S_n = \sum_{i=0}^{n-1} Y(i)` with measurable, independent, identically
+distributed increments, and a rate $`R \ge 0` with $`\exp(R(Y, 0))` integrable and
+$`\operatorname{mgf}(Y(0), P, R) \le 1`, the probability that the walk ever reaches a level $`u` is
+at most $`\exp(-(R(u)))`, for every real $`u`. In particular the ruin probability from capital $`u`
+is at most $`\exp(-(R(u)))`. The adjustment coefficient, a positive solution of
+$`\operatorname{mgf}(Y(0), P, R) = 1`, is an admissible rate, but every rate with
+$`\operatorname{mgf}(Y(0), P, R) \le 1` gives an exponential bound.
 
-The bound is for the weak event `∃ n, u ≤ Sₙ`, which contains the strict ruin event of
-`TauCeti.Probability.ruinProb`. Integrability of `exp (R Y 0)` must be assumed separately,
-because Mathlib's `mgf` is zero when the exponential is not integrable. The inequality follows
-from Doob's maximal inequality for the nonnegative martingale `exp (R Sₙ) / mgf (Y 0) P R ^ n`,
-which dominates `exp (R Sₙ)` and has mean one: this is
-`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le` with
-the bound `1` on the partial products `mgf (Y 0) P R ^ k`.
+The bound is for the weak event $`\exists n,\ u \le S_n`, which contains the strict ruin event of
+{name}`TauCeti.Probability.ruinProb`. Integrability of $`\exp(R(Y, 0))` must be assumed separately,
+because Mathlib's {name (full := ProbabilityTheory.mgf)}`mgf` is zero when the exponential is not
+integrable. The inequality follows from Doob's maximal inequality for the nonnegative martingale
+$`\exp(R(S_n)) / \operatorname{mgf}(Y(0), P, R)^n`, which dominates $`\exp(R(S_n))` and has mean
+one: this is
+{name}`ProbabilityTheory.iIndepFun.measureReal_exists_partialSum_ge_le_exp_mul_of_prod_mgf_le` with
+the bound $`1` on the partial products $`\operatorname{mgf}(Y(0), P, R)^k`.
 
 ## Main results
 
-* `TauCeti.Probability.measure_exists_le_sum_le_exp`: Lundberg's inequality for the event that
-  the walk reaches `u`.
-* `TauCeti.Probability.ruinProb_le_exp`: Lundberg's inequality for the ruin probability.
+* {forward}`TauCeti.Probability.measure_exists_le_sum_le_exp`: Lundberg's inequality for the event
+  that the walk reaches $`u`.
+* {forward}`TauCeti.Probability.ruinProb_le_exp`: Lundberg's inequality for the ruin probability.
 
 ## References
 
-* P. Kevei, *Financial mathematics and risk theory*, lecture notes, University of Szeged,
+* P. Kevei, _Financial mathematics and risk theory_, lecture notes, University of Szeged,
   version of 19 November 2026, Corollary 2, p. 80: Lundberg's inequality in the Cramér–Lundberg
   model.
-* R. Durrett, *Probability: Theory and Examples*, 5th edition, Cambridge University Press, 2019,
+* R. Durrett, _Probability: Theory and Examples_, 5th edition, Cambridge University Press, 2019,
   Exercise 4.8.11, p. 262: the bound for normal increments by the exponential martingale.
 -/
 
@@ -50,8 +55,8 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {P : Measure Ω} {Y : ℕ → Ω → ℝ} {R : ℝ}
 
-/-- Lundberg's bound at a finite horizon: the walk reaches `u` by time `n` with probability at
-most `exp (-(R u))`. -/
+/-- Lundberg's bound at a finite horizon: the walk reaches {lean}`u` by time {lean}`n` with
+probability at most $`\exp(-(R(u)))`. -/
 private theorem measure_exists_le_le_sum_le_exp (hY : ∀ i, Measurable (Y i))
     (hind : iIndepFun Y P) (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hR : 0 ≤ R)
     (hint : Integrable (fun ω ↦ exp (R * Y 0 ω)) P) (hmgf : mgf (Y 0) P R ≤ 1) (u : ℝ) (n : ℕ) :
@@ -66,9 +71,9 @@ private theorem measure_exists_le_le_sum_le_exp (hY : ∀ i, Measurable (Y i))
   rw [← ENNReal.ofReal_toReal (measure_ne_top P _)]
   simpa [partialSum_apply, neg_mul] using ENNReal.ofReal_le_ofReal h
 
-/-- **Lundberg's inequality.** For measurable, independent, identically distributed increments
-and `R ≥ 0` with `exp (R Y 0)` integrable and `mgf (Y 0) P R ≤ 1`, the probability that the walk
-ever reaches the level `u` is at most `exp (-(R u))`, for every real `u`. -/
+/-- *Lundberg's inequality.* For measurable, independent, identically distributed increments and
+$`R \ge 0` with $`\exp(R(Y, 0))` integrable and {lean}`mgf (Y 0) P R ≤ 1`, the probability that the
+walk ever reaches the level {lean}`u` is at most $`\exp(-(R(u)))`, for every real {lean}`u`. -/
 theorem measure_exists_le_sum_le_exp (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hR : 0 ≤ R)
     (hint : Integrable (fun ω ↦ exp (R * Y 0 ω)) P) (hmgf : mgf (Y 0) P R ≤ 1) (u : ℝ) :
@@ -84,9 +89,10 @@ theorem measure_exists_le_sum_le_exp (hY : ∀ i, Measurable (Y i)) (hind : iInd
   rw [hunion, hmono.measure_iUnion]
   exact iSup_le (measure_exists_le_le_sum_le_exp hY hind hident hR hint hmgf u)
 
-/-- **Lundberg's inequality for the ruin probability.** For measurable, independent, identically
-distributed increments and `R ≥ 0` with `exp (R Y 0)` integrable and `mgf (Y 0) P R ≤ 1`, the
-ruin probability from capital `u` is at most `exp (-(R u))`. -/
+/-- *Lundberg's inequality for the ruin probability.* For measurable, independent, identically
+distributed increments and $`R \ge 0` with $`\exp(R(Y, 0))` integrable and
+{lean}`mgf (Y 0) P R ≤ 1`, the ruin probability from capital {lean}`u` is at most $`\exp(-(R(u)))`.
+-/
 theorem ruinProb_le_exp (hY : ∀ i, Measurable (Y i)) (hind : iIndepFun Y P)
     (hident : ∀ i, IdentDistrib (Y i) (Y 0) P P) (hR : 0 ≤ R)
     (hint : Integrable (fun ω ↦ exp (R * Y 0 ω)) P) (hmgf : mgf (Y 0) P R ≤ 1) (u : ℝ) :

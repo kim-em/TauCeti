@@ -9,6 +9,8 @@ public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 import TauCeti.Analysis.Real.Sqrt
 import TauCeti.Probability.IdentDistrib.Basic
 
+set_option doc.verso true
+
 /-!
 # Maximum entry of a Wigner corner
 

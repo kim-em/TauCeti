@@ -7,29 +7,33 @@ module
 
 public import TauCeti.Probability.Renewal.Basic
 public import Mathlib.MeasureTheory.Function.Floor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Natural-valued renewal counts
 
-`renewalCountNat T t` is the number of positive-index arrivals by time `t` on paths whose
-arrival times tend to infinity. On every other path it is zero at all times. Using one
-exceptional event for the whole path preserves monotonicity and right continuity everywhere.
-Zero increments are allowed, so genuine arrivals at zero are retained.
+{forward_lean (ns := TauCeti.Probability)}`renewalCountNat T t` is the number of positive-index
+arrivals by time $`t` on paths whose arrival times tend to infinity. On every other path it is zero
+at all times. Using one exceptional event for the whole path preserves monotonicity and right
+continuity everywhere. Zero increments are allowed, so genuine arrivals at zero are retained.
 
-On a nonexplosive path the natural count agrees with the extended count `renewalCount` and
-satisfies the inverse relations with `arrival`. In particular it can be used as an arrival
-index when defining the excess waiting time. From the first arrival `T 0` on, it is one more than
-the count of the shifted increments `T 1, T 2, …` at the time elapsed since `T 0`. Increments
-that agree almost everywhere have natural counts that agree almost everywhere, simultaneously at
-all times, so the natural count is almost everywhere measurable when the increments are. For
-nondegenerate i.i.d. increments the two counts agree almost surely, simultaneously at all times.
-Whenever nonexplosion holds almost surely, any other natural-valued version agreeing on the
-nonexplosion event has the same process law. The process law also transfers to the canonical
-product realization of the increments.
+On a nonexplosive path the natural count agrees with the extended count
+{forward_lean (ns := TauCeti.Probability)}`renewalCount` and satisfies the inverse relations with
+{forward_lean (ns := TauCeti.Probability)}`arrival`. In particular it can be used as an arrival
+index when defining the excess waiting time. From the first arrival $`T(0)` on, it is one more than
+the count of the shifted increments $`T 1, T 2, \ldots` at the time elapsed since $`T(0)`.
+Increments that agree almost everywhere have natural counts that agree almost everywhere,
+simultaneously at all times, so the natural count is almost everywhere measurable when the
+increments are. For nondegenerate i.i.d. increments the two counts agree almost surely,
+simultaneously at all times. Whenever nonexplosion holds almost surely, any other natural-valued
+version agreeing on the nonexplosion event has the same process law. The process law also transfers
+to the canonical product realization of the increments.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   2nd edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -83,7 +87,7 @@ lemma natCast_renewalCountNat_le (t : ℝ≥0) (ω : Ω) :
   · exact (natCast_renewalCountNat hω t).le
   · simp [hω]
 
-/-- The natural count reaches `n` exactly when the `n`-th arrival has occurred. -/
+/-- The natural count reaches {lean}`n` exactly when the {lean}`n`-th arrival has occurred. -/
 lemma le_renewalCountNat_iff {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) {t : ℝ≥0} {n : ℕ} :
     n ≤ renewalCountNat T t ω ↔ arrival T n ω ≤ t := by
@@ -98,7 +102,7 @@ lemma tendsto_renewalCountNat_atTop {ω : Ω}
   filter_upwards [eventually_ge_atTop (arrival T n ω)] with t ht
   exact (le_renewalCountNat_iff hω).2 ht
 
-/-- The count equals `n` exactly between the `n`-th and `(n + 1)`-st arrivals,
+/-- The count equals {lean}`n` exactly between the {lean}`n`-th and $`(n + 1)`-st arrivals,
 including the left endpoint and excluding the right endpoint. -/
 lemma renewalCountNat_eq_iff {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) {t : ℝ≥0} {n : ℕ} :
@@ -107,7 +111,7 @@ lemma renewalCountNat_eq_iff {ω : Ω}
   exact renewalCount_eq_natCast_iff
 
 /-- Deterministic positive increments give the usual floor count, including an arrival
-exactly at time `t` and excluding the artificial arrival at zero. -/
+exactly at time {lean}`t` and excluding the artificial arrival at zero. -/
 @[simp]
 theorem renewalCountNat_const {a : ℝ≥0} (ha : 0 < a) (t : ℝ≥0) (ω : Ω) :
     renewalCountNat (fun (_ : ℕ) (_ : Ω) ↦ a) t ω = ⌊t / a⌋₊ := by
@@ -150,9 +154,9 @@ lemma renewalCountNat_eq_zero_of_lt {ω : Ω} {t : ℝ≥0} (ht : t < T 0 ω) :
   · exact (renewalCountNat_eq_iff hω).2 ⟨by simp, by simpa [arrival_succ] using ht⟩
   · simp [hω]
 
-/-- **First-arrival decomposition of the count.** On a nonexplosive path, from the first arrival
-`T 0` on, the count is one more than the count of the shifted increments `T 1, T 2, …` at the
-time elapsed since `T 0`. -/
+/-- *First-arrival decomposition of the count.* On a nonexplosive path, from the first arrival
+{lean}`T 0` on, the count is one more than the count of the shifted increments $`T 1, T 2, \ldots`
+at the time elapsed since {lean}`T 0`. -/
 lemma renewalCountNat_eq_renewalCountNat_sub_add_one {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) {t : ℝ≥0} (ht : T 0 ω ≤ t) :
     renewalCountNat T t ω = renewalCountNat (fun n ↦ T (n + 1)) (t - T 0 ω) ω + 1 := by
@@ -248,7 +252,7 @@ theorem renewalCountNat_congr_ae {T' : ℕ → Ω → ℝ≥0} (h : ∀ n, T n =
   simp only [renewalCountNat_def, renewalCount_def, harr]
 
 /-- If every increment is almost-everywhere measurable, so is the natural-valued renewal count at
-every time `t`. -/
+every time {lean}`t`. -/
 @[fun_prop]
 theorem aemeasurable_renewalCountNat (hT : ∀ n, AEMeasurable (T n) P) (t : ℝ≥0) :
     AEMeasurable (renewalCountNat T t) P :=

@@ -10,70 +10,79 @@ public import TauCeti.Probability.Renewal.Count
 public import TauCeti.Probability.Renewal.Equation
 import TauCeti.Probability.HasLaw
 import TauCeti.Probability.IdentDistrib.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The excess of a renewal process
 
-The excess (or residual waiting time) of a renewal process at time `t` is the time from `t` until
+The excess (or residual waiting time) of a renewal process at time $`t` is the time from $`t` until
 the next arrival,
 
-```text
+```
 E t = arrival T (N t + 1) - t,
 ```
 
-where `N t = renewalCountNat T t` is the number of positive-index arrivals in `[0, t]`. On a
-nonexplosive path the arrival `arrival T (N t + 1)` is the first one strictly after `t`, so the
-excess is strictly positive; on explosive paths the formula uses the exceptional value `N t = 0`.
+where $`N(t) = \operatorname{renewalCountNat}(T, t)` is the number of positive-index arrivals in
+$`[0, t]`. On a nonexplosive path the arrival $`\operatorname{arrival}(T, N(t) + 1)` is the first
+one strictly after $`t`, so the excess is strictly positive; on explosive paths the formula uses the
+exceptional value $`N(t) = 0`.
 
-For independent increments with common law `F`, this file computes
-the law of the excess at each fixed time in terms of the renewal measure `U = ∑ n, F^{∗n}`. The
-tail representation holds for every `F`; the distribution-function representation requires that
-`F {0} < 1`, that is, `F` is not concentrated at zero (otherwise `E t = 0` almost surely, so
-`P(E t ≤ x) = 1`, while the integrand below vanishes). Writing `F> u = F((u, ∞))` for the tail of
-`F` and `F≤ u = F([0, u])` for its distribution function,
+For independent increments with common law $`F`, this file computes the law of the excess at each
+fixed time in terms of the renewal measure $`U = \sum_n F^{*n}`. The tail representation holds for
+every $`F`; the distribution-function representation requires that $`F(\{0\}) < 1`, that is, $`F` is
+not concentrated at zero (otherwise $`E t = 0` almost surely, so $`P(E t \le x) = 1`, while the
+integrand below vanishes). Writing $`F> u = F((u, \infty))` for the tail of $`F` and
+$`F\le u = F([0, u])` for its distribution function,
 
-```text
+```
 P(x < E t) = ∫_{[0, t]} F> (t - s + x) U(ds),
 P(E t ≤ x) = ∫_{[0, t]} (F≤ (t - s + x) - F≤ (t - s)) U(ds).
 ```
 
-The first identity splits the event `x < E t` according to the value `n` of `N t`. Almost surely
-it is the disjoint union over `n` of the events `{arrival T n ≤ t, t + x < arrival T n + T n}`, and
-`arrival T n`, which has law `F^{∗n}`, is independent of `T n`. The second identity, for `F` not
-concentrated at zero, follows from the tail identity `∫_{[0, t]} F> (t - s) U(ds) = 1`
-(`TauCeti.Probability.renewalConv_measureReal_Ioi_renewalMeasure`), which also needs `F` not
-concentrated at zero. In the notation of `TauCeti.Probability.renewalConv`, both probabilities are
-of the form `h ∗ U` (the second for `F` not concentrated at zero), so they solve the renewal
-equation `g = h + g ∗ F` with forcing terms `F> (t + x)` and `F≤ (t + x) - F≤ t` respectively. Both
-renewal equations hold for every `F`: for almost surely zero increments `h = 0` and `g ∗ F = g`.
-These representations are the input of the limit theorem for the excess.
+The first identity splits the event $`x < E t` according to the value $`n` of $`N(t)`. Almost surely
+it is the disjoint union over $`n` of the events
+$`\{\operatorname{arrival}(T, n) \le t,\ t + x < \operatorname{arrival}(T, n) + T(n)\}`, and
+{forward_lean (ns := TauCeti.Probability)}`arrival T n`, which has law $`F^{*n}`, is independent of
+$`T(n)`. The second identity, for $`F` not concentrated at zero, follows from the tail identity
+$`\int_{[0, t]} F> (t - s) U(ds) = 1`
+({name}`TauCeti.Probability.renewalConv_measureReal_Ioi_renewalMeasure`), which also needs $`F` not
+concentrated at zero. In the notation of {name}`TauCeti.Probability.renewalConv`, both probabilities
+are of the form $`h * U` (the second for $`F` not concentrated at zero), so they solve the renewal
+equation $`g = h + g * F` with forcing terms $`F> (t + x)` and $`F\le (t + x) - F\le t`
+respectively. Both renewal equations hold for every $`F`: for almost surely zero increments $`h = 0`
+and $`g * F = g`. These representations are the input of the limit theorem for the excess.
 
 ## Main definitions
 
-* `TauCeti.Probability.renewalExcess`: the excess `arrival T (N t + 1) - t` at time `t`.
+* {forward}`TauCeti.Probability.renewalExcess`: the excess
+  $`\operatorname{arrival}(T, N(t) + 1) - t` at time $`t`.
 
 ## Main results
 
-* `TauCeti.Probability.lt_renewalExcess_iff`: on a nonexplosive path, `x < E t` exactly when some
-  arrival `arrival T n` is at most `t` while the next one is after `t + x`.
-* `TauCeti.Probability.renewalExcess_const`: deterministic increments `a` give the excess
-  `(⌊t / a⌋₊ + 1) * a - t`, which is periodic of period `a`
-  (`TauCeti.Probability.renewalExcess_const_periodic`).
-* `TauCeti.Probability.measurable_renewalExcess`, `TauCeti.Probability.aemeasurable_renewalExcess`,
-  `TauCeti.Probability.renewalExcess_congr_ae`: measurability, almost-everywhere measurability,
-  and almost-everywhere congruence of the excess.
-* `TauCeti.Probability.measure_lt_renewalExcess`,
-  `TauCeti.Probability.measureReal_lt_renewalExcess`: the excess-tail representation
-  `P(x < E t) = (F> (· + x) ∗ U) t`.
-* `TauCeti.Probability.measureReal_renewalExcess_le`: for `F` not concentrated at zero, the
-  distribution function of the excess is `P(E t ≤ x) = ((F≤ (· + x) - F≤) ∗ U) t`.
-* `TauCeti.Probability.measureReal_lt_renewalExcess_eq_add`,
-  `TauCeti.Probability.measureReal_renewalExcess_le_eq_add`: the renewal equations satisfied by
-  `t ↦ P(x < E t)` and `t ↦ P(E t ≤ x)`.
+* {forward}`TauCeti.Probability.lt_renewalExcess_iff`: on a nonexplosive path, $`x < E t` exactly
+  when some arrival {forward_lean (ns := TauCeti.Probability)}`arrival T n` is at most $`t` while
+  the next one is after $`t + x`.
+* {forward}`TauCeti.Probability.renewalExcess_const`: deterministic increments $`a` give the excess
+  $`(\lfloor t / a\rfloor_+ + 1) \cdot a - t`, which is periodic of period $`a`
+  ({forward}`TauCeti.Probability.renewalExcess_const_periodic`).
+* {forward}`TauCeti.Probability.measurable_renewalExcess`,
+  {forward}`TauCeti.Probability.aemeasurable_renewalExcess`,
+  {forward}`TauCeti.Probability.renewalExcess_congr_ae`: measurability, almost-everywhere
+  measurability, and almost-everywhere congruence of the excess.
+* {forward}`TauCeti.Probability.measure_lt_renewalExcess`,
+  {forward}`TauCeti.Probability.measureReal_lt_renewalExcess`: the excess-tail representation
+  $`P(x < E t) = (F> (\cdot + x) * U) t`.
+* {forward}`TauCeti.Probability.measureReal_renewalExcess_le`: for $`F` not concentrated at zero,
+  the distribution function of the excess is $`P(E t \le x) = ((F\le (\cdot + x) - F\le) * U) t`.
+* {forward}`TauCeti.Probability.measureReal_lt_renewalExcess_eq_add`,
+  {forward}`TauCeti.Probability.measureReal_renewalExcess_le_eq_add`: the renewal equations
+  satisfied by $`t \mapsto P(x < E t)` and $`t \mapsto P(E t \le x)`.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II, 2nd
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II, 2nd
   edition, Wiley, 1971, Chapter XI.
 -/
 
@@ -88,9 +97,10 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} (T : ℕ → Ω → ℝ≥0)
 
-/-- The excess (residual waiting time) of a renewal process at time `t`: the time from `t` until
-the arrival with index one more than the natural-valued count `renewalCountNat T t`. On a
-nonexplosive path this is the first arrival strictly after `t`. -/
+/-- The excess (residual waiting time) of a renewal process at time {lean}`t`: the time from
+{lean}`t` until the arrival with index one more than the natural-valued count
+{lean}`renewalCountNat T t`. On a nonexplosive path this is the first arrival strictly after
+{lean}`t`. -/
 def renewalExcess (t : ℝ≥0) (ω : Ω) : ℝ≥0 :=
   arrival T (renewalCountNat T t ω + 1) ω - t
 
@@ -99,7 +109,8 @@ lemma renewalExcess_def (t : ℝ≥0) (ω : Ω) :
 
 variable {T}
 
-/-- On a nonexplosive path, the excess at `t` reaches from `t` exactly to the next arrival. -/
+/-- On a nonexplosive path, the excess at {lean}`t` reaches from {lean}`t` exactly to the next
+arrival. -/
 lemma add_renewalExcess {ω : Ω} (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) (t : ℝ≥0) :
     t + renewalExcess T t ω = arrival T (renewalCountNat T t ω + 1) ω :=
   add_tsub_cancel_of_le (lt_arrival_renewalCountNat_succ hω t).le
@@ -109,8 +120,9 @@ lemma renewalExcess_pos {ω : Ω} (hω : Tendsto (fun n ↦ arrival T n ω) atTo
     0 < renewalExcess T t ω :=
   tsub_pos_of_lt (lt_arrival_renewalCountNat_succ hω t)
 
-/-- Deterministic increments `a` give the excess `(⌊t / a⌋₊ + 1) * a - t`: for `a > 0`, the time
-from `t` to the first multiple of `a` strictly after `t`. For `a = 0` both sides are zero. -/
+/-- Deterministic increments {lean}`a` give the excess $`(\lfloor t / a\rfloor_+ + 1) \cdot a - t`:
+for $`a > 0`, the time from {lean}`t` to the first multiple of {lean}`a` strictly after {lean}`t`.
+For $`a = 0` both sides are zero. -/
 @[simp]
 theorem renewalExcess_const (a t : ℝ≥0) (ω : Ω) :
     renewalExcess (fun (_ : ℕ) (_ : Ω) ↦ a) t ω = (⌊t / a⌋₊ + 1) * a - t := by
@@ -118,8 +130,8 @@ theorem renewalExcess_const (a t : ℝ≥0) (ω : Ω) :
   · simp [renewalExcess_def, arrival_def]
   · simp [renewalExcess_def, renewalCountNat_const ha, arrival_def]
 
-/-- Deterministic increments `a` give an excess of period `a`: shifting the time by `a` shifts the
-next arrival by `a` too. -/
+/-- Deterministic increments {lean}`a` give an excess of period {lean}`a`: shifting the time by
+{lean}`a` shifts the next arrival by {lean}`a` too. -/
 theorem renewalExcess_const_periodic (a : ℝ≥0) :
     Periodic (renewalExcess (fun (_ : ℕ) (_ : Ω) ↦ a)) a := fun t ↦ by
   ext ω
@@ -144,9 +156,9 @@ lemma renewalCountNat_eq_and_lt_renewalExcess_iff {ω : Ω}
     rw [renewalExcess_def, hN]
     exact lt_tsub_iff_left.2 hx
 
-/-- On a nonexplosive path, the excess at `t` exceeds `x` exactly when some arrival
-`arrival T n` is at most `t` while the next one is after `t + x`. That index `n` is then the
-count at `t`. -/
+/-- On a nonexplosive path, the excess at {lean}`t` exceeds {lean}`x` exactly when some arrival
+{forward_lean}`arrival T n` is at most {lean}`t` while the next one is after $`t + x`. That index
+$`n` is then the count at {lean}`t`. -/
 lemma lt_renewalExcess_iff {ω : Ω} (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop)
     {t x : ℝ≥0} :
     x < renewalExcess T t ω ↔ ∃ n, arrival T n ω ≤ t ∧ t + x < arrival T (n + 1) ω := by
@@ -157,8 +169,9 @@ lemma lt_renewalExcess_iff {ω : Ω} (hω : Tendsto (fun n ↦ arrival T n ω) a
     exact ((renewalCountNat_eq_and_lt_renewalExcess_iff hω).2 hn).2
 
 variable (T) in
-/-- The events `{arrival T n ≤ t, t + x < arrival T (n + 1)}` are pairwise disjoint, on every
-path: if the event for `m` holds, then every arrival with index greater than `m` is after `t`. -/
+/-- The events $`\{\operatorname{arrival}(T, n) \le t,\ t + x < \operatorname{arrival}(T, n + 1)\}`
+are pairwise disjoint, on every path: if the event for $`m` holds, then every arrival with index
+greater than $`m` is after {lean}`t`. -/
 private lemma pairwise_disjoint_setOf_arrival (t x : ℝ≥0) :
     Pairwise (Disjoint on fun n ↦ {ω | arrival T n ω ≤ t ∧ t + x < arrival T (n + 1) ω}) := by
   refine (pairwise_disjoint_on _).2 fun m n hmn ↦ disjoint_left.2 fun ω hm hn ↦ ?_
@@ -184,7 +197,7 @@ theorem renewalExcess_congr_ae {T' : ℕ → Ω → ℝ≥0} (h : ∀ n, T n =�
   filter_upwards [arrival_congr_ae h, renewalCountNat_congr_ae h] with ω harr hcount t
   rw [renewalExcess_def, renewalExcess_def, hcount, harr]
 
-/-- If every increment is almost-everywhere measurable, so is the excess at every time `t`. -/
+/-- If every increment is almost-everywhere measurable, so is the excess at every time {lean}`t`. -/
 @[fun_prop]
 theorem aemeasurable_renewalExcess (hT : ∀ n, AEMeasurable (T n) P) (t : ℝ≥0) :
     AEMeasurable (renewalExcess T t) P :=
@@ -192,7 +205,7 @@ theorem aemeasurable_renewalExcess (hT : ∀ n, AEMeasurable (T n) P) (t : ℝ�
     all_ae_of (renewalExcess_congr_ae fun n ↦ (hT n).ae_eq_mk.symm) t
 
 /-- For almost-everywhere measurable increments on a probability space, the excess sublevel
-probability at time `t` is one minus the strict-superlevel probability. -/
+probability at time {lean}`t` is one minus the strict-superlevel probability. -/
 theorem measureReal_renewalExcess_le_eq_one_sub [IsProbabilityMeasure P]
     (hT : ∀ n, AEMeasurable (T n) P) (t x : ℝ≥0) :
     P.real {ω | renewalExcess T t ω ≤ x} = 1 - P.real {ω | x < renewalExcess T t ω} := by
@@ -210,9 +223,9 @@ theorem measureReal_lt_renewalExcess_eq_one_sub [IsProbabilityMeasure P]
     P.real {ω | x < renewalExcess T t ω} = 1 - P.real {ω | renewalExcess T t ω ≤ x} := by
   rw [measureReal_renewalExcess_le_eq_one_sub hT, sub_sub_cancel]
 
-/-- For i.i.d. increments with law `F`, the `n`-th arrival is at most `t` and the next one is
-after `t + x` with probability `∫_{[0, t]} F((t - s + x, ∞)) F^{∗n}(ds)`, because `arrival T n`
-is independent of `T n`. -/
+/-- For i.i.d. increments with law $`F`, the {lean}`n`-th arrival is at most {lean}`t` and the next
+one is after $`t + x` with probability $`\int_{[0, t]} F((t - s + x, \infty)) F^{*n}(ds)`, because
+{lean}`arrival T n` is independent of {lean}`T n`. -/
 private lemma measure_arrival_le_lt_arrival_succ (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (n : ℕ) (t x : ℝ≥0) :
     P {ω | arrival T n ω ≤ t ∧ t + x < arrival T (n + 1) ω} =
@@ -247,10 +260,11 @@ private lemma measure_arrival_le_lt_arrival_succ (hindep : iIndepFun T P)
   · rw [indicator_of_notMem (by simpa using hs)]
     simp [B, hs]
 
-/-- **The excess-tail representation**, in `ℝ≥0∞`. For i.i.d. increments with law `F`, the excess
-at time `t` exceeds `x` with probability `∫_{[0, t]} F((t - s + x, ∞)) U(ds)`, where `U` is the
-renewal measure of `F`. If the increments are almost surely zero, both sides vanish. The increments
-need not be measurable: they are almost everywhere measurable, being identically distributed. -/
+/-- *The excess-tail representation*, in $`\mathbb{R}\ge0\infty`. For i.i.d. increments with law
+$`F`, the excess at time {lean}`t` exceeds {lean}`x` with probability
+$`\int_{[0, t]} F((t - s + x, \infty)) U(ds)`, where $`U` is the renewal measure of $`F`. If the
+increments are almost surely zero, both sides vanish. The increments need not be measurable: they
+are almost everywhere measurable, being identically distributed. -/
 theorem measure_lt_renewalExcess (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (t x : ℝ≥0) :
     P {ω | x < renewalExcess T t ω} =
@@ -279,9 +293,8 @@ theorem measure_lt_renewalExcess (hindep : iIndepFun T P)
     Measure.renewalMeasure_def, Measure.restrict_sum _ measurableSet_Iic, lintegral_sum_measure]
   exact tsum_congr fun n ↦ measure_arrival_le_lt_arrival_succ hindep hid n t x
 
-/-- **The excess-tail representation.** For i.i.d. increments with law `F`,
-`P(x < E t) = (h ∗ U) t` for the forcing term `h u = F((u + x, ∞))`, where `U` is the renewal
-measure of `F`. -/
+/-- *The excess-tail representation.* For i.i.d. increments with law $`F`, $`P(x < E t) = (h * U) t`
+for the forcing term $`h u = F((u + x, \infty))`, where $`U` is the renewal measure of $`F`. -/
 theorem measureReal_lt_renewalExcess (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (t x : ℝ≥0) :
     P.real {ω | x < renewalExcess T t ω} =
@@ -295,9 +308,9 @@ theorem measureReal_lt_renewalExcess (hindep : iIndepFun T P)
   congr 1
   exact setLIntegral_congr_fun measurableSet_Iic fun s _ ↦ (ofReal_measureReal).symm
 
-/-- **The distribution function of the excess.** For i.i.d. increments with law `F` that are not
-almost surely zero, `P(E t ≤ x) = (h ∗ U) t` for the forcing term `h u = F([0, u + x]) - F([0, u])`,
-where `U` is the renewal measure of `F`. -/
+/-- *The distribution function of the excess.* For i.i.d. increments with law $`F` that are not
+almost surely zero, $`P(E t \le x) = (h * U) t` for the forcing term
+$`h(u) = F([0, u + x]) - F([0, u])`, where $`U` is the renewal measure of $`F`. -/
 theorem measureReal_renewalExcess_le (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (hzero : P {ω | T 0 ω = 0} < 1) (t x : ℝ≥0) :
     P.real {ω | renewalExcess T t ω ≤ x} =
@@ -323,9 +336,9 @@ theorem measureReal_renewalExcess_le (hindep : iIndepFun T P)
   rw [hfun, renewalConv_sub (hint 0) (hint x)]
   simp only [add_zero, F]
 
-/-- **The renewal equation for the excess tail.** For i.i.d. increments with law `F`,
-`g t = P(x < E t)` solves the renewal equation `g = h + g ∗ F` with forcing
-term `h t = F((t + x, ∞))`. -/
+/-- *The renewal equation for the excess tail.* For i.i.d. increments with law $`F`,
+$`g t = P(x < E t)` solves the renewal equation $`g = h + g * F` with forcing
+term $`h t = F((t + x, \infty))`. -/
 theorem measureReal_lt_renewalExcess_eq_add (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (t x : ℝ≥0) :
     P.real {ω | x < renewalExcess T t ω} = (P.map (T 0)).real (Ioi (t + x)) +
@@ -344,9 +357,10 @@ theorem measureReal_lt_renewalExcess_eq_add (hindep : iIndepFun T P)
     (Antitone.measurable fun _ _ h ↦ measureReal_mono (Ioi_subset_Ioi (by gcongr)))
     fun u _ ↦ by simp [abs_of_nonneg measureReal_nonneg]
 
-/-- **The renewal equation for the distribution function of the excess.** For i.i.d. increments
-with law `F`, `g t = P(E t ≤ x)` solves the renewal equation `g = h + g ∗ F` with forcing term
-`h t = F([0, t + x]) - F([0, t])`. If the increments are almost surely zero, `g = 1` and `h = 0`. -/
+/-- *The renewal equation for the distribution function of the excess.* For i.i.d. increments with
+law $`F`, $`g t = P(E t \le x)` solves the renewal equation $`g = h + g * F` with forcing term
+$`h t = F([0, t + x]) - F([0, t])`. If the increments are almost surely zero, $`g = 1` and $`h = 0`.
+-/
 theorem measureReal_renewalExcess_le_eq_add (hindep : iIndepFun T P)
     (hid : ∀ n, IdentDistrib (T n) (T 0) P P) (t x : ℝ≥0) :
     P.real {ω | renewalExcess T t ω ≤ x} =

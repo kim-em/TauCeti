@@ -8,26 +8,28 @@ module
 public import TauCeti.Probability.ConditionalProbability
 public import TauCeti.Probability.Renewal.Equation
 
+set_option doc.verso true
+
 /-!
 # Removing zero increments from a renewal law
 
-For an interarrival law `μ` on the half-line, conditioning on a nonzero increment removes
-zero-increment clusters. If `q = μ {0}ᶜ > 0`, the renewal measures satisfy
+For an interarrival law $`\mu` on the half-line, conditioning on a nonzero increment removes
+zero-increment clusters. If $`q = \mu(\{0\}^c) > 0`, the renewal measures satisfy
 
-`(μ[|{0}ᶜ]).renewalMeasure = q • μ.renewalMeasure`.
+$`\operatorname{renewalMeasure}(\mu[\cdot \mid \{0\}^c]) = q \cdot \operatorname{renewalMeasure}(\mu)`.
 
-Thus the original renewal measure is `q⁻¹` times that of the strictly positive gap law.
+Thus the original renewal measure is $`q^{-1}` times that of the strictly positive gap law.
 This identity holds as an equality of measures, including at zero and at every atom, and
 requires no finite-mean or lattice hypothesis. In a lattice renewal process it accounts for
 the zero-cluster factor when renewal masses are represented by return probabilities.
 
 The proof uses uniqueness of the locally bounded renewal equation for the cumulative masses.
-Conditioning removes the atom at zero from the convolution term, and multiplication by `q`
+Conditioning removes the atom at zero from the convolution term, and multiplication by $`q`
 normalizes the forcing term back to one.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI.
 -/
 

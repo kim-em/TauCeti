@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.RandomSums.Norm
 public import Mathlib.MeasureTheory.Function.LpSeminorm.Monotonicity
 
+set_option doc.verso true
+
 /-!
 # Linear maps and moments of random sums
 

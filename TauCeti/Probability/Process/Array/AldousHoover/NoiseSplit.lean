@@ -8,6 +8,9 @@ module
 public import TauCeti.Probability.Process.Array.AldousHoover.Basic
 import TauCeti.Probability.Independence.InfinitePi
 import TauCeti.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Splitting Aldous--Hoover noise into independent layers
@@ -22,19 +25,21 @@ In the joint case, the cell coordinates retained by the split are indexed by str
 pairs. Diagonal cell noise is discarded; it is independent of the retained variables. Thus the
 joint split is a measurable map, rather than an equivalence of the full noise spaces.
 
-The general law `map_global_vertex_cell_noiseMeasure` splits arbitrary injective selections of
-vertex and cell coordinates; both array-specific laws are derived from it.
+The general law
+{forward (full := TauCeti.Probability.AldousHoover.map_global_vertex_cell_noiseMeasure)}`map_global_vertex_cell_noiseMeasure`
+splits arbitrary injective selections of vertex and cell coordinates; both array-specific laws are
+derived from it.
 
 The two array representation theorems use these identities to assemble their conditional codings
 on the canonical noise space. The underlying product-measure identities are
-`TauCeti.Probability.infinitePi_map_pair_comp` and
-`TauCeti.MeasureTheory.Measure.infinitePi_map_none_some`.
+{name}`TauCeti.Probability.infinitePi_map_pair_comp` and
+{name}`TauCeti.MeasureTheory.Measure.infinitePi_map_none_some`.
 
 ## References
 
-* D. Aldous, *Representations for partially exchangeable arrays of random variables*,
+* D. Aldous, _Representations for partially exchangeable arrays of random variables_,
   Journal of Multivariate Analysis 11 (1981), 581–598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -45,14 +50,15 @@ open MeasureTheory ProbabilityTheory unitInterval
 
 namespace TauCeti.Probability.AldousHoover
 
-/-- The global and selected vertex indices, with `none` denoting the global index. -/
+/-- The global and selected vertex indices, with {name}`none` denoting the global index. -/
 private def vertexNoiseIndex {κ ι β : Type*} (v : β → κ × ℕ) : Option β → NoiseIndex κ ι
   | none => .global
   | some b => .vertex (v b).1 (v b).2
 
 /-- The global variable, any injectively selected vertex variables, and any injectively selected
-cell variables have the product of uniform laws. Taking `v = id` retains every vertex coordinate;
-other selections allow the same law to be used after reindexing the vertex families. -/
+cell variables have the product of uniform laws. Taking $`v = \operatorname{id}` retains every
+vertex coordinate; other selections allow the same law to be used after reindexing the vertex
+families. -/
 theorem map_global_vertex_cell_noiseMeasure {κ ι β γ : Type*} {v : β → κ × ℕ} {c : γ → ι}
     (hv : Function.Injective v) (hc : Function.Injective c) :
     (noiseMeasure κ ι).map
@@ -106,7 +112,7 @@ theorem measurable_splitSeparateNoise : Measurable splitSeparateNoise := by
   unfold splitSeparateNoise
   fun_prop
 
-/-- **The separate-coding noise splits into independent pieces**: the global variable, the i.i.d.
+/-- *The separate-coding noise splits into independent pieces*: the global variable, the i.i.d.
 row variables, the i.i.d. column variables and the i.i.d. cell variables are independent uniform
 families. -/
 @[simp]
@@ -156,7 +162,7 @@ theorem measurable_splitJointNoise : Measurable splitJointNoise := by
   unfold splitJointNoise
   fun_prop
 
-/-- **The joint-coding noise splits into independent pieces**: the global variable, the i.i.d.
+/-- *The joint-coding noise splits into independent pieces*: the global variable, the i.i.d.
 vertex variables and the i.i.d. variables of the off-diagonal unordered pairs, indexed by the
 increasing pairs, are independent uniform families. -/
 @[simp]

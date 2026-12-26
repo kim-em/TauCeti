@@ -7,33 +7,42 @@ module
 
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
 public import TauCeti.QuantumGroups.HalfAlgebra.SkewDerivative
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Skew derivatives on quotients of the free algebra
 
-Let `T = R⟨θᵢ : i ∈ I⟩` be the free algebra on the simple generators and `𝔍` a two-sided ideal of
-`T`. If `𝔍` is stable under the diagonal scalings `θⱼ ↦ cⱼ θⱼ`, they descend to algebra
-endomorphisms of `T / 𝔍`; if it is moreover stable under the left and right skew derivatives `Lᵢ`,
-`Rᵢ` for a parameter matrix `χ`, these descend to `T / 𝔍` too, with the same twisted Leibniz rules
-and the commutation `Lᵢ Rⱼ = Rⱼ Lᵢ`.
+Let $`T = R\langle\theta_i : i \in I\rangle` be the free algebra on the simple generators and
+$`\mathfrak{J}` a two-sided ideal of $`T`. If $`\mathfrak{J}` is stable under the diagonal scalings
+$`\theta_j \mapsto c_j \theta_j`, they descend to algebra endomorphisms of $`T / \mathfrak{J}`; if
+it is moreover stable under the left and right skew derivatives $`L_i`, $`R_i` for a parameter
+matrix $`\chi`, these descend to $`T / \mathfrak{J}` too, with the same twisted Leibniz rules and
+the commutation $`L_i R_j = R_j L_i`.
 
-Both the half quantum algebra `f = T / J` (`TauCeti.Half`), with `J` the radical of Lusztig's form,
-and the Serre half algebra `H = T / I_S` (`TauCeti.HalfSerre`) are quotients of this kind.
+Both the half quantum algebra $`f = T / J`
+({name (scope := "TauCeti.QuantumGroups.HalfAlgebra.Basic")}`TauCeti.Half`), with $`J` the radical
+of Lusztig's form, and the Serre half algebra $`H = T / I_S`
+({name (scope := "TauCeti.QuantumGroups.HalfAlgebra.Presentation")}`TauCeti.HalfSerre`) are
+quotients of this kind.
 
 ## Main definitions
 
-* `TauCeti.HalfQuotient.scale`: the descended diagonal scaling.
-* `TauCeti.HalfQuotient.remove`: the descended left skew derivative, a `TauCeti.SigmaDerivation`.
-* `TauCeti.HalfQuotient.removeRight`: the descended right skew derivative.
+* {forward}`TauCeti.HalfQuotient.scale`: the descended diagonal scaling.
+* {forward}`TauCeti.HalfQuotient.remove`: the descended left skew derivative, a
+  {name}`TauCeti.SigmaDerivation`.
+* {forward}`TauCeti.HalfQuotient.removeRight`: the descended right skew derivative.
 
 ## Main results
 
-* `TauCeti.HalfQuotient.scale_comp_scale`: the scalings form an action of `I → R` under pointwise
-  multiplication.
-* `TauCeti.HalfQuotient.removeRight_mul`: the twisted Leibniz rule of `Rᵢ`.
-* `TauCeti.HalfQuotient.remove_removeRight`: `Lᵢ Rⱼ = Rⱼ Lᵢ` when `χ i j = χ j i`.
-* `TauCeti.HalfQuotient.remove_scale`, `TauCeti.HalfQuotient.removeRight_scale`: both skew
-  derivatives are homogeneous of degree `-αᵢ`.
+* {forward}`TauCeti.HalfQuotient.scale_comp_scale`: the scalings form an action of $`I \to R` under
+  pointwise multiplication.
+* {forward}`TauCeti.HalfQuotient.removeRight_mul`: the twisted Leibniz rule of $`R_i`.
+* {forward}`TauCeti.HalfQuotient.remove_removeRight`: $`L_i R_j = R_j L_i` when
+  $`\chi i j = \chi j i`.
+* {forward}`TauCeti.HalfQuotient.remove_scale`, {forward}`TauCeti.HalfQuotient.removeRight_scale`:
+  both skew derivatives are homogeneous of degree $`-\alpha_i`.
 -/
 
 public section
@@ -51,8 +60,8 @@ variable (𝔍 : Ideal (FreeAlgebra R I)) [𝔍.IsTwoSided]
 
 /-! ### Diagonal scalings -/
 
-/-- The diagonal scaling `θⱼ ↦ cⱼ θⱼ` of a quotient `T / 𝔍` of the free algebra, for an ideal `𝔍`
-stable under all diagonal scalings. -/
+/-- The diagonal scaling $`\theta_j \mapsto c_j \theta_j` of a quotient $`T / \mathfrak{J}` of the
+free algebra, for an ideal {lean}`𝔍` stable under all diagonal scalings. -/
 def scale (hσ : ∀ (c : I → R) x, x ∈ 𝔍 → diagScale c x ∈ 𝔍) (c : I → R) :
     (FreeAlgebra R I ⧸ 𝔍) →ₐ[R] FreeAlgebra R I ⧸ 𝔍 :=
   Ideal.Quotient.liftₐ 𝔍 ((Ideal.Quotient.mkₐ R 𝔍).comp (diagScale c)) fun _ hx =>
@@ -87,8 +96,9 @@ theorem scale_comp_scale (c d : I → R) :
 
 variable [DecidableEq I] (χ : I → I → R)
 
-/-- The left skew derivative `Lᵢ` of a quotient `T / 𝔍`, for an ideal `𝔍` stable under the diagonal
-scalings and under `Lᵢ`: the skew derivation for the scaling `θⱼ ↦ χ i j θⱼ` with `Lᵢ θⱼ = δᵢⱼ`. -/
+/-- The left skew derivative $`L_i` of a quotient $`T / \mathfrak{J}`, for an ideal {lean}`𝔍` stable
+under the diagonal scalings and under $`L_i`: the skew derivation for the scaling
+$`\theta_j \mapsto \chi i j \theta_j` with $`L_i \theta_j = \delta_{ij}`. -/
 def remove (i : I) (hL : ∀ x, x ∈ 𝔍 → freeRemove χ i x ∈ 𝔍) :
     SigmaDerivation (scale 𝔍 hσ (χ i)) where
   toLinearMap := Submodule.mapQ (𝔍.restrictScalars R) (𝔍.restrictScalars R)
@@ -106,7 +116,8 @@ def remove (i : I) (hL : ∀ x, x ∈ 𝔍 → freeRemove χ i x ∈ 𝔍) :
     change Ideal.Quotient.mk 𝔍 (freeRemove χ i 1) = 0
     simp
 
-/-- The right skew derivative `Rᵢ` of a quotient `T / 𝔍`, for an ideal `𝔍` stable under `Rᵢ`. -/
+/-- The right skew derivative $`R_i` of a quotient $`T / \mathfrak{J}`, for an ideal {lean}`𝔍`
+stable under $`R_i`. -/
 def removeRight (i : I) (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ i x ∈ 𝔍) :
     (FreeAlgebra R I ⧸ 𝔍) →ₗ[R] FreeAlgebra R I ⧸ 𝔍 :=
   Submodule.mapQ (𝔍.restrictScalars R) (𝔍.restrictScalars R) (freeRemoveRight χ i) hR
@@ -141,7 +152,7 @@ theorem removeRight_one {i : I} (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ i
   simpa using removeRight_mk 𝔍 hR 1
 
 /-- The twisted Leibniz rule of the descended right skew derivative:
-`Rᵢ (x y) = x Rᵢ y + Rᵢ x · (χ i) · y`. -/
+$`R_i(x y) = x R_i(y) + R_i(x) \cdot \chi(i) \cdot y`. -/
 theorem removeRight_mul {i : I} (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ i x ∈ 𝔍)
     (x y : FreeAlgebra R I ⧸ 𝔍) :
     removeRight 𝔍 χ i hR (x * y) =
@@ -151,7 +162,8 @@ theorem removeRight_mul {i : I} (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ i
   rw [← map_mul, removeRight_mk, freeRemoveRight_mul]
   simp only [map_add, map_mul, scale_mk, removeRight_mk]
 
-/-- The descended left and right skew derivatives commute: `Lᵢ Rⱼ = Rⱼ Lᵢ` when `χ i j = χ j i`. -/
+/-- The descended left and right skew derivatives commute: $`L_i R_j = R_j L_i` when
+{lean}`χ i j = χ j i`. -/
 theorem remove_removeRight {i j : I} (h : χ i j = χ j i)
     (hL : ∀ x, x ∈ 𝔍 → freeRemove χ i x ∈ 𝔍) (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ j x ∈ 𝔍)
     (x : FreeAlgebra R I ⧸ 𝔍) :
@@ -161,8 +173,8 @@ theorem remove_removeRight {i j : I} (h : χ i j = χ j i)
   simpa only [remove_mk, removeRight_mk] using
     congrArg (Ideal.Quotient.mk 𝔍) (freeRemove_freeRemoveRight χ h x)
 
-/-- The descended left skew derivative is homogeneous of degree `-αᵢ`:
-`Lᵢ (c · x) = cᵢ (c · Lᵢ x)`. -/
+/-- The descended left skew derivative is homogeneous of degree $`-\alpha_i`:
+$`L_i(c \cdot x) = c_i (c \cdot L_i(x))`. -/
 theorem remove_scale {i : I} (hL : ∀ x, x ∈ 𝔍 → freeRemove χ i x ∈ 𝔍) (c : I → R)
     (x : FreeAlgebra R I ⧸ 𝔍) :
     remove 𝔍 hσ χ i hL (scale 𝔍 hσ c x) = c i • scale 𝔍 hσ c (remove 𝔍 hσ χ i hL x) := by
@@ -170,8 +182,8 @@ theorem remove_scale {i : I} (hL : ∀ x, x ∈ 𝔍 → freeRemove χ i x ∈ �
   rw [scale_mk, remove_mk, remove_mk, scale_mk, freeRemove_diagScale]
   exact map_smul (Ideal.Quotient.mkₐ R 𝔍) _ _
 
-/-- The descended right skew derivative is homogeneous of degree `-αᵢ`:
-`Rᵢ (c · x) = cᵢ (c · Rᵢ x)`. -/
+/-- The descended right skew derivative is homogeneous of degree $`-\alpha_i`:
+$`R_i(c \cdot x) = c_i (c \cdot R_i(x))`. -/
 theorem removeRight_scale {i : I} (hR : ∀ x, x ∈ 𝔍 → freeRemoveRight χ i x ∈ 𝔍) (c : I → R)
     (x : FreeAlgebra R I ⧸ 𝔍) :
     removeRight 𝔍 χ i hR (scale 𝔍 hσ c x) = c i • scale 𝔍 hσ c (removeRight 𝔍 χ i hR x) := by

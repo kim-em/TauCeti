@@ -9,37 +9,41 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 public import TauCeti.Probability.RandomSums.CopyOfC0
 import TauCeti.MeasureTheory.Function.Lp.Indicator
 import TauCeti.MeasureTheory.Function.Lp.Rademacher
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Copies of `c₀` in Bochner spaces
+# Copies of $`c_0` in Bochner spaces
 
-A real or complex Banach space `X` contains a copy of `c₀` when it admits a bounded-below
-continuous linear map `C₀(ℕ, 𝕜) →L[𝕜] X`. For `1 ≤ p < ∞` the Bochner space `Lᵖ(μ; X)` contains
-such a copy only if `X` does, and conversely when `μ` has a set of positive finite measure:
+A real or complex Banach space $`X` contains a copy of $`c_0` when it admits a bounded-below
+continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})` to $`X`. For $`1 \le p < \infty` the
+Bochner space $`L^p(\mu; X)` contains such a copy only if $`X` does, and conversely when $`\mu` has
+a set of positive finite measure:
 
-* `TauCeti.Probability.forall_not_antilipschitzWith_Lp_of_forall_not_antilipschitzWith`: if `X`
-  contains no copy of `c₀`, neither does `Lᵖ(μ; X)`, for every measure `μ`;
-* `TauCeti.Probability.forall_not_antilipschitzWith_Lp_iff_forall_not_antilipschitzWith`: the
-  equivalence, for a measure with a set of positive finite measure.
+* {forward}`TauCeti.Probability.forall_not_antilipschitzWith_Lp_of_forall_not_antilipschitzWith`: if
+  $`X` contains no copy of $`c_0`, neither does $`L^p(\mu; X)`, for every measure $`\mu`;
+* {forward}`TauCeti.Probability.forall_not_antilipschitzWith_Lp_iff_forall_not_antilipschitzWith`:
+  the equivalence, for a measure with a set of positive finite measure.
 
-For the first, let `fⱼ` be the images of the coordinate vectors under a bounded-below map `T` into
-`Lᵖ`. Every signed sum of the `fⱼ` has norm at most `‖T‖`, so by Fubini's identity
-`TauCeti.lintegral_ofReal_rademacherMoment_rpow` the `p`-th powers of the pointwise Rademacher
-moments of `f₀(t), …, fₙ₋₁(t)` have integral at most `‖T‖ ^ p`. They increase with `n` by the
-contraction principle, so their supremum is integrable and almost everywhere finite. At such `t`
-Kwapień's sign test in its moment form
-`TauCeti.Probability.tendsto_zero_of_bddAbove_rademacherMoment` gives `fⱼ(t) → 0`, and the supremum
-dominates `‖fⱼ(t)‖ ^ p`. By dominated convergence `fⱼ → 0` in `Lᵖ`, whereas a bounded-below map
-keeps the images of the coordinate vectors away from zero.
+For the first, let $`f_j` be the images of the coordinate vectors under a bounded-below map $`T`
+into $`L^p`. Every signed sum of the $`f_j` has norm at most $`\|T\|`, so by Fubini's identity
+{name}`TauCeti.lintegral_ofReal_rademacherMoment_rpow` the $`p`-th powers of the pointwise
+Rademacher moments of $`f_0(t), \ldots, f_{n-1}(t)` have integral at most $`\|T\|^p`. They increase
+with $`n` by the contraction principle, so their supremum is integrable and almost everywhere
+finite. At such $`t` Kwapień's sign test in its moment form
+{name}`TauCeti.Probability.tendsto_zero_of_bddAbove_rademacherMoment` gives $`f_j(t) \to 0`, and the
+supremum dominates $`\|f_j(t)\|^p`. By dominated convergence $`f_j \to 0` in $`L^p`, whereas a
+bounded-below map keeps the images of the coordinate vectors away from zero.
 
-The exponent must be finite: the indicators of disjoint intervals span a copy of `c₀` in the
-scalar space `L∞[0, 1]`.
+The exponent must be finite: the indicators of disjoint intervals span a copy of $`c_0` in the
+scalar space $`L^\infty[0, 1]`.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Notes to Section 6.4, pp. 51–52.
-* S. Kwapień, *On Banach spaces containing c₀*, Studia Math. 52 (1974), 187–188.
+* S. Kwapień, _On Banach spaces containing c₀_, Studia Math. 52 (1974), 187–188.
 -/
 
 public section
@@ -51,9 +55,9 @@ namespace TauCeti.Probability
 
 variable {𝕜 X : Type*} [RCLike 𝕜] [NormedAddCommGroup X] [NormedSpace 𝕜 X]
 
-/-- In a Banach space without a copy of `c₀`, a sequence tends to zero, in the form
-`‖yⱼ‖ ^ q → 0`, once the `q`-th powers of the Rademacher `q`-th moments of its initial segments
-have a finite supremum. -/
+/-- In a Banach space without a copy of $`c_0`, a sequence tends to zero, in the form
+$`\|y_j\|^q \to 0`, once the {lean}`q`-th powers of the Rademacher {lean}`q`-th moments of its
+initial segments have a finite supremum. -/
 private theorem tendsto_eNorm_rpow_zero_of_iSup_ne_top [CompleteSpace X]
     (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T) {q : ℝ} (hq : 0 < q)
     {y : ℕ → X}
@@ -71,9 +75,9 @@ private theorem tendsto_eNorm_rpow_zero_of_iSup_ne_top [CompleteSpace X]
 
 variable {α : Type*} {m : MeasurableSpace α} {μ : Measure α} {p : ℝ≥0∞} [Fact (1 ≤ p)]
 
-/-- For a continuous linear map `T : C₀(ℕ, 𝕜) →L[𝕜] Lᵖ(μ; X)` with `p < ∞`, the `p`-th powers of
-the pointwise Rademacher `p`-th moments of the images of finitely many coordinate vectors have
-integral at most `‖T‖ ^ p`. -/
+/-- For a continuous linear map $`T` from $`C_0(\mathbb{N}, \mathbb{k})` to $`L^p(\mu; X)` with
+$`p < \infty`, the {lean}`p`-th powers of the pointwise Rademacher {lean}`p`-th moments of the
+images of finitely many coordinate vectors have integral at most $`\|T\|^p`. -/
 private theorem lintegral_rademacherMoment_rpow_le (hp : p ≠ ∞) (T : C₀(ℕ, 𝕜) →L[𝕜] Lp X p μ)
     (s : Finset ℕ) :
     ∫⁻ t, ENNReal.ofReal (rademacherMoment p.toReal fun i : s ↦ T (single (i : ℕ) 1) t) ^
@@ -88,9 +92,10 @@ private theorem lintegral_rademacherMoment_rpow_le (hp : p ≠ ∞) (T : C₀(�
     exact Real.rpow_le_rpow (norm_nonneg _) (norm_sum_units_smul_single_le_one s ε) hq.le
   simpa using mul_le_mul_of_nonneg_left hcoord (norm_nonneg T)
 
-/-- **Copies of `c₀` in Bochner spaces.** For `1 ≤ p < ∞` and any measure `μ`, if a real or
-complex Banach space `X` contains no copy of `c₀`, that is admits no bounded-below continuous
-linear map from `C₀(ℕ, 𝕜)`, then neither does the Bochner space `Lᵖ(μ; X)`. -/
+/-- *Copies of $`c_0` in Bochner spaces.* For $`1 \le p < \infty` and any measure {lean}`μ`, if a
+real or complex Banach space {lean}`X` contains no copy of $`c_0`, that is admits no bounded-below
+continuous linear map from $`C_0(\mathbb{N}, \mathbb{k})`, then neither does the Bochner space
+$`L^p(\mu; X)`. -/
 theorem forall_not_antilipschitzWith_Lp_of_forall_not_antilipschitzWith [CompleteSpace X]
     (hp : p ≠ ∞) (hX : ∀ (T : C₀(ℕ, 𝕜) →L[𝕜] X) (K : ℝ≥0), ¬AntilipschitzWith K T)
     (T : C₀(ℕ, 𝕜) →L[𝕜] Lp X p μ) (K : ℝ≥0) : ¬AntilipschitzWith K T := by
@@ -138,10 +143,10 @@ theorem forall_not_antilipschitzWith_Lp_of_forall_not_antilipschitzWith [Complet
     Nat.cofinite_eq_atTop]
   exact hf
 
-/-- **Copies of `c₀` in Bochner spaces.** Let `1 ≤ p < ∞` and let `μ` be a measure with a
-measurable set of positive finite measure. The Bochner space `Lᵖ(μ; X)` of a real or complex Banach
-space `X` contains a copy of `c₀`, that is admits a bounded-below continuous linear map from
-`C₀(ℕ, 𝕜)`, exactly when `X` does. -/
+/-- *Copies of $`c_0` in Bochner spaces.* Let $`1 \le p < \infty` and let {lean}`μ` be a measure
+with a measurable set of positive finite measure. The Bochner space $`L^p(\mu; X)` of a real or
+complex Banach space {lean}`X` contains a copy of $`c_0`, that is admits a bounded-below continuous
+linear map from $`C_0(\mathbb{N}, \mathbb{k})`, exactly when {lean}`X` does. -/
 theorem forall_not_antilipschitzWith_Lp_iff_forall_not_antilipschitzWith [CompleteSpace X]
     (hp : p ≠ ∞) {s : Set α} (hs : MeasurableSet s) (hμs₀ : μ s ≠ 0) (hμs : μ s ≠ ∞) :
     (∀ (T : C₀(ℕ, 𝕜) →L[𝕜] Lp X p μ) (K : ℝ≥0), ¬AntilipschitzWith K T) ↔

@@ -9,11 +9,13 @@ public import TauCeti.Probability.Renewal.Countdown.Basic
 public import TauCeti.MeasureTheory.Integral.Lebesgue.Encard
 public import Mathlib.Probability.Kernel.Invariance
 
+set_option doc.verso true
+
 /-!
 # The invariant tail measure of a countdown chain
 
-The countdown chain with reset law `μ` has an invariant measure assigning mass `μ [j, ∞)`
-to state `j`. Its total mass is the extended mean of the reset plus one. Consequently it
+The countdown chain with reset law $`\mu` has an invariant measure assigning mass $`\mu [j, \infty)`
+to state $`j`. Its total mass is the extended mean of the reset plus one. Consequently it
 can be normalized to an invariant probability exactly when this mean is finite. This gives
 the explicit equilibrium weights used for arithmetic renewal limits, without a moment
 assumption in the unnormalized balance identity.
@@ -24,7 +26,7 @@ mean gap.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition (1971), Chapter XI, the residual-life chain for arithmetic renewals.
 -/
 
@@ -37,7 +39,7 @@ open scoped ENNReal
 
 namespace MeasureTheory.Measure
 
-/-- The tail measure of a countdown reset law: state `j` has mass `μ [j, ∞)`. -/
+/-- The tail measure of a countdown reset law: state $`j` has mass $`\mu [j, \infty)`. -/
 def countdownInvariantMeasure (μ : Measure ℕ) : Measure ℕ :=
   Measure.sum fun j => μ (Ici j) • dirac j
 

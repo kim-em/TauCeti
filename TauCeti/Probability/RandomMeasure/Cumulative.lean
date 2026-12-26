@@ -11,26 +11,28 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import Mathlib.Topology.Instances.NNReal.Lemmas
 public import Mathlib.Probability.IdentDistrib
 
+set_option doc.verso true
+
 /-!
 # Cumulative coordinates of random measures on the half-line
 
 For measures finite on bounded initial intervals, measurability of every cumulative mass
-`μ [0, t]` is equivalent to measurability of the measure-valued map. The same coordinates
-also generate its entire information sigma-algebra. Restricting a measure to `[0, t]`
-uses only cumulative masses at times at most `t`. Equality in law of the entire cumulative
+$`\mu [0, t]` is equivalent to measurability of the measure-valued map. The same coordinates
+also generate its entire information sigma-algebra. Restricting a measure to $`[0, t]`
+uses only cumulative masses at times at most $`t`. Equality in law of the entire cumulative
 process characterizes equality in law of almost surely boundedly finite random measures,
 including realizations on different sample spaces.
 
-For random measures whose `(0, n]` restrictions are almost surely integer-valued and whose sum
-is almost surely finite on `(0, n]`, the natural-valued `(0, t]` cumulative counts add
-simultaneously at all times `t` almost surely, with no finiteness assumption at zero.
+For random measures whose $`(0, n]` restrictions are almost surely integer-valued and whose sum
+is almost surely finite on $`(0, n]`, the natural-valued $`(0, t]` cumulative counts add
+simultaneously at all times $`t` almost surely, with no finiteness assumption at zero.
 
 These results allow a counting process to describe a random measure and its observed history
 without requiring finite total mass, simplicity, or the absence of an atom at zero.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 2 and 7.
 -/
 
@@ -59,9 +61,9 @@ theorem measurable_measure_iff_Iic (hfinite : ∀ ω t, M ω (Iic t) ≠ ∞) :
   · rintro _ ⟨t, rfl⟩
     exact h t
 
-/-- Through a fixed time `t`, the restricted measure is measurable exactly when the
-cumulative masses through times at most `t` are measurable. The endpoint `t` and any mass
-at zero are included. -/
+/-- Through a fixed time {lean}`t`, the restricted measure is measurable exactly when the cumulative
+masses through times at most {lean}`t` are measurable. The endpoint {lean}`t` and any mass at zero
+are included. -/
 theorem measurable_restrict_Iic_iff (t : ℝ≥0) (hfinite : ∀ ω, M ω (Iic t) ≠ ∞) :
     Measurable (fun ω ↦ (M ω).restrict (Iic t)) ↔
       ∀ s ≤ t, Measurable fun ω ↦ M ω (Iic s) := by
@@ -77,8 +79,8 @@ theorem measurable_restrict_Iic_iff (t : ℝ≥0) (hfinite : ∀ ω, M ω (Iic t
     exact h (min s t) (min_le_right _ _)
 
 omit [MeasurableSpace Ω] in
-/-- The information carried by a boundedly finite random measure is precisely that carried
-by its cumulative-mass process. No measurability of `M` in an ambient sigma-algebra is needed. -/
+/-- The information carried by a boundedly finite random measure is precisely that carried by its
+cumulative-mass process. No measurability of {lean}`M` in an ambient sigma-algebra is needed. -/
 theorem comap_measure_eq_comap_Iic (hfinite : ∀ ω t, M ω (Iic t) ≠ ∞) :
     MeasurableSpace.comap M inferInstance =
       MeasurableSpace.comap (fun ω t ↦ M ω (Iic t)) inferInstance := by
@@ -93,8 +95,8 @@ theorem comap_measure_eq_comap_Iic (hfinite : ∀ ω t, M ω (Iic t) ≠ ∞) :
       (Measure.measurable_coe measurableSet_Iic).comp h).comap_le
 
 omit [MeasurableSpace Ω] in
-/-- The history carried by the measure restricted to `[0, t]` equals the history of its
-cumulative masses indexed by `[0, t]`. This includes multiplicities and the mass at zero. -/
+/-- The history carried by the measure restricted to $`[0, t]` equals the history of its
+cumulative masses indexed by $`[0, t]`. This includes multiplicities and the mass at zero. -/
 theorem comap_restrict_Iic_eq_comap_Iic (t : ℝ≥0)
     (hfinite : ∀ ω, M ω (Iic t) ≠ ∞) :
     MeasurableSpace.comap (fun ω ↦ (M ω).restrict (Iic t)) inferInstance =
@@ -158,10 +160,11 @@ theorem identDistrib_measure_iff_Iic {Ω' : Type*} [MeasurableSpace Ω']
     rw [Measure.map_apply hM' hs, Measure.map_apply hN' hs, ← hleft, ← hright]
     exact h'.measure_preimage_eq hu
 
-/-- If a finite family of random measures on `ℝ≥0` has almost surely integer-valued restrictions
-on `(0, n]` for every `n : ℕ` and sums almost surely to `M₀` with almost surely finite mass on
-`(0, n]`, then the natural-valued `(0, t]` cumulative counts sum to those of `M₀` simultaneously
-for all `t : ℝ≥0` almost surely. Neither pathwise regularity nor finiteness at `0` is required. -/
+/-- If a finite family of random measures on $`\mathbb{R}\ge0` has almost surely integer-valued
+restrictions on $`(0, n]` for every $`n : \mathbb{N}` and sums almost surely to {lean}`M₀` with
+almost surely finite mass on $`(0, n]`, then the natural-valued $`(0, t]` cumulative counts sum to
+those of {lean}`M₀` simultaneously for all $`t : \mathbb{R}\ge0` almost surely. Neither pathwise
+regularity nor finiteness at $`0` is required. -/
 theorem ae_forall_natFloor_toNNReal_Ioc_finsetSum_eq {ι : Type*} (s : Finset ι)
     {Q : Measure Ω} {M : ι → Ω → Measure ℝ≥0} {M₀ : Ω → Measure ℝ≥0}
     (hint : ∀ i ∈ s, ∀ n : ℕ, ∀ᵐ z ∂Q, ((M i z).restrict (Ioc 0 (n : ℝ≥0))).IsIntegerValued)
@@ -195,10 +198,10 @@ theorem ae_forall_natFloor_toNNReal_Ioc_finsetSum_eq {ι : Type*} (s : Finset ι
     exact Finset.sum_congr rfl fun i hi ↦ heq ⟨i, hi⟩
   rw [htot, ENNReal.toNNReal_natCast, Nat.floor_natCast]
 
-/-- Binary specialization of `ae_forall_natFloor_toNNReal_Ioc_finsetSum_eq`: if two random
-measures on `ℝ≥0` have almost surely integer-valued restrictions on `(0, n]` and sum almost
-surely to `M₀` with almost surely finite mass on `(0, n]`, then their natural-valued `(0, t]`
-counts add to those of `M₀` simultaneously at all times `t` almost surely. -/
+/-- Binary specialization of {name}`ae_forall_natFloor_toNNReal_Ioc_finsetSum_eq`: if two random
+measures on $`\mathbb{R}\ge0` have almost surely integer-valued restrictions on $`(0, n]` and sum
+almost surely to {lean}`M₀` with almost surely finite mass on $`(0, n]`, then their natural-valued
+$`(0, t]` counts add to those of {lean}`M₀` simultaneously at all times $`t` almost surely. -/
 theorem ae_forall_natFloor_toNNReal_Ioc_add_eq {Q : Measure Ω} {M₁ M₂ M₀ : Ω → Measure ℝ≥0}
     (hint₁ : ∀ n : ℕ, ∀ᵐ z ∂Q, ((M₁ z).restrict (Ioc 0 (n : ℝ≥0))).IsIntegerValued)
     (hint₂ : ∀ n : ℕ, ∀ᵐ z ∂Q, ((M₂ z).restrict (Ioc 0 (n : ℝ≥0))).IsIntegerValued)

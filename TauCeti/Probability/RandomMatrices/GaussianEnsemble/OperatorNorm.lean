@@ -16,50 +16,56 @@ import TauCeti.LinearAlgebra.Matrix.Triangular.StrictPart
 import TauCeti.MeasureTheory.Integral.Bochner.Basic
 import TauCeti.MeasureTheory.Integral.LayerCake
 import TauCeti.Probability.Moments.SubGaussian.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The operator norm of the GOE and GUE and exponential tightness of the largest eigenvalue
 
-For an array `g` of independent coordinates, sub-Gaussian with variance proxy `K²`, the matrix
-`TauCeti.Probability.gaussianEnsemble β N g` has Euclidean operator norm of order one with
-exponentially high probability at speed `N`: `P(‖H‖ > 32 K (2 + s)) ≤ 4 exp (-N s²)` for every
-`s ≥ 0`, and it is integrable with mean bounded uniformly in `N`. Consequently its largest
-eigenvalue is exponentially tight at speed `N`: for every level `L` there is a compact interval `C`
-with `limsup N⁻¹ log P(λ_max ∉ C) ≤ -L`. When the coordinates are independent standard Gaussians
-(`K = 1`), the matrix is the GOE for `β = 1` and the GUE otherwise, and this is the exponential
-tightness required by the largest-eigenvalue large deviation principle
-(Anderson–Guionnet–Zeitouni, Theorem 2.6.6), whose rate
-`TauCeti.Probability.gaussianLargestEigenvalueRate` with parameter `1` for the GOE and `2` for the
-GUE grows quadratically.
+For an array $`g` of independent coordinates, sub-Gaussian with variance proxy $`K^2`, the matrix
+{forward_lean}`TauCeti.Probability.gaussianEnsemble β N g` has Euclidean operator norm of order one
+with exponentially high probability at speed $`N`: $`P(\|H\| > 32 K (2 + s)) \le 4 \exp (-N s^2)`
+for every $`s \ge 0`, and it is integrable with mean bounded uniformly in $`N`. Consequently its
+largest eigenvalue is exponentially tight at speed $`N`: for every level $`L` there is a compact
+interval $`C` with $`\limsup N^{-1} \log P(\lambda_{\max} \notin C) \le -L`. When the coordinates
+are independent standard Gaussians ($`K = 1`), the matrix is the GOE for $`\beta = 1` and the GUE
+otherwise, and this is the exponential tightness required by the largest-eigenvalue large deviation
+principle (Anderson–Guionnet–Zeitouni, Theorem 2.6.6), whose rate
+{name (scope := "TauCeti.Probability.RandomMatrices.GaussianEnsemble.LargestEigenvalue.Rate")}`TauCeti.Probability.gaussianLargestEigenvalueRate`
+with parameter $`1` for the GOE and $`2` for the GUE grows quadratically.
 
-The proof writes `√N H = W + Wᵀ` for `β = 1` and `√N H = (X + Xᴴ) / √2` with `X = W + I V`
-otherwise, where the real upper-triangular matrix `W` carries the coordinates `g (i, j)`, `i < j`,
-and `g (i, i) / √2`, and the real strictly upper-triangular matrix `V` carries the coordinates
-`g (j, i)`, `i < j`. The entries of these two real triangular matrices are coordinates of `g`
-times weights of absolute value at most `1`, so by the sub-Gaussian net bound
-`ProbabilityTheory.iIndepFun.measureReal_weighted_matrix_l2_opNorm_gt_le` (Vershynin, Theorem
-4.4.5), for every `t ≥ 0` each of the two norms separately exceeds `8 K (2 √N + t)` with
-probability at most `2 exp (-t²)`. A union bound gives the joint failure probability
-`4 exp (-t²)`.
+The proof writes $`\sqrt{N} H = W + W^T` for $`\beta = 1` and $`\sqrt{N} H = (X + X^H) / \sqrt{2}`
+with $`X = W + I V` otherwise, where the real upper-triangular matrix $`W` carries the coordinates
+$`g(i, j)`, $`i < j`, and $`g (i, i) / \sqrt{2}`, and the real strictly upper-triangular matrix $`V`
+carries the coordinates $`g(j, i)`, $`i < j`. The entries of these two real triangular matrices are
+coordinates of $`g` times weights of absolute value at most $`1`, so by the sub-Gaussian net bound
+{name}`ProbabilityTheory.iIndepFun.measureReal_weighted_matrix_l2_opNorm_gt_le` (Vershynin, Theorem
+4.4.5), for every $`t \ge 0` each of the two norms separately exceeds $`8 K (2 \sqrt{N} + t)` with
+probability at most $`2 \exp (-t^2)`. A union bound gives the joint failure probability
+$`4 \exp (-t^2)`.
 
 ## Main results
 
-* `ProbabilityTheory.iIndepFun.measureReal_lt_l2_opNorm_gaussianEnsemble_le`: the operator-norm
-  tail `P(32 K (2 + s) < ‖gaussianEnsemble β N G‖) ≤ 4 exp (-N s²)`.
-* `TauCeti.Probability.integrable_l2_opNorm_gaussianEnsemble`: the operator norm is integrable.
-* `ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_le`: the mean operator norm is
-  at most `K (64 + 64 √(π / N))`.
-* `ProbabilityTheory.iIndepFun.measureReal_lt_abs_iSup_eigenvalues_gaussianEnsemble_le`: the same
-  tail for the absolute value of the largest eigenvalue.
-* `TauCeti.Probability.isExponentiallyTight_map_iSup_eigenvalues_gaussianEnsemble`: the laws of
-  the largest eigenvalues of `gaussianEnsemble β (n + 1)` are exponentially tight at inverse speed
-  `(n + 1)⁻¹`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_lt_l2_opNorm_gaussianEnsemble_le`: the
+  operator-norm tail
+  $`P(32 K (2 + s) < \|\operatorname{gaussianEnsemble}(\beta, N, G)\|) \le 4 \exp (-N s^2)`.
+* {forward}`TauCeti.Probability.integrable_l2_opNorm_gaussianEnsemble`: the operator norm is
+  integrable.
+* {forward}`ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_le`: the mean operator
+  norm is at most $`K (64 + 64 \sqrt{\pi / N})`.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_lt_abs_iSup_eigenvalues_gaussianEnsemble_le`:
+  the same tail for the absolute value of the largest eigenvalue.
+* {forward}`TauCeti.Probability.isExponentiallyTight_map_iSup_eigenvalues_gaussianEnsemble`: the
+  laws of the largest eigenvalues of
+  {forward_lean (ns := TauCeti.Probability)}`gaussianEnsemble β (n + 1)` are exponentially tight at
+  inverse speed $`(n + 1)^{-1}`.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Theorem 2.6.6.
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press (2018),
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press (2018),
   Theorem 4.4.5.
 -/
 
@@ -75,33 +81,33 @@ variable {β n : ℕ}
 
 /-! ### A triangular decomposition -/
 
-/-- The real upper-triangular matrix with entries `g (i, j)` above the diagonal and
-`g (i, i) / √2` on it. -/
+/-- The real upper-triangular matrix with entries $`g(i, j)` above the diagonal and
+$`g (i, i) / \sqrt{2}` on it. -/
 private def upperPart (g : Fin n × Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   fun i j ↦ if i < j then g (i, j) else if i = j then (√2)⁻¹ * g (i, j) else 0
 
-/-- The real strictly upper-triangular matrix with entries `g (j, i)` above the diagonal: the
+/-- The real strictly upper-triangular matrix with entries $`g(j, i)` above the diagonal: the
 strictly upper-triangular part of the transposed array. -/
 private def lowerPart (g : Fin n × Fin n → ℝ) : Matrix (Fin n) (Fin n) ℝ :=
   strictUpperPart (Matrix.of fun i j ↦ g (j, i))
 
-/-- The upper-triangular part as a weighted array: its `(i, j)` entry is `g (i, j)` times the
-weight `1`, `(√2)⁻¹` or `0`. -/
+/-- The upper-triangular part as a weighted array: its $`(i, j)` entry is $`g(i, j)` times the
+weight $`1`, $`(\sqrt{2})^{-1}` or $`0`. -/
 private theorem upperPart_eq_of (g : Fin n × Fin n → ℝ) : upperPart g = Matrix.of fun i j ↦
     (if i < j then 1 else if i = j then (√2)⁻¹ else 0) * g (id (i, j)) := by
   ext i j
   simp only [upperPart, of_apply, id]
   split_ifs <;> simp
 
-/-- The strictly upper-triangular part as a weighted, reindexed array: its `(i, j)` entry is
-`g (j, i)` times the weight `1` or `0`. -/
+/-- The strictly upper-triangular part as a weighted, reindexed array: its $`(i, j)` entry is
+$`g(j, i)` times the weight $`1` or $`0`. -/
 private theorem lowerPart_eq_of (g : Fin n × Fin n → ℝ) : lowerPart g = Matrix.of fun i j ↦
     (if i < j then 1 else 0) * g (Prod.swap (i, j)) := by
   ext i j
   simp only [lowerPart, strictUpperPart_apply, of_apply, Prod.swap_prod_mk]
   split_ifs <;> simp
 
-/-- The GOE matrix is `(W + Wᵀ) / √N` for the upper-triangular part `W`. -/
+/-- The GOE matrix is $`(W + W^T) / \sqrt{N}` for the upper-triangular part $`W`. -/
 private theorem gaussianEnsemble_one_eq (g : Fin n × Fin n → ℝ) :
     gaussianEnsemble 1 n g =
       ((√(n : ℝ) : ℂ))⁻¹ • (upperPart g + (upperPart g)ᵀ).map ((↑) : ℝ → ℂ) := by
@@ -116,8 +122,8 @@ private theorem gaussianEnsemble_one_eq (g : Fin n × Fin n → ℝ) :
     rw [← add_mul, ← two_mul, ← div_eq_mul_inv, Real.div_sqrt]
   · simp [upperPart, h, h.ne', h.not_gt]
 
-/-- The GUE matrix is `(X + Xᴴ) / √(2N)` for the complex upper-triangular matrix
-`X = W + I V` built from the two triangular parts. -/
+/-- The GUE matrix is $`(X + X^H) / \sqrt{2N}` for the complex upper-triangular matrix
+$`X = W + I V` built from the two triangular parts. -/
 private theorem gaussianEnsemble_eq_of_ne_one (hβ : β ≠ 1) (g : Fin n × Fin n → ℝ) :
     gaussianEnsemble β n g = ((√(n : ℝ) : ℂ))⁻¹ • ((√2 : ℝ) : ℂ)⁻¹ •
       ((upperPart g).map ((↑) : ℝ → ℂ) + Complex.I • (lowerPart g).map ((↑) : ℝ → ℂ) +
@@ -146,8 +152,8 @@ private theorem gaussianEnsemble_eq_of_ne_one (hβ : β ≠ 1) (g : Fin n × Fin
     field_simp
     ring
 
-/-- The operator norm of `gaussianEnsemble β N g` is at most `2 / √N` times the sum of the
-operator norms of the two real triangular parts. -/
+/-- The operator norm of {forward_lean}`gaussianEnsemble β N g` is at most $`2 / \sqrt{N}` times the
+sum of the operator norms of the two real triangular parts. -/
 private theorem l2_opNorm_gaussianEnsemble_le (β : ℕ) (g : Fin n × Fin n → ℝ) :
     ‖gaussianEnsemble β n g‖ ≤ 2 / √(n : ℝ) * (‖upperPart g‖ + ‖lowerPart g‖) := by
   have hn : ‖((√(n : ℝ) : ℂ))⁻¹‖ = (√(n : ℝ))⁻¹ := by
@@ -182,12 +188,13 @@ private theorem l2_opNorm_gaussianEnsemble_le (β : ℕ) (g : Fin n × Fin n →
 
 variable {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
 
-/-- **The operator norm of the GOE and GUE is of order one with exponentially high probability.**
-If the array `G` has independent coordinates, each sub-Gaussian with variance proxy `K²` (for
-instance standard Gaussian with `K = 1`, by `ProbabilityTheory.HasLaw.hasSubgaussianMGF`), then for
-every `s ≥ 0` the Euclidean operator norm of `gaussianEnsemble β N G` exceeds `32 K (2 + s)` with
-probability at most `4 exp (-N s²)`. The constants are not optimal: for standard Gaussian
-coordinates the norm tends to `2`. -/
+/-- *The operator norm of the GOE and GUE is of order one with exponentially high probability.* If
+the array {lean}`G` has independent coordinates, each sub-Gaussian with variance proxy $`K^2` (for
+instance standard Gaussian with $`K = 1`, by
+{name (scope := "TauCeti.Probability.Moments.SubGaussian.Gaussian.Real")}`ProbabilityTheory.HasLaw.hasSubgaussianMGF`),
+then for every $`s \ge 0` the Euclidean operator norm of {forward_lean}`gaussianEnsemble β N G`
+exceeds $`32 K (2 + s)` with probability at most $`4 \exp (-N s^2)`. The constants are not optimal:
+for standard Gaussian coordinates the norm tends to $`2`. -/
 theorem _root_.ProbabilityTheory.iIndepFun.measureReal_lt_l2_opNorm_gaussianEnsemble_le
     {G : Ω → Fin n × Fin n → ℝ} {K : ℝ≥0} (hind : iIndepFun (fun p ω ↦ G ω p) P)
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) P) {s : ℝ} (hs : 0 ≤ s) :
@@ -235,8 +242,9 @@ theorem _root_.ProbabilityTheory.iIndepFun.measureReal_lt_l2_opNorm_gaussianEnse
         (measureReal_mono hsub).trans (measureReal_union_le _ _)
     _ ≤ 4 * exp (-(n * s ^ 2)) := by linarith
 
-/-- The excess `max (‖H‖ / (32 K) - 2) 0` of the operator norm of `H = gaussianEnsemble β N G` has
-the Gaussian tail `4 exp (-N t²)`, so it is integrable with mean at most `2 √(π / N)`. -/
+/-- The excess $`\max (\|H\| / (32 K) - 2) 0` of the operator norm of
+$`H = \operatorname{gaussianEnsemble}(\beta, N, G)` has the Gaussian tail $`4 \exp (-N t^2)`, so it
+is integrable with mean at most $`2 \sqrt{\pi / N}`. -/
 private theorem integrable_excess_and_integral_le {G : Ω → Fin n × Fin n → ℝ} {K : ℝ≥0}
     (hind : iIndepFun (fun p ω ↦ G ω p) P)
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) P) (hK32 : (0 : ℝ) < 32 * K)
@@ -274,22 +282,23 @@ private theorem integrable_excess_and_integral_le {G : Ω → Fin n × Fin n →
   exact MeasureTheory.integrable_and_integral_le_of_lintegral_ofReal_le hYm.aestronglyMeasurable
     hY0 (E := ⟨2 * √(π / n), by positivity⟩) (hlint.trans_eq (ENNReal.ofReal_eq_coe_nnreal _))
 
-/-- **The operator norm of the GOE and GUE is integrable.** If every coordinate of the array `G`
-is integrable (for instance sub-Gaussian, by `ProbabilityTheory.HasSubgaussianMGF.integrable`),
-then the Euclidean operator norm of `gaussianEnsemble β N G` is integrable, since the matrix is a
-fixed linear combination of the coordinates. Its mean is bounded by
-`ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_le`. -/
+/-- *The operator norm of the GOE and GUE is integrable.* If every coordinate of the array {lean}`G`
+is integrable (for instance sub-Gaussian, by
+{name}`ProbabilityTheory.HasSubgaussianMGF.integrable`), then the Euclidean operator norm of
+{forward_lean}`gaussianEnsemble β N G` is integrable, since the matrix is a fixed linear combination
+of the coordinates. Its mean is bounded by
+{forward}`ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_le`. -/
 theorem integrable_l2_opNorm_gaussianEnsemble {G : Ω → Fin n × Fin n → ℝ}
     (hint : ∀ p, Integrable (fun ω ↦ G ω p) P) :
     Integrable (fun ω ↦ ‖gaussianEnsemble β n (G ω)‖) P := by
   simp_rw [gaussianEnsemble_eq_sum_smul_single β n (G _)]
   exact (integrable_finsetSum _ fun p _ ↦ (hint p).smul_const _).norm
 
-/-- **The mean operator norm of the GOE and GUE is bounded.** If the array `G` has independent
-coordinates, each sub-Gaussian with variance proxy `K²`, the Euclidean operator norm of
-`gaussianEnsemble β N G`, which is integrable by
-`TauCeti.Probability.integrable_l2_opNorm_gaussianEnsemble`, has mean at most
-`K (64 + 64 √(π / N))`, uniformly bounded in `N`. -/
+/-- *The mean operator norm of the GOE and GUE is bounded.* If the array {lean}`G` has independent
+coordinates, each sub-Gaussian with variance proxy $`K^2`, the Euclidean operator norm of
+{forward_lean}`gaussianEnsemble β N G`, which is integrable by
+{name}`TauCeti.Probability.integrable_l2_opNorm_gaussianEnsemble`, has mean at most
+$`K (64 + 64 \sqrt{\pi / N})`, uniformly bounded in $`N`. -/
 theorem _root_.ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_le
     {G : Ω → Fin n × Fin n → ℝ} {K : ℝ≥0} (hind : iIndepFun (fun p ω ↦ G ω p) P)
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) P) :
@@ -332,10 +341,10 @@ theorem _root_.ProbabilityTheory.iIndepFun.integral_l2_opNorm_gaussianEnsemble_l
     _ ≤ K * (64 + 64 * √(π / n)) := by
         nlinarith [K.coe_nonneg]
 
-/-- **The tail of the largest eigenvalue of the GOE and GUE.** If the array `G` has independent
-coordinates, each sub-Gaussian with variance proxy `K²`, then for every `s ≥ 0` the largest
-eigenvalue of `gaussianEnsemble β N G` has absolute value larger than `32 K (2 + s)` with
-probability at most `4 exp (-N s²)`. -/
+/-- *The tail of the largest eigenvalue of the GOE and GUE.* If the array {lean}`G` has independent
+coordinates, each sub-Gaussian with variance proxy $`K^2`, then for every $`s \ge 0` the largest
+eigenvalue of {forward_lean}`gaussianEnsemble β N G` has absolute value larger than $`32 K (2 + s)`
+with probability at most $`4 \exp (-N s^2)`. -/
 theorem _root_.ProbabilityTheory.iIndepFun.measureReal_lt_abs_iSup_eigenvalues_gaussianEnsemble_le
     {G : Ω → Fin n × Fin n → ℝ} {K : ℝ≥0} (hind : iIndepFun (fun p ω ↦ G ω p) P)
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) P) {s : ℝ} (hs : 0 ≤ s) :
@@ -351,9 +360,9 @@ theorem _root_.ProbabilityTheory.iIndepFun.measureReal_lt_abs_iSup_eigenvalues_g
   exact (measureReal_mono hsub' (measure_ne_top _ _)).trans
     (hind.measureReal_lt_l2_opNorm_gaussianEnsemble_le hsub hs)
 
-/-- The law of the largest eigenvalue leaves `[-32 K (2 + s), 32 K (2 + s)]` with probability at
-most `4 exp (-N s²)`, written with the inverse speed `N⁻¹` of
-`TauCeti.Probability.isExponentiallyTight_map_iSup_eigenvalues_gaussianEnsemble`. -/
+/-- The law of the largest eigenvalue leaves $`[-32 K (2 + s), 32 K (2 + s)]` with probability at
+most $`4 \exp (-N s^2)`, written with the inverse speed $`N^{-1}` of
+{forward}`TauCeti.Probability.isExponentiallyTight_map_iSup_eigenvalues_gaussianEnsemble`. -/
 private theorem map_iSup_eigenvalues_gaussianEnsemble_compl_Icc_le
     {G : Ω → Fin (n + 1) × Fin (n + 1) → ℝ} {K : ℝ≥0} (hind : iIndepFun (fun p ω ↦ G ω p) P)
     (hsub : ∀ p, HasSubgaussianMGF (fun ω ↦ G ω p) (K ^ 2) P) {s : ℝ} (hs : 0 ≤ s) :
@@ -382,15 +391,17 @@ private theorem map_iSup_eigenvalues_gaussianEnsemble_compl_Icc_le
         push_cast
         field_simp
 
-/-- **Exponential tightness of the largest eigenvalue of the GOE and GUE at speed `N`.** If each
-array `G n`, on its own probability space `(Ω n, P n)`, has independent coordinates, each
-sub-Gaussian with one variance proxy `K²` (for instance standard Gaussian with `K = 1`, by
-`TauCeti.Probability.hasLaw_pi_iff` and `ProbabilityTheory.HasLaw.hasSubgaussianMGF`), the laws of
-the largest eigenvalues of `gaussianEnsemble β N (G n)`, `N = n + 1`, are exponentially tight at
-inverse speed `N⁻¹`: for every level `L` there is a compact interval `C` with
-`limsup N⁻¹ log P(λ_max ∉ C) ≤ -L`. With a weak large deviation principle this gives the full
-principle (`TauCeti.Probability.HasWeakLDP.hasLDP`); it is the tightness input of the
-largest-eigenvalue large deviation principle (Anderson–Guionnet–Zeitouni, Theorem 2.6.6). -/
+/-- *Exponential tightness of the largest eigenvalue of the GOE and GUE at speed $`N`.* If each
+array $`G(n)`, on its own probability space $`(\Omega n, P n)`, has independent coordinates, each
+sub-Gaussian with one variance proxy $`K^2` (for instance standard Gaussian with $`K = 1`, by
+{name (scope := "TauCeti.Probability.HasLaw")}`TauCeti.Probability.hasLaw_pi_iff` and
+{name (scope := "TauCeti.Probability.Moments.SubGaussian.Gaussian.Real")}`ProbabilityTheory.HasLaw.hasSubgaussianMGF`),
+the laws of the largest eigenvalues of $`\operatorname{gaussianEnsemble}(\beta, N, G(n))`,
+$`N = n + 1`, are exponentially tight at inverse speed $`N^{-1}`: for every level {lean}`L` there is
+a compact interval $`C` with $`\limsup N^{-1} \log P(\lambda_{\max} \notin C) \le -L`. With a weak
+large deviation principle this gives the full principle
+({name}`TauCeti.Probability.HasWeakLDP.hasLDP`); it is the tightness input of the largest-eigenvalue
+large deviation principle (Anderson–Guionnet–Zeitouni, Theorem 2.6.6). -/
 theorem isExponentiallyTight_map_iSup_eigenvalues_gaussianEnsemble {Ω : ℕ → Type*}
     {mΩ : ∀ n, MeasurableSpace (Ω n)} {P : ∀ n, Measure (Ω n)}
     {G : ∀ n : ℕ, Ω n → Fin (n + 1) × Fin (n + 1) → ℝ} {K : ℝ≥0}

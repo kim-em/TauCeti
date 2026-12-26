@@ -9,29 +9,34 @@ public import TauCeti.MeasureTheory.Measure.PointMeasure.Basic
 public import TauCeti.Probability.PointProcess.Poisson.Basic
 
 import TauCeti.Probability.PointProcess.Poisson.Simplicity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Poisson point processes
 
 A Poisson point process is a Poisson random measure whose realizations are point measures: a map
-`N : Ω → PointMeasure S` whose underlying random measure has independent Poisson counts.
+$`N` of type {forward_lean (ns := TauCeti.Probability)}`Ω → PointMeasure S` whose underlying random
+measure has independent Poisson counts.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsPoissonPointProcess P N Λ`: the Poisson property of
-  `N : Ω → PointMeasure S`, read on the underlying measures.
+* {forward}`TauCeti.Probability.IsPoissonPointProcess` $`P` $`N` $`\Lambda`: the Poisson property
+  of $`N : \Omega \to \operatorname{PointMeasure}(S)` under $`P` with intensity $`\Lambda`, read
+  on the underlying measures.
 
 ## Main results
 
-* `TauCeti.Probability.IsPoissonPointProcess.measurable`: a Poisson point process is measurable
-  into the point measures.
-* `TauCeti.Probability.IsPoissonPointProcess.ae_isSimple_iff`: for σ-finite intensity on a
+* {forward}`TauCeti.Probability.IsPoissonPointProcess.measurable`: a Poisson point process is
+  measurable into the point measures.
+* {forward}`TauCeti.Probability.IsPoissonPointProcess.ae_isSimple_iff`: for σ-finite intensity on a
   countably separated space, a Poisson point process is almost surely simple exactly when its
   intensity has no atoms.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Proposition 6.9, p. 49.
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, manuscript, 2024, Definition 2.1.1, p. 29, and Proposition 2.1.9, p. 32.
@@ -47,8 +52,8 @@ namespace TauCeti.Probability
 variable {Ω S : Type*} [MeasurableSpace Ω] [TopologicalSpace S] [MeasurableSpace S]
   {P : Measure Ω} {N : Ω → PointMeasure S} {Λ : Measure S}
 
-/-- A **Poisson point process** with intensity `Λ`: a random point measure whose underlying random
-measure is a Poisson random measure with intensity `Λ`. Multiple points are allowed. -/
+/-- A *Poisson point process* with intensity {lean}`Λ`: a random point measure whose underlying
+random measure is a Poisson random measure with intensity {lean}`Λ`. Multiple points are allowed. -/
 abbrev IsPoissonPointProcess (P : Measure Ω) (N : Ω → PointMeasure S) (Λ : Measure S) : Prop :=
   IsPoissonRandomMeasure P (fun ω ↦ (N ω : Measure S)) Λ
 

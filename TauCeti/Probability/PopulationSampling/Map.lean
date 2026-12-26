@@ -11,58 +11,74 @@ import TauCeti.Data.ENNReal.Inv
 import TauCeti.Logic.Function.Update
 import TauCeti.MeasureTheory.MeasurableSpace.Embedding
 import TauCeti.Probability.PopulationSampling.Discrepancy
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sampling discrepancy under observations and repeated-value factorizations
 
-Observing population values through a measurable map `g : α → β` commutes with
-`TauCeti.Probability.samplePopulation` (`samplePopulation_map`, `samplePopulation_dirac_comp`).
+Observing population values through a measurable map $`g : \alpha \to \beta` commutes with
+{name}`TauCeti.Probability.samplePopulation`
+({name (full := TauCeti.Probability.samplePopulation_map)}`samplePopulation_map`,
+{name (full := TauCeti.Probability.samplePopulation_dirac_comp)}`samplePopulation_dirac_comp`).
 Combined with pushforward contraction of eventwise excess and total variation
-(`MeasureTheory.iSup_measure_map_sub_le`, `MeasureTheory.etvDist_map_le`), observing a population
-cannot increase the sampling discrepancy between any two selection laws `σ₁` and `σ₂`, and in
-particular between sampling without replacement and sampling with replacement.
+({name}`MeasureTheory.iSup_measure_map_sub_le`, {name}`MeasureTheory.etvDist_map_le`), observing a
+population cannot increase the sampling discrepancy between any two selection laws $`\sigma_1` and
+$`\sigma_2`, and in particular between sampling without replacement and sampling with replacement.
 
-When the sample index `ι` is countable and `g` is a measurable embedding, coordinatewise
-postcomposition `(fun y i => g (y i)) = Pi.map (fun _ => g)` is again a measurable embedding
-(`MeasurableEmbedding.piMap`), so both the eventwise excess and `etvDist` are preserved with
-equality. In particular, when the value space `α` has measurable singletons, any injective
-deterministic population `x : κ → α` on a countable index type is a measurable embedding, so its
-sampling discrepancy along arbitrary selection laws equals that of the canonical index population
-`id : κ → κ`. For finite sampling with and without replacement this recovers the exact collision
-excess and total variation distance without assuming measurability of the all-distinct event
-`{f : ι → α | Function.Injective f}` on `ι → α` (which can fail on uncountable spaces with
-measurable singletons whose product lacks a measurable diagonal).
+When the sample index $`\iota` is countable and $`g` is a measurable embedding, coordinatewise
+postcomposition {forward_lean}`(fun y i => g (y i)) = Pi.map (fun _ => g)` is again a measurable
+embedding ({name}`MeasurableEmbedding.piMap`), so both the eventwise excess and
+{name (full := MeasureTheory.etvDist)}`etvDist` are preserved with equality. In particular, when the
+value space $`\alpha` has measurable singletons, any injective deterministic population
+$`x : \kappa \to \alpha` on a countable index type is a measurable embedding, so its sampling
+discrepancy along arbitrary selection laws equals that of the canonical index population
+$`id : \kappa \to \kappa`. For finite sampling with and without replacement this recovers the exact
+collision excess and total variation distance without assuming measurability of the all-distinct
+event $`\{f : \iota \to \alpha \mid f \text{ injective}\}` on $`\iota \to \alpha`
+(which can fail on uncountable spaces with measurable singletons whose product lacks a
+measurable diagonal).
 
-Conversely, for an arbitrary measurable space `α` with no separation or singleton assumptions, if
-a deterministic population `x : κ → α` identifies two indices (`x a = x b`), then `x` factors as
-`x ∘ Function.update id b a` (`Function.comp_update_id_eq_self_iff`) and is automatically
-measurable because `κ` is countable with measurable singletons. Both sampling laws of `x` are
-therefore pushforwards along `f ↦ x ∘ f` of those of the one-pair population
-`Function.update id b a : κ → κ`, contracting excess in both directions and `etvDist` to the
-one-pair case.
+Conversely, for an arbitrary measurable space $`\alpha` with no separation or singleton assumptions,
+if a deterministic population $`x : \kappa \to \alpha` identifies two indices ($`x(a) = x(b)`), then
+$`x` factors as {forward_lean (ns := TauCeti.Probability)}`(x : κ → α) ∘ Function.update id b a`
+({name}`Function.comp_update_id_eq_self_iff`) and is
+automatically measurable because $`\kappa` is countable with measurable singletons. Both sampling
+laws of $`x` are therefore pushforwards along $`f \mapsto x \circ f` of those of the one-pair
+population {forward_lean (ns := TauCeti.Probability)}`(Function.update id b a : κ → κ)`, contracting
+excess in both directions and {name (full := MeasureTheory.etvDist)}`etvDist` to the one-pair case.
 
 ## Main statements
 
-* `iSup_samplePopulation_map_sub_le`, `etvDist_samplePopulation_map_le`: measurable observations
-  contract sampling excess and `etvDist` for s-finite population laws;
-* `iSup_samplePopulation_map_sub_eq`, `etvDist_samplePopulation_map_eq`: measurable-embedding
-  observations over a countable sample index preserve them;
-* `iSup_samplePopulation_dirac_sub_eq_id`, `etvDist_samplePopulation_dirac_eq_id`: an injective
-  deterministic population into a space with measurable singletons has the same discrepancy as
-  `id : κ → κ`;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_injective`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective`,
-  `tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective`: exact finite
-  sampling discrepancy for injective populations into a space with measurable singletons, without
-  a diagonal-measurability hypothesis;
-* `samplePopulation_dirac_eq_map_update_id`, `iSup_samplePopulation_dirac_sub_le_update_id`,
-  `etvDist_samplePopulation_dirac_le_update_id`: factorization and discrepancy reduction to
-  `Function.update id b a` whenever `x a = x b`;
-* `iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_id`,
-  `iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_update_id`,
-  `etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_update_id`: both one-sided
-  excesses and `etvDist` between finite sampling without and with replacement are bounded by the
-  one-pair population whenever `x a = x b`.
+* {forward (full := TauCeti.Probability.iSup_samplePopulation_map_sub_le)}`iSup_samplePopulation_map_sub_le`,
+  {forward (full := TauCeti.Probability.etvDist_samplePopulation_map_le)}`etvDist_samplePopulation_map_le`:
+  measurable observations contract sampling excess and
+  {name (full := MeasureTheory.etvDist)}`etvDist` for s-finite population laws;
+* {forward (full := TauCeti.Probability.iSup_samplePopulation_map_sub_eq)}`iSup_samplePopulation_map_sub_eq`,
+  {forward (full := TauCeti.Probability.etvDist_samplePopulation_map_eq)}`etvDist_samplePopulation_map_eq`:
+  measurable-embedding observations over a countable sample index preserve them;
+* {forward (full := TauCeti.Probability.iSup_samplePopulation_dirac_sub_eq_id)}`iSup_samplePopulation_dirac_sub_eq_id`,
+  {forward (full := TauCeti.Probability.etvDist_samplePopulation_dirac_eq_id)}`etvDist_samplePopulation_dirac_eq_id`:
+  an injective deterministic population into a space with measurable singletons has the same
+  discrepancy as $`id : \kappa \to \kappa`;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_injective)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_injective`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective`,
+  {forward (full := TauCeti.Probability.tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective)}`tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective`:
+  exact finite sampling discrepancy for injective populations into a space with measurable
+  singletons, without a diagonal-measurability hypothesis;
+* {forward (full := TauCeti.Probability.samplePopulation_dirac_eq_map_update_id)}`samplePopulation_dirac_eq_map_update_id`,
+  {forward (full := TauCeti.Probability.iSup_samplePopulation_dirac_sub_le_update_id)}`iSup_samplePopulation_dirac_sub_le_update_id`,
+  {forward (full := TauCeti.Probability.etvDist_samplePopulation_dirac_le_update_id)}`etvDist_samplePopulation_dirac_le_update_id`:
+  factorization and discrepancy reduction to
+  {forward_lean (ns := TauCeti.Probability)}`(Function.update id b a : κ → κ)` whenever
+  $`x(a) = x(b)`;
+* {forward (full := TauCeti.Probability.iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_id)}`iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_id`,
+  {forward (full := TauCeti.Probability.iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_update_id)}`iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_update_id`,
+  {forward (full := TauCeti.Probability.etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_update_id)}`etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_update_id`:
+  both one-sided excesses and {name (full := MeasureTheory.etvDist)}`etvDist` between finite
+  sampling without and with replacement are bounded by the one-pair population whenever
+  $`x(a) = x(b)`.
 -/
 
 public section
@@ -78,7 +94,7 @@ variable {ι κ α β : Type*} [Countable κ] [MeasurableSpace κ] [MeasurableSi
   [MeasurableSpace α] [MeasurableSpace β]
 
 /-- Observing population values through a measurable map contracts the largest eventwise excess
-between `samplePopulation` along any two selection laws. -/
+between {name}`samplePopulation` along any two selection laws. -/
 theorem iSup_samplePopulation_map_sub_le (σ₁ σ₂ : Measure (ι → κ)) (ρ : Measure (κ → α))
     [SFinite ρ] {g : α → β} (hg : Measurable g) :
     (⨆ (B : Set (ι → β)) (_ : MeasurableSet B),
@@ -90,7 +106,7 @@ theorem iSup_samplePopulation_map_sub_le (σ₁ σ₂ : Measure (ι → κ)) (ρ
   exact iSup_measure_map_sub_le _ _ (by fun_prop)
 
 /-- Observing population values through a measurable map contracts the extended total variation
-distance between `samplePopulation` along any two selection laws. -/
+distance between {name}`samplePopulation` along any two selection laws. -/
 theorem etvDist_samplePopulation_map_le (σ₁ σ₂ : Measure (ι → κ)) (ρ : Measure (κ → α))
     [SFinite ρ] {g : α → β} (hg : Measurable g) :
     etvDist (samplePopulation σ₁ (ρ.map fun x i => g (x i)))
@@ -100,7 +116,8 @@ theorem etvDist_samplePopulation_map_le (σ₁ σ₂ : Measure (ι → κ)) (ρ 
   exact etvDist_map_le _ _ (by fun_prop)
 
 /-- Over a countable sample index, observing population values through a measurable embedding
-preserves the largest eventwise excess between `samplePopulation` along any two selection laws. -/
+preserves the largest eventwise excess between {name}`samplePopulation` along any two selection
+laws. -/
 theorem iSup_samplePopulation_map_sub_eq [Countable ι] (σ₁ σ₂ : Measure (ι → κ))
     (ρ : Measure (κ → α)) [SFinite ρ] {g : α → β} (hg : MeasurableEmbedding g) :
     (⨆ (B : Set (ι → β)) (_ : MeasurableSet B),
@@ -113,8 +130,8 @@ theorem iSup_samplePopulation_map_sub_eq [Countable ι] (σ₁ σ₂ : Measure (
     _ _
 
 /-- Over a countable sample index, observing population values through a measurable embedding
-preserves the extended total variation distance between `samplePopulation` along any two selection
-laws. -/
+preserves the extended total variation distance between {name}`samplePopulation` along any two
+selection laws. -/
 theorem etvDist_samplePopulation_map_eq [Countable ι] (σ₁ σ₂ : Measure (ι → κ))
     (ρ : Measure (κ → α)) [SFinite ρ] {g : α → β} (hg : MeasurableEmbedding g) :
     etvDist (samplePopulation σ₁ (ρ.map fun x i => g (x i)))
@@ -124,8 +141,8 @@ theorem etvDist_samplePopulation_map_eq [Countable ι] (σ₁ σ₂ : Measure (�
   exact (MeasurableEmbedding.piMap (fun _ : ι => hg) (Set.to_countable _)).etvDist_map _ _
 
 /-- Composing a deterministic population with a measurable map contracts the largest eventwise
-excess between `samplePopulation` along any two selection laws, without s-finiteness assumptions
-on the selection laws. -/
+excess between {name}`samplePopulation` along any two selection laws, without s-finiteness
+assumptions on the selection laws. -/
 theorem iSup_samplePopulation_dirac_comp_sub_le (σ₁ σ₂ : Measure (ι → κ)) (x : κ → α)
     {g : α → β} (hg : Measurable g) :
     (⨆ (B : Set (ι → β)) (_ : MeasurableSet B),
@@ -137,7 +154,7 @@ theorem iSup_samplePopulation_dirac_comp_sub_le (σ₁ σ₂ : Measure (ι → �
   exact iSup_measure_map_sub_le _ _ (by fun_prop)
 
 /-- Composing a deterministic population with a measurable map contracts the extended total
-variation distance between `samplePopulation` along any two selection laws. -/
+variation distance between {name}`samplePopulation` along any two selection laws. -/
 theorem etvDist_samplePopulation_dirac_comp_le (σ₁ σ₂ : Measure (ι → κ)) (x : κ → α)
     {g : α → β} (hg : Measurable g) :
     etvDist (samplePopulation σ₁ (Measure.dirac (g ∘ x)))
@@ -147,7 +164,7 @@ theorem etvDist_samplePopulation_dirac_comp_le (σ₁ σ₂ : Measure (ι → κ
   exact etvDist_map_le _ _ (by fun_prop)
 
 /-- Over a countable sample index, composing a deterministic population with a measurable
-embedding preserves the largest eventwise excess between `samplePopulation` along any two
+embedding preserves the largest eventwise excess between {name}`samplePopulation` along any two
 selection laws. -/
 theorem iSup_samplePopulation_dirac_comp_sub_eq [Countable ι] (σ₁ σ₂ : Measure (ι → κ))
     (x : κ → α) {g : α → β} (hg : MeasurableEmbedding g) :
@@ -161,8 +178,8 @@ theorem iSup_samplePopulation_dirac_comp_sub_eq [Countable ι] (σ₁ σ₂ : Me
   exact (MeasurableEmbedding.piMap (fun _ : ι => hg) (Set.to_countable _)).iSup_measure_map_sub
     _ _
 
-/-- Over a countable sample index, composing a deterministic population with a measurable
-embedding preserves the extended total variation distance between `samplePopulation` along any two
+/-- Over a countable sample index, composing a deterministic population with a measurable embedding
+preserves the extended total variation distance between {name}`samplePopulation` along any two
 selection laws. -/
 theorem etvDist_samplePopulation_dirac_comp_eq [Countable ι] (σ₁ σ₂ : Measure (ι → κ))
     (x : κ → α) {g : α → β} (hg : MeasurableEmbedding g) :
@@ -175,7 +192,7 @@ theorem etvDist_samplePopulation_dirac_comp_eq [Countable ι] (σ₁ σ₂ : Mea
 
 /-- Over a countable sample index and a value space with measurable singletons, an injective
 deterministic population has the same largest eventwise excess along any two selection laws as the
-canonical index population `id : κ → κ`. -/
+canonical index population $`id : \kappa \to \kappa`. -/
 theorem iSup_samplePopulation_dirac_sub_eq_id [Countable ι] [MeasurableSingletonClass α]
     (σ₁ σ₂ : Measure (ι → κ)) {x : κ → α} (hx : Function.Injective x) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -187,7 +204,7 @@ theorem iSup_samplePopulation_dirac_sub_eq_id [Countable ι] [MeasurableSingleto
 
 /-- Over a countable sample index and a value space with measurable singletons, an injective
 deterministic population has the same extended total variation distance along any two selection
-laws as the canonical index population `id : κ → κ`. -/
+laws as the canonical index population $`id : \kappa \to \kappa`. -/
 theorem etvDist_samplePopulation_dirac_eq_id [Countable ι] [MeasurableSingletonClass α]
     (σ₁ σ₂ : Measure (ι → κ)) {x : κ → α} (hx : Function.Injective x) :
     etvDist (samplePopulation σ₁ (Measure.dirac x)) (samplePopulation σ₂ (Measure.dirac x)) =
@@ -205,8 +222,8 @@ variable {ι κ α : Type*} [Fintype ι] [Fintype κ] [MeasurableSpace κ] [Meas
 
 /-- When the value space has measurable singletons, the largest excess between sampling a
 distinct-valued finite population without and with replacement equals the collision probability
-`1 - (n)_m / n^m`, without requiring measurability of `{f : ι → α | Function.Injective f}` in the
-product space `ι → α`. -/
+$`1 - (n)_m / n^m`, without requiring measurability of {lean}`{f : ι → α | Function.Injective f}` in
+the product space $`\iota \to \alpha`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_injective
     {x : κ → α} (hx : Function.Injective x) (e : ι ↪ κ) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -222,7 +239,8 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_eq_of_inje
 
 /-- When the value space has measurable singletons, the extended total variation distance between
 sampling a distinct-valued finite population without and with replacement is twice the collision
-probability, without requiring measurability of `{f : ι → α | Function.Injective f}` in `ι → α`. -/
+probability, without requiring measurability of {lean}`{f : ι → α | Function.Injective f}` in
+$`\iota \to \alpha`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective
     {x : κ → α} (hx : Function.Injective x) (e : ι ↪ κ) :
     etvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -237,7 +255,8 @@ theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injec
 
 /-- When the value space has measurable singletons, the real total variation distance between
 sampling a distinct-valued finite population without and with replacement is twice the collision
-probability, without requiring measurability of `{f : ι → α | Function.Injective f}` in `ι → α`. -/
+probability, without requiring measurability of {lean}`{f : ι → α | Function.Injective f}` in
+$`\iota \to \alpha`. -/
 theorem tvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_eq_of_injective
     {x : κ → α} (hx : Function.Injective x) (e : ι ↪ κ) :
     tvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))
@@ -253,10 +272,11 @@ section RepeatedValues
 
 variable {ι κ α : Type*} [MeasurableSpace κ] [MeasurableSingletonClass κ] [MeasurableSpace α]
 
-/-- If a deterministic population `x : κ → α` assigns the same value to indices `a` and `b`,
-sampling `x` along any selection law pushes forward the sampling law of the one-pair population
-`Function.update id b a` along `f ↦ x ∘ f`. No separation or singleton hypothesis on `α` and no
-s-finiteness hypothesis on `σ` are required. -/
+/-- If a deterministic population $`x : \kappa \to \alpha` assigns the same value to indices
+{lean}`a` and {lean}`b`, sampling {lean}`x` along any selection law pushes forward the sampling law
+of the one-pair population {lean}`Function.update id b a` along $`f \mapsto x \circ f`. No
+separation or singleton hypothesis on {lean}`α` and no s-finiteness hypothesis on {lean}`σ` are
+required. -/
 theorem samplePopulation_dirac_eq_map_update_id [Countable κ] [DecidableEq κ]
     (σ : Measure (ι → κ)) {x : κ → α} {a b : κ} (hxab : x a = x b) :
     samplePopulation σ (Measure.dirac x) =
@@ -264,9 +284,9 @@ theorem samplePopulation_dirac_eq_map_update_id [Countable κ] [DecidableEq κ]
   simpa only [Function.comp_update_id_eq_self_iff.2 hxab] using
     samplePopulation_dirac_comp σ (Function.update id b a) (measurable_of_countable x)
 
-/-- If `x a = x b`, the largest eventwise excess between `samplePopulation` of `Measure.dirac x`
-along any two selection laws is at most that of the one-pair population
-`Function.update id b a`. -/
+/-- If {lean}`x a = x b`, the largest eventwise excess between {name}`samplePopulation` of
+{lean}`Measure.dirac x` along any two selection laws is at most that of the one-pair population
+{lean}`Function.update id b a`. -/
 theorem iSup_samplePopulation_dirac_sub_le_update_id [Countable κ] [DecidableEq κ]
     (σ₁ σ₂ : Measure (ι → κ)) {x : κ → α} {a b : κ} (hxab : x a = x b) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -279,9 +299,9 @@ theorem iSup_samplePopulation_dirac_sub_le_update_id [Countable κ] [DecidableEq
     samplePopulation_dirac_eq_map_update_id σ₂ hxab]
   exact iSup_measure_map_sub_le _ _ (by fun_prop)
 
-/-- If `x a = x b`, the extended total variation distance between `samplePopulation` of
-`Measure.dirac x` along any two selection laws is at most that of the one-pair population
-`Function.update id b a`. -/
+/-- If {lean}`x a = x b`, the extended total variation distance between {name}`samplePopulation` of
+{lean}`Measure.dirac x` along any two selection laws is at most that of the one-pair population
+{lean}`Function.update id b a`. -/
 theorem etvDist_samplePopulation_dirac_le_update_id [Countable κ] [DecidableEq κ]
     (σ₁ σ₂ : Measure (ι → κ)) {x : κ → α} {a b : κ} (hxab : x a = x b) :
     etvDist (samplePopulation σ₁ (Measure.dirac x)) (samplePopulation σ₂ (Measure.dirac x)) ≤
@@ -292,8 +312,9 @@ theorem etvDist_samplePopulation_dirac_le_update_id [Countable κ] [DecidableEq 
     samplePopulation_dirac_eq_map_update_id σ₂ hxab]
   exact etvDist_map_le _ _ (by fun_prop)
 
-/-- If `x a = x b`, the largest eventwise excess of sampling `x` without replacement over sampling
-`x` with replacement is at most that of the one-pair population `Function.update id b a`. -/
+/-- If {lean}`x a = x b`, the largest eventwise excess of sampling {lean}`x` without replacement
+over sampling {lean}`x` with replacement is at most that of the one-pair population
+{lean}`Function.update id b a`. -/
 theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_id
     [Fintype ι] [Countable κ] [DecidableEq κ] {x : κ → α} {a b : κ} (hxab : x a = x b) :
     (⨆ (A : Set (ι → α)) (_ : MeasurableSet A),
@@ -305,9 +326,10 @@ theorem iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_
   simp only [sampleWithoutReplacement_def, sampleWithReplacement_def]
   exact iSup_samplePopulation_dirac_sub_le_update_id _ _ hxab
 
-/-- When an embedding `ι ↪ κ` exists and `x a = x b`, the largest eventwise excess of sampling `x`
-with replacement over sampling `x` without replacement is also at most the without-over-with excess
-of the one-pair population `Function.update id b a`. -/
+/-- When an embedding $`\iota \hookrightarrow \kappa` exists and {lean}`x a = x b`, the largest
+eventwise excess of sampling {lean}`x` with replacement over sampling {lean}`x` without replacement
+is also at most the without-over-with excess of the one-pair population
+{lean}`Function.update id b a`. -/
 theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_update_id
     [Fintype ι] [Finite κ] [DecidableEq κ] (e : ι ↪ κ) {x : κ → α} {a b : κ}
     (hxab : x a = x b) :
@@ -320,8 +342,8 @@ theorem iSup_sampleWithReplacement_sub_sampleWithoutReplacement_dirac_le_update_
   rw [iSup_sampleWithReplacement_sub_sampleWithoutReplacement_comm _ e]
   exact iSup_sampleWithoutReplacement_sub_sampleWithReplacement_dirac_le_update_id hxab
 
-/-- If `x a = x b`, the extended total variation distance between sampling `x` without and with
-replacement is at most that of the one-pair population `Function.update id b a`. -/
+/-- If {lean}`x a = x b`, the extended total variation distance between sampling {lean}`x` without
+and with replacement is at most that of the one-pair population {lean}`Function.update id b a`. -/
 theorem etvDist_sampleWithoutReplacement_sampleWithReplacement_dirac_le_update_id
     [Fintype ι] [Countable κ] [DecidableEq κ] {x : κ → α} {a b : κ} (hxab : x a = x b) :
     etvDist (sampleWithoutReplacement (ι := ι) (Measure.dirac x))

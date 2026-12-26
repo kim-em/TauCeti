@@ -15,6 +15,8 @@ import TauCeti.Probability.Moments.BoundedApproximation
 import TauCeti.Probability.RandomMatrix.Frobenius
 import Mathlib.MeasureTheory.Measure.Portmanteau
 
+set_option doc.verso true
+
 /-!
 # Bounded-entry reduction for sample covariance limits
 
@@ -29,9 +31,9 @@ regime to weak convergence in expectation for bounded entries.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2, Theorem 2.5.
-* Z. Bai and J. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*,
+* Z. Bai and J. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_,
   second edition, Springer, 2010, §3.3 and Appendix A.
 -/
 

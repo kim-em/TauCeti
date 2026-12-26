@@ -11,35 +11,47 @@ import TauCeti.Probability.HasLaw
 import TauCeti.Probability.Independence.Completion
 import TauCeti.Probability.Independence.Filtration
 import TauCeti.Probability.Process.Filtration.Natural
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Augmentation and right-continuity for filtered Poisson processes
 
-For any homogeneous Poisson process `N` of rate `α` relative to a filtration `ℱ`, the probability
-that `N` changes across `[s, u]` is `1 - exp (-α * (u - s)) ≤ α * (u - s)`. Along any sequence
-`u n ≥ s` with summable gaps `u n - s`, Borel–Cantelli shows that `N (u n) = N s` eventually almost
-surely, without any pathwise regularity assumption on the given version `N`.
+For any homogeneous Poisson process $`N` of rate $`\alpha` relative to a filtration $`\mathcal{F}`,
+the probability that $`N` changes across $`[s, u]` is
+$`1 - \exp (-\alpha \cdot (u - s)) \le \alpha \cdot (u - s)`. Along any sequence $`u n \ge s` with
+summable gaps $`u(n) - s`, Borel–Cantelli shows that $`N(u(n)) = N(s)` eventually almost surely,
+without any pathwise regularity assumption on the given version $`N`.
 
 Consequently:
-* `N` remains a filtered Poisson process on `ℱ.rightCont`, on `ℱ.nullAugment P` (under
-  `P.completion`), and hence on `(Filtration.ambientNullAugmentation P ℱ).rightCont` and
-  `(ℱ.nullAugment P).rightCont`, with no path-continuity hypothesis;
-* for any filtration `ℱ`, the entire future increment process `(N (s + v) - N s)_v` is independent
-  of `ℱ.rightCont s` (`indep_comap_shift_rightCont`);
-* both `Filtration.ambientNullAugmentation P (Filtration.natural N hmeas)` and
-  `(Filtration.natural N hmeas).nullAugment P` are already right-continuous.
+* $`N` remains a filtered Poisson process on the right-continuous regularization of $`\mathcal{F}`,
+  on its null augmentation {name}`MeasureTheory.Filtration.nullAugment` under $`P` (under
+  {name}`MeasureTheory.Measure.completion` of $`P`), and hence on the right-continuous
+  regularization of the ambient null augmentation of $`\mathcal{F}` under $`P` and the
+  right-continuous regularization of the null augmentation of $`\mathcal{F}` under $`P`, with no
+  path-continuity hypothesis;
+* for any filtration $`\mathcal{F}`, the entire future increment process $`(N (s + v) - N s)_v` is
+  independent of {name}`MeasureTheory.Filtration.rightCont` of $`\mathcal{F}` at time $`s`
+  ({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.indep_comap_shift_rightCont)}`indep_comap_shift_rightCont`);
+* both the ambient null augmentation under $`P` of the natural filtration of $`N` (with
+  measurability hypothesis $`hmeas`) and the null augmentation under $`P` of the natural filtration
+  of $`N` (with measurability hypothesis $`hmeas`) are already right-continuous.
 
-See also the analogous Brownian results in `TauCeti.Probability.BrownianMotion.UsualFiltration`
-(`TauCeti.Probability.IsFilteredPreBrownianReal.rightCont`, `nullAugment`) and
-`TauCeti.Probability.BrownianMotion.RightContinuity`
-(`ProbabilityTheory.IsBrownianReal.indep_shift_rightCont_natural`,
-`rightCont_natural_le_nullAugment`, `isRightContinuous_nullAugment_natural`).
+See also the analogous Brownian results in
+{module -checked}`TauCeti.Probability.BrownianMotion.UsualFiltration`
+({name (scope := "TauCeti.Probability.BrownianMotion.UsualFiltration")}`TauCeti.Probability.IsFilteredPreBrownianReal.rightCont`,
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.nullAugment)}`nullAugment`) and
+{module -checked}`TauCeti.Probability.BrownianMotion.RightContinuity`
+({name (scope := "TauCeti.Probability.BrownianMotion.RightContinuity")}`ProbabilityTheory.IsBrownianReal.indep_shift_rightCont_natural`,
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.rightCont_natural_le_nullAugment)}`rightCont_natural_le_nullAugment`,
+{forward (full := TauCeti.Probability.IsFilteredPoissonProcess.isRightContinuous_nullAugment_natural)}`isRightContinuous_nullAugment_natural`).
 
 ## References
 
-* P. E. Protter, *Stochastic Integration and Differential Equations*, second edition, Springer,
+* P. E. Protter, _Stochastic Integration and Differential Equations_, second edition, Springer,
   2005, Chapter I, §3, and §4, Theorem 31.
-* I. Karatzas, S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition, Springer,
+* I. Karatzas, S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition, Springer,
   1991, §2.7.A.
 -/
 
@@ -53,8 +65,8 @@ namespace TauCeti.Probability.IsFilteredPoissonProcess
 variable {Ω : Type*} {mΩ : MeasurableSpace Ω} {ℱ : Filtration ℝ≥0 mΩ}
   {α : ℝ≥0} {N : ℝ≥0 → Ω → ℝ} {P : Measure Ω}
 
-/-- Along any sequence of times `u n ≥ s` with summable gaps `u n - s`, a filtered Poisson process
-eventually equals `N s` almost surely. No path regularity is assumed. -/
+/-- Along any sequence of times $`u n \ge s` with summable gaps $`u(n) - s`, a filtered Poisson
+process eventually equals {lean}`N s` almost surely. No path regularity is assumed. -/
 theorem ae_eventually_eval_eq_of_tsum_sub_ne_top (h : IsFilteredPoissonProcess ℱ α N P)
     {s : ℝ≥0} {u : ℕ → ℝ≥0} (hsu : ∀ n, s ≤ u n)
     (hsum : (∑' n, ((u n - s : ℝ≥0) : ℝ≥0∞)) ≠ ∞) :
@@ -68,8 +80,8 @@ theorem ae_eventually_eval_eq_of_tsum_sub_ne_top (h : IsFilteredPoissonProcess �
   filter_upwards [MeasureTheory.ae_eventually_notMem hfin] with ω hω
   exact hω.mono fun _ hn ↦ not_ne_iff.mp hn
 
-/-- Along any sequence of times `u n ≥ s` with geometric gaps `u n - s ≤ 2⁻ⁿ`, a filtered Poisson
-process eventually equals `N s` almost surely. -/
+/-- Along any sequence of times $`u n \ge s` with geometric gaps $`u n - s \le 2^{-n}`, a filtered
+Poisson process eventually equals {lean}`N s` almost surely. -/
 theorem ae_eventually_eval_eq_of_sub_le_two_inv_pow (h : IsFilteredPoissonProcess ℱ α N P)
     {s : ℝ≥0} {u : ℕ → ℝ≥0} (hsu : ∀ n, s ≤ u n)
     (hle : ∀ n, u n - s ≤ (2⁻¹ : ℝ≥0) ^ n) :
@@ -80,7 +92,7 @@ theorem ae_eventually_eval_eq_of_sub_le_two_inv_pow (h : IsFilteredPoissonProces
   refine tsum_le_tsum fun n ↦ (ENNReal.coe_le_coe.mpr (hle n)).trans_eq ?_
   rw [ENNReal.coe_pow, ENNReal.coe_inv two_ne_zero, ENNReal.coe_ofNat]
 
-/-- At every fixed time `s`, `N (s + 2⁻ⁿ)` eventually equals `N s` almost surely. -/
+/-- At every fixed time {lean}`s`, $`N (s + 2^{-n})` eventually equals {lean}`N s` almost surely. -/
 theorem ae_eventually_eval_add_two_inv_pow_eq (h : IsFilteredPoissonProcess ℱ α N P) (s : ℝ≥0) :
     ∀ᵐ ω ∂P, ∀ᶠ n in atTop, N (s + (2⁻¹ : ℝ≥0) ^ n) ω = N s ω :=
   h.ae_eventually_eval_eq_of_sub_le_two_inv_pow (fun _ ↦ le_self_add)
@@ -118,8 +130,8 @@ theorem nullAugment (h : IsFilteredPoissonProcess ℱ α N P) :
   hasLaw_sub _ _ hst := (h.hasLaw_sub hst).completion
   indep_sub _ _ hst := (h.indep_sub hst).nullAugment_right
 
-/-- The entire future increment process `(N (s + v) - N s)_v` of a filtered Poisson process is
-independent of the right-continuous past `ℱ.rightCont s`. -/
+/-- The entire future increment process $`(N (s + v) - N s)_v` of a filtered Poisson process is
+independent of the right-continuous past {lean}`ℱ.rightCont s`. -/
 theorem indep_comap_shift_rightCont (h : IsFilteredPoissonProcess ℱ α N P) (s : ℝ≥0) :
     Indep (.comap (fun ω v ↦ N (s + v) ω - N s ω) inferInstance) (ℱ.rightCont s) P :=
   h.rightCont.indep_comap_shift s

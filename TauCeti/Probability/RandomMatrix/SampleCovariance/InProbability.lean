@@ -13,6 +13,8 @@ import Mathlib.Probability.IdentDistribIndep
 import TauCeti.Analysis.Matrix.SampleCovariance.Measurable
 import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Separable
 
+set_option doc.verso true
+
 /-!
 # The Marchenko–Pastur law in probability
 
@@ -30,11 +32,11 @@ open scoped NNReal Topology
 
 namespace TauCeti.Probability
 
-/-- **Marchenko–Pastur law in probability.** Let `X n` be a `p n × n` matrix with independent
-real or complex entries of common law `ν`, centred and with unit second absolute moment. If
-`p n / n → y > 0`, the probability that the empirical spectral measure of `X n * (X n)ᴴ / n`
-lies outside any weak neighborhood of `MP_y` tends to zero. The underlying sample spaces and
-probability measures may vary with `n`. -/
+/-- *Marchenko–Pastur law in probability.* Let $`X(n)` be a $`p n \times n` matrix with independent
+real or complex entries of common law {lean}`ν`, centred and with unit second absolute moment. If
+$`p n / n \to y > 0`, the probability that the empirical spectral measure of
+$`X(n) \, X(n)^{\mathsf{H}} / n` lies outside any weak neighborhood of $`\operatorname{MP}_y` tends
+to zero. The underlying sample spaces and probability measures may vary with $`n`. -/
 theorem marchenkoPastur_in_probability {𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
     {Ω : ℕ → Type*} [∀ n, MeasurableSpace (Ω n)] {P : ∀ n, Measure (Ω n)}
     {p : ℕ → ℕ} [∀ n, NeZero (p n)] {X : (n : ℕ) → Ω n → Matrix (Fin (p n)) (Fin n) 𝕜}

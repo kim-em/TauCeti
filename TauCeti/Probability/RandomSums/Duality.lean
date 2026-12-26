@@ -11,6 +11,8 @@ import TauCeti.Probability.Independence.Integration
 import TauCeti.MeasureTheory.Function.Holder
 import Mathlib.MeasureTheory.Integral.Pi
 
+set_option doc.verso true
+
 /-!
 # Pairing finite random sums
 
@@ -25,7 +27,7 @@ norm attainment by the dual functionals.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §7.1, p. 56, dual cotype inequality.
 -/
 

@@ -8,6 +8,8 @@ module
 public import TauCeti.Probability.PointProcess.Marking.Tuple
 import TauCeti.Probability.RandomMeasure.Determination
 
+set_option doc.verso true
+
 /-!
 # Enumeration independence of independent marking
 
@@ -16,14 +18,15 @@ counting measure. Conversely, its ground projection recovers that measure, so eq
 marked laws is equivalent to equality of the original measures. This makes the tuple
 construction usable without retaining an arbitrary labeling of the occurrences.
 
-Using Laplace-functional determinacy on `Kernel.optionalTupleMarking`, both optional and total
-occurrence enumerations enjoy enumeration independence on any measurable ground space, with no
-measurable-singleton, standard Borel, nonemptiness, simplicity, or local-finiteness hypothesis,
-and with gaps (`none`) and infinite multiplicities allowed.
+Using Laplace-functional determinacy on
+{name (full := ProbabilityTheory.Kernel.optionalTupleMarking)}`Kernel.optionalTupleMarking`, both
+optional and total occurrence enumerations enjoy enumeration independence on any measurable ground
+space, with no measurable-singleton, standard Borel, nonemptiness, simplicity, or local-finiteness
+hypothesis, and with gaps ({name}`none`) and infinite multiplicities allowed.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapter 5 (independent marking).
 -/
 
@@ -38,8 +41,8 @@ variable {X E : Type*} [MeasurableSpace X] [MeasurableSpace E]
   (κ : Kernel X E) [IsMarkovKernel κ]
 
 /-- Independently marking two optional occurrence enumerations of the same measure gives the same
-marked law, even across different countable index types and different arrangements of `none` gaps.
-No assumption on the ground measurable space is required. -/
+marked law, even across different countable index types and different arrangements of {name}`none`
+gaps. No assumption on the ground measurable space is required. -/
 theorem optionalTupleMarking_eq_of_sum_elim_dirac_eq {ι ι' : Type*} [Countable ι] [Countable ι']
     {x : ι → Option X} {y : ι' → Option X}
     (h : (Measure.sum fun i => (x i).elim 0 Measure.dirac) =

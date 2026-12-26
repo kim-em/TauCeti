@@ -11,26 +11,30 @@ public import TauCeti.Probability.RandomSums.Norm
 import TauCeti.MeasureTheory.Function.L2Space
 import TauCeti.MeasureTheory.Function.Lp.Norm
 import TauCeti.MeasureTheory.Integral.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Second moments of random sums by orthogonality
 
-Independent coefficients with a common centered law `ν` of finite second moment are orthogonal
-in `L²` (`TauCeti.integral_comp_eval_mul_comp_eval`). Consequently a random sum in an inner
-product space has second moment `‖ξ‖₂² ∑ᵢ ‖xᵢ‖²`, where `‖ξ‖₂ = eLpNorm id 2 ν` is the `L²` norm
-(root mean square) of the law, the square root of its second moment `∫ ‖z‖² ∂ν`:
-`MeasureTheory.Measure.lawNorm_two_eq` states this as the identity
-`lawNorm ν 2 x = ‖ξ‖₂ ‖x‖_ℓ²` of the random norm, and `MeasureTheory.integral_norm_sum_smul_sq`
-gives the underlying integral identity. A repeated vector spans a single line, so the
-same identity holds for repeated vectors in every normed space
-(`MeasureTheory.Measure.lawNorm_two_const`).
+Independent coefficients with a common centered law $`\nu` of finite second moment are orthogonal in
+$`L^2` ({name}`TauCeti.integral_comp_eval_mul_comp_eval`). Consequently a random sum in an inner
+product space has second moment $`\|\xi\|_2^2 \sum_i \|x_i\|^2`, where
+$`\|\xi\|_2 = \operatorname{eLpNorm}(\operatorname{id}, 2, \nu)` is the $`L^2` norm (root mean
+square) of the law, the square root of its second moment $`\int \|z\|^2 \, d\nu`:
+{forward}`MeasureTheory.Measure.lawNorm_two_eq` states this as the identity
+$`\operatorname{lawNorm}(\nu, 2, x) = \|\xi\|_2 \|x\|_{\ell^2}` of the random norm, and
+{forward}`MeasureTheory.integral_norm_sum_smul_sq` gives the underlying integral identity. A
+repeated vector spans a single line, so the same identity holds for repeated vectors in every normed
+space ({forward}`MeasureTheory.Measure.lawNorm_two_const`).
 
-The coefficient field is `ℝ` or `ℂ`, the law is any centered probability measure with finite
-second moment, and no completeness of the target is required.
+The coefficient field is $`\mathbb{R}` or $`\mathbb{C}`, the law is any centered probability measure
+with finite second moment, and no completeness of the target is required.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, §6.2, pp. 21–22, and §7.1, pp. 54–55.
 -/
 
@@ -44,7 +48,7 @@ namespace MeasureTheory
 variable {𝕜 : Type*} [RCLike 𝕜]
   {ι : Type*} [Fintype ι] {ν : Measure 𝕜} [IsProbabilityMeasure ν]
 
-/-- **Orthogonality of random sums.** For independent coefficients of a centered law with finite
+/-- *Orthogonality of random sums.* For independent coefficients of a centered law with finite
 second moment, the second moment of a random sum in an inner product space is the second moment
 of the law times the sum of the squared norms of the vectors. -/
 theorem integral_norm_sum_smul_sq {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
@@ -77,9 +81,9 @@ namespace Measure
 
 variable {H : Type*} [NormedAddCommGroup H] [InnerProductSpace 𝕜 H]
 
-/-- **Orthogonality of random sums**, in random-norm form. For a centered coefficient law with
+/-- *Orthogonality of random sums*, in random-norm form. For a centered coefficient law with
 finite second moment, the random norm at moment two of a tuple in an inner product space is the
-`L²` norm `eLpNorm id 2 ν` of the law times the Euclidean norm of the tuple. -/
+$`L^2` norm {lean}`eLpNorm id 2 ν` of the law times the Euclidean norm of the tuple. -/
 theorem lawNorm_two_eq (hν : MemLp id 2 ν) (h0 : ∫ z, z ∂ν = 0) (x : ι → H) :
     lawNorm ν 2 x = eLpNorm id 2 ν * ENNReal.ofReal ‖WithLp.toLp 2 x‖ := by
   rw [lawNorm_def, (hν.sum_smul_pi x).eLpNorm_two_eq_ofReal_sqrt_integral,
@@ -87,8 +91,8 @@ theorem lawNorm_two_eq (hν : MemLp id 2 ν) (h0 : ∫ z, z ∂ν = 0) (x : ι �
     Real.sqrt_mul (integral_nonneg fun _ ↦ sq_nonneg _), ENNReal.ofReal_mul (Real.sqrt_nonneg _)]
   simp only [id_eq]
 
-/-- A repeated vector in any normed space has random norm at moment two equal to the `L²` norm
-`eLpNorm id 2 ν` of the law times the Euclidean norm of the repeated tuple. -/
+/-- A repeated vector in any normed space has random norm at moment two equal to the $`L^2` norm
+{lean}`eLpNorm id 2 ν` of the law times the Euclidean norm of the repeated tuple. -/
 theorem lawNorm_two_const {E : Type*} [NormedAddCommGroup E] [NormedSpace 𝕜 E]
     (hν : MemLp id 2 ν) (h0 : ∫ z, z ∂ν = 0) (x : E) :
     lawNorm ν 2 (fun _ : ι ↦ x) =

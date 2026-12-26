@@ -10,32 +10,36 @@ public import TauCeti.Probability.Process.SkorokhodSpace.Basic
 public import Mathlib.Basic.NNReal.Basic
 import TauCeti.Topology.Instances.NNReal.UniformGrid
 import Mathlib.Order.Interval.Finset.Fin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Càdlàg step paths with finitely many jumps
 
-`TauCeti.Cadlag.finStepPath r a` is the càdlàg path `ℝ≥0 → E` with values `a 0, …, a v` and jump
-times `r 0, …, r (v - 1)`: at time `t` it takes the value `a k`, where `k` is the number of jump
-times at most `t`. The jump times need not be ordered or distinct, so the path is càdlàg for all
-`r` and `a`. We compute its value between consecutive jump times
-(`TauCeti.Cadlag.finStepPath_eq_castSucc`), after all of them
-(`TauCeti.Cadlag.finStepPath_eq_last`), and on intervals containing no jump time
-(`TauCeti.Cadlag.finStepPath_eq_of_forall_notMem_uIcc`).
+{forward}`TauCeti.Cadlag.finStepPath` of $`r` and $`a` is the càdlàg path $`\mathbb{R}\ge0 \to E`
+with values $`a 0, \ldots, a v` and jump times $`r 0, \ldots, r (v - 1)`: at time $`t` it takes the
+value $`a(k)`, where $`k` is the number of jump times at most $`t`. The jump times need not be
+ordered or distinct, so the path is càdlàg for all $`r` and $`a`. We compute its value between
+consecutive jump times ({forward}`TauCeti.Cadlag.finStepPath_eq_castSucc`), after all of them
+({forward}`TauCeti.Cadlag.finStepPath_eq_last`), and on intervals containing no jump time
+({forward}`TauCeti.Cadlag.finStepPath_eq_of_forall_notMem_uIcc`).
 
-`TauCeti.Cadlag.gridStepPath m x` samples `x` on the grid of mesh `1 / (m + 1)`, truncated
-after `(m + 1)²` intervals, using `TauCeti.Cadlag.gridTimes m` as its jump times. The composite
-formula `TauCeti.Cadlag.gridStepPath_eq_comp` separates the step-path construction from the finite
-family of evaluations. The order characterization `TauCeti.Cadlag.gridTimes_le_iff` locates
+{forward}`TauCeti.Cadlag.gridStepPath` of $`m` and $`x` samples $`x` on the grid of mesh
+$`1 / (m + 1)`, truncated after $`(m + 1)^2` intervals, using
+{forward_lean}`TauCeti.Cadlag.gridTimes m` as its jump times. The composite formula
+{forward}`TauCeti.Cadlag.gridStepPath_eq_comp` separates the step-path construction from the finite
+family of evaluations. The order characterization {forward}`TauCeti.Cadlag.gridTimes_le_iff` locates
 a jump relative to a time. The characteristic value formulas of
-`TauCeti.Cadlag.gridStepPath` are
-`TauCeti.Cadlag.gridStepPath_apply_of_lt` below the horizon and
-`TauCeti.Cadlag.gridStepPath_apply` at every time.
+{forward}`TauCeti.Cadlag.gridStepPath` are {forward}`TauCeti.Cadlag.gridStepPath_apply_of_lt` below
+the horizon and {forward}`TauCeti.Cadlag.gridStepPath_apply` at every time.
 
 ## References
 
-* `TauCeti.Cadlag.gridStepPath` is Ethier–Kurtz's step path `η_m` on the grid `i / m`, with
-  `m + 1` in place of `m`; see S. N. Ethier and T. G. Kurtz, *Markov Processes: Characterization
-  and Convergence*, Wiley, 1986, Chapter 3, (7.4) and the paragraph before (7.6), p. 128.
+* {forward}`TauCeti.Cadlag.gridStepPath` is Ethier–Kurtz's step path $`\eta_m` on the grid $`i / m`,
+  with $`m + 1` in place of $`m`; see S. N. Ethier and T. G. Kurtz, *Markov Processes:
+  Characterization and Convergence*, Wiley, 1986, Chapter 3, (7.4) and the paragraph before (7.6),
+  p. 128.
 -/
 
 public section
@@ -53,8 +57,9 @@ section StepPath
 
 variable {v : ℕ} {r : Fin v → ℝ≥0} {a : Fin (v + 1) → E}
 
-/-- The step function with values `a 0, …, a v` and jump times `r 0, …, r (v - 1)`: at time `t`
-it takes the value `a k`, where `k` is the number of jump times at most `t`. -/
+/-- The step function with values $`a 0, \ldots, a v` and jump times $`r 0, \ldots, r (v - 1)`: at
+time {lean}`t` it takes the value $`a(k)`, where $`k` is the number of jump times at most {lean}`t`.
+-/
 private noncomputable def stepFun (r : Fin v → ℝ≥0) (a : Fin (v + 1) → E) (t : ℝ≥0) : E :=
   a ⟨(Finset.univ.filter fun j ↦ r j ≤ t).card,
     Nat.lt_succ_of_le ((Finset.card_filter_le _ _).trans_eq (Finset.card_fin v))⟩
@@ -97,16 +102,16 @@ private theorem isCadlag_stepFun [TopologicalSpace E] (r : Fin v → ℝ≥0) (a
 
 variable [TopologicalSpace E]
 
-/-- The càdlàg step path with values `a 0, …, a v` and jump times `r 0, …, r (v - 1)`: at time `t`
-it takes the value `a k`, where `k` is the number of jump times at most `t`. The jump times need
-not be ordered or distinct; when they increase, the path is `a 0` before `r 0`, `a i` on
-`[r (i - 1), r i)` and `a v` from `r (v - 1)` on. This path is càdlàg for all `r` and `a`, so no
-junk value is needed. -/
+/-- The càdlàg step path with values $`a 0, \ldots, a v` and jump times $`r 0, \ldots, r (v - 1)`:
+at time $`t` it takes the value $`a(k)`, where $`k` is the number of jump times at most $`t`. The
+jump times need not be ordered or distinct; when they increase, the path is {lean}`a 0` before
+$`r(0)`, $`a(i)` on $`[r(i - 1), r(i))` and $`a(v)` from $`r(v - 1)` on. This path is càdlàg for all
+{lean}`r` and {lean}`a`, so no junk value is needed. -/
 noncomputable def finStepPath (r : Fin v → ℝ≥0) (a : Fin (v + 1) → E) : Cadlag E :=
   ⟨stepFun r a, isCadlag_stepFun r a⟩
 
-/-- At time `t`, `finStepPath r a` takes the value `a k`, where `k` is the number of jump times at
-most `t`. -/
+/-- At time {lean}`t`, {lean}`finStepPath r a` takes the value $`a(k)`, where $`k` is the number of
+jump times at most {lean}`t`. -/
 @[simp] theorem finStepPath_apply (r : Fin v → ℝ≥0) (a : Fin (v + 1) → E) (t : ℝ≥0) :
     finStepPath r a t = a ⟨(Finset.univ.filter fun j ↦ r j ≤ t).card,
       Nat.lt_succ_of_le ((Finset.card_filter_le _ _).trans_eq (Finset.card_fin v))⟩ :=
@@ -117,7 +122,7 @@ theorem finStepPath_congr {t t' : ℝ≥0} (h : ∀ j, r j ≤ t ↔ r j ≤ t')
     finStepPath r a t = finStepPath r a t' :=
   stepFun_congr h
 
-/-- Between the jump times `r (i - 1)` and `r i`, the step path takes the value `a i`. -/
+/-- Between the jump times $`r(i - 1)` and {lean}`r i`, the step path takes the value $`a(i)`. -/
 theorem finStepPath_eq_castSucc {t : ℝ≥0} {i : Fin v} (h₁ : ∀ j < i, r j ≤ t)
     (h₂ : ∀ j, i ≤ j → t < r j) : finStepPath r a t = a i.castSucc := by
   have hfilter : (Finset.univ.filter fun j ↦ r j ≤ t) = Finset.Iio i := by
@@ -129,7 +134,7 @@ theorem finStepPath_eq_castSucc {t : ℝ≥0} {i : Fin v} (h₁ : ∀ j < i, r j
   ext
   simp [hfilter]
 
-/-- After all the jump times, the step path takes the value `a v`. -/
+/-- After all the jump times, the step path takes the value $`a(v)`. -/
 theorem finStepPath_eq_last {t : ℝ≥0} (h : ∀ j, r j ≤ t) : finStepPath r a t = a (Fin.last v) := by
   rw [finStepPath_apply]
   congr 1
@@ -151,24 +156,24 @@ section GridStepPath
 
 variable [TopologicalSpace E]
 
-/-- The jump times of the grid of mesh `1 / (m + 1)`, truncated after `(m + 1)²` intervals. -/
+/-- The jump times of the grid of mesh $`1 / (m + 1)`, truncated after $`(m + 1)^2` intervals. -/
 noncomputable def gridTimes (m : ℕ) : Fin ((m + 1) ^ 2) → ℝ≥0 :=
   fun j ↦ ((j.val + 1 : ℕ) : ℝ≥0) / ((m + 1 : ℕ) : ℝ≥0)
 
-/-- The `j`-th grid jump time is `(j + 1) / (m + 1)`. -/
+/-- The {lean}`j`-th grid jump time is $`(j + 1) / (m + 1)`. -/
 @[simp] theorem gridTimes_apply (m : ℕ) (j : Fin ((m + 1) ^ 2)) :
     gridTimes m j = ((j.val + 1 : ℕ) : ℝ≥0) / ((m + 1 : ℕ) : ℝ≥0) :=
   (rfl)
 
-/-- The step path with value `x (i / (m + 1))` on `[i / (m + 1), (i + 1) / (m + 1))`
-for `i < (m + 1)²`, and `x (m + 1)` from time `m + 1` on; indexing by `m + 1` avoids a
+/-- The step path with value $`x(i / (m + 1))` on $`[i / (m + 1), (i + 1) / (m + 1))`
+for $`i < (m + 1)^2`, and {lean}`x (m + 1)` from time $`m + 1` on; indexing by $`m + 1` avoids a
 zero mesh. -/
 noncomputable def gridStepPath (m : ℕ) (x : Cadlag E) : Cadlag E :=
   finStepPath (gridTimes m)
     (fun i : Fin ((m + 1) ^ 2 + 1) ↦ x ((i.val : ℕ) / ((m + 1 : ℕ) : ℝ≥0)))
 
-/-- `gridStepPath` is the finite step path with jumps and values on the grid of mesh
-`1 / (m + 1)`. -/
+/-- {name}`gridStepPath` is the finite step path with jumps and values on the grid of mesh
+$`1 / (m + 1)`. -/
 theorem gridStepPath_def (m : ℕ) (x : Cadlag E) :
     gridStepPath m x =
       finStepPath (gridTimes m)
@@ -182,8 +187,8 @@ theorem gridStepPath_eq_comp (m : ℕ) :
         (fun x (i : Fin ((m + 1) ^ 2 + 1)) ↦ x ((i.val : ℕ) / ((m + 1 : ℕ) : ℝ≥0))) := by
   rfl
 
-/-- The `j`-th grid jump time is at most `t` exactly when `j` is below the floor-grid index
-`⌊(m + 1) t⌋₊`. -/
+/-- The {lean}`j`-th grid jump time is at most {lean}`t` exactly when {lean}`j` is below the
+floor-grid index $`\lfloor(m + 1) t\rfloor_+`. -/
 theorem gridTimes_le_iff (m : ℕ) (j : Fin ((m + 1) ^ 2)) (t : ℝ≥0) :
     gridTimes m j ≤ t ↔ j.val < ⌊((m + 1 : ℕ) : ℝ≥0) * t⌋₊ := by
   rw [gridTimes_apply, div_le_iff₀' (by positivity), Nat.lt_iff_add_one_le,
@@ -204,7 +209,7 @@ theorem gridStepPath_apply_of_lt (m : ℕ) (x : Cadlag E) {t : ℝ≥0}
     exact not_le.1 fun h ↦ (not_lt_of_ge hj) ((gridTimes_le_iff m j t).1 h)
 
 /-- At every time, a grid path reads the value at its floor grid point, truncated to the
-last sample after the horizon `(m + 1)`. -/
+last sample after the horizon $`(m + 1)`. -/
 @[simp] theorem gridStepPath_apply (m : ℕ) (x : Cadlag E) (t : ℝ≥0) :
     gridStepPath m x t = x ((min ⌊((m + 1 : ℕ) : ℝ≥0) * t⌋₊ ((m + 1) ^ 2) : ℕ) /
       ((m + 1 : ℕ) : ℝ≥0)) := by

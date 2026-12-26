@@ -7,12 +7,15 @@ module
 
 public import TauCeti.Probability.PointProcess.Marking.Optional
 
+set_option doc.verso true
+
 /-!
 # Independent marking of countable occurrence tuples
 
-`Kernel.tupleMarking κ ι` attaches mutually independent marks with laws `κ (x i)`
-to the occurrences of a countable tuple `x : ι → X`, retaining multiplicities.
-Its values are probability laws on measures on `X × E`. No local finiteness or
+{forward}`ProbabilityTheory.Kernel.tupleMarking`, applied to a mark kernel $`\kappa` and an
+index type $`\iota`, attaches mutually independent marks with laws $`\kappa(x(i))`
+to the occurrences of a countable tuple $`x : \iota \to X`, retaining multiplicities.
+Its values are probability laws on measures on $`X \times E`. No local finiteness or
 simplicity is imposed on the tuple, and finite and empty index types are allowed.
 
 The marked law projects to the point mass at the original counting measure, has
@@ -25,11 +28,12 @@ occurrence enumeration. This file does not choose an enumeration of a measure.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press, 2018, Chapter 5 (independent marking).
 
-The construction specializes `Kernel.optionalTupleMarking` to tuples with every
-entry present, reusing its countable marking identities.
+The construction specializes
+{name (full := ProbabilityTheory.Kernel.optionalTupleMarking)}`Kernel.optionalTupleMarking` to
+tuples with every entry present, reusing its countable marking identities.
 -/
 
 public section

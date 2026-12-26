@@ -6,15 +6,18 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.Probability.Renewal.Excess.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restarting a renewal path at an observation time
 
-At time `t`, the first waiting time of the future counting process is the excess at `t`,
-not the entire increment straddling `t`. Subsequent waiting times are the unused original
-increments. `renewalRestart` forms this sequence. On a nonexplosive path its positive-index
-arrivals are exactly the original arrivals strictly after `t`, translated by `-t`.
-Consequently its count at `s` is `N (t + s) - N t`.
+At time $`t`, the first waiting time of the future counting process is the excess at $`t`, not the
+entire increment straddling $`t`. Subsequent waiting times are the unused original increments.
+{forward (full := TauCeti.Probability.renewalRestart)}`renewalRestart` forms this sequence. On a
+nonexplosive path its positive-index arrivals are exactly the original arrivals strictly after $`t`,
+translated by $`-t`. Consequently its count at $`s` is $`N(t + s) - N(t)`.
 
 These are pathwise identities: no independence or distributional assumption is needed.
 They retain zero increments and arrivals exactly at the observation time. In particular,
@@ -25,7 +28,7 @@ pathwise inversion from the probabilistic memorylessness argument for exponentia
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*, vol. II,
+* William Feller, _An Introduction to Probability Theory and Its Applications_, vol. II,
   second edition, Wiley, 1971, Chapter XI, §1.
 -/
 
@@ -40,9 +43,9 @@ namespace TauCeti.Probability
 
 variable {Ω : Type*} (T : ℕ → Ω → ℝ≥0)
 
-/-- The waiting times after observation at `t`: first the residual waiting time, then the
+/-- The waiting times after observation at {lean}`t`: first the residual waiting time, then the
 increments strictly after the straddling increment. On explosive paths the count uses its
-exceptional value zero, just as in `renewalExcess`. -/
+exceptional value zero, just as in {name}`renewalExcess`. -/
 def renewalRestart (t : ℝ≥0) : ℕ → Ω → ℝ≥0
   | 0 => renewalExcess T t
   | n + 1 => fun ω ↦ T (renewalCountNat T t ω + n + 1) ω
@@ -89,8 +92,8 @@ lemma tendsto_arrival_renewalRestart {ω : Ω}
       Nat.add_assoc] using hn
   exact le_of_add_le_add_left hle
 
-/-- Restarting at `t` removes precisely the arrivals counted at `t`. The count on the
-right includes arrivals at `t + s` and excludes all arrivals at `t`, with multiplicity. -/
+/-- Restarting at {lean}`t` removes precisely the arrivals counted at {lean}`t`. The count on the
+right includes arrivals at $`t + s` and excludes all arrivals at {lean}`t`, with multiplicity. -/
 theorem renewalCountNat_renewalRestart {ω : Ω}
     (hω : Tendsto (fun n ↦ arrival T n ω) atTop atTop) (t s : ℝ≥0) :
     renewalCountNat (renewalRestart T t) s ω =

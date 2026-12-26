@@ -8,39 +8,43 @@ module
 public import Mathlib.MeasureTheory.Group.Action
 public import TauCeti.MeasureTheory.Measure.PointMeasure.Translate
 import TauCeti.Probability.RandomMeasure.CountLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary point processes
 
-A point process `N : Ω → PointMeasure G` on a topological additive group `G`, defined on a
-probability space `(Ω, P)`, is *stationary* if its law `P.map N` is invariant under every
-translation `ξ ↦ x +ᵥ ξ`, where `(x +ᵥ ξ)(B) = ξ(B + x)`. Equivalently, `x +ᵥ N` has the law of
-`N` for every `x`.
+A point process $`N : \Omega \to \operatorname{PointMeasure}(G)` on a topological additive group
+$`G`, defined on a probability space $`(\Omega, P)`, is _stationary_ if its law
+{name}`MeasureTheory.Measure.map` $`P` $`N` (the pushforward of $`P` along $`N`) is invariant under
+every translation $`\xi \mapsto x +_v \xi`, where $`(x +_v \xi)(B) = \xi(B + x)`. Equivalently,
+$`x +_v N` has the law of $`N` for every $`x`.
 
-Since the joint count laws on finite families of relatively compact windows determine the law of
-a point process, stationarity can be tested on them: `N` is stationary exactly when, for every
-finite family of measurable windows `A₁, …, Aₙ` with compact closures and every `x`, the counts
-`(N(A₁ + x), …, N(Aₙ + x))` have the same joint law as `(N(A₁), …, N(Aₙ))`. The test needs
-neither disjoint windows nor a probability measure: an almost everywhere measurable process on a
-finite measure space and a σ-compact group suffice. Invariance of the law of the total count
-alone is not enough: the one-point process at a uniform point of `[0, 1]` has total count `1`
-under every translation, but its count on `[0, 1]` is `1` and on `[5, 6]` it is `0`.
+Since the joint count laws on finite families of relatively compact windows determine the law of a
+point process, stationarity can be tested on them: $`N` is stationary exactly when, for every finite
+family of measurable windows $`A_1, \ldots, A_n` with compact closures and every $`x`, the counts
+$`(N(A_1 + x), \ldots, N(A_n + x))` have the same joint law as $`(N(A_1), \ldots, N(A_n))`. The test
+needs neither disjoint windows nor a probability measure: an almost everywhere measurable process on
+a finite measure space and a σ-compact group suffice. Invariance of the law of the total count alone
+is not enough: the one-point process at a uniform point of $`[0, 1]` has total count $`1` under
+every translation, but its count on $`[0, 1]` is $`1` and on $`[5, 6]` it is $`0`.
 
 ## Main definitions
 
-* `TauCeti.Probability.IsStationary P N`: the law of `N` under `P` is invariant under all
-  translations.
+* {forward}`TauCeti.Probability.IsStationary` $`P` $`N`: the law of $`N` under $`P` is invariant
+  under all translations.
 
 ## Main results
 
-* `TauCeti.Probability.isStationary_iff_map_vadd`: `N` is stationary iff `x +ᵥ N` has the law of
-  `N` for every `x`.
-* `TauCeti.Probability.isStationary_iff_forall_map_count`: stationarity in terms of the joint
-  count laws on finite families of relatively compact windows.
+* {forward}`TauCeti.Probability.isStationary_iff_map_vadd`: $`N` is stationary iff $`x +_v N` has
+  the law of $`N` for every $`x`.
+* {forward}`TauCeti.Probability.isStationary_iff_forall_map_count`: stationarity in terms of the
+  joint count laws on finite families of relatively compact windows.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   (8.1), p. 69, and Definition 8.1, p. 70.
 * F. Baccelli, B. Błaszczyszyn and M. Karray, *Random Measures, Point Processes, and Stochastic
   Geometry*, manuscript, 2024, Lemma 6.1.17, p. 302.
@@ -56,8 +60,8 @@ variable {Ω : Type*} [MeasurableSpace Ω]
 variable {G : Type*} [TopologicalSpace G] [MeasurableSpace G] [BorelSpace G] [AddGroup G]
   [IsTopologicalAddGroup G]
 
-/-- A point process `N` on `(Ω, P)` is *stationary* if its law `P.map N` is invariant under every
-translation of point measures. -/
+/-- A point process {lean}`N` on $`(\Omega, P)` is _stationary_ if its law {lean}`P.map N` is
+invariant under every translation of point measures. -/
 def IsStationary (P : Measure Ω) (N : Ω → PointMeasure G) : Prop :=
   VAddInvariantMeasure G (PointMeasure G) (P.map N)
 
@@ -66,7 +70,7 @@ theorem isStationary_def (P : Measure Ω) (N : Ω → PointMeasure G) :
   Iff.rfl
 
 /-- An almost everywhere measurable point process is stationary exactly when each translate
-`x +ᵥ N` has the law of `N`. -/
+$`x +_v N` has the law of {lean}`N`. -/
 theorem isStationary_iff_map_vadd {P : Measure Ω} {N : Ω → PointMeasure G}
     (hN : AEMeasurable N P) :
     IsStationary P N ↔ ∀ x : G, P.map (fun ω => x +ᵥ N ω) = P.map N := by
@@ -77,10 +81,10 @@ theorem isStationary_iff_map_vadd {P : Measure Ω} {N : Ω → PointMeasure G}
     rw [← hmap, MeasureTheory.map_vadd]
   · rw [← Measure.map_apply (measurable_const_vadd x) hs, hmap, h]
 
-/-- **Stationarity in terms of window counts.** An almost everywhere measurable point process on
+/-- *Stationarity in terms of window counts.* An almost everywhere measurable point process on
 a finite measure space and a σ-compact group is stationary exactly when, for every finite family
-of measurable windows `Aᵢ` with compact closures and every `x`, the translated counts
-`N(Aᵢ + x)` have the same joint law as the counts `N(Aᵢ)`. -/
+of measurable windows $`A_i` with compact closures and every $`x`, the translated counts
+$`N(A_i + x)` have the same joint law as the counts $`N(A_i)`. -/
 theorem isStationary_iff_forall_map_count [SigmaCompactSpace G] {P : Measure Ω}
     [IsFiniteMeasure P] {N : Ω → PointMeasure G} (hN : AEMeasurable N P) :
     IsStationary P N ↔

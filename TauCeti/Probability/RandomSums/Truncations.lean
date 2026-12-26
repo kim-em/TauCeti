@@ -8,22 +8,24 @@ module
 public import TauCeti.Probability.RandomSums.GaussianC0
 public import TauCeti.Probability.RandomSums.BoundedSeries
 
+set_option doc.verso true
+
 /-!
 # Gaussian truncations and copies of c₀
 
 For every positive finite exponent, a real or complex Banach space contains no copy of
-`c₀` exactly when every series with independent standard real Gaussian coefficients and
-uniformly bounded `Lᵖ` truncations converges in `Lᵖ`. Any one fixed independent standard
+$`c_0` exactly when every series with independent standard real Gaussian coefficients and
+uniformly bounded $`L^p` truncations converges in $`L^p`. Any one fixed independent standard
 Gaussian sequence on a probability space suffices to test this geometric property.
 Real Gaussian coefficients act through the real scalars also when the Banach space is complex.
 
-The converse uses the logarithmically weighted coordinate series in `c₀`; the forward
+The converse uses the logarithmically weighted coordinate series in $`c_0`; the forward
 implication follows from convergence of bounded independent symmetric series. No
 separability of the Banach space is required, and exponents below one are included.
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces II*,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces II_,
   Springer, 2017, Corollary 6.4.12, p. 42.
 -/
 
@@ -39,10 +41,10 @@ variable {Ω 𝕜 E : Type*} [MeasurableSpace Ω] [RCLike 𝕜]
   [NormedAddCommGroup E] [NormedSpace 𝕜 E] [CompleteSpace E]
   {μ : Measure Ω} {g : ℕ → Ω → ℝ}
 
-/-- **Gaussian truncation criterion for absence of c₀.** On a fixed probability space
+/-- *Gaussian truncation criterion for absence of c₀.* On a fixed probability space
 carrying an independent standard real Gaussian sequence, a real or complex Banach space
-has no bounded-below continuous linear embedding of `c₀` exactly when every Gaussian
-series with uniformly bounded `Lᵖ` partial sums converges in `Lᵖ`. The exponent can be any
+has no bounded-below continuous linear embedding of $`c_0` exactly when every Gaussian
+series with uniformly bounded $`L^p` partial sums converges in $`L^p`. The exponent can be any
 positive finite value. -/
 theorem forall_tendsto_eLpNorm_partialSum_gaussianReal_smul_iff_forall_not_antilipschitzWith
     (hi : iIndepFun g μ) (hg : ∀ i, HasLaw (g i) (gaussianReal 0 1) μ)

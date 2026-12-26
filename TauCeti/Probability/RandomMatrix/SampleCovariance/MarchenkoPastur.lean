@@ -15,6 +15,9 @@ import TauCeti.Probability.RandomMatrix.SampleCovariance.Approximation
 import TauCeti.Probability.RandomMatrix.SampleCovariance.ExpectedSpectralMeasure
 import Mathlib.MeasureTheory.Integral.DominatedConvergence
 import Mathlib.Probability.ProductMeasure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Marchenko–Pastur law
@@ -26,17 +29,20 @@ dimension and position. For varying sample spaces, bounded continuous spectral s
 converge in mean absolute error and in probability. The proof uses uniform leave-one-column-out
 concentration, the rank-one resolvent estimate and stability of the Marchenko–Pastur equation.
 
-For the corners of one infinite array of i.i.d. real or complex entries with mean zero and
-unit second absolute moment, `marchenkoPastur_ae` removes the sub-Gaussian assumption.
-`ae_tendsto_spectralMeasure_sampleCovariance_of_bounded` gives the bounded case, and
-the bounded-entry reduction `ae_tendsto_spectralMeasure_sampleCovariance_of_bounded_entries`
+For the corners of one infinite array of i.i.d. real or complex entries with mean zero and unit
+second absolute moment,
+{forward (full := TauCeti.Probability.marchenkoPastur_ae)}`marchenkoPastur_ae` removes the
+sub-Gaussian assumption.
+{forward (full := TauCeti.Probability.ae_tendsto_spectralMeasure_sampleCovariance_of_bounded)}`ae_tendsto_spectralMeasure_sampleCovariance_of_bounded`
+gives the bounded case, and the bounded-entry reduction
+{name (full := TauCeti.Probability.ae_tendsto_spectralMeasure_sampleCovariance_of_bounded_entries)}`ae_tendsto_spectralMeasure_sampleCovariance_of_bounded_entries`
 transfers it to finite variance.
 
 ## References
 
-* Z. D. Bai, *Methodologies in spectral analysis of large dimensional random matrices, a review*,
+* Z. D. Bai, _Methodologies in spectral analysis of large dimensional random matrices, a review_,
   Statistica Sinica 9 (1999), §2.2.
-* Z. D. Bai, J. W. Silverstein, *Spectral Analysis of Large Dimensional Random Matrices*, 2nd ed.,
+* Z. D. Bai, J. W. Silverstein, _Spectral Analysis of Large Dimensional Random Matrices_, 2nd ed.,
   Springer, 2010, §3.3.
 -/
 
@@ -82,7 +88,7 @@ private theorem tendsto_covariance_quadratic_of_tendsto_columnErrors
   simpa only [Fintype.card_fin, Nat.cast_add, Nat.cast_one] using
     norm_sampleCovariance_resolvent_quadratic_le (M m) hz
 
-/-- **Marchenko–Pastur law for uniformly sub-Gaussian entries.** With independent entries
+/-- *Marchenko–Pastur law for uniformly sub-Gaussian entries.* With independent entries
 within each matrix, unit second absolute moments and a common directional sub-Gaussian
 proxy, the empirical covariance spectral measures converge almost surely if the aspect
 ratio tends to a positive number. Matrices at different sizes may have arbitrary coupling. -/
@@ -127,7 +133,7 @@ theorem ae_tendsto_spectralMeasure_sampleCovariance_singleton_zero
   exact tendsto_spectralMeasure_sampleCovariance_singleton_zero (fun m ↦ X m ω)
     (by simpa only [Nat.cast_add, Nat.cast_one] using hy) hω
 
-/-- **Marchenko–Pastur law for bounded complex entries.** Independent centered entries with
+/-- *Marchenko–Pastur law for bounded complex entries.* Independent centered entries with
 unit second absolute moments and a common almost-sure bound suffice. -/
 theorem ae_tendsto_spectralMeasure_sampleCovariance_of_bounded
     (hind : ∀ m, iIndepFun (fun ij : Fin (p m) × Fin (m + 1) ↦
@@ -217,11 +223,12 @@ private theorem marchenkoPastur_ae_complex {x : ℕ × ℕ → Ω → ℂ} {ν :
     (measurableSet_setOfPred.1 (measurableSet_le measurable_norm measurable_const))).2
     (hB.mono fun _ h ↦ h.trans (Real.le_coe_toNNReal B))
 
-/-- **Marchenko–Pastur law, almost surely.** Let `x` be an array, indexed by `ℕ × ℕ`, of independent
-real or complex entries with common law `ν` of mean zero and unit second absolute moment, let
-`p(n) ≥ 1` with `p(n) / n → y > 0`, and let `Xₙ` be the top-left `p(n) × n` corner of the array.
-Then almost surely the empirical spectral measures of `Xₙ Xₙᴴ / n` converge weakly to the
-Marchenko–Pastur law `MP_y`. -/
+/-- *Marchenko–Pastur law, almost surely.* Let {lean}`x` be an array, indexed by
+$`\mathbb{N} \times \mathbb{N}`, of independent real or complex entries with common law {lean}`ν` of
+mean zero and unit second absolute moment, let $`p(n) \ge 1` with $`p(n) / n \to y > 0`, and let
+$`X_n` be the top-left $`p(n) \times n` corner of the array. Then almost surely the empirical
+spectral measures of $`X_n X_n^{\mathsf{H}} / n` converge weakly to the Marchenko–Pastur law
+$`\operatorname{MP}_y`. -/
 theorem marchenkoPastur_ae {𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace 𝕜] [BorelSpace 𝕜]
     {x : ℕ × ℕ → Ω → 𝕜} {ν : Measure 𝕜}
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P)
@@ -253,10 +260,10 @@ theorem marchenkoPastur_ae {𝕜 : Type*} [RCLike 𝕜] [MeasurableSpace 𝕜] [
   -- The complex corner is the entrywise image of the original corner.
   exact Tendsto.congr hs hω
 
-/-- For i.i.d. complex entries with positive finite variance `v` and arbitrary mean, the
+/-- For i.i.d. complex entries with positive finite variance $`v` and arbitrary mean, the
 empirical spectral measures of the entrywise centered sample covariances converge weakly
-almost surely to the Marchenko–Pastur law at the limiting positive aspect ratio `y`, scaled
-by `v`. -/
+almost surely to the Marchenko–Pastur law at the limiting positive aspect ratio {lean}`y`, scaled
+by $`v`. -/
 theorem ae_tendsto_spectralMeasure_centered_sampleCovariance_of_pos_variance
     {x : ℕ × ℕ → Ω → ℂ} {ν : Measure ℂ}
     (hx : ∀ ij, HasLaw (x ij) ν P) (hindep : iIndepFun x P) (hy : 0 < y)

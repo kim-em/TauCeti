@@ -12,46 +12,52 @@ public import TauCeti.RingTheory.GradedAlgebra.Generators
 public import TauCeti.RingTheory.GradedAlgebra.Rescale
 
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The root-lattice grading of the Serre presentation
 
-Let `D` be a symmetrizable Cartan datum and `q` an element of a field `K`. The algebra
-`T / I_S = TauCeti.HalfSerre D q` presented by the simple generators `θᵢ` and the quantum Serre
-relations is graded by `Q⁺ = ι →₀ ℕ`, with `θᵢ` of degree `αᵢ`: the piece of degree `ν` is spanned
-by the words in the `θᵢ` of multidegree `ν` (`TauCeti.halfSerreGradedPiece`).
+Let $`D` be a symmetrizable Cartan datum and $`q` an element of a field $`K`. The algebra
+`T / I_S = TauCeti.HalfSerre D q` presented by the simple generators $`\theta_i` and the quantum
+Serre relations is graded by `Q⁺ = ι →₀ ℕ`, with $`\theta_i` of degree $`\alpha_i`: the piece of
+degree $`\nu` is spanned by the words in the $`\theta_i` of multidegree $`\nu`
+({forward}`TauCeti.halfSerreGradedPiece`).
 
 Each piece is finite-dimensional, since only finitely many words have a given multidegree, and the
-piece of degree `0` is the line `K · 1`, nonzero because `T / I_S` is nontrivial.
-The pieces multiply according to the grading, and they form an internal direct sum for every `q`:
-each quantum Serre relation is homogeneous, of multidegree `(1 - aᵢⱼ) αᵢ + αⱼ`, so the algebra map
-sending `θᵢ` to its own summand of `⨁ ν, halfSerreGradedPiece D q ν` is well defined.
-The same homogeneity argument gives the grading for arbitrary power coefficients over a
-commutative ring.
+piece of degree $`0` is the line $`K \cdot 1`, nonzero because $`T / I_S` is nontrivial. The pieces
+multiply according to the grading, and they form an internal direct sum for every $`q`: each quantum
+Serre relation is homogeneous, of multidegree $`(1 - a_{ij}) \alpha_i + \alpha_j`, so the algebra
+map sending $`\theta_i` to its own summand of
+$`\bigoplus \nu, \operatorname{halfSerreGradedPiece}(D, q, \nu)` is well defined. The same
+homogeneity argument gives the grading for arbitrary power coefficients over a commutative ring.
 
 ## Main definitions
 
-* `TauCeti.SerrePresentation.gradedPiece D c ν`: the span of the words of multidegree `ν` in the
-  Serre presentation with power coefficients `c` over a commutative ring `R`.
-* `TauCeti.halfSerreGradedPiece D q ν`: the span of the words of multidegree `ν` in `T / I_S`.
+* `TauCeti.SerrePresentation.gradedPiece D c ν`: the span of the words of multidegree $`\nu` in the
+  Serre presentation with power coefficients $`c` over a commutative ring $`R`.
+* `TauCeti.halfSerreGradedPiece D q ν`: the span of the words of multidegree $`\nu` in $`T / I_S`.
 
 ## Main results
 
-* `TauCeti.iSup_halfSerreGradedPiece`: the pieces span `T / I_S`.
-* `TauCeti.isInternal_halfSerreGradedPiece`: they form an internal direct sum, for every `q`.
-* `TauCeti.SerrePresentation.isInternal_gradedPiece`: the pieces of the Serre presentation over
-  `R` form an internal direct sum.
-* Each `TauCeti.SerrePresentation.gradedPiece D c ν` is a finite `R`-module (instance).
-* `TauCeti.halfSerreGradedPiece_zero`, `TauCeti.finrank_halfSerreGradedPiece_zero`: the piece of
-  degree `0` is `K · 1`, of dimension one.
+* {forward}`TauCeti.iSup_halfSerreGradedPiece`: the pieces span $`T / I_S`.
+* {forward}`TauCeti.isInternal_halfSerreGradedPiece`: they form an internal direct sum, for every
+  $`q`.
+* {forward}`TauCeti.SerrePresentation.isInternal_gradedPiece`: the pieces of the Serre presentation
+  over $`R` form an internal direct sum.
+* Each `TauCeti.SerrePresentation.gradedPiece D c ν` is a finite $`R`-module (instance).
+* {forward}`TauCeti.halfSerreGradedPiece_zero`,
+  {forward}`TauCeti.finrank_halfSerreGradedPiece_zero`: the piece of degree $`0` is $`K \cdot 1`, of
+  dimension one.
 
-The finiteness and the degree-`0` piece are instances of the general facts
-`TauCeti.GradedAlgebra.finite_wordSpan_single` and `TauCeti.GradedAlgebra.wordSpan_single_zero`
-about word spans for the multidegree grading.
+The finiteness and the degree-$`0` piece are instances of the general facts
+{name}`TauCeti.GradedAlgebra.finite_wordSpan_single` and
+{name}`TauCeti.GradedAlgebra.wordSpan_single_zero` about word spans for the multidegree grading.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2 and §3.1.
 -/
 
@@ -72,7 +78,7 @@ open QuantizedEnvelopingAlgebra _root_.DirectSum
 variable {I X Y R : Type*} [AddCommGroup X] [AddCommGroup Y] [CommRing R]
 variable (D : CartanDatum I X Y) (c : I → ℕ → R)
 
-/-- The span of the simple-generator words of multidegree `ν` in the Serre presentation. -/
+/-- The span of the simple-generator words of multidegree {lean}`ν` in the Serre presentation. -/
 abbrev gradedPiece (ν : I →₀ ℕ) : Submodule R (HalfSerre D c) :=
   GradedAlgebra.wordSpan R (generator D c) (fun i => Finsupp.single i 1) ν
 
@@ -119,8 +125,8 @@ end SerrePresentation
 variable {I X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 variable (D : CartanDatum I X Y) (q : K)
 
-/-- The piece of multidegree `ν ∈ Q⁺ = I →₀ ℕ` of `T / I_S`: the span of the words
-`θᵢ₁ ⋯ θᵢₙ` with `αᵢ₁ + ⋯ + αᵢₙ = ν`. -/
+/-- The piece of multidegree `ν ∈ Q⁺ = I →₀ ℕ` of $`T / I_S`: the span of the words
+$`\theta_{i1} \cdots \theta_{in}` with $`\alpha_{i1} + \cdots + \alpha_{in} = \nu`. -/
 abbrev halfSerreGradedPiece (ν : I →₀ ℕ) : Submodule K (HalfSerre D q) :=
   SerrePresentation.gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q) ν
 
@@ -129,15 +135,15 @@ theorem halfSerreGenerator_mem_halfSerreGradedPiece (i : I) :
     halfSerreGenerator D q i ∈ halfSerreGradedPiece D q (Finsupp.single i 1) :=
   SerrePresentation.generator_mem_gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q) i
 
-/-- The graded pieces span `T / I_S`. -/
+/-- The graded pieces span $`T / I_S`. -/
 theorem iSup_halfSerreGradedPiece : ⨆ ν, halfSerreGradedPiece D q ν = ⊤ :=
   SerrePresentation.iSup_gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q)
 
-/-- The piece of degree `0` of `T / I_S` is the line `K · 1`. -/
+/-- The piece of degree $`0` of $`T / I_S` is the line $`K \cdot 1`. -/
 theorem halfSerreGradedPiece_zero : halfSerreGradedPiece D q 0 = K ∙ 1 :=
   GradedAlgebra.wordSpan_single_zero K _
 
-/-- The piece of degree `0` of `T / I_S` is one-dimensional. -/
+/-- The piece of degree $`0` of $`T / I_S` is one-dimensional. -/
 theorem finrank_halfSerreGradedPiece_zero : Module.finrank K (halfSerreGradedPiece D q 0) = 1 := by
   rw [halfSerreGradedPiece_zero, finrank_span_singleton one_ne_zero]
 
@@ -155,9 +161,9 @@ open _root_.DirectSum
 
 variable [DecidableEq I]
 
-/-- **The grading of `T / I_S`.** For every `q`, the pieces `halfSerreGradedPiece D q ν`,
-`ν ∈ Q⁺`, form an internal direct sum decomposition of `T / I_S`: the quantum Serre relations are
-homogeneous, so the multidegree grading of the free algebra descends. -/
+/-- *The grading of $`T / I_S`.* For every {lean}`q`, the pieces `halfSerreGradedPiece D q ν`,
+$`\nu \in Q^+`, form an internal direct sum decomposition of $`T / I_S`: the quantum Serre relations
+are homogeneous, so the multidegree grading of the free algebra descends. -/
 theorem isInternal_halfSerreGradedPiece : IsInternal (halfSerreGradedPiece D q) :=
   SerrePresentation.isInternal_gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q)
 

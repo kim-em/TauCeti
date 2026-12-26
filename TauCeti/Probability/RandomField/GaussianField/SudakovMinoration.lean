@@ -11,34 +11,40 @@ import Mathlib.Probability.Distributions.Gaussian.HasGaussianLaw.Basic
 import Mathlib.Probability.Distributions.Gaussian.IsGaussianProcess.Basic
 import TauCeti.Probability.Distributions.Gaussian.IsGaussianProcess
 import TauCeti.Probability.Distributions.Gaussian.SudakovMinoration
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Sudakov's minoration for Gaussian fields
 
-For a centred Gaussian field `f : T → Ω → ℝ` with canonical pseudometric
-`d(s, t) = (E (f s − f t)²)^{1/2}`, Sudakov's minoration bounds the metric entropy of `T` from
-above by the expected suprema of the field: `ε H(ε)^{1/2} / 156 ≤ sup_F E max_F f` for every
-`ε`, the supremum over finite nonempty `F ⊆ T`. In particular, if `T` cannot be covered by
-finitely many `d`-balls of some radius `ε > 0`, the expected maxima over finite subsets of `T`
+For a centred Gaussian field $`f : T \to \Omega \to \mathbb{R}` with canonical pseudometric
+$`d(s, t) = (E (f s - f t)^2)^{1/2}`, Sudakov's minoration bounds the metric entropy of $`T` from
+above by the expected suprema of the field:
+$`\varepsilon H(\varepsilon)^{1/2} / 156 \le \sup_F E \max_F f` for every $`\varepsilon`, the
+supremum over finite nonempty $`F \subseteq T`. In particular, if $`T` cannot be covered by finitely
+many $`d`-balls of some radius $`\varepsilon > 0`, the expected maxima over finite subsets of $`T`
 are unbounded.
 
 ## Main results
 
-* `ProbabilityTheory.IsGaussianProcess.sudakov_minoration`: if `n` points of `T` are pairwise at
-  canonical distance at least `ε`, the expected maximum of the field over them is at least
-  `ε √(log n) / 156`.
-* `ProbabilityTheory.IsGaussianProcess.sudakov_minoration_coveringNumber`: the covering form
-  `ε H(ε)^{1/2} / 156 ≤ sup_F E max_F f`, with values in `ℝ≥0∞`, for every real `ε`.
-* `TauCeti.sudakov_minoration_coveringNumber`: the same with an unspecified absolute constant.
+* {forward}`ProbabilityTheory.IsGaussianProcess.sudakov_minoration`: if $`n` points of $`T` are
+  pairwise at canonical distance at least $`\varepsilon`, the expected maximum of the field over
+  them is at least $`\varepsilon \sqrt{\log n} / 156`.
+* {forward}`ProbabilityTheory.IsGaussianProcess.sudakov_minoration_coveringNumber`: the covering
+  form $`\varepsilon H(\varepsilon)^{1/2} / 156 \le \sup_F E \max_F f`, with values in
+  $`\mathbb{R}\ge0\infty`, for every real $`\varepsilon`.
+* {forward}`TauCeti.sudakov_minoration_coveringNumber`: the same with an unspecified absolute
+  constant.
 
 The proofs combine the finite-dimensional Sudakov minoration
-`Matrix.PosSemidef.sudakov_minoration` with the fact that a covering number at least `n` yields
-`n` points pairwise farther apart than the radius
-(`TauCeti.exists_card_eq_of_le_canonicalCoveringNumber`).
+{name}`Matrix.PosSemidef.sudakov_minoration` with the fact that a covering number at least $`n`
+yields $`n` points pairwise farther apart than the radius
+({name}`TauCeti.exists_card_eq_of_le_canonicalCoveringNumber`).
 
 ## References
 
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018,
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018,
   Theorem 7.4.1 (Sudakov's minoration inequality).
 -/
 
@@ -55,9 +61,9 @@ open TauCeti
 
 variable {Ω T : Type*} [MeasurableSpace Ω] {P : Measure Ω} {f : T → Ω → ℝ}
 
-/-- **Sudakov's minoration** for a centred Gaussian field: if the points of a finite nonempty
-set `F ⊆ T` are pairwise at canonical distance at least `ε`, the expected maximum of the field
-over `F` is at least `ε √(log |F|) / 156`. -/
+/-- *Sudakov's minoration* for a centred Gaussian field: if the points of a finite nonempty set
+$`F \subseteq T` are pairwise at canonical distance at least {lean}`ε`, the expected maximum of the
+field over {lean}`F` is at least $`\varepsilon \sqrt{\log |F|} / 156`. -/
 theorem sudakov_minoration (hf : IsGaussianProcess f P) (h0 : ∀ t, P[f t] = 0)
     {F : Finset T} (hF : F.Nonempty) {ε : ℝ}
     (hsep : ∀ s ∈ F, ∀ t ∈ F, s ≠ t → ε ≤ canonicalDist f P s t) :
@@ -95,11 +101,13 @@ theorem sudakov_minoration (hf : IsGaussianProcess f P) (h0 : ∀ t, P[f t] = 0)
         exact le_max_left ε 0
     _ ≤ _ := key
 
-/-- **Sudakov's minoration in covering form** for a centred Gaussian field: with `N(ε)` the
-covering number of `T` for the canonical pseudometric and `H(ε)^{1/2} = (log N(ε))^{1/2}`,
-`ε H(ε)^{1/2} / 156` is at most the supremum of the expected maxima of the field over the finite
-nonempty subsets of `T`, as an inequality in `ℝ≥0∞`. If `N(ε) = ⊤` for some `ε > 0`, the
-supremum is `⊤`; for `ε ≤ 0` the left side is `0`. -/
+/-- *Sudakov's minoration in covering form* for a centred Gaussian field: with $`N(\varepsilon)` the
+covering number of {lean}`T` for the canonical pseudometric and
+$`H(\varepsilon)^{1/2} = (\log N(\varepsilon))^{1/2}`, $`\varepsilon H(\varepsilon)^{1/2} / 156` is
+at most the supremum of the expected maxima of the field over the finite nonempty subsets of
+{lean}`T`, as an inequality in $`\mathbb{R}\ge0\infty`. If $`N(\varepsilon) = \top` for some
+$`\varepsilon > 0`, the supremum is {lean}`(⊤ : ℝ≥0∞)`; for $`\varepsilon \le 0` the left side is
+$`0`. -/
 theorem sudakov_minoration_coveringNumber (hf : IsGaussianProcess f P) (h0 : ∀ t, P[f t] = 0)
     (ε : ℝ) :
     ENNReal.ofReal (ε / 156) * sqrtEntropy f P ε ≤
@@ -137,10 +145,11 @@ namespace TauCeti
 
 open ProbabilityTheory
 
-/-- **Sudakov's minoration in covering form**: there is an absolute constant `c > 0` such that
-`c ε H(ε)^{1/2}` is at most the supremum over finite nonempty `F ⊆ T` of the expected maximum
-of `f` over `F`, for every centred Gaussian field `f` and every `ε > 0`. One may take
-`c = 1 / 156` (`ProbabilityTheory.IsGaussianProcess.sudakov_minoration_coveringNumber`). -/
+/-- *Sudakov's minoration in covering form*: there is an absolute constant $`c > 0` such that
+$`c \varepsilon H(\varepsilon)^{1/2}` is at most the supremum over finite nonempty $`F \subseteq T`
+of the expected maximum of $`f` over $`F`, for every centred Gaussian field $`f` and every
+$`\varepsilon > 0`. One may take $`c = 1 / 156`
+({name}`ProbabilityTheory.IsGaussianProcess.sudakov_minoration_coveringNumber`). -/
 theorem sudakov_minoration_coveringNumber :
     ∃ c : ℝ, 0 < c ∧ ∀ (Ω T : Type*) [MeasurableSpace Ω] (P : Measure Ω)
       [IsProbabilityMeasure P] (f : T → Ω → ℝ), IsGaussianProcess f P → (∀ t, P[f t] = 0) →

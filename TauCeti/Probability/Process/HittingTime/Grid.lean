@@ -10,27 +10,30 @@ public import Mathlib.MeasureTheory.Constructions.BorelSpace.Order
 public import TauCeti.Topology.Instances.Real.DyadicGrid
 import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.MeasureTheory.Integral.Indicator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Detection of continuous level hits on dyadic grids
 
-`TauCeti.gridLevelHit X c n` is the first dyadic time `k / 2^n` at which `c < X`.
+{forward_lean}`TauCeti.gridLevelHit X c n` is the first dyadic time $`k / 2^n` at which $`c < X`.
 It is a countable-range stopping time for every adapted process, even on a raw filtration.
-The construction uses native `Function.hittingAfter` on the discrete sampling index.
+The construction uses native {name}`Function.hittingAfter` on the discrete sampling index.
 
 If a continuous path reaches a higher level at a finite time, all sufficiently fine grids
 detect the lower level no later than that time. Consequently the probability of missing a
 measurable higher-level barrier tends to zero. One can select a grid for each of countably
 many lower levels so that the miss probabilities are summable. The barrier need not itself
 be a stopping time: this distinction is useful for constructing raw-filtration localizers
-from processes whose paths are continuous only almost surely. On finite intervals `[0, t]`,
+from processes whose paths are continuous only almost surely. On finite intervals $`[0, t]`,
 uniform continuity on compact intervals makes dyadic oscillation probabilities vanish as the
 mesh refines and expresses strict supremum events as countable unions over
-`TauCeti.dyadicTime`.
+{name}`TauCeti.dyadicTime`.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Chapter 1, §§2 and 5.
 -/
 
@@ -45,7 +48,7 @@ namespace TauCeti
 
 variable {Ω : Type*} {X : ℝ≥0 → Ω → ℝ} {c : ℝ} {n : ℕ} {t : ℝ≥0} {ω : Ω}
 
-/-- First strict upper-level hit on the dyadic grid of mesh `2⁻ⁿ`, with infinity if no grid
+/-- First strict upper-level hit on the dyadic grid of mesh $`2^{-n}`, with infinity if no grid
 point hits. Time zero is included. -/
 def gridLevelHit (X : ℝ≥0 → Ω → ℝ) (c : ℝ) (n : ℕ) (ω : Ω) : WithTop ℝ≥0 :=
   WithTop.map (fun k : ℕ ↦ (k : ℝ≥0) / 2 ^ n)
@@ -56,7 +59,7 @@ theorem gridLevelHit_def (X : ℝ≥0 → Ω → ℝ) (c : ℝ) (n : ℕ) (ω : 
       (Function.hittingAfter (fun k : ℕ ↦ X ((k : ℝ≥0) / 2 ^ n) ω) (Ioi c) 0) :=
   (rfl)
 
-/-- A grid hit occurs by `t` exactly when some grid point by `t` is above the level. -/
+/-- A grid hit occurs by {lean}`t` exactly when some grid point by {lean}`t` is above the level. -/
 theorem gridLevelHit_le_iff :
     gridLevelHit X c n ω ≤ t ↔ ∃ k : ℕ, (k : ℝ≥0) / 2 ^ n ≤ t ∧
       c < X ((k : ℝ≥0) / 2 ^ n) ω := by
@@ -225,8 +228,8 @@ theorem exists_gridLevelHit_summable_misses {m : MeasurableSpace Ω} {P : Measur
   norm_num
 
 /-- On a finite measure space, the measure of outcomes where an almost-surely continuous process
-with almost everywhere measurable fixed-time evaluations oscillates by at least `δ > 0` across
-consecutive points of the level-`n` dyadic grid on `[0, t]` tends to `0` as `n → ∞`. -/
+with almost everywhere measurable fixed-time evaluations oscillates by at least $`\delta > 0` across
+consecutive points of the level-$`n` dyadic grid on $`[0, t]` tends to $`0` as $`n \to \infty`. -/
 theorem tendsto_measure_exists_abs_sub_dyadicTime_ge {m : MeasurableSpace Ω} (P : Measure Ω)
     [IsFiniteMeasure P] (hX : ∀ s, AEMeasurable (X s) P) (hc : ∀ᵐ ω ∂P, Continuous (X · ω))
     (t : ℝ≥0) {δ : ℝ} (hδ : 0 < δ) : Tendsto (fun n : ℕ ↦ P {ω | ∃ k : Fin (2 ^ n),
@@ -257,8 +260,8 @@ theorem tendsto_measure_exists_abs_sub_dyadicTime_ge {m : MeasurableSpace Ω} (P
     fun n ↦ measure_congr (eventuallyEqSet_iff.mpr
       ((hXY n).mono fun _ hω ↦ exists_congr fun k ↦ by rw [← hω k.succ, ← hω k.castSucc]))
 
-/-- For an everywhere-continuous real process, exceeding `b` somewhere on `[0, t]` is equivalent
-to exceeding `b` at a point of some level-`n` dyadic grid on `[0, t]`. -/
+/-- For an everywhere-continuous real process, exceeding {lean}`b` somewhere on $`[0, t]` is
+equivalent to exceeding {lean}`b` at a point of some level-$`n` dyadic grid on $`[0, t]`. -/
 theorem setOf_exists_le_gt_eq_iUnion_dyadicTime (hc : ∀ ω, Continuous (X · ω)) (t : ℝ≥0)
     (b : ℝ) : {ω | ∃ s ≤ t, b < X s ω} =
       ⋃ n : ℕ, {ω | ∃ k : Fin (2 ^ n + 1), b < X (dyadicTime t n k) ω} := by
@@ -267,7 +270,7 @@ theorem setOf_exists_le_gt_eq_iUnion_dyadicTime (hc : ∀ ω, Continuous (X · �
     fun ⟨n, k, hk⟩ ↦ ⟨dyadicTime t n k, dyadicTime_le t n k, hk⟩⟩
 
 /-- For an everywhere-continuous real process with measurable fixed-time evaluations, the event of
-exceeding `b` somewhere on `[0, t]` is measurable. -/
+exceeding {lean}`b` somewhere on $`[0, t]` is measurable. -/
 theorem measurableSet_exists_le_gt {m : MeasurableSpace Ω} (hX : ∀ s, Measurable (X s))
     (hc : ∀ ω, Continuous (X · ω)) (t : ℝ≥0) (b : ℝ) : MeasurableSet {ω | ∃ s ≤ t, b < X s ω} := by
   rw [setOf_exists_le_gt_eq_iUnion_dyadicTime hc t b]

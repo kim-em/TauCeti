@@ -8,36 +8,40 @@ module
 public import Mathlib.Topology.Algebra.InfiniteSum.Real
 import Mathlib.Topology.Order.IntermediateValue
 import TauCeti.Analysis.SpecificLimits.InvPowSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The discrete Euler-Lotka equation
 
-A net maternity is a sequence `k : ℕ → ℝ` with `k s ≥ 0` and `k 0 = 0`: `k s` is the expected
-number of daughters produced at age `s`. Its discrete Euler-Lotka equation is
-`∑ k s * (ρ ^ s)⁻¹ = 1`, read as `HasSum (fun s => k s * (ρ ^ s)⁻¹) 1`, so that the convergence
-of the series is part of the equation. It is the characteristic equation of the discrete renewal
-equation `b t = g t + ∑ k s * b (t - s)` of the births, and a root `ρ` turns `k s * (ρ ^ s)⁻¹`
-into a law on the positive integers.
+A net maternity is a sequence $`k : \mathbb{N} \to \mathbb{R}` with $`k s \ge 0` and $`k(0) = 0`:
+$`k(s)` is the expected number of daughters produced at age $`s`. Its discrete Euler-Lotka equation
+is $`\sum_s k(s)\,(\rho^s)^{-1} = 1`, read as the statement {name}`HasSum` that
+$`s \mapsto k(s)\,(\rho^s)^{-1}` sums to $`1`, so that the convergence of the series is part of the
+equation. It is the characteristic equation of the discrete renewal equation
+$`b(t) = g(t) + \sum_s k(s)\, b(t - s)` of the births, and a root $`\rho` turns
+$`k(s)\,(\rho^s)^{-1}` into a law on the positive integers.
 
-The transform `F y = ∑' s, k s * (y ^ s)⁻¹` is continuous, tends to `k 0` at infinity and is
-strictly decreasing on each half-line `[z, ∞)` of convergence
-(`TauCeti.Analysis.SpecificLimits.InvPowSeries`). These facts give the unique positive root of
-the Euler-Lotka equation, and, for summable `k`, its position relative to one and to the net
-reproductive number `R₀ = ∑' s, k s`.
+The transform $`F(y) = \sum_s k(s)\,(y^s)^{-1}` is continuous, tends to $`k(0)` at infinity and is
+strictly decreasing on each half-line $`[z, \infty)` of convergence
+({module}`TauCeti.Analysis.SpecificLimits.InvPowSeries`). These facts give the unique positive root
+of the Euler-Lotka equation, and, for summable $`k`, its position relative to one and to the net
+reproductive number $`R_0 = \sum_s k(s)`.
 
 ## Main statements
 
-* `TauCeti.exists_pos_of_eulerLotka_root`: a root of the Euler-Lotka equation of a nonnegative
-  `k` with `k 0 = 0` gives an age `s ≠ 0` with `0 < k s`.
-* `TauCeti.eulerLotka_root_unique`: the Euler-Lotka equation has at most one positive root.
-* `TauCeti.exists_eulerLotka_root_ge`: convergence at `z > 0` to a value at least one gives a
-  root `ρ ≥ z`.
-* `TauCeti.existsUnique_eulerLotka_root`: if `k s ≥ 0`, `k 0 = 0` and the series converges at
-  some `z > 0` to a value at least one, then the Euler-Lotka equation has exactly one positive
-  root.
-* `TauCeti.eulerLotka_root_compare`: for summable `k`, the root `ρ` and `R₀` lie on the same side
-  of one, and if some age `s ≥ 2` is fertile and `R₀ ≠ 1`, then `ρ` lies strictly between one
-  and `R₀`.
+* {forward}`TauCeti.exists_pos_of_eulerLotka_root`: a root of the Euler-Lotka equation of a
+  nonnegative $`k` with $`k(0) = 0` gives an age $`s \ne 0` with $`0 < k(s)`.
+* {forward}`TauCeti.eulerLotka_root_unique`: the Euler-Lotka equation has at most one positive root.
+* {forward}`TauCeti.exists_eulerLotka_root_ge`: convergence at $`z > 0` to a value at least one
+  gives a root $`\rho \ge z`.
+* {forward}`TauCeti.existsUnique_eulerLotka_root`: if $`k s \ge 0`, $`k(0) = 0` and the series
+  converges at some $`z > 0` to a value at least one, then the Euler-Lotka equation has exactly one
+  positive root.
+* {forward}`TauCeti.eulerLotka_root_compare`: for summable $`k`, the root $`\rho` and $`R_0` lie on
+  the same side of one, and if some age $`s \ge 2` is fertile and $`R_0 \ne 1`, then $`\rho` lies
+  strictly between one and $`R_0`.
 
 ## References
 
@@ -54,7 +58,8 @@ namespace TauCeti
 
 variable {k : ℕ → ℝ} {z : ℝ}
 
-/-- A root of the Euler-Lotka equation of a net maternity `k` gives a fertile age `s ≠ 0`. -/
+/-- A root of the Euler-Lotka equation of a net maternity {lean}`k` gives a fertile age $`s \ne 0`.
+-/
 theorem exists_pos_of_eulerLotka_root (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) {ρ : ℝ}
     (h : HasSum (fun s => k s * (ρ ^ s)⁻¹) 1) : ∃ s ≠ 0, 0 < k s := by
   by_contra hcon
@@ -66,8 +71,8 @@ theorem exists_pos_of_eulerLotka_root (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) {�
   rw [hzero] at h
   exact one_ne_zero (h.unique hasSum_zero)
 
-/-- For `k` nonnegative with `k 0 = 0`, the discrete Euler-Lotka equation
-`∑ k s * (ρ ^ s)⁻¹ = 1` has at most one positive root. -/
+/-- For {lean}`k` nonnegative with {lean}`k 0 = 0`, the discrete Euler-Lotka equation
+$`\sum_s k(s)\,(\rho^s)^{-1} = 1` has at most one positive root. -/
 theorem eulerLotka_root_unique (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) {ρ ρ' : ℝ} (hρ : 0 < ρ)
     (h : HasSum (fun s => k s * (ρ ^ s)⁻¹) 1) (hρ' : 0 < ρ')
     (h' : HasSum (fun s => k s * (ρ' ^ s)⁻¹) 1) : ρ = ρ' := by
@@ -79,8 +84,9 @@ theorem eulerLotka_root_unique (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) {ρ ρ' :
     (lt_min hρ hρ') hm).injOn (min_le_left ρ ρ') (min_le_right ρ ρ') ?_
   rw [h.tsum_eq, h'.tsum_eq]
 
-/-- If `k 0 < 1` and the series `∑ k s * (z ^ s)⁻¹` converges at `z > 0` to a value at least
-one, then the discrete Euler-Lotka equation `∑ k s * (ρ ^ s)⁻¹ = 1` has a root `ρ ≥ z`. -/
+/-- If {lean}`k 0 < 1` and the series $`\sum_s k(s)\,(z^s)^{-1}` converges at $`z > 0` to a value at
+least one, then the discrete Euler-Lotka equation $`\sum_s k(s)\,(\rho^s)^{-1} = 1` has a root
+$`\rho \ge z`. -/
 theorem exists_eulerLotka_root_ge (hk0 : k 0 < 1) (hz : 0 < z) {c : ℝ} (hc : 1 ≤ c)
     (h : HasSum (fun s => k s * (z ^ s)⁻¹) c) :
     ∃ ρ, z ≤ ρ ∧ HasSum (fun s => k s * (ρ ^ s)⁻¹) 1 := by
@@ -92,9 +98,9 @@ theorem exists_eulerLotka_root_ge (hk0 : k 0 < 1) (hz : 0 < z) {c : ℝ} (hc : 1
     ((continuousOn_tsum_mul_inv_pow hz h.summable).mono Set.Icc_subset_Ici_self) h1
   exact ⟨ρ, hρ.1, (summable_mul_inv_pow_of_le hz hρ.1 h.summable).hasSum_iff.2 hρ1⟩
 
-/-- The **discrete Euler-Lotka equation** has exactly one positive root: if `k s ≥ 0`,
-`k 0 = 0`, and the series `∑ k s * (z ^ s)⁻¹` converges at some `z > 0` to a value at least
-one, then exactly one `ρ > 0` satisfies `∑ k s * (ρ ^ s)⁻¹ = 1`. -/
+/-- The *discrete Euler-Lotka equation* has exactly one positive root: if $`k s \ge 0`,
+{lean}`k 0 = 0`, and the series $`\sum_s k(s)\,(z^s)^{-1}` converges at some $`z > 0` to a value at
+least one, then exactly one $`\rho > 0` satisfies $`\sum_s k(s)\,(\rho^s)^{-1} = 1`. -/
 theorem existsUnique_eulerLotka_root (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0)
     (hz : ∃ z > 0, ∃ c ≥ 1, HasSum (fun s => k s * (z ^ s)⁻¹) c) :
     ∃! ρ : ℝ, 0 < ρ ∧ HasSum (fun s => k s * (ρ ^ s)⁻¹) 1 := by
@@ -103,10 +109,10 @@ theorem existsUnique_eulerLotka_root (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0)
   exact ⟨ρ, ⟨hz.trans_le hzρ, hρ⟩, fun ρ' hρ' =>
     eulerLotka_root_unique hk hk0 hρ'.1 hρ'.2 (hz.trans_le hzρ) hρ⟩
 
-/-- **The Euler-Lotka root and the net reproductive number.** Let `k` be nonnegative and summable
-with `k 0 = 0`, and let `ρ > 0` satisfy `∑ k s * (ρ ^ s)⁻¹ = 1`. Then `ρ` and
-`R₀ = ∑' s, k s` lie on the same side of one, and if some age `s ≥ 2` has `0 < k s`, then
-`1 < R₀` gives `ρ < R₀` and `R₀ < 1` gives `R₀ < ρ`. -/
+/-- *The Euler-Lotka root and the net reproductive number.* Let {lean}`k` be nonnegative and
+summable with {lean}`k 0 = 0`, and let $`\rho > 0` satisfy $`\sum_s k(s)\,(\rho^s)^{-1} = 1`. Then
+{lean}`ρ` and $`R_0 = \sum_s k(s)` lie on the same side of one, and if some age $`s \ge 2` has
+$`0 < k(s)`, then $`1 < R_0` gives $`\rho < R_0` and $`R_0 < 1` gives $`R_0 < \rho`. -/
 theorem eulerLotka_root_compare (hk : ∀ s, 0 ≤ k s) (hk0 : k 0 = 0) (hR : Summable k) {ρ : ℝ}
     (hρ : 0 < ρ) (hEL : HasSum (fun s => k s * (ρ ^ s)⁻¹) 1) :
     (1 < ρ ↔ 1 < ∑' s, k s) ∧ (ρ = 1 ↔ ∑' s, k s = 1) ∧

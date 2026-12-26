@@ -14,26 +14,30 @@ import TauCeti.Probability.Process.Filtration.Natural
 import TauCeti.Probability.Process.Poisson.Existence
 import TauCeti.Probability.Process.Poisson.Regularization
 import TauCeti.Probability.RandomMeasure.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bernoulli thinning of Poisson processes relative to filtrations
 
-Let `M` be a natural-valued Poisson process of rate `α` with almost surely right-continuous paths,
-and keep each of its jumps independently with probability `p`. The kept and the deleted jumps are
-counted by two independent Poisson processes of rates `p * α` and `(1 - p) * α`, which add up to `M`
-(`IsFilteredPoissonProcess.exists_bernoulli_thinning`). The randomization is a Markov kernel acting
-on the path of `M`, and both counting processes are Poisson relative to their *joint* history: the
-increments of either one are independent of the past of both. The probabilities `p = 0, 1` and the
-rate `α = 0` are included.
+Let $`M` be a natural-valued Poisson process of rate $`\alpha` with almost surely right-continuous
+paths, and keep each of its jumps independently with probability $`p`. The kept and the deleted
+jumps are counted by two independent Poisson processes of rates $`p \cdot \alpha` and
+$`(1 - p) \cdot \alpha`, which add up to $`M`
+({forward (full := TauCeti.Probability.IsFilteredPoissonProcess.exists_bernoulli_thinning)}`IsFilteredPoissonProcess.exists_bernoulli_thinning`).
+The randomization is a Markov kernel acting on the path of $`M`, and both counting processes are
+Poisson relative to their _joint_ history: the increments of either one are independent of the past
+of both. The probabilities $`p = 0, 1` and the rate $`\alpha = 0` are included.
 
 The kernel takes values in pairs of measures on the half-line, the counting measures of the kept and
-of the deleted jump times. It could not take values in pairs of paths `ℝ≥0 → ℕ`: an event of the
-product σ-algebra depends on countably many times only, so no probability measure on it is carried
-by the right-continuous paths.
+of the deleted jump times. It could not take values in pairs of paths
+$`\mathbb{R}\ge0 \to \mathbb{N}`: an event of the product σ-algebra depends on countably many times
+only, so no probability measure on it is carried by the right-continuous paths.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press, 2018,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press, 2018,
   Corollary 5.9.
 -/
 
@@ -44,14 +48,16 @@ open scoped ENNReal NNReal
 
 namespace TauCeti.Probability
 
-/-- **Bernoulli thinning of a Poisson process.** Let `M` be a natural-valued Poisson process of
-rate `α` relative to some filtration, with almost surely right-continuous paths, and let
-`p ∈ [0, 1]`. Some Markov kernel `η` splits the path of `M` into a pair of measures on the half-line
-whose cumulative counts `K₁` and `K₂` satisfy, under `Q = P ⊗ₘ η.comap (fun ω t ↦ M t ω) _`:
+/-- *Bernoulli thinning of a Poisson process.* Let {lean}`M` be a natural-valued Poisson process of
+rate {lean}`α` relative to some filtration, with almost surely right-continuous paths, and let
+$`p \in [0, 1]`. Some Markov kernel $`\eta` splits the path of {lean}`M` into a pair of measures on
+the half-line whose cumulative counts $`K_1` and $`K_2` satisfy, under
+$`Q = P \otimes_m \operatorname{comap}(\eta, \omega \mapsto (t \mapsto M(t, \omega)))`:
 
-* the paths of `K₁` and `K₂` are independent;
-* almost surely, both are simple counting paths and `K₁ t + K₂ t = M t` at all times `t`;
-* they are Poisson processes of rates `p * α` and `(1 - p) * α` relative to their joint history. -/
+* the paths of $`K_1` and $`K_2` are independent;
+* almost surely, both are simple counting paths and $`K_1 t + K_2 t = M t` at all times $`t`;
+* they are Poisson processes of rates $`p \cdot \alpha` and $`(1 - p) \cdot \alpha` relative to
+  their joint history. -/
 theorem IsFilteredPoissonProcess.exists_bernoulli_thinning {Ω : Type*} {mΩ : MeasurableSpace Ω}
     {P : Measure Ω} {ℱ : Filtration ℝ≥0 mΩ} {α : ℝ≥0} {M : ℝ≥0 → Ω → ℕ}
     (h : IsFilteredPoissonProcess ℱ α (fun t ω ↦ (M t ω : ℝ)) P)

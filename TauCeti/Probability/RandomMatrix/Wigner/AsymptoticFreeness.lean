@@ -17,66 +17,72 @@ import TauCeti.Probability.Moments.Chebyshev
 import TauCeti.Probability.Moments.WeakConvergence
 import TauCeti.Probability.RandomMatrix.Covariance
 import TauCeti.Probability.RandomMatrix.Wigner.Trace.Integrability
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Asymptotic freeness of independent Wigner matrices
 
-Let `Hₙ⁽ᵃ⁾ = wignerMatrix (ξ a) (η a) n`, for `a : κ`, be Wigner matrices whose corner entries are
-jointly independent across all indices `a`, with centred upper entries of second absolute moment
-`s a` and uniformly bounded absolute moments. For every word `c : Fin k → κ`, the expected
-normalized trace of the product `Hₙ⁽ᶜ⁰⁾ ⋯ Hₙ⁽ᶜ⁽ᵏ⁻¹⁾⁾` converges to
+Let $`H_n^{(a)} = \operatorname{wignerMatrix}(\xi(a), \eta(a), n)`, for $`a : \kappa`, be Wigner
+matrices whose corner entries are jointly independent across all indices $`a`, with centred upper
+entries of second absolute moment $`s(a)` and uniformly bounded absolute moments. For every word
+$`c : \operatorname{Fin}(k) \to \kappa`, the expected normalized trace of the product
+$`H_n^{(c0)} \cdots H_n^{(c(k-1))}` converges to
 
-`∑_{P ∈ NC₂(k)} ∏_{(x, y) ∈ P} diagonal s (c x) (c y)`,
+$`\sum_{P \in NC_2(k)} \prod_{(x, y) \in P} \operatorname{diagonal}(s)(c(x), c(y))`,
 
-the number of noncrossing pairings of the `k` factors that pair only equal indices, each weighted
+the number of noncrossing pairings of the $`k` factors that pair only equal indices, each weighted
 by the variances. By the free Wick formula these are the joint moments of a free family of
-semicircular elements of variances `s a`, so the family `(Hₙ⁽ᵃ⁾)ₐ` is asymptotically free in
+semicircular elements of variances $`s(a)`, so the family $`(H_n^{(a)})_a` is asymptotically free in
 expectation (Anderson–Guionnet–Zeitouni, Theorem 5.4.2, in expectation and without the
 deterministic matrices).
 
-The normalized traces concentrate: their mean-square fluctuations are `O(n⁻²)`
-(`TauCeti.integral_norm_inv_mul_trace_list_ofFn_wignerMatrix_sub_sq_le`), which is summable, so by
-the Borel–Cantelli lemma the fluctuation of every word tends to zero almost surely. When the
+The normalized traces concentrate: their mean-square fluctuations are $`O(n^{-2})`
+({name}`TauCeti.integral_norm_inv_mul_trace_list_ofFn_wignerMatrix_sub_sq_le`), which is summable,
+so by the Borel–Cantelli lemma the fluctuation of every word tends to zero almost surely. When the
 family is countable there are countably many words, and almost surely every word converges: the
-family is asymptotically free almost surely, converging in moments to a free family of
-semicircular elements. By the method of moments, the empirical spectral measure of every
-self-adjoint star polynomial in the matrices then converges weakly, almost surely, to the law of
-the same polynomial in the semicircular elements.
+family is asymptotically free almost surely, converging in moments to a free family of semicircular
+elements. By the method of moments, the empirical spectral measure of every self-adjoint star
+polynomial in the matrices then converges weakly, almost surely, to the law of the same polynomial
+in the semicircular elements.
 
 The proof is the moment method of the single-matrix case. The expected trace expands into closed
 walks reading each pair of a matrix index and an unordered edge at least twice
-(`TauCeti.integral_trace_list_ofFn_wignerMatrix_eq_sum`). Words visiting few vertices are
-negligible by Hölder's inequality. A leading word of length `2 * m`, visiting `m + 1` vertices,
-traverses a tree; its steps are paired by their edges into a noncrossing pairing, and its expected
-entry product factors over the pairs, a pair contributing `n⁻¹ s a` when both of its steps read
-the matrix of index `a` and `0` otherwise. Each noncrossing pairing arises from
-`n.descFactorial (m + 1)` leading words
-(`TauCeti.TreeWalk.sum_leading_cyclic_word_eq_descFactorial_smul_sum`).
+({name}`TauCeti.integral_trace_list_ofFn_wignerMatrix_eq_sum`). Words visiting few vertices are
+negligible by Hölder's inequality. A leading word of length $`2 \cdot m`, visiting $`m + 1`
+vertices, traverses a tree; its steps are paired by their edges into a noncrossing pairing, and its
+expected entry product factors over the pairs, a pair contributing $`n^{-1} s a` when both of its
+steps read the matrix of index $`a` and $`0` otherwise. Each noncrossing pairing arises from
+{name}`Nat.descFactorial` of $`n` and $`m + 1` leading words
+({name}`TauCeti.TreeWalk.sum_leading_cyclic_word_eq_descFactorial_smul_sum`).
 
 ## Main results
 
-* `TauCeti.integral_prod_wignerMatrix_family_apply_of_leading`: the expected entry product of a
-  leading word, as a product over its step pairing.
-* `TauCeti.sum_integral_prod_wignerMatrix_family_leading`: the sum over leading words.
-* `TauCeti.norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_le`: the quantitative
-  `O(n⁻¹)` bound for words of even length. The corresponding `O(n^(-1/2))` bound for odd
-  lengths is `TauCeti.norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_le_of_odd` in
-  `TauCeti.Probability.RandomMatrix.MomentBounds`.
-* `TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix`: the limit of the expected
-  normalized traces of words.
-* `TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix_of_isSemicircularSystem`: the
-  limit is the corresponding moment of any semicircular system with covariance `diagonal s`.
-* `TauCeti.ae_tendsto_inv_mul_trace_list_ofFn_wignerMatrix_sub_integral`: almost surely, the
-  fluctuation of the normalized trace of every word tends to zero.
-* `TauCeti.ae_tendstoInMoments_wignerMatrix`: almost surely, a countable family of independent
-  Wigner matrices converges in moments to any semicircular system with covariance `diagonal s`.
-* `TauCeti.ae_tendsto_spectralMeasure_lift_wignerMatrix`: almost surely, the empirical spectral
-  measure of a self-adjoint star polynomial in the matrices converges weakly to the law of that
-  polynomial in a self-adjoint semicircular system.
+* {forward}`TauCeti.integral_prod_wignerMatrix_family_apply_of_leading`: the expected entry product
+  of a leading word, as a product over its step pairing.
+* {forward}`TauCeti.sum_integral_prod_wignerMatrix_family_leading`: the sum over leading words.
+* {forward}`TauCeti.norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_le`: the quantitative
+  $`O(n^{-1})` bound for words of even length. The corresponding $`O(n^{-1/2})` bound for odd
+  lengths is {name}`TauCeti.norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_le_of_odd` in
+  {module}`TauCeti.Probability.RandomMatrix.MomentBounds`.
+* {forward}`TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix`: the limit of the
+  expected normalized traces of words.
+* {forward}`TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix_of_isSemicircularSystem`:
+  the limit is the corresponding moment of any semicircular system with covariance
+  $`\operatorname{diagonal}(s)`.
+* {forward}`TauCeti.ae_tendsto_inv_mul_trace_list_ofFn_wignerMatrix_sub_integral`: almost surely,
+  the fluctuation of the normalized trace of every word tends to zero.
+* {forward}`TauCeti.ae_tendstoInMoments_wignerMatrix`: almost surely, a countable family of
+  independent Wigner matrices converges in moments to any semicircular system with covariance
+  $`\operatorname{diagonal}(s)`.
+* {forward}`TauCeti.ae_tendsto_spectralMeasure_lift_wignerMatrix`: almost surely, the empirical
+  spectral measure of a self-adjoint star polynomial in the matrices converges weakly to the law of
+  that polynomial in a self-adjoint semicircular system.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.1.3, §2.1.4 and Theorem 5.4.2.
 -/
 
@@ -90,13 +96,14 @@ namespace TauCeti
 variable {Ω κ : Type*} [MeasurableSpace Ω] {P : Measure Ω}
   {ξ : κ → StrictUpper → Ω → ℂ} {η : κ → ℕ → Ω → ℝ}
 
-/-- **Leading words of a family.** Let the corner entries of size `n` of a family of Wigner arrays
-be jointly independent, with centred strictly upper coordinates of second absolute moments `s a`.
-Let `w` be a leading cyclic word of length `2 * m`, with no singleton unordered edge and `m + 1`
-vertices, and let `P` be the noncrossing pairing of its steps by their edges. Then the expected
-product of the entries read along `w`, the step `t` reading the matrix of index `c t`, is the
-product over the pairs `(x, y)` of `P` of `n⁻¹ s (c x)` when `c x = c y` and `0` otherwise. The
-diagonal entries need not be centred, because leading words have no loops. -/
+/-- *Leading words of a family.* Let the corner entries of size {lean}`n` of a family of Wigner
+arrays be jointly independent, with centred strictly upper coordinates of second absolute moments
+$`s(a)`. Let {lean}`w` be a leading cyclic word of length $`2 \cdot m`, with no singleton unordered
+edge and $`m + 1` vertices, and let {lean}`P` be the noncrossing pairing of its steps by their
+edges. Then the expected product of the entries read along {lean}`w`, the step $`t` reading the
+matrix of index $`c(t)`, is the product over the pairs $`(x, y)` of {lean}`P` of $`n^{-1} s(c(x))`
+when $`c(x) = c(y)` and $`0` otherwise. The diagonal entries need not be centred, because leading
+words have no loops. -/
 theorem integral_prod_wignerMatrix_family_apply_of_leading [DecidableEq κ] {m n : ℕ}
     {s : κ → ℝ}
     (hξm : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ a ij) P)
@@ -135,10 +142,11 @@ theorem integral_prod_wignerMatrix_family_apply_of_leading [DecidableEq κ] {m n
     diagonal_apply]
   split_ifs <;> simp
 
-/-- **Sum over the leading words of a family.** Under the hypotheses of
-`TauCeti.integral_prod_wignerMatrix_family_apply_of_leading`, for `m ≠ 0` the expected entry
-products summed over the leading cyclic words of length `2 * m` give
-`n.descFactorial (m + 1) n⁻ᵐ ∑_{P ∈ NC₂(2m)} ∏_{(x, y) ∈ P} diagonal s (c x) (c y)`. -/
+/-- *Sum over the leading words of a family.* Under the hypotheses of
+{name}`TauCeti.integral_prod_wignerMatrix_family_apply_of_leading`, for $`m \ne 0` the expected
+entry products summed over the leading cyclic words of length $`2 \cdot m` give
+$`\operatorname{descFactorial}(n, m + 1) \, n^{-m} \sum_{P \in NC_2(2m)} \prod_{(x, y) \in P} \operatorname{diagonal}(s)(c(x), c(y))`.
+-/
 theorem sum_integral_prod_wignerMatrix_family_leading [DecidableEq κ] {m n : ℕ} [NeZero m]
     {s : κ → ℝ}
     (hξm : ∀ a, ∀ ij : StrictUpper, ij.val.2 < n → AEMeasurable (ξ a ij) P)
@@ -174,12 +182,13 @@ theorem sum_integral_prod_wignerMatrix_family_leading [DecidableEq κ] {m n : �
     omega
   rw [prod_mul_distrib, prod_const, hcard]
 
-/-- **Even words of a family.** Let the corner entries of size `n` of a family of Wigner
-arrays be jointly independent and in `L^(2m)`, with centred strictly upper coordinates of second
-absolute moments `s a` and `2m`th absolute moments at most `B`. For every word `c` of length
-`2 * m`, `m ≠ 0`, the expected normalized trace of the product of the matrices of indices
-`c 0, …, c (2m - 1)` lies within `m^(2m) B / n` of
-`n⁻¹ n.descFactorial (m + 1) n⁻ᵐ ∑_{P ∈ NC₂(2m)} ∏_{(x, y) ∈ P} diagonal s (c x) (c y)`. -/
+/-- *Even words of a family.* Let the corner entries of size {lean}`n` of a family of Wigner arrays
+be jointly independent and in $`L^{2m}`, with centred strictly upper coordinates of second absolute
+moments $`s(a)` and $`2m`th absolute moments at most {lean}`B`. For every word {lean}`c` of length
+$`2 \cdot m`, $`m \ne 0`, the expected normalized trace of the product of the matrices of indices
+$`c 0, \ldots, c (2m - 1)` lies within $`m^{2m} B / n` of
+$`n^{-1} \operatorname{descFactorial}(n, m + 1) \, n^{-m} \sum_{P \in NC_2(2m)} \prod_{(x, y) \in P} \operatorname{diagonal}(s)(c(x), c(y))`.
+-/
 theorem norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_le [DecidableEq κ]
     {m n : ℕ} [NeZero m] {B : ℝ} {s : κ → ℝ}
     (hindep : iIndepFun
@@ -205,13 +214,13 @@ theorem norm_inv_mul_integral_trace_list_ofFn_wignerMatrix_sub_le [DecidableEq �
   rw [sum_integral_prod_wignerMatrix_family_leading hξm hηm hindep hξzero hξsq c, mul_sub] at h
   simpa only [mul_assoc] using h
 
-/-- **Asymptotic freeness of independent Wigner matrices in expectation.** Let the entries of a
-family of infinite Wigner arrays `ξ a`, `η a`, `a : κ`, be jointly independent, with centred
-strictly upper entries of second absolute moments `s a`, and with `k`th absolute moments bounded
-by `B`, all entries lying in `Lᵏ`. For every word `c : Fin k → κ`, the expected normalized trace
-of the product of the Wigner matrices of indices `c 0, …, c (k - 1)` converges to
-`∑_{P ∈ NC₂(k)} ∏_{(x, y) ∈ P} diagonal s (c x) (c y)`. The diagonal entries need not be
-centred, and the entries need not be identically distributed. -/
+/-- *Asymptotic freeness of independent Wigner matrices in expectation.* Let the entries of a family
+of infinite Wigner arrays $`\xi a`, $`\eta a`, $`a : \kappa`, be jointly independent, with centred
+strictly upper entries of second absolute moments $`s(a)`, and with {lean}`k`th absolute moments
+bounded by {lean}`B`, all entries lying in $`L^k`. For every word {lean}`c : Fin k → κ`, the
+expected normalized trace of the product of the Wigner matrices of indices $`c 0, \ldots, c (k - 1)`
+converges to $`\sum_{P \in NC_2(k)} \prod_{(x, y) \in P} \operatorname{diagonal}(s)(c(x), c(y))`.
+The diagonal entries need not be centred, and the entries need not be identically distributed. -/
 theorem tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix [DecidableEq κ] {k : ℕ} {B : ℝ}
     {s : κ → ℝ}
     (hindep : iIndepFun
@@ -275,12 +284,12 @@ theorem tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix [DecidableEq κ] {
       (fun a ij _ ↦ hξp a ij)
       (fun a i _ ↦ hηp a i) (fun a ij _ ↦ hξ a ij) (fun a i _ ↦ hη a i) c) hlim
 
-/-- **Independent Wigner matrices are asymptotically free in expectation.** Under the hypotheses
-of `TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix`, let `σ` be a semicircular
-system with covariance `diagonal s` for a functional `φ`, that is, a free family of semicircular
-elements of variances `s a`. Then for every word `c : Fin k → κ` the expected normalized trace of
-the product of the Wigner matrices of indices `c 0, …, c (k - 1)` converges to
-`φ (σ (c 0) ⋯ σ (c (k - 1)))`. -/
+/-- *Independent Wigner matrices are asymptotically free in expectation.* Under the hypotheses of
+{name}`TauCeti.tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix`, let {lean}`σ` be a
+semicircular system with covariance {lean}`diagonal s` for a functional {lean}`φ`, that is, a free
+family of semicircular elements of variances $`s(a)`. Then for every word {lean}`c : Fin k → κ` the
+expected normalized trace of the product of the Wigner matrices of indices $`c 0, \ldots, c (k - 1)`
+converges to $`\varphi (\sigma (c 0) \cdots \sigma (c (k - 1)))`. -/
 theorem tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix_of_isSemicircularSystem
     [DecidableEq κ] {A : Type*} [Ring A] [Algebra ℂ A] {φ : A →ₗ[ℂ] ℂ} {σ : κ → A}
     {k : ℕ} {B : ℝ} {s : κ → ℝ}
@@ -298,12 +307,12 @@ theorem tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix_of_isSemicircularS
   rw [hσ.apply_prod_ofFn]
   exact tendsto_inv_mul_integral_trace_list_ofFn_wignerMatrix hindep hξzero hξsq hξp hηp hξ hη c
 
-/-- **Fluctuations of normalized trace words vanish almost surely.** Let the entries of a family of
-infinite Wigner arrays `ξ a`, `η a`, `a : κ`, be jointly independent and in `L^(2k)`, with centred
-strictly upper entries and `2k`th absolute moments bounded by `B`. For every word `c : Fin k → κ`,
-almost surely the normalized trace of the product of the Wigner matrices of indices
-`c 0, …, c (k - 1)` minus its expectation tends to zero. The diagonal entries need not be centred,
-and the entries need not be identically distributed. -/
+/-- *Fluctuations of normalized trace words vanish almost surely.* Let the entries of a family of
+infinite Wigner arrays $`\xi a`, $`\eta a`, $`a : \kappa`, be jointly independent and in $`L^{2k}`,
+with centred strictly upper entries and $`2k`th absolute moments bounded by {lean}`B`. For every
+word {lean}`c : Fin k → κ`, almost surely the normalized trace of the product of the Wigner matrices
+of indices $`c 0, \ldots, c (k - 1)` minus its expectation tends to zero. The diagonal entries need
+not be centred, and the entries need not be identically distributed. -/
 theorem ae_tendsto_inv_mul_trace_list_ofFn_wignerMatrix_sub_integral {k : ℕ} {B : ℝ}
     (hindep : iIndepFun
       (fun r : κ × (StrictUpper ⊕ ℕ) ↦ Sum.elim (ξ r.1) (fun i ω ↦ (η r.1 i ω : ℂ)) r.2) P)
@@ -345,16 +354,16 @@ theorem ae_tendsto_inv_mul_trace_list_ofFn_wignerMatrix_sub_integral {k : ℕ} {
     (by simpa only [Pi.one_apply, one_pow, div_one] using hXs)] with ω hω
   exact tendsto_zero_iff_norm_tendsto_zero.2 (by simpa only [Pi.one_apply, div_one] using hω)
 
-/-- **Independent Wigner matrices are asymptotically free, almost surely**
-(Anderson–Guionnet–Zeitouni, Theorem 5.4.2, without the deterministic matrices). Let the entries
-of a countable family of infinite Wigner arrays `ξ a`, `η a`, `a : κ`, be jointly independent,
-with centred strictly upper entries of second absolute moments `s a`, all entries having finite
-absolute moments of every order, bounded uniformly in the index and the position. Let `σ` be a
-semicircular system with covariance `diagonal s` for a functional `φ`, that is, a free family of
-semicircular elements of variances `s a`. Then almost surely the family of Wigner matrices
-`wignerMatrix (ξ a) (η a) n ω`, under the normalized traces `n⁻¹ tr`, converges in moments to
-`σ`. The diagonal entries need not be centred, and the entries need not be identically
-distributed. -/
+/-- *Independent Wigner matrices are asymptotically free, almost surely*
+(Anderson–Guionnet–Zeitouni, Theorem 5.4.2, without the deterministic matrices). Let the entries of
+a countable family of infinite Wigner arrays $`\xi a`, $`\eta a`, $`a : \kappa`, be jointly
+independent, with centred strictly upper entries of second absolute moments $`s(a)`, all entries
+having finite absolute moments of every order, bounded uniformly in the index and the position. Let
+{lean}`σ` be a semicircular system with covariance {lean}`diagonal s` for a functional {lean}`φ`,
+that is, a free family of semicircular elements of variances $`s(a)`. Then almost surely the family
+of Wigner matrices $`\operatorname{wignerMatrix}(\xi(a), \eta(a), n, \omega)`, under the normalized
+traces $`n^{-1} tr`, converges in moments to {lean}`σ`. The diagonal entries need not be centred,
+and the entries need not be identically distributed. -/
 theorem ae_tendstoInMoments_wignerMatrix [Countable κ] [DecidableEq κ] {A : Type*} [Ring A]
     [Algebra ℂ A] {φ : A →ₗ[ℂ] ℂ} {σ : κ → A} {s : κ → ℝ}
     (hσ : IsSemicircularSystem φ σ (diagonal fun a ↦ (s a : ℂ)))
@@ -386,12 +395,13 @@ theorem ae_tendstoInMoments_wignerMatrix [Countable κ] [DecidableEq κ] {A : Ty
   simpa only [LinearMap.smul_apply, traceLinearMap_apply, smul_eq_mul, Function.comp_def,
     List.get_eq_getElem, ← List.ofFn_getElem_eq_map] using hω w
 
-/-- **Spectral limits of self-adjoint polynomials in independent Wigner matrices.** Under the
-hypotheses of `TauCeti.ae_tendstoInMoments_wignerMatrix`, let `σ` be a self-adjoint semicircular
-system with covariance `diagonal s` for a positive linear functional `φ` on a C⋆-algebra, that is,
-a free family of self-adjoint semicircular elements of variances `s a`. For every self-adjoint star
-polynomial `p`, almost surely the empirical spectral measure of `p` evaluated at the Wigner
-matrices of size `n + 1` converges weakly to the law of `p(σ)` under `φ`. -/
+/-- *Spectral limits of self-adjoint polynomials in independent Wigner matrices.* Under the
+hypotheses of {name}`TauCeti.ae_tendstoInMoments_wignerMatrix`, let {lean}`σ` be a self-adjoint
+semicircular system with covariance {lean}`diagonal s` for a positive linear functional {lean}`φ` on
+a C⋆-algebra, that is, a free family of self-adjoint semicircular elements of variances $`s(a)`. For
+every self-adjoint star polynomial {lean}`p`, almost surely the empirical spectral measure of
+{lean}`p` evaluated at the Wigner matrices of size $`n + 1` converges weakly to the law of
+$`p(\sigma)` under {lean}`φ`. -/
 theorem ae_tendsto_spectralMeasure_lift_wignerMatrix [Countable κ] [DecidableEq κ]
     {A : Type*} [CStarAlgebra A] [PartialOrder A] [StarOrderedRing A] {φ : A →ₚ[ℂ] ℂ}
     {σ : κ → A} {s : κ → ℝ} (hσsa : ∀ a, IsSelfAdjoint (σ a))

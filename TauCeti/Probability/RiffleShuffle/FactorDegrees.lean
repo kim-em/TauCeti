@@ -8,26 +8,29 @@ module
 public import TauCeti.FieldTheory.Finite.Irreducible.CycleType
 public import TauCeti.Probability.RiffleShuffle.Basic
 import TauCeti.GroupTheory.Perm.Partition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Riffle shuffles and factor degrees
 
-For a finite field of size `q` and the discrete measurable space on permutations,
-`TauCeti.Probability.riffleShuffle_partition_eq_factorDegrees` identifies the distribution
-of the cycle lengths of a `q`-shuffle of `n` cards with that of the irreducible factor degrees
-of a uniformly random monic polynomial of degree `n`. The bijection from
-`TauCeti.exists_equiv_partition_standardize_eq_factorDegrees` matches the shuffle words of
+For a finite field of size $`q` and the discrete measurable space on permutations,
+{forward}`TauCeti.Probability.riffleShuffle_partition_eq_factorDegrees` identifies the distribution
+of the cycle lengths of a $`q`-shuffle of $`n` cards with that of the irreducible factor degrees
+of a uniformly random monic polynomial of degree $`n`. The bijection from
+{name}`TauCeti.exists_equiv_partition_standardize_eq_factorDegrees` matches the shuffle words of
 each cycle type with the coefficient tuples of that factorization type.
 For a single cycle type, it suffices that the event be null-measurable for the shuffle law.
-The word count then gives its mass by `TauCeti.Probability.riffleShuffle_apply₀`.
+The word count then gives its mass by {name}`TauCeti.Probability.riffleShuffle_apply₀`.
 
 ## References
 
-* P. Diaconis, M. McGrath and J. Pitman, *Riffle shuffles, cycles, and descents*,
+* P. Diaconis, M. McGrath and J. Pitman, _Riffle shuffles, cycles, and descents_,
   Combinatorica 15 (1995), 11–29.
-* J. Fulman, *Affine shuffles, shuffles with cuts, the Whitehouse module, and patience sorting*,
+* J. Fulman, _Affine shuffles, shuffles with cuts, the Whitehouse module, and patience sorting_,
   §1, p. 3, arXiv:math/9910087v3, for the distributional statement.
-* R. P. Stanley, *Generalized riffle shuffles and quasisymmetric functions*, Theorem 3.1
+* R. P. Stanley, _Generalized riffle shuffles and quasisymmetric functions_, Theorem 3.1
   and the subsequent remark, arXiv:math/9912025v4.
 -/
 
@@ -35,16 +38,16 @@ open MeasureTheory Polynomial UniqueFactorizationMonoid
 
 namespace TauCeti.Probability
 
-/-- **The Diaconis–McGrath–Pitman theorem.** Over a finite field `F` of size `q`, the probability
-that the cycle lengths of a `q`-shuffle of `n` cards, including fixed points, form the multiset
-`μ` equals the probability that the irreducible factor degrees of a uniform monic polynomial
-of degree `n` over `F`, counted with multiplicity, form `μ`.
+/-- *The Diaconis–McGrath–Pitman theorem.* Over a finite field {lean}`F` of size $`q`, the
+probability that the cycle lengths of a $`q`-shuffle of {lean}`n` cards, including fixed points,
+form the multiset {lean}`μ` equals the probability that the irreducible factor degrees of a uniform
+monic polynomial of degree {lean}`n` over {lean}`F`, counted with multiplicity, form {lean}`μ`.
 
 The cycle event must be null-measurable for the shuffle law. This holds automatically in
-the discrete space. Given a measurability proof `hμ`, pass `hμ.nullMeasurableSet`.
+the discrete space. Given a measurability proof {lean}`hμ`, pass {lean}`hμ.nullMeasurableSet`.
 
-For infinite fields `Nat.card F = 0`, so both sides vanish for positive `n`. At `n = 0`
-the empty permutation and the polynomial `1` both have empty type. -/
+For infinite fields {lean}`Nat.card F = 0`, so both sides vanish for positive {lean}`n`. At $`n = 0`
+the empty permutation and the polynomial $`1` both have empty type. -/
 public theorem riffleShuffle_partition_eq_factorDegrees (F : Type*) [Field F] [DecidableEq F]
     (n : ℕ) [MeasurableSpace (Equiv.Perm (Fin n))] (μ : Multiset ℕ)
     (hμ : NullMeasurableSet {σ : Equiv.Perm (Fin n) | σ.partition.parts = μ}

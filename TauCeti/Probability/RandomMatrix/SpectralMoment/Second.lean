@@ -9,14 +9,16 @@ public import TauCeti.Probability.RandomMatrix.Wigner.Basic
 public import TauCeti.Analysis.Matrix.SpectralMeasure.Basic
 public import TauCeti.Probability.Moments.Variance
 
+set_option doc.verso true
+
 /-!
 # Second spectral moment of a Wigner matrix
 
 The second empirical spectral moment is the normalized squared Frobenius norm. Its
 upper-triangular expansion counts each off-diagonal coordinate twice. Pairwise independent
-square-integrable squared coordinate norms with uniformly bounded variances give an `O(n⁻²)`
+square-integrable squared coordinate norms with uniformly bounded variances give an $`O(n^{-2})`
 variance bound. On a finite measure space, pairwise uncorrelated square-integrable squared
-coordinate norms with uniformly bounded variances give an `O(n⁻²)` tail bound.
+coordinate norms with uniformly bounded variances give an $`O(n^{-2})` tail bound.
 -/
 
 public section
@@ -101,8 +103,8 @@ omit [MeasurableSpace Ω] in
     wignerCoordinateSquare ξ η n (.inr i) ω = η i.val ω ^ 2 := by
   simp [wignerCoordinateSquare, Complex.norm_real, Real.norm_eq_abs]
 
-/-- The squared coordinate norms of the `n × n` corner are independent when its finite family of
-Wigner coordinates is. -/
+/-- The squared coordinate norms of the $`n \times n` corner are independent when its finite family
+of Wigner coordinates is. -/
 theorem wignerCoordinateSquare_independent {n : ℕ}
     (h : iIndepFun (fun k ω ↦ wignerCoordinates ξ η n ω k) P) :
     iIndepFun (wignerCoordinateSquare ξ η n) P := by
@@ -113,8 +115,8 @@ theorem wignerCoordinateSquare_independent {n : ℕ}
   cases k <;> simp only [wignerCoordinateSquare_inl, wignerCoordinateSquare_inr,
     Function.comp_apply, wignerCoordinates_inl, wignerCoordinates_inr]
 
-/-- Joint independence of the finite family of Wigner coordinates of the `n × n` corner implies
-pairwise independence of its squared coordinate norms. -/
+/-- Joint independence of the finite family of Wigner coordinates of the $`n \times n` corner
+implies pairwise independence of its squared coordinate norms. -/
 theorem wignerCoordinateSquare_pairwise_independent {n : ℕ}
     (h : iIndepFun (fun k ω ↦ wignerCoordinates ξ η n ω k) P) :
     Pairwise fun i j ↦ IndepFun (wignerCoordinateSquare ξ η n i)
@@ -184,7 +186,7 @@ private theorem wignerCoordinate_variance_bound (n : ℕ)
           mul_le_mul_of_nonneg_right hc (by positivity)
     _ = 8 * V / (n + 1 : ℝ) ^ 2 := by field_simp; ring
 
-/-- The variance of the second spectral moment is `O(n⁻²)` when the squared coordinate norms are
+/-- The variance of the second spectral moment is $`O(n^{-2})` when the squared coordinate norms are
 pairwise independent, square-integrable, and have uniformly bounded variances. -/
 theorem variance_second_spectralMoment_le
     (n : ℕ) {V : ℝ}
@@ -200,7 +202,7 @@ theorem variance_second_spectralMoment_le
   exact wignerCoordinate_variance_bound n hvar
 
 /-- On a finite measure space, the second spectral moment concentrates around its integral (its
-mean when `P` is a probability measure) if the squared coordinate norms are square-integrable,
+mean when {lean}`P` is a probability measure) if the squared coordinate norms are square-integrable,
 pairwise uncorrelated, and have uniformly bounded variances. -/
 theorem measure_second_spectralMoment_sub_integral_ge [IsFiniteMeasure P]
     (n : ℕ) {V : ℝ}

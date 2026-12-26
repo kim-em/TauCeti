@@ -7,6 +7,8 @@ module
 
 public import TauCeti.Probability.Process.Array
 
+set_option doc.verso true
+
 /-!
 # Cell and ordered-pair observations of arrays
 
@@ -25,8 +27,8 @@ here; invariance of their laws requires separate hypotheses on the array law.
 ## References
 
 * D. Aldous, "Representations for partially exchangeable arrays of random variables",
-  *Journal of Multivariate Analysis* 11 (1981), 581--598.
-* O. Kallenberg, *Probabilistic Symmetries and Invariance Principles*, Springer, 2005, Chapter 7.
+  _Journal of Multivariate Analysis_ 11 (1981), 581--598.
+* O. Kallenberg, _Probabilistic Symmetries and Invariance Principles_, Springer, 2005, Chapter 7.
 -/
 
 public section
@@ -39,7 +41,7 @@ variable {α : Type*}
 
 /-! ## Cell contexts -/
 
-/-- The hidden block and the two hidden strips adjacent to cell `(i,j)`. The first component
+/-- The hidden block and the two hidden strips adjacent to cell $`(i,j)`. The first component
 contains the block and the row strip, and the second contains the column strip. -/
 def cellContext (e f : ℕ → ℕ) (i j : ℕ) (x : ℕ × ℕ → α) :
     ((ℕ × ℕ → α) × (ℕ → α)) × (ℕ → α) :=
@@ -128,11 +130,12 @@ theorem offDiagonalPairContext_pairReindex (e : ℕ → ℕ) (i j : ℕ)
 
 /-! ## Square contexts -/
 
-/-- The square context of the ordered pair `(i, j)` of visible vertices: the contexts of both
-directed cells, that is the hidden block and the strips of `i` and of `j` against the hidden
-vertices, together with the two diagonal entries `x (i, i)` and `x (j, j)`. When `i` and `j` are
-distinct and outside the hidden range, its entries are exactly those of the square spanned by
-the hidden vertices and `i`, `j`, other than `(i, j)` and `(j, i)`. -/
+/-- The square context of the ordered pair $`(i, j)` of visible vertices: the contexts of both
+directed cells, that is the hidden block and the strips of {lean}`i` and of {lean}`j` against the
+hidden vertices, together with the two diagonal entries {lean}`x (i, i)` and {lean}`x (j, j)`. When
+{lean}`i` and {lean}`j` are distinct and outside the hidden range, its entries are exactly those of
+the square spanned by the hidden vertices and {lean}`i`, {lean}`j`, other than $`(i, j)` and
+$`(j, i)`. -/
 def offDiagonalPairSquareContext (e : ℕ → ℕ) (i j : ℕ) (x : ℕ × ℕ → α) :=
   (offDiagonalPairContext e i j x, (x (i, i), x (j, j)))
 
@@ -175,7 +178,7 @@ theorem offDiagonalPairSquareContext_pairReindex (e : ℕ → ℕ) (i j : ℕ)
 
 variable (e : ℕ → ℕ) (i j : ℕ)
 
-/-- The square context of `(i, j)` read off the crossing strips and the diagonal: every position
+/-- The square context of $`(i, j)` read off the crossing strips and the diagonal: every position
 the context looks at lies in a hidden row, in a hidden column, or on the diagonal. -/
 def offDiagonalPairSquareContextOfStripsAndDiagonal
     (y : (((Set.univ ×ˢ Set.range e) ∪ (Set.range e ×ˢ Set.univ) ∪ {p : ℕ × ℕ | p.1 = p.2} :

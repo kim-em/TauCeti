@@ -9,26 +9,28 @@ public import TauCeti.MeasureTheory.Integral.LayerCake
 public import TauCeti.Probability.Renewal.Lattice.Basic
 public import Mathlib.MeasureTheory.Measure.WithDensity
 
+set_option doc.verso true
+
 /-!
 # The equilibrium excess-life distribution
 
-For an interarrival law `F` on the half-line with finite positive extended mean `μ`,
-the equilibrium excess-life distribution has density `F((t, ∞)) / μ` for `t > 0`
-and zero density for `t ≤ 0`. This file constructs that measure on `ℝ`, proves
+For an interarrival law $`F` on the half-line with finite positive extended mean $`\mu`,
+the equilibrium excess-life distribution has density $`F((t, \infty)) / \mu` for $`t > 0`
+and zero density for $`t \le 0`. This file constructs that measure on $`\mathbb{R}`, proves
 normalization, and computes its distribution function. The layer-cake identity
 identifies the integral of the tail with the extended mean. The survival function is the
 normalized expected truncated gap. Equivalently it is the normalized integral of the shifted
 interarrival tail, the forcing term in the renewal equation for the excess tail.
 
-This is the candidate limiting distribution of the residual waiting time in an
-ordinary renewal process. Its construction does not require a nonlattice law, and no
-convergence assertion is made here; for any nonlattice measure on `ℝ≥0`, normalization holds
-precisely when the extended first moment is finite. Taking the inverse in `ℝ≥0∞` also makes
-the infinite-mean case explicit: the resulting measure is zero, not a probability.
+This is the candidate limiting distribution of the residual waiting time in an ordinary renewal
+process. Its construction does not require a nonlattice law, and no convergence assertion is made
+here; for any nonlattice measure on $`\mathbb{R}\ge0`, normalization holds precisely when the
+extended first moment is finite. Taking the inverse in $`\mathbb{R}\ge0\infty` also makes the
+infinite-mean case explicit: the resulting measure is zero, not a probability.
 
 ## References
 
-* William Feller, *An Introduction to Probability Theory and Its Applications*,
+* William Feller, _An Introduction to Probability Theory and Its Applications_,
   vol. II, second edition, Wiley, 1971, Chapter XI, on the limiting excess life.
 -/
 
@@ -41,9 +43,9 @@ open scoped ENNReal NNReal
 
 namespace MeasureTheory.Measure
 
-/-- The equilibrium excess-life measure of an interarrival measure `F` on `ℝ≥0`.
+/-- The equilibrium excess-life measure of an interarrival measure {lean}`F` on $`\mathbb{R}\ge0`.
 It is a probability measure when the extended mean is finite and positive.
-The measure lives on `ℝ` and is concentrated on the positive half-line. -/
+The measure lives on $`\mathbb{R}` and is concentrated on the positive half-line. -/
 def equilibriumExcessLaw (F : Measure ℝ≥0) : Measure ℝ :=
   (volume.restrict (Ioi 0)).withDensity fun t =>
     (∫⁻ u, (u : ℝ≥0∞) ∂F)⁻¹ * F {u | t < (u : ℝ)}
@@ -54,8 +56,9 @@ theorem equilibriumExcessLaw_def (F : Measure ℝ≥0) :
     equilibriumExcessLaw F = (volume.restrict (Ioi 0)).withDensity (fun t =>
       (∫⁻ u, (u : ℝ≥0∞) ∂F)⁻¹ * F {u | t < (u : ℝ)}) := (rfl)
 
-/-- Relative to Lebesgue measure on the whole real line, the equilibrium excess-life
-density is `t ↦ (∫⁻ u, u ∂F)⁻¹ * F((t, ∞))` on `(0, ∞)` and zero on `(-∞, 0]`. -/
+/-- Relative to Lebesgue measure on the whole real line, the equilibrium excess-life density is
+$`t \mapsto \left(\int^{-} u \, \partial F(u)\right)^{-1} F((t, \infty))` on $`(0, \infty)` and zero
+on $`(-\infty, 0]`. -/
 theorem equilibriumExcessLaw_eq_withDensity (F : Measure ℝ≥0) :
     equilibriumExcessLaw F = volume.withDensity
       ((Ioi 0).indicator fun t => (∫⁻ u, (u : ℝ≥0∞) ∂F)⁻¹ * F {u | t < (u : ℝ)}) := by
@@ -84,7 +87,7 @@ zero and infinite means. -/
   simpa using (lintegral_eq_lintegral_meas_lt F
     (ae_of_all _ fun u => u.coe_nonneg) measurable_coe_nnreal_real.aemeasurable).symm
 
-/-- The equilibrium excess-life measure has total mass at most one for every measure `F`,
+/-- The equilibrium excess-life measure has total mass at most one for every measure {lean}`F`,
 and is therefore always finite. -/
 instance (F : Measure ℝ≥0) : IsFiniteMeasure (equilibriumExcessLaw F) :=
   ⟨by simp [lt_top_iff_ne_top]⟩
@@ -114,9 +117,9 @@ theorem isProbabilityMeasure_equilibriumExcessLaw_iff_of_measure_singleton_lt_on
   filter_upwards [hae] with u hu
   simpa using hu
 
-/-- For a nonlattice measure on `ℝ≥0` (in particular, a nonlattice probability interarrival
-law), the equilibrium excess-life measure is a probability measure (equivalently, has total
-mass one) precisely when the extended first moment is finite. -/
+/-- For a nonlattice measure on $`\mathbb{R}\ge0` (in particular, a nonlattice probability
+interarrival law), the equilibrium excess-life measure is a probability measure (equivalently, has
+total mass one) precisely when the extended first moment is finite. -/
 theorem isProbabilityMeasure_equilibriumExcessLaw_iff_of_not_isLattice
     (F : Measure ℝ≥0) (hNL : ¬ F.IsLattice) :
     IsProbabilityMeasure F.equilibriumExcessLaw ↔ (∫⁻ u, (u : ℝ≥0∞) ∂F) ≠ ∞ := by
@@ -158,7 +161,7 @@ theorem equilibriumExcessLaw_Iic (F : Measure ℝ≥0) (x : ℝ) :
   simp [equilibriumExcessLaw_Iic]
 
 /-- The real distribution function is the integrated tail divided by the extended mean.
-Taking the inverse before converting to `ℝ` also covers infinite mean without treating a
+Taking the inverse before converting to $`\mathbb{R}` also covers infinite mean without treating a
 nonintegrable Bochner integral as an expectation. -/
 theorem equilibriumExcessLaw_real_Iic (F : Measure ℝ≥0) [IsFiniteMeasure F] (x : ℝ) :
     (equilibriumExcessLaw F).real (Iic x) = ((∫⁻ u, (u : ℝ≥0∞) ∂F)⁻¹).toReal *
@@ -227,7 +230,7 @@ theorem equilibriumExcessLaw_Ioi (F : Measure ℝ≥0) (x : ℝ≥0) :
 
 /-- The normalized integral of the excess-tail forcing is exactly the real equilibrium
 tail. With finite mean the forcing is integrable by
-`integrableOn_Ioi_measureReal_tail_add`; with infinite mean both coefficients are zero. -/
+{name}`integrableOn_Ioi_measureReal_tail_add`; with infinite mean both coefficients are zero. -/
 theorem equilibriumExcessLaw_real_Ioi_eq_integral_tail_add (F : Measure ℝ≥0) (x : ℝ≥0) :
     F.equilibriumExcessLaw.real (Ioi (x : ℝ)) =
       ((∫⁻ u, (u : ℝ≥0∞) ∂F)⁻¹).toReal *

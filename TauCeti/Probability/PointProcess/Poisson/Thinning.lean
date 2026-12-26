@@ -17,37 +17,47 @@ import TauCeti.Probability.Distributions.Bernoulli.Measurability
 import TauCeti.Probability.Independence.Map
 import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 import TauCeti.Probability.PointProcess.Poisson.IntegerValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Independent thinning of Poisson random measures and temporal processes
 
-Selecting occurrences from a marked Poisson random measure on `X × E` according to disjoint
-measurable subsets produces mutually independent random measures on `X`; for composition-product
-intensities `Λ ⊗ₘ κ`, each projected slice is a Poisson random measure whose intensity weights `Λ`
-by the corresponding section masses. Combining this splitting mechanism with the Poisson Marking
-Theorem (`IsPoissonRandomMeasure.exists_isMarkovKernel_marking`) yields independent thinning of an
-uncoloured Poisson random measure `N` on a standard Borel space via realization-level Markov
-kernels:
+Selecting occurrences from a marked Poisson random measure on $`X \times E` according to disjoint
+measurable subsets produces mutually independent random measures on $`X`; for composition-product
+intensities $`\Lambda \otimes_m \kappa`, each projected slice is a Poisson random measure whose
+intensity weights $`\Lambda` by the corresponding section masses. Combining this splitting mechanism
+with the Poisson Marking Theorem
+({name (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_isMarkovKernel_marking)}`IsPoissonRandomMeasure.exists_isMarkovKernel_marking`)
+yields independent thinning of an uncoloured Poisson random measure $`N` on a standard Borel space
+via realization-level Markov kernels:
 
-* For a Markov kernel `κ : Kernel X ι` into a countable discrete colour space `ι`, marking
-  occurrences of `N` with `κ` and projecting each singleton colour slice produces a
-  realization-level Markov kernel `η : Kernel (Measure X) (ι → Measure X)` whose output coordinates
-  under `P ⊗ₘ η.comap N hN.measurable` are mutually independent Poisson random measures with
-  intensities `Λ.withDensity (fun x ↦ κ x {i})` that superpose to `N` almost surely
-  (`IsPoissonRandomMeasure.exists_categorical_thinning`).
-* Specializing to `ι = Bool` and `Ber(true, false, p x)` yields location-dependent `p`-thinning
-  (`IsPoissonRandomMeasure.exists_bernoulli_thinning_of_measurable`) and constant-probability
-  Bernoulli thinning (`IsPoissonRandomMeasure.exists_bernoulli_thinning`), including `p = 0, 1` and
-  zero ground intensity `Λ = 0`.
-* Specializing to homogeneous temporal intensity `r • nnvolume` on `ℝ≥0` (including zero rate
-  `r = 0` and boundary probabilities `p = 0, 1`) yields a realization-level Markov kernel
-  `η : Kernel (Measure ℝ≥0) (Measure ℝ≥0 × Measure ℝ≥0)` producing independent Poisson random
-  measures of rates `p * r` and `(1 - p) * r` that sum to `N` almost surely
-  (`IsPoissonRandomMeasure.exists_bernoulli_thinning_smul_nnvolume`).
+* For a Markov kernel $`\kappa` from $`X` to $`\iota` into a countable discrete colour space
+  $`\iota`, marking occurrences of $`N` with $`\kappa` and projecting each singleton colour slice
+  produces a realization-level Markov kernel $`\eta` from $`\operatorname{Measure}(X)` to
+  $`\iota \to \operatorname{Measure}(X)` whose output coordinates under
+  $`P \otimes_m \operatorname{comap}(\eta, N)` are mutually independent Poisson random measures with
+  intensities $`\Lambda` with density $`x \mapsto \kappa(x)(\{i\})` that superpose to $`N` almost
+  surely
+  ({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_categorical_thinning)}`IsPoissonRandomMeasure.exists_categorical_thinning`).
+* Specializing to {forward_lean}`ι = Bool` and
+  $`\operatorname{Ber}(\mathrm{true}, \mathrm{false}, p(x))` yields location-dependent $`p`-thinning
+  ({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_bernoulli_thinning_of_measurable)}`IsPoissonRandomMeasure.exists_bernoulli_thinning_of_measurable`)
+  and constant-probability Bernoulli thinning
+  ({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_bernoulli_thinning)}`IsPoissonRandomMeasure.exists_bernoulli_thinning`),
+  including $`p = 0, 1` and zero ground intensity $`\Lambda = 0`.
+* Specializing to homogeneous temporal intensity $`r \cdot \operatorname{nnvolume}` on
+  $`\mathbb{R}\ge0` (including zero rate $`r = 0` and boundary probabilities $`p = 0, 1`) yields a
+  realization-level Markov kernel $`\eta` from $`\operatorname{Measure}(\mathbb{R}\ge0)` to
+  $`\operatorname{Measure}(\mathbb{R}\ge0) \times \operatorname{Measure}(\mathbb{R}\ge0)` producing
+  independent Poisson random measures of rates $`p \cdot r` and $`(1 - p) \cdot r` that sum to $`N`
+  almost surely
+  ({forward (full := TauCeti.Probability.IsPoissonRandomMeasure.exists_bernoulli_thinning_smul_nnvolume)}`IsPoissonRandomMeasure.exists_bernoulli_thinning_smul_nnvolume`).
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapter 5 (Corollaries 5.8–5.9, independent thinning) and Chapter 7 (Poisson processes on
   the half-line).
 -/
@@ -66,9 +76,9 @@ section MarkedProjection
 variable {Ω X E : Type*} [MeasurableSpace Ω] [MeasurableSpace X] [MeasurableSpace E]
   {P : Measure Ω} {Λ : Measure X} {κ : Kernel X E} {M : Ω → Measure (X × E)}
 
-/-- Restricting a Poisson random measure with composition-product intensity `Λ ⊗ₘ κ` to a
-measurable set `A` and projecting onto `X` gives a Poisson random measure whose intensity weights
-`Λ` by the section masses `x ↦ κ x (Prod.mk x ⁻¹' A)`. -/
+/-- Restricting a Poisson random measure with composition-product intensity {lean}`Λ ⊗ₘ κ` to a
+measurable set {lean}`A` and projecting onto {lean}`X` gives a Poisson random measure whose
+intensity weights {lean}`Λ` by the section masses {lean}`fun x ↦ κ x (Prod.mk x ⁻¹' A)`. -/
 theorem IsPoissonRandomMeasure.map_fst_restrict_compProd [SFinite Λ] [IsSFiniteKernel κ]
     (hM : IsPoissonRandomMeasure P M (Λ ⊗ₘ κ)) {A : Set (X × E)} (hA : MeasurableSet A) :
     IsPoissonRandomMeasure P (fun ω ↦ ((M ω).restrict A).map Prod.fst)
@@ -76,8 +86,8 @@ theorem IsPoissonRandomMeasure.map_fst_restrict_compProd [SFinite Λ] [IsSFinite
   simpa only [Measure.map_fst_restrict_compProd_eq_withDensity Λ κ hA] using
     (hM.restrict hA).map measurable_fst
 
-/-- Projecting occurrences whose marks fall in a measurable mark set `B` produces a Poisson random
-measure on `X` with intensity `Λ.withDensity (fun x ↦ κ x B)`. -/
+/-- Projecting occurrences whose marks fall in a measurable mark set {lean}`B` produces a Poisson
+random measure on {lean}`X` with intensity {lean}`Λ.withDensity (fun x ↦ κ x B)`. -/
 theorem IsPoissonRandomMeasure.map_fst_restrict_univ_prod_compProd [SFinite Λ] [IsSFiniteKernel κ]
     (hM : IsPoissonRandomMeasure P M (Λ ⊗ₘ κ)) {B : Set E} (hB : MeasurableSet B) :
     IsPoissonRandomMeasure P (fun ω ↦ ((M ω).restrict (univ ×ˢ B)).map Prod.fst)
@@ -101,12 +111,13 @@ private theorem measurable_sliceFamily {X ι : Type*} [MeasurableSpace X] [Measu
 variable {Ω X : Type*} [MeasurableSpace Ω] [MeasurableSpace X] [StandardBorelSpace X]
   {P : Measure Ω} {N : Ω → Measure X} {Λ : Measure X} [SigmaFinite Λ]
 
-/-- **Countable categorical thinning of an uncoloured Poisson random measure** (Last–Penrose,
-Corollary 5.9). Independently classifying occurrences of `N` with a Markov kernel
-`κ : Kernel X ι` into a countable discrete colour space `ι` yields a realization-level Markov kernel
-`η : Kernel (Measure X) (ι → Measure X)` whose colour components under
-`P ⊗ₘ η.comap N hN.measurable` are mutually independent Poisson random measures with intensities
-`Λ.withDensity (fun x ↦ κ x {i})` that superpose to `N` almost surely. -/
+/-- *Countable categorical thinning of an uncoloured Poisson random measure* (Last–Penrose,
+Corollary 5.9). Independently classifying occurrences of {lean}`N` with a Markov kernel
+{lean}`κ : Kernel X ι` into a countable discrete colour space {lean}`ι` yields a realization-level
+Markov kernel $`\eta` from $`\operatorname{Measure}(X)` to $`\iota \to \operatorname{Measure}(X)`
+whose colour components under $`P \otimes_m \operatorname{comap}(\eta, N)` are mutually independent
+Poisson random measures with intensities $`\Lambda` with density $`x \mapsto \kappa(x)(\{i\})` that
+superpose to {lean}`N` almost surely. -/
 theorem IsPoissonRandomMeasure.exists_categorical_thinning {ι : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X ι) [IsMarkovKernel κ] :
@@ -152,8 +163,8 @@ theorem IsPoissonRandomMeasure.exists_categorical_thinning {ι : Type*} [Countab
     rw [Measure.sum_map_fst_restrict_univ_prod_singleton, hw]
 
 /-- Homogeneous categorical thinning specialization of
-`IsPoissonRandomMeasure.exists_categorical_thinning` for a fixed colour distribution `Q`: each
-colour `i` receives intensity `(Q {i}) • Λ`. -/
+{name}`IsPoissonRandomMeasure.exists_categorical_thinning` for a fixed colour distribution
+{lean}`Q`: each colour $`i` receives intensity $`Q(\{i\}) \cdot \Lambda`. -/
 theorem IsPoissonRandomMeasure.exists_categorical_thinning_const {ι : Type*} [Countable ι]
     [MeasurableSpace ι] [MeasurableSingletonClass ι]
     (hN : IsPoissonRandomMeasure P N Λ) (Q : Measure ι) [IsProbabilityMeasure Q] :
@@ -166,8 +177,9 @@ theorem IsPoissonRandomMeasure.exists_categorical_thinning_const {ι : Type*} [C
   simp only [Kernel.const_apply, withDensity_const] at hP
   exact ⟨η, hη, hP, hind, hsum⟩
 
-/-- Binary specialization of `IsPoissonRandomMeasure.exists_categorical_thinning` transporting the
-`Bool`-indexed output along `MeasurableEquiv.boolArrowEquivProd` into `(true, false)` order. -/
+/-- Binary specialization of {name}`IsPoissonRandomMeasure.exists_categorical_thinning` transporting
+the {name}`Bool`-indexed output along {name}`MeasurableEquiv.boolArrowEquivProd` into
+{lean}`(true, false)` order. -/
 private theorem exists_bool_thinning
     (hN : IsPoissonRandomMeasure P N Λ) (κ : Kernel X Bool) [IsMarkovKernel κ] :
     ∃ η : Kernel (Measure X) (Measure X × Measure X),
@@ -214,12 +226,14 @@ private theorem exists_bool_thinning
     rw [hE_snd_fst, hE_snd_snd, hE_fst, ← Measure.sum_bool]
     exact hw
 
-/-- **Independent `p`-thinning of an uncoloured Poisson random measure** (Last–Penrose,
-Corollary 5.8). For a measurable retention probability `p : X → unitInterval`, independently
-marking occurrences of `N` with `Ber(true, false, p x)` and splitting by the mark produces a
-realization-level Markov kernel `η : Kernel (Measure X) (Measure X × Measure X)` whose two output
-coordinates under `P ⊗ₘ η.comap N hN.measurable` are independent Poisson random measures with
-intensities weighted by `p` and `1 - p` that sum to `N` almost surely. -/
+/-- *Independent {lean}`p`-thinning of an uncoloured Poisson random measure* (Last–Penrose,
+Corollary 5.8). For a measurable retention probability {lean}`p : X → unitInterval`, independently
+marking occurrences of {lean}`N` with $`\operatorname{Ber}(\mathrm{true}, \mathrm{false}, p(x))` and
+splitting by the mark produces a realization-level Markov kernel $`\eta` from
+$`\operatorname{Measure}(X)` to $`\operatorname{Measure}(X) \times \operatorname{Measure}(X)` whose
+two output coordinates under $`P \otimes_m \operatorname{comap}(\eta, N)` are independent Poisson
+random measures with intensities weighted by {lean}`p` and $`1 - p` that sum to {lean}`N` almost
+surely. -/
 theorem IsPoissonRandomMeasure.exists_bernoulli_thinning_of_measurable
     (hN : IsPoissonRandomMeasure P N Λ) {p : X → unitInterval} (hp : Measurable p) :
     ∃ η : Kernel (Measure X) (Measure X × Measure X),
@@ -245,8 +259,8 @@ theorem IsPoissonRandomMeasure.exists_bernoulli_thinning_of_measurable
         ← unitInterval.toNNReal_add_toNNReal_symm (p x), add_tsub_cancel_left]
   exact ⟨η, hη, htrue ▸ h₁, hfalse ▸ h₂, hind, hadd⟩
 
-/-- **Constant-probability Bernoulli thinning of an uncoloured Poisson random measure**, including
-the boundary probabilities `p = 0` and `p = 1` and zero ground intensity `Λ = 0`. -/
+/-- *Constant-probability Bernoulli thinning of an uncoloured Poisson random measure*, including
+the boundary probabilities $`p = 0` and $`p = 1` and zero ground intensity $`\Lambda = 0`. -/
 theorem IsPoissonRandomMeasure.exists_bernoulli_thinning
     (hN : IsPoissonRandomMeasure P N Λ) (p : unitInterval) :
     ∃ η : Kernel (Measure X) (Measure X × Measure X),
@@ -266,15 +280,17 @@ end CategoricalAndBernoulliThinning
 
 section Temporal
 
-/-- **Bernoulli thinning of a homogeneous temporal Poisson process on `ℝ≥0`**, including boundary
-probabilities `p = 0, 1` and zero rate `r = 0`. Thinning a Poisson random measure of rate `r` with
-success probability `p` produces a realization-level Markov kernel
-`η : Kernel (Measure ℝ≥0) (Measure ℝ≥0 × Measure ℝ≥0)` whose two outputs under
-`P ⊗ₘ η.comap N hN.measurable` are independent homogeneous Poisson random measures of rates
-`p * r` and `(1 - p) * r` that sum to `N` almost surely; combined with
-`ProbabilityTheory.IndepFun.natFloor_toNNReal` and
-`IsPoissonRandomMeasure.ae_forall_nat_count_add_eq`, their cumulative-count paths are independent
-and add to the original count path simultaneously for all `t : ℝ≥0`. -/
+/-- *Bernoulli thinning of a homogeneous temporal Poisson process on $`\mathbb{R}\ge0`*, including
+boundary probabilities $`p = 0, 1` and zero rate $`r = 0`. Thinning a Poisson random measure of rate
+{lean}`r` with success probability {lean}`p` produces a realization-level Markov kernel $`\eta` from
+$`\operatorname{Measure}(\mathbb{R}\ge0)` to
+$`\operatorname{Measure}(\mathbb{R}\ge0) \times \operatorname{Measure}(\mathbb{R}\ge0)` whose two
+outputs under $`P \otimes_m \operatorname{comap}(\eta, N)` are independent homogeneous Poisson
+random measures of rates $`p \cdot r` and $`(1 - p) \cdot r` that sum to {lean}`N` almost surely;
+combined with {name}`ProbabilityTheory.IndepFun.natFloor_toNNReal` and
+{name (scope := "TauCeti.Probability.PointProcess.Poisson.Count")}`TauCeti.Probability.IsPoissonRandomMeasure.ae_forall_nat_count_add_eq`,
+their cumulative-count paths are independent and add to the original count path simultaneously for
+all $`t : \mathbb{R}\ge0`. -/
 theorem IsPoissonRandomMeasure.exists_bernoulli_thinning_smul_nnvolume {Ω : Type*}
     [MeasurableSpace Ω] {P : Measure Ω} {N : Ω → Measure ℝ≥0} {r : ℝ≥0}
     (hN : IsPoissonRandomMeasure P N ((r : ℝ≥0∞) • nnvolume)) (p : unitInterval) :

@@ -9,6 +9,8 @@ public import TauCeti.Probability.Renewal.Measure
 public import TauCeti.MeasureTheory.Measure.Vague
 public import TauCeti.MeasureTheory.Constructions.BorelSpace.Basic
 
+set_option doc.verso true
+
 /-!
 # Interval masses of constant vague renewal limits
 
@@ -20,7 +22,7 @@ are retained, even when the interarrival law has an atom at zero.
 
 ## References
 
-* W. Feller, *An Introduction to Probability Theory and Its Applications*, volume II,
+* W. Feller, _An Introduction to Probability Theory and Its Applications_, volume II,
   second edition (1971), Chapter XI.
 -/
 

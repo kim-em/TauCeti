@@ -18,101 +18,109 @@ import TauCeti.MeasureTheory.Integral.PolarCoord
 import TauCeti.MeasureTheory.Measure.Haar.NormedSpace
 import TauCeti.Probability.Determinantal.PolynomialEnsemble
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.MixedMoments
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of the complex Ginibre ensemble
 
-The eigenvalues of an `n × n` complex Ginibre matrix have the density
-`(π ^ n ∏_{k=1}^{n} k!)⁻¹ e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|²` on `ℂ ^ n` with respect to planar
-Lebesgue measure (Ginibre 1965; Hough–Krishnapur–Peres–Virág, §6.3). The **Ginibre functions**
-`φₖ(z) = (π k!) ^ (-1 / 2) z ^ k e^{-|z|² / 2}`, `k < n`, are orthonormal in `L²(ℂ)`, and their
-evaluation matrix is a Vandermonde matrix in the points `zⱼ`, rescaled by the weights
-`e^{-|zⱼ|² / 2}` and the normalizations `(π k!) ^ (-1 / 2)`. So the density above is the
-determinantal density of the family `φₖ`, and the ensemble is the finite determinantal ensemble
-with the **complex Ginibre kernel**
-`K(z, w) = ∑_{k<n} φₖ(z) conj (φₖ(w)) = π⁻¹ e^{-(|z|² + |w|²) / 2} ∑_{k<n} (z conj w) ^ k / k!`
-relative to Lebesgue measure on `ℂ`.
+The eigenvalues of an $`n \times n` complex Ginibre matrix have the density
+$`(\pi^n \prod_{k=1}^{n} k!)^{-1} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2` on $`\mathbb{C}^n`
+with respect to planar Lebesgue measure (Ginibre 1965; Hough–Krishnapur–Peres–Virág, §6.3). The
+*Ginibre functions* $`\varphi_k(z) = (\pi k!)^{-1/2} z^k e^{-|z|^2 / 2}`, $`k < n`, are orthonormal
+in $`L^2(\mathbb{C})`, and their evaluation matrix is a Vandermonde matrix in the points $`z_j`,
+rescaled by the weights $`e^{-|z_j|^2 / 2}` and the normalizations $`(\pi k!)^{-1 / 2}`. So the
+density above is the determinantal density of the family $`\varphi_k`, and the ensemble is the
+finite determinantal ensemble with the *complex Ginibre kernel*
+$`K(z, w) = \sum_{k<n} \varphi_k(z) \overline{\varphi_k(w)} = \pi^{-1} e^{-(|z|^2 + |w|^2) / 2} \sum_{k<n} (z \overline{w})^k / k!`
+relative to Lebesgue measure on $`\mathbb{C}`.
 
 This file develops the kernel: it is Hermitian and invariant under rotations, its diagonal is
-`π⁻¹ e^{-|z|²} ∑_{k<n} |z| ^ (2k) / k!`, bounded by the density `π⁻¹` of the infinite Ginibre
-process, it reproduces itself and fixes each `φₖ`, `k < n`, and its diagonal integrates to `n`.
-As `n → ∞` it converges to the infinite Ginibre kernel `π⁻¹ e^{-(|z|² + |w|²) / 2 + z conj w}`, and
-the pair correlation function converges to `1 - e^{-|z - w|²}`. Its full-size determinants are the
-weighted squared Vandermonde products, which gives the eigenvalue density above and the
-normalization `∫_{ℂ ^ n} e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|² dz = π ^ n ∏_{k=1}^{n} k!`.
+$`\pi^{-1} e^{-|z|^2} \sum_{k<n} |z|^{2k} / k!`, bounded by the density $`\pi^{-1}` of the infinite
+Ginibre process, it reproduces itself and fixes each $`\varphi_k`, $`k < n`, and its diagonal
+integrates to $`n`. As $`n \to \infty` it converges to the infinite Ginibre kernel
+$`\pi^{-1} e^{-(|z|^2 + |w|^2) / 2 + z \overline{w}}`, and the pair correlation function converges
+to $`1 - e^{-|z - w|^2}`. Its full-size determinants are the weighted squared Vandermonde products,
+which gives the eigenvalue density above and the normalization
+$`\int_{\mathbb{C}^n} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2 \, dz = \pi^n \prod_{k=1}^{n} k!`.
 
-On a window `B` that is invariant under rotations up to null sets, the functions `φₖ` stay
-orthogonal. So if `B` is also null-measurable, the number of points in `B` has the generating
-function `∏_{k<n} (1 + (z - 1) ∫_B |φₖ|²)` of a sum of independent Bernoulli variables, and the gap
-probability is `∏_{k<n} (1 - ∫_B |φₖ|²)`. On the centered disc of radius
-`r` the mass `∫_{|z| ≤ r} |φₖ|²` is `1 - e^{-r²} ∑_{j ≤ k} r ^ (2j) / j!`, the probability that a
-Gamma variable of shape `k + 1` and rate `1` is at most `r²`. So the number of points in the
-disc has the generating function of `#{k < n : Γ_{k+1} ≤ r²}` for independent Gamma variables
-`Γ_{k+1}` (Kostlan 1992), and the hole probability is `∏_{k<n} e^{-r²} ∑_{j ≤ k} r ^ (2j) / j!`.
+On a window $`B` that is invariant under rotations up to null sets, the functions $`\varphi_k` stay
+orthogonal. So if $`B` is also null-measurable, the number of points in $`B` has the generating
+function $`\prod_{k<n} (1 + (z - 1) \int_B |\varphi_k|^2)` of a sum of independent Bernoulli
+variables, and the gap probability is $`\prod_{k<n} (1 - \int_B |\varphi_k|^2)`. On the centered
+disc of radius $`r` the mass $`\int_{|z| \le r} |\varphi_k|^2` is
+$`1 - e^{-r^2} \sum_{j \le k} r^{2j} / j!`, the probability that a Gamma variable of shape $`k + 1`
+and rate $`1` is at most $`r^2`. So the number of points in the disc has the generating function of
+$`\#\{k < n : \Gamma_{k+1} \le r^2\}` for independent Gamma variables $`\Gamma_{k+1}` (Kostlan
+1992), and the hole probability is $`\prod_{k<n} e^{-r^2} \sum_{j \le k} r^{2j} / j!`.
 
 That this ensemble is the law of the eigenvalues of a Ginibre matrix is the Schur change of
 variables, which is cited from the literature and not proved here.
 
 ## Main definitions
 
-* `TauCeti.Probability.ginibreFunction k`: the function
-  `z ↦ (π k!) ^ (-1 / 2) z ^ k e^{-|z|² / 2}`.
-* `TauCeti.Probability.ginibreKernel n`: the complex Ginibre kernel
-  `∑_{k<n} φₖ(z) conj (φₖ(w))`.
+* {forward_lean}`TauCeti.Probability.ginibreFunction k`: the function
+  $`z \mapsto (\pi k!)^{-1/2} z^k e^{-|z|^2 / 2}`.
+* {forward_lean}`TauCeti.Probability.ginibreKernel n`: the complex Ginibre kernel
+  $`\sum_{k<n} \varphi_k(z) \overline{\varphi_k(w)}`.
 
 ## Main results
 
-* `TauCeti.Probability.integral_ginibreFunction_mul_conj`: the functions `φₖ` are orthonormal
-  for Lebesgue measure on `ℂ`.
-* `TauCeti.Probability.ginibreKernel_eq_sum`, `TauCeti.Probability.ginibreKernel_self`: the
-  explicit kernel and its diagonal.
-* `TauCeti.Probability.ginibreKernel_mul_left`: rotation invariance.
-* `TauCeti.Probability.re_ginibreKernel_self_le`: the one-point density is at most `π⁻¹`.
-* `TauCeti.Probability.tendsto_ginibreKernel` and
-  `TauCeti.Probability.tendsto_pairCorrelation_ginibreKernel`: the infinite Ginibre kernel and
-  its pair correlation function `1 - e^{-|z - w|²}`.
-* `TauCeti.Probability.integral_ginibreKernel_mul_ginibreKernel` and
-  `TauCeti.Probability.integral_ginibreKernel_self`: the reproducing identity and
-  `∫ K(z, z) dz = n`.
-* `TauCeti.Probability.det_ginibreKernel` and
-  `TauCeti.Probability.determinantalDensity_ginibreFunction`: the kernel determinants and the
-  eigenvalue density.
-* `TauCeti.Probability.integral_exp_neg_sum_norm_sq_mul_prod_norm_sub_sq`: the normalization
-  `π ^ n ∏_{k=1}^{n} k!`.
-* `TauCeti.Probability.integral_pow_particleCount_determinantalEnsemble_ginibreFunction` and
-  `TauCeti.Probability.measureReal_determinantalEnsemble_ginibreFunction_particleCount_eq_zero`:
-  the count generating function and the gap probability of a null-measurable window that is
-  rotation invariant up to null sets.
-* `TauCeti.Probability.setIntegral_closedBall_norm_ginibreFunction_sq_eq_cdf_gammaMeasure`,
-  `TauCeti.Probability.integral_pow_particleCount_closedBall_determinantalEnsemble_ginibreFunction`
+* {forward}`TauCeti.Probability.integral_ginibreFunction_mul_conj`: the functions $`\varphi_k` are
+  orthonormal for Lebesgue measure on $`\mathbb{C}`.
+* {forward}`TauCeti.Probability.ginibreKernel_eq_sum`,
+  {forward}`TauCeti.Probability.ginibreKernel_self`: the explicit kernel and its diagonal.
+* {forward}`TauCeti.Probability.ginibreKernel_mul_left`: rotation invariance.
+* {forward}`TauCeti.Probability.re_ginibreKernel_self_le`: the one-point density is at most
+  $`\pi^{-1}`.
+* {forward}`TauCeti.Probability.tendsto_ginibreKernel` and
+  {forward}`TauCeti.Probability.tendsto_pairCorrelation_ginibreKernel`: the infinite Ginibre kernel
+  and its pair correlation function $`1 - e^{-|z - w|^2}`.
+* {forward}`TauCeti.Probability.integral_ginibreKernel_mul_ginibreKernel` and
+  {forward}`TauCeti.Probability.integral_ginibreKernel_self`: the reproducing identity and
+  $`\int K(z, z) \, dz = n`.
+* {forward}`TauCeti.Probability.det_ginibreKernel` and
+  {forward}`TauCeti.Probability.determinantalDensity_ginibreFunction`: the kernel determinants and
+  the eigenvalue density.
+* {forward}`TauCeti.Probability.integral_exp_neg_sum_norm_sq_mul_prod_norm_sub_sq`: the
+  normalization $`\pi^n \prod_{k=1}^n k!`.
+* {forward}`TauCeti.Probability.integral_pow_particleCount_determinantalEnsemble_ginibreFunction`
   and
-  `measureReal_determinantalEnsemble_ginibreFunction_particleCount_closedBall_eq_zero`:
+  {forward}`TauCeti.Probability.measureReal_determinantalEnsemble_ginibreFunction_particleCount_eq_zero`:
+  the count generating function and the gap probability of a null-measurable window that is rotation
+  invariant up to null sets.
+* {forward}`TauCeti.Probability.setIntegral_closedBall_norm_ginibreFunction_sq_eq_cdf_gammaMeasure`,
+  {forward}`TauCeti.Probability.integral_pow_particleCount_closedBall_determinantalEnsemble_ginibreFunction`
+  and
+  {forward (full := TauCeti.Probability.measureReal_determinantalEnsemble_ginibreFunction_particleCount_closedBall_eq_zero)}`measureReal_determinantalEnsemble_ginibreFunction_particleCount_closedBall_eq_zero`:
   Kostlan's Gamma law for the counts in a centered disc, and the hole probability.
 
 ## Implementation notes
 
-The kernel is the finite-rank kernel `finiteRankKernel` of the Ginibre functions, so the
-reproducing identities and the determinantal formulas specialize the general finite determinantal
-ensemble API. The construction and the reproducing identities follow the CUE kernel module
-`TauCeti.Probability.RandomMatrices.CircularUnitary.Kernel`. The Ginibre functions are
-polynomials times a Gaussian weight, so the Vandermonde determinant specializes
-`Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`, and the eigenvalue density
-specializes the polynomial-ensemble lemma `TauCeti.determinantalDensity_of_eq_eval_mul_div`, as
-in the LUE and JUE kernel modules. Orthonormality and the disc masses integrate in polar
-coordinates, through `TauCeti.integral_fun_sq_norm_mul_pow_mul_conj_pow` with the Euler integral
-`TauCeti.integral_pow_mul_exp_neg_mul_Ioi`, and through
-`TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow`.
+The kernel is the finite-rank kernel {name (full := TauCeti.finiteRankKernel)}`finiteRankKernel` of
+the Ginibre functions, so the reproducing identities and the determinantal formulas specialize the
+general finite determinantal ensemble API. The construction and the reproducing identities follow
+the CUE kernel module {module -checked}`TauCeti.Probability.RandomMatrices.CircularUnitary.Kernel`.
+The Ginibre functions are polynomials times a Gaussian weight, so the Vandermonde determinant
+specializes {name}`Matrix.det_eval_mul_eq_prod_coeff_mul_prod_mul_det_vandermonde`, and the
+eigenvalue density specializes the polynomial-ensemble lemma
+{name}`TauCeti.determinantalDensity_of_eq_eval_mul_div`, as in the LUE and JUE kernel modules.
+Orthonormality and the disc masses integrate in polar coordinates, through
+{name}`TauCeti.integral_fun_sq_norm_mul_pow_mul_conj_pow` with the Euler integral
+{name}`TauCeti.integral_pow_mul_exp_neg_mul_Ioi`, and through
+{name}`TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow`.
 
 ## References
 
-* J. Ginibre, *Statistical ensembles of complex, quaternion, and real matrices*, J. Math. Phys.
+* J. Ginibre, _Statistical ensembles of complex, quaternion, and real matrices_, J. Math. Phys.
   6 (1965), 440–449.
-* E. Kostlan, *On the spectra of Gaussian matrices*, Linear Algebra Appl. 162–164 (1992),
+* E. Kostlan, _On the spectra of Gaussian matrices_, Linear Algebra Appl. 162–164 (1992),
   385–388.
 * J. B. Hough, M. Krishnapur, Y. Peres, B. Virág, *Zeros of Gaussian Analytic Functions and
   Determinantal Point Processes*, AMS (2009), §4.7 (radially symmetric determinantal processes)
   and §6.3 (the Ginibre eigenvalue density).
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), Lemma 3.2.2 (the same determinantal argument for the Gaussian unitary
   ensemble).
 -/
@@ -129,13 +137,13 @@ variable {n : ℕ}
 
 /-! ### The Ginibre functions -/
 
-/-- The `k`th **Ginibre function** `z ↦ (π k!) ^ (-1 / 2) z ^ k e^{-|z|² / 2}`. For `k < n` these
-are the orthonormal functions of the complex Ginibre ensemble of size `n`, for Lebesgue measure on
-`ℂ`. -/
+/-- The {lean}`k`th *Ginibre function* $`z \mapsto (\pi k!)^{-1/2} z^k e^{-|z|^2 / 2}`. For $`k < n`
+these are the orthonormal functions of the complex Ginibre ensemble of size $`n`, for Lebesgue
+measure on $`\mathbb{C}`. -/
 def ginibreFunction (k : ℕ) (z : ℂ) : ℂ :=
   ((√(Real.pi * k !))⁻¹ : ℝ) * (z ^ k * (Real.exp (-‖z‖ ^ 2 / 2) : ℝ))
 
-/-- Defining formula for `TauCeti.Probability.ginibreFunction`. -/
+/-- Defining formula for {name}`TauCeti.Probability.ginibreFunction`. -/
 theorem ginibreFunction_def (k : ℕ) (z : ℂ) :
     ginibreFunction k z =
       ((√(Real.pi * k !))⁻¹ : ℝ) * (z ^ k * (Real.exp (-‖z‖ ^ 2 / 2) : ℝ)) := (rfl)
@@ -145,21 +153,22 @@ theorem continuous_ginibreFunction (k : ℕ) : Continuous (ginibreFunction k) :=
   unfold ginibreFunction
   fun_prop
 
-/-- The modulus of the Ginibre function `φₖ` is `(π k!) ^ (-1 / 2) |z| ^ k e^{-|z|² / 2}`. -/
+/-- The modulus of the Ginibre function $`\varphi_k` is $`(\pi k!)^{-1/2} |z|^k e^{-|z|^2 / 2}`.
+-/
 @[simp]
 theorem norm_ginibreFunction (k : ℕ) (z : ℂ) :
     ‖ginibreFunction k z‖ = (√(Real.pi * k !))⁻¹ * (‖z‖ ^ k * Real.exp (-‖z‖ ^ 2 / 2)) := by
   rw [ginibreFunction_def, norm_mul, norm_mul, norm_pow, norm_real, norm_real,
     Real.norm_of_nonneg (by positivity), Real.norm_of_nonneg (by positivity)]
 
-/-- Rotating the argument by a unit complex number `u` multiplies `φₖ` by `u ^ k`. -/
+/-- Rotating the argument by a unit complex number {lean}`u` multiplies $`\varphi_k` by $`u^k`. -/
 theorem ginibreFunction_mul_left {u : ℂ} (hu : ‖u‖ = 1) (k : ℕ) (z : ℂ) :
     ginibreFunction k (u * z) = u ^ k * ginibreFunction k z := by
   simp only [ginibreFunction_def, norm_mul, hu, one_mul, mul_pow]
   ring
 
-/-- The product `φⱼ(z) conj (φₖ(w))` is
-`(π j!) ^ (-1 / 2) (π k!) ^ (-1 / 2) e^{-(|z|² + |w|²) / 2} z ^ j conj w ^ k`. -/
+/-- The product $`\varphi_j(z) \overline{\varphi_k(w)}` is
+$`(\pi j!)^{-1/2} (\pi k!)^{-1/2} e^{-(|z|^2 + |w|^2) / 2} z^j \overline{w}^k`. -/
 theorem ginibreFunction_mul_conj (j k : ℕ) (z w : ℂ) :
     ginibreFunction j z * conj (ginibreFunction k w) =
       (((√(Real.pi * j !))⁻¹ * (√(Real.pi * k !))⁻¹ *
@@ -169,8 +178,9 @@ theorem ginibreFunction_mul_conj (j k : ℕ) (z w : ℂ) :
   push_cast
   ring
 
-/-- On the diagonal, `φⱼ(z) conj (φₖ(z))` is `(π j!) ^ (-1 / 2) (π k!) ^ (-1 / 2)` times the
-Gaussian-weighted monomial `e^{-|z|²} z ^ j conj z ^ k`. -/
+/-- On the diagonal, $`\varphi_j(z) \overline{\varphi_k(z)}` is
+$`(\pi j!)^{-1 / 2} (\pi k!)^{-1 / 2}` times the Gaussian-weighted monomial
+$`e^{-|z|^2} z^j \overline{z}^k`. -/
 private theorem ginibreFunction_mul_conj_self (j k : ℕ) (z : ℂ) :
     ginibreFunction j z * conj (ginibreFunction k z) =
       (((√(Real.pi * j !))⁻¹ * (√(Real.pi * k !))⁻¹ : ℝ) : ℂ) *
@@ -179,12 +189,12 @@ private theorem ginibreFunction_mul_conj_self (j k : ℕ) (z : ℂ) :
   push_cast
   ring
 
-/-- The squared normalization of the Ginibre function `φₖ` is `(π k!)⁻¹`. -/
+/-- The squared normalization of the Ginibre function $`\varphi_k` is $`(\pi k!)^{-1}`. -/
 private theorem inv_sqrt_pi_mul_factorial_mul_self (k : ℕ) :
     (√(Real.pi * k !))⁻¹ * (√(Real.pi * k !))⁻¹ = (Real.pi * k !)⁻¹ := by
   rw [← mul_inv, Real.mul_self_sqrt (by positivity)]
 
-/-- Each Ginibre function is square integrable on `ℂ`. -/
+/-- Each Ginibre function is square integrable on $`\mathbb{C}`. -/
 theorem memLp_two_ginibreFunction (k : ℕ) : MemLp (ginibreFunction k) 2 := by
   refine (memLp_two_iff_integrable_sq_norm (continuous_ginibreFunction k).aestronglyMeasurable).2 ?_
   refine ((integrable_exp_neg_norm_sq_mul_pow_mul_conj_pow k k).norm.const_mul
@@ -195,8 +205,8 @@ theorem memLp_two_ginibreFunction (k : ℕ) : MemLp (ginibreFunction k) 2 := by
     Real.norm_of_nonneg (Real.exp_pos _).le, ← he]
   ring
 
-/-- The **Ginibre functions are orthonormal** in `L²(ℂ)`:
-`∫ φⱼ(z) conj (φₖ(z)) dz = δⱼₖ`. -/
+/-- The *Ginibre functions are orthonormal* in $`L^2(\mathbb{C})`:
+$`\int \varphi_j(z) \overline{\varphi_k(z)} \, dz = \delta_{jk}`. -/
 theorem integral_ginibreFunction_mul_conj (j k : ℕ) :
     ∫ z, ginibreFunction j z * conj (ginibreFunction k z) = if j = k then 1 else 0 := by
   simp_rw [ginibreFunction_mul_conj_self, integral_const_mul]
@@ -215,23 +225,26 @@ private theorem integral_ginibreFunction_mul_star (i j : Fin n) :
 
 /-! ### The complex Ginibre kernel -/
 
-/-- The **complex Ginibre kernel** of size `n`, `K(z, w) = ∑_{k<n} φₖ(z) conj (φₖ(w))` for the
-Ginibre functions `φₖ = TauCeti.Probability.ginibreFunction k`; explicitly
-`K(z, w) = π⁻¹ e^{-(|z|² + |w|²) / 2} ∑_{k<n} (z conj w) ^ k / k!`
-(`TauCeti.Probability.ginibreKernel_eq_sum`). For Lebesgue measure on `ℂ` it reproduces itself
-(`TauCeti.Probability.integral_ginibreKernel_mul_ginibreKernel`) and fixes each `φₖ`, `k < n`
-(`TauCeti.Probability.integral_ginibreKernel_mul_ginibreFunction`). By the Schur change of
-variables (Ginibre 1965, cited and not proved here) it is the correlation kernel of the
-eigenvalues of an `n × n` complex Ginibre matrix. -/
+/-- The *complex Ginibre kernel* of size {lean}`n`,
+$`K(z, w) = \sum_{k<n} \varphi_k(z) \overline{\varphi_k(w)}` for the Ginibre functions
+{forward_lean}`φₖ = TauCeti.Probability.ginibreFunction k`; explicitly
+$`K(z, w) = \pi^{-1} e^{-(|z|^2 + |w|^2) / 2} \sum_{k<n} (z \overline{w})^k / k!`
+({forward}`TauCeti.Probability.ginibreKernel_eq_sum`). For Lebesgue measure on $`\mathbb{C}` it
+reproduces itself ({forward}`TauCeti.Probability.integral_ginibreKernel_mul_ginibreKernel`) and
+fixes each $`\varphi_k`, $`k < n`
+({forward}`TauCeti.Probability.integral_ginibreKernel_mul_ginibreFunction`). By the Schur change of
+variables (Ginibre 1965, cited and not proved here) it is the correlation kernel of the eigenvalues
+of an $`n \times n` complex Ginibre matrix. -/
 def ginibreKernel (n : ℕ) (z w : ℂ) : ℂ :=
   finiteRankKernel (fun k : Fin n ↦ ginibreFunction k) z w
 
-/-- Defining formula for `TauCeti.Probability.ginibreKernel`. -/
+/-- Defining formula for {name}`TauCeti.Probability.ginibreKernel`. -/
 theorem ginibreKernel_def (n : ℕ) (z w : ℂ) :
     ginibreKernel n z w = finiteRankKernel (fun k : Fin n ↦ ginibreFunction k) z w :=
   (rfl)
 
-/-- The complex Ginibre kernel is `π⁻¹ e^{-(|z|² + |w|²) / 2} ∑_{k<n} (z conj w) ^ k / k!`. -/
+/-- The complex Ginibre kernel is
+$`\pi^{-1} e^{-(|z|^2 + |w|^2) / 2} \sum_{k<n} (z \overline{w})^k / k!`. -/
 theorem ginibreKernel_eq_sum (n : ℕ) (z w : ℂ) :
     ginibreKernel n z w =
       ((Real.pi⁻¹ * Real.exp (-(‖z‖ ^ 2 + ‖w‖ ^ 2) / 2) : ℝ) : ℂ) *
@@ -245,13 +258,13 @@ theorem ginibreKernel_eq_sum (n : ℕ) (z w : ℂ) :
   ring
 
 /-- The complex Ginibre kernel of size one is the Gaussian product kernel
-`π⁻¹ e^{-(|z|² + |w|²) / 2}`. -/
+$`\pi^{-1} e^{-(|z|^2 + |w|^2) / 2}`. -/
 theorem ginibreKernel_one (z w : ℂ) :
     ginibreKernel 1 z w = ((Real.pi⁻¹ * Real.exp (-(‖z‖ ^ 2 + ‖w‖ ^ 2) / 2) : ℝ) : ℂ) := by
   simp [ginibreKernel_eq_sum]
 
 /-- The diagonal of the complex Ginibre kernel is the truncated exponential profile
-`π⁻¹ e^{-|z|²} ∑_{k<n} |z| ^ (2k) / k!`. -/
+$`\pi^{-1} e^{-|z|^2} \sum_{k<n} |z|^{2k} / k!`. -/
 @[simp]
 theorem ginibreKernel_self (n : ℕ) (z : ℂ) :
     ginibreKernel n z z =
@@ -260,7 +273,7 @@ theorem ginibreKernel_self (n : ℕ) (z : ℂ) :
   push_cast
   ring
 
-/-- The complex Ginibre kernel is Hermitian: `conj (K(z, w)) = K(w, z)`. -/
+/-- The complex Ginibre kernel is Hermitian: $`\operatorname{conj}(K(z, w)) = K(w, z)`. -/
 @[simp]
 theorem conj_ginibreKernel (n : ℕ) (z w : ℂ) :
     conj (ginibreKernel n z w) = ginibreKernel n w z := by
@@ -273,8 +286,8 @@ theorem posSemidef_ginibreKernel {ι : Type*} (n : ℕ) (z : ι → ℂ) :
   simpa [ginibreKernel_def] using
     posSemidef_finiteRankKernel (fun k : Fin n ↦ ginibreFunction k) z
 
-/-- The complex Ginibre kernel is invariant under rotations: `K(u z, u w) = K(z, w)` for every
-unit complex number `u`. -/
+/-- The complex Ginibre kernel is invariant under rotations: $`K(u z, u w) = K(z, w)` for every
+unit complex number {lean}`u`. -/
 theorem ginibreKernel_mul_left {u : ℂ} (hu : ‖u‖ = 1) (n : ℕ) (z w : ℂ) :
     ginibreKernel n (u * z) (u * w) = ginibreKernel n z w := by
   simp only [ginibreKernel_def, finiteRankKernel_def, ginibreFunction_mul_left hu, star_mul,
@@ -285,9 +298,9 @@ theorem ginibreKernel_mul_left {u : ℂ} (hu : ‖u‖ = 1) (n : ℕ) (z w : ℂ
     simp
   linear_combination (ginibreFunction k z * star (ginibreFunction k w)) * h
 
-/-- The one-point density of the complex Ginibre kernel is at most `π⁻¹`, the density of the
-infinite Ginibre process: `K(z, z) ≤ π⁻¹`, since a truncated exponential series of a nonnegative
-number is at most its exponential. -/
+/-- The one-point density of the complex Ginibre kernel is at most $`\pi^{-1}`, the density of the
+infinite Ginibre process: $`K(z, z) \le \pi^{-1}`, since a truncated exponential series of a
+nonnegative number is at most its exponential. -/
 theorem re_ginibreKernel_self_le (n : ℕ) (z : ℂ) : (ginibreKernel n z z).re ≤ Real.pi⁻¹ := by
   rw [ginibreKernel_self, ofReal_re]
   calc Real.pi⁻¹ * Real.exp (-‖z‖ ^ 2) * ∑ k ∈ range n, (‖z‖ ^ 2) ^ k / k !
@@ -298,8 +311,8 @@ theorem re_ginibreKernel_self_le (n : ℕ) (z : ℂ) : (ginibreKernel n z z).re 
 
 /-! ### The infinite Ginibre kernel -/
 
-/-- **The infinite Ginibre kernel**: as `n → ∞`, the complex Ginibre kernel converges pointwise to
-`π⁻¹ e^{-(|z|² + |w|²) / 2} e^{z conj w}`. -/
+/-- *The infinite Ginibre kernel*: as $`n \to \infty`, the complex Ginibre kernel converges
+pointwise to $`\pi^{-1} e^{-(|z|^2 + |w|^2) / 2} e^{z \overline{w}}`. -/
 theorem tendsto_ginibreKernel (z w : ℂ) :
     Tendsto (fun n ↦ ginibreKernel n z w) atTop
       (𝓝 (((Real.pi⁻¹ * Real.exp (-(‖z‖ ^ 2 + ‖w‖ ^ 2) / 2) : ℝ) : ℂ) * exp (z * conj w))) := by
@@ -309,8 +322,8 @@ theorem tendsto_ginibreKernel (z w : ℂ) :
   rw [← Complex.exp_eq_exp_ℂ] at h
   exact h.tendsto_sum_nat
 
-/-- As `n → ∞` the one-point density of the complex Ginibre kernel converges to the constant
-`π⁻¹` of the infinite Ginibre process. -/
+/-- As $`n \to \infty` the one-point density of the complex Ginibre kernel converges to the constant
+$`\pi^{-1}` of the infinite Ginibre process. -/
 theorem tendsto_re_ginibreKernel_self (z : ℂ) :
     Tendsto (fun n ↦ (ginibreKernel n z z).re) atTop (𝓝 Real.pi⁻¹) := by
   -- The diagonal is `π⁻¹ e^{-|z|²}` times the partial sums of the exponential series of `|z|²`.
@@ -319,7 +332,7 @@ theorem tendsto_re_ginibreKernel_self (z : ℂ) :
   rw [← Real.exp_eq_exp_ℝ, Real.exp_neg, inv_mul_cancel_right₀ (Real.exp_ne_zero _)] at h
   simpa only [ginibreKernel_self, ofReal_re, Real.exp_neg] using h
 
-/-- The squared modulus of the infinite Ginibre kernel is `π⁻² e^{-|z - w|²}`. -/
+/-- The squared modulus of the infinite Ginibre kernel is $`\pi^{-2} e^{-|z - w|^2}`. -/
 private theorem norm_sq_infiniteGinibreKernel (z w : ℂ) :
     ‖((Real.pi⁻¹ * Real.exp (-(‖z‖ ^ 2 + ‖w‖ ^ 2) / 2) : ℝ) : ℂ) * exp (z * conj w)‖ ^ 2 =
       Real.pi⁻¹ * Real.pi⁻¹ * Real.exp (-‖z - w‖ ^ 2) := by
@@ -329,9 +342,9 @@ private theorem norm_sq_infiniteGinibreKernel (z w : ℂ) :
   simp only [mul_pow, ← Real.exp_natCast_mul, mul_assoc, ← Real.exp_add]
   ring_nf
 
-/-- **The pair correlation function of the infinite Ginibre process**: as `n → ∞`, the pair
-correlation function `1 - |K(z, w)|² / (K(z, z) K(w, w))` of the complex Ginibre kernel converges
-to `1 - e^{-|z - w|²}`. -/
+/-- *The pair correlation function of the infinite Ginibre process*: as $`n \to \infty`, the pair
+correlation function $`1 - |K(z, w)|^2 / (K(z, z) K(w, w))` of the complex Ginibre kernel converges
+to $`1 - e^{-|z - w|^2}`. -/
 theorem tendsto_pairCorrelation_ginibreKernel (z w : ℂ) :
     Tendsto (fun n ↦ pairCorrelation (ginibreKernel n) z w) atTop
       (𝓝 (1 - Real.exp (-‖z - w‖ ^ 2))) := by
@@ -343,8 +356,8 @@ theorem tendsto_pairCorrelation_ginibreKernel (z w : ℂ) :
 
 /-! ### Reproducing identities -/
 
-/-- **The reproducing identity** of the complex Ginibre kernel:
-`∫ K(z, ξ) K(ξ, w) dξ = K(z, w)`. -/
+/-- *The reproducing identity* of the complex Ginibre kernel:
+$`\int K(z, \xi) K(\xi, w) \, d\xi = K(z, w)`. -/
 theorem integral_ginibreKernel_mul_ginibreKernel (n : ℕ) (z w : ℂ) :
     ∫ ξ, ginibreKernel n z ξ * ginibreKernel n ξ w = ginibreKernel n z w := by
   simp_rw [ginibreKernel_def]
@@ -352,7 +365,7 @@ theorem integral_ginibreKernel_mul_ginibreKernel (n : ℕ) (z w : ℂ) :
     (fun k : Fin n ↦ memLp_two_ginibreFunction k) integral_ginibreFunction_mul_star z w
 
 /-- The complex Ginibre kernel fixes the Ginibre functions it is built from:
-`∫ K(z, w) φₖ(w) dw = φₖ(z)` for `k < n`. -/
+$`\int K(z, w) \varphi_k(w) \, dw = \varphi_k(z)` for $`k < n`. -/
 theorem integral_ginibreKernel_mul_ginibreFunction {k : ℕ} (hk : k < n) (z : ℂ) :
     ∫ w, ginibreKernel n z w * ginibreFunction k w = ginibreFunction k z := by
   simp_rw [ginibreKernel_def]
@@ -360,7 +373,7 @@ theorem integral_ginibreKernel_mul_ginibreFunction {k : ℕ} (hk : k < n) (z : �
     (fun k : Fin n ↦ memLp_two_ginibreFunction k) integral_ginibreFunction_mul_star z ⟨k, hk⟩
 
 /-- The diagonal of the complex Ginibre kernel integrates to the number of particles:
-`∫ K(z, z) dz = n`. -/
+$`\int K(z, z) \, dz = n`. -/
 theorem integral_ginibreKernel_self (n : ℕ) : ∫ z, ginibreKernel n z z = n := by
   simp_rw [ginibreKernel_def]
   simpa using integral_finiteRankKernel_self (ι := Fin n)
@@ -368,9 +381,9 @@ theorem integral_ginibreKernel_self (n : ℕ) : ∫ z, ginibreKernel n z z = n :
 
 /-! ### Determinants and the eigenvalue density -/
 
-/-- The evaluation matrix of the Ginibre functions is a Vandermonde matrix in the points `zⱼ`,
-with rows scaled by `(π k!) ^ (-1 / 2)` and columns by `e^{-|zⱼ|² / 2}`, so its determinant is
-`∏ₖ (π k!) ^ (-1 / 2) ∏ⱼ e^{-|zⱼ|² / 2} ∏_{i<j} (zⱼ - zᵢ)`. -/
+/-- The evaluation matrix of the Ginibre functions is a Vandermonde matrix in the points $`z_j`,
+with rows scaled by $`(\pi k!)^{-1 / 2}` and columns by $`e^{-|z_j|^2 / 2}`, so its determinant is
+$`\prod_k (\pi k!)^{-1/2} \prod_j e^{-|z_j|^2 / 2} \prod_{i<j} (z_j - z_i)`. -/
 theorem det_ginibreFunction (z : Fin n → ℂ) :
     det (Matrix.of fun k j : Fin n ↦ ginibreFunction k (z j)) =
       (((∏ k : Fin n, (√(Real.pi * (k : ℕ) !))⁻¹) * ∏ j, Real.exp (-‖z j‖ ^ 2 / 2) : ℝ) : ℂ) *
@@ -386,12 +399,12 @@ theorem det_ginibreFunction (z : Fin n → ℂ) :
   push_cast
   ring
 
-/-- **The complex Ginibre eigenvalue density is determinantal**: the determinantal density of the
-Ginibre functions `φₖ`, `k < n`, is
-`(π ^ n ∏_{k=1}^{n} k!)⁻¹ e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|²`, written with the product over
-`k ≤ n`, whose factor `0! = 1` does not change it. By the Schur change of variables (Ginibre 1965;
-Hough et al., §6.3; cited, not proved here) this is the density of the eigenvalues of an
-`n × n` complex Ginibre matrix on `ℂ ^ n`. -/
+/-- *The complex Ginibre eigenvalue density is determinantal*: the determinantal density of the
+Ginibre functions $`\varphi_k`, $`k < n`, is
+$`(\pi^n \prod_{k=1}^{n} k!)^{-1} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2`, written with the
+product over $`k \le n`, whose factor $`0! = 1` does not change it. By the Schur change of variables
+(Ginibre 1965; Hough et al., §6.3; cited, not proved here) this is the density of the eigenvalues of
+an $`n \times n` complex Ginibre matrix on $`\mathbb{C}^n`. -/
 theorem determinantalDensity_ginibreFunction (z : Fin n → ℂ) :
     determinantalDensity (fun k : Fin n ↦ ginibreFunction k) z =
       (Real.pi ^ n * ∏ k ∈ range (n + 1), (k ! : ℝ))⁻¹ * Real.exp (-∑ j, ‖z j‖ ^ 2) *
@@ -416,7 +429,8 @@ theorem determinantalDensity_ginibreFunction (z : Fin n → ℂ) :
   ring
 
 /-- The full-size complex Ginibre kernel determinant is the weighted squared Vandermonde product:
-`det [K(zᵢ, zⱼ)] = (π ^ n ∏_{k<n} k!)⁻¹ e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|²`. -/
+$`\det [K(z_i, z_j)] = (\pi^n \prod_{k<n} k!)^{-1} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2`.
+-/
 theorem det_ginibreKernel (z : Fin n → ℂ) :
     det (Matrix.of fun i j ↦ ginibreKernel n (z i) (z j)) =
       (((Real.pi ^ n * ∏ k ∈ range n, (k ! : ℝ))⁻¹ * Real.exp (-∑ j, ‖z j‖ ^ 2) *
@@ -430,9 +444,9 @@ theorem det_ginibreKernel (z : Fin n → ℂ) :
   congr 1
   field_simp
 
-/-- **The normalization of the complex Ginibre eigenvalue density**:
-`∫_{ℂ ^ n} e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|² dz = π ^ n ∏_{k=1}^{n} k!`, written with the product
-over `k ≤ n`. -/
+/-- *The normalization of the complex Ginibre eigenvalue density*:
+$`\int_{\mathbb{C}^n} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2 \, dz = \pi^n \prod_{k=1}^{n} k!`,
+written with the product over $`k \le n`. -/
 theorem integral_exp_neg_sum_norm_sq_mul_prod_norm_sub_sq (n : ℕ) :
     ∫ z : Fin n → ℂ, Real.exp (-∑ j, ‖z j‖ ^ 2) * ∏ i : Fin n, ∏ j ∈ Ioi i, ‖z j - z i‖ ^ 2 =
       Real.pi ^ n * ∏ k ∈ range (n + 1), (k ! : ℝ) := by
@@ -441,10 +455,12 @@ theorem integral_exp_neg_sum_norm_sq_mul_prod_norm_sub_sq (n : ℕ) :
   simp_rw [← volume_pi, determinantalDensity_ginibreFunction, mul_assoc, integral_const_mul] at h
   exact ((inv_mul_eq_one₀ (by positivity)).1 h).symm
 
-/-- The determinantal ensemble of the Ginibre functions is Lebesgue measure on `ℂ ^ n` with density
-`(π ^ n ∏_{k=1}^{n} k!)⁻¹ e^{-∑ⱼ |zⱼ|²} ∏_{i<j} |zⱼ - zᵢ|²`, the law of the eigenvalues of a
-complex Ginibre matrix (by the Schur change of variables, cited, not proved here). It is a
-probability measure (`TauCeti.Probability.isProbabilityMeasure_determinantalEnsemble`). -/
+/-- The determinantal ensemble of the Ginibre functions is Lebesgue measure on $`\mathbb{C}^n` with
+density $`(\pi^n \prod_{k=1}^{n} k!)^{-1} e^{-\sum_j |z_j|^2} \prod_{i<j} |z_j - z_i|^2`, the law of
+the eigenvalues of a complex Ginibre matrix (by the Schur change of variables, cited, not proved
+here). It is a probability measure
+({name (scope := "TauCeti.Probability.Determinantal.Ensemble")}`TauCeti.Probability.isProbabilityMeasure_determinantalEnsemble`).
+-/
 theorem determinantalEnsemble_ginibreFunction (n : ℕ) :
     determinantalEnsemble volume (fun k : Fin n ↦ ginibreFunction k) =
       volume.withDensity fun z : Fin n → ℂ ↦
@@ -455,9 +471,10 @@ theorem determinantalEnsemble_ginibreFunction (n : ℕ) :
 
 /-! ### Rotation-invariant windows -/
 
-/-- **The Ginibre functions stay orthogonal on rotation-invariant windows**: if `B` is invariant,
-up to a null set, under every rotation `z ↦ u z`, `‖u‖ = 1`, then `∫_B φⱼ(z) conj (φₖ(z)) dz = 0`
-for `j ≠ k`. No measurability of `B` is needed. -/
+/-- *The Ginibre functions stay orthogonal on rotation-invariant windows*: if {lean}`B` is
+invariant, up to a null set, under every rotation $`z \mapsto u z`, $`\|u\| = 1`, then
+$`\int_B \varphi_j(z) \overline{\varphi_k(z)} \, dz = 0` for $`j \ne k`. No measurability of
+{lean}`B` is needed. -/
 theorem setIntegral_ginibreFunction_mul_conj_of_ne {B : Set ℂ}
     (hB : ∀ u : ℂ, ‖u‖ = 1 → (u * ·) ⁻¹' B =ᵐ[volume] B) {j k : ℕ} (hjk : j ≠ k) :
     ∫ z in B, ginibreFunction j z * conj (ginibreFunction k z) = 0 := by
@@ -490,7 +507,7 @@ theorem setIntegral_ginibreFunction_mul_conj_of_ne {B : Set ℂ}
   linear_combination -h / 2
 
 /-- Over a window that is rotation invariant up to null sets, the Gram matrix of the Ginibre
-functions is diagonal, with the masses `∫_B |φₖ|²` on the diagonal. -/
+functions is diagonal, with the masses $`\int_B |\varphi_k|^2` on the diagonal. -/
 private theorem setIntegral_ginibreFunction_mul_star_of_rotation {B : Set ℂ}
     (hB : ∀ u : ℂ, ‖u‖ = 1 → (u * ·) ⁻¹' B =ᵐ[volume] B) :
     (Matrix.of fun i j : Fin n ↦ ∫ z in B, ginibreFunction i z * star (ginibreFunction j z)) =
@@ -504,11 +521,11 @@ private theorem setIntegral_ginibreFunction_mul_star_of_rotation {B : Set ℂ}
     simpa only [starRingEnd_apply] using
       setIntegral_ginibreFunction_mul_conj_of_ne hB (Fin.val_injective.ne hij)
 
-/-- **The count generating function of a rotation-invariant window**: if `B` is null-measurable
-and invariant under rotations up to null sets, the number `N(B)` of points in `B` of the
-determinantal ensemble of the Ginibre functions `φₖ`, `k < n`, has the generating function
-`E z ^ N(B) = ∏_{k<n} (1 + (z - 1) pₖ)`, `pₖ = ∫_B |φₖ|²`, the generating function of a sum of
-independent Bernoulli variables with parameters `pₖ`. -/
+/-- *The count generating function of a rotation-invariant window*: if {lean}`B` is null-measurable
+and invariant under rotations up to null sets, the number $`N(B)` of points in {lean}`B` of the
+determinantal ensemble of the Ginibre functions $`\varphi_k`, $`k < n`, has the generating function
+$`E z^N(B) = \prod_{k<n} (1 + (z - 1) p_k)`, $`p_k = \int_B |\varphi_k|^2`, the generating function
+of a sum of independent Bernoulli variables with parameters $`p_k`. -/
 theorem integral_pow_particleCount_determinantalEnsemble_ginibreFunction (n : ℕ) {B : Set ℂ}
     (hBm : NullMeasurableSet B) (hB : ∀ u : ℂ, ‖u‖ = 1 → (u * ·) ⁻¹' B =ᵐ[volume] B) (z : ℂ) :
     ∫ x, z ^ particleCount x B ∂determinantalEnsemble volume (fun k : Fin n ↦ ginibreFunction k) =
@@ -521,9 +538,10 @@ theorem integral_pow_particleCount_determinantalEnsemble_ginibreFunction (n : �
   exact Fin.prod_univ_eq_prod_range
     (fun k ↦ 1 + (z - 1) * ((∫ w in B, ‖ginibreFunction k w‖ ^ 2 : ℝ) : ℂ)) n
 
-/-- **Gap probabilities of rotation-invariant windows**: if `B` is null-measurable and invariant
+/-- *Gap probabilities of rotation-invariant windows*: if {lean}`B` is null-measurable and invariant
 under rotations up to null sets, no point of the determinantal ensemble of the Ginibre functions
-`φₖ`, `k < n`, lies in `B` with probability `∏_{k<n} (1 - ∫_B |φₖ|²)`. -/
+$`\varphi_k`, $`k < n`, lies in {lean}`B` with probability
+$`\prod_{k<n} (1 - \int_B |\varphi_k|^2)`. -/
 theorem measureReal_determinantalEnsemble_ginibreFunction_particleCount_eq_zero (n : ℕ)
     {B : Set ℂ} (hBm : NullMeasurableSet B)
     (hB : ∀ u : ℂ, ‖u‖ = 1 → (u * ·) ⁻¹' B =ᵐ[volume] B) :
@@ -542,10 +560,12 @@ theorem measureReal_determinantalEnsemble_ginibreFunction_particleCount_eq_zero 
 
 /-! ### Centered discs -/
 
-/-- The mass of the Ginibre function `φₖ` on the centered disc of radius `r ≥ 0`, as a truncated
-Euler integral: `∫_{|z| ≤ r} |φₖ(z)|² dz = (k!)⁻¹ ∫₀^{r²} t ^ k e^{-t} dt`. Up to a null set the
-closed disc is the open disc, on which `TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow`
-integrates the Gaussian-weighted monomial `e^{-|z|²} z ^ k conj z ^ k` in polar coordinates. -/
+/-- The mass of the Ginibre function $`\varphi_k` on the centered disc of radius $`r \ge 0`, as a
+truncated Euler integral:
+$`\int_{|z| \le r} |\varphi_k(z)|^2 \, dz = (k!)^{-1} \int_0^{r^2} t^k e^{-t} \, dt`. Up to a null
+set the closed disc is the open disc, on which
+{name}`TauCeti.setIntegral_ball_fun_sq_norm_mul_pow_mul_conj_pow` integrates the Gaussian-weighted
+monomial $`e^{-|z|^2} z^k \overline{z}^k` in polar coordinates. -/
 private theorem setIntegral_closedBall_norm_ginibreFunction_sq_eq_integral (k : ℕ) {r : ℝ}
     (hr : 0 ≤ r) :
     ∫ z in Metric.closedBall (0 : ℂ) r, ‖ginibreFunction k z‖ ^ 2 =
@@ -570,17 +590,17 @@ private theorem setIntegral_closedBall_norm_ginibreFunction_sq_eq_integral (k : 
   push_cast
   ring
 
-/-- **The mass of a Ginibre function on a centered disc**: for `r ≥ 0`,
-`∫_{|z| ≤ r} |φₖ(z)|² dz = 1 - e^{-r²} ∑_{j ≤ k} r ^ (2j) / j!`. -/
+/-- *The mass of a Ginibre function on a centered disc*: for $`r \ge 0`,
+$`\int_{|z| \le r} |\varphi_k(z)|^2 \, dz = 1 - e^{-r^2} \sum_{j \le k} r^{2j} / j!`. -/
 theorem setIntegral_closedBall_norm_ginibreFunction_sq (k : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     ∫ z in Metric.closedBall (0 : ℂ) r, ‖ginibreFunction k z‖ ^ 2 =
       1 - Real.exp (-r ^ 2) * ∑ j ∈ range (k + 1), (r ^ 2) ^ j / j ! := by
   rw [setIntegral_closedBall_norm_ginibreFunction_sq_eq_integral k hr, integral_pow_mul_exp_neg,
     ← mul_assoc, inv_mul_cancel₀ (by positivity), one_mul]
 
-/-- **Kostlan's disc masses**: the mass of the Ginibre function `φₖ` on the centered disc of
-radius `r ≥ 0` is the probability `P(Γ_{k+1} ≤ r²)` that a Gamma variable with shape `k + 1` and
-rate `1` is at most `r²`. -/
+/-- *Kostlan's disc masses*: the mass of the Ginibre function $`\varphi_k` on the centered disc of
+radius $`r \ge 0` is the probability $`P(\Gamma_{k+1} \le r^2)` that a Gamma variable with shape
+$`k + 1` and rate $`1` is at most $`r^2`. -/
 theorem setIntegral_closedBall_norm_ginibreFunction_sq_eq_cdf_gammaMeasure (k : ℕ) {r : ℝ}
     (hr : 0 ≤ r) :
     ∫ z in Metric.closedBall (0 : ℂ) r, ‖ginibreFunction k z‖ ^ 2 =
@@ -589,12 +609,12 @@ theorem setIntegral_closedBall_norm_ginibreFunction_sq_eq_cdf_gammaMeasure (k : 
     regularizedGamma_natCast k.succ_ne_zero (sq_nonneg r),
     setIntegral_closedBall_norm_ginibreFunction_sq k hr]
 
-/-- **Kostlan's theorem for centered discs**, in generating-function form: the number `N(D_r)` of
-points of the determinantal ensemble of the Ginibre functions `φₖ`, `k < n`, in the centered
-closed disc `D_r` of radius `r ≥ 0` has the generating function
-`E z ^ N(D_r) = ∏_{k<n} (1 + (z - 1) P(Γ_{k+1} ≤ r²))`. This is the generating function of
-`#{k < n : Γ_{k+1} ≤ r²}` for independent Gamma variables `Γ_{k+1}` with shape `k + 1` and rate
-`1`. -/
+/-- *Kostlan's theorem for centered discs*, in generating-function form: the number $`N(D_r)` of
+points of the determinantal ensemble of the Ginibre functions $`\varphi_k`, $`k < n`, in the
+centered closed disc $`D_r` of radius $`r \ge 0` has the generating function
+$`E z^N(D_r) = \prod_{k<n} (1 + (z - 1) P(\Gamma_{k+1} \le r^2))`. This is the generating function
+of $`\#\{k < n : \Gamma_{k+1} \le r^2\}` for independent Gamma variables $`\Gamma_{k+1}` with shape
+$`k + 1` and rate $`1`. -/
 theorem integral_pow_particleCount_closedBall_determinantalEnsemble_ginibreFunction (n : ℕ)
     {r : ℝ} (hr : 0 ≤ r) (z : ℂ) :
     ∫ x, z ^ particleCount x (Metric.closedBall 0 r)
@@ -604,10 +624,11 @@ theorem integral_pow_particleCount_closedBall_determinantalEnsemble_ginibreFunct
     measurableSet_closedBall.nullMeasurableSet fun u hu ↦ .of_eq (Set.ext fun _ ↦ by simp [hu])]
   simp_rw [setIntegral_closedBall_norm_ginibreFunction_sq_eq_cdf_gammaMeasure _ hr]
 
-/-- **The hole probability of the complex Ginibre ensemble**: no point of the determinantal
-ensemble of the Ginibre functions `φₖ`, `k < n`, lies in the centered closed disc of radius `r ≥ 0`
-with probability `∏_{k<n} e^{-r²} ∑_{j ≤ k} r ^ (2j) / j!`, the product over `k < n` of the
-probabilities `P(Γ_{k+1} > r²)` for Gamma variables with shape `k + 1` and rate `1`. -/
+/-- *The hole probability of the complex Ginibre ensemble*: no point of the determinantal ensemble
+of the Ginibre functions $`\varphi_k`, $`k < n`, lies in the centered closed disc of radius
+$`r \ge 0` with probability $`\prod_{k<n} e^{-r^2} \sum_{j \le k} r^{2j} / j!`, the product over
+$`k < n` of the probabilities $`P(\Gamma_{k+1} > r^2)` for Gamma variables with shape $`k + 1` and
+rate $`1`. -/
 theorem measureReal_determinantalEnsemble_ginibreFunction_particleCount_closedBall_eq_zero
     (n : ℕ) {r : ℝ} (hr : 0 ≤ r) :
     (determinantalEnsemble volume (fun k : Fin n ↦ ginibreFunction k)).real

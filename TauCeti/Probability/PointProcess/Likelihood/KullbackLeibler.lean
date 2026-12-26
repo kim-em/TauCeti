@@ -13,21 +13,24 @@ import TauCeti.MeasureTheory.Measure.Typeclasses.NullSingletonClass
 import TauCeti.Probability.PointProcess.Finite.Poisson.AbsolutelyContinuous
 import TauCeti.Probability.PointProcess.Finite.Poisson.Campbell
 import TauCeti.Probability.PointProcess.Finite.Poisson.Density
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Relative entropy of Poisson configurations
 
 For finite intensities on a window with diffuse reference intensity, passing to the Poisson
 configuration laws preserves Kullback–Leibler divergence. The mass correction in Mathlib's
-`InformationTheory.klDiv` for finite measures is exactly the constant term in the Poisson
+{name}`InformationTheory.klDiv` for finite measures is exactly the constant term in the Poisson
 log-likelihood ratio. Campbell's formula evaluates the remaining sum over the observed points.
 The integrability criterion for this sum also detects infinite relative entropy.
 
-* `TauCeti.llr_poissonConfigLaw` expresses the log-likelihood ratio as a sum over the points,
-  using the Poisson density formula `TauCeti.poissonConfigLaw_withDensity_eq`.
-* `TauCeti.klDiv_poissonConfigLaw_eq_klDiv_restrict` identifies the two divergences.
-* `TauCeti.klDiv_poissonConfigLaw` gives the integral formula in terms of intensity densities
-  and includes the case of infinite reference mass.
+* {forward}`TauCeti.llr_poissonConfigLaw` expresses the log-likelihood ratio as a sum over the
+  points, using the Poisson density formula {name}`TauCeti.poissonConfigLaw_withDensity_eq`.
+* {forward}`TauCeti.klDiv_poissonConfigLaw_eq_klDiv_restrict` identifies the two divergences.
+* {forward}`TauCeti.klDiv_poissonConfigLaw` gives the integral formula in terms of intensity
+  densities and includes the case of infinite reference mass.
 -/
 
 public section
@@ -40,10 +43,10 @@ namespace TauCeti
 variable {S : Type*} [MeasurableSpace S] [MeasurableEq S]
   {μ ν : Measure S} {W : Set S}
 
-/-- Under the Poisson law of `ν`, the log-likelihood ratio against the Poisson law of `μ`
-is the difference of the window masses plus the sum of the intensity log-likelihood ratios.
-Absolute continuity on the window suffices, even if the density vanishes on a set of positive
-reference mass. -/
+/-- Under the Poisson law of {lean}`ν`, the log-likelihood ratio against the Poisson law of
+{lean}`μ` is the difference of the window masses plus the sum of the intensity log-likelihood
+ratios. Absolute continuity on the window suffices, even if the density vanishes on a set of
+positive reference mass. -/
 theorem llr_poissonConfigLaw [NullSingletonClass (μ.restrict W)]
     (hμ : μ W ≠ ∞) (hac : ν.restrict W ≪ μ.restrict W) :
     llr (poissonConfigLaw ν W) (poissonConfigLaw μ W) =ᵐ[poissonConfigLaw ν W]
@@ -106,12 +109,12 @@ theorem klDiv_poissonConfigLaw_eq_klDiv_restrict [NullSingletonClass (μ.restric
     simp [measureReal_def, add_sub_assoc, add_comm]
   · rw [klDiv_of_not_integrable (mt hint.mp hi), klDiv_of_not_integrable hi]
 
-/-- **Kullback–Leibler divergence of Poisson laws.** For intensities `ρ₁ · μ` and `ρ₀ · μ`
-on a measurable window with diffuse `μ`, the divergence is the integral of
-`ρ₁ log (ρ₁ / ρ₀) - ρ₁ + ρ₀`. It suffices that `ρ₁` vanish almost everywhere on the zero set
-of `ρ₀`, as happens for a strictly positive reference density. Only the first intensity
-needs finite mass. For infinite reference mass the reference configuration law is zero and
-both sides are infinite. -/
+/-- *Kullback–Leibler divergence of Poisson laws.* For intensities $`\rho_1 \cdot \mu` and
+$`\rho_0 \cdot \mu` on a measurable window with diffuse {lean}`μ`, the divergence is the integral of
+$`\rho_1 \log (\rho_1 / \rho_0) - \rho_1 + \rho_0`. It suffices that {lean}`ρ₁` vanish almost
+everywhere on the zero set of {lean}`ρ₀`, as happens for a strictly positive reference density. Only
+the first intensity needs finite mass. For infinite reference mass the reference configuration law
+is zero and both sides are infinite. -/
 theorem klDiv_poissonConfigLaw (μ : Measure S) {W : Set S} [NullSingletonClass (μ.restrict W)]
     (hW : MeasurableSet W) {ρ₀ ρ₁ : S → ℝ≥0}
     (hρ₀ : AEMeasurable ρ₀ (μ.restrict W)) (hρ₁ : AEMeasurable ρ₁ (μ.restrict W))

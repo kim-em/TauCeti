@@ -15,55 +15,67 @@ import TauCeti.Analysis.Convex.Integral
 import TauCeti.Analysis.Matrix.Exponential.Trace
 import TauCeti.Analysis.Matrix.PosDef
 import TauCeti.Analysis.Matrix.Trace.Rank
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The matrix Laplace transform method
 
-For a random Hermitian matrix `Y`, the largest eigenvalue `λ_max(Y)` is controlled by the expected
-trace exponential `E Tr exp (θ Y)`, the matrix analogue of the moment generating function. For a
-sum `Y = ∑ₖ Xₖ` of independent random Hermitian matrices, Lieb's concavity theorem bounds that
-expectation by the trace exponential of the sum of the matrix cumulant generating functions
-`log E exp (θ Xₖ)`. Together these give Tropp's master tail bound
+For a random Hermitian matrix $`Y`, the largest eigenvalue $`\lambda_{\max}(Y)` is controlled by the
+expected trace exponential $`\operatorname{E} \operatorname{Tr} \exp(\theta Y)`, the matrix analogue
+of the moment generating function. For a sum $`Y = \sum_k X_k` of independent random Hermitian
+matrices, Lieb's concavity theorem bounds that expectation by the trace exponential of the sum of
+the matrix cumulant generating functions $`\log \operatorname{E} \exp(\theta X_k)`. Together these
+give Tropp's master tail bound
 
-`P(λ_max(∑ₖ Xₖ) ≥ t) ≤ e^{-θ t} Tr exp (∑ₖ log E exp (θ Xₖ))` for every `θ > 0`,
+$`P(\lambda_{\max}(\sum_k X_k) \ge t) \le e^{-\theta t} \operatorname{Tr} \exp(\sum_k \log \operatorname{E} \exp(\theta X_k))`
+for every $`\theta > 0`,
 
 which reduces matrix Bernstein and Chernoff inequalities to semidefinite bounds on each matrix
 cumulant generating function.
 
-Here `λ_max(Y) ≥ t` is written as the existence of an eigenvalue `x ∈ spectrum ℝ Y` with `t ≤ x`,
-and `log` is the logarithm `cfc Real.log` of the continuous functional calculus.
+Here $`\lambda_{\max}(Y) \ge t` is written as the existence of an eigenvalue
+$`x \in \operatorname{spectrum}(\mathbb{R}, Y)` with $`t \le x`, and $`\log` is the logarithm
+{name}`cfc` applied to {name}`Real.log` of the continuous functional calculus.
 
 ## Main results
 
-* `Matrix.IsHermitian.integrable_re_trace_exp_add`: `Tr exp (H + X)` is integrable whenever
-  `exp X` is.
-* `Matrix.IsHermitian.integral_re_trace_exp_add_le`: **Lieb's expectation bound**,
-  `E Tr exp (H + X) ≤ Tr exp (H + log E exp X)` for a fixed Hermitian `H`.
-* `ProbabilityTheory.iIndepFun.integral_re_trace_exp_add_sum_le`: **subadditivity of matrix
-  cumulant generating functions**, `E Tr exp (H + ∑ₖ Xₖ) ≤ Tr exp (H + ∑ₖ log E exp Xₖ)` for
-  independent `Xₖ`, with `ProbabilityTheory.iIndepFun.integrable_re_trace_exp_add_sum`.
-* `TauCeti.Probability.measureReal_exists_le_mem_spectrum_le`: **the Laplace transform bound**
-  `P(λ_max(Y) ≥ t) ≤ e^{-θ t} E Tr exp (θ Y)` for `θ > 0`.
-* `TauCeti.Probability.measureReal_exists_mem_spectrum_le_card`: the trivial bound `d` on the
-  probability that a random `d × d` matrix has an eigenvalue in a given set.
-* `ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`: **the master tail
-  bound** for sums of independent random Hermitian matrices.
+* {forward}`Matrix.IsHermitian.integrable_re_trace_exp_add`: $`\operatorname{Tr} \exp (H + X)` is
+  integrable whenever $`\exp X` is.
+* {forward}`Matrix.IsHermitian.integral_re_trace_exp_add_le`: *Lieb's expectation bound*,
+  $`\operatorname{E} \operatorname{Tr} \exp(H + X) \le \operatorname{Tr} \exp(H + \log \operatorname{E} \exp X)`
+  for a fixed Hermitian $`H`.
+* {forward}`ProbabilityTheory.iIndepFun.integral_re_trace_exp_add_sum_le`: *subadditivity of matrix
+  cumulant generating functions*,
+  $`\operatorname{E} \operatorname{Tr} \exp(H + \sum_k X_k) \le \operatorname{Tr} \exp(H + \sum_k \log \operatorname{E} \exp X_k)`
+  for independent $`X_k`, with
+  {forward}`ProbabilityTheory.iIndepFun.integrable_re_trace_exp_add_sum`.
+* {forward}`TauCeti.Probability.measureReal_exists_le_mem_spectrum_le`: *the Laplace transform
+  bound*
+  $`P(\lambda_{\max}(Y) \ge t) \le e^{-\theta t} \operatorname{E} \operatorname{Tr} \exp(\theta Y)`
+  for $`\theta > 0`.
+* {forward}`TauCeti.Probability.measureReal_exists_mem_spectrum_le_card`: the trivial bound $`d` on
+  the probability that a random $`d \times d` matrix has an eigenvalue in a given set.
+* {forward}`ProbabilityTheory.iIndepFun.measureReal_exists_le_mem_spectrum_sum_le`: *the master tail
+  bound* for sums of independent random Hermitian matrices.
 
 ## Implementation notes
 
-Lieb's theorem `Matrix.IsHermitian.concaveOn_re_trace_exp_add_cfc_log` is concavity on the
+Lieb's theorem {name}`Matrix.IsHermitian.concaveOn_re_trace_exp_add_cfc_log` is concavity on the
 positive definite matrices, which have empty interior in the space of all complex matrices.
-Precomposing with the Hermitian part `A ↦ (A + Aᴴ) / 2` gives a concave function on an open convex
-set, where Jensen's inequality `ConcaveOn.le_map_integral_of_isOpen` applies. The independent
-summands are integrated out one at a time with Tonelli's theorem, which needs no integrability.
+Precomposing with the Hermitian part $`A \mapsto (A + A^{\mathsf{H}}) / 2` gives a concave function
+on an open convex set, where Jensen's inequality {name}`ConcaveOn.le_map_integral_of_isOpen`
+applies. The independent summands are integrated out one at a time with Tonelli's theorem, which
+needs no integrability.
 
 ## References
 
-* J. A. Tropp, *User-friendly tail bounds for sums of random matrices*, Foundations of
-  Computational Mathematics **12** (2012), 389–434, Proposition 3.1, Corollary 3.3, Lemma 3.4 and
+* J. A. Tropp, _User-friendly tail bounds for sums of random matrices_, Foundations of
+  Computational Mathematics *12* (2012), 389–434, Proposition 3.1, Corollary 3.3, Lemma 3.4 and
   Theorem 3.6.
-* R. Ahlswede and A. Winter, *Strong converse for identification via quantum channels*, IEEE
-  Transactions on Information Theory **48** (2002), 569–579.
+* R. Ahlswede and A. Winter, _Strong converse for identification via quantum channels_, IEEE
+  Transactions on Information Theory *48* (2002), 569–579.
 -/
 
 public section
@@ -85,8 +97,8 @@ private theorem ae_isHermitian_sum {𝕜 : Type*} [RCLike 𝕜] {X : ι → Ω �
   ((Filter.eventually_all_finset s).2 fun i _ ↦ hX i).mono fun _ hω ↦
     isSelfAdjoint_sum s fun i hi ↦ (hω i hi).isSelfAdjoint
 
-/-- The trace exponential `Tr exp (H + X)` of a Hermitian `H` plus a random Hermitian matrix `X`
-is integrable whenever `exp X` is. -/
+/-- The trace exponential $`\operatorname{Tr} \exp (H + X)` of a Hermitian {lean}`H` plus a random
+Hermitian matrix {lean}`X` is integrable whenever $`\exp X` is. -/
 theorem IsHermitian.integrable_re_trace_exp_add {𝕜 : Type*} [RCLike 𝕜] {H : Matrix n n 𝕜}
     (hH : H.IsHermitian) {X : Ω → Matrix n n 𝕜} (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian)
     (hXm : AEMeasurable X μ) (hXi : Integrable (fun ω ↦ NormedSpace.exp (X ω)) μ) :
@@ -106,8 +118,10 @@ theorem IsHermitian.integrable_re_trace_exp_add {𝕜 : Type*} [RCLike 𝕜] {H 
         gcongr
         exact_mod_cast rank_le_card_width _
 
-/-- **Lieb's expectation bound.** For a Hermitian matrix `H` and a random Hermitian matrix `X` with
-integrable exponential, `E Tr exp (H + X) ≤ Tr exp (H + log E exp X)`. -/
+/-- *Lieb's expectation bound.* For a Hermitian matrix {lean}`H` and a random Hermitian matrix
+{lean}`X` with integrable exponential,
+$`\operatorname{E} \operatorname{Tr} \exp(H + X) \le \operatorname{Tr} \exp(H + \log \operatorname{E} \exp X)`.
+-/
 theorem IsHermitian.integral_re_trace_exp_add_le [IsProbabilityMeasure μ] {H : Matrix n n ℂ}
     (hH : H.IsHermitian) {X : Ω → Matrix n n ℂ} (hX : ∀ᵐ ω ∂μ, (X ω).IsHermitian)
     (hXm : AEMeasurable X μ) (hXi : Integrable (fun ω ↦ NormedSpace.exp (X ω)) μ) :
@@ -204,7 +218,7 @@ private theorem lintegral_ofReal_re_trace_exp_add_sum_le (hind : iIndepFun X μ)
           simpa only [hSapp, Finset.sum_insert ha, ← add_assoc] using ih (hH.add hL)
 
 /-- For a sum of independent random Hermitian matrices with integrable exponentials, the trace
-exponential `Tr exp (H + ∑ₖ Xₖ)` is integrable. -/
+exponential $`\operatorname{Tr} \exp(H + \sum_k X_k)` is integrable. -/
 theorem integrable_re_trace_exp_add_sum (hind : iIndepFun X μ) (hXm : ∀ i, AEMeasurable (X i) μ)
     (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian)
     (hXi : ∀ i, Integrable (fun ω ↦ NormedSpace.exp (X i ω)) μ) {H : Matrix n n ℂ}
@@ -219,9 +233,10 @@ theorem integrable_re_trace_exp_add_sum (hind : iIndepFun X μ) (hXm : ∀ i, AE
   exact (lintegral_ofReal_re_trace_exp_add_sum_le hind hXm hX hXi s hH).trans_lt
     ENNReal.ofReal_lt_top
 
-/-- **Subadditivity of matrix cumulant generating functions.** For independent random Hermitian
-matrices `Xₖ` with integrable exponentials and a Hermitian matrix `H`,
-`E Tr exp (H + ∑ₖ Xₖ) ≤ Tr exp (H + ∑ₖ log E exp Xₖ)`. -/
+/-- *Subadditivity of matrix cumulant generating functions.* For independent random Hermitian
+matrices $`X_k` with integrable exponentials and a Hermitian matrix {lean}`H`,
+$`\operatorname{E} \operatorname{Tr} \exp(H + \sum_k X_k) \le \operatorname{Tr} \exp(H + \sum_k \log \operatorname{E} \exp X_k)`.
+-/
 theorem integral_re_trace_exp_add_sum_le (hind : iIndepFun X μ) (hXm : ∀ i, AEMeasurable (X i) μ)
     (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian)
     (hXi : ∀ i, Integrable (fun ω ↦ NormedSpace.exp (X i ω)) μ) {H : Matrix n n ℂ}
@@ -242,9 +257,10 @@ end ProbabilityTheory.iIndepFun
 
 namespace TauCeti.Probability
 
-/-- **The matrix Laplace transform bound.** For a random Hermitian matrix `Y`, `θ > 0` and every
-`t`, the probability that `Y` has an eigenvalue at least `t` (that is, `λ_max(Y) ≥ t`) is at most
-`e^{-θ t} E Tr exp (θ Y)`. -/
+/-- *The matrix Laplace transform bound.* For a random Hermitian matrix {lean}`Y`, $`\theta > 0` and
+every {lean}`t`, the probability that {lean}`Y` has an eigenvalue at least {lean}`t` (that is,
+$`\lambda_{\max}(Y) \ge t`) is at most
+$`e^{-\theta t} \operatorname{E} \operatorname{Tr} \exp(\theta Y)`. -/
 theorem measureReal_exists_le_mem_spectrum_le {𝕜 : Type*} [RCLike 𝕜] [IsFiniteMeasure μ]
     {Y : Ω → Matrix n n 𝕜} (hY : ∀ᵐ ω ∂μ, (Y ω).IsHermitian) {θ : ℝ} (hθ : 0 < θ)
     (hint : Integrable (fun ω ↦ RCLike.re (NormedSpace.exp (θ • Y ω)).trace) μ) (t : ℝ) :
@@ -265,9 +281,9 @@ theorem measureReal_exists_le_mem_spectrum_le {𝕜 : Type*} [RCLike 𝕜] [IsFi
   exact (mul_le_mul_of_nonneg_left (ENNReal.toReal_mono (measure_ne_top _ _)
     (measure_mono_ae hsub)) (Real.exp_pos _).le).trans hM
 
-/-- The probability that a random `d × d` matrix has an eigenvalue in a given set is at most `d`:
-it is at most `1`, and the spectrum is empty when `d = 0`. Spectral tail bounds of the form
-`d e^{…}` reduce to it when the exponent vanishes. -/
+/-- The probability that a random $`d \times d` matrix has an eigenvalue in a given set is at most
+$`d`: it is at most $`1`, and the spectrum is empty when $`d = 0`. Spectral tail bounds of the form
+$`d e^{\ldots}` reduce to it when the exponent vanishes. -/
 theorem measureReal_exists_mem_spectrum_le_card {R : Type*} [Ring R] [Algebra ℝ R]
     [IsZeroOrProbabilityMeasure μ] (Y : Ω → Matrix n n R) (p : ℝ → Prop) :
     μ.real {ω | ∃ x ∈ spectrum ℝ (Y ω), p x} ≤ Fintype.card n := by
@@ -281,9 +297,10 @@ namespace ProbabilityTheory.iIndepFun
 
 variable [IsProbabilityMeasure μ] {X : ι → Ω → Matrix n n ℂ}
 
-/-- **The master tail bound** for sums of independent random Hermitian matrices. If the `Xₖ` are
-independent and Hermitian, `θ > 0` and each `exp (θ Xₖ)` is integrable, then the probability that
-`∑ₖ Xₖ` has an eigenvalue at least `t` is at most `e^{-θ t} Tr exp (∑ₖ log E exp (θ Xₖ))`. -/
+/-- *The master tail bound* for sums of independent random Hermitian matrices. If the $`X_k` are
+independent and Hermitian, $`\theta > 0` and each $`\exp(\theta(X_k))` is integrable, then the
+probability that $`\sum_k X_k` has an eigenvalue at least {lean}`t` is at most
+$`e^{-\theta t} \operatorname{Tr} \exp(\sum_k \log \operatorname{E} \exp(\theta X_k))`. -/
 theorem measureReal_exists_le_mem_spectrum_sum_le (hind : iIndepFun X μ)
     (hXm : ∀ i, AEMeasurable (X i) μ) (hX : ∀ i, ∀ᵐ ω ∂μ, (X i ω).IsHermitian) {θ : ℝ}
     (hθ : 0 < θ) (hXi : ∀ i, Integrable (fun ω ↦ NormedSpace.exp (θ • X i ω)) μ)

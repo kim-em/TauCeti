@@ -8,10 +8,12 @@ module
 public import TauCeti.Probability.PointProcess.Poisson.Count
 public import TauCeti.Probability.Process.Poisson.StrongLaw
 
+set_option doc.verso true
+
 /-!
 # The long-run intensity of homogeneous temporal Poisson measures
 
-The cumulative natural count on `(0,t]`, divided by `t`, converges almost surely to
+The cumulative natural count on $`(0,t]`, divided by $`t`, converges almost surely to
 the intensity of a homogeneous temporal Poisson random measure. The limit holds
 along all nonnegative real times on a common full-measure event, including at rate
 zero. The count representative, including its exceptional values, is the same as
@@ -22,7 +24,7 @@ exponential renewals.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapter 7.
 -/
 
@@ -33,8 +35,8 @@ open scoped NNReal ENNReal
 
 namespace TauCeti.Probability.IsPoissonRandomMeasure
 
-/-- **Long-run intensity of temporal Poisson counts.** Almost surely the natural count
-of `(0,t]` per unit time tends to the homogeneous intensity, including intensity zero.
+/-- *Long-run intensity of temporal Poisson counts.* Almost surely the natural count
+of $`(0,t]` per unit time tends to the homogeneous intensity, including intensity zero.
 Convergence is along all real nonnegative times, not merely the integer skeleton. -/
 theorem ae_tendsto_nat_count_div {Ω : Type*} [MeasurableSpace Ω] {P : Measure Ω}
     {M : Ω → Measure ℝ≥0} {r : ℝ≥0}

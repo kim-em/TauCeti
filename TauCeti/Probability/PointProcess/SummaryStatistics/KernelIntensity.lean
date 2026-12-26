@@ -7,35 +7,40 @@ module
 
 public import Mathlib.MeasureTheory.Group.Arithmetic
 public import TauCeti.Probability.RandomMeasure.Intensity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The edge-corrected kernel estimator of an intensity function
 
-Let a point process `N` on `ℝᵈ`, or on any space with a measurable subtraction and a reference
-measure `μ`, have the intensity function `ρ`. From the points observed in a window `W`, the kernel
-estimator with kernel `k ≥ 0` estimates `ρ(x)` by the sum over the observed points `y` of
-`k(x - y) / c_W(y)`. The edge correction `c_W(y) = ∫_W k(z - y) dμ(z)` is the mass that the kernel
-centred at `y` leaves in the window.
+Let a point process $`N` on $`\mathbb{R}^d`, or on any space with a measurable subtraction and a
+reference measure $`\mu`, have the intensity function $`\rho`. From the points observed in a window
+$`W`, the kernel estimator with kernel $`k \ge 0` estimates $`\rho(x)` by the sum over the observed
+points $`y` of $`k(x - y) / c_W(y)`. The edge correction $`c_W(y) = \int_W k(z - y) \, d\mu(z)` is
+the mass that the kernel centred at $`y` leaves in the window.
 
-If `0 < c_W < ∞` on `W`, the estimate integrates over `W` to the number of observed points, for
-every configuration. Its mean integral is therefore the mean number of points in `W`, which is
-`∫_W ρ`: the estimator is unbiased on the window. The estimator is defined here for an arbitrary
-measure `ν` in place of the counting measure of the points, and the theorems hold for random
-measures.
+If $`0 < c_W < \infty` on $`W`, the estimate integrates over $`W` to the number of observed points,
+for every configuration. Its mean integral is therefore the mean number of points in $`W`, which is
+$`\int_W \rho`: the estimator is unbiased on the window. The estimator is defined here for an
+arbitrary measure $`\nu` in place of the counting measure of the points, and the theorems hold for
+random measures.
 
 ## Main definitions
 
-* `TauCeti.kernelIntensityEstimator μ W k ν x`: the estimator at `x`, for the observed measure `ν`.
+* {forward}`TauCeti.kernelIntensityEstimator`, applied to $`\mu`, $`W`, $`k`, $`\nu` and $`x`:
+  the estimator at $`x`, for the observed measure $`\nu`.
 
 ## Main results
 
-* `TauCeti.kernelIntensityEstimator_sum_dirac`: the estimator of a family of points is the sum of
-  `k(x - y) / c_W(y)` over the points `y` in `W`.
-* `TauCeti.setLIntegral_kernelIntensityEstimator`: the estimator integrates over `W` to `ν W`.
-* `TauCeti.lintegral_kernelIntensityEstimator_eq_intensity`: its mean integral over `W` is the
-  intensity of `W`.
-* `TauCeti.lintegral_kernelIntensityEstimator`: if the intensity has the density `ρ`, this is
-  `∫_W ρ`.
+* {forward}`TauCeti.kernelIntensityEstimator_sum_dirac`: the estimator of a family of points is the
+  sum of $`k(x - y) / c_W(y)` over the points $`y` in $`W`.
+* {forward}`TauCeti.setLIntegral_kernelIntensityEstimator`: the estimator integrates over $`W` to
+  $`\nu W`.
+* {forward}`TauCeti.lintegral_kernelIntensityEstimator_eq_intensity`: its mean integral over $`W` is
+  the intensity of $`W`.
+* {forward}`TauCeti.lintegral_kernelIntensityEstimator`: if the intensity has the density $`\rho`,
+  this is $`\int_W \rho`.
 
 ## References
 
@@ -52,9 +57,10 @@ namespace TauCeti
 
 variable {G : Type*} [MeasurableSpace G] [Sub G]
 
-/-- The **edge-corrected kernel estimator** of an intensity function, with window `W`, kernel `k`
-and reference measure `μ`: `∫_W k(x - y) / c_W(y) dν(y)`, where `c_W(y) = ∫_W k(z - y) dμ(z)`. For
-the counting measure `ν` of a set of points, this is the sum over the points `y` in `W`. -/
+/-- The *edge-corrected kernel estimator* of an intensity function, with window {lean}`W`, kernel
+{lean}`k` and reference measure {lean}`μ`: $`\int_W k(x - y) / c_W(y) \, d\nu(y)`, where
+$`c_W(y) = \int_W k(z - y) \, d\mu(z)`. For the counting measure {lean}`ν` of a set of points, this
+is the sum over the points $`y` in {lean}`W`. -/
 noncomputable def kernelIntensityEstimator (μ : Measure G) (W : Set G) (k : G → ℝ≥0∞)
     (ν : Measure G) (x : G) : ℝ≥0∞ :=
   ∫⁻ y in W, k (x - y) / ∫⁻ z in W, k (z - y) ∂μ ∂ν
@@ -67,12 +73,12 @@ theorem kernelIntensityEstimator_def (μ : Measure G) (W : Set G) (k : G → ℝ
 
 variable [MeasurableSub₂ G] {μ : Measure G} [SFinite μ] {W : Set G} {k : G → ℝ≥0∞}
 
-/-- The edge correction `c_W(y)` is a measurable function of `y`. -/
+/-- The edge correction $`c_W(y)` is a measurable function of $`y`. -/
 private theorem measurable_lintegral_sub (hk : Measurable k) :
     Measurable fun y ↦ ∫⁻ z in W, k (z - y) ∂μ :=
   (hk.comp (measurable_snd.sub measurable_fst)).lintegral_prod_right'
 
-/-- The summand `k(x - y) / c_W(y)` of the kernel estimator is jointly measurable in `(x, y)`. -/
+/-- The summand $`k(x - y) / c_W(y)` of the kernel estimator is jointly measurable in $`(x, y)`. -/
 private theorem measurable_div_lintegral (hk : Measurable k) :
     Measurable fun p : G × G ↦ k (p.1 - p.2) / ∫⁻ z in W, k (z - p.2) ∂μ :=
   (hk.comp measurable_sub).div ((measurable_lintegral_sub hk).comp measurable_snd)
@@ -83,8 +89,8 @@ theorem measurable_kernelIntensityEstimator {ν : Measure G} [SFinite ν] (hk : 
     Measurable (kernelIntensityEstimator μ W k ν) :=
   (measurable_div_lintegral hk).lintegral_prod_right'
 
-/-- The kernel estimator of a family of points is the sum of `k(x - y) / c_W(y)` over the points `y`
-in the window. -/
+/-- The kernel estimator of a family of points is the sum of $`k(x - y) / c_W(y)` over the points
+{lean}`y` in the window. -/
 theorem kernelIntensityEstimator_sum_dirac {ι : Type*} (hW : MeasurableSet W) (hk : Measurable k)
     (y : ι → G) (x : G) :
     kernelIntensityEstimator μ W k (Measure.sum fun i ↦ Measure.dirac (y i)) x =
@@ -95,7 +101,7 @@ theorem kernelIntensityEstimator_sum_dirac {ι : Type*} (hW : MeasurableSet W) (
   exact tsum_congr fun i ↦ lintegral_dirac' _ (hm.indicator hW)
 
 /-- If the edge correction is positive and finite on the window, the kernel estimator integrates
-over the window to the mass `ν W`: for a configuration of points, to the number of points
+over the window to the mass {lean}`ν W`: for a configuration of points, to the number of points
 observed. -/
 theorem setLIntegral_kernelIntensityEstimator {ν : Measure G} [SFinite ν] (hk : Measurable k)
     (hc : ∀ y ∈ W, 0 < ∫⁻ z in W, k (z - y) ∂μ ∧ ∫⁻ z in W, k (z - y) ∂μ < ∞) :
@@ -121,9 +127,10 @@ theorem lintegral_kernelIntensityEstimator_eq_intensity (hN : AEMeasurable N P)
   refine lintegral_congr_ae (hs.mono fun ω _ ↦ ?_)
   exact setLIntegral_kernelIntensityEstimator hk hc
 
-/-- **The kernel estimator is unbiased on the window** (Møller–Waagepetersen, Lemma 4.1): if the
-intensity has the density `ρ` with respect to `μ` and the edge correction is positive and finite on
-the window, the mean of the integral of the estimator over the window is the integral of `ρ`. -/
+/-- *The kernel estimator is unbiased on the window* (Møller–Waagepetersen, Lemma 4.1): if the
+intensity has the density {lean}`ρ` with respect to {lean}`μ` and the edge correction is positive
+and finite on the window, the mean of the integral of the estimator over the window is the integral
+of {lean}`ρ`. -/
 theorem lintegral_kernelIntensityEstimator (hN : AEMeasurable N P)
     (hs : ∀ᵐ ω ∂P, SFinite (N ω)) {ρ : G → ℝ≥0∞} (hint : intensity P N = μ.withDensity ρ)
     (hW : MeasurableSet W) (hk : Measurable k)

@@ -14,53 +14,61 @@ import TauCeti.Analysis.PositiveDefinite.RealValued
 import TauCeti.Probability.Moments.Covariance.Basic
 import TauCeti.Probability.Moments.Covariance.InfiniteMeasure
 import TauCeti.Probability.RandomField.GaussianField.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Stationary random fields, variograms and stationary covariances
 
-Let `Z : G → Ω → ℝ` be a real random field on an additive commutative group `G`. It is
+Let $`Z : G \to \Omega \to \mathbb{R}` be a real random field on an additive commutative group $`G`.
+It is
 
-* *strictly stationary* (`TauCeti.IsStrictlyStationary`) when every finite-dimensional law is
-  invariant under translation;
-* *second-order stationary* (`TauCeti.IsSecondOrderStationary`) when it is second order, with
-  constant mean and covariance invariant under translation of both arguments; its *stationary
-  covariance* is `C(h) = cov(Z h, Z 0)` (`TauCeti.stationaryCov`), so `cov(Z s, Z t) = C(s - t)`;
-* *intrinsically stationary* (`TauCeti.IsIntrinsicallyStationary`) when its increments
-  `Z(s + h) - Z s` are square integrable and centred with variance depending only on `h`; its
-  *semivariogram* is `γ(h) = Var(Z h - Z 0) / 2` (`TauCeti.semivariogram`).
+* _strictly stationary_ ({forward}`TauCeti.IsStrictlyStationary`) when every finite-dimensional law
+  is invariant under translation;
+* _second-order stationary_ ({forward}`TauCeti.IsSecondOrderStationary`) when it is second order,
+  with constant mean and covariance invariant under translation of both arguments; its *stationary
+  covariance* is $`C(h) = \operatorname{cov}(Z(h), Z(0))` ({forward}`TauCeti.stationaryCov`), so
+  $`\operatorname{cov}(Z(s), Z(t)) = C(s - t)`;
+* _intrinsically stationary_ ({forward}`TauCeti.IsIntrinsicallyStationary`) when its increments
+  $`Z(s + h) - Z(s)` are square integrable and centred with variance depending only on $`h`; its
+  _semivariogram_ is $`\gamma(h) = \operatorname{Var}(Z(h) - Z(0)) / 2`
+  ({forward}`TauCeti.semivariogram`).
 
 ## Main results
 
-* `TauCeti.isStrictlyStationary_iff_map_add`: under a finite measure, a field with an almost
-  everywhere measurable path map is strictly stationary exactly when its path law is invariant
-  under translation.
-* `TauCeti.IsStrictlyStationary.isSecondOrderStationary`: a strictly stationary second-order
-  field is second-order stationary.
-* `TauCeti.isStrictlyStationary_iff_of_isGaussianProcess`: for a Gaussian field the two notions
-  coincide.
-* `TauCeti.IsIntrinsicallyStationary.variance_sub`: the increments of an intrinsically stationary
-  field have variance `Var(Z (s + h) - Z s) = 2 γ(h)`; equivalently, `Var(Z s - Z t) = 2 γ(s - t)`
-  (`TauCeti.IsIntrinsicallyStationary.variance_sub'`).
-* `TauCeti.semivariogram_nonneg`: `γ(h) ≥ 0`.
-* `TauCeti.IsIntrinsicallyStationary.integral_sub_mul_sub`: the product of two increments with a
-  common end point has mean `E (Z s - Z t) (Z s - Z u) = γ(s - t) + γ(s - u) - γ(u - t)`.
-* `TauCeti.IsSecondOrderStationary.isIntrinsicallyStationary`: a second-order stationary field
-  over a finite measure is intrinsically stationary, with `γ(h) = C(0) - C(h)`.
-* `TauCeti.IsSecondOrderStationary.stationaryCov_properties`: `C(0) ≥ 0`, `C(-h) = C(h)`,
-  `|C(h)| ≤ C(0)`, and `C` is positive definite, over any measure
-  (`TauCeti.IsSecondOrderStationary.posSemidef_covariance`).
-* `TauCeti.exists_isGaussianProcess_stationaryCov`: every real positive-definite function is the
-  stationary covariance of a centred Gaussian field.
+* {forward}`TauCeti.isStrictlyStationary_iff_map_add`: under a finite measure, a field with an
+  almost everywhere measurable path map is strictly stationary exactly when its path law is
+  invariant under translation.
+* {forward}`TauCeti.IsStrictlyStationary.isSecondOrderStationary`: a strictly stationary
+  second-order field is second-order stationary.
+* {forward}`TauCeti.isStrictlyStationary_iff_of_isGaussianProcess`: for a Gaussian field the two
+  notions coincide.
+* {forward}`TauCeti.IsIntrinsicallyStationary.variance_sub`: the increments of an intrinsically
+  stationary field have variance $`\operatorname{Var}(Z(s + h) - Z(s)) = 2 \gamma(h)`; equivalently,
+  $`\operatorname{Var}(Z(s) - Z(t)) = 2 \gamma(s - t)`
+  ({forward}`TauCeti.IsIntrinsicallyStationary.variance_sub'`).
+* {forward}`TauCeti.semivariogram_nonneg`: $`\gamma(h) \ge 0`.
+* {forward}`TauCeti.IsIntrinsicallyStationary.integral_sub_mul_sub`: the product of two increments
+  with a common end point has mean
+  $`\operatorname{E}[(Z(s) - Z(t)) (Z(s) - Z(u))] = \gamma(s - t) + \gamma(s - u) - \gamma(u - t)`.
+* {forward}`TauCeti.IsSecondOrderStationary.isIntrinsicallyStationary`: a second-order stationary
+  field over a finite measure is intrinsically stationary, with $`\gamma(h) = C(0) - C(h)`.
+* {forward}`TauCeti.IsSecondOrderStationary.stationaryCov_properties`: $`C(0) \ge 0`,
+  $`C(-h) = C(h)`, $`|C(h)| \le C(0)`, and $`C` is positive definite, over any measure
+  ({forward}`TauCeti.IsSecondOrderStationary.posSemidef_covariance`).
+* {forward}`TauCeti.exists_isGaussianProcess_stationaryCov`: every real positive-definite function
+  is the stationary covariance of a centred Gaussian field.
 
-Together with `TauCeti.abs_sub_le_sqrt_of_isPositiveDefiniteSub` and
-`TauCeti.uniformContinuous_of_isPositiveDefiniteSub`, this gives the continuity estimate and the
-uniform continuity of stationary covariances.
+Together with {name}`TauCeti.abs_sub_le_sqrt_of_isPositiveDefiniteSub` and
+{name}`TauCeti.uniformContinuous_of_isPositiveDefiniteSub`, this gives the continuity estimate and
+the uniform continuity of stationary covariances.
 
 ## References
 
-* C. Gaetan and X. Guyon, *Spatial Statistics and Modeling*, Springer, 2010, Definitions 1.4
+* C. Gaetan and X. Guyon, _Spatial Statistics and Modeling_, Springer, 2010, Definitions 1.4
   and 1.6, Proposition 1.1 and (1.5).
-* N. Cressie, *Statistics for Spatial Data*, revised edition, Wiley, 1993, (2.3.2)–(2.3.4)
+* N. Cressie, _Statistics for Spatial Data_, revised edition, Wiley, 1993, (2.3.2)–(2.3.4)
   and (2.5.2).
 -/
 
@@ -75,9 +83,9 @@ variable {Ω G : Type*} [MeasurableSpace Ω] [AddCommGroup G] {Z : G → Ω → 
 /-! ### Definitions -/
 
 variable (Z P) in
-/-- A field on an additive group is **strictly stationary** when every finite-dimensional law is
-invariant under translation: for every finite `I ⊆ G` and every `h`, the law of
-`(Z (t + h))_{t ∈ I}` is that of `(Z t)_{t ∈ I}`. -/
+/-- A field on an additive group is *strictly stationary* when every finite-dimensional law is
+invariant under translation: for every finite $`I \subseteq G` and every $`h`, the law of
+$`(Z (t + h))_{t \in I}` is that of $`(Z t)_{t \in I}`. -/
 def IsStrictlyStationary : Prop :=
   ∀ (I : Finset G) (h : G),
     P.map (fun ω (t : I) ↦ Z ((t : G) + h) ω) = P.map (fun ω (t : I) ↦ Z (t : G) ω)
@@ -88,7 +96,7 @@ theorem isStrictlyStationary_iff : IsStrictlyStationary Z P ↔ ∀ (I : Finset 
   Iff.rfl
 
 variable (Z P) in
-/-- A **second-order stationary field**: second order, with constant mean and covariance
+/-- A *second-order stationary field*: second order, with constant mean and covariance
 invariant under translation of both arguments. -/
 def IsSecondOrderStationary : Prop :=
   IsSecondOrderField Z P ∧ (∀ s t, P[Z s] = P[Z t]) ∧
@@ -101,17 +109,18 @@ theorem isSecondOrderStationary_iff : IsSecondOrderStationary Z P ↔
   Iff.rfl
 
 variable (Z P) in
-/-- The **stationary covariance** `C(h) = cov(Z h, Z 0)` of a field on an additive group. -/
+/-- The *stationary covariance* $`C(h) = \operatorname{cov}(Z(h), Z(0))` of a field on an additive
+group. -/
 noncomputable def stationaryCov (h : G) : ℝ :=
   cov[Z h, Z 0; P]
 
-/-- The stationary covariance is `cov(Z h, Z 0)`. -/
+/-- The stationary covariance is $`\operatorname{cov}(Z(h), Z(0))`. -/
 theorem stationaryCov_def (h : G) : stationaryCov Z P h = cov[Z h, Z 0; P] :=
   (rfl)
 
 variable (Z P) in
-/-- An **intrinsically stationary field**: its increments `Z (s + h) - Z s` are square
-integrable and centred, with variance depending only on the lag `h`. -/
+/-- An *intrinsically stationary field*: its increments $`Z(s + h) - Z(s)` are square
+integrable and centred, with variance depending only on the lag $`h`. -/
 def IsIntrinsicallyStationary : Prop :=
   (∀ s h, MemLp (fun ω ↦ Z (s + h) ω - Z s ω) 2 P) ∧
     (∀ s h, ∫ ω, (Z (s + h) ω - Z s ω) ∂P = 0) ∧
@@ -125,12 +134,12 @@ theorem isIntrinsicallyStationary_iff : IsIntrinsicallyStationary Z P ↔
   Iff.rfl
 
 variable (Z P) in
-/-- The **semivariogram** `γ(h) = Var(Z h - Z 0) / 2` of a field on an additive group; `2 γ` is
-its variogram. -/
+/-- The *semivariogram* $`\gamma(h) = \operatorname{Var}(Z(h) - Z(0)) / 2` of a field on an additive
+group; $`2 \gamma` is its variogram. -/
 noncomputable def semivariogram (h : G) : ℝ :=
   Var[fun ω ↦ Z h ω - Z 0 ω; P] / 2
 
-/-- The semivariogram is `Var(Z h - Z 0) / 2`. -/
+/-- The semivariogram is $`\operatorname{Var}(Z(h) - Z(0)) / 2`. -/
 theorem semivariogram_def (h : G) : semivariogram Z P h = Var[fun ω ↦ Z h ω - Z 0 ω; P] / 2 :=
   (rfl)
 
@@ -153,24 +162,24 @@ theorem variance_sub_eq (hZ : IsIntrinsicallyStationary Z P) (s t h : G) :
   hZ.2.2 s t h
 
 /-- The variance of an increment of an intrinsically stationary field is twice the
-semivariogram: `Var(Z (s + h) - Z s) = 2 γ(h)`. -/
+semivariogram: $`\operatorname{Var}(Z(s + h) - Z(s)) = 2 \gamma(h)`. -/
 theorem variance_sub (hZ : IsIntrinsicallyStationary Z P) (s h : G) :
     Var[fun ω ↦ Z (s + h) ω - Z s ω; P] = 2 * semivariogram Z P h := by
   rw [hZ.variance_sub_eq s 0 h, zero_add, semivariogram_def]
   ring
 
-/-- Every increment `Z s - Z t` of an intrinsically stationary field is square integrable. -/
+/-- Every increment {lean}`Z s - Z t` of an intrinsically stationary field is square integrable. -/
 theorem memLp_sub' (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     MemLp (fun ω ↦ Z s ω - Z t ω) 2 P := by
   simpa only [add_sub_cancel] using hZ.memLp_sub t (s - t)
 
-/-- Every increment `Z s - Z t` of an intrinsically stationary field is centred. -/
+/-- Every increment {lean}`Z s - Z t` of an intrinsically stationary field is centred. -/
 theorem integral_sub_eq_zero' (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     ∫ ω, (Z s ω - Z t ω) ∂P = 0 := by
   simpa only [add_sub_cancel] using hZ.integral_sub_eq_zero t (s - t)
 
 /-- The increments of an intrinsically stationary field have variance
-`Var(Z s - Z t) = 2 γ(s - t)`. -/
+$`\operatorname{Var}(Z(s) - Z(t)) = 2 \gamma(s - t)`. -/
 theorem variance_sub' (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     Var[fun ω ↦ Z s ω - Z t ω; P] = 2 * semivariogram Z P (s - t) := by
   simpa only [add_sub_cancel] using hZ.variance_sub t (s - t)
@@ -182,14 +191,15 @@ theorem integrable_sub_mul_sub (hZ : IsIntrinsicallyStationary Z P) (s t u : G) 
   (hZ.memLp_sub' s t).integrable_mul (hZ.memLp_sub' s u)
 
 /-- The second moment of an increment of an intrinsically stationary field is twice the
-semivariogram: `E (Z s - Z t)² = 2 γ(s - t)`. -/
+semivariogram: $`E (Z s - Z t)^2 = 2 \gamma(s - t)`. -/
 theorem integral_sq_sub (hZ : IsIntrinsicallyStationary Z P) (s t : G) :
     ∫ ω, (Z s ω - Z t ω) ^ 2 ∂P = 2 * semivariogram Z P (s - t) := by
   rw [← hZ.variance_sub', variance_of_integral_eq_zero
     (hZ.memLp_sub' s t).aestronglyMeasurable.aemeasurable (hZ.integral_sub_eq_zero' s t)]
 
-/-- **Polarization**: for an intrinsically stationary field with semivariogram `γ`, the product of
-the increments `Z s - Z t` and `Z s - Z u` has mean `γ(s - t) + γ(s - u) - γ(u - t)`. -/
+/-- *Polarization*: for an intrinsically stationary field with semivariogram $`\gamma`, the product
+of the increments {lean}`Z s - Z t` and {lean}`Z s - Z u` has mean
+$`\gamma(s - t) + \gamma(s - u) - \gamma(u - t)`. -/
 theorem integral_sub_mul_sub (hZ : IsIntrinsicallyStationary Z P) (s t u : G) :
     ∫ ω, (Z s ω - Z t ω) * (Z s ω - Z u ω) ∂P =
       semivariogram Z P (s - t) + semivariogram Z P (s - u) - semivariogram Z P (u - t) := by
@@ -218,7 +228,7 @@ theorem semivariogram_nonneg (h : G) : 0 ≤ semivariogram Z P h := by
   rw [semivariogram_def]
   exact div_nonneg (variance_nonneg _ _) zero_le_two
 
-/-- The stationary covariance at the origin, `cov(Z 0, Z 0)`, is nonnegative. -/
+/-- The stationary covariance at the origin, $`\operatorname{cov}(Z(0), Z(0))`, is nonnegative. -/
 theorem stationaryCov_zero_nonneg : 0 ≤ stationaryCov Z P 0 := by
   rw [stationaryCov_def, covariance]
   exact integral_nonneg fun _ ↦ mul_self_nonneg _
@@ -238,7 +248,7 @@ theorem isStrictlyStationary_iff_map_add [IsFiniteMeasure P]
   simpa only [Finset.restrict_def] using
     (map_eq_iff_forall_finset_map_restrict_eq (hs.comp_aemeasurable' hZ) hZ).symm
 
-/-- **Strict implies second-order stationarity**: a strictly stationary second-order field is
+/-- *Strict implies second-order stationarity*: a strictly stationary second-order field is
 second-order stationary. Gaetan–Guyon, p. 5. -/
 theorem IsStrictlyStationary.isSecondOrderStationary (hZ : IsStrictlyStationary Z P)
     (h2 : IsSecondOrderField Z P) : IsSecondOrderStationary Z P := by
@@ -279,19 +289,19 @@ theorem covariance_add_add (hZ : IsSecondOrderStationary Z P) (s t h : G) :
   hZ.2.2 s t h
 
 /-- The covariance of a second-order stationary field depends only on the lag:
-`cov(Z s, Z t) = C(s - t)`. -/
+$`\operatorname{cov}(Z(s), Z(t)) = C(s - t)`. -/
 theorem covariance_eq (hZ : IsSecondOrderStationary Z P) (s t : G) :
     cov[Z s, Z t; P] = stationaryCov Z P (s - t) := by
   simpa [stationaryCov_def] using hZ.covariance_add_add (s - t) 0 t
 
 
-/-- The stationary covariance is even: `C(-h) = C(h)`. -/
+/-- The stationary covariance is even: $`C(-h) = C(h)`. -/
 theorem stationaryCov_neg (hZ : IsSecondOrderStationary Z P) (h : G) :
     stationaryCov Z P (-h) = stationaryCov Z P h := by
   rw [← zero_sub, ← hZ.covariance_eq, covariance_comm, stationaryCov_def]
 
-/-- The covariance matrix `(cov(Z s, Z t))_{s,t}` of a second-order stationary field is positive
-semidefinite, over any (possibly infinite) measure. -/
+/-- The covariance matrix $`(\operatorname{cov}(Z(s), Z(t)))_{s,t}` of a second-order stationary
+field is positive semidefinite, over any (possibly infinite) measure. -/
 theorem posSemidef_covariance (hZ : IsSecondOrderStationary Z P) :
     (Matrix.of fun s t ↦ cov[Z s, Z t; P]).PosSemidef := by
   by_cases hP : IsFiniteMeasure P
@@ -326,13 +336,13 @@ theorem isPositiveDefiniteSub_stationaryCov (hZ : IsSecondOrderStationary Z P) :
   ext s t
   simp [hZ.covariance_eq]
 
-/-- The stationary covariance is bounded by its value at the origin: `|C(h)| ≤ C(0)`. -/
+/-- The stationary covariance is bounded by its value at the origin: $`|C(h)| \le C(0)`. -/
 theorem abs_stationaryCov_le (hZ : IsSecondOrderStationary Z P) (h : G) :
     |stationaryCov Z P h| ≤ stationaryCov Z P 0 := by
   simpa using hZ.isPositiveDefiniteSub_stationaryCov.norm_apply_le_map_zero_re h
 
-/-- **Elementary properties of a stationary covariance**: `C(0) ≥ 0`, `C(-h) = C(h)`,
-`|C(h)| ≤ C(0)`, and `C` is positive definite. Gaetan–Guyon, Proposition 1.1. -/
+/-- *Elementary properties of a stationary covariance*: $`C(0) \ge 0`, $`C(-h) = C(h)`,
+$`|C(h)| \le C(0)`, and $`C` is positive definite. Gaetan–Guyon, Proposition 1.1. -/
 theorem stationaryCov_properties (hZ : IsSecondOrderStationary Z P) :
     0 ≤ stationaryCov Z P 0 ∧ (∀ h, stationaryCov Z P (-h) = stationaryCov Z P h) ∧
       (∀ h, |stationaryCov Z P h| ≤ stationaryCov Z P 0) ∧
@@ -341,7 +351,7 @@ theorem stationaryCov_properties (hZ : IsSecondOrderStationary Z P) :
     hZ.isPositiveDefiniteSub_stationaryCov⟩
 
 /-- Over a finite measure, the variance of an increment of a second-order stationary field is
-`Var(Z (s + h) - Z s) = 2 (C(0) - C(h))`. -/
+$`\operatorname{Var}(Z(s + h) - Z(s)) = 2 (C(0) - C(h))`. -/
 theorem variance_sub [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P) (s h : G) :
     Var[fun ω ↦ Z (s + h) ω - Z s ω; P] = 2 * (stationaryCov Z P 0 - stationaryCov Z P h) := by
   have hL := hZ.isSecondOrderField.memLp
@@ -351,9 +361,10 @@ theorem variance_sub [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P) (s h
   simp only [sub_self, add_sub_cancel_left]
   ring
 
-/-- Over a finite measure, the covariance of two increments of a second-order stationary field
-with the same step `h` is a second difference of the stationary covariance:
-`cov(Z (s + h) - Z s, Z (t + h) - Z t) = 2 C(s - t) - C(s - t + h) - C(s - t - h)`. -/
+/-- Over a finite measure, the covariance of two increments of a second-order stationary field with
+the same step {lean}`h` is a second difference of the stationary covariance:
+$`\operatorname{cov}(Z(s + h) - Z(s), Z(t + h) - Z(t)) = 2 C(s - t) - C(s - t + h) - C(s - t - h)`.
+-/
 theorem covariance_sub_sub [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P) (s t h : G) :
     cov[fun ω ↦ Z (s + h) ω - Z s ω, fun ω ↦ Z (t + h) ω - Z t ω; P] =
       2 * stationaryCov Z P (s - t) - stationaryCov Z P (s - t + h) -
@@ -363,8 +374,8 @@ theorem covariance_sub_sub [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P
     sub_add_eq_sub_sub, add_sub_right_comm s h t, add_sub_cancel_right]
   ring
 
-/-- **Stationary implies intrinsic**: over a finite measure, a second-order stationary field is
-intrinsically stationary, with semivariogram `γ(h) = C(0) - C(h)`. Gaetan–Guyon, (1.5). -/
+/-- *Stationary implies intrinsic*: over a finite measure, a second-order stationary field is
+intrinsically stationary, with semivariogram $`\gamma(h) = C(0) - C(h)`. Gaetan–Guyon, (1.5). -/
 theorem isIntrinsicallyStationary [IsFiniteMeasure P] (hZ : IsSecondOrderStationary Z P) :
     IsIntrinsicallyStationary Z P ∧
       ∀ h, semivariogram Z P h = stationaryCov Z P 0 - stationaryCov Z P h := by
@@ -400,7 +411,7 @@ theorem IsSecondOrderField.isInnerStationary_iff (h : IsSecondOrderField Z P)
 
 /-! ### Gaussian fields -/
 
-/-- **Stationarity of Gaussian fields**: for a Gaussian field, strict and second-order
+/-- *Stationarity of Gaussian fields*: for a Gaussian field, strict and second-order
 stationarity coincide. Gaetan–Guyon, p. 5. -/
 theorem isStrictlyStationary_iff_of_isGaussianProcess (hZ : IsGaussianProcess Z P) :
     IsStrictlyStationary Z P ↔ IsSecondOrderStationary Z P := by
@@ -411,10 +422,10 @@ theorem isStrictlyStationary_iff_of_isGaussianProcess (hZ : IsGaussianProcess Z 
     (hZ.comp_right fun t : I ↦ (t : G) + k) (hZ.comp_right fun t : I ↦ (t : G))
     (fun _ ↦ h.integral_eq _ _) fun _ _ ↦ h.covariance_add_add _ _ _
 
-/-- **Every real positive-definite function is a stationary covariance**: for a real `C` on an
-additive commutative group with `h ↦ (C h : ℂ)` positive definite, there is a probability measure
-on `G → ℝ` under which the coordinate process is a centred, second-order stationary Gaussian
-field with stationary covariance `C`. -/
+/-- *Every real positive-definite function is a stationary covariance*: for a real {lean}`C` on an
+additive commutative group with $`h \mapsto (C h : \mathbb{C})` positive definite, there is a
+probability measure on $`G \to \mathbb{R}` under which the coordinate process is a centred,
+second-order stationary Gaussian field with stationary covariance {lean}`C`. -/
 theorem exists_isGaussianProcess_stationaryCov (C : G → ℝ)
     (hC : IsPositiveDefiniteSub fun h ↦ (C h : ℂ)) :
     ∃ P : Measure (G → ℝ), IsProbabilityMeasure P ∧

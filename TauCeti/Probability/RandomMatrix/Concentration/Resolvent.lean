@@ -14,19 +14,22 @@ import TauCeti.LinearAlgebra.Matrix.Rank
 import TauCeti.MeasureTheory.OuterMeasure.BorelCantelli
 import TauCeti.Probability.McDiarmid.RCLike
 
+set_option doc.verso true
+
 /-!
 # Concentration of Hermitian dilation resolvents
 
 A change to one row of a rectangular matrix changes its Hermitian dilation by rank at most two.
-`Matrix.IsHermitian.norm_normalizedResolventTrace_sub_le_rank` and
-`ProbabilityTheory.iIndepFun.measureReal_norm_sub_integral_ge_le_of_bounded_differences`
-give a tail bound for the normalized resolvent trace about its expectation. At a fixed
-nonreal spectral parameter, summable tails give almost-sure concentration via
-`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top`, with arbitrary dependence across sizes.
+{name}`Matrix.IsHermitian.norm_normalizedResolventTrace_sub_le_rank` and
+{name}`ProbabilityTheory.iIndepFun.measureReal_norm_sub_integral_ge_le_of_bounded_differences` give
+a tail bound for the normalized resolvent trace about its expectation. At a fixed nonreal spectral
+parameter, summable tails give almost-sure concentration via
+{name}`TauCeti.MeasureTheory.ae_tendsto_of_tsum_dist_ge_ne_top`, with arbitrary dependence across
+sizes.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89,
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89,
   Lemmas 4.18 and 4.21.
 -/
 
@@ -40,9 +43,9 @@ open scoped ENNReal Topology
 namespace ProbabilityTheory.iIndepFun
 
 /-- For a complex matrix with independent rows, the normalized resolvent trace of its Hermitian
-dilation concentrates around its expectation. For an `m × n` matrix the exponent is
-`-t² (Im z)² (m + n)² / (8m)` at a threshold `t ≥ 0`. For real `z` or zero rows,
-the bound is the trivial bound `4`. No entry moment bounds are needed. -/
+dilation concentrates around its expectation. For an $`m \times n` matrix the exponent is
+$`-t^2 (\operatorname{Im} z)^2 (m + n)^2 / (8m)` at a threshold $`t \ge 0`. For real {lean}`z` or
+zero rows, the bound is the trivial bound $`4`. No entry moment bounds are needed. -/
 theorem measureReal_norm_normalized_trace_inv_fromBlocks_sub_smul_one_sub_integral_ge_le
     {Ω m n : Type*} [MeasurableSpace Ω] [Fintype m] [Fintype n] [DecidableEq m] [DecidableEq n]
     {P : Measure Ω} {X : Ω → Matrix m n ℂ}
@@ -104,7 +107,7 @@ end ProbabilityTheory.iIndepFun
 
 namespace TauCeti.Probability
 
-/-- At a fixed nonreal `z`, the normalized Hermitian dilation resolvent trace minus its
+/-- At a fixed nonreal {lean}`z`, the normalized Hermitian dilation resolvent trace minus its
 expectation converges to zero almost surely for rectangular matrices with independent rows
 at each size, provided the exponential row-concentration rates are summable over sizes
 with both dimensions positive. -/
@@ -146,7 +149,7 @@ theorem ae_tendsto_normalized_trace_inv_fromBlocks_sub_smul_one_sub_integral
   simpa only [measureReal_def, ENNReal.ofReal_toReal (measure_ne_top _ _)] using
     htail.tsum_ofReal_ne_top
 
-/-- For square matrices of size `k + 1` with a fixed i.i.d. entry law, rescale the entries
+/-- For square matrices of size $`k + 1` with a fixed i.i.d. entry law, rescale the entries
 by the reciprocal square root of the dimension and add a deterministic shift. At a fixed nonreal
 parameter, the resulting normalized Hermitian dilation resolvent trace minus its expectation
 converges to zero almost surely, allowing arbitrary dependence across sizes. -/

@@ -9,19 +9,21 @@ public import Mathlib.Probability.Process.HittingTime
 public import Mathlib.Probability.Process.LocalProperty
 public import Mathlib.Topology.Order.IntermediateValue
 
+set_option doc.verso true
+
 /-!
 # Level localizers for increasing right-continuous processes
 
-A right-continuous increasing extended-nonnegative process can be stopped when it first reaches
-a finite level. Its entrance event is determined by its value at the current time. If the process
-is adapted (`Adapted`), these are stopping times on the original filtration, without completeness
-or right continuity of the filtration. Starting below the level makes the stopping time strictly
-later than the start.
-In densely ordered time, continuous paths starting at or below the level hit it exactly whenever
-the entrance time is finite. For increasing continuous paths starting at or below the level,
-the entire stopped process is bounded by the level.
-For an adapted process, increasing levels tending to the top element give a localizing sequence
-(`IsLocalizingSequence`) whenever the process is finite at every finite time almost surely.
+A right-continuous increasing extended-nonnegative process can be stopped when it first reaches a
+finite level. Its entrance event is determined by its value at the current time. If the process is
+adapted ({name}`MeasureTheory.Adapted`), these are stopping times on the original filtration,
+without completeness or right continuity of the filtration. Starting below the level makes the
+stopping time strictly later than the start. In densely ordered time, continuous paths starting at
+or below the level hit it exactly whenever the entrance time is finite. For increasing continuous
+paths starting at or below the level, the entire stopped process is bounded by the level. For an
+adapted process, increasing levels tending to the top element give a localizing sequence
+({name}`ProbabilityTheory.IsLocalizingSequence`) whenever the process is finite at every finite time
+almost surely.
 
 These results apply to continuous accumulated-energy processes used to localize stochastic
 integrands. Extended values are retained: a path may reach infinity in finite time, but such a
@@ -34,7 +36,7 @@ tending to that top element.
 
 ## References
 
-* I. Karatzas and S. E. Shreve, *Brownian Motion and Stochastic Calculus*, second edition,
+* I. Karatzas and S. E. Shreve, _Brownian Motion and Stochastic Calculus_, second edition,
   Springer, 1991, §3.2.D.
 -/
 
@@ -49,8 +51,8 @@ variable {Ω ι β : Type*} [ConditionallyCompleteLinearOrder ι]
   [TopologicalSpace ι] [OrderTopology ι] [TopologicalSpace β]
   {A : ι → Ω → β} {ω : Ω} {c : β} {n t : ι}
 
-/-- An increasing right-continuous process has reached a level by time `t` exactly when
-`t` is at or after the starting time and its value at `t` is at least that level.
+/-- An increasing right-continuous process has reached a level by time {lean}`t` exactly when
+{lean}`t` is at or after the starting time and its value at {lean}`t` is at least that level.
 The first entrance time may be infinite. -/
 theorem hittingAfter_Ici_le_iff [Preorder β] [ClosedIciTopology β]
     (hmono : Monotone (A · ω))
@@ -76,9 +78,9 @@ theorem hittingAfter_Ici_le_iff [Preorder β] [ClosedIciTopology β]
 
 variable [LinearOrder β]
 
-/-- A time `t` is strictly before the first level entrance time of an increasing right-continuous
-process if and only if `t` is before the starting time or its value at `t` is strictly below the
-level. -/
+/-- A time {lean}`t` is strictly before the first level entrance time of an increasing
+right-continuous process if and only if {lean}`t` is before the starting time or its value at
+{lean}`t` is strictly below the level. -/
 theorem lt_hittingAfter_Ici_iff [ClosedIciTopology β] (hmono : Monotone (A · ω))
     (hcont : ∀ s, ContinuousWithinAt (A · ω) (Ici s) s) :
     (t : WithTop ι) < Function.hittingAfter (A · ω) (Ici c) n ↔ t < n ∨ A t ω < c := by

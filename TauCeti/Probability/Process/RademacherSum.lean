@@ -8,29 +8,34 @@ module
 public import Mathlib.Probability.Process.Adapted
 public import TauCeti.Analysis.Normed.Module.RademacherSum.Moment
 public import TauCeti.Probability.Distributions.Rademacher.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Blocks of Rademacher sums on conditioning sets
 
-Let `ε : ℤ → Ω → ℝ` be random signs, adapted to a filtration `ℱ` indexed by `ℤ`, with Rademacher
-laws on a finite set of times `s`, such that for each time `k` the signs of `s` after `k` are
-independent of `ℱₖ`. Let `x : ℤ → E` be vectors of a real normed space. This file shows that a
-block of the Rademacher sum that starts at time `k` has, on every `ℱₖ`-measurable set `A`, the
-same moments as the unconditioned Rademacher sum of its vectors: for `T ⊆ s` with all times
-`≥ k` and `0 ≤ q`,
+Let $`\varepsilon : \mathbb{Z} \to \Omega \to \mathbb{R}` be random signs, adapted to a filtration
+$`\mathcal{F}` indexed by $`\mathbb{Z}`, with Rademacher laws on a finite set of times $`s`, such
+that for each time $`k` the signs of $`s` after $`k` are independent of $`\mathcal{F}_k`. Let
+$`x : \mathbb{Z} \to E` be vectors of a real normed space. This file shows that a block of the
+Rademacher sum that starts at time $`k` has, on every $`\mathcal{F}_k`-measurable set $`A`, the same
+moments as the unconditioned Rademacher sum of its vectors: for $`T \subseteq s` with all times
+$`\ge k` and $`0 \le q`,
 
-`∫_A ‖∑ j ∈ T, εⱼ xⱼ‖ ^ q = μ(A) K_q(x|T) ^ q`,
+$`\int_A \left\|\sum_{j \in T} \varepsilon_j x_j\right\|^q = \mu(A) K_q(x|T)^q`,
 
-where `K_q` is the Rademacher moment `TauCeti.rademacherMoment`
-(`TauCeti.setLIntegral_enorm_sum_smul_rpow_eq_mul_rademacherMoment`). The signs after `k` are
-uniform on their sign cube even after conditioning on `A`, and the sign at time `k`, which is
-known on `ℱₖ`, does not matter, because the norm of a signed sum is unchanged when all its signs
-are flipped together. The independence hypothesis holds for mutually independent signs and the
-filtration they generate (`TauCeti.indep_iSup_comap_of_iIndepFun`).
+where $`K_q` is the Rademacher moment {name}`TauCeti.rademacherMoment`
+({forward}`TauCeti.setLIntegral_enorm_sum_smul_rpow_eq_mul_rademacherMoment`). The signs after $`k`
+are uniform on their sign cube even after conditioning on $`A`, and the sign at time $`k`, which is
+known on $`\mathcal{F}_k`, does not matter, because the norm of a signed sum is unchanged when all
+its signs are flipped together. The independence hypothesis holds for mutually independent signs and
+the filtration they generate
+({name (scope := "TauCeti.Probability.Process.Filtration.Natural")}`TauCeti.indep_iSup_comap_of_iIndepFun`).
 
 ## References
 
-* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, *Analysis in Banach Spaces*, Vol. I,
+* T. Hytönen, J. van Neerven, M. Veraar and L. Weis, _Analysis in Banach Spaces_, Vol. I,
   Springer, 2016, Section 3.2.d, pp. 187–193.
 -/
 
@@ -48,9 +53,10 @@ variable {Ω E : Type*} {m : MeasurableSpace Ω} {μ : Measure Ω} {F : Filtrati
 
 /-! ### Cylinder sets of the signs -/
 
-/-- **Future signs are uniform given the present.** If the signs of `s` after time `k` are
-independent of `ℱₖ`, then for `B ∈ ℱₖ` and signs `cⱼ = ±1` prescribed on a set `T ⊆ s` of times
-after `k`, the part of `B` where `εⱼ = cⱼ` for all `j ∈ T` has measure `μ(B) 2⁻ᵀ`. -/
+/-- *Future signs are uniform given the present.* If the signs of {lean}`s` after time {lean}`k` are
+independent of $`\mathcal{F}_k`, then for $`B \in \mathcal{F}_k` and signs $`c_j = \pm1` prescribed
+on a set $`T \subseteq s` of times after {lean}`k`, the part of {lean}`B` where
+$`\varepsilon_j = c_j` for all $`j \in T` has measure $`\mu(B) 2^{-T}`. -/
 private theorem measure_inter_setOf_forall_eq (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -87,7 +93,8 @@ private theorem measure_inter_setOf_forall_eq (hε : StronglyAdapted F ε)
       card_insert_of_notMem fun h ↦ (ha a h).false, pow_succ]
     ring
 
-/-- The signs `±1` on `T` described by a point `δ` of the sign cube of `T`, extended by `1`. -/
+/-- The signs $`\pm1` on {lean}`T` described by a point {lean}`δ` of the sign cube of {lean}`T`,
+extended by $`1`. -/
 private def cubeSign (T : Finset ℤ) (δ : T → ℤˣ) (j : ℤ) : ℝ :=
   if h : j ∈ T then ((δ ⟨j, h⟩ : ℤ) : ℝ) else 1
 
@@ -106,9 +113,10 @@ private theorem cubeSign_neg {T : Finset ℤ} (δ : T → ℤˣ) (j : ℤ) (h : 
     cubeSign T (-δ) j = -cubeSign T δ j := by
   simp [cubeSign_of_mem _ h]
 
-/-- **Decomposition along the sign cube.** If a function `G` takes the value `g δ` wherever the
-signs on `T` are given by the point `δ` of the sign cube, then its integral over `A` is the sum of
-the values `g δ` weighted by the measures of the corresponding parts of `A`. -/
+/-- *Decomposition along the sign cube.* If a function {lean}`G` takes the value $`g \delta`
+wherever the signs on {lean}`T` are given by the point $`\delta` of the sign cube, then its integral
+over {lean}`A` is the sum of the values $`g \delta` weighted by the measures of the corresponding
+parts of {lean}`A`. -/
 private theorem setLIntegral_eq_sum_mul_measure (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ) {T : Finset ℤ}
     (hTs : T ⊆ s) {A : Set Ω} (G : Ω → ℝ≥0∞) (g : (T → ℤˣ) → ℝ≥0∞)
@@ -139,9 +147,10 @@ private theorem setLIntegral_eq_sum_mul_measure (hε : StronglyAdapted F ε)
   refine sum_congr rfl fun δ _ ↦ ?_
   rw [lintegral_indicator_const (hC δ), Measure.restrict_apply (hC δ), Set.inter_comm]
 
-/-- **Pairing a sign pattern with its negative.** For `A ∈ ℱₖ` and a set `T ⊆ s` of times
-`≥ k`, the parts of `A` where the signs on `T` are `δ` and `-δ` together have measure
-`2 μ(A) 2⁻ᵀ`. The sign at time `k` may depend on `A`, but it equals one of `±δₖ`. -/
+/-- *Pairing a sign pattern with its negative.* For $`A \in \mathcal{F}_k` and a set
+$`T \subseteq s` of times $`\ge k`, the parts of {lean}`A` where the signs on {lean}`T` are
+{lean}`δ` and $`-\delta` together have measure $`2 \mu(A) 2^{-T}`. The sign at time {lean}`k` may
+depend on {lean}`A`, but it equals one of $`\pm\delta_k`. -/
 private theorem measure_inter_add_measure_inter_neg (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)
@@ -188,14 +197,15 @@ private theorem measure_inter_add_measure_inter_neg (hε : StronglyAdapted F ε)
 
 variable [SeminormedAddCommGroup E] [NormedSpace ℝ E]
 
-/-- **Moments of a block of a Rademacher sum on a conditioning set.** Let the signs `ε` be
-adapted to `ℱ` with Rademacher laws on `s`, and let the signs of `s` after each time `k` be
-independent of `ℱₖ`. For `A ∈ ℱₖ`, a set `T ⊆ s` of times `≥ k` and `0 ≤ q`,
+/-- *Moments of a block of a Rademacher sum on a conditioning set.* Let the signs {lean}`ε` be
+adapted to $`\mathcal{F}` with Rademacher laws on {lean}`s`, and let the signs of {lean}`s` after
+each time {lean}`k` be independent of $`\mathcal{F}_k`. For $`A \in \mathcal{F}_k`, a set
+$`T \subseteq s` of times $`\ge k` and $`0 \le q`,
 
-`∫_A ‖∑ j ∈ T, εⱼ xⱼ‖ ^ q = μ(A) K_q(x|T) ^ q`.
+$`\int_A \left\|\sum_{j \in T} \varepsilon_j x_j\right\|^q = \mu(A) K_q(x|T)^q`.
 
-So on every conditioning set of time `k` the block of the Rademacher sum that starts at time `k`
-has the same moments as the unconditioned Rademacher sum of its vectors. -/
+So on every conditioning set of time {lean}`k` the block of the Rademacher sum that starts at time
+{lean}`k` has the same moments as the unconditioned Rademacher sum of its vectors. -/
 theorem setLIntegral_enorm_sum_smul_rpow_eq_mul_rademacherMoment (hε : StronglyAdapted F ε)
     (hlaw : ∀ j ∈ s, HasLaw (ε j) Probability.rademacherMeasure μ)
     (hfut : ∀ k, Indep (⨆ (j) (_ : j ∈ s) (_ : k < j), MeasurableSpace.comap (ε j) inferInstance)

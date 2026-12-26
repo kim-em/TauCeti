@@ -10,98 +10,111 @@ public import TauCeti.Probability.Kernel.IonescuTulcea.PartialTraj
 public import TauCeti.Probability.Kernel.Composition.MeasureCompProd
 public import TauCeti.Probability.Process.PathLaw.FiniteMarginals
 public import Mathlib.Probability.HasLaw
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The path law of a homogeneous Markov chain
 
-Given an initial law `ν` on a state space `α` and a transition kernel `κ : Kernel α α`, this file
-builds the law `markovChainLaw ν κ` of the associated homogeneous Markov chain as a measure on path
-space `ℕ → α`, and computes its finite-dimensional laws.
+Given an initial law $`\nu` on a state space $`\alpha` and a transition kernel
+$`\kappa : \operatorname{Kernel}(\alpha, \alpha)`, this file builds the law
+$`\operatorname{markovChainLaw}(\nu, \kappa)` of the associated homogeneous Markov chain as a
+measure on path space $`\mathbb{N} \to \alpha`, and computes its finite-dimensional laws.
 
-The construction is Mathlib's Ionescu–Tulcea measure `ProbabilityTheory.Kernel.trajMeasure` for the
-time-indexed homogeneous kernel family that reads the current state off the trajectory so far and
-steps by the fixed transition kernel `κ`. For a finite initial measure `ν`, two facts identify the
-resulting measure (`eq_markovChainLaw`): its time-zero marginal is `ν`, and it has the Markov
-property `markovChainLaw_map_prefix_succ_eq_compProd`, which recursively determines the law of a
-prefix of length `n + 1` from the law of a prefix of length `n`. On a state space with measurable
-singletons that recursion unwinds to the familiar product formula
-`markovChainLaw_map_prefix_apply_singleton`,
+The construction is Mathlib's Ionescu–Tulcea measure {name}`ProbabilityTheory.Kernel.trajMeasure`
+for the time-indexed homogeneous kernel family that reads the current state off the trajectory so
+far and steps by the fixed transition kernel $`\kappa`. For a finite initial measure $`\nu`, two
+facts identify the resulting measure
+({forward (full := MeasureTheory.Measure.eq_markovChainLaw)}`eq_markovChainLaw`): its time-zero
+marginal is $`\nu`, and it has the Markov property
+{forward (full := TauCeti.Probability.markovChainLaw_map_prefix_succ_eq_compProd)}`markovChainLaw_map_prefix_succ_eq_compProd`,
+which recursively determines the law of a prefix of length $`n + 1` from the law of a prefix of
+length $`n`. On a state space with measurable singletons that recursion unwinds to the familiar
+product formula
+{forward (full := TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton)}`markovChainLaw_map_prefix_apply_singleton`,
 
-```text
+```
 ℙ(X₀ = w 0, …, X n = w n) = ν {w 0} * ∏ i, κ (w i) {w (i + 1)},
 ```
 
 which is the defining property of a Markov chain, and the form in which the finite path masses are
 consumed downstream.
 
-Started from a fixed state `x`, the chain has law `κ.markovChainKernel x`. This path-law kernel
-depends measurably on `x`, its time-`n` marginals are the kernel powers `κ ^ n`, and integrating it
-against an arbitrary initial law `ν` gives `markovChainLaw ν κ`; in particular the time-`n` law of
-the chain is `(κ ^ n) ∘ₘ ν`.
+Started from a fixed state $`x`, the chain has law $`\operatorname{markovChainKernel}(\kappa)(x)`.
+This path-law kernel depends measurably on $`x`, its time-$`n` marginals are the kernel powers
+$`\kappa^n`, and integrating it against an arbitrary initial law $`\nu` gives
+$`\operatorname{markovChainLaw}(\nu, \kappa)`; in particular the time-$`n` law of the chain is
+$`(\kappa^n) \circ_m \nu`.
 
-A process `X` on an arbitrary measure space is identified with the chain through the law of its
-path, `HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ`. Both identifications of the path law
-above characterize this property for `X`, and facts about the coordinate process transfer to `X`
-along it, so no canonical sample space is imposed on users.
+A process $`X` on an arbitrary measure space is identified with the chain through the law of its
+path,
+$`\operatorname{HasLaw}(\omega \mapsto (n \mapsto X(n, \omega)), \operatorname{markovChainLaw}(\nu, \kappa), \mu)`.
+Both identifications of the path law above characterize this property for $`X`, and facts about the
+coordinate process transfer to $`X` along it, so no canonical sample space is imposed on users.
 
 ## Main definitions
 
-* `TauCeti.Probability.markovChainLaw` — the path law of the homogeneous Markov chain with initial
-  law `ν` and transition kernel `κ`.
-* `ProbabilityTheory.Kernel.markovChainKernel` — the path-law kernel
-  `x ↦ markovChainLaw (dirac x) κ`, the law of the chain as a measurable function of its starting
-  state.
+* {forward}`TauCeti.Probability.markovChainLaw` — the path law of the homogeneous Markov chain with
+  initial law $`\nu` and transition kernel $`\kappa`.
+* {forward}`ProbabilityTheory.Kernel.markovChainKernel` — the path-law kernel
+  $`x \mapsto \operatorname{markovChainLaw}(\operatorname{dirac}(x), \kappa)`, the law of the chain
+  as a measurable function of its starting state.
 
 ## Main results
 
-* `TauCeti.Probability.markovChainLaw_map_eval_zero` — the chain starts from `ν`;
-  `TauCeti.Probability.markovChainLaw_dirac_ae_apply_zero` — started at `a₀`, it is almost surely
-  at `a₀` at time zero; `TauCeti.Probability.markovChainLaw_dirac_ae_apply_zero_mem_iff` is the
-  same statement read through a measurable set, without measurable singletons.
-* `MeasureTheory.Measure.markovChainLaw_eq_comp` — the path law with initial law `ν` is the path-law
-  kernel integrated against `ν`. Consequently the path law is additive in a countable sum of initial
-  measures (`MeasureTheory.Measure.markovChainLaw_sum`).
-* `MeasureTheory.Measure.markovChainLaw_map_eval` — the state at time `n` has law `(κ ^ n) ∘ₘ ν`;
-  `ProbabilityTheory.Kernel.markovChainKernel_map_eval` is the kernel form, and
-  `MeasureTheory.Measure.markovChainLaw_setOf_apply_eq_comp` evaluates it at a singleton.
-* `TauCeti.Probability.markovChainLaw_map_prefix_succ_eq_compProd` — the Markov property: the joint
-  law of a prefix and of the next state is the prefix law extended by one `κ`-step from its last
-  coordinate.
-* `TauCeti.Probability.markovChainLaw_map_pair_succ`,
-  `TauCeti.Probability.markovChainLaw_map_eval_succ` — the two-coordinate form of the Markov
-  property and the forward recursion for the one-dimensional marginals.
-* `TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` — on a state space with
+* {forward}`TauCeti.Probability.markovChainLaw_map_eval_zero` — the chain starts from $`\nu`;
+  {forward}`TauCeti.Probability.markovChainLaw_dirac_ae_apply_zero` — started at $`a_0`, it is
+  almost surely at $`a_0` at time zero;
+  {forward}`TauCeti.Probability.markovChainLaw_dirac_ae_apply_zero_mem_iff` is the same statement
+  read through a measurable set, without measurable singletons.
+* {forward}`MeasureTheory.Measure.markovChainLaw_eq_comp` — the path law with initial law $`\nu` is
+  the path-law kernel integrated against $`\nu`. Consequently the path law is additive in a
+  countable sum of initial measures ({forward}`MeasureTheory.Measure.markovChainLaw_sum`).
+* {forward}`MeasureTheory.Measure.markovChainLaw_map_eval` — the state at time $`n` has law
+  $`(\kappa^n) \circ_m \nu`; {forward}`ProbabilityTheory.Kernel.markovChainKernel_map_eval` is the
+  kernel form, and {forward}`MeasureTheory.Measure.markovChainLaw_setOf_apply_eq_comp` evaluates it
+  at a singleton.
+* {forward}`TauCeti.Probability.markovChainLaw_map_prefix_succ_eq_compProd` — the Markov property:
+  the joint law of a prefix and of the next state is the prefix law extended by one $`\kappa`-step
+  from its last coordinate.
+* {forward}`TauCeti.Probability.markovChainLaw_map_pair_succ`,
+  {forward}`TauCeti.Probability.markovChainLaw_map_eval_succ` — the two-coordinate form of the
+  Markov property and the forward recursion for the one-dimensional marginals.
+* {forward}`TauCeti.Probability.markovChainLaw_map_prefix_apply_singleton` — on a state space with
   measurable singletons, the mass of a finite path is the initial weight times the product of the
-  transition weights; `MeasureTheory.Measure.markovChainLaw_prefixLaw_singleton` is the same formula
-  for the prefix laws of the coordinate process.
-* `MeasureTheory.Measure.eq_markovChainLaw` — for a finite initial measure `ν`, the path law is the
-  only measure on path space with initial law `ν` satisfying the Markov recursion for its prefix
-  laws.
-* `TauCeti.Probability.markovChainLaw_dirac_deterministic`,
-  `ProbabilityTheory.Kernel.markovChainKernel_deterministic`,
-  `MeasureTheory.Measure.markovChainLaw_deterministic` — for a deterministic kernel
-  `deterministic f hf`, the path law pushes the initial law forward along the orbit map
-  `a ↦ (n ↦ f^[n] a)`.
-* `TauCeti.Probability.markovChainLaw_dirac_of_apply_eq_dirac` — started at an absorbing
-  state `a`, that is `κ a = dirac a`, the path law is the point mass at the constant path.
-* `TauCeti.Probability.hasLaw_markovChainLaw_iff` — a process on an arbitrary measure space has
-  path law `markovChainLaw ν κ` exactly when it starts from `ν` and its prefix laws satisfy the
-  Markov recursion.
-* `TauCeti.Probability.prefixLaw_compProd_apply_prod` — for any process, the prefix-law side of
-  that recursion, evaluated on a rectangle `A ×ˢ C`, is the integral of `κ (X n) C` over the event
-  `{(X 0, …, X n) ∈ A}`.
-* `TauCeti.Probability.hasLaw_markovChainLaw_iff_prefixLaw_singleton` — on a countable state space,
-  a process has path law `markovChainLaw ν κ` exactly when its finite path masses are given by the
-  product formula.
-* `ProbabilityTheory.HasLaw.eval_markovChainLaw` — the time-`n` law of such a process. The joint
-  law of `(X n, X (n + k))` is `ProbabilityTheory.HasLaw.pair_add_markovChainLaw` in
-  `TauCeti.Probability.MarkovChain.Cylinder`.
+  transition weights; {forward}`MeasureTheory.Measure.markovChainLaw_prefixLaw_singleton` is the
+  same formula for the prefix laws of the coordinate process.
+* {forward}`MeasureTheory.Measure.eq_markovChainLaw` — for a finite initial measure $`\nu`, the path
+  law is the only measure on path space with initial law $`\nu` satisfying the Markov recursion for
+  its prefix laws.
+* {forward}`TauCeti.Probability.markovChainLaw_dirac_deterministic`,
+  {forward}`ProbabilityTheory.Kernel.markovChainKernel_deterministic`,
+  {forward}`MeasureTheory.Measure.markovChainLaw_deterministic` — for a deterministic kernel
+  {name}`ProbabilityTheory.Kernel.deterministic` built from $`f` and hf, the path law pushes the
+  initial law forward along the orbit map $`a \mapsto (n \mapsto f^n a)`.
+* {forward}`TauCeti.Probability.markovChainLaw_dirac_of_apply_eq_dirac` — started at an absorbing
+  state $`a`, that is $`\kappa(a) = \operatorname{dirac}(a)`, the path law is the point mass at the
+  constant path.
+* {forward}`TauCeti.Probability.hasLaw_markovChainLaw_iff` — a process on an arbitrary measure space
+  has path law $`\operatorname{markovChainLaw}(\nu, \kappa)` exactly when it starts from $`\nu` and
+  its prefix laws satisfy the Markov recursion.
+* {forward}`TauCeti.Probability.prefixLaw_compProd_apply_prod` — for any process, the prefix-law
+  side of that recursion, evaluated on a rectangle {forward_lean}`A ×ˢ C`, is the integral of
+  $`\kappa(X(n))(C)` over the event $`\{(X(0), \ldots, X(n)) \in A\}`.
+* {forward}`TauCeti.Probability.hasLaw_markovChainLaw_iff_prefixLaw_singleton` — on a countable
+  state space, a process has path law $`\operatorname{markovChainLaw}(\nu, \kappa)` exactly when its
+  finite path masses are given by the product formula.
+* {forward}`ProbabilityTheory.HasLaw.eval_markovChainLaw` — the time-$`n` law of such a process. The
+  joint law of $`(X(n), X(n + k))` is
+  {name (scope := "TauCeti.Probability.MarkovChain.Cylinder")}`ProbabilityTheory.HasLaw.pair_add_markovChainLaw`
+  in {module -checked}`TauCeti.Probability.MarkovChain.Cylinder`.
 
 ## References
 
-* J. R. Norris, *Markov Chains*, Cambridge University Press, 1997, §1.1, for the time-`n` marginals
-  as the initial law propagated by the `n`-step transition kernel.
-* Olav Kallenberg, *Foundations of Modern Probability*, 2nd edition, Springer, 2002, Chapter 7,
+* J. R. Norris, _Markov Chains_, Cambridge University Press, 1997, §1.1, for the time-$`n` marginals
+  as the initial law propagated by the $`n`-step transition kernel.
+* Olav Kallenberg, _Foundations of Modern Probability_, 2nd edition, Springer, 2002, Chapter 7,
   for the path law of a Markov chain with a given initial law and transition kernel.
 -/
 
@@ -119,10 +132,10 @@ namespace Probability
 
 variable {α : Type*} [MeasurableSpace α]
 
-/-- Reading a trajectory indexed by the times `≤ n` as a tuple of length `n + 1`.
+/-- Reading a trajectory indexed by the times $`\le n` as a tuple of length $`n + 1`.
 
 This is the change of index that connects Mathlib's Ionescu–Tulcea API, which restricts a path to
-`Finset.Iic n`, with the `Fin`-indexed prefix laws used downstream. -/
+{lean}`Finset.Iic n`, with the {name}`Fin`-indexed prefix laws used downstream. -/
 private def iicEquivFin (α : Type*) [MeasurableSpace α] (n : ℕ) :
     ((_ : ↥(Iic n)) → α) ≃ᵐ (Fin (n + 1) → α) :=
   (MeasurableEquiv.piCongrLeft (fun _ : ↥(Iic n) => α)
@@ -160,15 +173,15 @@ private theorem iicEquivFin_symm_apply (n : ℕ) (w : Fin (n + 1) → α) (j : �
       (((Iic n).orderIsoOfFin (k := n + 1) (by simp)).symm j)
     simpa using h.symm
 
-/-- **The path law of a homogeneous Markov chain** with initial law `ν` and transition kernel `κ`:
-the Ionescu–Tulcea measure of the time-indexed homogeneous family `chainStep (fun _ ↦ κ)`
-induced by the fixed transition kernel `κ`. -/
+/-- *The path law of a homogeneous Markov chain* with initial law {lean}`ν` and transition kernel
+{lean}`κ`: the Ionescu–Tulcea measure of the time-indexed homogeneous family
+{lean}`chainStep (fun _ ↦ κ)` induced by the fixed transition kernel {lean}`κ`. -/
 def markovChainLaw (ν : Measure α) (κ : Kernel α α) [IsMarkovKernel κ] : Measure (ℕ → α) :=
   Kernel.trajMeasure (X := fun _ => α) ν (chainStep (fun _ ↦ κ))
 
 variable (ν : Measure α) (κ : Kernel α α) [IsMarkovKernel κ]
 
-/-- The homogeneous chain law is the trajectory measure of the kernels that apply `κ` to
+/-- The homogeneous chain law is the trajectory measure of the kernels that apply {lean}`κ` to
 the last state of each prefix. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_eq_trajMeasure :
     markovChainLaw ν κ = Kernel.trajMeasure (X := fun _ ↦ α) ν (chainStep (fun _ ↦ κ)) := (rfl)
@@ -182,10 +195,12 @@ instance [IsFiniteMeasure ν] : IsFiniteMeasure (markovChainLaw ν κ) :=
 instance [SFinite ν] : SFinite (markovChainLaw ν κ) :=
   inferInstanceAs (SFinite (Kernel.trajMeasure _ _))
 
-/-- **The path-law kernel of a homogeneous Markov chain**: the kernel sending a state `x` to the law
-`markovChainLaw (Measure.dirac x) κ` of the chain started at `x` (`markovChainKernel_apply`). Being
-a kernel, it records that this law depends measurably on the starting state, and every path law of
-the chain is its mixture over the initial law (`markovChainLaw_eq_comp`). -/
+/-- *The path-law kernel of a homogeneous Markov chain*: the kernel sending a state $`x` to the law
+$`\operatorname{markovChainLaw}(\operatorname{dirac}(x), \kappa)` of the chain started at $`x`
+({forward (full := ProbabilityTheory.Kernel.markovChainKernel_apply)}`markovChainKernel_apply`).
+Being a kernel, it records that this law depends measurably on the starting state, and every path
+law of the chain is its mixture over the initial law
+({forward (full := MeasureTheory.Measure.markovChainLaw_eq_comp)}`markovChainLaw_eq_comp`). -/
 def _root_.ProbabilityTheory.Kernel.markovChainKernel : Kernel α (ℕ → α) :=
   (Kernel.traj (chainStep (fun _ ↦ κ)) 0).comap
     (MeasurableEquiv.piUnique fun _ : ↥(Iic (0 : ℕ)) => α).symm
@@ -194,8 +209,9 @@ def _root_.ProbabilityTheory.Kernel.markovChainKernel : Kernel α (ℕ → α) :
 instance : IsMarkovKernel κ.markovChainKernel :=
   inferInstanceAs (IsMarkovKernel (Kernel.comap _ _ _))
 
-/-- **The path law is a mixture of the laws started at fixed states**: the path law with initial
-law `ν` is the path-law kernel integrated against `ν`. This holds for every initial measure `ν`. -/
+/-- *The path law is a mixture of the laws started at fixed states*: the path law with initial law
+{lean}`ν` is the path-law kernel integrated against {lean}`ν`. This holds for every initial measure
+{lean}`ν`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_eq_comp :
     markovChainLaw ν κ = κ.markovChainKernel ∘ₘ ν := by
   rw [markovChainLaw, Kernel.trajMeasure,
@@ -203,19 +219,20 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_eq_comp :
     Kernel.markovChainKernel, Kernel.coe_comap, Function.comp_def]
 
 /-- The path law of a countable sum of initial measures is the sum of their path laws. This
-extends statements about finite initial measures to s-finite ones through `sum_sfiniteSeq`. -/
+extends statements about finite initial measures to s-finite ones through {name}`sum_sfiniteSeq`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_sum {ι : Type*} (μ : ι → Measure α) :
     markovChainLaw (Measure.sum μ) κ = Measure.sum fun i => markovChainLaw (μ i) κ := by
   simp_rw [Measure.markovChainLaw_eq_comp]
   exact Measure.bind_sum _ _ κ.markovChainKernel.aemeasurable
 
-/-- The path-law kernel evaluated at a state `x` is the law of the chain started at `x`. -/
+/-- The path-law kernel evaluated at a state {lean}`x` is the law of the chain started at {lean}`x`.
+-/
 @[simp]
 theorem _root_.ProbabilityTheory.Kernel.markovChainKernel_apply (x : α) :
     κ.markovChainKernel x = markovChainLaw (Measure.dirac x) κ := by
   rw [Measure.markovChainLaw_eq_comp, Measure.dirac_bind (Kernel.measurable _)]
 
-/-- **The law of the chain depends measurably on its starting state.** -/
+/-- *The law of the chain depends measurably on its starting state.* -/
 theorem _root_.ProbabilityTheory.Kernel.measurable_markovChainLaw_dirac :
     Measurable fun x => markovChainLaw (Measure.dirac x) κ := by
   have h : (fun x => markovChainLaw (Measure.dirac x) κ) = κ.markovChainKernel :=
@@ -223,20 +240,20 @@ theorem _root_.ProbabilityTheory.Kernel.measurable_markovChainLaw_dirac :
   rw [h]
   exact κ.markovChainKernel.measurable
 
-/-- **The chain starts from its initial law.** -/
+/-- *The chain starts from its initial law.* -/
 @[simp]
 theorem markovChainLaw_map_eval_zero :
     (markovChainLaw ν κ).map (fun x => x 0) = ν :=
   Kernel.trajMeasure_map_eval_zero
 
-/-- **A chain started at `a₀` starts at `a₀`.** -/
+/-- *A chain started at {lean}`a₀` starts at {lean}`a₀`.* -/
 theorem markovChainLaw_dirac_ae_apply_zero [MeasurableSingletonClass α] (a₀ : α) :
     ∀ᵐ x ∂(markovChainLaw (Measure.dirac a₀) κ), x 0 = a₀ :=
   HasLaw.ae_eq_of_dirac
     ⟨(measurable_pi_apply 0).aemeasurable, markovChainLaw_map_eval_zero _ _⟩
 
-/-- Started at `x`, the chain is at time zero in a measurable set `A` exactly when `x ∈ A`, almost
-surely. -/
+/-- Started at {lean}`x`, the chain is at time zero in a measurable set {lean}`A` exactly when
+$`x \in A`, almost surely. -/
 theorem markovChainLaw_dirac_ae_apply_zero_mem_iff {A : Set α} (hA : MeasurableSet A) (x : α) :
     ∀ᵐ ω ∂markovChainLaw (Measure.dirac x) κ, ω 0 ∈ A ↔ x ∈ A := by
   have hset : MeasurableSet {y : α | y ∈ A ↔ x ∈ A} := by
@@ -247,10 +264,11 @@ theorem markovChainLaw_dirac_ae_apply_zero_mem_iff {A : Set α} (hA : Measurable
     rw [markovChainLaw_map_eval_zero, ae_dirac_iff hset]
   exact ae_of_ae_map (measurable_pi_apply 0).aemeasurable h
 
-/-- **The Markov property of the chain.** The joint law of the length-`n + 1` prefix
-`(X 0, …, X n)` and of the next state `X (n + 1)` is the prefix law extended by one `κ`-step out of
-the last coordinate of the prefix. Together with `markovChainLaw_map_eval_zero` this determines all
-the finite-dimensional laws of the chain. -/
+/-- *The Markov property of the chain.* The joint law of the length-$`n + 1` prefix
+$`(X 0, \ldots, X n)` and of the next state $`X(n + 1)` is the prefix law extended by one
+{lean}`κ`-step out of the last coordinate of the prefix. Together with
+{name}`markovChainLaw_map_eval_zero` this determines all the finite-dimensional laws of the chain.
+-/
 theorem markovChainLaw_map_prefix_succ_eq_compProd [SFinite ν] (n : ℕ) :
     (markovChainLaw ν κ).map (fun x => ((fun i : Fin (n + 1) => x i.val), x (n + 1)))
       = ((markovChainLaw ν κ).map fun x (i : Fin (n + 1)) => x i.val) ⊗ₘ
@@ -287,9 +305,9 @@ theorem markovChainLaw_map_prefix_succ_eq_compProd [SFinite ν] (n : ℕ) :
         funext x i
         exact iicEquivFin_apply n (frestrictLe n x) i
 
-/-- **The one-step transition law of the chain.** The joint law of the states at times `n` and
-`n + 1` is the time-`n` law extended by `κ`; this is the Markov property read off two coordinates
-rather than a whole prefix. -/
+/-- *The one-step transition law of the chain.* The joint law of the states at times {lean}`n` and
+$`n + 1` is the time-{lean}`n` law extended by {lean}`κ`; this is the Markov property read off two
+coordinates rather than a whole prefix. -/
 theorem markovChainLaw_map_pair_succ [SFinite ν] (n : ℕ) :
     (markovChainLaw ν κ).map (fun x => (x n, x (n + 1)))
       = ((markovChainLaw ν κ).map fun x => x n) ⊗ₘ κ := by
@@ -314,17 +332,17 @@ theorem markovChainLaw_map_pair_succ [SFinite ν] (n : ℕ) :
         Measure.map_prodMap_compProd_comap _ _ hlast
     _ = _ := by rw [Measure.map_map hlast (by fun_prop)]; rfl
 
-/-- The forward recursion for the time-`n` laws, for an s-finite initial law: the form used to
-identify the marginals of the path-law kernel, from which `markovChainLaw_map_eval_succ` follows
-for every initial law. -/
+/-- The forward recursion for the time-{lean}`n` laws, for an s-finite initial law: the form used to
+identify the marginals of the path-law kernel, from which {forward}`markovChainLaw_map_eval_succ`
+follows for every initial law. -/
 private theorem markovChainLaw_map_eval_succ_of_sFinite [SFinite ν] (n : ℕ) :
     (markovChainLaw ν κ).map (fun x => x (n + 1))
       = κ ∘ₘ ((markovChainLaw ν κ).map fun x => x n) := by
   rw [← Measure.snd_compProd, ← markovChainLaw_map_pair_succ, Measure.snd_map_prodMk₀]
   exacts [(measurable_pi_apply n).aemeasurable, (measurable_pi_apply (n + 1)).aemeasurable]
 
-/-- **The time-`n` marginals of the path-law kernel are the kernel powers**: started at `x`, the
-chain is at time `n` distributed as `(κ ^ n) x`. -/
+/-- *The time-{lean}`n` marginals of the path-law kernel are the kernel powers*: started at $`x`,
+the chain is at time {lean}`n` distributed as $`(\kappa^n) x`. -/
 @[simp]
 theorem _root_.ProbabilityTheory.Kernel.markovChainKernel_map_eval (n : ℕ) :
     κ.markovChainKernel.map (fun w => w n) = κ ^ n := by
@@ -339,17 +357,18 @@ theorem _root_.ProbabilityTheory.Kernel.markovChainKernel_map_eval (n : ℕ) :
     rw [markovChainLaw_map_eval_succ_of_sFinite, ih, add_comm, Kernel.pow_add, pow_one,
       Kernel.comp_apply]
 
-/-- **The time-`n` marginal of the chain**: the state at time `n` has law `(κ ^ n) ∘ₘ ν`, the
-initial law propagated by the `n`-step transition kernel. This holds for every initial measure
-`ν`. -/
+/-- *The time-{lean}`n` marginal of the chain*: the state at time {lean}`n` has law
+{lean}`(κ ^ n) ∘ₘ ν`, the initial law propagated by the {lean}`n`-step transition kernel. This holds
+for every initial measure {lean}`ν`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_map_eval (n : ℕ) :
     (markovChainLaw ν κ).map (fun w => w n) = (κ ^ n) ∘ₘ ν := by
   rw [Measure.markovChainLaw_eq_comp, Measure.map_comp _ _ (measurable_pi_apply n),
     Kernel.markovChainKernel_map_eval]
 
-/-- **The time-`n` laws of the chain satisfy the forward recursion**: the law at time `n + 1` is the
-law at time `n` pushed through the transition kernel. With `markovChainLaw_map_eval_zero` this
-identifies every one-dimensional marginal of the chain, for every initial law `ν`. -/
+/-- *The time-{lean}`n` laws of the chain satisfy the forward recursion*: the law at time $`n + 1`
+is the law at time {lean}`n` pushed through the transition kernel. With
+{name}`markovChainLaw_map_eval_zero` this identifies every one-dimensional marginal of the chain,
+for every initial law {lean}`ν`. -/
 @[simp]
 theorem markovChainLaw_map_eval_succ (n : ℕ) :
     (markovChainLaw ν κ).map (fun x => x (n + 1))
@@ -357,14 +376,14 @@ theorem markovChainLaw_map_eval_succ (n : ℕ) :
   rw [Measure.markovChainLaw_map_eval, Measure.markovChainLaw_map_eval, Measure.comp_assoc,
     add_comm, Kernel.pow_add, pow_one]
 
-/-- The time-one marginal of the Markov chain started from `Measure.dirac x` is the one-step
-transition measure `κ x`. -/
+/-- The time-one marginal of the Markov chain started from {lean}`Measure.dirac x` is the one-step
+transition measure {lean}`κ x`. -/
 theorem markovChainLaw_dirac_map_eval_one (x : α) :
     (markovChainLaw (Measure.dirac x) κ).map (fun ω : ℕ → α => ω 1) = κ x := by
   rw [markovChainLaw_map_eval_succ, markovChainLaw_map_eval_zero,
     Measure.dirac_bind κ.measurable]
 
-/-- The chain is at `y` at time `n` with probability `((κ ^ n) ∘ₘ ν) {y}`. -/
+/-- The chain is at {lean}`y` at time {lean}`n` with probability {lean}`((κ ^ n) ∘ₘ ν) {y}`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_setOf_apply_eq_comp
     [MeasurableSingletonClass α] (n : ℕ) (y : α) :
     markovChainLaw ν κ {x | x n = y} = ((κ ^ n) ∘ₘ ν) {y} := by
@@ -373,9 +392,10 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_setOf_apply_eq_comp
   simp only [Set.preimage, Set.mem_singleton_iff]
 
 omit [IsMarkovKernel κ] in
-/-- The section at `v` of the singleton of a pair `(Fin.init w, a)`, measured by the kernel `κ`
-read off the last coordinate of `v`, is the indicator of `v = Fin.init w` times the transition
-weight from the last coordinate of `Fin.init w` to `a`. -/
+/-- The section at {lean}`v` of the singleton of a pair {forward_lean}`(Fin.init w, a)`, measured by
+the kernel {lean}`κ` read off the last coordinate of {lean}`v`, is the indicator of
+{lean}`v = Fin.init w` times the transition weight from the last coordinate of {lean}`Fin.init w` to
+$`a`. -/
 private theorem comap_apply_prodMk_preimage_singleton {n : ℕ}
     (w : Fin (n + 2) → α) (v : Fin (n + 1) → α) :
     (κ.comap (fun y : Fin (n + 1) → α => y (Fin.last n)) (measurable_pi_apply (Fin.last n))) v
@@ -398,7 +418,7 @@ private theorem comap_apply_prodMk_preimage_singleton {n : ℕ}
     simp [hv]
 
 /-- The finite path masses of the chain for an s-finite initial law, used to derive
-`markovChainLaw_map_prefix_apply_singleton` for every initial law. -/
+{forward}`markovChainLaw_map_prefix_apply_singleton` for every initial law. -/
 private theorem markovChainLaw_map_prefix_apply_singleton_of_sFinite [SFinite ν]
     [MeasurableSingletonClass α] (n : ℕ) (w : Fin (n + 1) → α) :
     ((markovChainLaw ν κ).map fun x (i : Fin (n + 1)) => x i.val) {w}
@@ -439,7 +459,7 @@ private theorem markovChainLaw_map_prefix_apply_singleton_of_sFinite [SFinite ν
     simp only [Fin.init, Fin.castSucc_zero, hsucc, Fin.succ_castSucc]
     ring
 
-/-- **The finite path masses of the chain.** On a state space with measurable singletons the mass a
+/-- *The finite path masses of the chain.* On a state space with measurable singletons the mass a
 homogeneous Markov chain gives to a finite path is the initial weight of its first state times the
 product of the transition weights along it. This is the defining product form of the
 finite-dimensional laws of a Markov chain. -/
@@ -459,9 +479,9 @@ theorem markovChainLaw_map_prefix_apply_singleton
   rw [lintegral_congr hx, lintegral_indicator (measurableSet_singleton _), setLIntegral_const,
     mul_comm]
 
-/-- **The finite path masses of the chain, as prefix laws.** The product formula
-`markovChainLaw_map_prefix_apply_singleton`, restated for the prefix laws of the coordinate process;
-this is the form consumed by statements about the finite path laws of a process. -/
+/-- *The finite path masses of the chain, as prefix laws.* The product formula
+{name}`markovChainLaw_map_prefix_apply_singleton`, restated for the prefix laws of the coordinate
+process; this is the form consumed by statements about the finite path laws of a process. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_prefixLaw_singleton
     [MeasurableSingletonClass α]
     (n : ℕ) (w : Fin (n + 1) → α) :
@@ -470,15 +490,16 @@ theorem _root_.MeasureTheory.Measure.markovChainLaw_prefixLaw_singleton
   rw [prefixLaw_def, blockLaw_def]
   exact markovChainLaw_map_prefix_apply_singleton ν κ n w
 
-/-- Measures with equal pushforwards along `h` also have equal pushforwards along `g ∘ h`. -/
+/-- Measures with equal pushforwards along {lean}`h` also have equal pushforwards along
+$`g \circ h`. -/
 private theorem map_comp_eq_of_map_eq {β γ δ : Type*} [MeasurableSpace β] [MeasurableSpace γ]
     [MeasurableSpace δ] {μ μ' : Measure β} {g : γ → δ} {h : β → γ} (hg : Measurable g)
     (hh : Measurable h) (heq : μ.map h = μ'.map h) : μ.map (g ∘ h) = μ'.map (g ∘ h) := by
   rw [← Measure.map_map hg hh, ← Measure.map_map hg hh, heq]
 
-/-- **Uniqueness of the path law.** For a finite initial measure `ν`, a measure on path space whose
-time-zero marginal is `ν` and whose prefix laws satisfy the Markov recursion of
-`markovChainLaw_map_prefix_succ_eq_compProd` is the path law `markovChainLaw ν κ`. -/
+/-- *Uniqueness of the path law.* For a finite initial measure {lean}`ν`, a measure on path space
+whose time-zero marginal is {lean}`ν` and whose prefix laws satisfy the Markov recursion of
+{name}`markovChainLaw_map_prefix_succ_eq_compProd` is the path law {lean}`markovChainLaw ν κ`. -/
 theorem _root_.MeasureTheory.Measure.eq_markovChainLaw [IsFiniteMeasure ν]
     {μ : Measure (ℕ → α)}
     (h₀ : μ.map (fun x => x 0) = ν)
@@ -514,8 +535,9 @@ theorem _root_.MeasureTheory.Measure.eq_markovChainLaw [IsFiniteMeasure ν]
   rw [hc]
   exact map_comp_eq_of_map_eq (by fun_prop) (by fun_prop) (hpre n).symm
 
-/-- Started at `a`, the Markov chain with deterministic transition kernel `deterministic f hf` is
-the point mass on the orbit `n ↦ f^[n] a`. -/
+/-- Started at {lean}`a`, the Markov chain with deterministic transition kernel
+{name}`ProbabilityTheory.Kernel.deterministic` built from $`f` and hf is the point mass on the orbit
+$`n \mapsto f^n a`. -/
 @[simp]
 theorem markovChainLaw_dirac_deterministic {f : α → α} (hf : Measurable f) (a : α) :
     markovChainLaw (Measure.dirac a) (Kernel.deterministic f hf) =
@@ -537,8 +559,8 @@ theorem markovChainLaw_dirac_deterministic {f : α → α} (hf : Measurable f) (
       Measure.map_dirac' hstep_m, Fin.val_last, Function.iterate_succ_apply']
 
 variable {κ} in
-/-- Started at an absorbing state, the chain stays there: if one step of `κ` keeps the state `a`
-fixed, the path law from `a` is the point mass at the constant path. -/
+/-- Started at an absorbing state, the chain stays there: if one step of {lean}`κ` keeps the state
+{lean}`a` fixed, the path law from {lean}`a` is the point mass at the constant path. -/
 @[simp]
 theorem markovChainLaw_dirac_of_apply_eq_dirac {a : α}
     (ha : κ a = Measure.dirac a) :
@@ -554,8 +576,8 @@ theorem markovChainLaw_dirac_of_apply_eq_dirac {a : α}
   -- The constant `1` composed with `Prod.mk` is `1` by definition (`Pi.one_comp`).
   exact (Set.indicator_comp_right _ (g := 1)).symm
 
-/-- The path-law kernel of `deterministic f hf` is the deterministic kernel sending each starting
-state `a` to its orbit `n ↦ f^[n] a`. -/
+/-- The path-law kernel of {name}`ProbabilityTheory.Kernel.deterministic` built from $`f` and hf is
+the deterministic kernel sending each starting state $`a` to its orbit $`n \mapsto f^n a`. -/
 @[simp]
 theorem _root_.ProbabilityTheory.Kernel.markovChainKernel_deterministic
     {f : α → α} (hf : Measurable f) :
@@ -565,8 +587,9 @@ theorem _root_.ProbabilityTheory.Kernel.markovChainKernel_deterministic
   rw [Kernel.markovChainKernel_apply, markovChainLaw_dirac_deterministic,
     Kernel.deterministic_apply]
 
-/-- For every initial measure `ν`, the Markov chain with deterministic transition kernel
-`deterministic f hf` is the pushforward of `ν` along the orbit map `a ↦ (n ↦ f^[n] a)`. -/
+/-- For every initial measure {lean}`ν`, the Markov chain with deterministic transition kernel
+{name}`ProbabilityTheory.Kernel.deterministic` built from $`f` and hf is the pushforward of
+{lean}`ν` along the orbit map $`a \mapsto (n \mapsto f^n a)`. -/
 theorem _root_.MeasureTheory.Measure.markovChainLaw_deterministic (ν : Measure α) {f : α → α}
     (hf : Measurable f) :
     markovChainLaw ν (Kernel.deterministic f hf) = ν.map (fun a n => f^[n] a) := by
@@ -577,18 +600,20 @@ section Process
 
 /-! ### Processes with the law of a Markov chain
 
-A process `X : ℕ → Ω → α` on an arbitrary measure space is a Markov chain with initial law `ν` and
-transition kernel `κ` when its path `ω ↦ (X n ω)ₙ` has law `markovChainLaw ν κ`, in the sense of
-`ProbabilityTheory.HasLaw`. The results below characterize this property through the finite
+A process $`X : \mathbb{N} \to \Omega \to \alpha` on an arbitrary measure space is a Markov chain
+with initial law $`\nu` and transition kernel $`\kappa` when its path
+$`\omega \mapsto (X n \omega)_n` has law $`\operatorname{markovChainLaw}(\nu, \kappa)`, in the sense
+of {name}`ProbabilityTheory.HasLaw`. The results below characterize this property through the finite
 prefixes of the process, so that it can be checked without a canonical sample space, and transfer
-the facts proved above for the coordinate process to `X`. -/
+the facts proved above for the coordinate process to $`X`. -/
 
 variable {Ω : Type*} [MeasurableSpace Ω] {μ : Measure Ω} {X : ℕ → Ω → α}
 
-/-- **Recursive characterization of the law of a Markov chain.** For a finite initial measure `ν`,
-the path of a coordinatewise a.e. measurable process `X` has law `markovChainLaw ν κ` exactly when
-`X 0` has law `ν` and, for every `n`, the joint law of the prefix `(X 0, …, X n)` and of the next
-state `X (n + 1)` is the prefix law extended by one `κ`-step out of the last coordinate. -/
+/-- *Recursive characterization of the law of a Markov chain.* For a finite initial measure
+{lean}`ν`, the path of a coordinatewise a.e. measurable process {lean}`X` has law
+{lean}`markovChainLaw ν κ` exactly when {lean}`X 0` has law {lean}`ν` and, for every $`n`, the joint
+law of the prefix $`(X 0, \ldots, X n)` and of the next state $`X(n + 1)` is the prefix law extended
+by one {lean}`κ`-step out of the last coordinate. -/
 theorem hasLaw_markovChainLaw_iff [IsFiniteMeasure ν] (hX : ∀ n, AEMeasurable (X n) μ) :
     HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ ↔
       μ.map (X 0) = ν ∧ ∀ n, μ.map (fun ω => ((fun i : Fin (n + 1) => X i ω), X (n + 1) ω))
@@ -614,9 +639,9 @@ theorem hasLaw_markovChainLaw_iff [IsFiniteMeasure ν] (hX : ∀ n, AEMeasurable
   exact ⟨markovChainLaw_map_eval_zero ν κ, markovChainLaw_map_prefix_succ_eq_compProd ν κ⟩
 
 omit [IsMarkovKernel κ] in
-/-- The joint law of a prefix `(X 0, …, X n)` of a process and one further `κ`-step from its last
-coordinate, evaluated on a rectangle `A ×ˢ C`: it is the integral of `κ (X n) C` over the event
-`{(X 0, …, X n) ∈ A}`. -/
+/-- The joint law of a prefix $`(X 0, \ldots, X n)` of a process and one further {lean}`κ`-step from
+its last coordinate, evaluated on a rectangle {lean}`A ×ˢ C`: it is the integral of
+$`\kappa(X(n))(C)` over the event $`\{(X(0), \ldots, X(n)) \in A\}`. -/
 theorem prefixLaw_compProd_apply_prod [SFinite μ] [IsSFiniteKernel κ] (hX : ∀ n, Measurable (X n))
     (n : ℕ) {A : Set (Fin (n + 1) → α)} (hA : MeasurableSet A) {C : Set α} (hC : MeasurableSet C) :
     (prefixLaw μ X (n + 1) ⊗ₘ κ.comap (fun w : Fin (n + 1) → α => w (Fin.last n))
@@ -632,16 +657,16 @@ theorem prefixLaw_compProd_apply_prod [SFinite μ] [IsSFiniteKernel κ] (hX : �
     ((κ.measurable_coe hC).comp (measurable_pi_apply _)) hpre]
   simp
 
-/-- **Product-formula characterization of the law of a Markov chain.** On a countable state space
-with measurable singletons, the path of a coordinatewise a.e. measurable process `X` has law
-`markovChainLaw ν κ` exactly when each finite path `w` has mass
+/-- *Product-formula characterization of the law of a Markov chain.* On a countable state space
+with measurable singletons, the path of a coordinatewise a.e. measurable process {lean}`X` has law
+{lean}`markovChainLaw ν κ` exactly when each finite path $`w` has mass
 
-```text
+```
 μ (X 0 = w 0, …, X n = w n) = ν {w 0} * ∏ i, κ (w i) {w (i + 1)}.
 ```
 
-The masses are stated through `prefixLaw`; `prefixLaw_singleton_eq_measure` rewrites them as the
-measures of the events `{ω | ∀ i, X i ω = w i}`. -/
+The masses are stated through {name}`prefixLaw`; {name}`prefixLaw_singleton_eq_measure` rewrites
+them as the measures of the events $`\{\omega \mid \forall i,\ X(i, \omega) = w(i)\}`. -/
 theorem hasLaw_markovChainLaw_iff_prefixLaw_singleton [IsFiniteMeasure ν] [Countable α]
     [MeasurableSingletonClass α] (hX : ∀ n, AEMeasurable (X n) μ) :
     HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ ↔
@@ -672,8 +697,8 @@ theorem hasLaw_markovChainLaw_iff_prefixLaw_singleton [IsFiniteMeasure ν] [Coun
         rw [hsucc]
     _ = prefixLaw μ X n := map_prefixLaw_castLE μ (Nat.le_succ n) fun i => hX i.val
 
-/-- **The time-`n` law of a Markov chain.** If the path of `X` has law `markovChainLaw ν κ`, then
-`X n` has law `(κ ^ n) ∘ₘ ν`. -/
+/-- *The time-{lean}`n` law of a Markov chain.* If the path of {lean}`X` has law
+{lean}`markovChainLaw ν κ`, then {lean}`X n` has law {lean}`(κ ^ n) ∘ₘ ν`. -/
 theorem _root_.ProbabilityTheory.HasLaw.eval_markovChainLaw
     (h : HasLaw (fun ω n => X n ω) (markovChainLaw ν κ) μ) (n : ℕ) :
     HasLaw (X n) ((κ ^ n : Kernel α α) ∘ₘ ν) μ := by

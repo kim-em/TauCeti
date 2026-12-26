@@ -19,48 +19,56 @@ import TauCeti.Probability.Distributions.Gaussian.Affine
 import TauCeti.Probability.Distributions.Gaussian.Interpolation
 import TauCeti.Probability.Distributions.Gaussian.ProperComplex.Product
 import TauCeti.Probability.RandomMatrix.CircularLaw.Replacement.AlmostSure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Pseudo-variance and the singular-value limits of shifted Gaussian arrays
 
-Let `Y` be an `N × N` array of independent complex Gaussian entries of variance `E |w|² = 1` and
-pseudo-variance `E w² = σ`, the law `TauCeti.Probability.complexGaussianScalar 1 σ`, and let `D`
-be a deterministic `N × N` matrix. This file shows that the expected normalized resolvent trace
-of the Hermitian dilation `[[0, Z], [Zᴴ, 0]]` of `Z = D + Y / √N` differs from the one for
-standard proper complex Gaussian entries (`σ = 0`) by at most `4 ‖σ‖ / (N |Im z|³)`, at every
-nonreal spectral parameter `z`.
+Let $`Y` be an $`N \times N` array of independent complex Gaussian entries of variance
+$`E |w|^2 = 1` and pseudo-variance $`E w^2 = \sigma`, the law
+{forward_lean}`TauCeti.Probability.complexGaussianScalar 1 σ`, and let $`D` be a deterministic
+$`N \times N` matrix. This file shows that the expected normalized resolvent trace of the Hermitian
+dilation $`\begin{pmatrix} 0 & Z \\ Z^H & 0 \end{pmatrix}` of $`Z = D + Y / \sqrt{N}` differs from
+the one for standard proper complex Gaussian entries ($`\sigma = 0`) by at most
+$`4 \|\sigma\| / (N |\operatorname{Im} z|^3)`, at every nonreal spectral parameter $`z`.
 
-Write `ω = exp (i arg σ / 2)`. In the real coordinates `(x, y)` of the entries `ω (x + y i)`, the
-two arrays are centred Gaussian vectors with the diagonal covariances
-`diag ((1 + ‖σ‖) / 2, (1 - ‖σ‖) / 2)` and `(1 / 2) I`; the second one is the proper complex
-Gaussian array, because that law is invariant under multiplication by `ω`. Gaussian interpolation
-(`TauCeti.Probability.abs_integral_sub_integral_multivariateGaussian_le`) bounds the difference of
-the expectations by half the supremum of `(‖σ‖ / 2) ∑ⱼ (∂²/∂xⱼ² - ∂²/∂yⱼ²)` applied to the
+Write $`\omega = \exp(i \arg(\sigma) / 2)`. In the real coordinates $`(x, y)` of the entries
+$`\omega (x + y i)`, the two arrays are centred Gaussian vectors with the diagonal covariances
+$`\operatorname{diag}((1 + \|\sigma\|) / 2, (1 - \|\sigma\|) / 2)` and $`(1 / 2) I`; the second one
+is the proper complex Gaussian array, because that law is invariant under multiplication by
+$`\omega`. Gaussian interpolation
+({name}`TauCeti.Probability.abs_integral_sub_integral_multivariateGaussian_le`) bounds the
+difference of the expectations by half the supremum of
+$`(\|\sigma\| / 2) \sum_j (\partial^2/\partial x_j^2 - \partial^2/\partial y_j^2)` applied to the
 resolvent trace. In this sum the real and imaginary directions of each entry cancel to leading
-order, which gains the factor `1 / N`: this is
-`Matrix.IsHermitian.norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two_le`.
+order, which gains the factor $`1 / N`: this is
+{name}`Matrix.IsHermitian.norm_sum_iteratedDeriv_two_trace_inv_add_smul_single_sub_iteratedDeriv_two_le`.
 
-Consequently the limits of these expected traces are the same for every pseudo-variance. With
-the concentration of normalized resolvent traces
-(`TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub`),
-the almost-sure weak limits of the spectral measures of these dilations, that is of the
-symmetrized singular-value laws of `D + Y / √N`, are the same as well. Consequently the Gaussian
-identification of the singular-value limits in Girko's hermitization of the circular law holds
-for every pseudo-variance `E w²`.
+Consequently the limits of these expected traces are the same for every pseudo-variance. With the
+concentration of normalized resolvent traces
+({name}`TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_of_hasLaw_of_tendsto_integral_sub`),
+the almost-sure weak limits of the spectral measures of these dilations, that is of the symmetrized
+singular-value laws of $`D + Y / \sqrt{N}`, are the same as well. Consequently the Gaussian
+identification of the singular-value limits in Girko's hermitization of the circular law holds for
+every pseudo-variance $`E w^2`.
 
 ## Main results
 
-* `norm_integral_normalizedResolventTrace_fromBlocks_complexGaussianScalar_sub_le`: the bound
-  `4 ‖σ‖ / (N |Im z|³)` on the difference of the expected normalized resolvent traces.
-* `ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar`:
+* {forward (full := TauCeti.Probability.norm_integral_normalizedResolventTrace_fromBlocks_complexGaussianScalar_sub_le)}`norm_integral_normalizedResolventTrace_fromBlocks_complexGaussianScalar_sub_le`:
+  the bound $`4 \|\sigma\| / (N |\operatorname{Im} z|^3)` on the difference of the expected
+  normalized resolvent traces.
+* {forward (full := TauCeti.Probability.ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar)}`ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar`:
   an almost-sure weak limit of the dilation spectral measures for standard proper complex Gaussian
-  arrays is also the almost-sure weak limit for arrays with any pseudo-variance `σ`, `‖σ‖ ≤ 1`.
+  arrays is also the almost-sure weak limit for arrays with any pseudo-variance $`\sigma`,
+  $`\|\sigma\| \le 1`.
 
 ## References
 
-* C. Bordenave and D. Chafaï, *Around the circular law*, Probab. Surv. 9 (2012), 1–89, §4.5
-  (the limit of the singular-value laws of `X / √n - z` depends only on `E |w|²`).
-* R. Vershynin, *High-Dimensional Probability*, Cambridge University Press, 2018, Lemma 7.2.7
+* C. Bordenave and D. Chafaï, _Around the circular law_, Probab. Surv. 9 (2012), 1–89, §4.5
+  (the limit of the singular-value laws of $`X / \sqrt{n} - z` depends only on $`E |w|^2`).
+* R. Vershynin, _High-Dimensional Probability_, Cambridge University Press, 2018, Lemma 7.2.7
   (Gaussian interpolation).
 -/
 
@@ -75,7 +83,8 @@ namespace TauCeti.Probability
 
 variable {n : Type*} [Fintype n] [DecidableEq n]
 
-/-- The complex entries `ω (x (inl j) + x (inr j) i)` with real coordinates `x`. -/
+/-- The complex entries $`\omega (x(\operatorname{inl}(j)) + x(\operatorname{inr}(j))\, i)` with
+real coordinates {lean}`x`. -/
 private def entries (ω : ℂ) (x : EuclideanSpace ℝ ((n × n) ⊕ (n × n))) : n × n → ℂ :=
   fun j ↦ ω * (x (Sum.inl j) + x (Sum.inr j) * I)
 
@@ -84,8 +93,9 @@ private theorem continuous_entries (ω : ℂ) : Continuous (entries (n := n) ω)
   unfold entries
   fun_prop
 
-/-- The Hermitian dilation of the entries `ω (x (inl j) + x (inr j) i)` divided by `√N`, as a
-real-linear map of the coordinates `x`. -/
+/-- The Hermitian dilation of the entries
+$`\omega (x(\operatorname{inl}(j)) + x(\operatorname{inr}(j))\, i)` divided by $`\sqrt{N}`, as a
+real-linear map of the coordinates $`x`. -/
 private def dilationCLM (ω : ℂ) :
     EuclideanSpace ℝ ((n × n) ⊕ (n × n)) →L[ℝ] Matrix (n ⊕ n) (n ⊕ n) ℂ :=
   LinearMap.toContinuousLinearMap
@@ -110,7 +120,7 @@ private theorem fromBlocks_addInvSqrtCardSmulEntries_entries (D : Matrix n n ℂ
   rw [dilationCLM_apply, fromBlocks_add, addInvSqrtCardSmulEntries_def, conjTranspose_add,
     add_zero]
 
-/-- The direction of the real coordinate of the entry `j`. -/
+/-- The direction of the real coordinate of the entry {lean}`j`. -/
 private theorem dilationCLM_single_inl (ω : ℂ) (j : n × n) :
     dilationCLM ω (EuclideanSpace.single (Sum.inl j) 1) =
       single (Sum.inl j.1) (Sum.inr j.2) ((√(Fintype.card n : ℝ))⁻¹ * ω) +
@@ -119,7 +129,7 @@ private theorem dilationCLM_single_inl (ω : ℂ) (j : n × n) :
   ext (a | a) (b | b) <;>
     simp [entries, single_apply, Prod.ext_iff, eq_comm, ite_and] <;> split_ifs <;> simp
 
-/-- The direction of the imaginary coordinate of the entry `j`. -/
+/-- The direction of the imaginary coordinate of the entry {lean}`j`. -/
 private theorem dilationCLM_single_inr (ω : ℂ) (j : n × n) :
     dilationCLM ω (EuclideanSpace.single (Sum.inr j) 1) =
       single (Sum.inl j.1) (Sum.inr j.2) (I * ((√(Fintype.card n : ℝ))⁻¹ * ω)) +
@@ -128,9 +138,9 @@ private theorem dilationCLM_single_inr (ω : ℂ) (j : n × n) :
   ext (a | a) (b | b) <;>
     simp [entries, single_apply, Prod.ext_iff, eq_comm, ite_and] <;> split_ifs <;> simp <;> ring
 
-/-- Independent entries `ω (x + y i)`, for independent centred real Gaussians `x` and `y` of
-variances `a` and `b`, form the image of a Gaussian vector with diagonal covariance under the
-real coordinates of the entries. -/
+/-- Independent entries $`\omega (x + y i)`, for independent centred real Gaussians $`x` and $`y` of
+variances {lean}`a` and {lean}`b`, form the image of a Gaussian vector with diagonal covariance
+under the real coordinates of the entries. -/
 private theorem pi_map_prod_gaussianReal_eq_map_multivariateGaussian (a b : ℝ≥0) (ω : ℂ) :
     Measure.pi (fun _ : n × n ↦ ((gaussianReal 0 a).prod (gaussianReal 0 b)).map
         fun p ↦ ω * (p.1 + p.2 * I)) =
@@ -155,16 +165,17 @@ private theorem pi_map_prod_gaussianReal_eq_map_multivariateGaussian (a b : ℝ�
     fun _ ↦ by fun_prop).symm
 
 omit [Fintype n] in
-/-- The diagonal covariance `diag ((1 + ‖σ‖) / 2, (1 - ‖σ‖) / 2)` of the real coordinates `(x, y)`
-of complex Gaussian entries `ω (x + y i)` of variance `1` and pseudo-variance `σ`. As in
-`complexGaussianScalar`, the variances are truncated at `0`; `pseudoCov_apply` gives them for
-`‖σ‖ ≤ 1`. -/
+/-- The diagonal covariance $`\operatorname{diag}((1 + \|\sigma\|) / 2, (1 - \|\sigma\|) / 2)` of
+the real coordinates $`(x, y)` of complex Gaussian entries $`\omega (x + y i)` of variance $`1` and
+pseudo-variance {lean}`σ`. As in {name}`complexGaussianScalar`, the variances are truncated at $`0`;
+{forward}`TauCeti.Probability.pseudoCov_apply` gives them for $`\|\sigma\| \le 1`. -/
 private def pseudoCov (σ : ℂ) : Matrix ((n × n) ⊕ (n × n)) ((n × n) ⊕ (n × n)) ℝ :=
   diagonal fun i ↦ ((Sum.elim (fun _ ↦ ((1 + ‖σ‖) / 2).toNNReal)
     (fun _ ↦ ((1 - ‖σ‖) / 2).toNNReal) i : ℝ≥0) : ℝ)
 
 omit [Fintype n] in
-/-- For `‖σ‖ ≤ 1`, the variances in `pseudoCov σ` are `(1 + ‖σ‖) / 2` and `(1 - ‖σ‖) / 2`. -/
+/-- For $`\|\sigma\| \le 1`, the variances in $`\operatorname{pseudoCov}(\sigma)` are
+$`(1 + \|\sigma\|) / 2` and $`(1 - \|\sigma\|) / 2`. -/
 private theorem pseudoCov_apply {σ : ℂ} (hσ : ‖σ‖ ≤ 1) (i j : (n × n) ⊕ (n × n)) :
     pseudoCov σ i j =
       if i = j then Sum.elim (fun _ ↦ (1 + ‖σ‖) / 2) (fun _ ↦ (1 - ‖σ‖) / 2) i else 0 := by
@@ -172,18 +183,18 @@ private theorem pseudoCov_apply {σ : ℂ} (hσ : ‖σ‖ ≤ 1) (i j : (n × n
   have h₂ : (((1 - ‖σ‖) / 2).toNNReal : ℝ) = (1 - ‖σ‖) / 2 := Real.coe_toNNReal _ (by linarith)
   rcases i with i | i <;> simp only [pseudoCov, diagonal_apply, Sum.elim_inl, Sum.elim_inr, h₁, h₂]
 
-/-- Independent complex Gaussian entries of variance `1` and pseudo-variance `σ`, `‖σ‖ ≤ 1`, are
-the entries `ω (x + y i)`, `ω = exp (i arg σ / 2)`, of a centred Gaussian vector with the diagonal
-covariance `pseudoCov σ`. -/
+/-- Independent complex Gaussian entries of variance $`1` and pseudo-variance {lean}`σ`,
+$`\|\sigma\| \le 1`, are the entries $`\omega (x + y i)`, $`\omega = \exp(i \arg(\sigma) / 2)`, of a
+centred Gaussian vector with the diagonal covariance $`\operatorname{pseudoCov}(\sigma)`. -/
 private theorem pi_complexGaussianScalar_eq_map (σ : ℂ) :
     Measure.pi (fun _ : n × n ↦ complexGaussianScalar 1 σ) =
       (multivariateGaussian 0 (pseudoCov σ)).map (entries (exp ((arg σ / 2 : ℝ) * I))) := by
   rw [pseudoCov, ← pi_map_prod_gaussianReal_eq_map_multivariateGaussian]
   simp [complexGaussianScalar_def]
 
-/-- Independent standard proper complex Gaussian entries are the entries `ω (x + y i)` of a
-centred Gaussian vector with covariance `pseudoCov 0 = (1 / 2) I`, for every unit complex number
-`ω`. -/
+/-- Independent standard proper complex Gaussian entries are the entries $`\omega (x + y i)` of a
+centred Gaussian vector with covariance $`\operatorname{pseudoCov}(0) = (1 / 2) I`, for every unit
+complex number {lean}`ω`. -/
 private theorem pi_properComplexGaussianScalar_eq_map {ω : ℂ} (hω : ‖ω‖ = 1) :
     Measure.pi (fun _ : n × n ↦ properComplexGaussianScalar) =
       (multivariateGaussian 0 (pseudoCov 0)).map (entries ω) := by
@@ -203,7 +214,8 @@ private theorem pi_properComplexGaussianScalar_eq_map {ω : ℂ} (hω : ‖ω‖
   simp
 
 /-- A diagonal second derivative of a real-linear functional of the resolvent trace along the
-Hermitian family `A₀ + dilationCLM ω y` is the second derivative along the coordinate line. -/
+Hermitian family $`A_0 + \operatorname{dilationCLM}(\omega, y)` is the second derivative along the
+coordinate line. -/
 private theorem iteratedFDeriv_two_comp_trace_apply_self (L : ℂ →L[ℝ] ℝ) {ω : ℂ}
     {A₀ : Matrix (n ⊕ n) (n ⊕ n) ℂ} (hA : ∀ x, (A₀ + dilationCLM ω x).IsHermitian) {z : ℂ}
     (hz : z.im ≠ 0) (x e : EuclideanSpace ℝ ((n × n) ⊕ (n × n))) :
@@ -226,7 +238,7 @@ private theorem iteratedFDeriv_two_comp_trace_apply_self (L : ℂ →L[ℝ] ℝ)
 
 /-- The pseudo-variance part of the interpolation derivative: summed over the entries, the
 second derivatives of a real-linear functional of the normalized resolvent trace along the real
-coordinates minus those along the imaginary coordinates are of order `1 / N`. -/
+coordinates minus those along the imaginary coordinates are of order $`1 / N`. -/
 private theorem abs_sum_sub_mul_iteratedFDeriv_two_le (L : ℂ →L[ℝ] ℝ) {ω : ℂ} (hω : ‖ω‖ = 1)
     {A₀ : Matrix (n ⊕ n) (n ⊕ n) ℂ} (hA : ∀ x, (A₀ + dilationCLM ω x).IsHermitian) {σ : ℂ}
     (hσ : ‖σ‖ ≤ 1) {z : ℂ} (hz : z.im ≠ 0) (x : EuclideanSpace ℝ ((n × n) ⊕ (n × n))) :
@@ -276,7 +288,7 @@ private theorem abs_sum_sub_mul_iteratedFDeriv_two_le (L : ℂ →L[ℝ] ℝ) {�
         ring
     _ ≤ _ := mul_le_of_le_one_right (by positivity) hK
 
-/-- Gaussian interpolation for one real-linear functional `L` of the expected normalized
+/-- Gaussian interpolation for one real-linear functional {lean}`L` of the expected normalized
 resolvent traces. -/
 private theorem abs_integral_comp_complexGaussianScalar_sub_le (L : ℂ →L[ℝ] ℝ)
     (D : Matrix n n ℂ) {σ : ℂ} (hσ : ‖σ‖ ≤ 1) {z : ℂ} (hz : z.im ≠ 0) :
@@ -324,12 +336,13 @@ private theorem abs_integral_comp_complexGaussianScalar_sub_le (L : ℂ →L[ℝ
         (IsHermitian.norm_iteratedFDeriv_two_trace_inv_add_sub_smul_one_le (hA x) hz')
         (norm_nonneg _))⟩ (abs_sum_sub_mul_iteratedFDeriv_two_le L hω hA hσ hz)
 
-/-- **Pseudo-variance does not change expected dilation resolvent traces.** Let `D` be an
-`N × N` complex matrix and let the entries of an `N × N` array be independent complex Gaussians
-of variance `1` and pseudo-variance `σ`, `‖σ‖ ≤ 1`. Shift the array divided by `√N` by `D`, as in
-`Matrix.addInvSqrtCardSmulEntries`. At a nonreal `z`, the expected normalized resolvent trace of
-the Hermitian dilation differs from the one for standard proper complex Gaussian entries by at
-most `4 ‖σ‖ / (N |Im z|³)`. -/
+/-- *Pseudo-variance does not change expected dilation resolvent traces.* Let {lean}`D` be an
+$`N \times N` complex matrix and let the entries of an $`N \times N` array be independent complex
+Gaussians of variance $`1` and pseudo-variance {lean}`σ`, $`\|\sigma\| \le 1`. Shift the array
+divided by $`\sqrt{N}` by {lean}`D`, as in {name}`Matrix.addInvSqrtCardSmulEntries`. At a nonreal
+{lean}`z`, the expected normalized resolvent trace of the Hermitian dilation differs from the one
+for standard proper complex Gaussian entries by at most
+$`4 \|\sigma\| / (N |\operatorname{Im} z|^3)`. -/
 theorem norm_integral_normalizedResolventTrace_fromBlocks_complexGaussianScalar_sub_le
     (D : Matrix n n ℂ) {σ : ℂ} (hσ : ‖σ‖ ≤ 1) {z : ℂ} (hz : z.im ≠ 0) :
     ‖∫ y, (fromBlocks 0 (D.addInvSqrtCardSmulEntries y)
@@ -362,11 +375,11 @@ theorem norm_integral_normalizedResolventTrace_fromBlocks_complexGaussianScalar_
           ∂Measure.pi (fun _ ↦ properComplexGaussianScalar)
   linarith [norm_le_abs_re_add_abs_im Δ]
 
-/-- **Almost-sure limits do not depend on the pseudo-variance.** Almost-sure weak convergence of
-the spectral measures of shifted Hermitian dilations transfers from arrays of standard proper
-complex Gaussian entries to arrays of complex Gaussian entries of variance `1` and any
-pseudo-variance `σ`, `‖σ‖ ≤ 1`. For each array of size `k + 1`, the i.i.d. entries are multiplied
-by `1 / √(k + 1)` before adding the shared deterministic shift. The arrays may be realized on
+/-- *Almost-sure limits do not depend on the pseudo-variance.* Almost-sure weak convergence of the
+spectral measures of shifted Hermitian dilations transfers from arrays of standard proper complex
+Gaussian entries to arrays of complex Gaussian entries of variance $`1` and any pseudo-variance
+{lean}`σ`, $`\|\sigma\| \le 1`. For each array of size $`k + 1`, the i.i.d. entries are multiplied
+by $`1 / \sqrt{k + 1}` before adding the shared deterministic shift. The arrays may be realized on
 different spaces, with arbitrary coupling across dimensions. The limiting probability measure is
 deterministic. -/
 theorem ae_tendsto_spectralMeasure_fromBlocks_complexGaussianScalar_of_properComplexGaussianScalar

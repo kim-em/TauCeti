@@ -11,6 +11,8 @@ public import TauCeti.MeasureTheory.MeasurableSpace.CountablyGenerated
 public import TauCeti.MeasureTheory.Measure.Typeclasses.Finite
 import TauCeti.Probability.RandomMeasure.AeEq
 
+set_option doc.verso true
+
 /-!
 # Poisson random measures have integer-valued realizations
 
@@ -30,7 +32,7 @@ do not assert simplicity, since atomic intensities allow multiple occurrences.
 
 ## References
 
-* G. Last and M. Penrose, *Lectures on the Poisson Process*, Cambridge University Press,
+* G. Last and M. Penrose, _Lectures on the Poisson Process_, Cambridge University Press,
   2018, Chapters 2–3 (integer-valued realizations of Poisson random measures).
 -/
 
@@ -93,8 +95,9 @@ theorem IsPoissonRandomMeasure.ae_isIntegerValued (h : IsPoissonRandomMeasure P 
   exact Measure.isIntegerValued_of_restrict (iUnion_spanningSets Λ) hω
 
 /-- On a countably generated measurable space, setwise almost-everywhere equality of a random
-measure `M` with a sigma-finite-intensity Poisson random measure `N` upgrades to almost-everywhere
-equality of measures. Neither measurability of `M` nor finite total intensity is required. -/
+measure {lean}`M` with a sigma-finite-intensity Poisson random measure {lean}`N` upgrades to
+almost-everywhere equality of measures. Neither measurability of {lean}`M` nor finite total
+intensity is required. -/
 theorem IsPoissonRandomMeasure.ae_eq_of_forall_ae_eq [MeasurableSpace.CountablyGenerated X]
     [SigmaFinite Λ] (h : IsPoissonRandomMeasure P N Λ) {M : Ω → Measure X}
     (heq : ∀ A, MeasurableSet A → ∀ᵐ ω ∂P, M ω A = N ω A) : M =ᵐ[P] N :=

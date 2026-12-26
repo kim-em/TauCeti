@@ -9,23 +9,25 @@ public import TauCeti.Probability.Process.StoppedValue
 import TauCeti.Probability.Process.StoppingApproximation
 import TauCeti.MeasureTheory.Integral.Indicator
 
+set_option doc.verso true
+
 /-!
 # Passing a fixed conditional law to a stopping time
 
-Suppose that, at each deterministic time `s`, a measurable random variable `U s` has a fixed
-law independently of a filtration through `s`. The same event identity holds at countable-range
+Suppose that, at each deterministic time $`s`, a measurable random variable $`U(s)` has a fixed
+law independently of a filtration through $`s`. The same event identity holds at countable-range
 stopping times in any partially ordered index type. For nonnegative real time and discrete-valued
-`U` almost surely right-continuous at the stopping time, it holds on the event of finiteness,
+$`U` almost surely right-continuous at the stopping time, it holds on the event of finiteness,
 by upward dyadic approximation. No usual-conditions
 assumption on the filtration is needed.
 
-The process `U` need not be adapted: for example, `U s` can be the increment over a fixed
-duration after `s`. The deterministic conditional-law identity is an explicit hypothesis,
+The process $`U` need not be adapted: for example, $`U(s)` can be the increment over a fixed
+duration after $`s`. The deterministic conditional-law identity is an explicit hypothesis,
 not a consequence of adaptation.
 
 ## References
 
-* Günter Last and Mathew Penrose, *Lectures on the Poisson Process*, Cambridge University
+* Günter Last and Mathew Penrose, _Lectures on the Poisson Process_, Cambridge University
   Press (2018), Chapter 7, the restart argument for exponential interarrival times.
 -/
 
@@ -90,7 +92,7 @@ variable {ℱ : Filtration ℝ≥0 mΩ} {τ : Ω → WithTop ℝ≥0} {U : ℝ�
 
 /-- For discrete-valued, almost surely right-continuous variables, a deterministic fixed
 conditional law passes to any stopping time, on its finite-time event. Neither adaptation of
-`U` nor completeness or right continuity of the filtration is assumed. Right continuity is
+{lean}`U` nor completeness or right continuity of the filtration is assumed. Right continuity is
 needed only at the finite stopped time, and the deterministic identity is needed only for
 one fixed measurable target event. -/
 theorem measure_inter_stoppedValue_preimage_eq_mul [TopologicalSpace β] [DiscreteTopology β]

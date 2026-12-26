@@ -16,67 +16,75 @@ import TauCeti.Probability.Distributions.BetaGas.Normalizability
 import TauCeti.Probability.Distributions.BetaGas.OneParticle
 import TauCeti.Probability.Distributions.BetaGas.Semicircle
 import TauCeti.Probability.Distributions.Semicircle.LogPotential
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The upper bound of the largest-eigenvalue large deviations of the Gaussian beta gas
 
-For the Gaussian beta gas of `N` particles, with weight
-`exp (-(β N / 4) ∑ᵢ xᵢ²) ∏_{i<j} |xᵢ - xⱼ|^β`, the largest particle satisfies a large deviation
-principle at speed `N` with rate `J_β(x) = (β / 2) ∫₂ˣ √(t² - 4) dt` for `x ≥ 2` and `+∞` below
-`2` (Anderson–Guionnet–Zeitouni, Theorem 2.6.6). This file proves the upper bound of that
-principle in its local form, the hypothesis `hupper` of
-`TauCeti.Probability.hasWeakLDP_of_forall_nhds`, and the limit of the normalized ratio of partition
-functions on which both bounds rest (their Lemma 2.6.7), for every `β > 0`. The upper bound takes
-that limit and the exponential tightness of the largest particle at speed `N` as inputs; the limit
-itself follows from the convergence in probability of the largest particle to the edge `2`. For
-`β = 1` and `β = 2` the edge limit and tightness are theorems about the Gaussian orthogonal and
-unitary ensembles.
+For the Gaussian beta gas of $`N` particles, with weight
+$`\exp(-(\beta N / 4) \sum_i x_i^2) \prod_{i<j} |x_i - x_j|^{\beta}`, the largest particle satisfies
+a large deviation principle at speed $`N` with rate
+$`J_{\beta}(x) = (\beta / 2) \int_2^x \sqrt{t^2 - 4} \, dt` for $`x \ge 2` and $`+\infty` below $`2`
+(Anderson–Guionnet–Zeitouni, Theorem 2.6.6). This file proves the upper bound of that principle in
+its local form, the hypothesis hupper of {name}`TauCeti.Probability.hasWeakLDP_of_forall_nhds`, and
+the limit of the normalized ratio of partition functions on which both bounds rest (their Lemma
+2.6.7), for every $`\beta > 0`. The upper bound takes that limit and the exponential tightness of
+the largest particle at speed $`N` as inputs; the limit itself follows from the convergence in
+probability of the largest particle to the edge $`2`. For $`\beta = 1` and $`\beta = 2` the edge
+limit and tightness are theorems about the Gaussian orthogonal and unitary ensembles.
 
-The proof is that of Anderson, Guionnet and Zeitouni. Split one particle `t` off the gas of
-`N = n + 1` particles (`TauCeti.Probability.betaGasMeasure_sq_div_two_setOf_zero_mem_tail_mem`).
-Fix a tolerance `η > 0`. If `t` lies within `δ` of `t₀` and the other particles `yⱼ` lie in
-`[-R, R]` after the dilation by `c = √(n / (n + 1))`, then
-`|t - c yⱼ| ≤ max (|t₀ - yⱼ|, ρ) (1 + 2 δ / ρ)` for large `n`. The truncated potential
-`∫ log (max (|t₀ - u|, ρ)) dσ(u)` tends to `∫ log |t₀ - u| dσ(u)` as `ρ ↓ 0`
-(`MeasureTheory.Measure.tendsto_integral_log_max`), where `σ` is the semicircle law, so we choose
-`ρ > 0` making it at most that integral plus a fraction of `η`, and then `δ > 0` with
-`log (1 + 2 δ / ρ)` and the change in the confinement over the window small against `η`. The
-empirical measure of the `yⱼ` concentrates on `σ` at speed `n²`
-(`TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le`): there is `κ > 0`, which
-depends on `η` and `ρ`, such that, outside an event of probability at most `exp (-κ n²)` for large
-`n`, the interaction `∏ⱼ |t - c yⱼ|^β` is at most `exp (β n (∫ log |t₀ - u| dσ(u) + η'))` for an
-error `η'` small against `η`, while on that event a crude bound times `exp (-κ n²)` is negligible.
-Together with the confinement `exp (-(β N / 4) t²)` this bounds the
-probability that one particle lies within `δ` of `t₀` while the others lie in `[-R, R]` by
-`(Z' / Z) exp (N (β ∫ log |t₀ - u| dσ(u) - (β / 4) t₀² + η))` for large `n`
-(`TauCeti.Probability.exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`). The
-error `η` stays fixed as `n → ∞`; it is sent to `0` only afterwards, which shrinks the window `δ`.
+The proof is that of Anderson, Guionnet and Zeitouni. Split one particle $`t` off the gas of
+$`N = n + 1` particles
+({name}`TauCeti.Probability.betaGasMeasure_sq_div_two_setOf_zero_mem_tail_mem`). Fix a tolerance
+$`\eta > 0`. If $`t` lies within $`\delta` of $`t_0` and the other particles $`y_j` lie in
+$`[-R, R]` after the dilation by {forward_lean}`c = √(n / (n + 1))`, then
+$`|t - c y_j| \le \max (|t_0 - y_j|, \rho) (1 + 2 \delta / \rho)` for large $`n`. The truncated
+potential $`\int \log (\max (|t_0 - u|, \rho)) \, d\sigma(u)` tends to
+$`\int \log |t_0 - u| \, d\sigma(u)` as $`\rho \downarrow 0`
+({name}`MeasureTheory.Measure.tendsto_integral_log_max`), where $`\sigma` is the semicircle law, so
+we choose $`\rho > 0` making it at most that integral plus a fraction of $`\eta`, and then
+$`\delta > 0` with $`\log (1 + 2 \delta / \rho)` and the change in the confinement over the window
+small against $`\eta`. The empirical measure of the $`y_j` concentrates on $`\sigma` at speed $`n^2`
+({name}`TauCeti.Probability.exists_eventually_betaGasMeasure_setOf_sum_le_le`): there is
+$`\kappa > 0`, which depends on $`\eta` and $`\rho`, such that, outside an event of probability at
+most $`\exp(-\kappa(n^2))` for large $`n`, the interaction $`\prod_j |t - c y_j|^{\beta}` is at most
+$`\exp (\beta n (\int \log |t_0 - u| \, d\sigma(u) + \eta'))` for an error $`\eta'` small against
+$`\eta`, while on that event a crude bound times $`\exp(-\kappa(n^2))` is negligible. Together with
+the confinement $`\exp (-(\beta N / 4) t^2)` this bounds the probability that one particle lies
+within $`\delta` of $`t_0` while the others lie in $`[-R, R]` by
+$`(Z' / Z) \exp (N (\beta \int \log |t_0 - u| \, d\sigma(u) - (\beta / 4) t_0^2 + \eta))` for large
+$`n`
+({forward}`TauCeti.Probability.exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`).
+The error $`\eta` stays fixed as $`n \to \infty`; it is sent to $`0` only afterwards, which shrinks
+the window $`\delta`.
 
-Since `β ∫ log |t - u| dσ(u) - (β / 4) t² ≤ -β / 2` for every `t`, covering `[-R, R]` by finitely
-many such windows shows, for every `η > 0`, that eventually `N⁻¹ log (Z' / Z) ≥ β / 2 - η` once
-all particles lie in `[-R, R]` with probability at least `1 / 2`; the lower bound for one particle
-above the bulk gives the converse inequality
-(`TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`), so
-`N⁻¹ log (Z' / Z)` tends to `β / 2`
-(`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`). At `t₀ = x > 2`, with
-that limit, the bound becomes `exp (-N (J_β(x) - η))` for large `n` up to a factor `N`, after
-splitting off the event that some particle lies below `-M`, which by the symmetry `x ↦ -x` of the
-gas (`TauCeti.Probability.betaGasMeasure_setOf_exists_lt_neg`) is as likely as the largest particle
-exceeding `M`, and so is negligible by exponential tightness. Letting `η ↓ 0` after `n → ∞` gives
-the local upper bound `-J_β(x)`.
+Since $`\beta \int \log |t - u| \, d\sigma(u) - (\beta / 4) t^2 \le -\beta / 2` for every $`t`,
+covering $`[-R, R]` by finitely many such windows shows, for every $`\eta > 0`, that eventually
+$`N^{-1} \log (Z' / Z) \ge \beta / 2 - \eta` once all particles lie in $`[-R, R]` with probability
+at least $`1 / 2`; the lower bound for one particle above the bulk gives the converse inequality
+({name}`TauCeti.Probability.eventually_log_betaGasPartitionFunction_sq_div_two_div_le`), so
+$`N^{-1} \log (Z' / Z)` tends to $`\beta / 2`
+({forward}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`). At
+$`t_0 = x > 2`, with that limit, the bound becomes $`\exp (-N (J_{\beta}(x) - \eta))` for large $`n`
+up to a factor $`N`, after splitting off the event that some particle lies below $`-M`, which by the
+symmetry $`x \mapsto -x` of the gas ({name}`TauCeti.Probability.betaGasMeasure_setOf_exists_lt_neg`)
+is as likely as the largest particle exceeding $`M`, and so is negligible by exponential tightness.
+Letting $`\eta \downarrow 0` after $`n \to \infty` gives the local upper bound $`-J_{\beta}(x)`.
 
 ## Main results
 
-* `TauCeti.Probability.exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`: the
-  upper bound for one particle near `t₀` while the others lie in `[-R, R]`.
-* `TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`: the normalized ratio
-  of partition functions tends to `β / 2` (Anderson–Guionnet–Zeitouni, Lemma 2.6.7).
-* `TauCeti.Probability.iInf_limsup_log_map_iSup_betaGasMeasure_sq_div_two_le`: the local upper
-  bound of the large deviations of the largest particle, given that limit.
+* {forward}`TauCeti.Probability.exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`:
+  the upper bound for one particle near $`t_0` while the others lie in $`[-R, R]`.
+* {forward}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`: the normalized
+  ratio of partition functions tends to $`\beta / 2` (Anderson–Guionnet–Zeitouni, Lemma 2.6.7).
+* {forward}`TauCeti.Probability.iInf_limsup_log_map_iSup_betaGasMeasure_sq_div_two_le`: the local
+  upper bound of the large deviations of the largest particle, given that limit.
 
 ## References
 
-* G. W. Anderson, A. Guionnet, O. Zeitouni, *An Introduction to Random Matrices*, Cambridge
+* G. W. Anderson, A. Guionnet, O. Zeitouni, _An Introduction to Random Matrices_, Cambridge
   University Press (2010), §2.6.2, Theorem 2.6.6 and Lemma 2.6.7.
 -/
 
@@ -91,8 +99,8 @@ variable {β : ℝ}
 
 /-! ### The interaction of one particle with the others -/
 
-/-- A particle `t` with `|t - t₀| + |y - c y| ≤ 2 δ` is at distance at most
-`max (|t₀ - y|, ρ) (1 + 2 δ / ρ)` from `c y`. -/
+/-- A particle {lean}`t` with $`|t - t_0| + |y - c y| \le 2 \delta` is at distance at most
+$`\max (|t_0 - y|, \rho) (1 + 2 \delta / \rho)` from {lean}`c * y`. -/
 private theorem abs_sub_mul_le_max_mul {t t₀ y c ρ δ : ℝ} (hρ : 0 < ρ)
     (h : |t - t₀| + |y - c * y| ≤ 2 * δ) :
     |t - c * y| ≤ max |t₀ - y| ρ * (1 + 2 * δ / ρ) := by
@@ -105,8 +113,8 @@ private theorem abs_sub_mul_le_max_mul {t t₀ y c ρ δ : ℝ} (hρ : 0 < ρ)
     nlinarith [mul_le_mul_of_nonneg_right hw (by linarith : (0 : ℝ) ≤ 2 * δ)]
   linarith [le_max_left |t₀ - y| ρ]
 
-/-- A dilated particle `c y` with `|c y| ≤ R`, for `0 < c ≤ 1` and `|R| (1 / c - 1) ≤ δ`, is
-within `δ` of `y`, and `|y| ≤ |R| + δ`. -/
+/-- A dilated particle {lean}`c * y` with $`|c y| \le R`, for $`0 < c \le 1` and
+$`|R| (1 / c - 1) \le \delta`, is within {lean}`δ` of {lean}`y`, and $`|y| \le |R| + \delta`. -/
 private theorem abs_sub_mul_le_and_abs_le {c y R δ : ℝ} (hc : 0 < c) (hc1 : c ≤ 1)
     (hcR : |R| * (1 / c - 1) ≤ δ) (hy : |c * y| ≤ R) : |y - c * y| ≤ δ ∧ |y| ≤ |R| + δ := by
   have h1 : c * |y| ≤ |R| := by
@@ -126,9 +134,10 @@ private theorem abs_sub_mul_le_and_abs_le {c y R δ : ℝ} (hc : 0 < c) (hc1 : c
     field_simp
   linarith
 
-/-- On the good event, where the linear statistic of `φ = log (max (|t₀ - ·|, ρ))` is below `n a`,
-the interaction of a particle `t` within `δ` of `t₀` with `n` dilated particles `c yⱼ` in
-`[-R, R]` is at most `exp (β n (a + log (1 + 2 δ / ρ)))`. -/
+/-- On the good event, where the linear statistic of $`\varphi = \log (\max (|t_0 - \cdot|, \rho))`
+is below $`n a`, the interaction of a particle {lean}`t` within {lean}`δ` of {lean}`t₀` with
+{lean}`n` dilated particles $`c y_j` in $`[-R, R]` is at most
+$`\exp (\beta n (a + \log (1 + 2 \delta / \rho)))`. -/
 private theorem prod_abs_sub_mul_rpow_le_of_sum_lt (hβ : 0 < β) {n : ℕ} {c t t₀ ρ δ R a : ℝ}
     (hρ : 0 < ρ) (hc : 0 < c) (hc1 : c ≤ 1) (hcR : |R| * (1 / c - 1) ≤ δ) (ht : |t - t₀| < δ)
     {φ : ℝ → ℝ} (hφ : ∀ y, |y| ≤ |R| + δ → φ y = log (max |t₀ - y| ρ)) {y : Fin n → ℝ}
@@ -154,8 +163,8 @@ private theorem prod_abs_sub_mul_rpow_le_of_sum_lt (hβ : 0 < β) {n : ℕ} {c t
         refine exp_le_exp.2 ?_
         nlinarith [mul_lt_mul_of_pos_left hsum hβ]
 
-/-- Everywhere, the interaction of a particle `t` within `δ` of `t₀` with `n` dilated particles in
-`[-R, R]` is at most `(|t₀| + δ + |R|)^(β n)`. -/
+/-- Everywhere, the interaction of a particle {lean}`t` within {lean}`δ` of {lean}`t₀` with
+{lean}`n` dilated particles in $`[-R, R]` is at most $`(|t_0| + \delta + |R|)^{\beta n}`. -/
 private theorem prod_abs_sub_mul_rpow_le (hβ : 0 < β) {n : ℕ} {c t t₀ δ R : ℝ}
     (ht : |t - t₀| < δ) {y : Fin n → ℝ} (hy : ∀ j, |c * y j| ≤ R) :
     ∏ j, |t - c * y j| ^ β ≤ exp (β * n * log (|t₀| + δ + |R|)) := by
@@ -172,10 +181,11 @@ private theorem prod_abs_sub_mul_rpow_le (hβ : 0 < β) {n : ℕ} {c t t₀ δ R
           ← exp_natCast_mul]
         ring_nf
 
-/-- The expected interaction of a particle `t` within `δ` of `t₀` with the `n` dilated particles of
-the Gaussian gas lying in `[-R, R]`: at most `exp (β n (a + log (1 + 2 δ / ρ)))` on the good event,
-plus `(|t₀| + δ + |R|)^(β n)` times the probability that the linear statistic of
-`φ = log (max (|t₀ - ·|, ρ))` is at least `n a`. -/
+/-- The expected interaction of a particle {lean}`t` within {lean}`δ` of {lean}`t₀` with the
+{lean}`n` dilated particles of the Gaussian gas lying in $`[-R, R]`: at most
+$`\exp (\beta n (a + \log (1 + 2 \delta / \rho)))` on the good event, plus
+$`(|t_0| + \delta + |R|)^{\beta n}` times the probability that the linear statistic of
+$`\varphi = \log (\max (|t_0 - \cdot|, \rho))` is at least $`n a`. -/
 private theorem setLIntegral_prod_abs_sub_mul_rpow_le (hβ : 0 < β) {n : ℕ} {c t t₀ ρ δ R a : ℝ}
     (hρ : 0 < ρ) (hc : 0 < c) (hc1 : c ≤ 1) (hcR : |R| * (1 / c - 1) ≤ δ) (ht : |t - t₀| < δ)
     {φ : ℝ → ℝ} (hφm : Measurable φ) (hφ : ∀ y, |y| ≤ |R| + δ → φ y = log (max |t₀ - y| ρ)) :
@@ -205,9 +215,11 @@ private theorem setLIntegral_prod_abs_sub_mul_rpow_le (hβ : 0 < β) {n : ℕ} {
     _ = _ := by
         rw [lintegral_add_left measurable_const, lintegral_const, lintegral_indicator_const hbad]
 
-/-- If moreover the linear statistic of `φ` is at least `n a` with probability at most
-`exp (-κ n²)`, and `β (log (|t₀| + δ + |R|) - a - log (1 + 2 δ / ρ)) ≤ κ n`, the expected
-interaction is at most twice the bound `exp (β n (a + log (1 + 2 δ / ρ)))` of the good event. -/
+/-- If moreover the linear statistic of {lean}`φ` is at least $`n a` with probability at most
+$`\exp(-\kappa(n^2))`, and
+$`\beta (\log (|t_0| + \delta + |R|) - a - \log (1 + 2 \delta / \rho)) \le \kappa n`, the expected
+interaction is at most twice the bound $`\exp (\beta n (a + \log (1 + 2 \delta / \rho)))` of the
+good event. -/
 private theorem setLIntegral_prod_abs_sub_mul_rpow_le_two_mul (hβ : 0 < β) {n : ℕ}
     {c t t₀ ρ δ R a κ : ℝ} (hρ : 0 < ρ) (hc : 0 < c) (hc1 : c ≤ 1) (hcR : |R| * (1 / c - 1) ≤ δ)
     (ht : |t - t₀| < δ) {φ : ℝ → ℝ} (hφm : Measurable φ)
@@ -232,10 +244,11 @@ private theorem setLIntegral_prod_abs_sub_mul_rpow_le_two_mul (hβ : 0 < β) {n 
   exact (add_le_add le_rfl ((mul_le_mul_of_nonneg_left hbad bot_le).trans hG)).trans_eq
     (two_mul _).symm
 
-/-- The exponent of the upper bound for one particle near `t₀`: with the window `δ` and the
-truncation chosen as in `exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`,
-`2 δ exp (-(β N / 4) (t₀² - δ (2 |t₀| + δ))) · 2 exp (β n (a + L))` is at most
-`exp (N (β I - (β / 4) t₀² + η))` for `N = n + 1`. -/
+/-- The exponent of the upper bound for one particle near {lean}`t₀`: with the window {lean}`δ` and
+the truncation chosen as in
+{forward}`exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le`,
+$`2 \delta \exp (-(\beta N / 4) (t_0^2 - \delta (2 |t_0| + \delta))) \cdot 2 \exp (\beta n (a + L))`
+is at most $`\exp (N (\beta I - (\beta / 4) t_0^2 + \eta))` for $`N = n + 1`. -/
 private theorem exp_mul_two_mul_exp_mul_le {n : ℕ} {β η δ t₀ a L I : ℝ} (hβ : 0 < β)
     (hδ : 0 < δ) (hL : β * L < η / 8) (hδt : β * (δ * (2 * |t₀| + δ)) / 4 < η / 8)
     (hβa : β * a < β * I + η / 4) (hn : log (4 * δ) + β * |a + L| ≤ (n + 1) * (η / 2)) :
@@ -252,10 +265,11 @@ private theorem exp_mul_two_mul_exp_mul_le {n : ℕ} {β η δ t₀ a L I : ℝ}
   nlinarith [hn, mul_le_mul_of_nonneg_left hδt.le hn1, mul_le_mul_of_nonneg_left hL.le hn1,
     mul_le_mul_of_nonneg_left hβa.le hn1, mul_le_mul_of_nonneg_left (neg_le_abs (a + L)) hβ.le]
 
-/-- The truncated potential and its concentration. For `t₀`, `R` and `η > 0` there are `ρ > 0`, a
-measurable `φ` equal to `log (max (|t₀ - ·|, ρ))` on `[-(|R| + 1), |R| + 1]`, and
-`a < ∫ log |t₀ - u| dσ(u) + η` such that the linear statistic of `φ` over the `n` particles of the
-Gaussian gas is at least `n a` with probability eventually at most `exp (-κ n²)`. -/
+/-- The truncated potential and its concentration. For {lean}`t₀`, {lean}`R` and $`\eta > 0` there
+are $`\rho > 0`, a measurable $`\varphi` equal to $`\log (\max (|t_0 - \cdot|, \rho))` on
+$`[-(|R| + 1), |R| + 1]`, and $`a < \int \log |t_0 - u| \, d\sigma(u) + \eta` such that the linear
+statistic of $`\varphi` over the $`n` particles of the Gaussian gas is at least $`n a` with
+probability eventually at most $`\exp(-\kappa(n^2))`. -/
 private theorem exists_log_max_abs_sub_concentration (hβ : 0 < β) (t₀ R : ℝ) {η : ℝ}
     (hη : 0 < η) :
     ∃ ρ : ℝ, 0 < ρ ∧ ∃ φ : ℝ → ℝ, Measurable φ ∧
@@ -303,7 +317,7 @@ private theorem exists_log_max_abs_sub_concentration (hβ : 0 < β) (t₀ R : �
   simp only [mem_ofPred_eq, Finset.sum_neg_distrib] at hy ⊢
   linarith
 
-/-- For `|t - t₀| < δ`, `t² ≥ t₀² - δ (2 |t₀| + δ)`. -/
+/-- For $`|t - t_0| < \delta`, $`t^2 \ge t_0^2 - \delta (2 |t_0| + \delta)`. -/
 private theorem sq_sub_mul_le_sq {t t₀ δ : ℝ} (ht : |t - t₀| < δ) :
     t₀ ^ 2 - δ * (2 * |t₀| + δ) ≤ t ^ 2 := by
   have h1 : |t₀| - |t| ≤ |t - t₀| := by rw [abs_sub_comm t]; exact abs_sub_abs_le_abs_sub t₀ t
@@ -313,8 +327,9 @@ private theorem sq_sub_mul_le_sq {t t₀ δ : ℝ} (ht : |t - t₀| < δ) :
       (by linarith [abs_nonneg t] : (0 : ℝ) ≤ |t| + (|t₀| - δ)), sq_nonneg δ]
   · nlinarith [mul_le_mul_of_nonneg_left h (abs_nonneg t₀), sq_nonneg |t|, abs_nonneg t₀]
 
-/-- A choice of the window `δ`: for `ρ > 0` and `η > 0` there is `δ ∈ (0, 1]` with
-`β log (1 + 2 δ / ρ) < η` and `β δ (2 |t₀| + δ) / 4 < η`. -/
+/-- A choice of the window $`\delta`: for $`\rho > 0` and $`\eta > 0` there is $`\delta \in (0, 1]`
+with $`\beta \log (1 + 2 \delta / \rho) < \eta` and $`\beta \delta (2 |t_0| + \delta) / 4 < \eta`.
+-/
 private theorem exists_window (β t₀ : ℝ) {ρ η : ℝ} (hη : 0 < η) :
     ∃ δ : ℝ, β * log (1 + 2 * δ / ρ) < η ∧ β * (δ * (2 * |t₀| + δ)) / 4 < η ∧ δ ∈ Ioc 0 1 := by
   have h1 : ∀ᶠ δ in 𝓝[>] (0 : ℝ), β * log (1 + 2 * δ / ρ) < η := by
@@ -326,8 +341,8 @@ private theorem exists_window (β t₀ : ℝ) {ρ η : ℝ} (hη : 0 < η) :
     exact (hc.tendsto.mono_left nhdsWithin_le_nhds).eventually_lt_const (by simpa using hη)
   exact (h1.and (h2.and (Ioc_mem_nhdsGT one_pos))).exists.imp fun _ h ↦ ⟨h.1, h.2.1, h.2.2⟩
 
-/-- The dilation `c = √(n / (n + 1))` of the `n`-particle gas tends to `1`, so eventually
-`0 < c ≤ 1` and `|R| (1 / c - 1) ≤ δ` for every `δ > 0`. -/
+/-- The dilation {forward_lean}`c = √(n / (n + 1))` of the $`n`-particle gas tends to $`1`, so
+eventually $`0 < c \le 1` and $`|R| (1 / c - 1) \le \delta` for every $`\delta > 0`. -/
 private theorem eventually_dilation (R : ℝ) {δ : ℝ} (hδ : 0 < δ) :
     ∀ᶠ n : ℕ in atTop, 0 < √(n / (n + 1) : ℝ) ∧ √(n / (n + 1) : ℝ) ≤ 1 ∧
       |R| * (1 / √(n / (n + 1) : ℝ) - 1) ≤ δ := by
@@ -339,13 +354,13 @@ private theorem eventually_dilation (R : ℝ) {δ : ℝ} (hδ : 0 < δ) :
   refine ⟨sqrt_pos.2 (by positivity), sqrt_le_one.2 (div_le_one_of_le₀ (by linarith)
     (by positivity)), hn.le⟩
 
-/-- **The upper bound for one particle near `t₀`** (Anderson, Guionnet and Zeitouni, proof of
-Theorem 2.6.6). Let `β > 0`. For every `t₀`, `R` and `η > 0` there is `δ > 0` such that, eventually
-in `n`, the first of `N = n + 1` particles of the Gaussian beta gas lies within `δ` of `t₀` while
-the others lie in `[-R, R]` with probability at most
-`(Z' / Z) exp (N (β ∫ log |t₀ - u| dσ(u) - (β / 4) t₀² + η))`, where `Z` is the partition function
-of the `N`-particle gas, `Z'` that of the `n`-particle gas with potential `((n + 1) / n) s² / 2`,
-and `σ` the standard semicircle law. -/
+/-- *The upper bound for one particle near {lean}`t₀`* (Anderson, Guionnet and Zeitouni, proof of
+Theorem 2.6.6). Let $`\beta > 0`. For every {lean}`t₀`, {lean}`R` and $`\eta > 0` there is
+$`\delta > 0` such that, eventually in $`n`, the first of $`N = n + 1` particles of the Gaussian
+beta gas lies within $`\delta` of {lean}`t₀` while the others lie in $`[-R, R]` with probability at
+most $`(Z' / Z) \exp (N (\beta \int \log |t_0 - u| \, d\sigma(u) - (\beta / 4) t_0^2 + \eta))`,
+where $`Z` is the partition function of the $`N`-particle gas, $`Z'` that of the $`n`-particle gas
+with potential $`((n + 1) / n) s^2 / 2`, and $`\sigma` the standard semicircle law. -/
 theorem exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le (hβ : 0 < β)
     (t₀ R : ℝ) {η : ℝ} (hη : 0 < η) :
     ∃ δ > 0, ∀ᶠ n : ℕ in atTop,
@@ -397,9 +412,9 @@ theorem exists_eventually_betaGasMeasure_sq_div_two_setOf_zero_mem_ball_le (hβ 
 
 /-! ### The ratio of partition functions -/
 
-/-- If some particle of the Gaussian gas exceeds `R` with probability tending to `0`, all
-`N = n + 1` particles lie in `[-R, R]` with probability at least `1 / 2` for large `n`: by
-symmetry, some particle lies below `-R` exactly as likely as some particle lies above `R`. -/
+/-- If some particle of the Gaussian gas exceeds {lean}`R` with probability tending to $`0`, all
+$`N = n + 1` particles lie in $`[-R, R]` with probability at least $`1 / 2` for large $`n`: by
+symmetry, some particle lies below $`-R` exactly as likely as some particle lies above {lean}`R`. -/
 private theorem eventually_one_half_le_betaGasMeasure_sq_div_two_setOf_forall_abs_le (hβ : 0 < β)
     {R : ℝ} (hR : Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
       {y | ∃ j, R < y j}) atTop (𝓝 0)) :
@@ -430,8 +445,8 @@ private theorem eventually_one_half_le_betaGasMeasure_sq_div_two_setOf_forall_ab
     _ ≤ 1 - P {z : Fin (n + 1) → ℝ | ∀ j, |z j| ≤ R}ᶜ := tsub_le_tsub_left hc 1
 
 /-- The arithmetic of the lower half of the ratio of partition functions: if
-`1 / 2 ≤ m q exp (N (-β / 2 + η / 2))` and `N⁻¹ log (2 m) < η / 2` for `N = n + 1`, then
-`β / 2 - η ≤ N⁻¹ log q`. -/
+$`1 / 2 \le m q \exp (N (-\beta / 2 + \eta / 2))` and $`N^{-1} \log (2 m) < \eta / 2` for
+$`N = n + 1`, then $`\beta / 2 - \eta \le N^{-1} \log q`. -/
 private theorem le_log_div_of_one_half_le_mul {n : ℕ} {β η q m : ℝ} (hq : 0 < q)
     (h : 1 / 2 ≤ m * (q * exp ((n + 1) * (-(β / 2) + η / 2))))
     (hlog : log (2 * m) / (n + 1) < η / 2) :
@@ -446,16 +461,15 @@ private theorem le_log_div_of_one_half_le_mul {n : ℕ} {β η q m : ℝ} (hq : 
   rw [le_div_iff₀ hn1]
   nlinarith
 
-/-- **The normalized logarithm of the ratio of partition functions is at least `β / 2 - o(1)`**
-(Anderson, Guionnet and Zeitouni, Lemma 2.6.7, lower half). Let `β > 0`, and assume that some
-particle of the `n`-particle Gaussian beta gas exceeds `R` with probability tending to `0`. Then
-for every `η > 0`, eventually
-`N⁻¹ log (Z'ₙ / Z_N) ≥ β / 2 - η`, where `Z_N` is the partition function of the
-`N = n + 1`-particle Gaussian gas and `Z'ₙ` that of the `n`-particle gas with potential
-`((n + 1) / n) s² / 2`. All particles lie in `[-R, R]` with probability at least `1 / 2`; covering
-`[-R, R]` by finitely many windows of the upper bound for one particle, and using
-`β ∫ log |t - u| dσ(u) - (β / 4) t² ≤ -β / 2`, this probability is at most a constant times
-`(Z'ₙ / Z_N) exp (N (-β / 2 + η / 2))`. -/
+/-- *The normalized logarithm of the ratio of partition functions is at least $`\beta / 2 - o(1)`*
+(Anderson, Guionnet and Zeitouni, Lemma 2.6.7, lower half). Let $`\beta > 0`, and assume that some
+particle of the $`n`-particle Gaussian beta gas exceeds {lean}`R` with probability tending to $`0`.
+Then for every $`\eta > 0`, eventually $`N^{-1} \log (Z'_n / Z_N) \ge \beta / 2 - \eta`, where
+$`Z_N` is the partition function of the $`N = n + 1`-particle Gaussian gas and $`Z'_n` that of the
+$`n`-particle gas with potential $`((n + 1) / n) s^2 / 2`. All particles lie in $`[-R, R]` with
+probability at least $`1 / 2`; covering $`[-R, R]` by finitely many windows of the upper bound for
+one particle, and using $`\beta \int \log |t - u| \, d\sigma(u) - (\beta / 4) t^2 \le -\beta / 2`,
+this probability is at most a constant times $`(Z'_n / Z_N) \exp (N (-\beta / 2 + \eta / 2))`. -/
 private theorem eventually_le_log_betaGasPartitionFunction_sq_div_two_div (hβ : 0 < β) {R : ℝ}
     (hR : Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
       {y | ∃ j, R < y j}) atTop (𝓝 0))
@@ -497,12 +511,12 @@ private theorem eventually_le_log_betaGasPartitionFunction_sq_div_two_div (hβ :
   rw [← ENNReal.ofReal_natCast, ← ENNReal.ofReal_mul (Nat.cast_nonneg _)] at hbound
   simpa using ENNReal.toReal_le_of_le_ofReal (by positivity) hbound
 
-/-- **The ratio of partition functions** (Anderson, Guionnet and Zeitouni, Lemma 2.6.7). Let
-`β > 0`, and assume that the largest particle of the `n`-particle Gaussian beta gas exceeds any
-`M > 2` with probability tending to `0`. Then `N⁻¹ log (Z'ₙ / Z_N) → β / 2`, where `Z_N` is the
-partition function of the `N = n + 1`-particle Gaussian gas and `Z'ₙ` that of the `n`-particle gas
-with potential `((n + 1) / n) s² / 2`. No closed form of the partition functions is used: the two
-halves come from the two bounds for one particle above, and near, the bulk. -/
+/-- *The ratio of partition functions* (Anderson, Guionnet and Zeitouni, Lemma 2.6.7). Let
+$`\beta > 0`, and assume that the largest particle of the $`n`-particle Gaussian beta gas exceeds
+any $`M > 2` with probability tending to $`0`. Then $`N^{-1} \log (Z'_n / Z_N) \to \beta / 2`, where
+$`Z_N` is the partition function of the $`N = n + 1`-particle Gaussian gas and $`Z'_n` that of the
+$`n`-particle gas with potential $`((n + 1) / n) s^2 / 2`. No closed form of the partition functions
+is used: the two halves come from the two bounds for one particle above, and near, the bulk. -/
 theorem tendsto_log_betaGasPartitionFunction_sq_div_two_div (hβ : 0 < β)
     (hedge : ∀ M > 2, Tendsto (fun n ↦ betaGasMeasure n β (fun s ↦ s ^ 2 / 2)
       {y | ∃ j, M < y j}) atTop (𝓝 0)) :
@@ -519,8 +533,9 @@ theorem tendsto_log_betaGasPartitionFunction_sq_div_two_div (hβ : 0 < β)
 
 /-! ### The local upper bound -/
 
-/-- The largest particle lies within `min δ 1` of `x` only if some particle lies within `δ` of `x`
-while all particles lie in `[-R, R]`, for `R ≥ max M (x + 1)`, or some particle lies below `-M`. -/
+/-- The largest particle lies within {lean}`min δ 1` of {lean}`x` only if some particle lies within
+{lean}`δ` of {lean}`x` while all particles lie in $`[-R, R]`, for {lean}`R ≥ max M (x + 1)`, or some
+particle lies below $`-M`. -/
 private theorem preimage_iSup_ball_subset {n : ℕ} {x δ M R : ℝ} (hMR : M ≤ R) (hxR : x + 1 ≤ R) :
     (fun y : Fin (n + 1) → ℝ ↦ ⨆ i, y i) ⁻¹' Metric.ball x (min δ 1) ⊆
       {z | (∃ i, z i ∈ Metric.ball x δ) ∧ z ∈ {z : Fin (n + 1) → ℝ | ∀ j, |z j| ≤ R}} ∪
@@ -539,11 +554,11 @@ private theorem preimage_iSup_ball_subset {n : ℕ} {x δ M R : ℝ} (hMR : M �
     rw [abs_le]
     constructor <;> linarith [min_le_right δ 1, hlow j]
 
-/-- The splitting of the event that the largest particle lies within `min δ 1` of `x`, for an
-upper bound `M` of a set `C`: by exchangeability some particle within `δ` of `x` with all
-particles in `[-R, R]`, `R = max M (x + 1)`, costs at most `N` times the event for the first
-particle, and by symmetry a particle below `-M` is as likely as one above `M`, which forces the
-largest particle out of `C`. -/
+/-- The splitting of the event that the largest particle lies within {lean}`min δ 1` of {lean}`x`,
+for an upper bound {lean}`M` of a set {lean}`C`: by exchangeability some particle within {lean}`δ`
+of {lean}`x` with all particles in $`[-R, R]`, {forward_lean}`R = max M (x + 1)`, costs at most $`N`
+times the event for the first particle, and by symmetry a particle below $`-M` is as likely as one
+above {lean}`M`, which forces the largest particle out of {lean}`C`. -/
 private theorem map_iSup_ball_le {n : ℕ} {x δ M : ℝ} {C : Set ℝ} (hM : M ∈ upperBounds C) :
     (betaGasMeasure (n + 1) β fun s ↦ s ^ 2 / 2).map (fun y ↦ ⨆ i, y i)
         (Metric.ball x (min δ 1)) ≤
@@ -564,10 +579,11 @@ private theorem map_iSup_ball_le {n : ℕ} {x δ M : ℝ} {C : Set ℝ} (hM : M 
     obtain ⟨k, hk⟩ := hz
     exact fun hzC ↦ (hk.trans_le (le_ciSup (finite_range z).bddAbove k)).not_ge (hM hzC)
 
-/-- The upper rate of `N` times the probability that the first particle lies within `δ` of `x`
-while the others lie in `[-R, R]`: if `N⁻¹ log (Z' / Z) → β / 2`, the eventual bound
-`(Z' / Z) exp (N (β I - (β / 4) x² + η))` with `I = ∫ log |x - u| dσ(u)` gives the upper rate
-`β / 2 + β I - (β / 4) x² + η`, since `N⁻¹ log N → 0`. -/
+/-- The upper rate of $`N` times the probability that the first particle lies within {lean}`δ` of
+{lean}`x` while the others lie in $`[-R, R]`: if $`N^{-1} \log (Z' / Z) \to \beta / 2`, the eventual
+bound $`(Z' / Z) \exp (N (\beta I - (\beta / 4) x^2 + \eta))` with
+$`I = \int \log |x - u| \, d\sigma(u)` gives the upper rate
+$`\beta / 2 + \beta I - (\beta / 4) x^2 + \eta`, since $`N^{-1} \log N \to 0`. -/
 private theorem limsup_log_natCast_add_one_mul_betaGasMeasure_le (hβ : 0 < β)
     (hZ : Tendsto (fun n : ℕ ↦
       log (betaGasPartitionFunction n β (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /
@@ -614,7 +630,7 @@ private theorem limsup_log_natCast_add_one_mul_betaGasMeasure_le (hβ : 0 < β)
     ENNReal.ofReal_natCast, ENNReal.ofReal_one]
   exact mul_le_mul_of_nonneg_left hn bot_le
 
-/-- The local upper bound above the edge, up to `η`. -/
+/-- The local upper bound above the edge, up to {lean}`η`. -/
 private theorem exists_limsup_log_map_iSup_betaGasMeasure_sq_div_two_le (hβ : 0 < β)
     (hZ : Tendsto (fun n : ℕ ↦
       log (betaGasPartitionFunction n β (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /
@@ -647,16 +663,18 @@ private theorem exists_limsup_log_map_iSup_betaGasMeasure_sq_div_two_le (hβ : 0
         rw [← EReal.coe_neg]
         exact EReal.coe_le_coe_iff.2 (by linarith)
 
-/-- **The local upper bound of the large deviations of the largest particle** (Anderson, Guionnet
-and Zeitouni, Theorem 2.6.6, upper bound). Let `β > 0`, and assume that the normalized ratio
-`N⁻¹ log (Z'ₙ / Z_N)` of partition functions tends to `β / 2` (their Lemma 2.6.7, which follows
-from the edge limit by `TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`),
-and that the laws of the largest of `N = n + 1` particles are exponentially tight at speed `N`.
-Here `Z_N` is the partition function of the `N`-particle Gaussian gas and `Z'ₙ` that of the
-`n`-particle gas with potential `((n + 1) / n) s² / 2`. Then at every `x`, the infimum over the
-neighbourhoods `U` of `x` of the upper rates `limsup N⁻¹ log P(max_i xᵢ ∈ U)` is at most `-J_β(x)`,
-where `J_β = TauCeti.Probability.gaussianLargestEigenvalueRate β`. This is the upper-bound
-hypothesis `hupper` of `TauCeti.Probability.hasWeakLDP_of_forall_nhds`. -/
+/-- *The local upper bound of the large deviations of the largest particle* (Anderson, Guionnet and
+Zeitouni, Theorem 2.6.6, upper bound). Let $`\beta > 0`, and assume that the normalized ratio
+$`N^{-1} \log (Z'_n / Z_N)` of partition functions tends to $`\beta / 2` (their Lemma 2.6.7, which
+follows from the edge limit by
+{name}`TauCeti.Probability.tendsto_log_betaGasPartitionFunction_sq_div_two_div`), and that the laws
+of the largest of $`N = n + 1` particles are exponentially tight at speed $`N`. Here $`Z_N` is the
+partition function of the $`N`-particle Gaussian gas and $`Z'_n` that of the $`n`-particle gas with
+potential $`((n + 1) / n) s^2 / 2`. Then at every {lean}`x`, the infimum over the neighbourhoods
+$`U` of {lean}`x` of the upper rates $`\limsup N^{-1} \log P(\max_i x_i \in U)` is at most
+$`-J_{\beta}(x)`, where $`J_{\beta}` is {lean}`TauCeti.Probability.gaussianLargestEigenvalueRate β`.
+This is the upper-bound hypothesis hupper of {name}`TauCeti.Probability.hasWeakLDP_of_forall_nhds`.
+-/
 theorem iInf_limsup_log_map_iSup_betaGasMeasure_sq_div_two_le (hβ : 0 < β)
     (hZ : Tendsto (fun n : ℕ ↦
       log (betaGasPartitionFunction n β (fun s ↦ (n + 1) / n * (s ^ 2 / 2)) /
