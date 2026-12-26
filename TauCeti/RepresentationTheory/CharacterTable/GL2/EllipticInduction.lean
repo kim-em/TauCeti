@@ -21,82 +21,90 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 -- Non-public: `TauCeti.smul_quotientGroup_mk_eq_self_iff` is used only inside a proof.
 import TauCeti.GroupTheory.QuotientGroup.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The class function of `GL₂(𝔽_q)` induced from the non-split torus
+# The class function of $`\operatorname{GL}_2(\mathbb{F}_q)` induced from the non-split torus
 
-Let `E/F` be a quadratic extension of a finite field with `q` elements and let
-`T = TauCeti.GL2NonSplitTorus F E` be the resulting elliptic torus of `GL₂(F)`, a copy of `Eˣ`.
-This file computes the induced class function `Subgroup.indClassFun T f` on the four families of
-conjugacy classes of `GL₂(F)`: at a central scalar `a` it is `[GL₂(F) : T] = q (q - 1)` copies of
-`f(a)`, it vanishes on the split semisimple and the non-semisimple families, and at an elliptic
-element coming from `u : Eˣ` outside `F` it is `f(u) + f(u^q)`.
+Let $`E/F` be a quadratic extension of a finite field with $`q` elements and let $`T` =
+{name}`TauCeti.GL2NonSplitTorus` $`F` $`E` be the resulting elliptic torus of
+$`\operatorname{GL}_2(F)`, a copy of $`E^x`. This file computes the induced class function
+{name}`Subgroup.indClassFun` $`T` $`f` on the four families of conjugacy classes of
+$`\operatorname{GL}_2(F)`: at a central scalar $`a` it is
+$`[\operatorname{GL}_2(F) : T] = q (q - 1)` copies of $`f(a)`, it vanishes on the split semisimple
+and the non-semisimple families, and at an elliptic element coming from $`u : E^x` outside $`F` it
+is $`f(u) + f(u^q)`.
 
 It then specialises those four values to the inducing datum the character table needs. A character
-`θ` of `Eˣ` is a linear character of the torus, and the representation it induces,
-`TauCeti.GL2EllipticInduction`, has dimension `q (q - 1)` and the four character values
-`q (q - 1) θ(a)`, `0`, `0` and `θ(u) + θ(u^q)`. This is one of the two induced characters whose
-difference is the cuspidal (discrete series) character attached to a character of `Eˣ` in general
-position; the other is induced from the product of the centre with the unipotent radical. The
-difference has degree the difference of the two inducing indices,
-`[GL₂(F) : Z·U] - [GL₂(F) : Eˣ] = (q² - 1) - q (q - 1) = q - 1`.
+$`\theta` of $`E^x` is a linear character of the torus, and the representation it induces,
+{forward}`TauCeti.GL2EllipticInduction`, has dimension $`q(q - 1)` and the four character values
+$`q (q - 1) \theta(a)`, $`0`, $`0` and $`\theta(u) + \theta(u^q)`. This is one of the two induced
+characters whose difference is the cuspidal (discrete series) character attached to a character of
+$`E^x` in general position; the other is induced from the product of the centre with the unipotent
+radical. The difference has degree the difference of the two inducing indices,
+$`[\operatorname{GL}_2(F) : Z\cdot U] - [\operatorname{GL}_2(F) : E^x] = (q^2 - 1) - q (q - 1) = q - 1`.
 
 ## The geometry behind the four values
 
-Everything follows from which conjugates of an element land in `T`, and `T` is small: away from the
-scalars its elements have no eigenvalue in `F`
-(`TauCeti.GL2NonSplitTorus.det_sub_algebraMap_ne_zero`).
+Everything follows from which conjugates of an element land in $`T`, and $`T` is small: away from
+the scalars its elements have no eigenvalue in $`F`
+({name}`TauCeti.GL2NonSplitTorus.det_sub_algebraMap_ne_zero`).
 
-* A **scalar** matrix is central, so every conjugate of it lies in `T`, and the sum has one equal
-  summand for each of the `[GL₂(F) : T]` cosets.
-* A **split semisimple** or **non-semisimple** element is non-scalar with an eigenvalue in `F`, and
-  both properties are conjugation invariant, so no conjugate of it meets `T` at all.
-* An **elliptic** element `u : Eˣ` outside `F` meets `T` in exactly the two points `u` and `u^q`:
-  a conjugate of it inside `T` has the same trace and norm as `u`, and the only elements of `E`
-  with those invariants are the two roots `u, u^q` of `X² - Tr(u) X + N(u)`
-  (`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`). The centralizer of an elliptic
-  element being `T` itself, those two points contribute one coset each.
+* A *scalar* matrix is central, so every conjugate of it lies in $`T`, and the sum has one equal
+  summand for each of the $`[\operatorname{GL}_2(F) : T]` cosets.
+* A *split semisimple* or *non-semisimple* element is non-scalar with an eigenvalue in $`F`, and
+  both properties are conjugation invariant, so no conjugate of it meets $`T` at all.
+* An *elliptic* element $`u : E^x` outside $`F` meets $`T` in exactly the two points $`u` and
+  $`u^q`: a conjugate of it inside $`T` has the same trace and norm as $`u`, and the only elements
+  of $`E` with those invariants are the two roots $`u, u^q` of
+  $`X^2 - \operatorname{Tr}(u) X + N(u)`
+  ({name}`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`). The centralizer of an elliptic
+  element being $`T` itself, those two points contribute one coset each.
 
 ## Main definitions
 
-* `TauCeti.GL2NonSplitTorusRep`: the line of a character `θ` of `Eˣ`, as a representation of the
-  non-split torus.
-* `TauCeti.GL2EllipticInduction`: the representation it induces to `GL₂(F)`.
+* {forward}`TauCeti.GL2NonSplitTorusRep`: the line of a character $`\theta` of $`E^x`, as a
+  representation of the non-split torus.
+* {forward}`TauCeti.GL2EllipticInduction`: the representation it induces to
+  $`\operatorname{GL}_2(F)`.
 
 ## Main results
 
-* `TauCeti.GL2NonSplitTorus.indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero`: the induced class
-  function vanishes on a non-scalar element with an eigenvalue in `F`.
-* `TauCeti.GL2NonSplitTorus.indClassFun_scalar`,
-  `TauCeti.GL2NonSplitTorus.indClassFun_diagGL`,
-  `TauCeti.GL2NonSplitTorus.indClassFun_jordanGL` and
-  `TauCeti.GL2NonSplitTorus.indClassFun_gl2NonSplitTorusHom`: **the four values**, on the central,
-  split semisimple, non-semisimple and elliptic normal forms.
-* `TauCeti.GL2NonSplitTorusRep_def` and `TauCeti.GL2EllipticInduction_def`: the defining
-  equations of the two representations.
-* `TauCeti.finrank_GL2EllipticInduction`: the induced representation has dimension `q (q - 1)`.
-* `TauCeti.character_GL2EllipticInduction_scalar`,
-  `TauCeti.character_GL2EllipticInduction_diagGL`,
-  `TauCeti.character_GL2EllipticInduction_jordanGL` and
-  `TauCeti.character_GL2EllipticInduction_gl2NonSplitTorusHom`: its four character values.
+* {forward}`TauCeti.GL2NonSplitTorus.indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero`: the induced
+  class function vanishes on a non-scalar element with an eigenvalue in $`F`.
+* {forward}`TauCeti.GL2NonSplitTorus.indClassFun_scalar`,
+  {forward}`TauCeti.GL2NonSplitTorus.indClassFun_diagGL`,
+  {forward}`TauCeti.GL2NonSplitTorus.indClassFun_jordanGL` and
+  {forward}`TauCeti.GL2NonSplitTorus.indClassFun_gl2NonSplitTorusHom`: *the four values*, on the
+  central, split semisimple, non-semisimple and elliptic normal forms.
+* {forward}`TauCeti.GL2NonSplitTorusRep_def` and {forward}`TauCeti.GL2EllipticInduction_def`: the
+  defining equations of the two representations.
+* {forward}`TauCeti.finrank_GL2EllipticInduction`: the induced representation has dimension
+  $`q(q - 1)`.
+* {forward}`TauCeti.character_GL2EllipticInduction_scalar`,
+  {forward}`TauCeti.character_GL2EllipticInduction_diagGL`,
+  {forward}`TauCeti.character_GL2EllipticInduction_jordanGL` and
+  {forward}`TauCeti.character_GL2EllipticInduction_gl2NonSplitTorusHom`: its four character values.
 
 That the four normal forms exhaust the conjugacy classes is
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`; as in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/CharacterValues.lean`, the values below are
-stated at the normal forms themselves rather than assembled into a single case distinction. None
-of the four class-function values is a `simp` lemma: they evaluate `Subgroup.indClassFun` of an
-arbitrary
-function at a normal form, and the right-hand side, a value of that function, is no normal form for
-`simp` either. The four character values they specialise to are `simp` lemmas: there the left-hand
-side is the character of `TauCeti.GL2EllipticInduction` at a normal form and the right-hand side is
-the closed form it reduces to.
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`; as in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.CharacterValues`, the values below
+are stated at the normal forms themselves rather than assembled into a single case distinction. None
+of the four class-function values is a {tactic}`simp` lemma: they evaluate
+{name}`Subgroup.indClassFun` of an arbitrary function at a normal form, and the right-hand side, a
+value of that function, is no normal form for {tactic}`simp` either. The four character values they
+specialise to are {tactic}`simp` lemmas: there the left-hand side is the character of
+{forward}`TauCeti.GL2EllipticInduction` at a normal form and the right-hand side is the closed form
+it reduces to.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`*, Springer (2011), Chapter 6.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* I. Piatetski-Shapiro, *Complex Representations of `GL(2, K)` for Finite Fields `K`*,
-  Contemporary Mathematics 16, AMS (1983), §5.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_, Springer (2011), Chapter 6.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* I. Piatetski-Shapiro, _Complex Representations of $`\operatorname{GL}(2, K)` for Finite Fields
+  $`K`_, Contemporary Mathematics 16, AMS (1983), §5.
 -/
 
 public section
@@ -112,8 +120,9 @@ variable {F : Type*} [Field F] {E : Type*} [Field E] [Algebra F E]
 
 variable [Finite F]
 
-/-- **The induced class function vanishes on a non-scalar element with an eigenvalue in `F`**: no
-coset contributes, by `TauCeti.GL2NonSplitTorus.conj_notMem_of_det_sub_algebraMap_eq_zero`. -/
+/-- *The induced class function vanishes on a non-scalar element with an eigenvalue in {lean}`F`*:
+no coset contributes, by {name}`TauCeti.GL2NonSplitTorus.conj_notMem_of_det_sub_algebraMap_eq_zero`.
+-/
 theorem indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero (f : GL2NonSplitTorus F E → k)
     {g : GL (Fin 2) F}
     (hg : (g : Matrix (Fin 2) (Fin 2) F) ∉ Set.range (Matrix.scalar (Fin 2))) {a : F}
@@ -127,10 +136,10 @@ theorem indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero (f : GL2NonSplitTorus 
 
 /-! ### The four values -/
 
-/-- **The induced class function at a central element**: every conjugate of a scalar matrix is
-itself and lies in the torus, so each of the `[GL₂(F) : T]` cosets contributes the same value.
-Over a field with `q` elements the index is `q (q - 1)` by
-`TauCeti.GL2NonSplitTorus.index_eq`. -/
+/-- *The induced class function at a central element*: every conjugate of a scalar matrix is itself
+and lies in the torus, so each of the $`[\operatorname{GL}_2(F) : T]` cosets contributes the same
+value. Over a field with $`q` elements the index is $`q(q - 1)` by
+{name}`TauCeti.GL2NonSplitTorus.index_eq`. -/
 theorem indClassFun_scalar (f : GL2NonSplitTorus F E → k) (a : Fˣ) :
     Subgroup.indClassFun (GL2NonSplitTorus F E) f (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =
       (GL2NonSplitTorus F E).index •
@@ -146,8 +155,8 @@ theorem indClassFun_scalar (f : GL2NonSplitTorus F E → k) (a : Fˣ) :
     Finset.card_univ]
   exact Finset.sum_eq_card_nsmul fun t _ => by rw [hconj, dite_eq_left (scalar_mem a)]
 
-/-- **The induced class function vanishes on the split semisimple classes**: an invertible
-diagonal matrix with distinct entries is non-scalar and has its entries as eigenvalues in `F`. -/
+/-- *The induced class function vanishes on the split semisimple classes*: an invertible diagonal
+matrix with distinct entries is non-scalar and has its entries as eigenvalues in {lean}`F`. -/
 theorem indClassFun_diagGL (f : GL2NonSplitTorus F E → k) {t : Fin 2 → Fˣ} (ht : t 0 ≠ t 1) :
     Subgroup.indClassFun (GL2NonSplitTorus F E) f (GeneralLinearGroup.diagonal t) = 0 := by
   refine indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero f
@@ -160,8 +169,8 @@ theorem indClassFun_diagGL (f : GL2NonSplitTorus F E → k) {t : Fin 2 → Fˣ} 
       simp [Matrix.algebraMap_matrix_apply, GeneralLinearGroup.coe_diagonal_apply]
   rw [hsub, Matrix.det_fin_two_of, mul_zero, zero_mul, sub_zero]
 
-/-- **The induced class function vanishes on the non-semisimple classes**: a Jordan block with
-`b ≠ 0` is non-scalar and has its repeated diagonal entry as an eigenvalue in `F`. -/
+/-- *The induced class function vanishes on the non-semisimple classes*: a Jordan block with
+$`b \ne 0` is non-scalar and has its repeated diagonal entry as an eigenvalue in {lean}`F`. -/
 theorem indClassFun_jordanGL (f : GL2NonSplitTorus F E → k) (a : Fˣ) {b : F} (hb : b ≠ 0) :
     Subgroup.indClassFun (GL2NonSplitTorus F E) f (jordanGL a b) = 0 := by
   refine indClassFun_eq_zero_of_det_sub_algebraMap_eq_zero f
@@ -226,8 +235,8 @@ private theorem exists_frobenius_conjugator_normalizes
       _ = c * (y * GL2NonSplitTorusHom F E u) * c⁻¹ := by rw [hcomm]
       _ = c * y * c⁻¹ * (c * GL2NonSplitTorusHom F E u * c⁻¹) := by group
 
-/-- If conjugation by `x` carries an elliptic element into the torus, the coset of `x` is either
-the identity coset or that of a chosen Frobenius conjugator. -/
+/-- If conjugation by {lean}`x` carries an elliptic element into the torus, the coset of {lean}`x`
+is either the identity coset or that of a chosen Frobenius conjugator. -/
 private theorem quotient_eq_one_or_frobenius_conjugator_of_conj_mem
     (hu : (u : E) ∉ Set.range (algebraMap F E)) {d x : GL (Fin 2) F}
     (hdg : d⁻¹ * GL2NonSplitTorusHom F E u * d = GL2NonSplitTorusHom F E (u ^ Nat.card F))
@@ -267,15 +276,15 @@ private theorem quotient_eq_one_or_frobenius_conjugator_of_conj_mem
     have hrw : d⁻¹ * (d * x⁻¹) * d = x⁻¹ * d := by group
     rwa [hrw] at hconjmem
 
-/-- **The induced class function at an elliptic element.** For `u : Eˣ` outside `F` exactly two
-cosets contribute, the trivial one and the one that conjugates `u` to `u^q`, so the value is
-`f(u) + f(u^q)`.
+/-- *The induced class function at an elliptic element.* For $`u : E^x` outside {lean}`F` exactly
+two cosets contribute, the trivial one and the one that conjugates {lean}`u` to $`u^q`, so the value
+is $`f(u) + f(u^q)`.
 
-The two cosets are pinned by two facts: the elements of the torus conjugate to `u` are `u` and
-`u^q` (`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`), and the centralizer of an
-elliptic element is the whole torus
-(`TauCeti.GL2NonSplitTorus.centralizer_gl2NonSplitTorusHom`), so each of the two accounts for a
-single coset. -/
+The two cosets are pinned by two facts: the elements of the torus conjugate to {lean}`u` are
+{lean}`u` and $`u^q` ({name}`TauCeti.GL2NonSplitTorus.isConj_gl2NonSplitTorusHom_iff`), and the
+centralizer of an elliptic element is the whole torus
+({name}`TauCeti.GL2NonSplitTorus.centralizer_gl2NonSplitTorusHom`), so each of the two accounts for
+a single coset. -/
 theorem indClassFun_gl2NonSplitTorusHom (f : GL2NonSplitTorus F E → k)
     (hu : (u : E) ∉ Set.range (algebraMap F E)) :
     Subgroup.indClassFun (GL2NonSplitTorus F E) f (GL2NonSplitTorusHom F E u) =
@@ -327,13 +336,13 @@ section Representation
 variable (F : Type*) [Field F] (E : Type*) [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E]
 
-/-- **The line of a character of `Eˣ`, as a representation of the non-split torus**: transport
-`θ` along `TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
+/-- *The line of a character of $`E^x`, as a representation of the non-split torus*: transport
+{lean}`θ` along {name}`TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
 noncomputable def GL2NonSplitTorusRep (θ : Eˣ →* ℂˣ) : FDRep ℂ (GL2NonSplitTorus F E) :=
   FDRep.ofLinearCharacter (θ.comp GL2NonSplitTorus.unitsEquiv.symm.toMonoidHom)
 
-/-- The defining equation of the torus line: it is the line of the linear character `θ` read
-through `TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
+/-- The defining equation of the torus line: it is the line of the linear character {lean}`θ` read
+through {name}`TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
 theorem GL2NonSplitTorusRep_def (θ : Eˣ →* ℂˣ) :
     GL2NonSplitTorusRep F E θ =
       FDRep.ofLinearCharacter (θ.comp GL2NonSplitTorus.unitsEquiv.symm.toMonoidHom) :=
@@ -345,8 +354,8 @@ theorem finrank_GL2NonSplitTorusRep (θ : Eˣ →* ℂˣ) :
     Module.finrank ℂ (GL2NonSplitTorusRep F E θ) = 1 := by
   rw [GL2NonSplitTorusRep, FDRep.finrank_ofLinearCharacter]
 
-/-- The character of the torus line is `θ`, read through
-`TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
+/-- The character of the torus line is {lean}`θ`, read through
+{name}`TauCeti.GL2NonSplitTorus.unitsEquiv`. -/
 @[simp]
 theorem character_GL2NonSplitTorusRep (θ : Eˣ →* ℂˣ) (g : GL2NonSplitTorus F E) :
     (GL2NonSplitTorusRep F E θ).character g =
@@ -355,26 +364,26 @@ theorem character_GL2NonSplitTorusRep (θ : Eˣ →* ℂˣ) (g : GL2NonSplitToru
 
 variable [Finite F]
 
-/-- **The elliptic induction** `Ind_{Eˣ}^{GL₂(F)} θ`, the representation induced from the
-non-split torus by a character `θ` of `Eˣ`. -/
+/-- *The elliptic induction* $`\operatorname{Ind}_{E^x}^{\operatorname{GL}_2(F)} \theta`, the
+representation induced from the non-split torus by a character {lean}`θ` of $`E^x`. -/
 noncomputable def GL2EllipticInduction (θ : Eˣ →* ℂˣ) : FDRep ℂ (GL (Fin 2) F) :=
   indFDRep (GL2NonSplitTorusRep F E θ)
 
 /-- The defining equation of the elliptic induction: it is induced from the non-split torus by
-the torus line of `θ`. -/
+the torus line of {lean}`θ`. -/
 theorem GL2EllipticInduction_def (θ : Eˣ →* ℂˣ) :
     GL2EllipticInduction F E θ = indFDRep (GL2NonSplitTorusRep F E θ) :=
   (rfl)
 
-/-- The elliptic induction has dimension `q (q - 1)`, the index of the torus. -/
+/-- The elliptic induction has dimension $`q(q - 1)`, the index of the torus. -/
 @[simp]
 theorem finrank_GL2EllipticInduction (θ : Eˣ →* ℂˣ) :
     Module.finrank ℂ (GL2EllipticInduction F E θ) = Nat.card F * (Nat.card F - 1) := by
   rw [GL2EllipticInduction, GL2NonSplitTorusRep, finrank_indFDRep_ofLinearCharacter,
     GL2NonSplitTorus.index_eq]
 
-/-- **The elliptic induced character at a scalar matrix** is `q (q - 1) θ(a)`: every coset
-contributes the value of `θ` at the unchanged scalar, which comes from `a : Fˣ`. -/
+/-- *The elliptic induced character at a scalar matrix* is $`q (q - 1) \theta(a)`: every coset
+contributes the value of {lean}`θ` at the unchanged scalar, which comes from $`a : F^x`. -/
 @[simp]
 theorem character_GL2EllipticInduction_scalar (θ : Eˣ →* ℂˣ) (a : Fˣ) :
     (GL2EllipticInduction F E θ).character (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =
@@ -386,21 +395,21 @@ theorem character_GL2EllipticInduction_scalar (θ : Eˣ →* ℂˣ) (a : Fˣ) :
     Nat.cast_sub Nat.card_pos]
   ring
 
-/-- **The elliptic induced character vanishes on split regular semisimple elements.** -/
+/-- *The elliptic induced character vanishes on split regular semisimple elements.* -/
 @[simp]
 theorem character_GL2EllipticInduction_diagGL (θ : Eˣ →* ℂˣ) {t : Fin 2 → Fˣ} (ht : t 0 ≠ t 1) :
     (GL2EllipticInduction F E θ).character (GeneralLinearGroup.diagonal t) = 0 := by
   rw [GL2EllipticInduction_def, ← Subgroup.indClassFun_ofFDRep_character]
   exact GL2NonSplitTorus.indClassFun_diagGL _ ht
 
-/-- **The elliptic induced character vanishes on the non-semisimple classes.** -/
+/-- *The elliptic induced character vanishes on the non-semisimple classes.* -/
 @[simp]
 theorem character_GL2EllipticInduction_jordanGL (θ : Eˣ →* ℂˣ) (a : Fˣ) {b : F} (hb : b ≠ 0) :
     (GL2EllipticInduction F E θ).character (jordanGL a b) = 0 := by
   rw [GL2EllipticInduction_def, ← Subgroup.indClassFun_ofFDRep_character]
   exact GL2NonSplitTorus.indClassFun_jordanGL _ a hb
 
-/-- **The elliptic induced character at an elliptic element** is `θ(u) + θ(u^q)`: the two
+/-- *The elliptic induced character at an elliptic element* is $`\theta(u) + \theta(u^q)`: the two
 contributing cosets carry the two torus elements conjugate to it. -/
 @[simp]
 theorem character_GL2EllipticInduction_gl2NonSplitTorusHom (θ : Eˣ →* ℂˣ) {u : Eˣ}

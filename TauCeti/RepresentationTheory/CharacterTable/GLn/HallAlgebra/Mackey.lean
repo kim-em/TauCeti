@@ -14,58 +14,65 @@ import Mathlib.LinearAlgebra.Basis.VectorSpace
 import Mathlib.LinearAlgebra.Quotient.Card
 import TauCeti.GroupTheory.Coset.Fiber
 import TauCeti.LinearAlgebra.Quotient.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Block averages in the Hall algebra and Mackey's formula
 
-For a class function `A` on all square matrices over a finite field `k` and two classes `a` on
-`V_a`, `b` on `V_b`, the *block average* `δA(a, b)` is the mean, over the maps
-`x : V_b → V_a`, of `A` at the class of the block upper triangular endomorphism
-`(v, w) ↦ (a v + x w, b w)` of `V_a × V_b`. *Mackey's formula* says that `δ` turns the induction
-product into the induction product in the second variable:
-`δ(A ∗ A′)(a, b) = Σ_W (δA(a|_W, ·) ∗ δA′(a|_{V/W}, ·))(b)`, the sum over the `a`-invariant
-subspaces `W` of `V_a`.
+For a class function $`A` on all square matrices over a finite field $`k` and two classes $`a` on
+$`V_a`, $`b` on $`V_b`, the _block average_ $`\delta A(a, b)` is the mean, over the maps
+$`x : V_b \to V_a`, of $`A` at the class of the block upper triangular endomorphism
+$`(v, w) \mapsto (a v + x w, b w)` of $`V_a \times V_b`. _Mackey's formula_ says that $`\delta`
+turns the induction product into the induction product in the second variable:
+$`\delta(A * A')(a, b) = \sum_W (\delta A(a|_W, \cdot) * \delta A'(a|_{V/W}, \cdot))(b)`, the sum
+over the $`a`-invariant subspaces $`W` of $`V_a`.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.blockAverage A a`: the function `δA(a, ·)`.
-* `TauCeti.HallAlgebra.IsCuspidal A`: `δA(a, b) = 0` whenever `a` and `b` both have positive size.
-* `TauCeti.HallAlgebra.cuspidalSubmodule`, `TauCeti.HallAlgebra.isCuspidal_zero`,
-  `TauCeti.HallAlgebra.IsCuspidal.add`, `TauCeti.HallAlgebra.IsCuspidal.smul`,
-  `TauCeti.HallAlgebra.IsCuspidal.neg`, `TauCeti.HallAlgebra.IsCuspidal.sub`: the `ℂ`-submodule
-  of cuspidal elements and its linear closure properties.
+* {forward}`TauCeti.HallAlgebra.blockAverage` $`A` $`a`: the function $`\delta A(a, \cdot)`.
+* {forward}`TauCeti.HallAlgebra.IsCuspidal` $`A`: $`\delta A(a, b) = 0` whenever $`a` and $`b` both
+  have positive size.
+* {forward}`TauCeti.HallAlgebra.cuspidalSubmodule`, {forward}`TauCeti.HallAlgebra.isCuspidal_zero`,
+  {forward}`TauCeti.HallAlgebra.IsCuspidal.add`, {forward}`TauCeti.HallAlgebra.IsCuspidal.smul`,
+  {forward}`TauCeti.HallAlgebra.IsCuspidal.neg`, {forward}`TauCeti.HallAlgebra.IsCuspidal.sub`: the
+  $`\mathbb{C}`-submodule of cuspidal elements and its linear closure properties.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.blockAverage_ofEnd`: the block average at the classes of any `a`, `b` is
-  the mean over all maps `x : W →ₗ[k] V`, whatever the representatives.
-* `TauCeti.HallAlgebra.blockAverage_mul`: Mackey's formula. The invariant subspaces `U` of the
-  block map of `x` are parametrised by a pair `(A, B)` of invariant subspaces of `a` and `b`, the
-  class of a shear `(v, w) ↦ (v + s w, w)` modulo the maps taking `B` into `A`, and a map `y`
-  taking `B` into `A`, with `x = a s - s b + y`; then `U` is the preimage of `A × B` under the
-  shear, and the mean over `y` and `s` of the term of `U` is the mean over the maps `B → A` and
-  `V_b ⧸ B → V_a ⧸ A` that `y` induces.
-* `TauCeti.HallAlgebra.blockAverage_of_dim_eq_zero_left`,
-  `TauCeti.HallAlgebra.blockAverage_of_dim_eq_zero_right`: with a block of size `0` the block
-  average is the value at the other block; `TauCeti.HallAlgebra.blockAverage_eq_self_of_dim_eq_zero`
-  is the first as an equation of functions.
-* `TauCeti.HallAlgebra.blockAverage_constOne`, `TauCeti.HallAlgebra.blockAverage_one`: the
-  block averages of `𝟙` and of the unit.
+* {forward}`TauCeti.HallAlgebra.blockAverage_ofEnd`: the block average at the classes of any $`a`,
+  $`b` is the mean over all maps $`x : W \to V` that are $`k`-linear, whatever the representatives.
+* {forward}`TauCeti.HallAlgebra.blockAverage_mul`: Mackey's formula. The invariant subspaces $`U` of
+  the block map of $`x` are parametrised by a pair $`(A, B)` of invariant subspaces of $`a` and
+  $`b`, the class of a shear $`(v, w) \mapsto (v + s w, w)` modulo the maps taking $`B` into $`A`,
+  and a map $`y` taking $`B` into $`A`, with $`x = a s - s b + y`; then $`U` is the preimage of
+  $`A \times B` under the shear, and the mean over $`y` and $`s` of the term of $`U` is the mean
+  over the maps $`B \to A` and $`V_b / B \to V_a / A` that $`y` induces.
+* {forward}`TauCeti.HallAlgebra.blockAverage_of_dim_eq_zero_left`,
+  {forward}`TauCeti.HallAlgebra.blockAverage_of_dim_eq_zero_right`: with a block of size $`0` the
+  block average is the value at the other block;
+  {forward}`TauCeti.HallAlgebra.blockAverage_eq_self_of_dim_eq_zero` is the first as an equation of
+  functions.
+* {forward}`TauCeti.HallAlgebra.blockAverage_constOne`,
+  {forward}`TauCeti.HallAlgebra.blockAverage_one`: the block averages of $`𝟙` and of the unit.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* A. V. Zelevinsky, *Representations of finite classical groups: a Hopf algebra approach*,
+* A. V. Zelevinsky, _Representations of finite classical groups: a Hopf algebra approach_,
   Lecture Notes in Math. 869 (1981).
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall.blockAverage`, `New.Hall.IsCuspidal`, `New.Hall.blockAverage_simClassOf`,
-  `New.Hall.blockAverage_mul` and `New.Hall.blockAverage_of_dim_eq_zero`, here with the
-  invariant block first. The block maps `Module.End.blockTriangular` (`New.blockTriangularEnd`)
-  and the shears `LinearMap.shear` are in `TauCeti.LinearAlgebra.Prod`, and the lifting
-  lemma `Submodule.exists_restrict_eq_and_mapQ_eq` (`New.Hall.exists_restrict_eq_and_mapQ_eq`) is
-  in `TauCeti.LinearAlgebra.Quotient.Lift`.
+* Adapted from
+  [src/Lib/LocalGL/Green/HallAlgebra.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/HallAlgebra.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
+  New.Hall.blockAverage, New.Hall.IsCuspidal, the source's lemma on block averages at the classes of
+  representatives, the source's Mackey formula and the source's lemma on a block of dimension zero,
+  here with the invariant block first. The block maps {name}`Module.End.blockTriangular`
+  (New.blockTriangularEnd) and the shears {name}`LinearMap.shear` are in
+  {module -checked}`TauCeti.LinearAlgebra.Prod`, and the lifting lemma
+  {name}`Submodule.exists_restrict_eq_and_mapQ_eq` (the source's lemma of the same name in
+  New.Hall) is in {module}`TauCeti.LinearAlgebra.Quotient.Lift`.
 -/
 
 public section
@@ -82,15 +89,15 @@ namespace HallAlgebra
 
 variable {k : Type*} [Field k] [Fintype k]
 
-/-- The *block average* `δA(a, ·)`: at a class `b`, the mean over the matrices `X` of `A` at the
-class of the block upper triangular endomorphism with diagonal blocks the chosen representatives
-of `a` and `b` and upper right block `X`. By `blockAverage_ofEnd` any representatives give the
-same mean. -/
+/-- The _block average_ $`\delta A(a, \cdot)`: at a class $`b`, the mean over the matrices $`X` of
+$`A` at the class of the block upper triangular endomorphism with diagonal blocks the chosen
+representatives of {lean}`a` and $`b` and upper right block $`X`. By {forward}`blockAverage_ofEnd`
+any representatives give the same mean. -/
 noncomputable def blockAverage (F : HallAlgebra k) (a : SimilarityClass k) : HallAlgebra k :=
   fun b ↦ 𝔼 X : Matrix (Fin a.dim) (Fin b.dim) k,
     F (ofEnd (blockTriangular a.rep b.rep (Matrix.toLin' X)))
 
-/-- A class function is *cuspidal* if its block averages vanish whenever both blocks have
+/-- A class function is _cuspidal_ if its block averages vanish whenever both blocks have
 positive size. -/
 def IsCuspidal (F : HallAlgebra k) : Prop :=
   ∀ a b : SimilarityClass k, a.dim ≠ 0 → b.dim ≠ 0 → blockAverage F a b = 0
@@ -106,7 +113,7 @@ theorem IsCuspidal.blockAverage_eq_zero {F : HallAlgebra k} (hF : F.IsCuspidal)
     {a b : SimilarityClass k} (ha : a.dim ≠ 0) (hb : b.dim ≠ 0) : blockAverage F a b = 0 :=
   hF a b ha hb
 
-/-- The block average of `0` is `0`. -/
+/-- The block average of $`0` is $`0`. -/
 @[simp]
 theorem blockAverage_zero (a : SimilarityClass k) : blockAverage (0 : HallAlgebra k) a = 0 :=
   ext fun _ ↦ by simp [blockAverage]
@@ -126,7 +133,7 @@ theorem blockAverage_smul (c : ℂ) (F : HallAlgebra k) (a : SimilarityClass k) 
 /-! ### Linear structure of cuspidal elements -/
 
 
-/-- `0` is cuspidal. -/
+/-- $`0` is cuspidal. -/
 @[simp]
 theorem isCuspidal_zero : (0 : HallAlgebra k).IsCuspidal :=
   isCuspidal_iff.mpr fun a b _ _ ↦ by simp [blockAverage_zero]
@@ -153,14 +160,14 @@ theorem IsCuspidal.sub {F H : HallAlgebra k} (hF : F.IsCuspidal) (hH : H.IsCuspi
     (F - H).IsCuspidal := by
   simpa only [sub_eq_add_neg] using hF.add hH.neg
 
-/-- The `ℂ`-submodule of cuspidal elements in `HallAlgebra k`. -/
+/-- The $`\mathbb{C}`-submodule of cuspidal elements in {lean}`HallAlgebra k`. -/
 def cuspidalSubmodule : Submodule ℂ (HallAlgebra k) where
   carrier := {F | F.IsCuspidal}
   zero_mem' := isCuspidal_zero
   add_mem' hF hH := hF.add hH
   smul_mem' c _ hF := hF.smul c
 
-/-- Membership in `cuspidalSubmodule` is `IsCuspidal`. -/
+/-- Membership in {name}`cuspidalSubmodule` is {name}`IsCuspidal`. -/
 @[simp]
 theorem mem_cuspidalSubmodule {F : HallAlgebra k} :
     F ∈ (cuspidalSubmodule : Submodule ℂ (HallAlgebra k)) ↔ F.IsCuspidal :=
@@ -169,8 +176,8 @@ theorem mem_cuspidalSubmodule {F : HallAlgebra k} :
 variable {V W : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
   [AddCommGroup W] [Module k W] [Module.Finite k W]
 
-/-- The block average at the classes of `a` and `b` is the mean of `A` over the block maps
-`blockTriangular a b x` for all `x : W →ₗ[k] V`. -/
+/-- The block average at the classes of {lean}`a` and {lean}`b` is the mean of $`A` over the block
+maps $`\operatorname{blockTriangular}(a, b, x)` for all $`x : W \to V` that are $`k`-linear. -/
 theorem blockAverage_ofEnd (F : HallAlgebra k) (a : Module.End k V) (b : Module.End k W)
     [Fintype (W →ₗ[k] V)] :
     blockAverage F (ofEnd a) (ofEnd b) =
@@ -185,7 +192,7 @@ theorem blockAverage_ofEnd (F : HallAlgebra k) (a : Module.End k V) (b : Module.
     congrArg F (ofEnd_eq_of_apply_eq (e.prodCongr f) fun p ↦ ?_)
   simp [E, he, hf, LinearEquiv.arrowCongr_apply]
 
-/-- With a first block of size `0`, the block average is the value at the second block. -/
+/-- With a first block of size $`0`, the block average is the value at the second block. -/
 theorem blockAverage_of_dim_eq_zero_left (F : HallAlgebra k) {o : SimilarityClass k}
     (h : o.dim = 0) (a : SimilarityClass k) : blockAverage F o a = F a := by
   have : IsEmpty (Fin o.dim) := by rw [h]; infer_instance
@@ -197,12 +204,12 @@ theorem blockAverage_of_dim_eq_zero_left (F : HallAlgebra k) {o : SimilarityClas
       simp [Subsingleton.elim (o.rep p.1 + _) 0]
   simp [blockAverage, h_class]
 
-/-- With a first block of size `0`, the block average is the function itself. -/
+/-- With a first block of size $`0`, the block average is the function itself. -/
 theorem blockAverage_eq_self_of_dim_eq_zero (F : HallAlgebra k) {o : SimilarityClass k}
     (h : o.dim = 0) : blockAverage F o = F :=
   ext fun a ↦ blockAverage_of_dim_eq_zero_left F h a
 
-/-- With a second block of size `0`, the block average is the value at the first block. -/
+/-- With a second block of size $`0`, the block average is the value at the first block. -/
 theorem blockAverage_of_dim_eq_zero_right (F : HallAlgebra k) {o : SimilarityClass k}
     (h : o.dim = 0) (a : SimilarityClass k) : blockAverage F a o = F a := by
   have : IsEmpty (Fin o.dim) := by rw [h]; infer_instance
@@ -213,7 +220,7 @@ theorem blockAverage_of_dim_eq_zero_right (F : HallAlgebra k) {o : SimilarityCla
       simp [Subsingleton.elim p.2 0]
   simp [blockAverage, h_class]
 
-/-- The block average of `𝟙` is `𝟙`. -/
+/-- The block average of $`𝟙` is $`𝟙`. -/
 @[simp]
 theorem blockAverage_constOne (c : SimilarityClass k) :
     blockAverage (constOne : HallAlgebra k) c = constOne := by
@@ -223,8 +230,8 @@ theorem blockAverage_constOne (c : SimilarityClass k) :
   rw [← ofEnd_rep c, ← ofEnd_rep c', blockAverage_ofEnd]
   simp
 
-/-- The block average of `F|_n` at `(a, b)` equals the block average of `F` when `a.dim + b.dim = n`
-and vanishes otherwise. -/
+/-- The block average of $`F|_n` at $`(a, b)` equals the block average of {lean}`F` when
+{lean}`a.dim + b.dim = n` and vanishes otherwise. -/
 @[simp]
 theorem blockAverage_rankPart (n : ℕ) (F : HallAlgebra k) (a b : SimilarityClass k) :
     blockAverage (rankPart n F) a b = if a.dim + b.dim = n then blockAverage F a b else 0 := by
@@ -246,8 +253,8 @@ theorem IsCuspidal.rankPart {F : HallAlgebra k} (hF : F.IsCuspidal) (n : ℕ) :
   intro a b ha hb
   rw [blockAverage_rankPart, hF.blockAverage_eq_zero ha hb, ite_self]
 
-/-- Every Hall algebra function supported in rank `1` is cuspidal, since `a.dim + b.dim = 1`
-cannot hold with both `a.dim ≠ 0` and `b.dim ≠ 0`. -/
+/-- Every Hall algebra function supported in rank $`1` is cuspidal, since {lean}`a.dim + b.dim = 1`
+cannot hold with both {lean}`a.dim ≠ 0` and {lean}`b.dim ≠ 0`. -/
 theorem isCuspidal_rankPart_one (F : HallAlgebra k) : (rankPart 1 F).IsCuspidal := by
   refine isCuspidal_iff.mpr fun a b ha hb ↦ ?_
   rw [blockAverage_rankPart]
@@ -274,13 +281,14 @@ private local instance finite_quotient {M : Type*} [AddCommGroup M] [Module k M]
 
 attribute [local instance low] Fintype.ofFinite
 
-/-- The maps `W → V` that take `B` into `A`, for a pair `P = (A, B)` of invariant subspaces. -/
+/-- The maps $`W \to V` that take $`B` into $`A`, for a pair $`P = (A, B)` of invariant subspaces.
+-/
 private abbrev compat (P : a.invtSubmodule × b.invtSubmodule) : Submodule k (W →ₗ[k] V) :=
   P.2.val.compatibleMaps P.1.val
 
-/-- The parametrisation of the pairs `(x, U)`, `U` invariant under the block map of `x`: a pair
-`P = (A, B)`, a map `y` taking `B` into `A` and a class `s` of shears give
-`x = a s - s b + y` and the preimage of `A × B` under the shear by `s`. -/
+/-- The parametrisation of the pairs $`(x, U)`, $`U` invariant under the block map of $`x`: a pair
+$`P = (A, B)`, a map $`y` taking $`B` into $`A` and a class $`s` of shears give
+$`x = a s - s b + y` and the preimage of $`A \times B` under the shear by $`s`. -/
 private noncomputable def mackeyParam :
     (Σ P : a.invtSubmodule × b.invtSubmodule, compat a b P × ((W →ₗ[k] V) ⧸ compat a b P)) →
       Σ x : W →ₗ[k] V, (blockTriangular a b x).invtSubmodule
@@ -368,7 +376,7 @@ private theorem mackeyParam_surjective : Function.Surjective (mackeyParam a b) :
   refine ⟨⟨(A, B), ⟨_, hy⟩, s⟩, Sigma.subtype_ext (add_sub_cancel _ _) ?_⟩
   exact SetLike.ext fun ⟨v, w⟩ ↦ (mem_mackeyParam a b (A, B) _ s v w).trans (mem_U v w)
 
-/-- The maps `B → A` and `W ⧸ B → V ⧸ A` induced by a map `y` taking `B` into `A`. -/
+/-- The maps $`B \to A` and $`W / B \to V / A` induced by a map $`y` taking $`B` into $`A`. -/
 private def induced (P : a.invtSubmodule × b.invtSubmodule) :
     compat a b P × ((W →ₗ[k] V) ⧸ compat a b P) →+
       (P.2.val →ₗ[k] P.1.val) × (W ⧸ P.2.val →ₗ[k] V ⧸ P.1.val) :=
@@ -383,16 +391,16 @@ private theorem induced_surjective (P : a.invtSubmodule × b.invtSubmodule) :
   obtain ⟨y, hy, hα, hβ⟩ := Submodule.exists_restrict_eq_and_mapQ_eq α β
   exact ⟨(⟨y, hy⟩, 0), Prod.ext hα hβ⟩
 
-/-- The term of the pair `(x, U)` in the expansion of the left side of Mackey's formula. -/
+/-- The term of the pair $`(x, U)` in the expansion of the left side of Mackey's formula. -/
 private noncomputable def mackeyTerm (F H : HallAlgebra k)
     (j : Σ x : W →ₗ[k] V, (blockTriangular a b x).invtSubmodule) : ℂ :=
   F (ofEnd ((blockTriangular a b j.1).invtRestrict j.2.prop)) *
     H (ofEnd ((blockTriangular a b j.1).invtQuot j.2.prop))
 
 omit [Fintype k] in
-/-- On the pair `(x, U)` given by `P = (A, B)`, `y` and `s`, the block map of `x` on `U` and on
-the quotient by `U` has the class of the block map on `A × B`, and on `(V ⧸ A) × (W ⧸ B)`, of
-the maps induced by `y`. -/
+/-- On the pair $`(x, U)` given by $`P = (A, B)`, $`y` and $`s`, the block map of $`x` on $`U` and
+on the quotient by $`U` has the class of the block map on $`A \times B`, and on
+$`(V / A) \times (W / B)`, of the maps induced by $`y`. -/
 private theorem mackeyTerm_mackeyParam (F H : HallAlgebra k) (P : a.invtSubmodule × b.invtSubmodule)
     (z : compat a b P × ((W →ₗ[k] V) ⧸ compat a b P)) :
     mackeyTerm a b F H (mackeyParam a b ⟨P, z⟩) =
@@ -426,8 +434,8 @@ private theorem mackeyTerm_mackeyParam (F H : HallAlgebra k) (P : a.invtSubmodul
     (Prod.map_surjective.2 ⟨P.1.val.mkQ_surjective, P.2.val.mkQ_surjective⟩)
     (by simp [LinearMap.ker_prodMap])]
 
-/-- The left side of Mackey's formula as a sum over the pairs `P = (A, B)` of means over the
-maps `y` and the shears `s`. -/
+/-- The left side of Mackey's formula as a sum over the pairs $`P = (A, B)` of means over the
+maps $`y` and the shears $`s`. -/
 private theorem blockAverage_mul_eq_sum (F H : HallAlgebra k) :
     blockAverage (F * H) (ofEnd a) (ofEnd b) =
       ∑ P : a.invtSubmodule × b.invtSubmodule,
@@ -450,8 +458,8 @@ private theorem blockAverage_mul_eq_sum (F H : HallAlgebra k) :
   -- `Fintype` instance chosen for the product of the two index types.
   rfl
 
-/-- The right side of Mackey's formula as a sum over the pairs `P = (A, B)` of means over the
-maps `B → A` and `W ⧸ B → V ⧸ A`. -/
+/-- The right side of Mackey's formula as a sum over the pairs $`P = (A, B)` of means over the
+maps $`B \to A` and $`W / B \to V / A`. -/
 private theorem sum_blockAverage_mul_blockAverage_eq (F H : HallAlgebra k) :
     ∑ A : a.invtSubmodule,
         (blockAverage F (ofEnd (a.invtRestrict A.prop)) *
@@ -467,9 +475,9 @@ private theorem sum_blockAverage_mul_blockAverage_eq (F H : HallAlgebra k) :
   rw [blockAverage_ofEnd, blockAverage_ofEnd, Finset.expect_mul_expect,
     ← Finset.univ_product_univ, Finset.expect_product]
 
-/-- **Mackey's formula** for block averages: `δ(A ∗ A′)(a, b)` is the sum, over the
-`a`-invariant subspaces `W`, of the induction product of `δA(a|_W, ·)` and `δA′(a|_{V/W}, ·)` at
-`b`. -/
+/-- *Mackey's formula* for block averages: $`\delta(A * A')(a, b)` is the sum, over the
+{lean}`a`-invariant subspaces {lean}`W`, of the induction product of $`\delta A(a|_W, \cdot)` and
+$`\delta A'(a|_{V/W}, \cdot)` at {lean}`b`. -/
 theorem blockAverage_mul (F H : HallAlgebra k) :
     blockAverage (F * H) (ofEnd a) (ofEnd b) =
       ∑ᶠ A : a.invtSubmodule,

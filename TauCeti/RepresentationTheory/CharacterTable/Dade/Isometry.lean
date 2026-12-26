@@ -8,71 +8,81 @@ module
 public import Mathlib.Analysis.RCLike.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Dade.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dade map and its isometry
 
-Let `(L, A, H)` be Dade data in a group `G` (`TauCeti.DadeDatum`). The **Dade map**
-`τ : CF(L, A) → CF(G)` sends a class function `f` of `L` vanishing off `A` to the class function of
-`G` taking the value `f a` at every conjugate of `a * u`, for `a ∈ A` and `u ∈ H a`, and vanishing
-off the Dade support. The base point `a` of such a product is determined up to `L`-conjugacy
-(Peterfalvi (2.4)(b), `TauCeti.DadeDatum.conj_mul_eq_mul_iff` and the fusion clause), so the value
-is well defined. For a finite group, `τ` preserves the normalized Hermitian pairing
-`⟨φ, ψ⟩ = |G|⁻¹ ∑ φ(g) ψ(g)*`. This is the Dade isometry of the character theory of the odd order
-theorem, which is used to move virtual characters of a local subgroup `L` to virtual characters
-of `G` without changing their norms.
+Let $`(L, A, H)` be Dade data in a group $`G` ({name}`TauCeti.DadeDatum`). The *Dade map*
+$`\tau : \operatorname{CF}(L, A) \to \operatorname{CF}(G)` sends a class function $`f` of $`L`
+vanishing off $`A` to the class function of $`G` taking the value $`f(a)` at every conjugate of
+$`a \cdot u`, for $`a \in A` and $`u \in H a`, and vanishing off the Dade support. The base point
+$`a` of such a product is determined up to $`L`-conjugacy (Peterfalvi (2.4)(b),
+{name}`TauCeti.DadeDatum.conj_mul_eq_mul_iff` and the fusion clause), so the value is well defined.
+For a finite group, $`\tau` preserves the normalized Hermitian pairing
+$`\langle \varphi, \psi \rangle = |G|^{-1} \sum \varphi(g) \psi(g)^*`. This is the Dade isometry of
+the character theory of the odd order theorem, which is used to move virtual characters of a local
+subgroup $`L` to virtual characters of $`G` without changing their norms.
 
-The isometry rests on a count. An element of `G` conjugates `b * v` (with `b ∈ A`, `v ∈ H b`)
-into the union of the cosets `a • H a` exactly when it conjugates `b` into `A`, and these elements
-make up `L * C_G(b)`, a set of `|L| * |H b|` elements because `|C_G(b)| = |H b| * |C_L(b)|`.
-Weighting each point of the Dade support by the inverse of this count and exchanging the sums
-turns a sum over `G` into `|G|` times a sum over the cosets, where the `|H b|` equal terms of the
-coset `b • H b` cancel the weight. So a class function of `G` vanishing off the Dade support and
-constant on each coset `a • H a` has total `|G| / |L|` times its total over `A`.
-Applied to `g ↦ (τ f)(g) ψ(g)*`, this gives Dade reciprocity and the isometry.
+The isometry rests on a count. An element of $`G` conjugates $`b \cdot v` (with $`b \in A`,
+$`v \in H b`) into the union of the cosets $`a \cdot H a` exactly when it conjugates $`b` into $`A`,
+and these elements make up $`L \cdot C_G(b)`, a set of $`|L| \cdot |H b|` elements because
+$`|C_G(b)| = |H b| \cdot |C_L(b)|`. Weighting each point of the Dade support by the inverse of this
+count and exchanging the sums turns a sum over $`G` into $`|G|` times a sum over the cosets, where
+the $`|H b|` equal terms of the coset $`b \cdot H b` cancel the weight. So a class function of $`G`
+vanishing off the Dade support and constant on each coset $`a \cdot H a` has total $`|G| / |L|`
+times its total over $`A`. Applied to $`g \mapsto (\tau f)(g) \psi(g)^*`, this gives Dade
+reciprocity and the isometry.
 
 ## Main definitions
 
-* `TauCeti.dadeMap k L A H`: the Dade map `CF(L, A) → CF(G)`, a `k`-linear map defined for any
-  `L`, `A` and `H`; it has the properties below under Dade data.
-* `TauCeti.IsDadeExtension L A H T`: `T` is the Dade isometry of the data, that is, a linear map
-  `CF(L, A) → CF(G)` preserving the Hermitian pairing, taking the value `f a` at each `a * u`, and
-  carrying virtual characters to virtual characters (Peterfalvi (2.5), (2.6)).
+* {forward}`TauCeti.dadeMap` applied to $`k`, $`L`, $`A` and $`H`: the Dade map
+  $`\operatorname{CF}(L, A) \to \operatorname{CF}(G)`, a $`k`-linear map defined for any $`L`, $`A`
+  and $`H`; it has the properties below under Dade data.
+* {forward}`TauCeti.IsDadeExtension` applied to $`L`, $`A`, $`H` and $`T`: $`T` is the Dade isometry
+  of the data, that is, a linear map $`\operatorname{CF}(L, A) \to \operatorname{CF}(G)` preserving
+  the Hermitian pairing, taking the value $`f(a)` at each $`a \cdot u`, and carrying virtual
+  characters to virtual characters (Peterfalvi (2.5), (2.6)).
 
 ## Main results
 
-* `TauCeti.DadeDatum.dadeMap_apply_of_isConj`, `TauCeti.dadeMap_apply_of_notMem`: the values of
-  the Dade map on and off the Dade support.
-* `TauCeti.DadeDatum.sum_dadeMap_mul_star`: Dade reciprocity `⟨τ f, φ⟩_G = ⟨f, φ|_L⟩_L` for a class
-  function `φ` of `G` constant on each coset `a • H a` (Peterfalvi (2.7)), with the bilinear form
-  `TauCeti.DadeDatum.sum_dadeMap_mul` over any field of characteristic zero.
-* `TauCeti.DadeDatum.sum_dadeMap_mul_star_dadeMap`: the Dade map is an isometry,
-  `⟨τ f, τ h⟩_G = ⟨f, h⟩_L` (Peterfalvi (2.6)(a)).
-* `TauCeti.DadeDatum.eq_dadeMap`: over `ℝ` or `ℂ`, a class function of `G` with the values of
-  `τ f` at the points `a * u` and the norm of `f` is `τ f`; so these two properties determine the
-  Dade map.
-* `TauCeti.IsDadeExtension.eq_dadeMap`, `TauCeti.DadeDatum.isDadeExtension_iff`: a Dade isometry
-  is the Dade map, and the Dade map is one exactly when it carries virtual characters to virtual
-  characters.
+* {forward}`TauCeti.DadeDatum.dadeMap_apply_of_isConj`, {forward}`TauCeti.dadeMap_apply_of_notMem`:
+  the values of the Dade map on and off the Dade support.
+* {forward}`TauCeti.DadeDatum.sum_dadeMap_mul_star`: Dade reciprocity
+  $`\langle\tau f, \varphi\rangle_G = \langle f, \varphi|_L\rangle_L` for a class function
+  $`\varphi` of $`G` constant on each coset $`a \cdot H a` (Peterfalvi (2.7)), with the bilinear
+  form {forward}`TauCeti.DadeDatum.sum_dadeMap_mul` over any field of characteristic zero.
+* {forward}`TauCeti.DadeDatum.sum_dadeMap_mul_star_dadeMap`: the Dade map is an isometry,
+  $`\langle\tau f, \tau h\rangle_G = \langle f, h\rangle_L` (Peterfalvi (2.6)(a)).
+* {forward}`TauCeti.DadeDatum.eq_dadeMap`: over $`\mathbb{R}` or $`\mathbb{C}`, a class function of
+  $`G` with the values of $`\tau f` at the points $`a \cdot u` and the norm of $`f` is $`\tau f`; so
+  these two properties determine the Dade map.
+* {forward}`TauCeti.IsDadeExtension.eq_dadeMap`, {forward}`TauCeti.DadeDatum.isDadeExtension_iff`: a
+  Dade isometry is the Dade map, and the Dade map is one exactly when it carries virtual characters
+  to virtual characters.
 
-That `τ` carries virtual characters of `L` to virtual characters of `G` (Peterfalvi (2.6)(b)) is
-`TauCeti.DadeDatum.dadeMap_mem_virtualCharacters`, proved from the expansion of `τ f` as a signed
-sum of induced class functions. So the Dade map is the Dade isometry
-(`TauCeti.DadeDatum.isDadeExtension_dadeMap`).
+That $`\tau` carries virtual characters of $`L` to virtual characters of $`G` (Peterfalvi (2.6)(b))
+is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dade.Expansion")}`TauCeti.DadeDatum.dadeMap_mem_virtualCharacters`,
+proved from the expansion of $`\tau f` as a signed sum of induced class functions. So the Dade map
+is the Dade isometry
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dade.Expansion")}`TauCeti.DadeDatum.isDadeExtension_dadeMap`).
 
 ## Implementation notes
 
-The value of `TauCeti.dadeMap` at `x` is `f` at a chosen base point `a` with `x` conjugate to some
-`a * u`. The choice is made on the conjugacy class of `x`, so the result is a class function for
-any `L`, `A` and `H`; the Dade data make it independent of the choice.
+The value of {forward}`TauCeti.dadeMap` at $`x` is $`f` at a chosen base point $`a` with $`x`
+conjugate to some $`a \cdot u`. The choice is made on the conjugacy class of $`x`, so the result is
+a class function for any $`L`, $`A` and $`H`; the Dade data make it independent of the choice.
 
 ## References
 
-* T. Peterfalvi, *Character Theory for the Odd Order Theorem*, LMS Lecture Note Series 272,
+* T. Peterfalvi, _Character Theory for the Odd Order Theorem_, LMS Lecture Note Series 272,
   Cambridge University Press (2000), Part I, §2.
-* W. Feit and J. G. Thompson, *Solvability of groups of odd order*, Pacific J. Math. 13 (1963),
+* W. Feit and J. G. Thompson, _Solvability of groups of odd order_, Pacific J. Math. 13 (1963),
   Chapter III, §9.
-* E. C. Dade, *Lifting group characters*, Ann. of Math. 79 (1964), 590–596.
+* E. C. Dade, _Lifting group characters_, Ann. of Math. 79 (1964), 590–596.
 -/
 
 public section
@@ -91,10 +101,11 @@ section Map
 variable (k : Type*) [Semiring k] (L : Subgroup G) (A : Set G) (H : G → Subgroup G)
 
 open Classical in
-/-- **The Dade map** `CF(L, A) → CF(G)` (Peterfalvi, Definition (2.5)): the class function of `G`
-taking the value `f a` at every conjugate of `a * u` with `a ∈ A` and `u ∈ H a`, and vanishing off
-the Dade support. Under Dade data the base point `a` is determined up to `L`-conjugacy, so the value
-is well defined (`TauCeti.DadeDatum.dadeMap_apply_of_isConj`). -/
+/-- *The Dade map* $`\operatorname{CF}(L, A) \to \operatorname{CF}(G)` (Peterfalvi, Definition
+(2.5)): the class function of {lean}`G` taking the value $`f(a)` at every conjugate of $`a \cdot u`
+with $`a \in A` and $`u \in H a`, and vanishing off the Dade support. Under Dade data the base point
+$`a` is determined up to {lean}`L`-conjugacy, so the value is well defined
+({forward}`TauCeti.DadeDatum.dadeMap_apply_of_isConj`). -/
 noncomputable def dadeMap : supportedClassFunctions k L A →ₗ[k] ClassFunction k G where
   toFun f := ClassFunction.ofConjClasses fun c =>
     if h : ∃ a : L, (a : G) ∈ A ∧ ∃ u ∈ H a, ConjClasses.mk ((a : G) * u) = c then
@@ -118,15 +129,15 @@ private theorem dadeMap_apply (f : supportedClassFunctions k L A) (x : G) :
         f.val.val h.choose else 0 := by
   simp only [dadeMap, LinearMap.coe_mk, AddHom.coe_mk, ClassFunction.ofConjClasses_apply]
 
-/-- **The Dade map vanishes off the Dade support.** -/
+/-- *The Dade map vanishes off the Dade support.* -/
 theorem dadeMap_apply_of_notMem (f : supportedClassFunctions k L A) {x : G}
     (hx : x ∉ dadeSupport A H) : (dadeMap k L A H f).val x = 0 := by
   rw [dadeMap_apply, dite_eq_right]
   rintro ⟨a, ha, u, hu, hau⟩
   exact hx (mem_dadeSupport_iff.2 ⟨a, ha, u, hu, ConjClasses.mk_eq_mk_iff_isConj.1 hau⟩)
 
-/-- **The values of the Dade map** (Peterfalvi, Definition (2.5)): at a conjugate of `a * u`, with
-`a ∈ A` and `u ∈ H a`, the Dade map of `f` takes the value `f a`. -/
+/-- *The values of the Dade map* (Peterfalvi, Definition (2.5)): at a conjugate of $`a \cdot u`,
+with $`a \in A` and {lean}`u ∈ H a`, the Dade map of {lean}`f` takes the value $`f(a)`. -/
 theorem DadeDatum.dadeMap_apply_of_isConj (hD : DadeDatum L A H) (f : supportedClassFunctions k L A)
     {a : L} (ha : (a : G) ∈ A) {u x : G} (hu : u ∈ H a) (hx : IsConj ((a : G) * u) x) :
     (dadeMap k L A H f).val x = f.val.val a := by
@@ -139,18 +150,20 @@ theorem DadeDatum.dadeMap_apply_of_isConj (hD : DadeDatum L A H) (f : supportedC
   obtain ⟨l, hl, hlb⟩ := hD.fusion _ hb _ ha (isConj_iff.2 ⟨g, hgb⟩)
   exact ClassFunction.eq_of_isConj f.val (isConj_iff.2 ⟨⟨l, hl⟩, Subtype.ext hlb⟩)
 
-/-- The Dade map of `f` takes the value `f a` at `a * u`, for `a ∈ A` and `u ∈ H a`. -/
+/-- The Dade map of {lean}`f` takes the value $`f(a)` at $`a \cdot u`, for $`a \in A` and
+{lean}`u ∈ H a`. -/
 theorem DadeDatum.dadeMap_apply_mul (hD : DadeDatum L A H) (f : supportedClassFunctions k L A)
     {a : L} (ha : (a : G) ∈ A) {u : G} (hu : u ∈ H a) :
     (dadeMap k L A H f).val (a * u) = f.val.val a :=
   hD.dadeMap_apply_of_isConj f ha hu (IsConj.refl _)
 
-/-- **The Dade map extends `f` on `A`**: at `a ∈ A` the Dade map of `f` takes the value `f a`. -/
+/-- *The Dade map extends {lean}`f` on {lean}`A`*: at $`a \in A` the Dade map of {lean}`f` takes the
+value $`f(a)`. -/
 theorem DadeDatum.dadeMap_apply_of_mem (hD : DadeDatum L A H) (f : supportedClassFunctions k L A)
     {a : L} (ha : (a : G) ∈ A) : (dadeMap k L A H f).val a = f.val.val a :=
   hD.dadeMap_apply_of_isConj f ha (H a).one_mem (by rw [mul_one])
 
-/-- **The Dade map is constant on each coset `a • H a`**, `a ∈ A`. -/
+/-- *The Dade map is constant on each coset $`a \cdot H a`*, $`a \in A`. -/
 theorem DadeDatum.dadeMap_apply_mul_eq (hD : DadeDatum L A H) (f : supportedClassFunctions k L A)
     {a u : G} (ha : a ∈ A) (hu : u ∈ H a) :
     (dadeMap k L A H f).val (a * u) = (dadeMap k L A H f).val a :=
@@ -165,11 +178,12 @@ namespace DadeDatum
 
 variable {L : Subgroup G} {A : Set G} {H : G → Subgroup G}
 
-/-- The union of the cosets `a • H a`, `a ∈ A`, whose conjugates make up the Dade support. -/
+/-- The union of the cosets $`a \cdot H a`, $`a \in A`, whose conjugates make up the Dade support.
+-/
 private def cosets (A : Set G) (H : G → Subgroup G) : Set G :=
   {y | ∃ a ∈ A, ∃ u ∈ H a, a * u = y}
 
-/-- The number of elements conjugating `x` into one of the cosets `a • H a`. -/
+/-- The number of elements conjugating {lean}`x` into one of the cosets $`a \cdot H a`. -/
 private noncomputable def fiberCount (A : Set G) (H : G → Subgroup G) (x : G) : ℕ :=
   Nat.card {g : G // g * x * g⁻¹ ∈ cosets A H}
 
@@ -179,8 +193,8 @@ private theorem fiberCount_conj (A : Set G) (H : G → Subgroup G) (c x : G) :
     simp only [Equiv.coe_mulRight]
     rw [show g * c * x * (g * c)⁻¹ = g * (c * x * c⁻¹) * g⁻¹ by group]
 
-/-- A conjugate of `b * v` lies in one of the cosets exactly when the same conjugate of `b` lies
-in `A`. -/
+/-- A conjugate of $`b \cdot v` lies in one of the cosets exactly when the same conjugate of
+{lean}`b` lies in {lean}`A`. -/
 private theorem conj_mul_mem_cosets_iff (hD : DadeDatum L A H) {b v : G} (hb : b ∈ A)
     (hv : v ∈ H b) (g : G) : g * (b * v) * g⁻¹ ∈ cosets A H ↔ g * b * g⁻¹ ∈ A := by
   refine ⟨fun ⟨c, hc, w, hw, h⟩ => ?_, fun hg => ⟨_, hg, _, hD.conj_mem_of_conj_mem hb hg hv, ?_⟩⟩
@@ -201,7 +215,7 @@ private theorem fiberCount_ne_zero (hD : DadeDatum L A H) [Finite G] {x : G}
   exact mul_ne_zero Nat.card_pos.ne' Nat.card_pos.ne'
 
 open Classical in
-/-- Summing over the cosets `a • H a` is summing over the pairs `(a, u)`. -/
+/-- Summing over the cosets $`a \cdot H a` is summing over the pairs $`(a, u)`. -/
 private theorem sum_cosets (hD : DadeDatum L A H) [Fintype G] [Fintype L] {M : Type*}
     [AddCommMonoid M] (Q : G → M) :
     ∑ y, (if y ∈ cosets A H then Q y else 0) =
@@ -229,8 +243,9 @@ private theorem sum_cosets (hD : DadeDatum L A H) [Fintype G] [Fintype L] {M : T
 variable {k : Type*} [Field k] [CharZero k] [Fintype G]
 
 open Classical in
-/-- On the coset `l • H l` the weighted summand `P (l * v) / fiberCount (l * v)` is
-`P l / (|L| * |H l|)`, and the coset has `|H l|` points. -/
+/-- On the coset $`l \cdot H l` the weighted summand
+$`P(l \cdot v) / \operatorname{fiberCount}(l \cdot v)` is $`P(l) / (|L| \cdot |H l|)`, and the coset
+has $`|H l|` points. -/
 private theorem natCard_mul_sum_coset (hD : DadeDatum L A H) (P : G → k)
     (hPH : ∀ a ∈ A, ∀ u ∈ H a, P (a * u) = P a) {l : L} (hl : (l : G) ∈ A) :
     (Nat.card L : k) * ∑ v, (if v ∈ H l then P (l * v) / fiberCount A H (l * v) else 0) =
@@ -249,8 +264,9 @@ private theorem natCard_mul_sum_coset (hD : DadeDatum L A H) (P : G → k)
   field_simp
 
 open Classical in
-/-- **Integration over the Dade support**: a class function of `G` vanishing off the Dade support
-and constant on each coset `a • H a` has total `|G| / |L|` times its total over `A`. -/
+/-- *Integration over the Dade support*: a class function of {lean}`G` vanishing off the Dade
+support and constant on each coset $`a \cdot H a` has total $`|G| / |L|` times its total over
+{lean}`A`. -/
 private theorem natCard_mul_sum_eq (hD : DadeDatum L A H) [Fintype L] (P : ClassFunction k G)
     (hP0 : ∀ x, x ∉ dadeSupport A H → P.val x = 0)
     (hPH : ∀ a ∈ A, ∀ u ∈ H a, P.val (a * u) = P.val a) :
@@ -296,9 +312,10 @@ private theorem natCard_mul_sum_eq (hD : DadeDatum L A H) [Fintype L] (P : Class
     _ = Nat.card G * ∑ l : L, if (l : G) ∈ A then P.val l else 0 := by
         rw [Finset.sum_congr rfl fun l _ => hcoset l]
 
-/-- **Dade reciprocity, bilinear form** (Peterfalvi (2.7)): for a class function `ψ` of `G`
-constant on each coset `a • H a`, the normalized sum over `G` of the Dade map of `f` times `ψ` is
-the normalized sum over `L` of `f` times the restriction of `ψ` to `L`. -/
+/-- *Dade reciprocity, bilinear form* (Peterfalvi (2.7)): for a class function {lean}`ψ` of
+{lean}`G` constant on each coset $`a \cdot H a`, the normalized sum over {lean}`G` of the Dade map
+of {lean}`f` times {lean}`ψ` is the normalized sum over {lean}`L` of {lean}`f` times the restriction
+of {lean}`ψ` to {lean}`L`. -/
 theorem sum_dadeMap_mul (hD : DadeDatum L A H) [Fintype L] (f : supportedClassFunctions k L A)
     (ψ : ClassFunction k G) (hψ : ∀ a ∈ A, ∀ u ∈ H a, ψ.val (a * u) = ψ.val a) :
     (Nat.card G : k)⁻¹ * ∑ g, (dadeMap k L A H f).val g * ψ.val g =
@@ -324,9 +341,9 @@ theorem sum_dadeMap_mul (hD : DadeDatum L A H) [Fintype L] (f : supportedClassFu
 
 variable [StarRing k]
 
-/-- **Dade reciprocity** (Peterfalvi (2.7)): for a class function `φ` of `G` constant on each
-coset `a • H a`, the normalized Hermitian pairing of the Dade map of `f` with `φ` is the pairing of
-`f` with the restriction of `φ` to `L`. -/
+/-- *Dade reciprocity* (Peterfalvi (2.7)): for a class function {lean}`φ` of {lean}`G` constant on
+each coset $`a \cdot H a`, the normalized Hermitian pairing of the Dade map of {lean}`f` with
+{lean}`φ` is the pairing of {lean}`f` with the restriction of {lean}`φ` to {lean}`L`. -/
 theorem sum_dadeMap_mul_star (hD : DadeDatum L A H) [Fintype L] (f : supportedClassFunctions k L A)
     (φ : ClassFunction k G) (hφ : ∀ a ∈ A, ∀ u ∈ H a, φ.val (a * u) = φ.val a) :
     (Nat.card G : k)⁻¹ * ∑ g, (dadeMap k L A H f).val g * star (φ.val g) =
@@ -335,8 +352,8 @@ theorem sum_dadeMap_mul_star (hD : DadeDatum L A H) [Fintype L] (f : supportedCl
     simp only [ClassFunction.map_apply, hφ a ha u hu]
   simpa only [ClassFunction.map_apply, starRingEnd_apply] using h
 
-/-- **The Dade map is an isometry** (Peterfalvi (2.6)(a)): it preserves the normalized Hermitian
-pairing, `⟨τ f, τ h⟩_G = ⟨f, h⟩_L`. -/
+/-- *The Dade map is an isometry* (Peterfalvi (2.6)(a)): it preserves the normalized Hermitian
+pairing, $`\langle\tau f, \tau h\rangle_G = \langle f, h\rangle_L`. -/
 theorem sum_dadeMap_mul_star_dadeMap (hD : DadeDatum L A H) [Fintype L]
     (f h : supportedClassFunctions k L A) :
     (Nat.card G : k)⁻¹ * ∑ g, (dadeMap k L A H f).val g * star ((dadeMap k L A H h).val g) =
@@ -348,10 +365,10 @@ theorem sum_dadeMap_mul_star_dadeMap (hD : DadeDatum L A H) [Fintype L]
     · rw [mem_supportedClassFunctions.1 f.property l hl, zero_mul, zero_mul]
   · exact hD.dadeMap_apply_mul_eq h ha hu
 
-/-- **The Dade map is determined by its values and its norm**: a class function of `G` taking the
-value `f a` at each `a * u`, `a ∈ A`, `u ∈ H a`, and having the same normalized norm as `f` is the
-Dade map of `f`. Agreeing with the Dade map on the Dade support already accounts for the whole
-norm, so it vanishes off the support. -/
+/-- *The Dade map is determined by its values and its norm*: a class function of {lean}`G` taking
+the value $`f(a)` at each $`a \cdot u`, $`a \in A`, $`u \in H a`, and having the same normalized
+norm as {lean}`f` is the Dade map of {lean}`f`. Agreeing with the Dade map on the Dade support
+already accounts for the whole norm, so it vanishes off the support. -/
 theorem eq_dadeMap {K : Type*} [RCLike K] (hD : DadeDatum L A H) [Fintype L]
     {f : supportedClassFunctions K L A} {φ : ClassFunction K G}
     (hval : ∀ a : L, (a : G) ∈ A → ∀ u ∈ H a, φ.val (a * u) = f.val.val a)
@@ -391,39 +408,40 @@ section Extension
 
 variable {K : Type*} [RCLike K] [Fintype G]
 
-/-- `T` is **the Dade isometry** of the data `(L, A, H)` (Peterfalvi, Definition (2.5) and (2.6)):
-a linear map `CF(L, A) → CF(G)` that preserves the normalized Hermitian pairing, takes the value
-`f a` at each `a * u` with `a ∈ A` and `u ∈ H a`, and carries virtual characters of `L` to virtual
-characters of `G`. Under Dade data the first two clauses force `T` to be the Dade map
-(`TauCeti.IsDadeExtension.eq_dadeMap`), so the third is a property of the Dade map rather than a
-choice. -/
+/-- {lean}`T` is *the Dade isometry* of the data $`(L, A, H)` (Peterfalvi, Definition (2.5) and
+(2.6)): a linear map $`\operatorname{CF}(L, A) \to \operatorname{CF}(G)` that preserves the
+normalized Hermitian pairing, takes the value $`f(a)` at each $`a \cdot u` with $`a \in A` and
+$`u \in H a`, and carries virtual characters of {lean}`L` to virtual characters of {lean}`G`. Under
+Dade data the first two clauses force {lean}`T` to be the Dade map
+({forward}`TauCeti.IsDadeExtension.eq_dadeMap`), so the third is a property of the Dade map rather
+than a choice. -/
 structure IsDadeExtension (L : Subgroup G) [Fintype L] (A : Set G) (H : G → Subgroup G)
     (T : supportedClassFunctions K L A →ₗ[K] ClassFunction K G) : Prop where
-  /-- `T` preserves the normalized Hermitian pairing. -/
+  /-- {lean}`T` preserves the normalized Hermitian pairing. -/
   sum_mul_star (f h : supportedClassFunctions K L A) :
     (Nat.card G : K)⁻¹ * ∑ g, (T f).val g * star ((T h).val g) =
       (Nat.card L : K)⁻¹ * ∑ l : L, f.val.val l * star (h.val.val l)
-  /-- `T f` takes the value `f a` at `a * u`, for `a ∈ A` and `u ∈ H a`. -/
+  /-- {lean}`T f` takes the value $`f(a)` at $`a \cdot u`, for $`a \in A` and {lean}`u ∈ H a`. -/
   apply_mul (f : supportedClassFunctions K L A) {a : L} (ha : (a : G) ∈ A) {u : G}
     (hu : u ∈ H a) : (T f).val (a * u) = f.val.val a
-  /-- `T` carries virtual characters of `L` to virtual characters of `G`. -/
+  /-- {lean}`T` carries virtual characters of {lean}`L` to virtual characters of {lean}`G`. -/
   mem_virtualCharacters {f : supportedClassFunctions K L A}
     (hf : f.val.val ∈ virtualCharacters K L) : (T f).val ∈ virtualCharacters K G
 
 variable {L : Subgroup G} [Fintype L] {A : Set G} {H : G → Subgroup G}
   {T : supportedClassFunctions K L A →ₗ[K] ClassFunction K G}
 
-/-- **The Dade isometry is unique** (Peterfalvi (2.6)): under Dade data, a Dade isometry is the
+/-- *The Dade isometry is unique* (Peterfalvi (2.6)): under Dade data, a Dade isometry is the
 Dade map. -/
 theorem IsDadeExtension.eq_dadeMap (hT : IsDadeExtension L A H T) (hD : DadeDatum L A H) :
     T = dadeMap K L A H :=
   LinearMap.ext fun f =>
     hD.eq_dadeMap (fun _ ha _ hu => hT.apply_mul f ha hu) (hT.sum_mul_star f f)
 
-/-- **Characterization of the Dade isometry**: under Dade data, `T` is the Dade isometry exactly
-when it is the Dade map and the Dade map carries virtual characters of `L` to virtual characters of
-`G`. So a Dade isometry exists exactly when the Dade map has this integrality property (Peterfalvi
-(2.6)(b)). -/
+/-- *Characterization of the Dade isometry*: under Dade data, {lean}`T` is the Dade isometry exactly
+when it is the Dade map and the Dade map carries virtual characters of {lean}`L` to virtual
+characters of {lean}`G`. So a Dade isometry exists exactly when the Dade map has this integrality
+property (Peterfalvi (2.6)(b)). -/
 theorem DadeDatum.isDadeExtension_iff (hD : DadeDatum L A H) :
     IsDadeExtension L A H T ↔ T = dadeMap K L A H ∧
       ∀ f : supportedClassFunctions K L A, f.val.val ∈ virtualCharacters K L →

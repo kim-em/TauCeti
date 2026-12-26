@@ -7,37 +7,41 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Bounds
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the cyclotomic Dixon solver
 
-Every finite group admits an exact cyclotomic character-table certificate whose complex image is
-the labeled character table and whose central coefficients are bounded by
-`TauCeti.centralCoefficientBound G e`. At every strong Dixon prime, one beyond twice that bound,
-the existing reconstruction theorem finds the table. Such primes exist, so the assembled prime
-search succeeds after a finite number of steps, and its answer stays the same for every larger
-search budget.
+Every finite group admits an exact cyclotomic character-table certificate whose complex image is the
+labeled character table and whose central coefficients are bounded by
+{name}`TauCeti.centralCoefficientBound` applied to $`G` and $`e`. At every strong Dixon prime, one
+beyond twice that bound, the existing reconstruction theorem finds the table. Such primes exist, so
+the assembled prime search succeeds after a finite number of steps, and its answer stays the same
+for every larger search budget.
 
 Consequently the search with the least successful budget is a total, executable algorithm,
-`TauCeti.ClassData.characterTableDixon`. Embedded in `ℂ`, its table is the character table of
-`G` up to a permutation of the rows.
+{forward}`TauCeti.ClassData.characterTableDixon`. Embedded in $`\mathbb{C}`, its table is the
+character table of $`G` up to a permutation of the rows.
 
 ## Main definitions
 
-* `TauCeti.ClassData.characterTableDixon`: the total Burnside--Dixon--Schneider algorithm.
+* {forward}`TauCeti.ClassData.characterTableDixon`: the total Burnside--Dixon--Schneider algorithm.
 
 ## Main results
 
-* `TauCeti.ClassData.exists_bounded_exact_character_table`: the bounded exact certificate.
-* `TauCeti.ClassData.isSome_dixonCyclotomicCharacterTable_of_centralCoefficientBound`: the solver
-  succeeds at every strong Dixon prime.
-* `TauCeti.ClassData.isSome_characterTableDixon?_of_centralCoefficientBound`: the budgeted search
-  succeeds as soon as it reaches a strong Dixon prime.
-* `TauCeti.ClassData.exists_characterTableDixon?_eq_some`: the budgeted search succeeds.
-* `TauCeti.ClassData.characterTableDixon_eq_of_characterTableDixon?_eq_some`: every successful
-  budgeted search returns the table of the total algorithm.
-* `TauCeti.ClassData.isCharacterTableSpec_characterTableDixon`: the computed table satisfies the
-  character-table specification, so it is the character table up to a permutation of the rows.
+* {forward}`TauCeti.ClassData.exists_bounded_exact_character_table`: the bounded exact certificate.
+* {forward}`TauCeti.ClassData.isSome_dixonCyclotomicCharacterTable_of_centralCoefficientBound`: the
+  solver succeeds at every strong Dixon prime.
+* {forward}`TauCeti.ClassData.isSome_characterTableDixon?_of_centralCoefficientBound`: the budgeted
+  search succeeds as soon as it reaches a strong Dixon prime.
+* {forward}`TauCeti.ClassData.exists_characterTableDixon?_eq_some`: the budgeted search succeeds.
+* {forward}`TauCeti.ClassData.characterTableDixon_eq_of_characterTableDixon?_eq_some`: every
+  successful budgeted search returns the table of the total algorithm.
+* {forward}`TauCeti.ClassData.isCharacterTableSpec_characterTableDixon`: the computed table
+  satisfies the character-table specification, so it is the character table up to a permutation of
+  the rows.
 -/
 
 public section
@@ -105,10 +109,10 @@ theorem isCyclotomicCharacterTableSpec_of_complexEmbedding_eq [NeZero e]
       htable, apply_ite, map_zero, d.card_classFinset, ← d.equivConjClasses_apply,
       τ.injective.eq_iff, Nat.card_eq_fintype_card, mul_ite, mul_one, mul_zero] using hsum
 
-/-- **The bounded exact certificate.** Every finite group has ordinary and central tables over
-the exact cyclotomic integers at its exponent which satisfy the executable certificate, whose
-ordinary table embeds in `ℂ` as the labeled character table, and whose central coefficients are
-bounded by `TauCeti.centralCoefficientBound G e`. -/
+/-- *The bounded exact certificate.* Every finite group has ordinary and central tables over the
+exact cyclotomic integers at its exponent which satisfy the executable certificate, whose ordinary
+table embeds in $`\mathbb{C}` as the labeled character table, and whose central coefficients are
+bounded by {lean}`TauCeti.centralCoefficientBound G e`. -/
 theorem exists_bounded_exact_character_table :
     haveI : NeZero e := ⟨he ▸ Monoid.exponent_ne_zero_of_finite⟩
     ∃ out : d.CyclotomicCharacterTableData e,
@@ -129,7 +133,7 @@ theorem exists_bounded_exact_character_table :
   rw [d.equivConjClasses_apply]
   exact (d.complexTableOfCyclotomic_apply_classOf e _ i k).trans (htable _ _)
 
-/-- **The solver is complete at every strong Dixon prime.** The cyclotomic Dixon solver returns a
+/-- *The solver is complete at every strong Dixon prime.* The cyclotomic Dixon solver returns a
 table at all Dixon prime data beyond twice the central coefficient bound, whatever the primitive
 root chosen. The threshold is computable from the group order and exponent. -/
 theorem isSome_dixonCyclotomicCharacterTable_of_centralCoefficientBound (q : DixonPrimeData G)
@@ -165,13 +169,13 @@ theorem exists_characterTableDixon?_eq_some :
 /-! ### The total algorithm
 
 Completeness turns the budgeted search into a total function: the algorithm runs
-`TauCeti.ClassData.characterTableDixon?` with budgets `0, 1, 2, …` and stops at the first one
-at which it succeeds. -/
+{name}`TauCeti.ClassData.characterTableDixon?` with budgets $`0, 1, 2, \ldots` and stops at the
+first one at which it succeeds. -/
 
-/-- **The Burnside--Dixon--Schneider algorithm.** It runs the prime search
-`TauCeti.ClassData.characterTableDixon?` with the least budget at which it returns a table,
+/-- *The Burnside--Dixon--Schneider algorithm.* It runs the prime search
+{name}`TauCeti.ClassData.characterTableDixon?` with the least budget at which it returns a table,
 and returns that table. The search terminates by
-`TauCeti.ClassData.exists_characterTableDixon?_eq_some`, so the result is total; it remains
+{name}`TauCeti.ClassData.exists_characterTableDixon?_eq_some`, so the result is total; it remains
 executable, because finding the least budget only evaluates the search at increasing budgets. -/
 def characterTableDixon : d.CyclotomicCharacterTableData e :=
   have h : ∃ fuel, (d.characterTableDixon? e he fuel).isSome :=
@@ -204,10 +208,10 @@ theorem isCyclotomicCharacterTableSpec_characterTableDixon :
   rw [d.characterTableDixon_eq_of_characterTableDixon?_eq_some e he (h fuel le_rfl)]
   exact d.isCyclotomicCharacterTableSpec_of_characterTableDixon?_eq_some e he (h fuel le_rfl)
 
-/-- **Correctness of the Burnside--Dixon--Schneider algorithm.** The table it computes, embedded
-in `ℂ` and reindexed by the conjugacy classes, satisfies the complex character-table
-specification; by `TauCeti.characterTable_unique_rows` it is therefore the character table of `G`
-up to a permutation of the rows. -/
+/-- *Correctness of the Burnside--Dixon--Schneider algorithm.* The table it computes, embedded in
+$`\mathbb{C}` and reindexed by the conjugacy classes, satisfies the complex character-table
+specification; by {name}`TauCeti.characterTable_unique_rows` it is therefore the character table of
+{lean}`G` up to a permutation of the rows. -/
 theorem isCharacterTableSpec_characterTableDixon :
     haveI : NeZero e := ⟨he ▸ Monoid.exponent_ne_zero_of_finite⟩
     IsCharacterTableSpec G (d.complexTableOfCyclotomic e (d.characterTableDixon e he).table) :=

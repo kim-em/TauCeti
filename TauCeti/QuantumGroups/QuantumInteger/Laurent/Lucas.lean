@@ -10,42 +10,48 @@ public import TauCeti.QuantumGroups.QuantumInteger.Lucas
 
 import TauCeti.RingTheory.RootsOfUnity.PrimitiveRoots
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum Lucas theorem for signed Laurent Gaussians
 
-This file evaluates the signed Laurent Gaussian `[m choose r]_v` of
-`TauCeti.signedLaurentQuantumBinomial` at a root of unity, for every integer upper argument `m`.
-If `ζ²` is a primitive `l`-th root of unity in a field, `m = m₁ l + m₀` with `m₁ ∈ ℤ` and
-`0 ≤ m₀ < l`, and `r = r₁ l + r₀` with `0 ≤ r₀ < l`, then
+This file evaluates the signed Laurent Gaussian $`[m \text{ choose } r]_v` of
+{name}`TauCeti.signedLaurentQuantumBinomial` at a root of unity, for every integer upper argument
+$`m`. If $`\zeta^2` is a primitive $`l`-th root of unity in a field, $`m = m_1 l + m_0` with
+$`m_1 \in \mathbb{Z}` and $`0 \le m_0 < l`, and $`r = r_1 l + r_0` with $`0 \le r_0 < l`, then
 
-`[m choose r]_ζ = ζ^(l(r₁ m₀ - m₁ r₀) + (m₁ + 1) r₁ l²) [m₀ choose r₀]_ζ binom(m₁, r₁)`,
+$`[m \text{ choose } r]_{\zeta} = \zeta^{l(r_1 m_0 - m_1 r_0) + (m_1 + 1) r_1 l^2} [m_0 \text{ choose } r_0]_{\zeta} \operatorname{binom}(m_1, r_1)`,
 
-where `binom(m₁, r₁) = Ring.choose m₁ r₁` is the integer-valued binomial coefficient, so that
-`binom(-1, 1) = -1` rather than `0`. The power of `ζ` is a sign `±1`. Toral elements of a
-quantum group act on a weight vector of an arbitrary, possibly negative, integral weight through
-such signed Gaussians, and this formula computes those eigenvalues at a root of unity.
+where $`\operatorname{binom}(m_1, r_1)` is the integer-valued binomial coefficient
+{name}`Ring.choose` applied to $`m_1` and $`r_1`, so that
+$`\operatorname{binom}(-1, 1) = -1` rather than $`0`. The power of $`\zeta` is a sign $`\pm1`. Toral
+elements of a quantum group act on a weight vector of an arbitrary, possibly negative, integral
+weight through such signed Gaussians, and this formula computes those eigenvalues at a root of
+unity.
 
-For `m ≥ 0` this is the field-valued theorem `TauCeti.quantumBinomial_mul_add_mul_add`. For
-`m < 0` the reflection `[-a choose r]_v = (-1)^r [a + r - 1 choose r]_v` reduces it to a
-natural upper argument; comparing the resulting binomial coefficient with
-`binom(m₁, r₁) = (-1)^r₁ binom(-m₁ + r₁ - 1, r₁)` uses two facts at the root of unity: the shift
-`[m - l choose r]_ζ = ζ^(lr) [m choose r]_ζ` for `r < l`, which holds because `[l]_ζ = 0` while
-`[r]_ζ! ≠ 0`, and the sign `ζ^(l(l+1)) = (-1)^(l+1)` of
-`IsPrimitiveRoot.pow_mul_add_one_eq_neg_one_pow`.
+For $`m \ge 0` this is the field-valued theorem {name}`TauCeti.quantumBinomial_mul_add_mul_add`. For
+$`m < 0` the reflection $`[-a \text{ choose } r]_v = (-1)^r [a + r - 1 \text{ choose } r]_v` reduces
+it to a natural upper argument; comparing the resulting binomial coefficient with
+$`\operatorname{binom}(m_1, r_1) = (-1)^{r_1} \operatorname{binom}(-m_1 + r_1 - 1, r_1)` uses two
+facts at the root of unity: the shift
+$`[m - l \text{ choose } r]_{\zeta} = \zeta^{lr} [m \text{ choose } r]_{\zeta}` for $`r < l`, which
+holds because $`[l]_{\zeta} = 0` while $`[r]_{\zeta}! \ne 0`, and the sign
+$`\zeta^{l(l+1)} = (-1)^{l+1}` of {name}`IsPrimitiveRoot.pow_mul_add_one_eq_neg_one_pow`.
 
 ## Main results
 
-* `TauCeti.laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add`: the quantum Lucas theorem
-  for every integer upper argument.
-* `TauCeti.laurentEval_signedLaurentQuantumBinomial_eq_zero_of_dvd_of_not_dvd`: if `l ∣ m` and
-  `l ∤ r` then `[m choose r]_ζ = 0`, for every integer `m`.
+* {forward}`TauCeti.laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add`: the quantum Lucas
+  theorem for every integer upper argument.
+* {forward}`TauCeti.laurentEval_signedLaurentQuantumBinomial_eq_zero_of_dvd_of_not_dvd`: if
+  $`l \mid m` and $`l \nmid r` then $`[m \text{ choose } r]_{\zeta} = 0`, for every integer $`m`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Chapter 34, for the
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Chapter 34, for the
   Gaussian binomials with negative upper argument at roots of unity.
-* K. McGerty, *Hall algebras and quantum Frobenius*, arXiv math/0601150, Lemma 2.7, for the
+* K. McGerty, _Hall algebras and quantum Frobenius_, arXiv math/0601150, Lemma 2.7, for the
   quantum Lucas theorem with nonnegative upper argument.
 -/
 
@@ -57,10 +63,10 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- If `q²` is a primitive `l`-th root of unity and `r < l`, then
-`[m - l choose r]_q = q^(lr) [m choose r]_q` for every integer `m`: each factor of
-`[m - l]_q ⋯ [m - l - r + 1]_q` is `q^l` times the corresponding factor for `m`, and the quantum
-factorial `[r]_q!` is nonzero. -/
+/-- If $`q^2` is a primitive {lean}`l`-th root of unity and $`r < l`, then
+$`[m - l \text{ choose } r]_q = q^{lr} [m \text{ choose } r]_q` for every integer {lean}`m`: each
+factor of $`[m - l]_q \cdots [m - l - r + 1]_q` is $`q^l` times the corresponding factor for
+{lean}`m`, and the quantum factorial $`[r]_q!` is nonzero. -/
 private theorem laurentEval_signedLaurentQuantumBinomial_sub {ζ : Kˣ} {l : ℕ}
     (hζ : IsPrimitiveRoot ((ζ : K) ^ 2) l) (m : ℤ) {r : ℕ} (hr : r < l) :
     laurentEval ζ (signedLaurentQuantumBinomial (m - l) r) =
@@ -84,11 +90,12 @@ private theorem laurentEval_signedLaurentQuantumBinomial_sub {ζ : Kˣ} {l : ℕ
   rw [key, mul_assoc, key]
   simp only [sub_right_comm _ (l : ℤ), hshift, prod_mul_distrib, prod_const, card_range, ← pow_mul]
 
-/-- The signs and powers of `q` in the quantum Lucas theorem at the negative upper argument
-`-(a + 1) l + m₀`: if `q²` is a primitive `l`-th root of unity and `n₀ + m₀ + 1 = l + r₀`, the sign
-`(-1)^(r₁ l + r₀)` of the reflection, the factor `(-1)^r₀ q^(l r₀)` relating `[n₀ choose r₀]_q` to
-`[m₀ choose r₀]_q` and the Lucas exponent for `(a + r₁) l + n₀` combine to the Lucas exponent for
-`-(a + 1)` times the sign `(-1)^r₁` of `binom(-(a + 1), r₁)`. -/
+/-- The signs and powers of {lean}`q` in the quantum Lucas theorem at the negative upper argument
+$`-(a + 1) l + m_0`: if $`q^2` is a primitive {lean}`l`-th root of unity and
+$`n_0 + m_0 + 1 = l + r_0`, the sign $`(-1)^{r_1 l + r_0}` of the reflection, the factor
+$`(-1)^r_0 q^{l r_0}` relating $`[n_0 \text{ choose } r_0]_q` to $`[m_0 \text{ choose } r_0]_q` and
+the Lucas exponent for $`(a + r_1) l + n_0` combine to the Lucas exponent for $`-(a + 1)` times the
+sign $`(-1)^r_1` of $`\operatorname{binom}(-(a + 1), r_1)`. -/
 private theorem neg_one_pow_mul_zpow_lucas {q : K} {l : ℕ} (hq : IsPrimitiveRoot (q ^ 2) l)
     (hl : 0 < l) (a r₁ : ℕ) {m₀ r₀ n₀ : ℕ} (hn₀ : n₀ + m₀ + 1 = l + r₀) :
     (-1) ^ (r₁ * l + r₀) *
@@ -125,12 +132,13 @@ private theorem neg_one_pow_mul_zpow_lucas {q : K} {l : ℕ} (hq : IsPrimitiveRo
   rw [hexp, mul_assoc _ (q ^ ((l : ℤ) * (l + 1) * r₁)), hsign]
   ring
 
-/-- **The quantum Lucas theorem for signed Laurent Gaussians**. If `ζ²` is a primitive `l`-th
-root of unity, `m₀ < l` and `r₀ < l`, then for every integer `m₁` and natural number `r₁`,
-`[m₁ l + m₀ choose r₁ l + r₀]_ζ` equals
-`ζ^(l(r₁ m₀ - m₁ r₀) + (m₁ + 1) r₁ l²) [m₀ choose r₀]_ζ binom(m₁, r₁)`, with
-`binom(m₁, r₁) = Ring.choose m₁ r₁` the integer-valued binomial coefficient. The power of `ζ` is a
-sign `±1`, and it is `1` when `ζ` has odd order. -/
+/-- *The quantum Lucas theorem for signed Laurent Gaussians*. If $`\zeta^2` is a primitive
+{lean}`l`-th root of unity, $`m_0 < l` and $`r_0 < l`, then for every integer {lean}`m₁` and natural
+number {lean}`r₁`, $`[m_1 l + m_0 \text{ choose } r_1 l + r_0]_{\zeta}` equals
+$`\zeta^{l(r_1 m_0 - m_1 r_0) + (m_1 + 1) r_1 l^2} [m_0 \text{ choose } r_0]_{\zeta} \operatorname{binom}(m_1, r_1)`,
+with $`\operatorname{binom}(m_1, r_1)`, which is {name}`Ring.choose` applied to $`m_1` and $`r_1`,
+the integer-valued binomial coefficient. The power of {lean}`ζ` is a sign $`\pm1`, and it is $`1`
+when {lean}`ζ` has odd order. -/
 theorem laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add {ζ : Kˣ} {l : ℕ}
     (hζ : IsPrimitiveRoot ((ζ : K) ^ 2) l) (m₁ : ℤ) (r₁ : ℕ) {m₀ r₀ : ℕ} (hm₀ : m₀ < l)
     (hr₀ : r₀ < l) :
@@ -186,8 +194,9 @@ theorem laurentEval_signedLaurentQuantumBinomial_mul_add_mul_add {ζ : Kˣ} {l :
       quantumBinomial_eq_zero_of_lt _ hrm]
     simp
 
-/-- If `ζ²` is a primitive `l`-th root of unity, then `[m choose r]_ζ = 0` whenever `l ∣ m` and
-`l ∤ r`, for every integer upper argument `m`. -/
+/-- If $`\zeta^2` is a primitive {lean}`l`-th root of unity, then
+$`[m \text{ choose } r]_{\zeta} = 0` whenever $`l \mid m` and $`l \nmid r`, for every integer upper
+argument {lean}`m`. -/
 theorem laurentEval_signedLaurentQuantumBinomial_eq_zero_of_dvd_of_not_dvd {ζ : Kˣ} {l : ℕ}
     (hζ : IsPrimitiveRoot ((ζ : K) ^ 2) l) {m : ℤ} {r : ℕ} (hm : (l : ℤ) ∣ m) (hr : ¬l ∣ r) :
     laurentEval ζ (signedLaurentQuantumBinomial m r) = 0 := by

@@ -10,39 +10,44 @@ public import Mathlib.RingTheory.SimpleModule.Basic
 
 import TauCeti.QuantumGroups.UqSl2.HighestWeight
 import TauCeti.QuantumGroups.UqSl2.LadderModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Complete reducibility of finite-dimensional `U_q(sl₂)`-modules
+# Complete reducibility of finite-dimensional $`U_q(sl_2)`-modules
 
-At a generic parameter `q` (nonzero and not a root of unity), every finite-dimensional
-`UqSl2 q`-module is semisimple. No diagonalizability of `K` is assumed.
+At a generic parameter $`q` (nonzero and not a root of unity), every finite-dimensional
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module is semisimple. No diagonalizability of $`K` is
+assumed.
 
 It uses that taking generalized weight spaces is exact
-(`TauCeti.UqSl2.map_genWeightSpace_eq_of_surjective`).
+({name}`TauCeti.UqSl2.map_genWeightSpace_eq_of_surjective`).
 
 ## Implementation notes
 
-The proof splits a finite-dimensional module into the generalized eigenspaces of the central
-Casimir element `Ω`. Every highest-weight vector in such a Casimir block has weight `ε q^m` for one
-fixed pair `(m, ε)`, so `E` kills the generalized weight space `W` of weight `ε q^m`. By the
-highest-weight results `F^(m+1)` vanishes on `W` and `K` acts on `W` by the scalar `ε q^m`
-(`TauCeti.UqSl2.mem_weightSpace_of_e_smul_eq_zero`). Every vector of `W` is therefore the image
-of `v₀` under a module map from the ladder module `L_m^ε`, and these images span a semisimple
-submodule `U ⊇ W`. Taking generalized weight spaces is exact, so the quotient by `U` has no
-generalized weight `ε q^m`; being a Casimir block with the same scalar, it is zero.
+The proof splits a finite-dimensional module into the generalized eigenspaces of the central Casimir
+element $`\Omega`. Every highest-weight vector in such a Casimir block has weight $`\varepsilon q^m`
+for one fixed pair $`(m, \varepsilon)`, so $`E` kills the generalized weight space $`W` of weight
+$`\varepsilon q^m`. By the highest-weight results $`F^{m+1}` vanishes on $`W` and $`K` acts on $`W`
+by the scalar $`\varepsilon q^m` ({name}`TauCeti.UqSl2.mem_weightSpace_of_e_smul_eq_zero`). Every
+vector of $`W` is therefore the image of $`v_0` under a module map from the ladder module
+$`L_m^{\varepsilon}`, and these images span a semisimple submodule $`U \supseteq W`. Taking
+generalized weight spaces is exact, so the quotient by $`U` has no generalized weight
+$`\varepsilon q^m`; being a Casimir block with the same scalar, it is zero.
 
 ## Main results
 
-* `TauCeti.UqSl2.e_smul_eq_zero_of_casimirBlock_eq_top`: at a generic parameter, in a
-  finite-dimensional module equal to its Casimir block for the Casimir scalar of `ε q^m`,
-  `E` kills the generalized weight space of weight `ε q^m`.
-* `TauCeti.UqSl2.isSemisimpleModule_of_finiteDimensional`: at a generic parameter, every
-  finite-dimensional `UqSl2 q`-module is semisimple.
+* {forward}`TauCeti.UqSl2.e_smul_eq_zero_of_casimirBlock_eq_top`: at a generic parameter, in a
+  finite-dimensional module equal to its Casimir block for the Casimir scalar of $`\varepsilon q^m`,
+  $`E` kills the generalized weight space of weight $`\varepsilon q^m`.
+* {forward}`TauCeti.UqSl2.isSemisimpleModule_of_finiteDimensional`: at a generic parameter, every
+  finite-dimensional {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module is semisimple.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for the
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for the
   semisimplicity of finite-dimensional modules at a generic parameter.
 -/
 
@@ -55,8 +60,9 @@ namespace TauCeti.UqSl2
 variable {q : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V]
 
-/-- In a module equal to its Casimir block for `c`, a nonzero vector of weight `μ` killed by `E`
-has weight `ε q^m`, where `c` is the Casimir scalar of `ε q^m`. -/
+/-- In a module equal to its Casimir block for {lean}`c`, a nonzero vector of weight {lean}`μ`
+killed by $`E` has weight $`\varepsilon q^m`, where {lean}`c` is the Casimir scalar of
+$`\varepsilon q^m`. -/
 private theorem exists_eq_casimirScalar_of_highest_weight_vector [FiniteDimensional ℂ V]
     (hq : IsGenericQuantumParameter q) {c : ℂ} (hc : casimirBlock q V c = ⊤) {μ : ℂ}
     {v : V} (hv : v ∈ weightSpace q V μ) (hv0 : v ≠ 0) (he : e q • v = 0) :
@@ -73,8 +79,8 @@ variable [FiniteDimensional ℂ V] (hq : IsGenericQuantumParameter q) {m : ℕ} 
 include hq hc
 
 /-- At a generic parameter, in a finite-dimensional module equal to its Casimir block for the
-Casimir scalar of `ε q^m`, every highest weight is `ε q^m`, so `E` kills the generalized weight
-space of weight `ε q^m`. -/
+Casimir scalar of $`\varepsilon q^m`, every highest weight is $`\varepsilon q^m`, so $`E` kills the
+generalized weight space of weight $`\varepsilon q^m`. -/
 theorem e_smul_eq_zero_of_casimirBlock_eq_top {w : V}
     (hw : w ∈ genWeightSpace q V (ε * q ^ m)) : e q • w = 0 := by
   by_contra h0
@@ -89,9 +95,10 @@ theorem e_smul_eq_zero_of_casimirBlock_eq_top {w : V}
   refine hq.pow_ne_one (n := 2 * (n + 1)) (by omega) (mul_right_cancel₀ hε0 ?_)
   linear_combination hμ
 
-/-- In a module equal to its Casimir block for the Casimir scalar of `ε q^m`, a submodule
-containing the generalized weight space of weight `ε q^m` is everything: otherwise the quotient
-would be a nonzero Casimir block whose highest weight `ε q^m` is not a generalized weight. -/
+/-- In a module equal to its Casimir block for the Casimir scalar of $`\varepsilon q^m`, a submodule
+containing the generalized weight space of weight $`\varepsilon q^m` is everything: otherwise the
+quotient would be a nonzero Casimir block whose highest weight $`\varepsilon q^m` is not a
+generalized weight. -/
 private theorem eq_top_of_genWeightSpace_le_of_casimirBlock_eq_top {U : Submodule (UqSl2 q) V}
     (hU : genWeightSpace q V (ε * q ^ m) ≤ U.restrictScalars ℂ) : U = ⊤ := by
   by_contra hU'
@@ -111,7 +118,8 @@ private theorem eq_top_of_genWeightSpace_le_of_casimirBlock_eq_top {U : Submodul
   exact hy0 ((Submodule.Quotient.mk_eq_zero U).mpr (hU hx))
 
 /-- At a generic parameter, a finite-dimensional module equal to its Casimir block for the Casimir
-scalar of `ε q^m` is the sum of the images of module maps `L_m^ε → V`, hence semisimple. -/
+scalar of $`\varepsilon q^m` is the sum of the images of module maps $`L_m^{\varepsilon} \to V`,
+hence semisimple. -/
 private theorem isSemisimpleModule_of_casimirBlock_casimirScalar_eq_top :
     IsSemisimpleModule (UqSl2 q) V := by
   have : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -132,7 +140,7 @@ private theorem isSemisimpleModule_of_casimirBlock_casimirScalar_eq_top :
 end CasimirBlock
 
 /-- At a generic parameter, a finite-dimensional module equal to its Casimir block for some
-scalar `c` is semisimple. -/
+scalar {lean}`c` is semisimple. -/
 private theorem isSemisimpleModule_of_casimirBlock_eq_top [FiniteDimensional ℂ V]
     (hq : IsGenericQuantumParameter q) {c : ℂ} (hc : casimirBlock q V c = ⊤) :
     IsSemisimpleModule (UqSl2 q) V := by
@@ -144,8 +152,8 @@ private theorem isSemisimpleModule_of_casimirBlock_eq_top [FiniteDimensional ℂ
     exists_eq_casimirScalar_of_highest_weight_vector hq hc (mem_weightSpace_iff.mpr hk) hv0 he
   exact isSemisimpleModule_of_casimirBlock_casimirScalar_eq_top hq hc
 
-/-- **Complete reducibility.** At a generic parameter, every finite-dimensional
-`UqSl2 q`-module is semisimple. -/
+/-- *Complete reducibility.* At a generic parameter, every finite-dimensional
+{lean}`UqSl2 q`-module is semisimple. -/
 theorem isSemisimpleModule_of_finiteDimensional [FiniteDimensional ℂ V]
     (hq : IsGenericQuantumParameter q) : IsSemisimpleModule (UqSl2 q) V := by
   -- Each Casimir block is semisimple, and the Casimir blocks span the module.

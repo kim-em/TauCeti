@@ -6,30 +6,35 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants under free scalar extension
 
-Let `ρ` be a representation of a group `G` over a commutative ring `R`, and let `A` be a commutative
-`R`-algebra that is free as an `R`-module (for instance any field extension of a field `R`). Then
-the comparison map `A ⊗_R V^G → (A ⊗_R V)^G` (`Representation.invariantsBaseChangeMap`) is
-bijective, with no finiteness assumption on `G` or `V`
-(`Representation.invariantsBaseChangeEquivOfFree`). Unlike
-`Representation.invariantsBaseChangeMap_bijective`, this does not require `G` to be finitely
+Let $`\rho` be a representation of a group $`G` over a commutative ring $`R`, and let $`A` be a
+commutative $`R`-algebra that is free as an $`R`-module (for instance any field extension of a field
+$`R`). Then the comparison map $`A \otimes_R V^G \to (A \otimes_R V)^G`
+({name}`Representation.invariantsBaseChangeMap`) is bijective, with no finiteness assumption on $`G`
+or $`V` ({forward}`Representation.invariantsBaseChangeEquivOfFree`). Unlike
+{name}`Representation.invariantsBaseChangeMap_bijective`, this does not require $`G` to be finitely
 generated as a monoid.
 
-Proof: a `R`-basis `(bᵢ)` of `A` writes every `w ∈ A ⊗ V` uniquely as `∑ bᵢ ⊗ vᵢ`, and `G` acts on
-the coefficients `vᵢ` (`Representation.equivFinsuppOfBasisLeft_apply_fixed_of_baseChange`), so `w`
-is invariant exactly when every `vᵢ` is. Injectivity holds because free modules are flat.
+Proof: a $`R`-basis $`(b_i)` of $`A` writes every $`w \in A \otimes V` uniquely as
+$`\sum_i b_i \otimes v_i`, and $`G` acts on the coefficients $`v_i`
+({name}`Representation.equivFinsuppOfBasisLeft_apply_fixed_of_baseChange`), so $`w` is invariant
+exactly when every $`v_i` is. Injectivity holds because free modules are flat.
 
 ## Main results
 
-* `Representation.mem_baseChange_iff_fixed_of_free`: scalar extension of a submodule
+* {forward}`Representation.mem_baseChange_iff_fixed_of_free`: scalar extension of a submodule
   characterized by fixedness is again characterized by fixedness for free coefficients.
-* `Representation.invariantsBaseChangeMap_surjective_of_free`,
-  `Representation.invariantsBaseChangeMap_bijective_of_free`: the comparison map is surjective and
-  bijective for free coefficients.
-* `Representation.invariantsBaseChangeEquivOfFree`: `A ⊗_R V^G ≃ (A ⊗_R V)^G`.
+* {forward}`Representation.invariantsBaseChangeMap_surjective_of_free`,
+  {forward}`Representation.invariantsBaseChangeMap_bijective_of_free`: the comparison map is
+  surjective and bijective for free coefficients.
+* {forward}`Representation.invariantsBaseChangeEquivOfFree`:
+  $`A \otimes_R V^G \simeq (A \otimes_R V)^G`.
 -/
 
 public section
@@ -77,8 +82,9 @@ end CommSemiring
 variable {G R A V : Type*} [Group G] [CommRing R] [CommRing A] [Algebra R A] [Module.Free R A]
   [AddCommGroup V] [Module R V]
 
-/-- **Free scalar extension: every invariant comes from an invariant.** For `A` free over `R`, the
-comparison map `A ⊗_R V^G → (A ⊗_R V)^G` is surjective for every group `G`. -/
+/-- *Free scalar extension: every invariant comes from an invariant.* For {lean}`A` free over
+{lean}`R`, the comparison map $`A \otimes_R V^G \to (A \otimes_R V)^G` is surjective for every group
+{lean}`G`. -/
 theorem invariantsBaseChangeMap_surjective_of_free (ρ : Representation R G V) :
     Function.Surjective (ρ.invariantsBaseChangeMap (A := A)) := by
   rintro ⟨w, hw⟩
@@ -86,14 +92,15 @@ theorem invariantsBaseChangeMap_surjective_of_free (ρ : Representation R G V) :
     (fun v ↦ (mem_invariants ρ v).2) ((mem_invariants _ w).1 hw)
   exact ⟨y, Subtype.ext ((coe_invariantsBaseChangeMap ρ y).trans hy)⟩
 
-/-- **Free scalar extension commutes with invariants**: for `A` free over `R`, the comparison map
-`A ⊗_R V^G → (A ⊗_R V)^G` is bijective for every group `G`. -/
+/-- *Free scalar extension commutes with invariants*: for {lean}`A` free over {lean}`R`, the
+comparison map $`A \otimes_R V^G \to (A \otimes_R V)^G` is bijective for every group {lean}`G`. -/
 theorem invariantsBaseChangeMap_bijective_of_free (ρ : Representation R G V) :
     Function.Bijective (ρ.invariantsBaseChangeMap (A := A)) :=
   ⟨ρ.invariantsBaseChangeMap_injective, ρ.invariantsBaseChangeMap_surjective_of_free⟩
 
-/-- **Invariants of a free scalar extension**: `A ⊗_R V^G ≃ (A ⊗_R V)^G` for `A` free over `R` and
-any group `G`, by the comparison map `Representation.invariantsBaseChangeMap`. -/
+/-- *Invariants of a free scalar extension*: $`A \otimes_R V^G \simeq (A \otimes_R V)^G` for
+{lean}`A` free over {lean}`R` and any group {lean}`G`, by the comparison map
+{name}`Representation.invariantsBaseChangeMap`. -/
 noncomputable def invariantsBaseChangeEquivOfFree (ρ : Representation R G V) :
     A ⊗[R] ρ.invariants ≃ₗ[A] (baseChange A ρ).invariants :=
   LinearEquiv.ofBijective _ ρ.invariantsBaseChangeMap_bijective_of_free

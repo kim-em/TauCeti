@@ -8,13 +8,17 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Alternating.Four
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic Dixon computation for the alternating group of degree four
 
-This file certifies the exact character table of `A₄`.  Its four conjugacy classes have sizes
-`1`, `3`, `4`, and `4`; the last two are the two classes of three-cycles.  If `ζ` is the
-distinguished primitive sixth root in `TauCeti.Cyclotomic 6` and `ω = ζ²`, the ordinary table is
+This file certifies the exact character table of $`A_4`. Its four conjugacy classes have sizes $`1`,
+$`3`, $`4`, and $`4`; the last two are the two classes of three-cycles. If $`\zeta` is the
+distinguished primitive sixth root in {lean}`TauCeti.Cyclotomic 6` and $`\omega = \zeta^2`, the
+ordinary table is
 
 ```
 1  1   1    1
@@ -23,57 +27,62 @@ distinguished primitive sixth root in `TauCeti.Cyclotomic 6` and `ω = ζ²`, th
 3 -1   0    0
 ```
 
-The exponent of `A₄` is six.  The modular certificate uses the Dixon prime `7` and its primitive
-sixth root `3`.  The assembled solver uses the larger Dixon prime `13` and the root `4`, whose
-balanced residue window contains the central-character coefficients of absolute value four.  The
-entries of `alternatingGroupFourExactCentralCharacterTable` are the class sizes times the
-corresponding ordinary character values divided by the character degrees.  Reduction at the root
-modulo `7` sends its four rows to precisely the output of the executable modular eigenrow search;
-at the root modulo `13`, all conjugate reductions are pairwise distinct and reconstruct the exact
-table.  The exact checker then verifies, inside the computable coefficient-vector ring
-`Cyclotomic 6`, the central-character equations, the central-to-ordinary conversion, the
-degree-square identity, and Hermitian row orthogonality.
+The exponent of $`A_4` is six. The modular certificate uses the Dixon prime $`7` and its primitive
+sixth root $`3`. The assembled solver uses the larger Dixon prime $`13` and the root $`4`, whose
+balanced residue window contains the central-character coefficients of absolute value four. The
+entries of
+{forward (full := TauCeti.alternatingGroupFourExactCentralCharacterTable)}`alternatingGroupFourExactCentralCharacterTable`
+are the class sizes times the corresponding ordinary character values divided by the character
+degrees. Reduction at the root modulo $`7` sends its four rows to precisely the output of the
+executable modular eigenrow search; at the root modulo $`13`, all conjugate reductions are pairwise
+distinct and reconstruct the exact table. The exact checker then verifies, inside the computable
+coefficient-vector ring {forward_lean (ns := TauCeti)}`Cyclotomic 6`, the central-character
+equations, the central-to-ordinary conversion, the degree-square identity, and Hermitian row
+orthogonality.
 
 The two nonreal linear rows form a nontrivial Galois-conjugate pair, so the exact certificate
 simultaneously sees a nonlinear row and genuinely cyclotomic values.
 
 ## Main definitions
 
-* `TauCeti.alternatingGroupFourDixonPrimeData`: the prime `7` with primitive sixth root `3`.
-* `TauCeti.alternatingGroupFourSolverDixonPrimeData`: the prime `13` with primitive sixth root `4`.
-* `TauCeti.alternatingGroupFourExactCentralCharacterTable`: the exact central-character table.
-* `TauCeti.alternatingGroupFourExactCharacterTable`: the exact ordinary character table.
-* `TauCeti.alternatingGroupFourCharacterDegrees`: the degrees `1`, `1`, `1`, and `3`.
+* {forward}`TauCeti.alternatingGroupFourDixonPrimeData`: the prime $`7` with primitive sixth root
+  $`3`.
+* {forward}`TauCeti.alternatingGroupFourSolverDixonPrimeData`: the prime $`13` with primitive sixth
+  root $`4`.
+* {forward}`TauCeti.alternatingGroupFourExactCentralCharacterTable`: the exact central-character
+  table.
+* {forward}`TauCeti.alternatingGroupFourExactCharacterTable`: the exact ordinary character table.
+* {forward}`TauCeti.alternatingGroupFourCharacterDegrees`: the degrees $`1`, $`1`, $`1`, and $`3`.
 
 ## Main results
 
-* `TauCeti.complexEmbedding_alternatingGroupFourOmega`: the embedded cube root of unity is
-  `ω = exp (2πi/3)`.
-* `TauCeti.alternatingGroupFour_centralCharacterSearch`: the modular search returns exactly the
-  reductions of the four displayed central-character rows.
-* `TauCeti.star_alternatingGroupFourExactCharacterTable_row_one`: exact conjugation exchanges the
-  two nonreal linear rows.
-* `TauCeti.alternatingGroupFourExactCharacterTable_lift_conjugateResidues`: the structured lift
-  recovers every exact ordinary-table entry from its conjugate residues.
-* `TauCeti.isSome_dixonCyclotomicCharacterTable_alternatingGroupFour`: the assembled exact solver
-  succeeds on the certified data.
-* `TauCeti.isSome_characterTableDixon_alternatingGroupFour`: the assembled algorithm, searching for
-  its own prime, reaches `13` and succeeds there.
-* `TauCeti.isCyclotomicCharacterTableSpec_alternatingGroupFour`: the exact tables pass the
+* {forward}`TauCeti.complexEmbedding_alternatingGroupFourOmega`: the embedded cube root of unity is
+  $`\omega = \exp(2\pi i/3)`.
+* {forward}`TauCeti.alternatingGroupFour_centralCharacterSearch`: the modular search returns exactly
+  the reductions of the four displayed central-character rows.
+* {forward}`TauCeti.star_alternatingGroupFourExactCharacterTable_row_one`: exact conjugation
+  exchanges the two nonreal linear rows.
+* {forward}`TauCeti.alternatingGroupFourExactCharacterTable_lift_conjugateResidues`: the structured
+  lift recovers every exact ordinary-table entry from its conjugate residues.
+* {forward}`TauCeti.isSome_dixonCyclotomicCharacterTable_alternatingGroupFour`: the assembled exact
+  solver succeeds on the certified data.
+* {forward}`TauCeti.isSome_characterTableDixon_alternatingGroupFour`: the assembled algorithm,
+  searching for its own prime, reaches $`13` and succeeds there.
+* {forward}`TauCeti.isCyclotomicCharacterTableSpec_alternatingGroupFour`: the exact tables pass the
   executable cyclotomic certificate.
-* `TauCeti.isCharacterTableSpec_alternatingGroupFour`: the distinguished complex embedding of the
-  displayed ordinary table is a character table of `A₄`.
+* {forward}`TauCeti.isCharacterTableSpec_alternatingGroupFour`: the distinguished complex embedding
+  of the displayed ordinary table is a character table of $`A_4`.
 
 ## References
 
 The formal declaration order and proof plan follow
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.CyclicThree`.  The computation uses
-the Burnside--Dixon--Schneider framework and the classical table in J.-P. Serre, *Linear
-Representations of Finite Groups*, §5.2.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.CyclicThree`. The
+computation uses the Burnside--Dixon--Schneider framework and the classical table in J.-P. Serre,
+*Linear Representations of Finite Groups*, §5.2.
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic Computation 9
+* G. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic Computation 9
   (1990), 601--606.
 -/
 
@@ -88,8 +97,8 @@ local instance fact_prime_seven_alternatingFour : Fact (Nat.Prime 7) := ⟨by de
 private theorem sqrt_twelve : Nat.sqrt 12 = 3 := by
   exact ((Nat.eq_sqrt).2 (by norm_num)).symm
 
-/-- **`7` is a good Dixon prime for `A₄`**: it does not divide `12`, the exponent `6` divides
-`7 - 1`, and `2⌊√12⌋ = 6 < 7`. -/
+/-- *$`7` is a good Dixon prime for $`A_4`*: it does not divide $`12`, the exponent $`6` divides
+$`7 - 1`, and $`2\lfloor\sqrt{12}\rfloor = 6 < 7`. -/
 theorem isGoodDixonPrime_alternatingGroup_four_seven :
     IsGoodDixonPrime (alternatingGroup (Fin 4)) 7 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -99,7 +108,7 @@ theorem isGoodDixonPrime_alternatingGroup_four_seven :
   · rw [natCard_alternatingGroup_four, sqrt_twelve]
     norm_num
 
-/-- Dixon prime data for `A₄`: the prime `7`, with `3` as a primitive sixth root of unity. -/
+/-- Dixon prime data for $`A_4`: the prime $`7`, with $`3` as a primitive sixth root of unity. -/
 @[expose] def alternatingGroupFourDixonPrimeData :
     DixonPrimeData (alternatingGroup (Fin 4)) where
   p := 7
@@ -110,18 +119,19 @@ theorem isGoodDixonPrime_alternatingGroup_four_seven :
       (IsPrimitiveRoot.mk_of_lt (3 : ZMod 7) (by norm_num) (by decide)
         fun l hl0 hl6 => by interval_cases l <;> decide)
 
-/-- The prime carried by `TauCeti.alternatingGroupFourDixonPrimeData` is `7`. -/
+/-- The prime carried by {name}`TauCeti.alternatingGroupFourDixonPrimeData` is $`7`. -/
 @[simp]
 theorem alternatingGroupFourDixonPrimeData_p : alternatingGroupFourDixonPrimeData.p = 7 := rfl
 
-/-- The primitive sixth root carried by `TauCeti.alternatingGroupFourDixonPrimeData` is `3`. -/
+/-- The primitive sixth root carried by {name}`TauCeti.alternatingGroupFourDixonPrimeData` is $`3`.
+-/
 @[simp]
 theorem alternatingGroupFourDixonPrimeData_root :
     alternatingGroupFourDixonPrimeData.root = 3 := rfl
 
 local instance fact_prime_thirteen_alternatingFour : Fact (Nat.Prime 13) := ⟨by decide⟩
 
-/-- **`13` is a good Dixon prime for `A₄`.** -/
+/-- *$`13` is a good Dixon prime for $`A_4`.* -/
 theorem isGoodDixonPrime_alternatingGroup_four_thirteen :
     IsGoodDixonPrime (alternatingGroup (Fin 4)) 13 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -132,7 +142,7 @@ theorem isGoodDixonPrime_alternatingGroup_four_thirteen :
   · rw [natCard_alternatingGroup_four, sqrt_twelve]
     norm_num
 
-/-- Dixon prime data used by the assembled `A₄` solver: the prime `13`, with `4` as a
+/-- Dixon prime data used by the assembled $`A_4` solver: the prime $`13`, with $`4` as a
 primitive sixth root.  The larger prime is needed to reconstruct the central-character entries
 whose coefficients have absolute value four. -/
 @[expose] def alternatingGroupFourSolverDixonPrimeData :
@@ -145,13 +155,13 @@ whose coefficients have absolute value four. -/
       (IsPrimitiveRoot.mk_of_lt (4 : ZMod 13) (by norm_num) (by decide)
         fun l hl0 hl6 ↦ by interval_cases l <;> decide)
 
-/-- The prime carried by `TauCeti.alternatingGroupFourSolverDixonPrimeData` is `13`. -/
+/-- The prime carried by {name}`TauCeti.alternatingGroupFourSolverDixonPrimeData` is $`13`. -/
 @[simp]
 theorem alternatingGroupFourSolverDixonPrimeData_p :
     alternatingGroupFourSolverDixonPrimeData.p = 13 := rfl
 
-/-- The primitive sixth root carried by `TauCeti.alternatingGroupFourSolverDixonPrimeData` is
-`4`. -/
+/-- The primitive sixth root carried by {name}`TauCeti.alternatingGroupFourSolverDixonPrimeData` is
+$`4`. -/
 @[simp]
 theorem alternatingGroupFourSolverDixonPrimeData_root :
     alternatingGroupFourSolverDixonPrimeData.root = 4 := rfl
@@ -159,12 +169,12 @@ theorem alternatingGroupFourSolverDixonPrimeData_root :
 /-- The numbered conjugacy classes of the alternating group of degree four. -/
 abbrev AlternatingGroupFourClassIndex := Fin alternatingGroupFourClassData.numClasses
 
-/-- The primitive cube root `ζ²` in the sixth cyclotomic ring. -/
+/-- The primitive cube root $`\zeta^2` in the sixth cyclotomic ring. -/
 abbrev alternatingGroupFourOmega : Cyclotomic 6 := Cyclotomic.zeta 6 ^ 2
 
-/-- **The distinguished cube root of unity is `exp (2πi/3)`**: the embedding
-`TauCeti.Cyclotomic.complexEmbedding` sends `TauCeti.alternatingGroupFourOmega = ζ₆²` to
-`exp (2πi/6) ^ 2 = exp (2πi/3)`. -/
+/-- *The distinguished cube root of unity is $`\exp(2\pi i/3)`*: the embedding
+{name}`TauCeti.Cyclotomic.complexEmbedding` sends
+{name}`TauCeti.alternatingGroupFourOmega` $`= \zeta_6^2` to $`\exp(2\pi i/6)^2 = \exp(2\pi i/3)`. -/
 theorem complexEmbedding_alternatingGroupFourOmega :
     Cyclotomic.complexEmbedding alternatingGroupFourOmega =
       Complex.exp (2 * Real.pi * Complex.I / 3) := by
@@ -174,7 +184,7 @@ theorem complexEmbedding_alternatingGroupFourOmega :
   push_cast
   ring
 
-/-- **The exact central-character table of `A₄`.**  Columns are the identity, the class of
+/-- *The exact central-character table of $`A_4`.*  Columns are the identity, the class of
 double transpositions, and the two classes of three-cycles. -/
 def alternatingGroupFourExactCentralCharacterTable :
     Matrix AlternatingGroupFourClassIndex AlternatingGroupFourClassIndex (Cyclotomic 6) :=
@@ -196,7 +206,7 @@ theorem alternatingGroupFourExactCentralCharacterTable_apply
           1, -1,     0,       0] i j) := by
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The exact ordinary character table of `A₄`, in the same row and column order as the
+/-- The exact ordinary character table of $`A_4`, in the same row and column order as the
 central-character table. -/
 def alternatingGroupFourExactCharacterTable :
     Matrix AlternatingGroupFourClassIndex AlternatingGroupFourClassIndex (Cyclotomic 6) :=
@@ -222,13 +232,13 @@ theorem alternatingGroupFourExactCharacterTable_apply
 def alternatingGroupFourCharacterDegrees : AlternatingGroupFourClassIndex → ℕ :=
   ![1, 1, 1, 3]
 
-/-- The entries of the degree vector are `1`, `1`, `1`, and `3`. -/
+/-- The entries of the degree vector are $`1`, $`1`, $`1`, and $`3`. -/
 @[simp]
 theorem alternatingGroupFourCharacterDegrees_apply (i : AlternatingGroupFourClassIndex) :
     alternatingGroupFourCharacterDegrees i = ![1, 1, 1, 3] i := by
   rfl
 
-/-- Exact conjugation exchanges the two nonreal linear rows of the `A₄` table. -/
+/-- Exact conjugation exchanges the two nonreal linear rows of the $`A_4` table. -/
 theorem star_alternatingGroupFourExactCharacterTable_row_one
     (j : AlternatingGroupFourClassIndex) :
     star (alternatingGroupFourExactCharacterTable ⟨1, by simp⟩ j) =
@@ -256,14 +266,14 @@ theorem isModularEigenrow_alternatingGroupFourExactCentralCharacterTable
   rw [alternatingGroupFourClassData.isModularEigenrow_iff]
   fin_cases i <;> decide
 
-/-- **The displayed exact `A₄` tables pass the cyclotomic character-table certificate.** -/
+/-- *The displayed exact $`A_4` tables pass the cyclotomic character-table certificate.* -/
 theorem isCyclotomicCharacterTableSpec_alternatingGroupFour :
     alternatingGroupFourClassData.IsCyclotomicCharacterTableSpec 6
       alternatingGroupFourExactCentralCharacterTable alternatingGroupFourExactCharacterTable
       alternatingGroupFourCharacterDegrees := by
   decide
 
-/-- The executable exact cyclotomic checker accepts the displayed `A₄` tables. -/
+/-- The executable exact cyclotomic checker accepts the displayed $`A_4` tables. -/
 theorem cyclotomicCharacterTableChecker_alternatingGroupFour :
     alternatingGroupFourClassData.cyclotomicCharacterTableChecker 6
       alternatingGroupFourExactCentralCharacterTable alternatingGroupFourExactCharacterTable
@@ -271,8 +281,8 @@ theorem cyclotomicCharacterTableChecker_alternatingGroupFour :
   (alternatingGroupFourClassData.cyclotomicCharacterTableChecker_eq_true_iff 6 _ _ _).2
     isCyclotomicCharacterTableSpec_alternatingGroupFour
 
-/-- The displayed exact central-character rows reduced at the primitive sixth root `3` modulo
-`7`. -/
+/-- The displayed exact central-character rows reduced at the primitive sixth root $`3` modulo
+$`7`. -/
 def alternatingGroupFourModularCentralRows :
     Finset (AlternatingGroupFourClassIndex → ZMod 7) :=
   alternatingGroupFourClassData.rowsOfMap
@@ -311,8 +321,8 @@ theorem card_alternatingGroupFourModularCentralRows :
     alternatingGroupFourModularCentralRows.card = 4 := by
   decide
 
-/-- **The executable modular central-character search for `A₄` returns precisely the four
-reductions of the displayed exact central-character rows.** -/
+/-- *The executable modular central-character search for $`A_4` returns precisely the four
+reductions of the displayed exact central-character rows.* -/
 theorem alternatingGroupFour_centralCharacterSearch :
     alternatingGroupFourClassData.centralCharacterSearch (F := ZMod 7) =
       alternatingGroupFourModularCentralRows := by
@@ -341,8 +351,8 @@ theorem alternatingGroupFourExactCharacterTable_natAbs_coeff_le_sqrt
   rw [natCard_alternatingGroup_four, sqrt_twelve]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
 
-/-- **The structured cyclotomic lift recovers every exact ordinary-table entry from its residues
-at the two conjugate primitive sixth roots modulo `7`.** -/
+/-- *The structured cyclotomic lift recovers every exact ordinary-table entry from its residues
+at the two conjugate primitive sixth roots modulo $`7`.* -/
 theorem alternatingGroupFourExactCharacterTable_lift_conjugateResidues
     (i j : AlternatingGroupFourClassIndex) :
     Cyclotomic.lift 6 alternatingGroupFourDixonPrimeData.root
@@ -359,7 +369,7 @@ theorem alternatingGroupFourExactCharacterTable_lift_conjugateResidues
   rw [exponent_alternatingGroup_four] at hLift
   exact hLift (alternatingGroupFourExactCharacterTable_natAbs_coeff_le_sqrt i j)
 
-/-- **The assembled cyclotomic Dixon--Schneider solver succeeds on the certified `A₄` data.** -/
+/-- *The assembled cyclotomic Dixon--Schneider solver succeeds on the certified $`A_4` data.* -/
 theorem isSome_dixonCyclotomicCharacterTable_alternatingGroupFour :
     (alternatingGroupFourClassData.dixonCyclotomicCharacterTable? 6
       alternatingGroupFourSolverDixonPrimeData).isSome = true := by
@@ -371,7 +381,7 @@ theorem isSome_dixonCyclotomicCharacterTable_alternatingGroupFour :
   rw [alternatingGroupFourSolverDixonPrimeData_p]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
 
-/-- The displayed exact ordinary table, embedded in `ℂ` and reindexed by actual conjugacy
+/-- The displayed exact ordinary table, embedded in $`\mathbb{C}` and reindexed by actual conjugacy
 classes. -/
 noncomputable def alternatingGroupFourComplexCharacterTable :
     Matrix (Fin (Nat.card (ConjClasses (alternatingGroup (Fin 4)))))
@@ -400,15 +410,15 @@ theorem alternatingGroupFourComplexCharacterTable_apply_classOf
       Cyclotomic.complexEmbedding (alternatingGroupFourExactCharacterTable i j) := by
   exact alternatingGroupFourClassData.complexTableOfCyclotomic_apply_classOf 6 _ _ _
 
-/-- **The embedded exact `A₄` table satisfies the complex character-table specification.** -/
+/-- *The embedded exact $`A_4` table satisfies the complex character-table specification.* -/
 theorem isCharacterTableSpec_alternatingGroupFour :
     IsCharacterTableSpec (alternatingGroup (Fin 4))
       alternatingGroupFourComplexCharacterTable :=
   isCyclotomicCharacterTableSpec_alternatingGroupFour.isCharacterTableSpec
 
-/-- **The Burnside--Dixon--Schneider algorithm computes a character table of `A₄` with its own
-choice of prime.** Its search tries `7` and then `13`, finds the primitive sixth root `4` modulo
-`13`, and the solver succeeds there whatever it found at `7`. -/
+/-- *The Burnside--Dixon--Schneider algorithm computes a character table of $`A_4` with its own
+choice of prime.* Its search tries $`7` and then $`13`, finds the primitive sixth root $`4` modulo
+$`13`, and the solver succeeds there whatever it found at $`7`. -/
 theorem isSome_characterTableDixon_alternatingGroupFour :
     (alternatingGroupFourClassData.characterTableDixon? 6
       exponent_alternatingGroup_four.symm 2).isSome = true :=

@@ -8,52 +8,59 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.CentralCharacter
 public import TauCeti.RepresentationTheory.CharacterTable.Values
 public import TauCeti.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Burnside's vanishing theorem for character values
 
-Let `χ` be the character of an irreducible representation of a finite group `G`, and let `g` be an
-element whose conjugacy class `C` has size coprime to the degree `χ(1)`. Then `χ(g)` is as far from
-generic as it can be: either it vanishes, or it has the largest absolute value a character value
-can have, namely `χ(1)`.
+Let $`\chi` be the character of an irreducible representation of a finite group $`G`, and let $`g`
+be an element whose conjugacy class $`C` has size coprime to the degree $`\chi(1)`. Then $`\chi(g)`
+is as far from generic as it can be: either it vanishes, or it has the largest absolute value a
+character value can have, namely $`\chi(1)`.
 
 The proof has two halves.
 
-*The arithmetic of the average.* Bézout writes `1 = a·|C| + b·χ(1)` with integers `a` and `b`, so
+_The arithmetic of the average._ Bézout writes $`1 = a\cdot|C| + b\cdot\chi(1)` with integers $`a`
+and $`b`, so
 
-`χ(g) / χ(1) = a · (|C| χ(g) / χ(1)) + b · χ(g) = a · ωᵪ(K_C) + b · χ(g)`,
+$`\chi(g) / \chi(1) = a \cdot (|C| \chi(g) / \chi(1)) + b \cdot \chi(g) = a \cdot \omega_\chi(K_C) + b \cdot \chi(g)`,
 
-with `ωᵪ` the central character and `K_C` the class sum. Both `ωᵪ(K_C)` and `χ(g)` are algebraic
-integers (`TauCeti.Representation.isIntegral_centralCharacter_classSumCenter` and
-`Representation.isIntegral_char`), so the average `χ(g) / χ(1)` is one too. That is
-`Representation.isIntegral_char_div_finrank`, proved over any algebraically closed field. This
-first half is where the coprimality is spent.
+with {forward_lean}`ωᵪ` the central character and $`K_C` the class sum. Both $`\omega_\chi(K_C)` and
+$`\chi(g)` are algebraic integers
+({name}`TauCeti.Representation.isIntegral_centralCharacter_classSumCenter` and
+{name}`Representation.isIntegral_char`), so the average $`\chi(g) / \chi(1)` is one too. That is
+{forward}`Representation.isIntegral_char_div_finrank`, proved over any algebraically closed field.
+This first half is where the coprimality is spent.
 
-*Kronecker's theorem.* Over `ℂ` the value `χ(g)` is a sum of `χ(1)` roots of unity, so once the
-average is known to be an algebraic integer the dichotomy follows, with no arithmetic hypothesis of
-its own: this is `TauCeti.sum_eq_zero_or_norm_sum_eq_card_of_isIntegral`.
+_Kronecker's theorem._ Over $`\mathbb{C}` the value $`\chi(g)` is a sum of $`\chi(1)` roots of
+unity, so once the average is known to be an algebraic integer the dichotomy follows, with no
+arithmetic hypothesis of its own: this is
+{name}`TauCeti.sum_eq_zero_or_norm_sum_eq_card_of_isIntegral`.
 
-The classical use of the dichotomy is Burnside's `pᵃqᵇ` theorem, which applies it to an element
-whose class has prime-power size. Turning the second alternative `‖χ(g)‖ = χ(1)` into the
-statement that `ρ g` is a scalar is the equality case of the triangle inequality for a sum of roots
-of unity, `Representation.exists_apply_eq_smul_of_norm_char_eq_finrank`; combined with the dichotomy
-it gives `Representation.char_eq_zero_or_exists_apply_eq_smul`, the form of Isaacs' Theorem 3.8.
+The classical use of the dichotomy is Burnside's $`p^aq^b` theorem, which applies it to an element
+whose class has prime-power size. Turning the second alternative $`\|\chi(g)\| = \chi(1)` into the
+statement that $`\rho g` is a scalar is the equality case of the triangle inequality for a sum of
+roots of unity, {name}`Representation.exists_apply_eq_smul_of_norm_char_eq_finrank`; combined with
+the dichotomy it gives {forward}`Representation.char_eq_zero_or_exists_apply_eq_smul`, the form of
+Isaacs' Theorem 3.8.
 
 ## Main statements
 
-* `Representation.isIntegral_char_div_finrank` and its bundled form
-  `FDRep.isIntegral_char_div_finrank`: when the class size and the degree are coprime, the average
-  `χ(g) / χ(1)` is an algebraic integer.
-* `Representation.char_eq_zero_or_norm_char_eq_finrank` and its bundled form
-  `FDRep.char_eq_zero_or_norm_char_eq_finrank`: **Burnside's vanishing theorem**, the dichotomy
-  `χ(g) = 0 ∨ ‖χ(g)‖ = χ(1)`.
-* `Representation.char_eq_zero_or_exists_apply_eq_smul` and its bundled form
-  `FDRep.char_eq_zero_or_exists_apply_eq_smul`: the same dichotomy with the second alternative
-  read as `ρ g` being a scalar.
+* {forward}`Representation.isIntegral_char_div_finrank` and its bundled form
+  {forward}`FDRep.isIntegral_char_div_finrank`: when the class size and the degree are coprime, the
+  average $`\chi(g) / \chi(1)` is an algebraic integer.
+* {forward}`Representation.char_eq_zero_or_norm_char_eq_finrank` and its bundled form
+  {forward}`FDRep.char_eq_zero_or_norm_char_eq_finrank`: *Burnside's vanishing theorem*, the
+  dichotomy $`\chi(g) = 0 \lor \|\chi(g)\| = \chi(1)`.
+* {forward}`Representation.char_eq_zero_or_exists_apply_eq_smul` and its bundled form
+  {forward}`FDRep.char_eq_zero_or_exists_apply_eq_smul`: the same dichotomy with the second
+  alternative read as $`\rho g` being a scalar.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 3.8.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 3.8.
 -/
 
 public section
@@ -68,13 +75,13 @@ section Integrality
 variable {k G V : Type*} [Field k] [IsAlgClosed k] [Group G] [Finite G]
   [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 
-/-- **The average of an irreducible character over its degree is an algebraic integer**, whenever
-the size of the conjugacy class of `g` is coprime to the degree.
+/-- *The average of an irreducible character over its degree is an algebraic integer*, whenever
+the size of the conjugacy class of {lean}`g` is coprime to the degree.
 
-Bézout splits `χ(g) / χ(1)` as an integer combination of the central-character value
-`ωᵪ(K_C) = |C| χ(g) / χ(1)` and of `χ(g)`, both of which are algebraic integers. No hypothesis on
-the characteristic is needed: if the degree happens to vanish in `k` the quotient is `0`, which is
-an algebraic integer for the trivial reason. -/
+Bézout splits $`\chi(g) / \chi(1)` as an integer combination of the central-character value
+$`\omega_\chi(K_C) = |C| \chi(g) / \chi(1)` and of $`\chi(g)`, both of which are algebraic integers.
+No hypothesis on the characteristic is needed: if the degree happens to vanish in {lean}`k` the
+quotient is $`0`, which is an algebraic integer for the trivial reason. -/
 theorem isIntegral_char_div_finrank (ρ : Representation k G V)
     [ρ.IsIrreducible] {g : G}
     (h : (Nat.card (ConjClasses.mk g).carrier).Coprime (finrank k V)) :
@@ -124,13 +131,13 @@ section Complex
 
 variable {G V : Type*} [Group G] [Finite G] [AddCommGroup V] [Module ℂ V] [FiniteDimensional ℂ V]
 
-/-- **Burnside's vanishing theorem.** If the conjugacy class of `g` has size coprime to the degree
-of an irreducible complex representation `ρ`, then its character either vanishes at `g` or attains
-there the maximum absolute value `χ(1)` that any character value can have.
+/-- *Burnside's vanishing theorem.* If the conjugacy class of {lean}`g` has size coprime to the
+degree of an irreducible complex representation {lean}`ρ`, then its character either vanishes at
+{lean}`g` or attains there the maximum absolute value $`\chi(1)` that any character value can have.
 
-The average `χ(g) / χ(1)` is an algebraic integer (`Representation.isIntegral_char_div_finrank`)
-and `χ(g)` is a sum of `χ(1)` roots of unity, so Kronecker's theorem leaves no other
-possibility. -/
+The average $`\chi(g) / \chi(1)` is an algebraic integer
+({name}`Representation.isIntegral_char_div_finrank`) and $`\chi(g)` is a sum of $`\chi(1)` roots of
+unity, so Kronecker's theorem leaves no other possibility. -/
 theorem char_eq_zero_or_norm_char_eq_finrank
     (ρ : Representation ℂ G V) [ρ.IsIrreducible] {g : G}
     (h : (Nat.card (ConjClasses.mk g).carrier).Coprime (finrank ℂ V)) :
@@ -145,10 +152,10 @@ theorem char_eq_zero_or_norm_char_eq_finrank
   · exact Or.inl (hsum.trans h0)
   · exact Or.inr (by rw [hsum, h1, hcard])
 
-/-- **Burnside's vanishing theorem, scalar form** (Isaacs, Theorem 3.8). If the conjugacy class of
-`g` has size coprime to the degree of an irreducible complex representation `ρ`, then either its
-character vanishes at `g`, or `ρ g` is a scalar `μ • 1`, that is, `g` lies in the centre `Z(χ)` of
-the character (Isaacs, Lemma 2.27). -/
+/-- *Burnside's vanishing theorem, scalar form* (Isaacs, Theorem 3.8). If the conjugacy class of
+{lean}`g` has size coprime to the degree of an irreducible complex representation {lean}`ρ`, then
+either its character vanishes at {lean}`g`, or {lean}`ρ g` is a scalar $`\mu \cdot 1`, that is,
+{lean}`g` lies in the centre $`Z(\chi)` of the character (Isaacs, Lemma 2.27). -/
 theorem char_eq_zero_or_exists_apply_eq_smul
     (ρ : Representation ℂ G V) [ρ.IsIrreducible] {g : G}
     (h : (Nat.card (ConjClasses.mk g).carrier).Coprime (finrank ℂ V)) :
@@ -167,7 +174,7 @@ section Bundled
 
 variable {G : Type*} [Group G] [Finite G]
 
-/-- **The average of an irreducible character over its degree is an algebraic integer**, for a
+/-- *The average of an irreducible character over its degree is an algebraic integer*, for a
 bundled finite-dimensional representation over an algebraically closed field. -/
 theorem isIntegral_char_div_finrank {k : Type*} [Field k] [IsAlgClosed k]
     (X : FDRep k G) [_root_.Representation.IsIrreducible X.ρ] {g : G}
@@ -175,14 +182,14 @@ theorem isIntegral_char_div_finrank {k : Type*} [Field k] [IsAlgClosed k]
     IsIntegral ℤ (X.character g / (finrank k X : k)) :=
   Representation.isIntegral_char_div_finrank X.ρ h
 
-/-- **Burnside's vanishing theorem**, for a bundled finite-dimensional complex representation. -/
+/-- *Burnside's vanishing theorem*, for a bundled finite-dimensional complex representation. -/
 theorem char_eq_zero_or_norm_char_eq_finrank (X : FDRep ℂ G)
     [_root_.Representation.IsIrreducible X.ρ] {g : G}
     (h : (Nat.card (ConjClasses.mk g).carrier).Coprime (finrank ℂ X)) :
     X.character g = 0 ∨ ‖X.character g‖ = finrank ℂ X :=
   Representation.char_eq_zero_or_norm_char_eq_finrank X.ρ h
 
-/-- **Burnside's vanishing theorem, scalar form**, for a bundled finite-dimensional complex
+/-- *Burnside's vanishing theorem, scalar form*, for a bundled finite-dimensional complex
 representation. -/
 theorem char_eq_zero_or_exists_apply_eq_smul (X : FDRep ℂ G)
     [_root_.Representation.IsIrreducible X.ρ] {g : G}

@@ -11,19 +11,21 @@ public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Ring
 
+set_option doc.verso true
+
 /-!
 # Vandermonde convolution for symmetric quantum binomials
 
 The symmetric normalization gives the convolution
-`[m+n choose r]_q = ∑_{a+b=r} q^(n*a-m*b) [m choose a]_q [n choose b]_q`.
+$`\binom{m+n}{r}_q = \sum_{a+b=r} q^{n a - m b} \binom{m}{a}_q \binom{n}{b}_q`.
 We prove it for every nonzero parameter in a semifield, including roots of unity and
-`q = 1`. In particular no quantum factorial is cancelled. This is the nonnegative-upper-index
+$`q = 1`. In particular no quantum factorial is cancelled. This is the nonnegative-upper-index
 identity underlying convolution of integral Gaussian coefficients and toral weight formulas.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, §1.3, for symmetric Gaussian coefficients.
-* V. Kac and P. Cheung, *Quantum Calculus*, Chapter 5, for quantum binomial identities.
+* G. Lusztig, _Introduction to Quantum Groups_, §1.3, for symmetric Gaussian coefficients.
+* V. Kac and P. Cheung, _Quantum Calculus_, Chapter 5, for quantum binomial identities.
 -/
 
 public section
@@ -50,9 +52,9 @@ private lemma vandermonde_step (hq : q ≠ 0) (m n a b : ℕ) {r : ℕ}
   simp only [mul_add, add_mul, ← mul_assoc, ← zpow_add₀ hq]
   congr 4 <;> ring
 
-/-- **Quantum Vandermonde convolution**, in the symmetric normalization. The exponent is
-`n*a-m*b`, and the formula remains valid at roots of unity because it involves no division
-by quantum integers. -/
+/-- *Quantum Vandermonde convolution*, in the symmetric normalization. The exponent is
+$`n\cdot a-m\cdot b`, and the formula remains valid at roots of unity because it involves no
+division by quantum integers. -/
 theorem quantumBinomial_add_left_eq (hq : q ≠ 0) (m n r : ℕ) :
     quantumBinomial q (m + n) r =
       ∑ p ∈ antidiagonal r, q ^ ((n : ℤ) * p.1 - (m : ℤ) * p.2) *

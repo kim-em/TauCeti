@@ -7,47 +7,48 @@ module
 
 public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.Irreducible.Absolute.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Absolute simplicity of Schurian simple modules under scalar extension
 
-A simple module whose endomorphism ring is one-dimensional over the ground field
-is *absolutely simple*: it stays simple after every scalar extension. This file
-proves that statement for representations of a monoid over any field: if
-`ρ` is a finite-dimensional representation of a monoid `G` over a field
-`k`, the module `ρ.asModule` over the monoid algebra `k[G]` is simple, and its
-endomorphism ring has dimension one over `k`, then for every field extension
-`L` of `k` the base-changed module `(baseChange L ρ).asModule` is a simple
-module over `L[G]`
-(`Representation.isSimpleModule_asModule_baseChange_of_finrank_end_eq_one`).
+A simple module whose endomorphism ring is one-dimensional over the ground field is _absolutely
+simple_: it stays simple after every scalar extension. This file proves that statement for
+representations of a monoid over any field: if $`\rho` is a finite-dimensional representation of a
+monoid $`G` over a field $`k`, the module {name}`Representation.asModule` of ρ over the monoid
+algebra $`k[G]` is simple, and its endomorphism ring has dimension one over $`k`, then for every
+field extension $`L` of $`k` the base-changed module {name}`Representation.asModule` of
+{name}`Representation.baseChange` L ρ is a simple module over $`L[G]`
+({forward}`Representation.isSimpleModule_asModule_baseChange_of_finrank_end_eq_one`).
 
-The proof goes through absolute irreducibility, not semisimplicity. Simplicity
-of `ρ.asModule` is irreducibility of `ρ`
-(`Representation.irreducible_iff_isSimpleModule_asModule`), and the
-one-dimensionality hypothesis transports along
-`Representation.IntertwiningMap.equivAlgEnd` to the intertwining space
-`IntertwiningMap ρ ρ`, and Mathlib's
-`Algebra.finrank_eq_one_iff_bijective_algebraMap` then says that
-`algebraMap k (IntertwiningMap ρ ρ)` is surjective, so every intertwiner is a
-scalar. Jacobson density in spanning form (over any field) then says the
-operators `ρ g` span `Module.End k V`, which is `ρ.IsAbsolutelyIrreducible`
-(the general lemma
-`Representation.IsIrreducible.isAbsolutelyIrreducible_of_algebraMap_intertwiningMap_surjective`
-in `Irreducible/Absolute.lean`); absolute irreducibility is invariant under
-extension of scalars (`Representation.isAbsolutelyIrreducible_baseChange_iff`),
-and an absolutely irreducible representation is irreducible, hence simple as a
-module over the monoid algebra. No perfectness hypothesis is needed: the
-density route never asks scalar extension to preserve semisimplicity.
+The proof goes through absolute irreducibility, not semisimplicity. Simplicity of
+$`\operatorname{asModule}(\rho)` is irreducibility of $`\rho`
+({name}`Representation.irreducible_iff_isSimpleModule_asModule`), and the one-dimensionality
+hypothesis transports along {name}`Representation.IntertwiningMap.equivAlgEnd` to the intertwining
+space {name}`Representation.IntertwiningMap` ρ ρ, and Mathlib's
+{name}`Algebra.finrank_eq_one_iff_bijective_algebraMap` then says that {name}`algebraMap` from k to
+{name}`Representation.IntertwiningMap` ρ ρ is surjective, so every intertwiner is a scalar. Jacobson
+density in spanning form (over any field) then says the operators $`\rho g` span {name}`Module.End`
+k V, the $`k`-linear endomorphisms of $`V`, which is {name}`Representation.IsAbsolutelyIrreducible`
+ρ (the general lemma
+{name}`Representation.IsIrreducible.isAbsolutelyIrreducible_of_algebraMap_intertwiningMap_surjective`
+in {module}`TauCeti.RepresentationTheory.Irreducible.Absolute`); absolute irreducibility is
+invariant under extension of scalars
+({name}`Representation.isAbsolutelyIrreducible_baseChange_iff`), and an absolutely irreducible
+representation is irreducible, hence simple as a module over the monoid algebra. No perfectness
+hypothesis is needed: the density route never asks scalar extension to preserve semisimplicity.
 
 ## Main results
 
-* `Representation.isSimpleModule_asModule_baseChange_of_finrank_end_eq_one`:
+* {forward}`Representation.isSimpleModule_asModule_baseChange_of_finrank_end_eq_one`:
   a Schurian simple representation over any field stays simple under
   scalar extension to any field extension.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge
   University Press (2016), Chapter 9: splitting fields and scalar extension of
   simple modules.
 -/
@@ -61,12 +62,12 @@ namespace Representation
 variable {k L G V : Type*} [Field k] [Field L] [Algebra k L] [Monoid G]
   [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 
-/-- **Absolute simplicity of a Schurian simple representation.** Let `ρ` be a
-finite-dimensional representation of a monoid `G` over a field `k`,
-simple as a module over the monoid algebra `k[G]`, and suppose its
-endomorphism ring over `k[G]` has dimension one over `k`. Then for every field
-extension `L` of `k`, the base-changed representation `L ⊗[k] ρ` is simple as
-a module over `L[G]`. -/
+/-- *Absolute simplicity of a Schurian simple representation.* Let {lean}`ρ` be a
+finite-dimensional representation of a monoid {lean}`G` over a field {lean}`k`,
+simple as a module over the monoid algebra $`k[G]`, and suppose its
+endomorphism ring over $`k[G]` has dimension one over {lean}`k`. Then for every field
+extension {lean}`L` of {lean}`k`, the base-changed representation $`L \otimes_{k} \rho` is simple as
+a module over $`L[G]`. -/
 theorem isSimpleModule_asModule_baseChange_of_finrank_end_eq_one
     (ρ : Representation k G V) [IsSimpleModule k[G] ρ.asModule]
     (h : Module.finrank k (Module.End k[G] ρ.asModule) = 1) :

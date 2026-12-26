@@ -10,25 +10,30 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Eigenv
 import Mathlib.Data.Finset.Sort
 import Mathlib.Data.List.Lex
 import Mathlib.Data.List.OfFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Enumerating the modular central-character rows
 
-`TauCeti.ClassData.centralCharacterRows` lists the output of the certified common-eigenspace
-search without enumerating the ambient space of row vectors. It sorts only the surviving rows,
-lexicographically by the coordinate ranks supplied by `FinEnum`.
+{forward}`TauCeti.ClassData.centralCharacterRows` lists the output of the certified
+common-eigenspace search without enumerating the ambient space of row vectors. It sorts only the
+surviving rows, lexicographically by the coordinate ranks supplied by {name}`FinEnum`.
 
-Both the rational and cyclotomic Dixon solvers need an executable numbering of these rows.
-The list has no duplicates, its finite-set image is exactly `centralCharacterSearch`, and its
-ordering is given by `pairwise_centralCharacterRows`. No good-prime or splitting assumption is
-needed.
+Both the rational and cyclotomic Dixon solvers need an executable numbering of these rows. The list
+has no duplicates, its finite-set image is exactly
+{name (full := TauCeti.ClassData.centralCharacterSearch)}`centralCharacterSearch`, and its ordering
+is given by
+{forward (full := TauCeti.ClassData.pairwise_centralCharacterRows)}`pairwise_centralCharacterRows`.
+No good-prime or splitting assumption is needed.
 
 The comparison constructs coordinate lists of length the number of conjugacy classes. It does
-not use the `FinEnum` instance on the row type, which itself enumerates all possible rows.
+not use the {name}`FinEnum` instance on the row type, which itself enumerates all possible rows.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numer. Math. **10** (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numer. Math. *10* (1967),
   446–450.
 -/
 

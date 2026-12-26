@@ -9,20 +9,24 @@ public import TauCeti.RepresentationTheory.CharacterModule.Basic
 public import TauCeti.Algebra.Module.CharacterModule.Trace.Dual
 public import TauCeti.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Equivariant trace comparison of finite coefficient duals
 
-A Matlis trace `ℓ : R →+ ℚ/ℤ` identifies the linear dual of an `R`-module with its additive
-character dual. For a representation, this identification respects the contragredient action
-and every common character twist. Thus the same comparison can be used with the cyclotomic
-twist in finite Tate duality. The source module need not be free.
+A Matlis trace $`\ell`, an additive homomorphism from $`R` to $`\mathbb{Q}/\mathbb{Z}`, identifies
+the linear dual of an $`R`-module with its additive character dual. For a representation, this
+identification respects the contragredient action and every common character twist. Thus the same
+comparison can be used with the cyclotomic twist in finite Tate duality. The source module need not
+be free.
 
-The comparison is the existing `CharacterModule.IsMatlisGenerator.dualEquiv`, bundled as an
-equivalence of representations. The underlying linear equivalence retains the existing
-naturality and unit-scaling API, so the choice of trace and coefficient maps can be compared
-without additional representation-specific formulas.
-Import `TauCeti.RepresentationTheory.Character.Twist` and apply `Representation.Equiv.charTwist`
-to obtain the comparison with any common character twist.
+The comparison is the existing {name}`CharacterModule.IsMatlisGenerator.dualEquiv`, bundled as an
+equivalence of representations. The underlying linear equivalence retains the existing naturality
+and unit-scaling API, so the choice of trace and coefficient maps can be compared without additional
+representation-specific formulas. Import
+{module -checked}`TauCeti.RepresentationTheory.Character.Twist` and apply
+{name (scope := "TauCeti.RepresentationTheory.Character.Twist")}`Representation.Equiv.charTwist` to
+obtain the comparison with any common character twist.
 
 This file concerns the coefficient representations. Identifying the twisted additive characters
 with homomorphisms into roots of unity, and transporting arithmetic cup products, require the

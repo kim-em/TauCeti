@@ -11,76 +11,98 @@ public import TauCeti.QuantumGroups.UqSl2.LadderModule.Basic
 
 import Mathlib.Tactic
 import TauCeti.Data.Nat.Choose.Cast
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The classical specialization of the positive ladder modules of `U_q(sl₂)`
+# The classical specialization of the positive ladder modules of $`U_q(sl_2)`
 
-In the ladder basis `v₀, …, v_m`, the positive ladder module `L_m^+` of `UqSl2 q` has matrices
-whose entries are Laurent polynomials with integer coefficients in `v`, evaluated at `v = q`:
+In the ladder basis $`v_0, \ldots, v_m`, the positive ladder module $`L_m^+` of
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q` has matrices whose entries are Laurent
+polynomials with integer coefficients in $`v`, evaluated at $`v = q`:
 
-* `ladderMatrixE m`, with `E v_j = [m - j + 1]_v v_(j - 1)`;
-* `ladderMatrixF m`, with `F v_j = [j + 1]_v v_(j + 1)`;
-* `ladderMatrixK m`, the diagonal matrix with entries `v^(m - 2j)`;
-* `ladderMatrixH m`, the diagonal matrix with entries `[m - 2j]_v`, which at `v = q` is the
-  matrix of `E F - F E = (K - K⁻¹) / (q - q⁻¹)`.
+* {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`ladderMatrixE m`, with
+  $`E v_j = [m - j + 1]_v v_{j - 1}`;
+* {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`ladderMatrixF m`, with
+  $`F v_j = [j + 1]_v v_{j + 1}`;
+* {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`ladderMatrixK m`, the diagonal matrix with
+  entries $`v^{m - 2j}`;
+* {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`ladderMatrixH m`, the diagonal matrix with
+  entries $`[m - 2j]_v`, which at $`v = q` is the matrix of
+  $`E F - F E = (K - K^{-1}) / (q - q^{-1})`.
 
-Here `[r]_v` is the Laurent quantum integer `TauCeti.laurentQuantumInteger r`. This integral form
-describes the whole positive family at once, and it also makes sense at `v = 1`, where the quantum
-integers become ordinary integers. There `E`, `F` and `H` become the integer matrices
+Here $`[r]_v` is the Laurent quantum integer {forward_lean}`TauCeti.laurentQuantumInteger r`. This
+integral form describes the whole positive family at once, and it also makes sense at $`v = 1`,
+where the quantum integers become ordinary integers. There $`E`, $`F` and $`H` become the integer
+matrices
 
-`E v_j = (m - j + 1) v_(j - 1)`, `F v_j = (j + 1) v_(j + 1)`, `H v_j = (m - 2j) v_j`,
+$`E v_j = (m - j + 1) v_{j - 1}`, $`F v_j = (j + 1) v_{j + 1}`, $`H v_j = (m - 2j) v_j`,
 
-which satisfy the relations of the standard basis of `sl₂`. Over any commutative ring `K` they
-therefore define an action of `LieAlgebra.SpecialLinear.sl (Fin 2) K` on `K^(m+1)`, the classical
-specialization `ClassicalLadder K m` of `L_m^+`. This is a statement about the matrices of one
-family of representations; substituting `q = 1` into the presentation of `UqSl2 q`, whose
-commutator relation has the denominator `q - q⁻¹`, does not produce the enveloping algebra of
-`sl₂`.
+which satisfy the relations of the standard basis of $`sl_2`. Over any commutative ring $`K` they
+therefore define an action of {name}`LieAlgebra.SpecialLinear.sl` indexed by {name}`Fin` 2 over $`K`
+on $`K^{m+1}`, the classical specialization
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`ClassicalLadder K m` of $`L_m^+`. This is a
+statement about the matrices of one family of representations; substituting $`q = 1` into the
+presentation of {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`, whose commutator
+relation has the denominator $`q - q^{-1}`, does not produce the enveloping algebra of $`sl_2`.
 
-Over a field of characteristic zero the classical specialization is the standard
-highest-weight module `V(m) = TauCeti.Sl2Std K m`. The ladder vector `v_j = F^j v₀ / j!` goes to
-`(m choose j) w_j`, where `w_j` is the coordinate basis of `V(m)`, in which
-`f · w_j = (m - j) w_(j + 1)`; the binomial factors record the two normalizations of the ladder
+Over a field of characteristic zero the classical specialization is the standard highest-weight
+module $`V(m)` = {forward_lean}`TauCeti.Sl2Std K m`. The ladder vector $`v_j = F^j v_0 / j!` goes to
+$`\binom{m}{j} w_j`, where $`w_j` is the coordinate basis of $`V(m)`, in which
+$`f \cdot w_j = (m - j) w_{j + 1}`; the binomial factors record the two normalizations of the ladder
 basis rather than identifying them.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.ladderMatrixE`, `ladderMatrixF`, `ladderMatrixK`, `ladderMatrixH`: the integral
-  ladder matrices over `ℤ[v, v⁻¹]`.
-* `TauCeti.UqSl2.ClassicalLadder K m`: the classical specialization of `L_m^+`, a module over
-  `sl (Fin 2) K`.
-* `TauCeti.UqSl2.ClassicalLadder.rep`: its action, sending the standard basis `(e, f, h)` of
-  `sl (Fin 2) K` to the ladder matrices evaluated at `v = 1`.
-* `TauCeti.UqSl2.ClassicalLadder.toSl2Std`: the module map to `V(m)` sending `v_j` to
-  `(m choose j) w_j`, and `TauCeti.UqSl2.ClassicalLadder.equivSl2Std` the resulting isomorphism
-  over a field of characteristic zero.
+* {forward}`TauCeti.UqSl2.ladderMatrixE`,
+  {forward (full := TauCeti.UqSl2.ladderMatrixF)}`ladderMatrixF`,
+  {forward (full := TauCeti.UqSl2.ladderMatrixK)}`ladderMatrixK`,
+  {forward (full := TauCeti.UqSl2.ladderMatrixH)}`ladderMatrixH`: the integral ladder matrices over
+  $`\mathbb{Z}[v, v^{-1}]`.
+* {forward_lean}`TauCeti.UqSl2.ClassicalLadder K m`: the classical specialization of $`L_m^+`, a
+  module over $`\mathfrak{sl}_2(K)`.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.rep`: its action, sending the standard basis $`(e, f, h)`
+  of {name}`LieAlgebra.SpecialLinear.sl` indexed by {name}`Fin` 2 over $`K` to the ladder matrices
+  evaluated at $`v = 1`.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.toSl2Std`: the module map to $`V(m)` sending $`v_j` to
+  $`\binom{m}{j} w_j`, and {forward}`TauCeti.UqSl2.ClassicalLadder.equivSl2Std` the resulting
+  isomorphism over a field of characteristic zero.
 
 ## Main results
 
-* `TauCeti.UqSl2.LadderModule.toMatrix_rep_e`, `toMatrix_rep_f`, `toMatrix_rep_k`,
-  `toMatrix_rep_e_mul_f_sub_f_mul_e`: the matrices of `E`, `F`, `K` and `E F - F E` on `L_m^+` are
-  the integral ladder matrices evaluated at `v = q`.
-* `TauCeti.UqSl2.map_laurentEval_one_ladderMatrixE` and its companions: the integral ladder
-  matrices at `v = 1`.
-* `TauCeti.UqSl2.ClassicalLadder.raise_basis`, `lower_basis`, `diag_basis`: the specialized
-  operators on the ladder basis, and `lower_pow_basis_zero`: the normalization `F^j v₀ = j! v_j`.
-* `TauCeti.UqSl2.ClassicalLadder.map_basis`: a module map `φ` out of the classical specialization
-  sends `v_j` to `(j!)⁻¹ F^j φ(v₀)` over a field of characteristic zero.
-* `TauCeti.UqSl2.ClassicalLadder.lieModuleHom_ext`: a module map out of the classical
-  specialization over a field of characteristic zero is determined by its value on `v₀`.
-* `TauCeti.UqSl2.ClassicalLadder.isSl2Triple`: for `m ≠ 0` in `K`, the specialized matrices
-  `(H, E, F)` form an `sl₂` triple.
-* `TauCeti.UqSl2.ClassicalLadder.toSl2Std_basis`: the module map sends `v_j` to
-  `(m choose j) w_j`, and `equivSl2Std_symm_basis`: the inverse isomorphism sends `w_j` to
-  `(m choose j)⁻¹ v_j`.
+* {forward}`TauCeti.UqSl2.LadderModule.toMatrix_rep_e`,
+  {forward (full := TauCeti.UqSl2.LadderModule.toMatrix_rep_f)}`toMatrix_rep_f`,
+  {forward (full := TauCeti.UqSl2.LadderModule.toMatrix_rep_k)}`toMatrix_rep_k`,
+  {forward (full := TauCeti.UqSl2.LadderModule.toMatrix_rep_e_mul_f_sub_f_mul_e)}`toMatrix_rep_e_mul_f_sub_f_mul_e`:
+  the matrices of $`E`, $`F`, $`K` and $`E F - F E` on $`L_m^+` are the integral ladder matrices
+  evaluated at $`v = q`.
+* {forward}`TauCeti.UqSl2.map_laurentEval_one_ladderMatrixE` and its companions: the integral ladder
+  matrices at $`v = 1`.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.raise_basis`,
+  {forward (full := TauCeti.UqSl2.ClassicalLadder.lower_basis)}`lower_basis`,
+  {forward (full := TauCeti.UqSl2.ClassicalLadder.diag_basis)}`diag_basis`: the specialized
+  operators on the ladder basis, and
+  {forward (full := TauCeti.UqSl2.ClassicalLadder.lower_pow_basis_zero)}`lower_pow_basis_zero`: the
+  normalization $`F^j v_0 = j! v_j`.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.map_basis`: a module map $`\varphi` out of the classical
+  specialization sends $`v_j` to $`(j!)^{-1} F^j \varphi(v_0)` over a field of characteristic zero.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.lieModuleHom_ext`: a module map out of the classical
+  specialization over a field of characteristic zero is determined by its value on $`v_0`.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.isSl2Triple`: for $`m \ne 0` in $`K`, the specialized
+  matrices $`(H, E, F)` form an $`sl_2` triple.
+* {forward}`TauCeti.UqSl2.ClassicalLadder.toSl2Std_basis`: the module map sends $`v_j` to
+  $`\binom{m}{j} w_j`, and
+  {forward (full := TauCeti.UqSl2.ClassicalLadder.equivSl2Std_symm_basis)}`equivSl2Std_symm_basis`:
+  the inverse isomorphism sends $`w_j` to $`\binom{m}{j}^{-1} v_j`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section VI.3, for the modules
-  `V_(ε,n)`.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, Chapter 2, for
-  the finite-dimensional modules of `U_q(sl₂)`.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, Section 7.2, for the
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section VI.3, for the modules
+  $`V_{\varepsilon,n}`.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, Chapter 2, for
+  the finite-dimensional modules of $`U_q(sl_2)`.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, Section 7.2, for the
   classical highest-weight modules.
 -/
 
@@ -96,50 +118,50 @@ namespace UqSl2
 
 variable (m : ℕ)
 
-/-- The matrix of `E` on the positive ladder module, over `ℤ[v, v⁻¹]`:
-`E v_j = [m - j + 1]_v v_(j - 1)`, so the only nonzero entries are `[m - i]_v` at the positions
-`(i, i + 1)`. -/
+/-- The matrix of $`E` on the positive ladder module, over $`\mathbb{Z}[v, v^{-1}]`:
+$`E v_j = [m - j + 1]_v v_{j - 1}`, so the only nonzero entries are $`[m - i]_v` at the positions
+$`(i, i + 1)`. -/
 noncomputable def ladderMatrixE : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ[T;T⁻¹] :=
   Matrix.of fun i j => if (j : ℕ) = i + 1 then laurentQuantumInteger (m - i) else 0
 
-/-- The matrix of `F` on the positive ladder module, over `ℤ[v, v⁻¹]`:
-`F v_j = [j + 1]_v v_(j + 1)`, so the only nonzero entries are `[i]_v` at the positions
-`(i, i - 1)`. -/
+/-- The matrix of $`F` on the positive ladder module, over $`\mathbb{Z}[v, v^{-1}]`:
+$`F v_j = [j + 1]_v v_{j + 1}`, so the only nonzero entries are $`[i]_v` at the positions
+$`(i, i - 1)`. -/
 noncomputable def ladderMatrixF : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ[T;T⁻¹] :=
   Matrix.of fun i j => if (i : ℕ) = j + 1 then laurentQuantumInteger i else 0
 
-/-- The matrix of `K` on the positive ladder module, over `ℤ[v, v⁻¹]`: the diagonal matrix with
-entries `v^(m - 2j)`. -/
+/-- The matrix of $`K` on the positive ladder module, over $`\mathbb{Z}[v, v^{-1}]`: the diagonal
+matrix with entries $`v^{m - 2j}`. -/
 noncomputable def ladderMatrixK : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ[T;T⁻¹] :=
   Matrix.diagonal fun i => T ((m : ℤ) - 2 * i)
 
-/-- The diagonal matrix with entries `[m - 2j]_v`. At `v = q` it is the matrix of
-`E F - F E = (K - K⁻¹) / (q - q⁻¹)` on the positive ladder module, and at `v = 1` it is the matrix
-of the Cartan element of `sl₂`. -/
+/-- The diagonal matrix with entries $`[m - 2j]_v`. At $`v = q` it is the matrix of
+$`E F - F E = (K - K^{-1}) / (q - q^{-1})` on the positive ladder module, and at $`v = 1` it is the
+matrix of the Cartan element of $`sl_2`. -/
 noncomputable def ladderMatrixH : Matrix (Fin (m + 1)) (Fin (m + 1)) ℤ[T;T⁻¹] :=
   Matrix.diagonal fun i => laurentQuantumInteger ((m : ℤ) - 2 * i)
 
 variable {m}
 
-/-- The entries of `ladderMatrixE m`. -/
+/-- The entries of {lean}`ladderMatrixE m`. -/
 @[simp]
 theorem ladderMatrixE_apply (i j : Fin (m + 1)) :
     ladderMatrixE m i j = if (j : ℕ) = i + 1 then laurentQuantumInteger (m - i) else 0 := by
   rw [ladderMatrixE, Matrix.of_apply]
 
-/-- The entries of `ladderMatrixF m`. -/
+/-- The entries of {lean}`ladderMatrixF m`. -/
 @[simp]
 theorem ladderMatrixF_apply (i j : Fin (m + 1)) :
     ladderMatrixF m i j = if (i : ℕ) = j + 1 then laurentQuantumInteger i else 0 := by
   rw [ladderMatrixF, Matrix.of_apply]
 
-/-- The entries of `ladderMatrixK m`. -/
+/-- The entries of {lean}`ladderMatrixK m`. -/
 @[simp]
 theorem ladderMatrixK_apply (i j : Fin (m + 1)) :
     ladderMatrixK m i j = if i = j then T ((m : ℤ) - 2 * i) else 0 :=
   Matrix.diagonal_apply ..
 
-/-- The entries of `ladderMatrixH m`. -/
+/-- The entries of {lean}`ladderMatrixH m`. -/
 @[simp]
 theorem ladderMatrixH_apply (i j : Fin (m + 1)) :
     ladderMatrixH m i j = if i = j then laurentQuantumInteger ((m : ℤ) - 2 * i) else 0 :=
@@ -162,7 +184,8 @@ private theorem toMatrix_eq_of_vec {T : Module.End ℂ (LadderModule q m 1)} {c 
 variable [Fact (q ≠ 0)]
 
 variable (m) in
-/-- **The matrix of `E` on `L_m^+` is integral**: it is `ladderMatrixE m` evaluated at `v = q`. -/
+/-- *The matrix of $`E` on $`L_m^+` is integral*: it is {lean}`ladderMatrixE m` evaluated at
+$`v = q`. -/
 theorem toMatrix_rep_e (hq : q - q⁻¹ ≠ 0) :
     LinearMap.toMatrix (basis q m 1) (basis q m 1) (rep q m 1 (e q)) =
       (ladderMatrixE m).map (laurentEval (Units.mk0 q Fact.out)) := by
@@ -178,7 +201,8 @@ theorem toMatrix_rep_e (hq : q - q⁻¹ ≠ 0) :
   · rw [ite_eq_right (by omega), ite_eq_right hij]
 
 variable (m) in
-/-- **The matrix of `F` on `L_m^+` is integral**: it is `ladderMatrixF m` evaluated at `v = q`. -/
+/-- *The matrix of $`F` on $`L_m^+` is integral*: it is {lean}`ladderMatrixF m` evaluated at
+$`v = q`. -/
 theorem toMatrix_rep_f (hq : q - q⁻¹ ≠ 0) :
     LinearMap.toMatrix (basis q m 1) (basis q m 1) (rep q m 1 (f q)) =
       (ladderMatrixF m).map (laurentEval (Units.mk0 q Fact.out)) := by
@@ -193,7 +217,8 @@ theorem toMatrix_rep_f (hq : q - q⁻¹ ≠ 0) :
   · rw [ite_eq_right (by omega), ite_eq_right hij]
 
 variable (m) in
-/-- **The matrix of `K` on `L_m^+` is integral**: it is `ladderMatrixK m` evaluated at `v = q`. -/
+/-- *The matrix of $`K` on $`L_m^+` is integral*: it is {lean}`ladderMatrixK m` evaluated at
+$`v = q`. -/
 theorem toMatrix_rep_k :
     LinearMap.toMatrix (basis q m 1) (basis q m 1) (rep q m 1 (k q)) =
       (ladderMatrixK m).map (laurentEval (Units.mk0 q Fact.out)) := by
@@ -207,9 +232,9 @@ theorem toMatrix_rep_k :
   · simp [hij, Fin.val_inj]
 
 variable (m) in
-/-- **The matrix of `E F - F E` on `L_m^+` is integral**: it is `ladderMatrixH m` evaluated at
-`v = q`. Since `E F - F E = (K - K⁻¹) / (q - q⁻¹)`, its entries are the quantum integers
-`[m - 2j]_q`. -/
+/-- *The matrix of $`E F - F E` on $`L_m^+` is integral*: it is {lean}`ladderMatrixH m` evaluated at
+$`v = q`. Since $`E F - F E = (K - K^{-1}) / (q - q^{-1})`, its entries are the quantum integers
+$`[m - 2j]_q`. -/
 theorem toMatrix_rep_e_mul_f_sub_f_mul_e (hq : q - q⁻¹ ≠ 0) :
     LinearMap.toMatrix (basis q m 1) (basis q m 1) (rep q m 1 (e q * f q - f q * e q)) =
       (ladderMatrixH m).map (laurentEval (Units.mk0 q Fact.out)) := by
@@ -230,33 +255,34 @@ theorem toMatrix_rep_e_mul_f_sub_f_mul_e (hq : q - q⁻¹ ≠ 0) :
 
 end LadderModule
 
-/-! ### The specialization at `v = 1` -/
+/-! ### The specialization at $`v = 1` -/
 
 section Specialization
 
 variable (K : Type*) [CommRing K]
 
-/-- At `v = 1` the matrix of `E` has the integer entries `m - i` at the positions `(i, i + 1)`. -/
+/-- At $`v = 1` the matrix of $`E` has the integer entries $`m - i` at the positions $`(i, i + 1)`.
+-/
 theorem map_laurentEval_one_ladderMatrixE :
     (ladderMatrixE m).map (laurentEval (1 : Kˣ)) =
       Matrix.of fun i j : Fin (m + 1) => if (j : ℕ) = i + 1 then (m : K) - (i : ℕ) else 0 := by
   ext i j
   simp [apply_ite (laurentEval (1 : Kˣ))]
 
-/-- At `v = 1` the matrix of `F` has the integer entries `i` at the positions `(i, i - 1)`. -/
+/-- At $`v = 1` the matrix of $`F` has the integer entries $`i` at the positions $`(i, i - 1)`. -/
 theorem map_laurentEval_one_ladderMatrixF :
     (ladderMatrixF m).map (laurentEval (1 : Kˣ)) =
       Matrix.of fun i j : Fin (m + 1) => if (i : ℕ) = j + 1 then ((i : ℕ) : K) else 0 := by
   ext i j
   simp [apply_ite (laurentEval (1 : Kˣ))]
 
-/-- At `v = 1` the matrix of `K` is the identity. -/
+/-- At $`v = 1` the matrix of {lean}`K` is the identity. -/
 theorem map_laurentEval_one_ladderMatrixK :
     (ladderMatrixK m).map (laurentEval (1 : Kˣ)) = 1 := by
   ext i j
   simp [apply_ite (laurentEval (1 : Kˣ)), Matrix.one_apply]
 
-/-- At `v = 1` the matrix `ladderMatrixH m` is the diagonal matrix with entries `m - 2i`. -/
+/-- At $`v = 1` the matrix {lean}`ladderMatrixH m` is the diagonal matrix with entries $`m - 2i`. -/
 theorem map_laurentEval_one_ladderMatrixH :
     (ladderMatrixH m).map (laurentEval (1 : Kˣ)) =
       Matrix.diagonal fun i : Fin (m + 1) => (m : K) - 2 * (i : ℕ) := by
@@ -265,17 +291,17 @@ theorem map_laurentEval_one_ladderMatrixH :
 
 end Specialization
 
-/-! ### The classical specialization as an `sl₂`-module -/
+/-! ### The classical specialization as an $`sl_2`-module -/
 
 attribute [local instance 100] LieRing.ofAssociativeRing
 
 variable (K : Type*) [CommRing K] (m : ℕ)
 
-/-- **The classical specialization of the positive ladder module `L_m^+`**: the coordinate space
-`K^(m+1)`, with basis `v₀, …, v_m`, on which the standard basis `(e, f, h)` of
-`LieAlgebra.SpecialLinear.sl (Fin 2) K` acts by the integral ladder matrices `ladderMatrixE m`,
-`ladderMatrixF m` and `ladderMatrixH m` evaluated at `v = 1`. Its action is
-`TauCeti.UqSl2.ClassicalLadder.rep`. -/
+/-- *The classical specialization of the positive ladder module $`L_m^+`*: the coordinate space
+$`K^{m+1}`, with basis $`v_0, \ldots, v_m`, on which the standard basis $`(e, f, h)` of
+{name}`LieAlgebra.SpecialLinear.sl` indexed by {name}`Fin` 2 over $`K` acts by the integral ladder
+matrices {lean}`ladderMatrixE m`, {lean}`ladderMatrixF m` and {lean}`ladderMatrixH m` evaluated at
+$`v = 1`. Its action is {forward}`TauCeti.UqSl2.ClassicalLadder.rep`. -/
 @[expose] def ClassicalLadder : Type _ := Fin (m + 1) → K
 
 namespace ClassicalLadder
@@ -283,21 +309,22 @@ namespace ClassicalLadder
 instance : AddCommGroup (ClassicalLadder K m) := inferInstanceAs (AddCommGroup (Fin (m + 1) → K))
 instance : Module K (ClassicalLadder K m) := inferInstanceAs (Module K (Fin (m + 1) → K))
 
-/-- The ladder basis `v₀, …, v_m` of the classical specialization. -/
+/-- The ladder basis $`v_0, \ldots, v_m` of the classical specialization. -/
 noncomputable def basis : Basis (Fin (m + 1)) K (ClassicalLadder K m) :=
   Pi.basisFun K (Fin (m + 1))
 
-/-- The raising operator: `ladderMatrixE m` evaluated at `v = 1`, so that
-`E v_j = (m - j + 1) v_(j - 1)`. -/
+/-- The raising operator: {lean}`ladderMatrixE m` evaluated at $`v = 1`, so that
+$`E v_j = (m - j + 1) v_{j - 1}`. -/
 noncomputable def raise : Module.End K (ClassicalLadder K m) :=
   Matrix.toLin (basis K m) (basis K m) ((ladderMatrixE m).map (laurentEval (1 : Kˣ)))
 
-/-- The lowering operator: `ladderMatrixF m` evaluated at `v = 1`, so that
-`F v_j = (j + 1) v_(j + 1)`. -/
+/-- The lowering operator: {lean}`ladderMatrixF m` evaluated at $`v = 1`, so that
+$`F v_j = (j + 1) v_{j + 1}`. -/
 noncomputable def lower : Module.End K (ClassicalLadder K m) :=
   Matrix.toLin (basis K m) (basis K m) ((ladderMatrixF m).map (laurentEval (1 : Kˣ)))
 
-/-- The Cartan operator: `ladderMatrixH m` evaluated at `v = 1`, so that `H v_j = (m - 2j) v_j`. -/
+/-- The Cartan operator: {lean}`ladderMatrixH m` evaluated at $`v = 1`, so that
+$`H v_j = (m - 2j) v_j`. -/
 noncomputable def diag : Module.End K (ClassicalLadder K m) :=
   Matrix.toLin (basis K m) (basis K m) ((ladderMatrixH m).map (laurentEval (1 : Kˣ)))
 
@@ -314,8 +341,8 @@ theorem basis_repr_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     (basis K m).repr v i = v i :=
   Pi.basisFun_repr K (Fin (m + 1)) (v : Fin (m + 1) → K) i
 
-/-! The type synonym hides `Fin (m + 1) → K` from the `Pi` lemmas, so the pointwise operations
-used below are restated. -/
+/-! The type synonym hides {forward_lean}`Fin (m + 1) → K` from the Pi lemmas, so the pointwise
+operations used below are restated. -/
 
 /-- Addition on the classical specialization is coordinatewise. -/
 @[simp] theorem add_apply (v w : ClassicalLadder K m) (i : Fin (m + 1)) :
@@ -343,25 +370,28 @@ used below are restated. -/
   intro a t ha ih
   rw [Finset.sum_insert ha, add_apply, ih, Finset.sum_insert ha]
 
-/-- The matrix of the raising operator in the ladder basis is `ladderMatrixE m` at `v = 1`. -/
+/-- The matrix of the raising operator in the ladder basis is {lean}`ladderMatrixE m` at $`v = 1`.
+-/
 theorem toMatrix_raise :
     LinearMap.toMatrix (basis K m) (basis K m) (raise K m) =
       (ladderMatrixE m).map (laurentEval (1 : Kˣ)) :=
   LinearMap.toMatrix_toLin ..
 
-/-- The matrix of the lowering operator in the ladder basis is `ladderMatrixF m` at `v = 1`. -/
+/-- The matrix of the lowering operator in the ladder basis is {lean}`ladderMatrixF m` at $`v = 1`.
+-/
 theorem toMatrix_lower :
     LinearMap.toMatrix (basis K m) (basis K m) (lower K m) =
       (ladderMatrixF m).map (laurentEval (1 : Kˣ)) :=
   LinearMap.toMatrix_toLin ..
 
-/-- The matrix of the Cartan operator in the ladder basis is `ladderMatrixH m` at `v = 1`. -/
+/-- The matrix of the Cartan operator in the ladder basis is {lean}`ladderMatrixH m` at $`v = 1`. -/
 theorem toMatrix_diag :
     LinearMap.toMatrix (basis K m) (basis K m) (diag K m) =
       (ladderMatrixH m).map (laurentEval (1 : Kˣ)) :=
   LinearMap.toMatrix_toLin ..
 
-/-- An operator given by a matrix in the ladder basis acts on coordinates by `Matrix.mulVec`. -/
+/-- An operator given by a matrix in the ladder basis acts on coordinates by {name}`Matrix.mulVec`.
+-/
 private theorem toLin_apply_apply (M : Matrix (Fin (m + 1)) (Fin (m + 1)) K)
     (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     Matrix.toLin (basis K m) (basis K m) M v i = M.mulVec (fun j => v j) i := by
@@ -369,7 +399,7 @@ private theorem toLin_apply_apply (M : Matrix (Fin (m + 1)) (Fin (m + 1)) K)
   rw [← basis_repr_apply (Matrix.toLin (basis K m) (basis K m) M v) i,
     ← LinearMap.toMatrix_mulVec_repr (basis K m) (basis K m), LinearMap.toMatrix_toLin, hv]
 
-/-- The raising operator in coordinates: `(E v)_i = (m - i) v_(i + 1)`, and `0` at the last
+/-- The raising operator in coordinates: $`(E v)_i = (m - i) v_{i + 1}`, and $`0` at the last
 index. -/
 @[simp]
 theorem raise_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
@@ -383,7 +413,7 @@ theorem raise_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
       fun hc => hj (Fin.ext hc), ite_eq_left rfl]
   · exact Finset.sum_eq_zero fun j _ => ite_eq_right (by omega)
 
-/-- The lowering operator in coordinates: `(F v)_i = i v_(i - 1)`, and `0` at index `0`. -/
+/-- The lowering operator in coordinates: $`(F v)_i = i v_{i - 1}`, and $`0` at index $`0`. -/
 @[simp]
 theorem lower_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     lower K m v i =
@@ -396,7 +426,7 @@ theorem lower_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
       fun hc => hj (Fin.ext (by simp; omega)), ite_eq_left (by simp; omega)]
   · exact Finset.sum_eq_zero fun j _ => ite_eq_right (by omega)
 
-/-- The Cartan operator in coordinates: `(H v)_i = (m - 2i) v_i`. -/
+/-- The Cartan operator in coordinates: $`(H v)_i = (m - 2i) v_i`. -/
 @[simp]
 theorem diag_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     diag K m v i = ((m : K) - 2 * (i : ℕ)) * v i := by
@@ -404,7 +434,7 @@ theorem diag_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
 
 /-! ### The ladder operators on the ladder basis -/
 
-/-- The raising operator on the ladder basis: `E v_j = (m - j + 1) v_(j - 1)` for `0 < j`. -/
+/-- The raising operator on the ladder basis: $`E v_j = (m - j + 1) v_{j - 1}` for $`0 < j`. -/
 theorem raise_basis (j : Fin (m + 1)) (h : 0 < (j : ℕ)) :
     raise K m (basis K m j) = ((m : K) - (j : ℕ) + 1) • basis K m ⟨(j : ℕ) - 1, by omega⟩ := by
   funext i
@@ -417,7 +447,7 @@ theorem raise_basis (j : Fin (m + 1)) (h : 0 < (j : ℕ)) :
     ring
   · simp only [ite_eq_right hi, mul_zero, dite_eq_ite, ite_self]
 
-/-- The raising operator kills the highest vector `v₀`. -/
+/-- The raising operator kills the highest vector $`v_0`. -/
 @[simp]
 theorem raise_basis_zero : raise K m (basis K m 0) = 0 := by
   funext i
@@ -425,7 +455,7 @@ theorem raise_basis_zero : raise K m (basis K m 0) = 0 := by
   intro _
   rw [basis_apply, ite_eq_right (by simp only [Fin.ext_iff, Fin.val_zero]; omega), mul_zero]
 
-/-- The lowering operator on the ladder basis: `F v_j = (j + 1) v_(j + 1)` for `j < m`. -/
+/-- The lowering operator on the ladder basis: $`F v_j = (j + 1) v_{j + 1}` for $`j < m`. -/
 theorem lower_basis (j : Fin (m + 1)) (h : (j : ℕ) < m) :
     lower K m (basis K m j) = (((j : ℕ) : K) + 1) • basis K m ⟨(j : ℕ) + 1, by omega⟩ := by
   funext i
@@ -438,7 +468,7 @@ theorem lower_basis (j : Fin (m + 1)) (h : (j : ℕ) < m) :
     intro _
     rw [ite_eq_right (by omega), mul_zero]
 
-/-- The lowering operator kills the lowest vector `v_m`. -/
+/-- The lowering operator kills the lowest vector $`v_m`. -/
 @[simp]
 theorem lower_basis_last : lower K m (basis K m (Fin.last m)) = 0 := by
   funext i
@@ -446,7 +476,7 @@ theorem lower_basis_last : lower K m (basis K m (Fin.last m)) = 0 := by
   intro _
   rw [basis_apply, ite_eq_right (by simp only [Fin.ext_iff, Fin.val_last]; omega), mul_zero]
 
-/-- **The lowering operator walks `v₀` along the ladder basis**: `F^j v₀ = j! v_j`. -/
+/-- *The lowering operator walks $`v_0` along the ladder basis*: $`F^j v_0 = j! v_j`. -/
 theorem lower_pow_basis_zero (j : Fin (m + 1)) :
     (lower K m ^ (j : ℕ)) (basis K m 0) = ((j : ℕ).factorial : K) • basis K m j := by
   induction j using Fin.induction with
@@ -460,7 +490,7 @@ theorem lower_pow_basis_zero (j : Fin (m + 1)) :
     push_cast [Nat.factorial_succ]
     ring
 
-/-- The Cartan operator on the ladder basis: `H v_j = (m - 2j) v_j`. -/
+/-- The Cartan operator on the ladder basis: $`H v_j = (m - 2j) v_j`. -/
 theorem diag_basis (j : Fin (m + 1)) :
     diag K m (basis K m j) = ((m : K) - 2 * (j : ℕ)) • basis K m j := by
   funext i
@@ -469,7 +499,7 @@ theorem diag_basis (j : Fin (m + 1)) :
   · rfl
   · simp [hij]
 
-/-- Raising after lowering is diagonal, with eigenvalue `(m - i)(i + 1)` at index `i`. -/
+/-- Raising after lowering is diagonal, with eigenvalue $`(m - i)(i + 1)` at index {lean}`i`. -/
 private theorem raise_lower_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     raise K m (lower K m v) i = ((m : K) - (i : ℕ)) * ((i : ℕ) + 1) * v i := by
   rw [raise_apply]
@@ -481,7 +511,7 @@ private theorem raise_lower_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
   · rw [show (i : ℕ) = m by omega]
     ring
 
-/-- Lowering after raising is diagonal, with eigenvalue `i (m - i + 1)` at index `i`. -/
+/-- Lowering after raising is diagonal, with eigenvalue $`i(m - i + 1)` at index {lean}`i`. -/
 private theorem lower_raise_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
     lower K m (raise K m v) i = ((i : ℕ) : K) * ((m : K) - (i : ℕ) + 1) * v i := by
   rw [lower_apply]
@@ -493,14 +523,14 @@ private theorem lower_raise_apply (v : ClassicalLadder K m) (i : Fin (m + 1)) :
   · rw [show (i : ℕ) = 0 by omega]
     ring
 
-/-- The relation `⁅E, F⁆ = H` of the specialized matrices. -/
+/-- The relation $`[E, F] = H` of the specialized matrices. -/
 theorem lie_raise_lower : ⁅raise K m, lower K m⁆ = diag K m := by
   refine LinearMap.ext fun v => funext fun i => ?_
   rw [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp, sub_apply,
     raise_lower_apply, lower_raise_apply, diag_apply]
   ring
 
-/-- The relation `⁅H, E⁆ = 2 E` of the specialized matrices. -/
+/-- The relation $`[H, E] = 2 E` of the specialized matrices. -/
 theorem lie_diag_raise : ⁅diag K m, raise K m⁆ = (2 : K) • raise K m := by
   refine LinearMap.ext fun v => funext fun i => ?_
   rw [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp,
@@ -511,7 +541,7 @@ theorem lie_diag_raise : ⁅diag K m, raise K m⁆ = (2 : K) • raise K m := by
     ring
   · ring
 
-/-- The relation `⁅H, F⁆ = -2 F` of the specialized matrices. -/
+/-- The relation $`[H, F] = -2 F` of the specialized matrices. -/
 theorem lie_diag_lower : ⁅diag K m, lower K m⁆ = -((2 : K) • lower K m) := by
   refine LinearMap.ext fun v => funext fun i => ?_
   rw [Ring.lie_def, LinearMap.sub_apply, mul_apply_eq_comp, mul_apply_eq_comp,
@@ -523,7 +553,7 @@ theorem lie_diag_lower : ⁅diag K m, lower K m⁆ = -((2 : K) • lower K m) :=
     ring
   · ring
 
-/-- For `m ≠ 0` in `K`, the specialized matrices `(H, E, F)` form an `sl₂` triple. -/
+/-- For $`m \ne 0` in {lean}`K`, the specialized matrices $`(H, E, F)` form an $`sl_2` triple. -/
 theorem isSl2Triple (hm : (m : K) ≠ 0) : IsSl2Triple (diag K m) (raise K m) (lower K m) where
   h_ne_zero hc := by
     have h0 : diag K m (basis K m 0) 0 = 0 := by rw [hc, LinearMap.zero_apply, zero_apply]
@@ -535,34 +565,36 @@ theorem isSl2Triple (hm : (m : K) ≠ 0) : IsSl2Triple (diag K m) (raise K m) (l
 
 variable (K m)
 
-/-- **The classical specialization of `L_m^+` as a representation of `sl₂`**, sending the
-standard basis `(e, f, h)` of `sl (Fin 2) K` to the ladder matrices evaluated at `v = 1`, which
-obey the same relations. -/
+/-- *The classical specialization of $`L_m^+` as a representation of $`sl_2`*, sending the standard
+basis $`(e, f, h)` of {name}`LieAlgebra.SpecialLinear.sl` indexed by {name}`Fin` 2 over $`K` to the
+ladder matrices evaluated at $`v = 1`, which obey the same relations. -/
 noncomputable def rep : SpecialLinear.sl (Fin 2) K →ₗ⁅K⁆ Module.End K (ClassicalLadder K m) :=
   lieHomOfSl2Basis (slFinTwoBasis K) (lie_slFinTwoBasis_zero_one K)
     (lie_slFinTwoBasis_two_zero K) (lie_slFinTwoBasis_two_one K) (raise K m) (lower K m)
     (diag K m) lie_raise_lower lie_diag_raise lie_diag_lower
 
-/-- The classical specialization is a Lie ring module over `sl (Fin 2) K`, by transport along
-`TauCeti.UqSl2.ClassicalLadder.rep`. -/
+/-- The classical specialization is a Lie ring module over
+{lean}`LieAlgebra.SpecialLinear.sl (Fin 2) K`, by transport along
+{name}`TauCeti.UqSl2.ClassicalLadder.rep`. -/
 noncomputable instance instLieRingModule :
     LieRingModule (SpecialLinear.sl (Fin 2) K) (ClassicalLadder K m) :=
   LieRingModule.compLieHom (ClassicalLadder K m) (rep K m)
 
-/-- The classical specialization is a Lie module over `sl (Fin 2) K`. -/
+/-- The classical specialization is a Lie module over {lean}`LieAlgebra.SpecialLinear.sl (Fin 2) K`.
+-/
 instance instLieModule : LieModule K (SpecialLinear.sl (Fin 2) K) (ClassicalLadder K m) :=
   LieModule.compLieHom (ClassicalLadder K m) (rep K m)
 
 variable {K m}
 
-/-- The action of `sl (Fin 2) K` on the classical specialization is the one given by
-`TauCeti.UqSl2.ClassicalLadder.rep`. -/
+/-- The action of {name}`LieAlgebra.SpecialLinear.sl` indexed by {name}`Fin` 2 over $`K` on the
+classical specialization is the one given by {name}`TauCeti.UqSl2.ClassicalLadder.rep`. -/
 theorem lie_eq_rep_apply (x : SpecialLinear.sl (Fin 2) K) (v : ClassicalLadder K m) :
     ⁅x, v⁆ = rep K m x v :=
   LieRingModule.compLieHom_apply (ClassicalLadder K m) (rep K m) x v
 
-/-- The representation sends the standard basis of `sl (Fin 2) K` to the specialized ladder
-matrices. -/
+/-- The representation sends the standard basis of {name}`LieAlgebra.SpecialLinear.sl` indexed by
+{name}`Fin` 2 over $`K` to the specialized ladder matrices. -/
 theorem rep_apply_basis (i : Fin 3) :
     rep K m (slFinTwoBasis K i) = ![raise K m, lower K m, diag K m] i :=
   lieHomOfSl2Basis_apply ..
@@ -570,21 +602,21 @@ theorem rep_apply_basis (i : Fin 3) :
 -- The next three are not `@[simp]`: `slFinTwoBasis_zero`, `slFinTwoBasis_one` and
 -- `slFinTwoBasis_two` are `@[simp]`, so these left hand sides are not in simp normal form.
 
-/-- The element `e` of the standard `sl₂` triple acts on the classical specialization as the
+/-- The element {name}`e` of the standard $`sl_2` triple acts on the classical specialization as the
 specialized raising matrix. -/
 theorem lie_slFinTwoBasis_zero (v : ClassicalLadder K m) :
     ⁅slFinTwoBasis K 0, v⁆ = raise K m v := by
   rw [lie_eq_rep_apply, rep_apply_basis]
   simp
 
-/-- The element `f` of the standard `sl₂` triple acts on the classical specialization as the
+/-- The element {name}`f` of the standard $`sl_2` triple acts on the classical specialization as the
 specialized lowering matrix. -/
 theorem lie_slFinTwoBasis_one (v : ClassicalLadder K m) :
     ⁅slFinTwoBasis K 1, v⁆ = lower K m v := by
   rw [lie_eq_rep_apply, rep_apply_basis]
   simp
 
-/-- The element `h` of the standard `sl₂` triple acts on the classical specialization as the
+/-- The element $`h` of the standard $`sl_2` triple acts on the classical specialization as the
 specialized diagonal matrix. -/
 theorem lie_slFinTwoBasis_two (v : ClassicalLadder K m) :
     ⁅slFinTwoBasis K 2, v⁆ = diag K m v := by
@@ -592,17 +624,17 @@ theorem lie_slFinTwoBasis_two (v : ClassicalLadder K m) :
   simp
 
 variable (K m) in
-/-- The endomorphism by which the element `f` of the standard `sl₂` triple acts on the classical
-specialization is the specialized lowering matrix. -/
+/-- The endomorphism by which the element {name}`f` of the standard $`sl_2` triple acts on the
+classical specialization is the specialized lowering matrix. -/
 theorem toEnd_slFinTwoBasis_one :
     LieModule.toEnd K (SpecialLinear.sl (Fin 2) K) (ClassicalLadder K m) (slFinTwoBasis K 1) =
       lower K m :=
   LinearMap.ext fun v => by rw [LieModule.toEnd_apply_apply, lie_slFinTwoBasis_one]
 
-/-! ### Comparison with the standard module `V(m)` -/
+/-! ### Comparison with the standard module $`V(m)` -/
 
-/-- The coordinatewise rescaling `v ↦ ((m choose j) v_j)_j`, which turns the ladder normalization
-of the classical specialization into that of `V(m)`. -/
+/-- The coordinatewise rescaling $`v \mapsto \left(\binom{m}{j} v_j\right)_j`, which turns the
+ladder normalization of the classical specialization into that of $`V(m)`. -/
 private def scale : ClassicalLadder K m →ₗ[K] Sl2Std K m where
   toFun v := fun j => ((m.choose j : ℕ) : K) * v j
   map_add' v w := funext fun j => mul_add _ (v j) (w j)
@@ -639,10 +671,10 @@ private theorem scale_diag (v : ClassicalLadder K m) :
   ring
 
 variable (K m) in
-/-- **The classical specialization of `L_m^+` maps to `V(m)`**: the module map sending the
-ladder vector `v_j` to `(m choose j) w_j`, where `w_j` is the coordinate basis of
-`TauCeti.Sl2Std K m`. Over a field of characteristic zero it is an isomorphism,
-`TauCeti.UqSl2.ClassicalLadder.equivSl2Std`. -/
+/-- *The classical specialization of $`L_m^+` maps to $`V(m)`*: the module map sending the
+ladder vector $`v_j` to $`\binom{m}{j} w_j`, where $`w_j` is the coordinate basis of
+{lean}`TauCeti.Sl2Std K m`. Over a field of characteristic zero it is an isomorphism,
+{forward}`TauCeti.UqSl2.ClassicalLadder.equivSl2Std`. -/
 noncomputable def toSl2Std :
     ClassicalLadder K m →ₗ⁅K, SpecialLinear.sl (Fin 2) K⁆ Sl2Std K m where
   __ := scale
@@ -660,14 +692,14 @@ noncomputable def toSl2Std :
     rw [← (slFinTwoBasis K).sum_repr x]
     simp only [map_sum, map_smul, LinearMap.sum_apply, LinearMap.smul_apply, key]
 
-/-- The module map to `V(m)` in coordinates. -/
+/-- The module map to $`V(m)` in coordinates. -/
 @[simp]
 theorem toSl2Std_apply (v : ClassicalLadder K m) (j : Fin (m + 1)) :
     toSl2Std K m v j = ((m.choose j : ℕ) : K) * v j :=
   (rfl)
 
-/-- **The module map to `V(m)` retains the basis normalization**: it sends the ladder vector `v_j`
-to `(m choose j) w_j`. -/
+/-- *The module map to $`V(m)` retains the basis normalization*: it sends the ladder vector $`v_j`
+to $`\binom{m}{j} w_j`. -/
 theorem toSl2Std_basis (j : Fin (m + 1)) :
     toSl2Std K m (basis K m j) = ((m.choose j : ℕ) : K) • Sl2Std.basis K m j := by
   funext i
@@ -684,9 +716,10 @@ variable (K : Type*) [Field K] [CharZero K] (m : ℕ)
 
 namespace ClassicalLadder
 
-/-- **The classical specialization of `L_m^+` is the standard module `V(m)`**: over a field of
-characteristic zero, the module map `TauCeti.UqSl2.ClassicalLadder.toSl2Std`, sending `v_j` to
-`(m choose j) w_j`, is an isomorphism of `sl (Fin 2) K`-modules. -/
+/-- *The classical specialization of $`L_m^+` is the standard module $`V(m)`*: over a field of
+characteristic zero, the module map {name}`TauCeti.UqSl2.ClassicalLadder.toSl2Std`, sending $`v_j`
+to $`\binom{m}{j} w_j`, is an isomorphism of {name}`LieAlgebra.SpecialLinear.sl` indexed by
+{name}`Fin` 2 over $`K`-modules. -/
 noncomputable def equivSl2Std :
     ClassicalLadder K m ≃ₗ⁅K, SpecialLinear.sl (Fin 2) K⁆ Sl2Std K m where
   __ := toSl2Std K m
@@ -696,27 +729,27 @@ noncomputable def equivSl2Std :
   right_inv w := funext fun j =>
     mul_div_cancel₀ (w j) (Nat.cast_ne_zero.mpr (Nat.choose_pos (by omega)).ne')
 
-/-- The isomorphism with `V(m)` sends the ladder vector `v_j` to `(m choose j) w_j`. -/
+/-- The isomorphism with $`V(m)` sends the ladder vector $`v_j` to $`\binom{m}{j} w_j`. -/
 theorem equivSl2Std_basis (j : Fin (m + 1)) :
     equivSl2Std K m (basis K m j) = ((m.choose j : ℕ) : K) • Sl2Std.basis K m j :=
   toSl2Std_basis j
 
 variable {K m}
 
-/-- The isomorphism with `V(m)` in coordinates. -/
+/-- The isomorphism with $`V(m)` in coordinates. -/
 @[simp]
 theorem equivSl2Std_apply (v : ClassicalLadder K m) (j : Fin (m + 1)) :
     equivSl2Std K m v j = ((m.choose j : ℕ) : K) * v j :=
   toSl2Std_apply v j
 
-/-- The inverse of the isomorphism with `V(m)` in coordinates: it divides by `m choose j`. -/
+/-- The inverse of the isomorphism with $`V(m)` in coordinates: it divides by $`\binom{m}{j}`. -/
 @[simp]
 theorem equivSl2Std_symm_apply (w : Sl2Std K m) (j : Fin (m + 1)) :
     (equivSl2Std K m).symm w j = w j / ((m.choose j : ℕ) : K) :=
   (rfl)
 
 variable (K m) in
-/-- The inverse of the isomorphism with `V(m)` sends `w_j` to `(m choose j)⁻¹ v_j`. -/
+/-- The inverse of the isomorphism with $`V(m)` sends $`w_j` to $`\binom{m}{j}^{-1} v_j`. -/
 theorem equivSl2Std_symm_basis (j : Fin (m + 1)) :
     (equivSl2Std K m).symm (Sl2Std.basis K m j) = ((m.choose j : ℕ) : K)⁻¹ • basis K m j := by
   funext i
@@ -725,8 +758,8 @@ theorem equivSl2Std_symm_basis (j : Fin (m + 1)) :
   · simp
   · simp [hij]
 
-/-- **A module map out of the classical specialization is determined by the image of `v₀`**: it
-sends the ladder vector `v_j` to `(j!)⁻¹ F^j φ(v₀)`, since `F^j v₀ = j! v_j`. -/
+/-- *A module map out of the classical specialization is determined by the image of $`v_0`*: it
+sends the ladder vector $`v_j` to $`(j!)^{-1} F^j \varphi(v_0)`, since $`F^j v_0 = j! v_j`. -/
 theorem map_basis {M : Type*} [AddCommGroup M] [Module K M]
     [LieRingModule (SpecialLinear.sl (Fin 2) K) M] [LieModule K (SpecialLinear.sl (Fin 2) K) M]
     (φ : ClassicalLadder K m →ₗ⁅K,SpecialLinear.sl (Fin 2) K⁆ M) (j : Fin (m + 1)) :
@@ -736,9 +769,9 @@ theorem map_basis {M : Type*} [AddCommGroup M] [Module K M]
   rw [LieModule.toEnd_pow_apply_map, toEnd_slFinTwoBasis_one, lower_pow_basis_zero, map_smul,
     inv_smul_smul₀ (Nat.cast_ne_zero.mpr (Nat.factorial_ne_zero _))]
 
-/-- **Two module maps out of the classical specialization that agree on `v₀` are equal**: by
-`TauCeti.UqSl2.ClassicalLadder.map_basis` both are determined on the ladder basis by their value
-on `v₀`. -/
+/-- *Two module maps out of the classical specialization that agree on $`v_0` are equal*: by
+{name}`TauCeti.UqSl2.ClassicalLadder.map_basis` both are determined on the ladder basis by their
+value on $`v_0`. -/
 @[ext]
 theorem lieModuleHom_ext {M : Type*} [AddCommGroup M] [Module K M]
     [LieRingModule (SpecialLinear.sl (Fin 2) K) M] [LieModule K (SpecialLinear.sl (Fin 2) K) M]

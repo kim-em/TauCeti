@@ -14,69 +14,76 @@ import TauCeti.LinearAlgebra.Basis.Basic
 import TauCeti.RingTheory.MvPolynomial.DeterminantalIdeal
 import TauCeti.RingTheory.MvPolynomial.MonomialOrder
 import TauCeti.RingTheory.MvPolynomial.MultiHomogeneous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The standard bideterminant basis of the dual Weyl module
 
-Let `R` be a commutative ring and `μ` a Young diagram with at most `n` rows. The bideterminants
-of the semistandard tableaux of shape `μ` with entries smaller than `N`
-(`TauCeti.BoundedSSYT N μ`) form an `R`-basis of the dual Weyl module of the `N × n` matrix of
-variables with column degrees the row lengths of `μ` (`TauCeti.DualWeylModule.standardBasis`).
-The bideterminant of a filling `T` is the product over the columns `j` of `μ` of the minor of `x`
-on the rows `T (0, j), …, T (μ.colLen j - 1, j)` and the first `μ.colLen j` columns.
+Let $`R` be a commutative ring and $`\mu` a Young diagram with at most $`n` rows. The bideterminants
+of the semistandard tableaux of shape $`\mu` with entries smaller than $`N`
+({forward_lean}`TauCeti.BoundedSSYT N μ`) form an $`R`-basis of the dual Weyl module of the
+$`N \times n` matrix of variables with column degrees the row lengths of $`\mu`
+({forward}`TauCeti.DualWeylModule.standardBasis`). The bideterminant of a filling $`T` is the
+product over the columns $`j` of $`\mu` of the minor of $`x` on the rows
+`T (0, j), …, T (μ.colLen j - 1, j)` and the first `μ.colLen j` columns.
 
-The proof is an induction on `N`, through the branching of tableaux
-(`TauCeti.BoundedSSYT.fiberEquiv`): a tableau of shape `μ` in `N + 1` letters is a tableau of a
-shape `ν` interlacing `μ` in `N` letters, with the top letter `N` filling the horizontal strip
-`μ / ν`. Expanded in the last row, its bideterminant has leading term `y ^ (μ - ν)` times the
-bideterminant of the smaller tableau (`TauCeti.DualWeylModule.hasLeadingTerm_bideterminant_extend`):
-in each column the top letter sits at the bottom, and the minor expanded along its last row is
-led by the variable of its last column. Distinct `ν` give distinct exponents, so the standard
-bideterminants are linearly independent over every ring. Conversely, the leading coefficient of
-a nonzero dual Weyl vector `f` lies in the dual Weyl module of a shape `ν` interlacing `μ`
-(`TauCeti.DualWeylModule.leadingCoeff_lastRowEquiv_mem`,
-`TauCeti.DualWeylModule.degree_lastRowEquiv_add_le`), hence is a combination of standard
-bideterminants of shape `ν`; subtracting the same combination of the bordered bideterminants
-lowers the leading exponent of `f`, and induction on it shows that the standard bideterminants
-span. Every subtraction keeps the coefficients in `R`, which is the saturation of the basis.
+The proof is an induction on $`N`, through the branching of tableaux
+({name}`TauCeti.BoundedSSYT.fiberEquiv`): a tableau of shape $`\mu` in $`N + 1` letters is a tableau
+of a shape $`\nu` interlacing $`\mu` in $`N` letters, with the top letter $`N` filling the
+horizontal strip $`\mu / \nu`. Expanded in the last row, its bideterminant has leading term
+$`y^{\mu - \nu}` times the bideterminant of the smaller tableau
+({forward}`TauCeti.DualWeylModule.hasLeadingTerm_bideterminant_extend`): in each column the top
+letter sits at the bottom, and the minor expanded along its last row is led by the variable of its
+last column. Distinct $`\nu` give distinct exponents, so the standard bideterminants are linearly
+independent over every ring. Conversely, the leading coefficient of a nonzero dual Weyl vector $`f`
+lies in the dual Weyl module of a shape $`\nu` interlacing $`\mu`
+({name}`TauCeti.DualWeylModule.leadingCoeff_lastRowEquiv_mem`,
+{name}`TauCeti.DualWeylModule.degree_lastRowEquiv_add_le`), hence is a combination of standard
+bideterminants of shape $`\nu`; subtracting the same combination of the bordered bideterminants
+lowers the leading exponent of $`f`, and induction on it shows that the standard bideterminants
+span. Every subtraction keeps the coefficients in $`R`, which is the saturation of the basis.
 
 ## Main definitions
 
-* `TauCeti.DualWeylModule.ssytFilling`: a bounded semistandard tableau as a filling by rows.
-* `TauCeti.DualWeylModule.standardBasis`: the standard bideterminant basis.
+* {forward}`TauCeti.DualWeylModule.ssytFilling`: a bounded semistandard tableau as a filling by
+  rows.
+* {forward}`TauCeti.DualWeylModule.standardBasis`: the standard bideterminant basis.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.linearIndependent_bideterminant_ssytFilling` and
-  `TauCeti.DualWeylModule.dualWeylModule_le_span_bideterminant_ssytFilling`: the standard
+* {forward}`TauCeti.DualWeylModule.linearIndependent_bideterminant_ssytFilling` and
+  {forward}`TauCeti.DualWeylModule.dualWeylModule_le_span_bideterminant_ssytFilling`: the standard
   bideterminants are linearly independent and span the dual Weyl module, over every commutative
   ring.
-* `TauCeti.DualWeylModule.span_range_bideterminant_eq` and
-  `TauCeti.DualWeylModule.span_range_bideterminant_filling`: the bideterminants of all fillings,
-  and those of the column-strict fillings, span the dual Weyl module.
-* `TauCeti.DualWeylModule.sum_standardBasis_repr_smul` and
-  `TauCeti.DualWeylModule.matrix_eq_of_sum_smul_bideterminant_eq`: the expansion of a dual Weyl
-  vector in the standard basis, and the uniqueness of its coordinates.
-* `TauCeti.DualWeylModule.finrank_dualWeylModule`: its rank is the number of semistandard
+* {forward}`TauCeti.DualWeylModule.span_range_bideterminant_eq` and
+  {forward}`TauCeti.DualWeylModule.span_range_bideterminant_filling`: the bideterminants of all
+  fillings, and those of the column-strict fillings, span the dual Weyl module.
+* {forward}`TauCeti.DualWeylModule.sum_standardBasis_repr_smul` and
+  {forward}`TauCeti.DualWeylModule.matrix_eq_of_sum_smul_bideterminant_eq`: the expansion of a dual
+  Weyl vector in the standard basis, and the uniqueness of its coordinates.
+* {forward}`TauCeti.DualWeylModule.finrank_dualWeylModule`: its rank is the number of semistandard
   tableaux.
-* `TauCeti.DualWeylModule.span_map_dualWeylModule`: base change, `∇_S` is the `S`-span of the
-  image of `∇_R`.
-* `TauCeti.DualWeylModule.mem_span_bideterminant_ssytFilling_of_map`: saturation, for an
+* {forward}`TauCeti.DualWeylModule.span_map_dualWeylModule`: base change, `∇_S` is the $`S`-span of
+  the image of `∇_R`.
+* {forward}`TauCeti.DualWeylModule.mem_span_bideterminant_ssytFilling_of_map`: saturation, for an
   injective change of coefficients (for instance a domain in its field of fractions).
-* `TauCeti.DualWeylModule.isWeightedHomogeneous_bideterminant` and
-  `TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_bideterminant`: the standard bideterminants
-  are weight vectors, the diagonal matrices acting on them through the content of the tableau.
-* `TauCeti.DualWeylModule.eval_columnMinor_highestWeight` and
-  `TauCeti.DualWeylModule.eval_bideterminant_highestWeight_eq_one`: evaluating a column minor of
-  the highest-weight tableau at a matrix `M` gives the leading minor of `M` of size `μ.colLen j`,
-  and the highest-weight bideterminant evaluates to `1` when those leading submatrices are either
-  all upper unitriangular or all lower unitriangular.
+* {forward}`TauCeti.DualWeylModule.isWeightedHomogeneous_bideterminant` and
+  {forward}`TauCeti.DualWeylModule.mvPolynomialMulLeft_diagonal_bideterminant`: the standard
+  bideterminants are weight vectors, the diagonal matrices acting on them through the content of the
+  tableau.
+* {forward}`TauCeti.DualWeylModule.eval_columnMinor_highestWeight` and
+  {forward}`TauCeti.DualWeylModule.eval_bideterminant_highestWeight_eq_one`: evaluating a column
+  minor of the highest-weight tableau at a matrix $`M` gives the leading minor of $`M` of size
+  `μ.colLen j`, and the highest-weight bideterminant evaluates to $`1` when those leading
+  submatrices are either all upper unitriangular or all lower unitriangular.
 
 ## References
 
-* C. De Concini, D. Eisenbud, C. Procesi, *Young diagrams and determinantal varieties*,
-  Invent. Math. **56** (1980), 129-165.
-* K. Akin, D. A. Buchsbaum, J. Weyman, *Schur functors and Schur complexes*, Adv. Math. **44**
+* C. De Concini, D. Eisenbud, C. Procesi, _Young diagrams and determinantal varieties_,
+  Invent. Math. *56* (1980), 129-165.
+* K. Akin, D. A. Buchsbaum, J. Weyman, _Schur functors and Schur complexes_, Adv. Math. *44*
   (1982), 207-278, II.2.16.
 
 The induction by bordering is adapted from grh-lean (https://github.com/lsernau/grh-lean,
@@ -114,8 +121,8 @@ theorem lastRowEquiv_mvPolynomialMinor_castSucc {k : Type*} [Fintype k] [Decidab
   ext a b
   simp
 
-/-- The expansion along the last row of a minor on `k` rows other than the last, bordered by the
-last row, on the first `k + 1` columns. -/
+/-- The expansion along the last row of a minor on {lean}`k` rows other than the last, bordered by
+the last row, on the first $`k + 1` columns. -/
 theorem lastRowEquiv_mvPolynomialMinor_snoc {k : ℕ} (hk : k + 1 ≤ n) (r : Fin k → Fin N) :
     lastRowEquiv R N n (Matrix.mvPolynomialMinor R
         (Fin.snoc (fun a => (r a).castSucc) (Fin.last N)) (Fin.castLE hk)) =
@@ -135,9 +142,10 @@ theorem lastRowEquiv_mvPolynomialMinor_snoc {k : ℕ} (hk : k + 1 ≤ n) (r : Fi
   simp
   ring
 
-/-- **Bordering a minor by the last row.** The expansion in the last row of the minor on `k` rows
-other than the last, bordered by the last row, on the first `k + 1` columns, has leading term the
-variable `y_k` of the last row times the minor on the `k` rows and the first `k` columns. -/
+/-- *Bordering a minor by the last row.* The expansion in the last row of the minor on {lean}`k`
+rows other than the last, bordered by the last row, on the first $`k + 1` columns, has leading term
+the variable $`y_k` of the last row times the minor on the {lean}`k` rows and the first {lean}`k`
+columns. -/
 theorem hasLeadingTerm_lastRowEquiv_mvPolynomialMinor_snoc {k : ℕ} (hk : k + 1 ≤ n)
     (r : Fin k → Fin N) :
     colex.HasLeadingTerm (lastRowEquiv R N n (Matrix.mvPolynomialMinor R
@@ -164,8 +172,8 @@ section Tableau
 
 variable {μ ν : YoungDiagram}
 
-/-- A semistandard tableau of shape `μ` in the letters `0, …, N - 1`, read as a filling of `μ` by
-the rows of the `N × n` matrix of variables. -/
+/-- A semistandard tableau of shape {lean}`μ` in the letters $`0, \ldots, N - 1`, read as a filling
+of {lean}`μ` by the rows of the $`N \times n` matrix of variables. -/
 def ssytFilling (T : BoundedSSYT N μ) (i j : ℕ) (h : (i, j) ∈ μ) : Fin N :=
   ⟨T.val i j, T.entry_lt h⟩
 
@@ -182,14 +190,15 @@ theorem filling_ofBoundedSSYT (U : BoundedSSYT N μ) :
   funext i j h
   rw [ColumnStrictFilling.filling_ofBoundedSSYT_apply, ssytFilling]
 
-/-- The filling of `BoundedSSYT.highestWeight` places row index `i` in cell `(i, j)`. -/
+/-- The filling of {name}`BoundedSSYT.highestWeight` places row index {lean}`i` in cell $`(i, j)`.
+-/
 theorem val_ssytFilling_highestWeight (μ : YoungDiagram) (hN : μ.colLen 0 ≤ N) {i j : ℕ}
     (h : (i, j) ∈ μ) :
     (ssytFilling (BoundedSSYT.highestWeight μ hN) i j h : ℕ) = i := by
   simp [SemistandardYoungTableau.highestWeight_apply, h]
 
-/-- Evaluating the `j`-th column minor of the highest-weight tableau at a matrix `M` gives the
-leading `μ.colLen j × μ.colLen j` minor of `M`. -/
+/-- Evaluating the {lean}`j`-th column minor of the highest-weight tableau at a matrix {lean}`M`
+gives the leading `μ.colLen j × μ.colLen j` minor of {lean}`M`. -/
 @[simp]
 theorem eval_columnMinor_highestWeight {S : Type*} [CommRing S] {m n : ℕ} {μ : YoungDiagram}
     (hm : μ.colLen 0 ≤ m) (hn : μ.colLen 0 ≤ n) (M : Matrix (Fin m) (Fin n) S) (j : ℕ) :
@@ -206,9 +215,9 @@ theorem eval_columnMinor_highestWeight {S : Type*} [CommRing S] {m n : ℕ} {μ 
     ext; exact val_ssytFilling_highestWeight μ hm _
   simp only [Matrix.submatrix_apply, ha]
 
-/-- If the leading `μ.colLen j × μ.colLen j` submatrices of `M` are either all upper unitriangular
-or all lower unitriangular, then the highest-weight bideterminant of `μ` evaluates to `1` at
-`M`. -/
+/-- If the leading `μ.colLen j × μ.colLen j` submatrices of {lean}`M` are either all upper
+unitriangular or all lower unitriangular, then the highest-weight bideterminant of {lean}`μ`
+evaluates to $`1` at {lean}`M`. -/
 theorem eval_bideterminant_highestWeight_eq_one {M : Matrix (Fin N) (Fin n) R}
     {μ : YoungDiagram} (hN : μ.colLen 0 ≤ N) (hμ : μ.colLen 0 ≤ n)
     (hdiag : ∀ {j : ℕ} (a : Fin (μ.colLen j)),
@@ -234,8 +243,8 @@ theorem eval_bideterminant_highestWeight_eq_one {M : Matrix (Fin N) (Fin n) R}
     exact Finset.prod_eq_one fun a _ ↦ by rw [Matrix.submatrix_apply]; exact hdiag a
 
 variable (R) in
-/-- The highest-weight bideterminant evaluates to `1` at the rectangular identity matrix
-`(i, j) ↦ δ_{i, j}`. -/
+/-- The highest-weight bideterminant evaluates to $`1` at the rectangular identity matrix
+$`(i, j) \mapsto \delta_{i, j}`. -/
 theorem eval_bideterminant_highestWeight (μ : YoungDiagram) (hN : μ.colLen 0 ≤ N)
     (hμ : μ.colLen 0 ≤ n) :
     eval (fun p : Fin N × Fin n ↦ if (p.fst : ℕ) = (p.snd : ℕ) then (1 : R) else 0)
@@ -252,9 +261,9 @@ theorem bideterminant_highestWeight_ne_zero [Nontrivial R] (μ : YoungDiagram)
   rw [hzero, map_zero] at hev
   exact zero_ne_one hev
 
-/-- The exponent of the last row contributed by the column `j` of a tableau of shape `μ` whose
-top letter fills `μ / ν`: the variable `y_k`, `k = ν.colLen j`, if the column `j` of `μ / ν` holds
-a cell, and nothing otherwise. -/
+/-- The exponent of the last row contributed by the column {lean}`j` of a tableau of shape {lean}`μ`
+whose top letter fills $`\mu / \nu`: the variable $`y_k`, `k = ν.colLen j`, if the column {lean}`j`
+of $`\mu / \nu` holds a cell, and nothing otherwise. -/
 noncomputable def borderExponent (μ ν : YoungDiagram) (hμ : μ.colLen 0 ≤ n) (j : ℕ) :
     Fin n →₀ ℕ :=
   if hlt : ν.colLen j < μ.colLen j then
@@ -270,10 +279,11 @@ theorem borderExponent_of_not_lt (hμ : μ.colLen 0 ≤ n) {j : ℕ} (hlt : ¬ν
     borderExponent μ ν hμ j = 0 :=
   dite_eq_right hlt
 
-/-- **Bordering a column.** Let `T` be a tableau of shape `ν` in `N` letters, `ν` interlacing
-`μ`, and `extend h T` the tableau of shape `μ` in `N + 1` letters obtained by writing the top
-letter `N` in the cells of `μ / ν`. The expansion in the last row of the minor of `extend h T` at
-the column `j` has leading term `y ^ borderExponent j` times the minor of `T` at the column `j`. -/
+/-- *Bordering a column.* Let {lean}`T` be a tableau of shape {lean}`ν` in {lean}`N` letters,
+{lean}`ν` interlacing {lean}`μ`, and $`\operatorname{extend}(h, T)` the tableau of shape {lean}`μ`
+in $`N + 1` letters obtained by writing the top letter {lean}`N` in the cells of $`\mu / \nu`. The
+expansion in the last row of the minor of $`\operatorname{extend}(h, T)` at the column {lean}`j` has
+leading term `y ^ borderExponent j` times the minor of {lean}`T` at the column {lean}`j`. -/
 theorem hasLeadingTerm_columnMinor_extend (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT N ν) (j : ℕ) :
     colex.HasLeadingTerm
@@ -323,8 +333,8 @@ theorem hasLeadingTerm_columnMinor_extend (h : μ.InterlacedBy ν) (hμ : μ.col
     rw [h_rows, h_cols heq, lastRowEquiv_mvPolynomialMinor_castSucc, C_apply]
     exact colex.hasLeadingTerm_monomial _ _
 
-/-- The cells of the horizontal strip `μ / ν` in the row `s` are counted by `μ.rowLen s -
-ν.rowLen s`, and each lies at the bottom of its column. -/
+/-- The cells of the horizontal strip $`\mu / \nu` in the row $`s` are counted by
+`μ.rowLen s - ν.rowLen s`, and each lies at the bottom of its column. -/
 theorem sum_borderExponent (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n) :
     ∑ j ∈ range (μ.rowLen 0), borderExponent μ ν hμ j = YoungDiagram.rowLenDiff μ ν := by
   classical
@@ -357,11 +367,12 @@ theorem sum_borderExponent (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n) :
   simp only [sum_apply, h_apply, Finset.sum_boole, h_filter, Nat.card_Ico,
     YoungDiagram.rowLenDiff_apply, Nat.cast_id]
 
-/-- **Bordering a bideterminant.** Let `T` be a tableau of shape `ν` in `N` letters, `ν`
-interlacing `μ`, and `extend h T` the tableau of shape `μ` in `N + 1` letters obtained by writing
-the top letter `N` in the cells of `μ / ν`. The expansion in the last row of the bideterminant of
-`extend h T` has leading term `y ^ (μ - ν)` times the bideterminant of `T`, where `(μ - ν) s =
-μ.rowLen s - ν.rowLen s`. -/
+/-- *Bordering a bideterminant.* Let {lean}`T` be a tableau of shape {lean}`ν` in {lean}`N` letters,
+{lean}`ν` interlacing {lean}`μ`, and $`\operatorname{extend}(h, T)` the tableau of shape {lean}`μ`
+in $`N + 1` letters obtained by writing the top letter {lean}`N` in the cells of $`\mu / \nu`. The
+expansion in the last row of the bideterminant of $`\operatorname{extend}(h, T)` has leading term
+$`y^{\mu - \nu}` times the bideterminant of {lean}`T`, where `(μ - ν) s = μ.rowLen s - ν.rowLen s`.
+-/
 theorem hasLeadingTerm_bideterminant_extend (h : μ.InterlacedBy ν) (hμ : μ.colLen 0 ≤ n)
     (T : BoundedSSYT N ν) :
     colex.HasLeadingTerm
@@ -373,7 +384,8 @@ theorem hasLeadingTerm_bideterminant_extend (h : μ.InterlacedBy ν) (hμ : μ.c
     ← sum_borderExponent h hμ]
   exact MonomialOrder.HasLeadingTerm.prod fun j _ => hasLeadingTerm_columnMinor_extend h hμ T j
 
-/-- Counted column by column, the cells of a tableau carrying the letter `a` are its content. -/
+/-- Counted column by column, the cells of a tableau carrying the letter {lean}`a` are its content.
+-/
 private theorem sum_card_column_eq_content (T : BoundedSSYT N μ) (a : Fin N) :
     ∑ j ∈ range (μ.rowLen 0), (univ.filter fun i : Fin (μ.colLen j) =>
       ssytFilling T i j (YoungDiagram.mem_iff_lt_colLen.mpr i.isLt) = a).card =
@@ -393,8 +405,9 @@ private theorem sum_card_column_eq_content (T : BoundedSSYT N μ) (a : Fin N) :
     refine ⟨⟨c.1, YoungDiagram.mem_iff_lt_colLen.mp hc⟩, ?_, rfl⟩
     simp [Fin.ext_iff, ha]
 
-/-- **Standard bideterminants are weight vectors.** The bideterminant of a tableau `T` has degree
-`content T a` in the row `a`, the number of entries of `T` equal to `a`. -/
+/-- *Standard bideterminants are weight vectors.* The bideterminant of a tableau {lean}`T` has
+degree $`\operatorname{content}(T, a)` in the row {lean}`a`, the number of entries of {lean}`T`
+equal to {lean}`a`. -/
 theorem isWeightedHomogeneous_bideterminant (hμ : μ.colLen 0 ≤ n) (T : BoundedSSYT N μ)
     (a : Fin N) :
     IsWeightedHomogeneous (rowWeight a) (bideterminant R μ hμ (ssytFilling T))
@@ -404,10 +417,10 @@ theorem isWeightedHomogeneous_bideterminant (hμ : μ.colLen 0 ≤ n) (T : Bound
     rw [columnMinor_def]
     exact isWeightedHomogeneous_mvPolynomialMinor R a _ _
 
-/-- **The torus acts on standard bideterminants by their content.** Replacing the `N × n` matrix of
-variables `x` by `diagonal t * x`, that is, rescaling the row `a` of `x` by `t a`, multiplies the
-bideterminant of a tableau `T` by `∏ a, t a ^ c_a`, `c_a = content T a` the number of entries of
-`T` equal to `a`. -/
+/-- *The torus acts on standard bideterminants by their content.* Replacing the $`N \times n` matrix
+of variables $`x` by $`\operatorname{diagonal}(t) \cdot x`, that is, rescaling the row $`a` of $`x`
+by `t a`, multiplies the bideterminant of a tableau {lean}`T` by `∏ a, t a ^ c_a`,
+$`c_a = \operatorname{content}(T, a)` the number of entries of {lean}`T` equal to $`a`. -/
 theorem mvPolynomialMulLeft_diagonal_bideterminant (hμ : μ.colLen 0 ≤ n) (T : BoundedSSYT N μ)
     (t : Fin N → R) :
     Matrix.mvPolynomialMulLeft (Matrix.diagonal t) (bideterminant R μ hμ (ssytFilling T)) =
@@ -426,8 +439,9 @@ end Tableau
 section Independence
 
 variable (R) in
-/-- **The standard bideterminants are linearly independent** over every commutative ring: the
-bideterminants of the semistandard tableaux of shape `μ` in the letters `0, …, N - 1`. -/
+/-- *The standard bideterminants are linearly independent* over every commutative ring: the
+bideterminants of the semistandard tableaux of shape {lean}`μ` in the letters $`0, \ldots, N - 1`.
+-/
 theorem linearIndependent_bideterminant_ssytFilling (N : ℕ) (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ n) :
     LinearIndependent R fun T : BoundedSSYT N μ => bideterminant R μ hμ (ssytFilling T) := by
@@ -471,9 +485,9 @@ theorem span_bideterminant_ssytFilling_le (hμ : μ.colLen 0 ≤ n) :
   Submodule.span_le.mpr <| Set.range_subset_iff.mpr fun T =>
     bideterminant_mem_dualWeylModule R μ hμ (ssytFilling T)
 
-/-- The shape of the leading coefficient in the last row: the column degrees `μ - γ` of the
-leading coefficient, `γ` the leading exponent, are the row lengths of a Young diagram interlacing
-`μ`. -/
+/-- The shape of the leading coefficient in the last row: the column degrees $`\mu - \gamma` of the
+leading coefficient, $`\gamma` the leading exponent, are the row lengths of a Young diagram
+interlacing {lean}`μ`. -/
 private theorem exists_interlacedBy {f : MvPolynomial (Fin (N + 1) × Fin n) R}
     (hμ : μ.colLen 0 ≤ n) (hf : f ∈ dualWeylModule R (N + 1) fun s : Fin n => μ.rowLen s)
     (hf0 : f ≠ 0) :
@@ -514,10 +528,10 @@ private theorem exists_interlacedBy {f : MvPolynomial (Fin (N + 1) × Fin n) R}
   · rw [hμ_zero (hi.trans (Nat.le_succ i)), YoungDiagram.rowLen_ofRowLensFin_eq_zero_of_le _ _ hi]
     exact ⟨le_rfl, Nat.zero_le _⟩
 
-/-- **The inductive step of spanning.** If the standard bideterminants span the dual Weyl modules
-in `N` rows, then every nonzero `f` in the dual Weyl module of `μ` in `N + 1` rows agrees, up to
-a combination of standard bideterminants, with a polynomial whose last-row expansion has a
-smaller leading exponent, or with `0`. -/
+/-- *The inductive step of spanning.* If the standard bideterminants span the dual Weyl modules in
+{lean}`N` rows, then every nonzero {lean}`f` in the dual Weyl module of {lean}`μ` in $`N + 1` rows
+agrees, up to a combination of standard bideterminants, with a polynomial whose last-row expansion
+has a smaller leading exponent, or with $`0`. -/
 private theorem exists_sub_degree_lt
     (ih : ∀ (ν : YoungDiagram) (hν : ν.colLen 0 ≤ n),
       dualWeylModule R N (fun s : Fin n => ν.rowLen s) ≤ Submodule.span R
@@ -549,7 +563,7 @@ private theorem exists_sub_degree_lt
     h_lead.degree_le h_lead.coeff_eq
 
 variable (R) in
-/-- **The standard bideterminants span the dual Weyl module** over every commutative ring. -/
+/-- *The standard bideterminants span the dual Weyl module* over every commutative ring. -/
 theorem dualWeylModule_le_span_bideterminant_ssytFilling (N : ℕ) (μ : YoungDiagram)
     (hμ : μ.colLen 0 ≤ n) :
     dualWeylModule R N (fun s : Fin n => μ.rowLen s) ≤
@@ -611,9 +625,9 @@ theorem span_bideterminant_ssytFilling_eq :
   le_antisymm (span_bideterminant_ssytFilling_le hμ)
     (dualWeylModule_le_span_bideterminant_ssytFilling R N μ hμ)
 
-/-- **The span of all bideterminants.** Over every commutative ring, the bideterminants of all
-fillings of the Young diagram `μ` by rows of the `N × n` matrix of variables span the dual Weyl
-module of the column degrees given by the row lengths of `μ`. -/
+/-- *The span of all bideterminants.* Over every commutative ring, the bideterminants of all
+fillings of the Young diagram {lean}`μ` by rows of the $`N \times n` matrix of variables span the
+dual Weyl module of the column degrees given by the row lengths of {lean}`μ`. -/
 theorem span_range_bideterminant_eq :
     Submodule.span R (Set.range (bideterminant (N := N) R μ hμ)) =
       dualWeylModule R N fun s : Fin n => μ.rowLen s :=
@@ -622,8 +636,8 @@ theorem span_range_bideterminant_eq :
     ((span_bideterminant_ssytFilling_eq R N hμ).symm.le.trans
       (Submodule.span_mono (Set.range_comp_subset_range ssytFilling _)))
 
-/-- **The bideterminants of column-strict fillings span the dual Weyl module**: the standard
-bideterminant of a semistandard tableau `U` is the bideterminant of its column-strict filling. -/
+/-- *The bideterminants of column-strict fillings span the dual Weyl module*: the standard
+bideterminant of a semistandard tableau $`U` is the bideterminant of its column-strict filling. -/
 theorem span_range_bideterminant_filling :
     Submodule.span R (Set.range fun S : ColumnStrictFilling N μ ↦ bideterminant R μ hμ S.filling) =
       dualWeylModule R N fun s : Fin n ↦ μ.rowLen s :=
@@ -633,8 +647,9 @@ theorem span_range_bideterminant_filling :
       (Set.range_subset_iff.mpr fun U ↦
         ⟨ColumnStrictFilling.ofBoundedSSYT U, congrArg _ (filling_ofBoundedSSYT U)⟩)))
 
-/-- **The standard bideterminant basis** of the dual Weyl module over a commutative ring `R`:
-the bideterminants of the semistandard tableaux of shape `μ` with entries smaller than `N`. -/
+/-- *The standard bideterminant basis* of the dual Weyl module over a commutative ring {lean}`R`:
+the bideterminants of the semistandard tableaux of shape {lean}`μ` with entries smaller than
+{lean}`N`. -/
 noncomputable def standardBasis :
     Module.Basis (BoundedSSYT N μ) R (dualWeylModule R N fun s : Fin n => μ.rowLen s) :=
   (Module.Basis.span (linearIndependent_bideterminant_ssytFilling R N μ hμ)).map
@@ -646,8 +661,8 @@ theorem coe_standardBasis (T : BoundedSSYT N μ) :
       bideterminant R μ hμ (ssytFilling T) := by
   simp [standardBasis, Module.Basis.span_apply]
 
-/-- The change of coefficients sends the standard bideterminant basis over `R` to the standard
-bideterminant basis over `S`. -/
+/-- The change of coefficients sends the standard bideterminant basis over {lean}`R` to the standard
+bideterminant basis over {lean}`S`. -/
 @[simp]
 theorem baseChangeMap_standardBasis (R S : Type*) [CommRing R] [CommRing S] [Algebra R S]
     (N : ℕ) {n : ℕ} {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n) (T : BoundedSSYT N μ) :
@@ -658,7 +673,7 @@ theorem baseChangeMap_standardBasis (R S : Type*) [CommRing R] [CommRing S] [Alg
 
 
 variable {R N} in
-/-- **Expansion in the standard basis.** A dual Weyl vector is the combination of the standard
+/-- *Expansion in the standard basis.* A dual Weyl vector is the combination of the standard
 bideterminants with its coordinates in the standard basis. -/
 theorem sum_standardBasis_repr_smul {f : MvPolynomial (Fin N × Fin n) R}
     (hf : f ∈ dualWeylModule R N fun s : Fin n => μ.rowLen s) :
@@ -667,7 +682,7 @@ theorem sum_standardBasis_repr_smul {f : MvPolynomial (Fin N × Fin n) R}
     ((standardBasis R N hμ).eq_sum_repr_smul_of_mem hf).symm
 
 variable {R N} in
-/-- **Uniqueness of coordinates in the standard bideterminants.** Two matrices whose rows give the
+/-- *Uniqueness of coordinates in the standard bideterminants.* Two matrices whose rows give the
 same combinations of the standard bideterminants are equal. -/
 theorem matrix_eq_of_sum_smul_bideterminant_eq {ι : Type*} {A B : Matrix ι (BoundedSSYT N μ) R}
     (hAB : ∀ i, ∑ T, A i T • bideterminant R μ hμ (ssytFilling T) =
@@ -677,17 +692,17 @@ theorem matrix_eq_of_sum_smul_bideterminant_eq {ι : Type*} {A B : Matrix ι (Bo
   exact (linearIndependent_bideterminant_ssytFilling R N μ hμ).eq_coords_of_eq (hAB i) T
 
 include hμ in
-/-- **The rank of the dual Weyl module** is the number of semistandard tableaux of shape `μ` with
-entries smaller than `N`. -/
+/-- *The rank of the dual Weyl module* is the number of semistandard tableaux of shape {lean}`μ`
+with entries smaller than {lean}`N`. -/
 theorem finrank_dualWeylModule [StrongRankCondition R] :
     Module.finrank R (dualWeylModule R N fun s : Fin n => μ.rowLen s) =
       Fintype.card (BoundedSSYT N μ) :=
   Module.finrank_eq_card_basis (standardBasis R N hμ)
 
 include hμ in
-/-- **Base change.** For a homomorphism of commutative rings `φ : R → S`, the image of the dual
-Weyl module over `R` spans the dual Weyl module over `S`; the standard basis is sent to the
-standard basis (`TauCeti.DualWeylModule.map_bideterminant`). -/
+/-- *Base change.* For a homomorphism of commutative rings $`\varphi : R \to S`, the image of the
+dual Weyl module over {lean}`R` spans the dual Weyl module over {lean}`S`; the standard basis is
+sent to the standard basis ({name}`TauCeti.DualWeylModule.map_bideterminant`). -/
 theorem span_map_dualWeylModule {S : Type*} [CommRing S] (φ : R →+* S) :
     Submodule.span S (map φ '' (dualWeylModule R N fun s : Fin n => μ.rowLen s)) =
       dualWeylModule S N fun s : Fin n => μ.rowLen s := by
@@ -699,10 +714,10 @@ theorem span_map_dualWeylModule {S : Type*} [CommRing S] (φ : R →+* S) :
       bideterminant_mem_dualWeylModule R μ hμ (ssytFilling T), map_bideterminant R φ μ hμ _⟩)
 
 include hμ in
-/-- **Saturation of the span of the standard bideterminants.** For an injective homomorphism of
-commutative rings `φ : R → S` (for instance a domain in its field of fractions), a polynomial over
-`R` whose image is a combination over `S` of the standard bideterminants is a combination over
-`R` of them. -/
+/-- *Saturation of the span of the standard bideterminants.* For an injective homomorphism of
+commutative rings $`\varphi : R \to S` (for instance a domain in its field of fractions), a
+polynomial over {lean}`R` whose image is a combination over {lean}`S` of the standard bideterminants
+is a combination over {lean}`R` of them. -/
 theorem mem_span_bideterminant_ssytFilling_of_map {S : Type*} [CommRing S] {φ : R →+* S}
     (hφ : Function.Injective φ) {f : MvPolynomial (Fin N × Fin n) R}
     (hf : map φ f ∈ Submodule.span S

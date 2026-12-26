@@ -9,113 +9,124 @@ public import Mathlib.LinearAlgebra.Matrix.Hermitian
 -- `TauCeti.sum_sum_smul_tprod_update_pair_mulVec`, congruence at two slots of the cup.
 public import TauCeti.LinearAlgebra.PiTensorProduct.Basis.Expansion
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer generators on a tensor power, and the relations they satisfy
 
-A Brauer diagram on `d` strands acts on the `d`-th tensor power of `V = kⁿ` by permuting the slots
-along its through strands, contracting each pair of bottom points against the coordinate dot
+A Brauer diagram on $`d` strands acts on the $`d`-th tensor power of $`V = k^n` by permuting the
+slots along its through strands, contracting each pair of bottom points against the coordinate dot
 product, and expanding each pair of top points through the dual copairing. The horizontal arcs are
-therefore all built from the *single-arc* diagrams: a cap on the two bottom points `i` and `j`,
-closed off by a cup on the two top points `i` and `j`. This file builds that operator on the `d`-th
-tensor power, `TauCeti.orthogonalCupCapAt`, and proves the relations it satisfies, which is what an
-action of the Brauer algebra must respect.
+therefore all built from the _single-arc_ diagrams: a cap on the two bottom points $`i` and $`j`,
+closed off by a cup on the two top points $`i` and $`j`. This file builds that operator on the
+$`d`-th tensor power, {forward}`TauCeti.orthogonalCupCapAt`, and proves the relations it satisfies,
+which is what an action of the Brauer algebra must respect.
 
-The two-strand case is `TauCeti.orthogonalCupCap` of
-`TauCeti/RepresentationTheory/ClassicalGroups/BrauerGenerators/Orthogonal/Basic.lean`, which this
-file reproduces at `d = 2` (`TauCeti.orthogonalCupCapAt_zero_one`). There the generator is
-assembled as a composite `cup ∘ₗ cap` through the tensor square, a route unavailable for two strands
-sitting inside a larger tensor power, because splitting two of the `d` slots off a tensor power is
-not an equality of tensor powers. The operator here is instead built in one step, by pushing the
-`a`-th coordinate followed by the `c`-th basis vector through the two chosen strands and the
-identity through all the others, and summing over `a` and `c`: the sum over `a` is the cap, which
-contracts the two slots coordinatewise, and the sum over `c` is the cup, which re-expands them
-diagonally.
+The two-strand case is {name}`TauCeti.orthogonalCupCap` of
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Basic`, which this
+file reproduces at $`d = 2` ({forward}`TauCeti.orthogonalCupCapAt_zero_one`). There the generator is
+assembled as a composite $`\operatorname{cup} \circ \operatorname{cap}` through the tensor square, a
+route unavailable for two strands sitting inside a larger tensor power, because splitting two of the
+$`d` slots off a tensor power is not an equality of tensor powers. The operator here is instead
+built in one step, by pushing the $`a`-th coordinate followed by the $`c`-th basis vector through
+the two chosen strands and the identity through all the others, and summing over $`a` and $`c`: the
+sum over $`a` is the cap, which contracts the two slots coordinatewise, and the sum over $`c` is the
+cup, which re-expands them diagonally.
 
 ## The relations
 
-Writing `e i j` for the generator and `s σ` for the permutation action
-`TauCeti.permTensorAction` of the symmetric group on the tensor factors, the relations proved
+Writing $`e(i, j)` for the generator and $`s \sigma` for the permutation action
+{name}`TauCeti.permTensorAction` of the symmetric group on the tensor factors, the relations proved
 here are
 
-* `e i j * e i j = n • e i j`, the loop rule at the loop value `δ = n = dim V`;
-* `s (Equiv.swap i j) * e i j = e i j` and `e i j * s (Equiv.swap i j) = e i j`, the two
-  absorptions of the crossing on the arc;
-* `s σ * e i j = e (σ i) (σ j) * s σ`, the renaming of the arc by a permutation of the strands;
-* `e i j * e a b = e a b * e i j` for two arcs on disjoint pairs of strands;
-* `e i j * e j l * e i j = e i j` for two arcs sharing exactly one strand.
+* $`e(i, j) \cdot e(i, j) = n \cdot e(i, j)`, the loop rule at the loop value
+  $`\delta = n = \dim V`;
+* $`s(\operatorname{swap}(i, j)) \cdot e(i, j) = e(i, j)` and
+  $`e(i, j) \cdot s(\operatorname{swap}(i, j)) = e(i, j)`, the two absorptions of the crossing on
+  the arc;
+* $`s(\sigma) \cdot e(i, j) = e(\sigma(i), \sigma(j)) \cdot s(\sigma)`, the renaming of the arc by a
+  permutation of the strands;
+* $`e(i, j) \cdot e(a, b) = e(a, b) \cdot e(i, j)` for two arcs on disjoint pairs of strands;
+* $`e(i, j) \cdot e(j, l) \cdot e(i, j) = e(i, j)` for two arcs sharing exactly one strand.
 
-Together with `s` being a monoid homomorphism — which already gives `s σ * s τ = s (σ * τ)`, hence
-`s² = 1` for a transposition and the braid relations — these are relations of the Brauer algebra
-`B_d(n)`. The renaming relation specializes to the mixed relation
-`s σ * e i j = e i j * s σ` whenever `σ` preserves the unordered pair `{i, j}`
-(`TauCeti.commute_permTensorAction_orthogonalCupCapAt`). They are the tensor-power mirror of the
-diagram-level relations of `TauCeti/Combinatorics/Brauer/Generator.lean` and
-`TauCeti/Combinatorics/Brauer/Relations.lean`, which prove the same identities for the stacking of
-Brauer diagrams and its middle-loop count.
+Together with $`s` being a monoid homomorphism — which already gives
+$`s(\sigma) \cdot s(\tau) = s(\sigma \cdot \tau)`, hence $`s^2 = 1` for a transposition and the
+braid relations — these are relations of the Brauer algebra $`B_d(n)`. The renaming relation
+specializes to the mixed relation $`s(\sigma) \cdot e(i, j) = e(i, j) \cdot s(\sigma)` whenever
+$`\sigma` preserves the unordered pair $`\{i, j\}`
+({forward}`TauCeti.commute_permTensorAction_orthogonalCupCapAt`). They are the tensor-power mirror
+of the diagram-level relations of {module -checked}`TauCeti.Combinatorics.Brauer.Generator` and
+{module -checked}`TauCeti.Combinatorics.Brauer.Relations`, which prove the same identities for the
+stacking of Brauer diagrams and its middle-loop count.
 
 The generator and all five relations need no subtraction and no inverses, so they are stated over a
 commutative semiring; only the orthogonal group itself, and hence the closing commutation theorem,
 needs a commutative ring. Everything here is the symmetric (orthogonal) form: the cap and the cup
 are each unchanged by exchanging their two endpoints, and so is the arc
-(`TauCeti.orthogonalCupCapAt_comm`). For an alternating form the cap and the cup each change sign
-instead, so the symplectic mirror is not a relabelling of this file; it is
-`TauCeti/RepresentationTheory/ClassicalGroups/BrauerGenerators/Symplectic/TensorPower.lean`, where
-the two sign changes cancel on a single arc and the arc is again an unordered pair of strands.
+({forward}`TauCeti.orthogonalCupCapAt_comm`). For an alternating form the cap and the cup each
+change sign instead, so the symplectic mirror is not a relabelling of this file; it is
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.TensorPower`,
+where the two sign changes cancel on a single arc and the arc is again an unordered pair of strands.
 
 ## Implementation notes
 
-The pure-tensor calculations use the tuple obtained from `v` by setting the
-two slots `i` and `j` to the `c`-th standard basis vector of `kⁿ`, spelled as a pair of nested
-`Function.update`s. Mathlib's update lemmas evaluate and compose these replacements. The
+The pure-tensor calculations use the tuple obtained from $`v` by setting the
+two slots $`i` and $`j` to the $`c`-th standard basis vector of $`k^n`, spelled as a pair of nested
+{name}`Function.update`s. Mathlib's update lemmas evaluate and compose these replacements. The
 invariance of the cup uses the congruence formula at two slots from
-`TauCeti/LinearAlgebra/PiTensorProduct/Basis/Expansion.lean`, specialized to the identity weight
+{module}`TauCeti.LinearAlgebra.PiTensorProduct.Basis.Expansion`, specialized to the identity weight
 matrix.
 
-Each summand of the generator is a `PiTensorProduct.map`, so the relations that do not read the arc
-through the dot product are strandwise statements about the family `TauCeti.cupCapStrand`:
-`PiTensorProduct.map_comp` turns a product of two summands into the summand of the pointwise
-composite, and the commutation of two arcs on disjoint pairs of strands is then the observation that
-at every strand one of the two factors is the identity.
+Each summand of the generator is a {name}`PiTensorProduct.map`, so the relations that do not read
+the arc through the dot product are strandwise statements about the family
+{forward}`TauCeti.cupCapStrand`: {name}`PiTensorProduct.map_comp` turns a product of two summands
+into the summand of the pointwise composite, and the commutation of two arcs on disjoint pairs of
+strands is then the observation that at every strand one of the two factors is the identity.
 
 ## Main definitions
 
-* `TauCeti.orthogonalCupCapAt`: the Brauer generator `e i j` on the `d`-th tensor power of `kⁿ`.
+* {forward}`TauCeti.orthogonalCupCapAt`: the Brauer generator $`e(i, j)` on the $`d`-th tensor power
+  of $`k^n`.
 
 ## Main results
 
-* `TauCeti.orthogonalCupCapAt_tprod`: the value of the generator on a pure tensor at distinct
+* {forward}`TauCeti.orthogonalCupCapAt_tprod`: the value of the generator on a pure tensor at
+  distinct strands.
+* {forward}`TauCeti.orthogonalCupCapAt_tensorPowerBasis`: the coordinate-basis formula for a
+  contraction.
+* {forward}`TauCeti.tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis` and
+  {forward}`TauCeti.isHermitian_toMatrix_orthogonalCupCapAt`: the matrix coefficients of an arc in
+  the monomial basis, which form a symmetric matrix of zeros and ones, Hermitian for every star
+  structure on $`k`.
+* {forward}`TauCeti.orthogonalCupCapAt_self_tprod`: the degenerate value at $`i = j`, which is a
+  rank-one map at the single slot and not a self-contraction, so it is not an arc.
+* {forward}`TauCeti.orthogonalCupCapAt_comm`: the generator depends only on the unordered pair of
   strands.
-* `TauCeti.orthogonalCupCapAt_tensorPowerBasis`: the coordinate-basis formula for a contraction.
-* `TauCeti.tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis` and
-  `TauCeti.isHermitian_toMatrix_orthogonalCupCapAt`: the matrix coefficients of an arc in the
-  monomial basis, which form a symmetric matrix of zeros and ones, Hermitian for every star
-  structure on `k`.
-* `TauCeti.orthogonalCupCapAt_self_tprod`: the degenerate value at `i = j`, which is a rank-one
-  map at the single slot and not a self-contraction, so it is not an arc.
-* `TauCeti.orthogonalCupCapAt_comm`: the generator depends only on the unordered pair of strands.
-* `TauCeti.orthogonalCupCapAt_mul_self`, `TauCeti.permTensorAction_swap_mul_orthogonalCupCapAt`,
-  `TauCeti.orthogonalCupCapAt_mul_permTensorAction_swap`,
-  `TauCeti.permTensorAction_mul_orthogonalCupCapAt`,
-  `TauCeti.commute_orthogonalCupCapAt_of_disjoint` and
-  `TauCeti.orthogonalCupCapAt_mul_mul_self`: the five relations listed above, with
-  `TauCeti.commute_permTensorAction_orthogonalCupCapAt` the case of permutations preserving the
-  arc.
-* `TauCeti.orthogonalCupCapAt_zero_one`: on two strands the generator is
-  `TauCeti.orthogonalCupCap`.
-* `TauCeti.commute_orthogonalCupCapAt_piTensorProductMap`: the generator commutes with the
-  diagonal action of every matrix `A` satisfying `Aᵀ * A = 1`. Over a commutative semiring,
-  `mul_eq_one_comm` also supplies `A * Aᵀ = 1`: the cap uses the first identity and the cup the
-  second.
-* `TauCeti.commute_orthogonalCupCapAt_tensorPower`: membership in `Matrix.orthogonalGroup` supplies
-  orthogonality, so the generator commutes with the diagonal action of the orthogonal group and
-  every single-arc diagram acts by an intertwiner.
+* {forward}`TauCeti.orthogonalCupCapAt_mul_self`,
+  {forward}`TauCeti.permTensorAction_swap_mul_orthogonalCupCapAt`,
+  {forward}`TauCeti.orthogonalCupCapAt_mul_permTensorAction_swap`,
+  {forward}`TauCeti.permTensorAction_mul_orthogonalCupCapAt`,
+  {forward}`TauCeti.commute_orthogonalCupCapAt_of_disjoint` and
+  {forward}`TauCeti.orthogonalCupCapAt_mul_mul_self`: the five relations listed above, with
+  {forward}`TauCeti.commute_permTensorAction_orthogonalCupCapAt` the case of permutations preserving
+  the arc.
+* {forward}`TauCeti.orthogonalCupCapAt_zero_one`: on two strands the generator is
+  {name}`TauCeti.orthogonalCupCap`.
+* {forward}`TauCeti.commute_orthogonalCupCapAt_piTensorProductMap`: the generator commutes with the
+  diagonal action of every matrix $`A` satisfying $`A^T \cdot A = 1`. Over a commutative semiring,
+  {name}`mul_eq_one_comm` also supplies $`A \cdot A^T = 1`: the cap uses the first identity and the
+  cup the second.
+* {forward}`TauCeti.commute_orthogonalCupCapAt_tensorPower`: membership in
+  {name}`Matrix.orthogonalGroup` supplies orthogonality, so the generator commutes with the diagonal
+  action of the orthogonal group and every single-arc diagram acts by an intertwiner.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 9, for the action of the Brauer algebra on a tensor power and its role as the
   centralizer of the orthogonal group.
 -/
@@ -135,30 +146,32 @@ section CommSemiring
 
 variable [CommSemiring k]
 
-/-- The family of linear maps that `TauCeti.orthogonalCupCapAt` pushes through the `d` strands: the
-`a`-th coordinate followed by the `c`-th standard basis vector on the two strands `i` and `j`, and
-the identity on every other strand. This is an implementation detail of
-`TauCeti.orthogonalCupCapAt`, whose interface is `TauCeti.orthogonalCupCapAt_tprod`. -/
+/-- The family of linear maps that {forward}`TauCeti.orthogonalCupCapAt` pushes through the
+{lean}`d` strands: the {lean}`a`-th coordinate followed by the {lean}`c`-th standard basis vector on
+the two strands {lean}`i` and {lean}`j`, and the identity on every other strand. This is an
+implementation detail of {forward}`TauCeti.orthogonalCupCapAt`, whose interface is
+{forward}`TauCeti.orthogonalCupCapAt_tprod`. -/
 private def cupCapStrand (i j : Fin d) (a c : Fin n) (t : Fin d) :
     (Fin n → k) →ₗ[k] (Fin n → k) :=
   if t = i ∨ t = j then (LinearMap.proj a).smulRight (Pi.single c (1 : k)) else LinearMap.id
 
-/-- **The Brauer generator `e` on the strands `i` and `j`** of the `d`-th tensor power of `kⁿ`: a
-cap contracting the slots `i` and `j` against the coordinate dot product, closed off by a cup
-re-expanding those two slots as `∑_c e_c ⊗ e_c`.
+/-- *The Brauer generator $`e` on the strands {lean}`i` and {lean}`j`* of the {lean}`d`-th tensor
+power of $`k^n`: a cap contracting the slots {lean}`i` and {lean}`j` against the coordinate dot
+product, closed off by a cup re-expanding those two slots as $`\sum_c e_c \otimes e_c`.
 
-At `i = j` the two strands coincide, so the cap and the cup land on the same slot and the result is
-not an arc of a Brauer diagram: it is not a contraction of the slot `i` against itself, which would
-be quadratic rather than linear, but the rank-one map replacing that slot by the sum of its
-coordinates times the all-ones vector (`TauCeti.orthogonalCupCapAt_self_tprod`). The value on a
-pure tensor `TauCeti.orthogonalCupCapAt_tprod`, which reads the arc through the dot product, the
-relation `TauCeti.orthogonalCupCapAt_mul_mul_self`, and the equivariance statements
-`TauCeti.commute_orthogonalCupCapAt_piTensorProductMap` and
-`TauCeti.commute_orthogonalCupCapAt_tensorPower` (the rank-one map above does not commute with the
-orthogonal group) therefore carry the hypothesis `i ≠ j`; the coordinate formulas, the loop rule,
-and the strandwise statements — `TauCeti.permTensorAction_mul_orthogonalCupCapAt`, the two
-absorptions of the crossing, and the commutation of two generators on disjoint pairs of strands
-`TauCeti.commute_orthogonalCupCapAt_of_disjoint` — hold for coincident strands too. -/
+At $`i = j` the two strands coincide, so the cap and the cup land on the same slot and the result is
+not an arc of a Brauer diagram: it is not a contraction of the slot {lean}`i` against itself, which
+would be quadratic rather than linear, but the rank-one map replacing that slot by the sum of its
+coordinates times the all-ones vector ({forward}`TauCeti.orthogonalCupCapAt_self_tprod`). The value
+on a pure tensor {forward}`TauCeti.orthogonalCupCapAt_tprod`, which reads the arc through the dot
+product, the relation {forward}`TauCeti.orthogonalCupCapAt_mul_mul_self`, and the equivariance
+statements {forward}`TauCeti.commute_orthogonalCupCapAt_piTensorProductMap` and
+{forward}`TauCeti.commute_orthogonalCupCapAt_tensorPower` (the rank-one map above does not commute
+with the orthogonal group) therefore carry the hypothesis $`i \ne j`; the coordinate formulas, the
+loop rule, and the strandwise statements —
+{forward}`TauCeti.permTensorAction_mul_orthogonalCupCapAt`, the two absorptions of the crossing, and
+the commutation of two generators on disjoint pairs of strands
+{forward}`TauCeti.commute_orthogonalCupCapAt_of_disjoint` — hold for coincident strands too. -/
 noncomputable def orthogonalCupCapAt (i j : Fin d) : Module.End k (⨂[k]^d (Fin n → k)) :=
   ∑ a : Fin n, ∑ c : Fin n, PiTensorProduct.map (cupCapStrand k n d i j a c)
 
@@ -166,7 +179,7 @@ variable {k n d}
 
 /-! ### The value on a pure tensor -/
 
-/-- One summand of `TauCeti.orthogonalCupCapAt` on a pure tensor. -/
+/-- One summand of {name}`TauCeti.orthogonalCupCapAt` on a pure tensor. -/
 private theorem orthogonalCupCapAt_map_tprod (i j : Fin d) (a c : Fin n)
     (v : Fin d → (Fin n → k)) :
     PiTensorProduct.map (cupCapStrand k n d i j a c) (PiTensorProduct.tprod k v) =
@@ -183,9 +196,9 @@ private theorem orthogonalCupCapAt_map_tprod (i j : Fin d) (a c : Fin n)
       simp [cupCapStrand, hj]
     · simp [cupCapStrand, hi, hj]
 
-/-- **The generator on a pure tensor**: the two chosen factors are contracted against one another
-by the dot product, and both slots are replaced by the `c`-th standard basis vector, summed over
-`c`. -/
+/-- *The generator on a pure tensor*: the two chosen factors are contracted against one another
+by the dot product, and both slots are replaced by the $`c`-th standard basis vector, summed over
+$`c`. -/
 @[simp]
 theorem orthogonalCupCapAt_tprod {i j : Fin d} (hij : i ≠ j) (v : Fin d → (Fin n → k)) :
     orthogonalCupCapAt k n d i j (PiTensorProduct.tprod k v) =
@@ -210,11 +223,11 @@ theorem orthogonalCupCapAt_tprod {i j : Fin d} (hij : i ≠ j) (v : Fin d → (F
   rw [← Finset.sum_smul]
   rfl
 
-/-- **The degenerate value at coincident strands**: at `i = j` the cap and the cup land on the
-same slot, and `TauCeti.orthogonalCupCapAt k n d i i` is *not* the contraction of that slot against
-itself — which would be quadratic in `v i`, not linear — but the rank-one map replacing it by
-`(∑ a, v i a) • 1`. This is why `TauCeti.orthogonalCupCapAt_tprod`, which reads the arc through
-the dot product, assumes `i ≠ j`. -/
+/-- *The degenerate value at coincident strands*: at $`i = j` the cap and the cup land on the same
+slot, and {lean}`TauCeti.orthogonalCupCapAt k n d i i` is _not_ the contraction of that slot against
+itself — which would be quadratic in {lean}`v i`, not linear — but the rank-one map replacing it by
+{lean}`(∑ a, v i a) • (1 : Fin n → k)`. This is why {name}`TauCeti.orthogonalCupCapAt_tprod`, which
+reads the arc through the dot product, assumes $`i \ne j`. -/
 @[simp]
 theorem orthogonalCupCapAt_self_tprod (i : Fin d) (v : Fin d → (Fin n → k)) :
     orthogonalCupCapAt k n d i i (PiTensorProduct.tprod k v) =
@@ -267,10 +280,11 @@ theorem orthogonalCupCapAt_tensorPowerBasis {i j : Fin d} (f : Fin d → Fin n) 
     exact Finset.sum_congr rfl fun c _ => by rw [htuple, tensorPowerBasis_apply]
   · simp
 
-/-- **The matrix coefficients of an arc** in the monomial basis: the coefficient of `e_w` in the
-image of `e_u` is `1` when the two capped coordinates of `u` agree, the two cupped coordinates of
-`w` agree, and `w` agrees with `u` off the two strands, and `0` otherwise. The condition is
-symmetric in `u` and `w`, so the matrix of the arc is symmetric. -/
+/-- *The matrix coefficients of an arc* in the monomial basis: the coefficient of $`e_w` in the
+image of $`e_u` is $`1` when the two capped coordinates of {lean}`u` agree, the two cupped
+coordinates of {lean}`w` agree, and {lean}`w` agrees with {lean}`u` off the two strands, and $`0`
+otherwise. The condition is symmetric in {lean}`u` and {lean}`w`, so the matrix of the arc is
+symmetric. -/
 theorem tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis {i j : Fin d}
     (u w : Fin d → Fin n) :
     (tensorPowerBasis k n d).repr (orthogonalCupCapAt k n d i j (tensorPowerBasis k n d u)) w =
@@ -304,10 +318,11 @@ theorem tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis {i j : Fin d}
       Finset.mem_univ]
   · simp [hu]
 
-/-- **The matrix of an arc in the monomial basis is Hermitian**, for every star structure on `k`:
-it is symmetric, by `TauCeti.tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis`, and its
-entries are `0` and `1`, which `star` fixes. So an arc is self-adjoint for the Hermitian form in
-which the monomial basis is orthonormal. -/
+/-- *The matrix of an arc in the monomial basis is Hermitian*, for every star structure on
+{lean}`k`: it is symmetric, by
+{name}`TauCeti.tensorPowerBasis_repr_orthogonalCupCapAt_tensorPowerBasis`, and its entries are $`0`
+and $`1`, which {name}`star` fixes. So an arc is self-adjoint for the Hermitian form in which the
+monomial basis is orthonormal. -/
 theorem isHermitian_toMatrix_orthogonalCupCapAt [StarRing k] {i j : Fin d} :
     (LinearMap.toMatrix (tensorPowerBasis k n d) (tensorPowerBasis k n d)
       (orthogonalCupCapAt k n d i j)).IsHermitian := by
@@ -322,8 +337,8 @@ theorem isHermitian_toMatrix_orthogonalCupCapAt [StarRing k] {i j : Fin d} :
   simp only [hsymm]
   split_ifs <;> simp
 
-/-- The generator depends only on the unordered pair of strands: the arc joining `i` to `j` is the
-arc joining `j` to `i`. -/
+/-- The generator depends only on the unordered pair of strands: the arc joining {lean}`i` to
+{lean}`j` is the arc joining {lean}`j` to {lean}`i`. -/
 theorem orthogonalCupCapAt_comm (i j : Fin d) :
     orthogonalCupCapAt k n d i j = orthogonalCupCapAt k n d j i := by
   unfold orthogonalCupCapAt
@@ -334,8 +349,9 @@ theorem orthogonalCupCapAt_comm (i j : Fin d) :
 
 /-! ### The loop rule -/
 
-/-- **The loop rule `e² = δ e`** at the loop value `δ = n = dim V`: stacking the arc on itself
-closes a loop in the middle, and a closed loop evaluates to the trace `n` of the dot product. -/
+/-- *The loop rule $`e^2 = \delta e`* at the loop value $`\delta = n = \dim V`: stacking the arc on
+itself closes a loop in the middle, and a closed loop evaluates to the trace {lean}`n` of the dot
+product. -/
 @[simp]
 theorem orthogonalCupCapAt_mul_self {i j : Fin d} :
     orthogonalCupCapAt k n d i j * orthogonalCupCapAt k n d i j =
@@ -366,7 +382,7 @@ theorem orthogonalCupCapAt_mul_self {i j : Fin d} :
 
 /-! ### The crossing on the arc, and the renaming of the arc -/
 
-/-- **The relation `s e = e`**: the crossing of the two strands of the arc is absorbed by the cup
+/-- *The relation $`s e = e`*: the crossing of the two strands of the arc is absorbed by the cup
 on top of the generator. -/
 theorem permTensorAction_swap_mul_orthogonalCupCapAt (i j : Fin d) :
     permTensorAction k n d (Equiv.swap i j) * orthogonalCupCapAt k n d i j =
@@ -395,7 +411,7 @@ theorem permTensorAction_swap_mul_orthogonalCupCapAt (i j : Fin d) :
   refine congrArg _ (Finset.sum_congr rfl fun c _ => ?_)
   rw [permTensorAction_apply, LinearEquiv.coe_toLinearMap, PiTensorProduct.reindex_tprod, hfix c]
 
-/-- **The relation `e s = e`**: the crossing of the two strands of the arc is absorbed by the cap
+/-- *The relation $`e s = e`*: the crossing of the two strands of the arc is absorbed by the cap
 at the bottom of the generator, the dot product being symmetric. -/
 theorem orthogonalCupCapAt_mul_permTensorAction_swap (i j : Fin d) :
     orthogonalCupCapAt k n d i j * permTensorAction k n d (Equiv.swap i j) =
@@ -422,20 +438,19 @@ theorem orthogonalCupCapAt_mul_permTensorAction_swap (i j : Fin d) :
     · simp only [Function.update_of_ne hi, Function.update_of_ne hj]
       rw [Equiv.swap_apply_of_ne_of_ne hi hj]
 
-/-- Renaming the two plugged strands of `TauCeti.cupCapStrand` along a permutation: the family for
-the strands `i` and `j`, read at `σ.symm t`, is the family for the strands `σ i` and `σ j`, read at
-`t`. This is the whole content of the renaming relation
-`TauCeti.permTensorAction_mul_orthogonalCupCapAt`. -/
+/-- Renaming the two plugged strands of {name}`TauCeti.cupCapStrand` along a permutation: the family
+for the strands {lean}`i` and {lean}`j`, read at {lean}`σ.symm t`, is the family for the strands
+{lean}`σ i` and {lean}`σ j`, read at {lean}`t`. This is the whole content of the renaming relation
+{forward}`TauCeti.permTensorAction_mul_orthogonalCupCapAt`. -/
 private theorem cupCapStrand_symm_apply (σ : Equiv.Perm (Fin d)) (i j : Fin d) (a c : Fin n)
     (t : Fin d) :
     cupCapStrand k n d i j a c (σ.symm t) = cupCapStrand k n d (σ i) (σ j) a c t := by
   simp only [cupCapStrand, Equiv.symm_apply_eq]
 
-/-- **The renaming relation**: permuting the strands renames the arc. This describes how a
-permutation can be moved past a generator. Renaming is bookkeeping on the index set and
-does not read the arc through the dot product, so it needs no hypothesis on `i` and `j`: at
-coincident strands it renames the rank-one operator of
-`TauCeti.orthogonalCupCapAt_self_tprod` instead. -/
+/-- *The renaming relation*: permuting the strands renames the arc. This describes how a permutation
+can be moved past a generator. Renaming is bookkeeping on the index set and does not read the arc
+through the dot product, so it needs no hypothesis on {lean}`i` and {lean}`j`: at coincident strands
+it renames the rank-one operator of {name}`TauCeti.orthogonalCupCapAt_self_tprod` instead. -/
 theorem permTensorAction_mul_orthogonalCupCapAt (σ : Equiv.Perm (Fin d)) (i j : Fin d) :
     permTensorAction k n d σ * orthogonalCupCapAt k n d i j =
       orthogonalCupCapAt k n d (σ i) (σ j) * permTensorAction k n d σ := by
@@ -459,10 +474,10 @@ theorem commute_permTensorAction_orthogonalCupCapAt {σ : Equiv.Perm (Fin d)} {i
 
 /-! ### Two arcs -/
 
-/-- Two summands of `TauCeti.orthogonalCupCapAt` on disjoint pairs of strands commute: at every
-strand one of the two families `TauCeti.cupCapStrand` is the identity, so the two pointwise
-composites agree and `PiTensorProduct.map_comp` turns them into the same operator. Nothing here
-reads the arc through the dot product, so the two strands of a pair may coincide. -/
+/-- Two summands of {name}`TauCeti.orthogonalCupCapAt` on disjoint pairs of strands commute: at
+every strand one of the two families {name}`TauCeti.cupCapStrand` is the identity, so the two
+pointwise composites agree and {name}`PiTensorProduct.map_comp` turns them into the same operator.
+Nothing here reads the arc through the dot product, so the two strands of a pair may coincide. -/
 private theorem commute_map_cupCapStrand {i j a b : Fin d} (hia : i ≠ a) (hib : i ≠ b)
     (hja : j ≠ a) (hjb : j ≠ b) (p q r s : Fin n) :
     Commute (PiTensorProduct.map (cupCapStrand k n d i j p q))
@@ -488,7 +503,7 @@ private theorem commute_map_cupCapStrand {i j a b : Fin d} (hia : i ≠ a) (hib 
   -- `Commute` is this equation.
   exact hmul
 
-/-- **Disjoint arcs commute**: two generators whose pairs of strands are disjoint act in disjoint
+/-- *Disjoint arcs commute*: two generators whose pairs of strands are disjoint act in disjoint
 groups of slots. The two strands of either pair may coincide, since the proof never reads an arc
 through the dot product: it only needs each strand to be touched by at most one of the two
 generators. -/
@@ -500,8 +515,8 @@ theorem commute_orthogonalCupCapAt_of_disjoint {i j a b : Fin d} (hia : i ≠ a)
     Commute.sum_right _ _ _ fun r _ => Commute.sum_right _ _ _ fun s _ =>
       commute_map_cupCapStrand hia hib hja hjb p q r s
 
-/-- **Two arcs sharing one strand**: `e i j * e j l * e i j = e i j`, the relation that makes two
-generators on overlapping pairs absorb one another. -/
+/-- *Two arcs sharing one strand*: $`e(i, j) \cdot e(j, l) \cdot e(i, j) = e(i, j)`, the relation
+that makes two generators on overlapping pairs absorb one another. -/
 theorem orthogonalCupCapAt_mul_mul_self {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l) :
     orthogonalCupCapAt k n d i j * orthogonalCupCapAt k n d j l * orthogonalCupCapAt k n d i j =
@@ -521,10 +536,10 @@ theorem orthogonalCupCapAt_mul_mul_self {i j l : Fin d} (hij : i ≠ j) (hjl : j
 
 /-! ### The arc as an intertwiner -/
 
-/-- **The generator commutes with the diagonal action of an orthogonal matrix**: the
-cap consumes `Aᵀ * A = 1`, which is exactly preservation of the coordinate dot product, and the
-cup consumes `A * Aᵀ = 1`, the orthonormality of the rows. The second identity follows from the
-first over every commutative semiring by `mul_eq_one_comm`. -/
+/-- *The generator commutes with the diagonal action of an orthogonal matrix*: the cap consumes
+$`A^T \cdot A = 1`, which is exactly preservation of the coordinate dot product, and the cup
+consumes $`A \cdot A^T = 1`, the orthonormality of the rows. The second identity follows from the
+first over every commutative semiring by {name}`mul_eq_one_comm`. -/
 theorem commute_orthogonalCupCapAt_piTensorProductMap {A : Matrix (Fin n) (Fin n) k}
     (hA : Aᵀ * A = 1) {i j : Fin d} (hij : i ≠ j) :
     Commute (orthogonalCupCapAt k n d i j)
@@ -553,8 +568,8 @@ theorem commute_orthogonalCupCapAt_piTensorProductMap {A : Matrix (Fin n) (Fin n
   funext t
   simp only [Function.apply_update (fun _ : Fin d => Matrix.mulVec A)]
 
-/-- On two strands the generator is `TauCeti.orthogonalCupCap`, the composite `cup ∘ₗ cap` through
-the tensor square. -/
+/-- On two strands the generator is {name}`TauCeti.orthogonalCupCap`, the composite
+$`\operatorname{cup} \circ \operatorname{cap}` through the tensor square. -/
 theorem orthogonalCupCapAt_zero_one : orthogonalCupCapAt k n 2 0 1 = orthogonalCupCap k n := by
   refine PiTensorProduct.ext ?_
   ext v
@@ -571,11 +586,11 @@ section CommRing
 
 variable [CommRing k]
 
-/-- **Every single-arc Brauer diagram acts by an intertwiner**: the generator commutes with the
-diagonal action of the orthogonal group on the `d`-th tensor power, membership in the group
+/-- *Every single-arc Brauer diagram acts by an intertwiner*: the generator commutes with the
+diagonal action of the orthogonal group on the {lean}`d`-th tensor power, membership in the group
 supplying the orthogonality identity used by
-`TauCeti.commute_orthogonalCupCapAt_piTensorProductMap`. The two-strand case is
-`TauCeti.commute_orthogonalCupCap_tensorPower`. -/
+{name}`TauCeti.commute_orthogonalCupCapAt_piTensorProductMap`. The two-strand case is
+{name}`TauCeti.commute_orthogonalCupCap_tensorPower`. -/
 theorem commute_orthogonalCupCapAt_tensorPower (g : Matrix.orthogonalGroup (Fin n) k)
     {i j : Fin d} (hij : i ≠ j) :
     Commute (orthogonalCupCapAt k n d i j) ((stdOrthogonalRep k n).tensorPower d g) := by

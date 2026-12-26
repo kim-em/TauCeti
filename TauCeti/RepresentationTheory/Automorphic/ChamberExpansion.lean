@@ -13,33 +13,38 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Data.Finset.Preimage
 import TauCeti.Analysis.Calculus.Hadamard.Faces
 import TauCeti.Topology.Algebra.Module.Baire
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The chamber expansion in Arthur's splitting formula
 
-Fix one chamber `P` and index its simple coroots by `ι`. A parabolic `Q` containing `P`
-corresponds to a face with free coordinates `t`. Its Levi has simple coroots indexed by
-`tᶜ`. Write `π t` for projection of the spectral parameter to the face. With the conventions
-of `ArthurFamily.theta`, the partial denominator `θ_P^Q` is `theta ℓ tᶜ (a t)`. In particular,
-`a ∅` normalizes the full denominator. For imaginary parameters evaluated as `I * ℓ i x`,
-take `a t` equal to `I ^ #(tᶜ)` divided by the corresponding coroot lattice covolume.
+Fix one chamber $`P` and index its simple coroots by $`\iota`. A parabolic $`Q` containing $`P`
+corresponds to a face with free coordinates $`t`. Its Levi has simple coroots indexed by $`t^c`.
+Write $`\pi t` for projection of the spectral parameter to the face. With the conventions of
+{name (full := TauCeti.ArthurFamily.theta)}`ArthurFamily.theta`, the partial denominator
+$`\theta_P^Q` is $`\operatorname{theta}(\mathcal{l}, t^c, a(t))`. In particular, $`a \emptyset`
+normalizes the full denominator. For imaginary parameters evaluated as $`I \cdot \mathcal{l}(i, x)`,
+take $`a(t)` equal to $`I^{\#(t^c)}` divided by the corresponding coroot lattice covolume.
 
-We solve Arthur's (17.9) for the smooth functions `q t x = d'_Q(π t x)` directly by
+We solve Arthur's (17.9) for the smooth functions $`q t x = d'_Q(\pi t x)` directly by
 division on successive faces. After clearing the full denominator, the multiplier of
-`q t` is the product over *free* coordinates times the ratio of the two normalizations.
+$`q(t)` is the product over _free_ coordinates times the ratio of the two normalizations.
 This construction also gives uniqueness among continuous coefficients. Agreement of the
 members and these multipliers on a common face suffices to match its coefficients across
 chambers, after identifying the indices and projections of their common subfaces.
 
-`LinearIndependent.existsUnique_arthurTheta_expansion` gives the formula for a family of
+{forward}`LinearIndependent.existsUnique_arthurTheta_expansion` gives the formula for a family of
 independent coroots with fixed Haar measures on their spans. It uses
-`Module.Basis.arthurTheta` and orthogonal projection in the given inner product.
-`LinearIndependent.IsCorootExpansion` records the corresponding cleared identity, so
-coefficients from different chambers can be compared using `IsChamberExpansion.eq_of_eqOn`.
+{name}`Module.Basis.arthurTheta` and orthogonal projection in the given inner product.
+{forward}`LinearIndependent.IsCorootExpansion` records the corresponding cleared identity, so
+coefficients from different chambers can be compared using
+{forward (full := TauCeti.ArthurFamily.IsChamberExpansion.eq_of_eqOn)}`IsChamberExpansion.eq_of_eqOn`.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.4, (17.8)–(17.9), pp. 97–98.
 -/
 
@@ -98,8 +103,8 @@ variable {G : Type*} [NormedAddCommGroup G] [InnerProductSpace ℝ G]
   {a : Finset J → ℂˣ} {q : Finset J → G → F}
 
 /-- Restrict a chamber expansion to the face with free coordinates indexed by
-`e`. The new coroots are the orthogonal projections of those free coroots.
-Changing the normalizations to `a'` rescales each surviving coefficient by the
+{lean}`e`. The new coroots are the orthogonal projections of those free coroots.
+Changing the normalizations to {lean}`a'` rescales each surviving coefficient by the
 ratio of its old and new multipliers in the cleared expansion. -/
 theorem comp_faceProjection
     (h : IsChamberExpansion (fun j ↦ innerSL ℝ (v j)) a (faceProjection ℝ v) d q)
@@ -260,8 +265,8 @@ variable {E F ι : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
   [MeasurableSpace E] [BorelSpace E] {v : ι → E}
 
 /-- On the span of a subset of the coroots, evaluation of the imaginary parameter
-`I * ⟪x, ·⟫` gives the chamber denominator with one factor of `I` per coroot and
-the covolume computed inside that span. -/
+{lean}`fun y : E => Complex.I * (⟪x, y⟫ : ℂ)` gives the chamber denominator with one factor of $`I`
+per coroot and the covolume computed inside that span. -/
 theorem arthurTheta_span_eq_theta {s : Finset ι}
     (hs : LinearIndependent ℝ (v ∘ (Subtype.val : ↥s → ι)))
     (μ : Measure (span ℝ (Set.range (v ∘ (Subtype.val : ↥s → ι)))))
@@ -302,9 +307,9 @@ theorem exists_contDiff_isCorootExpansion (hv : LinearIndependent ℝ v)
   rw [faceProjection_eq_self_iff]
   simpa only [innerSL_apply_apply] using hx
 
-/-- The chamber expansion with the actual coroot denominators. For each subset `s` of
-simple coroots, `μ s` is a fixed Haar measure on their real span. The term with free
-coordinates `t` uses the complementary coroots and the orthogonal projection away from
+/-- The chamber expansion with the actual coroot denominators. For each subset $`s` of
+simple coroots, $`\mu s` is a fixed Haar measure on their real span. The term with free
+coordinates $`t` uses the complementary coroots and the orthogonal projection away from
 their span. Independent coroots need not span the entire parameter space. -/
 theorem existsUnique_arthurTheta_expansion (hv : LinearIndependent ℝ v)
     (μ : ∀ s : Finset ι, Measure (span ℝ (Set.range (v ∘ (Subtype.val : ↥s → ι)))))

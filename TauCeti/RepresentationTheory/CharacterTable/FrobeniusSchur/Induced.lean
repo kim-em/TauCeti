@@ -8,40 +8,43 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Basic
 public import TauCeti.RepresentationTheory.Induction.IndexTwo
 import Mathlib.RingTheory.IntegralDomain
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius-Schur indicator of a character induced from an index-two subgroup
 
-Let `N` be a subgroup of index two in a finite group `G` on which some element `s` outside `N` acts
-by inversion, `s * x * s⁻¹ = x⁻¹`, and let `ψ` be a linear character of `N`, valued in a field `k`
-in which the order of `G` is invertible, that is not its own inverse.  Inducing `ψ` gives a
-two-dimensional representation of `G`, and this file computes its **Frobenius-Schur indicator**
-under that invertibility hypothesis: it is `ψ (s ^ 2)`, the value of `ψ` on the common square of
-the elements outside `N`.
+Let $`N` be a subgroup of index two in a finite group $`G` on which some element $`s` outside $`N`
+acts by inversion, $`s \cdot x \cdot s^{-1} = x^{-1}`, and let $`\psi` be a linear character of
+$`N`, valued in a field $`k` in which the order of $`G` is invertible, that is not its own inverse.
+Inducing $`\psi` gives a two-dimensional representation of $`G`, and this file computes its
+*Frobenius-Schur indicator* under that invertibility hypothesis: it is $`\psi (s^2)`, the value of
+$`\psi` on the common square of the elements outside $`N`.
 
 This is the shape of a dihedral group over its rotations and of a dicyclic group over its cyclic
 subgroup, so for such a group the indicator of an induced linear character is read off the square
 of a single element outside the subgroup; the dihedral instance is in
-`TauCeti/RepresentationTheory/CharacterTable/FrobeniusSchur/Dihedral.lean`.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Dihedral`.
 
 The computation reads the character formula
-`TauCeti.character_indFDRep_ofLinearCharacter_eq_add_inv_of_mem_of_conj_eq_inv` against the two
-elementary facts about the outside coset recorded in `TauCeti/GroupTheory/Index/Two.lean`: its
-elements all have the same square (`TauCeti.sq_eq_sq_of_notMem_of_index_two`), and that square
-squares to one (`TauCeti.sq_sq_eq_one_of_conj_eq_inv`).  Inside `N` the character of the induced
-representation at `g ^ 2` is `ψ² (g) + (ψ²)⁻¹ (g)`, and `ψ ^ 2 ≠ 1` makes both of those characters
-nontrivial, so their sums over `N` vanish (`sum_hom_units_eq_zero`).
+{name}`TauCeti.character_indFDRep_ofLinearCharacter_eq_add_inv_of_mem_of_conj_eq_inv` against the
+two elementary facts about the outside coset recorded in {module}`TauCeti.GroupTheory.Index.Two`:
+its elements all have the same square ({name}`TauCeti.sq_eq_sq_of_notMem_of_index_two`), and that
+square squares to one ({name}`TauCeti.sq_sq_eq_one_of_conj_eq_inv`). Inside $`N` the character of
+the induced representation at $`g^2` is $`\psi^2 (g) + (\psi^2)^{-1} (g)`, and $`\psi^2 \ne 1` makes
+both of those characters nontrivial, so their sums over $`N` vanish ({name}`sum_hom_units_eq_zero`).
 
 ## Main statements
 
-* `TauCeti.frobeniusSchurIndicator_indFDRep_ofLinearCharacter_eq_apply_sq_of_conj_eq_inv`: **the
-  indicator of the representation induced from a linear character of an inverted subgroup of index
-  two is the value of the character on the common square of the outside elements**, whenever the
-  order of the group is invertible in the coefficient field.
+* {forward}`TauCeti.frobeniusSchurIndicator_indFDRep_ofLinearCharacter_eq_apply_sq_of_conj_eq_inv`:
+  *the indicator of the representation induced from a linear character of an inverted subgroup of
+  index two is the value of the character on the common square of the outside elements*, whenever
+  the order of the group is invertible in the coefficient field.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
 -/
 
 public section
@@ -52,8 +55,9 @@ universe v
 
 variable {G : Type v} [Group G] {N : Subgroup G} {k : Type} [Field k]
 
-/-- Over an inverted subgroup `N` of index two, the character of the representation induced from
-a linear character `ψ` of `N` that is not its own inverse sums to zero on squares. -/
+/-- Over an inverted subgroup {lean}`N` of index two, the character of the representation induced
+from a linear character {lean}`ψ` of {lean}`N` that is not its own inverse sums to zero on squares.
+-/
 private theorem sum_filter_mem_character_ρ_indFDRep_sq_eq_zero [Fintype G]
     [DecidablePred (· ∈ N)] (hindex : N.index = 2) {s : G} (hs : s ∉ N)
     (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹) {ψ : N →* kˣ} (hψ : ψ ^ 2 ≠ 1) :
@@ -76,8 +80,9 @@ private theorem sum_filter_mem_character_ρ_indFDRep_sq_eq_zero [Fintype G]
     Finset.sum_congr rfl fun x _ => hstep x, Finset.sum_add_distrib, hzeroSum _ hψ,
     hzeroSum _ hinvψ, add_zero]
 
-/-- Off an inverted subgroup `N` of index two, the character of the representation induced from
-a linear character `ψ` of `N` sums on squares to `|N|` copies of `2 ψ (s ^ 2)`. -/
+/-- Off an inverted subgroup {lean}`N` of index two, the character of the representation induced
+from a linear character {lean}`ψ` of {lean}`N` sums on squares to $`|N|` copies of $`2 \psi (s^2)`.
+-/
 private theorem sum_filter_notMem_character_ρ_indFDRep_sq [Fintype G] [DecidablePred (· ∈ N)]
     (hindex : N.index = 2) {s : G} (hs : s ∉ N) (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹)
     (ψ : N →* kˣ) :
@@ -102,11 +107,11 @@ private theorem sum_filter_notMem_character_ρ_indFDRep_sq [Fintype G] [Decidabl
   rw [Finset.sum_congr rfl houterStep, Finset.sum_const, nsmul_eq_mul,
     card_filter_notMem_eq_card_of_index_two hindex]
 
-/-- **The Frobenius-Schur indicator of a character induced from an inverted subgroup of index
-two** is the value of the character on the common square `s ^ 2` of the elements outside the
-subgroup.  The hypothesis `ψ ^ 2 ≠ 1` says that `ψ` is not its own inverse, and `hG` that the order
-of `G` is invertible in `k`.  That `s` lies outside `N` need not be assumed, being already a
-consequence of those two hypotheses. -/
+/-- *The Frobenius-Schur indicator of a character induced from an inverted subgroup of index two* is
+the value of the character on the common square $`s^2` of the elements outside the subgroup. The
+hypothesis $`\psi^2 \ne 1` says that {lean}`ψ` is not its own inverse, and {lean}`hG` that the order
+of {lean}`G` is invertible in {lean}`k`. That {lean}`s` lies outside {lean}`N` need not be assumed,
+being already a consequence of those two hypotheses. -/
 theorem frobeniusSchurIndicator_indFDRep_ofLinearCharacter_eq_apply_sq_of_conj_eq_inv
     [Fintype G] (hindex : N.index = 2) {s : G} (hinv : ∀ x ∈ N, s * x * s⁻¹ = x⁻¹)
     (hG : IsUnit (Nat.card G : k)) {ψ : N →* kˣ} (hψ : ψ ^ 2 ≠ 1) :

@@ -12,6 +12,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basic
 import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import Mathlib.Data.Fin.Basic
 
+set_option doc.verso true
+
 /-! # Surjectivity of the two adjoint-square contractions
 
 For matrix size at least three, the Lie-bracket contraction onto trace-zero matrices is

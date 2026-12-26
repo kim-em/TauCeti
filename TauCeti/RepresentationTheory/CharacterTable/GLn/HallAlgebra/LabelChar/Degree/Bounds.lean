@@ -11,29 +11,38 @@ import TauCeti.Analysis.Real.Inequalities
 import TauCeti.Data.Nat.Cast.Basic
 import TauCeti.FieldTheory.Finite.Polynomial
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Closed-form degree, positivity, and Plancherel bounds for `labelChar`
+# Closed-form degree, positivity, and Plancherel bounds for
+{name (full := TauCeti.HallAlgebra.labelChar)}`labelChar`
 
-Building on `TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`, this file studies the
-degree `Ξ_c(1) = ((labelChar T c).toClassFunction n).val 1` for a finite field `k`, an extension
-`K / k`, a multiplicative character `T : MulChar K ℂ`, a polynomial `c : k[X]`, and a finite
-index type `n`.
+Building on {name}`TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod`, this file studies
+the degree $`\Xi_c(1)`, the value at $`1` of the class function on $`\mathrm{GL}_n(k)` obtained from
+{name}`TauCeti.HallAlgebra.labelChar` of $`T` and $`c` for a finite field $`k`, an extension
+$`K / k`, a multiplicative character $`T \colon \operatorname{MulChar}(K, \mathbb{C})`, a polynomial
+$`c : k[X]`, and a finite index type $`n`.
 
-Assuming `c ≠ 0`, `(c.map (algebraMap k K)).Splits`, and `Fintype.card n = c.natDegree`, we derive
-the closed-form rational formula for `Ξ_c(1)`, prove that `Ξ_c(1)` is a strictly positive real
-number, specialize to Green's cuspidal degree formula `∏_{i < |n| - 1} (q ^ (i + 1) - 1)` when `c`
-is irreducible, and establish the degree and Plancherel-weight lower bounds
-`(1 - |n| / q) / q ^ |n| ≤ (Ξ_c(1)).re ^ 2 / |GL_n(k)|`. Without the nonzero or matching-dimension
-assumptions, `toClassFunction_labelChar_one_im` still shows that `Ξ_c(1)` has zero imaginary part
-whenever `c` splits over `K`.
+Assuming $`c \ne 0`, $`c` splits over $`K`, and $`|n| = \operatorname{natDegree}(c)`, we derive the
+closed-form rational formula for $`\Xi_c(1)`, prove that $`\Xi_c(1)` is a strictly positive real
+number, specialize to Green's cuspidal degree formula $`\prod_{i < |n| - 1} (q^{i + 1} - 1)` when
+$`c` is irreducible, and establish the degree and Plancherel-weight lower bounds
+$`(1 - |n| / q) / q^{|n|} \le \operatorname{Re}(\Xi_c(1))^2 / |\mathrm{GL}_n(k)|`. Without the
+nonzero or matching-dimension assumptions,
+{forward (full := TauCeti.HallAlgebra.toClassFunction_labelChar_one_im)}`toClassFunction_labelChar_one_im`
+still shows that $`\Xi_c(1)` has zero imaginary part whenever $`c` splits over $`K`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. AMS 80 (1955), 402–447.
-* Adapted from `New.labelChar_degree_bounds` in `src/Lib/LocalGL/Green/TauFunctions.lean` of
-  grh-lean (https://github.com/lsernau/grh-lean, commit
-  72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* J. A. Green, _The characters of the finite general linear groups_, Trans. AMS 80 (1955), 402–447.
+* Adapted from the source's degree-bounds lemma for labelChar in
+  [src/Lib/LocalGL/Green/TauFunctions.lean][TauFunctions] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207, Apache 2.0,
+  Copyright 2026 Anthropic, PBC).
+
+[TauFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/TauFunctions.lean
 -/
 
 public section
@@ -51,7 +60,8 @@ variable (T : MulChar K ℂ) {c : k[X]} (hc : c ≠ 0) (hsplits : (c.map (algebr
 include hc hsplits hn
 
 open scoped Classical in
-/-- Closed-form complex formula for the degree `Ξ_c(1)` of `labelChar T c` on `GL_n(k)`. -/
+/-- Closed-form complex formula for the degree $`\Xi_c(1)` of {lean}`labelChar T c` on
+$`\operatorname{GL}_n(k)`. -/
 theorem toClassFunction_labelChar_one_eq_div :
     ((labelChar T c).toClassFunction n).val 1 =
       (∏ i ∈ range (Fintype.card n), ((Nat.card k : ℂ) ^ (i + 1) - 1)) /
@@ -62,7 +72,7 @@ theorem toClassFunction_labelChar_one_eq_div :
   exact eq_div_of_mul_eq hden (toClassFunction_labelChar_one_mul_prod T hc hsplits hn)
 
 open scoped Classical in
-/-- The degree `Ξ_c(1)` is the complex coercion of an explicit positive real ratio. -/
+/-- The degree $`\Xi_c(1)` is the complex coercion of an explicit positive real ratio. -/
 theorem toClassFunction_labelChar_one_eq_ofReal :
     ((labelChar T c).toClassFunction n).val 1 =
       (((∏ i ∈ range (Fintype.card n), ((Nat.card k : ℝ) ^ (i + 1) - 1)) /
@@ -71,7 +81,8 @@ theorem toClassFunction_labelChar_one_eq_ofReal :
     ← Complex.coe_algebraMap, map_multiset_prod, Multiset.map_map]
   simp
 
-/-- The degree `Ξ_c(1)` of `labelChar T c` on `GL_n(k)` has strictly positive real part. -/
+/-- The degree $`\Xi_c(1)` of {lean}`labelChar T c` on $`\operatorname{GL}_n(k)` has strictly
+positive real part. -/
 theorem toClassFunction_labelChar_one_re_pos :
     0 < (((labelChar T c).toClassFunction n).val 1).re := by
   classical
@@ -79,7 +90,8 @@ theorem toClassFunction_labelChar_one_re_pos :
   exact div_pos (Real.prod_range_pow_succ_sub_one_pos (Nat.one_lt_cast.mpr Finite.one_lt_card) _)
     (Polynomial.prod_map_pow_natDegree_sub_one_pos c)
 
-/-- Degree lower bound: `(∏_{i < |n|} (|k| ^ (i + 1) - 1)) / |k| ^ |n| ≤ (Ξ_c(1)).re`. -/
+/-- Degree lower bound:
+$`\left(\prod_{i < |n|} (|k|^{i + 1} - 1)\right) / |k|^{|n|} \le \operatorname{Re}(\Xi_c(1))`. -/
 theorem div_pow_le_toClassFunction_labelChar_one_re :
     (∏ i ∈ range (Fintype.card n), ((Nat.card k : ℝ) ^ (i + 1) - 1)) /
         (Nat.card k : ℝ) ^ Fintype.card n ≤
@@ -101,7 +113,8 @@ theorem div_pow_le_toClassFunction_labelChar_one_re :
   exact div_le_div_of_nonneg_left (Real.prod_range_pow_succ_sub_one_pos hq _).le
     (Polynomial.prod_map_pow_natDegree_sub_one_pos c) hden_le
 
-/-- Plancherel-weight lower bound: `(1 - |n| / |k|) / |k| ^ |n| ≤ (Ξ_c(1)).re ^ 2 / |GL_n(k)|`. -/
+/-- Plancherel-weight lower bound:
+$`(1 - |n| / |k|) / |k|^{|n|} \le \operatorname{Re}(\Xi_c(1))^2 / |\mathrm{GL}_n(k)|`. -/
 theorem one_sub_div_div_pow_le_toClassFunction_labelChar_one_re_sq_div_natCard_GL :
     (1 - (Fintype.card n : ℝ) / (Nat.card k : ℝ)) / (Nat.card k : ℝ) ^ Fintype.card n ≤
       (((labelChar T c).toClassFunction n).val 1).re ^ 2 / (Nat.card (GL n k) : ℝ) := by
@@ -130,8 +143,8 @@ theorem one_sub_div_div_pow_le_toClassFunction_labelChar_one_re_sq_div_natCard_G
 
 end Degree
 
-/-- For any polynomial `c` splitting over `K` and any finite index type `n`, the degree `Ξ_c(1)` of
-`labelChar T c` on `GL_n(k)` has zero imaginary part. -/
+/-- For any polynomial {lean}`c` splitting over {lean}`K` and any finite index type {lean}`n`, the
+degree $`\Xi_c(1)` of {lean}`labelChar T c` on $`\operatorname{GL}_n(k)` has zero imaginary part. -/
 theorem toClassFunction_labelChar_one_im (T : MulChar K ℂ) {c : k[X]}
     (hsplits : (c.map (algebraMap k K)).Splits) {n : Type*} [Fintype n] [DecidableEq n] :
     (((labelChar T c).toClassFunction n).val 1).im = 0 := by
@@ -143,8 +156,8 @@ theorem toClassFunction_labelChar_one_im (T : MulChar K ℂ) {c : k[X]}
       · simp
       · simpa [SimilarityClass.dim_ofEnd, Module.finrank_fintype_fun_eq_card] using hn
 
-/-- **Green's cuspidal degree formula**: for an irreducible polynomial `P ∈ k[X]` splitting over `K`
-and `|n| = deg P`, `Ξ_P(1) = ∏_{i < |n| - 1} (|k| ^ (i + 1) - 1)`. -/
+/-- *Green's cuspidal degree formula*: for an irreducible polynomial $`P \in k[X]` splitting over
+{lean}`K` and $`|n| = \deg P`, $`\Xi_P(1) = \prod_{i < |n| - 1} (|k|^{i + 1} - 1)`. -/
 theorem toClassFunction_labelChar_one_of_irreducible (T : MulChar K ℂ) {P : k[X]}
     (hP : Irreducible P) (hsplits : (P.map (algebraMap k K)).Splits)
     {n : Type*} [Fintype n] [DecidableEq n] (hn : Fintype.card n = P.natDegree) :

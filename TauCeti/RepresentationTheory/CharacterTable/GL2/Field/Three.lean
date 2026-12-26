@@ -23,83 +23,96 @@ import Mathlib.Algebra.CharP.CharAndCard
 import Mathlib.FieldTheory.Finite.Extension
 -- Non-public: `(i√2) ^ 2 = -2`, for the values of the cuspidal characters.
 import TauCeti.Analysis.Complex.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character table of `GL₂(𝔽₃)`
+# The character table of $`\operatorname{GL}_2(\mathbb{F}_3)`
 
-`GL₂(𝔽₃)` is the smallest general linear group `GL₂(𝔽_q)` in which all four families of
-irreducible characters occur. This file specializes the parametrized character table
-`TauCeti.GL2CharacterTable` to a field `F` with three elements and writes it out as an explicit
-`8 × 8` matrix of complex numbers, `TauCeti.gl2FieldThreeCharacterTable`.
+$`\operatorname{GL}_2(\mathbb{F}_3)` is the smallest general linear group
+$`\operatorname{GL}_2(\mathbb{F}_q)` in which all four families of irreducible characters occur.
+This file specializes the parametrized character table {name}`TauCeti.GL2CharacterTable` to a field
+$`F` with three elements and writes it out as an explicit $`8 \times 8` matrix of complex numbers,
+{forward}`TauCeti.gl2FieldThreeCharacterTable`.
 
-The columns are the eight conjugacy classes of `GL₂(F)`, labelled through
-`TauCeti.conjClassesGLFinTwoEquiv` by the two central elements `1` and `-1` and by the six
+The columns are the eight conjugacy classes of $`\operatorname{GL}_2(F)`, labelled through
+{name}`TauCeti.conjClassesGLFinTwoEquiv` by the two central elements $`1` and $`-1` and by the six
 characteristic polynomials of the non-central classes, in the order below; the sizes are the class
-sizes computed in `TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ClassSize.lean`.
+sizes computed in {module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ClassSize`.
 
+```table
 | column | class | polynomial | size |
 |---|---|---|---|
-| 0 | `1` | | 1 |
-| 1 | `-1` | | 1 |
-| 2 | elliptic, order 4 | `X² + 1` | 6 |
-| 3 | elliptic, order 8 | `X² - X - 1` | 6 |
-| 4 | elliptic, order 8 | `X² + X - 1` | 6 |
-| 5 | unipotent | `(X - 1)²` | 8 |
-| 6 | `-1` times unipotent | `(X + 1)²` | 8 |
-| 7 | split semisimple | `X² - 1` | 12 |
+| 0 | $`1` | | 1 |
+| 1 | $`-1` | | 1 |
+| 2 | elliptic, order 4 | $`X^2 + 1` | 6 |
+| 3 | elliptic, order 8 | $`X^2 - X - 1` | 6 |
+| 4 | elliptic, order 8 | $`X^2 + X - 1` | 6 |
+| 5 | unipotent | $`(X - 1)^2` | 8 |
+| 6 | $`-1` times unipotent | $`(X + 1)^2` | 8 |
+| 7 | split semisimple | $`X^2 - 1` | 12 |
+```
 
-(`TauCeti.gl2FieldThreeClassIndex`). The rows are the eight irreducible characters, ordered by
-degree:
+({forward}`TauCeti.gl2FieldThreeClassIndex`). The rows are the eight irreducible characters, ordered
+by degree:
 
+```table
 | row | character | degree |
 |---|---|---|
 | 0 | trivial | 1 |
-| 1 | `sgn ∘ det` | 1 |
+| 1 | $`\operatorname{sgn} \circ \det` | 1 |
 | 2, 3, 4 | cuspidal | 2 |
 | 5 | Steinberg | 3 |
-| 6 | Steinberg twisted by `sgn ∘ det` | 3 |
-| 7 | principal series `Ind_B^{GL₂}(1 ⊗ sgn)` | 4 |
+| 6 | Steinberg twisted by $`\operatorname{sgn} \circ \det` | 3 |
+| 7 | principal series $`\operatorname{Ind}_B^{\operatorname{GL}_2}(1 \otimes \operatorname{sgn})` | 4 |
+```
 
-Here `sgn` is the nontrivial character of `Fˣ = {±1}`. The family of a row can be read off its
-degree in column `0`, since for `q = 3` the four families have the four distinct degrees `1`, `2`,
-`3` and `4`. The two cuspidal characters of rows 3 and 4 are complex conjugates, taking the values
-`∓i√2` and `±i√2` on the two classes of elements of order `8`; every other entry is an integer.
+Here $`\operatorname{sgn}` is the nontrivial character of $`F^\times = \{\pm 1\}`. The family of a
+row can be read off its degree in column $`0`, since for $`q = 3` the four families have the four
+distinct degrees $`1`, $`2`, $`3` and $`4`. The two cuspidal characters of rows 3 and 4 are complex
+conjugates, taking the values $`\mp i\sqrt{2}` and $`\pm i\sqrt{2}` on the two classes of elements
+of order $`8`; every other entry is an integer.
 
-The main result, `TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`,
-says that for every quadratic extension `E/F` some enumeration of the parameters
-`TauCeti.GL2CharacterParam F E` turns `TauCeti.GL2CharacterTable F E`, read in the columns above,
-into this matrix. The rows can only be matched up to such an enumeration, because the parameters
-are characters of `Fˣ` and of `Eˣ`, which carry no preferred order. Since the parametrized table is
-the character table of `GL₂(F)` with relabelled rows
-(`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`), the matrix is the character table of
-`GL₂(𝔽₃)`.
+The main result,
+{forward}`TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`, says
+that for every quadratic extension $`E/F` some enumeration of the parameters
+{name}`TauCeti.GL2CharacterParam` of $`F` and $`E` turns {name}`TauCeti.GL2CharacterTable` of $`F`
+and $`E`, read in the columns above, into this matrix. The rows can only be matched up to such an
+enumeration, because the parameters are characters of $`F^x` and of $`E^x`, which carry no preferred
+order. Since the parametrized table is the character table of $`\operatorname{GL}_2(F)` with
+relabelled rows ({name}`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`), the matrix is the
+character table of $`\operatorname{GL}_2(\mathbb{F}_3)`.
 
 Each entry comes from the value formulas of the four families. A non-central column is first
-conjugated into the normal form those formulas are stated at: a Jordan block, a diagonal matrix,
-or the image `TauCeti.GL2NonSplitTorusHom F E v` of an element `v ∈ E ∖ F`. For the three elliptic
-columns, `v` runs over `u ^ 2`, `u` and `-u = u ^ 5` for a fixed root `u ∈ E` of `X² - X - 1`.
-That root generates the cyclic group `Eˣ` of order `8`, so the value `ζ = θ(u)` of a character
-`θ` of `Eˣ` determines its cuspidal row. That row is row 2 when `ζ⁴ = 1`, and otherwise row 3 or
-row 4 according to the sign in `ζ + ζ³ = ±i√2`.
+conjugated into the normal form those formulas are stated at: a Jordan block, a diagonal matrix, or
+the image under {name}`TauCeti.GL2NonSplitTorusHom` of $`F` and $`E` of an element
+$`v \in E \setminus F`. For the three elliptic columns, $`v` runs over $`u^2`, $`u` and
+$`-u = u^5` for a fixed root $`u \in E` of $`X^2 - X - 1`. That root generates the cyclic group
+$`E^x` of order $`8`, so the value $`\zeta = \theta(u)` of a character $`\theta` of $`E^x`
+determines its cuspidal row. That row is row 2 when $`\zeta^4 = 1`, and otherwise row 3 or row 4
+according to the sign in $`\zeta + \zeta^3 = \pm i\sqrt{2}`.
 
 ## Main definitions
 
-* `TauCeti.gl2FieldThreeClassIndex`: the labels of the eight columns.
-* `TauCeti.gl2FieldThreeCharacterTable`: the character table of `GL₂(𝔽₃)`, as a matrix.
+* {forward}`TauCeti.gl2FieldThreeClassIndex`: the labels of the eight columns.
+* {forward}`TauCeti.gl2FieldThreeCharacterTable`: the character table of
+  $`\operatorname{GL}_2(\mathbb{F}_3)`, as a matrix.
 
 ## Main results
 
-* `TauCeti.bijective_gl2FieldThreeClassIndex`: the column labels list every conjugacy class of
-  `GL₂(F)` exactly once.
-* `TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`: the
-  parametrized character table of `GL₂(F)` is `TauCeti.gl2FieldThreeCharacterTable` up to an
-  enumeration of its rows.
-* `TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`: the same for
-  `TauCeti.characterTable ℂ (GL (Fin 2) F)`, whose statement no longer mentions an extension `E`.
+* {forward}`TauCeti.bijective_gl2FieldThreeClassIndex`: the column labels list every conjugacy class
+  of $`\operatorname{GL}_2(F)` exactly once.
+* {forward}`TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`: the
+  parametrized character table of $`\operatorname{GL}_2(F)` is
+  {forward}`TauCeti.gl2FieldThreeCharacterTable` up to an enumeration of its rows.
+* {forward}`TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`: the same
+  for {name}`TauCeti.characterTable` over $`\mathbb{C}` of $`\operatorname{GL}_2(F)`, whose
+  statement no longer mentions an extension $`E`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
 -/
 
 public section
@@ -108,12 +121,12 @@ open Matrix
 
 namespace TauCeti
 
-/-- **The labels of the eight conjugacy classes of `GL₂(𝔽₃)`**, as inputs to
-`TauCeti.conjClassesGLFinTwoEquiv`: the central units `1` and `-1`, then the pairs `(t, d)` of the
-characteristic polynomials `X² - t X + d` of the elliptic classes `X² + 1`, `X² - X - 1` and
-`X² + X - 1`, of the non-semisimple classes `(X - 1)²` and `(X + 1)²`, and of the split semisimple
-class `X² - 1`. Over a field with three elements these are all the classes
-(`TauCeti.bijective_gl2FieldThreeClassIndex`). -/
+/-- *The labels of the eight conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_3)`*, as inputs
+to {name}`TauCeti.conjClassesGLFinTwoEquiv`: the central units $`1` and $`-1`, then the pairs
+$`(t, d)` of the characteristic polynomials $`X^2 - t X + d` of the elliptic classes $`X^2 + 1`,
+$`X^2 - X - 1` and $`X^2 + X - 1`, of the non-semisimple classes $`(X - 1)^2` and $`(X + 1)^2`, and
+of the split semisimple class $`X^2 - 1`. Over a field with three elements these are all the classes
+({forward}`TauCeti.bijective_gl2FieldThreeClassIndex`). -/
 def gl2FieldThreeClassIndex (F : Type*) [Field F] : Fin 8 → Fˣ ⊕ F × Fˣ :=
   ![.inl 1, .inl (-1), .inr (0, 1), .inr (1, -1), .inr (-1, -1), .inr (2, 1), .inr (-2, 1),
     .inr (0, -1)]
@@ -126,10 +139,11 @@ theorem gl2FieldThreeClassIndex_apply (F : Type*) [Field F] (j : Fin 8) :
         .inr (0, -1)] j :=
   (rfl)
 
-/-- **The character table of `GL₂(𝔽₃)`.** The columns are the conjugacy classes labelled by
-`TauCeti.gl2FieldThreeClassIndex`, of sizes `1, 1, 6, 6, 6, 8, 8, 12`. The rows are the trivial
-character, the character `sgn ∘ det`, the three cuspidal characters, the Steinberg character and
-its twist by `sgn ∘ det`, and the principal series character of degree `4`. -/
+/-- *The character table of $`\operatorname{GL}_2(\mathbb{F}_3)`.* The columns are the conjugacy
+classes labelled by {name}`TauCeti.gl2FieldThreeClassIndex`, of sizes $`1, 1, 6, 6, 6, 8, 8, 12`.
+The rows are the trivial character, the character $`\operatorname{sgn} \circ \det`, the three
+cuspidal characters, the Steinberg character and its twist by $`\operatorname{sgn} \circ \det`, and
+the principal series character of degree $`4`. -/
 noncomputable def gl2FieldThreeCharacterTable : Matrix (Fin 8) (Fin 8) ℂ :=
   !![1, 1, 1, 1, 1, 1, 1, 1;
      1, 1, 1, -1, -1, 1, 1, -1;
@@ -140,7 +154,7 @@ noncomputable def gl2FieldThreeCharacterTable : Matrix (Fin 8) (Fin 8) ℂ :=
      3, 3, -1, 1, 1, 0, 0, -1;
      4, -4, 0, 0, 0, 1, -1, 0]
 
-/-- The entries of the character table of `GL₂(𝔽₃)`. -/
+/-- The entries of the character table of $`\operatorname{GL}_2(\mathbb{F}_3)`. -/
 @[simp]
 theorem gl2FieldThreeCharacterTable_apply (i j : Fin 8) :
     gl2FieldThreeCharacterTable i j =
@@ -158,9 +172,9 @@ section Columns
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- Over a field with three elements, the identities in `F` that the computations below need:
-`3 = 0`, `1 ≠ -1`, every unit is `1` or `-1`, and `X² - X - 1` has no root. Each is read off
-`ZMod 3` through the isomorphism `ZMod 3 ≃+* F`. -/
+/-- Over a field with three elements, the identities in {lean}`F` that the computations below need:
+$`3 = 0`, $`1 \ne -1`, every unit is $`1` or $`-1`, and $`X^2 - X - 1` has no root. Each is read off
+{lean}`ZMod 3` through the isomorphism {lean}`ZMod 3 ≃+* F`. -/
 private theorem fieldThree_facts (hF : Fintype.card F = 3) :
     (3 : F) = 0 ∧ (1 : F) ≠ -1 ∧ (∀ x : Fˣ, x = 1 ∨ x = -1) ∧ ∀ a : F, a * a ≠ a + 1 := by
   let e : ZMod 3 ≃+* F := ZMod.ringEquivOfPrime F Nat.prime_three hF
@@ -177,9 +191,9 @@ private theorem fieldThree_facts (hF : Fintype.card F = 3) :
     have : ∀ y : ZMod 3, y * y ≠ y + 1 := by decide
     simpa using e.injective.ne (this y)
 
-/-- **The labels list every conjugacy class of `GL₂(𝔽₃)` exactly once**: over a field with three
-elements, `TauCeti.gl2FieldThreeClassIndex` is a bijection onto the labels of
-`TauCeti.conjClassesGLFinTwoEquiv`. -/
+/-- *The labels list every conjugacy class of $`\operatorname{GL}_2(\mathbb{F}_3)` exactly once*:
+over a field with three elements, {name}`TauCeti.gl2FieldThreeClassIndex` is a bijection onto the
+labels of {name}`TauCeti.conjClassesGLFinTwoEquiv`. -/
 theorem bijective_gl2FieldThreeClassIndex (hF : Fintype.card F = 3) :
     Function.Bijective (gl2FieldThreeClassIndex F) := by
   obtain ⟨h3, h1, -, -⟩ := fieldThree_facts hF
@@ -190,8 +204,8 @@ theorem bijective_gl2FieldThreeClassIndex (hF : Fintype.card F = 3) :
 
 variable {E : Type*} [Field E] [Algebra F E]
 
-/-- The facts about a root `u ∈ E` of `X² - X - 1` that place the three elliptic columns: `u`,
-`u ^ 2` and `-u` lie outside `F`, `u ^ 4 = -1`, and `-u = u ^ 5`. -/
+/-- The facts about a root $`u \in E` of $`X^2 - X - 1` that place the three elliptic columns:
+{lean}`u`, $`u^2` and $`-u` lie outside {lean}`F`, $`u^4 = -1`, and $`-u = u^5`. -/
 private theorem units_facts (hF : Fintype.card F = 3) {u : Eˣ} (hu : (u : E) * u = u + 1) :
     (u : E) ∉ Set.range (algebraMap F E) ∧ ((u ^ 2 : Eˣ) : E) ∉ Set.range (algebraMap F E) ∧
       ((-u : Eˣ) : E) ∉ Set.range (algebraMap F E) ∧ u ^ 4 = -1 ∧ -u = u ^ 5 := by
@@ -218,9 +232,9 @@ end Columns
 variable {F : Type} [Field F] [Fintype F] {E : Type*} [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E]
 
-/-- The normal forms of the eight columns of the table, for a root `u ∈ E` of `X² - X - 1`: the
-two central elements, the elliptic elements attached to `u ^ 2`, `u` and `-u`, the two Jordan
-blocks, and the diagonal matrix `diag(1, -1)`. -/
+/-- The normal forms of the eight columns of the table, for a root $`u \in E` of $`X^2 - X - 1`: the
+two central elements, the elliptic elements attached to $`u^2`, {lean}`u` and $`-u`, the two Jordan
+blocks, and the diagonal matrix $`\operatorname{diag}(1, -1)`. -/
 private noncomputable def gl2FieldThreeNormalForm (u : Eˣ) : Fin 8 → GL (Fin 2) F :=
   ![Matrix.GeneralLinearGroup.scalar (Fin 2) 1, Matrix.GeneralLinearGroup.scalar (Fin 2) (-1),
     GL2NonSplitTorusHom F E (u ^ 2), GL2NonSplitTorusHom F E u, GL2NonSplitTorusHom F E (-u),
@@ -289,7 +303,7 @@ private theorem character_GL2Steinberg_gl2FieldThreeNormalForm (hF : Fintype.car
   · exact character_GL2Steinberg_jordanGL (-1) one_ne_zero
   · exact character_GL2Steinberg_diagGL fun h => h1 (by simpa using congrArg Units.val h)
 
-/-- The row of a linear character `α ∘ det` is row `0` or row `1` of the table. -/
+/-- The row of a linear character $`\alpha \circ \det` is row $`0` or row $`1` of the table. -/
 private theorem exists_linear_row (α : Fˣ →* ℂˣ) :
     ∃ k, ∀ j, ((GL2CharacterParam.linear (E := E) α).classFunction : GL (Fin 2) F → ℂ)
       (conjRepGLFinTwo (gl2FieldThreeClassIndex F j)) = gl2FieldThreeCharacterTable k j := by
@@ -301,7 +315,8 @@ private theorem exists_linear_row (α : Fˣ →* ℂˣ) :
   · refine ⟨1, fun j => ?_⟩
     fin_cases j <;> simp [det_companionGL, hα]
 
-/-- The row of a Steinberg twist `(α ∘ det) ⊗ St` is row `5` or row `6` of the table. -/
+/-- The row of a Steinberg twist $`(\alpha \circ \det) \otimes \operatorname{St}` is row $`5` or row
+$`6` of the table. -/
 private theorem exists_steinbergTwist_row (hF : Fintype.card F = 3) {u : Eˣ}
     (hu : (u : E) * u = u + 1) (α : Fˣ →* ℂˣ) :
     ∃ k, ∀ j, ((GL2CharacterParam.steinbergTwist (E := E) α).classFunction : GL (Fin 2) F → ℂ)
@@ -316,8 +331,10 @@ private theorem exists_steinbergTwist_row (hF : Fintype.card F = 3) {u : Eˣ}
   · refine ⟨6, fun j => ?_⟩
     fin_cases j <;> simp [det_companionGL, hα]
 
-/-- The row of a principal series `Ind_B^{GL₂}(α ⊗ β)` is row `7` of the table: there is a single
-unordered pair `{α, β} = {1, sgn}` of distinct characters of `Fˣ = {±1}`. -/
+/-- The row of a principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` is row $`7` of the table: there
+is a single unordered pair $`\{\alpha, \beta\} = \{1, \operatorname{sgn}\}` of distinct characters
+of $`F^\times = \{\pm 1\}`. -/
 private theorem exists_principalSeries_row (hF : Fintype.card F = 3) {u : Eˣ}
     (hu : (u : E) * u = u + 1) (s : Sym2 (Fˣ →* ℂˣ)) (hs : ¬ s.IsDiag) :
     ∃ k, ∀ j, ((GL2CharacterParam.principalSeries (E := E) s hs).classFunction :
@@ -359,7 +376,8 @@ private theorem exists_principalSeries_row (hF : Fintype.card F = 3) {u : Eˣ}
   · rw [character_GL2PrincipalSeries_diagGL α β hab]
     simpa using hprod.2
 
-/-- The cuspidal character attached to `θ` at the eight normal forms, in terms of `ζ = θ(u)`. -/
+/-- The cuspidal character attached to {lean}`θ` at the eight normal forms, in terms of
+$`\zeta = \theta(u)`. -/
 private theorem cuspidal_apply_gl2FieldThreeNormalForm (hF : Fintype.card F = 3) {u : Eˣ}
     (hu : (u : E) * u = u + 1) (θ : Eˣ →* ℂˣ) (j : Fin 8) :
     (GL2CuspidalVirtualCharacter F E θ (AddChar.FiniteField.primitiveChar_to_Complex F)).val
@@ -393,8 +411,8 @@ private theorem cuspidal_apply_gl2FieldThreeNormalForm (hF : Fintype.card F = 3)
   · exact GL2CuspidalVirtualCharacter_apply_diagGL _ _
       (fun h => h1 (by simpa using congrArg Units.val h))
 
-/-- A root `u ∈ E` of `X² - X - 1` generates `Eˣ`: it has order `8`, as many as there are units
-of the field with nine elements. -/
+/-- A root $`u \in E` of $`X^2 - X - 1` generates $`E^x`: it has order $`8`, as many as there are
+units of the field with nine elements. -/
 private theorem exists_zpow_eq (hF : Fintype.card F = 3) {u : Eˣ} (hu : (u : E) * u = u + 1)
     (v : Eˣ) : ∃ n : ℤ, u ^ n = v := by
   obtain ⟨-, h1, -, -⟩ := fieldThree_facts hF
@@ -414,9 +432,9 @@ private theorem exists_zpow_eq (hF : Fintype.card F = 3) {u : Eˣ} (hu : (u : E)
     Subgroup.eq_top_of_card_eq (Subgroup.zpowers u) (by rw [Nat.card_zpowers, hord, hcard])]
   trivial
 
-/-- The row of a cuspidal character is row `2`, `3` or `4` of the table. With `ζ = θ(u)` a
-primitive `4`th or `8`th root of unity, it is row `2` when `ζ⁴ = 1`, and otherwise row `3` or `4`
-according as `ζ + ζ³` is `i√2` or `-i√2`. -/
+/-- The row of a cuspidal character is row $`2`, $`3` or $`4` of the table. With
+$`\zeta = \theta(u)` a primitive $`4`th or $`8`th root of unity, it is row $`2` when $`\zeta^4 = 1`,
+and otherwise row $`3` or $`4` according as $`\zeta + \zeta^3` is $`i\sqrt{2}` or $`-i\sqrt{2}`. -/
 private theorem exists_cuspidal_row (hF : Fintype.card F = 3) {u : Eˣ}
     (hu : (u : E) * u = u + 1) (o : Quotient (gl2CuspidalSetoid F E)) :
     ∃ k, ∀ j, ((GL2CharacterParam.cuspidal o).classFunction : GL (Fin 2) F → ℂ)
@@ -470,12 +488,12 @@ private theorem exists_cuspidal_row (hF : Fintype.card F = 3) {u : Eˣ}
       fin_cases j <;> simp [p4, p5, p6, p15, add_comm (ζ ^ 3) ζ, hs]
 
 variable (E) in
-/-- **The character table of `GL₂(𝔽₃)`.** For a field `F` with three elements and any quadratic
-extension `E/F`, some enumeration of the parameters of the irreducible characters turns the
-character table `TauCeti.GL2CharacterTable F E`, read in the columns labelled by
-`TauCeti.gl2FieldThreeClassIndex`, into the explicit matrix `TauCeti.gl2FieldThreeCharacterTable`.
-Those columns list every conjugacy class exactly once (`TauCeti.bijective_gl2FieldThreeClassIndex`),
-so this is the whole table. -/
+/-- *The character table of $`\operatorname{GL}_2(\mathbb{F}_3)`.* For a field {lean}`F` with three
+elements and any quadratic extension $`E/F`, some enumeration of the parameters of the irreducible
+characters turns the character table {lean}`TauCeti.GL2CharacterTable F E`, read in the columns
+labelled by {name}`TauCeti.gl2FieldThreeClassIndex`, into the explicit matrix
+{name}`TauCeti.gl2FieldThreeCharacterTable`. Those columns list every conjugacy class exactly once
+({name}`TauCeti.bijective_gl2FieldThreeClassIndex`), so this is the whole table. -/
 theorem exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable
     (hF : Fintype.card F = 3) :
     ∃ e : Fin 8 ≃ GL2CharacterParam F E,
@@ -506,14 +524,15 @@ theorem exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable
   rw [natCard_GL2CharacterParam, hF, Nat.card_fin]
   norm_num
 
-/-- **The character table of `GL₂(𝔽₃)`**: for a field `F` with three elements, some enumeration of
-the rows of `TauCeti.characterTable ℂ (GL (Fin 2) F)`, read in the columns labelled by
-`TauCeti.gl2FieldThreeClassIndex`, is the explicit matrix `TauCeti.gl2FieldThreeCharacterTable`.
+/-- *The character table of $`\operatorname{GL}_2(\mathbb{F}_3)`*: for a field {lean}`F` with three
+elements, some enumeration of the rows of {lean}`TauCeti.characterTable ℂ (GL (Fin 2) F)`, read in
+the columns labelled by {name}`TauCeti.gl2FieldThreeClassIndex`, is the explicit matrix
+{name}`TauCeti.gl2FieldThreeCharacterTable`.
 
-Unlike `TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`, whose
-rows are labelled by parameters attached to a quadratic extension `E` of `F`, this statement
-involves no extension: its rows are those of `TauCeti.characterTable`, to which the parameters are
-matched by `TauCeti.GL2CharacterTable_eq_submatrix_characterTable`. -/
+Unlike {name}`TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldThreeCharacterTable`,
+whose rows are labelled by parameters attached to a quadratic extension $`E` of {lean}`F`, this
+statement involves no extension: its rows are those of {name}`TauCeti.characterTable`, to which the
+parameters are matched by {name}`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`. -/
 theorem exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable
     (hF : Fintype.card F = 3) :
     ∃ σ : Fin 8 ≃ Fin (Nat.card (ConjClasses (GL (Fin 2) F))),

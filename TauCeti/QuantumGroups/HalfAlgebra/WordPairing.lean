@@ -10,48 +10,56 @@ public import TauCeti.GroupTheory.Perm.Inversion
 public import Mathlib.Algebra.Polynomial.Laurent
 
 import TauCeti.Algebra.FreeAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusztig's form on words, by counting permutations
 
-Let `T = R⟨θᵢ : i ∈ I⟩` and `χ : I → I → R`, and write `θ_𝐢 = θ_(i₀) ⋯ θ_(iₙ₋₁)` for a word
-`𝐢 : Fin n → I`. This file evaluates the bilinear form `B = TauCeti.freePairing χ` on two words as
-a weighted count of the permutations rearranging one word into the other:
+Let $`T = R\langle\theta_i : i \in I\rangle` and $`\chi : I \to I \to R`, and write
+$`\theta_{\mathbf{i}} = \theta_{i_0} \cdots \theta_{i_{n-1}}` for a word
+$`\mathbf{i} : \operatorname{Fin}(n) \to I`. This file evaluates the bilinear form $`B` =
+{name}`TauCeti.freePairing` $`\chi` on two words as a weighted count of the permutations rearranging
+one word into the other:
 
-`B(θ_𝐢, θ_𝐣) = ∑_(w ∈ Sₙ, 𝐣 ∘ w = 𝐢) ∏_(a < b, w b < w a) χ(i_a, i_b)`.
+$`B(\theta_{\mathbf{i}}, \theta_{\mathbf{j}}) = \sum_{w \in S_n, \mathbf{j} \circ w = \mathbf{i}} \prod_{a < b, w b < w a} \chi(i_a, i_b)`.
 
-The weight of `w` is the product of `χ` over the colours of its inversions, read off the first
-word. In particular `B(θ_𝐢, θ_𝐣)` vanishes unless `𝐣` is a rearrangement of `𝐢`, and for a
-single colour `i` each permutation contributes `χ i i` to the power of its number of inversions.
+The weight of $`w` is the product of $`\chi` over the colours of its inversions, read off the first
+word. In particular $`B(\theta_{\mathbf{i}}, \theta_{\mathbf{j}})` vanishes unless $`\mathbf{j}` is
+a rearrangement of $`\mathbf{i}`, and for a single colour $`i` each permutation contributes
+$`\chi i i` to the power of its number of inversions.
 
-For a bicharacter `χ(αᵢ, αⱼ) = q^(M i j)` over `R[q, q⁻¹]` given by an integer matrix `M`, the
-weight of `w` is `q` raised to `∑ M(i_a, i_b)` over the inversions `a < b` of `w`. For a
-symmetrizable Cartan datum and `M = -(αᵢ, αⱼ) = -dᵢaᵢⱼ` (`TauCeti.SymmetrizableDatum`'s
-`symmetrizedMatrix`, negated), this exponent is the degree of the quiver Hecke crossing
-`ψ_w e(𝐢)`, so the formula identifies Lusztig's form on words with the generating function of
-crossing degrees used to compare it with graded dimensions of Khovanov–Lauda–Rouquier algebras.
+For a bicharacter $`\chi(\alpha_i, \alpha_j) = q^{M i j}` over $`R[q, q^{-1}]` given by an integer
+matrix $`M`, the weight of $`w` is $`q` raised to $`\sum M(i_a, i_b)` over the inversions $`a < b`
+of $`w`. For a symmetrizable Cartan datum and $`M = -(\alpha_i, \alpha_j) = -d_ia_{ij}`
+({name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable")}`TauCeti.SymmetrizableDatum`'s
+{name (scope := "TauCeti.LinearAlgebra.Matrix.Cartan.Symmetrizable")}`TauCeti.SymmetrizableDatum.symmetrizedMatrix`,
+negated), this exponent is the degree of the quiver Hecke crossing $`\psi_w e(\mathbf{i})`, so the
+formula identifies Lusztig's form on words with the generating function of crossing degrees used to
+compare it with graded dimensions of Khovanov–Lauda–Rouquier algebras.
 
-The proof splits off the first letter: `B(θᵢ y, z) = B(y, Lᵢ z)`, and the left skew derivative
-`Lᵢ` removes a letter `i` from a word, weighted by `χ` against the letters before it
-(`TauCeti.freeRemove_prod_ofFn`). On the permutation side this is the decomposition of a
-permutation by the image of its first position (`Equiv.Perm.consFin`).
+The proof splits off the first letter: $`B(\theta_i y, z) = B(y, L_i z)`, and the left skew
+derivative $`L_i` removes a letter $`i` from a word, weighted by $`\chi` against the letters before
+it ({name}`TauCeti.freeRemove_prod_ofFn`). On the permutation side this is the decomposition of a
+permutation by the image of its first position ({name}`Equiv.Perm.consFin`).
 
 ## Main results
 
-* `TauCeti.freePairing_prod_ofFn_prod_ofFn`: the form on words as a weighted count of
+* {forward}`TauCeti.freePairing_prod_ofFn_prod_ofFn`: the form on words as a weighted count of
   permutations.
-* `TauCeti.freePairing_prod_ofFn_prod_ofFn_eq_zero`: words with no rearrangement between them are
-  orthogonal.
-* `TauCeti.freePairing_T_prod_ofFn_prod_ofFn`: the case of a bicharacter `q^(M i j)` given by an
-  integer matrix, with exponents summed over inversions; for a symmetrizable Cartan datum take
-  `M = -(αᵢ, αⱼ)`.
+* {forward}`TauCeti.freePairing_prod_ofFn_prod_ofFn_eq_zero`: words with no rearrangement between
+  them are orthogonal.
+* {forward}`TauCeti.freePairing_T_prod_ofFn_prod_ofFn`: the case of a bicharacter $`q^{M i j}` given
+  by an integer matrix, with exponents summed over inversions; for a symmetrizable Cartan datum take
+  $`M = -(\alpha_i, \alpha_j)`.
 
 ## References
 
-* M. Khovanov and A. Lauda, *A diagrammatic approach to categorification of quantum groups I*,
+* M. Khovanov and A. Lauda, _A diagrammatic approach to categorification of quantum groups I_,
   Represent. Theory 13 (2009), 309–347, for the crossing degrees and the comparison of the form
   with graded dimensions.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2.
 -/
 
@@ -65,9 +73,9 @@ open FreeAlgebra Finset Equiv LaurentPolynomial
 
 variable {R I : Type*} [CommSemiring R] [DecidableEq I] (χ : I → I → R)
 
-/-- **Lusztig's form on words.** The form pairs two words by counting the permutations `w`
-with `𝐣 ∘ w = 𝐢`, each weighted by the product of `χ(i_a, i_b)` over its inversions
-`a < b`, `w b < w a`. -/
+/-- *Lusztig's form on words.* The form pairs two words by counting the permutations $`w` with
+$`\mathbf{j} \circ w = \mathbf{i}`, each weighted by the product of $`\chi(i_a, i_b)` over its
+inversions $`a < b`, $`w(b) < w(a)`. -/
 theorem freePairing_prod_ofFn_prod_ofFn {n : ℕ} (i j : Fin n → I) :
     freePairing χ (List.ofFn fun a ↦ ι R (i a)).prod (List.ofFn fun a ↦ ι R (j a)).prod =
       ∑ w : Perm (Fin n) with ∀ a, j (w a) = i a,
@@ -167,10 +175,11 @@ theorem freePairing_list_prod_map_ι_eq_zero_of_multidegree_ne {u v : List I}
   simp only [List.map_ofFn, Function.comp_def, List.sum_ofFn] at hdeg ⊢
   exact freePairing_prod_ofFn_prod_ofFn_eq_zero_of_multidegree_ne χ _ _ hdeg
 
-/-- **The form on words for an integer bicharacter.** For the bicharacter `χ(αᵢ, αⱼ) = q^(M i j)`
-over `R[q, q⁻¹]`, a permutation `w` with `𝐣 ∘ w = 𝐢` contributes `q` to the power
-`∑ M(i_a, i_b)`, the sum over the inversions `a < b` of `w`. For a symmetrizable Cartan datum,
-`M = -(αᵢ, αⱼ)` makes this exponent the degree of the quiver Hecke crossing `ψ_w e(𝐢)`. -/
+/-- *The form on words for an integer bicharacter.* For the bicharacter
+$`\chi(\alpha_i, \alpha_j) = q^{M i j}` over $`R[q, q^{-1}]`, a permutation $`w` with
+$`\mathbf{j} \circ w = \mathbf{i}` contributes $`q` to the power $`\sum M(i_a, i_b)`, the sum over
+the inversions $`a < b` of $`w`. For a symmetrizable Cartan datum, $`M = -(\alpha_i, \alpha_j)`
+makes this exponent the degree of the quiver Hecke crossing $`\psi_w e(\mathbf{i})`. -/
 theorem freePairing_T_prod_ofFn_prod_ofFn (M : I → I → ℤ) {n : ℕ} (i j : Fin n → I) :
     freePairing (fun i j ↦ (LaurentPolynomial.T (M i j) : R[T;T⁻¹]))
         (List.ofFn fun a ↦ ι R[T;T⁻¹] (i a)).prod (List.ofFn fun a ↦ ι R[T;T⁻¹] (j a)).prod =

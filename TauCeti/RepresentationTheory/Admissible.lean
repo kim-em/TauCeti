@@ -8,53 +8,62 @@ module
 public import Mathlib.RepresentationTheory.Basic
 public import TauCeti.RepresentationTheory.Irreducible
 import Mathlib.RingTheory.LittleWedderburn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplicities and admissible representations
 
-For a representation `ρ` of a monoid `G` on a vector space `V` over a field `k`, the multiplicity
-of a representation `σ` in `ρ` is the dimension of `Hom_G(σ, ρ)`, and `ρ` has finite
-multiplicities when `Hom_G(σ, ρ)` is finite-dimensional for every irreducible `σ`. These are the
-notions used for the `K`-action of a `(𝔤, K)`-module
-(`TauCeti/RepresentationTheory/GKModule/Basic.lean`), where `K` is a maximal compact subgroup of a
-real reductive group: such a module is *admissible* when its `K`-action has finite multiplicities.
-This is not the admissibility of smooth representations of topological groups,
-`Representation.IsAdmissible` (`TauCeti/RepresentationTheory/Smooth/Admissible.lean`), which asks
-for finitely generated invariants under compact open subgroups.
+For a representation $`\rho` of a monoid $`G` on a vector space $`V` over a field $`k`, the
+multiplicity of a representation $`\sigma` in $`\rho` is the dimension of
+$`\operatorname{Hom}_G(\sigma, \rho)`, and $`\rho` has finite multiplicities when
+$`\operatorname{Hom}_G(\sigma, \rho)` is finite-dimensional for every irreducible $`\sigma`. These
+are the notions used for the $`K`-action of a $`(\mathfrak{g}, K)`-module
+({module -checked}`TauCeti.RepresentationTheory.GKModule.Basic`), where $`K` is a maximal compact
+subgroup of a real reductive group: such a module is _admissible_ when its $`K`-action has finite
+multiplicities. This is not the admissibility of smooth representations of topological groups,
+{name (scope := "TauCeti.RepresentationTheory.Smooth.Admissible")}`Representation.IsAdmissible`
+({module -checked}`TauCeti.RepresentationTheory.Smooth.Admissible`), which asks for finitely
+generated invariants under compact open subgroups.
 
 ## Main definitions
 
-* `Representation.multiplicity ρ σ`: the dimension of `Hom_G(σ, ρ)` in `ℕ∞`, equal to `⊤` when it
-  is infinite.
-* `Representation.HasFiniteMultiplicities ρ`: `Hom_G(σ, ρ)` is finite-dimensional for every
-  irreducible `σ`.
+* {forward}`Representation.multiplicity` of $`\rho` and $`\sigma`: the dimension of
+  $`\operatorname{Hom}_G(\sigma, \rho)` in {lean}`ℕ∞`, equal to {lean}`(⊤ : ℕ∞)` when it is
+  infinite.
+* {forward}`Representation.HasFiniteMultiplicities` of $`\rho`:
+  $`\operatorname{Hom}_G(\sigma, \rho)` is finite-dimensional for every irreducible $`\sigma`.
 
 ## Main statements
 
-* `Representation.HasFiniteMultiplicities.finiteDimensional`: in a representation with finite
-  multiplicities, `Hom_G(σ, ρ)` is finite-dimensional for every irreducible `σ`, in any universe.
-* `Representation.HasFiniteMultiplicities.subrepresentation`,
-  `Representation.HasFiniteMultiplicities.of_injective`,
-  `Representation.HasFiniteMultiplicities.directSum`: finite multiplicities pass to
+* {forward}`Representation.HasFiniteMultiplicities.finiteDimensional`: in a representation with
+  finite multiplicities, $`\operatorname{Hom}_G(\sigma, \rho)` is finite-dimensional for every
+  irreducible $`\sigma`, in any universe.
+* {forward}`Representation.HasFiniteMultiplicities.subrepresentation`,
+  {forward}`Representation.HasFiniteMultiplicities.of_injective`,
+  {forward}`Representation.HasFiniteMultiplicities.directSum`: finite multiplicities pass to
   subrepresentations, along injective intertwining maps and to finite direct sums.
-* `Representation.hasFiniteMultiplicities_of_finiteDimensional`: a finite-dimensional
+* {forward}`Representation.hasFiniteMultiplicities_of_finiteDimensional`: a finite-dimensional
   representation has finite multiplicities.
-* `Representation.HasFiniteMultiplicities.finite_intertwiningMap`,
-  `Representation.HasFiniteMultiplicities.isField_intertwiningMap_self`: over a finite field,
-  `Hom_G(σ, ρ)` is finite for irreducible `σ` when `ρ` has finite multiplicities, and the
-  endomorphism ring of an irreducible representation with finite multiplicities is a field.
+* {forward}`Representation.HasFiniteMultiplicities.finite_intertwiningMap`,
+  {forward}`Representation.HasFiniteMultiplicities.isField_intertwiningMap_self`: over a finite
+  field, $`\operatorname{Hom}_G(\sigma, \rho)` is finite for irreducible $`\sigma` when $`\rho` has
+  finite multiplicities, and the endomorphism ring of an irreducible representation with finite
+  multiplicities is a field.
 
 ## Implementation notes
 
-For irreducible `σ` with `Hom_G(σ, ρ)` finite-dimensional, when `k` is not algebraically closed
-the multiplicity is the number of copies of `σ` in the `σ`-isotypic component multiplied by the
-dimension of the division algebra `End_G(σ)`. The predicate is quantified over the irreducible
-subrepresentations of `V`, which avoids fixing a universe for `σ`: an irreducible representation
-with a nonzero map to `V` is isomorphic to its image.
+For irreducible $`\sigma` with $`\operatorname{Hom}_G(\sigma, \rho)` finite-dimensional, when $`k`
+is not algebraically closed the multiplicity is the number of copies of $`\sigma` in the
+$`\sigma`-isotypic component multiplied by the dimension of the division algebra
+$`\operatorname{End}_G(\sigma)`. The predicate is quantified over the irreducible subrepresentations
+of $`V`, which avoids fixing a universe for $`\sigma`: an irreducible representation with a nonzero
+map to $`V` is isomorphic to its image.
 
 ## References
 
-* J. Bernstein and B. Krötz, *Smooth Fréchet globalizations of Harish-Chandra modules*, Israel J.
+* J. Bernstein and B. Krötz, _Smooth Fréchet globalizations of Harish-Chandra modules_, Israel J.
   Math. 199 (2014), 45–111, §4.1.
 -/
 
@@ -69,30 +78,34 @@ universe v w
 variable {k G V W : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V] [AddCommGroup W]
   [Module k W] (ρ : Representation k G V) (σ : Representation k G W)
 
-/-- The **multiplicity** of `σ` in `ρ`: the dimension of `Hom_G(σ, ρ)`, as an element of `ℕ∞`,
-which is `⊤` when `Hom_G(σ, ρ)` is infinite-dimensional. -/
+/-- The *multiplicity* of {lean}`σ` in {lean}`ρ`: the dimension of
+$`\operatorname{Hom}_G(\sigma, \rho)`, as an element of {lean}`ℕ∞`, which is {lean}`(⊤ : ℕ∞)` when
+$`\operatorname{Hom}_G(\sigma, \rho)` is infinite-dimensional. -/
 noncomputable def multiplicity : ℕ∞ :=
   (Module.rank k (IntertwiningMap σ ρ)).toENat
 
 theorem multiplicity_def : ρ.multiplicity σ = (Module.rank k (IntertwiningMap σ ρ)).toENat :=
   (rfl)
 
-/-- When `Hom_G(σ, ρ)` is finite-dimensional, the multiplicity is its `finrank`. -/
+/-- When $`\operatorname{Hom}_G(\sigma, \rho)` is finite-dimensional, the multiplicity is its
+{name (full := Module.finrank)}`finrank`. -/
 theorem multiplicity_eq_finrank [FiniteDimensional k (IntertwiningMap σ ρ)] :
     ρ.multiplicity σ = Module.finrank k (IntertwiningMap σ ρ) := by
   rw [multiplicity_def, ← Module.finrank_eq_rank, Cardinal.toENat_nat]
 
-/-- The multiplicity is finite exactly when `Hom_G(σ, ρ)` is finite-dimensional. -/
+/-- The multiplicity is finite exactly when $`\operatorname{Hom}_G(\sigma, \rho)` is
+finite-dimensional. -/
 theorem multiplicity_lt_top_iff :
     ρ.multiplicity σ < ⊤ ↔ FiniteDimensional k (IntertwiningMap σ ρ) := by
   rw [multiplicity_def, Cardinal.toENat_lt_top, Module.rank_lt_aleph0_iff]
 
-/-- A representation **has finite multiplicities** when `Hom_G(σ, ρ)` is finite-dimensional for
-every irreducible representation `σ` of `G`; for the `K`-action of a `(𝔤, K)`-module this is
-admissibility. Only an irreducible `σ` with a nonzero map to `V` can violate this, and such a `σ`
-is isomorphic to its image, so the definition quantifies over the irreducible subrepresentations
-of `ρ`; `Representation.HasFiniteMultiplicities.finiteDimensional` gives the statement for every
-irreducible `σ`, in any universe. -/
+/-- A representation *has finite multiplicities* when $`\operatorname{Hom}_G(\sigma, \rho)` is
+finite-dimensional for every irreducible representation $`\sigma` of {lean}`G`; for the $`K`-action
+of a $`(\mathfrak{g}, K)`-module this is admissibility. Only an irreducible $`\sigma` with a nonzero
+map to {lean}`V` can violate this, and such a $`\sigma` is isomorphic to its image, so the
+definition quantifies over the irreducible subrepresentations of {lean}`ρ`;
+{forward}`Representation.HasFiniteMultiplicities.finiteDimensional` gives the statement for every
+irreducible $`\sigma`, in any universe. -/
 def HasFiniteMultiplicities : Prop :=
   ∀ U : Subrepresentation ρ, U.toRepresentation.IsIrreducible →
     FiniteDimensional k (IntertwiningMap U.toRepresentation ρ)
@@ -106,8 +119,8 @@ namespace HasFiniteMultiplicities
 
 variable {ρ}
 
-/-- In a representation `ρ` with finite multiplicities, `Hom_G(σ, ρ)` is finite-dimensional for
-every irreducible `σ`. -/
+/-- In a representation {lean}`ρ` with finite multiplicities, $`\operatorname{Hom}_G(\sigma, \rho)`
+is finite-dimensional for every irreducible {lean}`σ`. -/
 theorem finiteDimensional (hρ : ρ.HasFiniteMultiplicities) {W : Type w} [AddCommGroup W]
     [Module k W] (σ : Representation k G W) [hσ : σ.IsIrreducible] :
     FiniteDimensional k (IntertwiningMap σ ρ) := by
@@ -122,8 +135,9 @@ theorem finiteDimensional (hρ : ρ.HasFiniteMultiplicities) {W : Type w} [AddCo
   have := hρ f.range (e.isIrreducible hσ)
   exact (e.intertwiningMapCongr (Representation.Equiv.refl ρ)).symm.finiteDimensional
 
-/-- A representation on `V` in which `Hom_G(σ, ρ)` is finite-dimensional for every irreducible
-`σ` on a carrier in the universe of `V` has finite multiplicities. -/
+/-- A representation on {lean}`V` in which $`\operatorname{Hom}_G(\sigma, \rho)` is
+finite-dimensional for every irreducible $`\sigma` on a carrier in the universe of {lean}`V` has
+finite multiplicities. -/
 theorem of_forall {V : Type v} [AddCommGroup V] [Module k V] {ρ : Representation k G V}
     (h : ∀ (W : Type v) [AddCommGroup W] [Module k W] (σ : Representation k G W),
       σ.IsIrreducible → FiniteDimensional k (IntertwiningMap σ ρ)) :
@@ -170,17 +184,17 @@ theorem directSum {ι : Type*} [Finite ι] {V : ι → Type*} [∀ i, AddCommGro
   exact congr($h i w)
 
 /-- Over a finite field, there are only finitely many intertwining maps from an irreducible
-representation `σ` to a representation `ρ` with finite multiplicities. -/
+representation {lean}`σ` to a representation {lean}`ρ` with finite multiplicities. -/
 theorem finite_intertwiningMap [Finite k] (hρ : ρ.HasFiniteMultiplicities) {W : Type w}
     [AddCommGroup W] [Module k W] (σ : Representation k G W) [σ.IsIrreducible] :
     Finite (IntertwiningMap σ ρ) :=
   have := hρ.finiteDimensional σ
   Module.finite_of_finite k
 
-/-- **The endomorphism ring of an irreducible representation with finite multiplicities over a
-finite field is a field.** For `k` finite and `ρ` irreducible with finite multiplicities, the ring
-`End_G(ρ)` of intertwining endomorphisms is a field; it is finite by
-`Representation.HasFiniteMultiplicities.finite_intertwiningMap`. -/
+/-- *The endomorphism ring of an irreducible representation with finite multiplicities over a finite
+field is a field.* For {lean}`k` finite and {lean}`ρ` irreducible with finite multiplicities, the
+ring $`\operatorname{End}_G(\rho)` of intertwining endomorphisms is a field; it is finite by
+{name}`Representation.HasFiniteMultiplicities.finite_intertwiningMap`. -/
 theorem isField_intertwiningMap_self [Finite k] [ρ.IsIrreducible]
     (hρ : ρ.HasFiniteMultiplicities) : IsField (IntertwiningMap ρ ρ) := by
   -- `End_G(ρ)` is a division ring by Schur's lemma and finite, hence a field by Wedderburn's

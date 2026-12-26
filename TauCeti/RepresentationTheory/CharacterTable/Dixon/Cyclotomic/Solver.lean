@@ -12,66 +12,73 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Centra
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Rows
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.PowerMap
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The assembled cyclotomic Dixon--Schneider solver
 
 The modular phase of the Burnside--Dixon--Schneider algorithm returns the unordered set of
-central-character rows over `ZMod p`.  For a character table with values in
-`TauCeti.Cyclotomic e`, reconstructing one exact entry needs its residues at every conjugate
-primitive `e`-th root modulo `p`, not just at one root.  Each conjugate of an exact central
-character is again a central character, so every one of those residue rows belongs to the same
-modular search.
+central-character rows over {forward_lean}`ZMod p`. For a character table with values in
+{forward_lean}`TauCeti.Cyclotomic e`, reconstructing one exact entry needs its residues at every
+conjugate primitive $`e`-th root modulo $`p`, not just at one root. Each conjugate of an exact
+central character is again a central character, so every one of those residue rows belongs to the
+same modular search.
 
-For `q : TauCeti.DixonPrimeData G`, the solver numbers the searched rows once. A conjugate root
-`α ^ n` uses the entry of the same modular row at the class of `g ^ n`: the Galois power-map
-identity determines every alignment. The solver applies `TauCeti.Cyclotomic.lift` entrywise to
-obtain one candidate exact central table, enumerates the possible positive degree vectors, and
-computes the candidate ordinary table by coefficientwise exact division.  The executable
+For $`q` of type {name}`TauCeti.DixonPrimeData` $`G`, the solver numbers the searched rows once. A
+conjugate root $`\alpha^n` uses the entry of the same modular row at the class of $`g^n`: the Galois
+power-map identity determines every alignment. The solver applies {name}`TauCeti.Cyclotomic.lift`
+entrywise to obtain one candidate exact central table, enumerates the possible positive degree
+vectors, and computes the candidate ordinary table by coefficientwise exact division. The executable
 cyclotomic checker is the final gate: a candidate is returned only when the division-free
 central-to-ordinary identity and all other character-table identities hold.
 
-The assembled algorithm, `TauCeti.ClassData.characterTableDixon?`, chooses the prime itself: it
-runs this solver at the Dixon prime data found by `TauCeti.DixonPrimeData.candidates`, in
-increasing order of the prime, and returns the first table accepted.
+The assembled algorithm, {forward}`TauCeti.ClassData.characterTableDixon?`, chooses the prime
+itself: it runs this solver at the Dixon prime data found by
+{name}`TauCeti.DixonPrimeData.candidates`, in increasing order of the prime, and returns the first
+table accepted.
 
-The result is deliberately an `Option`.  `none` records that no degree vector passes
-the exact checker; no unverified coefficient bound is used to claim success.  Soundness is
-unconditional: every returned table satisfies `TauCeti.IsCharacterTableSpec` after the distinguished
-embedding into `ℂ`.  Completeness of the search at a sufficiently large Dixon prime additionally
-requires `e = Monoid.exponent G` and the coefficient bound discussed in the cyclotomic-lift module.
+The result is deliberately an {name}`Option`. {name}`none` records that no degree vector passes the
+exact checker; no unverified coefficient bound is used to claim success. Soundness is unconditional:
+every returned table satisfies {name}`TauCeti.IsCharacterTableSpec` after the distinguished
+embedding into $`\mathbb{C}`. Completeness of the search at a sufficiently large Dixon prime
+additionally requires {forward_lean}`∀ {G : Type} [Group G] (e : ℕ), e = Monoid.exponent G` and the
+coefficient bound discussed in the cyclotomic-lift module.
 
 ## Main definitions
 
-* `TauCeti.ClassData.CyclotomicCharacterTableData`: numbered exact cyclotomic output data.
-* `TauCeti.ClassData.dixonCyclotomicCharacterTable?`: the executable exact-cyclotomic solver.
-* `TauCeti.ClassData.characterTableDixon?`: the solver run at searched Dixon primes, the assembled
-  Burnside--Dixon--Schneider algorithm with a bounded prime search.
+* {forward}`TauCeti.ClassData.CyclotomicCharacterTableData`: numbered exact cyclotomic output data.
+* {forward}`TauCeti.ClassData.dixonCyclotomicCharacterTable?`: the executable exact-cyclotomic
+  solver.
+* {forward}`TauCeti.ClassData.characterTableDixon?`: the solver run at searched Dixon primes, the
+  assembled Burnside--Dixon--Schneider algorithm with a bounded prime search.
 
 ## Main results
 
-* `TauCeti.ClassData.isSome_dixonCyclotomicCharacterTable_of_spec`: a certified exact table whose
-  coefficients lie in the balanced residue window is found by the solver when
-  `e = Monoid.exponent G`.
-* `conjugateResidueRow_mem_centralCharacterSearch_of_dixonCyclotomicCharacterTable?_eq_some`:
+* {forward}`TauCeti.ClassData.isSome_dixonCyclotomicCharacterTable_of_spec`: a certified exact table
+  whose coefficients lie in the balanced residue window is found by the solver when
+  {forward_lean}`∀ {G : Type} [Group G] (e : ℕ), e = Monoid.exponent G`.
+* {forward (full := TauCeti.ClassData.conjugateResidueRow_mem_centralCharacterSearch_of_dixonCyclotomicCharacterTable?_eq_some)}`conjugateResidueRow_mem_centralCharacterSearch_of_dixonCyclotomicCharacterTable?_eq_some`:
   every conjugate residue row of a returned central table comes from the modular search.
-* `TauCeti.ClassData.isCyclotomicCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some`:
+* {forward}`TauCeti.ClassData.isCyclotomicCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some`:
   every returned output passes the exact cyclotomic certificate.
-* `TauCeti.ClassData.isCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some`: after
+* {forward}`TauCeti.ClassData.isCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some`: after
   embedding, every returned table satisfies the complex character-table specification.
-* `TauCeti.ClassData.isCharacterTableSpec_of_characterTableDixon?_eq_some`: **soundness of the
-  assembled algorithm**, every table it returns is the character table up to the order of its rows.
-* `TauCeti.ClassData.isSome_characterTableDixon?_of_isSome` and
-  `TauCeti.ClassData.characterTableDixon?_eq_some_of_le`: the algorithm succeeds as soon as the
-  solver does at a prime it reaches, and a larger budget does not change its answer.
+* {forward}`TauCeti.ClassData.isCharacterTableSpec_of_characterTableDixon?_eq_some`: *soundness of
+  the assembled algorithm*, every table it returns is the character table up to the order of its
+  rows.
+* {forward}`TauCeti.ClassData.isSome_characterTableDixon?_of_isSome` and
+  {forward}`TauCeti.ClassData.characterTableDixon?_eq_some_of_le`: the algorithm succeeds as soon as
+  the solver does at a prime it reaches, and a larger budget does not change its answer.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik **10** (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik *10* (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic Computation
-  **9** (1990), 601--606.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
+* G. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic Computation
+  *9* (1990), 601--606.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
 -/
 
 public section
@@ -87,7 +94,7 @@ universe u
 variable {G : Type u} [Group G] (d : ClassData G)
 
 /-- Candidate numbered data for the exact-cyclotomic Dixon--Schneider solver.  The fields are
-certified only after the candidate passes `cyclotomicCharacterTableChecker`. -/
+certified only after the candidate passes {name}`cyclotomicCharacterTableChecker`. -/
 @[ext]
 structure CyclotomicCharacterTableData (e : ℕ) where
   /-- A candidate exact central-character table. -/
@@ -142,7 +149,7 @@ private def modularCentralRowsEquiv (q : DixonPrimeData G) :
       (Equiv.subtypeEquivRight fun _ ↦ mem_modularCentralRowsList d q))
 
 /-- The canonical numbering of the modular central-character rows.  The default branch of
-`List.getD` is unreachable because the row list has exactly `d.numClasses` entries. -/
+{name}`List.getD` is unreachable because the row list has exactly {lean}`d.numClasses` entries. -/
 private def canonicalModularRow (q : DixonPrimeData G)
     (i : Fin d.numClasses) : Fin d.numClasses → ZMod q.p :=
   (d.modularCentralRowsList q).getD i 0
@@ -180,9 +187,9 @@ private theorem cyclotomicQuotient_natCast_mul (e : ℕ) (x : Cyclotomic e) {n :
       _ = x.coeffs := List.map_id _
   rw [cyclotomicQuotient, hcoeffs, Cyclotomic.ofCoeffList_coeffs]
 
-/-- **The certified ordinary table is the solver's coefficientwise quotient.**  The
+/-- *The certified ordinary table is the solver's coefficientwise quotient.*  The
 division-free conversion identity of the specification makes every coordinate division exact,
-so the candidate entries computed by `TauCeti.ClassData.cyclotomicQuotient` are determined. -/
+so the candidate entries computed by {name}`TauCeti.ClassData.cyclotomicQuotient` are determined. -/
 private theorem table_eq_cyclotomicQuotient (e : ℕ)
     {omega table : Matrix (Fin d.numClasses) (Fin d.numClasses) (Cyclotomic e)}
     {degree : Fin d.numClasses → ℕ}
@@ -225,8 +232,8 @@ private def dixonCyclotomicCharacterTableCandidates (e : ℕ) (q : DixonPrimeDat
 The function uses power maps to align the modular residues at all conjugate roots, applies the
 structured cyclotomic lift, searches the possible character degrees, computes candidate ordinary
 character entries, and returns the first candidate accepted by the exact cyclotomic checker.
-The conductor `e` is passed explicitly, so evaluating the solver does not attempt to compute
-Mathlib's noncomputable `Monoid.exponent`. Soundness holds for any conductor; the completeness
+The conductor {lean}`e` is passed explicitly, so evaluating the solver does not attempt to compute
+Mathlib's noncomputable {name}`Monoid.exponent`. Soundness holds for any conductor; the completeness
 criterion requires it to equal the group exponent. -/
 def dixonCyclotomicCharacterTable? (e : ℕ) (q : DixonPrimeData G) :
     Option (d.CyclotomicCharacterTableData e) :=
@@ -290,9 +297,9 @@ private theorem mem_dixonCyclotomicCharacterTableCandidates (e : ℕ) (he : e = 
   refine CyclotomicCharacterTableData.ext (funext₂ fun i k ↦ ?_) (funext₂ fun i k ↦ ?_) rfl <;>
     simp only [Array.getElem_ofFn, Fin.eta, homega, d.table_eq_cyclotomicQuotient e hspec]
 
-/-- **Completeness criterion for the exact-cyclotomic solver.** An exact certified table whose
+/-- *Completeness criterion for the exact-cyclotomic solver.* An exact certified table whose
 central coefficients lie within the balanced residue window is found by the solver when
-`e = Monoid.exponent G`. Distinctness of every Galois-conjugate reduction follows from the
+{lean}`e = Monoid.exponent G`. Distinctness of every Galois-conjugate reduction follows from the
 certificate and the good-prime hypotheses.
 
 The theorem hides the solver's arbitrary canonical ordering of modular rows. Reduction at the
@@ -344,8 +351,8 @@ theorem conjugateResidueRow_mem_centralCharacterSearch_of_dixonCyclotomicCharact
       (Cyclotomic.reduceRingHom q.p _
         (Cyclotomic.isPrimitiveRoot_conjugateRoot (he ▸ q.isPrimitiveRoot_root) j)) i
 
-/-- Every successful exact-cyclotomic Dixon--Schneider output, embedded in `ℂ` and reindexed by
-conjugacy classes, satisfies the complex character-table specification. -/
+/-- Every successful exact-cyclotomic Dixon--Schneider output, embedded in $`\mathbb{C}` and
+reindexed by conjugacy classes, satisfies the complex character-table specification. -/
 theorem isCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some
     {d : ClassData G} (e : ℕ) [NeZero e] (q : DixonPrimeData G)
     {output : d.CyclotomicCharacterTableData e}
@@ -357,21 +364,23 @@ theorem isCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some
 
 /-! ### Searching for the prime
 
-The solver above runs at one given Dixon prime. The assembled algorithm chooses the prime itself:
-it walks through the Dixon prime data found by `TauCeti.DixonPrimeData.candidates` and returns the
-first table the solver accepts there. -/
+The solver above runs at one given Dixon prime. The assembled algorithm chooses the prime itself: it
+walks through the Dixon prime data found by {name}`TauCeti.DixonPrimeData.candidates` and returns
+the first table the solver accepts there. -/
 
-/-- **The Burnside--Dixon--Schneider algorithm, with its own choice of prime.** The Dixon prime
-data at the good primes among `e + 1, 2e + 1, …, fuel · e + 1` is tried in increasing order, and
-the first table that `TauCeti.ClassData.dixonCyclotomicCharacterTable?` returns is the result. The
-exponent `e` is passed with its equality to the group exponent, so evaluation never computes
-Mathlib's noncomputable `Monoid.exponent`; the order of the group is `Fintype.card G`. -/
+/-- *The Burnside--Dixon--Schneider algorithm, with its own choice of prime.* The Dixon prime data
+at the good primes among $`e + 1, 2e + 1, \ldots, \mathit{fuel} \cdot e + 1` is tried in increasing
+order, and the first table that {name}`TauCeti.ClassData.dixonCyclotomicCharacterTable?` returns is
+the result. The exponent {lean}`e` is passed with its equality to the group exponent, so evaluation
+never computes Mathlib's noncomputable {name}`Monoid.exponent`; the order of the group is
+{lean}`Fintype.card G`.
+-/
 def characterTableDixon? (e : ℕ) (he : e = Monoid.exponent G) (fuel : ℕ) :
     Option (d.CyclotomicCharacterTableData e) :=
   (DixonPrimeData.candidates e he (Fintype.card G) Nat.card_eq_fintype_card.symm fuel).findSome?
     (d.dixonCyclotomicCharacterTable? e)
 
-/-- **The algorithm succeeds exactly when the solver does at some searched prime.** -/
+/-- *The algorithm succeeds exactly when the solver does at some searched prime.* -/
 theorem isSome_characterTableDixon?_iff (e : ℕ) (he : e = Monoid.exponent G) (fuel : ℕ) :
     (d.characterTableDixon? e he fuel).isSome ↔
       ∃ q ∈ DixonPrimeData.candidates e he (Fintype.card G) Nat.card_eq_fintype_card.symm fuel,
@@ -388,9 +397,10 @@ theorem exists_mem_candidates_of_characterTableDixon?_eq_some (e : ℕ)
   rw [characterTableDixon?] at h
   exact List.exists_of_findSome?_eq_some h
 
-/-- **The algorithm succeeds once the solver succeeds at a prime it reaches.** If the solver
-returns a table at the Dixon prime data `q`, the search computes `q` at its prime, and that prime
-is at most `e · fuel + 1`, then the algorithm returns a table, possibly found at a smaller prime. -/
+/-- *The algorithm succeeds once the solver succeeds at a prime it reaches.* If the solver returns a
+table at the Dixon prime data {lean}`q`, the search computes {lean}`q` at its prime, and that prime
+is at most {lean}`e * fuel + 1`, then the algorithm returns a table, possibly found at a smaller
+prime. -/
 theorem isSome_characterTableDixon?_of_isSome (e : ℕ) (he : e = Monoid.exponent G) {fuel : ℕ}
     (q : DixonPrimeData G)
     (hq : DixonPrimeData.ofPrime? e he (Fintype.card G) Nat.card_eq_fintype_card.symm q.p = some q)
@@ -399,7 +409,7 @@ theorem isSome_characterTableDixon?_of_isSome (e : ℕ) (he : e = Monoid.exponen
   (d.isSome_characterTableDixon?_iff e he fuel).mpr
     ⟨q, DixonPrimeData.mem_candidates_iff.mpr ⟨hq, hfuel⟩, hsolve⟩
 
-/-- **Running the algorithm longer does not change its answer**: once it has returned a table, it
+/-- *Running the algorithm longer does not change its answer*: once it has returned a table, it
 returns the same table with any larger budget, because the search only appends primes. -/
 theorem characterTableDixon?_eq_some_of_le (e : ℕ) (he : e = Monoid.exponent G)
     {fuel fuel' : ℕ} (hle : fuel ≤ fuel') {output : d.CyclotomicCharacterTableData e}
@@ -418,11 +428,11 @@ theorem isCyclotomicCharacterTableSpec_of_characterTableDixon?_eq_some (e : ℕ)
   obtain ⟨q, -, hq⟩ := d.exists_mem_candidates_of_characterTableDixon?_eq_some e he h
   exact isCyclotomicCharacterTableSpec_of_dixonCyclotomicCharacterTable?_eq_some e q hq
 
-/-- **Soundness of the Burnside--Dixon--Schneider algorithm.** Every table the algorithm returns,
-embedded in `ℂ` and reindexed by the conjugacy classes, satisfies the complex character-table
-specification, so it is the character table of `G` up to the order of its rows. The exponent
-of a finite group is nonzero, so the statement supplies the `NeZero e` instance the embedding needs
-from `he`. -/
+/-- *Soundness of the Burnside--Dixon--Schneider algorithm.* Every table the algorithm returns,
+embedded in $`\mathbb{C}` and reindexed by the conjugacy classes, satisfies the complex
+character-table specification, so it is the character table of {lean}`G` up to the order of its
+rows. The exponent of a finite group is nonzero, so the statement supplies the {lean}`NeZero e`
+instance the embedding needs from {lean}`he`. -/
 theorem isCharacterTableSpec_of_characterTableDixon?_eq_some (e : ℕ)
     (he : e = Monoid.exponent G) {fuel : ℕ} {output : d.CyclotomicCharacterTableData e}
     (h : d.characterTableDixon? e he fuel = some output) :

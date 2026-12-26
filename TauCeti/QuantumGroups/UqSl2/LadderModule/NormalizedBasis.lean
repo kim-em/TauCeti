@@ -8,21 +8,25 @@ module
 public import TauCeti.QuantumGroups.UqSl2.LadderModule.InnerProduct
 import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized bases of positive quantum ladder modules
 
-For a positive real parameter different from one, divide each positive ladder vector by
-its length in the invariant metric. The resulting basis is orthonormal for `invariantForm`.
-We compute the matrices of the generators in this basis, with column-vector conventions.
-In the fundamental representation they are
-`K = diag(q, q⁻¹)`, `E = [[0, 1/√q], [0, 0]]`, and `F = [[0, 0], [√q, 0]]`.
-These formulas fix the normalization of matrix coefficients for the compact real form.
-No global norm or inner product instance is installed on the algebraic ladder modules.
+For a positive real parameter different from one, divide each positive ladder vector by its length
+in the invariant metric. The resulting basis is orthonormal for
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`invariantForm`. We compute the matrices of the
+generators in this basis, with column-vector conventions. In the fundamental representation they are
+$`K = \operatorname{diag}(q, q^{-1})`, $`E = [[0, 1/\sqrt{q}], [0, 0]]`, and
+$`F = [[0, 0], [\sqrt{q}, 0]]`. These formulas fix the normalization of matrix coefficients for the
+compact real form. No global norm or inner product instance is installed on the algebraic ladder
+modules.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Chapter 3,
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Chapter 3,
   for the compact real form and its finite-dimensional representations.
 -/
 
@@ -154,7 +158,7 @@ theorem f_smul_normalizedBasis (j : Fin (m + 1)) :
     field_simp [sqrt_innerWeight_ne_zero hq hd m ⟨j + 1, by omega⟩]
   · rw [vec_eq_zero_of_lt (by omega), smul_zero, smul_zero]
 
-/-- The matrix of `K` in the normalized basis. -/
+/-- The matrix of $`K` in the normalized basis. -/
 theorem toMatrix_rep_k_normalizedBasis :
     LinearMap.toMatrix (normalizedBasis hq hd m) (normalizedBasis hq hd m)
       (rep (q : ℂ) m 1 (k (q : ℂ))) =
@@ -225,7 +229,7 @@ theorem toMatrix_rep_k_normalizedBasis_one :
   ext i j
   fin_cases i <;> fin_cases j <;> norm_num [Matrix.diagonal_apply]
 
-/-- The fundamental raising matrix has upper-right entry `q^(-1/2)`. -/
+/-- The fundamental raising matrix has upper-right entry $`q^{-1/2}`. -/
 theorem toMatrix_rep_e_normalizedBasis_one :
     LinearMap.toMatrix (normalizedBasis hq hd 1) (normalizedBasis hq hd 1)
       (rep (q : ℂ) 1 1 (e (q : ℂ))) = !![0, (Real.sqrt q : ℂ)⁻¹; 0, 0] := by
@@ -235,7 +239,7 @@ theorem toMatrix_rep_e_normalizedBasis_one :
   fin_cases i <;> fin_cases j <;>
     norm_num [innerWeight_one_one hd, quantumInteger_one hdc]
 
-/-- The fundamental lowering matrix has lower-left entry `q^(1/2)`. -/
+/-- The fundamental lowering matrix has lower-left entry $`q^{1/2}`. -/
 theorem toMatrix_rep_f_normalizedBasis_one :
     LinearMap.toMatrix (normalizedBasis hq hd 1) (normalizedBasis hq hd 1)
       (rep (q : ℂ) 1 1 (f (q : ℂ))) = !![0, 0; (Real.sqrt q : ℂ), 0] := by

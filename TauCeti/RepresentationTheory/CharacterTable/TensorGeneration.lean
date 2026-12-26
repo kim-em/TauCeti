@@ -15,6 +15,9 @@ public import TauCeti.RepresentationTheory.Tensor.Power
 import TauCeti.Algebra.Polynomial.Degree.Operations
 import TauCeti.CategoryTheory.Action.Restriction
 import TauCeti.RingTheory.PowerSeries.Geometric.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Faithful tensor generation
@@ -23,46 +26,50 @@ The Burnside–Brauer theorem bounds the tensor powers needed to contain every i
 complex representation of a finite group by the number of distinct values of a faithful
 character. The proof interpolates the indicator of the identity fibre of that character.
 
-`FDRep.exists_pos_finrank_hom_tensorPower` proves the slightly stronger assertion that every
-nonzero finite-dimensional representation has a nonzero map into one of these tensor powers.
-For an irreducible source such a map is injective, so this is occurrence in an actual tensor
-power, not merely membership in a span of characters. The zero-fold tensor power is included;
-no positivity or irreducibility assumption on the faithful representation is needed.
+{forward}`FDRep.exists_pos_finrank_hom_tensorPower` proves the slightly stronger assertion that
+every nonzero finite-dimensional representation has a nonzero map into one of these tensor powers.
+For an irreducible source such a map is injective, so this is occurrence in an actual tensor power,
+not merely membership in a span of characters. The zero-fold tensor power is included; no positivity
+or irreducibility assumption on the faithful representation is needed.
 
-The multiplicities `mₙ = dim Hom_G(X, V^⊗n)` are collected in the formal power series
-`FDRep.tensorMultiplicitySeries V X = ∑ₙ mₙ zⁿ`. Since `mₙ = |G|⁻¹ ∑_g χ_V(g)ⁿ χ_X(g⁻¹)`, it is the
-finite sum of geometric series `|G|⁻¹ ∑_g χ_X(g⁻¹) (1 - χ_V(g) z)⁻¹`
-(`FDRep.tensorMultiplicitySeries_eq_characterFractions`). Consequently it is a rational function:
-multiplied by `Q(z) = ∏_a (1 - a z)`, the product over the distinct character values `a`, it
-becomes a polynomial of degree less than the number of values, and the multiplicities satisfy the
-linear recurrence whose characteristic polynomial is `∏_a (T - a)`. These identities hold over
-every field in which `|G|` is invertible, with the multiplicities read in that field. Grouping the
-group elements by character value writes the numerator as
-`N_X(z) = |G|⁻¹ ∑_a b_a ∏_{b ≠ a} (1 - b z)` with `b_a = ∑_{χ_V(g) = a} χ_X(g⁻¹)`
-(`FDRep.tensorMultiplicityNumerator_eq_sum_characterValues`); its coefficients are the
-convolutions of those of `Q` with the multiplicities. The grouped pairing
-`FDRep.finrank_hom_tensorPower_eq_sum_characterFiberSum` computes each multiplicity in the
-coefficient field from `FDRep.sum_characterFiberSum_smul` and Mathlib's
-`FDRep.scalar_product_char_eq_finrank_equivariant`. Over any field and for any monoid, the series
-is unchanged by isomorphisms of representations and by restriction along surjective homomorphisms.
+The multiplicities $`m_n = \dim \operatorname{Hom}_G(X, V^{\otimes n})` are collected in the formal
+power series {forward}`FDRep.tensorMultiplicitySeries` of $`V` and $`X`, namely
+$`\sum_n m_n z^n`. Since
+$`m_n = |G|^{-1} \sum_g \chi_V(g)^n \chi_X(g^{-1})`, it is the finite sum of geometric series
+$`|G|^{-1} \sum_g \chi_X(g^{-1}) (1 - \chi_V(g) z)^{-1}`
+({forward}`FDRep.tensorMultiplicitySeries_eq_characterFractions`). Consequently it is a rational
+function: multiplied by $`Q(z) = \prod_a (1 - a z)`, the product over the distinct character values
+$`a`, it becomes a polynomial of degree less than the number of values, and the multiplicities
+satisfy the linear recurrence whose characteristic polynomial is $`\prod_a (T - a)`. These
+identities hold over every field in which $`|G|` is invertible, with the multiplicities read in that
+field. Grouping the group elements by character value writes the numerator as
+$`N_X(z) = |G|^{-1} \sum_a b_a \prod_{b \ne a} (1 - b z)` with
+$`b_a = \sum_{\chi_V(g) = a} \chi_X(g^{-1})`
+({forward}`FDRep.tensorMultiplicityNumerator_eq_sum_characterValues`); its coefficients are the
+convolutions of those of $`Q` with the multiplicities. The grouped pairing
+{forward}`FDRep.finrank_hom_tensorPower_eq_sum_characterFiberSum` computes each multiplicity in the
+coefficient field from {forward}`FDRep.sum_characterFiberSum_smul` and Mathlib's
+{name}`FDRep.scalar_product_char_eq_finrank_equivariant`. Over any field and for any monoid, the
+series is unchanged by isomorphisms of representations and by restriction along surjective
+homomorphisms.
 
-For a faithful representation of positive dimension `d`, interpolating the identity fibre after
-multiplying by `Tᴮ` shows that every window `[B, B + r)` of `r` consecutive exponents, `r` the
-number of character values, contains a tensor power into which a given nonzero representation
-maps nontrivially (`FDRep.exists_mem_Ico_pos_finrank_hom_tensorPower`). This gives the sharp
-positive-power bound `1 ≤ n ≤ r` and occurrence in arbitrarily large tensor powers, so that the
+For a faithful representation of positive dimension $`d`, interpolating the identity fibre after
+multiplying by $`T^B` shows that every window $`[B, B + r)` of $`r` consecutive exponents, $`r` the
+number of character values, contains a tensor power into which a given nonzero representation maps
+nontrivially ({forward}`FDRep.exists_mem_Ico_pos_finrank_hom_tensorPower`). This gives the sharp
+positive-power bound $`1 \le n \le r` and occurrence in arbitrarily large tensor powers, so that the
 tensor-multiplicity series has infinitely many nonzero coefficients. In the grouped numerator only
-the value `d = χ_V(1)` survives at `z = 1/d`, where `Q` vanishes; so the series is not a polynomial
-(`FDRep.tensorMultiplicitySeries_ne_coe`).
+the value $`d = \chi_V(1)` survives at $`z = 1/d`, where $`Q` vanishes; so the series is not a
+polynomial ({forward}`FDRep.tensorMultiplicitySeries_ne_coe`).
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 4.3.
-* B. Steinberg, *On the Burnside–Brauer–Steinberg theorem*, arXiv:1409.7632,
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 4.3.
+* B. Steinberg, _On the Burnside–Brauer–Steinberg theorem_, arXiv:1409.7632,
   Introduction and Remark 1.
 
-The construction uses Mathlib's `Lagrange.basis` and the finite-order trace criterion
-`Representation.char_eq_finrank_iff`.
+The construction uses Mathlib's {name}`Lagrange.basis` and the finite-order trace criterion
+{name}`Representation.char_eq_finrank_iff`.
 -/
 
 public section
@@ -159,9 +166,9 @@ theorem eval_characterInterpolator [DecidableEq k] (V : FDRep k G) (g : G) :
     exact Lagrange.eval_basis_of_ne (v := id) (Ne.symm h)
       ((mem_characterValues _ _).mpr ⟨g, rfl⟩)
 
-/-- The polynomial `Q(z) = ∏_a (1 - a z)` over the distinct character values `a`. It clears the
-denominators of the tensor-multiplicity series; a zero character value contributes the factor
-`1`. -/
+/-- The polynomial $`Q(z) = \prod_a (1 - a z)` over the distinct character values $`a`. It clears
+the denominators of the tensor-multiplicity series; a zero character value contributes the factor
+$`1`. -/
 noncomputable def tensorMultiplicityDenominator (V : FDRep k G) : Polynomial k :=
   ∏ a ∈ V.characterValues, (1 - Polynomial.C a * Polynomial.X)
 
@@ -236,8 +243,9 @@ section MultiplicitySeries
 
 variable {k : Type u} {G : Type v} [Field k] [Monoid G]
 
-/-- The generating series `∑ₙ dim Hom_G(X, V^⊗n) zⁿ` of the multiplicities of `X` in the tensor
-powers of `V`, with the dimensions read in `k`. -/
+/-- The generating series $`\sum_n \dim \operatorname{Hom}_G(X, V^{\otimes n}) z^n` of the
+multiplicities of {lean}`X` in the tensor powers of {lean}`V`, with the dimensions read in
+{lean}`k`. -/
 noncomputable def tensorMultiplicitySeries (V X : FDRep k G) : PowerSeries k :=
   PowerSeries.mk fun n ↦ (Module.finrank k (X ⟶ V.tensorPower n) : k)
 
@@ -247,7 +255,7 @@ theorem coeff_tensorMultiplicitySeries (V X : FDRep k G) (n : ℕ) :
       (Module.finrank k (X ⟶ V.tensorPower n) : k) :=
   PowerSeries.coeff_mk _ _
 
-/-- The tensor-multiplicity series depends on `V` and `X` only up to isomorphism. -/
+/-- The tensor-multiplicity series depends on {lean}`V` and {lean}`X` only up to isomorphism. -/
 theorem tensorMultiplicitySeries_congr {V V' X X' : FDRep k G} (e : V ≅ V') (f : X ≅ X') :
     V.tensorMultiplicitySeries X = V'.tensorMultiplicitySeries X' := by
   ext n
@@ -265,8 +273,8 @@ theorem tensorMultiplicitySeries_congr {V V' X X' : FDRep k G} (e : V ≅ V') (f
       LinearMap.congr_fun (h g)
   rw [(Linear.homCongr k f eₙ).finrank_eq]
 
-/-- **Invariance under restriction.** Restricting `V` and `X` along a surjective monoid
-homomorphism `φ : H →* G`, for instance an isomorphism of groups, does not change the
+/-- *Invariance under restriction.* Restricting {lean}`V` and {lean}`X` along a surjective monoid
+homomorphism {lean}`φ : H →* G`, for instance an isomorphism of groups, does not change the
 tensor-multiplicity series. -/
 theorem tensorMultiplicitySeries_actionRes_of_surjective {H : Type w} [Monoid H] (φ : H →* G)
     (hφ : Function.Surjective φ) (V X : FDRep k G) :
@@ -292,8 +300,9 @@ section CharacterFractions
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- The numerator `N_X(z) = |G|⁻¹ ∑_g χ_X(g⁻¹) ∏_{a ≠ χ_V(g)} (1 - a z)` of the
-tensor-multiplicity series, the products running over the distinct character values of `V`. -/
+/-- The numerator $`N_X(z) = |G|^{-1} \sum_g \chi_X(g^{-1}) \prod_{a \ne \chi_V(g)} (1 - a z)` of
+the tensor-multiplicity series, the products running over the distinct character values of
+{lean}`V`. -/
 noncomputable def tensorMultiplicityNumerator [Fintype G] (V X : FDRep k G) : Polynomial k := by
   classical
   exact Polynomial.C (Nat.card G : k)⁻¹ * ∑ g : G, Polynomial.C (X.character g⁻¹) *
@@ -326,8 +335,9 @@ theorem tensorMultiplicityNumerator_congr [Fintype G] {V V' X X' : FDRep k G} (e
   simp only [tensorMultiplicityNumerator_def, char_iso e, char_iso f,
     characterValues_eq_of_iso V e]
 
-/-- The weight `b_a = ∑_{χ_V(g) = a} χ_X(g⁻¹)` with which a character value `a` of `V` enters the
-tensor-multiplicity numerator of `X`: the sum of `χ_X(g⁻¹)` over the fibre of `χ_V` above `a`. -/
+/-- The weight $`b_a = \sum_{\chi_V(g) = a} \chi_X(g^{-1})` with which a character value {lean}`a`
+of {lean}`V` enters the tensor-multiplicity numerator of {lean}`X`: the sum of $`\chi_X(g^{-1})`
+over the fibre of $`\chi_V` above {lean}`a`. -/
 noncomputable def characterFiberSum [Fintype G] (V X : FDRep k G) (a : k) : k := by
   classical
   exact ∑ g with V.character g = a, X.character g⁻¹
@@ -337,9 +347,9 @@ theorem characterFiberSum_def [Fintype G] [DecidableEq k] (V X : FDRep k G) (a :
   rw [characterFiberSum]
   congr!
 
-/-- **Grouping by character values.** A sum over `G` of terms depending on `g` only through
-`χ_V(g)`, weighted by `χ_X(g⁻¹)`, is the sum over the character values `a` of `V` weighted by the
-fibre sums `b_a`. -/
+/-- *Grouping by character values.* A sum over {lean}`G` of terms depending on $`g` only through
+$`\chi_V(g)`, weighted by $`\chi_X(g^{-1})`, is the sum over the character values $`a` of {lean}`V`
+weighted by the fibre sums $`b_a`. -/
 theorem sum_characterFiberSum_smul [Fintype G] {M : Type*} [AddCommMonoid M] [Module k M]
     (V X : FDRep k G) (φ : k → M) :
     ∑ a ∈ V.characterValues, V.characterFiberSum X a • φ a =
@@ -351,9 +361,9 @@ theorem sum_characterFiberSum_smul [Fintype G] {M : Type*} [AddCommMonoid M] [Mo
   refine Finset.sum_congr rfl fun a _ ↦ Finset.sum_congr rfl fun g hg ↦ ?_
   rw [(Finset.mem_filter.mp hg).2]
 
-/-- **The grouped numerator.** `N_X(z) = |G|⁻¹ ∑_a b_a ∏_{b ≠ a} (1 - b z)`, the sum and the
-products running over the distinct character values of `V`, with the weights
-`b_a = ∑_{χ_V(g) = a} χ_X(g⁻¹)`. -/
+/-- *The grouped numerator.* $`N_X(z) = |G|^{-1} \sum_a b_a \prod_{b \ne a} (1 - b z)`, the sum and
+the products running over the distinct character values of {lean}`V`, with the weights
+$`b_a = \sum_{\chi_V(g) = a} \chi_X(g^{-1})`. -/
 theorem tensorMultiplicityNumerator_eq_sum_characterValues [Fintype G] [DecidableEq k]
     (V X : FDRep k G) :
     V.tensorMultiplicityNumerator X = Polynomial.C (Nat.card G : k)⁻¹ *
@@ -366,9 +376,9 @@ theorem tensorMultiplicityNumerator_eq_sum_characterValues [Fintype G] [Decidabl
 
 variable [Fintype G] [Invertible (Nat.card G : k)]
 
-/-- Over a field `k` in which the group order is invertible, the dimension of the intertwiner space
-into a tensor power, cast to `k`, is the normalized sum of the character fibre weights times the
-corresponding powers of the character values. -/
+/-- Over a field {lean}`k` in which the group order is invertible, the dimension of the intertwiner
+space into a tensor power, cast to {lean}`k`, is the normalized sum of the character fibre weights
+times the corresponding powers of the character values. -/
 theorem finrank_hom_tensorPower_eq_sum_characterFiberSum (V X : FDRep k G) (n : ℕ) :
     (Module.finrank k (X ⟶ V.tensorPower n) : k) =
       (Nat.card G : k)⁻¹ * ∑ a ∈ V.characterValues, V.characterFiberSum X a * a ^ n := by
@@ -379,9 +389,10 @@ theorem finrank_hom_tensorPower_eq_sum_characterFiberSum (V X : FDRep k G) (n : 
   rw [hgroup, ← scalar_product_char_eq_finrank_equivariant X (V.tensorPower n)]
   simp only [char_tensorPower]
 
-/-- **Coefficient–pairing interchange.** Pairing `χ_Vⁿ · P(χ_V)` against `χ_X` computes the
-combination `∑ⱼ P.coeff j · dim Hom_G(X, V^⊗(n + j))` of tensor multiplicities, for every
-polynomial `P`. -/
+/-- *Coefficient–pairing interchange.* Pairing $`\chi_V^n \cdot P(\chi_V)` against $`\chi_X`
+computes the combination
+$`\sum_j \operatorname{coeff}(P, j) \cdot \dim \operatorname{Hom}_G(X, V^{\otimes (n + j)})`
+of tensor multiplicities, for every polynomial {lean}`P`. -/
 theorem sum_coeff_mul_finrank_hom_tensorPower_add (V X : FDRep k G) (P : Polynomial k) (n : ℕ) :
     ∑ j ∈ Finset.range (P.natDegree + 1),
         P.coeff j * (Module.finrank k (X ⟶ V.tensorPower (n + j)) : k) =
@@ -395,10 +406,11 @@ theorem sum_coeff_mul_finrank_hom_tensorPower_add (V X : FDRep k G) (P : Polynom
   refine Finset.sum_congr rfl fun j _ ↦ ?_
   ring
 
-/-- **The character-fraction identity.** The tensor-multiplicity series is
-`|G|⁻¹ ∑_g χ_X(g⁻¹) (1 - χ_V(g) z)⁻¹`, each factor inverted as a formal power series with
-constant coefficient one; the `n`-th coefficient is `|G|⁻¹ ∑_g χ_V(g)ⁿ χ_X(g⁻¹)`, with
-`χ_V(g)⁰ = 1` also when `χ_V(g) = 0`. -/
+/-- *The character-fraction identity.* The tensor-multiplicity series is
+$`|G|^{-1} \sum_g \chi_X(g^{-1}) (1 - \chi_V(g) z)^{-1}`, each factor inverted as a formal power
+series with constant coefficient one; the $`n`-th coefficient is
+$`|G|^{-1} \sum_g \chi_V(g)^n \chi_X(g^{-1})`, with $`\chi_V(g)^0 = 1` also when $`\chi_V(g) = 0`.
+-/
 theorem tensorMultiplicitySeries_eq_characterFractions (V X : FDRep k G) :
     V.tensorMultiplicitySeries X =
       PowerSeries.C (Nat.card G : k)⁻¹ * ∑ g : G, PowerSeries.C (X.character g⁻¹) *
@@ -411,7 +423,7 @@ theorem tensorMultiplicitySeries_eq_characterFractions (V X : FDRep k G) :
   simp only [hinv, char_tensorPower, PowerSeries.coeff_C_mul, map_sum, PowerSeries.coeff_mk,
     mul_comm (V.character _ ^ n)]
 
-/-- **Rationality of the tensor-multiplicity series.** `Q(z) F_X(z) = N_X(z)`. -/
+/-- *Rationality of the tensor-multiplicity series.* $`Q(z) F_X(z) = N_X(z)`. -/
 theorem tensorMultiplicityDenominator_mul_tensorMultiplicitySeries (V X : FDRep k G) :
     (V.tensorMultiplicityDenominator : PowerSeries k) * V.tensorMultiplicitySeries X =
       V.tensorMultiplicityNumerator X := by
@@ -432,9 +444,9 @@ theorem tensorMultiplicityDenominator_mul_tensorMultiplicitySeries (V X : FDRep 
   rw [mul_left_comm, ← Finset.mul_prod_erase _ _ ((mem_characterValues _ _).mpr ⟨g, rfl⟩),
     mul_right_comm, PowerSeries.mul_inv_cancel _ (by simp), one_mul]
 
-/-- **The coefficients of the numerator.** The `n`-th coefficient of `N_X` is the convolution
-`∑_{i + j = n} Q_i m_j` of the coefficients of the denominator `Q` with the multiplicities
-`m_j = dim Hom_G(X, V^⊗j)`. -/
+/-- *The coefficients of the numerator.* The {lean}`n`-th coefficient of $`N_X` is the convolution
+$`\sum_{i + j = n} Q_i m_j` of the coefficients of the denominator $`Q` with the multiplicities
+$`m_j = \dim \operatorname{Hom}_G(X, V^{\otimes j})`. -/
 theorem coeff_tensorMultiplicityNumerator (V X : FDRep k G) (n : ℕ) :
     (V.tensorMultiplicityNumerator X).coeff n = ∑ p ∈ Finset.antidiagonal n,
       V.tensorMultiplicityDenominator.coeff p.1 *
@@ -443,8 +455,9 @@ theorem coeff_tensorMultiplicityNumerator (V X : FDRep k G) (n : ℕ) :
     PowerSeries.coeff_mul]
   simp only [Polynomial.coeff_coe, coeff_tensorMultiplicitySeries]
 
-/-- **The constant term of the numerator** is the multiplicity `dim Hom_G(X, V^⊗0)` of `X` in the
-zero-fold tensor power, the trivial representation. -/
+/-- *The constant term of the numerator* is the multiplicity
+$`\dim \operatorname{Hom}_G(X, V^{\otimes 0})` of {lean}`X` in the zero-fold tensor power, the
+trivial representation. -/
 @[simp]
 theorem coeff_zero_tensorMultiplicityNumerator (V X : FDRep k G) :
     (V.tensorMultiplicityNumerator X).coeff 0 =
@@ -457,9 +470,9 @@ section FiniteFractions
 
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [Invertible (Nat.card G : k)]
 
-/-- **The linear recurrence of tensor multiplicities.** If `∏_a (T - a) = ∑ⱼ cⱼ Tʲ`, the product
-running over the distinct character values of `V`, then `∑ⱼ cⱼ m_{n+j} = 0` for every `n`, where
-`mₙ = dim Hom_G(X, V^⊗n)`. -/
+/-- *The linear recurrence of tensor multiplicities.* If $`\prod_a (T - a) = \sum_j c_j T^j`, the
+product running over the distinct character values of {lean}`V`, then $`\sum_j c_j m_{n+j} = 0` for
+every {lean}`n`, where $`m_n = \dim \operatorname{Hom}_G(X, V^{\otimes n})`. -/
 theorem sum_coeff_nodal_mul_finrank_hom_tensorPower_add_eq_zero (V X : FDRep k G) (n : ℕ) :
     ∑ j ∈ Finset.range (V.characterValueCount + 1),
         (Lagrange.nodal V.characterValues id).coeff j *
@@ -491,8 +504,8 @@ theorem eval_characterInterpolator_of_injective [DecidableEq G] (V : FDRep ℂ G
     exact ⟨fun hg ↦ hV (hg.trans (map_one V.ρ).symm), fun hg ↦ by simp [hg]⟩
   simp only [eval_characterInterpolator, h]
 
-/-- Interpolating the identity fibre of a faithful character after multiplying by `Tⁿ`: if
-`dim Vⁿ ≠ 0`, some exponent in `[n, n + r)` carries a nonzero map from `X`. -/
+/-- Interpolating the identity fibre of a faithful character after multiplying by $`T^n`: if
+$`\dim V^n \ne 0`, some exponent in $`[n, n + r)` carries a nonzero map from {lean}`X`. -/
 private theorem exists_lt_pos_finrank_hom_tensorPower_add (V X : FDRep ℂ G)
     (hV : Function.Injective V.ρ) (hX : 0 < Module.finrank ℂ X) (n : ℕ)
     (hn : (Module.finrank ℂ V : ℂ) ^ n ≠ 0) :
@@ -509,7 +522,7 @@ private theorem exists_lt_pos_finrank_hom_tensorPower_add (V X : FDRep ℂ G)
   exact (mul_ne_zero (inv_ne_zero (Nat.cast_ne_zero.mpr Nat.card_pos.ne'))
     (mul_ne_zero hn (Nat.cast_ne_zero.mpr hX.ne'))) key.symm
 
-/-- **Burnside–Brauer faithful tensor generation.** Every nonzero finite-dimensional complex
+/-- *Burnside–Brauer faithful tensor generation.* Every nonzero finite-dimensional complex
 representation has a nonzero map into a tensor power of a faithful representation, with exponent
 strictly smaller than the number of its distinct character values. In particular every
 irreducible occurs among these tensor powers. -/
@@ -520,7 +533,7 @@ theorem exists_pos_finrank_hom_tensorPower (V X : FDRep ℂ G)
   rw [zero_add] at hm
   exact ⟨j, hj, hm⟩
 
-/-- **Burnside–Brauer, conjugacy-class bound.** Every nonzero finite-dimensional complex
+/-- *Burnside–Brauer, conjugacy-class bound.* Every nonzero finite-dimensional complex
 representation has a nonzero map into a tensor power of a faithful representation, with exponent
 strictly smaller than the number of conjugacy classes. -/
 theorem exists_pos_finrank_hom_tensorPower_lt_card_conjClasses (V X : FDRep ℂ G)
@@ -539,9 +552,10 @@ theorem exists_mono_tensorPower (V X : FDRep ℂ G) [Simple X]
   obtain ⟨f, hf⟩ := Module.finrank_pos_iff_exists_ne_zero.mp hm
   exact ⟨n, hn, f, mono_of_ne_zero_from_simple hf⟩
 
-/-- **Tensor generation in every window.** For a faithful complex representation `V` of positive
-dimension, every nonzero `X` has a nonzero map into `V^⊗n` for some `n` in each window
-`[B, B + r)` of `r` consecutive exponents, where `r` is the number of character values of `V`. -/
+/-- *Tensor generation in every window.* For a faithful complex representation {lean}`V` of positive
+dimension, every nonzero {lean}`X` has a nonzero map into $`V^{\otimes n}` for some $`n` in each
+window $`[B, B + r)` of $`r` consecutive exponents, where $`r` is the number of character values of
+{lean}`V`. -/
 theorem exists_mem_Ico_pos_finrank_hom_tensorPower (V X : FDRep ℂ G)
     (hV : Function.Injective V.ρ) (hd : 0 < Module.finrank ℂ V) (hX : 0 < Module.finrank ℂ X)
     (B : ℕ) :
@@ -550,19 +564,21 @@ theorem exists_mem_Ico_pos_finrank_hom_tensorPower (V X : FDRep ℂ G)
     (pow_ne_zero _ (Nat.cast_ne_zero.mpr hd.ne'))
   exact ⟨B + j, ⟨Nat.le_add_right B j, Nat.add_lt_add_left hj B⟩, hm⟩
 
-/-- **The sharp positive-power bound.** For a faithful complex representation `V` of positive
-dimension, every nonzero `X` has a nonzero map into some positive tensor power `V^⊗n` with `n` at
-most the number of character values of `V`. Positivity of `dim V` is necessary: the zero
-representation of the trivial group is faithful, and all its positive tensor powers vanish. -/
+/-- *The sharp positive-power bound.* For a faithful complex representation {lean}`V` of positive
+dimension, every nonzero {lean}`X` has a nonzero map into some positive tensor power
+$`V^{\otimes n}` with $`n` at most the number of character values of {lean}`V`. Positivity of
+$`\dim V` is necessary: the zero representation of the trivial group is faithful, and all its
+positive tensor powers vanish. -/
 theorem exists_positive_tensorPower_le_valueCount (V X : FDRep ℂ G)
     (hV : Function.Injective V.ρ) (hd : 0 < Module.finrank ℂ V) (hX : 0 < Module.finrank ℂ X) :
     ∃ n, 0 < n ∧ n ≤ V.characterValueCount ∧ 0 < Module.finrank ℂ (X ⟶ V.tensorPower n) := by
   obtain ⟨n, ⟨h₁, h₂⟩, hm⟩ := exists_mem_Ico_pos_finrank_hom_tensorPower V X hV hd hX 1
   exact ⟨n, h₁, by omega, hm⟩
 
-/-- **Arbitrarily large tensor powers.** For a faithful complex representation `V` of positive
-dimension, every nonzero `X` has nonzero maps into arbitrarily large tensor powers of `V`, so the
-tensor-multiplicity series of `X` has infinitely many nonzero coefficients. -/
+/-- *Arbitrarily large tensor powers.* For a faithful complex representation {lean}`V` of positive
+dimension, every nonzero {lean}`X` has nonzero maps into arbitrarily large tensor powers of
+{lean}`V`, so the tensor-multiplicity series of {lean}`X` has infinitely many nonzero coefficients.
+-/
 theorem arbitrarily_large_tensorPowers (V X : FDRep ℂ G)
     (hV : Function.Injective V.ρ) (hd : 0 < Module.finrank ℂ V) (hX : 0 < Module.finrank ℂ X)
     (B : ℕ) :
@@ -572,8 +588,8 @@ theorem arbitrarily_large_tensorPowers (V X : FDRep ℂ G)
 
 end
 
-/-- For a faithful complex representation `V`, only the identity has character value `dim V`, so
-the weight of that value is `b_{dim V} = dim X`. -/
+/-- For a faithful complex representation {lean}`V`, only the identity has character value
+$`\dim V`, so the weight of that value is $`b_{\dim V} = \dim X`. -/
 theorem characterFiberSum_finrank_of_injective [Fintype G] (V X : FDRep ℂ G)
     (hV : Function.Injective V.ρ) :
     V.characterFiberSum X (Module.finrank ℂ V) = Module.finrank ℂ X := by
@@ -583,10 +599,10 @@ theorem characterFiberSum_finrank_of_injective [Fintype G] (V X : FDRep ℂ G)
     exact ⟨fun hg ↦ hV (hg.trans (map_one V.ρ).symm), fun hg ↦ by simp [hg]⟩
   simp [characterFiberSum_def, h, Finset.sum_filter]
 
-/-- **The numerator at the reciprocal of the dimension.** For a faithful complex representation
-`V` of dimension `d`, only the value `a = d` contributes to the grouped numerator at `z = 1/d`, so
-`N_X(1/d) = (dim X / |G|) ∏_{a ≠ d} (1 - a/d)`, the product running over the other character
-values of `V`. -/
+/-- *The numerator at the reciprocal of the dimension.* For a faithful complex representation
+{lean}`V` of dimension $`d`, only the value $`a = d` contributes to the grouped numerator at
+$`z = 1/d`, so $`N_X(1/d) = (\dim X / |G|) \prod_{a \ne d} (1 - a/d)`, the product running over the
+other character values of {lean}`V`. -/
 theorem eval_inv_finrank_tensorMultiplicityNumerator [Fintype G] [DecidableEq ℂ]
     (V X : FDRep ℂ G) (hV : Function.Injective V.ρ) :
     (V.tensorMultiplicityNumerator X).eval (Module.finrank ℂ V : ℂ)⁻¹ =
@@ -607,10 +623,11 @@ theorem eval_inv_finrank_tensorMultiplicityNumerator [Fintype G] [DecidableEq �
     rw [Polynomial.eval_mul, Polynomial.eval_prod,
       Finset.prod_eq_zero (Finset.mem_erase.mpr ⟨Ne.symm hne, hmem⟩) (by simp [hd']), mul_zero]
 
-/-- **The tensor-multiplicity series is not a polynomial.** For a faithful complex representation
-`V` of positive dimension and a nonzero `X`, no polynomial equals the series
-`∑ₙ dim Hom_G(X, V^⊗n) zⁿ`. Positivity of the dimension is necessary: for the zero representation
-of the trivial group and the trivial `X` the series is the constant `1`. -/
+/-- *The tensor-multiplicity series is not a polynomial.* For a faithful complex representation
+{lean}`V` of positive dimension and a nonzero {lean}`X`, no polynomial equals the series
+$`\sum_n \dim \operatorname{Hom}_G(X, V^{\otimes n}) z^n`. Positivity of the dimension is necessary:
+for the zero representation of the trivial group and the trivial {lean}`X` the series is the
+constant $`1`. -/
 theorem tensorMultiplicitySeries_ne_coe [Finite G] (V X : FDRep ℂ G) (hV : Function.Injective V.ρ)
     (hd : 0 < Module.finrank ℂ V) (hX : 0 < Module.finrank ℂ X) (p : Polynomial ℂ) :
     V.tensorMultiplicitySeries X ≠ p := by

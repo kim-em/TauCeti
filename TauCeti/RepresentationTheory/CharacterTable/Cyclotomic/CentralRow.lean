@@ -10,31 +10,37 @@ public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic
 public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic.PowerMap
 public import TauCeti.RingTheory.Cyclotomic.Lift
 public import TauCeti.RingTheory.Cyclotomic.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-power identity of a central character row
 
-A row `Ω = (C ↦ ωᵪ(K_C))` of the central character table takes its values in the cyclotomic field
-of any multiple `e` of the group exponent. This file records the class-power Galois identity, which
-constrains such a row without reference to the ordinary character table. For `b` coprime to `e`,
-write `σ_b` for the automorphism `ζ ↦ ζ ^ b`. Then `Ω(C ^ b) = σ_b (Ω(C))`, where `C ^ b` is the
-class permutation `ConjClasses.powEquiv`. Indeed `Ω(C) = |C| χ(g) / χ(1)`, the numbers `|C|` and
-`χ(1)` are fixed by `σ_b`, the size `|C ^ b|` equals `|C|`, and `σ_b (χ(g)) = χ(g ^ b)`. The
-identity holds on exact cyclotomic integers, on their reductions at the conjugate roots, and in any
-field embedded in `ℂ` containing a primitive `e`-th root of unity.
+A row $`\Omega = (C \mapsto \omega_\chi(K_C))` of the central character table takes its values in
+the cyclotomic field of any multiple $`e` of the group exponent. This file records the class-power
+Galois identity, which constrains such a row without reference to the ordinary character table. For
+$`b` coprime to $`e`, write $`\sigma_b` for the automorphism $`\zeta \mapsto \zeta^b`. Then
+$`\Omega(C^b) = \sigma_b (\Omega(C))`, where $`C^b` is the class permutation
+{name (scope := "TauCeti.Algebra.Group.Conj.CoprimePow")}`ConjClasses.powEquiv`. Indeed
+$`\Omega(C) = |C| \chi(g) / \chi(1)`, the numbers $`|C|` and $`\chi(1)` are fixed by $`\sigma_b`,
+the size $`|C^b|` equals $`|C|`, and $`\sigma_b (\chi(g)) = \chi(g^b)`. The identity holds on exact
+cyclotomic integers, on their reductions at the conjugate roots, and in any field embedded in
+$`\mathbb{C}` containing a primitive $`e`-th root of unity.
 
 ## Main statements
 
-* `TauCeti.complexEmbedding_powRingHom_centralCharacterTable`: the power substitution on an exact
-  representative of a central entry represents the entry at the powered class.
-* `TauCeti.powRingHom_centralRow` and `TauCeti.conjugateResidues_centralRow`: the same identity for
-  an exact row, and for its reductions at the conjugate roots.
-* `TauCeti.exists_centralRow_classPower`: a central row descends to any field embedded in `ℂ`
-  containing a primitive `e`-th root of unity, where it satisfies the class-power identity.
+* {forward}`TauCeti.complexEmbedding_powRingHom_centralCharacterTable`: the power substitution on an
+  exact representative of a central entry represents the entry at the powered class.
+* {forward}`TauCeti.powRingHom_centralRow` and {forward}`TauCeti.conjugateResidues_centralRow`: the
+  same identity for an exact row, and for its reductions at the conjugate roots.
+* {forward}`TauCeti.exists_centralRow_classPower`: a central row descends to any field embedded in
+  $`\mathbb{C}` containing a primitive $`e`-th root of unity, where it satisfies the class-power
+  identity.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
 -/
 
 public section
@@ -48,7 +54,7 @@ section ClassPower
 variable {e n : ℕ} [NeZero e]
 
 /-- The power substitution on an exact representative of a central-character entry represents the
-entry at the powered class, provided the `e`-th power of the class representative is one. -/
+entry at the powered class, provided the {lean}`e`-th power of the class representative is one. -/
 theorem complexEmbedding_powRingHom_centralCharacterTable (hn : e.Coprime n)
     (i : Fin (Nat.card (ConjClasses G))) {g : G} (hg : g ^ e = 1) {y : Cyclotomic e}
     (hy : Cyclotomic.complexEmbedding y = centralCharacterTable ℂ G i (ConjClasses.mk g)) :
@@ -84,8 +90,8 @@ variable (he : Monoid.exponent G ∣ e) {i : Fin (Nat.card (ConjClasses G))}
 
 include he
 
-/-- **The class-power identity on an exact central row.** The power substitution `ζ ↦ ζ ^ n` sends
-the exact entry at `C` to the exact entry at `C ^ n`. -/
+/-- *The class-power identity on an exact central row.* The power substitution
+$`\zeta \mapsto \zeta^n` sends the exact entry at {lean}`C` to the exact entry at $`C^n`. -/
 theorem powRingHom_centralRow (hn : e.Coprime n)
     (hy : ∀ C, Cyclotomic.complexEmbedding (y C) = centralCharacterTable ℂ G i C)
     (C : ConjClasses G) : Cyclotomic.powRingHom hn (y C) = y (C ^ n) := by
@@ -94,7 +100,7 @@ theorem powRingHom_centralRow (hn : e.Coprime n)
   rw [ConjClasses.mk_pow, hy, complexEmbedding_powRingHom_centralCharacterTable hn i
     (Monoid.exponent_dvd_iff_forall_pow_eq_one.mp he g) (hy _)]
 
-/-- **The class-power identity on reductions.** The reduction of an exact central entry at a
+/-- *The class-power identity on reductions.* The reduction of an exact central entry at a
 conjugate root is the reduction at the original root of the entry at the powered class. -/
 theorem conjugateResidues_centralRow {p : ℕ} {α : ZMod p}
     (hα : (Polynomial.cyclotomic e ℤ).eval₂ (Int.castRingHom (ZMod p)) α = 0)
@@ -106,10 +112,11 @@ theorem conjugateResidues_centralRow {p : ℕ} {α : ZMod p}
     ← Cyclotomic.reduce_powRingHom (Cyclotomic.coprime_primitiveExponent e j) hα,
     powRingHom_centralRow he _ hy]
 
-/-- **The descended class-power identity.** A row of the central character table descends to any
-field `K` embedded in `ℂ` containing a primitive `e`-th root of unity `ζ`, and an endomorphism of
-`K` taking `ζ` to `ζ ^ b` carries the value on `C` to the value on `C ^ b`. Coprimality of `b` and
-`e` is not assumed, since it follows from `ζ ^ b` being the image of a primitive root. -/
+/-- *The descended class-power identity.* A row of the central character table descends to any field
+{lean}`K` embedded in $`\mathbb{C}` containing a primitive {lean}`e`-th root of unity {lean}`ζ`, and
+an endomorphism of {lean}`K` taking {lean}`ζ` to $`\zeta^b` carries the value on $`C` to the value
+on $`C^b`. Coprimality of $`b` and {lean}`e` is not assumed, since it follows from $`\zeta^b` being
+the image of a primitive root. -/
 theorem exists_centralRow_classPower {K : Type*} [Field K] [Algebra K ℂ] {ζ : K}
     (hζ : IsPrimitiveRoot ζ e) (i : Fin (Nat.card (ConjClasses G))) :
     ∃ w : ConjClasses G → K, (∀ C, algebraMap K ℂ (w C) = centralCharacterTable ℂ G i C) ∧

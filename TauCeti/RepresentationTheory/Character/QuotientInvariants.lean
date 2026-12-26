@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Character
 public import TauCeti.RepresentationTheory.Invariants
 
+set_option doc.verso true
+
 /-!
 # Character of the quotient action on invariants
 
@@ -20,7 +22,7 @@ public section
 
 namespace Representation
 
-/-- The trace of `gN` on the `N`-invariants is the average of the character on `gN`. -/
+/-- The trace of $`gN` on the {lean}`N`-invariants is the average of the character on $`gN`. -/
 theorem character_quotientToInvariants_mk {k G V : Type*} [Field k] [Group G]
     [AddCommGroup V] [Module k V] [Module.Finite k V] (ρ : Representation k G V)
     (N : Subgroup G) [N.Normal] [Fintype N] [Invertible (Fintype.card N : k)] (g : G) :

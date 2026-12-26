@@ -8,6 +8,8 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Dual.Recoupling
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.Recoupling
 
+set_option doc.verso true
+
 /-!
 # Rigid duality of complete fourfold recoupling
 
@@ -21,7 +23,7 @@ coordinate transpose includes the weights supplied by these pairings.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Chapters VII and XIV, for recoupling and contragredient duality.
+* C. Kassel, _Quantum Groups_, Chapters VII and XIV, for recoupling and contragredient duality.
 -/
 
 public noncomputable section

@@ -13,6 +13,8 @@ import TauCeti.Algebra.FreeAlgebra
 import TauCeti.LinearAlgebra.TensorProduct.Separation
 import TauCeti.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Coproduct adjointness of the pairing on the Serre half
 
@@ -20,7 +22,7 @@ The left skew derivative on the first tensor factor commutes with the braided co
 Consequently multiplication is adjoint to the coproduct for the pullback of Lusztig's form,
 and the coproduct sends the comparison kernel to zero after projection in both factors.
 
-See G. Lusztig, *Introduction to Quantum Groups*, §1.2, for the tensor pairing identity.
+See G. Lusztig, _Introduction to Quantum Groups_, §1.2, for the tensor pairing identity.
 -/
 
 public section

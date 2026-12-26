@@ -10,41 +10,64 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Recoupling
 import Mathlib.LinearAlgebra.TensorProduct.Basis
 import Mathlib.Tactic
 import TauCeti.Algebra.BigOperators.Finset.Filter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum 6j change-of-decomposition matrices
 
-At a generic parameter `q`, indexing the triple-product recoupling scalars `recouplingCoeff` and
-`invRecouplingCoeff` on `L_m^ε ⊗ L_n^δ ⊗ L_p^ζ` by intermediate highest weights `u` and `v` at
-fixed total highest weight `k` yields the six-weight change-of-decomposition (`F`-matrix) functions
-`sixJ` and `invSixJ` (extended by `0` outside admissible Clebsch–Gordan channels) and the two-sided
-inverse matrices `sixJMatrix` and `invSixJMatrix`.
+At a generic parameter $`q`, indexing the triple-product recoupling scalars
+{forward_lean (ns := TauCeti.UqSl2)}`recouplingCoeff` and
+{forward_lean (ns := TauCeti.UqSl2)}`invRecouplingCoeff` on
+$`L_m^{\varepsilon} \otimes L_n^{\delta} \otimes L_p^{\zeta}` by intermediate highest weights $`u`
+and $`v` at fixed total highest weight $`k` yields the six-weight change-of-decomposition
+($`F`-matrix) functions {forward (full := TauCeti.UqSl2.sixJ)}`sixJ` and
+{forward (full := TauCeti.UqSl2.invSixJ)}`invSixJ` (extended by $`0` outside admissible
+Clebsch–Gordan channels) and the two-sided inverse matrices
+{forward (full := TauCeti.UqSl2.sixJMatrix)}`sixJMatrix` and
+{forward (full := TauCeti.UqSl2.invSixJMatrix)}`invSixJMatrix`.
 
-Here `sixJ` is the recoupling entry in the unnormalized `α₀ = 1` highest-weight convention of
-`clebschGordanInclusion` (so its value depends on that basis normalization and on the module signs
-`ε, δ, ζ`, as in `sixJ_zero_right`), rather than the Racah/Kirillov–Reshetikhin-normalized,
-tetrahedrally symmetric 6j symbol.
+Here {forward (full := TauCeti.UqSl2.sixJ)}`sixJ` is the recoupling entry in the unnormalized
+$`\alpha_0 = 1` highest-weight convention of
+{name (full := TauCeti.UqSl2.clebschGordanInclusion)}`clebschGordanInclusion` (so its value depends
+on that basis normalization and on the module signs $`\varepsilon, \delta, \zeta`, as in
+{forward (full := TauCeti.UqSl2.sixJ_zero_right)}`sixJ_zero_right`), rather than the
+Racah/Kirillov–Reshetikhin-normalized, tetrahedrally symmetric 6j symbol.
 
-* `TauCeti.UqSl2.LeftSixJChannel`, `RightSixJChannel`,
-  `card_leftSixJChannel_eq_card_rightSixJChannel`: admissible triple-product channels and equality
-  of left and right multiplicities.
-* `TauCeti.UqSl2.sixJ`, `invSixJ`, `sixJMatrix`, `invSixJMatrix`: `α₀ = 1` change-of-decomposition
-  (`F`-matrix) scalars and matrices.
-* `TauCeti.UqSl2.invSixJMatrix_mul_sixJMatrix`, `sixJMatrix_mul_invSixJMatrix`: matrix inverses.
-* `TauCeti.UqSl2.sixJ_add_add`, `TauCeti.UqSl2.sixJ_zero_left`, `TauCeti.UqSl2.sixJ_zero_right`:
-  explicit boundary values.
-* `TauCeti.UqSl2.sixJ_one_one_one_zero_zero`, `sixJ_one_one_one_zero_two`,
-  `sixJ_one_one_one_two_zero`, `sixJ_one_one_one_two_two`, and `invSixJ` counterparts: closed-form
-  `2 × 2` spin-`1/2` evaluations on `L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at total highest weight `1`.
-* `TauCeti.UqSl2.clebschGordanLeftBasis`, `clebschGordanRightBasis`,
-  `toMatrix_assoc_clebschGordanBasis`, `toMatrix_assoc_symm_clebschGordanBasis`: coupled normalized
-  `F`-ladder bases and block-diagonal matrices of `BialgebraModule.assoc` and `assoc.symm`.
+* {forward}`TauCeti.UqSl2.LeftSixJChannel`,
+  {forward (full := TauCeti.UqSl2.RightSixJChannel)}`RightSixJChannel`,
+  {forward (full := TauCeti.UqSl2.card_leftSixJChannel_eq_card_rightSixJChannel)}`card_leftSixJChannel_eq_card_rightSixJChannel`:
+  admissible triple-product channels and equality of left and right multiplicities.
+* {forward}`TauCeti.UqSl2.sixJ`, {forward (full := TauCeti.UqSl2.invSixJ)}`invSixJ`,
+  {forward (full := TauCeti.UqSl2.sixJMatrix)}`sixJMatrix`,
+  {forward (full := TauCeti.UqSl2.invSixJMatrix)}`invSixJMatrix`: $`\alpha_0 = 1`
+  change-of-decomposition ($`F`-matrix) scalars and matrices.
+* {forward}`TauCeti.UqSl2.invSixJMatrix_mul_sixJMatrix`,
+  {forward (full := TauCeti.UqSl2.sixJMatrix_mul_invSixJMatrix)}`sixJMatrix_mul_invSixJMatrix`:
+  matrix inverses.
+* {forward}`TauCeti.UqSl2.sixJ_add_add`, {forward}`TauCeti.UqSl2.sixJ_zero_left`,
+  {forward}`TauCeti.UqSl2.sixJ_zero_right`: explicit boundary values.
+* {forward}`TauCeti.UqSl2.sixJ_one_one_one_zero_zero`,
+  {forward (full := TauCeti.UqSl2.sixJ_one_one_one_zero_two)}`sixJ_one_one_one_zero_two`,
+  {forward (full := TauCeti.UqSl2.sixJ_one_one_one_two_zero)}`sixJ_one_one_one_two_zero`,
+  {forward (full := TauCeti.UqSl2.sixJ_one_one_one_two_two)}`sixJ_one_one_one_two_two`, and
+  {forward (full := TauCeti.UqSl2.invSixJ)}`invSixJ` counterparts: closed-form $`2 \times 2`
+  spin-$`1/2` evaluations on $`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total
+  highest weight $`1`.
+* {forward}`TauCeti.UqSl2.clebschGordanLeftBasis`,
+  {forward (full := TauCeti.UqSl2.clebschGordanRightBasis)}`clebschGordanRightBasis`,
+  {forward (full := TauCeti.UqSl2.toMatrix_assoc_clebschGordanBasis)}`toMatrix_assoc_clebschGordanBasis`,
+  {forward (full := TauCeti.UqSl2.toMatrix_assoc_symm_clebschGordanBasis)}`toMatrix_assoc_symm_clebschGordanBasis`:
+  coupled normalized $`F`-ladder bases and block-diagonal matrices of
+  {name (full := TauCeti.BialgebraModule.assoc)}`BialgebraModule.assoc` and the inverse
+  {name}`LinearEquiv.symm` of {name (full := TauCeti.BialgebraModule.assoc)}`assoc`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XII.
-* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra `U_q(sl(2))`,
-  `q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XII.
+* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra $`U_q(sl(2))`,
+  $`q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
   (for quantum recoupling and 6j theory, up to basis rescaling).
 -/
 
@@ -56,11 +79,13 @@ open BialgebraModule LadderModule
 
 /-! ### Admissible triple-product channels -/
 
-/-- Admissible left intermediate highest weights `u` in `(L_m ⊗ L_n) ⊗ L_p` coupling to `k`. -/
+/-- Admissible left intermediate highest weights $`u` in $`(L_m \otimes L_n) \otimes L_p` coupling
+to {name}`k`. -/
 abbrev LeftSixJChannel (m n p k : ℕ) : Type :=
   {u : ℕ // SU2.IsTriad m n u ∧ SU2.IsTriad u p k}
 
-/-- Admissible right intermediate highest weights `v` in `L_m ⊗ (L_n ⊗ L_p)` coupling to `k`. -/
+/-- Admissible right intermediate highest weights $`v` in $`L_m \otimes (L_n \otimes L_p)` coupling
+to {name}`k`. -/
 abbrev RightSixJChannel (m n p k : ℕ) : Type :=
   {v : ℕ // SU2.IsTriad n p v ∧ SU2.IsTriad m v k}
 
@@ -84,11 +109,12 @@ section SixJ
 
 variable {q : ℂ}
 
-/-- Six-weight change-of-decomposition (`F`-matrix) entry for `L_m^ε ⊗ L_n^δ ⊗ L_p^ζ` at total
-highest weight `k` in the `α₀ = 1` normalization of `clebschGordanInclusion`, from left
-intermediate channel `u` to right intermediate channel `v` (extended by `0` outside admissible
-channels). Unlike the Racah/Kirillov–Reshetikhin symbol, it is not rescaled to tetrahedral
-symmetry and depends on `ε, δ, ζ`. -/
+/-- Six-weight change-of-decomposition ($`F`-matrix) entry for
+$`L_m^{\varepsilon} \otimes L_n^{\delta} \otimes L_p^{\zeta}` at total highest weight {name}`k` in
+the $`\alpha_0 = 1` normalization of {name}`clebschGordanInclusion`, from left intermediate channel
+{lean}`u` to right intermediate channel {lean}`v` (extended by $`0` outside admissible channels).
+Unlike the Racah/Kirillov–Reshetikhin symbol, it is not rescaled to tetrahedral symmetry and depends
+on $`\varepsilon, \delta, \zeta`. -/
 def sixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k u v : ℕ) : ℂ :=
   if h : (SU2.IsTriad m n u ∧ SU2.IsTriad u p k) ∧
       (SU2.IsTriad n p v ∧ SU2.IsTriad m v k) then
@@ -98,9 +124,10 @@ def sixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k u v : �
       (h.2.2.index.cast (congrArg (min m · + 1) h.2.1.sub_two_mul_index.symm))
   else 0
 
-/-- Inverse six-weight change-of-decomposition (`F`-matrix) entry for `L_m^ε ⊗ L_n^δ ⊗ L_p^ζ` at
-total highest weight `k` in the `α₀ = 1` normalization of `clebschGordanInclusion`, from right
-channel `v` to left channel `u` (extended by `0` outside admissible channels). -/
+/-- Inverse six-weight change-of-decomposition ($`F`-matrix) entry for
+$`L_m^{\varepsilon} \otimes L_n^{\delta} \otimes L_p^{\zeta}` at total highest weight {name}`k` in
+the $`\alpha_0 = 1` normalization of {name}`clebschGordanInclusion`, from right channel {lean}`v` to
+left channel {lean}`u` (extended by $`0` outside admissible channels). -/
 def invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k v u : ℕ) : ℂ :=
   if h : (SU2.IsTriad n p v ∧ SU2.IsTriad m v k) ∧
       (SU2.IsTriad m n u ∧ SU2.IsTriad u p k) then
@@ -110,8 +137,8 @@ def invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k v u :
       (h.2.2.index.cast (congrArg (min · p + 1) h.2.1.sub_two_mul_index.symm))
   else 0
 
-/-- On any left channel `(i, j)` and right channel `(r, s)` with intermediate weights `u, v` and
-common total weight `k`, `sixJ` equals `recouplingCoeff hq ε δ ζ i j r s`. -/
+/-- On any left channel $`(i, j)` and right channel $`(r, s)` with intermediate weights $`u, v` and
+common total weight {name}`k`, {name}`sixJ` equals {lean}`recouplingCoeff hq ε δ ζ i j r s`. -/
 theorem sixJ_eq_recouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n p k u v : ℕ}
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)}
     {r : Fin (min n p + 1)} {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)}
@@ -128,8 +155,9 @@ theorem sixJ_eq_recouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : �
   exact recouplingCoeff_congr hq ε δ ζ (by simp) (by simp) (by simp)
     (by simp [hv₂.index_eq_of_eq hk'])
 
-/-- On any right channel `(r, s)` and left channel `(i, j)` with intermediate weights `v, u` and
-common total weight `k`, `invSixJ` equals `invRecouplingCoeff hq ε δ ζ r s i j`. -/
+/-- On any right channel $`(r, s)` and left channel $`(i, j)` with intermediate weights $`v, u` and
+common total weight {name}`k`, {name}`invSixJ` equals {lean}`invRecouplingCoeff hq ε δ ζ r s i j`.
+-/
 theorem invSixJ_eq_invRecouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {m n p k v u : ℕ} {r : Fin (min n p + 1)} {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)}
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)}
@@ -146,21 +174,22 @@ theorem invSixJ_eq_invRecouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ 
   exact invRecouplingCoeff_congr hq ε δ ζ (by simp) (by simp) (by simp)
     (by simp [hu₂.index_eq_of_eq hk'])
 
-/-- `sixJ` vanishes when any of its four binary channel conditions fails. -/
+/-- {name}`sixJ` vanishes when any of its four binary channel conditions fails. -/
 @[simp] theorem sixJ_eq_zero_of_not (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {m n p k u v : ℕ}
     (h : ¬ ((SU2.IsTriad m n u ∧ SU2.IsTriad u p k) ∧
       (SU2.IsTriad n p v ∧ SU2.IsTriad m v k))) :
     sixJ hq ε δ ζ m n p k u v = 0 := by simp [sixJ, h]
 
-/-- `invSixJ` vanishes when any of its four binary channel conditions fails. -/
+/-- {name}`invSixJ` vanishes when any of its four binary channel conditions fails. -/
 @[simp] theorem invSixJ_eq_zero_of_not (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {m n p k v u : ℕ}
     (h : ¬ ((SU2.IsTriad n p v ∧ SU2.IsTriad m v k) ∧
       (SU2.IsTriad m n u ∧ SU2.IsTriad u p k))) :
     invSixJ hq ε δ ζ m n p k v u = 0 := by simp [invSixJ, h]
 
-/-- `recouplingCoeff` equals `sixJ` when the total highest weights agree, and `0` otherwise. -/
+/-- {name}`recouplingCoeff` equals {name}`sixJ` when the total highest weights agree, and $`0`
+otherwise. -/
 theorem recouplingCoeff_eq_ite (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n p : ℕ}
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
@@ -172,7 +201,8 @@ theorem recouplingCoeff_eq_ite (hq : IsGenericQuantumParameter q) (ε δ ζ : �
   · exact (sixJ_eq_recouplingCoeff hq ε δ ζ rfl rfl rfl h.symm).symm
   · exact recouplingCoeff_eq_zero_of_ne hq ε δ ζ h
 
-/-- `invRecouplingCoeff` equals `invSixJ` when the total weights agree, and `0` otherwise. -/
+/-- {name}`invRecouplingCoeff` equals {name}`invSixJ` when the total weights agree, and $`0`
+otherwise. -/
 theorem invRecouplingCoeff_eq_ite (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n p : ℕ}
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
@@ -184,31 +214,34 @@ theorem invRecouplingCoeff_eq_ite (hq : IsGenericQuantumParameter q) (ε δ ζ :
   · exact (invSixJ_eq_invRecouplingCoeff hq ε δ ζ rfl rfl rfl h.symm).symm
   · exact invRecouplingCoeff_eq_zero_of_ne hq ε δ ζ h
 
-/-- Change-of-decomposition (`F`-matrix) at total highest weight `k` from `LeftSixJChannel` to
-`RightSixJChannel` in the `α₀ = 1` normalization of `clebschGordanInclusion`. -/
+/-- Change-of-decomposition ($`F`-matrix) at total highest weight {name}`k` from
+{name}`LeftSixJChannel` to {name}`RightSixJChannel` in the $`\alpha_0 = 1` normalization of
+{name}`clebschGordanInclusion`. -/
 def sixJMatrix (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k : ℕ) :
     Matrix (RightSixJChannel m n p k) (LeftSixJChannel m n p k) ℂ :=
   fun v u => sixJ hq ε δ ζ m n p k u.val v.val
 
-/-- Inverse change-of-decomposition matrix at total weight `k` from `RightSixJChannel` to
-`LeftSixJChannel` in the `α₀ = 1` normalization of `clebschGordanInclusion`. -/
+/-- Inverse change-of-decomposition matrix at total weight {name}`k` from {name}`RightSixJChannel`
+to {name}`LeftSixJChannel` in the $`\alpha_0 = 1` normalization of {name}`clebschGordanInclusion`.
+-/
 def invSixJMatrix (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k : ℕ) :
     Matrix (LeftSixJChannel m n p k) (RightSixJChannel m n p k) ℂ :=
   fun u v => invSixJ hq ε δ ζ m n p k v.val u.val
 
-/-- Entry formula for `sixJMatrix`. -/
+/-- Entry formula for {name}`sixJMatrix`. -/
 @[simp] theorem sixJMatrix_apply (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k : ℕ)
     (v : RightSixJChannel m n p k) (u : LeftSixJChannel m n p k) :
     sixJMatrix hq ε δ ζ m n p k v u = sixJ hq ε δ ζ m n p k u.val v.val := (rfl)
 
-/-- Entry formula for `invSixJMatrix`. -/
+/-- Entry formula for {name}`invSixJMatrix`. -/
 @[simp] theorem invSixJMatrix_apply (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p k : ℕ)
     (u : LeftSixJChannel m n p k) (v : RightSixJChannel m n p k) :
     invSixJMatrix hq ε δ ζ m n p k u v = invSixJ hq ε δ ζ m n p k v.val u.val := (rfl)
 
 /-! ### Orthogonality and matrix invertibility -/
 
-/-- Orthogonality of `invSixJ` and `sixJ` summed over `v ∈ Finset.range (n + p + 1)`. -/
+/-- Orthogonality of {name}`invSixJ` and {name}`sixJ` summed over
+{forward_lean}`v ∈ Finset.range (n + p + 1)`. -/
 theorem sum_invSixJ_mul_sixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n p k u₁ u₂ : ℕ}
     (hu₁ : SU2.IsTriad m n u₁ ∧ SU2.IsTriad u₁ p k)
     (hu₂ : SU2.IsTriad m n u₂ ∧ SU2.IsTriad u₂ p k) :
@@ -247,7 +280,8 @@ theorem sum_invSixJ_mul_sixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤ�
       by rintro rfl; exact ⟨rfl, rfl⟩⟩
   simp only [hiff]
 
-/-- Orthogonality of `sixJ` and `invSixJ` summed over `u ∈ Finset.range (m + n + 1)`. -/
+/-- Orthogonality of {name}`sixJ` and {name}`invSixJ` summed over
+{forward_lean}`u ∈ Finset.range (m + n + 1)`. -/
 theorem sum_sixJ_mul_invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n p k v₁ v₂ : ℕ}
     (hv₁ : SU2.IsTriad n p v₁ ∧ SU2.IsTriad m v₁ k)
     (hv₂ : SU2.IsTriad n p v₂ ∧ SU2.IsTriad m v₂ k) :
@@ -286,7 +320,7 @@ theorem sum_sixJ_mul_invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤ�
       by rintro rfl; exact ⟨rfl, rfl⟩⟩
   simp only [hiff]
 
-/-- `invSixJMatrix` is a left inverse to `sixJMatrix`. -/
+/-- {name}`invSixJMatrix` is a left inverse to {name}`sixJMatrix`. -/
 @[simp] theorem invSixJMatrix_mul_sixJMatrix (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (m n p k : ℕ) : invSixJMatrix hq ε δ ζ m n p k * sixJMatrix hq ε δ ζ m n p k = 1 := by
   ext u₁ u₂; simp only [Matrix.mul_apply, Matrix.one_apply, invSixJMatrix_apply, sixJMatrix_apply]
@@ -296,7 +330,7 @@ theorem sum_sixJ_mul_invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤ�
     (fun _ _ hv => by rw [sixJ_eq_zero_of_not hq ε δ ζ (fun h => hv h.2), mul_zero]),
     sum_invSixJ_mul_sixJ hq ε δ ζ u₁.property u₂.property]; simp [Subtype.ext_iff]
 
-/-- `invSixJMatrix` is a right inverse to `sixJMatrix`. -/
+/-- {name}`invSixJMatrix` is a right inverse to {name}`sixJMatrix`. -/
 @[simp] theorem sixJMatrix_mul_invSixJMatrix (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (m n p k : ℕ) : sixJMatrix hq ε δ ζ m n p k * invSixJMatrix hq ε δ ζ m n p k = 1 := by
   ext v₁ v₂; simp only [Matrix.mul_apply, Matrix.one_apply, sixJMatrix_apply, invSixJMatrix_apply]
@@ -307,7 +341,7 @@ theorem sum_sixJ_mul_invSixJ (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤ�
     sum_sixJ_mul_invSixJ hq ε δ ζ v₁.property v₂.property]; simp [Subtype.ext_iff]
 
 /-- Left and right triple-product decompositions have the same multiplicity at every total
-highest weight `k`. -/
+highest weight {name}`k`. -/
 theorem card_leftSixJChannel_eq_card_rightSixJChannel (m n p k : ℕ) :
     Fintype.card (LeftSixJChannel m n p k) = Fintype.card (RightSixJChannel m n p k) := by
   -- Specialize `sixJMatrix` and `invSixJMatrix` to `q = 2` with trivial signs: their two-sided
@@ -325,7 +359,8 @@ theorem card_leftSixJChannel_eq_card_rightSixJChannel (m n p k : ℕ) :
 
 /-! ### Explicit boundary evaluations -/
 
-/-- On the leading stretched channel `k = m + n + p` (`u = m + n`, `v = n + p`), `sixJ` is `1`. -/
+/-- On the leading stretched channel $`k = m + n + p` ($`u = m + n`, $`v = n + p`), {name}`sixJ` is
+$`1`. -/
 @[simp] theorem sixJ_add_add (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (m n p : ℕ) :
     sixJ hq ε δ ζ m n p (m + n + p) (m + n) (n + p) = 1 := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -339,8 +374,8 @@ theorem card_leftSixJChannel_eq_card_rightSixJChannel (m n p k : ℕ) :
   rw [recouplingHom_def, LinearMap.comp_apply, LinearMap.comp_apply, LinearEquiv.coe_toLinearMap,
     h0, clebschGordanRightProjection_inclusion_self, one_smul]
 
-/-- When the first factor is `L_0^ε`, `sixJ` on any admissible channel `k` of `L_n^δ ⊗ L_p^ζ`
-equals `1`. -/
+/-- When the first factor is $`L_0^{\varepsilon}`, {name}`sixJ` on any admissible channel {name}`k`
+of $`L_n^{\delta} \otimes L_p^{\zeta}` equals $`1`. -/
 @[simp] theorem sixJ_zero_left (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {n p k : ℕ}
     (hk : SU2.IsTriad n p k) : sixJ hq ε δ ζ 0 n p k n k = 1 := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -365,8 +400,9 @@ equals `1`. -/
     ← clebschGordanRightInclusion_zero_vec_zero (m := 0) (ε := ε) (δ := δ) (ζ := ζ) hq hk.index,
     clebschGordanRightProjection_inclusion_self, one_smul]
 
-/-- When the third factor is `L_0^ζ`, `sixJ` on an admissible channel `k` of `L_m^ε ⊗ L_n^δ`
-equals `ζ^((m + n - k) / 2)`, reflecting the `K⁻¹` factor in `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`. -/
+/-- When the third factor is $`L_0^{\zeta}`, {name}`sixJ` on an admissible channel {name}`k` of
+$`L_m^{\varepsilon} \otimes L_n^{\delta}` equals $`\zeta^{(m + n - k) / 2}`, reflecting the
+$`K^{-1}` factor in $`\Delta F = F \otimes K^{-1} + 1 \otimes F`. -/
 @[simp] theorem sixJ_zero_right (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) {m n k : ℕ}
     (hk : SU2.IsTriad m n k) :
     sixJ hq ε δ ζ m n 0 k k n = (ζ : ℂ) ^ ((m + n - k) / 2) := by
@@ -402,7 +438,7 @@ equals `ζ^((m + n - k) / 2)`, reflecting the `K⁻¹` factor in `ΔF = F ⊗ K�
       clebschGordanCoeff q m n δ hk.index a * hζsq
   rw [← hright, LinearMap.map_smul_of_tower, clebschGordanRightProjection_inclusion_self]
 
-/-! ### Fundamental `2 × 2` spin-`1/2` evaluation -/
+/-! ### Fundamental $`2 \times 2` spin-$`1/2` evaluation -/
 
 private def tripleRightCoord [Fact (q ≠ 0)] (ε δ ζ : ℤˣ) (i j k : Fin 2) :
     Tensor ℂ (UqSl2 q) (LadderModule q 1 ε)
@@ -546,8 +582,8 @@ private theorem spinHalf_two_eq [Fact (q ≠ 0)]
   simpa only [add_tmul, ← smul_tmul', map_add, LinearMapClass.map_smul_of_tower (S := UqSl2 q),
     assoc_tmul] using hexp
 
-/-- Entry `(u = 0, v = 2)` of the `2 × 2` spin-`1/2` `sixJ` matrix on `L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at
-total highest weight `1`. -/
+/-- Entry $`(u = 0, v = 2)` of the $`2 \times 2` spin-$`1/2` {name}`sixJ` matrix on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem sixJ_one_one_one_zero_two (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     sixJ hq ε δ ζ 1 1 1 1 0 2 = (ζ : ℂ) * (quantumInteger q 2)⁻¹ := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -562,8 +598,8 @@ total highest weight `1`. -/
     (mul_ne_zero (Int.cast_ne_zero.mpr δ.ne_zero) (Int.cast_ne_zero.mpr ζ.ne_zero)) hq.ne_zero)
   linear_combination -hc - (δ : ℂ) * q * hζ2
 
-/-- Entry `(u = 0, v = 0)` of the `2 × 2` spin-`1/2` `sixJ` matrix on `L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at
-total highest weight `1`. -/
+/-- Entry $`(u = 0, v = 0)` of the $`2 \times 2` spin-$`1/2` {name}`sixJ` matrix on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem sixJ_one_one_one_zero_zero (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     sixJ hq ε δ ζ 1 1 1 1 0 0 = -(ζ : ℂ) * (quantumInteger q 2)⁻¹ := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -573,8 +609,8 @@ total highest weight `1`. -/
     sixJ_one_one_one_zero_two hq ε δ ζ, smul_eq_mul] at hc
   norm_num at hc; linear_combination -hc
 
-/-- Entry `(u = 2, v = 2)` of the `2 × 2` spin-`1/2` `sixJ` matrix on `L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at
-total highest weight `1`. -/
+/-- Entry $`(u = 2, v = 2)` of the $`2 \times 2` spin-$`1/2` {name}`sixJ` matrix on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem sixJ_one_one_one_two_two (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     sixJ hq ε δ ζ 1 1 1 1 2 2 = (quantumInteger q 2 ^ 2)⁻¹ := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -589,8 +625,8 @@ total highest weight `1`. -/
     (mul_ne_zero hq0 hq2))
   field_simp [hq0, hq2] at hc ⊢; linear_combination hc
 
-/-- Entry `(u = 2, v = 0)` of the `2 × 2` spin-`1/2` `sixJ` matrix on `L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at
-total highest weight `1`. -/
+/-- Entry $`(u = 2, v = 0)` of the $`2 \times 2` spin-$`1/2` {name}`sixJ` matrix on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem sixJ_one_one_one_two_zero (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     sixJ hq ε δ ζ 1 1 1 1 2 0 = 1 - (quantumInteger q 2 ^ 2)⁻¹ := by
   let : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
@@ -615,8 +651,8 @@ private theorem sixJ_mul_invSixJ_spinHalf (hq : IsGenericQuantumParameter q) (ε
     zero_mul, add_zero] at horth
   exact horth
 
-/-- Entry `(v = 0, u = 2)` of the inverse `2 × 2` spin-`1/2` matrix `invSixJ` on
-`L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at total highest weight `1`. -/
+/-- Entry $`(v = 0, u = 2)` of the inverse $`2 \times 2` spin-$`1/2` matrix {name}`invSixJ` on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem invSixJ_one_one_one_zero_two (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     invSixJ hq ε δ ζ 1 1 1 1 0 2 = 1 := by
   have h₀ := sixJ_mul_invSixJ_spinHalf hq ε δ ζ (.inl rfl) (.inl rfl)
@@ -625,8 +661,8 @@ private theorem sixJ_mul_invSixJ_spinHalf (hq : IsGenericQuantumParameter q) (ε
     sixJ_one_one_one_two_two] at h₀ h₂
   norm_num at h₀ h₂; linear_combination h₀ + h₂
 
-/-- Entry `(v = 2, u = 2)` of the inverse `2 × 2` spin-`1/2` matrix `invSixJ` on
-`L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at total highest weight `1`. -/
+/-- Entry $`(v = 2, u = 2)` of the inverse $`2 \times 2` spin-$`1/2` matrix {name}`invSixJ` on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem invSixJ_one_one_one_two_two (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     invSixJ hq ε δ ζ 1 1 1 1 2 2 = 1 := by
   have h₀ := sixJ_mul_invSixJ_spinHalf hq ε δ ζ (.inl rfl) (.inr rfl)
@@ -635,8 +671,8 @@ private theorem sixJ_mul_invSixJ_spinHalf (hq : IsGenericQuantumParameter q) (ε
     sixJ_one_one_one_two_two] at h₀ h₂
   norm_num at h₀ h₂; linear_combination h₀ + h₂
 
-/-- Entry `(v = 0, u = 0)` of the inverse `2 × 2` spin-`1/2` matrix `invSixJ` on
-`L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at total highest weight `1`. -/
+/-- Entry $`(v = 0, u = 0)` of the inverse $`2 \times 2` spin-$`1/2` matrix {name}`invSixJ` on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem invSixJ_one_one_one_zero_zero (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     invSixJ hq ε δ ζ 1 1 1 1 0 0 = -(ζ : ℂ) * (quantumInteger q 2)⁻¹ := by
   have h₂ := sixJ_mul_invSixJ_spinHalf hq ε δ ζ (.inr rfl) (.inl rfl)
@@ -648,8 +684,8 @@ private theorem sixJ_mul_invSixJ_spinHalf (hq : IsGenericQuantumParameter q) (ε
   field_simp [hq2] at h₂ ⊢
   linear_combination (ζ : ℂ) * h₂ - quantumInteger q 2 * invSixJ hq ε δ ζ 1 1 1 1 0 0 * hζ2
 
-/-- Entry `(v = 2, u = 0)` of the inverse `2 × 2` spin-`1/2` matrix `invSixJ` on
-`L_1^ε ⊗ L_1^δ ⊗ L_1^ζ` at total highest weight `1`. -/
+/-- Entry $`(v = 2, u = 0)` of the inverse $`2 \times 2` spin-$`1/2` matrix {name}`invSixJ` on
+$`L_1^{\varepsilon} \otimes L_1^{\delta} \otimes L_1^{\zeta}` at total highest weight $`1`. -/
 @[simp] theorem invSixJ_one_one_one_two_zero (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) :
     invSixJ hq ε δ ζ 1 1 1 1 2 0 = (ζ : ℂ) * (quantumInteger q 2 - (quantumInteger q 2)⁻¹) := by
   have h₂ := sixJ_mul_invSixJ_spinHalf hq ε δ ζ (.inr rfl) (.inr rfl)
@@ -663,17 +699,17 @@ private theorem sixJ_mul_invSixJ_spinHalf (hq : IsGenericQuantumParameter q) (ε
 
 end SixJ
 
-/-! ### Coupled normalized `F`-ladder bases and associator matrices -/
+/-! ### Coupled normalized $`F`-ladder bases and associator matrices -/
 
-/-- Index type `(i, j, l)` for the coupled normalized `F`-ladder basis of
-`(L_m^ε ⊗ L_n^δ) ⊗ L_p^ζ`. -/
+/-- Index type $`(i, j, l)` for the coupled normalized $`F`-ladder basis of
+$`(L_m^{\varepsilon} \otimes L_n^{\delta}) \otimes L_p^{\zeta}`. -/
 abbrev ClebschGordanLeftBasisIndex (m n p : ℕ) : Type :=
   Σ i : Fin (min m n + 1),
     Σ j : Fin (min (m + n - 2 * (i : ℕ)) p + 1),
       Fin (m + n - 2 * (i : ℕ) + p - 2 * (j : ℕ) + 1)
 
-/-- Index type `(r, s, l)` for the coupled normalized `F`-ladder basis of
-`L_m^ε ⊗ (L_n^δ ⊗ L_p^ζ)`. -/
+/-- Index type $`(r, s, l)` for the coupled normalized $`F`-ladder basis of
+$`L_m^{\varepsilon} \otimes (L_n^{\delta} \otimes L_p^{\zeta})`. -/
 abbrev ClebschGordanRightBasisIndex (m n p : ℕ) : Type :=
   Σ r : Fin (min n p + 1),
     Σ s : Fin (min m (n + p - 2 * (r : ℕ)) + 1),
@@ -683,8 +719,9 @@ section CoupledBasis
 
 variable {q : ℂ} [Fact (q ≠ 0)]
 
-/-- Coupled normalized `F`-ladder basis of `(L_m^ε ⊗ L_n^δ) ⊗ L_p^ζ`, transporting the channelwise
-ladder bases across `clebschGordanLeftEquiv`. -/
+/-- Coupled normalized $`F`-ladder basis of
+$`(L_m^{\varepsilon} \otimes L_n^{\delta}) \otimes L_p^{\zeta}`, transporting the channelwise ladder
+bases across {name}`clebschGordanLeftEquiv`. -/
 def clebschGordanLeftBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε δ ζ : ℤˣ) :
     Module.Basis (ClebschGordanLeftBasisIndex m n p) ℂ
       (Tensor ℂ (UqSl2 q) (Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ))
@@ -694,8 +731,9 @@ def clebschGordanLeftBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε 
       basis q (m + n - 2 * (i : ℕ) + p - 2 * (j : ℕ)) ((ε * δ) * ζ)).map
     ((clebschGordanLeftEquiv hq).restrictScalars ℂ)
 
-/-- Coupled normalized `F`-ladder basis of `L_m^ε ⊗ (L_n^δ ⊗ L_p^ζ)`, transporting the channelwise
-ladder bases across `clebschGordanRightEquiv`. -/
+/-- Coupled normalized $`F`-ladder basis of
+$`L_m^{\varepsilon} \otimes (L_n^{\delta} \otimes L_p^{\zeta})`, transporting the channelwise ladder
+bases across {name}`clebschGordanRightEquiv`. -/
 def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε δ ζ : ℤˣ) :
     Module.Basis (ClebschGordanRightBasisIndex m n p) ℂ
       (Tensor ℂ (UqSl2 q) (LadderModule q m ε)
@@ -705,7 +743,7 @@ def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε
       basis q (m + (n + p - 2 * (r : ℕ)) - 2 * (s : ℕ)) (ε * (δ * ζ))).map
     ((clebschGordanRightEquiv hq).restrictScalars ℂ)
 
-/-- Explicit formula for the `(i, j, l)` element of `clebschGordanLeftBasis`. -/
+/-- Explicit formula for the $`(i, j, l)` element of {name}`clebschGordanLeftBasis`. -/
 @[simp] theorem clebschGordanLeftBasis_apply (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))
@@ -714,7 +752,7 @@ def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε
       clebschGordanLeftInclusion hq i j (vec q _ ((ε * δ) * ζ) l) := by
   simp [clebschGordanLeftBasis, Pi.basis_apply, vec_coe, clebschGordanLeftInclusion_eq_single]
 
-/-- Explicit formula for the `(r, s, l)` element of `clebschGordanRightBasis`. -/
+/-- Explicit formula for the $`(r, s, l)` element of {name}`clebschGordanRightBasis`. -/
 @[simp] theorem clebschGordanRightBasis_apply (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
@@ -723,8 +761,8 @@ def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε
       clebschGordanRightInclusion hq r s (vec q _ (ε * (δ * ζ)) l) := by
   simp [clebschGordanRightBasis, Pi.basis_apply, vec_coe, clebschGordanRightInclusion_eq_single]
 
-/-- Coordinate `(i, j, l)` in `clebschGordanLeftBasis` is the `l`-th ladder coordinate of the
-`(i, j)` left-channel projection. -/
+/-- Coordinate $`(i, j, l)` in {name}`clebschGordanLeftBasis` is the {lean}`l`-th ladder coordinate
+of the $`(i, j)` left-channel projection. -/
 @[simp] theorem clebschGordanLeftBasis_repr_apply (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (x : Tensor ℂ (UqSl2 q) (Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ))
@@ -735,8 +773,8 @@ def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε
       (basis q _ ((ε * δ) * ζ)).repr (clebschGordanLeftProjection hq i j x) l := by
   simp [clebschGordanLeftBasis, Pi.basis_repr, clebschGordanLeftProjection_eq_symm]
 
-/-- Coordinate `(r, s, l)` in `clebschGordanRightBasis` is the `l`-th ladder coordinate of the
-`(r, s)` right-channel projection. -/
+/-- Coordinate $`(r, s, l)` in {name}`clebschGordanRightBasis` is the {lean}`l`-th ladder coordinate
+of the $`(r, s)` right-channel projection. -/
 @[simp] theorem clebschGordanRightBasis_repr_apply (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (x : Tensor ℂ (UqSl2 q) (LadderModule q m ε)
@@ -747,9 +785,9 @@ def clebschGordanRightBasis (hq : IsGenericQuantumParameter q) (m n p : ℕ) (ε
       (basis q _ (ε * (δ * ζ))).repr (clebschGordanRightProjection hq r s x) l := by
   simp [clebschGordanRightBasis, Pi.basis_repr, clebschGordanRightProjection_eq_symm]
 
-/-- Matrix of the coproduct tensor associator `BialgebraModule.assoc` in the coupled normalized
-`F`-ladder bases: entries are block-diagonal in total highest weight and `F`-ladder index, with
-diagonal entries given by `sixJ`. -/
+/-- Matrix of the coproduct tensor associator {name}`BialgebraModule.assoc` in the coupled
+normalized $`F`-ladder bases: entries are block-diagonal in total highest weight and $`F`-ladder
+index, with diagonal entries given by {name}`sixJ`. -/
 theorem toMatrix_assoc_clebschGordanBasis (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
@@ -775,9 +813,9 @@ theorem toMatrix_assoc_clebschGordanBasis (hq : IsGenericQuantumParameter q)
     smul_apply, basis_repr_vec, smul_eq_mul, recouplingCoeff_eq_ite]
   norm_cast; split_ifs <;> simp_all
 
-/-- Matrix of `(BialgebraModule.assoc).symm` in the coupled normalized `F`-ladder bases: entries
-are block-diagonal in total highest weight and `F`-ladder index, with diagonal entries given by
-`invSixJ`. -/
+/-- Matrix of the inverse ({name}`LinearEquiv.symm`) of {name}`BialgebraModule.assoc` in the
+coupled normalized $`F`-ladder bases: entries are block-diagonal in total highest weight and
+$`F`-ladder index, with diagonal entries given by {name}`invSixJ`. -/
 theorem toMatrix_assoc_symm_clebschGordanBasis (hq : IsGenericQuantumParameter q)
     {m n p : ℕ} (ε δ ζ : ℤˣ)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))

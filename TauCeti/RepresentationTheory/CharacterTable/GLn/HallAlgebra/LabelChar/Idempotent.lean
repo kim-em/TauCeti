@@ -12,73 +12,99 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelC
 
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Degree.Bounds
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central idempotents of Green's label characters
 
-For a finite field `k`, a field extension `K / k`, a multiplicative character `T : MulChar K ℂ`,
-and a finite index type `n` of cardinality `r`, this file attaches to each polynomial `c ∈ k[X]`
-the central group-algebra element `labelIdempotent T n c ∈ ℂ[GL n k]`: when `c` is a label
-(`TauCeti.SecondMoment.IsLabel c`: monic, squarefree, with `c(0) ≠ 0`) of degree `r`, it is
-`classFunctionIdempotent ((labelChar T c).toClassFunction n)`; otherwise it is `0`.
+For a finite field $`k`, a field extension $`K / k`, a multiplicative character
+$`T \colon \operatorname{MulChar}(K, \mathbb{C})`, and a finite index type $`n` of cardinality $`r`,
+this file attaches to each polynomial $`c \in k[X]` the central group-algebra element
+$`\operatorname{labelIdempotent}(T, n, c) \in \mathbb{C}[\operatorname{GL} n k]`: when $`c` is a
+label ({name}`TauCeti.SecondMoment.IsLabel` of $`c`: monic, squarefree, with $`c(0) \ne 0`) of
+degree $`r`, it is
+$`\operatorname{classFunctionIdempotent}(\operatorname{toClassFunction}(\operatorname{labelChar}(T, c), n))`;
+otherwise it is $`0`.
 
-When `K` is algebraically closed and `T` is injective on `{x : K | x ^ (|k| ^ d - 1) = 1}` for
-the degrees `d` of the irreducible factors involved, each `Ξ_c|_{GL n k}` is an irreducible
-character, so the elements `labelIdempotent T n c` are orthogonal central idempotents
-(`orthogonalIdempotents_labelIdempotent`) and nonzero on labels (`labelIdempotent_ne_zero`).
+When $`K` is algebraically closed and $`T` is injective on $`\{x \in K \mid x^{|k|^d - 1} = 1\}` for
+the degrees $`d` of the irreducible factors involved, each $`\Xi_c|_{\operatorname{GL} n k}` is an
+irreducible character, so the elements $`\operatorname{labelIdempotent}(T, n, c)` are orthogonal
+central idempotents
+({forward (full := TauCeti.HallAlgebra.orthogonalIdempotents_labelIdempotent)}`orthogonalIdempotents_labelIdempotent`)
+and nonzero on labels
+({forward (full := TauCeti.HallAlgebra.labelIdempotent_ne_zero)}`labelIdempotent_ne_zero`).
 
-For a finite family of finite fields `(k_w)_{w ∈ ι}`, the tensor products
-`tupleIdempotent T n c = ⊗_w e_{c_w}` in `ℂ[∏_w GL n (k_w)]` are central elements
-(`tupleIdempotent_mem_center`) that likewise form orthogonal idempotents under the same
-injectivity hypotheses (`orthogonalIdempotents_tupleIdempotent`); finite sums of them are then
-central idempotents via `Subalgebra.sum_mem` and `OrthogonalIdempotents.isIdempotentElem_sum`.
+For a finite family of finite fields $`(k_w)_{w \in \iota}`, the tensor products
+$`\operatorname{tupleIdempotent}(T, n, c) = \bigotimes_w e_{c_w}` in
+$`\mathbb{C}[\prod_w \operatorname{GL} n (k_w)]` are central elements
+({forward (full := TauCeti.HallAlgebra.tupleIdempotent_mem_center)}`tupleIdempotent_mem_center`)
+that likewise form orthogonal idempotents under the same injectivity hypotheses
+({forward (full := TauCeti.HallAlgebra.orthogonalIdempotents_tupleIdempotent)}`orthogonalIdempotents_tupleIdempotent`);
+finite sums of them are then central idempotents via {name}`Subalgebra.sum_mem` and
+{name}`OrthogonalIdempotents.isIdempotentElem_sum`.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.labelIdempotent`: the central element `e_c ∈ ℂ[GL n k]` attached to
-  `c ∈ k[X]` (idempotent when `K` is algebraically closed and `T` is injective on the relevant
-  roots of unity).
-* `TauCeti.HallAlgebra.tupleIdempotent`: the tensor-product central element `⊗_w e_{c_w}` in
-  `ℂ[∏_w GL n (k_w)]`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent`: the central element
+  $`e_c \in \mathbb{C}[\operatorname{GL} n k]` attached to $`c \in k[X]` (idempotent when $`K` is
+  algebraically closed and $`T` is injective on the relevant roots of unity).
+* {forward}`TauCeti.HallAlgebra.tupleIdempotent`: the tensor-product central element
+  $`\bigotimes_w e_{c_w}` in $`\mathbb{C}[\prod_w \operatorname{GL} n (k_w)]`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.labelIdempotent_eq_classFunctionIdempotent_ite`: expresses
-  `labelIdempotent T n c` as `classFunctionIdempotent` of
-  `if SecondMoment.IsLabel c ∧ c.natDegree = |n| then Ξ_c else 0`.
-* `TauCeti.HallAlgebra.labelIdempotent_of_isLabel`,
-  `TauCeti.HallAlgebra.labelIdempotent_eq_zero_of_not_isLabel`,
-  `TauCeti.HallAlgebra.labelIdempotent_eq_zero_of_natDegree_ne`: evaluation on labels of degree
-  `|n|`, and vanishing when `c` is not a label or has degree different from `|n|`.
-* `TauCeti.HallAlgebra.labelIdempotent_mem_center`: `labelIdempotent T n c` lies in the center of
-  `ℂ[GL n k]`.
-* `TauCeti.HallAlgebra.labelIdempotent_coeff_of_isLabel`: for a label `c` of degree `|n|` over an
-  algebraically closed `K / k`, the coefficient of `g` is `Ξ_c(1) / |GL n k| * conj (Ξ_c(g))`.
-* `TauCeti.HallAlgebra.labelIdempotent_coeff_one_im`: for `c` splitting over `K`, the identity
-  coefficient of `labelIdempotent T n c` is real.
-* `TauCeti.HallAlgebra.one_sub_div_div_pow_le_labelIdempotent_coeff_one_re`: for a label `c` of
-  degree `r = |n|` splitting over `K`, `(1 - r / q) / q ^ r ≤ ((labelIdempotent T n c).coeff 1).re`.
-* `TauCeti.HallAlgebra.orthogonalIdempotents_labelIdempotent`: when `K` is algebraically closed
-  and `T` is injective on the `(|k| ^ d - 1)`-th roots of unity for `d ≤ |n|`,
-  `c ↦ labelIdempotent T n c` forms orthogonal idempotents in `ℂ[GL n k]`.
-* `TauCeti.HallAlgebra.labelIdempotent_ne_zero`: `labelIdempotent T n c ≠ 0` for every label `c`
-  of degree `|n|` under the same injectivity hypothesis on factors of `c`.
-* `TauCeti.HallAlgebra.tupleIdempotent_def`, `TauCeti.HallAlgebra.coeff_tupleIdempotent`,
-  `TauCeti.HallAlgebra.tupleIdempotent_mem_center`,
-  `TauCeti.HallAlgebra.orthogonalIdempotents_tupleIdempotent`: unfolding, coefficient formula,
-  centrality, and orthogonality for tuple idempotents.
-* `TauCeti.HallAlgebra.re_coeff_one_tupleIdempotent`: for tuples splitting over the `K w`, the real
-  part of the identity coefficient of `tupleIdempotent T n c` is the product of the local ones.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_eq_classFunctionIdempotent_ite`: expresses
+  $`\operatorname{labelIdempotent}(T, n, c)` as
+  {name (full := TauCeti.Representation.classFunctionIdempotent)}`classFunctionIdempotent` of
+  $`\text{if } \operatorname{IsLabel}(c) \wedge \operatorname{natDegree}(c) = |n| \text{ then } \Xi_c \text{ else } 0`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_of_isLabel`,
+  {forward}`TauCeti.HallAlgebra.labelIdempotent_eq_zero_of_not_isLabel`,
+  {forward}`TauCeti.HallAlgebra.labelIdempotent_eq_zero_of_natDegree_ne`: evaluation on labels of
+  degree $`|n|`, and vanishing when $`c` is not a label or has degree different from $`|n|`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_mem_center`:
+  $`\operatorname{labelIdempotent}(T, n, c)` lies in the center of
+  $`\mathbb{C}[\operatorname{GL} n k]`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_coeff_of_isLabel`: for a label $`c` of degree $`|n|`
+  over an algebraically closed $`K / k`, the coefficient of $`g` is
+  $`\Xi_c(1) / |\operatorname{GL} n k| \cdot \overline{\Xi_c(g)}`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_coeff_one_im`: for $`c` splitting over $`K`, the
+  identity coefficient of $`\operatorname{labelIdempotent}(T, n, c)` is real.
+* {forward}`TauCeti.HallAlgebra.one_sub_div_div_pow_le_labelIdempotent_coeff_one_re`: for a label
+  $`c` of degree $`r = |n|` splitting over $`K`,
+  $`(1 - r / q) / q^r \le \operatorname{Re}(\operatorname{coeff}(\operatorname{labelIdempotent}(T, n, c), 1))`.
+* {forward}`TauCeti.HallAlgebra.orthogonalIdempotents_labelIdempotent`: when $`K` is algebraically
+  closed and $`T` is injective on the $`(|k|^d - 1)`-th roots of unity for $`d \le |n|`,
+  $`c \mapsto \operatorname{labelIdempotent}(T, n, c)` forms orthogonal idempotents in
+  $`\mathbb{C}[\operatorname{GL} n k]`.
+* {forward}`TauCeti.HallAlgebra.labelIdempotent_ne_zero`:
+  $`\operatorname{labelIdempotent}(T, n, c) \ne 0` for every label $`c` of degree $`|n|` under the
+  same injectivity hypothesis on factors of $`c`.
+* {forward}`TauCeti.HallAlgebra.tupleIdempotent_def`,
+  {forward}`TauCeti.HallAlgebra.coeff_tupleIdempotent`,
+  {forward}`TauCeti.HallAlgebra.tupleIdempotent_mem_center`,
+  {forward}`TauCeti.HallAlgebra.orthogonalIdempotents_tupleIdempotent`: unfolding, coefficient
+  formula, centrality, and orthogonality for tuple idempotents.
+* {forward}`TauCeti.HallAlgebra.re_coeff_one_tupleIdempotent`: for tuples splitting over the
+  $`K(w)`, the real part of the identity coefficient of $`\operatorname{tupleIdempotent}(T, n, c)`
+  is the product of the local ones.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Adapted from `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.labelIdem`) and
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.labelIdem_orthogonal`, `New.tupleIdem`,
-  `New.isCentralProj_tupleIdem`, `New.tupleIdem_orthogonal`) in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from [src/Lib/LocalGL/Green/TauFunctions.lean][TauFunctions] (the source's definition of
+  the label idempotent) and [src/Lib/LocalGL/Green/LabelCharacters.lean][LabelCharacters] (the
+  source's orthogonality lemma for label idempotents, the source's definition of tuple idempotents,
+  the source's centrality lemma for tuple idempotents, the source's orthogonality lemma for tuple
+  idempotents) in grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[TauFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/TauFunctions.lean
+[LabelCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/LabelCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -92,10 +118,11 @@ section LabelIdempotent
 
 variable {k K : Type*} [Field k] [Finite k] [Field K] [Algebra k K]
 
-/-- The central element `e_c ∈ ℂ[GL n k]` attached to `c ∈ k[X]`: when `IsLabel c` and
-`c.natDegree = Fintype.card n`, it is `classFunctionIdempotent ((labelChar T c).toClassFunction n)`;
-otherwise it is `0`. It is idempotent when `K` is algebraically closed and `T` is injective on the
-relevant roots of unity (see `orthogonalIdempotents_labelIdempotent`). -/
+/-- The central element $`e_c \in \mathbb{C}[\operatorname{GL} n k]` attached to $`c \in k[X]`: when
+{lean}`IsLabel c` and {lean}`c.natDegree = Fintype.card n`, it is
+$`\operatorname{classFunctionIdempotent}(\operatorname{toClassFunction}(\operatorname{labelChar}(T, c), n))`;
+otherwise it is $`0`. It is idempotent when {lean}`K` is algebraically closed and {lean}`T` is
+injective on the relevant roots of unity (see {forward}`orthogonalIdempotents_labelIdempotent`). -/
 noncomputable def labelIdempotent (T : MulChar K ℂ) (n : Type*) [Fintype n] [DecidableEq n]
     (c : k[X]) : MonoidAlgebra ℂ (GL n k) :=
   open scoped Classical in
@@ -103,8 +130,8 @@ noncomputable def labelIdempotent (T : MulChar K ℂ) (n : Type*) [Fintype n] [D
   classFunctionIdempotent
     (if IsLabel c ∧ c.natDegree = Fintype.card n then (labelChar T c).toClassFunction n else 0)
 
-/-- `labelIdempotent T n c` is `classFunctionIdempotent` of `Ξ_c|_{GL n k}` on labels of degree
-`|n|` and `0` elsewhere. -/
+/-- {lean}`labelIdempotent T n c` is {name}`classFunctionIdempotent` of
+$`\Xi_c|_{\operatorname{GL} n k}` on labels of degree $`|n|` and $`0` elsewhere. -/
 theorem labelIdempotent_eq_classFunctionIdempotent_ite (T : MulChar K ℂ) {n : Type*}
     [Fintype n] [DecidableEq n] [Fintype (GL n k)] (c : k[X]) :
     labelIdempotent T n c =
@@ -118,15 +145,15 @@ theorem labelIdempotent_eq_classFunctionIdempotent_ite (T : MulChar K ℂ) {n : 
   congr 1
   exact Subsingleton.elim _ _
 
-/-- On a label `c` of degree `|n|`, `labelIdempotent T n c` is `classFunctionIdempotent` of
-`Ξ_c|_{GL n k}`. -/
+/-- On a label {lean}`c` of degree $`|n|`, {lean}`labelIdempotent T n c` is
+{name}`classFunctionIdempotent` of $`\Xi_c|_{\operatorname{GL} n k}`. -/
 theorem labelIdempotent_of_isLabel (T : MulChar K ℂ) {n : Type*} [Fintype n] [DecidableEq n]
     [Fintype (GL n k)] {c : k[X]} (hc : IsLabel c) (hn : c.natDegree = Fintype.card n) :
     labelIdempotent T n c = classFunctionIdempotent ((labelChar T c).toClassFunction n) := by
   classical
   rw [labelIdempotent_eq_classFunctionIdempotent_ite, ite_eq_left ⟨hc, hn⟩]
 
-/-- When `c` is not a label, `labelIdempotent T n c` vanishes. -/
+/-- When {lean}`c` is not a label, {lean}`labelIdempotent T n c` vanishes. -/
 theorem labelIdempotent_eq_zero_of_not_isLabel (T : MulChar K ℂ) {n : Type*} [Fintype n]
     [DecidableEq n] {c : k[X]} (hc : ¬IsLabel c) :
     labelIdempotent T n c = 0 := by
@@ -135,7 +162,7 @@ theorem labelIdempotent_eq_zero_of_not_isLabel (T : MulChar K ℂ) {n : Type*} [
   rw [labelIdempotent_eq_classFunctionIdempotent_ite, ite_eq_right (fun h ↦ hc h.left),
     classFunctionIdempotent_zero]
 
-/-- When `c.natDegree ≠ Fintype.card n`, `labelIdempotent T n c` vanishes. -/
+/-- When {lean}`c.natDegree ≠ Fintype.card n`, {lean}`labelIdempotent T n c` vanishes. -/
 theorem labelIdempotent_eq_zero_of_natDegree_ne (T : MulChar K ℂ) {n : Type*} [Fintype n]
     [DecidableEq n] {c : k[X]} (hn : c.natDegree ≠ Fintype.card n) :
     labelIdempotent T n c = 0 := by
@@ -144,7 +171,8 @@ theorem labelIdempotent_eq_zero_of_natDegree_ne (T : MulChar K ℂ) {n : Type*} 
   rw [labelIdempotent_eq_classFunctionIdempotent_ite, ite_eq_right (fun h ↦ hn h.right),
     classFunctionIdempotent_zero]
 
-/-- `labelIdempotent T n c` lies in the center of `ℂ[GL n k]` for every `c ∈ k[X]`. -/
+/-- {lean}`labelIdempotent T n c` lies in the center of $`\mathbb{C}[\operatorname{GL} n k]` for
+every $`c \in k[X]`. -/
 theorem labelIdempotent_mem_center (T : MulChar K ℂ) (n : Type*) [Fintype n] [DecidableEq n]
     (c : k[X]) :
     labelIdempotent T n c ∈ Subalgebra.center ℂ (MonoidAlgebra ℂ (GL n k)) := by
@@ -153,8 +181,9 @@ theorem labelIdempotent_mem_center (T : MulChar K ℂ) (n : Type*) [Fintype n] [
   rw [labelIdempotent_eq_classFunctionIdempotent_ite]
   exact classFunctionIdempotent_mem_center _
 
-/-- For a label `c` of degree `|n|` over an algebraically closed extension `K / k`, the
-coefficient of `g` in `labelIdempotent T n c` is `Ξ_c(1) / |GL n k| * conj (Ξ_c(g))`. -/
+/-- For a label {lean}`c` of degree $`|n|` over an algebraically closed extension $`K / k`, the
+coefficient of {lean}`g` in {lean}`labelIdempotent T n c` is
+$`\Xi_c(1) / |\operatorname{GL} n k| \cdot \overline{\Xi_c(g)}`. -/
 theorem labelIdempotent_coeff_of_isLabel [IsAlgClosed K] (T : MulChar K ℂ) {n : Type*} [Fintype n]
     [DecidableEq n] {c : k[X]} (hc : IsLabel c) (hn : c.natDegree = Fintype.card n) (g : GL n k) :
     (labelIdempotent T n c).coeff g =
@@ -166,8 +195,8 @@ theorem labelIdempotent_coeff_of_isLabel [IsAlgClosed K] (T : MulChar K ℂ) {n 
   exact classFunctionIdempotent_coeff_of_mem_virtualCharacters
     (toClassFunction_mem_virtualCharacters (T.labelChar_mem_virtualCharSubring c) n) g
 
-/-- For `c ∈ k[X]` splitting over `K`, the identity coefficient of `labelIdempotent T n c` is
-real. -/
+/-- For $`c \in k[X]` splitting over {lean}`K`, the identity coefficient of
+{lean}`labelIdempotent T n c` is real. -/
 theorem labelIdempotent_coeff_one_im (T : MulChar K ℂ) {n : Type*} [Fintype n] [DecidableEq n]
     {c : k[X]} (hsplits : (c.map (algebraMap k K)).Splits) :
     ((labelIdempotent T n c).coeff 1).im = 0 := by
@@ -181,9 +210,10 @@ theorem labelIdempotent_coeff_one_im (T : MulChar K ℂ) {n : Type*} [Fintype n]
     · simp [labelIdempotent_eq_zero_of_natDegree_ne T hn]
   · simp [labelIdempotent_eq_zero_of_not_isLabel T hc]
 
-/-- Lower bound for the real part of the identity coefficient of `labelIdempotent T n c`: for a
-label `c` of degree `r = |n|` splitting over `K`,
-`(1 - r / q) / q ^ r ≤ ((labelIdempotent T n c).coeff 1).re`. -/
+/-- Lower bound for the real part of the identity coefficient of {lean}`labelIdempotent T n c`: for
+a label {lean}`c` of degree $`r = |n|` splitting over {lean}`K`,
+$`(1 - r / q) / q^r \le \operatorname{Re}(\operatorname{coeff}(\operatorname{labelIdempotent}(T, n, c), 1))`.
+-/
 theorem one_sub_div_div_pow_le_labelIdempotent_coeff_one_re (T : MulChar K ℂ) {n : Type*}
     [Fintype n] [DecidableEq n] {c : k[X]} (hc : IsLabel c) (hn : c.natDegree = Fintype.card n)
     (hsplits : (c.map (algebraMap k K)).Splits) :
@@ -201,9 +231,10 @@ theorem one_sub_div_div_pow_le_labelIdempotent_coeff_one_re (T : MulChar K ℂ) 
   exact one_sub_div_div_pow_le_toClassFunction_labelChar_one_re_sq_div_natCard_GL T
     hc.monic.ne_zero hsplits hn.symm
 
-/-- When `K` is algebraically closed and `T` is injective on `{x : K | x ^ (|k| ^ deg P - 1) = 1}`
-for every irreducible `P ∈ k[X]` of degree at most `|n|`, the family `c ↦ labelIdempotent T n c`
-forms orthogonal idempotents in `ℂ[GL n k]`. -/
+/-- When {lean}`K` is algebraically closed and {lean}`T` is injective on
+$`\{x \in K \mid x^{|k|^{\deg P} - 1} = 1\}` for every irreducible $`P \in k[X]` of degree at most
+$`|n|`, the family $`c \mapsto \operatorname{labelIdempotent}(T, n, c)` forms orthogonal idempotents
+in $`\mathbb{C}[\operatorname{GL} n k]`. -/
 theorem orthogonalIdempotents_labelIdempotent [IsAlgClosed K] (T : MulChar K ℂ) {n : Type*}
     [Fintype n] [DecidableEq n]
     (hT : ∀ P : k[X], Irreducible P → P.natDegree ≤ Fintype.card n →
@@ -241,9 +272,9 @@ theorem orthogonalIdempotents_labelIdempotent [IsAlgClosed K] (T : MulChar K ℂ
       (fun P hP _ ↦ IsAlgClosed.exists_aeval_eq_zero K P hP.degree_pos.ne')
       hm₁ hsq₁ hc0₁ h1.right hm₂ hc0₂ (by simpa [h1, h2] using heq)
 
-/-- For every label `c` of degree `|n|`, `labelIdempotent T n c` is nonzero when `K` is
-algebraically closed and `T` is injective on `{x : K | x ^ (|k| ^ deg P - 1) = 1}` for every
-irreducible factor `P ∣ c`. -/
+/-- For every label {lean}`c` of degree $`|n|`, {lean}`labelIdempotent T n c` is nonzero when
+{lean}`K` is algebraically closed and {lean}`T` is injective on
+$`\{x \in K \mid x^{|k|^{\deg P} - 1} = 1\}` for every irreducible factor $`P \mid c`. -/
 theorem labelIdempotent_ne_zero [IsAlgClosed K] (T : MulChar K ℂ) {n : Type*} [Fintype n]
     [DecidableEq n] {c : k[X]} (hc : IsLabel c) (hn : c.natDegree = Fintype.card n)
     (hT : ∀ P : k[X], Irreducible P → P ∣ c →
@@ -264,22 +295,23 @@ variable {ι : Type*} [Fintype ι]
 variable {k K : ι → Type*} [∀ w, Field (k w)] [∀ w, Finite (k w)]
   [∀ w, Field (K w)] [∀ w, Algebra (k w) (K w)]
 
-/-- The tensor-product central element `⊗_w e_{c_w}` in `ℂ[∏_w GL n (k w)]` attached to a tuple
-of polynomials `c : ∀ w, (k w)[X]`. It is idempotent when each `K w` is algebraically closed and
-each `T w` is injective on the relevant roots of unity (see
-`orthogonalIdempotents_tupleIdempotent`). -/
+/-- The tensor-product central element $`\bigotimes_w e_{c_w}` in
+$`\mathbb{C}[\prod_w \operatorname{GL} n (k(w))]` attached to a tuple of polynomials
+{lean}`c : ∀ w, (k w)[X]`. It is idempotent when each $`K(w)` is algebraically closed and each
+$`T(w)` is injective on the relevant roots of unity (see
+{forward}`orthogonalIdempotents_tupleIdempotent`). -/
 noncomputable def tupleIdempotent (T : ∀ w, MulChar (K w) ℂ) (n : Type*) [Fintype n]
     [DecidableEq n] (c : ∀ w, (k w)[X]) : MonoidAlgebra ℂ (∀ w, GL n (k w)) :=
   MonoidAlgebra.piTensor fun w ↦ labelIdempotent (T w) n (c w)
 
-/-- Unfolding lemma for `tupleIdempotent`. -/
+/-- Unfolding lemma for {name}`tupleIdempotent`. -/
 theorem tupleIdempotent_def (T : ∀ w, MulChar (K w) ℂ) (n : Type*) [Fintype n] [DecidableEq n]
     (c : ∀ w, (k w)[X]) :
     tupleIdempotent T n c = MonoidAlgebra.piTensor fun w ↦ labelIdempotent (T w) n (c w) :=
   (rfl)
 
-/-- The coefficient of `g` in `tupleIdempotent T n c` is the product over `w` of the coefficients
-of `g w` in `labelIdempotent (T w) n (c w)`. -/
+/-- The coefficient of {lean}`g` in {lean}`tupleIdempotent T n c` is the product over $`w` of the
+coefficients of $`g(w)` in $`\operatorname{labelIdempotent}(T(w), n, c(w))`. -/
 @[simp]
 theorem coeff_tupleIdempotent (T : ∀ w, MulChar (K w) ℂ) (n : Type*) [Fintype n] [DecidableEq n]
     (c : ∀ w, (k w)[X]) (g : ∀ w, GL n (k w)) :
@@ -298,15 +330,17 @@ theorem re_coeff_one_tupleIdempotent (T : ∀ w, MulChar (K w) ℂ) {n : Type*} 
   rw [coeff_tupleIdempotent, ← Complex.ofReal_re (∏ w, _), Complex.ofReal_prod]
   simp only [Pi.one_apply, hreal]
 
-/-- `tupleIdempotent T n c` lies in the center of `ℂ[∏_w GL n (k w)]`. -/
+/-- {lean}`tupleIdempotent T n c` lies in the center of
+$`\mathbb{C}[\prod_w \operatorname{GL} n (k(w))]`. -/
 theorem tupleIdempotent_mem_center (T : ∀ w, MulChar (K w) ℂ) (n : Type*) [Fintype n]
     [DecidableEq n] (c : ∀ w, (k w)[X]) :
     tupleIdempotent T n c ∈ Subalgebra.center ℂ (MonoidAlgebra ℂ (∀ w, GL n (k w))) :=
   MonoidAlgebra.piTensor_mem_center fun w ↦ labelIdempotent_mem_center (T w) n (c w)
 
-/-- When each `K w` is algebraically closed and each `T w` is injective on the
-`(|k w| ^ deg P - 1)`-th roots of unity for irreducible `P` of degree at most `|n|`, the tuple
-idempotents `c ↦ tupleIdempotent T n c` form orthogonal idempotents in `ℂ[∏_w GL n (k w)]`. -/
+/-- When each $`K(w)` is algebraically closed and each $`T(w)` is injective on the
+$`(|k(w)|^{\deg P} - 1)`-th roots of unity for irreducible $`P` of degree at most $`|n|`, the tuple
+idempotents $`c \mapsto \operatorname{tupleIdempotent}(T, n, c)` form orthogonal idempotents in
+$`\mathbb{C}[\prod_w \operatorname{GL} n (k(w))]`. -/
 theorem orthogonalIdempotents_tupleIdempotent [∀ w, IsAlgClosed (K w)] (T : ∀ w, MulChar (K w) ℂ)
     {n : Type*} [Fintype n] [DecidableEq n]
     (hT : ∀ w (P : (k w)[X]), Irreducible P → P.natDegree ≤ Fintype.card n →

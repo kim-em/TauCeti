@@ -8,13 +8,16 @@ module
 public import Mathlib.LinearAlgebra.Dimension.Finrank
 public import Mathlib.RingTheory.Finiteness.Basic
 public import Mathlib.Algebra.Module.Submodule.Ker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one localization condition
 
-`TauCeti.IsRankOneLocalization` records that a given linear map is injective and has
-a finite source of `Module.finrank` one. We characterize it by `LinearMap.ker`
-and show that it is invariant under transport along two `LinearEquiv`s.
+{forward}`TauCeti.IsRankOneLocalization` records that a given linear map is injective and has
+a finite source of {name}`Module.finrank` one. We characterize it by {name}`LinearMap.ker`
+and show that it is invariant under transport along two {name}`LinearEquiv`s.
 -/
 
 public section
@@ -27,7 +30,7 @@ variable {R S S' P P' : Type*} [Semiring R]
   [AddCommMonoid S] [Module R S] [AddCommMonoid P] [Module R P]
 
 /-- A linear map satisfies the rank-one localization condition if its source is a finite
-module of `Module.finrank` one and the map is injective. For vector spaces, this is the
+module of {name}`Module.finrank` one and the map is injective. For vector spaces, this is the
 abstract condition in Skinner (2020), B(e), p. 331. -/
 structure IsRankOneLocalization (loc : S →ₗ[R] P) : Prop where
   /-- The source is a finite module. -/
@@ -38,7 +41,7 @@ structure IsRankOneLocalization (loc : S →ₗ[R] P) : Prop where
   injective : Function.Injective loc
 
 /-- The rank-one localization condition is unchanged when the map is transported along
-source and target linear equivalences `e` and `h`, as `h ∘ loc ∘ e.symm`. -/
+source and target linear equivalences {lean}`e` and {lean}`h`, as {lean}`h ∘ loc ∘ e.symm`. -/
 theorem isRankOneLocalization_congr (loc : S →ₗ[R] P)
     [AddCommMonoid S'] [Module R S'] [AddCommMonoid P'] [Module R P']
     (e : S ≃ₗ[R] S') (h : P ≃ₗ[R] P') :
@@ -55,7 +58,7 @@ theorem isRankOneLocalization_congr (loc : S →ₗ[R] P)
 end Semiring
 
 /-- When the source is an additive group, the rank-one localization condition is equivalent
-to finiteness of the source, `Module.finrank` one, and zero kernel. -/
+to finiteness of the source, {name}`Module.finrank` one, and zero kernel. -/
 theorem isRankOneLocalization_iff_ker_eq_bot {R S P : Type*} [Semiring R]
     [AddCommGroup S] [Module R S] [AddCommMonoid P] [Module R P] (loc : S →ₗ[R] P) :
     IsRankOneLocalization loc ↔ Module.Finite R S ∧ Module.finrank R S = 1 ∧ loc.ker = ⊥ := by

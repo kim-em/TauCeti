@@ -11,62 +11,74 @@ public import TauCeti.LinearAlgebra.RootSystem.Weyl.Vector
 import TauCeti.LinearAlgebra.RootSystem.Opposition.BasedAut
 import TauCeti.LinearAlgebra.RootSystem.Reduced
 import TauCeti.LinearAlgebra.RootSystem.Weyl.DominantIntegral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-`ℓ` alcove of a root system
+# The level-$`\mathcal{l}` alcove of a root system
 
-Let `b` be a base of a finite, reduced, irreducible, crystallographic root pairing `P`, with Weyl
-vector `ρ`, highest root `θ`, highest short root `θ_s` and lacing number `m`
-(`RootPairing.Base.highestShortRoot`, `RootPairing.Base.lacingNumber`). For a positive integer
-`ℓ`, the **level-`ℓ` alcove** is the set `C_ℓ` of dominant integral weights `λ` with
+Let $`b` be a base of a finite, reduced, irreducible, crystallographic root pairing $`P`, with Weyl
+vector $`\rho`, highest root $`\theta`, highest short root $`\theta_s` and lacing number $`m`
+({name}`RootPairing.Base.highestShortRoot`, {name}`RootPairing.Base.lacingNumber`). For a positive
+integer $`\mathcal{l}`, the *level-$`\mathcal{l}` alcove* is the set $`C_{\mathcal{l}}` of dominant
+integral weights $`\lambda` with
 
-* `m ⟨λ + ρ, θ^∨⟩ < ℓ`, when `m` divides `ℓ`;
-* `⟨λ + ρ, θ_s^∨⟩ < ℓ`, when `m` does not divide `ℓ`.
+* $`m \langle \lambda + \rho, \theta^\vee \rangle < \mathcal{l}`, when $`m` divides $`\mathcal{l}`;
+* $`\langle \lambda + \rho, \theta_s^\vee \rangle < \mathcal{l}`, when $`m` does not divide
+  $`\mathcal{l}`.
 
-When `q` is a root of unity in a field of characteristic zero and `ℓ` is the order of `q²`, the
-weights in `C_ℓ` are, provided `0 ∈ C_ℓ`, the highest weights of the simple objects of the
-semisimplified category of tilting modules over the quantum group `U_q(𝔤)` (Sawin, Theorem 2).
-The conditions above are the explicit form of the condition that `λ + ρ` lie in the open
-fundamental alcove of the affine Weyl group `W_ℓ`. That identification is proved in
-`TauCeti.QuantumGroups.RootOfUnity.LevelAlcove`, phrased with the fundamental alcove of the
-level-`ℓ` pairing `P_ℓ` of a symmetrizer `d`: when `m ∤ ℓ` and every `d_β` is prime to `ℓ`
-(`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`), and when
-every `d_β` divides `ℓ` and `d_θ = m`, so that `m ∣ ℓ`
-(`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`). The two cases
-reflect the structure of `W_ℓ`: its translation lattice is `ℓ` times the root lattice when `m ∤ ℓ`
-and `ℓ` times the coroot lattice, through the normalized invariant form, when `m ∣ ℓ` (Sawin,
-Lemma 1). For instance,
-for `𝔰𝔩₂` the alcove `C_ℓ` consists of the multiples `nϖ` of the fundamental weight with
-`0 ≤ n ≤ ℓ - 2`.
+When $`q` is a root of unity in a field of characteristic zero and $`\mathcal{l}` is the order of
+$`q^2`, the weights in $`C_{\mathcal{l}}` are, provided $`0 \in C_{\mathcal{l}}`, the highest
+weights of the simple objects of the semisimplified category of tilting modules over the quantum
+group $`U_q(\mathfrak{g})` (Sawin, Theorem 2). The conditions above are the explicit form of the
+condition that $`\lambda + \rho` lie in the open fundamental alcove of the affine Weyl group
+$`W_{\mathcal{l}}`. That identification is proved in
+{module -checked}`TauCeti.QuantumGroups.RootOfUnity.LevelAlcove`, phrased with the fundamental
+alcove of the level-$`\mathcal{l}` pairing $`P_{\mathcal{l}}` of a symmetrizer $`d`: when
+$`m \nmid \mathcal{l}` and every $`d_{\beta}` is prime to $`\mathcal{l}`
+({name (scope := "TauCeti.QuantumGroups.RootOfUnity.LevelAlcove")}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`),
+and when every $`d_{\beta}` divides $`\mathcal{l}` and $`d_{\theta} = m`, so that
+$`m \mid \mathcal{l}`
+({name (scope := "TauCeti.QuantumGroups.RootOfUnity.LevelAlcove")}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`).
+The two cases reflect the structure of $`W_{\mathcal{l}}`: its translation lattice is $`\mathcal{l}`
+times the root lattice when $`m \nmid \mathcal{l}` and $`\mathcal{l}` times the coroot lattice,
+through the normalized invariant form, when $`m \mid \mathcal{l}` (Sawin, Lemma 1). For instance,
+for $`\mathfrak{sl}_2` the alcove $`C_{\mathcal{l}}` consists of the multiples $`n\varpi` of the
+fundamental weight with $`0 \le n \le \mathcal{l} - 2`.
 
 The alcove only depends on the pairings of a weight with the coroots, so it is defined here for a
-single simple factor and for all weights of `M`; the alcove of a weight lattice `X` with
-`ℤΦ ⊆ X` is its intersection with `X`.
+single simple factor and for all weights of $`M`; the alcove of a weight lattice $`X` with
+$`\mathbb{Z}\Phi \subseteq X` is its intersection with $`X`.
 
 ## Main definitions
 
-* `RootPairing.Base.levelAlcove`: the level-`ℓ` alcove `C_ℓ`.
+* {forward}`RootPairing.Base.levelAlcove`: the level-$`\mathcal{l}` alcove $`C_{\mathcal{l}}`.
 
 ## Main results
 
-* `RootPairing.Base.levelAlcove_eq_setOf_coroot'_highestRoot_le`: **the alcove at integer
-  level**: if `ℓ = m (k + h^∨)`, then `C_ℓ` is the set of dominant integral weights `λ` with
-  `⟨λ, θ^∨⟩ ≤ k`, the level-`k` integrable highest weights of the affine Lie algebra.
-* `RootPairing.Base.zero_mem_levelAlcove_iff`: **`0` lies in `C_ℓ` exactly when Sawin's bound
-  holds**, in the form `ℓ ≥ m h^∨` when `m ∣ ℓ` and `ℓ ≥ h` when `m ∤ ℓ`, where `h^∨` is the dual
-  Coxeter number and `h - 1 = ⟨ρ, θ_s^∨⟩` is the height of `θ_s^∨`. Sawin states the second
-  condition as `ℓ > h`, which is equivalent because `m` divides `h` in every type with `m > 1`.
-* `RootPairing.Base.levelAlcove_eq_of_support_eq_singleton`: in semisimple rank one, `C_ℓ` is the
-  set of weights `λ` with `⟨λ, α^∨⟩ ∈ {0, …, ℓ - 2}`.
-* `RootPairing.Base.neg_longestElement_smul_mem_levelAlcove`: **`C_ℓ` is stable under `-w₀`**,
-  which on the simple objects of the semisimplified category is taking duals.
+* {forward}`RootPairing.Base.levelAlcove_eq_setOf_coroot'_highestRoot_le`: *the alcove at integer
+  level*: if $`\mathcal{l} = m (k + h^\vee)`, then $`C_{\mathcal{l}}` is the set of dominant
+  integral weights $`\lambda` with $`\langle \lambda, \theta^\vee \rangle \le k`, the level-$`k`
+  integrable highest weights of the affine Lie algebra.
+* {forward}`RootPairing.Base.zero_mem_levelAlcove_iff`: *$`0` lies in $`C_{\mathcal{l}}` exactly
+  when Sawin's bound holds*, in the form $`\mathcal{l} \ge m h^\vee` when $`m \mid \mathcal{l}` and
+  $`\mathcal{l} \ge h` when $`m \nmid \mathcal{l}`, where $`h^\vee` is the dual Coxeter number and
+  $`h - 1 = \langle \rho, \theta_s^\vee \rangle` is the height of $`\theta_s^\vee`. Sawin states the
+  second condition as $`\mathcal{l} > h`, which is equivalent because $`m` divides $`h` in every
+  type with $`m > 1`.
+* {forward}`RootPairing.Base.levelAlcove_eq_of_support_eq_singleton`: in semisimple rank one,
+  $`C_{\mathcal{l}}` is the set of weights $`\lambda` with
+  $`\langle \lambda, \alpha^\vee \rangle \in \{0, \ldots, \mathcal{l} - 2\}`.
+* {forward}`RootPairing.Base.neg_longestElement_smul_mem_levelAlcove`: *$`C_{\mathcal{l}}` is stable
+  under $`-w_0`*, which on the simple objects of the semisimplified category is taking duals.
 
 ## References
 
-* S. F. Sawin, *Quantum groups at roots of unity and modularity*, J. Knot Theory Ramifications
-  15 (2006): the alcove `C_ℓ`, Lemma 1 (the affine Weyl group) and Theorem 2 (the bound).
-* V. G. Kac, *Infinite dimensional Lie algebras*, 3rd ed., Cambridge University Press (1990),
-  Chapter 12 (the dominant integral weights of level `k`).
+* S. F. Sawin, _Quantum groups at roots of unity and modularity_, J. Knot Theory Ramifications 15
+  (2006): the alcove $`C_{\mathcal{l}}`, Lemma 1 (the affine Weyl group) and Theorem 2 (the bound).
+* V. G. Kac, _Infinite dimensional Lie algebras_, 3rd ed., Cambridge University Press (1990),
+  Chapter 12 (the dominant integral weights of level $`k`).
 -/
 
 public section
@@ -83,13 +95,16 @@ section Definition
 
 variable [Preorder R]
 
-/-- The **level-`ℓ` alcove** `C_ℓ` of a base: the dominant integral weights `λ` with
-`m ⟨λ + ρ, θ^∨⟩ < ℓ` if the lacing number `m` divides `ℓ`, and with `⟨λ + ρ, θ_s^∨⟩ < ℓ`
-otherwise, where `ρ` is the Weyl vector, `θ` the highest root and `θ_s` the highest short root.
-This is the explicit form of the condition that `λ + ρ` lie in the open fundamental alcove of the
-affine Weyl group at level `ℓ`; see
-`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime` and
-`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`. -/
+/-- The *level-{lean}`ℓ` alcove* $`C_{\mathcal{l}}` of a base: the dominant integral weights
+$`\lambda` with $`m \langle \lambda + \rho, \theta^\vee \rangle < \mathcal{l}` if the lacing number
+$`m` divides {lean}`ℓ`, and with $`\langle \lambda + \rho, \theta_s^\vee \rangle < \mathcal{l}`
+otherwise, where $`\rho` is the Weyl vector, $`\theta` the highest root and $`\theta_s` the highest
+short root. This is the explicit form of the condition that $`\lambda + \rho` lie in the open
+fundamental alcove of the affine Weyl group at level {lean}`ℓ`; see
+{name (scope := "TauCeti.QuantumGroups.RootOfUnity.LevelAlcove")}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`
+and
+{name (scope := "TauCeti.QuantumGroups.RootOfUnity.LevelAlcove")}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`.
+-/
 def levelAlcove (ℓ : ℕ) : Set M :=
   {x | (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
     if b.lacingNumber ∣ (ℓ : ℤ) then
@@ -98,7 +113,7 @@ def levelAlcove (ℓ : ℕ) : Set M :=
 
 variable {b}
 
-/-- Membership in the level-`ℓ` alcove, unfolded. -/
+/-- Membership in the level-{lean}`ℓ` alcove, unfolded. -/
 @[simp]
 theorem mem_levelAlcove_iff {ℓ : ℕ} {x : M} :
     x ∈ b.levelAlcove ℓ ↔ (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
@@ -107,15 +122,15 @@ theorem mem_levelAlcove_iff {ℓ : ℕ} {x : M} :
       else P.coroot' b.highestShortRoot (x + weylVector P b) < ℓ :=
   Iff.rfl
 
-/-- **Membership in the alcove when the lacing number divides the level**: the dominant integral
-weights `λ` with `m ⟨λ + ρ, θ^∨⟩ < ℓ`. -/
+/-- *Membership in the alcove when the lacing number divides the level*: the dominant integral
+weights $`\lambda` with $`m \langle \lambda + \rho, \theta^\vee \rangle < \mathcal{l}`. -/
 theorem mem_levelAlcove_iff_of_dvd {ℓ : ℕ} (h : b.lacingNumber ∣ (ℓ : ℤ)) {x : M} :
     x ∈ b.levelAlcove ℓ ↔ (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
       (b.lacingNumber : R) * P.coroot' b.highestRoot (x + weylVector P b) < ℓ := by
   rw [mem_levelAlcove_iff, ite_eq_left h]
 
-/-- **Membership in the alcove when the lacing number does not divide the level**: the dominant
-integral weights `λ` with `⟨λ + ρ, θ_s^∨⟩ < ℓ`. -/
+/-- *Membership in the alcove when the lacing number does not divide the level*: the dominant
+integral weights $`\lambda` with $`\langle \lambda + \rho, \theta_s^\vee \rangle < \mathcal{l}`. -/
 theorem mem_levelAlcove_iff_of_not_dvd {ℓ : ℕ} (h : ¬b.lacingNumber ∣ (ℓ : ℤ)) {x : M} :
     x ∈ b.levelAlcove ℓ ↔ (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
       P.coroot' b.highestShortRoot (x + weylVector P b) < ℓ := by
@@ -127,9 +142,10 @@ section Opposition
 
 variable [Preorder R] [IsDomain R] [P.IsReduced] [P.IsIrreducible]
 
-/-- **The alcove is stable under `-w₀`**, for the longest element `w₀` of the Weyl group: `-w₀`
-permutes the simple coroots and fixes the coroots of `θ` and of `θ_s`. On the simple objects of
-the semisimplified category of tilting modules, `λ ↦ -w₀ λ` is taking duals. -/
+/-- *The alcove is stable under $`-w_0`*, for the longest element $`w_0` of the Weyl group: $`-w_0`
+permutes the simple coroots and fixes the coroots of $`\theta` and of $`\theta_s`. On the simple
+objects of the semisimplified category of tilting modules, $`\lambda \mapsto -w_0 \lambda` is taking
+duals. -/
 theorem neg_longestElement_smul_mem_levelAlcove {ℓ : ℕ} {x : M} (hx : x ∈ b.levelAlcove ℓ) :
     -(longestElement P b • x) ∈ b.levelAlcove ℓ := by
   -- `⟨-w₀ x, α^∨⟩ = ⟨x, (-w₀ α)^∨⟩`, so a coroot fixed by the opposition involution takes the
@@ -149,10 +165,10 @@ end Opposition
 
 variable [LinearOrder R] [IsStrictOrderedRing R] [P.IsReduced] [P.IsIrreducible]
 
-/-- **The alcove at integer level**: if `ℓ = m (k + h^∨)` for the lacing number `m` and the dual
-Coxeter number `h^∨`, the level-`ℓ` alcove consists of the dominant integral weights `λ` with
-`⟨λ, θ^∨⟩ ≤ k`. These are the highest weights of the integrable modules of level `k` over the
-affine Lie algebra. -/
+/-- *The alcove at integer level*: if $`\mathcal{l} = m (k + h^\vee)` for the lacing number $`m` and
+the dual Coxeter number $`h^\vee`, the level-{lean}`ℓ` alcove consists of the dominant integral
+weights $`\lambda` with $`\langle \lambda, \theta^\vee \rangle \le k`. These are the highest weights
+of the integrable modules of level {lean}`k` over the affine Lie algebra. -/
 theorem levelAlcove_eq_setOf_coroot'_highestRoot_le {ℓ k : ℕ}
     (hℓ : (ℓ : ℤ) = b.lacingNumber * (k + b.dualCoxeterNumber)) :
     b.levelAlcove ℓ = {x | (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
@@ -180,10 +196,10 @@ theorem levelAlcove_eq_setOf_coroot'_highestRoot_le {ℓ k : ℕ}
   rw [hn, hθ, hℓR]
   exact_mod_cast key
 
-/-- **`0` lies in the alcove exactly when Sawin's bound holds**: `ℓ ≥ m h^∨` when the lacing
-number `m` divides `ℓ`, and `ℓ ≥ h` when it does not, where `h^∨` is the dual Coxeter number and
-`h = ⟨ρ, θ_s^∨⟩ + 1` is one more than the height of the coroot of the highest short root, the
-Coxeter number. -/
+/-- *$`0` lies in the alcove exactly when Sawin's bound holds*: $`\mathcal{l} \ge m h^\vee` when the
+lacing number $`m` divides {lean}`ℓ`, and $`\mathcal{l} \ge h` when it does not, where $`h^\vee` is
+the dual Coxeter number and $`h = \langle \rho, \theta_s^\vee \rangle + 1` is one more than the
+height of the coroot of the highest short root, the Coxeter number. -/
 theorem zero_mem_levelAlcove_iff {ℓ : ℕ} :
     (0 : M) ∈ b.levelAlcove ℓ ↔
       (b.lacingNumber ∣ (ℓ : ℤ) ∧ b.lacingNumber * b.dualCoxeterNumber ≤ ℓ) ∨
@@ -206,10 +222,11 @@ theorem zero_mem_levelAlcove_iff {ℓ : ℕ} :
     exact_mod_cast key
 
 omit [P.IsIrreducible] in
-/-- **The alcove in semisimple rank one**: when the base has a single simple root `α`, the
-level-`ℓ` alcove consists of the weights `λ` with `⟨λ, α^∨⟩` a natural number `n ≤ ℓ - 2`. For
-`SL₂` these are the multiples `nϖ` of the fundamental weight with `0 ≤ n ≤ ℓ - 2`, and for `PGL₂`
-the even ones among them. -/
+/-- *The alcove in semisimple rank one*: when the base has a single simple root $`\alpha`, the
+level-{lean}`ℓ` alcove consists of the weights $`\lambda` with
+$`\langle \lambda, \alpha^\vee \rangle` a natural number $`n \le \mathcal{l} - 2`. For
+$`\operatorname{SL}_2` these are the multiples $`n\varpi` of the fundamental weight with
+$`0 \le n \le \mathcal{l} - 2`, and for $`\operatorname{PGL}_2` the even ones among them. -/
 theorem levelAlcove_eq_of_support_eq_singleton {i : ι} (h : b.support = {i}) (ℓ : ℕ) :
     b.levelAlcove ℓ = {x | ∃ n : ℕ, P.coroot' i x = n ∧ n + 2 ≤ ℓ} := by
   have hm := lacingNumber_eq_one_of_support_eq_singleton h

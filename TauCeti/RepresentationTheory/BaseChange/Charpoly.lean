@@ -8,11 +8,14 @@ module
 public import Mathlib.LinearAlgebra.Charpoly.BaseChange
 public import TauCeti.RepresentationTheory.BaseChange
 
+set_option doc.verso true
+
 /-!
 # Characteristic polynomials of base-changed representations
 
 The characteristic polynomials of a representation on a finite free module are compatible with
-scalar extension: `charpoly ((A ⊗ ρ) g)` is the image of `charpoly (ρ g)` in `A[X]`.
+scalar extension: $`\operatorname{charpoly}((A \otimes \rho)(g))` is the image of
+$`\operatorname{charpoly}(\rho(g))` in $`A[X]`.
 -/
 
 public section

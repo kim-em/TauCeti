@@ -8,22 +8,26 @@ module
 public import Mathlib.RepresentationTheory.Semisimple
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 import TauCeti.RepresentationTheory.OfMulAction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation representations in modular characteristic are not semisimple
 
-If a group `G` acts transitively on a finite nonempty set `X` whose cardinality is zero in the
-field `k`, the permutation representation `k[X]` is not semisimple
-(`Representation.not_isSemisimpleRepresentation_ofMulAction`). An invariant complement `C` of the
-augmentation subrepresentation consists of invariant vectors, so by transitivity it lies in the
-invariant line spanned by `∑_x x`. The augmentation of `∑_x x` is the cardinality of `X`, which is
-zero, so `C` lies in the augmentation subrepresentation too. Then the augmentation
+If a group $`G` acts transitively on a finite nonempty set $`X` whose cardinality is zero in the
+field $`k`, the permutation representation $`k[X]` is not semisimple
+({forward}`Representation.not_isSemisimpleRepresentation_ofMulAction`). An invariant complement $`C`
+of the augmentation subrepresentation consists of invariant vectors, so by transitivity it lies in
+the invariant line spanned by $`\sum_x x`. The augmentation of $`\sum_x x` is the cardinality of
+$`X`, which is zero, so $`C` lies in the augmentation subrepresentation too. Then the augmentation
 subrepresentation is everything, which it is not.
 
-In particular, if the order of a finite group `G` is zero in `k`, the left regular representation
-of `G` over `k` is not semisimple (`Representation.not_isSemisimpleRepresentation_leftRegular`).
-This is the converse direction of Maschke's theorem for the regular representation, and the reason
-`TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff` needs `|G|` to be a unit.
+In particular, if the order of a finite group $`G` is zero in $`k`, the left regular representation
+of $`G` over $`k` is not semisimple
+({forward}`Representation.not_isSemisimpleRepresentation_leftRegular`). This is the converse
+direction of Maschke's theorem for the regular representation, and the reason
+{name}`TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff` needs $`|G|` to be a unit.
 -/
 
 public section
@@ -34,9 +38,9 @@ open TauCeti
 
 variable {k G : Type*} [Field k] [Group G]
 
-/-- **Transitive permutation representations in modular characteristic are not semisimple.** If
-`G` acts transitively on a finite nonempty set `X` whose cardinality is zero in `k`, the
-permutation representation `k[X]` is not semisimple. -/
+/-- *Transitive permutation representations in modular characteristic are not semisimple.* If
+{lean}`G` acts transitively on a finite nonempty set {lean}`X` whose cardinality is zero in
+{lean}`k`, the permutation representation $`k[X]` is not semisimple. -/
 theorem not_isSemisimpleRepresentation_ofMulAction {X : Type*} [MulAction G X]
     [MulAction.IsPretransitive G X] [Finite X] [Nonempty X] (hX : (Nat.card X : k) = 0) :
     ¬ (ofMulAction k G X).IsSemisimpleRepresentation := by
@@ -64,9 +68,9 @@ theorem not_isSemisimpleRepresentation_ofMulAction {X : Type*} [MulAction G X]
     htop ▸ Subrepresentation.mem_top
   simp at h1
 
-/-- **The regular representation in modular characteristic is not semisimple.** If the order of
-a finite group `G` is zero in `k`, the left regular representation of `G` over `k` is not
-semisimple. -/
+/-- *The regular representation in modular characteristic is not semisimple.* If the order of a
+finite group {lean}`G` is zero in {lean}`k`, the left regular representation of {lean}`G` over
+{lean}`k` is not semisimple. -/
 theorem not_isSemisimpleRepresentation_leftRegular [Finite G] (hG : (Nat.card G : k) = 0) :
     ¬ (leftRegular k G).IsSemisimpleRepresentation :=
   not_isSemisimpleRepresentation_ofMulAction hG

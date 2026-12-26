@@ -10,53 +10,60 @@ public import TauCeti.Algebra.MonoidAlgebra.Trace
 public import TauCeti.FieldTheory.Finite.FrobeniusFixed
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basis
 public import TauCeti.RingTheory.Artinian.Subalgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A finite field containing the roots of unity splits the centre of the group algebra
 
-Let `G` be a finite group and `K` a finite field whose multiplicative order kills `G`, that is
-`g ^ |K| = g` for every `g : G` -- equivalently, the exponent of `G` divides `|K| - 1`, so that
-`K` already contains the roots of unity that the eigenvalues of `G` need. Under that hypothesis
-the centre of `K[G]`
-is *split*: it is `K`-algebra isomorphic to a product of copies of `K`, one for each conjugacy
-class of `G`. This power-map condition already forces the characteristic of `K` not to divide
-`|G|`: otherwise Cauchy's theorem supplies a nonidentity element of characteristic order, whose
-`|K|`-th power is `1`.
+Let $`G` be a finite group and $`K` a finite field whose multiplicative order kills $`G`, that is
+$`g^{|K|} = g` for every $`g : G` -- equivalently, the exponent of $`G` divides $`|K| - 1`, so that
+$`K` already contains the roots of unity that the eigenvalues of $`G` need. Under that hypothesis
+the centre of $`K[G]`
+is _split_: it is $`K`-algebra isomorphic to a product of copies of $`K`, one for each conjugacy
+class of $`G`. This power-map condition already forces the characteristic of $`K` not to divide
+$`|G|`: otherwise Cauchy's theorem supplies a nonidentity element of characteristic order, whose
+$`|K|`-th power is $`1`.
 
-The point is that `K` is not algebraically closed, so nothing forces the residue fields of
-`Z(K[G])` to be `K` rather than proper extensions of it -- for some coefficient fields they can be
+The point is that $`K` is not algebraically closed, so nothing forces the residue fields of
+$`Z(K[G])` to be $`K` rather than proper extensions of it -- for some coefficient fields they can be
 proper extensions, and splitting can fail. What rules that out is the following trace argument,
 which is the whole content of the file.
 
-For any `u : K[G]`, the trace of the matrix `M` of left multiplication by `u` in the group basis
-is `|G|` times the coefficient of `u` at `1` (`MonoidAlgebra.trace_leftMulMatrix`), and
-over a finite field
-`Matrix.trace (M ^ |K|) = (Matrix.trace M) ^ |K|` (`FiniteField.trace_pow_card`). Since
-`a ^ |K| = a` in `K`, the coefficient at `1` is unchanged by raising to the `|K|`-th power, once
-`|G|` is invertible. Now apply this to `u = y * g⁻¹` for a *central* `y`: there
-`(y * g⁻¹) ^ |K| = y ^ |K| * g⁻¹`, because `y` is central and `g⁻¹ ^ |K| = g⁻¹`, so the identity
-compares the coefficients of `y ^ |K|` and of `y` at each `g`. Hence `y ^ |K| = y`.
+For any $`u : K[G]`, the trace of the matrix $`M` of left multiplication by $`u` in the group basis
+is $`|G|` times the coefficient of $`u` at $`1` ({name}`MonoidAlgebra.trace_leftMulMatrix`), and
+over a finite field $`\operatorname{trace}(M^{|K|}) = (\operatorname{trace}(M))^{|K|}`
+({name}`FiniteField.trace_pow_card`). Since $`a^{|K|} = a` in $`K`, the coefficient at $`1` is
+unchanged by raising to the $`|K|`-th power, once $`|G|` is invertible. Now apply this to
+$`u = y \cdot g^{-1}` for a _central_ $`y`: there $`(y \cdot g^{-1})^{|K|} = y^{|K|} \cdot g^{-1}`,
+because $`y` is central and $`(g^{-1})^{|K|} = g^{-1}`, so the identity compares the coefficients of
+$`y^{|K|}` and of $`y` at each $`g`. Hence $`y^{|K|} = y`.
 
-A commutative ring on which the `|K|`-th power map is the identity is reduced, and a finite domain
-on which it is the identity is `K` itself; so the centre, being reduced and Artinian, is the
-product of its residue fields, all of which are `K`. Counting `K`-dimensions against the class-sum
+A commutative ring on which the $`|K|`-th power map is the identity is reduced, and a finite domain
+on which it is the identity is $`K` itself; so the centre, being reduced and Artinian, is the
+product of its residue fields, all of which are $`K`. Counting $`K`-dimensions against the class-sum
 basis identifies the number of factors with the number of conjugacy classes.
 
 This is the good-prime structure theorem of the Burnside--Dixon--Schneider algorithm, stated for a
-general finite coefficient field; the specialization to `ZMod p` at a good Dixon prime is
-`TauCeti/RepresentationTheory/CharacterTable/Dixon/Structure.lean`.
+general finite coefficient field; the specialization to {forward_lean}`ZMod p` at a good Dixon prime
+is {module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Structure`.
 
 ## Main results
 
-* `TauCeti.pow_card_eq_self_of_mem_center`: the centre of `K[G]` is fixed by `x ↦ x ^ |K|`.
-* `TauCeti.algebraMap_center_quotient_bijective`: every residue field of the centre is `K`.
-* `TauCeti.centerAlgEquivPi`: the centre is the algebra of functions on its own maximal spectrum.
-* `TauCeti.card_maximalSpectrum_center`: that spectrum has one point per conjugacy class.
-* `TauCeti.nonempty_center_algEquiv_conjClasses`: `Z(K[G]) ≃ₐ[K] (ConjClasses G → K)`.
+* {forward}`TauCeti.pow_card_eq_self_of_mem_center`: the centre of $`K[G]` is fixed by
+  $`x \mapsto x^{|K|}`.
+* {forward}`TauCeti.algebraMap_center_quotient_bijective`: every residue field of the centre is
+  $`K`.
+* {forward}`TauCeti.centerAlgEquivPi`: the centre is the algebra of functions on its own maximal
+  spectrum.
+* {forward}`TauCeti.card_maximalSpectrum_center`: that spectrum has one point per conjugacy class.
+* {forward}`TauCeti.nonempty_center_algEquiv_conjClasses`:
+  $`Z(K[G]) \simeq_{K\text{-alg}} (\operatorname{ConjClasses}(G) \to K)`.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
 -/
 
@@ -71,12 +78,12 @@ section Frobenius
 variable {K G : Type*} [Field K] [Fintype K] [Group G] [Finite G]
 
 omit [Finite G] in
-/-- **Raising to the `|K|`-th power fixes the coefficient at the identity.** Over a finite field
-`K` whose characteristic does not divide `|G|`, the identity coefficient of `u ^ |K|` is that of
-`u`, for *every* `u` in the group algebra.
+/-- *Raising to the $`|K|`-th power fixes the coefficient at the identity.* Over a finite field
+{lean}`K` whose characteristic does not divide $`|G|`, the identity coefficient of $`u^{|K|}` is
+that of {lean}`u`, for _every_ {lean}`u` in the group algebra.
 
-This is the trace identity `tr (M ^ |K|) = (tr M) ^ |K|` for the left regular matrix `M` of `u`,
-combined with `a ^ |K| = a` in `K`. -/
+This is the trace identity $`\operatorname{tr}(M^{|K|}) = (\operatorname{tr}(M))^{|K|}` for the left
+regular matrix $`M` of {lean}`u`, combined with $`a^{|K|} = a` in {lean}`K`. -/
 theorem coeff_one_pow_card (hG : (Nat.card G : K) ≠ 0) (u : MonoidAlgebra K G) :
     (u ^ Fintype.card K).coeff 1 = u.coeff 1 := by
   classical
@@ -90,14 +97,15 @@ theorem coeff_one_pow_card (hG : (Nat.card G : K) ≠ 0) (u : MonoidAlgebra K G)
     FiniteField.pow_card, FiniteField.pow_card] at h
   exact mul_left_cancel₀ hG' h
 
-/-- **The centre of the group algebra is fixed by the Frobenius of `K`.** Let `K` be a finite field
-whose multiplicative order kills `G`, that is `g ^ |K| = g` for every `g` (equivalently, the
-exponent of `G` divides `|K| - 1`). Then every central element `y` of `K[G]` satisfies
-`y ^ |K| = y`.
+/-- *The centre of the group algebra is fixed by the Frobenius of {lean}`K`.* Let {lean}`K` be a
+finite field whose multiplicative order kills {lean}`G`, that is $`g^{|K|} = g` for every $`g`
+(equivalently, the exponent of {lean}`G` divides $`|K| - 1`). Then every central element {lean}`y`
+of $`K[G]` satisfies $`y^{|K|} = y`.
 
-The proof tests `y` against the group elements: `(y * g⁻¹) ^ |K| = y ^ |K| * g⁻¹` because `y` is
-central and `g⁻¹` is fixed by the `|K|`-th power map, so `TauCeti.coeff_one_pow_card` applied to
-`y * g⁻¹` compares the coefficients of `y ^ |K|` and `y` at `g`. -/
+The proof tests {lean}`y` against the group elements:
+$`(y \cdot g^{-1})^{|K|} = y^{|K|} \cdot g^{-1}` because {lean}`y` is central and $`g^{-1}` is fixed
+by the $`|K|`-th power map, so {name}`TauCeti.coeff_one_pow_card` applied to $`y \cdot g^{-1}`
+compares the coefficients of $`y^{|K|}` and {lean}`y` at $`g`. -/
 theorem pow_card_eq_self_of_mem_center (hexp : ∀ g : G, g ^ Fintype.card K = g)
     {y : MonoidAlgebra K G} (hy : y ∈ Subalgebra.center K (MonoidAlgebra K G)) :
     y ^ Fintype.card K = y := by
@@ -134,20 +142,20 @@ variable (hexp : ∀ g : G, g ^ Fintype.card K = g)
 
 include hexp
 
-/-- The `|K|`-th power map is the identity on the centre of `K[G]`, in the bundled form used by
+/-- The $`|K|`-th power map is the identity on the centre of $`K[G]`, in the bundled form used by
 the structure theorem. -/
 theorem center_pow_card (z : Subalgebra.center K (MonoidAlgebra K G)) :
     z ^ Fintype.card K = z :=
   Subtype.ext (by simpa using pow_card_eq_self_of_mem_center hexp z.property)
 
-/-- The centre of `K[G]` is reduced. -/
+/-- The centre of $`K[G]` is reduced. -/
 theorem isReduced_center : IsReduced (Subalgebra.center K (MonoidAlgebra K G)) :=
   (isReduced_iff_pow_one_lt (Fintype.card K) Fintype.one_lt_card).2 fun z hz => by
     rw [center_pow_card hexp] at hz
     exact hz
 
-/-- **Every residue field of the centre of `K[G]` is `K` itself.** This is the sense in which `K`
-splits `K[G]`: no residue field of `Z(K[G])` is a proper extension of `K`. -/
+/-- *Every residue field of the centre of $`K[G]` is {lean}`K` itself.* This is the sense in which
+{lean}`K` splits $`K[G]`: no residue field of $`Z(K[G])` is a proper extension of {lean}`K`. -/
 theorem algebraMap_center_quotient_bijective
     (I : MaximalSpectrum (Subalgebra.center K (MonoidAlgebra K G))) :
     Function.Bijective
@@ -160,11 +168,12 @@ theorem algebraMap_center_quotient_bijective
       = Ideal.Quotient.mk I.asIdeal (z ^ Fintype.card K) := (map_pow _ _ _).symm
     _ = Ideal.Quotient.mk I.asIdeal z := by rw [center_pow_card hexp]
 
-/-- **The centre of `K[G]` is split.** For a finite field `K` whose multiplicative order kills `G`,
-the centre of `K[G]` is a product of copies of `K`, indexed by its own maximal ideals.
+/-- *The centre of $`K[G]` is split.* For a finite field {lean}`K` whose multiplicative order kills
+{lean}`G`, the centre of $`K[G]` is a product of copies of {lean}`K`, indexed by its own maximal
+ideals.
 
 The centre is reduced, hence a product of its residue fields by Artinian structure theory, and each
-residue field is `K` by `TauCeti.algebraMap_center_quotient_bijective`. -/
+residue field is {lean}`K` by {name}`TauCeti.algebraMap_center_quotient_bijective`. -/
 noncomputable def centerAlgEquivPi :
     Subalgebra.center K (MonoidAlgebra K G) ≃ₐ[K]
       (MaximalSpectrum (Subalgebra.center K (MonoidAlgebra K G)) → K) :=
@@ -179,8 +188,8 @@ noncomputable def centerAlgEquivPi :
       (AlgEquiv.ofBijective (Algebra.ofId K _)
         (algebraMap_center_quotient_bijective hexp I)).symm)
 
-/-- Evaluating `TauCeti.centerAlgEquivPi` at a maximal ideal is the quotient map followed by the
-inverse equivalence from that residue field to `K`. -/
+/-- Evaluating {name}`TauCeti.centerAlgEquivPi` at a maximal ideal is the quotient map followed by
+the inverse equivalence from that residue field to {lean}`K`. -/
 @[simp]
 theorem centerAlgEquivPi_apply (z : Subalgebra.center K (MonoidAlgebra K G))
     (I : MaximalSpectrum (Subalgebra.center K (MonoidAlgebra K G))) :
@@ -193,8 +202,8 @@ theorem centerAlgEquivPi_apply (z : Subalgebra.center K (MonoidAlgebra K G))
   -- the two sides now differ only in the (irrelevant) bijectivity proof carried by `ofBijective`
   rfl
 
-/-- **The number of blocks is the number of conjugacy classes.** Comparing `K`-dimensions in
-`TauCeti.centerAlgEquivPi` with the class-sum basis of the centre. -/
+/-- *The number of blocks is the number of conjugacy classes.* Comparing {lean}`K`-dimensions in
+{name}`TauCeti.centerAlgEquivPi` with the class-sum basis of the centre. -/
 theorem card_maximalSpectrum_center :
     Nat.card (MaximalSpectrum (Subalgebra.center K (MonoidAlgebra K G))) =
       Nat.card (ConjClasses G) := by
@@ -202,11 +211,12 @@ theorem card_maximalSpectrum_center :
   rw [← finrank_center_monoidAlgebra K G, (centerAlgEquivPi hexp).toLinearEquiv.finrank_eq,
     Module.finrank_pi, Nat.card_eq_fintype_card]
 
-/-- **The good-splitting structure theorem for a finite coefficient field.** The centre of `K[G]`
-is `K`-algebra isomorphic to the functions on the conjugacy classes of `G`.
+/-- *The good-splitting structure theorem for a finite coefficient field.* The centre of $`K[G]`
+is {lean}`K`-algebra isomorphic to the functions on the conjugacy classes of {lean}`G`.
 
 The indexing is by cardinality only: the canonical indexing of the factors is by the maximal ideals
-of the centre (`TauCeti.centerAlgEquivPi`), which `TauCeti.card_maximalSpectrum_center` counts. -/
+of the centre ({name}`TauCeti.centerAlgEquivPi`), which {name}`TauCeti.card_maximalSpectrum_center`
+counts. -/
 theorem nonempty_center_algEquiv_conjClasses :
     Nonempty (Subalgebra.center K (MonoidAlgebra K G) ≃ₐ[K] (ConjClasses G → K)) := by
   have := Fintype.ofFinite (MaximalSpectrum (Subalgebra.center K (MonoidAlgebra K G)))

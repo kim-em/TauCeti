@@ -8,67 +8,73 @@ module
 public import TauCeti.Algebra.BrauerAlgebra.Generation
 public import TauCeti.Combinatorics.Brauer.Labelling
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Brauer algebra acting on a tensor power of `Rⁿ`
+# The Brauer algebra acting on a tensor power of $`R^n`
 
-Equip `V = Rⁿ` with its standard symmetric bilinear form, the coordinate dot product, whose
-copairing is `∑ c, e_c ⊗ e_c`. A Brauer diagram `D` on `k` strands acts on the tensor power
-`V^{⊗k}`: its through strands carry tensor slots from the bottom to the top, its caps contract two
-input slots against the form, and its cups insert the copairing into two output slots. In the
-monomial basis `TauCeti.tensorPowerBasis` the coefficient of the output basis tensor `e_v` in the
-image of the input basis tensor `e_u` is `1` when the labelling `Sum.elim u v` of the boundary
-points of `D` is constant on its arcs, and `0` otherwise
-(`TauCeti.BrauerDiagram.orthogonalActionMatrix`).
+Equip $`V = R^n` with its standard symmetric bilinear form, the coordinate dot product, whose
+copairing is $`\sum_c e_c \otimes e_c`. A Brauer diagram $`D` on $`k` strands acts on the tensor
+power $`V^{\otimes k}`: its through strands carry tensor slots from the bottom to the top, its caps
+contract two input slots against the form, and its cups insert the copairing into two output slots.
+In the monomial basis {name}`TauCeti.tensorPowerBasis` the coefficient of the output basis tensor
+$`e_v` in the image of the input basis tensor $`e_u` is $`1` when the labelling
+{forward_lean}`Sum.elim u v` of the boundary points of $`D` is constant on its arcs, and $`0`
+otherwise ({forward}`TauCeti.BrauerDiagram.orthogonalActionMatrix`).
 
-These operators multiply by the loop rule of the Brauer algebra at the loop value `δ = n`, a closed
-loop evaluating to the trace `n` of the form
-(`TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`, which rests on the count
-`TauCeti.BrauerDiagram.natCard_middleLabelling`), so they assemble into an algebra map
-`TauCeti.brauerActionOrth` from the Brauer algebra `B_k(n)` to the endomorphisms of
-`V^{⊗k}`. It extends the two families of generators already available: on a permutation diagram
-it is the permutation action `TauCeti.permTensorAction` of `Sₖ` on the tensor factors, so it
-restricts along `TauCeti.BrauerAlgebra.ofPerm` to the group-algebra action
-`TauCeti.permTensorActionAlgHom`; and on the cap-cup diagram on two distinct strands it is the
-single-arc generator `TauCeti.orthogonalCupCapAt`.
+These operators multiply by the loop rule of the Brauer algebra at the loop value $`\delta = n`, a
+closed loop evaluating to the trace $`n` of the form
+({forward}`TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`, which rests on the count
+{name}`TauCeti.BrauerDiagram.natCard_middleLabelling`), so they assemble into an algebra map
+{forward}`TauCeti.brauerActionOrth` from the Brauer algebra $`B_k(n)` to the endomorphisms of
+$`V^{\otimes k}`. It extends the two families of generators already available: on a permutation
+diagram it is the permutation action {name}`TauCeti.permTensorAction` of $`S_k` on the tensor
+factors, so it restricts along {name}`TauCeti.BrauerAlgebra.ofPerm` to the group-algebra action
+{name}`TauCeti.permTensorActionAlgHom`; and on the cap-cup diagram on two distinct strands it is the
+single-arc generator {name}`TauCeti.orthogonalCupCapAt`.
 
 This is the action through which the Brauer algebra is the partner of the orthogonal group in
-Schur-Weyl duality: over `ℂ` (more generally, over an algebraically closed field of characteristic
-zero), its image is the commutant of the diagonal action of the form-orthogonal group of `V`
-(Brauer's theorem). That theorem does not hold over an arbitrary commutative semiring, and it is
-not part of this file.
+Schur-Weyl duality: over $`\mathbb{C}` (more generally, over an algebraically closed field of
+characteristic zero), its image is the commutant of the diagonal action of the form-orthogonal group
+of $`V` (Brauer's theorem). That theorem does not hold over an arbitrary commutative semiring, and
+it is not part of this file.
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.orthogonalActionMatrix`: the matrix of a Brauer diagram acting on the
-  tensor power of `ι → R`, indexed by the labellings of the strands.
-* `TauCeti.brauerActionOrth`: the action of the Brauer algebra `B_k(n)` on `(Rⁿ)^{⊗k}`.
+* {forward}`TauCeti.BrauerDiagram.orthogonalActionMatrix`: the matrix of a Brauer diagram acting on
+  the tensor power of $`\iota \to R`, indexed by the labellings of the strands.
+* {forward}`TauCeti.brauerActionOrth`: the action of the Brauer algebra $`B_k(n)` on
+  $`(R^n)^{\otimes k}`.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`: **the loop rule for the matrices**,
-  `M(D₁) * M(D₂) = |ι| ^ c • M(D₁ ∘ D₂)` with `c` the number of closed middle loops.
-* `TauCeti.BrauerDiagram.transpose_orthogonalActionMatrix` and
-  `TauCeti.BrauerDiagram.conjTranspose_orthogonalActionMatrix`: the transpose of the matrix of a
-  diagram, and also its conjugate transpose, is the matrix of the reflected diagram.
-* `TauCeti.toMatrix_brauerActionOrth`: an element of the Brauer algebra acts by the combination of
-  the matrices of the diagrams with its coefficients.
-* `TauCeti.brauerActionOrth_of_tensorPowerBasis`: a diagram sends a monomial basis tensor to the
-  sum of the basis tensors whose labels, together with those of the input, are constant on its
-  arcs.
-* `TauCeti.brauerActionOrth_of_permToBrauer` and `TauCeti.brauerActionOrth_comp_ofPerm`: on the
-  permutation diagrams the action is the permutation action of the symmetric group.
-* `TauCeti.brauerActionOrth_of_capCup`: on a cap-cup diagram the action is the single-arc
-  generator `TauCeti.orthogonalCupCapAt`.
-* `TauCeti.range_brauerActionOrth_eq_adjoin`: the image of the Brauer algebra is the subalgebra
-  generated by the permutations of the tensor factors and one single-arc generator, so an operator
-  lies in the commutant of the image exactly when it commutes with those generators.
+* {forward}`TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`: *the loop rule for the matrices*,
+  $`M(D_1) \cdot M(D_2) = |\iota|^c \cdot M(D_1 \circ D_2)` with $`c` the number of closed middle
+  loops.
+* {forward}`TauCeti.BrauerDiagram.transpose_orthogonalActionMatrix` and
+  {forward}`TauCeti.BrauerDiagram.conjTranspose_orthogonalActionMatrix`: the transpose of the matrix
+  of a diagram, and also its conjugate transpose, is the matrix of the reflected diagram.
+* {forward}`TauCeti.toMatrix_brauerActionOrth`: an element of the Brauer algebra acts by the
+  combination of the matrices of the diagrams with its coefficients.
+* {forward}`TauCeti.brauerActionOrth_of_tensorPowerBasis`: a diagram sends a monomial basis tensor
+  to the sum of the basis tensors whose labels, together with those of the input, are constant on
+  its arcs.
+* {forward}`TauCeti.brauerActionOrth_of_permToBrauer` and
+  {forward}`TauCeti.brauerActionOrth_comp_ofPerm`: on the permutation diagrams the action is the
+  permutation action of the symmetric group.
+* {forward}`TauCeti.brauerActionOrth_of_capCup`: on a cap-cup diagram the action is the single-arc
+  generator {name}`TauCeti.orthogonalCupCapAt`.
+* {forward}`TauCeti.range_brauerActionOrth_eq_adjoin`: the image of the Brauer algebra is the
+  subalgebra generated by the permutations of the tensor factors and one single-arc generator, so an
+  operator lies in the commutant of the image exactly when it commutes with those generators.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -84,10 +90,11 @@ namespace BrauerDiagram
 
 variable (R : Type u) [CommSemiring R] (ι : Type*) [DecidableEq ι] {k : ℕ}
 
-/-- **The matrix of a Brauer diagram** acting on the `k`-th tensor power of `ι → R` with its
-standard symmetric form, in the monomial basis indexed by the labellings `Fin k → ι` of the strands:
-the entry in the row of the output labelling `v` and the column of the input labelling `u` is `1`
-when `Sum.elim u v` is constant on the arcs of `D`, and `0` otherwise. -/
+/-- *The matrix of a Brauer diagram* acting on the {lean}`k`-th tensor power of $`\iota \to R` with
+its standard symmetric form, in the monomial basis indexed by the labellings {lean}`Fin k → ι` of
+the strands: the entry in the row of the output labelling $`v` and the column of the input labelling
+$`u` is $`1` when {forward_lean}`Sum.elim u v` is constant on the arcs of {lean}`D`, and $`0`
+otherwise. -/
 def orthogonalActionMatrix (D : BrauerDiagram k) : Matrix (Fin k → ι) (Fin k → ι) R :=
   Matrix.of fun v u => if D.IsConstantOnArcs (Sum.elim u v) then 1 else 0
 
@@ -103,10 +110,10 @@ theorem orthogonalActionMatrix_permToBrauer_one :
   ext v u
   simp [isConstantOnArcs_permToBrauer_iff, Matrix.one_apply, ← funext_iff]
 
-/-- **The loop rule for the matrices of Brauer diagrams.** The matrix of `D₁` times the matrix of
-`D₂` is the matrix of the composite `TauCeti.composeDiagram D₁ D₂`, scaled by `|ι|` to the number of
-closed middle loops: summing over the labellings of the middle boundary counts the free labels of
-those loops. -/
+/-- *The loop rule for the matrices of Brauer diagrams.* The matrix of {lean}`D₁` times the matrix
+of {lean}`D₂` is the matrix of the composite {lean}`TauCeti.composeDiagram D₁ D₂`, scaled by
+$`|\iota|` to the number of closed middle loops: summing over the labellings of the middle boundary
+counts the free labels of those loops. -/
 theorem orthogonalActionMatrix_mul [Fintype ι] (D₁ D₂ : BrauerDiagram k) :
     D₁.orthogonalActionMatrix R ι * D₂.orthogonalActionMatrix R ι =
       (Fintype.card ι : R) ^ middleLoopCount D₁ D₂ •
@@ -125,7 +132,7 @@ theorem orthogonalActionMatrix_mul [Fintype ι] (D₁ D₂ : BrauerDiagram k) :
             (m.property.1.composeDiagram m.property.2)⟩
     rw [Nat.card_of_isEmpty, Nat.cast_zero, mul_zero]
 
-/-- **Reflecting a diagram transposes its matrix**: the reflection `D.flip` exchanges the bottom
+/-- *Reflecting a diagram transposes its matrix*: the reflection {lean}`D.flip` exchanges the bottom
 and top boundary points, hence the input and output labellings. -/
 @[simp]
 theorem transpose_orthogonalActionMatrix (D : BrauerDiagram k) :
@@ -133,7 +140,7 @@ theorem transpose_orthogonalActionMatrix (D : BrauerDiagram k) :
   ext v u
   simp
 
-/-- The entries of the matrix of a diagram are `0` and `1`, which every star structure fixes, so
+/-- The entries of the matrix of a diagram are $`0` and $`1`, which every star structure fixes, so
 its conjugate transpose is its transpose, the matrix of the reflected diagram. -/
 @[simp]
 theorem conjTranspose_orthogonalActionMatrix [StarRing R] (D : BrauerDiagram k) :
@@ -147,10 +154,11 @@ end BrauerDiagram
 
 variable (R : Type u) [CommSemiring R] (n k : ℕ)
 
-/-- **The Brauer algebra acting on a tensor power of `Rⁿ`.** The Brauer algebra `B_k(n)` at the
-loop value `n = dim Rⁿ` acts on `(Rⁿ)^{⊗k}` through the standard symmetric form: a diagram acts
-by the matrix `TauCeti.BrauerDiagram.orthogonalActionMatrix` in the monomial basis, and these
-matrices obey the loop rule (`TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`). -/
+/-- *The Brauer algebra acting on a tensor power of $`R^n`.* The Brauer algebra $`B_k(n)` at the
+loop value $`n = \dim R^n` acts on $`(R^n)^{\otimes k}` through the standard symmetric form: a
+diagram acts by the matrix {name}`TauCeti.BrauerDiagram.orthogonalActionMatrix` in the monomial
+basis, and these matrices obey the loop rule
+({name}`TauCeti.BrauerDiagram.orthogonalActionMatrix_mul`). -/
 noncomputable def brauerActionOrth :
     BrauerAlgebra R (n : R) k →ₐ[R] Module.End R (⨂[R] _ : Fin k, Fin n → R) :=
   BrauerAlgebra.lift
@@ -170,8 +178,9 @@ theorem brauerActionOrth_of (D : BrauerDiagram k) :
         (D.orthogonalActionMatrix R (Fin n)) :=
   BrauerAlgebra.lift_of ..
 
-/-- **The matrix of the action.** In the monomial basis, an element `x` of the Brauer algebra acts
-by the combination `∑ D, x.coeff D • M(D)` of the matrices of the diagrams. -/
+/-- *The matrix of the action.* In the monomial basis, an element {lean}`x` of the Brauer algebra
+acts by the combination $`\sum_D \operatorname{coeff}(x)(D) \cdot M(D)` of the matrices of the
+diagrams. -/
 theorem toMatrix_brauerActionOrth (x : BrauerAlgebra R (n : R) k) :
     LinearMap.toMatrix (tensorPowerBasis R n k) (tensorPowerBasis R n k)
         (brauerActionOrth R n k x) =
@@ -185,9 +194,9 @@ theorem toMatrix_brauerActionOrth (x : BrauerAlgebra R (n : R) k) :
       simp [BrauerAlgebra.basis_apply, brauerActionOrth_of, BrauerAlgebra.coeffLinearEquiv_apply]
   simpa using LinearMap.congr_fun h x
 
-/-- **A Brauer diagram on a monomial basis tensor.** The diagram `D` sends the basis tensor `e_u`
-to the sum of the basis tensors `e_v` for which the labelling `Sum.elim u v` is constant on the
-arcs of `D`. -/
+/-- *A Brauer diagram on a monomial basis tensor.* The diagram {lean}`D` sends the basis tensor
+$`e_u` to the sum of the basis tensors $`e_v` for which the labelling {forward_lean}`Sum.elim u v`
+is constant on the arcs of {lean}`D`. -/
 theorem brauerActionOrth_of_tensorPowerBasis (D : BrauerDiagram k) (u : Fin k → Fin n) :
     brauerActionOrth R n k (BrauerAlgebra.of D) (tensorPowerBasis R n k u) =
       ∑ v with D.IsConstantOnArcs (Sum.elim u v), tensorPowerBasis R n k v := by
@@ -196,8 +205,9 @@ theorem brauerActionOrth_of_tensorPowerBasis (D : BrauerDiagram k) (u : Fin k �
   rw [BrauerDiagram.orthogonalActionMatrix_apply]
   split_ifs <;> simp
 
-/-- **Permutation diagrams act by permuting the tensor factors.** The diagram of `σ` acts on
-`(Rⁿ)^{⊗k}` as `σ` does in the permutation action `TauCeti.permTensorAction`. -/
+/-- *Permutation diagrams act by permuting the tensor factors.* The diagram of {lean}`σ` acts on
+$`(R^n)^{\otimes k}` as {lean}`σ` does in the permutation action {name}`TauCeti.permTensorAction`.
+-/
 @[simp]
 theorem brauerActionOrth_of_permToBrauer (σ : Equiv.Perm (Fin k)) :
     brauerActionOrth R n k (BrauerAlgebra.of (permToBrauer σ)) = permTensorAction R n k σ := by
@@ -213,10 +223,10 @@ theorem brauerActionOrth_of_permToBrauer (σ : Equiv.Perm (Fin k)) :
     simp
   rw [hfilter, Finset.sum_singleton]
 
-/-- **The action restricts to the symmetric group.** Along the embedding
-`TauCeti.BrauerAlgebra.ofPerm` of the group algebra of `Sₖ`, the action of the Brauer algebra is
-the action `TauCeti.permTensorActionAlgHom` of the group algebra by permutations of the tensor
-factors. -/
+/-- *The action restricts to the symmetric group.* Along the embedding
+{name}`TauCeti.BrauerAlgebra.ofPerm` of the group algebra of $`S_k`, the action of the Brauer
+algebra is the action {name}`TauCeti.permTensorActionAlgHom` of the group algebra by permutations of
+the tensor factors. -/
 theorem brauerActionOrth_comp_ofPerm :
     (brauerActionOrth R n k).comp (BrauerAlgebra.ofPerm R (n : R) k) =
       permTensorActionAlgHom R n k := by
@@ -224,9 +234,10 @@ theorem brauerActionOrth_comp_ofPerm :
   rw [AlgHom.comp_apply, BrauerAlgebra.ofPerm_single, map_smul, one_smul,
     brauerActionOrth_of_permToBrauer, ← permTensorActionAlgHom_of, MonoidAlgebra.of_apply]
 
-/-- **Cap-cup diagrams act by the single-arc generators.** On two distinct strands `a` and `b`,
-the cap-cup diagram acts on `(Rⁿ)^{⊗k}` as the generator `TauCeti.orthogonalCupCapAt`, contracting
-the two slots against the dot product and re-expanding them through its copairing. -/
+/-- *Cap-cup diagrams act by the single-arc generators.* On two distinct strands {lean}`a` and
+{lean}`b`, the cap-cup diagram acts on $`(R^n)^{\otimes k}` as the generator
+{name}`TauCeti.orthogonalCupCapAt`, contracting the two slots against the dot product and
+re-expanding them through its copairing. -/
 @[simp]
 theorem brauerActionOrth_of_capCup {a b : Fin k} (hab : a ≠ b) :
     brauerActionOrth R n k (BrauerAlgebra.of (capCup a b)) = orthogonalCupCapAt R n k a b := by
@@ -250,11 +261,12 @@ theorem brauerActionOrth_of_capCup {a b : Fin k} (hab : a ≠ b) :
   · exact Finset.sum_eq_zero fun v hv => absurd
       ((BrauerDiagram.isConstantOnArcs_capCup_iff hab u v).mp (Finset.mem_filter.mp hv).2).1 hu
 
-/-- **The image of the Brauer algebra is generated by the permutations and one arc.** The image of
-`B_k(n)` in the endomorphisms of `(Rⁿ)^{⊗k}` is the subalgebra generated by the permutations of the
-tensor factors together with the single-arc generator `TauCeti.orthogonalCupCapAt` on any two
-distinct strands, because the Brauer algebra is generated by the permutation diagrams and one
-cap-cup diagram (`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`). -/
+/-- *The image of the Brauer algebra is generated by the permutations and one arc.* The image of
+$`B_k(n)` in the endomorphisms of $`(R^n)^{\otimes k}` is the subalgebra generated by the
+permutations of the tensor factors together with the single-arc generator
+{name}`TauCeti.orthogonalCupCapAt` on any two distinct strands, because the Brauer algebra is
+generated by the permutation diagrams and one cap-cup diagram
+({name}`TauCeti.BrauerAlgebra.adjoin_insert_of_capCup_range_of_permToBrauer`). -/
 theorem range_brauerActionOrth_eq_adjoin {a b : Fin k} (hab : a ≠ b) :
     (brauerActionOrth R n k).range =
       Algebra.adjoin R

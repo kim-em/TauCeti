@@ -9,51 +9,57 @@ public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.RealCou
 public import TauCeti.RepresentationTheory.CharacterTable.GL2.Field.Three
 -- Non-public: transporting the count of square roots of `1` along `GL₂(𝔽₃) ≃* GL₂(ZMod 3)`.
 import TauCeti.Algebra.Group.SquareRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Frobenius-Schur indicators of `GL₂(𝔽₃)`
+# The Frobenius-Schur indicators of $`\operatorname{GL}_2(\mathbb{F}_3)`
 
-The explicit character table `TauCeti.gl2FieldThreeCharacterTable` of `GL₂(𝔽₃)` has eight rows:
-the two linear characters, three cuspidal characters of degree `2`, the Steinberg character and its
-twist, both of degree `3`, and one principal series character of degree `4`. This file computes
-the Frobenius-Schur indicator `ν₂(χ) = |G|⁻¹ ∑_g χ(g²)` of every row: it is `0` on the two complex
-conjugate cuspidal rows `3` and `4`, and `1` on the six others. In particular, of the three cuspidal
-representations of degree `2`, one is orthogonal and two are of complex type, and `GL₂(𝔽₃)` has no
-irreducible representation of quaternionic type.
+The explicit character table {name}`TauCeti.gl2FieldThreeCharacterTable` of
+$`\operatorname{GL}_2(\mathbb{F}_3)` has eight rows: the two linear characters, three cuspidal
+characters of degree $`2`, the Steinberg character and its twist, both of degree $`3`, and one
+principal series character of degree $`4`. This file computes the Frobenius-Schur indicator
+$`\nu_2(\chi) = |G|^{-1} \sum_g \chi(g^2)` of every row: it is $`0` on the two complex conjugate
+cuspidal rows $`3` and $`4`, and $`1` on the six others. In particular, of the three cuspidal
+representations of degree $`2`, one is orthogonal and two are of complex type, and
+$`\operatorname{GL}_2(\mathbb{F}_3)` has no irreducible representation of quaternionic type.
 
 The values are forced by three facts.
 
-* A row has indicator `0` exactly when it is not real-valued
-  (`TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff` together with `TauCeti.conj_characterTable`).
-  Rows `3` and `4` take the values `∓i√2`, and every other row is integral. So rows `3` and `4`
-  have indicator `0` and the others have indicator `1` or `-1`.
-* The involution count `#{g : g² = 1} = ∑_χ ν₂(χ) χ(1)`
-  (`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`).
-* There are exactly `14` elements of `GL₂(𝔽₃)` whose square is `1`
-  (`TauCeti.card_squareRoot_one_GL_fin_two_of_card_eq_three`): the two central elements `±1` and
-  the twelve elements of the split class with characteristic polynomial `X² - 1`.
+* A row has indicator $`0` exactly when it is not real-valued
+  ({name}`TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff` together with
+  {name}`TauCeti.conj_characterTable`). Rows $`3` and $`4` take the values $`\mp i\sqrt{2}`, and
+  every other row is integral. So rows $`3` and $`4` have indicator $`0` and the others have
+  indicator $`1` or $`-1`.
+* The involution count $`\#\{g : g^2 = 1\} = \sum_\chi \nu_2(\chi) \chi(1)`
+  ({name}`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`).
+* There are exactly $`14` elements of $`\operatorname{GL}_2(\mathbb{F}_3)` whose square is $`1`
+  ({forward}`TauCeti.card_squareRoot_one_GL_fin_two_of_card_eq_three`): the two central elements
+  $`\pm1` and the twelve elements of the split class with characteristic polynomial $`X^2 - 1`.
 
-The degrees of the six real rows are `1, 1, 2, 3, 3, 4`, with sum `14`. A signed sum
-`±1 ± 1 ± 2 ± 3 ± 3 ± 4` equals `14` only when every sign is `+`, so every real row has
-indicator `1`.
+The degrees of the six real rows are $`1, 1, 2, 3, 3, 4`, with sum $`14`. A signed sum
+$`\pm1 \pm 1 \pm 2 \pm 3 \pm 3 \pm 4` equals $`14` only when every sign is $`+`, so every real row
+has indicator $`1`.
 
-The rows of `TauCeti.characterTable ℂ (GL (Fin 2) F)` are an abstract enumeration of the
-irreducible characters. They are matched with the rows of the explicit matrix by any bijection
-`σ` that carries one table to the other
-(`TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`), and the
-indicators are stated along every such `σ`.
+The rows of
+$`\operatorname{characterTable}(\mathbb{C}, \operatorname{GL}(\operatorname{Fin}(2), F))` are an
+abstract enumeration of the irreducible characters. They are matched with the rows of the explicit
+matrix by any bijection $`\sigma` that carries one table to the other
+({name}`TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`), and the
+indicators are stated along every such $`\sigma`.
 
 ## Main statements
 
-* `TauCeti.card_squareRoot_one_GL_fin_two_of_card_eq_three`: `GL₂(𝔽₃)` has fourteen solutions of
-  `g² = 1`.
-* **The Frobenius-Schur indicators of the rows of the table are `1, 1, 1, 0, 0, 1, 1, 1`**:
-  `TauCeti.frobeniusSchurIndicatorRow_eq_of_submatrix_eq_gl2FieldThreeCharacterTable`.
+* {forward}`TauCeti.card_squareRoot_one_GL_fin_two_of_card_eq_three`:
+  $`\operatorname{GL}_2(\mathbb{F}_3)` has fourteen solutions of $`g^2 = 1`.
+* *The Frobenius-Schur indicators of the rows of the table are $`1, 1, 1, 0, 0, 1, 1, 1`*:
+  {forward}`TauCeti.frobeniusSchurIndicatorRow_eq_of_submatrix_eq_gl2FieldThreeCharacterTable`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
 -/
 
 public section
@@ -64,8 +70,9 @@ namespace TauCeti
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- **`GL₂(𝔽₃)` has fourteen solutions of `g² = 1`**: the two central elements `1` and `-1`, and
-the twelve elements of the split semisimple class with characteristic polynomial `X² - 1`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_3)` has fourteen solutions of $`g^2 = 1`*: the two central
+elements $`1` and $`-1`, and the twelve elements of the split semisimple class with characteristic
+polynomial $`X^2 - 1`. -/
 theorem card_squareRoot_one_GL_fin_two_of_card_eq_three (hF : Fintype.card F = 3) :
     Nat.card {g : GL (Fin 2) F // g * g = 1} = 14 := by
   let e : ZMod 3 ≃+* F := ZMod.ringEquivOfPrime F Nat.prime_three hF
@@ -82,14 +89,15 @@ theorem card_squareRoot_one_GL_fin_two_of_card_eq_three (hF : Fintype.card F = 3
     rw [map_one])), Nat.card_congr ψ, Nat.card_eq_fintype_card]
   decide
 
-/-- **The Frobenius-Schur indicators of `GL₂(𝔽₃)`**: along any enumeration `σ` of the rows of the
-character table of `GL₂(F)`, for a field `F` with three elements, that turns it into the explicit
-matrix `TauCeti.gl2FieldThreeCharacterTable`, the rows have indicators `1, 1, 1, 0, 0, 1, 1, 1`.
+/-- *The Frobenius-Schur indicators of $`\operatorname{GL}_2(\mathbb{F}_3)`*: along any enumeration
+{lean}`σ` of the rows of the character table of $`\operatorname{GL}_2(F)`, for a field {lean}`F`
+with three elements, that turns it into the explicit matrix
+{name}`TauCeti.gl2FieldThreeCharacterTable`, the rows have indicators $`1, 1, 1, 0, 0, 1, 1, 1`.
 
 So the linear characters, the Steinberg character and its twist, the principal series character
-and the cuspidal character of row `2` are orthogonal, the two complex conjugate cuspidal characters
-of rows `3` and `4` are of complex type, and no row is quaternionic. Such an enumeration exists by
-`TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`. -/
+and the cuspidal character of row $`2` are orthogonal, the two complex conjugate cuspidal characters
+of rows $`3` and $`4` are of complex type, and no row is quaternionic. Such an enumeration exists by
+{name}`TauCeti.exists_equiv_submatrix_characterTable_eq_gl2FieldThreeCharacterTable`. -/
 theorem frobeniusSchurIndicatorRow_eq_of_submatrix_eq_gl2FieldThreeCharacterTable
     [Fintype (GL (Fin 2) F)] (hF : Fintype.card F = 3)
     (σ : Fin 8 ≃ Fin (Nat.card (ConjClasses (GL (Fin 2) F))))

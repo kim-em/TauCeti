@@ -9,51 +9,62 @@ public import TauCeti.RepresentationTheory.Character.Charpoly.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic.FieldOfValues
 public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic.PowerTwist
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.CanonicalExtension.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Galois conjugates and values of the canonical extension
 
-Let a finite group `S` act on a finite group `Γ` through `φ`, and let `ψ` be a canonical extension
-(`TauCeti.IsCanonicalExtension`) of an irreducible character `χ` of `Γ` to `Γ ⋊[φ] S`, over an
-algebraically closed field of characteristic zero.
+Let a finite group $`S` act on a finite group $`\Gamma` through $`\varphi`, and let $`\psi` be a
+canonical extension ({name}`TauCeti.IsCanonicalExtension`) of an irreducible character $`\chi` of
+$`\Gamma` to $`\Gamma \rtimes[\varphi] S`, over an algebraically closed field of characteristic
+zero.
 
-For `j` coprime to `|Γ ⋊ S|`, the canonical extension of `χ^{(j)} : g ↦ χ(g ^ j)` is
-`ψ^{(j)} : x ↦ ψ(x ^ j)` (`TauCeti.IsCanonicalExtension.apply_pow`): `ψ^{(j)}` is irreducible,
-extends `χ^{(j)}`, and every representation affording it has determinant `(det ρ(x)) ^ j` at `x`
-for a representation `ρ` affording `ψ` (`Representation.det_eq_det_pow_of_character_eq`), so it
-is still trivial on `S`.
+For $`j` coprime to $`|\Gamma \rtimes S|`, the canonical extension of
+$`\chi^{(j)} : g \mapsto \chi(g^j)` is $`\psi^{(j)} : x \mapsto \psi(x^j)`
+({forward}`TauCeti.IsCanonicalExtension.apply_pow`): $`\psi^{(j)}` is irreducible, extends
+$`\chi^{(j)}`, and every representation affording it has determinant $`(\det \rho(x))^j` at $`x` for
+a representation $`\rho` affording $`\psi` ({name}`Representation.det_eq_det_pow_of_character_eq`),
+so it is still trivial on $`S`.
 
-When `|Γ|` and `|S|` are coprime, this gives the values of `ψ` (Glauberman 1968, Theorem 2 (b),
-p. 1470). An automorphism of a cyclotomic field fixing the values of `χ` acts on characters
-through a power map `j` fixing `χ`, so by uniqueness of the canonical extension it fixes `ψ`. Hence
-`ℚ(ψ) = ℚ(χ)` (`TauCeti.IsCanonicalExtension.adjoin_range_eq`), the fields being read through
-`IsPrimitiveRoot.adjoin_range_eq_map_fixedField_cyclotomicPowerStabilizer`. On `S` every power map
-fixes `ψ`: by the Chinese remainder theorem a power `j` coprime to `|S|` agrees on `S` with a
-power `j'` that is `1` modulo `|Γ|`, and `j'` fixes `χ`. The same holds on a product `s g` with
-`g ∈ Γ` fixed by `s`, whose powers are computed coordinatewise: `ψ(s ^ j g) = ψ(s g)` for `j`
-coprime to `|S|` (`TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`). So `ψ ∘ inr` is a virtual
-character of `S` fixed by every power map, and `ψ(s)` is an integer
-(`TauCeti.IsCanonicalExtension.exists_int_eq_apply_inr`, through
-`TauCeti.exists_int_eq_of_forall_apply_pow_eq`). The Chinese remainder step, which lifts a power
-map coprime to `|S|` to a power map of `Γ ⋊ S` fixing `χ`, stands in for Glauberman's Lemma 1
-(`ℚ(ζ_m) ⊓ ℚ(ζ_n) = ℚ` for coprime `m`, `n`, `TauCeti.Cyclotomic.complexField_inf_eq_bot`):
-integrality only needs the cyclotomic field of order `|S|`, and no intersection of cyclotomic
-fields. The two statements together are `TauCeti.canonicalExtension_values`.
+When $`|\Gamma|` and $`|S|` are coprime, this gives the values of $`\psi` (Glauberman 1968, Theorem
+2 (b), p. 1470). An automorphism of a cyclotomic field fixing the values of $`\chi` acts on
+characters through a power map $`j` fixing $`\chi`, so by uniqueness of the canonical extension it
+fixes $`\psi`. Hence $`\mathbb{Q}(\psi) = \mathbb{Q}(\chi)`
+({forward}`TauCeti.IsCanonicalExtension.adjoin_range_eq`), the fields being read through
+{name}`IsPrimitiveRoot.adjoin_range_eq_map_fixedField_cyclotomicPowerStabilizer`. On $`S` every
+power map fixes $`\psi`: by the Chinese remainder theorem a power $`j` coprime to $`|S|` agrees on
+$`S` with a power $`j'` that is $`1` modulo $`|\Gamma|`, and $`j'` fixes $`\chi`. The same holds on
+a product $`s g` with $`g \in \Gamma` fixed by $`s`, whose powers are computed coordinatewise:
+$`\psi(s^j g) = \psi(s g)` for $`j` coprime to $`|S|`
+({forward}`TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`). So $`\psi \circ \operatorname{inr}`
+is a virtual character of $`S` fixed by every power map, and $`\psi(s)` is an integer
+({forward}`TauCeti.IsCanonicalExtension.exists_int_eq_apply_inr`, through
+{name}`TauCeti.exists_int_eq_of_forall_apply_pow_eq`). The Chinese remainder step, which lifts a
+power map coprime to $`|S|` to a power map of $`\Gamma \rtimes S` fixing $`\chi`, stands in for
+Glauberman's Lemma 1 ($`\mathbb{Q}(\zeta_m) \sqcap \mathbb{Q}(\zeta_n) = \mathbb{Q}` for coprime
+$`m`, $`n`,
+{name (scope := "TauCeti.NumberTheory.Cyclotomic.CoprimeCompositum")}`TauCeti.Cyclotomic.complexField_inf_eq_bot`):
+integrality only needs the cyclotomic field of order $`|S|`, and no intersection of cyclotomic
+fields. The two statements together are {forward}`TauCeti.canonicalExtension_values`.
 
 ## Main results
 
-* `TauCeti.IsCanonicalExtension.apply_pow`: the canonical extension of `χ^{(j)}` is `ψ^{(j)}`.
-* `TauCeti.IsCanonicalExtension.apply_pow_eq_self`: power maps fixing `χ` fix `ψ`.
-* `TauCeti.IsCanonicalExtension.adjoin_range_eq`: `ℚ(ψ) = ℚ(χ)`.
-* `TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`: `ψ(s ^ j g) = ψ(s g)` for `j` coprime to
-  `|S|` and `g` fixed by `s`.
-* `TauCeti.IsCanonicalExtension.exists_int_eq_apply_inr`: `ψ(s) ∈ ℤ` for `s ∈ S`.
-* `TauCeti.canonicalExtension_values`: both, for the canonical extension of
-  `TauCeti.existsUnique_canonicalExtension`.
+* {forward}`TauCeti.IsCanonicalExtension.apply_pow`: the canonical extension of $`\chi^{(j)}` is
+  $`\psi^{(j)}`.
+* {forward}`TauCeti.IsCanonicalExtension.apply_pow_eq_self`: power maps fixing $`\chi` fix $`\psi`.
+* {forward}`TauCeti.IsCanonicalExtension.adjoin_range_eq`: $`\mathbb{Q}(\psi) = \mathbb{Q}(\chi)`.
+* {forward}`TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`: $`\psi(s^j g) = \psi(s g)` for $`j`
+  coprime to $`|S|` and $`g` fixed by $`s`.
+* {forward}`TauCeti.IsCanonicalExtension.exists_int_eq_apply_inr`: $`\psi(s) \in \mathbb{Z}` for
+  $`s \in S`.
+* {forward}`TauCeti.canonicalExtension_values`: both, for the canonical extension of
+  {name}`TauCeti.existsUnique_canonicalExtension`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Theorem 2, p. 1470.
 -/
 
@@ -66,8 +77,9 @@ namespace TauCeti
 variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Group S] [Finite Γ]
   [Finite S] {φ : S →* MulAut Γ}
 
-/-- **Galois conjugates of the canonical extension.** For `j` coprime to `|Γ ⋊ S|`, if `ψ` is the
-canonical extension of `χ`, then `x ↦ ψ (x ^ j)` is the canonical extension of `g ↦ χ (g ^ j)`. -/
+/-- *Galois conjugates of the canonical extension.* For {lean}`j` coprime to $`|\Gamma \rtimes S|`,
+if {lean}`ψ` is the canonical extension of {lean}`χ`, then $`x \mapsto \psi (x^j)` is the canonical
+extension of $`g \mapsto \chi (g^j)`. -/
 theorem IsCanonicalExtension.apply_pow {χ : Γ → k} {ψ : Γ ⋊[φ] S → k}
     (hψ : IsCanonicalExtension φ χ ψ) {j : ℕ} (hj : j.Coprime (Nat.card (Γ ⋊[φ] S))) :
     IsCanonicalExtension φ (fun g => χ (g ^ j)) fun x => ψ (x ^ j) := by
@@ -80,9 +92,9 @@ theorem IsCanonicalExtension.apply_pow {χ : Γ → k} {ψ : Γ ⋊[φ] S → k}
   · rw [Representation.det_eq_det_pow_of_character_eq ρ ρ' fun y _ => by rw [hρ', hρ], hdet,
       one_pow]
 
-/-- **Power maps fixing `χ` fix its canonical extension.** For `|Γ|` and `|S|` coprime and `j`
-coprime to `|Γ ⋊ S|`, if `χ (g ^ j) = χ g` for every `g`, then the canonical extension `ψ` of `χ`
-satisfies `ψ (x ^ j) = ψ x` for every `x`. -/
+/-- *Power maps fixing {lean}`χ` fix its canonical extension.* For $`|\Gamma|` and $`|S|` coprime
+and {lean}`j` coprime to $`|\Gamma \rtimes S|`, if $`\chi (g^j) = \chi g` for every $`g`, then the
+canonical extension {lean}`ψ` of {lean}`χ` satisfies {lean}`ψ (x ^ j) = ψ x` for every {lean}`x`. -/
 theorem IsCanonicalExtension.apply_pow_eq_self (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ : Γ → k} (hχ : χ ∈ irreducibleCharacters k Γ) {ψ : Γ ⋊[φ] S → k}
     (hψ : IsCanonicalExtension φ χ ψ) {j : ℕ}
@@ -93,8 +105,9 @@ theorem IsCanonicalExtension.apply_pow_eq_self (hcop : (Nat.card Γ).Coprime (Na
   exact congrFun ((existsUnique_canonicalExtension hcop hχ hψ.apply_aut).unique h hψ) x
 
 omit [Finite Γ] [Finite S] in
-/-- A power `j'` that is `1` modulo `|Γ|` and `j` modulo `|S|`, for `j` coprime to `|S|`:
-it fixes every function on `Γ`, agrees with `j` on `S`, and is coprime to `|Γ ⋊ S|`. -/
+/-- A power $`j'` that is $`1` modulo $`|\Gamma|` and {lean}`j` modulo $`|S|`, for {lean}`j` coprime
+to $`|S|`: it fixes every function on {lean}`Γ`, agrees with {lean}`j` on {lean}`S`, and is coprime
+to $`|\Gamma \rtimes S|`. -/
 private theorem exists_pow_eq_self_and_pow_eq (hcop : (Nat.card Γ).Coprime (Nat.card S)) {j : ℕ}
     (hj : j.Coprime (Nat.card S)) :
     ∃ j' : ℕ, j'.Coprime (Nat.card (Γ ⋊[φ] S)) ∧ (∀ g : Γ, g ^ j' = g) ∧
@@ -107,9 +120,10 @@ private theorem exists_pow_eq_self_and_pow_eq (hcop : (Nat.card Γ).Coprime (Nat
   · rw [← pow_mod_natCard, h₁, pow_mod_natCard, pow_one]
   · rw [← pow_mod_natCard, h₂, pow_mod_natCard]
 
-/-- **Power maps of `S` on a commuting coset representative.** For `|Γ|` and `|S|` coprime, `j`
-coprime to `|S|` and `g ∈ Γ` fixed by `s`, the canonical extension `ψ` of an `S`-invariant
-irreducible character satisfies `ψ (inr (s ^ j) * inl g) = ψ (inr s * inl g)`. -/
+/-- *Power maps of {lean}`S` on a commuting coset representative.* For $`|\Gamma|` and $`|S|`
+coprime, {lean}`j` coprime to $`|S|` and $`g \in \Gamma` fixed by {lean}`s`, the canonical extension
+{lean}`ψ` of an {lean}`S`-invariant irreducible character satisfies
+{lean}`ψ (inr (s ^ j) * inl g) = ψ (inr s * inl g)`. -/
 theorem IsCanonicalExtension.apply_inr_pow_mul_inl (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ : Γ → k} (hχ : χ ∈ irreducibleCharacters k Γ) {ψ : Γ ⋊[φ] S → k}
     (hψ : IsCanonicalExtension φ χ ψ) {j : ℕ} (hj : j.Coprime (Nat.card S)) {s : S} {g : Γ}
@@ -118,9 +132,10 @@ theorem IsCanonicalExtension.apply_inr_pow_mul_inl (hcop : (Nat.card Γ).Coprime
   rw [← hψ.apply_pow_eq_self hcop hχ hj' (fun g => by rw [hΓ]) (inr s * inl g),
     inr_mul_inl_pow hg, hS, hΓ]
 
-/-- **The field of values of the canonical extension** (Glauberman 1968, Theorem 2 (b), p. 1470).
-For `|Γ|` and `|S|` coprime, the canonical extension `ψ` of an `S`-invariant irreducible character
-`χ` has the same field of values: `ℚ(ψ) = ℚ(χ)`. -/
+/-- *The field of values of the canonical extension* (Glauberman 1968, Theorem 2 (b), p. 1470). For
+$`|\Gamma|` and $`|S|` coprime, the canonical extension {lean}`ψ` of an {lean}`S`-invariant
+irreducible character {lean}`χ` has the same field of values:
+$`\mathbb{Q}(\psi) = \mathbb{Q}(\chi)`. -/
 theorem IsCanonicalExtension.adjoin_range_eq (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ : Γ → k} (hχ : χ ∈ irreducibleCharacters k Γ) {ψ : Γ ⋊[φ] S → k}
     (hψ : IsCanonicalExtension φ χ ψ) :
@@ -145,9 +160,9 @@ theorem IsCanonicalExtension.adjoin_range_eq (hcop : (Nat.card Γ).Coprime (Nat.
   · rintro _ ⟨g, rfl⟩
     exact ⟨inl g, congrFun (isCanonicalExtension_iff.1 hψ).2.1 g⟩
 
-/-- **The canonical extension is integer-valued on `S`** (Glauberman 1968, Theorem 2 (b),
-p. 1470). For `|Γ|` and `|S|` coprime, the canonical extension `ψ` of an `S`-invariant
-irreducible character takes an integer value at every element of `S`. -/
+/-- *The canonical extension is integer-valued on {lean}`S`* (Glauberman 1968, Theorem 2 (b), p.
+1470). For $`|\Gamma|` and $`|S|` coprime, the canonical extension {lean}`ψ` of an
+{lean}`S`-invariant irreducible character takes an integer value at every element of {lean}`S`. -/
 theorem IsCanonicalExtension.exists_int_eq_apply_inr (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ : Γ → k} (hχ : χ ∈ irreducibleCharacters k Γ) {ψ : Γ ⋊[φ] S → k}
     (hψ : IsCanonicalExtension φ χ ψ) (s : S) :
@@ -160,9 +175,10 @@ theorem IsCanonicalExtension.exists_int_eq_apply_inr (hcop : (Nat.card Γ).Copri
         hψ.apply_inr_pow_mul_inl hcop hχ hj (s := t) (map_one _))
     s
 
-/-- **Values of the canonical extension** (Glauberman 1968, Theorem 2 (b), p. 1470). For `|Γ|`
-and `|S|` coprime, the canonical extension `ψ` of an `S`-invariant irreducible character `χ` has
-the same field of values as `χ`, and its values on `S` are integers. -/
+/-- *Values of the canonical extension* (Glauberman 1968, Theorem 2 (b), p. 1470). For $`|\Gamma|`
+and $`|S|` coprime, the canonical extension {lean}`ψ` of an {lean}`S`-invariant irreducible
+character {lean}`χ` has the same field of values as {lean}`χ`, and its values on {lean}`S` are
+integers. -/
 theorem canonicalExtension_values (hcop : (Nat.card Γ).Coprime (Nat.card S)) {χ : Γ → k}
     (hχ : χ ∈ irreducibleCharacters k Γ) {ψ : Γ ⋊[φ] S → k} (hψ : IsCanonicalExtension φ χ ψ) :
     adjoin ℚ (Set.range ψ) = adjoin ℚ (Set.range χ) ∧ ∀ s : S, ∃ z : ℤ, ψ (inr s) = z :=

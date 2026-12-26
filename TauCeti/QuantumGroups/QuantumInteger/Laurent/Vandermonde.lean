@@ -8,19 +8,21 @@ module
 public import TauCeti.QuantumGroups.QuantumInteger.Laurent.Binomial
 public import Mathlib.Algebra.BigOperators.NatAntidiagonal
 
+set_option doc.verso true
+
 /-!
 # Signed Laurent quantum Vandermonde convolution
 
 The symmetric Laurent Gaussians satisfy
-`[m+n choose r]_v = ∑_{a+b=r} v^(n*a-m*b) [m choose a]_v [n choose b]_v`
-for all integers `m` and `n`. Working in `ℤ[v, v⁻¹]` makes the identity available
-at every unit specialization, without dividing by quantum factorials. In particular,
-negative toral weights and roots of unity are included.
+$`\begin{bmatrix} m+n \\ r \end{bmatrix}_v = \sum_{a+b=r} v^{n a - m b} \begin{bmatrix} m \\ a \end{bmatrix}_v \begin{bmatrix} n \\ b \end{bmatrix}_v`
+for all integers $`m` and $`n`. Working in $`\mathbb{Z}[v, v^{-1}]` makes the identity available at
+every unit specialization, without dividing by quantum factorials. In particular, negative toral
+weights and roots of unity are included.
 
 The proof extends the Pascal-recurrence argument of
-`TauCeti.quantumBinomial_add_left_eq` to signed upper arguments: downward induction
-uses that every Laurent monomial is a unit. The normalization is that of G. Lusztig,
-*Introduction to Quantum Groups*, §§1.3 and 34.
+{name (scope := "TauCeti.QuantumGroups.QuantumInteger.Vandermonde")}`TauCeti.quantumBinomial_add_left_eq`
+to signed upper arguments: downward induction uses that every Laurent monomial is a unit. The
+normalization is that of G. Lusztig, _Introduction to Quantum Groups_, §§1.3 and 34.
 -/
 
 public section
@@ -73,8 +75,8 @@ private theorem signedVandermonde_succ (m n : ℤ) (r : ℕ) :
   rw [hb]
   abel
 
-/-- **Signed quantum Vandermonde convolution** in the Laurent ring. Both upper arguments
-may be negative; the exponent in the summand is `n*a-m*b`. -/
+/-- *Signed quantum Vandermonde convolution* in the Laurent ring. Both upper arguments
+may be negative; the exponent in the summand is $`n\cdot a-m\cdot b`. -/
 theorem signedLaurentQuantumBinomial_add_left_eq (m n : ℤ) (r : ℕ) :
     signedLaurentQuantumBinomial (m + n) r =
       ∑ p ∈ antidiagonal r, T (n * p.1 - m * p.2) *

@@ -8,12 +8,14 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Pentagon
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.FamilyTensor
 
+set_option doc.verso true
+
 /-!
 # Complete coordinates for the fully left-associated fourfold tensor
 
 The existing binary and left triple Clebsch–Gordan equivalences assemble every
-finite channel of `((L_m ⊗ L_n) ⊗ L_p) ⊗ L_r`. Each channel has exactly the
-indices and sign parentheses of `clebschGordanQuadLeftInclusion`.
+finite channel of $`((L_m \otimes L_n) \otimes L_p) \otimes L_r`. Each channel has exactly the
+indices and sign parentheses of {name}`TauCeti.UqSl2.clebschGordanQuadLeftInclusion`.
 -/
 
 public noncomputable section

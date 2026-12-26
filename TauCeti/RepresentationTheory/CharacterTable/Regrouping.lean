@@ -8,45 +8,51 @@ module
 public import Mathlib.LinearAlgebra.DirectSum.Finite
 public import TauCeti.RepresentationTheory.CharacterTable.Multiplicity
 import TauCeti.RepresentationTheory.Rep.DirectSum.AsModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The regrouping of a representation into copies of the irreducible models
 
-Let `G` be a finite group and `k` an algebraically closed field in which `|G|` is invertible, and
-let `Zᵢ = TauCeti.irreducibleRepresentation k i` be the chosen irreducible representations, one for
-each row `i` of the character table. `Representation.nonempty_regrouping` regroups a
-finite-dimensional representation `ρ`, as a `k[G]`-module, into `m_ρ(i)` copies of each `Zᵢ`, where
-`m_ρ(i)` is the intrinsic multiplicity `Representation.intrinsicMultiplicity ρ i`.
+Let $`G` be a finite group and $`k` an algebraically closed field in which $`|G|` is invertible, and
+let $`Z_i` = {name}`TauCeti.irreducibleRepresentation` applied to $`k` and $`i` be the chosen
+irreducible representations, one for each row $`i` of the character table.
+{name}`Representation.nonempty_regrouping` regroups a finite-dimensional representation $`\rho`, as
+a $`k[G]`-module, into $`m_{\rho}(i)` copies of each $`Z_i`, where $`m_{\rho}(i)` is the intrinsic
+multiplicity $`\operatorname{intrinsicMultiplicity}(\rho, i)`
+({name}`Representation.intrinsicMultiplicity`).
 
-This file transports that regrouping from group-algebra modules back to representations, through
-the direct-sum comparison `Representation.directSumAsModuleEquiv` and
-`TauCeti.Representation.equivOfAsModuleLinearEquiv`. The summands are indexed by the pairs `(i, j)`
-with `j : Fin (m_ρ(i))`, the summand at `(i, j)` being the `j`-th copy of `Zᵢ`. The result appears
-in three forms:
+This file transports that regrouping from group-algebra modules back to representations, through the
+direct-sum comparison {name}`Representation.directSumAsModuleEquiv` and
+{name}`TauCeti.Representation.equivOfAsModuleLinearEquiv`. The summands are indexed by the pairs
+$`(i, j)` with $`j : \operatorname{Fin}(m_{\rho}(i))`, the summand at $`(i, j)` being the $`j`-th
+copy of $`Z_i`. The result appears in three forms:
 
-* as an equivalence of representations `ρ ≃ ⨁_(i, j) Zᵢ` with the concrete direct-sum
-  representation `Representation.directSum`;
-* as an isomorphism in `FDRep k G`, the categorical mirror;
-* internally, as a decomposition of the carrier of `ρ` into an internal direct sum of
-  subrepresentations, `m_ρ(i)` of them equivalent to `Zᵢ`. They are the images of the summands of
-  the direct sum under the equivalence of the first form, by the general
-  `Representation.Equiv.exists_isInternal`.
+* as an equivalence of representations $`\rho \simeq \bigoplus_{(i, j)} Z_i` with the concrete
+  direct-sum representation {name}`Representation.directSum`;
+* as an isomorphism in {name}`FDRep` $`k` $`G`, the categorical mirror;
+* internally, as a decomposition of the carrier of $`\rho` into an internal direct sum of
+  subrepresentations, $`m_{\rho}(i)` of them equivalent to $`Z_i`. They are the images of the
+  summands of the direct sum under the equivalence of the first form, by the general
+  {name}`Representation.Equiv.exists_isInternal`.
 
 Only the existence of these decompositions is intrinsic: choosing one amounts to choosing bases of
 the multiplicity spaces.
 
 ## Main results
 
-* `Representation.nonempty_equiv_directSum_irreducibleRepresentation`: a finite-dimensional `ρ` is
-  equivalent to the direct sum of `m_ρ(i)` copies of each `Zᵢ`.
-* `FDRep.nonempty_iso_directSum_irreducibleRepresentation`: the same statement in `FDRep k G`.
-* `Representation.exists_isInternal_equiv_irreducibleRepresentation`: the carrier of a
-  finite-dimensional `ρ` is an internal direct sum of subrepresentations, indexed by the pairs
-  `(i, j)` with `j < m_ρ(i)`, the one at `(i, j)` being equivalent to `Zᵢ`.
+* {forward}`Representation.nonempty_equiv_directSum_irreducibleRepresentation`: a finite-dimensional
+  $`\rho` is equivalent to the direct sum of $`m_{\rho}(i)` copies of each $`Z_i`.
+* {forward}`FDRep.nonempty_iso_directSum_irreducibleRepresentation`: the same statement in
+  {name}`FDRep` $`k` $`G`.
+* {forward}`Representation.exists_isInternal_equiv_irreducibleRepresentation`: the carrier of a
+  finite-dimensional $`\rho` is an internal direct sum of subrepresentations, indexed by the pairs
+  $`(i, j)` with $`j < m_{\rho}(i)`, the one at $`(i, j)` being equivalent to $`Z_i`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §2.4, formula (2.31),
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §2.4, formula (2.31),
   and §3.4 for the dictionary between representations and group-algebra modules.
 -/
 
@@ -65,10 +71,11 @@ variable {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [Group G]
   [Invertible (Nat.card G : k)]
 variable {V : Type w} [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 
-/-- **The regrouping of a representation.** A finite-dimensional representation `ρ` is equivalent
-to the direct sum of `m_ρ(i)` copies of each irreducible model `Zᵢ`: the summands are indexed by
-the pairs `(i, j)` with `j : Fin (m_ρ(i))`, and the summand at `(i, j)` is `Zᵢ`. This is
-`Representation.nonempty_regrouping` transported from group-algebra modules to representations. -/
+/-- *The regrouping of a representation.* A finite-dimensional representation {lean}`ρ` is
+equivalent to the direct sum of $`m_{\rho}(i)` copies of each irreducible model $`Z_i`: the summands
+are indexed by the pairs $`(i, j)` with $`j : \operatorname{Fin}(m_{\rho}(i))`, and the summand at
+$`(i, j)` is $`Z_i`. This is {name}`Representation.nonempty_regrouping` transported from
+group-algebra modules to representations. -/
 theorem nonempty_equiv_directSum_irreducibleRepresentation [FiniteDimensional k V] :
     Nonempty (ρ.Equiv (directSum fun p : Σ i, Fin (ρ.intrinsicMultiplicity i) ↦
       irreducibleRepresentation k p.1)) := by
@@ -83,10 +90,10 @@ theorem nonempty_equiv_directSum_irreducibleRepresentation [FiniteDimensional k 
       (directSumAsModuleEquiv fun p : Σ i, Fin (ρ.intrinsicMultiplicity i) ↦
         irreducibleRepresentation k p.1).symm⟩
 
-/-- **The internal regrouping.** The carrier of a finite-dimensional representation `ρ` is the
-internal direct sum of a family of subrepresentations indexed by the pairs `(i, j)` with
-`j : Fin (m_ρ(i))`, the subrepresentation at `(i, j)` being equivalent to the model `Zᵢ`. In
-particular `m_ρ(i)` of the summands are equivalent to `Zᵢ`. -/
+/-- *The internal regrouping.* The carrier of a finite-dimensional representation {lean}`ρ` is the
+internal direct sum of a family of subrepresentations indexed by the pairs $`(i, j)` with
+$`j : \operatorname{Fin}(m_{\rho}(i))`, the subrepresentation at $`(i, j)` being equivalent to the
+model $`Z_i`. In particular $`m_{\rho}(i)` of the summands are equivalent to $`Z_i`. -/
 theorem exists_isInternal_equiv_irreducibleRepresentation [FiniteDimensional k V] :
     ∃ W : (Σ i, Fin (ρ.intrinsicMultiplicity i)) → Subrepresentation ρ,
       IsInternal (fun p ↦ (W p).toSubmodule) ∧
@@ -102,9 +109,9 @@ open TauCeti
 variable {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [Group G]
   [Invertible (Nat.card G : k)]
 
-/-- **The regrouping in `FDRep k G`.** Every object `V` of `FDRep k G` is isomorphic to the direct
-sum of `m_V(i)` copies of each irreducible model `Zᵢ`, indexed by the pairs `(i, j)` with
-`j : Fin (m_V(i))`. -/
+/-- *The regrouping in {lean}`FDRep k G`.* Every object {lean}`V` of {lean}`FDRep k G` is isomorphic
+to the direct sum of $`m_V(i)` copies of each irreducible model $`Z_i`, indexed by the pairs
+$`(i, j)` with $`j : \operatorname{Fin}(m_V(i))`. -/
 theorem nonempty_iso_directSum_irreducibleRepresentation (V : FDRep k G) :
     Nonempty (V ≅ FDRep.of (Representation.directSum
       fun p : Σ i, Fin (Representation.intrinsicMultiplicity V.ρ i) ↦

@@ -6,55 +6,61 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Eigenrow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius formula for product-one triples
 
-Fix a finite group `G` and three conjugacy classes `C₀`, `C₁`, `C∞` of it. The **product-one
-triples** of that data are the triples `(x, y, z)` with `x ∈ C₀`, `y ∈ C₁`, `z ∈ C∞` and
-`z * y * x = 1`. They are the finite shadow of a covering of the sphere branched over three points
-with prescribed local monodromy, and counting them is the first step in counting such coverings.
+Fix a finite group $`G` and three conjugacy classes $`C_0`, $`C_1`, $`C_\infty` of it. The
+*product-one triples* of that data are the triples $`(x, y, z)` with $`x \in C_0`, $`y \in C_1`,
+$`z \in C_\infty` and $`z \cdot y \cdot x = 1`. They are the finite shadow of a covering of the
+sphere branched over three points with prescribed local monodromy, and counting them is the first
+step in counting such coverings.
 
 Two counts are proved here.
 
-* Splitting a triple into its last entry and a factorization `y * x = z⁻¹` counts the triples as
-  `|C∞|` times a structure constant of the class algebra (`TauCeti.card_productOneTriples`).
+* Splitting a triple into its last entry and a factorization $`y \cdot x = z^{-1}` counts the
+  triples as $`|C_\infty|` times a structure constant of the class algebra
+  ({forward}`TauCeti.card_productOneTriples`).
 * Feeding that structure constant through the central characters turns the count into a sum over
-  the irreducible characters, the **Frobenius formula**
-  (`TauCeti.card_productOneTriples_eq_sum_characterTable`)
+  the irreducible characters, the *Frobenius formula*
+  ({forward}`TauCeti.card_productOneTriples_eq_sum_characterTable`)
 
-  `#{(x, y, z) | …} = (|C₀| · |C₁| · |C∞| / |G|) · ∑_χ χ(C₀) χ(C₁) χ(C∞) / χ(1)`.
+  $`\#\{(x, y, z) \mid \ldots\} = \frac{|C_0| \cdot |C_1| \cdot |C_\infty|}{|G|} \cdot \sum_\chi \frac{\chi(C_0)\, \chi(C_1)\, \chi(C_\infty)}{\chi(1)}`.
 
 The route is the class algebra rather than a direct manipulation of characters: the values of a
 central character on the class sums are a common left eigenrow of the class-multiplication matrices
-(`TauCeti.isClassEigenrow_centralCharacterTable`), which is exactly the structure-constant identity
-`∑_C aᵢⱼC ω(K_C) = ω(K_Cᵢ) ω(K_Cⱼ)`; the second orthogonality relation inverts it, and
-`TauCeti.centralCharacterTable_eq_div` converts between `ω` and the character table. Characteristic
-zero enters only through that conversion, which divides by the degrees `χ(1)`.
+({name}`TauCeti.isClassEigenrow_centralCharacterTable`), which is exactly the structure-constant
+identity $`\sum_C a_{ijC}\, \omega(K_C) = \omega(K_{C_i})\, \omega(K_{C_j})`; the second
+orthogonality relation inverts it, and {name}`TauCeti.centralCharacterTable_eq_div` converts between
+$`\omega` and the character table. Characteristic zero enters only through that conversion, which
+divides by the degrees $`\chi(1)`.
 
 What the count is not: it counts triples, not isomorphism classes; it puts no generation condition
-on the three entries; and its data are three conjugacy classes of `G`, not three cycle types. For a
-permutation group `G` the two differ: a single cycle type of the ambient symmetric group can split
-into several `G`-conjugacy classes, and then a count of triples of prescribed cycle types is a sum
+on the three entries; and its data are three conjugacy classes of $`G`, not three cycle types. For a
+permutation group $`G` the two differ: a single cycle type of the ambient symmetric group can split
+into several $`G`-conjugacy classes, and then a count of triples of prescribed cycle types is a sum
 of several of these counts.
 
 ## Main definitions
 
-* `TauCeti.productOneTriples`: the triples with entries in three prescribed conjugacy classes whose
-  product, in the order `z * y * x`, is `1`.
+* {forward}`TauCeti.productOneTriples`: the triples with entries in three prescribed conjugacy
+  classes whose product, in the order $`z \cdot y \cdot x`, is $`1`.
 
 ## Main statements
 
-* `TauCeti.card_productOneTriples`: the count as `|C∞|` times a structure constant.
-* `TauCeti.structureConstant_eq_sum_characterTable`: the structure constants of the class algebra,
-  read off the character table.
-* `TauCeti.card_productOneTriples_eq_sum_characterTable`: the Frobenius formula.
+* {forward}`TauCeti.card_productOneTriples`: the count as $`|C_\infty|` times a structure constant.
+* {forward}`TauCeti.structureConstant_eq_sum_characterTable`: the structure constants of the class
+  algebra, read off the character table.
+* {forward}`TauCeti.card_productOneTriples_eq_sum_characterTable`: the Frobenius formula.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Problem 3.9.
-* J.-P. Serre, *Topics in Galois Theory*, 2nd ed. (2008), §7.2.
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications* (2004), §5.3, for the
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Problem 3.9.
+* J.-P. Serre, _Topics in Galois Theory_, 2nd ed. (2008), §7.2.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_ (2004), §5.3, for the
   use of the formula in counting coverings.
 -/
 
@@ -68,8 +74,9 @@ section Count
 
 variable {G : Type v} [Group G] [Fintype G] [DecidableEq G]
 
-/-- The **product-one triples** with entries in the conjugacy classes `C₀`, `C₁`, `C∞`: the triples
-`(x, y, z)` with `x ∈ C₀`, `y ∈ C₁`, `z ∈ C∞` and `z * y * x = 1`.
+/-- The *product-one triples* with entries in the conjugacy classes $`C_0`, $`C_1`, $`C_\infty`: the
+triples $`(x, y, z)` with $`x \in C_0`, $`y \in C_1`, $`z \in C_\infty` and
+$`z \cdot y \cdot x = 1`.
 
 The order of the product is the one in which a triple of loops around three branch points
 concatenates to a nullhomotopic loop. -/
@@ -84,9 +91,9 @@ theorem mem_productOneTriples {C0 C1 Cinf : ConjClasses G} {p : G × G × G} :
         p.2.2 * p.2.1 * p.1 = 1 := by
   simp [productOneTriples]
 
-/-- **The product-one triples fibre over their last entry.** Over `z ∈ C∞` the fibre consists of the
-factorizations `y * x = z⁻¹` with `y ∈ C₁` and `x ∈ C₀`, so a structure constant of the class
-algebra counts it, independently of `z`. -/
+/-- *The product-one triples fibre over their last entry.* Over $`z \in C_\infty` the fibre consists
+of the factorizations $`y \cdot x = z^{-1}` with $`y \in C_1` and $`x \in C_0`, so a structure
+constant of the class algebra counts it, independently of $`z`. -/
 theorem card_productOneTriples (C0 C1 Cinf : ConjClasses G) :
     (productOneTriples C0 C1 Cinf).card =
       Nat.card Cinf.carrier * structureConstant C1 C0 Cinf⁻¹ := by
@@ -127,12 +134,13 @@ section Frobenius
 variable {k : Type u} {G : Type v} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Fintype G]
   [DecidableEq G] [Invertible (Nat.card G : k)]
 
-/-- **The structure constants of the class algebra, read off the character table.** The number of
-factorizations `x * y = g` with `x ∈ Cᵢ`, `y ∈ Cⱼ` and `g` a representative of `Cₖ` is
+/-- *The structure constants of the class algebra, read off the character table.* The number of
+factorizations $`x \cdot y = g` with $`x \in C_i`, $`y \in C_j` and $`g` a representative of $`C_k`
+is
 
-`(|Cᵢ| · |Cⱼ| / |G|) · ∑_χ χ(Cᵢ) χ(Cⱼ) χ(Cₖ⁻¹) / χ(1)`,
+$`(|C_i| \cdot |C_j| / |G|) \cdot \sum_{\chi} \chi(C_i) \chi(C_j) \chi(C_k^{-1}) / \chi(1)`,
 
-the sum running over the irreducible characters of `G`. -/
+the sum running over the irreducible characters of {lean}`G`. -/
 theorem structureConstant_eq_sum_characterTable (Ci Cj Ck : ConjClasses G) :
     (structureConstant Ci Cj Ck : k) =
       (Nat.card Ci.carrier : k) * Nat.card Cj.carrier / Nat.card G *
@@ -185,12 +193,12 @@ theorem structureConstant_eq_sum_characterTable (Ci Cj Ck : ConjClasses G) :
       card_carrier_mul_sum_characterTable_mul_characterTable_inv, mul_comm]
   rw [div_mul_eq_mul_div, eq_div_iff hG, ← hS₁, hS₂, mul_comm]
 
-/-- **The Frobenius formula.** The number of triples `(x, y, z)` with `x ∈ C₀`, `y ∈ C₁`,
-`z ∈ C∞` and `z * y * x = 1` is
+/-- *The Frobenius formula.* The number of triples $`(x, y, z)` with $`x \in C_0`, $`y \in C_1`,
+$`z \in C_\infty` and $`z \cdot y \cdot x = 1` is
 
-`(|C₀| · |C₁| · |C∞| / |G|) · ∑_χ χ(C₀) χ(C₁) χ(C∞) / χ(1)`,
+$`\frac{|C_0| \cdot |C_1| \cdot |C_\infty|}{|G|} \cdot \sum_\chi \frac{\chi(C_0)\, \chi(C_1)\, \chi(C_\infty)}{\chi(1)}`,
 
-the sum running over the irreducible characters of `G`. -/
+the sum running over the irreducible characters of {lean}`G`. -/
 theorem card_productOneTriples_eq_sum_characterTable (C0 C1 Cinf : ConjClasses G) :
     ((productOneTriples C0 C1 Cinf).card : k) =
       (Nat.card C0.carrier : k) * Nat.card C1.carrier * Nat.card Cinf.carrier / Nat.card G *

@@ -13,6 +13,8 @@ import TauCeti.RepresentationTheory.CharacterTable.Coset.NormOne
 import TauCeti.RepresentationTheory.CharacterTable.Coset.Orthogonality
 import TauCeti.RepresentationTheory.CharacterTable.CyclicQuotient
 
+set_option doc.verso true
+
 /-!
 # Signed irreducible extensions on a prime-index coset
 
@@ -27,10 +29,10 @@ This form is useful when identifying virtual characters obtained by Shintani des
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 6: Gallagher's correspondence.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 6: Gallagher's correspondence.
 * The norm-one theorem with a complex coefficient in the split prime-index case is due to
   L. Alpöge's Lean formalization of the Riemann hypothesis for Dirichlet L-functions,
-  <https://github.com/leanprover-community/riemann-hypothesis>.
+  {url}`https://github.com/leanprover-community/riemann-hypothesis`.
 -/
 
 public section

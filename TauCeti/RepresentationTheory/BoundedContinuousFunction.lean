@@ -11,10 +11,12 @@ public import Mathlib.Topology.ContinuousMap.Bounded.Normed
 public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.Topology.ContinuousMap.Bounded.Normed
 
+set_option doc.verso true
+
 /-!
 # Right translation of bounded continuous functions
 
-Right translation acts on bounded continuous functions by `R(g) f(x) = f(xg)`.
+Right translation acts on bounded continuous functions by $`R(g) f(x) = f(xg)`.
 Surjective right translations preserve the supremum norm. Right translation preserves the
 subspace of functions invariant under left translation by a set of elements.
 Restricting the translating monoid along a homomorphism
@@ -63,8 +65,8 @@ private theorem mem_iInf_fixedSubmodule_mulLeft_iff (S : Set G) (f : G →ᵇ V)
 
 variable (𝕜 V) {H : Type*} [Monoid H] (S : Set G) (i : H →* G)
 
-/-- Bounded continuous functions invariant under left translation by elements of `S`,
-with right translation restricted along `i`. -/
+/-- Bounded continuous functions invariant under left translation by elements of {lean}`S`,
+with right translation restricted along {lean}`i`. -/
 noncomputable def leftInvariantSubrepresentation :
     Subrepresentation ((rightRegular 𝕜 V G).comp i) where
   toSubmodule := ⨅ γ : S,

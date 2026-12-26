@@ -12,31 +12,36 @@ import TauCeti.Geometry.Manifold.Instances.UnitsOfNormedAlgebra
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.Analytic
 import TauCeti.Topology.Algebra.Module.FiniteDimension
 import Mathlib.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Analytic and algebraic differentials of rational representations
 
 For a rational representation of the complex general linear group, differentiation of its
 holomorphic action at the identity agrees with the algebraic differential obtained from its
-coordinate-algebra comodule. The comparison uses the native open-submanifold charts on `GLₙ(ℂ)`.
+coordinate-algebra comodule. The comparison uses the native open-submanifold charts on
+$`\operatorname{GL}_n(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.IsRationalRep.mvfderiv_dual_apply_one`: the comparison for matrix coefficients,
+* {forward}`TauCeti.IsRationalRep.mvfderiv_dual_apply_one`: the comparison for matrix coefficients,
   without a norm on the representation space.
-* `TauCeti.IsRationalRep.mvfderiv_apply_one`: the comparison for the orbit of each vector.
-* `TauCeti.IsRationalRep.mvfderiv_toContinuousLinearMap_one`: the operator-valued comparison.
-* `TauCeti.IsRationalRep.exists_linearEquiv_mvfderiv_glIrreducible`: the actual analytic
+* {forward}`TauCeti.IsRationalRep.mvfderiv_apply_one`: the comparison for the orbit of each vector.
+* {forward}`TauCeti.IsRationalRep.mvfderiv_toContinuousLinearMap_one`: the operator-valued
+  comparison.
+* {forward}`TauCeti.IsRationalRep.exists_linearEquiv_mvfderiv_glIrreducible`: the actual analytic
   differential intertwines with the action on the named highest-weight module.
 
 ## References
 
-* `TauCeti.RepresentationTheory.ClassicalGroups.Weight.Differential`, for the rational
+* {module}`TauCeti.RepresentationTheory.ClassicalGroups.Weight.Differential`, for the rational
   highest-weight classification used in the analytic intertwining statement.
 
-* B. C. Hall, *Lie Groups, Lie Algebras, and Representations*, 2nd ed., Springer GTM 222 (2015),
+* B. C. Hall, _Lie Groups, Lie Algebras, and Representations_, 2nd ed., Springer GTM 222 (2015),
   §3.5, Theorem 3.28: the induced Lie algebra map is the derivative at the identity.
-* T. Bröcker and T. tom Dieck, *Representations of Compact Lie Groups*, Springer GTM 98 (1985),
+* T. Bröcker and T. tom Dieck, _Representations of Compact Lie Groups_, Springer GTM 98 (1985),
   Chapter III, §8, Propositions (8.6)–(8.7), pp.154–155, for holomorphic representations of the
   classical complexifications.
 -/
@@ -211,7 +216,7 @@ theorem mvfderiv_toContinuousLinearMap_one (hσ : IsRationalRep σ)
     _ = _ := by rw [mvfderiv_apply_one hσ, Module.End.toContinuousLinearMap_apply]
 
 
-/-- An irreducible rational representation with highest weight `λ` has a linear equivalence
+/-- An irreducible rational representation with highest weight $`\lambda` has a linear equivalence
 with the named highest-weight module that intertwines the manifold derivative of its action. -/
 theorem exists_linearEquiv_mvfderiv_glIrreducible (hσ : IsRationalRep σ)
     [σ.IsIrreducible] {l : DominantWeight n} {w : V} (hw0 : w ≠ 0)

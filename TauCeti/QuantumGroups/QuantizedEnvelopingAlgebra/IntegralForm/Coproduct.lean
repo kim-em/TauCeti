@@ -8,41 +8,51 @@ module
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.IntegralForm
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.ToralBinomial.Coproduct
 public import TauCeti.Algebra.HopfAlgebra.Form
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral form is stable under the Hopf operations
 
-Let `A = ℤ[v, v⁻¹]`, let `K` be a field with an `A`-algebra structure, `v = laurentParameter K`,
-and let `U_A ⊆ U_v` be Lusztig's integral form (`TauCeti.QuantizedEnvelopingAlgebra.integralForm`).
-This file proves that the coproduct `Δ` of `U_v` maps `U_A` into the image of
-`Subalgebra.tensorSquareMap K U_A : U_A ⊗[A] U_A → U_v ⊗[K] U_v`, the `A`-span of the tensors
-`x ⊗ y` with `x, y ∈ U_A`. With the stability under the counit and the antipode from
-`IntegralForm.lean`, `U_A` is stable under the Hopf operations of `U_v` in the sense of
-`Subalgebra.IsStableUnderHopfOps`.
+Let $`A = \mathbb{Z}[v, v^{-1}]`, let $`K` be a field with an $`A`-algebra structure,
+$`v = \operatorname{laurentParameter}(K)`, and let $`U_A \subseteq U_v` be Lusztig's integral form
+({name}`TauCeti.QuantizedEnvelopingAlgebra.integralForm`). This file proves that the coproduct
+$`\Delta` of $`U_v` maps $`U_A` into the image of {name}`Subalgebra.tensorSquareMap` applied to $`K`
+and $`U_A`, a map $`U_A \otimes_{A} U_A \to U_v \otimes_{K} U_v`, the $`A`-span of the tensors
+$`x \otimes y` with $`x, y \in U_A`. With the stability under the counit and the antipode from
+{module}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.IntegralForm`, $`U_A` is stable under the
+Hopf operations of $`U_v` in the sense of {name}`Subalgebra.IsStableUnderHopfOps`.
 
-The divided powers `Eᵢ^(m)` and `Fᵢ^(m)` have the integral coproducts
-`comulAlgHom_quantumDividedPower_e` and `comulAlgHom_quantumDividedPower_f` when `[m]_(vᵢ)! ≠ 0`,
-and the toral binomials the integral coproduct `comulAlgHom_toralBinomial` when its denominators
-`u^s - u^(-s)` are nonzero. In the remaining cases the generator is zero, by the field convention
-`0⁻¹ = 0`, and its coproduct lies in the image trivially.
+The divided powers $`E_i^m` and $`F_i^m` have the integral coproducts
+{name (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_quantumDividedPower_e)}`comulAlgHom_quantumDividedPower_e`
+and
+{name (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_quantumDividedPower_f)}`comulAlgHom_quantumDividedPower_f`
+when $`[m]_{v_i}! \ne 0`, and the toral binomials the integral coproduct
+{name (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_toralBinomial)}`comulAlgHom_toralBinomial`
+when its denominators $`u^s - u^{-s}` are nonzero. In the remaining cases the generator is zero, by
+the field convention $`0^{-1} = 0`, and its coproduct lies in the image trivially.
 
-`Δ` restricts to a map `U_A → U_A ⊗[A] U_A` when `U_A ⊗[A] U_A → U_v ⊗[K] U_v` is injective.
-`Subalgebra.tensorSquareMap_injective` gives this when `U_A` is flat over `A` and the
-`K`-balanced and `A`-balanced tensor products of `U_v` agree (`TensorProduct.CompatibleSMul`); under
-these hypotheses, and when `A → K` is injective (`FaithfulSMul ℤ[T;T⁻¹] K`, as for
-`integralFormCounit`) so that the counit restricts, `Subalgebra.IsStableUnderHopfOps.hopfAlgebra`
-makes `U_A` a Hopf algebra over `A`.
+$`\Delta` restricts to a map $`U_A \to U_A \otimes_{A} U_A` when
+$`U_A \otimes_{A} U_A \to U_v \otimes_{K} U_v` is injective.
+{name}`Subalgebra.tensorSquareMap_injective` gives this when $`U_A` is flat over $`A` and the
+$`K`-balanced and $`A`-balanced tensor products of $`U_v` agree
+({name}`TensorProduct.CompatibleSMul`); under these hypotheses, and when $`A \to K` is injective
+({name}`FaithfulSMul` for $`\mathbb{Z}[T, T^{-1}]` acting on $`K`, as for
+{name}`TauCeti.QuantizedEnvelopingAlgebra.integralFormCounit`) so
+that the counit restricts, {name}`Subalgebra.IsStableUnderHopfOps.hopfAlgebra` makes $`U_A` a Hopf
+algebra over $`A`.
 
 ## Main results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.isStableUnderHopfOps_integralForm`: `U_A` is stable under
-  `Δ`, `ε` and `S`, checked on the generators.
-* `TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_mem_range_tensorSquareMap_of_mem_integralForm`:
-  `Δ(U_A)` lies in the image of `U_A ⊗[A] U_A`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.isStableUnderHopfOps_integralForm`: $`U_A` is stable
+  under $`\Delta`, $`\varepsilon` and $`S`, checked on the generators.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_mem_range_tensorSquareMap_of_mem_integralForm`:
+  $`\Delta(U_A)` lies in the image of $`U_A \otimes_{A} U_A`.
 
 ## References
 
-* G. Lusztig, *Quantum groups at roots of 1*, Geom. Dedicata 35 (1990), 89--113, §3.1.
+* G. Lusztig, _Quantum groups at roots of 1_, Geom. Dedicata 35 (1990), 89--113, §3.1.
 -/
 
 public section
@@ -59,7 +69,7 @@ section IntegralForm
 variable {ι X Y : Type*} [AddCommGroup X] [AddCommGroup Y] [DecidableEq ι]
   {D : CartanDatum ι X Y} {K : Type*} [Field K] [Algebra ℤ[T;T⁻¹] K]
 
-/-- `Δ(Eᵢ^(m))` lies in the image of `U_A ⊗[A] U_A`. -/
+/-- $`\Delta(E_i^m)` lies in the image of $`U_A \otimes_{A} U_A`. -/
 theorem comulAlgHom_quantumDividedPower_e_mem_range_tensorSquareMap (i : ι) (m : ℕ) :
     comulAlgHom D (laurentParameter K)
         (quantumDividedPower (laurentParameter K ^ D.symmetrizer i) (e D (laurentParameter K) i)
@@ -73,7 +83,7 @@ theorem comulAlgHom_quantumDividedPower_e_mem_range_tensorSquareMap (i : ι) (m 
     (mul_mem (quantumDividedPower_e_mem_integralForm i a) (pow_mem (simpleK_mem_integralForm i) _))
     (quantumDividedPower_e_mem_integralForm i _))
 
-/-- `Δ(Fᵢ^(m))` lies in the image of `U_A ⊗[A] U_A`. -/
+/-- $`\Delta(F_i^m)` lies in the image of $`U_A \otimes_{A} U_A`. -/
 theorem comulAlgHom_quantumDividedPower_f_mem_range_tensorSquareMap (i : ι) (m : ℕ) :
     comulAlgHom D (laurentParameter K)
         (quantumDividedPower (laurentParameter K ^ D.symmetrizer i) (f D (laurentParameter K) i)
@@ -88,7 +98,7 @@ theorem comulAlgHom_quantumDividedPower_f_mem_range_tensorSquareMap (i : ι) (m 
     (mul_mem (quantumDividedPower_f_mem_integralForm i _)
       (pow_mem (simpleKInv_mem_integralForm i) _)))
 
-/-- `Δ([Kᵢ; 0 choose m])` lies in the image of `U_A ⊗[A] U_A`. -/
+/-- $`\Delta([K_i; 0 \text{ choose } m])` lies in the image of $`U_A \otimes_{A} U_A`. -/
 theorem comulAlgHom_simpleToralBinomial_mem_range_tensorSquareMap (i : ι) (m : ℕ) :
     comulAlgHom D (laurentParameter K) (simpleToralBinomial D (laurentParameter K) i m) ∈
       (Subalgebra.tensorSquareMap K (integralForm D K)).range := by
@@ -105,7 +115,7 @@ theorem comulAlgHom_simpleToralBinomial_mem_range_tensorSquareMap (i : ι) (m : 
     rw [simpleToralBinomial_def, toralBinomial_eq_zero_of_lt D _ hs h, map_zero]
     exact zero_mem _
 
-/-- `Δ([K_y; c choose m])` lies in the image of `U_A ⊗[A] U_A`. -/
+/-- $`\Delta([K_y; c \text{ choose } m])` lies in the image of $`U_A \otimes_{A} U_A`. -/
 theorem comulAlgHom_toralBinomial_mem_range_tensorSquareMap (y : Y) (c : ℤ) (m : ℕ) :
     comulAlgHom D (laurentParameter K)
         (toralBinomial D (laurentParameter K) (laurentParameter K) y c m) ∈
@@ -122,15 +132,16 @@ theorem comulAlgHom_toralBinomial_mem_range_tensorSquareMap (y : Y) (c : ℤ) (m
     rw [toralBinomial_eq_zero_of_lt D _ hs h, map_zero]
     exact zero_mem _
 
-/-- `Δ(K_y) = K_y ⊗ K_y` lies in the image of `U_A ⊗[A] U_A`. -/
+/-- $`\Delta(K_y) = K_y \otimes K_y` lies in the image of $`U_A \otimes_{A} U_A`. -/
 theorem comulAlgHom_k_mem_range_tensorSquareMap (y : Y) :
     comulAlgHom D (laurentParameter K) (k D (laurentParameter K) y) ∈
       (Subalgebra.tensorSquareMap K (integralForm D K)).range := by
   rw [comulAlgHom_k]
   exact Subalgebra.tmul_mem_range_tensorSquareMap (k_mem_integralForm y) (k_mem_integralForm y)
 
-/-- **`U_A` is stable under `Δ`, `ε` and `S`**: Lusztig's integral form is stable under the Hopf
-operations of `U_v`. It suffices to check the generators (`Subalgebra.IsStableUnderHopfOps.adjoin`).
+/-- *$`U_A` is stable under $`\Delta`, $`\varepsilon` and $`S`*: Lusztig's integral form is stable
+under the Hopf operations of $`U_v`. It suffices to check the generators
+({name}`Subalgebra.IsStableUnderHopfOps.adjoin`).
 -/
 theorem isStableUnderHopfOps_integralForm :
     (integralForm D K).IsStableUnderHopfOps K := by
@@ -150,8 +161,9 @@ theorem isStableUnderHopfOps_integralForm :
   · simpa [← integralForm_def] using
       antipodeLinearEquiv_mem_integralForm (subset_integralForm D K hx)
 
-/-- **`U_A` is stable under the coproduct**: `Δ` maps `U_A` into the image of
-`U_A ⊗[A] U_A → U_v ⊗[K] U_v`, the `A`-span of the tensors `x ⊗ y` with `x, y ∈ U_A`. -/
+/-- *$`U_A` is stable under the coproduct*: $`\Delta` maps $`U_A` into the image of
+$`U_A \otimes_{A} U_A \to U_v \otimes_{K} U_v`, the $`A`-span of the tensors $`x \otimes y` with
+$`x, y \in U_A`. -/
 theorem comulAlgHom_mem_range_tensorSquareMap_of_mem_integralForm
     {x : QuantizedEnvelopingAlgebra D (laurentParameter K)} (hx : x ∈ integralForm D K) :
     comulAlgHom D (laurentParameter K) x ∈

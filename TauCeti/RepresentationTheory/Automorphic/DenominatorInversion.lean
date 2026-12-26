@@ -14,25 +14,28 @@ import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.Regular
 import TauCeti.LinearAlgebra.BilinearForm.Dual.Basis
 import TauCeti.LinearAlgebra.Matrix.Determinant.AddSmulOne
 
+set_option doc.verso true
+
 /-!
 # Inversion of Arthur's denominators
 
-Fix a basis of simple coroots. On the interval of standard parabolics `I ⊆ J`, use the
-relative coroots for `θ` and their inner-product dual basis for `θ̂`, with Euclidean measures
-on the relative spaces. The two incidence functions `1 / θ` and `(-1)^dim / θ̂` are inverse
-at regular parameters. This is the cancellation in the proof of Arthur's Lemma 17.4,
-which inverts the formula for the coefficients of the triangular expansion of a family.
+Fix a basis of simple coroots. On the interval of standard parabolics $`I \subseteq J`, use the
+relative coroots for $`\theta` and their inner-product dual basis for $`\hat{\theta}`, with
+Euclidean measures on the relative spaces. The two incidence functions $`1 / \theta` and
+$`(-1)^{\dim} / \hat{\theta}` are inverse at regular parameters. This is the cancellation in the
+proof of Arthur's Lemma 17.4, which inverts the formula for the coefficients of the triangular
+expansion of a family.
 
-Here is a determinant proof. Write `G` for the relative Gram matrix and `x, y` for the
-parameter evaluated on the relative basis and its dual. Then `G y = x`. For each intermediate
-parabolic `M`, the squared covolume on `[I, M]` is a principal minor of `G`. Clearing common
-factors in the convolution therefore gives the principal-minor expansion of
-`det(diag(y / x) G - 1)`. On a strict interval this vanishes, since `y` is a nonzero
-kernel vector. Only the two denominators on the full interval need to be nonzero.
+Here is a determinant proof. Write $`G` for the relative Gram matrix and $`x, y` for the parameter
+evaluated on the relative basis and its dual. Then $`G y = x`. For each intermediate parabolic $`M`,
+the squared covolume on $`[I, M]` is a principal minor of $`G`. Clearing common factors in the
+convolution therefore gives the principal-minor expansion of
+$`\det(\operatorname{diag}(y / x) G - 1)`. On a strict interval this vanishes, since $`y` is a
+nonzero kernel vector. Only the two denominators on the full interval need to be nonzero.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.4, (17.7)–(17.9), pp. 97–98.
 -/
 
@@ -168,7 +171,7 @@ private theorem arthurInvTheta_mulVec (h : I ⊆ J)
   rw [hxy]
   exact div_mul_cancel₀ _ (hx i.val i.property)
 
-/-- **Arthur's denominator cancellation** on a single interval. Regularity is needed
+/-- *Arthur's denominator cancellation* on a single interval. Regularity is needed
 only for the two bases of this interval. The two reciprocals include their respective
 lattice covolumes. -/
 theorem arthurInvTheta_mul_signedArthurInvHatTheta_apply (hx : b.arthurInvTheta ξ I J ≠ 0)
@@ -215,7 +218,7 @@ theorem arthurInvTheta_mul_signedArthurInvHatTheta_apply (hx : b.arthurInvTheta 
         b.arthurInvTheta_mulVec ξ h ((b.arthurInvTheta_ne_zero_iff ξ h).mp hx) y hy']
       simp [e]
 
-/-- Each relative dual vector lies on a rank-one interval ending at `J`. Thus regularity
+/-- Each relative dual vector lies on a rank-one interval ending at {lean}`J`. Thus regularity
 of the dual denominator amounts to regularity of just these coroot denominators. -/
 theorem signedArthurInvHatTheta_ne_zero_iff_forall_erase (h : I ⊆ J) :
     b.signedArthurInvHatTheta ξ I J ≠ 0 ↔
@@ -239,7 +242,7 @@ theorem signedArthurInvHatTheta_ne_zero_iff_forall_erase (h : I ⊆ J) :
   simp only [LinearMap.comp_apply, Submodule.subtype_apply] at he
   rw [← he, smul_ne_zero_iff, and_iff_right hp]
 
-/-- **Arthur's inversion identity** for a parameter regular on all relative coroots. -/
+/-- *Arthur's inversion identity* for a parameter regular on all relative coroots. -/
 theorem arthurInvTheta_mul_signedArthurInvHatTheta
     (hξ : ∀ I J, I ⊆ J → b.arthurInvTheta ξ I J ≠ 0) :
     b.arthurInvTheta ξ * b.signedArthurInvHatTheta ξ = 1 := by

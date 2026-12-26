@@ -7,46 +7,65 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.AdString
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Sum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The generator values of Lusztig's braid operators
 
-For a node `i` of a symmetrizable Cartan datum `D`, this file defines the values of Lusztig's braid
-operator `Tᵢ` on the generators of `QuantizedEnvelopingAlgebra D q`: `Tᵢ(Eᵢ) = -FᵢKᵢ`,
-`Tᵢ(Fᵢ) = -Kᵢ⁻¹Eᵢ`, `Tᵢ(K_y) = K_(sᵢ y)` and, for `j ≠ i` with `n = -aᵢⱼ`,
+For a node $`i` of a symmetrizable Cartan datum $`D`, this file defines the values of Lusztig's
+braid operator $`T_i` on the generators of
+{name (full := TauCeti.QuantizedEnvelopingAlgebra)}`QuantizedEnvelopingAlgebra` of $`D` and $`q`:
+$`T_i(E_i) = -F_iK_i`, $`T_i(F_i) = -K_i^{-1}E_i`, $`T_i(K_y) = K_{s_i y}` and, for $`j \ne i` with
+$`n = -a_{ij}`,
 
     Tᵢ(Eⱼ) = ∑_(r=0)^n (-1)^r qᵢ^(-r) Eᵢ^(n-r) Eⱼ Eᵢ^(r)
     Tᵢ(Fⱼ) = ∑_(r=0)^n (-1)^r qᵢ^r Fᵢ^(r) Fⱼ Fᵢ^(n-r)
 
-(divided powers in `qᵢ = q^(dᵢ)`), and proves that they satisfy the torus relations, the toral
+(divided powers in $`q_i = q^{d_i}`), and proves that they satisfy the torus relations, the toral
 conjugation relations, both commutator relations, and the quantum Serre relations for the pairs
-`(i, j)`. The quantum Serre relations for the pairs `(j, i)` and `(j, l)` with `j, l ≠ i` are
+$`(i, j)`. The quantum Serre relations for the pairs $`(j, i)` and $`(j, l)` with $`j, l \ne i` are
 proved, when all quantum factorials are nonzero, in
-`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Serre`, and the automorphism `Tᵢ`
-is `TauCeti.QuantizedEnvelopingAlgebra.braidOperator`.
-These are the operators fixed among the variants of Lusztig1993 §37.1.3 by the values on `Eᵢ`,
-`Fᵢ` and the coefficient `qᵢ^(-r)` on the term with `Eᵢ^(r)` on the right
-(`braidImage_e_of_cartan_eq_neg_one`). The relations need `[1 - aᵢⱼ]ᵢ! ≠ 0`, that is, the
-quantum factorials up to the Serre length are nonzero.
+{module -checked}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Serre`, and the
+automorphism $`T_i` is
+{name (scope := "TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator")}`TauCeti.QuantizedEnvelopingAlgebra.braidOperator`.
+These are the operators fixed among the variants of Lusztig1993 §37.1.3 by the values on $`E_i`,
+$`F_i` and the coefficient $`q_i^{-r}` on the term with $`E_i^r` on the right
+({forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_e_of_cartan_eq_neg_one)}`braidImage_e_of_cartan_eq_neg_one`).
+The relations need $`[1 - a_{ij}]_i! \ne 0`, that is, the quantum factorials up to the Serre length
+are nonzero.
 
 ## Main definitions and results
 
-* `braidImageFree`, `braidImage`: the generator values in the free algebra and in `U`.
-* `braidImage_e_of_ne`, `braidImage_f_of_ne`: for `j ≠ i`, `Tᵢ(Eⱼ)` and `Tᵢ(Fⱼ)` are the top
-  raising and lowering strings `xₙ` and `(-qᵢ)ⁿ yₙ` (`adStringE`, `adStringF`).
-* `braidImage_e_mem_gradedPiece`: `Tᵢ(Eⱼ)` has degree `sᵢαⱼ`.
-* `braidImage_k_mul_k`, `braidImage_conjugate_e`, `braidImage_conjugate_f`,
-  `braidImage_commutator_self`, `braidImage_commutator_ne`, `serreSum_braidImage_e_eq_zero`,
-  `serreSum_braidImage_f_eq_zero`: the relations.
-* `braidImage_f_eq_smul_chevalleyInvolution`: each `Tᵢ(Fₗ)` is a multiple of the Chevalley image of
-  `Tᵢ(Eₗ)`.
-* `braidTuple`: the braid images as a generator tuple for the algebra without Serre relations.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImageFree)}`braidImageFree`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage)}`braidImage`: the generator
+  values in the free algebra and in $`U`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_e_of_ne)}`braidImage_e_of_ne`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_f_of_ne)}`braidImage_f_of_ne`: for
+  $`j \ne i`, $`T_i(E_j)` and $`T_i(F_j)` are the top raising and lowering strings $`x_n` and
+  $`(-q_i)^n y_n` ({name (full := TauCeti.QuantizedEnvelopingAlgebra.adStringE)}`adStringE`,
+  {name (full := TauCeti.QuantizedEnvelopingAlgebra.adStringF)}`adStringF`).
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_e_mem_gradedPiece)}`braidImage_e_mem_gradedPiece`:
+  $`T_i(E_j)` has degree $`s_i\alpha_j`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_k_mul_k)}`braidImage_k_mul_k`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_conjugate_e)}`braidImage_conjugate_e`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_conjugate_f)}`braidImage_conjugate_f`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_commutator_self)}`braidImage_commutator_self`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_commutator_ne)}`braidImage_commutator_ne`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.serreSum_braidImage_e_eq_zero)}`serreSum_braidImage_e_eq_zero`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.serreSum_braidImage_f_eq_zero)}`serreSum_braidImage_f_eq_zero`:
+  the relations.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidImage_f_eq_smul_chevalleyInvolution)}`braidImage_f_eq_smul_chevalleyInvolution`:
+  each $`T_i(F_l)` is a multiple of the Chevalley image of $`T_i(E_l)`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidTuple)}`braidTuple`: the braid images as
+  a generator tuple for the algebra without Serre relations.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §37.1.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Chapter 8.
 -/
 
@@ -59,10 +78,10 @@ namespace TauCeti.QuantizedEnvelopingAlgebra
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [DecidableEq ι]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- The values of Lusztig's braid operator `Tᵢ` on the generators, in the free algebra:
-`Tᵢ(Eᵢ) = -FᵢKᵢ`, `Tᵢ(Fᵢ) = -Kᵢ⁻¹Eᵢ`, `Tᵢ(K_y) = K_(sᵢ y)` and, for `j ≠ i` with `n = -aᵢⱼ`,
-`Tᵢ(Eⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^(-r) Eᵢ^(n-r) Eⱼ Eᵢ^(r)` and
-`Tᵢ(Fⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^r Fᵢ^(r) Fⱼ Fᵢ^(n-r)`, in `qᵢ`-divided powers. -/
+/-- The values of Lusztig's braid operator $`T_i` on the generators, in the free algebra:
+$`T_i(E_i) = -F_iK_i`, $`T_i(F_i) = -K_i^{-1}E_i`, $`T_i(K_y) = K_{s_i y}` and, for $`j \ne i` with
+$`n = -a_{ij}`, $`T_i(E_j) = \sum_{r \le n} (-1)^r q_i^{-r} E_i^{n-r} E_j E_i^r` and
+$`T_i(F_j) = \sum_{r \le n} (-1)^r q_i^r F_i^r F_j F_i^{n-r}`, in $`q_i`-divided powers. -/
 noncomputable def braidImageFree (i : ι) : Generator ι Y → FreeAlgebra K (Generator ι Y)
   | .e j => if j = i then -(FreeAlgebra.ι K (.f i) * FreeAlgebra.ι K (.k (D.simpleTorus i))) else
       ∑ r ∈ range ((-D.cartan i j).toNat + 1),
@@ -79,8 +98,8 @@ noncomputable def braidImageFree (i : ι) : Generator ι Y → FreeAlgebra K (Ge
               ((-D.cartan i j).toNat - r))
   | .k y => FreeAlgebra.ι K (.k (D.coreflection i y))
 
-/-- The values of Lusztig's braid operator `Tᵢ` on the generators, in
-`QuantizedEnvelopingAlgebra D q`: the images of `braidImageFree D q i`. -/
+/-- The values of Lusztig's braid operator $`T_i` on the generators, in
+{lean}`QuantizedEnvelopingAlgebra D q`: the images of {lean}`braidImageFree D q i`. -/
 noncomputable def braidImage (i : ι) (g : Generator ι Y) : QuantizedEnvelopingAlgebra D q :=
   mkAlgHom D q (braidImageFree D q i g)
 
@@ -99,7 +118,7 @@ theorem braidImage_def (i : ι) (g : Generator ι Y) :
     braidImage D q i (.k y) = k D q (D.coreflection i y) := by
   simp [braidImage_def, braidImageFree]
 
-/-- For `j ≠ i`, `Tᵢ(Eⱼ)` is the top raising string `xₙ`, `n = -aᵢⱼ`. -/
+/-- For $`j \ne i`, $`T_i(E_j)` is the top raising string $`x_n`, $`n = -a_{ij}`. -/
 theorem braidImage_e_of_ne {i j : ι} (hij : i ≠ j) :
     braidImage D q i (.e j) = adStringE D q i j (-D.cartan i j).toNat := by
   rw [braidImage_def, braidImageFree, ite_eq_right (Ne.symm hij), adStringE_def, qCommString_def]
@@ -108,7 +127,8 @@ theorem braidImage_e_of_ne {i j : ι} (hij : i ≠ j) :
   rw [D.natCast_toNat_neg_cartan hij]
   congr 3; ring
 
-/-- For `j ≠ i`, `Tᵢ(Fⱼ)` is `(-qᵢ)^n` times the top lowering string `yₙ`, `n = -aᵢⱼ`. -/
+/-- For $`j \ne i`, $`T_i(F_j)` is $`(-q_i)^n` times the top lowering string $`y_n`, $`n = -a_{ij}`.
+-/
 theorem braidImage_f_of_ne {i j : ι} (hij : i ≠ j) :
     braidImage D q i (.f j) =
       (-q ^ D.symmetrizer i) ^ (-D.cartan i j).toNat • adStringF D q i j (-D.cartan i j).toNat := by
@@ -138,10 +158,10 @@ theorem braidImage_f_of_ne {i j : ι} (hij : i ≠ j) :
 
 /-! ### The torus relations -/
 
-/-- `Tᵢ` respects the relation `K_0 = 1`. -/
+/-- $`T_i` respects the relation $`K_0 = 1`. -/
 theorem braidImage_k_zero (i : ι) : braidImage D q i (.k 0) = 1 := by simp
 
-/-- `Tᵢ` respects the relation `K_y K_z = K_(y + z)`. -/
+/-- $`T_i` respects the relation $`K_y K_z = K_{y + z}`. -/
 theorem braidImage_k_mul_k (i : ι) (y z : Y) :
     braidImage D q i (.k y) * braidImage D q i (.k z) = braidImage D q i (.k (y + z)) := by
   simp
@@ -150,7 +170,7 @@ theorem braidImage_k_mul_k (i : ι) (y z : Y) :
 
 variable {D q}
 
-/-- `Tᵢ(Eⱼ)` has degree `sᵢαⱼ = αⱼ - aᵢⱼ αᵢ`. -/
+/-- $`T_i(E_j)` has degree $`s_i\alpha_j = \alpha_j - a_{ij} \alpha_i`. -/
 theorem braidImage_e_mem_gradedPiece (i j : ι) :
     braidImage D q i (.e j) ∈
       gradedPiece D q (Finsupp.single j 1 - D.cartan i j • Finsupp.single i 1) := by
@@ -164,7 +184,7 @@ theorem braidImage_e_mem_gradedPiece (i j : ι) :
     convert adStringE_mem_gradedPiece (D := D) (q := q) i j _ using 2
     rw [sub_eq_add_neg, ← neg_smul, ← natCast_zsmul, D.natCast_toNat_neg_cartan hji.symm]
 
-/-- `Tᵢ(Fⱼ)` has degree `-sᵢαⱼ`. -/
+/-- $`T_i(F_j)` has degree $`-s_i\alpha_j`. -/
 theorem braidImage_f_mem_gradedPiece (i j : ι) :
     braidImage D q i (.f j) ∈
       gradedPiece D q (-(Finsupp.single j 1 - D.cartan i j • Finsupp.single i 1)) := by
@@ -187,7 +207,7 @@ private theorem pairing_linearCombination_braid (i j : ι) (y : Y) :
   rw [map_sub, map_zsmul, Finsupp.linearCombination_single, Finsupp.linearCombination_single,
     one_smul, one_smul, ← D.reflection_root, D.pairing_reflection_coreflection]
 
-/-- `Tᵢ` respects the relation `K_y Eⱼ K_(-y) = q^⟨αⱼ, y⟩ Eⱼ`. -/
+/-- $`T_i` respects the relation $`K_y E_j K_{-y} = q^{\langle \alpha_j, y \rangle} E_j`. -/
 theorem braidImage_conjugate_e (i : ι) (y : Y) (j : ι) :
     braidImage D q i (.k y) * braidImage D q i (.e j) * braidImage D q i (.k (-y)) =
       q ^ D.pairing (D.root j) y • braidImage D q i (.e j) := by
@@ -195,7 +215,7 @@ theorem braidImage_conjugate_e (i : ι) (y : Y) (j : ι) :
     k_mul_mul_k_neg_of_mem_gradedPiece _ (braidImage_e_mem_gradedPiece i j),
     pairing_linearCombination_braid]
 
-/-- `Tᵢ` respects the relation `K_y Fⱼ K_(-y) = q^(-⟨αⱼ, y⟩) Fⱼ`. -/
+/-- $`T_i` respects the relation $`K_y F_j K_{-y} = q^{-\langle\alpha_j, y\rangle} F_j`. -/
 theorem braidImage_conjugate_f (i : ι) (y : Y) (j : ι) :
     braidImage D q i (.k y) * braidImage D q i (.f j) * braidImage D q i (.k (-y)) =
       q ^ (-D.pairing (D.root j) y) • braidImage D q i (.f j) := by
@@ -205,7 +225,7 @@ theorem braidImage_conjugate_f (i : ι) (y : Y) (j : ι) :
 
 /-! ### The commutator relations -/
 
-/-- `[Tᵢ(Eᵢ), Tᵢ(Fᵢ)] = (Tᵢ(Kᵢ) - Tᵢ(Kᵢ⁻¹)) / (qᵢ - qᵢ⁻¹)`. -/
+/-- $`[T_i(E_i), T_i(F_i)] = (T_i(K_i) - T_i(K_i^{-1})) / (q_i - q_i^{-1})`. -/
 private theorem braidImage_commutator_self_self (i : ι) :
     braidImage D q i (.e i) * braidImage D q i (.f i) -
         braidImage D q i (.f i) * braidImage D q i (.e i) =
@@ -256,7 +276,7 @@ private theorem braidImage_commutator_self_of_ne {i j : ι} (hij : i ≠ j)
       ((q ^ D.symmetrizer i) ^ (-D.cartan i j).toNat)⁻¹) * h1 +
     (q ^ D.symmetrizer j - (q ^ D.symmetrizer j)⁻¹)⁻¹ * h2
 
-/-- `Tᵢ` respects the relation `[Eⱼ, Fⱼ] = (Kⱼ - Kⱼ⁻¹) / (qⱼ - qⱼ⁻¹)`. -/
+/-- $`T_i` respects the relation $`[E_j, F_j] = (K_j - K_j^{-1}) / (q_j - q_j^{-1})`. -/
 theorem braidImage_commutator_self (i j : ι)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     braidImage D q i (.e j) * braidImage D q i (.f j) -
@@ -267,8 +287,8 @@ theorem braidImage_commutator_self (i j : ι)
   · exact braidImage_commutator_self_self i
   · exact braidImage_commutator_self_of_ne hij hfac
 
-/-- The top raising string `xₙ`, `n = -aᵢⱼ`, `qᵢ`-commutes with `Eᵢ`: this is the quantum Serre
-relation. -/
+/-- The top raising string $`x_n`, $`n = -a_{ij}`, $`q_i`-commutes with $`E_i`: this is the quantum
+Serre relation. -/
 private theorem e_mul_adStringE_top {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     e D q i * adStringE D q i j (-D.cartan i j).toNat =
@@ -322,7 +342,7 @@ private theorem commute_adStringE_top_kInvE {i j : ι} (hij : i ≠ j)
     (q ^ D.symmetrizer i) ^ ((-D.cartan i j).toNat : ℤ) • e2 +
     hexp • (adStringE D q i j (-D.cartan i j).toNat * (simpleKInv D q i * e D q i))
 
-/-- `Tᵢ` respects the relation `[Eⱼ, Fₗ] = 0` for `j ≠ l`. -/
+/-- $`T_i` respects the relation $`[E_j, F_l] = 0` for $`j \ne l`. -/
 theorem braidImage_commutator_ne (i : ι) {j l : ι} (hjl : j ≠ l)
     (hj : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0)
     (hl : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i l) ≠ 0) :
@@ -339,9 +359,9 @@ theorem braidImage_commutator_ne (i : ι) {j l : ι} (hjl : j ≠ l)
     · exact quantumFactorial_ne_zero_of_le (by rw [D.serreLength_eq_toNat_add_one hij]; omega) hj
     · exact quantumFactorial_ne_zero_of_le (by rw [D.serreLength_eq_toNat_add_one hil]; omega) hl
 
-/-! ### The quantum Serre relations at the node `i` -/
+/-! ### The quantum Serre relations at the node $`i` -/
 
-/-- `Tᵢ` respects the quantum Serre relation for the pair `(i, j)` among the `Eₗ`. -/
+/-- $`T_i` respects the quantum Serre relation for the pair $`(i, j)` among the $`E_l`. -/
 theorem serreSum_braidImage_e_eq_zero {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     serreSum D q (fun l => braidImage D q i (.e l)) i j = 0 := by
@@ -354,7 +374,7 @@ theorem serreSum_braidImage_e_eq_zero {i j : ι} (hij : i ≠ j)
   simp only [↓reduceIte, Ne.symm hij, hm]
   rw [h, smul_zero]
 
-/-- Each `Tᵢ(Fₗ)` is a nonzero multiple of the Chevalley image of `Tᵢ(Eₗ)`. -/
+/-- Each $`T_i(F_l)` is a nonzero multiple of the Chevalley image of $`T_i(E_l)`. -/
 theorem braidImage_f_eq_smul_chevalleyInvolution {i : ι} (hq : q ^ D.symmetrizer i ≠ 0) (l : ι) :
     braidImage D q i (.f l) =
       (if l = i then (q ^ D.symmetrizer i) ^ (-2 : ℤ) else
@@ -367,7 +387,7 @@ theorem braidImage_f_eq_smul_chevalleyInvolution {i : ι} (hq : q ^ D.symmetrize
     norm_num
   · simp [hli, braidImage_e_of_ne D q hli.symm, braidImage_f_of_ne D q hli.symm]
 
-/-- `Tᵢ` respects the quantum Serre relation for the pair `(i, j)` among the `Fₗ`. -/
+/-- $`T_i` respects the quantum Serre relation for the pair $`(i, j)` among the $`F_l`. -/
 theorem serreSum_braidImage_f_eq_zero {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     serreSum D q (fun l => braidImage D q i (.f l)) i j = 0 := by
@@ -378,8 +398,8 @@ theorem serreSum_braidImage_f_eq_zero {i j : ι} (hij : i ≠ j)
 /-! ### The braid images as a tuple of the algebra without Serre relations -/
 
 variable (D q) in
-/-- The braid images `Tᵢ(Eⱼ)`, `Tᵢ(Fⱼ)`, `Tᵢ(K_y)` satisfy the torus and mixed relations, so they
-define an algebra map from the algebra without Serre relations. -/
+/-- The braid images $`T_i(E_j)`, $`T_i(F_j)`, $`T_i(K_y)` satisfy the torus and mixed relations, so
+they define an algebra map from the algebra without Serre relations. -/
 noncomputable def braidTuple (i : ι)
     (hfac : ∀ j, quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     WithoutSerre.GeneratorTuple D q (QuantizedEnvelopingAlgebra D q) where
@@ -405,25 +425,26 @@ noncomputable def braidTuple (i : ι)
 
 /-! ### Examples -/
 
-/-- `Tᵢ(K_(dⱼhⱼ)) = K_(dⱼhⱼ - aᵢⱼ dᵢhᵢ)`, that is, `Tᵢ(Kⱼ) = Kⱼ Kᵢ^(-aᵢⱼ)`. -/
+/-- $`T_i(K_{d_jh_j}) = K_{d_jh_j - a_{ij} d_ih_i}`, that is, $`T_i(K_j) = K_j K_i^{-a_{ij}}`. -/
 theorem braidImage_k_simpleTorus (i j : ι) :
     braidImage D q i (.k (D.simpleTorus j)) =
       k D q (D.simpleTorus j - D.cartan i j • D.simpleTorus i) := by
   rw [braidImage_k, D.coreflection_simpleTorus]
 
-/-- When `aᵢⱼ = 0`, `Tᵢ(Eⱼ) = Eⱼ`. -/
+/-- When $`a_{ij} = 0`, $`T_i(E_j) = E_j`. -/
 theorem braidImage_e_of_cartan_eq_zero {i j : ι} (h : D.cartan i j = 0) :
     braidImage D q i (.e j) = e D q j := by
   have hij : i ≠ j := by rintro rfl; simp at h
   simp [braidImage_e_of_ne D q hij, h]
 
-/-- When `aᵢⱼ = 0`, `Tᵢ(Fⱼ) = Fⱼ`. -/
+/-- When $`a_{ij} = 0`, $`T_i(F_j) = F_j`. -/
 theorem braidImage_f_of_cartan_eq_zero {i j : ι} (h : D.cartan i j = 0) :
     braidImage D q i (.f j) = f D q j := by
   have hij : i ≠ j := by rintro rfl; simp at h
   simp [braidImage_f_of_ne D q hij, h]
 
-/-- The convention witness for `aᵢⱼ = -1` (type `A₂`): `Tᵢ(Eⱼ) = EᵢEⱼ - qᵢ⁻¹EⱼEᵢ`. -/
+/-- The convention witness for $`a_{ij} = -1` (type $`A_2`): $`T_i(E_j) = E_iE_j - q_i^{-1}E_jE_i`.
+-/
 theorem braidImage_e_of_cartan_eq_neg_one {i j : ι} (h : D.cartan i j = -1)
     (hq : q ^ D.symmetrizer i - (q ^ D.symmetrizer i)⁻¹ ≠ 0) :
     braidImage D q i (.e j) =

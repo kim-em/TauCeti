@@ -6,27 +6,33 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Pairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # External products of class functions
 
-For class functions `f` of a group `G` and `g` of a group `H`, the function `(x, y) ↦ f(x) g(y)` is
-a class function of `G × H`, their **external product**. On characters it is the character of the
-external tensor product (`TauCeti.ClassFunction.ofCharacter_externalTensor`).
+For class functions $`f` of a group $`G` and $`g` of a group $`H`, the function
+$`(x, y) \mapsto f(x) g(y)` is a class function of $`G \times H`, their *external product*. On
+characters it is the character of the external tensor product
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.External.Basic")}`TauCeti.ClassFunction.ofCharacter_externalTensor`).
 
 ## Main definitions
 
-* `TauCeti.ClassFunction.externalProduct`: the external product of class functions of `G` and `H`.
+* {forward}`TauCeti.ClassFunction.externalProduct`: the external product of class functions of $`G`
+  and $`H`.
 
 ## Main results
 
-* `TauCeti.ClassFunction.externalProduct_add_left`,
-  `TauCeti.ClassFunction.externalProduct_smul_left` and their right-hand counterparts: the external
-  product is bilinear.
-* `TauCeti.ClassFunction.map_externalProduct` and `TauCeti.ClassFunction.invMap_externalProduct`:
-  changing coefficients and inverting the group element act on both factors.
-* `TauCeti.ClassFunction.characterPairing_externalProduct`: the character pairing of external
-  products is the product of the pairings of the factors.
+* {forward}`TauCeti.ClassFunction.externalProduct_add_left`,
+  {forward}`TauCeti.ClassFunction.externalProduct_smul_left` and their right-hand counterparts: the
+  external product is bilinear.
+* {forward}`TauCeti.ClassFunction.map_externalProduct` and
+  {forward}`TauCeti.ClassFunction.invMap_externalProduct`: changing coefficients and inverting the
+  group element act on both factors.
+* {forward}`TauCeti.ClassFunction.characterPairing_externalProduct`: the character pairing of
+  external products is the product of the pairings of the factors.
 -/
 
 public section
@@ -39,9 +45,11 @@ section Semiring
 
 variable {k G H : Type*} [Semiring k] [Group G] [Group H]
 
-/-- The **external product** of a class function `f` of `G` and a class function `g` of `H` is the
-class function `(x, y) ↦ f(x) g(y)` of `G × H`. For two characters it is the character of the
-external tensor product (`TauCeti.ClassFunction.ofCharacter_externalTensor`). -/
+/-- The *external product* of a class function {lean}`f` of {lean}`G` and a class function {lean}`g`
+of {lean}`H` is the class function $`(x, y) \mapsto f(x) g(y)` of $`G \times H`. For two characters
+it is the character of the external tensor product
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.External.Basic")}`TauCeti.ClassFunction.ofCharacter_externalTensor`).
+-/
 def externalProduct (f : ClassFunction k G) (g : ClassFunction k H) : ClassFunction k (G × H) :=
   ⟨fun p => f.val p.1 * g.val p.2, mem_iff.2 fun p c => by
     simp only [Prod.fst_mul, Prod.snd_mul, Prod.fst_inv, Prod.snd_inv, mem_iff.1 f.property p.1 c.1,
@@ -96,7 +104,7 @@ theorem map_externalProduct {k' : Type*} [Semiring k'] (σ : k →+* k') (f : Cl
   ext
   simp
 
-/-- Inverting the group element of `G × H` inverts both components of an external product. -/
+/-- Inverting the group element of $`G \times H` inverts both components of an external product. -/
 @[simp]
 theorem invMap_externalProduct (f : ClassFunction k G) (g : ClassFunction k H) :
     invMap (externalProduct f g) = externalProduct (invMap f) (invMap g) := by
@@ -113,7 +121,7 @@ theorem externalProduct_smul_right {k G H : Type*} [CommSemiring k] [Group G] [G
   ext
   simp [mul_left_comm]
 
-/-- **The character pairing of external products factors** as the product of the pairings on the
+/-- *The character pairing of external products factors* as the product of the pairings on the
 two factors. -/
 @[simp]
 theorem characterPairing_externalProduct {k G H : Type*} [Semifield k] [Group G] [Group H]

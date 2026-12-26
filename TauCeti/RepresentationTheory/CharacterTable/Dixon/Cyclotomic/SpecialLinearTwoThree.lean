@@ -8,15 +8,19 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.SpecialLinearTwoThree
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cyclotomic Dixon computation for `SL(2, 3)`
+# The cyclotomic Dixon computation for $`\operatorname{SL}(2, 3)`
 
-This file certifies the exact character table of `SL(2, 3) = SpecialLinearGroup (Fin 2) (ZMod 3)`.
-Its seven conjugacy classes, numbered by `TauCeti.specialLinearTwoThreeClassData`, have
-representatives `1`, `z = -1`, `s`, `t`, `t⁻¹`, `z t` and `z t⁻¹` and sizes `1`, `1`, `6`, `4`,
-`4`, `4` and `4`. If `ζ` is the distinguished primitive twelfth root in `TauCeti.Cyclotomic 12` and
-`ω = ζ⁴`, the ordinary table is
+This file certifies the exact character table of $`\operatorname{SL}(2, 3)` =
+{lean}`Matrix.SpecialLinearGroup (Fin 2) (ZMod 3)`. Its seven conjugacy classes, numbered by
+{name}`TauCeti.specialLinearTwoThreeClassData`, have representatives $`1`, $`z = -1`, $`s`, $`t`,
+$`t^{-1}`, $`z t` and $`z t^{-1}` and sizes $`1`, $`1`, $`6`, $`4`, $`4`, $`4` and $`4`. If $`\zeta`
+is the distinguished primitive twelfth root in {lean}`TauCeti.Cyclotomic 12` and
+$`\omega = \zeta^4`, the ordinary table is
 
 ```
 1   1   1    1     1     1    1
@@ -28,64 +32,70 @@ representatives `1`, `z = -1`, `s`, `t`, `t⁻¹`, `z t` and `z t⁻¹` and size
 2  -2   0  -ω²    -ω    ω²    ω
 ```
 
-The first four rows are inflated from `SL(2, 3) ⧸ {±1} ≅ A₄`; the last three are the faithful
-characters of degree two, and the last two are the products of the fifth with the two nonreal
-linear characters. All values lie in `ℤ[ω]`, but the exponent of `SL(2, 3)` is twelve, so the
-computation runs in `Cyclotomic 12`.
+The first four rows are inflated from $`\operatorname{SL}(2, 3) / \{\pm 1\} \cong A_4`; the last
+three are the faithful characters of degree two, and the last two are the products of the fifth with
+the two nonreal linear characters. All values lie in $`\mathbb{Z}[\omega]`, but the exponent of
+$`\operatorname{SL}(2, 3)` is twelve, so the computation runs in
+{forward_lean (ns := TauCeti)}`Cyclotomic 12`.
 
-The Dixon prime is `13`, the least prime congruent to `1` modulo `12` above `2⌊√24⌋ = 8`, with the
-primitive twelfth root `2`. Its balanced residue window `[-6, 6]` contains every coefficient of the
-central-character table, whose entries are the class sizes times the corresponding ordinary
-character values divided by the character degrees. Reduction at the root modulo `13` sends the
-seven rows to precisely the output of the executable modular eigenrow search, and the exact
-checker verifies, inside the computable coefficient-vector ring `Cyclotomic 12`, the
-central-character equations, the central-to-ordinary conversion, the degree-square identity and
-Hermitian row orthogonality.
+The Dixon prime is $`13`, the least prime congruent to $`1` modulo $`12` above
+$`2\lfloor\sqrt{24}\rfloor = 8`, with the primitive twelfth root $`2`. Its balanced residue window
+$`[-6, 6]` contains every coefficient of the central-character table, whose entries are the class
+sizes times the corresponding ordinary character values divided by the character degrees. Reduction
+at the root modulo $`13` sends the seven rows to precisely the output of the executable modular
+eigenrow search, and the exact checker verifies, inside the computable coefficient-vector ring
+{forward_lean (ns := TauCeti)}`Cyclotomic 12`, the central-character equations, the
+central-to-ordinary conversion, the degree-square identity and Hermitian row orthogonality.
 
 ## Main definitions
 
-* `TauCeti.specialLinearTwoThreeDixonPrimeData`: the prime `13` with primitive twelfth root `2`.
-* `TauCeti.specialLinearTwoThreeExactCentralCharacterTable`: the exact central-character table.
-* `TauCeti.specialLinearTwoThreeExactCharacterTable`: the exact ordinary character table.
-* `TauCeti.specialLinearTwoThreeCharacterDegrees`: the degrees `1`, `1`, `1`, `3`, `2`, `2`
-  and `2`.
-* `TauCeti.specialLinearTwoThreeComplexCharacterTable`: the ordinary table embedded in `ℂ`.
-* `TauCeti.specialLinearTwoThreeCharacter`: row `i` of the exact table, embedded in `ℂ` and read
-  as a function on `SL(2, 3)` through the class numbering.
+* {forward}`TauCeti.specialLinearTwoThreeDixonPrimeData`: the prime $`13` with primitive twelfth
+  root $`2`.
+* {forward}`TauCeti.specialLinearTwoThreeExactCentralCharacterTable`: the exact central-character
+  table.
+* {forward}`TauCeti.specialLinearTwoThreeExactCharacterTable`: the exact ordinary character table.
+* {forward}`TauCeti.specialLinearTwoThreeCharacterDegrees`: the degrees $`1`, $`1`, $`1`, $`3`,
+  $`2`, $`2` and $`2`.
+* {forward}`TauCeti.specialLinearTwoThreeComplexCharacterTable`: the ordinary table embedded in
+  $`\mathbb{C}`.
+* {forward}`TauCeti.specialLinearTwoThreeCharacter`: row $`i` of the exact table, embedded in
+  $`\mathbb{C}` and read as a function on $`\operatorname{SL}(2, 3)` through the class numbering.
 
 ## Main results
 
-* `TauCeti.complexEmbedding_specialLinearTwoThreeOmega`: the embedded cube root of unity is
-  `ω = exp (2πi/3)`.
-* `TauCeti.specialLinearTwoThree_centralCharacterSearch`: the modular search returns exactly the
-  reductions of the seven displayed central-character rows.
-* `TauCeti.specialLinearTwoThreeExactCharacterTable_lift_conjugateResidues`: the structured lift
-  recovers every exact ordinary-table entry from its conjugate residues.
-* `TauCeti.isSome_dixonCyclotomicCharacterTable_specialLinearTwoThree`: the assembled exact solver
-  succeeds on the certified data.
-* `TauCeti.isSome_characterTableDixon_specialLinearTwoThree`: the assembled algorithm, searching
-  for its own prime with budget `2`, returns a character table.
-* `TauCeti.isCyclotomicCharacterTableSpec_specialLinearTwoThree`: the exact tables pass the
+* {forward}`TauCeti.complexEmbedding_specialLinearTwoThreeOmega`: the embedded cube root of unity is
+  $`\omega = \exp(2\pi i/3)`.
+* {forward}`TauCeti.specialLinearTwoThree_centralCharacterSearch`: the modular search returns
+  exactly the reductions of the seven displayed central-character rows.
+* {forward}`TauCeti.specialLinearTwoThreeExactCharacterTable_lift_conjugateResidues`: the structured
+  lift recovers every exact ordinary-table entry from its conjugate residues.
+* {forward}`TauCeti.isSome_dixonCyclotomicCharacterTable_specialLinearTwoThree`: the assembled exact
+  solver succeeds on the certified data.
+* {forward}`TauCeti.isSome_characterTableDixon_specialLinearTwoThree`: the assembled algorithm,
+  searching for its own prime with budget $`2`, returns a character table.
+* {forward}`TauCeti.isCyclotomicCharacterTableSpec_specialLinearTwoThree`: the exact tables pass the
   executable cyclotomic certificate.
-* `TauCeti.isCharacterTableSpec_specialLinearTwoThree`: the distinguished complex embedding of the
-  displayed ordinary table is a character table of `SL(2, 3)`.
-* `TauCeti.irreducibleCharacters_specialLinearTwoThree`: the irreducible complex characters of
-  `SL(2, 3)` are the seven embedded rows.
-* `TauCeti.specialLinearTwoThreeCharacter_one`: the value of an embedded row at `1` is its degree.
+* {forward}`TauCeti.isCharacterTableSpec_specialLinearTwoThree`: the distinguished complex embedding
+  of the displayed ordinary table is a character table of $`\operatorname{SL}(2, 3)`.
+* {forward}`TauCeti.irreducibleCharacters_specialLinearTwoThree`: the irreducible complex characters
+  of $`\operatorname{SL}(2, 3)` are the seven embedded rows.
+* {forward}`TauCeti.specialLinearTwoThreeCharacter_one`: the value of an embedded row at $`1` is its
+  degree.
 
 ## References
 
 The formal declaration order and proof plan follow
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.AlternatingFour`, and the
-field-by-field assembly of the certificate follows
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.AlternatingFive.Basic`. The candidate
-is the classical `SL(2, 3)` table, the case `q = 3` of the character table of `SL₂(𝔽_q)` in
-W. Fulton and J. Harris, *Representation Theory: A First Course*, §5.2; its first four rows are
-the `A₄` table of J.-P. Serre, *Linear Representations of Finite Groups*, §5.7.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.AlternatingFour`, and
+the field-by-field assembly of the certificate follows
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.AlternatingFive.Basic`.
+The candidate is the classical $`\operatorname{SL}(2, 3)` table, the case $`q = 3` of the character
+table of $`\operatorname{SL}_2(\mathbb{F}_q)` in W. Fulton and J. Harris, _Representation Theory: A
+First Course_, §5.2; its first four rows are the $`A_4` table of J.-P. Serre, _Linear
+Representations of Finite Groups_, §5.7.
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic Computation 9
+* G. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic Computation 9
   (1990), 601--606.
 -/
 
@@ -100,8 +110,8 @@ local instance fact_prime_thirteen_specialLinearTwoThree : Fact (Nat.Prime 13) :
 private theorem sqrt_twentyFour : Nat.sqrt 24 = 4 := by
   exact ((Nat.eq_sqrt).2 (by norm_num)).symm
 
-/-- **`13` is a good Dixon prime for `SL(2, 3)`**: it does not divide `24`, the exponent `12`
-divides `13 - 1`, and `2⌊√24⌋ = 8 < 13`. -/
+/-- *$`13` is a good Dixon prime for $`\operatorname{SL}(2, 3)`*: it does not divide $`24`, the
+exponent $`12` divides $`13 - 1`, and $`2\lfloor\sqrt{24}\rfloor = 8 < 13`. -/
 theorem isGoodDixonPrime_specialLinearGroup_two_three_thirteen :
     IsGoodDixonPrime (SpecialLinearGroup (Fin 2) (ZMod 3)) 13 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -111,8 +121,8 @@ theorem isGoodDixonPrime_specialLinearGroup_two_three_thirteen :
   · rw [natCard_sl2_zmod_three, sqrt_twentyFour]
     norm_num
 
-/-- Dixon prime data for `SL(2, 3)`: the prime `13`, with `2` as a primitive twelfth root of
-unity. -/
+/-- Dixon prime data for $`\operatorname{SL}(2, 3)`: the prime $`13`, with $`2` as a primitive
+twelfth root of unity. -/
 @[expose] def specialLinearTwoThreeDixonPrimeData :
     DixonPrimeData (SpecialLinearGroup (Fin 2) (ZMod 3)) where
   p := 13
@@ -123,25 +133,26 @@ unity. -/
       (IsPrimitiveRoot.mk_of_lt (2 : ZMod 13) (by norm_num) (by decide)
         fun l hl0 hl12 ↦ by interval_cases l <;> decide)
 
-/-- The prime carried by `TauCeti.specialLinearTwoThreeDixonPrimeData` is `13`. -/
+/-- The prime carried by {name}`TauCeti.specialLinearTwoThreeDixonPrimeData` is $`13`. -/
 @[simp]
 theorem specialLinearTwoThreeDixonPrimeData_p : specialLinearTwoThreeDixonPrimeData.p = 13 :=
   rfl
 
-/-- The primitive twelfth root carried by `TauCeti.specialLinearTwoThreeDixonPrimeData` is `2`. -/
+/-- The primitive twelfth root carried by {name}`TauCeti.specialLinearTwoThreeDixonPrimeData` is
+$`2`. -/
 @[simp]
 theorem specialLinearTwoThreeDixonPrimeData_root :
     specialLinearTwoThreeDixonPrimeData.root = 2 := rfl
 
-/-- The numbered conjugacy classes of `SL(2, 3)`. -/
+/-- The numbered conjugacy classes of $`\operatorname{SL}(2, 3)`. -/
 abbrev SpecialLinearTwoThreeClassIndex := Fin specialLinearTwoThreeClassData.numClasses
 
-/-- The primitive cube root `ζ⁴` in the twelfth cyclotomic ring. -/
+/-- The primitive cube root $`\zeta^4` in the twelfth cyclotomic ring. -/
 abbrev specialLinearTwoThreeOmega : Cyclotomic 12 := Cyclotomic.zeta 12 ^ 4
 
-/-- **The distinguished cube root of unity is `exp (2πi/3)`**: the embedding
-`TauCeti.Cyclotomic.complexEmbedding` sends `TauCeti.specialLinearTwoThreeOmega = ζ₁₂⁴` to
-`exp (2πi/12) ^ 4 = exp (2πi/3)`. -/
+/-- *The distinguished cube root of unity is $`\exp(2\pi i/3)`*: the embedding
+{name}`TauCeti.Cyclotomic.complexEmbedding` sends $`\omega = \zeta_{12}^4` to
+$`\exp(2\pi i/12)^4 = \exp(2\pi i/3)`. -/
 theorem complexEmbedding_specialLinearTwoThreeOmega :
     Cyclotomic.complexEmbedding specialLinearTwoThreeOmega =
       Complex.exp (2 * Real.pi * Complex.I / 3) := by
@@ -151,8 +162,8 @@ theorem complexEmbedding_specialLinearTwoThreeOmega :
   push_cast
   ring
 
-/-- **The exact central-character table of `SL(2, 3)`.**  Columns are the classes of `1`, `z`,
-`s`, `t`, `t⁻¹`, `z t` and `z t⁻¹`. -/
+/-- *The exact central-character table of $`\operatorname{SL}(2, 3)`.* Columns are the classes of
+$`1`, $`z`, $`s`, $`t`, $`t^{-1}`, $`z t` and $`z t^{-1}`. -/
 def specialLinearTwoThreeExactCentralCharacterTable :
     Matrix SpecialLinearTwoThreeClassIndex SpecialLinearTwoThreeClassIndex (Cyclotomic 12) :=
   let ω := specialLinearTwoThreeOmega
@@ -179,8 +190,8 @@ theorem specialLinearTwoThreeExactCentralCharacterTable_apply
           1, -1,  0, -2 * ω ^ 2,    -2 * ω, 2 * ω ^ 2,    2 * ω] i j) := by
   rfl
 
-/-- The exact ordinary character table of `SL(2, 3)`, in the same row and column order as the
-central-character table. -/
+/-- The exact ordinary character table of $`\operatorname{SL}(2, 3)`, in the same row and column
+order as the central-character table. -/
 def specialLinearTwoThreeExactCharacterTable :
     Matrix SpecialLinearTwoThreeClassIndex SpecialLinearTwoThreeClassIndex (Cyclotomic 12) :=
   let ω := specialLinearTwoThreeOmega
@@ -211,13 +222,14 @@ theorem specialLinearTwoThreeExactCharacterTable_apply
 def specialLinearTwoThreeCharacterDegrees : SpecialLinearTwoThreeClassIndex → ℕ :=
   ![1, 1, 1, 3, 2, 2, 2]
 
-/-- The entries of the degree vector are `1`, `1`, `1`, `3`, `2`, `2` and `2`. -/
+/-- The entries of the degree vector are $`1`, $`1`, $`1`, $`3`, $`2`, $`2` and $`2`. -/
 @[simp]
 theorem specialLinearTwoThreeCharacterDegrees_apply (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacterDegrees i = ![1, 1, 1, 3, 2, 2, 2] i := by
   rfl
 
-/-- Exact conjugation exchanges the two nonreal linear rows of the `SL(2, 3)` table. -/
+/-- Exact conjugation exchanges the two nonreal linear rows of the $`\operatorname{SL}(2, 3)` table.
+-/
 theorem star_specialLinearTwoThreeExactCharacterTable_row_one
     (j : SpecialLinearTwoThreeClassIndex) :
     star (specialLinearTwoThreeExactCharacterTable ⟨1, by simp⟩ j) =
@@ -225,7 +237,8 @@ theorem star_specialLinearTwoThreeExactCharacterTable_row_one
   revert j
   decide +kernel
 
-/-- Exact conjugation exchanges the two nonreal rows of degree two of the `SL(2, 3)` table. -/
+/-- Exact conjugation exchanges the two nonreal rows of degree two of the $`\operatorname{SL}(2, 3)`
+table. -/
 theorem star_specialLinearTwoThreeExactCharacterTable_row_five
     (j : SpecialLinearTwoThreeClassIndex) :
     star (specialLinearTwoThreeExactCharacterTable ⟨5, by simp⟩ j) =
@@ -246,7 +259,7 @@ theorem specialLinearTwoThreeExactCharacterTable_row_four_mul
   revert j
   decide +kernel
 
-/-- The identity is the representative of the class numbered `0`. -/
+/-- The identity is the representative of the class numbered $`0`. -/
 private theorem specialLinearTwoThreeClassData_index_one :
     specialLinearTwoThreeClassData.index 1 = ⟨0, by simp⟩ := by
   have hrep : specialLinearTwoThreeClassData.rep ⟨0, by simp⟩ = 1 := by
@@ -268,8 +281,8 @@ theorem specialLinearTwoThreeExactCentralCharacterTable_index_one
   revert i
   decide +kernel
 
-/-- An eigenrow criterion read off a table `T` equal to the structure-constant table, so that
-`T` can be the literal table and the equations decided by the kernel. -/
+/-- An eigenrow criterion read off a table {lean}`T` equal to the structure-constant table, so that
+{lean}`T` can be the literal table and the equations decided by the kernel. -/
 private theorem isModularEigenrow_specialLinearTwoThreeClassData_of_table
     {T : List (List (List ℕ))}
     (hT : specialLinearTwoThreeClassData.structureConstantTable = T)
@@ -342,7 +355,8 @@ theorem isModularEigenrow_specialLinearTwoThreeExactCentralCharacterTable
     isModularEigenrow_specialLinearTwoThreeExactCentralCharacterTable_five,
     isModularEigenrow_specialLinearTwoThreeExactCentralCharacterTable_six]
 
-/-- **The displayed exact `SL(2, 3)` tables pass the cyclotomic character-table certificate.** -/
+/-- *The displayed exact $`\operatorname{SL}(2, 3)` tables pass the cyclotomic character-table
+certificate.* -/
 theorem isCyclotomicCharacterTableSpec_specialLinearTwoThree :
     specialLinearTwoThreeClassData.IsCyclotomicCharacterTableSpec 12
       specialLinearTwoThreeExactCentralCharacterTable specialLinearTwoThreeExactCharacterTable
@@ -364,7 +378,8 @@ theorem isCyclotomicCharacterTableSpec_specialLinearTwoThree :
       fintypeCard_specialLinearGroup_two_three]
     decide +kernel
 
-/-- The executable exact cyclotomic checker accepts the displayed `SL(2, 3)` tables. -/
+/-- The executable exact cyclotomic checker accepts the displayed $`\operatorname{SL}(2, 3)` tables.
+-/
 theorem cyclotomicCharacterTableChecker_specialLinearTwoThree :
     specialLinearTwoThreeClassData.cyclotomicCharacterTableChecker 12
       specialLinearTwoThreeExactCentralCharacterTable specialLinearTwoThreeExactCharacterTable
@@ -372,8 +387,8 @@ theorem cyclotomicCharacterTableChecker_specialLinearTwoThree :
   (specialLinearTwoThreeClassData.cyclotomicCharacterTableChecker_eq_true_iff 12 _ _ _).2
     isCyclotomicCharacterTableSpec_specialLinearTwoThree
 
-/-- The displayed exact central-character rows reduced at the primitive twelfth root `2` modulo
-`13`. -/
+/-- The displayed exact central-character rows reduced at the primitive twelfth root $`2` modulo
+$`13`. -/
 def specialLinearTwoThreeModularCentralRows :
     Finset (SpecialLinearTwoThreeClassIndex → ZMod 13) :=
   specialLinearTwoThreeClassData.rowsOfMap
@@ -415,8 +430,8 @@ theorem card_specialLinearTwoThreeModularCentralRows :
     specialLinearTwoThreeModularCentralRows.card = 7 := by
   decide +kernel
 
-/-- **The executable modular central-character search for `SL(2, 3)` returns precisely the seven
-reductions of the displayed exact central-character rows.** -/
+/-- *The executable modular central-character search for $`\operatorname{SL}(2, 3)` returns
+precisely the seven reductions of the displayed exact central-character rows.* -/
 theorem specialLinearTwoThree_centralCharacterSearch :
     specialLinearTwoThreeClassData.centralCharacterSearch (F := ZMod 13) =
       specialLinearTwoThreeModularCentralRows := by
@@ -445,8 +460,8 @@ theorem specialLinearTwoThreeExactCharacterTable_natAbs_coeff_le_sqrt
   revert i j k
   decide +kernel
 
-/-- **The structured cyclotomic lift recovers every exact ordinary-table entry from its residues
-at the conjugate primitive twelfth roots modulo `13`.** -/
+/-- *The structured cyclotomic lift recovers every exact ordinary-table entry from its residues
+at the conjugate primitive twelfth roots modulo $`13`.* -/
 theorem specialLinearTwoThreeExactCharacterTable_lift_conjugateResidues
     (i j : SpecialLinearTwoThreeClassIndex) :
     Cyclotomic.lift 12 specialLinearTwoThreeDixonPrimeData.root
@@ -463,8 +478,8 @@ theorem specialLinearTwoThreeExactCharacterTable_lift_conjugateResidues
   rw [exponent_specialLinearGroup_two_three] at hLift
   exact hLift (specialLinearTwoThreeExactCharacterTable_natAbs_coeff_le_sqrt i j)
 
-/-- **The assembled cyclotomic Dixon--Schneider solver succeeds on the certified `SL(2, 3)`
-data.** -/
+/-- *The assembled cyclotomic Dixon--Schneider solver succeeds on the certified
+$`\operatorname{SL}(2, 3)` data.* -/
 theorem isSome_dixonCyclotomicCharacterTable_specialLinearTwoThree :
     (specialLinearTwoThreeClassData.dixonCyclotomicCharacterTable? 12
       specialLinearTwoThreeDixonPrimeData).isSome = true := by
@@ -475,7 +490,7 @@ theorem isSome_dixonCyclotomicCharacterTable_specialLinearTwoThree :
   rw [specialLinearTwoThreeDixonPrimeData_p]
   decide +kernel
 
-/-- The displayed exact ordinary table, embedded in `ℂ` and reindexed by actual conjugacy
+/-- The displayed exact ordinary table, embedded in $`\mathbb{C}` and reindexed by actual conjugacy
 classes. -/
 noncomputable def specialLinearTwoThreeComplexCharacterTable :
     Matrix (Fin (Nat.card (ConjClasses (SpecialLinearGroup (Fin 2) (ZMod 3)))))
@@ -504,22 +519,23 @@ theorem specialLinearTwoThreeComplexCharacterTable_apply_classOf
       Cyclotomic.complexEmbedding (specialLinearTwoThreeExactCharacterTable i j) := by
   exact specialLinearTwoThreeClassData.complexTableOfCyclotomic_apply_classOf 12 _ _ _
 
-/-- **The embedded exact `SL(2, 3)` table satisfies the complex character-table
-specification.** -/
+/-- *The embedded exact $`\operatorname{SL}(2, 3)` table satisfies the complex character-table
+specification.* -/
 theorem isCharacterTableSpec_specialLinearTwoThree :
     IsCharacterTableSpec (SpecialLinearGroup (Fin 2) (ZMod 3))
       specialLinearTwoThreeComplexCharacterTable :=
   isCyclotomicCharacterTableSpec_specialLinearTwoThree.isCharacterTableSpec
 
-/-- Row `i` of the exact table `TauCeti.specialLinearTwoThreeExactCharacterTable`, embedded in `ℂ`
-by `TauCeti.Cyclotomic.complexEmbedding` and read as a function on `SL(2, 3)` through the class
-numbering `TauCeti.specialLinearTwoThreeClassData.index`. -/
+/-- Row {lean}`i` of the exact table {name}`TauCeti.specialLinearTwoThreeExactCharacterTable`,
+embedded in $`\mathbb{C}` by {name}`TauCeti.Cyclotomic.complexEmbedding` and read as a function on
+$`\operatorname{SL}(2, 3)` through the class numbering
+{lean}`TauCeti.specialLinearTwoThreeClassData.index`. -/
 noncomputable def specialLinearTwoThreeCharacter (i : SpecialLinearTwoThreeClassIndex)
     (g : SpecialLinearGroup (Fin 2) (ZMod 3)) : ℂ :=
   Cyclotomic.complexEmbedding
     (specialLinearTwoThreeExactCharacterTable i (specialLinearTwoThreeClassData.index g))
 
-/-- An embedded row at `g` is the embedded table entry in the class of `g`. -/
+/-- An embedded row at {lean}`g` is the embedded table entry in the class of {lean}`g`. -/
 theorem specialLinearTwoThreeCharacter_apply (i : SpecialLinearTwoThreeClassIndex)
     (g : SpecialLinearGroup (Fin 2) (ZMod 3)) :
     specialLinearTwoThreeCharacter i g =
@@ -527,15 +543,16 @@ theorem specialLinearTwoThreeCharacter_apply (i : SpecialLinearTwoThreeClassInde
         (specialLinearTwoThreeExactCharacterTable i (specialLinearTwoThreeClassData.index g)) := by
   rfl
 
-/-- **The irreducible characters of `SL(2, 3)`** are the seven embedded rows
-`TauCeti.specialLinearTwoThreeCharacter` of the exact table. -/
+/-- *The irreducible characters of $`\operatorname{SL}(2, 3)`* are the seven embedded rows
+{name}`TauCeti.specialLinearTwoThreeCharacter` of the exact table. -/
 theorem irreducibleCharacters_specialLinearTwoThree :
     irreducibleCharacters ℂ (SpecialLinearGroup (Fin 2) (ZMod 3)) =
       Set.range specialLinearTwoThreeCharacter :=
   ClassData.IsExactCharacterTableSpec.irreducibleCharacters_eq_range
     isCyclotomicCharacterTableSpec_specialLinearTwoThree _ Cyclotomic.complexEmbedding_star
 
-/-- Every embedded row of the exact table is an irreducible character of `SL(2, 3)`. -/
+/-- Every embedded row of the exact table is an irreducible character of $`\operatorname{SL}(2, 3)`.
+-/
 theorem specialLinearTwoThreeCharacter_mem_irreducibleCharacters
     (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacter i ∈
@@ -543,15 +560,15 @@ theorem specialLinearTwoThreeCharacter_mem_irreducibleCharacters
   rw [irreducibleCharacters_specialLinearTwoThree]
   exact Set.mem_range_self i
 
-/-- At `1`, an embedded row takes the value of its degree. -/
+/-- At $`1`, an embedded row takes the value of its degree. -/
 @[simp]
 theorem specialLinearTwoThreeCharacter_one (i : SpecialLinearTwoThreeClassIndex) :
     specialLinearTwoThreeCharacter i 1 = specialLinearTwoThreeCharacterDegrees i := by
   rw [specialLinearTwoThreeCharacter_apply,
     isCyclotomicCharacterTableSpec_specialLinearTwoThree.table_index_one, map_natCast]
 
-/-- **The Burnside--Dixon--Schneider algorithm, searching for its own prime with budget `2`,
-returns a character table of `SL(2, 3)`.** -/
+/-- *The Burnside--Dixon--Schneider algorithm, searching for its own prime with budget $`2`,
+returns a character table of $`\operatorname{SL}(2, 3)`.* -/
 theorem isSome_characterTableDixon_specialLinearTwoThree :
     (specialLinearTwoThreeClassData.characterTableDixon? 12
       exponent_specialLinearGroup_two_three.symm 2).isSome = true :=

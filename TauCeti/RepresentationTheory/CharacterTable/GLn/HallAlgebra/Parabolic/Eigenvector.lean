@@ -7,30 +7,42 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabolic.Induction
 public import TauCeti.RepresentationTheory.Induction.Eigenvector
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Parabolic eigenvectors from Hall-algebra determinant-character products
 
-For a finite field `k`, a finite index type `n`, a finite linear order `ι`, a ranking `b : n → ι`,
-and characters `χ : ι → MulChar k ℂ`, conjugating the Hall-algebra determinant-character product
-gives `(blockTriangularGroup k b).indClassFun` of the inverse of
-`BlockTriangularGroup.detProdChar b (fun a ↦ (χ a).toUnitHom)`
-(`TauCeti.HallAlgebra.star_toClassFunction_prod_rankPart_detChar`). Combining this with
-`Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section` extracts a nonzero
-parabolic `detProdChar`-eigenvector from any nonvanishing conjugate character sum.
+For a finite field $`k`, a finite index type $`n`, a finite linear order $`\iota`, a ranking
+$`b : n \to \iota`, and characters $`\chi : \iota \to \operatorname{MulChar}(k, \mathbb{C})`,
+conjugating the Hall-algebra determinant-character product gives the class function induced
+({name (full := Subgroup.indClassFun)}`indClassFun`) from the block-triangular group
+{name}`TauCeti.blockTriangularGroup` of $`b` of the inverse of the character
+{name}`TauCeti.BlockTriangularGroup.detProdChar` of $`b` and the unit homomorphisms
+$`(\chi_a)^\times`
+({name}`TauCeti.HallAlgebra.star_toClassFunction_prod_rankPart_detChar`). Combining this with
+{name}`Representation.exists_mem_span_ne_zero_of_sum_indClassFun_ne_zero_section` extracts a nonzero
+parabolic {name (full := TauCeti.BlockTriangularGroup.detProdChar)}`detProdChar`-eigenvector from
+any nonvanishing conjugate character sum.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.exists_parabolic_eigenvector_section`: parabolic `detProdChar`-eigenvector
-  extraction along a section of `φ : H →* GL n k`.
+* {forward}`TauCeti.HallAlgebra.exists_parabolic_eigenvector_section`: parabolic
+  {name (full := TauCeti.BlockTriangularGroup.detProdChar)}`detProdChar`-eigenvector extraction
+  along a section of a monoid homomorphism $`\varphi` from $`H` to $`\operatorname{GL}_n(k)`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Adapted from `src/Lib/LocalGL/Iwahori/SortedExponents.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC): `New.exists_reindexGL_apply_eq_smul_of_finsum_ne_zero`.
+* Adapted from
+  [src/Lib/LocalGL/Iwahori/SortedExponents.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Iwahori/SortedExponents.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC): the source's lemma producing a reindexed eigenvector from a nonvanishing finite sum.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,9 +54,10 @@ namespace TauCeti.HallAlgebra
 
 variable {k ι : Type*} [Field k] [Finite k] [Fintype ι] [LinearOrder ι]
 
-/-- Nonvanishing of the conjugate Hall-algebra determinant-character sum along a section `s` of
-`φ : H →* GL n k` on a `φ.ker`-fixed vector `x` produces a nonzero `(blockTriangularGroup k b)`-
-eigenvector in the cyclic `H`-span of `x` with eigencharacter `detProdChar`. -/
+/-- Nonvanishing of the conjugate Hall-algebra determinant-character sum along a section {lean}`s`
+of {lean}`φ : H →* GL n k` on a {lean}`φ.ker`-fixed vector {lean}`x` produces a nonzero
+{lean}`(blockTriangularGroup k b)`- eigenvector in the cyclic {lean}`H`-span of {lean}`x` with
+eigencharacter {name (full := TauCeti.BlockTriangularGroup.detProdChar)}`detProdChar`. -/
 theorem exists_parabolic_eigenvector_section {n H V : Type*} [Fintype n] [DecidableEq n]
     [Fintype (GL n k)] [Group H] [AddCommMonoid V] [Module ℂ V] (φ : H →* GL n k) {s : GL n k → H}
     (hs : ∀ g : GL n k, φ (s g) = g) (ρ : Representation ℂ H V) {x : V}

@@ -13,66 +13,75 @@ public import TauCeti.RepresentationTheory.Rep.OfMulAction
 public import TauCeti.RepresentationTheory.Subrepresentation
 public import TauCeti.RepresentationTheory.Rep.TensorShortExact
 import TauCeti.LinearAlgebra.Charpoly.Trace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The augmentation subrepresentation of a free-module action
 
-For a monoid action on `X`, the augmentation subrepresentation of `k[X]` consists of the vectors
-whose coefficients sum to zero. For a group action on finite `X`, the sum of the standard basis
+For a monoid action on $`X`, the augmentation subrepresentation of $`k[X]` consists of the vectors
+whose coefficients sum to zero. For a group action on finite $`X`, the sum of the standard basis
 vectors spans an invariant subrepresentation, called the invariant line. Both constructions are
-defined over any semiring. If `X` is nonempty, the invariant line is equivalent to the trivial
-representation on `k`: every coordinate of a vector in the line is its scalar coefficient.
+defined over any semiring. If $`X` is nonempty, the invariant line is equivalent to the trivial
+representation on $`k`: every coordinate of a vector in the line is its scalar coefficient.
 
 Over a ring, the coefficient sum is a morphism from the permutation representation to the
-trivial representation. When `X` is nonempty its kernel inclusion gives the short exact sequence
-`0 → ker(sum) → k[X] → k → 0`, whether or not it splits equivariantly.
+trivial representation. When $`X` is nonempty its kernel inclusion gives the short exact sequence
+$`0 \to \ker(\operatorname{sum}) \to k[X] \to k \to 0`, whether or not it splits equivariantly.
 
-The augmentation subrepresentation is free over any ring. For finite `X` over a ring satisfying
-the strong rank condition, it has rank `|X| - 1`.
-Over any ring where `|X|` is a unit, the invariant line complements it. The equivalence
-`TauCeti.ofMulActionEquivProdAugmentation` expresses this splitting: its first component is the
-average of the coefficients, and its second subtracts that multiple of the sum of the standard
-basis. For empty `X`, both subrepresentations are zero and are still complementary.
+The augmentation subrepresentation is free over any ring. For finite $`X` over a ring satisfying the
+strong rank condition, it has rank $`|X| - 1`. Over any ring where $`|X|` is a unit, the invariant
+line complements it. The equivalence {forward}`TauCeti.ofMulActionEquivProdAugmentation` expresses
+this splitting: its first component is the average of the coefficients, and its second subtracts
+that multiple of the sum of the standard basis. For empty $`X`, both subrepresentations are zero and
+are still complementary.
 
-For finite nonempty `X` over a commutative ring, the trivial quotient in the augmentation
-sequence contributes a factor `X - 1` to the characteristic polynomial of each action on `k[X]`.
+For finite nonempty $`X` over a commutative ring, the trivial quotient in the augmentation
+sequence contributes a factor $`X - 1` to the characteristic polynomial of each action on $`k[X]`.
 Reading off the trace gives the character of the augmentation subrepresentation as the character
-of `k[X]` minus `1`, even when `|X|` is not a unit in `k`.
+of $`k[X]` minus $`1`, even when $`|X|` is not a unit in $`k`.
 These constructions underlie the standard representation of the symmetric group.
 
 ## Main definitions and results
 
-* `TauCeti.augmentationSubrepresentation`: the kernel of the coefficient sum.
-* `TauCeti.permutationAugmentation`: the coefficient sum as a representation morphism.
-* `TauCeti.permutationAugmentationSequence_shortExact`: the augmentation sequence is short exact
-  when the permutation set is nonempty.
-* `TauCeti.permutationSum` and `TauCeti.invariantLine`: the sum of the standard basis and its span.
-* `TauCeti.invariantLineEquivTrivial`: the invariant line as the trivial representation on `k`.
-* `TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff`: the two subrepresentations
-  are complementary exactly when `X` is empty or its cardinality is a unit in the coefficient ring.
-* `TauCeti.ofMulActionEquivProdAugmentation`: the explicit splitting as trivial plus augmentation.
-* `TauCeti.augmentationProjectionOfIsUnit`: the equivariant projection onto the augmentation
-  subrepresentation along the invariant line.
-* `TauCeti.augmentationLinearCombination`: the combinations `∑ₓ cₓ • s x` of a family `s`, with
-  coefficients summing to zero; `TauCeti.range_augmentationLinearCombination` shows that they are
-  all combinations of `s` when `s` sums to zero and `|X|` is a unit.
-* `TauCeti.dualRestrict_augmentationSubrepresentation_eq_zero_iff`: the linear forms vanishing on
-  the augmentation subrepresentation are the multiples of the coefficient sum.
-* `TauCeti.finrank_augmentationSubrepresentation`: the dimension is `|X| - 1`.
-* `TauCeti.character_augmentationSubrepresentation`: the character is the free-module character
-  minus `1`.
-* `TauCeti.charpoly_augmentationSubrepresentation_mul_X_sub_one`: the characteristic polynomial
-  times `X - 1` is the free-module characteristic polynomial.
+* {forward}`TauCeti.augmentationSubrepresentation`: the kernel of the coefficient sum.
+* {forward}`TauCeti.permutationAugmentation`: the coefficient sum as a representation morphism.
+* {forward}`TauCeti.permutationAugmentationSequence_shortExact`: the augmentation sequence is short
+  exact when the permutation set is nonempty.
+* {forward}`TauCeti.permutationSum` and {forward}`TauCeti.invariantLine`: the sum of the standard
+  basis and its span.
+* {forward}`TauCeti.invariantLineEquivTrivial`: the invariant line as the trivial representation on
+  $`k`.
+* {forward}`TauCeti.isCompl_invariantLine_augmentationSubrepresentation_iff`: the two
+  subrepresentations are complementary exactly when $`X` is empty or its cardinality is a unit in
+  the coefficient ring.
+* {forward}`TauCeti.ofMulActionEquivProdAugmentation`: the explicit splitting as trivial plus
+  augmentation.
+* {forward}`TauCeti.augmentationProjectionOfIsUnit`: the equivariant projection onto the
+  augmentation subrepresentation along the invariant line.
+* {forward}`TauCeti.augmentationLinearCombination`: the combinations $`\sum_x c_x \cdot s(x)` of a
+  family $`s`, with coefficients summing to zero;
+  {forward}`TauCeti.range_augmentationLinearCombination` shows that they are all combinations of
+  $`s` when $`s` sums to zero and $`|X|` is a unit.
+* {forward}`TauCeti.dualRestrict_augmentationSubrepresentation_eq_zero_iff`: the linear forms
+  vanishing on the augmentation subrepresentation are the multiples of the coefficient sum.
+* {forward}`TauCeti.finrank_augmentationSubrepresentation`: the dimension is $`|X| - 1`.
+* {forward}`TauCeti.character_augmentationSubrepresentation`: the character is the free-module
+  character minus $`1`.
+* {forward}`TauCeti.charpoly_augmentationSubrepresentation_mul_X_sub_one`: the characteristic
+  polynomial times $`X - 1` is the free-module characteristic polynomial.
 
 ## Implementation notes
 
-The augmentation is `Module.Basis.sumCoords` for `MonoidAlgebra.basis X k`. This linear map
-requires no multiplication on `X`, unlike the ring homomorphism augmenting a monoid algebra.
-The two maps agree when `X` is a monoid: both send `single x a` to `a`.
+The augmentation is {name}`Module.Basis.sumCoords` for {name}`MonoidAlgebra.basis` of $`X` over
+$`k`. This linear map requires no multiplication on $`X`, unlike the ring homomorphism augmenting a
+monoid algebra. The two maps agree when $`X` is a monoid: both send $`\operatorname{single}(x, a)`
+to $`a`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §2.3.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §2.3.
 -/
 
 public section
@@ -98,7 +107,7 @@ theorem sumCoords_basis_ofMulAction (g : G) (v : MonoidAlgebra k X) :
   simp only [Module.Basis.coe_sumCoords, MonoidAlgebra.basis_repr, hcoeff]
   exact Finsupp.sum_mapDomain_index (fun _ => rfl) (fun _ _ _ => rfl)
 
-/-- The **augmentation subrepresentation** of `k[X]`: the elements whose coefficients sum to
+/-- The *augmentation subrepresentation* of $`k[X]`: the elements whose coefficients sum to
 zero. -/
 noncomputable def augmentationSubrepresentation :
     Subrepresentation (Representation.ofMulAction k G X) where
@@ -121,7 +130,7 @@ theorem mem_augmentationSubrepresentation_iff {v : MonoidAlgebra k X} :
     v ∈ augmentationSubrepresentation k G X ↔ (MonoidAlgebra.basis X k).sumCoords v = 0 :=
   Iff.rfl
 
-/-- For finite `X`, the coordinates of a vector of the augmentation subrepresentation sum to
+/-- For finite {lean}`X`, the coordinates of a vector of the augmentation subrepresentation sum to
 zero. -/
 theorem sum_coeff_eq_zero_of_mem_augmentationSubrepresentation [Fintype X]
     {v : MonoidAlgebra k X} (hv : v ∈ augmentationSubrepresentation k G X) :
@@ -178,7 +187,7 @@ theorem single_sub_single_mem_augmentationSubrepresentation (x y : X) :
   rw [mem_augmentationSubrepresentation_iff, map_sub]
   simp
 
-/-- The augmentation subrepresentation is free over any ring, even when `X` is empty. -/
+/-- The augmentation subrepresentation is free over any ring, even when {lean}`X` is empty. -/
 instance : Module.Free k (augmentationSubrepresentation k G X).toSubmodule := by
   rw [toSubmodule_augmentationSubrepresentation]
   infer_instance
@@ -213,8 +222,8 @@ theorem dualRestrict_augmentationSubrepresentation_sumCoords :
     rw [Submodule.dualRestrict_apply, LinearMap.zero_apply]
     exact mem_augmentationSubrepresentation_iff.1 v.property
 
-/-- A linear form on `k[X]` vanishes on the augmentation subrepresentation exactly when it is a
-multiple of the coefficient sum. No hypothesis on `k` or `X` is needed. -/
+/-- A linear form on $`k[X]` vanishes on the augmentation subrepresentation exactly when it is a
+multiple of the coefficient sum. No hypothesis on {lean}`k` or {lean}`X` is needed. -/
 theorem dualRestrict_augmentationSubrepresentation_eq_zero_iff
     {φ : Module.Dual k (MonoidAlgebra k X)} :
     (augmentationSubrepresentation k G X).toSubmodule.dualRestrict φ = 0 ↔
@@ -242,7 +251,7 @@ universe u
 
 variable (k : Type u) [Ring k] (G : Type*) (X : Type u) [Monoid G] [MulAction G X]
 
-/-- The permutation augmentation sequence `ker(sum) → k[X] → k`. -/
+/-- The permutation augmentation sequence $`\ker(\operatorname{sum}) \to k[X] \to k`. -/
 noncomputable def permutationAugmentationSequence : ShortComplex (Rep k G) :=
   ShortComplex.mk (Rep.ofHom (augmentationSubrepresentation k G X).subtype)
     (permutationAugmentation k G X) (by
@@ -274,7 +283,8 @@ theorem permutationAugmentationSequence_X₂ :
     (permutationAugmentationSequence k G X).X₂ = Rep.ofMulAction k G X :=
   (rfl)
 
-/-- The last term of the permutation augmentation sequence is the trivial representation on `k`. -/
+/-- The last term of the permutation augmentation sequence is the trivial representation on
+{lean}`k`. -/
 @[simp]
 theorem permutationAugmentationSequence_X₃ :
     (permutationAugmentationSequence k G X).X₃ = Rep.trivial k G k :=
@@ -318,7 +328,7 @@ section PermutationSum
 
 variable (k : Type*) [Semiring k] (X : Type*) [Fintype X]
 
-/-- The sum of the standard basis of `k[X]`, for a finite index type. -/
+/-- The sum of the standard basis of $`k[X]`, for a finite index type. -/
 noncomputable def permutationSum : MonoidAlgebra k X := ∑ x : X, MonoidAlgebra.single x (1 : k)
 
 variable {k X}
@@ -330,13 +340,14 @@ theorem coeff_permutationSum (x : X) : (permutationSum k X).coeff x = 1 := by
 
 /-- The augmentation of the sum of the standard basis is the cardinality of the index type.
 
-Deliberately not `@[simp]`: `simp` already proves this from `TauCeti.coeff_permutationSum` and the
-generic basis API, so tagging it would be a `simpNF` violation. -/
+Deliberately not {attr}`@[simp]`: {tactic}`simp` already proves this from
+{name}`TauCeti.coeff_permutationSum` and the generic basis API, so tagging it would be a
+{name}`Batteries.Linter.simpNF` violation. -/
 theorem sumCoords_basis_permutationSum :
     (MonoidAlgebra.basis X k).sumCoords (permutationSum k X) = Fintype.card X := by
   simp
 
-/-- For nonempty `X` and nontrivial coefficients, the sum of the standard basis is nonzero. -/
+/-- For nonempty {lean}`X` and nontrivial coefficients, the sum of the standard basis is nonzero. -/
 theorem permutationSum_ne_zero [Nonempty X] [Nontrivial k] : permutationSum k X ≠ 0 := by
   intro h
   have hone := coeff_permutationSum (k := k) (Classical.arbitrary X)
@@ -357,7 +368,7 @@ theorem ofMulAction_permutationSum (g : G) :
   simp only [Representation.ofMulAction_single]
   exact Fintype.sum_equiv (MulAction.toPerm g) _ _ fun _ => rfl
 
-/-- The **invariant line** of `k[X]`: the line spanned by the sum of the standard basis, as a
+/-- The *invariant line* of $`k[X]`: the line spanned by the sum of the standard basis, as a
 subrepresentation. -/
 noncomputable def invariantLine : Subrepresentation (Representation.ofMulAction k G X) :=
   Subrepresentation.spanSingleton (permutationSum k X) fun g => ⟨1, by simp⟩
@@ -415,7 +426,8 @@ noncomputable def invariantLineEquivTrivial :
       map_smul' := fun c v => by simp }
     fun g => by rw [toRepresentation_invariantLine]; rfl
 
-/-- The scalar `c` names the multiple `c • permutationSum k X` of the sum of the standard basis. -/
+/-- The scalar {lean}`c` names the multiple {lean}`c • permutationSum k X` of the sum of the
+standard basis. -/
 @[simp]
 theorem coe_invariantLineEquivTrivial_symm_apply (c : k) :
     (((invariantLineEquivTrivial k G X).symm c : (invariantLine k G X).toSubmodule) :
@@ -454,8 +466,8 @@ section Dimension
 variable {k : Type*} [Ring k] [StrongRankCondition k] {G X : Type*}
   [Monoid G] [MulAction G X] [Fintype X]
 
-/-- The augmentation subrepresentation has dimension one less than the cardinality of `X`.  For an
-empty `X` both sides are zero, the subtraction being truncated. -/
+/-- The augmentation subrepresentation has dimension one less than the cardinality of {lean}`X`. For
+an empty {lean}`X` both sides are zero, the subtraction being truncated. -/
 @[simp]
 theorem finrank_augmentationSubrepresentation :
     Module.finrank k (augmentationSubrepresentation k G X).toSubmodule = Fintype.card X - 1 := by
@@ -546,7 +558,7 @@ section Splitting
 
 variable (k G X)
 
-/-- When `|X|` is a unit in a ring, the permutation representation splits as the
+/-- When $`|X|` is a unit in a ring, the permutation representation splits as the
 trivial representation on the scalars and the augmentation subrepresentation. The scalar
 component multiplies the sum of the standard basis. -/
 noncomputable def ofMulActionEquivProdAugmentation (h : IsUnit (Fintype.card X : k)) :
@@ -621,10 +633,11 @@ theorem coe_ofMulActionEquivProdAugmentation_apply_snd (h : IsUnit (Fintype.card
     ← ofMulActionEquivProdAugmentation_symm_apply k G X h,
     (ofMulActionEquivProdAugmentation k G X h).symm_apply_apply]
 
-/-- When `|X|` is a unit in a ring, the **projection of `k[X]` onto the augmentation
-subrepresentation** along the invariant line: the second component of the splitting
-`TauCeti.ofMulActionEquivProdAugmentation`. Unlike `TauCeti.augmentationProjection`, which
-projects along the line of a chosen basis vector, it is equivariant. -/
+/-- When $`|X|` is a unit in a ring, the *projection of $`k[X]` onto the augmentation
+subrepresentation* along the invariant line: the second component of the splitting
+{name}`TauCeti.ofMulActionEquivProdAugmentation`. Unlike
+{name (scope := "TauCeti.RepresentationTheory.Augmentation.Projection")}`TauCeti.augmentationProjection`,
+which projects along the line of a chosen basis vector, it is equivariant. -/
 noncomputable def augmentationProjectionOfIsUnit (h : IsUnit (Fintype.card X : k)) :
     MonoidAlgebra k X →ₗ[k] (augmentationSubrepresentation k G X).toSubmodule :=
   LinearMap.snd k k _ ∘ₗ (ofMulActionEquivProdAugmentation k G X h).toLinearMap
@@ -676,16 +689,16 @@ section LinearCombination
 variable (k : Type*) [CommSemiring k] (G : Type*) {X M : Type*} [Monoid G] [MulAction G X]
   [AddCommMonoid M] [Module k M]
 
-/-- The linear combinations `c ↦ ∑ₓ cₓ • s x` of a family `s : X → M`, on the augmentation
-subrepresentation of `k[X]`: the linear extension of `s` along the standard basis, restricted to
-the vectors whose coefficients sum to zero. -/
+/-- The linear combinations $`c \mapsto \sum_x c_x \cdot s(x)` of a family $`s : X \to M`, on the
+augmentation subrepresentation of $`k[X]`: the linear extension of {lean}`s` along the standard
+basis, restricted to the vectors whose coefficients sum to zero. -/
 noncomputable def augmentationLinearCombination (s : X → M) :
     (augmentationSubrepresentation k G X).toSubmodule →ₗ[k] M :=
   (MonoidAlgebra.basis X k).constr k s ∘ₗ (augmentationSubrepresentation k G X).toSubmodule.subtype
 
 variable {k G}
 
-/-- The linear combination of `s` with the coefficients of `v`. -/
+/-- The linear combination of {lean}`s` with the coefficients of {lean}`v`. -/
 theorem augmentationLinearCombination_apply [Fintype X] (s : X → M)
     (v : (augmentationSubrepresentation k G X).toSubmodule) :
     augmentationLinearCombination k G s v = ∑ x, (v : MonoidAlgebra k X).coeff x • s x := by
@@ -693,9 +706,10 @@ theorem augmentationLinearCombination_apply [Fintype X] (s : X → M)
 
 end LinearCombination
 
-/-- **The combinations of a family summing to zero, with coefficients summing to zero**, are all of
-its combinations, when `|X|` is a unit: `s y` is the image of `δ_y - |X|⁻¹ ∑ₓ δₓ`. The hypothesis
-`∑ₓ s x = 0` cannot be dropped: a constant nonzero family has only the zero combination. -/
+/-- *The combinations of a family summing to zero, with coefficients summing to zero*, are all of
+its combinations, when $`|X|` is a unit: $`s(y)` is the image of
+$`\delta_y - |X|^{-1} \sum_x \delta_x`. The hypothesis $`\sum_x s(x) = 0` cannot be dropped: a
+constant nonzero family has only the zero combination. -/
 theorem range_augmentationLinearCombination {k G X M : Type*} [CommRing k] [Monoid G]
     [MulAction G X] [Fintype X] [AddCommGroup M] [Module k M] (h : IsUnit (Fintype.card X : k))
     {s : X → M} (hs : ∑ x, s x = 0) :
@@ -721,9 +735,10 @@ section Character
 
 variable {k : Type*} [CommRing k] {G X : Type*} [Monoid G] [MulAction G X] [Finite X] [Nonempty X]
 
-/-- **The characteristic polynomial of the augmentation subrepresentation** times `X - 1` is the
-characteristic polynomial of `g` on `k[X]`. The coefficient sum identifies the quotient with `k`,
-on which `g` acts as the identity. No equivariant splitting or invertibility of `|X|` is needed. -/
+/-- *The characteristic polynomial of the augmentation subrepresentation* times $`X - 1` is the
+characteristic polynomial of {lean}`g` on $`k[X]`. The coefficient sum identifies the quotient with
+{lean}`k`, on which {lean}`g` acts as the identity. No equivariant splitting or invertibility of
+$`|X|` is needed. -/
 theorem charpoly_augmentationSubrepresentation_mul_X_sub_one (g : G) :
     ((augmentationSubrepresentation k G X).toRepresentation g).charpoly * (Polynomial.X - 1) =
       (Representation.ofMulAction k G X g).charpoly := by
@@ -737,9 +752,9 @@ theorem charpoly_augmentationSubrepresentation_mul_X_sub_one (g : G) :
     (LinearMap.ext (sumCoords_basis_ofMulAction k G X g))
   simpa only [LinearMap.charpoly_one, Module.finrank_self, pow_one] using h.symm
 
-/-- **The character of the augmentation subrepresentation** is the character of `k[X]` less `1`.
-The `1` is the trace on the trivial quotient `k`, so no equivariant splitting is needed.
-For a monoid action this gives the number of fixed points of `g` minus one. -/
+/-- *The character of the augmentation subrepresentation* is the character of $`k[X]` less $`1`.
+The $`1` is the trace on the trivial quotient {lean}`k`, so no equivariant splitting is needed.
+For a monoid action this gives the number of fixed points of {lean}`g` minus one. -/
 @[simp]
 theorem character_augmentationSubrepresentation (g : G) :
     (augmentationSubrepresentation k G X).toRepresentation.character g =

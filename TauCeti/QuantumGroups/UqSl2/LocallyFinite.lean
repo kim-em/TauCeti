@@ -9,43 +9,52 @@ public import TauCeti.QuantumGroups.UqSl2.CompleteReducibility
 public import TauCeti.QuantumGroups.UqSl2.SimpleClassification
 public import TauCeti.RingTheory.Finiteness.LocallyFinite
 public import TauCeti.RingTheory.Semisimple.IsotypicTensor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally finite `U_q(sl₂)`-modules
+# Locally finite $`U_q(sl_2)`-modules
 
-A `UqSl2 q`-module is locally finite when each vector generates a finite-dimensional submodule;
-no finiteness of the whole module is assumed. At a generic parameter `q` (nonzero and not a root
-of unity), the locally finite modules are exactly the algebraic direct sums of signed ladder
-modules `L_m^ε`, with arbitrary, possibly infinite, index sets.
+A {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module is locally finite when each vector generates
+a finite-dimensional submodule; no finiteness of the whole module is assumed. At a generic parameter
+$`q` (nonzero and not a root of unity), the locally finite modules are exactly the algebraic direct
+sums of signed ladder modules $`L_m^{\varepsilon}`, with arbitrary, possibly infinite, index sets.
 
-Each cyclic submodule of a locally finite module is finite-dimensional, hence semisimple by
-complete reducibility of finite-dimensional modules, and a module spanned by semisimple
-submodules is semisimple. A semisimple module is a direct sum of simple submodules; in a locally
-finite module these are cyclic, hence finite-dimensional, hence each isomorphic to one `L_m^ε` by
-the classification of finite-dimensional simple modules. Conversely, a direct sum of
-finite-dimensional modules is locally finite.
+Each cyclic submodule of a locally finite module is finite-dimensional, hence semisimple by complete
+reducibility of finite-dimensional modules, and a module spanned by semisimple submodules is
+semisimple. A semisimple module is a direct sum of simple submodules; in a locally finite module
+these are cyclic, hence finite-dimensional, hence each isomorphic to one $`L_m^{\varepsilon}` by the
+classification of finite-dimensional simple modules. Conversely, a direct sum of finite-dimensional
+modules is locally finite.
 
-The decomposition can be made canonical. Since the `L_m^ε` are pairwise non-isomorphic
-finite-dimensional simple modules over `ℂ`, evaluation `v ⊗ φ ↦ φ v` identifies a locally finite
-module `V` with `⨁_(m,ε) L_m^ε ⊗ Hom_U(L_m^ε, V)`, compatibly with the action of `UqSl2 q` on the
-left tensor factors. The multiplicity of `L_m^ε` in `V` is thus the space `Hom_U(L_m^ε, V)`, with
-no choice of decomposition.
+The decomposition can be made canonical. Since the $`L_m^{\varepsilon}` are pairwise non-isomorphic
+finite-dimensional simple modules over $`\mathbb{C}`, evaluation
+$`v \otimes \varphi \mapsto \varphi v` identifies a locally finite module $`V` with
+$`\bigoplus_{(m,\varepsilon)} L_m^{\varepsilon} \otimes \operatorname{Hom}_U(L_m^{\varepsilon}, V)`,
+compatibly with the action of {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q` on the left tensor
+factors. The multiplicity of $`L_m^{\varepsilon}` in $`V` is thus the space
+$`\operatorname{Hom}_U(L_m^{\varepsilon}, V)`, with no choice of decomposition.
 
 ## Main results
 
-* `TauCeti.UqSl2.isSemisimpleModule_of_isLocallyFiniteModule`: at a generic parameter, every
-  locally finite `UqSl2 q`-module is semisimple.
-* `TauCeti.UqSl2.isLocallyFiniteModule_iff_exists_linearEquiv_dfinsupp_ladderModule`: at a
-  generic parameter, a `UqSl2 q`-module is locally finite exactly when it is isomorphic to a
-  direct sum `⨁ᵢ L_(mᵢ)^(εᵢ)` of signed ladder modules.
-* `TauCeti.UqSl2.ladderModuleTensorHomEquiv`: at a generic parameter, the evaluation isomorphism
-  `⨁_(m,ε) L_m^ε ⊗ Hom_U(L_m^ε, V) ≃ V` for a locally finite module `V`, natural in `V`
-  (`TauCeti.UqSl2.ladderModuleTensorHomEquiv_map`), so that `End_U(V)` acts on the multiplicity
-  spaces alone (`TauCeti.UqSl2.ladderModuleTensorHomEquiv_symm_apply_map`).
+* {forward}`TauCeti.UqSl2.isSemisimpleModule_of_isLocallyFiniteModule`: at a generic parameter,
+  every locally finite {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module is semisimple.
+* {forward}`TauCeti.UqSl2.isLocallyFiniteModule_iff_exists_linearEquiv_dfinsupp_ladderModule`: at a
+  generic parameter, a {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module is locally finite
+  exactly when it is isomorphic to a direct sum $`\bigoplus_i L_{m_i}^{\varepsilon_i}` of signed
+  ladder modules.
+* {forward}`TauCeti.UqSl2.ladderModuleTensorHomEquiv`: at a generic parameter, the evaluation
+  isomorphism
+  $`\bigoplus_{(m,\varepsilon)} L_m^{\varepsilon} \otimes \operatorname{Hom}_U(L_m^{\varepsilon}, V) \simeq V`
+  for a locally finite module $`V`, natural in $`V`
+  ({forward}`TauCeti.UqSl2.ladderModuleTensorHomEquiv_map`), so that $`\operatorname{End}_U(V)` acts
+  on the multiplicity spaces alone
+  ({forward}`TauCeti.UqSl2.ladderModuleTensorHomEquiv_symm_apply_map`).
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the rank-one conventions.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the rank-one conventions.
 -/
 
 public section
@@ -59,13 +68,13 @@ universe u
 variable {q : ℂ} {V : Type u} [AddCommGroup V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V]
 
-/-- At a generic parameter, every locally finite `UqSl2 q`-module is semisimple. -/
+/-- At a generic parameter, every locally finite {lean}`UqSl2 q`-module is semisimple. -/
 theorem isSemisimpleModule_of_isLocallyFiniteModule (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] : IsSemisimpleModule (UqSl2 q) V :=
   IsLocallyFiniteModule.isSemisimpleModule (k := ℂ) fun _ _ =>
     isSemisimpleModule_of_finiteDimensional hq
 
-/-- At a generic parameter, `E` acts locally nilpotently on a locally finite module. -/
+/-- At a generic parameter, $`E` acts locally nilpotently on a locally finite module. -/
 theorem exists_e_pow_smul_eq_zero_of_isLocallyFiniteModule (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] (v : V) : ∃ n : ℕ, e q ^ n • v = 0 := by
   have := IsLocallyFiniteModule.finite_span_singleton (k := ℂ) (A := UqSl2 q) v
@@ -73,7 +82,7 @@ theorem exists_e_pow_smul_eq_zero_of_isLocallyFiniteModule (hq : IsGenericQuantu
     (⟨v, Submodule.mem_span_singleton_self v⟩ : Submodule.span (UqSl2 q) {v})
   exact ⟨n, congrArg Subtype.val hn⟩
 
-/-- At a generic parameter, `F` acts locally nilpotently on a locally finite module. -/
+/-- At a generic parameter, $`F` acts locally nilpotently on a locally finite module. -/
 theorem exists_f_pow_smul_eq_zero_of_isLocallyFiniteModule (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] (v : V) : ∃ n : ℕ, f q ^ n • v = 0 := by
   have := IsLocallyFiniteModule.finite_span_singleton (k := ℂ) (A := UqSl2 q) v
@@ -83,8 +92,8 @@ theorem exists_f_pow_smul_eq_zero_of_isLocallyFiniteModule (hq : IsGenericQuantu
 
 variable [Fact (q ≠ 0)]
 
-/-- At a generic parameter, every locally finite `UqSl2 q`-module is isomorphic to a direct sum of
-signed ladder modules `L_m^ε`. -/
+/-- At a generic parameter, every locally finite {lean}`UqSl2 q`-module is isomorphic to a direct
+sum of signed ladder modules $`L_m^{\varepsilon}`. -/
 theorem exists_linearEquiv_dfinsupp_ladderModule (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] :
     ∃ (ι : Type u) (m : ι → ℕ) (ε : ι → ℤˣ),
@@ -99,8 +108,8 @@ theorem exists_linearEquiv_dfinsupp_ladderModule (hq : IsGenericQuantumParameter
   choose m ε e' using h
   exact ⟨s, m, ε, ⟨e.trans (DFinsupp.mapRange.linearEquiv fun N => (e' N).some.symm)⟩⟩
 
-/-- At a generic parameter, every finite-dimensional `UqSl2 q`-module is isomorphic to a finite
-product `∏ᵢ L_(mᵢ)^(εᵢ)` of signed ladder modules. -/
+/-- At a generic parameter, every finite-dimensional {lean}`UqSl2 q`-module is isomorphic to a
+finite product $`\prod_i L_{m_i}^{\varepsilon_i}` of signed ladder modules. -/
 theorem exists_linearEquiv_pi_ladderModule (hq : IsGenericQuantumParameter q)
     [FiniteDimensional ℂ V] :
     ∃ (n : ℕ) (m : Fin n → ℕ) (ε : Fin n → ℤˣ),
@@ -117,8 +126,8 @@ theorem exists_linearEquiv_pi_ladderModule (hq : IsGenericQuantumParameter q)
   exact ⟨n, m, ε, ⟨e.trans (DFinsupp.linearEquivFunOnFintype.trans
     (LinearEquiv.piCongrRight fun i => (e' i).some.symm))⟩⟩
 
-/-- At a generic parameter, a `UqSl2 q`-module is locally finite exactly when it is isomorphic to a
-direct sum of signed ladder modules `L_m^ε`. -/
+/-- At a generic parameter, a {lean}`UqSl2 q`-module is locally finite exactly when it is isomorphic
+to a direct sum of signed ladder modules $`L_m^{\varepsilon}`. -/
 theorem isLocallyFiniteModule_iff_exists_linearEquiv_dfinsupp_ladderModule
     (hq : IsGenericQuantumParameter q) :
     IsLocallyFiniteModule ℂ (UqSl2 q) V ↔ ∃ (ι : Type u) (m : ι → ℕ) (ε : ι → ℤˣ),
@@ -126,8 +135,8 @@ theorem isLocallyFiniteModule_iff_exists_linearEquiv_dfinsupp_ladderModule
   ⟨fun _ => exists_linearEquiv_dfinsupp_ladderModule hq,
     fun ⟨_, _, _, ⟨e⟩⟩ => .of_linearEquiv e⟩
 
-/-- At a generic parameter, every locally finite simple `UqSl2 q`-module is isomorphic to a
-signed ladder module `L_m^ε`. -/
+/-- At a generic parameter, every locally finite simple {lean}`UqSl2 q`-module is isomorphic to a
+signed ladder module $`L_m^{\varepsilon}`. -/
 theorem exists_linearEquiv_ladderModule_of_isLocallyFiniteModule
     (hq : IsGenericQuantumParameter q) [IsLocallyFiniteModule ℂ (UqSl2 q) V]
     [IsSimpleModule (UqSl2 q) V] :
@@ -139,10 +148,12 @@ theorem exists_linearEquiv_ladderModule_of_isLocallyFiniteModule
   obtain ⟨m, ε, e⟩ := exists_linearEquiv_ladderModule hq (V := V)
   exact ⟨(m, ε), e⟩
 
-/-- **The evaluation isomorphism.** At a generic parameter, a locally finite `UqSl2 q`-module `V`
-is the direct sum over `(m, ε)` of `L_m^ε ⊗ Hom_U(L_m^ε, V)`, by `v ⊗ φ ↦ φ v`. Here `UqSl2 q`
-acts on the left tensor factors, and the multiplicity spaces `Hom_U(L_m^ε, V)` may be
-infinite-dimensional. -/
+/-- *The evaluation isomorphism.* At a generic parameter, a locally finite {lean}`UqSl2 q`-module
+{lean}`V` is the direct sum over $`(m, \varepsilon)` of
+$`L_m^{\varepsilon} \otimes \operatorname{Hom}_U(L_m^{\varepsilon}, V)`, by
+$`v \otimes \varphi \mapsto \varphi v`. Here {lean}`UqSl2 q` acts on the left tensor factors, and
+the multiplicity spaces $`\operatorname{Hom}_U(L_m^{\varepsilon}, V)` may be infinite-dimensional.
+-/
 noncomputable def ladderModuleTensorHomEquiv (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] :
     (Π₀ p : ℕ × ℤˣ, LadderModule q p.1 p.2 ⊗[ℂ] (LadderModule q p.1 p.2 →ₗ[UqSl2 q] V)) ≃ₗ[UqSl2 q]
@@ -153,7 +164,8 @@ noncomputable def ladderModuleTensorHomEquiv (hq : IsGenericQuantumParameter q)
     (fun _ _ => LadderModule.eq_of_nonempty_linearEquiv hq)
     (fun N _ => exists_linearEquiv_ladderModule_of_isLocallyFiniteModule hq (V := N))
 
-/-- The evaluation isomorphism sends `v ⊗ φ` in the `(m, ε)` summand to `φ v`. -/
+/-- The evaluation isomorphism sends $`v \otimes \varphi` in the $`(m, \varepsilon)` summand to
+{lean}`φ v`. -/
 @[simp]
 theorem ladderModuleTensorHomEquiv_single_tmul (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] (p : ℕ × ℤˣ) (v : LadderModule q p.1 p.2)
@@ -168,9 +180,9 @@ variable {W : Type*} [AddCommGroup W] [Module ℂ W] [Module (UqSl2 q) W]
 
 -- Not `@[simp]`: the `simps` lemma `DFinsupp.mapRange.linearMap_apply` already rewrites the
 -- left-hand side.
-/-- **The evaluation isomorphism is natural.** A `UqSl2 q`-linear map `g : V → W` of locally
-finite modules acts on each multiplicity space `Hom_U(L_m^ε, V)` by postcomposition, and trivially
-on the `L_m^ε`. -/
+/-- *The evaluation isomorphism is natural.* A {lean}`UqSl2 q`-linear map $`g : V \to W` of locally
+finite modules acts on each multiplicity space $`\operatorname{Hom}_U(L_m^{\varepsilon}, V)` by
+postcomposition, and trivially on the $`L_m^{\varepsilon}`. -/
 theorem ladderModuleTensorHomEquiv_map (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] [IsLocallyFiniteModule ℂ (UqSl2 q) W]
     (g : V →ₗ[UqSl2 q] W)
@@ -183,9 +195,10 @@ theorem ladderModuleTensorHomEquiv_map (hq : IsGenericQuantumParameter q)
   simp only [ladderModuleTensorHomEquiv, directSumIsotypicTensorEquiv_apply]
   exact directSumIsotypicEval_map_apply ℂ _ g x
 
-/-- **The commutant acts on the multiplicity spaces.** Through the inverse evaluation
-isomorphisms, a `UqSl2 q`-linear map `g : V → W` of locally finite modules is `1 ⊗ (g ∘ ·)` on
-every summand; for `W = V` this is the action of `End_U(V)` on the `Hom_U(L_m^ε, V)`. -/
+/-- *The commutant acts on the multiplicity spaces.* Through the inverse evaluation isomorphisms, a
+{lean}`UqSl2 q`-linear map $`g : V \to W` of locally finite modules is $`1 \otimes (g \circ \cdot)`
+on every summand; for $`W = V` this is the action of $`\operatorname{End}_U(V)` on the
+$`\operatorname{Hom}_U(L_m^{\varepsilon}, V)`. -/
 @[simp]
 theorem ladderModuleTensorHomEquiv_symm_apply_map (hq : IsGenericQuantumParameter q)
     [IsLocallyFiniteModule ℂ (UqSl2 q) V] [IsLocallyFiniteModule ℂ (UqSl2 q) W]

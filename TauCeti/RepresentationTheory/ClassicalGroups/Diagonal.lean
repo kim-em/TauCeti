@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Standard
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal elements in the standard representation
 
-This file describes the action of the invertible diagonal matrices `GeneralLinearGroup.diagonal t`
-in the
+This file describes the action of the invertible diagonal matrices
+{name (full := Matrix.GeneralLinearGroup.diagonal)}`GeneralLinearGroup.diagonal` $`t` in the
 standard representation. These elements are the concrete points of the diagonal torus used to
 compute characters and weight spaces; the matrices themselves, and the torus they form, are in
-`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic`.
+{module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Basic`.
 
 ## Main statements
 
-* `TauCeti.stdRep_diagGL_apply_basisFun`: every standard basis vector is an eigenvector of a
-  diagonal matrix.
+* {forward}`TauCeti.stdRep_diagGL_apply_basisFun`: every standard basis vector is an eigenvector of
+  a diagonal matrix.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
@@ -37,7 +40,7 @@ namespace TauCeti
 
 variable {k : Type u} [CommRing k] {n : ℕ}
 
-/-- The standard representation acts at `GeneralLinearGroup.diagonal t` by coordinatewise
+/-- The standard representation acts at {lean}`GeneralLinearGroup.diagonal t` by coordinatewise
 multiplication. -/
 @[simp↓]
 theorem stdRep_diagGL_apply (t : Fin n → kˣ) (v : Fin n → k) (i : Fin n) :

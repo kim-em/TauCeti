@@ -19,66 +19,76 @@ import TauCeti.LinearAlgebra.Charpoly.Degree
 import TauCeti.LinearAlgebra.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Charpoly.Quotient
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The inverse `μ` of `𝟙` and Green's cuspidal functions
+# The inverse $`\mu` of $`𝟙` and Green's cuspidal functions
 
-Let `k` be a finite field. In the Hall algebra `TauCeti.HallAlgebra k` of class functions on all
-square matrices over `k`, `μ = TauCeti.HallAlgebra.moebius` is the inverse of the constant
-function `𝟙` for the induction product, and Green's cuspidal function of `η : K → ℂ` is
-`C_η = (β_η · μ) ∗ 𝟙` (`TauCeti.HallAlgebra.greenCuspidal`), with `β_η` the eigenvalue sum and `·`
+Let $`k` be a finite field. In the Hall algebra {name}`TauCeti.HallAlgebra` $`k` of class functions
+on all square matrices over $`k`, $`\mu` = {name}`TauCeti.HallAlgebra.moebius` is the inverse of the
+constant function $`𝟙` for the induction product, and Green's cuspidal function of
+$`\eta : K \to \mathbb{C}` is $`C_{\eta} = (\beta_{\eta} \cdot \mu) * 𝟙`
+({name}`TauCeti.HallAlgebra.greenCuspidal`), with $`\beta_{\eta}` the eigenvalue sum and {tactic}`·`
 the pointwise product.
 
-Evaluated at `g`, the relation `μ ∗ 𝟙 = 1` says that `U ↦ μ(g|_U)` is the Möbius function
-`U ↦ μ(⊥, U)` of the lattice of `g`-invariant subspaces, and `μ(g) ≠ 0` forces `g` to be
-semisimple (`Module.End.isSemisimple_of_moebius_ne_zero`). Block averages of `B · μ` only see the
-block diagonal class, and from this and Mackey's formula `C_η` is cuspidal. A cuspidal function
-vanishes off the classes whose characteristic polynomial is a power of an irreducible polynomial:
-for an irreducible factor `P` of the minimal polynomial, all block maps with diagonal blocks `g` on
-the Fitting component `ker P(g)^N` and on the quotient are similar to `g`, since the Sylvester map
-`y ↦ g y - y g` between the two blocks is invertible.
+Evaluated at $`g`, the relation $`\mu * 𝟙 = 1` says that $`U \mapsto \mu(g|_U)` is the Möbius
+function $`U \mapsto \mu(\bot, U)` of the lattice of $`g`-invariant subspaces, and $`\mu(g) \ne 0`
+forces $`g` to be semisimple ({name}`Module.End.isSemisimple_of_moebius_ne_zero`). Block averages of
+$`B \cdot \mu` only see the block diagonal class, and from this and Mackey's formula $`C_{\eta}` is
+cuspidal. A cuspidal function vanishes off the classes whose characteristic polynomial is a power of
+an irreducible polynomial: for an irreducible factor $`P` of the minimal polynomial, all block maps
+with diagonal blocks $`g` on the Fitting component $`\ker P(g)^N` and on the quotient are similar to
+$`g`, since the Sylvester map $`y \mapsto g y - y g` between the two blocks is invertible.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.blockAverage_moebius`: `δμ(a, ·) = μ(a) · μ`.
-* `TauCeti.HallAlgebra.blockAverage_fun_mul_moebius`: `δ(B · μ)(a, b) = μ(a) μ(b) B(a ⊕ b)`.
-* `TauCeti.HallAlgebra.conj_moebius`: `μ` is real.
-* `TauCeti.HallAlgebra.greenCuspidal_eq_neg_moebius_mul`: `C_η = -(μ ∗ β_η)`.
-* `TauCeti.HallAlgebra.greenCuspidal_mul_constOne`: `C_η ∗ 𝟙 = -β_η`.
-* `TauCeti.HallAlgebra.greenCuspidal_eq_zero_of_dim_eq_zero`,
-  `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_of_isEmpty`,
-  `TauCeti.HallAlgebra.isCuspidal_greenCuspidal`: `C_η` vanishes in size `0` (and as a class
-  function on empty index types) and is cuspidal.
-* `TauCeti.HallAlgebra.IsCuspidal.exists_charpoly_eq_pow`: if `A` is cuspidal and `A(g) ≠ 0`, the
-  characteristic polynomial of `g` is a power of an irreducible polynomial.
-* `TauCeti.HallAlgebra.greenCuspidal_ofEnd_eq_mul`,
-  `TauCeti.HallAlgebra.greenCuspidal_ofEnd_congr_of_isUnit`,
-  `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_congr`: `C_η(g)` only depends on `η` at the
-  elements whose Frobenius orbit lists the eigenvalues of `g`, and on invertible endomorphisms
-  (and `GL n k`) depends only on the values of `η` on nonzero elements of `K`.
-* `TauCeti.HallAlgebra.rankPart_greenCuspidal_congr`: two functions `η, η' : K → ℂ` agreeing at `0`
-  and on all nonzero `(|k| ^ n - 1)`-th roots of unity define the same rank-`n` part of
-  `greenCuspidal`.
+* {forward}`TauCeti.HallAlgebra.blockAverage_moebius`: $`\delta\mu(a, \cdot) = \mu(a) \cdot \mu`.
+* {forward}`TauCeti.HallAlgebra.blockAverage_fun_mul_moebius`:
+  $`\delta(B \cdot \mu)(a, b) = \mu(a) \mu(b) B(a \oplus b)`.
+* {forward}`TauCeti.HallAlgebra.conj_moebius`: $`\mu` is real.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_eq_neg_moebius_mul`:
+  $`C_{\eta} = -(\mu * \beta_{\eta})`.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_mul_constOne`: $`C_{\eta} * 𝟙 = -\beta_{\eta}`.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_eq_zero_of_dim_eq_zero`,
+  {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_of_isEmpty`,
+  {forward}`TauCeti.HallAlgebra.isCuspidal_greenCuspidal`: $`C_{\eta}` vanishes in size $`0` (and as
+  a class function on empty index types) and is cuspidal.
+* {forward}`TauCeti.HallAlgebra.IsCuspidal.exists_charpoly_eq_pow`: if $`A` is cuspidal and
+  $`A(g) \ne 0`, the characteristic polynomial of $`g` is a power of an irreducible polynomial.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_ofEnd_eq_mul`,
+  {forward}`TauCeti.HallAlgebra.greenCuspidal_ofEnd_congr_of_isUnit`,
+  {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_congr`: $`C_{\eta}(g)` only depends on
+  $`\eta` at the elements whose Frobenius orbit lists the eigenvalues of $`g`, and on invertible
+  endomorphisms (and $`\operatorname{GL}(n, k)`) depends only on the values of $`\eta` on nonzero
+  elements of $`K`.
+* {forward}`TauCeti.HallAlgebra.rankPart_greenCuspidal_congr`: two functions
+  $`\eta, \eta' : K \to \mathbb{C}` agreeing at $`0` and on all nonzero $`(|k|^n - 1)`-th roots of
+  unity define the same rank-$`n` part of {name}`TauCeti.HallAlgebra.greenCuspidal`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447, Theorem 1.
-* T. A. Springer, *Characters of special groups*, Séminaire Bourbaki 441 (1973/74), 1.1–1.7.
-* Adapted from `src/Lib/LocalGL/Green/CuspidalFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall.blockAverage_mulMoebius`,
-  `New.Hall.conj_moebius`, `New.Hall.greenCuspidal_mul_constOne`,
-  `New.Hall.greenCuspidal_eq_zero_of_dim_lt_one`, `New.Hall.isCuspidal_greenCuspidal`,
-  `New.Hall.IsCuspidal.exists_charpoly_eq_pow` and `New.greenCuspidal_simClassOf_eq_mul`. The
-  pointwise product `New.Hall.mulMoebius` is written out here, and the irreducible factor `P` is
-  taken from the minimal polynomial. The similarity of a semisimple block triangular map with its
-  block diagonal part is `TauCeti.SimilarityClass.ofEnd_blockTriangular_of_isSemisimple`, and the
-  Sylvester equation on a Fitting component is `Module.End.exists_sylvester_eq`.
-* `TauCeti.HallAlgebra.rankPart_greenCuspidal_congr` is factored from the proof of
-  `New.rankPart_greenCuspidal_pow` in `src/Lib/LocalGL/Green/TauFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC), generalized to
-  arbitrary `η, η' : K → ℂ`.
+* T. A. Springer, _Characters of special groups_, Séminaire Bourbaki 441 (1973/74), 1.1–1.7.
+* Adapted from
+  [src/Lib/LocalGL/Green/CuspidalFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/CuspidalFunctions.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's lemma on the block average of the pointwise product with $`\mu`, its lemma that $`\mu` is
+  real, its lemma $`C_{\eta} * 𝟙 = -\beta_{\eta}`, its lemma that $`C_{\eta}` vanishes in dimension
+  less than $`1`, its lemma that $`C_{\eta}` is cuspidal, its lemma that the characteristic
+  polynomial is a power of an irreducible polynomial on the support of a cuspidal function and its
+  lemma expressing $`C_{\eta}` on a similarity class as a product. The source's pointwise product
+  with $`\mu` is written out here, and the irreducible factor $`P` is taken from the minimal
+  polynomial. The similarity of a semisimple block triangular map with its block diagonal
+  part is {name}`TauCeti.SimilarityClass.ofEnd_blockTriangular_of_isSemisimple`, and the Sylvester
+  equation on a Fitting component is {name}`Module.End.exists_sylvester_eq`.
+* {forward}`TauCeti.HallAlgebra.rankPart_greenCuspidal_congr` is factored from the proof of
+  the source's lemma on the rank part of a power of the Green cuspidal function in
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC),
+  generalized to arbitrary $`\eta, \eta' : K \to \mathbb{C}`.
 -/
 
 public section
@@ -93,13 +103,13 @@ namespace TauCeti.HallAlgebra
 variable {k : Type*} [Field k] {V W : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
   [AddCommGroup W] [Module k W] [Module.Finite k W]
 
-/-! ### The inverse `μ` of `𝟙` -/
+/-! ### The inverse $`\mu` of $`𝟙` -/
 
 section Moebius
 
 variable [Finite k]
 
-/-- `μ` takes real values. -/
+/-- $`\mu` takes real values. -/
 @[simp]
 theorem conj_moebius (c : SimilarityClass k) : conj (moebius c) = moebius c := by
   -- `c ↦ conj (μ c)` is also an inverse of `𝟙`, as `𝟙` and `1` are real.
@@ -115,13 +125,13 @@ theorem conj_moebius (c : SimilarityClass k) : conj (moebius c) = moebius c := b
 
 end Moebius
 
-/-! ### Block averages of `μ` -/
+/-! ### Block averages of $`\mu` -/
 
 section BlockAverage
 
 variable [Fintype k]
 
-/-- The block average of `μ`: `δμ(a, ·) = μ(a) · μ`. -/
+/-- The block average of $`\mu`: $`\delta\mu(a, \cdot) = \mu(a) \cdot \mu`. -/
 theorem blockAverage_moebius (c : SimilarityClass k) :
     blockAverage moebius c = moebius c • moebius := by
   -- Cancel `𝟙` in the second and then in the first variable: by Mackey's formula, both sides
@@ -142,7 +152,7 @@ theorem blockAverage_moebius (c : SimilarityClass k) :
 
 variable [Finite k] in
 omit [Fintype k] in
-/-- `B · μ` at a block triangular map is `B` at the block diagonal map times `μ`. -/
+/-- $`B \cdot \mu` at a block triangular map is {lean}`B` at the block diagonal map times $`\mu`. -/
 private theorem mul_moebius_blockTriangular (B : HallAlgebra k) (a : Module.End k V)
     (b : Module.End k W) (x : W →ₗ[k] V) :
     B (ofEnd (blockTriangular a b x)) * moebius (ofEnd (blockTriangular a b x)) =
@@ -151,8 +161,8 @@ private theorem mul_moebius_blockTriangular (B : HallAlgebra k) (a : Module.End 
   · simp [h]
   · rw [ofEnd_blockTriangular_of_isSemisimple (Module.End.isSemisimple_of_moebius_ne_zero _ h)]
 
-/-- The block averages of `B · μ` only see the block diagonal class:
-`δ(B · μ)(a, b) = μ(a) μ(b) B(a ⊕ b)`. -/
+/-- The block averages of $`B \cdot \mu` only see the block diagonal class:
+$`\delta(B \cdot \mu)(a, b) = \mu(a) \mu(b) B(a \oplus b)`. -/
 theorem blockAverage_fun_mul_moebius (B : HallAlgebra k) (a : Module.End k V) (b : Module.End k W) :
     blockAverage (fun c ↦ B c * moebius c) (ofEnd a) (ofEnd b) =
       moebius (ofEnd a) * moebius (ofEnd b) * B (ofEnd (a.prodMap b)) := by
@@ -172,9 +182,10 @@ section CuspidalSupport
 
 variable [Fintype k]
 
-/-- For `A` cuspidal with `A(g) ≠ 0` and `P(g)` not invertible, `P(g)` is nilpotent: every block map
-with diagonal blocks `g` on the Fitting component `C = ker P(g)^N` and on `V / C` is similar to
-`g`, so the block average of `A` there is `A(g) ≠ 0` and one block is zero; it is not `C`. -/
+/-- For {lean}`A` cuspidal with $`A(g) \ne 0` and $`P(g)` not invertible, $`P(g)` is nilpotent:
+every block map with diagonal blocks {lean}`g` on the Fitting component $`C = \ker P(g)^N` and on
+$`V / C` is similar to {lean}`g`, so the block average of {lean}`A` there is $`A(g) \ne 0` and one
+block is zero; it is not {name}`C`. -/
 private theorem isNilpotent_aeval_of_isCuspidal {A : HallAlgebra k} (hA : A.IsCuspidal)
     {g : Module.End k V} (hg : A (ofEnd g) ≠ 0) {P : k[X]} (h_not_unit : ¬IsUnit (aeval g P)) :
     IsNilpotent (aeval g P) := by
@@ -215,8 +226,8 @@ private theorem isNilpotent_aeval_of_isCuspidal {A : HallAlgebra k} (hA : A.IsCu
       omega
     exact ⟨N, hT₀⟩
 
-/-- **Supports of cuspidal functions.** If `A` is cuspidal and `A(g) ≠ 0`, the characteristic
-polynomial of `g` is a power of an irreducible polynomial. -/
+/-- *Supports of cuspidal functions.* If {lean}`A` is cuspidal and $`A(g) \ne 0`, the characteristic
+polynomial of {lean}`g` is a power of an irreducible polynomial. -/
 theorem IsCuspidal.exists_charpoly_eq_pow {A : HallAlgebra k} (hA : A.IsCuspidal)
     {g : Module.End k V} (hg : A (ofEnd g) ≠ 0) :
     ∃ (P : k[X]) (j : ℕ), Irreducible P ∧ g.charpoly = P ^ j := by
@@ -242,9 +253,9 @@ variable (K : Type*) [Field K] [Algebra k K] (η : K → ℂ)
 
 variable [Finite k]
 
-/-- **`C_η = -(μ ∗ β_η)`**, expressing Green's cuspidal function `greenCuspidal K η` as minus
-the Hall induction product (`*`) of the Möbius function `moebius` with the eigenvalue sum
-`eigenvalueSum K η`. -/
+/-- *$`C_{\eta} = -(\mu * \beta_{\eta})`*, expressing Green's cuspidal function
+$`\operatorname{greenCuspidal}(K, \eta)` as minus the Hall induction product ($`*`) of the Möbius
+function {name}`moebius` with the eigenvalue sum $`\operatorname{eigenvalueSum}(K, \eta)`. -/
 theorem greenCuspidal_eq_neg_moebius_mul :
     (greenCuspidal K η : HallAlgebra k) = -(moebius * eigenvalueSum K η) := by
   -- At `g`, `β(g|_U) μ(g|_U) + μ(g|_U) β(g|_{V/U}) = β(g) μ(g|_U)` sums to `β(g) · 1(g) = 0`.
@@ -263,14 +274,14 @@ theorem greenCuspidal_eq_neg_moebius_mul :
   · simp [eigenvalueSum_eq_zero_of_dim_eq_zero K η h]
   · simp
 
-/-- **`C_η ∗ 𝟙 = -β_η`.** -/
+/-- *$`C_{\eta} * 𝟙 = -\beta_{\eta}`.* -/
 @[simp]
 theorem greenCuspidal_mul_constOne :
     (greenCuspidal K η * constOne : HallAlgebra k) = -eigenvalueSum K η := by
   rw [greenCuspidal_eq_neg_moebius_mul, neg_mul, mul_comm moebius, mul_assoc,
     moebius_mul_constOne, mul_one]
 
-/-- `C_η` vanishes on the class of size `0`. -/
+/-- $`C_{\eta}` vanishes on the class of size $`0`. -/
 theorem greenCuspidal_eq_zero_of_dim_eq_zero {o : SimilarityClass k} (h : o.dim = 0) :
     greenCuspidal K η o = 0 := by
   have := Fintype.ofFinite o.rep.invtSubmodule
@@ -280,7 +291,8 @@ theorem greenCuspidal_eq_zero_of_dim_eq_zero {o : SimilarityClass k} (h : o.dim 
   rw [eigenvalueSum_eq_zero_of_dim_eq_zero K η (by simp [Module.finrank_zero_of_subsingleton]),
     zero_mul]
 
-/-- Green's cuspidal function `C_η` restricts to `0` on `GL n k` for every empty index type `n`. -/
+/-- Green's cuspidal function $`C_{\eta}` restricts to $`0` on {lean}`GL n k` for every empty index
+type {lean}`n`. -/
 @[simp]
 theorem toClassFunction_greenCuspidal_of_isEmpty (n : Type*) [Fintype n] [DecidableEq n]
     [IsEmpty n] :
@@ -297,7 +309,7 @@ section GreenFintype
 
 variable (K : Type*) [Field K] [Algebra k K] (η : K → ℂ) [Fintype k]
 
-/-- **`C_η` is cuspidal.** -/
+/-- *$`C_{\eta}` is cuspidal.* -/
 theorem isCuspidal_greenCuspidal : (greenCuspidal K η : HallAlgebra k).IsCuspidal := by
   -- By Mackey's formula and the block averages of `β_η · μ`, the block average of `C_η` at
   -- `(a, b)` is a sum of terms each with a factor `Σ_U μ(c|_U) = 1(c)`, `c = a` or `c = b`, which
@@ -316,12 +328,13 @@ theorem isCuspidal_greenCuspidal : (greenCuspidal K η : HallAlgebra k).IsCuspid
   simp [Module.End.sum_moebius_invtRestrict_eq_one_apply, one_apply, ha, hb]
 
 variable {K} in
-/-- **`C_η` only sees the Frobenius orbits of the eigenvalues.** Let `g` act on a space of
-dimension `d`, and suppose `η′(z) = a η(z)` at every `z ∈ K` with `z ^ q ^ d = z` whose
-Frobenius orbit `z, z ^ q, …, z ^ q ^ (d - 1)` lists the eigenvalues of `g` with multiplicity.
-Then `C_{η′}(g) = a C_η(g)`. If some `C_θ(g)` is nonzero, the characteristic polynomial of `g` is a
-power of an irreducible polynomial, since `C_θ` is cuspidal, and then every eigenvalue of `g`, and
-of `g` on an invariant subspace, has this property. -/
+/-- *$`C_{\eta}` only sees the Frobenius orbits of the eigenvalues.* Let {lean}`g` act on a space of
+dimension $`d`, and suppose $`\eta'(z) = a \eta(z)` at every $`z \in K` with $`z^{q^d} = z` whose
+Frobenius orbit $`z, z^q, \ldots, z^{q^{d - 1}}` lists the eigenvalues of {lean}`g` with
+multiplicity. Then $`C_{\eta'}(g) = a C_{\eta}(g)`. If some $`C_{\theta}(g)` is nonzero, the
+characteristic polynomial of {lean}`g` is a power of an irreducible polynomial, since $`C_{\theta}`
+is cuspidal, and then every eigenvalue of {lean}`g`, and of {lean}`g` on an invariant subspace, has
+this property. -/
 theorem greenCuspidal_ofEnd_eq_mul {η η' : K → ℂ} {a : ℂ} {g : Module.End k V}
     (h : ∀ z : K, g.charpoly.aroots K =
         (Multiset.range (Module.finrank k V)).map (fun i ↦ z ^ Fintype.card k ^ i) →
@@ -357,8 +370,9 @@ theorem greenCuspidal_ofEnd_eq_mul {η η' : K → ℂ} {a : ℂ} {g : Module.En
 
 end GreenFintype
 
-/-- On an invertible endomorphism `g`, Green's cuspidal function `greenCuspidal K η (ofEnd g)`
-depends only on the values of `η` on nonzero elements of `K`. -/
+/-- On an invertible endomorphism {lean}`g`, Green's cuspidal function
+$`\operatorname{greenCuspidal}(K, \eta, \operatorname{ofEnd}(g))` depends only on the values of
+$`\eta` on nonzero elements of {lean}`K`. -/
 theorem greenCuspidal_ofEnd_congr_of_isUnit [Finite k] (K : Type*) [Field K] [Algebra k K]
     {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V] {g : Module.End k V}
     (hg : IsUnit g) {η₁ η₂ : K → ℂ} (hη : ∀ x : K, x ≠ 0 → η₁ x = η₂ x) :
@@ -376,8 +390,9 @@ theorem greenCuspidal_ofEnd_congr_of_isUnit [Finite k] (K : Type*) [Field K] [Al
   rw [one_mul]
   exact hη z fun h ↦ hzero (h ▸ hmem)
 
-/-- On `GL n k` for any finite index type `n`, Green's cuspidal function `greenCuspidal K η`
-depends only on the values of `η` on nonzero elements of `K`. -/
+/-- On {lean}`GL n k` for any finite index type {lean}`n`, Green's cuspidal function
+$`\operatorname{greenCuspidal}(K, \eta)` depends only on the values of $`\eta` on nonzero elements
+of {lean}`K`. -/
 theorem toClassFunction_greenCuspidal_congr [Finite k] (K : Type*) [Field K] [Algebra k K]
     {η₁ η₂ : K → ℂ} (hη : ∀ x : K, x ≠ 0 → η₁ x = η₂ x) (n : Type*) [Fintype n] [DecidableEq n] :
     (greenCuspidal (k := k) K η₁).toClassFunction n =
@@ -386,8 +401,8 @@ theorem toClassFunction_greenCuspidal_congr [Finite k] (K : Type*) [Field K] [Al
   rw [toClassFunction_apply, toClassFunction_apply]
   exact greenCuspidal_ofEnd_congr_of_isUnit K (Matrix.isUnit_mulVecLin_iff.mpr g.isUnit) hη
 
-/-- Two functions `η, η' : K → ℂ` that agree at `0` and on all nonzero `(|k| ^ n - 1)`-th
-roots of unity define the same rank-`n` part of `greenCuspidal`. -/
+/-- Two functions $`\eta, \eta' : K \to \mathbb{C}` that agree at $`0` and on all nonzero
+$`(|k|^n - 1)`-th roots of unity define the same rank-{lean}`n` part of {name}`greenCuspidal`. -/
 theorem rankPart_greenCuspidal_congr {k K : Type*} [Field k] [Finite k] [Field K] [Algebra k K]
     {n : ℕ} {η η' : K → ℂ} (h0 : η 0 = η' 0)
     (h : ∀ z : K, z ≠ 0 → z ^ (Nat.card k ^ n - 1) = 1 → η z = η' z) :

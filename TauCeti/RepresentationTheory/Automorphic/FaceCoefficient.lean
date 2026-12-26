@@ -9,11 +9,13 @@ public import TauCeti.LinearAlgebra.Basis.NonnegRepr.Facet
 public import TauCeti.RepresentationTheory.Automorphic.ChamberExpansion
 import TauCeti.LinearAlgebra.LinearIndependent.SpanEq
 
+set_option doc.verso true
+
 /-!
 # Common face coefficients in Arthur's splitting formula
 
-In the chamber expansion (17.9) the coefficient indexed by a parabolic `Q` must be
-independent of the choice of chamber inside `Q` before it can be taken outside the
+In the chamber expansion (17.9) the coefficient indexed by a parabolic $`Q` must be
+independent of the choice of chamber inside $`Q` before it can be taken outside the
 inner sum in (17.8). We compare two expansions on a shared face. The coroots normal
 to the face span the same subspace, and the remaining coroots match up to positive
 rescaling modulo that subspace.
@@ -25,7 +27,7 @@ the linear span of the face gives equality of the coefficients of all its subfac
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.4, (17.8)–(17.9), pp. 97–98.
 -/
 
@@ -48,7 +50,7 @@ variable {E F ι κ : Type*} [NormedAddCommGroup E] [InnerProductSpace ℝ E]
 variable [NormedAddCommGroup F] [NormedSpace ℂ F]
   {d d' : E → F} {q : Finset ι → E → F} {q' : Finset κ → E → F}
 
-/-- **Gluing the chamber coefficients along a common face.** Suppose that, modulo
+/-- *Gluing the chamber coefficients along a common face.* Suppose that, modulo
 the span of the omitted coroots, the two systems agree up to positive scaling of each
 free coordinate. Agreement of the members on the linear span of the face is equivalent
 to equality of the coefficients for this face and every subface, as functions on the
@@ -108,9 +110,9 @@ theorem eqOn_iff_forall_eq_of_isCorootExpansion
     exact sum_congr rfl fun u hu ↦ congrArg₂ (· • ·)
       (hθ x hx u (mem_powerset.mp hu)) (congrFun (hq u (mem_powerset.mp hu)) x)
 
-/-- **Independence of the chamber containing a face.** If the two closed dual faces
+/-- *Independence of the chamber containing a face.* If the two closed dual faces
 agree and the two members agree on the corresponding linear space, their coefficients
-are identical. This identifies the common function `d'_Q` in the chamber expansions
+are identical. This identifies the common function $`d'_Q` in the chamber expansions
 without choosing any identification of the two systems of simple coroots. -/
 theorem eq_of_dualFace_eq_of_isCorootExpansion {t' : Finset κ}
     (h : b.dualFace ↑(tᶜ) = c.dualFace ↑(t'ᶜ))

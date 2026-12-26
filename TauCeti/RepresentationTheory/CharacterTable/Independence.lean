@@ -9,59 +9,63 @@ import TauCeti.SetTheory.Cardinal.Finite
 public import TauCeti.RepresentationTheory.CharacterTable.Pairing
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
 import Mathlib.LinearAlgebra.Dimension.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible characters are linearly independent
 
-Let `G` be a finite group and `k` an algebraically closed field in which `|G|` is invertible.
-The characters of pairwise inequivalent irreducible representations of `G` are orthonormal for
-`TauCeti.ClassFunction.characterPairing`, by Mathlib's first orthogonality relation. A family
+Let $`G` be a finite group and $`k` an algebraically closed field in which $`|G|` is invertible.
+The characters of pairwise inequivalent irreducible representations of $`G` are orthonormal for
+{name}`TauCeti.ClassFunction.characterPairing`, by Mathlib's first orthogonality relation. A family
 that is orthogonal for a bilinear form and has nonzero self-pairings is linearly independent, so
-those characters are linearly independent over `k` as class functions.
+those characters are linearly independent over $`k` as class functions.
 
 Two consequences follow at once. An irreducible representation is determined by its character:
-two irreducibles with the same character are equivalent, since otherwise a self pairing of `1`
-would also have to be the cross pairing `0`. And a family of pairwise inequivalent irreducibles
-has at most as many members as `G` has conjugacy classes, because the class functions have
+two irreducibles with the same character are equivalent, since otherwise a self pairing of $`1`
+would also have to be the cross pairing $`0`. And a family of pairwise inequivalent irreducibles
+has at most as many members as $`G` has conjugacy classes, because the class functions have
 exactly that dimension.
 
 That last bound is in fact an equality, and the equality upgrades the linear independence proved
 here to a basis of the class functions. Its other half runs through Wedderburn: the blocks of a
-presentation of `k[G]` are as many as the conjugacy classes, and each carries an irreducible
+presentation of $`k[G]` are as many as the conjugacy classes, and each carries an irreducible
 representation, distinct blocks carrying inequivalent ones
-(`TauCeti/RepresentationTheory/CharacterTable/BlockRepresentation.lean`). Completeness, the
-resulting basis and the second orthogonality relation are proved in
-`TauCeti/RepresentationTheory/CharacterTable/Completeness.lean`, downstream of this file; nothing
-below uses them.
+({module -checked}`TauCeti.RepresentationTheory.CharacterTable.BlockRepresentation`). Completeness,
+the resulting basis and the second orthogonality relation are proved in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Completeness`, downstream of this
+file; nothing below uses them.
 
 ## Main results
 
-* `TauCeti.ClassFunction.linearIndependent_ofCharacter`: **the characters of pairwise
-  inequivalent irreducible representations are linearly independent** as class functions;
-  `TauCeti.ClassFunction.linearIndependent_ofFDRep` is the `FDRep` mirror. As functions on `G`
-  the characters are linearly independent in every characteristic
-  (`TauCeti.linearIndependent_character`, proved by a density argument).
-* `Representation.nonempty_equiv_of_character_eq_of_isIrreducible` and
-  `FDRep.nonempty_iso_of_character_eq_of_simple`: **an irreducible representation is
-  determined by its character**.
-* `TauCeti.ClassFunction.card_le_card_conjClasses` and
-  `TauCeti.ClassFunction.card_le_card_conjClasses_fdRep`: **there are at most as many pairwise
-  inequivalent irreducibles as there are conjugacy classes**.
-* `TauCeti.Representation.nonempty_equiv_iff_eq`: inside a pairwise inequivalent family, two
-  members are equivalent exactly when they are the same member. This one needs neither
-  irreducibility nor any hypothesis on `k` and `G`; it is the form in which the
+* {forward}`TauCeti.ClassFunction.linearIndependent_ofCharacter`: *the characters of pairwise
+  inequivalent irreducible representations are linearly independent* as class functions;
+  {forward}`TauCeti.ClassFunction.linearIndependent_ofFDRep` is the {name}`FDRep` mirror. As
+  functions on $`G` the characters are linearly independent in every characteristic
+  ({name (scope := "TauCeti.RepresentationTheory.Character.LinearIndependent")}`TauCeti.linearIndependent_character`,
+  proved by a density argument).
+* {forward}`Representation.nonempty_equiv_of_character_eq_of_isIrreducible` and
+  {forward}`FDRep.nonempty_iso_of_character_eq_of_simple`: *an irreducible representation is
+  determined by its character*.
+* {forward}`TauCeti.ClassFunction.card_le_card_conjClasses` and
+  {forward}`TauCeti.ClassFunction.card_le_card_conjClasses_fdRep`: *there are at most as many
+  pairwise inequivalent irreducibles as there are conjugacy classes*.
+* {forward}`TauCeti.Representation.nonempty_equiv_iff_eq`: inside a pairwise inequivalent family,
+  two members are equivalent exactly when they are the same member. This one needs neither
+  irreducibility nor any hypothesis on $`k` and $`G`; it is the form in which the
   pairwise-inequivalence hypothesis is used downstream.
 
 ## Implementation notes
 
 The pairing enters only through the split orthonormality lemmas of
-`TauCeti/RepresentationTheory/CharacterTable/Pairing.lean`, so the proofs derive `Finite G` from
-the invertibility of `Nat.card G` (which is `0` for an infinite group) and produce the `Fintype`
-inside.
+{module}`TauCeti.RepresentationTheory.CharacterTable.Pairing`, so the proofs derive
+{forward_lean}`Finite G` from the invertibility of {forward_lean}`Nat.card G` (which is $`0` for an
+infinite group) and produce the {name}`Fintype` inside.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 2.8 and Corollary 2.9.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 2.8 and Corollary 2.9.
 -/
 
 public section
@@ -84,9 +88,9 @@ section Independence
 variable {ι : Type*} {V : ι → Type w} [∀ i, AddCommGroup (V i)]
   [∀ i, Module k (V i)]
 
-/-- **The characters of pairwise inequivalent irreducible representations are linearly
-independent** as class functions: they are orthogonal for the character pairing, and each pairs
-to `1` with itself. -/
+/-- *The characters of pairwise inequivalent irreducible representations are linearly
+independent* as class functions: they are orthogonal for the character pairing, and each pairs
+to $`1` with itself. -/
 theorem linearIndependent_ofCharacter (ρ : ∀ i, Representation k G (V i))
     [∀ i, (ρ i).IsIrreducible] (h : Pairwise fun i j => IsEmpty ((ρ i).Equiv (ρ j))) :
     LinearIndependent k fun i => ofCharacter (ρ i) := by
@@ -99,8 +103,8 @@ theorem linearIndependent_ofCharacter (ρ : ∀ i, Representation k G (V i))
   rw [characterPairing_ofCharacter_self (ρ i)]
   exact one_ne_zero
 
-/-- **The characters of pairwise non-isomorphic simple objects of `FDRep k G` are linearly
-independent** as class functions. -/
+/-- *The characters of pairwise non-isomorphic simple objects of {lean}`FDRep k G` are linearly
+independent* as class functions. -/
 theorem linearIndependent_ofFDRep (X : ι → FDRep k G) [∀ i, CategoryTheory.Simple (X i)]
     (h : Pairwise fun i j => IsEmpty (X i ≅ X j)) :
     LinearIndependent k fun i => ofFDRep (X i) := by
@@ -125,7 +129,7 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)] {V W : Type*} [AddCommGroup V] [Module k V]
   [AddCommGroup W] [Module k W]
 
-/-- **An irreducible representation is determined by its character**: two irreducible
+/-- *An irreducible representation is determined by its character*: two irreducible
 representations with the same character are equivalent. -/
 theorem _root_.Representation.nonempty_equiv_of_character_eq_of_isIrreducible
     (ρ : Representation k G V) (σ : Representation k G W)
@@ -171,7 +175,7 @@ section Simple
 variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **A simple object of `FDRep k G` is determined by its character**: two simple objects with
+/-- *A simple object of {lean}`FDRep k G` is determined by its character*: two simple objects with
 the same character are isomorphic. -/
 theorem _root_.FDRep.nonempty_iso_of_character_eq_of_simple (X Y : FDRep k G)
     [CategoryTheory.Simple X] [CategoryTheory.Simple Y]
@@ -201,8 +205,8 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
 
 section Counting
 
-/-- **There are at most as many pairwise inequivalent irreducible representations as there are
-conjugacy classes**: their characters are linearly independent in the space of class functions,
+/-- *There are at most as many pairwise inequivalent irreducible representations as there are
+conjugacy classes*: their characters are linearly independent in the space of class functions,
 whose dimension is the number of conjugacy classes. -/
 theorem card_le_card_conjClasses (ρ : ∀ i, Representation k G (V i))
     [∀ i, (ρ i).IsIrreducible] (h : Pairwise fun i j => IsEmpty ((ρ i).Equiv (ρ j))) :
@@ -213,8 +217,8 @@ theorem card_le_card_conjClasses (ρ : ∀ i, Representation k G (V i))
   have hle := (linearIndependent_ofCharacter ρ h).fintype_card_le_finrank
   rwa [finrank_eq_card_conjClasses] at hle
 
-/-- There are at most as many pairwise non-isomorphic simple objects of `FDRep k G` as there are
-conjugacy classes of `G`. -/
+/-- There are at most as many pairwise non-isomorphic simple objects of {lean}`FDRep k G` as there
+are conjugacy classes of {lean}`G`. -/
 theorem card_le_card_conjClasses_fdRep (X : ι → FDRep k G) [∀ i, CategoryTheory.Simple (X i)]
     (h : Pairwise fun i j => IsEmpty (X i ≅ X j)) :
     Fintype.card ι ≤ Nat.card (ConjClasses G) := by

@@ -7,24 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Fourier
 public import TauCeti.RepresentationTheory.Compact.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite Fourier transform with probability Haar measure
 
 The coefficient function of a group-algebra element uses counting convolution, whereas
-`convolutionCLM` uses probability Haar measure. The linear equivalence
-`monoidAlgebraHaarEquiv`, sending `f` to `g ↦ |G| * f.coeff g`, reconciles them
-(`TauCeti/RepresentationTheory/Compact/MonoidAlgebra.lean`).
+{name}`TauCeti.convolutionCLM` uses probability Haar measure. The linear equivalence
+{forward_lean (ns := TauCeti)}`monoidAlgebraHaarEquiv`, sending $`f` to $`g \mapsto |G| \cdot f(g)`,
+reconciles them ({module}`TauCeti.RepresentationTheory.Compact.MonoidAlgebra`).
 
-Composing its inverse with `fourierAlgEquiv` gives `haarFourierEquiv`, the Fourier
-transform `F ↦ (|G|⁻¹ ∑ g, F g • ρᵢ g)ᵢ` along a complete family of irreducibles.
-Its inverse is the trace formula `F g = ∑ i, dim(Vᵢ) trace(ρᵢ(g⁻¹) Tᵢ)`.
-In particular, this normalization removes the group-order denominator from the inverse
-and preserves the order of factors in convolution for noncommutative groups.
+Composing its inverse with {name}`TauCeti.fourierAlgEquiv` gives
+{forward (full := TauCeti.haarFourierEquiv)}`haarFourierEquiv`, the Fourier transform
+$`F \mapsto \left(|G|^{-1} \sum_g F(g) \cdot \rho_i(g)\right)_i` along a complete family of
+irreducibles. Its inverse is the trace formula
+$`F(g) = \sum_i \dim(V_i) \operatorname{trace}(\rho_i(g^{-1}) T_i)`. In particular, this
+normalization removes the group-order denominator from the inverse and preserves the order of
+factors in convolution for noncommutative groups.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §3.4,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §3.4,
   Exercises 3.31–3.32, for the counting-measure Fourier transform.
 -/
 
@@ -81,7 +86,7 @@ theorem haarFourierEquiv_symm_fourierAlgHom (f : 𝕜[G]) :
   rw [LinearEquiv.symm_apply_eq, haarFourierEquiv_monoidAlgebraHaarEquiv]
 
 /-- The inverse normalized Fourier transform of the identity family is the image of
-`1 : 𝕜[G]`. -/
+$`1 : \mathbb{k}[G]`. -/
 @[simp]
 theorem haarFourierEquiv_symm_one :
     (haarFourierEquiv ρ hind hcard).symm 1 = monoidAlgebraHaarEquiv 𝕜 G 1 := by
@@ -95,8 +100,8 @@ theorem haarFourierEquiv_symm_eq_fourierInv [Finite G] [Finite ι] (T : Π i, Mo
   rw [LinearEquiv.symm_apply_eq, haarFourierEquiv_monoidAlgebraHaarEquiv,
     fourierAlgHom_fourierInv ρ hind hcard]
 
-/-- The inverse normalized Fourier transform of a family concentrated on the operator `A` in
-block `i` is `g ↦ dim(Vᵢ) trace(ρᵢ(g⁻¹) A)`. -/
+/-- The inverse normalized Fourier transform of a family concentrated on the operator {lean}`A` in
+block {lean}`i` is $`g \mapsto \dim(V_i) \operatorname{trace}(\rho_i(g^{-1}) A)`. -/
 @[simp]
 theorem haarFourierEquiv_symm_single_apply [DecidableEq ι] (i : ι) (A : Module.End 𝕜 (V i))
     (g : G) :

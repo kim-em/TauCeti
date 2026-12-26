@@ -8,6 +8,8 @@ module
 public import Mathlib.RepresentationTheory.Character
 import TauCeti.RepresentationTheory.Character.Basic
 
+set_option doc.verso true
+
 /-!
 # Vanishing of finite coset sums of characters
 

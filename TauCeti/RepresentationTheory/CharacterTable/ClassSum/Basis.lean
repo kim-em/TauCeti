@@ -10,20 +10,22 @@ public import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basic
 public import Mathlib.LinearAlgebra.Dimension.StrongRankCondition
 
+set_option doc.verso true
+
 /-!
 # The class-sum basis of the center
 
-For a finite group `G` and a commutative semiring `k`, the coefficients of a central element of
-the group algebra `k[G]` are constant on conjugacy classes. This identifies the center linearly
-with the space of `k`-valued functions on `ConjClasses G`.
+For a finite group $`G` and a commutative semiring $`k`, the coefficients of a central element of
+the group algebra $`k[G]` are constant on conjugacy classes. This identifies the center linearly
+with the space of $`k`-valued functions on {name}`ConjClasses` of $`G`.
 
 The corresponding family is a basis already over a commutative semiring. Over a ring satisfying
 the strong rank condition, this implies that the dimension of the center is the number of
 conjugacy classes.
 
 The identification is built by sending a central element to its coefficient function as a
-`TauCeti.ClassFunction`, and composing with the equivalence
-`TauCeti.ClassFunction.equivConjClasses`, so the descent to the quotient and its linearity are
+{name}`TauCeti.ClassFunction`, and composing with the equivalence
+{name}`TauCeti.ClassFunction.equivConjClasses`, so the descent to the quotient and its linearity are
 reused rather than repeated here.
 -/
 
@@ -36,7 +38,8 @@ open scoped BigOperators
 variable {G k : Type*} [Group G] [Fintype G] [DecidableEq G] [CommSemiring k]
 
 omit [Fintype G] [DecidableEq G] in
-/-- The coefficient function of a central group-algebra element, as a class function on `G`. -/
+/-- The coefficient function of a central group-algebra element, as a class function on {lean}`G`.
+-/
 def centerToClassFunction :
     Subalgebra.center k (MonoidAlgebra k G) →ₗ[k] ClassFunction k G where
   toFun z := ⟨fun g => z.val.coeff g, ClassFunction.mem_iff.mpr fun g x => by
@@ -61,8 +64,8 @@ theorem center_coeff_eq_of_isConj (z : Subalgebra.center k (MonoidAlgebra k G))
   ClassFunction.eq_of_isConj (centerToClassFunction z) hgh
 
 omit [Fintype G] [DecidableEq G] in
-/-- If `cls : G → ι` only identifies conjugate elements, the coefficients of a central element of
-`k[G]` factor through `cls`. -/
+/-- If {lean}`cls : G → ι` only identifies conjugate elements, the coefficients of a central element
+of $`k[G]` factor through {lean}`cls`. -/
 theorem exists_center_coeff_eq_comp {ι : Type*} (cls : G → ι)
     (hcls : ∀ g h, cls g = cls h → IsConj g h) (z : Subalgebra.center k (MonoidAlgebra k G)) :
     ∃ ψ : ι → k, ⇑(z : MonoidAlgebra k G).coeff = ψ ∘ cls := by
@@ -77,7 +80,8 @@ noncomputable def centerToConjClasses
   ClassFunction.equivConjClasses (centerToClassFunction z)
 
 omit [Fintype G] [DecidableEq G] in
-/-- Reading the coefficient on the conjugacy class of `g` recovers the coefficient at `g`. -/
+/-- Reading the coefficient on the conjugacy class of {lean}`g` recovers the coefficient at
+{lean}`g`. -/
 @[simp]
 theorem centerToConjClasses_mk (z : Subalgebra.center k (MonoidAlgebra k G)) (g : G) :
     centerToConjClasses z (ConjClasses.mk g) = z.val.coeff g := by
@@ -94,7 +98,7 @@ theorem classSumCenter_coe (C : ConjClasses G) :
     (classSumCenter (k := k) C : MonoidAlgebra k G) = classSum k C :=
   (rfl)
 
-/-- The class sum of the conjugacy class of `1`, as an element of the center, is `1`. -/
+/-- The class sum of the conjugacy class of $`1`, as an element of the center, is $`1`. -/
 @[simp]
 theorem classSumCenter_mk_one : classSumCenter (k := k) (ConjClasses.mk (1 : G)) = 1 :=
   Subtype.ext <| (classSum_mk_of_mem_center k (one_mem _)).trans (map_one _)
@@ -105,7 +109,8 @@ noncomputable def ofConjClassesCenter (f : ConjClasses G → k) :
     Subalgebra.center k (MonoidAlgebra k G) :=
   ∑ C, f C • classSumCenter (k := k) C
 
-/-- The coefficient at `g` of the class-sum expansion is the value on the class of `g`. -/
+/-- The coefficient at {lean}`g` of the class-sum expansion is the value on the class of {lean}`g`.
+-/
 @[simp]
 theorem ofConjClassesCenter_coeff (f : ConjClasses G → k) (g : G) :
     (ofConjClassesCenter f : MonoidAlgebra k G).coeff g = f (ConjClasses.mk g) := by
@@ -129,14 +134,15 @@ noncomputable def centerEquivConjClasses :
     obtain ⟨g, rfl⟩ := ConjClasses.exists_rep C
     simp
 
-/-- The forward map of `centerEquivConjClasses` reads the coefficients of a central element. -/
+/-- The forward map of {name}`centerEquivConjClasses` reads the coefficients of a central element.
+-/
 @[simp]
 theorem centerEquivConjClasses_apply (z : Subalgebra.center k (MonoidAlgebra k G)) :
     centerEquivConjClasses z = centerToConjClasses z :=
   (rfl)
 
-/-- The inverse of `centerEquivConjClasses` forms the corresponding linear combination of class
-sums. -/
+/-- The inverse of {name}`centerEquivConjClasses` forms the corresponding linear combination of
+class sums. -/
 @[simp]
 theorem centerEquivConjClasses_symm_apply (f : ConjClasses G → k) :
     centerEquivConjClasses.symm f = ofConjClassesCenter f :=
@@ -193,11 +199,12 @@ namespace TauCeti
 
 variable {k G : Type*} [CommSemiring k] [CommGroup G] [Fintype G] [DecidableEq G]
 
-/-- In a commutative group every element is central (`classSum_mk_of_mem_center`), so the
-class sum of `g`, as an element of the center, is `g`.
+/-- In a commutative group every element is central ({name}`classSum_mk_of_mem_center`), so the
+class sum of {lean}`g`, as an element of the center, is {lean}`g`.
 
-Its simp priority is low so that `classSumCenter_mk_one` still rewrites the class of `1`
-to `1`, rather than to `toCenter (of k G 1)`, which simp leaves as `single 1 1`. -/
+Its simp priority is low so that {name}`classSumCenter_mk_one` still rewrites the class of $`1` to
+$`1`, rather than to {lean}`MonoidAlgebra.toCenter (MonoidAlgebra.of k G 1)`, which simp leaves as
+{lean}`(MonoidAlgebra.single 1 1 : MonoidAlgebra k G)`. -/
 @[simp low]
 theorem classSumCenter_mk_of_commGroup (g : G) :
     classSumCenter (k := k) (ConjClasses.mk g) =

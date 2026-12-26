@@ -7,45 +7,49 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.SymmetricFour
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.IntegerChecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An exact character-table certificate for the symmetric group on four letters
 
-This file gives the integer character table of `S₄ = Equiv.Perm (Fin 4)` and certifies it
-against the computed class algebra.  Columns use the cycle-type order `1⁴`, `2·1²`, `2²`,
-`3·1`, `4` fixed by `TauCeti.symmetricGroupFourClassData`.  The rows are the trivial and sign
-characters, the two-dimensional character, and the standard three-dimensional character and its
-sign twist.
+This file gives the integer character table of {forward_lean}`S₄ = Equiv.Perm (Fin 4)` and certifies
+it against the computed class algebra. Columns use the cycle-type order $`1^4`, $`2\cdot1^2`,
+$`2^2`, $`3\cdot1`, $`4` fixed by {name}`TauCeti.symmetricGroupFourClassData`. The rows are the
+trivial and sign characters, the two-dimensional character, and the standard three-dimensional
+character and its sign twist.
 
 The central-character table is checked directly against the class multiplication constants.  The
 division-free identities
 
-`degree i * omega i j = classSize j * character i j`
+$`\operatorname{degree}(i) \cdot \operatorname{omega}(i, j) = \operatorname{classSize}(j) \cdot \operatorname{character}(i, j)`
 
 then relate it to the ordinary table.  The remaining finite checks are positivity and divisibility
 of the degrees, the degree-square sum, and weighted row orthogonality.  Together these are exactly
-`TauCeti.ClassData.IsIntegerCharacterTableSpec`; its general soundness theorem identifies the
+{name}`TauCeti.ClassData.IsIntegerCharacterTableSpec`; its general soundness theorem identifies the
 complexification of the displayed matrix with the character table up to row order.  In particular,
-the repeated degree `3` causes no ambiguity: the two rows are distinguished by their values on odd
+the repeated degree $`3` causes no ambiguity: the two rows are distinguished by their values on odd
 classes.
 
 ## Main definitions
 
-* `TauCeti.symmetricGroupFourCentralCharacterTable`: the integral central-character table.
-* `TauCeti.symmetricGroupFourCharacterDegrees`: the degrees `1, 1, 2, 3, 3`.
-* `TauCeti.symmetricGroupFourCharacterTable`: the integral ordinary character table.
+* {forward}`TauCeti.symmetricGroupFourCentralCharacterTable`: the integral central-character table.
+* {forward}`TauCeti.symmetricGroupFourCharacterDegrees`: the degrees $`1, 1, 2, 3, 3`.
+* {forward}`TauCeti.symmetricGroupFourCharacterTable`: the integral ordinary character table.
 
 ## Main results
 
-* `TauCeti.isIntegerCharacterTableSpec_symmetricGroupFour`: the exact certificate.
-* `TauCeti.integerCharacterTableChecker_symmetricGroupFour`: the executable checker succeeds.
-* `TauCeti.isCharacterTableSpec_symmetricGroupFour`: the embedded table satisfies the complex
-  character-table specification.
+* {forward}`TauCeti.isIntegerCharacterTableSpec_symmetricGroupFour`: the exact certificate.
+* {forward}`TauCeti.integerCharacterTableChecker_symmetricGroupFour`: the executable checker
+  succeeds.
+* {forward}`TauCeti.isCharacterTableSpec_symmetricGroupFour`: the embedded table satisfies the
+  complex character-table specification.
 
 ## References
 
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Section 11.3.
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Section 11.3.
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
 -/
 
@@ -55,10 +59,10 @@ namespace TauCeti
 
 open Matrix
 
-/-- The indices of the five conjugacy classes and five character rows of `S₄`. -/
+/-- The indices of the five conjugacy classes and five character rows of $`S_4`. -/
 abbrev SymmetricGroupFourClassIndex := Fin symmetricGroupFourClassData.numClasses
 
-/-- **The integral central-character table of `S₄`.**  An entry is the scalar by which the
+/-- *The integral central-character table of $`S_4`.*  An entry is the scalar by which the
 corresponding class sum acts on the irreducible representation. -/
 def symmetricGroupFourCentralCharacterTable :
     Matrix SymmetricGroupFourClassIndex SymmetricGroupFourClassIndex ℤ :=
@@ -80,7 +84,7 @@ theorem symmetricGroupFourCentralCharacterTable_apply
          1, -2, -1,  0,  2] i j := by
   rfl
 
-/-- The character degrees of `S₄`, ordered with the rows of the displayed tables. -/
+/-- The character degrees of $`S_4`, ordered with the rows of the displayed tables. -/
 def symmetricGroupFourCharacterDegrees : SymmetricGroupFourClassIndex → ℕ :=
   ![1, 1, 2, 3, 3]
 
@@ -90,7 +94,7 @@ theorem symmetricGroupFourCharacterDegrees_apply (i : SymmetricGroupFourClassInd
     symmetricGroupFourCharacterDegrees i = ![1, 1, 2, 3, 3] i := by
   rfl
 
-/-- **The integral ordinary character table of `S₄`.**  Rows are the trivial character, the
+/-- *The integral ordinary character table of $`S_4`.*  Rows are the trivial character, the
 sign character, the two-dimensional character, the standard character, and its sign twist. -/
 def symmetricGroupFourCharacterTable :
     Matrix SymmetricGroupFourClassIndex SymmetricGroupFourClassIndex ℤ :=
@@ -120,7 +124,7 @@ theorem isModularEigenrow_symmetricGroupFourCentralCharacterTable_int
   simp only [symmetricGroupFourCentralCharacterTable_apply]
   fin_cases i <;> decide
 
-/-- **Division-free conversion from central characters to ordinary characters.** -/
+/-- *Division-free conversion from central characters to ordinary characters.* -/
 theorem symmetricGroupFour_degree_mul_centralCharacterTable
     (i j : SymmetricGroupFourClassIndex) :
     (symmetricGroupFourCharacterDegrees i : ℤ) *
@@ -131,7 +135,7 @@ theorem symmetricGroupFour_degree_mul_centralCharacterTable
     symmetricGroupFourCentralCharacterTable_apply, symmetricGroupFourCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The displayed degrees are positive and divide the order of `S₄`. -/
+/-- The displayed degrees are positive and divide the order of $`S_4`. -/
 theorem symmetricGroupFour_characterDegrees_pos_and_dvd
     (i : SymmetricGroupFourClassIndex) :
     0 < symmetricGroupFourCharacterDegrees i ∧
@@ -140,7 +144,7 @@ theorem symmetricGroupFour_characterDegrees_pos_and_dvd
   simp only [symmetricGroupFourCharacterDegrees_apply]
   fin_cases i <;> decide
 
-/-- The squares of the displayed degrees sum to the order of `S₄`. -/
+/-- The squares of the displayed degrees sum to the order of $`S_4`. -/
 theorem symmetricGroupFour_sum_characterDegrees_sq :
     ∑ i, symmetricGroupFourCharacterDegrees i ^ 2 = Nat.card (Equiv.Perm (Fin 4)) := by
   rw [Nat.card_perm, Nat.card_fin]
@@ -157,7 +161,7 @@ theorem symmetricGroupFour_characterTable_orthogonal
   simp only [symmetricGroupFourCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **The displayed tables form an exact integer character-table certificate for `S₄`.** -/
+/-- *The displayed tables form an exact integer character-table certificate for $`S_4`.* -/
 theorem isIntegerCharacterTableSpec_symmetricGroupFour :
     symmetricGroupFourClassData.IsIntegerCharacterTableSpec
       symmetricGroupFourCentralCharacterTable symmetricGroupFourCharacterTable
@@ -175,7 +179,7 @@ theorem isIntegerCharacterTableSpec_symmetricGroupFour :
     simpa only [Nat.card_eq_fintype_card, Nat.cast_ite, Nat.cast_zero] using
       symmetricGroupFour_characterTable_orthogonal i j
 
-/-- **The executable exact checker accepts the displayed `S₄` tables.** -/
+/-- *The executable exact checker accepts the displayed $`S_4` tables.* -/
 theorem integerCharacterTableChecker_symmetricGroupFour :
     symmetricGroupFourClassData.integerCharacterTableChecker
       symmetricGroupFourCentralCharacterTable symmetricGroupFourCharacterTable
@@ -183,8 +187,8 @@ theorem integerCharacterTableChecker_symmetricGroupFour :
   rw [symmetricGroupFourClassData.integerCharacterTableChecker_eq_true_iff]
   exact isIntegerCharacterTableSpec_symmetricGroupFour
 
-/-- **The exact integer table of `S₄`, cast to `ℂ`, satisfies the character-table
-specification.**  Consequently it is the ordinary complex character table up to row order. -/
+/-- *The exact integer table of $`S_4`, cast to $`\mathbb{C}`, satisfies the character-table
+specification.*  Consequently it is the ordinary complex character table up to row order. -/
 theorem isCharacterTableSpec_symmetricGroupFour :
     IsCharacterTableSpec (Equiv.Perm (Fin 4))
       (symmetricGroupFourClassData.complexTableOfInteger symmetricGroupFourCharacterTable) :=

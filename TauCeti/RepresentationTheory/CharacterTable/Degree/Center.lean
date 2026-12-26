@@ -10,34 +10,40 @@ public import TauCeti.RepresentationTheory.CharacterTable.Degree.Basic
 public import TauCeti.RepresentationTheory.Induction.Restriction
 public import TauCeti.RepresentationTheory.Tensor.External
 import TauCeti.Algebra.Group.Semiconj
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of an irreducible character divides the index of a central subgroup
 
-For a finite group `H`, a subgroup `Z` of its centre and an irreducible representation `ρ` of `H`
-over an algebraically closed field of characteristic zero, the degree `χ(1) = dim V` divides the
-index `|H : Z|`. This sharpens `Representation.finrank_dvd_card`, the case `Z = 1`.
+For a finite group $`H`, a subgroup $`Z` of its centre and an irreducible representation $`\rho` of
+$`H` over an algebraically closed field of characteristic zero, the degree $`\chi(1) = \dim V`
+divides the index $`|H : Z|`. This sharpens {name}`Representation.finrank_dvd_card`, the case
+$`Z = 1`.
 
-The proof is the tensor-power argument. By Schur's lemma each `z ∈ Z` acts on `V` as a scalar
-`λ(z)`. For `m ≥ 1` the `m`-fold external tensor power of `ρ` is an irreducible representation of
-`H^m` of dimension `χ(1)^m`, and it is trivial on the central subgroup
-`{(z_1, …, z_m) ∈ Z^m : z_1 ⋯ z_m = 1}`, of order `|Z|^(m-1)`. Applying
-`Representation.finrank_dvd_card` to the quotient gives `χ(1)^m ∣ |H : Z|^m |Z|` for every `m`,
-and comparing the exponents of each prime for `m` large gives `χ(1) ∣ |H : Z|`.
+The proof is the tensor-power argument. By Schur's lemma each $`z \in Z` acts on $`V` as a scalar
+$`\lambda(z)`. For $`m \ge 1` the $`m`-fold external tensor power of $`\rho` is an irreducible
+representation of $`H^m` of dimension $`\chi(1)^m`, and it is trivial on the central subgroup
+$`\{(z_1, \ldots, z_m) \in Z^m : z_1 \cdots z_m = 1\}`, of order $`|Z|^{m-1}`. Applying
+{name}`Representation.finrank_dvd_card` to the quotient gives $`\chi(1)^m \mid |H : Z|^m |Z|` for
+every $`m`, and comparing the exponents of each prime for $`m` large gives $`\chi(1) \mid |H : Z|`.
 
 The tensor powers are built one factor at a time: the induction runs over a general finite group
-`G` with an irreducible representation `σ`, a central copy `ι(Z)` of `Z` acting through the same
-scalars `λ`, and a central subgroup `A` acting trivially, and replaces `(G, σ, A)` by
-`(H × G, ρ ⊠ σ, A')` with `A' = {(z, ι(z)⁻¹ a)}`.
+$`G` with an irreducible representation $`\sigma`, a central copy $`\iota(Z)` of $`Z` acting through
+the same scalars $`\lambda`, and a central subgroup $`A` acting trivially, and replaces
+$`(G, \sigma, A)` by $`(H \times G, \rho \boxtimes \sigma, A')` with
+$`A' = \{(z, \iota(z)^{-1} a)\}`.
 
 ## Main statements
 
-* `Representation.finrank_dvd_index_of_le_center` and `FDRep.finrank_dvd_index_of_le_center`:
-  the degree of an irreducible representation divides the index of any central subgroup.
+* {forward}`Representation.finrank_dvd_index_of_le_center` and
+  {forward}`FDRep.finrank_dvd_index_of_le_center`: the degree of an irreducible representation
+  divides the index of any central subgroup.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 3.12.
+See I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 3.12.
 -/
 
 public section
@@ -53,8 +59,8 @@ section Helpers
 
 variable {k : Type*} {H : Type u} {V : Type v} [Field k] [Group H] [AddCommGroup V] [Module k V]
 
-/-- The embedding `(z, a) ↦ (z, ι(z)⁻¹ a)` of `Z × A` into `H × G`, a homomorphism because `ι`
-takes central values. -/
+/-- The embedding $`(z, a) \mapsto (z, \iota(z)^{-1} a)` of $`Z \times A` into $`H \times G`, a
+homomorphism because {lean}`ι` takes central values. -/
 private def antidiagonalHom {G : Type*} [Group G] (Z : Subgroup H) (ι : Z →* G)
     (hι : ∀ z, ι z ∈ Subgroup.center G) (A : Subgroup G) : Z × A →* H × G where
   toFun p := ((p.1 : H), (ι p.1)⁻¹ * p.2)
@@ -81,7 +87,7 @@ private theorem antidiagonalHom_apply {G : Type*} [Group G] (Z : Subgroup H) (ι
     antidiagonalHom Z ι hι A p = ((p.1 : H), (ι p.1)⁻¹ * p.2) :=
   rfl
 
-/-- The image `{(z, ι(z)⁻¹ a)}` is central when `Z` and `A` are. -/
+/-- The image $`\{(z, \iota(z)^{-1} a)\}` is central when {lean}`Z` and {lean}`A` are. -/
 private theorem antidiagonalHom_range_le_center {G : Type*} [Group G] {Z : Subgroup H}
     (hZ : Z ≤ Subgroup.center H) (ι : Z →* G) (hι : ∀ z, ι z ∈ Subgroup.center G)
     {A : Subgroup G} (hA : A ≤ Subgroup.center G) :
@@ -103,9 +109,9 @@ section Center
 variable {k : Type*} {H : Type u} {V : Type v} [Field k] [IsAlgClosed k] [CharZero k] [Group H]
   [AddCommGroup V] [Module k V]
 
-/-- The inductive step of the tensor-power argument, generalised over the group `G` carrying the
-running tensor power `σ`, the central copy `ι` of `Z` and the central subgroup `A` acting
-trivially. -/
+/-- The inductive step of the tensor-power argument, generalised over the group {lean}`G` carrying
+the running tensor power {lean}`σ`, the central copy {lean}`ι` of {lean}`Z` and the central subgroup
+{lean}`A` acting trivially. -/
 private theorem finrank_mul_pow_dvd_aux (ρ : Representation k H V) [ρ.IsIrreducible]
     [FiniteDimensional k V] (Z : Subgroup H) (hZ : Z ≤ Subgroup.center H) (lam : Z → k)
     (hlam : ∀ (z : Z) v, ρ z v = lam z • v) (m : ℕ) :
@@ -157,11 +163,11 @@ private theorem finrank_mul_pow_dvd_aux (ρ : Representation k H V) [ρ.IsIrredu
       _ ∣ Nat.card H * Nat.card G * Nat.card H ^ m := key
       _ = Nat.card G * Nat.card H ^ (m + 1) := by ring
 
-/-- **The degree of an irreducible character divides the index of a central subgroup.**
+/-- *The degree of an irreducible character divides the index of a central subgroup.*
 
 Over an algebraically closed field of characteristic zero, the dimension of an irreducible
-representation of a finite group `H` divides `|H : Z|` for every subgroup `Z` of the centre of
-`H`. -/
+representation of a finite group {lean}`H` divides $`|H : Z|` for every subgroup {lean}`Z` of the
+centre of {lean}`H`. -/
 theorem finrank_dvd_index_of_le_center [Finite H] (ρ : Representation k H V) [ρ.IsIrreducible]
     (Z : Subgroup H) (hZ : Z ≤ Subgroup.center H) : finrank k V ∣ Z.index := by
   have : FiniteDimensional k V := ρ.asModuleEquiv.finiteDimensional
@@ -190,7 +196,7 @@ namespace FDRep
 
 variable {k G : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
 
-/-- **The degree of an irreducible character divides the index of a central subgroup**, for a
+/-- *The degree of an irreducible character divides the index of a central subgroup*, for a
 bundled finite-dimensional representation. -/
 theorem finrank_dvd_index_of_le_center (X : FDRep k G) [Representation.IsIrreducible X.ρ]
     (Z : Subgroup G) (hZ : Z ≤ Subgroup.center G) : finrank k X ∣ Z.index :=

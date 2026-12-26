@@ -7,38 +7,44 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.StructureConstants
 public import Mathlib.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The class-multiplication matrices of a finite group
 
-The centre of the group algebra `k[G]` of a finite group has the class sums `K_C` as a `k`-basis
-(`TauCeti.classSumBasis`), and multiplication in that basis is described by the structure constants
-`aᵢⱼₖ` (`TauCeti.structureConstant`). This file records the matrices of that multiplication.
+The centre of the group algebra $`k[G]` of a finite group has the class sums $`K_C` as a $`k`-basis
+({name}`TauCeti.classSumBasis`), and multiplication in that basis is described by the structure
+constants $`a_{ijk}` ({name}`TauCeti.structureConstant`). This file records the matrices of that
+multiplication.
 
-The **class-multiplication matrix** `classMultMatrix Cᵢ` is the integer matrix with entries
-`(Mᵢ)ⱼₖ = aᵢₖⱼ`. The index order is not an accident: it makes `Mᵢ` exactly the matrix of left
-multiplication by `K_{Cᵢ}` on the centre, taken in the class-sum basis, which is Mathlib's
-`Algebra.leftMulMatrix`. That identification (`TauCeti.classMultMatrix_map_intCast`) is the content
-of the file, and everything else follows from it:
+The *class-multiplication matrix* $`\operatorname{classMultMatrix}(C_i)` is the integer matrix with
+entries $`(M_i)_{jk} = a_{ikj}`. The index order is not an accident: it makes $`M_i` exactly the
+matrix of left multiplication by $`K_{C_i}` on the centre, taken in the class-sum basis, which is
+Mathlib's {name}`Algebra.leftMulMatrix`. That identification
+({forward}`TauCeti.classMultMatrix_map_intCast`) is the content of the file, and everything else
+follows from it:
 
-* `TauCeti.classMultMatrix_commute`: the matrices `Mᵢ` commute pairwise, because the centre is a
-  commutative ring and `Algebra.leftMulMatrix` is an algebra homomorphism;
-* `TauCeti.classMultMatrix_injective`: distinct classes give distinct matrices;
-* `TauCeti.classMultMatrix_mk_one`: the matrix at the class of `1` is the identity matrix;
-* `TauCeti.classMultMatrix_mulVec`: `Mᵢ` acts on the coordinate vector of a central element by
-  multiplication by `K_{Cᵢ}`.
+* {forward}`TauCeti.classMultMatrix_commute`: the matrices $`M_i` commute pairwise, because the
+  centre is a commutative ring and {name}`Algebra.leftMulMatrix` is an algebra homomorphism;
+* {forward}`TauCeti.classMultMatrix_injective`: distinct classes give distinct matrices;
+* {forward}`TauCeti.classMultMatrix_mk_one`: the matrix at the class of $`1` is the identity matrix;
+* {forward}`TauCeti.classMultMatrix_mulVec`: $`M_i` acts on the coordinate vector of a central
+  element by multiplication by $`K_{C_i}`.
 
-Since `TauCeti.structureConstant` is a genuine `def` on `[Fintype G] [DecidableEq G]` data, so is
-`classMultMatrix`; these integers and matrices are the whole input to the Burnside--Dixon--Schneider
-character-table algorithm. The eigenvector orientation there is pinned, and the index order above is
-what pins it: writing `vⱼ = ω(K_{Cⱼ})` for the values of a central character on the class sums, the
-row vector `v` is a common **left** eigenvector of the family `{Mᵢ}`, acting from the left via
-`Matrix.vecMul` (`ᵥ*`), with `v ᵥ* Mᵢ = ω(K_{Cᵢ}) • v`. It is *not* a column eigenvector under
-`Matrix.mulVec` (`*ᵥ`): that convention would require the transposed matrix `aᵢⱼₖ` instead. The `*ᵥ`
-action recorded below in `TauCeti.classMultMatrix_mulVec` is a different statement — that `Mᵢ`
-carries class-sum coordinates to the coordinates of the product, which is exactly what makes `Mᵢ` a
-matrix of left multiplication — and not an eigenvector relation. The eigenvector theorem itself
-needs central characters and is not proved here.
+Since {name}`TauCeti.structureConstant` is a genuine definition on {name}`Fintype` and
+{name}`DecidableEq` data, so is {forward (full := TauCeti.classMultMatrix)}`classMultMatrix`; these
+integers and matrices are the whole input to the Burnside--Dixon--Schneider character-table
+algorithm. The eigenvector orientation there is pinned, and the index order above is what pins it:
+writing $`v_j = \omega(K_{C_j})` for the values of a central character on the class sums, the row
+vector $`v` is a common *left* eigenvector of the family $`\{M_i\}`, acting from the left via
+{name}`Matrix.vecMul`, with $`v \, M_i = \omega(K_{C_i}) \cdot v`. It is _not_ a column eigenvector
+under {name}`Matrix.mulVec`: that convention would require the transposed matrix $`a_{ijk}` instead.
+The {name}`Matrix.mulVec` action recorded below in {forward}`TauCeti.classMultMatrix_mulVec` is a
+different statement — that $`M_i` carries class-sum coordinates to the coordinates of the product,
+which is exactly what makes $`M_i` a matrix of left multiplication — and not an eigenvector
+relation. The eigenvector theorem itself needs central characters and is not proved here.
 -/
 
 public section
@@ -53,9 +59,9 @@ section Center
 
 variable (k : Type*) [CommSemiring k]
 
-/-- **The structure constants are the matrix of multiplication by a class sum**, entrywise: the
-matrix of left multiplication by `K_{Cᵢ}` on the centre of `k[G]`, in the class-sum basis, has
-`(Cⱼ, Cₖ)` entry `aᵢₖⱼ`. -/
+/-- *The structure constants are the matrix of multiplication by a class sum*, entrywise: the
+matrix of left multiplication by $`K_{C_i}` on the centre of $`k[G]`, in the class-sum basis, has
+$`(C_j, C_k)` entry $`a_{ikj}`. -/
 theorem leftMulMatrix_classSumCenter_apply (Cᵢ Cⱼ Cₖ : ConjClasses G) :
     Algebra.leftMulMatrix (classSumBasis (k := k)) (classSumCenter Cᵢ) Cⱼ Cₖ =
       (structureConstant Cᵢ Cₖ Cⱼ : k) := by
@@ -68,12 +74,12 @@ end Center
 
 section MultMatrix
 
-/-- **The class-multiplication matrix** of a conjugacy class `Cᵢ` of a finite group: the integer
-matrix with `(Cⱼ, Cₖ)` entry the structure constant `aᵢₖⱼ`.
+/-- *The class-multiplication matrix* of a conjugacy class {lean}`Cᵢ` of a finite group: the integer
+matrix with $`(C_j, C_k)` entry the structure constant $`a_{ikj}`.
 
-The transposed index order is fixed so that `classMultMatrix Cᵢ` is the matrix of left
-multiplication by the class sum `K_{Cᵢ}` on the centre of the group algebra, taken in the class-sum
-basis (`TauCeti.classMultMatrix_map_intCast`). -/
+The transposed index order is fixed so that {lean}`classMultMatrix Cᵢ` is the matrix of left
+multiplication by the class sum $`K_{C_i}` on the centre of the group algebra, taken in the
+class-sum basis ({forward}`TauCeti.classMultMatrix_map_intCast`). -/
 def classMultMatrix (Cᵢ : ConjClasses G) : Matrix (ConjClasses G) (ConjClasses G) ℤ :=
   Matrix.of fun Cⱼ Cₖ => (structureConstant Cᵢ Cₖ Cⱼ : ℤ)
 
@@ -84,9 +90,9 @@ theorem classMultMatrix_apply (Cᵢ Cⱼ Cₖ : ConjClasses G) :
   -- definitional unfolding, so the body of `classMultMatrix` stays unexposed.
   (rfl)
 
-/-- **The class-multiplication matrix is the matrix of multiplication by the class sum**: pushing
-`classMultMatrix Cᵢ` into any commutative ring `k` gives the matrix of left multiplication by
-`K_{Cᵢ}` on the centre of `k[G]`, taken in the class-sum basis. -/
+/-- *The class-multiplication matrix is the matrix of multiplication by the class sum*: pushing
+{lean}`classMultMatrix Cᵢ` into any commutative ring {lean}`k` gives the matrix of left
+multiplication by $`K_{C_i}` on the centre of $`k[G]`, taken in the class-sum basis. -/
 theorem classMultMatrix_map_intCast (k : Type*) [CommRing k] (Cᵢ : ConjClasses G) :
     (classMultMatrix Cᵢ).map (Int.cast : ℤ → k) =
       Algebra.leftMulMatrix (classSumBasis (k := k)) (classSumCenter Cᵢ) := by
@@ -94,22 +100,22 @@ theorem classMultMatrix_map_intCast (k : Type*) [CommRing k] (Cᵢ : ConjClasses
   simp only [Matrix.map_apply, classMultMatrix_apply, leftMulMatrix_classSumCenter_apply,
     Int.cast_natCast]
 
-/-- The class-multiplication matrix over `ℤ` is itself a matrix of multiplication by a class sum,
-namely in the centre of the integral group algebra `ℤ[G]`. -/
+/-- The class-multiplication matrix over $`\mathbb{Z}` is itself a matrix of multiplication by a
+class sum, namely in the centre of the integral group algebra $`\mathbb{Z}[G]`. -/
 theorem classMultMatrix_eq_leftMulMatrix (Cᵢ : ConjClasses G) :
     classMultMatrix Cᵢ = Algebra.leftMulMatrix (classSumBasis (k := ℤ)) (classSumCenter Cᵢ) := by
   rw [← classMultMatrix_map_intCast ℤ Cᵢ]
   ext Cⱼ Cₖ
   simp
 
-/-- **The class-multiplication matrices commute pairwise.** They are the images of the class sums
-under an algebra homomorphism out of the centre of `ℤ[G]`, which is commutative. -/
+/-- *The class-multiplication matrices commute pairwise.* They are the images of the class sums
+under an algebra homomorphism out of the centre of $`\mathbb{Z}[G]`, which is commutative. -/
 theorem classMultMatrix_commute (Cᵢ Cⱼ : ConjClasses G) :
     Commute (classMultMatrix Cᵢ) (classMultMatrix (G := G) Cⱼ) := by
   rw [classMultMatrix_eq_leftMulMatrix, classMultMatrix_eq_leftMulMatrix]
   exact (Commute.all _ _).map _
 
-/-- **Distinct conjugacy classes have distinct class-multiplication matrices**: multiplication by a
+/-- *Distinct conjugacy classes have distinct class-multiplication matrices*: multiplication by a
 class sum determines it, and the class sums are a basis of the centre. -/
 theorem classMultMatrix_injective :
     Function.Injective (classMultMatrix (G := G)) := by
@@ -120,17 +126,18 @@ theorem classMultMatrix_injective :
     exact Algebra.leftMulMatrix_injective (classSumBasis (k := ℤ)) h
   exact (classSumBasis (k := ℤ)).injective hb
 
-/-- The class-multiplication matrix at the conjugacy class of `1` is the identity matrix: the class
-sum of `{1}` is the unit of the group algebra. -/
+/-- The class-multiplication matrix at the conjugacy class of $`1` is the identity matrix: the class
+sum of $`\{1\}` is the unit of the group algebra. -/
 @[simp]
 theorem classMultMatrix_mk_one : classMultMatrix (ConjClasses.mk (1 : G)) = 1 := by
   rw [classMultMatrix_eq_leftMulMatrix, classSumCenter_mk_one, map_one]
 
-/-- **The class-multiplication matrix acts by multiplication by the class sum**: it sends the vector
-of class-sum coordinates of a central element `z` to the coordinates of `K_{Cᵢ} * z`.
+/-- *The class-multiplication matrix acts by multiplication by the class sum*: it sends the vector
+of class-sum coordinates of a central element {lean}`z` to the coordinates of $`K_{C_i} \cdot z`.
 
-This `*ᵥ` action is the defining property of a matrix of left multiplication; it is not the pinned
-eigenvector relation, which is a `ᵥ*` action on the central-character row vectors. -/
+This {kw (of := Matrix.«term_*ᵥ_»)}`*ᵥ` action is the defining property of a matrix of left
+multiplication; it is not the pinned eigenvector relation, which is a
+{kw (of := Matrix.«term_ᵥ*_»)}`ᵥ*` action on the central-character row vectors. -/
 theorem classMultMatrix_mulVec (k : Type*) [CommRing k] (Cᵢ : ConjClasses G)
     (z : Subalgebra.center k (MonoidAlgebra k G)) :
     (classMultMatrix Cᵢ).map (Int.cast : ℤ → k) *ᵥ centerToConjClasses z =

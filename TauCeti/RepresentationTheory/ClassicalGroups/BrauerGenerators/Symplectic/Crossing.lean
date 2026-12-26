@@ -9,81 +9,89 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symp
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Sign
 -- The entrywise identities for `Matrix.J` the relations below contract with.
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The symplectic Brauer crossing on a tensor power
 
-The permutation diagrams of the Brauer algebra act on the `d`-th tensor power of the standard
-symplectic module `V = k^{2n}` not by the bare permutation of the tensor factors but by its
-**sign twist**: a permutation `σ` of the strands acts by `sign σ` times the reindexing of the slots
-along `σ`. That action, `TauCeti.symplecticPermTensorAction`, is the general sign-twisted
-permutation action `PiTensorProduct.signReindexRepresentation` at `M = k^{2n}`; this file proves the
-relations it satisfies with the symplectic arcs `TauCeti.symplecticCupCapAt`.
+The permutation diagrams of the Brauer algebra act on the $`d`-th tensor power of the standard
+symplectic module $`V = k^{2n}` not by the bare permutation of the tensor factors but by its *sign
+twist*: a permutation $`\sigma` of the strands acts by $`\operatorname{sign}(\sigma)` times the
+reindexing of the slots along $`\sigma`. That action, {forward}`TauCeti.symplecticPermTensorAction`,
+is the general sign-twisted permutation action {name}`PiTensorProduct.signReindexRepresentation` at
+$`M = k^{2n}`; this file proves the relations it satisfies with the symplectic arcs
+{name}`TauCeti.symplecticCupCapAt`.
 
 ## Why the sign
 
 The cap and the cup of the standard alternating form each change sign when their two endpoints are
-exchanged. So the bare transposition of the two slots of an arc *negates* the arc instead of
-absorbing it, and it is minus that transposition which satisfies the Brauer relation `s e = e`.
-On two strands this is the crossing `TauCeti.symplecticCrossing` of
-`TauCeti/RepresentationTheory/ClassicalGroups/BrauerGenerators/Symplectic/Basic.lean`, which this
-file reproduces at `d = 2` (`TauCeti.symplecticPermTensorAction_swap_zero_one`). On `d` strands the
-crossings must still satisfy the Coxeter relations of the symmetric group, so the transposition
-`(i j)` acting by minus the reindexing extends uniquely to `σ ↦ sign σ • reindex σ`: the sign twist
+exchanged. So the bare transposition of the two slots of an arc _negates_ the arc instead of
+absorbing it, and it is minus that transposition which satisfies the Brauer relation $`s e = e`. On
+two strands this is the crossing {name}`TauCeti.symplecticCrossing` of
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Basic`, which this
+file reproduces at $`d = 2` ({forward}`TauCeti.symplecticPermTensorAction_swap_zero_one`). On $`d`
+strands the crossings must still satisfy the Coxeter relations of the symmetric group, so the
+transposition $`(i\ j)` acting by minus the reindexing extends uniquely to
+$`\sigma \mapsto \operatorname{sign}(\sigma) \bullet \operatorname{reindex}(\sigma)`: the sign twist
 is forced, not chosen.
 
 ## The relations
 
-Writing `s σ` for the action of the permutation `σ` and `e i j` for the arc on the strands `i` and
-`j`, the relations proved here are
+Writing $`s \sigma` for the action of the permutation $`\sigma` and $`e(i, j)` for the arc on the
+strands $`i` and $`j`, the relations proved here are
 
-* `s σ * e i j = e (σ i) (σ j) * s σ`, the renaming of the arc by a permutation of the strands;
-* `s (i j) * e i j = e i j` and `e i j * s (i j) = e i j`, the two absorptions of the crossing on
-  the arc;
-* `e i l * e i j = e i l * s (j l)` for three distinct strands, both sides being the diagram with a
-  cap on `i, j`, a cup on `i, l` and a through strand from `l` to `j`;
-* the mixed relations `s (i j) * e j l * e i j = s (j l) * e i j`,
-  `e i j * e j l * s (i j) = e i j * s (j l)` and `e i j * s (j l) * e i j = e i j` that follow;
-* `e i j * e j l * e i j = e i j`, the absorption of two arcs sharing the strand `j`, which these
-  give in a few rewrites.
+* $`s(\sigma) \cdot e(i, j) = e(\sigma(i), \sigma(j)) \cdot s(\sigma)`, the renaming of the arc by a
+  permutation of the strands;
+* $`s(i(j)) \cdot e(i, j) = e(i, j)` and $`e(i, j) \cdot s(i(j)) = e(i, j)`, the two absorptions of
+  the crossing on the arc;
+* $`e(i, l) \cdot e(i, j) = e(i, l) \cdot s(j(l))` for three distinct strands, both sides being the
+  diagram with a cap on $`i, j`, a cup on $`i, l` and a through strand from $`l` to $`j`;
+* the mixed relations $`s(i(j)) \cdot e(j, l) \cdot e(i, j) = s(j(l)) \cdot e(i, j)`,
+  $`e(i, j) \cdot e(j, l) \cdot s(i(j)) = e(i, j) \cdot s(j(l))` and
+  $`e(i, j) \cdot s(j(l)) \cdot e(i, j) = e(i, j)` that follow;
+* $`e(i, j) \cdot e(j, l) \cdot e(i, j) = e(i, j)`, the absorption of two arcs sharing the strand
+  $`j`, which these give in a few rewrites.
 
-Together with `s` being a monoid homomorphism, which gives `s² = 1` and the braid relations, and
+Together with $`s` being a monoid homomorphism, which gives $`s^2 = 1` and the braid relations, and
 with the relations among arcs alone of
-`TauCeti/RepresentationTheory/ClassicalGroups/BrauerGenerators/Symplectic/TensorPower.lean`, these
-are the relations of the Brauer algebra `B_d(-2n)` between crossings and arcs, at the symplectic
-loop value. That the crossings and arcs assemble into an algebra map from `B_d(-2n)` is not proved
-here. Finally `s σ` commutes with the diagonal action of every linear map, so in particular with
-the symplectic group.
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.TensorPower`,
+these are the relations of the Brauer algebra $`B_d(-2n)` between crossings and arcs, at the
+symplectic loop value. That the crossings and arcs assemble into an algebra map from $`B_d(-2n)` is
+not proved here. Finally $`s \sigma` commutes with the diagonal action of every linear map, so in
+particular with the symplectic group.
 
 ## Main definitions
 
-* `TauCeti.symplecticPermTensorAction`: the sign-twisted permutation action of `S_d` on the `d`-th
-  tensor power of `k^{2n}`.
+* {forward}`TauCeti.symplecticPermTensorAction`: the sign-twisted permutation action of $`S_d` on
+  the $`d`-th tensor power of $`k^{2n}`.
 
 ## Main results
 
-* `TauCeti.symplecticPermTensorAction_swap_zero_one`: on two strands the transposition acts by the
-  crossing `TauCeti.symplecticCrossing`.
-* `TauCeti.commute_symplecticPermTensorAction_tensorPower`: the action commutes with the diagonal
-  action of the symplectic group.
-* `TauCeti.symplecticPermTensorAction_mul_symplecticCupCapAt`: **the renaming relation**.
-* `TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt` and
-  `TauCeti.symplecticCupCapAt_mul_symplecticPermTensorAction_swap`: **the crossing on an arc is
-  absorbed**.
-* `TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`: two arcs sharing one strand compose to an arc
-  followed by a crossing.
-* `TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCupCapAt`,
-  `TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt_mul_symplecticPermTensorAction_swap` and
-  `TauCeti.symplecticCupCapAt_mul_symplecticPermTensorAction_swap_mul_symplecticCupCapAt`: **the
-  mixed relations**.
-* `TauCeti.symplecticCupCapAt_mul_mul_self`: **two arcs sharing a strand absorb**,
-  `e i j * e j l * e i j = e i j`.
+* {forward}`TauCeti.symplecticPermTensorAction_swap_zero_one`: on two strands the transposition acts
+  by the crossing {name}`TauCeti.symplecticCrossing`.
+* {forward}`TauCeti.commute_symplecticPermTensorAction_tensorPower`: the action commutes with the
+  diagonal action of the symplectic group.
+* {forward}`TauCeti.symplecticPermTensorAction_mul_symplecticCupCapAt`: *the renaming relation*.
+* {forward}`TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt` and
+  {forward}`TauCeti.symplecticCupCapAt_mul_symplecticPermTensorAction_swap`: *the crossing on an arc
+  is absorbed*.
+* {forward}`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`: two arcs sharing one strand compose
+  to an arc followed by a crossing.
+* {forward}`TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCupCapAt`,
+  {forward}`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt_mul_symplecticPermTensorAction_swap`
+  and
+  {forward}`TauCeti.symplecticCupCapAt_mul_symplecticPermTensorAction_swap_mul_symplecticCupCapAt`:
+  *the mixed relations*.
+* {forward}`TauCeti.symplecticCupCapAt_mul_mul_self`: *two arcs sharing a strand absorb*,
+  $`e(i, j) \cdot e(j, l) \cdot e(i, j) = e(i, j)`.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 10, for the Brauer algebra acting on the tensor powers of a symplectic space.
 -/
 
@@ -98,10 +106,11 @@ namespace TauCeti
 
 variable (k : Type u) (n d : ℕ) [CommRing k]
 
-/-- **The sign-twisted permutation action** of the symmetric group `S_d` on the `d`-th tensor power
-of the standard symplectic module `k^{2n}`: the general `PiTensorProduct.signReindexRepresentation`
-at `M = k^{2n}`. This is the action of the permutation diagrams in the symplectic Brauer action; on
-two strands the transposition acts by `TauCeti.symplecticCrossing`. -/
+/-- *The sign-twisted permutation action* of the symmetric group $`S_d` on the {lean}`d`-th tensor
+power of the standard symplectic module $`k^{2n}`: the general
+{name}`PiTensorProduct.signReindexRepresentation` at $`M = k^{2n}`. This is the action of the
+permutation diagrams in the symplectic Brauer action; on two strands the transposition acts by
+{name}`TauCeti.symplecticCrossing`. -/
 noncomputable def symplecticPermTensorAction :
     Representation k (Equiv.Perm (Fin d)) (⨂[k]^d ((Fin n ⊕ Fin n) → k)) :=
   PiTensorProduct.signReindexRepresentation k ((Fin n ⊕ Fin n) → k) (Fin d)
@@ -130,8 +139,8 @@ theorem symplecticPermTensorAction_swap_tprod {i j : Fin d} (hij : i ≠ j)
       -PiTensorProduct.tprod k fun t => v (Equiv.swap i j t) := by
   rw [symplecticPermTensorAction_def, PiTensorProduct.signReindexRepresentation_swap_tprod hij]
 
-/-- **On two strands the transposition acts by the Brauer crossing** `TauCeti.symplecticCrossing`,
-minus the flip of the two tensor factors. -/
+/-- *On two strands the transposition acts by the Brauer crossing*
+{name}`TauCeti.symplecticCrossing`, minus the flip of the two tensor factors. -/
 theorem symplecticPermTensorAction_swap_zero_one :
     symplecticPermTensorAction k n 2 (Equiv.swap 0 1) = symplecticCrossing k n := by
   refine PiTensorProduct.ext (MultilinearMap.ext fun v => ?_)
@@ -143,7 +152,7 @@ theorem symplecticPermTensorAction_swap_zero_one :
 
 /-! ### Commuting with the diagonal action -/
 
-/-- **The sign-twisted permutation action commutes with the symplectic group** acting diagonally
+/-- *The sign-twisted permutation action commutes with the symplectic group* acting diagonally
 on the tensor power, so every permutation diagram acts by an intertwiner. -/
 theorem commute_symplecticPermTensorAction_tensorPower (σ : Equiv.Perm (Fin d))
     (g : Matrix.symplecticGroup (Fin n) k) :
@@ -153,9 +162,10 @@ theorem commute_symplecticPermTensorAction_tensorPower (σ : Equiv.Perm (Fin d))
 
 /-! ### The crossing on an arc, and the renaming of an arc -/
 
-/-- **The renaming relation**: permuting the strands renames the arc, `s σ * e i j =
-e (σ i) (σ j) * s σ`. The sign of `σ` appears on both sides, so this is bookkeeping on the index
-set; it does not read the arc through the form and holds at coincident strands too. -/
+/-- *The renaming relation*: permuting the strands renames the arc,
+$`s(\sigma) \cdot e(i, j) = e(\sigma(i), \sigma(j)) \cdot s(\sigma)`. The sign of {lean}`σ` appears
+on both sides, so this is bookkeeping on the index set; it does not read the arc through the form
+and holds at coincident strands too. -/
 theorem symplecticPermTensorAction_mul_symplecticCupCapAt (σ : Equiv.Perm (Fin d)) (i j : Fin d) :
     symplecticPermTensorAction k n d σ * symplecticCupCapAt k n d i j =
       symplecticCupCapAt k n d (σ i) (σ j) * symplecticPermTensorAction k n d σ := by
@@ -172,7 +182,7 @@ theorem symplecticPermTensorAction_mul_symplecticCupCapAt (σ : Equiv.Perm (Fin 
       Function.update_apply_equiv_apply, Equiv.symm_symm, Function.comp_def]
     simp only [Finset.smul_sum, smul_neg, smul_comm ((Equiv.Perm.sign σ : ℤ) : k)]
 
-/-- **The relation `s e = e`**: the crossing of the two strands of an arc is absorbed by the cup on
+/-- *The relation $`s e = e`*: the crossing of the two strands of an arc is absorbed by the cup on
 top of it. The bare transposition negates the cup, because the copairing is antisymmetric, and the
 sign of the transposition cancels that. -/
 @[simp]
@@ -203,9 +213,9 @@ theorem symplecticPermTensorAction_swap_mul_symplecticCupCapAt (i j : Fin d) :
   refine Finset.sum_congr rfl fun x _ => Finset.sum_congr rfl fun y _ => ?_
   rw [Matrix.J_apply_swap, neg_smul (M := ⨂[k]^d ((Fin n ⊕ Fin n) → k)), neg_neg]
 
-/-- **The relation `e s = e`**: the crossing of the two strands of an arc is absorbed by the cap at
+/-- *The relation $`e s = e`*: the crossing of the two strands of an arc is absorbed by the cap at
 the bottom of it. By the renaming relation the transposition of the two strands commutes with the
-arc, so this is `TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt` read from the
+arc, so this is {name}`TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt` read from the
 other side. -/
 @[simp]
 theorem symplecticCupCapAt_mul_symplecticPermTensorAction_swap (i j : Fin d) :
@@ -229,11 +239,12 @@ theorem commute_symplecticPermTensorAction_symplecticCupCapAt {σ : Equiv.Perm (
 
 /-! ### Two arcs sharing a strand -/
 
-/-- **Two arcs sharing one strand compose to an arc after a crossing**: for three distinct strands,
-`e i l * e i j = e i l * s (j l)`. Both sides are the diagram with a cap on `i, j`, a cup on `i, l`
-and a through strand from `l` to `j`. On the left the strand is the zigzag through the middle cup
-on `i, j` and the cap on `i, l`, which straightens by the column pairing `Jᵀ * J = 1`; on the right
-the crossing carries the slot `l` to the slot `j`, and its sign cancels the sign of the two cups. -/
+/-- *Two arcs sharing one strand compose to an arc after a crossing*: for three distinct strands,
+$`e(i, l) \cdot e(i, j) = e(i, l) \cdot s(j(l))`. Both sides are the diagram with a cap on $`i, j`,
+a cup on $`i, l` and a through strand from {lean}`l` to {lean}`j`. On the left the strand is the
+zigzag through the middle cup on $`i, j` and the cap on $`i, l`, which straightens by the column
+pairing $`J^T \cdot J = 1`; on the right the crossing carries the slot {lean}`l` to the slot
+{lean}`j`, and its sign cancels the sign of the two cups. -/
 theorem symplecticCupCapAt_mul_symplecticCupCapAt {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l) :
     symplecticCupCapAt k n d i l * symplecticCupCapAt k n d i j =
@@ -296,9 +307,9 @@ theorem symplecticCupCapAt_mul_symplecticCupCapAt {i j l : Fin d} (hij : i ≠ j
 
 /-! ### The mixed relations -/
 
-/-- **The mixed Brauer relation `sᵢ eᵢ₊₁ eᵢ = sᵢ₊₁ eᵢ`**, on any three distinct strands. Moving
-the crossings past the arcs by the renaming relation, both sides become
-`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`. -/
+/-- *The mixed Brauer relation $`s_i e_{i+1} e_i = s_{i+1} e_i`*, on any three distinct strands.
+Moving the crossings past the arcs by the renaming relation, both sides become
+{name}`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`. -/
 theorem symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCupCapAt
     {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) :
     symplecticPermTensorAction k n d (Equiv.swap i j) *
@@ -313,9 +324,9 @@ theorem symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCup
   rw [← mul_assoc, hleft, mul_assoc, symplecticPermTensorAction_swap_mul_symplecticCupCapAt,
     hright, symplecticCupCapAt_mul_symplecticCupCapAt hij hjl hil]
 
-/-- **The mixed Brauer relation `eᵢ eᵢ₊₁ sᵢ = eᵢ sᵢ₊₁`**, the reverse product form of
-`TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCupCapAt`, on any
-three distinct strands. -/
+/-- *The mixed Brauer relation $`e_i e_{i+1} s_i = e_i s_{i+1}`*, the reverse product form of
+{name}`TauCeti.symplecticPermTensorAction_swap_mul_symplecticCupCapAt_mul_symplecticCupCapAt`, on
+any three distinct strands. -/
 theorem symplecticCupCapAt_mul_symplecticCupCapAt_mul_symplecticPermTensorAction_swap
     {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) :
     (symplecticCupCapAt k n d i j * symplecticCupCapAt k n d j l) *
@@ -327,7 +338,7 @@ theorem symplecticCupCapAt_mul_symplecticCupCapAt_mul_symplecticPermTensorAction
   rw [mul_assoc, ← h, ← mul_assoc, symplecticCupCapAt_mul_symplecticPermTensorAction_swap,
     symplecticCupCapAt_mul_symplecticCupCapAt hil hjl.symm hij, Equiv.swap_comm]
 
-/-- **The mixed Brauer relation `eᵢ sᵢ₊₁ eᵢ = eᵢ`**, on any three distinct strands: a crossing
+/-- *The mixed Brauer relation $`e_i s_{i+1} e_i = e_i`*, on any three distinct strands: a crossing
 between two copies of an arc, on a strand of the arc and a third strand, straightens out. -/
 @[simp]
 theorem symplecticCupCapAt_mul_symplecticPermTensorAction_swap_mul_symplecticCupCapAt
@@ -343,11 +354,12 @@ theorem symplecticCupCapAt_mul_symplecticPermTensorAction_swap_mul_symplecticCup
 
 /-! ### Two arcs sharing a strand absorb -/
 
-/-- **Two arcs sharing one strand**: `e i j * e j l * e i j = e i j`, the relation that makes two
-generators on overlapping pairs of strands absorb one another. Composing the two arcs on the right
-gives an arc after the crossing `s (i l)` by
-`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`; the renaming relation moves that crossing
-past the arc `e j l`, and the mixed relation `e j i * s (i l) * e j i = e j i` closes it. -/
+/-- *Two arcs sharing one strand*: $`e(i, j) \cdot e(j, l) \cdot e(i, j) = e(i, j)`, the relation
+that makes two generators on overlapping pairs of strands absorb one another. Composing the two arcs
+on the right gives an arc after the crossing $`s((i\ l))` by
+{name}`TauCeti.symplecticCupCapAt_mul_symplecticCupCapAt`; the renaming relation moves that crossing
+past the arc $`e(j, l)`, and the mixed relation $`e(j, i) \cdot s(i(l)) \cdot e(j, i) = e(j, i)`
+closes it. -/
 theorem symplecticCupCapAt_mul_mul_self {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l)
     (hil : i ≠ l) :
     symplecticCupCapAt k n d i j * symplecticCupCapAt k n d j l * symplecticCupCapAt k n d i j =

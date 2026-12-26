@@ -8,12 +8,15 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Cyclic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic Dixon computation for the cyclic group of order three
 
 This file carries the Burnside--Dixon--Schneider computation beyond the rational-table stage. For
-`C₃ = Multiplicative (ZMod 3)`, it displays the exact table
+{forward_lean}`C₃ = Multiplicative (ZMod 3)`, it displays the exact table
 
 ```
 1  1   1
@@ -21,51 +24,53 @@ This file carries the Burnside--Dixon--Schneider computation beyond the rational
 1  ζ²  ζ
 ```
 
-in `TauCeti.Cyclotomic 3`, where `ζ` is the distinguished primitive cube root.  Since every
-conjugacy class is a singleton and every irreducible degree is one, the ordinary and central
+in {lean}`TauCeti.Cyclotomic 3`, where $`\zeta` is the distinguished primitive cube root. Since
+every conjugacy class is a singleton and every irreducible degree is one, the ordinary and central
 character tables coincide.
 
-The certified Dixon prime is `7`, with primitive cube root `2`.  Reducing the displayed rows at
+The certified Dixon prime is $`7`, with primitive cube root $`2`.  Reducing the displayed rows at
 that root gives all three outputs of the executable modular central-character search.  The two
-residues at the conjugate roots `2` and `4` then reconstruct every exact entry through the
+residues at the conjugate roots $`2` and $`4` then reconstruct every exact entry through the
 structured cyclotomic lift.  Thus this example exercises the genuinely cyclotomic data which a
 single signed integer lift cannot recover.
 
-Finally, the distinguished embedding `TauCeti.Cyclotomic.complexEmbedding` sends the exact table
-to a matrix satisfying `TauCeti.IsCharacterTableSpec`; labeled uniqueness therefore identifies it
-with the complex character table up to row order.
+Finally, the distinguished embedding {name}`TauCeti.Cyclotomic.complexEmbedding` sends the exact
+table to a matrix satisfying {name}`TauCeti.IsCharacterTableSpec`; labeled uniqueness therefore
+identifies it with the complex character table up to row order.
 
 ## Main definitions
 
-* `TauCeti.cyclicGroupThreeDixonPrimeData`: the prime `7` with primitive cube root `2`.
-* `TauCeti.cyclicGroupThreeExactCharacterTable`: the exact `Cyclotomic 3` table.
-* `TauCeti.cyclicGroupThreeModularCentralRows`: its three reductions modulo `7`.
-* `TauCeti.cyclicGroupThreeComplexCharacterTable`: the embedded table, reindexed by conjugacy
-  classes.
+* {forward}`TauCeti.cyclicGroupThreeDixonPrimeData`: the prime $`7` with primitive cube root $`2`.
+* {forward}`TauCeti.cyclicGroupThreeExactCharacterTable`: the exact
+  {forward_lean (ns := TauCeti)}`Cyclotomic 3` table.
+* {forward}`TauCeti.cyclicGroupThreeModularCentralRows`: its three reductions modulo $`7`.
+* {forward}`TauCeti.cyclicGroupThreeComplexCharacterTable`: the embedded table, reindexed by
+  conjugacy classes.
 
 ## Main results
 
-* `TauCeti.cyclicGroupThree_centralCharacterSearch`: the modular search returns precisely the
-  reductions of the displayed rows.
-* `TauCeti.cyclicGroupThreeExactCharacterTable_lift_conjugateResidues`: the structured lift
+* {forward}`TauCeti.cyclicGroupThree_centralCharacterSearch`: the modular search returns precisely
+  the reductions of the displayed rows.
+* {forward}`TauCeti.cyclicGroupThreeExactCharacterTable_lift_conjugateResidues`: the structured lift
   recovers every exact entry from its two conjugate residues.
-* `TauCeti.isSome_dixonCyclotomicCharacterTable_cyclicGroupThree`: the assembled exact solver
-  succeeds on the certified data.
-* `TauCeti.isSome_characterTableDixon_cyclicGroupThree`: the assembled algorithm, searching for
-  its own prime, reaches `7` and succeeds there.
-* `TauCeti.isCharacterTableSpec_cyclicGroupThree`: the embedded exact table satisfies the complex
-  character-table specification.
+* {forward}`TauCeti.isSome_dixonCyclotomicCharacterTable_cyclicGroupThree`: the assembled exact
+  solver succeeds on the certified data.
+* {forward}`TauCeti.isSome_characterTableDixon_cyclicGroupThree`: the assembled algorithm, searching
+  for its own prime, reaches $`7` and succeeds there.
+* {forward}`TauCeti.isCharacterTableSpec_cyclicGroupThree`: the embedded exact table satisfies the
+  complex character-table specification.
 
 ## References
 
 The worked computation follows
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.CyclicTwo`; its prime certificate
-follows `TauCeti.RepresentationTheory.CharacterTable.Dixon.Dihedral`, and the specification bridge
-follows `TauCeti.RepresentationTheory.CharacterTable.Dixon.IntegerChecker`.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.CyclicTwo`; its prime
+certificate follows {module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Dihedral`,
+and the specification bridge follows
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.IntegerChecker`.
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601--606.
 -/
 
@@ -89,8 +94,8 @@ private theorem sqrt_three : Nat.sqrt 3 = 1 := by
   have hle : 1 ≤ Nat.sqrt 3 := Nat.le_sqrt.mpr (by norm_num)
   omega
 
-/-- **`7` is a good Dixon prime for the cyclic group of order three**: it does not divide `3`,
-the exponent `3` divides `7 - 1`, and `2⌊√3⌋ = 2 < 7`. -/
+/-- *$`7` is a good Dixon prime for the cyclic group of order three*: it does not divide $`3`,
+the exponent $`3` divides $`7 - 1`, and $`2\lfloor\sqrt{3}\rfloor = 2 < 7`. -/
 theorem isGoodDixonPrime_cyclicGroup_three_seven :
     IsGoodDixonPrime (Multiplicative (ZMod 3)) 7 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -101,7 +106,7 @@ theorem isGoodDixonPrime_cyclicGroup_three_seven :
     rw [sqrt_three]
     norm_num
 
-/-- Dixon prime data for the cyclic group of order three: the prime `7`, with `2` as a primitive
+/-- Dixon prime data for the cyclic group of order three: the prime $`7`, with $`2` as a primitive
 cube root of unity. -/
 @[expose] def cyclicGroupThreeDixonPrimeData :
     DixonPrimeData (Multiplicative (ZMod 3)) where
@@ -113,31 +118,31 @@ cube root of unity. -/
       (IsPrimitiveRoot.mk_of_lt (2 : ZMod 7) (by norm_num) (by decide)
       fun l hl0 hl3 => by interval_cases l <;> decide)
 
-/-- The prime carried by `TauCeti.cyclicGroupThreeDixonPrimeData` is `7`. -/
+/-- The prime carried by {name}`TauCeti.cyclicGroupThreeDixonPrimeData` is $`7`. -/
 @[simp]
 theorem cyclicGroupThreeDixonPrimeData_p : cyclicGroupThreeDixonPrimeData.p = 7 := rfl
 
-/-- The primitive cube root carried by `TauCeti.cyclicGroupThreeDixonPrimeData` is `2`. -/
+/-- The primitive cube root carried by {name}`TauCeti.cyclicGroupThreeDixonPrimeData` is $`2`. -/
 @[simp]
 theorem cyclicGroupThreeDixonPrimeData_root : cyclicGroupThreeDixonPrimeData.root = 2 := rfl
 
 /-- The numbered conjugacy classes of the cyclic group of order three. -/
 abbrev CyclicGroupThreeClassIndex := Fin (cyclicClassData 3).numClasses
 
-/-- **The exact central and ordinary character table of the cyclic group of order three.**
-Columns are the singleton classes of `0`, `1`, and `2` in that order. Row `i` is the linear
-character sending `Multiplicative.ofAdd j` to `ζ ^ (i * j)`, so rows index the irreducible
-characters even though they reuse the class numbering. -/
+/-- *The exact central and ordinary character table of the cyclic group of order three.* Columns are
+the singleton classes of $`0`, $`1`, and $`2` in that order. Row $`i` is the linear character
+sending {forward_lean}`Multiplicative.ofAdd j` to $`\zeta^{i \cdot j}`, so rows index the
+irreducible characters even though they reuse the class numbering. -/
 def cyclicGroupThreeExactCharacterTable :
     Matrix CyclicGroupThreeClassIndex CyclicGroupThreeClassIndex (Cyclotomic 3) :=
   !![1, 1, 1;
      1, Cyclotomic.zeta 3, Cyclotomic.zeta 3 ^ 2;
      1, Cyclotomic.zeta 3 ^ 2, Cyclotomic.zeta 3]
 
-/-- **The entries of the exact `C₃` character table in closed form**: the entry in row `i` and
-column `j` is `ζ ^ (i * j)`, the value of the `i`-th linear character at `Multiplicative.ofAdd j`.
-This is the characteristic property of the displayed matrix; downstream reasoning uses it instead
-of the matrix literal. -/
+/-- *The entries of the exact $`C_3` character table in closed form*: the entry in row {lean}`i` and
+column {lean}`j` is $`\zeta^{i \cdot j}`, the value of the {lean}`i`-th linear character at
+{lean}`Multiplicative.ofAdd j`. This is the characteristic property of the displayed matrix;
+downstream reasoning uses it instead of the matrix literal. -/
 @[simp]
 theorem cyclicGroupThreeExactCharacterTable_apply (i j : CyclicGroupThreeClassIndex) :
     cyclicGroupThreeExactCharacterTable i j = Cyclotomic.zeta 3 ^ ((i : ℕ) * (j : ℕ)) := by
@@ -155,21 +160,21 @@ theorem isModularEigenrow_cyclicGroupThreeExactCharacterTable
   rw [(cyclicClassData 3).isModularEigenrow_iff]
   fin_cases i <;> decide
 
-/-- **The exact `C₃` table passes the cyclotomic character-table certificate.**  Its central and
+/-- *The exact $`C_3` table passes the cyclotomic character-table certificate.*  Its central and
 ordinary tables coincide and all three character degrees are one. -/
 theorem isCyclotomicCharacterTableSpec_cyclicGroupThree :
     (cyclicClassData 3).IsCyclotomicCharacterTableSpec 3
       cyclicGroupThreeExactCharacterTable cyclicGroupThreeExactCharacterTable (fun _ => 1) := by
   decide
 
-/-- The executable exact cyclotomic checker accepts the displayed `C₃` table. -/
+/-- The executable exact cyclotomic checker accepts the displayed $`C_3` table. -/
 theorem cyclotomicCharacterTableChecker_cyclicGroupThree :
   (cyclicClassData 3).cyclotomicCharacterTableChecker 3
       cyclicGroupThreeExactCharacterTable cyclicGroupThreeExactCharacterTable (fun _ => 1) = true :=
   (cyclicClassData 3).cyclotomicCharacterTableChecker_eq_true_iff 3 _ _ _ |>.2
     isCyclotomicCharacterTableSpec_cyclicGroupThree
 
-/-- The displayed exact rows reduced at the chosen primitive cube root modulo `7`. -/
+/-- The displayed exact rows reduced at the chosen primitive cube root modulo $`7`. -/
 def cyclicGroupThreeModularCentralRows :
     Finset (CyclicGroupThreeClassIndex → ZMod 7) :=
   (cyclicClassData 3).rowsOfMap
@@ -207,8 +212,8 @@ theorem card_cyclicGroupThreeModularCentralRows :
     cyclicGroupThreeModularCentralRows.card = 3 := by
   decide
 
-/-- **The executable modular central-character search returns precisely the three reductions of
-the exact `C₃` table.** -/
+/-- *The executable modular central-character search returns precisely the three reductions of
+the exact $`C_3` table.* -/
 theorem cyclicGroupThree_centralCharacterSearch :
     (cyclicClassData 3).centralCharacterSearch (F := ZMod 7) =
       cyclicGroupThreeModularCentralRows := by
@@ -230,8 +235,8 @@ theorem cyclicGroupThreeExactCharacterTable_natAbs_coeff_le_sqrt
   rw [natCard_cyclicGroup_three, sqrt_three]
   fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
 
-/-- **The structured cyclotomic lift recovers every exact table entry from its residues at the
-two conjugate cube roots modulo `7`.** -/
+/-- *The structured cyclotomic lift recovers every exact table entry from its residues at the
+two conjugate cube roots modulo $`7`.* -/
 theorem cyclicGroupThreeExactCharacterTable_lift_conjugateResidues
     (i j : CyclicGroupThreeClassIndex) :
     Cyclotomic.lift 3 cyclicGroupThreeDixonPrimeData.root
@@ -249,7 +254,7 @@ theorem cyclicGroupThreeExactCharacterTable_lift_conjugateResidues
   rw [exponent_cyclicGroup_three] at hLift
   exact hLift (cyclicGroupThreeExactCharacterTable_natAbs_coeff_le_sqrt i j)
 
-/-- **The assembled cyclotomic Dixon--Schneider solver succeeds on the certified `C₃` data.** -/
+/-- *The assembled cyclotomic Dixon--Schneider solver succeeds on the certified $`C_3` data.* -/
 theorem isSome_dixonCyclotomicCharacterTable_cyclicGroupThree :
     ((cyclicClassData 3).dixonCyclotomicCharacterTable? 3
       cyclicGroupThreeDixonPrimeData).isSome = true := by
@@ -262,7 +267,8 @@ theorem isSome_dixonCyclotomicCharacterTable_cyclicGroupThree :
   exact cyclicGroupThreeDixonPrimeData.isGoodDixonPrime
     |>.two_mul_natAbs_lt_of_natAbs_le_sqrt h
 
-/-- The displayed exact table, embedded in `ℂ` and reindexed by actual conjugacy classes. -/
+/-- The displayed exact table, embedded in $`\mathbb{C}` and reindexed by actual conjugacy classes.
+-/
 noncomputable def cyclicGroupThreeComplexCharacterTable :
     Matrix (Fin (Nat.card (ConjClasses (Multiplicative (ZMod 3)))))
       (ConjClasses (Multiplicative (ZMod 3))) ℂ :=
@@ -289,16 +295,16 @@ theorem cyclicGroupThreeComplexCharacterTable_apply_classOf
       Cyclotomic.complexEmbedding (cyclicGroupThreeExactCharacterTable i j) := by
   exact (cyclicClassData 3).complexTableOfCyclotomic_apply_classOf 3 _ _ _
 
-/-- The embedded exact `C₃` table satisfies the character-table specification and therefore is
+/-- The embedded exact $`C_3` table satisfies the character-table specification and therefore is
 the complex character table up to a permutation of rows. -/
 theorem isCharacterTableSpec_cyclicGroupThree :
     IsCharacterTableSpec (Multiplicative (ZMod 3))
       cyclicGroupThreeComplexCharacterTable :=
   isCyclotomicCharacterTableSpec_cyclicGroupThree.isCharacterTableSpec
 
-/-- **The Burnside--Dixon--Schneider algorithm computes a character table of `C₃` with its own
-choice of prime.** Its search tries `4` and then `7`, finds the primitive cube root `2` modulo `7`,
-and the solver succeeds there. -/
+/-- *The Burnside--Dixon--Schneider algorithm computes a character table of $`C_3` with its own
+choice of prime.* Its search tries $`4` and then $`7`, finds the primitive cube root $`2` modulo
+$`7`, and the solver succeeds there. -/
 theorem isSome_characterTableDixon_cyclicGroupThree :
     ((cyclicClassData 3).characterTableDixon? 3 (by simp) 2).isSome = true :=
   (cyclicClassData 3).isSome_characterTableDixon?_of_isSome 3 (by simp)

@@ -13,6 +13,8 @@ import TauCeti.RepresentationTheory.Character.QuotientInvariants
 import TauCeti.RepresentationTheory.CharacterTable.CoefficientAction
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Specialization
 
+set_option doc.verso true
+
 /-!
 # Divisibility of character pairings from coset orthogonality
 
@@ -20,7 +22,7 @@ For a finite normal subgroup of prime index, orthogonality of two virtual charac
 coset forces divisibility of their restricted pairing by the index. Apply the coset average to
 the product with the dual character. The average is the trace of the quotient action on
 invariants, so the coset value and the dimension at the identity are evaluations of the same
-integer polynomial at a root of unity and at `1`.
+integer polynomial at a root of unity and at $`1`.
 -/
 
 public section
@@ -32,9 +34,9 @@ namespace TauCeti
 variable {k G : Type*} [Field k] [Group G]
   {N : Subgroup G} [N.Normal] [Fintype N]
 
-/-- For a virtual character, the mean over `gN` is the evaluation of an integer polynomial
-at a primitive root of order `d` whenever `(gN)^d = 1`. The evaluation at `1` gives the mean over
-`N`. -/
+/-- For a virtual character, the mean over $`gN` is the evaluation of an integer polynomial at a
+primitive root of order {lean}`d` whenever $`(gN)^d = 1`. The evaluation at $`1` gives the mean over
+{lean}`N`. -/
 theorem exists_aeval_eq_coset_mean_and_eval_one_eq_subgroup_mean
     [Invertible (Fintype.card N : k)] {X : G → k} (hX : X ∈ virtualCharacters k G)
     {g : G} {d : ℕ} [NeZero d] {ζ : k} (hζ : IsPrimitiveRoot ζ d)
@@ -59,8 +61,9 @@ theorem exists_aeval_eq_coset_mean_and_eval_one_eq_subgroup_mean
   · simp only [map_sub, hP, hQ, Pi.sub_apply, Finset.sum_sub_distrib, mul_sub]
   · simp only [eval_sub, Int.cast_sub, hP₁, hQ₁, Pi.sub_apply, Finset.sum_sub_distrib, mul_sub]
 
-/-- If the order of the quotient image of `g` divides the prime `p`, and the mean of a virtual
-character on `gN` is an integer `m`, its mean on `N` is an integer congruent to `m` modulo `p`. -/
+/-- If the order of the quotient image of {lean}`g` divides the prime {lean}`p`, and the mean of a
+virtual character on $`gN` is an integer {lean}`m`, its mean on {lean}`N` is an integer congruent to
+{lean}`m` modulo {lean}`p`. -/
 theorem exists_int_modEq_of_coset_mean_eq_intCast [CharZero k] {X : G → k}
     (hX : X ∈ virtualCharacters k G) {g : G} {p : ℕ} (hp : p.Prime)
     (hg : QuotientGroup.mk' N g ^ p = 1) {m : ℤ}
@@ -85,8 +88,8 @@ theorem exists_int_modEq_of_coset_mean_eq_intCast [CharZero k] {X : G → k}
     exact hP.trans (hmL.trans (map_intCast (algebraMap ℤ L) m).symm)
   simpa only [eval_C] using P.eval_one_modEq_of_aeval_eq_of_pow_eq_one (C m) hp hζ.pow_eq_one h
 
-/-- If two virtual characters are orthogonal on a coset of a finite normal subgroup of prime
-index, their restrictions pair to an integer divisible by the index. Over `ℂ` the values at
+/-- If two virtual characters are orthogonal on a coset of a finite normal subgroup of prime index,
+their restrictions pair to an integer divisible by the index. Over $`\mathbb{C}` the values at
 inverses can equivalently be written as conjugate values. -/
 theorem index_dvd_pairing_of_coset_pairing_eq_zero [CharZero k] (hp : N.index.Prime)
     {X Y : G → k} (hX : X ∈ virtualCharacters k G) (hY : Y ∈ virtualCharacters k G) (g : G)

@@ -7,54 +7,77 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Serre
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Presentation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lusztig's braid automorphisms
 
-For a symmetrizable Cartan datum `D`, generic `q` and a node `i`, this file constructs Lusztig's
-braid automorphism `Tᵢ` of `QuantizedEnvelopingAlgebra D q`: the algebra automorphism with the
-generator values `braidImage`,
+For a symmetrizable Cartan datum $`D`, generic $`q` and a node $`i`, this file constructs Lusztig's
+braid automorphism $`T_i` of
+{name (full := TauCeti.QuantizedEnvelopingAlgebra)}`QuantizedEnvelopingAlgebra` $`D` $`q`: the
+algebra automorphism with the generator values
+{forward}`TauCeti.QuantizedEnvelopingAlgebra.braidImage`,
 
     Tᵢ(Eᵢ) = -FᵢKᵢ,   Tᵢ(Fᵢ) = -Kᵢ⁻¹Eᵢ,   Tᵢ(K_y) = K_(sᵢ y),
     Tᵢ(Eⱼ) = ∑_(r=0)^n (-1)^r qᵢ^(-r) Eᵢ^(n-r) Eⱼ Eᵢ^(r),
     Tᵢ(Fⱼ) = ∑_(r=0)^n (-1)^r qᵢ^r Fᵢ^(r) Fⱼ Fᵢ^(n-r)
 
-for `j ≠ i` and `n = -aᵢⱼ`, with inverse
+for $`j \ne i` and $`n = -a_{ij}`, with inverse
 
     Tᵢ⁻¹(Eᵢ) = -Kᵢ⁻¹Fᵢ,   Tᵢ⁻¹(Fᵢ) = -EᵢKᵢ,   Tᵢ⁻¹(K_y) = K_(sᵢ y),
     Tᵢ⁻¹(Eⱼ) = ∑_(r=0)^n (-1)^r qᵢ^(-r) Eᵢ^(r) Eⱼ Eᵢ^(n-r),
     Tᵢ⁻¹(Fⱼ) = ∑_(r=0)^n (-1)^r qᵢ^r Fᵢ^(n-r) Fⱼ Fᵢ^(r).
 
-It maps each weight space `U_β` onto `U_(sᵢβ)`.
+It maps each weight space $`U_{\beta}` onto $`U_{s_i\beta}`.
 
 ## Main definitions and results
 
-* `braidOperator`: the automorphism `Tᵢ`; `exists_braidOperator`.
-* `braidOperator_e_self`, `braidOperator_f_self`, `braidOperator_k`, `braidOperator_e_of_ne`,
-  `braidOperator_f_of_ne`: the values on the generators.
-* `braidOperator_symm_apply`: `Tᵢ⁻¹` is `Tᵢ` conjugated by the anti-involution `reverse`;
-  `braidOperator_symm_e_self`, `braidOperator_symm_f_self`, `braidOperator_symm_k`,
-  `braidOperator_symm_e_of_ne`, `braidOperator_symm_f_of_ne`: its values on the generators.
-* `map_braidOperator_gradedPiece`: `Tᵢ(U_β) = U_(sᵢβ)`, for the simple reflection
-  `CartanDatum.rootLatticeReflection` of the root lattice.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator)}`braidOperator`: the
+  automorphism $`T_i`;
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.exists_braidOperator)}`exists_braidOperator`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_e_self)}`braidOperator_e_self`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_f_self)}`braidOperator_f_self`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_k)}`braidOperator_k`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_e_of_ne)}`braidOperator_e_of_ne`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_f_of_ne)}`braidOperator_f_of_ne`:
+  the values on the generators.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_apply)}`braidOperator_symm_apply`:
+  $`T_i^{-1}` is $`T_i` conjugated by the anti-involution
+  {forward}`TauCeti.QuantizedEnvelopingAlgebra.reverse`;
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_e_self)}`braidOperator_symm_e_self`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_f_self)}`braidOperator_symm_f_self`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_k)}`braidOperator_symm_k`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_e_of_ne)}`braidOperator_symm_e_of_ne`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_symm_f_of_ne)}`braidOperator_symm_f_of_ne`:
+  its values on the generators.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.map_braidOperator_gradedPiece)}`map_braidOperator_gradedPiece`:
+  $`T_i(U_{\beta}) = U_{s_i\beta}`, for the simple reflection
+  {name (full := TauCeti.CartanDatum.rootLatticeReflection)}`CartanDatum.rootLatticeReflection` of
+  the root lattice.
 
 ## Implementation notes
 
-`U` is defined by Lusztig's radical, so a map out of `U` must kill the radical. The quantum Serre
-relations among the braid images hold when all quantum factorials `[n]_(qₖ)!` are nonzero
-(`serreSum_braidImage_e_eq_zero_of_quantumFactorial_ne_zero`), and `GeneratorTuple.ofSerre` turns a
-generator tuple satisfying them into one for `U`, since the Serre relations generate the radical for
-generic `qᵢ`. Nonzero quantum factorials and generic `qᵢ` are the same condition
-(`forall_quantumFactorial_ne_zero_iff`). The inverse is `σ ∘ Tᵢ ∘ σ` for the anti-involution `σ`
-fixing the `Eⱼ` and `Fⱼ` and sending `K_y` to `K_(-y)`. One checks `Tᵢ ∘ σTᵢσ = id` on generators,
-using the strings of `TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Inverse`, and
-the other composite is its conjugate by `σ`.
+$`U` is defined by Lusztig's radical, so a map out of $`U` must kill the radical. The quantum Serre
+relations among the braid images hold when all quantum factorials $`[n]_{q_k}!` are nonzero
+({name (full := TauCeti.QuantizedEnvelopingAlgebra.serreSum_braidImage_e_eq_zero_of_quantumFactorial_ne_zero)}`serreSum_braidImage_e_eq_zero_of_quantumFactorial_ne_zero`),
+and
+{name (full := TauCeti.QuantizedEnvelopingAlgebra.GeneratorTuple.ofSerre)}`GeneratorTuple.ofSerre`
+turns a generator tuple satisfying them into one for $`U`, since the Serre relations generate the
+radical for generic $`q_i`. Nonzero quantum factorials and generic $`q_i` are the same condition
+({name (full := TauCeti.forall_quantumFactorial_ne_zero_iff)}`forall_quantumFactorial_ne_zero_iff`).
+The inverse is $`\sigma \circ T_i \circ \sigma` for the anti-involution $`\sigma` fixing the $`E_j`
+and $`F_j` and sending $`K_y` to $`K_{-y}`. One checks
+$`T_i \circ \sigma T_i \sigma = \operatorname{id}` on generators, using the strings of
+{module}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Inverse`, and the other
+composite is its conjugate by $`\sigma`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   Chapter 37.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Chapter 8.
 -/
 
@@ -71,7 +94,7 @@ variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [Decidab
 
 local notation "U" => QuantizedEnvelopingAlgebra D q
 
-/-- The generator values of `Tᵢ` satisfy all defining relations of `U` for generic `q`. -/
+/-- The generator values of $`T_i` satisfy all defining relations of $`U` for generic {lean}`q`. -/
 private noncomputable def braidGeneratorTuple (i : ι) : GeneratorTuple D q U :=
   .ofSerre hgen (braidTuple D q i fun _ => quantumFactorial_ne_zero (hgen i) _)
     (fun _ _ hjl => (serreSum_congr D q (by simp) (by simp)).trans
@@ -81,7 +104,7 @@ private noncomputable def braidGeneratorTuple (i : ι) : GeneratorTuple D q U :=
       (serreSum_braidImage_f_eq_zero_of_quantumFactorial_ne_zero
         (fun k n => quantumFactorial_ne_zero (hgen k) n) i hjl))
 
-/-- Lusztig's braid operator `Tᵢ` as an algebra endomorphism of `U`. -/
+/-- Lusztig's braid operator $`T_i` as an algebra endomorphism of $`U`. -/
 private noncomputable def braidHom (i : ι) : U →ₐ[K] U := lift (braidGeneratorTuple hgen i)
 
 private theorem braidHom_generator (i : ι) (g : Generator ι Y) :
@@ -99,8 +122,8 @@ private theorem braidHom_k (i : ι) (y : Y) :
     braidHom hgen i (k D q y) = k D q (D.coreflection i y) := by
   simpa using braidHom_generator hgen i (.k y)
 
-/-- The candidate inverse `x ↦ σ(Tᵢ(σ(x)))`, conjugating `Tᵢ` by the anti-involution `σ` fixing
-the `Eⱼ`, `Fⱼ` and inverting the torus (`reverse`). -/
+/-- The candidate inverse $`x \mapsto \sigma(T_i(\sigma(x)))`, conjugating $`T_i` by the
+anti-involution $`\sigma` fixing the $`E_j`, $`F_j` and inverting the torus ({name}`reverse`). -/
 private noncomputable def braidHomInv (i : ι) : U →ₐ[K] U :=
   ((reverseOpEquiv D q).symm : Uᵐᵒᵖ →ₐ[K] U).comp
     ((AlgHom.op (braidHom hgen i)).comp (reverseOpEquiv D q : U →ₐ[K] Uᵐᵒᵖ))
@@ -110,18 +133,20 @@ private theorem braidHomInv_apply (i : ι) (x : U) :
   simp [braidHomInv, reverse_apply]
 
 omit [DecidableEq ι] in
-/-- `aᵢⱼ + n - 1 = -1` for `n = -aᵢⱼ` and `i ≠ j`: the exponent in the reversed strings. -/
+/-- $`a_{ij} + n - 1 = -1` for $`n = -a_{ij}` and $`i \ne j`: the exponent in the reversed strings.
+-/
 private theorem cartan_add_toNat_neg_cartan_sub_one {i j : ι} (hij : i ≠ j) :
     D.cartan i j + ((-D.cartan i j).toNat : ℤ) - 1 = -1 := by
   rw [D.natCast_toNat_neg_cartan hij]; ring
 
-/-- `σTᵢσ(Eⱼ)`, for `j ≠ i`, is the raising string read backwards. -/
+/-- $`\sigma T_i \sigma(E_j)`, for $`j \ne i`, is the raising string read backwards. -/
 private theorem braidHomInv_e_eq_unop {i j : ι} (hij : i ≠ j) :
     braidHomInv hgen i (e D q j) = unop (qCommString (q ^ D.symmetrizer i) (D.cartan i j)
       (op (e D q i)) (op (e D q j)) (-D.cartan i j).toNat) := by
   simp [braidHomInv_apply, reverse_apply, braidHom_e, braidImage_e_of_ne D q hij, adStringE_def]
 
-/-- `σTᵢσ(Fⱼ)`, for `j ≠ i`, is `(-qᵢ)ⁿ` times the lowering string read backwards. -/
+/-- $`\sigma T_i \sigma(F_j)`, for $`j \ne i`, is $`(-q_i)^n` times the lowering string read
+backwards. -/
 private theorem braidHomInv_f_eq_unop {i j : ι} (hij : i ≠ j) :
     braidHomInv hgen i (f D q j) = (-q ^ D.symmetrizer i) ^ (-D.cartan i j).toNat •
       unop (qCommString (q ^ D.symmetrizer i) (D.cartan i j) (op (f D q i)) (op (f D q j))
@@ -176,15 +201,15 @@ private theorem braidHomInv_comp_braidHom (i : ι) :
   simp only [AlgHom.comp_apply, braidHomInv_apply, reverse_reverse, AlgHom.id_apply] at h ⊢
   rw [h, reverse_reverse]
 
-/-- **Lusztig's braid automorphism** `Tᵢ = T''ᵢ,₁` of `U` for generic `q`: the algebra automorphism
-with `Tᵢ(Eᵢ) = -FᵢKᵢ`, `Tᵢ(Fᵢ) = -Kᵢ⁻¹Eᵢ`, `Tᵢ(K_y) = K_(sᵢy)`, and for `j ≠ i` with
-`n = -aᵢⱼ`, `Tᵢ(Eⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^(-r) Eᵢ^(n-r) Eⱼ Eᵢ^(r)` and
-`Tᵢ(Fⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^r Fᵢ^(r) Fⱼ Fᵢ^(n-r)` (`braidImage`). -/
+/-- *Lusztig's braid automorphism* $`T_i = T''_{i,1}` of $`U` for generic {lean}`q`: the algebra
+automorphism with $`T_i(E_i) = -F_iK_i`, $`T_i(F_i) = -K_i^{-1}E_i`, $`T_i(K_y) = K_{s_iy}`, and for
+$`j \ne i` with $`n = -a_{ij}`, $`T_i(E_j) = \sum_{r \le n} (-1)^r q_i^{-r} E_i^{n-r} E_j E_i^r` and
+$`T_i(F_j) = \sum_{r \le n} (-1)^r q_i^r F_i^r F_j F_i^{n-r}` ({name}`braidImage`). -/
 noncomputable def braidOperator (i : ι) : U ≃ₐ[K] U :=
   AlgEquiv.ofAlgHom (braidHom hgen i) (braidHomInv hgen i) (braidHom_comp_braidHomInv hgen i)
     (braidHomInv_comp_braidHom hgen i)
 
-/-- `braidOperator` applies the `braidHom` it was built from. -/
+/-- {name}`braidOperator` applies the {name}`braidHom` it was built from. -/
 private theorem braidOperator_apply (i : ι) (x : U) : braidOperator hgen i x = braidHom hgen i x :=
   rfl
 
@@ -206,12 +231,12 @@ theorem braidOperator_f (i j : ι) : braidOperator hgen i (f D q j) = braidImage
     braidOperator hgen i (f D q i) = -(simpleKInv D q i * e D q i) := by
   rw [braidOperator_f, braidImage_f_self]
 
-/-- `Tᵢ(K_y) = K_(sᵢy)`. -/
+/-- $`T_i(K_y) = K_{s_iy}`. -/
 @[simp] theorem braidOperator_k (i : ι) (y : Y) :
     braidOperator hgen i (k D q y) = k D q (D.coreflection i y) := by
   rw [braidOperator_apply, braidHom_k]
 
-/-- `Tᵢ(Kⱼ) = Kⱼ Kᵢ^(-aᵢⱼ)`, written additively in the torus. -/
+/-- $`T_i(K_j) = K_j K_i^{-a_{ij}}`, written additively in the torus. -/
 theorem braidOperator_simpleK (i j : ι) :
     braidOperator hgen i (simpleK D q j) =
       k D q (D.simpleTorus j - D.cartan i j • D.simpleTorus i) := by
@@ -226,12 +251,13 @@ theorem braidOperator_f_of_ne {i j : ι} (hij : i ≠ j) :
       (-q ^ D.symmetrizer i) ^ (-D.cartan i j).toNat • adStringF D q i j (-D.cartan i j).toNat := by
   rw [braidOperator_f, braidImage_f_of_ne D q hij]
 
-/-- The inverse of `braidOperator` is the `braidHomInv` it was built from. -/
+/-- The inverse of {name}`braidOperator` is the {name}`braidHomInv` it was built from. -/
 private theorem braidOperator_symm_eq (i : ι) (x : U) :
     (braidOperator hgen i).symm x = braidHomInv hgen i x :=
   rfl
 
-/-- `Tᵢ⁻¹ = σ ∘ Tᵢ ∘ σ`, where `σ = reverse D q` is the anti-involution fixing the `Eⱼ`, `Fⱼ`. -/
+/-- $`T_i^{-1} = \sigma \circ T_i \circ \sigma`, where $`\sigma = \operatorname{reverse}(D, q)` is
+the anti-involution fixing the $`E_j`, $`F_j`. -/
 theorem braidOperator_symm_apply (i : ι) (x : U) :
     (braidOperator hgen i).symm x = reverse D q (braidOperator hgen i (reverse D q x)) := by
   rw [braidOperator_symm_eq, braidHomInv_apply, braidOperator_apply]
@@ -248,7 +274,8 @@ theorem braidOperator_symm_apply (i : ι) (x : U) :
     (braidOperator hgen i).symm (k D q y) = k D q (D.coreflection i y) := by
   simp [braidOperator_symm_apply]
 
-/-- `Tᵢ⁻¹(Eⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^(-r) Eᵢ^(r) Eⱼ Eᵢ^(n-r)` for `j ≠ i`, `n = -aᵢⱼ`. -/
+/-- $`T_i^{-1}(E_j) = \sum_{r \le n} (-1)^r q_i^{-r} E_i^r E_j E_i^{n-r}` for $`j \ne i`,
+$`n = -a_{ij}`. -/
 theorem braidOperator_symm_e_of_ne {i j : ι} (hij : i ≠ j) :
     (braidOperator hgen i).symm (e D q j) = ∑ r ∈ range ((-D.cartan i j).toNat + 1),
       ((-1 : K) ^ r * (q ^ D.symmetrizer i) ^ (-(r : ℤ))) •
@@ -258,7 +285,8 @@ theorem braidOperator_symm_e_of_ne {i j : ι} (hij : i ≠ j) :
     cartan_add_toNat_neg_cartan_sub_one hij]
   simp only [mul_neg_one]
 
-/-- `Tᵢ⁻¹(Fⱼ) = ∑_(r ≤ n) (-1)^r qᵢ^r Fᵢ^(n-r) Fⱼ Fᵢ^(r)` for `j ≠ i`, `n = -aᵢⱼ`. -/
+/-- $`T_i^{-1}(F_j) = \sum_{r \le n} (-1)^r q_i^r F_i^{n-r} F_j F_i^r` for $`j \ne i`,
+$`n = -a_{ij}`. -/
 theorem braidOperator_symm_f_of_ne {i j : ι} (hij : i ≠ j) :
     (braidOperator hgen i).symm (f D q j) = ∑ r ∈ range ((-D.cartan i j).toNat + 1),
       ((-1 : K) ^ r * (q ^ D.symmetrizer i) ^ r) •
@@ -269,7 +297,7 @@ theorem braidOperator_symm_f_of_ne {i j : ι} (hij : i ≠ j) :
   rw [quantumDividedPower_inv, quantumDividedPower_inv, inv_zpow',
     cartan_add_toNat_neg_cartan_sub_one hij, mul_neg_one, neg_neg, zpow_natCast]
 
-/-- `Tᵢ` maps the weight space `U_β` into `U_(sᵢβ)`. -/
+/-- $`T_i` maps the weight space $`U_{\beta}` into $`U_{s_i\beta}`. -/
 theorem braidOperator_mem_gradedPiece (i : ι) {c : ι →₀ ℤ} {x : U}
     (hx : x ∈ gradedPiece D q c) :
     braidOperator hgen i x ∈ gradedPiece D q (D.rootLatticeReflection i c) := by
@@ -281,14 +309,14 @@ theorem braidOperator_mem_gradedPiece (i : ι) {c : ι →₀ ℤ} {x : U}
   · simpa using braidImage_f_mem_gradedPiece (D := D) (q := q) i j
   · simpa using k_mem_gradedPiece (D := D) (q := q) _
 
-/-- `Tᵢ⁻¹` maps the weight space `U_β` into `U_(sᵢβ)`. -/
+/-- $`T_i^{-1}` maps the weight space $`U_{\beta}` into $`U_{s_i\beta}`. -/
 theorem braidOperator_symm_mem_gradedPiece (i : ι) {c : ι →₀ ℤ} {x : U}
     (hx : x ∈ gradedPiece D q c) :
     (braidOperator hgen i).symm x ∈ gradedPiece D q (D.rootLatticeReflection i c) := by
   rw [braidOperator_symm_apply]
   exact reverse_mem_gradedPiece (braidOperator_mem_gradedPiece hgen i (reverse_mem_gradedPiece hx))
 
-/-- `Tᵢ(U_β) = U_(sᵢβ)`. -/
+/-- $`T_i(U_{\beta}) = U_{s_i\beta}`. -/
 theorem map_braidOperator_gradedPiece (i : ι) (c : ι →₀ ℤ) :
     (gradedPiece D q c).map (braidOperator hgen i : U →ₗ[K] U) =
       gradedPiece D q (D.rootLatticeReflection i c) := by
@@ -298,9 +326,9 @@ theorem map_braidOperator_gradedPiece (i : ι) (c : ι →₀ ℤ) :
   rw [D.rootLatticeReflection_rootLatticeReflection] at h
   exact ⟨_, h, (braidOperator hgen i).apply_symm_apply x⟩
 
-/-- **Braid automorphisms** (Lusztig, Chapter 37): when all quantum factorials `[n]_(qᵢ)!` are
-nonzero (equivalently, every `qᵢ` is generic), for every `i` there is a `K`-algebra automorphism
-`Tᵢ` of `U` with the generator values of `braidImage`. -/
+/-- *Braid automorphisms* (Lusztig, Chapter 37): when all quantum factorials $`[n]_{q_i}!` are
+nonzero (equivalently, every $`q_i` is generic), for every {lean}`i` there is a {lean}`K`-algebra
+automorphism $`T_i` of $`U` with the generator values of {name}`braidImage`. -/
 theorem exists_braidOperator (hfac : ∀ i n, quantumFactorial (q ^ D.symmetrizer i) n ≠ 0)
     (i : ι) : ∃ T : U ≃ₐ[K] U, ∀ g, T (generator D q g) = braidImage D q i g :=
   ⟨braidOperator (fun i => forall_quantumFactorial_ne_zero_iff.mp (hfac i)) i,

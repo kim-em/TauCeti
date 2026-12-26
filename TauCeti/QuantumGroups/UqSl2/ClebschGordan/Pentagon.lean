@@ -6,27 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.SixJ
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Biedenharn–Elliott pentagon identity for `U_q(sl₂)`
+# The Biedenharn–Elliott pentagon identity for $`U_q(sl_2)`
 
-On a fourfold tensor product `((L_a^ε ⊗ L_b^δ) ⊗ L_c^ζ) ⊗ L_d^θ` of signed ladder modules at a
-generic parameter `q`, Mac Lane's pentagon coherence identity (`BialgebraModule.assoc_pentagon`)
-equates the two-step and three-step composites of coproduct tensor associators landing in
-`L_a^ε ⊗ (L_b^δ ⊗ (L_c^ζ ⊗ L_d^θ))`.
+On a fourfold tensor product
+$`((L_a^{\varepsilon} \otimes L_b^{\delta}) \otimes L_c^{\zeta}) \otimes L_d^{\theta}` of signed
+ladder modules at a generic parameter $`q`, Mac Lane's pentagon coherence identity
+({name (full := TauCeti.BialgebraModule.assoc_pentagon)}`BialgebraModule.assoc_pentagon`) equates
+the two-step and three-step composites of coproduct tensor associators landing in
+$`L_a^{\varepsilon} \otimes (L_b^{\delta} \otimes (L_c^{\zeta} \otimes L_d^{\theta}))`.
 
-Composing with the normalized fourfold inclusions (`clebschGordanQuadLeftInclusion`) and projections
-(`clebschGordanQuadRightProjection`) defines `quadRecouplingHom`. Evaluating it on `v_l` along both
-sides of `assoc_pentagon` yields the index-form identity (`recouplingCoeff_pentagon`) and the
-unconditional six-weight **Biedenharn–Elliott pentagon identity** (`sixJ_pentagon`) for the `α₀ = 1`
-change-of-decomposition (`F`-matrix) entries `sixJ` of `clebschGordanInclusion` (rather than the
+Composing with the normalized fourfold inclusions
+({forward (full := TauCeti.UqSl2.clebschGordanQuadLeftInclusion)}`clebschGordanQuadLeftInclusion`)
+and projections
+({forward (full := TauCeti.UqSl2.clebschGordanQuadRightProjection)}`clebschGordanQuadRightProjection`)
+defines {forward (full := TauCeti.UqSl2.quadRecouplingHom)}`quadRecouplingHom`. Evaluating it on
+$`v_l` along both sides of {name (full := TauCeti.BialgebraModule.assoc_pentagon)}`assoc_pentagon`
+yields the index-form identity
+({forward (full := TauCeti.UqSl2.recouplingCoeff_pentagon)}`recouplingCoeff_pentagon`) and the
+unconditional six-weight *Biedenharn–Elliott pentagon identity*
+({forward (full := TauCeti.UqSl2.sixJ_pentagon)}`sixJ_pentagon`) for the $`\alpha_0 = 1`
+change-of-decomposition ($`F`-matrix) entries {forward_lean (ns := TauCeti.UqSl2)}`sixJ` of
+{name (full := TauCeti.UqSl2.clebschGordanInclusion)}`clebschGordanInclusion` (rather than the
 rescaled, tetrahedrally symmetric Racah/Kirillov–Reshetikhin 6j symbol).
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XII.
-* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra `U_q(sl(2))`,
-  `q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XII.
+* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra $`U_q(sl(2))`,
+  $`q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
   (for the quantum recoupling pentagon relation, up to basis rescaling).
 -/
 
@@ -40,8 +52,8 @@ section QuadMaps
 
 variable {q : ℂ} [Fact (q ≠ 0)] {a b c d : ℕ} {ε δ ζ θ : ℤˣ}
 
-/-- Normalized inclusion of the `(i₁, i₂, i₃)` fully left-associated channel into
-`((L_a^ε ⊗ L_b^δ) ⊗ L_c^ζ) ⊗ L_d^θ`. -/
+/-- Normalized inclusion of the $`(i_1, i_2, i_3)` fully left-associated channel into
+$`((L_a^{\varepsilon} \otimes L_b^{\delta}) \otimes L_c^{\zeta}) \otimes L_d^{\theta}`. -/
 def clebschGordanQuadLeftInclusion (hq : IsGenericQuantumParameter q) (i₁ : Fin (min a b + 1))
     (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) :
@@ -53,7 +65,7 @@ def clebschGordanQuadLeftInclusion (hq : IsGenericQuantumParameter q) (i₁ : Fi
   (tensorMap ℂ (UqSl2 q) (clebschGordanLeftInclusion hq i₁ i₂) LinearMap.id).comp
     (clebschGordanInclusion hq i₃)
 
-/-- Definitional composite formula for `clebschGordanQuadLeftInclusion`. -/
+/-- Definitional composite formula for {name}`clebschGordanQuadLeftInclusion`. -/
 theorem clebschGordanQuadLeftInclusion_def (hq : IsGenericQuantumParameter q)
     (i₁ : Fin (min a b + 1)) (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) :
@@ -61,8 +73,9 @@ theorem clebschGordanQuadLeftInclusion_def (hq : IsGenericQuantumParameter q)
       (tensorMap ℂ (UqSl2 q) (clebschGordanLeftInclusion hq i₁ i₂) LinearMap.id).comp
         (clebschGordanInclusion hq i₃) := (rfl)
 
-/-- Normalized projection of `L_a^ε ⊗ (L_b^δ ⊗ (L_c^ζ ⊗ L_d^θ))` onto its `(r₁, r₂, r₃)` fully
-right-associated channel. -/
+/-- Normalized projection of
+$`L_a^{\varepsilon} \otimes (L_b^{\delta} \otimes (L_c^{\zeta} \otimes L_d^{\theta}))` onto its
+$`(r_1, r_2, r_3)` fully right-associated channel. -/
 def clebschGordanQuadRightProjection (hq : IsGenericQuantumParameter q) (r₁ : Fin (min c d + 1))
     (r₂ : Fin (min b (c + d - 2 * (r₁ : ℕ)) + 1))
     (r₃ : Fin (min a (b + (c + d - 2 * (r₁ : ℕ)) - 2 * (r₂ : ℕ)) + 1)) :
@@ -73,7 +86,7 @@ def clebschGordanQuadRightProjection (hq : IsGenericQuantumParameter q) (r₁ : 
   (clebschGordanRightProjection hq r₂ r₃).comp (tensorMap ℂ (UqSl2 q) LinearMap.id
     (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanProjection hq r₁)))
 
-/-- Definitional composite formula for `clebschGordanQuadRightProjection`. -/
+/-- Definitional composite formula for {name}`clebschGordanQuadRightProjection`. -/
 theorem clebschGordanQuadRightProjection_def (hq : IsGenericQuantumParameter q)
     (r₁ : Fin (min c d + 1)) (r₂ : Fin (min b (c + d - 2 * (r₁ : ℕ)) + 1))
     (r₃ : Fin (min a (b + (c + d - 2 * (r₁ : ℕ)) - 2 * (r₂ : ℕ)) + 1)) :
@@ -81,8 +94,9 @@ theorem clebschGordanQuadRightProjection_def (hq : IsGenericQuantumParameter q)
       (clebschGordanRightProjection hq r₂ r₃).comp (tensorMap ℂ (UqSl2 q) LinearMap.id
         (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanProjection hq r₁))) := (rfl)
 
-/-- Fourfold recoupling intertwiner from left channel `(i₁, i₂, i₃)` to right channel
-`(r₁, r₂, r₃)` across `(assoc (A ⊗ B) C D).trans (assoc A B (C ⊗ D))`. -/
+/-- Fourfold recoupling intertwiner from left channel $`(i_1, i_2, i_3)` to right channel
+$`(r_1, r_2, r_3)` across the composite of $`\operatorname{assoc}(A \otimes B, C, D)` followed by
+$`\operatorname{assoc}(A, B, C \otimes D)`. -/
 def quadRecouplingHom (hq : IsGenericQuantumParameter q) (i₁ : Fin (min a b + 1))
     (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) (r₁ : Fin (min c d + 1))
@@ -99,7 +113,7 @@ def quadRecouplingHom (hq : IsGenericQuantumParameter q) (i₁ : Fin (min a b + 
         (Tensor ℂ (UqSl2 q) (LadderModule q c ζ) (LadderModule q d θ)))).toLinearMap.comp
       (clebschGordanQuadLeftInclusion hq i₁ i₂ i₃))
 
-/-- Definitional composite formula for `quadRecouplingHom`. -/
+/-- Definitional composite formula for {name}`quadRecouplingHom`. -/
 theorem quadRecouplingHom_def (hq : IsGenericQuantumParameter q) (i₁ : Fin (min a b + 1))
     (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) (r₁ : Fin (min c d + 1))
@@ -113,7 +127,8 @@ theorem quadRecouplingHom_def (hq : IsGenericQuantumParameter q) (i₁ : Fin (mi
             (Tensor ℂ (UqSl2 q) (LadderModule q c ζ) (LadderModule q d θ)))).toLinearMap.comp
           (clebschGordanQuadLeftInclusion hq i₁ i₂ i₃)) := (rfl)
 
-/-- `clebschGordanQuadLeftInclusion` factors through `clebschGordanLeftInclusion` on `(i₂, i₃)`. -/
+/-- {name}`clebschGordanQuadLeftInclusion` factors through {name}`clebschGordanLeftInclusion` on
+$`(i_2, i_3)`. -/
 theorem clebschGordanQuadLeftInclusion_apply (hq : IsGenericQuantumParameter q)
     (i₁ : Fin (min a b + 1)) (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1))
@@ -125,7 +140,8 @@ theorem clebschGordanQuadLeftInclusion_apply (hq : IsGenericQuantumParameter q)
   simp only [clebschGordanQuadLeftInclusion_def, clebschGordanLeftInclusion_def,
     ← LinearMap.comp_apply, ← LinearMap.comp_assoc, ← tensorMap_comp, LinearMap.id_comp]
 
-/-- `clebschGordanQuadRightProjection` factors through `clebschGordanRightProjection`. -/
+/-- {name}`clebschGordanQuadRightProjection` factors through {name}`clebschGordanRightProjection`.
+-/
 theorem clebschGordanQuadRightProjection_apply (hq : IsGenericQuantumParameter q)
     (r₁ : Fin (min c d + 1)) (r₂ : Fin (min b (c + d - 2 * (r₁ : ℕ)) + 1))
     (r₃ : Fin (min a (b + (c + d - 2 * (r₁ : ℕ)) - 2 * (r₂ : ℕ)) + 1))
@@ -137,8 +153,10 @@ theorem clebschGordanQuadRightProjection_apply (hq : IsGenericQuantumParameter q
   simp only [clebschGordanQuadRightProjection_def, clebschGordanRightProjection_def,
     ← LinearMap.comp_apply, LinearMap.comp_assoc, ← tensorMap_comp, LinearMap.id_comp]
 
-/-- Projecting the reassociated `(L_a^ε ⊗ L_b^δ) ⊗ (L_c^ζ ⊗ L_d^θ)` channel `(i₁, p₁, p₂)` onto
-right channel `(r₁, r₂, r₃)` extracts `recouplingCoeff` when `p₁ = r₁` and `0` otherwise. -/
+/-- Projecting the reassociated
+$`(L_a^{\varepsilon} \otimes L_b^{\delta}) \otimes (L_c^{\zeta} \otimes L_d^{\theta})` channel
+$`(i_1, p_1, p_2)` onto right channel $`(r_1, r_2, r_3)` extracts {name}`recouplingCoeff` when
+$`p_1 = r_1` and $`0` otherwise. -/
 private theorem clebschGordanQuadRightProjection_assoc_vec (hq : IsGenericQuantumParameter q)
     (i₁ : Fin (min a b + 1)) (p₁ : Fin (min c d + 1))
     (p₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) (c + d - 2 * (p₁ : ℕ)) + 1))
@@ -170,8 +188,10 @@ private theorem clebschGordanQuadRightProjection_assoc_vec (hq : IsGenericQuantu
       recouplingHom_vec (ε := ε) (δ := δ) (ζ := ζ * θ) hq i₁ p₂ r₂ r₃ l
   · simp [clebschGordanProjection_comp_inclusion_of_ne hq (Ne.symm hp₁)]
 
-/-- Evaluation of `quadRecouplingHom` on every ladder vector `v_l` along the two-step associator
-path `((A ⊗ B) ⊗ C) ⊗ D → (A ⊗ B) ⊗ (C ⊗ D) → A ⊗ (B ⊗ (C ⊗ D))`. -/
+/-- Evaluation of {name}`quadRecouplingHom` on every ladder vector $`v_l` along the two-step
+associator path
+$`((A \otimes B) \otimes C) \otimes D \to (A \otimes B) \otimes (C \otimes D) \to A \otimes (B \otimes (C \otimes D))`.
+-/
 theorem quadRecouplingHom_vec_eq_sum_recouplingCoeff_mul_smul (hq : IsGenericQuantumParameter q)
     (i₁ : Fin (min a b + 1)) (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) (r₁ : Fin (min c d + 1))
@@ -194,8 +214,9 @@ theorem quadRecouplingHom_vec_eq_sum_recouplingCoeff_mul_smul (hq : IsGenericQua
   simp only [↓reduceDIte, smul_smul, ← Finset.sum_smul]
   exact congrArg (· • vec q _ _ l) (Finset.sum_congr rfl fun _ _ => mul_comm _ _)
 
-/-- Projecting the third-step associator image `id ⊗ assoc` on channel `(q₁, p₁, p₂)` onto right
-channel `(r₁, r₂, r₃)` extracts `recouplingCoeff` when `(p₂ : ℕ) = (r₃ : ℕ)` and `0` otherwise. -/
+/-- Projecting the third-step associator image $`\operatorname{id} \otimes \operatorname{assoc}` on
+channel $`(q_1, p_1, p_2)` onto right channel $`(r_1, r_2, r_3)` extracts {name}`recouplingCoeff`
+when $`(p_2 : \mathbb{N}) = (r_3 : \mathbb{N})` and $`0` otherwise. -/
 private theorem clebschGordanQuadRightProjection_tensorMap_id_assoc_vec
     (hq : IsGenericQuantumParameter q) (q₁ : Fin (min b c + 1))
     (p₁ : Fin (min (b + c - 2 * (q₁ : ℕ)) d + 1))
@@ -224,9 +245,10 @@ private theorem clebschGordanQuadRightProjection_tensorMap_id_assoc_vec
     hstep, clebschGordanProjection_tensorMap_inclusion_vec hq LinearMap.id
       (recouplingHom hq q₁ p₁ r₁ r₂) p₂ r₃ l, schurScalar_id, one_mul, ← recouplingCoeff_def]
 
-/-- Evaluation of `quadRecouplingHom` on every ladder vector `v_l` along the three-step associator
-path `((A ⊗ B) ⊗ C) ⊗ D → (A ⊗ (B ⊗ C)) ⊗ D → A ⊗ ((B ⊗ C) ⊗ D) → A ⊗ (B ⊗ (C ⊗ D))` via
-`BialgebraModule.assoc_pentagon_apply`. -/
+/-- Evaluation of {name}`quadRecouplingHom` on every ladder vector $`v_l` along the three-step
+associator path
+$`((A \otimes B) \otimes C) \otimes D \to (A \otimes (B \otimes C)) \otimes D \to A \otimes ((B \otimes C) \otimes D) \to A \otimes (B \otimes (C \otimes D))`
+via {name}`BialgebraModule.assoc_pentagon_apply`. -/
 theorem quadRecouplingHom_vec_eq_sum_sum_recouplingCoeff_mul_smul (hq : IsGenericQuantumParameter q)
     (i₁ : Fin (min a b + 1)) (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1))
@@ -298,8 +320,8 @@ section PentagonIdentities
 
 variable {q : ℂ}
 
-/-- **Index-form pentagon identity** for `recouplingCoeff` across all fourfold left-associated
-channels `(i₁, i₂, i₃)` and right-associated channels `(r₁, r₂, r₃)`. -/
+/-- *Index-form pentagon identity* for {name}`recouplingCoeff` across all fourfold left-associated
+channels $`(i_1, i_2, i_3)` and right-associated channels $`(r_1, r_2, r_3)`. -/
 theorem recouplingCoeff_pentagon (hq : IsGenericQuantumParameter q) (ε δ ζ θ : ℤˣ) {a b c d : ℕ}
     (i₁ : Fin (min a b + 1)) (i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1))
     (i₃ : Fin (min (a + b - 2 * (i₁ : ℕ) + c - 2 * (i₂ : ℕ)) d + 1)) (r₁ : Fin (min c d + 1))
@@ -324,9 +346,11 @@ theorem recouplingCoeff_pentagon (hq : IsGenericQuantumParameter q) (ε δ ζ θ
       hq i₁ i₂ i₃ r₁ r₂ r₃ 0).symm.trans (quadRecouplingHom_vec_eq_sum_sum_recouplingCoeff_mul_smul
         hq i₁ i₂ i₃ r₁ r₂ r₃ 0))
 
-/-- When the left and right fourfold channels share total highest weight `e`, the two-step sum in
-`recouplingCoeff_pentagon` collapses to the product of the two `α₀ = 1` change-of-decomposition
-entries `sixJ` along `((A ⊗ B) ⊗ C) ⊗ D → (A ⊗ B) ⊗ (C ⊗ D) → A ⊗ (B ⊗ (C ⊗ D))`. -/
+/-- When the left and right fourfold channels share total highest weight {name}`e`, the two-step sum
+in {name}`recouplingCoeff_pentagon` collapses to the product of the two $`\alpha_0 = 1`
+change-of-decomposition entries {name}`sixJ` along
+$`((A \otimes B) \otimes C) \otimes D \to (A \otimes B) \otimes (C \otimes D) \to A \otimes (B \otimes (C \otimes D))`.
+-/
 private theorem sum_recouplingCoeff_mul_eq_sixJ_mul (hq : IsGenericQuantumParameter q)
     (ε δ ζ θ : ℤˣ) {a b c d u w e y x : ℕ} {i₁ : Fin (min a b + 1)}
     {i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1)}
@@ -354,9 +378,10 @@ private theorem sum_recouplingCoeff_mul_eq_sixJ_mul (hq : IsGenericQuantumParame
     exact Finset.sum_eq_zero fun p₂ _ => by
       rw [recouplingCoeff_eq_zero_of_not_channel_right hq (ε * δ) ζ θ rfl huy, mul_zero]
 
-/-- For each inner channel `q₁` of `L_b^δ ⊗ L_c^ζ` and matching total highest weights `e`, the
-inner three-step sums in `recouplingCoeff_pentagon` collapse to the product of the three `α₀ = 1`
-change-of-decomposition entries `sixJ` along the three-step associator path. -/
+/-- For each inner channel {lean}`q₁` of $`L_b^{\delta} \otimes L_c^{\zeta}` and matching total
+highest weights {name}`e`, the inner three-step sums in {name}`recouplingCoeff_pentagon` collapse to
+the product of the three $`\alpha_0 = 1` change-of-decomposition entries {name}`sixJ` along the
+three-step associator path. -/
 private theorem sum_sum_recouplingCoeff_eq_sixJ_mul (hq : IsGenericQuantumParameter q)
     (ε δ ζ θ : ℤˣ) {a b c d u w e y x : ℕ} {i₁ : Fin (min a b + 1)}
     {i₂ : Fin (min (a + b - 2 * (i₁ : ℕ)) c + 1)}
@@ -416,9 +441,10 @@ private theorem sum_sum_recouplingCoeff_eq_sixJ_mul (hq : IsGenericQuantumParame
     exact Finset.sum_eq_zero fun q₂ _ => dite_eq_right fun heq =>
       haz (SU2.isTriad_def.mpr ⟨q₂, heq.symm⟩)
 
-/-- **The Biedenharn–Elliott pentagon identity** for the `α₀ = 1` change-of-decomposition
-(`F`-matrix) entries `sixJ` of `clebschGordanInclusion` across all signed ladder modules
-`L_a^ε ⊗ L_b^δ ⊗ L_c^ζ ⊗ L_d^θ` at generic `q`. -/
+/-- *The Biedenharn–Elliott pentagon identity* for the $`\alpha_0 = 1` change-of-decomposition
+($`F`-matrix) entries {name}`sixJ` of {name}`clebschGordanInclusion` across all signed ladder
+modules $`L_a^{\varepsilon} \otimes L_b^{\delta} \otimes L_c^{\zeta} \otimes L_d^{\theta}` at
+generic {lean}`q`. -/
 theorem sixJ_pentagon (hq : IsGenericQuantumParameter q) (ε δ ζ θ : ℤˣ) (a b c d e u w x y : ℕ) :
     sixJ hq ε δ (ζ * θ) a b y e u x * sixJ hq (ε * δ) ζ θ u c d e w y =
       ∑ z ∈ Finset.range (b + c + 1), sixJ hq δ ζ θ b c d x z y *

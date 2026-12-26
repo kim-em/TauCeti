@@ -7,31 +7,36 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Sign
 import TauCeti.Algebra.Group.Subgroup.ZPowers
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The canonical extension at one acting element
 
-Let a group `S` act on a finite group `Γ`. For an invariant irreducible character `χ` and its
-canonical extension `ψ` to `Γ ⋊ S`, we generalize Glauberman's Corollary 4 to arbitrary acting
-groups when a canonical extension is given: for each `a : S` of finite order coprime to `|Γ|`,
-the function `t ↦ ψ (inr a * inl t)` on `C_Γ(a)` is a signed irreducible character.
-The acting group need not be finite, cyclic or solvable. Here `C_Γ(a)` is
-`FixedPoints.subgroup (Subgroup.zpowers a) Γ`, whose membership means `a • t = t`.
+Let a group $`S` act on a finite group $`\Gamma`. For an invariant irreducible character $`\chi` and
+its canonical extension $`\psi` to $`\Gamma \rtimes S`, we generalize Glauberman's Corollary 4 to
+arbitrary acting groups when a canonical extension is given: for each $`a : S` of finite order
+coprime to $`|\Gamma|`, the function
+$`t \mapsto \psi(\operatorname{inr}(a) \cdot \operatorname{inl}(t))` on $`C_{\Gamma}(a)` is a signed
+irreducible character. The acting group need not be finite, cyclic or solvable. Here
+$`C_{\Gamma}(a)` is {name}`FixedPoints.subgroup` of {name}`Subgroup.zpowers` $`a` acting on
+$`\Gamma`, whose membership means $`a \cdot t = t`.
 
 This elementwise form of the cyclic sign theorem allows comparison of values on different
 cosets even when their acting elements generate different subgroups. In particular, the
-canonical extension does not vanish at acting elements of finite order coprime to `|Γ|`.
+canonical extension does not vanish at acting elements of finite order coprime to $`|\Gamma|`.
 
 ## Main results
 
-* `TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers`: the sign
+* {forward}`TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers`: the sign
   relation on the fixed subgroup of one element.
-* `TauCeti.IsCanonicalExtension.apply_inr_ne_zero`: nonvanishing at acting elements of finite
-  order coprime to `|Γ|`.
+* {forward}`TauCeti.IsCanonicalExtension.apply_inr_ne_zero`: nonvanishing at acting elements of
+  finite order coprime to $`|\Gamma|`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Corollary 4, p. 1473.
 -/
 
@@ -45,11 +50,11 @@ variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Gro
   [MulDistribMulAction S Γ] [Finite Γ] {χ : Γ → k}
   {ψ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
 
-/-- **Glauberman's sign at one acting element**, generalizing Glauberman 1968, Corollary 4
-to arbitrary acting groups when a canonical extension is given.
-For any `a : S`, the canonical extension on `a C_Γ(a)` is a signed irreducible character of
-`C_Γ(a)`, assuming only that `a` has finite order coprime to `|Γ|`. No finiteness,
-cyclicity or solvability of `S` is required. -/
+/-- *Glauberman's sign at one acting element*, generalizing Glauberman 1968, Corollary 4 to
+arbitrary acting groups when a canonical extension is given. For any $`a : S`, the canonical
+extension on $`a C_{\Gamma}(a)` is a signed irreducible character of $`C_{\Gamma}(a)`, assuming only
+that {lean}`a` has finite order coprime to $`|\Gamma|`. No finiteness, cyclicity or solvability of
+{lean}`S` is required. -/
 theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers
     (a : S) [Finite (zpowers a)] (hcop : (Nat.card Γ).Coprime (Nat.card (zpowers a)))
     (hχ : χ ∈ irreducibleCharacters k Γ)
@@ -81,7 +86,7 @@ theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers
     SemidirectProduct.map_inr, MonoidHom.id_apply, Subgroup.coe_subtype] using h t
 
 /-- The canonical extension of an invariant irreducible character does not vanish at an
-acting element of finite order coprime to `|Γ|`. -/
+acting element of finite order coprime to $`|\Gamma|`. -/
 theorem IsCanonicalExtension.apply_inr_ne_zero
     (a : S) [Finite (zpowers a)] (hcop : (Nat.card Γ).Coprime (Nat.card (zpowers a)))
     (hχ : χ ∈ irreducibleCharacters k Γ)

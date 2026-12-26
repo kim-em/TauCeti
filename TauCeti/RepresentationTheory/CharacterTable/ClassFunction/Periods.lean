@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic
 public import TauCeti.Topology.Algebra.Group.LocallyConstant
 
+set_option doc.verso true
+
 /-!
 # Periods of class functions
 
@@ -49,8 +51,8 @@ theorem mem_range_comap_iff (f : ClassFunction k G) {π : G →* H} (hπ : Funct
     · rw [← map_inv, ← map_mul, ← map_mul, heval, heval, apply_conj]
     · exact Subtype.ext (funext fun x ↦ (comap_apply ..).trans (heval x))
 
-/-- If a class function and its left translate by `c` have constant sum, the image of `c`
-is central in the quotient by its periods. -/
+/-- If a class function and its left translate by {lean}`c` have constant sum, the image of
+{lean}`c` is central in the quotient by its periods. -/
 theorem mk_mem_center_quotient_rightTranslationStabilizer [IsLeftCancelAdd k]
     (f : ClassFunction k G) {c : G} (h : ∀ x, f.val x + f.val (c * x) = f.val 1 + f.val c) :
     (c : G ⧸ rightTranslationStabilizer f.val) ∈ Subgroup.center _ := by

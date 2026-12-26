@@ -13,34 +13,38 @@ import Mathlib.RingTheory.AlgebraTower
 import Mathlib.Tactic
 import TauCeti.QuantumGroups.UqSl2.Commutator
 import TauCeti.QuantumGroups.UqSl2.Rescale
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A PBW basis of `U_q(sl₂)`
+# A PBW basis of $`U_q(sl_2)`
 
-For a nonzero parameter `q`, the monomials
+For a nonzero parameter $`q`, the monomials
 
-`F ^ a * K ^ b * E ^ c`, with `a c : ℕ` and `b : ℤ`,
+$`F^a \cdot K^b \cdot E^c`, with $`a c : \mathbb{N}` and $`b : \mathbb{Z}`,
 
-form a complex basis of `UqSl2 q`.  The construction transports the nested left-monomial bases
-of the iterated Ore presentation.  Those bases initially put the Laurent monomial first, in the
-order `K ^ b * F ^ a * E ^ c`; commuting `F ^ a` past `K ^ b` gives the displayed normalization.
-Thus the coordinates supplied by `pbwBasis.repr` are the unique PBW coefficients of an element.
+form a complex basis of {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`. The construction transports
+the nested left-monomial bases of the iterated Ore presentation. Those bases initially put the
+Laurent monomial first, in the order $`K^b \cdot F^a \cdot E^c`; commuting $`F^a` past $`K^b` gives
+the displayed normalization. Thus the coordinates supplied by {name}`Module.Basis.repr` of
+{forward}`TauCeti.UqSl2.pbwBasis` are the unique PBW coefficients of an element.
 
 The second half of the file reads off how the generators act on PBW coordinates, which is the
 input to leading-coefficient arguments such as the computation of the center.
 
-* `TauCeti.UqSl2.pbwBasis_repr_eq_zero_of_commute_k`: at a generic parameter, an element
-  commuting with `K` has no PBW monomial `F ^ a * K ^ b * E ^ c` with `a ≠ c`.
-* `TauCeti.UqSl2.e_mul_pbwBasis_sub_mem`: left multiplication by `E` raises the `E`-exponent of a
-  PBW monomial by one, with leading coefficient `q ^ (-2b)`, up to monomials with the same
-  `E`-exponent.
-* `TauCeti.UqSl2.pbwBasis_repr_of_raise`: for a linear map with this raising behaviour, the
-  coordinates of the image with the new largest `E`-exponent are read off from the old ones.
-* `TauCeti.UqSl2.pbwBasis_repr_eq_zero_of_commute_e`: at a generic parameter, an element
-  commuting with `E` has no monomial `F ^ a * K ^ b * E ^ n` with `b ≠ 0` and `n` its largest
-  `E`-exponent.
+* {forward}`TauCeti.UqSl2.pbwBasis_repr_eq_zero_of_commute_k`: at a generic parameter, an element
+  commuting with $`K` has no PBW monomial $`F^a \cdot K^b \cdot E^c` with $`a \ne c`.
+* {forward}`TauCeti.UqSl2.e_mul_pbwBasis_sub_mem`: left multiplication by $`E` raises the
+  $`E`-exponent of a PBW monomial by one, with leading coefficient $`q^{-2b}`, up to monomials with
+  the same $`E`-exponent.
+* {forward}`TauCeti.UqSl2.pbwBasis_repr_of_raise`: for a linear map with this raising behaviour, the
+  coordinates of the image with the new largest $`E`-exponent are read off from the old ones.
+* {forward}`TauCeti.UqSl2.pbwBasis_repr_eq_zero_of_commute_e`: at a generic parameter, an element
+  commuting with $`E` has no monomial $`F^a \cdot K^b \cdot E^n` with $`b \ne 0` and $`n` its
+  largest $`E`-exponent.
 
-The basis and its normalization follow C. Kassel, *Quantum Groups*, Graduate Texts in
+The basis and its normalization follow C. Kassel, _Quantum Groups_, Graduate Texts in
 Mathematics 155, Section VI.1.
 -/
 
@@ -61,7 +65,7 @@ private theorem pbwScale_coe (a : ℕ) (b : ℤ) :
       (zpow_mul q 2 (b * (a : ℤ))).symm
     _ = q ^ (2 * b * a) := by ring_nf
 
-/-- The reindexing from the nested Ore-extension exponents to PBW exponents `(a, b, c)`. -/
+/-- The reindexing from the nested Ore-extension exponents to PBW exponents $`(a, b, c)`. -/
 private def pbwIndexEquiv : ((ℤ × ℕ) × ℕ) ≃ ℕ × ℤ × ℕ where
   toFun := fun ⟨⟨b, a⟩, c⟩ => (a, b, c)
   invFun := fun ⟨a, b, c⟩ => ((b, a), c)
@@ -74,7 +78,7 @@ private theorem pbwIndexEquiv_symm_apply (a : ℕ) (b : ℤ) (c : ℕ) :
   rfl
 
 /-- The basis obtained directly from the left-coefficient monomial bases of the two nested Ore
-extensions, ordered as `K ^ b * F ^ a * E ^ c`. -/
+extensions, ordered as $`K^b \cdot F^a \cdot E^c`. -/
 private def cartanFirstPBWBasis : Module.Basis (ℕ × ℤ × ℕ) ℂ (UqSl2 q) :=
   ((((AddMonoidAlgebra.basis ℤ ℂ).smulTower
       (OreExtension.monomialBasis (σ := sigmaF q) (δ := 0))).smulTower
@@ -100,8 +104,8 @@ private theorem cartanFirstPBWBasis_apply (a : ℕ) (b : ℤ) (c : ℕ) :
   rw [hT, laurentEval_T, hCX, map_pow, oreTowerEquiv_symm_C_X, map_pow,
     oreTowerEquiv_symm_X]
 
-/-- The Poincaré--Birkhoff--Witt basis of `UqSl2 q`, indexed by the exponents `(a, b, c)`
-of the ordered monomial `F ^ a * K ^ b * E ^ c`. -/
+/-- The Poincaré--Birkhoff--Witt basis of {lean}`UqSl2 q`, indexed by the exponents $`(a, b, c)`
+of the ordered monomial $`F^a \cdot K^b \cdot E^c`. -/
 def pbwBasis : Module.Basis (ℕ × ℤ × ℕ) ℂ (UqSl2 q) :=
   (cartanFirstPBWBasis q).unitsSMul fun ⟨a, b, _⟩ => (Units.mk0 q Fact.out ^ 2) ^ (b * a)
 
@@ -115,10 +119,10 @@ theorem pbwBasis_apply (a : ℕ) (b : ℤ) (c : ℕ) :
 
 variable {q}
 
-/-! ### Commuting with `K` -/
+/-! ## Commuting with $`K` -/
 
-/-- **Weight-zero reduction.** At a generic parameter, an element commuting with `K` has no PBW
-monomial `F ^ a * K ^ b * E ^ c` with `a ≠ c`. -/
+/-- *Weight-zero reduction.* At a generic parameter, an element commuting with $`K` has no PBW
+monomial $`F^a \cdot K^b \cdot E^c` with $`a \ne c`. -/
 theorem pbwBasis_repr_eq_zero_of_commute_k (hq : IsGenericQuantumParameter q) {z : UqSl2 q}
     (hz : Commute (k q) z) {a : ℕ} {b : ℤ} {c : ℕ} (hac : a ≠ c) :
     (pbwBasis q).repr z (a, b, c) = 0 := by
@@ -150,10 +154,10 @@ theorem pbwBasis_repr_eq_zero_of_commute_k (hq : IsGenericQuantumParameter q) {z
   have := hq.pow_injective hs
   omega
 
-/-! ### Raising the `E`-exponent -/
+/-! ### Raising the $`E`-exponent -/
 
-/-- Left multiplication by `E` raises the `E`-exponent of a PBW monomial by one, with leading
-coefficient `q ^ (-2b)`, up to monomials with the same `E`-exponent. -/
+/-- Left multiplication by $`E` raises the $`E`-exponent of a PBW monomial by one, with leading
+coefficient $`q^{-2b}`, up to monomials with the same $`E`-exponent. -/
 theorem e_mul_pbwBasis_sub_mem (a : ℕ) (b : ℤ) (c : ℕ) :
     e q * pbwBasis q (a, b, c) - q ^ (-2 * b) • pbwBasis q (a, b, c + 1) ∈
       Submodule.span ℂ (pbwBasis q '' {i | i.2.2 = c}) := by
@@ -175,27 +179,27 @@ theorem e_mul_pbwBasis_sub_mem (a : ℕ) (b : ℤ) (c : ℕ) :
     exact add_mem (Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_image_of_mem _ rfl)))
       (Submodule.smul_mem _ _ (Submodule.subset_span (Set.mem_image_of_mem _ rfl)))
 
-/-- Left multiplication by `F` raises the `F`-exponent of a PBW monomial by one. -/
+/-- Left multiplication by $`F` raises the $`F`-exponent of a PBW monomial by one. -/
 theorem f_mul_pbwBasis (a : ℕ) (b : ℤ) (c : ℕ) :
     f q * pbwBasis q (a, b, c) = pbwBasis q (a + 1, b, c) := by
   simp only [pbwBasis_apply, pow_succ', mul_assoc]
 
-/-- Left multiplication by `K` raises the `K`-exponent of a PBW monomial by one, with coefficient
-`q ^ (-2a)`. -/
+/-- Left multiplication by $`K` raises the $`K`-exponent of a PBW monomial by one, with coefficient
+$`q^{-2a}`. -/
 theorem k_mul_pbwBasis (a : ℕ) (b : ℤ) (c : ℕ) :
     k q * pbwBasis q (a, b, c) = (q⁻¹ ^ 2) ^ a • pbwBasis q (a, b + 1, c) := by
   simp only [pbwBasis_apply, ← mul_assoc, k_mul_f_pow, smul_mul_assoc]
   simp only [mul_assoc, k_mul_kUnit_zpow]
 
-/-- Left multiplication by `K⁻¹` lowers the `K`-exponent of a PBW monomial by one, with
-coefficient `q ^ (2a)`. -/
+/-- Left multiplication by $`K^{-1}` lowers the $`K`-exponent of a PBW monomial by one, with
+coefficient $`q^{2a}`. -/
 theorem kInv_mul_pbwBasis (a : ℕ) (b : ℤ) (c : ℕ) :
     kInv q * pbwBasis q (a, b, c) = (q ^ 2) ^ a • pbwBasis q (a, b - 1, c) := by
   simp only [pbwBasis_apply, ← mul_assoc, kInv_mul_f_pow, smul_mul_assoc]
   simp only [mul_assoc, kInv_mul_kUnit_zpow]
 
-/-- Left multiplication by `F` preserves the span of the PBW monomials with a given
-`E`-exponent `c`. -/
+/-- Left multiplication by $`F` preserves the span of the PBW monomials with a given
+$`E`-exponent {lean}`c`. -/
 theorem f_mul_mem_span_pbwBasis {c : ℕ} {x : UqSl2 q}
     (hx : x ∈ Submodule.span ℂ (pbwBasis q '' {i | i.2.2 = c})) :
     f q * x ∈ Submodule.span ℂ (pbwBasis q '' {i | i.2.2 = c}) :=
@@ -205,11 +209,11 @@ theorem f_mul_mem_span_pbwBasis {c : ℕ} {x : UqSl2 q}
       rw [SetLike.mem_coe, Submodule.mem_comap, LinearMap.mulLeft_apply, f_mul_pbwBasis]
       exact Submodule.subset_span (Set.mem_image_of_mem _ hi)) hx
 
-/-- Let `ψ` be a linear endomorphism sending each PBW monomial `F ^ a * K ^ b * E ^ c` to
-`s b • F ^ (a + d) * K ^ b * E ^ (c + 1)` modulo monomials with `E`-exponent `c`. If the
-`E`-exponents of `x` are at most `n`, then those of `ψ x` are at most `n + 1`, and the
-coordinates of `ψ x` with `E`-exponent `n + 1` are read off from those of `x` with `E`-exponent
-`n`. -/
+/-- Let {lean}`ψ` be a linear endomorphism sending each PBW monomial $`F^a \cdot K^b \cdot E^c` to
+$`s(b) \cdot F^{a + d} \cdot K^b \cdot E^{c + 1}` modulo monomials with $`E`-exponent $`c`. If the
+$`E`-exponents of {lean}`x` are at most {lean}`n`, then those of {lean}`ψ x` are at most $`n + 1`,
+and the coordinates of {lean}`ψ x` with $`E`-exponent $`n + 1` are read off from those of {lean}`x`
+with $`E`-exponent {lean}`n`. -/
 theorem pbwBasis_repr_of_raise {ψ : UqSl2 q →ₗ[ℂ] UqSl2 q} {d : ℕ} {s : ℤ → ℂ}
     (hψ : ∀ a b c, ψ (pbwBasis q (a, b, c)) - s b • pbwBasis q (a + d, b, c + 1) ∈
       Submodule.span ℂ (pbwBasis q '' {i | i.2.2 = c}))
@@ -259,10 +263,10 @@ theorem pbwBasis_repr_of_raise {ψ : UqSl2 q →ₗ[ℂ] UqSl2 q} {d : ℕ} {s :
         simpa [Prod.mk.injEq] using h
       simp [h, h']
 
-/-! ### Commuting with `E` -/
+/-! ### Commuting with $`E` -/
 
-/-- At a generic parameter, an element commuting with `E` whose PBW monomials all have
-`E`-exponent at most `n` has no monomial `F ^ a * K ^ b * E ^ n` with `b ≠ 0`. -/
+/-- At a generic parameter, an element commuting with $`E` whose PBW monomials all have
+$`E`-exponent at most {lean}`n` has no monomial $`F^a \cdot K^b \cdot E^n` with $`b \ne 0`. -/
 theorem pbwBasis_repr_eq_zero_of_commute_e (hq : IsGenericQuantumParameter q)
     {z : UqSl2 q} (hz : Commute (e q) z) {n : ℕ}
     (hn : ∀ i ∈ ((pbwBasis q).repr z).support, i.2.2 ≤ n) (a : ℕ) {b : ℤ} (hb : b ≠ 0) :

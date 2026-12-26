@@ -8,39 +8,46 @@ module
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ZMod.Three
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Executable conjugacy-class data for `SL(2, 3)`
+# Executable conjugacy-class data for $`\operatorname{SL}(2, 3)`
 
-The special linear group `SL(2, 3) = SpecialLinearGroup (Fin 2) (ZMod 3)` has order `24` and
-seven conjugacy classes.  This file gives those classes the executable numbering needed by the
-Dixon--Schneider character-table algorithm.  With `z = -1`, `s = TauCeti.sl2ZModThreeI =
-!![0, -1; 1, 0]` and `t = TauCeti.sl2ZModThreeT = !![1, 1; 0, 1]`, the representatives are
+The special linear group $`\operatorname{SL}(2, 3)` =
+{lean}`Matrix.SpecialLinearGroup (Fin 2) (ZMod 3)` has order $`24` and seven conjugacy classes. This
+file gives those classes the executable numbering needed by the Dixon--Schneider character-table
+algorithm. With $`z = -1`, $`s` = {name}`TauCeti.sl2ZModThreeI` =
+$`\begin{pmatrix} 0 & -1 \\ 1 & 0 \end{pmatrix}` and $`t` = {name}`TauCeti.sl2ZModThreeT` =
+$`\begin{pmatrix} 1 & 1 \\ 0 & 1 \end{pmatrix}`, the representatives are
 
-* the identity and the central element `z`;
-* `s`, of order four, whose class consists of the six elements of order four;
-* `t` and `t⁻¹`, of order three, which are not conjugate;
-* `z t` and `z t⁻¹`, of order six, which are not conjugate.
+* the identity and the central element $`z`;
+* $`s`, of order four, whose class consists of the six elements of order four;
+* $`t` and $`t^{-1}`, of order three, which are not conjugate;
+* $`z t` and $`z t^{-1}`, of order six, which are not conjugate.
 
-The kernel evaluates the matrix arithmetic over `ZMod 3` directly, so the class data and the
-structure constants are certified by `decide` on the matrix group itself.
+The kernel evaluates the matrix arithmetic over {lean}`ZMod 3` directly, so the class data and the
+structure constants are certified by {name}`decide` on the matrix group itself.
 
 ## Main definitions
 
-* `TauCeti.specialLinearTwoThreeClassData`: the executable seven-class numbering.
+* {forward}`TauCeti.specialLinearTwoThreeClassData`: the executable seven-class numbering.
 
 ## Main results
 
-* `TauCeti.numClasses_specialLinearTwoThreeClassData`: `SL(2, 3)` has seven conjugacy classes.
-* `TauCeti.card_classFinset_specialLinearTwoThreeClassData`: their sizes, in the chosen order, are
-  `1`, `1`, `6`, `4`, `4`, `4` and `4`.
-* `TauCeti.exponent_specialLinearGroup_two_three`: the exponent of `SL(2, 3)` is `12`.
+* {forward}`TauCeti.numClasses_specialLinearTwoThreeClassData`: $`\operatorname{SL}(2, 3)` has seven
+  conjugacy classes.
+* {forward}`TauCeti.card_classFinset_specialLinearTwoThreeClassData`: their sizes, in the chosen
+  order, are $`1`, $`1`, $`6`, $`4`, $`4`, $`4` and $`4`.
+* {forward}`TauCeti.exponent_specialLinearGroup_two_three`: the exponent of
+  $`\operatorname{SL}(2, 3)` is $`12`.
 
 ## References
 
-The conjugacy classes are the case `q = 3` of those of `SL₂(𝔽_q)` in W. Fulton and J. Harris,
-*Representation Theory: A First Course*, §5.2. The layout follows
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Alternating.Four`.
+The conjugacy classes are the case $`q = 3` of those of $`\operatorname{SL}_2(\mathbb{F}_q)` in W.
+Fulton and J. Harris, _Representation Theory: A First Course_, §5.2. The layout follows
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Alternating.Four`.
 -/
 
 public section
@@ -49,8 +56,8 @@ namespace TauCeti
 
 open Matrix
 
-/-- Executable conjugacy-class data for `SL(2, 3)`, ordered as `1`, `z`, `s`, `t`, `t⁻¹`, `z t`
-and `z t⁻¹`. -/
+/-- Executable conjugacy-class data for $`\operatorname{SL}(2, 3)`, ordered as $`1`, $`z`, $`s`,
+$`t`, $`t^{-1}`, $`z t` and $`z t^{-1}`. -/
 @[expose] def specialLinearTwoThreeClassData :
     ClassData (SpecialLinearGroup (Fin 2) (ZMod 3)) where
   reps := [1, -1, sl2ZModThreeI, sl2ZModThreeT, sl2ZModThreeT⁻¹, -sl2ZModThreeT,
@@ -58,7 +65,8 @@ and `z t⁻¹`. -/
   pairwise_not_isConj := by decide
   exists_isConj := by decide
 
-/-- The representatives in the executable `SL(2, 3)` class data, in their defining order. -/
+/-- The representatives in the executable $`\operatorname{SL}(2, 3)` class data, in their defining
+order. -/
 @[simp]
 theorem reps_specialLinearTwoThreeClassData :
     specialLinearTwoThreeClassData.reps =
@@ -66,13 +74,13 @@ theorem reps_specialLinearTwoThreeClassData :
         -sl2ZModThreeT⁻¹] := by
   rfl
 
-/-- **`SL(2, 3)` has seven conjugacy classes.** -/
+/-- *$`\operatorname{SL}(2, 3)` has seven conjugacy classes.* -/
 @[simp]
 theorem numClasses_specialLinearTwoThreeClassData :
     specialLinearTwoThreeClassData.numClasses = 7 := by
   rfl
 
-/-- The representative of each numbered conjugacy class of `SL(2, 3)`. -/
+/-- The representative of each numbered conjugacy class of $`\operatorname{SL}(2, 3)`. -/
 @[simp]
 theorem rep_specialLinearTwoThreeClassData (i : Fin specialLinearTwoThreeClassData.numClasses) :
     specialLinearTwoThreeClassData.rep i =
@@ -81,23 +89,24 @@ theorem rep_specialLinearTwoThreeClassData (i : Fin specialLinearTwoThreeClassDa
         (i.cast numClasses_specialLinearTwoThreeClassData) := by
   fin_cases i <;> rfl
 
-/-- **The seven numbered conjugacy classes of `SL(2, 3)` have sizes `1`, `1`, `6`, `4`, `4`, `4`
-and `4`.** -/
+/-- *The seven numbered conjugacy classes of $`\operatorname{SL}(2, 3)` have sizes $`1`, $`1`, $`6`,
+$`4`, $`4`, $`4` and $`4`.* -/
 @[simp]
 theorem card_classFinset_specialLinearTwoThreeClassData
     (i : Fin specialLinearTwoThreeClassData.numClasses) :
     (specialLinearTwoThreeClassData.classFinset i).card = ![1, 1, 6, 4, 4, 4, 4] i := by
   fin_cases i <;> decide
 
-/-- The ordered list of conjugacy-class sizes of `SL(2, 3)` is `[1, 1, 6, 4, 4, 4, 4]`. -/
+/-- The ordered list of conjugacy-class sizes of $`\operatorname{SL}(2, 3)` is
+$`[1, 1, 6, 4, 4, 4, 4]`. -/
 @[simp]
 theorem card_classes_specialLinearTwoThreeClassData :
     specialLinearTwoThreeClassData.classes.map Finset.card = [1, 1, 6, 4, 4, 4, 4] := by
   rw [ClassData.classes_eq_map_image]
   decide +kernel
 
-/-- **The structure constants of `SL(2, 3)`.**  This is the entire group-specific input to the
-Dixon--Schneider computation. -/
+/-- *The structure constants of $`\operatorname{SL}(2, 3)`.* This is the entire group-specific input
+to the Dixon--Schneider computation. -/
 theorem structureConstantTable_specialLinearTwoThreeClassData :
     specialLinearTwoThreeClassData.structureConstantTable =
       [[[1, 0, 0, 0, 0, 0, 0], [0, 1, 0, 0, 0, 0, 0], [0, 0, 1, 0, 0, 0, 0],
@@ -128,7 +137,7 @@ private theorem rep_pow_twelve :
     ∀ r ∈ specialLinearTwoThreeClassData.reps, r ^ 12 = 1 := by
   decide
 
-/-- **The exponent of `SL(2, 3)` is `12`.** -/
+/-- *The exponent of $`\operatorname{SL}(2, 3)` is $`12`.* -/
 theorem exponent_specialLinearGroup_two_three :
     Monoid.exponent (SpecialLinearGroup (Fin 2) (ZMod 3)) = 12 := by
   apply Nat.dvd_antisymm

@@ -10,42 +10,50 @@ public import Mathlib.LinearAlgebra.Semisimple
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Basic
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra
 import TauCeti.LinearAlgebra.Charpoly.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius function of the Hall algebra vanishes off semisimple classes
 
-Over a finite field `k`, the inverse `μ = 𝟙⁻¹` of the constant function `𝟙` in the Hall algebra
-(`TauCeti.HallAlgebra.moebius`) is, at the class of an endomorphism `g`, the Möbius value
-`μ(⊥, ⊤)` of the finite lattice of `g`-invariant subspaces: evaluated at the restrictions of `g`
-to the invariant subspaces `W`, the relation `μ ∗ 𝟙 = 1` reads
-`∑_{U ≤ W} μ(g|_U) = [W = 0]` (`Module.End.sum_moebius_ofEnd_invtRestrict`), which is the
-recursion defining the Möbius function.
+Over a finite field $`k`, the inverse $`\mu = 𝟙^{-1}` of the constant function $`𝟙` in the Hall
+algebra ({name}`TauCeti.HallAlgebra.moebius`) is, at the class of an endomorphism $`g`, the Möbius
+value $`\mu(\bot, \top)` of the finite lattice of $`g`-invariant subspaces: evaluated at the
+restrictions of $`g` to the invariant subspaces $`W`, the relation $`\mu * 𝟙 = 1` reads
+$`\sum_{U \le W} \mu(g|_U) = [W = 0]` ({name}`Module.End.sum_moebius_ofEnd_invtRestrict`), which is
+the recursion defining the Möbius function.
 
-By P. Hall's theorem (`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`), if this value
+By P. Hall's theorem ({name}`TauCeti.exists_finset_isAtom_sup_eq_of_mu_ne_zero`), if this value
 is nonzero then the whole space is a sum of minimal nonzero invariant subspaces, that is, of
-simple `k[X]`-submodules, so `g` is semisimple. This route goes through Weisner's theorem and
+simple $`k[X]`-submodules, so $`g` is semisimple. This route goes through Weisner's theorem and
 does not use Crapo's complementation theorem.
 
 ## Main results
 
-* `Module.End.moebius_ofEnd_eq_mu`: `μ(g)` is the Möbius value `μ(⊥, ⊤)` of the lattice
-  of `g`-invariant subspaces.
-* `Module.End.isSemisimple_of_moebius_ne_zero`: if `μ(g) ≠ 0`, then `g` is semisimple.
-* `Module.End.moebius_ofEnd_of_irreducible_charpoly`: if the characteristic polynomial of `g`
-  is irreducible, its invariant subspaces form a two-element order and `μ(g) = -1`.
+* {forward}`Module.End.moebius_ofEnd_eq_mu`: $`\mu(g)` is the Möbius value $`\mu(\bot, \top)` of the
+  lattice of $`g`-invariant subspaces.
+* {forward}`Module.End.isSemisimple_of_moebius_ne_zero`: if $`\mu(g) \ne 0`, then $`g` is
+  semisimple.
+* {forward}`Module.End.moebius_ofEnd_of_irreducible_charpoly`: if the characteristic polynomial of
+  $`g` is irreducible, its invariant subspaces form a two-element order and $`\mu(g) = -1`.
 
-These results are stated in the namespace `Module.End` of their first explicit argument `g`, so that
-dot notation `g.isSemisimple_of_moebius_ne_zero` applies; `μ` is `TauCeti.HallAlgebra.moebius`.
+These results are stated in the namespace {name}`Module.End` of their first explicit argument $`g`,
+so that dot notation {forward}`Module.End.isSemisimple_of_moebius_ne_zero` of $`g` applies; $`\mu`
+is {name}`TauCeti.HallAlgebra.moebius`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 * D. Krasula, arXiv:2403.05656, Lemma 23.
-* P. Hall, *The Eulerian functions of a group*, Quart. J. Math. 7 (1936), 134–151.
-* The folder `grh` of https://github.com/lsernau/grh-lean at commit
-  72fead102f663d5c7a407964a13dc0cf9d977207: `New.Hall.sum_moebius_simClassOf_endOnSub` and
-  `New.Hall.isSemisimple_of_moebius_ne_zero`.
+* P. Hall, _The Eulerian functions of a group_, Quart. J. Math. 7 (1936), 134–151.
+* The folder
+  [grh](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh) of
+  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207: the
+  source's lemma on the Möbius sum over similarity classes of endomorphisms restricted to subspaces
+  and the source's semisimplicity criterion from a nonzero Möbius value (ported here as
+  {forward}`Module.End.isSemisimple_of_moebius_ne_zero`).
 -/
 
 public section
@@ -57,8 +65,8 @@ namespace Module.End
 variable {k : Type*} [Field k] [Finite k] {V : Type*} [AddCommGroup V] [Module k V]
   [Module.Finite k V]
 
-/-- At the class of `g`, the inverse `μ` of `𝟙` is the Möbius value `μ(⊥, ⊤)` of the finite
-lattice of `g`-invariant subspaces. -/
+/-- At the class of {lean}`g`, the inverse $`\mu` of $`𝟙` is the Möbius value $`\mu(\bot, \top)` of
+the finite lattice of {lean}`g`-invariant subspaces. -/
 theorem moebius_ofEnd_eq_mu (g : Module.End k V) [LocallyFiniteOrder g.invtSubmodule]
     [DecidableEq g.invtSubmodule] :
     moebius (ofEnd g) = IncidenceAlgebra.mu ℂ (⊥ : g.invtSubmodule) ⊤ := by
@@ -76,8 +84,8 @@ theorem moebius_ofEnd_eq_mu (g : Module.End k V) [LocallyFiniteOrder g.invtSubmo
     rw [← Finset.filter_ge_eq_Iic, sum_moebius_ofEnd_invtRestrict g W]
     congr 1
 
-/-- If `μ(g) ≠ 0`, then `g` is semisimple: every `g`-invariant subspace has a `g`-invariant
-complement. -/
+/-- If $`\mu(g) \ne 0`, then {lean}`g` is semisimple: every {lean}`g`-invariant subspace has a
+{lean}`g`-invariant complement. -/
 theorem isSemisimple_of_moebius_ne_zero (g : Module.End k V) (h : moebius (ofEnd g) ≠ 0) :
     g.IsSemisimple := by
   classical
@@ -95,7 +103,7 @@ theorem isSemisimple_of_moebius_ne_zero (g : Module.End k V) (h : moebius (ofEnd
   rw [hsup, top_le_iff, e.symm_apply_eq, map_top] at key
   exact key.ge
 
-/-- The Hall Möbius function takes the value `-1` on the class of an endomorphism over a finite
+/-- The Hall Möbius function takes the value $`-1` on the class of an endomorphism over a finite
 field whose characteristic polynomial is irreducible. Its only invariant subspaces are zero and
 the whole space. -/
 @[simp]

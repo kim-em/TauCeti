@@ -8,6 +8,8 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Dual.Channels
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Recoupling
 
+set_option doc.verso true
+
 /-!
 # Contragredient duality and recoupling
 
@@ -19,12 +21,12 @@ Thus the two recouplings preserve evaluation and coevaluation, with no change
 to the normalization of the binary inclusions.
 
 The coordinate dual equivalences below retain the full rigid pairings, including
-the nonzero channel factors of `clebschGordanDualChannel`. They do not identify
+the nonzero channel factors of {name}`TauCeti.UqSl2.clebschGordanDualChannel`. They do not identify
 contragredient transpose with matrix transpose in an unweighted channel basis.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII
   and XIV, for recoupling and contragredient duality.
 -/
 

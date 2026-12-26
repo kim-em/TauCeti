@@ -11,60 +11,79 @@ public import TauCeti.LinearAlgebra.RootSystem.Rescale
 public import TauCeti.LinearAlgebra.RootSystem.Symmetrizer
 import TauCeti.LinearAlgebra.RootSystem.Base.SpanInt
 import TauCeti.LinearAlgebra.RootSystem.Positive
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-`ℓ` pairing of a root system
+# The level-$`\mathcal{l}` pairing of a root system
 
-Let `P` be a reduced crystallographic root pairing over a field `K` of characteristic zero, with
-roots `β ∈ M` and coroots `β^∨ ∈ N`, and let `d` be a symmetrizer of `P`
-(`RootPairing.IsSymmetrizer`), such as the numbers `d_β = (β, β)/2` for a `W`-invariant form
-`(-, -)`, which the quantum group at a root of unity normalizes to be `1` on the short roots of
-each simple factor.
+Let $`P` be a reduced crystallographic root pairing over a field $`K` of characteristic zero, with
+roots $`\beta \in M` and coroots $`\beta^\vee \in N`, and let $`d` be a symmetrizer of $`P`
+({name}`RootPairing.IsSymmetrizer`), such as the numbers $`d_{\beta} = (\beta, \beta)/2` for a
+$`W`-invariant form $`(-, -)`, which the quantum group at a root of unity normalizes to be $`1` on
+the short roots of each simple factor.
 
-For a positive integer `ℓ`, the order of `q²` for a root of unity `q`, the **level of a root** is
-`ℓ_β = ℓ / gcd(ℓ, d_β)` (`TauCeti.rootLevel`), and the **level-`ℓ` pairing** `P_ℓ`
-(`RootPairing.levelPairing`) is the root pairing on `N` and `M` with roots `β^∨/ℓ_β` and coroots
-`ℓ_β β`. It is the flip of `P` rescaled by the invariant family `1/ℓ_β`
-(`RootPairing.rescale`), so it has the reflections of `P`, and its roots, viewed as functionals
-`x ↦ ⟨x, β^∨⟩/ℓ_β` on the weights, cut out the walls `⟨x, β^∨⟩ ∈ ℓ_β ℤ` of the affine Weyl group
-`W_ℓ` acting on weights.
+For a positive integer $`\mathcal{l}`, the order of $`q^2` for a root of unity $`q`, the *level of a
+root* is $`\mathcal{l}_{\beta} = \mathcal{l} / \gcd(\mathcal{l}, d_{\beta})`
+({forward}`TauCeti.rootLevel`), and the *level-$`\mathcal{l}` pairing* $`P_{\mathcal{l}}`
+({forward}`RootPairing.levelPairing`) is the root pairing on $`N` and $`M` with roots
+$`\beta^\vee/\mathcal{l}_{\beta}` and coroots $`\mathcal{l}_{\beta} \beta`. It is the flip of $`P`
+rescaled by the invariant family $`1/\mathcal{l}_{\beta}` ({name}`RootPairing.rescale`), so it has
+the reflections of $`P`, and its roots, viewed as functionals
+$`x \mapsto \langle x, \beta^\vee \rangle/\mathcal{l}_{\beta}` on the weights, cut out the walls
+$`\langle x, \beta^\vee \rangle \in \mathcal{l}_{\beta} \mathbb{Z}` of the affine Weyl group
+$`W_{\mathcal{l}}` acting on weights.
 
-The level-`ℓ` pairing is reduced and crystallographic: `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩ = (gᵢ/gⱼ) ⟨αⱼ, αᵢ^∨⟩`
-with `g_β = gcd(ℓ, d_β)`, and `gⱼ` divides `gᵢ ⟨αⱼ, αᵢ^∨⟩`
-(`RootPairing.IsSymmetrizer.gcd_dvd_gcd_mul_pairingIn`). A base `b` of `P` gives a base of `P_ℓ`
-on the same simple indices, with simple roots `αᵢ^∨/ℓᵢ` (`RootPairing.Base.levelPairing`). Its roots
-span the span of the coroots of `P` and its coroots the span of the roots of `P`
-(`RootPairing.rootSpan_levelPairing`, `RootPairing.corootSpan_levelPairing`), so `P_ℓ` is a root
-system exactly when the coroots of `P` span `N`.
+The level-$`\mathcal{l}` pairing is reduced and crystallographic:
+$`\langle \mathcal{l}_j \alpha_j, \alpha_i^\vee/\mathcal{l}_i \rangle = (g_i/g_j) \langle \alpha_j, \alpha_i^\vee \rangle`
+with $`g_{\beta} = \gcd(\mathcal{l}, d_{\beta})`, and $`g_j` divides
+$`g_i \langle \alpha_j, \alpha_i^\vee \rangle`
+({name}`RootPairing.IsSymmetrizer.gcd_dvd_gcd_mul_pairingIn`). A base $`b` of $`P` gives a base of
+$`P_{\mathcal{l}}` on the same simple indices, with simple roots $`\alpha_i^\vee/\mathcal{l}_i`
+({forward}`RootPairing.Base.levelPairing`). Its roots span the span of the coroots of $`P` and its
+coroots the span of the roots of $`P` ({forward}`RootPairing.rootSpan_levelPairing`,
+{forward}`RootPairing.corootSpan_levelPairing`), so $`P_{\mathcal{l}}` is a root system exactly when
+the coroots of $`P` span $`N`.
 
-Two cases give the explicit roots of `P_ℓ` underlying the two descriptions of `W_ℓ` in Sawin's
-Lemma 1 (this file does not define `W_ℓ`). When `d_β` is prime to `ℓ`,
-`ℓ_β = ℓ` (`TauCeti.rootLevel_of_coprime`), and the root of `P_ℓ` is `β^∨/ℓ`. When `d_β` divides
-`ℓ`, `ℓ_β d_β = ℓ` (`TauCeti.rootLevel_mul_of_dvd`), and the root of `P_ℓ` is `(d_β/ℓ) β^∨`; when
-`d` comes from a `W`-invariant form with `β ↦ d_β β^∨`, this is the image of `β/ℓ`. For an
-irreducible root system with lacing number `m ∈ {1, 2, 3}` and `d_β ∈ {1, m}`, these are the cases
-`m ∤ ℓ` and `m ∣ ℓ`.
+Two cases give the explicit roots of $`P_{\mathcal{l}}` underlying the two descriptions of
+$`W_{\mathcal{l}}` in Sawin's Lemma 1 (this file does not define $`W_{\mathcal{l}}`). When
+$`d_{\beta}` is prime to $`\mathcal{l}`, $`\mathcal{l}_{\beta} = \mathcal{l}`
+({forward}`TauCeti.rootLevel_of_coprime`), and the root of $`P_{\mathcal{l}}` is
+$`\beta^\vee/\mathcal{l}`. When $`d_{\beta}` divides $`\mathcal{l}`,
+$`\mathcal{l}_{\beta} d_{\beta} = \mathcal{l}` ({forward}`TauCeti.rootLevel_mul_of_dvd`), and the
+root of $`P_{\mathcal{l}}` is $`(d_{\beta}/\mathcal{l}) \beta^\vee`; when $`d` comes from a
+$`W`-invariant form with $`\beta \mapsto d_{\beta} \beta^\vee`, this is the image of
+$`\beta/\mathcal{l}`. For an irreducible root system with lacing number $`m \in \{1, 2, 3\}` and
+$`d_{\beta} \in \{1, m\}`, these are the cases $`m \nmid \mathcal{l}` and $`m \mid \mathcal{l}`.
 
 ## Main definitions
 
-* `TauCeti.rootLevel`: the level `ℓ_β = ℓ / gcd(ℓ, d_β)` of a root.
-* `RootPairing.levelPairing`: the level-`ℓ` pairing, with roots `β^∨/ℓ_β` and coroots `ℓ_β β`.
-* `RootPairing.Base.levelPairing`: the base of the level-`ℓ` pairing given by a base of `P`.
+* {forward}`TauCeti.rootLevel`: the level
+  $`\mathcal{l}_{\beta} = \mathcal{l} / \gcd(\mathcal{l}, d_{\beta})` of a root.
+* {forward}`RootPairing.levelPairing`: the level-$`\mathcal{l}` pairing, with roots
+  $`\beta^\vee/\mathcal{l}_{\beta}` and coroots $`\mathcal{l}_{\beta} \beta`.
+* {forward}`RootPairing.Base.levelPairing`: the base of the level-$`\mathcal{l}` pairing given by a
+  base of $`P`.
 
 ## Main results
 
-* `RootPairing.pairing_levelPairing`: `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩ = (ℓⱼ/ℓᵢ) ⟨αⱼ, αᵢ^∨⟩`.
-* `RootPairing.instLevelPairingIsCrystallographic`, `RootPairing.instLevelPairingIsReduced`,
-  `RootPairing.instLevelPairingIsIrreducible`: the level-`ℓ` pairing is crystallographic and
-  reduced, and irreducible when `P` is.
-* `RootPairing.corootSpan_levelPairing_of_coprime`, `RootPairing.corootSpan_levelPairing_of_dvd`
-  and `RootPairing.corootSpan_levelPairing_eq_map_of_dvd`: the lattice `M_ℓ` spanned by the
-  coroots `ℓ_β β` is `ℓ ℤΦ` when every `d_β` is prime to `ℓ`, and `ℓ ℤΦ^∨` through the form when
-  every `d_β` divides `ℓ` (Sawin, Lemma 1).
+* {forward}`RootPairing.pairing_levelPairing`:
+  $`\langle \mathcal{l}_j \alpha_j, \alpha_i^\vee/\mathcal{l}_i \rangle = (\mathcal{l}_j/\mathcal{l}_i) \langle \alpha_j, \alpha_i^\vee \rangle`.
+* {forward}`RootPairing.instLevelPairingIsCrystallographic`,
+  {forward}`RootPairing.instLevelPairingIsReduced`,
+  {forward}`RootPairing.instLevelPairingIsIrreducible`: the level-$`\mathcal{l}` pairing is
+  crystallographic and reduced, and irreducible when $`P` is.
+* {forward}`RootPairing.corootSpan_levelPairing_of_coprime`,
+  {forward}`RootPairing.corootSpan_levelPairing_of_dvd` and
+  {forward}`RootPairing.corootSpan_levelPairing_eq_map_of_dvd`: the lattice $`M_{\mathcal{l}}`
+  spanned by the coroots $`\mathcal{l}_{\beta} \beta` is $`\mathcal{l} \mathbb{Z}\Phi` when every
+  $`d_{\beta}` is prime to $`\mathcal{l}`, and $`\mathcal{l} \mathbb{Z}\Phi^\vee` through the form
+  when every $`d_{\beta}` divides $`\mathcal{l}` (Sawin, Lemma 1).
 
 ## References
 
-* S. F. Sawin, *Quantum groups at roots of unity and modularity*, J. Knot Theory Ramifications
+* S. F. Sawin, _Quantum groups at roots of unity and modularity_, J. Knot Theory Ramifications
   15 (2006), §2 and Lemma 1.
 -/
 
@@ -76,7 +95,8 @@ namespace TauCeti
 
 variable {ι : Type*}
 
-/-- The **level of a root** at level `ℓ`: `ℓ_β = ℓ / gcd(ℓ, d_β)` for a symmetrizer `d`. -/
+/-- The *level of a root* at level {lean}`ℓ`:
+$`\mathcal{l}_{\beta} = \mathcal{l} / \gcd(\mathcal{l}, d_{\beta})` for a symmetrizer {lean}`d`. -/
 def rootLevel (d : ι → ℕ) (ℓ : ℕ) (i : ι) : ℕ :=
   ℓ / ℓ.gcd (d i)
 
@@ -95,11 +115,11 @@ theorem rootLevel_cast_ne_zero {K : Type*} [Semiring K] [CharZero K] [NeZero ℓ
     (rootLevel d ℓ i : K) ≠ 0 := by
   exact_mod_cast (rootLevel_pos i).ne'
 
-/-- If `d_β` is prime to `ℓ`, then `ℓ_β = ℓ`. -/
+/-- If $`d_{\beta}` is prime to {lean}`ℓ`, then $`\mathcal{l}_{\beta} = \mathcal{l}`. -/
 theorem rootLevel_of_coprime {i : ι} (h : ℓ.Coprime (d i)) : rootLevel d ℓ i = ℓ := by
   rw [rootLevel_def, Nat.Coprime.gcd_eq_one h, Nat.div_one]
 
-/-- If `d_β` divides `ℓ`, then `ℓ_β d_β = ℓ`. -/
+/-- If $`d_{\beta}` divides {lean}`ℓ`, then $`\mathcal{l}_{\beta} d_{\beta} = \mathcal{l}`. -/
 theorem rootLevel_mul_of_dvd {i : ι} (h : d i ∣ ℓ) : rootLevel d ℓ i * d i = ℓ := by
   rw [← Nat.gcd_eq_right h]
   exact rootLevel_mul_gcd i
@@ -110,7 +130,8 @@ namespace RootPairing
 
 open TauCeti
 
-/-- **The level of a root is invariant under the reflections**: `ℓ_(sᵢ β) = ℓ_β`. -/
+/-- *The level of a root is invariant under the reflections*:
+$`\mathcal{l}_{s_i \beta} = \mathcal{l}_{\beta}`. -/
 theorem IsSymmetrizer.rootLevel_reflectionPerm {ι R M N : Type*} [CommRing R] [CharZero R]
     [AddCommGroup M] [Module R M] [AddCommGroup N] [Module R N] {P : RootPairing ι R M N}
     [P.IsCrystallographic] {d : ι → ℕ} (hd : P.IsSymmetrizer d) (ℓ : ℕ) (i j : ι) :
@@ -121,7 +142,8 @@ variable {ι K M N : Type*} [Field K] [CharZero K] [AddCommGroup M] [Module K M]
   [AddCommGroup N] [Module K N] [Finite ι] (P : RootPairing ι K M N) [P.IsCrystallographic]
   [P.IsReduced] {d : ι → ℕ} (hd : P.IsSymmetrizer d) (ℓ : ℕ) [NeZero ℓ]
 
-/-- The unit `1/ℓ_β` by which the level-`ℓ` pairing rescales the coroot `β^∨`. -/
+/-- The unit $`1/\mathcal{l}_{\beta}` by which the level-{lean}`ℓ` pairing rescales the coroot
+$`\beta^\vee`. -/
 private noncomputable def levelScale (i : ι) : Kˣ :=
   (Units.mk0 (rootLevel d ℓ i : K) (rootLevel_cast_ne_zero i))⁻¹
 
@@ -149,9 +171,11 @@ private theorem inv_levelScale_reflectionPerm (i j : ι) :
       (levelScale (K := K) (d := d) ℓ j)⁻¹ := by
   rw [levelScale_reflectionPerm P hd]
 
-/-- **The level-`ℓ` pairing** `P_ℓ` of a root pairing `P` with symmetrizer `d`: the root pairing
-on the coweights and weights of `P` with roots `β^∨/ℓ_β` and coroots `ℓ_β β`, where
-`ℓ_β = ℓ / gcd(ℓ, d_β)`. It is the flip of `P` rescaled by `1/ℓ_β`. -/
+/-- *The level-{lean}`ℓ` pairing* $`P_{\mathcal{l}}` of a root pairing {lean}`P` with symmetrizer
+{lean}`d`: the root pairing on the coweights and weights of {lean}`P` with roots
+$`\beta^\vee/\mathcal{l}_{\beta}` and coroots $`\mathcal{l}_{\beta} \beta`, where
+$`\mathcal{l}_{\beta} = \mathcal{l} / \gcd(\mathcal{l}, d_{\beta})`. It is the flip of {lean}`P`
+rescaled by $`1/\mathcal{l}_{\beta}`. -/
 noncomputable def levelPairing : RootPairing ι K N M :=
   P.flip.rescale (levelScale (K := K) (d := d) ℓ) (levelScale_reflectionPerm P hd ℓ)
     (injective_smul_root P.flip (levelScale_reflectionPerm P hd ℓ))
@@ -165,7 +189,8 @@ noncomputable def levelPairing : RootPairing ι K N M :=
 theorem levelPairing_toLinearMap : (P.levelPairing hd ℓ).toLinearMap = P.toLinearMap.flip :=
   P.flip.rescale_toLinearMap _ _ _
 
-/-- The roots of the level-`ℓ` pairing are the coroots `β^∨` scaled by `1/ℓ_β`. -/
+/-- The roots of the level-{lean}`ℓ` pairing are the coroots $`\beta^\vee` scaled by
+$`1/\mathcal{l}_{\beta}`. -/
 @[simp]
 theorem levelPairing_root (i : ι) :
     (P.levelPairing hd ℓ).root i = (rootLevel d ℓ i : K)⁻¹ • P.coroot i := by
@@ -173,7 +198,8 @@ theorem levelPairing_root (i : ι) :
   rw [val_levelScale]
   rfl
 
-/-- The coroots of the level-`ℓ` pairing are the roots `β` scaled by `ℓ_β`. -/
+/-- The coroots of the level-{lean}`ℓ` pairing are the roots $`\beta` scaled by
+$`\mathcal{l}_{\beta}`. -/
 @[simp]
 theorem levelPairing_coroot (i : ι) :
     (P.levelPairing hd ℓ).coroot i = (rootLevel d ℓ i : K) • P.root i := by
@@ -186,19 +212,21 @@ theorem levelPairing_reflectionPerm (i : ι) :
     (P.levelPairing hd ℓ).reflectionPerm i = P.reflectionPerm i :=
   P.flip.rescale_reflectionPerm _ _ _ i
 
-/-- The level-`ℓ` pairing has the coreflections of `P` as its reflections. -/
+/-- The level-{lean}`ℓ` pairing has the coreflections of {lean}`P` as its reflections. -/
 @[simp]
 theorem reflection_levelPairing (i : ι) :
     (P.levelPairing hd ℓ).reflection i = P.coreflection i :=
   P.flip.reflection_rescale _ _ _ i
 
-/-- The level-`ℓ` pairing has the reflections of `P` as its coreflections. -/
+/-- The level-{lean}`ℓ` pairing has the reflections of {lean}`P` as its coreflections. -/
 @[simp]
 theorem coreflection_levelPairing (i : ι) :
     (P.levelPairing hd ℓ).coreflection i = P.reflection i :=
   P.flip.coreflection_rescale _ _ _ i
 
-/-- `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩ = (ℓⱼ/ℓᵢ) ⟨αⱼ, αᵢ^∨⟩`. -/
+/-- $`\langle \mathcal{l}_j \alpha_j, \alpha_i^\vee/\mathcal{l}_i \rangle` =
+$`(\mathcal{l}_j/\mathcal{l}_i) \langle \alpha_j, \alpha_i^\vee \rangle`.
+-/
 @[simp]
 theorem pairing_levelPairing (i j : ι) :
     (P.levelPairing hd ℓ).pairing i j =
@@ -206,7 +234,9 @@ theorem pairing_levelPairing (i j : ι) :
   refine (P.flip.pairing_rescale _ _ _ i j).trans ?_
   rw [val_levelScale, val_inv_levelScale, pairing_flip]
 
-/-- `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩ gcd(ℓ, dⱼ) = gcd(ℓ, dᵢ) ⟨αⱼ, αᵢ^∨⟩`. -/
+/-- $`\langle \mathcal{l}_j \alpha_j, \alpha_i^\vee/\mathcal{l}_i \rangle \gcd(\mathcal{l}, d_j)` =
+$`\gcd(\mathcal{l}, d_i) \langle \alpha_j, \alpha_i^\vee \rangle`.
+-/
 theorem pairing_levelPairing_mul_gcd (i j : ι) :
     (P.levelPairing hd ℓ).pairing i j * (ℓ.gcd (d j) : K) =
       (ℓ.gcd (d i) : K) * P.pairing j i := by
@@ -217,7 +247,7 @@ theorem pairing_levelPairing_mul_gcd (i j : ι) :
   field_simp
   linear_combination (P.pairing j i) * (hj - hi)
 
-/-- **The level-`ℓ` pairing is crystallographic.** -/
+/-- *The level-{lean}`ℓ` pairing is crystallographic.* -/
 instance instLevelPairingIsCrystallographic : (P.levelPairing hd ℓ).IsCrystallographic := by
   refine ⟨fun i j ↦ ?_⟩
   obtain ⟨z, hz⟩ := hd.gcd_dvd_gcd_mul_pairingIn ℓ i j
@@ -233,15 +263,17 @@ instance instLevelPairingIsCrystallographic : (P.levelPairing hd ℓ).IsCrystall
   apply mul_left_cancel₀ hj0
   rw [← hz', ← pairing_levelPairing_mul_gcd, mul_comm]
 
-/-- **The level-`ℓ` pairing is reduced.** -/
+/-- *The level-{lean}`ℓ` pairing is reduced.* -/
 instance instLevelPairingIsReduced : (P.levelPairing hd ℓ).IsReduced := by
   exact P.flip.instRescaleIsReduced _ _ _
 
-/-- **The level-`ℓ` pairing of an irreducible pairing is irreducible.** -/
+/-- *The level-{lean}`ℓ` pairing of an irreducible pairing is irreducible.* -/
 instance instLevelPairingIsIrreducible [P.IsIrreducible] : (P.levelPairing hd ℓ).IsIrreducible :=
   P.flip.instRescaleIsIrreducible _ _ _
 
-/-- `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩ gcd(ℓ, dⱼ) = gcd(ℓ, dᵢ) ⟨αⱼ, αᵢ^∨⟩`, as integers. -/
+/-- $`\langle \mathcal{l}_j \alpha_j, \alpha_i^\vee/\mathcal{l}_i \rangle \gcd(\mathcal{l}, d_j)` =
+$`\gcd(\mathcal{l}, d_i) \langle \alpha_j, \alpha_i^\vee \rangle`,
+as integers. -/
 theorem pairingIn_levelPairing_mul_gcd (i j : ι) :
     (P.levelPairing hd ℓ).pairingIn ℤ i j * ℓ.gcd (d j) = ℓ.gcd (d i) * P.pairingIn ℤ j i := by
   have h := P.pairing_levelPairing_mul_gcd hd ℓ i j
@@ -249,33 +281,37 @@ theorem pairingIn_levelPairing_mul_gcd (i j : ι) :
     algebraMap_int_eq, eq_intCast, eq_intCast] at h
   exact_mod_cast h
 
-/-- The roots of the level-`ℓ` pairing span the span of the coroots of `P`. -/
+/-- The roots of the level-{lean}`ℓ` pairing span the span of the coroots of {lean}`P`. -/
 theorem rootSpan_levelPairing : (P.levelPairing hd ℓ).rootSpan K = P.corootSpan K :=
   P.flip.rootSpan_rescale _ _ _
 
-/-- The coroots of the level-`ℓ` pairing span the span of the roots of `P`. -/
+/-- The coroots of the level-{lean}`ℓ` pairing span the span of the roots of {lean}`P`. -/
 theorem corootSpan_levelPairing : (P.levelPairing hd ℓ).corootSpan K = P.rootSpan K :=
   P.flip.corootSpan_rescale _ _ _
 
-/-- If `d_β` is prime to `ℓ`, the root `β^∨/ℓ_β` of the level-`ℓ` pairing is `β^∨/ℓ`. -/
+/-- If $`d_{\beta}` is prime to {lean}`ℓ`, the root $`\beta^\vee/\mathcal{l}_{\beta}` of the
+level-{lean}`ℓ` pairing is $`\beta^\vee/\mathcal{l}`. -/
 theorem levelPairing_root_of_coprime {i : ι} (h : ℓ.Coprime (d i)) :
     (P.levelPairing hd ℓ).root i = (ℓ : K)⁻¹ • P.coroot i := by
   rw [levelPairing_root, rootLevel_of_coprime h]
 
-/-- If `d_β` divides `ℓ`, the root `β^∨/ℓ_β` of the level-`ℓ` pairing is `(d_β/ℓ) β^∨`. -/
+/-- If $`d_{\beta}` divides {lean}`ℓ`, the root $`\beta^\vee/\mathcal{l}_{\beta}` of the
+level-{lean}`ℓ` pairing is $`(d_{\beta}/\mathcal{l}) \beta^\vee`. -/
 theorem levelPairing_root_of_dvd {i : ι} (h : d i ∣ ℓ) :
     (P.levelPairing hd ℓ).root i = ((d i : K) / ℓ) • P.coroot i := by
   have h' : (rootLevel d ℓ i : K) * d i = ℓ := by exact_mod_cast rootLevel_mul_of_dvd h
   have hd0 : (d i : K) ≠ 0 := by exact_mod_cast (hd.pos i).ne'
   rw [levelPairing_root, ← h', div_mul_cancel_right₀ hd0]
 
-/-- The roots of the level-`ℓ` pairing as functionals on `M`: `x ↦ ⟨x, β^∨⟩/ℓ_β`. -/
+/-- The roots of the level-{lean}`ℓ` pairing as functionals on {lean}`M`:
+$`x \mapsto \langle x, \beta^\vee \rangle/\mathcal{l}_{\beta}`. -/
 @[simp]
 theorem root'_levelPairing (i : ι) (x : M) :
     (P.levelPairing hd ℓ).root' i x = (rootLevel d ℓ i : K)⁻¹ * P.coroot' i x := by
   simp [root', coroot', levelPairing_toLinearMap, levelPairing_root]
 
-/-- The lattice `M_ℓ` of the level-`ℓ` pairing is spanned by the `ℓ_β β`. -/
+/-- The lattice $`M_{\mathcal{l}}` of the level-{lean}`ℓ` pairing is spanned by the
+$`\mathcal{l}_{\beta} \beta`. -/
 theorem corootSpan_levelPairing_int :
     (P.levelPairing hd ℓ).corootSpan ℤ =
       span ℤ (range fun i ↦ (rootLevel d ℓ i : K) • P.root i) := by
@@ -284,12 +320,14 @@ theorem corootSpan_levelPairing_int :
   ext i
   exact P.levelPairing_coroot hd ℓ i
 
-/-- When every `d_β` is prime to `ℓ`, the lattice `M_ℓ` is `ℓ ℤΦ`. -/
+/-- When every $`d_{\beta}` is prime to {lean}`ℓ`, the lattice $`M_{\mathcal{l}}` is
+$`\mathcal{l} \mathbb{Z}\Phi`. -/
 theorem corootSpan_levelPairing_of_coprime (h : ∀ i, ℓ.Coprime (d i)) :
     (P.levelPairing hd ℓ).corootSpan ℤ = span ℤ (range fun i ↦ (ℓ : K) • P.root i) := by
   simp only [corootSpan_levelPairing_int, rootLevel_of_coprime (h _)]
 
-/-- When every `d_β` divides `ℓ`, the lattice `M_ℓ` is spanned by the `(ℓ/d_β) β`. -/
+/-- When every $`d_{\beta}` divides {lean}`ℓ`, the lattice $`M_{\mathcal{l}}` is spanned by the
+$`(\mathcal{l}/d_{\beta}) \beta`. -/
 theorem corootSpan_levelPairing_of_dvd (h : ∀ i, d i ∣ ℓ) :
     (P.levelPairing hd ℓ).corootSpan ℤ =
       span ℤ (range fun i ↦ ((ℓ : K) / d i) • P.root i) := by
@@ -299,9 +337,10 @@ theorem corootSpan_levelPairing_of_dvd (h : ∀ i, d i ∣ ℓ) :
   rw [eq_div_iff hdi]
   exact_mod_cast rootLevel_mul_of_dvd (h i)
 
-/-- When every `d_β` divides `ℓ`, the lattice `M_ℓ` is `ℓ ℤΦ^∨` through any linear map
-`φ : N → M` with `d_β φ(β^∨) = β`, such as the inverse of the map `β ↦ d_β β^∨` given by an
-invariant form. -/
+/-- When every $`d_{\beta}` divides {lean}`ℓ`, the lattice $`M_{\mathcal{l}}` is
+$`\mathcal{l} \mathbb{Z}\Phi^\vee` through any linear map $`\varphi : N \to M` with
+$`d_{\beta} \varphi(\beta^\vee) = \beta`, such as the inverse of the map
+$`\beta \mapsto d_{\beta} \beta^\vee` given by an invariant form. -/
 theorem corootSpan_levelPairing_eq_map_of_dvd (h : ∀ i, d i ∣ ℓ) {φ : N →ₗ[K] M}
     (hφ : ∀ i, (d i : K) • φ (P.coroot i) = P.root i) :
     (P.levelPairing hd ℓ).corootSpan ℤ =
@@ -312,8 +351,8 @@ theorem corootSpan_levelPairing_eq_map_of_dvd (h : ∀ i, d i ∣ ℓ) {φ : N �
   simp only [comp_apply, LinearMap.coe_restrictScalars, map_smul]
   rw [← hφ i, smul_smul, div_mul_cancel₀ _ hdi]
 
-/-- The roots of the level-`ℓ` pairing vanish on a weight exactly when the coroots of `P` do: the
-central kernel of the flip of `P_ℓ` is that of `P`. -/
+/-- The roots of the level-{lean}`ℓ` pairing vanish on a weight exactly when the coroots of
+{lean}`P` do: the central kernel of the flip of $`P_{\mathcal{l}}` is that of {lean}`P`. -/
 @[simp]
 theorem corootKer_flip_levelPairing : (P.levelPairing hd ℓ).flip.corootKer = P.corootKer := by
   ext x
@@ -323,8 +362,9 @@ namespace Base
 
 variable {P}
 
-/-- **The base of the level-`ℓ` pairing**: for a base `b` of `P`, the scaled simple coroots
-`αᵢ^∨/ℓᵢ`, `i ∈ b.support`, are a base of the level-`ℓ` pairing. -/
+/-- *The base of the level-{lean}`ℓ` pairing*: for a base {lean}`b` of {lean}`P`, the scaled simple
+coroots $`\alpha_i^\vee/\mathcal{l}_i`, $`i` in {lean}`b.support`, are a base of the level-{lean}`ℓ`
+pairing. -/
 noncomputable def levelPairing (b : P.Base) : (P.levelPairing hd ℓ).Base :=
   -- distinct simple roots keep the sign of their pairing, since `⟨ℓⱼ αⱼ, αᵢ^∨/ℓᵢ⟩` is a positive
   -- multiple of `⟨αⱼ, αᵢ^∨⟩`, and every root and coroot lies in the `ℤ`-span of the simple ones
@@ -351,8 +391,8 @@ noncomputable def levelPairing (b : P.Base) : (P.levelPairing hd ℓ).Base :=
 theorem levelPairing_support (b : P.Base) : (b.levelPairing hd ℓ).support = b.support :=
   Base.mkOfPairwiseLEZero_support ..
 
-/-- **A root is positive for the base of the level-`ℓ` pairing exactly when it is positive for
-`b`.** -/
+/-- *A root is positive for the base of the level-{lean}`ℓ` pairing exactly when it is positive for
+{lean}`b`.* -/
 @[simp]
 theorem isPos_levelPairing_iff (b : P.Base) (i : ι) : (b.levelPairing hd ℓ).IsPos i ↔ b.IsPos i :=
   b.isPos_iff_of_reflectionPerm_eq (b.levelPairing hd ℓ) (levelPairing_support hd ℓ b)

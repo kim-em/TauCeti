@@ -13,6 +13,8 @@ import TauCeti.LinearAlgebra.BilinearForm.Orthogonal
 import TauCeti.LinearAlgebra.SesquilinearForm.AdjointPair
 import TauCeti.RingTheory.GradedAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Least-height vectors in the Serre kernel
 

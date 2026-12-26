@@ -9,56 +9,64 @@ public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 import TauCeti.RepresentationTheory.Induction.Clifford.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extending an invariant irreducible character by a virtual character
 
-Let `N` be a normal subgroup of a finite group `G`, of index `n`, and let `Y` be an irreducible
-character of `N` that is invariant under conjugation by `G`. Given a virtual character `Θ` of `G`,
-glue the function `χ` equal to `Y` on `N` and to `Θ` off `N`. This file proves that `χ` is an
-irreducible character of `G` as soon as two numerical conditions hold:
+Let $`N` be a normal subgroup of a finite group $`G`, of index $`n`, and let $`Y` be an irreducible
+character of $`N` that is invariant under conjugation by $`G`. Given a virtual character $`\Theta`
+of $`G`, glue the function $`\chi` equal to $`Y` on $`N` and to $`\Theta` off $`N`. This file proves
+that $`\chi` is an irreducible character of $`G` as soon as two numerical conditions hold:
 
-* `n ⟨Θ, Θ⟩_G = ⟨Θ|_N, Θ|_N⟩_N + n - 1`, which says that `Θ` has, off `N`, the norm
-  `|G| - |N|` of an irreducible character extending `Y`;
-* `⟨Y, Θ|_N⟩_N = 1 + n m` for an integer `m`.
+* $`n \langle\Theta, \Theta\rangle_G = \langle\Theta|_N, \Theta|_N\rangle_N + n - 1`, which says
+  that $`\Theta` has, off $`N`, the norm $`|G| - |N|` of an irreducible character extending $`Y`;
+* $`\langle Y, \Theta|_N\rangle_N = 1 + n m` for an integer $`m`.
 
-So an extension of `Y` can be produced without constructing a representation: it suffices to find
-a virtual character `Θ` with the right values off `N`, whose pairings are computed by other means.
+So an extension of $`Y` can be produced without constructing a representation: it suffices to find a
+virtual character $`\Theta` with the right values off $`N`, whose pairings are computed by other
+means.
 
-The argument is a norm computation. Splitting the sums over `G` into `N` and its complement, the
-pairing of a class function `c` of `G` with `χ` is
-`⟨c, χ⟩_G = ⟨c, Θ⟩_G + n⁻¹ (⟨c|_N, Y⟩_N - ⟨c|_N, Θ|_N⟩_N)`
-(`TauCeti.ClassFunction.characterPairing_eq_add_inv_index_mul`). Taking `c = χ` and `c = Θ`, the
-first condition gives `⟨χ, χ⟩_G = 1`. Taking for `c` an irreducible character, the coefficients of
-`χ` in the basis of irreducible characters lie in `n⁻¹ ℤ`. Restricting the expansion of `χ` to `N`
-and pairing with `Y` shows that some irreducible character `ψ` lying over `Y` has a nonzero
-coefficient; by Clifford's theorem `ψ|_N = e Y`
-(`TauCeti.exists_restrict_eq_natCast_mul_of_mem_irreducibleCharactersOver`), and then the second
-condition makes this coefficient the integer `⟨ψ, Θ⟩_G - e m`. A sum of squares of numbers in
-`n⁻¹ ℤ` equal to `1` with a nonzero integer term has only that term, which is `±1`, so `χ = ±ψ`,
-and the degree `χ(1) = Y(1)`, a positive natural number, fixes the sign
-(`TauCeti.mem_irreducibleCharacters_of_forall_exists_natCast_mul_eq_intCast`).
+The argument is a norm computation. Splitting the sums over $`G` into $`N` and its complement, the
+pairing of a class function $`c` of $`G` with $`\chi` is
+$`\langle c, \chi\rangle_G = \langle c, \Theta\rangle_G + n^{-1} (\langle c|_N, Y\rangle_N - \langle c|_N, \Theta|_N\rangle_N)`
+({name}`TauCeti.ClassFunction.characterPairing_eq_add_inv_index_mul`). Taking $`c = \chi` and
+$`c = \Theta`, the first condition gives $`\langle\chi, \chi\rangle_G = 1`. Taking for $`c` an
+irreducible character, the coefficients of $`\chi` in the basis of irreducible characters lie in
+$`n^{-1} \mathbb{Z}`. Restricting the expansion of $`\chi` to $`N` and pairing with $`Y` shows that
+some irreducible character $`\psi` lying over $`Y` has a nonzero coefficient; by Clifford's theorem
+$`\psi|_N = e Y` ({name}`TauCeti.exists_restrict_eq_natCast_mul_of_mem_irreducibleCharactersOver`),
+and then the second condition makes this coefficient the integer
+$`\langle\psi, \Theta\rangle_G - e m`. A sum of squares of numbers in $`n^{-1} \mathbb{Z}` equal to
+$`1` with a nonzero integer term has only that term, which is $`\pm1`, so $`\chi = \pm\psi`, and the
+degree $`\chi(1) = Y(1)`, a positive natural number, fixes the sign
+({name}`TauCeti.mem_irreducibleCharacters_of_forall_exists_natCast_mul_eq_intCast`).
 
-The pairing is `TauCeti.ClassFunction.characterPairing`, `⟨f, f'⟩ = |G|⁻¹ ∑ g, f g f' g⁻¹`; on
-virtual characters over `ℂ` it is the hermitian inner product `|G|⁻¹ ∑ g, conj (f g) f' g`, since
-`conj (f g) = f g⁻¹` there (`TauCeti.conj_apply_of_mem_virtualCharacters`).
+The pairing is {name}`TauCeti.ClassFunction.characterPairing`,
+$`\langle f, f'\rangle = |G|^{-1} \sum_{g} f(g) f'(g^{-1})`; on virtual characters over
+$`\mathbb{C}` it is the hermitian inner product
+$`|G|^{-1} \sum_{g} \operatorname{conj}(f(g)) f'(g)`, since $`\operatorname{conj}(f(g)) = f(g^{-1})`
+there ({name}`TauCeti.conj_apply_of_mem_virtualCharacters`).
 
 ## Main results
 
-* `TauCeti.mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl`: **the extension criterion**
-  for a normal subgroup `N` of `G`.
-* `TauCeti.mem_irreducibleCharacters_semidirectProduct_of_comp_inl_eq`: the criterion for the
-  normal factor of a semidirect product `N ⋊[φ] S`, where the index is `|S|`, the invariance is
-  under the action `φ` of `S`, and `χ` is `Y` on the elements `x` with `x.right = 1`.
+* {forward}`TauCeti.mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl`: *the extension
+  criterion* for a normal subgroup $`N` of $`G`.
+* {forward}`TauCeti.mem_irreducibleCharacters_semidirectProduct_of_comp_inl_eq`: the criterion for
+  the normal factor of a semidirect product $`N \rtimes[\varphi] S`, where the index is $`|S|`, the
+  invariance is under the action $`\varphi` of $`S`, and $`\chi` is $`Y` on the elements $`x` with
+  {name}`SemidirectProduct.right` of $`x` equal to $`1`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapters 2 and 6.
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/LocalGL/Shintani/CosetRootChoice.lean` (declaration
-  `New.IsIrreducibleChar.extend_semidirect`); Apache 2.0, Copyright 2026 Anthropic, PBC. The
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapters 2 and 6.
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/LocalGL/Shintani/CosetRootChoice.lean (declaration
+  New.IsIrreducibleChar.extend\_semidirect); Apache 2.0, Copyright 2026 Anthropic, PBC. The
   criterion for a semidirect product and the route of its proof, by the norm, the integrality of
-  the pairings with the characters lying over `Y`, and the positivity of the degree, follow it.
+  the pairings with the characters lying over $`Y`, and the positivity of the degree, follow it.
 -/
 
 public section
@@ -90,8 +98,8 @@ private theorem characterPairing_self_eq_one [NeZero (N.index : k)]
 variable [IsAlgClosed k] [Invertible (Nat.card G : k)]
 
 omit [Fintype N] [IsAlgClosed k] [Invertible (Nat.card G : k)] in
-/-- The pairings of the glued class function with virtual characters, in particular its
-coefficients in the basis of irreducible characters, lie in `n⁻¹ ℤ` for the index `n` of `N`,
+/-- The pairings of the glued class function with virtual characters, in particular its coefficients
+in the basis of irreducible characters, lie in $`n^{-1} \mathbb{Z}` for the index $`n` of {lean}`N`,
 since the three pairings that make them up are pairings of virtual characters. -/
 private theorem exists_index_mul_characterPairing_eq_intCast (hres : ∀ n : N, F.val n = Y.val n)
     (hoff : Set.EqOn F.val Θ.val (N : Set G)ᶜ) (hY : (Y : N → k) ∈ virtualCharacters k N)
@@ -113,11 +121,11 @@ private theorem exists_index_mul_characterPairing_eq_intCast (hres : ∀ n : N, 
   push_cast
   ring
 
-/-- Some coefficient of the glued class function is a nonzero integer: restricting the expansion
-to `N` and pairing with `Y` finds an irreducible character `ψ` lying over `Y` with a nonzero
-coefficient, by Clifford's theorem `ψ|_N = e Y`, and then the second numerical condition makes the
-coefficient `⟨ψ, Θ⟩_G - e m`. The invariance of `Y` that Clifford's theorem needs comes from `F`
-being a class function. -/
+/-- Some coefficient of the glued class function is a nonzero integer: restricting the expansion to
+{lean}`N` and pairing with {lean}`Y` finds an irreducible character $`\psi` lying over {lean}`Y`
+with a nonzero coefficient, by Clifford's theorem $`\psi|_N = e Y`, and then the second numerical
+condition makes the coefficient $`\langle\psi, \Theta\rangle_G - e m`. The invariance of {lean}`Y`
+that Clifford's theorem needs comes from {lean}`F` being a class function. -/
 private theorem exists_characterPairing_eq_intCast_ne_zero [N.Normal]
     (hres : ∀ n : N, F.val n = Y.val n) (hoff : Set.EqOn F.val Θ.val (N : Set G)ᶜ)
     (hY : (Y : N → k) ∈ irreducibleCharacters k N) (hΘ : (Θ : G → k) ∈ virtualCharacters k G)
@@ -172,15 +180,16 @@ end Pairing
 
 variable [IsAlgClosed k] [CharZero k] [N.Normal]
 
-/-- **Extending an invariant irreducible character by a virtual character.** Let `N` be a normal
-subgroup of the finite group `G`, of index `n`, let `Y` be an irreducible character of `N`
-invariant under conjugation by `G`, and let `Θ` be a virtual character of `G` with
-`n ⟨Θ, Θ⟩_G = ⟨Θ|_N, Θ|_N⟩_N + n - 1` and `⟨Y, Θ|_N⟩_N = 1 + n m` for an integer `m`. Then the
-function `χ` equal to `Y` on `N` and to `Θ` off `N` is an irreducible character of `G`; in
-particular it extends `Y`.
+/-- *Extending an invariant irreducible character by a virtual character.* Let {lean}`N` be a normal
+subgroup of the finite group {lean}`G`, of index $`n`, let {lean}`Y` be an irreducible character of
+{lean}`N` invariant under conjugation by {lean}`G`, and let {lean}`Θ` be a virtual character of
+{lean}`G` with $`n \langle\Theta, \Theta\rangle_G = \langle\Theta|_N, \Theta|_N\rangle_N + n - 1`
+and $`\langle Y, \Theta|_N\rangle_N = 1 + n m` for an integer {lean}`m`. Then the function {lean}`χ`
+equal to {lean}`Y` on {lean}`N` and to {lean}`Θ` off {lean}`N` is an irreducible character of
+{lean}`G`; in particular it extends {lean}`Y`.
 
-The field `k` is algebraically closed of characteristic zero, for instance `ℂ`, where the pairing
-of virtual characters is the hermitian inner product. -/
+The field {lean}`k` is algebraically closed of characteristic zero, for instance $`\mathbb{C}`,
+where the pairing of virtual characters is the hermitian inner product. -/
 theorem mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl {Y : ClassFunction k N}
     (hY : (Y : N → k) ∈ irreducibleCharacters k N)
     (hinv : ∀ g : G, (Y : N → k) ∘ MulAut.conjNormal g = Y) {Θ : ClassFunction k G}
@@ -216,15 +225,18 @@ theorem mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl {Y : ClassFunctio
     (by simpa [F, ← hρ, Representation.char_one] using hres 1)
 
 open SemidirectProduct in
-/-- **Extending an invariant irreducible character from the normal factor of a semidirect
-product.** Let a finite group `S` act on a finite group `N` through `φ`, let `Y` be an irreducible
-character of `N` invariant under `S`, and let `Θ` be a virtual character of `N ⋊[φ] S` with
-`|S| ⟨Θ, Θ⟩ = ⟨Θ|_N, Θ|_N⟩_N + |S| - 1` and `⟨Y, Θ|_N⟩_N = 1 + |S| m` for an integer `m`, where
-`Θ|_N` is `Θ ∘ inl`. Then the function `χ` equal to `Y` on `N`, read through `inl`, and to `Θ` on
-the elements `x` with `x.right ≠ 1` is an irreducible character of `N ⋊[φ] S`.
+/-- *Extending an invariant irreducible character from the normal factor of a semidirect product.*
+Let a finite group {lean}`S` act on a finite group {lean}`N` through {lean}`φ`, let {lean}`Y` be an
+irreducible character of {lean}`N` invariant under {lean}`S`, and let {lean}`Θ` be a virtual
+character of $`N \rtimes[\varphi] S` with
+$`|S| \langle\Theta, \Theta\rangle = \langle\Theta|_N, \Theta|_N\rangle_N + |S| - 1` and
+$`\langle Y, \Theta|_N\rangle_N = 1 + |S| m` for an integer {lean}`m`, where $`\Theta|_N` is
+{lean}`(Θ : N ⋊[φ] S → k) ∘ inl`. Then the function {lean}`χ` equal to {lean}`Y` on {lean}`N`, read
+through {name}`inl`, and to {lean}`Θ` on the elements $`x` with {name}`SemidirectProduct.right` of
+$`x` different from $`1` is an irreducible character of $`N \rtimes[\varphi] S`.
 
-This is `TauCeti.mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl` for the kernel of
-`SemidirectProduct.rightHom`, which has index `|S|`. -/
+This is {name}`TauCeti.mem_irreducibleCharacters_of_restrict_eq_of_eqOn_compl` for the kernel of
+{name}`SemidirectProduct.rightHom`, which has index $`|S|`. -/
 theorem mem_irreducibleCharacters_semidirectProduct_of_comp_inl_eq {N S : Type*} [Group N]
     [Group S] {φ : S →* MulAut N} [Fintype N] [Fintype (N ⋊[φ] S)] {Y : ClassFunction k N}
     (hY : (Y : N → k) ∈ irreducibleCharacters k N) (hinv : ∀ s : S, (Y : N → k) ∘ φ s = Y)

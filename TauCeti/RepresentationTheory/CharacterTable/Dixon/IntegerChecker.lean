@@ -6,32 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ExactChecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An exact checker for integer-valued character tables
 
-The rational stage of the Dixon--Schneider algorithm produces integer central-character and
-ordinary character tables.  This file specializes the coefficient-independent exact certificate
-from `TauCeti.RepresentationTheory.CharacterTable.Dixon.ExactChecker` to `ℤ`, where `star` is the
-identity, and preserves the integer-stage API used by the rational solver.
+The rational stage of the Dixon--Schneider algorithm produces integer central-character and ordinary
+character tables. This file specializes the coefficient-independent exact certificate from
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ExactChecker` to $`\mathbb{Z}`, where
+{name}`star` is the identity, and preserves the integer-stage API used by the rational solver.
 
 ## Main definitions
 
-* `TauCeti.ClassData.IsIntegerCharacterTableSpec`: the exact numbered certificate over `ℤ`.
-* `TauCeti.ClassData.integerCharacterTableChecker`: its executable Boolean checker.
-* `TauCeti.ClassData.complexTableOfInteger`: cast and reindex an integer table into the type
-  expected by `TauCeti.IsCharacterTableSpec`.
+* {forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec`: the exact numbered certificate over
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.ClassData.integerCharacterTableChecker`: its executable Boolean checker.
+* {forward}`TauCeti.ClassData.complexTableOfInteger`: cast and reindex an integer table into the
+  type expected by {name}`TauCeti.IsCharacterTableSpec`.
 
 ## Main results
 
-* `TauCeti.ClassData.IsIntegerCharacterTableSpec.isCharacterTableSpec`: a successful integer
-  certificate yields the complex character-table specification.
-* `TauCeti.ClassData.IsIntegerCharacterTableSpec.sum_characterDegree_eq_sum_degree`: the degrees
-  of a successful certificate sum to the sum of the character degrees of the group.
-* `TauCeti.ClassData.IsIntegerCharacterTableSpec.exists_equiv_characterTable`: the rows of the
-  character table, numbered along a successful certificate, with their values and degrees.
-* `TauCeti.ClassData.IsIntegerCharacterTableSpec.irreducibleCharacters_eq_range`: the irreducible
-  characters are the rows of a successful certificate, read through the class numbering.
+* {forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec.isCharacterTableSpec`: a successful
+  integer certificate yields the complex character-table specification.
+* {forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec.sum_characterDegree_eq_sum_degree`: the
+  degrees of a successful certificate sum to the sum of the character degrees of the group.
+* {forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec.exists_equiv_characterTable`: the rows of
+  the character table, numbered along a successful certificate, with their values and degrees.
+* {forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec.irreducibleCharacters_eq_range`: the
+  irreducible characters are the rows of a successful certificate, read through the class numbering.
 -/
 
 public section
@@ -67,8 +71,8 @@ theorem integerCharacterTableChecker_eq_true_iff
       d.IsIntegerCharacterTableSpec omega table degree :=
   d.exactCharacterTableChecker_eq_true_iff (fun x => x) omega table degree
 
-/-- Cast a numbered integer table to `ℂ`, reindexing its rows by the cardinality of the conjugacy
-classes and its columns by the conjugacy classes themselves. -/
+/-- Cast a numbered integer table to $`\mathbb{C}`, reindexing its rows by the cardinality of the
+conjugacy classes and its columns by the conjugacy classes themselves. -/
 noncomputable def complexTableOfInteger
     (table : Matrix (Fin d.numClasses) (Fin d.numClasses) ℤ) :
     Matrix (Fin (Nat.card (ConjClasses G))) (ConjClasses G) ℂ :=
@@ -104,7 +108,7 @@ theorem table_index_one (i : Fin d.numClasses) : table i (d.index 1) = degree i 
   exact_mod_cast IsExactCharacterTableSpec.table_index_one h i
 
 /-- The normalized row of the cast ordinary table is the corresponding cast central-character
-row, with both transported from the numbering of `d` to conjugacy classes. -/
+row, with both transported from the numbering of {lean}`d` to conjugacy classes. -/
 theorem centralCharacterRow_complexTableOfInteger
     (i : Fin (Nat.card (ConjClasses G))) :
     centralCharacterRow (d.complexTableOfInteger table) i =
@@ -112,30 +116,32 @@ theorem centralCharacterRow_complexTableOfInteger
         (fun j => (omega ((finCongr d.numClasses_eq_card_conjClasses).symm i) j : ℂ)) :=
   IsExactCharacterTableSpec.centralCharacterRow_reindexTableOfMap h (Int.castRingHom ℂ) i
 
-/-- **A certified integer table satisfies the complex character-table specification.** -/
+/-- *A certified integer table satisfies the complex character-table specification.* -/
 theorem isCharacterTableSpec :
     IsCharacterTableSpec G (d.complexTableOfInteger table) :=
   IsExactCharacterTableSpec.isCharacterTableSpec h (Int.castRingHom ℂ) fun x => by simp
 
-/-- **The rows of a certified integer table are the irreducible characters** of `G`: the
-irreducible complex characters are exactly the functions `g ↦ table i (d.index g)`. -/
+/-- *The rows of a certified integer table are the irreducible characters* of {lean}`G`: the
+irreducible complex characters are exactly the functions
+$`g \mapsto \operatorname{table}(i, \operatorname{index}_d(g))`. -/
 theorem irreducibleCharacters_eq_range :
     irreducibleCharacters ℂ G = Set.range fun i g => (table i (d.index g) : ℂ) := by
   simpa only [eq_intCast] using
     IsExactCharacterTableSpec.irreducibleCharacters_eq_range h (Int.castRingHom ℂ) fun x ↦ by simp
 
-/-- **The degree vector of a certified integer table sums to the sum of the character degrees** of
-`G`: the identity column of the cast table is the degree vector, and it lists the character
+/-- *The degree vector of a certified integer table sums to the sum of the character degrees* of
+{lean}`G`: the identity column of the cast table is the degree vector, and it lists the character
 degrees up to order. -/
 theorem sum_characterDegree_eq_sum_degree :
     ∑ i, characterDegree ℂ (G := G) i = ∑ j, degree j := by
   exact IsExactCharacterTableSpec.sum_characterDegree_eq_sum_degree h (Int.castRingHom ℂ)
     fun x ↦ by simp
 
-/-- **The rows of the character table, numbered along a certified integer table**: some bijection
-`τ` from the numbering of `d` to the rows of `TauCeti.characterTable` sends each row `j` of `table`
-to a row of the character table whose value at `g` is `table j (d.index g)` and whose degree is
-`degree j`. -/
+/-- *The rows of the character table, numbered along a certified integer table*: some bijection
+$`\tau` from the numbering of {lean}`d` to the rows of {name}`TauCeti.characterTable` sends each row
+$`j` of {name (scope := "scripts.DocRoles")}`table` to a row of the character table whose value at
+$`g` is $`\operatorname{table}(j, \operatorname{index}_d(g))` and whose degree is
+$`\operatorname{degree}(j)`. -/
 theorem exists_equiv_characterTable :
     ∃ τ : Fin d.numClasses ≃ Fin (Nat.card (ConjClasses G)),
       (∀ j g, characterTable ℂ G (τ j) (ConjClasses.mk g) = (table j (d.index g) : ℂ)) ∧

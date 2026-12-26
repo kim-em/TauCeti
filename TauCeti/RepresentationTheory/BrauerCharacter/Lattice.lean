@@ -10,37 +10,40 @@ public import TauCeti.RepresentationTheory.BrauerCharacter.Basic
 import Mathlib.LinearAlgebra.Charpoly.ToMatrix
 import Mathlib.LinearAlgebra.Matrix.Charpoly.Eigs
 import TauCeti.LinearAlgebra.End.FiniteOrder
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer characters of reductions of lattices
 
-Let `O` be a domain with a ring homomorphism `O → k` to a field (for a `p`-modular system,
-the residue map of the valuation ring), and `σ` a representation of `G` on a finite free
-`O`-module `M` (a `G`-stable lattice). Its reduction is the scalar extension `k ⊗[O] M`. If the
-characteristic polynomial of `σ g` splits over `O`, the Brauer character of the reduction at a
-`p`-regular `g` is the sum, over the roots `λ ∈ O` of that polynomial counted with multiplicity,
-of the lift of the reduction of `λ`.
+Let $`O` be a domain with a ring homomorphism $`O \to k` to a field (for a $`p`-modular system, the
+residue map of the valuation ring), and $`\sigma` a representation of $`G` on a finite free
+$`O`-module $`M` (a $`G`-stable lattice). Its reduction is the scalar extension $`k \otimes_{O} M`.
+If the characteristic polynomial of $`\sigma g` splits over $`O`, the Brauer character of the
+reduction at a $`p`-regular $`g` is the sum, over the roots $`\lambda \in O` of that polynomial
+counted with multiplicity, of the lift of the reduction of $`\lambda`.
 
-When `O` contains a primitive `m`-th root of unity and the order of `g` divides `m`, the
-characteristic polynomial does split over `O` (`Module.End.splits_charpoly_of_pow_eq_one`). If
-moreover `ι : O → L` agrees with the lifted reduction on the `m`-th roots of unity of `O`, the
-Brauer character of the reduction at `g` is `ι` of the ordinary character `tr (σ g)`. For a
-`p`-modular system `(K, O, k)` and `ι` the inclusion of `O` into `ℂ` this says that the Brauer
-character of the reduction of a lattice agrees with the ordinary character on the `p`-regular
-elements.
+When $`O` contains a primitive $`m`-th root of unity and the order of $`g` divides $`m`, the
+characteristic polynomial does split over $`O` ({name}`Module.End.splits_charpoly_of_pow_eq_one`).
+If moreover $`\iota : O \to L` agrees with the lifted reduction on the $`m`-th roots of unity of
+$`O`, the Brauer character of the reduction at $`g` is $`\iota` of the ordinary character
+$`tr(\sigma(g))`. For a $`p`-modular system $`(K, O, k)` and $`\iota` the inclusion of $`O` into
+$`\mathbb{C}` this says that the Brauer character of the reduction of a lattice agrees with the
+ordinary character on the $`p`-regular elements.
 
 ## Main results
 
-* `Representation.brauerCharacter_baseChange_of_splits`: the Brauer character of the reduction,
-  through the roots over `O`.
-* `Representation.brauerCharacter_baseChange_eq_character`: the Brauer character of the reduction
-  is the image of the ordinary character.
+* {forward}`Representation.brauerCharacter_baseChange_of_splits`: the Brauer character of the
+  reduction, through the roots over $`O`.
+* {forward}`Representation.brauerCharacter_baseChange_eq_character`: the Brauer character of the
+  reduction is the image of the ordinary character.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, 2016, §10.1, p. 170, and
+* P. Webb, _A Course in Finite Group Representation Theory_, 2016, §10.1, p. 170, and
   Proposition 10.1.3, pp. 170–171.
-* J. M. Martínez, *Modular representation theory of finite groups*, course notes, Firenze 2024,
+* J. M. Martínez, _Modular representation theory of finite groups_, course notes, Firenze 2024,
   Lecture 1.
 -/
 
@@ -56,9 +59,9 @@ variable {O k L G M : Type*} [CommRing O] [IsDomain O] [Field k] [Algebra O k] [
   {m : ℕ} [NeZero m] [AddCommGroup M] [Module O M] [Module.Free O M] [Module.Finite O M]
   [Monoid G] (p : ℕ) (τ : rootsOfUnity m k ≃* rootsOfUnity m L) (σ : Representation O G M)
 
-/-- **The Brauer character of a reduction.** If the characteristic polynomial of `σ g` splits over
-`O`, the Brauer character of the reduction `k ⊗[O] M` at a `p`-regular `g` is the sum of the lifts
-of the reductions of its roots, counted with multiplicity. -/
+/-- *The Brauer character of a reduction.* If the characteristic polynomial of {lean}`σ g` splits
+over {lean}`O`, the Brauer character of the reduction $`k \otimes_{O} M` at a {lean}`p`-regular
+{lean}`g` is the sum of the lifts of the reductions of its roots, counted with multiplicity. -/
 theorem brauerCharacter_baseChange_of_splits {g : G} (hg : p.Coprime (orderOf g))
     (hs : (σ g).charpoly.Splits) :
     (σ.baseChange k).brauerCharacter p τ g =
@@ -67,10 +70,11 @@ theorem brauerCharacter_baseChange_of_splits {g : G} (hg : p.Coprime (orderOf g)
     hs.roots_map_of_ne_zero ((LinearMap.charpoly_monic _).map _).ne_zero, Multiset.map_map,
     Function.comp_def]
 
-/-- **Agreement with ordinary characters.** Let `O` contain a primitive `m`-th root of unity and
-let `ι : O →+* L` agree with the lifted reduction on the `m`-th roots of unity of `O`. At a
-`p`-regular `g` whose order divides `m`, the Brauer character of the reduction `k ⊗[O] M` is the
-image under `ι` of the ordinary character `tr (σ g)`. -/
+/-- *Agreement with ordinary characters.* Let {lean}`O` contain a primitive {lean}`m`-th root of
+unity and let {lean}`ι : O →+* L` agree with the lifted reduction on the {lean}`m`-th roots of unity
+of {lean}`O`. At a {lean}`p`-regular {lean}`g` whose order divides {lean}`m`, the Brauer character
+of the reduction $`k \otimes_{O} M` is the image under {lean}`ι` of the ordinary character
+$`tr(\sigma(g))`. -/
 theorem brauerCharacter_baseChange_eq_character [HasEnoughRootsOfUnity O m] (ι : O →+* L)
     (hι : ∀ x : O, x ^ m = 1 → rootsOfUnityLift τ (algebraMap O k x) = ι x) {g : G}
     (hg : p.Coprime (orderOf g)) (hgm : orderOf g ∣ m) :

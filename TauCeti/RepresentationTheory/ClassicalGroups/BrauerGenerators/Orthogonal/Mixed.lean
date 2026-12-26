@@ -7,26 +7,29 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower
 
+set_option doc.verso true
+
 /-!
 # Mixed crossing–arc relations on orthogonal tensor powers
 
 For three distinct strands, the orthogonal cup-cap operators and the factor-permutation action
-satisfy the mixed Brauer relation `sᵢ eᵢ₊₁ eᵢ = sᵢ₊₁ eᵢ` and its reverse product form
-`eᵢ eᵢ₊₁ sᵢ = eᵢ sᵢ₊₁`. These are the relations between an arc and a crossing on an overlapping
-pair of strands needed to extend the operators to an action of the Brauer algebra.
+satisfy the mixed Brauer relation $`s_i e_{i+1} e_i = s_{i+1} e_i` and its reverse product form
+$`e_i e_{i+1} s_i = e_i s_{i+1}`. These are the relations between an arc and a crossing on an
+overlapping pair of strands needed to extend the operators to an action of the Brauer algebra.
 
 No loop is closed in the mixed relations, so their coefficient is one over every commutative
 semiring, including at zero dimension and in positive characteristic.
 
 The operators and their renaming law are those of
-`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower`; the
-relations mirror the diagram identities in `TauCeti.Combinatorics.Brauer.Relations`.
+{module}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TensorPower`; the
+relations mirror the diagram identities in
+{module -checked}`TauCeti.Combinatorics.Brauer.Relations`.
 
 ## References
 
-* R. Brauer, *On algebras which are connected with the semisimple continuous groups*,
+* R. Brauer, _On algebras which are connected with the semisimple continuous groups_,
   Annals of Mathematics 38 (1937), 857–872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 9.
 -/
 
@@ -38,7 +41,7 @@ universe u
 
 variable {k : Type u} [CommSemiring k] {n d : ℕ}
 
-/-- The mixed Brauer relation `sᵢ eᵢ₊₁ eᵢ = sᵢ₊₁ eᵢ`, on any three distinct strands.
+/-- The mixed Brauer relation $`s_i e_{i+1} e_i = s_{i+1} e_i`, on any three distinct strands.
 The two successive arcs close no loop. -/
 theorem permTensorAction_swap_mul_orthogonalCupCapAt_mul_orthogonalCupCapAt
     {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) :
@@ -64,7 +67,7 @@ theorem permTensorAction_swap_mul_orthogonalCupCapAt_mul_orthogonalCupCapAt
       simp_all [Equiv.swap_apply_of_ne_of_ne, hij.symm, hjl.symm, hil.symm]
   · simp [hf]
 
-/-- The reverse product form `eᵢ eᵢ₊₁ sᵢ = eᵢ sᵢ₊₁` of the mixed Brauer relation, on
+/-- The reverse product form $`e_i e_{i+1} s_i = e_i s_{i+1}` of the mixed Brauer relation, on
 three distinct strands. -/
 theorem orthogonalCupCapAt_mul_orthogonalCupCapAt_mul_permTensorAction_swap
     {i j l : Fin d} (hij : i ≠ j) (hjl : j ≠ l) (hil : i ≠ l) :

@@ -12,17 +12,21 @@ import Mathlib.GroupTheory.Subgroup.Centralizer
 import Mathlib.MeasureTheory.Group.Measure
 import TauCeti.MeasureTheory.Measure.Count.Basic
 
+set_option doc.verso true
+
 /-!
 # Translation of Bessel amplitude blocks
 
-In an orbital sum, left and right translations send a rational term `t` to `a * t * b⁻¹`
-and change the real integration variable `x` to `ι a * x`. If the translations normalize
-both level lattices, the new cutoffs still have orbit sum one. A scalar multiplier of the
-kernel therefore passes to the amplitude block, without requiring the cutoffs themselves
-to be equivariant.
+In an orbital sum, left and right translations send a rational term $`t` to
+$`a \cdot t \cdot b^{-1}` and change the real integration variable $`x` to $`\iota(a) \cdot x`. If
+the translations normalize both level lattices, the new cutoffs still have orbit sum one. A scalar
+multiplier of the kernel therefore passes to the amplitude block, without requiring the cutoffs
+themselves to be equivariant.
 
-This is the change of variables in `New.Filling.amplitudeSum_besselU_mul` in
-`New/Spanning/Unfolding/AmplitudeSums.lean` of lsernau/grh-lean at `72fead1`.
+This is the change of variables in the source's lemma on the amplitude sum of a product with the
+Bessel function $`U` in
+[New/Spanning/Unfolding/AmplitudeSums.lean](https://github.com/lsernau/grh-lean/blob/72fead1/New/Spanning/Unfolding/AmplitudeSums.lean)
+of lsernau/grh-lean at commit [72fead1](https://github.com/lsernau/grh-lean/commit/72fead1).
 -/
 
 public section
@@ -67,10 +71,11 @@ private def termAction (ι : Γ →* G) (H J : Subgroup Γ) : MulAction (H × J)
 variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℂ E]
   [MeasurableSpace E] [BorelSpace E]
 
-/-- If the left-right translation by `a` and `b` pulls `F'` back to `c • F`, the
-cutoff-weighted integral of `F'` is `c` times that of `F`. The elements `a` and `b` must
-normalize `H` and `J`, respectively, and `F'` must be invariant under the action of `H × J`.
-The two cutoffs may be chosen independently, as long as each has orbit sum one. -/
+/-- If the left-right translation by {lean}`a` and {lean}`b` pulls {lean}`F'` back to $`c \cdot F`,
+the cutoff-weighted integral of {lean}`F'` is {lean}`c` times that of {lean}`F`. The elements
+{lean}`a` and {lean}`b` must normalize {lean}`H` and {lean}`J`, respectively, and {lean}`F'` must be
+invariant under the action of $`H \times J`. The two cutoffs may be chosen independently, as long as
+each has orbit sum one. -/
 theorem integral_amplitude_translate (ι : Γ →* G) (H J : Subgroup Γ) {μ : Measure G}
     [SFinite μ] [IsMulLeftInvariant μ] {a b : Γ}
     (ha : a ∈ Subgroup.normalizer (H : Set Γ)) (hb : b ∈ Subgroup.normalizer (J : Set Γ))
@@ -112,12 +117,12 @@ theorem integral_amplitude_translate (ι : Γ →* G) (H J : Subgroup Γ) {μ : 
   rw [hdist.integral_eq, ← integral_smul]
   exact integral_congr_ae (.of_forall fun p ↦ by simpa [e, translate_apply] using htrans p.1 p.2)
 
-/-- The covariance of a Bessel amplitude coefficient: if the left and right functions
-transform by `c` and `d` at the respective real translations, the translated term block has
-multiplier `c * star d`. The kernel is extended by zero outside each term block. The formula
-applies both when the translation carries `T` to a different block `T'` and when it stabilizes
-`T = T'`. Integration uses counting measure in the rational term and the left-invariant measure
-in the real variable. -/
+/-- The covariance of a Bessel amplitude coefficient: if the left and right functions transform by
+{lean}`c` and {lean}`d` at the respective real translations, the translated term block has
+multiplier {lean}`c * star d`. The kernel is extended by zero outside each term block. The formula
+applies both when the translation carries {lean}`T` to a different block {lean}`T'` and when it
+stabilizes $`T = T'`. Integration uses counting measure in the rational term and the left-invariant
+measure in the real variable. -/
 theorem integral_amplitude_mul_conj_translate (ι : Γ →* G) (H J : Subgroup Γ)
     {μ : Measure G} [SFinite μ] [IsMulLeftInvariant μ] {a b : Γ}
     (ha : a ∈ Subgroup.normalizer (H : Set Γ)) (hb : b ∈ Subgroup.normalizer (J : Set Γ))

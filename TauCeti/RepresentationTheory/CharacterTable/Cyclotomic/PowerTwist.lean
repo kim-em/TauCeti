@@ -9,20 +9,24 @@ public import Mathlib.NumberTheory.Cyclotomic.Gal
 public import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 public import TauCeti.NumberTheory.Cyclotomic.Adjoin
 public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power-map twists of irreducible characters
 
-For a finite group `G` and `j` coprime to `|G|`, the function `χ^{(j)} : g ↦ χ(g ^ j)` is an
-irreducible character whenever `χ` is (`TauCeti.apply_pow_mem_irreducibleCharacters`), over
-any algebraically closed field of characteristic zero. It is the image of `χ` under the
-cyclotomic Galois action of the automorphism `ζ ↦ ζ ^ j` of the `|G|`-th cyclotomic field,
-embedded in the coefficient field.
+For a finite group $`G` and $`j` coprime to $`|G|`, the function $`\chi^{(j)} : g \mapsto \chi(g^j)`
+is an irreducible character whenever $`\chi` is
+({forward}`TauCeti.apply_pow_mem_irreducibleCharacters`), over any algebraically closed field of
+characteristic zero. It is the image of $`\chi` under the cyclotomic Galois action of the
+automorphism $`\zeta \mapsto \zeta^j` of the $`|G|`-th cyclotomic field, embedded in the coefficient
+field.
 
 ## Main results
 
-* `TauCeti.apply_pow_mem_irreducibleCharacters`: `χ^{(j)}` is irreducible for `j` coprime to
-  `|G|`.
+* {forward}`TauCeti.apply_pow_mem_irreducibleCharacters`: $`\chi^{(j)}` is irreducible for $`j`
+  coprime to $`|G|`.
 -/
 
 public section
@@ -31,8 +35,8 @@ namespace TauCeti
 
 variable {k G : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Finite G]
 
-/-- **Power maps preserve irreducible characters.** For `j` coprime to `|G|`, the function
-`g ↦ χ(g ^ j)` is an irreducible character of `G` whenever `χ` is. -/
+/-- *Power maps preserve irreducible characters.* For {lean}`j` coprime to $`|G|`, the function
+$`g \mapsto \chi(g^j)` is an irreducible character of {lean}`G` whenever {lean}`χ` is. -/
 theorem apply_pow_mem_irreducibleCharacters {χ : G → k} (hχ : χ ∈ irreducibleCharacters k G)
     {j : ℕ} (hj : j.Coprime (Nat.card G)) : (fun g => χ (g ^ j)) ∈ irreducibleCharacters k G := by
   have : NeZero (Nat.card G) := ⟨Nat.card_pos.ne'⟩

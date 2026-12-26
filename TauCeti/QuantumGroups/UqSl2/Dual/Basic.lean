@@ -8,24 +8,25 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Module.Dual
 public import TauCeti.QuantumGroups.UqSl2.Antipode
 
+set_option doc.verso true
+
 /-!
-# Double contragredients of `U_q(sl₂)`-modules
+# Double contragredients of $`U_q(sl_2)`-modules
 
-The square of the antipode is conjugation by `K⁻¹`. Consequently the map
-`v ↦ (φ ↦ φ(K⁻¹v))` identifies a reflexive module (in particular, any finite-dimensional module)
-with its double contragredient.
-This file constructs that linear equivalence and proves that it intertwines the actual
-representations (for every nonzero parameter, without a genericity or type-1 assumption) and is
-natural in module maps.
+The square of the antipode is conjugation by $`K^{-1}`. Consequently the map
+$`v \mapsto (\varphi \mapsto \varphi(K^{-1}v))` identifies a reflexive module (in particular, any
+finite-dimensional module) with its double contragredient. This file constructs that linear
+equivalence and proves that it intertwines the actual representations (for every nonzero parameter,
+without a genericity or type-1 assumption) and is natural in module maps.
 
-These are the underlying representation maps for the pivotal comparison. No categorical
-rigidity or monoidal structure is asserted here. The construction specializes
-`AlgHom.unitEvalEquiv` using the antipode square proved in `UqSl2.Antipode`.
+These are the underlying representation maps for the pivotal comparison. No categorical rigidity or
+monoidal structure is asserted here. The construction specializes {name}`AlgHom.unitEvalEquiv` using
+the antipode square proved in {module}`TauCeti.QuantumGroups.UqSl2.Antipode`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Chapter XIV, for dual and pivotal conventions.
-* A. Virelizier, *Quantum groups*, Section 2.3, for the rank-one Hopf convention.
+* C. Kassel, _Quantum Groups_, Chapter XIV, for dual and pivotal conventions.
+* A. Virelizier, _Quantum groups_, Section 2.3, for the rank-one Hopf convention.
 -/
 
 public noncomputable section
@@ -38,17 +39,17 @@ variable (q : ℂ)
   (V : Type*) [AddCommMonoid V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V] [Module.IsReflexive ℂ V]
 
-/-- The double-contragredient comparison `v ↦ (φ ↦ φ(K⁻¹v))`. -/
+/-- The double-contragredient comparison $`v \mapsto (\varphi \mapsto \varphi(K^{-1}v))`. -/
 def doubleDualEquiv : V ≃ₗ[ℂ] Dual ℂ (Dual ℂ V) :=
   (Algebra.lsmul ℂ ℂ V).unitEvalEquiv (kUnit q)⁻¹
 
-/-- The comparison evaluates a functional at `K⁻¹v`. -/
+/-- The comparison evaluates a functional at $`K^{-1}v`. -/
 @[simp]
 theorem doubleDualEquiv_apply (v : V) (φ : Dual ℂ V) :
     doubleDualEquiv q V v φ = φ (kInv q • v) := by
   simp [doubleDualEquiv]
 
-/-- Its inverse acts by `K` after ordinary double-dual evaluation. -/
+/-- Its inverse acts by $`K` after ordinary double-dual evaluation. -/
 @[simp]
 theorem doubleDualEquiv_symm_apply (Φ : Dual ℂ (Dual ℂ V)) :
     (doubleDualEquiv q V).symm Φ = k q • (Module.evalEquiv ℂ V).symm Φ := by
@@ -73,7 +74,7 @@ variable {q : ℂ} {V W : Type*}
   [AddCommMonoid W] [Module ℂ W] [Module (TauCeti.UqSl2 q) W]
   [IsScalarTower ℂ (TauCeti.UqSl2 q) W] [Module.IsReflexive ℂ W]
 
-/-- The `K⁻¹` double-dual comparison is natural in module homomorphisms. -/
+/-- The $`K^{-1}` double-dual comparison is natural in module homomorphisms. -/
 theorem uqSl2_doubleDualEquiv_natural (f : V →ₗ[TauCeti.UqSl2 q] W) (v : V) :
     (f.restrictScalars ℂ).dualMap.dualMap (doubleDualEquiv q V v) =
       doubleDualEquiv q W (f v) := by

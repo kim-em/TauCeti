@@ -7,23 +7,26 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Integer
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.SymmetricFour.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic Dixon recovery for S₄
 
-The integer certificate for `S₄` also certifies recovery by the general cyclotomic solver.
-The largest absolute central-character entry is `8`, so every Dixon prime greater than `16`
+The integer certificate for $`S_4` also certifies recovery by the general cyclotomic solver.
+The largest absolute central-character entry is $`8`, so every Dixon prime greater than $`16`
 has a sufficiently large balanced residue window.
 
-`TauCeti.isSome_dixonCyclotomicCharacterTable_symmetricGroupFour` proves success for any such
-prime data, independently of its chosen primitive root. The ordinary table, central table,
-and degrees are those already certified in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.SymmetricFour.Basic`.
+{forward}`TauCeti.isSome_dixonCyclotomicCharacterTable_symmetricGroupFour` proves success for any
+such prime data, independently of its chosen primitive root. The ordinary table, central table, and
+degrees are those already certified in
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.SymmetricFour.Basic`.
 
 ## References
 
-* G. James and M. Liebeck, *Representations and Characters of Groups*, Section 11.3.
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik **10**
+* G. James and M. Liebeck, _Representations and Characters of Groups_, Section 11.3.
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik *10*
   (1967), 446–450.
 -/
 
@@ -31,8 +34,8 @@ public section
 
 namespace TauCeti
 
-/-- The general cyclotomic Dixon solver recovers a certified character table of `S₄` at every
-Dixon prime greater than `16`. The bound concerns central characters, including their entry `8`,
+/-- The general cyclotomic Dixon solver recovers a certified character table of $`S_4` at every
+Dixon prime greater than $`16`. The bound concerns central characters, including their entry $`8`,
 rather than just the smaller ordinary character values. -/
 theorem isSome_dixonCyclotomicCharacterTable_symmetricGroupFour
     (e : ℕ) (he : e = Monoid.exponent (Equiv.Perm (Fin 4)))

@@ -18,29 +18,43 @@ import Mathlib.FieldTheory.Finite.GaloisField
 import Mathlib.RingTheory.Norm.Transitivity
 import TauCeti.FieldTheory.Galois.FixedField
 import TauCeti.GroupTheory.SemidirectProduct.NormHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shintani lifting of determinant characters `χ ∘ det`
+# Shintani lifting of determinant characters $`\chi \circ \det`
 
-For a field extension `k ⊆ k'` and a `Gal(k'/k)`-invariant multiplicative character
-`χ' : MulChar k' ℂ`, `(g, σ) ↦ χ'(det g)` defines a one-dimensional character
-`TauCeti.HallAlgebra.detCharExtend` of `GL_n(k') ⋊ Gal(k'/k)`. Its character restricts to
-`χ' ∘ det` on `GL_n(k')`, and when `χ' = χ.liftNorm k'`, at any `g` in the coset of a generator `σ`
-of `Gal(k'/k)`, its value is `χ (det γ)` for any `γ ∈ GL_n(k)` with
-`g ^ orderOf σ = inl (γ.map (algebraMap k k'))`.
+For a field extension $`k \subseteq k'` and a $`\operatorname{Gal}(k'/k)`-invariant multiplicative
+character $`\chi' : \operatorname{MulChar}(k', \mathbb{C})`, $`(g, \sigma) \mapsto \chi'(\det g)`
+defines a one-dimensional character {forward}`TauCeti.HallAlgebra.detCharExtend` of
+$`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)`. Its character restricts to
+$`\chi' \circ \det` on $`\operatorname{GL}_n(k')`, and when
+$`\chi' = \operatorname{liftNorm}(\chi, k')`, at any $`g` in the coset of a generator $`\sigma` of
+$`\operatorname{Gal}(k'/k)`, its value is $`\chi(\det \gamma)` for any
+$`\gamma \in \operatorname{GL}_n(k)` with
+$`g^{\operatorname{orderOf}(\sigma)} = \operatorname{inl}(\operatorname{map}(\gamma, \operatorname{algebraMap}(k, k')))`.
 
-For a finite Galois extension `k'/k`, Galois correspondence turns fixed-field hypotheses into
-`Subgroup.zpowers σ = ⊤`, yielding `TauCeti.HallAlgebra.LiftsTo ℕ χ.detChar (χ.liftNorm k').detChar`
-(`MulChar.liftsTo_detChar_liftNorm`), and in particular when `χ` and `χ'` share the same root name
-`a ∈ kˣ` under `T.thetaCharHom` (`MulChar.liftsTo_detChar`).
+For a finite Galois extension $`k'/k`, Galois correspondence turns fixed-field hypotheses into
+{name}`Subgroup.zpowers` $`\sigma = \top`, yielding
+$`\operatorname{LiftsTo}_{\mathbb{N}}(\operatorname{detChar}(\chi), \operatorname{detChar}(\operatorname{liftNorm}(\chi, k')))`
+({forward}`MulChar.liftsTo_detChar_liftNorm`), and in particular when $`\chi` and $`\chi'` share the
+same root name $`a \in k^x` under
+{name (scope := "TauCeti.NumberTheory.MulChar.ThetaChar.MulEquiv")}`MulChar.thetaCharHom` of $`T`
+({forward}`MulChar.liftsTo_detChar`).
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
-* Adapted from `New.lift_detChar` in `grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean` of
-  grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from the source's determinant-character lifting lemma in
+  [grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters] of grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -52,8 +66,8 @@ namespace TauCeti.HallAlgebra
 
 variable {k k' n : Type*} [Field k] [Field k'] [Algebra k k'] [Fintype n] [DecidableEq n]
 
-/-- Given a `Gal(k'/k)`-invariant character `χ' : MulChar k' ℂ`, the one-dimensional character
-`(g, σ) ↦ χ'(det g)` of `GalSemidirect k k' n`. -/
+/-- Given a $`\operatorname{Gal}(k'/k)`-invariant character {lean}`χ' : MulChar k' ℂ`, the
+one-dimensional character $`(g, \sigma) \mapsto \chi'(\det g)` of {lean}`GalSemidirect k k' n`. -/
 noncomputable def detCharExtend {χ' : MulChar k' ℂ}
     (hinv : ∀ (σ : k' ≃ₐ[k] k') (x : k'), χ' (σ x) = χ' x) :
     GalSemidirect k k' n →* ℂˣ :=
@@ -63,7 +77,8 @@ noncomputable def detCharExtend {χ' : MulChar k' ℂ}
         MonoidHom.comp_apply, MulChar.coe_toUnitHom, val_det_glMapMulAut, AlgEquiv.smul_def]
       exact hinv σ g.det
 
-/-- Evaluation of `detCharExtend hinv` on `(g, σ)`. -/
+/-- Evaluation of {name}`TauCeti.HallAlgebra.detCharExtend` applied to {lean}`hinv` on
+$`(g, \sigma)`. -/
 @[simp]
 theorem detCharExtend_apply {χ' : MulChar k' ℂ}
     (hinv : ∀ (σ : k' ≃ₐ[k] k') (x : k'), χ' (σ x) = χ' x)
@@ -71,15 +86,16 @@ theorem detCharExtend_apply {χ' : MulChar k' ℂ}
     detCharExtend hinv g = χ'.toUnitHom g.left.det := by
   simp [detCharExtend]
 
-/-- On `GL_n(k')`, `detCharExtend` restricts to `χ' ∘ det`. -/
+/-- On $`\operatorname{GL}_n(k')`, {name}`detCharExtend` restricts to $`\chi' \circ \det`. -/
 theorem character_ofLinearCharacter_detCharExtend_inl {χ' : MulChar k' ℂ}
     (hinv : ∀ (σ : k' ≃ₐ[k] k') (x : k'), χ' (σ x) = χ' x) (g : GL n k') :
     (FDRep.ofLinearCharacter (detCharExtend (n := n) hinv)).character (inl g) =
       (χ'.detChar.toClassFunction n).val g := by
   simp [detCharExtend_apply]
 
-/-- On the coset of any generator `σ` of `Gal(k'/k)`, `detCharExtend` for `χ.liftNorm k'` equals
-`χ ∘ det` at any `γ` whose scalar extension is `g ^ orderOf σ`. -/
+/-- On the coset of any generator {lean}`σ` of $`\operatorname{Gal}(k'/k)`, {name}`detCharExtend`
+for {lean}`χ.liftNorm k'` equals $`\chi \circ \det` at any {lean}`γ` whose scalar extension is
+{lean}`g ^ orderOf σ`. -/
 theorem character_ofLinearCharacter_detCharExtend_eq_detChar_of_pow_eq_inl
     [FiniteDimensional k k'] [IsGalois k k']
     (χ : MulChar k ℂ) {σ : k' ≃ₐ[k] k'}
@@ -113,8 +129,8 @@ end TauCeti.HallAlgebra
 
 namespace MulChar
 
-/-- For a finite Galois extension `k'/k` and `χ : MulChar k ℂ`, `χ.detChar` lifts to
-`(χ.liftNorm k').detChar` over `ℕ`. -/
+/-- For a finite Galois extension $`k'/k` and {lean}`χ : MulChar k ℂ`, {lean}`χ.detChar` lifts to
+{lean}`(χ.liftNorm k').detChar` over $`\mathbb{N}`. -/
 theorem liftsTo_detChar_liftNorm {k k' : Type*} [Field k] [Field k'] [Algebra k k']
     [FiniteDimensional k k'] [IsGalois k k'] (χ : MulChar k ℂ) :
     TauCeti.HallAlgebra.LiftsTo ℕ χ.detChar (χ.liftNorm k').detChar := by
@@ -131,8 +147,10 @@ theorem liftsTo_detChar_liftNorm {k k' : Type*} [Field k] [Field k'] [Algebra k 
   · exact TauCeti.HallAlgebra.descendsTo_self_iff.mpr <| funext fun g ↦
       TauCeti.HallAlgebra.character_ofLinearCharacter_detCharExtend_inl hinv g
 
-/-- **Shintani lifting of determinant characters.** If `χ` on `k` and `χ'` on `k'` share the same
-root name `a ∈ kˣ` under `T.thetaCharHom`, then `χ.detChar` lifts to `χ'.detChar` over `ℕ`. -/
+/-- *Shintani lifting of determinant characters.* If {lean}`χ` on {lean}`k` and {lean}`χ'` on
+{lean}`k'` share the same root name $`a \in k^x` under
+{name (scope := "TauCeti.NumberTheory.MulChar.ThetaChar.MulEquiv")}`MulChar.thetaCharHom` of $`T`,
+then {lean}`χ.detChar` lifts to {lean}`χ'.detChar` over $`\mathbb{N}`. -/
 theorem liftsTo_detChar {k k' K : Type*} [Field k] [Field k'] [Finite k] [Finite k']
     [Algebra k k'] [CommRing K] [Nontrivial K] [Algebra k K] [Algebra k' K] [IsScalarTower k k' K]
     (T : MulChar K ℂ) (a : kˣ) {χ : MulChar k ℂ} {χ' : MulChar k' ℂ}

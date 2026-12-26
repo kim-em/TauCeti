@@ -10,37 +10,40 @@ public import TauCeti.QuantumGroups.UqSl2.Weights
 
 import TauCeti.Algebra.Ring.Int.Units
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Finite highest-weight strings for `U_q(sl₂)`
+# Finite highest-weight strings for $`U_q(sl_2)`
 
-At a generic parameter, a nonzero highest-weight vector in a finite-dimensional module has a
-finite nonzero lowering string.  Commuting `E` past the first vanishing power of `F` forces its
-weight to be `ε q^m` for a sign `ε`.  This is the numerical step in the classification of
-finite-dimensional simple modules by the signed ladder modules.  Conversely, the lowering string
-of a highest-weight vector of weight `ε q^m` in a finite-dimensional module stops after `m + 1`
-steps, so such a vector generates a copy of the signed ladder module `L_m^ε`.
+At a generic parameter, a nonzero highest-weight vector in a finite-dimensional module has a finite
+nonzero lowering string. Commuting $`E` past the first vanishing power of $`F` forces its weight to
+be $`\varepsilon q^m` for a sign $`\varepsilon`. This is the numerical step in the classification of
+finite-dimensional simple modules by the signed ladder modules. Conversely, the lowering string of a
+highest-weight vector of weight $`\varepsilon q^m` in a finite-dimensional module stops after
+$`m + 1` steps, so such a vector generates a copy of the signed ladder module $`L_m^{\varepsilon}`.
 
-The vanishing holds more generally for a generalized weight vector `w` of weight `ε q^m` killed by
-`E`: the commutator formula
-`E F^(r+1) = F^(r+1) E + [r+1]_q F^r (q^(-r) K - q^r K⁻¹) / (q - q⁻¹)` shows that `F^r w ≠ 0` for
-`w ≠ 0` and `r ≤ m`, and that `F^(m+1) w = 0`. Moreover `K` acts on such a `w` by the scalar
-`ε q^m`, so `w` is an honest weight vector. No diagonalizability of `K` is assumed; these are the
-weight-space inputs to complete reducibility.
+The vanishing holds more generally for a generalized weight vector $`w` of weight $`\varepsilon q^m`
+killed by $`E`: the commutator formula
+$`E F^{r+1} = F^{r+1} E + [r+1]_q F^r (q^{-r} K - q^r K^{-1}) / (q - q^{-1})` shows that
+$`F^r w \ne 0` for $`w \ne 0` and $`r \le m`, and that $`F^{m+1} w = 0`. Moreover $`K` acts on such
+a $`w` by the scalar $`\varepsilon q^m`, so $`w` is an honest weight vector. No diagonalizability of
+$`K` is assumed; these are the weight-space inputs to complete reducibility.
 
 ## Main results
 
-* `TauCeti.UqSl2.exists_eq_sign_mul_pow_of_highest_weight_vector`: a nonzero highest-weight
-  vector in a finite-dimensional module has weight `ε q^m`.
-* `TauCeti.UqSl2.eq_zero_of_f_pow_smul_eq_zero`: a generalized weight vector of weight `ε q^m`
-  killed by `E` and by `F^r` for some `r ≤ m` is zero.
-* `TauCeti.UqSl2.f_pow_smul_eq_zero_of_e_smul_eq_zero`: a generalized weight vector of weight
-  `ε q^m` killed by `E` is killed by `F^(m+1)`; its special case for honest weight vectors is
-  `TauCeti.UqSl2.f_pow_succ_smul_eq_zero_of_highest_weight_vector`.
-* `TauCeti.UqSl2.mem_weightSpace_of_e_smul_eq_zero`: a generalized weight vector of weight
-  `ε q^m` killed by `E` is an honest weight vector.
+* {forward}`TauCeti.UqSl2.exists_eq_sign_mul_pow_of_highest_weight_vector`: a nonzero highest-weight
+  vector in a finite-dimensional module has weight $`\varepsilon q^m`.
+* {forward}`TauCeti.UqSl2.eq_zero_of_f_pow_smul_eq_zero`: a generalized weight vector of weight
+  $`\varepsilon q^m` killed by $`E` and by $`F^r` for some $`r \le m` is zero.
+* {forward}`TauCeti.UqSl2.f_pow_smul_eq_zero_of_e_smul_eq_zero`: a generalized weight vector of
+  weight $`\varepsilon q^m` killed by $`E` is killed by $`F^{m+1}`; its special case for honest
+  weight vectors is {forward}`TauCeti.UqSl2.f_pow_succ_smul_eq_zero_of_highest_weight_vector`.
+* {forward}`TauCeti.UqSl2.mem_weightSpace_of_e_smul_eq_zero`: a generalized weight vector of weight
+  $`\varepsilon q^m` killed by $`E` is an honest weight vector.
 
-The calculation follows A. Virelizier, *Quantum groups*, Section 2.4.
+The calculation follows A. Virelizier, _Quantum groups_, Section 2.4.
 -/
 
 public noncomputable section
@@ -51,7 +54,7 @@ variable {q : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V]
 
 /-- A finite nonzero lowering string from a highest-weight vector has signed integral highest
-weight.  The returned `m` is the last nonvanishing index of the string. -/
+weight.  The returned $`m` is the last nonvanishing index of the string. -/
 theorem exists_eq_sign_mul_pow_of_highest_weight_vector [FiniteDimensional ℂ V]
     (hq : IsGenericQuantumParameter q) {μ : ℂ} {v : V} (hv : v ∈ weightSpace q V μ)
     (hv0 : v ≠ 0) (hev : e q • v = 0) :
@@ -99,8 +102,8 @@ section Top
 
 variable {m : ℕ} {ε : ℤˣ}
 
-/-- For a vector `w` killed by `E` and by `F^(r+1)`, the commutator formula gives
-`F^r (q^(-r) K w - q^r K⁻¹ w) = 0`. -/
+/-- For a vector {lean}`w` killed by $`E` and by $`F^{r+1}`, the commutator formula gives
+$`F^r (q^{-r} K w - q^r K^{-1} w) = 0`. -/
 private theorem f_pow_smul_k_smul_sub_kInv_smul (hq : IsGenericQuantumParameter q) {r : ℕ}
     {w : V} (he : e q • w = 0) (hf : f q ^ (r + 1) • w = 0) :
     f q ^ r • (q⁻¹ ^ r • k q • w - q ^ r • kInv q • w) = 0 := by
@@ -115,8 +118,8 @@ private theorem f_pow_smul_k_smul_sub_kInv_smul (hq : IsGenericQuantumParameter 
   apply smul_right_injective V hc
   linear_combination (norm := module) -h
 
-/-- For a vector `w` killed by `E` and by `F^(r+1)`, the vector `p = F^r w` satisfies
-`K² p = q^(-2r) p`. -/
+/-- For a vector {lean}`w` killed by $`E` and by $`F^{r+1}`, the vector $`p = F^r w` satisfies
+$`K^2 p = q^{-2r} p`. -/
 private theorem k_sq_smul_f_pow_smul (hq : IsGenericQuantumParameter q) {r : ℕ} {w : V}
     (he : e q • w = 0) (hf : f q ^ (r + 1) • w = 0) :
     k q ^ 2 • f q ^ r • w = (q⁻¹ ^ r) ^ 2 • f q ^ r • w := by
@@ -146,7 +149,8 @@ private theorem k_sq_smul_f_pow_smul (hq : IsGenericQuantumParameter q) {r : ℕ
   generalize (k q * k q) • p = Z at h2 ⊢
   linear_combination (norm := module) q⁻¹ ^ r • h2 - hqr • Z
 
-/-- At a generic parameter, the weight `(q⁻²)^r ε q^m` differs from `± q^(-r)` unless `r = m`. -/
+/-- At a generic parameter, the weight $`(q^{-2})^r \varepsilon q^m` differs from $`\pm q^{-r}`
+unless $`r = m`. -/
 private theorem mul_inv_pow_ne_of_ne (hq : IsGenericQuantumParameter q) {r : ℕ} (hr : r ≠ m)
     {s : ℂ} (hs : s ^ 2 = 1) : s * q⁻¹ ^ r ≠ (q⁻¹ ^ 2) ^ r * (ε * q ^ m) := by
   intro h
@@ -163,8 +167,8 @@ private theorem mul_inv_pow_ne_of_ne (hq : IsGenericQuantumParameter q) {r : ℕ
       q ^ (2 * r) * hs
   exact hr (by have := hq.pow_injective h2; omega)
 
-/-- On a generalized weight vector of weight `ε q^m` killed by `E`, the power `F^(r+1)` loses no
-information beyond `F^r` unless `r = m`. -/
+/-- On a generalized weight vector of weight $`\varepsilon q^m` killed by $`E`, the power $`F^{r+1}`
+loses no information beyond $`F^r` unless $`r = m`. -/
 private theorem f_pow_smul_eq_zero_of_f_pow_succ_smul_eq_zero (hq : IsGenericQuantumParameter q)
     {r : ℕ} (hr : r ≠ m) {w : V} (hw : w ∈ genWeightSpace q V (ε * q ^ m)) (he : e q • w = 0)
     (hf : f q ^ (r + 1) • w = 0) : f q ^ r • w = 0 := by
@@ -180,8 +184,8 @@ private theorem f_pow_smul_eq_zero_of_f_pow_succ_smul_eq_zero (hq : IsGenericQua
 variable (hq : IsGenericQuantumParameter q)
 include hq
 
-/-- At a generic parameter, a generalized weight vector of weight `ε q^m` killed by `E` and by
-`F^r` for some `r ≤ m` is zero: `F^r` is injective on such vectors. -/
+/-- At a generic parameter, a generalized weight vector of weight $`\varepsilon q^m` killed by $`E`
+and by $`F^r` for some $`r \le m` is zero: $`F^r` is injective on such vectors. -/
 theorem eq_zero_of_f_pow_smul_eq_zero {r : ℕ} (hr : r ≤ m) {w : V}
     (hw : w ∈ genWeightSpace q V (ε * q ^ m)) (he : e q • w = 0) (hf : f q ^ r • w = 0) :
     w = 0 := by
@@ -193,7 +197,7 @@ theorem eq_zero_of_f_pow_smul_eq_zero {r : ℕ} (hr : r ≤ m) {w : V}
 variable [FiniteDimensional ℂ V]
 
 /-- At a generic parameter, in a finite-dimensional module, a generalized weight vector of weight
-`ε q^m` killed by `E` is killed by `F^(m+1)`. -/
+$`\varepsilon q^m` killed by $`E` is killed by $`F^{m+1}`. -/
 theorem f_pow_smul_eq_zero_of_e_smul_eq_zero {w : V}
     (hw : w ∈ genWeightSpace q V (ε * q ^ m)) (he : e q • w = 0) : f q ^ (m + 1) • w = 0 := by
   -- Some power `F^(m+1+n)` kills `w`; the exponent can be lowered one step at a time.
@@ -208,13 +212,14 @@ theorem f_pow_smul_eq_zero_of_e_smul_eq_zero {w : V}
       (by simpa [add_assoc] using hn'))
 
 /-- In a finite-dimensional module at a generic parameter, the lowering string of a
-highest-weight vector of weight `ε q^m` vanishes after `m + 1` steps. -/
+highest-weight vector of weight $`\varepsilon q^m` vanishes after $`m + 1` steps. -/
 theorem f_pow_succ_smul_eq_zero_of_highest_weight_vector {v : V}
     (hv : v ∈ weightSpace q V (ε * q ^ m)) (hev : e q • v = 0) : f q ^ (m + 1) • v = 0 :=
   f_pow_smul_eq_zero_of_e_smul_eq_zero hq (weightSpace_le_genWeightSpace _ hv) hev
 
 /-- At a generic parameter, in a finite-dimensional module, a generalized weight vector of weight
-`ε q^m` killed by `E` is an honest weight vector: `K` acts on it by the scalar `ε q^m`. -/
+$`\varepsilon q^m` killed by $`E` is an honest weight vector: $`K` acts on it by the scalar
+$`\varepsilon q^m`. -/
 theorem mem_weightSpace_of_e_smul_eq_zero {w : V} (hw : w ∈ genWeightSpace q V (ε * q ^ m))
     (he : e q • w = 0) : w ∈ weightSpace q V (ε * q ^ m) := by
   have hq0 := hq.ne_zero

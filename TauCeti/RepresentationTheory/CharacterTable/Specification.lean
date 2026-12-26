@@ -6,80 +6,87 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Eigenrow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The specification a character table satisfies, and the labeled uniqueness it forces
 
-Let `G` be a finite group. Its complex character table `TauCeti.characterTable ℂ G` is a square
-matrix whose rows are indexed by an arbitrary enumeration of the irreducible characters and whose
-columns are labeled by the conjugacy classes themselves. This file writes down a property
-`TauCeti.IsCharacterTableSpec` of an *arbitrary* such matrix, proves that the character table has
-it, and proves that it pins the character table down: **any matrix with this property is the
-character table up to a permutation of its rows**.
+Let $`G` be a finite group. Its complex character table {name}`TauCeti.characterTable` (over
+$`\mathbb{C}`) is a square matrix whose rows are indexed by an arbitrary enumeration of the
+irreducible characters and whose columns are labeled by the conjugacy classes themselves. This file
+writes down a property {forward}`TauCeti.IsCharacterTableSpec` of an _arbitrary_ such matrix, proves
+that the character table has it, and proves that it pins the character table down: *any matrix with
+this property is the character table up to a permutation of its rows*.
 
 The property is the checker of the Burnside--Dixon--Schneider algorithm. Its three ingredients are
 the data that algorithm produces and can verify without knowing any representation theory:
 
-* the identity column consists of positive integers dividing `|G|` whose squares sum to `|G|`;
+* the identity column consists of positive integers dividing $`|G|` whose squares sum to $`|G|`;
 * the rows are orthonormal for the class-size weighted Hermitian pairing;
-* each **normalized row** `ω_i(K_C) = |C| · M i C / M i 1` (`TauCeti.centralCharacterRow`) is a
-  common left eigenrow of the class-multiplication matrices, the eigenvalue at `C` being its own
-  value there.
+* each *normalized row* $`\omega_i(K_C) = |C| \cdot M i C / M i 1`
+  ({forward}`TauCeti.centralCharacterRow`) is a common left eigenrow of the class-multiplication
+  matrices, the eigenvalue at $`C` being its own value there.
 
-Uniqueness is the reason this is worth having: an algorithm that returns *a* matrix passing the
-checker has returned *the* character table. The proof matches each normalized row with a row of the
-central character table `Ω` (`TauCeti.isClassEigenrow_iff_exists_centralCharacterTable_eq`, which
-identifies the normalized common left eigenrows with the central characters of the irreducibles),
-recovers the degree of that irreducible from the self-pairing of the row, and reads the ordinary row
-off `Ω` by `TauCeti.characterTable_eq_div`. Distinct rows of the matrix stay distinct because
-orthonormality forbids repetitions, so the matching is a permutation.
+Uniqueness is the reason this is worth having: an algorithm that returns _a_ matrix passing the
+checker has returned _the_ character table. The proof matches each normalized row with a row of the
+central character table $`\Omega`
+({name}`TauCeti.isClassEigenrow_iff_exists_centralCharacterTable_eq`, which identifies the
+normalized common left eigenrows with the central characters of the irreducibles), recovers the
+degree of that irreducible from the self-pairing of the row, and reads the ordinary row off
+$`\Omega` by {name}`TauCeti.characterTable_eq_div`. Distinct rows of the matrix stay distinct
+because orthonormality forbids repetitions, so the matching is a permutation.
 
 ## Main definitions
 
-* `TauCeti.centralCharacterRow`: the normalized row `ω_i` of a candidate character table.
-* `TauCeti.IsCharacterTableSpec`: the specification itself.
+* {forward}`TauCeti.centralCharacterRow`: the normalized row $`\omega_i` of a candidate character
+  table.
+* {forward}`TauCeti.IsCharacterTableSpec`: the specification itself.
 
 ## Main results
 
-* `TauCeti.isCharacterTableSpec_characterTable`: **the character table satisfies the
-  specification**.
-* `TauCeti.characterTable_unique_rows`: **labeled uniqueness**, a matrix satisfying the
+* {forward}`TauCeti.isCharacterTableSpec_characterTable`: *the character table satisfies the
+  specification*.
+* {forward}`TauCeti.characterTable_unique_rows`: *labeled uniqueness*, a matrix satisfying the
   specification is the character table up to a permutation of rows. With
-  `TauCeti.IsCharacterTableSpec.submatrix`, that a row permutation preserves the specification, this
-  becomes the characterization `TauCeti.isCharacterTableSpec_iff_exists_perm` of the matrices
-  satisfying it, and `TauCeti.IsCharacterTableSpec.exists_perm_eq`: any two of them differ by a
-  permutation of rows.
-* `TauCeti.IsCharacterTableSpec.sum_apply_mk_one_eq_sum_characterDegree`: the identity column of
-  such a matrix sums to the sum of the character degrees.
-* `TauCeti.IsCharacterTableSpec.exists_eq_characterTable`: the row-by-row form of uniqueness, that
-  every row is a row of the character table.
-* `TauCeti.IsCharacterTableSpec.irreducibleCharacters_eq_range`: the rows of such a matrix, read
-  as functions on `G`, are exactly the irreducible characters.
+  {forward}`TauCeti.IsCharacterTableSpec.submatrix`, that a row permutation preserves the
+  specification, this becomes the characterization
+  {forward}`TauCeti.isCharacterTableSpec_iff_exists_perm` of the matrices satisfying it, and
+  {forward}`TauCeti.IsCharacterTableSpec.exists_perm_eq`: any two of them differ by a permutation of
+  rows.
+* {forward}`TauCeti.IsCharacterTableSpec.sum_apply_mk_one_eq_sum_characterDegree`: the identity
+  column of such a matrix sums to the sum of the character degrees.
+* {forward}`TauCeti.IsCharacterTableSpec.exists_eq_characterTable`: the row-by-row form of
+  uniqueness, that every row is a row of the character table.
+* {forward}`TauCeti.IsCharacterTableSpec.irreducibleCharacters_eq_range`: the rows of such a matrix,
+  read as functions on $`G`, are exactly the irreducible characters.
 
 ## Implementation notes
 
-The specification is stated over `ℂ`: its orthonormality condition is the Hermitian one, which is
-the form the algorithm checks. The normalized row `TauCeti.centralCharacterRow` needs no such
-restriction and is defined over any field, so that `TauCeti.centralCharacterRow_characterTable` (the
-normalized rows of the character table are the rows of the central character table) is available
-wherever the two tables are. Normalizing reads only the row it is given, so it is also defined for a
-matrix with any row index type, and only `TauCeti.centralCharacterRow_characterTable` and the
-specification itself ask for the character table's.
+The specification is stated over $`\mathbb{C}`: its orthonormality condition is the Hermitian one,
+which is the form the algorithm checks. The normalized row {forward}`TauCeti.centralCharacterRow`
+needs no such restriction and is defined over any field, so that
+{forward}`TauCeti.centralCharacterRow_characterTable` (the normalized rows of the character table
+are the rows of the central character table) is available wherever the two tables are. Normalizing
+reads only the row it is given, so it is also defined for a matrix with any row index type, and only
+{forward}`TauCeti.centralCharacterRow_characterTable` and the specification itself ask for the
+character table's.
 
-The group is an explicit argument of `TauCeti.IsCharacterTableSpec`: the specification is read as a
-statement about `G`, and `IsCharacterTableSpec G M` says what it says without having to recover `G`
-from the type of `M`.
+The group is an explicit argument of {forward}`TauCeti.IsCharacterTableSpec`: the specification is
+read as a statement about $`G`, and {forward}`TauCeti.IsCharacterTableSpec` applied to $`G` and $`M`
+says what it says without having to recover $`G` from the type of $`M`.
 
-Three of the four conditions do the work in `TauCeti.characterTable_unique_rows`: the positivity and
-integrality of the degrees, row orthonormality, and the eigenrow condition. The divisibility
-`dᵢ ∣ |G|` and the identity `∑ dᵢ² = |G|` are part of the checker, being what the algorithm tests
-after the eigenvector search and before lifting; they are recorded here because the character table
-satisfies them, not because uniqueness needs them.
+Three of the four conditions do the work in {forward}`TauCeti.characterTable_unique_rows`: the
+positivity and integrality of the degrees, row orthonormality, and the eigenrow condition. The
+divisibility $`d_i \mid |G|` and the identity $`\sum_i d_i^2 = |G|` are part of the checker, being
+what the algorithm tests after the eigenvector search and before lifting; they are recorded here
+because the character table satisfies them, not because uniqueness needs them.
 
 ## References
 
-See J. D. Dixon, *High speed computation of group characters*, Numer. Math. 10 (1967) 446-450, and
-I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 3.
+See J. D. Dixon, _High speed computation of group characters_, Numer. Math. 10 (1967) 446-450, and
+I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 3.
 -/
 
 public section
@@ -95,33 +102,34 @@ section Row
 variable {ι : Type*} {k : Type u} {G : Type v} [Field k] [Group G]
   {M : Matrix ι (ConjClasses G) k} {i : ι}
 
-/-- **The normalized row** `ω_i(K_C) = |C| · M i C / M i 1` of a candidate character table `M`.
+/-- *The normalized row* $`\omega_i(K_C) = |C| \cdot M i C / M i 1` of a candidate character table
+{lean}`M`.
 
 For the character table itself this is the corresponding row of the central character table
-(`TauCeti.centralCharacterRow_characterTable`), which is why the specification of a character table
-asks for its normalized rows, rather than its rows, to be eigenrows of the class-multiplication
-matrices. -/
+({forward}`TauCeti.centralCharacterRow_characterTable`), which is why the specification of a
+character table asks for its normalized rows, rather than its rows, to be eigenrows of the
+class-multiplication matrices. -/
 noncomputable def centralCharacterRow (M : Matrix ι (ConjClasses G) k) (i : ι) (C : ConjClasses G) :
     k :=
   (Nat.card C.carrier : k) * M i C / M i (ConjClasses.mk 1)
 
-/-- The normalized row, unfolded. The definition is not `@[expose]`d, so this is how it unfolds
-outside this file; it is deliberately not `@[simp]`, because the specification and its consequences
-are stated about `TauCeti.centralCharacterRow` as a whole, and unfolding it would take them out of
-the shape in which the eigenrow API applies. -/
+/-- The normalized row, unfolded. The definition is not {attr}`@[expose]`d, so this is how it
+unfolds outside this file; it is deliberately not {attr}`@[simp]`, because the specification and its
+consequences are stated about {name}`TauCeti.centralCharacterRow` as a whole, and unfolding it would
+take them out of the shape in which the eigenrow API applies. -/
 theorem centralCharacterRow_apply (M : Matrix ι (ConjClasses G) k) (i : ι) (C : ConjClasses G) :
     centralCharacterRow M i C = (Nat.card C.carrier : k) * M i C / M i (ConjClasses.mk 1) :=
   (rfl)
 
-/-- The normalized row is normalized: it takes the value `1` on the class of the identity, whose
-size is `1`. -/
+/-- The normalized row is normalized: it takes the value $`1` on the class of the identity, whose
+size is $`1`. -/
 @[simp]
 theorem centralCharacterRow_mk_one (hM : M i (ConjClasses.mk 1) ≠ 0) :
     centralCharacterRow M i (ConjClasses.mk (1 : G)) = 1 := by
   rw [centralCharacterRow_apply, ConjClasses.card_carrier_mk_one, Nat.cast_one, one_mul,
     div_self hM]
 
-/-- Normalizing a row, in the division-free form: `ω_i(K_C) · M i 1 = |C| · M i C`. -/
+/-- Normalizing a row, in the division-free form: $`\omega_i(K_C) \cdot M i 1 = |C| \cdot M i C`. -/
 theorem centralCharacterRow_mul (hM : M i (ConjClasses.mk 1) ≠ 0) (C : ConjClasses G) :
     centralCharacterRow M i C * M i (ConjClasses.mk 1) = (Nat.card C.carrier : k) * M i C := by
   rw [centralCharacterRow_apply, div_mul_cancel₀ _ hM]
@@ -138,9 +146,9 @@ theorem centralCharacterRow_submatrix {ι' : Type*} (M : Matrix ι (ConjClasses 
 
 variable [Fintype G] [DecidableEq G] [IsAlgClosed k] [Invertible (Nat.card G : k)]
 
-/-- **The normalized rows of the character table are the rows of the central character table.**
-Both say `ω_i(K_C) = |C| · χᵢ(g_C) / χᵢ(1)`; the hypothesis is that the degree `χᵢ(1)` does not
-vanish in `k`, which holds automatically in characteristic zero. -/
+/-- *The normalized rows of the character table are the rows of the central character table.* Both
+say $`\omega_i(K_C) = |C| \cdot \chi_i(g_C) / \chi_i(1)`; the hypothesis is that the degree
+$`\chi_i(1)` does not vanish in {lean}`k`, which holds automatically in characteristic zero. -/
 theorem centralCharacterRow_characterTable {i : Fin (Nat.card (ConjClasses G))}
     (hdeg : (characterDegree k i : k) ≠ 0) :
     centralCharacterRow (characterTable k G) i = centralCharacterTable k G i := by
@@ -154,22 +162,22 @@ section Spec
 variable {G : Type v} [Group G] [Fintype G] [DecidableEq G]
   {M : Matrix (Fin (Nat.card (ConjClasses G))) (ConjClasses G) ℂ}
 
-/-- **The specification of a complex character table.** A square matrix `M` whose columns are
-labeled by the conjugacy classes of `G` satisfies it when
+/-- *The specification of a complex character table.* A square matrix {lean}`M` whose columns are
+labeled by the conjugacy classes of {lean}`G` satisfies it when
 
-* its identity column consists of positive integers dividing `|G|`, whose squares sum to `|G|`;
+* its identity column consists of positive integers dividing $`|G|`, whose squares sum to $`|G|`;
 * its rows are orthonormal for the class-size weighted Hermitian pairing on class functions;
-* each of its normalized rows `TauCeti.centralCharacterRow` is a common left eigenrow of the
-  class-multiplication matrices of `G` (`TauCeti.IsClassEigenrow`).
+* each of its normalized rows {name}`TauCeti.centralCharacterRow` is a common left eigenrow of the
+  class-multiplication matrices of {lean}`G` ({name}`TauCeti.IsClassEigenrow`).
 
-These are conditions on the structure constants of the class algebra and on the entries of `M`
-alone, mentioning no representation, and they determine `M` up to a permutation of its rows
-(`TauCeti.characterTable_unique_rows`). -/
+These are conditions on the structure constants of the class algebra and on the entries of {lean}`M`
+alone, mentioning no representation, and they determine {lean}`M` up to a permutation of its rows
+({forward}`TauCeti.characterTable_unique_rows`). -/
 structure IsCharacterTableSpec (G : Type v) [Group G] [Fintype G] [DecidableEq G]
     (M : Matrix (Fin (Nat.card (ConjClasses G))) (ConjClasses G) ℂ) : Prop where
-  /-- The identity column consists of positive integers dividing the order of `G`. -/
+  /-- The identity column consists of positive integers dividing the order of {lean}`G`. -/
   exists_degree : ∀ i, ∃ d : ℕ, 0 < d ∧ M i (ConjClasses.mk 1) = (d : ℂ) ∧ d ∣ Nat.card G
-  /-- The squares of the identity column sum to the order of `G`. -/
+  /-- The squares of the identity column sum to the order of {lean}`G`. -/
   sum_degree_sq : ∑ i, M i (ConjClasses.mk 1) ^ 2 = (Nat.card G : ℂ)
   /-- The rows are orthonormal for the class-size weighted Hermitian pairing. -/
   row_orthonormal : ∀ i j, (Nat.card G : ℂ)⁻¹ * ∑ C : ConjClasses G,
@@ -177,8 +185,8 @@ structure IsCharacterTableSpec (G : Type v) [Group G] [Fintype G] [DecidableEq G
   /-- Each normalized row is a common left eigenrow of the class-multiplication matrices. -/
   row_eigen : ∀ i, IsClassEigenrow (centralCharacterRow M i)
 
-/-- **The character table satisfies its specification.** The identity column lists the degrees,
-which are positive and divide `|G|` and whose squares sum to `|G|`; the rows are orthonormal by the
+/-- *The character table satisfies its specification.* The identity column lists the degrees, which
+are positive and divide $`|G|` and whose squares sum to $`|G|`; the rows are orthonormal by the
 first orthogonality relation; and the normalized rows are the rows of the central character table,
 which are eigenrows because a central character is an algebra homomorphism out of the centre. -/
 theorem isCharacterTableSpec_characterTable (G : Type v) [Group G] [Fintype G] [DecidableEq G] :
@@ -210,8 +218,8 @@ theorem apply_mk_one_ne_zero : M i (ConjClasses.mk 1) ≠ 0 := by
   exact_mod_cast hd.ne'
 
 omit hM i in
-/-- Two class functions proportional with constants `e` and `d` have weighted self-pairings
-proportional with constants `e ^ 2` and `d ^ 2`. -/
+/-- Two class functions proportional with constants {lean}`e` and {lean}`d` have weighted
+self-pairings proportional with constants $`e^2` and $`d^2`. -/
 private theorem sq_mul_sum_mul_conj_eq_of_mul_eq_mul {e d : ℕ} {r t : ConjClasses G → ℂ}
     (key : ∀ C, (e : ℂ) * r C = (d : ℂ) * t C) :
     (e : ℂ) ^ 2 * ∑ C : ConjClasses G, (Nat.card C.carrier : ℂ) * r C * (starRingEnd ℂ) (r C) =
@@ -228,10 +236,10 @@ private theorem sq_mul_sum_mul_conj_eq_of_mul_eq_mul {e d : ℕ} {r t : ConjClas
     _ = (d : ℂ) ^ 2 * ((Nat.card C.carrier : ℂ) * t C * (starRingEnd ℂ) (t C)) := by ring
 
 omit hM in
-/-- Given that the normalized row `i` of `M` is the central character row `j` (`hj`), and that its
-identity entry is nonzero with value `d`, the row of `M` and row `j` of the character table are
-proportional with those identity entries as the constants. The full specification
-`IsCharacterTableSpec` never enters. -/
+/-- Given that the normalized row {lean}`i` of {lean}`M` is the central character row {lean}`j`
+({lean}`hj`), and that its identity entry is nonzero with value {lean}`d`, the row of {lean}`M` and
+row {lean}`j` of the character table are proportional with those identity entries as the constants.
+The full specification {name}`IsCharacterTableSpec` never enters. -/
 private theorem characterDegree_mul_apply_eq_mul_characterTable {d : ℕ}
     (hMi : M i (ConjClasses.mk 1) ≠ 0) (hMd : M i (ConjClasses.mk 1) = (d : ℂ))
     {j : Fin (Nat.card (ConjClasses G))}
@@ -251,7 +259,7 @@ private theorem characterDegree_mul_apply_eq_mul_characterTable {d : ℕ}
     _ = (d : ℂ) * ((Nat.card C.carrier : ℂ) * characterTable ℂ G j C) := by rw [h₂]
     _ = (Nat.card C.carrier : ℂ) * ((d : ℂ) * characterTable ℂ G j C) := by ring
 
-/-- **Every row of a matrix satisfying the specification is a row of the character table.**
+/-- *Every row of a matrix satisfying the specification is a row of the character table.*
 
 Its normalized row is a normalized common left eigenrow of the class-multiplication matrices, hence
 the central character of some irreducible; the self-pairing of the row then forces the degree of
@@ -295,13 +303,14 @@ theorem submatrix (σ : Equiv.Perm (Fin (Nat.card (ConjClasses G)))) :
 
 end IsCharacterTableSpec
 
-/-- **Labeled uniqueness of the character table.** With the columns labeled by the conjugacy
-classes of `G`, a matrix satisfying the specification is the character table up to a permutation of
+/-- *Labeled uniqueness of the character table.* With the columns labeled by the conjugacy classes
+of {lean}`G`, a matrix satisfying the specification is the character table up to a permutation of
 its rows, and of its rows only.
 
-Each row is a row of the character table (`TauCeti.IsCharacterTableSpec.exists_eq_characterTable`),
-and the assignment is injective because two equal rows would pair to `1` rather than to `0`; an
-injective self-map of a finite type is a permutation. -/
+Each row is a row of the character table
+({name}`TauCeti.IsCharacterTableSpec.exists_eq_characterTable`), and the assignment is injective
+because two equal rows would pair to $`1` rather than to $`0`; an injective self-map of a finite
+type is a permutation. -/
 theorem characterTable_unique_rows (hM : IsCharacterTableSpec G M) :
     ∃ σ : Equiv.Perm (Fin (Nat.card (ConjClasses G))),
       M = (characterTable ℂ G).submatrix σ id := by
@@ -318,8 +327,8 @@ theorem characterTable_unique_rows (hM : IsCharacterTableSpec G M) :
   exact ⟨Equiv.ofBijective τ (Finite.injective_iff_bijective.mp hinj),
     Matrix.ext fun i C => hτ i C⟩
 
-/-- **The matrices satisfying the specification are exactly the row permutations of the character
-table**: the specification recognizes the character table, and nothing else. -/
+/-- *The matrices satisfying the specification are exactly the row permutations of the character
+table*: the specification recognizes the character table, and nothing else. -/
 theorem isCharacterTableSpec_iff_exists_perm :
     IsCharacterTableSpec G M ↔ ∃ σ : Equiv.Perm (Fin (Nat.card (ConjClasses G))),
       M = (characterTable ℂ G).submatrix σ id :=
@@ -327,7 +336,7 @@ theorem isCharacterTableSpec_iff_exists_perm :
     rintro ⟨σ, rfl⟩
     exact (isCharacterTableSpec_characterTable G).submatrix σ⟩
 
-/-- **Any two matrices satisfying the specification differ by a permutation of rows.** Both are the
+/-- *Any two matrices satisfying the specification differ by a permutation of rows.* Both are the
 character table up to such a permutation, so a solver that returns a matrix passing the checker has
 returned the same table as any other. -/
 theorem IsCharacterTableSpec.exists_perm_eq
@@ -338,8 +347,8 @@ theorem IsCharacterTableSpec.exists_perm_eq
   obtain ⟨τ, rfl⟩ := isCharacterTableSpec_iff_exists_perm.mp hN
   exact ⟨τ⁻¹ * σ, by ext i C; simp⟩
 
-/-- **The identity column of a matrix satisfying the specification sums to the sum of the character
-degrees**: it is the identity column of the character table with its rows permuted. -/
+/-- *The identity column of a matrix satisfying the specification sums to the sum of the character
+degrees*: it is the identity column of the character table with its rows permuted. -/
 theorem IsCharacterTableSpec.sum_apply_mk_one_eq_sum_characterDegree
     (hM : IsCharacterTableSpec G M) :
     ∑ i, M i (ConjClasses.mk 1) = ∑ i, (characterDegree ℂ (G := G) i : ℂ) := by
@@ -347,8 +356,9 @@ theorem IsCharacterTableSpec.sum_apply_mk_one_eq_sum_characterDegree
   simp only [Matrix.submatrix_apply, id_eq, characterTable_one]
   exact Equiv.sum_comp σ fun i => (characterDegree ℂ (G := G) i : ℂ)
 
-/-- **The rows of a matrix satisfying the specification are the irreducible characters**: the
-irreducible characters of `G` are exactly the class functions `g ↦ M i (ConjClasses.mk g)`. -/
+/-- *The rows of a matrix satisfying the specification are the irreducible characters*: the
+irreducible characters of {lean}`G` are exactly the class functions
+{lean}`fun (i : Fin (Nat.card (ConjClasses G))) (g : G) => M i (ConjClasses.mk g)`. -/
 theorem IsCharacterTableSpec.irreducibleCharacters_eq_range (hM : IsCharacterTableSpec G M) :
     irreducibleCharacters ℂ G = Set.range fun i g => M i (ConjClasses.mk g) := by
   obtain ⟨σ, rfl⟩ := characterTable_unique_rows hM

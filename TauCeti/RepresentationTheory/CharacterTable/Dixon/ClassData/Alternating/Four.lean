@@ -7,40 +7,43 @@ module
 
 public import Mathlib.GroupTheory.SpecificGroups.Alternating
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable conjugacy-class data for the alternating group of degree four
 
-The alternating group `A₄` has four conjugacy classes: the identity, the three double
+The alternating group $`A_4` has four conjugacy classes: the identity, the three double
 transpositions, and two classes of four three-cycles.  This file gives those classes the executable
 numbering needed by the Dixon--Schneider character-table algorithm.  The representatives are
 
 * the identity;
-* `(0 1)(2 3)`;
-* the cycle `(0 1 2)`;
-* its inverse `(0 2 1)`.
+* $`(0\ 1)(2\ 3)`;
+* the cycle $`(0\ 1\ 2)`;
+* its inverse $`(0\ 2\ 1)`.
 
-The two classes of three-cycles are distinct in `A₄`, although they fuse in the symmetric group.
+The two classes of three-cycles are distinct in $`A_4`, although they fuse in the symmetric group.
 Their separation is the source of the conjugate pair of nontrivial linear characters in the
 cyclotomic character table.
 
 ## Main definitions
 
-* `TauCeti.alternatingGroupFourDoubleTransposition` and
-  `TauCeti.alternatingGroupFourThreeCycle`: the chosen nonidentity representatives.
-* `TauCeti.alternatingGroupFourClassData`: the executable four-class numbering.
+* {forward}`TauCeti.alternatingGroupFourDoubleTransposition` and
+  {forward}`TauCeti.alternatingGroupFourThreeCycle`: the chosen nonidentity representatives.
+* {forward}`TauCeti.alternatingGroupFourClassData`: the executable four-class numbering.
 
 ## Main results
 
-* `TauCeti.numClasses_alternatingGroupFourClassData`: `A₄` has four conjugacy classes.
-* `TauCeti.card_classFinset_alternatingGroupFourClassData`: their sizes, in the chosen order, are
-  `1`, `3`, `4`, and `4`.
-* `TauCeti.natCard_alternatingGroup_four`: `A₄` has order twelve.
-* `TauCeti.exponent_alternatingGroup_four`: the exponent of `A₄` is six.
+* {forward}`TauCeti.numClasses_alternatingGroupFourClassData`: $`A_4` has four conjugacy classes.
+* {forward}`TauCeti.card_classFinset_alternatingGroupFourClassData`: their sizes, in the chosen
+  order, are $`1`, $`3`, $`4`, and $`4`.
+* {forward}`TauCeti.natCard_alternatingGroup_four`: $`A_4` has order twelve.
+* {forward}`TauCeti.exponent_alternatingGroup_four`: the exponent of $`A_4` is six.
 
 ## References
 
-See J.-P. Serre, *Linear Representations of Finite Groups*, §5.2.
+See J.-P. Serre, _Linear Representations of Finite Groups_, §5.2.
 -/
 
 public section
@@ -49,15 +52,15 @@ namespace TauCeti
 
 open Equiv
 
-/-- The double transposition `(0 1)(2 3)` in `A₄`. -/
+/-- The double transposition $`(0\ 1)(2\ 3)` in $`A_4`. -/
 @[expose] def alternatingGroupFourDoubleTransposition : alternatingGroup (Fin 4) :=
   ⟨Equiv.swap (0 : Fin 4) 1 * Equiv.swap 2 3, by simp⟩
 
-/-- The three-cycle `(0 1 2)` in `A₄`. -/
+/-- The three-cycle $`(0\ 1\ 2)` in $`A_4`. -/
 @[expose] def alternatingGroupFourThreeCycle : alternatingGroup (Fin 4) :=
   ⟨Fin.cycleRange 2, by simp⟩
 
-/-- Executable conjugacy-class data for `A₄`, ordered as the identity, the double
+/-- Executable conjugacy-class data for $`A_4`, ordered as the identity, the double
 transpositions, one class of three-cycles, and the inverse class of three-cycles. -/
 @[expose] def alternatingGroupFourClassData : ClassData (alternatingGroup (Fin 4)) where
   reps := [1, alternatingGroupFourDoubleTransposition, alternatingGroupFourThreeCycle,
@@ -65,7 +68,7 @@ transpositions, one class of three-cycles, and the inverse class of three-cycles
   pairwise_not_isConj := by decide
   exists_isConj := by decide
 
-/-- The representatives in the executable `A₄` class data, in their defining order. -/
+/-- The representatives in the executable $`A_4` class data, in their defining order. -/
 @[simp]
 theorem reps_alternatingGroupFourClassData :
     alternatingGroupFourClassData.reps =
@@ -79,14 +82,14 @@ theorem numClasses_alternatingGroupFourClassData :
     alternatingGroupFourClassData.numClasses = 4 := by
   rfl
 
-/-- The four numbered conjugacy classes of `A₄` have sizes `1`, `3`, `4`, and `4`. -/
+/-- The four numbered conjugacy classes of $`A_4` have sizes $`1`, $`3`, $`4`, and $`4`. -/
 @[simp]
 theorem card_classFinset_alternatingGroupFourClassData
     (i : Fin alternatingGroupFourClassData.numClasses) :
     (alternatingGroupFourClassData.classFinset i).card = ![1, 3, 4, 4] i := by
   fin_cases i <;> decide
 
-/-- The ordered list of conjugacy-class sizes of `A₄` is `[1, 3, 4, 4]`. -/
+/-- The ordered list of conjugacy-class sizes of $`A_4` is $`[1, 3, 4, 4]`. -/
 @[simp]
 theorem card_classes_alternatingGroupFourClassData :
     alternatingGroupFourClassData.classes.map Finset.card = [1, 3, 4, 4] := by
@@ -113,7 +116,7 @@ private theorem alternatingGroupFourThreeCycle_inv_pow_six :
     alternatingGroupFourThreeCycle⁻¹ ^ 6 = 1 := by
   decide
 
-/-- The alternating group of degree four has order twelve: half of `4! = 24`. -/
+/-- The alternating group of degree four has order twelve: half of $`4! = 24`. -/
 theorem natCard_alternatingGroup_four : Nat.card (alternatingGroup (Fin 4)) = 12 := by
   rw [nat_card_alternatingGroup, Nat.card_eq_fintype_card, Fintype.card_fin]
   rfl

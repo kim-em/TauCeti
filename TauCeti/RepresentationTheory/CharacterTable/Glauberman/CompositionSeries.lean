@@ -9,48 +9,57 @@ public import TauCeti.GroupTheory.CompositionSeries.Basic
 public import TauCeti.GroupTheory.GroupAction.FixedPoints
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Correspondence
 import TauCeti.GroupTheory.Solvable.Composition.Series
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glauberman's correspondence along a composition series
 
-Let a finite solvable group `S` act on a finite group `Γ` with coprime orders, and let
-`1 = S₀ ⊴ S₁ ⊴ ⋯ ⊴ S_m = S` be a composition series of `S`. Each factor `S_{i+1} ⧸ S_i` is
-cyclic of prime order and acts on `C_Γ(S_i)` coprimely, with fixed subgroup `C_Γ(S_{i+1})`.
-Glauberman's construction (Glauberman 1968, Definition (a), p. 1477) starts from an irreducible
-character `θ` of `C_Γ(S)` and walks down the series: the character `θ_i` of `C_Γ(S_i)` is the
-inverse cyclic correspondent (`TauCeti.cyclicCorrespondentInv`) of `θ_{i+1}` for the factor
-`S_{i+1} ⧸ S_i` acting on `C_Γ(S_i)`, and `Λ(θ) = θ_0` is a character of `C_Γ(1) = Γ`.
+Let a finite solvable group $`S` act on a finite group $`\Gamma` with coprime orders, and let
+$`1 = S_0 \trianglelefteq S_1 \trianglelefteq \cdots \trianglelefteq S_m = S` be a composition
+series of $`S`. Each factor $`S_{i+1} / S_i` is cyclic of prime order and acts on $`C_{\Gamma}(S_i)`
+coprimely, with fixed subgroup $`C_{\Gamma}(S_{i+1})`. Glauberman's construction (Glauberman 1968,
+Definition (a), p. 1477) starts from an irreducible character $`\theta` of $`C_{\Gamma}(S)` and
+walks down the series: the character $`\theta_i` of $`C_{\Gamma}(S_i)` is the inverse cyclic
+correspondent ({name}`TauCeti.cyclicCorrespondentInv`) of $`\theta_{i+1}` for the factor
+$`S_{i+1} / S_i` acting on $`C_{\Gamma}(S_i)`, and $`\Lambda(\theta) = \theta_0` is a character of
+$`C_{\Gamma}(1) = \Gamma`.
 
-The characters `θ_i` live on different subgroups of `Γ`, so we record each of them as a function
-on `Γ`, extended by zero off its subgroup; only its restriction to `C_Γ(S_i)` matters.
+The characters $`\theta_i` live on different subgroups of $`\Gamma`, so we record each of them as a
+function on $`\Gamma`, extended by zero off its subgroup; only its restriction to $`C_{\Gamma}(S_i)`
+matters.
 
 ## Main definitions
 
-* `TauCeti.glaubermanStep U T μ`: for subgroups `U ≤ T` of `S` with `U` normal in `T`, the inverse
-  cyclic correspondent, for `T ⧸ U` acting on `C_Γ(U)`, of the restriction of `μ` to `C_Γ(T)`.
-* `TauCeti.GroupCompositionSeries.glaubermanStage s θ i`: the character `θ_i` of `C_Γ(S_i)`.
-* `TauCeti.GroupCompositionSeries.glaubermanLift s θ`: Glauberman's character `Λ(θ)` of `Γ`.
+* {forward}`TauCeti.glaubermanStep` $`U`, $`T`, $`\mu`: for subgroups $`U \le T` of $`S` with
+  $`U` normal in $`T`, the inverse cyclic correspondent, for $`T / U` acting on $`C_{\Gamma}(U)`,
+  of the restriction of $`\mu` to $`C_{\Gamma}(T)`.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanStage` $`s`, $`\theta`, $`i`: the character
+  $`\theta_i` of $`C_{\Gamma}(S_i)`.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanLift` $`s`, $`\theta`: Glauberman's character
+  $`\Lambda(\theta)` of $`\Gamma`.
 
 ## Main results
 
-* `TauCeti.GroupCompositionSeries.glaubermanStage_mem_irreducibleCharacters`: every stage `θ_i`
-  is an irreducible character of `C_Γ(S_i)`.
-* `TauCeti.GroupCompositionSeries.glaubermanLift_mem_irreducibleCharacters`: `Λ(θ)` is an
-  irreducible character of `Γ`.
-* `TauCeti.glaubermanStep_mem_irreducibleCharacters` and
-  `TauCeti.eqOn_of_eqOn_glaubermanStep`: one step takes irreducible characters to irreducible
-  characters, injectively.
-* `TauCeti.GroupCompositionSeries.glaubermanStage_apply_of_notMem` and
-  `TauCeti.GroupCompositionSeries.glaubermanStage_eq_of_eqOn`: each stage `θ_i` vanishes off
-  `C_Γ(S_i)`, so stages are determined by their values on `C_Γ(S_i)`.
-* `TauCeti.GroupCompositionSeries.glaubermanLift_injOn`: `Λ` is injective on the irreducible
-  characters of `C_Γ(S)`.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanStage_mem_irreducibleCharacters`: every stage
+  $`\theta_i` is an irreducible character of $`C_{\Gamma}(S_i)`.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanLift_mem_irreducibleCharacters`:
+  $`\Lambda(\theta)` is an irreducible character of $`\Gamma`.
+* {forward}`TauCeti.glaubermanStep_mem_irreducibleCharacters` and
+  {forward}`TauCeti.eqOn_of_eqOn_glaubermanStep`: one step takes irreducible characters to
+  irreducible characters, injectively.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanStage_apply_of_notMem` and
+  {forward}`TauCeti.GroupCompositionSeries.glaubermanStage_eq_of_eqOn`: each stage $`\theta_i`
+  vanishes off $`C_{\Gamma}(S_i)`, so stages are determined by their values on $`C_{\Gamma}(S_i)`.
+* {forward}`TauCeti.GroupCompositionSeries.glaubermanLift_injOn`: $`\Lambda` is injective on the
+  irreducible characters of $`C_{\Gamma}(S)`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Definition (a), p. 1477.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 13.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 13.
 -/
 
 public section
@@ -61,23 +70,24 @@ namespace TauCeti
 
 variable {k Γ S : Type*} [Field k] [Group Γ] [Group S] [MulDistribMulAction S Γ]
 
-/-- **One step of Glauberman's composition-series construction.** For subgroups `U ≤ T` of `S`
-with `U` normal in `T`, the quotient `T ⧸ U` acts on `C_Γ(U)` with fixed subgroup `C_Γ(T)`. For
-a function `μ` on `Γ`, this is the inverse cyclic correspondent, for `T ⧸ U` acting on `C_Γ(U)`,
-of the restriction of `μ` to `C_Γ(T)`, extended by zero to `Γ`. When moreover `U ≤ T`, `T ⧸ U`
-is cyclic, `T` is finite of order coprime to `|Γ|`, `Γ` is finite, `k` is algebraically closed of
-characteristic zero and the restriction of `μ` to `C_Γ(T)` is an irreducible character, its
-restriction to `C_Γ(U)` is an irreducible character of `C_Γ(U)`
-(`TauCeti.glaubermanStep_mem_irreducibleCharacters`). -/
+/-- *One step of Glauberman's composition-series construction.* For subgroups $`U \le T` of
+{lean}`S` with {lean}`U` normal in {lean}`T`, the quotient $`T / U` acts on $`C_{\Gamma}(U)` with
+fixed subgroup $`C_{\Gamma}(T)`. For a function {lean}`μ` on {lean}`Γ`, this is the inverse cyclic
+correspondent, for $`T / U` acting on $`C_{\Gamma}(U)`, of the restriction of {lean}`μ` to
+$`C_{\Gamma}(T)`, extended by zero to {lean}`Γ`. When moreover $`U \le T`, $`T / U` is cyclic,
+{lean}`T` is finite of order coprime to $`|\Gamma|`, {lean}`Γ` is finite, {lean}`k` is algebraically
+closed of characteristic zero and the restriction of {lean}`μ` to $`C_{\Gamma}(T)` is an irreducible
+character, its restriction to $`C_{\Gamma}(U)` is an irreducible character of $`C_{\Gamma}(U)`
+({forward}`TauCeti.glaubermanStep_mem_irreducibleCharacters`). -/
 noncomputable def glaubermanStep (U T : Subgroup S) [(U.subgroupOf T).Normal] (μ : Γ → k) :
     Γ → k :=
   Function.extend (fun x : FixedPoints.subgroup (U.subgroupOf T) Γ ↦ (x : Γ))
     (cyclicCorrespondentInv (T ⧸ U.subgroupOf T)
       fun t ↦ μ ((t : FixedPoints.subgroup (U.subgroupOf T) Γ) : Γ)) 0
 
-/-- On the fixed subgroup of `U`, viewed as a subgroup of `T` (this is `C_Γ(U)` when `U ≤ T`, by
-`FixedPoints.subgroup_subgroupOf`), the step is the inverse cyclic correspondent of the
-restriction of `μ`. -/
+/-- On the fixed subgroup of {lean}`U`, viewed as a subgroup of {lean}`T` (this is $`C_{\Gamma}(U)`
+when $`U \le T`, by {name}`FixedPoints.subgroup_subgroupOf`), the step is the inverse cyclic
+correspondent of the restriction of {lean}`μ`. -/
 @[simp]
 theorem glaubermanStep_apply_coe (U T : Subgroup S) [(U.subgroupOf T).Normal] (μ : Γ → k)
     (x : FixedPoints.subgroup (U.subgroupOf T) Γ) :
@@ -85,14 +95,14 @@ theorem glaubermanStep_apply_coe (U T : Subgroup S) [(U.subgroupOf T).Normal] (�
       (fun t ↦ μ ((t : FixedPoints.subgroup (U.subgroupOf T) Γ) : Γ)) x :=
   Subtype.val_injective.extend_apply _ _ x
 
-/-- Off the fixed subgroup of `U`, viewed as a subgroup of `T`, the step vanishes. -/
+/-- Off the fixed subgroup of {lean}`U`, viewed as a subgroup of {lean}`T`, the step vanishes. -/
 @[simp]
 theorem glaubermanStep_apply_of_notMem (U T : Subgroup S) [(U.subgroupOf T).Normal] (μ : Γ → k)
     {x : Γ} (hx : x ∉ FixedPoints.subgroup (U.subgroupOf T) Γ) : glaubermanStep U T μ x = 0 :=
   Function.extend_apply' _ _ _ fun ⟨y, hy⟩ ↦ hx (hy ▸ y.property)
 
-/-- For `U ≤ T`, on `C_Γ(U)` the step is the inverse cyclic correspondent of the restriction
-of `μ`. -/
+/-- For $`U \le T`, on $`C_{\Gamma}(U)` the step is the inverse cyclic correspondent of the
+restriction of {lean}`μ`. -/
 theorem glaubermanStep_apply_of_mem_fixedPoints {U T : Subgroup S} [(U.subgroupOf T).Normal]
     (hUT : U ≤ T) (μ : Γ → k) {x : Γ} (hx : x ∈ FixedPoints.subgroup U Γ) :
     glaubermanStep U T μ x = cyclicCorrespondentInv (T ⧸ U.subgroupOf T)
@@ -101,15 +111,16 @@ theorem glaubermanStep_apply_of_mem_fixedPoints {U T : Subgroup S} [(U.subgroupO
         FixedPoints.subgroup (U.subgroupOf T) Γ) :=
   glaubermanStep_apply_coe U T μ ⟨x, _⟩
 
-/-- For `U ≤ T`, the step vanishes off `C_Γ(U)`. -/
+/-- For $`U \le T`, the step vanishes off $`C_{\Gamma}(U)`. -/
 theorem glaubermanStep_apply_of_notMem_fixedPoints {U T : Subgroup S} [(U.subgroupOf T).Normal]
     (hUT : U ≤ T) (μ : Γ → k) {x : Γ} (hx : x ∉ FixedPoints.subgroup U Γ) :
     glaubermanStep U T μ x = 0 :=
   glaubermanStep_apply_of_notMem U T μ (by rwa [FixedPoints.subgroup_subgroupOf hUT])
 
-/-- The restriction to `C_Γ(T)` of `μ`, read on the fixed points of `T ⧸ U.subgroupOf T`
-in the fixed subgroup of `U`, viewed as a subgroup of `T` (this is `C_Γ(U)` when `U ≤ T`),
-is an irreducible character there when it is one of `C_Γ(T)`. -/
+/-- The restriction to $`C_{\Gamma}(T)` of {lean}`μ`, read on the fixed points of
+{lean}`T ⧸ U.subgroupOf T` in the fixed subgroup of {lean}`U`, viewed as a subgroup of {lean}`T`
+(this is $`C_{\Gamma}(U)` when $`U \le T`), is an irreducible character there when it is one of
+$`C_{\Gamma}(T)`. -/
 theorem _root_.Subgroup.restrict_quotientFixedPoints_mem_irreducibleCharacters (U T : Subgroup S)
     [(U.subgroupOf T).Normal] {μ : Γ → k}
     (hμ : (fun x : FixedPoints.subgroup T Γ ↦ μ x) ∈
@@ -124,66 +135,67 @@ namespace GroupCompositionSeries
 
 variable (s : GroupCompositionSeries S)
 
-/-- **The stages of Glauberman's composition-series construction** (Glauberman 1968,
-Definition (a), p. 1477). For a character `θ` of `C_Γ(S)`, the stage at the top of the series is
-`θ`, extended by zero to `Γ`, and the stage at `S_i` is `glaubermanStep S_i S_{i+1}` applied to
-the stage at `S_{i+1}`. Its restriction to `C_Γ(S_i)` is an irreducible character when `S` is
-solvable of order coprime to `|Γ|` and `θ` is irreducible
-(`TauCeti.GroupCompositionSeries.glaubermanStage_mem_irreducibleCharacters`). -/
+/-- *The stages of Glauberman's composition-series construction* (Glauberman 1968, Definition (a),
+p. 1477). For a character {lean}`θ` of $`C_{\Gamma}(S)`, the stage at the top of the series is
+{lean}`θ`, extended by zero to {lean}`Γ`, and the stage at $`S_i` is
+{name}`TauCeti.glaubermanStep` for $`S_i` and $`S_{i+1}` applied to the stage at $`S_{i+1}`. Its
+restriction to $`C_{\Gamma}(S_i)` is an irreducible character when {lean}`S` is solvable of order
+coprime to $`|\Gamma|` and {lean}`θ` is irreducible
+({forward}`TauCeti.GroupCompositionSeries.glaubermanStage_mem_irreducibleCharacters`). -/
 noncomputable def glaubermanStage (θ : FixedPoints.subgroup S Γ → k)
     (i : Fin (s.length + 1)) : Γ → k :=
   Fin.reverseInduction (motive := fun _ ↦ Γ → k)
     (Function.extend (fun x : FixedPoints.subgroup S Γ ↦ (x : Γ)) θ 0)
     (fun i μ ↦ glaubermanStep (s i.castSucc) (s i.succ) μ) i
 
-/-- **Glauberman's character `Λ(θ)` of `Γ`** attached to a composition series of `S` and a
-character `θ` of `C_Γ(S)`: the bottom stage of the construction, on `C_Γ(1) = Γ`
-(Glauberman 1968, Definition (a), p. 1477). -/
+/-- *Glauberman's character $`\Lambda(\theta)` of {lean}`Γ`* attached to a composition series of
+{lean}`S` and a character {lean}`θ` of $`C_{\Gamma}(S)`: the bottom stage of the construction, on
+$`C_{\Gamma}(1) = \Gamma` (Glauberman 1968, Definition (a), p. 1477). -/
 noncomputable def glaubermanLift (θ : FixedPoints.subgroup S Γ → k) : Γ → k :=
   s.glaubermanStage θ 0
 
-/-- The stage at the bottom of the series is Glauberman's character `Λ(θ)`. -/
+/-- The stage at the bottom of the series is Glauberman's character $`\Lambda(\theta)`. -/
 theorem glaubermanStage_zero (θ : FixedPoints.subgroup S Γ → k) :
     s.glaubermanStage θ 0 = s.glaubermanLift θ :=
   (rfl)
 
-/-- The stage at the top of the series is `θ`, extended by zero to `Γ`. -/
+/-- The stage at the top of the series is {lean}`θ`, extended by zero to {lean}`Γ`. -/
 theorem glaubermanStage_last (θ : FixedPoints.subgroup S Γ → k) :
     s.glaubermanStage θ (Fin.last s.length) =
       Function.extend (fun x : FixedPoints.subgroup S Γ ↦ (x : Γ)) θ 0 :=
   Fin.reverseInduction_last
 
-/-- The stage at `S_i` is the step from `S_{i+1}` to `S_i` applied to the stage at `S_{i+1}`. -/
+/-- The stage at $`S_i` is the step from $`S_{i+1}` to $`S_i` applied to the stage at $`S_{i+1}`. -/
 @[simp]
 theorem glaubermanStage_castSucc (θ : FixedPoints.subgroup S Γ → k) (i : Fin s.length) :
     s.glaubermanStage θ i.castSucc =
       glaubermanStep (s i.castSucc) (s i.succ) (s.glaubermanStage θ i.succ) :=
   Fin.reverseInduction_castSucc i
 
-/-- The fixed subgroup of the top of a composition series is `C_Γ(S)`. -/
+/-- The fixed subgroup of the top of a composition series is $`C_{\Gamma}(S)`. -/
 private theorem fixedPoints_subgroup_apply_last :
     FixedPoints.subgroup (s (Fin.last s.length)) Γ = FixedPoints.subgroup S Γ := by
   rw [s.apply_last, FixedPoints.subgroup_top]
 
-/-- The fixed subgroup of the bottom of a composition series is `Γ`. -/
+/-- The fixed subgroup of the bottom of a composition series is {lean}`Γ`. -/
 private theorem fixedPoints_subgroup_apply_zero :
     FixedPoints.subgroup (s 0) Γ = ⊤ := by
   rw [s.apply_zero, FixedPoints.subgroup_bot]
 
-/-- The stage at the top of the series restricts to `θ` on `C_Γ(S)`. -/
+/-- The stage at the top of the series restricts to {lean}`θ` on $`C_{\Gamma}(S)`. -/
 @[simp]
 theorem glaubermanStage_last_apply (θ : FixedPoints.subgroup S Γ → k)
     (x : FixedPoints.subgroup S Γ) : s.glaubermanStage θ (Fin.last s.length) x = θ x := by
   rw [glaubermanStage_last]
   exact Subtype.val_injective.extend_apply _ _ x
 
-/-- The stage at the top of the series vanishes off `C_Γ(S)`. -/
+/-- The stage at the top of the series vanishes off $`C_{\Gamma}(S)`. -/
 theorem glaubermanStage_last_apply_of_notMem (θ : FixedPoints.subgroup S Γ → k) {x : Γ}
     (hx : x ∉ FixedPoints.subgroup S Γ) : s.glaubermanStage θ (Fin.last s.length) x = 0 := by
   rw [glaubermanStage_last]
   exact Function.extend_apply' _ _ _ fun ⟨y, hy⟩ ↦ hx (hy ▸ y.property)
 
-/-- Every stage vanishes off its subgroup: the stage at `S_i` is zero off `C_Γ(S_i)`. -/
+/-- Every stage vanishes off its subgroup: the stage at $`S_i` is zero off $`C_{\Gamma}(S_i)`. -/
 theorem glaubermanStage_apply_of_notMem (θ : FixedPoints.subgroup S Γ → k)
     (i : Fin (s.length + 1)) {x : Γ} (hx : x ∉ FixedPoints.subgroup (s i) Γ) :
     s.glaubermanStage θ i x = 0 := by
@@ -195,8 +207,8 @@ theorem glaubermanStage_apply_of_notMem (θ : FixedPoints.subgroup S Γ → k)
     rw [glaubermanStage_castSucc]
     exact glaubermanStep_apply_of_notMem_fixedPoints (s.step i).lt.le _ hx
 
-/-- Two stages at `S_i` are equal as soon as they agree on `C_Γ(S_i)`, since both vanish off
-it. -/
+/-- Two stages at $`S_i` are equal as soon as they agree on $`C_{\Gamma}(S_i)`, since both vanish
+off it. -/
 theorem glaubermanStage_eq_of_eqOn {θ η : FixedPoints.subgroup S Γ → k} {i : Fin (s.length + 1)}
     (h : Set.EqOn (s.glaubermanStage θ i) (s.glaubermanStage η i) (FixedPoints.subgroup (s i) Γ)) :
     s.glaubermanStage θ i = s.glaubermanStage η i := by
@@ -209,9 +221,9 @@ end GroupCompositionSeries
 
 variable [IsAlgClosed k] [CharZero k] [Finite Γ]
 
-/-- **One step preserves irreducibility.** If `T ⧸ U` is cyclic and `T` has order coprime to
-`|Γ|`, and the restriction of `μ` to `C_Γ(T)` is an irreducible character, then the restriction
-of `glaubermanStep U T μ` to `C_Γ(U)` is an irreducible character. -/
+/-- *One step preserves irreducibility.* If $`T / U` is cyclic and {lean}`T` has order coprime to
+$`|\Gamma|`, and the restriction of {lean}`μ` to $`C_{\Gamma}(T)` is an irreducible character, then
+the restriction of {lean}`glaubermanStep U T μ` to $`C_{\Gamma}(U)` is an irreducible character. -/
 theorem glaubermanStep_mem_irreducibleCharacters {U T : Subgroup S} [Finite T]
     [(U.subgroupOf T).Normal]
     [IsCyclic (T ⧸ U.subgroupOf T)] (hUT : U ≤ T) (hcop : (Nat.card Γ).Coprime (Nat.card T))
@@ -227,8 +239,8 @@ theorem glaubermanStep_mem_irreducibleCharacters {U T : Subgroup S} [Finite T]
       (FixedPoints.coprime_natCard_quotient hcop)
       (Subgroup.restrict_quotientFixedPoints_mem_irreducibleCharacters U T hμ))).1
 
-/-- **One step is injective.** Two functions whose restrictions to `C_Γ(T)` are irreducible
-characters, and whose steps agree on `C_Γ(U)`, agree on `C_Γ(T)`. -/
+/-- *One step is injective.* Two functions whose restrictions to $`C_{\Gamma}(T)` are irreducible
+characters, and whose steps agree on $`C_{\Gamma}(U)`, agree on $`C_{\Gamma}(T)`. -/
 theorem eqOn_of_eqOn_glaubermanStep {U T : Subgroup S} [Finite T] [(U.subgroupOf T).Normal]
     [IsCyclic (T ⧸ U.subgroupOf T)] (hUT : U ≤ T) (hcop : (Nat.card Γ).Coprime (Nat.card T))
     {μ ν : Γ → k}
@@ -252,9 +264,9 @@ namespace GroupCompositionSeries
 
 variable [Finite S] (s : GroupCompositionSeries S) [Group.IsSolvable S]
 
-/-- **Every stage is irreducible.** For `S` solvable of order coprime to `|Γ|` and an irreducible
-character `θ` of `C_Γ(S)`, the stage `θ_i` of Glauberman's construction restricts to an
-irreducible character of `C_Γ(S_i)`. -/
+/-- *Every stage is irreducible.* For {lean}`S` solvable of order coprime to $`|\Gamma|` and an
+irreducible character {lean}`θ` of $`C_{\Gamma}(S)`, the stage $`\theta_i` of Glauberman's
+construction restricts to an irreducible character of $`C_{\Gamma}(S_i)`. -/
 theorem glaubermanStage_mem_irreducibleCharacters (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {θ : FixedPoints.subgroup S Γ → k}
     (hθ : θ ∈ irreducibleCharacters k (FixedPoints.subgroup S Γ)) (i : Fin (s.length + 1)) :
@@ -270,9 +282,10 @@ theorem glaubermanStage_mem_irreducibleCharacters (hcop : (Nat.card Γ).Coprime 
     exact glaubermanStep_mem_irreducibleCharacters (s.step i).lt.le
       (hcop.coprime_dvd_right (s i.succ).card_subgroup_dvd_card) ih
 
-/-- **Glauberman's character `Λ(θ)` is irreducible** (Glauberman 1968, Definition (a), p. 1477):
-for `S` solvable of order coprime to `|Γ|` and an irreducible character `θ` of `C_Γ(S)`, the
-character `Λ(θ)` built along any composition series of `S` is an irreducible character of `Γ`. -/
+/-- *Glauberman's character $`\Lambda(\theta)` is irreducible* (Glauberman 1968, Definition (a), p.
+1477): for {lean}`S` solvable of order coprime to $`|\Gamma|` and an irreducible character {lean}`θ`
+of $`C_{\Gamma}(S)`, the character $`\Lambda(\theta)` built along any composition series of
+{lean}`S` is an irreducible character of {lean}`Γ`. -/
 theorem glaubermanLift_mem_irreducibleCharacters (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {θ : FixedPoints.subgroup S Γ → k}
     (hθ : θ ∈ irreducibleCharacters k (FixedPoints.subgroup S Γ)) :
@@ -281,8 +294,8 @@ theorem glaubermanLift_mem_irreducibleCharacters (hcop : (Nat.card Γ).Coprime (
   rw [restrict_mem_irreducibleCharacters_congr s.fixedPoints_subgroup_apply_zero] at h
   exact (topEquiv (G := Γ)).comp_mem_irreducibleCharacters_iff.1 h
 
-/-- **Glauberman's construction is injective** on the irreducible characters of `C_Γ(S)`, for `S`
-solvable of order coprime to `|Γ|` and any composition series of `S`. -/
+/-- *Glauberman's construction is injective* on the irreducible characters of $`C_{\Gamma}(S)`, for
+{lean}`S` solvable of order coprime to $`|\Gamma|` and any composition series of {lean}`S`. -/
 theorem glaubermanLift_injOn (hcop : (Nat.card Γ).Coprime (Nat.card S)) :
     Set.InjOn (s.glaubermanLift (k := k) (Γ := Γ))
       (irreducibleCharacters k (FixedPoints.subgroup S Γ)) := by

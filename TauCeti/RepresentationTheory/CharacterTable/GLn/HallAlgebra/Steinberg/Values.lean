@@ -11,57 +11,67 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Steinb
 import TauCeti.LinearAlgebra.Lagrange
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Semisimple
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Torus.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Steinberg class function of `GL_{n+1}(k)` and its values
+# The Steinberg class function of $`\operatorname{GL}_{n+1}(k)` and its values
 
-Over a finite field `k`, the **Steinberg class function**
-`TauCeti.HallAlgebra.steinbergClassFunction` on `GL (Fin (n + 1)) k` is the alternating sum
-`∑ s : Finset (Fin n), (-1) ^ (n - s.card) • P_s.indClassFunction 1`, where
-`P_s := blockTriangularGroup k (fun i ↦ (s.filter (·.castSucc < i)).card)` is the standard
-parabolic (block-triangular) subgroup determined by the cut set `s`.
+Over a finite field $`k`, the *Steinberg class function*
+{forward}`TauCeti.HallAlgebra.steinbergClassFunction` on
+$`\operatorname{GL}(\operatorname{Fin}(n + 1), k)` is the alternating sum
+$`\sum_{s \subseteq \operatorname{Fin}(n)} (-1)^{n - |s|} \cdot \operatorname{indClassFunction}_{P_s}(1)`,
+where
+$`P_s := \operatorname{blockTriangularGroup}(k, i \mapsto |\{j \in s : \operatorname{castSucc}(j) < i\}|)`
+is the standard parabolic (block-triangular) subgroup determined by the cut set $`s`.
 
-Reading `TauCeti.HallAlgebra.toClassFunction_moebius_eq_sum_indClassFunction` in terms of
-`steinbergClassFunction` gives `moebius.toClassFunction (Fin (n + 1)) = (-1) ^ (n + 1) • St_{n+1}`
-and transfers the vanishing and torus-value formulas for `moebius` directly to `St_{n+1}`:
-* `St_{n+1}` vanishes on every `g ∈ GL (Fin (n + 1)) k` whose endomorphism `Matrix.toLin' g.val`
-  is not semisimple.
-* If `z` generates a finite field extension `F = k[z]` and `Matrix.toLin' g.val` is conjugate over
-  `k` to multiplication by `z` on a finite-dimensional `F`-vector space `V` of dimension `d`, then
-  `St_{n+1}(g) = (-1) ^ (n + 1 + d) * |F| ^ binom(d, 2)` (equivalently
-  `(-1) ^ (n + 1) * ∏_{0 ≤ i < d} (-|F| ^ i)`).
-* At an element with irreducible characteristic polynomial, `St_{n+1}(g) = (-1)^n` by
-  `Matrix.GeneralLinearGroup.steinbergClassFunction_apply_of_irreducible_charpoly`.
-* At the identity, `St_{n+1}(1) = |k| ^ binom(n + 1, 2)`.
+Reading {name}`TauCeti.HallAlgebra.toClassFunction_moebius_eq_sum_indClassFunction` in terms of
+{forward (full := TauCeti.HallAlgebra.steinbergClassFunction)}`steinbergClassFunction` gives
+$`\operatorname{toClassFunction}(\operatorname{moebius}, \operatorname{Fin}(n + 1)) = (-1)^{n + 1} \cdot \mathrm{St}_{n+1}`
+and transfers the vanishing and torus-value formulas for
+{name (full := TauCeti.HallAlgebra.moebius)}`moebius` directly to $`\mathrm{St}_{n+1}`:
+* $`\mathrm{St}_{n+1}` vanishes on every $`g \in \operatorname{GL}(\operatorname{Fin}(n + 1), k)`
+  whose endomorphism {name}`Matrix.toLin'` of the matrix {name}`Units.val` $`g` is not semisimple.
+* If $`z` generates a finite field extension $`F = k[z]` and {name}`Matrix.toLin'` of the matrix
+  {name}`Units.val` $`g` is conjugate over $`k` to multiplication by $`z` on a finite-dimensional
+  $`F`-vector space $`V` of dimension $`d`, then
+  $`\mathrm{St}_{n+1}(g) = (-1)^{n + 1 + d} \cdot |F|^{\binom{d}{2}}` (equivalently
+  $`(-1)^{n + 1} \cdot \prod_{0 \le i < d} (-|F|^i)`).
+* At an element with irreducible characteristic polynomial, $`\mathrm{St}_{n+1}(g) = (-1)^n` by
+  {forward}`Matrix.GeneralLinearGroup.steinbergClassFunction_apply_of_irreducible_charpoly`.
+* At the identity, $`\mathrm{St}_{n+1}(1) = |k|^{\binom{n + 1}{2}}`.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.steinbergClassFunction`: the alternating sum of parabolic permutation
-  characters on `GL (Fin (n + 1)) k`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction`: the alternating sum of parabolic
+  permutation characters on $`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.steinbergClassFunction_def`: defining parabolic-sum formula for
-  `steinbergClassFunction n`.
-* `TauCeti.HallAlgebra.toClassFunction_moebius_eq_neg_one_pow_smul_steinbergClassFunction`:
-  `moebius.toClassFunction (Fin (n + 1)) = (-1) ^ (n + 1) • steinbergClassFunction n`.
-* `TauCeti.HallAlgebra.steinbergClassFunction_eq_neg_one_pow_smul_toClassFunction_moebius`:
-  `steinbergClassFunction n = (-1) ^ (n + 1) • moebius.toClassFunction (Fin (n + 1))`.
-* `TauCeti.HallAlgebra.steinbergClassFunction_apply`: pointwise evaluation of
-  `steinbergClassFunction n` in terms of `moebius`.
-* `TauCeti.HallAlgebra.steinbergClassFunction_apply_eq_zero_of_not_isSemisimple`: vanishing of
-  `steinbergClassFunction n` off semisimple elements of `GL (Fin (n + 1)) k`.
-* `TauCeti.HallAlgebra.steinbergClassFunction_apply_of_lsmul`: value of `steinbergClassFunction n`
-  on an element conjugate to scalar multiplication by a primitive element `z` of a finite extension
-  `F = k[z]` on an `F`-vector space `V`.
-* `TauCeti.HallAlgebra.steinbergClassFunction_apply_one`: degree formula
-  `(steinbergClassFunction n).val 1 = |k| ^ (n + 1).choose 2`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_def`: defining parabolic-sum formula for
+  $`\operatorname{steinbergClassFunction}(n)`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_moebius_eq_neg_one_pow_smul_steinbergClassFunction`:
+  $`\operatorname{toClassFunction}(\operatorname{moebius}, \operatorname{Fin}(n + 1)) = (-1)^{n + 1} \cdot \operatorname{steinbergClassFunction}(n)`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_eq_neg_one_pow_smul_toClassFunction_moebius`:
+  $`\operatorname{steinbergClassFunction}(n) = (-1)^{n + 1} \cdot \operatorname{toClassFunction}(\operatorname{moebius}, \operatorname{Fin}(n + 1))`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_apply`: pointwise evaluation of
+  $`\operatorname{steinbergClassFunction}(n)` in terms of
+  {name (full := TauCeti.HallAlgebra.moebius)}`moebius`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_apply_eq_zero_of_not_isSemisimple`: vanishing
+  of $`\operatorname{steinbergClassFunction}(n)` off semisimple elements of
+  $`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_apply_of_lsmul`: value of
+  $`\operatorname{steinbergClassFunction}(n)` on an element conjugate to scalar multiplication by a
+  primitive element $`z` of a finite extension $`F = k[z]` on an $`F`-vector space $`V`.
+* {forward}`TauCeti.HallAlgebra.steinbergClassFunction_apply_one`: degree formula
+  $`\operatorname{steinbergClassFunction}(n)(1) = |k|^{\binom{n + 1}{2}}`.
 
 ## References
 
-* R. W. Carter, *Finite groups of Lie type: conjugacy classes and complex characters*, Wiley (1985),
+* R. W. Carter, _Finite groups of Lie type: conjugacy classes and complex characters_, Wiley (1985),
   §6.4.
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 -/
 
@@ -74,16 +84,18 @@ namespace TauCeti.HallAlgebra
 
 variable {k : Type*} [Field k] [Finite k]
 
-/-- The **Steinberg class function** on `GL (Fin (n + 1)) k`, defined as the alternating sum over
-cut sets `s : Finset (Fin n)` of `(-1) ^ (n - s.card)` times the parabolic permutation character
-induced from `blockTriangularGroup k (fun i ↦ (s.filter (·.castSucc < i)).card)`. -/
+/-- The *Steinberg class function* on {lean}`GL (Fin (n + 1)) k`, defined as the alternating sum
+over cut sets $`s \subseteq \operatorname{Fin}(n)` of $`(-1)^{n - |s|}` times the parabolic
+permutation character induced from
+{lean}`fun s : Finset (Fin n) ↦ blockTriangularGroup k (fun i : Fin (n + 1) ↦ (s.filter (·.castSucc < i)).card)`.
+-/
 noncomputable def steinbergClassFunction (n : ℕ) : ClassFunction ℂ (GL (Fin (n + 1)) k) :=
   ∑ s : Finset (Fin n), (-1 : ℂ) ^ (n - s.card) •
     (blockTriangularGroup k
       (fun i : Fin (n + 1) ↦ (s.filter (·.castSucc < i)).card)).indClassFunction
         ⟨1, ClassFunction.mem_iff.mpr fun _ _ ↦ rfl⟩
 
-/-- Defining parabolic-sum formula for `steinbergClassFunction`. -/
+/-- Defining parabolic-sum formula for {name}`steinbergClassFunction`. -/
 theorem steinbergClassFunction_def (n : ℕ) :
     steinbergClassFunction (k := k) n =
       ∑ s : Finset (Fin n), (-1 : ℂ) ^ (n - s.card) •
@@ -92,8 +104,8 @@ theorem steinbergClassFunction_def (n : ℕ) :
             ⟨1, ClassFunction.mem_iff.mpr fun _ _ ↦ rfl⟩ :=
   (rfl)
 
-/-- The restriction of `moebius` to `GL (Fin (n + 1)) k` is `(-1) ^ (n + 1)` times the Steinberg
-class function. -/
+/-- The restriction of {name}`moebius` to {lean}`GL (Fin (n + 1)) k` is $`(-1)^{n + 1}` times the
+Steinberg class function. -/
 theorem toClassFunction_moebius_eq_neg_one_pow_smul_steinbergClassFunction (n : ℕ) :
     moebius.toClassFunction (Fin (n + 1)) =
       (-1 : ℂ) ^ (n + 1) • steinbergClassFunction (k := k) n := by
@@ -106,15 +118,16 @@ theorem toClassFunction_moebius_eq_neg_one_pow_smul_steinbergClassFunction (n : 
   congr 1
   omega
 
-/-- The Steinberg class function on `GL (Fin (n + 1)) k` equals `(-1) ^ (n + 1)` times the
-restriction of `moebius`. -/
+/-- The Steinberg class function on {lean}`GL (Fin (n + 1)) k` equals $`(-1)^{n + 1}` times the
+restriction of {name}`moebius`. -/
 theorem steinbergClassFunction_eq_neg_one_pow_smul_toClassFunction_moebius (n : ℕ) :
     steinbergClassFunction (k := k) n =
       (-1 : ℂ) ^ (n + 1) • moebius.toClassFunction (Fin (n + 1)) := by
   rw [toClassFunction_moebius_eq_neg_one_pow_smul_steinbergClassFunction, smul_smul, ← mul_pow]
   norm_num
 
-/-- Pointwise evaluation of `steinbergClassFunction n` in terms of `moebius`. -/
+/-- Pointwise evaluation of $`\operatorname{steinbergClassFunction}(n)` in terms of {name}`moebius`.
+-/
 theorem steinbergClassFunction_apply (n : ℕ) (g : GL (Fin (n + 1)) k) :
     (steinbergClassFunction (k := k) n).val g =
       (-1 : ℂ) ^ (n + 1) *
@@ -122,8 +135,8 @@ theorem steinbergClassFunction_apply (n : ℕ) (g : GL (Fin (n + 1)) k) :
   rw [steinbergClassFunction_eq_neg_one_pow_smul_toClassFunction_moebius]
   simp only [Submodule.coe_smul_of_tower, Pi.smul_apply, toClassFunction_apply, smul_eq_mul]
 
-/-- The Steinberg class function on `GL (Fin (n + 1)) k` vanishes at every element whose linear
-endomorphism is not semisimple. -/
+/-- The Steinberg class function on {lean}`GL (Fin (n + 1)) k` vanishes at every element whose
+linear endomorphism is not semisimple. -/
 theorem steinbergClassFunction_apply_eq_zero_of_not_isSemisimple {n : ℕ}
     {g : GL (Fin (n + 1)) k} (hg : ¬ Module.End.IsSemisimple (Matrix.toLin' g.val)) :
     (steinbergClassFunction (k := k) n).val g = 0 := by
@@ -133,11 +146,11 @@ theorem steinbergClassFunction_apply_eq_zero_of_not_isSemisimple {n : ℕ}
     exact hg (Module.End.isSemisimple_of_moebius_ne_zero _ hne)
   rw [hzero, mul_zero]
 
-/-- **Steinberg character values on primary semisimple elements.** Let `F = k[z]` be a finite
-extension generated by `z : F`, and let `g ∈ GL (Fin (n + 1)) k` be conjugate over `k` via
-`e : V ≃ₗ[k] (Fin (n + 1) → k)` to scalar multiplication by `z` on an `F`-vector space `V` of
-dimension `d = Module.finrank F V`. Then
-`St_{n+1}(g) = (-1) ^ (n + 1 + d) * |F| ^ binom(d, 2)`. -/
+/-- *Steinberg character values on primary semisimple elements.* Let $`F = k[z]` be a finite
+extension generated by $`z : F`, and let $`g \in \operatorname{GL}(\operatorname{Fin}(n + 1), k)` be
+conjugate over {lean}`k` via {lean}`e : V ≃ₗ[k] (Fin (n + 1) → k)` to scalar multiplication by
+{lean}`z` on an {lean}`F`-vector space {lean}`V` of dimension $`d` = {lean}`Module.finrank F V`.
+Then $`\mathrm{St}_{n+1}(g) = (-1)^{n + 1 + d} \cdot |F|^{\binom{d}{2}}`. -/
 theorem steinbergClassFunction_apply_of_lsmul {F V : Type*} [Field F] [Algebra k F]
     [AddCommGroup V] [Module k V] [Module F V] [IsScalarTower k F V] {n : ℕ}
     {z : F} (hz : Algebra.adjoin k {z} = ⊤) (e : V ≃ₗ[k] (Fin (n + 1) → k))
@@ -149,7 +162,8 @@ theorem steinbergClassFunction_apply_of_lsmul {F V : Type*} [Field F] [Algebra k
   rw [steinbergClassFunction_apply, ← hg, SimilarityClass.ofEnd_conj, moebius_ofEnd_lsmul hz,
     Lagrange.eval_nodal_range_pow_at_zero, ← mul_assoc, ← pow_add]
 
-/-- The degree of the Steinberg class function on `GL (Fin (n + 1)) k` is `|k| ^ binom(n + 1, 2)`.
+/-- The degree of the Steinberg class function on {lean}`GL (Fin (n + 1)) k` is
+$`|k|^{\binom{n + 1}{2}}`.
 -/
 @[simp]
 theorem steinbergClassFunction_apply_one (n : ℕ) :
@@ -161,8 +175,8 @@ theorem steinbergClassFunction_apply_one (n : ℕ) :
 end TauCeti.HallAlgebra
 
 open TauCeti.HallAlgebra in
-/-- The Steinberg class function takes value `(-1)^n` on elements of `GL_{n+1}` over a finite
-field whose characteristic polynomial is irreducible. -/
+/-- The Steinberg class function takes value $`(-1)^n` on elements of $`\operatorname{GL}_{n+1}`
+over a finite field whose characteristic polynomial is irreducible. -/
 @[simp]
 theorem Matrix.GeneralLinearGroup.steinbergClassFunction_apply_of_irreducible_charpoly
     {k : Type*} [Field k] [Finite k] {n : ℕ} (g : GL (Fin (n + 1)) k)

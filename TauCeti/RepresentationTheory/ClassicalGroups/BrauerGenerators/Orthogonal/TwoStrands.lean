@@ -10,66 +10,73 @@ import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
 import TauCeti.LinearAlgebra.Matrix.KroneckerPower.OrthogonalCommutant
 import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.PlaneRotation
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Faithful
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer duality for the orthogonal group on two strands
 
-Let `V = Rⁿ` carry its standard symmetric form. The Brauer algebra `B₂(n)` on two strands acts on
-`V ⊗ V` (`TauCeti.brauerActionOrth`) through its three diagrams: the identity, the crossing,
-which flips the two tensor factors, and the cap-cup diagram, which acts by the contraction-expansion
-`x ⊗ y ↦ (x ⬝ᵥ y) • ∑ᵢ eᵢ ⊗ eᵢ`. These operators commute with the diagonal action of the orthogonal
-group (`TauCeti.range_brauerActionOrth_le_centralizer`). This file proves the converse on two
-strands: every operator on `V ⊗ V` commuting with the orthogonal group is a combination of them,
-so the image of `B₂(n)` is the whole commutant
-(`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`). This is the two-strand
-case of Brauer's theorem that the image of `B_k(n)` is the commutant of the orthogonal group on
-`V^{⊗k}`.
+Let $`V = R^n` carry its standard symmetric form. The Brauer algebra $`B_2(n)` on two strands acts
+on $`V \otimes V` ({name}`TauCeti.brauerActionOrth`) through its three diagrams: the identity, the
+crossing, which flips the two tensor factors, and the cap-cup diagram, which acts by the
+contraction-expansion $`x \otimes y \mapsto (x \cdot y) \sum_i e_i \otimes e_i`. These operators
+commute with the diagonal action of the orthogonal group
+({name}`TauCeti.range_brauerActionOrth_le_centralizer`). This file proves the converse on two
+strands: every operator on $`V \otimes V` commuting with the orthogonal group is a combination of
+them, so the image of $`B_2(n)` is the whole commutant
+({forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`). This is the
+two-strand case of Brauer's theorem that the image of $`B_k(n)` is the commutant of the orthogonal
+group on $`V^{\otimes k}`.
 
-The theorem holds over a commutative ring without zero divisors in which `2 ≠ 0` and which
-contains a point `(c, s)` of the unit circle with `c * s ≠ 0`, for instance over any field of
-characteristic zero, with `(3 / 5, 4 / 5)`
-(`TauCeti.range_brauerActionOrth_two_eq_centralizer` in
-`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Commutant`). Some such
-point is needed: over `ZMod 3` the orthogonal group of the plane consists of the signed
-permutation matrices, and these commute with the projection onto the span of `e₀ ⊗ e₀` and
-`e₁ ⊗ e₁`, which is not in the image.
+The theorem holds over a commutative ring without zero divisors in which $`2 \ne 0` and which
+contains a point $`(c, s)` of the unit circle with $`c \cdot s \ne 0`, for instance over any field
+of characteristic zero, with $`(3 / 5, 4 / 5)`
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Commutant")}`TauCeti.range_brauerActionOrth_two_eq_centralizer`
+in
+{module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Commutant`).
+Some such point is needed: over {lean}`ZMod 3` the orthogonal group of the plane consists of the
+signed permutation matrices, and these commute with the projection onto the span of
+$`e_0 \otimes e_0` and $`e_1 \otimes e_1`, which is not in the image.
 
 ## The argument
 
-In the monomial basis an operator on `V ⊗ V` is a matrix `M` whose rows and columns are indexed by
-pairs of labels, and commuting with `g ⊗ g` is commuting with the Kronecker square of `g`.
+In the monomial basis an operator on $`V \otimes V` is a matrix $`M` whose rows and columns are
+indexed by pairs of labels, and commuting with $`g \otimes g` is commuting with the Kronecker square
+of $`g`.
 
-* **Signed permutations.** The diagonal sign matrix negating one label is orthogonal, so an entry
-  of `M` vanishes as soon as some label occurs an odd number of times among its four indices
-  (`Matrix.apply_eq_zero_of_commute_kroneckerPower`). Permutation matrices are orthogonal, so an
-  entry depends only on the pattern of equalities among its indices
-  (`Matrix.apply_comp_comp_of_commute_kroneckerPower`). The surviving patterns are those of the
-  identity, the crossing and the cap-cup diagram, together with the pattern in which all four
-  indices agree. So `M` is a combination of the three diagram matrices and of the projection `D`
-  onto the span of the tensors `e_a ⊗ e_a`.
-* **A rotation.** The diagram matrices commute with every orthogonal matrix, but `D` does not
-  commute with the plane rotation `A` through `(c, s)`
-  (`TauCeti.exists_orthogonal_apply_mul_apply_ne_zero`): the two products with its Kronecker
-  square differ at the entry `(e_a ⊗ e_a, e_a ⊗ e_b)` by `A a a * A a b = -c * s ≠ 0`. So the
-  coefficient of `D` vanishes.
+* *Signed permutations.* The diagonal sign matrix negating one label is orthogonal, so an entry of
+  $`M` vanishes as soon as some label occurs an odd number of times among its four indices
+  ({name}`Matrix.apply_eq_zero_of_commute_kroneckerPower`). Permutation matrices are orthogonal, so
+  an entry depends only on the pattern of equalities among its indices
+  ({name}`Matrix.apply_comp_comp_of_commute_kroneckerPower`). The surviving patterns are those of
+  the identity, the crossing and the cap-cup diagram, together with the pattern in which all four
+  indices agree. So $`M` is a combination of the three diagram matrices and of the projection $`D`
+  onto the span of the tensors $`e_a \otimes e_a`.
+* *A rotation.* The diagram matrices commute with every orthogonal matrix, but $`D` does not commute
+  with the plane rotation $`A` through $`(c, s)`
+  ({name}`TauCeti.exists_orthogonal_apply_mul_apply_ne_zero`): the two products with its Kronecker
+  square differ at the entry $`(e_a \otimes e_a, e_a \otimes e_b)` by
+  $`A(a, a) \cdot A(a, b) = -c \cdot s \ne 0`. So the coefficient of $`D` vanishes.
 
 In dimension at most one the tensor square has rank at most one, and every operator is a scalar.
-In dimension at least two the action of `B₂(n)` is faithful
-(`TauCeti.brauerActionOrth_injective`), so the commutant has rank three
-(`TauCeti.finrank_centralizer_stdOrthogonalRep_tensorPower_two`).
+In dimension at least two the action of $`B_2(n)` is faithful
+({name}`TauCeti.brauerActionOrth_injective`), so the commutant has rank three
+({forward}`TauCeti.finrank_centralizer_stdOrthogonalRep_tensorPower_two`).
 
 ## Main results
 
-* `TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`: **Brauer duality on two
-  strands**, the image of `B₂(n)` is the commutant of the orthogonal group on `Rⁿ ⊗ Rⁿ`.
-* `TauCeti.finrank_centralizer_stdOrthogonalRep_tensorPower_two`: the commutant has rank three
-  once `n ≥ 2`.
+* {forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`: *Brauer duality on
+  two strands*, the image of $`B_2(n)` is the commutant of the orthogonal group on
+  $`R^n \otimes R^n`.
+* {forward}`TauCeti.finrank_centralizer_stdOrthogonalRep_tensorPower_two`: the commutant has rank
+  three once $`n \ge 2`.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -89,20 +96,20 @@ variable {R : Type u} [CommRing R] {ι : Type*} [Fintype ι] [DecidableEq ι]
   {M : Matrix (Fin 2 → ι) (Fin 2 → ι) R}
 
 variable (R ι) in
-/-- The combination `x • 1 + y • s + z • e` of the matrices of the identity, the crossing and the
-cap-cup diagram on two strands. -/
+/-- The combination $`x \cdot 1 + y \cdot s + z \cdot e` of the matrices of the identity, the
+crossing and the cap-cup diagram on two strands. -/
 private def diagramCombination (x y z : R) : Matrix (Fin 2 → ι) (Fin 2 → ι) R :=
   x • (permToBrauer 1).orthogonalActionMatrix R ι +
     y • (permToBrauer (Equiv.swap 0 1)).orthogonalActionMatrix R ι +
     z • (capCup 0 1).orthogonalActionMatrix R ι
 
 variable (R ι) in
-/-- The matrix of the projection of the tensor square onto the span of the tensors `e_a ⊗ e_a`.
-It commutes with the signed permutation matrices but not with a rotation. -/
+/-- The matrix of the projection of the tensor square onto the span of the tensors
+$`e_a \otimes e_a`. It commutes with the signed permutation matrices but not with a rotation. -/
 private def diagonalTensorMatrix : Matrix (Fin 2 → ι) (Fin 2 → ι) R :=
   Matrix.of fun v u => if v = u ∧ v 0 = v 1 then 1 else 0
 
-/-- **Relabelling.** A matrix commuting with the orthogonal group on two strands has the same
+/-- *Relabelling.* A matrix commuting with the orthogonal group on two strands has the same
 entry at two index patterns that differ by a permutation of the labels. -/
 private theorem apply_perm_pattern
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower (Fin 2)))
@@ -113,8 +120,8 @@ private theorem apply_perm_pattern
   rw [hc, hc]
   exact apply_comp_comp_of_commute_kroneckerPower hM σ _ _
 
-/-- **Parity.** A matrix commuting with the orthogonal group on two strands has a vanishing entry
-at a pair of index patterns in which some label `a` occurs an odd number of times in total. -/
+/-- *Parity.* A matrix commuting with the orthogonal group on two strands has a vanishing entry
+at a pair of index patterns in which some label {lean}`a` occurs an odd number of times in total. -/
 private theorem apply_eq_zero_of_not_iff [NoZeroDivisors R]
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower (Fin 2)))
     (h2 : (2 : R) ≠ 0) {a : ι} {v u : Fin 2 → ι}
@@ -125,9 +132,9 @@ private theorem apply_eq_zero_of_not_iff [NoZeroDivisors R]
     by_cases h0 : w 0 = a <;> by_cases h1 : w 1 = a <;> simp [h0, h1]
   exact apply_eq_zero_of_commute_kroneckerPower hM h2 a (by rwa [hpar, hpar])
 
-/-- **The entries of a matrix commuting with the orthogonal group on two strands.** Such a matrix
+/-- *The entries of a matrix commuting with the orthogonal group on two strands.* Such a matrix
 is determined by its entries at the four patterns of equality among its indices, so it is a
-combination of the three diagram matrices and of `TauCeti.diagonalTensorMatrix`. -/
+combination of the three diagram matrices and of {name}`TauCeti.diagonalTensorMatrix`. -/
 private theorem eq_diagramCombination_add_smul [NoZeroDivisors R]
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower (Fin 2)))
     (h2 : (2 : R) ≠ 0) {a₀ a₁ : ι} (h01 : a₀ ≠ a₁) :
@@ -184,9 +191,10 @@ private theorem eq_diagramCombination_add_smul [NoZeroDivisors R]
           · rw [hz (a := x₁) (by simp; grind)]; grind
         · rw [hz (a := x₀) (by simp; grind)]; grind
 
-/-- **The rotation step.** A multiple `t • D` of `TauCeti.diagonalTensorMatrix` commuting with the
-Kronecker square of a matrix `A` with `A a a * A a b ≠ 0` for labels `a ≠ b` vanishes: the two
-products differ at the entry `(e_a ⊗ e_a, e_a ⊗ e_b)` by `t * (A a a * A a b)`. -/
+/-- *The rotation step.* A multiple $`t \cdot D` of {name}`TauCeti.diagonalTensorMatrix` commuting
+with the Kronecker square of a matrix {lean}`A` with {lean}`A a a * A a b ≠ 0` for labels $`a \ne b`
+vanishes: the two products differ at the entry $`(e_a \otimes e_a, e_a \otimes e_b)` by
+{lean}`t * (A a a * A a b)`. -/
 private theorem eq_zero_of_commute_smul_diagonalTensorMatrix [NoZeroDivisors R] {t : R}
     {A : Matrix ι ι R} (hA : Commute (t • diagonalTensorMatrix R ι) (A.kroneckerPower (Fin 2)))
     {a b : ι} (hab : a ≠ b) (hAab : A a a * A a b ≠ 0) : t = 0 := by
@@ -197,11 +205,11 @@ private theorem eq_zero_of_commute_smul_diagonalTensorMatrix [NoZeroDivisors R] 
     Matrix.cons_val_zero, Matrix.cons_val_one, hab, ite_false] at hent
   exact (mul_eq_zero.mp hent).resolve_right hAab
 
-/-- **The matrices commuting with the orthogonal group on two strands.** Let `M` commute with the
-Kronecker square of every orthogonal matrix, where some orthogonal matrix `A` has
-`A a a * A a b ≠ 0` for labels `a ≠ b`. Then `M` is the combination of the matrices of the three
-Brauer diagrams on two strands whose coefficients are the entries of `M` at a pair `a₀ ≠ a₁` of
-labels. -/
+/-- *The matrices commuting with the orthogonal group on two strands.* Let {lean}`M` commute with
+the Kronecker square of every orthogonal matrix, where some orthogonal matrix $`A` has
+$`A(a, a) \cdot A(a, b) \ne 0` for labels $`a \ne b`. Then {lean}`M` is the combination of the
+matrices of the three Brauer diagrams on two strands whose coefficients are the entries of {lean}`M`
+at a pair $`a_0 \ne a_1` of labels. -/
 private theorem eq_diagramCombination [NoZeroDivisors R]
     (hM : ∀ A : Matrix ι ι R, Aᵀ * A = 1 → Commute M (A.kroneckerPower (Fin 2)))
     (h2 : (2 : R) ≠ 0) {a₀ a₁ : ι} (h01 : a₀ ≠ a₁)
@@ -230,15 +238,17 @@ section Duality
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- **Brauer duality for the orthogonal group on two strands.** Over a commutative ring without
-zero divisors in which `2 ≠ 0` and which contains a point `(c, s)` of the unit circle with
-`c * s ≠ 0`, the operators on `Rⁿ ⊗ Rⁿ` commuting with the diagonal action of the orthogonal
-group are exactly the image of the Brauer algebra `B₂(n)`: the combinations of the identity, the
-flip of the two factors, and the contraction-expansion `x ⊗ y ↦ (x ⬝ᵥ y) • ∑ᵢ eᵢ ⊗ eᵢ`.
+/-- *Brauer duality for the orthogonal group on two strands.* Over a commutative ring without zero
+divisors in which $`2 \ne 0` and which contains a point $`(c, s)` of the unit circle with
+$`c \cdot s \ne 0`, the operators on $`R^n \otimes R^n` commuting with the diagonal action of the
+orthogonal group are exactly the image of the Brauer algebra $`B_2(n)`: the combinations of the
+identity, the flip of the two factors, and the contraction-expansion
+$`x \otimes y \mapsto (x \cdot y) \sum_i e_i \otimes e_i`.
 
-Some point of the circle with `c * s ≠ 0` is needed when `n = 2`: over `ZMod 3` the orthogonal
-group of the plane consists of the signed permutation matrices, which commute with the projection
-onto the span of `e₀ ⊗ e₀` and `e₁ ⊗ e₁`, and that projection is not in the image. -/
+Some point of the circle with $`c \cdot s \ne 0` is needed when $`n = 2`: over {lean}`ZMod 3` the
+orthogonal group of the plane consists of the signed permutation matrices, which commute with the
+projection onto the span of $`e_0 \otimes e_0` and $`e_1 \otimes e_1`, and that projection is not in
+the image. -/
 theorem range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors [NoZeroDivisors R]
     (h2 : (2 : R) ≠ 0) (hrot : ∃ c s : R, c ^ 2 + s ^ 2 = 1 ∧ c * s ≠ 0) :
     (brauerActionOrth R n 2).range =
@@ -276,10 +286,10 @@ theorem range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors [NoZeroDivis
         (exists_orthogonal_apply_mul_apply_ne_zero hn hrot)).symm
   exact ⟨x, (LinearMap.toMatrix b b).injective hx⟩
 
-/-- **The commutant of the orthogonal group on `Rⁿ ⊗ Rⁿ` has rank three** when `n ≥ 2`, under the
-hypotheses of `TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`: it is the
-image of the Brauer algebra `B₂(n)`, on which the action is faithful, and `B₂(n)` is free on its
-three diagrams. -/
+/-- *The commutant of the orthogonal group on $`R^n \otimes R^n` has rank three* when $`n \ge 2`,
+under the hypotheses of {name}`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_noZeroDivisors`:
+it is the image of the Brauer algebra $`B_2(n)`, on which the action is faithful, and $`B_2(n)` is
+free on its three diagrams. -/
 theorem finrank_centralizer_stdOrthogonalRep_tensorPower_two [NoZeroDivisors R] {n : ℕ} (hn : 2 ≤ n)
     (h2 : (2 : R) ≠ 0) (hrot : ∃ c s : R, c ^ 2 + s ^ 2 = 1 ∧ c * s ≠ 0) :
     Module.finrank R

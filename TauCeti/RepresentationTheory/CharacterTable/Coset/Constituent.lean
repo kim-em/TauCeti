@@ -13,6 +13,8 @@ import TauCeti.RepresentationTheory.CharacterTable.Coset.Pairing
 import TauCeti.RepresentationTheory.CharacterTable.Coset.Orthogonality
 import TauCeti.RepresentationTheory.CharacterTable.CyclicExtension
 
+set_option doc.verso true
+
 /-!
 # Detecting constituents by pairing on a prime-index coset
 
@@ -22,10 +24,10 @@ multiple of an irreducible extension on the generator coset, then the orthogonal
 inequivalent extensions forces all other stable coefficients to vanish modulo the index.
 A nondivisible pairing on the subgroup therefore detects the constituent of that extension.
 
-The constituent conclusion is the character form of the vanishing statement for representations
-with no shared constituent in Levent Alpöge's Lean formalization
-<https://github.com/leanprover-community/riemann-hypothesis>,
-`GlobalTheory.Shin.kills_of_norm_one_of_pairing_prime` in the split prime-index case.
+The constituent conclusion is the character form of the vanishing statement for representations with
+no shared constituent in Levent Alpöge's Lean formalization
+{url}`https://github.com/leanprover-community/riemann-hypothesis`, the source's lemma on vanishing
+of the pairing at norm one and prime index in the split prime-index case.
 -/
 
 public section
@@ -98,10 +100,10 @@ theorem exists_index_dvd_characterPairing_of_dvd_stable_coefficients (hp : N.ind
     (mem_fixedPoints_quotient_irreducibleCharacters_iff.mp (Finset.mem_filter.mp hθ).2)
   exact (ZMod.intCast_zmod_eq_zero_iff_dvd _ _).2 (Int.cast_injective ((hweight θ).trans heq) ▸ hm)
 
-/-- Suppose `X` agrees on `xN` with a scalar multiple of a character `χ` whose restriction is
-irreducible. If the pairing of `X|ₙ` with an `x`-stable virtual character `Y` is not divisible by
-the prime index, the pairing of `χ|ₙ` with `Y` is nonzero. In particular, when `Y` is a character,
-`χ|ₙ` is a constituent of `Y`. -/
+/-- Suppose {lean}`X` agrees on $`xN` with a scalar multiple of a character $`\chi` whose
+restriction is irreducible. If the pairing of $`X|_N` with an {lean}`x`-stable virtual character
+{lean}`Y` is not divisible by the prime index, the pairing of $`\chi|_N` with {lean}`Y` is nonzero.
+In particular, when {lean}`Y` is a character, $`\chi|_N` is a constituent of {lean}`Y`. -/
 theorem characterPairing_ne_zero_of_index_not_dvd_of_eq_on_coset (hp : N.index.Prime)
     {x : G} {X : ClassFunction k G} (hX : X.val ∈ virtualCharacters k G)
     (Z : FDRep k G) (hZ : Z.character ∘ N.subtype ∈ irreducibleCharacters k N)

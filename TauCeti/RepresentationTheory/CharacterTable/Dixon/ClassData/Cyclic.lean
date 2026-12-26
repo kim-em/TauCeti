@@ -7,30 +7,37 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Cyclic.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Class data for finite cyclic groups
 
-For `n ≠ 0`, this file gives the cyclic group `Multiplicative (ZMod n)` the executable
-conjugacy-class numbering used by the Dixon--Schneider algorithm. It uses the standard enumeration
-`0, 1, ..., n - 1`, transported from the additive group `ZMod n`; since the group is commutative,
-each conjugacy class is a singleton. The definition follows the executable pattern of
-`TauCeti.dihedralClassData`.
+For $`n \ne 0`, this file gives the cyclic group {forward_lean}`Multiplicative (ZMod n)` the
+executable conjugacy-class numbering used by the Dixon--Schneider algorithm. It uses the standard
+enumeration $`0, 1, \ldots, n - 1`, transported from the additive group {forward_lean}`ZMod n`;
+since the group is commutative, each conjugacy class is a singleton. The definition follows the
+executable pattern of
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral")}`TauCeti.dihedralClassData`.
 
-The order produced by `TauCeti.ClassData.ofList` is the order of the retained representatives in the
-input enumeration. For `n = 2` the resulting representatives are `0, 1`, which in multiplicative
-notation are the identity and the nontrivial element; this is the class order of the `C₂` example in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.CyclicTwo`.
+The order produced by {name}`TauCeti.ClassData.ofList` is the order of the retained representatives
+in the input enumeration. For $`n = 2` the resulting representatives are $`0, 1`, which in
+multiplicative notation are the identity and the nontrivial element; this is the class order of the
+$`C_2` example in
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.CyclicTwo`.
 
 ## Main definitions
 
-* `TauCeti.cyclicClassData`: executable class data obtained from that enumeration.
+* {forward}`TauCeti.cyclicClassData`: executable class data obtained from that enumeration.
 
 ## Main results
 
-* `TauCeti.numClasses_cyclicClassData`: a cyclic group of order `n` has `n` numbered classes.
-* `TauCeti.classFinset_cyclicClassData`: every numbered cyclic class is a singleton.
-* `TauCeti.structureConstant_cyclicClassData`: the structure constants are cyclic convolution.
+* {forward}`TauCeti.numClasses_cyclicClassData`: a cyclic group of order $`n` has $`n` numbered
+  classes.
+* {forward}`TauCeti.classFinset_cyclicClassData`: every numbered cyclic class is a singleton.
+* {forward}`TauCeti.structureConstant_cyclicClassData`: the structure constants are cyclic
+  convolution.
 -/
 
 public section
@@ -47,9 +54,9 @@ private theorem cyclicElements_pairwise_not_isConj (n : ℕ) :
   rw [ZMod.val_natCast_of_lt i.isLt, ZMod.val_natCast_of_lt j.isLt] at hval
   exact (Nat.ne_of_lt hij) hval
 
-/-- Executable conjugacy-class data for the finite cyclic group
-`Multiplicative (ZMod n)`.  The body is exposed so concrete cyclic groups can evaluate their class
-sizes and structure constants in downstream modules. -/
+/-- Executable conjugacy-class data for the finite cyclic group {lean}`Multiplicative (ZMod n)`. The
+body is exposed so concrete cyclic groups can evaluate their class sizes and structure constants in
+downstream modules. -/
 @[expose] def cyclicClassData (n : ℕ) [NeZero n] :
     ClassData (Multiplicative (ZMod n)) :=
   ClassData.ofList (cyclicElements n) fun g =>
@@ -62,13 +69,13 @@ theorem reps_cyclicClassData (n : ℕ) [NeZero n] :
   rw [cyclicClassData, ClassData.reps_ofList]
   exact (cyclicElements_pairwise_not_isConj n).pwFilter
 
-/-- A cyclic group of order `n` has `n` conjugacy classes. -/
+/-- A cyclic group of order {lean}`n` has {lean}`n` conjugacy classes. -/
 @[simp]
 theorem numClasses_cyclicClassData (n : ℕ) [NeZero n] :
     (cyclicClassData n).numClasses = n := by
   simp [ClassData.numClasses, cyclicElements]
 
-/-- The representative numbered `i` is the residue class of `i`. -/
+/-- The representative numbered {lean}`i` is the residue class of {lean}`i`. -/
 @[simp]
 theorem rep_cyclicClassData (n : ℕ) [NeZero n]
     (i : Fin (cyclicClassData n).numClasses) :

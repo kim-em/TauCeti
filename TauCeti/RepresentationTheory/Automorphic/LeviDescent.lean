@@ -9,31 +9,34 @@ public import TauCeti.RepresentationTheory.Automorphic.ChamberExpansion
 public import TauCeti.RepresentationTheory.Automorphic.PartialRegularization
 import TauCeti.RepresentationTheory.Automorphic.FaceCoefficient
 import TauCeti.Topology.Algebra.Module.Baire
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Summing the parabolic coefficients for a fixed Levi
 
 In the passage from Arthur's parabolic splitting formula to the Levi sum, the
-coefficients `d'_Q` for parabolics with Levi `L` have to sum to `d_L`. On the
-chambers of the relative space for `(G,L)`, these are the coefficients of the full
+coefficients $`d'_Q` for parabolics with Levi $`L` have to sum to $`d_L`. On the
+chambers of the relative space for $`(G,L)`, these are the coefficients of the full
 chambers in (17.9).
 
-`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_eq_sum_of_isCorootExpansion`
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_eq_sum_of_isCorootExpansion`
 proves this identity at every parameter, with the mass of the zero space explicit.
 Expand each chamber and group the terms by closed face. On a proper face the
 coefficients agree across each incident wall. Freezing them gives a constant family
 on the normal space, whose inverse denominators cancel by homogeneity. This argument
 does not require a gallery connecting every two chambers incident to the face.
 
-`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_eq_sum_of_comp_faceProjection`
-uses face coefficients from the larger chambers for `(G,M)` directly. The free
-coroots project to the given simple coroots for `(G,L)`. The formula keeps the
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_eq_sum_of_comp_faceProjection`
+uses face coefficients from the larger chambers for $`(G,M)` directly. The free
+coroots project to the given simple coroots for $`(G,L)`. The formula keeps the
 change of normalization explicit, so one need only compare the covolumes at
 the two ends of each interval.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemmas 17.4–17.6, (17.8)–(17.9), pp. 97–101.
 -/
 
@@ -123,11 +126,11 @@ private theorem sum_fiber_eq (D : Set (Dual ℝ V)) [Fintype (Basis.DualFaceFibe
       rw [innerSL_apply_apply, Basis.coe_dualFaceNormalBasis, real_inner_comm]
       exact hx u i i.property
 
-/-- **Levi coefficient sum.** In a coroot family for `(G,L)`, summing the full
-chamber coefficients `d'_Q` over the parabolics with Levi `L` recovers the
-regularized family `d_L` when the zero space has mass one. This holds on all
+/-- *Levi coefficient sum.* In a coroot family for $`(G,L)`, summing the full
+chamber coefficients $`d'_Q` over the parabolics with Levi $`L` recovers the
+regularized family $`d_L` when the zero space has mass one. This holds on all
 walls and in particular at zero. The coefficients are those of the unique
-chamber expansions supplied by `LinearIndependent.exists_contDiff_isCorootExpansion`. -/
+chamber expansions supplied by {name}`LinearIndependent.exists_contDiff_isCorootExpansion`. -/
 theorem regularizedSum_eq_sum_of_isCorootExpansion [Fintype P] [FiniteDimensional ℝ V]
     (x : E) :
     h.regularizedSum (μ V) (innerSL ℝ x) =
@@ -177,9 +180,9 @@ end Coefficients
 
 open ZLattice
 
-/-- **Levi descent from faces of larger chambers.** For each chamber in the
+/-- *Levi descent from faces of larger chambers.* For each chamber in the
 relative space choose an ambient chamber and a face, with free indices given
-by `e p`. Suppose the simple coroots are the projected free coroots and the
+by {lean}`e` at $`p`. Suppose the simple coroots are the projected free coroots and the
 members are the restrictions of the ambient members. The regularized sum is
 then computed by the corresponding ambient face coefficients. Each is weighted
 by the ratio of the ambient cleared multiplier to the projected coroot

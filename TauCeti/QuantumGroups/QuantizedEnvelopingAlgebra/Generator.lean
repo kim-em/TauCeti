@@ -6,29 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.LinearAlgebra.Matrix.Cartan.Datum.Hom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generators and toral scalars of a quantized enveloping algebra
 
-Given a symmetrizable Cartan datum `D : CartanDatum ι X Y` and `q` in a field `K`, this file
-collects the data shared by every presentation of the quantized enveloping algebra: the generator
-alphabet `Eᵢ`, `Fᵢ`, `K_y`, the bicharacter `χ i j = qᵢ^(aᵢⱼ)` on the simple roots, and the
-scalars `q^(-⟨αⱼ, y⟩)` by which `K_y` conjugates the lowering generators.
+Given a symmetrizable Cartan datum $`D`, a {name}`TauCeti.CartanDatum` on $`\iota`, $`X`, $`Y` and
+$`q` in a field $`K`, this file collects the data shared by every presentation of the quantized
+enveloping algebra: the generator alphabet $`E_i`, $`F_i`, $`K_y`, the bicharacter
+$`\chi i j = q_i^{a_{ij}}` on the simple roots, and the scalars $`q^{-\langle\alpha_j, y\rangle}` by
+which $`K_y` conjugates the lowering generators.
 
 ## Main definitions
 
-* `TauCeti.QuantizedEnvelopingAlgebra.Generator`: the generator alphabet.
-* `TauCeti.cartanBraiding`: the symmetric bicharacter `χ i j = qᵢ^(aᵢⱼ)` on the simple roots.
-* `TauCeti.QuantizedEnvelopingAlgebra.torusScale`: the coefficients `j ↦ q^(-⟨αⱼ, y⟩)` of the
-  diagonal scaling through which `K_y` acts on the negative part.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.Generator`: the generator alphabet.
+* {forward}`TauCeti.cartanBraiding`: the symmetric bicharacter $`\chi i j = q_i^{a_{ij}}` on the
+  simple roots.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.torusScale`: the coefficients
+  $`j \mapsto q^{-\langle\alpha_j, y\rangle}` of the diagonal scaling through which $`K_y` acts on
+  the negative part.
 
 ## Main results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.zpow_pairing_simpleTorus`: `q^⟨αⱼ, dᵢhᵢ⟩ = qᵢ^(aᵢⱼ)`.
-* `TauCeti.QuantizedEnvelopingAlgebra.torusScale_add`: for `q ≠ 0`, the scalings form an action
-  of `Y`.
-* `TauCeti.QuantizedEnvelopingAlgebra.cartanBraiding_mul_torusScale_simpleTorus`: the scalings of
-  `Kᵢ` and `Kᵢ⁻¹` are mutually inverse.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.zpow_pairing_simpleTorus`:
+  $`q^{\langle\alpha_j, d_ih_i\rangle} = q_i^{a_{ij}}`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.torusScale_add`: for $`q \ne 0`, the scalings form an
+  action of $`Y`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.cartanBraiding_mul_torusScale_simpleTorus`: the
+  scalings of $`K_i` and $`K_i^{-1}` are mutually inverse.
 -/
 
 public section
@@ -37,8 +44,8 @@ namespace TauCeti
 
 namespace QuantizedEnvelopingAlgebra
 
-/-- The generator alphabet of a quantized enveloping algebra: raising generators `Eᵢ`, lowering
-generators `Fᵢ`, and a toral generator `K_y` for every `y ∈ Y`. -/
+/-- The generator alphabet of a quantized enveloping algebra: raising generators $`E_i`, lowering
+generators $`F_i`, and a toral generator $`K_y` for every $`y \in Y`. -/
 inductive Generator (ι Y : Type*)
   | e (i : ι)
   | f (i : ι)
@@ -47,12 +54,13 @@ inductive Generator (ι Y : Type*)
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- Symmetrizability in exponent form: `qᵢ^(aᵢⱼ) = qⱼ^(aⱼᵢ)`. -/
+/-- Symmetrizability in exponent form: $`q_i^{a_{ij}} = q_j^{a_{ji}}`. -/
 theorem zpow_symmetrizer_cartan_comm (i j : ι) :
     (q ^ D.symmetrizer i) ^ D.cartan i j = (q ^ D.symmetrizer j) ^ D.cartan j i := by
   simp only [← zpow_natCast, ← zpow_mul, D.symmetrizer_mul_cartan]
 
-/-- The toral direction `Kᵢ = K_(dᵢhᵢ)` scales `Eⱼ` by `q^⟨αⱼ, dᵢhᵢ⟩ = qᵢ^(aᵢⱼ)`. -/
+/-- The toral direction $`K_i = K_{d_ih_i}` scales $`E_j` by
+$`q^{\langle\alpha_j, d_ih_i\rangle} = q_i^{a_{ij}}`. -/
 theorem zpow_pairing_simpleTorus (i j : ι) :
     q ^ D.pairing (D.root j) (D.simpleTorus i) = (q ^ D.symmetrizer i) ^ D.cartan i j := by
   rw [D.pairing_root_simpleTorus, ← D.symmetrizer_mul_cartan, ← zpow_natCast, ← zpow_mul]
@@ -65,9 +73,10 @@ section CartanBraiding
 
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 
-/-- The bicharacter `χ(αᵢ, αⱼ) = qᵢ^(aᵢⱼ) = q^(dᵢ aᵢⱼ)` on the simple roots of a Cartan datum.
-It is symmetric by symmetrizability (`TauCeti.cartanBraiding_symm`), and the positive part of the
-quantized enveloping algebra is the free algebra modulo the radical of Lusztig's form for it. -/
+/-- The bicharacter $`\chi(\alpha_i, \alpha_j) = q_i^{a_{ij}} = q^{d_i a_{ij}}` on the simple roots
+of a Cartan datum. It is symmetric by symmetrizability ({forward}`TauCeti.cartanBraiding_symm`), and
+the positive part of the quantized enveloping algebra is the free algebra modulo the radical of
+Lusztig's form for it. -/
 def cartanBraiding (D : CartanDatum ι X Y) (q : K) (i j : ι) : K :=
   (q ^ D.symmetrizer i) ^ D.cartan i j
 
@@ -75,17 +84,18 @@ def cartanBraiding (D : CartanDatum ι X Y) (q : K) (i j : ι) : K :=
 theorem cartanBraiding_apply (D : CartanDatum ι X Y) (q : K) (i j : ι) :
     cartanBraiding D q i j = (q ^ D.symmetrizer i) ^ D.cartan i j := (rfl)
 
-/-- The bicharacter of a Cartan datum is symmetric: `qᵢ^(aᵢⱼ) = qⱼ^(aⱼᵢ)`. -/
+/-- The bicharacter of a Cartan datum is symmetric: $`q_i^{a_{ij}} = q_j^{a_{ji}}`. -/
 theorem cartanBraiding_symm (D : CartanDatum ι X Y) (q : K) (i j : ι) :
     cartanBraiding D q i j = cartanBraiding D q j i :=
   QuantizedEnvelopingAlgebra.zpow_symmetrizer_cartan_comm D q i j
 
-/-- On the diagonal, the bicharacter of a Cartan datum is `qᵢ²`. -/
+/-- On the diagonal, the bicharacter of a Cartan datum is $`q_i^2`. -/
 theorem cartanBraiding_self (D : CartanDatum ι X Y) (q : K) (i : ι) :
     cartanBraiding D q i i = (q ^ D.symmetrizer i) ^ 2 := by
   simp
 
-/-- For `q ≠ 0`, the bicharacter at `q⁻¹` is the pointwise inverse of the bicharacter at `q`. -/
+/-- For $`q \ne 0`, the bicharacter at $`q^{-1}` is the pointwise inverse of the bicharacter at
+{lean}`q`. -/
 theorem cartanBraiding_inv_mul_cancel (D : CartanDatum ι X Y) {q : K} (hq : q ≠ 0) (i j : ι) :
     cartanBraiding D q⁻¹ i j * cartanBraiding D q i j = 1 := by
   rw [cartanBraiding_apply, cartanBraiding_apply, inv_pow, inv_zpow]
@@ -109,8 +119,8 @@ variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 
 /-! ### The torus scalings -/
 
-/-- The coefficients `j ↦ q^(-⟨αⱼ, y⟩)` of the diagonal scaling by which `K_y` acts on the
-negative half. -/
+/-- The coefficients $`j \mapsto q^{-\langle\alpha_j, y\rangle}` of the diagonal scaling by which
+$`K_y` acts on the negative half. -/
 def torusScale (y : Y) : ι → K := fun j => q ^ (-D.pairing (D.root j) y)
 
 @[simp]
@@ -122,19 +132,20 @@ theorem torusScale_zero : torusScale D q 0 = 1 := by
   ext; simp
 
 variable {q} in
-/-- For `q ≠ 0`, the torus scalings form a group action: `s_(y + z) = sᵧ s_z`. -/
+/-- For $`q \ne 0`, the torus scalings form a group action: $`s_{y + z} = s_y s_z`. -/
 theorem torusScale_add (hq : q ≠ 0) (y z : Y) :
     torusScale D q (y + z) = torusScale D q y * torusScale D q z := by
   ext; simp [zpow_add₀ hq, mul_comm]
 
-/-- The scaling `s_(-dᵢhᵢ)` of `Kᵢ⁻¹` is the scaling `θⱼ ↦ χ i j θⱼ` of the skew Leibniz rules. -/
+/-- The scaling $`s_{-d_ih_i}` of $`K_i^{-1}` is the scaling $`\theta_j \mapsto \chi i j \theta_j`
+of the skew Leibniz rules. -/
 theorem torusScale_neg_simpleTorus (i : ι) :
     torusScale D q (-D.simpleTorus i) = cartanBraiding D q i := by
   ext j
   rw [torusScale_apply, map_neg, neg_neg, zpow_pairing_simpleTorus, cartanBraiding_apply]
 
 variable {q} in
-/-- The scalings of `Kᵢ` and `Kᵢ⁻¹` are mutually inverse. -/
+/-- The scalings of $`K_i` and $`K_i^{-1}` are mutually inverse. -/
 theorem cartanBraiding_mul_torusScale_simpleTorus (hq : q ≠ 0) (i : ι) :
     cartanBraiding D q i * torusScale D q (D.simpleTorus i) = 1 := by
   rw [← torusScale_neg_simpleTorus, ← torusScale_add D hq, neg_add_cancel, torusScale_zero]

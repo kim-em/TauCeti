@@ -8,6 +8,9 @@ module
 public import TauCeti.LinearAlgebra.Basis.NonnegRepr.Facet
 public import TauCeti.RepresentationTheory.Automorphic.CorootDenominator
 import TauCeti.LinearAlgebra.Basis.Triangular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arthur's coroot denominators across an adjacent wall
@@ -15,18 +18,18 @@ import TauCeti.LinearAlgebra.Basis.Triangular
 Two simple coroot bases define adjacent chambers when they cut out the same closed facet
 in the real dual and their normals there point in opposite directions. Use one fixed Haar
 measure on the coroot space. Delete the vanishing factor from each denominator, retaining
-the covolume of the *full* lattice. The resulting products need not be negatives of one
+the covolume of the _full_ lattice. The resulting products need not be negatives of one
 another because the two normals may have different lengths.
 
-`Module.Basis.mul_arthurThetaReduced_eq_neg_of_dualFacet_eq` compares the products in a
-common wall coordinate. Along `ξ + t • η` through a point `ξ` on the wall, the deleted
-factor is `t * η (b i)`. Retaining `η (b i)` on each side gives opposite values at `t = 0`.
-This is the geometric cancellation used to regularize the sum for a `(G,M)`-family.
-It holds on the whole complexified wall, including intersections with other walls.
+{forward}`Module.Basis.mul_arthurThetaReduced_eq_neg_of_dualFacet_eq` compares the products in a
+common wall coordinate. Along $`\xi + t \cdot \eta` through a point $`\xi` on the wall, the deleted
+factor is $`t \cdot \eta(b(i))`. Retaining $`\eta(b(i))` on each side gives opposite values at
+$`t = 0`. This is the geometric cancellation used to regularize the sum for a $`(G,M)`-family. It
+holds on the whole complexified wall, including intersections with other walls.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §15, (15.7), and §17, Lemma 17.1, pp. 93–94.
 -/
 
@@ -42,10 +45,10 @@ variable {ι κ E K : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E] [Measura
   [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] (ξ : E →ₗ[ℝ] K)
   [Fintype κ] [DecidableEq κ] (c : Basis κ ℝ E) {i : ι} {j : κ}
 
-/-- **Cancellation across an adjacent wall.** The coefficients of the common wall parameter
-in the two denominators are negatives of one another for every direction `η`. The sign assumption
-selects opposite sides of the shared facet. Equality of the facets already implies
-`c j = b.repr (c j) i • b i`. No matching of the other coroots is required as input. -/
+/-- *Cancellation across an adjacent wall.* The coefficients of the common wall parameter in the two
+denominators are negatives of one another for every direction {lean}`η`. The sign assumption selects
+opposite sides of the shared facet. Equality of the facets already implies
+{lean}`c j = b.repr (c j) i • b i`. No matching of the other coroots is required as input. -/
 theorem mul_arthurThetaReduced_eq_neg_of_dualFacet_eq (h : b.dualFacet i = c.dualFacet j)
     (hneg : b.repr (c j) i < 0) (hξ : ξ (b i) = 0) (η : E →ₗ[ℝ] K) :
     η (c j) * c.arthurThetaReduced μ j ξ = -(η (b i) * b.arthurThetaReduced μ i ξ) := by

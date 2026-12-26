@@ -12,54 +12,66 @@ import Mathlib.LinearAlgebra.Basis.Bilinear
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The quantum plane as a `U_q(sl₂)`-module algebra
+# The quantum plane as a $`U_q(sl_2)`-module algebra
 
-For a nonzero complex parameter `q`, the rank-one quantum group `UqSl2 q` acts on the complex
-quantum plane `ℂ⟨x, y⟩ / (x y - q y x)`, with `x` of weight `q` and `y` of weight `q⁻¹`, by
+For a nonzero complex parameter $`q`, the rank-one quantum group
+{forward_lean (ns := TauCeti.QuantumPlane)}`UqSl2 q` acts on the complex quantum plane
+$`\mathbb{C}\langle x, y\rangle / (x y - q y x)`, with $`x` of weight $`q` and $`y` of weight
+$`q^{-1}`, by
 
-* `K (y^j x^k) = q^(k - j) y^j x^k` and `K⁻¹ (y^j x^k) = q^(j - k) y^j x^k`,
-* `E (y^j x^k) = [j]_q y^(j - 1) x^(k + 1)`, and
-* `F (y^j x^k) = [k]_q y^(j + 1) x^(k - 1)`,
+* $`K(y^j x^k) = q^{k - j} y^j x^k` and $`K^{-1}(y^j x^k) = q^{j - k} y^j x^k`,
+* $`E (y^j x^k) = [j]_q y^{j - 1} x^{k + 1}`, and
+* $`F (y^j x^k) = [k]_q y^{j + 1} x^{k - 1}`,
 
-where `[r]_q` is the symmetric quantum integer, so that `E` vanishes on `x^k` and `F` on `y^j`.
-On the generators, always `E x = F y = 0`, `K x = q x` and `K y = q⁻¹ y`; when `q - q⁻¹ ≠ 0`
-(so that `[1]_q = 1`), also `E y = x` and `F x = y`. At `q = ±1` instead `[1]_q = 0`, so
-`E y = F x = 0`.
+where $`[r]_q` is the symmetric quantum integer, so that $`E` vanishes on $`x^k` and $`F` on $`y^j`.
+On the generators, always $`E x = F y = 0`, $`K x = q x` and $`K y = q^{-1} y`; when
+$`q - q^{-1} \ne 0` (so that $`[1]_q = 1`), also $`E y = x` and $`F x = y`. At $`q = \pm1` instead
+$`[1]_q = 0`, so $`E y = F x = 0`.
 
 This action makes the quantum plane a module algebra for the Hopf structure
-`ΔE = E ⊗ 1 + K ⊗ E`, `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`, `ΔK = K ⊗ K` of `TauCeti.UqSl2.Hopf`: the
-generators act by the twisted Leibniz rules
+$`\Delta E = E \otimes 1 + K \otimes E`, $`\Delta F = F \otimes K^{-1} + 1 \otimes F`,
+$`\Delta K = K \otimes K` of {module}`TauCeti.QuantumGroups.UqSl2.Hopf`:
+the generators act by the twisted Leibniz rules
 
-* `E (a b) = E(a) b + K(a) E(b)`,
-* `F (a b) = F(a) K⁻¹(b) + a F(b)`, and
-* `K (a b) = K(a) K(b)`,
+* $`E(a b) = E(a) b + K(a) E(b)`,
+* $`F(a b) = F(a) K^{-1}(b) + a F(b)`, and
+* $`K(a b) = K(a) K(b)`,
 
-and every element `u` acts on the unit through the counit. Equivalently, multiplication is a
-`UqSl2 q`-module map from the coproduct tensor product of the quantum plane with itself
-(`TauCeti.QuantumPlane.mulHom`). The twisted Leibniz rules pin down the factor order of the
-coproduct: for `q² ≠ 1`, the opposite rule `E (a b) = E(a) K(b) + a E(b)` would send the relation
-`x y - q y x` to `(1 - q²) x² ≠ 0`.
+and every element $`u` acts on the unit through the counit. Equivalently, multiplication is a
+{forward_lean (ns := TauCeti.QuantumPlane)}`UqSl2 q`-module map from the coproduct tensor product of
+the quantum plane with itself ({forward}`TauCeti.QuantumPlane.mulHom`). The twisted Leibniz rules
+pin down the factor order of the coproduct: for $`q^2 \ne 1`, the opposite rule
+$`E(a b) = E(a) K(b) + a E(b)` would send the relation $`x y - q y x` to $`(1 - q^2) x^2 \ne 0`.
 
 ## Main definitions
 
-* `TauCeti.QuantumPlane.rep`: the action of `UqSl2 q` as an algebra map to endomorphisms.
-* `TauCeti.QuantumPlane.mulHom`: multiplication as a module map from the tensor product.
+* {forward}`TauCeti.QuantumPlane.rep`: the action of
+  {forward_lean (ns := TauCeti.QuantumPlane)}`UqSl2 q` as an algebra map to endomorphisms.
+* {forward}`TauCeti.QuantumPlane.mulHom`: multiplication as a module map from the tensor product.
 
 ## Main results
 
-* `TauCeti.QuantumPlane.e_smul_basis`, `f_smul_basis`, `k_smul_basis`, `kInv_smul_basis`: the
-  action on the monomial basis.
-* `TauCeti.QuantumPlane.e_smul_mul`, `f_smul_mul`, `k_smul_mul`, `kInv_smul_mul`: the twisted
-  Leibniz rules.
-* `TauCeti.QuantumPlane.smul_one_eq_counit_smul`: the unit is acted on through the counit.
+* {forward}`TauCeti.QuantumPlane.e_smul_basis`,
+  {forward (full := TauCeti.QuantumPlane.f_smul_basis)}`f_smul_basis`,
+  {forward (full := TauCeti.QuantumPlane.k_smul_basis)}`k_smul_basis`,
+  {forward (full := TauCeti.QuantumPlane.kInv_smul_basis)}`kInv_smul_basis`: the action on the
+  monomial basis.
+* {forward}`TauCeti.QuantumPlane.e_smul_mul`,
+  {forward (full := TauCeti.QuantumPlane.f_smul_mul)}`f_smul_mul`,
+  {forward (full := TauCeti.QuantumPlane.k_smul_mul)}`k_smul_mul`,
+  {forward (full := TauCeti.QuantumPlane.kInv_smul_mul)}`kInv_smul_mul`: the twisted Leibniz rules.
+* {forward}`TauCeti.QuantumPlane.smul_one_eq_counit_smul`: the unit is acted on through the counit.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, Section 3, for
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, Section 3, for
   the module-algebra structure of the quantum plane, here transported to the coproduct
-  `ΔE = E ⊗ 1 + K ⊗ E` of A. Virelizier, *Quantum groups*, Sections 2.3--2.4.
+  $`\Delta E = E \otimes 1 + K \otimes E` of A. Virelizier, _Quantum groups_, Sections 2.3--2.4.
 -/
 
 public section
@@ -74,19 +86,19 @@ variable {q : ℂ}
 
 /-! ### The generator operators -/
 
-/-- The operator of `K`, scaling `y^j x^k` by `q^(k - j)`. -/
+/-- The operator of $`K`, scaling $`y^j x^k` by $`q^{k - j}`. -/
 private def kOp (q : ℂ) : Module.End ℂ (QuantumPlane q) :=
   (basis q).constr ℂ fun i => q ^ ((i.2 : ℤ) - i.1) • basis q i
 
-/-- The operator of `K⁻¹`, scaling `y^j x^k` by `q^(j - k)`. -/
+/-- The operator of $`K^{-1}`, scaling $`y^j x^k` by $`q^{j - k}`. -/
 private def kInvOp (q : ℂ) : Module.End ℂ (QuantumPlane q) :=
   (basis q).constr ℂ fun i => q ^ ((i.1 : ℤ) - i.2) • basis q i
 
-/-- The operator of `E`, sending `y^j x^k` to `[j]_q y^(j - 1) x^(k + 1)`. -/
+/-- The operator of $`E`, sending $`y^j x^k` to $`[j]_q y^{j - 1} x^{k + 1}`. -/
 private def eOp (q : ℂ) : Module.End ℂ (QuantumPlane q) :=
   (basis q).constr ℂ fun i => quantumInteger q i.1 • basis q (i.1 - 1, i.2 + 1)
 
-/-- The operator of `F`, sending `y^j x^k` to `[k]_q y^(j + 1) x^(k - 1)`. -/
+/-- The operator of $`F`, sending $`y^j x^k` to $`[k]_q y^{j + 1} x^{k - 1}`. -/
 private def fOp (q : ℂ) : Module.End ℂ (QuantumPlane q) :=
   (basis q).constr ℂ fun i => quantumInteger q i.2 • basis q (i.1 + 1, i.2 - 1)
 
@@ -106,7 +118,8 @@ private theorem fOp_basis (j k : ℕ) :
     fOp q (basis q (j, k)) = quantumInteger q k • basis q (j + 1, k - 1) :=
   (basis q).constr_basis ℂ _ (j, k)
 
-/-- Moving one degree from `y` to `x` multiplies the `K`-weight `q^(k - j)` by `q²`. -/
+/-- Moving one degree from {name}`y` to {name}`x` multiplies the $`K`-weight $`q^{k - j}` by $`q^2`.
+-/
 private theorem zpow_succ_sub (hq : q ≠ 0) (j k : ℕ) :
     q ^ (((k + 1 : ℕ) : ℤ) - j) = q ^ 2 * q ^ ((k : ℤ) - (j + 1 : ℕ)) := by
   rw [← zpow_natCast q 2, ← zpow_add₀ hq]
@@ -129,19 +142,19 @@ private theorem fOp_eOp_basis (j k : ℕ) :
   simp [fOp_basis, eOp_basis, smul_smul]
 
 /-- Multiples of basis monomials agree when their coefficients and their indices agree; this
-leaves the index arithmetic to `omega`. -/
+leaves the index arithmetic to {tactic}`omega`. -/
 private theorem smul_basis_congr {c c' : ℂ} {i j i' j' : ℕ} (hc : c = c') (hi : i = i')
     (hj : j = j') : c • basis q (i, j) = c' • basis q (i', j') := by
   rw [hc, hi, hj]
 
 /-- A multiple of a basis monomial is the sum of two others with the same indices when its
-coefficient is the sum of theirs; this leaves the index arithmetic to `omega`. -/
+coefficient is the sum of theirs; this leaves the index arithmetic to {tactic}`omega`. -/
 private theorem smul_basis_eq_add {c c₁ c₂ : ℂ} {i j i₁ j₁ i₂ j₂ : ℕ} (hi₁ : i₁ = i)
     (hj₁ : j₁ = j) (hi₂ : i₂ = i) (hj₂ : j₂ = j) (hc : c = c₁ + c₂) :
     c • basis q (i, j) = c₁ • basis q (i₁, j₁) + c₂ • basis q (i₂, j₂) := by
   rw [hi₁, hj₁, hi₂, hj₂, hc, add_smul]
 
-/-- The generator operators satisfy the defining relations of `UqSl2 q`. -/
+/-- The generator operators satisfy the defining relations of {lean}`UqSl2 q`. -/
 private def tuple (q : ℂ) [Fact (q ≠ 0)] : GeneratorTuple q (Module.End ℂ (QuantumPlane q)) where
   e := eOp q
   f := fOp q
@@ -182,15 +195,16 @@ private def tuple (q : ℂ) [Fact (q ≠ 0)] : GeneratorTuple q (Module.End ℂ 
 variable [Fact (q ≠ 0)]
 
 variable (q) in
-/-- The action of `UqSl2 q` on the quantum plane, as an algebra map to complex endomorphisms. -/
+/-- The action of {lean}`UqSl2 q` on the quantum plane, as an algebra map to complex endomorphisms.
+-/
 def rep : UqSl2 q →ₐ[ℂ] Module.End ℂ (QuantumPlane q) :=
   UqSl2.lift (tuple q)
 
-/-- The `UqSl2 q`-module structure of the quantum plane, given by `QuantumPlane.rep`. -/
+/-- The {lean}`UqSl2 q`-module structure of the quantum plane, given by {name}`QuantumPlane.rep`. -/
 instance instModule : Module (UqSl2 q) (QuantumPlane q) :=
   Module.compHom _ (rep q).toRingHom
 
-/-- An element of `UqSl2 q` acts on the quantum plane through `QuantumPlane.rep`. -/
+/-- An element of {lean}`UqSl2 q` acts on the quantum plane through {name}`QuantumPlane.rep`. -/
 theorem smul_def (u : UqSl2 q) (a : QuantumPlane q) : u • a = rep q u a := (rfl)
 
 instance : IsScalarTower ℂ (UqSl2 q) (QuantumPlane q) where
@@ -209,25 +223,25 @@ private theorem rep_k : rep q (k q) = kOp q :=
 private theorem rep_kInv : rep q (kInv q) = kInvOp q :=
   (lift_generator (tuple q) .kInv).trans (GeneratorTuple.toFun_kInv _)
 
-/-- `E (y^i x^j) = [i]_q y^(i - 1) x^(j + 1)`; this vanishes when `i = 0`. -/
+/-- $`E (y^i x^j) = [i]_q y^{i - 1} x^{j + 1}`; this vanishes when $`i = 0`. -/
 @[simp]
 theorem e_smul_basis (i j : ℕ) :
     e q • basis q (i, j) = quantumInteger q i • basis q (i - 1, j + 1) := by
   rw [smul_def, rep_e, eOp_basis]
 
-/-- `F (y^i x^j) = [j]_q y^(i + 1) x^(j - 1)`; this vanishes when `j = 0`. -/
+/-- $`F (y^i x^j) = [j]_q y^{i + 1} x^{j - 1}`; this vanishes when $`j = 0`. -/
 @[simp]
 theorem f_smul_basis (i j : ℕ) :
     f q • basis q (i, j) = quantumInteger q j • basis q (i + 1, j - 1) := by
   rw [smul_def, rep_f, fOp_basis]
 
-/-- `K (y^i x^j) = q^(j - i) y^i x^j`. -/
+/-- $`K(y^i x^j) = q^{j - i} y^i x^j`. -/
 @[simp]
 theorem k_smul_basis (i j : ℕ) :
     k q • basis q (i, j) = q ^ ((j : ℤ) - i) • basis q (i, j) := by
   rw [smul_def, rep_k, kOp_basis]
 
-/-- `K⁻¹ (y^i x^j) = q^(i - j) y^i x^j`. -/
+/-- $`K^{-1}(y^i x^j) = q^{i - j} y^i x^j`. -/
 @[simp]
 theorem kInv_smul_basis (i j : ℕ) :
     kInv q • basis q (i, j) = q ^ ((i : ℤ) - j) • basis q (i, j) := by
@@ -280,8 +294,8 @@ private theorem f_smul_basis_mul_basis (i j m n : ℕ) :
     field_simp
     ring
 
-/-- An element acting on each monomial `y^i x^j` by the character `c^(j - i)` is multiplicative
-on monomials, since the weights `j - i` add under `basis_mul_basis`. -/
+/-- An element acting on each monomial $`y^i x^j` by the character $`c^{j - i}` is multiplicative
+on monomials, since the weights $`j - i` add under {name}`basis_mul_basis`. -/
 private theorem smul_basis_mul_basis_of_weight {u : UqSl2 q} {c : ℂ} (hc : c ≠ 0)
     (hu : ∀ i j : ℕ, u • basis q (i, j) = c ^ ((j : ℤ) - i) • basis q (i, j)) (i j m n : ℕ) :
     u • (basis q (i, j) * basis q (m, n)) = (u • basis q (i, j)) * (u • basis q (m, n)) := by
@@ -301,8 +315,8 @@ private theorem kInv_smul_basis_mul_basis (i j m n : ℕ) :
   smul_basis_mul_basis_of_weight (inv_ne_zero Fact.out)
     (fun i j => by rw [kInv_smul_basis, inv_zpow', neg_sub]) i j m n
 
-/-- A twisted Leibniz rule `u (a b) = A(a) B(b) + C(a) D(b)` holds for all `a` and `b` once it
-holds on pairs of monomials, since both sides are bilinear in `a` and `b`. -/
+/-- A twisted Leibniz rule $`u(a b) = A(a) B(b) + C(a) D(b)` holds for all {lean}`a` and {lean}`b`
+once it holds on pairs of monomials, since both sides are bilinear in {lean}`a` and {lean}`b`. -/
 private theorem smul_mul_of_basis {u : UqSl2 q} (A B C D : Module.End ℂ (QuantumPlane q))
     (h : ∀ i j m n : ℕ, u • (basis q (i, j) * basis q (m, n)) =
       A (basis q (i, j)) * B (basis q (m, n)) + C (basis q (i, j)) * D (basis q (m, n)))
@@ -315,7 +329,8 @@ private theorem smul_mul_of_basis {u : UqSl2 q} (A B C D : Module.End ℂ (Quant
   simpa only [LinearMap.compr₂_apply, LinearMap.add_apply, LinearMap.compl₁₂_apply,
     LinearMap.mul_apply', ← smul_def] using LinearMap.congr_fun₂ hext a b
 
-/-- The twisted Leibniz rule `E (a b) = E(a) b + K(a) E(b)`, from `ΔE = E ⊗ 1 + K ⊗ E`. -/
+/-- The twisted Leibniz rule $`E(a b) = E(a) b + K(a) E(b)`, from
+$`\Delta E = E \otimes 1 + K \otimes E`. -/
 theorem e_smul_mul (a b : QuantumPlane q) :
     e q • (a * b) = (e q • a) * b + (k q • a) * (e q • b) := by
   simpa only [LinearMap.id_apply, ← smul_def] using
@@ -323,7 +338,8 @@ theorem e_smul_mul (a b : QuantumPlane q) :
       (fun i j m n => by
         simpa only [LinearMap.id_apply, ← smul_def] using e_smul_basis_mul_basis i j m n) a b
 
-/-- The twisted Leibniz rule `F (a b) = F(a) K⁻¹(b) + a F(b)`, from `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`. -/
+/-- The twisted Leibniz rule $`F(a b) = F(a) K^{-1}(b) + a F(b)`, from
+$`\Delta F = F \otimes K^{-1} + 1 \otimes F`. -/
 theorem f_smul_mul (a b : QuantumPlane q) :
     f q • (a * b) = (f q • a) * (kInv q • b) + a * (f q • b) := by
   simpa only [LinearMap.id_apply, ← smul_def] using
@@ -331,7 +347,7 @@ theorem f_smul_mul (a b : QuantumPlane q) :
       (fun i j m n => by
         simpa only [LinearMap.id_apply, ← smul_def] using f_smul_basis_mul_basis i j m n) a b
 
-/-- `K` acts on the quantum plane by algebra automorphisms: `K (a b) = K(a) K(b)`. -/
+/-- $`K` acts on the quantum plane by algebra automorphisms: $`K(a b) = K(a) K(b)`. -/
 theorem k_smul_mul (a b : QuantumPlane q) : k q • (a * b) = (k q • a) * (k q • b) := by
   simpa only [LinearMap.zero_apply, mul_zero, add_zero, ← smul_def] using
     smul_mul_of_basis (rep q (k q)) (rep q (k q)) 0 0
@@ -339,7 +355,8 @@ theorem k_smul_mul (a b : QuantumPlane q) : k q • (a * b) = (k q • a) * (k q
         simpa only [LinearMap.zero_apply, mul_zero, add_zero, ← smul_def] using
           k_smul_basis_mul_basis i j m n) a b
 
-/-- `K⁻¹` acts on the quantum plane by algebra automorphisms: `K⁻¹ (a b) = K⁻¹(a) K⁻¹(b)`. -/
+/-- $`K^{-1}` acts on the quantum plane by algebra automorphisms:
+$`K^{-1}(a b) = K^{-1}(a) K^{-1}(b)`. -/
 theorem kInv_smul_mul (a b : QuantumPlane q) :
     kInv q • (a * b) = (kInv q • a) * (kInv q • b) := by
   simpa only [LinearMap.zero_apply, mul_zero, add_zero, ← smul_def] using
@@ -348,7 +365,7 @@ theorem kInv_smul_mul (a b : QuantumPlane q) :
         simpa only [LinearMap.zero_apply, mul_zero, add_zero, ← smul_def] using
           kInv_smul_basis_mul_basis i j m n) a b
 
-/-- Every element of `UqSl2 q` acts on the unit of the quantum plane through the counit. -/
+/-- Every element of {lean}`UqSl2 q` acts on the unit of the quantum plane through the counit. -/
 theorem smul_one_eq_counit_smul (u : UqSl2 q) :
     u • (1 : QuantumPlane q) = Coalgebra.counit (R := ℂ) u • 1 := by
   induction u using UqSl2.induction with
@@ -362,8 +379,8 @@ theorem smul_one_eq_counit_smul (u : UqSl2 q) :
 /-! ### Multiplication as a module map -/
 
 variable (q) in
-/-- Multiplication of the quantum plane, as a `UqSl2 q`-module map from the tensor product of the
-quantum plane with itself under the coproduct action. That it is `UqSl2 q`-linear is the
+/-- Multiplication of the quantum plane, as a {lean}`UqSl2 q`-module map from the tensor product of
+the quantum plane with itself under the coproduct action. That it is {lean}`UqSl2 q`-linear is the
 module-algebra property. -/
 def mulHom :
     Tensor ℂ (UqSl2 q) (QuantumPlane q) (QuantumPlane q) →ₗ[UqSl2 q] QuantumPlane q :=
@@ -382,37 +399,37 @@ def mulHom :
       (hgen _ fun a b => by rw [f_smul_tmul, map_add, hφ, hφ, f_smul_mul])
       (hgen _ fun a b => by rw [k_smul_tmul, hφ, k_smul_mul]) u t }
 
-/-- `QuantumPlane.mulHom` multiplies the two tensor factors. -/
+/-- {name}`QuantumPlane.mulHom` multiplies the two tensor factors. -/
 @[simp]
 theorem mulHom_tmul (a b : QuantumPlane q) : mulHom q (tmul ℂ (UqSl2 q) a b) = a * b := by
   simp [mulHom]
 
 /-! ### The generators -/
 
-/-- `E x = 0`. -/
+/-- $`E x = 0`. -/
 @[simp]
 theorem e_smul_x : e q • x q = 0 := by
   simp [x_eq_basis]
 
-/-- `E y = x`, when `[1]_q = 1`. -/
+/-- $`E y = x`, when $`[1]_q = 1`. -/
 theorem e_smul_y (hq : q - q⁻¹ ≠ 0) : e q • y q = x q := by
   simp [y_eq_basis, x_eq_basis, hq]
 
-/-- `F x = y`, when `[1]_q = 1`. -/
+/-- $`F x = y`, when $`[1]_q = 1`. -/
 theorem f_smul_x (hq : q - q⁻¹ ≠ 0) : f q • x q = y q := by
   simp [y_eq_basis, x_eq_basis, hq]
 
-/-- `F y = 0`. -/
+/-- $`F y = 0`. -/
 @[simp]
 theorem f_smul_y : f q • y q = 0 := by
   simp [y_eq_basis]
 
-/-- `K x = q x`. -/
+/-- $`K x = q x`. -/
 @[simp]
 theorem k_smul_x : k q • x q = q • x q := by
   simp [x_eq_basis]
 
-/-- `K y = q⁻¹ y`. -/
+/-- $`K y = q^{-1} y`. -/
 @[simp]
 theorem k_smul_y : k q • y q = q⁻¹ • y q := by
   simp [y_eq_basis]

@@ -14,56 +14,62 @@ import TauCeti.RepresentationTheory.CharacterTable.Vanishing
 import TauCeti.GroupTheory.PGroup.Basic
 import Mathlib.GroupTheory.Nilpotent
 import Mathlib.GroupTheory.Sylow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Burnside's `pᵃqᵇ` theorem
+# Burnside's $`p^aq^b` theorem
 
 A finite group whose order has at most two prime divisors is solvable. The proof is the classical
-character-theoretic one, and it runs through the statement that a **conjugacy class of prime-power
-size larger than one forces a proper nontrivial normal subgroup**
-(`TauCeti.not_isSimpleGroup_of_card_carrier_eq_prime_pow`), which is where all the representation
-theory is spent.
+character-theoretic one, and it runs through the statement that a *conjugacy class of prime-power
+size larger than one forces a proper nontrivial normal subgroup*
+({forward}`TauCeti.not_isSimpleGroup_of_card_carrier_eq_prime_pow`), which is where all the
+representation theory is spent.
 
 ## The class-size step
 
-Let `g` have a conjugacy class of size `p ^ k` with `k ≠ 0`, and suppose `G` were simple. Column
-orthogonality at the classes of `g` and of `1` reads `∑_χ χ(1) χ(g) = 0`, the sum being over the
-irreducible characters. The trivial character contributes `1`. If every other irreducible character
-either vanished at `g` or had degree divisible by `p`, the remaining terms would add up to `p` times
-an algebraic integer, making `-1/p` an algebraic integer; it is rational and not an integer, so some
-irreducible character `χ ≠ 1` has `χ(g) ≠ 0` and degree prime to `p`.
+Let $`g` have a conjugacy class of size $`p^k` with $`k \ne 0`, and suppose $`G` were simple. Column
+orthogonality at the classes of $`g` and of $`1` reads $`\sum_{\chi} \chi(1) \chi(g) = 0`, the sum
+being over the irreducible characters. The trivial character contributes $`1`. If every other
+irreducible character either vanished at $`g` or had degree divisible by $`p`, the remaining terms
+would add up to $`p` times an algebraic integer, making $`-1/p` an algebraic integer; it is rational
+and not an integer, so some irreducible character $`\chi \ne 1` has $`\chi(g) \ne 0` and degree
+prime to $`p`.
 
 Its degree is then coprime to the class size, so Burnside's vanishing theorem
-(`Representation.char_eq_zero_or_norm_char_eq_finrank`) applies and gives `‖χ(g)‖ = χ(1)`.
-That is the equality case of the bound on a character value, so the affording representation sends
-`g` to a scalar (`Representation.exists_apply_eq_smul_of_norm_char_eq_finrank`). Its kernel
-is normal, hence trivial or everything: if it is everything the character is constant and row
-orthogonality against the trivial character makes its degree `0`, which is absurd; and if it is
-trivial the representation is faithful, so `g` commutes with everything and its class is a single
-point, contradicting `k ≠ 0`.
+({name}`Representation.char_eq_zero_or_norm_char_eq_finrank`) applies and gives
+$`\|\chi(g)\| = \chi(1)`. That is the equality case of the bound on a character value, so the
+affording representation sends $`g` to a scalar
+({name}`Representation.exists_apply_eq_smul_of_norm_char_eq_finrank`). Its kernel is normal, hence
+trivial or everything: if it is everything the character is constant and row orthogonality against
+the trivial character makes its degree $`0`, which is absurd; and if it is trivial the
+representation is faithful, so $`g` commutes with everything and its class is a single point,
+contradicting $`k \ne 0`.
 
 ## The induction
 
-`TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` follows by induction on the order. A group
-with a proper nontrivial normal subgroup is solvable as soon as that subgroup and the quotient are,
-and both are smaller. A simple group with no `q`-torsion is a `p`-group, hence nilpotent. Otherwise
-the centre of a Sylow `q`-subgroup `Q` supplies a nontrivial `g` whose centralizer contains `Q`, so
-its class has size dividing the index of `Q`, a power of `p`. A class of size one puts `g` in the
-centre, which simplicity then makes all of `G`, and a larger one contradicts the class-size step.
+{forward}`TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow` follows by induction on the order.
+A group with a proper nontrivial normal subgroup is solvable as soon as that subgroup and the
+quotient are, and both are smaller. A simple group with no $`q`-torsion is a $`p`-group, hence
+nilpotent. Otherwise the centre of a Sylow $`q`-subgroup $`Q` supplies a nontrivial $`g` whose
+centralizer contains $`Q`, so its class has size dividing the index of $`Q`, a power of $`p`. A
+class of size one puts $`g` in the centre, which simplicity then makes all of $`G`, and a larger one
+contradicts the class-size step.
 
 ## Main results
 
-* `TauCeti.not_isSimpleGroup_of_card_carrier_eq_prime_pow`: **a conjugacy class of prime-power size
-  larger than one forces a proper nontrivial normal subgroup.**
-* `TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow`: **Burnside's `pᵃqᵇ` theorem**, that a
-  finite group of order `pᵃqᵇ` is solvable, with
-  `TauCeti.isSolvable_of_card_dvd_prime_pow_mul_prime_pow` the divisibility form that the induction
-  runs in.
+* {forward}`TauCeti.not_isSimpleGroup_of_card_carrier_eq_prime_pow`: *a conjugacy class of
+  prime-power size larger than one forces a proper nontrivial normal subgroup.*
+* {forward}`TauCeti.isSolvable_of_card_eq_prime_pow_mul_prime_pow`: *Burnside's $`p^aq^b` theorem*,
+  that a finite group of order $`p^aq^b` is solvable, with
+  {forward}`TauCeti.isSolvable_of_card_dvd_prime_pow_mul_prime_pow` the divisibility form that the
+  induction runs in.
 
 ## References
 
-* W. Burnside, *Theory of Groups of Finite Order*, 2nd ed. (1911).
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 3.8 and its corollaries.
+* W. Burnside, _Theory of Groups of Finite Order_, 2nd ed. (1911).
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 3.8 and its corollaries.
 -/
 
 public section
@@ -78,10 +84,11 @@ section ClassSize
 
 variable {G : Type u} [Group G] [Finite G]
 
-/-- **Column orthogonality supplies a nontrivial irreducible character that neither vanishes at
-`g` nor has degree divisible by `p`.** Summing the column at `g` against the column at `1` gives
-`0`, and the trivial character `i₀` contributes `1`; were every other contribution `0` or a
-multiple of `p`, the identity would exhibit `-1/p` as an algebraic integer. -/
+/-- *Column orthogonality supplies a nontrivial irreducible character that neither vanishes at
+{lean}`g` nor has degree divisible by {lean}`p`.* Summing the column at {lean}`g` against the column
+at $`1` gives $`0`, and the trivial character {lean}`i₀` contributes $`1`; were every other
+contribution $`0` or a multiple of {lean}`p`, the identity would exhibit $`-1/p` as an algebraic
+integer. -/
 private theorem exists_ne_of_not_dvd_characterDegree [Invertible (Nat.card G : ℂ)]
     {g : G} (hg1 : g ≠ 1) {p : ℕ} (hp : p.Prime)
     {i₀ : Fin (Nat.card (ConjClasses G))} (hi₀ : irreducibleCharacter ℂ i₀ = fun _ : G => (1 : ℂ)) :
@@ -124,12 +131,12 @@ private theorem exists_ne_of_not_dvd_characterDegree [Invertible (Nat.card G : �
   exact hp.ne_one (Nat.dvd_one.1 (hzint.neg.dvd_of_natCast_mul_eq (m := 1)
     (by push_cast; linear_combination -hone)))
 
-/-- **A conjugacy class of prime-power size larger than one forces a proper normal subgroup.** If
-some element of a finite group has a conjugacy class of size `p ^ k` with `p` prime and `k ≠ 0`,
+/-- *A conjugacy class of prime-power size larger than one forces a proper normal subgroup.* If some
+element of a finite group has a conjugacy class of size $`p^k` with {lean}`p` prime and $`k \ne 0`,
 then the group is not simple.
 
-This is the character-theoretic heart of Burnside's `pᵃqᵇ` theorem: it is what a Sylow argument is
-fed into. -/
+This is the character-theoretic heart of Burnside's $`p^aq^b` theorem: it is what a Sylow argument
+is fed into. -/
 theorem not_isSimpleGroup_of_card_carrier_eq_prime_pow {g : G} {p k : ℕ} (hp : p.Prime)
     (hk : k ≠ 0) (hcard : Nat.card (ConjClasses.mk g).carrier = p ^ k) : ¬ IsSimpleGroup G := by
   intro hsimple
@@ -160,8 +167,8 @@ end ClassSize
 
 section Burnside
 
-/-- The simple case of Burnside's `pᵃqᵇ` theorem: a finite simple group whose order divides
-`pᵃqᵇ`, for primes `p` and `q`, is solvable. -/
+/-- The simple case of Burnside's $`p^aq^b` theorem: a finite simple group whose order divides
+$`p^aq^b`, for primes {lean}`p` and {lean}`q`, is solvable. -/
 private theorem isSolvable_of_isSimpleGroup {G : Type u} [Group G] [Finite G] [IsSimpleGroup G]
     {p q : ℕ} (hp : p.Prime) (hq : q.Prime) {a b : ℕ} (hdvd : Nat.card G ∣ p ^ a * q ^ b) :
     Group.IsSolvable G := by
@@ -189,7 +196,7 @@ private theorem isSolvable_of_isSimpleGroup {G : Type u} [Group G] [Finite G] [I
       ((hq.coprime_iff_not_dvd.2 hqdvd).symm.pow_right b).dvd_of_dvd_mul_right hdvd).isNilpotent
     exact inferInstance
 
-/-- The induction behind Burnside's `pᵃqᵇ` theorem, on the order of the group. -/
+/-- The induction behind Burnside's $`p^aq^b` theorem, on the order of the group. -/
 private theorem isSolvable_aux {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (a b : ℕ) (n : ℕ) :
     ∀ (G : Type u) [Group G] [Finite G], Nat.card G = n → Nat.card G ∣ p ^ a * q ^ b →
       Group.IsSolvable G := by
@@ -209,14 +216,14 @@ private theorem isSolvable_aux {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (a b : 
         ih _ (N.card_quotient_lt_card_of_ne_bot hbot) (G ⧸ N) rfl
           ((Subgroup.card_quotient_dvd_card N).trans hdvd)⟩
 
-/-- **Burnside's `pᵃqᵇ` theorem**, in the form the induction runs in: a finite group whose order
+/-- *Burnside's $`p^aq^b` theorem*, in the form the induction runs in: a finite group whose order
 divides a product of two prime powers is solvable. -/
 theorem isSolvable_of_card_dvd_prime_pow_mul_prime_pow {G : Type u} [Group G] [Finite G] {p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) {a b : ℕ} (h : Nat.card G ∣ p ^ a * q ^ b) : Group.IsSolvable G :=
   isSolvable_aux hp hq a b (Nat.card G) G rfl h
 
-/-- **Burnside's `pᵃqᵇ` theorem**: a finite group of order `pᵃqᵇ`, for primes `p` and `q`, is
-solvable. -/
+/-- *Burnside's $`p^aq^b` theorem*: a finite group of order $`p^aq^b`, for primes {lean}`p` and
+{lean}`q`, is solvable. -/
 theorem isSolvable_of_card_eq_prime_pow_mul_prime_pow {G : Type u} [Group G] [Finite G] {p q : ℕ}
     (hp : p.Prime) (hq : q.Prime) {a b : ℕ} (h : Nat.card G = p ^ a * q ^ b) : Group.IsSolvable G :=
   isSolvable_of_card_dvd_prime_pow_mul_prime_pow hp hq (by rw [h])

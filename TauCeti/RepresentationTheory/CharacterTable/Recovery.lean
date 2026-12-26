@@ -9,61 +9,65 @@ public import Mathlib.GroupTheory.ClassEquation
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.RepresentationTheory.CharacterTable.Degree.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Eigenrow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recovering the character of an irreducible representation from its central character
 
-The central character `ωᵪ : Z(k[G]) →ₐ[k] k` of an irreducible representation is what the
-Burnside--Dixon--Schneider algorithm computes: its row of values on the class sums,
-`TauCeti.classSumRow`, is a normalized common left eigenrow of the class-multiplication matrices.
-This file shows that the row determines the character it came from, so that the *central* character
-table `Ω` determines the ordinary character table `X`.
+The central character $`\omega_\chi`, a $`k`-algebra homomorphism from $`Z(k[G])` to $`k`, of an
+irreducible representation is what the Burnside--Dixon--Schneider algorithm computes: its row of
+values on the class sums, {name}`TauCeti.classSumRow`, is a normalized common left eigenrow of the
+class-multiplication matrices. This file shows that the row determines the character it came from,
+so that the _central_ character table $`\Omega` determines the ordinary character table $`X`.
 
 Two identities do the work. The first is the division-free class-sum identity
-`ωᵪ(K_C) · χ(1) = |C| · χ(g_C)` of
-`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`, which recovers the value
-`χ(g_C)` from `ωᵪ(K_C)` *once the degree is known*. The second recovers the degree from the row
-alone. Writing
+$`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g_C)` of
+{name}`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`, which recovers the
+value $`\chi(g_C)` from $`\omega_\chi(K_C)` _once the degree is known_. The second recovers the
+degree from the row alone. Writing
 
-`classRowNorm v = ∑_C v(C) v(C⁻¹) / |C|`
+$`\operatorname{classRowNorm}(v) = \sum_C v(C)\, v(C^{-1}) / |C|`
 
 for the quantity Dixon divides by, substituting the first identity into first orthogonality — in the
-form `χ(1) · ∑_C ωᵪ(K_C) χ(g_C⁻¹) = |G|` already proved as
-`TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card` — gives
+form $`\chi(1) \cdot \sum_C \omega_\chi(K_C)\, \chi(g_C^{-1}) = |G|` already proved as
+{name}`TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card` — gives
 
-`χ(1)² · classRowNorm (C ↦ ωᵪ(K_C)) = |G|`.
+$`\chi(1)^2 \cdot \operatorname{classRowNorm}(C \mapsto \omega_\chi(K_C)) = |G|`.
 
-Only the *square* of the degree is recovered this way; that the degree itself is the positive square
-root is what the natural-number valuedness of `χ(1)` supplies, and it is why a specification of a
-character table has to demand a natural degree rather than compute one.
+Only the _square_ of the degree is recovered this way; that the degree itself is the positive square
+root is what the natural-number valuedness of $`\chi(1)` supplies, and it is why a specification of
+a character table has to demand a natural degree rather than compute one.
 
-Inversion of conjugacy classes, `TauCeti.instInvolutiveInvConjClasses`, enters through the second
-factor `v(C⁻¹)`: the row is read both at `C` and at the inverse class, so the recovery is a
-computation on `Ω` alone.
+Inversion of conjugacy classes, {name}`TauCeti.instInvolutiveInvConjClasses`, enters through the
+second factor $`v(C^{-1})`: the row is read both at $`C` and at the inverse class, so the recovery
+is a computation on $`\Omega` alone.
 
 ## Main definitions
 
-* `TauCeti.classRowNorm`: the weighted self-pairing `∑_C v(C) v(C⁻¹) / |C|` of a row of scalars
-  indexed by the conjugacy classes; the denominator in Dixon's degree formula.
+* {forward}`TauCeti.classRowNorm`: the weighted self-pairing $`\sum_C v(C) v(C^{-1}) / |C|` of a row
+  of scalars indexed by the conjugacy classes; the denominator in Dixon's degree formula.
 
 ## Main statements
 
-* `TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card`: **degree recovery**,
-  `χ(1)² · classRowNorm (C ↦ ωᵪ(K_C)) = |G|`, with
-  `TauCeti.Representation.finrank_sq_eq_card_div_classRowNorm` the quotient form.
-* `TauCeti.Representation.character_eq_finrank_mul_centralCharacter_div`: the character value
-  `χ(g_C) = χ(1) · ωᵪ(K_C) / |C|` recovered from the central character.
-* `TauCeti.Representation.finrank_eq_of_classSumRow_eq` and
-  `TauCeti.Representation.character_eq_of_classSumRow_eq`: two irreducible representations whose
-  central characters have the same row of values on the class sums have the same degree, and the
-  same character.
-* `TauCeti.Representation.classRowNorm_classSumRow_centralCharacter_trivial`: the worked case of the
-  trivial representation, where degree recovery is the statement that the classes partition `G`.
+* {forward}`TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card`: *degree recovery*,
+  $`\chi(1)^2 \cdot \operatorname{classRowNorm}(C \mapsto \omega_\chi(K_C)) = |G|`, with
+  {forward}`TauCeti.Representation.finrank_sq_eq_card_div_classRowNorm` the quotient form.
+* {forward}`TauCeti.Representation.character_eq_finrank_mul_centralCharacter_div`: the character
+  value $`\chi(g_C) = \chi(1) \cdot \omega_\chi(K_C) / |C|` recovered from the central character.
+* {forward}`TauCeti.Representation.finrank_eq_of_classSumRow_eq` and
+  {forward}`TauCeti.Representation.character_eq_of_classSumRow_eq`: two irreducible representations
+  whose central characters have the same row of values on the class sums have the same degree, and
+  the same character.
+* {forward}`TauCeti.Representation.classRowNorm_classSumRow_centralCharacter_trivial`: the worked
+  case of the trivial representation, where degree recovery is the statement that the classes
+  partition $`G`.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 3, and J. D. Dixon, *High speed
-computation of group characters*, Numer. Math. **10** (1967), 446-450.
+See I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 3, and J. D. Dixon, *High speed
+computation of group characters*, Numer. Math. *10* (1967), 446-450.
 -/
 
 public section
@@ -77,17 +81,17 @@ section ClassRowNorm
 
 variable {k G : Type*} [DivisionSemiring k] [Group G] [Fintype (ConjClasses G)]
 
-/-- The **class-row norm** of a row of scalars indexed by the conjugacy classes of `G`:
-`∑_C v(C) v(C⁻¹) / |C|`, each term weighted by the reciprocal of the size of the class.
+/-- The *class-row norm* of a row of scalars indexed by the conjugacy classes of {lean}`G`:
+$`\sum_C v(C) v(C^{-1}) / |C|`, each term weighted by the reciprocal of the size of the class.
 
-On the row `C ↦ ωᵪ(K_C)` of an irreducible central character this is the denominator of Dixon's
-degree formula: `TauCeti.Representation.finrank_sq_eq_card_div_classRowNorm` divides `|G|` by it to
-get the square of the degree. Because it is a function of the row, a degree read off it depends only
-on the central character table `Ω`. -/
+On the row $`C \mapsto \omega_\chi(K_C)` of an irreducible central character this is the denominator
+of Dixon's degree formula: {forward}`TauCeti.Representation.finrank_sq_eq_card_div_classRowNorm`
+divides $`|G|` by it to get the square of the degree. Because it is a function of the row, a degree
+read off it depends only on the central character table $`\Omega`. -/
 noncomputable def classRowNorm (v : ConjClasses G → k) : k :=
   ∑ C : ConjClasses G, v C * v C⁻¹ / (Nat.card C.carrier : k)
 
-/-- The defining formula for `TauCeti.classRowNorm`. -/
+/-- The defining formula for {name}`TauCeti.classRowNorm`. -/
 theorem classRowNorm_def (v : ConjClasses G → k) :
     classRowNorm v = ∑ C : ConjClasses G, v C * v C⁻¹ / (Nat.card C.carrier : k) :=
   (rfl)
@@ -101,15 +105,15 @@ namespace Representation
 variable {V : Type*} [AddCommGroup V] [Module k V]
 variable [IsAlgClosed k] [FiniteDimensional k V] (ρ : Representation k G V) [ρ.IsIrreducible]
 
-/-- **The character value recovered from the central character.** On the class of `g`, the character
-is the degree times the value of the central character on the class sum, divided by the size of the
-class; the class size is assumed nonzero, which is all the division needs.
+/-- *The character value recovered from the central character.* On the class of {lean}`g`, the
+character is the degree times the value of the central character on the class sum, divided by the
+size of the class; the class size is assumed nonzero, which is all the division needs.
 
-This is the conversion from a row of the central character table `Ω` to the corresponding row of the
-ordinary character table `X`; the degree it needs is supplied by
-`TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card`. When the order of the group is
-invertible in `k`, the hypothesis on the class size comes from
-`ConjClasses.card_carrier_cast_ne_zero`. -/
+This is the conversion from a row of the central character table $`\Omega` to the corresponding row
+of the ordinary character table $`X`; the degree it needs is supplied by
+{forward}`TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card`. When the order of the group
+is invertible in {lean}`k`, the hypothesis on the class size comes from
+{name}`ConjClasses.card_carrier_cast_ne_zero`. -/
 theorem character_eq_finrank_mul_centralCharacter_div {C : ConjClasses G} {g : G}
     (hg : ConjClasses.mk g = C) (hcard : (Nat.card C.carrier : k) ≠ 0) :
     ρ.character g =
@@ -120,18 +124,20 @@ theorem character_eq_finrank_mul_centralCharacter_div {C : ConjClasses G} {g : G
 
 variable [Invertible (Nat.card G : k)]
 
-/-- **Degree recovery.** The square of the degree of an irreducible representation, multiplied by
+/-- *Degree recovery.* The square of the degree of an irreducible representation, multiplied by
 the class-row norm of its central character, is the group order:
 
-`χ(1)² · ∑_C ωᵪ(K_C) ωᵪ(K_{C⁻¹}) / |C| = |G|`.
+$`\chi(1)^2 \cdot \sum_C \omega_\chi(K_C)\, \omega_\chi(K_{C^{-1}}) / |C| = |G|`.
 
-Substituting the class-sum identity `ωᵪ(K_{C⁻¹}) · χ(1) = |C| · χ(g_C⁻¹)` into first orthogonality,
+Substituting the class-sum identity
+$`\omega_\chi(K_{C^{-1}}) \cdot \chi(1) = |C| \cdot \chi(g_C^{-1})` into first orthogonality,
 collected one conjugacy class at a time as
-`TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card`, replaces the character values by
-central-character values at the cost of one further factor of the degree.
+{name}`TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card`, replaces the character
+values by central-character values at the cost of one further factor of the degree.
 
 Only the square of the degree is recovered; see
-`TauCeti.Representation.finrank_eq_of_classSumRow_eq` for the step that pins the degree itself. -/
+{forward}`TauCeti.Representation.finrank_eq_of_classSumRow_eq` for the step that pins the degree
+itself. -/
 theorem finrank_sq_mul_classRowNorm_eq_card :
     (finrank k V : k) ^ 2 * classRowNorm (classSumRow (centralCharacter ρ)) = Nat.card G := by
   have key : ∀ C : ConjClasses G, (finrank k V : k) * (classSumRow (centralCharacter ρ) C *
@@ -170,7 +176,7 @@ theorem classRowNorm_classSumRow_ne_zero :
   rw [h, mul_zero] at hrec
   exact Invertible.ne_zero (Nat.card G : k) hrec.symm
 
-/-- **Degree recovery, in quotient form**: the square of the degree is the group order divided by
+/-- *Degree recovery, in quotient form*: the square of the degree is the group order divided by
 the class-row norm of the central character, a quantity read off the central character table
 alone. -/
 theorem finrank_sq_eq_card_div_classRowNorm :
@@ -184,12 +190,12 @@ section Trivial
 
 variable (k G)
 
-/-- **The worked case of the trivial representation.** Its central character sends a class sum to
+/-- *The worked case of the trivial representation.* Its central character sends a class sum to
 the size of the class, so every term of the class-row norm is a class size, and the class-row norm
 is the group order.
 
-Degree recovery then reads `1² · |G| = |G|`: on the trivial representation the formula is exactly
-the statement that the conjugacy classes partition the group. -/
+Degree recovery then reads $`1^2 \cdot |G| = |G|`: on the trivial representation the formula is
+exactly the statement that the conjugacy classes partition the group. -/
 @[simp]
 theorem classRowNorm_classSumRow_centralCharacter_trivial :
     classRowNorm (classSumRow (centralCharacter (_root_.Representation.trivial k G k))) =
@@ -220,7 +226,7 @@ variable (hρσ : classSumRow (centralCharacter ρ) = classSumRow (centralCharac
 
 include hρσ
 
-/-- **The degree of an irreducible representation is determined by its central character.** Degree
+/-- *The degree of an irreducible representation is determined by its central character.* Degree
 recovery gives the square of the degree as a function of the row of values of the central character
 on the class sums, and a natural number is determined by its square. -/
 theorem finrank_eq_of_classSumRow_eq : finrank k V = finrank k W := by
@@ -231,12 +237,12 @@ theorem finrank_eq_of_classSumRow_eq : finrank k V = finrank k W := by
     rw [finrank_sq_eq_card_div_classRowNorm ρ, finrank_sq_eq_card_div_classRowNorm σ, hρσ]
   exact (pow_left_inj two_ne_zero).mp (Nat.cast_injective hsq)
 
-/-- **The character of an irreducible representation is determined by its central character.** The
-degree is determined by `TauCeti.Representation.finrank_eq_of_classSumRow_eq`, and the values follow
-from it by `TauCeti.Representation.character_eq_finrank_mul_centralCharacter_div`.
+/-- *The character of an irreducible representation is determined by its central character.* The
+degree is determined by {name}`TauCeti.Representation.finrank_eq_of_classSumRow_eq`, and the values
+follow from it by {name}`TauCeti.Representation.character_eq_finrank_mul_centralCharacter_div`.
 
-This is what makes the central character table `Ω` a faithful record of the ordinary character
-table `X`. -/
+This is what makes the central character table $`\Omega` a faithful record of the ordinary character
+table $`X`. -/
 theorem character_eq_of_classSumRow_eq : ρ.character = σ.character := by
   have : Invertible (Nat.card G : k) :=
     invertibleOfNonzero (Nat.cast_ne_zero.mpr Nat.card_pos.ne')

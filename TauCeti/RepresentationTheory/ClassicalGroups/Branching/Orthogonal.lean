@@ -9,56 +9,61 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ
 public import TauCeti.LinearAlgebra.Matrix.OrthogonalGroup.BlockSucc
 public import TauCeti.LinearAlgebra.Pi
 public import TauCeti.RepresentationTheory.ClassicalGroups.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branching of the orthogonal standard representation along the block inclusion
 
-The orthogonal block inclusion `TauCeti.orthogonalBlockSucc : O(n, k) →* O(n + 1, k)` puts an
-orthogonal matrix in the upper-left block and fixes the last basis vector, so restricting the
-standard representation of `O(n + 1, k)` along it leaves the last coordinate alone.  This file
-proves that, in the form
+The orthogonal block inclusion {forward}`TauCeti.orthogonalBlockSucc`, a group homomorphism from
+$`O(n, k)` to $`O(n + 1, k)`, puts an orthogonal matrix in the upper-left block and fixes the last
+basis vector, so restricting the standard representation of $`O(n + 1, k)` along it leaves the last
+coordinate alone. This file proves that, in the form
 
-`Res (stdOrthogonalRep k (n + 1)) ≅ stdOrthogonalRep k n ⊕ 1`,
+$`\operatorname{Res}(\operatorname{stdOrthogonalRep}(k, n + 1)) \cong \operatorname{stdOrthogonalRep}(k, n) \oplus 1`,
 
-as `TauCeti.stdOrthogonalRepBlockSuccEquiv`, records that the splitting is **orthogonal** for the
-invariant dot product (`TauCeti.dotProduct_eq_stdOrthogonalRepBlockSuccEquiv`), and derives the
-character identity `TauCeti.char_stdOrthogonalRep_orthogonalBlockSucc`.
+as {forward}`TauCeti.stdOrthogonalRepBlockSuccEquiv`, records that the splitting is *orthogonal* for
+the invariant dot product ({forward}`TauCeti.dotProduct_eq_stdOrthogonalRepBlockSuccEquiv`), and
+derives the character identity {forward}`TauCeti.char_stdOrthogonalRep_orthogonalBlockSucc`.
 
-This is the branching problem `O(n + 1) ↓ O(n)` for the standard representation, the orthogonal
-counterpart of `TauCeti.stdRepBlockSuccEquiv` in
-`TauCeti/RepresentationTheory/ClassicalGroups/Branching/Basic.lean`.  The decomposition of the
-other irreducible representations along this chain is type-specific — the orthogonal interlacing is
-not the general linear one — and needs the orthogonal highest-weight classification, so it is not
-proved here; what is proved here is the restriction formula
-`TauCeti.stdOrthogonalRep_orthogonalBlockSucc_apply` that any such computation starts from, the one
-splitting, and the compatibility
-`TauCeti.orthogonalGroupToGL_orthogonalBlockSucc` of the two chains of groups, which says that the
-orthogonal chain sits inside the general linear one.
+This is the branching problem $`O(n + 1) \downarrow O(n)` for the standard representation, the
+orthogonal counterpart of
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.Branching.Basic")}`TauCeti.stdRepBlockSuccEquiv`
+in {module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.Branching.Basic`. The
+decomposition of the other irreducible representations along this chain is type-specific — the
+orthogonal interlacing is not the general linear one — and needs the orthogonal highest-weight
+classification, so it is not proved here; what is proved here is the restriction formula
+{forward}`TauCeti.stdOrthogonalRep_orthogonalBlockSucc_apply` that any such computation starts from,
+the one splitting, and the compatibility {forward}`TauCeti.orthogonalGroupToGL_orthogonalBlockSucc`
+of the two chains of groups, which says that the orthogonal chain sits inside the general linear
+one.
 
-The splitting is `LinearEquiv.piFinSnoc`, exactly as for the general linear group: a vector of
-`Fin (n + 1) → k` is its first `n` coordinates together with its last, and that linear isomorphism
-carries the restricted representation onto `Representation.prod`.  Because the dot product of two
-vectors is the dot product of their initial segments plus the product of their last coordinates,
-the same isomorphism identifies the invariant form with the orthogonal direct sum of the invariant
-form of the smaller group and the square on the line, which is the sense in which the summand `1`
-is the orthogonal complement of the smaller standard module.
+The splitting is {name}`LinearEquiv.piFinSnoc`, exactly as for the general linear group: a vector of
+{forward_lean}`Fin (n + 1) → k` is its first $`n` coordinates together with its last, and that
+linear isomorphism carries the restricted representation onto {name}`Representation.prod`. Because
+the dot product of two vectors is the dot product of their initial segments plus the product of
+their last coordinates, the same isomorphism identifies the invariant form with the orthogonal
+direct sum of the invariant form of the smaller group and the square on the line, which is the sense
+in which the summand $`1` is the orthogonal complement of the smaller standard module.
 
 ## Main definitions
 
-* `TauCeti.stdOrthogonalRepBlockSuccEquiv`: the branching isomorphism, an equivalence of
-  representations of `Matrix.orthogonalGroup (Fin n) k`.
+* {forward}`TauCeti.stdOrthogonalRepBlockSuccEquiv`: the branching isomorphism, an equivalence of
+  representations of $`\operatorname{orthogonalGroup}(\operatorname{Fin}(n), k)`.
 
 ## Main results
 
-* `TauCeti.orthogonalGroupToGL_orthogonalBlockSucc`: the orthogonal and the general linear block
-  inclusions agree under the inclusion of the orthogonal group in the general linear group.
-* `TauCeti.stdOrthogonalRep_orthogonalBlockSucc_apply`: the restricted standard action multiplies
-  the first `n` coordinates and fixes the last.
-* `TauCeti.dotProduct_eq_stdOrthogonalRepBlockSuccEquiv`: the branching splits the invariant dot
-  product as an orthogonal direct sum.
-* `TauCeti.stdOrthogonalRep_comp_orthogonalBlockSucc_injective`: the restriction is still faithful.
-* `TauCeti.char_stdOrthogonalRep_orthogonalBlockSucc`: the character of the restriction is the
-  character of the standard representation plus one.
+* {forward}`TauCeti.orthogonalGroupToGL_orthogonalBlockSucc`: the orthogonal and the general linear
+  block inclusions agree under the inclusion of the orthogonal group in the general linear group.
+* {forward}`TauCeti.stdOrthogonalRep_orthogonalBlockSucc_apply`: the restricted standard action
+  multiplies the first $`n` coordinates and fixes the last.
+* {forward}`TauCeti.dotProduct_eq_stdOrthogonalRepBlockSuccEquiv`: the branching splits the
+  invariant dot product as an orthogonal direct sum.
+* {forward}`TauCeti.stdOrthogonalRep_comp_orthogonalBlockSucc_injective`: the restriction is still
+  faithful.
+* {forward}`TauCeti.char_stdOrthogonalRep_orthogonalBlockSucc`: the character of the restriction is
+  the character of the standard representation plus one.
 -/
 
 public section
@@ -77,10 +82,11 @@ variable [CommRing k]
 
 attribute [local instance] starRingOfComm
 
-/-- **The two block inclusions agree**: extending an orthogonal matrix and then viewing it as an
-invertible matrix is the same as viewing it as an invertible matrix and then extending it.  So the
-chain `O(1, k) ⊂ O(2, k) ⊂ ⋯` sits inside the chain `GL 1 ⊂ GL 2 ⊂ ⋯`, and the restrictions along
-the two chains are compatible. -/
+/-- *The two block inclusions agree*: extending an orthogonal matrix and then viewing it as an
+invertible matrix is the same as viewing it as an invertible matrix and then extending it. So the
+chain $`O(1, k) \subset O(2, k) \subset \cdots` sits inside the chain
+$`\operatorname{GL} 1 \subset \operatorname{GL} 2 \subset \cdots`, and the restrictions along the
+two chains are compatible. -/
 @[simp]
 theorem orthogonalGroupToGL_orthogonalBlockSucc (g : Matrix.orthogonalGroup (Fin n) k) :
     orthogonalGroupToGL k (n + 1) (orthogonalBlockSucc k n g) =
@@ -89,18 +95,18 @@ theorem orthogonalGroupToGL_orthogonalBlockSucc (g : Matrix.orthogonalGroup (Fin
     rw [orthogonalGroupToGL_coe, coe_glBlockSucc, coe_orthogonalBlockSucc,
       orthogonalGroupToGL_coe]
 
-/-- **The standard orthogonal action, restricted along the block inclusion**: `g` multiplies the
-first `n` coordinates and the last one is fixed. -/
+/-- *The standard orthogonal action, restricted along the block inclusion*: {lean}`g` multiplies the
+first {lean}`n` coordinates and the last one is fixed. -/
 theorem stdOrthogonalRep_orthogonalBlockSucc_apply (g : Matrix.orthogonalGroup (Fin n) k)
     (v : Fin (n + 1) → k) :
     stdOrthogonalRep k (n + 1) (orthogonalBlockSucc k n g) v =
       Fin.snoc ((g : Matrix (Fin n) (Fin n) k) *ᵥ Fin.init v) (v (Fin.last n)) := by
   rw [stdOrthogonalRep_apply_apply, coe_orthogonalBlockSucc, blockSucc_mulVec]
 
-/-- **Branching of the standard representation of `O(n + 1, k)` to `O(n, k)`.**  The restriction
+/-- *Branching of the standard representation of $`O(n + 1, k)` to $`O(n, k)`.* The restriction
 along the orthogonal block inclusion is the standard representation of the smaller orthogonal group
-plus a trivial summand, carried by the splitting of a vector into its first `n` coordinates and its
-last one. -/
+plus a trivial summand, carried by the splitting of a vector into its first {lean}`n` coordinates
+and its last one. -/
 noncomputable def stdOrthogonalRepBlockSuccEquiv :
     Representation.Equiv
       ((stdOrthogonalRep k (n + 1)).comp (orthogonalBlockSucc k n) :
@@ -120,10 +126,10 @@ theorem stdOrthogonalRepBlockSuccEquiv_symm_apply (p : (Fin n → k) × k) :
     (stdOrthogonalRepBlockSuccEquiv k n).symm p = Fin.snoc p.1 p.2 :=
   LinearEquiv.piFinSnoc_symm_apply k (fun _ => k) p
 
-/-- **The branching splitting is orthogonal for the invariant form**: the dot product of two
+/-- *The branching splitting is orthogonal for the invariant form*: the dot product of two
 vectors is the dot product of their images in the standard module of the smaller group plus the
 product of their images in the trivial summand.  So the two summands are orthogonal to each other:
-the invariant form of `O(n + 1, k)` restricts to the invariant form of `O(n, k)` on the smaller
+the invariant form of $`O(n + 1, k)` restricts to the invariant form of $`O(n, k)` on the smaller
 standard summand and to multiplication on the trivial summand, and the trivial summand is the
 orthogonal complement of the smaller standard module. -/
 theorem dotProduct_eq_stdOrthogonalRepBlockSuccEquiv (v w : Fin (n + 1) → k) :

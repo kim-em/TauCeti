@@ -8,47 +8,56 @@ module
 public import TauCeti.Algebra.Category.FiniteHopfModuleCat.Trace
 public import TauCeti.QuantumGroups.UqSl2.Antipode
 public import TauCeti.QuantumGroups.UqSl2.LadderModule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The spherical category of finite-dimensional `U_q(sl₂)`-modules
+# The spherical category of finite-dimensional $`U_q(sl_2)`-modules
 
-The element `K⁻¹` of `U_q(sl₂)` is group-like, and the square of the antipode is conjugation by
-it, `S²(x) = K⁻¹ x K`. The generic constructions for finite-dimensional modules over a Hopf
-algebra therefore apply with `g = K⁻¹`:
+The element $`K^{-1}` of $`U_q(sl_2)` is group-like, and the square of the antipode is conjugation
+by it, $`S^2(x) = K^{-1} x K`. The generic constructions for finite-dimensional modules over a Hopf
+algebra therefore apply with $`g = K^{-1}`:
 
-* `UqSl2.rigidCategory q`: the rigid structure on `FiniteHopfModuleCat ℂ (UqSl2 q)`, with right
-  duals the contragredients through the antipode `S` and left duals the contragredients through
-  `S⁻¹`;
-* `UqSl2.pivotalCategory q`: the pivotal structure `j_V(v)(φ) = φ(K⁻¹ v)`.
+* {forward}`TauCeti.UqSl2.rigidCategory` applied to $`q`: the rigid structure on
+  {forward_lean (ns := TauCeti.UqSl2)}`FiniteHopfModuleCat ℂ (UqSl2 q)`, with right duals the
+  contragredients through the antipode $`S` and left duals the contragredients through $`S^{-1}`;
+* {forward}`TauCeti.UqSl2.pivotalCategory` applied to $`q`: the pivotal structure
+  $`j_V(v)(\varphi) = \varphi(K^{-1} v)`.
 
-The pivotal traces of an endomorphism `f` of `V` are `rightTrace f = tr_V(K⁻¹ f)` and
-`leftTrace f = tr_V(K f)`. These agree whenever `q - q⁻¹ ≠ 0`, by
-`trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp`, so the pivotal structure is spherical. The
-quantum dimension of the signed ladder module `L_m^ε` is `ε [m + 1]_q`.
+The pivotal traces of an endomorphism $`f` of $`V` are
+$`\operatorname{rightTrace}(f) = tr_V(K^{-1}(f))` and $`\operatorname{leftTrace}(f) = tr_V(K(f))`.
+These agree whenever $`q - q^{-1} \ne 0`, by
+{name (full := TauCeti.UqSl2.trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp)}`trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp`,
+so the pivotal structure is spherical. The quantum dimension of the signed ladder module
+$`L_m^{\varepsilon}` is $`\varepsilon [m + 1]_q`.
 
-These structures depend on the explicit bijectivity of the antipode and on the choice of `K⁻¹`,
+These structures depend on the explicit bijectivity of the antipode and on the choice of $`K^{-1}`,
 so they are definitions installed locally in each statement, not global instances.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.rigidCategory`: the rigid structure on finite-dimensional modules.
-* `TauCeti.UqSl2.pivotalCategory`: the pivotal structure given by `K⁻¹`.
+* {forward}`TauCeti.UqSl2.rigidCategory`: the rigid structure on finite-dimensional modules.
+* {forward}`TauCeti.UqSl2.pivotalCategory`: the pivotal structure given by $`K^{-1}`.
 
 ## Main results
 
-* `TauCeti.UqSl2.dualEquiv_pivotalIsoApp_hom_apply`: the pivot sends `v` to `φ ↦ φ(K⁻¹ v)`.
-* `TauCeti.UqSl2.rightTrace_eq_smul`, `TauCeti.UqSl2.leftTrace_eq_smul`: the pivotal traces are
-  `tr_V(K⁻¹ f)` and `tr_V(K f)`.
-* `TauCeti.UqSl2.sphericalCategory`: the pivotal structure is spherical for `q - q⁻¹ ≠ 0`.
-* `TauCeti.UqSl2.rightDim_ladderModule`, `TauCeti.UqSl2.leftDim_ladderModule`,
-  `TauCeti.UqSl2.quantumDim_ladderModule`: the dimensions of `L_m^ε` are `ε [m + 1]_q`.
+* {forward}`TauCeti.UqSl2.dualEquiv_pivotalIsoApp_hom_apply`: the pivot sends $`v` to
+  $`\varphi \mapsto \varphi(K^{-1} v)`.
+* {forward}`TauCeti.UqSl2.rightTrace_eq_smul`, {forward}`TauCeti.UqSl2.leftTrace_eq_smul`: the
+  pivotal traces are $`tr_V(K^{-1} f)` and $`tr_V(K f)`.
+* {forward}`TauCeti.UqSl2.sphericalCategory`: the pivotal structure is spherical for
+  $`q - q^{-1} \ne 0`.
+* {forward}`TauCeti.UqSl2.rightDim_ladderModule`, {forward}`TauCeti.UqSl2.leftDim_ladderModule`,
+  {forward}`TauCeti.UqSl2.quantumDim_ladderModule`: the dimensions of $`L_m^{\varepsilon}` are
+  $`\varepsilon [m + 1]_q`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces
   and quantum dimensions of modules over Hopf algebras.
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the rank-one Hopf convention and the
-  modules `L_m^ε`.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the rank-one Hopf convention and the
+  modules $`L_m^{\varepsilon}`.
 -/
 
 public noncomputable section
@@ -59,14 +68,14 @@ namespace TauCeti.UqSl2
 
 variable (q : ℂ) [Fact (q ≠ 0)]
 
-/-- The rigid structure on finite-dimensional `UqSl2 q`-modules: the right dual of a module is its
-contragredient through the antipode, and its left dual is its contragredient through the inverse
+/-- The rigid structure on finite-dimensional {lean}`UqSl2 q`-modules: the right dual of a module is
+its contragredient through the antipode, and its left dual is its contragredient through the inverse
 of the antipode. -/
 abbrev rigidCategory : RigidCategory (FiniteHopfModuleCat ℂ (UqSl2 q)) :=
   FiniteHopfModuleCat.rigidCategory (antipode_bijective q)
 
-/-- The pivotal structure on finite-dimensional `UqSl2 q`-modules given by the group-like
-element `K⁻¹`, whose components are `v ↦ (φ ↦ φ(K⁻¹ v))`. -/
+/-- The pivotal structure on finite-dimensional {lean}`UqSl2 q`-modules given by the group-like
+element $`K^{-1}`, whose components are $`v \mapsto (\varphi \mapsto \varphi(K^{-1} v))`. -/
 abbrev pivotalCategory :
     letI := rigidCategory q
     PivotalCategory (FiniteHopfModuleCat ℂ (UqSl2 q)) :=
@@ -76,8 +85,8 @@ abbrev pivotalCategory :
 
 variable {q}
 
-/-- The pivot of a finite-dimensional module `V` sends `v` to the functional `φ ↦ φ(K⁻¹ v)` on
-the contragredient. -/
+/-- The pivot of a finite-dimensional module {lean}`V` sends {lean}`v` to the functional
+$`\varphi \mapsto \varphi(K^{-1} v)` on the contragredient. -/
 theorem dualEquiv_pivotalIsoApp_hom_apply (V : FiniteHopfModuleCat ℂ (UqSl2 q)) (v : V)
     (φ : (Vᘁ : FiniteHopfModuleCat ℂ (UqSl2 q))) :
     letI := rigidCategory q
@@ -88,8 +97,8 @@ theorem dualEquiv_pivotalIsoApp_hom_apply (V : FiniteHopfModuleCat ℂ (UqSl2 q)
   rw [FiniteHopfModuleCat.pivotalIsoApp_pivotalCategory,
     FiniteHopfModuleCat.dualEquiv_unitEvalIso_hom_apply, val_inv_kUnit]
 
-/-- The right trace of an endomorphism `f` of a finite-dimensional module `V` is the trace of
-`K⁻¹ f` on `V`. -/
+/-- The right trace of an endomorphism {name}`f` of a finite-dimensional module {lean}`V` is the
+trace of $`K^{-1} f` on {lean}`V`. -/
 theorem rightTrace_eq_smul {V : FiniteHopfModuleCat ℂ (UqSl2 q)} (f : V ⟶ V) :
     letI := rigidCategory q
     letI := pivotalCategory q
@@ -99,8 +108,8 @@ theorem rightTrace_eq_smul {V : FiniteHopfModuleCat ℂ (UqSl2 q)} (f : V ⟶ V)
   refine (FiniteHopfModuleCat.rightTrace_eq_smul _ _ f).trans ?_
   rw [val_inv_kUnit]
 
-/-- The left trace of an endomorphism `f` of a finite-dimensional module `V` is the trace of
-`K f` on `V`. -/
+/-- The left trace of an endomorphism {name}`f` of a finite-dimensional module {lean}`V` is the
+trace of $`K f` on {lean}`V`. -/
 theorem leftTrace_eq_smul {V : FiniteHopfModuleCat ℂ (UqSl2 q)} (f : V ⟶ V) :
     letI := rigidCategory q
     letI := pivotalCategory q
@@ -111,8 +120,8 @@ theorem leftTrace_eq_smul {V : FiniteHopfModuleCat ℂ (UqSl2 q)} (f : V ⟶ V) 
   rw [inv_inv, val_kUnit]
 
 variable (q) in
-/-- For `q - q⁻¹ ≠ 0`, the pivotal structure given by `K⁻¹` is spherical: the left and right
-traces `tr_V(K f)` and `tr_V(K⁻¹ f)` of every module endomorphism agree. -/
+/-- For $`q - q^{-1} \ne 0`, the pivotal structure given by $`K^{-1}` is spherical: the left and
+right traces $`tr_V(K f)` and $`tr_V(K^{-1} f)` of every module endomorphism agree. -/
 theorem sphericalCategory (hq : q - q⁻¹ ≠ 0) :
     letI := rigidCategory q
     letI := pivotalCategory q
@@ -122,8 +131,8 @@ theorem sphericalCategory (hq : q - q⁻¹ ≠ 0) :
   refine ⟨fun f => ?_⟩
   rw [leftTrace_eq_smul, rightTrace_eq_smul, trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp hq]
 
-/-- The trace of an element of `UqSl2 q` on a finite-dimensional module isomorphic to `L_m^ε` is
-its trace through the ladder representation. -/
+/-- The trace of an element of {lean}`UqSl2 q` on a finite-dimensional module isomorphic to
+$`L_m^{\varepsilon}` is its trace through the ladder representation. -/
 private theorem trace_lsmul_eq_trace_rep {m : ℕ} {ε : ℤˣ} {V : FiniteHopfModuleCat ℂ (UqSl2 q)}
     (e : V ≃ₗ[UqSl2 q] LadderModule q m ε) (a : UqSl2 q) :
     LinearMap.trace ℂ V (Algebra.lsmul ℂ ℂ V a) =
@@ -133,7 +142,8 @@ private theorem trace_lsmul_eq_trace_rep {m : ℕ} {ε : ℤˣ} {V : FiniteHopfM
   ext x
   simp [LinearEquiv.conj_apply, ← LadderModule.smul_def]
 
-/-- The right dimension of the signed ladder module `L_m^ε` is `ε [m + 1]_q`. -/
+/-- The right dimension of the signed ladder module $`L_m^{\varepsilon}` is
+$`\varepsilon [m + 1]_q`. -/
 theorem rightDim_ladderModule (hq : q - q⁻¹ ≠ 0) (m : ℕ) (ε : ℤˣ) :
     letI := rigidCategory q
     letI := pivotalCategory q
@@ -146,7 +156,8 @@ theorem rightDim_ladderModule (hq : q - q⁻¹ ≠ 0) (m : ℕ) (ε : ℤˣ) :
   exact congrArg (· • _) ((trace_lsmul_eq_trace_rep (LinearEquiv.refl _ _) (kInv q)).trans
     (LadderModule.trace_rep_kInv hq))
 
-/-- The left dimension of the signed ladder module `L_m^ε` is `ε [m + 1]_q`. -/
+/-- The left dimension of the signed ladder module $`L_m^{\varepsilon}` is $`\varepsilon [m + 1]_q`.
+-/
 theorem leftDim_ladderModule (hq : q - q⁻¹ ≠ 0) (m : ℕ) (ε : ℤˣ) :
     letI := rigidCategory q
     letI := pivotalCategory q
@@ -159,7 +170,8 @@ theorem leftDim_ladderModule (hq : q - q⁻¹ ≠ 0) (m : ℕ) (ε : ℤˣ) :
   exact congrArg (· • _) ((trace_lsmul_eq_trace_rep (LinearEquiv.refl _ _) (k q)).trans
     (LadderModule.trace_rep_k hq))
 
-/-- The quantum dimension of the signed ladder module `L_m^ε` is `ε [m + 1]_q`. -/
+/-- The quantum dimension of the signed ladder module $`L_m^{\varepsilon}` is
+$`\varepsilon [m + 1]_q`. -/
 @[simp] theorem quantumDim_ladderModule (hq : q - q⁻¹ ≠ 0) (m : ℕ) (ε : ℤˣ) :
     letI := rigidCategory q
     letI := pivotalCategory q

@@ -9,72 +9,80 @@ public import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 public import TauCeti.QuantumGroups.UqSl2.LocallyFinite
 public import TauCeti.QuantumGroups.UqSl2.TensorProduct
 public import TauCeti.QuantumGroups.UqSl2.TypeOne
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Formal characters of `U_q(sl₂)`-modules
+# Formal characters of $`U_q(sl_2)`-modules
 
-The **formal character**, or weight character, of a finite-dimensional `UqSl2 q`-module `V` is
-the element
+The *formal character*, or weight character, of a finite-dimensional
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module $`V` is the element
 
-`ch V = ∑_μ dim V_μ · [μ]`
+$`ch V = \sum_{\mu} \dim V_{\mu} \cdot [\mu]`
 
-of the integral monoid algebra `ℤ[ℂ]` of the multiplicative monoid of `ℂ`, where `V_μ` is the
-eigenspace of `K` for the eigenvalue `μ`. The weights are recorded as the actual eigenvalues of
-`K`, with no choice of a logarithm of `q`, so that the definition makes sense for every module
-and every parameter. Since `K` is invertible the coefficient at `0` always vanishes.
+of the integral monoid algebra $`\mathbb{Z}[\mathbb{C}]` of the multiplicative monoid of
+$`\mathbb{C}`, where $`V_{\mu}` is the eigenspace of $`K` for the eigenvalue $`\mu`. The weights are
+recorded as the actual eigenvalues of $`K`, with no choice of a logarithm of $`q`, so that the
+definition makes sense for every module and every parameter. Since $`K` is invertible the
+coefficient at $`0` always vanishes.
 
 The character is an isomorphism invariant, adds over finite products, and is multiplicative on
-weight modules for the coproduct `ΔK = K ⊗ K`: if `K` acts diagonalizably on `V` and on `W`, then
-`ch (V ⊗ W) = ch V · ch W`. The signed ladder module `L_m^ε` has character
-`∑_(j=0)^m [ε q^(m-2j)]`, which is symmetric under the inversion `μ ↦ μ⁻¹` of weights, the
-quantum counterpart of the Weyl group reflection.
+weight modules for the coproduct $`\Delta K = K \otimes K`: if $`K` acts diagonalizably on $`V` and
+on $`W`, then $`ch (V \otimes W) = ch V \cdot ch W`. The signed ladder module $`L_m^{\varepsilon}`
+has character $`\sum_{j=0}^m [\varepsilon q^{m-2j}]`, which is symmetric under the inversion
+$`\mu \mapsto \mu^{-1}` of weights, the quantum counterpart of the Weyl group reflection.
 
-At a generic parameter `q` (nonzero and not a root of unity), every finite-dimensional module is
-a finite direct sum of signed ladder modules, so `K` acts diagonalizably and the character is
-multiplicative on all finite-dimensional modules. Moreover the character then determines the
-module. The multiplicity `dim Hom_U(L_m^ε, V)` of `L_m^ε` in `V` is the difference of the
-coefficients of `ch V` at `ε q^m` and at `ε q^(m+2)`: a summand `L_n^δ` contributes to the
-coefficient at `ε q^m` exactly when `δ = ε`, `m ≤ n` and `n - m` is even, and the difference
-retains only `n = m`. Hence two finite-dimensional modules are isomorphic exactly when their
-characters agree, and the weights `μ` and `μ⁻¹` of a finite-dimensional module have the same
-multiplicity.
+At a generic parameter $`q` (nonzero and not a root of unity), every finite-dimensional module is a
+finite direct sum of signed ladder modules, so $`K` acts diagonalizably and the character is
+multiplicative on all finite-dimensional modules. Moreover the character then determines the module.
+The multiplicity $`\dim \operatorname{Hom}_U(L_m^{\varepsilon}, V)` of $`L_m^{\varepsilon}` in $`V`
+is the difference of the coefficients of $`\operatorname{ch}(V)` at $`\varepsilon q^m` and at
+$`\varepsilon q^{m+2}`: a summand $`L_n^{\delta}` contributes to the coefficient at
+$`\varepsilon q^m` exactly when $`\delta = \varepsilon`, $`m \le n` and $`n - m` is even, and the
+difference retains only $`n = m`. Hence two finite-dimensional modules are isomorphic exactly when
+their characters agree, and the weights $`\mu` and $`\mu^{-1}` of a finite-dimensional module have
+the same multiplicity.
 
-The definition and the weight-basis computations parallel `TauCeti.Comodule.formalCharacter`, the
-formal character of a comodule over a monoid algebra, in
-`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character`.
+The definition and the weight-basis computations parallel
+{name (scope := "TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character")}`TauCeti.Comodule.formalCharacter`,
+the formal character of a comodule over a monoid algebra, in
+{module -checked}`TauCeti.Algebra.Coalgebra.Comodule.MonoidAlgebra.Character`.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.formalCharacter`: the formal character `∑_μ dim V_μ · [μ] ∈ ℤ[ℂ]`.
+* {forward}`TauCeti.UqSl2.formalCharacter`: the formal character
+  $`\sum_{\mu} \dim V_{\mu} \cdot [\mu] \in \mathbb{Z}[\mathbb{C}]`.
 
 ## Main results
 
-* `Module.Basis.uqSl2FormalCharacter_eq_sum`: the character is the sum of the weights of a basis
-  of weight vectors.
-* `TauCeti.UqSl2.formalCharacter_congr`, `TauCeti.UqSl2.formalCharacter_pi` and
-  `TauCeti.UqSl2.formalCharacter_prod`: invariance under isomorphism and additivity over finite
-  products.
-* `TauCeti.UqSl2.formalCharacter_tensor_of_isWeightModule` and
-  `TauCeti.UqSl2.formalCharacter_tensor`: the character of a tensor product of weight modules,
-  in particular of any two finite-dimensional modules at a generic parameter, is the product of
-  the characters.
-* `TauCeti.UqSl2.formalCharacter_ladderModule`: `ch L_m^ε = ∑_(j=0)^m [ε q^(m-2j)]`, and
-  `TauCeti.UqSl2.formalCharacter_ladderModule_coeff_units_mul_zpow`: at a generic parameter, its
-  coefficient at a signed power `ε q^c`.
-* `TauCeti.UqSl2.formalCharacter_ladderModule_coeff_inv`: the character of `L_m^ε` is symmetric
-  under `μ ↦ μ⁻¹`.
-* `TauCeti.UqSl2.finrank_linearMap_ladderModule_eq_formalCharacter_coeff_sub`: at a generic
-  parameter, the multiplicity of `L_m^ε` is read off the character.
-* `TauCeti.UqSl2.nonempty_linearEquiv_iff_formalCharacter_eq`: at a generic parameter,
+* {forward}`Module.Basis.uqSl2FormalCharacter_eq_sum`: the character is the sum of the weights of a
+  basis of weight vectors.
+* {forward}`TauCeti.UqSl2.formalCharacter_congr`, {forward}`TauCeti.UqSl2.formalCharacter_pi` and
+  {forward}`TauCeti.UqSl2.formalCharacter_prod`: invariance under isomorphism and additivity over
+  finite products.
+* {forward}`TauCeti.UqSl2.formalCharacter_tensor_of_isWeightModule` and
+  {forward}`TauCeti.UqSl2.formalCharacter_tensor`: the character of a tensor product of weight
+  modules, in particular of any two finite-dimensional modules at a generic parameter, is the
+  product of the characters.
+* {forward}`TauCeti.UqSl2.formalCharacter_ladderModule`:
+  $`ch L_m^{\varepsilon} = \sum_{j=0}^m [\varepsilon q^{m-2j}]`, and
+  {forward}`TauCeti.UqSl2.formalCharacter_ladderModule_coeff_units_mul_zpow`: at a generic
+  parameter, its coefficient at a signed power $`\varepsilon q^c`.
+* {forward}`TauCeti.UqSl2.formalCharacter_ladderModule_coeff_inv`: the character of
+  $`L_m^{\varepsilon}` is symmetric under $`\mu \mapsto \mu^{-1}`.
+* {forward}`TauCeti.UqSl2.finrank_linearMap_ladderModule_eq_formalCharacter_coeff_sub`: at a generic
+  parameter, the multiplicity of $`L_m^{\varepsilon}` is read off the character.
+* {forward}`TauCeti.UqSl2.nonempty_linearEquiv_iff_formalCharacter_eq`: at a generic parameter,
   finite-dimensional modules are isomorphic exactly when their characters agree.
-* `TauCeti.UqSl2.finrank_weightSpace_inv`: at a generic parameter, the weights `μ` and `μ⁻¹` of
-  a finite-dimensional module have the same multiplicity.
+* {forward}`TauCeti.UqSl2.finrank_weightSpace_inv`: at a generic parameter, the weights $`\mu` and
+  $`\mu^{-1}` of a finite-dimensional module have the same multiplicity.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the rank-one conventions.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Chapter 2, for the finite-dimensional
-  representations of `U_q(sl₂)`. The multiplicity formula is the usual highest-weight count,
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the rank-one conventions.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Chapter 2, for the finite-dimensional
+  representations of $`U_q(sl_2)`. The multiplicity formula is the usual highest-weight count,
   developed directly here.
 -/
 
@@ -95,20 +103,21 @@ section Character
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
 variable (q V) in
-/-- **The formal character** of a finite-dimensional `UqSl2 q`-module: the element of the
-integral monoid algebra `ℤ[ℂ]` of the multiplicative monoid of `ℂ` whose coefficient at `μ` is
-the dimension of the `μ`-weight space, the eigenspace of `K` for the eigenvalue `μ`. -/
+/-- *The formal character* of a finite-dimensional {lean}`UqSl2 q`-module: the element of the
+integral monoid algebra $`\mathbb{Z}[\mathbb{C}]` of the multiplicative monoid of $`\mathbb{C}`
+whose coefficient at $`\mu` is the dimension of the $`\mu`-weight space, the eigenspace of $`K` for
+the eigenvalue $`\mu`. -/
 noncomputable def formalCharacter : MonoidAlgebra ℤ ℂ :=
   .ofCoeff (Finsupp.ofSupportFinite (fun μ ↦ (finrank ℂ (weightSpace q V μ) : ℤ))
     ((finite_setOf_weightSpace_ne_bot q V).subset fun μ hμ hbot ↦ hμ (by simp [hbot])))
 
-/-- The coefficient of the character at `μ` is the dimension of the `μ`-weight space. -/
+/-- The coefficient of the character at {lean}`μ` is the dimension of the {lean}`μ`-weight space. -/
 @[simp]
 theorem formalCharacter_coeff (μ : ℂ) :
     (formalCharacter q V).coeff μ = (finrank ℂ (weightSpace q V μ) : ℤ) := by
   rw [formalCharacter, MonoidAlgebra.coeff_ofCoeff, Finsupp.ofSupportFinite_coe]
 
-/-- **The character as a sum over a weight basis.** Each vector of a basis of weight vectors
+/-- *The character as a sum over a weight basis.* Each vector of a basis of weight vectors
 contributes its weight. -/
 theorem _root_.Module.Basis.uqSl2FormalCharacter_eq_sum {ι : Type*} [Fintype ι] (b : Basis ι ℂ V)
     (wt : ι → ℂ) (hb : ∀ i, b i ∈ weightSpace q V (wt i)) :
@@ -130,7 +139,7 @@ theorem formalCharacter_congr (e : V ≃ₗ[UqSl2 q] W) :
     exact map_weightSpace_le e.symm.toLinearMap μ ⟨w, hw, rfl⟩
   rw [formalCharacter_coeff, formalCharacter_coeff, ← h, LinearEquiv.finrank_map_eq]
 
-/-- **The character adds over finite products.** -/
+/-- *The character adds over finite products.* -/
 theorem formalCharacter_pi {ι : Type*} [Fintype ι] {N : ι → Type*} [∀ i, AddCommGroup (N i)]
     [∀ i, Module ℂ (N i)] [∀ i, Module (UqSl2 q) (N i)] [∀ i, IsScalarTower ℂ (UqSl2 q) (N i)]
     [∀ i, FiniteDimensional ℂ (N i)] :
@@ -150,7 +159,7 @@ theorem formalCharacter_pi {ι : Type*} [Fintype ι] {N : ι → Type*} [∀ i, 
       right_inv _ := rfl }
   rw [e.finrank_eq, Module.finrank_pi_fintype, Nat.cast_sum]
 
-/-- **The character adds over binary products.** -/
+/-- *The character adds over binary products.* -/
 theorem formalCharacter_prod :
     formalCharacter q (V × W) = formalCharacter q V + formalCharacter q W := by
   refine MonoidAlgebra.coeff_injective (Finsupp.ext fun μ ↦ ?_)
@@ -170,9 +179,9 @@ theorem formalCharacter_prod :
       right_inv _ := rfl }
   rw [e.finrank_eq, Module.finrank_prod, Nat.cast_add]
 
-/-- **The character is multiplicative on weight modules.** If `K` acts diagonalizably on `V`
-and on `W`, the character of `V ⊗ W`, with `UqSl2 q` acting through the coproduct, is the
-product of the characters. -/
+/-- *The character is multiplicative on weight modules.* If $`K` acts diagonalizably on {lean}`V`
+and on {lean}`W`, the character of $`V \otimes W`, with {lean}`UqSl2 q` acting through the
+coproduct, is the product of the characters. -/
 theorem formalCharacter_tensor_of_isWeightModule [Fact (q ≠ 0)] {S T : Set ℂ}
     (hV : IsWeightModule q V S) (hW : IsWeightModule q W T) :
     formalCharacter q (BialgebraModule.Tensor ℂ (UqSl2 q) V W) =
@@ -193,8 +202,8 @@ theorem formalCharacter_tensor_of_isWeightModule [Fact (q ≠ 0)] {S T : Set ℂ
     Finset.sum_product]
   simp
 
-/-- **The character is multiplicative.** At a generic parameter, the character of the tensor
-product of two finite-dimensional modules, with `UqSl2 q` acting through the coproduct, is the
+/-- *The character is multiplicative.* At a generic parameter, the character of the tensor
+product of two finite-dimensional modules, with {lean}`UqSl2 q` acting through the coproduct, is the
 product of their characters. -/
 theorem formalCharacter_tensor [Fact (q ≠ 0)] (hq : IsGenericQuantumParameter q) :
     formalCharacter q (BialgebraModule.Tensor ℂ (UqSl2 q) V W) =
@@ -214,7 +223,8 @@ section LadderModule
 
 variable [Fact (q ≠ 0)]
 
-/-- **The character of a signed ladder module**: `ch L_m^ε = ∑_(j=0)^m [ε q^(m-2j)]`. -/
+/-- *The character of a signed ladder module*:
+$`ch L_m^{\varepsilon} = \sum_{j=0}^m [\varepsilon q^{m-2j}]`. -/
 theorem formalCharacter_ladderModule (m : ℕ) (ε : ℤˣ) :
     formalCharacter q (LadderModule q m ε) =
       ∑ j ∈ Finset.range (m + 1), MonoidAlgebra.single ((ε : ℂ) * q ^ ((m : ℤ) - 2 * j)) 1 := by
@@ -224,8 +234,8 @@ theorem formalCharacter_ladderModule (m : ℕ) (ε : ℤˣ) :
   exact Fin.sum_univ_eq_sum_range (fun j ↦ MonoidAlgebra.single ((ε : ℂ) * q ^ ((m : ℤ) - 2 * j)) 1)
     (m + 1)
 
-/-- At a generic parameter, the coefficient of `ch L_n^δ` at a signed power `ε q^c` counts the
-indices `j ≤ n` with `δ = ε` and `n - 2j = c`. -/
+/-- At a generic parameter, the coefficient of $`ch L_n^{\delta}` at a signed power
+$`\varepsilon q^c` counts the indices $`j \le n` with $`\delta = \varepsilon` and $`n - 2j = c`. -/
 theorem formalCharacter_ladderModule_coeff_units_mul_zpow (hq : IsGenericQuantumParameter q)
     (n : ℕ) (δ ε : ℤˣ) (c : ℤ) :
     (formalCharacter q (LadderModule q n δ)).coeff ((ε : ℂ) * q ^ c) =
@@ -236,8 +246,9 @@ theorem formalCharacter_ladderModule_coeff_units_mul_zpow (hq : IsGenericQuantum
   rw [MonoidAlgebra.coeff_single, Finsupp.single_apply]
   exact if_congr (eq_comm.trans (hq.units_mul_zpow_inj (K := ℂ))) rfl rfl
 
-/-- At a generic parameter, the coefficients of `ch L_n^δ` at `ε q^m` and `ε q^(m+2)` differ
-by one when `L_n^δ = L_m^ε`, and agree otherwise. -/
+/-- At a generic parameter, the coefficients of $`ch L_n^{\delta}` at $`\varepsilon q^m` and
+$`\varepsilon q^{m+2}` differ by one when $`L_n^{\delta} = L_m^{\varepsilon}`, and agree otherwise.
+-/
 theorem formalCharacter_ladderModule_coeff_sub (hq : IsGenericQuantumParameter q) (n m : ℕ)
     (δ ε : ℤˣ) :
     (formalCharacter q (LadderModule q n δ)).coeff (ε * q ^ m) -
@@ -261,8 +272,9 @@ theorem formalCharacter_ladderModule_coeff_sub (hq : IsGenericQuantumParameter q
       simp only [h0, h1, ite_false, sub_zero]
   · simp [hδ, Ne.symm hδ]
 
-/-- **The character of a signed ladder module is symmetric under `μ ↦ μ⁻¹`**: the weights
-`ε q^(m-2j)` and `ε q^(m-2(m-j))` of `v_j` and `v_(m-j)` are inverse to each other. -/
+/-- *The character of a signed ladder module is symmetric under $`\mu \mapsto \mu^{-1}`*: the
+weights $`\varepsilon q^{m-2j}` and $`\varepsilon q^{m-2(m-j)}` of $`v_j` and $`v_{m-j}` are inverse
+to each other. -/
 theorem formalCharacter_ladderModule_coeff_inv (m : ℕ) (ε : ℤˣ) (μ : ℂ) :
     (formalCharacter q (LadderModule q m ε)).coeff μ⁻¹ =
       (formalCharacter q (LadderModule q m ε)).coeff μ := by
@@ -277,7 +289,8 @@ theorem formalCharacter_ladderModule_coeff_inv (m : ℕ) (ε : ℤˣ) (μ : ℂ)
     ring
   rw [hexp, ← units_mul_zpow_inv, inv_inj]
 
-/-- The character of `L_m^ε` is supported on the signed powers `δ q^k` with `|k| < m + 1`. -/
+/-- The character of $`L_m^{\varepsilon}` is supported on the signed powers $`\delta q^k` with
+$`|k| < m + 1`. -/
 theorem formalCharacter_ladderModule_mem_supported (m : ℕ) (ε : ℤˣ) :
     formalCharacter q (LadderModule q m ε) ∈ MonoidAlgebra.supported ℤ ℤ
       {μ : ℂ | ∃ (δ : ℤˣ) (k : ℤ), |k| < ((m + 1 : ℕ) : ℤ) ∧ μ = δ * q ^ k} := by
@@ -289,8 +302,8 @@ theorem formalCharacter_ladderModule_mem_supported (m : ℕ) (ε : ℤˣ) :
   rw [Finset.coe_singleton, Set.singleton_subset_iff]
   exact ⟨ε, _, abs_lt.2 ⟨by omega, by omega⟩, rfl⟩
 
-/-- At a generic parameter, the coefficient of `ch L_N^ε` at the extreme weight `δ q^N` is `1`
-if `ε = δ` and `0` otherwise. -/
+/-- At a generic parameter, the coefficient of $`ch L_N^{\varepsilon}` at the extreme weight
+$`\delta q^N` is $`1` if $`\varepsilon = \delta` and $`0` otherwise. -/
 theorem formalCharacter_ladderModule_coeff_units_mul_zpow_self
     (hq : IsGenericQuantumParameter q) (N : ℕ) (ε δ : ℤˣ) :
     (formalCharacter q (LadderModule q N ε)).coeff (δ * q ^ (N : ℤ)) = if ε = δ then 1 else 0 := by
@@ -301,9 +314,10 @@ theorem formalCharacter_ladderModule_coeff_units_mul_zpow_self
 
 variable [FiniteDimensional ℂ V] [FiniteDimensional ℂ W]
 
-/-- **Multiplicities from the character.** At a generic parameter, the multiplicity
-`dim Hom_U(L_m^ε, V)` of the signed ladder module `L_m^ε` in a finite-dimensional module `V` is
-the coefficient of the character of `V` at `ε q^m` minus its coefficient at `ε q^(m+2)`. -/
+/-- *Multiplicities from the character.* At a generic parameter, the multiplicity
+$`\dim \operatorname{Hom}_U(L_m^{\varepsilon}, V)` of the signed ladder module $`L_m^{\varepsilon}`
+in a finite-dimensional module {lean}`V` is the coefficient of the character of {lean}`V` at
+$`\varepsilon q^m` minus its coefficient at $`\varepsilon q^{m+2}`. -/
 theorem finrank_linearMap_ladderModule_eq_formalCharacter_coeff_sub
     (hq : IsGenericQuantumParameter q) (m : ℕ) (ε : ℤˣ) :
     (finrank ℂ (LadderModule q m ε →ₗ[UqSl2 q] V) : ℤ) =
@@ -318,7 +332,7 @@ theorem finrank_linearMap_ladderModule_eq_formalCharacter_coeff_sub
   simp only [formalCharacter_ladderModule_coeff_sub hq, LadderModule.nonempty_linearEquiv_iff hq,
     Nat.card_eq_fintype_card, Fintype.card_subtype, Finset.sum_boole]
 
-/-- **The character determines the module.** At a generic parameter, two finite-dimensional
+/-- *The character determines the module.* At a generic parameter, two finite-dimensional
 modules are isomorphic exactly when they have the same character. -/
 theorem nonempty_linearEquiv_iff_formalCharacter_eq (hq : IsGenericQuantumParameter q) :
     Nonempty (V ≃ₗ[UqSl2 q] W) ↔ formalCharacter q V = formalCharacter q W := by
@@ -336,8 +350,9 @@ theorem nonempty_linearEquiv_iff_formalCharacter_eq (hq : IsGenericQuantumParame
     TensorProduct.AlgebraTensorModule.congr (LinearEquiv.refl _ _)
       (LinearEquiv.ofFinrankEq _ _ (hdim p))).trans (ladderModuleTensorHomEquiv hq))⟩
 
-/-- **Weight multiplicities are symmetric under `μ ↦ μ⁻¹`.** At a generic parameter, the weight
-spaces of a finite-dimensional module for the weights `μ` and `μ⁻¹` have the same dimension. -/
+/-- *Weight multiplicities are symmetric under $`\mu \mapsto \mu^{-1}`.* At a generic parameter, the
+weight spaces of a finite-dimensional module for the weights {lean}`μ` and $`\mu^{-1}` have the same
+dimension. -/
 theorem finrank_weightSpace_inv (hq : IsGenericQuantumParameter q) (μ : ℂ) :
     finrank ℂ (weightSpace q V μ⁻¹) = finrank ℂ (weightSpace q V μ) := by
   -- `V` is a finite product of signed ladder modules, whose characters are symmetric.

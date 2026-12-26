@@ -14,59 +14,65 @@ import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.Irreducible
 import Mathlib.RepresentationTheory.Maschke
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The primitive central idempotents act as the isotypic projections
 
-Let `G` be a finite group, `k` an algebraically closed field in which `|G|` is invertible, and `ρ`
-an irreducible representation of `G` over `k` with character `χ`. The primitive central idempotent
-`e_ρ = (χ(1)/|G|) ∑_g χ(g⁻¹) g` of
-`TauCeti/RepresentationTheory/CharacterTable/CentralIdempotent.lean` acts as the identity on `ρ`
-and as zero on every irreducible representation not isomorphic to `ρ`. This file reads that off on
-an arbitrary representation `σ` of `G`: the operator `σ(e_ρ)` is a projection whose range is the
-`ρ`-isotypic component of `σ`, the sum of the subrepresentations isomorphic to `ρ`. No finiteness
-is asked of `σ`: Maschke's theorem makes it the sum of its simple subrepresentations, and each of
-those is finite-dimensional, being cyclic over the finite-dimensional algebra `k[G]`.
+Let $`G` be a finite group, $`k` an algebraically closed field in which $`|G|` is invertible, and
+$`\rho` an irreducible representation of $`G` over $`k` with character $`\chi`. The primitive
+central idempotent $`e_{\rho} = (\chi(1)/|G|) \sum_g \chi(g^{-1}) g` of
+{module}`TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent` acts as the identity on
+$`\rho` and as zero on every irreducible representation not isomorphic to $`\rho`. This file reads
+that off on an arbitrary representation $`\sigma` of $`G`: the operator $`\sigma(e_{\rho})` is a
+projection whose range is the $`\rho`-isotypic component of $`\sigma`, the sum of the
+subrepresentations isomorphic to $`\rho`. No finiteness is asked of $`\sigma`: Maschke's theorem
+makes it the sum of its simple subrepresentations, and each of those is finite-dimensional, being
+cyclic over the finite-dimensional algebra $`k[G]`.
 
-Over `ℂ` this projection is orthogonal as soon as `σ` is unitary on an inner product space.
-Inversion conjugates character values, so the coefficients of `e_ρ` satisfy
-`e_ρ(g⁻¹) = conj (e_ρ(g))`, and such a group-algebra element acts on a unitary representation by a
-symmetric operator (`Representation.isSymmetric_asAlgebraHom`). A symmetric idempotent operator is
-the orthogonal projection onto its range, so the `ρ`-isotypic component of a unitary
-representation has an orthogonal projection, even in infinite dimensions, and that projection is
-the explicit operator
+Over $`\mathbb{C}` this projection is orthogonal as soon as $`\sigma` is unitary on an inner product
+space. Inversion conjugates character values, so the coefficients of $`e_{\rho}` satisfy
+$`e_{\rho}(g^{-1}) = \operatorname{conj}(e_{\rho}(g))`, and such a group-algebra element acts on a
+unitary representation by a symmetric operator ({name}`Representation.isSymmetric_asAlgebraHom`). A
+symmetric idempotent operator is the orthogonal projection onto its range, so the $`\rho`-isotypic
+component of a unitary representation has an orthogonal projection, even in infinite dimensions, and
+that projection is the explicit operator
 
-`(χ(1)/|G|) ∑_g conj (χ(g)) σ(g)`.
+$`\frac{\chi(1)}{|G|} \sum_g \overline{\chi(g)}\, \sigma(g)`.
 
 ## Main statements
 
-* `Representation.primitiveCentralIdempotent_smul_of_mem`: `e_ρ` acts on a simple
-  submodule as the identity or as zero, according to whether it is isomorphic to `ρ`.
-* `Representation.primitiveCentralIdempotent_smul_eq_self_iff`: a vector is fixed by
-  `e_ρ` exactly when it lies in the `ρ`-isotypic component.
-* `Representation.range_asAlgebraHom_primitiveCentralIdempotent`: **the range of the action
-  of `e_ρ` is the `ρ`-isotypic component**.
-* `Representation.primitiveCentralIdempotent_coeff_inv`: over `ℂ`, the coefficients of
-  `e_ρ` are conjugate-symmetric.
-* `Representation.isSymmetricProjection_asAlgebraHom_primitiveCentralIdempotent`: over `ℂ`,
-  `e_ρ` acts on a unitary representation by a symmetric projection.
-* `Representation.hasOrthogonalProjection_isotypicComponent`: the `ρ`-isotypic component of a
-  unitary representation has an orthogonal projection.
-* `Representation.asAlgebraHom_primitiveCentralIdempotent_eq_starProjection`: **`e_ρ` acts
-  on a unitary representation as the orthogonal projection onto its `ρ`-isotypic component**,
-  and `Representation.starProjection_isotypicComponent_apply`
-  writes that projection as `(χ(1)/|G|) ∑_g conj (χ(g)) σ(g)`.
+* {forward}`Representation.primitiveCentralIdempotent_smul_of_mem`: $`e_{\rho}` acts on a simple
+  submodule as the identity or as zero, according to whether it is isomorphic to $`\rho`.
+* {forward}`Representation.primitiveCentralIdempotent_smul_eq_self_iff`: a vector is fixed by
+  $`e_{\rho}` exactly when it lies in the $`\rho`-isotypic component.
+* {forward}`Representation.range_asAlgebraHom_primitiveCentralIdempotent`: *the range of the action
+  of $`e_{\rho}` is the $`\rho`-isotypic component*.
+* {forward}`Representation.primitiveCentralIdempotent_coeff_inv`: over $`\mathbb{C}`, the
+  coefficients of $`e_{\rho}` are conjugate-symmetric.
+* {forward}`Representation.isSymmetricProjection_asAlgebraHom_primitiveCentralIdempotent`: over
+  $`\mathbb{C}`, $`e_{\rho}` acts on a unitary representation by a symmetric projection.
+* {forward}`Representation.hasOrthogonalProjection_isotypicComponent`: the $`\rho`-isotypic
+  component of a unitary representation has an orthogonal projection.
+* {forward}`Representation.asAlgebraHom_primitiveCentralIdempotent_eq_starProjection`: *$`e_{\rho}`
+  acts on a unitary representation as the orthogonal projection onto its $`\rho`-isotypic
+  component*, and {forward}`Representation.starProjection_isotypicComponent_apply` writes that
+  projection as $`\frac{\chi(1)}{|G|} \sum_g \overline{\chi(g)}\, \sigma(g)`.
 
 ## References
 
-See J.-P. Serre, *Linear Representations of Finite Groups*, Section 2.6, Theorem 8, or
-I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 2.12.
+See J.-P. Serre, _Linear Representations of Finite Groups_, Section 2.6, Theorem 8, or
+I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 2.12.
 
-The proof of `Representation.range_asAlgebraHom_primitiveCentralIdempotent` adapts the range
-argument of `ContRepresentation.range_isotypicProjector` in
-`TauCeti/RepresentationTheory/Compact/Character/Isotypic/Basic.lean`: there the isotypic
-projector of a compact group is a Haar integral, while here it is the action of the group-algebra
-element `e_ρ`, and the argument is carried out algebraically, simple submodule by simple submodule.
+The proof of {forward}`Representation.range_asAlgebraHom_primitiveCentralIdempotent` adapts the
+range argument of
+{name (scope := "TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic")}`ContRepresentation.range_isotypicProjector`
+in {module -checked}`TauCeti.RepresentationTheory.Compact.Character.Isotypic.Basic`: there the
+isotypic projector of a compact group is a Haar integral, while here it is the action of the
+group-algebra element $`e_{\rho}`, and the argument is carried out algebraically, simple submodule
+by simple submodule.
 -/
 
 public section
@@ -87,11 +93,11 @@ variable {k G V W : Type*} [Field k] [Group G] [Fintype G] [IsAlgClosed k]
   (ρ : Representation k G V) [ρ.IsIrreducible] (σ : Representation k G W)
 
 open scoped Classical in
-/-- **A primitive central idempotent acts on a simple `k[G]`-submodule** of a representation as the
-identity if the submodule is isomorphic to `ρ`, and as zero otherwise. No finiteness is asked of the
-representation: the submodule is cyclic over `k[G]`, hence finite-dimensional, and carries an
-irreducible subrepresentation to which
-`TauCeti.Representation.asAlgebraHom_primitiveCentralIdempotent` applies. -/
+/-- *A primitive central idempotent acts on a simple $`k[G]`-submodule* of a representation as the
+identity if the submodule is isomorphic to {lean}`ρ`, and as zero otherwise. No finiteness is asked
+of the representation: the submodule is cyclic over $`k[G]`, hence finite-dimensional, and carries
+an irreducible subrepresentation to which
+{name}`TauCeti.Representation.asAlgebraHom_primitiveCentralIdempotent` applies. -/
 theorem primitiveCentralIdempotent_smul_of_mem (m : Submodule k[G] σ.asModule)
     [IsSimpleModule k[G] m] {x : σ.asModule} (hx : x ∈ m) :
     primitiveCentralIdempotent ρ • x =
@@ -126,8 +132,8 @@ theorem primitiveCentralIdempotent_smul_of_mem (m : Submodule k[G] σ.asModule)
   · rw [LinearMap.id_apply]
   · rw [LinearMap.zero_apply, map_zero, ZeroMemClass.coe_zero]
 
-/-- **A vector is fixed by the primitive central idempotent exactly when it lies in the
-`ρ`-isotypic component**, the sum of the simple `k[G]`-submodules isomorphic to `ρ`. -/
+/-- *A vector is fixed by the primitive central idempotent exactly when it lies in the
+{lean}`ρ`-isotypic component*, the sum of the simple $`k[G]`-submodules isomorphic to {lean}`ρ`. -/
 theorem primitiveCentralIdempotent_smul_eq_self_iff {x : σ.asModule} :
     primitiveCentralIdempotent ρ • x = x ↔ x ∈ isotypicComponent k[G] σ.asModule ρ.asModule := by
   classical
@@ -161,9 +167,9 @@ theorem primitiveCentralIdempotent_smul_eq_self_iff {x : σ.asModule} :
     rw [LinearMap.mem_eqLocus, hp, LinearMap.id_apply,
       primitiveCentralIdempotent_smul_of_mem ρ σ m hy, ite_eq_left hm]
 
-/-- **The primitive central idempotent projects onto the isotypic component.** The range of its
-action on any representation `σ` is the `ρ`-isotypic component of `σ`, read as a subspace of the
-carrier of `σ`. -/
+/-- *The primitive central idempotent projects onto the isotypic component.* The range of its action
+on any representation {lean}`σ` is the {lean}`ρ`-isotypic component of {lean}`σ`, read as a subspace
+of the carrier of {lean}`σ`. -/
 theorem range_asAlgebraHom_primitiveCentralIdempotent :
     LinearMap.range (σ.asAlgebraHom (primitiveCentralIdempotent ρ)) =
       ((isotypicComponent k[G] σ.asModule ρ.asModule).restrictScalars k).comap
@@ -177,7 +183,7 @@ theorem range_asAlgebraHom_primitiveCentralIdempotent :
 
 end Range
 
-/-! ### Orthogonality over `ℂ` -/
+/-! ### Orthogonality over $`\mathbb{C}` -/
 
 section Complex
 
@@ -186,15 +192,16 @@ variable {G V W : Type*} [Group G] [Fintype G] [Invertible (Nat.card G : ℂ)]
   [ρ.IsIrreducible] [NormedAddCommGroup W] [InnerProductSpace ℂ W] (σ : Representation ℂ G W)
 
 omit [Invertible (Nat.card G : ℂ)] [ρ.IsIrreducible] in
-/-- **The coefficients of a complex primitive central idempotent are conjugate-symmetric**:
-inverting the group element conjugates the coefficient, because inversion conjugates character
-values (`TauCeti.Representation.conj_char`) and the degree `χ(1)` is real. -/
+/-- *The coefficients of a complex primitive central idempotent are conjugate-symmetric*: inverting
+the group element conjugates the coefficient, because inversion conjugates character values
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.Values")}`TauCeti.Representation.conj_char`)
+and the degree $`\chi(1)` is real. -/
 theorem primitiveCentralIdempotent_coeff_inv (g : G) :
     (primitiveCentralIdempotent ρ).coeff g⁻¹ = star ((primitiveCentralIdempotent ρ).coeff g) := by
   simp
 
-/-- **Over `ℂ`, a primitive central idempotent acts on a unitary representation by a symmetric
-projection**, that is, by an orthogonal projection. -/
+/-- *Over $`\mathbb{C}`, a primitive central idempotent acts on a unitary representation by a
+symmetric projection*, that is, by an orthogonal projection. -/
 theorem isSymmetricProjection_asAlgebraHom_primitiveCentralIdempotent
     (hσ : ∀ g v w, ⟪σ g v, σ g w⟫_ℂ = ⟪v, w⟫_ℂ) :
     (σ.asAlgebraHom (primitiveCentralIdempotent ρ)).IsSymmetricProjection :=
@@ -202,9 +209,9 @@ theorem isSymmetricProjection_asAlgebraHom_primitiveCentralIdempotent
     (isIdempotentElem_primitiveCentralIdempotent ρ)
 
 omit [Fintype G] in
-/-- **The isotypic component of a unitary representation has an orthogonal projection**, namely
+/-- *The isotypic component of a unitary representation has an orthogonal projection*, namely
 the action of the primitive central idempotent. No finiteness or completeness is asked of the
-carrier of `σ`; in finite dimensions this instance is also found automatically. -/
+carrier of {lean}`σ`; in finite dimensions this instance is also found automatically. -/
 theorem hasOrthogonalProjection_isotypicComponent [Finite G]
     (hσ : ∀ g v w, ⟪σ g v, σ g w⟫_ℂ = ⟪v, w⟫_ℂ) :
     (((isotypicComponent ℂ[G] σ.asModule ρ.asModule).restrictScalars ℂ).comap
@@ -217,9 +224,10 @@ theorem hasOrthogonalProjection_isotypicComponent [Finite G]
 variable [(((isotypicComponent ℂ[G] σ.asModule ρ.asModule).restrictScalars ℂ).comap
   σ.asModuleEquiv.symm.toLinearMap).HasOrthogonalProjection]
 
-/-- **A primitive central idempotent acts on a unitary representation as the orthogonal projection
-onto the isotypic component**: `σ(e_ρ)` is the orthogonal projection of the carrier of `σ` onto its
-`ρ`-isotypic component. That projection exists by `hasOrthogonalProjection_isotypicComponent`. -/
+/-- *A primitive central idempotent acts on a unitary representation as the orthogonal projection
+onto the isotypic component*: $`\sigma(e_{\rho})` is the orthogonal projection of the carrier of
+{lean}`σ` onto its {lean}`ρ`-isotypic component. That projection exists by
+{name}`hasOrthogonalProjection_isotypicComponent`. -/
 theorem asAlgebraHom_primitiveCentralIdempotent_eq_starProjection
     (hσ : ∀ g v w, ⟪σ g v, σ g w⟫_ℂ = ⟪v, w⟫_ℂ) :
     σ.asAlgebraHom (primitiveCentralIdempotent ρ) =
@@ -231,9 +239,10 @@ theorem asAlgebraHom_primitiveCentralIdempotent_eq_starProjection
   obtain ⟨_, h⟩ := h
   exact h
 
-/-- **The orthogonal projection onto an isotypic component, explicitly.** In a unitary
-representation `σ`, the orthogonal projection onto the `ρ`-isotypic component is
-`w ↦ ∑_g (χ(1)/|G|) conj (χ(g)) σ(g) w`, where `χ` is the character of `ρ`. -/
+/-- *The orthogonal projection onto an isotypic component, explicitly.* In a unitary representation
+{lean}`σ`, the orthogonal projection onto the {lean}`ρ`-isotypic component is
+$`w \mapsto \sum_g \frac{\chi(1)}{|G|} \overline{\chi(g)}\, \sigma(g)(w)`, where $`\chi` is the
+character of {lean}`ρ`. -/
 theorem starProjection_isotypicComponent_apply (hσ : ∀ g v w, ⟪σ g v, σ g w⟫_ℂ = ⟪v, w⟫_ℂ)
     (w : W) :
     (((isotypicComponent ℂ[G] σ.asModule ρ.asModule).restrictScalars ℂ).comap

@@ -46,7 +46,8 @@ half quantum algebra $`f = T / J` ({name}`TauCeti.Half`).
   {forward (full := TauCeti.halfSerreGenerator)}`halfSerreGenerator`, the universal property
   {forward (full := TauCeti.halfSerreLift)}`halfSerreLift` and the augmentation
   {forward (full := TauCeti.halfSerreAugmentation)}`halfSerreAugmentation`.
-* `TauCeti.halfSerreToHalf D q hfac`: the surjection $`T / I_S \to f`.
+* {forward}`TauCeti.halfSerreToHalf` applied to $`D`, $`q` and the nonvanishing of the quantum
+  factorials: the surjection $`T / I_S \to f`.
 
 ## Main results
 

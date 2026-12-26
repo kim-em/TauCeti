@@ -15,25 +15,29 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 import TauCeti.Algebra.Module.Torsion.IsomorphismCriterion
 import TauCeti.RingTheory.AdicCompletion.Finite
 import TauCeti.RingTheory.AdicCompletion.Pow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Uniformizer-adically admissible representations
 
-Let `A` be a local coefficient ring with maximal ideal `𝔪`, and let `ϖ : A` be the image
-of a uniformizer of the coefficient DVR. Emerton's uniformizer-adically admissible
-representations are complete for `(ϖ)` and have bounded `ϖ`-power torsion. Each reduction
-`V / ϖⁿ V` is smooth and every vector in it is killed by a power of `𝔪`. Admissibility
-is imposed on the socle `(V / ϖ V)[𝔪]` over the residue field. For locally profinite groups
-smoothness means precisely that every vector is fixed by some compact open subgroup.
+Let $`A` be a local coefficient ring with maximal ideal $`\mathfrak{m}`, and let $`\varpi : A` be
+the image of a uniformizer of the coefficient DVR. Emerton's uniformizer-adically admissible
+representations are complete for $`(\varpi)` and have bounded $`\varpi`-power torsion. Each
+reduction $`V / \varpi^n V` is smooth and every vector in it is killed by a power of
+$`\mathfrak{m}`. Admissibility is imposed on the socle $`(V / \varpi V)[\mathfrak{m}]` over the
+residue field. For locally profinite groups smoothness means precisely that every vector is fixed by
+some compact open subgroup.
 
-`TauCeti.UniformizerAdicallyAdmissibleRep` is the full subcategory with these objects. It has
-reduction functors and a residual-socle functor. For a morphism between torsion-free
-lattices that becomes bijective after inverting `ϖ`, injectivity of its image under the
-residual-socle functor detects whether it is an isomorphism.
+{forward}`TauCeti.UniformizerAdicallyAdmissibleRep` is the full subcategory with these objects. It
+has reduction functors and a residual-socle functor. For a morphism between torsion-free lattices
+that becomes bijective after inverting $`\varpi`, injectivity of its image under the residual-socle
+functor detects whether it is an isomorphism.
 
 ## References
 
-* M. Emerton, *Local-global compatibility in the p-adic Langlands programme for GL₂/ℚ*,
+* M. Emerton, _Local-global compatibility in the p-adic Langlands programme for GL₂/ℚ_,
   draft of 23 March 2011, Definition 3.1.1 and Lemma 3.1.6. The isomorphism criterion
   uses bijectivity after inverting the uniformizer to ensure a torsion cokernel.
 -/
@@ -51,7 +55,7 @@ namespace Representation
 variable {V : Type w} [AddCommGroup V] [Module A V]
 
 /-- Emerton's uniformizer-adic admissibility conditions for an action over a local coefficient
-ring. The parameter `ϖ` is the image in `A` of the coefficient uniformizer. -/
+ring. The parameter {lean}`ϖ` is the image in {lean}`A` of the coefficient uniformizer. -/
 @[mk_iff]
 class IsUniformizerAdicallyAdmissible (ρ : Representation A G V) (ϖ : A) : Prop where
   isAdicComplete : IsAdicComplete (Ideal.span {ϖ}) V
@@ -69,9 +73,9 @@ instance (ρ : Representation A G V) (ϖ : A) [Subsingleton V] :
   primaryComponent_eq_top _ := Subsingleton.elim _ _
   isAdmissible_socle := inferInstance
 
-/-- For a finite module over a complete Noetherian local ring with `√(ϖ) = 𝔪`, uniformizer-adic
-admissibility is equivalent to smoothness of the reductions. This includes a finite lattice over
-a complete DVR after a ramified extension of coefficient DVRs. -/
+/-- For a finite module over a complete Noetherian local ring with $`\sqrt{\varpi} = \mathfrak{m}`,
+uniformizer-adic admissibility is equivalent to smoothness of the reductions. This includes a finite
+lattice over a complete DVR after a ramified extension of coefficient DVRs. -/
 theorem isUniformizerAdicallyAdmissible_iff_of_finite (ρ : Representation A G V) (ϖ : A)
     [IsNoetherianRing A] [Module.Finite A V] [IsAdicComplete (maximalIdeal A) A]
     (hϖ : (Ideal.span {ϖ}).radical = maximalIdeal A) :
@@ -102,7 +106,7 @@ end Representation
 namespace TauCeti
 
 /-- The full subcategory of uniformizer-adically admissible representations. Morphisms are
-all equivariant `A`-linear maps. -/
+all equivariant {lean}`A`-linear maps. -/
 abbrev UniformizerAdicallyAdmissibleRep (A : Type u) [CommRing A] [IsLocalRing A]
     (G : Type v) [Group G] [TopologicalSpace G] (ϖ : A) :=
   ObjectProperty.FullSubcategory (C := Rep.{w} A G) fun V ↦ V.ρ.IsUniformizerAdicallyAdmissible ϖ
@@ -121,7 +125,7 @@ abbrev of {V : Type w} [AddCommGroup V] [Module A V] (ρ : Representation A G V)
     [h : ρ.IsUniformizerAdicallyAdmissible ϖ] : UniformizerAdicallyAdmissibleRep A G ϖ :=
   ⟨Rep.of ρ, h⟩
 
-/-- Reduction modulo the `n`th power of the uniformizer, with its smooth action. -/
+/-- Reduction modulo the {lean}`n`th power of the uniformizer, with its smooth action. -/
 @[simps! obj_obj map_hom]
 noncomputable abbrev reduction (ϖ : A) (n : ℕ) :
     UniformizerAdicallyAdmissibleRep.{w} A G ϖ ⥤ SmoothRep A G where

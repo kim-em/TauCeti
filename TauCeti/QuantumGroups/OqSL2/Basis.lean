@@ -9,49 +9,63 @@ public import TauCeti.QuantumGroups.OqSL2.Basic
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.LinearAlgebra.Finsupp.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ordered monomial basis of `O_q(SL₂)`
+# The ordered monomial basis of $`O_q(\operatorname{SL}_2)`
 
-For a nonzero parameter `q`, the quantum coordinate algebra `OqSL2 q` has the ordered monomials
+For a nonzero parameter $`q`, the quantum coordinate algebra
+{forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q` has the ordered monomials
 
-`a ^ n * b ^ j * c ^ k`  (`n, j, k ≥ 0`)  and  `d ^ n * b ^ j * c ^ k`  (`n ≥ 1`, `j, k ≥ 0`)
+$`a^n \cdot b^j \cdot c^k` ($`n, j, k \ge 0`) and $`d^n \cdot b^j \cdot c^k` ($`n \ge 1`,
+$`j, k \ge 0`)
 
-as a basis over `ℂ`. They are indexed together by `(n, j, k) : ℤ × ℕ × ℕ`, a nonnegative `n` giving
-a power of `a` and a negative `n` a power of `d`; this is `TauCeti.OqSL2.monomial`. For real
-nonzero `q`, where `b = -q c*` and `d = a*` in the star structure of `SU_q(2)`, these are, up to
-the nonzero factor `(-q) ^ j`, the monomials `a ^ n (c*) ^ j c ^ k` and `(a*) ^ n (c*) ^ j c ^ k`.
+as a basis over $`\mathbb{C}`. They are indexed together by
+$`(n, j, k) : \mathbb{Z} \times \mathbb{N} \times \mathbb{N}`, a nonnegative $`n` giving a power of
+$`a` and a negative $`n` a power of $`d`; this is {forward}`TauCeti.OqSL2.monomial`. For real
+nonzero $`q`, where $`b = -q c^*` and $`d = a^*` in the star structure of $`\operatorname{SU}_q(2)`,
+these are, up to the nonzero factor $`(-q)^j`, the monomials $`a^n (c^*)^j c^k` and
+$`(a^*)^n (c^*)^j c^k`.
 
-The proof builds the left regular representation of `OqSL2 q` on the free vector space over the
-index set. Left multiplication by a generator sends a monomial to a combination of at most two
-monomials (`TauCeti.OqSL2.a_mul_monomial_natCast` and its companions): `b` and `c` only rescale,
-while `a` and `d` lower the power of the other, producing an extra term from the quantum
-determinant `a d = 1 + q b c`, `d a = 1 + q⁻¹ b c`. These formulas define four operators on the
-free vector space that satisfy the defining relations of `OqSL2 q`, so the universal property of
-the presentation gives an action. Evaluating that action at the basis vector of the unit monomial
-is inverse to the map sending each basis vector to its monomial.
+The proof builds the left regular representation of {forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q` on
+the free vector space over the index set. Left multiplication by a generator sends a monomial to a
+combination of at most two monomials ({forward}`TauCeti.OqSL2.a_mul_monomial_natCast` and its
+companions): $`b` and $`c` only rescale, while $`a` and $`d` lower the power of the other, producing
+an extra term from the quantum determinant $`a d = 1 + q b c`, $`d a = 1 + q^{-1} b c`. These
+formulas define four operators on the free vector space that satisfy the defining relations of
+{forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q`, so the universal property of the presentation gives
+an action. Evaluating that action at the basis vector of the unit monomial is inverse to the map
+sending each basis vector to its monomial.
 
-At `q = 0` the relations force `b = c = 0` and `a d = d a = 1`, so the monomials are not linearly
-independent and the hypothesis `q ≠ 0` cannot be dropped.
+At $`q = 0` the relations force $`b = c = 0` and $`a d = d a = 1`, so the monomials are not linearly
+independent and the hypothesis $`q \ne 0` cannot be dropped.
 
 ## Main definitions
 
-* `TauCeti.OqSL2.monomial`: the ordered monomial with a given index.
-* `TauCeti.OqSL2.monomialBasis`: the ordered monomials, as a basis of `OqSL2 q`.
+* {forward}`TauCeti.OqSL2.monomial`: the ordered monomial with a given index.
+* {forward}`TauCeti.OqSL2.monomialBasis`: the ordered monomials, as a basis of
+  {forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q`.
 
 ## Main results
 
-* `TauCeti.OqSL2.a_mul_monomial_natCast`, `a_mul_monomial_neg_succ`, `b_mul_monomial`,
-  `c_mul_monomial`, `d_mul_monomial_neg`, `d_mul_monomial_natCast_succ`: left multiplication by
-  the generators in the monomial basis.
-* `TauCeti.OqSL2.linearIndependent_monomial` and `TauCeti.OqSL2.span_range_monomial`.
+* {forward}`TauCeti.OqSL2.a_mul_monomial_natCast`,
+  {forward (full := TauCeti.OqSL2.a_mul_monomial_neg_succ)}`a_mul_monomial_neg_succ`,
+  {forward (full := TauCeti.OqSL2.b_mul_monomial)}`b_mul_monomial`,
+  {forward (full := TauCeti.OqSL2.c_mul_monomial)}`c_mul_monomial`,
+  {forward (full := TauCeti.OqSL2.d_mul_monomial_neg)}`d_mul_monomial_neg`,
+  {forward (full := TauCeti.OqSL2.d_mul_monomial_natCast_succ)}`d_mul_monomial_natCast_succ`: left
+  multiplication by the generators in the monomial basis.
+* {forward}`TauCeti.OqSL2.linearIndependent_monomial` and
+  {forward}`TauCeti.OqSL2.span_range_monomial`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Section 4.1, for the monomial basis of `O_q(SL(2))`.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter IV, for the monomial
-  bases of the quantum matrix algebra and of `SL_q(2)`.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Section 4.1, for the monomial basis of $`O_q(\operatorname{SL}(2))`.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter IV, for the monomial
+  bases of the quantum matrix algebra and of $`\operatorname{SL}_q(2)`.
 -/
 
 public section
@@ -60,45 +74,46 @@ namespace TauCeti.OqSL2
 
 variable {q : ℂ}
 
-/-- The ordered monomial of `OqSL2 q` with index `(n, j, k)`: `a ^ n * b ^ j * c ^ k` when
-`n ≥ 0`, and `d ^ (-n) * b ^ j * c ^ k` when `n < 0`. -/
+/-- The ordered monomial of {lean}`OqSL2 q` with index $`(n, j, k)`: $`a^n \cdot b^j \cdot c^k` when
+$`n \ge 0`, and $`d^{-n} \cdot b^j \cdot c^k` when $`n < 0`. -/
 def monomial (q : ℂ) (x : ℤ × ℕ × ℕ) : OqSL2 q :=
   a q ^ x.1.toNat * d q ^ (-x.1).toNat * b q ^ x.2.1 * c q ^ x.2.2
 
-/-- The ordered monomial `a ^ n⁺ * d ^ n⁻ * b ^ j * c ^ k`, where at most one of the exponents
-`n⁺ = max n 0` and `n⁻ = max (-n) 0` is nonzero. -/
+/-- The ordered monomial $`a^{n^+} \cdot d^{n^-} \cdot b^j \cdot c^k`, where at most one of the
+exponents $`n^+ = \max n 0` and $`n^- = \max (-n) 0` is nonzero. -/
 theorem monomial_def (x : ℤ × ℕ × ℕ) :
     monomial q x = a q ^ x.1.toNat * d q ^ (-x.1).toNat * b q ^ x.2.1 * c q ^ x.2.2 := (rfl)
 
-/-- The ordered monomial with a nonnegative first index is `a ^ n * b ^ j * c ^ k`. -/
+/-- The ordered monomial with a nonnegative first index is $`a^n \cdot b^j \cdot c^k`. -/
 theorem monomial_natCast (n j k : ℕ) :
     monomial q (n, j, k) = a q ^ n * b q ^ j * c q ^ k := by
   simp [monomial_def]
 
-/-- The ordered monomial with a nonpositive first index is `d ^ n * b ^ j * c ^ k`. -/
+/-- The ordered monomial with a nonpositive first index is $`d^n \cdot b^j \cdot c^k`. -/
 theorem monomial_neg_natCast (n j k : ℕ) :
     monomial q (-n, j, k) = d q ^ n * b q ^ j * c q ^ k := by
   simp [monomial_def]
 
-/-- The ordered monomial with index zero is `1`. -/
+/-- The ordered monomial with index zero is $`1`. -/
 @[simp]
 theorem monomial_zero : monomial q 0 = 1 := by
   simp [monomial_def]
 
 /-! ### Left multiplication by the generators -/
 
-/-- Multiplying `b ^ j * c ^ k` on the left by `b c` gives `b ^ (j + 1) * c ^ (k + 1)`. -/
+/-- Multiplying $`b^j \cdot c^k` on the left by $`b c` gives $`b^{j + 1} \cdot c^{k + 1}`. -/
 private theorem b_mul_c_mul_b_pow_mul_c_pow (j k : ℕ) :
     b q * (c q * (b q ^ j * c q ^ k)) = b q ^ (j + 1) * c q ^ (k + 1) := by
   rw [← mul_assoc (c q), c_mul_b_pow, mul_assoc, ← mul_assoc, ← pow_succ', ← pow_succ']
 
-/-- Left multiplication by `a` raises the power of `a` in a monomial without `d`. -/
+/-- Left multiplication by {name}`a` raises the power of {name}`a` in a monomial without {name}`d`.
+-/
 theorem a_mul_monomial_natCast (n j k : ℕ) :
     a q * monomial q (n, j, k) = monomial q ((n + 1 : ℕ), j, k) := by
   simp only [monomial_natCast, ← mul_assoc, ← pow_succ']
 
-/-- Left multiplication by `a` lowers the power of `d` in a monomial, with the correction term
-`q ^ (2 n + 1) b c` coming from `a d = 1 + q b c`. -/
+/-- Left multiplication by {name}`a` lowers the power of {name}`d` in a monomial, with the
+correction term $`q^{2 n + 1} b c` coming from $`a d = 1 + q b c`. -/
 theorem a_mul_monomial_neg_succ (n j k : ℕ) :
     a q * monomial q (-(n + 1 : ℕ), j, k) =
       monomial q (-n, j, k) + q ^ (2 * n + 1) • monomial q (-n, j + 1, k + 1) := by
@@ -109,13 +124,14 @@ theorem a_mul_monomial_neg_succ (n j k : ℕ) :
   rw [← mul_assoc, ← mul_assoc, h]
   simp only [add_mul, smul_mul_assoc, mul_assoc, b_mul_c_mul_b_pow_mul_c_pow]
 
-/-- Left multiplication by `d` raises the power of `d` in a monomial without `a`. -/
+/-- Left multiplication by {name}`d` raises the power of {name}`d` in a monomial without {name}`a`.
+-/
 theorem d_mul_monomial_neg (n j k : ℕ) :
     d q * monomial q (-n, j, k) = monomial q (-(n + 1 : ℕ), j, k) := by
   simp only [monomial_neg_natCast, ← mul_assoc, ← pow_succ']
 
-/-- Left multiplication by `d` lowers the power of `a` in a monomial, with the correction term
-`q⁻¹ ^ (2 n + 1) b c` coming from `d a = 1 + q⁻¹ b c`. -/
+/-- Left multiplication by {name}`d` lowers the power of {name}`a` in a monomial, with the
+correction term $`{q^{-1}}^{2 n + 1} b c` coming from $`d a = 1 + q^{-1} b c`. -/
 theorem d_mul_monomial_natCast_succ (hq : q ≠ 0) (n j k : ℕ) :
     d q * monomial q ((n + 1 : ℕ), j, k) =
       monomial q (n, j, k) + q⁻¹ ^ (2 * n + 1) • monomial q (n, j + 1, k + 1) := by
@@ -126,8 +142,8 @@ theorem d_mul_monomial_natCast_succ (hq : q ≠ 0) (n j k : ℕ) :
   rw [← mul_assoc, ← mul_assoc, h]
   simp only [add_mul, smul_mul_assoc, mul_assoc, b_mul_c_mul_b_pow_mul_c_pow]
 
-/-- Left multiplication by `b` raises the power of `b` in a monomial, with the factor
-`q ^ (-n)`. -/
+/-- Left multiplication by {name}`b` raises the power of {name}`b` in a monomial, with the factor
+$`q^{-n}`. -/
 theorem b_mul_monomial (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
     b q * monomial q x = q ^ (-x.1) • monomial q (x.1, x.2.1 + 1, x.2.2) := by
   obtain ⟨n, j, k⟩ := x
@@ -139,8 +155,8 @@ theorem b_mul_monomial (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
       zpow_natCast]
     rw [mul_assoc _ (b q), ← pow_succ']
 
-/-- Left multiplication by `c` raises the power of `c` in a monomial, with the factor
-`q ^ (-n)`. -/
+/-- Left multiplication by {name}`c` raises the power of {name}`c` in a monomial, with the factor
+$`q^{-n}`. -/
 theorem c_mul_monomial (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
     c q * monomial q x = q ^ (-x.1) • monomial q (x.1, x.2.1, x.2.2 + 1) := by
   obtain ⟨n, j, k⟩ := x
@@ -154,29 +170,29 @@ theorem c_mul_monomial (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
 
 /-! ### The regular representation on the free vector space of indices -/
 
-/-- The coefficient of the correction term in the action of `a` on the basis vector with
-first index `n`: `q ^ (-(2 n + 1))` when `n < 0`, and zero otherwise. -/
+/-- The coefficient of the correction term in the action of {name}`a` on the basis vector with
+first index {lean}`n`: $`q^{-(2 n + 1)}` when $`n < 0`, and zero otherwise. -/
 private noncomputable def aCoeff (q : ℂ) (n : ℤ) : ℂ := if n < 0 then q ^ (-(2 * n + 1)) else 0
 
-/-- The coefficient of the correction term in the action of `d` on the basis vector with
-first index `n`: `q ^ (1 - 2 n)` when `n > 0`, and zero otherwise. -/
+/-- The coefficient of the correction term in the action of {name}`d` on the basis vector with
+first index {lean}`n`: $`q^{1 - 2 n}` when $`n > 0`, and zero otherwise. -/
 private noncomputable def dCoeff (q : ℂ) (n : ℤ) : ℂ := if 0 < n then q ^ (1 - 2 * n) else 0
 
-/-- The operator of left multiplication by `a` on the free vector space of indices. -/
+/-- The operator of left multiplication by {name}`a` on the free vector space of indices. -/
 private noncomputable def opA (q : ℂ) : Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun x =>
     Finsupp.single (x.1 + 1, x.2.1, x.2.2) 1 +
       aCoeff q x.1 • Finsupp.single (x.1 + 1, x.2.1 + 1, x.2.2 + 1) 1
 
-/-- The operator of left multiplication by `b` on the free vector space of indices. -/
+/-- The operator of left multiplication by {name}`b` on the free vector space of indices. -/
 private noncomputable def opB (q : ℂ) : Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun x => q ^ (-x.1) • Finsupp.single (x.1, x.2.1 + 1, x.2.2) 1
 
-/-- The operator of left multiplication by `c` on the free vector space of indices. -/
+/-- The operator of left multiplication by {name}`c` on the free vector space of indices. -/
 private noncomputable def opC (q : ℂ) : Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun x => q ^ (-x.1) • Finsupp.single (x.1, x.2.1, x.2.2 + 1) 1
 
-/-- The operator of left multiplication by `d` on the free vector space of indices. -/
+/-- The operator of left multiplication by {name}`d` on the free vector space of indices. -/
 private noncomputable def opD (q : ℂ) : Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ) :=
   Finsupp.linearCombination ℂ fun x =>
     Finsupp.single (x.1 - 1, x.2.1, x.2.2) 1 +
@@ -208,14 +224,14 @@ private theorem end_ext {f g : Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ)}
   Finsupp.lhom_ext fun ⟨n, j, k⟩ r => by
     rw [← Finsupp.smul_single_one, map_smul, map_smul, h]
 
-/-- Moving the first index by one multiplies the weight `q ^ (-n)` by `q`. -/
+/-- Moving the first index by one multiplies the weight $`q^{-n}` by {lean}`q`. -/
 private theorem zpow_neg_sub_one (hq : q ≠ 0) (n : ℤ) : q ^ (-(n - 1)) = q * q ^ (-n) := by
   rw [show -(n - 1) = 1 + -n by ring, zpow_add₀ hq, zpow_one]
 
 private theorem zpow_neg_add_one (hq : q ≠ 0) (n : ℤ) : q ^ (-n) = q * q ^ (-(n + 1)) := by
   rw [← zpow_neg_sub_one hq, add_sub_cancel_right]
 
-/-- The two correction coefficients met by `a d` sum to `q ^ (1 - 2 n)`. -/
+/-- The two correction coefficients met by $`a d` sum to $`q^{1 - 2 n}`. -/
 private theorem aCoeff_sub_one_add_dCoeff (hq : q ≠ 0) (n : ℤ) :
     aCoeff q (n - 1) + dCoeff q n = q * q ^ (-n) * q ^ (-n) := by
   rw [← zpow_one_add₀ hq, ← zpow_add₀ hq]
@@ -226,7 +242,7 @@ private theorem dCoeff_mul_aCoeff_sub_one (n : ℤ) : dCoeff q n * aCoeff q (n -
   unfold aCoeff dCoeff
   split_ifs <;> first | omega | simp
 
-/-- The two correction coefficients met by `d a` sum to `q ^ (-(2 n + 1))`. -/
+/-- The two correction coefficients met by $`d a` sum to $`q^{-(2 n + 1)}`. -/
 private theorem dCoeff_add_one_add_aCoeff (hq : q ≠ 0) (n : ℤ) :
     dCoeff q (n + 1) + aCoeff q n = q⁻¹ * q ^ (-n) * q ^ (-n) := by
   rw [← zpow_neg_one, ← zpow_add₀ hq, ← zpow_add₀ hq]
@@ -253,7 +269,7 @@ private theorem opD_mul_opA (hq : q ≠ 0) : opD q * opA q = 1 + q⁻¹ • (opB
   rw [add_assoc, ← add_assoc (dCoeff q (n + 1) • _), ← add_smul, dCoeff_add_one_add_aCoeff hq,
     aCoeff_mul_dCoeff_add_one, zero_smul, add_zero, mul_assoc]
 
-/-- The four operators satisfy the defining relations of `OqSL2 q`. -/
+/-- The four operators satisfy the defining relations of {lean}`OqSL2 q`. -/
 private noncomputable def regularTuple (hq : q ≠ 0) :
     GeneratorTuple q (Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ)) where
   a := opA q
@@ -289,7 +305,7 @@ private noncomputable def regularTuple (hq : q ≠ 0) :
     rw [opA_mul_opD hq]
     abel
 
-/-- The left regular action of `OqSL2 q` on the free vector space of monomial indices. -/
+/-- The left regular action of {lean}`OqSL2 q` on the free vector space of monomial indices. -/
 private noncomputable def regularRep (hq : q ≠ 0) :
     OqSL2 q →ₐ[ℂ] Module.End ℂ (ℤ × ℕ × ℕ →₀ ℂ) :=
   lift (regularTuple hq)
@@ -298,7 +314,8 @@ private noncomputable def regularRep (hq : q ≠ 0) :
 private noncomputable def toAlg (q : ℂ) : (ℤ × ℕ × ℕ →₀ ℂ) →ₗ[ℂ] OqSL2 q :=
   Finsupp.linearCombination ℂ (monomial q)
 
-/-- Left multiplication by `a` on a monomial, in the uniform form of the operator `opA`. -/
+/-- Left multiplication by {name}`a` on a monomial, in the uniform form of the operator {name}`opA`.
+-/
 private theorem a_mul_monomial (n : ℤ) (j k : ℕ) :
     a q * monomial q (n, j, k) =
       monomial q (n + 1, j, k) + aCoeff q n • monomial q (n + 1, j + 1, k + 1) := by
@@ -312,7 +329,8 @@ private theorem a_mul_monomial (n : ℤ) (j k : ℕ) :
     rw [show -(2 * -((m + 1 : ℕ) : ℤ) + 1) = ((2 * m + 1 : ℕ) : ℤ) by push_cast; ring,
       zpow_natCast]
 
-/-- Left multiplication by `d` on a monomial, in the uniform form of the operator `opD`. -/
+/-- Left multiplication by {name}`d` on a monomial, in the uniform form of the operator {name}`opD`.
+-/
 private theorem d_mul_monomial (hq : q ≠ 0) (n : ℤ) (j k : ℕ) :
     d q * monomial q (n, j, k) =
       monomial q (n - 1, j, k) + dCoeff q n • monomial q (n - 1, j + 1, k + 1) := by
@@ -385,50 +403,51 @@ private theorem regularRep_monomial (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
       lift_c, lift_d, regularTuple]
     rw [Prod.zero_eq_mk, Prod.zero_eq_mk, hc, hb, hd]
 
-/-- The linear equivalence between `OqSL2 q` and the free vector space of monomial indices that
-sends each monomial to its basis vector. -/
+/-- The linear equivalence between {lean}`OqSL2 q` and the free vector space of monomial indices
+that sends each monomial to its basis vector. -/
 private noncomputable def monomialEquiv (hq : q ≠ 0) : OqSL2 q ≃ₗ[ℂ] (ℤ × ℕ × ℕ →₀ ℂ) :=
   .ofLinearMap (LinearMap.applyₗ (Finsupp.single 0 1) ∘ₗ (regularRep hq).toLinearMap) (toAlg q)
     (Finsupp.lhom_ext fun x r => by simp [toAlg, regularRep_monomial hq])
     (LinearMap.ext fun x => by
       simpa [toAlg] using toAlg_regularRep hq x (Finsupp.single 0 1))
 
-/-- The inverse of `monomialEquiv` sends each basis vector to its monomial. -/
+/-- The inverse of {name}`monomialEquiv` sends each basis vector to its monomial. -/
 private theorem monomialEquiv_symm_single (hq : q ≠ 0) (x : ℤ × ℕ × ℕ) :
     (monomialEquiv hq).symm (Finsupp.single x 1) = monomial q x := by
   simp [monomialEquiv, toAlg]
 
 variable (q) [Fact (q ≠ 0)]
 
-/-- The ordered monomials `a ^ n * b ^ j * c ^ k` (`n ≥ 0`) and `d ^ n * b ^ j * c ^ k` (`n ≥ 1`),
-indexed by `ℤ × ℕ × ℕ` as in `TauCeti.OqSL2.monomial`, form a basis of `OqSL2 q` for `q ≠ 0`. -/
+/-- The ordered monomials $`a^n \cdot b^j \cdot c^k` ($`n \ge 0`) and $`d^n \cdot b^j \cdot c^k`
+($`n \ge 1`), indexed by $`\mathbb{Z} \times \mathbb{N} \times \mathbb{N}` as in
+{name}`TauCeti.OqSL2.monomial`, form a basis of {lean}`OqSL2 q` for $`q \ne 0`. -/
 noncomputable def monomialBasis : Module.Basis (ℤ × ℕ × ℕ) ℂ (OqSL2 q) :=
   .ofRepr (monomialEquiv Fact.out)
 
-/-- The basis vectors of `TauCeti.OqSL2.monomialBasis` are the ordered monomials. -/
+/-- The basis vectors of {name}`TauCeti.OqSL2.monomialBasis` are the ordered monomials. -/
 @[simp]
 theorem monomialBasis_apply (x : ℤ × ℕ × ℕ) : monomialBasis q x = monomial q x := by
   rw [monomialBasis, Module.Basis.coe_ofRepr]
   exact monomialEquiv_symm_single _ x
 
-/-- The coordinates of an ordered monomial in `TauCeti.OqSL2.monomialBasis`. -/
+/-- The coordinates of an ordered monomial in {name}`TauCeti.OqSL2.monomialBasis`. -/
 @[simp]
 theorem monomialBasis_repr_monomial (x : ℤ × ℕ × ℕ) :
     (monomialBasis q).repr (monomial q x) = Finsupp.single x 1 := by
   rw [← monomialBasis_apply, Module.Basis.repr_self]
 
-/-- The coordinates of `1`, the ordered monomial with index zero, in
-`TauCeti.OqSL2.monomialBasis`. -/
+/-- The coordinates of $`1`, the ordered monomial with index zero, in
+{name}`TauCeti.OqSL2.monomialBasis`. -/
 @[simp]
 theorem monomialBasis_repr_one : (monomialBasis q).repr 1 = Finsupp.single 0 1 := by
   rw [← monomial_zero, monomialBasis_repr_monomial]
 
-/-- The ordered monomials of `OqSL2 q` are linearly independent for `q ≠ 0`. -/
+/-- The ordered monomials of {lean}`OqSL2 q` are linearly independent for $`q \ne 0`. -/
 theorem linearIndependent_monomial : LinearIndependent ℂ (monomial q) := by
   rw [← funext (monomialBasis_apply q)]
   exact (monomialBasis q).linearIndependent
 
-/-- The ordered monomials span `OqSL2 q` for `q ≠ 0`. -/
+/-- The ordered monomials span {lean}`OqSL2 q` for $`q \ne 0`. -/
 theorem span_range_monomial : Submodule.span ℂ (Set.range (monomial q)) = ⊤ := by
   rw [← funext (monomialBasis_apply q)]
   exact (monomialBasis q).span_eq

@@ -8,17 +8,19 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Gallagher
 public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 
+set_option doc.verso true
+
 /-!
 # Character twists across a cyclic quotient
 
 Once an irreducible character of a normal subgroup has an irreducible extension, Gallagher's
 correspondence describes the characters over it. For an abelian quotient, these are exactly the
-extensions (`TauCeti.irreducibleCharactersOver_eq_setOf_restrict_eq_of_isMulCommutative`). For a
-cyclic quotient, powers of a single linear character enumerate them without repetition. Choosing
+extensions ({name}`TauCeti.irreducibleCharactersOver_eq_setOf_restrict_eq_of_isMulCommutative`). For
+a cyclic quotient, powers of a single linear character enumerate them without repetition. Choosing
 its value at a generator makes the enumeration explicit on each coset, as needed when collecting
 terms of a virtual character by their common restriction.
 
-This uses Gallagher's correspondence in the form of Isaacs, *Character Theory of Finite Groups*,
+This uses Gallagher's correspondence in the form of Isaacs, _Character Theory of Finite Groups_,
 Corollary 6.17.
 -/
 
@@ -28,8 +30,8 @@ namespace TauCeti
 
 variable {k G : Type*} [Field k] [IsAlgClosed k] [Group G] [Finite G]
 
-/-- If a linear character takes a primitive root of order `|G|` at some element, its powers
-enumerate the irreducible characters of `G`. -/
+/-- If a linear character takes a primitive root of order $`|G|` at some element, its powers
+enumerate the irreducible characters of {lean}`G`. -/
 theorem _root_.MonoidHom.bijOn_pow_irreducibleCharacters (ε : G →* kˣ) {x : G}
     (hε : IsPrimitiveRoot (ε x : k) (Nat.card G)) :
     Set.BijOn (fun (i : Fin (Nat.card G)) (g : G) => (ε g : k) ^ (i : ℕ))
@@ -67,9 +69,10 @@ theorem gallagher_bijOn_pow
   rw [N.index_eq_card] at hε ⊢
   exact (gallagher_bijOn hχ hθ hres).comp (ε.bijOn_pow_irreducibleCharacters hε)
 
-/-- A choice of primitive root `ζ` and generator `x` of the quotient gives a quotient character
-sending `x` to `ζ` whose powers, multiplied by `χ`, enumerate all the characters over `θ`.
-On the coset of `x` the `i`th twist therefore multiplies `χ` by `ζ ^ i`. -/
+/-- A choice of primitive root {lean}`ζ` and generator {lean}`x` of the quotient gives a quotient
+character sending {lean}`x` to {lean}`ζ` whose powers, multiplied by {lean}`χ`, enumerate all the
+characters over {lean}`θ`. On the coset of {lean}`x` the $`i`th twist therefore multiplies {lean}`χ`
+by $`\zeta^i`. -/
 theorem exists_gallagher_bijOn_pow
     (hχ : χ ∈ irreducibleCharacters k G) (hθ : θ ∈ irreducibleCharacters k N)
     (hres : ∀ n : N, χ n = θ n) {x : G ⧸ N} (hx : Subgroup.zpowers x = ⊤)

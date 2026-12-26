@@ -8,36 +8,44 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Adjunction
 
 import TauCeti.RingTheory.Derivation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonality of parabolic induction products of cuspidal functions
 
-In `TauCeti.HallAlgebra k` over a finite field `k`, the multiplication adjoint `∂_{d, c}` of a
-cuspidal element `c` in positive rank `d` is a `ℂ`-derivation (`mulAdjointDerivation`), so
-`Derivation.leibniz_prod` computes `∂_{d, c}` on finite products of cuspidal functions
-(`mulAdjoint_prod_of_isCuspidal`). Together with Hall-algebra adjunction
-(`rankInner_mul_eq_rankInner_mulAdjoint`), this implies that finite products of pairwise orthogonal
-cuspidal functions supported in positive ranks are orthogonal, with squared norm equal to the
-product of the individual squared norms (`rankInner_prod_of_isCuspidal`).
+In {name}`TauCeti.HallAlgebra` $`k` over a finite field $`k`, the multiplication adjoint
+$`\partial_{d, c}` of a cuspidal element $`c` in positive rank $`d` is a $`\mathbb{C}`-derivation
+({name (full := TauCeti.HallAlgebra.mulAdjointDerivation)}`mulAdjointDerivation`), so
+{name}`Derivation.leibniz_prod` computes $`\partial_{d, c}` on finite products of cuspidal functions
+({forward (full := TauCeti.HallAlgebra.mulAdjoint_prod_of_isCuspidal)}`mulAdjoint_prod_of_isCuspidal`).
+Together with Hall-algebra adjunction
+({name (full := TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint)}`rankInner_mul_eq_rankInner_mulAdjoint`),
+this implies that finite products of pairwise orthogonal cuspidal functions supported in positive
+ranks are orthogonal, with squared norm equal to the product of the individual squared norms
+({forward (full := TauCeti.HallAlgebra.rankInner_prod_of_isCuspidal)}`rankInner_prod_of_isCuspidal`).
 
 ## Main results
 
-* `TauCeti.HallAlgebra.mulAdjoint_prod_of_isCuspidal`: Leibniz rule for `∂_{d, c}` on a finite
-  product of cuspidal functions.
-* `TauCeti.HallAlgebra.rankInner_prod_of_isCuspidal`: orthogonality and norm formula for finite
-  products of pairwise orthogonal cuspidal functions.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_prod_of_isCuspidal`: Leibniz rule for $`\partial_{d, c}`
+  on a finite product of cuspidal functions.
+* {forward}`TauCeti.HallAlgebra.rankInner_prod_of_isCuspidal`: orthogonality and norm formula for
+  finite products of pairwise orthogonal cuspidal functions.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Generalized from `New.skew_greenTau_labelChar_eq_zero` and `New.rankInner_labelChar` in
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) to finite
-  products of arbitrary pairwise orthogonal cuspidal functions in `TauCeti.HallAlgebra`.
+* Generalized from the source's vanishing lemma for skew Green tau of label characters and the
+  source's rank inner product lemma for label characters in
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) to
+  finite products of arbitrary pairwise orthogonal cuspidal functions in
+  {name}`TauCeti.HallAlgebra`.
 -/
 
 public section
@@ -49,8 +57,10 @@ namespace TauCeti.HallAlgebra
 
 variable {k : Type*} [Field k] [Fintype k] [DecidableEq k]
 
-/-- For `d ≠ 0`, `c` with cuspidal rank-`d` part, and cuspidal `f i` for `i ∈ s`,
-`∂_{d, c} (∏ i ∈ s, f i) = ∑ i ∈ s, ⟨c, f i⟩_d • ∏ j ∈ s.erase i, f j`. -/
+/-- For $`d \ne 0`, {lean}`c` with cuspidal rank-{lean}`d` part, and cuspidal $`f(i)` for
+$`i \in s`,
+$`\partial_{d, c}\left(\prod_{i \in s} f(i)\right) = \sum_{i \in s} \langle c, f(i)\rangle_d \cdot \prod_{j \in s \setminus \{i\}} f(j)`.
+-/
 theorem mulAdjoint_prod_of_isCuspidal {ι : Type*} [DecidableEq ι] {c : HallAlgebra k} {d : ℕ}
     (hc : (rankPart d c).IsCuspidal) (hd : d ≠ 0) (s : Finset ι) {f : ι → HallAlgebra k}
     (hf : ∀ i ∈ s, (f i).IsCuspidal) :
@@ -60,9 +70,11 @@ theorem mulAdjoint_prod_of_isCuspidal {ι : Type*} [DecidableEq ι] {c : HallAlg
   rw [mulAdjointDerivation_apply, mulAdjoint_of_isCuspidal (hf i hi) hd, smul_eq_mul,
     mul_smul_comm, mul_one]
 
-/-- **Orthogonality of products of cuspidal functions.** For cuspidal `f i` (`i ∈ s ∪ t`) supported
-in positive ranks `d i ≠ 0` with `⟨f i, f j⟩_{d i} = 0` for distinct `i ∈ s, j ∈ t`,
-`⟨∏ i ∈ s, f i, ∏ j ∈ t, f j⟩_{∑ d i} = if s = t then ∏ i ∈ s, ⟨f i, f i⟩_{d i} else 0`. -/
+/-- *Orthogonality of products of cuspidal functions.* For cuspidal $`f(i)` ($`i \in s \cup t`)
+supported in positive ranks $`d i \ne 0` with $`\langle f i, f j\rangle_{d i} = 0` for distinct
+$`i \in s, j \in t`,
+$`\left\langle \prod_{i \in s} f(i), \prod_{j \in t} f(j)\right\rangle_{\sum d(i)} = \begin{cases} \prod_{i \in s} \langle f(i), f(i)\rangle_{d(i)} & \text{if } s = t \\ 0 & \text{otherwise} \end{cases}`.
+-/
 theorem rankInner_prod_of_isCuspidal {ι : Type*} [DecidableEq ι] (s t : Finset ι)
     {f : ι → HallAlgebra k} {d : ι → ℕ}
     (hf_cusp : ∀ i ∈ s ∪ t, (f i).IsCuspidal)

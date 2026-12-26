@@ -6,36 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.InvolutionCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Totally orthogonal groups and the involution count
 
-Let `G` be a finite group and `k` an algebraically closed field of characteristic zero. The
+Let $`G` be a finite group and $`k` an algebraically closed field of characteristic zero. The
 involution-counting formula
-(`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`) reads
+({name}`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`) reads
 
-`#{g ∈ G : g² = 1} = ∑_χ ν₂(χ) χ(1)`,
+$`\#\{g \in G : g^2 = 1\} = \sum_\chi \nu_2(\chi) \chi(1)`,
 
-and in characteristic zero every Frobenius-Schur indicator `ν₂(χ)` is `1`, `0` or `-1`. Since the
-degrees `χ(1)` are positive, the right side is at most `∑_χ χ(1)`, with equality exactly when every
-indicator is `1`. So the number of solutions of `g² = 1` is bounded by the sum of the character
-degrees, and the bound is attained precisely by the **totally orthogonal** groups, those all of
-whose irreducible representations are orthogonal (`ν₂ = 1`, equivalently realizable by an
-invariant symmetric form).
+and in characteristic zero every Frobenius-Schur indicator $`\nu_2(\chi)` is $`1`, $`0` or $`-1`.
+Since the degrees $`\chi(1)` are positive, the right side is at most $`\sum_{\chi} \chi(1)`, with
+equality exactly when every indicator is $`1`. So the number of solutions of $`g^2 = 1` is bounded
+by the sum of the character degrees, and the bound is attained precisely by the *totally orthogonal*
+groups, those all of whose irreducible representations are orthogonal ($`\nu_2 = 1`, equivalently
+realizable by an invariant symmetric form).
 
-This turns total orthogonality into a finite check: count the solutions of `g² = 1` and add up
+This turns total orthogonality into a finite check: count the solutions of $`g^2 = 1` and add up
 the degrees of the character table. The symmetric groups are the classical examples.
 
 ## Main statements
 
-* `TauCeti.card_squareRoot_one_le_sum_characterDegree`: `#{g : g² = 1} ≤ ∑_χ χ(1)`.
-* `TauCeti.card_squareRoot_one_eq_sum_characterDegree_iff`: equality holds exactly when every row
-  of the character table has Frobenius-Schur indicator `1`.
+* {forward}`TauCeti.card_squareRoot_one_le_sum_characterDegree`:
+  $`\#\{g : g^2 = 1\} \le \sum_\chi \chi(1)`.
+* {forward}`TauCeti.card_squareRoot_one_eq_sum_characterDegree_iff`: equality holds exactly when
+  every row of the character table has Frobenius-Schur indicator $`1`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Corollary 4.6.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2, Proposition 39.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Corollary 4.6.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2, Proposition 39.
 -/
 
 public section
@@ -48,7 +52,7 @@ variable (k : Type) (G : Type*) [Field k] [CharZero k] [Group G] [Fintype G] [Is
   [Invertible (Nat.card G : k)]
 
 /-- The involution count in integers: with the row indicators written as integers
-`n i ∈ {1, 0, -1}`, `#{g : g² = 1} = ∑ᵢ n i · χᵢ(1)`. -/
+$`n(i) \in \{1, 0, -1\}`, $`\#\{g : g^2 = 1\} = \sum_i n(i) \cdot \chi_i(1)`. -/
 private theorem exists_intCast_frobeniusSchurIndicatorRow :
     ∃ n : Fin (Nat.card (ConjClasses G)) → ℤ,
       (∀ i, n i ≤ 1) ∧ (∀ i, (n i = 1 ↔ frobeniusSchurIndicatorRow k i = 1)) ∧
@@ -69,10 +73,10 @@ private theorem exists_intCast_frobeniusSchurIndicatorRow :
     push_cast
     simp only [hn]
 
-/-- **A group is totally orthogonal exactly when it has as many solutions of `g² = 1` as the sum of
-its character degrees.** Over an algebraically closed field of characteristic zero, the bound
-`TauCeti.card_squareRoot_one_le_sum_characterDegree` is attained exactly when every row of the
-character table has Frobenius-Schur indicator `1`. -/
+/-- *A group is totally orthogonal exactly when it has as many solutions of $`g^2 = 1` as the sum of
+its character degrees.* Over an algebraically closed field of characteristic zero, the bound
+{forward}`TauCeti.card_squareRoot_one_le_sum_characterDegree` is attained exactly when every row of
+the character table has Frobenius-Schur indicator $`1`. -/
 theorem card_squareRoot_one_eq_sum_characterDegree_iff :
     Nat.card {g : G // g * g = 1} = ∑ i, characterDegree k (G := G) i ↔
       ∀ i, frobeniusSchurIndicatorRow k (G := G) i = 1 := by
@@ -104,9 +108,9 @@ end Fintype
 variable (k : Type) (G : Type*) [Field k] [CharZero k] [Group G] [Finite G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **The solutions of `g² = 1` are at most as many as the sum of the character degrees**, over an
+/-- *The solutions of $`g^2 = 1` are at most as many as the sum of the character degrees*, over an
 algebraically closed field of characteristic zero: in the involution count
-`#{g : g² = 1} = ∑_χ ν₂(χ) χ(1)` every indicator is at most `1`. -/
+$`\#\{g : g^2 = 1\} = \sum_\chi \nu_2(\chi) \chi(1)` every indicator is at most $`1`. -/
 theorem card_squareRoot_one_le_sum_characterDegree :
     Nat.card {g : G // g * g = 1} ≤ ∑ i, characterDegree k (G := G) i := by
   have := Fintype.ofFinite G

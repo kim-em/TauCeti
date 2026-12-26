@@ -7,52 +7,63 @@ module
 
 public import TauCeti.Algebra.Lie.GeneralLinear.TraceForm
 public import Mathlib.Topology.Instances.Matrix
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Diagonal representations of powers of a character
 
-For a monoid homomorphism `χ : G →* K` into a commutative semiring `K` and a natural number `t`,
-the diagonal representation `χ.diagonalRep t : G →* Matrix (Fin t) (Fin t) K` sends `g` to the
-diagonal matrix `⊕_{e < t} χ(g)^e`.
+For a monoid homomorphism $`\chi` from $`G` to $`K` into a commutative semiring $`K` and a natural
+number $`t`, the diagonal representation $`\operatorname{diagonalRep}_t(\chi)`, a monoid
+homomorphism from $`G` to the $`t \times t` matrices over $`K`, sends $`g` to the diagonal matrix
+$`\bigoplus_{e < t} \chi(g)^e`.
 
 This file records the basic algebraic, topological, spanning, and trace-form properties of
-`MonoidHom.diagonalRep`:
-* continuity when `χ` is continuous and multiplication on `K` is continuous;
-* functoriality under post-composition with a ring homomorphism `ι : L →+* K`;
-* the twisted trace symmetry `tr (χ.diagonalRep t g) = χ(g)^(t - 1) * tr (χ.diagonalRep t g⁻¹)`;
-* full diagonal spanning when the powers `χ ^ e` (`e < t`) are pairwise distinct over a field,
-  together with transfer of spanning along any `ι : L →+* K`;
-* nondegeneracy of the trace form `TauCeti.traceBilinForm` on the span of the image, both over a
-  commutative ring with no zero divisors when the powers `χ ^ e` are pairwise distinct and after
+{forward}`MonoidHom.diagonalRep`:
+* continuity when $`\chi` is continuous and multiplication on $`K` is continuous;
+* functoriality under post-composition with a ring homomorphism $`\iota` from $`L` to $`K`;
+* the twisted trace symmetry
+  $`\operatorname{tr}(\operatorname{diagonalRep}_t(\chi)(g)) = \chi(g)^{t - 1} \cdot \operatorname{tr}(\operatorname{diagonalRep}_t(\chi)(g^{-1}))`;
+* full diagonal spanning when the powers $`\chi^e` ($`e < t`) are pairwise distinct over a field,
+  together with transfer of spanning along any $`\iota` from $`L` to $`K`;
+* nondegeneracy of the trace form {name}`TauCeti.traceBilinForm` on the span of the image, both over
+  a commutative ring with no zero divisors when the powers $`\chi^e` are pairwise distinct and after
   post-composition from any field of characteristic zero with no distinctness hypothesis.
 
 ## Main definitions
 
-* `MonoidHom.diagonalRep`: the diagonal representation `⊕_{e < t} χ ^ e`.
+* {forward}`MonoidHom.diagonalRep`: the diagonal representation $`\bigoplus_{e < t} \chi^e`.
 
 ## Main results
 
-* `MonoidHom.diagonalRep_apply`: pointwise evaluation of `χ.diagonalRep t`.
-* `MonoidHom.trace_diagonalRep`: trace of `χ.diagonalRep t`.
-* `MonoidHom.span_range_diagonalRep_le`: every matrix in the span of `χ.diagonalRep t` is diagonal.
-* `MonoidHom.eq_zero_of_mem_span_diagonalRep_of_forall_mul_mul_eq_zero`: over a reduced
-  commutative semiring, the span of `χ.diagonalRep t` is semiprime.
-* `MonoidHom.continuous_diagonalRep`: continuity of `χ.diagonalRep t` when `χ` is continuous and
-  multiplication on `K` is continuous.
-* `MonoidHom.diagonalRep_comp_ringHom` and `MonoidHom.map_mem_span_range_diagonalRep_comp`:
-  entrywise functoriality and span transfer along `ι : L →+* K`.
-* `MonoidHom.trace_diagonalRep_eq_pow_mul_trace_inv` and
-  `MonoidHom.trace_diagonalRep_eq_pow_mul_trace_inv_of_apply_eq`:
-  twisted trace identities for `χ.diagonalRep t`.
-* `MonoidHom.span_range_diagonalRep` and `MonoidHom.span_range_diagonalRep_comp`: if the powers
-  `χ ^ e` for `e < t` are pairwise distinct over a field, then the image of `⊕_{e < t} χ ^ e`
-  spans all diagonal matrices, and spanning transfers along any `ι : L →+* K`.
-* `MonoidHom.traceBilinForm_restrict_span_range_diagonalRep_comp_nondegenerate`: for a character
-  into a field of characteristic zero post-composed with any ring homomorphism `ι : L →+* K`, the
-  trace form is nondegenerate on the `K`-span of the image of `⊕_{e < t} (ι ∘ χ) ^ e`.
-* `MonoidHom.traceBilinForm_restrict_span_range_diagonalRep_nondegenerate`: over a commutative ring
-  with no zero divisors, the trace form is nondegenerate on the `K`-span of the image of
-  `⊕_{e < t} χ ^ e` when the powers `χ ^ e` for `e < t` are pairwise distinct.
+* {forward}`MonoidHom.diagonalRep_apply`: pointwise evaluation of
+  $`\operatorname{diagonalRep}_t(\chi)`.
+* {forward}`MonoidHom.trace_diagonalRep`: trace of $`\operatorname{diagonalRep}_t(\chi)`.
+* {forward}`MonoidHom.span_range_diagonalRep_le`: every matrix in the span of
+  $`\operatorname{diagonalRep}_t(\chi)` is diagonal.
+* {forward}`MonoidHom.eq_zero_of_mem_span_diagonalRep_of_forall_mul_mul_eq_zero`: over a reduced
+  commutative semiring, the span of $`\operatorname{diagonalRep}_t(\chi)` is semiprime.
+* {forward}`MonoidHom.continuous_diagonalRep`: continuity of
+  $`\operatorname{diagonalRep}_t(\chi)` when $`\chi` is continuous and multiplication on $`K` is
+  continuous.
+* {forward}`MonoidHom.diagonalRep_comp_ringHom` and
+  {forward}`MonoidHom.map_mem_span_range_diagonalRep_comp`: entrywise functoriality and span
+  transfer along $`\iota` from $`L` to $`K`.
+* {forward}`MonoidHom.trace_diagonalRep_eq_pow_mul_trace_inv` and
+  {forward}`MonoidHom.trace_diagonalRep_eq_pow_mul_trace_inv_of_apply_eq`:
+  twisted trace identities for $`\operatorname{diagonalRep}_t(\chi)`.
+* {forward}`MonoidHom.span_range_diagonalRep` and {forward}`MonoidHom.span_range_diagonalRep_comp`:
+  if the powers $`\chi^e` for $`e < t` are pairwise distinct over a field, then the image of
+  $`\bigoplus_{e < t} \chi^e` spans all diagonal matrices, and spanning transfers along any $`\iota`
+  from $`L` to $`K`.
+* {forward}`MonoidHom.traceBilinForm_restrict_span_range_diagonalRep_comp_nondegenerate`: for a
+  character into a field of characteristic zero post-composed with any ring homomorphism
+  $`\iota` from $`L` to $`K`, the trace form is nondegenerate on the $`K`-span of the image of
+  $`\bigoplus_{e < t} (\iota \circ \chi)^e`.
+* {forward}`MonoidHom.traceBilinForm_restrict_span_range_diagonalRep_nondegenerate`: over a
+  commutative ring with no zero divisors, the trace form is nondegenerate on the $`K`-span of the
+  image of $`\bigoplus_{e < t} \chi^e` when the powers $`\chi^e` for $`e < t` are pairwise distinct.
 -/
 
 public section
@@ -67,22 +78,24 @@ section DiagonalRep
 
 variable [MulOneClass G] [CommSemiring K]
 
-/-- The representation `⊕_{e < t} χ ^ e`, as a homomorphism valued in diagonal matrices. -/
+/-- The representation $`\bigoplus_{e < t} \chi^e`, as a homomorphism valued in diagonal matrices.
+-/
 def diagonalRep (χ : G →* K) (t : ℕ) : G →* Matrix (Fin t) (Fin t) K :=
   (Matrix.diagonalRingHom (Fin t) K).toMonoidHom.comp (MonoidHom.pi fun e : Fin t => χ ^ (e : ℕ))
 
-/-- Pointwise evaluation of `MonoidHom.diagonalRep`. -/
+/-- Pointwise evaluation of {name}`MonoidHom.diagonalRep`. -/
 @[simp]
 theorem diagonalRep_apply (χ : G →* K) (g : G) :
     χ.diagonalRep t g = Matrix.diagonal fun e : Fin t => χ g ^ (e : ℕ) :=
   (rfl)
 
-/-- The trace of `χ.diagonalRep t g` is the sum of the first `t` powers of `χ g`. -/
+/-- The trace of {lean}`χ.diagonalRep t g` is the sum of the first {lean}`t` powers of {lean}`χ g`.
+-/
 theorem trace_diagonalRep (χ : G →* K) (g : G) :
     (χ.diagonalRep t g).trace = ∑ e : Fin t, χ g ^ (e : ℕ) := by
   simp [diagonalRep_apply, Matrix.trace_diagonal]
 
-/-- Every matrix in the `K`-span of `χ.diagonalRep t` is diagonal. -/
+/-- Every matrix in the {lean}`K`-span of {lean}`χ.diagonalRep t` is diagonal. -/
 theorem span_range_diagonalRep_le (χ : G →* K) :
     Submodule.span K (Set.range (χ.diagonalRep t)) ≤
       LinearMap.range (Matrix.diagonalLinearMap (Fin t) K K) := by
@@ -90,9 +103,9 @@ theorem span_range_diagonalRep_le (χ : G →* K) :
   rintro _ ⟨g, rfl⟩
   exact ⟨fun e => χ g ^ (e : ℕ), by simp [diagonalRep_apply]⟩
 
-/-- **The span of `χ.diagonalRep t` is semiprime** over a reduced commutative semiring: an element
-`x` of the span with `x * χ.diagonalRep t g * x = 0` for every `g` is zero. Such an `x` is
-diagonal, and at `g = 1` its square vanishes. -/
+/-- *The span of {lean}`χ.diagonalRep t` is semiprime* over a reduced commutative semiring: an
+element {lean}`x` of the span with $`x \cdot \operatorname{diagonalRep}_t(\chi)(g) \cdot x = 0` for
+every $`g` is zero. Such an {lean}`x` is diagonal, and at $`g = 1` its square vanishes. -/
 theorem eq_zero_of_mem_span_diagonalRep_of_forall_mul_mul_eq_zero [IsReduced K] (χ : G →* K)
     {x : Matrix (Fin t) (Fin t) K} (hx : x ∈ Submodule.span K (Set.range (χ.diagonalRep t)))
     (h : ∀ g, x * χ.diagonalRep t g * x = 0) : x = 0 := by
@@ -105,8 +118,8 @@ theorem eq_zero_of_mem_span_diagonalRep_of_forall_mul_mul_eq_zero [IsReduced K] 
 
 end DiagonalRep
 
-/-- If `χ` is continuous into a topological commutative semiring with continuous multiplication,
-then `χ.diagonalRep t` is continuous. -/
+/-- If {lean}`χ` is continuous into a topological commutative semiring with continuous
+multiplication, then {lean}`χ.diagonalRep t` is continuous. -/
 theorem continuous_diagonalRep [MulOneClass G] [CommSemiring K]
     [TopologicalSpace G] [TopologicalSpace K] [ContinuousMul K]
     (χ : G →* K) (hcont : Continuous χ) : Continuous (χ.diagonalRep t) :=
@@ -120,8 +133,9 @@ theorem diagonalRep_comp_ringHom [MulOneClass G] [CommSemiring L] [CommSemiring 
     ((ι : L →* K).comp χ).diagonalRep t g = (χ.diagonalRep t g).map ι := by
   simp [Matrix.diagonal_map]
 
-/-- Applying a ring homomorphism `ι : L →+* K` entrywise maps the `L`-span of `χ.diagonalRep t`
-into the `K`-span of `((ι : L →* K).comp χ).diagonalRep t`. -/
+/-- Applying a ring homomorphism {lean}`ι : L →+* K` entrywise maps the {lean}`L`-span of
+$`\operatorname{diagonalRep}_t(\chi)` into the {lean}`K`-span of
+$`\operatorname{diagonalRep}_t(\iota \circ \chi)`. -/
 theorem map_mem_span_range_diagonalRep_comp [MulOneClass G] [CommSemiring L] [CommSemiring K]
     (χ : G →* L) (ι : L →+* K) {A : Matrix (Fin t) (Fin t) L}
     (hA : A ∈ Submodule.span L (Set.range (χ.diagonalRep t))) :
@@ -133,7 +147,8 @@ theorem map_mem_span_range_diagonalRep_comp [MulOneClass G] [CommSemiring L] [Co
       ← χ.diagonalRep_comp_ringHom ι g]⟩
   simpa [LinearMap.mapMatrix_apply] using Submodule.mapsTo_span hmaps hA
 
-/-- The trace of `χ.diagonalRep t` at `g` is `χ g ^ (t - 1)` times its trace at `g⁻¹`. -/
+/-- The trace of {lean}`χ.diagonalRep t` at {lean}`g` is {lean}`χ g ^ (t - 1)` times its trace at
+$`g^{-1}`. -/
 theorem trace_diagonalRep_eq_pow_mul_trace_inv [Group G] [CommSemiring K] (χ : G →* K) (g : G) :
     (χ.diagonalRep t g).trace = χ g ^ (t - 1) * (χ.diagonalRep t g⁻¹).trace := by
   have hmul : χ g * χ g⁻¹ = 1 := by rw [← map_mul, mul_inv_cancel, map_one]
@@ -147,8 +162,8 @@ theorem trace_diagonalRep_eq_pow_mul_trace_inv [Group G] [CommSemiring K] (χ : 
     omega
   rw [he, pow_add, mul_assoc, ← mul_pow, hmul, one_pow, mul_one]
 
-/-- If `χ g₁ = χ g₂`, then
-`(χ.diagonalRep t g₁).trace = χ g₂ ^ (t - 1) * (χ.diagonalRep t g₂⁻¹).trace`. -/
+/-- If {lean}`χ g₁ = χ g₂`, then
+{lean}`(χ.diagonalRep t g₁).trace = χ g₂ ^ (t - 1) * (χ.diagonalRep t g₂⁻¹).trace`. -/
 theorem trace_diagonalRep_eq_pow_mul_trace_inv_of_apply_eq [Group G] [CommSemiring K]
     (χ : G →* K) {g₁ g₂ : G} (h : χ g₁ = χ g₂) :
     (χ.diagonalRep t g₁).trace = χ g₂ ^ (t - 1) * (χ.diagonalRep t g₂⁻¹).trace := by
@@ -236,8 +251,8 @@ private theorem span_range_diagonalRep_eq_of_single_mem [CommSemiring K] (χ : G
   rintro _ ⟨_, ⟨i, rfl⟩, rfl⟩
   simpa [Matrix.diagonalLinearMap_apply, Matrix.diagonal_single] using h i
 
-/-- If the powers `χ ^ e`, `e < t`, are pairwise distinct over a field, then the images of
-`χ.diagonalRep t` span all diagonal matrices. -/
+/-- If the powers $`\chi^e`, $`e < t`, are pairwise distinct over a field, then the images of
+{lean}`χ.diagonalRep t` span all diagonal matrices. -/
 theorem span_range_diagonalRep [Field K] (χ : G →* K)
     (hχ : Function.Injective fun e : Fin t => χ ^ (e : ℕ)) :
     Submodule.span K (Set.range (χ.diagonalRep t)) =
@@ -253,9 +268,9 @@ theorem span_range_diagonalRep [Field K] (χ : G →* K)
     simp [Pi.single_apply, hχ.eq_iff]
   exact heq ▸ mem_span_range_diagonalRep_fiberDiag χ hmem
 
-/-- If the images of `χ.diagonalRep t` span all diagonal matrices over `L`, then after
-post-composing `χ` with any ring homomorphism `ι : L →+* K`, the images of
-`((ι : L →* K).comp χ).diagonalRep t` span all diagonal matrices over `K`. -/
+/-- If the images of {lean}`χ.diagonalRep t` span all diagonal matrices over {lean}`L`, then after
+post-composing {lean}`χ` with any ring homomorphism {lean}`ι : L →+* K`, the images of
+{lean}`((ι : L →* K).comp χ).diagonalRep t` span all diagonal matrices over {lean}`K`. -/
 theorem span_range_diagonalRep_comp [CommSemiring L] [CommSemiring K]
     (χ : G →* L) (ι : L →+* K)
     (hspan : Submodule.span L (Set.range (χ.diagonalRep t)) =
@@ -326,9 +341,10 @@ private theorem trace_finsuppSum_fiberDiag_mul [CommSemiring L] [CommSemiring K]
   · simp [hmem]
   · simp [hmem, Finsupp.notMem_support_iff.mp hmem]
 
-/-- For a character `χ` into a field of characteristic zero and any ring homomorphism `ι : L →+* K`
-into a commutative semiring, the trace form is nondegenerate on the `K`-span of the image of
-`((ι : L →* K).comp χ).diagonalRep t`, without requiring the powers of `χ` to be distinct. -/
+/-- For a character {lean}`χ` into a field of characteristic zero and any ring homomorphism
+{lean}`ι : L →+* K` into a commutative semiring, the trace form is nondegenerate on the
+{lean}`K`-span of the image of {lean}`((ι : L →* K).comp χ).diagonalRep t`, without requiring the
+powers of {lean}`χ` to be distinct. -/
 theorem traceBilinForm_restrict_span_range_diagonalRep_comp_nondegenerate
     [Field L] [CharZero L] [CommSemiring K] (χ : G →* L) (ι : L →+* K) :
     ((TauCeti.traceBilinForm K (Fin t)).restrict
@@ -363,8 +379,9 @@ theorem traceBilinForm_restrict_span_range_diagonalRep_comp_nondegenerate
 
 end FiberSpan
 
-/-- Over a commutative ring with no zero divisors, the trace form is nondegenerate on the `K`-span
-of the image of `χ.diagonalRep t` when the powers `χ ^ e` for `e < t` are pairwise distinct. -/
+/-- Over a commutative ring with no zero divisors, the trace form is nondegenerate on the
+{lean}`K`-span of the image of {lean}`χ.diagonalRep t` when the powers $`\chi^e` for $`e < t` are
+pairwise distinct. -/
 theorem traceBilinForm_restrict_span_range_diagonalRep_nondegenerate
     [MulOneClass G] [CommRing K] [NoZeroDivisors K] (χ : G →* K)
     (hχ : Function.Injective fun e : Fin t => χ ^ (e : ℕ)) :

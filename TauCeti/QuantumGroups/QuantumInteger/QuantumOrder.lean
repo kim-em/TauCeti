@@ -7,19 +7,23 @@ module
 
 public import TauCeti.QuantumGroups.QuantumInteger.Chebyshev
 public import Mathlib.Data.ENat.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum order of a loop parameter
 
-The quantum order of `δ` is the least positive index at which the quantum integer `[n]`
-vanishes, or `⊤` if every positive-index quantum integer is nonzero. Using extended natural
-numbers keeps the generic case separate from index zero, where `[0]` always vanishes.
+The quantum order of $`\delta` is the least positive index at which the quantum integer $`[n]`
+vanishes, or {lean}`(⊤ : ℕ∞)` if every positive-index quantum integer is nonzero. Using extended
+natural numbers keeps the generic case separate from index zero, where $`[0]` always vanishes.
 
-`quantumOrder_eq_natCast_iff` characterizes a finite quantum order by vanishing at that index
-and nonvanishing below it. `lt_quantumOrder_iff` converts the finite nonvanishing conditions
-used in Jones–Wenzl recursions and semisimplicity criteria into an order bound. The definition
-works over every commutative ring, including positive characteristic, and is preserved by
-injective ring homomorphisms.
+{forward (full := TauCeti.quantumOrder_eq_natCast_iff)}`quantumOrder_eq_natCast_iff` characterizes a
+finite quantum order by vanishing at that index and nonvanishing below it.
+{forward (full := TauCeti.lt_quantumOrder_iff)}`lt_quantumOrder_iff` converts the finite
+nonvanishing conditions used in Jones–Wenzl recursions and semisimplicity criteria into an order
+bound. The definition works over every commutative ring, including positive characteristic, and is
+preserved by injective ring homomorphisms.
 -/
 
 public section
@@ -28,7 +32,8 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The least positive index with vanishing quantum integer, or `⊤` if there is none. -/
+/-- The least positive index with vanishing quantum integer, or {lean}`(⊤ : ℕ∞)` if there is none.
+-/
 noncomputable def quantumOrder (δ : R) : ℕ∞ :=
   ⨅ n : {n : ℕ // 0 < n ∧ qInt R δ n = 0}, (n.val : ℕ∞)
 

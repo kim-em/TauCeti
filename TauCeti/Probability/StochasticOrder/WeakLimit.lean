@@ -8,18 +8,23 @@ module
 public import TauCeti.MeasureTheory.Measure.ProbabilityMeasure.Cdf
 import Mathlib.Topology.Algebra.Module.Cardinality
 import TauCeti.Topology.Closure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Weak limits in the usual stochastic order
 
-`MeasureTheory.Measure.cdf_le_of_tendsto` shows that weak limits preserve the usual stochastic
-order of real probability measures, written `∀ x, cdf ν x ≤ cdf μ x`. This complements
-`MeasureTheory.ProbabilityMeasure.tendsto_cdf_of_tendsto_of_continuousAt`: the limiting inequality
-holds at every threshold, including atoms. For sequences, termwise stochastic order suffices.
+{forward}`MeasureTheory.Measure.cdf_le_of_tendsto` shows that weak limits preserve the usual
+stochastic order of real probability measures, written
+{lean}`∀ (μ ν : MeasureTheory.Measure ℝ) (x : ℝ), ProbabilityTheory.cdf ν x ≤ ProbabilityTheory.cdf μ x`.
+This complements {name}`MeasureTheory.ProbabilityMeasure.tendsto_cdf_of_tendsto_of_continuousAt`:
+the limiting inequality holds at every threshold, including atoms. For sequences, termwise
+stochastic order suffices.
 
 ## References
 
-* M. Shaked and J. G. Shanthikumar, *Stochastic Orders*, Springer, 2007, Theorem 1.A.3(c).
+* M. Shaked and J. G. Shanthikumar, _Stochastic Orders_, Springer, 2007, Theorem 1.A.3(c).
 -/
 
 public section
@@ -30,7 +35,7 @@ open scoped Topology
 namespace MeasureTheory.Measure
 
 /-- The usual stochastic order is preserved under weak convergence of probability measures
-on `ℝ`. At each threshold, it suffices that the CDF inequality hold frequently along the
+on $`\mathbb{R}`. At each threshold, it suffices that the CDF inequality hold frequently along the
 convergence filter (cf. Shaked–Shanthikumar, Theorem 1.A.3(c)). -/
 theorem cdf_le_of_tendsto {ι : Type*} {l : Filter ι}
     {μs νs : ι → ProbabilityMeasure ℝ} {μ ν : ProbabilityMeasure ℝ}

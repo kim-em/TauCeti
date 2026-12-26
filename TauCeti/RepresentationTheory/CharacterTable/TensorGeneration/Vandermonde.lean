@@ -7,24 +7,27 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.TensorGeneration
 import TauCeti.LinearAlgebra.Vandermonde
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor multiplicities and character fibres
 
-* `FDRep.forall_finrank_hom_tensorPower_add_eq_zero_iff` characterizes vanishing of a window of
-  tensor multiplicities over the coefficient field by vanishing of the weighted character
-  fibre sums. It uses `FDRep.finrank_hom_tensorPower_eq_sum_characterFiberSum` and
-  `TauCeti.exists_lt_card_sum_mul_pow_ne_zero`, which packages Mathlib's
-  `Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero` for finite sets.
+* {forward}`FDRep.forall_finrank_hom_tensorPower_add_eq_zero_iff` characterizes vanishing of a
+  window of tensor multiplicities over the coefficient field by vanishing of the weighted character
+  fibre sums. It uses {name}`FDRep.finrank_hom_tensorPower_eq_sum_characterFiberSum` and
+  {name}`TauCeti.exists_lt_card_sum_mul_pow_ne_zero`, which packages Mathlib's
+  {name}`Matrix.eq_zero_of_forall_pow_sum_mul_pow_eq_zero` for finite sets.
 
 At shift zero this gives the Vandermonde step of Burnside–Brauer. For a faithful complex
-representation, `FDRep.characterFiberSum_finrank_of_injective` gives a nonzero identity-fibre
+representation, {name}`FDRep.characterFiberSum_finrank_of_injective` gives a nonzero identity-fibre
 sum whenever the source has positive dimension.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 4.3.
-* B. Steinberg, *On the Burnside–Brauer–Steinberg theorem*, arXiv:1409.7632, Theorem 6.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 4.3.
+* B. Steinberg, _On the Burnside–Brauer–Steinberg theorem_, arXiv:1409.7632, Theorem 6.
 -/
 
 public section

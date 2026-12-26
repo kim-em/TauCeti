@@ -19,82 +19,95 @@ import TauCeti.Combinatorics.Brauer.WeightedAssociativity
 import TauCeti.Data.Fintype.BigOperators
 import TauCeti.LinearAlgebra.Matrix.Congruence
 import TauCeti.LinearAlgebra.SymplecticGroup
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer algebra acting on a tensor power of a symplectic space
 
-Equip `V = R^{2n} = (Fin n ⊕ Fin n) → R` with its standard alternating bilinear form, whose matrix
-is `Matrix.J (Fin n) R` and whose inverse copairing is the bivector of `-Matrix.J (Fin n) R`. A
-Brauer diagram `D` on `k` strands acts on the tensor power `V^{⊗k}`: its through strands permute
-tensor factors with the sign of the permutation, its caps contract pairs of input slots against `J`,
-and its cups insert the copairing `-J` into pairs of output slots. Because `J` is antisymmetric,
-exchanging the two endpoints of an arc negates its contribution, so the matrix of `D` in the
-monomial basis cannot simply test constancy on arcs as in the orthogonal case
-(`TauCeti.BrauerDiagram.orthogonalActionMatrix`).
+Equip $`V = R^{2n} = (\operatorname{Fin}(n) \oplus \operatorname{Fin}(n)) \to R` with its standard
+alternating bilinear form, whose matrix is $`J = \operatorname{J}(\operatorname{Fin}(n), R)` and
+whose inverse copairing is the bivector of $`-\operatorname{J}(\operatorname{Fin}(n), R)`. A Brauer
+diagram $`D` on $`k` strands acts on the tensor power $`V^{\otimes k}`: its through strands permute
+tensor factors with the sign of the permutation, its caps contract pairs of input slots against
+$`J`, and its cups insert the copairing $`-J` into pairs of output slots. Because $`J` is
+antisymmetric, exchanging the two endpoints of an arc negates its contribution, so the matrix of
+$`D` in the monomial basis cannot simply test constancy on arcs as in the orthogonal case
+({name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action")}`TauCeti.BrauerDiagram.orthogonalActionMatrix`).
 
-Instead, every Brauer diagram `D` on `k` strands is obtained from the identity diagram
-`permToBrauer 1` by transporting its boundary along a permutation `φ : Equiv.Perm (Fin k ⊕ Fin k)`
-(`TauCeti.BrauerDiagram.framing`, `TauCeti.BrauerDiagram.isFraming_framing`). Weighting `φ` by
-`sign φ` times the
-product over the `k` strands of the antisymmetric boundary kernel
-`TauCeti.BrauerDiagram.symplecticArcMatrix` — `Matrix.J` on caps and cups, `1` on upward through
-strands, and `-1` on downward through strands — gives a scalar independent of the choice of `φ`:
-permuting the `k` strands has even sign `sign π * sign π = 1`, while reversing a strand multiplies
-both `sign φ` and its antisymmetric kernel by `-1`. This defines the matrix
-`TauCeti.BrauerDiagram.symplecticActionMatrix` of `D` over any commutative ring `R` and coordinate
-type `ι` with decidable equality; equivalently, its `(v, u)` entry is the signed arc product
-`D.skewArcProd (symplecticArcWeight R u v)`
-(`TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`).
+Instead, every Brauer diagram $`D` on $`k` strands is obtained from the identity diagram
+{forward_lean (ns := TauCeti.BrauerDiagram)}`permToBrauer 1` by transporting its boundary along a
+permutation $`\varphi` in {forward_lean}`Equiv.Perm (Fin k ⊕ Fin k)`
+({name}`TauCeti.BrauerDiagram.framing`, {name}`TauCeti.BrauerDiagram.isFraming_framing`). Weighting
+$`\varphi` by $`\operatorname{sign}(\varphi)` times the product over the $`k` strands of the
+antisymmetric boundary kernel {forward}`TauCeti.BrauerDiagram.symplecticArcMatrix` —
+{name}`Matrix.J` on caps and cups, $`1` on upward through strands, and $`-1` on downward through
+strands — gives a scalar independent of the choice of $`\varphi`: permuting the $`k` strands has
+even sign $`\operatorname{sign}(\pi) \cdot \operatorname{sign}(\pi) = 1`, while reversing a strand
+multiplies both $`\operatorname{sign}(\varphi)` and its antisymmetric kernel by $`-1`. This defines
+the matrix {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix` of $`D` over any commutative ring
+$`R` and coordinate type $`\iota` with decidable equality; equivalently, its $`(v, u)` entry is the
+signed arc product {name}`TauCeti.BrauerDiagram.skewArcProd` of $`D` applied to
+{forward}`TauCeti.BrauerDiagram.symplecticArcWeight` of $`R`, $`u`, $`v`
+({forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`).
 
-When `ι` is finite, these matrices satisfy the loop rule at the negative parameter
-`δ = -(2 * |ι| : R)` (`TauCeti.BrauerDiagram.symplecticActionMatrix_mul`), because a closed middle
-loop contracts `J` against `-J` to `-tr(J * Jᵀ) = -2 |ι|`. Lifting along
-`TauCeti.BrauerAlgebra.lift` produces the algebra homomorphism `TauCeti.brauerActionSymp` from
-`B_k(-2n)` to `Module.End R (V^{⊗k})`. On permutation diagrams it agrees with the sign-twisted
-permutation action `TauCeti.symplecticPermTensorAction`, and on the cap-cup diagram of two distinct
-strands it agrees with `TauCeti.symplecticCupCapAt`.
+When $`\iota` is finite, these matrices satisfy the loop rule at the negative parameter
+$`\delta = -(2 \cdot |\iota| : R)` ({forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_mul`),
+because a closed middle loop contracts $`J` against $`-J` to
+$`-\operatorname{tr}(J \cdot J^{\mathsf{T}}) = -2 |\iota|`. Lifting along
+{name}`TauCeti.BrauerAlgebra.lift` produces the algebra homomorphism
+{forward}`TauCeti.brauerActionSymp` from $`B_k(-2n)` to {name}`Module.End` over $`R` of
+$`V^{\otimes k}`. On permutation diagrams it agrees with the sign-twisted permutation action
+{name}`TauCeti.symplecticPermTensorAction`, and on the cap-cup diagram of two distinct strands it
+agrees with {name}`TauCeti.symplecticCupCapAt`.
 
 ## Main definitions
 
-* `TauCeti.BrauerDiagram.symplecticArcMatrix`: the antisymmetric boundary-arc kernel (`Matrix.J` on
-  caps and cups, `1` on upward through strands, `-1` on downward through strands).
-* `TauCeti.BrauerDiagram.symplecticArcWeight`: the skew-symmetric boundary arc-weight matrix
-  attached to input and output strand labellings `u` and `v`.
-* `TauCeti.BrauerDiagram.symplecticActionMatrix`: the matrix of a Brauer diagram acting on the
-  `k`-th tensor power of `(ι ⊕ ι) → R`, indexed by the labellings `Fin k → ι ⊕ ι` of the strands.
-* `TauCeti.brauerActionSymp`: the action of the Brauer algebra `B_k(-2n)` on
-  `((Fin n ⊕ Fin n) → R)^{⊗k}`.
+* {forward}`TauCeti.BrauerDiagram.symplecticArcMatrix`: the antisymmetric boundary-arc kernel
+  ({name}`Matrix.J` on caps and cups, $`1` on upward through strands, $`-1` on downward through
+  strands).
+* {forward}`TauCeti.BrauerDiagram.symplecticArcWeight`: the skew-symmetric boundary arc-weight
+  matrix attached to input and output strand labellings $`u` and $`v`.
+* {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix`: the matrix of a Brauer diagram acting on
+  the $`k`-th tensor power of $`(\iota \oplus \iota) \to R`, indexed by the labellings
+  {forward_lean}`Fin k → ι ⊕ ι` of the strands.
+* {forward}`TauCeti.brauerActionSymp`: the action of the Brauer algebra $`B_k(-2n)` on
+  $`((\operatorname{Fin}(n) \oplus \operatorname{Fin}(n)) \to R)^{\otimes k}`.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.symplecticActionMatrix_apply_of_congr`,
-  `TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`,
-  `TauCeti.BrauerDiagram.symplecticActionMatrix_permToBrauer_apply`, and
-  `TauCeti.BrauerDiagram.symplecticActionMatrix_capCup_apply`: entry formulas for general,
+* {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_apply_of_congr`,
+  {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`,
+  {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_permToBrauer_apply`, and
+  {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_capCup_apply`: entry formulas for general,
   permutation, and cap-cup diagrams.
-* `TauCeti.BrauerDiagram.symplecticActionMatrix_relabel_apply`,
-  `TauCeti.BrauerDiagram.map_symplecticActionMatrix`,
-  `TauCeti.BrauerDiagram.reindex_symplecticActionMatrix`,
-  `TauCeti.BrauerDiagram.transpose_symplecticActionMatrix`, and
-  `TauCeti.BrauerDiagram.conjTranspose_symplecticActionMatrix`: compatibility with boundary
+* {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_relabel_apply`,
+  {forward}`TauCeti.BrauerDiagram.map_symplecticActionMatrix`,
+  {forward}`TauCeti.BrauerDiagram.reindex_symplecticActionMatrix`,
+  {forward}`TauCeti.BrauerDiagram.transpose_symplecticActionMatrix`, and
+  {forward}`TauCeti.BrauerDiagram.conjTranspose_symplecticActionMatrix`: compatibility with boundary
   relabelling, coefficient maps, coordinate reindexing, and diagram reflection.
-* `TauCeti.BrauerDiagram.symplecticActionMatrix_mul`: **the symplectic loop rule**,
-  `M(D₁) * M(D₂) = (-(2 * |ι| : R)) ^ c • M(D₁ ∘ D₂)` with `c` the number of closed middle loops.
-* `TauCeti.brauerActionSymp_of_permToBrauer`, `TauCeti.brauerActionSymp_comp_ofPerm`, and
-  `TauCeti.brauerActionSymp_of_capCup`: values of the Brauer algebra action on permutation diagrams,
-  the group algebra of `Sₖ`, and cap-cup generators.
-* `TauCeti.range_brauerActionSymp_eq_adjoin_union`, `TauCeti.range_brauerActionSymp_eq_adjoin`, and
-  `TauCeti.range_brauerActionSymp_two`: descriptions of the image of `B_k(-2n)` in
-  `Module.End R (V^{⊗k})`, specializing on two strands to the subalgebra generated by
-  `TauCeti.symplecticCrossing` and `TauCeti.symplecticCupCap`.
+* {forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_mul`: *the symplectic loop rule*,
+  $`M(D_1) \cdot M(D_2) = (-(2 \cdot |\iota| : R))^c \cdot M(D_1 \circ D_2)` with $`c` the number of
+  closed middle loops.
+* {forward}`TauCeti.brauerActionSymp_of_permToBrauer`,
+  {forward}`TauCeti.brauerActionSymp_comp_ofPerm`, and
+  {forward}`TauCeti.brauerActionSymp_of_capCup`: values of the Brauer algebra action on permutation
+  diagrams, the group algebra of $`S_k`, and cap-cup generators.
+* {forward}`TauCeti.range_brauerActionSymp_eq_adjoin_union`,
+  {forward}`TauCeti.range_brauerActionSymp_eq_adjoin`, and
+  {forward}`TauCeti.range_brauerActionSymp_two`: descriptions of the image of $`B_k(-2n)` in
+  {name}`Module.End` over $`R` of $`V^{\otimes k}`, specializing on two strands to the subalgebra
+  generated by {name}`TauCeti.symplecticCrossing` and {name}`TauCeti.symplecticCupCap`.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
 * R. Dipper, S. Doty, and J. Hu, *Brauer algebras, symplectic Schur algebras and Schur-Weyl
   duality*, Transactions of the American Mathematical Society 360 (2008), 189-213, §1.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -112,43 +125,47 @@ section MatrixDef
 
 variable (R : Type u) [CommRing R] (ι : Type*) [DecidableEq ι] {k : ℕ}
 
-/-- **The antisymmetric boundary-arc kernel** attached to an ordered pair `(x, y)` of boundary
-points of a `k`-strand Brauer diagram: `Matrix.J ι R` on a cap (`inl`–`inl`) or a cup (`inr`–`inr`),
-`1` on an upward through strand (`inl`–`inr`), and `-1` on a downward through strand (`inr`–`inl`).
-Together with `Equiv.Perm.sign φ`, the `-1` of a single cap-cup transposition turns the top-to-top
-`Matrix.J` into the copairing `-Matrix.J`. -/
+/-- *The antisymmetric boundary-arc kernel* attached to an ordered pair $`(x, y)` of boundary points
+of a {lean}`k`-strand Brauer diagram: {lean}`Matrix.J ι R` on a cap
+({name (full := Sum.inl)}`inl`–{name (full := Sum.inl)}`inl`) or a cup
+({name (full := Sum.inr)}`inr`–{name (full := Sum.inr)}`inr`), $`1` on an upward through strand
+({name (full := Sum.inl)}`inl`–{name (full := Sum.inr)}`inr`), and $`-1` on a downward through
+strand ({name (full := Sum.inr)}`inr`–{name (full := Sum.inl)}`inl`). Together with
+{forward_lean}`Equiv.Perm.sign (φ : Equiv.Perm (Fin k ⊕ Fin k))`, the $`-1` of a single cap-cup
+transposition turns the top-to-top {name}`Matrix.J` into the copairing {lean}`-Matrix.J ι R`. -/
 def symplecticArcMatrix : Fin k ⊕ Fin k → Fin k ⊕ Fin k → Matrix (ι ⊕ ι) (ι ⊕ ι) R
   | Sum.inl _, Sum.inl _ => Matrix.J ι R
   | Sum.inl _, Sum.inr _ => 1
   | Sum.inr _, Sum.inl _ => -1
   | Sum.inr _, Sum.inr _ => Matrix.J ι R
 
-/-- On a bottom-to-bottom arc (a cap), `symplecticArcMatrix` is `Matrix.J ι R`. -/
+/-- On a bottom-to-bottom arc (a cap), {name}`symplecticArcMatrix` is {lean}`Matrix.J ι R`. -/
 @[simp]
 theorem symplecticArcMatrix_inl_inl (i j : Fin k) :
     symplecticArcMatrix R ι (Sum.inl i) (Sum.inl j) = Matrix.J ι R :=
   (rfl)
 
-/-- On an upward bottom-to-top through strand, `symplecticArcMatrix` is the identity matrix `1`. -/
+/-- On an upward bottom-to-top through strand, {name}`symplecticArcMatrix` is the identity matrix
+$`1`. -/
 @[simp]
 theorem symplecticArcMatrix_inl_inr (i j : Fin k) :
     symplecticArcMatrix R ι (Sum.inl i) (Sum.inr j) = 1 :=
   (rfl)
 
-/-- On a downward top-to-bottom through strand, `symplecticArcMatrix` is `-1`. -/
+/-- On a downward top-to-bottom through strand, {name}`symplecticArcMatrix` is $`-1`. -/
 @[simp]
 theorem symplecticArcMatrix_inr_inl (i j : Fin k) :
     symplecticArcMatrix R ι (Sum.inr i) (Sum.inl j) = -1 :=
   (rfl)
 
-/-- On a top-to-top arc (a cup), `symplecticArcMatrix` is `Matrix.J ι R`. -/
+/-- On a top-to-top arc (a cup), {name}`symplecticArcMatrix` is {lean}`Matrix.J ι R`. -/
 @[simp]
 theorem symplecticArcMatrix_inr_inr (i j : Fin k) :
     symplecticArcMatrix R ι (Sum.inr i) (Sum.inr j) = Matrix.J ι R :=
   (rfl)
 
 /-- Exchanging the two endpoints of an arc together with their labels negates
-`symplecticArcMatrix`. -/
+{name}`symplecticArcMatrix`. -/
 theorem symplecticArcMatrix_swap {R : Type u} [CommRing R] {ι : Type*} [DecidableEq ι]
     (x y : Fin k ⊕ Fin k) (a b : ι ⊕ ι) :
     symplecticArcMatrix R ι y x b a = -symplecticArcMatrix R ι x y a b := by
@@ -158,12 +175,13 @@ theorem symplecticArcMatrix_swap {R : Type u} [CommRing R] {ι : Type*} [Decidab
   · simp [Matrix.one_apply, eq_comm]
   · exact Matrix.J_apply_swap ι R a b
 
-/-- **The skew-symmetric boundary arc-weight matrix** attached to an input strand labelling `u` and
-an output strand labelling `v` in `ι ⊕ ι`:
-* on two bottom points `(Sum.inl i, Sum.inl j)`, the cap weight `Matrix.J ι R (u i) (u j)`;
-* on `(Sum.inl i, Sum.inr j)`, `1` when `u i = v j` and `0` otherwise;
-* on `(Sum.inr j, Sum.inl i)`, `-1` when `u i = v j` and `0` otherwise;
-* on two top points `(Sum.inr i, Sum.inr j)`, `Matrix.J ι R (v i) (v j)`. -/
+/-- *The skew-symmetric boundary arc-weight matrix* attached to an input strand labelling {lean}`u`
+and an output strand labelling {lean}`v` in $`\iota \oplus \iota`:
+* on two bottom points {forward_lean}`(Sum.inl i, Sum.inl j)`, the cap weight
+  $`J(u(i), u(j))`;
+* on {forward_lean}`(Sum.inl i, Sum.inr j)`, $`1` when $`u(i) = v(j)` and $`0` otherwise;
+* on {forward_lean}`(Sum.inr j, Sum.inl i)`, $`-1` when $`u(i) = v(j)` and $`0` otherwise;
+* on two top points {forward_lean}`(Sum.inr i, Sum.inr j)`, $`J(v(i), v(j))`. -/
 def symplecticArcWeight {ι : Type*} [DecidableEq ι] (u v : Fin k → ι ⊕ ι) :
     Matrix (Fin k ⊕ Fin k) (Fin k ⊕ Fin k) R :=
   Matrix.of fun x y => symplecticArcMatrix R ι x y (Sum.elim u v x) (Sum.elim u v y)
@@ -190,7 +208,7 @@ theorem symplecticArcWeight_inr_inr {ι : Type*} [DecidableEq ι] (u v : Fin k �
     (i j : Fin k) :
     symplecticArcWeight R u v (Sum.inr i) (Sum.inr j) = Matrix.J ι R (v i) (v j) := (rfl)
 
-/-- Block-matrix form of `symplecticArcWeight`, used for entrywise maps and relabelling. -/
+/-- Block-matrix form of {name}`symplecticArcWeight`, used for entrywise maps and relabelling. -/
 private theorem symplecticArcWeight_eq_fromBlocks {ι : Type*} [DecidableEq ι]
     (u v : Fin k → ι ⊕ ι) :
     symplecticArcWeight R u v =
@@ -200,14 +218,14 @@ private theorem symplecticArcWeight_eq_fromBlocks {ι : Type*} [DecidableEq ι]
   ext x y
   cases x <;> cases y <;> rfl
 
-/-- `symplecticArcWeight` is skew-symmetric, so `BrauerDiagram.skewArcProd` is independent of the
-chosen framing. -/
+/-- {name}`symplecticArcWeight` is skew-symmetric, so {name}`BrauerDiagram.skewArcProd` is
+independent of the chosen framing. -/
 theorem symplecticArcWeight_swap {ι : Type*} [DecidableEq ι] (u v : Fin k → ι ⊕ ι)
     (x y : Fin k ⊕ Fin k) :
     symplecticArcWeight R u v y x = -symplecticArcWeight R u v x y :=
   symplecticArcMatrix_swap x y (Sum.elim u v x) (Sum.elim u v y)
 
-/-- Applying a ring homomorphism entrywise commutes with `symplecticArcWeight`. -/
+/-- Applying a ring homomorphism entrywise commutes with {name}`symplecticArcWeight`. -/
 @[simp]
 theorem map_symplecticArcWeight {R S : Type*} [CommRing R] [CommRing S] (f : R →+* S)
     {ι : Type*} [DecidableEq ι] (u v : Fin k → ι ⊕ ι) :
@@ -215,34 +233,36 @@ theorem map_symplecticArcWeight {R S : Type*} [CommRing R] [CommRing S] (f : R �
   simp only [symplecticArcWeight_eq_fromBlocks, Matrix.fromBlocks_map, ← Matrix.submatrix_map,
     Matrix.map_J, Matrix.map_neg _ (map_neg f), Matrix.map_one f (map_zero f) (map_one f)]
 
-/-- **The matrix of a Brauer diagram** acting on the `k`-th tensor power of `(ι ⊕ ι) → R` equipped
-with the standard alternating form `Matrix.J ι R`, in the monomial basis indexed by the strand
-labellings `Fin k → ι ⊕ ι`.
+/-- *The matrix of a Brauer diagram* acting on the {lean}`k`-th tensor power of
+$`(\iota \oplus \iota) \to R` equipped with the standard alternating form {lean}`Matrix.J ι R`, in
+the monomial basis indexed by the strand labellings {lean}`Fin k → ι ⊕ ι`.
 
-The row index `v` labels the top (output, `Sum.inr`) boundary and the column index `u` labels the
-bottom (input, `Sum.inl`) boundary, assembling into the boundary labelling
-`ℓ = Sum.elim u v : Fin k ⊕ Fin k → ι ⊕ ι`. Entry `(v, u)` is the signed arc product
-`D.skewArcProd (symplecticArcWeight R u v)`
-(`TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`), which for any boundary permutation
-`φ : Equiv.Perm (Fin k ⊕ Fin k)` transporting `permToBrauer 1` to `D` equals
-`((Equiv.Perm.sign φ : ℤ) : R) * ∏ i, symplecticArcMatrix R ι (φ (Sum.inl i)) (φ (Sum.inr i))
-(ℓ (φ (Sum.inl i))) (ℓ (φ (Sum.inr i)))`
-(`TauCeti.BrauerDiagram.symplecticActionMatrix_apply_of_congr`). -/
+The row index $`v` labels the top (output, {name}`Sum.inr`) boundary and the column index $`u`
+labels the bottom (input, {name}`Sum.inl`) boundary, assembling into the boundary labelling
+$`\ell :=` {forward_lean}`(Sum.elim u v : Fin k ⊕ Fin k → ι ⊕ ι)`. Entry $`(v, u)` is the signed arc
+product {name}`TauCeti.BrauerDiagram.skewArcProd` of $`D` applied to
+{forward}`TauCeti.BrauerDiagram.symplecticArcWeight` of $`R`, $`u`, $`v`
+({forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_eq_skewArcProd`), which for any boundary
+permutation $`\varphi` in {forward_lean}`Equiv.Perm (Fin k ⊕ Fin k)` transporting
+{lean}`permToBrauer 1` to {lean}`D` equals
+$`\operatorname{sign}(\varphi) \cdot \prod_i \operatorname{symplecticArcMatrix}(R, \iota, \varphi(\operatorname{inl}(i)), \varphi(\operatorname{inr}(i)), \ell(\varphi(\operatorname{inl}(i))), \ell(\varphi(\operatorname{inr}(i))))`
+({forward}`TauCeti.BrauerDiagram.symplecticActionMatrix_apply_of_congr`). -/
 noncomputable def symplecticActionMatrix (D : BrauerDiagram k) :
     Matrix (Fin k → ι ⊕ ι) (Fin k → ι ⊕ ι) R :=
   Matrix.of fun v u => D.skewArcProd (symplecticArcWeight R u v)
 
-/-- **Entries of `symplecticActionMatrix` as a skew-symmetric arc product.** The `(v, u)` entry of
-`D.symplecticActionMatrix R ι` is `D.skewArcProd (symplecticArcWeight R u v)`. -/
+/-- *Entries of {name}`symplecticActionMatrix` as a skew-symmetric arc product.* The $`(v, u)` entry
+of {lean}`D.symplecticActionMatrix R ι` is {lean}`D.skewArcProd (symplecticArcWeight R u v)`. -/
 theorem symplecticActionMatrix_eq_skewArcProd {R : Type u} [CommRing R] {ι : Type*}
     [DecidableEq ι] (D : BrauerDiagram k) (v u : Fin k → ι ⊕ ι) :
     D.symplecticActionMatrix R ι v u = D.skewArcProd (symplecticArcWeight R u v) :=
   (rfl)
 
-/-- **Entries of `symplecticActionMatrix` from any boundary transport.** For any permutation `φ` of
-`Fin k ⊕ Fin k` transporting `permToBrauer 1` to `D`, the `(v, u)` entry of
-`D.symplecticActionMatrix R ι` is `sign φ` times the product over the `k` strands of
-`TauCeti.BrauerDiagram.symplecticArcMatrix` evaluated on the boundary labelling `Sum.elim u v`. -/
+/-- *Entries of {name}`symplecticActionMatrix` from any boundary transport.* For any permutation
+{lean}`φ` of {lean}`Fin k ⊕ Fin k` transporting {lean}`permToBrauer 1` to {lean}`D`, the $`(v, u)`
+entry of {lean}`D.symplecticActionMatrix R ι` is $`\operatorname{sign}(\varphi)` times the product
+over the {lean}`k` strands of {name}`TauCeti.BrauerDiagram.symplecticArcMatrix` evaluated on the
+boundary labelling {lean}`Sum.elim u v`. -/
 theorem symplecticActionMatrix_apply_of_congr {R : Type u} [CommRing R] {ι : Type*}
     [DecidableEq ι] {D : BrauerDiagram k} {φ : Equiv.Perm (Fin k ⊕ Fin k)}
     (hφ : D.IsFraming φ) (v u : Fin k → ι ⊕ ι) :
@@ -254,8 +274,9 @@ theorem symplecticActionMatrix_apply_of_congr {R : Type u} [CommRing R] {ι : Ty
     skewArcProd_eq_of_isFraming D (symplecticArcWeight_swap R u v) hφ]
   rfl
 
-/-- **Entries of the matrix of a permutation diagram**: `(permToBrauer σ).symplecticActionMatrix`
-has entry `sign σ` where `v j = u (σ.symm j)` for all `j`, and `0` elsewhere. -/
+/-- *Entries of the matrix of a permutation diagram*:
+{lean}`(permToBrauer σ).symplecticActionMatrix R ι` has entry $`\operatorname{sign}(\sigma)` where
+$`v(j) = u(\sigma^{-1}(j))` for all $`j`, and $`0` elsewhere. -/
 theorem symplecticActionMatrix_permToBrauer_apply (σ : Equiv.Perm (Fin k)) (v u : Fin k → ι ⊕ ι) :
     (permToBrauer σ).symplecticActionMatrix R ι v u =
       if v = fun j => u (σ.symm j) then ((Equiv.Perm.sign σ : ℤ) : R) else 0 := by
@@ -274,9 +295,10 @@ theorem symplecticActionMatrix_permToBrauer_one :
   ext v u
   simp [symplecticActionMatrix_permToBrauer_apply, Matrix.one_apply, Equiv.Perm.one_def]
 
-/-- **Entries of the matrix of a cap-cup diagram** on two distinct strands `a ≠ b`: the `(v, u)`
-entry is `-(J (u a) (u b) * J (v a) (v b))` when `v` agrees with `u` off `{a, b}`, and `0`
-otherwise, matching `TauCeti.piTensorProduct_repr_symplecticCupCapAt_piTensorProduct`. -/
+/-- *Entries of the matrix of a cap-cup diagram* on two distinct strands $`a \ne b`: the $`(v, u)`
+entry is $`-(J(u(a), u(b)) \cdot J(v(a), v(b)))` when {lean}`v` agrees with {lean}`u` off
+{lean}`({a, b} : Set (Fin k))`, and $`0` otherwise, matching
+{name}`TauCeti.piTensorProduct_repr_symplecticCupCapAt_piTensorProduct`. -/
 theorem symplecticActionMatrix_capCup_apply {a b : Fin k} (hab : a ≠ b) (v u : Fin k → ι ⊕ ι) :
     (capCup a b).symplecticActionMatrix R ι v u =
       if ∀ t, t ≠ a → t ≠ b → v t = u t then
@@ -294,8 +316,8 @@ theorem symplecticActionMatrix_capCup_apply {a b : Fin k} (hab : a ≠ b) (v u :
     symplecticArcWeight_inl_inr, Finset.prod_boole, hmem]
   split_ifs <;> ring
 
-/-- **Relabelling the boundary of a diagram** reindexes the input and output labellings and scales
-by `sign σ * sign τ`. -/
+/-- *Relabelling the boundary of a diagram* reindexes the input and output labellings and scales
+by $`\operatorname{sign}(\sigma) \cdot \operatorname{sign}(\tau)`. -/
 theorem symplecticActionMatrix_relabel_apply (D : BrauerDiagram k) (σ τ : Equiv.Perm (Fin k))
     (v u : Fin k → ι ⊕ ι) :
     (D.relabel σ τ).symplecticActionMatrix R ι v u =
@@ -317,9 +339,9 @@ private theorem map_ringHom_symplecticActionMatrix {R₀ S : Type*} [CommRing R�
     symplecticActionMatrix_eq_skewArcProd, map_skewArcProd, map_symplecticArcWeight]
 
 variable {R} in
-/-- **Functoriality in the coefficient ring**: applying an additive `1`-preserving map entrywise to
-`symplecticActionMatrix` gives the symplectic matrix over the target ring, since every entry is an
-integer in `{-1, 0, 1}`. -/
+/-- *Functoriality in the coefficient ring*: applying an additive $`1`-preserving map entrywise to
+{name}`symplecticActionMatrix` gives the symplectic matrix over the target ring, since every entry
+is an integer in $`\{-1, 0, 1\}`. -/
 @[simp]
 theorem map_symplecticActionMatrix {F S : Type*} [CommRing S] [FunLike F R S]
     [AddMonoidHomClass F R S] [OneHomClass F R S] (f : F) (D : BrauerDiagram k) :
@@ -330,9 +352,9 @@ theorem map_symplecticActionMatrix {F S : Type*} [CommRing S] [FunLike F R S]
   simpa only [Matrix.map_apply, Function.comp_apply, Int.coe_castRingHom] using
     map_intCast' f (map_one f) (D.symplecticActionMatrix ℤ ι v u)
 
-/-- **Coordinate-index functoriality**: reindexing the coordinate half-space along `e : ι₁ ≃ ι₂`
-reindexes the rows and columns of `symplecticActionMatrix` along the induced equivalence on strand
-labellings. -/
+/-- *Coordinate-index functoriality*: reindexing the coordinate half-space along
+$`e : \iota_1 \simeq \iota_2` reindexes the rows and columns of {name}`symplecticActionMatrix` along
+the induced equivalence on strand labellings. -/
 theorem reindex_symplecticActionMatrix {ι₁ ι₂ : Type*} [DecidableEq ι₁] [DecidableEq ι₂]
     (e : ι₁ ≃ ι₂) (D : BrauerDiagram k) :
     Matrix.reindex
@@ -360,9 +382,9 @@ theorem reindex_symplecticActionMatrix {ι₁ ι₂ : Type*} [DecidableEq ι₁]
     symplecticActionMatrix_eq_skewArcProd]
   exact congrArg D.skewArcProd (hweight u v)
 
-/-- **Reflecting a diagram upside down transposes its symplectic matrix**: exchanging the bottom
-(input) and top (output) boundaries of `D` exchanges the column and row labellings of
-`D.symplecticActionMatrix`. -/
+/-- *Reflecting a diagram upside down transposes its symplectic matrix*: exchanging the bottom
+(input) and top (output) boundaries of {lean}`D` exchanges the column and row labellings of
+{lean}`D.symplecticActionMatrix R ι`. -/
 @[simp]
 theorem transpose_symplecticActionMatrix (D : BrauerDiagram k) :
     (D.symplecticActionMatrix R ι)ᵀ = D.flip.symplecticActionMatrix R ι := by
@@ -393,8 +415,8 @@ theorem transpose_symplecticActionMatrix (D : BrauerDiagram k) :
   rw [Finset.prod_mul_distrib, hprod_sgn, ← mul_assoc]
   exact congrArg (· * _) hsign.symm
 
-/-- Every entry of `symplecticActionMatrix` lies in the prime subring, so every `StarRing` fixes it
-and the conjugate transpose equals the matrix of the reflected diagram. -/
+/-- Every entry of {name}`symplecticActionMatrix` lies in the prime subring, so every
+{name}`StarRing` fixes it and the conjugate transpose equals the matrix of the reflected diagram. -/
 @[simp]
 theorem conjTranspose_symplecticActionMatrix [StarRing R] (D : BrauerDiagram k) :
     (D.symplecticActionMatrix R ι)ᴴ = D.flip.symplecticActionMatrix R ι := by
@@ -408,8 +430,9 @@ section LoopRule
 
 variable (R : Type u) [CommRing R] (ι : Type*) [Fintype ι] [DecidableEq ι] {k : ℕ}
 
-/-- Auxiliary boundary factor `P x = 1` on the bottom boundary and `P x = Matrix.J ι R` on the top
-boundary, factoring `symplecticArcMatrix R ι x y = P x * Matrix.J ι R * (P y)ᵀ`. -/
+/-- Auxiliary boundary factor $`P(x) = 1` on the bottom boundary and $`P(x) =` {lean}`Matrix.J ι R`
+on the top boundary, factoring
+$`\operatorname{symplecticArcMatrix}(R, \iota, x, y) = P(x) \cdot J \cdot P(y)^{\mathsf{T}}`. -/
 private def sympBoundaryFactor : Fin k ⊕ Fin k → Matrix (ι ⊕ ι) (ι ⊕ ι) R
   | Sum.inl _ => 1
   | Sum.inr _ => Matrix.J ι R
@@ -425,8 +448,9 @@ private theorem sympBoundaryFactor_mul_J_mul_transpose {R : Type u} [CommRing R]
       symplecticArcMatrix R ι x y := by
   cases x <;> cases y <;> simp [sympBoundaryFactor, Matrix.J_squared]
 
-/-- Left-multiplying any matrix by `(capCup a b).symplecticActionMatrix` sums over the two middle
-labels `(x, y)` at `a` and `b`, fixing all other coordinates to agree with the output row `v`. -/
+/-- Left-multiplying any matrix by {lean}`(capCup a b).symplecticActionMatrix R ι` sums over the two
+middle labels $`(x, y)` at {lean}`a` and {lean}`b`, fixing all other coordinates to agree with the
+output row {lean}`v`. -/
 theorem symplecticActionMatrix_capCup_mul_apply {m : Type*} {a b : Fin k} (hab : a ≠ b)
     (M : Matrix (Fin k → ι ⊕ ι) m R) (v : Fin k → ι ⊕ ι) (u : m) :
     ((capCup a b).symplecticActionMatrix R ι * M) v u =
@@ -466,8 +490,9 @@ theorem symplecticActionMatrix_capCup_mul_apply {m : Type*} {a b : Fin k} (hab :
       (by simp [s]) (by simp [s]), hpin, Finset.sum_singleton]
   simp [s, Function.update_of_ne hab]
 
-/-- Right-multiplying any matrix by `(capCup a b).symplecticActionMatrix` sums over the two middle
-labels `(x, y)` at `a` and `b`, fixing all other coordinates to agree with the input column `u`. -/
+/-- Right-multiplying any matrix by {lean}`(capCup a b).symplecticActionMatrix R ι` sums over the
+two middle labels $`(x, y)` at {lean}`a` and {lean}`b`, fixing all other coordinates to agree with
+the input column {lean}`u`. -/
 theorem mul_symplecticActionMatrix_capCup_apply {m : Type*} {a b : Fin k} (hab : a ≠ b)
     (M : Matrix m (Fin k → ι ⊕ ι) R) (v : m) (u : Fin k → ι ⊕ ι) :
     (M * (capCup a b).symplecticActionMatrix R ι) v u =
@@ -485,8 +510,8 @@ theorem mul_symplecticActionMatrix_capCup_apply {m : Type*} {a b : Fin k} (hab :
             rw [Matrix.transpose_apply]
             ring
 
-/-- Left-multiplying by a permutation diagram matrix reindexes rows by `σ` and multiplies by
-`sign σ`. -/
+/-- Left-multiplying by a permutation diagram matrix reindexes rows by {lean}`σ` and multiplies by
+$`\operatorname{sign}(\sigma)`. -/
 private theorem symplecticActionMatrix_permToBrauer_mul (σ : Equiv.Perm (Fin k))
     (D : BrauerDiagram k) :
     (permToBrauer σ).symplecticActionMatrix R ι * D.symplecticActionMatrix R ι =
@@ -499,8 +524,8 @@ private theorem symplecticActionMatrix_permToBrauer_mul (σ : Equiv.Perm (Fin k)
     Finset.sum_ite_eq', Finset.mem_univ, ite_true, map_one, Units.val_one, Int.cast_one, one_mul,
     Equiv.Perm.coe_one, Function.comp_id]
 
-/-- Off the top endpoints `Sum.inr a` and `Sum.inr b`, updating the top labelling at `a` and `b`
-leaves `Sum.elim u w` unchanged. -/
+/-- Off the top endpoints {lean}`Sum.inr a` and {lean}`Sum.inr b`, updating the top labelling at
+{lean}`a` and {lean}`b` leaves {lean}`Sum.elim u w` unchanged. -/
 private theorem sumElim_update_update_inr_of_ne {ι : Type*}
     {u w : Fin k → ι ⊕ ι} {a b : Fin k} (x y : ι ⊕ ι) {z : Fin k ⊕ Fin k}
     (hza : z ≠ Sum.inr a) (hzb : z ≠ Sum.inr b) :
@@ -511,8 +536,9 @@ private theorem sumElim_update_update_inr_of_ne {ι : Type*}
     have hjb : j ≠ b := fun h => hzb (congrArg Sum.inr h)
     simp [hja, hjb]
 
-/-- Loop-case evaluation of `(capCup a b).symplecticActionMatrix * D.symplecticActionMatrix` when
-`D` already cups `a` to `b`. -/
+/-- Loop-case evaluation of
+{lean}`(capCup a b).symplecticActionMatrix R ι * D.symplecticActionMatrix R ι` when {lean}`D`
+already cups {lean}`a` to {lean}`b`. -/
 private theorem symplecticActionMatrix_capCup_mul_of_val_eq {a b : Fin k}
     {D : BrauerDiagram k} (hcup : D.val (Sum.inr a) = Sum.inr b) (w u : Fin k → ι ⊕ ι) :
     ((capCup a b).symplecticActionMatrix R ι * D.symplecticActionMatrix R ι) w u =
@@ -555,8 +581,8 @@ private theorem symplecticActionMatrix_capCup_mul_of_val_eq {a b : Fin k}
   rw [hcalc (Matrix.J ι R), Matrix.sum_sum_J_mul_J, hDwu]
 
 omit [Fintype ι] in
-/-- Expansion of `D.symplecticActionMatrix` at a doubly updated top labelling along a framing
-isolating the two arcs ending at `Sum.inr a` and `Sum.inr b`. -/
+/-- Expansion of {lean}`D.symplecticActionMatrix R ι` at a doubly updated top labelling along a framing
+isolating the two arcs ending at {lean}`Sum.inr a` and {lean}`Sum.inr b`. -/
 private theorem symplecticActionMatrix_update_update_of_congr_two {a b i₁ i₂ : Fin k}
     (hab : a ≠ b) {D : BrauerDiagram k} {φ : Equiv.Perm (Fin k ⊕ Fin k)}
     (hφ : D.IsFraming φ) {p q : Fin k ⊕ Fin k}
@@ -599,8 +625,8 @@ private theorem symplecticActionMatrix_update_update_of_congr_two {a b i₁ i₂
       sumElim_update_update_inr_of_ne x y h2a h2b]
 
 omit [Fintype ι] in
-/-- Entry of `(D.reconnect (Sum.inr a) (Sum.inr b)).symplecticActionMatrix` in terms of a framing
-of `D` isolating the two arcs ending at `Sum.inr a` and `Sum.inr b`. -/
+/-- Entry of {lean}`(D.reconnect (Sum.inr a) (Sum.inr b)).symplecticActionMatrix R ι` in terms
+of a framing {lean}`D` isolating the two arcs ending at {lean}`Sum.inr a` and {lean}`Sum.inr b`. -/
 private theorem symplecticActionMatrix_reconnect_inr_of_congr_two {a b i₁ i₂ : Fin k}
     (hab : a ≠ b) {D : BrauerDiagram k} {φ : Equiv.Perm (Fin k ⊕ Fin k)}
     (hφ : D.IsFraming φ)
@@ -660,9 +686,9 @@ private theorem symplecticActionMatrix_reconnect_inr_of_congr_two {a b i₁ i₂
   ring
 
 /-- Left-multiplying by a cap-cup generator matrix obeys the loop rule at
-`-(2 * Fintype.card ι : R)`: when `D` already cups `a` to `b` the sum over the two middle labels
-contracts `J` against `-J` to `-(2 * |ι|)`, and otherwise it contracts two boundary factors through
-`J` into the reconnected arc. -/
+{lean}`-(2 * Fintype.card ι : R)`: when {lean}`D` already cups {lean}`a` to {lean}`b` the sum over
+the two middle labels contracts $`J` against $`-J` to $`-(2 \cdot |\iota|)`, and otherwise it
+contracts two boundary factors through $`J` into the reconnected arc. -/
 private theorem symplecticActionMatrix_capCup_mul {a b : Fin k} (hab : a ≠ b)
     (D : BrauerDiagram k) :
     (capCup a b).symplecticActionMatrix R ι * D.symplecticActionMatrix R ι =
@@ -698,9 +724,10 @@ private theorem symplecticActionMatrix_capCup_mul {a b : Fin k} (hab : a ≠ b)
         (sympBoundaryFactor R ι q),
       sympBoundaryFactor_mul_J_mul_transpose]
 
-/-- **The symplectic loop rule for the matrices of Brauer diagrams.** Multiplying the matrices of
-`D₁` and `D₂` gives the matrix of the stacked diagram `TauCeti.composeDiagram D₁ D₂`, scaled by
-`(-(2 * |ι| : R))` to the number of closed middle loops. -/
+/-- *The symplectic loop rule for the matrices of Brauer diagrams.* Multiplying the matrices of
+{lean}`D₁` and {lean}`D₂` gives the matrix of the stacked diagram
+{lean}`TauCeti.composeDiagram D₁ D₂`, scaled by $`(-(2 \cdot |\iota| : R))` to the number of closed
+middle loops. -/
 theorem symplecticActionMatrix_mul (D₁ D₂ : BrauerDiagram k) :
     D₁.symplecticActionMatrix R ι * D₂.symplecticActionMatrix R ι =
       (-(2 * Fintype.card ι : R)) ^ middleLoopCount D₁ D₂ •
@@ -726,10 +753,11 @@ section Action
 
 variable (R : Type u) [CommRing R] (n k : ℕ)
 
-/-- **The Brauer algebra acting on a tensor power of a symplectic space.** At the loop value
-`δ = -(2 * n : R)`, the Brauer algebra `B_k(-2n)` acts on `((Fin n ⊕ Fin n) → R)^{⊗k}` by lifting
-`TauCeti.BrauerDiagram.symplecticActionMatrix` in the monomial basis along
-`TauCeti.BrauerAlgebra.lift`. -/
+/-- *The Brauer algebra acting on a tensor power of a symplectic space.* At the loop value
+$`\delta = -(2 \cdot n : R)`, the Brauer algebra $`B_k(-2n)` acts on
+$`((\operatorname{Fin}(n) \oplus \operatorname{Fin}(n)) \to R)^{\otimes k}` by lifting
+{name}`TauCeti.BrauerDiagram.symplecticActionMatrix` in the monomial basis along
+{name}`TauCeti.BrauerAlgebra.lift`. -/
 noncomputable def brauerActionSymp :
     BrauerAlgebra R (-(2 * n : R)) k →ₐ[R] Module.End R (⨂[R]^k ((Fin n ⊕ Fin n) → R)) :=
   BrauerAlgebra.lift
@@ -744,7 +772,9 @@ noncomputable def brauerActionSymp :
       rw [Module.End.mul_eq_comp, ← Matrix.toLin_mul, BrauerDiagram.symplecticActionMatrix_mul,
         Fintype.card_fin, map_smul]
 
-/-- A Brauer diagram acts on `((Fin n ⊕ Fin n) → R)^{⊗k}` by its `symplecticActionMatrix` in the
+/-- A Brauer diagram acts on
+$`((\operatorname{Fin}(n) \oplus \operatorname{Fin}(n)) \to R)^{\otimes k}` by its
+{name (full := TauCeti.BrauerDiagram.symplecticActionMatrix)}`symplecticActionMatrix` in the
 monomial basis. -/
 theorem brauerActionSymp_of (D : BrauerDiagram k) :
     brauerActionSymp R n k (BrauerAlgebra.of D) =
@@ -754,11 +784,12 @@ theorem brauerActionSymp_of (D : BrauerDiagram k) :
         (D.symplecticActionMatrix R (Fin n)) :=
   BrauerAlgebra.lift_of ..
 
-/-- In the monomial basis, the matrix of `brauerActionSymp` on a single diagram `D` is
-`D.symplecticActionMatrix`.
+/-- In the monomial basis, the matrix of {name}`brauerActionSymp` on a single diagram {lean}`D` is
+{name (full := TauCeti.BrauerDiagram.symplecticActionMatrix)}`symplecticActionMatrix` of $`D`.
 
-Not a `simp` lemma: `brauerActionSymp_of_permToBrauer` and `brauerActionSymp_of_capCup` rewrite
-the inner `brauerActionSymp` application on generator diagrams first. -/
+Not a {tactic}`simp` lemma: {forward}`brauerActionSymp_of_permToBrauer` and
+{forward}`brauerActionSymp_of_capCup` rewrite the inner {name}`brauerActionSymp` application on
+generator diagrams first. -/
 theorem toMatrix_brauerActionSymp_of (D : BrauerDiagram k) :
     LinearMap.toMatrix
         (Basis.piTensorProduct fun _ : Fin k => Pi.basisFun R (Fin n ⊕ Fin n))
@@ -767,8 +798,9 @@ theorem toMatrix_brauerActionSymp_of (D : BrauerDiagram k) :
       D.symplecticActionMatrix R (Fin n) := by
   rw [brauerActionSymp_of, LinearMap.toMatrix_toLin]
 
-/-- **The matrix of the symplectic Brauer action.** In the monomial basis, an element `x` of
-`B_k(-2n)` acts by the combination `∑ D, x.coeff D • M(D)` of the matrices of the diagrams. -/
+/-- *The matrix of the symplectic Brauer action.* In the monomial basis, an element {lean}`x` of
+$`B_k(-2n)` acts by the combination $`\sum_D \operatorname{coeff}(x, D) \cdot M(D)` of the matrices
+of the diagrams. -/
 theorem toMatrix_brauerActionSymp (x : BrauerAlgebra R (-(2 * n : R)) k) :
     LinearMap.toMatrix
         (Basis.piTensorProduct fun _ : Fin k => Pi.basisFun R (Fin n ⊕ Fin n))
@@ -786,9 +818,9 @@ theorem toMatrix_brauerActionSymp (x : BrauerAlgebra R (-(2 * n : R)) k) :
         toMatrix_brauerActionSymp_of, B]
   simpa [B] using LinearMap.congr_fun h x
 
-/-- **Permutation diagrams act by the sign-twisted permutation action.** On `permToBrauer σ`,
-`TauCeti.brauerActionSymp` agrees with `TauCeti.symplecticPermTensorAction`, reindexing the tensor
-factors along `σ` and multiplying by `sign σ`. -/
+/-- *Permutation diagrams act by the sign-twisted permutation action.* On {lean}`permToBrauer σ`,
+{name}`TauCeti.brauerActionSymp` agrees with {name}`TauCeti.symplecticPermTensorAction`, reindexing
+the tensor factors along {lean}`σ` and multiplying by $`\operatorname{sign}(\sigma)`. -/
 @[simp]
 theorem brauerActionSymp_of_permToBrauer (σ : Equiv.Perm (Fin k)) :
     brauerActionSymp R n k (BrauerAlgebra.of (permToBrauer σ)) =
@@ -803,9 +835,9 @@ theorem brauerActionSymp_of_permToBrauer (σ : Equiv.Perm (Fin k)) :
     Finset.sum_ite_eq', Finset.mem_univ, ite_true]
   rw [hB u, symplecticPermTensorAction_tprod, hB]
 
-/-- **Restriction to the symmetric group.** Along the embedding `TauCeti.BrauerAlgebra.ofPerm` of
-`R[Sₖ]`, the symplectic Brauer action restricts to the monoid-algebra extension of
-`TauCeti.symplecticPermTensorAction`. -/
+/-- *Restriction to the symmetric group.* Along the embedding {name}`TauCeti.BrauerAlgebra.ofPerm`
+of $`R[S_k]`, the symplectic Brauer action restricts to the monoid-algebra extension of
+{name}`TauCeti.symplecticPermTensorAction`. -/
 theorem brauerActionSymp_comp_ofPerm :
     (brauerActionSymp R n k).comp (BrauerAlgebra.ofPerm R (-(2 * n : R)) k) =
       (symplecticPermTensorAction R n k).asAlgebraHom := by
@@ -813,9 +845,9 @@ theorem brauerActionSymp_comp_ofPerm :
   rw [AlgHom.comp_apply, BrauerAlgebra.ofPerm_single, map_smul, one_smul,
     brauerActionSymp_of_permToBrauer, Representation.asAlgebraHom_single_one]
 
-/-- **Cap-cup diagrams act by the single-arc symplectic generators.** For distinct strands `a ≠ b`,
-`capCup a b` acts as `TauCeti.symplecticCupCapAt`, contracting slots `a` and `b` against `J` and
-re-expanding them through `-J`. -/
+/-- *Cap-cup diagrams act by the single-arc symplectic generators.* For distinct strands $`a \ne b`,
+{lean}`capCup a b` acts as {name}`TauCeti.symplecticCupCapAt`, contracting slots {lean}`a` and
+{lean}`b` against $`J` and re-expanding them through $`-J`. -/
 @[simp]
 theorem brauerActionSymp_of_capCup {a b : Fin k} (hab : a ≠ b) :
     brauerActionSymp R n k (BrauerAlgebra.of (capCup a b)) =
@@ -827,21 +859,21 @@ theorem brauerActionSymp_of_capCup {a b : Fin k} (hab : a ≠ b) :
   rw [BrauerDiagram.symplecticActionMatrix_capCup_apply R (Fin n) hab, LinearMap.toMatrix_apply,
     piTensorProduct_repr_symplecticCupCapAt_piTensorProduct hab]
 
-/-- **On two strands, the crossing diagram acts by `TauCeti.symplecticCrossing`**, minus the flip
-of the two tensor factors. -/
+/-- *On two strands, the crossing diagram acts by {name}`TauCeti.symplecticCrossing`*, minus the
+flip of the two tensor factors. -/
 theorem brauerActionSymp_two_of_permToBrauer_swap :
     brauerActionSymp R n 2 (BrauerAlgebra.of (permToBrauer (Equiv.swap 0 1))) =
       symplecticCrossing R n := by
   rw [brauerActionSymp_of_permToBrauer, symplecticPermTensorAction_swap_zero_one]
 
-/-- **On two strands, the cap-cup diagram acts by `TauCeti.symplecticCupCap`.** -/
+/-- *On two strands, the cap-cup diagram acts by {name}`TauCeti.symplecticCupCap`.* -/
 theorem brauerActionSymp_two_of_capCup :
     brauerActionSymp R n 2 (BrauerAlgebra.of (capCup 0 1)) =
       symplecticCupCap R n := by
   rw [brauerActionSymp_of_capCup R n 2 (by decide : (0 : Fin 2) ≠ 1), symplecticCupCapAt_zero_one]
 
-/-- **The image of `B_k(-2n)` is generated by the sign-twisted permutations and the distinct-strand
-cap-cup operators**, valid for every `k : ℕ` (including `k < 2`, where no distinct strands
+/-- *The image of $`B_k(-2n)` is generated by the sign-twisted permutations and the distinct-strand
+cap-cup operators*, valid for every $`k : \mathbb{N}` (including $`k < 2`, where no distinct strands
 exist). -/
 theorem range_brauerActionSymp_eq_adjoin_union :
     (brauerActionSymp R n k).range =
@@ -869,8 +901,8 @@ theorem range_brauerActionSymp_eq_adjoin_union :
     · exact Algebra.subset_adjoin ⟨BrauerAlgebra.of (capCup a b), Or.inr ⟨(a, b), rfl⟩,
         brauerActionSymp_of_capCup R n k hab⟩
 
-/-- **With two distinct strands `a ≠ b`, the image of `B_k(-2n)` is generated by the sign-twisted
-permutations together with the single arc `TauCeti.symplecticCupCapAt R n k a b`.** -/
+/-- *With two distinct strands $`a \ne b`, the image of $`B_k(-2n)` is generated by the sign-twisted
+permutations together with the single arc {lean}`TauCeti.symplecticCupCapAt R n k a b`.* -/
 theorem range_brauerActionSymp_eq_adjoin {a b : Fin k} (hab : a ≠ b) :
     (brauerActionSymp R n k).range =
       Algebra.adjoin R
@@ -880,9 +912,10 @@ theorem range_brauerActionSymp_eq_adjoin {a b : Fin k} (hab : a ≠ b) :
     AlgHom.map_adjoin, Set.image_insert_eq, ← Set.range_comp, brauerActionSymp_of_capCup R n k hab]
   simp only [Function.comp_def, brauerActionSymp_of_permToBrauer]
 
-/-- **On two strands, the image of `B₂(-2n)` is the subalgebra generated by the crossing and the
-cap-cup operator**, matching the left-hand side of
-`TauCeti.adjoin_symplecticCrossing_symplecticCupCap_eq_centralizer`. -/
+/-- *On two strands, the image of $`B_2(-2n)` is the subalgebra generated by the crossing and the
+cap-cup operator*, matching the left-hand side of
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.TwoStrands")}`TauCeti.adjoin_symplecticCrossing_symplecticCupCap_eq_centralizer`.
+-/
 theorem range_brauerActionSymp_two :
     (brauerActionSymp R n 2).range =
       Algebra.adjoin R {symplecticCrossing R n, symplecticCupCap R n} := by

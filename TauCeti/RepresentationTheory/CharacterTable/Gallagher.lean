@@ -9,57 +9,67 @@ public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 import TauCeti.RepresentationTheory.LinHom.SubgroupSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gallagher's correspondence
 
-Let `N` be a normal subgroup of a finite group `G`, let `θ` be an irreducible character of `N` and
-let `χ` be an irreducible character of `G` extending `θ`, that is, `χ n = θ n` for `n ∈ N`.
-**Gallagher's theorem** says that `β ↦ χ · (β ∘ π)`, for `π : G → G ⧸ N`, is a bijection from the
-irreducible characters of `G ⧸ N` onto the irreducible characters of `G` lying over `θ`
-(`TauCeti.gallagher_bijOn`). Here a character `ψ` of `G` lies over `θ` when
-`∑ n ∈ N, ψ n θ n⁻¹ ≠ 0`; over an algebraically closed field of characteristic zero this says
-that `θ` occurs in the restriction of `ψ` to `N`. These form the set
-`TauCeti.irreducibleCharactersOver`.
+Let $`N` be a normal subgroup of a finite group $`G`, let $`\theta` be an irreducible character of
+$`N` and let $`\chi` be an irreducible character of $`G` extending $`\theta`, that is,
+$`\chi n = \theta n` for $`n \in N`. *Gallagher's theorem* says that
+$`\beta \mapsto \chi \cdot (\beta \circ \pi)`, for $`\pi : G \to G / N`, is a bijection from the
+irreducible characters of $`G / N` onto the irreducible characters of $`G` lying over $`\theta`
+({forward}`TauCeti.gallagher_bijOn`). Here a character $`\psi` of $`G` lies over $`\theta` when
+$`\sum_{n \in N} \psi(n) \theta(n^{-1}) \ne 0`; over an algebraically closed field of characteristic
+zero this says that $`\theta` occurs in the restriction of $`\psi` to $`N`. These form the set
+{name}`TauCeti.irreducibleCharactersOver`.
 
 The proof is character-theoretic. Its key input is that, over an algebraically closed field of
-characteristic zero, `χ` has the same unnormalized self-pairing on every coset of `N`:
-`∑ n ∈ N, χ(g n) χ((g n)⁻¹) = |N|` for every `g`
-(`Representation.sum_character_mul_mul_character_mul_inv_eq_card`). Indeed, writing `χ` as the
-character of `ρ` on `V`, the left side is the trace of `σ g ∘ S` on `End V`, where `σ` is the
-conjugation action of `G` and `S = ∑ n ∈ N, σ n`. Every value of `S` commutes with `N`, hence is a
-scalar since `ρ` restricts irreducibly to `N`, hence is fixed by `σ g`; so the trace is that of
-`S`, which is the unnormalized self-pairing `∑ n ∈ N, θ(n) θ(n⁻¹) = |N|` of `θ`.
-Consequently multiplication by `χ` preserves the
-character pairing of functions inflated from `G ⧸ N`, up to the normalisation
-(`Representation.sum_mul_comp_mk_mul_mul_comp_mk_inv`), which gives irreducibility and
-injectivity; the column orthogonality of `G ⧸ N` gives surjectivity.
+characteristic zero, $`\chi` has the same unnormalized self-pairing on every coset of $`N`:
+$`\sum_{n \in N} \chi(g n) \chi((g n)^{-1}) = |N|` for every $`g`
+({forward}`Representation.sum_character_mul_mul_character_mul_inv_eq_card`). Indeed, writing $`\chi`
+as the character of $`\rho` on $`V`, the left side is the trace of $`\sigma g \circ S` on
+$`\operatorname{End} V`, where $`\sigma` is the conjugation action of $`G` and
+$`S = \sum_{n \in N} \sigma(n)`. Every value of $`S` commutes with $`N`, hence is a scalar since
+$`\rho` restricts irreducibly to $`N`, hence is fixed by $`\sigma g`; so the trace is that of $`S`,
+which is the unnormalized self-pairing $`\sum_{n \in N} \theta(n) \theta(n^{-1}) = |N|` of
+$`\theta`. Consequently multiplication by $`\chi` preserves the character pairing of functions
+inflated from $`G / N`, up to the normalisation
+({forward}`Representation.sum_mul_comp_mk_mul_mul_comp_mk_inv`), which gives irreducibility and
+injectivity; the column orthogonality of $`G / N` gives surjectivity.
 
 ## Main results
 
-* `Representation.sum_character_mul_mul_character_mul_inv_eq_card`: over an algebraically closed
-  field of characteristic zero, a character restricting irreducibly to `N` has unnormalized
-  self-pairing `|N|` on every coset of `N`.
-* `Representation.sum_mul_comp_mk_mul_mul_comp_mk_inv`: multiplication by such a character is an
-  isometry on functions inflated from `G ⧸ N`.
-* `TauCeti.gallagher_bijOn`: **Gallagher's correspondence** `Irr(G ⧸ N) ≃ Irr(G | θ)`,
-  `β ↦ χ · (β ∘ π)`.
-* `TauCeti.gallagher_bijOn_bot`: the case `N = 1` for a linear character `χ`, a permutation of
-  the irreducible characters of `G` read through `G ⧸ ⊥`.
-* `TauCeti.gallagher_bijOn_of_surjective`: the same with `G ⧸ N` replaced by the target `Q` of a
-  surjection `f : G →* Q` with kernel `N`, `β ↦ χ · (β ∘ f)`.
-* `TauCeti.gallagher_bijOn_semidirectProduct`: the case `N = Γ` of `G = Γ ⋊[φ] S`,
-  `Irr(S) ≃ Irr(Γ ⋊ S | χ)`, `β ↦ (g ↦ ψ g · β g.right)` for an irreducible extension `ψ` of `χ`.
-* `TauCeti.irreducibleCharactersOver_eq_setOf_restrict_eq_of_isMulCommutative` and
-  `TauCeti.card_irreducibleCharacter_extensions_of_isMulCommutative`: for an abelian quotient, the
-  characters over `θ` are exactly the irreducible extensions of `θ`, and there are `|G : N|` of
-  them.
+* {forward}`Representation.sum_character_mul_mul_character_mul_inv_eq_card`: over an algebraically
+  closed field of characteristic zero, a character restricting irreducibly to $`N` has unnormalized
+  self-pairing $`|N|` on every coset of $`N`.
+* {forward}`Representation.sum_mul_comp_mk_mul_mul_comp_mk_inv`: multiplication by such a character
+  is an isometry on functions inflated from $`G / N`.
+* {forward}`TauCeti.gallagher_bijOn`: *Gallagher's correspondence*
+  $`\operatorname{Irr}(G / N) \simeq \operatorname{Irr}(G \mid \theta)`,
+  $`\beta \mapsto \chi \cdot (\beta \circ \pi)`.
+* {forward}`TauCeti.gallagher_bijOn_bot`: the case $`N = 1` for a linear character $`\chi`, a
+  permutation of the irreducible characters of $`G` read through $`G / \bot`.
+* {forward}`TauCeti.gallagher_bijOn_of_surjective`: the same with $`G / N` replaced by the target
+  $`Q` of a surjection $`f` from $`G` to $`Q` (a monoid homomorphism) with kernel $`N`,
+  $`\beta \mapsto \chi \cdot (\beta \circ f)`.
+* {forward}`TauCeti.gallagher_bijOn_semidirectProduct`: the case $`N = \Gamma` of
+  $`G = \Gamma \rtimes[\varphi] S`,
+  $`\operatorname{Irr}(S) \simeq \operatorname{Irr}(\Gamma \rtimes S \mid \chi)`,
+  $`\beta \mapsto (g \mapsto \psi(g) \cdot \beta(r(g)))`, with $`r` the component
+  {name}`SemidirectProduct.right`, for an irreducible extension $`\psi` of $`\chi`.
+* {forward}`TauCeti.irreducibleCharactersOver_eq_setOf_restrict_eq_of_isMulCommutative` and
+  {forward}`TauCeti.card_irreducibleCharacter_extensions_of_isMulCommutative`: for an abelian
+  quotient, the characters over $`\theta` are exactly the irreducible extensions of $`\theta`, and
+  there are $`|G : N|` of them.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Theorem 2 (c), p. 1470, citing Gallagher.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Corollary 6.17.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Corollary 6.17.
 -/
 
 public section
@@ -78,11 +88,11 @@ variable {V : Type*} [AddCommGroup V] [Module k V]
 
 variable [IsAlgClosed k] [CharZero k]
 
-/-- **A character restricting irreducibly to `N` has unnormalized self-pairing `|N|` on every
-coset of `N`**: over an algebraically closed field of characteristic zero, if the restriction to
-`N` of the character of `ρ` is an irreducible character of `N`, then
-`∑ n ∈ N, χ(g n) χ((g n)⁻¹) = |N|` for every `g ∈ G`. The space `V` need not be assumed
-finite-dimensional. -/
+/-- *A character restricting irreducibly to {lean}`N` has unnormalized self-pairing $`|N|` on every
+coset of {lean}`N`*: over an algebraically closed field of characteristic zero, if the restriction
+to {lean}`N` of the character of {lean}`ρ` is an irreducible character of {lean}`N`, then
+$`\sum_{n \in N} \chi(g n) \chi((g n)^{-1}) = |N|` for every $`g \in G`. The space {lean}`V` need
+not be assumed finite-dimensional. -/
 theorem _root_.Representation.sum_character_mul_mul_character_mul_inv_eq_card
     (ρ : Representation k G V) (N : Subgroup G) [Fintype N]
     (hθ : (fun n : N => ρ.character n) ∈ irreducibleCharacters k N) (g : G) :
@@ -121,10 +131,11 @@ theorem _root_.Representation.sum_character_mul_mul_character_mul_inv_eq_card
         rw [← htr]
         simpa only [one_mul] using hnorm
 
-/-- **Multiplication by a character restricting irreducibly to a normal subgroup `N` is an
-isometry on functions inflated from `G ⧸ N`**: if `χ` is the character of `ρ` and its restriction
-to `N` is irreducible, then for all `β β' : G ⧸ N → k`,
-`∑ g, χ g β g · χ g⁻¹ β' g⁻¹ = |N| ∑ q, β q β' q⁻¹`. -/
+/-- *Multiplication by a character restricting irreducibly to a normal subgroup {lean}`N` is an
+isometry on functions inflated from $`G / N`*: if $`\chi` is the character of {lean}`ρ` and its
+restriction to {lean}`N` is irreducible, then for all $`\beta \beta' : G / N \to k`,
+$`\sum_{g} \chi(g) \beta(g) \cdot \chi(g^{-1}) \beta'(g^{-1}) = |N| \sum_{q} \beta(q) \beta'(q^{-1})`.
+-/
 theorem _root_.Representation.sum_mul_comp_mk_mul_mul_comp_mk_inv [Fintype G]
     (ρ : Representation k G V) (N : Subgroup G) [N.Normal] [Fintype (G ⧸ N)]
     (hθ : (fun n : N => ρ.character n) ∈ irreducibleCharacters k N) (β β' : G ⧸ N → k) :
@@ -162,8 +173,9 @@ variable [Finite G] [IsAlgClosed k] [CharZero k]
 
 variable {N : Subgroup G} [N.Normal] {χ : G → k}
 
-/-- **The product of `χ` with an inflated irreducible character is irreducible**, when `χ` is an
-irreducible character of `G` restricting irreducibly to the normal subgroup `N`. -/
+/-- *The product of {lean}`χ` with an inflated irreducible character is irreducible*, when {lean}`χ`
+is an irreducible character of {lean}`G` restricting irreducibly to the normal subgroup {lean}`N`.
+-/
 theorem mul_comp_mk_mem_irreducibleCharacters (hχ : χ ∈ irreducibleCharacters k G)
     (hθ : (fun n : N => χ n) ∈ irreducibleCharacters k N) {β : G ⧸ N → k}
     (hβ : β ∈ irreducibleCharacters k (G ⧸ N)) :
@@ -190,8 +202,9 @@ theorem mul_comp_mk_mem_irreducibleCharacters (hχ : χ ∈ irreducibleCharacter
     field_simp
   · simp
 
-/-- **Every irreducible character of `G` over `θ` is a product `χ · (β ∘ π)`**, for `χ` an
-irreducible character of `G` extending the irreducible character `θ` of the normal subgroup `N`. -/
+/-- *Every irreducible character of {lean}`G` over {lean}`θ` is a product
+$`\chi \cdot (\beta \circ \pi)`*, for {lean}`χ` an irreducible character of {lean}`G` extending the
+irreducible character {lean}`θ` of the normal subgroup {lean}`N`. -/
 theorem exists_mem_irreducibleCharacters_eq_mul_comp_mk {θ : N → k}
     (hχ : χ ∈ irreducibleCharacters k G) (hres : ∀ n : N, χ n = θ n)
     (hθ : θ ∈ irreducibleCharacters k N) {ψ : G → k} (hψ : ψ ∈ irreducibleCharactersOver k N θ) :
@@ -238,10 +251,11 @@ theorem exists_mem_irreducibleCharacters_eq_mul_comp_mk {θ : N → k}
     _ = (Nat.card (G ⧸ N) : k) * 0 := by
         rw [Finset.sum_eq_zero fun i _ => by rw [hzero i, mul_zero], mul_zero]
 
-/-- **Gallagher's correspondence.** Let `N` be a normal subgroup of the finite group `G`, `θ` an
-irreducible character of `N` and `χ` an irreducible character of `G` extending `θ`. Then
-`β ↦ χ · (β ∘ π)` is a bijection from the irreducible characters of `G ⧸ N` onto the irreducible
-characters of `G` lying over `θ`, over an algebraically closed field of characteristic zero. -/
+/-- *Gallagher's correspondence.* Let {lean}`N` be a normal subgroup of the finite group {lean}`G`,
+{lean}`θ` an irreducible character of {lean}`N` and {lean}`χ` an irreducible character of {lean}`G`
+extending {lean}`θ`. Then $`\beta \mapsto \chi \cdot (\beta \circ \pi)` is a bijection from the
+irreducible characters of $`G / N` onto the irreducible characters of {lean}`G` lying over
+{lean}`θ`, over an algebraically closed field of characteristic zero. -/
 theorem gallagher_bijOn {θ : N → k} (hχ : χ ∈ irreducibleCharacters k G)
     (hθ : θ ∈ irreducibleCharacters k N) (hres : ∀ n : N, χ n = θ n) :
     Set.BijOn (fun (β : G ⧸ N → k) (g : G) => χ g * β g)
@@ -282,9 +296,10 @@ theorem gallagher_bijOn {θ : N → k} (hχ : χ ∈ irreducibleCharacters k G)
     rw [h12, h2, mul_zero] at h1
     exact mul_ne_zero hN0 hQ0 h1
 
-/-- **Gallagher's correspondence for `N = 1`.** For a linear character `χ`, every irreducible
-character lies over the trivial character of `⊥`, so multiplication by `χ`, read through `G ⧸ ⊥`,
-maps the irreducible characters of `G ⧸ ⊥` bijectively onto those of `G`. -/
+/-- *Gallagher's correspondence for $`N = 1`.* For a linear character {lean}`χ`, every irreducible
+character lies over the trivial character of {lean}`(⊥ : Subgroup G)`, so multiplication by
+{lean}`χ`, read through $`G / \bot`, maps the irreducible characters of $`G / \bot` bijectively onto
+those of {lean}`G`. -/
 theorem gallagher_bijOn_bot (hχ : χ ∈ irreducibleCharacters k G) (h1 : χ 1 = 1) :
     Set.BijOn (fun (β : G ⧸ (⊥ : Subgroup G) → k) (g : G) => χ g * β g)
       (irreducibleCharacters k (G ⧸ (⊥ : Subgroup G))) (irreducibleCharacters k G) := by
@@ -294,10 +309,11 @@ theorem gallagher_bijOn_bot (hχ : χ ∈ irreducibleCharacters k G) (h1 : χ 1 
     rw [Subgroup.mem_bot.mp n.property, h1]
   rwa [irreducibleCharactersOver_bot one_ne_zero] at h
 
-/-- **Gallagher's correspondence along a surjection.** Let `f : G →* Q` be a surjection from the
-finite group `G`, `θ` an irreducible character of its kernel and `χ` an irreducible character of
-`G` extending `θ`. Then `β ↦ χ · (β ∘ f)` is a bijection from the irreducible characters of `Q`
-onto the irreducible characters of `G` lying over `θ`. -/
+/-- *Gallagher's correspondence along a surjection.* Let {lean}`f : G →* Q` be a surjection from the
+finite group {lean}`G`, {lean}`θ` an irreducible character of its kernel and {lean}`χ` an
+irreducible character of {lean}`G` extending {lean}`θ`. Then
+$`\beta \mapsto \chi \cdot (\beta \circ f)` is a bijection from the irreducible characters of
+{lean}`Q` onto the irreducible characters of {lean}`G` lying over {lean}`θ`. -/
 theorem gallagher_bijOn_of_surjective {Q : Type*} [Group Q] (f : G →* Q)
     (hf : Function.Surjective f) {θ : f.ker → k} (hχ : χ ∈ irreducibleCharacters k G)
     (hθ : θ ∈ irreducibleCharacters k f.ker) (hres : ∀ n : f.ker, χ n = θ n) :
@@ -311,10 +327,12 @@ theorem gallagher_bijOn_of_surjective {Q : Type*} [Group Q] (f : G →* Q)
   simp only [Function.comp_apply, hq]
 
 open SemidirectProduct in
-/-- **Gallagher's correspondence over a semidirect product.** If an irreducible character `ψ` of
-`Γ ⋊[φ] S` restricts to an irreducible character `χ` of `Γ`, then `β ↦ (g ↦ ψ g · β g.right)` is
-a bijection from the irreducible characters of `S` onto the irreducible characters of `Γ ⋊[φ] S`
-lying over `χ`, read on the kernel of `rightHom` through `mulEquivKerRightHom`. -/
+/-- *Gallagher's correspondence over a semidirect product.* If an irreducible character {lean}`ψ` of
+$`\Gamma \rtimes[\varphi] S` restricts to an irreducible character {lean}`χ` of {lean}`Γ`, then
+$`\beta \mapsto (g \mapsto \psi(g) \cdot \beta(r(g)))`, with $`r` the component
+{name}`SemidirectProduct.right`, is a bijection from the irreducible characters of {lean}`S` onto
+the irreducible characters of $`\Gamma \rtimes[\varphi] S` lying over {lean}`χ`, read on the kernel
+of {name}`rightHom` through {name}`mulEquivKerRightHom`. -/
 theorem gallagher_bijOn_semidirectProduct {Γ S : Type*} [Group Γ] [Group S] [Finite Γ] [Finite S]
     {φ : S →* MulAut Γ} {χ : Γ → k} {ψ : Γ ⋊[φ] S → k}
     (hψ : ψ ∈ irreducibleCharacters k (Γ ⋊[φ] S)) (hχ : χ ∈ irreducibleCharacters k Γ)

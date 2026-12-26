@@ -13,70 +13,82 @@ import TauCeti.GroupTheory.DoubleCoset.Finite
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.GroupTheory.Subgroup.Centralizer
 import TauCeti.GroupTheory.Subgroup.ConjugatesOfSet
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dade data and the Dade support
 
-Let `L` be a subgroup of a group `G` and `A ⊆ L` a subset avoiding `1`. **Dade data** for `L`,
-`A` and a family of subgroups `H : G → Subgroup G` (`TauCeti.DadeDatum L A H`) ask that `A` be
-stable under conjugation by `L`, that two elements of `A` conjugate in `G` be conjugate in `L`,
-and that for each `a ∈ A` the centralizer `C_G(a)` split as `H a ⋊ C_L(a)`, with `H a` normal in
-`C_G(a)`, of order prime to `|C_L(b)|` for every `b ∈ A`. This is Peterfalvi's Definition (2.2),
-Feit and Thompson's "tamely imbedded subset" (Definition 9.1, with the `H a` as the complements).
-It is the input of the Dade isometry, which extends class functions of `L` vanishing off `A` to
-class functions of `G`: the value of the extension at a conjugate of `a * u`, `u ∈ H a`, is the
-value at `a`. This file proves the group theory that makes that extension well defined, namely
+Let $`L` be a subgroup of a group $`G` and $`A \subseteq L` a subset avoiding $`1`. *Dade data* for
+$`L`, $`A` and a family of subgroups $`H \colon G \to \operatorname{Subgroup}(G)`
+({forward}`TauCeti.DadeDatum` $`L`, $`A`, $`H`) ask that $`A` be stable under conjugation by $`L`,
+that two elements of $`A` conjugate in $`G` be conjugate in $`L`, and that for each $`a \in A` the
+centralizer $`C_G(a)` split as $`H a \rtimes C_L(a)`, with $`H(a)` normal in $`C_G(a)`, of order
+prime to $`|C_L(b)|` for every $`b \in A`. This is Peterfalvi's Definition (2.2), Feit and
+Thompson's "tamely imbedded subset" (Definition 9.1, with the $`H(a)` as the complements). It is the
+input of the Dade isometry, which extends class functions of $`L` vanishing off $`A` to class
+functions of $`G`: the value of the extension at a conjugate of $`a \cdot u`, $`u \in H a`, is the
+value at $`a`. This file proves the group theory that makes that extension well defined, namely
 Peterfalvi's (2.4), and sets up the space of class functions it is defined on.
 
-The coprimality makes `a` the part of `a * u` of order dividing `|C_L(a)|`, recoverable from the
-product (`Commute.eq_of_mul_eq_mul_of_coprime`). Hence the cosets `a • H a` are disjoint up to
-conjugacy unless their base points are `L`-conjugate (`TauCeti.DadeDatum.conj_mul_eq_mul_iff`),
-and the complement `H a` is determined by the rest of the data.
+The coprimality makes $`a` the part of $`a \cdot u` of order dividing $`|C_L(a)|`, recoverable from
+the product ({name}`Commute.eq_of_mul_eq_mul_of_coprime`). Hence the cosets $`a \cdot H a` are
+disjoint up to conjugacy unless their base points are $`L`-conjugate
+({forward}`TauCeti.DadeDatum.conj_mul_eq_mul_iff`), and the complement $`H(a)` is determined by the
+rest of the data.
 
 ## Main definitions
 
-* `TauCeti.DadeDatum L A H`: Dade data for `L`, `A` and the complements `H`.
-* `TauCeti.dadeSupport A H`: the **Dade support**, the set of `G`-conjugates of the elements
-  `a * u` with `a ∈ A` and `u ∈ H a`.
-* `TauCeti.supportedClassFunctions k L A`: the class functions of `L` vanishing outside `A`,
-  written `CF(L, A)` by Peterfalvi.
+* {forward}`TauCeti.DadeDatum` $`L`, $`A`, $`H`: Dade data for $`L`, $`A` and the complements $`H`.
+* {forward}`TauCeti.dadeSupport` $`A` $`H`: the *Dade support*, the set of $`G`-conjugates of the
+  elements $`a \cdot u` with $`a \in A` and $`u \in H a`.
+* {forward}`TauCeti.supportedClassFunctions` $`k` $`L` $`A`: the class functions of $`L` vanishing
+  outside $`A`, written $`\operatorname{CF}(L, A)` by Peterfalvi.
 
 ## Main results
 
-* `TauCeti.DadeDatum.conj_mul_eq_mul_iff`: a conjugate of `a * u` equals `b * v` exactly when the
-  same conjugation takes `a` to `b` and `u` to `v`.
-* `TauCeti.DadeDatum.le_of_coprime`, `TauCeti.DadeDatum.eq_of_mul_eq_centralizer`: `H a` contains
-  every subgroup of `C_G(a)` of order prime to `|C_L(a)|`, and is the only complement to `C_L(a)`
-  in `C_G(a)` of such order.
-* `TauCeti.DadeDatum.conj_eq`: `H (l * a * l⁻¹) = l (H a) l⁻¹` for `l ∈ L` (Peterfalvi (2.4)(a)).
-* `TauCeti.DadeDatum.conj_eq_of_conj_mem`: `H (g * b * g⁻¹) = g (H b) g⁻¹` for every `g ∈ G`
-  with `g * b * g⁻¹ ∈ A`, not only for `g ∈ L` (a strengthening of Peterfalvi (2.4)(a)).
-* `TauCeti.DadeDatum.natCard_centralizer`: `|C_G(a)| = |H a| * |C_L(a)|`.
-* `TauCeti.DadeDatum.natCard_conj_mem`: exactly `|L| * |H b|` elements conjugate `b` into `A`.
-* `TauCeti.DadeDatum.disjoint_conjugatesOfSet_iff`,
-  `TauCeti.DadeDatum.conjugatesOfSet_conj_smul`: the Dade supports at `a` and `b` are disjoint
-  unless `a` and `b` are `L`-conjugate, in which case they coincide (Peterfalvi (2.4)(b)).
-* `TauCeti.DadeDatum.normalizer_smul_eq`, `TauCeti.DadeDatum.isTISet_smul`: the coset `a • H a`
-  has normalizer `C_G(a)` and is a trivial-intersection set for it (Peterfalvi (2.4)(c)).
-* `TauCeti.DadeDatum.one_notMem_dadeSupport`: the Dade support avoids `1`.
-* `TauCeti.DadeDatum.isTISet`, `TauCeti.DadeDatum.normalizer_eq`, `TauCeti.IsTISet.dadeDatum`:
-  Dade data with trivial complements are the same as trivial-intersection sets for `L` avoiding
-  `1`, and such a nonempty set has normalizer `L` (Peterfalvi (2.3)).
-* `TauCeti.finrank_supportedClassFunctions`: `CF(L, A)` has dimension the number of conjugacy
-  classes of `L` contained in `A`.
+* {forward}`TauCeti.DadeDatum.conj_mul_eq_mul_iff`: a conjugate of $`a \cdot u` equals $`b \cdot v`
+  exactly when the same conjugation takes $`a` to $`b` and $`u` to $`v`.
+* {forward}`TauCeti.DadeDatum.le_of_coprime`, {forward}`TauCeti.DadeDatum.eq_of_mul_eq_centralizer`:
+  $`H(a)` contains every subgroup of $`C_G(a)` of order prime to $`|C_L(a)|`, and is the only
+  complement to $`C_L(a)` in $`C_G(a)` of such order.
+* {forward}`TauCeti.DadeDatum.conj_eq`: $`H(l \cdot a \cdot l^{-1}) = l(H(a), l^{-1})` for
+  $`l \in L` (Peterfalvi (2.4)(a)).
+* {forward}`TauCeti.DadeDatum.conj_eq_of_conj_mem`: $`H(g \cdot b \cdot g^{-1}) = g(H(b), g^{-1})`
+  for every $`g \in G` with $`g \cdot b \cdot g^{-1} \in A`, not only for $`g \in L` (a
+  strengthening of Peterfalvi (2.4)(a)).
+* {forward}`TauCeti.DadeDatum.natCard_centralizer`: $`|C_G(a)| = |H(a)| \cdot |C_L(a)|`.
+* {forward}`TauCeti.DadeDatum.natCard_conj_mem`: exactly $`|L| \cdot |H(b)|` elements conjugate $`b`
+  into $`A`.
+* {forward}`TauCeti.DadeDatum.disjoint_conjugatesOfSet_iff`,
+  {forward}`TauCeti.DadeDatum.conjugatesOfSet_conj_smul`: the Dade supports at $`a` and $`b` are
+  disjoint unless $`a` and $`b` are $`L`-conjugate, in which case they coincide (Peterfalvi
+  (2.4)(b)).
+* {forward}`TauCeti.DadeDatum.normalizer_smul_eq`, {forward}`TauCeti.DadeDatum.isTISet_smul`: the
+  coset $`a \cdot H a` has normalizer $`C_G(a)` and is a trivial-intersection set for it (Peterfalvi
+  (2.4)(c)).
+* {forward}`TauCeti.DadeDatum.one_notMem_dadeSupport`: the Dade support avoids $`1`.
+* {forward}`TauCeti.DadeDatum.isTISet`, {forward}`TauCeti.DadeDatum.normalizer_eq`,
+  {forward}`TauCeti.IsTISet.dadeDatum`: Dade data with trivial complements are the same as
+  trivial-intersection sets for $`L` avoiding $`1`, and such a nonempty set has normalizer $`L`
+  (Peterfalvi (2.3)).
+* {forward}`TauCeti.finrank_supportedClassFunctions`: $`\operatorname{CF}(L, A)` has dimension the
+  number of conjugacy classes of $`L` contained in $`A`.
 
 ## Implementation notes
 
-The complement at `a` is a subgroup of `G`; its normality in `C_G(a)` is phrased through
-`Subgroup.subgroupOf`, and `C_L(a)` is `L ⊓ Subgroup.centralizer {a}`. No statement assumes `G`
-finite: for infinite centralizers the cardinalities are `0`, and the coprimality clause then forces
-the complements to be trivial, which the arguments handle uniformly.
+The complement at $`a` is a subgroup of $`G`; its normality in $`C_G(a)` is phrased through
+{name}`Subgroup.subgroupOf`, and $`C_L(a)` is the infimum $`L \sqcap C_G(\{a\})` of $`L` and
+{name}`Subgroup.centralizer` of $`\{a\}`. No statement assumes $`G` finite: for infinite
+centralizers the cardinalities are $`0`, and the coprimality clause then forces the complements
+to be trivial, which the arguments handle uniformly.
 
 ## References
 
-* T. Peterfalvi, *Character Theory for the Odd Order Theorem*, LMS Lecture Note Series 272,
+* T. Peterfalvi, _Character Theory for the Odd Order Theorem_, LMS Lecture Note Series 272,
   Cambridge University Press (2000), Part I, §2.
-* W. Feit and J. G. Thompson, *Solvability of groups of odd order*, Pacific J. Math. 13 (1963),
+* W. Feit and J. G. Thompson, _Solvability of groups of odd order_, Pacific J. Math. 13 (1963),
   Chapter III, §9.
 -/
 
@@ -89,33 +101,35 @@ open Subgroup
 
 variable {G : Type*} [Group G]
 
-/-- **Dade data** for a subgroup `L` and a subset `A ⊆ L \ {1}` (Peterfalvi, Definition (2.2);
-Feit–Thompson, Definition 9.1, "tamely imbedded"): `A` is stable under conjugation by `L`, `L`
-controls `G`-fusion in `A`, and for each `a ∈ A` the subgroup `H a` is a normal subgroup of
-`C_G(a)` with `C_G(a) = H a ⋊ C_L(a)` and `|H a|` prime to `|C_L(b)|` for every `b ∈ A`.
-Only the values of `H` on `A` are constrained. -/
+/-- *Dade data* for a subgroup {lean}`L` and a subset {lean}`A ⊆ L \ {1}` (Peterfalvi, Definition
+(2.2); Feit–Thompson, Definition 9.1, "tamely imbedded"): {lean}`A` is stable under conjugation by
+{lean}`L`, {lean}`L` controls {lean}`G`-fusion in {lean}`A`, and for each $`a \in A` the subgroup
+$`H(a)` is a normal subgroup of $`C_G(a)` with $`C_G(a) = H a \rtimes C_L(a)` and $`|H(a)|` prime to
+$`|C_L(b)|` for every $`b \in A`. Only the values of {lean}`H` on {lean}`A` are constrained. -/
 structure DadeDatum (L : Subgroup G) (A : Set G) (H : G → Subgroup G) : Prop where
-  /-- The set lies in `L` and avoids `1`. -/
+  /-- The set lies in {lean}`L` and avoids $`1`. -/
   subset : A ⊆ (L : Set G) \ {1}
-  /-- The set is stable under conjugation by `L`. -/
+  /-- The set is stable under conjugation by {lean}`L`. -/
   conj_mem : ∀ a ∈ A, ∀ l ∈ L, l * a * l⁻¹ ∈ A
-  /-- `L` controls `G`-fusion in the set: elements conjugate in `G` are conjugate in `L`. -/
+  /-- {lean}`L` controls {lean}`G`-fusion in the set: elements conjugate in {lean}`G` are conjugate
+  in {lean}`L`. -/
   fusion : ∀ a ∈ A, ∀ b ∈ A, IsConj a b → ∃ l ∈ L, l * a * l⁻¹ = b
   /-- Each complement centralizes its base point. -/
   le_centralizer : ∀ a ∈ A, H a ≤ centralizer {a}
   /-- Each complement is normal in the centralizer of its base point. -/
   normal : ∀ a ∈ A, ((H a).subgroupOf (centralizer {a})).Normal
-  /-- Each complement meets `C_L(a)` trivially. -/
+  /-- Each complement meets $`C_L(a)` trivially. -/
   inf_eq_bot : ∀ a ∈ A, H a ⊓ (L ⊓ centralizer {a}) = ⊥
-  /-- Each complement and `C_L(a)` together make up `C_G(a)`. -/
+  /-- Each complement and $`C_L(a)` together make up $`C_G(a)`. -/
   mul_eq_centralizer : ∀ a ∈ A,
     (H a : Set G) * ((L ⊓ centralizer {a} : Subgroup G) : Set G) = centralizer {a}
-  /-- The orders of the complements are prime to the orders of the centralizers in `L`. -/
+  /-- The orders of the complements are prime to the orders of the centralizers in {lean}`L`. -/
   coprime : ∀ a ∈ A, ∀ b ∈ A,
     (Nat.card (H a)).Coprime (Nat.card (L ⊓ centralizer {b} : Subgroup G))
 
-/-- The **Dade support** of `A` and `H`: the `G`-conjugates of the elements `a * u` with `a ∈ A`
-and `u ∈ H a`, the union over `a ∈ A` of the Dade supports `(a H_a)^G` at single points. -/
+/-- The *Dade support* of {lean}`A` and {lean}`H`: the {lean}`G`-conjugates of the elements
+$`a \cdot u` with $`a \in A` and $`u \in H a`, the union over $`a \in A` of the Dade supports
+$`(a H_a)^G` at single points. -/
 def dadeSupport (A : Set G) (H : G → Subgroup G) : Set G :=
   Group.conjugatesOfSet (⋃ a ∈ A, a • (H a : Set G))
 
@@ -130,20 +144,21 @@ namespace DadeDatum
 
 variable {L : Subgroup G} {A : Set G} {H : G → Subgroup G} {a b : G}
 
-/-- A base point lies in its own centralizer in `L`. -/
+/-- A base point lies in its own centralizer in {lean}`L`. -/
 theorem mem_inf_centralizer (hD : DadeDatum L A H) (ha : a ∈ A) :
     a ∈ L ⊓ centralizer {a} :=
   mem_inf.2 ⟨(hD.subset ha).1, mem_centralizer_singleton_iff.2 (Commute.refl a)⟩
 
-/-- An element of both `H a` and `C_L(a)` is `1`. -/
+/-- An element of both {lean}`H a` and $`C_L(a)` is $`1`. -/
 theorem eq_one_of_mem_of_mem_inf (hD : DadeDatum L A H) (ha : a ∈ A) {x : G} (hxH : x ∈ H a)
     (hxC : x ∈ L ⊓ centralizer {a}) : x = 1 := by
   have hx := mem_inf.2 ⟨hxH, hxC⟩
   rwa [hD.inf_eq_bot a ha, mem_bot] at hx
 
-/-- **A conjugate of `a * u` determines the conjugate of `a`.** For `a, b ∈ A`, `u ∈ H a` and
-`v ∈ H b`, conjugation by `g` takes `a * u` to `b * v` exactly when it takes `a` to `b` and `u` to
-`v`: the coprimality clause makes `a` the part of `a * u` of order dividing `|C_L(a)|`. -/
+/-- *A conjugate of $`a \cdot u` determines the conjugate of {lean}`a`.* For $`a, b \in A`,
+{lean}`u ∈ H a` and {lean}`v ∈ H b`, conjugation by {lean}`g` takes $`a \cdot u` to $`b \cdot v`
+exactly when it takes {lean}`a` to {lean}`b` and {lean}`u` to {lean}`v`: the coprimality clause
+makes {lean}`a` the part of $`a \cdot u` of order dividing $`|C_L(a)|`. -/
 theorem conj_mul_eq_mul_iff (hD : DadeDatum L A H) (ha : a ∈ A) (hb : b ∈ A) {u v : G}
     (hu : u ∈ H a) (hv : v ∈ H b) (g : G) :
     g * (a * u) * g⁻¹ = b * v ↔ g * a * g⁻¹ = b ∧ g * u * g⁻¹ = v := by
@@ -167,9 +182,9 @@ theorem conj_mul_eq_mul_iff (hD : DadeDatum L A H) (ha : a ∈ A) (hb : b ∈ A)
   rw [hab] at hconj
   exact ⟨hab, mul_left_cancel hconj⟩
 
-/-- **`H b` contains every subgroup of `C_G(b)` of order prime to `|C_L(b)|`.** Modulo `H b`,
-each element of such a subgroup is congruent to an element of `C_L(b)`, so its image in
-`C_G(b) ⧸ H b` has order dividing both cardinalities. -/
+/-- *{lean}`H b` contains every subgroup of $`C_G(b)` of order prime to $`|C_L(b)|`.* Modulo
+{lean}`H b`, each element of such a subgroup is congruent to an element of $`C_L(b)`, so its image
+in $`C_G(b) / H b` has order dividing both cardinalities. -/
 theorem le_of_coprime (hD : DadeDatum L A H) (hb : b ∈ A) {K : Subgroup G}
     (hK : K ≤ centralizer {b})
     (hcop : (Nat.card K).Coprime (Nat.card (L ⊓ centralizer {b} : Subgroup G))) : K ≤ H b := by
@@ -198,8 +213,8 @@ theorem le_of_coprime (hD : DadeDatum L A H) (hb : b ∈ A) {K : Subgroup G}
   have hc'N : c' ∈ N := (QuotientGroup.eq_one_iff c').1 (orderOf_eq_one_iff.1 hord)
   exact mem_subgroupOf.1 hc'N
 
-/-- **The complement is determined by the data.** A subgroup `K` with `K * C_L(a) = C_G(a)` and
-`|K|` prime to `|C_L(a)|` is `H a`. -/
+/-- *The complement is determined by the data.* A subgroup {lean}`K` with $`K \cdot C_L(a) = C_G(a)`
+and $`|K|` prime to $`|C_L(a)|` is {lean}`H a`. -/
 theorem eq_of_mul_eq_centralizer (hD : DadeDatum L A H) (ha : a ∈ A) {K : Subgroup G}
     (hmul : (K : Set G) * ((L ⊓ centralizer {a} : Subgroup G) : Set G) = centralizer {a})
     (hcop : (Nat.card K).Coprime (Nat.card (L ⊓ centralizer {a} : Subgroup G))) : K = H a := by
@@ -214,7 +229,8 @@ theorem eq_of_mul_eq_centralizer (hD : DadeDatum L A H) (ha : a ∈ A) {K : Subg
   have hcH : c ∈ H a := by simpa using (H a).mul_mem ((H a).inv_mem (hKH hk)) hh
   simpa [hD.eq_one_of_mem_of_mem_inf ha hcH hc] using hk
 
-/-- The conjugate of `H a` by `l ∈ L` lies in the complement at `l * a * l⁻¹`. -/
+/-- The conjugate of {lean}`H a` by $`l \in L` lies in the complement at $`l \cdot a \cdot l^{-1}`.
+-/
 theorem conj_smul_le (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} (hl : l ∈ L) :
     MulAut.conj l • H a ≤ H (l * a * l⁻¹) := by
   have hb := hD.conj_mem a ha l hl
@@ -225,8 +241,8 @@ theorem conj_smul_le (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} (hl : l ∈ L
   · rw [← Nat.card_congr (equivSMul (MulAut.conj l) (H a)).toEquiv]
     exact hD.coprime a ha _ hb
 
-/-- **Conjugation by `L` transports the complements** (Peterfalvi (2.4)(a)):
-`H (l * a * l⁻¹) = l (H a) l⁻¹` for `l ∈ L`. -/
+/-- *Conjugation by {lean}`L` transports the complements* (Peterfalvi (2.4)(a)):
+$`H(l \cdot a \cdot l^{-1}) = l(H(a), l^{-1})` for $`l \in L`. -/
 theorem conj_eq (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} (hl : l ∈ L) :
     H (l * a * l⁻¹) = MulAut.conj l • H a := by
   refine le_antisymm ?_ (hD.conj_smul_le ha hl)
@@ -234,19 +250,19 @@ theorem conj_eq (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} (hl : l ∈ L) :
   rw [show l⁻¹ * (l * a * l⁻¹) * l⁻¹⁻¹ = a by group, map_inv] at h
   exact subset_pointwise_smul_iff.2 h
 
-/-- An element of `C_G(b)` conjugates `H b` into itself. -/
+/-- An element of $`C_G(b)` conjugates {lean}`H b` into itself. -/
 theorem conj_mem_of_mem_centralizer (hD : DadeDatum L A H) (hb : b ∈ A) {c u : G}
     (hc : c ∈ centralizer {b}) (hu : u ∈ H b) : c * u * c⁻¹ ∈ H b :=
   (normal_subgroupOf_iff (hD.le_centralizer b hb)).1 (hD.normal b hb) u c hu hc
 
-/-- Conjugating `b` by `l * c` with `c ∈ C_G(b)` is conjugating it by `l`. -/
+/-- Conjugating {lean}`b` by $`l \cdot c` with $`c \in C_G(b)` is conjugating it by {lean}`l`. -/
 private theorem conj_mul_of_mem_centralizer {c : G} (l : G) (hc : c ∈ centralizer {b}) :
     l * c * b * (l * c)⁻¹ = l * b * l⁻¹ := by
   rw [mul_assoc l c b, (mem_centralizer_singleton_iff.1 hc).eq]
   group
 
-/-- **The elements conjugating `b` into `A`** are those of `L * C_G(b)`: by the fusion clause, a
-conjugate of `b` lying in `A` is already an `L`-conjugate. -/
+/-- *The elements conjugating {lean}`b` into {lean}`A`* are those of $`L \cdot C_G(b)`: by the
+fusion clause, a conjugate of {lean}`b` lying in {lean}`A` is already an {lean}`L`-conjugate. -/
 theorem conj_mem_iff (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} :
     g * b * g⁻¹ ∈ A ↔ g ∈ (L : Set G) * centralizer {b} := by
   constructor
@@ -260,7 +276,8 @@ theorem conj_mem_iff (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} :
     rw [conj_mul_of_mem_centralizer l hc]
     exact hD.conj_mem b hb l hl
 
-/-- Conjugation by `g` takes `H b` into `H (g * b * g⁻¹)` whenever `g * b * g⁻¹` lies in `A`. -/
+/-- Conjugation by {lean}`g` takes {lean}`H b` into {lean}`H (g * b * g⁻¹)` whenever
+$`g \cdot b \cdot g^{-1}` lies in {lean}`A`. -/
 theorem conj_mem_of_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} (hg : g * b * g⁻¹ ∈ A)
     {u : G} (hu : u ∈ H b) : g * u * g⁻¹ ∈ H (g * b * g⁻¹) := by
   obtain ⟨l, hl, c, hc, rfl⟩ := (hD.conj_mem_iff hb).1 hg
@@ -270,8 +287,9 @@ theorem conj_mem_of_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} (hg :
   simp only [MulAut.smul_def, MulAut.conj_apply]
   group
 
-/-- **Conjugation transports the complements** (a strengthening of Peterfalvi (2.4)(a)): for
-`b ∈ A` and any `g ∈ G` with `g * b * g⁻¹ ∈ A`, `H (g * b * g⁻¹) = g (H b) g⁻¹`. -/
+/-- *Conjugation transports the complements* (a strengthening of Peterfalvi (2.4)(a)): for
+$`b \in A` and any $`g \in G` with $`g \cdot b \cdot g^{-1} \in A`,
+$`H(g \cdot b \cdot g^{-1}) = g(H(b), g^{-1})`. -/
 theorem conj_eq_of_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} (hg : g * b * g⁻¹ ∈ A) :
     H (g * b * g⁻¹) = MulAut.conj g • H b := by
   refine le_antisymm (fun w hw => ?_) fun w hw => ?_
@@ -282,14 +300,16 @@ theorem conj_eq_of_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) {g : G} (hg : 
   · obtain ⟨u, hu, rfl⟩ := (mem_smul_pointwise_iff_exists _ _ _).1 hw
     exact hD.conj_mem_of_conj_mem hb hg hu
 
-/-- **The order of `C_G(a)`**: `|C_G(a)| = |H a| * |C_L(a)|`, since `C_G(a) = H a ⋊ C_L(a)`. -/
+/-- *The order of $`C_G(a)`*: $`|C_G(a)| = |H(a)| \cdot |C_L(a)|`, since
+$`C_G(a) = H a \rtimes C_L(a)`.
+-/
 theorem natCard_centralizer (hD : DadeDatum L A H) (ha : a ∈ A) :
     Nat.card (centralizer {a}) = Nat.card (H a) * Nat.card (L ⊓ centralizer {a} : Subgroup G) := by
   have h := card_mul_mul_card_inf (H a) (L ⊓ centralizer {a})
   rw [hD.inf_eq_bot a ha, card_bot, mul_one, hD.mul_eq_centralizer a ha] at h
   exact h
 
-/-- **The number of elements conjugating `b` into `A`** is `|L| * |H b|`. -/
+/-- *The number of elements conjugating {lean}`b` into {lean}`A`* is $`|L| \cdot |H(b)|`. -/
 theorem natCard_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) :
     Nat.card {g : G // g * b * g⁻¹ ∈ A} = Nat.card L * Nat.card (H b) := by
   rcases finite_or_infinite L with hL | hL
@@ -305,8 +325,8 @@ theorem natCard_conj_mem (hD : DadeDatum L A H) (hb : b ∈ A) :
         fun x y h => Subtype.ext (Subtype.mk.inj h)
     rw [Nat.card_eq_zero_of_infinite, Nat.card_eq_zero_of_infinite (α := L), zero_mul]
 
-/-- Conjugation by `L` moves the Dade support at `a` to the Dade support at `l * a * l⁻¹`
-without changing it: the second half of Peterfalvi (2.4)(b). -/
+/-- Conjugation by {lean}`L` moves the Dade support at {lean}`a` to the Dade support at
+$`l \cdot a \cdot l^{-1}` without changing it: the second half of Peterfalvi (2.4)(b). -/
 theorem conjugatesOfSet_conj_smul (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} (hl : l ∈ L) :
     Group.conjugatesOfSet ((l * a * l⁻¹) • (H (l * a * l⁻¹) : Set G)) =
       Group.conjugatesOfSet (a • (H a : Set G)) := by
@@ -319,9 +339,9 @@ theorem conjugatesOfSet_conj_smul (hD : DadeDatum L A H) (ha : a ∈ A) {l : G} 
   · rintro ⟨u, hu, hx⟩
     exact ⟨_, ⟨u, hu, rfl⟩, (isConj_iff.2 ⟨l⁻¹, by group⟩).trans hx⟩
 
-/-- **The Dade supports at two points are disjoint unless the points are `L`-conjugate**
+/-- *The Dade supports at two points are disjoint unless the points are {lean}`L`-conjugate*
 (Peterfalvi (2.4)(b)); in that case they coincide, by
-`TauCeti.DadeDatum.conjugatesOfSet_conj_smul`. -/
+{name}`TauCeti.DadeDatum.conjugatesOfSet_conj_smul`. -/
 theorem disjoint_conjugatesOfSet_iff (hD : DadeDatum L A H) (ha : a ∈ A) (hb : b ∈ A) :
     Disjoint (Group.conjugatesOfSet (a • (H a : Set G)))
         (Group.conjugatesOfSet (b • (H b : Set G))) ↔
@@ -337,7 +357,7 @@ theorem disjoint_conjugatesOfSet_iff (hD : DadeDatum L A H) (ha : a ∈ A) (hb :
     obtain ⟨g, hg⟩ := isConj_iff.1 (hux.trans hvx.symm)
     exact hD.fusion a ha b hb (isConj_iff.2 ⟨g, ((hD.conj_mul_eq_mul_iff ha hb hu hv g).1 hg).1⟩)
 
-/-- The centralizer of `a` normalizes the coset `a • H a`. -/
+/-- The centralizer of {lean}`a` normalizes the coset $`a \cdot H a`. -/
 theorem conj_mem_smul (hD : DadeDatum L A H) (ha : a ∈ A) {g x : G} (hg : g ∈ centralizer {a})
     (hx : x ∈ a • (H a : Set G)) : g * x * g⁻¹ ∈ a • (H a : Set G) := by
   obtain ⟨u, hu, rfl⟩ := Set.mem_smul_set.1 hx
@@ -348,7 +368,8 @@ theorem conj_mem_smul (hD : DadeDatum L A H) (ha : a ∈ A) {g x : G} (hg : g �
     nth_rw 1 [← hga]
     group
 
-/-- An element conjugating a point of the coset `a • H a` back into it centralizes `a`. -/
+/-- An element conjugating a point of the coset $`a \cdot H a` back into it centralizes {lean}`a`.
+-/
 theorem mem_centralizer_of_conj_mem_smul (hD : DadeDatum L A H) (ha : a ∈ A) {g x : G}
     (hx : x ∈ a • (H a : Set G)) (hgx : g * x * g⁻¹ ∈ a • (H a : Set G)) :
     g ∈ centralizer {a} := by
@@ -357,7 +378,7 @@ theorem mem_centralizer_of_conj_mem_smul (hD : DadeDatum L A H) (ha : a ∈ A) {
   have hga := ((hD.conj_mul_eq_mul_iff ha ha hu hv g).1 hvx.symm).1
   exact mem_centralizer_singleton_iff_mul_mul_inv_eq.2 hga
 
-/-- **The coset `a • H a` is a trivial-intersection set for `C_G(a)`** (Peterfalvi (2.4)(c)). -/
+/-- *The coset $`a \cdot H a` is a trivial-intersection set for $`C_G(a)`* (Peterfalvi (2.4)(c)). -/
 theorem isTISet_smul (hD : DadeDatum L A H) (ha : a ∈ A) :
     IsTISet (a • (H a : Set G)) (centralizer {a}) where
   subset x hx := by
@@ -366,13 +387,13 @@ theorem isTISet_smul (hD : DadeDatum L A H) (ha : a ∈ A) :
   conj_mem g hg x hx := hD.conj_mem_smul ha hg hx
   disjoint_conj g hg x hx hgx := hg (hD.mem_centralizer_of_conj_mem_smul ha hx hgx)
 
-/-- **The normalizer of the coset `a • H a` is `C_G(a)`** (Peterfalvi (2.4)(c)). -/
+/-- *The normalizer of the coset $`a \cdot H a` is $`C_G(a)`* (Peterfalvi (2.4)(c)). -/
 theorem normalizer_smul_eq (hD : DadeDatum L A H) (ha : a ∈ A) :
     normalizer (a • (H a : Set G)) = centralizer {a} :=
   (hD.isTISet_smul ha).normalizer_eq ⟨a, Set.mem_smul_set.2 ⟨1, one_mem _, mul_one a⟩⟩
 
-/-- **The Dade support avoids the identity**: `a * u = 1` with `u ∈ H a` would put `a` in
-`H a ⊓ C_L(a) = 1`. -/
+/-- *The Dade support avoids the identity*: $`a \cdot u = 1` with $`u \in H a` would put $`a` in
+$`H a \sqcap C_L(a) = 1`. -/
 theorem one_notMem_dadeSupport (hD : DadeDatum L A H) : (1 : G) ∉ dadeSupport A H := by
   rw [mem_dadeSupport_iff]
   rintro ⟨a, ha, u, hu, hau⟩
@@ -380,14 +401,14 @@ theorem one_notMem_dadeSupport (hD : DadeDatum L A H) : (1 : G) ∉ dadeSupport 
   exact (hD.subset ha).2
     (hD.eq_one_of_mem_of_mem_inf ha (hau1 ▸ (H a).inv_mem hu) (hD.mem_inf_centralizer ha))
 
-/-- When the complement at `a` is trivial, the centralizer of `a` lies in `L`. -/
+/-- When the complement at {lean}`a` is trivial, the centralizer of {lean}`a` lies in {lean}`L`. -/
 theorem centralizer_singleton_le (hD : DadeDatum L A H) (ha : a ∈ A) (hH : H a = ⊥) :
     centralizer {a} ≤ L := fun g hg => by
   rw [← SetLike.mem_coe, ← hD.mul_eq_centralizer a ha, hH, coe_bot, Set.singleton_one,
     one_mul] at hg
   exact (mem_inf.1 hg).1
 
-/-- **Dade data with trivial complements make a trivial-intersection set** (Peterfalvi (2.3)). -/
+/-- *Dade data with trivial complements make a trivial-intersection set* (Peterfalvi (2.3)). -/
 theorem isTISet (hD : DadeDatum L A H) (hH : ∀ a ∈ A, H a = ⊥) : IsTISet A L where
   subset _ hx := (hD.subset hx).1
   conj_mem l hl x hx := hD.conj_mem x hx l hl
@@ -399,16 +420,17 @@ theorem isTISet (hD : DadeDatum L A H) (hH : ∀ a ∈ A, H a = ⊥) : IsTISet A
       exact hlx
     simpa using L.mul_mem hl (hD.centralizer_singleton_le hx (hH x hx) hc)
 
-/-- **A nonempty set carrying Dade data with trivial complements has normalizer `L`**
-(Peterfalvi (2.3)). Nonemptiness is needed: every element normalizes `∅`. -/
+/-- *A nonempty set carrying Dade data with trivial complements has normalizer {lean}`L`*
+(Peterfalvi (2.3)). Nonemptiness is needed: every element normalizes {lean}`(∅ : Set G)`. -/
 theorem normalizer_eq (hD : DadeDatum L A H) (hH : ∀ a ∈ A, H a = ⊥) (hA : A.Nonempty) :
     normalizer A = L :=
   (hD.isTISet hH).normalizer_eq hA
 
 end DadeDatum
 
-/-- **A trivial-intersection set avoiding `1` carries Dade data with trivial complements**
-(Peterfalvi (2.3)): an element of `G` conjugating a point of the set back into it lies in `L`. -/
+/-- *A trivial-intersection set avoiding $`1` carries Dade data with trivial complements*
+(Peterfalvi (2.3)): an element of {lean}`G` conjugating a point of the set back into it lies in
+{lean}`L`. -/
 theorem IsTISet.dadeDatum {L : Subgroup G} {A : Set G} (hS : IsTISet A L) (h1 : (1 : G) ∉ A) :
     DadeDatum L A fun _ => ⊥ where
   subset x hx := ⟨hS.subset hx, fun hx1 => h1 (hx1 ▸ hx)⟩
@@ -433,7 +455,8 @@ section Supported
 
 variable (k : Type*) [Semiring k] (L : Subgroup G) (A : Set G)
 
-/-- `CF(L, A)`: the class functions of the subgroup `L` vanishing outside `A`. -/
+/-- $`\operatorname{CF}(L, A)`: the class functions of the subgroup {lean}`L` vanishing outside
+{lean}`A`. -/
 def supportedClassFunctions : Submodule k (ClassFunction k L) where
   carrier := {f | ∀ x : L, (x : G) ∉ A → f.val x = 0}
   zero_mem' _ _ := rfl
@@ -444,14 +467,15 @@ def supportedClassFunctions : Submodule k (ClassFunction k L) where
 
 variable {k L A}
 
-/-- Membership in `CF(L, A)`. -/
+/-- Membership in $`\operatorname{CF}(L, A)`. -/
 @[simp]
 theorem mem_supportedClassFunctions {f : ClassFunction k L} :
     f ∈ supportedClassFunctions k L A ↔ ∀ x : L, (x : G) ∉ A → f.val x = 0 :=
   Iff.rfl
 
-/-- `CF(L, A)` is linearly equivalent to the functions on the conjugacy classes of `L` contained in
-`A`: a class function vanishing outside `A` vanishes on every class not contained in `A`. -/
+/-- $`\operatorname{CF}(L, A)` is linearly equivalent to the functions on the conjugacy classes of
+{lean}`L` contained in {lean}`A`: a class function vanishing outside {lean}`A` vanishes on every
+class not contained in {lean}`A`. -/
 private noncomputable def supportedClassFunctionsEquiv :
     supportedClassFunctions k L A ≃ₗ[k]
       ({c : ConjClasses L // ∀ x ∈ c.carrier, (x : G) ∈ A} → k) := by
@@ -481,8 +505,8 @@ private noncomputable def supportedClassFunctionsEquiv :
       simp only [ClassFunction.equivConjClasses_apply, ClassFunction.toConjClasses_ofConjClasses]
       exact dite_eq_left hc }
 
-/-- **The dimension of `CF(L, A)`** is the number of conjugacy classes of `L` contained in `A`,
-when `L` has finitely many conjugacy classes. -/
+/-- *The dimension of $`\operatorname{CF}(L, A)`* is the number of conjugacy classes of {lean}`L`
+contained in {lean}`A`, when {lean}`L` has finitely many conjugacy classes. -/
 theorem finrank_supportedClassFunctions [StrongRankCondition k] [Finite (ConjClasses L)] :
     Module.finrank k (supportedClassFunctions k L A) =
       Nat.card {c : ConjClasses L // ∀ x ∈ c.carrier, (x : G) ∈ A} := by

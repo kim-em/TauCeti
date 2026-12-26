@@ -7,6 +7,8 @@ module
 
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Pentagon
 
+set_option doc.verso true
+
 /-!
 # Full coordinates for the right-associated fourfold signed ladder tensor
 

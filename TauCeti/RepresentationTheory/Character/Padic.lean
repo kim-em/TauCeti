@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.Character.Translation
 public import TauCeti.NumberTheory.Padics.Translation
 
+set_option doc.verso true
+
 /-!
 # Detecting distinct p-adic characters on a coset of bounded index
 
@@ -19,9 +21,9 @@ difference and requires no choice of invariant lattice.
 
 ## References
 
-* G. Faltings, *Endlichkeitssätze für abelsche Varietäten über Zahlkörpern*,
+* G. Faltings, _Endlichkeitssätze für abelsche Varietäten über Zahlkörpern_,
   Invent. Math. 73 (1983), 349–366, proof of Satz 5.
-* P. Deligne, *Preuve des conjectures de Tate et de Shafarevitch*,
+* P. Deligne, _Preuve des conjectures de Tate et de Shafarevitch_,
   Séminaire Bourbaki 1983/84, exposé 616, Théorème 3.1 and proof, p. 40.
 -/
 

@@ -12,14 +12,17 @@ import Mathlib.Analysis.Calculus.ContDiff.Operations
 import Mathlib.Analysis.Calculus.Deriv.Mul
 import Mathlib.LinearAlgebra.Projectivization.Independence
 import TauCeti.Analysis.LocallyConvex.SeparatingDual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularizing Arthur families from simple coroot bases
 
-Let `V` be the relative height space inside `E`. Members are smooth functions on the
-imaginary dual of `E`, parametrized by its real dual. The denominators use the restriction
-to `V`, while the members may also depend on central directions. Each chamber supplies its
-own basis of simple coroots in `V`.
+Let $`V` be the relative height space inside $`E`. Members are smooth functions on the
+imaginary dual of $`E`, parametrized by its real dual. The denominators use the restriction
+to $`V`, while the members may also depend on central directions. Each chamber supplies its
+own basis of simple coroots in $`V`.
 
 A flag is a chamber together with a simple coroot. Crossing the corresponding facet
 permutes the flags. We require equality of the two closed facets, opposite orientations
@@ -27,18 +30,18 @@ of the normals and agreement of the members on the wall. These conditions suffic
 regularization with the actual lattice covolumes in one fixed Haar measure.
 
 The proof groups flags by the projective class of the normal. It derives the signed
-cancellation in `TauCeti.ArthurFamily.IsCompatible` by evaluating the two deleted factors
+cancellation in {name}`TauCeti.ArthurFamily.IsCompatible` by evaluating the two deleted factors
 in the same transverse direction. No choices of equations or transverse directions occur
 in the resulting sum.
 
-`TauCeti.ArthurFamily.IsCorootFamily.restrict` applies the construction on a face with
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.restrict` applies the construction on a face with
 the corresponding smaller coroot bases. In relative rank one, if each family has a common
 value at zero across all chambers, the zero value of their product splits by the derivative
 product rule, including for noncommuting operator families.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.1 and (17.8), pp. 93–98.
 -/
 
@@ -53,8 +56,8 @@ namespace TauCeti.ArthurFamily
 
 variable {V : Submodule ℝ E} {P : Type*} {ι : P → Type*} {F : Type*}
 
-/-- Wall agreement for a family on chambers with simple coroot bases `b`.
-The permutation `τ` pairs each flag with an adjacent flag. Its cycles need not have
+/-- Wall agreement for a family on chambers with simple coroot bases {lean}`b`.
+The permutation {lean}`τ` pairs each flag with an adjacent flag. Its cycles need not have
 length two. Smoothness is in the real parameter underlying the imaginary dual. -/
 structure IsCorootFamily [NormedAddCommGroup F] [NormedSpace ℝ F]
     (b : ∀ p, Basis (ι p) ℝ V) (τ : Equiv.Perm (Σ p, ι p)) (c : P → StrongDual ℝ E → F) :
@@ -122,10 +125,10 @@ theorem restrict_of_perm (h : IsCorootFamily b τ c) {Q : Type*} (f : Q → P)
     rw [← hd u.1 u.2, Submodule.coe_inclusion]
     exact hx
 
-/-- Restriction to the face containing `η` in its relative interior. For each incident
-chamber keep exactly the simple coroots killed by `η`. Given these bases of a common
-subspace `W`, the members on the incident chambers form a family for `W` on the same
-ambient dual. Its regularization uses just the partial denominators on `W`. -/
+/-- Restriction to the face containing {lean}`η` in its relative interior. For each incident
+chamber keep exactly the simple coroots killed by {lean}`η`. Given these bases of a common
+subspace {lean}`W`, the members on the incident chambers form a family for {lean}`W` on the same
+ambient dual. Its regularization uses just the partial denominators on {lean}`W`. -/
 theorem restrict (h : IsCorootFamily b τ c) (η : V →ₗ[ℝ] ℝ) {W : Submodule ℝ E} (hW : W ≤ V)
     (d : ∀ p : {p // ∀ i, 0 ≤ η (b p i)}, Basis {i // η (b p.val i) = 0} ℝ W)
     (hd : ∀ p i, Submodule.inclusion hW (d p i) = b p.val i.val) :
@@ -347,7 +350,7 @@ private theorem exists_extension :
     simpa only [ha] using
       hc.regularizedSum_zero_eq_sum_iteratedDeriv hcard ((regular_iff b y).mpr hy)
 
-/-- Arthur's smooth sum with a common measure `μ` on the relative space. Its evaluation
+/-- Arthur's smooth sum with a common measure {lean}`μ` on the relative space. Its evaluation
 at the zero functional is the scalar or operator attached to the family. -/
 def regularizedSum (h : IsCorootFamily b τ c) (μ : Measure V)
     [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] : StrongDual ℝ E → F :=
@@ -449,7 +452,7 @@ chamber and unit mass this recovers the member itself. -/
 
 end Extension
 
-/-- **Rank-one splitting.** If the respective wall values at zero are common to all
+/-- *Rank-one splitting.* If the respective wall values at zero are common to all
 chambers, the regularized product is the sum of the two mixed terms, with multiplication
 in the original order. The coroot covolumes are already incorporated in the two sums. -/
 theorem regularizedSum_mul_zero_of_finrank_eq_one [∀ p, Fintype (ι p)] [Fintype P]

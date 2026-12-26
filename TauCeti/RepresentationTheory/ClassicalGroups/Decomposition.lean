@@ -9,23 +9,27 @@ public import TauCeti.RepresentationTheory.Tensor.Square
 public import TauCeti.RepresentationTheory.ClassicalGroups.ExteriorPower
 public import TauCeti.RepresentationTheory.ClassicalGroups.SymmetricPower.Basic
 public import TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The first decomposition of the standard representation
 
-When `2` is invertible, the tensor square of a representation splits into its symmetric and
+When $`2` is invertible, the tensor square of a representation splits into its symmetric and
 exterior squares. This file establishes the representation equivalence and specializes it to the
 standard representation of the general linear group. Over any field, it also records the
 corresponding character identity, which remains valid even when the decomposition does not split.
 
 ## Main definitions
 
-* `TauCeti.tensorSquareRepEquiv` specializes it to the standard representation of `GL n k`.
-* `TauCeti.char_tensorSquare_stdRep` is the tensor-square character identity.
+* {forward}`TauCeti.tensorSquareRepEquiv` specializes it to the standard representation of
+  $`\operatorname{GL}(n, k)`.
+* {forward}`TauCeti.char_tensorSquare_stdRep` is the tensor-square character identity.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Lecture 6.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Lecture 6.
 -/
 
 public section
@@ -48,7 +52,7 @@ noncomputable abbrev tensorSquareRepEquiv : (tensorPowerRep k n 2).Equiv
       ((symPowerRep k n 2).prod (extPowerRep k n 2)) :=
   (stdRep k n).tensorSquareEquivSymmetricExterior
 
-/-- The tensor-square decomposition bundled as an isomorphism in `FDRep`. The product
+/-- The tensor-square decomposition bundled as an isomorphism in {name}`FDRep`. The product
 representation is the direct sum of the symmetric and exterior squares. -/
 noncomputable def tensorSquareFDRepIso :
     tensorPowerFDRep k n 2 ≅

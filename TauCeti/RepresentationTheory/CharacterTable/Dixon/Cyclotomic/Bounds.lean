@@ -8,20 +8,23 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Prime
 
+set_option doc.verso true
+
 /-!
 # An explicit prime threshold for cyclotomic reconstruction
 
-The exact central character values at the group exponent `e` have coefficients bounded by
-`TauCeti.centralCoefficientBound G e`, which is `|G| * Cyclotomic.rootCoeffBound e`. The threshold
-is computable from the group order and exponent, without inspecting the unknown character table.
+The exact central character values at the group exponent $`e` have coefficients bounded by
+{name}`TauCeti.centralCoefficientBound` applied to $`G` and $`e`, which is $`|G|` times
+{name}`TauCeti.Cyclotomic.rootCoeffBound` applied to $`e`. The threshold is computable from the
+group order and exponent, without inspecting the unknown character table.
 
-A prime congruent to `1` modulo the exponent and larger than twice this bound, called a strong
+A prime congruent to $`1` modulo the exponent and larger than twice this bound, called a strong
 Dixon prime, is a good Dixon prime, and such primes exist. Dixon's smaller threshold
-`2 * sqrt |G|` does not bound the power-basis coordinates of central characters.
+$`2 \sqrt{|G|}` does not bound the power-basis coordinates of central characters.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numer. Math. **10** (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numer. Math. *10* (1967),
   446--450.
 -/
 
@@ -31,8 +34,8 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [Fintype G]
 
-/-- A prime congruent to `1` modulo the exponent and beyond twice the central coefficient bound is
-a good Dixon prime: it exceeds both the group order and Dixon's threshold `2 * sqrt |G|`. -/
+/-- A prime congruent to $`1` modulo the exponent and beyond twice the central coefficient bound is
+a good Dixon prime: it exceeds both the group order and Dixon's threshold $`2 \sqrt{|G|}`. -/
 theorem IsGoodDixonPrime.of_two_mul_centralCoefficientBound_lt {e p : ℕ}
     (he : e = Monoid.exponent G) (hp : p.Prime) (hdvd : e ∣ p - 1)
     (hlt : 2 * centralCoefficientBound G e < p) : IsGoodDixonPrime G p := by
@@ -43,8 +46,8 @@ theorem IsGoodDixonPrime.of_two_mul_centralCoefficientBound_lt {e p : ℕ}
   have hsqrt := Nat.sqrt_le_self (Nat.card G)
   exact .of_lt hp (he ▸ hdvd) (by omega)
 
-/-- **Strong Dixon primes exist.** There is Dixon prime data whose prime exceeds twice the central
-coefficient bound, since there are arbitrarily large primes congruent to `1` modulo the
+/-- *Strong Dixon primes exist.* There is Dixon prime data whose prime exceeds twice the central
+coefficient bound, since there are arbitrarily large primes congruent to $`1` modulo the
 exponent. -/
 theorem exists_strongDixonPrime {e : ℕ} (he : e = Monoid.exponent G) :
     ∃ q : DixonPrimeData G, 2 * centralCoefficientBound G e < q.p := by

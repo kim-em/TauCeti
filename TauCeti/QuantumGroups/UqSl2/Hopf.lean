@@ -10,16 +10,19 @@ public import Mathlib.RingTheory.HopfAlgebra.Convolution
 public import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.Tactic.Module
 
-/-!
-# The Hopf algebra structure on U_q(sl₂)
+set_option doc.verso true
 
-For a nonzero parameter, the presentation of `UqSl2 q` carries the coproduct
-`ΔE = E ⊗ 1 + K ⊗ E`, `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`, and `ΔK = K ⊗ K`.
+/-!
+# The Hopf algebra structure on $`U_q(\mathfrak{sl}_2)`
+
+For a nonzero parameter, the presentation of {name (full := TauCeti.UqSl2)}`UqSl2` of $`q`
+carries the coproduct $`\Delta E = E \otimes 1 + K \otimes E`,
+$`\Delta F = F \otimes K^{-1} + 1 \otimes F`, and $`\Delta K = K \otimes K`.
 The counit and antipode have their standard rank-one values. These maps descend through the
 presentation's universal property. The coproduct supplies actions on tensor products of
 representations, while the antipode supplies the corresponding dual actions.
 
-The conventions follow A. Virelizier, *Quantum groups*, Sections 2.3--2.4.
+The conventions follow A. Virelizier, _Quantum groups_, Sections 2.3--2.4.
 -/
 
 public section
@@ -59,7 +62,7 @@ private def comulTuple : GeneratorTuple q (UqSl2 q ⊗[ℂ] UqSl2 q) where
           TensorProduct.tmul_sub, smul_sub]
         module
 
-/-- The coproduct with `E` skew primitive relative to `K` and `F` relative to `K⁻¹`. -/
+/-- The coproduct with $`E` skew primitive relative to $`K` and $`F` relative to $`K^{-1}`. -/
 def comul : UqSl2 q →ₐ[ℂ] UqSl2 q ⊗[ℂ] UqSl2 q := lift (comulTuple q)
 
 @[local simp] private theorem comul_eAux : comul q (e q) = e q ⊗ₜ[ℂ] 1 + k q ⊗ₜ[ℂ] e q := by

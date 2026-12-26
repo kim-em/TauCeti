@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.Contraction
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Invariant trace pairing on the adjoint square of SLₙ
 

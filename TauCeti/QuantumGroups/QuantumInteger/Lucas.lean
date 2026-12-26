@@ -11,42 +11,46 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import Mathlib.FieldTheory.KummerExtension
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantum Lucas theorem
 
 This file proves the quantum Lucas theorem for the symmetric quantum binomial coefficients
-`[n choose k]_q` of `TauCeti.quantumBinomial` at a root of unity: if `q²` is a primitive `l`-th
-root of unity in a field and `n₀, k₀ < l`, then `[n₁ l + n₀ choose k₁ l + k₀]_q` equals
+$`\begin{bmatrix} n \\ k \end{bmatrix}_q` of {name}`TauCeti.quantumBinomial` at a root of unity: if
+$`q^2` is a primitive $`l`-th root of unity in a field and $`n_0, k_0 < l`, then
+$`\begin{bmatrix} n_1 l + n_0 \\ k_1 l + k_0 \end{bmatrix}_q` equals
 
-`q^(l(k₁ n₀ - n₁ k₀) + (n₁ + 1) k₁ l²) [n₀ choose k₀]_q (n₁ choose k₁)`.
+$`q^{l(k_1 n_0 - n_1 k_0) + (n_1 + 1) k_1 l^2} \begin{bmatrix} n_0 \\ k_0 \end{bmatrix}_q \binom{n_1}{k_1}`.
 
-The power of `q` is a sign `±1`, which cannot be dropped: at `q = i` it is `-1` for
-`[3 choose 2]_i`. The theorem reduces every quantum binomial at a root of unity to one with
-arguments below `l` times an ordinary binomial coefficient, which is what controls divided powers
-specialized at a root of unity in the construction of quantum Frobenius. As a corollary,
-`[n choose k]_q = 0` when `l ∣ n` and `l ∤ k`.
+The power of $`q` is a sign $`\pm1`, which cannot be dropped: at $`q = i` it is $`-1` for
+$`\begin{bmatrix} 3 \\ 2 \end{bmatrix}_i`. The theorem reduces every quantum binomial at a root of
+unity to one with arguments below $`l` times an ordinary binomial coefficient, which is what
+controls divided powers specialized at a root of unity in the construction of quantum Frobenius. As
+a corollary, $`\begin{bmatrix} n \\ k \end{bmatrix}_q = 0` when $`l \mid n` and $`l \nmid k`.
 
 The proof goes through the generating polynomial of a row. By Cauchy's binomial theorem
-`TauCeti.coeff_prod_range_one_add_C_mul_X`, the coefficient of `X ^ k` in
-`∏_{j < n} (1 + q^(2j) X)` is `q^(k(n-1)) [n choose k]_q`. When `q²` is a primitive `l`-th root
-of unity the row `l` collapses to `1 + q^(l(l-1)) X^l`, the factors are periodic of period `l`,
-and comparing coefficients in
-`(1 + q^(l(l-1)) X^l)^n₁ ∏_{j < n₀} (1 + q^(2j) X)` gives the theorem.
+{name}`TauCeti.coeff_prod_range_one_add_C_mul_X`, the coefficient of $`X^k` in
+$`\prod_{j < n} (1 + q^{2j} X)` is $`q^{k(n-1)} \begin{bmatrix} n \\ k \end{bmatrix}_q`. When $`q^2`
+is a primitive $`l`-th root of unity the row $`l` collapses to $`1 + q^{l(l-1)} X^l`, the factors
+are periodic of period $`l`, and comparing coefficients in
+$`(1 + q^{l(l-1)} X^l)^n_1 \prod_{j < n_0} (1 + q^{2j} X)` gives the theorem.
 
 ## Main results
 
-* `TauCeti.quantumBinomial_mul_add_mul_add`: the quantum Lucas theorem.
-* `TauCeti.quantumBinomial_eq_zero_of_dvd_of_not_dvd`: the vanishing of `[n choose k]_q` for
-  `l ∣ n` and `l ∤ k`.
+* {forward}`TauCeti.quantumBinomial_mul_add_mul_add`: the quantum Lucas theorem.
+* {forward}`TauCeti.quantumBinomial_eq_zero_of_dvd_of_not_dvd`: the vanishing of
+  $`\begin{bmatrix} n \\ k \end{bmatrix}_q` for $`l \mid n` and $`l \nmid k`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Chapter 34, for the
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Chapter 34, for the
   Gaussian binomials at roots of unity.
-* K. McGerty, *Hall algebras and quantum Frobenius*, arXiv math/0601150, Lemma 2.7, for the
+* K. McGerty, _Hall algebras and quantum Frobenius_, arXiv math/0601150, Lemma 2.7, for the
   quantum Lucas theorem.
-* V. Kac and P. Cheung, *Quantum Calculus*, Universitext, Chapter 5, for Gauss's (Cauchy's)
+* V. Kac and P. Cheung, _Quantum Calculus_, Universitext, Chapter 5, for Gauss's (Cauchy's)
   binomial formula.
 -/
 
@@ -58,8 +62,8 @@ namespace TauCeti
 
 variable {K : Type*} [Field K]
 
-/-- If `q²` is a primitive `l`-th root of unity, the generating polynomial of the `l`-th row is
-`∏_{j < l} (1 + q^(2j) X) = 1 + q^(l(l-1)) X^l`. -/
+/-- If $`q^2` is a primitive {lean}`l`-th root of unity, the generating polynomial of the
+{lean}`l`-th row is $`\prod_{j < l} (1 + q^{2j} X) = 1 + q^{l(l-1)} X^l`. -/
 private theorem prod_range_one_add_C_mul_X_of_isPrimitiveRoot {q : K} {l : ℕ}
     (hq : IsPrimitiveRoot (q ^ 2) l) (hl : 0 < l) :
     ∏ j ∈ range l, (1 + C ((q ^ 2) ^ j) * X) = 1 + C (q ^ ((l : ℤ) * (l - 1))) * X ^ l := by
@@ -86,9 +90,9 @@ private theorem prod_range_one_add_C_mul_X_of_isPrimitiveRoot {q : K} {l : ℕ}
   · rw [coeff_prod_range_one_add_C_mul_X hq₀, quantumBinomial_eq_zero_of_lt q hk]
     simp [hk.ne', (hl.trans hk).ne']
 
-/-- The exponent of `q` in the quantum Lucas theorem: if `q^(2l) = 1`, multiplying
-`q^((k₁ l + k₀)(n₁ l + n₀ - 1))` by `q^(l(k₁ n₀ - n₁ k₀) + (n₁ + 1) k₁ l²)` gives
-`q^(l(l-1)k₁) q^(k₀(n₀-1))`, since the two exponents differ by a multiple of `2l`. -/
+/-- The exponent of {lean}`q` in the quantum Lucas theorem: if $`q^{2l} = 1`, multiplying
+$`q^{(k_1 l + k_0)(n_1 l + n_0 - 1)}` by $`q^{l(k_1 n_0 - n_1 k_0) + (n_1 + 1) k_1 l^2}` gives
+$`q^{l(l-1)k_1} q^{k_0(n_0-1)}`, since the two exponents differ by a multiple of $`2l`. -/
 private theorem zpow_mul_zpow_lucas {q : K} (hq₀ : q ≠ 0) {l : ℕ} (hq : (q ^ 2) ^ l = 1)
     (n₁ n₀ k₁ k₀ : ℕ) :
     q ^ (((k₁ * l + k₀ : ℕ) : ℤ) * ((n₁ * l + n₀ : ℕ) - 1)) *
@@ -104,10 +108,10 @@ private theorem zpow_mul_zpow_lucas {q : K} (hq₀ : q ≠ 0) {l : ℕ} (hq : (q
         rw [zpow_add₀ hq₀, zpow_mul, h2l, one_zpow, one_mul]
     _ = _ := by rw [zpow_add₀ hq₀, zpow_mul, zpow_natCast]
 
-/-- **The quantum Lucas theorem**. If `q²` is a primitive `l`-th root of unity, `n₀ < l` and
-`k₀ < l`, then `[n₁ l + n₀ choose k₁ l + k₀]_q` equals
-`q^(l(k₁ n₀ - n₁ k₀) + (n₁ + 1) k₁ l²) [n₀ choose k₀]_q (n₁ choose k₁)`.
-The power of `q` is a sign `±1`, and it is `1` when `q` has odd order. -/
+/-- *The quantum Lucas theorem*. If $`q^2` is a primitive {lean}`l`-th root of unity, $`n_0 < l` and
+$`k_0 < l`, then $`\begin{bmatrix} n_1 l + n_0 \\ k_1 l + k_0 \end{bmatrix}_q` equals
+$`q^{l(k_1 n_0 - n_1 k_0) + (n_1 + 1) k_1 l^2} \begin{bmatrix} n_0 \\ k_0 \end{bmatrix}_q \binom{n_1}{k_1}`.
+The power of {lean}`q` is a sign $`\pm1`, and it is $`1` when {lean}`q` has odd order. -/
 theorem quantumBinomial_mul_add_mul_add {q : K} {l : ℕ} (hq : IsPrimitiveRoot (q ^ 2) l)
     (n₁ k₁ : ℕ) {n₀ k₀ : ℕ} (hn₀ : n₀ < l) (hk₀ : k₀ < l) :
     quantumBinomial q (n₁ * l + n₀) (k₁ * l + k₀) =
@@ -149,8 +153,8 @@ theorem quantumBinomial_mul_add_mul_add {q : K} {l : ℕ} (hq : IsPrimitiveRoot 
   · intro hk
     rw [Nat.choose_eq_zero_of_lt (by simpa using hk), Nat.cast_zero, mul_zero, zero_mul]
 
-/-- If `q²` is a primitive `l`-th root of unity, then `[n choose k]_q = 0` whenever `l ∣ n` and
-`l ∤ k`. -/
+/-- If $`q^2` is a primitive {lean}`l`-th root of unity, then
+$`\begin{bmatrix} n \\ k \end{bmatrix}_q = 0` whenever $`l \mid n` and $`l \nmid k`. -/
 theorem quantumBinomial_eq_zero_of_dvd_of_not_dvd {q : K} {l : ℕ}
     (hq : IsPrimitiveRoot (q ^ 2) l) {n k : ℕ} (hn : l ∣ n) (hk : ¬l ∣ k) :
     quantumBinomial q n k = 0 := by

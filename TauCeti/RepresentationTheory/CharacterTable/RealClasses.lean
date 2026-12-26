@@ -8,55 +8,59 @@ module
 public import TauCeti.Algebra.Group.Conj.OddOrder
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Real conjugacy classes and inversion-invariant rows of the character table
 
-A conjugacy class of a group is **real** (`TauCeti.IsRealClass`, defined with the inversion
-involution it is about in `TauCeti/Algebra/Group/Conj.lean`) when it contains an element conjugate
-to its own inverse. A row of the character table is **inversion-invariant** when the character it
-lists takes the same value at `g` and at `g⁻¹`; over `ℂ` that is exactly the row being real-valued,
-because complex conjugation of a character value inverts the group element
-(`TauCeti.conj_characterTable`).
+A conjugacy class of a group is *real* ({name}`TauCeti.IsRealClass`, defined with the inversion
+involution it is about in {module}`TauCeti.Algebra.Group.Conj`) when it contains an element
+conjugate to its own inverse. A row of the character table is *inversion-invariant* when the
+character it lists takes the same value at $`g` and at $`g^{-1}`; over $`\mathbb{C}` that is exactly
+the row being real-valued, because complex conjugation of a character value inverts the group
+element ({name}`TauCeti.conj_characterTable`).
 
 This file proves that a finite group has as many inversion-invariant rows as real classes, and over
-`ℂ` as many real-valued irreducible characters as real classes.
+$`\mathbb{C}` as many real-valued irreducible characters as real classes.
 
-Both counts are read off the same quantity, `|G|⁻¹ ∑_g χᵢ(g)²`, summed over the whole table. Down
-the columns it is the second orthogonality relation applied to a class and its inverse, and it
-detects real classes. Along the rows it is the pairing of `χᵢ` with the twisted character
-`g ↦ χᵢ(g⁻¹)`, and it detects inversion-invariant rows: the twist
-`TauCeti.ClassFunction.invMap` is an isometry of the character pairing
-(`TauCeti.ClassFunction.characterPairing_invMap_invMap`), so the twisted character still pairs to
-`1` with itself, and it is a virtual character, being the character of the dual representation. A
-virtual character of norm `1` is `±` a row of the character table
-(`TauCeti.exists_eq_irreducibleCharacter_or_neg`), and the sign is fixed by the value at `1`, a
-positive degree. So the twisted character is again one of the rows, and it is the `i`-th row
-exactly when the `i`-th row is inversion-invariant.
+Both counts are read off the same quantity, $`|G|^{-1} \sum_g \chi_i(g)^2`, summed over the whole
+table. Down the columns it is the second orthogonality relation applied to a class and its inverse,
+and it detects real classes. Along the rows it is the pairing of $`\chi_i` with the twisted
+character $`g \mapsto \chi_i(g^{-1})`, and it detects inversion-invariant rows: the twist
+{name}`TauCeti.ClassFunction.invMap` is an isometry of the character pairing
+({name}`TauCeti.ClassFunction.characterPairing_invMap_invMap`), so the twisted character still pairs
+to $`1` with itself, and it is a virtual character, being the character of the dual representation.
+A virtual character of norm $`1` is $`\pm` a row of the character table
+({name}`TauCeti.exists_eq_irreducibleCharacter_or_neg`), and the sign is fixed by the value at $`1`,
+a positive degree. So the twisted character is again one of the rows, and it is the $`i`-th row
+exactly when the $`i`-th row is inversion-invariant.
 
-That the twisted character is again an irreducible character is *proved* here rather than assumed:
+That the twisted character is again an irreducible character is _proved_ here rather than assumed:
 no irreducibility of the dual representation is needed as an input.
 
 ## Main statements
 
-* `TauCeti.card_inv_mul_sum_irreducibleCharacter_sq`: the row quantity `|G|⁻¹ ∑_g χᵢ(g)²` is `1`
-  when the `i`-th row is inversion-invariant and `0` otherwise.
-* `TauCeti.sum_characterTable_sq`: the column quantity `∑_i χᵢ(C)²` is `|G| / |C|` when `C` is
-  real and `0` otherwise.
-* `TauCeti.forall_characterTable_inv_iff`: a row of the table is inversion-invariant exactly when
-  the irreducible character it records is, the two being the same condition indexed once by
-  conjugacy classes and once by group elements.
-* `TauCeti.card_inversionInvariant_eq_card_realClasses`: the two counts agree over any
+* {forward}`TauCeti.card_inv_mul_sum_irreducibleCharacter_sq`: the row quantity
+  $`|G|^{-1} \sum_g \chi_i(g)^2` is $`1` when the $`i`-th row is inversion-invariant and $`0`
+  otherwise.
+* {forward}`TauCeti.sum_characterTable_sq`: the column quantity $`\sum_i \chi_i(C)^2` is
+  $`|G| / |C|` when $`C` is real and $`0` otherwise.
+* {forward}`TauCeti.forall_characterTable_inv_iff`: a row of the table is inversion-invariant
+  exactly when the irreducible character it records is, the two being the same condition indexed
+  once by conjugacy classes and once by group elements.
+* {forward}`TauCeti.card_inversionInvariant_eq_card_realClasses`: the two counts agree over any
   algebraically closed field of characteristic zero.
-* `TauCeti.card_realValued_eq_card_realClasses`: over `ℂ`, the rows of the character table fixed
-  by complex conjugation are as many as the real conjugacy classes.
-* `TauCeti.card_realValued_of_odd_card`: a group of odd order has exactly one real-valued
+* {forward}`TauCeti.card_realValued_eq_card_realClasses`: over $`\mathbb{C}`, the rows of the
+  character table fixed by complex conjugation are as many as the real conjugacy classes.
+* {forward}`TauCeti.card_realValued_of_odd_card`: a group of odd order has exactly one real-valued
   irreducible complex character (Burnside).
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 6.32 and Problem 6.13.
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), §13.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 6.32 and Problem 6.13.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), §13.2.
 -/
 
 public section
@@ -73,7 +77,7 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G] [IsAlgClosed 
   [Invertible (Nat.card G : k)]
 
 open scoped Classical in
-/-- **An irreducible character pairs with its own inversion to `1` or to `0`**, according as
+/-- *An irreducible character pairs with its own inversion to $`1` or to $`0`*, according as
 inverting the group element leaves it unchanged or not. -/
 theorem characterPairing_ofCharacter_invMap_self [CharZero k]
     (i : Fin (Nat.card (ConjClasses G))) :
@@ -113,9 +117,9 @@ theorem characterPairing_ofCharacter_invMap_self [CharZero k]
     character_irreducibleRepresentation] at hg
 
 open scoped Classical in
-/-- **The row quantity of the character table.** For each irreducible character,
-`|G|⁻¹ ∑_g χᵢ(g)²` is `1` when `χᵢ` is unchanged by inverting the group element, and `0`
-otherwise. -/
+/-- *The row quantity of the character table.* For each irreducible character,
+$`|G|^{-1} \sum_g \chi_i(g)^2` is $`1` when $`\chi_i` is unchanged by inverting the group element,
+and $`0` otherwise. -/
 theorem card_inv_mul_sum_irreducibleCharacter_sq [CharZero k]
     (i : Fin (Nat.card (ConjClasses G))) :
     (Nat.card G : k)⁻¹ * ∑ g : G, irreducibleCharacter k i g ^ 2 =
@@ -145,9 +149,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
 open scoped Classical in
-/-- **The column quantity of the character table.** Summing the squares of a column is the second
-orthogonality relation applied to a class and its inverse: it is `|G| / |C|` when the class is
-real, and `0` otherwise. -/
+/-- *The column quantity of the character table.* Summing the squares of a column is the second
+orthogonality relation applied to a class and its inverse: it is $`|G| / |C|` when the class is
+real, and $`0` otherwise. -/
 theorem sum_characterTable_sq (C : ConjClasses G) :
     ∑ i : Fin (Nat.card (ConjClasses G)), characterTable k G i C ^ 2 =
       if IsRealClass C then (Nat.card G : k) / Nat.card C.carrier else 0 := by
@@ -204,8 +208,8 @@ private theorem sum_irreducibleCharacter_sq_eq_sum_card_carrier_mul [Fintype G]
 omit [CharZero k] in
 open scoped Classical in
 /-- The contribution of one conjugacy class to the double count: its column sum of squares,
-weighted by the class size and normalised by `|G|`, is `1` for a real class and `0` otherwise.
-This is `TauCeti.sum_characterTable_sq` with the class size divided back out. -/
+weighted by the class size and normalised by $`|G|`, is $`1` for a real class and $`0` otherwise.
+This is {name}`TauCeti.sum_characterTable_sq` with the class size divided back out. -/
 private theorem card_inv_mul_card_carrier_mul_sum_characterTable_sq (C : ConjClasses G) :
     (Nat.card G : k)⁻¹ * ((Nat.card C.carrier : k) *
         ∑ i : Fin (Nat.card (ConjClasses G)), characterTable k G i C ^ 2) =
@@ -219,9 +223,10 @@ private theorem card_inv_mul_card_carrier_mul_sum_characterTable_sq (C : ConjCla
   · rw [ite_eq_right hR, ite_eq_right hR, mul_zero, mul_zero]
 
 open scoped Classical in
-/-- **The double count.** Counting inversion-invariant rows and real classes both come out of the
-same double sum `|G|⁻¹ ∑ᵢ ∑_C |C| · χᵢ(C)²`: summing over classes first turns each row into its
-invariance indicator, summing over rows first turns each class into its reality indicator. -/
+/-- *The double count.* Counting inversion-invariant rows and real classes both come out of the same
+double sum $`|G|^{-1} \sum_i \sum_C |C| \cdot \chi_i(C)^2`: summing over classes first turns each
+row into its invariance indicator, summing over rows first turns each class into its reality
+indicator. -/
 private theorem sum_ite_forall_characterTable_inv_eq_sum_ite_isRealClass
     [Fintype (ConjClasses G)] :
     ∑ i : Fin (Nat.card (ConjClasses G)),
@@ -254,8 +259,8 @@ private theorem sum_ite_forall_characterTable_inv_eq_sum_ite_isRealClass
         exact Finset.sum_congr rfl fun C _ =>
           card_inv_mul_card_carrier_mul_sum_characterTable_sq k G C
 
-/-- **A finite group has as many inversion-invariant rows in its character table as real conjugacy
-classes.** -/
+/-- *A finite group has as many inversion-invariant rows in its character table as real conjugacy
+classes.* -/
 theorem card_inversionInvariant_eq_card_realClasses :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) //
         ∀ C : ConjClasses G, characterTable k G i C⁻¹ = characterTable k G i C} =
@@ -267,11 +272,11 @@ theorem card_inversionInvariant_eq_card_realClasses :
   rw [natCast_card_subtype _ k, natCast_card_subtype _ k]
   exact sum_ite_forall_characterTable_inv_eq_sum_ite_isRealClass k G
 
-/-- **A finite group has as many real-valued irreducible complex characters as real conjugacy
-classes.**
+/-- *A finite group has as many real-valued irreducible complex characters as real conjugacy
+classes.*
 
-A row of `TauCeti.characterTable ℂ G` is fixed by complex conjugation exactly when it is fixed by
-inverting the class, because conjugating a character value inverts the group element. -/
+A row of {lean}`TauCeti.characterTable ℂ G` is fixed by complex conjugation exactly when it is fixed
+by inverting the class, because conjugating a character value inverts the group element. -/
 theorem card_realValued_eq_card_realClasses (G : Type v) [Group G] [Invertible (Nat.card G : ℂ)] :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) //
         ∀ C : ConjClasses G, (starRingEnd ℂ) (characterTable ℂ G i C) = characterTable ℂ G i C} =
@@ -280,7 +285,7 @@ theorem card_realValued_eq_card_realClasses (G : Type v) [Group G] [Invertible (
   exact Nat.card_congr (Equiv.subtypeEquivRight fun i =>
     forall_congr' fun C => by rw [conj_characterTable])
 
-/-- **A group of odd order has exactly one real-valued irreducible complex character** (Burnside),
+/-- *A group of odd order has exactly one real-valued irreducible complex character* (Burnside),
 necessarily the trivial one: real-valued rows are as many as real classes. -/
 theorem card_realValued_of_odd_card {G : Type v} [Group G] [Finite G] (hG : Odd (Nat.card G)) :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) //

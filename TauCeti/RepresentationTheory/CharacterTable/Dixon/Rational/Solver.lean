@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Rows
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.DegreeRecovery
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.IntegerChecker
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The assembled rational Dixon--Schneider solver
@@ -20,37 +23,39 @@ positive character degree from its central-character row, and computes candidate
 quotients for the ordinary table from the central-character table. The exact integer checker then
 verifies the corresponding division-free equality, so the conversion is exact for accepted outputs.
 
-The result is an `Option`: `none` honestly records that the character table is not integer-valued,
-that the chosen residue window was too small, or that no ordering of the lifted rows passed the
-checker. A successful result is certified by
-`TauCeti.ClassData.isIntegerCharacterTableSpec_of_dixonRationalCharacterTable_eq_some` and hence,
-after embedding in `ℂ`, by
-`TauCeti.ClassData.isCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`.
+The result is an {name}`Option`: {name}`none` honestly records that the character table is not
+integer-valued, that the chosen residue window was too small, or that no ordering of the lifted rows
+passed the checker. A successful result is certified by
+{forward}`TauCeti.ClassData.isIntegerCharacterTableSpec_of_dixonRationalCharacterTable_eq_some` and
+hence, after embedding in $`\mathbb{C}`, by
+{forward}`TauCeti.ClassData.isCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`.
 
-The general solver `TauCeti.ClassData.dixonCyclotomicCharacterTable?` replaces signed integer
-lifting by the cyclotomic lift `TauCeti.Cyclotomic.lift`; this file makes no claim about it.
+The general solver {forward}`TauCeti.ClassData.dixonCyclotomicCharacterTable?` replaces signed
+integer lifting by the cyclotomic lift
+{name (scope := "TauCeti.RingTheory.Cyclotomic.Lift")}`TauCeti.Cyclotomic.lift`; this file makes no
+claim about it.
 
 ## Main definitions
 
-* `TauCeti.ClassData.IntegerCharacterTableData`: candidate numbered exact output data.
-* `TauCeti.ClassData.dixonRationalCharacterTable?`: the executable rational-stage solver.
+* {forward}`TauCeti.ClassData.IntegerCharacterTableData`: candidate numbered exact output data.
+* {forward}`TauCeti.ClassData.dixonRationalCharacterTable?`: the executable rational-stage solver.
 
 ## Main results
 
-* `TauCeti.ClassData.isSome_dixonRationalCharacterTable_iff`: the solver succeeds exactly when
-  semantically admissible candidate data passes the integer character-table specification.
-* `TauCeti.ClassData.mem_liftedCentralRows_of_dixonRationalCharacterTable_eq_some`: the rows of a
-  successful output are lifted central-character rows.
-* `TauCeti.ClassData.isIntegerCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`: every
-  successful output satisfies the exact integer specification.
-* `TauCeti.ClassData.isCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`: every successful
-  output gives a complex character table up to row permutation.
+* {forward}`TauCeti.ClassData.isSome_dixonRationalCharacterTable_iff`: the solver succeeds exactly
+  when semantically admissible candidate data passes the integer character-table specification.
+* {forward}`TauCeti.ClassData.mem_liftedCentralRows_of_dixonRationalCharacterTable_eq_some`: the
+  rows of a successful output are lifted central-character rows.
+* {forward}`TauCeti.ClassData.isIntegerCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`:
+  every successful output satisfies the exact integer specification.
+* {forward}`TauCeti.ClassData.isCharacterTableSpec_of_dixonRationalCharacterTable_eq_some`: every
+  successful output gives a complex character table up to row permutation.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic Computation 9
+* G. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic Computation 9
   (1990), 601--606.
 -/
 
@@ -67,7 +72,8 @@ universe u
 variable {G : Type u} [Group G] (d : ClassData G)
 
 /-- Candidate numbered data for the integer-valued Dixon--Schneider solver. Normalization,
-positivity, and correctness hold only after the candidate passes `integerCharacterTableChecker`. -/
+positivity, and correctness hold only after the candidate passes
+{name}`integerCharacterTableChecker`. -/
 @[ext]
 structure IntegerCharacterTableData where
   /-- A candidate central-character table. -/
@@ -84,14 +90,14 @@ private def liftedCentralRowsList (p : ℕ) [Fact p.Prime] [FinEnum (ZMod p)] :
     List (Fin d.numClasses → ℤ) :=
   (d.centralCharacterRows (F := ZMod p)).map fun row j => (row j).valMinAbs
 
-/-- The executable lifted-row list enumerates exactly `liftedCentralRows`. -/
+/-- The executable lifted-row list enumerates exactly {name}`liftedCentralRows`. -/
 @[simp]
 private theorem liftedCentralRowsList_toFinset (p : ℕ) [Fact p.Prime] [FinEnum (ZMod p)] :
     (d.liftedCentralRowsList p).toFinset = d.liftedCentralRows p := by
   ext row
   simp [liftedCentralRowsList, liftedCentralRows]
 
-/-- A row is enumerated by `liftedCentralRowsList` exactly when it is a lifted central row. -/
+/-- A row is enumerated by {name}`liftedCentralRowsList` exactly when it is a lifted central row. -/
 @[simp]
 private theorem mem_liftedCentralRowsList (p : ℕ) [Fact p.Prime] [FinEnum (ZMod p)]
     {row : Fin d.numClasses → ℤ} :
@@ -167,11 +173,11 @@ private theorem IsIntegerCharacterTableSpec.table_eq_integerQuotient
 The modular search and signed lift determine an unordered finite set of candidate central-character
 rows. The solver enumerates their injective row numberings, recovers each row's degree from its
 weighted norm, and checks the degree-square sum. For each numbering, the ordinary table is obtained
-by integer quotient computation. `TauCeti.ClassData.integerCharacterTableChecker` verifies the
+by integer quotient computation. {name}`TauCeti.ClassData.integerCharacterTableChecker` verifies the
 division-free conversion equality, making the quotient exact for every accepted output.
 
-Soundness requires only that `p` is prime. A good-prime certificate is needed for completeness, not
-for checking a candidate returned by this function. -/
+Soundness requires only that {lean}`p` is prime. A good-prime certificate is needed for
+completeness, not for checking a candidate returned by this function. -/
 def dixonRationalCharacterTable? (p : ℕ) [Fact p.Prime] :
     Option d.IntegerCharacterTableData :=
   (d.dixonRationalCharacterTableCandidates p).find? fun output =>
@@ -216,8 +222,8 @@ theorem isIntegerCharacterTableSpec_of_dixonRationalCharacterTable_eq_some
   have hcheck := List.find?_some h
   exact (d.integerCharacterTableChecker_eq_true_iff _ _ _).mp hcheck
 
-/-- Every successful rational Dixon--Schneider output, cast to `ℂ` and reindexed by conjugacy
-classes, satisfies the complex character-table specification. -/
+/-- Every successful rational Dixon--Schneider output, cast to $`\mathbb{C}` and reindexed by
+conjugacy classes, satisfies the complex character-table specification. -/
 theorem isCharacterTableSpec_of_dixonRationalCharacterTable_eq_some
     {d : ClassData G} (p : ℕ) [Fact p.Prime] {output : d.IntegerCharacterTableData}
     (h : d.dixonRationalCharacterTable? p = some output) :

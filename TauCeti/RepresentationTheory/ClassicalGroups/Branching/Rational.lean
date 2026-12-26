@@ -8,49 +8,58 @@ module
 public import TauCeti.RepresentationTheory.ClassicalGroups.Branching.Character
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Count
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Laurent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branching of rational Weyl-module characters
 
-The rational Weyl module `V_λ = TauCeti.rationalWeylRep k (n + 1) λ` of a dominant weight `λ` of
-`GL (n + 1)` has, on the diagonal torus `(kˣ)ⁿ × kˣ`, the character
+The rational Weyl module $`V_\lambda`, i.e. {name}`TauCeti.rationalWeylRep` applied to $`k`,
+$`n + 1` and $`\lambda` of a dominant weight $`\lambda` of $`\operatorname{GL} (n + 1)` has, on the
+diagonal torus $`(k^x)^n \times k^x`, the character
 
-`χ_λ(diag(t, z)) = ∑_{μ ≺ λ} z ^ (|λ| - |μ|) * χ_μ(diag t)`,
+$`\chi_\lambda(\operatorname{diag}(t, z)) = \sum_{\mu \prec \lambda} z^{|\lambda| - |\mu|} \chi_\mu(\operatorname{diag}(t))`,
 
-where `μ` runs over the dominant weights of `GL n` interlacing `λ`
-(`λᵢ ≥ μᵢ ≥ λᵢ₊₁`, `TauCeti.interlacingWeights`) and `|λ| = ∑ᵢ λᵢ`.  The exponent is an integer
-and may be negative: for `n = 0` and `λ = (-1)` the module is `det⁻¹` and the identity reads
-`z⁻¹ = z⁻¹`.  Setting `z = 1` gives the character identity for the upper-left block inclusion
-`GL n → GL (n + 1)`, each interlacing weight occurring once, and evaluating at the identity gives
-the dimension recursion `dim V_λ = ∑_{μ ≺ λ} dim V_μ`.
+where $`\mu` runs over the dominant weights of $`\operatorname{GL} n` interlacing $`\lambda`
+($`\lambda_i \ge \mu_i \ge \lambda_{i+1}`, {name}`TauCeti.interlacingWeights`) and
+$`|\lambda| = \sum_i \lambda_i`. The exponent is an integer and may be negative: for $`n = 0` and
+$`\lambda = (-1)` the module is $`\det^{-1}` and the identity reads $`z^{-1} = z^{-1}`. Setting
+$`z = 1` gives the character identity for the upper-left block inclusion
+$`\operatorname{GL} n \to \operatorname{GL} (n + 1)`, each interlacing weight occurring once, and
+evaluating at the identity gives the dimension recursion
+$`\dim V_\lambda = \sum_{\mu \prec \lambda} \dim V_\mu`.
 
-This is the rational, `DominantWeight`-indexed form of the partition-indexed branching rule
-`TauCeti.char_weylRepOfShape_diagonal_snoc`.  The interlacing now runs over integer sequences
-rather than Young diagrams, and the two are matched by the determinant twist: writing
-`λ = ν₀ + c·(1, …, 1)` with `c = λₙ` and `ν₀` the polynomial part of `λ`, the shapes interlacing
-`ν₀` with at most `n` rows correspond to the weights interlacing `λ` by `ν ↦ ν + c·(1, …, 1)`,
-and the twist `det ^ c` on `GL (n + 1)` restricts to `det ^ c` on `GL n` times `z ^ c`.
+This is the rational, {forward_lean (ns := TauCeti)}`DominantWeight`-indexed form of the
+partition-indexed branching rule {name}`TauCeti.char_weylRepOfShape_diagonal_snoc`. The interlacing
+now runs over integer sequences rather than Young diagrams, and the two are matched by the
+determinant twist: writing $`\lambda = \nu_0 + c\cdot(1, \ldots, 1)` with $`c = \lambda_n` and
+$`\nu_0` the polynomial part of $`\lambda`, the shapes interlacing $`\nu_0` with at most $`n` rows
+correspond to the weights interlacing $`\lambda` by $`\nu \mapsto \nu + c\cdot(1, \ldots, 1)`, and
+the twist $`\det^c` on $`\operatorname{GL} (n + 1)` restricts to $`\det^c` on $`\operatorname{GL} n`
+times $`z^c`.
 
 As for the partition form, these are identities of characters on the diagonal torus, not
 isomorphisms of restricted representations.
 
 ## Main results
 
-* `TauCeti.char_rationalWeylRep_diagonal_snoc` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_diagonal_snoc`: **the branching rule for rational Weyl
-  characters** on the diagonal torus.
-* `TauCeti.char_rationalWeylRep_glBlockSucc_diagGL` and its bundled form
-  `TauCeti.char_rationalWeylFDRep_glBlockSucc_diagGL`: the character identity for restriction
-  along the block inclusion.
-* `TauCeti.finrank_rationalWeylFDRep_succ`: the dimension of `V_λ` is the sum of the dimensions
-  of the `V_μ` with `μ` interlacing `λ`.
+* {forward}`TauCeti.char_rationalWeylRep_diagonal_snoc` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_diagonal_snoc`: *the branching rule for rational Weyl
+  characters* on the diagonal torus.
+* {forward}`TauCeti.char_rationalWeylRep_glBlockSucc_diagGL` and its bundled form
+  {forward}`TauCeti.char_rationalWeylFDRep_glBlockSucc_diagGL`: the character identity for
+  restriction along the block inclusion.
+* {forward}`TauCeti.finrank_rationalWeylFDRep_succ`: the dimension of $`V_\lambda` is the sum of the
+  dimensions of the $`V_{\mu}` with $`\mu` interlacing $`\lambda`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15, where the
-  rational representations of `GL n` are the determinant twists of the polynomial ones.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Section 8.1:
-  the branching law from `GL n` to `GL (n - 1)`.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15, where the
+  rational representations of $`\operatorname{GL} n` are the determinant twists of the polynomial
+  ones.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Section 8.1:
+  the branching law from $`\operatorname{GL} n` to $`\operatorname{GL} (n - 1)`.
 -/
 
 public section
@@ -69,8 +78,9 @@ section Reindex
 
 variable {n}
 
-/-- A Young diagram interlacing the polynomial part of a dominant weight `l` of `GL (n + 1)`,
-with at most `n` rows, becomes a dominant weight interlacing `l` once shifted back by `lₙ`. -/
+/-- A Young diagram interlacing the polynomial part of a dominant weight {lean}`l` of
+$`\operatorname{GL} (n + 1)`, with at most {lean}`n` rows, becomes a dominant weight interlacing
+{lean}`l` once shifted back by $`l_n`. -/
 private theorem shift_weightOfShape_mem_interlacingWeights (l : DominantWeight (n + 1))
     {ν : YoungDiagram} (hν : ν ∈ YoungDiagram.interlacingShapes n l.detShiftShape) :
     (weightOfShape n ν).shift l.detShift ∈ interlacingWeights l := by
@@ -84,8 +94,8 @@ private theorem shift_weightOfShape_mem_interlacingWeights (l : DominantWeight (
   simp only [DominantWeight.shift_apply, weightOfShape_apply]
   omega
 
-/-- The Young diagram of a dominant weight interlacing `l`, shifted down by `lₙ`, interlaces the
-polynomial part of `l` and has at most `n` rows. -/
+/-- The Young diagram of a dominant weight interlacing {lean}`l`, shifted down by $`l_n`, interlaces
+the polynomial part of {lean}`l` and has at most {lean}`n` rows. -/
 private theorem shape_shift_mem_interlacingShapes (l : DominantWeight (n + 1))
     {m : DominantWeight n} (hm : m ∈ interlacingWeights l) :
     (m.shift (-l.detShift)).shape ∈ YoungDiagram.interlacingShapes n l.detShiftShape := by
@@ -105,8 +115,8 @@ private theorem shape_shift_mem_interlacingShapes (l : DominantWeight (n + 1))
       DominantWeight.rowLen_shape_eq_zero_of_le _ hi]
     exact ⟨le_rfl, Nat.zero_le _⟩
 
-/-- A dominant weight interlacing `l` is at least `lₙ` everywhere, so subtracting `lₙ` leaves a
-polynomial weight, which is recovered from its Young diagram. -/
+/-- A dominant weight interlacing {lean}`l` is at least $`l_n` everywhere, so subtracting $`l_n`
+leaves a polynomial weight, which is recovered from its Young diagram. -/
 private theorem weightOfShape_shape_shift_neg_detShift (l : DominantWeight (n + 1))
     {m : DominantWeight n} (hm : m ∈ interlacingWeights l) :
     weightOfShape n (m.shift (-l.detShift)).shape = m.shift (-l.detShift) := by
@@ -123,9 +133,10 @@ end Reindex
 
 /-! ### The branching rule -/
 
-/-- The determinant twist matches the two exponents of `z`: for a shape `ν` with at most `n` rows
-interlacing the polynomial part of `l`, the weight `ν + lₙ·(1, …, 1)` of `GL n` falls short of
-`l` by `|ν₀| - |ν| + lₙ`, where `ν₀` is the polynomial part of `l`. -/
+/-- The determinant twist matches the two exponents of $`z`: for a shape {lean}`ν` with at most
+{lean}`n` rows interlacing the polynomial part of {lean}`l`, the weight
+$`\nu + l_n\cdot(1, \ldots, 1)` of $`\operatorname{GL} n` falls short of {lean}`l` by
+$`|\nu_0| - |\nu| + l_n`, where $`\nu_0` is the polynomial part of {lean}`l`. -/
 private theorem sum_sub_sum_shift_weightOfShape (l : DominantWeight (n + 1)) {ν : YoungDiagram}
     (hν : ν ∈ YoungDiagram.interlacingShapes n l.detShiftShape) :
     ∑ i, l.val i - ∑ i, ((weightOfShape n ν).shift l.detShift).val i =
@@ -142,11 +153,12 @@ private theorem sum_sub_sum_shift_weightOfShape (l : DominantWeight (n + 1)) {ν
   push_cast
   ring
 
-/-- **The branching rule for rational Weyl characters.**  On diagonal matrices `diag(t, z)` of
-`GL (n + 1)`, the character of the rational Weyl module of a dominant weight `l` is the sum, over
-the dominant weights `m` of `GL n` interlacing `l`, of `z ^ (|l| - |m|)` times the character of the
-rational Weyl module of `m` at `diag t`.  Each interlacing weight occurs once, and the exponent of
-`z` is an integer that may be negative. -/
+/-- *The branching rule for rational Weyl characters.* On diagonal matrices
+$`\operatorname{diag}(t, z)` of $`\operatorname{GL} (n + 1)`, the character of the rational Weyl
+module of a dominant weight {lean}`l` is the sum, over the dominant weights $`m` of
+$`\operatorname{GL} n` interlacing {lean}`l`, of $`z^{|l| - |m|}` times the character of the
+rational Weyl module of $`m` at $`\operatorname{diag}(t)`. Each interlacing weight occurs once, and
+the exponent of {lean}`z` is an integer that may be negative. -/
 theorem char_rationalWeylRep_diagonal_snoc (l : DominantWeight (n + 1)) (t : Fin n → kˣ)
     (z : kˣ) :
     Representation.character (V := ↥(weylModuleOfShape k (n + 1) l.detShiftShape).toSubmodule)
@@ -181,10 +193,10 @@ theorem char_rationalWeylFDRep_diagonal_snoc (l : DominantWeight (n + 1)) (t : F
           (rationalWeylFDRep k n m).character (Matrix.GeneralLinearGroup.diagonal t) :=
   char_rationalWeylRep_diagonal_snoc k n l t z
 
-/-- **Restriction of a rational Weyl character along the block inclusion.**  On the diagonal
-torus of `GL n`, restricting the character of the rational Weyl module of `l` along
-`GL n ↪ GL (n + 1)` gives the sum of the characters of the rational Weyl modules of the dominant
-weights interlacing `l`, each occurring once. -/
+/-- *Restriction of a rational Weyl character along the block inclusion.* On the diagonal torus of
+$`\operatorname{GL} n`, restricting the character of the rational Weyl module of {lean}`l` along
+$`\operatorname{GL} n \hookrightarrow \operatorname{GL} (n + 1)` gives the sum of the characters of
+the rational Weyl modules of the dominant weights interlacing {lean}`l`, each occurring once. -/
 theorem char_rationalWeylRep_glBlockSucc_diagGL (l : DominantWeight (n + 1)) (t : Fin n → kˣ) :
     Representation.character (V := ↥(weylModuleOfShape k (n + 1) l.detShiftShape).toSubmodule)
         (rationalWeylRep k (n + 1) l) (glBlockSucc k n (Matrix.GeneralLinearGroup.diagonal t)) =
@@ -204,9 +216,10 @@ theorem char_rationalWeylFDRep_glBlockSucc_diagGL (l : DominantWeight (n + 1))
           (Matrix.GeneralLinearGroup.diagonal t) :=
   char_rationalWeylRep_glBlockSucc_diagGL k n l t
 
-/-- **The dimension recursion of branching**: the rational Weyl module of a dominant weight `l` of
-`GL (n + 1)` has dimension the sum of the dimensions of the rational Weyl modules of the dominant
-weights of `GL n` interlacing `l`.  This is the branching rule evaluated at the identity. -/
+/-- *The dimension recursion of branching*: the rational Weyl module of a dominant weight {lean}`l`
+of $`\operatorname{GL} (n + 1)` has dimension the sum of the dimensions of the rational Weyl modules
+of the dominant weights of $`\operatorname{GL} n` interlacing {lean}`l`. This is the branching rule
+evaluated at the identity. -/
 theorem finrank_rationalWeylFDRep_succ (l : DominantWeight (n + 1)) :
     finrank k (rationalWeylFDRep k (n + 1) l) =
       ∑ m ∈ interlacingWeights l, finrank k (rationalWeylFDRep k n m) := by

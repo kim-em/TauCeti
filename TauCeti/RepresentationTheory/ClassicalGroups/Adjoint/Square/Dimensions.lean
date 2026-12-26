@@ -10,12 +10,14 @@ import TauCeti.Algebra.Lie.GeneralLinear.Finrank
 import TauCeti.LinearAlgebra.TensorProduct.Symmetric
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
+set_option doc.verso true
+
 /-!
 # Dimensions of the two adjoint images in the tensor square
 
-The alternating image has dimension `n ^ 2 - 1` whenever the size is nonzero in the scalar field.
-The symmetric image has this dimension under the same condition and `n ≥ 3`.
-The two images are disjoint when `2 ≠ 0`, so their sum has twice that dimension.
+The alternating image has dimension $`n^2 - 1` whenever the size is nonzero in the scalar field.
+The symmetric image has this dimension under the same condition and $`n \ge 3`.
+The two images are disjoint when $`2 \ne 0`, so their sum has twice that dimension.
 In size three the separate images are octets and their sum has dimension sixteen.
 -/
 
@@ -27,7 +29,7 @@ section Dimensions
 variable (K : Type*) [Field K] (n : ℕ) [NeZero (n : K)]
 
 /-- Swapping factors has opposite signs on the two images, so their intersection vanishes
-when `2 ≠ 0`. -/
+when $`2 \ne 0`. -/
 theorem disjoint_range_alternatingEmbeddingMap_symmetricEmbeddingMap [NeZero (2 : K)] :
     Disjoint (LinearMap.range (alternatingEmbeddingMap K n).toLinearMap)
       (LinearMap.range (symmetricEmbeddingMap K n).toLinearMap) := by
@@ -41,7 +43,7 @@ theorem disjoint_range_alternatingEmbeddingMap_symmetricEmbeddingMap [NeZero (2 
     obtain ⟨u, rfl⟩ := LinearMap.mem_range.mp hx
     exact mem_symmetricTensors.mpr (comm_symmetricEmbeddingMap u)
 
-/-- When the size is nonzero in the field, the alternating image has dimension `n ^ 2 - 1`. -/
+/-- When the size is nonzero in the field, the alternating image has dimension $`n^2 - 1`. -/
 theorem finrank_range_alternatingEmbeddingMap :
     Module.finrank K (LinearMap.range (alternatingEmbeddingMap K n).toLinearMap) = n ^ 2 - 1 := by
   rw [LinearMap.finrank_range_of_inj (alternatingEmbeddingMap_injective K n)]
@@ -83,7 +85,7 @@ theorem finrank_range_symmetricEmbeddingMap_three :
     Module.finrank K (LinearMap.range (symmetricEmbeddingMap K 3).toLinearMap) = 8 :=
   finrank_range_symmetricEmbeddingMap K 3 le_rfl
 
-/-- The two octets span a sixteen-dimensional subspace when `2 ≠ 0`. -/
+/-- The two octets span a sixteen-dimensional subspace when $`2 \ne 0`. -/
 theorem finrank_range_alternatingEmbeddingMap_sup_range_symmetricEmbeddingMap_three
     [NeZero (2 : K)] :
     Module.finrank K

@@ -10,28 +10,32 @@ public import TauCeti.RepresentationTheory.CharacterTable.Eigenrow
 import TauCeti.RepresentationTheory.CharacterTable.Values
 public import TauCeti.RingTheory.Cyclotomic.Bounds
 public import TauCeti.RingTheory.Cyclotomic.Integral
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact cyclotomic representatives of character-table entries
 
-Both the ordinary and central character tables of a finite group have entries in the image of
-the distinguished embedding of `TauCeti.Cyclotomic e`, where `e` is a multiple of the group
-exponent.
-Ordinary character values are sums of roots of unity. Central-character values are integral
-and are rational multiples of ordinary values, so they belong to the ring of integers of the
-same cyclotomic field. These representatives supply the exact tables needed for reconstruction
-from modular character data. The central representative on a class `C` has power-basis
-coefficients bounded by `|C| * Cyclotomic.rootCoeffBound e`, hence by
-`TauCeti.centralCoefficientBound G e`, and is tied to the ordinary one by the division-free
-identity `d * w = |C| * x`.
+Both the ordinary and central character tables of a finite group have entries in the image of the
+distinguished embedding of {forward_lean}`TauCeti.Cyclotomic e`, where $`e` is a multiple of the
+group exponent. Ordinary character values are sums of roots of unity. Central-character values are
+integral and are rational multiples of ordinary values, so they belong to the ring of integers of
+the same cyclotomic field. These representatives supply the exact tables needed for reconstruction
+from modular character data. The central representative on a class $`C` has power-basis coefficients
+bounded by $`|C|` times
+{name (full := TauCeti.Cyclotomic.rootCoeffBound)}`Cyclotomic.rootCoeffBound` of $`e`, hence by
+$`\operatorname{centralCoefficientBound}(G, e)`, and is tied to the ordinary one by the
+division-free identity $`d \cdot w = |C| \cdot x`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- The bound `|G| * Cyclotomic.rootCoeffBound e` on every power-basis coefficient of every central
-character value of `G`. It is computable from the group order and the exponent. -/
+/-- The bound $`|G|` times {lean}`Cyclotomic.rootCoeffBound e` on every power-basis coefficient of
+every central character value of {lean}`G`. It is computable from the group order and the exponent.
+-/
 def centralCoefficientBound (G : Type*) [Fintype G] (e : ℕ) : ℕ :=
   Fintype.card G * Cyclotomic.rootCoeffBound e
 
@@ -96,11 +100,12 @@ theorem centralCharacterTable_mem_range_complexEmbedding
   · rw [centralCharacterTable_apply]
     exact Representation.isIntegral_centralCharacter_classSumCenter _ C
 
-/-- **Exact ordinary and central values.** The entries of the ordinary and central tables at a
-row and a class `C` are the complex images of exact elements `x` and `w`, satisfying the
-division-free identity `d * w = |C| * x` for the degree `d` of the row, and the coefficients of
-`w` are bounded by `|C| * Cyclotomic.rootCoeffBound e`, with no dependence on the degree, hence by
-`TauCeti.centralCoefficientBound G e`. -/
+/-- *Exact ordinary and central values.* The entries of the ordinary and central tables at a row and
+a class {lean}`C` are the complex images of exact elements $`x` and $`w`, satisfying the
+division-free identity $`d \cdot w = |C| \cdot x` for the degree $`d` of the row, and the
+coefficients of $`w` are bounded by $`|C|` times
+{name (full := TauCeti.Cyclotomic.rootCoeffBound)}`Cyclotomic.rootCoeffBound` of $`e`, with no
+dependence on the degree, hence by {lean}`TauCeti.centralCoefficientBound G e`. -/
 theorem exists_exact_character_and_central_values
     (i : Fin (Nat.card (ConjClasses G))) (C : ConjClasses G) :
     ∃ x w : Cyclotomic e,

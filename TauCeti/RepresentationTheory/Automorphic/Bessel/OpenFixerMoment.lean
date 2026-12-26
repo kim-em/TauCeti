@@ -10,36 +10,43 @@ public import TauCeti.Analysis.InnerProductSpace.OrthogonalFamily
 import Mathlib.Analysis.Normed.Lp.PiLp
 import TauCeti.Analysis.Normed.Group.Basic
 
+set_option doc.verso true
+
 /-!
 # Second moments on open frame fixers
 
 The main-term estimate controls the cut Bessel amplitudes, whereas the Poincaré
 compression uses the full amplitudes. The diagonal link estimate, the mixed-link error,
-and the error from cutting can be combined in a finite `ℓ²` sum without losing a constant
-factor on the main term. The comparison `b ^ (11 * k * f) * I ≤ C` of the identity moment `I`
-with the main moment `C` is supplied as a hypothesis; with `a ≤ f`, `1 ≤ b` and `0 ≤ I` it gives
-`I ≤ C / b ^ (6 * k * a)`, the rescaled budget. In the application `a` counts the chosen
-places, among `f`, at which each element of the open frame fixer is required to fix a prescribed
-frame vector.
+and the error from cutting can be combined in a finite $`\ell^2` sum without losing a constant
+factor on the main term. The comparison $`b^{11kf} I \le C` of the identity moment $`I`
+with the main moment $`C` is supplied as a hypothesis; with $`a \le f`, $`1 \le b` and
+$`0 \le I` it gives $`I \le C / b^{6ka}`, the rescaled budget. In the application $`a` counts
+the chosen places, among $`f`, at which each element of the open frame fixer is required to fix
+a prescribed frame vector.
 
 ## Main results
 
-* `TauCeti.Bessel.sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le`: a cut energy bound
-  and a full-minus-cut energy bound give the bound for the full amplitudes.
-* `TauCeti.Bessel.sum_norm_sq_le_of_sum_sum_norm_sq_le_of_sum_sum_offDiag_le`: the same, with
-  each cut block a finite sum of link contributions, split into diagonal and `offDiag` terms by
-  `TauCeti.norm_sum_sq_eq_sum_norm_sq_add_sum_offDiag`.
+* {forward}`TauCeti.Bessel.sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le`: a cut energy
+  bound and a full-minus-cut energy bound give the bound for the full amplitudes.
+* {forward}`TauCeti.Bessel.sum_norm_sq_le_of_sum_sum_norm_sq_le_of_sum_sum_offDiag_le`: the
+  same, with each cut block a finite sum of link contributions, split into diagonal and
+  {name}`Finset.offDiag` terms by {name}`TauCeti.norm_sum_sq_eq_sum_norm_sq_add_sum_offDiag`.
 
 ## References
 
-* [ShortProof]: the budgets follow `New.Filling.sqrt_secondMoment_compl_besselS_le` and
-  `New.Filling.secondMoment_fixer_isOpenElement_le` in
-  `grh/src/New/Spanning/Unfolding/SquareExpansion.lean` and
-  `grh/src/New/Spanning/Unfolding/MomentBounds.lean` of [lsernau/grh-lean][short-proof]
+* ShortProof: the budgets follow
+  [New.Filling.sqrt\_secondMoment\_compl\_besselS\_le][SquareExpansion-559] and
+  [New.Filling.secondMoment\_fixer\_isOpenElement\_le][MomentBounds-264] in
+  [SquareExpansion.lean][SquareExpansion] and [MomentBounds.lean][MomentBounds] (under
+  grh/src/New/Spanning/Unfolding) of [lsernau/grh-lean][short-proof]
   (Apache 2.0, Copyright 2026 Anthropic, PBC).
 * https://github.com/TauCetiProject/TauCeti/pull/50830 (sqrt-of-2): the statements and proofs
   are adapted from it.
 
+[SquareExpansion-559]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SquareExpansion.lean#L559
+[MomentBounds-264]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean#L264
+[SquareExpansion]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/SquareExpansion.lean
+[MomentBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src
 -/
 
@@ -61,7 +68,7 @@ private theorem cutBudget_le_openFixerBudget {b I C : ℝ} {a f k : ℕ} (hb : 1
       mul_le_mul_of_nonneg_left (pow_le_pow_right₀ hb hexp) hI
     _ ≤ C := by simpa only [mul_comm] using h
 
-/-- The two small energy errors each cost at most `1 / (2 * b ^ 4)` in relative norm.
+/-- The two small energy errors each cost at most $`1 / (2 \cdot b^4)` in relative norm.
 The main term keeps its coefficient one in the resulting squared norm. -/
 private theorem norm_sq_le_of_cut_amplitude {E : Type*} [SeminormedAddGroup E]
     (full cut : E) {b I T : ℝ} (hb : 2 ≤ b) (hI : I ≤ T)
@@ -96,12 +103,14 @@ private theorem norm_sq_le_of_cut_amplitude {E : Type*} [SeminormedAddGroup E]
     _ ≤ (1 + 4 * t) * T := mul_le_mul_of_nonneg_right hcoef hT
     _ = _ := by dsimp [t]; ring
 
-/-- A cut energy bound `∑ ‖cut i‖² ≤ ν² ((1 + 1 / b⁴) C / b ^ (6 k a) + I / b⁴⁰)` and a
-full-minus-cut energy bound `∑ ‖full i - cut i‖² ≤ ν² I / b⁴⁰`, together with
-`b ^ (11 k f) I ≤ C`, `a ≤ f` and `2 ≤ b`, give
-`∑ ‖full i‖² ≤ ν² (1 + 4 / b⁴) C / b ^ (6 k a)`. In the application `a` counts the chosen
-places with a prescribed frame-vector fixing condition, and the `I / b⁴⁰` term of the cut bound
-absorbs the mixed-link error. -/
+/-- A cut energy bound
+$`\sum_i \|\operatorname{cut}(i)\|^2 \le \nu^2 \left((1 + 1 / b^4) C / b^{6 k a} + I / b^{40}\right)`
+and a full-minus-cut energy bound
+$`\sum_i \|\operatorname{full}(i) - \operatorname{cut}(i)\|^2 \le \nu^2 I / b^{40}`, together with
+$`b^{11 k f} I \le C`, $`a \le f` and $`2 \le b`, give
+$`\sum_i \|\operatorname{full}(i)\|^2 \le \nu^2 (1 + 4 / b^4) C / b^{6 k a}`. In the application
+{lean}`a` counts the chosen places with a prescribed frame-vector fixing condition, and the
+$`I / b^{40}` term of the cut bound absorbs the mixed-link error. -/
 theorem sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le {ι E : Type*}
     [SeminormedAddCommGroup E]
     (s : Finset ι) (full cut : ι → E) {b I C ν : ℝ} {a f k : ℕ} (hb : 2 ≤ b) (ha : a ≤ f)
@@ -133,10 +142,10 @@ theorem sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le {ι E : Type*}
     (norm_sq_le_of_cut_amplitude F A hb hIT hcut' herr').trans_eq (by ring)
   simpa only [PiLp.norm_sq_eq_of_L2, F, PiLp.toLp_apply] using hF
 
-/-- The full-amplitude bound of `sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le` when each
-cut block is a finite sum of link contributions. The diagonal link energies spend
-`(1 + 1 / b ^ 4)` times the rescaled main moment, and the sum of the mixed-link terms and the
-full-minus-cut energy each spend at most `I / b ^ 40`. The factor `ν ^ 2` converts each budget
+/-- The full-amplitude bound of {name}`sum_norm_sq_le_of_sum_norm_sq_le_of_sum_norm_sub_sq_le` when
+each cut block is a finite sum of link contributions. The diagonal link energies spend
+$`(1 + 1 / b^4)` times the rescaled main moment, and the sum of the mixed-link terms and the
+full-minus-cut energy each spend at most $`I / b^{40}`. The factor $`\nu^2` converts each budget
 from normalized moments to squared norms of amplitude blocks. -/
 theorem sum_norm_sq_le_of_sum_sum_norm_sq_le_of_sum_sum_offDiag_le {ι κ 𝕜 E : Type*} [RCLike 𝕜]
     [SeminormedAddCommGroup E] [InnerProductSpace 𝕜 E] (s : Finset ι) (links : ι → Finset κ)

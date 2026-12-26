@@ -13,65 +13,77 @@ public import Mathlib.Algebra.Star.Unitary
 public import Mathlib.LinearAlgebra.Matrix.ConjTranspose
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The compact real form `SU_q(2)` of `O_q(SL₂)`
+# The compact real form $`\operatorname{SU}_q(2)` of $`O_q(\operatorname{SL}_2)`
 
-For a real nonzero parameter `q`, the quantum coordinate algebra `OqSL2 q` carries the star
-structure of the compact quantum group `SU_q(2)`: the conjugate-linear antimultiplicative
-involution with
+For a real nonzero parameter $`q`, the quantum coordinate algebra
+{forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` carries the star structure of the compact
+quantum group $`\operatorname{SU}_q(2)`: the conjugate-linear antimultiplicative involution with
 
-`a* = d`, `b* = -q c`, `c* = -q⁻¹ b`, `d* = a`.
+$`a^* = d`, $`b^* = -q c`, $`c^* = -q^{-1} b`, $`d^* = a`.
 
-In terms of `a` and `c` alone the fundamental matrix becomes `u = [[a, -q c*], [c, a*]]`, and the
-defining relations of `OqSL2 q` become the five relations
+In terms of $`a` and $`c` alone the fundamental matrix becomes $`u = [[a, -q c^*], [c, a^*]]`, and
+the defining relations of {forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` become the five
+relations
 
-`a* a + c* c = 1`, `a a* + q² c* c = 1`, `c* c = c c*`, `a c = q c a`, `a c* = q c* a`
+{forward_lean}`a* a + c* c = 1`, $`a a^* + q^2 c^* c = 1`, $`c^* c = c c^*`, $`a c = q c a`,
+$`a c^* = q c^* a`
 
-of `SU_q(2)`. These five relations hold for two elements `α, γ` of a complex star algebra exactly
-when the matrix `[[α, -q γ*], [γ, α*]]` is unitary (`TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`),
-and star algebra maps out of `OqSL2 q` are exactly such pairs (`TauCeti.OqSL2.starLiftEquiv`): the
-unitary-matrix presentation and the generator-relation presentation of `SU_q(2)` agree.
+of $`\operatorname{SU}_q(2)`. These five relations hold for two elements $`\alpha, \gamma` of a
+complex star algebra exactly when the matrix $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is
+unitary ({forward}`TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`), and star algebra maps out of
+{forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` are exactly such pairs
+({forward}`TauCeti.OqSL2.starLiftEquiv`): the unitary-matrix presentation and the generator-relation
+presentation of $`\operatorname{SU}_q(2)` agree.
 
-The coproduct is a star homomorphism, so `OqSL2 q` is a Hopf star algebra
-(`TauCeti.OqSL2.instStarCoalgebra`). Its antipode is the matrix adjoint of the fundamental
-matrix, `S(u_ij) = u_ji*` (`TauCeti.OqSL2.antipode_fundamentalMatrix`). In terms of `a` and `c`
-the structure maps are `S(a) = a*`, `S(c*) = -q⁻¹ c*` (`TauCeti.OqSL2.antipode_a_eq_star`,
-`TauCeti.OqSL2.antipode_star_c`), `S(c) = -q c` (`TauCeti.OqSL2.antipode_c`), and
-`Δ(a) = a ⊗ a - q c* ⊗ c`, `Δ(c) = c ⊗ a + a* ⊗ c` (`TauCeti.OqSL2.comul_a_eq_star`,
-`TauCeti.OqSL2.comul_c_eq_star`).
+The coproduct is a star homomorphism, so {forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` is
+a Hopf star algebra ({forward}`TauCeti.OqSL2.instStarCoalgebra`). Its antipode is the matrix adjoint
+of the fundamental matrix, $`S(u_{ij}) = u_{ji}^*`
+({forward}`TauCeti.OqSL2.antipode_fundamentalMatrix`). In terms of $`a` and $`c` the structure maps
+are $`S(a) = a^*`, $`S(c^*) = -q^{-1} c^*` ({forward}`TauCeti.OqSL2.antipode_a_eq_star`,
+{forward}`TauCeti.OqSL2.antipode_star_c`), $`S(c) = -q c` ({name}`TauCeti.OqSL2.antipode_c`), and
+$`\Delta(a) = a \otimes a - q c^* \otimes c`, $`\Delta(c) = c \otimes a + a^* \otimes c`
+({forward}`TauCeti.OqSL2.comul_a_eq_star`, {forward}`TauCeti.OqSL2.comul_c_eq_star`).
 
 ## Main definitions
 
-* `TauCeti.OqSL2.instStarRing`: for real nonzero `q`, the star structure of `SU_q(2)`.
-* `TauCeti.OqSL2.IsSUq2Pair`: the five relations of `SU_q(2)` for a pair of elements of a complex
-  star algebra.
-* `TauCeti.OqSL2.starLift`, `TauCeti.OqSL2.starLiftEquiv`: the universal property of `OqSL2 q`
-  as a complex star algebra presented by `a` and `c`.
+* {forward}`TauCeti.OqSL2.instStarRing`: for real nonzero $`q`, the star structure of
+  $`\operatorname{SU}_q(2)`.
+* {forward}`TauCeti.OqSL2.IsSUq2Pair`: the five relations of $`\operatorname{SU}_q(2)` for a pair of
+  elements of a complex star algebra.
+* {forward}`TauCeti.OqSL2.starLift`, {forward}`TauCeti.OqSL2.starLiftEquiv`: the universal property
+  of {forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` as a complex star algebra presented by
+  $`a` and $`c`.
 
 ## Main results
 
-* `TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`: the five relations hold exactly when
-  `[[α, -q γ*], [γ, α*]]` is unitary.
-* `TauCeti.OqSL2.fundamentalMatrix_mem_unitary`: the fundamental matrix is unitary.
-* `TauCeti.OqSL2.instStarCoalgebra`: the coproduct is a star homomorphism.
-* `TauCeti.OqSL2.antipode_fundamentalMatrix`: `S(u_ij) = u_ji*`.
-* `TauCeti.OqSL2.comul_a_eq_star`, `TauCeti.OqSL2.comul_c_eq_star`: the coproduct of `a` and `c`
-  in terms of `a`, `c` and their adjoints.
+* {forward}`TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`: the five relations hold exactly when
+  $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is unitary.
+* {forward}`TauCeti.OqSL2.fundamentalMatrix_mem_unitary`: the fundamental matrix is unitary.
+* {forward}`TauCeti.OqSL2.instStarCoalgebra`: the coproduct is a star homomorphism.
+* {forward}`TauCeti.OqSL2.antipode_fundamentalMatrix`: $`S(u_{ij}) = u_{ji}^*`.
+* {forward}`TauCeti.OqSL2.comul_a_eq_star`, {forward}`TauCeti.OqSL2.comul_c_eq_star`: the coproduct
+  of $`a` and $`c` in terms of $`a`, $`c` and their adjoints.
 
 ## Implementation notes
 
-A conjugate-linear antimultiplicative map out of `OqSL2 q` is obtained from the universal property
-of the presentation as a complex algebra map into the opposite algebra on which complex scalars
-act through complex conjugation, `TauCeti.ConjOpposite`, as for `TauCeti.UqSl2.instStarRing`.
+A conjugate-linear antimultiplicative map out of
+{forward_lean (ns := TauCeti.OqSL2.IsSUq2Pair)}`OqSL2 q` is obtained from the universal property of
+the presentation as a complex algebra map into the opposite algebra on which complex scalars act
+through complex conjugation, {name}`TauCeti.ConjOpposite`, as for
+{name (scope := "TauCeti.QuantumGroups.UqSl2.Star")}`TauCeti.UqSl2.instStarRing`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Sections 4.1.4 and 4.4, for the real form `O_q(SU(2))`.
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, EMS, 2008, Section 6.2, for the
-  compact quantum group `SU_q(2)` and its five relations.
-* S. L. Woronowicz, *Twisted SU(2) group. An example of a non-commutative differential calculus*,
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Sections 4.1.4 and 4.4, for the real form $`O_q(\operatorname{SU}(2))`.
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, EMS, 2008, Section 6.2, for the
+  compact quantum group $`\operatorname{SU}_q(2)` and its five relations.
+* S. L. Woronowicz, _Twisted SU(2) group. An example of a non-commutative differential calculus_,
   Publ. RIMS 23 (1987), for the unitary-matrix presentation.
 -/
 
@@ -81,41 +93,47 @@ open HopfAlgebra
 
 namespace TauCeti.OqSL2
 
-/-! ### The five relations of `SU_q(2)` -/
+/-! ### The five relations of $`\operatorname{SU}_q(2)` -/
 
 section Pair
 
 variable {B : Type*} [Ring B] [StarRing B] [Algebra ℂ B]
 
-/-- The five defining relations of `SU_q(2)` for a pair `α, γ` of elements of a complex star
-algebra: `α* α + γ* γ = 1`, `α α* + q² γ* γ = 1`, `γ* γ = γ γ*`, `α γ = q γ α` and
-`α γ* = q γ* α`. For real `q` they say that `[[α, -q γ*], [γ, α*]]` is unitary
-(`TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`). -/
+/-- The five defining relations of $`\operatorname{SU}_q(2)` for a pair $`\alpha, \gamma` of
+elements of a complex star algebra: $`\alpha^* \alpha + \gamma^* \gamma = 1`,
+$`\alpha \alpha^* + q^2 \gamma^* \gamma = 1`, $`\gamma^* \gamma = \gamma \gamma^*`,
+$`\alpha \gamma = q \gamma \alpha` and $`\alpha \gamma^* = q \gamma^* \alpha`. For real {lean}`q`
+they say that $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is unitary
+({forward}`TauCeti.OqSL2.isSUq2Pair_iff_mem_unitary`). -/
 structure IsSUq2Pair (q : ℂ) (α γ : B) : Prop where
-  /-- The first column of `[[α, -q γ*], [γ, α*]]` is a unit vector: `α* α + γ* γ = 1`. -/
+  /-- The first column of $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is a unit vector:
+  $`\alpha^* \alpha + \gamma^* \gamma = 1`. -/
   star_mul_self_add_star_mul_self : star α * α + star γ * γ = 1
-  /-- The first row of `[[α, -q γ*], [γ, α*]]` is a unit vector: `α α* + q² γ* γ = 1`. -/
+  /-- The first row of $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is a unit vector:
+  $`\alpha \alpha^* + q^2 \gamma^* \gamma = 1`. -/
   mul_star_add_sq_smul_star_mul_self : α * star α + q ^ 2 • (star γ * γ) = 1
-  /-- `γ` is normal: `γ* γ = γ γ*`. -/
+  /-- {lean}`γ` is normal: $`\gamma^* \gamma = \gamma \gamma^*`. -/
   star_mul_self_eq_mul_star : star γ * γ = γ * star γ
-  /-- `α γ = q γ α`. -/
+  /-- $`\alpha \gamma = q \gamma \alpha`. -/
   mul_eq_smul_mul : α * γ = q • (γ * α)
-  /-- `α γ* = q γ* α`. -/
+  /-- $`\alpha \gamma^* = q \gamma^* \alpha`. -/
   mul_star_eq_smul_star_mul : α * star γ = q • (star γ * α)
 
-/-- For real `q`, the star of the relation `α γ = q γ α` is `γ* α* = q α* γ*`. -/
+/-- For real {lean}`q`, the star of the relation $`\alpha \gamma = q \gamma \alpha` is
+$`\gamma^* \alpha^* = q \alpha^* \gamma^*`. -/
 theorem IsSUq2Pair.star_mul_star_eq_smul_star_mul_star [StarModule ℂ B] {q : ℂ} {α γ : B}
     (h : IsSUq2Pair q α γ) (hq : IsSelfAdjoint q) :
     star γ * star α = q • (star α * star γ) := by
   simpa [star_mul, hq.star_eq] using congrArg star h.mul_eq_smul_mul
 
-/-- For real `q`, the star of the relation `α γ* = q γ* α` is `γ α* = q α* γ`. -/
+/-- For real {lean}`q`, the star of the relation $`\alpha \gamma^* = q \gamma^* \alpha` is
+$`\gamma \alpha^* = q \alpha^* \gamma`. -/
 theorem IsSUq2Pair.mul_star_eq_smul_star_mul' [StarModule ℂ B] {q : ℂ} {α γ : B}
     (h : IsSUq2Pair q α γ) (hq : IsSelfAdjoint q) : γ * star α = q • (star α * γ) := by
   simpa [star_mul, hq.star_eq] using congrArg star h.mul_star_eq_smul_star_mul
 
-/-- The matrix `[[α, -q γ*], [γ, α*]]` is unitary exactly when `α` and `γ` satisfy the five
-relations of `SU_q(2)`, for every real `q`. -/
+/-- The matrix $`[[\alpha, -q \gamma^*], [\gamma, \alpha^*]]` is unitary exactly when {lean}`α` and
+{lean}`γ` satisfy the five relations of $`\operatorname{SU}_q(2)`, for every real {lean}`q`. -/
 theorem isSUq2Pair_iff_mem_unitary [StarModule ℂ B] {q : ℂ} (hq : IsSelfAdjoint q) (α γ : B) :
     IsSUq2Pair q α γ ↔ !![α, -q • star γ; γ, star α] ∈ unitary (Matrix (Fin 2) (Fin 2) B) := by
   have hq' : star q = q := hq.star_eq
@@ -147,7 +165,7 @@ theorem isSUq2Pair_iff_mem_unitary [StarModule ℂ B] {q : ℂ} (hq : IsSelfAdjo
     rw [add_comm (γ * star γ)] at h
     exact add_left_cancel h
 
-/-- The five relations of `SU_q(2)` are preserved by star algebra maps. -/
+/-- The five relations of $`\operatorname{SU}_q(2)` are preserved by star algebra maps. -/
 theorem IsSUq2Pair.map {C : Type*} [Ring C] [StarRing C] [Algebra ℂ C]
     {q : ℂ} {α γ : B} (h : IsSUq2Pair q α γ) (f : B →⋆ₐ[ℂ] C) : IsSUq2Pair q (f α) (f γ) where
   star_mul_self_add_star_mul_self := by
@@ -235,8 +253,9 @@ private theorem starFun_c : starFun q (c q) = -q⁻¹ • b q := by
 private theorem starFun_d : starFun q (d q) = a q := by
   simp [starFun, starTuple, ofConj_toConj]
 
-/-- For real nonzero `q`, the star structure of `SU_q(2)` on `OqSL2 q`: the conjugate-linear
-antimultiplicative involution with `a* = d`, `b* = -q c`, `c* = -q⁻¹ b` and `d* = a`. -/
+/-- For real nonzero {lean}`q`, the star structure of $`\operatorname{SU}_q(2)` on {lean}`OqSL2 q`:
+the conjugate-linear antimultiplicative involution with $`a^* = d`, $`b^* = -q c`,
+$`c^* = -q^{-1} b` and $`d^* = a`. -/
 @[no_expose]
 noncomputable instance instStarRing : StarRing (OqSL2 q) where
   star := starFun q
@@ -252,35 +271,37 @@ noncomputable instance instStarRing : StarRing (OqSL2 q) where
   star_mul := starFun_mul q
   star_add := starFun_add q
 
-/-- The star structure of `SU_q(2)` is conjugate-linear. -/
+/-- The star structure of $`\operatorname{SU}_q(2)` is conjugate-linear. -/
 instance instStarModule : StarModule ℂ (OqSL2 q) where
   star_smul := starFun_smul q
 
-/-- The star structure is `starFun`, by definition of the instance. -/
+/-- The star structure is {name}`starFun`, by definition of the instance. -/
 private theorem star_eq_starFun (x : OqSL2 q) : star x = starFun q x := rfl
 
-/-- `a* = d`. -/
+/-- $`a^* = d`. -/
 @[simp] theorem star_a : star (a q) = d q := starFun_a q
 
-/-- `b* = -q c`. -/
+/-- $`b^* = -q c`. -/
 @[simp] theorem star_b : star (b q) = -q • c q := starFun_b q
 
-/-- `c* = -q⁻¹ b`. -/
+/-- $`c^* = -q^{-1} b`. -/
 @[simp] theorem star_c : star (c q) = -q⁻¹ • b q := starFun_c q
 
-/-- `d* = a`. -/
+/-- $`d^* = a`. -/
 @[simp] theorem star_d : star (d q) = a q := starFun_d q
 
-/-- The entry `b` is `-q c*`. -/
+/-- The entry {name}`b` is {lean}`-q • star (c q)`. -/
 theorem b_eq_neg_smul_star_c : b q = -q • star (c q) := by
   simp [smul_smul, q_ne_zero]
 
-/-- In terms of `a` and `c`, the fundamental matrix is `u = [[a, -q c*], [c, a*]]`. -/
+/-- In terms of {name}`a` and {name}`c`, the fundamental matrix is $`u = [[a, -q c^*], [c, a^*]]`.
+-/
 theorem fundamentalMatrix_eq :
     fundamentalMatrix q = !![a q, -q • star (c q); c q, star (a q)] := by
   rw [← b_eq_neg_smul_star_c, star_a, fundamentalMatrix_def]
 
-/-- The generators `a` and `c` satisfy the five relations of `SU_q(2)`. -/
+/-- The generators {name}`a` and {name}`c` satisfy the five relations of $`\operatorname{SU}_q(2)`.
+-/
 theorem isSUq2Pair_a_c : IsSUq2Pair q (a q) (c q) where
   star_mul_self_add_star_mul_self := by simp only [star_a, star_c]; normalize_oqSL2
   mul_star_add_sq_smul_star_mul_self := by simp only [star_a, star_c]; normalize_oqSL2
@@ -288,7 +309,8 @@ theorem isSUq2Pair_a_c : IsSUq2Pair q (a q) (c q) where
   mul_eq_smul_mul := a_mul_c
   mul_star_eq_smul_star_mul := by simp only [star_c]; normalize_oqSL2
 
-/-- The fundamental matrix `u = [[a, -q c*], [c, a*]]` of `SU_q(2)` is unitary. -/
+/-- The fundamental matrix $`u = [[a, -q c^*], [c, a^*]]` of $`\operatorname{SU}_q(2)` is unitary.
+-/
 theorem fundamentalMatrix_mem_unitary :
     fundamentalMatrix q ∈ unitary (Matrix (Fin 2) (Fin 2) (OqSL2 q)) := by
   rw [fundamentalMatrix_eq]
@@ -300,8 +322,8 @@ section StarLift
 
 variable {q} {B : Type*} [Ring B] [StarRing B] [Algebra ℂ B] [StarModule ℂ B]
 
-/-- The generator tuple determined by a pair satisfying the five relations of `SU_q(2)`, with
-`b = -q γ*` and `d = α*`. -/
+/-- The generator tuple determined by a pair satisfying the five relations of
+$`\operatorname{SU}_q(2)`, with $`b = -q \gamma^*` and $`d = \alpha^*`. -/
 private def pairTuple {α γ : B} (h : IsSUq2Pair q α γ) : GeneratorTuple q B where
   a := α
   b := -q • star γ
@@ -333,31 +355,31 @@ private theorem lift_pairTuple_star {α γ : B} (h : IsSUq2Pair q α γ) (x : Oq
   | add x y hx hy => simp only [star_add, map_add, hx, hy]
   | mul x y hx hy => simp only [star_mul, map_mul, hx, hy]
 
-/-- The star algebra map out of `OqSL2 q` sending `a` and `c` to a pair `α, γ` satisfying the
-five relations of `SU_q(2)`. -/
+/-- The star algebra map out of {lean}`OqSL2 q` sending {name}`a` and {name}`c` to a pair
+$`\alpha, \gamma` satisfying the five relations of $`\operatorname{SU}_q(2)`. -/
 noncomputable def starLift {α γ : B} (h : IsSUq2Pair q α γ) : OqSL2 q →⋆ₐ[ℂ] B where
   toAlgHom := lift (pairTuple h)
   map_star' := lift_pairTuple_star h
 
-/-- `starLift h` sends `a` to `α`. -/
+/-- {lean}`starLift h` sends {name}`a` to {lean}`α`. -/
 @[simp] theorem starLift_a {α γ : B} (h : IsSUq2Pair q α γ) : starLift h (a q) = α := by
   simp [starLift, pairTuple]
 
-/-- `starLift h` sends `b` to `-q γ*`. -/
+/-- {lean}`starLift h` sends {name}`b` to $`-q \gamma^*`. -/
 @[simp] theorem starLift_b {α γ : B} (h : IsSUq2Pair q α γ) :
     starLift h (b q) = -q • star γ := by
   simp [starLift, pairTuple]
 
-/-- `starLift h` sends `c` to `γ`. -/
+/-- {lean}`starLift h` sends {name}`c` to {lean}`γ`. -/
 @[simp] theorem starLift_c {α γ : B} (h : IsSUq2Pair q α γ) : starLift h (c q) = γ := by
   simp [starLift, pairTuple]
 
-/-- `starLift h` sends `d` to `α*`. -/
+/-- {lean}`starLift h` sends {name}`d` to $`\alpha^*`. -/
 @[simp] theorem starLift_d {α γ : B} (h : IsSUq2Pair q α γ) : starLift h (d q) = star α := by
   simp [starLift, pairTuple]
 
 omit [StarModule ℂ B] in
-/-- Two star algebra maps out of `OqSL2 q` agreeing on `a` and `c` are equal. -/
+/-- Two star algebra maps out of {lean}`OqSL2 q` agreeing on {name}`a` and {name}`c` are equal. -/
 @[ext high]
 theorem starAlgHom_ext {f g : OqSL2 q →⋆ₐ[ℂ] B} (ha : f (a q) = g (a q))
     (hc : f (c q) = g (c q)) : f = g := by
@@ -368,8 +390,8 @@ theorem starAlgHom_ext {f g : OqSL2 q →⋆ₐ[ℂ] B} (ha : f (a q) = g (a q))
   have key : f.toAlgHom = g.toAlgHom := hom_ext ha hb hc hd
   exact StarAlgHom.ext fun x => DFunLike.congr_fun key x
 
-/-- The universal property of `SU_q(2)`: star algebra maps out of `OqSL2 q` correspond to pairs
-satisfying its five relations, through the images of `a` and `c`. -/
+/-- The universal property of $`\operatorname{SU}_q(2)`: star algebra maps out of {lean}`OqSL2 q`
+correspond to pairs satisfying its five relations, through the images of {name}`a` and {name}`c`. -/
 noncomputable def starLiftEquiv :
     (OqSL2 q →⋆ₐ[ℂ] B) ≃ {p : B × B // IsSUq2Pair q p.1 p.2} where
   toFun f := ⟨(f (a q), f (c q)), (isSUq2Pair_a_c q).map f⟩
@@ -377,12 +399,12 @@ noncomputable def starLiftEquiv :
   left_inv f := by ext <;> simp
   right_inv p := by ext <;> simp
 
-/-- The pair attached to a star algebra map records its values on `a` and `c`. -/
+/-- The pair attached to a star algebra map records its values on {name}`a` and {name}`c`. -/
 @[simp]
 theorem starLiftEquiv_apply (f : OqSL2 q →⋆ₐ[ℂ] B) :
     starLiftEquiv f = ⟨(f (a q), f (c q)), (isSUq2Pair_a_c q).map f⟩ := (rfl)
 
-/-- The star algebra map attached to a pair is `starLift`. -/
+/-- The star algebra map attached to a pair is {name}`starLift`. -/
 @[simp]
 theorem starLiftEquiv_symm_apply (p : {p : B × B // IsSUq2Pair q p.1 p.2}) :
     starLiftEquiv.symm p = starLift p.property := (rfl)
@@ -391,8 +413,8 @@ end StarLift
 
 /-! ### Compatibility with the Hopf structure -/
 
-/-- For real nonzero `q`, the coproduct of `OqSL2 q` is a star homomorphism, so `SU_q(2)` is a
-Hopf star algebra. -/
+/-- For real nonzero {lean}`q`, the coproduct of {lean}`OqSL2 q` is a star homomorphism, so
+$`\operatorname{SU}_q(2)` is a Hopf star algebra. -/
 instance instStarCoalgebra : StarCoalgebra ℂ (OqSL2 q) where
   comul_star x := by
     induction x using OqSL2.induction with
@@ -406,26 +428,28 @@ instance instStarCoalgebra : StarCoalgebra ℂ (OqSL2 q) where
     | add x y hx hy => simp only [star_add, map_add, hx, hy]
     | mul x y hx hy => simp only [star_mul, Bialgebra.comul_mul, hx, hy]
 
-/-- The antipode of `SU_q(2)` is the matrix adjoint of its fundamental matrix:
-`S(u_ij) = u_ji*`. -/
+/-- The antipode of $`\operatorname{SU}_q(2)` is the matrix adjoint of its fundamental matrix:
+$`S(u_{ij}) = u_{ji}^*`. -/
 theorem antipode_fundamentalMatrix (i j : Fin 2) :
     antipode ℂ (fundamentalMatrix q i j) = star (fundamentalMatrix q j i) := by
   fin_cases i <;> fin_cases j <;> simp
 
-/-- The antipode of `a` is `a*`. -/
+/-- The antipode of {name}`a` is $`a^*`. -/
 theorem antipode_a_eq_star : antipode ℂ (a q) = star (a q) := by
   rw [antipode_a, star_a]
 
-/-- The antipode of `c*` is `-q⁻¹ c*`. -/
+/-- The antipode of $`c^*` is $`-q^{-1} c^*`. -/
 theorem antipode_star_c : antipode ℂ (star (c q)) = -q⁻¹ • star (c q) := by
   rw [star_c, map_smul, antipode_b]
 
-/-- In terms of `a` and `c`, the coproduct of `a` is `Δ(a) = a ⊗ a - q c* ⊗ c`. -/
+/-- In terms of {name}`a` and {name}`c`, the coproduct of {name}`a` is
+$`\Delta(a) = a \otimes a - q c^* \otimes c`. -/
 theorem comul_a_eq_star :
     Coalgebra.comul (R := ℂ) (a q) = a q ⊗ₜ[ℂ] a q - (q • star (c q)) ⊗ₜ[ℂ] c q := by
   rw [comul_a, b_eq_neg_smul_star_c, neg_smul, TensorProduct.neg_tmul, sub_eq_add_neg]
 
-/-- In terms of `a` and `c`, the coproduct of `c` is `Δ(c) = c ⊗ a + a* ⊗ c`. -/
+/-- In terms of {name}`a` and {name}`c`, the coproduct of {name}`c` is
+$`\Delta(c) = c \otimes a + a^* \otimes c`. -/
 theorem comul_c_eq_star :
     Coalgebra.comul (R := ℂ) (c q) = c q ⊗ₜ[ℂ] a q + star (a q) ⊗ₜ[ℂ] c q := by
   rw [comul_c, star_a]

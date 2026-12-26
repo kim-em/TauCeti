@@ -9,67 +9,77 @@ public import Mathlib.LinearAlgebra.PiTensorProduct.Dual
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Equivariance
 public import TauCeti.RepresentationTheory.Tensor.Pi.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Commutant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant-tensor bridge for the orthogonal group
 
-Brauer's duality for the orthogonal group says that the commutant of `O(n)` on the tensor power
-`(Rⁿ)^{⊗k}` is the image of the Brauer algebra `B_k(n)`. Its classical proof turns the statement
-about endomorphisms into one about invariant tensors, the first fundamental theorem of invariant
-theory for `O(n)`, and this file carries out that translation.
+Brauer's duality for the orthogonal group says that the commutant of $`O(n)` on the tensor power
+$`(R^n)^{\otimes k}` is the image of the Brauer algebra $`B_k(n)`. Its classical proof turns the
+statement about endomorphisms into one about invariant tensors, the first fundamental theorem of
+invariant theory for $`O(n)`, and this file carries out that translation.
 
-The dot product identifies `Rⁿ` with its dual, so an endomorphism of `(Rⁿ)^{⊗k}` is a tensor with
-`2 * k` slots, indexed by the boundary points `Fin k ⊕ Fin k` of a Brauer diagram: the input slots
-`Sum.inl i` and the output slots `Sum.inr j`. This is the linear equivalence
-`TauCeti.boundaryTensorEquiv`, whose value on `f` has the entry `f_(v, u)` at the labelling
-`Sum.elim u v`. Multiplying `f` by the tensor power of a matrix `A` on the left and of its transpose
-on the right is acting by `A` on all `2 * k` slots. For an orthogonal `A` this is conjugation, so
-`f` commutes with the orthogonal group exactly when its tensor is invariant under the diagonal
-action.
+The dot product identifies $`R^n` with its dual, so an endomorphism of $`(R^n)^{\otimes k}` is a
+tensor with $`2 \cdot k` slots, indexed by the boundary points {forward_lean}`Fin k ⊕ Fin k` of a
+Brauer diagram: the input slots {forward_lean}`Sum.inl i` and the output slots
+{forward_lean}`Sum.inr j`. This is the linear equivalence {forward}`TauCeti.boundaryTensorEquiv`,
+whose value on $`f` has the entry $`f_{v, u}` at the labelling {forward_lean}`Sum.elim u v`.
+Multiplying $`f` by the tensor power of a matrix $`A` on the left and of its transpose on the right
+is acting by $`A` on all $`2 \cdot k` slots. For an orthogonal $`A` this is conjugation, so $`f`
+commutes with the orthogonal group exactly when its tensor is invariant under the diagonal action.
 
-A Brauer diagram `D` gives the **matching tensor** `t_D` of `TauCeti.BrauerDiagram.matchingTensor`:
-the tensor product, over the arcs of `D`, of the copairing `∑ c, e_c ⊗ e_c` placed in the two slots
-of the arc. Expanding the product, it is the sum of the monomial tensors whose labelling is constant
-on the arcs of `D`. The equivalence sends the action of `D` to `t_D`. So the image of the Brauer
-algebra corresponds to the span of the matching tensors, the commutant to the invariant tensors,
-and Brauer's duality on `(Rⁿ)^{⊗k}` is equivalent to the statement that the matching tensors span
-the invariants of `O(n)` in the `2 * k`-th tensor power
-(`TauCeti.range_brauerActionOrth_eq_centralizer_iff`).
+A Brauer diagram $`D` gives the *matching tensor* $`t_D` of
+{forward}`TauCeti.BrauerDiagram.matchingTensor`: the tensor product, over the arcs of $`D`, of the
+copairing $`\sum_c e_c \otimes e_c` placed in the two slots of the arc. Expanding the product, it is
+the sum of the monomial tensors whose labelling is constant on the arcs of $`D`. The equivalence
+sends the action of $`D` to $`t_D`. So the image of the Brauer algebra corresponds to the span of
+the matching tensors, the commutant to the invariant tensors, and Brauer's duality on
+$`(R^n)^{\otimes k}` is equivalent to the statement that the matching tensors span the invariants of
+$`O(n)` in the $`2 \cdot k`-th tensor power
+({forward}`TauCeti.range_brauerActionOrth_eq_centralizer_iff`).
 
 ## Main definitions
 
-* `TauCeti.boundaryTensorBasis`: the monomial basis of the tensor power indexed by the boundary
-  points `Fin k ⊕ Fin k`.
-* `TauCeti.boundaryTensorEquiv`: endomorphisms of `(Rⁿ)^{⊗k}` as tensors on the boundary points.
-* `TauCeti.BrauerDiagram.matchingTensor`: the matching tensor of a Brauer diagram.
+* {forward}`TauCeti.boundaryTensorBasis`: the monomial basis of the tensor power indexed by the
+  boundary points {forward_lean}`Fin k ⊕ Fin k`.
+* {forward}`TauCeti.boundaryTensorEquiv`: endomorphisms of $`(R^n)^{\otimes k}` as tensors on the
+  boundary points.
+* {forward}`TauCeti.BrauerDiagram.matchingTensor`: the matching tensor of a Brauer diagram.
 
 ## Main results
 
-* `TauCeti.boundaryTensorEquiv_eq_sum`: the tensor of `f` is `∑ u, e_u ⊗ f e_u`.
-* `TauCeti.boundaryTensorEquiv_dualTensorHom`: the operator `x ↦ ⟨a, x⟩ w` has the tensor `a ⊗ w`,
-  so the equivalence is the one induced by the dot product.
-* `TauCeti.boundaryTensorEquiv_piTensorProductMap_comp_comp`: multiplying by the tensor powers of
-  a matrix on the outputs and of its transpose on the inputs is the action on all the slots.
-* `TauCeti.boundaryTensorEquiv_tensorPower_mul_mul`: for an element of the orthogonal group,
-  conjugation is the action on all the slots.
-* `TauCeti.boundaryTensorEquiv_mem_invariants_iff`: `f` lies in the commutant of the orthogonal
-  group exactly when its tensor is invariant.
-* `TauCeti.BrauerDiagram.reindex_matchingTensor`: permuting the slots permutes the matching tensors.
-* `TauCeti.BrauerDiagram.piTensorProductMap_matchingTensor` and
-  `TauCeti.BrauerDiagram.matchingTensor_mem_invariants`: the matching tensors are invariant.
-* `TauCeti.boundaryTensorEquiv_brauerActionOrth_of`: a diagram acts through its matching tensor.
-* `TauCeti.range_brauerActionOrth_eq_centralizer_iff`: **the bridge**, from Brauer's duality to the
-  spanning of the invariant tensors by the matching tensors.
-* `TauCeti.invariants_eq_span_matchingTensor_two`: over a field of characteristic zero, the matching
-  tensors span the invariants on two strands.
+* {forward}`TauCeti.boundaryTensorEquiv_eq_sum`: the tensor of $`f` is $`\sum_u e_u \otimes f(e_u)`.
+* {forward}`TauCeti.boundaryTensorEquiv_dualTensorHom`: the operator
+  $`x \mapsto \langle a, x\rangle w` has the tensor $`a \otimes w`, so the equivalence is the one
+  induced by the dot product.
+* {forward}`TauCeti.boundaryTensorEquiv_piTensorProductMap_comp_comp`: multiplying by the tensor
+  powers of a matrix on the outputs and of its transpose on the inputs is the action on all the
+  slots.
+* {forward}`TauCeti.boundaryTensorEquiv_tensorPower_mul_mul`: for an element of the orthogonal
+  group, conjugation is the action on all the slots.
+* {forward}`TauCeti.boundaryTensorEquiv_mem_invariants_iff`: $`f` lies in the commutant of the
+  orthogonal group exactly when its tensor is invariant.
+* {forward}`TauCeti.BrauerDiagram.reindex_matchingTensor`: permuting the slots permutes the matching
+  tensors.
+* {forward}`TauCeti.BrauerDiagram.piTensorProductMap_matchingTensor` and
+  {forward}`TauCeti.BrauerDiagram.matchingTensor_mem_invariants`: the matching tensors are
+  invariant.
+* {forward}`TauCeti.boundaryTensorEquiv_brauerActionOrth_of`: a diagram acts through its matching
+  tensor.
+* {forward}`TauCeti.range_brauerActionOrth_eq_centralizer_iff`: *the bridge*, from Brauer's duality
+  to the spanning of the invariant tensors by the matching tensors.
+* {forward}`TauCeti.invariants_eq_span_matchingTensor_two`: over a field of characteristic zero, the
+  matching tensors span the invariants on two strands.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §5.3.2 and §10.1.
-* S. Doty and J. Hu, *Schur-Weyl duality for orthogonal groups*, Proc. London Math. Soc. 98 (2009),
+* S. Doty and J. Hu, _Schur-Weyl duality for orthogonal groups_, Proc. London Math. Soc. 98 (2009),
   679-713.
 -/
 
@@ -85,9 +95,9 @@ section CommSemiring
 
 variable (R : Type u) [CommSemiring R] (n k : ℕ)
 
-/-- The monomial basis of the tensor power of `Rⁿ` with one slot for each boundary point of a Brauer
-diagram on `k` strands: the basis vector at a labelling `ℓ` is the pure tensor whose factor at the
-boundary point `x` is the `ℓ x`-th standard basis vector. -/
+/-- The monomial basis of the tensor power of $`R^n` with one slot for each boundary point of a
+Brauer diagram on {lean}`k` strands: the basis vector at a labelling $`\mathcal{l}` is the pure
+tensor whose factor at the boundary point $`x` is the $`\mathcal{l} x`-th standard basis vector. -/
 noncomputable def boundaryTensorBasis :
     Module.Basis (Fin k ⊕ Fin k → Fin n) R (⨂[R] _ : Fin k ⊕ Fin k, Fin n → R) :=
   Basis.piTensorProduct fun _ => Pi.basisFun R (Fin n)
@@ -131,19 +141,20 @@ theorem repr_tmulEquiv_tmul (a x : ⨂[R] _ : Fin k, Fin n → R) (u v : Fin k �
       ring
 
 /-- Two boundary tensors are equal when their coordinates agree at every labelling
-`Sum.elim u v`. -/
+{forward_lean}`Sum.elim u v`. -/
 private theorem boundaryTensor_ext {x y : ⨂[R] _ : Fin k ⊕ Fin k, Fin n → R}
     (h : ∀ u v, (boundaryTensorBasis R n k).repr x (Sum.elim u v) =
       (boundaryTensorBasis R n k).repr y (Sum.elim u v)) : x = y :=
   (boundaryTensorBasis R n k).ext_elem fun ℓ => by
     simpa only [Sum.elim_comp_inl_inr] using h (ℓ ∘ Sum.inl) (ℓ ∘ Sum.inr)
 
-/-- **An endomorphism of `(Rⁿ)^{⊗k}` as a tensor with `2 * k` slots**, indexed by the boundary
-points of a Brauer diagram. It is Mathlib's contraction `dualTensorHomEquivOfBasis` of
-`Module.Dual R T ⊗[R] T` for `T = (Rⁿ)^{⊗k}`, followed by the identification of `T` with its dual
-through the monomial basis and by the concatenation `PiTensorProduct.tmulEquiv` of the input slots
-and the output slots. By `TauCeti.boundaryTensorEquiv_dualTensorHom` the identification of `T` with
-its dual is the one induced by the dot product on `Rⁿ`. -/
+/-- *An endomorphism of $`(R^n)^{\otimes k}` as a tensor with $`2 \cdot k` slots*, indexed by the
+boundary points of a Brauer diagram. It is Mathlib's contraction {name}`dualTensorHomEquivOfBasis`
+of $`\operatorname{Dual}_R(T) \otimes_R T` for $`T = (R^n)^{\otimes k}`, followed by the
+identification of $`T` with its dual through the monomial basis and by the concatenation
+{name}`PiTensorProduct.tmulEquiv` of the input slots and the output slots. By
+{forward}`TauCeti.boundaryTensorEquiv_dualTensorHom` the identification of $`T` with its dual is the
+one induced by the dot product on $`R^n`. -/
 noncomputable def boundaryTensorEquiv :
     Module.End R (⨂[R] _ : Fin k, Fin n → R) ≃ₗ[R] ⨂[R] _ : Fin k ⊕ Fin k, Fin n → R :=
   (dualTensorHomEquivOfBasis (tensorPowerBasis R n k)).symm.trans
@@ -152,8 +163,8 @@ noncomputable def boundaryTensorEquiv :
 
 variable {R n k}
 
-/-- The tensor of `f` is the sum over the monomial basis of the tensor products `e_u ⊗ f e_u` of the
-inputs with their images. -/
+/-- The tensor of {lean}`f` is the sum over the monomial basis of the tensor products
+$`e_u \otimes f e_u` of the inputs with their images. -/
 theorem boundaryTensorEquiv_eq_sum (f : Module.End R (⨂[R] _ : Fin k, Fin n → R)) :
     boundaryTensorEquiv R n k f =
       ∑ u, PiTensorProduct.tmulEquiv R (Fin n → R)
@@ -174,9 +185,9 @@ theorem boundaryTensorEquiv_eq_sum (f : Module.End R (⨂[R] _ : Fin k, Fin n �
   rw [TensorProduct.congr_tmul, LinearEquiv.refl_apply, ← Module.Basis.toDualEquiv_apply,
     LinearEquiv.symm_apply_apply]
 
-/-- The entries of the tensor of `f` are the entries of the matrix of `f`: the entry at the
-labelling `Sum.elim u v`, with `u` on the input slots and `v` on the output slots, is the
-coefficient of the basis tensor `e_v` in `f e_u`. -/
+/-- The entries of the tensor of {lean}`f` are the entries of the matrix of {lean}`f`: the entry at
+the labelling {lean}`Sum.elim u v`, with {lean}`u` on the input slots and {lean}`v` on the output
+slots, is the coefficient of the basis tensor $`e_v` in $`f e_u`. -/
 @[simp]
 theorem repr_boundaryTensorEquiv (f : Module.End R (⨂[R] _ : Fin k, Fin n → R))
     (u v : Fin k → Fin n) :
@@ -197,11 +208,11 @@ private theorem repr_piTensorProductMap (A : Matrix (Fin n) (Fin n) R)
   simpa only [boundaryTensorBasis, Matrix.mulVec, dotProduct, Matrix.kroneckerPower_apply] using
     (congrFun h ℓ).symm
 
-/-- **Two-sided multiplication is the action on all the slots.** Composing `f` with the tensor power
-of `A` on the outputs and of its transpose on the inputs applies `A` in all `2 * k` slots of the
-tensor of `f`. The inputs carry the transpose because the input slots of the tensor are identified
-with the dual through the dot product. For an orthogonal `A` this is conjugation
-(`TauCeti.boundaryTensorEquiv_tensorPower_mul_mul`). -/
+/-- *Two-sided multiplication is the action on all the slots.* Composing {lean}`f` with the tensor
+power of {lean}`A` on the outputs and of its transpose on the inputs applies {lean}`A` in all
+$`2 \cdot k` slots of the tensor of {lean}`f`. The inputs carry the transpose because the input
+slots of the tensor are identified with the dual through the dot product. For an orthogonal
+{lean}`A` this is conjugation ({forward}`TauCeti.boundaryTensorEquiv_tensorPower_mul_mul`). -/
 theorem boundaryTensorEquiv_piTensorProductMap_comp_comp (A : Matrix (Fin n) (Fin n) R)
     (f : Module.End R (⨂[R] _ : Fin k, Fin n → R)) :
     boundaryTensorEquiv R n k
@@ -229,15 +240,16 @@ theorem boundaryTensorEquiv_piTensorProductMap_comp_comp (A : Matrix (Fin n) (Fi
 namespace BrauerDiagram
 
 variable (R n) in
-/-- **The matching tensor of a Brauer diagram**: the tensor product, over the arcs of `D`, of the
-copairing `∑ c, e_c ⊗ e_c` of the dot product placed in the two slots of the arc. Expanding the
-product, it is the sum of the monomial tensors whose labelling is constant on the arcs of `D`
-(`TauCeti.BrauerDiagram.matchingTensor_eq_sum_tprod` indexes this sum by the labels of the arcs). -/
+/-- *The matching tensor of a Brauer diagram*: the tensor product, over the arcs of {lean}`D`, of
+the copairing $`\sum_c e_c \otimes e_c` of the dot product placed in the two slots of the arc.
+Expanding the product, it is the sum of the monomial tensors whose labelling is constant on the arcs
+of {lean}`D` ({forward}`TauCeti.BrauerDiagram.matchingTensor_eq_sum_tprod` indexes this sum by the
+labels of the arcs). -/
 noncomputable def matchingTensor (D : BrauerDiagram k) : ⨂[R] _ : Fin k ⊕ Fin k, Fin n → R :=
   ∑ m with D.IsConstantOnArcs m, boundaryTensorBasis R n k m
 
-/-- The entry of a matching tensor at a labelling is `1` when the labelling is constant on the arcs
-of the diagram, and `0` otherwise. -/
+/-- The entry of a matching tensor at a labelling is $`1` when the labelling is constant on the arcs
+of the diagram, and $`0` otherwise. -/
 @[simp]
 theorem repr_matchingTensor (D : BrauerDiagram k) (ℓ : Fin k ⊕ Fin k → Fin n) :
     (boundaryTensorBasis R n k).repr (D.matchingTensor R n) ℓ =
@@ -245,7 +257,7 @@ theorem repr_matchingTensor (D : BrauerDiagram k) (ℓ : Fin k ⊕ Fin k → Fin
   simp only [matchingTensor, map_sum, Module.Basis.repr_self, sum_apply,
     Finsupp.single_apply, Finset.sum_ite_eq, Finset.mem_filter, Finset.mem_univ, true_and]
 
-/-- **The matching tensor as a product over the arcs.** A labelling constant on the arcs is a free
+/-- *The matching tensor as a product over the arcs.* A labelling constant on the arcs is a free
 choice of one label per arc, so the matching tensor is the sum, over these choices, of the pure
 tensors carrying at each slot the basis vector of the label of its arc. -/
 theorem matchingTensor_eq_sum_tprod (D : BrauerDiagram k) :
@@ -256,8 +268,9 @@ theorem matchingTensor_eq_sum_tprod (D : BrauerDiagram k) :
     ← (D.isConstantOnArcsEquiv (ι := Fin n)).symm.sum_comp]
   exact Fintype.sum_congr _ _ fun g => boundaryTensorBasis_apply R n k _
 
-/-- **Permuting the slots permutes the matching tensors.** Reindexing the matching tensor of `D` by
-a permutation `π` of the slots gives the matching tensor of the diagram transported along `π`. -/
+/-- *Permuting the slots permutes the matching tensors.* Reindexing the matching tensor of {lean}`D`
+by a permutation {lean}`π` of the slots gives the matching tensor of the diagram transported along
+{lean}`π`. -/
 theorem reindex_matchingTensor (π : Equiv.Perm (Fin k ⊕ Fin k)) (D : BrauerDiagram k) :
     PiTensorProduct.reindex R (fun _ => Fin n → R) π (D.matchingTensor R n) =
       matchingTensor R n (PerfectMatching.congr π D) := by
@@ -267,16 +280,16 @@ theorem reindex_matchingTensor (π : Equiv.Perm (Fin k ⊕ Fin k)) (D : BrauerDi
     exact (isConstantOnArcs_congr_comp_symm_iff π D m).symm
   · simp [PiTensorProduct.reindex_tprod, Equiv.arrowCongr]
 
-/-- Renaming the input and output slots by permutations `σ` and `τ` carries the matching tensor of
-`D` to the matching tensor of the relabelled diagram. -/
+/-- Renaming the input and output slots by permutations {lean}`σ` and {lean}`τ` carries the matching
+tensor of {lean}`D` to the matching tensor of the relabelled diagram. -/
 theorem matchingTensor_relabel (D : BrauerDiagram k) (σ τ : Equiv.Perm (Fin k)) :
     (D.relabel σ τ).matchingTensor R n =
       PiTensorProduct.reindex R (fun _ => Fin n → R) (Equiv.Perm.sumCongr σ τ)
         (D.matchingTensor R n) := by
   rw [relabel_def, reindex_matchingTensor]
 
-/-- **The matching tensors are invariant.** A matrix `A` with `A * Aᵀ = 1`, acting in every slot,
-fixes each matching tensor. -/
+/-- *The matching tensors are invariant.* A matrix {lean}`A` with $`A \cdot A^T = 1`, acting in
+every slot, fixes each matching tensor. -/
 theorem piTensorProductMap_matchingTensor (D : BrauerDiagram k) {A : Matrix (Fin n) (Fin n) R}
     (hA : A * Aᵀ = 1) :
     PiTensorProduct.map (fun _ => A.mulVecLin) (D.matchingTensor R n) = D.matchingTensor R n := by
@@ -287,8 +300,8 @@ theorem piTensorProductMap_matchingTensor (D : BrauerDiagram k) {A : Matrix (Fin
 
 end BrauerDiagram
 
-/-- **A Brauer diagram acts through its matching tensor.** The tensor of the operator by which `D`
-acts on `(Rⁿ)^{⊗k}` is the matching tensor of `D`. -/
+/-- *A Brauer diagram acts through its matching tensor.* The tensor of the operator by which
+{lean}`D` acts on $`(R^n)^{\otimes k}` is the matching tensor of {lean}`D`. -/
 @[simp]
 theorem boundaryTensorEquiv_brauerActionOrth_of (D : BrauerDiagram k) :
     boundaryTensorEquiv R n k (brauerActionOrth R n k (BrauerAlgebra.of D)) =
@@ -298,9 +311,9 @@ theorem boundaryTensorEquiv_brauerActionOrth_of (D : BrauerDiagram k) :
     BrauerDiagram.repr_matchingTensor, BrauerDiagram.orthogonalActionMatrix_apply]
 
 variable (R n k) in
-/-- **The image of the Brauer algebra is the span of the matching tensors.** Under
-`TauCeti.boundaryTensorEquiv`, the operators by which the Brauer algebra acts correspond to the
-combinations of matching tensors. -/
+/-- *The image of the Brauer algebra is the span of the matching tensors.* Under
+{name}`TauCeti.boundaryTensorEquiv`, the operators by which the Brauer algebra acts correspond to
+the combinations of matching tensors. -/
 theorem map_range_brauerActionOrth :
     (Subalgebra.toSubmodule (brauerActionOrth R n k).range).map
         (boundaryTensorEquiv R n k).toLinearMap =
@@ -321,12 +334,14 @@ section CommRing
 
 variable {R : Type u} [CommRing R] {n k : ℕ}
 
-/-- **The tensor of a rank-one operator.** For a pure tensor `a` and a tensor `w`, the operator
-`x ↦ ⟨a, x⟩ w`, where `⟨a, -⟩` is the product over the slots of the dot products with the factors of
-`a`, has the tensor `a ⊗ w`. Since pure tensors span, this says that
-`TauCeti.boundaryTensorEquiv` identifies `End T` with `Dual T ⊗ T`, the dual `Dual T` with the
-tensor power of `Dual V`, and `Dual V` with `V` by the dot product
-`TauCeti.stdOrthogonalRepToDual` in every input slot, for `V = Rⁿ` and `T = V^{⊗k}`. -/
+/-- *The tensor of a rank-one operator.* For a pure tensor {lean}`a` and a tensor {lean}`w`, the
+operator $`x \mapsto \langle a, x\rangle w`, where $`\langle a, -\rangle` is the product over the
+slots of the dot products with the factors of {lean}`a`, has the tensor $`a \otimes w`. Since pure
+tensors span, this says that {name}`TauCeti.boundaryTensorEquiv` identifies $`\operatorname{End} T`
+with $`\operatorname{Dual}(T) \otimes T`, the dual $`\operatorname{Dual}(T)` with the tensor power
+of $`\operatorname{Dual}(V)`, and $`\operatorname{Dual}(V)` with $`V` by the dot product
+{name}`TauCeti.stdOrthogonalRepToDual` in every input slot, for $`V = R^n` and $`T = V^{\otimes k}`.
+-/
 theorem boundaryTensorEquiv_dualTensorHom (a : Fin k → Fin n → R) (w : ⨂[R] _ : Fin k, Fin n → R) :
     boundaryTensorEquiv R n k (dualTensorHom R _ _
         (PiTensorProduct.dualDistrib (PiTensorProduct.tprod R fun i =>
@@ -344,8 +359,9 @@ theorem boundaryTensorEquiv_dualTensorHom (a : Fin k → Fin n → R) (w : ⨂[R
       (tensorPowerBasis R n k), LinearEquiv.symm_apply_apply, LinearEquiv.trans_apply,
     TensorProduct.congr_tmul, hdual, LinearEquiv.symm_apply_apply, LinearEquiv.refl_apply]
 
-/-- **Equivariance of the identification.** For `g` in the orthogonal group, conjugating `f` by the
-action of `g` on `(Rⁿ)^{⊗k}` acts on the tensor of `f` by `g` in all `2 * k` slots. -/
+/-- *Equivariance of the identification.* For {lean}`g` in the orthogonal group, conjugating
+{lean}`f` by the action of {lean}`g` on $`(R^n)^{\otimes k}` acts on the tensor of {lean}`f` by
+{lean}`g` in all $`2 \cdot k` slots. -/
 theorem boundaryTensorEquiv_tensorPower_mul_mul (g : Matrix.orthogonalGroup (Fin n) R)
     (f : Module.End R (⨂[R] _ : Fin k, Fin n → R)) :
     boundaryTensorEquiv R n k
@@ -357,9 +373,9 @@ theorem boundaryTensorEquiv_tensorPower_mul_mul (g : Matrix.orthogonalGroup (Fin
     LinearMap.comp_assoc]
   exact boundaryTensorEquiv_piTensorProductMap_comp_comp _ f
 
-/-- **The commutant is the invariant tensors.** An endomorphism of `(Rⁿ)^{⊗k}` commutes with the
-orthogonal group exactly when its tensor is invariant under the diagonal action on the `2 * k`
-slots. -/
+/-- *The commutant is the invariant tensors.* An endomorphism of $`(R^n)^{\otimes k}` commutes with
+the orthogonal group exactly when its tensor is invariant under the diagonal action on the
+$`2 \cdot k` slots. -/
 theorem boundaryTensorEquiv_mem_invariants_iff (f : Module.End R (⨂[R] _ : Fin k, Fin n → R)) :
     boundaryTensorEquiv R n k f ∈
         (Representation.piTensorProduct fun _ : Fin k ⊕ Fin k => stdOrthogonalRep R n).invariants ↔
@@ -376,7 +392,7 @@ theorem boundaryTensorEquiv_mem_invariants_iff (f : Module.End R (⨂[R] _ : Fin
       _ = f * T g := by rw [← mul_assoc, hconj]
   · rw [← boundaryTensorEquiv_tensorPower_mul_mul, h _ ⟨g, rfl⟩, mul_assoc, hT', mul_one]
 
-/-- **The matching tensors are invariant under the orthogonal group.** -/
+/-- *The matching tensors are invariant under the orthogonal group.* -/
 theorem BrauerDiagram.matchingTensor_mem_invariants (D : BrauerDiagram k) :
     D.matchingTensor R n ∈
       (Representation.piTensorProduct fun _ : Fin k ⊕ Fin k => stdOrthogonalRep R n).invariants :=
@@ -386,9 +402,9 @@ theorem BrauerDiagram.matchingTensor_mem_invariants (D : BrauerDiagram k) :
         (Fin n) R).mp g.property)
 
 variable (R n k) in
-/-- **The commutant corresponds to the invariant tensors**, as submodules: the image under
-`TauCeti.boundaryTensorEquiv` of the commutant of the orthogonal group on `(Rⁿ)^{⊗k}` is the space
-of invariants of the diagonal action on the `2 * k` slots. -/
+/-- *The commutant corresponds to the invariant tensors*, as submodules: the image under
+{name}`TauCeti.boundaryTensorEquiv` of the commutant of the orthogonal group on $`(R^n)^{\otimes k}`
+is the space of invariants of the diagonal action on the $`2 \cdot k` slots. -/
 theorem map_centralizer_tensorPower :
     (Subalgebra.toSubmodule
         (Subalgebra.centralizer R (Set.range ((stdOrthogonalRep R n).tensorPower k)))).map
@@ -404,9 +420,9 @@ theorem map_centralizer_tensorPower :
     exact (boundaryTensorEquiv_mem_invariants_iff _).mp (by simpa using hx)
 
 variable (R n k) in
-/-- **The invariant-tensor bridge.** The image of the Brauer algebra `B_k(n)` is the whole commutant
-of the orthogonal group on `(Rⁿ)^{⊗k}` if and only if the matching tensors span the invariants of
-the orthogonal group in the tensor power with `2 * k` slots. -/
+/-- *The invariant-tensor bridge.* The image of the Brauer algebra $`B_k(n)` is the whole commutant
+of the orthogonal group on $`(R^n)^{\otimes k}` if and only if the matching tensors span the
+invariants of the orthogonal group in the tensor power with $`2 \cdot k` slots. -/
 theorem range_brauerActionOrth_eq_centralizer_iff :
     (brauerActionOrth R n k).range =
         Subalgebra.centralizer R (Set.range ((stdOrthogonalRep R n).tensorPower k)) ↔
@@ -416,7 +432,7 @@ theorem range_brauerActionOrth_eq_centralizer_iff :
   refine ⟨fun h => by rw [h], fun h => Subalgebra.toSubmodule_injective ?_⟩
   exact Submodule.map_injective_of_injective (boundaryTensorEquiv R n k).injective h
 
-/-- **The tensor theorem on two strands.** Over a field of characteristic zero, the invariants of
+/-- *The tensor theorem on two strands.* Over a field of characteristic zero, the invariants of
 the orthogonal group in the fourth tensor power of the standard module are spanned by the three
 matching tensors, by Brauer's duality on the tensor square. -/
 theorem invariants_eq_span_matchingTensor_two (K : Type u) [Field K] [CharZero K] (n : ℕ) :

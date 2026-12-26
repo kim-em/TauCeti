@@ -8,22 +8,24 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Correspondence
 import TauCeti.GroupTheory.SemidirectProduct.CyclicCoset
 
+set_option doc.verso true
+
 /-!
 # The degree bound for the cyclic Glauberman correspondence
 
-For a finite cyclic group `S` acting coprimely on a finite group `Γ`, put
-`C = FixedPoints.subgroup S Γ`. If `χ` is an invariant irreducible character and `χ*` its
-cyclic correspondent, then `χ(1)` divides `|Γ : C| χ*(1)`. We express divisibility by a
-natural multiplier, over any algebraically closed field of characteristic zero.
+For a finite cyclic group $`S` acting coprimely on a finite group $`\Gamma`, put $`C` equal to
+{name}`FixedPoints.subgroup` $`S` $`\Gamma`. If $`\chi` is an invariant irreducible character and
+$`\chi^*` its cyclic correspondent, then $`\chi(1)` divides $`|\Gamma : C| \chi\cdot(1)`. We express
+divisibility by a natural multiplier, over any algebraically closed field of characteristic zero.
 
 The ratio is an algebraic integer: up to Glauberman's sign it is the central character of
-the canonical extension evaluated on the conjugacy class of a generator of `S`. Its
+the canonical extension evaluated on the conjugacy class of a generator of $`S`. Its
 rationality then gives the natural multiplier. This is the cyclic case of the degree
 relation for the Glauberman correspondence of solvable acting groups.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Theorem 5 (e), p. 1480.
 -/
 
@@ -36,8 +38,8 @@ namespace TauCeti
 variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Group S]
   [MulDistribMulAction S Γ] [Finite Γ] [Finite S] [IsCyclic S] {χ : Γ → k}
 
-/-- The degree ratio `|Γ : C| χ*(1) / χ(1)` of the cyclic Glauberman correspondence is an
-algebraic integer. -/
+/-- The degree ratio $`|\Gamma : C| \chi\cdot(1) / \chi(1)` of the cyclic Glauberman correspondence
+is an algebraic integer. -/
 theorem isIntegral_index_mul_cyclicCorrespondent_one_div
     (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hχ : χ ∈ invariantIrreducibleCharacters k S Γ) :
@@ -67,7 +69,7 @@ theorem isIntegral_index_mul_cyclicCorrespondent_one_div
   · simpa only [Units.val_neg, Units.val_one, Int.cast_neg, Int.cast_one, neg_one_mul,
       mul_neg, neg_div, neg_neg] using hz.neg
 
-/-- **The cyclic Glauberman degree bound.** The degree of an invariant irreducible character
+/-- *The cyclic Glauberman degree bound.* The degree of an invariant irreducible character
 divides the fixed-subgroup index times the degree of its cyclic correspondent. -/
 theorem index_mul_cyclicCorrespondent_one_eq_nat_mul
     (hcop : (Nat.card Γ).Coprime (Nat.card S))

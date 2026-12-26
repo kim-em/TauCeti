@@ -9,96 +9,113 @@ public import TauCeti.GroupTheory.ClassEquation
 public import TauCeti.GroupTheory.Subgroup.Centralizer
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.MultiplicationMatrix
 import Mathlib.Data.List.GetD
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable conjugacy-class data
 
-The class-algebra theory of a finite group is indexed by `ConjClasses G`, a quotient type. For
-`[Fintype G] [DecidableEq G]`, Mathlib makes it a `Fintype` with decidable equality, but nothing
-numbers the classes or picks a representative of each. The Burnside--Dixon--Schneider
-character-table algorithm needs both, because its input is the array of structure constants `aᵢⱼₖ`
-and its output is a table whose rows and columns are numbered.
+The class-algebra theory of a finite group is indexed by {name}`ConjClasses` $`G`, a quotient type.
+For a finite $`G` with decidable equality, Mathlib makes it a {name}`Fintype` with decidable
+equality, but nothing numbers the classes or picks a representative of each. The
+Burnside--Dixon--Schneider character-table algorithm needs both, because its input is the array of
+structure constants $`a_{ijk}` and its output is a table whose rows and columns are numbered.
 
-This file supplies the missing numbering. A `TauCeti.ClassData G` is a list of elements of `G`, one
-from each conjugacy class; the two fields say that no two entries are conjugate and that every
-element of `G` is conjugate to an entry. From those two facts alone the whole indexing API follows:
-a representative `d.rep i` for each `i : Fin d.numClasses`, an inverse `d.index g` computed by a
-list search, and the equivalence `d.equivConjClasses : Fin d.numClasses ≃ ConjClasses G` that
-transports statements about `ConjClasses G` to the numbering. All of these are genuine `def`s: the
-numbering data itself asks only for `[Group G]`, the searches computed from it for a decidable
-conjugacy relation, the classes as `Finset`s for `[Fintype G]`, and `TauCeti.ClassData.ofList`
-builds class data from any list that meets every conjugacy class.
+This file supplies the missing numbering. A {forward}`TauCeti.ClassData` $`G` is a list of elements
+of $`G`, one from each conjugacy class; the two fields say that no two entries are conjugate and
+that every element of $`G` is conjugate to an entry. From those two facts alone the whole indexing
+API follows: a representative {forward}`TauCeti.ClassData.rep` of $`d` at $`i` for each $`i` in
+{name}`Fin` of {forward}`TauCeti.ClassData.numClasses` of $`d`, an inverse
+{forward}`TauCeti.ClassData.index` of $`d` at $`g` computed by a list search, and the equivalence
+{forward}`TauCeti.ClassData.equivConjClasses` of $`d` between {name}`Fin` of
+{forward}`TauCeti.ClassData.numClasses` of $`d` and {name}`ConjClasses` $`G` that transports
+statements about {name}`ConjClasses` $`G` to the numbering. All of these are genuine definitions:
+the numbering data itself asks only for {forward_lean}`[Group G]`, the searches computed from it
+for a decidable conjugacy relation, the classes as {name}`Finset`s for {forward_lean}`[Fintype G]`,
+and {forward}`TauCeti.ClassData.ofList` builds class data from any list that meets every
+conjugacy class.
 
-For a group too large to enumerate, `TauCeti.ClassData.ofSumIndexCentralizer` builds class data
-from a pairwise nonconjugate list by the class equation instead: the list meets every class as soon
-as the centralizer indices of its entries sum to the order of the group. `TauCeti.ClassData.map`
-transports class data along a multiplicative equivalence, keeping the numbering, so that class data
-computed in a concrete model of a group applies to any group identified with it. Its
-representatives, numbering and classes are the images under the equivalence, and its
-`equivConjClasses` is that of the original followed by `MulEquiv.conjClassesEquiv`.
+For a group too large to enumerate, {forward}`TauCeti.ClassData.ofSumIndexCentralizer` builds class
+data from a pairwise nonconjugate list by the class equation instead: the list meets every class as
+soon as the centralizer indices of its entries sum to the order of the group.
+{forward}`TauCeti.ClassData.map` transports class data along a multiplicative equivalence, keeping
+the numbering, so that class data computed in a concrete model of a group applies to any group
+identified with it. Its representatives, numbering and classes are the images under the equivalence,
+and its {forward (full := TauCeti.ClassData.equivConjClasses)}`equivConjClasses` is that of the
+original followed by {name}`MulEquiv.conjClassesEquiv`.
 
 On top of the numbering the file gives the two computational objects the algorithm consumes: the
-structure constants `d.structureConstant i j k`, counted by a single scan of the `i`-th class rather
-than by the double scan of the definition, and the class-multiplication matrices
-`d.classMultMatrix i` over `Fin d.numClasses`. Both are proved equal to their `ConjClasses`-indexed
-counterparts `TauCeti.structureConstant` and `TauCeti.classMultMatrix`, so the theory built on the
-latter — in particular the eigenrow characterization of the central characters — applies verbatim
-to the computed data.
+structure constants {forward}`TauCeti.ClassData.structureConstant` of $`d` at $`i, j, k`, counted by
+a single scan of the $`i`-th class rather than by the double scan of the definition, and the
+class-multiplication matrices {forward}`TauCeti.ClassData.classMultMatrix` of $`d` at $`i` over
+{name}`Fin` of {forward}`TauCeti.ClassData.numClasses` of $`d`. Both are proved equal to their
+{name}`ConjClasses`-indexed counterparts {name}`TauCeti.structureConstant` and
+{name}`TauCeti.classMultMatrix`, so the theory built on the latter — in particular the eigenrow
+characterization of the central characters — applies verbatim to the computed data.
 
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral` works the dihedral group of
-order `8` as a closed instance of everything here.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral` works the
+dihedral group of order $`8` as a closed instance of everything here.
 
 ## Main definitions
 
-* `TauCeti.ClassData`: a numbered list of conjugacy-class representatives of a group.
-* `TauCeti.ClassData.ofList`: such a list, extracted from any list meeting every conjugacy class.
-* `TauCeti.ClassData.ofSumIndexCentralizer`: a pairwise nonconjugate list whose centralizer indices
-  sum to the order of the group, as class data.
-* `TauCeti.ClassData.map`: class data transported along a multiplicative equivalence.
-* `TauCeti.ClassData.index`, `TauCeti.ClassData.rep`: the numbering and its representatives.
-* `TauCeti.ClassData.equivConjClasses`: the numbering as an equivalence with `ConjClasses G`.
-* `TauCeti.ClassData.centralizerRepMapEquiv`: multiplicative equivalence between centralizers of
-  corresponding representatives under `TauCeti.ClassData.map`.
-* `TauCeti.ClassData.rowsOfMap`: the rows of a numbered matrix, mapped entrywise into another type.
-* `TauCeti.ClassData.reindexTableOfMap`: map the entries of a numbered table and reindex it by the
-  conjugacy classes.
-* `TauCeti.ClassData.classFinset`, `TauCeti.ClassData.classes`: the `i`-th conjugacy class and the
-  executable list of all conjugacy classes.
-* `TauCeti.ClassData.structureConstant`, `TauCeti.ClassData.structureConstantTable`,
-  `TauCeti.ClassData.classMultMatrix`: the single-scan structure constants, tabulated, and the
-  matrices they assemble.
-* `TauCeti.ClassData.structureConstantTableOfClasses`: the class-table counting formula for
+* {forward}`TauCeti.ClassData`: a numbered list of conjugacy-class representatives of a group.
+* {forward}`TauCeti.ClassData.ofList`: such a list, extracted from any list meeting every conjugacy
+  class.
+* {forward}`TauCeti.ClassData.ofSumIndexCentralizer`: a pairwise nonconjugate list whose centralizer
+  indices sum to the order of the group, as class data.
+* {forward}`TauCeti.ClassData.map`: class data transported along a multiplicative equivalence.
+* {forward}`TauCeti.ClassData.index`, {forward}`TauCeti.ClassData.rep`: the numbering and its
+  representatives.
+* {forward}`TauCeti.ClassData.equivConjClasses`: the numbering as an equivalence with
+  {name}`ConjClasses` $`G`.
+* {forward}`TauCeti.ClassData.centralizerRepMapEquiv`: multiplicative equivalence between
+  centralizers of corresponding representatives under {forward}`TauCeti.ClassData.map`.
+* {forward}`TauCeti.ClassData.rowsOfMap`: the rows of a numbered matrix, mapped entrywise into
+  another type.
+* {forward}`TauCeti.ClassData.reindexTableOfMap`: map the entries of a numbered table and reindex it
+  by the conjugacy classes.
+* {forward}`TauCeti.ClassData.classFinset`, {forward}`TauCeti.ClassData.classes`: the $`i`-th
+  conjugacy class and the executable list of all conjugacy classes.
+* {forward}`TauCeti.ClassData.structureConstant`,
+  {forward}`TauCeti.ClassData.structureConstantTable`, {forward}`TauCeti.ClassData.classMultMatrix`:
+  the single-scan structure constants, tabulated, and the matrices they assemble.
+* {forward}`TauCeti.ClassData.structureConstantTableOfClasses`: the class-table counting formula for
   supplied lists of elements and finite sets, computed by membership tests; on the
   representatives and classes of class data it is the table of structure constants.
 
 ## Main results
 
-* `TauCeti.ClassData.classOf_bijective`: `d.classOf` is a bijection onto `ConjClasses G` without
-  assuming decidable conjugacy.
-* `TauCeti.ClassData.classOf_eq_mk_iff`: decidability-free conjugacy characterization of
-  `d.classOf i = ConjClasses.mk g`.
-* `TauCeti.ClassData.numClasses_eq_card_conjClasses`: the numbering has the expected length.
-* `TauCeti.ClassData.sum_index_centralizer_reps`: the class equation, read on the representatives.
-* `TauCeti.ClassData.index_map`, `TauCeti.ClassData.equivConjClasses_map`,
-  `TauCeti.ClassData.classFinset_map`, `TauCeti.ClassData.orderOf_rep_map`,
-  `TauCeti.ClassData.index_centralizer_rep_map`, `TauCeti.ClassData.card_centralizer_rep_map`:
-  transported class data numbers the image of an element, and of a class, as the original numbers
-  the element and the class, and preserves representative orders and centralizer indices and
-  orders.
-* `TauCeti.ClassData.exists_mem_classes`, `TauCeti.ClassData.pairwise_disjoint_classes`: the
-  executable list covers the group and its entries are pairwise disjoint.
-* `TauCeti.ClassData.sum_card_classFinset`: the numbered classes partition the group.
-* `TauCeti.ClassData.classes_eq_map_image`,
-  `TauCeti.ClassData.structureConstantTable_eq_ofClasses`: the classes are the conjugation orbits
-  of the representatives, and the table can be computed from them. For a concrete group this is
-  much cheaper for the kernel to evaluate than the search-based definitions.
-* `TauCeti.ClassData.structureConstant_eq` and
-  `TauCeti.ClassData.classMultMatrix_eq_submatrix`: the computed constants and matrices are the
-  ones the theory uses, renumbered.
+* {forward}`TauCeti.ClassData.classOf_bijective`: {forward}`TauCeti.ClassData.classOf` of $`d` is a
+  bijection onto {name}`ConjClasses` $`G` without assuming decidable conjugacy.
+* {forward}`TauCeti.ClassData.classOf_eq_mk_iff`: decidability-free conjugacy characterization of
+  the equation stating that {forward}`TauCeti.ClassData.classOf` of $`d` at $`i` equals
+  {name}`ConjClasses.mk` $`g`.
+* {forward}`TauCeti.ClassData.numClasses_eq_card_conjClasses`: the numbering has the expected
+  length.
+* {forward}`TauCeti.ClassData.sum_index_centralizer_reps`: the class equation, read on the
+  representatives.
+* {forward}`TauCeti.ClassData.index_map`, {forward}`TauCeti.ClassData.equivConjClasses_map`,
+  {forward}`TauCeti.ClassData.classFinset_map`, {forward}`TauCeti.ClassData.orderOf_rep_map`,
+  {forward}`TauCeti.ClassData.index_centralizer_rep_map`,
+  {forward}`TauCeti.ClassData.card_centralizer_rep_map`: transported class data numbers the image of
+  an element, and of a class, as the original numbers the element and the class, and preserves
+  representative orders and centralizer indices and orders.
+* {forward}`TauCeti.ClassData.exists_mem_classes`,
+  {forward}`TauCeti.ClassData.pairwise_disjoint_classes`: the executable list covers the group and
+  its entries are pairwise disjoint.
+* {forward}`TauCeti.ClassData.sum_card_classFinset`: the numbered classes partition the group.
+* {forward}`TauCeti.ClassData.classes_eq_map_image`,
+  {forward}`TauCeti.ClassData.structureConstantTable_eq_ofClasses`: the classes are the conjugation
+  orbits of the representatives, and the table can be computed from them. For a concrete group this
+  is much cheaper for the kernel to evaluate than the search-based definitions.
+* {forward}`TauCeti.ClassData.structureConstant_eq` and
+  {forward}`TauCeti.ClassData.classMultMatrix_eq_submatrix`: the computed constants and matrices are
+  the ones the theory uses, renumbered.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numer. Math. 10 (1967), 446–450.
+* J. D. Dixon, _High speed computation of group characters_, Numer. Math. 10 (1967), 446–450.
 -/
 
 -- The definitions carrying the computation are individually `@[expose]`d below: a downstream
@@ -114,15 +131,16 @@ attribute [local instance] IsConj.setoid
 
 variable {G : Type*} [Group G]
 
-/-- **Executable conjugacy-class data** for a group: a list `reps` containing exactly one element of
-each conjugacy class. The two fields are the two halves of "exactly one": distinct entries name
-distinct classes, and no class is missed. Carrying the data asks nothing of `G` beyond its group
-structure; a decidable conjugacy relation is what the searches computed from it need, and
-finiteness what turns the classes into `Finset`s.
+/-- *Executable conjugacy-class data* for a group: a list
+{forward (full := TauCeti.ClassData.reps)}`reps` containing exactly one element of each conjugacy
+class. The two fields are the two halves of "exactly one": distinct entries name distinct classes,
+and no class is missed. Carrying the data asks nothing of {lean}`G` beyond its group structure; a
+decidable conjugacy relation is what the searches computed from it need, and finiteness what turns
+the classes into {name}`Finset`s.
 
-The order of `reps` is the arbitrary but fixed numbering of the conjugacy classes that a
-computation indexes by; `TauCeti.ClassData.equivConjClasses` identifies it with
-`ConjClasses G`. -/
+The order of {forward (full := TauCeti.ClassData.reps)}`reps` is the arbitrary but fixed numbering
+of the conjugacy classes that a computation indexes by;
+{forward}`TauCeti.ClassData.equivConjClasses` identifies it with {lean}`ConjClasses G`. -/
 @[ext]
 structure ClassData (G : Type*) [Group G] where
   /-- The chosen representatives, in the order that numbers the classes. -/
@@ -134,13 +152,14 @@ structure ClassData (G : Type*) [Group G] where
 
 namespace ClassData
 
-/-- Class data extracted from a list `l` that meets every conjugacy class: keep an entry exactly
-when it is not conjugate to any entry kept from the part of `l` after it. Since `List.pwFilter`
-recurses from the right, this keeps the *last* representative of each class, in the order those
-representatives occur in `l`.
+/-- Class data extracted from a list {lean}`l` that meets every conjugacy class: keep an entry
+exactly when it is not conjugate to any entry kept from the part of {lean}`l` after it. Since
+{name}`List.pwFilter` recurses from the right, this keeps the _last_ representative of each class,
+in the order those representatives occur in {lean}`l`.
 
-The hypothesis, rather than `Finset.univ.toList`, is what keeps this computable: `Finset.toList`
-is noncomputable, whereas a concrete finite group can supply concrete representatives. -/
+The hypothesis, rather than {name}`Finset.toList` of {name}`Finset.univ`, is what keeps this
+computable: {name}`Finset.toList` is noncomputable, whereas a concrete finite group can supply
+concrete representatives. -/
 @[expose] def ofList [DecidableRel (IsConj : G → G → Prop)] (l : List G)
     (hl : ∀ g : G, ∃ x ∈ l, IsConj x g) :
     ClassData G where
@@ -160,29 +179,30 @@ is noncomputable, whereas a concrete finite group can supply concrete representa
     exact (List.forall_mem_pwFilter (R := fun x y : G => ¬ IsConj x y) hneg g l).mp hall x hxl
       hxg.symm
 
-/-- **The representatives extracted from `l`** are the entries of `l` that are not conjugate to any
-later retained entry: the characteristic property of `TauCeti.ClassData.ofList`, so that a client
-never has to unfold the filtering itself. -/
+/-- *The representatives extracted from {lean}`l`* are the entries of {lean}`l` that are not
+conjugate to any later retained entry: the characteristic property of
+{name}`TauCeti.ClassData.ofList`, so that a client never has to unfold the filtering itself. -/
 @[simp]
 theorem reps_ofList [DecidableRel (IsConj : G → G → Prop)] (l : List G)
     (hl : ∀ g : G, ∃ x ∈ l, IsConj x g) :
     (ofList l hl).reps = l.pwFilter fun x y => ¬ IsConj x y := (rfl)
 
-/-- Every finite group has class data. The witness is noncomputable: it enumerates `G` through
-`Fintype.ofFinite` and `Finset.toList`, and decides conjugacy classically. -/
+/-- Every finite group has class data. The witness is noncomputable: it enumerates {lean}`G` through
+{name}`Fintype.ofFinite` and {name}`Finset.toList`, and decides conjugacy classically. -/
 noncomputable instance [Finite G] : Inhabited (ClassData G) := by
   letI := Fintype.ofFinite G
   letI := Classical.decRel (IsConj : G → G → Prop)
   exact ⟨ofList (Finset.univ : Finset G).toList fun g =>
     ⟨g, Finset.mem_toList.mpr (Finset.mem_univ g), IsConj.refl g⟩⟩
 
-/-- **Class data certified by the class equation.** A list of pairwise nonconjugate elements of a
+/-- *Class data certified by the class equation.* A list of pairwise nonconjugate elements of a
 finite group whose centralizer indices sum to the order of the group meets every conjugacy class,
-by `List.sum_index_centralizer_eq_card_iff`, so it lists class representatives as it stands.
+by {name}`List.sum_index_centralizer_eq_card_iff`, so it lists class representatives as it stands.
 
-Unlike `TauCeti.ClassData.ofList`, this keeps the list unchanged and decides no conjugacy: both
-hypotheses can be certified without enumerating `G`, for instance from separately computed orders
-of the group and of the centralizers (`Subgroup.index_mul_card` converts these into indices). -/
+Unlike {name}`TauCeti.ClassData.ofList`, this keeps the list unchanged and decides no conjugacy:
+both hypotheses can be certified without enumerating {lean}`G`, for instance from separately
+computed orders of the group and of the centralizers ({name}`Subgroup.index_mul_card` converts these
+into indices). -/
 @[expose] def ofSumIndexCentralizer [Finite G] (l : List G)
     (hl : l.Pairwise fun x y => ¬ IsConj x y)
     (hsum : (l.map fun x => (Subgroup.centralizer {x}).index).sum = Nat.card G) :
@@ -199,40 +219,42 @@ theorem reps_ofSumIndexCentralizer [Finite G] (l : List G)
 
 variable (d : ClassData G)
 
-/-- **The class equation, read on the representatives**: the centralizer indices of the
+/-- *The class equation, read on the representatives*: the centralizer indices of the
 representatives of a finite group sum to its order. This is the converse of
-`TauCeti.ClassData.ofSumIndexCentralizer`, so that construction applies to every list of class
+{name}`TauCeti.ClassData.ofSumIndexCentralizer`, so that construction applies to every list of class
 representatives. -/
 theorem sum_index_centralizer_reps [Finite G] :
     (d.reps.map fun x => (Subgroup.centralizer {x}).index).sum = Nat.card G :=
   (d.reps.sum_index_centralizer_eq_card_iff d.pairwise_not_isConj).mpr d.exists_isConj
 
-/-- The number of conjugacy classes of `G`, as numbered by `d`. -/
+/-- The number of conjugacy classes of {lean}`G`, as numbered by {lean}`d`. -/
 @[expose] def numClasses : ℕ := d.reps.length
 
-/-- The chosen representative of the `i`-th conjugacy class. -/
+/-- The chosen representative of the {lean}`i`-th conjugacy class. -/
 @[expose] def rep (i : Fin d.numClasses) : G := d.reps[(i : ℕ)]
 
-/-- Listing the representatives by number recovers `d.reps`. -/
+/-- Listing the representatives by number recovers {lean}`d.reps`. -/
 theorem map_rep_finRange : (List.finRange d.numClasses).map d.rep = d.reps := by
   rw [← List.ofFn_eq_map]
   exact List.ofFn_getElem
 
-/-- The `i`-th conjugacy class, as an element of `ConjClasses G`. -/
+/-- The {lean}`i`-th conjugacy class, as an element of {lean}`ConjClasses G`. -/
 def classOf (i : Fin d.numClasses) : ConjClasses G := ConjClasses.mk (d.rep i)
 
-/-- The `i`-th class is the class of the `i`-th representative. This is not a `simp` lemma: it
-would rewrite past `TauCeti.ClassData.classOf_index`, which is the normal form wanted. -/
+/-- The {lean}`i`-th class is the class of the {lean}`i`-th representative. This is not a
+{tactic}`simp` lemma: it would rewrite past {forward}`TauCeti.ClassData.classOf_index`, which is the
+normal form wanted. -/
 theorem classOf_eq_mk (i : Fin d.numClasses) : d.classOf i = ConjClasses.mk (d.rep i) := (rfl)
 
-/-- **Decidability-free conjugacy characterization of `TauCeti.ClassData.classOf`**: the `i`-th
-numbered class equals `ConjClasses.mk g` if and only if `d.rep i` is conjugate to `g`. -/
+/-- *Decidability-free conjugacy characterization of {name}`TauCeti.ClassData.classOf`*: the
+{lean}`i`-th numbered class equals {lean}`ConjClasses.mk g` if and only if {lean}`d.rep i` is
+conjugate to {lean}`g`. -/
 theorem classOf_eq_mk_iff {i : Fin d.numClasses} {g : G} :
     d.classOf i = ConjClasses.mk g ↔ IsConj (d.rep i) g := by
   rw [classOf_eq_mk, ConjClasses.mk_eq_mk_iff_isConj]
 
-/-- **Distinct numbers name distinct classes**: the `Fin`-indexed reading of the
-`pairwise_not_isConj` field. -/
+/-- *Distinct numbers name distinct classes*: the {name}`Fin`-indexed reading of the
+{name}`pairwise_not_isConj` field. -/
 theorem not_isConj_rep {i j : Fin d.numClasses} (hij : i ≠ j) : ¬ IsConj (d.rep i) (d.rep j) := by
   have key : ∀ {a b : Fin d.numClasses}, (a : ℕ) < (b : ℕ) → ¬ IsConj (d.rep a) (d.rep b) :=
     fun {a b} hab => List.pairwise_iff_getElem.mp d.pairwise_not_isConj a b a.isLt b.isLt hab
@@ -240,37 +262,38 @@ theorem not_isConj_rep {i j : Fin d.numClasses} (hij : i ≠ j) : ¬ IsConj (d.r
   · exact key h
   · exact fun hc => key h hc.symm
 
-/-- **Distinct indices name distinct conjugacy classes**, without assuming decidable conjugacy. -/
+/-- *Distinct indices name distinct conjugacy classes*, without assuming decidable conjugacy. -/
 @[simp]
 theorem classOf_inj {i j : Fin d.numClasses} : d.classOf i = d.classOf j ↔ i = j := by
   refine ⟨fun h => by_contra fun hne => d.not_isConj_rep hne ?_, congrArg _⟩
   rw [d.classOf_eq_mk j, classOf_eq_mk_iff] at h
   exact h
 
-/-- `TauCeti.ClassData.classOf` is injective without assuming decidable conjugacy. -/
+/-- {name}`TauCeti.ClassData.classOf` is injective without assuming decidable conjugacy. -/
 theorem classOf_injective : Function.Injective d.classOf :=
   fun _ _ => d.classOf_inj.mp
 
-/-- `TauCeti.ClassData.classOf` is surjective without assuming decidable conjugacy. -/
+/-- {name}`TauCeti.ClassData.classOf` is surjective without assuming decidable conjugacy. -/
 theorem classOf_surjective : Function.Surjective d.classOf := by
   refine ConjClasses.forall_isConj.mpr fun g => ?_
   obtain ⟨x, hx, hxg⟩ := d.exists_isConj g
   obtain ⟨i, hi, rfl⟩ := List.getElem_of_mem hx
   exact ⟨⟨i, hi⟩, d.classOf_eq_mk_iff.mpr hxg⟩
 
-/-- **The class numbering is a bijection** onto `ConjClasses G`, without assuming decidable
+/-- *The class numbering is a bijection* onto {lean}`ConjClasses G`, without assuming decidable
 conjugacy or finiteness. -/
 theorem classOf_bijective : Function.Bijective d.classOf :=
   ⟨d.classOf_injective, d.classOf_surjective⟩
 
-/-- The `Set.ncard` of the `i`-th conjugacy class is the centralizer index of its
+/-- The {name}`Set.ncard` of the {lean}`i`-th conjugacy class is the centralizer index of its
 representative. -/
 @[simp]
 theorem ncard_carrier_classOf (i : Fin d.numClasses) :
     (d.classOf i).carrier.ncard = (Subgroup.centralizer {d.rep i}).index := by
   rw [d.classOf_eq_mk, ConjClasses.ncard_carrier_mk]
 
-/-- The `Nat.card` of the `i`-th conjugacy class is the centralizer index of its representative. -/
+/-- The {name}`Nat.card` of the {lean}`i`-th conjugacy class is the centralizer index of its
+representative. -/
 theorem card_carrier_classOf (i : Fin d.numClasses) :
     Nat.card (d.classOf i).carrier = (Subgroup.centralizer {d.rep i}).index := by
   rw [d.classOf_eq_mk, ConjClasses.card_carrier_mk]
@@ -283,7 +306,8 @@ theorem nodup_reps : d.reps.Nodup := by
 
 /-! ### Rows of a numbered matrix -/
 
-/-- The rows of a numbered matrix, mapped entrywise by `f` and collected without an ordering. -/
+/-- The rows of a numbered matrix, mapped entrywise by {lean}`f` and collected without an ordering.
+-/
 @[expose] def rowsOfMap {R S : Type*} [DecidableEq S] (f : R → S)
     (M : Matrix (Fin d.numClasses) (Fin d.numClasses) R) :
     Finset (Fin d.numClasses → S) :=
@@ -304,27 +328,28 @@ section Executable
 -- the instance, so a concrete group asks for nothing extra.
 variable [DecidableRel (IsConj : G → G → Prop)]
 
-/-- The number of the conjugacy class of `g`, found by searching `d.reps` for a representative
-conjugate to `g`. The search succeeds because some representative is conjugate to `g`. -/
+/-- The number of the conjugacy class of {lean}`g`, found by searching {lean}`d.reps` for a
+representative conjugate to {lean}`g`. The search succeeds because some representative is conjugate
+to {lean}`g`. -/
 @[expose] def index (g : G) : Fin d.numClasses :=
   ⟨d.reps.findIdx fun x => IsConj x g, by
     refine List.findIdx_lt_length_of_exists ?_
     obtain ⟨x, hx, hxg⟩ := d.exists_isConj g
     exact ⟨x, hx, decide_eq_true hxg⟩⟩
 
-/-- The representative found by `TauCeti.ClassData.index` is conjugate to `g`. -/
+/-- The representative found by {name}`TauCeti.ClassData.index` is conjugate to {lean}`g`. -/
 theorem isConj_rep_index (g : G) : IsConj (d.rep (d.index g)) g :=
   of_decide_eq_true
     (List.findIdx_getElem (p := fun x => decide (IsConj x g)) (w := (d.index g).isLt))
 
-/-- **The numbering is characterized by conjugacy**: `g` has number `i` exactly when it is
-conjugate to the `i`-th representative. -/
+/-- *The numbering is characterized by conjugacy*: {lean}`g` has number {lean}`i` exactly when it is
+conjugate to the {lean}`i`-th representative. -/
 theorem index_eq_iff {g : G} {i : Fin d.numClasses} : d.index g = i ↔ IsConj (d.rep i) g := by
   refine ⟨fun h => h ▸ d.isConj_rep_index g, fun h => ?_⟩
   by_contra hne
   exact d.not_isConj_rep hne ((d.isConj_rep_index g).trans h.symm)
 
-/-- Certify `d.index g = i` directly from an explicit conjugating element `c : G`. -/
+/-- Certify {lean}`d.index g = i` directly from an explicit conjugating element $`c : G`. -/
 theorem index_eq_of_conj {g : G} {i : Fin d.numClasses} (c : G)
     (hc : c * d.rep i * c⁻¹ = g) : d.index g = i :=
   d.index_eq_iff.mpr (isConj_iff.mpr ⟨c, hc⟩)
@@ -333,7 +358,7 @@ theorem index_eq_of_conj {g : G} {i : Fin d.numClasses} (c : G)
 theorem index_rep (i : Fin d.numClasses) : d.index (d.rep i) = i :=
   d.index_eq_iff.mpr (IsConj.refl _)
 
-/-- **Two elements get the same number exactly when they are conjugate.** -/
+/-- *Two elements get the same number exactly when they are conjugate.* -/
 theorem index_eq_index_iff {g h : G} : d.index g = d.index h ↔ IsConj g h := by
   refine ⟨fun hgh => ?_, fun hgh => d.index_eq_iff.mpr ((d.isConj_rep_index h).trans hgh.symm)⟩
   have h1 := d.isConj_rep_index g
@@ -358,16 +383,16 @@ theorem index_centralizer_rep_index (g : G) :
   rw [← ConjClasses.card_carrier_mk, ← ConjClasses.card_carrier_mk, ← d.classOf_eq_mk,
     d.classOf_index]
 
-/-- The number of a conjugacy class: `TauCeti.ClassData.index` is constant on classes, so it
-descends to `ConjClasses G`. -/
+/-- The number of a conjugacy class: {name}`TauCeti.ClassData.index` is constant on classes, so it
+descends to {lean}`ConjClasses G`. -/
 def indexClass (C : ConjClasses G) : Fin d.numClasses :=
   Quotient.liftOn C d.index fun _ _ hab => d.index_eq_index_iff.mpr hab
 
 @[simp]
 theorem indexClass_mk (g : G) : d.indexClass (ConjClasses.mk g) = d.index g := (rfl)
 
-/-- **The numbering of the conjugacy classes is a bijection.** The forward map sends a number to
-the class it names; the inverse is the computable search `TauCeti.ClassData.index`. -/
+/-- *The numbering of the conjugacy classes is a bijection.* The forward map sends a number to
+the class it names; the inverse is the computable search {name}`TauCeti.ClassData.index`. -/
 def equivConjClasses : Fin d.numClasses ≃ ConjClasses G where
   toFun := d.classOf
   invFun := d.indexClass
@@ -383,33 +408,33 @@ theorem equivConjClasses_apply (i : Fin d.numClasses) : d.equivConjClasses i = d
 theorem equivConjClasses_symm_apply (C : ConjClasses G) :
     d.equivConjClasses.symm C = d.indexClass C := (rfl)
 
-/-- `TauCeti.ClassData.indexClass` is a left inverse of `TauCeti.ClassData.classOf`. -/
+/-- {name}`TauCeti.ClassData.indexClass` is a left inverse of {name}`TauCeti.ClassData.classOf`. -/
 @[simp]
 theorem indexClass_classOf (i : Fin d.numClasses) : d.indexClass (d.classOf i) = i :=
   d.equivConjClasses.left_inv i
 
-/-- `TauCeti.ClassData.indexClass` is a right inverse of `TauCeti.ClassData.classOf`. -/
+/-- {name}`TauCeti.ClassData.indexClass` is a right inverse of {name}`TauCeti.ClassData.classOf`. -/
 @[simp]
 theorem classOf_indexClass (C : ConjClasses G) : d.classOf (d.indexClass C) = C :=
   d.equivConjClasses.right_inv C
 
 omit [DecidableRel (IsConj : G → G → Prop)] in
-/-- **The numbering has the expected length**: `d.reps` lists as many elements as `G` has
-conjugacy classes. The statement assumes neither a finite `G` nor a decidable conjugacy. -/
+/-- *The numbering has the expected length*: {lean}`d.reps` lists as many elements as {lean}`G` has
+conjugacy classes. The statement assumes neither a finite {lean}`G` nor a decidable conjugacy. -/
 theorem numClasses_eq_card_conjClasses : d.numClasses = Nat.card (ConjClasses G) := by
   classical
   simpa only [Nat.card_fin] using Nat.card_congr d.equivConjClasses
 
-/-- **An automorphism moves the `i`-th class to the class numbered by the image of its
-representative.** -/
+/-- *An automorphism moves the {lean}`i`-th class to the class numbered by the image of its
+representative.* -/
 theorem smul_classOf (σ : MulAut G) (i : Fin d.numClasses) :
     σ • d.classOf i = d.classOf (d.index (σ (d.rep i))) := by
   rw [classOf_index, classOf_eq_mk, MulAut.smul_conjClasses_mk]
 
 /-! ### Reindexing numbered tables -/
 
-/-- Map the entries of a numbered table with `f`, reindexing its rows by the cardinality of the
-conjugacy classes and its columns by the conjugacy classes themselves. -/
+/-- Map the entries of a numbered table with {lean}`f`, reindexing its rows by the cardinality of
+the conjugacy classes and its columns by the conjugacy classes themselves. -/
 noncomputable def reindexTableOfMap {R S : Type*} (f : R → S)
     (table : Matrix (Fin d.numClasses) (Fin d.numClasses) R) :
     Matrix (Fin (Nat.card (ConjClasses G))) (ConjClasses G) S :=
@@ -435,7 +460,7 @@ theorem reindexTableOfMap_apply_classOf {R S : Type*}
   simp only [d.reindexTableOfMap_apply, ← d.equivConjClasses_apply, Equiv.symm_apply_apply]
 
 /-- The mapped and reindexed table evaluated at an arbitrary row and a numbered class: the row is
-read back in the numbering of `d`. -/
+read back in the numbering of {lean}`d`. -/
 theorem reindexTableOfMap_classOf {R S : Type*}
     (f : R → S) (table : Matrix (Fin d.numClasses) (Fin d.numClasses) R)
     (i : Fin (Nat.card (ConjClasses G))) (j : Fin d.numClasses) :
@@ -449,7 +474,7 @@ variable [Fintype G]
 
 section Classes
 
-/-- The `i`-th conjugacy class, as a `Finset` of `G`. -/
+/-- The {lean}`i`-th conjugacy class, as a {name}`Finset` of {lean}`G`. -/
 @[expose] def classFinset (i : Fin d.numClasses) : Finset G := {g | d.index g = i}
 
 @[simp]
@@ -457,72 +482,72 @@ theorem mem_classFinset {i : Fin d.numClasses} {g : G} :
     g ∈ d.classFinset i ↔ d.index g = i := by
   simp [classFinset]
 
-/-- The `i`-th class consists of the elements conjugate to the `i`-th representative. -/
+/-- The {lean}`i`-th class consists of the elements conjugate to the {lean}`i`-th representative. -/
 theorem mem_classFinset_iff_isConj {i : Fin d.numClasses} {g : G} :
     g ∈ d.classFinset i ↔ IsConj (d.rep i) g := by
   rw [mem_classFinset, index_eq_iff]
 
-/-- The `i`-th representative lies in the `i`-th class. -/
+/-- The {lean}`i`-th representative lies in the {lean}`i`-th class. -/
 theorem rep_mem_classFinset (i : Fin d.numClasses) : d.rep i ∈ d.classFinset i :=
   d.mem_classFinset_iff_isConj.mpr (IsConj.refl _)
 
-/-- **The numbered class is the carrier of the class it names.** This is the compatibility that
-lets the `Finset` be used in a computation and `ConjClasses.carrier` in a proof. -/
+/-- *The numbered class is the carrier of the class it names.* This is the compatibility that
+lets the {name}`Finset` be used in a computation and {name}`ConjClasses.carrier` in a proof. -/
 theorem coe_classFinset (i : Fin d.numClasses) :
     (d.classFinset i : Set G) = (d.classOf i).carrier := by
   ext g
   rw [Finset.mem_coe, mem_classFinset_iff_isConj, ConjClasses.mem_carrier_iff_mk_eq, classOf_eq_mk,
     ConjClasses.mk_eq_mk_iff_isConj, isConj_comm]
 
-/-- The size of the `i`-th class is the size of the class it names. -/
+/-- The size of the {lean}`i`-th class is the size of the class it names. -/
 theorem card_classFinset (i : Fin d.numClasses) :
     (d.classFinset i).card = Nat.card (d.classOf i).carrier := by
   rw [← Nat.card_eq_finsetCard]
   exact Nat.card_congr
     (Equiv.subtypeEquivRight fun x => by rw [← Finset.mem_coe, d.coe_classFinset i])
 
-/-- In a finite group, the size of the `i`-th class `Finset` is the centralizer index of its
-representative. -/
+/-- In a finite group, the size of the {lean}`i`-th class {name}`Finset` is the centralizer index of
+its representative. -/
 theorem card_classFinset_eq_index_centralizer (i : Fin d.numClasses) :
     (d.classFinset i).card = (Subgroup.centralizer {d.rep i}).index := by
   rw [d.card_classFinset, d.card_carrier_classOf]
 
-/-- **Distinct numbered classes are disjoint.** -/
+/-- *Distinct numbered classes are disjoint.* -/
 theorem disjoint_classFinset {i j : Fin d.numClasses} (hij : i ≠ j) :
     Disjoint (d.classFinset i) (d.classFinset j) := by
   simp only [Finset.disjoint_left, mem_classFinset]
   rintro a rfl h
   exact hij h
 
-/-- The conjugacy classes, in the order determined by `d`. -/
+/-- The conjugacy classes, in the order determined by {lean}`d`. -/
 @[expose] def classes : List (Finset G) :=
   (List.finRange d.numClasses).map d.classFinset
 
-/-- There is one entry of `classes` for each class number. -/
+/-- There is one entry of {name}`classes` for each class number. -/
 @[simp]
 theorem length_classes : d.classes.length = d.numClasses := by
   simp [classes]
 
-/-- Looking up the `i`-th entry of `classes` gives the `i`-th numbered class. -/
+/-- Looking up the {lean}`i`-th entry of {name}`classes` gives the {lean}`i`-th numbered class. -/
 @[simp]
 theorem getElem_classes (i : ℕ) (hi : i < d.classes.length) :
     d.classes[i] = d.classFinset ⟨i, d.length_classes ▸ hi⟩ := by
   simp [classes]
 
-/-- The list `classes` covers every element of the group. -/
+/-- The list {name}`classes` covers every element of the group. -/
 theorem exists_mem_classes (g : G) : ∃ C ∈ d.classes, g ∈ C := by
   refine ⟨d.classFinset (d.index g), ?_, d.mem_classFinset.mpr rfl⟩
   simp [classes]
 
-/-- Distinct entries of `classes` are disjoint. -/
+/-- Distinct entries of {name}`classes` are disjoint. -/
 theorem pairwise_disjoint_classes : d.classes.Pairwise Disjoint := by
   rw [List.pairwise_iff_getElem]
   intro i j hi hj hij
   rw [d.getElem_classes i hi, d.getElem_classes j hj]
   exact d.disjoint_classFinset (Fin.ne_of_val_ne (Nat.ne_of_lt hij))
 
-/-- **The numbered classes partition the group**: their sizes sum to `|G|`. This is the
-`Fin`-indexed reading of the class equation `sum_conjClasses_card_eq_card`. -/
+/-- *The numbered classes partition the group*: their sizes sum to $`|G|`. This is the
+{name}`Fin`-indexed reading of the class equation {name}`sum_conjClasses_card_eq_card`. -/
 theorem sum_card_classFinset : ∑ i, (d.classFinset i).card = Fintype.card G := by
   simp only [classFinset]
   rw [← Finset.card_univ]
@@ -534,15 +559,15 @@ section Orbits
 -- rather than found by a search.
 variable [DecidableEq G]
 
-/-- The `i`-th class is the orbit of the `i`-th representative under conjugation. -/
+/-- The {lean}`i`-th class is the orbit of the {lean}`i`-th representative under conjugation. -/
 theorem classFinset_eq_image (i : Fin d.numClasses) :
     d.classFinset i = Finset.univ.image fun c => c * d.rep i * c⁻¹ := by
   ext g
   rw [mem_classFinset_iff_isConj, isConj_iff]
   simp
 
-/-- **The classes are the conjugation orbits of the representatives.** Evaluating the right-hand
-side conjugates each representative by every element once, whereas `TauCeti.ClassData.classes`
+/-- *The classes are the conjugation orbits of the representatives.* Evaluating the right-hand
+side conjugates each representative by every element once, whereas {name}`TauCeti.ClassData.classes`
 searches for a conjugator of every element to every representative. -/
 theorem classes_eq_map_image :
     d.classes = d.reps.map fun g => Finset.univ.image fun c => c * g * c⁻¹ := by
@@ -555,19 +580,19 @@ end Classes
 
 section StructureConstants
 
-/-- The structure constant `aᵢⱼₖ` of the class algebra, computed by a single scan: it counts the
-elements `x` of the `i`-th class whose complementary factor `x⁻¹ * gₖ` lies in the `j`-th class,
-where `gₖ` is the `k`-th representative.
+/-- The structure constant $`a_{ijk}` of the class algebra, computed by a single scan: it counts the
+elements $`x` of the {lean}`i`-th class whose complementary factor $`x^{-1} \cdot g_k` lies in the
+{lean}`j`-th class, where $`g_k` is the {lean}`k`-th representative.
 
-`TauCeti.ClassData.structureConstant_eq` identifies this with `TauCeti.structureConstant`, which
-counts the factorizations `x * y = gₖ` themselves. -/
+{forward}`TauCeti.ClassData.structureConstant_eq` identifies this with
+{name}`TauCeti.structureConstant`, which counts the factorizations $`x \cdot y = g_k` themselves. -/
 @[expose] def structureConstant (i j k : Fin d.numClasses) : ℕ :=
   ((d.classFinset i).filter fun x => d.index (x⁻¹ * d.rep k) = j).card
 
-/-- The class-multiplication matrix `Mᵢ` of the `i`-th class, numbered by `d`. As in
-`TauCeti.classMultMatrix`, the entry `(Mᵢ)ⱼₖ` is `aᵢₖⱼ`; that transposed index order is what makes
-`Mᵢ` the matrix of multiplication by the `i`-th class sum on the centre of the group algebra, and
-so what makes the central-character rows *left* eigenvectors of the family. -/
+/-- The class-multiplication matrix $`M_i` of the {lean}`i`-th class, numbered by {lean}`d`. As in
+{name}`TauCeti.classMultMatrix`, the entry $`(M_i)_{jk}` is $`a_{ikj}`; that transposed index order
+is what makes $`M_i` the matrix of multiplication by the {lean}`i`-th class sum on the centre of the
+group algebra, and so what makes the central-character rows _left_ eigenvectors of the family. -/
 def classMultMatrix (i : Fin d.numClasses) :
     Matrix (Fin d.numClasses) (Fin d.numClasses) ℤ :=
   Matrix.of fun j k => (d.structureConstant i k j : ℤ)
@@ -577,9 +602,10 @@ theorem classMultMatrix_apply (i j k : Fin d.numClasses) :
     d.classMultMatrix i j k = (d.structureConstant i k j : ℤ) :=
   (rfl)
 
-/-- The structure constants of `d`, tabulated: the `k`-th entry of the `j`-th entry of the `i`-th
-entry is `aᵢⱼₖ`. This nested list is the whole input to the Dixon--Schneider algorithm for `G`,
-and, unlike the matrices it assembles, it can be compared with a literal by the kernel. -/
+/-- The structure constants of {lean}`d`, tabulated: the $`k`-th entry of the $`j`-th entry of the
+$`i`-th entry is $`a_{ijk}`. This nested list is the whole input to the Dixon--Schneider algorithm
+for {lean}`G`, and, unlike the matrices it assembles, it can be compared with a literal by the
+kernel. -/
 @[expose] def structureConstantTable : List (List (List ℕ)) :=
   (List.finRange d.numClasses).map fun i =>
     (List.finRange d.numClasses).map fun j =>
@@ -589,10 +615,11 @@ and, unlike the matrices it assembles, it can be compared with a literal by the 
 theorem length_structureConstantTable : d.structureConstantTable.length = d.numClasses := by
   simp [structureConstantTable]
 
-/-- **The `i`-th row of the table** is the table of the structure constants with first index `i`.
-Together with `List.getElem_map` and `List.getElem_finRange` this reduces a lookup at any depth:
-in particular `simp` sends the depth-three entry `d.structureConstantTable[i][j][k]` to `aᵢⱼₖ`,
-so no separate entry lemma is needed. -/
+/-- *The {lean}`i`-th row of the table* is the table of the structure constants with first index
+{lean}`i`. Together with {name}`List.getElem_map` and {name}`List.getElem_finRange` this reduces a
+lookup at any depth: in particular {tactic}`simp` sends the depth-three entry
+of {name}`TauCeti.ClassData.structureConstantTable` at $`i`, $`j`, $`k` to $`a_{ijk}`, so no
+separate entry lemma is needed. -/
 @[simp]
 theorem getElem_structureConstantTable (i : ℕ) (hi : i < d.structureConstantTable.length) :
     d.structureConstantTable[i] =
@@ -602,8 +629,8 @@ theorem getElem_structureConstantTable (i : ℕ) (hi : i < d.structureConstantTa
   simp [structureConstantTable]
 
 /-- Reading the tabulated structure constants at three valid indices recovers the corresponding
-computed structure constant. This `getD` form is convenient when a whole literal table is rewritten
-at once. -/
+computed structure constant. This {name}`List.getD` form is convenient when a whole literal table is
+rewritten at once. -/
 theorem getD_structureConstantTable (i j k : Fin d.numClasses) :
     (((d.structureConstantTable.getD i.val []).getD j.val []).getD k.val 0) =
       d.structureConstant i j k := by
@@ -614,20 +641,22 @@ section OfClasses
 -- Decidable equality is what lets the table below test membership in a class directly.
 variable [DecidableEq G]
 
-/-- The class-table counting formula for supplied lists `reps` of elements and `cls` of finite
-sets: the entry indexed by `Cᵢ`, `Cⱼ` and `gₖ` counts the `x ∈ Cᵢ` with `x⁻¹ * gₖ ∈ Cⱼ`.
-Membership is tested directly in the given sets, so evaluating the table never decides conjugacy.
+/-- The class-table counting formula for supplied lists {name}`reps` of elements and {lean}`cls` of
+finite sets: the entry indexed by $`C_i`, $`C_j` and $`g_k` counts the $`x \in C_i` with
+$`x^{-1} \cdot g_k \in C_j`. Membership is tested directly in the given sets, so evaluating the
+table never decides conjugacy.
 
-When `reps` lists representatives of the conjugacy classes of a finite group and `cls` lists those
-classes in the same order, this is the table of structure constants of the class algebra; for
-class data `d` that is `TauCeti.ClassData.structureConstantTable_eq_ofClasses`. -/
+When {name}`reps` lists representatives of the conjugacy classes of a finite group and {lean}`cls`
+lists those classes in the same order, this is the table of structure constants of the class
+algebra; for class data $`d` that is
+{forward}`TauCeti.ClassData.structureConstantTable_eq_ofClasses`. -/
 @[expose] def structureConstantTableOfClasses {α : Type*} [Mul α] [Inv α] [DecidableEq α]
     (reps : List α) (cls : List (Finset α)) : List (List (List ℕ)) :=
   cls.map fun Ci => cls.map fun Cj => reps.map fun g => (Ci.filter fun x => x⁻¹ * g ∈ Cj).card
 
-/-- **The structure constants, computed from the listed classes.** Together with
-`TauCeti.ClassData.classes_eq_map_image` this turns the evaluation of
-`TauCeti.ClassData.structureConstantTable` for a concrete group into conjugating the
+/-- *The structure constants, computed from the listed classes.* Together with
+{name}`TauCeti.ClassData.classes_eq_map_image` this turns the evaluation of
+{name}`TauCeti.ClassData.structureConstantTable` for a concrete group into conjugating the
 representatives once and testing membership, which the kernel does far faster than searching for a
 conjugator for every element. -/
 theorem structureConstantTable_eq_ofClasses :
@@ -650,7 +679,7 @@ section ClassIndexed
 -- that they are the one computation renumbered rather than two.
 variable [Fintype G] [DecidableEq G]
 
-/-- **The computed structure constants are the structure constants**: recording a factorization by
+/-- *The computed structure constants are the structure constants*: recording a factorization by
 its first factor matches the single scan with the double scan of the definition. -/
 theorem structureConstant_eq (i j k : Fin d.numClasses) :
     d.structureConstant i j k =
@@ -682,8 +711,8 @@ theorem structureConstant_eq (i j k : Fin d.numClasses) :
     have hp' : (p.1 : G) * (p.2 : G) = d.rep k := (Finset.mem_filter.mp hp).2
     exact Prod.ext (Subtype.ext rfl) (Subtype.ext (eq_inv_mul_iff_mul_eq.mpr hp').symm)
 
-/-- **The numbered class-multiplication matrix is a renumbering of the class-indexed one.** Every
-statement about `TauCeti.classMultMatrix` therefore transports to the numbered family. -/
+/-- *The numbered class-multiplication matrix is a renumbering of the class-indexed one.* Every
+statement about {name}`TauCeti.classMultMatrix` therefore transports to the numbered family. -/
 theorem classMultMatrix_eq_submatrix (i : Fin d.numClasses) :
     d.classMultMatrix i =
       (TauCeti.classMultMatrix (d.classOf i)).submatrix d.equivConjClasses d.equivConjClasses := by
@@ -707,8 +736,8 @@ section Map
 
 variable {H K : Type*} [Group H] [Group K]
 
-/-- **Class data transported along a multiplicative equivalence**: the images of the
-representatives represent the classes of `H`, numbered in the same order. -/
+/-- *Class data transported along a multiplicative equivalence*: the images of the
+representatives represent the classes of {lean}`H`, numbered in the same order. -/
 @[expose] def map (e : G ≃* H) (d : ClassData G) : ClassData H where
   reps := d.reps.map e
   pairwise_not_isConj :=
@@ -727,15 +756,16 @@ theorem reps_map : (d.map e).reps = d.reps.map e := (rfl)
 theorem numClasses_map : (d.map e).numClasses = d.numClasses :=
   List.length_map _
 
-/-- **The transported representatives are the images of the original ones**, in the same
+/-- *The transported representatives are the images of the original ones*, in the same
 order. -/
 @[simp]
 theorem rep_map (i : Fin (d.map e).numClasses) :
     (d.map e).rep i = e (d.rep (Fin.cast (d.numClasses_map e) i)) :=
   List.getElem_map _
 
-/-- The class numbered `i` by the transported data is the image of the class numbered `i` by `d`
-under the equivalence `MulEquiv.conjClassesEquiv` that `e` induces on conjugacy classes. -/
+/-- The class numbered {lean}`i` by the transported data is the image of the class numbered
+{lean}`i` by {lean}`d` under the equivalence {name}`MulEquiv.conjClassesEquiv` that {lean}`e`
+induces on conjugacy classes. -/
 theorem classOf_map (i : Fin (d.map e).numClasses) :
     (d.map e).classOf i = e.conjClassesEquiv (d.classOf (Fin.cast (d.numClasses_map e) i)) := by
   rw [classOf_eq_mk, classOf_eq_mk, rep_map, MulEquiv.conjClassesEquiv_mk]
@@ -763,23 +793,23 @@ theorem index_centralizer_rep_map (i : Fin (d.map e).numClasses) :
   rw [rep_map, ← Set.image_singleton, ← MulEquiv.map_centralizer e,
     Subgroup.index_map_equiv]
 
-/-- Transporting class data along a multiplicative equivalence restricts `e` to a multiplicative
-equivalence between the centralizers of corresponding representatives. -/
+/-- Transporting class data along a multiplicative equivalence restricts {lean}`e` to a
+multiplicative equivalence between the centralizers of corresponding representatives. -/
 def centralizerRepMapEquiv (i : Fin (d.map e).numClasses) :
     Subgroup.centralizer {d.rep (Fin.cast (d.numClasses_map e) i)} ≃*
       Subgroup.centralizer {(d.map e).rep i} :=
   e.centralizerMap (by rw [rep_map, Set.image_singleton])
 
-/-- The centralizer isomorphism `TauCeti.ClassData.centralizerRepMapEquiv` acts as `e` on
-underlying elements. -/
+/-- The centralizer isomorphism {name}`TauCeti.ClassData.centralizerRepMapEquiv` acts as {lean}`e`
+on underlying elements. -/
 @[simp]
 theorem coe_centralizerRepMapEquiv_apply (i : Fin (d.map e).numClasses)
     (x : Subgroup.centralizer {d.rep (Fin.cast (d.numClasses_map e) i)}) :
     ((d.centralizerRepMapEquiv e i x : Subgroup.centralizer {(d.map e).rep i}) : H) = e x :=
   MulEquiv.centralizerMap_apply_coe ..
 
-/-- The inverse of `TauCeti.ClassData.centralizerRepMapEquiv` acts as `e.symm` on underlying
-elements. -/
+/-- The inverse of {name}`TauCeti.ClassData.centralizerRepMapEquiv` acts as {lean}`e.symm` on
+underlying elements. -/
 @[simp]
 theorem coe_centralizerRepMapEquiv_symm_apply (i : Fin (d.map e).numClasses)
     (y : Subgroup.centralizer {(d.map e).rep i}) :
@@ -798,44 +828,47 @@ section Executable
 
 variable [DecidableRel (IsConj : G → G → Prop)] [DecidableRel (IsConj : H → H → Prop)]
 
-/-- **Transported class data numbers the image of an element as `d` numbers the element.** -/
+/-- *Transported class data numbers the image of an element as {lean}`d` numbers the element.* -/
 @[simp]
 theorem index_map (g : G) :
     (d.map e).index (e g) = Fin.cast (d.numClasses_map e).symm (d.index g) := by
   rw [index_eq_iff, rep_map, Fin.cast_cast, Fin.cast_eq_self, e.isConj_apply_iff]
   exact d.isConj_rep_index g
 
-/-- The power map of transported class data is that of `d`: the image of `g ^ n` is numbered as
-`g ^ n` is. Stated for `e g ^ n`, the `simp` normal form of `e (g ^ n)`. -/
+/-- The power map of transported class data is that of {lean}`d`: the image of $`g^n` is numbered as
+$`g^n` is. Stated for {lean}`e g ^ n`, the {tactic}`simp` normal form of {lean}`e (g ^ n)`. -/
 @[simp]
 theorem index_map_pow (g : G) (n : ℕ) :
     (d.map e).index (e g ^ n) = Fin.cast (d.numClasses_map e).symm (d.index (g ^ n)) := by
   rw [← map_pow, index_map]
 
-/-- The inverse map of transported class data is that of `d`: the image of `g⁻¹` is numbered as
-`g⁻¹` is. Stated for `(e g)⁻¹`, the `simp` normal form of `e g⁻¹`. -/
+/-- The inverse map of transported class data is that of {lean}`d`: the image of $`g^{-1}` is
+numbered as $`g^{-1}` is. Stated for {lean}`(e g)⁻¹`, the {tactic}`simp` normal form of
+{lean}`e g⁻¹`. -/
 @[simp]
 theorem index_map_inv (g : G) :
     (d.map e).index (e g)⁻¹ = Fin.cast (d.numClasses_map e).symm (d.index g⁻¹) := by
   rw [← map_inv, index_map]
 
-/-- The integer-power map of transported class data is that of `d`: the image of `g ^ z` is
-numbered as `g ^ z` is. Stated for `e g ^ z`, the `simp` normal form of `e (g ^ z)`. -/
+/-- The integer-power map of transported class data is that of {lean}`d`: the image of $`g^z` is
+numbered as $`g^z` is. Stated for {lean}`e g ^ z`, the {tactic}`simp` normal form of
+{lean}`e (g ^ z)`. -/
 @[simp]
 theorem index_map_zpow (g : G) (z : ℤ) :
     (d.map e).index (e g ^ z) = Fin.cast (d.numClasses_map e).symm (d.index (g ^ z)) := by
   rw [← map_zpow, index_map]
 
-/-- **The numbering of the classes of `H` by transported class data** is the numbering by `d`
-followed by the equivalence `MulEquiv.conjClassesEquiv` that `e` induces on conjugacy classes. -/
+/-- *The numbering of the classes of {lean}`H` by transported class data* is the numbering by
+{lean}`d` followed by the equivalence {name}`MulEquiv.conjClassesEquiv` that {lean}`e` induces on
+conjugacy classes. -/
 theorem equivConjClasses_map :
     (d.map e).equivConjClasses =
       (finCongr (d.numClasses_map e)).trans (d.equivConjClasses.trans e.conjClassesEquiv) := by
   ext i
   simp [classOf_map]
 
-/-- **The classes of transported class data are the images of the classes of `d`.** In
-particular they have the same sizes, by `Finset.card_map`. -/
+/-- *The classes of transported class data are the images of the classes of {lean}`d`.* In
+particular they have the same sizes, by {name}`Finset.card_map`. -/
 @[simp]
 theorem classFinset_map [Fintype G] [Fintype H] (i : Fin (d.map e).numClasses) :
     (d.map e).classFinset i =

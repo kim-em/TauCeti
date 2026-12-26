@@ -25,60 +25,64 @@ import TauCeti.LinearAlgebra.Trace.Idempotent
 import TauCeti.RepresentationTheory.BaseChange.Semisimple
 import TauCeti.RepresentationTheory.Semisimple
 import TauCeti.RingTheory.Pseudocharacter.Realization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rank-two representations from a trace with an odd involution
 
-A function `T : G → K` on a monoid behaves like the character of a rank-two representation when
-`T 1 = 2` and `T` satisfies the polarized Cayley–Hamilton identity of `2 × 2` matrices in three
-variables. Such a function need not be the character of a representation over `K` itself. This file
-shows that it is when `2 ≠ 0` in `K` and some involution `c ∈ G` has `T c = 0`, and that the
-representation is then unique among semisimple ones. For Galois pseudocharacters `c` is a complex
-conjugation, and this is how an odd rank-two pseudocharacter with values in a field is realized by a
-representation over that same field.
+A function $`T : G \to K` on a monoid behaves like the character of a rank-two representation when
+$`T(1) = 2` and $`T` satisfies the polarized Cayley–Hamilton identity of $`2 \times 2` matrices in
+three variables. Such a function need not be the character of a representation over $`K` itself.
+This file shows that it is when $`2 \ne 0` in $`K` and some involution $`c \in G` has $`T(c) = 0`,
+and that the representation is then unique among semisimple ones. For Galois pseudocharacters $`c`
+is a complex conjugation, and this is how an odd rank-two pseudocharacter with values in a field is
+realized by a representation over that same field.
 
 ## Main results
 
-* `TauCeti.exists_isSemisimpleRepresentation_character_eq_of_odd_involution`: a rank-two trace
-  with an odd involution is the character of a semisimple representation on `K²`.
-* `TauCeti.exists_continuous_isSemisimpleRepresentation_character_eq_of_odd_involution`: if the
-  trace is moreover continuous, the representation can be taken with continuous matrix entries.
-* `Representation.nonempty_equiv_of_character_eq_of_odd_involution`: two semisimple
+* {forward}`TauCeti.exists_isSemisimpleRepresentation_character_eq_of_odd_involution`: a rank-two
+  trace with an odd involution is the character of a semisimple representation on $`K^2`.
+* {forward}`TauCeti.exists_continuous_isSemisimpleRepresentation_character_eq_of_odd_involution`: if
+  the trace is moreover continuous, the representation can be taken with continuous matrix entries.
+* {forward}`Representation.nonempty_equiv_of_character_eq_of_odd_involution`: two semisimple
   representations on planes with the same character, vanishing at an involution, are equivalent.
-* `Representation.isSemisimpleRepresentation_baseChange_of_odd_involution`: such a representation
-  stays semisimple after extending scalars to any field.
-* `Representation.nonempty_equiv_baseChange_of_character_eq_of_odd_involution`: the descent is
-  compatible with change of coefficients. For a field extension `L / K`, the extension of scalars
-  of the representation descended from `T` is the representation descended from the image of `T`
-  in `L`.
+* {forward}`Representation.isSemisimpleRepresentation_baseChange_of_odd_involution`: such a
+  representation stays semisimple after extending scalars to any field.
+* {forward}`Representation.nonempty_equiv_baseChange_of_character_eq_of_odd_involution`: the descent
+  is compatible with change of coefficients. For a field extension $`L / K`, the extension of
+  scalars of the representation descended from $`T` is the representation descended from the image
+  of $`T` in $`L`.
 
 ## Implementation notes
 
-Extend `T` linearly to a trace form `τ` on the monoid algebra `K[G]` and let `e = (1 + c) / 2`, an
-idempotent with `τ e = 1`. The trace identity gives `τ (e y e w) = τ (e y) τ (e w)`, and the same
-for `1 - e`. So `a y = τ (e y)` and `d y = τ ((1 - e) y)` behave as the diagonal entries of a
-matrix, and `x y z = τ (e y (1 - e) z)` as the product of an upper-right and a lower-left entry;
-this pairing has rank at most one. Normalizing by one nonzero value `x y₀ z₀`, or taking the
-diagonal matrices when `x` vanishes, gives an algebra map `K[G] → M₂(K)` with trace `τ`
-(`TauCeti.IsPseudocharacter.matrixModel`, which works over any commutative ring).
+Extend $`T` linearly to a trace form $`\tau` on the monoid algebra $`K[G]` and let
+$`e = (1 + c) / 2`, an idempotent with $`\tau e = 1`. The trace identity gives
+$`\tau(e y e w) = \tau(e y)\,\tau(e w)`, and the same for $`1 - e`. So $`a(y) = \tau(e y)` and
+$`d y = \tau ((1 - e) y)` behave as the diagonal entries of a matrix, and
+$`x y z = \tau (e y (1 - e) z)` as the product of an upper-right and a lower-left entry; this
+pairing has rank at most one. Normalizing by one nonzero value $`x y_0 z_0`, or taking the diagonal
+matrices when $`x` vanishes, gives an algebra map $`K[G] \to M_2(K)` with trace $`\tau`
+({name}`TauCeti.IsPseudocharacter.matrixModel`, which works over any commutative ring).
 
-Conversely, `e` acts on a representation with this character as an idempotent of trace one, that is,
-as `diag(1, 0)` in a suitable basis. In that basis the diagonal entries are `a` and `d` and the
-products of the off-diagonal entries are given by `x`. When `x` is nonzero this determines the
-matrices up to conjugation by `diag(1, t)`; when `x` vanishes, semisimplicity forces both
-off-diagonal entries to vanish.
+Conversely, $`e` acts on a representation with this character as an idempotent of trace one, that
+is, as $`\operatorname{diag}(1, 0)` in a suitable basis. In that basis the diagonal entries are $`a`
+and $`d` and the products of the off-diagonal entries are given by $`x`. When $`x` is nonzero this
+determines the matrices up to conjugation by $`\operatorname{diag}(1, t)`; when $`x` vanishes,
+semisimplicity forces both off-diagonal entries to vanish.
 
 Compatibility with change of coefficients needs semisimplicity to survive extension of scalars,
 which can fail for a semisimple representation over an imperfect field. Here it holds because the
-involution acts with the eigenvalue `1` without being `1`, which makes an irreducible plane
+involution acts with the eigenvalue $`1` without being $`1`, which makes an irreducible plane
 absolutely irreducible
-(`Representation.isSemisimpleRepresentation_baseChange_of_hasEigenvalue_of_finrank_eq_two`).
+({name}`Representation.isSemisimpleRepresentation_baseChange_of_hasEigenvalue_of_finrank_eq_two`).
 
 ## References
 
-* A. Wiles, *On ordinary λ-adic representations associated to modular forms*, Invent. Math. 94
+* A. Wiles, _On ordinary λ-adic representations associated to modular forms_, Invent. Math. 94
   (1988), §2.2.
-* L. Pan, *The Fontaine–Mazur conjecture in the residually reducible case*, J. Amer. Math. Soc. 35
+* L. Pan, _The Fontaine–Mazur conjecture in the residually reducible case_, J. Amer. Math. Soc. 35
   (2022), §§2.1.1–2.1.6.
 -/
 
@@ -91,8 +95,8 @@ section Group
 
 variable {K G : Type*} [Field K] [Monoid G]
 
-/-- The rank-two trace identities of `T` on `G` make its linearization on `K[G]` a
-`2`-dimensional pseudocharacter. -/
+/-- The rank-two trace identities of {lean}`T` on {lean}`G` make its linearization on $`K[G]` a
+$`2`-dimensional pseudocharacter. -/
 private lemma isPseudocharacter_constr {T : G → K} (h_one : T 1 = 2)
     (h_comm : ∀ g h : G, T (g * h) = T (h * g))
     (h_trace : ∀ g h k : G,
@@ -123,7 +127,7 @@ private lemma isPseudocharacter_constr {T : G → K} (h_one : T 1 = 2)
             smul_eq_mul]
           linear_combination (r * s * t) * (h_trace g h k + T g * h_comm k h + T k * h_comm h g)
 
-/-- The idempotent `(1 + c) / 2` of `K[G]` attached to an involution `c`. -/
+/-- The idempotent $`(1 + c) / 2` of $`K[G]` attached to an involution {lean}`c`. -/
 private noncomputable def halfOnePlus (c : G) : K[G] := (2 : K)⁻¹ • (1 + MonoidAlgebra.of K G c)
 
 private lemma isIdempotentElem_halfOnePlus (h2 : (2 : K) ≠ 0) {c : G} (hc : c * c = 1) :
@@ -167,9 +171,9 @@ private lemma asAlgebraHom_mem {V : Type*} [AddCommGroup V] [Module K V]
   ρ.asAlgebraHom_mem_of_forall_mem W.toSubmodule (fun g _ hv => W.apply_mem_toSubmodule g hv) v
     hv u
 
-/-- A representation on `K²` whose group-algebra action is given by matrices `N u`, in which some
-`q` acts as the projection `diag(1, 0)`, and whose two off-diagonal entries vanish identically
-together, is semisimple. -/
+/-- A representation on $`K^2` whose group-algebra action is given by matrices $`N(u)`, in which
+some {lean}`q` acts as the projection $`\operatorname{diag}(1, 0)`, and whose two off-diagonal
+entries vanish identically together, is semisimple. -/
 private lemma isSemisimpleRepresentation_of_offDiag {ρ : Representation K G (Fin 2 → K)}
     {N : K[G] →ₐ[K] Matrix (Fin 2) (Fin 2) K}
     (hN : ∀ u v, ρ.asAlgebraHom u v = N u *ᵥ v) {q : K[G]} (hq : N q = !![1, 0; 0, 0])
@@ -228,7 +232,7 @@ private lemma trace_asAlgebraHom_halfOnePlus {V : Type*} [AddCommGroup V] [Modul
 
 variable {V : Type*} [AddCommGroup V] [Module K V]
 
-/-- In a basis adapted to the idempotent `e`, the diagonal entries of the matrices of a
+/-- In a basis adapted to the idempotent {lean}`e`, the diagonal entries of the matrices of a
 representation and the products of their off-diagonal entries are traces. -/
 private lemma toMatrix_entries {ρ : Representation K G V} (b : Basis (Fin 2) K V)
     {e : K[G]} (hb : LinearMap.toMatrix b b (ρ.asAlgebraHom e) = !![1, 0; 0, 0])
@@ -261,8 +265,8 @@ private lemma repr_smul_add_repr_smul (b : Basis (Fin 2) K V) {i j : Fin 2} (hij
   · exact add_comm _ _
   · exact absurd rfl hij
 
-/-- A complement of the line through `b i` on which the `i`-th coordinate vanishes contains
-`b j`. -/
+/-- A complement of the line through {lean}`b i` on which the {lean}`i`-th coordinate vanishes
+contains {lean}`b j`. -/
 private lemma mem_of_isCompl_span_singleton (b : Basis (Fin 2) K V) {i j : Fin 2} (hij : i ≠ j)
     {W : Submodule K V} (hW : IsCompl (K ∙ b i) W) (hWi : ∀ w ∈ W, b.repr w i = 0) : b j ∈ W := by
   obtain ⟨w, hw, hw0⟩ : ∃ w ∈ W, w ≠ 0 := by
@@ -280,8 +284,9 @@ private lemma mem_of_isCompl_span_singleton (b : Basis (Fin 2) K V) {i j : Fin 2
   have := W.smul_mem r⁻¹ hw
   rwa [← hw', smul_smul, inv_mul_cancel₀ hr, one_smul] at this
 
-/-- In a semisimple representation on a plane with basis `b`, if some `q` acts as the projection
-onto `b i` along `b j` and the line through `b i` is stable, then so is the line through `b j`. -/
+/-- In a semisimple representation on a plane with basis {lean}`b`, if some {lean}`q` acts as the
+projection onto {lean}`b i` along {lean}`b j` and the line through {lean}`b i` is stable, then so is
+the line through {lean}`b j`. -/
 private lemma toMatrix_offDiag_eq_zero {ρ : Representation K G V}
     [ρ.IsSemisimpleRepresentation] (b : Basis (Fin 2) K V) {i j : Fin 2} (hij : i ≠ j)
     {q : K[G]} (hq : LinearMap.toMatrix b b (ρ.asAlgebraHom q) = Matrix.single i i 1)
@@ -317,7 +322,7 @@ private lemma toMatrix_offDiag_eq_zero {ρ : Representation K G V}
   rwa [hexp, add_sub_cancel_right] at this
 
 /-- Two representations on planes are equivalent when, in some bases, the matrices of the second
-are those of the first conjugated by `diag(1, t)` with `t ≠ 0`. -/
+are those of the first conjugated by $`\operatorname{diag}(1, t)` with $`t \ne 0`. -/
 private lemma nonempty_equiv_of_toMatrix {W : Type*} [AddCommGroup W] [Module K W]
     {ρ : Representation K G V} {σ : Representation K G W} (b₁ : Basis (Fin 2) K V)
     (b₂ : Basis (Fin 2) K W) {N₁ N₂ : K[G] → Matrix (Fin 2) (Fin 2) K}
@@ -349,8 +354,8 @@ private lemma nonempty_equiv_of_toMatrix {W : Type*} [AddCommGroup W] [Module K 
   rw [hφ, ← h₂, hφ, ← h₁, Matrix.mulVec_mulVec, Matrix.mulVec_mulVec]
   exact congrArg (· *ᵥ _) (hD g)
 
-/-- In a semisimple representation on a plane, in a basis adapted to the idempotent `e`, if the
-off-diagonal entries pair to zero then both vanish. -/
+/-- In a semisimple representation on a plane, in a basis adapted to the idempotent {lean}`e`, if
+the off-diagonal entries pair to zero then both vanish. -/
 private lemma diagonal_of_offDiag_mul_eq_zero {ρ : Representation K G V}
     [ρ.IsSemisimpleRepresentation] (b : Basis (Fin 2) K V) {e : K[G]}
     (hb : LinearMap.toMatrix b b (ρ.asAlgebraHom e) = !![1, 0; 0, 0])
@@ -372,8 +377,10 @@ private lemma diagonal_of_offDiag_mul_eq_zero {ρ : Representation K G V}
     exact ⟨toMatrix_offDiag_eq_zero b (by decide) hb₀ h₁₀ u, h₁₀ u⟩
 
 /-- The representation built from the matrix model: a rank-two trace with an odd involution is the
-character of a semisimple representation on `K²`, each of whose matrix entries is
-`g ↦ τ (u g v) * r` for the linear extension `τ` of `T` and some `u v : K[G]`, `r : K`. -/
+character of a semisimple representation on $`K^2`, each of whose matrix entries is
+$`g \mapsto \tau(u g v) \cdot r` for the linear extension $`\tau` of {lean}`T` and some
+$`u, v \in K[G]`, $`r : K`.
+-/
 private lemma exists_isSemisimpleRepresentation_character_eq_constr (h2 : (2 : K) ≠ 0)
     (T : G → K) (h_one : T 1 = 2)
     (h_trace : ∀ g h k : G,
@@ -425,11 +432,11 @@ private lemma exists_isSemisimpleRepresentation_character_eq_constr (h2 : (2 : K
     · exact ⟨e * y₀ * (1 - e), 1, 1, fun g => by simp⟩
     · exact ⟨1 - e, 1, 1, fun g => by simp⟩
 
-/-- **Odd-involution field descent: existence.** Let `T : G → K` be a function on a monoid
-satisfying the identities of the trace of a rank-two representation: `T 1 = 2` and the polarized
-Cayley–Hamilton identity in three variables (which, as `2 ≠ 0`, implies `T (g h) = T (h g)`). If
-some involution `c` has `T c = 0`, then `T` is the character of a semisimple representation of `G`
-on `K²`. -/
+/-- *Odd-involution field descent: existence.* Let $`T : G \to K` be a function on a monoid
+satisfying the identities of the trace of a rank-two representation: {lean}`T 1 = 2` and the
+polarized Cayley–Hamilton identity in three variables (which, as $`2 \ne 0`, implies
+{lean}`∀ g h : G, T (g * h) = T (h * g)`). If some involution {lean}`c` has {lean}`T c = 0`, then
+{lean}`T` is the character of a semisimple representation of {lean}`G` on $`K^2`. -/
 public theorem exists_isSemisimpleRepresentation_character_eq_of_odd_involution
     (h2 : (2 : K) ≠ 0) (T : G → K) (h_one : T 1 = 2)
     (h_trace : ∀ g h k : G,
@@ -441,10 +448,10 @@ public theorem exists_isSemisimpleRepresentation_character_eq_of_odd_involution
     exists_isSemisimpleRepresentation_character_eq_constr h2 T h_one h_trace hc h_odd
   ⟨ρ, hss, hchar⟩
 
-/-- **Odd-involution field descent: existence, continuous version.** If, in
-`exists_isSemisimpleRepresentation_character_eq_of_odd_involution`, the monoid `G` and the field
-`K` are topological and `T` is continuous, then `T` is the character of a semisimple
-representation of `G` on `K²` whose matrix entries are continuous. -/
+/-- *Odd-involution field descent: existence, continuous version.* If, in
+{name}`exists_isSemisimpleRepresentation_character_eq_of_odd_involution`, the monoid {lean}`G` and
+the field {lean}`K` are topological and {lean}`T` is continuous, then {lean}`T` is the character of
+a semisimple representation of {lean}`G` on $`K^2` whose matrix entries are continuous. -/
 public theorem exists_continuous_isSemisimpleRepresentation_character_eq_of_odd_involution
     [TopologicalSpace G] [ContinuousMul G] [TopologicalSpace K] [IsTopologicalSemiring K]
     (h2 : (2 : K) ≠ 0) (T : G → K) (hT : Continuous T) (h_one : T 1 = 2)
@@ -474,9 +481,9 @@ open TauCeti
 variable {K G V W : Type*} [Field K] [Monoid G] [AddCommGroup V] [Module K V] [AddCommGroup W]
   [Module K W]
 
-/-- **Odd-involution field descent: uniqueness.** Over a field with `2 ≠ 0`, two semisimple
-representations on planes with the same character are equivalent, provided some involution `c` of
-`G` has character value `0`. -/
+/-- *Odd-involution field descent: uniqueness.* Over a field with $`2 \ne 0`, two semisimple
+representations on planes with the same character are equivalent, provided some involution {lean}`c`
+of {lean}`G` has character value $`0`. -/
 public theorem nonempty_equiv_of_character_eq_of_odd_involution (ρ : Representation K G V)
     (σ : Representation K G W) [ρ.IsSemisimpleRepresentation] [σ.IsSemisimpleRepresentation]
     (hV : finrank K V = 2) (hW : finrank K W = 2) (h : ρ.character = σ.character)
@@ -527,9 +534,9 @@ public theorem nonempty_equiv_of_character_eq_of_odd_involution (ρ : Representa
     simp only [hN₁, hN₂] at hd₁ hd₂
     exact ⟨1, one_ne_zero, fun u => by simp [(hd₁ u).1, (hd₁ u).2, (hd₂ u).1, (hd₂ u).2]⟩
 
-/-- **Odd-involution field descent: semisimplicity under coefficient change.** Over a field with
-`2 ≠ 0`, a semisimple representation on a plane whose character vanishes at an involution `c`
-stays semisimple after extending scalars to any field `L`, perfect or not. -/
+/-- *Odd-involution field descent: semisimplicity under coefficient change.* Over a field with
+$`2 \ne 0`, a semisimple representation on a plane whose character vanishes at an involution
+{lean}`c` stays semisimple after extending scalars to any field {lean}`L`, perfect or not. -/
 public theorem isSemisimpleRepresentation_baseChange_of_odd_involution (ρ : Representation K G V)
     [ρ.IsSemisimpleRepresentation] (hV : finrank K V = 2) (h2 : (2 : K) ≠ 0) {c : G}
     (hc : c * c = 1) (h_odd : ρ.character c = 0) (L : Type*) [Field L] [Algebra K L] :
@@ -545,12 +552,13 @@ public theorem isSemisimpleRepresentation_baseChange_of_odd_involution (ρ : Rep
     (g := c) (a := 1) (Module.End.hasEigenvalue_iff.mpr fun hb => h₂ ?_) (by simpa using h₁)
   simpa using Module.End.eq_neg_smul_one_of_eigenspace_eq_bot hinv (one_mul 1) hb
 
-/-- **Odd-involution field descent: coefficient change.** Let `ρ` be a semisimple representation
-on a plane over a field `K` with `2 ≠ 0`, whose character vanishes at an involution `c`, and let
-`L` be a field extension of `K`. Every semisimple representation on a plane over `L` whose
-character is that of `ρ` read in `L` is equivalent to the extension of scalars of `ρ`. So the
-representation descended from a trace `T` over `K` becomes, after extension of scalars, the
-representation descended from the image of `T` in `L`. -/
+/-- *Odd-involution field descent: coefficient change.* Let {lean}`ρ` be a semisimple representation
+on a plane over a field {lean}`K` with $`2 \ne 0`, whose character vanishes at an involution
+{lean}`c`, and let {lean}`L` be a field extension of {lean}`K`. Every semisimple representation on a
+plane over {lean}`L` whose character is that of {lean}`ρ` read in {lean}`L` is equivalent to the
+extension of scalars of {lean}`ρ`. So the representation descended from a trace $`T` over {lean}`K`
+becomes, after extension of scalars, the representation descended from the image of $`T` in
+{lean}`L`. -/
 public theorem nonempty_equiv_baseChange_of_character_eq_of_odd_involution {L U : Type*} [Field L]
     [Algebra K L] [AddCommGroup U] [Module L U] (ρ : Representation K G V)
     (σ : Representation L G U) [ρ.IsSemisimpleRepresentation] [σ.IsSemisimpleRepresentation]

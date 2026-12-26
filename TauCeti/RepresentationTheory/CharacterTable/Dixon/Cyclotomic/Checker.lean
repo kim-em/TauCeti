@@ -7,32 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ExactChecker
 public import TauCeti.RingTheory.Cyclotomic.Conjugation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # An exact checker for cyclotomic character tables
 
-The general stage of the Burnside--Dixon--Schneider algorithm returns central-character and
-ordinary character tables in the computable coefficient-vector ring `TauCeti.Cyclotomic e`.
-This file specializes the generic exact character-table certificate to that ring.  All certificate
-conditions, including Hermitian row orthogonality, are decidable computations on integer
-coefficient vectors.
+The general stage of the Burnside--Dixon--Schneider algorithm returns central-character and ordinary
+character tables in the computable coefficient-vector ring {forward_lean}`TauCeti.Cyclotomic e`.
+This file specializes the generic exact character-table certificate to that ring. All certificate
+conditions, including Hermitian row orthogonality, are decidable computations on integer coefficient
+vectors.
 
-Only after the exact certificate has been checked is the table sent to `ℂ` through the
+Only after the exact certificate has been checked is the table sent to $`\mathbb{C}` through the
 distinguished cyclotomic embedding.  Exact conjugation commutes with that embedding, so the generic
-soundness bridge proves that the embedded table satisfies `TauCeti.IsCharacterTableSpec`.
+soundness bridge proves that the embedded table satisfies {name}`TauCeti.IsCharacterTableSpec`.
 
 ## Main definitions
 
-* `TauCeti.ClassData.IsCyclotomicCharacterTableSpec`: the exact numbered cyclotomic certificate.
-* `TauCeti.ClassData.cyclotomicCharacterTableChecker`: its executable Boolean checker.
-* `TauCeti.ClassData.complexTableOfCyclotomic`: embed and reindex an exact cyclotomic table.
+* {forward}`TauCeti.ClassData.IsCyclotomicCharacterTableSpec`: the exact numbered cyclotomic
+  certificate.
+* {forward}`TauCeti.ClassData.cyclotomicCharacterTableChecker`: its executable Boolean checker.
+* {forward}`TauCeti.ClassData.complexTableOfCyclotomic`: embed and reindex an exact cyclotomic
+  table.
 
 ## Main result
 
-* `TauCeti.ClassData.IsCyclotomicCharacterTableSpec.isCharacterTableSpec`: a successful exact
-  cyclotomic certificate identifies the embedded output as the character table up to row order.
-* `TauCeti.ClassData.IsCyclotomicCharacterTableSpec.sum_characterDegree_eq_sum_degree`: the supplied
-  degree vector sums to the sum of the character degrees of the group.
+* {forward}`TauCeti.ClassData.IsCyclotomicCharacterTableSpec.isCharacterTableSpec`: a successful
+  exact cyclotomic certificate identifies the embedded output as the character table up to row
+  order.
+* {forward}`TauCeti.ClassData.IsCyclotomicCharacterTableSpec.sum_characterDegree_eq_sum_degree`: the
+  supplied degree vector sums to the sum of the character degrees of the group.
 -/
 
 public section
@@ -47,7 +53,7 @@ variable {G : Type u} [Group G] [Fintype G] [DecidableEq G]
 variable (d : ClassData G)
 variable (e : ℕ) [NeZero e]
 
-/-- An exact character-table certificate specialized to `e`-th cyclotomic integer entries. -/
+/-- An exact character-table certificate specialized to {lean}`e`-th cyclotomic integer entries. -/
 abbrev IsCyclotomicCharacterTableSpec
     (omega table : Matrix (Fin d.numClasses) (Fin d.numClasses) (Cyclotomic e))
     (degree : Fin d.numClasses → ℕ) : Prop :=
@@ -71,7 +77,7 @@ theorem cyclotomicCharacterTableChecker_eq_true_iff
       d.IsCyclotomicCharacterTableSpec e omega table degree :=
   d.exactCharacterTableChecker_eq_true_iff star omega table degree
 
-/-- Embed a numbered exact cyclotomic table into `ℂ`, reindexing its rows by the number of
+/-- Embed a numbered exact cyclotomic table into $`\mathbb{C}`, reindexing its rows by the number of
 conjugacy classes and its columns by the conjugacy classes themselves. -/
 noncomputable def complexTableOfCyclotomic
     (table : Matrix (Fin d.numClasses) (Fin d.numClasses) (Cyclotomic e)) :
@@ -121,14 +127,14 @@ theorem centralCharacterRow_complexTableOfCyclotomic
   IsExactCharacterTableSpec.centralCharacterRow_reindexTableOfMap h
     Cyclotomic.complexEmbedding i
 
-/-- **A certified exact cyclotomic table satisfies the complex character-table specification.** -/
+/-- *A certified exact cyclotomic table satisfies the complex character-table specification.* -/
 theorem isCharacterTableSpec :
     IsCharacterTableSpec G (d.complexTableOfCyclotomic e table) :=
   IsExactCharacterTableSpec.isCharacterTableSpec h Cyclotomic.complexEmbedding
     Cyclotomic.complexEmbedding_star
 
-/-- **The degree vector of a certified cyclotomic table sums to the sum of the character degrees**
-of `G`. -/
+/-- *The degree vector of a certified cyclotomic table sums to the sum of the character degrees*
+of {lean}`G`. -/
 theorem sum_characterDegree_eq_sum_degree :
     ∑ i, characterDegree ℂ (G := G) i = ∑ j, degree j :=
   IsExactCharacterTableSpec.sum_characterDegree_eq_sum_degree h

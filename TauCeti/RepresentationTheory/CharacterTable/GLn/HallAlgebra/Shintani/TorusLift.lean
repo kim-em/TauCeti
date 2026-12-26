@@ -21,51 +21,71 @@ import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Torus.Inducti
 import TauCeti.RepresentationTheory.Induction.Character
 import TauCeti.RepresentationTheory.Induction.LinearCharacter
 import TauCeti.RepresentationTheory.LinearCharacter.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shintani torus-induced character lift
 
-Let `k ⊆ k'` be finite fields, `K ⊇ k'` a field with a multiplicative character `θ : MulChar K ℂ`,
-`L` a finite field extension of `k` of degree `|ι|`, and `φ : k' ⊗[k] L →ₐ[k'] K` a `k'`-algebra
-homomorphism.
+Let $`k \subseteq k'` be finite fields, $`K \supseteq k'` a field with a multiplicative character
+$`\theta : \operatorname{MulChar}(K, \mathbb{C})`, $`L` a finite field extension of $`k` of degree
+$`|\iota|`, and $`\varphi` from $`k' \otimes_{k} L` to $`K` a $`k'`-algebra homomorphism.
 
-Using a `k`-basis `b` of `L` and its base-changed `k'`-basis `B = b.baseChange k'` of `k' ⊗[k] L`,
-the units `(k' ⊗[k] L)ˣ` embed via `TauCeti.unitsLeftMulMatrix B` into `GL ι k'` equivariantly
-for the Galois action (`TauCeti.unitsLeftMulMatrix_baseChange_glMapMulAut`), yielding a subgroup
-`P = (unitsLeftMulMatrix B).range ⋊ Gal(k'/k)` of `GalSemidirect k k' ι` carrying the norm linear
-character `s ↦ ∏ τ : k' ≃ₐ[k] k', θ (φ (τ s.left))`
-(`TauCeti.HallAlgebra.exists_linearChar_galSemidirect_torus`). Inducing this linear character from
-`P` produces an honest character `Φ` of `GalSemidirect k k' ι`
-(`TauCeti.HallAlgebra.exists_torus_induced_descendsTo`) that:
-* descends over `k` to `C_θ · μ` (`greenCuspidal K θ * moebius`), by Shintani descent for induced
-  class functions (`indClassFun_galSemidirect_eq_of_pow_orderOf`) and the Coxeter-torus induction
-  formula (`toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`);
-* descends over `k'` to every `X : HallAlgebra k'` whose rank-`|ι|` inner product with every `Y`
-  equals the mean over `t ∈ (k' ⊗[k] L)ˣ` of `conj (θ (φ (∏ τ, τ t))) * Y(t·)`
-  (`toClassFunction_eq_indClassFun_of_rankInner_eq`).
+Using a $`k`-basis $`b` of $`L` and its base-changed
+$`k'`-basis $`B = \operatorname{baseChange}(b, k')` of
+$`k' \otimes_{k} L`, the units $`(k' \otimes_{k} L)^x` embed via {name}`TauCeti.unitsLeftMulMatrix`
+applied to $`B` into $`\operatorname{GL} \iota k'` equivariantly for the Galois action
+({name}`TauCeti.unitsLeftMulMatrix_baseChange_glMapMulAut`), yielding a subgroup
+$`P = \operatorname{range}(\operatorname{unitsLeftMulMatrix}(B)) \rtimes \operatorname{Gal}(k'/k)`
+of $`\operatorname{GalSemidirect}(k, k', \iota)` carrying the norm linear character
+$`s \mapsto \prod_{\tau} \theta(\varphi(\tau(\operatorname{left}(s))))`, with $`\tau` ranging over
+the $`k`-algebra automorphisms of $`k'`
+({forward}`TauCeti.HallAlgebra.exists_linearChar_galSemidirect_torus`). Inducing this linear
+character from $`P` produces an honest character $`\Phi` of
+$`\operatorname{GalSemidirect}(k, k', \iota)`
+({forward}`TauCeti.HallAlgebra.exists_torus_induced_descendsTo`) that:
+* descends over $`k` to $`C_{\theta} \cdot \mu`
+  ($`\operatorname{greenCuspidal}(K, \theta) \cdot \operatorname{moebius}`), by Shintani descent for
+  induced class functions
+  ({name (full := TauCeti.HallAlgebra.indClassFun_galSemidirect_eq_of_pow_orderOf)}`indClassFun_galSemidirect_eq_of_pow_orderOf`)
+  and the Coxeter-torus induction formula
+  ({name (full := TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun)}`toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`);
+* descends over $`k'` to every $`X` in {name}`TauCeti.HallAlgebra` over $`k'` whose rank-$`|\iota|`
+  inner product with every $`Y` equals the mean over $`t \in (k' \otimes_{k} L)^x` of
+  $`\overline{\theta(\varphi(\prod_{\tau} \tau(t)))} \cdot Y(t\cdot)`
+  ({name (full := TauCeti.HallAlgebra.toClassFunction_eq_indClassFun_of_rankInner_eq)}`toClassFunction_eq_indClassFun_of_rankInner_eq`).
 
 ## Main results
 
-* `TauCeti.HallAlgebra.exists_linearChar_galSemidirect_torus`: existence of the Galois-invariant
-  norm linear character on `(unitsLeftMulMatrix (b.baseChange k')).range ⋊ Gal(k'/k)`.
-* `TauCeti.HallAlgebra.exists_torus_induced_descendsTo`: existence of the torus-induced character
-  of `GalSemidirect k k' ι` descending over `k` to `C_θ · μ` and over `k'` to any `X` with the
-  matching torus inner-product formula.
+* {forward}`TauCeti.HallAlgebra.exists_linearChar_galSemidirect_torus`: existence of the
+  Galois-invariant norm linear character on
+  $`\operatorname{range}(\operatorname{unitsLeftMulMatrix}(\operatorname{baseChange}(b, k'))) \rtimes \operatorname{Gal}(k'/k)`.
+* {forward}`TauCeti.HallAlgebra.exists_torus_induced_descendsTo`: existence of the torus-induced
+  character of $`\operatorname{GalSemidirect}(k, k', \iota)` descending over $`k` to
+  $`C_{\theta} \cdot \mu` and over $`k'` to any $`X` with the matching torus inner-product formula.
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
-  J. Math. Soc. Japan **28** (1976), 396–414.
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. **80**
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
+  J. Math. Soc. Japan *28* (1976), 396–414.
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. *80*
   (1955), 402–447.
-* T. A. Springer, *Caractères de groupes de Chevalley finis*, Sém. Bourbaki **441** (1973/74),
+* T. A. Springer, _Caractères de groupes de Chevalley finis_, Sém. Bourbaki *441* (1973/74),
   1.1–1.7.
-* Adapted from `New.exists_torus_induced_descendsTo` in
-  `src/Lib/LocalGL/Shintani/CosetDescent.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC), generalized to arbitrary finite index types `ι` and
-  proved via `MonoidHom.normHom`, `indClassFun_galSemidirect_eq_of_pow_orderOf`, and
-  `toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`.
+* Adapted from the source's version of
+  {forward}`TauCeti.HallAlgebra.exists_torus_induced_descendsTo` in
+  [src/Lib/LocalGL/Shintani/CosetDescent.lean][CosetDescent] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC), generalized to arbitrary finite index types $`\iota` and proved via
+  {name}`MonoidHom.normHom`,
+  {name (full := TauCeti.HallAlgebra.indClassFun_galSemidirect_eq_of_pow_orderOf)}`indClassFun_galSemidirect_eq_of_pow_orderOf`,
+  and
+  {name (full := TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun)}`toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`.
+
+[CosetDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -76,9 +96,10 @@ open scoped BigOperators ComplexConjugate TensorProduct
 namespace TauCeti.HallAlgebra
 
 /-- Existence of the norm linear character on the subgroup
-`P = (unitsLeftMulMatrix (b.baseChange k')).range ⋊ Gal(k'/k) ≤ GalSemidirect k k' ι`: it
-evaluates on `inl (unitsLeftMulMatrix B u)` to `∏ τ, θ (φ ((τ ⊗ 1) u))` and descends on every
-generator coset `σ` to `u ↦ θ (φ u)`. -/
+$`P = \operatorname{range}(\operatorname{unitsLeftMulMatrix}(\operatorname{baseChange}(b, k'))) \rtimes \operatorname{Gal}(k'/k) \le \operatorname{GalSemidirect}(k, k', \iota)`:
+it evaluates on $`\operatorname{inl}(\operatorname{unitsLeftMulMatrix}(B)(u))` to
+$`\prod_{\tau} \theta(\varphi((\tau \otimes 1)(u)))` and descends on every generator coset $`\sigma`
+to {lean}`fun u ↦ θ (φ u)`. -/
 theorem exists_linearChar_galSemidirect_torus {k k' K L ι : Type*} [Field k] [Field k']
     [Finite k'] [Algebra k k'] [Fintype (k' ≃ₐ[k] k')] [Field K] [Algebra k' K] [CommRing L]
     [Algebra k L] [Fintype ι] [DecidableEq ι] (b : Basis ι k L) (θ : MulChar K ℂ)
@@ -128,14 +149,16 @@ theorem exists_linearChar_galSemidirect_torus {k k' K L ι : Type*} [Field k] [F
       (zpowers_eq_top_of_range_eq_fixedPoints hσ) (s := eP x)
       ((leftSubgroupEquiv_apply_right _ _ _ x).trans hxr))
 
-/-- **Shintani torus-induced character lift.** Let `k ⊆ k'` be finite fields, `K ⊇ k'` a field
-with a multiplicative character `θ : MulChar K ℂ`, `L` a finite extension of `k` of degree `|ι|`,
-and `φ : k' ⊗[k] L →ₐ[k'] K` a `k'`-algebra map. There is a character `Φ` of
-`GalSemidirect k k' ι` that:
-1. descends over `k` to `C_θ · μ` (`greenCuspidal K θ * moebius`);
-2. descends over `k'` to every `X : HallAlgebra k'` whose rank-`|ι|` inner product with every `Y`
-   equals the mean over `t ∈ (k' ⊗[k] L)ˣ` of
-   `conj (θ (φ (∏ τ : k' ≃ₐ[k] k', (τ ⊗ 1) t))) * Y(t·)`. -/
+/-- *Shintani torus-induced character lift.* Let $`k \subseteq k'` be finite fields,
+$`K \supseteq k'` a field with a multiplicative character {lean}`θ : MulChar K ℂ`, {lean}`L` a
+finite extension of {lean}`k` of degree $`|\iota|`, and {lean}`φ : k' ⊗[k] L →ₐ[k'] K` a
+{lean}`k'`-algebra map. There is a character $`\Phi` of {lean}`GalSemidirect k k' ι` that:
+1. descends over {lean}`k` to $`C_{\theta} \cdot \mu`
+   ($`\operatorname{greenCuspidal}(K, \theta) \cdot \operatorname{moebius}`);
+2. descends over {lean}`k'` to every $`X` in {name}`TauCeti.HallAlgebra` over $`k'` whose
+   rank-$`|\iota|` inner product with every $`Y` equals the mean over $`t \in (k' \otimes_{k} L)^x`
+   of $`\overline{\theta(\varphi(\prod_{\tau} (\tau \otimes 1)(t)))} \cdot Y(t\cdot)`, with $`\tau`
+   ranging over the $`k`-algebra automorphisms of $`k'`. -/
 theorem exists_torus_induced_descendsTo {k k' K L ι : Type*} [Field k] [Finite k] [Field k']
     [Fintype k'] [DecidableEq k'] [Algebra k k'] [Field K] [Algebra k K] [Algebra k' K]
     [IsScalarTower k k' K] [Field L] [Finite L] [Algebra k L] [Fintype ι] [DecidableEq ι]

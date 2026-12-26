@@ -6,6 +6,8 @@ Authors: The Tau Ceti contributors
 module
 public import TauCeti.QuantumGroups.UqSl2.Channel.Native
 
+set_option doc.verso true
+
 /-!
 # Cup and cap as morphisms of the trivial representation
 
@@ -15,11 +17,11 @@ multiplication by q² + 1.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for
   invariant tensors and duality morphisms of the fundamental representation.
-* A. Virelizier, *Quantum groups*, Section 4.1, for evaluation and coevaluation as
+* A. Virelizier, _Quantum groups_, Section 4.1, for evaluation and coevaluation as
   morphisms to and from the trivial representation. The maps here use the native
-  ladder-basis cup and cap; their unnormalized composite is the scalar `q² + 1`.
+  ladder-basis cup and cap; their unnormalized composite is the scalar $`q^2 + 1`.
 -/
 
 public noncomputable section

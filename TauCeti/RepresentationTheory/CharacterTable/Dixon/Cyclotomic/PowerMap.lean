@@ -10,19 +10,21 @@ public import TauCeti.RepresentationTheory.CharacterTable.Cyclotomic.PowerMap
 public import TauCeti.RingTheory.Cyclotomic.Power
 public import TauCeti.Algebra.Group.Conj
 
+set_option doc.verso true
+
 /-!
 # Power-map alignment of cyclotomic character-table residues
 
 For a certified exact table, a coprime power substitution on an entry is the same as powering its
-column representative, provided that representative has `e`-th power one. This holds
+column representative, provided that representative has $`e`-th power one. This holds
 for ordinary and central characters because coprime powers preserve class sizes. Hence every
 conjugate residue of a row is determined by one modular row, without searching permutations of the
 rows across embeddings.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
-* J. D. Dixon, *High speed computation of group characters* (1967), 446--450.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
+* J. D. Dixon, _High speed computation of group characters_ (1967), 446--450.
 -/
 
 public section
@@ -35,7 +37,7 @@ variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
   {degree : Fin d.numClasses → ℕ}
 
 /-- Coprime substitution on the ordinary entries of a certified table powers its class
-representative when its `e`-th power is one. -/
+representative when its {lean}`e`-th power is one. -/
 theorem powRingHom_table (h : d.IsCyclotomicCharacterTableSpec e omega table degree)
     {n : ℕ} (hn : e.Coprime n) (i k : Fin d.numClasses) (hg : d.rep k ^ e = 1) :
     Cyclotomic.powRingHom hn (table i k) = table i (d.index (d.rep k ^ n)) := by
@@ -56,7 +58,7 @@ theorem powRingHom_table (h : d.IsCyclotomicCharacterTableSpec e omega table deg
   exact hpow.trans (hentry (d.rep k ^ n)).symm
 
 /-- Coprime substitution on the central entries of a certified table powers its class
-representative when its `e`-th power is one. -/
+representative when its {lean}`e`-th power is one. -/
 theorem powRingHom_omega (h : d.IsCyclotomicCharacterTableSpec e omega table degree)
     {n : ℕ} (hn : e.Coprime n) (i k : Fin d.numClasses) (hg : d.rep k ^ e = 1) :
     Cyclotomic.powRingHom hn (omega i k) = omega i (d.index (d.rep k ^ n)) := by
@@ -76,7 +78,7 @@ theorem powRingHom_omega (h : d.IsCyclotomicCharacterTableSpec e omega table deg
 
 /-- Every conjugate residue of a certified central entry is obtained by powering its column
 representative in its reduction at one cyclotomic root, over any modulus, when that representative
-has `e`-th power one. -/
+has {lean}`e`-th power one. -/
 theorem conjugateResidues_omega (h : d.IsCyclotomicCharacterTableSpec e omega table degree)
     {p : ℕ} {α : ZMod p}
     (hα : (Polynomial.cyclotomic e ℤ).eval₂ (Int.castRingHom (ZMod p)) α = 0)

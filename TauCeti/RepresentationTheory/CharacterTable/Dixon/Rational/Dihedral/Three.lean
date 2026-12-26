@@ -8,26 +8,30 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Dihedral
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Dixon computation for the dihedral group of order six
 
 This file runs the rational stage of the Dixon--Schneider character-table algorithm for
-`DihedralGroup 3`, which is isomorphic to the symmetric group on three letters. The class data are
-numbered by `TauCeti.dihedralClassData 3`; its three classes have sizes `1`, `2`, and `3`,
-represented by the identity, a nontrivial rotation, and a reflection. Their class count, sizes, and
-structure constants are evaluated in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral`.
+{lean}`DihedralGroup 3`, which is isomorphic to the symmetric group on three letters. The class data
+are numbered by {lean}`TauCeti.dihedralClassData 3`; its three classes have sizes $`1`, $`2`, and
+$`3`, represented by the identity, a nontrivial rotation, and a reflection. Their class count,
+sizes, and structure constants are evaluated in
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Dihedral`.
 
-The simultaneous eigenvector search is carried out over `ZMod 7`, using
-`TauCeti.isGoodDixonPrime_dihedralGroup_three_seven`; the corresponding prime and certificate are
-bundled by `TauCeti.dihedralGroupThreeDixonPrimeData`. Its three output rows are proved to be
-exactly the reductions of the displayed integral central-character table. Applying `ZMod.valMinAbs`
-recovers those rows over the integers. The displayed degrees and ordinary table are checked against
-this output by the degree identity, degree-square sum, and weighted row orthogonality. These finite
-checks are assembled into `TauCeti.ClassData.IsIntegerCharacterTableSpec`; its general soundness
-theorem then identifies the complex image of the displayed table with the character table, up to
-the unavoidable permutation of irreducible rows.
+The simultaneous eigenvector search is carried out over {lean}`ZMod 7`, using
+{name}`TauCeti.isGoodDixonPrime_dihedralGroup_three_seven`; the corresponding prime and certificate
+are bundled by {name}`TauCeti.dihedralGroupThreeDixonPrimeData`. Its three output rows are proved to
+be exactly the reductions of the displayed integral central-character table. Applying
+{name}`ZMod.valMinAbs` recovers those rows over the integers. The displayed degrees and ordinary
+table are checked against this output by the degree identity, degree-square sum, and weighted row
+orthogonality. These finite checks are assembled into
+{name}`TauCeti.ClassData.IsIntegerCharacterTableSpec`; its general soundness theorem then identifies
+the complex image of the displayed table with the character table, up to the unavoidable permutation
+of irreducible rows.
 
 Completeness is proved without evaluating the whole search: the displayed rows satisfy the
 class-algebra equations, and the good-prime structure theorem says that the search has exactly
@@ -35,32 +39,33 @@ three outputs.
 
 ## Main definitions
 
-* `TauCeti.dihedralGroupThreeCentralCharacterTable`: the three integral central-character rows.
-* `TauCeti.dihedralGroupThreeCharacterDegrees`: the displayed degrees `1`, `1`, and `2`.
-* `TauCeti.dihedralGroupThreeCharacterTable`: the displayed ordinary integral table.
+* {forward}`TauCeti.dihedralGroupThreeCentralCharacterTable`: the three integral central-character
+  rows.
+* {forward}`TauCeti.dihedralGroupThreeCharacterDegrees`: the displayed degrees $`1`, $`1`, and $`2`.
+* {forward}`TauCeti.dihedralGroupThreeCharacterTable`: the displayed ordinary integral table.
 
 ## Main results
 
-* `TauCeti.dihedralGroupThree_centralCharacterSearch`: the modular search returns exactly the
-  displayed reductions.
-* `TauCeti.dihedralGroupThree_liftedCentralRows`: signed least representatives recover exactly the
-  integral central-character rows.
-* `TauCeti.dihedralGroupThree_degree_mul_centralCharacterTable`: the division-free conversion to
-  the ordinary character table.
-* `TauCeti.isIntegerCharacterTableSpec_dihedralGroupThree`: the exact tables satisfy the integral
-  character-table specification.
-* `TauCeti.integerCharacterTableChecker_dihedralGroupThree`: the executable exact checker accepts
-  them.
-* `TauCeti.isSome_dixonRationalCharacterTable_dihedralGroupThree`: the assembled rational solver
-  succeeds on the certified prime.
-* `TauCeti.isCharacterTableSpec_dihedralGroupThree`: their complex image satisfies the character
-  table specification.
+* {forward}`TauCeti.dihedralGroupThree_centralCharacterSearch`: the modular search returns exactly
+  the displayed reductions.
+* {forward}`TauCeti.dihedralGroupThree_liftedCentralRows`: signed least representatives recover
+  exactly the integral central-character rows.
+* {forward}`TauCeti.dihedralGroupThree_degree_mul_centralCharacterTable`: the division-free
+  conversion to the ordinary character table.
+* {forward}`TauCeti.isIntegerCharacterTableSpec_dihedralGroupThree`: the exact tables satisfy the
+  integral character-table specification.
+* {forward}`TauCeti.integerCharacterTableChecker_dihedralGroupThree`: the executable exact checker
+  accepts them.
+* {forward}`TauCeti.isSome_dixonRationalCharacterTable_dihedralGroupThree`: the assembled rational
+  solver succeeds on the certified prime.
+* {forward}`TauCeti.isCharacterTableSpec_dihedralGroupThree`: their complex image satisfies the
+  character table specification.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601--606.
 -/
 
@@ -73,7 +78,7 @@ open Matrix
 /-- The numbered conjugacy classes of the dihedral group of order six. -/
 abbrev DihedralGroupThreeClassIndex := Fin (dihedralClassData 3).numClasses
 
-/-- **The integral central-character table of the dihedral group of order six.** Columns follow
+/-- *The integral central-character table of the dihedral group of order six.* Columns follow
 the class numbering above: identity, nontrivial rotations, and reflections. -/
 def dihedralGroupThreeCentralCharacterTable :
     Matrix DihedralGroupThreeClassIndex DihedralGroupThreeClassIndex ℤ :=
@@ -118,8 +123,8 @@ theorem card_dihedralGroupThreeModularCentralRows :
       dihedralGroupThreeCentralCharacterTable).card = (dihedralClassData 3).numClasses := by
   decide
 
-/-- **The executable modular central-character search returns precisely the three reductions in
-`TauCeti.dihedralGroupThreeCentralCharacterTable`.** -/
+/-- *The executable modular central-character search returns precisely the three reductions in
+{name}`TauCeti.dihedralGroupThreeCentralCharacterTable`.* -/
 theorem dihedralGroupThree_centralCharacterSearch :
     (dihedralClassData 3).centralCharacterSearch
         (F := ZMod dihedralGroupThreeDixonPrimeData.p) =
@@ -136,8 +141,8 @@ theorem dihedralGroupThree_centralCharacterSearch :
       rw [← dihedralGroupThreeDixonPrimeData_p] at hcard
       exact hcard)
 
-/-- **The rational lift of the modular search is exactly the displayed integral
-central-character table, up to row order.** -/
+/-- *The rational lift of the modular search is exactly the displayed integral
+central-character table, up to row order.* -/
 theorem dihedralGroupThree_liftedCentralRows :
     (dihedralClassData 3).liftedCentralRows dihedralGroupThreeDixonPrimeData.p =
       Finset.univ.image fun i => dihedralGroupThreeCentralCharacterTable i := by
@@ -157,9 +162,9 @@ theorem dihedralGroupThreeCharacterDegrees_apply (i : DihedralGroupThreeClassInd
     dihedralGroupThreeCharacterDegrees i = ![1, 1, 2] i := by
   rfl
 
-/-- **The displayed integral ordinary table for the dihedral group of order six.** Its consistency
+/-- *The displayed integral ordinary table for the dihedral group of order six.* Its consistency
 with the lifted central-character rows is checked below; this definition is not itself derived from
-the search or identified here with `TauCeti.characterTable`. -/
+the search or identified here with {name}`TauCeti.characterTable`. -/
 def dihedralGroupThreeCharacterTable :
     Matrix DihedralGroupThreeClassIndex DihedralGroupThreeClassIndex ℤ :=
   !![1,  1,  1;
@@ -175,8 +180,9 @@ theorem dihedralGroupThreeCharacterTable_apply (i j : DihedralGroupThreeClassInd
          2, -1,  0] i j := by
   rfl
 
-/-- **The displayed central-character and ordinary tables satisfy the division-free conversion
-identity.** For every row `i` and class `j`, `degree i * omega i j = |K_j| * chi i j`. -/
+/-- *The displayed central-character and ordinary tables satisfy the division-free conversion
+identity.* For every row {lean}`i` and class {lean}`j`,
+$`\operatorname{degree}(i) \cdot \omega(i, j) = |K_j| \cdot \chi(i, j)`. -/
 theorem dihedralGroupThree_degree_mul_centralCharacterTable
     (i j : DihedralGroupThreeClassIndex) :
     (dihedralGroupThreeCharacterDegrees i : ℤ) *
@@ -184,7 +190,7 @@ theorem dihedralGroupThree_degree_mul_centralCharacterTable
       ((dihedralClassData 3).classFinset j).card * dihedralGroupThreeCharacterTable i j := by
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The displayed degrees are positive and divide the order of `DihedralGroup 3`. -/
+/-- The displayed degrees are positive and divide the order of {lean}`DihedralGroup 3`. -/
 theorem dihedralGroupThree_characterDegrees_pos_and_dvd (i : DihedralGroupThreeClassIndex) :
     0 < dihedralGroupThreeCharacterDegrees i ∧
       dihedralGroupThreeCharacterDegrees i ∣ Nat.card (DihedralGroup 3) := by
@@ -206,10 +212,10 @@ theorem dihedralGroupThree_characterTable_orthogonal (i j : DihedralGroupThreeCl
   rw [DihedralGroup.nat_card]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **The rational Dixon output for the dihedral group of order six has an exact character-table
-certificate.** Every condition is a finite equality or inequality over `ℕ` or `ℤ`; in particular,
-this theorem can be checked by kernel evaluation through
-`TauCeti.ClassData.integerCharacterTableChecker`. -/
+/-- *The rational Dixon output for the dihedral group of order six has an exact character-table
+certificate.* Every condition is a finite equality or inequality over $`\mathbb{N}` or
+$`\mathbb{Z}`; in particular, this theorem can be checked by kernel evaluation through
+{name}`TauCeti.ClassData.integerCharacterTableChecker`. -/
 theorem isIntegerCharacterTableSpec_dihedralGroupThree :
     (dihedralClassData 3).IsIntegerCharacterTableSpec
       dihedralGroupThreeCentralCharacterTable dihedralGroupThreeCharacterTable
@@ -227,7 +233,7 @@ theorem isIntegerCharacterTableSpec_dihedralGroupThree :
     simpa only [Nat.card_eq_fintype_card, Nat.cast_ite, Nat.cast_zero] using
       dihedralGroupThree_characterTable_orthogonal i j
 
-/-- The executable exact checker accepts the rational Dixon output for `DihedralGroup 3`. -/
+/-- The executable exact checker accepts the rational Dixon output for {lean}`DihedralGroup 3`. -/
 theorem integerCharacterTableChecker_dihedralGroupThree :
     (dihedralClassData 3).integerCharacterTableChecker
       dihedralGroupThreeCentralCharacterTable dihedralGroupThreeCharacterTable
@@ -235,8 +241,8 @@ theorem integerCharacterTableChecker_dihedralGroupThree :
   rw [(dihedralClassData 3).integerCharacterTableChecker_eq_true_iff]
   exact isIntegerCharacterTableSpec_dihedralGroupThree
 
-/-- **The assembled rational Dixon--Schneider solver succeeds on the certified prime for
-`DihedralGroup 3`.** -/
+/-- *The assembled rational Dixon--Schneider solver succeeds on the certified prime for
+{lean}`DihedralGroup 3`.* -/
 theorem isSome_dixonRationalCharacterTable_dihedralGroupThree :
     ((dihedralClassData 3).dixonRationalCharacterTable?
       dihedralGroupThreeDixonPrimeData.p).isSome = true := by
@@ -247,9 +253,9 @@ theorem isSome_dixonRationalCharacterTable_dihedralGroupThree :
   rw [dihedralGroupThree_liftedCentralRows]
   exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
 
-/-- **The exact rational Dixon output for `DihedralGroup 3`, cast to `ℂ`, satisfies the character
-table specification.** Consequently it is the ordinary complex character table up to a row
-permutation. -/
+/-- *The exact rational Dixon output for {lean}`DihedralGroup 3`, cast to $`\mathbb{C}`, satisfies
+the character table specification.* Consequently it is the ordinary complex character table up to a
+row permutation. -/
 theorem isCharacterTableSpec_dihedralGroupThree :
     IsCharacterTableSpec (DihedralGroup 3)
       ((dihedralClassData 3).complexTableOfInteger dihedralGroupThreeCharacterTable) :=

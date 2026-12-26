@@ -7,33 +7,38 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.SymmetricFour.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational Dixon search for the symmetric group on four letters
 
-The displayed character table of `S₄` has degrees `1, 1, 2, 3, 3`. This file identifies the
+The displayed character table of $`S_4` has degrees $`1, 1, 2, 3, 3`. This file identifies the
 output of the modular central-character search with the reductions of its five central rows,
-then proves that the signed integer lift recovers those rows exactly. The prime `37` is large
-enough for every central entry, including `8`, to lie in the signed residue window. The smaller
-good prime `13` would not have this property.
+then proves that the signed integer lift recovers those rows exactly. The prime $`37` is large
+enough for every central entry, including $`8`, to lie in the signed residue window. The smaller
+good prime $`13` would not have this property.
 
 The existing integer certificate then proves success of the assembled rational Dixon solver.
 
-Columns retain the cycle-type order `1⁴`, `2·1²`, `2²`, `3·1`, `4`. In particular, the two
-degree-three rows remain distinct: their values on the odd classes have opposite signs.
+Columns retain the cycle-type order $`1^4`, $`2\cdot1^2`, $`2^2`, $`3\cdot1`, $`4`. In particular,
+the two degree-three rows remain distinct: their values on the odd classes have opposite signs.
 
 ## Main results
 
-* `TauCeti.symmetricGroupFour_centralCharacterSearch`: the modular search returns precisely
+* {forward}`TauCeti.symmetricGroupFour_centralCharacterSearch`: the modular search returns precisely
   the reductions of the displayed central rows.
-* `TauCeti.symmetricGroupFour_liftedCentralRows`: the signed lift recovers the integral rows.
-* `TauCeti.isSome_dixonRationalCharacterTable_symmetricGroupFour`: the rational solver succeeds.
+* {forward}`TauCeti.symmetricGroupFour_liftedCentralRows`: the signed lift recovers the integral
+  rows.
+* {forward}`TauCeti.isSome_dixonRationalCharacterTable_symmetricGroupFour`: the rational solver
+  succeeds.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. J. A. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic
+* G. J. A. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic
   Computation 9 (1990), 601--606.
 -/
 
@@ -41,7 +46,7 @@ public section
 
 namespace TauCeti
 
-/-- The prime `37` is a good Dixon prime for the symmetric group on four letters. -/
+/-- The prime $`37` is a good Dixon prime for the symmetric group on four letters. -/
 theorem isGoodDixonPrime_symmetricGroup_four_thirtySeven :
     IsGoodDixonPrime (Equiv.Perm (Fin 4)) 37 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -56,8 +61,8 @@ theorem isGoodDixonPrime_symmetricGroup_four_thirtySeven :
 local instance fact_prime_thirtySeven_symmetricFour : Fact (Nat.Prime 37) :=
   isGoodDixonPrime_symmetricGroup_four_thirtySeven.fact_prime
 
-/-- The modular Dixon search at prime `37` returns exactly the reductions of the five
-displayed integral central-character rows of `S₄`. -/
+/-- The modular Dixon search at prime $`37` returns exactly the reductions of the five
+displayed integral central-character rows of $`S_4`. -/
 theorem symmetricGroupFour_centralCharacterSearch :
     symmetricGroupFourClassData.centralCharacterSearch (F := ZMod 37) =
       symmetricGroupFourClassData.rowsOfMap (fun x : ℤ => (x : ZMod 37))
@@ -76,7 +81,7 @@ theorem symmetricGroupFour_centralCharacterSearch :
             isGoodDixonPrime_symmetricGroup_four_thirtySeven.natCast_natCard_ne_zero)
 
 /-- The signed integer lift of the modular search recovers the five displayed central rows
-of `S₄`, independently of their numbering. -/
+of $`S_4`, independently of their numbering. -/
 theorem symmetricGroupFour_liftedCentralRows :
     symmetricGroupFourClassData.liftedCentralRows 37 =
       Finset.univ.image (fun i => symmetricGroupFourCentralCharacterTable i) := by
@@ -86,7 +91,7 @@ theorem symmetricGroupFour_liftedCentralRows :
   simp only [symmetricGroupFourCentralCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide +kernel
 
-/-- The assembled rational Dixon solver succeeds for `S₄` at prime `37`. The returned table
+/-- The assembled rational Dixon solver succeeds for $`S_4` at prime $`37`. The returned table
 is certified by the general solver soundness theorem. -/
 theorem isSome_dixonRationalCharacterTable_symmetricGroupFour :
     (symmetricGroupFourClassData.dixonRationalCharacterTable? 37).isSome = true := by

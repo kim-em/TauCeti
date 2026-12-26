@@ -13,6 +13,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Adjoint.Square.TraceP
 public import Mathlib.LinearAlgebra.Dual.Lemmas
 import TauCeti.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Trace transposes into the tensor square of the adjoint representation
 

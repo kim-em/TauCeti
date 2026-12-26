@@ -8,38 +8,41 @@ module
 public import Mathlib.GroupTheory.SpecificGroups.Alternating.Centralizer
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable conjugacy-class data for the alternating group of degree five
 
-The alternating group `A₅` has five conjugacy classes.  This file fixes the numbering used by the
+The alternating group $`A_5` has five conjugacy classes.  This file fixes the numbering used by the
 exact Dixon character-table certificate:
 
 1. the identity;
-2. the double transposition `(0 1)(2 3)`;
-3. the three-cycle `(0 1 2)`;
-4. the five-cycle `(0 1 2 3 4)`;
-5. the square `(0 2 4 1 3)` of that five-cycle.
+2. the double transposition $`(0\ 1)(2\ 3)`;
+3. the three-cycle $`(0\ 1\ 2)`;
+4. the five-cycle $`(0\ 1\ 2\ 3\ 4)`;
+5. the square $`(0\ 2\ 4\ 1\ 3)` of that five-cycle.
 
-The last two representatives lie in distinct conjugacy classes in `A₅`, although their classes
+The last two representatives lie in distinct conjugacy classes in $`A_5`, although their classes
 fuse in the symmetric group.  Their class sizes are both twelve.
 
 ## Main definitions
 
-* `TauCeti.alternatingGroupFiveClassData`: the executable five-class numbering.
+* {forward}`TauCeti.alternatingGroupFiveClassData`: the executable five-class numbering.
 
 ## Main results
 
-* `TauCeti.numClasses_alternatingGroupFiveClassData`: the numbering has five classes.
-* `TauCeti.card_classFinset_alternatingGroupFiveClassData`: the class sizes are `1`, `15`,
-  `20`, `12`, and `12`.
-* `TauCeti.structureConstantTable_alternatingGroupFiveClassData`: the class-algebra structure
-  constants in this numbering.
-* `TauCeti.exponent_alternatingGroup_five`: the exponent of `A₅` is thirty.
+* {forward}`TauCeti.numClasses_alternatingGroupFiveClassData`: the numbering has five classes.
+* {forward}`TauCeti.card_classFinset_alternatingGroupFiveClassData`: the class sizes are $`1`,
+  $`15`, $`20`, $`12`, and $`12`.
+* {forward}`TauCeti.structureConstantTable_alternatingGroupFiveClassData`: the class-algebra
+  structure constants in this numbering.
+* {forward}`TauCeti.exponent_alternatingGroup_five`: the exponent of $`A_5` is thirty.
 
 ## References
 
-See G. James and M. Liebeck, *Representations and Characters of Groups*, §18.1.
+See G. James and M. Liebeck, _Representations and Characters of Groups_, §18.1.
 -/
 
 public section
@@ -48,16 +51,16 @@ namespace TauCeti
 
 open Equiv
 
-/-- The double transposition `(0 1)(2 3)` in `A₅`. -/
+/-- The double transposition $`(0\ 1)(2\ 3)` in $`A_5`. -/
 @[expose] def alternatingGroupFiveDoubleTransposition : alternatingGroup (Fin 5) :=
   ⟨Equiv.swap (0 : Fin 5) 1 * Equiv.swap 2 3,
     Equiv.Perm.mem_alternatingGroup.mpr (by decide)⟩
 
-/-- The three-cycle `(0 1 2)` in `A₅`. -/
+/-- The three-cycle $`(0\ 1\ 2)` in $`A_5`. -/
 @[expose] def alternatingGroupFiveThreeCycle : alternatingGroup (Fin 5) :=
   ⟨Fin.cycleRange 2, by simp⟩
 
-/-- The five-cycle `(0 1 2 3 4)` in `A₅`. -/
+/-- The five-cycle $`(0\ 1\ 2\ 3\ 4)` in $`A_5`. -/
 @[expose] def alternatingGroupFiveFiveCycle : alternatingGroup (Fin 5) :=
   ⟨Fin.cycleRange 4, Equiv.Perm.mem_alternatingGroup.mpr (by
     rw [Fin.sign_cycleRange]
@@ -77,7 +80,7 @@ private theorem alternatingGroupFivePowerConjugator_conj_sq :
         alternatingGroupFivePowerConjugator⁻¹ = alternatingGroupFiveFiveCycle := by
   decide
 
-/-- The double-transposition representative has cycle type `(2, 2)`. -/
+/-- The double-transposition representative has cycle type $`(2, 2)`. -/
 @[simp] theorem cycleType_alternatingGroupFiveDoubleTransposition :
     (alternatingGroupFiveDoubleTransposition : Equiv.Perm (Fin 5)).cycleType = {2, 2} := by
   rw [alternatingGroupFiveDoubleTransposition]
@@ -86,17 +89,17 @@ private theorem alternatingGroupFivePowerConjugator_conj_sq :
   rw [Equiv.Perm.isSwap_iff_cycleType.mp (Equiv.Perm.swap_isSwap_iff.mpr (by decide))]
   rfl
 
-/-- The three-cycle representative has cycle type `(3)`. -/
+/-- The three-cycle representative has cycle type $`(3)`. -/
 @[simp] theorem cycleType_alternatingGroupFiveThreeCycle :
     (alternatingGroupFiveThreeCycle : Equiv.Perm (Fin 5)).cycleType = {3} := by
   exact Fin.cycleType_cycleRange (by decide)
 
-/-- The five-cycle representative has cycle type `(5)`. -/
+/-- The five-cycle representative has cycle type $`(5)`. -/
 @[simp] theorem cycleType_alternatingGroupFiveFiveCycle :
     (alternatingGroupFiveFiveCycle : Equiv.Perm (Fin 5)).cycleType = {5} := by
   exact Fin.cycleType_cycleRange (by decide)
 
-/-- The square of the five-cycle representative has cycle type `(5)`. -/
+/-- The square of the five-cycle representative has cycle type $`(5)`. -/
 @[simp] theorem cycleType_alternatingGroupFiveFiveCycle_sq :
     ((alternatingGroupFiveFiveCycle : Equiv.Perm (Fin 5)) ^ 2).cycleType = {5} := by
   have hcycle : (alternatingGroupFiveFiveCycle : Equiv.Perm (Fin 5)).IsCycle :=
@@ -214,7 +217,7 @@ private theorem isConj_alternatingGroupFiveFiveCycle_or_sq_of_cycleType
           rw [alternatingGroupFivePowerConjugator_conj_sq]
         _ = g := hπ
 
-/-- The centralizer in `S₅` of the five-cycle `(0 1 2 3 4)` lies in `A₅`. -/
+/-- The centralizer in $`S_5` of the five-cycle $`(0\ 1\ 2\ 3\ 4)` lies in $`A_5`. -/
 private theorem centralizer_alternatingGroupFiveFiveCycle_le :
     Subgroup.centralizer {(alternatingGroupFiveFiveCycle : Equiv.Perm (Fin 5))} ≤
       alternatingGroup (Fin 5) := by
@@ -281,8 +284,8 @@ private theorem not_isConj_of_cycleType_ne {a b : A5}
   h (Equiv.Perm.isConj_iff_cycleType_eq.mp
     ((alternatingGroup (Fin 5)).subtype.map_isConj hab))
 
-/-- Executable conjugacy-class data for `A₅`, ordered as the identity, double transpositions,
-three-cycles, and the two classes of five-cycles represented by `g` and `g²`. -/
+/-- Executable conjugacy-class data for $`A_5`, ordered as the identity, double transpositions,
+three-cycles, and the two classes of five-cycles represented by $`g` and $`g^2`. -/
 @[expose] def alternatingGroupFiveClassData : ClassData (alternatingGroup (Fin 5)) where
   reps := [1, alternatingGroupFiveDoubleTransposition, alternatingGroupFiveThreeCycle,
     alternatingGroupFiveFiveCycle, alternatingGroupFiveFiveCycle ^ 2]
@@ -331,7 +334,7 @@ three-cycles, and the two classes of five-cycles represented by `g` and `g²`. -
       · exact ⟨alternatingGroupFiveFiveCycle, by simp, hg⟩
       · exact ⟨alternatingGroupFiveFiveCycle ^ 2, by simp, hg⟩
 
-/-- The representatives in the executable `A₅` class data, in their defining order. -/
+/-- The representatives in the executable $`A_5` class data, in their defining order. -/
 @[simp]
 theorem reps_alternatingGroupFiveClassData :
     alternatingGroupFiveClassData.reps =
@@ -345,7 +348,7 @@ theorem numClasses_alternatingGroupFiveClassData :
     alternatingGroupFiveClassData.numClasses = 5 := by
   rfl
 
-/-- The representative numbered `i` is the `i`-th entry of the numbering above. -/
+/-- The representative numbered {lean}`i` is the {lean}`i`-th entry of the numbering above. -/
 @[simp]
 theorem rep_alternatingGroupFiveClassData (i : Fin alternatingGroupFiveClassData.numClasses) :
     alternatingGroupFiveClassData.rep i =
@@ -356,7 +359,7 @@ theorem rep_alternatingGroupFiveClassData (i : Fin alternatingGroupFiveClassData
 
 local instance fact_prime_five_alternatingGroupFive : Fact (Nat.Prime 5) := ⟨by decide⟩
 
-/-- The class of the identity in `A₅` has size `1`. -/
+/-- The class of the identity in $`A_5` has size $`1`. -/
 private theorem card_classFinset_zero_alternatingGroupFiveClassData :
     (alternatingGroupFiveClassData.classFinset ⟨0, by simp⟩).card = 1 := by
   rw [alternatingGroupFiveClassData.card_classFinset,
@@ -364,8 +367,8 @@ private theorem card_classFinset_zero_alternatingGroupFiveClassData :
   rw [show alternatingGroupFiveClassData.rep ⟨0, by simp⟩ = 1 by simp]
   exact ConjClasses.ncard_carrier_mk_of_mem_center (one_mem _)
 
-/-- A class whose representative has cycle type `c`, and which contains every element of cycle
-type `c`, is the finset of elements of cycle type `c`. -/
+/-- A class whose representative has cycle type {lean}`c`, and which contains every element of cycle
+type {lean}`c`, is the finset of elements of cycle type {lean}`c`. -/
 private theorem classFinset_eq_filter_cycleType (j : Fin alternatingGroupFiveClassData.numClasses)
     (c : Multiset ℕ) (hc : (alternatingGroupFiveClassData.rep j : Equiv.Perm (Fin 5)).cycleType = c)
     (hconj : ∀ g : A5, (g : Equiv.Perm (Fin 5)).cycleType = c →
@@ -378,7 +381,7 @@ private theorem classFinset_eq_filter_cycleType (j : Fin alternatingGroupFiveCla
   exact ⟨fun h => (Equiv.Perm.isConj_iff_cycleType_eq.mp
     ((alternatingGroup (Fin 5)).subtype.map_isConj h)).symm.trans hc, hconj g⟩
 
-/-- The class of the double transpositions in `A₅` has size `15`. -/
+/-- The class of the double transpositions in $`A_5` has size $`15`. -/
 private theorem card_classFinset_one_alternatingGroupFiveClassData :
     (alternatingGroupFiveClassData.classFinset ⟨1, by simp⟩).card = 15 := by
   have hfinset := classFinset_eq_filter_cycleType ⟨1, by simp⟩ {2, 2}
@@ -388,7 +391,7 @@ private theorem card_classFinset_one_alternatingGroupFiveClassData :
   rw [ite_eq_left (by decide)]
   decide
 
-/-- The class of the three-cycles in `A₅` has size `20`. -/
+/-- The class of the three-cycles in $`A_5` has size $`20`. -/
 private theorem card_classFinset_two_alternatingGroupFiveClassData :
     (alternatingGroupFiveClassData.classFinset ⟨2, by simp⟩).card = 20 := by
   have hfinset := classFinset_eq_filter_cycleType ⟨2, by simp⟩ {3}
@@ -399,7 +402,7 @@ private theorem card_classFinset_two_alternatingGroupFiveClassData :
   rw [ite_eq_left (by decide)]
   decide
 
-/-- Each of the two classes of five-cycles in `A₅` has at most twelve elements. -/
+/-- Each of the two classes of five-cycles in $`A_5` has at most twelve elements. -/
 private theorem card_classFinset_le_twelve_alternatingGroupFiveClassData
     (j : Fin alternatingGroupFiveClassData.numClasses)
     (hj : j = ⟨3, by simp⟩ ∨ j = ⟨4, by simp⟩) :
@@ -431,7 +434,8 @@ private theorem card_classFinset_le_twelve_alternatingGroupFiveClassData
     Nat.le_of_dvd (by norm_num) hdvd
   omega
 
-/-- The five numbered conjugacy classes of `A₅` have sizes `1`, `15`, `20`, `12`, and `12`. -/
+/-- The five numbered conjugacy classes of $`A_5` have sizes $`1`, $`15`, $`20`, $`12`, and $`12`.
+-/
 @[simp]
 theorem card_classFinset_alternatingGroupFiveClassData
     (i : Fin alternatingGroupFiveClassData.numClasses) :
@@ -482,7 +486,7 @@ theorem card_classFinset_alternatingGroupFiveClassData
     have hffour_eq : f 4 = 12 := by omega
     exact hffour.symm.trans hffour_eq
 
-/-- **The structure constants of the class algebra of `A₅`.** The outer two indices select the
+/-- *The structure constants of the class algebra of $`A_5`.* The outer two indices select the
 factors and the innermost list gives the coefficients of the five class sums in their product, in
 the order identity, double transpositions, three-cycles, and the two five-cycle classes. -/
 theorem structureConstantTable_alternatingGroupFiveClassData :

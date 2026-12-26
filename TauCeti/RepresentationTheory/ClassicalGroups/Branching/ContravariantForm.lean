@@ -10,22 +10,25 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Contravari
 import Mathlib.Analysis.Complex.Polynomial.Basic
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 import TauCeti.RepresentationTheory.ContravariantForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Branching and the contravariant form of a rational Weyl module
 
-Let `f` and `h` be intertwiners from rational Weyl modules of `GL n ℂ` to the restriction of a
-rational Weyl module `V_l` of `GL (n + 1) ℂ` along the block inclusion. Pulling the contravariant
-form `TauCeti.weylForm` of `V_l` back along `f` and `h` gives a contravariant pairing, so Schur's
-lemma determines it: the images of nonisomorphic constituents are orthogonal, and two embeddings of
-one constituent scale the form.
+Let $`f` and $`h` be intertwiners from rational Weyl modules of $`\operatorname{GL} n \mathbb{C}` to
+the restriction of a rational Weyl module $`V_l` of $`\operatorname{GL} (n + 1) \mathbb{C}` along
+the block inclusion. Pulling the contravariant form {name}`TauCeti.weylForm` of $`V_l` back along
+$`f` and $`h` gives a contravariant pairing, so Schur's lemma determines it: the images of
+nonisomorphic constituents are orthogonal, and two embeddings of one constituent scale the form.
 
 ## Main results
 
-* `TauCeti.weylForm_intertwiningMap_apply_eq_zero`: the images of nonisomorphic constituents are
-  orthogonal.
-* `TauCeti.exists_forall_weylForm_intertwiningMap_apply_eq`: two embeddings of one constituent pull
-  the form back to a scalar multiple of the form of the constituent.
+* {forward}`TauCeti.weylForm_intertwiningMap_apply_eq_zero`: the images of nonisomorphic
+  constituents are orthogonal.
+* {forward}`TauCeti.exists_forall_weylForm_intertwiningMap_apply_eq`: two embeddings of one
+  constituent pull the form back to a scalar multiple of the form of the constituent.
 -/
 
 public section
@@ -36,7 +39,7 @@ namespace TauCeti
 
 variable {n : ℕ} {l : DominantWeight (n + 1)} {m m' : DominantWeight n}
 
-/-- The pairing of `V_m` and `V_m'` obtained from two intertwiners to the restriction of `V_l` is
+/-- The pairing of $`V_m` and $`V_m'` obtained from two intertwiners to the restriction of $`V_l` is
 contravariant. -/
 private theorem weylForm_intertwiningMap_contravariant
     (f : IntertwiningMap (rationalWeylRep ℂ n m)
@@ -53,8 +56,9 @@ private theorem weylForm_intertwiningMap_contravariant
     IntertwiningMap.isIntertwining, MonoidHom.comp_apply, weylForm_rationalWeylRep_apply,
     glBlockSucc_star]
 
-/-- **Branching summands are orthogonal.** The images of two nonisomorphic constituents `V_m` and
-`V_m'` of the restriction of `V_l` to `GL n ℂ` are orthogonal for the contravariant form. -/
+/-- *Branching summands are orthogonal.* The images of two nonisomorphic constituents $`V_m` and
+$`V_m'` of the restriction of $`V_l` to $`\operatorname{GL} n \mathbb{C}` are orthogonal for the
+contravariant form. -/
 theorem weylForm_intertwiningMap_apply_eq_zero (hm : m ≠ m')
     (f : IntertwiningMap (rationalWeylRep ℂ n m)
       ((rationalWeylRep ℂ (n + 1) l).comp (glBlockSucc ℂ n)))
@@ -75,9 +79,9 @@ theorem weylForm_intertwiningMap_apply_eq_zero (hm : m ≠ m')
     (weylForm_intertwiningMap_contravariant f h) hE
   exact LinearMap.congr_fun₂ hS x y
 
-/-- **An embedding of a branching summand scales the form.** Two intertwiners from `V_m` to the
-restriction of `V_l` to `GL n ℂ` pull the contravariant form of `V_l` back to a scalar multiple of
-that of `V_m`. -/
+/-- *An embedding of a branching summand scales the form.* Two intertwiners from $`V_m` to the
+restriction of $`V_l` to $`\operatorname{GL} n \mathbb{C}` pull the contravariant form of $`V_l`
+back to a scalar multiple of that of $`V_m`. -/
 theorem exists_forall_weylForm_intertwiningMap_apply_eq
     (f h : IntertwiningMap (rationalWeylRep ℂ n m)
       ((rationalWeylRep ℂ (n + 1) l).comp (glBlockSucc ℂ n))) :

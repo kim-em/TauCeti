@@ -10,57 +10,63 @@ public import Mathlib.Algebra.Algebra.Basic
 import TauCeti.LinearAlgebra.Matrix.Kronecker.Basic
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum matrices
 
-Let `R` be a commutative ring and `q` a unit of `R`. A square matrix `t`, indexed by a linearly
-ordered type, with entries in an `R`-algebra is a *quantum matrix* (`Matrix.IsQuantum`) if its
-entries satisfy Manin's relations, in Brundan's form (3-5):
+Let $`R` be a commutative ring and $`q` a unit of $`R`. A square matrix $`t`, indexed by a linearly
+ordered type, with entries in an $`R`-algebra is a _quantum matrix_ ({forward}`Matrix.IsQuantum`) if
+its entries satisfy Manin's relations, in Brundan's form (3-5):
 
-* `t i j * t k l = t k l * t i j` if `i < k` and `l < j`,
-* `t i j * t k l = t k l * t i j - (q - q⁻¹) • (t i l * t k j)` if `k < i` and `l < j`,
-* `t i j * t i l = q⁻¹ • (t i l * t i j)` if `l < j`, and
-* `t i j * t k j = q • (t k j * t i j)` if `i < k`.
+* $`t(i, j) \cdot t(k, l) = t(k, l) \cdot t(i, j)` if $`i < k` and $`l < j`,
+* $`t(i, j) \cdot t(k, l) = t(k, l) \cdot t(i, j) - (q - q^{-1}) \cdot (t(i, l) \cdot t(k, j))` if
+  $`k < i` and $`l < j`,
+* $`t(i, j) \cdot t(i, l) = q^{-1} \cdot (t(i, l) \cdot t(i, j))` if $`l < j`, and
+* $`t(i, j) \cdot t(k, j) = q \cdot (t(k, j) \cdot t(i, j))` if $`i < k`.
 
 These are the defining relations of Manin's quantized coordinate algebra of quantum matrices, and
 this file supplies what is needed to put a bialgebra structure on it: quantum matrices are closed
-under products of matrices whose entries commute with each other (`Matrix.IsQuantum.mul`), and
-the identity matrix is a quantum matrix (`Matrix.IsQuantum.one`).
+under products of matrices whose entries commute with each other ({forward}`Matrix.IsQuantum.mul`),
+and the identity matrix is a quantum matrix ({forward}`Matrix.IsQuantum.one`).
 
-The product theorem is proved through the Faddeev–Reshetikhin–Takhtajan form of the relations.
-Write `T₁T₂ = t ⊗ₖ t` for the Kronecker square, with entries `t i j * t k l`, and `T₂T₁` for its
-conjugate by the flip of `ι × ι`, with entries `t k l * t i j`. With the R-matrix
-`TauCeti.quantumRMatrix ι q`, whose nonzero entries are `q` at `((i, i), (i, i))`, `1` at
-`((i, k), (i, k))` for `i ≠ k`, and `q - q⁻¹` at `((i, k), (k, i))` for `k < i`, the relations
-of a quantum matrix are equivalent to the single matrix identity `R T₁T₂ = T₂T₁ R`
-(`Matrix.isQuantum_iff_quantumRMatrix_mul`). When the entries of `t` and `u` commute, the
-Kronecker square of `t * u` is the product of those of `t` and `u`, and the identity passes to
-the product by associativity.
+The product theorem is proved through the Faddeev–Reshetikhin–Takhtajan form of the relations. Write
+$`T_1T_2 = t \otimes_k t` for the Kronecker square, with entries $`t(i, j) \cdot t(k, l)`, and
+$`T_2T_1` for its conjugate by the flip of $`\iota \times \iota`, with entries
+$`t(k, l) \cdot t(i, j)`. With the R-matrix {forward}`TauCeti.quantumRMatrix` applied to ι and q,
+whose nonzero entries are $`q` at $`((i, i), (i, i))`, $`1` at $`((i, k), (i, k))` for $`i \ne k`,
+and $`q - q^{-1}` at $`((i, k), (k, i))` for $`k < i`, the relations of a quantum matrix are
+equivalent to the single matrix identity $`R T_1T_2 = T_2T_1 R`
+({forward}`Matrix.isQuantum_iff_quantumRMatrix_mul`). When the entries of $`t` and $`u` commute, the
+Kronecker square of $`t \cdot u` is the product of those of $`t` and $`u`, and the identity passes
+to the product by associativity.
 
 ## Main definitions
 
-* `Matrix.IsQuantum`: the relations of a quantum matrix with parameter `q`.
-* `TauCeti.quantumRMatrix`: the R-matrix of the vector representation of quantum `GL`.
+* {forward}`Matrix.IsQuantum`: the relations of a quantum matrix with parameter $`q`.
+* {forward}`TauCeti.quantumRMatrix`: the R-matrix of the vector representation of quantum
+  $`\operatorname{GL}`.
 
 ## Main results
 
-* `Matrix.isQuantum_iff_quantumRMatrix_mul`: the RTT form of the relations.
-* `Matrix.IsQuantum.mul`: Manin's theorem, the product of quantum matrices whose entries commute
-  is a quantum matrix.
-* `Matrix.IsQuantum.one`: the identity matrix is a quantum matrix.
-* `Matrix.IsQuantum.map`: algebra maps send quantum matrices to quantum matrices.
+* {forward}`Matrix.isQuantum_iff_quantumRMatrix_mul`: the RTT form of the relations.
+* {forward}`Matrix.IsQuantum.mul`: Manin's theorem, the product of quantum matrices whose entries
+  commute is a quantum matrix.
+* {forward}`Matrix.IsQuantum.one`: the identity matrix is a quantum matrix.
+* {forward}`Matrix.IsQuantum.map`: algebra maps send quantum matrices to quantum matrices.
 
 ## References
 
-* J. Brundan, *The q-Schur category and polynomial tilting modules for quantum `GL_n`*,
-  Pacific J. Math. 336 (2025), 63–112, §3, relations (3-5), for the form of the relations used
-  here.
-* Yu. I. Manin, *Quantum groups and non-commutative geometry*, CRM, Montréal, 1988.
+* J. Brundan, _The q-Schur category and polynomial tilting modules for quantum
+  $`\operatorname{GL}_n`_, Pacific J. Math. 336 (2025), 63–112, §3, relations (3-5), for the form of
+  the relations used here.
+* Yu. I. Manin, _Quantum groups and non-commutative geometry_, CRM, Montréal, 1988.
 * L. D. Faddeev, N. Yu. Reshetikhin and L. A. Takhtajan, *Quantization of Lie groups and Lie
   algebras*, Leningrad Math. J. 1 (1990), 193–225, for the RTT form.
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  §9.1, for the R-matrix of `GL_q(n)`.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  §9.1, for the R-matrix of $`\operatorname{GL}_q(n)`.
 -/
 
 public section
@@ -72,17 +78,18 @@ namespace Matrix
 variable {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebra R B]
 variable {ι : Type*} [LinearOrder ι]
 
-/-- A square matrix `t` with entries in an `R`-algebra is a *quantum matrix* with parameter
-`q` if its entries satisfy Manin's relations, in Brundan's form (3-5). -/
+/-- A square matrix {lean}`t` with entries in an {lean}`R`-algebra is a _quantum matrix_ with
+parameter {lean}`q` if its entries satisfy Manin's relations, in Brundan's form (3-5). -/
 structure IsQuantum (t : Matrix ι ι B) (q : Rˣ) : Prop where
-  /-- `t i j` and `t k l` commute if `i < k` and `l < j`. -/
+  /-- {lean}`t i j` and {lean}`t k l` commute if $`i < k` and $`l < j`. -/
   commute_of_lt_of_lt ⦃i j k l : ι⦄ : i < k → l < j → Commute (t i j) (t k l)
-  /-- `t i j * t k l = t k l * t i j - (q - q⁻¹) • (t i l * t k j)` if `k < i` and `l < j`. -/
+  /-- $`t(i, j) \cdot t(k, l) = t(k, l) \cdot t(i, j) - (q - q^{-1}) \cdot (t(i, l) \cdot t(k, j))`
+  if $`k < i` and $`l < j`. -/
   mul_eq_mul_sub_of_lt_of_lt ⦃i j k l : ι⦄ : k < i → l < j →
     t i j * t k l = t k l * t i j - ((q : R) - ↑q⁻¹) • (t i l * t k j)
-  /-- Two entries of a row: `t i j * t i l = q⁻¹ • (t i l * t i j)` if `l < j`. -/
+  /-- Two entries of a row: {lean}`t i j * t i l = q⁻¹ • (t i l * t i j)` if $`l < j`. -/
   mul_eq_inv_smul_mul_of_lt ⦃i j l : ι⦄ : l < j → t i j * t i l = (↑q⁻¹ : R) • (t i l * t i j)
-  /-- Two entries of a column: `t i j * t k j = q • (t k j * t i j)` if `i < k`. -/
+  /-- Two entries of a column: {lean}`t i j * t k j = q • (t k j * t i j)` if $`i < k`. -/
   mul_eq_smul_mul_of_lt ⦃i k j : ι⦄ : i < k → t i j * t k j = (q : R) • (t k j * t i j)
 
 end Matrix
@@ -91,18 +98,19 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R]
 
-/-- The R-matrix of the vector representation of quantum `GL` indexed by `ι`, as a matrix on
-`ι × ι`. Its nonzero entries are `q` at `((i, i), (i, i))`, `1` at `((i, k), (i, k))` for
-`i ≠ k`, and `q - q⁻¹` at `((i, k), (k, i))` for `k < i`. Composed with the flip of the two
-tensor factors, it is the matrix of the Jimbo operator `TauCeti.KnotTheory.jimboGenerator` on two
-strands for the reversed order of `ι`. -/
+/-- The R-matrix of the vector representation of quantum $`\operatorname{GL}` indexed by {lean}`ι`,
+as a matrix on $`\iota \times \iota`. Its nonzero entries are {lean}`q` at $`((i, i), (i, i))`, $`1`
+at $`((i, k), (i, k))` for $`i \ne k`, and $`q - q^{-1}` at $`((i, k), (k, i))` for $`k < i`.
+Composed with the flip of the two tensor factors, it is the matrix of the Jimbo operator
+{name (scope := "TauCeti.KnotTheory.Jimbo.Basic")}`TauCeti.KnotTheory.jimboGenerator` on two strands
+for the reversed order of {lean}`ι`. -/
 def quantumRMatrix (ι : Type*) [LinearOrder ι] (q : Rˣ) : Matrix (ι × ι) (ι × ι) R :=
   Matrix.of fun x y =>
     (if x = y then (if x.1 = x.2 then (q : R) else 1) else 0) +
       if x.swap = y ∧ x.2 < x.1 then (q : R) - ↑q⁻¹ else 0
 
-/-- The entries of the R-matrix: `q` on the diagonal at `(i, i)`, `1` on the rest of the
-diagonal, and `q - q⁻¹` at `((i, k), (k, i))` for `k < i`. -/
+/-- The entries of the R-matrix: {lean}`q` on the diagonal at $`(i, i)`, $`1` on the rest of the
+diagonal, and $`q - q^{-1}` at $`((i, k), (k, i))` for $`k < i`. -/
 theorem quantumRMatrix_apply {ι : Type*} [LinearOrder ι] (q : Rˣ) (x y : ι × ι) :
     quantumRMatrix ι q x y =
       (if x = y then (if x.1 = x.2 then (q : R) else 1) else 0) +
@@ -143,7 +151,8 @@ open TauCeti
 variable {R : Type*} [CommRing R] {B : Type*} [Ring B] [Algebra R B]
 variable {ι : Type*} [LinearOrder ι]
 
-/-- The entrywise form of the RTT relation `R T₁T₂ = T₂T₁ R` at the entry `((i, k), (j, l))`. -/
+/-- The entrywise form of the RTT relation $`R T_1T_2 = T_2T_1 R` at the entry $`((i, k), (j, l))`.
+-/
 private def RTTEntry (t : Matrix ι ι B) (q : Rˣ) (i k j l : ι) : Prop :=
   (if i = k then (q : R) else 1) • (t i j * t k l) +
       (if k < i then ((q : R) - ↑q⁻¹) • (t k j * t i l) else 0) =
@@ -209,8 +218,9 @@ theorem IsQuantum.one (q : Rˣ) : (1 : Matrix ι ι B).IsQuantum q where
 variable [Fintype ι]
 
 /-- The relations of a quantum matrix are the Faddeev–Reshetikhin–Takhtajan relation
-`R T₁T₂ = T₂T₁ R`, where `T₁T₂ = t ⊗ₖ t` has entries `t i j * t k l`, its conjugate `T₂T₁` by the
-flip of `ι × ι` has entries `t k l * t i j`, and `R` is `TauCeti.quantumRMatrix ι q`. -/
+$`R T_1T_2 = T_2T_1 R`, where $`T_1T_2 = t \otimes_k t` has entries $`t(i, j) \cdot t(k, l)`, its
+conjugate $`T_2T_1` by the flip of $`\iota \times \iota` has entries $`t(k, l) \cdot t(i, j)`, and
+{lean}`R` is {lean}`TauCeti.quantumRMatrix ι q`. -/
 theorem isQuantum_iff_quantumRMatrix_mul {t : Matrix ι ι B} {q : Rˣ} :
     t.IsQuantum q ↔ (quantumRMatrix ι q).map (algebraMap R B) * (t ⊗ₖ t) =
       (t ⊗ₖ t).submatrix Prod.swap Prod.swap * (quantumRMatrix ι q).map (algebraMap R B) := by
@@ -226,7 +236,7 @@ theorem isQuantum_iff_quantumRMatrix_mul {t : Matrix ι ι B} {q : Rˣ} :
     exact (hentry i k j l).2 (rttEntry_of_isQuantum ht i k j l)
   · exact (hentry i k j l).1 (congrFun₂ h (i, k) (j, l))
 
-/-- **Manin's theorem.** The product of two quantum matrices is a quantum matrix, provided every
+/-- *Manin's theorem.* The product of two quantum matrices is a quantum matrix, provided every
 entry of the first commutes with every entry of the second. -/
 theorem IsQuantum.mul {t u : Matrix ι ι B} {q : Rˣ} (ht : t.IsQuantum q) (hu : u.IsQuantum q)
     (h : ∀ a b c d, Commute (t a b) (u c d)) : (t * u).IsQuantum q := by

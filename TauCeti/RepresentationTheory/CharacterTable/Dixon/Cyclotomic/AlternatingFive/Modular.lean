@@ -8,25 +8,28 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.AlternatingFive.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount
 public import TauCeti.RingTheory.Cyclotomic.Lift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Modular recovery of the central characters of A₅
 
-Dixon's simultaneous eigenvalue search at the prime `61` returns exactly the five reductions
-of the certified central-character table of `A₅`. Reduction uses the primitive fifth root
-`9`; the two degree-three rows remain distinct. The coefficients of the exact central entries
+Dixon's simultaneous eigenvalue search at the prime $`61` returns exactly the five reductions
+of the certified central-character table of $`A_5`. Reduction uses the primitive fifth root
+$`9`; the two degree-three rows remain distinct. The coefficients of the exact central entries
 lie in the balanced residue window, so their residues at all conjugate fifth roots reconstruct
-the entries in `Cyclotomic 5`.
+the entries in {forward_lean (ns := TauCeti)}`Cyclotomic 5`.
 
-The group exponent is `30`. Its primitive root `4` modulo `61` has sixth power `9`, making
+The group exponent is $`30`. Its primitive root $`4` modulo $`61` has sixth power $`9`, making
 these reductions compatible with the root used for the full group exponent. The reconstruction
 here takes place in the smaller ring containing the displayed character values.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446–450.
-* J.-P. Serre, *Linear Representations of Finite Groups*, §5.2 (the displayed A₅ table).
+* J.-P. Serre, _Linear Representations of Finite Groups_, §5.2 (the displayed A₅ table).
 -/
 
 /- The modular-search and reconstruction formalization follows
@@ -40,8 +43,8 @@ open Matrix
 
 local instance fact_prime_sixtyOne_alternatingFive : Fact (Nat.Prime 61) := ⟨by decide⟩
 
-/-- `61` is a good Dixon prime for `A₅`: it splits exponent `30`, does not divide `60`,
-and exceeds the size bound `2⌊√60⌋ = 14`. -/
+/-- $`61` is a good Dixon prime for $`A_5`: it splits exponent $`30`, does not divide $`60`,
+and exceeds the size bound $`2\lfloor\sqrt{60}\rfloor = 14`. -/
 theorem isGoodDixonPrime_alternatingGroup_five_sixtyOne :
     IsGoodDixonPrime (alternatingGroup (Fin 5)) 61 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -53,20 +56,20 @@ theorem isGoodDixonPrime_alternatingGroup_five_sixtyOne :
     have hsqrt : Nat.sqrt 60 = 7 := ((Nat.eq_sqrt).2 (by norm_num)).symm
     norm_num [hsqrt]
 
-/-- `4` is a primitive root of order `30` modulo `61`, matching the exponent of A₅. -/
+/-- $`4` is a primitive root of order $`30` modulo $`61`, matching the exponent of A₅. -/
 theorem isPrimitiveRoot_alternatingGroupFive_exponentRoot :
     IsPrimitiveRoot (4 : ZMod 61) 30 :=
   IsPrimitiveRoot.mk_of_lt _ (by decide) (by decide)
     fun l hl0 hl30 ↦ by interval_cases l <;> decide
 
-/-- `9` is a primitive fifth root modulo `61`, used to reduce the exact A₅ entries. -/
+/-- $`9` is a primitive fifth root modulo $`61`, used to reduce the exact A₅ entries. -/
 theorem isPrimitiveRoot_alternatingGroupFive_modularRoot :
     IsPrimitiveRoot (9 : ZMod 61) 5 := by
   have hpow : (4 : ZMod 61) ^ 6 = 9 := by decide
   simpa only [hpow] using IsPrimitiveRoot.pow (by decide)
     isPrimitiveRoot_alternatingGroupFive_exponentRoot (by decide : 30 = 6 * 5)
 
-/-- The five central-character rows of A₅ reduced at the primitive fifth root `9` modulo `61`.
+/-- The five central-character rows of A₅ reduced at the primitive fifth root $`9` modulo $`61`.
 The input rows are trivial, the two degree-three rows, degree four, and degree five. -/
 def alternatingGroupFiveModularCentralRows : Finset (AlternatingGroupFiveClassIndex → ZMod 61) :=
   alternatingGroupFiveClassData.rowsOfMap (Cyclotomic.reduce 61 9)
@@ -96,7 +99,7 @@ theorem reduce_alternatingGroupFiveCandidateCentralCharacterTable
   rw [alternatingGroupFiveCandidateCentralCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The five exact central-character rows remain distinct modulo `61`. -/
+/-- The five exact central-character rows remain distinct modulo $`61`. -/
 @[simp]
 theorem card_alternatingGroupFiveModularCentralRows :
     alternatingGroupFiveModularCentralRows.card = 5 := by
@@ -105,7 +108,7 @@ theorem card_alternatingGroupFiveModularCentralRows :
   decide
 
 /-- Dixon's executable modular search returns exactly the five reduced central-character
-rows of A₅ at any primitive fifth root modulo `61`. Thus every conjugate residue needed for
+rows of A₅ at any primitive fifth root modulo $`61`. Thus every conjugate residue needed for
 the cyclotomic lift is represented in the search. -/
 theorem alternatingGroupFive_centralCharacterSearch (α : ZMod 61)
     (hα : IsPrimitiveRoot α 5) :
@@ -130,8 +133,8 @@ theorem alternatingGroupFive_centralCharacterSearch (α : ZMod 61)
     rw [ClassData.rowsOfMap, Finset.card_image_of_injective _ hinj,
       Finset.card_univ, Fintype.card_fin]
 
-/-- Dixon's modular search at prime `61` returns the named central-character row set of A₅,
-reduced at the chosen primitive fifth root `9`. -/
+/-- Dixon's modular search at prime $`61` returns the named central-character row set of A₅,
+reduced at the chosen primitive fifth root $`9`. -/
 @[simp]
 theorem alternatingGroupFive_centralCharacterSearch_eq_modularCentralRows :
     alternatingGroupFiveClassData.centralCharacterSearch (F := ZMod 61) =
@@ -139,7 +142,7 @@ theorem alternatingGroupFive_centralCharacterSearch_eq_modularCentralRows :
   alternatingGroupFive_centralCharacterSearch 9 isPrimitiveRoot_alternatingGroupFive_modularRoot
 
 /-- Every exact central-character coefficient of A₅ fits in the balanced residue window
-modulo `61`. This includes the trivial row's entry `20`. -/
+modulo $`61`. This includes the trivial row's entry $`20`. -/
 theorem alternatingGroupFiveCandidateCentralCharacterTable_two_mul_natAbs_coeff_lt
     (i j : AlternatingGroupFiveClassIndex) (k : Fin (5 : ℕ).totient) :
     2 * ((alternatingGroupFiveCandidateCentralCharacterTable i j).coeff k).natAbs < 61 := by
@@ -147,7 +150,7 @@ theorem alternatingGroupFiveCandidateCentralCharacterTable_two_mul_natAbs_coeff_
   fin_cases i <;> fin_cases j <;> fin_cases k <;> decide
 
 /-- The structured cyclotomic lift recovers each exact central-character entry of A₅ from
-its residues at all conjugates of any primitive fifth root modulo `61`. -/
+its residues at all conjugates of any primitive fifth root modulo $`61`. -/
 theorem alternatingGroupFiveCandidateCentralCharacterTable_lift_conjugateResidues
     (i j : AlternatingGroupFiveClassIndex) {α : ZMod 61} (hα : IsPrimitiveRoot α 5) :
     Cyclotomic.lift 5 α

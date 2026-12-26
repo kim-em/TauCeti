@@ -7,19 +7,23 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Cyclic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Dixon computation for the cyclic group of order two
 
 This file runs the rational stage of the Dixon--Schneider character-table algorithm for
-`Multiplicative (ZMod 2)`.  The two conjugacy classes are the identity singleton and the singleton
-containing the nontrivial element, in that order, as numbered by `TauCeti.cyclicClassData 2`.
+{lean}`Multiplicative (ZMod 2)`. The two conjugacy classes are the identity singleton and the
+singleton containing the nontrivial element, in that order, as numbered by
+{lean}`TauCeti.cyclicClassData 2`.
 
-The certified Dixon prime is `3`: it does not divide the group order, the exponent `2` divides
-`3 - 1`, and the discrete size bound is `2 * Nat.sqrt 2 = 2 < 3`.  The element `-1` is the
-required primitive square root of unity modulo `3`.
+The certified Dixon prime is $`3`: it does not divide the group order, the exponent $`2` divides
+$`3 - 1`, and the discrete size bound is {lean}`2 * Nat.sqrt 2 = 2` and {lean}`(2 : ℕ) < 3`. The
+element $`-1` is the required primitive square root of unity modulo $`3`.
 
-The simultaneous eigenvector search over the certified Dixon prime `3` returns exactly the
+The simultaneous eigenvector search over the certified Dixon prime $`3` returns exactly the
 reductions of the two displayed central-character rows.  Signed least representatives lift those
 rows back to the integers.  Since every class is a singleton and both displayed degrees are one,
 the ordinary table is set equal entrywise to the central-character table. The assembled rational
@@ -31,37 +35,39 @@ two outputs.
 
 ## Main definitions
 
-* `TauCeti.cyclicGroupTwoDixonPrimeData`: the prime `3` and its primitive square root `-1`.
-* `TauCeti.cyclicGroupTwoCentralCharacterTable`: the two integral central-character rows.
-* `TauCeti.cyclicGroupTwoModularCentralRows`: their reductions modulo `3`.
-* `TauCeti.cyclicGroupTwoCharacterTable`: the resulting ordinary integral character table.
+* {forward}`TauCeti.cyclicGroupTwoDixonPrimeData`: the prime $`3` and its primitive square root
+  $`-1`.
+* {forward}`TauCeti.cyclicGroupTwoCentralCharacterTable`: the two integral central-character rows.
+* {forward}`TauCeti.cyclicGroupTwoModularCentralRows`: their reductions modulo $`3`.
+* {forward}`TauCeti.cyclicGroupTwoCharacterTable`: the resulting ordinary integral character table.
 
 ## Main results
 
-* `TauCeti.cyclicGroupTwo_centralCharacterSearch`: the modular search returns exactly the two
-  displayed reductions.
-* `TauCeti.cyclicGroupTwo_liftedCentralRows`: signed least representatives recover the displayed
-  integral rows.
-* `TauCeti.cyclicGroupTwo_degree_mul_centralCharacterTable`: the division-free conversion to the
-  ordinary character table.
-* `TauCeti.isIntegerCharacterTableSpec_cyclicGroupTwo`: the exact table passes the checker used by
-  the assembled solver.
-* `TauCeti.isSome_dixonRationalCharacterTable_cyclicGroupTwo`: the assembled solver succeeds on
-  the `C₂` data.
-* `TauCeti.isCharacterTableSpec_cyclicGroupTwo`: the cast table is the complex character table up
-  to a row permutation.
+* {forward}`TauCeti.cyclicGroupTwo_centralCharacterSearch`: the modular search returns exactly the
+  two displayed reductions.
+* {forward}`TauCeti.cyclicGroupTwo_liftedCentralRows`: signed least representatives recover the
+  displayed integral rows.
+* {forward}`TauCeti.cyclicGroupTwo_degree_mul_centralCharacterTable`: the division-free conversion
+  to the ordinary character table.
+* {forward}`TauCeti.isIntegerCharacterTableSpec_cyclicGroupTwo`: the exact table passes the checker
+  used by the assembled solver.
+* {forward}`TauCeti.isSome_dixonRationalCharacterTable_cyclicGroupTwo`: the assembled solver
+  succeeds on the $`C_2` data.
+* {forward}`TauCeti.isCharacterTableSpec_cyclicGroupTwo`: the cast table is the complex character
+  table up to a row permutation.
 
 ## References
 
 This file supplies an executable test of the assembled rational solver.
 
 The worked computation follows
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Dihedral.Four`; the prime certificate
-follows `TauCeti.RepresentationTheory.CharacterTable.Dixon.Dihedral`.
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Dihedral.Four`; the
+prime certificate follows
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Dihedral`.
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601--606.
 -/
 
@@ -71,8 +77,8 @@ namespace TauCeti
 
 open Matrix
 
-/-- **`3` is a good Dixon prime for the cyclic group of order two**: `3 ∤ 2`, the exponent `2`
-divides `2 = 3 - 1`, and `2⌊√2⌋ = 2 < 3`. -/
+/-- *$`3` is a good Dixon prime for the cyclic group of order two*: $`3 \nmid 2`, the exponent $`2`
+divides $`2 = 3 - 1`, and $`2\lfloor\sqrt{2}\rfloor = 2 < 3`. -/
 theorem isGoodDixonPrime_cyclicGroup_two_three :
     IsGoodDixonPrime (Multiplicative (ZMod 2)) 3 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
@@ -80,7 +86,7 @@ theorem isGoodDixonPrime_cyclicGroup_two_three :
   · simp
   · norm_num
 
-/-- Dixon prime data for the cyclic group of order two: the prime `3`, with `-1` as its primitive
+/-- Dixon prime data for the cyclic group of order two: the prime $`3`, with $`-1` as its primitive
 square root of unity. -/
 @[expose] def cyclicGroupTwoDixonPrimeData :
     DixonPrimeData (Multiplicative (ZMod 2)) where
@@ -90,19 +96,19 @@ square root of unity. -/
   isPrimitiveRoot_root := by
     simpa using (IsPrimitiveRoot.neg_one (R := ZMod 3) 3 (by decide))
 
-/-- The prime carried by `TauCeti.cyclicGroupTwoDixonPrimeData` is `3`. -/
+/-- The prime carried by {name}`TauCeti.cyclicGroupTwoDixonPrimeData` is $`3`. -/
 @[simp]
 theorem cyclicGroupTwoDixonPrimeData_p : cyclicGroupTwoDixonPrimeData.p = 3 := rfl
 
-/-- The primitive square root carried by `TauCeti.cyclicGroupTwoDixonPrimeData` is `-1`. -/
+/-- The primitive square root carried by {name}`TauCeti.cyclicGroupTwoDixonPrimeData` is $`-1`. -/
 @[simp]
 theorem cyclicGroupTwoDixonPrimeData_root : cyclicGroupTwoDixonPrimeData.root = -1 := rfl
 
 /-- The numbered conjugacy classes of the cyclic group of order two. -/
 abbrev CyclicGroupTwoClassIndex := Fin (cyclicClassData 2).numClasses
 
-/-- **The integral central-character table of the cyclic group of order two.** Columns are the
-identity class and the nontrivial class, in the order fixed by `TauCeti.cyclicClassData 2`. -/
+/-- *The integral central-character table of the cyclic group of order two.* Columns are the
+identity class and the nontrivial class, in the order fixed by {lean}`TauCeti.cyclicClassData 2`. -/
 def cyclicGroupTwoCentralCharacterTable :
     Matrix CyclicGroupTwoClassIndex CyclicGroupTwoClassIndex ℤ :=
   !![1,  1;
@@ -116,7 +122,7 @@ theorem cyclicGroupTwoCentralCharacterTable_apply (i j : CyclicGroupTwoClassInde
          1, -1] i j := by
   rfl
 
-/-- The displayed central-character rows reduced modulo the certified Dixon prime `3`. -/
+/-- The displayed central-character rows reduced modulo the certified Dixon prime $`3`. -/
 def cyclicGroupTwoModularCentralRows :
     Finset (CyclicGroupTwoClassIndex → ZMod 3) :=
   (cyclicClassData 2).rowsOfMap (fun x : ℤ => (x : ZMod 3))
@@ -153,8 +159,8 @@ theorem card_cyclicGroupTwoModularCentralRows :
     cyclicGroupTwoModularCentralRows.card = 2 := by
   decide
 
-/-- **The executable modular central-character search returns precisely the two reductions in
-`TauCeti.cyclicGroupTwoCentralCharacterTable`.** -/
+/-- *The executable modular central-character search returns precisely the two reductions in
+{name}`TauCeti.cyclicGroupTwoCentralCharacterTable`.* -/
 theorem cyclicGroupTwo_centralCharacterSearch :
     (cyclicClassData 2).centralCharacterSearch (F := ZMod 3) =
       cyclicGroupTwoModularCentralRows := by
@@ -171,8 +177,8 @@ theorem cyclicGroupTwo_centralCharacterSearch :
   · simpa only [cyclicGroupTwoModularCentralRows, numClasses_cyclicClassData] using
       card_cyclicGroupTwoModularCentralRows
 
-/-- **Signed least representatives modulo `3` recover every entry of the integral
-central-character table.** -/
+/-- *Signed least representatives modulo $`3` recover every entry of the integral
+central-character table.* -/
 theorem cyclicGroupTwo_valMinAbs_centralCharacterTable
     (i j : CyclicGroupTwoClassIndex) :
     ((cyclicGroupTwoCentralCharacterTable i j : ZMod 3)).valMinAbs =
@@ -187,8 +193,8 @@ def cyclicGroupTwoLiftedCentralRows :
   ((cyclicClassData 2).centralCharacterSearch (F := ZMod 3)).image
     fun a j => (a j).valMinAbs
 
-/-- **The rational lift of the modular search is exactly the displayed integral
-central-character table, up to row order.** -/
+/-- *The rational lift of the modular search is exactly the displayed integral
+central-character table, up to row order.* -/
 theorem cyclicGroupTwo_liftedCentralRows :
     cyclicGroupTwoLiftedCentralRows =
       Finset.univ.image fun i => cyclicGroupTwoCentralCharacterTable i := by
@@ -212,14 +218,14 @@ theorem mem_cyclicGroupTwoLiftedCentralRows_iff
 def cyclicGroupTwoCharacterDegrees : CyclicGroupTwoClassIndex → ℕ :=
   fun _ => 1
 
-/-- Both displayed degrees are `1`. -/
+/-- Both displayed degrees are $`1`. -/
 @[simp]
 theorem cyclicGroupTwoCharacterDegrees_eq_one (i : CyclicGroupTwoClassIndex) :
     cyclicGroupTwoCharacterDegrees i = 1 := by
   rfl
 
-/-- **The integral character table produced by the rational Dixon computation for the cyclic
-group of order two.** -/
+/-- *The integral character table produced by the rational Dixon computation for the cyclic
+group of order two.* -/
 def cyclicGroupTwoCharacterTable :
     Matrix CyclicGroupTwoClassIndex CyclicGroupTwoClassIndex ℤ :=
   cyclicGroupTwoCentralCharacterTable
@@ -232,13 +238,14 @@ theorem cyclicGroupTwoCharacterTable_apply (i j : CyclicGroupTwoClassIndex) :
          1, -1] i j := by
   exact cyclicGroupTwoCentralCharacterTable_apply i j
 
-/-- The displayed ordinary and central-character tables agree entrywise for `C₂`. -/
+/-- The displayed ordinary and central-character tables agree entrywise for $`C_2`. -/
 theorem cyclicGroupTwoCharacterTable_eq_centralCharacterTable :
     cyclicGroupTwoCharacterTable = cyclicGroupTwoCentralCharacterTable := by
   rfl
 
-/-- **Division-free conversion from central characters to ordinary characters.** For every row
-`i` and class `j`, `degree i * omega i j = |K_j| * chi i j`. -/
+/-- *Division-free conversion from central characters to ordinary characters.* For every row
+{lean}`i` and class {lean}`j`,
+$`\operatorname{degree}(i) \cdot \omega(i, j) = |K_j| \cdot \chi(i, j)`. -/
 theorem cyclicGroupTwo_degree_mul_centralCharacterTable
     (i j : CyclicGroupTwoClassIndex) :
     (cyclicGroupTwoCharacterDegrees i : ℤ) *
@@ -268,7 +275,7 @@ theorem cyclicGroupTwo_characterTable_orthogonal (i j : CyclicGroupTwoClassIndex
   simp only [Nat.card_eq_fintype_card, Fintype.card_multiplicative, ZMod.card]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The displayed `C₂` tables pass the exact integer character-table specification. -/
+/-- The displayed $`C_2` tables pass the exact integer character-table specification. -/
 theorem isIntegerCharacterTableSpec_cyclicGroupTwo :
     (cyclicClassData 2).IsIntegerCharacterTableSpec
       cyclicGroupTwoCentralCharacterTable cyclicGroupTwoCharacterTable
@@ -286,7 +293,7 @@ theorem isIntegerCharacterTableSpec_cyclicGroupTwo :
     simpa only [Nat.card_eq_fintype_card, Nat.cast_ite, Nat.cast_zero] using
       cyclicGroupTwo_characterTable_orthogonal i j
 
-/-- Every displayed integral row occurs among the signed lifts of the modular search at `3`. -/
+/-- Every displayed integral row occurs among the signed lifts of the modular search at $`3`. -/
 theorem mem_liftedCentralRows_cyclicGroupTwoCentralCharacterTable
     (i : CyclicGroupTwoClassIndex) :
     cyclicGroupTwoCentralCharacterTable i ∈ (cyclicClassData 2).liftedCentralRows 3 := by
@@ -295,7 +302,7 @@ theorem mem_liftedCentralRows_cyclicGroupTwoCentralCharacterTable
     mem_cyclicGroupTwoModularCentralRows_iff.mpr ⟨i, rfl⟩, funext fun j => ?_⟩
   exact cyclicGroupTwo_valMinAbs_centralCharacterTable i j
 
-/-- The assembled rational Dixon--Schneider solver succeeds on the certified `C₂` prime. -/
+/-- The assembled rational Dixon--Schneider solver succeeds on the certified $`C_2` prime. -/
 theorem isSome_dixonRationalCharacterTable_cyclicGroupTwo :
     ((cyclicClassData 2).dixonRationalCharacterTable?
       cyclicGroupTwoDixonPrimeData.p).isSome = true := by
@@ -305,8 +312,8 @@ theorem isSome_dixonRationalCharacterTable_cyclicGroupTwo :
     cyclicGroupTwoCharacterDegrees⟩, mem_liftedCentralRows_cyclicGroupTwoCentralCharacterTable,
     isIntegerCharacterTableSpec_cyclicGroupTwo⟩
 
-/-- The exact `C₂` output, cast to `ℂ`, satisfies the character-table specification and hence is
-the complex character table up to a permutation of rows. -/
+/-- The exact $`C_2` output, cast to $`\mathbb{C}`, satisfies the character-table specification and
+hence is the complex character table up to a permutation of rows. -/
 theorem isCharacterTableSpec_cyclicGroupTwo :
     IsCharacterTableSpec (Multiplicative (ZMod 2))
       ((cyclicClassData 2).complexTableOfInteger cyclicGroupTwoCharacterTable) :=

@@ -10,43 +10,51 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Gram.J
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Multiplication.Gram
 public import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.WeightVector
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Denominator
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integrality of the branching product with a small denominator
 
-For the branching from `GL_{N+1}` to `GL_N × GL_1`, the columns of a Young diagram that lose a box
-to the new row, each shortened by that box, form a diagram `γ`, and the columns that keep their box
-form a diagram `κ`. Expanding the branching vector along the new row leaves, in the `N × n` matrix
-of variables, the product of the highest-weight bideterminant of `γ` with its rows permuted and the
-highest-weight bideterminant of `κ`. This polynomial lies in the dual Weyl module of `ν`, where
-`ν.rowLen = γ.rowLen + κ.rowLen`, so the hook number of `ν` times it is the Gram polynomial of an
-integral vector. This file shows that a possibly smaller multiplier suffices: the hook number of
-the diagram formed by the columns of `ν` of height at least `q`, as soon as every column of `κ` has
-height at least `q` and the permutation `σ` of the rows satisfies `a ≤ σ a + 1` for every row `a`.
-The columns of height below `q` then do not count in the bound `(L ^ L) ^ 3`.
+For the branching from $`\operatorname{GL}_{N+1}` to
+$`\operatorname{GL}_N \times \operatorname{GL}_1`, the columns of a Young diagram that lose a box to
+the new row, each shortened by that box, form a diagram $`\gamma`, and the columns that keep their
+box form a diagram $`\kappa`. Expanding the branching vector along the new row leaves, in the
+$`N \times n` matrix of variables, the product of the highest-weight bideterminant of $`\gamma` with
+its rows permuted and the highest-weight bideterminant of $`\kappa`. This polynomial lies in the
+dual Weyl module of $`\nu`, where `ν.rowLen = γ.rowLen + κ.rowLen`, so the hook number of $`\nu`
+times it is the Gram polynomial of an integral vector. This file shows that a possibly smaller
+multiplier suffices: the hook number of the diagram formed by the columns of $`\nu` of height at
+least $`q`, as soon as every column of $`\kappa` has height at least $`q` and the permutation
+$`\sigma` of the rows satisfies $`a \le \sigma a + 1` for every row $`a`. The columns of height
+below $`q` then do not count in the bound $`(L^L)^3`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul`: for a
-  splitting `ν = β + α`, `γ = β + γ'` satisfying a weight inequality, the hook number of `α`
-  times the product is the Gram polynomial of an integral vector.
-* `TauCeti.DualWeylModule.exists_gramPoly_eq_smul_mvPolynomialMulLeft_mul`: if every column of
-  `κ` has height at least `q` and the permutation satisfies `a ≤ σ a + 1`, some
-  integer `0 < c ≤ (L ^ L) ^ 3`, where `L` bounds the number of cells of `ν` in its columns of
-  height at least `q`, makes `c` times the product the Gram polynomial of an integral vector.
+* {forward}`TauCeti.DualWeylModule.exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul`: for
+  a splitting $`\nu = \beta + \alpha`, $`\gamma = \beta + \gamma'` satisfying a weight inequality,
+  the hook number of $`\alpha` times the product is the Gram polynomial of an integral vector.
+* {forward}`TauCeti.DualWeylModule.exists_gramPoly_eq_smul_mvPolynomialMulLeft_mul`: if every column
+  of $`\kappa` has height at least $`q` and the permutation satisfies $`a \le \sigma a + 1`, some
+  integer $`0 < c \le (L^L)^3`, where $`L` bounds the number of cells of $`\nu` in its columns of
+  height at least $`q`, makes $`c` times the product the Gram polynomial of an integral vector.
 
 ## Provenance
 
 Ported from `New.GL.exists_smul_weylKernel_mul_weylKernel_eq_toPoly` and
 `New.GL.exists_smul_weylKernel_mul_eq_toPoly` (with the auxiliary
 `New.GL.exists_hookNumber_smul_eq_of_comulMatrix_mulVec_eq`, `New.GL.exists_add_eq_of_add_eq` and
-`New.GL.diagramWeight_add_le_of_ne_zero`) in `src/Lib/GLn/Branching/NormBound.lean` of
+`New.GL.diagramWeight_add_le_of_ne_zero`) in [src/Lib/GLn/Branching/NormBound.lean][NormBound] of
 leanprover-community/riemann-hypothesis (https://github.com/leanprover-community/riemann-hypothesis,
-Apache 2.0) at commit `bc0e48a9c6`, which descends from `grh-lean`
+Apache 2.0) at commit [bc0e48a9c6][riemannhypothesis-bc0e48a], which descends from `grh-lean`
 (https://github.com/lsernau/grh-lean). There the statements are over products of general linear
-groups in the multi-coloured model; here they are stated for one `GL_N` in the semistandard
-tableau model, with the short and long columns split by `YoungDiagram.ofRowLensFin` and
-`YoungDiagram.dropRows`.
+groups in the multi-coloured model; here they are stated for one $`\operatorname{GL}_N` in the
+semistandard tableau model, with the short and long columns split by
+{name}`YoungDiagram.ofRowLensFin` and {name}`YoungDiagram.dropRows`.
+
+[NormBound]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/GLn/Branching/NormBound.lean
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -59,9 +67,10 @@ namespace DualWeylModule
 
 variable {N n : ℕ}
 
-/-- The hook number of `ν = γ + κ` times the product of the Gram polynomials of the evaluation
-vector of `γ` at the permutation matrix of `σ` and of the highest-weight vector of `κ` is the Gram
-polynomial of an integral vector `ζ`, and `ζ` has weight `a ↦ γ.rowLen (σ a) + κ.rowLen a`. -/
+/-- The hook number of $`\nu = \gamma + \kappa` times the product of the Gram polynomials of the
+evaluation vector of {lean}`γ` at the permutation matrix of {lean}`σ` and of the highest-weight
+vector of {lean}`κ` is the Gram polynomial of an integral vector $`\zeta`, and $`\zeta` has weight
+`a ↦ γ.rowLen (σ a) + κ.rowLen a`. -/
 private theorem exists_gramPoly_eq_hookNumber_smul_gramPoly_mul {γ κ ν : YoungDiagram}
     [DecidableEq (BoundedSSYT N κ)] (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i)
     (hνN : ν.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) (hγN : γ.colLen 0 ≤ N) (hγn : γ.colLen 0 ≤ n)
@@ -101,11 +110,12 @@ private theorem exists_gramPoly_eq_hookNumber_smul_gramPoly_mul {γ κ ν : Youn
     hwt, hhw κ hκN, map_smul, map_smul, smul_mul_smul_comm, smul_comm]
   simp only [pow_add, Finset.prod_mul_distrib, eκ]
 
-/-- Cancelling the factor of `β`. Let `ν = β + α` and `γ = β + γ'`, and write `e_μ` for the
-evaluation vector `evalVector μ _ (σ.permMatrix ℤ)`. If the Gram polynomial of `ζ` is the hook
-number of `ν` times `P_γ(e_γ) * G` and the multiplication matrix sends `ζ` to the pure tensor of
-`e_β` and `b`, then the Gram polynomial of `b` is the hook number of `ν` times
-`P_{γ'}(e_{γ'}) * G`. -/
+/-- Cancelling the factor of {lean}`β`. Let $`\nu = \beta + \alpha` and $`\gamma = \beta + \gamma'`,
+and write $`e_{\mu}` for the evaluation vector `evalVector μ _ (σ.permMatrix ℤ)`. If the Gram
+polynomial of {lean}`ζ` is the hook number of {lean}`ν` times $`P_{\gamma}(e_{\gamma}) \cdot G` and
+the multiplication matrix sends {lean}`ζ` to the pure tensor of $`e_{\beta}` and {lean}`b`, then the
+Gram polynomial of {lean}`b` is the hook number of {lean}`ν` times
+$`P_{\gamma'}(e_{\gamma'}) \cdot G`. -/
 private theorem gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α γ γ' ν : YoungDiagram}
     (hν : ∀ i, ν.rowLen i = β.rowLen i + α.rowLen i)
     (hγ : ∀ i, γ.rowLen i = β.rowLen i + γ'.rowLen i) (hνN : ν.colLen 0 ≤ N)
@@ -133,10 +143,11 @@ private theorem gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α γ γ'
   refine mul_left_cancel₀ hK ?_
   rw [← gramPoly_eq_mul_of_mulMatrix_mulVec_eq hν hνn hb, hζ, hsplit, mul_smul_comm, mul_assoc]
 
-/-- Clearing the denominator through the multiplication matrix. Let `ν = β + α`. If the Gram
-polynomial of `ζ` is the hook number of `ν` times `F`, the multiplication matrix sends `ζ` to the
-pure tensor of `u` and `b`, and the Gram polynomial of `b` is the hook number of `ν` times a
-polynomial, then the hook number of `α` times `F` is the Gram polynomial of an integral vector. -/
+/-- Clearing the denominator through the multiplication matrix. Let $`\nu = \beta + \alpha`. If the
+Gram polynomial of {lean}`ζ` is the hook number of {lean}`ν` times {lean}`F`, the multiplication
+matrix sends {lean}`ζ` to the pure tensor of {lean}`u` and {lean}`b`, and the Gram polynomial of
+{lean}`b` is the hook number of {lean}`ν` times a polynomial, then the hook number of {lean}`α`
+times {lean}`F` is the Gram polynomial of an integral vector. -/
 private theorem exists_gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α ν : YoungDiagram}
     (hν : ∀ i, ν.rowLen i = β.rowLen i + α.rowLen i) (hνN : ν.colLen 0 ≤ N)
     (hνn : ν.colLen 0 ≤ n) (hαN : α.colLen 0 ≤ N) (hαn : α.colLen 0 ≤ n)
@@ -171,12 +182,13 @@ private theorem exists_gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq {β α
   dsimp only
   rw [← map_smul, hkey, map_smul, hζ, smul_comm]
 
-/-- **Integrality of a product of two extremal bideterminants, with a small denominator.** Let
-`ν = β + α = γ + κ` and `γ = β + γ'` (as sums of row lengths), let `σ` be a permutation of the
-`N` rows, and suppose that every letter `a` with `β.rowLen (σ a) ≠ 0` satisfies
-`β.rowLen (σ a) + α.rowLen 0 ≤ γ.rowLen (σ a) + κ.rowLen a`. Then the hook number of `α` times
-the product of the highest-weight bideterminant of `γ` with rows permuted by `σ` and the
-highest-weight bideterminant of `κ` is the Gram polynomial of an integral vector for `ν`. -/
+/-- *Integrality of a product of two extremal bideterminants, with a small denominator.* Let
+$`\nu = \beta + \alpha = \gamma + \kappa` and $`\gamma = \beta + \gamma'` (as sums of row lengths),
+let {lean}`σ` be a permutation of the {lean}`N` rows, and suppose that every letter $`a` with
+`β.rowLen (σ a) ≠ 0` satisfies `β.rowLen (σ a) + α.rowLen 0 ≤ γ.rowLen (σ a) + κ.rowLen a`. Then the
+hook number of {lean}`α` times the product of the highest-weight bideterminant of {lean}`γ` with
+rows permuted by {lean}`σ` and the highest-weight bideterminant of {lean}`κ` is the Gram polynomial
+of an integral vector for {lean}`ν`. -/
 theorem exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul
     {β α γ γ' κ ν : YoungDiagram}
     (hν : ∀ i, ν.rowLen i = β.rowLen i + α.rowLen i)
@@ -213,11 +225,12 @@ theorem exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul
       (gramPoly_eq_hookNumber_smul_of_mulMatrix_mulVec_eq hν hγ hνN hνn hγN hγn hβN hαn hγ'N
         hγ'n σ hζ hb)
 
-/-- Splitting off the long columns. With `A = ν.rowLen (q - 1)`, the first `A` columns of `ν`, which
-are its columns of height at least `q`, form a diagram `α`, its other columns form `β`, and the
-columns of `γ` of height at least `q` form `γ'`. If every column of `κ` has height at least `q` and
-`a ≤ σ a + 1` for every row `a`, these satisfy the hypotheses of
-`exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul`. -/
+/-- Splitting off the long columns. With `A = ν.rowLen (q - 1)`, the first $`A` columns of
+{lean}`ν`, which are its columns of height at least {lean}`q`, form a diagram $`\alpha`, its other
+columns form $`\beta`, and the columns of {lean}`γ` of height at least {lean}`q` form $`\gamma'`. If
+every column of {lean}`κ` has height at least {lean}`q` and $`a \le \sigma a + 1` for every row
+$`a`, these satisfy the hypotheses of
+{name}`exists_gramPoly_eq_hookNumber_smul_mvPolynomialMulLeft_mul`. -/
 private theorem exists_rowLen_eq_add_of_le_add_one {γ κ ν : YoungDiagram}
     (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i) (hνN : ν.colLen 0 ≤ N) {q : ℕ}
     (hq : ∀ i < q, κ.rowLen i = κ.rowLen 0) (σ : Equiv.Perm (Fin N))
@@ -273,13 +286,14 @@ private theorem exists_rowLen_eq_add_of_le_add_one {γ κ ν : YoungDiagram}
     have h4 := ν.rowLen_anti 0 (q - 1) (Nat.zero_le _)
     omega
 
-/-- **Integrality of the shifted branching product with a denominator that ignores short
-columns.** Let `ν = γ + κ` (as sums of row lengths) have at most `N` rows, let every nonempty
-column of `κ` have height at least `q`, and let `σ` be a permutation of the rows with
-`a ≤ σ a + 1` for every row `a`. Then some integer `0 < c` satisfies
-`c ≤ (L ^ L) ^ 3` whenever the columns of `ν` of height at least `q` have at most `L` cells, and
-`c` times the product of the highest-weight bideterminant of `γ` with rows permuted by `σ` and the
-highest-weight bideterminant of `κ` is the Gram polynomial of an integral vector for `ν`. -/
+/-- *Integrality of the shifted branching product with a denominator that ignores short columns.*
+Let $`\nu = \gamma + \kappa` (as sums of row lengths) have at most {lean}`N` rows, let every
+nonempty column of {lean}`κ` have height at least {lean}`q`, and let {lean}`σ` be a permutation of
+the rows with $`a \le \sigma a + 1` for every row $`a`. Then some integer $`0 < c` satisfies
+$`c \le (L^L)^3` whenever the columns of {lean}`ν` of height at least {lean}`q` have at most $`L`
+cells, and $`c` times the product of the highest-weight bideterminant of {lean}`γ` with rows
+permuted by {lean}`σ` and the highest-weight bideterminant of {lean}`κ` is the Gram polynomial of an
+integral vector for {lean}`ν`. -/
 theorem exists_gramPoly_eq_smul_mvPolynomialMulLeft_mul {γ κ ν : YoungDiagram}
     (hγκ : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i)
     (hνN : ν.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) {q : ℕ}

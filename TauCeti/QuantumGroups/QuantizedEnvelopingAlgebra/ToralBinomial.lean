@@ -7,49 +7,64 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Hopf
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.ToralBinomial.Polynomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Toral binomials of the quantized enveloping algebra
 
-For a parameter `u` in a field `K`, an integer `c` and `m : ℕ`, the toral binomial
-`[K_y; c choose m]_u` of Lusztig's integral form is
+For a parameter $`u` in a field $`K`, an integer $`c` and $`m : \mathbb{N}`, the toral binomial
+$`[K_y; c \text{ choose } m]_u` of Lusztig's integral form is
 
-`[K_y; c choose m]_u = ∏_{s=1}^m (K_y u^(c-s+1) - K_y⁻¹ u^(-c+s-1)) / (u^s - u^(-s))`.
+$`[K_y; c \text{ choose } m]_u = \prod_{s=1}^m (K_y u^{c-s+1} - K_y^{-1} u^{-c+s-1}) / (u^s - u^{-s})`.
 
-This file defines it in `TauCeti.QuantizedEnvelopingAlgebra D q` as the value at the unit `K_y` of
-the Laurent polynomial `TauCeti.toralBinomialPolynomial u c m` in `K[T;T⁻¹]` given by the same
-product with `T` in place of `K_y`, defined in `ToralBinomial/Polynomial.lean`. Two families
-enter the integral form: the simple-coroot binomials `[Kᵢ; 0 choose m]` in the parameter
-`qᵢ = q^(dᵢ)`, with `Kᵢ = K_(dᵢhᵢ)` (`simpleToralBinomial`), and the full-lattice binomials
-`[K_y; c choose m]` in the parameter `q` itself, for every `y ∈ Y` and `c ∈ ℤ`
-(`toralBinomial D q q y c m`).
+This file defines it in {name}`TauCeti.QuantizedEnvelopingAlgebra` applied to $`D` and $`q` as the
+value at the unit $`K_y` of the Laurent polynomial {name}`TauCeti.toralBinomialPolynomial` applied
+to $`u`, $`c`, $`m` in $`K[T;T^{-1}]` given by the same product with $`T` in place of $`K_y`,
+defined in {module}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.ToralBinomial.Polynomial`. Two
+families enter the integral form: the simple-coroot binomials $`[K_i; 0 \text{ choose } m]` in the
+parameter $`q_i = q^{d_i}`, with $`K_i = K_{d_ih_i}`
+({forward (full := TauCeti.QuantizedEnvelopingAlgebra.simpleToralBinomial)}`simpleToralBinomial`),
+and the full-lattice binomials $`[K_y; c \text{ choose } m]` in the parameter $`q` itself, for every
+$`y \in Y` and $`c \in \mathbb{Z}` ({forward}`TauCeti.QuantizedEnvelopingAlgebra.toralBinomial`
+applied to $`D, q, q, y, c, m`).
 
 ## Main definitions
 
-* `TauCeti.QuantizedEnvelopingAlgebra.toralBinomial D q u y c m`: its value at `T = K_y`.
-* `TauCeti.QuantizedEnvelopingAlgebra.simpleToralBinomial D q i m`: `[Kᵢ; 0 choose m]` in `qᵢ`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.toralBinomial` applied to $`D, q, u, y, c, m`: its
+  value at $`T = K_y`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.simpleToralBinomial` applied to $`D, q, i, m`:
+  $`[K_i; 0 \text{ choose } m]` in $`q_i`.
 
 ## Main results
 
-* `toralBinomial_succ`: the product formula, one factor at a time.
-* `simpleToralBinomial_one`, `e_mul_f_sub_f_mul_e_self_eq_simpleToralBinomial`:
-  `[Kᵢ; 0 choose 1] = (Kᵢ - Kᵢ⁻¹)/(qᵢ - qᵢ⁻¹) = EᵢFᵢ - FᵢEᵢ`.
-* `toralBinomial_add_one`: the shift `[K; c+1 choose t+1] = u^(t+1) [K; c choose t+1] +
-  u^(t-c) K⁻¹ [K; c choose t]`.
-* `toralBinomial_neg`: `[K⁻¹; c choose m] = (-1)^m [K; m-1-c choose m]`.
-* `antipodeLinearEquiv_toralBinomial`, `chevalleyInvolution_toralBinomial`: both send
-  `[K_y; c choose m]` to `[K_(-y); c choose m]`.
-* `counitAlgHom_toralBinomial`: the counit value
-  `∏_{s=1}^m (u^(c-s+1) - u^(-c+s-1))/(u^s - u^(-s))`.
-* `toralBinomial_smul_of_k_smul`: on a vector on which `K_y` acts by a unit `a`, the binomial acts
-  by the value of `toralBinomialPolynomial u c m` at `a`.
-* `toralBinomial_smul_of_k_smul_zpow`: for `a = v^N`, `[K_y; c choose m]` acts by the signed
-  Gaussian `[N + c choose m]_v`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.toralBinomial_succ)}`toralBinomial_succ`: the
+  product formula, one factor at a time.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.simpleToralBinomial_one)}`simpleToralBinomial_one`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.e_mul_f_sub_f_mul_e_self_eq_simpleToralBinomial)}`e_mul_f_sub_f_mul_e_self_eq_simpleToralBinomial`:
+  $`[K_i; 0 \text{ choose } 1] = (K_i - K_i^{-1})/(q_i - q_i^{-1}) = E_iF_i - F_iE_i`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.toralBinomial_add_one)}`toralBinomial_add_one`:
+  the shift
+  $`[K; c+1 \text{ choose } t+1] = u^{t+1} [K; c \text{ choose } t+1] + u^{t-c} K^{-1} [K; c \text{ choose } t]`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.toralBinomial_neg)}`toralBinomial_neg`:
+  $`[K^{-1}; c \text{ choose } m] = (-1)^m [K; m-1-c \text{ choose } m]`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.antipodeLinearEquiv_toralBinomial)}`antipodeLinearEquiv_toralBinomial`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.chevalleyInvolution_toralBinomial)}`chevalleyInvolution_toralBinomial`:
+  both send $`[K_y; c \text{ choose } m]` to $`[K_{-y}; c \text{ choose } m]`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.counitAlgHom_toralBinomial)}`counitAlgHom_toralBinomial`:
+  the counit value $`\prod_{s=1}^m (u^{c-s+1} - u^{-c+s-1})/(u^s - u^{-s})`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.toralBinomial_smul_of_k_smul)}`toralBinomial_smul_of_k_smul`:
+  on a vector on which $`K_y` acts by a unit $`a`, the binomial acts by the value of
+  $`\operatorname{toralBinomialPolynomial}(u, c, m)` at $`a`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.toralBinomial_smul_of_k_smul_zpow)}`toralBinomial_smul_of_k_smul_zpow`:
+  for $`a = v^N`, $`[K_y; c \text{ choose } m]` acts by the signed Gaussian
+  $`[N + c \text{ choose } m]_v`.
 
 ## References
 
-* G. Lusztig, *Quantum groups at roots of 1*, Geom. Dedicata 35 (1990), 89--113, §2.3.
-* S. Lentner, *A Frobenius homomorphism for Lusztig's quantum groups for arbitrary roots of unity*,
+* G. Lusztig, _Quantum groups at roots of 1_, Geom. Dedicata 35 (1990), 89--113, §2.3.
+* S. Lentner, _A Frobenius homomorphism for Lusztig's quantum groups for arbitrary roots of unity_,
   Commun. Contemp. Math. 18 (2016), Definition 3.6.
 -/
 
@@ -64,10 +79,11 @@ namespace QuantizedEnvelopingAlgebra
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [DecidableEq ι]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- The toral binomial `[K_y; c choose m]_u = ∏_{s=1}^m (K_y u^(c-s+1) - K_y⁻¹ u^(-c+s-1)) /
-(u^s - u^(-s))` in `QuantizedEnvelopingAlgebra D q`, the value of `toralBinomialPolynomial u c m`
-at the unit `K_y`. Lusztig's full-lattice binomials are the case `u = q`; the simple-coroot
-binomials `simpleToralBinomial` use `u = qᵢ`. -/
+/-- The toral binomial
+$`[K_y; c \text{ choose } m]_u = \prod_{s=1}^m (K_y u^{c-s+1} - K_y^{-1} u^{-c+s-1}) / (u^s - u^{-s})`
+in {lean}`QuantizedEnvelopingAlgebra D q`, the value of {lean}`toralBinomialPolynomial u c m` at the
+unit $`K_y`. Lusztig's full-lattice binomials are the case $`u = q`; the simple-coroot binomials
+{forward}`simpleToralBinomial` use $`u = q_i`. -/
 noncomputable def toralBinomial (u : K) (y : Y) (c : ℤ) (m : ℕ) : QuantizedEnvelopingAlgebra D q :=
   laurentEval (kUnitsHom D q (.ofAdd y)) (toralBinomialPolynomial u c m)
 
@@ -75,8 +91,9 @@ theorem toralBinomial_def (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     toralBinomial D q u y c m =
       laurentEval (kUnitsHom D q (.ofAdd y)) (toralBinomialPolynomial u c m) := (rfl)
 
-/-- The simple-coroot toral binomial `[Kᵢ; 0 choose m] = ∏_{s=1}^m (Kᵢ qᵢ^(-s+1) - Kᵢ⁻¹ qᵢ^(s-1)) /
-(qᵢ^s - qᵢ^(-s))`, with `qᵢ = q^(dᵢ)` and `Kᵢ = K_(dᵢhᵢ)`. -/
+/-- The simple-coroot toral binomial
+$`[K_i; 0 \text{ choose } m] = \prod_{s=1}^m (K_i q_i^{-s+1} - K_i^{-1} q_i^{s-1}) / (q_i^s - q_i^{-s})`,
+with $`q_i = q^{d_i}` and $`K_i = K_{d_ih_i}`. -/
 noncomputable def simpleToralBinomial (i : ι) (m : ℕ) : QuantizedEnvelopingAlgebra D q :=
   toralBinomial D q (q ^ D.symmetrizer i) (D.simpleTorus i) 0 m
 
@@ -90,7 +107,7 @@ theorem simpleToralBinomial_def (i : ι) (m : ℕ) :
 @[simp] theorem simpleToralBinomial_zero (i : ι) : simpleToralBinomial D q i 0 = 1 :=
   toralBinomial_zero D q _ _ _
 
-/-- The product formula for `[K_y; c choose m]_u`, one factor at a time. -/
+/-- The product formula for $`[K_y; c \text{ choose } m]_u`, one factor at a time. -/
 theorem toralBinomial_succ (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     toralBinomial D q u y c (m + 1) = toralBinomial D q u y c m *
       ((u ^ ((m : ℤ) + 1) - u ^ (-((m : ℤ) + 1)))⁻¹ •
@@ -102,13 +119,14 @@ theorem toralBinomial_one (u : K) (y : Y) (c : ℤ) :
     toralBinomial D q u y c 1 = (u - u⁻¹)⁻¹ • (u ^ c • k D q y - u ^ (-c) • k D q (-y)) := by
   simp [toralBinomial_succ]
 
-/-- `[Kᵢ; 0 choose 1] = (Kᵢ - Kᵢ⁻¹)/(qᵢ - qᵢ⁻¹)`. -/
+/-- $`[K_i; 0 \text{ choose } 1] = (K_i - K_i^{-1})/(q_i - q_i^{-1})`. -/
 theorem simpleToralBinomial_one (i : ι) :
     simpleToralBinomial D q i 1 =
       (q ^ D.symmetrizer i - (q ^ D.symmetrizer i)⁻¹)⁻¹ • (simpleK D q i - simpleKInv D q i) := by
   simp [simpleToralBinomial_def, toralBinomial_one, simpleK_def, simpleKInv_def]
 
-/-- The commutator `EᵢFᵢ - FᵢEᵢ` is the simple-coroot binomial `[Kᵢ; 0 choose 1]`. -/
+/-- The commutator $`E_iF_i - F_iE_i` is the simple-coroot binomial $`[K_i; 0 \text{ choose } 1]`.
+-/
 theorem e_mul_f_sub_f_mul_e_self_eq_simpleToralBinomial (i : ι) :
     e D q i * f D q i - f D q i * e D q i = simpleToralBinomial D q i 1 := by
   rw [e_mul_f_sub_f_mul_e_self, simpleToralBinomial_one]
@@ -144,8 +162,9 @@ theorem commute_toralBinomial_toralBinomial (u u' : K) (y y' : Y) (c c' : ℤ) (
     Commute (toralBinomial D q u y c m) (toralBinomial D q u' y' c' m') :=
   commute_laurentEval_kUnitsHom D q y y' _ _
 
-/-- `[K_y; c+1 choose t+1]_u = u^(t+1) [K_y; c choose t+1]_u + u^(t-c) K_(-y) [K_y; c choose t]_u`,
-provided `u^(t+1) ≠ u^(-(t+1))`. -/
+/-- $`[K_y; c+1 \text{ choose } t+1]_u = u^{t+1} [K_y; c \text{ choose } t+1]_u
+  + u^{t-c} K_{-y} [K_y; c \text{ choose } t]_u`,
+provided $`u^{t+1} \ne u^{-(t+1)}`. -/
 theorem toralBinomial_add_one {u : K} {t : ℕ}
     (ht : u ^ ((t : ℤ) + 1) - u ^ (-((t : ℤ) + 1)) ≠ 0) (y : Y) (c : ℤ) :
     toralBinomial D q u y (c + 1) (t + 1) =
@@ -155,7 +174,7 @@ theorem toralBinomial_add_one {u : K} {t : ℕ}
   simp only [map_add, map_mul, AlgHom.apply_laurentPolynomial_C, laurentEval_T, zpow_neg_one,
     val_inv_kUnitsHom, Algebra.smul_def, mul_assoc, ← toralBinomial_def]
 
-/-- `[K_(-y); c choose m]_u = (-1)^m [K_y; m-1-c choose m]_u`. -/
+/-- $`[K_{-y}; c \text{ choose } m]_u = (-1)^m [K_y; m-1-c \text{ choose } m]_u`. -/
 theorem toralBinomial_neg (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     toralBinomial D q u (-y) c m = (-1) ^ m * toralBinomial D q u y (m - 1 - c) m := by
   have hx : kUnitsHom D q (.ofAdd (-y)) = (kUnitsHom D q (.ofAdd y))⁻¹ := by
@@ -164,7 +183,8 @@ theorem toralBinomial_neg (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     ← toralBinomial_def]
   simp
 
-/-- The Chevalley involution sends `[K_y; c choose m]_u` to `[K_(-y); c choose m]_u`. -/
+/-- The Chevalley involution sends $`[K_y; c \text{ choose } m]_u` to
+$`[K_{-y}; c \text{ choose } m]_u`. -/
 @[simp] theorem chevalleyInvolution_toralBinomial (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     chevalleyInvolution D q (toralBinomial D q u y c m) = toralBinomial D q u (-y) c m := by
   have hu : Units.map ((chevalleyInvolution D q).toAlgHom : _ →* _) (kUnitsHom D q (.ofAdd y)) =
@@ -172,7 +192,7 @@ theorem toralBinomial_neg (u : K) (y : Y) (c : ℤ) (m : ℕ) :
   rw [toralBinomial_def, toralBinomial_def, ← hu, ← comp_laurentEval, AlgHom.comp_apply,
     AlgEquiv.coe_toAlgHom]
 
-/-- The antipode sends `[K_y; c choose m]_u` to `[K_(-y); c choose m]_u`. -/
+/-- The antipode sends $`[K_y; c \text{ choose } m]_u` to $`[K_{-y}; c \text{ choose } m]_u`. -/
 @[simp] theorem antipodeLinearEquiv_toralBinomial (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     antipodeLinearEquiv D q (toralBinomial D q u y c m) = toralBinomial D q u (-y) c m := by
   have h : (antipodeOp D q).comp (laurentEval (kUnitsHom D q (.ofAdd y))) =
@@ -183,8 +203,8 @@ theorem toralBinomial_neg (u : K) (y : Y) (c : ℤ) (m : ℕ) :
   rw [antipodeLinearEquiv_apply, toralBinomial_def, ← AlgHom.comp_apply, h,
     AlgHom.toOpposite_apply, Function.comp_apply, MulOpposite.unop_op, toralBinomial_def]
 
-/-- The counit of `[K_y; c choose m]_u` is
-`∏_{s=1}^m (u^(c-s+1) - u^(-c+s-1)) / (u^s - u^(-s))`. -/
+/-- The counit of $`[K_y; c \text{ choose } m]_u` is
+$`\prod_{s=1}^m (u^{c-s+1} - u^{-c+s-1}) / (u^s - u^{-s})`. -/
 @[simp] theorem counitAlgHom_toralBinomial (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     counitAlgHom D q (toralBinomial D q u y c m) =
       ∏ s ∈ range m, (u ^ ((s : ℤ) + 1) - u ^ (-((s : ℤ) + 1)))⁻¹ *
@@ -195,8 +215,9 @@ theorem toralBinomial_neg (u : K) (y : Y) (c : ℤ) (m : ℕ) :
     laurentEval_toralBinomialPolynomial]
   simp
 
-/-- On a vector `w` of a module on which `K_y` acts by a unit `a`, the toral binomial
-`[K_y; c choose m]_u` acts by the value of `toralBinomialPolynomial u c m` at `a`. -/
+/-- On a vector {lean}`w` of a module on which $`K_y` acts by a unit {lean}`a`, the toral binomial
+$`[K_y; c \text{ choose } m]_u` acts by the value of {lean}`toralBinomialPolynomial u c m` at
+{lean}`a`. -/
 theorem toralBinomial_smul_of_k_smul {M : Type*} [AddCommMonoid M] [Module K M]
     [Module (QuantizedEnvelopingAlgebra D q) M] [IsScalarTower K (QuantizedEnvelopingAlgebra D q) M]
     {y : Y} {a : Kˣ} {w : M} (hw : k D q y • w = (a : K) • w) (u : K) (c : ℤ) (m : ℕ) :
@@ -220,9 +241,10 @@ theorem toralBinomial_smul_of_k_smul {M : Type*} [AddCommMonoid M] [Module K M]
       val_kUnitsHom, Algebra.algebraMap_self_apply, mul_smul, algebraMap_smul, hpow]
 
 variable [Algebra ℤ[T;T⁻¹] K] in
-/-- On a vector `w` on which `K_y` acts by `v^N`, `v = laurentParameter K`, the full-lattice
-binomial `[K_y; c choose m]` acts by the signed Gaussian `[N + c choose m]_v`, provided
-`[m]_v! ≠ 0`. On a vector of weight `λ` this is `[⟨λ, y⟩ + c choose m]_v`. -/
+/-- On a vector {lean}`w` on which $`K_y` acts by $`v^N`, $`v = \operatorname{laurentParameter}(K)`,
+the full-lattice binomial $`[K_y; c \text{ choose } m]` acts by the signed Gaussian
+$`[N + c \text{ choose } m]_v`, provided $`[m]_v! \ne 0`. On a vector of weight $`\lambda` this is
+$`[\langle \lambda, y \rangle + c \text{ choose } m]_v`. -/
 theorem toralBinomial_smul_of_k_smul_zpow {M : Type*} [AddCommMonoid M] [Module K M]
     [Module (QuantizedEnvelopingAlgebra D (laurentParameter K)) M]
     [IsScalarTower K (QuantizedEnvelopingAlgebra D (laurentParameter K)) M] {y : Y} {N : ℤ}

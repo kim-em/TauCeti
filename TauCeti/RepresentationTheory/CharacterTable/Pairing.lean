@@ -8,6 +8,9 @@ module
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basis
 public import Mathlib.LinearAlgebra.BilinearForm.Properties
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The bilinear pairing of finite-group class functions
@@ -20,18 +23,18 @@ The pairing is bilinear, rather than Hermitian: complex conjugation enters only 
 to virtual characters.
 
 Nondegeneracy is proved by pairing against the indicator function of a conjugacy class,
-`TauCeti.ClassFunction.classIndicator`. The value of that pairing,
-`TauCeti.ClassFunction.characterPairing_classIndicator_inv`, is of independent use: reading a
-class function off its pairings against the class indicators is what turns the expansion of a class
-function in the basis of irreducible characters into the second orthogonality relation.
+{name}`TauCeti.ClassFunction.classIndicator`. The value of that pairing,
+{forward}`TauCeti.ClassFunction.characterPairing_classIndicator_inv`, is of independent use: reading
+a class function off its pairings against the class indicators is what turns the expansion of a
+class function in the basis of irreducible characters into the second orthogonality relation.
 
-Splitting the defining sum over a subgroup `N` and its complement,
-`TauCeti.ClassFunction.characterPairing_eq_add_inv_index_mul` computes the pairing with a class
-function glued from a class function of `N` on `N` and a class function of `G` off `N`.
+Splitting the defining sum over a subgroup $`N` and its complement,
+{forward}`TauCeti.ClassFunction.characterPairing_eq_add_inv_index_mul` computes the pairing with a
+class function glued from a class function of $`N` on $`N` and a class function of $`G` off $`N`.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 2.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 2.
 -/
 
 public section
@@ -81,21 +84,21 @@ theorem characterPairing_symm (f₁ f₂ : ClassFunction k G) :
   congr 1
   exact Fintype.sum_equiv (Equiv.inv G) _ _ fun g => by simp [mul_comm]
 
-/-- The bilinear form underlying `characterPairing` is symmetric. -/
+/-- The bilinear form underlying {name}`characterPairing` is symmetric. -/
 theorem characterPairing_isSymm :
     characterPairing (k := k) (G := G).IsSymm :=
   ⟨characterPairing_symm⟩
 
-/-- **The character pairing commutes with a change of coefficient semifield**: pairing the images
-of two class functions under a semiring homomorphism `σ` gives the image of their pairing. -/
+/-- *The character pairing commutes with a change of coefficient semifield*: pairing the images
+of two class functions under a semiring homomorphism {lean}`σ` gives the image of their pairing. -/
 @[simp]
 theorem characterPairing_map {k' : Type*} [Semifield k'] (σ : k →+* k')
     (f₁ f₂ : ClassFunction k G) :
     characterPairing (map σ f₁) (map σ f₂) = σ (characterPairing f₁ f₂) := by
   simp [characterPairing_apply]
 
-/-- **The character pairing is invariant under inverting the group element**: the inversion twist
-`TauCeti.ClassFunction.invMap` is an isometry of the pairing. -/
+/-- *The character pairing is invariant under inverting the group element*: the inversion twist
+{name}`TauCeti.ClassFunction.invMap` is an isometry of the pairing. -/
 @[simp]
 theorem characterPairing_invMap_invMap (f₁ f₂ : ClassFunction k G) :
     characterPairing (invMap f₁) (invMap f₂) = characterPairing f₁ f₂ := by
@@ -103,9 +106,9 @@ theorem characterPairing_invMap_invMap (f₁ f₂ : ClassFunction k G) :
   congr 1
   exact Fintype.sum_equiv (Equiv.inv G) _ _ fun g => by simp
 
-/-- **The character pairing is invariant under a group isomorphism**: pulling two class functions
-back along an isomorphism `e : H ≃* G` does not change their pairing. For an automorphism of `G`,
-this says that automorphisms act on class functions by isometries of the pairing. -/
+/-- *The character pairing is invariant under a group isomorphism*: pulling two class functions back
+along an isomorphism {lean}`e : H ≃* G` does not change their pairing. For an automorphism of
+{lean}`G`, this says that automorphisms act on class functions by isometries of the pairing. -/
 @[simp]
 theorem characterPairing_comap_mulEquiv {H : Type*} [Group H] [Fintype H] (e : H ≃* G)
     (f₁ f₂ : ClassFunction k G) :
@@ -115,9 +118,9 @@ theorem characterPairing_comap_mulEquiv {H : Type*} [Group H] [Fintype H] (e : H
   congr 1
   exact Fintype.sum_equiv e.toEquiv _ _ fun h => by simp
 
-/-- **Pairing against a class indicator evaluates a class function.** Pairing `f` with the indicator
-of the class of `x⁻¹` returns the value of `f` at `x`, weighted by the size of the class of `x` and
-the normalization `|G|⁻¹`. -/
+/-- *Pairing against a class indicator evaluates a class function.* Pairing {lean}`f` with the
+indicator of the class of $`x^{-1}` returns the value of {lean}`f` at {lean}`x`, weighted by the
+size of the class of {lean}`x` and the normalization {lean}`(Nat.card G : k)⁻¹`. -/
 theorem characterPairing_classIndicator_inv (f : ClassFunction k G) (x : G) :
     characterPairing f (classIndicator x⁻¹) =
       (Nat.card G : k)⁻¹ * (Nat.card (ConjClasses.mk x).carrier * f.val x) := by
@@ -175,8 +178,8 @@ theorem characterPairing_ofCharacter_trivial_left (f : ClassFunction k G) :
     mul_one]
 
 open scoped Classical MonoidAlgebra in
-/-- Pairing a character with `f` is the normalized trace of the action of the central group-algebra
-element with coefficients `g ↦ f(g⁻¹)`. -/
+/-- Pairing a character with {lean}`f` is the normalized trace of the action of the central
+group-algebra element with coefficients $`g \mapsto f(g^{-1})`. -/
 theorem characterPairing_ofCharacter_eq_inv_card_mul_trace (f : ClassFunction k G)
     {V : Type*} [AddCommGroup V] [Module k V] (ρ : Representation k G V) :
     characterPairing (ofCharacter ρ) f = (Nat.card G : k)⁻¹ *
@@ -228,9 +231,11 @@ theorem characterPairing_ofCharacter_eq_finrank {V W : Type*} [AddCommGroup V] [
   rw [characterPairing_ofCharacter]
   exact Representation.card_inv_mul_sum_char_mul_char_eq_finrank σ ρ
 
-/-- When `σ` admits no nonzero intertwiner into `ρ`, the self-pairing of `χ_ρ - χ_σ` is
-`dim End(ρ) + dim End(σ)`: the cross terms are the dimensions of the intertwiner spaces between
-`ρ` and `σ` in the two directions, which agree by symmetry of the pairing. -/
+/-- When {lean}`σ` admits no nonzero intertwiner into {lean}`ρ`, the self-pairing of
+$`\chi_{\rho} - \chi_{\sigma}` is
+$`\dim \operatorname{End}(\rho) + \dim \operatorname{End}(\sigma)`: the cross terms are the
+dimensions of the intertwiner spaces between {lean}`ρ` and {lean}`σ` in the two directions, which
+agree by symmetry of the pairing. -/
 theorem characterPairing_ofCharacter_sub_self {V W : Type*} [AddCommGroup V] [Module k V]
     [FiniteDimensional k V] [AddCommGroup W] [Module k W] [FiniteDimensional k W]
     [Invertible (Nat.card G : k)] (ρ : Representation k G V) (σ : Representation k G W)
@@ -256,7 +261,7 @@ theorem characterPairing_ofCharacter_orthonormal {V W : Type*} [AddCommGroup V] 
   rw [characterPairing_ofCharacter]
   exact Representation.char_orthonormal ρ σ
 
-/-- An irreducible character pairs to `1` with itself. -/
+/-- An irreducible character pairs to $`1` with itself. -/
 @[simp]
 theorem characterPairing_ofCharacter_self {V : Type*} [AddCommGroup V] [Module k V]
     [Invertible (Nat.card G : k)] [IsAlgClosed k]
@@ -266,7 +271,7 @@ theorem characterPairing_ofCharacter_self {V : Type*} [AddCommGroup V] [Module k
   have hrefl : Nonempty (Representation.Equiv ρ ρ) := ⟨Representation.Equiv.refl ρ⟩
   rw [characterPairing_ofCharacter_orthonormal ρ ρ, ite_eq_left hrefl]
 
-/-- The characters of inequivalent irreducible representations pair to `0`.
+/-- The characters of inequivalent irreducible representations pair to $`0`.
 
 Algebraic closure is not needed here: by Schur's lemma the intertwiners between inequivalent
 irreducibles already form a subsingleton over any field. -/
@@ -283,7 +288,7 @@ theorem characterPairing_ofCharacter_eq_zero {V W : Type*} [AddCommGroup V] [Mod
   rw [characterPairing_ofCharacter_eq_finrank ρ σ, Module.finrank_zero_of_subsingleton,
     Nat.cast_zero]
 
-/-- The character pairing computes the dimension of a morphism space in `FDRep`. -/
+/-- The character pairing computes the dimension of a morphism space in {name}`FDRep`. -/
 theorem characterPairing_ofFDRep_eq_finrank [Invertible (Nat.card G : k)] (V W : FDRep k G) :
     characterPairing (ofFDRep V) (ofFDRep W) = Module.finrank k (W ⟶ V) := by
   rw [characterPairing_ofFDRep]
@@ -298,7 +303,7 @@ theorem characterPairing_ofFDRep_orthonormal [Invertible (Nat.card G : k)] [IsAl
   rw [characterPairing_ofFDRep]
   exact FDRep.char_orthonormal V W
 
-/-- The character of a simple object of `FDRep k G` pairs to `1` with itself. -/
+/-- The character of a simple object of {lean}`FDRep k G` pairs to $`1` with itself. -/
 @[simp]
 theorem characterPairing_ofFDRep_self [Invertible (Nat.card G : k)] [IsAlgClosed k]
     (V : FDRep k G) [CategoryTheory.Simple V] :
@@ -307,7 +312,7 @@ theorem characterPairing_ofFDRep_self [Invertible (Nat.card G : k)] [IsAlgClosed
   have hrefl : Nonempty (V ≅ V) := ⟨CategoryTheory.Iso.refl V⟩
   rw [characterPairing_ofFDRep_orthonormal V V, ite_eq_left hrefl]
 
-/-- The characters of non-isomorphic simple objects of `FDRep k G` pair to `0`.
+/-- The characters of non-isomorphic simple objects of {lean}`FDRep k G` pair to $`0`.
 
 Algebraic closure is not needed here: by Schur's lemma the morphism space between
 non-isomorphic simple objects is already zero-dimensional over any field. -/
@@ -322,11 +327,12 @@ theorem characterPairing_ofFDRep_eq_zero
     CategoryTheory.finrank_hom_simple_simple_eq_zero_of_not_iso k fun i => h.elim i.symm,
     Nat.cast_zero]
 
-/-- **The pairing with a class function glued from a class function of a subgroup and one of `G`.**
-If `F` agrees with the class function `Y` of the subgroup `N` on `N`, and with `Θ` off `N`, then
-splitting the sum over `G` into `N` and its complement gives
-`⟨c, F⟩_G = ⟨c, Θ⟩_G + n⁻¹ (⟨c|_N, Y⟩_N - ⟨c|_N, Θ|_N⟩_N)` for the index `n` of `N`. This holds
-over any field and for any subgroup. -/
+/-- *The pairing with a class function glued from a class function of a subgroup and one of
+{lean}`G`.* If {lean}`F` agrees with the class function {lean}`Y` of the subgroup {lean}`N` on
+{lean}`N`, and with {lean}`Θ` off {lean}`N`, then splitting the sum over {lean}`G` into {lean}`N`
+and its complement gives
+$`\langle c, F\rangle_G = \langle c, \Theta\rangle_G + n^{-1} (\langle c|_N, Y\rangle_N - \langle c|_N, \Theta|_N\rangle_N)`
+for the index $`n` of {lean}`N`. This holds over any field and for any subgroup. -/
 theorem characterPairing_eq_add_inv_index_mul {N : Subgroup G} [Fintype N]
     {Y : ClassFunction k N} {Θ F : ClassFunction k G} (hres : ∀ n : N, F.val n = Y.val n)
     (hoff : Set.EqOn F.val Θ.val (N : Set G)ᶜ) (c : ClassFunction k G) :

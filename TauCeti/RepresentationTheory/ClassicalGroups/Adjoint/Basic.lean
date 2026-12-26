@@ -20,17 +20,18 @@ import TauCeti.Algebra.Lie.GeneralLinear.Basic
 import TauCeti.Data.Fintype.Fin
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 
+set_option doc.verso true
+
 /-!
 # The adjoint representation of the special linear group
 
 Conjugation on matrices is the representation induced by the standard representation of
-`SL n` on endomorphisms, transported along `Matrix.toLin'`. The trace-zero matrices form
-an invariant submodule, and that submodule is Mathlib's special linear Lie algebra.
+$`\operatorname{SL} n` on endomorphisms, transported along {name}`Matrix.toLin'`. The trace-zero
+matrices form an invariant submodule, and that submodule is Mathlib's special linear Lie algebra.
 
-The trace form of `gl n`, restricted to this submodule, is symmetric and invariant under
-conjugation over a commutative ring.
-Over a field in which the matrix size is nonzero, the trace form identifies the adjoint
-representation with its dual.
+The trace form of $`\operatorname{gl}(n)`, restricted to this submodule, is symmetric and invariant
+under conjugation over a commutative ring. Over a field in which the matrix size is nonzero, the
+trace form identifies the adjoint representation with its dual.
 -/
 
 public section
@@ -47,7 +48,8 @@ section
 
 variable (K : Type*) [CommRing K] (n : ℕ)
 
-/-- Matrix conjugation, transported from the endomorphisms of the standard module of `SL n`. -/
+/-- Matrix conjugation, transported from the endomorphisms of the standard module of
+$`\operatorname{SL} n`. -/
 def matrixAdjointRep :
     Representation K (SpecialLinearGroup (Fin n) K) (Matrix (Fin n) (Fin n) K) :=
   ((Matrix.toLin' : Matrix (Fin n) (Fin n) K ≃ₗ[K]

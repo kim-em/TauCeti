@@ -13,35 +13,39 @@ public import TauCeti.QuantumGroups.QuantumInteger.CommutatorString
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Ring
 import TauCeti.RingTheory.GradedAlgebra.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum Serre combinations
 
-Let `D` be a symmetrizable Cartan datum and `q` an element of a field `K`. For a family `x` of
-elements of a `K`-algebra and simple roots `i`, `j`, the quantum Serre combination is
-`serreSum D q x i j = ∑_{r + s = n} (-1)^r xᵢ^(r) xⱼ xᵢ^(s)`, in `qᵢ`-divided powers, where
-`qᵢ = q^(dᵢ)` and `n = D.serreLength i j`, which is `1 - aᵢⱼ` for `i ≠ j` and `0` for `i = j`.
-This file proves its formal properties, in any algebra: naturality, scaling,
-reversal, homogeneity, and additivity on `q`-commuting families, which is the `q`-binomial
-computation behind the coproduct of the quantum Serre relations.
+Let $`D` be a symmetrizable Cartan datum and $`q` an element of a field $`K`. For a family $`x` of
+elements of a $`K`-algebra and simple roots $`i`, $`j`, the quantum Serre combination is
+$`\operatorname{serreSum}(D, q, x, i, j) = \sum_{r + s = n} (-1)^r x_i^{(r)} x_j x_i^{(s)}`, in
+$`q_i`-divided powers, where $`q_i = q^{d_i}` and $`n = \operatorname{serreLength}_D(i, j)`, which
+is $`1 - a_{ij}` for $`i \ne j` and $`0` for $`i = j`. This file proves its formal properties, in
+any algebra: naturality, scaling, reversal, homogeneity, and additivity on $`q`-commuting families,
+which is the $`q`-binomial computation behind the coproduct of the quantum Serre relations.
 
 ## Main definitions and results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.serreSumWithCoefficients`: the Serre polynomial with
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreSumWithCoefficients`: the Serre polynomial with
   arbitrary power coefficients in a commutative ring.
-* `TauCeti.QuantizedEnvelopingAlgebra.serreSum`: the quantum Serre combination.
-* `TauCeti.QuantizedEnvelopingAlgebra.serreElements D q`: the quantum Serre elements
-  `serreSum D q (FreeAlgebra.ι K) i j`, `i ≠ j`, of the free algebra.
-* `TauCeti.QuantizedEnvelopingAlgebra.serreSum_add`: additivity on `q`-commuting families.
-* `TauCeti.QuantizedEnvelopingAlgebra.serreSumWithCoefficients_mem_graded`: homogeneity.
-* `TauCeti.QuantizedEnvelopingAlgebra.qCommString_serreLength`: the twisted commutator string of
-  length `D.serreLength i j` (that is, `1 - aᵢⱼ` for `i ≠ j`) is the quantum Serre combination up
-  to sign.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreSum`: the quantum Serre combination.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreElements` of $`D` and $`q`: the quantum Serre
+  elements {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreSum` applied to $`D`, $`q`,
+  {name}`FreeAlgebra.ι` for $`K`, $`i` and $`j`, $`i \ne j`, of the free algebra.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreSum_add`: additivity on $`q`-commuting families.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.serreSumWithCoefficients_mem_graded`: homogeneity.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.qCommString_serreLength`: the twisted commutator
+  string of length $`\operatorname{serreLength}_D(i, j)` (that is, $`1 - a_{ij}` for $`i \ne j`) is
+  the quantum Serre combination up to sign.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993, §1.4.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993, §1.4.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
 -/
 
 public section
@@ -52,8 +56,8 @@ namespace TauCeti.QuantizedEnvelopingAlgebra
 
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 
-/-- The alternating Serre polynomial with each power of exponent `n` scaled by `c n`.
-Taking `c n` to be the reciprocal quantum factorial at the first root's parameter
+/-- The alternating Serre polynomial with each power of exponent $`n` scaled by $`c(n)`.
+Taking $`c(n)` to be the reciprocal quantum factorial at the first root's parameter
 recovers the divided-power Serre polynomial. -/
 def serreSumWithCoefficients {R A : Type*} [CommRing R] [Semiring A] [Algebra R A]
     (D : CartanDatum ι X Y) (c : ℕ → R) (x : ι → A) (i j : ι) : A :=
@@ -86,13 +90,13 @@ theorem serreSumWithCoefficients_algebraMap {R A : Type*} [CommRing R] (S : Type
   simp only [serreSumWithCoefficients_def, fun (r : R) (a : A) => (algebraMap_smul S r a).symm,
     map_pow, map_neg, map_one]
 
-/-- The power coefficients of the quantum Serre relation whose first simple root is `i`. -/
+/-- The power coefficients of the quantum Serre relation whose first simple root is {lean}`i`. -/
 noncomputable abbrev serreCoefficients (D : CartanDatum ι X Y) (q : K) (i : ι) (n : ℕ) : K :=
   (quantumFactorial (q ^ D.symmetrizer i) n)⁻¹
 
-/-- Given `x : ι → A` in a `K`-algebra `A`, the quantum Serre combination
-`∑_{r = 0}^{n} (-1)^r xᵢ^(r) xⱼ xᵢ^(n - r)` formed with `qᵢ`-divided powers, where
-`n = D.serreLength i j` (equal to `1 - aᵢⱼ` when `i ≠ j`). -/
+/-- Given $`x : \iota \to A` in a {lean}`K`-algebra {lean}`A`, the quantum Serre combination
+$`\sum_{r = 0}^n (-1)^r x_i^r x_j x_i^{n - r}` formed with $`q_i`-divided powers, where
+$`n = \operatorname{serreLength}_D(i, j)` (equal to $`1 - a_{ij}` when $`i \ne j`). -/
 noncomputable def serreSum {A : Type*} [Semiring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) (x : ι → A) (i j : ι) : A :=
   ∑ r ∈ range (D.serreLength i j + 1), (-1 : K) ^ r •
@@ -111,7 +115,8 @@ theorem serreSum_eq_serreSumWithCoefficients {A : Type*} [Semiring A] [Algebra K
     serreSum D q x i j = serreSumWithCoefficients D (serreCoefficients D q i) x i j := by
   simp only [serreSum_def, serreSumWithCoefficients_def, quantumDividedPower_def]
 
-/-- The quantum Serre combination `serreSum D q x i j` depends only on `x i` and `x j`. -/
+/-- The quantum Serre combination {lean}`serreSum D q x i j` depends only on {lean}`x i` and
+{lean}`x j`. -/
 theorem serreSum_congr {A : Type*} [Semiring A] [Algebra K A] (D : CartanDatum ι X Y) (q : K)
     {x y : ι → A} {i j : ι} (hi : x i = y i) (hj : x j = y j) :
     serreSum D q x i j = serreSum D q y i j := by
@@ -123,14 +128,15 @@ theorem serreSum_congr {A : Type*} [Semiring A] [Algebra K A] (D : CartanDatum �
     φ (serreSum D q x i j) = serreSum D q (fun l => φ (x l)) i j := by
   simp only [serreSum_eq_serreSumWithCoefficients, map_serreSumWithCoefficients]
 
-/-- The quantum Serre combination of a family `x` is the image of the free-algebra Serre element
-under `FreeAlgebra.lift`. -/
+/-- The quantum Serre combination of a family {lean}`x` is the image of the free-algebra Serre
+element under {name}`FreeAlgebra.lift`. -/
 theorem lift_serreSum_ι {A : Type*} [Semiring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) (x : ι → A) (i j : ι) :
     FreeAlgebra.lift K x (serreSum D q (FreeAlgebra.ι K) i j) = serreSum D q x i j := by
   simp [map_serreSum]
 
-/-- A subalgebra containing `xᵢ` and `xⱼ` contains the Serre combination `serreSum D q x i j`. -/
+/-- A subalgebra containing $`x_i` and $`x_j` contains the Serre combination
+{lean}`serreSum D q x i j`. -/
 theorem _root_.Subalgebra.serreSum_mem {A : Type*} [Semiring A] [Algebra K A] (S : Subalgebra K A)
     (D : CartanDatum ι X Y) (q : K) {x : ι → A} {i j : ι} (hi : x i ∈ S) (hj : x j ∈ S) :
     serreSum D q x i j ∈ S := by
@@ -138,8 +144,9 @@ theorem _root_.Subalgebra.serreSum_mem {A : Type*} [Semiring A] [Algebra K A] (S
   exact S.sum_mem fun r _ => S.smul_mem (S.mul_mem (S.mul_mem
     (S.quantumDividedPower_mem hi _ _) hj) (S.quantumDividedPower_mem hi _ _)) _
 
-/-- Scaling the family `x` by `c` scales `serreSum D q x i j` by `cᵢ^n * cⱼ`, where
-`n = D.serreLength i j` (equal to `1 - aᵢⱼ` when `i ≠ j`). -/
+/-- Scaling the family {lean}`x` by {lean}`c` scales {lean}`serreSum D q x i j` by
+$`c_i^n \cdot c_j`, where $`n = \operatorname{serreLength}_D(i, j)` (equal to $`1 - a_{ij}` when
+$`i \ne j`). -/
 theorem serreSum_smul {A : Type*} [Semiring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) (c : ι → K) (x : ι → A) (i j : ι) :
     serreSum D q (fun l => c l • x l) i j =
@@ -259,9 +266,9 @@ private theorem serreSum_add_left {A : Type*} [Ring A] [Algebra K A]
   rw [hsum, ← sum_smul, ← mul_sum,
     sum_neg_one_pow_mul_zpow_one_sub_mul_quantumBinomial hqᵢ hb₀, mul_zero, zero_smul]
 
-/-- Evaluating `MulOpposite.unop` on the opposite-algebra quantum Serre combination reverses the
-sum and multiplies by the sign factor `(-1)^(D.serreLength i j)` (equal to `(-1)^(1 - aᵢⱼ)` for
-`i ≠ j`). -/
+/-- Evaluating {name}`MulOpposite.unop` on the opposite-algebra quantum Serre combination reverses
+the sum and multiplies by the sign factor {lean}`(-1)^(D.serreLength i j)` (equal to
+$`(-1)^{1 - a_{ij}}` for $`i \ne j`). -/
 theorem unop_serreSum {A : Type*} [Semiring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) (u : ι → A) (i j : ι) :
     MulOpposite.unop (serreSum D q (fun l => MulOpposite.op (u l)) i j) =
@@ -295,8 +302,8 @@ theorem serreSum_add {A : Type*} [Ring A] [Algebra K A]
   simp_rw [mul_add, add_mul, smul_add, sum_add_distrib]
   rw [hleft, hright]
 
-/-- For `aᵢⱼ = 0`, the quantum Serre combination is the reversed commutator scaled by
-`[1]ᵢ⁻¹`. This formula holds for every parameter, including those for which `[1]ᵢ = 0`. -/
+/-- For $`a_{ij} = 0`, the quantum Serre combination is the reversed commutator scaled by
+$`[1]_i^{-1}`. This formula holds for every parameter, including those for which $`[1]_i = 0`. -/
 theorem serreSum_of_cartan_eq_zero {A : Type*} [Ring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) {x : ι → A} {i j : ι}
     (hcartan : D.cartan i j = 0) :
@@ -332,10 +339,10 @@ theorem serreSum_mem_serreElements (D : CartanDatum ι X Y) (q : K) {i j : ι} (
     serreSum D q (FreeAlgebra.ι K) i j ∈ serreElements D q :=
   mem_serreElements.2 ⟨i, j, hij, rfl⟩
 
-/-- The `q`-commutator string of length `serreLength i j` is `(-1)^(serreLength i j)` times the
-quantum Serre combination. For `i ≠ j` the length is `1 - aᵢⱼ`, at which the twist exponent
-`aᵢⱼ + r - 1` vanishes and the sum is the Serre sum reversed; for `i = j` the length is `0` and both
-sides are `xᵢ`. -/
+/-- The {lean}`q`-commutator string of length $`\operatorname{serreLength}(i, j)` is
+$`(-1)^{\operatorname{serreLength}(i, j)}` times the quantum Serre combination. For $`i \ne j` the
+length is $`1 - a_{ij}`, at which the twist exponent $`a_{ij} + r - 1` vanishes and the sum is the
+Serre sum reversed; for $`i = j` the length is $`0` and both sides are $`x_i`. -/
 theorem qCommString_serreLength {A : Type*} [Ring A] [Algebra K A]
     (D : CartanDatum ι X Y) (q : K) (x : ι → A) (i j : ι) :
     qCommString (q ^ D.symmetrizer i) (D.cartan i j) (x i) (x j) (D.serreLength i j) =

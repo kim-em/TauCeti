@@ -9,23 +9,25 @@ public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Corr
 import Mathlib.GroupTheory.GroupAction.ConjAct
 public import TauCeti.GroupTheory.GroupAction.FixedPoints
 
+set_option doc.verso true
+
 /-!
 # Equivariance of the cyclic Glauberman correspondence
 
-Suppose a group `B` acts by automorphisms on a finite group `Γ`, and `A` is a finite cyclic
-normal subgroup of `B` of order coprime to `|Γ|`. Glauberman's cyclic correspondence commutes
-with `B`: twisting an `A`-invariant irreducible character by `b ∈ B` twists its correspondent
-by the same element on `C_Γ(A)`. There is no finiteness or coprimality assumption on `B`.
+Suppose a group $`B` acts by automorphisms on a finite group $`\Gamma`, and $`A` is a finite cyclic
+normal subgroup of $`B` of order coprime to $`|\Gamma|`. Glauberman's cyclic correspondence commutes
+with $`B`: twisting an $`A`-invariant irreducible character by $`b \in B` twists its correspondent
+by the same element on $`C_{\Gamma}(A)`. There is no finiteness or coprimality assumption on $`B`.
 
 This equivariance allows cyclic correspondences for normal factors to be composed while
 preserving invariance under an ambient group. The inverse correspondence is equivariant too:
-an irreducible character of the fixed subgroup invariant under `B ⧸ A` lifts to a
-`B`-invariant irreducible character of `Γ`. Thus the cyclic correspondence restricts to a
+an irreducible character of the fixed subgroup invariant under $`B / A` lifts to a
+$`B`-invariant irreducible character of $`\Gamma`. Thus the cyclic correspondence restricts to a
 bijection on these invariant irreducible characters.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Lemma 4, p. 1476.
 -/
 
@@ -40,7 +42,7 @@ variable {k Γ B : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Gro
 
 /-- Twisting by an element of an ambient group commutes with the cyclic Glauberman
 correspondence for a normal cyclic subgroup of coprime order (Glauberman's Lemma 4).
-The action on functions is the left action `χ ↦ (g ↦ χ (b⁻¹ • g))`. -/
+The action on functions is the left action $`\chi \mapsto (g \mapsto \chi (b^{-1} \cdot g))`. -/
 theorem cyclicCorrespondent_comp_inv_smul (hcop : (Nat.card Γ).Coprime (Nat.card A))
     {χ : Γ → k} (hχ : χ ∈ invariantIrreducibleCharacters k A Γ) (b : B)
     (t : FixedPoints.subgroup A Γ) :

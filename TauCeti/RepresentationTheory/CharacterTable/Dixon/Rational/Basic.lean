@@ -6,31 +6,36 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational lifting of modular central-character rows
 
 This file contains the group-independent bookkeeping for the last step of the rational instances of
 the Dixon--Schneider character-table computation: recovering a displayed integral matrix entrywise
-with `ZMod.valMinAbs`, once the modular search is known to return exactly the reductions of its
-rows and every entry lies in the signed least-residue range.
+with {name}`ZMod.valMinAbs`, once the modular search is known to return exactly the reductions of
+its rows and every entry lies in the signed least-residue range.
 
 The earlier steps live upstream: the reduced candidate rows are collected by
-`TauCeti.ClassData.rowsOfMap`, in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic`, and
-`TauCeti.ClassData.centralCharacterSearch_eq_rowsOfMap` identifies
+{name}`TauCeti.ClassData.rowsOfMap`, in
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic`, and
+{name}`TauCeti.ClassData.centralCharacterSearch_eq_rowsOfMap` identifies
 them with the complete modular search, in
-`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount`; the
+{module}`TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount`; the
 hypothesis of the theorem below is stated in terms of them.
 
 ## Main definitions
 
-* `TauCeti.ClassData.liftedCentralRows`: signed least representatives of the modular search.
+* {forward}`TauCeti.ClassData.liftedCentralRows`: signed least representatives of the modular
+  search.
 
 ## Main results
 
-* `TauCeti.ClassData.liftedCentralRows_eq_image_of_centralCharacterSearch_eq`: a displayed integral
-  matrix is recovered from the modular search when all its entries lie in the signed residue range.
+* {forward}`TauCeti.ClassData.liftedCentralRows_eq_image_of_centralCharacterSearch_eq`: a displayed
+  integral matrix is recovered from the modular search when all its entries lie in the signed
+  residue range.
 -/
 
 public section
@@ -42,8 +47,8 @@ namespace ClassData
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 variable (d : ClassData G)
 
-/-- The signed integral rows obtained by applying `ZMod.valMinAbs` to the output of the modular
-central-character search. -/
+/-- The signed integral rows obtained by applying {name}`ZMod.valMinAbs` to the output of the
+modular central-character search. -/
 @[expose] def liftedCentralRows (p : ℕ) [Fact p.Prime] :
     Finset (Fin d.numClasses → ℤ) :=
   (d.centralCharacterSearch (F := ZMod p)).image fun a j => (a j).valMinAbs
@@ -56,7 +61,7 @@ theorem mem_liftedCentralRows_iff {p : ℕ} [Fact p.Prime]
       ∃ b ∈ d.centralCharacterSearch (F := ZMod p), (fun j => (b j).valMinAbs) = a := by
   simp [liftedCentralRows]
 
-/-- **Signed least representatives recover a displayed integral matrix from the modular search**
+/-- *Signed least representatives recover a displayed integral matrix from the modular search*
 when each entry lies in the signed least-residue range. -/
 theorem liftedCentralRows_eq_image_of_centralCharacterSearch_eq
     {p : ℕ} [Fact p.Prime]

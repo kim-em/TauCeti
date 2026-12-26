@@ -13,22 +13,25 @@ import TauCeti.MeasureTheory.Group.FundamentalDomain.Unfolding
 import TauCeti.Topology.Algebra.Group.DiscreteSubgroup
 import TauCeti.Topology.LocallyFinite.Basic
 
+set_option doc.verso true
+
 /-!
 # Automorphic convolution kernels
 
-For a discrete subgroup `Γ` of a topological group `G`, the kernel of right convolution
-by a continuous compactly supported function `f` is the sum of `f (x⁻¹ * γ * y)` over `γ ∈ Γ`.
-It is a continuous function on the square of the left orbit quotient `Γ ∖ G`. Local finiteness
-holds jointly in the two variables, even when the quotient has infinite volume.
+For a discrete subgroup $`\Gamma` of a topological group $`G`, the kernel of right convolution by a
+continuous compactly supported function $`f` is the sum of $`f(x^{-1} \cdot \gamma \cdot y)` over
+$`\gamma \in \Gamma`. It is a continuous function on the square of the left orbit quotient
+$`\Gamma \setminus G`. Local finiteness holds jointly in the two variables, even when the quotient
+has infinite volume.
 
-When `Γ` is countable and its left action admits a fundamental domain, the kernel integral
+When $`\Gamma` is countable and its left action admits a fundamental domain, the kernel integral
 against a continuous function on the quotient unfolds to the right convolution integral on
 the group, using the quotient measure normalized by that domain. Inversion of the summation
 index gives the adjoint kernel.
 
 ## References
 
-* J. Arthur, *An Introduction to the Trace Formula*, §4, equation (4.1).
+* J. Arthur, _An Introduction to the Trace Formula_, §4, equation (4.1).
 -/
 
 public noncomputable section
@@ -43,8 +46,8 @@ section Algebra
 
 variable {E : Type*} [TopologicalSpace E] [AddCommMonoid E]
 
-/-- The automorphic kernel on `(Γ ∖ G) × (Γ ∖ G)`, obtained by summing the two-sided translates
-of `f` over `Γ`. -/
+/-- The automorphic kernel on $`(\Gamma \setminus G) \times (\Gamma \setminus G)`, obtained by
+summing the two-sided translates of {lean}`f` over {lean}`Γ`. -/
 def automorphicKernel (f : G → E) :
     orbitRel.Quotient Γ G → orbitRel.Quotient Γ G → E :=
   Quotient.lift (fun x ↦ automorphize (fun z ↦ f (x⁻¹ * z))) (by

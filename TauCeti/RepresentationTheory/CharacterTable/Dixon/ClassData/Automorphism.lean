@@ -7,20 +7,25 @@ module
 
 public import TauCeti.Algebra.Group.Conj
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Fusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Conjugacy classes fixed by an automorphism, through class data
 
-An automorphism `σ` of `G` permutes the conjugacy classes of `G`. Given class data
-`d : TauCeti.ClassData G`, the class numbered `i` is fixed by `σ` exactly when `σ` maps the
-representative `d.rep i` back into the class numbered `i`, that is, when the class-fusion map
-`d.fusion d σ.toMonoidHom` fixes `i`. Counting fixed classes therefore reduces to a decidable
-count over `Fin d.numClasses`.
+An automorphism $`\sigma` of $`G` permutes the conjugacy classes of $`G`. Given class data $`d` of
+type {name}`TauCeti.ClassData` $`G`, the class numbered $`i` is fixed by $`\sigma` exactly when
+$`\sigma` maps the representative {name}`TauCeti.ClassData.rep` of $`d` at $`i` back into the class
+numbered $`i`, that is, when the class-fusion map {name}`TauCeti.ClassData.fusion` from $`d` to
+$`d` along $`\sigma` fixes $`i`. Counting fixed classes therefore reduces to a decidable count
+over {name}`Fin` of {name}`TauCeti.ClassData.numClasses` of $`d`.
 
 ## Main results
 
-* `TauCeti.ClassData.natCard_fixedBy_conjClasses_eq_card`: the number of conjugacy classes fixed
-  by `σ` is the number of indices fixed by the class-fusion map `d.fusion d σ.toMonoidHom`.
+* {forward}`TauCeti.ClassData.natCard_fixedBy_conjClasses_eq_card`: the number of conjugacy classes
+  fixed by $`\sigma` is the number of indices fixed by the class-fusion map
+  {name}`TauCeti.ClassData.fusion` from $`d` to $`d` along $`\sigma`.
 -/
 
 public section

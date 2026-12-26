@@ -10,27 +10,30 @@ public import TauCeti.LinearAlgebra.Basis.NonnegRepr.Incidence
 public import TauCeti.RepresentationTheory.Automorphic.Regularization
 import Mathlib.Analysis.Calculus.ContDiff.Operations
 import TauCeti.Topology.Algebra.Module.Baire
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Partial regularization over a closed face
 
-In Arthur's parabolic splitting formula (17.8), the factor `c_M^Q` is the regularized
-sum over chambers inside `Q`. Represent `Q` by a closed dual face `D`. A chamber with
-free coordinates `t` on this face contributes the denominator for the complementary
-coroots. Their span is the normal space of `D` in the relative height space.
+In Arthur's parabolic splitting formula (17.8), the factor $`c_M^Q` is the regularized
+sum over chambers inside $`Q`. Represent $`Q` by a closed dual face $`D`. A chamber with
+free coordinates $`t` on this face contributes the denominator for the complementary
+coroots. Their span is the normal space of $`D` in the relative height space.
 
-`TauCeti.ArthurFamily.IsCorootFamily.restrict_dualFace` constructs the smaller family
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.restrict_dualFace` constructs the smaller family
 directly from the original one. Crossing any wall containing the face stays among its
 presentations. The members retain the full spectral parameter, including the directions
-along the face. `TauCeti.ArthurFamily.IsCorootFamily.faceSum` regularizes this family
+along the face. {forward}`TauCeti.ArthurFamily.IsCorootFamily.faceSum` regularizes this family
 using a Haar measure on the normal space in the relative height space.
 In the inner product coordinates used for the chamber expansion,
-`TauCeti.ArthurFamily.IsCorootFamily.existsUnique_contDiff_sum_dualFace` gives
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.existsUnique_contDiff_sum_dualFace` gives
 the unique smooth extension of the partial sum for scalar or operator families.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemmas 17.1 and 17.4, (17.8)–(17.9), pp. 93–98.
 -/
 
@@ -72,8 +75,8 @@ variable [MeasurableSpace E] [BorelSpace E]
   [Fintype (Basis.DualFaceFiber b D)] [FiniteDimensional ℝ (N D)]
   (ν : Measure (N D)) [ν.IsAddHaarMeasure]
 
-/-- The partial regularized sum along `D`, normalized by a measure on its normal
-space in `V`. The parameter still ranges over the full imaginary dual. -/
+/-- The partial regularized sum along {lean}`D`, normalized by a measure on its normal
+space in {lean}`V`. The parameter still ranges over the full imaginary dual. -/
 noncomputable def faceSum : StrongDual ℝ E → F :=
   (hc.restrict_dualFace D).regularizedSum
     (ν.map (equivMapOfInjective V.subtype V.subtype_injective (N D)))
@@ -90,8 +93,8 @@ theorem faceSum_def :
 theorem contDiff_faceSum : ContDiff ℝ ∞ (hc.faceSum D ν) := by
   exact (hc.restrict_dualFace D).contDiff_regularizedSum _
 
-/-- Off the walls of the normal system, each chamber presenting `D` contributes
-its member divided by the denominator for the coroots normal to `D`. -/
+/-- Off the walls of the normal system, each chamber presenting {lean}`D` contributes
+its member divided by the denominator for the coroots normal to {lean}`D`. -/
 theorem faceSum_eq (x : StrongDual ℝ E)
     (hx : ∀ u : Basis.DualFaceFiber b D, ∀ i ∈ u.val.2ᶜ, x (b u.val.1 i) ≠ 0) :
     let W := (N D).map V.subtype
@@ -145,11 +148,11 @@ theorem Module.Basis.arthurTheta_dualFaceNormalBasis {ι : Type*}
 
 end Dual
 
-/-- **Partial regularization in Arthur's splitting formula.** In the inner product
-coordinates of the chamber expansion, sum over the presentations of `D` and divide
+/-- *Partial regularization in Arthur's splitting formula.* In the inner product
+coordinates of the chamber expansion, sum over the presentations of {lean}`D` and divide
 each member by the denominator for its vanishing coordinates. This determines one
 smooth function on the full parameter space, including at zero. Only the common
-normal space of the presentations of `D` needs a Haar measure. Regularity of the
+normal space of the presentations of {lean}`D` needs a Haar measure. Regularity of the
 parameter is required only for the factors occurring in this particular sum. -/
 theorem TauCeti.ArthurFamily.IsCorootFamily.existsUnique_contDiff_sum_dualFace
     [InnerProductSpace ℝ E] [MeasurableSpace E] [BorelSpace E] {V : Submodule ℝ E}

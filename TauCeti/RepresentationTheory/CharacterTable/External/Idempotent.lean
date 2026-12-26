@@ -9,18 +9,24 @@ public import TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent
 public import TauCeti.RepresentationTheory.Tensor.External
 import TauCeti.Algebra.MonoidAlgebra.TensorProduct
 
+set_option doc.verso true
+
 /-!
 # Central character idempotents of external tensor products
 
 The group-algebra element attached to an external tensor product factors under
-`MonoidAlgebra.tensorEquiv`. In particular, if the retained irreducible labels of a product group
-form a Cartesian product, its central projector is the tensor of the two separate projectors.
+{name}`MonoidAlgebra.tensorEquiv`. In particular, if the retained irreducible labels of a product
+group form a Cartesian product, its central projector is the tensor of the two separate projectors.
 This lets estimates for the two projections be applied separately.
 
 The application to sums of good label projectors appears in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/tree/72fead1/grh/src/New),
-`UpperBound/Objects/LabelsAndIndexTypes.lean` (`New.Data.e₀`) and
-`Spanning/SecondMoment/SpanningTheorem.lean` (`New.Data.bad_types_rare`).
+[UpperBound/Objects/LabelsAndIndexTypes.lean][LabelsAndIndexTypes] (the external project's
+idempotent $`e_0`) and [Spanning/SecondMoment/SpanningTheorem.lean][SpanningTheorem] (the external
+project's lemma that bad types are rare).
+
+[LabelsAndIndexTypes]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/UpperBound/Objects/LabelsAndIndexTypes.lean
+[SpanningTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/SecondMoment/SpanningTheorem.lean
 -/
 
 public section

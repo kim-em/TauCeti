@@ -7,13 +7,15 @@ module
 
 public import TauCeti.Combinatorics.Enumerative.Partition.Basic
 
+set_option doc.verso true
+
 /-!
 # Bessel partitions
 
-The Bessel coefficient of index `ℓ` in dimension `d` has geometric partition
-`[2 * ℓ + 1, 1^(d - 2 * ℓ - 1)]`. This file constructs that partition when
-`2 * ℓ + 1 ≤ d` and computes its parts and their number. At index zero it is the
-partition into ones. The index is determined by the partition.
+The Bessel coefficient of index $`\mathcal{l}` in dimension $`d` has geometric partition
+$`[2 \cdot \mathcal{l} + 1, 1^{d - 2 \cdot \mathcal{l} - 1}]`. This file constructs that partition
+when $`2 \cdot \mathcal{l} + 1 \le d` and computes its parts and their number. At index zero it is
+the partition into ones. The index is determined by the partition.
 
 This is only the combinatorial label of a coefficient. A rational Bessel datum also
 requires an isotropic flag and an anisotropic vector in its middle space; neither
@@ -27,8 +29,9 @@ public section
 
 namespace TauCeti
 
-/-- The geometric partition `[2ℓ+1, 1^(d-2ℓ-1)]` of a Bessel coefficient of index `ℓ`
-in dimension `d`. The inequality ensures that its leading part fits in `d`. -/
+/-- The geometric partition $`[2\mathcal{l}+1, 1^{d-2\mathcal{l}-1}]` of a Bessel coefficient of
+index {lean}`ℓ` in dimension {lean}`d`. The inequality ensures that its leading part fits in
+{lean}`d`. -/
 def besselPartition (d ℓ : ℕ) (h : 2 * ℓ + 1 ≤ d) : Nat.Partition d where
   parts := (2 * ℓ + 1) ::ₘ Multiset.replicate (d - 2 * ℓ - 1) 1
   parts_pos := by
@@ -45,7 +48,8 @@ theorem besselPartition_parts (d ℓ : ℕ) (h : 2 * ℓ + 1 ≤ d) :
     (besselPartition d ℓ h).parts =
       (2 * ℓ + 1) ::ₘ Multiset.replicate (d - 2 * ℓ - 1) 1 := (rfl)
 
-/-- A Bessel partition of index `ℓ` in dimension `d` has `d - 2 * ℓ` parts. -/
+/-- A Bessel partition of index {lean}`ℓ` in dimension {lean}`d` has $`d - 2 \cdot \mathcal{l}`
+parts. -/
 theorem card_parts_besselPartition (d ℓ : ℕ) (h : 2 * ℓ + 1 ≤ d) :
     (besselPartition d ℓ h).parts.card = d - 2 * ℓ := by
   simp only [besselPartition_parts, Multiset.card_cons, Multiset.card_replicate]

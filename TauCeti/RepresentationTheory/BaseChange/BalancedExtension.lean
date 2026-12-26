@@ -10,28 +10,33 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.OfModule
 import TauCeti.LinearAlgebra.TensorProduct.Balanced.IsTensorProduct
 import TauCeti.RingTheory.TensorProduct.MonoidAlgebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Extension of scalars of a group-algebra module is scalar extension of the representation
 
-Let `k → K` be a homomorphism of commutative rings, `G` a monoid, and `M` a `k[G]`-module.
-Extension of scalars of `M` along the induced ring homomorphism `k[G] →+* K[G]` is the
-balanced extension `BalancedExtension (MonoidAlgebra.mapRingHom G (algebraMap k K)) M`, and
-the corresponding representation of `G` on `M` scalar-extends to the representation on
-`K ⊗[k] M` with `G` acting on the second factor. This file identifies the two
-`K[G]`-modules:
+Let $`k \to K` be a homomorphism of commutative rings, $`G` a monoid, and $`M` a $`k[G]`-module.
+Extension of scalars of $`M` along the induced ring homomorphism from $`k[G]` to $`K[G]` is the
+balanced extension $`K[G] \otimes_{k[G]} M`, and
+the corresponding representation of $`G` on $`M` scalar-extends to the representation on
+$`K \otimes_{k} M` with $`G` acting on the second factor. This file identifies the two
+$`K[G]`-modules:
 
-* `TauCeti.balancedExtensionMonoidAlgebraEquiv`: the identification itself.
-* `TauCeti.balancedExtensionMonoidAlgebraEquiv_tmul`: the forward map on pure tensors,
-  `s ⊗ p ↦ s • (1 ⊗ₜ p)`.
-* `TauCeti.balancedExtensionMonoidAlgebraEquiv_one_tmul`: the forward map on `1 ⊗ p`.
-* `TauCeti.balancedExtensionMonoidAlgebraEquiv_symm_tmul`: the inverse map on pure
-  tensors, `c ⊗ₜ p ↦ (single 1 c) ⊗ p`.
+* {forward}`TauCeti.balancedExtensionMonoidAlgebraEquiv`: the identification itself.
+* {forward}`TauCeti.balancedExtensionMonoidAlgebraEquiv_tmul`: the forward map on pure tensors,
+  $`s \otimes p \mapsto s \cdot (1 \otimes p)`.
+* {forward}`TauCeti.balancedExtensionMonoidAlgebraEquiv_one_tmul`: the forward map on
+  $`1 \otimes p`.
+* {forward}`TauCeti.balancedExtensionMonoidAlgebraEquiv_symm_tmul`: the inverse map on pure
+  tensors, $`c \otimes p \mapsto \operatorname{single}(1, c) \otimes p`.
 
-The forward map is `BalancedExtension.lift` of the semilinear map `m ↦ 1 ⊗ₜ m`. It is
-bijective because `K[G]` is the tensor product `K ⊗[k] k[G]`
-(`TauCeti.MonoidAlgebra.isTensorProduct_mul_mapAlgHom`), so that
-`IsTensorProduct.tensorEquivBalancedExtension` identifies the balanced extension with `K ⊗[k] M`.
+The forward map is {name (full := TauCeti.BalancedExtension.lift)}`BalancedExtension.lift` of the
+semilinear map $`m \mapsto 1 \otimes m`. It is bijective because $`K[G]` is the tensor product
+$`K \otimes_{k} k[G]` ({name}`TauCeti.MonoidAlgebra.isTensorProduct_mul_mapAlgHom`), so that
+{name}`IsTensorProduct.tensorEquivBalancedExtension` identifies the balanced extension with
+$`K \otimes_{k} M`.
 -/
 
 public section
@@ -106,10 +111,11 @@ private noncomputable def baseChangeOneTmul :
           Representation.ofModule'_apply, hact, TensorProduct.tmul_smul,
           TensorProduct.smul_tmul', Algebra.smul_def, mul_one]
 
-/-- The semilinear map `baseChangeOneTmul` sends `m` to the pure tensor `1 ⊗ₜ m`, read in
-the `asModule` type of the scalar-extended representation. (The `show` form is needed:
-the plain equation between the `asModule` type and the tensor product does not
-elaborate as a standalone statement.) -/
+/-- The semilinear map {name}`baseChangeOneTmul` sends {lean}`m` to the pure tensor
+{lean}`(1 : K) ⊗ₜ[k] m`, read in the {name}`Representation.asModule` type of the scalar-extended
+representation. (The {tactic}`show` form is needed: the plain equation between the
+{name}`Representation.asModule` type and the tensor product does not elaborate as a standalone
+statement.) -/
 private theorem baseChangeOneTmul_apply (m : M) :
     baseChangeOneTmul K m =
       (show ((Representation.ofModule' (k := k) (G := G) M).baseChange K).asModule from
@@ -117,7 +123,7 @@ private theorem baseChangeOneTmul_apply (m : M) :
   rfl
 
 /-- The forward map of the balanced-extension identification: extension of scalars of a
-`k[G]`-module, viewed through the balanced tensor product, maps to the scalar extension
+$`k[G]`-module, viewed through the balanced tensor product, maps to the scalar extension
 of the corresponding representation. -/
 private noncomputable def baseChangeFwd :
     BalancedExtension (MonoidAlgebra.mapRingHom G (algebraMap k K)) M →ₗ[K[G]]
@@ -137,12 +143,12 @@ private theorem baseChangeFwd_tmul (s : K[G]) (p : M) :
       s • (baseChangeOneTmul K) p := by
   exact BalancedExtension.lift_tmul _ _ _
 
-/-- `baseChangeOneTmul` read in `K ⊗[k] M`. -/
+/-- {name}`baseChangeOneTmul` read in $`K \otimes_{k} M`. -/
 private theorem asModuleEquiv_baseChangeOneTmul (m : M) :
     Representation.asModuleEquiv _ (baseChangeOneTmul (G := G) K m) = (1 : K) ⊗ₜ[k] m :=
   (rfl)
 
-/-- The forward map sends `single 1 c ⊗ m` to `c ⊗ m`. -/
+/-- The forward map sends $`\operatorname{single}(1, c) \otimes m` to $`c \otimes m`. -/
 private theorem baseChangeFwd_single_one_tmul (c : K) (m : M) :
     baseChangeFwd K (BalancedExtension.tmul (MonoidAlgebra.mapRingHom G (algebraMap k K))
         (MonoidAlgebra.single (1 : G) c) m) =
@@ -151,26 +157,27 @@ private theorem baseChangeFwd_single_one_tmul (c : K) (m : M) :
     asModuleEquiv_baseChangeOneTmul, Representation.asAlgebraHom_baseChange_single_tmul,
     mul_one, map_one, one_apply_eq_self]
 
-/-- The equivalence `K ⊗[k] M ≃ K[G] ⊗_{k[G]} M`, `c ⊗ m ↦ single 1 c ⊗ m`. -/
+/-- The equivalence $`K \otimes_{k} M \simeq K[G] \otimes_{k[G]} M`,
+$`c \otimes m \mapsto \operatorname{single}(1, c) \otimes m`. -/
 private noncomputable def tensorEquiv :
     K ⊗[k] M ≃ₗ[k] BalancedExtension (MonoidAlgebra.mapRingHom G (algebraMap k K)) M :=
   (TauCeti.MonoidAlgebra.isTensorProduct_mul_mapAlgHom k K G).tensorEquivBalancedExtension M
 
-/-- `tensorEquiv` on pure tensors. -/
+/-- {name}`tensorEquiv` on pure tensors. -/
 private theorem tensorEquiv_tmul (c : K) (m : M) :
     tensorEquiv (G := G) K (c ⊗ₜ m) =
       BalancedExtension.tmul (MonoidAlgebra.mapRingHom G (algebraMap k K))
         (MonoidAlgebra.single (1 : G) c) m :=
   (TauCeti.MonoidAlgebra.isTensorProduct_mul_mapAlgHom k K G).tensorEquivBalancedExtension_tmul c m
 
-/-- The forward map undoes `tensorEquiv`. -/
+/-- The forward map undoes {name}`tensorEquiv`. -/
 private theorem baseChangeFwd_tensorEquiv (t : K ⊗[k] M) :
     baseChangeFwd K (tensorEquiv (G := G) K t) = (Representation.asModuleEquiv _).symm t := by
   induction t with
   | tmul c m => rw [tensorEquiv_tmul, baseChangeFwd_single_one_tmul]
   | add t t' ht ht' => simp only [map_add, ht, ht']
 
-/-- The forward map is bijective, with inverse `tensorEquiv` read on `K ⊗[k] M`. -/
+/-- The forward map is bijective, with inverse {name}`tensorEquiv` read on $`K \otimes_{k} M`. -/
 private theorem baseChangeFwd_bijective :
     Function.Bijective (baseChangeFwd (k := k) (G := G) (M := M) K) := by
   refine Function.bijective_iff_has_inverse.mpr
@@ -179,17 +186,17 @@ private theorem baseChangeFwd_bijective :
     simp only [baseChangeFwd_tensorEquiv, LinearEquiv.apply_symm_apply]
   · simp only [baseChangeFwd_tensorEquiv, LinearEquiv.symm_apply_apply]
 
-/-- **Extension of scalars of a group-algebra module is scalar extension of the
-representation.** For a `k[G]`-module `M`, extension of scalars along the coefficient
-extension `k[G] →+* K[G]` is the scalar extension `K ⊗[k] M` of the representation of `G`
-on `M`, as a `K[G]`-module. -/
+/-- *Extension of scalars of a group-algebra module is scalar extension of the representation.* For
+a $`k[G]`-module {lean}`M`, extension of scalars along the coefficient extension
+{lean}`k[G] →+* K[G]` is the scalar extension $`K \otimes_{k} M` of the representation of {lean}`G`
+on {lean}`M`, as a $`K[G]`-module. -/
 noncomputable def balancedExtensionMonoidAlgebraEquiv :
     BalancedExtension (MonoidAlgebra.mapRingHom G (algebraMap k K)) M ≃ₗ[K[G]]
       ((Representation.ofModule' (k := k) (G := G) M).baseChange K).asModule :=
   .ofBijective (baseChangeFwd K) (baseChangeFwd_bijective K)
 
-/-- The inverse identification, on pure tensors: `c ⊗ₜ p` maps back to the balanced tensor
-of `p` against the basis element `single 1 c`. -/
+/-- The inverse identification, on pure tensors: {lean}`c ⊗ₜ[k] p` maps back to the balanced tensor
+of {lean}`p` against the basis element {lean}`MonoidAlgebra.single (1 : G) c`. -/
 @[simp]
 theorem balancedExtensionMonoidAlgebraEquiv_symm_tmul (c : K) (p : M) :
     (balancedExtensionMonoidAlgebraEquiv K).symm (c ⊗ₜ[k] p) =
@@ -199,8 +206,8 @@ theorem balancedExtensionMonoidAlgebraEquiv_symm_tmul (c : K) (p : M) :
   (LinearEquiv.symm_apply_eq _).2 (baseChangeFwd_single_one_tmul K c p).symm
 
 /-- The identification of extension of scalars with scalar extension of the
-representation, on pure tensors: the balanced tensor `s ⊗ p` maps to the action of `s`
-on `1 ⊗ₜ p`. -/
+representation, on pure tensors: the balanced tensor $`s \otimes p` maps to the action of {lean}`s`
+on {lean}`(1 : K) ⊗ₜ[k] p`. -/
 @[simp]
 theorem balancedExtensionMonoidAlgebraEquiv_tmul (s : K[G]) (p : M) :
     balancedExtensionMonoidAlgebraEquiv K
@@ -210,10 +217,10 @@ theorem balancedExtensionMonoidAlgebraEquiv_tmul (s : K[G]) (p : M) :
   rw [balancedExtensionMonoidAlgebraEquiv, LinearEquiv.ofBijective_apply, baseChangeFwd_tmul,
     baseChangeOneTmul_apply]
 
-/-- The identification of extension of scalars with scalar extension of the
-representation, on the pure tensor `1 ⊗ p`: the balanced tensor `1 ⊗ p` maps to
-`1 ⊗ₜ p`. This is the `s = 1` case of `balancedExtensionMonoidAlgebraEquiv_tmul`; it is
-deliberately not `@[simp]`, since that rule already rewrites its left-hand side. -/
+/-- The identification of extension of scalars with scalar extension of the representation, on the
+pure tensor $`1 \otimes p`: the balanced tensor $`1 \otimes p` maps to {lean}`(1 : K) ⊗ₜ[k] p`. This
+is the $`s = 1` case of {name}`balancedExtensionMonoidAlgebraEquiv_tmul`; it is deliberately not
+{attr}`@[simp]`, since that rule already rewrites its left-hand side. -/
 theorem balancedExtensionMonoidAlgebraEquiv_one_tmul (p : M) :
     balancedExtensionMonoidAlgebraEquiv K
         (BalancedExtension.tmul (MonoidAlgebra.mapRingHom G (algebraMap k K)) (1 : K[G]) p) =

@@ -13,66 +13,86 @@ public import TauCeti.QuantumGroups.UqSl2.QuantumTrace
 public import TauCeti.QuantumGroups.UqSl2.Weights
 
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The signed ladder modules of `U_q(sl₂)`
+# The signed ladder modules of $`U_q(sl_2)`
 
-For a nonzero complex parameter `q`, a natural number `m` and a sign `ε : ℤˣ`, this file
-constructs the `(m + 1)`-dimensional `UqSl2 q`-module `L_m^ε` with basis `v₀, …, v_m` and action
+For a nonzero complex parameter $`q`, a natural number $`m` and a sign
+$`\varepsilon : \mathbb{Z}^x`, this file constructs the $`(m + 1)`-dimensional
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`-module $`L_m^{\varepsilon}` with basis
+$`v_0, \ldots, v_m` and action
 
-* `K v_j = ε q^(m - 2j) v_j` and `K⁻¹ v_j = ε q^(2j - m) v_j`,
-* `F v_j = [j + 1]_q v_(j + 1)`, and
-* `E v_j = ε [m - j + 1]_q v_(j - 1)`,
+* $`K v_j = \varepsilon q^{m - 2j} v_j` and $`K^{-1} v_j = \varepsilon q^{2j - m} v_j`,
+* $`F v_j = [j + 1]_q v_{j + 1}`, and
+* $`E v_j = \varepsilon [m - j + 1]_q v_{j - 1}`,
 
-where `[r]_q` is the symmetric quantum integer and the out-of-range vectors `v_(-1)` and
-`v_(m + 1)` are zero. The basis vectors are indexed by all integers, with `v_j = 0` outside
-`0 ≤ j ≤ m`; with this convention the action formulas hold for every integer `j`.
+where $`[r]_q` is the symmetric quantum integer and the out-of-range vectors $`v_{-1}` and
+$`v_{m + 1}` are zero. The basis vectors are indexed by all integers, with $`v_j = 0` outside
+$`0 \le j \le m`; with this convention the action formulas hold for every integer $`j`.
 
-These are the signed simple modules of `U_q(sl₂)`. For a generic parameter (nonzero and not a
-root of unity), `L_m^ε` is a simple module whose endomorphisms are the complex scalars (Schur's
-lemma), and `L_m^ε` and `L_n^δ` are isomorphic only when `m = n` and `ε = δ`.
+These are the signed simple modules of $`U_q(sl_2)`. For a generic parameter (nonzero and not a root
+of unity), $`L_m^{\varepsilon}` is a simple module whose endomorphisms are the complex scalars
+(Schur's lemma), and $`L_m^{\varepsilon}` and $`L_n^{\delta}` are isomorphic only when $`m = n` and
+$`\varepsilon = \delta`.
 
-A vector `v` of weight `ε q^m` in any `UqSl2 q`-module, killed by `E` and by `F^(m+1)`,
-determines a unique module map from `L_m^ε` that sends `v₀` to `v`, and more generally sends
-`v_j` to the normalized lowering string `F^j v / ([1]_q ⋯ [j]_q)`.
+A vector $`v` of weight $`\varepsilon q^m` in any
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`-module, killed by $`E` and by $`F^{m+1}`,
+determines a unique module map from $`L_m^{\varepsilon}` that sends $`v_0` to $`v`, and more
+generally sends $`v_j` to the normalized lowering string $`F^j v / ([1]_q \cdots [j]_q)`.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.LadderModule q m ε`: the module `L_m^ε`.
-* `TauCeti.UqSl2.LadderModule.basis`: its basis `v₀, …, v_m`.
-* `TauCeti.UqSl2.LadderModule.vec`: the integer-indexed vectors `v_j`.
-* `TauCeti.UqSl2.LadderModule.rep`: the action as an algebra map to complex endomorphisms.
-* `TauCeti.UqSl2.LadderModule.homOfVec`: a complex-linear map out of `L_m^ε` commuting with
-  `E`, `F`, `K` on the ladder vectors, as a module map.
-* `TauCeti.UqSl2.LadderModule.lift`: the module map determined by a highest vector of weight
-  `ε q^m` whose lowering string has length at most `m + 1`.
+* {forward_lean}`TauCeti.UqSl2.LadderModule q m ε`: the module $`L_m^{\varepsilon}`.
+* {forward}`TauCeti.UqSl2.LadderModule.basis`: its basis $`v_0, \ldots, v_m`.
+* {forward}`TauCeti.UqSl2.LadderModule.vec`: the integer-indexed vectors $`v_j`.
+* {forward}`TauCeti.UqSl2.LadderModule.rep`: the action as an algebra map to complex endomorphisms.
+* {forward}`TauCeti.UqSl2.LadderModule.homOfVec`: a complex-linear map out of $`L_m^{\varepsilon}`
+  commuting with $`E`, $`F`, $`K` on the ladder vectors, as a module map.
+* {forward}`TauCeti.UqSl2.LadderModule.lift`: the module map determined by a highest vector of
+  weight $`\varepsilon q^m` whose lowering string has length at most $`m + 1`.
 
 ## Main results
 
-* `TauCeti.UqSl2.LadderModule.basis_repr_vec`: the coordinates of `v_j` in the ladder basis.
-* `TauCeti.UqSl2.LadderModule.e_smul_vec`, `f_smul_vec`, `k_smul_vec`, `kInv_smul_vec`:
-  the action of the generators.
-* `TauCeti.UqSl2.LadderModule.e_pow_smul_vec`, `f_pow_smul_vec`: the action of their powers.
-* `TauCeti.UqSl2.LadderModule.map_smul_of_vec`: commutation of a complex-linear map out of
-  `L_m^ε` with an element of `UqSl2 q` can be checked on the ladder vectors.
-* `TauCeti.UqSl2.LadderModule.isSimpleModule`: `L_m^ε` is simple at a generic parameter.
-* `TauCeti.UqSl2.LadderModule.hom_ext`: at a generic parameter, module maps out of `L_m^ε` are
-  determined by their value at `v₀`.
-* `TauCeti.UqSl2.LadderModule.apply_eq_basis_repr_zero_smul`: at a generic parameter, an
-  invariant functional on `L_m^ε` is determined by its value at `v₀`.
-* `TauCeti.UqSl2.LadderModule.lift_vec_zero`: `lift` sends `v₀` to the given vector.
-* `TauCeti.UqSl2.LadderModule.lift_injective`: the map induced by a nonzero vector is injective.
-* `TauCeti.UqSl2.LadderModule.algebraMap_end_bijective`: Schur's lemma for `L_m^ε`.
-* `TauCeti.UqSl2.LadderModule.trace_rep_kInv`, `trace_rep_k`: the traces of `K⁻¹` and of `K` on
-  `L_m^ε` are both `ε [m + 1]_q`.
-* `TauCeti.UqSl2.LadderModule.nonempty_linearEquiv_iff`: `L_m^ε ≅ L_n^δ` iff `m = n` and
-  `ε = δ`, at a generic parameter.
+* {forward}`TauCeti.UqSl2.LadderModule.basis_repr_vec`: the coordinates of $`v_j` in the ladder
+  basis.
+* {forward}`TauCeti.UqSl2.LadderModule.e_smul_vec`,
+  {forward (full := TauCeti.UqSl2.LadderModule.f_smul_vec)}`f_smul_vec`,
+  {forward (full := TauCeti.UqSl2.LadderModule.k_smul_vec)}`k_smul_vec`,
+  {forward (full := TauCeti.UqSl2.LadderModule.kInv_smul_vec)}`kInv_smul_vec`: the action of the
+  generators.
+* {forward}`TauCeti.UqSl2.LadderModule.e_pow_smul_vec`,
+  {forward (full := TauCeti.UqSl2.LadderModule.f_pow_smul_vec)}`f_pow_smul_vec`: the action of their
+  powers.
+* {forward}`TauCeti.UqSl2.LadderModule.map_smul_of_vec`: commutation of a complex-linear map out of
+  $`L_m^{\varepsilon}` with an element of {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`
+  can be checked on the ladder vectors.
+* {forward}`TauCeti.UqSl2.LadderModule.isSimpleModule`: $`L_m^{\varepsilon}` is simple at a generic
+  parameter.
+* {forward}`TauCeti.UqSl2.LadderModule.hom_ext`: at a generic parameter, module maps out of
+  $`L_m^{\varepsilon}` are determined by their value at $`v_0`.
+* {forward}`TauCeti.UqSl2.LadderModule.apply_eq_basis_repr_zero_smul`: at a generic parameter, an
+  invariant functional on $`L_m^{\varepsilon}` is determined by its value at $`v_0`.
+* {forward}`TauCeti.UqSl2.LadderModule.lift_vec_zero`:
+  {forward (full := TauCeti.UqSl2.LadderModule.lift)}`lift` sends $`v_0` to the given vector.
+* {forward}`TauCeti.UqSl2.LadderModule.lift_injective`: the map induced by a nonzero vector is
+  injective.
+* {forward}`TauCeti.UqSl2.LadderModule.algebraMap_end_bijective`: Schur's lemma for
+  $`L_m^{\varepsilon}`.
+* {forward}`TauCeti.UqSl2.LadderModule.trace_rep_kInv`,
+  {forward (full := TauCeti.UqSl2.LadderModule.trace_rep_k)}`trace_rep_k`: the traces of $`K^{-1}`
+  and of $`K` on $`L_m^{\varepsilon}` are both $`\varepsilon [m + 1]_q`.
+* {forward}`TauCeti.UqSl2.LadderModule.nonempty_linearEquiv_iff`:
+  $`L_m^{\varepsilon} \cong L_n^{\delta}` iff $`m = n` and $`\varepsilon = \delta`, at a generic
+  parameter.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Section 2.4, for these modules in the rank-one convention.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section VI.3, where the same
-  modules appear as `V_(ε,n)`.
+* A. Virelizier, _Quantum groups_, Section 2.4, for these modules in the rank-one convention.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section VI.3, where the same
+  modules appear as $`V_{\varepsilon,n}`.
 -/
 
 public noncomputable section
@@ -83,9 +103,9 @@ namespace TauCeti
 
 namespace UqSl2
 
-/-- The underlying complex vector space `ℂ^(m + 1)` of the signed ladder module `L_m^ε` of
-`UqSl2 q`. Its `UqSl2 q`-module structure, defined for nonzero `q`, is
-`LadderModule.instModule`. -/
+/-- The underlying complex vector space $`\mathbb{C}^{m + 1}` of the signed ladder module
+$`L_m^{\varepsilon}` of {forward_lean}`UqSl2 q`. Its {forward_lean}`UqSl2 q`-module structure,
+defined for nonzero $`q`, is {forward}`LadderModule.instModule`. -/
 def LadderModule (_q : ℂ) (m : ℕ) (_ε : ℤˣ) : Type := Fin (m + 1) → ℂ
 
 namespace LadderModule
@@ -99,12 +119,12 @@ instance (q : ℂ) (m : ℕ) (ε : ℤˣ) : Module ℂ (LadderModule q m ε) :=
 instance (q : ℂ) (m : ℕ) (ε : ℤˣ) : FiniteDimensional ℂ (LadderModule q m ε) :=
   inferInstanceAs (FiniteDimensional ℂ (Fin (m + 1) → ℂ))
 
-/-- The ladder basis `v₀, …, v_m` of `L_m^ε`. -/
+/-- The ladder basis $`v_0, \ldots, v_m` of $`L_m^{\varepsilon}`. -/
 def basis (q : ℂ) (m : ℕ) (ε : ℤˣ) : Basis (Fin (m + 1)) ℂ (LadderModule q m ε) :=
   Pi.basisFun ℂ (Fin (m + 1))
 
-/-- The ladder vector `v_j` of `L_m^ε` for an integer `j`: the basis vector for `0 ≤ j ≤ m`
-and zero otherwise. -/
+/-- The ladder vector $`v_j` of $`L_m^{\varepsilon}` for an integer {lean}`j`: the basis vector for
+$`0 \le j \le m` and zero otherwise. -/
 def vec (q : ℂ) (m : ℕ) (ε : ℤˣ) (j : ℤ) : LadderModule q m ε :=
   if h : 0 ≤ j ∧ j ≤ m then basis q m ε ⟨j.toNat, by omega⟩ else 0
 
@@ -125,7 +145,7 @@ theorem vec_zero : vec q m ε 0 = basis q m ε 0 := by
 theorem vec_one : vec q (m + 1) ε 1 = basis q (m + 1) ε 1 := by
   simpa using (vec_coe (q := q) (m := m + 1) (ε := ε) (1 : Fin (m + 2)))
 
-/-- The ladder vectors vanish exactly outside the range `0 ≤ j ≤ m`. -/
+/-- The ladder vectors vanish exactly outside the range $`0 \le j \le m`. -/
 @[simp]
 theorem vec_eq_zero_iff {j : ℤ} : vec q m ε j = 0 ↔ j < 0 ∨ (m : ℤ) < j := by
   rw [vec]
@@ -140,13 +160,13 @@ theorem vec_eq_zero_iff {j : ℤ} : vec q m ε j = 0 ↔ j < 0 ∨ (m : ℤ) < j
 theorem vec_eq_zero_of_neg {j : ℤ} (hj : j < 0) : vec q m ε j = 0 :=
   vec_eq_zero_iff.mpr (.inl hj)
 
-/-- The ladder vectors with index above `m` vanish. -/
+/-- The ladder vectors with index above {lean}`m` vanish. -/
 @[simp]
 theorem vec_eq_zero_of_lt {j : ℤ} (hj : (m : ℤ) < j) : vec q m ε j = 0 :=
   vec_eq_zero_iff.mpr (.inr hj)
 
-/-- The coordinates of a ladder vector in the ladder basis: `v_j` has coordinate `1` at `j` and
-`0` elsewhere, and all its coordinates vanish when `j` is out of range. -/
+/-- The coordinates of a ladder vector in the ladder basis: $`v_j` has coordinate $`1` at {lean}`j`
+and $`0` elsewhere, and all its coordinates vanish when {lean}`j` is out of range. -/
 @[simp]
 theorem basis_repr_vec (j : ℤ) (i : Fin (m + 1)) :
     (basis q m ε).repr (vec q m ε j) i = if (i : ℤ) = j then 1 else 0 := by
@@ -157,14 +177,14 @@ theorem basis_repr_vec (j : ℤ) (i : Fin (m + 1)) :
   · rw [vec_eq_zero_iff.mpr (by omega), map_zero, FunLike.coe_zero, Pi.zero_apply,
       ite_eq_right (by omega)]
 
-/-- The complex dimension of `L_m^ε` is `m + 1`. -/
+/-- The complex dimension of $`L_m^{\varepsilon}` is $`m + 1`. -/
 @[simp]
 theorem finrank_eq : finrank ℂ (LadderModule q m ε) = m + 1 := by
   simp [finrank_eq_card_basis (basis q m ε)]
 
 /-! ### The generator operators -/
 
-/-- The weighted shift sending `v_j` to `c j • v_(j + s)`. -/
+/-- The weighted shift sending $`v_j` to $`c j \cdot v_{j + s}`. -/
 private def shift (c : ℤ → ℂ) (s : ℤ) : Module.End ℂ (LadderModule q m ε) :=
   (basis q m ε).constr ℂ fun i => c i • vec q m ε (i + s)
 
@@ -176,19 +196,19 @@ private theorem shift_vec {c : ℤ → ℂ} {s j : ℤ}
     rw [vec_coe, shift, Basis.constr_basis]
   · rw [vec_eq_zero_iff.mpr (by omega), map_zero, h (by omega)]
 
-/-- The operator of `K`. -/
+/-- The operator of $`K`. -/
 private def kOp (q : ℂ) (m : ℕ) (ε : ℤˣ) : Module.End ℂ (LadderModule q m ε) :=
   shift (fun j => ε * q ^ ((m : ℤ) - 2 * j)) 0
 
-/-- The operator of `K⁻¹`. -/
+/-- The operator of $`K^{-1}`. -/
 private def kInvOp (q : ℂ) (m : ℕ) (ε : ℤˣ) : Module.End ℂ (LadderModule q m ε) :=
   shift (fun j => ε * q ^ (2 * j - m)) 0
 
-/-- The operator of `E`. -/
+/-- The operator of $`E`. -/
 private def eOp (q : ℂ) (m : ℕ) (ε : ℤˣ) : Module.End ℂ (LadderModule q m ε) :=
   shift (fun j => ε * quantumInteger q (m - j + 1)) (-1)
 
-/-- The operator of `F`. -/
+/-- The operator of $`F`. -/
 private def fOp (q : ℂ) (m : ℕ) (ε : ℤˣ) : Module.End ℂ (LadderModule q m ε) :=
   shift (fun j => quantumInteger q (j + 1)) 1
 
@@ -222,12 +242,12 @@ private theorem fOp_vec (j : ℤ) :
     · rw [vec_eq_zero_of_neg (by omega), smul_zero]
   · rw [vec_eq_zero_of_lt (by omega), smul_zero]
 
-/-- Equality of endomorphisms of `L_m^ε` can be checked on the ladder vectors. -/
+/-- Equality of endomorphisms of $`L_m^{\varepsilon}` can be checked on the ladder vectors. -/
 private theorem end_ext {T U : Module.End ℂ (LadderModule q m ε)}
     (h : ∀ j : ℤ, T (vec q m ε j) = U (vec q m ε j)) : T = U :=
   (basis q m ε).ext fun i => by rw [← vec_coe, h]
 
-/-- The generator operators satisfy the defining relations of `UqSl2 q`. -/
+/-- The generator operators satisfy the defining relations of {lean}`UqSl2 q`. -/
 private def tuple (q : ℂ) [Fact (q ≠ 0)] (m : ℕ) (ε : ℤˣ) :
     GeneratorTuple q (Module.End ℂ (LadderModule q m ε)) where
   e := eOp q m ε
@@ -274,18 +294,20 @@ private def tuple (q : ℂ) [Fact (q ≠ 0)] (m : ℕ) (ε : ℤˣ) :
 variable [Fact (q ≠ 0)]
 
 variable (q m ε) in
-/-- The action of `UqSl2 q` on `L_m^ε`, as an algebra map to complex endomorphisms. -/
+/-- The action of {lean}`UqSl2 q` on $`L_m^{\varepsilon}`, as an algebra map to complex
+endomorphisms. -/
 def rep : UqSl2 q →ₐ[ℂ] Module.End ℂ (LadderModule q m ε) :=
   lift (tuple q m ε)
 
-/-- The `UqSl2 q`-module structure of `L_m^ε`, given by `LadderModule.rep`. -/
+/-- The {lean}`UqSl2 q`-module structure of $`L_m^{\varepsilon}`, given by {name}`LadderModule.rep`.
+-/
 instance instModule : Module (UqSl2 q) (LadderModule q m ε) :=
   Module.compHom _ (rep q m ε).toRingHom
 
-/-- An element of `UqSl2 q` acts on `L_m^ε` through `LadderModule.rep`. -/
+/-- An element of {lean}`UqSl2 q` acts on $`L_m^{\varepsilon}` through {name}`LadderModule.rep`. -/
 theorem smul_def (a : UqSl2 q) (x : LadderModule q m ε) : a • x = rep q m ε a x := (rfl)
 
-/-- The generator tuple of `LadderModule.rep` is the tuple of generator operators. -/
+/-- The generator tuple of {name}`LadderModule.rep` is the tuple of generator operators. -/
 private theorem liftEquiv_rep : liftEquiv (rep q m ε) = tuple q m ε := by
   rw [rep, ← liftEquiv_symm_apply, Equiv.apply_symm_apply]
 
@@ -293,60 +315,60 @@ instance : IsScalarTower ℂ (UqSl2 q) (LadderModule q m ε) where
   smul_assoc c a x := by
     rw [smul_def, smul_def, map_smul, LinearMap.smul_apply]
 
-/-- The action of `E` on the ladder vectors: `E v_j = ε [m - j + 1]_q v_(j - 1)`. -/
+/-- The action of $`E` on the ladder vectors: $`E v_j = \varepsilon [m - j + 1]_q v_{j - 1}`. -/
 @[simp]
 theorem e_smul_vec (j : ℤ) :
     e q • vec q m ε j = (ε * quantumInteger q (m - j + 1)) • vec q m ε (j - 1) := by
   rw [smul_def, ← liftEquiv_apply_e, liftEquiv_rep]
   exact eOp_vec j
 
-/-- The action of `F` on the ladder vectors: `F v_j = [j + 1]_q v_(j + 1)`. -/
+/-- The action of $`F` on the ladder vectors: $`F v_j = [j + 1]_q v_{j + 1}`. -/
 @[simp]
 theorem f_smul_vec (j : ℤ) :
     f q • vec q m ε j = quantumInteger q (j + 1) • vec q m ε (j + 1) := by
   rw [smul_def, ← liftEquiv_apply_f, liftEquiv_rep]
   exact fOp_vec j
 
-/-- The action of `K` on the ladder vectors: `K v_j = ε q^(m - 2j) v_j`. -/
+/-- The action of $`K` on the ladder vectors: $`K v_j = \varepsilon q^{m - 2j} v_j`. -/
 @[simp]
 theorem k_smul_vec (j : ℤ) :
     k q • vec q m ε j = (ε * q ^ ((m : ℤ) - 2 * j)) • vec q m ε j := by
   rw [smul_def, ← liftEquiv_apply_k, liftEquiv_rep]
   exact kOp_vec j
 
-/-- The action of `K⁻¹` on the ladder vectors: `K⁻¹ v_j = ε q^(2j - m) v_j`. -/
+/-- The action of $`K^{-1}` on the ladder vectors: $`K^{-1} v_j = \varepsilon q^{2j - m} v_j`. -/
 @[simp]
 theorem kInv_smul_vec (j : ℤ) :
     kInv q • vec q m ε j = (ε * q ^ (2 * j - m)) • vec q m ε j := by
   rw [smul_def, ← liftEquiv_apply_kInv, liftEquiv_rep]
   exact kInvOp_vec j
 
-/-- The action of `E` on a basis vector, with the boundary encoded by `vec`. -/
+/-- The action of $`E` on a basis vector, with the boundary encoded by {name}`vec`. -/
 @[simp]
 theorem e_smul_basis (i : Fin (m + 1)) :
     e q • basis q m ε i =
       (ε * quantumInteger q (m - (i : ℤ) + 1)) • vec q m ε ((i : ℤ) - 1) := by
   simpa only [vec_coe] using (e_smul_vec (q := q) (m := m) (ε := ε) i)
 
-/-- The action of `F` on a basis vector, with the boundary encoded by `vec`. -/
+/-- The action of $`F` on a basis vector, with the boundary encoded by {name}`vec`. -/
 @[simp]
 theorem f_smul_basis (i : Fin (m + 1)) :
     f q • basis q m ε i = quantumInteger q ((i : ℤ) + 1) • vec q m ε ((i : ℤ) + 1) := by
   simpa only [vec_coe] using (f_smul_vec (q := q) (m := m) (ε := ε) i)
 
-/-- Each basis vector is a `K` eigenvector of weight `ε q^(m - 2i)`. -/
+/-- Each basis vector is a $`K` eigenvector of weight $`\varepsilon q^{m - 2i}`. -/
 @[simp]
 theorem k_smul_basis (i : Fin (m + 1)) :
     k q • basis q m ε i = (ε * q ^ ((m : ℤ) - 2 * (i : ℤ))) • basis q m ε i := by
   simpa only [vec_coe] using (k_smul_vec (q := q) (m := m) (ε := ε) i)
 
-/-- Each basis vector is a `K⁻¹` eigenvector of weight `ε q^(2i - m)`. -/
+/-- Each basis vector is a $`K^{-1}` eigenvector of weight $`\varepsilon q^{2i - m}`. -/
 @[simp]
 theorem kInv_smul_basis (i : Fin (m + 1)) :
     kInv q • basis q m ε i = (ε * q ^ (2 * (i : ℤ) - m)) • basis q m ε i := by
   simpa only [vec_coe] using (kInv_smul_vec (q := q) (m := m) (ε := ε) i)
 
-/-- The action of the powers of `E` on the ladder vectors. -/
+/-- The action of the powers of $`E` on the ladder vectors. -/
 theorem e_pow_smul_vec (n : ℕ) (j : ℤ) :
     e q ^ n • vec q m ε j =
       (∏ i ∈ Finset.range n, (ε * quantumInteger q (m - j + i + 1))) • vec q m ε (j - n) := by
@@ -358,7 +380,7 @@ theorem e_pow_smul_vec (n : ℕ) (j : ℤ) :
     -- The new factor `ε [m - (j - n) + 1]_q` is the factor of index `n` of the product.
     rw [show (m : ℤ) - (j - n) + 1 = m - j + n + 1 by ring]
 
-/-- The action of the powers of `F` on the ladder vectors. -/
+/-- The action of the powers of $`F` on the ladder vectors. -/
 theorem f_pow_smul_vec (n : ℕ) (j : ℤ) :
     f q ^ n • vec q m ε j =
       (∏ i ∈ Finset.range n, quantumInteger q (j + i + 1)) • vec q m ε (j + n) := by
@@ -381,13 +403,14 @@ instance isSimpleModule_zero : IsSimpleModule (UqSl2 q) (LadderModule q 0 ε) :=
     (by simp)
 end DegreeZeroSimplicity
 
-/-- A `UqSl2 q`-submodule of `L_m^ε` containing a nonzero complex multiple of `v_j` contains
-`v_j`. -/
+/-- A {lean}`UqSl2 q`-submodule of $`L_m^{\varepsilon}` containing a nonzero complex multiple of
+$`v_j` contains $`v_j`. -/
 private theorem vec_mem_of_smul_mem {N : Submodule (UqSl2 q) (LadderModule q m ε)} {c : ℂ}
     (hc : c ≠ 0) {j : ℤ} (h : c • vec q m ε j ∈ N) : vec q m ε j ∈ N :=
   (Submodule.smul_mem_iff (N.restrictScalars ℂ) hc).mp h
 
-/-- At a generic parameter, every nonzero vector of `L_m^ε` generates the whole module. -/
+/-- At a generic parameter, every nonzero vector of $`L_m^{\varepsilon}` generates the whole module.
+-/
 private theorem span_singleton_eq_top (hq : IsGenericQuantumParameter q)
     {x : LadderModule q m ε} (hx : x ≠ 0) : Submodule.span (UqSl2 q) {x} = ⊤ := by
   set N := Submodule.span (UqSl2 q) {x}
@@ -425,7 +448,8 @@ private theorem span_singleton_eq_top (hq : IsGenericQuantumParameter q)
   rw [← (basis q m ε).sum_repr z]
   exact N.sum_mem fun i _ => N.smul_of_tower_mem _ (hbasis i)
 
-/-- At a generic parameter, the signed ladder module `L_m^ε` is a simple `UqSl2 q`-module. -/
+/-- At a generic parameter, the signed ladder module $`L_m^{\varepsilon}` is a simple
+{lean}`UqSl2 q`-module. -/
 theorem isSimpleModule (hq : IsGenericQuantumParameter q) :
     IsSimpleModule (UqSl2 q) (LadderModule q m ε) := by
   have : Nontrivial (LadderModule q m ε) := nontrivial_of_ne _ _ ((basis q m ε).ne_zero 0)
@@ -435,8 +459,8 @@ theorem isSimpleModule (hq : IsGenericQuantumParameter q) :
     exact Submodule.mem_top
   exact Submodule.mem_span_singleton.mp hz
 
-/-- At a generic parameter, a `UqSl2 q`-module map out of `L_m^ε` is determined by its value at
-the highest vector `v₀`. -/
+/-- At a generic parameter, a {lean}`UqSl2 q`-module map out of $`L_m^{\varepsilon}` is determined
+by its value at the highest vector $`v_0`. -/
 theorem hom_ext (hq : IsGenericQuantumParameter q) {V : Type*} [AddCommMonoid V]
     [Module (UqSl2 q) V] {φ ψ : LadderModule q m ε →ₗ[UqSl2 q] V}
     (h : φ (vec q m ε 0) = ψ (vec q m ε 0)) : φ = ψ := by
@@ -449,7 +473,7 @@ variable {V : Type*} [AddCommGroup V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V]
 
 variable (q) in
-/-- The normalized lowering string `F^j v / ([1]_q ⋯ [j]_q)` through a vector `v`. -/
+/-- The normalized lowering string $`F^j v / ([1]_q \cdots [j]_q)` through a vector {lean}`v`. -/
 private def string (v : V) (j : ℕ) : V :=
   (quantumFactorial q j)⁻¹ • f q ^ j • v
 
@@ -516,7 +540,7 @@ private theorem e_smul_string (j : ℕ) :
 
 omit [Fact (q ≠ 0)] [IsScalarTower ℂ (UqSl2 q) V] in
 include hf in
-/-- The images of the ladder vectors under the map induced by `v`. -/
+/-- The images of the ladder vectors under the map induced by {lean}`v`. -/
 private theorem constr_vec (j : ℕ) :
     (basis q m ε).constr ℂ (fun i => string q v i) (vec q m ε j) = string q v j := by
   by_cases hj : j ≤ m
@@ -526,8 +550,8 @@ private theorem constr_vec (j : ℕ) :
 
 end String
 
-/-- Commutation of a complex-linear map out of `L_m^ε` with an element of `UqSl2 q` can be
-checked on the ladder vectors. -/
+/-- Commutation of a complex-linear map out of $`L_m^{\varepsilon}` with an element of
+{lean}`UqSl2 q` can be checked on the ladder vectors. -/
 theorem map_smul_of_vec (φ : LadderModule q m ε →ₗ[ℂ] V) (a : UqSl2 q)
     (h : ∀ j : ℕ, j ≤ m → φ (a • vec q m ε j) = a • φ (vec q m ε j))
     (x : LadderModule q m ε) : φ (a • x) = a • φ x := by
@@ -535,8 +559,8 @@ theorem map_smul_of_vec (φ : LadderModule q m ε →ₗ[ℂ] V) (a : UqSl2 q)
     (basis q m ε).ext fun i => by simpa [← vec_coe] using h i (by omega)
   simpa using LinearMap.congr_fun hext x
 
-/-- A complex-linear map out of `L_m^ε` commuting with `E`, `F` and `K` on the ladder vectors
-`v₀, …, v_m` is `UqSl2 q`-linear. -/
+/-- A complex-linear map out of $`L_m^{\varepsilon}` commuting with $`E`, $`F` and $`K` on the
+ladder vectors $`v_0, \ldots, v_m` is {lean}`UqSl2 q`-linear. -/
 def homOfVec (φ : LadderModule q m ε →ₗ[ℂ] V)
     (he : ∀ j : ℕ, j ≤ m → φ (e q • vec q m ε j) = e q • φ (vec q m ε j))
     (hf : ∀ j : ℕ, j ≤ m → φ (f q • vec q m ε j) = f q • φ (vec q m ε j))
@@ -548,7 +572,7 @@ def homOfVec (φ : LadderModule q m ε →ₗ[ℂ] V)
     φ.map_smul_of_commute_uqSl2 (map_smul_of_vec φ _ he) (map_smul_of_vec φ _ hf)
       (map_smul_of_vec φ _ hk)
 
-/-- `homOfVec φ` agrees with `φ`. -/
+/-- {lean}`homOfVec φ` agrees with {lean}`φ`. -/
 @[simp]
 theorem homOfVec_apply (φ : LadderModule q m ε →ₗ[ℂ] V)
     (he : ∀ j : ℕ, j ≤ m → φ (e q • vec q m ε j) = e q • φ (vec q m ε j))
@@ -557,8 +581,9 @@ theorem homOfVec_apply (φ : LadderModule q m ε →ₗ[ℂ] V)
     (x : LadderModule q m ε) : homOfVec φ he hf hk x = φ x :=
   (rfl)
 
-/-- The `UqSl2 q`-module map `L_m^ε → V` determined by a vector `v` of weight `ε q^m` killed by
-`E` and by `F^(m+1)`. It sends `v_j` to `F^j v / ([1]_q ⋯ [j]_q)`. -/
+/-- The {lean}`UqSl2 q`-module map $`L_m^{\varepsilon} \to V` determined by a vector {lean}`v` of
+weight $`\varepsilon q^m` killed by $`E` and by $`F^{m+1}`. It sends $`v_j` to
+$`F^j v / ([1]_q \cdots [j]_q)`. -/
 def lift (hq : IsGenericQuantumParameter q) {v : V} (hv : v ∈ weightSpace q V (ε * q ^ m))
     (he : e q • v = 0) (hf : f q ^ (m + 1) • v = 0) : LadderModule q m ε →ₗ[UqSl2 q] V :=
   let φ := (basis q m ε).constr ℂ fun i => string q v i
@@ -578,13 +603,13 @@ def lift (hq : IsGenericQuantumParameter q) {v : V} (hv : v ∈ weightSpace q V 
 variable (hq : IsGenericQuantumParameter q) {v : V} (hv : v ∈ weightSpace q V (ε * q ^ m))
   (he : e q • v = 0) (hf : f q ^ (m + 1) • v = 0)
 
-/-- The map induced by `v` sends `v_j` to `F^j v / ([1]_q ⋯ [j]_q)`. -/
+/-- The map induced by {lean}`v` sends $`v_j` to $`F^j v / ([1]_q \cdots [j]_q)`. -/
 theorem lift_vec (j : ℕ) :
     lift hq hv he hf (vec q m ε j) =
       (quantumFactorial q j)⁻¹ • f q ^ j • v :=
   constr_vec hf j
 
-/-- The map induced by `v` sends the highest vector `v₀` to `v`. -/
+/-- The map induced by {lean}`v` sends the highest vector $`v_0` to {lean}`v`. -/
 @[simp]
 theorem lift_vec_zero : lift hq hv he hf (vec q m ε 0) = v := by
   simpa using lift_vec hq hv he hf 0
@@ -597,9 +622,9 @@ theorem lift_injective (hv0 : v ≠ 0) : Function.Injective (lift hq hv he hf) :
     rw [← lift_vec_zero hq hv he hf, h0, LinearMap.zero_apply]
 
 include hq in
-/-- An invariant functional on `L_m^ε`, that is a module map to the trivial module, is determined
-by its value on `v₀`: it kills every lower ladder vector, since `F` acts by `0` on the trivial
-module. -/
+/-- An invariant functional on $`L_m^{\varepsilon}`, that is a module map to the trivial module, is
+determined by its value on $`v_0`: it kills every lower ladder vector, since $`F` acts by $`0` on
+the trivial module. -/
 theorem apply_eq_basis_repr_zero_smul
     (g : LadderModule q m ε →ₗ[UqSl2 q] BialgebraModule.Trivial ℂ (UqSl2 q))
     (x : LadderModule q m ε) : g x = (basis q m ε).repr x 0 • g (vec q m ε 0) := by
@@ -617,14 +642,15 @@ theorem apply_eq_basis_repr_zero_smul
 
 /-! ### Schur's lemma and pairwise non-isomorphism -/
 
-/-- Schur's lemma for `L_m^ε`: at a generic parameter, every `UqSl2 q`-endomorphism of `L_m^ε`
-is multiplication by a unique complex scalar. -/
+/-- Schur's lemma for $`L_m^{\varepsilon}`: at a generic parameter, every
+{lean}`UqSl2 q`-endomorphism of $`L_m^{\varepsilon}` is multiplication by a unique complex scalar.
+-/
 theorem algebraMap_end_bijective (hq : IsGenericQuantumParameter q) :
     Function.Bijective (algebraMap ℂ (Module.End (UqSl2 q) (LadderModule q m ε))) :=
   have := isSimpleModule (m := m) (ε := ε) hq
   IsSimpleModule.algebraMap_end_bijective_of_isAlgClosed ℂ
 
-/-- The trace of `K⁻¹` on `L_m^ε` is `ε [m + 1]_q`. -/
+/-- The trace of $`K^{-1}` on $`L_m^{\varepsilon}` is $`\varepsilon [m + 1]_q`. -/
 theorem trace_rep_kInv (hq : q - q⁻¹ ≠ 0) :
     LinearMap.trace ℂ _ (rep q m ε (kInv q)) = ε * quantumInteger q ((m : ℤ) + 1) := by
   have hdiag (i : Fin (m + 1)) :
@@ -642,7 +668,8 @@ theorem trace_rep_kInv (hq : q - q⁻¹ ≠ 0) :
   refine Finset.sum_congr rfl fun j _ => ?_
   ring_nf
 
-/-- The trace of `K` on `L_m^ε` is `ε [m + 1]_q`, the same as the trace of `K⁻¹`. -/
+/-- The trace of $`K` on $`L_m^{\varepsilon}` is $`\varepsilon [m + 1]_q`, the same as the trace of
+$`K^{-1}`. -/
 theorem trace_rep_k (hq : q - q⁻¹ ≠ 0) :
     LinearMap.trace ℂ _ (rep q m ε (k q)) = ε * quantumInteger q ((m : ℤ) + 1) := by
   have hrep (a : UqSl2 q) : Algebra.lsmul ℂ ℂ (LadderModule q m ε) a = rep q m ε a :=
@@ -650,8 +677,8 @@ theorem trace_rep_k (hq : q - q⁻¹ ≠ 0) :
   simpa [hrep, trace_rep_kInv hq] using trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp hq
     (LinearMap.id : LadderModule q m ε →ₗ[UqSl2 q] LadderModule q m ε)
 
-/-- At a generic parameter, `L_m^ε` and `L_n^δ` are isomorphic exactly when `m = n` and
-`ε = δ`. -/
+/-- At a generic parameter, $`L_m^{\varepsilon}` and $`L_n^{\delta}` are isomorphic exactly when
+$`m = n` and $`\varepsilon = \delta`. -/
 theorem nonempty_linearEquiv_iff (hq : IsGenericQuantumParameter q) {n : ℕ} {δ : ℤˣ} :
     Nonempty (LadderModule q m ε ≃ₗ[UqSl2 q] LadderModule q n δ) ↔ m = n ∧ ε = δ := by
   refine ⟨fun ⟨φ⟩ => ?_, fun ⟨hmn, hεδ⟩ => hmn ▸ hεδ ▸ ⟨LinearEquiv.refl _ _⟩⟩
@@ -668,15 +695,15 @@ theorem nonempty_linearEquiv_iff (hq : IsGenericQuantumParameter q) {n : ℕ} {�
   have hδε : ((δ : ℤ) : ℂ) = ε := mul_right_cancel₀ (quantumInteger_ne_zero hq (by omega)) htr
   exact Units.ext (Int.cast_injective hδε).symm
 
-/-- At a generic parameter, signed ladder modules `L_m^ε` with distinct labels `(m, ε)` are not
-isomorphic. -/
+/-- At a generic parameter, signed ladder modules $`L_m^{\varepsilon}` with distinct labels
+$`(m, \varepsilon)` are not isomorphic. -/
 theorem eq_of_nonempty_linearEquiv (hq : IsGenericQuantumParameter q)
     {p p' : ℕ × ℤˣ}
     (h : Nonempty (LadderModule q p.1 p.2 ≃ₗ[UqSl2 q] LadderModule q p'.1 p'.2)) : p = p' :=
   Prod.ext_iff.mpr ((nonempty_linearEquiv_iff hq).mp h)
 
-/-- At a generic parameter, no module isomorphism exists between `L_m^ε` and `L_n^δ` when
-`m ≠ n` or `ε ≠ δ`. -/
+/-- At a generic parameter, no module isomorphism exists between $`L_m^{\varepsilon}` and
+$`L_n^{\delta}` when $`m \ne n` or $`\varepsilon \ne \delta`. -/
 theorem isEmpty_linearEquiv_of_ne (hq : IsGenericQuantumParameter q) {n : ℕ} {δ : ℤˣ}
     (h : m ≠ n ∨ ε ≠ δ) :
     IsEmpty (LadderModule q m ε ≃ₗ[UqSl2 q] LadderModule q n δ) := by

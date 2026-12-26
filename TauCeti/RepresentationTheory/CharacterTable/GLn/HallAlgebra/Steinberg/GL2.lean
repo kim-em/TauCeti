@@ -9,16 +9,18 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Steinb
 public import TauCeti.RepresentationTheory.CharacterTable.GL2.Steinberg
 import TauCeti.Algebra.BigOperators.Finset.Powerset
 
+set_option doc.verso true
+
 /-!
 # The rank-two Steinberg character over a finite field
 
-`TauCeti.HallAlgebra.steinbergClassFunction_def` expresses the Hall-algebra class function
+{name}`TauCeti.HallAlgebra.steinbergClassFunction_def` expresses the Hall-algebra class function
 as an alternating sum over cut sets. In rank two the summands are induction from the Borel
-and from the whole group. By `TauCeti.character_GL2PrincipalSeries_one_one_eq_one_add`, their
+and from the whole group. By {name}`TauCeti.character_GL2PrincipalSeries_one_one_eq_one_add`, their
 difference equals the character of the projective-line augmentation representation on all of
-`GL₂` over a finite field.
+$`\operatorname{GL}_2` over a finite field.
 
-The alternating parabolic induction formula is Carter, *Finite Groups of Lie Type* (1985), §6.4.
+The alternating parabolic induction formula is Carter, _Finite Groups of Lie Type_ (1985), §6.4.
 For the projective-line augmentation construction see Fulton and Harris, *Representation Theory:
 A First Course* (1991), §5.2.
 -/
@@ -32,7 +34,7 @@ open Matrix HallAlgebra
 variable {k : Type*} [Field k] [Fintype k]
 
 /-- Over a finite field the rank-two Hall-algebra Steinberg class function and the projective-line
-augmentation character agree on every element of `GL₂`. -/
+augmentation character agree on every element of $`\operatorname{GL}_2`. -/
 theorem steinbergClassFunction_one_eq_ofFDRep_GL2Steinberg :
     steinbergClassFunction (k := k) 1 = ClassFunction.ofFDRep (GL2Steinberg k) := by
   classical

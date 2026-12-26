@@ -50,7 +50,8 @@ in the algebra attached to a *modified Cartan datum* $`D^*` on modified lattices
   {name}`TauCeti.CartanDatum.toSymmetrizableDatum` $`D` and whose simple reflections agree with the
   restrictions of {name}`TauCeti.CartanDatum.reflection` of $`D` to $`X^*`;
   restriction $`Y \to Y^*` intertwines the simple coreflections
-  ({forward}`TauCeti.CartanDatum.coweightToModified_coreflection`), and $`D^*` has the Cartan products $`a_{ij} a_{ji}`, hence the braid lengths, of $`D`
+  ({forward}`TauCeti.CartanDatum.coweightToModified_coreflection`), and $`D^*` has the Cartan
+  products $`a_{ij} a_{ji}`, hence the braid lengths, of $`D`
   ({name}`TauCeti.SymmetrizableDatum.coxeterMatrixOfGeneralizedCartanMatrix_modifiedDatum_cartan`).
 
 Normalizing the symmetrizer $`d` to $`d_{\mathrm{norm}} = d / \gcd_i d_i` and replacing $`L` by the

@@ -10,34 +10,44 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Virtua
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Frobenius
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Degree.Bounds
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Irreducibility of Green's label characters `Ξ_c`
+# Irreducibility of Green's label characters $`\Xi_c`
 
-For a finite field `k`, an algebraically closed extension `K / k`, and a multiplicative character
-`T : MulChar K ℂ`, combining virtual-character membership
-(`MulChar.labelChar_mem_virtualCharSubring`) with orthonormality
-(`rankInner_labelChar_eq_ite_normalize`) and positivity of `Ξ_c(1)`
-(`toClassFunction_labelChar_one_re_pos`) proves that `Ξ_c|_{GL_n(k)}` is an irreducible character
-of `GL_n(k)` for every squarefree `c` with `c(0) ≠ 0` and `|n| = deg c`, provided `T` is injective
-on `{x | x ^ (|k| ^ deg P - 1) = 1}` for every irreducible factor `P` of `c`.
+For a finite field $`k`, an algebraically closed extension $`K / k`, and a multiplicative character
+$`T`, a {name}`MulChar` from $`K` to $`\mathbb{C}`, combining virtual-character membership
+({name}`MulChar.labelChar_mem_virtualCharSubring`) with orthonormality
+({name (full := TauCeti.HallAlgebra.rankInner_labelChar_eq_ite_normalize)}`rankInner_labelChar_eq_ite_normalize`)
+and positivity of $`\Xi_c(1)`
+({name (full := TauCeti.HallAlgebra.toClassFunction_labelChar_one_re_pos)}`toClassFunction_labelChar_one_re_pos`)
+proves that $`\Xi_c|_{\operatorname{GL}_n(k)}` is an irreducible character of
+$`\operatorname{GL}_n(k)` for every squarefree $`c` with $`c(0) \ne 0` and $`|n| = \deg c`, provided
+$`T` is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}` for every irreducible factor $`P` of
+$`c`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_mem_irreducibleCharacters`: irreducibility of
-  `Ξ_c|_{GL_n(k)}`.
-* `TauCeti.HallAlgebra.eq_of_toClassFunction_labelChar_eq`: if `T` is injective on the
-  `(|k| ^ deg P - 1)`-th roots of unity and every irreducible factor `P ∣ c₁` has a root in `K`,
-  then distinct monic squarefree labels `c₁` of degree `|n|` with `c₁(0) ≠ 0` cannot agree on
-  `GL_n(k)` with another monic `c₂` with `c₂(0) ≠ 0`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_mem_irreducibleCharacters`: irreducibility
+  of $`\Xi_c|_{\operatorname{GL}_n(k)}`.
+* {forward}`TauCeti.HallAlgebra.eq_of_toClassFunction_labelChar_eq`: if $`T` is injective on the
+  $`(|k|^{\deg P} - 1)`-th roots of unity and every irreducible factor $`P \mid c_1` has a root in
+  $`K`, then distinct monic squarefree labels $`c_1` of degree $`|n|` with $`c_1(0) \ne 0` cannot
+  agree on $`\operatorname{GL}_n(k)` with another monic $`c_2` with $`c_2(0) \ne 0`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Adapted from `src/Lib/LocalGL/Green/LabelCharacters.lean`
-  (`New.IsLabel.isIrreducibleChar_labelChar`) in grh-lean (https://github.com/lsernau/grh-lean at
-  commit `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from [src/Lib/LocalGL/Green/LabelCharacters.lean][LabelCharacters] (the source's
+  irreducibility lemma for label characters) in grh-lean (https://github.com/lsernau/grh-lean at
+  commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+  Anthropic PBC).
+
+[LabelCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/LabelCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,10 +58,11 @@ namespace TauCeti.HallAlgebra
 
 variable {k K : Type*} [Field k] [Finite k] [Field K] [Algebra k K] [IsAlgClosed K]
 
-/-- **Irreducibility of Green's label characters `Ξ_c`.** Let `c ∈ k[X]` be squarefree with
-`c(0) ≠ 0`, let `n` be a finite type of cardinality `deg c`, and suppose `T : MulChar K ℂ` is
-injective on `{x | x ^ (|k| ^ deg P - 1) = 1}` for every irreducible factor `P` of `c`. Then the
-restriction of `Ξ_c` to `GL_n(k)` is an irreducible character of `GL_n(k)`. -/
+/-- *Irreducibility of Green's label characters $`\Xi_c`.* Let $`c \in k[X]` be squarefree with
+$`c(0) \ne 0`, let {lean}`n` be a finite type of cardinality $`\deg c`, and suppose
+{lean}`T : MulChar K ℂ` is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}` for every irreducible
+factor $`P` of {lean}`c`. Then the restriction of $`\Xi_c` to $`\operatorname{GL}_n(k)` is an
+irreducible character of $`\operatorname{GL}_n(k)`. -/
 theorem toClassFunction_labelChar_mem_irreducibleCharacters (T : MulChar K ℂ) {c : k[X]}
     (hT : ∀ P : k[X], Irreducible P → P ∣ c →
       Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
@@ -85,10 +96,10 @@ theorem toClassFunction_labelChar_mem_irreducibleCharacters (T : MulChar K ℂ) 
     linarith [Nat.cast_nonneg (α := ℝ) (characterDegree ℂ i)]
 
 omit [IsAlgClosed K] in
-/-- If `c₁ ∈ k[X]` is a monic squarefree polynomial of degree `|n|` with `c₁(0) ≠ 0`, `T` is
-injective on `{x : K | x ^ (|k| ^ deg P - 1) = 1}` and every irreducible factor `P ∣ c₁` has a
-root in `K`, and `c₂ ∈ k[X]` is monic with `c₂(0) ≠ 0` such that `Ξ_{c₁}` and `Ξ_{c₂}` agree on
-`GL_n(k)`, then `c₁ = c₂`. -/
+/-- If $`c_1 \in k[X]` is a monic squarefree polynomial of degree $`|n|` with $`c_1(0) \ne 0`,
+{lean}`T` is injective on $`\{x \in K \mid x^{|k|^{\deg P} - 1} = 1\}` and every irreducible factor
+$`P \mid c_1` has a root in {lean}`K`, and $`c_2 \in k[X]` is monic with $`c_2(0) \ne 0` such that
+$`\Xi_{c_1}` and $`\Xi_{c_2}` agree on $`\operatorname{GL}_n(k)`, then $`c_1 = c_2`. -/
 theorem eq_of_toClassFunction_labelChar_eq (T : MulChar K ℂ) {n : Type*}
     [Fintype n] [DecidableEq n] {c₁ c₂ : k[X]}
     (hT : ∀ P : k[X], Irreducible P → P ∣ c₁ →

@@ -11,21 +11,23 @@ public import Mathlib.Algebra.Order.Floor.Semiring
 
 import Mathlib.Analysis.SpecialFunctions.Trigonometric.Chebyshev.Basic
 
+set_option doc.verso true
+
 /-!
 # Signs of quantum integers at real loop parameters
 
-When `sin θ ≠ 0`, the quantum integer `[n]` at `2 * cos θ` is `sin (n * θ) / sin θ`.
-This determines the positive weights before the first zero at `θ = π / m`, and the first
-negative weight when `π / θ` is not an integer. At parameters at least two every positive-index
-quantum integer is positive. These sign results apply to the trace weights in Temperley–Lieb
-algebras and the Jones–Wenzl recursion.
+When $`\sin \theta \ne 0`, the quantum integer $`[n]` at $`2 \cdot \cos \theta` is
+$`\sin (n \cdot \theta) / \sin \theta`. This determines the positive weights before the first zero
+at $`\theta = \pi / m`, and the first negative weight when $`\pi / \theta` is not an integer. At
+parameters at least two every positive-index quantum integer is positive. These sign results apply
+to the trace weights in Temperley–Lieb algebras and the Jones–Wenzl recursion.
 
 The trigonometric formula uses Mathlib's rescaled Chebyshev evaluation theorem
-`Polynomial.Chebyshev.S_two_mul_real_cos`.
+{name}`Polynomial.Chebyshev.S_two_mul_real_cos`.
 
 ## References
 
-* David Penneys, *Unitary Quantum Symmetries Lite*, Part I, Chapter 4, Exercise 4.3.3 and
+* David Penneys, _Unitary Quantum Symmetries Lite_, Part I, Chapter 4, Exercise 4.3.3 and
   Lemma 4.3.8, for the quantum-integer sign criterion.
 -/
 
@@ -35,7 +37,7 @@ namespace TauCeti
 
 open Real
 
-/-- The sine multiplication formula for quantum integers, valid even when `sin θ = 0`. -/
+/-- The sine multiplication formula for quantum integers, valid even when {lean}`sin θ = 0`. -/
 @[simp]
 theorem qInt_two_mul_cos_mul_sin (θ : ℝ) (n : ℕ) :
     qInt ℝ (2 * cos θ) n * sin θ = sin ((n : ℝ) * θ) := by
@@ -46,7 +48,7 @@ theorem qInt_two_mul_cos {θ : ℝ} (hθ : sin θ ≠ 0) (n : ℕ) :
     qInt ℝ (2 * cos θ) n = sin ((n : ℝ) * θ) / sin θ := by
   exact (eq_div_iff hθ).2 (qInt_two_mul_cos_mul_sin θ n)
 
-/-- Quantum integers are positive before the multiple of the angle reaches `π`. -/
+/-- Quantum integers are positive before the multiple of the angle reaches $`\pi`. -/
 theorem qInt_two_mul_cos_pos {θ : ℝ} (hθ : 0 < θ) {n : ℕ} (hn : 0 < n)
     (hnθ : (n : ℝ) * θ < π) : 0 < qInt ℝ (2 * cos θ) n := by
   have hn' : (1 : ℝ) ≤ n := by exact_mod_cast hn
@@ -55,7 +57,8 @@ theorem qInt_two_mul_cos_pos {θ : ℝ} (hθ : 0 < θ) {n : ℕ} (hn : 0 < n)
   rw [qInt_two_mul_cos hs.ne']
   exact div_pos (sin_pos_of_pos_of_lt_pi (mul_pos (by positivity) hθ) hnθ) hs
 
-/-- At the discrete cosine parameter `2 * cos (π / m)`, the quantum integer `[m]` vanishes. -/
+/-- At the discrete cosine parameter {lean}`2 * cos (π / m)`, the quantum integer $`[m]` vanishes.
+-/
 theorem qInt_two_mul_cos_pi_div_eq_zero {m : ℕ} (hm : 2 ≤ m) :
     qInt ℝ (2 * cos (π / m)) m = 0 := by
   have hm' : (1 : ℝ) < m := by exact_mod_cast hm
@@ -64,7 +67,7 @@ theorem qInt_two_mul_cos_pi_div_eq_zero {m : ℕ} (hm : 2 ≤ m) :
   rw [qInt_two_mul_cos hs.ne']
   simp [mul_div_cancel₀, (by positivity : (m : ℝ) ≠ 0)]
 
-/-- The quantum integers before `[m]` are positive at `2 * cos (π / m)`. -/
+/-- The quantum integers before $`[m]` are positive at {lean}`2 * cos (π / m)`. -/
 theorem qInt_two_mul_cos_pi_div_pos {m n : ℕ} (hn : 0 < n) (hnm : n < m) :
     0 < qInt ℝ (2 * cos (π / m)) n := by
   have hm : (0 : ℝ) < m := by exact_mod_cast (lt_trans hn hnm)
@@ -73,7 +76,8 @@ theorem qInt_two_mul_cos_pi_div_pos {m n : ℕ} (hn : 0 < n) (hnm : n < m) :
   have hnm' : (n : ℝ) < m := by exact_mod_cast hnm
   nlinarith [pi_pos]
 
-/-- For a nonintegral `π / θ`, every positive index at most its floor has positive weight. -/
+/-- For a nonintegral $`\pi / \theta`, every positive index at most its floor has positive weight.
+-/
 theorem qInt_two_mul_cos_pos_of_le_floor {θ : ℝ} (hθ : 0 < θ)
     (hfloor : (⌊π / θ⌋₊ : ℝ) < π / θ) {n : ℕ} (hn : 0 < n)
     (hnfloor : n ≤ ⌊π / θ⌋₊) : 0 < qInt ℝ (2 * cos θ) n := by
@@ -81,9 +85,9 @@ theorem qInt_two_mul_cos_pos_of_le_floor {θ : ℝ} (hθ : 0 < θ)
   apply (lt_div_iff₀ hθ).1
   exact lt_of_le_of_lt (by exact_mod_cast hnfloor) hfloor
 
-/-- The index immediately after `⌊π / θ⌋` has negative weight for `0 < θ < π`.
-Together with `qInt_two_mul_cos_pos_of_le_floor`, this identifies the first negative index
-when `π / θ` is not an integer. -/
+/-- The index immediately after $`\lfloor\pi / \theta\rfloor` has negative weight for
+$`0 < \theta < \pi`. Together with {name}`qInt_two_mul_cos_pos_of_le_floor`, this identifies the
+first negative index when $`\pi / \theta` is not an integer. -/
 theorem qInt_two_mul_cos_floor_add_one_neg {θ : ℝ} (hθ : 0 < θ) (hθπ : θ < π) :
     qInt ℝ (2 * cos θ) (⌊π / θ⌋₊ + 1) < 0 := by
   have hs := sin_pos_of_pos_of_lt_pi hθ hθπ

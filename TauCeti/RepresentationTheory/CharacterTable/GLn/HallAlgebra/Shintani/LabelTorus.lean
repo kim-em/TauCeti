@@ -10,55 +10,68 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelC
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Torus.Product
 import TauCeti.FieldTheory.Finite.TensorProduct
 import TauCeti.RingTheory.TensorProduct.BaseChange.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The torus identity for a base-changed label character
 
-Let `k ⊆ k'` be finite fields, `q = |k|`, `l = [k' : k]`, `K ⊇ k'` a field with a multiplicative
-character `T`, and `P ∈ k[X]` irreducible of degree `m` with `P(0) ≠ 0`. Let `L` be a field of
-degree `m` over `k` with a root `α` of `P`, and `φ : k' ⊗[k] L →ₐ[k'] K`. With `x = φ(1 ⊗ α)` and
-`θ = θ_x` the character `T.thetaChar (q ^ m - 1) x`, this file proves the identity, for every class
-function `Y` on the matrices over `k'`,
+Let $`k \subseteq k'` be finite fields, $`q = |k|`, $`l = [k' : k]`, $`K \supseteq k'` a field with
+a multiplicative character $`T`, and $`P \in k[X]` irreducible of degree $`m` with $`P(0) \ne 0`.
+Let $`L` be a field of degree $`m` over $`k` with a root $`\alpha` of $`P`, and a $`k'`-algebra
+homomorphism $`\varphi` from $`k' \otimes_{k} L` to $`K`. With $`x = \varphi(1 \otimes \alpha)` and
+$`\theta = \theta_x` the character {name}`MulChar.thetaChar` of $`T` at $`q^m - 1` and $`x`, this
+file proves the identity, for every class function $`Y` on the matrices over $`k'`,
 
-```text
+```
 ⟨(-1)^m · Ξ_{P'} · μ, Y⟩_m = 𝔼_{t ∈ (k' ⊗ L)ˣ} conj (θ (φ (∏_{τ ∈ Gal(k'/k)} (τ ⊗ 1) t))) · Y(t·),
 ```
 
-where `P'` is the image of `P` in `k'[X]` and `Ξ_{P'}` its label character over `k'`
-(`TauCeti.HallAlgebra.rankInner_labelChar_map_fun_mul_moebius_eq_expect`). This is the inner
-product formula under which the character of `GL_m(k') ⋊ Gal(k'/k)` induced from the norm
-linear character on `(k' ⊗ L)ˣ ⋊ Gal(k'/k)`
-(`TauCeti.HallAlgebra.exists_torus_induced_descendsTo`) descends over `k'` to
-`(-1)^m · Ξ_{P'} · μ`, for every degree `[k' : k]` and every `m`.
+where $`P'` is the image of $`P` in $`k'[X]` and $`\Xi_{P'}` its label character over $`k'`
+({forward}`TauCeti.HallAlgebra.rankInner_labelChar_map_fun_mul_moebius_eq_expect`). This is the
+inner product formula under which the character of
+$`\operatorname{GL}_m(k') \rtimes \operatorname{Gal}(k'/k)` induced from the norm linear character
+on $`(k' \otimes L)^x \rtimes \operatorname{Gal}(k'/k)`
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Shintani.TorusLift")}`TauCeti.HallAlgebra.exists_torus_induced_descendsTo`)
+descends over $`k'` to $`(-1)^m \cdot \Xi_{P'} \cdot \mu`, for every degree $`[k' : k]` and every
+$`m`.
 
 ## Proof
 
-Put `d = gcd(m, l)`. Over `k'`, `P'` is its leading coefficient times the product of the `d`
-minimal polynomials of the `x ^ q ^ i`, `i < d`. This nonzero scalar does not affect the label
-character, and the Green function of the `i`-th factor is attached to the character
-`z ↦ θ(z ^ S) ^ q ^ i`, `S = ∑_{j < l / d} q ^ (m j)`
-(`TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`,
-`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`). So the product torus identity
-(`TauCeti.HallAlgebra.rankInner_prod_rankPart_greenCuspidal_fun_mul_moebius`) writes the left side
-as a mean over `d` copies of the units of the field `E = k'(x) ⊆ K`, of degree `m / d` over `k'`.
+Put $`d = \gcd(m, l)`. Over $`k'`, $`P'` is its leading coefficient times the product of the $`d`
+minimal polynomials of the $`x^{q^i}`, $`i < d`. This nonzero scalar does not affect the label
+character, and the Green function of the $`i`-th factor is attached to the character
+$`z \mapsto \theta(z^S)^{q^i}`, $`S = \sum_{j < l / d} q^{m j}`
+({name}`TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`,
+{name}`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`). So the product torus identity
+({name}`TauCeti.HallAlgebra.rankInner_prod_rankPart_greenCuspidal_fun_mul_moebius`) writes the left
+side as a mean over $`d` copies of the units of the field $`E = k'(x) \subseteq K`, of degree
+$`m / d` over $`k'`.
 
-The `k'`-algebra isomorphism `e : k' ⊗ L ≃ E ^ d`, `a ⊗ b ↦ (a · φ(1 ⊗ b) ^ q ^ (m - i))_i`
-(`TauCeti.FiniteField.tensorProductAlgEquivPi`) preserves similarity classes, and it matches the
-characters through the norm formula `φ(∏_τ (τ ⊗ 1) t) = ∏_i (e(t)_i ^ S) ^ q ^ i`
-(`TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`).
+The $`k'`-algebra isomorphism $`e : k' \otimes L \simeq E^d`,
+$`a \otimes b \mapsto (a \cdot \varphi(1 \otimes b)^{q^{m - i}})_i`
+({name}`TauCeti.FiniteField.tensorProductAlgEquivPi`) preserves similarity classes, and it matches
+the characters through the norm formula
+$`\varphi(\prod_{\tau} (\tau \otimes 1) t) = \prod_i (e(t)_i^S)^{q^i}`
+({name}`TauCeti.FiniteField.map_prod_map_eq_prod_frobeniusTwist`).
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
-  J. Math. Soc. Japan **28** (1976), 396–414.
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. **80**
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
+  J. Math. Soc. Japan *28* (1976), 396–414.
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. *80*
   (1955), 402–447.
-* The counterpart in grh-lean is `New.exists_rankInner_labelChar_eq_finMean` in
-  `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC), a pairing of a label character with a torus mean.
-  Here the torus is the unit group of `k' ⊗[k] L`, and the identity is reduced to the product
-  torus identity through the decomposition `k' ⊗[k] L ≃ k'(x) ^ gcd(m, l)`.
+* The counterpart in grh-lean is the grh-lean theorem pairing a label character with a finite mean
+  in [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters] of grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC), a pairing of a label character with a torus mean. Here the torus is the unit group of
+  $`k' \otimes_{k} L`, and the identity is reduced to the product torus identity through the
+  decomposition $`k' \otimes_{k} L \simeq k'(x)^{\gcd(m, l)}`.
+
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -68,8 +81,8 @@ open scoped BigOperators ComplexConjugate TensorProduct
 
 namespace TauCeti.HallAlgebra
 
-/-- The pairing of `(-1) ^ m · Ξ_{P'} · μ` with `Y` is that of the product of the Green functions
-of the factors of `P'` over `k'` with `Y · μ`. -/
+/-- The pairing of $`(-1)^m \cdot \Xi_{P'} \cdot \mu` with {lean}`Y` is that of the product of the
+Green functions of the factors of $`P'` over {lean}`k'` with $`Y \cdot \mu`. -/
 private theorem rankInner_labelChar_map_fun_mul_moebius_eq_prod {k k' K : Type*} [Field k]
     [Finite k] [Field k'] [Fintype k'] [DecidableEq k'] [Algebra k k'] [Field K] [Algebra k K]
     [Algebra k' K] [IsScalarTower k k' K] (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
@@ -94,12 +107,14 @@ private theorem rankInner_labelChar_map_fun_mul_moebius_eq_prod {k k' K : Type*}
   ring
 
 open IntermediateField in
-/-- **The torus identity for a base-changed label character.** Let `k ⊆ k'` be finite fields,
-`P ∈ k[X]` irreducible of degree `m` with `P(0) ≠ 0`, `L` a field of degree `m` over `k` with a
-root `α` of `P`, and `φ : k' ⊗[k] L →ₐ[k'] K`. With `x = φ(1 ⊗ α)` and `θ = θ_x`, the pairing in
-rank `m` of `(-1) ^ m · Ξ_{P'} · μ`, `P'` the image of `P` in `k'[X]`, with a class function `Y`
-on the matrices over `k'` is the mean over `t ∈ (k' ⊗[k] L)ˣ` of
-`conj (θ (φ (∏_{τ ∈ Gal(k'/k)} (τ ⊗ 1) t))) · Y(t·)`. -/
+/-- *The torus identity for a base-changed label character.* Let $`k \subseteq k'` be finite fields,
+$`P \in k[X]` irreducible of degree $`m` with $`P(0) \ne 0`, {lean}`L` a field of degree $`m` over
+{lean}`k` with a root {lean}`α` of {lean}`P`, and {lean}`φ : k' ⊗[k] L →ₐ[k'] K`. With
+$`x = \varphi(1 \otimes \alpha)` and $`\theta = \theta_x`, the pairing in rank $`m` of
+$`(-1)^m \cdot \Xi_{P'} \cdot \mu`, $`P'` the image of {lean}`P` in $`k'[X]`, with a class function
+{lean}`Y` on the matrices over {lean}`k'` is the mean over $`t \in (k' \otimes_{k} L)^x` of
+$`\operatorname{conj}\left(\theta\left(\varphi\left(\prod_{\tau \in \operatorname{Gal}(k'/k)} (\tau \otimes 1)(t)\right)\right)\right) \cdot Y(t\cdot)`.
+-/
 theorem rankInner_labelChar_map_fun_mul_moebius_eq_expect {k k' K L : Type*} [Field k]
     [Finite k] [Field k'] [Fintype k'] [DecidableEq k'] [Algebra k k'] [Field K] [Algebra k K]
     [Algebra k' K] [IsScalarTower k k' K] [Field L] [Finite L] [Algebra k L]

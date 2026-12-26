@@ -8,39 +8,44 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dade.Isometry
 public import TauCeti.RepresentationTheory.Induction.TrivialIntersection
 import TauCeti.RepresentationTheory.CharacterTable.Dade.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dade isometry with trivial complements is induction
 
-Let `(L, A, H)` be Dade data in a group `G` (`TauCeti.DadeDatum`) whose complements are all
-trivial, `H a = ⊥` for every `a ∈ A`. Such data are the same as a trivial-intersection set `A` for
-`L` avoiding `1` (Peterfalvi (2.3), `TauCeti.DadeDatum.isTISet` and `TauCeti.IsTISet.dadeDatum`).
-This file proves that the Dade map is then ordinary induction `Ind_L^G` on `CF(L, A)`. The Dade
-map is the Dade isometry (`TauCeti.DadeDatum.isDadeExtension_dadeMap`), so in this case induction is
-the Dade isometry, and every Dade isometry is induction. In particular
-induction is an isometry on `CF(L, A)` and `(Ind_L^G f) a = f a` for `a ∈ A`. Nothing is assumed of
-`L` beyond the data: `L` need not be a trivial-intersection subgroup, which is the setting of
-`TauCeti.characterPairing_ind_ind_of_isTISet`.
+Let $`(L, A, H)` be Dade data in a group $`G` ({name}`TauCeti.DadeDatum`) whose complements are all
+trivial, $`H a = \bot` for every $`a \in A`. Such data are the same as a trivial-intersection set
+$`A` for $`L` avoiding $`1` (Peterfalvi (2.3), {name}`TauCeti.DadeDatum.isTISet` and
+{name}`TauCeti.IsTISet.dadeDatum`). This file proves that the Dade map is then ordinary induction
+$`\operatorname{Ind}_L^G` on $`\operatorname{CF}(L, A)`. The Dade map is the Dade isometry
+({name}`TauCeti.DadeDatum.isDadeExtension_dadeMap`), so in this case induction is the Dade isometry,
+and every Dade isometry is induction. In particular induction is an isometry on
+$`\operatorname{CF}(L, A)` and $`(\operatorname{Ind}_L^G f) a = f a` for $`a \in A`. Nothing is
+assumed of $`L` beyond the data: $`L` need not be a trivial-intersection subgroup, which is the
+setting of {name}`TauCeti.characterPairing_ind_ind_of_isTISet`.
 
-The comparison is pointwise. A point of the Dade support is conjugate to some `a ∈ A`, where both
-maps take the value `f a` (`Subgroup.indClassFun_apply_coe_of_isTISet`). Off the Dade support no
-conjugate of the point lies in `A`, so both maps vanish
-(`Subgroup.indClassFun_apply_eq_zero_of_forall_conj_notMem`).
+The comparison is pointwise. A point of the Dade support is conjugate to some $`a \in A`, where both
+maps take the value $`f(a)` ({name}`Subgroup.indClassFun_apply_coe_of_isTISet`). Off the Dade
+support no conjugate of the point lies in $`A`, so both maps vanish
+({name}`Subgroup.indClassFun_apply_eq_zero_of_forall_conj_notMem`).
 
 ## Main results
 
-* `TauCeti.DadeDatum.dadeMap_eq_indClassFunction`: with trivial complements, the Dade map is
-  induction from `L`, over any semiring of coefficients.
-* `TauCeti.DadeDatum.isDadeExtension_indClassFunction`: with trivial complements, induction from
-  `L` is the Dade isometry; in particular it preserves the Hermitian pairing on `CF(L, A)`.
-* `TauCeti.IsDadeExtension.eq_indClassFunction`: with trivial complements, a Dade isometry is
-  induction from `L`.
+* {forward}`TauCeti.DadeDatum.dadeMap_eq_indClassFunction`: with trivial complements, the Dade map
+  is induction from $`L`, over any semiring of coefficients.
+* {forward}`TauCeti.DadeDatum.isDadeExtension_indClassFunction`: with trivial complements, induction
+  from $`L` is the Dade isometry; in particular it preserves the Hermitian pairing on
+  $`\operatorname{CF}(L, A)`.
+* {forward}`TauCeti.IsDadeExtension.eq_indClassFunction`: with trivial complements, a Dade isometry
+  is induction from $`L`.
 
 ## References
 
-* T. Peterfalvi, *Character Theory for the Odd Order Theorem*, LMS Lecture Note Series 272,
+* T. Peterfalvi, _Character Theory for the Odd Order Theorem_, LMS Lecture Note Series 272,
   Cambridge University Press (2000), Part I, (2.3) and §2.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Lemma 7.7.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Lemma 7.7.
 -/
 
 public section
@@ -51,8 +56,9 @@ open _root_.Subgroup
 
 variable {G : Type*} [Group G] {L : Subgroup G} {A : Set G} {H : G → Subgroup G}
 
-/-- **The Dade map with trivial complements is induction** (Peterfalvi (2.3); Isaacs, Lemma 7.7):
-under Dade data with `H a = ⊥` for every `a ∈ A`, the Dade map of `f ∈ CF(L, A)` is `Ind_L^G f`. -/
+/-- *The Dade map with trivial complements is induction* (Peterfalvi (2.3); Isaacs, Lemma 7.7):
+under Dade data with $`H a = \bot` for every $`a \in A`, the Dade map of
+$`f \in \operatorname{CF}(L, A)` is $`\operatorname{Ind}_L^G f`. -/
 theorem DadeDatum.dadeMap_eq_indClassFunction {k : Type*} [Semiring k] [L.FiniteIndex]
     (hD : DadeDatum L A H) (hH : ∀ a ∈ A, H a = ⊥) (f : supportedClassFunctions k L A) :
     dadeMap k L A H f = L.indClassFunction f.val := by
@@ -74,10 +80,11 @@ theorem DadeDatum.dadeMap_eq_indClassFunction {k : Type*} [Semiring k] [L.Finite
 
 variable {K : Type*} [RCLike K] [Fintype G] [Fintype L]
 
-/-- **Induction is the Dade isometry for trivial complements** (Peterfalvi (2.3) and (2.6); Isaacs,
-Lemma 7.7): under Dade data with `H a = ⊥` for every `a ∈ A`, induction from `L`, restricted to
-`CF(L, A)`, preserves the normalized Hermitian pairing, extends each `f ∈ CF(L, A)` on `A`, and
-carries virtual characters to virtual characters. -/
+/-- *Induction is the Dade isometry for trivial complements* (Peterfalvi (2.3) and (2.6); Isaacs,
+Lemma 7.7): under Dade data with $`H a = \bot` for every $`a \in A`, induction from {lean}`L`,
+restricted to $`\operatorname{CF}(L, A)`, preserves the normalized Hermitian pairing, extends each
+$`f \in \operatorname{CF}(L, A)` on {lean}`A`, and carries virtual characters to virtual characters.
+-/
 theorem DadeDatum.isDadeExtension_indClassFunction (hD : DadeDatum L A H)
     (hH : ∀ a ∈ A, H a = ⊥) :
     IsDadeExtension L A H (L.indClassFunction ∘ₗ (supportedClassFunctions K L A).subtype) := by
@@ -85,9 +92,9 @@ theorem DadeDatum.isDadeExtension_indClassFunction (hD : DadeDatum L A H)
     LinearMap.ext fun f => (hD.dadeMap_eq_indClassFunction hH f).symm
   exact hT ▸ hD.isDadeExtension_dadeMap
 
-/-- **A Dade isometry with trivial complements is induction** (Peterfalvi (2.3) and (2.6); Isaacs,
-Lemma 7.7): under Dade data with `H a = ⊥` for every `a ∈ A`, a Dade isometry `T` agrees on
-`CF(L, A)` with induction from `L`. -/
+/-- *A Dade isometry with trivial complements is induction* (Peterfalvi (2.3) and (2.6); Isaacs,
+Lemma 7.7): under Dade data with $`H a = \bot` for every $`a \in A`, a Dade isometry {lean}`T`
+agrees on $`\operatorname{CF}(L, A)` with induction from {lean}`L`. -/
 theorem IsDadeExtension.eq_indClassFunction
     {T : supportedClassFunctions K L A →ₗ[K] ClassFunction K G} (hT : IsDadeExtension L A H T)
     (hD : DadeDatum L A H) (hH : ∀ a ∈ A, H a = ⊥) (f : supportedClassFunctions K L A) :

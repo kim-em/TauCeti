@@ -9,6 +9,9 @@ public import TauCeti.RepresentationTheory.Augmentation.Projection
 public import TauCeti.Algebra.MonoidAlgebra.ScalarExtension
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
 import Mathlib.RingTheory.TensorProduct.IsBaseChangeRightExact
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of the augmentation representation
@@ -17,14 +20,14 @@ Extending the coefficients of a sum-zero vector gives another sum-zero vector. T
 is equivariant for the permutation action and exhibits the
 augmentation representation over the new ring as the base change of the old one.
 For a finite set, the characteristic polynomial of each action therefore commutes with
-every change of coefficient ring (`TauCeti.charpoly_augmentationSubrepresentation_map`).
+every change of coefficient ring ({forward}`TauCeti.charpoly_augmentationSubrepresentation_map`).
 
 In particular, the integral sum-zero permutation lattice spans its real counterpart.
 This supplies the standard lattice for comparing logarithmic unit representations by
 Tate's lattice lemma.
 
 Augmentation splits as a map of modules after choosing an index, even when it does not
-split equivariantly. Mathlib's `IsBaseChange.of_right_exact` then applies without a flatness
+split equivariantly. Mathlib's {name}`IsBaseChange.of_right_exact` then applies without a flatness
 hypothesis.
 -/
 
@@ -37,7 +40,7 @@ section ScalarMap
 variable (R S : Type*) [CommSemiring R] [Semiring S] [Algebra R S]
   (G X : Type*) [Monoid G] [MulAction G X]
 
-/-- Extend the coefficients of a sum-zero permutation vector along `R → S`. -/
+/-- Extend the coefficients of a sum-zero permutation vector along $`R \to S`. -/
 def augmentationScalarMap :
     (augmentationSubrepresentation R G X).toSubmodule →ₗ[R]
       (augmentationSubrepresentation S G X).toSubmodule :=
@@ -119,9 +122,9 @@ theorem isBaseChange_augmentationScalarMap :
 
 omit [Algebra R S] in
 variable {R S G X} in
-/-- The characteristic polynomial of `g` on the augmentation subrepresentation of `R[X]`,
-mapped along `f : R →+* S`, is that on the augmentation subrepresentation of `S[X]`.
-The finite set `X` may be empty. -/
+/-- The characteristic polynomial of {lean}`g` on the augmentation subrepresentation of $`R[X]`,
+mapped along {lean}`f : R →+* S`, is that on the augmentation subrepresentation of $`S[X]`.
+The finite set {lean}`X` may be empty. -/
 theorem charpoly_augmentationSubrepresentation_map [Finite X] (f : R →+* S) (g : G) :
     ((augmentationSubrepresentation R G X).toRepresentation g).charpoly.map f =
       ((augmentationSubrepresentation S G X).toRepresentation g).charpoly := by

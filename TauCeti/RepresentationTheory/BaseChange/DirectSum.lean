@@ -7,24 +7,31 @@ module
 
 public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.Intertwining.DirectSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Scalar extension of a map out of a direct sum
 
-Let `K → L` be an algebra over a commutative semiring and `G i : V i → W` a family of `K`-linear
-maps into an `L`-module `W` whose `K`- and `L`-actions form a scalar tower. The `L`-linear map
-`(DirectSum.toModule K ι W G).liftBaseChange L : L ⊗[K] ⨁ i, V i → W` is surjective exactly when
-the images of the `G i` span `W` over `L` (`TauCeti.liftBaseChange_toModule_surjective_iff`, from
-`LinearMap.range_liftBaseChange`). If the `G i` are `Γ`-equivariant for representations `ρ i` and
-an `L`-linear representation `σ`, it intertwines the scalar extension of the direct sum of the
-`ρ i` with `σ` (`TauCeti.isIntertwiningMap_liftBaseChange_toModule`, from
-`LinearMap.isIntertwiningMap_liftBaseChange_iff` and
-`Representation.IntertwiningMap.directSumToModule`).
+Let $`K \to L` be an algebra over a commutative semiring and $`G i : V i \to W` a family of
+$`K`-linear maps into an $`L`-module $`W` whose $`K`- and $`L`-actions form a scalar tower. The
+$`L`-linear map
+$`\operatorname{liftBaseChange}_L(\operatorname{toModule}(K, \iota, W, G)) : L \otimes_K \bigoplus_i V i \to W`
+is surjective exactly when the images of the $`G i` span $`W` over $`L`
+({forward}`TauCeti.liftBaseChange_toModule_surjective_iff`, from
+{name}`LinearMap.range_liftBaseChange`). If the $`G i` are $`\Gamma`-equivariant for representations
+$`\rho i` and an $`L`-linear representation $`\sigma`, it intertwines the scalar extension of the
+direct sum of the $`\rho i` with $`\sigma`
+({forward}`TauCeti.isIntertwiningMap_liftBaseChange_toModule`, from
+{name}`LinearMap.isIntertwiningMap_liftBaseChange_iff` and
+{name}`Representation.IntertwiningMap.directSumToModule`).
 
 ## Main results
 
-* `TauCeti.liftBaseChange_toModule_surjective_iff`: surjectivity of the induced map is spanning.
-* `TauCeti.isIntertwiningMap_liftBaseChange_toModule`: an equivariant family induces an
+* {forward}`TauCeti.liftBaseChange_toModule_surjective_iff`: surjectivity of the induced map is
+  spanning.
+* {forward}`TauCeti.isIntertwiningMap_liftBaseChange_toModule`: an equivariant family induces an
   equivariant map out of the scalar extension of the direct sum.
 -/
 
@@ -38,8 +45,9 @@ variable {K L Γ ι : Type*} {V : ι → Type*} [CommSemiring K] [CommSemiring L
   [∀ i, AddCommMonoid (V i)] [∀ i, Module K (V i)] [DecidableEq ι]
   {W : Type*} [AddCommMonoid W] [Module L W] [Module K W] [IsScalarTower K L W]
 
-/-- The `L`-linear map `L ⊗[K] ⨁ i, V i → W` induced by a family of `K`-linear maps
-`G i : V i → W` is surjective exactly when the images of the `G i` span `W` over `L`. -/
+/-- The {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → W` induced by a family of {lean}`K`-linear
+maps $`G i : V i \to W` is surjective exactly when the images of the $`G i` span {lean}`W` over
+{lean}`L`. -/
 theorem liftBaseChange_toModule_surjective_iff (G : ∀ i, V i →ₗ[K] W) :
     Function.Surjective ((toModule K ι W G).liftBaseChange L) ↔
       Submodule.span L (⋃ i, Set.range (G i)) = ⊤ := by
@@ -56,10 +64,10 @@ theorem liftBaseChange_toModule_surjective_iff (G : ∀ i, V i →ₗ[K] W) :
       exact ⟨lof K ι V i x, toModule_lof K i x⟩
   rw [← LinearMap.range_eq_top, LinearMap.range_liftBaseChange, hrange]
 
-/-- A family of `Γ`-equivariant `K`-linear maps `G i : V i → W` into an `L`-linear representation
-`σ`, on a module `W` whose `K`- and `L`-actions form a scalar tower, induces an `L`-linear map
-`L ⊗[K] ⨁ i, V i → W` that intertwines the scalar extension of the direct sum of the `ρ i` with
-`σ`. -/
+/-- A family of {lean}`Γ`-equivariant {lean}`K`-linear maps $`G i : V i \to W` into an
+{lean}`L`-linear representation {lean}`σ`, on a module {lean}`W` whose {lean}`K`- and
+{lean}`L`-actions form a scalar tower, induces an {lean}`L`-linear map {lean}`L ⊗[K] ⨁ i, V i → W`
+that intertwines the scalar extension of the direct sum of the $`\rho i` with {lean}`σ`. -/
 theorem isIntertwiningMap_liftBaseChange_toModule [Monoid Γ] {ρ : ∀ i, Representation K Γ (V i)}
     {σ : Representation L Γ W} {G : ∀ i, V i →ₗ[K] W}
     (hG : ∀ i g x, G i (ρ i g x) = σ g (G i x)) :

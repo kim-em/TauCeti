@@ -17,6 +17,8 @@ import TauCeti.Algebra.Module.LocalizedModule.Submodule
 import TauCeti.LinearAlgebra.Dimension.BaseChange
 import TauCeti.QuantumGroups.HalfAlgebra.WordPairing
 
+set_option doc.verso true
+
 /-!
 # The localized integral form of Lusztig's half algebra
 
@@ -26,7 +28,7 @@ Its image is the subalgebra generated over the coefficient ring by the simple ge
 This identifies the pairing with simple generator norms one on the integral form, and each
 multidegree word span is a finite free module whose rank is the dimension of the generic span.
 
-The radical quotient uses the form of Lusztig, *Introduction to Quantum Groups*, §1.2.
+The radical quotient uses the form of Lusztig, _Introduction to Quantum Groups_, §1.2.
 -/
 
 public section

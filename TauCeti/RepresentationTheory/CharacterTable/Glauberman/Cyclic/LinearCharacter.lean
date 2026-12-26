@@ -10,46 +10,53 @@ import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Dual
 import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Element
 import TauCeti.RepresentationTheory.Cyclic.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glauberman's restriction formula off a subgroup
 
-Let a finite cyclic group `S` act on a finite group `Γ` with coprime orders, let
-`C = FixedPoints.subgroup S Γ`, and let `B` be a subgroup of `S` such that every `a ∉ B` has the
-same fixed points as `S`: `C_Γ(a) = C`. For an `S`-invariant irreducible character `χ` of `Γ`, with
-canonical extension `ψ` to `Γ ⋊ S` and cyclic correspondent `χ*`
-(`TauCeti.cyclicCorrespondent`), Glauberman's Corollary 5 (a) gives a sign `ε'` and a linear
-character `θ₀` of `S` with `θ₀² = 1` such that `ψ (a t) = ε' θ₀(a) χ*(t)` for every `a ∉ B` and
-every `t ∈ C`. For a generator `a` this is the defining relation of `χ*`, with `ε' θ₀(a)` the
-sign of `χ*`. For `B = 1` the hypothesis says that every nontrivial element of `S` has fixed points
-`C`, as for an action of prime order.
+Let a finite cyclic group $`S` act on a finite group $`\Gamma` with coprime orders, let $`C` =
+{name}`FixedPoints.subgroup` of $`S` acting on $`\Gamma`, and let $`B` be a subgroup of $`S` such
+that every $`a \notin B` has the same fixed points as $`S`: $`C_{\Gamma}(a) = C`. For an
+$`S`-invariant irreducible character $`\chi` of $`\Gamma`, with canonical extension $`\psi` to
+$`\Gamma \rtimes S` and cyclic correspondent $`\chi^*` ({name}`TauCeti.cyclicCorrespondent`),
+Glauberman's Corollary 5 (a) gives a sign $`\varepsilon'` and a linear character $`\theta_0` of $`S`
+with $`\theta_0^2 = 1` such that $`\psi(a t) = \varepsilon' \theta_0(a) \chi^*(t)` for every
+$`a \notin B` and every $`t \in C`. For a generator $`a` this is the defining relation of $`\chi^*`,
+with $`\varepsilon' \theta_0(a)` the sign of $`\chi^*`. For $`B = 1` the hypothesis says that every
+nontrivial element of $`S` has fixed points $`C`, as for an action of prime order.
 
 The proof follows Glauberman, in two steps.
 
-* **The correspondent is the same off `B`.** By Glauberman's sign at one element
-  (`TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers`), for each `a ∉ B`
-  the function `t ↦ ψ (a t)` on `C_Γ(a) = C` is `ε_a μ_a` for a sign `ε_a` and an irreducible
-  character `μ_a` of `C`. Pairing `(t, s) ↦ ψ (s t)` on `C × S` with an irreducible character `β`
-  of `C` gives a virtual character `φ_β` of `S` with `φ_β(a) = ε_a [β = μ_a]` off `B`. For a
-  character `ξ` of `S` with kernel `B`, the virtual characters `φ_β (1 - ξ)` vanish on `B`, and
-  their norms add up to the norm `2` of `1 - ξ`. Each one with `β = μ_a` for some `a ∉ B` is
-  nonzero of degree `0`, so has norm at least `2`; hence all the `μ_a` coincide, and at a
-  generator `μ_a = χ*`.
-* **The signs come from a linear character.** Then `φ = φ_{χ*}` is a virtual character of `S`
-  with `φ(a) = ε_a = ±1` off `B` and `φ(a⁻¹) = φ(a)`, so
-  `TauCeti.exists_sign_mul_monoidHom_of_forall_notMem` writes `ε_a = ε' θ₀(a)`.
+* *The correspondent is the same off $`B`.* By Glauberman's sign at one element
+  ({name}`TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_zpowers`), for each
+  $`a \notin B` the function $`t \mapsto \psi(a t)` on $`C_{\Gamma}(a) = C` is
+  $`\varepsilon_a \mu_a` for a sign $`\varepsilon_a` and an irreducible character $`\mu_a` of $`C`.
+  Pairing $`(t, s) \mapsto \psi(s t)` on $`C \times S` with an irreducible character $`\beta` of
+  $`C` gives a virtual character $`\varphi_{\beta}` of $`S` with
+  $`\varphi_{\beta}(a) = \varepsilon_a [\beta = \mu_a]` off $`B`. For a character $`\xi` of $`S`
+  with kernel $`B`, the virtual characters $`\varphi_{\beta} (1 - \xi)` vanish on $`B`, and their
+  norms add up to the norm $`2` of $`1 - \xi`. Each one with $`\beta = \mu_a` for some $`a \notin B`
+  is nonzero of degree $`0`, so has norm at least $`2`; hence all the $`\mu_a` coincide, and at a
+  generator $`\mu_a = \chi^*`.
+* *The signs come from a linear character.* Then $`\varphi = \varphi_{\chi^*}` is a virtual
+  character of $`S` with $`\varphi(a) = \varepsilon_a = \pm1` off $`B` and
+  $`\varphi(a^{-1}) = \varphi(a)`, so {name}`TauCeti.exists_sign_mul_monoidHom_of_forall_notMem`
+  writes $`\varepsilon_a = \varepsilon' \theta_0(a)`.
 
 ## Main results
 
-* `TauCeti.IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent_of_notMem`: for `a ∉ B`,
-  `ψ (a t) = ± χ*(t)` on `C`.
-* `TauCeti.IsCanonicalExtension.exists_sign_mul_monoidHom_mul_cyclicCorrespondent`:
-  **Glauberman's restriction formula (a)**, `ψ (a t) = ε' θ₀(a) χ*(t)` for `a ∉ B`, with
-  `θ₀² = 1`.
+* {forward}`TauCeti.IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent_of_notMem`: for
+  $`a \notin B`, $`\psi(a(t)) = \pm \chi\cdot(t)` on $`C`.
+* {forward}`TauCeti.IsCanonicalExtension.exists_sign_mul_monoidHom_mul_cyclicCorrespondent`:
+  *Glauberman's restriction formula (a)*, $`\psi(a t) = \varepsilon' \theta_0(a) \chi^*(t)` for
+  $`a \notin B`, with $`\theta_0^2 = 1`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Corollary 5 (a), p. 1474.
 -/
 
@@ -63,8 +70,8 @@ variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Gro
   [MulDistribMulAction S Γ] [Finite Γ] [Finite S] {χ : Γ → k}
   {ψ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
 
-/-- At an element `a` with `C_Γ(a) = C`, the canonical extension on the coset `a C` is a signed
-irreducible character of `C`. -/
+/-- At an element {lean}`a` with $`C_{\Gamma}(a) = C`, the canonical extension on the coset $`a C`
+is a signed irreducible character of $`C`. -/
 private theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_of_fixedPoints_eq
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) {a : S}
@@ -77,8 +84,10 @@ private theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter_of_fix
   exact ⟨ε, β ∘ e, e.comp_mem_irreducibleCharacters_iff.2 hβ, fun t => h (e t)⟩
 
 omit [IsAlgClosed k] [CharZero k] [Finite Γ] [Finite S] in
-/-- On a coset where `ψ (s t) = ε μ(t)` for an irreducible character `μ` of `C`, the pairing with
-an irreducible character `β` of `C` is `ε` when `β = μ` and `0` otherwise. -/
+/-- On a coset where $`\psi(s t) = \varepsilon \mu(t)` for an irreducible character {lean}`μ` of
+$`C`, the pairing with an irreducible character {lean}`β` of $`C` is {lean}`ε` when $`\beta = \mu`
+and $`0` otherwise.
+-/
 private theorem inv_natCard_mul_sum_eq_ite [Fintype (FixedPoints.subgroup S Γ)] [IsAlgClosed k]
     [CharZero k] [DecidableEq (FixedPoints.subgroup S Γ → k)]
     {β μ : FixedPoints.subgroup S Γ → k} (hβ : β ∈ irreducibleCharacters k _)
@@ -93,9 +102,9 @@ private theorem inv_natCard_mul_sum_eq_ite [Fintype (FixedPoints.subgroup S Γ)]
   · rw [mul_one, mul_left_comm, inv_mul_cancel₀ hC, mul_one]
   · simp
 
-/-- **The sum of the norms.** For a character `ξ` of `S` with kernel `B`, the virtual characters
-`φ_β (1 - ξ)` of `S`, for `β` running over the irreducible characters of `C`, have norms adding up
-to `2`. -/
+/-- *The sum of the norms.* For a character {lean}`ξ` of {lean}`S` with kernel {lean}`B`, the
+virtual characters $`\varphi_{\beta} (1 - \xi)` of {lean}`S`, for $`\beta` running over the
+irreducible characters of $`C`, have norms adding up to $`2`. -/
 private theorem IsCanonicalExtension.sum_characterPairing_eq_two [Fintype S]
     [Fintype (FixedPoints.subgroup S Γ)] [Invertible (Nat.card (FixedPoints.subgroup S Γ) : k)]
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
@@ -135,9 +144,10 @@ private theorem IsCanonicalExtension.sum_characterPairing_eq_two [Fintype S]
   simp_rw [hterm]
   exact inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two hξne
 
-/-- **The norm at least `2`.** For a character `ξ` of `S` with kernel `B` and `s ∉ B`, write
-`ψ (s t) = ε μ(t)` on `C`. Then the virtual character `φ_μ (1 - ξ)` is nonzero at `s` and of
-degree `0`, so its norm is a natural number at least `2`. -/
+/-- *The norm at least $`2`.* For a character {lean}`ξ` of {lean}`S` with kernel {lean}`B` and
+$`s \notin B`, write $`\psi(s t) = \varepsilon \mu(t)` on $`C`. Then the virtual character
+$`\varphi_{\mu} (1 - \xi)` is nonzero at {lean}`s` and of degree $`0`, so its norm is a natural
+number at least $`2`. -/
 private theorem IsCanonicalExtension.exists_two_le_characterPairing_self
     [Fintype (FixedPoints.subgroup S Γ)] [Invertible (Nat.card S : k)]
     [Invertible (Nat.card (FixedPoints.subgroup S Γ) : k)] [Fintype S]
@@ -170,11 +180,12 @@ private theorem IsCanonicalExtension.exists_two_le_characterPairing_self
     exists_two_le_and_characterPairing_self_eq_natCast (hvirt i) hD0 (by simp [hD])
   exact ⟨ε, i, n, hn, hn', h⟩
 
-/-- **Glauberman's correspondent off `B`** (Glauberman 1968, proof of Corollary 5, p. 1474). Let `S`
-be finite cyclic, acting on `Γ` with coprime orders, and `B` a subgroup of `S` such that every
-`a ∉ B` has fixed points `C_Γ(a) = C`. For the canonical extension `ψ` of an `S`-invariant
-irreducible character `χ` and every `a ∉ B`, there is a sign `ε` with `ψ (a t) = ε χ*(t)` for all
-`t ∈ C`. -/
+/-- *Glauberman's correspondent off {lean}`B`* (Glauberman 1968, proof of Corollary 5, p. 1474). Let
+{lean}`S` be finite cyclic, acting on {lean}`Γ` with coprime orders, and {lean}`B` a subgroup of
+{lean}`S` such that every $`a \notin B` has fixed points $`C_{\Gamma}(a) = C`. For the canonical
+extension {lean}`ψ` of an {lean}`S`-invariant irreducible character {lean}`χ` and every
+$`a \notin B`, there is a sign $`\varepsilon` with $`\psi(a(t)) = \varepsilon(\chi)\cdot(t)` for all
+$`t \in C`. -/
 theorem IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent_of_notMem [IsCyclic S]
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) {B : Subgroup S}
@@ -222,11 +233,12 @@ theorem IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent_of_notMem [IsCy
       ⟨irreducibleCharacter_mem k ig, εg, hg'⟩
   exact ⟨εa, fun t => by rw [ha' t, hcorr, hi]⟩
 
-/-- **Glauberman's restriction formula (a)** (Glauberman 1968, Corollary 5 (a), p. 1474). Let `S`
-be finite cyclic, acting on `Γ` with coprime orders, and `B` a subgroup of `S` such that every
-`a ∉ B` has fixed points `C_Γ(a) = C`. For the canonical extension `ψ` of an `S`-invariant
-irreducible character `χ` there are a sign `ε'` and a linear character `θ₀` of `S` with `θ₀² = 1`
-such that `ψ (a t) = ε' θ₀(a) χ*(t)` for every `a ∉ B` and every `t ∈ C`. -/
+/-- *Glauberman's restriction formula (a)* (Glauberman 1968, Corollary 5 (a), p. 1474). Let
+{lean}`S` be finite cyclic, acting on {lean}`Γ` with coprime orders, and {lean}`B` a subgroup of
+{lean}`S` such that every $`a \notin B` has fixed points $`C_{\Gamma}(a) = C`. For the canonical
+extension {lean}`ψ` of an {lean}`S`-invariant irreducible character {lean}`χ` there are a sign
+$`\varepsilon'` and a linear character $`\theta_0` of {lean}`S` with $`\theta_0^2 = 1` such that
+$`\psi(a t) = \varepsilon' \theta_0(a) \chi^*(t)` for every $`a \notin B` and every $`t \in C`. -/
 theorem IsCanonicalExtension.exists_sign_mul_monoidHom_mul_cyclicCorrespondent [IsCyclic S]
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) {B : Subgroup S}

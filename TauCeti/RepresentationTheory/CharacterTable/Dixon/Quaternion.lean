@@ -7,25 +7,29 @@ module
 
 public import TauCeti.GroupTheory.SpecificGroups.Quaternion.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Prime
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dixon prime data for the quaternion group of order eight
 
 The executable Dixon--Schneider algorithm receives a certified prime rather than searching for
-one noncomputably.  This file certifies `5` for `QuaternionGroup 2`, together with `2` as a
-primitive fourth root of unity modulo `5`.
+one noncomputably.  This file certifies $`5` for {lean}`QuaternionGroup 2`, together with $`2` as a
+primitive fourth root of unity modulo $`5`.
 
 ## Main definitions
 
-* `TauCeti.quaternionGroupTwoDixonPrimeData`: Dixon prime data for `QuaternionGroup 2`.
+* {forward}`TauCeti.quaternionGroupTwoDixonPrimeData`: Dixon prime data for
+  {lean}`QuaternionGroup 2`.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- **`5` is a good Dixon prime for the quaternion group of order eight**: `5 ∤ 8`, its
-exponent `4` divides `5 - 1`, and `2⌊√8⌋ = 4 < 5`. -/
+/-- *$`5` is a good Dixon prime for the quaternion group of order eight*: $`5 \nmid 8`, its
+exponent $`4` divides $`5 - 1`, and $`2\lfloor\sqrt{8}\rfloor = 4 < 5`. -/
 theorem isGoodDixonPrime_quaternionGroup_two_five : IsGoodDixonPrime (QuaternionGroup 2) 5 := by
   refine ⟨by decide, ?_, ?_, ?_⟩
   · rw [Nat.card_eq_fintype_card, QuaternionGroup.card]
@@ -35,8 +39,8 @@ theorem isGoodDixonPrime_quaternionGroup_two_five : IsGoodDixonPrime (Quaternion
     have h : Nat.sqrt (4 * 2) < 3 := Nat.sqrt_lt.2 (by norm_num)
     omega
 
-/-- Dixon prime data for `QuaternionGroup 2`: the prime `5`, with `2` as the primitive fourth
-root of unity modulo `5`. -/
+/-- Dixon prime data for {lean}`QuaternionGroup 2`: the prime $`5`, with $`2` as the primitive
+fourth root of unity modulo $`5`. -/
 def quaternionGroupTwoDixonPrimeData : DixonPrimeData (QuaternionGroup 2) where
   p := 5
   root := 2
@@ -45,11 +49,12 @@ def quaternionGroupTwoDixonPrimeData : DixonPrimeData (QuaternionGroup 2) where
     rw [exponent_quaternionGroup_two]
     exact .mk_of_lt 2 (by norm_num) (by decide) fun l hl0 hl4 => by interval_cases l <;> decide
 
-/-- The prime carried by `TauCeti.quaternionGroupTwoDixonPrimeData` is `5`. -/
+/-- The prime carried by {name}`TauCeti.quaternionGroupTwoDixonPrimeData` is $`5`. -/
 @[simp]
 theorem quaternionGroupTwoDixonPrimeData_p : quaternionGroupTwoDixonPrimeData.p = 5 := (rfl)
 
-/-- The primitive fourth root carried by `TauCeti.quaternionGroupTwoDixonPrimeData` is `2`. -/
+/-- The primitive fourth root carried by {name}`TauCeti.quaternionGroupTwoDixonPrimeData` is $`2`.
+-/
 @[simp]
 theorem quaternionGroupTwoDixonPrimeData_root : quaternionGroupTwoDixonPrimeData.root = 2 := (rfl)
 

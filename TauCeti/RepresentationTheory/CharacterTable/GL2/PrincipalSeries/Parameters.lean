@@ -6,35 +6,39 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Isomorphism classes in the principal series of `GL₂(𝔽_q)`
+# Isomorphism classes in the principal series of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-For characters `α, β : Fˣ → ℂˣ`, the principal series is unchanged up to isomorphism when the
-parameters are swapped. More precisely, two principal-series representations are isomorphic exactly
-when their parameter pairs differ by that swap:
+For characters $`\alpha, \beta : F^x \to \mathbb{C}^x`, the principal series is unchanged up to
+isomorphism when the parameters are swapped. More precisely, two principal-series representations
+are isomorphic exactly when their parameter pairs differ by that swap:
 
-`Ind_B^GL₂(α ⊗ β) ≅ Ind_B^GL₂(γ ⊗ δ) ↔ (α, β) = (γ, δ) or (α, β) = (δ, γ)`.
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta) \cong \operatorname{Ind}_B^{\operatorname{GL}_2}(\gamma \otimes \delta) \iff (\alpha, \beta) = (\gamma, \delta) \text{ or } (\alpha, \beta) = (\delta, \gamma)`.
 
-This is the parameter classification behind the number `½(q - 1)(q - 2)` of irreducible
-principal-series rows in the character table of `GL₂(𝔽_q)`. The proof uses the intertwining-number
-formula and the two-cell Bruhat decomposition. The identity cell compares the two Borel characters
-directly, while the Weyl cell compares the first with the swap of the second.
+This is the parameter classification behind the number $`\frac{1}{2}(q - 1)(q - 2)` of irreducible
+principal-series rows in the character table of $`\operatorname{GL}_2(\mathbb{F}_q)`. The proof uses
+the intertwining-number formula and the two-cell Bruhat decomposition. The identity cell compares
+the two Borel characters directly, while the Weyl cell compares the first with the swap of the
+second.
 
 ## Main results
 
-* `TauCeti.finrank_hom_GL2PrincipalSeries`: the dimension of the intertwining space between two
-  principal-series representations is the sum of the two Kronecker deltas for equality and
+* {forward}`TauCeti.finrank_hom_GL2PrincipalSeries`: the dimension of the intertwining space between
+  two principal-series representations is the sum of the two Kronecker deltas for equality and
   equality after swapping.
-* `TauCeti.nonempty_iso_GL2PrincipalSeries_iff`: two principal-series representations are
+* {forward}`TauCeti.nonempty_iso_GL2PrincipalSeries_iff`: two principal-series representations are
   isomorphic exactly when their parameters agree up to swap.
-* `TauCeti.nonempty_iso_GL2PrincipalSeries_swap`: swapping the two inducing characters always
-  gives an isomorphic principal-series representation.
+* {forward}`TauCeti.nonempty_iso_GL2PrincipalSeries_swap`: swapping the two inducing characters
+  always gives an isomorphic principal-series representation.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
 -/
 
 public section
@@ -99,9 +103,10 @@ private theorem finrank_mackeyTerm_weyl (α β γ δ : Fˣ →* ℂˣ) :
   exact propext (GL2Borel.nonempty_iso_mackey_weyl_iff α β γ δ)
 
 open Classical in
-/-- **The intertwining number between two principal-series representations.** Its dimension is
-one for each way the ordered pairs `(α, β)` and `(γ, δ)` agree up to the Weyl-group swap. Thus it
-is `0`, `1`, or `2`; the value `2` occurs precisely on the reducible diagonal boundary. -/
+/-- *The intertwining number between two principal-series representations.* Its dimension is one for
+each way the ordered pairs $`(\alpha, \beta)` and $`(\gamma, \delta)` agree up to the Weyl-group
+swap. Thus it is $`0`, $`1`, or $`2`; the value $`2` occurs precisely on the reducible diagonal
+boundary. -/
 theorem finrank_hom_GL2PrincipalSeries (α β γ δ : Fˣ →* ℂˣ) :
     Module.finrank ℂ (GL2PrincipalSeries F γ δ ⟶ GL2PrincipalSeries F α β) =
       (if α = γ ∧ β = δ then 1 else 0) + (if α = δ ∧ β = γ then 1 else 0) := by
@@ -134,7 +139,7 @@ theorem finrank_hom_GL2PrincipalSeries (α β γ δ : Fˣ →* ℂˣ) :
       finrank_mackeyTerm_weyl]
     simp only [eq_comm, and_comm]
 
-/-- **Principal-series representations are parametrized by unordered pairs of characters.** Two
+/-- *Principal-series representations are parametrized by unordered pairs of characters.* Two
 such induced representations are isomorphic exactly when the ordered pairs agree directly or after
 applying the Weyl-group swap. Restricting to distinct pairs classifies the irreducible principal
 series. -/
@@ -169,7 +174,7 @@ theorem nonempty_iso_GL2PrincipalSeries_iff {α β γ δ : Fˣ →* ℂˣ} :
           finrank_hom_GL2PrincipalSeries]
         simp [hαβ]
 
-/-- **Swapping the two inducing characters does not change the principal series.** -/
+/-- *Swapping the two inducing characters does not change the principal series.* -/
 theorem nonempty_iso_GL2PrincipalSeries_swap (α β : Fˣ →* ℂˣ) :
     Nonempty (GL2PrincipalSeries F α β ≅ GL2PrincipalSeries F β α) := by
   exact (nonempty_iso_GL2PrincipalSeries_iff F).mpr (Or.inr ⟨rfl, rfl⟩)

@@ -8,50 +8,58 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.HarishChandra
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Basic
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabolic.Induction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Harish-Chandra induction for Green's class functions `Ξ_c`
+# Harish-Chandra induction for Green's class functions $`\Xi_c`
 
-This file expresses the restriction of Green's class function `Ξ_c = labelChar T c` to `GL_n(k)`
-in terms of Harish-Chandra induction from block upper triangular parabolic subgroups, and records
-the resulting parabolic-index factorization of its degree.
+This file expresses the restriction of Green's class function
+$`\Xi_c = \operatorname{labelChar}(T, c)` to $`\operatorname{GL}_n(k)` in terms of Harish-Chandra
+induction from block upper triangular parabolic subgroups, and records the resulting parabolic-index
+factorization of its degree.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_mul_eq_harishChandraInd`: for polynomials
-  `c₁, c₂ ∈ k[X]` and index types of cardinalities `deg c₁` and `deg c₂`, the restriction of
-  `Ξ_{c₁ * c₂}` to `GL (n₁ ⊕ n₂) k` is the binary Harish-Chandra induction of `Ξ_{c₁}` and
-  `Ξ_{c₂}`.
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_prod_eq_indClassFun`: for a finite ordered family
-  of polynomials `P : ι → k[X]` and a block ranking `b : n → ι` whose block sizes equal
-  `(P a).natDegree`, the restriction of `Ξ_{∏ a ∈ s, P a}` to `GL n k` is the class function
-  induced from the block upper triangular parabolic subgroup `blockTriangularGroup k b` of the
-  product of the restrictions of `Ξ_{P a}` on the diagonal blocks.
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_prod_eq_indClassFun_greenTau`: when each `P a`
-  is irreducible, `Ξ_{∏ a ∈ s, P a}` on `GL n k` is the Harish-Chandra induction from
-  `blockTriangularGroup k b` of the product of Green's cuspidal functions `τ_{P a}` on the
-  diagonal blocks.
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_prod_one_eq_index_mul_prod`: evaluating at
-  `1 ∈ GL n k` expresses `Ξ_{∏ a ∈ s, P a}(1)` as the parabolic index
-  `[GL n k : blockTriangularGroup k b]` times `∏ a ∈ s, Ξ_{P a}(1)`.
-* `TauCeti.HallAlgebra.toClassFunction_labelChar_prod_one_eq_index_mul_prod_greenTau`: for
-  irreducible factors `P a`, evaluates `Ξ_{∏ a ∈ s, P a}(1)` as
-  `[GL n k : blockTriangularGroup k b]` times the product of the cuspidal degrees `τ_{P a}(1)`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_mul_eq_harishChandraInd`: for polynomials
+  $`c_1, c_2 \in k[X]` and index types of cardinalities $`\deg c_1` and $`\deg c_2`, the restriction
+  of $`\Xi_{c_1 \cdot c_2}` to $`\operatorname{GL} (n_1 \oplus n_2) k` is the binary Harish-Chandra
+  induction of $`\Xi_{c_1}` and $`\Xi_{c_2}`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_prod_eq_indClassFun`: for a finite ordered
+  family of polynomials $`P : \iota \to k[X]` and a block ranking $`b : n \to \iota` whose block
+  sizes equal {name}`Polynomial.natDegree` of $`P(a)`, the restriction of
+  $`\Xi_{\prod_{a \in s} P(a)}` to $`\operatorname{GL}(n, k)` is the class function induced from the
+  block upper triangular parabolic subgroup $`\operatorname{blockTriangularGroup}(k, b)` of the
+  product of the restrictions of $`\Xi_{P a}` on the diagonal blocks.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_prod_eq_indClassFun_greenTau`: when each
+  $`P(a)` is irreducible, $`\Xi_{\prod_{a \in s} P(a)}` on $`\operatorname{GL}(n, k)` is the
+  Harish-Chandra induction from $`\operatorname{blockTriangularGroup}(k, b)` of the product of
+  Green's cuspidal functions $`\tau_{P a}` on the diagonal blocks.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_prod_one_eq_index_mul_prod`: evaluating at
+  $`1 \in \operatorname{GL} n k` expresses $`\Xi_{\prod_{a \in s} P(a)}(1)` as the parabolic index
+  $`[\operatorname{GL}(n, k) : \operatorname{blockTriangularGroup}(k, b)]` times
+  $`\prod_{a \in s} \Xi_{P(a)}(1)`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_labelChar_prod_one_eq_index_mul_prod_greenTau`: for
+  irreducible factors $`P(a)`, evaluates $`\Xi_{\prod_{a \in s} P(a)}(1)` as
+  $`[\operatorname{GL}(n, k) : \operatorname{blockTriangularGroup}(k, b)]` times the product of the
+  cuspidal degrees $`\tau_{P a}(1)`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* A. V. Zelevinsky, *Representations of finite classical groups: a Hopf algebra approach*,
+* A. V. Zelevinsky, _Representations of finite classical groups: a Hopf algebra approach_,
   Lecture Notes in Math. 869 (1981).
 
 ## Provenance
 
-* New comparison results built on `TauCeti.HallAlgebra.labelChar`,
-  `TauCeti.HallAlgebra.harishChandraInd`, and
-  `TauCeti.HallAlgebra.toClassFunction_prod_rankPart_eq_indClassFun` (whose underlying
-  `HallAlgebra` framework is adapted from `src/Lib/LocalGL/Green/` in `grh-lean`,
-  https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+* New comparison results built on {name}`TauCeti.HallAlgebra.labelChar`,
+  {name}`TauCeti.HallAlgebra.harishChandraInd`, and
+  {name}`TauCeti.HallAlgebra.toClassFunction_prod_rankPart_eq_indClassFun` (whose underlying
+  {forward_lean (ns := TauCeti.HallAlgebra)}`HallAlgebra` framework is adapted from the directory
+  src/Lib/LocalGL/Green/ in grh-lean, https://github.com/lsernau/grh-lean, Apache 2.0, Copyright
+  2026 Anthropic, PBC).
 -/
 
 public section
@@ -63,8 +71,9 @@ namespace TauCeti.HallAlgebra
 
 variable {k : Type*} [Field k] [Finite k] {K : Type*} [Field K] [Algebra k K]
 
-/-- On `GL (n₁ ⊕ n₂) k`, the restriction of `Ξ_{c₁ * c₂}` is the binary Harish-Chandra induction
-of the restrictions of `Ξ_{c₁}` and `Ξ_{c₂}` when `|n₁| = deg c₁` and `|n₂| = deg c₂`. -/
+/-- On {lean}`GL (n₁ ⊕ n₂) k`, the restriction of $`\Xi_{c_1 \cdot c_2}` is the binary
+Harish-Chandra induction of the restrictions of $`\Xi_{c_1}` and $`\Xi_{c_2}` when
+$`|n_1| = \deg c_1` and $`|n_2| = \deg c_2`. -/
 theorem toClassFunction_labelChar_mul_eq_harishChandraInd [Fintype k] (T : MulChar K ℂ)
     {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
     {c₁ c₂ : k[X]} (h₁ : Fintype.card n₁ = c₁.natDegree) (h₂ : Fintype.card n₂ = c₂.natDegree) :
@@ -78,9 +87,10 @@ theorem toClassFunction_labelChar_mul_eq_harishChandraInd [Fintype k] (T : MulCh
   rw [hmul]
   exact toClassFunction_rankPart_mul_rankPart_eq_harishChandraInd (labelChar T c₁) (labelChar T c₂)
 
-/-- On `GL n k`, the restriction of `Ξ_{∏ a ∈ s, P a}` is the class function induced from the
-parabolic subgroup `blockTriangularGroup k b` of the product of the restrictions of `Ξ_{P a}` on
-the diagonal blocks, whenever each block has cardinality `(P a).natDegree`. -/
+/-- On {lean}`GL n k`, the restriction of $`\Xi_{\prod_{a \in s} P(a)}` is the class function
+induced from the parabolic subgroup {lean}`blockTriangularGroup k b` of the product of the
+restrictions of $`\Xi_{P a}` on the diagonal blocks, whenever each block has cardinality
+{name}`Polynomial.natDegree` of $`P(a)`. -/
 theorem toClassFunction_labelChar_prod_eq_indClassFun (T : MulChar K ℂ)
     {ι : Type*} [LinearOrder ι] {n : Type*} [Fintype n] [DecidableEq n]
     (b : n → ι) (P : ι → k[X]) {s : Finset ι} (hs : ∀ i, b i ∈ s)
@@ -96,10 +106,10 @@ theorem toClassFunction_labelChar_prod_eq_indClassFun (T : MulChar K ℂ)
   rw [hprod]
   exact toClassFunction_prod_rankPart_eq_indClassFun b (fun a ↦ labelChar T (P a)) hs
 
-/-- On `GL n k`, when `P : ι → k[X]` is a family of irreducible polynomials whose degrees match
-the block sizes of `b : n → ι`, the restriction of `Ξ_{∏ a ∈ s, P a}` is the Harish-Chandra
-induction from `blockTriangularGroup k b` of the product of Green's cuspidal functions `τ_{P a}`
-on the diagonal blocks. -/
+/-- On {lean}`GL n k`, when $`P : \iota \to k[X]` is a family of irreducible polynomials whose
+degrees match the block sizes of $`b : n \to \iota`, the restriction of
+$`\Xi_{\prod_{a \in s} P(a)}` is the Harish-Chandra induction from {lean}`blockTriangularGroup k b`
+of the product of Green's cuspidal functions $`\tau_{P a}` on the diagonal blocks. -/
 theorem toClassFunction_labelChar_prod_eq_indClassFun_greenTau (T : MulChar K ℂ)
     {ι : Type*} [LinearOrder ι] {n : Type*} [Fintype n] [DecidableEq n]
     (b : n → ι) (P : ι → k[X]) {s : Finset ι} (hs : ∀ i, b i ∈ s)
@@ -114,9 +124,11 @@ theorem toClassFunction_labelChar_prod_eq_indClassFun_greenTau (T : MulChar K �
   funext p
   exact Finset.prod_congr rfl fun a ha ↦ by rw [labelChar_eq_greenTau T (hirr a ha)]
 
-/-- For any family of polynomials `P : ι → k[X]` whose degrees match the block sizes of
-`b : n → ι` (with `b i ∈ s` for all `i`), evaluating `Ξ_{∏ a ∈ s, P a}` at `1 ∈ GL n k` gives
-the parabolic index `[GL n k : blockTriangularGroup k b]` times `∏ a ∈ s, Ξ_{P a}(1)`. -/
+/-- For any family of polynomials $`P : \iota \to k[X]` whose degrees match the block sizes of
+$`b : n \to \iota` (with $`b i \in s` for all $`i`), evaluating $`\Xi_{\prod_{a \in s} P(a)}` at
+$`1 \in \operatorname{GL} n k` gives the parabolic index
+$`[\operatorname{GL}(n, k) : \operatorname{blockTriangularGroup}(k, b)]` times
+$`\prod_{a \in s} \Xi_{P(a)}(1)`. -/
 theorem toClassFunction_labelChar_prod_one_eq_index_mul_prod (T : MulChar K ℂ)
     {ι : Type*} [LinearOrder ι] {n : Type*} [Fintype n] [DecidableEq n]
     (b : n → ι) (P : ι → k[X]) {s : Finset ι} (hs : ∀ i, b i ∈ s)
@@ -131,10 +143,11 @@ theorem toClassFunction_labelChar_prod_one_eq_index_mul_prod (T : MulChar K ℂ)
   rw [hprod]
   exact toClassFunction_prod_rankPart_one b (fun a ↦ labelChar T (P a)) hs
 
-/-- When `P : ι → k[X]` is a family of irreducible polynomials whose degrees match the block sizes
-of `b : n → ι` (with `b i ∈ s` for all `i`), evaluating `Ξ_{∏ a ∈ s, P a}` at `1 ∈ GL n k` gives
-the parabolic index `[GL n k : blockTriangularGroup k b]` times the product of the cuspidal
-degrees `τ_{P a}(1)`. -/
+/-- When $`P : \iota \to k[X]` is a family of irreducible polynomials whose degrees match the block
+sizes of $`b : n \to \iota` (with $`b i \in s` for all $`i`), evaluating
+$`\Xi_{\prod_{a \in s} P(a)}` at $`1 \in \operatorname{GL} n k` gives the parabolic index
+$`[\operatorname{GL}(n, k) : \operatorname{blockTriangularGroup}(k, b)]` times the product of the
+cuspidal degrees $`\tau_{P a}(1)`. -/
 theorem toClassFunction_labelChar_prod_one_eq_index_mul_prod_greenTau (T : MulChar K ℂ)
     {ι : Type*} [LinearOrder ι] {n : Type*} [Fintype n] [DecidableEq n]
     (b : n → ι) (P : ι → k[X]) {s : Finset ι} (hs : ∀ i, b i ∈ s)

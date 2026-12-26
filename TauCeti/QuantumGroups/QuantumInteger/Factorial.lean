@@ -15,55 +15,60 @@ public import Mathlib.RingTheory.TensorProduct.Basic
 
 import Mathlib.Tactic
 import TauCeti.Algebra.Algebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum factorials and divided powers
 
-This file defines the quantum factorial `[n]_q! = [1]_q [2]_q ⋯ [n]_q` of the symmetric quantum
-integers `[r]_q = (q^r - q^(-r)) / (q - q⁻¹)` in a field, the quantum divided powers
-`x^(n) = x^n / [n]_q!` in an algebra over that field, and the corresponding Laurent polynomial
-`[n]_v! ∈ ℤ[v, v⁻¹]`.
+This file defines the quantum factorial $`[n]_q! = [1]_q [2]_q \cdots [n]_q` of the symmetric
+quantum integers $`[r]_q = (q^r - q^{-r}) / (q - q^{-1})` in a field, the quantum divided powers
+$`x^n = x^n / [n]_q!` in an algebra over that field, and the corresponding Laurent polynomial
+$`[n]_v! \in \mathbb{Z}[v, v^{-1}]`.
 
-Quantum factorials are the denominators of the divided powers `x^(n) = x^n / [n]_q!` of the
-Chevalley generators of a quantized enveloping algebra. Their nonvanishing is the genericity
-hypothesis under which those divided powers exist: `[n]_q! ≠ 0` for every `n` exactly when `q` is
-nonzero and not a root of unity. At a root of unity, with `q²` of order `ℓ`, the quantum factorial
-`[n]_q!` is nonzero exactly for `n < ℓ`. The field convention makes every quantum integer vanish
-when `q - q⁻¹ = 0`, so `[n]_(±1)! = 0` for `n ≥ 1`; the Laurent quantum factorial instead
-specializes to `n!` at `v = 1`.
+Quantum factorials are the denominators of the divided powers $`x^n = x^n / [n]_q!` of the Chevalley
+generators of a quantized enveloping algebra. Their nonvanishing is the genericity hypothesis under
+which those divided powers exist: $`[n]_q! \ne 0` for every $`n` exactly when $`q` is nonzero and
+not a root of unity. At a root of unity, with $`q^2` of order $`\mathcal{l}`, the quantum factorial
+$`[n]_q!` is nonzero exactly for $`n < \mathcal{l}`. The field convention makes every quantum
+integer vanish when $`q - q^{-1} = 0`, so $`[n]_{\pm1}! = 0` for $`n \ge 1`; the Laurent quantum
+factorial instead specializes to $`n!` at $`v = 1`.
 
 ## Main definitions
 
-* `TauCeti.quantumFactorial q n`: the quantum factorial `[n]_q!` in a field.
-* `TauCeti.quantumDividedPower q x n`: the quantum divided power `x^(n) = [n]_q!⁻¹ • x^n` in an
-  algebra over a field.
-* `TauCeti.laurentQuantumFactorial n`: the quantum factorial `[n]_v!` in `ℤ[v, v⁻¹]`.
+* {name}`TauCeti.quantumFactorial` applied to $`q` and $`n`: the quantum factorial $`[n]_q!` in a
+  field.
+* {name}`TauCeti.quantumDividedPower` applied to $`q`, $`x` and $`n`: the quantum divided power
+  $`x^n = [n]_q!^{-1} \cdot x^n` in an algebra over a field.
+* {forward_lean}`TauCeti.laurentQuantumFactorial n`: the quantum factorial $`[n]_v!` in
+  $`\mathbb{Z}[v, v^{-1}]`.
 
 ## Main results
 
-* `TauCeti.quantumInteger_eq_zero_iff_dvd`: if `q ≠ 0` and `q²` is a primitive `ℓ`-th root of
-  unity, then `[r]_q = 0` iff `ℓ ∣ r`.
-* `TauCeti.forall_quantumFactorial_ne_zero_iff`: `[n]_q! ≠ 0` for all `n` iff `q` is a generic
-  quantum parameter, that is, nonzero and not a root of unity.
-* `TauCeti.quantumFactorial_ne_zero_iff_lt`: if `q²` is a primitive `ℓ`-th root of unity with
-  `ℓ > 0`, then `[n]_q! ≠ 0` iff `n < ℓ`.
-* `TauCeti.quantumBinomial_mul_quantumFactorial_mul_quantumFactorial`: for `k ≤ n`,
-  `[n choose k]_q [k]_q! [n - k]_q! = [n]_q!`, with no hypothesis on `q`.
-* `TauCeti.inv_quantumFactorial_smul_add_pow` and `TauCeti.quantumDividedPower_add`: the
-  divided-power form of the `q`-binomial theorem, `(x + y)^(n) = ∑_k q^(k(n-k)) x^(k) y^(n-k)`
-  when `y x = q² x y` and `[n]_q! ≠ 0`.
-* `TauCeti.quantumDividedPower_mul_quantumDividedPower`:
-  `x^(a) x^(b) = [a + b choose a]_q x^(a + b)` when `[a + b]_q! ≠ 0`.
-* `TauCeti.laurentEval_laurentQuantumFactorial` and
-  `TauCeti.laurentEval_one_laurentQuantumFactorial`: `[n]_v!` specializes to `[n]_q!` at `v = q`
-  when `q - q⁻¹ ≠ 0`, and to `n!` at `v = 1`; in particular `[n]_v! ≠ 0`
-  (`TauCeti.laurentQuantumFactorial_ne_zero`).
+* {forward}`TauCeti.quantumInteger_eq_zero_iff_dvd`: if $`q \ne 0` and $`q^2` is a primitive
+  $`\mathcal{l}`-th root of unity, then $`[r]_q = 0` iff $`\mathcal{l} \mid r`.
+* {forward}`TauCeti.forall_quantumFactorial_ne_zero_iff`: $`[n]_q! \ne 0` for all $`n` iff $`q` is a
+  generic quantum parameter, that is, nonzero and not a root of unity.
+* {forward}`TauCeti.quantumFactorial_ne_zero_iff_lt`: if $`q^2` is a primitive $`\mathcal{l}`-th
+  root of unity with $`\mathcal{l} > 0`, then $`[n]_q! \ne 0` iff $`n < \mathcal{l}`.
+* {forward}`TauCeti.quantumBinomial_mul_quantumFactorial_mul_quantumFactorial`: for $`k \le n`,
+  $`[n \text{ choose } k]_q [k]_q! [n - k]_q! = [n]_q!`, with no hypothesis on $`q`.
+* {forward}`TauCeti.inv_quantumFactorial_smul_add_pow` and
+  {forward}`TauCeti.quantumDividedPower_add`: the divided-power form of the $`q`-binomial theorem,
+  $`(x + y)^n = \sum_k q^{k(n-k)} x^k y^{n-k}` when $`y x = q^2 x y` and $`[n]_q! \ne 0`.
+* {forward}`TauCeti.quantumDividedPower_mul_quantumDividedPower`:
+  $`x^{(a)} x^{(b)} = [a + b \text{ choose } a]_q x^{(a + b)}` when $`[a + b]_q! \ne 0`.
+* {forward}`TauCeti.laurentEval_laurentQuantumFactorial` and
+  {forward}`TauCeti.laurentEval_one_laurentQuantumFactorial`: $`[n]_v!` specializes to $`[n]_q!` at
+  $`v = q` when $`q - q^{-1} \ne 0`, and to $`n!` at $`v = 1`; in particular $`[n]_v! \ne 0`
+  ({forward}`TauCeti.laurentQuantumFactorial_ne_zero`).
 
 ## References
 
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, Chapter 0, for
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, Chapter 0, for
   quantum factorials and the symmetric normalization.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Section 1.3, for
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Section 1.3, for
   quantum factorials and divided powers.
 -/
 
@@ -79,9 +84,9 @@ variable {K : Type*} [Field K]
 
 /-! ### Vanishing of quantum integers at roots of unity -/
 
-/-- If `q ≠ 0` and `q²` is a primitive `ℓ`-th root of unity, then the quantum integer `[r]_q`
-vanishes exactly when `ℓ ∣ r`. For `ℓ = 1`, that is `q = ±1`, every quantum integer vanishes by
-the field convention. -/
+/-- If $`q \ne 0` and $`q^2` is a primitive {lean}`ℓ`-th root of unity, then the quantum integer
+$`[r]_q` vanishes exactly when $`\mathcal{l} \mid r`. For $`\mathcal{l} = 1`, that is $`q = \pm1`,
+every quantum integer vanishes by the field convention. -/
 theorem quantumInteger_eq_zero_iff_dvd {q : K} (hq : q ≠ 0) {ℓ : ℕ}
     (h : IsPrimitiveRoot (q ^ 2) ℓ) (r : ℤ) :
     quantumInteger q r = 0 ↔ (ℓ : ℤ) ∣ r := by
@@ -93,7 +98,7 @@ theorem quantumInteger_eq_zero_iff_dvd {q : K} (hq : q ≠ 0) {ℓ : ℕ}
 
 /-! ### Quantum factorials in a field -/
 
-/-- The quantum factorial `[n]_q! = [1]_q [2]_q ⋯ [n]_q` of the symmetric quantum integers. -/
+/-- The quantum factorial $`[n]_q! = [1]_q [2]_q \cdots [n]_q` of the symmetric quantum integers. -/
 noncomputable def quantumFactorial (q : K) (n : ℕ) : K :=
   ∏ j ∈ range n, quantumInteger q (j + 1)
 
@@ -102,17 +107,17 @@ theorem quantumFactorial_def (q : K) (n : ℕ) :
     quantumFactorial q n = ∏ j ∈ range n, quantumInteger q (j + 1) :=
   (rfl)
 
-/-- `[0]_q! = 1`. -/
+/-- $`[0]_q! = 1`. -/
 @[simp]
 theorem quantumFactorial_zero (q : K) : quantumFactorial q 0 = 1 := by
   simp [quantumFactorial_def]
 
-/-- `[n + 1]_q! = [n]_q! [n + 1]_q`. -/
+/-- $`[n + 1]_q! = [n]_q! [n + 1]_q`. -/
 theorem quantumFactorial_succ (q : K) (n : ℕ) :
     quantumFactorial q (n + 1) = quantumFactorial q n * quantumInteger q (n + 1) := by
   simp [quantumFactorial_def, prod_range_succ]
 
-/-- `[1]_q! = [1]_q`, which is `1` when `q - q⁻¹ ≠ 0`. -/
+/-- $`[1]_q! = [1]_q`, which is $`1` when $`q - q^{-1} \ne 0`. -/
 @[simp]
 theorem quantumFactorial_one (q : K) : quantumFactorial q 1 = quantumInteger q 1 := by
   simp [quantumFactorial_def]
@@ -122,34 +127,34 @@ theorem quantumFactorial_one (q : K) : quantumFactorial q 1 = quantumInteger q 1
 theorem quantumFactorial_inv (q : K) (n : ℕ) : quantumFactorial q⁻¹ n = quantumFactorial q n := by
   simp [quantumFactorial_def]
 
-/-- The quantum factorial `[n]_q!` vanishes exactly when one of its factors `[j + 1]_q`,
-`j < n`, does. -/
+/-- The quantum factorial $`[n]_q!` vanishes exactly when one of its factors $`[j + 1]_q`,
+$`j < n`, does. -/
 theorem quantumFactorial_eq_zero_iff {q : K} {n : ℕ} :
     quantumFactorial q n = 0 ↔ ∃ j < n, quantumInteger q (j + 1) = 0 := by
   simp [quantumFactorial_def, prod_eq_zero_iff]
 
-/-- Nonvanishing of quantum factorials passes to smaller indices: if `[n]_q! ≠ 0` and `m ≤ n`,
-then `[m]_q! ≠ 0`. -/
+/-- Nonvanishing of quantum factorials passes to smaller indices: if $`[n]_q! \ne 0` and $`m \le n`,
+then $`[m]_q! \ne 0`. -/
 theorem quantumFactorial_ne_zero_of_le {q : K} {m n : ℕ} (hmn : m ≤ n)
     (hn : quantumFactorial q n ≠ 0) : quantumFactorial q m ≠ 0 := by
   rw [ne_eq, quantumFactorial_eq_zero_iff] at hn ⊢
   rintro ⟨j, hj, h⟩
   exact hn ⟨j, hj.trans_le hmn, h⟩
 
-/-- A nonzero quantum factorial `[n]_q!` with `n ≥ 1` forces the defining denominator
-`q - q⁻¹` of the quantum integers to be nonzero. -/
+/-- A nonzero quantum factorial $`[n]_q!` with $`n \ge 1` forces the defining denominator
+$`q - q^{-1}` of the quantum integers to be nonzero. -/
 theorem sub_inv_ne_zero_of_quantumFactorial_ne_zero {q : K} {n : ℕ} (hn₀ : n ≠ 0)
     (hn : quantumFactorial q n ≠ 0) : q - q⁻¹ ≠ 0 := by
   intro hd
   refine quantumFactorial_ne_zero_of_le (Nat.one_le_iff_ne_zero.mpr hn₀) hn ?_
   simp [quantumInteger_def, hd]
 
-/-- A nonzero quantum factorial `[n]_q!` with `n ≥ 1` forces `q ≠ 0`. -/
+/-- A nonzero quantum factorial $`[n]_q!` with $`n \ge 1` forces $`q \ne 0`. -/
 theorem ne_zero_of_quantumFactorial_ne_zero {q : K} {n : ℕ} (hn₀ : n ≠ 0)
     (hn : quantumFactorial q n ≠ 0) : q ≠ 0 :=
   ne_zero_of_sub_inv_ne_zero (sub_inv_ne_zero_of_quantumFactorial_ne_zero hn₀ hn)
 
-/-- A nonzero quantum factorial `[n + 1]_q!` forces its last factor `[n + 1]_q` to be nonzero. -/
+/-- A nonzero quantum factorial $`[n + 1]_q!` forces its last factor $`[n + 1]_q` to be nonzero. -/
 theorem quantumInteger_succ_ne_zero_of_quantumFactorial_ne_zero {q : K} {n : ℕ}
     (hn : quantumFactorial q (n + 1) ≠ 0) : quantumInteger q ((n : ℤ) + 1) ≠ 0 := by
   rw [quantumFactorial_succ] at hn; exact_mod_cast right_ne_zero_of_mul hn
@@ -159,8 +164,8 @@ theorem quantumFactorial_ne_zero {q : K} (hq : IsGenericQuantumParameter q) (n :
     quantumFactorial q n ≠ 0 :=
   prod_ne_zero_iff.mpr fun _ _ => quantumInteger_ne_zero hq (by omega)
 
-/-- **Genericity through quantum factorials**: all quantum factorials `[n]_q!` are nonzero exactly
-when `q` is a generic quantum parameter, that is, nonzero and not a root of unity. -/
+/-- *Genericity through quantum factorials*: all quantum factorials $`[n]_q!` are nonzero exactly
+when {lean}`q` is a generic quantum parameter, that is, nonzero and not a root of unity. -/
 theorem forall_quantumFactorial_ne_zero_iff {q : K} :
     (∀ n, quantumFactorial q n ≠ 0) ↔ IsGenericQuantumParameter q := by
   refine ⟨fun h => ?_, quantumFactorial_ne_zero⟩
@@ -172,8 +177,8 @@ theorem forall_quantumFactorial_ne_zero_iff {q : K} :
   rw [Nat.cast_pred (by omega), sub_add_cancel, quantumInteger_eq_zero_iff hq]
   simp [mul_comm, zpow_mul, hpow]
 
-/-- **Quantum factorials at a root of unity**: if `q²` is a primitive `ℓ`-th root of unity with
-`ℓ > 0`, then `[n]_q! ≠ 0` exactly when `n < ℓ`. -/
+/-- *Quantum factorials at a root of unity*: if $`q^2` is a primitive {lean}`ℓ`-th root of unity
+with $`\mathcal{l} > 0`, then $`[n]_q! \ne 0` exactly when $`n < \mathcal{l}`. -/
 theorem quantumFactorial_ne_zero_iff_lt {q : K} {ℓ : ℕ} (h : IsPrimitiveRoot (q ^ 2) ℓ)
     (hℓ : 0 < ℓ) {n : ℕ} : quantumFactorial q n ≠ 0 ↔ n < ℓ := by
   have hq : q ≠ 0 := fun hq => by simpa [hq, hℓ.ne'] using h.pow_eq_one
@@ -202,9 +207,9 @@ example : quantumFactorial (1 : ℚ) 1 = 0 := by
 
 /-! ### Quantum binomial coefficients as quotients of quantum factorials -/
 
-/-- The quantum binomial coefficient times the two complementary quantum factorials is the
-quantum factorial: `[n choose k]_q [k]_q! [n - k]_q! = [n]_q!` for `k ≤ n`. This holds for every
-parameter `q`, including those at which quantum factorials vanish. -/
+/-- The quantum binomial coefficient times the two complementary quantum factorials is the quantum
+factorial: $`[n \text{ choose } k]_q [k]_q! [n - k]_q! = [n]_q!` for $`k \le n`. This holds for
+every parameter {lean}`q`, including those at which quantum factorials vanish. -/
 theorem quantumBinomial_mul_quantumFactorial_mul_quantumFactorial (q : K) {n k : ℕ}
     (hk : k ≤ n) :
     quantumBinomial q n k * quantumFactorial q k * quantumFactorial q (n - k) =
@@ -221,8 +226,8 @@ theorem quantumBinomial_mul_quantumFactorial_mul_quantumFactorial (q : K) {n k :
     rw [← ih (by omega), quantumFactorial_succ, hfac]
     linear_combination quantumFactorial q k * quantumFactorial q (n - (k + 1)) * habs
 
-/-- When `[n]_q! ≠ 0`, the quantum binomial coefficient is the quotient of quantum factorials
-`[n choose k]_q = [n]_q! / ([k]_q! [n - k]_q!)` for `k ≤ n`. -/
+/-- When $`[n]_q! \ne 0`, the quantum binomial coefficient is the quotient of quantum factorials
+$`[n \text{ choose } k]_q = [n]_q! / ([k]_q! [n - k]_q!)` for $`k \le n`. -/
 theorem quantumBinomial_eq_div {q : K} {n k : ℕ} (hn : quantumFactorial q n ≠ 0) (hk : k ≤ n) :
     quantumBinomial q n k =
       quantumFactorial q n / (quantumFactorial q k * quantumFactorial q (n - k)) := by
@@ -230,9 +235,9 @@ theorem quantumBinomial_eq_div {q : K} {n k : ℕ} (hn : quantumFactorial q n �
       (quantumFactorial_ne_zero_of_le (Nat.sub_le n k) hn)), ← mul_assoc,
     quantumBinomial_mul_quantumFactorial_mul_quantumFactorial q hk]
 
-/-- **The divided-power `q`-binomial theorem**: if `y x = q² x y` and `[n]_q! ≠ 0`, then the
-divided power `(x + y)^(n) = (x + y)^n / [n]_q!` expands as
-`∑_k q^(k(n-k)) x^(k) y^(n-k)`, with `x^(k) = x^k / [k]_q!`. -/
+/-- *The divided-power {lean}`q`-binomial theorem*: if $`y x = q^2 x y` and $`[n]_q! \ne 0`, then
+the divided power $`(x + y)^n = (x + y)^n / [n]_q!` expands as $`\sum_k q^{k(n-k)} x^k y^{n-k}`,
+with $`x^k = x^k / [k]_q!`. -/
 theorem inv_quantumFactorial_smul_add_pow {A : Type*} [Semiring A] [Algebra K A] {q : K}
     {x y : A} (h : y * x = q ^ 2 • (x * y)) {n : ℕ} (hn : quantumFactorial q n ≠ 0) :
     (quantumFactorial q n)⁻¹ • (x + y) ^ n = ∑ k ∈ range (n + 1),
@@ -256,7 +261,8 @@ section DividedPower
 
 variable {A : Type*} [Semiring A] [Algebra K A]
 
-/-- The quantum divided power `x^(n) = [n]_q!⁻¹ • x^n` of an element `x` in a `K`-algebra. -/
+/-- The quantum divided power $`x^n = [n]_q!^{-1} \cdot x^n` of an element {lean}`x` in a
+{lean}`K`-algebra. -/
 noncomputable def quantumDividedPower (q : K) (x : A) (n : ℕ) : A :=
   (quantumFactorial q n)⁻¹ • x ^ n
 
@@ -285,10 +291,10 @@ theorem quantumDividedPower_def (q : K) (x : A) (n : ℕ) :
     MulOpposite.unop (quantumDividedPower q x n) =
       quantumDividedPower q (MulOpposite.unop x) n := by simp [quantumDividedPower_def]
 
-/-- For any `K`-scalar-closed `SetLike.GradedMonoid` family `𝒜 : ι → S` (`[SMulMemClass S K A]`,
-without requiring an internal direct-sum decomposition), the `n`-th quantum divided power of an
-element in `𝒜 c` lies in `𝒜 (n • c)` for any parameter `u : K`, even when `[n]_u! = 0` (where
-the divided power vanishes). -/
+/-- For any {lean}`K`-scalar-closed {name}`SetLike.GradedMonoid` family $`\mathcal{A} : \iota \to S`
+({lean}`[SMulMemClass S K A]`, without requiring an internal direct-sum decomposition), the
+{lean}`n`-th quantum divided power of an element in {lean}`𝒜 c` lies in {lean}`𝒜 (n • c)` for any
+parameter $`u : K`, even when $`[n]_u! = 0` (where the divided power vanishes). -/
 theorem quantumDividedPower_mem_graded {ι S : Type*} [AddMonoid ι]
     [SetLike S A] [SMulMemClass S K A] {𝒜 : ι → S} [SetLike.GradedMonoid 𝒜]
     (u : K) {c : ι} {x : A} (hx : x ∈ 𝒜 c) (n : ℕ) :
@@ -301,9 +307,9 @@ theorem _root_.Subalgebra.quantumDividedPower_mem (S : Subalgebra K A) {x : A} (
     (q : K) (n : ℕ) : quantumDividedPower q x n ∈ S := by
   rw [quantumDividedPower_def]; exact S.smul_mem (S.pow_mem hx n) _
 
-/-- The `n`-th quantum divided power of a homogeneous direct-sum injection
-`DirectSum.of (fun c => 𝒜 c) c x` equals the direct-sum injection of the underlying divided power
-`quantumDividedPower u (x : A) n` into degree `n • c`. -/
+/-- The {lean}`n`-th quantum divided power of a homogeneous direct-sum injection
+{lean}`DirectSum.of (fun c => 𝒜 c) c x` equals the direct-sum injection of the underlying divided
+power {lean}`quantumDividedPower u (x : A) n` into degree $`n \cdot c`. -/
 @[simp]
 theorem quantumDividedPower_of {Γ : Type*} [AddMonoid Γ] [DecidableEq Γ]
     {𝒜 : Γ → Submodule K A} [SetLike.GradedMonoid 𝒜]
@@ -316,8 +322,8 @@ theorem quantumDividedPower_of {Γ : Type*} [AddMonoid Γ] [DecidableEq Γ]
     (Subtype.ext (by simp only [SetLike.val_smul, SetLike.coe_gnpow]))
 
 open scoped TensorProduct in
-/-- The quantum divided power of a pure tensor `u ⊗ₜ[K] v` in `A ⊗[K] B`, placing the divided
-power on the left factor: `(u ⊗ₜ v)^(n) = u^(n) ⊗ₜ v^n`. -/
+/-- The quantum divided power of a pure tensor {lean}`u ⊗ₜ[K] v` in $`A \otimes_{K} B`, placing the
+divided power on the left factor: $`(u \otimes v)^{(n)} = u^{(n)} \otimes v^n`. -/
 theorem quantumDividedPower_tmul_left {B : Type*} [Semiring B] [Algebra K B]
     (q : K) (u : A) (v : B) (n : ℕ) :
     quantumDividedPower q (u ⊗ₜ[K] v) n = quantumDividedPower q u n ⊗ₜ[K] (v ^ n) := by
@@ -325,8 +331,8 @@ theorem quantumDividedPower_tmul_left {B : Type*} [Semiring B] [Algebra K B]
     ← quantumDividedPower_def]
 
 open scoped TensorProduct in
-/-- The quantum divided power of a pure tensor `u ⊗ₜ[K] v` in `A ⊗[K] B`, placing the divided
-power on the right factor: `(u ⊗ₜ v)^(n) = u^n ⊗ₜ v^(n)`. -/
+/-- The quantum divided power of a pure tensor {lean}`u ⊗ₜ[K] v` in $`A \otimes_{K} B`, placing the
+divided power on the right factor: $`(u \otimes v)^{(n)} = u^n \otimes v^{(n)}`. -/
 theorem quantumDividedPower_tmul_right {B : Type*} [Semiring B] [Algebra K B]
     (q : K) (u : A) (v : B) (n : ℕ) :
     quantumDividedPower q (u ⊗ₜ[K] v) n = (u ^ n) ⊗ₜ[K] quantumDividedPower q v n := by
@@ -338,18 +344,18 @@ theorem quantumFactorial_smul_quantumDividedPower {q : K} {n : ℕ}
     quantumFactorial q n • quantumDividedPower q x n = x ^ n := by
   rw [quantumDividedPower_def, smul_smul, mul_inv_cancel₀ hn, one_smul]
 
-/-- Divided powers of an element commuting with `y` commute with `y`. -/
+/-- Divided powers of an element commuting with {lean}`y` commute with {lean}`y`. -/
 theorem _root_.Commute.quantumDividedPower_left {x y : A} (h : Commute x y) (q : K) (n : ℕ) :
     Commute (quantumDividedPower q x n) y := by
   rw [quantumDividedPower_def]; exact (h.pow_left n).smul_left _
 
-/-- At `q = 0` every divided power of positive order vanishes, since `[1]_0 = 0`. -/
+/-- At $`q = 0` every divided power of positive order vanishes, since $`[1]_0 = 0`. -/
 theorem quantumDividedPower_zero_left_of_ne_zero (x : A) {m : ℕ} (hm : m ≠ 0) :
     quantumDividedPower (0 : K) x m = 0 := by
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hm
   simp [quantumDividedPower_def, quantumFactorial_succ, quantumInteger_def]
 
-/-- Commuting an element past a quantum divided power under `u x = c • (x u)`. -/
+/-- Commuting an element past a quantum divided power under $`u x = c \cdot (x u)`. -/
 theorem mul_quantumDividedPower_of_mul_eq_smul_mul (q : K) {c : K} {u x : A}
     (h : u * x = c • (x * u)) (n : ℕ) :
     u * quantumDividedPower q x n = c ^ n • (quantumDividedPower q x n * u) := by
@@ -379,7 +385,7 @@ theorem quantumDividedPower_mul_of_mul_eq_sq_smul_mul' (q : K) {r : K} {u x : A}
     op_quantumDividedPower] using quantumDividedPower_mul_of_mul_eq_sq_smul_mul q hop n
 
 /-- Product of two quantum divided powers of the same element:
-`x^(a) x^(b) = [a + b choose a]_q • x^(a + b)` when `[a + b]_q! ≠ 0`. -/
+$`x^{(a)} x^{(b)} = [a + b \text{ choose } a]_q \cdot x^{(a + b)}` when $`[a + b]_q! \ne 0`. -/
 theorem quantumDividedPower_mul_quantumDividedPower {q : K} (x : A) {a b : ℕ}
     (hab : quantumFactorial q (a + b) ≠ 0) :
     quantumDividedPower q x a * quantumDividedPower q x b =
@@ -391,7 +397,7 @@ theorem quantumDividedPower_mul_quantumDividedPower {q : K} (x : A) {a b : ℕ}
     quantumBinomial_eq_div hab (Nat.le_add_right a b), Nat.add_sub_cancel_left]
   congr 1; field_simp
 
-/-- `z z^(m) = [m + 1]_q z^(m + 1)` when `[m + 1]_q! ≠ 0`. -/
+/-- $`z z^m = [m + 1]_q z^{m + 1}` when $`[m + 1]_q! \ne 0`. -/
 theorem mul_quantumDividedPower_self {q : K} (z : A) {m : ℕ}
     (hm : quantumFactorial q (m + 1) ≠ 0) :
     z * quantumDividedPower q z m = quantumInteger q (m + 1) • quantumDividedPower q z (m + 1) := by
@@ -403,24 +409,25 @@ theorem mul_quantumDividedPower_self {q : K} (z : A) {m : ℕ}
   push_cast; ring_nf
 
 
-/-- `z^(m) z = [m + 1]_q z^(m + 1)` when `[m + 1]_q! ≠ 0`. -/
+/-- $`z^m z = [m + 1]_q z^{m + 1}` when $`[m + 1]_q! \ne 0`. -/
 theorem quantumDividedPower_mul_self {q : K} (z : A) {m : ℕ}
     (hm : quantumFactorial q (m + 1) ≠ 0) :
     quantumDividedPower q z m * z = quantumInteger q (m + 1) • quantumDividedPower q z (m + 1) := by
   rw [quantumDividedPower_def, smul_mul_assoc, ← pow_succ, pow_succ', ← mul_smul_comm,
     ← quantumDividedPower_def, mul_quantumDividedPower_self z hm]
 
-/-- **The divided-power `q`-binomial theorem**, in `quantumDividedPower` form: if `y x = q² x y`
-and `[n]_q! ≠ 0`, then `(x + y)^(n) = ∑_k q^(k(n-k)) • (x^(k) * y^(n-k))`. -/
+/-- *The divided-power {lean}`q`-binomial theorem*, in {name}`quantumDividedPower` form: if
+$`y x = q^2 x y` and $`[n]_q! \ne 0`, then
+$`(x + y)^n = \sum_k q^{k(n-k)} \cdot (x^k \cdot y^{n-k})`. -/
 theorem quantumDividedPower_add {q : K} {x y : A} (h : y * x = q ^ 2 • (x * y)) {n : ℕ}
     (hn : quantumFactorial q n ≠ 0) :
     quantumDividedPower q (x + y) n = ∑ k ∈ range (n + 1),
       q ^ (k * (n - k)) • (quantumDividedPower q x k * quantumDividedPower q y (n - k)) :=
   inv_quantumFactorial_smul_add_pow h hn
 
-/-- Taking `MulOpposite.unop` of the alternating divided-power sum
-`∑ r ∈ range (m + 1), (-1)^r • (op(u)^(r) * op(z) * op(u)^(m - r))` reverses the sum and
-multiplies by `(-1)^m`. -/
+/-- Taking {name}`MulOpposite.unop` of the alternating divided-power sum
+$`\sum_{r \in \operatorname{range}(m + 1)} (-1)^r \cdot (\operatorname{op}(u)^{(r)} \cdot \operatorname{op}(z) \cdot \operatorname{op}(u)^{(m - r)})`
+reverses the sum and multiplies by $`(-1)^m`. -/
 theorem unop_sum_neg_one_pow_smul_quantumDividedPower_mul_mul (q : K) (m : ℕ) (u z : A) :
     MulOpposite.unop (∑ r ∈ range (m + 1), (-1 : K) ^ r •
       (quantumDividedPower q (MulOpposite.op u) r * MulOpposite.op z *
@@ -467,8 +474,8 @@ end Field
 
 /-! ### The Laurent quantum factorial -/
 
-/-- The quantum factorial `[n]_v! = [1]_v [2]_v ⋯ [n]_v` of the Laurent quantum integers in
-`ℤ[v, v⁻¹]`. -/
+/-- The quantum factorial $`[n]_v! = [1]_v [2]_v \cdots [n]_v` of the Laurent quantum integers in
+$`\mathbb{Z}[v, v^{-1}]`. -/
 noncomputable def laurentQuantumFactorial (n : ℕ) : ℤ[T;T⁻¹] :=
   ∏ j ∈ range n, laurentQuantumInteger (j + 1)
 
@@ -483,31 +490,31 @@ theorem invert_laurentQuantumFactorial (n : ℕ) :
     invert (laurentQuantumFactorial n) = laurentQuantumFactorial n := by
   simp [laurentQuantumFactorial_def]
 
-/-- `[0]_v! = 1`. -/
+/-- $`[0]_v! = 1`. -/
 @[simp]
 theorem laurentQuantumFactorial_zero : laurentQuantumFactorial 0 = 1 := by
   simp [laurentQuantumFactorial_def]
 
-/-- `[n + 1]_v! = [n]_v! [n + 1]_v`. -/
+/-- $`[n + 1]_v! = [n]_v! [n + 1]_v`. -/
 theorem laurentQuantumFactorial_succ (n : ℕ) :
     laurentQuantumFactorial (n + 1) =
       laurentQuantumFactorial n * laurentQuantumInteger (n + 1) := by
   simp [laurentQuantumFactorial_def, prod_range_succ]
 
-/-- At a unit `q` of a field with `q - q⁻¹ ≠ 0`, the Laurent quantum factorial `[n]_v!` takes the
-value `[n]_q!`. -/
+/-- At a unit $`q` of a field with $`q - q^{-1} \ne 0`, the Laurent quantum factorial $`[n]_v!`
+takes the value $`[n]_q!`. -/
 theorem laurentEval_laurentQuantumFactorial {K : Type*} [Field K] {u : Kˣ}
     (hu : (u : K) - (u : K)⁻¹ ≠ 0) (n : ℕ) :
     laurentEval u (laurentQuantumFactorial n) = quantumFactorial (u : K) n := by
   simp [laurentQuantumFactorial_def, quantumFactorial_def, laurentEval_laurentQuantumInteger hu]
 
-/-- At `v = 1` the Laurent quantum factorial `[n]_v!` is the factorial `n!`. -/
+/-- At $`v = 1` the Laurent quantum factorial $`[n]_v!` is the factorial $`n!`. -/
 @[simp]
 theorem laurentEval_one_laurentQuantumFactorial {A : Type*} [CommRing A] (n : ℕ) :
     laurentEval (1 : Aˣ) (laurentQuantumFactorial n) = n.factorial := by
   simp [laurentQuantumFactorial_def, ← prod_range_add_one_eq_factorial]
 
-/-- The Laurent quantum factorial `[n]_v!` is nonzero, since its value at `v = 1` is `n!`. -/
+/-- The Laurent quantum factorial $`[n]_v!` is nonzero, since its value at $`v = 1` is $`n!`. -/
 theorem laurentQuantumFactorial_ne_zero (n : ℕ) : laurentQuantumFactorial n ≠ 0 := fun h => by
   simpa [n.factorial_ne_zero] using congrArg (laurentEval (1 : ℤˣ)) h
 

@@ -10,6 +10,8 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Braiding
 public import TauCeti.QuantumGroups.HalfAlgebra.Serre.Coproduct
 public import TauCeti.RingTheory.GradedAlgebra.BraidedTensorProduct.Hopf
 
+set_option doc.verso true
+
 /-!
 # The underlying coalgebra and antipode of the Serre half
 
@@ -18,7 +20,7 @@ Serre half. The weighted reversal is its two-sided convolution inverse of the id
 with respect to multiplication of the Serre half. The calculation uses the primitive
 generator coproduct and the twisted reversed-product rule.
 
-See G. Lusztig, *Introduction to Quantum Groups*, §1.2, for the twisted coproduct.
+See G. Lusztig, _Introduction to Quantum Groups_, §1.2, for the twisted coproduct.
 -/
 
 public section

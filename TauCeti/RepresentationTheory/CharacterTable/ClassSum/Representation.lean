@@ -7,30 +7,33 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Basic
 public import Mathlib.RepresentationTheory.Character
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a class sum on a representation
 
-A representation of a finite group `G` extends to the group algebra, so each class sum `K_C` acts
+A representation of a finite group $`G` extends to the group algebra, so each class sum $`K_C` acts
 on it. This file computes that action and its trace: the action is the sum of the actions of the
 members of the class, and, the character being constant on a conjugacy class, the trace is the size
 of the class times the character value there.
 
 Neither statement needs irreducibility or an algebraically closed field; they are the traces that
 turn the defining scalar identity of a central character into the class-sum formula
-`ωᵪ(K_C) · χ(1) = |C| · χ(g)`.
+$`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g)`.
 
 ## Main statements
 
-* `TauCeti.Representation.asAlgebraHom_classSum`: a class sum acts by the sum of the actions of the
-  elements of the class.
-* `TauCeti.Representation.trace_asAlgebraHom_classSum`: the trace of that action is
-  `|C| · χ(g)` for any `g` in `C`.
+* {forward}`TauCeti.Representation.asAlgebraHom_classSum`: a class sum acts by the sum of the
+  actions of the elements of the class.
+* {forward}`TauCeti.Representation.trace_asAlgebraHom_classSum`: the trace of that action is
+  $`|C| \cdot \chi(g)` for any $`g` in $`C`.
 
 ## Implementation notes
 
-These declarations live in `TauCeti.Representation`, not in the root `Representation` namespace, so
-dot notation on a representation does not reach them.
+These declarations live in the TauCeti.Representation namespace, not in the root
+{name}`Representation` namespace, so dot notation on a representation does not reach them.
 -/
 
 public section

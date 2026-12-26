@@ -13,39 +13,44 @@ import TauCeti.Algebra.MonoidAlgebra.Cyclic
 import TauCeti.LinearAlgebra.LinearIndependent.Evaluation
 import TauCeti.RepresentationTheory.Character.LinearIndependent
 import TauCeti.RepresentationTheory.CharacterTable.Values
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of the irreducible Brauer characters
 
-Let `k` be an algebraically closed field of characteristic `p`, `G` a finite group, and
-`τ : rootsOfUnity m k ≃* rootsOfUnity m L` an identification of the `m`-th roots of unity of `k`
-with those of a field `L` of characteristic zero (the case of interest is `L = ℂ`), where `m` is
-divisible by the order of every `p`-regular element of `G`. Then the Brauer characters of pairwise
-inequivalent irreducible representations of `G` over `k` are linearly independent over `L` as
-functions on the `p`-regular elements (`TauCeti.linearIndependent_brauerCharacter`).
+Let $`k` be an algebraically closed field of characteristic $`p`, $`G` a finite group, and $`\tau` :
+{forward_lean}`rootsOfUnity m k ≃* rootsOfUnity m L` an identification of the $`m`-th roots of unity
+of $`k` with those of a field $`L` of characteristic zero (the case of interest is
+$`L = \mathbb{C}`), where $`m` is divisible by the order of every $`p`-regular element of $`G`. Then
+the Brauer characters of pairwise inequivalent irreducible representations of $`G` over $`k` are
+linearly independent over $`L` as functions on the $`p`-regular elements
+({forward}`TauCeti.linearIndependent_brauerCharacter`).
 
-The proof compares the Brauer character with the ordinary trace over `k`. Both are images of one
-element of the integral group ring `ℤ[μ_m(k)]` of the roots of unity: at a `p`-regular `g`, the sum
-of the classes of the eigenvalues of `ρ g`. The Brauer character is its image under the ring
-homomorphism `ℤ[μ_m(k)] → L` induced by `τ`, and the trace its image under the homomorphism
-`ℤ[μ_m(k)] → k` induced by the inclusion. Every element killed by the first is killed by the second
-(`TauCeti.ker_lift_rootsOfUnity_le`): an integral polynomial vanishing at the primitive root
-`τ ζ` of characteristic zero is divisible by the cyclotomic polynomial, which vanishes at `ζ`. In
-characteristic `p` the traces of the irreducibles are linearly independent on the `p`-regular
-elements (`TauCeti.linearIndependent_character_pRegular`), and linear independence passes from the
+The proof compares the Brauer character with the ordinary trace over $`k`. Both are images of one
+element of the integral group ring $`\mathbb{Z}[\mu_m(k)]` of the roots of unity: at a $`p`-regular
+$`g`, the sum of the classes of the eigenvalues of $`\rho g`. The Brauer character is its image
+under the ring homomorphism $`\mathbb{Z}[\mu_m(k)] \to L` induced by $`\tau`, and the trace its
+image under the homomorphism $`\mathbb{Z}[\mu_m(k)] \to k` induced by the inclusion. Every element
+killed by the first is killed by the second ({forward}`TauCeti.ker_lift_rootsOfUnity_le`): an
+integral polynomial vanishing at the primitive root $`\tau \zeta` of characteristic zero is
+divisible by the cyclotomic polynomial, which vanishes at $`\zeta`. In characteristic $`p` the
+traces of the irreducibles are linearly independent on the $`p`-regular elements
+({name}`TauCeti.linearIndependent_character_pRegular`), and linear independence passes from the
 reductions to the lifts along homomorphisms with nested kernels
-(`LinearIndependent.map_of_ker_le`).
+({name}`LinearIndependent.map_of_ker_le`).
 
 ## Main results
 
-* `TauCeti.ker_lift_rootsOfUnity_le`: an integral combination of `m`-th roots of unity of `k`
-  whose `τ`-lift vanishes in a field of characteristic zero already vanishes in `k`.
-* `TauCeti.linearIndependent_brauerCharacter`: **the irreducible Brauer characters are linearly
-  independent.**
+* {forward}`TauCeti.ker_lift_rootsOfUnity_le`: an integral combination of $`m`-th roots of unity of
+  $`k` whose $`\tau`-lift vanishes in a field of characteristic zero already vanishes in $`k`.
+* {forward}`TauCeti.linearIndependent_brauerCharacter`: *the irreducible Brauer characters are
+  linearly independent.*
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   Theorem 10.2.2, p. 176.
 -/
 
@@ -57,11 +62,11 @@ namespace TauCeti
 
 variable {k L : Type*} [Field k] [Field L] {m : ℕ} [NeZero m]
 
-/-- **Relations among lifted roots of unity reduce.** Let `τ` identify the `m`-th roots of unity
-of a field `k` with those of a field `L` of characteristic zero. An integral combination of `m`-th
-roots of unity of `k` whose image under `τ` vanishes in `L` already vanishes in `k`: the kernel of
-`ℤ[μ_m(k)] → L`, induced by `τ`, lies in the kernel of `ℤ[μ_m(k)] → k`, induced by the
-inclusion. -/
+/-- *Relations among lifted roots of unity reduce.* Let {lean}`τ` identify the {lean}`m`-th roots of
+unity of a field {lean}`k` with those of a field {lean}`L` of characteristic zero. An integral
+combination of {lean}`m`-th roots of unity of {lean}`k` whose image under {lean}`τ` vanishes in
+{lean}`L` already vanishes in {lean}`k`: the kernel of $`\mathbb{Z}[\mu_m(k)] \to L`, induced by
+{lean}`τ`, lies in the kernel of $`\mathbb{Z}[\mu_m(k)] \to k`, induced by the inclusion. -/
 theorem ker_lift_rootsOfUnity_le [CharZero L] (τ : rootsOfUnity m k ≃* rootsOfUnity m L) :
     RingHom.ker (MonoidAlgebra.lift ℤ L (rootsOfUnity m k)
         ((Units.coeHom L).comp ((rootsOfUnity m L).subtype.comp τ.toMonoidHom)) :
@@ -94,12 +99,13 @@ theorem ker_lift_rootsOfUnity_le [CharZero L] (τ : rootsOfUnity m k ≃* rootsO
   rw [map_mul, aeval_def, eval₂_eq_eval_map, map_cyclotomic, (hζk.isRoot_cyclotomic hn).eq_zero,
     zero_mul]
 
-/-- **The irreducible Brauer characters are linearly independent.** Let `k` be an algebraically
-closed field of characteristic `p`, `G` a finite group, and `τ` an identification of the `m`-th
-roots of unity of `k` with those of a field `L` of characteristic zero, where the order of every
-`p`-regular element of `G` divides `m`. Then the Brauer characters of pairwise inequivalent
-irreducible representations of `G` over `k` are linearly independent over `L` as functions on the
-`p`-regular elements of `G`. -/
+/-- *The irreducible Brauer characters are linearly independent.* Let {lean}`k` be an algebraically
+closed field of characteristic {lean}`p`, {lean}`G` a finite group, and {lean}`τ` an identification
+of the {lean}`m`-th roots of unity of {lean}`k` with those of a field {lean}`L` of characteristic
+zero, where the order of every {lean}`p`-regular element of {lean}`G` divides {lean}`m`. Then the
+Brauer characters of pairwise inequivalent irreducible representations of {lean}`G` over {lean}`k`
+are linearly independent over {lean}`L` as functions on the {lean}`p`-regular elements of {lean}`G`.
+-/
 theorem linearIndependent_brauerCharacter {G : Type*} [Group G] [Finite G] [IsAlgClosed k]
     [CharZero L] (p : ℕ) [Fact p.Prime] [CharP k p]
     (hdvd : ∀ g : G, p.Coprime (orderOf g) → orderOf g ∣ m)

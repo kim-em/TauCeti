@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Solver
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.IntegerChecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integer certificates in the cyclotomic Dixon solver
@@ -16,17 +19,17 @@ Integer entries embed as constant power-basis vectors, so the balanced residue c
 exactly the bound on the absolute values of the integral central-character entries. No bound
 on the ordinary entries or separate choice of conjugate-row alignments is needed.
 
-`TauCeti.ClassData.IsIntegerCharacterTableSpec.isSome_dixonCyclotomicCharacterTable` proves
+{forward}`TauCeti.ClassData.IsIntegerCharacterTableSpec.isSome_dixonCyclotomicCharacterTable` proves
 success at any Dixon prime large enough for these central entries.
-`TauCeti.ClassData.isSome_characterTableDixon?_of_isSome` transfers this criterion to the
+{name}`TauCeti.ClassData.isSome_characterTableDixon?_of_isSome` transfers this criterion to the
 assembled algorithm when the prime search produces the supplied prime data within its budget.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik **10**
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik *10*
   (1967), 446–450.
-* G. J. A. Schneider, *Dixon's character table algorithm revisited*, Journal of Symbolic
-  Computation **9** (1990), 601–606.
+* G. J. A. Schneider, _Dixon's character table algorithm revisited_, Journal of Symbolic
+  Computation *9* (1990), 601–606.
 -/
 
 public section

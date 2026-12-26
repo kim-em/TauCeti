@@ -7,36 +7,41 @@ module
 
 public import Mathlib.Analysis.Complex.Polynomial.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.CentralCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The block congruence of complex characters
 
-Let `M` be an ideal of the algebraic integers `integralClosure ℤ ℂ`. Two functions
-`χ ψ : G → ℂ` are in the relation `TauCeti.SameBlock M χ ψ` when, for every `g ∈ G` with conjugacy
-class `C`, the number `|C| (χ(g)/χ(1) − ψ(g)/ψ(1))` is an algebraic integer lying in `M`.
+Let $`M` be an ideal of the algebraic integers {lean}`integralClosure ℤ ℂ`. Two functions
+$`\chi \psi : G \to \mathbb{C}` are in the relation {forward}`TauCeti.SameBlock` modulo $`M`
+when, for every $`g \in G` with conjugacy class $`C`, the number
+$`|C| (\chi(g)/\chi(1) - \psi(g)/\psi(1))` is an algebraic integer lying in $`M`.
 
-For the characters of irreducible complex representations, `|C| χ(g)/χ(1)` is the value
-`ω_χ(K_C)` of the central character on the class sum, an algebraic integer, so the relation is the
-congruence of central characters modulo `M` (`TauCeti.sameBlock_character_iff`). For `M` maximal
-with `p ∈ M` this is the congruence that defines the `p`-blocks of irreducible characters, with the
-residue field of a `p`-modular system replaced by the algebraic integers modulo `M`.
+For the characters of irreducible complex representations, $`|C| \chi(g)/\chi(1)` is the value
+$`\omega_{\chi}(K_C)` of the central character on the class sum, an algebraic integer, so the
+relation is the congruence of central characters modulo $`M`
+({forward}`TauCeti.sameBlock_character_iff`). For $`M` maximal with $`p \in M` this is the
+congruence that defines the $`p`-blocks of irreducible characters, with the residue field of a
+$`p`-modular system replaced by the algebraic integers modulo $`M`.
 
-The relation is an equivalence relation on all functions `G → ℂ`, for every ideal `M`
-(`TauCeti.SameBlock.setoid`), and it is monotone in `M`.
+The relation is an equivalence relation on all functions $`G \to \mathbb{C}`, for every ideal $`M`
+({forward}`TauCeti.SameBlock.setoid`), and it is monotone in $`M`.
 
 ## Main definitions
 
-* `TauCeti.SameBlock M χ ψ`: the block congruence of `χ` and `ψ` modulo `M`.
+* {forward}`TauCeti.SameBlock`: the block congruence of $`\chi` and $`\psi` modulo $`M`.
 
 ## Main results
 
-* `TauCeti.SameBlock.setoid`: the block congruence is an equivalence relation.
-* `TauCeti.sameBlock_character_iff`: for irreducible complex representations it is the congruence
-  of the central characters on the class sums modulo `M`.
+* {forward}`TauCeti.SameBlock.setoid`: the block congruence is an equivalence relation.
+* {forward}`TauCeti.sameBlock_character_iff`: for irreducible complex representations it is the
+  congruence of the central characters on the class sums modulo $`M`.
 
 ## References
 
-* B. Sambale, *Blocks of Finite Groups and Their Invariants*, Lecture Notes in Mathematics 2127,
+* B. Sambale, _Blocks of Finite Groups and Their Invariants_, Lecture Notes in Mathematics 2127,
   Definition 1.6, p. 15.
 -/
 
@@ -52,10 +57,10 @@ section Monoid
 
 variable [Monoid G]
 
-/-- The **block congruence** of complex functions on `G` modulo an ideal `M` of the algebraic
-integers: for every `g ∈ G` with conjugacy class `C`, the number `|C| (χ(g)/χ(1) − ψ(g)/ψ(1))` is
-(the image of) an element of `M`. For irreducible characters and `M` maximal with `p ∈ M` its
-classes are the `p`-blocks. -/
+/-- The *block congruence* of complex functions on {lean}`G` modulo an ideal {lean}`M` of the
+algebraic integers: for every $`g \in G` with conjugacy class $`C`, the number
+$`|C| (\chi(g)/\chi(1) - \psi(g)/\psi(1))` is (the image of) an element of {lean}`M`. For
+irreducible characters and {lean}`M` maximal with $`p \in M` its classes are the $`p`-blocks. -/
 def SameBlock (M : Ideal (integralClosure ℤ ℂ)) (χ ψ : G → ℂ) : Prop :=
   ∀ g : G, ∃ x ∈ M, (x : ℂ) = Nat.card (ConjClasses.mk g).carrier * (χ g / χ 1 - ψ g / ψ 1)
 
@@ -106,10 +111,10 @@ variable [Group G] {V W : Type*} [AddCommGroup V] [Module ℂ V]
   [FiniteDimensional ℂ V] [AddCommGroup W] [Module ℂ W] [FiniteDimensional ℂ W]
   (ρ : Representation ℂ G V) (σ : Representation ℂ G W) [ρ.IsIrreducible] [σ.IsIrreducible]
 
-/-- **The block congruence of irreducible characters is the congruence of central characters.**
-Two irreducible complex characters are in the block congruence modulo `M` exactly when, on every
-class sum `K_C`, the difference `ω_χ(K_C) − ω_ψ(K_C)` of their central characters is (the image of)
-an element of `M`. -/
+/-- *The block congruence of irreducible characters is the congruence of central characters.* Two
+irreducible complex characters are in the block congruence modulo {lean}`M` exactly when, on every
+class sum $`K_C`, the difference $`\omega_{\chi}(K_C) - \omega_{\psi}(K_C)` of their central
+characters is (the image of) an element of {lean}`M`. -/
 theorem sameBlock_character_iff [Fintype G] [DecidableEq G] :
     SameBlock M ρ.character σ.character ↔ ∀ C : ConjClasses G, ∃ x ∈ M, (x : ℂ) =
       Representation.centralCharacter ρ (classSumCenter C) -

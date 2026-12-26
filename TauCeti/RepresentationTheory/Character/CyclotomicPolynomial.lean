@@ -9,12 +9,14 @@ public import TauCeti.RepresentationTheory.CharacterTable.Values
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.Character.Basic
 
+set_option doc.verso true
+
 /-!
 # Polynomial expressions for finite-order character values
 
-At an element of order dividing `n`, a character is the evaluation of an integer polynomial
-at a primitive `n`-th root of unity. Evaluation of the same polynomial at `1` gives the
-dimension. This keeps track of the dimension when specializing roots of unity to `1`.
+At an element of order dividing $`n`, a character is the evaluation of an integer polynomial
+at a primitive $`n`-th root of unity. Evaluation of the same polynomial at $`1` gives the
+dimension. This keeps track of the dimension when specializing roots of unity to $`1`.
 -/
 
 public section
@@ -23,8 +25,8 @@ open Polynomial
 
 namespace Representation
 
-/-- At an element killed by the `n`-th power, a character is a sum of powers of a primitive
-`n`-th root. The polynomial recording those powers evaluates at `1` to the dimension. -/
+/-- At an element killed by the {lean}`n`-th power, a character is a sum of powers of a primitive
+{lean}`n`-th root. The polynomial recording those powers evaluates at $`1` to the dimension. -/
 theorem exists_aeval_eq_character_and_eval_one_eq_finrank {k G V : Type*} [Field k] [Monoid G]
     [AddCommGroup V] [Module k V] (ρ : Representation k G V)
     {g : G} {n : ℕ} [NeZero n] {ζ : k} (hζ : IsPrimitiveRoot ζ n)

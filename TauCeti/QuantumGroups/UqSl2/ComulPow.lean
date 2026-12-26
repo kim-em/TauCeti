@@ -7,30 +7,36 @@ module
 
 public import TauCeti.QuantumGroups.QuantumInteger.Binomial
 public import TauCeti.QuantumGroups.UqSl2.Hopf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Coproducts of powers of the root generators of `U_q(sl₂)`
+# Coproducts of powers of the root generators of $`U_q(sl_2)`
 
-In `UqSl2 q ⊗ UqSl2 q`, the two summands of `ΔE = E ⊗ 1 + K ⊗ E` satisfy
-`(K ⊗ E) (E ⊗ 1) = q² (E ⊗ 1) (K ⊗ E)`, and the two summands of `ΔF = F ⊗ K⁻¹ + 1 ⊗ F` satisfy
-`(F ⊗ K⁻¹) (1 ⊗ F) = q² (1 ⊗ F) (F ⊗ K⁻¹)`. The `q`-binomial theorem therefore expands the
-coproducts of their powers, with the symmetric quantum binomial coefficients `[r choose s]_q`:
+In $`\operatorname{UqSl2}(q) \otimes \operatorname{UqSl2}(q)`, the two summands of
+$`\Delta E = E \otimes 1 + K \otimes E` satisfy
+$`(K \otimes E) (E \otimes 1) = q^2 (E \otimes 1) (K \otimes E)`, and the two summands of
+$`\Delta F = F \otimes K^{-1} + 1 \otimes F` satisfy
+$`(F \otimes K^{-1}) (1 \otimes F) = q^2 (1 \otimes F) (F \otimes K^{-1})`. The $`q`-binomial
+theorem therefore expands the coproducts of their powers, with the symmetric quantum binomial
+coefficients $`\left[\begin{matrix} r \\ s \end{matrix}\right]_q`:
 
-* `Δ(E^r) = ∑_(s=0)^r q^(s(r-s)) [r choose s]_q E^s K^(r-s) ⊗ E^(r-s)`;
-* `Δ(F^r) = ∑_(s=0)^r q^(s(r-s)) [r choose s]_q F^(r-s) ⊗ F^s K^(-(r-s))`.
+* $`\Delta(E^r) = \sum_{s=0}^{r} q^{s(r-s)} \left[\begin{matrix} r \\ s \end{matrix}\right]_q E^s K^{r-s} \otimes E^{r-s}`;
+* $`\Delta(F^r) = \sum_{s=0}^{r} q^{s(r-s)} \left[\begin{matrix} r \\ s \end{matrix}\right]_q F^{r-s} \otimes F^s K^{-(r-s)}`.
 
-These formulas give the action of `E^r` and `F^r` on tensor products of modules.
+These formulas give the action of $`E^r` and $`F^r` on tensor products of modules.
 
 ## Main results
 
-* `TauCeti.UqSl2.comul_e_pow`: the coproduct of `E^r`.
-* `TauCeti.UqSl2.comul_f_pow`: the coproduct of `F^r`.
+* {forward}`TauCeti.UqSl2.comul_e_pow`: the coproduct of $`E^r`.
+* {forward}`TauCeti.UqSl2.comul_f_pow`: the coproduct of $`F^r`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section IV.2, for the
-  `q`-binomial formula.
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the coproduct conventions.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section IV.2, for the
+  $`q`-binomial formula.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the coproduct conventions.
 -/
 
 public section
@@ -44,7 +50,8 @@ namespace TauCeti.UqSl2
 variable (q : ℂ) [Fact (q ≠ 0)]
 
 /-- The coproduct of a power of the raising generator:
-`Δ(E^r) = ∑_(s=0)^r q^(s(r-s)) [r choose s]_q E^s K^(r-s) ⊗ E^(r-s)`. -/
+$`\Delta(E^r) = \sum_{s=0}^{r} q^{s(r-s)} \left[\begin{matrix} r \\ s \end{matrix}\right]_q E^s K^{r-s} \otimes E^{r-s}`.
+-/
 theorem comul_e_pow (r : ℕ) :
     Coalgebra.comul (R := ℂ) (e q ^ r) = ∑ s ∈ Finset.range (r + 1),
       (q ^ (s * (r - s)) * quantumBinomial q r s) •
@@ -55,7 +62,8 @@ theorem comul_e_pow (r : ℕ) :
   · simp [tmul_mul_tmul, k_mul_e, TensorProduct.smul_tmul']
 
 /-- The coproduct of a power of the lowering generator:
-`Δ(F^r) = ∑_(s=0)^r q^(s(r-s)) [r choose s]_q F^(r-s) ⊗ F^s K^(-(r-s))`. -/
+$`\Delta(F^r) = \sum_{s=0}^{r} q^{s(r-s)} \left[\begin{matrix} r \\ s \end{matrix}\right]_q F^{r-s} \otimes F^s K^{-(r-s)}`.
+-/
 theorem comul_f_pow (r : ℕ) :
     Coalgebra.comul (R := ℂ) (f q ^ r) = ∑ s ∈ Finset.range (r + 1),
       (q ^ (s * (r - s)) * quantumBinomial q r s) •

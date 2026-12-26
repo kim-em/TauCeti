@@ -9,49 +9,55 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Projection
 public import TauCeti.QuantumGroups.UqSl2.Dual.LadderModule
 
 import TauCeti.Algebra.Ring.Int.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trivial Clebsch–Gordan channel and duality
 
-At a generic parameter `q`, the tensor square `L_m^ε ⊗ L_m^ε` of a signed ladder module contains
-the trivial module exactly once, as its last Clebsch–Gordan channel `j = m`, spanned by the
-highest vector `w_m = ∑_i α_i v_i ⊗ v_(m - i)` of weight `1`. This file identifies the
-coevaluation and the evaluation of the right dual of `L_m^ε` with the inclusion of that channel
-and the projection onto it, once the contragredient module is identified with `L_m^ε` by
-`LadderModule.hopfDualEquiv` (the module form of `LadderModule.contragredientEquiv`).
+At a generic parameter $`q`, the tensor square $`L_m^{\varepsilon} \otimes L_m^{\varepsilon}` of a
+signed ladder module contains the trivial module exactly once, as its last Clebsch–Gordan channel
+$`j = m`, spanned by the highest vector $`w_m = \sum_i \alpha_i v_i \otimes v_{m - i}` of weight
+$`1`. This file identifies the coevaluation and the evaluation of the right dual of
+$`L_m^{\varepsilon}` with the inclusion of that channel and the projection onto it, once the
+contragredient module is identified with $`L_m^{\varepsilon}` by
+{name (full := TauCeti.UqSl2.LadderModule.hopfDualEquiv)}`LadderModule.hopfDualEquiv` (the module
+form of
+{name (full := TauCeti.UqSl2.LadderModule.contragredientEquiv)}`LadderModule.contragredientEquiv`).
 
-Write `C : L_m^ε ≃ (L_m^ε)*` for that isomorphism. The results are:
+Write $`C : L_m^{\varepsilon} \simeq (L_m^{\varepsilon})^*` for that isomorphism. The results are:
 
-* invariant vectors and invariant functionals of `L_m^ε ⊗ L_m^ε` only see the trivial channel:
-  an invariant vector is a multiple of `w_m`, and an invariant functional `g` is
-  `g(w_m)` times the coordinate of the channel projection;
-* the coevaluation `1 ↦ ∑_i b_i ⊗ b^i`, followed by `C⁻¹` on the second factor, is
-  `(-ε)^m q^(-m) w_m`;
-* the evaluation `φ ⊗ v ↦ φ(v)`, precomposed with `C` on the first factor, is `q^m [m + 1]_q`
-  times the coordinate of the projection onto the trivial channel.
+* invariant vectors and invariant functionals of $`L_m^{\varepsilon} \otimes L_m^{\varepsilon}` only
+  see the trivial channel: an invariant vector is a multiple of $`w_m`, and an invariant functional
+  $`g` is $`g(w_m)` times the coordinate of the channel projection;
+* the coevaluation $`1 \mapsto \sum_i b_i \otimes b^i`, followed by $`C^{-1}` on the second factor,
+  is $`(-\varepsilon)^m q^{-m} w_m`;
+* the evaluation $`\varphi \otimes v \mapsto \varphi(v)`, precomposed with $`C` on the first factor,
+  is $`q^m [m + 1]_q` times the coordinate of the projection onto the trivial channel.
 
-The two scalars come from the corner entry `C(v_m)(v₀) = (-ε)^m q^m` and from the identity
-`α_i C(v_i)(v_(m - i)) = q^(2i)`, whose sum over `i` is `q^m [m + 1]_q`.
+The two scalars come from the corner entry $`C(v_m)(v_0) = (-\varepsilon)^m q^m` and from the
+identity $`\alpha_i C(v_i)(v_{m - i}) = q^{2i}`, whose sum over $`i` is $`q^m [m + 1]_q`.
 
-The coevaluation `TauCeti.BialgebraModule.dualCoeval` and the evaluation
-`TauCeti.BialgebraModule.dualEval` are the underlying maps of the right duality of
-`TauCeti.FiniteHopfModuleCat.instRightRigidCategory`.
+The coevaluation {name}`TauCeti.BialgebraModule.dualCoeval` and the evaluation
+{name}`TauCeti.BialgebraModule.dualEval` are the underlying maps of the right duality of
+{name (scope := "TauCeti.Algebra.Category.FiniteHopfModuleCat.RightRigid")}`TauCeti.FiniteHopfModuleCat.instRightRigidCategory`.
 
 ## Main results
 
-* `TauCeti.UqSl2.eq_basis_repr_clebschGordanProjection_smul_of_forall_smul_eq`: an invariant
-  vector of `L_m^ε ⊗ L_m^ε` is a multiple of `w_m`.
-* `TauCeti.UqSl2.apply_eq_basis_repr_clebschGordanProjection_smul`: an invariant functional
+* {forward}`TauCeti.UqSl2.eq_basis_repr_clebschGordanProjection_smul_of_forall_smul_eq`: an
+  invariant vector of $`L_m^{\varepsilon} \otimes L_m^{\varepsilon}` is a multiple of $`w_m`.
+* {forward}`TauCeti.UqSl2.apply_eq_basis_repr_clebschGordanProjection_smul`: an invariant functional
   factors through the projection onto the trivial channel.
-* `TauCeti.UqSl2.tensorMap_hopfDualEquiv_symm_dualCoeval`: coevaluation is the trivial
-  Clebsch–Gordan vector, up to `(-ε)^m q^(-m)`.
-* `TauCeti.UqSl2.trivialEquiv_dualEval_tensorMap_hopfDualEquiv`: evaluation is the trivial
-  channel coordinate, up to `q^m [m + 1]_q`.
+* {forward}`TauCeti.UqSl2.tensorMap_hopfDualEquiv_symm_dualCoeval`: coevaluation is the trivial
+  Clebsch–Gordan vector, up to $`(-\varepsilon)^m q^{-m}`.
+* {forward}`TauCeti.UqSl2.trivialEquiv_dualEval_tensorMap_hopfDualEquiv`: evaluation is the trivial
+  channel coordinate, up to $`q^m [m + 1]_q`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XIV, for the
-  Clebsch–Gordan decomposition and duality of the modules `V_(ε,n)`.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XIV, for the
+  Clebsch–Gordan decomposition and duality of the modules $`V_{\varepsilon,n}`.
 -/
 
 public noncomputable section
@@ -63,8 +69,8 @@ open BialgebraModule LadderModule
 variable {q : ℂ} [Fact (q ≠ 0)] {m : ℕ} {ε : ℤˣ}
 
 omit [Fact (q ≠ 0)] in
-/-- The weight `εδ q^(m + n - 2j)` of a Clebsch–Gordan vector of `L_m^ε ⊗ L_m^ε` is not `1`
-outside the trivial channel `j = m`. -/
+/-- The weight $`\varepsilon\delta q^{m + n - 2j}` of a Clebsch–Gordan vector of
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}` is not $`1` outside the trivial channel $`j = m`. -/
 private theorem units_mul_self_mul_zpow_ne_one (hq : IsGenericQuantumParameter q)
     {j : Fin (min m m + 1)} (hj : j ≠ ⟨m, by simp⟩) :
     ((ε * ε : ℤˣ) : ℂ) * q ^ ((m : ℤ) + m - 2 * (j : ℕ)) ≠ 1 := by
@@ -76,9 +82,10 @@ private theorem units_mul_self_mul_zpow_ne_one (hq : IsGenericQuantumParameter q
     show (m : ℤ) + m - 2 * (j : ℕ) = ((2 * (m - j) : ℕ) : ℤ) by omega, zpow_natCast]
   exact hq.pow_ne_one (by omega)
 
-/-- At a generic parameter, an invariant vector `x` of `L_m^ε ⊗ L_m^ε`, one on which `U_q` acts
-through the counit, is a multiple of the trivial-channel Clebsch–Gordan vector `w_m`: the
-multiple is the coordinate of its projection onto that channel. -/
+/-- At a generic parameter, an invariant vector {lean}`x` of
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}`, one on which $`U_q` acts through the counit, is a
+multiple of the trivial-channel Clebsch–Gordan vector $`w_m`: the multiple is the coordinate of its
+projection onto that channel. -/
 theorem eq_basis_repr_clebschGordanProjection_smul_of_forall_smul_eq
     (hq : IsGenericQuantumParameter q)
     {x : Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q m ε)}
@@ -106,9 +113,10 @@ theorem eq_basis_repr_clebschGordanProjection_smul_of_forall_smul_eq
       omega
     rw [hproj, schurScalar_eq_zero_of_ne hq (.inl hne), zero_smul, map_zero]
 
-/-- At a generic parameter, an invariant functional `g` on `L_m^ε ⊗ L_m^ε`, that is a module map
-to the trivial module, is its value on the trivial-channel Clebsch–Gordan vector `w_m` times the
-coordinate of the projection onto that channel. -/
+/-- At a generic parameter, an invariant functional {lean}`g` on
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}`, that is a module map to the trivial module, is its
+value on the trivial-channel Clebsch–Gordan vector $`w_m` times the coordinate of the projection
+onto that channel. -/
 theorem apply_eq_basis_repr_clebschGordanProjection_smul (hq : IsGenericQuantumParameter q)
     (g : Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q m ε) →ₗ[UqSl2 q]
       Trivial ℂ (UqSl2 q))
@@ -124,8 +132,9 @@ theorem apply_eq_basis_repr_clebschGordanProjection_smul (hq : IsGenericQuantumP
     apply_eq_zero_of_mem_weightSpace g (units_mul_self_mul_zpow_ne_one hq hj)
       (clebschGordanVector_mem_weightSpace _), smul_zero]
 
-/-- The reversed-diagonal entries `κ_i = C(v_i)(v_(m - i))` of the contragredient isomorphism
-satisfy `[i + 1]_q κ_(i+1) = -ε q^(2i + 2 - m) [m - i]_q κ_i`, by the action of `F`. -/
+/-- The reversed-diagonal entries $`\kappa_i = C(v_i)(v_{m - i})` of the contragredient isomorphism
+satisfy $`[i + 1]_q \kappa_{i+1} = -\varepsilon q^{2i + 2 - m} [m - i]_q \kappa_i`, by the action of
+$`F`. -/
 private theorem quantumInteger_mul_contragredientEquiv_vec_succ
     (hq : IsGenericQuantumParameter q) (i : ℕ) :
     quantumInteger q ((i : ℤ) + 1) *
@@ -141,8 +150,8 @@ private theorem quantumInteger_mul_contragredientEquiv_vec_succ
     show (m : ℤ) - 2 * ((m : ℤ) - (i + 1)) = 2 * i + 2 - m by ring] at h
   exact h
 
-/-- The products `α_i κ_i` of the trivial-channel Clebsch–Gordan coefficients with the
-reversed-diagonal entries of the contragredient isomorphism are `q^(2i)`. -/
+/-- The products $`\alpha_i \kappa_i` of the trivial-channel Clebsch–Gordan coefficients with the
+reversed-diagonal entries of the contragredient isomorphism are $`q^{2i}`. -/
 private theorem clebschGordanCoeff_mul_contragredientEquiv_vec (hq : IsGenericQuantumParameter q)
     {i : ℕ} (hi : i ≤ m) :
     clebschGordanCoeff q m m ε m i *
@@ -174,8 +183,9 @@ private theorem clebschGordanCoeff_mul_contragredientEquiv_vec (hq : IsGenericQu
         quantumInteger q ((m : ℤ) - i) * q ^ (2 * i)) * hε +
       (quantumInteger q ((i : ℤ) + 1) * quantumInteger q ((m : ℤ) - i) * q ^ (2 * i)) * hqq
 
-/-- The functional `v ⊗ w ↦ (v₀-coordinate of v) · C(w)(v₀)` on `L_m^ε ⊗ L_m^ε`, used to read off
-the scalar relating coevaluation and the trivial-channel Clebsch–Gordan vector. -/
+/-- The functional $`v \otimes w \mapsto (v_0\text{-coordinate of } v) \cdot C(w)(v_0)` on
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}`, used to read off the scalar relating coevaluation
+and the trivial-channel Clebsch–Gordan vector. -/
 private def coevalCoord (hq : IsGenericQuantumParameter q) :
     Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q m ε) →ₗ[ℂ] ℂ :=
   (TensorProduct.lid ℂ ℂ).toLinearMap ∘ₗ
@@ -188,8 +198,8 @@ private theorem coevalCoord_tmul (hq : IsGenericQuantumParameter q) (v w : Ladde
       (basis q m ε).coord 0 v * contragredientEquiv hq w (vec q m ε 0) := by
   simp [coevalCoord]
 
-/-- On the coevaluation vector, after `C⁻¹` on the second factor, the functional
-`coevalCoord` is `r`, by the dual-basis expansion of `v₀`. -/
+/-- On the coevaluation vector, after $`C^{-1}` on the second factor, the functional
+{name}`coevalCoord` is {lean}`r`, by the dual-basis expansion of $`v_0`. -/
 private theorem coevalCoord_tensorMap_dualCoeval (hq : IsGenericQuantumParameter q)
     (r : Trivial ℂ (UqSl2 q)) :
     coevalCoord hq (tensorMap ℂ (UqSl2 q) LinearMap.id
@@ -198,8 +208,8 @@ private theorem coevalCoord_tensorMap_dualCoeval (hq : IsGenericQuantumParameter
   simp [dualCoeval_apply_eq_sum ℂ (UqSl2 q) _ (basis q m ε), coevalCoord_tmul,
     hopfDualEquiv_symm_apply, Module.Basis.coord_apply]
 
-/-- On the trivial-channel Clebsch–Gordan vector the functional `coevalCoord` is the corner
-entry `C(v_m)(v₀) = (-ε)^m q^m`. -/
+/-- On the trivial-channel Clebsch–Gordan vector the functional {name}`coevalCoord` is the corner
+entry $`C(v_m)(v_0) = (-\varepsilon)^m q^m`. -/
 private theorem coevalCoord_clebschGordanVector (hq : IsGenericQuantumParameter q) :
     coevalCoord hq (clebschGordanVector q m ε m ε m) = (-(ε : ℂ)) ^ m * q ^ m := by
   simp only [clebschGordanVector_def, map_sum, map_smul, coevalCoord_tmul, smul_eq_mul]
@@ -208,9 +218,10 @@ private theorem coevalCoord_clebschGordanVector (hq : IsGenericQuantumParameter 
   · have h0 : (0 : ℤ) ≠ i := by omega
     simp [Module.Basis.coord_apply, basis_repr_vec, h0]
 
-/-- At a generic parameter, the coevaluation `1 ↦ ∑_i b_i ⊗ b^i` of the right dual of `L_m^ε`,
-followed by the inverse contragredient isomorphism `C⁻¹` on the second factor, is
-`(-ε)^m q^(-m)` times the trivial-channel Clebsch–Gordan vector `w_m` of `L_m^ε ⊗ L_m^ε`. -/
+/-- At a generic parameter, the coevaluation $`1 \mapsto \sum_i b_i \otimes b^i` of the right dual
+of $`L_m^{\varepsilon}`, followed by the inverse contragredient isomorphism $`C^{-1}` on the second
+factor, is $`(-\varepsilon)^m q^{-m}` times the trivial-channel Clebsch–Gordan vector $`w_m` of
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}`. -/
 theorem tensorMap_hopfDualEquiv_symm_dualCoeval (hq : IsGenericQuantumParameter q)
     (r : Trivial ℂ (UqSl2 q)) :
     tensorMap ℂ (UqSl2 q) LinearMap.id (hopfDualEquiv (m := m) (ε := ε) hq).symm.toLinearMap
@@ -240,10 +251,10 @@ theorem tensorMap_hopfDualEquiv_symm_dualCoeval (hq : IsGenericQuantumParameter 
   congr 1
   linear_combination (-s) * hprod
 
-/-- At a generic parameter, the evaluation `φ ⊗ v ↦ φ(v)` of the right dual of `L_m^ε`,
-precomposed with the contragredient isomorphism `C` on the first factor, is `q^m [m + 1]_q`
-times the coordinate of the projection of `L_m^ε ⊗ L_m^ε` onto its trivial Clebsch–Gordan
-channel. -/
+/-- At a generic parameter, the evaluation $`\varphi \otimes v \mapsto \varphi(v)` of the right dual
+of $`L_m^{\varepsilon}`, precomposed with the contragredient isomorphism $`C` on the first factor,
+is $`q^m [m + 1]_q` times the coordinate of the projection of
+$`L_m^{\varepsilon} \otimes L_m^{\varepsilon}` onto its trivial Clebsch–Gordan channel. -/
 theorem trivialEquiv_dualEval_tensorMap_hopfDualEquiv (hq : IsGenericQuantumParameter q)
     (y : Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q m ε)) :
     trivialEquiv ℂ (UqSl2 q) (dualEval ℂ (UqSl2 q) (LadderModule q m ε)

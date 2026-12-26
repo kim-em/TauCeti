@@ -10,57 +10,63 @@ public import TauCeti.LinearAlgebra.Matrix.SpecialOrthogonalGroup.Reflection
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Equivariance
 
 import Mathlib.GroupTheory.GroupAction.MultipleTransitivity
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The commutant of the orthogonal group on the tensor square
 
-Let `K` be a field and `V = Kⁿ` with its standard symmetric bilinear form. The Brauer algebra
-`B₂(n)` on two strands has three diagrams: the identity, the crossing `σ` and the cap-cup `e`. Its
-action `TauCeti.brauerActionOrth` on `V ⊗ V` sends them to the identity, the flip of the two tensor
-factors, and the map `x ⊗ y ↦ ⟨x, y⟩ ∑ⱼ eⱼ ⊗ eⱼ`. These operators commute with the diagonal action
-`g ↦ g ⊗ g` of the orthogonal group `O(n, K)` (`TauCeti.range_brauerActionOrth_le_centralizer`).
-This file proves the converse on two strands when `2 ≠ 0` in `K` and the unit circle of `K` has a
-point `(c, s)` with `c s ≠ 0`, in particular in characteristic zero: every operator on `V ⊗ V`
-commuting with every `g ⊗ g` is a combination of the identity, `σ` and `e`, so the image of `B₂(n)`
-is exactly the commutant of `O(n, K)`
-(`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one`, and
-`TauCeti.range_brauerActionOrth_two_eq_centralizer` in characteristic zero). This is the
+Let $`K` be a field and $`V = K^n` with its standard symmetric bilinear form. The Brauer algebra
+$`B_2(n)` on two strands has three diagrams: the identity, the crossing $`\sigma` and the cap-cup
+$`e`. Its action {name}`TauCeti.brauerActionOrth` on $`V \otimes V` sends them to the identity, the
+flip of the two tensor factors, and the map
+$`x \otimes y \mapsto \langle x, y \rangle \sum_j e_j \otimes e_j`. These operators commute with the
+diagonal action $`g \mapsto g \otimes g` of the orthogonal group $`O(n, K)`
+({name}`TauCeti.range_brauerActionOrth_le_centralizer`). This file proves the converse on two
+strands when $`2 \ne 0` in $`K` and the unit circle of $`K` has a point $`(c, s)` with $`c s \ne 0`,
+in particular in characteristic zero: every operator on $`V \otimes V` commuting with every
+$`g \otimes g` is a combination of the identity, $`\sigma` and $`e`, so the image of $`B_2(n)` is
+exactly the commutant of $`O(n, K)`
+({forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one`, and
+{forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer` in characteristic zero). This is the
 two-strand case of Brauer's description of the commutant of the orthogonal group on
-`V^{⊗k}`, the first fundamental theorem of invariant theory for `O(n)`.
+$`V^{\otimes k}`, the first fundamental theorem of invariant theory for $`O(n)`.
 
-The proof is a computation with the matrix `M` of such an operator in the monomial basis
-`eₐ ⊗ e_b`, using three kinds of orthogonal matrices.
+The proof is a computation with the matrix $`M` of such an operator in the monomial basis
+$`e_a \otimes e_b`, using three kinds of orthogonal matrices.
 
-* The diagonal reflections `diag(±1, …, ±1)` force `M` to vanish at every entry whose four indices
-  do not pair off. An entry `M_{(a,b),(c,d)}` can only be nonzero when `a = b` and `c = d`, when
-  `(a, b) = (c, d)`, or when `(a, b) = (d, c)`.
-* The permutation matrices make `M` invariant under renaming the indices, so on each of these
-  three patterns with two distinct indices `M` is constant. So `M = q • 1 + r • σ + p • e + y • Δ`,
-  where `Δ` is the diagonal projection onto the span of the `eₐ ⊗ eₐ`.
-* A reflection `g` with `g₀₀ g₀₁ ≠ 0` does not commute with `Δ`, so `y = 0`.
+* The diagonal reflections $`\operatorname{diag}(\pm1, \ldots, \pm1)` force $`M` to vanish at every
+  entry whose four indices do not pair off. An entry $`M_{(a,b),(c,d)}` can only be nonzero when
+  $`a = b` and $`c = d`, when $`(a, b) = (c, d)`, or when $`(a, b) = (d, c)`.
+* The permutation matrices make $`M` invariant under renaming the indices, so on each of these three
+  patterns with two distinct indices $`M` is constant. So
+  $`M = q \cdot 1 + r \cdot \sigma + p \cdot e + y \cdot \Delta`, where $`\Delta` is the diagonal
+  projection onto the span of the $`e_a \otimes e_a`.
+* A reflection $`g` with $`g_{00} g_{01} \ne 0` does not commute with $`\Delta`, so $`y = 0`.
 
-The last step needs such a reflection. Its entries come from a point `(c, s)` of the unit circle
-with `c s ≠ 0`, which exists over every field of characteristic zero, for instance `(3/5, 4/5)`;
-the diagonal reflections need `2 ≠ 0`. The unit-circle condition cannot be dropped: over `𝔽₃`
-with `n = 2` the orthogonal group consists of the signed permutation matrices, and `Δ` commutes
-with all of them without lying in the image of `B₂(2)`.
+The last step needs such a reflection. Its entries come from a point $`(c, s)` of the unit circle
+with $`c s \ne 0`, which exists over every field of characteristic zero, for instance $`(3/5, 4/5)`;
+the diagonal reflections need $`2 \ne 0`. The unit-circle condition cannot be dropped: over
+$`\mathbb{F}_3` with $`n = 2` the orthogonal group consists of the signed permutation matrices, and
+$`\Delta` commutes with all of them without lying in the image of $`B_2(2)`.
 
 ## Main results
 
-* `TauCeti.eq_and_eq_or_eq_or_eq_and_eq_of_forall_update_mul_eq`: when `2 ≠ 0`, if every sign
-  vector `Function.update 1 a (-1)` gives the same product of signs on two pairs of indices, the
-  four indices pair off.
-* `TauCeti.range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one`: over a field with
-  `2 ≠ 0` and a point `(c, s)` of the unit circle with `c ≠ 0` and `s ≠ 0`, the image of the Brauer
-  algebra `B₂(n)` is the commutant of the orthogonal group on `(Kⁿ)^{⊗2}`.
-* `TauCeti.range_brauerActionOrth_two_eq_centralizer`: the same over every field of
+* {forward}`TauCeti.eq_and_eq_or_eq_or_eq_and_eq_of_forall_update_mul_eq`: when $`2 \ne 0`, if every
+  sign vector {forward_lean}`Function.update (1 : Fin 2 → ℤ) a (-1)` gives the same product of signs
+  on two pairs of indices, the four indices pair off.
+* {forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one`: over a field
+  with $`2 \ne 0` and a point $`(c, s)` of the unit circle with $`c \ne 0` and $`s \ne 0`, the image
+  of the Brauer algebra $`B_2(n)` is the commutant of the orthogonal group on $`(K^n)^{\otimes2}`.
+* {forward}`TauCeti.range_brauerActionOrth_two_eq_centralizer`: the same over every field of
   characteristic zero.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 5 (the first fundamental theorem for the orthogonal group) and §10.1.
 -/
 
@@ -70,10 +76,11 @@ open Matrix
 
 namespace TauCeti
 
-/-- Let `2 ≠ 0` in `R`. If, for every `a`, the sign vector `Function.update 1 a (-1)` (the diagonal
-of `TauCeti.orthogonalDiagonalReflection R a`) gives the same product of signs on the two pairs of
-indices `(v 0, v 1)` and `(u 0, u 1)`, then the four indices pair off: the two pairs are both
-constant, or equal, or swapped. -/
+/-- Let $`2 \ne 0` in {lean}`R`. If, for every $`a`, the sign vector
+{forward_lean}`Function.update (1 : Fin 2 → ℤ) a (-1)` (the diagonal of
+{name}`TauCeti.orthogonalDiagonalReflection` applied to {lean}`R` and $`a`) gives the same product
+of signs on the two pairs of indices {lean}`(v 0, v 1)` and {lean}`(u 0, u 1)`, then the four
+indices pair off: the two pairs are both constant, or equal, or swapped. -/
 theorem eq_and_eq_or_eq_or_eq_and_eq_of_forall_update_mul_eq {R ι : Type*} [CommRing R]
     [DecidableEq ι] (h2 : (2 : R) ≠ 0) {v u : Fin 2 → ι}
     (h : ∀ a, Function.update (1 : ι → R) a (-1) (v 0) *
@@ -109,7 +116,7 @@ variable {K : Type*} [Field K]
 
 variable {n : ℕ} {M : Matrix (Fin 2 → Fin n) (Fin 2 → Fin n) K}
 
-/-- **Sign constraints.** A matrix commuting with the Kronecker squares of the diagonal reflections
+/-- *Sign constraints.* A matrix commuting with the Kronecker squares of the diagonal reflections
 vanishes at every entry whose indices do not pair off. -/
 private theorem eq_and_eq_or_eq_or_eq_and_eq_of_apply_ne_zero (h2 : (2 : K) ≠ 0)
     (hM : ∀ g : Matrix.orthogonalGroup (Fin n) K,
@@ -123,7 +130,7 @@ private theorem eq_and_eq_or_eq_or_eq_and_eq_of_apply_ne_zero (h2 : (2 : K) ≠ 
     diagonal_mul, Fin.prod_univ_two] at h
   exact (mul_left_cancel₀ hvu (h.trans (mul_comm _ _))).symm
 
-/-- **Permutation invariance.** A matrix commuting with the Kronecker squares of the permutation
+/-- *Permutation invariance.* A matrix commuting with the Kronecker squares of the permutation
 matrices is invariant under renaming the indices. -/
 private theorem apply_comp_perm_eq
     (hM : ∀ g : Matrix.orthogonalGroup (Fin n) K,
@@ -150,14 +157,15 @@ private theorem apply_eq_apply_of_perm_apply
     (hu : ∀ i, σ (z i) = u i) : M v u = M w z := by
   rw [← apply_comp_perm_eq hM σ w z, funext hv, funext hu]
 
-/-- The diagonal projection of `(Kⁿ)^{⊗2}` onto the span of the basis tensors `eₐ ⊗ eₐ`. -/
+/-- The diagonal projection of $`(K^n)^{\otimes2}` onto the span of the basis tensors
+$`e_a \otimes e_a`. -/
 private abbrev diagProj (K : Type*) [Field K] (n : ℕ) : Matrix (Fin 2 → Fin n) (Fin 2 → Fin n) K :=
   diagonal fun v ↦ if v 0 = v 1 then 1 else 0
 
-/-- **Sign and permutation constraints.** With two distinct coordinates `a₀ ≠ a₁`, a matrix
+/-- *Sign and permutation constraints.* With two distinct coordinates $`a_0 \ne a_1`, a matrix
 commuting with the Kronecker squares of all orthogonal matrices is a combination of the matrices of
 the three Brauer diagrams on two strands and of the diagonal projection onto the span of the
-`eₐ ⊗ eₐ`. -/
+$`e_a \otimes e_a`. -/
 private theorem exists_eq_add_smul_diagProj (h2 : (2 : K) ≠ 0) {a₀ a₁ : Fin n} (ha : a₀ ≠ a₁)
     (hM : ∀ g : Matrix.orthogonalGroup (Fin n) K,
       M * (g : Matrix (Fin n) (Fin n) K).kroneckerPower (Fin 2) =
@@ -219,9 +227,10 @@ private theorem exists_eq_add_smul_diagProj (h2 : (2 : K) ≠ 0) {a₀ a₁ : Fi
         rw [hzero (by grind)]
         grind
 
-/-- **A reflection separates the diagonal projection.** If `M = N + y • Δ`, where `M` and `N` both
-commute with the Kronecker squares of all orthogonal matrices, then `y = 0`: a reflection `g` with
-`g₀₀ = c` and `g₀₁ = s` has `(Δ (g ⊗ g) - (g ⊗ g) Δ)_{(0,0),(0,1)} = c s ≠ 0`. -/
+/-- *A reflection separates the diagonal projection.* If $`M = N + y \cdot \Delta`, where {lean}`M`
+and {lean}`N` both commute with the Kronecker squares of all orthogonal matrices, then $`y = 0`: a
+reflection $`g` with $`g_{00} = c` and $`g_{01} = s` has
+$`(\Delta (g \otimes g) - (g \otimes g) \Delta)_{(0,0),(0,1)} = c s \ne 0`. -/
 private theorem eq_zero_of_eq_add_smul_diagProj {c s : K} (hcs : c ^ 2 + s ^ 2 = 1)
     (hc : c ≠ 0) (hs : s ≠ 0) (hn : 2 ≤ n)
     (hM : ∀ g : Matrix.orthogonalGroup (Fin n) K,
@@ -263,10 +272,10 @@ private theorem eq_zero_of_eq_add_smul_diagProj {c s : K} (hcs : c ^ 2 + s ^ 2 =
     Fin.prod_univ_two] at h'
   simpa [hg₀₀, hg₀₁, ha, hc, hs] using h'
 
-/-- **The commutant on two strands, at the level of matrices.** Over a field with `2 ≠ 0` and a
-point `(c, s)` of the unit circle with `c ≠ 0` and `s ≠ 0`, a matrix commuting with the Kronecker
-squares of all orthogonal matrices is a combination of the matrices of the three Brauer diagrams on
-two strands. -/
+/-- *The commutant on two strands, at the level of matrices.* Over a field with $`2 \ne 0` and a
+point $`(c, s)` of the unit circle with $`c \ne 0` and $`s \ne 0`, a matrix commuting with the
+Kronecker squares of all orthogonal matrices is a combination of the matrices of the three Brauer
+diagrams on two strands. -/
 private theorem exists_eq_smul_add_smul_add_smul (h2 : (2 : K) ≠ 0) {c s : K}
     (hcs : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0)
     (hM : ∀ g : Matrix.orthogonalGroup (Fin n) K,
@@ -296,11 +305,11 @@ private theorem exists_eq_smul_add_smul_add_smul (h2 : (2 : K) ≠ 0) {c s : K}
       ((hN g _).smul_left p)) hy, zero_smul, add_zero]
 
 variable (K) in
-/-- **Brauer duality on the tensor square.** Over a field `K` with `2 ≠ 0` that has a point
-`(c, s)` of the unit circle with `c ≠ 0` and `s ≠ 0`, the image of the Brauer algebra `B₂(n)` in
-the endomorphisms of `(Kⁿ)^{⊗2}` is the commutant of the diagonal action of the orthogonal group:
-an operator commuting with every `g ⊗ g` is a combination of the identity, the flip of the two
-tensor factors and the cup-cap generator. -/
+/-- *Brauer duality on the tensor square.* Over a field {lean}`K` with $`2 \ne 0` that has a point
+$`(c, s)` of the unit circle with $`c \ne 0` and $`s \ne 0`, the image of the Brauer algebra
+$`B_2(n)` in the endomorphisms of $`(K^n)^{\otimes2}` is the commutant of the diagonal action of the
+orthogonal group: an operator commuting with every $`g \otimes g` is a combination of the identity,
+the flip of the two tensor factors and the cup-cap generator. -/
 theorem range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one (n : ℕ) (h2 : (2 : K) ≠ 0)
     {c s : K} (hcs : c ^ 2 + s ^ 2 = 1) (hc : c ≠ 0) (hs : s ≠ 0) :
     (brauerActionOrth K n 2).range =
@@ -325,9 +334,9 @@ theorem range_brauerActionOrth_two_eq_centralizer_of_sq_add_sq_eq_one (n : ℕ) 
   simp [b, brauerActionOrth_of]
 
 variable (K) in
-/-- **Brauer duality on the tensor square in characteristic zero.** Over a field of
-characteristic zero, the image of the Brauer algebra `B₂(n)` in the endomorphisms of `(Kⁿ)^{⊗2}`
-is the commutant of the diagonal action of the orthogonal group. -/
+/-- *Brauer duality on the tensor square in characteristic zero.* Over a field of characteristic
+zero, the image of the Brauer algebra $`B_2(n)` in the endomorphisms of $`(K^n)^{\otimes2}` is the
+commutant of the diagonal action of the orthogonal group. -/
 theorem range_brauerActionOrth_two_eq_centralizer [CharZero K] (n : ℕ) :
     (brauerActionOrth K n 2).range =
       Subalgebra.centralizer K (Set.range ((stdOrthogonalRep K n).tensorPower 2)) :=

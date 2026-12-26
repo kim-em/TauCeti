@@ -39,8 +39,8 @@ scalars modulo $`J`, the basic tool for showing that an element of $`f` vanishes
 
 ## Main definitions
 
-* `TauCeti.freePairing χ`: the bilinear form $`B` on the free algebra.
-* `TauCeti.halfRadical χ`: its (left) radical $`J`.
+* {forward}`TauCeti.freePairing` of $`\chi`: the bilinear form $`B` on the free algebra.
+* {forward}`TauCeti.halfRadical` of $`\chi`: its (left) radical $`J`.
 
 ## Main results
 
@@ -100,7 +100,7 @@ private def removeAction : FreeAlgebra R I →ₐ[R] (Module.End R (FreeAlgebra 
 
 /-- Lusztig's bilinear form on the free algebra on the simple generators: the bilinear form with
 $`B(1, z) = \varepsilon(z)` and $`B(\theta_i y, z) = B(y, L_i z)`, where $`\varepsilon` is the
-constant term and $`L_i` the left skew derivative `TauCeti.freeRemove χ i`. -/
+constant term and $`L_i` the left skew derivative {name}`freeRemove` $`\chi\ i`. -/
 def freePairing : LinearMap.BilinForm R (FreeAlgebra R I) :=
   LinearMap.compRight R (algebraMapInv : FreeAlgebra R I →ₐ[R] R).toLinearMap ∘ₗ
     (MulOpposite.opLinearEquiv R).symm.toLinearMap ∘ₗ (removeAction χ).toLinearMap

@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Checker
 public import TauCeti.RingTheory.Cyclotomic.Lift
 
+set_option doc.verso true
+
 /-!
 # Distinct central-character rows after cyclotomic reduction
 
@@ -16,13 +18,13 @@ any primitive root modulo a prime not dividing the group order. This holds at ev
 root, so aligning the modular rows for cyclotomic lifting requires no additional injectivity
 hypothesis on the certificate.
 
-The underlying result is `TauCeti.ClassData.IsExactCharacterTableSpec.map_central_injective`:
+The underlying result is {name}`TauCeti.ClassData.IsExactCharacterTableSpec.map_central_injective`:
 exact orthogonality prevents central rows from merging in a ring without zero divisors in which
 the group order is nonzero. The reduction need not preserve the certificate's conjugation operation.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik **10** (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik *10* (1967),
   446--450.
 -/
 

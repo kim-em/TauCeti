@@ -11,38 +11,54 @@ public import Mathlib.RingTheory.Coalgebra.GroupLike
 import Mathlib.Tactic.Module
 import TauCeti.QuantumGroups.HalfAlgebra.Coproduct.Cartan
 import TauCeti.QuantumGroups.HalfAlgebra.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hopf algebra structure on the quantized enveloping algebra
 
 This file constructs the counit, coproduct, bialgebra structure, and Hopf algebra structure on
-`TauCeti.QuantizedEnvelopingAlgebra D q` for a Cartan datum `D` and parameter `q` in a field `K`,
-with divided-power coproduct formulas and functoriality along morphisms of Cartan data.
+{name}`TauCeti.QuantizedEnvelopingAlgebra` applied to $`D` and $`q` for a Cartan datum $`D` and
+parameter $`q` in a field $`K`, with divided-power coproduct formulas and functoriality along
+morphisms of Cartan data.
 
-With `qᵢ = q ^ D.symmetrizer i`, `Kᵢ = simpleK D q i`, and `Kᵢ⁻¹ = simpleKInv D q i`:
-* `ε(Eᵢ) = 0`, `ε(Fᵢ) = 0`, `ε(K_y) = 1` (unconditional in `q`, proving `Nontrivial`);
-* `Δ(Eᵢ) = Eᵢ ⊗ 1 + Kᵢ ⊗ Eᵢ`, `Δ(Fᵢ) = Fᵢ ⊗ Kᵢ⁻¹ + 1 ⊗ Fᵢ`, `Δ(K_y) = K_y ⊗ K_y`.
+With $`q_i = q^{\operatorname{symmetrizer}(D, i)}`, $`K_i = \operatorname{simpleK}(D, q, i)`, and
+$`K_i^{-1} = \operatorname{simpleKInv}(D, q, i)`:
+* $`\varepsilon(E_i) = 0`, $`\varepsilon(F_i) = 0`, $`\varepsilon(K_y) = 1` (unconditional in $`q`,
+  proving {name}`Nontrivial`);
+* $`\Delta(E_i) = E_i \otimes 1 + K_i \otimes E_i`,
+  $`\Delta(F_i) = F_i \otimes K_i^{-1} + 1 \otimes F_i`, $`\Delta(K_y) = K_y \otimes K_y`.
 
-The structure exists for every `q`. The families `Eᵢ ⊗ 1` and `Kᵢ ⊗ Eᵢ` satisfy the relations of
-Lusztig's radical, the second one as a twist of `1 ⊗ Eᵢ` by toral elements, and they commute up to
-the bicharacter. So their sum satisfies these relations too, as the radical is a coideal for the
-braided coproduct (`AddChar.lift_add_eq_zero_of_mem_halfRadical`); similarly for the `Fᵢ`.
+The structure exists for every $`q`. The families $`E_i \otimes 1` and $`K_i \otimes E_i` satisfy
+the relations of Lusztig's radical, the second one as a twist of $`1 \otimes E_i` by toral elements,
+and they commute up to the bicharacter. So their sum satisfies these relations too, as the radical
+is a coideal for the braided coproduct ({name}`AddChar.lift_add_eq_zero_of_mem_halfRadical`);
+similarly for the $`F_i`.
 
 ## Main definitions and results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.counitAlgHom`, `comulAlgHom`: counit and coproduct, with
-  `comulAlgHom_quantumDividedPower_e` and `comulAlgHom_quantumDividedPower_f`.
-* `TauCeti.QuantizedEnvelopingAlgebra.instBialgebra`, `instHopfAlgebra`: Mathlib `Bialgebra` and
-  `HopfAlgebra` structures, `comulAlgHom_antipodeLinearEquiv`, and `exists_antipode`.
-* `TauCeti.QuantizedEnvelopingAlgebra.mapBialgHom`: functoriality under `CartanDatum.Hom`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.counitAlgHom`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom)}`comulAlgHom`: counit and
+  coproduct, with
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_quantumDividedPower_e)}`comulAlgHom_quantumDividedPower_e`
+  and
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_quantumDividedPower_f)}`comulAlgHom_quantumDividedPower_f`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.instBialgebra`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.instHopfAlgebra)}`instHopfAlgebra`: Mathlib
+  {name}`Bialgebra` and {name}`HopfAlgebra` structures,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_antipodeLinearEquiv)}`comulAlgHom_antipodeLinearEquiv`,
+  and {forward (full := TauCeti.QuantizedEnvelopingAlgebra.exists_antipode)}`exists_antipode`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.mapBialgHom`: functoriality under
+  {name (full := TauCeti.CartanDatum.Hom)}`CartanDatum.Hom`.
 
 ## References
 
 * G. Lusztig, *Finite dimensional Hopf algebras arising from quantized universal enveloping
   algebras*, J. Amer. Math. Soc. 3 (1990), 257--296, Proposition 4.8.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Math. 110, Birkhäuser, 1993, Ch. 3.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
-* S. Lentner, *Quantum groups and Nichols algebras acting on conformal field theories*, Adv. Math.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Math. 110, Birkhäuser, 1993, Ch. 3.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
+* S. Lentner, _Quantum groups and Nichols algebras acting on conformal field theories_, Adv. Math.
   268 (2015), 247--316, Section 3.
 -/
 
@@ -67,7 +83,8 @@ private noncomputable def counitTuple : GeneratorTuple D q K where
   radical_f x hx := by
     simpa only [WithoutSerre.counitTuple_f] using lift_zero_eq_zero_of_mem_halfRadical hx
 
-/-- The unconditional counit `ε : U_q(D) →ₐ[K] K`, sending `Eᵢ` and `Fᵢ` to `0` and `K_y` to `1`. -/
+/-- The unconditional counit $`\varepsilon`, a $`K`-algebra homomorphism from $`U_q(D)` to $`K`,
+sending $`E_i` and $`F_i` to $`0` and $`K_y` to $`1`. -/
 noncomputable def counitAlgHom : QuantizedEnvelopingAlgebra D q →ₐ[K] K :=
   lift (counitTuple D q)
 
@@ -86,8 +103,9 @@ noncomputable def counitAlgHom : QuantizedEnvelopingAlgebra D q →ₐ[K] K :=
 @[simp] theorem counitAlgHom_normalizedF (i : ι) : counitAlgHom D q (normalizedF D q i) = 0 := by
   simp [normalizedF_def]
 
-/-- The unconditional counit `counitAlgHom D q : U_q(D) →ₐ[K] K` witnesses nontriviality of
-`QuantizedEnvelopingAlgebra D q` for every parameter `q : K`, including degenerate ones. -/
+/-- The unconditional counit
+{lean}`(counitAlgHom D q : QuantizedEnvelopingAlgebra D q →ₐ[K] K)` witnesses nontriviality of
+{lean}`QuantizedEnvelopingAlgebra D q` for every parameter $`q : K`, including degenerate ones. -/
 noncomputable instance : Nontrivial (QuantizedEnvelopingAlgebra D q) :=
   (counitAlgHom D q).toRingHom.domain_nontrivial
 
@@ -176,8 +194,8 @@ private theorem comul_commutator_ne {i j : ι} (hij : i ≠ j) :
       ← zpow_add₀ (pow_ne_zero _ hq), add_neg_cancel, zpow_zero, one_smul]
   rw [hcross, (commute_e_f D q hij).eq]; abel
 
-/-- The family `Kᵢ ⊗ Eᵢ` satisfies the relations of Lusztig's radical: it is the family `1 ⊗ Eᵢ`
-twisted by the commuting elements `Kᵢ ⊗ 1`. -/
+/-- The family $`K_i \otimes E_i` satisfies the relations of Lusztig's radical: it is the family
+$`1 \otimes E_i` twisted by the commuting elements $`K_i \otimes 1`. -/
 theorem lift_simpleK_tmul_e_eq_zero_of_mem_halfRadical {x : FreeAlgebra K ι}
     (hx : x ∈ halfRadical (cartanBraiding D q)) :
     FreeAlgebra.lift K (fun i => simpleK D q i ⊗ₜ[K] e D q i) x = 0 := by
@@ -237,7 +255,8 @@ private noncomputable def comulTuple :
   radical_e _ := comul_radical_e D q
   radical_f _ := comul_radical_f D q
 
-/-- The coproduct `Δ : U_q(D) →ₐ[K] U_q(D) ⊗[K] U_q(D)`. -/
+/-- The coproduct $`\Delta`, a $`K`-algebra homomorphism from $`U_q(D)` to
+$`U_q(D) \otimes_K U_q(D)`. -/
 noncomputable def comulAlgHom :
     QuantizedEnvelopingAlgebra D q →ₐ[K]
       QuantizedEnvelopingAlgebra D q ⊗[K] QuantizedEnvelopingAlgebra D q :=
@@ -273,8 +292,8 @@ noncomputable def comulAlgHom :
     Algebra.TensorProduct.tmul_mul_tmul, Algebra.TensorProduct.tmul_mul_tmul, one_mul,
     simpleKInv_mul_simpleK, ← normalizedF_def]
 
-/-- **Coproduct of raising divided powers**: when `[n]_(qᵢ)! ≠ 0`,
-`Δ(Eᵢ^(n)) = ∑_{a=0}^n qᵢ^(a(n - a)) • ((Eᵢ^(a) Kᵢ^(n - a)) ⊗ Eᵢ^(n - a))`. -/
+/-- *Coproduct of raising divided powers*: when $`[n]_{q_i}! \ne 0`,
+$`\Delta(E_i^n) = \sum_{a=0}^n q_i^{a(n - a)} \cdot ((E_i^a K_i^{n - a}) \otimes E_i^{n - a})`. -/
 theorem comulAlgHom_quantumDividedPower_e {i : ι} {n : ℕ}
     (hn : quantumFactorial (q ^ D.symmetrizer i) n ≠ 0) :
     comulAlgHom D q (quantumDividedPower (q ^ D.symmetrizer i) (e D q i) n) =
@@ -283,8 +302,8 @@ theorem comulAlgHom_quantumDividedPower_e {i : ι} {n : ℕ}
           quantumDividedPower (q ^ D.symmetrizer i) (e D q i) (n - a)) := by
   rw [map_quantumDividedPower, comulAlgHom_e, ← comulElemE, quantumDividedPower_comulElemE D q hn]
 
-/-- **Coproduct of lowering divided powers**: when `[n]_(qᵢ)! ≠ 0`,
-`Δ(Fᵢ^(n)) = ∑_{a=0}^n qᵢ^(a(n - a)) • (Fᵢ^(a) ⊗ (Fᵢ^(n - a) Kᵢ^(-a)))`. -/
+/-- *Coproduct of lowering divided powers*: when $`[n]_{q_i}! \ne 0`,
+$`\Delta(F_i^n) = \sum_{a=0}^n q_i^{a(n - a)} \cdot (F_i^a \otimes (F_i^{n - a} K_i^{-a}))`. -/
 theorem comulAlgHom_quantumDividedPower_f {i : ι} {n : ℕ}
     (hn : quantumFactorial (q ^ D.symmetrizer i) n ≠ 0) :
     comulAlgHom D q (quantumDividedPower (q ^ D.symmetrizer i) (f D q i) n) =
@@ -296,7 +315,8 @@ theorem comulAlgHom_quantumDividedPower_f {i : ι} {n : ℕ}
 
 /-! ### Bialgebra, Hopf algebra, and functoriality -/
 
-/-- Coassociativity of `comulAlgHom`: `(Δ ⊗ id) ∘ Δ = (id ⊗ Δ) ∘ Δ`. -/
+/-- Coassociativity of {name}`comulAlgHom`:
+$`(\Delta \otimes id) \circ \Delta = (id \otimes \Delta) \circ \Delta`. -/
 theorem comulAlgHom_coassoc :
     (Algebra.TensorProduct.assoc K K K _ _ _).toAlgHom.comp
       ((Algebra.TensorProduct.map (comulAlgHom D q) (.id K _)).comp
@@ -306,13 +326,17 @@ theorem comulAlgHom_coassoc :
   apply hom_ext <;> intro x <;>
     simp [TensorProduct.tmul_add, TensorProduct.add_tmul, add_assoc, Algebra.TensorProduct.one_def]
 
-/-- Left counit identity for `counitAlgHom` and `comulAlgHom`: `(ε ⊗ id) ∘ Δ = lid⁻¹`. -/
+/-- Left counit identity for {name}`counitAlgHom` and {name}`comulAlgHom`:
+$`(\varepsilon \otimes \operatorname{id}) \circ \Delta = \operatorname{lid}^{-1}`.
+-/
 theorem counitAlgHom_comulAlgHom_left :
     (Algebra.TensorProduct.map (counitAlgHom D q) (.id K _)).comp (comulAlgHom D q) =
       (Algebra.TensorProduct.lid K (QuantizedEnvelopingAlgebra D q)).symm.toAlgHom := by
   apply hom_ext <;> intro x <;> simp
 
-/-- Right counit identity for `counitAlgHom` and `comulAlgHom`: `(id ⊗ ε) ∘ Δ = rid⁻¹`. -/
+/-- Right counit identity for {name}`counitAlgHom` and {name}`comulAlgHom`:
+$`(\operatorname{id} \otimes \varepsilon) \circ \Delta = \operatorname{rid}^{-1}`.
+-/
 theorem counitAlgHom_comulAlgHom_right :
     (Algebra.TensorProduct.map (.id K _) (counitAlgHom D q)).comp (comulAlgHom D q) =
       (Algebra.TensorProduct.rid K K (QuantizedEnvelopingAlgebra D q)).symm.toAlgHom := by
@@ -337,14 +361,14 @@ noncomputable instance instBialgebra : Bialgebra K (QuantizedEnvelopingAlgebra D
       (counitAlgHom D q).toLinearMap := (rfl)
 
 /-- The Hopf algebra structure of the quantized enveloping algebra, with antipode
-`antipodeLinearEquiv D q`. -/
+{lean}`antipodeLinearEquiv D q`. -/
 noncomputable instance instHopfAlgebra : HopfAlgebra K (QuantizedEnvelopingAlgebra D q) :=
   HopfAlgebra.ofAntipodeOfAdjoin (antipodeOp D q) (adjoin_range_generator D q)
     (by rintro _ ⟨i | i | y, rfl⟩ <;> simp [bialgebra_comul, bialgebra_counit, mul_assoc])
     (by rintro _ ⟨i | i | y, rfl⟩ <;>
       simp [bialgebra_comul, bialgebra_counit, simpleK_mul_simpleKInv_assoc])
 
-/-- Every toral element `K_y` is group-like. -/
+/-- Every toral element $`K_y` is group-like. -/
 theorem isGroupLikeElem_k (y : Y) :
     IsGroupLikeElem K (k D q y) := by
   exact ⟨by simp [bialgebra_counit], by simp [bialgebra_comul]⟩
@@ -354,14 +378,15 @@ theorem isGroupLikeElem_k (y : Y) :
       (antipodeLinearEquiv D q).toLinearMap := by
   ext x; exact (antipodeLinearEquiv_apply D q x).symm
 
-/-- The antipode of `U_q(D)` is bijective. -/
+/-- The antipode of $`U_q(D)` is bijective. -/
 theorem antipode_bijective :
     Function.Bijective
       (HopfAlgebraStruct.antipode K :
         QuantizedEnvelopingAlgebra D q →ₗ[K] QuantizedEnvelopingAlgebra D q) := by
   rw [hopfAlgebra_antipode D q]; exact (antipodeLinearEquiv D q).bijective
 
-/-- The antipode is a coalgebra anti-automorphism: `Δ(S x) = (S ⊗ S)(swap (Δ x))`. -/
+/-- The antipode is a coalgebra anti-automorphism:
+$`\Delta(S(x)) = (S \otimes S)(\operatorname{swap}(\Delta(x)))`. -/
 theorem comulAlgHom_antipodeLinearEquiv (x : QuantizedEnvelopingAlgebra D q) :
     comulAlgHom D q (antipodeLinearEquiv D q x) =
       TensorProduct.map (antipodeLinearEquiv D q).toLinearMap
@@ -371,7 +396,7 @@ theorem comulAlgHom_antipodeLinearEquiv (x : QuantizedEnvelopingAlgebra D q) :
     AlgHom.toLinearMap_apply, LinearEquiv.coe_toLinearMap] using
     TauCeti.HopfAlgebra.antipode_comul_antidistrib_apply (R := K) x
 
-/-- Existence and characterization of the bijective antipode of `U_q(D)`. -/
+/-- Existence and characterization of the bijective antipode of $`U_q(D)`. -/
 theorem exists_antipode :
     ∃ S : QuantizedEnvelopingAlgebra D q →ₗ[K] QuantizedEnvelopingAlgebra D q,
       LinearMap.mul' K _ ∘ₗ S.rTensor _ ∘ₗ Coalgebra.comul =
@@ -395,7 +420,8 @@ variable {ι X Y X' Y' K : Type*} [AddCommGroup X] [AddCommGroup Y]
   [AddCommGroup X'] [AddCommGroup Y'] [Field K] [DecidableEq ι]
   {D : CartanDatum ι X Y} {D' : CartanDatum ι X' Y'}
 
-/-- A morphism of Cartan data preserves the counit: `ε' ∘ map φ q = ε`. -/
+/-- A morphism of Cartan data preserves the counit:
+$`\varepsilon' \circ \operatorname{map}(\varphi, q) = \varepsilon`. -/
 @[simp] theorem counitAlgHom_comp_map (φ : CartanDatum.Hom D D') (q : K) :
     (counitAlgHom D' q).comp (map φ q) = counitAlgHom D q := by
   apply hom_ext <;> intro x <;> simp
@@ -403,7 +429,8 @@ variable {ι X Y X' Y' K : Type*} [AddCommGroup X] [AddCommGroup Y]
 variable (φ : CartanDatum.Hom D D') (q : K)
 
 /-- A morphism of Cartan data preserves the coproduct:
-`(map φ q ⊗ map φ q) ∘ Δ = Δ' ∘ map φ q`. -/
+$`(\operatorname{map}(\varphi, q) \otimes \operatorname{map}(\varphi, q)) \circ \Delta = \Delta' \circ \operatorname{map}(\varphi, q)`.
+-/
 theorem map_comp_comulAlgHom :
     (Algebra.TensorProduct.map (map φ q) (map φ q)).comp (comulAlgHom D q) =
       (comulAlgHom D' q).comp (map φ q) := by

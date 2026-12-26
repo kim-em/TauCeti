@@ -10,31 +10,37 @@ public import TauCeti.QuantumGroups.UqSl2.HighestWeight
 
 import TauCeti.Algebra.Ring.Int.Units
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Casimir blocks of `U_q(sl₂)`-modules
+# Casimir blocks of $`U_q(sl_2)`-modules
 
-The Casimir block `TauCeti.UqSl2.casimirBlock` of a `UqSl2 q`-module `V` for a scalar `c` is
-the maximal generalized eigenspace of the action of the Casimir element `Ω` with eigenvalue `c`.
-This file locates the blocks of a finite-dimensional module and their weights.
+The Casimir block {name}`TauCeti.UqSl2.casimirBlock` of a
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`-module $`V` for a scalar $`c` is the maximal
+generalized eigenspace of the action of the Casimir element $`\Omega` with eigenvalue $`c`. This
+file locates the blocks of a finite-dimensional module and their weights.
 
-At a generic parameter, a finite-dimensional module has nonzero blocks only for the Casimir
-scalars of the signed highest weights `ε q^m`, so it is the sum of the blocks for these scalars.
-Inside the block for `ε q^m` every highest-weight vector has weight `ε q^m` and every
-lowest-weight vector has weight `ε q^(-m)`. Consequently every generalized weight of the block
-is `q^(-2j) ε q^m` for some `0 ≤ j ≤ m`, exactly the weights of the ladder module `L_m^ε`.
+At a generic parameter, a finite-dimensional module has nonzero blocks only for the Casimir scalars
+of the signed highest weights $`\varepsilon q^m`, so it is the sum of the blocks for these scalars.
+Inside the block for $`\varepsilon q^m` every highest-weight vector has weight $`\varepsilon q^m`
+and every lowest-weight vector has weight $`\varepsilon q^{-m}`. Consequently every generalized
+weight of the block is $`q^{-2j} \varepsilon q^m` for some $`0 \le j \le m`, exactly the weights of
+the ladder module $`L_m^{\varepsilon}`.
 
 ## Main results
 
-* `TauCeti.UqSl2.iSup_casimirBlock_casimirScalar_eq_top`: a finite-dimensional module at a
-  generic parameter is the sum of the blocks for the signed highest weights `ε q^m`.
-* `TauCeti.UqSl2.exists_eq_of_mem_genWeightSpace_of_mem_casimirBlock`: every generalized weight
-  of the block for `ε q^m` is one of the weights `q^(-2j) ε q^m` with `0 ≤ j ≤ m`.
+* {forward}`TauCeti.UqSl2.iSup_casimirBlock_casimirScalar_eq_top`: a finite-dimensional module at a
+  generic parameter is the sum of the blocks for the signed highest weights $`\varepsilon q^m`.
+* {forward}`TauCeti.UqSl2.exists_eq_of_mem_genWeightSpace_of_mem_casimirBlock`: every generalized
+  weight of the block for $`\varepsilon q^m` is one of the weights $`q^{-2j} \varepsilon q^m` with
+  $`0 \le j \le m`.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section VII.2.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section VII.2.
 -/
 
 public section
@@ -49,7 +55,7 @@ variable {q : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V]
 variable [FiniteDimensional ℂ V]
 
 /-- At a generic parameter, a nonzero Casimir block of a finite-dimensional module belongs to
-the Casimir scalar of a signed highest weight `ε q^m`. -/
+the Casimir scalar of a signed highest weight $`\varepsilon q^m`. -/
 theorem exists_eq_casimirScalar_of_casimirBlock_ne_bot (hq : IsGenericQuantumParameter q)
     {c : ℂ} (h : casimirBlock q V c ≠ ⊥) :
     ∃ (m : ℕ) (ε : ℤˣ), c = casimirScalar q (ε * q ^ m) := by
@@ -62,7 +68,7 @@ theorem exists_eq_casimirScalar_of_casimirBlock_ne_bot (hq : IsGenericQuantumPar
     (casimirBlock_casimirBlock_eq_top (q := q) (V := V) c ▸ Submodule.mem_top) hv0).symm⟩
 
 /-- At a generic parameter, a finite-dimensional module is the sum of its Casimir blocks for the
-Casimir scalars of the signed highest weights `ε q^m`. -/
+Casimir scalars of the signed highest weights $`\varepsilon q^m`. -/
 theorem iSup_casimirBlock_casimirScalar_eq_top (hq : IsGenericQuantumParameter q) :
     ⨆ (m : ℕ) (ε : ℤˣ), casimirBlock q V (casimirScalar q (ε * q ^ m)) = ⊤ := by
   refine eq_top_iff.mpr (iSup_casimirBlock_eq_top (q := q) (V := V) ▸ iSup_le fun c => ?_)
@@ -75,8 +81,8 @@ theorem iSup_casimirBlock_casimirScalar_eq_top (hq : IsGenericQuantumParameter q
 /-! ### Weights of a block -/
 
 /-- At a generic parameter, every generalized weight of the Casimir block for the signed highest
-weight `ε q^m` of a finite-dimensional module is one of the weights `q^(-2j) ε q^m` with
-`0 ≤ j ≤ m` of the ladder module `L_m^ε`. -/
+weight $`\varepsilon q^m` of a finite-dimensional module is one of the weights
+$`q^{-2j} \varepsilon q^m` with $`0 \le j \le m` of the ladder module $`L_m^{\varepsilon}`. -/
 theorem exists_eq_of_mem_genWeightSpace_of_mem_casimirBlock (hq : IsGenericQuantumParameter q)
     {m : ℕ} {ε : ℤˣ} {ν : ℂ} {w : V} (hw : w ∈ genWeightSpace q V ν)
     (hb : w ∈ casimirBlock q V (casimirScalar q (ε * q ^ m))) (hw0 : w ≠ 0) :

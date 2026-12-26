@@ -19,10 +19,11 @@ set_option doc.verso true
 /-!
 # The root-lattice grading of the Serre presentation
 
-Let $`D` be a symmetrizable Cartan datum and $`q` an element of a field $`K`. The algebra
-`T / I_S = TauCeti.HalfSerre D q` presented by the simple generators $`\theta_i` and the quantum
-Serre relations is graded by `Q⁺ = ι →₀ ℕ`, with $`\theta_i` of degree $`\alpha_i`: the piece of
-degree $`\nu` is spanned by the words in the $`\theta_i` of multidegree $`\nu`
+Let $`D` be a symmetrizable Cartan datum and $`q` an element of a field $`K`. The algebra $`T / I_S`
+= {forward_lean}`TauCeti.HalfSerre D q` presented by the simple generators $`\theta_i` and the
+quantum Serre relations is graded by $`Q^+`, the finitely supported functions
+$`\iota \to \mathbb{N}`,, with $`\theta_i` of degree $`\alpha_i`: the piece of degree $`\nu` is
+spanned by the words in the $`\theta_i` of multidegree $`\nu`
 ({forward}`TauCeti.halfSerreGradedPiece`).
 
 Each piece is finite-dimensional, since only finitely many words have a given multidegree, and the
@@ -35,9 +36,11 @@ homogeneity argument gives the grading for arbitrary power coefficients over a c
 
 ## Main definitions
 
-* `TauCeti.SerrePresentation.gradedPiece D c ν`: the span of the words of multidegree $`\nu` in the
-  Serre presentation with power coefficients $`c` over a commutative ring $`R`.
-* `TauCeti.halfSerreGradedPiece D q ν`: the span of the words of multidegree $`\nu` in $`T / I_S`.
+* {forward}`TauCeti.SerrePresentation.gradedPiece` $`D\ c\ \nu`: the span of the words of
+  multidegree $`\nu` in the Serre presentation with power coefficients $`c` over a commutative
+  ring $`R`.
+* {forward}`TauCeti.halfSerreGradedPiece` $`D\ q\ \nu`: the span of the words of multidegree
+  $`\nu` in $`T / I_S`.
 
 ## Main results
 
@@ -46,7 +49,8 @@ homogeneity argument gives the grading for arbitrary power coefficients over a c
   $`q`.
 * {forward}`TauCeti.SerrePresentation.isInternal_gradedPiece`: the pieces of the Serre presentation
   over $`R` form an internal direct sum.
-* Each `TauCeti.SerrePresentation.gradedPiece D c ν` is a finite $`R`-module (instance).
+* Each {forward}`TauCeti.SerrePresentation.gradedPiece` $`D\ c\ \nu` is a finite
+  $`R`-module (instance).
 * {forward}`TauCeti.halfSerreGradedPiece_zero`,
   {forward}`TauCeti.finrank_halfSerreGradedPiece_zero`: the piece of degree $`0` is $`K \cdot 1`, of
   dimension one.
@@ -125,8 +129,8 @@ end SerrePresentation
 variable {I X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 variable (D : CartanDatum I X Y) (q : K)
 
-/-- The piece of multidegree `ν ∈ Q⁺ = I →₀ ℕ` of $`T / I_S`: the span of the words
-$`\theta_{i1} \cdots \theta_{in}` with $`\alpha_{i1} + \cdots + \alpha_{in} = \nu`. -/
+/-- The piece of multidegree $`\nu \in Q^+`, where $`Q^+` is {lean}`I →₀ ℕ`, of $`T / I_S`: the span
+of the words $`\theta_{i1} \cdots \theta_{in}` with $`\alpha_{i1} + \cdots + \alpha_{in} = \nu`. -/
 abbrev halfSerreGradedPiece (ν : I →₀ ℕ) : Submodule K (HalfSerre D q) :=
   SerrePresentation.gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q) ν
 
@@ -161,9 +165,10 @@ open _root_.DirectSum
 
 variable [DecidableEq I]
 
-/-- *The grading of $`T / I_S`.* For every {lean}`q`, the pieces `halfSerreGradedPiece D q ν`,
-$`\nu \in Q^+`, form an internal direct sum decomposition of $`T / I_S`: the quantum Serre relations
-are homogeneous, so the multidegree grading of the free algebra descends. -/
+/-- *The grading of $`T / I_S`.* For every {lean}`q`, the pieces
+{lean}`halfSerreGradedPiece D q` $`\nu`, $`\nu \in Q^+`, form an internal direct sum decomposition
+of $`T / I_S`: the quantum Serre relations are homogeneous, so the multidegree grading of the free
+algebra descends. -/
 theorem isInternal_halfSerreGradedPiece : IsInternal (halfSerreGradedPiece D q) :=
   SerrePresentation.isInternal_gradedPiece D (QuantizedEnvelopingAlgebra.serreCoefficients D q)
 

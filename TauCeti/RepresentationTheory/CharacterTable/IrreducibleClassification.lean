@@ -12,67 +12,72 @@ public import TauCeti.RingTheory.Semisimple.Wedderburn.Blocks
 import Mathlib.RingTheory.SimpleRing.Matrix
 import TauCeti.RepresentationTheory.AsModule
 import TauCeti.RepresentationTheory.OfModule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Wedderburn blocks of `k[G]` classify its irreducible representations
+# The Wedderburn blocks of $`k[G]` classify its irreducible representations
 
-A Wedderburn presentation `e : k[G] ≃ₐ[k] Π i, Matₙᵢ(k)` of a finite group algebra over an
-algebraically closed field carries an irreducible representation on each block, and distinct blocks
-carry inequivalent ones (`TauCeti/RepresentationTheory/CharacterTable/BlockRepresentation.lean`).
-This file supplies the missing half, that the list is **complete**: every irreducible
-representation of `G` over `k` is equivalent to a block representation. The block index
-is therefore a faithful index of the irreducible representations up to equivalence, and everything
-read off a presentation — first of all the multiset of degrees `nᵢ` — is an invariant of `G`.
+A Wedderburn presentation $`e : k[G] \simeq_{\mathrm{alg}, k} \prod_i \operatorname{Mat}_{n_i}(k)`
+(a $`k`-algebra isomorphism) of a finite group algebra over an algebraically closed field carries an
+irreducible representation on each block, and distinct blocks carry inequivalent ones
+({module}`TauCeti.RepresentationTheory.CharacterTable.BlockRepresentation`). This file supplies the
+missing half, that the list is *complete*: every irreducible representation of $`G` over $`k` is
+equivalent to a block representation. The block index is therefore a faithful index of the
+irreducible representations up to equivalence, and everything read off a presentation — first of all
+the multiset of degrees $`n_i` — is an invariant of $`G`.
 
 Completeness is not a new argument: a family of pairwise inequivalent irreducibles indexed by as
-many indices as `G` has conjugacy classes already exhausts the irreducibles
-(`TauCeti.ClassFunction.exists_nonempty_equiv`), and a presentation has exactly that many blocks
-(`AlgEquiv.card_eq_card_conjClasses_of_pi_matrix`). What was missing was the assembly, and
-the invariance statements it unlocks.
+many indices as $`G` has conjugacy classes already exhausts the irreducibles
+({name}`TauCeti.ClassFunction.exists_nonempty_equiv`), and a presentation has exactly that many
+blocks ({name}`AlgEquiv.card_eq_card_conjClasses_of_pi_matrix`). What was missing was the assembly,
+and the invariance statements it unlocks.
 
 ## Main results
 
-* `TauCeti.exists_nonempty_equiv_blockRepresentation`: **every irreducible representation of `G` is
-  equivalent to a block representation**, so the blocks are a complete irredundant list.
-* `TauCeti.exists_degree_eq_finrank`: the dimension of an irreducible representation is the degree
-  of the block it matches, and `TauCeti.exists_isIrreducible_finrank_eq` is the converse, that each
-  degree is realized.
-* `TauCeti.exists_equiv_blockRepresentation`: **two Wedderburn presentations of `k[G]` differ by a
-  permutation of the blocks**, matching degrees and block representations.
-* `TauCeti.natCard_degree_fiber_eq`: **the multiset of degrees does not depend on the
-  presentation**, in the form that each degree occurs equally often in the two.
-* `AlgEquiv.nonempty_equiv_index_simpleSubmoduleClasses`: the block index is in bijection with the
-  isomorphism classes of simple `k[G]`-modules.
-* `Representation.existsUnique_nonempty_equiv_irreducibleRepresentation`: every irreducible
+* {forward}`TauCeti.exists_nonempty_equiv_blockRepresentation`: *every irreducible representation of
+  $`G` is equivalent to a block representation*, so the blocks are a complete irredundant list.
+* {forward}`TauCeti.exists_degree_eq_finrank`: the dimension of an irreducible representation is the
+  degree of the block it matches, and {forward}`TauCeti.exists_isIrreducible_finrank_eq` is the
+  converse, that each degree is realized.
+* {forward}`TauCeti.exists_equiv_blockRepresentation`: *two Wedderburn presentations of $`k[G]`
+  differ by a permutation of the blocks*, matching degrees and block representations.
+* {forward}`TauCeti.natCard_degree_fiber_eq`: *the multiset of degrees does not depend on the
+  presentation*, in the form that each degree occurs equally often in the two.
+* {forward}`AlgEquiv.nonempty_equiv_index_simpleSubmoduleClasses`: the block index is in bijection
+  with the isomorphism classes of simple $`k[G]`-modules.
+* {forward}`Representation.existsUnique_nonempty_equiv_irreducibleRepresentation`: every irreducible
   representation, with carrier in any universe, is equivalent to exactly one of the chosen
-  irreducible models `Zᵢ = TauCeti.irreducibleRepresentation k i`.
-* `TauCeti.existsUnique_nonempty_linearEquiv_irreducibleRepresentation`: the same lookup for simple
-  `k[G]`-modules. This is the lookup assigning its class to a simple summand of a representation.
+  irreducible models $`Z_i` = {forward}`TauCeti.irreducibleRepresentation` applied to $`k` and $`i`.
+* {forward}`TauCeti.existsUnique_nonempty_linearEquiv_irreducibleRepresentation`: the same lookup
+  for simple $`k[G]`-modules. This is the lookup assigning its class to a simple summand of a
+  representation.
 
 ## Implementation notes
 
 The degree multiset is compared through the cardinalities of the fibres of the degree function,
-`Nat.card {i // d i = n}`, rather than through `Multiset.map d Finset.univ.val`: the index types
-carry `Finite` rather than `Fintype`, and the fibre form needs no decidability or enumeration and
-says the same thing.
+{name}`Nat.card` of $`\{i \mid d(i) = n\}`, rather than through {name}`Multiset.map` of $`d` over
+{name}`Finset.val` of {name}`Finset.univ`: the index types carry {name}`Finite` rather than
+{name}`Fintype`, and the fibre form needs no decidability or enumeration and says the same thing.
 
-The `[∀ i, NeZero (d i)]` hypotheses are essential throughout, exactly as in
-`IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing`, which produces them: a block of size
-zero is the trivial ring, carries no representation, and could be inserted into any presentation
-without changing the product, so without positivity neither the block count nor the degree multiset
-would be an invariant.
+The {name}`NeZero` $`d(i)` (for all $`i`) hypotheses are essential throughout, exactly as in
+{name (scope := "Mathlib.RingTheory.SimpleModule.WedderburnArtin")}`IsSemisimpleRing.exists_ringEquiv_pi_matrix_divisionRing`,
+which produces them: a block of size zero is the trivial ring, carries no representation, and could
+be inserted into any presentation without changing the product, so without positivity neither the
+block count nor the degree multiset would be an invariant.
 
-Only the *representation*-level dictionary is new here. The module-level one, that the blocks of a
+Only the _representation_-level dictionary is new here. The module-level one, that the blocks of a
 presentation of any semisimple ring are in bijection with the isomorphism classes of its simple
-modules, is `RingEquiv.nonempty_equiv_simpleSubmoduleClasses_of_pi`; its group-algebra case
-is recorded below as a corollary, since the two dictionaries are what
-`TauCeti/RepresentationTheory/CharacterTable/Wedderburn.lean` names as the statements needed before
-its block count may be called the count of irreducible representations.
+modules, is {name}`RingEquiv.nonempty_equiv_simpleSubmoduleClasses_of_pi`; its group-algebra case is
+recorded below as a corollary, since the two dictionaries are what
+{module}`TauCeti.RepresentationTheory.CharacterTable.Wedderburn` names as the statements needed
+before its block count may be called the count of irreducible representations.
 
 ## References
 
-See J.-P. Serre, *Linear Representations of Finite Groups*, Section 6.4, or C. W. Curtis and
-I. Reiner, *Representation Theory of Finite Groups and Associative Algebras*, Section 26.
+See J.-P. Serre, _Linear Representations of Finite Groups_, Section 6.4, or C. W. Curtis and
+I. Reiner, _Representation Theory of Finite Groups and Associative Algebras_, Section 26.
 -/
 
 public section
@@ -89,13 +94,13 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [IsAlgClosed k
   [Invertible (Nat.card G : k)] {ι : Type w} [Finite ι] {d : ι → ℕ} [∀ i, NeZero (d i)]
   (e : k[G] ≃ₐ[k] Π i, Matrix (Fin (d i)) (Fin (d i)) k)
 
-/-- **The Wedderburn blocks are a complete list of the irreducible representations.** Every
-irreducible representation of `G` over an algebraically closed field whose
-characteristic does not divide `|G|` is equivalent to the representation carried by one of the
-blocks of any Wedderburn presentation of `k[G]`.
+/-- *The Wedderburn blocks are a complete list of the irreducible representations.* Every
+irreducible representation of {lean}`G` over an algebraically closed field whose
+characteristic does not divide $`|G|` is equivalent to the representation carried by one of the
+blocks of any Wedderburn presentation of $`k[G]`.
 
-Together with `TauCeti.isIrreducible_blockRepresentation` and
-`TauCeti.isEmpty_equiv_blockRepresentation` this makes the block index a faithful index of the
+Together with {name}`TauCeti.isIrreducible_blockRepresentation` and
+{name}`TauCeti.isEmpty_equiv_blockRepresentation` this makes the block index a faithful index of the
 irreducible representations up to equivalence. -/
 theorem exists_nonempty_equiv_blockRepresentation {W : Type w'} [AddCommGroup W] [Module k W]
     (σ : Representation k G W) [σ.IsIrreducible] :
@@ -107,7 +112,7 @@ theorem exists_nonempty_equiv_blockRepresentation {W : Type w'} [AddCommGroup W]
     e.card_eq_card_conjClasses_of_pi_matrix σ
 
 include e in
-/-- **The dimension of an irreducible representation is one of the Wedderburn degrees.** -/
+/-- *The dimension of an irreducible representation is one of the Wedderburn degrees.* -/
 theorem exists_degree_eq_finrank {W : Type w'} [AddCommGroup W] [Module k W]
     (σ : Representation k G W) [σ.IsIrreducible] :
     ∃ i, d i = Module.finrank k W := by
@@ -117,9 +122,9 @@ theorem exists_degree_eq_finrank {W : Type w'} [AddCommGroup W] [Module k W]
 
 omit [Finite G] [IsAlgClosed k] [Invertible (Nat.card G : k)] [Finite ι] in
 include e in
-/-- **Every Wedderburn degree is the dimension of an irreducible representation**, namely of the
+/-- *Every Wedderburn degree is the dimension of an irreducible representation*, namely of the
 representation carried by that block. This is the converse of
-`TauCeti.exists_degree_eq_finrank`. -/
+{name}`TauCeti.exists_degree_eq_finrank`. -/
 theorem exists_isIrreducible_finrank_eq (i : ι) :
     ∃ (W : Type u) (_ : AddCommGroup W) (_ : Module k W) (σ : Representation k G W),
       σ.IsIrreducible ∧ Module.finrank k W = d i :=
@@ -128,9 +133,9 @@ theorem exists_isIrreducible_finrank_eq (i : ι) :
 
 omit [IsAlgClosed k] [Finite ι] [Finite G] in
 include e in
-/-- **The block index is in bijection with the isomorphism classes of simple `k[G]`-modules.** This
-is the group-algebra case of `RingEquiv.nonempty_equiv_simpleSubmoduleClasses_of_pi`, the
-module-level companion of `TauCeti.exists_nonempty_equiv_blockRepresentation`. -/
+/-- *The block index is in bijection with the isomorphism classes of simple $`k[G]`-modules.* This
+is the group-algebra case of {name}`RingEquiv.nonempty_equiv_simpleSubmoduleClasses_of_pi`, the
+module-level companion of {name}`TauCeti.exists_nonempty_equiv_blockRepresentation`. -/
 theorem _root_.AlgEquiv.nonempty_equiv_index_simpleSubmoduleClasses :
     Nonempty (ι ≃ SimpleSubmoduleClasses k[G] k[G]) := by
   have : NeZero (Nat.card G : k) := ⟨Invertible.ne_zero _⟩
@@ -148,9 +153,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [IsAlgClosed k
   (e : k[G] ≃ₐ[k] Π i, Matrix (Fin (d i)) (Fin (d i)) k)
   (e' : k[G] ≃ₐ[k] Π j, Matrix (Fin (d' j)) (Fin (d' j)) k)
 
-/-- **Two Wedderburn presentations of `k[G]` differ by a permutation of their blocks.** The
+/-- *Two Wedderburn presentations of $`k[G]` differ by a permutation of their blocks.* The
 permutation matches the degrees and the representations the blocks carry, so every invariant read
-off a presentation is an invariant of `G`.
+off a presentation is an invariant of {lean}`G`.
 
 The bijection is not canonical — nothing orders the blocks — so it is produced existentially. -/
 theorem exists_equiv_blockRepresentation :
@@ -171,16 +176,16 @@ theorem exists_equiv_blockRepresentation :
   rwa [Module.finrank_fin_fun, Module.finrank_fin_fun] at hrank
 
 include e e' in
-/-- **The block count does not depend on the presentation.** -/
+/-- *The block count does not depend on the presentation.* -/
 theorem natCard_index_eq : Nat.card ι = Nat.card ι' := by
   obtain ⟨σ, -⟩ := exists_equiv_blockRepresentation e e'
   exact Nat.card_congr σ
 
 include e e' in
-/-- **The multiset of Wedderburn degrees does not depend on the presentation**: every degree occurs
-equally often in the two. Together with `TauCeti.exists_degree_eq_finrank` and
-`TauCeti.exists_isIrreducible_finrank_eq` this says that the degrees list the dimensions of the
-irreducible representations of `G`, one dimension for each equivalence class. -/
+/-- *The multiset of Wedderburn degrees does not depend on the presentation*: every degree occurs
+equally often in the two. Together with {name}`TauCeti.exists_degree_eq_finrank` and
+{name}`TauCeti.exists_isIrreducible_finrank_eq` this says that the degrees list the dimensions of
+the irreducible representations of {lean}`G`, one dimension for each equivalence class. -/
 theorem natCard_degree_fiber_eq (n : ℕ) :
     Nat.card {i // d i = n} = Nat.card {j // d' j = n} := by
   obtain ⟨σ, hσ⟩ := exists_equiv_blockRepresentation e e'
@@ -194,9 +199,9 @@ variable (k : Type u) (G : Type v) [Field k] [IsAlgClosed k] [Group G] [Finite G
   [Invertible (Nat.card G : k)]
 
 variable {k G} in
-/-- **Every irreducible representation is one of the chosen irreducible models**, and only one:
-for an irreducible `ρ` there is exactly one row `i` of the character table with `ρ ≃ Zᵢ`. The
-carrier of `ρ` may lie in any universe, not only in that of `k`. -/
+/-- *Every irreducible representation is one of the chosen irreducible models*, and only one: for an
+irreducible {lean}`ρ` there is exactly one row $`i` of the character table with $`\rho \simeq Z_i`.
+The carrier of {lean}`ρ` may lie in any universe, not only in that of {lean}`k`. -/
 theorem _root_.Representation.existsUnique_nonempty_equiv_irreducibleRepresentation {V : Type w}
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) [ρ.IsIrreducible] :
     ∃! i : Fin (Nat.card (ConjClasses G)), Nonempty (ρ.Equiv (irreducibleRepresentation k i)) := by
@@ -205,9 +210,10 @@ theorem _root_.Representation.existsUnique_nonempty_equiv_irreducibleRepresentat
   exact ⟨i, ⟨φ⟩, fun j ⟨ψ⟩ ↦ (Representation.nonempty_equiv_iff_eq _
     (pairwise_isEmpty_equiv_irreducibleRepresentation k)).mp ⟨ψ.symm.trans φ⟩⟩
 
-/-- **Every simple `k[G]`-module is one of the chosen irreducible models**, and only one: for a
-simple `k[G]`-module `N` there is exactly one row `i` of the character table with `N ≅ Zᵢ` as
-`k[G]`-modules. The module `N` may lie in any universe, not only in that of `k`. -/
+/-- *Every simple $`k[G]`-module is one of the chosen irreducible models*, and only one: for a
+simple $`k[G]`-module {lean}`N` there is exactly one row $`i` of the character table with
+$`N \cong Z_i` as $`k[G]`-modules. The module {lean}`N` may lie in any universe, not only in that of
+{lean}`k`. -/
 theorem existsUnique_nonempty_linearEquiv_irreducibleRepresentation (N : Type w) [AddCommGroup N]
     [Module k[G] N] [IsSimpleModule k[G] N] :
     ∃! i : Fin (Nat.card (ConjClasses G)),

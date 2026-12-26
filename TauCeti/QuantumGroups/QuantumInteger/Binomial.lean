@@ -11,61 +11,69 @@ public import Mathlib.Algebra.Polynomial.Coeff
 
 import TauCeti.Algebra.BigOperators.Finset.Range
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Symmetric quantum binomial coefficients
 
-This file defines the symmetric quantum binomial coefficient `[n choose k]_q` in a field by the
-Pascal recursion
-`[n+1 choose k+1]_q = q^(n-k) [n choose k]_q + q^(-(k+1)) [n choose k+1]_q`,
-with `[n choose 0]_q = 1` and `[0 choose k+1]_q = 0`, and proves the noncommutative
-`q`-binomial theorem: if `q ≠ 0` and two elements of an algebra satisfy `y x = q² x y`, then
-`(x + y)^n = ∑_k q^(k(n-k)) [n choose k]_q x^k y^(n-k)`.
+This file defines the symmetric quantum binomial coefficient $`[n\ \text{choose}\ k]_q` in a field
+by the Pascal recursion
+$`[n+1\ \text{choose}\ k+1]_q = q^{n-k} [n\ \text{choose}\ k]_q + q^{-(k+1)} [n\ \text{choose}\ k+1]_q`,
+with $`[n\ \text{choose}\ 0]_q = 1` and $`[0\ \text{choose}\ k+1]_q = 0`, and proves the
+noncommutative $`q`-binomial theorem: if $`q \ne 0` and two elements of an algebra satisfy
+$`y x = q^2 x y`, then $`(x + y)^n = \sum_k q^{k(n-k)} [n\ \text{choose}\ k]_q x^k y^{n-k}`.
 
-The symmetric normalization makes `[n choose k]_q` invariant under `q ↦ q⁻¹`, and under
-`k ↦ n - k` for `k ≤ n`. It gives `[n choose 1]_q = [n]_q` whenever `q - q⁻¹ ≠ 0`, so that the
-quantum integer `[n]_q` is defined by a nonzero denominator, and it specializes to `Nat.choose`
-at `q = 1`. The `q`-binomial theorem computes the coproducts of the powers of the root
-generators of `U_q(sl₂)`.
+The symmetric normalization makes $`[n\ \text{choose}\ k]_q` invariant under $`q \mapsto q^{-1}`,
+and under $`k \mapsto n - k` for $`k \le n`. It gives $`[n\ \text{choose}\ 1]_q = [n]_q` whenever
+$`q - q^{-1} \ne 0`, so that the quantum integer $`[n]_q` is defined by a nonzero denominator, and
+it specializes to {name}`Nat.choose` at $`q = 1`. The $`q`-binomial theorem computes the coproducts
+of the powers of the root generators of $`U_q(sl_2)`.
 
-Negating the parameter gives `[n choose k]_{-q} = (-1)^{k(n-k)} [n choose k]_q`.
+Negating the parameter gives $`[n\ \text{choose}\ k]_{-q} = (-1)^{k(n-k)} [n\ \text{choose}\ k]_q`.
 This identity uses no division by quantum integers, so it includes roots of unity and
-`q = ±1`; at `q = -1` it gives a signed ordinary binomial coefficient. These signs enter
+$`q = \pm1`; at $`q = -1` it gives a signed ordinary binomial coefficient. These signs enter
 comparisons of quantum divided-power relations at opposite parameters.
 
 ## Main definitions
 
-* `TauCeti.quantumBinomial q n k`: the symmetric quantum binomial coefficient `[n choose k]_q`.
+* {forward}`TauCeti.quantumBinomial` applied to $`q`, $`n` and $`k`: the symmetric quantum binomial
+  coefficient $`[n\ \text{choose}\ k]_q`.
 
 ## Main results
 
-* `TauCeti.quantumBinomial_succ_succ` and `TauCeti.quantumBinomial_succ_succ'`: the two Pascal
-  rules, obtained from each other by `q ↦ q⁻¹`.
-* `TauCeti.quantumBinomial_succ_right_eq`: the absorption identity
-  `[n choose k + 1]_q [k + 1]_q = [n choose k]_q [n - k]_q`.
-* `TauCeti.quantumBinomial_inv` and `TauCeti.quantumBinomial_symm`: invariance under `q ↦ q⁻¹`,
-  and under `k ↦ n - k` for `k ≤ n`.
-* `TauCeti.quantumBinomial_neg_left`: the sign change
-  `[n choose k]_{-q} = (-1)^{k(n-k)} [n choose k]_q`.
-* `TauCeti.quantumBinomial_one_right`: `[n choose 1]_q = [n]_q` when `q - q⁻¹ ≠ 0`.
-* `TauCeti.quantumBinomial_one`: the classical specialization `[n choose k]_1 = n.choose k`.
-* `TauCeti.add_pow_of_mul_eq_smul_mul`: the `q`-binomial theorem for `y x = q² x y` with
-  `q ≠ 0`.
-* `TauCeti.coeff_prod_range_one_add_C_mul_X`: Cauchy's binomial theorem in coefficient form, the
-  coefficient of `X ^ k` in `∏_{j < n} (1 + q^(2j) X)` is `q^(k(n-1)) [n choose k]_q`.
-* `TauCeti.sum_neg_one_pow_mul_zpow_mul_quantumBinomial` and
-  `TauCeti.sum_neg_one_pow_mul_zpow_one_sub_mul_quantumBinomial`: the alternating `q`-binomial
-  vanishing `∑_k (-1)^k q^(±k(n-1)) [n choose k]_q = 0` for `n ≠ 0` and `q ≠ 0`.
+* {forward}`TauCeti.quantumBinomial_succ_succ` and {forward}`TauCeti.quantumBinomial_succ_succ'`:
+  the two Pascal rules, obtained from each other by $`q \mapsto q^{-1}`.
+* {forward}`TauCeti.quantumBinomial_succ_right_eq`: the absorption identity
+  $`[n\ \text{choose}\ k + 1]_q [k + 1]_q = [n\ \text{choose}\ k]_q [n - k]_q`.
+* {forward}`TauCeti.quantumBinomial_inv` and {forward}`TauCeti.quantumBinomial_symm`: invariance
+  under $`q \mapsto q^{-1}`, and under $`k \mapsto n - k` for $`k \le n`.
+* {forward}`TauCeti.quantumBinomial_neg_left`: the sign change
+  $`[n\ \text{choose}\ k]_{-q} = (-1)^{k(n-k)} [n\ \text{choose}\ k]_q`.
+* {forward}`TauCeti.quantumBinomial_one_right`: $`[n\ \text{choose}\ 1]_q = [n]_q` when
+  $`q - q^{-1} \ne 0`.
+* {forward}`TauCeti.quantumBinomial_one`: the classical specialization
+  $`[n\ \text{choose}\ k]_1` equal to {name}`Nat.choose` of $`n` and $`k`.
+* {forward}`TauCeti.add_pow_of_mul_eq_smul_mul`: the $`q`-binomial theorem for $`y x = q^2 x y` with
+  $`q \ne 0`.
+* {forward}`TauCeti.coeff_prod_range_one_add_C_mul_X`: Cauchy's binomial theorem in coefficient
+  form, the coefficient of $`X^k` in $`\prod_{j < n} (1 + q^{2j} X)` is
+  $`q^{k(n-1)} [n\ \text{choose}\ k]_q`.
+* {forward}`TauCeti.sum_neg_one_pow_mul_zpow_mul_quantumBinomial` and
+  {forward}`TauCeti.sum_neg_one_pow_mul_zpow_one_sub_mul_quantumBinomial`: the alternating
+  $`q`-binomial vanishing $`\sum_k (-1)^k q^{\pm k(n-1)} [n\ \text{choose}\ k]_q = 0` for $`n \ne 0`
+  and $`q \ne 0`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section IV.2, for Gaussian
-  binomial coefficients and the `q`-binomial formula for `y x = q x y`.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, Chapter 0, for
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section IV.2, for Gaussian
+  binomial coefficients and the $`q`-binomial formula for $`y x = q x y`.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, Chapter 0, for
   the symmetric normalization.
-* G. Lusztig, *Introduction to Quantum Groups*, Sections 1.3 and 33.2, for the symmetric
+* G. Lusztig, _Introduction to Quantum Groups_, Sections 1.3 and 33.2, for the symmetric
   normalization and sign comparisons.
-* V. Kac and P. Cheung, *Quantum Calculus*, Universitext, Chapter 5, for Gauss's (Cauchy's)
+* V. Kac and P. Cheung, _Quantum Calculus_, Universitext, Chapter 5, for Gauss's (Cauchy's)
   binomial formula.
 -/
 
@@ -81,31 +89,33 @@ section
 
 variable [CommSemiring K] [Inv K]
 
-/-- The symmetric quantum binomial coefficient `[n choose k]_q`, defined by `[n choose 0]_q = 1`,
-`[0 choose k+1]_q = 0` and the Pascal rule
-`[n+1 choose k+1]_q = q^(n-k) [n choose k]_q + q^(-(k+1)) [n choose k+1]_q`. -/
+/-- The symmetric quantum binomial coefficient $`[n\ \text{choose}\ k]_q`, defined by
+$`[n\ \text{choose}\ 0]_q = 1`, $`[0\ \text{choose}\ k+1]_q = 0` and the Pascal rule
+$`[n+1\ \text{choose}\ k+1]_q = q^{n-k} [n\ \text{choose}\ k]_q + q^{-(k+1)} [n\ \text{choose}\ k+1]_q`.
+-/
 def quantumBinomial (q : K) : ℕ → ℕ → K
   | _, 0 => 1
   | 0, _ + 1 => 0
   | n + 1, k + 1 =>
     q ^ (n - k) * quantumBinomial q n k + q⁻¹ ^ (k + 1) * quantumBinomial q n (k + 1)
 
-/-- `[n choose 0]_q = 1`. -/
+/-- $`[n\ \text{choose}\ 0]_q = 1`. -/
 @[simp] theorem quantumBinomial_zero_right (q : K) (n : ℕ) : quantumBinomial q n 0 = 1 := by
   cases n <;> simp [quantumBinomial]
 
-/-- `[0 choose k + 1]_q = 0`. -/
+/-- $`[0\ \text{choose}\ k + 1]_q = 0`. -/
 theorem quantumBinomial_zero_succ (q : K) (k : ℕ) : quantumBinomial q 0 (k + 1) = 0 := by
   simp [quantumBinomial]
 
 /-- The defining Pascal rule
-`[n+1 choose k+1]_q = q^(n-k) [n choose k]_q + q^(-(k+1)) [n choose k+1]_q`. -/
+$`[n+1\ \text{choose}\ k+1]_q = q^{n-k} [n\ \text{choose}\ k]_q + q^{-(k+1)} [n\ \text{choose}\ k+1]_q`.
+-/
 theorem quantumBinomial_succ_succ (q : K) (n k : ℕ) :
     quantumBinomial q (n + 1) (k + 1) =
       q ^ (n - k) * quantumBinomial q n k + q⁻¹ ^ (k + 1) * quantumBinomial q n (k + 1) := by
   rw [quantumBinomial]
 
-/-- `[n choose k]_q = 0` for `n < k`. -/
+/-- $`[n\ \text{choose}\ k]_q = 0` for $`n < k`. -/
 @[simp] theorem quantumBinomial_eq_zero_of_lt (q : K) {n k : ℕ} (h : n < k) :
     quantumBinomial q n k = 0 := by
   induction n generalizing k with
@@ -117,7 +127,7 @@ theorem quantumBinomial_succ_succ (q : K) (n k : ℕ) :
     rw [quantumBinomial_succ_succ, ih (by omega), ih (by omega)]
     simp
 
-/-- `[n choose n]_q = 1`. -/
+/-- $`[n\ \text{choose}\ n]_q = 1`. -/
 @[simp] theorem quantumBinomial_self (q : K) (n : ℕ) : quantumBinomial q n n = 1 := by
   induction n with
   | zero => simp
@@ -132,7 +142,7 @@ section
 variable [Semifield K]
 
 /-- The defining Pascal rule with integer exponents. This form holds for all indices,
-including `k > n`, because the corresponding quantum binomial coefficients vanish. -/
+including $`k > n`, because the corresponding quantum binomial coefficients vanish. -/
 theorem quantumBinomial_succ_succ_zpow (q : K) (n k : ℕ) :
     quantumBinomial q (n + 1) (k + 1) =
       q ^ ((n : ℤ) - k) * quantumBinomial q n k +
@@ -144,7 +154,7 @@ theorem quantumBinomial_succ_succ_zpow (q : K) (n k : ℕ) :
     · simp [quantumBinomial_eq_zero_of_lt q (by omega : n < k)]
   · rw [zpow_neg, ← Nat.cast_add_one, zpow_natCast, inv_pow]
 
-/-- Over a semifield, the quantum binomial coefficients at `q = 1` are the ordinary
+/-- Over a semifield, the quantum binomial coefficients at $`q = 1` are the ordinary
 binomial coefficients. -/
 @[simp] theorem quantumBinomial_one (n k : ℕ) :
     quantumBinomial (1 : K) n k = n.choose k := by
@@ -156,8 +166,8 @@ binomial coefficients. -/
     | succ k => simp [quantumBinomial_succ_succ, ih, Nat.choose_succ_succ]
 
 open Polynomial in
-/-- **Cauchy's binomial theorem**, in coefficient form: for `q ≠ 0`, the coefficient of `X ^ k`
-in `∏_{j < n} (1 + q^(2j) X)` is `q^(k(n-1)) [n choose k]_q`. -/
+/-- *Cauchy's binomial theorem*, in coefficient form: for $`q \ne 0`, the coefficient of $`X^k`
+in $`\prod_{j < n} (1 + q^{2j} X)` is $`q^{k(n-1)} [n\ \text{choose}\ k]_q`. -/
 theorem coeff_prod_range_one_add_C_mul_X {q : K} (hq : q ≠ 0) (n k : ℕ) :
     (∏ j ∈ range n, (1 + C ((q ^ 2) ^ j) * X)).coeff k =
       q ^ ((k : ℤ) * (n - 1)) * quantumBinomial q n k := by
@@ -188,7 +198,7 @@ end
 
 variable [Field K]
 
-/-- `[n choose 1]_q = [n]_q` whenever the quantum integers are defined by a nonzero
+/-- $`[n\ \text{choose}\ 1]_q = [n]_q` whenever the quantum integers are defined by a nonzero
 denominator. -/
 theorem quantumBinomial_one_right {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) :
     quantumBinomial q n 1 = quantumInteger q n := by
@@ -199,8 +209,9 @@ theorem quantumBinomial_one_right {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) :
     simp only [Nat.sub_zero, quantumBinomial_zero_right, zero_add, pow_one]
     ring
 
-/-- The absorption identity `[n choose k + 1]_q [k + 1]_q = [n choose k]_q [n - k]_q`. At a
-generic parameter it determines `[n choose k]_q` from `[n choose 0]_q = 1`. -/
+/-- The absorption identity
+$`[n\ \text{choose}\ k + 1]_q [k + 1]_q = [n\ \text{choose}\ k]_q [n - k]_q`. At a generic parameter
+it determines $`[n\ \text{choose}\ k]_q` from $`[n\ \text{choose}\ 0]_q = 1`. -/
 theorem quantumBinomial_succ_right_eq (q : K) (n k : ℕ) :
     quantumBinomial q n (k + 1) * quantumInteger q (k + 1) =
       quantumBinomial q n k * quantumInteger q (n - k) := by
@@ -233,8 +244,8 @@ theorem quantumBinomial_succ_right_eq (q : K) (n k : ℕ) :
         quantumBinomial q n (k + 1) * (h₂ - h₁)
 
 /-- The second Pascal rule
-`[n+1 choose k+1]_q = q^(-(n-k)) [n choose k]_q + q^(k+1) [n choose k+1]_q`, the image of the
-defining rule under `q ↦ q⁻¹`. -/
+$`[n+1\ \text{choose}\ k+1]_q = q^{-(n-k)} [n\ \text{choose}\ k]_q + q^{k+1} [n\ \text{choose}\ k+1]_q`,
+the image of the defining rule under $`q \mapsto q^{-1}`. -/
 theorem quantumBinomial_succ_succ' (q : K) (n k : ℕ) :
     quantumBinomial q (n + 1) (k + 1) =
       q⁻¹ ^ (n - k) * quantumBinomial q n k + q ^ (k + 1) * quantumBinomial q n (k + 1) := by
@@ -249,7 +260,7 @@ theorem quantumBinomial_succ_succ' (q : K) (n k : ℕ) :
     sub_inv_mul_quantumInteger_natCast] at habs
   linear_combination -habs
 
-/-- The quantum binomial coefficients are invariant under `q ↦ q⁻¹`. -/
+/-- The quantum binomial coefficients are invariant under $`q \mapsto q^{-1}`. -/
 @[simp] theorem quantumBinomial_inv (q : K) (n k : ℕ) :
     quantumBinomial q⁻¹ n k = quantumBinomial q n k := by
   induction n generalizing k with
@@ -260,7 +271,7 @@ theorem quantumBinomial_succ_succ' (q : K) (n k : ℕ) :
     | succ k => rw [quantumBinomial_succ_succ, ih, ih, inv_inv, quantumBinomial_succ_succ']
 
 /-- Negating the parameter multiplies the symmetric quantum binomial by
-`(-1)^(k * (n - k))`. This includes zero parameters and indices above the diagonal. -/
+$`(-1)^{k \cdot (n - k)}`. This includes zero parameters and indices above the diagonal. -/
 @[simp]
 theorem quantumBinomial_neg_left (q : K) (n k : ℕ) :
     quantumBinomial (-q) n k = (-1 : K) ^ (k * (n - k)) * quantumBinomial q n k := by
@@ -295,7 +306,7 @@ theorem quantumBinomial_neg_left (q : K) (n k : ℕ) :
         · simp [quantumBinomial_eq_zero_of_lt q (by omega : n + 1 < k + 1),
             quantumBinomial_eq_zero_of_lt (-q) (by omega : n + 1 < k + 1)]
 
-/-- The symmetry `[n choose n - k]_q = [n choose k]_q` for `k ≤ n`. -/
+/-- The symmetry $`[n\ \text{choose}\ n - k]_q = [n\ \text{choose}\ k]_q` for $`k \le n`. -/
 theorem quantumBinomial_symm (q : K) {n k : ℕ} (h : k ≤ n) :
     quantumBinomial q n (n - k) = quantumBinomial q n k := by
   induction n generalizing k with
@@ -317,9 +328,9 @@ theorem quantumBinomial_symm (q : K) {n k : ℕ} (h : k ≤ n) :
       simp only [e₂, e₃, ih hk, ih hk.le]
       ring
 
-/-- The coefficient form of the defining Pascal rule used by the `q`-binomial theorem:
-`q^(k(n-k)) [n choose k]_q q^(2(n-k)) + q^((k+1)(n-k-1)) [n choose k+1]_q` equals
-`q^((k+1)(n-k)) [n+1 choose k+1]_q` for `k ≤ n`. -/
+/-- The coefficient form of the defining Pascal rule used by the {lean}`q`-binomial theorem:
+$`q^{k(n-k)} [n\ \text{choose}\ k]_q q^{2(n-k)} + q^{(k+1)(n-k-1)} [n\ \text{choose}\ k+1]_q` equals
+$`q^{(k+1)(n-k)} [n+1\ \text{choose}\ k+1]_q` for $`k \le n`. -/
 private theorem pow_mul_quantumBinomial_add_pow_mul_quantumBinomial {q : K} (hq : q ≠ 0)
     {n k : ℕ} (hk : k ≤ n) :
     q ^ (k * (n - k)) * quantumBinomial q n k * (q ^ 2) ^ (n - k) +
@@ -336,8 +347,8 @@ private theorem pow_mul_quantumBinomial_add_pow_mul_quantumBinomial {q : K} (hq 
   simp only [e₁, e₂]
   linear_combination (-(q ^ ((k + 1) * j) * quantumBinomial q (k + (j + 1)) (k + 1))) * hinv
 
-/-- The **`q`-binomial theorem**: if `y x = q² x y` for a nonzero scalar `q`, then
-`(x + y)^n = ∑_k q^(k(n-k)) [n choose k]_q x^k y^(n-k)`. -/
+/-- The *{lean}`q`-binomial theorem*: if $`y x = q^2 x y` for a nonzero scalar {lean}`q`, then
+$`(x + y)^n = \sum_k q^{k(n-k)} [n\ \text{choose}\ k]_q x^k y^{n-k}`. -/
 theorem add_pow_of_mul_eq_smul_mul {A : Type*} [Semiring A] [Algebra K A] {q : K} (hq : q ≠ 0)
     {x y : A} (h : y * x = q ^ 2 • (x * y)) (n : ℕ) :
     (x + y) ^ n = ∑ k ∈ range (n + 1),
@@ -371,8 +382,9 @@ theorem add_pow_of_mul_eq_smul_mul {A : Type*} [Semiring A] [Algebra K A] {q : K
       rw [Nat.add_sub_add_right, ← add_smul,
         ← pow_mul_quantumBinomial_add_pow_mul_quantumBinomial hq (Nat.lt_succ_iff.mp hk), add_comm]
 
-/-- The alternating `q`-binomial identity
-`∑ k ∈ range (n + 1), (-1)^k q^(k(n - 1)) [n choose k]_q = 0` for `n ≠ 0` and `q ≠ 0`. -/
+/-- The alternating {lean}`q`-binomial identity
+$`\sum_{k \in \operatorname{range}(n + 1)} (-1)^k q^{k(n - 1)} [n\ \text{choose}\ k]_q = 0` for
+$`n \ne 0` and $`q \ne 0`. -/
 theorem sum_neg_one_pow_mul_zpow_mul_quantumBinomial {q : K} (hq : q ≠ 0) {n : ℕ} (hn : n ≠ 0) :
     ∑ k ∈ range (n + 1),
       (-1 : K) ^ k * q ^ ((k : ℤ) * ((n : ℤ) - 1)) * quantumBinomial q n k = 0 := by
@@ -397,8 +409,9 @@ theorem sum_neg_one_pow_mul_zpow_mul_quantumBinomial {q : K} (hq : q ≠ 0) {n :
   rw [sum_range_succ', sum_congr rfl hstep, sum_range_sub]
   simp [g]
 
-/-- The `q ↦ q⁻¹` companion of `sum_neg_one_pow_mul_zpow_mul_quantumBinomial`:
-`∑ k ∈ range (n + 1), (-1)^k q^(k(1 - n)) [n choose k]_q = 0` for `n ≠ 0` and `q ≠ 0`. -/
+/-- The $`q \mapsto q^{-1}` companion of {name}`sum_neg_one_pow_mul_zpow_mul_quantumBinomial`:
+$`\sum_{k \in \operatorname{range}(n + 1)} (-1)^k q^{k(1 - n)} [n\ \text{choose}\ k]_q = 0` for
+$`n \ne 0` and $`q \ne 0`. -/
 theorem sum_neg_one_pow_mul_zpow_one_sub_mul_quantumBinomial {q : K} (hq : q ≠ 0) {n : ℕ}
     (hn : n ≠ 0) :
     ∑ k ∈ range (n + 1),

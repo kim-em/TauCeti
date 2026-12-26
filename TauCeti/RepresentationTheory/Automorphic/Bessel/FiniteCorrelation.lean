@@ -14,19 +14,24 @@ import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.RepresentationTheory.EquivariantExtension
 import TauCeti.RepresentationTheory.LinearCharacter.Basic
 
+set_option doc.verso true
+
 /-!
 # Correlation of the finite Bessel vector
 
-Extend a unitary character of a subgroup `H` to the product `H * N` by right `N`-invariance
-and by zero elsewhere. The finite Bessel vector at `y` records this extension at `y * a`, with
-one coordinate for each coset `aN` in `Z`. Its correlation at `y` and `y * x` unfolds into a
-finitely supported conjugacy sum over the cosets of `H ∩ N` in `H`, even when that quotient is
-infinite. Neither `H` nor `N` needs to contain the other.
+Extend a unitary character of a subgroup $`H` to the product $`H \cdot N` by right $`N`-invariance
+and by zero elsewhere. The finite Bessel vector at $`y` records this extension at $`y \cdot a`, with
+one coordinate for each coset $`aN` in $`Z`. Its correlation at $`y` and $`y \cdot x` unfolds into a
+finitely supported conjugacy sum over the cosets of $`H \cap N` in $`H`, even when that quotient is
+infinite. Neither $`H` nor $`N` needs to contain the other.
 
-The extension and correlation follow `extendedBesselChar` and `unipotentMass_mul_inner_besselVector`
-in `New/Spanning/Frames/BesselVector.lean` of [lsernau/grh-lean][short-proof].
+The extension and correlation follow the source's extended Bessel character and the source's lemma
+on the inner product of Bessel vectors in [New/Spanning/Frames/BesselVector.lean][BesselVector] of
+[lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/BesselVector.lean
+
+[BesselVector]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Frames/BesselVector.lean
 -/
 
 public noncomputable section
@@ -39,9 +44,9 @@ open Subgroup
 
 variable {G : Type*} [Group G] {H N Z : Subgroup G}
 
-/-- The right-`N`-invariant function supported on `H * N` obtained from the unitary character `χ`
-using chosen representatives. When `χ` is trivial on `H ∩ N`, its value on `h * n` is `χ h`
-for every `h ∈ H` and `n ∈ N`. -/
+/-- The right-{lean}`N`-invariant function supported on $`H \cdot N` obtained from the unitary
+character {lean}`χ` using chosen representatives. When {lean}`χ` is trivial on $`H \cap N`, its
+value on $`h \cdot n` is $`\chi h` for every $`h \in H` and $`n \in N`. -/
 def besselCharacter (χ : H →* Circle) (N : Subgroup G) : G → ℂ :=
   (Representation.ofLinearCharacter (Circle.toUnits.comp χ)).cosetExtension H.subtype
     (fun _ : Unit ↦ 1) N (fun _ ↦ 1)
@@ -59,21 +64,21 @@ private theorem besselCharacter_compatible (χ : H →* Circle) (hχ : N.subgrou
     χ.besselCharacter N (g * n) = χ.besselCharacter N g :=
   Representation.cosetExtension_mul_right _ _ _ _ _ g hn
 
-/-- Evaluating the extended Bessel character on the character subgroup recovers `χ`. -/
+/-- Evaluating the extended Bessel character on the character subgroup recovers {lean}`χ`. -/
 @[simp] theorem besselCharacter_apply_coe (χ : H →* Circle) (hχ : N.subgroupOf H ≤ χ.ker)
     (u : H) : χ.besselCharacter N (u : G) = (χ u : ℂ) := by
   simpa [besselCharacter, Representation.ofLinearCharacter_apply] using
     Representation.cosetExtension_mul_map _ _ _ _ _ (besselCharacter_compatible χ hχ) u ()
 
-/-- Translating the extended Bessel character on the left by `u ∈ H` multiplies its values by
-`χ u`. -/
+/-- Translating the extended Bessel character on the left by $`u \in H` multiplies its values by
+{lean}`χ u`. -/
 theorem besselCharacter_mul_left (χ : H →* Circle) (hχ : N.subgroupOf H ≤ χ.ker)
     (u : H) (g : G) :
     χ.besselCharacter N ((u : G) * g) = (χ u : ℂ) * χ.besselCharacter N g := by
   simpa [besselCharacter, Representation.ofLinearCharacter_apply] using
     Representation.cosetExtension_mul_left _ _ _ _ _ (besselCharacter_compatible χ hχ) u g
 
-/-- The extended Bessel character vanishes off `H * N`. -/
+/-- The extended Bessel character vanishes off $`H \cdot N`. -/
 theorem besselCharacter_eq_zero_of_notMem (χ : H →* Circle) {g : G}
     (hg : g ∉ (H : Set G) * (N : Set G)) : χ.besselCharacter N g = 0 := by
   apply Representation.cosetExtension_eq_zero_of_not_exists
@@ -81,7 +86,7 @@ theorem besselCharacter_eq_zero_of_notMem (χ : H →* Circle) {g : G}
   have hk : (u : G)⁻¹ * g ∈ N := by simpa using QuotientGroup.eq.mp hu
   exact hg (Set.mem_mul.mpr ⟨u, u.property, _, hk, by simp⟩)
 
-/-- The finite Bessel vector, with one coordinate for each left coset of `N ∩ Z` in `Z`.
+/-- The finite Bessel vector, with one coordinate for each left coset of $`N \cap Z` in {lean}`Z`.
 Inverting the representatives identifies these with the right cosets indexing the right
 translates of the Bessel character. -/
 def finiteBesselVector (χ : H →* Circle) (N Z : Subgroup G) (y : G) :
@@ -103,9 +108,9 @@ theorem finiteBesselVector_apply (χ : H →* Circle) (y : G) (a : Z ⧸ N.subgr
     χ.finiteBesselVector N Z y a = χ.besselCharacter N (y * (a.out : G)) := by
   rw [← finiteBesselVector_mk χ y a.out, QuotientGroup.out_eq']
 
-/-- The conjugacy summand on the character subgroup's quotient. For the coset represented by
-`b`, retain the translated point `b⁻¹ * y` only when it belongs to `Z`, and evaluate the
-extended Bessel character on `x` conjugated by that point. -/
+/-- The conjugacy summand on the character subgroup's quotient. For the coset represented by $`b`,
+retain the translated point $`b^{-1} \cdot y` only when it belongs to {lean}`Z`, and evaluate the
+extended Bessel character on {lean}`x` conjugated by that point. -/
 def besselConjugacyTerm (χ : H →* Circle) (hχ : N.subgroupOf H ≤ χ.ker) (hNZ : N ⊓ H ≤ Z)
     (y x : G) : H ⧸ N.subgroupOf H → ℂ :=
   Quotient.lift (fun b : H ↦
@@ -170,7 +175,7 @@ private theorem besselConjugacyTerm_support_subset (χ : H →* Circle)
   exact hb ((χ.besselConjugacyTerm_apply hχ hNZ y x b).trans (Set.indicator_of_notMem hn' _))
 
 /-- Only finitely many cosets can contribute to the conjugacy sum when the level has finite
-index in `Z`; no finiteness of `H / (H ∩ N)` is required. -/
+index in {lean}`Z`; no finiteness of $`H / (H \cap N)` is required. -/
 theorem besselConjugacyTerm_hasFiniteSupport (χ : H →* Circle) (hχ : N.subgroupOf H ≤ χ.ker)
     (hNZ : N ⊓ H ≤ Z) [Finite (Z ⧸ N.subgroupOf Z)] (y x : G) :
     (χ.besselConjugacyTerm hχ hNZ y x).HasFiniteSupport := by
@@ -193,7 +198,8 @@ private theorem besselCorrelation_term (χ : H →* Circle) (hχ : N.subgroupOf 
   simp only [Circle.coe_mul_conj, one_mul, z]
 
 /-- Unfold the pointwise Bessel correlation as a finitely supported sum over the cosets of
-`H ∩ N` in `H`. Only the cosets whose inverse sends `y` into `Z` contribute. -/
+$`H \cap N` in {lean}`H`. Only the cosets whose inverse sends {lean}`y` into {lean}`Z` contribute.
+-/
 theorem inner_finiteBesselVector (χ : H →* Circle) (hχ : N.subgroupOf H ≤ χ.ker) (hNZ : N ≤ Z)
     [Fintype (Z ⧸ N.subgroupOf Z)] (y x : G) :
     ⟪χ.finiteBesselVector N Z y, χ.finiteBesselVector N Z (y * x)⟫_ℂ =

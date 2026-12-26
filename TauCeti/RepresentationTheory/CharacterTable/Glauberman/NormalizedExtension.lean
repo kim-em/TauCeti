@@ -12,42 +12,48 @@ public import TauCeti.Algebra.MonoidAlgebra.Twisted.Finite
 public import TauCeti.GroupTheory.SemidirectProduct
 public import TauCeti.RepresentationTheory.Intertwining
 public import TauCeti.RepresentationTheory.ProjectiveRepresentation.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gallagher's normalized extension to a semidirect product
 
-Let a finite group `A` act on a group `Γ` by automorphisms through `φ : A →* MulAut Γ`, and
-let `ρ` be a representation of `Γ` on a finite-dimensional vector space `V` over a field `F` whose
-only `Γ`-equivariant endomorphisms are the scalars. Suppose that `ρ` is isomorphic to each of its
-twists `g ↦ ρ (φ a g)`, and that `|A|` is coprime to `dim V`. Then `ρ` extends to exactly one
-representation `ρ*` of the semidirect product `Γ ⋊[φ] A` on the same space `V` in which every
-element of `A` acts with determinant `1`.
+Let a finite group $`A` act on a group $`\Gamma` by automorphisms through a monoid homomorphism
+$`\varphi` from $`A` to $`\operatorname{MulAut}(\Gamma)`, and let $`\rho` be a representation of
+$`\Gamma` on a finite-dimensional vector space $`V` over a field $`F` whose only
+$`\Gamma`-equivariant endomorphisms are the scalars. Suppose that $`\rho` is isomorphic to each of
+its twists $`g \mapsto \rho(\varphi(a)(g))`, and that $`|A|` is coprime to $`\dim V`. Then $`\rho`
+extends to exactly one representation $`\rho^*` of the semidirect product
+$`\Gamma \rtimes[\varphi] A` on the same space $`V` in which every element of $`A` acts with
+determinant $`1`.
 
 This is the representation-theoretic input to Glauberman's canonical extension of an invariant
-irreducible character of `Γ` to `Γ ⋊ A` under a coprime action. Neither finiteness of `Γ` nor
-coprimality of `|A|` with `|Γ|` is needed, and the field is arbitrary. The statements read `|A|`
-as `Nat.card A` and `dim V` as `Module.finrank F V`, and assume neither finiteness of `A` nor of
-`dim V`: when one of them is infinite its cardinal is `0`, and coprimality then forces
-`dim V = 1` or `A` trivial.
+irreducible character of $`\Gamma` to $`\Gamma \rtimes A` under a coprime action. Neither finiteness
+of $`\Gamma` nor coprimality of $`|A|` with $`|\Gamma|` is needed, and the field is arbitrary. The
+statements read $`|A|` as {forward_lean}`Nat.card A` and $`\dim V` as {name}`Module.finrank` of
+$`V` over $`F`, and assume neither finiteness of $`A` nor of $`\dim V`: when one of them is
+infinite its cardinal is $`0`, and coprimality then forces $`\dim V = 1` or $`A` trivial.
 
-The operators implementing the twists form a projective representation of `A`. Comparing
-determinants shows that the `dim V`-th power of its factor set is a coboundary, so by
-`TauCeti.IsFactorSet.exists_rescale_eq_one_of_pow_eq_coboundary` the factor set itself is one, and
-rescaling gives a homomorphism `A → GL(V)`. Its determinant is a linear character of `A` of order
-dividing `|A|`, which a further scalar twist removes. Two extensions with determinant `1` on `A`
-differ by a homomorphism from `A` to the scalars whose values have order dividing both `dim V` and
-`|A|`, hence by the trivial one.
+The operators implementing the twists form a projective representation of $`A`. Comparing
+determinants shows that the $`\dim V`-th power of its factor set is a coboundary, so by
+{name}`TauCeti.IsFactorSet.exists_rescale_eq_one_of_pow_eq_coboundary` the factor set itself is one,
+and rescaling gives a homomorphism $`A \to \operatorname{GL}(V)`. Its determinant is a linear
+character of $`A` of order dividing $`|A|`, which a further scalar twist removes. Two extensions
+with determinant $`1` on $`A` differ by a homomorphism from $`A` to the scalars whose values have
+order dividing both $`\dim V` and $`|A|`, hence by the trivial one.
 
 ## Main results
 
-* `Representation.exists_semidirectProduct_extension_det_eq_one`: the normalized extension exists.
-* `Representation.semidirectProduct_extension_det_eq_one_unique`: it is unique, even without the
-  twist hypothesis.
-* `Representation.existsUnique_semidirectProduct_extension_det_eq_one`: both together.
+* {forward}`Representation.exists_semidirectProduct_extension_det_eq_one`: the normalized extension
+  exists.
+* {forward}`Representation.semidirectProduct_extension_det_eq_one_unique`: it is unique, even
+  without the twist hypothesis.
+* {forward}`Representation.existsUnique_semidirectProduct_extension_det_eq_one`: both together.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Theorem 1.
 -/
 
@@ -60,7 +66,8 @@ namespace Representation
 variable {F Γ A V : Type*} [Field F] [Group Γ] [Group A] {φ : A →* MulAut Γ}
   [AddCommGroup V] [Module F V] {ρ : Representation F Γ V}
 
-/-- An extension of `ρ` to `Γ ⋊ A` intertwines `ρ` with its twist by each element of `A`. -/
+/-- An extension of {lean}`ρ` to $`\Gamma \rtimes A` intertwines {lean}`ρ` with its twist by each
+element of {lean}`A`. -/
 theorem extension_inr_mul
     {ρ' : Representation F (Γ ⋊[φ] A) V}
     (h : ∀ g, ρ' (inl g) = ρ g) (a : A) (g : Γ) :
@@ -68,15 +75,16 @@ theorem extension_inr_mul
   rw [← h, ← h, ← map_mul, ← map_mul, inr_mul_inl]
 
 omit [Group A] in
-/-- If `|A|` is coprime to a dimension `0`, then `A` is trivial. -/
+/-- If $`|A|` is coprime to a dimension $`0`, then {lean}`A` is trivial. -/
 private theorem subsingleton_of_coprime_finrank_eq_zero
     (hcop : (Nat.card A).Coprime (finrank F V)) (h : finrank F V = 0) : Subsingleton A := by
   rw [h, Nat.coprime_zero_right, Nat.card_eq_one_iff_unique] at hcop
   exact hcop.1
 
-/-- **Uniqueness of the normalized extension.** If every `Γ`-equivariant endomorphism of `V` is a
-scalar and `|A|` is coprime to `dim V`, then two representations of `Γ ⋊[φ] A` that both restrict to
-`ρ` on `Γ` and act with determinant `1` on `A` are equal. -/
+/-- *Uniqueness of the normalized extension.* If every {lean}`Γ`-equivariant endomorphism of
+{lean}`V` is a scalar and $`|A|` is coprime to $`\dim V`, then two representations of
+$`\Gamma \rtimes[\varphi] A` that both restrict to {lean}`ρ` on {lean}`Γ` and act with determinant
+$`1` on {lean}`A` are equal. -/
 theorem semidirectProduct_extension_det_eq_one_unique
     (hscalar : ∀ f : Module.End F V, (∀ g, Commute f (ρ g)) →
       ∃ c : F, f = algebraMap F (Module.End F V) c)
@@ -113,9 +121,9 @@ theorem semidirectProduct_extension_det_eq_one_unique
   have hc₁ : c = 1 := by simpa [hcop.gcd_eq_one] using pow_gcd_eq_one.2 ⟨hn, hm⟩
   rw [hrel, hc₁, map_one, mul_one]
 
-/-- The operators implementing the twists of `ρ` can be chosen to form a homomorphism from `A` to
-`GL(V)` when `|A|` is coprime to `dim V`: their factor set has a coboundary as its `dim V`-th
-power, by taking determinants, and is therefore a coboundary. -/
+/-- The operators implementing the twists of {lean}`ρ` can be chosen to form a homomorphism from
+{lean}`A` to $`\operatorname{GL}(V)` when $`|A|` is coprime to $`\dim V`: their factor set has a
+coboundary as its $`\dim V`-th power, by taking determinants, and is therefore a coboundary. -/
 private theorem exists_monoidHom_intertwines [Nontrivial V]
     (hscalar : ∀ f : Module.End F V, (∀ g, Commute f (ρ g)) →
       ∃ c : F, f = algebraMap F (Module.End F V) c)
@@ -156,10 +164,11 @@ private theorem exists_monoidHom_intertwines [Nontrivial V]
     exact funext₂ fun a b ↦ (hc a b).symm
   exact ⟨hproj₁.toMonoidHom, fun a g x ↦ by simp [hT]⟩
 
-/-- The action of `A` in the normalized extension: a homomorphism from `A` to `GL(V)` whose value at
-`a` implements the twist of `ρ` by `a` and has determinant `1`. It is obtained from the homomorphism
-of `exists_monoidHom_intertwines` by twisting with a power of its determinant, a linear character of
-`A` of order dividing `|A|`. -/
+/-- The action of {lean}`A` in the normalized extension: a homomorphism from {lean}`A` to
+$`\operatorname{GL}(V)` whose value at $`a` implements the twist of {lean}`ρ` by $`a` and has
+determinant $`1`. It is obtained from the homomorphism of {name}`exists_monoidHom_intertwines` by
+twisting with a power of its determinant, a linear character of {lean}`A` of order dividing $`|A|`.
+-/
 private theorem exists_monoidHom_intertwines_det_eq_one
     (hscalar : ∀ f : Module.End F V, (∀ g, Commute f (ρ g)) →
       ∃ c : F, f = algebraMap F (Module.End F V) c)
@@ -197,11 +206,12 @@ private theorem exists_monoidHom_intertwines_det_eq_one
   simp only [LinearEquiv.coe_det, hcoe, LinearMap.det_smul, Units.val_one]
   simpa [δ, LinearEquiv.coe_det] using congrArg Units.val he
 
-/-- **Gallagher's normalized extension, existence.** Let a group `A` act on `Γ` by
-automorphisms through `φ`, and let `ρ` be a representation of `Γ` whose `Γ`-equivariant
-endomorphisms are all scalars and which is isomorphic to its twist `g ↦ ρ (φ a g)` by every
-`a ∈ A`. If `|A|` is coprime to `dim V`, then `ρ` extends to a representation of `Γ ⋊[φ] A` on `V`
-in which every element of `A` acts with determinant `1`. -/
+/-- *Gallagher's normalized extension, existence.* Let a group {lean}`A` act on {lean}`Γ` by
+automorphisms through {lean}`φ`, and let {lean}`ρ` be a representation of {lean}`Γ` whose
+{lean}`Γ`-equivariant endomorphisms are all scalars and which is isomorphic to its twist
+$`g \mapsto \rho(\varphi(a)(g))` by every $`a \in A`. If $`|A|` is coprime to $`\dim V`, then
+{lean}`ρ` extends to a representation of $`\Gamma \rtimes[\varphi] A` on {lean}`V` in which every
+element of {lean}`A` acts with determinant $`1`. -/
 theorem exists_semidirectProduct_extension_det_eq_one
     (hscalar : ∀ f : Module.End F V, (∀ g, Commute f (ρ g)) →
       ∃ c : F, f = algebraMap F (Module.End F V) c)
@@ -226,11 +236,12 @@ theorem exists_semidirectProduct_extension_det_eq_one
   · simpa using hρΓ g
   · simpa [← LinearEquiv.coe_det] using congrArg Units.val (hdet a)
 
-/-- **Gallagher's normalized extension.** Let a group `A` act on `Γ` by automorphisms through
-`φ`, and let `ρ` be a representation of `Γ` whose `Γ`-equivariant endomorphisms are all scalars and
-which is isomorphic to its twist `g ↦ ρ (φ a g)` by every `a ∈ A`. If `|A|` is coprime to `dim V`,
-then `ρ` has exactly one extension to a representation of `Γ ⋊[φ] A` on `V` in which every element
-of `A` acts with determinant `1`. -/
+/-- *Gallagher's normalized extension.* Let a group {lean}`A` act on {lean}`Γ` by automorphisms
+through {lean}`φ`, and let {lean}`ρ` be a representation of {lean}`Γ` whose {lean}`Γ`-equivariant
+endomorphisms are all scalars and which is isomorphic to its twist $`g \mapsto \rho(\varphi(a)(g))`
+by every $`a \in A`. If $`|A|` is coprime to $`\dim V`, then {lean}`ρ` has exactly one extension to
+a representation of $`\Gamma \rtimes[\varphi] A` on {lean}`V` in which every element of {lean}`A`
+acts with determinant $`1`. -/
 theorem existsUnique_semidirectProduct_extension_det_eq_one
     (hscalar : ∀ f : Module.End F V, (∀ g, Commute f (ρ g)) →
       ∃ c : F, f = algebraMap F (Module.End F V) c)

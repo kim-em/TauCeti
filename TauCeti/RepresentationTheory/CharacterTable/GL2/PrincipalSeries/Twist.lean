@@ -12,32 +12,39 @@ public import TauCeti.RepresentationTheory.CharacterTable.GL2.Linear
 -- functions is the whole proof, and this module re-exports `TauCeti.ClassFunction.mem_iff`, which
 -- supplies the class-function hypothesis that formula takes.
 import TauCeti.RepresentationTheory.Induction.ClassFunction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting the principal series of `GL₂(𝔽_q)` by a determinant character
+# Twisting the principal series of $`\operatorname{GL}_2(\mathbb{F}_q)` by a determinant character
 
-Multiplying both parameters of the principal series by a character `γ : Fˣ →* ℂˣ` multiplies its
-character by the determinant character `γ ∘ det`:
+Multiplying both parameters of the principal series by a character $`\gamma`, a monoid homomorphism
+from $`F^\times` to $`\mathbb{C}^\times` multiplies its character by the determinant character
+$`\gamma \circ \det`:
 
-`χ(Ind_B^{GL₂}(γα ⊗ γβ)) = (γ ∘ det) · χ(Ind_B^{GL₂}(α ⊗ β))`.
+$`\chi(\operatorname{Ind}_B^{\mathrm{GL}_2}(\gamma\alpha \otimes \gamma\beta)) = (\gamma \circ \det) \cdot \chi(\operatorname{Ind}_B^{\mathrm{GL}_2}(\alpha \otimes \beta))`.
 
 This is the projection formula for induced class functions, because the Borel character
-`γα ⊗ γβ` is the pointwise product of `α ⊗ β` with the restriction of `γ ∘ det` to the Borel
-subgroup (`TauCeti.GL2LinearChar_comp_gl2BorelSubtype`).
+$`\gamma\alpha \otimes \gamma\beta` is the pointwise product of $`\alpha \otimes \beta` with the
+restriction of $`\gamma \circ \det` to the Borel subgroup
+({name}`TauCeti.GL2LinearChar_comp_gl2BorelSubtype`).
 
-At `α = β = 1` the identity turns the character of the permutation representation on the
-projective line into the character of the principal series at the repeated parameter `(γ, γ)`,
-which is how
-`TauCeti/RepresentationTheory/CharacterTable/GL2/Boundary.lean` splits that principal series.
+At $`\alpha = \beta = 1` the identity turns the character of the permutation representation on the
+projective line into the character of the principal series at the repeated parameter
+$`(\gamma, \gamma)`, which is how
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary` splits that principal
+series.
 
 ## Main statements
 
-* `TauCeti.character_GL2PrincipalSeries_mul_eq_mul`: twisting both principal-series parameters by
-  `γ` multiplies the induced character by the determinant character of `γ`.
+* {forward}`TauCeti.character_GL2PrincipalSeries_mul_eq_mul`: twisting both principal-series
+  parameters by $`\gamma` multiplies the induced character by the determinant character of
+  $`\gamma`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42, Chapter 7 — the projection
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42, Chapter 7 — the projection
   formula for induced characters.
 -/
 
@@ -49,11 +56,11 @@ universe u
 
 variable (F : Type u) [Field F] [Fintype F]
 
-/-- **Twisting both principal-series parameters multiplies the character by a determinant
-character.** For `γ α β : Fˣ → ℂˣ`, the equality
-`χ(Ind_B^GL₂(γα ⊗ γβ)) = (γ ∘ det) · χ(Ind_B^GL₂(α ⊗ β))`. At `α = β = 1`,
-this identifies the repeated-parameter principal-series character as a determinant twist of the
-untwisted boundary character. -/
+/-- *Twisting both principal-series parameters multiplies the character by a determinant character.*
+For $`\gamma \alpha \beta : F^x \to \mathbb{C}^x`, the equality
+$`\chi(\operatorname{Ind}_B^{\mathrm{GL}_2}(\gamma\alpha \otimes \gamma\beta)) = (\gamma \circ \det) \cdot \chi(\operatorname{Ind}_B^{\mathrm{GL}_2}(\alpha \otimes \beta))`.
+At $`\alpha = \beta = 1`, this identifies the repeated-parameter principal-series character as a
+determinant twist of the untwisted boundary character. -/
 @[simp]
 theorem character_GL2PrincipalSeries_mul_eq_mul (γ α β : Fˣ →* ℂˣ) :
     (GL2PrincipalSeries F (γ * α) (γ * β)).character =

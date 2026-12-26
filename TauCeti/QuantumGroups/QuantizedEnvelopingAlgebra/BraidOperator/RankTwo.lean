@@ -7,47 +7,56 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Relation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The braid relations of Lusztig's braid operators in rank two
 
-Let `Tᵢ = braidOperator hgen i` be Lusztig's braid operators on `U = QuantizedEnvelopingAlgebra D q`
-and `mᵢⱼ = D.coxeterMatrix i j`. This file proves that the two alternating words
-`Tᵢ Tⱼ Tᵢ ⋯` and `Tⱼ Tᵢ Tⱼ ⋯` of length `mᵢⱼ` agree on `Eᵢ`, `Fᵢ`, `Eⱼ` and `Fⱼ`, with exact
-scalars, in all four types `A₁ × A₁`, `A₂`, `B₂` and `G₂`. Together with the reduction to
-generators in `TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_eq_iff`, this gives the braid
-relation for `i, j` whenever every other `l` has `aᵢₗ = aⱼₗ = 0`, in particular for a Cartan datum
-with two indices. The braid relation on `Eₗ` and `Fₗ` for a third index `l` linked to `i` or `j`
-is not proved here.
+Let $`T_i` = {name}`TauCeti.QuantizedEnvelopingAlgebra.braidOperator` $`hgen` $`i` be Lusztig's
+braid operators on $`U` = {name}`TauCeti.QuantizedEnvelopingAlgebra` $`D` $`q` and
+$`m_{ij} = \operatorname{coxeterMatrix}(D)(i, j)`. This file proves that the two alternating words
+$`T_i T_j T_i \cdots` and $`T_j T_i T_j \cdots` of length $`m_{ij}` agree on $`E_i`, $`F_i`, $`E_j`
+and $`F_j`, with exact scalars, in all four types $`A_1 \times A_1`, $`A_2`, $`B_2` and $`G_2`.
+Together with the reduction to generators in
+{name}`TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_eq_iff`, this gives the braid relation
+for $`i, j` whenever every other $`l` has $`a_{il} = a_{jl} = 0`, in particular for a Cartan datum
+with two indices. The braid relation on $`E_l` and $`F_l` for a third index $`l` linked to $`i` or
+$`j` is not proved here.
 
-Write `xₜ = adStringE D q i j t` for the `t`-th left `q`-adjoint string of `Eᵢ` on `Eⱼ`, so that
-`Tᵢ(Eⱼ) = xₙ` with `n = -aᵢⱼ`, and `σ = reverse D q` for the anti-involution of `U` fixing every
-`Eₗ` and `Fₗ` and inverting the torus. The argument is uniform:
+Write $`x_t = \operatorname{adStringE}(D, q, i, j, t)` for the $`t`-th left $`q`-adjoint string of
+$`E_i` on $`E_j`, so that $`T_i(E_j) = x_n` with $`n = -a_{ij}`, and
+$`\sigma = \operatorname{reverse}(D, q)` for the anti-involution of $`U` fixing every $`E_l` and
+$`F_l` and inverting the torus. The argument is uniform:
 
-* `Tᵢ(σ(xₜ)) = x_(n-t)` for `t ≤ n` (`braidOperator_reverse_adStringE`), and the analogous
-  identity for the strings of `Fᵢ` on `Fⱼ` with an explicit scalar
-  (`braidOperator_reverse_adStringF`); these are exact forms of Heckenberger's Lemma 6.7(b).
-* If `aⱼᵢ = -1`, then `Tⱼ` sends `Eᵢ`, `x₁`, `x₂` to `σ(x₁)`, `Eᵢ`, `σ(x₂)`, and similarly on the
-  `F` side.
-* Chaining these, the alternating word of length `mᵢⱼ - 1` starting with `Tᵢ` (for `A₂`) or `Tⱼ`
-  (for `B₂` and `G₂`) sends `Eᵢ, Fᵢ` exactly to `Eⱼ, Fⱼ` or to `Eᵢ, Fᵢ`; in type `G₂` the string
-  `x₃` is handled through the raising identity `x₂ Eᵢ - q^(…) Eᵢ x₂ = [3] x₃`. The `F` scalars
-  cancel to exactly `1`.
-* If a word `P` sends `Eₓ, Fₓ, dₓhₓ` to `E_y, F_y, d_y h_y`, then `P Tₓ` and `T_y P` agree on `Eₓ`
-  and `Fₓ`, since `Tₓ(Eₓ) = -FₓKₓ` and `Tₓ(Fₓ) = -Kₓ⁻¹Eₓ`.
+* $`T_i(\sigma(x_t)) = x_{n-t}` for $`t \le n`
+  ({forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringE)}`braidOperator_reverse_adStringE`),
+  and the analogous identity for the strings of $`F_i` on $`F_j` with an explicit scalar
+  ({forward (full := TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringF)}`braidOperator_reverse_adStringF`);
+  these are exact forms of Heckenberger's Lemma 6.7(b).
+* If $`a_{ji} = -1`, then $`T_j` sends $`E_i`, $`x_1`, $`x_2` to $`\sigma(x_1)`, $`E_i`,
+  $`\sigma(x_2)`, and similarly on the $`F` side.
+* Chaining these, the alternating word of length $`m_{ij} - 1` starting with $`T_i` (for $`A_2`) or
+  $`T_j` (for $`B_2` and $`G_2`) sends $`E_i, F_i` exactly to $`E_j, F_j` or to $`E_i, F_i`; in type
+  $`G_2` the string $`x_3` is handled through the raising identity
+  $`x_2 E_i - q^{\ldots} E_i x_2 = [3] x_3`. The $`F` scalars cancel to exactly $`1`.
+* If a word $`P` sends $`E_x, F_x, d_xh_x` to $`E_y, F_y, d_y h_y`, then $`P T_x` and $`T_y P` agree
+  on $`E_x` and $`F_x`, since $`T_x(E_x) = -F_xK_x` and $`T_x(F_x) = -K_x^{-1}E_x`.
 
 ## Main results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringE`,
-  `TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringF`: `Tᵢ` on the reversed
-  adjoint strings.
-* `TauCeti.QuantizedEnvelopingAlgebra.prod_map_alternatingWord_of_cartan_eq_neg_one` and its
-  `B₂`, `G₂` analogues (`..._of_cartan_eq_neg_two_of_cartan_eq_neg_one`, etc.): the exact rank-two
-  identities `TᵢTⱼ(Eᵢ) = Eⱼ`, `TᵢTⱼTᵢ(Eⱼ) = Eⱼ` and `TᵢTⱼTᵢTⱼTᵢ(Eⱼ) = Eⱼ`, with the same for `F`.
-* `TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_braidOperator_of_eq_or_eq`: the braid
-  relation for `i, j` holds on `Eₗ` and `Fₗ` for `l ∈ {i, j}`.
-* `TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_braidOperator_eq`: the braid relation for
-  `i, j` when every other index is orthogonal to both.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringE`,
+  {forward}`TauCeti.QuantizedEnvelopingAlgebra.braidOperator_reverse_adStringF`: $`T_i` on the
+  reversed adjoint strings.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.prod_map_alternatingWord_of_cartan_eq_neg_one` and
+  its $`B_2`, $`G_2` analogues ({name}`TauCeti.QuantizedEnvelopingAlgebra`, etc.): the exact
+  rank-two identities $`T_iT_j(E_i) = E_j`, $`T_iT_jT_i(E_j) = E_j` and
+  $`T_iT_jT_iT_jT_i(E_j) = E_j`, with the same for $`F`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_braidOperator_of_eq_or_eq`: the
+  braid relation for $`i, j` holds on $`E_l` and $`F_l` for $`l \in \{i, j\}`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.prod_map_braidWord_braidOperator_eq`: the braid
+  relation for $`i, j` when every other index is orthogonal to both.
 
 ## References
 
@@ -55,9 +64,9 @@ Write `xₜ = adStringE D q i j t` for the `t`-th left `q`-adjoint string of `E�
   of diagonal type*, J. Algebra 323 (2010), arXiv:0710.4521, Lemma 6.7(b), Proposition 6.15,
   Corollary 6.16 and Theorem 6.19 (the rank-two words, and the braid relations, up to scalars on
   the generators).
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   Chapter 39.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Chapter 8.
 -/
 
@@ -77,7 +86,8 @@ local notation "U" => QuantizedEnvelopingAlgebra D q
 
 variable (hgen : ∀ i, IsGenericQuantumParameter (q ^ D.symmetrizer i))
 
-/-- `Tᵢ` sends the reversed raising string `σ(xₜ)` to `x_(n-t)`, for `n = -aᵢⱼ` and `t ≤ n`. -/
+/-- $`T_i` sends the reversed raising string $`\sigma(x_t)` to $`x_{n-t}`, for $`n = -a_{ij}` and
+$`t \le n`. -/
 theorem braidOperator_reverse_adStringE {i j : ι} {n t : ℕ}
     (hn : (n : ℤ) = -D.cartan i j) (ht : t ≤ n) :
     braidOperator hgen i (reverse D q (adStringE D q i j t)) = adStringE D q i j (n - t) := by
@@ -108,8 +118,8 @@ theorem braidOperator_reverse_adStringE {i j : ι} {n t : ℕ}
     simp only [mul_neg, neg_mul, smul_neg]
     linear_combination (norm := module) -hlow
 
-/-- `Tᵢ` sends the reversed lowering string `σ(yₜ)` to `(-qᵢ)ⁿ qᵢ^(-2t) y_(n-t)`, for `n = -aᵢⱼ` and
-`t ≤ n`. -/
+/-- $`T_i` sends the reversed lowering string $`\sigma(y_t)` to $`(-q_i)^n q_i^{-2t} y_{n-t}`, for
+$`n = -a_{ij}` and $`t \le n`. -/
 theorem braidOperator_reverse_adStringF {i j : ι} {n t : ℕ}
     (hn : (n : ℤ) = -D.cartan i j) (ht : t ≤ n) :
     braidOperator hgen i (reverse D q (adStringF D q i j t)) =
@@ -162,20 +172,22 @@ theorem braidOperator_reverse_adStringF {i j : ι} {n t : ℕ}
     linear_combination (norm := module) (-(c * Q)) • hB + (c * Q * quantumInteger
       (q ^ D.symmetrizer i) ((t : ℤ) + 1)) • hC
 
-/-! ### The operator `Tⱼ` on the strings of `i` over `j` when `aⱼᵢ = -1` -/
+/-! ### The operator $`T_j` on the strings of $`i` over $`j` when $`a_{ji} = -1` -/
 
 section CartanNegOne
 
 variable {i j : ι}
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(Eᵢ) = σ(x₁)` for the raising string `x₁` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(E_i) = \sigma(x_1)` for the raising string $`x_1` of {lean}`i`
+over {lean}`j`. -/
 theorem braidOperator_e_eq_reverse_adStringE (h : D.cartan j i = -1) :
     braidOperator hgen j (e D q i) = reverse D q (adStringE D q i j 1) := by
   have hij : i ≠ j := (D.ne_of_cartan_ne_two (by omega)).symm
   rw [braidOperator_e_of_ne hgen hij.symm, h, show (- -1 : ℤ).toNat = 1 by norm_num,
     adStringE_one_eq_reverse (hgen _).sub_inv_ne_zero (hgen _).sub_inv_ne_zero]
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(x₁) = Eᵢ` for the raising string `x₁` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(x_1) = E_i` for the raising string $`x_1` of {lean}`i` over
+{lean}`j`. -/
 theorem braidOperator_adStringE_one (h : D.cartan j i = -1) :
     braidOperator hgen j (adStringE D q i j 1) = e D q i := by
   rw [← reverse_reverse D q (adStringE D q i j 1), 
@@ -183,7 +195,8 @@ theorem braidOperator_adStringE_one (h : D.cartan j i = -1) :
     braidOperator_reverse_adStringE hgen (n := 1) (by omega) le_rfl,
     Nat.sub_self, adStringE_zero]
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(x₂) = σ(x₂)` for the raising string `x₂` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(x_2) = \sigma(x_2)` for the raising string $`x_2` of {lean}`i`
+over {lean}`j`. -/
 theorem braidOperator_adStringE_two (h : D.cartan j i = -1) :
     braidOperator hgen j (adStringE D q i j 2) = reverse D q (adStringE D q i j 2) := by
   have hfac : quantumFactorial (q ^ D.symmetrizer i) (1 + 1) ≠ 0 :=
@@ -198,7 +211,8 @@ theorem braidOperator_adStringE_two (h : D.cartan j i = -1) :
   simp only [Nat.cast_one] at h2 h3 ⊢
   rw [← h2, ← h3]
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(Fᵢ) = -qⱼ σ(y₁)` for the lowering string `y₁` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(F_i) = -q_j \sigma(y_1)` for the lowering string $`y_1` of
+{lean}`i` over {lean}`j`. -/
 theorem braidOperator_f_eq_reverse_adStringF (h : D.cartan j i = -1) :
     braidOperator hgen j (f D q i) =
       (-q ^ D.symmetrizer j) • reverse D q (adStringF D q i j 1) := by
@@ -206,7 +220,8 @@ theorem braidOperator_f_eq_reverse_adStringF (h : D.cartan j i = -1) :
   rw [braidOperator_f_of_ne hgen hij.symm, h, show (- -1 : ℤ).toNat = 1 by norm_num, pow_one,
     adStringF_one_eq_reverse (hgen _).sub_inv_ne_zero (hgen _).sub_inv_ne_zero]
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(y₁) = -qⱼ⁻¹ Fᵢ` for the lowering string `y₁` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(y_1) = -q_j^{-1} F_i` for the lowering string $`y_1` of {lean}`i`
+over {lean}`j`. -/
 theorem braidOperator_adStringF_one (h : D.cartan j i = -1) :
     braidOperator hgen j (adStringF D q i j 1) = (-(q ^ D.symmetrizer j)⁻¹) • f D q i := by
   rw [← reverse_reverse D q (adStringF D q i j 1), 
@@ -218,7 +233,8 @@ theorem braidOperator_adStringF_one (h : D.cartan j i = -1) :
   push_cast [neg_mul, zpow_neg]
   field_simp
 
-/-- If `aⱼᵢ = -1`, then `Tⱼ(y₂) = σ(y₂)` for the lowering string `y₂` of `i` over `j`. -/
+/-- If $`a_{ji} = -1`, then $`T_j(y_2) = \sigma(y_2)` for the lowering string $`y_2` of {lean}`i`
+over {lean}`j`. -/
 theorem braidOperator_adStringF_two (h : D.cartan j i = -1) :
     braidOperator hgen j (adStringF D q i j 2) = reverse D q (adStringF D q i j 2) := by
   have hq : q ^ D.symmetrizer j ≠ 0 := (hgen j).ne_zero
@@ -244,7 +260,7 @@ section Chains
 
 variable {i j : ι}
 
-/-- `Tᵢ(σ(xₜ))` for a concrete `n = -aᵢⱼ`, with the subtraction evaluated. -/
+/-- $`T_i(\sigma(x_t))` for a concrete $`n = -a_{ij}`, with the subtraction evaluated. -/
 private theorem rev_e {n : ℕ} (hn : (n : ℤ) = -D.cartan i j) (t u : ℕ)
     (htu : t + u = n) :
     braidOperator hgen i (reverse D q (adStringE D q i j t)) = adStringE D q i j u := by
@@ -267,7 +283,7 @@ private theorem f_eq {n : ℕ} (hn : (n : ℤ) = -D.cartan i j) :
   have hij : i ≠ j := D.ne_of_cartan_ne_two (by omega)
   rw [braidOperator_f_of_ne hgen hij, ← hn, Int.toNat_natCast]
 
-/-- Type `A₂`: if `aᵢⱼ = aⱼᵢ = -1`, then `TᵢTⱼ(Eᵢ) = Eⱼ`. -/
+/-- Type $`A_2`: if $`a_{ij} = a_{ji} = -1`, then $`T_iT_j(E_i) = E_j`. -/
 private theorem chain_e_one (h1 : D.cartan i j = -1) (h2 : D.cartan j i = -1) :
     braidOperator hgen i (braidOperator hgen j (e D q i)) = e D q j := by
   rw [braidOperator_e_eq_reverse_adStringE hgen h2, rev_e hgen (n := 1) (by omega)
@@ -285,7 +301,8 @@ private theorem chain_f_one (h1 : D.cartan i j = -1) (h2 : D.cartan j i = -1) :
   push_cast [neg_mul, zpow_neg]
   field_simp
 
-/-- Type `B₂`, short `i`: if `aᵢⱼ = -2` and `aⱼᵢ = -1`, then `TᵢTⱼTᵢ(Eⱼ) = Eⱼ`. -/
+/-- Type $`B_2`, short {lean}`i`: if $`a_{ij} = -2` and $`a_{ji} = -1`, then
+$`T_iT_jT_i(E_j) = E_j`. -/
 private theorem chain_e_two_short (h1 : D.cartan i j = -2)
     (h2 : D.cartan j i = -1) :
     braidOperator hgen i (braidOperator hgen j (braidOperator hgen i (e D q j))) = e D q j := by
@@ -305,7 +322,8 @@ private theorem chain_f_two_short (h1 : D.cartan i j = -2)
   push_cast [neg_mul, zpow_neg]
   field_simp
 
-/-- Type `B₂`, long `i`: if `aᵢⱼ = -1` and `aⱼᵢ = -2`, then `TᵢTⱼTᵢ(Eⱼ) = Eⱼ`. -/
+/-- Type $`B_2`, long {lean}`i`: if $`a_{ij} = -1` and $`a_{ji} = -2`, then $`T_iT_jT_i(E_j) = E_j`.
+-/
 private theorem chain_e_two_long (h1 : D.cartan i j = -1)
     (h2 : D.cartan j i = -2) :
     braidOperator hgen i (braidOperator hgen j (braidOperator hgen i (e D q j))) = e D q j := by
@@ -327,7 +345,8 @@ private theorem chain_f_two_long (h1 : D.cartan i j = -1)
   push_cast [neg_mul, zpow_neg]
   field_simp
 
-/-- Type `G₂`, short `i`: if `aᵢⱼ = -3` and `aⱼᵢ = -1`, then `TᵢTⱼTᵢTⱼTᵢ(Eⱼ) = Eⱼ`. -/
+/-- Type $`G_2`, short {lean}`i`: if $`a_{ij} = -3` and $`a_{ji} = -1`, then
+$`T_iT_jT_iT_jT_i(E_j) = E_j`. -/
 private theorem chain_e_three_short (h1 : D.cartan i j = -3)
     (h2 : D.cartan j i = -1) :
     braidOperator hgen i (braidOperator hgen j (braidOperator hgen i (braidOperator hgen j
@@ -389,7 +408,8 @@ private theorem chain_f_three_short (h1 : D.cartan i j = -3)
   push_cast [neg_mul, zpow_neg]
   field_simp
 
-/-- Type `G₂`, long `i`: if `aᵢⱼ = -1` and `aⱼᵢ = -3`, then `TᵢTⱼTᵢTⱼTᵢ(Eⱼ) = Eⱼ`. -/
+/-- Type $`G_2`, long {lean}`i`: if $`a_{ij} = -1` and $`a_{ji} = -3`, then
+$`T_iT_jT_iT_jT_i(E_j) = E_j`. -/
 private theorem chain_e_three_long (h1 : D.cartan i j = -1)
     (h2 : D.cartan j i = -3) :
     braidOperator hgen i (braidOperator hgen j (braidOperator hgen i (braidOperator hgen j
@@ -423,7 +443,8 @@ section Words
 
 variable {i j : ι}
 
-/-- Type `A₂`: if `aᵢⱼ = aⱼᵢ = -1`, then `TᵢTⱼ` sends `Eᵢ` to `Eⱼ` and `Fᵢ` to `Fⱼ`, exactly. -/
+/-- Type $`A_2`: if $`a_{ij} = a_{ji} = -1`, then $`T_iT_j` sends $`E_i` to $`E_j` and $`F_i` to
+$`F_j`, exactly. -/
 theorem prod_map_alternatingWord_of_cartan_eq_neg_one (h1 : D.cartan i j = -1)
     (h2 : D.cartan j i = -1) :
     ((alternatingWord i j 2).map (braidOperator hgen)).prod (e D q i) = e D q j ∧
@@ -433,8 +454,8 @@ theorem prod_map_alternatingWord_of_cartan_eq_neg_one (h1 : D.cartan i j = -1)
     ([i, j].map (braidOperator hgen)).prod (f D q i) = f D q j
   simpa [AlgEquiv.mul_apply] using ⟨chain_e_one hgen h1 h2, chain_f_one hgen h1 h2⟩
 
-/-- Type `B₂` with `i` short: if `aᵢⱼ = -2` and `aⱼᵢ = -1`, then `TᵢTⱼTᵢ` fixes `Eⱼ` and `Fⱼ`,
-exactly. -/
+/-- Type $`B_2` with {lean}`i` short: if $`a_{ij} = -2` and $`a_{ji} = -1`, then $`T_iT_jT_i` fixes
+$`E_j` and $`F_j`, exactly. -/
 theorem prod_map_alternatingWord_of_cartan_eq_neg_two_of_cartan_eq_neg_one
     (h1 : D.cartan i j = -2) (h2 : D.cartan j i = -1) :
     ((alternatingWord j i 3).map (braidOperator hgen)).prod (e D q j) = e D q j ∧
@@ -444,8 +465,8 @@ theorem prod_map_alternatingWord_of_cartan_eq_neg_two_of_cartan_eq_neg_one
     ([i, j, i].map (braidOperator hgen)).prod (f D q j) = f D q j
   simpa [AlgEquiv.mul_apply] using ⟨chain_e_two_short hgen h1 h2, chain_f_two_short hgen h1 h2⟩
 
-/-- Type `B₂` with `i` long: if `aᵢⱼ = -1` and `aⱼᵢ = -2`, then `TᵢTⱼTᵢ` fixes `Eⱼ` and `Fⱼ`,
-exactly. -/
+/-- Type $`B_2` with {lean}`i` long: if $`a_{ij} = -1` and $`a_{ji} = -2`, then $`T_iT_jT_i` fixes
+$`E_j` and $`F_j`, exactly. -/
 theorem prod_map_alternatingWord_of_cartan_eq_neg_one_of_cartan_eq_neg_two
     (h1 : D.cartan i j = -1) (h2 : D.cartan j i = -2) :
     ((alternatingWord j i 3).map (braidOperator hgen)).prod (e D q j) = e D q j ∧
@@ -455,8 +476,8 @@ theorem prod_map_alternatingWord_of_cartan_eq_neg_one_of_cartan_eq_neg_two
     ([i, j, i].map (braidOperator hgen)).prod (f D q j) = f D q j
   simpa [AlgEquiv.mul_apply] using ⟨chain_e_two_long hgen h1 h2, chain_f_two_long hgen h1 h2⟩
 
-/-- Type `G₂` with `i` short: if `aᵢⱼ = -3` and `aⱼᵢ = -1`, then `TᵢTⱼTᵢTⱼTᵢ` fixes `Eⱼ` and `Fⱼ`,
-exactly. -/
+/-- Type $`G_2` with {lean}`i` short: if $`a_{ij} = -3` and $`a_{ji} = -1`, then $`T_iT_jT_iT_jT_i`
+fixes $`E_j` and $`F_j`, exactly. -/
 theorem prod_map_alternatingWord_of_cartan_eq_neg_three_of_cartan_eq_neg_one
     (h1 : D.cartan i j = -3) (h2 : D.cartan j i = -1) :
     ((alternatingWord j i 5).map (braidOperator hgen)).prod (e D q j) = e D q j ∧
@@ -467,8 +488,8 @@ theorem prod_map_alternatingWord_of_cartan_eq_neg_three_of_cartan_eq_neg_one
   simpa [AlgEquiv.mul_apply] using
     ⟨chain_e_three_short hgen h1 h2, chain_f_three_short hgen h1 h2⟩
 
-/-- Type `G₂` with `i` long: if `aᵢⱼ = -1` and `aⱼᵢ = -3`, then `TᵢTⱼTᵢTⱼTᵢ` fixes `Eⱼ` and `Fⱼ`,
-exactly. -/
+/-- Type $`G_2` with {lean}`i` long: if $`a_{ij} = -1` and $`a_{ji} = -3`, then $`T_iT_jT_iT_jT_i`
+fixes $`E_j` and $`F_j`, exactly. -/
 theorem prod_map_alternatingWord_of_cartan_eq_neg_one_of_cartan_eq_neg_three
     (h1 : D.cartan i j = -1) (h2 : D.cartan j i = -3) :
     ((alternatingWord j i 5).map (braidOperator hgen)).prod (e D q j) = e D q j ∧
@@ -481,15 +502,15 @@ theorem prod_map_alternatingWord_of_cartan_eq_neg_one_of_cartan_eq_neg_three
 
 end Words
 
-/-! ### The braid relations on `Eᵢ`, `Fᵢ`, `Eⱼ`, `Fⱼ` -/
+/-! ### The braid relations on $`E_i`, $`F_i`, $`E_j`, $`F_j` -/
 
 section Braid
 
 variable {i j : ι}
 
-/-- If a word `P` in the braid operators sends `Eₓ` and `Fₓ` to `E_y` and `F_y`, and the same word
-in the simple reflections sends `dₓhₓ` to `d_y h_y`, then `P Tₓ` and `T_y P` agree on `Eₓ` and
-`Fₓ`. -/
+/-- If a word {lean}`P` in the braid operators sends $`E_x` and $`F_x` to $`E_y` and $`F_y`, and the
+same word in the simple reflections sends $`d_xh_x` to $`d_y h_y`, then $`P T_x` and $`T_y P` agree
+on $`E_x` and $`F_x`. -/
 private theorem shift (P : List ι) (x y : ι)
     (he : (P.map (braidOperator hgen)).prod (e D q x) = e D q y)
     (hf : (P.map (braidOperator hgen)).prod (f D q x) = f D q y)
@@ -507,7 +528,7 @@ private theorem shift (P : List ι) (x y : ι)
     map_neg, map_mul, he, hf, simpleK_def, simpleKInv_def, hk₁, hk₂]
   exact ⟨trivial, trivial⟩
 
-/-- The braid relation for `i ≠ j` with `aᵢⱼ aⱼᵢ < 4` holds on `Eᵢ` and `Fᵢ`. -/
+/-- The braid relation for $`i \ne j` with $`a_{ij} a_{ji} < 4` holds on $`E_i` and $`F_i`. -/
 private theorem braidWord_left (hij : i ≠ j) (h4 : D.cartan i j * D.cartan j i < 4) :
     ((braidWord D.coxeterMatrix j i).map (braidOperator hgen)).prod (e D q i) =
         ((braidWord D.coxeterMatrix i j).map (braidOperator hgen)).prod (e D q i) ∧
@@ -560,9 +581,9 @@ private theorem braidWord_left (hij : i ≠ j) (h4 : D.cartan i j * D.cartan j i
     · exact (prod_map_alternatingWord_of_cartan_eq_neg_three_of_cartan_eq_neg_one hgen hb ha).2
     · simp [mul_apply_eq_comp, D.coreflection_simpleTorus, ha, hb]; module
 
-/-- **The braid relations on the rank-two generators.** For any `i` and `j`, the two alternating
-words of length `mᵢⱼ` in the braid operators `Tᵢ` and `Tⱼ` agree on `Eₗ` and `Fₗ` for `l = i` and
-`l = j`. -/
+/-- *The braid relations on the rank-two generators.* For any {lean}`i` and {lean}`j`, the two
+alternating words of length $`m_{ij}` in the braid operators $`T_i` and $`T_j` agree on $`E_l` and
+$`F_l` for $`l = i` and $`l = j`. -/
 theorem prod_map_braidWord_braidOperator_of_eq_or_eq {i j l : ι} (hl : l = i ∨ l = j) :
     ((braidWord D.coxeterMatrix i j).map (braidOperator hgen)).prod (e D q l) =
         ((braidWord D.coxeterMatrix j i).map (braidOperator hgen)).prod (e D q l) ∧
@@ -580,9 +601,9 @@ theorem prod_map_braidWord_braidOperator_of_eq_or_eq {i j l : ι} (hl : l = i �
     simp only [braidWord, hM, hM']
     exact ⟨rfl, rfl⟩
 
-/-- **The braid relation in rank two.** If every `l ∉ {i, j}` has `aᵢₗ = aⱼₗ = 0` (for example if
-`i` and `j` are the only two indices), then the braid operators satisfy the braid relation
-`Tᵢ Tⱼ Tᵢ ⋯ = Tⱼ Tᵢ Tⱼ ⋯` with `mᵢⱼ` factors on each side. -/
+/-- *The braid relation in rank two.* If every $`l \notin \{i, j\}` has $`a_{il} = a_{jl} = 0` (for
+example if {lean}`i` and {lean}`j` are the only two indices), then the braid operators satisfy the
+braid relation $`T_i T_j T_i \cdots = T_j T_i T_j \cdots` with $`m_{ij}` factors on each side. -/
 theorem prod_map_braidWord_braidOperator_eq {i j : ι}
     (h : ∀ l, l ≠ i → l ≠ j → D.cartan i l = 0 ∧ D.cartan j l = 0) :
     ((braidWord D.coxeterMatrix i j).map (braidOperator hgen)).prod =

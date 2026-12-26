@@ -10,6 +10,9 @@ public import Mathlib.Algebra.Field.Defs
 public import Mathlib.Algebra.Ring.Hom.Defs
 
 import Mathlib.Tactic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Quantum integers
@@ -19,8 +22,8 @@ in a field.  Besides the quotient definition, it provides a denominator-free Lau
 the sign and three-term recurrence identities, and the nonvanishing result needed for the
 ladder coefficients of generic rank-one quantum-group representations.
 
-The predicate `TauCeti.IsGenericQuantumParameter` (nonzero and not a root of unity) is defined in
-any monoid with zero, and each of its lemmas assumes only the cancellation, inverses or
+The predicate {forward}`TauCeti.IsGenericQuantumParameter` (nonzero and not a root of unity) is
+defined in any monoid with zero, and each of its lemmas assumes only the cancellation, inverses or
 subtraction that it needs.
 -/
 
@@ -75,8 +78,8 @@ theorem pow_injective [IsRightCancelMulZero M₀] {q : M₀} (hq : IsGenericQuan
   by_contra hd
   exact hq.pow_ne_one (n := d) (by omega) h
 
-/-- For nonzero `c`, the multiples `q ^ n * c` of a generic quantum parameter `q` are pairwise
-distinct. -/
+/-- For nonzero {lean}`c`, the multiples $`q^n \cdot c` of a generic quantum parameter {lean}`q` are
+pairwise distinct. -/
 theorem pow_mul_injective [IsRightCancelMulZero M₀] {q c : M₀} (hq : IsGenericQuantumParameter q)
     (hc : c ≠ 0) : Function.Injective fun n : ℕ => q ^ n * c :=
   fun _ _ h => hq.pow_injective (mul_right_cancel₀ hc h)
@@ -119,7 +122,8 @@ section DivisionRing
 
 variable {K : Type*} [DivisionRing K]
 
-/-- Since `ε = ±1`, the inverse of a signed power `ε q ^ k` is `ε q ^ (-k)`. -/
+/-- Since $`\varepsilon = \pm1`, the inverse of a signed power $`\varepsilon q^k` is
+$`\varepsilon q^{-k}`. -/
 theorem units_mul_zpow_inv (q : K) (ε : ℤˣ) (k : ℤ) :
     (((ε : ℤ) : K) * q ^ k)⁻¹ = ((ε : ℤ) : K) * q ^ (-k) := by
   rcases Int.units_eq_one_or ε with rfl | rfl <;> simp [zpow_neg]
@@ -127,7 +131,7 @@ theorem units_mul_zpow_inv (q : K) (ε : ℤˣ) (k : ℤ) :
 namespace IsGenericQuantumParameter
 
 /-- At a generic parameter in a division ring of characteristic not two, a signed power
-`ε q ^ m` is an integral power of `q` only for the positive sign. -/
+$`\varepsilon q^m` is an integral power of {lean}`q` only for the positive sign. -/
 theorem eq_one_of_units_mul_zpow_eq_zpow [NeZero (2 : K)] {q : K}
     (hq : IsGenericQuantumParameter q) {ε : ℤˣ} {m n : ℤ} (h : ((ε : ℤ) : K) * q ^ m = q ^ n) :
     ε = 1 := by
@@ -143,7 +147,7 @@ theorem eq_one_of_units_mul_zpow_eq_zpow [NeZero (2 : K)] {q : K}
   exact mul_ne_zero two_ne_zero (zpow_ne_zero m hq.ne_zero) this
 
 /-- At a generic parameter in a division ring of characteristic not two, a signed power
-`ε q ^ m` determines both the sign `ε` and the exponent `m`. -/
+$`\varepsilon q^m` determines both the sign {lean}`ε` and the exponent {lean}`m`. -/
 theorem units_mul_zpow_inj [NeZero (2 : K)] {q : K} (hq : IsGenericQuantumParameter q)
     {ε δ : ℤˣ} {m n : ℤ} :
     ((ε : ℤ) : K) * q ^ m = ((δ : ℤ) : K) * q ^ n ↔ ε = δ ∧ m = n := by
@@ -164,7 +168,7 @@ theorem sub_inv_ne_zero {q : K} (hq : IsGenericQuantumParameter q) : q - q⁻¹ 
 
 end IsGenericQuantumParameter
 
-/-- If `q - q⁻¹` is nonzero, then so is `q`. -/
+/-- If $`q - q^{-1}` is nonzero, then so is {lean}`q`. -/
 theorem ne_zero_of_sub_inv_ne_zero {q : K} (hq : q - q⁻¹ ≠ 0) : q ≠ 0 := by
   rintro rfl
   simp at hq
@@ -173,7 +177,7 @@ end DivisionRing
 
 variable {K : Type*} [Field K]
 
-/-- The symmetric quantum integer `[r]_q = (q^r - q⁻ʳ) / (q - q⁻¹)`. -/
+/-- The symmetric quantum integer $`[r]_q = (q^r - q^{-r}) / (q - q^{-1})`. -/
 noncomputable def quantumInteger (q : K) (r : ℤ) : K :=
   (q ^ r - q ^ (-r)) / (q - q⁻¹)
 
@@ -182,7 +186,7 @@ theorem quantumInteger_def (q : K) (r : ℤ) :
     quantumInteger q r = (q ^ r - q ^ (-r)) / (q - q⁻¹) := by
   rw [quantumInteger]
 
-/-- `(q - q⁻¹) [n]_q = q^n - q^(-n)` for natural `n`. -/
+/-- $`(q - q^{-1}) [n]_q = q^n - q^{-n}` for natural {lean}`n`. -/
 theorem sub_inv_mul_quantumInteger_natCast (q : K) (n : ℕ) :
     (q - q⁻¹) * quantumInteger q n = q ^ n - q⁻¹ ^ n := by
   by_cases hq : q - q⁻¹ = 0
@@ -211,7 +215,7 @@ theorem sub_inv_mul_quantumInteger_natCast (q : K) (n : ℕ) :
   simp only [quantumInteger_def, inv_zpow', inv_inv, neg_neg]
   rw [← neg_sub q, div_neg, ← neg_div, neg_sub]
 
-/-- The addition formula `[a + b]_q = q^a [b]_q + q^(-b) [a]_q`. -/
+/-- The addition formula $`[a + b]_q = q^a [b]_q + q^{-b} [a]_q`. -/
 theorem quantumInteger_add (q : K) (a b : ℤ) :
     quantumInteger q (a + b) = q ^ a * quantumInteger q b + q ^ (-b) * quantumInteger q a := by
   by_cases hq : q - q⁻¹ = 0
@@ -227,7 +231,7 @@ theorem quantumInteger_natCast_succ {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) :
     quantumInteger q (n + 1) = q⁻¹ * quantumInteger q n + q ^ n := by
   rw [quantumInteger_add, quantumInteger_one hq, zpow_neg_one, zpow_natCast, mul_one, add_comm]
 
-/-- `[m + 2]_q q^(m+1) = [m + 1]_q q^m + q^(2(m+1))`. -/
+/-- $`[m + 2]_q q^{m+1} = [m + 1]_q q^m + q^{2(m+1)}`. -/
 theorem quantumInteger_succ_mul_zpow {q : K} (hq1 : q - q⁻¹ ≠ 0) (m : ℕ) :
     quantumInteger q ((m + 1 : ℕ) + 1) * q ^ ((m + 1 : ℕ) : ℤ) =
       quantumInteger q ((m : ℤ) + 1) * q ^ (m : ℤ) + (q ^ (2 : ℤ)) ^ (m + 1) := by
@@ -240,7 +244,7 @@ theorem quantumInteger_succ_mul_zpow {q : K} (hq1 : q - q⁻¹ ≠ 0) (m : ℕ) 
     rw [← zpow_add₀ hq]; congr 1; push_cast; ring
   rw [e1, e2]; ring
 
-/-- `[m + 2]_q q^(-(m+1)) = [m + 1]_q q^(-m) + q^(-2(m+1))`. -/
+/-- $`[m + 2]_q q^{-(m+1)} = [m + 1]_q q^{-m} + q^{-2(m+1)}`. -/
 theorem quantumInteger_succ_mul_zpow_neg {q : K} (hq1 : q - q⁻¹ ≠ 0)
     (m : ℕ) :
     quantumInteger q ((m + 1 : ℕ) + 1) * q ^ (-((m + 1 : ℕ) : ℤ)) =
@@ -255,7 +259,7 @@ theorem quantumInteger_succ_mul_zpow_neg {q : K} (hq1 : q - q⁻¹ ≠ 0)
   rw [e1, e2]; ring
 
 /-- For a positive index, the quantum integer is a Laurent polynomial with coefficients one:
-`[n]_q = q^(1-n) + q^(3-n) + ⋯ + q^(n-1)`. -/
+$`[n]_q = q^{1-n} + q^{3-n} + \cdots + q^{n-1}`. -/
 theorem quantumInteger_natCast_eq_sum {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) :
     quantumInteger q n = ∑ j ∈ Finset.range n, q ^ (2 * (j : ℤ) + 1 - (n : ℤ)) := by
   have hq0 := ne_zero_of_sub_inv_ne_zero hq
@@ -268,7 +272,7 @@ theorem quantumInteger_natCast_eq_sum {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) 
   rw [Finset.sum_congr rfl hterm, quantumInteger, div_eq_iff hq, geom_sum₂_mul]
   simp only [zpow_neg, zpow_natCast, inv_pow]
 
-/-- The geometric sum `∑_(i ≤ n) q^(2i)` is `q^n [n + 1]_q`. -/
+/-- The geometric sum $`\sum_{i \le n} q^{2i}` is $`q^n [n + 1]_q`. -/
 theorem sum_range_pow_two_mul_eq_pow_mul_quantumInteger {q : K} (hq : q - q⁻¹ ≠ 0) (n : ℕ) :
     ∑ i ∈ Finset.range (n + 1), q ^ (2 * i) = q ^ n * quantumInteger q ((n : ℤ) + 1) := by
   have hq0 := ne_zero_of_sub_inv_ne_zero hq
@@ -293,7 +297,7 @@ theorem quantumInteger_add_one (q : K) (r : ℤ) :
   linear_combination h₁ + h₂
 
 /-- The difference of two quantum integers as a determinant of neighbouring quantum integers:
-`[a - b]_q = [a]_q [b + 1]_q - [a + 1]_q [b]_q`. -/
+$`[a - b]_q = [a]_q [b + 1]_q - [a + 1]_q [b]_q`. -/
 theorem quantumInteger_sub (q : K) (a b : ℤ) :
     quantumInteger q (a - b) =
       quantumInteger q a * quantumInteger q (b + 1) -
@@ -311,8 +315,8 @@ theorem quantumInteger_sub (q : K) (a b : ℤ) :
   field_simp
   ring
 
-/-- For `q ≠ 0`, the quantum integer `[r]_q` vanishes exactly when `q^(2r) = 1`. When
-`q - q⁻¹ = 0`, that is `q = ±1`, both sides hold: `[r]_q = 0` by the field convention. -/
+/-- For $`q \ne 0`, the quantum integer $`[r]_q` vanishes exactly when $`q^{2r} = 1`. When
+$`q - q^{-1} = 0`, that is $`q = \pm1`, both sides hold: $`[r]_q = 0` by the field convention. -/
 theorem quantumInteger_eq_zero_iff {q : K} (hq : q ≠ 0) (r : ℤ) :
     quantumInteger q r = 0 ↔ q ^ (2 * r) = 1 := by
   by_cases hd : q - q⁻¹ = 0

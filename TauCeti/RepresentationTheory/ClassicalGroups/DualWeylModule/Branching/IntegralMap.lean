@@ -15,56 +15,66 @@ import TauCeti.LinearAlgebra.Matrix.Defs
 import TauCeti.LinearAlgebra.Matrix.Determinant.BlockSucc
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.Integrality
 import TauCeti.RepresentationTheory.ClassicalGroups.DualWeylModule.UpperTriangular.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Construction of integral branching matrices from the branching kernel
 
-Given Young diagrams `γ, κ, ν, κ₀` with `ν.rowLen i = γ.rowLen i + κ.rowLen i`,
+Given Young diagrams $`\gamma, \kappa, \nu, \kappa_0` with `ν.rowLen i = γ.rowLen i + κ.rowLen i`,
 `κ₀.rowLen i = (γ.dropRows 1).rowLen i + κ.rowLen i`, `γ.colLen 0 ≤ N`, and `κ.colLen 0 ≤ N`,
-suppose `c : ℤ` and `η : BoundedSSYT N κ₀ → ℤ` express `c` times the shifted branching product
-`mvPolynomialMulLeft (Equiv.Perm.permMatrix ℤ (finRotate N).symm)ᵀ b_{γ.dropRows 1} * b_κ` as the
-Gram polynomial `gramPoly ℤ N κ₀ hκ₀ η` (as supplied by
+suppose $`c : \mathbb{Z}` and `η : BoundedSSYT N κ₀ → ℤ` express $`c` times the shifted branching
+product `mvPolynomialMulLeft (Equiv.Perm.permMatrix ℤ (finRotate N).symm)ᵀ b_{γ.dropRows 1} * b_κ`
+as the Gram polynomial `gramPoly ℤ N κ₀ hκ₀ η` (as supplied by
 `TauCeti.DualWeylModule.exists_gramPoly_eq_smul_mvPolynomialMulLeft_mul` in
 `DualWeylModule.Branching.Integrality`). This file constructs an integral matrix
 `B : Matrix (BoundedSSYT N κ₀) (BoundedSSYT (N + 1) ν) ℤ` such that:
 
-* over every commutative ring `T`, evaluating `gramPoly T N κ₀ hκ₀ (B.map (Int.castRingHom T) *ᵥ
-  evalVector ν hνn y)` at `x` yields `(c : T) * branchKernel x y`;
-* over every commutative ring `T`, the top covector
+* over every commutative ring $`T`, evaluating
+  `gramPoly T N κ₀ hκ₀ (B.map (Int.castRingHom T) *ᵥ evalVector ν hνn y)` at $`x` yields
+  $`(c : T) \cdot \operatorname{branchKernel}(x, y)`;
+* over every commutative ring $`T`, the top covector
   `(gramMatrix T N κ₀ *ᵥ evalVector κ₀ hκ₀ 1) ᵥ* B.map (Int.castRingHom T)` expands to
-  `(c : T) • branchVector T`;
-* over every commutative ring `T`, `B.map (Int.castRingHom T)` is `GL_N × GL_1`-equivariant:
+  $`(c : T) \cdot \operatorname{branchVector}(T)`;
+* over every commutative ring $`T`, `B.map (Int.castRingHom T)` is
+  $`\operatorname{GL}_N \times \operatorname{GL}_1`-equivariant:
   `B.map (Int.castRingHom T) * schurMatrix ν (diagonal (Fin.snoc 1 s) * blockSucc g)` equals
   `s ^ γ.rowLen 0 • (schurMatrix κ₀ g * B.map (Int.castRingHom T))`.
 
 ## Main results
 
-* `TauCeti.DualWeylModule.exists_int_branchingMatrix_poly`: constructs an integral branching
-  matrix `B` satisfying `∑ U, gramPoly ℤ N κ₀ hκ₀N (fun i ↦ B i U) • b_U =
-  c • mvPolynomialMulLeft (blockSucc Xᵀ) branchVector`.
-* `TauCeti.DualWeylModule.eval_gramPoly_mulVec_evalVector_of_poly`: evaluates the polynomial
-  identity at arbitrary matrices `x`, `y` over any commutative ring `T` to obtain
-  `(c : T) * branchKernel x y`.
-* `TauCeti.DualWeylModule.sum_smul_bideterminant_eq_smul_branchVector_of_poly`: deduces the
-  `branchVector` top-covector expansion over any commutative ring `T`.
-* `TauCeti.DualWeylModule.mul_schurMatrix_diagonal_snoc_blockSucc_of_poly`: deduces
-  `GL_N × GL_1`-equivariance over any commutative ring `T`.
-* `TauCeti.DualWeylModule.exists_int_branchingMatrix`: packages the existence of `B` with both
-  properties over every commutative ring.
+* {forward}`TauCeti.DualWeylModule.exists_int_branchingMatrix_poly`: constructs an integral
+  branching matrix $`B` satisfying
+  `∑ U, gramPoly ℤ N κ₀ hκ₀N (fun i ↦ B i U) • b_U = c • mvPolynomialMulLeft (blockSucc Xᵀ) branchVector`.
+* {forward}`TauCeti.DualWeylModule.eval_gramPoly_mulVec_evalVector_of_poly`: evaluates the
+  polynomial identity at arbitrary matrices $`x`, $`y` over any commutative ring $`T` to obtain
+  $`(c : T) \cdot \operatorname{branchKernel}(x, y)`.
+* {forward}`TauCeti.DualWeylModule.sum_smul_bideterminant_eq_smul_branchVector_of_poly`: deduces the
+  {forward_lean (ns := TauCeti.DualWeylModule)}`branchVector` top-covector expansion over any
+  commutative ring $`T`.
+* {forward}`TauCeti.DualWeylModule.mul_schurMatrix_diagonal_snoc_blockSucc_of_poly`: deduces
+  $`\operatorname{GL}_N \times \operatorname{GL}_1`-equivariance over any commutative ring $`T`.
+* {forward}`TauCeti.DualWeylModule.exists_int_branchingMatrix`: packages the existence of $`B` with
+  both properties over every commutative ring.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, representations, and invariants*, Grad. Texts in Math.
-  **255**, Springer (2009), Theorem 8.1.1.
+* R. Goodman and N. R. Wallach, _Symmetry, representations, and invariants_, Grad. Texts in Math.
+  *255*, Springer (2009), Theorem 8.1.1.
 
 ## Provenance
 
 Adapted from `New.GL.exists_eval_detPowToPoly_eq_mul_branchKernel` and
-`New.GL.exists_int_branching_of_weylKernel` in `src/Lib/GLn/Branching/IntegralMap.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at
-revision `72fead1`, formulated in the single-place semistandard-tableau model
+`New.GL.exists_int_branching_of_weylKernel` in [src/Lib/GLn/Branching/IntegralMap.lean][IntegralMap]
+of `grh-lean` (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC) at
+revision [72fead1][grhlean-72fead1], formulated in the single-place semistandard-tableau model
 `TauCeti.DualWeylModule` and strengthened to arbitrary commutative rings for both the
-`branchVector` identity and `GL_N × GL_1`-equivariance.
+{forward_lean (ns := TauCeti.DualWeylModule)}`branchVector` identity and
+$`\operatorname{GL}_N \times \operatorname{GL}_1`-equivariance.
+
+[IntegralMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GLn/Branching/IntegralMap.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -75,7 +85,8 @@ namespace TauCeti.DualWeylModule
 
 section KernelEvaluation
 
-/-- Comparison of the `κ`-bideterminant evaluated at `gᵀ * x` and at `blockSucc xᵀ * y`. -/
+/-- Comparison of the {lean}`κ`-bideterminant evaluated at $`g^T \cdot x` and at
+{lean}`blockSucc xᵀ * y`. -/
 private theorem eval_bideterminant_highestWeight_transpose_mul {S : Type*} [CommRing S] {N n : ℕ}
     (hNn : N ≤ n) {κ : YoungDiagram} (hκ : κ.colLen 0 ≤ N)
     (x : Matrix (Fin N) (Fin N) S) (y : Matrix (Fin (N + 1)) (Fin n) S) :
@@ -100,8 +111,9 @@ private theorem eval_bideterminant_highestWeight_transpose_mul {S : Type*} [Comm
   rw [hcast, hcol, Matrix.mul_apply]
   exact Finset.sum_congr rfl fun c _ ↦ mul_comm _ _
 
-/-- Comparison of the `γ.dropRows 1`-bideterminant multiplied by `y (Fin.last N, 0) ^ γ.rowLen 0`
-with the rotated `γ`-bideterminant on `blockSucc xᵀ * y`. -/
+/-- Comparison of the {lean}`γ.dropRows 1`-bideterminant multiplied by
+`y (Fin.last N, 0) ^ γ.rowLen 0` with the rotated {lean}`γ`-bideterminant on
+{lean}`blockSucc xᵀ * y`. -/
 private theorem pow_mul_eval_bideterminant_dropRows_highestWeight {S : Type*} [CommRing S]
     {N n : ℕ} (hNn : N ≤ n) (hn : 0 < n) {γ : YoungDiagram} (hγ : γ.colLen 0 ≤ N)
     (x : Matrix (Fin N) (Fin N) S) (y : Matrix (Fin (N + 1)) (Fin n) S)
@@ -137,9 +149,10 @@ private theorem pow_mul_eval_bideterminant_dropRows_highestWeight {S : Type*} [C
   refine (det_submatrix_permMatrix_finRotate_symm_mul_blockSucc_mul hNn hn hh' x y hy).trans ?_
   congr 2
 
-/-- Evaluating `gramPoly` on the scaled Schur-translated vector
-`(y (Fin.last N) ⟨0, hn⟩ ^ γ.rowLen 0) • (schurMatrix κ₀ g *ᵥ (Int.castRingHom S ∘ η))` at `x`
-yields `(c : S) * branchKernel x y` whenever the last row of `y` vanishes beyond column `0`. -/
+/-- Evaluating {name}`gramPoly` on the scaled Schur-translated vector
+`(y (Fin.last N) ⟨0, hn⟩ ^ γ.rowLen 0) • (schurMatrix κ₀ g *ᵥ (Int.castRingHom S ∘ η))` at {lean}`x`
+yields $`(c : S) \cdot \operatorname{branchKernel}(x, y)` whenever the last row of {lean}`y`
+vanishes beyond column $`0`. -/
 private theorem eval_gramPoly_smul_schurMatrix_mulVec_eq_mul_branchKernel {S : Type*} [CommRing S]
     {N n : ℕ} (hNn : N ≤ n) (hn : 0 < n) {γ κ κ₀ : YoungDiagram}
     (hγ : γ.colLen 0 ≤ N) (hκ : κ.colLen 0 ≤ N) (hκ₀N : κ₀.colLen 0 ≤ N)
@@ -318,12 +331,13 @@ private theorem coeff_smul_mvPolynomialMulLeft_branchVector_mem_range_gramPoly {
         ((Matrix.of (Function.curry x)).map (Int.castRingHom S)) yClear hyClear,
       coeff_branchKernel_ite_mul_sub_mul_eq hNn hn hγ hκ c x δ]
 
-/-- **Construction of the integral branching matrix (polynomial identity).** Given
-`hNn : N ≤ n`, `hν : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i`, column-length bounds `hγ`, `hκ`,
-`hκ₀N`, `hνn`, and an integral vector `η` satisfying `hη`, there exists an integral matrix
+/-- *Construction of the integral branching matrix (polynomial identity).* Given
+{lean}`hNn : N ≤ n`, {lean}`hν : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i`, column-length bounds
+{lean}`hγ`, {lean}`hκ`, {lean}`hκ₀N`, {lean}`hνn`, and an integral vector {lean}`η` satisfying
+{lean}`hη`, there exists an integral matrix
 `B : Matrix (BoundedSSYT N κ₀) (BoundedSSYT (N + 1) ν) ℤ` such that
-`∑ U, gramPoly ℤ N κ₀ hκ₀N (fun i ↦ B i U) • b_U =
-  c • mvPolynomialMulLeft (blockSucc Xᵀ) branchVector`. -/
+`∑ U, gramPoly ℤ N κ₀ hκ₀N (fun i ↦ B i U) • b_U = c • mvPolynomialMulLeft (blockSucc Xᵀ) branchVector`.
+-/
 theorem exists_int_branchingMatrix_poly {N n : ℕ} (hNn : N ≤ n)
     {γ κ ν κ₀ : YoungDiagram} (hν : ∀ i, ν.rowLen i = γ.rowLen i + κ.rowLen i)
     (hγ : γ.colLen 0 ≤ N) (hκ : κ.colLen 0 ≤ N) (hκ₀N : κ₀.colLen 0 ≤ N)
@@ -366,8 +380,9 @@ theorem exists_int_branchingMatrix_poly {N n : ℕ} (hNn : N ≤ n)
   refine ⟨(Matrix.of Bcol)ᵀ, ?_⟩
   simpa only [transpose_apply, Matrix.of_apply, hBcol] using hcoords_sum
 
-/-- Evaluating an integral `gramPoly` column `B · U` along `Int.castRingHom T` and `x` yields the
-`U`-th entry of `(evalVector κ₀ hκ₀N x ᵥ* gramMatrix T N κ₀) ᵥ* B.map (Int.castRingHom T)`. -/
+/-- Evaluating an integral {name}`gramPoly` column $`B \cdot U` along {lean}`Int.castRingHom T` and
+{lean}`x` yields the {lean}`U`-th entry of
+{lean}`(evalVector κ₀ hκ₀N x ᵥ* gramMatrix T N κ₀) ᵥ* B.map (Int.castRingHom T)`. -/
 private theorem eval₂Hom_intCastRingHom_gramPoly_col {T : Type*} [CommRing T] {N : ℕ}
     {κ₀ ν : YoungDiagram} (hκ₀N : κ₀.colLen 0 ≤ N)
     (B : Matrix (BoundedSSYT N κ₀) (BoundedSSYT (N + 1) ν) ℤ)
@@ -377,8 +392,8 @@ private theorem eval₂Hom_intCastRingHom_gramPoly_col {T : Type*} [CommRing T] 
   rw [coe_eval₂Hom, eval₂_eq_eval_map, map_gramPoly, eval_gramPoly, Matrix.dotProduct_mulVec]
   simp only [vecMul, dotProduct, Matrix.map_apply, Function.comp_apply]
 
-/-- Evaluating the polynomial identity of `exists_int_branchingMatrix_poly` at matrices `x` and `y`
-over an arbitrary commutative ring `T`. -/
+/-- Evaluating the polynomial identity of {name}`exists_int_branchingMatrix_poly` at matrices
+{lean}`x` and {lean}`y` over an arbitrary commutative ring {lean}`T`. -/
 theorem eval_gramPoly_mulVec_evalVector_of_poly {T : Type*} [CommRing T] {N n : ℕ}
     (hNn : N ≤ n) {γ κ ν κ₀ : YoungDiagram} (hγ : γ.colLen 0 ≤ N) (hκ : κ.colLen 0 ≤ N)
     (hκ₀N : κ₀.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) {c : ℤ}
@@ -422,7 +437,7 @@ theorem eval_gramPoly_mulVec_evalVector_of_poly {T : Type*} [CommRing T] {N n : 
   rw [← hL, hev, hR]
 
 /-- From the polynomial branching identity, the top covector `(G_{κ₀} *ᵥ ev_1) ᵥ* B` expands to
-`c • branchVector` over every commutative ring `T`. -/
+`c • branchVector` over every commutative ring {lean}`T`. -/
 theorem sum_smul_bideterminant_eq_smul_branchVector_of_poly {T : Type*} [CommRing T] {N n : ℕ}
     (hNn : N ≤ n) {γ κ ν κ₀ : YoungDiagram} (hγ : γ.colLen 0 ≤ N) (hκ : κ.colLen 0 ≤ N)
     (hκ₀N : κ₀.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) {c : ℤ}
@@ -476,8 +491,9 @@ private theorem map_smul_schurMatrix_mul {R S : Type*} [CommRing R] [CommRing S]
   rw [Matrix.map_smul' _ _ _ (map_mul φ), map_pow, Matrix.map_mul, ← schurMatrix_map,
     Matrix.map_map_intCastRingHom φ B]
 
-/-- From the polynomial branching identity, `B` is `GL_N × GL_1`-equivariant over every
-commutative ring `T`. -/
+/-- From the polynomial branching identity, {lean}`B` is
+$`\operatorname{GL}_N \times \operatorname{GL}_1`-equivariant over every commutative ring {lean}`T`.
+-/
 theorem mul_schurMatrix_diagonal_snoc_blockSucc_of_poly {T : Type*} [CommRing T] {N n : ℕ}
     (hNn : N ≤ n) {γ κ ν κ₀ : YoungDiagram} (hγ : γ.colLen 0 ≤ N) (hκ : κ.colLen 0 ≤ N)
     (hκ₀N : κ₀.colLen 0 ≤ N) (hνn : ν.colLen 0 ≤ n) {c : ℤ}
@@ -526,12 +542,13 @@ theorem mul_schurMatrix_diagonal_snoc_blockSucc_of_poly {T : Type*} [CommRing T]
   have hT := congrArg (Matrix.map · ev) hP
   rwa [map_mul_schurMatrix_diagonal_snoc_blockSucc ev, map_smul_schurMatrix_mul ev, hG, hs] at hT
 
-/-- **Existence of an integral branching matrix.** Under the hypotheses of
-`exists_int_branchingMatrix_poly`, there exists an integral matrix
-`B : Matrix (BoundedSSYT N κ₀) (BoundedSSYT (N + 1) ν) ℤ` such that over every commutative ring `T`:
+/-- *Existence of an integral branching matrix.* Under the hypotheses of
+{name}`exists_int_branchingMatrix_poly`, there exists an integral matrix
+`B : Matrix (BoundedSSYT N κ₀) (BoundedSSYT (N + 1) ν) ℤ` such that over every commutative ring
+$`T`:
 1. the top covector `(gramMatrix T N κ₀ *ᵥ evalVector κ₀ hκ₀N 1) ᵥ* B.map (Int.castRingHom T)`
-   expands to `(c : T) • branchVector T`;
-2. for every `g : Matrix (Fin N) (Fin N) T` and `s : T`,
+   expands to $`(c : T) \cdot \operatorname{branchVector}(T)`;
+2. for every `g : Matrix (Fin N) (Fin N) T` and $`s : T`,
    `B.map (Int.castRingHom T) * schurMatrix ν (diagonal (Fin.snoc 1 s) * blockSucc g)` equals
    `s ^ γ.rowLen 0 • (schurMatrix κ₀ g * B.map (Int.castRingHom T))`. -/
 theorem exists_int_branchingMatrix.{u} {N n : ℕ} (hNn : N ≤ n)

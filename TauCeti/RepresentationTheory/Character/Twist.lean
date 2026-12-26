@@ -11,97 +11,114 @@ public import TauCeti.Algebra.MonoidAlgebra.CharacterTwist
 public import TauCeti.RepresentationTheory.Admissible
 public import TauCeti.RepresentationTheory.LinearCharacter.Basic
 import TauCeti.RepresentationTheory.AsAlgebraHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting a representation by a linear character
 
-Tensoring a representation `ρ` with a one-dimensional representation does not change its carrier:
-the line can be absorbed by `TensorProduct.lid`, leaving the same module with the action rescaled
-by the character.  This file records that rescaled action directly as
-`Representation.charTwist χ ρ`, `g ↦ χ g • ρ g` for a linear character `χ : G →* kˣ`, and proves
-that it is the tensor product with `Representation.ofLinearCharacter χ`
-(`Representation.tprodEquivCharTwist`).
+Tensoring a representation $`\rho` with a one-dimensional representation does not change its
+carrier: the line can be absorbed by {name}`TensorProduct.lid`, leaving the same module with the
+action rescaled by the character. This file records that rescaled action directly as
+$`\operatorname{charTwist}(\chi, \rho)`, $`g \mapsto \chi g \cdot \rho g` for a linear character
+$`\chi`, a monoid homomorphism from $`G` to $`k^\times`, and proves that it is the tensor product
+with $`\operatorname{ofLinearCharacter}(\chi)` ({forward}`Representation.tprodEquivCharTwist`).
 
 Working with the twist rather than with the tensor product is what makes its basic theory
-transparent.  Because every value of `χ` is a *unit*, a submodule is stable under `χ g • ρ g`
-exactly when it is stable under `ρ g`, so the twist has literally the same subrepresentations
-(`Representation.subrepresentationCharTwistOrderIso`) and is irreducible exactly when `ρ` is
-(`Representation.isIrreducible_charTwist_iff`).  Neither statement is visible through the tensor
-product without transporting along `TensorProduct.lid` first.
+transparent. Because every value of $`\chi` is a _unit_, a submodule is stable under
+$`\chi g \cdot \rho g` exactly when it is stable under $`\rho g`, so the twist has literally the
+same subrepresentations ({forward}`Representation.subrepresentationCharTwistOrderIso`) and is
+irreducible exactly when $`\rho` is ({forward}`Representation.isIrreducible_charTwist_iff`). Neither
+statement is visible through the tensor product without transporting along {name}`TensorProduct.lid`
+first.
 
-The twists form an action of the character group: twisting by `1` changes nothing and twisting
+The twists form an action of the character group: twisting by $`1` changes nothing and twisting
 twice multiplies the characters.  The main consumer is the determinant twist of the general linear
-group, where `χ = det ^ m` turns a polynomial representation into a rational one.
+group, where $`\chi = \det^m` turns a polynomial representation into a rational one.
 
 This is a module of its own rather than a section of
-`TauCeti/RepresentationTheory/LinearCharacter/Basic.lean`, which it extends: the twist needs the
+{module}`TauCeti.RepresentationTheory.LinearCharacter.Basic`, which it extends: the twist needs the
 tensor product and the subrepresentation lattice. Consumers of the bare one-dimensional
 representation need neither.
 
 ## Main definitions
 
-* `Representation.charTwist`: the representation `g ↦ χ g • ρ g`.
-* `Representation.subrepresentationCharTwistOrderIso`: the twist has the same lattice of
-  subrepresentations as `ρ`, by the identity on carriers.
-* `Representation.tprodEquivCharTwist` and
-  `Representation.tprodOfLinearCharacterEquivCharTwist`: the tensor product of `ρ` with
-  `ofLinearCharacter χ` **is** the twist, on either side, along `TensorProduct.lid` and
-  `TensorProduct.rid`.
-* `Representation.ofLinearCharacterTprodEquiv`: the tensor product of the lines of `χ₁` and `χ₂`
-  is the line of `χ₁ χ₂`, along `TensorProduct.lid k k`.
-* `Representation.IntertwiningMap.charTwistLinearEquiv`: the intertwining maps between two
+* {forward}`Representation.charTwist`: the representation $`g \mapsto \chi g \cdot \rho g`.
+* {forward}`Representation.subrepresentationCharTwistOrderIso`: the twist has the same lattice of
+  subrepresentations as $`\rho`, by the identity on carriers.
+* {forward}`Representation.tprodEquivCharTwist` and
+  {forward}`Representation.tprodOfLinearCharacterEquivCharTwist`: the tensor product of $`\rho` with
+  $`\operatorname{ofLinearCharacter}(\chi)` *is* the twist, on either side, along
+  {name}`TensorProduct.lid` and {name}`TensorProduct.rid`.
+* {forward}`Representation.ofLinearCharacterTprodEquiv`: the tensor product of the lines of
+  $`\chi_1` and $`\chi_2` is the line of $`\chi_1 \chi_2`, along {name}`TensorProduct.lid` for $`k`
+  over $`k`.
+* {forward}`Representation.IntertwiningMap.charTwistLinearEquiv`: the intertwining maps between two
   representations are the intertwining maps between their twists by a common linear character.
 
 ## Main results
 
-* `Representation.charTwist_one` and `Representation.charTwist_charTwist`: twisting is an action of
-  the character group `G →* kˣ`.
-* `Representation.charTwist_trivial`: twisting the trivial representation of the line gives the
-  one-dimensional representation of the character.
-* `Representation.lid_ofLinearCharacter_tprod_apply` and
-  `Representation.rid_tprod_ofLinearCharacter_apply`: `TensorProduct.lid` and `TensorProduct.rid`
-  carry the action of `(ofLinearCharacter χ) ⊗ ρ` and of `ρ ⊗ (ofLinearCharacter χ)` to the action
-  of `ρ` rescaled by `χ`.
-* `Representation.lid_ofLinearCharacter_tprod_ofLinearCharacter_apply`: `TensorProduct.lid k k`
-  carries the action of the tensor product of the lines of `χ₁` and `χ₂` to that of `χ₁ χ₂`.
-* `Representation.comp_charTwist_eq_charTwist_comp_iff`: a linear map intertwines two
+* {forward}`Representation.charTwist_one` and {forward}`Representation.charTwist_charTwist`:
+  twisting is an action of the character group of monoid homomorphisms from $`G` to $`k^\times`.
+* {forward}`Representation.charTwist_trivial`: twisting the trivial representation of the line gives
+  the one-dimensional representation of the character.
+* {forward}`Representation.lid_ofLinearCharacter_tprod_apply` and
+  {forward}`Representation.rid_tprod_ofLinearCharacter_apply`: {name}`TensorProduct.lid` and
+  {name}`TensorProduct.rid` carry the action of
+  $`(\operatorname{ofLinearCharacter}(\chi)) \otimes \rho` and of
+  $`\rho \otimes (\operatorname{ofLinearCharacter}(\chi))` to the action of $`\rho` rescaled by
+  $`\chi`.
+* {forward}`Representation.lid_ofLinearCharacter_tprod_ofLinearCharacter_apply`:
+  {name}`TensorProduct.lid` for $`k` over $`k` carries the action of the tensor product of the lines
+  of $`\chi_1` and $`\chi_2` to that of $`\chi_1 \chi_2`.
+* {forward}`Representation.comp_charTwist_eq_charTwist_comp_iff`: a linear map intertwines two
   representations exactly when it intertwines their twists by a common character.
-* `Representation.isIrreducible_charTwist_iff`: **the twist of an irreducible representation is
-  irreducible**, and conversely.
-* `Representation.hasFiniteMultiplicities_charTwist_iff`: the twist has finite multiplicities
-  exactly when the representation does.
-* `Representation.char_charTwist`: the trace character of the twist is `χ` times the character
-  of `ρ`.
-* `Representation.trace_nondegenerate_charTwist_iff`: twisting preserves and reflects
+* {forward}`Representation.isIrreducible_charTwist_iff`: *the twist of an irreducible representation
+  is irreducible*, and conversely.
+* {forward}`Representation.hasFiniteMultiplicities_charTwist_iff`: the twist has finite
+  multiplicities exactly when the representation does.
+* {forward}`Representation.char_charTwist`: the trace character of the twist is $`\chi` times the
+  character of $`\rho`.
+* {forward}`Representation.trace_nondegenerate_charTwist_iff`: twisting preserves and reflects
   nondegeneracy of the trace pairing tested on the spanning operators.
-* `Representation.invariants_charTwist_trivial_eq_bot`: if `χ g - 1` acts injectively on `V` for
-  some `g`, then `G` acting on `V` through `χ` has no nonzero invariant vector.
-* `Representation.isEmpty_equiv_charTwist_trivial`: under the same hypothesis on a nonzero `V`,
-  `G` acting on `V` through `χ` is not equivalent to the trivial representation.
-* `Representation.ker_inf_stabilizer_le_stabilizer_charTwist`: the kernel of `χ` meets the
-  stabilizer of `v` for `ρ` inside the stabilizer of `v` for the twist, and
-  `Representation.ker_inf_ker_le_ker_charTwist` does the same for kernels.
-* `Representation.charTwist_comp`: restricting a twist along a homomorphism `f` twists the
-  restriction by `χ.comp f`.
-* `Representation.charTwist_comp_subtype_of_le_ker`: on a subgroup inside the kernel of `χ`, the
-  twist restricts to `ρ`.
-* `Representation.asAlgebraHom_charTwist`: on the group algebra, the twist acts through the
-  algebra automorphism `MonoidAlgebra.charTwist χ` of `k[G]`.
-* `Representation.span_range_charTwist`: twisting does not change the linear span of the operators.
-* `Representation.lsmul_equivariant_of_smul_twist`: scalar multiplication `Algebra.lsmul F F V`
-  is `G`-equivariant from `(ρ_μ, ρ)` to a character twist `ρ'` (`ρ' g v = μ g • ρ g v`).
+* {forward}`Representation.invariants_charTwist_trivial_eq_bot`: if $`\chi g - 1` acts injectively
+  on $`V` for some $`g`, then $`G` acting on $`V` through $`\chi` has no nonzero invariant vector.
+* {forward}`Representation.isEmpty_equiv_charTwist_trivial`: under the same hypothesis on a nonzero
+  $`V`, $`G` acting on $`V` through $`\chi` is not equivalent to the trivial representation.
+* {forward}`Representation.ker_inf_stabilizer_le_stabilizer_charTwist`: the kernel of $`\chi` meets
+  the stabilizer of $`v` for $`\rho` inside the stabilizer of $`v` for the twist, and
+  {forward}`Representation.ker_inf_ker_le_ker_charTwist` does the same for kernels.
+* {forward}`Representation.charTwist_comp`: restricting a twist along a homomorphism $`f` twists the
+  restriction by $`\chi \circ f` (the composite {name}`MonoidHom.comp`).
+* {forward}`Representation.charTwist_comp_subtype_of_le_ker`: on a subgroup inside the kernel of
+  $`\chi`, the twist restricts to $`\rho`.
+* {forward}`Representation.asAlgebraHom_charTwist`: on the group algebra, the twist acts through the
+  algebra automorphism {name}`MonoidAlgebra.charTwist` of $`\chi` on $`k[G]`.
+* {forward}`Representation.span_range_charTwist`: twisting does not change the linear span of the
+  operators.
+* {forward}`Representation.lsmul_equivariant_of_smul_twist`: scalar multiplication
+  {name}`Algebra.lsmul` over $`F`, with $`F` acting on $`V` is $`G`-equivariant from
+  $`(\rho_{\mu}, \rho)` to a character twist $`\rho'` ($`\rho' g v = \mu g \cdot \rho g v`).
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15, where the
-  rational representations of `GL n` are the determinant twists of the polynomial ones.
-* The trace-pairing assertion is the basis-free form of `New.IsTraceNondeg.twist` in
-  [lsernau/grh-lean](https://github.com/lsernau/grh-lean) (`72fead1`,
-  `grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean`).
-* `Representation.lsmul_equivariant_of_smul_twist` is adapted from `grh-lean`
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), `src/Lib/PadicHodge/Characters.lean`
-  (`New.GaloisRep.twistPairing_decompRep`).
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15, where the
+  rational representations of $`\operatorname{GL} n` are the determinant twists of the polynomial
+  ones.
+* The trace-pairing assertion is the basis-free form of the source project's twist lemma for trace
+  nondegeneracy in [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
+  ([72fead1][grhlean-72fead1],
+  [src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean][SemisimpleRepresentations]).
+* {forward}`Representation.lsmul_equivariant_of_smul_twist` is adapted from
+  [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+  Anthropic, PBC), [src/Lib/PadicHodge/Characters.lean][Characters] (the source's twist-pairing
+  decomposition lemma).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[SemisimpleRepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/SemisimpleRepresentations.lean
+[Characters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Characters.lean
 -/
 
 public section
@@ -118,9 +135,9 @@ section CommSemiring
 
 variable [CommSemiring k] [Monoid G] [AddCommMonoid V] [Module k V]
 
-/-- **The twist of a representation by a linear character**: the same carrier, with `ρ g` rescaled
-by the unit `χ g`.  It is the tensor product with the one-dimensional representation of `χ`
-(`Representation.tprodEquivCharTwist`), with the line absorbed. -/
+/-- *The twist of a representation by a linear character*: the same carrier, with $`\rho g` rescaled
+by the unit $`\chi g`. It is the tensor product with the one-dimensional representation of {lean}`χ`
+({forward}`Representation.tprodEquivCharTwist`), with the line absorbed. -/
 def charTwist (χ : G →* kˣ) (ρ : Representation k G V) : Representation k G V where
   toFun g := (χ g : k) • ρ g
   map_one' := by simp
@@ -143,41 +160,43 @@ theorem charTwist_apply_apply (χ : G →* kˣ) (ρ : Representation k G V) (g :
 theorem charTwist_one (ρ : Representation k G V) : charTwist (1 : G →* kˣ) ρ = ρ :=
   MonoidHom.ext fun _ => by simp
 
-/-- Twisting twice multiplies the characters: the twists are an action of `G →* kˣ`. -/
+/-- Twisting twice multiplies the characters: the twists are an action of {lean}`G →* kˣ`. -/
 theorem charTwist_charTwist (χ ψ : G →* kˣ) (ρ : Representation k G V) :
     charTwist χ (charTwist ψ ρ) = charTwist (χ * ψ) ρ :=
   MonoidHom.ext fun g => LinearMap.ext fun v => by
     simp [mul_smul]
 
-/-- Twisting by `χ⁻¹` and then by `χ` gives back the representation. -/
+/-- Twisting by $`\chi^{-1}` and then by {lean}`χ` gives back the representation. -/
 @[simp]
 theorem charTwist_charTwist_inv (χ : G →* kˣ) (ρ : Representation k G V) :
     charTwist χ (charTwist χ⁻¹ ρ) = ρ := by
   rw [charTwist_charTwist, (mul_inv_cancel χ : χ * χ⁻¹ = 1), charTwist_one]
 
-/-- Twisting by `χ` and then by `χ⁻¹` gives back the representation. -/
+/-- Twisting by {lean}`χ` and then by $`\chi^{-1}` gives back the representation. -/
 @[simp]
 theorem charTwist_inv_charTwist (χ : G →* kˣ) (ρ : Representation k G V) :
     charTwist χ⁻¹ (charTwist χ ρ) = ρ := by
   rw [charTwist_charTwist, (inv_mul_cancel χ : χ⁻¹ * χ = 1), charTwist_one]
 
-/-- Restricting a twist along a monoid homomorphism `f` gives the twist of the restriction by
-`χ.comp f`. -/
+/-- Restricting a twist along a monoid homomorphism {lean}`f` gives the twist of the restriction by
+{lean}`χ.comp f`. -/
 theorem charTwist_comp {H : Type*} [Monoid H] (χ : G →* kˣ) (ρ : Representation k G V)
     (f : H →* G) : (charTwist χ ρ).comp f = charTwist (χ.comp f) (ρ.comp f) :=
   MonoidHom.ext fun _ => by simp
 
-/-- Twisting the trivial representation of the coefficient line by `χ` gives the one-dimensional
-representation of `χ`.  So the one-dimensional representations are the twists of the trivial one,
-and `Representation.charTwist` extends `Representation.ofLinearCharacter`. -/
+/-- Twisting the trivial representation of the coefficient line by {lean}`χ` gives the
+one-dimensional representation of {lean}`χ`. So the one-dimensional representations are the twists
+of the trivial one, and {name}`Representation.charTwist` extends
+{name}`Representation.ofLinearCharacter`. -/
 @[simp]
 theorem charTwist_trivial (χ : G →* kˣ) :
     charTwist χ (trivial k G k) = ofLinearCharacter χ :=
   MonoidHom.ext fun _ => LinearMap.ext fun x => by
     simp [ofLinearCharacter_apply, smul_eq_mul]
 
-/-- On the group algebra, the twist of `ρ` by `χ` acts through the twist of `k[G]` by `χ`: an
-element `x : k[G]` acts on `charTwist χ ρ` as `MonoidAlgebra.charTwist χ x` acts on `ρ`. -/
+/-- On the group algebra, the twist of {lean}`ρ` by {lean}`χ` acts through the twist of $`k[G]` by
+{lean}`χ`: an element $`x : k[G]` acts on {lean}`charTwist χ ρ` as {lean}`MonoidAlgebra.charTwist χ`
+applied to $`x` acts on {lean}`ρ`. -/
 theorem asAlgebraHom_charTwist (χ : G →* kˣ) (ρ : Representation k G V) :
     (charTwist χ ρ).asAlgebraHom = ρ.asAlgebraHom.comp (MonoidAlgebra.charTwist χ).toAlgHom :=
   MonoidAlgebra.algHom_ext (fun g ↦ by simp) (AlgHom.ext fun a ↦ by simp)
@@ -200,14 +219,14 @@ theorem trace_nondegenerate_charTwist_iff (χ : G →* kˣ) (ρ : Representation
   simp only [span_range_charTwist, charTwist_apply, mul_smul_comm, map_smul, smul_eq_mul,
     Units.mul_right_eq_zero]
 
-/-- A submodule stable under `ρ` is stable under any twist of `ρ`. -/
+/-- A submodule stable under {lean}`ρ` is stable under any twist of {lean}`ρ`. -/
 theorem charTwist_apply_mem_of_apply_mem {χ : G →* kˣ} {ρ : Representation k G V}
     {p : Submodule k V} (hp : ∀ (g : G) ⦃v : V⦄, v ∈ p → ρ g v ∈ p) (g : G) ⦃v : V⦄ (hv : v ∈ p) :
     charTwist χ ρ g v ∈ p :=
   p.smul_mem _ (hp g hv)
 
-/-- Conversely a submodule stable under a twist of `ρ` is stable under `ρ`, the character values
-being units. -/
+/-- Conversely a submodule stable under a twist of {lean}`ρ` is stable under {lean}`ρ`, the
+character values being units. -/
 theorem apply_mem_of_charTwist_apply_mem {χ : G →* kˣ} {ρ : Representation k G V}
     {p : Submodule k V} (hp : ∀ (g : G) ⦃v : V⦄, v ∈ p → charTwist χ ρ g v ∈ p) (g : G) ⦃v : V⦄
     (hv : v ∈ p) : ρ g v ∈ p := by
@@ -217,7 +236,7 @@ theorem apply_mem_of_charTwist_apply_mem {χ : G →* kˣ} {ρ : Representation 
 
 variable (χ : G →* kˣ) (ρ : Representation k G V)
 
-/-- **A twist has the same subrepresentations as the representation it twists**, by the identity on
+/-- *A twist has the same subrepresentations as the representation it twists*, by the identity on
 carriers: the character values are units, so they scale a stable submodule into itself and back. -/
 def subrepresentationCharTwistOrderIso : Subrepresentation (charTwist χ ρ) ≃o Subrepresentation ρ
     where
@@ -237,10 +256,10 @@ theorem toSubmodule_subrepresentationCharTwistOrderIso_symm (p : Subrepresentati
     ((subrepresentationCharTwistOrderIso χ ρ).symm p).toSubmodule = p.toSubmodule :=
   (rfl)
 
-/-- **`TensorProduct.lid` carries the action of `(ofLinearCharacter χ) ⊗ ρ` to the action of `ρ`
-rescaled by `χ`.**  This is the equivariance datum behind
-`Representation.tprodEquivCharTwist`, recorded on elements so that it can be used without
-unfolding that equivalence. -/
+/-- *{name}`TensorProduct.lid` carries the action of
+$`(\operatorname{ofLinearCharacter}(\chi)) \otimes \rho` to the action of {lean}`ρ` rescaled by
+{lean}`χ`.* This is the equivariance datum behind {forward}`Representation.tprodEquivCharTwist`,
+recorded on elements so that it can be used without unfolding that equivalence. -/
 theorem lid_ofLinearCharacter_tprod_apply (g : G) (x : k ⊗[k] V) :
     _root_.TensorProduct.lid k V (((ofLinearCharacter χ).tprod ρ) g x)
       = (χ g : k) • ρ g (_root_.TensorProduct.lid k V x) := by
@@ -250,10 +269,10 @@ theorem lid_ofLinearCharacter_tprod_apply (g : G) (x : k ⊗[k] V) :
       _root_.TensorProduct.lid_tmul, map_smul, smul_smul]
   | add x y hx hy => simp only [map_add, hx, hy, smul_add]
 
-/-- **The tensor product with the one-dimensional representation of a character is the twist by
-that character**, along `TensorProduct.lid`.  This is the identification that lets the twist be
-read as the usual tensor product `χ ⊗ ρ`, and conversely lets a tensor product with a line be
-computed on the original carrier. -/
+/-- *The tensor product with the one-dimensional representation of a character is the twist by that
+character*, along {name}`TensorProduct.lid`. This is the identification that lets the twist be read
+as the usual tensor product $`\chi \otimes \rho`, and conversely lets a tensor product with a line
+be computed on the original carrier. -/
 noncomputable def tprodEquivCharTwist :
     ((ofLinearCharacter χ).tprod ρ).Equiv (charTwist χ ρ) :=
   .mk (_root_.TensorProduct.lid k V) fun g =>
@@ -269,15 +288,16 @@ theorem tprodEquivCharTwist_tmul (x : k) (v : V) :
     tprodEquivCharTwist χ ρ (x ⊗ₜ[k] v) = x • v :=
   (rfl)
 
-/-- The inverse of `Representation.tprodEquivCharTwist` puts the line `1` in front. -/
+/-- The inverse of {name}`Representation.tprodEquivCharTwist` puts the line $`1` in front. -/
 @[simp]
 theorem tprodEquivCharTwist_symm_apply (v : V) :
     (tprodEquivCharTwist χ ρ).symm v = (1 : k) ⊗ₜ[k] v :=
   (rfl)
 
-/-- **The multiplication `TensorProduct.lid k k` carries the action of the tensor product of the
-lines of `χ₁` and `χ₂` to the action on the line of `χ₁ χ₂`.**  This is the equivariance datum
-behind `Representation.ofLinearCharacterTprodEquiv`, recorded on elements so that it can be used
+/-- *The multiplication {name}`TensorProduct.lid` for $`k` over $`k` carries the action of the
+tensor product of the lines of {lean}`χ₁` and {lean}`χ₂` to the action on the line of
+$`\chi_1 \chi_2`.* This is the equivariance datum behind
+{forward}`Representation.ofLinearCharacterTprodEquiv`, recorded on elements so that it can be used
 without unfolding that equivalence. -/
 theorem lid_ofLinearCharacter_tprod_ofLinearCharacter_apply (χ₁ χ₂ : G →* kˣ) (g : G)
     (x : k ⊗[k] k) :
@@ -285,16 +305,17 @@ theorem lid_ofLinearCharacter_tprod_ofLinearCharacter_apply (χ₁ χ₂ : G →
       = ofLinearCharacter (χ₁ * χ₂) g (_root_.TensorProduct.lid k k x) := by
   simpa [mul_assoc] using lid_ofLinearCharacter_tprod_apply χ₁ (ofLinearCharacter χ₂) g x
 
-/-- **The tensor product of two lines is the line of the product character**, along the
-multiplication `TensorProduct.lid k k : k ⊗ k ≃ k`. This is the unbundled form of
-`FDRep.ofTensorOfIso`, over any commutative semiring. -/
+/-- *The tensor product of two lines is the line of the product character*, along the multiplication
+{lean}`(_root_.TensorProduct.lid k k : k ⊗[k] k ≃ₗ[k] k)`. This is the unbundled form of
+{name (scope := "TauCeti.RepresentationTheory.LinearCharacter.Tensor")}`FDRep.ofTensorOfIso`, over
+any commutative semiring. -/
 noncomputable def ofLinearCharacterTprodEquiv (χ₁ χ₂ : G →* kˣ) :
     ((ofLinearCharacter χ₁).tprod (ofLinearCharacter χ₂)).Equiv (ofLinearCharacter (χ₁ * χ₂)) :=
   .mk (_root_.TensorProduct.lid k k) fun g ↦
     LinearMap.ext (lid_ofLinearCharacter_tprod_ofLinearCharacter_apply χ₁ χ₂ g)
 
-/-- The linear equivalence underlying `Representation.ofLinearCharacterTprodEquiv` is the
-multiplication `TensorProduct.lid k k`. -/
+/-- The linear equivalence underlying {name}`Representation.ofLinearCharacterTprodEquiv` is the
+multiplication {name}`TensorProduct.lid` for $`k` over $`k`. -/
 @[simp]
 theorem toLinearEquiv_ofLinearCharacterTprodEquiv (χ₁ χ₂ : G →* kˣ) :
     (ofLinearCharacterTprodEquiv χ₁ χ₂).toLinearEquiv = _root_.TensorProduct.lid k k :=
@@ -310,10 +331,11 @@ theorem ofLinearCharacterTprodEquiv_symm_apply (χ₁ χ₂ : G →* kˣ) (x : k
     (ofLinearCharacterTprodEquiv χ₁ χ₂).symm x = 1 ⊗ₜ x := by
   simp [ofLinearCharacterTprodEquiv]
 
-/-- **`TensorProduct.rid` carries the action of `ρ ⊗ (ofLinearCharacter χ)` to the action of `ρ`
-rescaled by `χ`.**  This is the mirror of `Representation.lid_ofLinearCharacter_tprod_apply` for a
+/-- *{name}`TensorProduct.rid` carries the action of
+$`\rho \otimes (\operatorname{ofLinearCharacter}(\chi))` to the action of {lean}`ρ` rescaled by
+{lean}`χ`.* This is the mirror of {name}`Representation.lid_ofLinearCharacter_tprod_apply` for a
 line on the right, and the equivariance datum behind
-`Representation.tprodOfLinearCharacterEquivCharTwist`. -/
+{forward}`Representation.tprodOfLinearCharacterEquivCharTwist`. -/
 theorem rid_tprod_ofLinearCharacter_apply (g : G) (x : V ⊗[k] k) :
     _root_.TensorProduct.rid k V ((ρ.tprod (ofLinearCharacter χ)) g x)
       = (χ g : k) • ρ g (_root_.TensorProduct.rid k V x) := by
@@ -323,10 +345,10 @@ theorem rid_tprod_ofLinearCharacter_apply (g : G) (x : V ⊗[k] k) :
       _root_.TensorProduct.rid_tmul, map_smul, smul_smul]
   | add x y hx hy => simp only [map_add, hx, hy, smul_add]
 
-/-- **The tensor product with the one-dimensional representation of a character on the right is
-also the twist by that character**, along `TensorProduct.rid`: the mirror of
-`Representation.tprodEquivCharTwist`, so that a consumer holding `ρ ⊗ χ` reaches the twist theory
-without flipping the factors first. -/
+/-- *The tensor product with the one-dimensional representation of a character on the right is also
+the twist by that character*, along {name}`TensorProduct.rid`: the mirror of
+{name}`Representation.tprodEquivCharTwist`, so that a consumer holding $`\rho \otimes \chi` reaches
+the twist theory without flipping the factors first. -/
 noncomputable def tprodOfLinearCharacterEquivCharTwist :
     (ρ.tprod (ofLinearCharacter χ)).Equiv (charTwist χ ρ) :=
   .mk (_root_.TensorProduct.rid k V) fun g =>
@@ -343,8 +365,8 @@ theorem tprodOfLinearCharacterEquivCharTwist_tmul (v : V) (x : k) :
     tprodOfLinearCharacterEquivCharTwist χ ρ (v ⊗ₜ[k] x) = x • v :=
   (rfl)
 
-/-- The inverse of `Representation.tprodOfLinearCharacterEquivCharTwist` tensors with `1` on the
-right. -/
+/-- The inverse of {name}`Representation.tprodOfLinearCharacterEquivCharTwist` tensors with $`1` on
+the right. -/
 @[simp]
 theorem tprodOfLinearCharacterEquivCharTwist_symm_apply (v : V) :
     (tprodOfLinearCharacterEquivCharTwist χ ρ).symm v = v ⊗ₜ[k] (1 : k) :=
@@ -352,9 +374,9 @@ theorem tprodOfLinearCharacterEquivCharTwist_symm_apply (v : V) :
 
 variable {W : Type*} [AddCommMonoid W] [Module k W] {ρ} {σ : Representation k G W}
 
-/-- **A common twist does not change which linear maps intertwine**: a linear map intertwines
-`charTwist χ ρ g` with `charTwist χ σ g` exactly when it intertwines `ρ g` with `σ g`, the unit
-`χ g` occurring on both sides. -/
+/-- *A common twist does not change which linear maps intertwine*: a linear map intertwines
+{lean}`charTwist χ ρ g` with {lean}`charTwist χ σ g` exactly when it intertwines {lean}`ρ g` with
+{lean}`σ g`, the unit {lean}`χ g` occurring on both sides. -/
 theorem comp_charTwist_eq_charTwist_comp_iff (f : V →ₗ[k] W) (g : G) :
     f ∘ₗ charTwist χ ρ g = charTwist χ σ g ∘ₗ f ↔ f ∘ₗ ρ g = σ g ∘ₗ f := by
   refine ⟨fun hf => LinearMap.ext fun v => ?_, fun hf => LinearMap.ext fun v => ?_⟩
@@ -364,10 +386,10 @@ theorem comp_charTwist_eq_charTwist_comp_iff (f : V →ₗ[k] W) (g : G) :
 
 namespace IntertwiningMap
 
-/-- **Intertwining maps are unchanged by a common twist**: a linear map intertwines `ρ` and `σ`
-exactly when it intertwines `charTwist χ ρ` and `charTwist χ σ`
-(`Representation.comp_charTwist_eq_charTwist_comp_iff`), so the two spaces of intertwining maps
-are identified, keeping the underlying linear map. -/
+/-- *Intertwining maps are unchanged by a common twist*: a linear map intertwines {lean}`ρ` and
+{lean}`σ` exactly when it intertwines {lean}`charTwist χ ρ` and {lean}`charTwist χ σ`
+({name}`Representation.comp_charTwist_eq_charTwist_comp_iff`), so the two spaces of intertwining
+maps are identified, keeping the underlying linear map. -/
 def charTwistLinearEquiv :
     IntertwiningMap ρ σ ≃ₗ[k] IntertwiningMap (charTwist χ ρ) (charTwist χ σ) where
   toFun f := ⟨f.toLinearMap, fun g => (comp_charTwist_eq_charTwist_comp_iff χ _ g).mpr
@@ -434,17 +456,18 @@ section Group
 variable [CommSemiring k] [Group G] [AddCommMonoid V] [Module k V] (χ : G →* kˣ)
   (ρ : Representation k G V)
 
-/-- A vector fixed by `ρ g` is fixed by the twist `χ g • ρ g` when `g` is in the kernel of `χ`. -/
+/-- A vector fixed by $`\rho g` is fixed by the twist $`\chi g \cdot \rho g` when $`g` is in the
+kernel of {lean}`χ`. -/
 theorem ker_inf_stabilizer_le_stabilizer_charTwist (v : V) :
     χ.ker ⊓ ρ.stabilizer v ≤ (charTwist χ ρ).stabilizer v := fun g hg ↦ by
   rw [Subgroup.mem_inf, MonoidHom.mem_ker, mem_stabilizer] at hg
   simp [mem_stabilizer, hg.1, hg.2]
 
-/-- An element in the kernels of `χ` and of `ρ` is in the kernel of the twist. -/
+/-- An element in the kernels of {lean}`χ` and of {lean}`ρ` is in the kernel of the twist. -/
 theorem ker_inf_ker_le_ker_charTwist : χ.ker ⊓ ρ.ker ≤ (charTwist χ ρ).ker := fun g hg ↦ by
   simp [MonoidHom.mem_ker.mp hg.1, MonoidHom.mem_ker.mp hg.2]
 
-/-- On a subgroup inside the kernel of `χ`, the twist by `χ` restricts to `ρ`. -/
+/-- On a subgroup inside the kernel of {lean}`χ`, the twist by {lean}`χ` restricts to {lean}`ρ`. -/
 @[simp]
 theorem charTwist_comp_subtype_of_le_ker {U : Subgroup G} (hU : U ≤ χ.ker) :
     (charTwist χ ρ).comp U.subtype = ρ.comp U.subtype := by
@@ -457,11 +480,12 @@ section Invariants
 
 variable [CommRing k] [Group G] [AddCommGroup V] [Module k V] (χ : G →* kˣ)
 
-/-- **A character moving every vector fixes none.** Let `G` act on a module `V` through the
-character `χ`, `g` acting as multiplication by `χ g`. If `χ g - 1` acts injectively on `V` for some
-`g`, the invariants are zero, since an invariant `v` has `(χ g - 1) • v = 0`. For a sign character
-this applies as soon as `χ g = -1` and multiplication by `2` is injective on `V`. For the trivial
-character the twist is the trivial representation, whose invariants are all of `V`. -/
+/-- *A character moving every vector fixes none.* Let {lean}`G` act on a module {lean}`V` through
+the character {lean}`χ`, {lean}`g` acting as multiplication by {lean}`χ g`. If $`\chi g - 1` acts
+injectively on {lean}`V` for some {lean}`g`, the invariants are zero, since an invariant $`v` has
+$`(\chi g - 1) \cdot v = 0`. For a sign character this applies as soon as {lean}`χ g = -1` and
+multiplication by $`2` is injective on {lean}`V`. For the trivial character the twist is the trivial
+representation, whose invariants are all of {lean}`V`. -/
 theorem invariants_charTwist_trivial_eq_bot {g : G} (hg : IsSMulRegular V ((χ g : k) - 1)) :
     (charTwist χ (trivial k G V)).invariants = ⊥ := by
   refine eq_bot_iff.2 fun v hv ↦ (Submodule.mem_bot k).2 <| hg ?_
@@ -474,18 +498,19 @@ section CommRing
 
 variable [CommRing k] [Monoid G] [AddCommGroup V] [Module k V] (χ : G →* kˣ)
 
-/-- **The character of a twist is the pointwise product** of the twisting character with the
+/-- *The character of a twist is the pointwise product* of the twisting character with the
 character of the representation. This uses only linearity of the trace, with no freeness or
-finiteness assumption on `V`. -/
+finiteness assumption on {lean}`V`. -/
 @[simp]
 theorem char_charTwist (ρ : Representation k G V) (g : G) :
     (charTwist χ ρ).character g = (χ g : k) * ρ.character g := by
   rw [character, character, charTwist_apply, map_smul, smul_eq_mul]
 
-/-- **A character moving every vector is not the trivial action.** If `χ g - 1` acts injectively
-on a nonzero module `V` for some `g`, then `G` acting on `V` through `χ` is not equivalent to the
-trivial representation: an equivalence `φ` would give `φ ((χ g - 1) • v) = 0` for every `v`. Over
-a field the hypothesis is just `χ g ≠ 1`. -/
+/-- *A character moving every vector is not the trivial action.* If $`\chi g - 1` acts injectively
+on a nonzero module {lean}`V` for some {lean}`g`, then {lean}`G` acting on {lean}`V` through
+{lean}`χ` is not equivalent to the trivial representation: an equivalence $`\varphi` would give
+$`\varphi ((\chi g - 1) \cdot v) = 0` for every $`v`. Over a field the hypothesis is just
+{lean}`χ g ≠ 1`. -/
 theorem isEmpty_equiv_charTwist_trivial [Nontrivial V] {g : G}
     (hg : IsSMulRegular V ((χ g : k) - 1)) :
     IsEmpty ((charTwist χ (trivial k G V)).Equiv (trivial k G V)) := by
@@ -504,21 +529,21 @@ section Field
 variable [Field k] [Monoid G] [AddCommGroup V] [Module k V] (χ : G →* kˣ)
   (ρ : Representation k G V)
 
-/-- **A twist of an irreducible representation is irreducible**, and only a twist of an irreducible
+/-- *A twist of an irreducible representation is irreducible*, and only a twist of an irreducible
 one is: twisting by a character does not change the lattice of subrepresentations. -/
 @[simp]
 theorem isIrreducible_charTwist_iff : (charTwist χ ρ).IsIrreducible ↔ ρ.IsIrreducible :=
   OrderIso.isSimpleOrder_iff (subrepresentationCharTwistOrderIso χ ρ)
 
-/-- The instance form of `Representation.isIrreducible_charTwist_iff`: a twist of an irreducible
-representation is irreducible. -/
+/-- The instance form of {name}`Representation.isIrreducible_charTwist_iff`: a twist of an
+irreducible representation is irreducible. -/
 instance isIrreducible_charTwist [ρ.IsIrreducible] : (charTwist χ ρ).IsIrreducible :=
   (isIrreducible_charTwist_iff χ ρ).mpr ‹_›
 
 variable {χ ρ} in
-/-- **A twist of a representation with finite multiplicities has finite multiplicities**: the
-intertwining maps from an irreducible `σ` to the twist of `ρ` by `χ` are those from the irreducible
-twist of `σ` by `χ⁻¹` to `ρ`. -/
+/-- *A twist of a representation with finite multiplicities has finite multiplicities*: the
+intertwining maps from an irreducible $`\sigma` to the twist of {lean}`ρ` by {lean}`χ` are those
+from the irreducible twist of $`\sigma` by $`\chi^{-1}` to {lean}`ρ`. -/
 theorem HasFiniteMultiplicities.charTwist (hρ : ρ.HasFiniteMultiplicities) :
     (charTwist χ ρ).HasFiniteMultiplicities := by
   rw [hasFiniteMultiplicities_iff]
@@ -530,7 +555,7 @@ theorem HasFiniteMultiplicities.charTwist (hρ : ρ.HasFiniteMultiplicities) :
     (ρ := Representation.charTwist χ⁻¹ U.toRepresentation) (σ := ρ)).finiteDimensional
   rwa [charTwist_charTwist_inv] at this
 
-/-- **A twist has finite multiplicities exactly when the representation does.** -/
+/-- *A twist has finite multiplicities exactly when the representation does.* -/
 @[simp]
 theorem hasFiniteMultiplicities_charTwist_iff :
     (charTwist χ ρ).HasFiniteMultiplicities ↔ ρ.HasFiniteMultiplicities := by
@@ -545,8 +570,8 @@ section ScalarTwist
 variable {F G R V : Type*} [CommSemiring F] [Monoid G] [Semiring R] [Algebra F R]
   [AddCommMonoid V] [Module F V] [Module R V] [IsScalarTower F R V]
 
-/-- Scalar multiplication `(a, v) ↦ a • v` is `G`-equivariant from `(ρ_μ, ρ)` to the character
-twist `ρ'` (`ρ' g v = μ g • ρ g v`). -/
+/-- Scalar multiplication $`(a, v) \mapsto a \cdot v` is {lean}`G`-equivariant from
+$`(\rho_{\mu}, \rho)` to the character twist {lean}`ρ'` ({lean}`ρ' g v = μ g • ρ g v`). -/
 theorem lsmul_equivariant_of_smul_twist {ρ_μ : Representation F G R}
     {ρ ρ' : Representation F G V} {μ : G → R} (hμ : ∀ g a, ρ_μ g a = μ g * a)
     (hρR : ∀ g (a : R) (v : V), ρ g (a • v) = a • ρ g v) (hρ' : ∀ g v, ρ' g v = μ g • ρ g v)

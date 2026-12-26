@@ -9,94 +9,109 @@ public import Mathlib.Algebra.Order.Monoid.Unbundled.Pow
 public import Mathlib.Data.Fin.Tuple.Sort
 public import TauCeti.Algebra.Order.BigOperators.Dominance
 public import TauCeti.Combinatorics.Young.OfRowLens
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Dominant weights for the general linear group
 
-The irreducible rational representations of `GL n` are indexed by the weakly decreasing integer
-sequences `λ₁ ≥ ⋯ ≥ λₙ`, the **dominant weights** of the diagonal torus.  This file builds that
-index type and its dictionary with Young diagrams, before any representation is attached to a
-weight: the combinatorics is exactly the bookkeeping that separates the *polynomial*
-representations from the general *rational* ones.
+The irreducible rational representations of $`\operatorname{GL} n` are indexed by the weakly
+decreasing integer sequences $`\lambda_1 \ge \cdots \ge \lambda_n`, the *dominant weights* of the
+diagonal torus. This file builds that index type and its dictionary with Young diagrams, before any
+representation is attached to a weight: the combinatorics is exactly the bookkeeping that separates
+the _polynomial_ representations from the general _rational_ ones.
 
-Two facts organize the file.  First, the dominant weights with nonnegative entries — the
-`TauCeti.DominantWeight.IsPolynomial` ones — are precisely the Young diagrams with at most `n`
-rows, an equivalence `TauCeti.shapeEquivPolynomialWeight`.  Second, every dominant weight is a
-**determinant twist** of a polynomial one: writing `m = λₙ` for its last entry
-(`TauCeti.DominantWeight.detShift`) and subtracting it leaves a weight with nonnegative entries
-whose own last entry vanishes, so its Young diagram `TauCeti.DominantWeight.detShiftShape` has at
-most `n - 1` rows, and `λ` is recovered from that diagram by shifting back by `m`.  The vanishing
-last entry is what makes the pair `(m, μ)` unique: without the row bound the same `λ` is
-`μ + m·(1, …, 1)` for many pairs.  Downstream this is the statement that a rational irreducible
-is `det^m` tensored with a polynomial one.
+Two facts organize the file. First, the dominant weights with nonnegative entries — the
+{forward}`TauCeti.DominantWeight.IsPolynomial` ones — are precisely the Young diagrams with at most
+$`n` rows, an equivalence {forward}`TauCeti.shapeEquivPolynomialWeight`. Second, every dominant
+weight is a *determinant twist* of a polynomial one: writing $`m = \lambda_n` for its last entry
+({forward}`TauCeti.DominantWeight.detShift`) and subtracting it leaves a weight with nonnegative
+entries whose own last entry vanishes, so its Young diagram
+{forward}`TauCeti.DominantWeight.detShiftShape` has at most $`n - 1` rows, and $`\lambda` is
+recovered from that diagram by shifting back by $`m`. The vanishing last entry is what makes the
+pair $`(m, \mu)` unique: without the row bound the same $`\lambda` is $`\mu + m\cdot(1, \ldots, 1)`
+for many pairs. Downstream this is the statement that a rational irreducible is $`\det^m` tensored
+with a polynomial one.
 
-A third fact ties the weights to the symmetric group acting on `ℤⁿ` by permuting coordinates:
-every orbit of that action contains exactly one dominant weight
-(`TauCeti.existsUnique_dominantWeight`), the weakly decreasing rearrangement
-`TauCeti.dominantWeightOf` of any of its members.  So a dominant weight is the canonical
-representative of its orbit; that these representatives index the irreducibles of `GL n` is the
-highest-weight classification, which is not proved here.
+A third fact ties the weights to the symmetric group acting on $`\mathbb{Z}^n` by permuting
+coordinates: every orbit of that action contains exactly one dominant weight
+({forward}`TauCeti.existsUnique_dominantWeight`), the weakly decreasing rearrangement
+{forward}`TauCeti.dominantWeightOf` of any of its members. So a dominant weight is the canonical
+representative of its orbit; that these representatives index the irreducibles of
+$`\operatorname{GL} n` is the highest-weight classification, which is not proved here.
 
-The last entry `λₙ` is read through the dedicated accessor `TauCeti.DominantWeight.detShift`,
-which is `0` for `n = 0`, so that the empty weight needs no special casing at the use sites.
-Being an accessor rather than a shift, it is compatible with `TauCeti.DominantWeight.shift` only
-for a nonempty weight (`TauCeti.DominantWeight.detShift_shift`).
+The last entry $`\lambda_n` is read through the dedicated accessor
+{forward}`TauCeti.DominantWeight.detShift`, which is $`0` for $`n = 0`, so that the empty weight
+needs no special casing at the use sites. Being an accessor rather than a shift, it is compatible
+with {forward}`TauCeti.DominantWeight.shift` only for a nonempty weight
+({forward}`TauCeti.DominantWeight.detShift_shift`).
 
 ## Main definitions
 
-* `TauCeti.DominantWeight`: the weakly decreasing sequences `Fin n → ℤ`, forming an additive
-  commutative monoid under pointwise addition.
-* `TauCeti.DominantWeight.shift`: translating a weight by an integer multiple of `(1, …, 1)`.
-* `TauCeti.DominantWeight.rhoShift` and `TauCeti.DominantWeight.ofRhoShift`: subtracting the
-  staircase to obtain a strictly decreasing row, and recovering the weight from such a row.
-* `TauCeti.DominantWeight.dual`: the contragredient weight `λ*ᵢ = -λₙ₋₁₋ᵢ`.
-* `TauCeti.DominantWeight.Dominates`: the `GL n` dominance partial-sum order (`μ` dominates `ν` when
-  `TauCeti.Dominates ν.1 μ.1`, i.e., they have the same total degree and every leading partial sum
-  of `ν` is at most that of `μ`).
-* `TauCeti.DominantWeight.detShift`: the last entry `λₙ`, the determinant-twist exponent.
-* `TauCeti.DominantWeight.IsPolynomial`: having nonnegative entries.
-* `TauCeti.IsEvenOrthogonalDominant`: the dominance condition `λ₁ ≥ ⋯ ≥ λ_{n-1} ≥ |λₙ|` for
-  weights of `SO_{2n}`, satisfied by every polynomial dominant weight
-  (`TauCeti.DominantWeight.isEvenOrthogonalDominant_of_isPolynomial`).
-* `TauCeti.DominantWeight.shape` and `TauCeti.weightOfShape`: the two directions of the
-  dictionary between weights and Young diagrams.
-* `TauCeti.DominantWeight.detShiftShape`: the Young diagram of the polynomial part `λ - λₙ`.
-* `TauCeti.dominantSort` and `TauCeti.dominantWeightOf`: the permutation sorting an arbitrary
-  weight into weakly decreasing order, and the dominant weight it produces.
+* {forward}`TauCeti.DominantWeight`: the weakly decreasing sequences {forward_lean}`Fin n → ℤ`,
+  forming an additive commutative monoid under pointwise addition.
+* {forward}`TauCeti.DominantWeight.shift`: translating a weight by an integer multiple of
+  $`(1, \ldots, 1)`.
+* {forward}`TauCeti.DominantWeight.rhoShift` and {forward}`TauCeti.DominantWeight.ofRhoShift`:
+  subtracting the staircase to obtain a strictly decreasing row, and recovering the weight from such
+  a row.
+* {forward}`TauCeti.DominantWeight.dual`: the contragredient weight
+  $`\lambda^*_i = -\lambda_{n-1-i}`.
+* {forward}`TauCeti.DominantWeight.Dominates`: the $`\operatorname{GL} n` dominance partial-sum
+  order ($`\mu` dominates $`\nu` when `TauCeti.Dominates ν.1 μ.1`, i.e., they have the same total
+  degree and every leading partial sum of $`\nu` is at most that of $`\mu`).
+* {forward}`TauCeti.DominantWeight.detShift`: the last entry $`\lambda_n`, the determinant-twist
+  exponent.
+* {forward}`TauCeti.DominantWeight.IsPolynomial`: having nonnegative entries.
+* {forward}`TauCeti.IsEvenOrthogonalDominant`: the dominance condition
+  $`\lambda_1 \ge \cdots \ge \lambda_{n-1} \ge |\lambda_n|` for weights of
+  $`\operatorname{SO}_{2n}`, satisfied by every polynomial dominant weight
+  ({forward}`TauCeti.DominantWeight.isEvenOrthogonalDominant_of_isPolynomial`).
+* {forward}`TauCeti.DominantWeight.shape` and {forward}`TauCeti.weightOfShape`: the two directions
+  of the dictionary between weights and Young diagrams.
+* {forward}`TauCeti.DominantWeight.detShiftShape`: the Young diagram of the polynomial part
+  $`\lambda - \lambda_n`.
+* {forward}`TauCeti.dominantSort` and {forward}`TauCeti.dominantWeightOf`: the permutation sorting
+  an arbitrary weight into weakly decreasing order, and the dominant weight it produces.
 
 ## Main results
 
-* `TauCeti.DominantWeight.isPolynomial_iff_zero_le_detShift`: a weight is polynomial as soon as
-  its last entry is nonnegative.
-* `TauCeti.shapeEquivPolynomialWeight`: the Young diagrams with at most `n` rows are the
-  polynomial dominant weights of `GL n`.
-* `TauCeti.DominantWeight.shift_weightOfShape_detShiftShape`: the determinant twist
-  `λ = μ + λₙ·(1, …, 1)` with `μ = detShiftShape λ`, together with
-  `TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred`, which bounds `μ` by `n - 1` rows.
-* `TauCeti.DominantWeight.eq_detShift_and_eq_detShiftShape`: that decomposition is the only one
-  whose diagram has at most `n - 1` rows.
-* `TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff`: the polynomial part is a complete
-  invariant of a weight modulo the constant weights, and
-  `TauCeti.DominantWeight.detShiftShape_weightOfShape` shows every diagram with at most `n - 1`
-  rows occurs as one.
-* `TauCeti.DominantWeight.antitone_add_iff_of_zero_le_le_one`: adding a `0`/`1` vector to a
-  dominant weight gives a dominant weight exactly when the vector decreases weakly along each
+* {forward}`TauCeti.DominantWeight.isPolynomial_iff_zero_le_detShift`: a weight is polynomial as
+  soon as its last entry is nonnegative.
+* {forward}`TauCeti.shapeEquivPolynomialWeight`: the Young diagrams with at most $`n` rows are the
+  polynomial dominant weights of $`\operatorname{GL} n`.
+* {forward}`TauCeti.DominantWeight.shift_weightOfShape_detShiftShape`: the determinant twist
+  $`\lambda = \mu + \lambda_n\cdot(1, \ldots, 1)` with
+  $`\mu = \operatorname{detShiftShape}(\lambda)`, together with
+  {forward}`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred`, which bounds $`\mu` by
+  $`n - 1` rows.
+* {forward}`TauCeti.DominantWeight.eq_detShift_and_eq_detShiftShape`: that decomposition is the only
+  one whose diagram has at most $`n - 1` rows.
+* {forward}`TauCeti.DominantWeight.detShiftShape_eq_detShiftShape_iff`: the polynomial part is a
+  complete invariant of a weight modulo the constant weights, and
+  {forward}`TauCeti.DominantWeight.detShiftShape_weightOfShape` shows every diagram with at most
+  $`n - 1` rows occurs as one.
+* {forward}`TauCeti.DominantWeight.antitone_add_iff_of_zero_le_le_one`: adding a $`0`/$`1` vector to
+  a dominant weight gives a dominant weight exactly when the vector decreases weakly along each
   block of equal coordinates.
-* `TauCeti.existsUnique_dominantWeight`: each orbit of the symmetric group permuting the
-  coordinates of `ℤⁿ` contains exactly one dominant weight.
+* {forward}`TauCeti.existsUnique_dominantWeight`: each orbit of the symmetric group permuting the
+  coordinates of $`\mathbb{Z}^n` contains exactly one dominant weight.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- A **dominant weight** for `GL n`: a weakly decreasing sequence `λ₁ ≥ ⋯ ≥ λₙ` of integers.
-These index the irreducible rational representations of `GL n`; the ones with nonnegative entries
-(`TauCeti.DominantWeight.IsPolynomial`) index the polynomial ones. -/
+/-- A *dominant weight* for $`\operatorname{GL} n`: a weakly decreasing sequence
+$`\lambda_1 \ge \cdots \ge \lambda_n` of integers. These index the irreducible rational
+representations of $`\operatorname{GL} n`; the ones with nonnegative entries
+({forward}`TauCeti.DominantWeight.IsPolynomial`) index the polynomial ones.
+-/
 abbrev DominantWeight (n : ℕ) : Type := {l : Fin n → ℤ // Antitone l}
 
 namespace DominantWeight
@@ -105,9 +120,9 @@ variable {n : ℕ}
 
 theorem antitone (l : DominantWeight n) : Antitone l.val := l.property
 
-/-- **Dominance criterion for vertical strips**: adding a `0`/`1` vector `ε` to a dominant weight
-`λ` gives a dominant weight exactly when `ε` decreases weakly along each block of equal
-coordinates of `λ`. -/
+/-- *Dominance criterion for vertical strips*: adding a $`0`/$`1` vector {lean}`ε` to a dominant
+weight $`\lambda` gives a dominant weight exactly when {lean}`ε` decreases weakly along each block
+of equal coordinates of $`\lambda`. -/
 theorem antitone_add_iff_of_zero_le_le_one (lam : DominantWeight n) {ε : Fin n → ℤ}
     (hε : ∀ i, 0 ≤ ε i ∧ ε i ≤ 1) :
     Antitone (lam.val + ε) ↔ ∀ ⦃i j : Fin n⦄, i ≤ j → lam.val i = lam.val j → ε j ≤ ε i := by
@@ -124,8 +139,8 @@ theorem antitone_add_iff_of_zero_le_le_one (lam : DominantWeight n) {ε : Fin n 
       omega
     · omega
 
-/-- Translating a dominant weight by `m·(1, …, 1)`.  On representations this is tensoring with
-the `m`-th power of the determinant. -/
+/-- Translating a dominant weight by $`m\cdot(1, \ldots, 1)`. On representations this is tensoring
+with the {lean}`m`-th power of the determinant. -/
 @[expose]
 def shift (l : DominantWeight n) (m : ℤ) : DominantWeight n :=
   ⟨fun i => l.val i + m, fun _ _ h => by simpa using l.antitone h⟩
@@ -143,17 +158,19 @@ theorem shift_shift (l : DominantWeight n) (m m' : ℤ) :
     (l.shift m).shift m' = l.shift (m + m') := by
   ext i; simp [add_assoc]
 
-/-- Prefix sums of a shifted dominant weight `l.shift a` up to length `j ≤ n` shift by `j * a`. -/
+/-- Prefix sums of a shifted dominant weight {lean}`l.shift a` up to length $`j \le n` shift by
+$`j \cdot a`. -/
 theorem prefixSum_shift (l : DominantWeight n) (a : ℤ) {j : ℕ} (hj : j ≤ n) :
     prefixSum j (l.shift a).val = prefixSum j l.val + (j : ℤ) * a := by
   rw [prefixSum_eq_sum_castLE hj, prefixSum_eq_sum_castLE hj]
   simp [Finset.sum_add_distrib]
 
-/-- The sequence `λᵢ - i` attached to a dominant weight `λ`. It is the classical `λ + ρ` up to
-the constant `n`: the traditional normalization is `λᵢ + n - i` and has the same differences. -/
+/-- The sequence $`\lambda_i - i` attached to a dominant weight $`\lambda`. It is the classical
+$`\lambda + \rho` up to the constant {lean}`n`: the traditional normalization is
+$`\lambda_i + n - i` and has the same differences. -/
 def rhoShift (l : DominantWeight n) (i : Fin n) : ℤ := l.val i - i
 
-/-- The defining equation of `TauCeti.DominantWeight.rhoShift`, its pointwise normal form. -/
+/-- The defining equation of {name}`TauCeti.DominantWeight.rhoShift`, its pointwise normal form. -/
 @[simp]
 theorem rhoShift_apply (l : DominantWeight n) (i : Fin n) : l.rhoShift i = l.val i - i := by
   simp only [rhoShift]
@@ -166,15 +183,16 @@ theorem rhoShift_strictAnti (l : DominantWeight n) : StrictAnti l.rhoShift := by
   simp only [rhoShift_apply]
   omega
 
-/-- The differences of `TauCeti.DominantWeight.rhoShift` are the factors of the Weyl dimension
+/-- The differences of {name}`TauCeti.DominantWeight.rhoShift` are the factors of the Weyl dimension
 formula. -/
 theorem rhoShift_sub_rhoShift (l : DominantWeight n) (i j : Fin n) :
     l.rhoShift i - l.rhoShift j = l.val i - l.val j + ((j : ℤ) - i) := by
   simp only [rhoShift_apply]
   omega
 
-/-- The determinant twist `λ ↦ λ + m·(1, …, 1)` shifts `TauCeti.DominantWeight.rhoShift` by `m`.
-Not a `simp` lemma: `TauCeti.DominantWeight.rhoShift_apply` already rewrites its left-hand side. -/
+/-- The determinant twist $`\lambda \mapsto \lambda + m\cdot(1, \ldots, 1)` shifts
+{name}`TauCeti.DominantWeight.rhoShift` by {lean}`m`. Not a {tactic}`simp` lemma:
+{name}`TauCeti.DominantWeight.rhoShift_apply` already rewrites its left-hand side. -/
 theorem rhoShift_shift_apply (l : DominantWeight n) (m : ℤ) (i : Fin n) :
     (l.shift m).rhoShift i = l.rhoShift i + m := by
   simp only [rhoShift_apply, shift_apply]
@@ -209,9 +227,9 @@ def ofRhoShift (l : Fin n → ℤ) (hl : StrictAnti l) : DominantWeight n where
   ext i
   simp
 
-/-- The **contragredient** (or **dual**) dominant weight `λ*ᵢ = -λₙ₋₁₋ᵢ`: negating and reversing
-an antitone integer sequence keeps it antitone. On representations this is passing to the dual
-module. -/
+/-- The *contragredient* (or *dual*) dominant weight $`\lambda^*_i = -\lambda_{n-1-i}`: negating and
+reversing an antitone integer sequence keeps it antitone. On representations this is passing to the
+dual module. -/
 def dual (l : DominantWeight n) : DominantWeight n :=
   ⟨fun i => -l.val i.rev, fun _ _ h => Int.neg_le_neg (l.antitone (Fin.rev_le_rev.mpr h))⟩
 
@@ -226,7 +244,7 @@ theorem dual_injective : Function.Injective (dual (n := n)) := dual_involutive.i
 @[simp] theorem dual_shift (l : DominantWeight n) (m : ℤ) :
     (l.shift m).dual = l.dual.shift (-m) := by ext i; simp [neg_add_rev, add_comm]
 
-/-- The entries of `λ*` sum to the negative of the entries of `λ`. -/
+/-- The entries of $`\lambda^*` sum to the negative of the entries of $`\lambda`. -/
 theorem sum_dual (l : DominantWeight n) : (∑ i, l.dual.val i) = -∑ i, l.val i := by
   rw [← Finset.sum_neg_distrib]; exact Equiv.sum_comp Fin.revPerm fun i => -l.val i
 
@@ -253,20 +271,21 @@ theorem nsmul_apply (k : ℕ) (l : DominantWeight n) (i : Fin n) :
 @[simp] theorem dual_add (l₁ l₂ : DominantWeight n) : (l₁ + l₂).dual = l₁.dual + l₂.dual := by
   ext i; simp [neg_add_rev, add_comm]
 
-/-- A dominant weight `μ` **dominates** `ν` (`ν ≤ μ` in the `GL n` dominance order) when `μ` and `ν`
-have the same total sum and every leading partial sum of `ν` is at most that of `μ`. Since
-dominant weights are antitone while `TauCeti.Dominates` is oriented so the dominated vector has
-larger leading partial sums, this is `TauCeti.Dominates ν.1 μ.1`. -/
+/-- A dominant weight {lean}`μ` *dominates* {lean}`ν` ($`\nu \le \mu` in the $`\operatorname{GL} n`
+dominance order) when {lean}`μ` and {lean}`ν` have the same total sum and every leading partial sum
+of {lean}`ν` is at most that of {lean}`μ`. Since dominant weights are antitone while
+{name}`TauCeti.Dominates` is oriented so the dominated vector has larger leading partial sums, this
+is {lean}`TauCeti.Dominates ν.1 μ.1`. -/
 def Dominates (μ ν : DominantWeight n) : Prop :=
   TauCeti.Dominates ν.val μ.val
 
-/-- Unfold `DominantWeight.Dominates` to `TauCeti.Dominates` on the underlying sequences (with
-arguments reversed). -/
+/-- Unfold {name}`DominantWeight.Dominates` to {name}`TauCeti.Dominates` on the underlying sequences
+(with arguments reversed). -/
 theorem dominates_def {μ ν : DominantWeight n} :
     μ.Dominates ν ↔ TauCeti.Dominates ν.val μ.val := Iff.rfl
 
-/-- Leading partial sums stabilize at index `n`, so `Dominates` only needs to test `k : Fin (n + 1)`
-and is decidable. -/
+/-- Leading partial sums stabilize at index {lean}`n`, so {name}`Dominates` only needs to test
+$`k` in {lean}`Fin (n + 1)` and is decidable. -/
 theorem dominates_iff_forall_fin {μ ν : DominantWeight n} :
     μ.Dominates ν ↔ (∑ i, ν.val i) = (∑ i, μ.val i) ∧ ∀ k : Fin (n + 1),
       (∑ i : Fin n with i.val < k.val, ν.val i) ≤ ∑ i : Fin n with i.val < k.val, μ.val i := by
@@ -276,8 +295,8 @@ theorem dominates_iff_forall_fin {μ ν : DominantWeight n} :
       h k.val (Nat.lt_succ_iff.mp k.isLt)
   · simpa only [← prefixSum_eq_sum_castLE hk, prefixSum_def] using h ⟨k, Nat.lt_succ_of_le hk⟩
 
-/-- Partial-sum characterization of `Dominates` over all filtered prefixes
-`{i : Fin n | i.val < k}`. -/
+/-- Partial-sum characterization of {name}`Dominates` over all filtered prefixes
+{forward_lean}`{i : Fin n | i.val < k}`. -/
 theorem dominates_iff {μ ν : DominantWeight n} :
     μ.Dominates ν ↔ (∑ i, ν.val i) = (∑ i, μ.val i) ∧
       ∀ k : ℕ, (∑ i : Fin n with i.val < k, ν.val i) ≤ ∑ i : Fin n with i.val < k, μ.val i := by
@@ -300,8 +319,8 @@ theorem Dominates.antisymm {μ ν : DominantWeight n} (hμν : μ.Dominates ν) 
     μ = ν :=
   Subtype.ext (TauCeti.Dominates.antisymm hνμ hμν)
 
-/-- The **determinant-twist exponent** of a dominant weight: its last entry `λₙ`, and `0` for the
-empty weight. -/
+/-- The *determinant-twist exponent* of a dominant weight: its last entry $`\lambda_n`, and $`0` for
+the empty weight. -/
 @[expose]
 def detShift : {n : ℕ} → DominantWeight n → ℤ
   | 0, _ => 0
@@ -313,7 +332,7 @@ theorem detShift_eq_zero_of_isEmpty (l : DominantWeight 0) : l.detShift = 0 := r
 @[simp]
 theorem detShift_succ (l : DominantWeight (n + 1)) : l.detShift = l.val (Fin.last n) := rfl
 
-/-- The determinant-twist exponent of the zero dominant weight is `0`. -/
+/-- The determinant-twist exponent of the zero dominant weight is $`0`. -/
 @[simp]
 theorem detShift_zero : (0 : DominantWeight n).detShift = 0 := by cases n <;> rfl
 
@@ -324,28 +343,28 @@ theorem detShift_le (l : DominantWeight n) (i : Fin n) : l.detShift ≤ l.val i 
   | _ + 1, l, i => exact l.antitone (Fin.le_last i)
 
 /-- Shifting a nonempty dominant weight shifts its last entry.  The hypothesis is not decoration:
-for `n = 0` the accessor is `0` by convention and the identity fails. -/
+for $`n = 0` the accessor is $`0` by convention and the identity fails. -/
 @[simp]
 theorem detShift_shift (l : DominantWeight (n + 1)) (m : ℤ) :
     (l.shift m).detShift = l.detShift + m := by
   simp
 
-/-- A dominant weight is **polynomial** when all its entries are nonnegative.  These are the
+/-- A dominant weight is *polynomial* when all its entries are nonnegative.  These are the
 weights of the representations occurring in tensor powers of the standard representation, as
 opposed to the general rational ones, which need a negative power of the determinant. -/
 def IsPolynomial (l : DominantWeight n) : Prop := ∀ i, 0 ≤ l.val i
 
-/-- Unfold `IsPolynomial` to its entrywise nonnegativity condition. -/
+/-- Unfold {name}`IsPolynomial` to its entrywise nonnegativity condition. -/
 theorem isPolynomial_def (l : DominantWeight n) : l.IsPolynomial ↔ ∀ i, 0 ≤ l.val i := Iff.rfl
 
 /-- The zero dominant weight is polynomial. -/
 @[simp]
 theorem isPolynomial_zero : (0 : DominantWeight n).IsPolynomial := fun _ => le_rfl
 
-/-- Since a dominant weight decreases, only its last entry has to be tested for polynomiality.
-This is not a `simp` lemma: rewriting `IsPolynomial` away would put the `simp` lemmas whose
-statement or hypothesis mentions it — `TauCeti.isPolynomial_weightOfShape` and
-`TauCeti.weightOfShape_shape` — out of `simp` normal form. -/
+/-- Since a dominant weight decreases, only its last entry has to be tested for polynomiality. This
+is not a {tactic}`simp` lemma: rewriting {name}`IsPolynomial` away would put the {tactic}`simp`
+lemmas whose statement or hypothesis mentions it — {forward}`TauCeti.isPolynomial_weightOfShape` and
+{forward}`TauCeti.weightOfShape_shape` — out of {tactic}`simp` normal form. -/
 theorem isPolynomial_iff_zero_le_detShift (l : DominantWeight n) :
     l.IsPolynomial ↔ 0 ≤ l.detShift := by
   refine ⟨fun h => ?_, fun h i => h.trans (l.detShift_le i)⟩
@@ -360,9 +379,9 @@ theorem isPolynomial_shift_neg_of_le_detShift {l : DominantWeight n} {c : ℤ}
   simp only [shift_apply]
   omega
 
-/-- Shifting a nonempty dominant weight down by `c` yields a polynomial weight exactly when
-`c ≤ l.detShift`. The hypothesis `n + 1` is not decoration: for `n = 0`, `IsPolynomial` holds
-vacuously while `l.detShift = 0`. -/
+/-- Shifting a nonempty dominant weight down by {lean}`c` yields a polynomial weight exactly when
+{lean}`c ≤ l.detShift`. The hypothesis $`n + 1` is not decoration: for $`n = 0`,
+{name}`IsPolynomial` holds vacuously while {lean}`l.detShift = 0`. -/
 theorem isPolynomial_shift_neg_iff_le_detShift {l : DominantWeight (n + 1)} {c : ℤ} :
     (l.shift (-c)).IsPolynomial ↔ c ≤ l.detShift := by
   rw [isPolynomial_iff_zero_le_detShift, detShift_shift]
@@ -373,13 +392,13 @@ theorem isPolynomial_shift_neg_detShift (l : DominantWeight n) :
     (l.shift (-l.detShift)).IsPolynomial :=
   isPolynomial_shift_neg_of_le_detShift le_rfl
 
-/-- The entries of a dominant weight, truncated to `ℕ`, are still weakly decreasing. -/
+/-- The entries of a dominant weight, truncated to $`\mathbb{N}`, are still weakly decreasing. -/
 theorem toNat_antitone (l : DominantWeight n) : Antitone fun i => (l.val i).toNat :=
   fun _ _ h => Int.toNat_le_toNat (l.antitone h)
 
-/-- The Young diagram of a dominant weight: its `i`-th row has length `λᵢ`.  Negative entries are
-truncated to `0`, so this reads off the intended diagram exactly on the polynomial weights, where
-`TauCeti.DominantWeight.natCast_rowLen_shape` recovers the entries. -/
+/-- The Young diagram of a dominant weight: its $`i`-th row has length $`\lambda_i`. Negative
+entries are truncated to $`0`, so this reads off the intended diagram exactly on the polynomial
+weights, where {forward}`TauCeti.DominantWeight.natCast_rowLen_shape` recovers the entries. -/
 def shape (l : DominantWeight n) : YoungDiagram :=
   YoungDiagram.ofRowLensFin (fun i => (l.val i).toNat) l.toNat_antitone
 
@@ -401,7 +420,7 @@ theorem natCast_rowLen_shape {l : DominantWeight n} (hl : l.IsPolynomial) (i : F
     (l.shape.rowLen i : ℤ) = l.val i := by
   rw [rowLen_shape, Int.toNat_of_nonneg (hl i)]
 
-/-- The Young diagram of a polynomial weight has `∑ λᵢ` cells. -/
+/-- The Young diagram of a polynomial weight has $`\sum \lambda_i` cells. -/
 theorem natCast_card_shape {l : DominantWeight n} (hl : l.IsPolynomial) :
     (l.shape.card : ℤ) = ∑ i, l.val i := by
   have hcard : l.shape.card = ∑ i, (l.val i).toNat := YoungDiagram.card_ofRowLensFin _ _
@@ -413,33 +432,36 @@ end DominantWeight
 
 /-! ### Dominant weights of the even special orthogonal groups -/
 
-/-- `λ : Fin n → ℤ` is a dominant weight of `SO_{2n}` when `|λⱼ| ≤ λᵢ` for `i < j`, that is (for
-`n ≥ 2`) `λ₁ ≥ ⋯ ≥ λ_{n-1} ≥ |λₙ|`. -/
+/-- $`\lambda` in {lean}`Fin n → ℤ` is a dominant weight of $`\operatorname{SO}_{2n}` when
+$`|\lambda_j| \le \lambda_i` for $`i < j`, that is (for $`n \ge 2`)
+$`\lambda_1 \ge \cdots \ge \lambda_{n-1} \ge |\lambda_n|`. -/
 def IsEvenOrthogonalDominant {n : ℕ} (l : Fin n → ℤ) : Prop :=
   ∀ ⦃i j⦄, i < j → |l j| ≤ l i
 
-/-- Unfold `IsEvenOrthogonalDominant` to its defining inequalities. -/
+/-- Unfold {name}`IsEvenOrthogonalDominant` to its defining inequalities. -/
 theorem isEvenOrthogonalDominant_def {n : ℕ} (l : Fin n → ℤ) :
     IsEvenOrthogonalDominant l ↔ ∀ ⦃i j⦄, i < j → |l j| ≤ l i :=
   Iff.rfl
 
-/-- For a dominant weight `λ` of `SO_{2n}`, the absolute values `|λᵢ|` decrease. -/
+/-- For a dominant weight $`\lambda` of $`\operatorname{SO}_{2n}`, the absolute values
+$`|\lambda_i|` decrease. -/
 theorem IsEvenOrthogonalDominant.antitone_abs {n : ℕ} {l : Fin n → ℤ}
     (hl : IsEvenOrthogonalDominant l) : Antitone fun i => |l i| := fun i j hij => by
   rcases eq_or_lt_of_le hij with rfl | hij
   · exact le_rfl
   · exact ((isEvenOrthogonalDominant_def l).1 hl hij).trans (le_abs_self _)
 
-/-- The entries of a polynomial dominant weight of `GL_n` decrease in absolute value, so it is a
-dominant weight of `SO_{2n}`. -/
+/-- The entries of a polynomial dominant weight of $`\operatorname{GL}_n` decrease in absolute
+value, so it is a dominant weight of $`\operatorname{SO}_{2n}`. -/
 theorem DominantWeight.isEvenOrthogonalDominant_of_isPolynomial {n : ℕ} (l : DominantWeight n)
     (hl : l.IsPolynomial) : IsEvenOrthogonalDominant l.val :=
   (isEvenOrthogonalDominant_def _).2 fun i j hij => by
     rw [abs_of_nonneg (l.isPolynomial_def.1 hl j)]
     exact l.antitone hij.le
 
-/-- The dominant weight read off the first `n` row lengths of a Young diagram.  It is the weight
-intended by `μ` exactly when `μ` has at most `n` rows; a taller diagram is silently truncated. -/
+/-- The dominant weight read off the first {lean}`n` row lengths of a Young diagram. It is the
+weight intended by {lean}`μ` exactly when {lean}`μ` has at most {lean}`n` rows; a taller diagram is
+silently truncated. -/
 @[expose]
 def weightOfShape (n : ℕ) (μ : YoungDiagram) : DominantWeight n :=
   ⟨fun i => (μ.rowLen i : ℤ), fun _ _ h => Int.ofNat_le.mpr (μ.rowLen_anti _ _ h)⟩
@@ -475,8 +497,8 @@ theorem weightOfShape_shape {n : ℕ} {l : DominantWeight n} (hl : l.IsPolynomia
   ext i
   rw [weightOfShape_apply, DominantWeight.natCast_rowLen_shape hl]
 
-/-- **The polynomial weights are the bounded shapes**: the Young diagrams with at most `n` rows
-are exactly the dominant weights of `GL n` with nonnegative entries. -/
+/-- *The polynomial weights are the bounded shapes*: the Young diagrams with at most {lean}`n` rows
+are exactly the dominant weights of $`\operatorname{GL} n` with nonnegative entries. -/
 @[expose]
 def shapeEquivPolynomialWeight (n : ℕ) :
     {μ : YoungDiagram // μ.colLen 0 ≤ n} ≃ {l : DominantWeight n // l.IsPolynomial} where
@@ -500,9 +522,10 @@ namespace DominantWeight
 
 variable {n : ℕ}
 
-/-- The Young diagram of the **polynomial part** `λ - λₙ` of a dominant weight: its `i`-th row has
-length `λᵢ - λₙ`.  Together with `TauCeti.DominantWeight.detShift` it presents `λ` as a
-determinant twist of a polynomial weight. -/
+/-- The Young diagram of the *polynomial part* $`\lambda - \lambda_n` of a dominant weight: its
+$`i`-th row has length $`\lambda_i - \lambda_n`. Together with
+{name}`TauCeti.DominantWeight.detShift` it presents $`\lambda` as a determinant twist of a
+polynomial weight. -/
 def detShiftShape (l : DominantWeight n) : YoungDiagram := (l.shift (-l.detShift)).shape
 
 /-- The polynomial part of the zero dominant weight is the empty diagram. -/
@@ -519,28 +542,29 @@ theorem rowLen_detShiftShape_eq_zero_of_le (l : DominantWeight n) {i : ℕ} (hi 
     l.detShiftShape.rowLen i = 0 :=
   rowLen_shape_eq_zero_of_le _ hi
 
-/-- The polynomial part of a dominant weight recovers it after shifting back by `λₙ`. -/
+/-- The polynomial part of a dominant weight recovers it after shifting back by $`\lambda_n`. -/
 theorem natCast_rowLen_detShiftShape_add_detShift (l : DominantWeight n) (i : Fin n) :
     (l.detShiftShape.rowLen i : ℤ) + l.detShift = l.val i := by
   have h := l.detShift_le i
   rw [rowLen_detShiftShape]
   omega
 
-/-- The weight of the polynomial part of `λ` is `λ` itself, shifted down by `λₙ`. -/
+/-- The weight of the polynomial part of $`\lambda` is $`\lambda` itself, shifted down by
+$`\lambda_n`. -/
 @[simp]
 theorem weightOfShape_detShiftShape (l : DominantWeight n) :
     weightOfShape n l.detShiftShape = l.shift (-l.detShift) :=
   weightOfShape_shape (isPolynomial_shift_neg_detShift l)
 
-/-- **The determinant twist**: every dominant weight is the weight of a Young diagram, shifted by
+/-- *The determinant twist*: every dominant weight is the weight of a Young diagram, shifted by
 its last entry. -/
 theorem shift_weightOfShape_detShiftShape (l : DominantWeight n) :
     (weightOfShape n l.detShiftShape).shift l.detShift = l := by
   rw [weightOfShape_detShiftShape, shift_shift, neg_add_cancel, shift_zero]
 
-/-- The polynomial part of a dominant weight for `GL n` has at most `n - 1` rows: its last entry
-is `λₙ - λₙ = 0` when there is one, and the empty weight has the empty diagram.  This is the row
-bound that makes the determinant twist unique. -/
+/-- The polynomial part of a dominant weight for $`\operatorname{GL} n` has at most $`n - 1` rows:
+its last entry is $`\lambda_n - \lambda_n = 0` when there is one, and the empty weight has the empty
+diagram. This is the row bound that makes the determinant twist unique. -/
 theorem colLen_zero_detShiftShape_le_pred (l : DominantWeight n) :
     l.detShiftShape.colLen 0 ≤ n - 1 := by
   cases n with
@@ -552,14 +576,15 @@ theorem colLen_zero_detShiftShape_le_pred (l : DominantWeight n) :
     rw [Nat.add_sub_cancel]
     exact YoungDiagram.rowLen_eq_zero_iff.mp hzero
 
-/-- The polynomial part of a dominant weight for `GL n` has at most `n` rows, the bound in the
-form consumed by the dictionary between weights and Young diagrams. -/
+/-- The polynomial part of a dominant weight for $`\operatorname{GL} n` has at most {lean}`n` rows,
+the bound in the form consumed by the dictionary between weights and Young diagrams. -/
 theorem colLen_zero_detShiftShape_le (l : DominantWeight n) : l.detShiftShape.colLen 0 ≤ n :=
   (colLen_zero_detShiftShape_le_pred l).trans (Nat.sub_le n 1)
 
-/-- **Shifting does not move the polynomial part**: `λ` and `λ + m·(1, …, 1)` have the same Young
-diagram, because the shift moves the last entry by `m` as well and is then subtracted off again.
-So the polynomial part only depends on the class of `λ` modulo the constant weights. -/
+/-- *Shifting does not move the polynomial part*: $`\lambda` and $`\lambda + m\cdot(1, \ldots, 1)`
+have the same Young diagram, because the shift moves the last entry by {lean}`m` as well and is then
+subtracted off again. So the polynomial part only depends on the class of $`\lambda` modulo the
+constant weights. -/
 @[simp]
 theorem detShiftShape_shift (l : DominantWeight n) (m : ℤ) :
     (l.shift m).detShiftShape = l.detShiftShape := by
@@ -573,10 +598,10 @@ theorem detShiftShape_shift (l : DominantWeight n) (m : ℤ) :
     have hm : m + -(l.detShift + m) = -l.detShift := by omega
     rw [detShiftShape, detShiftShape, detShift_shift, shift_shift, hm]
 
-/-- The polynomial part of the weight of a Young diagram with at most `n - 1` rows is that diagram
+/-- The polynomial part of the weight of a Young diagram with at most $`n - 1` rows is that diagram
 again: such a weight has vanishing last entry, so nothing is subtracted.  Together with
-`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` this makes the polynomial part a
-surjection onto the Young diagrams with at most `n - 1` rows. -/
+{name}`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` this makes the polynomial part a
+surjection onto the Young diagrams with at most $`n - 1` rows. -/
 @[simp]
 theorem detShiftShape_weightOfShape {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n - 1) :
     (weightOfShape n μ).detShiftShape = μ := by
@@ -590,12 +615,13 @@ theorem detShiftShape_weightOfShape {μ : YoungDiagram} (hμ : μ.colLen 0 ≤ n
   rw [detShiftShape, hdet, neg_zero, shift_zero,
     shape_weightOfShape (hμ.trans (Nat.sub_le n 1))]
 
-/-- **The polynomial part is a complete invariant of a weight modulo the constant weights**: two
+/-- *The polynomial part is a complete invariant of a weight modulo the constant weights*: two
 dominant weights have the same polynomial part exactly when they differ by an integer multiple of
-`(1, …, 1)`.  With `TauCeti.DominantWeight.detShiftShape_weightOfShape` and
-`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` this identifies the dominant weights of
-`GL n` taken modulo the constant weights with the Young diagrams of at most `n - 1` rows; those
-classes, not the weights themselves, are what a representation of `SL n` can see. -/
+$`(1, \ldots, 1)`. With {name}`TauCeti.DominantWeight.detShiftShape_weightOfShape` and
+{name}`TauCeti.DominantWeight.colLen_zero_detShiftShape_le_pred` this identifies the dominant
+weights of $`\operatorname{GL} n` taken modulo the constant weights with the Young diagrams of at
+most $`n - 1` rows; those classes, not the weights themselves, are what a representation of
+$`\operatorname{SL} n` can see. -/
 theorem detShiftShape_eq_detShiftShape_iff (l l' : DominantWeight n) :
     l.detShiftShape = l'.detShiftShape ↔ ∃ m : ℤ, l' = l.shift m := by
   refine ⟨fun h => ⟨l'.detShift - l.detShift, ?_⟩, ?_⟩
@@ -611,10 +637,10 @@ theorem detShiftShape_eq_detShiftShape_iff (l l' : DominantWeight n) :
   · rintro ⟨m, rfl⟩
     rw [detShiftShape_shift]
 
-/-- **Uniqueness of the determinant twist**: a dominant weight for `GL (n + 1)` is
-`μ + m·(1, …, 1)` for exactly one integer `m` and one Young diagram `μ` with at most `n` rows,
-namely `m = λₙ₊₁` and `μ` its polynomial part.  The row bound is essential: dropping it lets `μ`
-and `m` trade a constant against each other. -/
+/-- *Uniqueness of the determinant twist*: a dominant weight for $`\operatorname{GL} (n + 1)` is
+$`\mu + m\cdot(1, \ldots, 1)` for exactly one integer {lean}`m` and one Young diagram {lean}`μ` with
+at most {lean}`n` rows, namely $`m = \lambda_{n+1}` and {lean}`μ` its polynomial part. The row bound
+is essential: dropping it lets {lean}`μ` and {lean}`m` trade a constant against each other. -/
 theorem eq_detShift_and_eq_detShiftShape (l : DominantWeight (n + 1)) {μ : YoungDiagram}
     (hμ : μ.colLen 0 ≤ n) {m : ℤ} (hm : ∀ i : Fin (n + 1), (μ.rowLen i : ℤ) + m = l.val i) :
     m = l.detShift ∧ μ = l.detShiftShape := by
@@ -641,8 +667,8 @@ variable {n : ℕ}
 
 /-! ### Sorting a weight into the dominant chamber -/
 
-/-- A permutation rearranging a weight into weakly decreasing order.  It is `Tuple.sort` of the
-weight read in the order dual, since `Tuple.sort` produces monotone rearrangements. -/
+/-- A permutation rearranging a weight into weakly decreasing order. It is {name}`Tuple.sort` of the
+weight read in the order dual, since {name}`Tuple.sort` produces monotone rearrangements. -/
 noncomputable def dominantSort (l : Fin n → ℤ) : Equiv.Perm (Fin n) :=
   Tuple.sort fun i => OrderDual.toDual (l i)
 
@@ -650,7 +676,7 @@ noncomputable def dominantSort (l : Fin n → ℤ) : Equiv.Perm (Fin n) :=
 theorem antitone_comp_dominantSort (l : Fin n → ℤ) : Antitone (l ∘ ⇑(dominantSort l)) :=
   fun _ _ hij => Tuple.monotone_sort (fun i => OrderDual.toDual (l i)) hij
 
-/-- **The dominant weight in the `Sₙ`-orbit of a weight**: its weakly decreasing rearrangement. -/
+/-- *The dominant weight in the $`S_n`-orbit of a weight*: its weakly decreasing rearrangement. -/
 noncomputable def dominantWeightOf (l : Fin n → ℤ) : DominantWeight n :=
   ⟨l ∘ ⇑(dominantSort l), antitone_comp_dominantSort l⟩
 
@@ -680,7 +706,7 @@ theorem dominantWeightOf_comp (l : Fin n → ℤ) (σ : Equiv.Perm (Fin n)) :
   Subtype.ext <| Tuple.comp_perm_comp_sort_eq_comp_sort (f := fun i => OrderDual.toDual (l i))
     (σ := σ)
 
-/-- **Each `Sₙ`-orbit of weights contains exactly one dominant weight**, so the dominant weights
+/-- *Each $`S_n`-orbit of weights contains exactly one dominant weight*, so the dominant weights
 are a set of representatives for the action of the Weyl group on the weight lattice. -/
 theorem existsUnique_dominantWeight (l : Fin n → ℤ) :
     ∃! d : DominantWeight n, ∃ σ : Equiv.Perm (Fin n), (d : Fin n → ℤ) = l ∘ ⇑σ := by

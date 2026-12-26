@@ -10,63 +10,71 @@ public import TauCeti.RepresentationTheory.Irreducible
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Integral
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Representation
 import TauCeti.RepresentationTheory.Character.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The central character of an irreducible representation
 
-The centre of `k[G]` acts on an irreducible representation by scalars: a central element acts by an
+The centre of $`k[G]` acts on an irreducible representation by scalars: a central element acts by an
 intertwiner, and Schur's lemma over an algebraically closed field leaves only scalars. Recording
-those scalars is the **central character** `ωᵪ : Z(k[G]) →ₐ[k] k` of the representation, the
-general construction `TauCeti.centralCharacter` read on `ρ.asModule`.
+those scalars is the *central character* $`\omega_\chi`, a $`k`-algebra homomorphism from $`Z(k[G])`
+to $`k` of the representation, the general construction {name}`TauCeti.centralCharacter` read on
+{name}`Representation.asModule` of $`\rho`.
 
 Its values on the class sums are the character-theoretic content: taking traces in
-`ρ(K_C) = ωᵪ(K_C) · id` turns the defining scalar identity into `ωᵪ(K_C) · χ(1) = |C| · χ(g)` for
-any `g` in the class `C`. That identity is stated here without division, so that it holds over
-every algebraically closed field; dividing by the degree `χ(1)` needs it to be invertible, which it
-is in characteristic zero.
+$`\rho(K_C) = \omega_\chi(K_C) \cdot \operatorname{id}` turns the defining scalar identity into
+$`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g)` for any $`g` in the class $`C`. That identity
+is stated here without division, so that it holds over every algebraically closed field; dividing by
+the degree $`\chi(1)` needs it to be invertible, which it is in characteristic zero.
 
-Because the class sums are integral over `ℤ` and an algebra homomorphism preserves integrality,
-every value `ωᵪ(K_C)` is an algebraic integer. This is the input to the divisibility `χ(1) ∣ |G|`
-and to the Dixon-Schneider algorithm, where the row `C ↦ ωᵪ(K_C)` is a common left eigenrow of the
-class-multiplication matrices; that eigenrow property holds of any algebra homomorphism out of the
-centre, and is `TauCeti.isClassEigenrow_classSumRow` applied to a central character.
+Because the class sums are integral over $`\mathbb{Z}` and an algebra homomorphism preserves
+integrality, every value $`\omega_\chi(K_C)` is an algebraic integer. This is the input to the
+divisibility $`\chi(1) \mid |G|` and to the Dixon-Schneider algorithm, where the row
+$`C \mapsto \omega_\chi(K_C)` is a common left eigenrow of the class-multiplication matrices; that
+eigenrow property holds of any algebra homomorphism out of the centre, and is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.ClassSum.Eigenrow")}`TauCeti.isClassEigenrow_classSumRow`
+applied to a central character.
 
 ## Main definitions
 
-* `TauCeti.Representation.centralCharacter`: the central character of an irreducible
-  representation, a `k`-algebra homomorphism out of the centre of the group algebra.
+* {forward}`TauCeti.Representation.centralCharacter`: the central character of an irreducible
+  representation, a $`k`-algebra homomorphism out of the centre of the group algebra.
 
 ## Main statements
 
-* `TauCeti.Representation.asAlgebraHom_center_apply`: a central element of the group algebra
-  acts on the representation as the scalar its central character records, and
-  `TauCeti.Representation.centralCharacter_eq_of_ne_zero_of_asAlgebraHom_apply_eq`: that scalar is
-  the only one doing so at a single nonzero vector.
-* `TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`: the class-sum
-  identity `ωᵪ(K_C) · χ(1) = |C| · χ(g)`, in its division-free form, with
-  `TauCeti.Representation.centralCharacter_classSumCenter` the quotient form for an invertible
-  degree.
-* `TauCeti.Representation.centralCharacter_eq_of_equiv`: equivalent irreducible representations
-  have the same central character.
-* `Representation.sum_mul_character_mul_mul_character_one`: for a class function `f`, the identity
-  `(∑_g f(g) χ(x g)) · χ(1) = (∑_g f(g) χ(g)) · χ(x)`, the trace form of the scalar action of the
-  central element `∑_g f(g) g`.
-* `TauCeti.Representation.isIntegral_centralCharacter_classSumCenter`: the values of the central
-  character on the class sums are algebraic integers.
-* `TauCeti.Representation.centralCharacter_trivial_classSumCenter`: the worked case of the trivial
-  representation, where the value on a class sum is the size of the class.
+* {forward}`TauCeti.Representation.asAlgebraHom_center_apply`: a central element of the group
+  algebra acts on the representation as the scalar its central character records, and
+  {forward}`TauCeti.Representation.centralCharacter_eq_of_ne_zero_of_asAlgebraHom_apply_eq`: that
+  scalar is the only one doing so at a single nonzero vector.
+* {forward}`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`: the class-sum
+  identity $`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g)`, in its division-free form, with
+  {forward}`TauCeti.Representation.centralCharacter_classSumCenter` the quotient form for an
+  invertible degree.
+* {forward}`TauCeti.Representation.centralCharacter_eq_of_equiv`: equivalent irreducible
+  representations have the same central character.
+* {forward}`Representation.sum_mul_character_mul_mul_character_one`: for a class function $`f`, the
+  identity $`(\sum_g f(g) \chi(x g)) \cdot \chi(1) = (\sum_g f(g) \chi(g)) \cdot \chi(x)`, the trace
+  form of the scalar action of the central element $`\sum_g f(g) g`.
+* {forward}`TauCeti.Representation.isIntegral_centralCharacter_classSumCenter`: the values of the
+  central character on the class sums are algebraic integers.
+* {forward}`TauCeti.Representation.centralCharacter_trivial_classSumCenter`: the worked case of the
+  trivial representation, where the value on a class sum is the size of the class.
 
 ## Implementation notes
 
-These declarations live in `TauCeti.Representation`, not in the root `Representation` namespace, so
-dot notation on a representation does not reach them: they are applied as `centralCharacter ρ`. The
-exception is `Representation.sum_mul_character_mul_mul_character_one`, which mentions no central
+These declarations live in the namespace TauCeti.Representation, not in the root
+{name}`Representation` namespace, so dot notation on a representation does not reach them: they are
+applied as {forward}`TauCeti.Representation.centralCharacter` with $`\rho` as an explicit
+argument. The exception is
+{forward}`Representation.sum_mul_character_mul_mul_character_one`, which mentions no central
 character in its statement and lives in the root namespace, so that it applies as
-`ρ.sum_mul_character_mul_mul_character_one`.
+{forward}`Representation.sum_mul_character_mul_mul_character_one` applied by dot notation to ρ.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 3, or J.-P. Serre, *Linear
+See I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 3, or J.-P. Serre, *Linear
 Representations of Finite Groups*, Section 6.5.
 -/
 
@@ -88,19 +96,19 @@ variable [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 
 variable [IsAlgClosed k] [FiniteDimensional k V] [ρ.IsIrreducible]
 
-/-- The **central character** of an irreducible representation: the algebra homomorphism recording
+/-- The *central character* of an irreducible representation: the algebra homomorphism recording
 the scalar by which each central element of the group algebra acts.
 
-An irreducible representation is a simple `k[G]`-module, so this is `TauCeti.centralCharacter` for
-the algebra `k[G]`, often written `ωᵪ`. -/
+An irreducible representation is a simple $`k[G]`-module, so this is
+{name}`TauCeti.centralCharacter` for the algebra $`k[G]`, often written {forward_lean}`ωᵪ`. -/
 noncomputable def centralCharacter : Subalgebra.center k k[G] →ₐ[k] k :=
   TauCeti.centralCharacter k k[G] ρ.asModule
 
 /-- A central element of the group algebra acts on the representation as multiplication by the
 value of the central character.
 
-Not itself `@[simp]`: simp reaches this normal form from the map-level
-`TauCeti.Representation.asAlgebraHom_center` below. -/
+Not itself {attr}`@[simp]`: simp reaches this normal form from the map-level
+{forward}`TauCeti.Representation.asAlgebraHom_center` below. -/
 theorem asAlgebraHom_center_apply (z : Subalgebra.center k k[G]) (v : V) :
     ρ.asAlgebraHom (z : k[G]) v = centralCharacter ρ z • v := by
   have h : (z : k[G]) • ρ.asModuleEquiv.symm v =
@@ -123,8 +131,8 @@ theorem asAlgebraHom_center (z : Subalgebra.center k k[G]) :
 /-- The central character is determined by the action of a central element on a single nonzero
 vector: no other scalar can reproduce it there.
 
-This is `TauCeti.centralCharacter_eq_of_ne_zero_of_smul_eq` read through
-`Representation.asModuleEquiv`. -/
+This is {name}`TauCeti.centralCharacter_eq_of_ne_zero_of_smul_eq` read through
+{name}`Representation.asModuleEquiv`. -/
 theorem centralCharacter_eq_of_ne_zero_of_asAlgebraHom_apply_eq {z : Subalgebra.center k k[G]}
     {c : k} {v : V} (hv : v ≠ 0) (h : ρ.asAlgebraHom (z : k[G]) v = c • v) :
     centralCharacter ρ z = c := by
@@ -138,7 +146,7 @@ theorem trace_asAlgebraHom_center (z : Subalgebra.center k k[G]) :
     LinearMap.trace k V (ρ.asAlgebraHom (z : k[G])) = centralCharacter ρ z * finrank k V := by
   rw [asAlgebraHom_center, map_smul, LinearMap.trace_id, smul_eq_mul]
 
-/-- **Equivalent irreducible representations have the same central character.** An equivalence
+/-- *Equivalent irreducible representations have the same central character.* An equivalence
 commutes with the action of the group algebra, so it carries the scalar action of the centre on one
 to the scalar action on the other; a nonzero vector then forces the two scalars to agree. -/
 theorem centralCharacter_eq_of_equiv {W : Type*} [AddCommGroup W] [Module k W]
@@ -160,12 +168,14 @@ section Finite
 
 variable [Fintype G] [DecidableEq G]
 
-/-- **The central character on a class sum.** In division-free form: the value of the central
-character on the class sum of `C`, times the degree `χ(1)`, is the size of `C` times the character
-value on `C`.
+/-- *The central character on a class sum.* In division-free form: the value of the central
+character on the class sum of {lean}`C`, times the degree $`\chi(1)`, is the size of {lean}`C` times
+the character value on {lean}`C`.
 
-This is the identity `ωᵪ(K_C) = |C| · χ(g) / χ(1)`, stated so that no invertibility of the degree is
-needed; see `TauCeti.Representation.centralCharacter_classSumCenter` for the quotient form. -/
+This is the identity $`\omega_\chi(K_C) = |C| \cdot \chi(g) / \chi(1)`, stated so that no
+invertibility of the degree is needed; see
+{forward}`TauCeti.Representation.centralCharacter_classSumCenter` for the quotient form.
+-/
 theorem centralCharacter_classSumCenter_mul_character_one {C : ConjClasses G} {g : G}
     (hg : ConjClasses.mk g = C) :
     centralCharacter ρ (classSumCenter C) * ρ.character 1 =
@@ -174,16 +184,16 @@ theorem centralCharacter_classSumCenter_mul_character_one {C : ConjClasses G} {g
     trace_asAlgebraHom_classSum ρ hg]
 
 /-- The central character on a class sum, in quotient form, when the degree of the representation
-is nonzero in `k`; it is nonzero whenever `k` has characteristic zero. -/
+is nonzero in {lean}`k`; it is nonzero whenever {lean}`k` has characteristic zero. -/
 theorem centralCharacter_classSumCenter {C : ConjClasses G} {g : G} (hg : ConjClasses.mk g = C)
     (hχ : ρ.character 1 ≠ 0) :
     centralCharacter ρ (classSumCenter C) = Nat.card C.carrier * ρ.character g / ρ.character 1 :=
   eq_div_of_mul_eq hχ (centralCharacter_classSumCenter_mul_character_one ρ hg)
 
-/-- **The values of a central character on the class sums are algebraic integers.**
+/-- *The values of a central character on the class sums are algebraic integers.*
 
-The class sums are integral over `ℤ` in the centre of `k[G]`, and an algebra homomorphism carries
-integral elements to integral elements. -/
+The class sums are integral over $`\mathbb{Z}` in the centre of $`k[G]`, and an algebra homomorphism
+carries integral elements to integral elements. -/
 theorem isIntegral_centralCharacter_classSumCenter (C : ConjClasses G) :
     IsIntegral ℤ (centralCharacter ρ (classSumCenter C)) :=
   (isIntegral_classSumCenter k C).map ((centralCharacter ρ).restrictScalars ℤ)
@@ -197,12 +207,12 @@ section Trivial
 variable (k G) [Fintype G] [DecidableEq G]
 
 /-- The central character of the trivial representation on the base field sends the class sum of
-`C` to the size of `C`: every group element acts by the identity there, so a class sum acts by the
-number of its terms.
+{lean}`C` to the size of {lean}`C`: every group element acts by the identity there, so a class sum
+acts by the number of its terms.
 
-This pins the normalization of `TauCeti.Representation.centralCharacter`. It is derived from
-`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one` as the case `χ = 1`,
-where both the degree and the character value on the class are `1`.
+This pins the normalization of {name}`TauCeti.Representation.centralCharacter`. It is derived from
+{name}`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one` as the case
+$`\chi = 1`, where both the degree and the character value on the class are $`1`.
 
 This is the simp normal form of the value: the central character of the trivial representation on a
 class sum is evaluated to the size of the class. -/
@@ -233,13 +243,13 @@ open TauCeti TauCeti.Representation
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V) [IsAlgClosed k] [FiniteDimensional k V] [ρ.IsIrreducible]
 
-/-- **Trace form of the scalar action of a central element `∑_g f(g) g`**, without division: for
-a class function `f`, the character `χ` of an irreducible representation and every `x`,
-`(∑_g f(g) χ(x g)) · χ(1) = (∑_g f(g) χ(g)) · χ(x)`.
+/-- *Trace form of the scalar action of a central element $`\sum_g f(g) g`*, without division: for a
+class function {lean}`f`, the character $`\chi` of an irreducible representation and every
+{lean}`x`, $`(\sum_g f(g) \chi(x g)) \cdot \chi(1) = (\sum_g f(g) \chi(g)) \cdot \chi(x)`.
 
-Over a field of characteristic zero, where `χ(1) ≠ 0`, this says that `∑_h f(h) χ(h g)` is
-`f̂(χ) χ(g) / χ(1)` with `f̂(χ) = ∑_g f(g) χ(g)`, the identity that turns convolution of class
-functions into multiplication of these coefficients. -/
+Over a field of characteristic zero, where $`\chi(1) \ne 0`, this says that $`\sum_h f(h) \chi(h g)`
+is $`\hat{f}(\chi) \chi(g) / \chi(1)` with $`\hat{f}(\chi) = \sum_g f(g) \chi(g)`, the identity that
+turns convolution of class functions into multiplication of these coefficients. -/
 theorem sum_mul_character_mul_mul_character_one [Fintype G] (f : ClassFunction k G) (x : G) :
     (∑ g, f.val g * ρ.character (x * g)) * ρ.character 1 =
       (∑ g, f.val g * ρ.character g) * ρ.character x := by

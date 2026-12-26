@@ -8,32 +8,49 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Basic
 import TauCeti.LinearAlgebra.Matrix.MulVec.Basic
 import TauCeti.Algebra.Module.Equiv.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Field-isomorphism functoriality in Green's Hall algebra
 
-A field isomorphism `σ : k₁ ≃+* k₂` acts entrywise on matrices via `TauCeti.SimilarityClass.map σ`
-and induces a `ℂ`-algebra isomorphism
-`TauCeti.HallAlgebra.map σ : HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂`.
+A field isomorphism $`\sigma : k_1 \simeq_{+*} k_2` acts entrywise on matrices via
+{name}`TauCeti.SimilarityClass.map` $`\sigma` and induces a $`\mathbb{C}`-algebra isomorphism
+{forward}`TauCeti.HallAlgebra.map` $`\sigma`, of type
+$`\operatorname{HallAlgebra}(k_1) \simeq_{\mathbb{C}\text{-alg}} \operatorname{HallAlgebra}(k_2)`.
 
 ## Main definitions and results
 
-* `TauCeti.HallAlgebra.map`: the induced `ℂ`-algebra isomorphism
-  `HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂`.
-* `TauCeti.HallAlgebra.map_apply`, `TauCeti.HallAlgebra.map_apply_map`,
-  `TauCeti.HallAlgebra.map_refl`, `TauCeti.HallAlgebra.map_trans`, `TauCeti.HallAlgebra.map_symm`:
-  evaluation and functoriality simp lemmas for `HallAlgebra.map`.
-* `TauCeti.HallAlgebra.toClassFunction_map`, `TauCeti.HallAlgebra.map_constOne`,
-  `TauCeti.HallAlgebra.map_rankPart`, `TauCeti.HallAlgebra.map_moebius`: compatibility of
-  `HallAlgebra.map` with restriction to `GL_n`, `constOne`, `rankPart`, and `moebius`.
+* {forward}`TauCeti.HallAlgebra.map`: the induced $`\mathbb{C}`-algebra isomorphism
+  $`\operatorname{HallAlgebra}(k_1) \simeq_{\mathbb{C}\text{-alg}} \operatorname{HallAlgebra}(k_2)`.
+* {forward}`TauCeti.HallAlgebra.map_apply`, {forward}`TauCeti.HallAlgebra.map_apply_map`,
+  {forward}`TauCeti.HallAlgebra.map_refl`, {forward}`TauCeti.HallAlgebra.map_trans`,
+  {forward}`TauCeti.HallAlgebra.map_symm`: evaluation and functoriality simp lemmas for
+  {forward (full := TauCeti.HallAlgebra.map)}`HallAlgebra.map`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_map`, {forward}`TauCeti.HallAlgebra.map_constOne`,
+  {forward}`TauCeti.HallAlgebra.map_rankPart`, {forward}`TauCeti.HallAlgebra.map_moebius`:
+  compatibility of {forward (full := TauCeti.HallAlgebra.map)}`HallAlgebra.map` with restriction to
+  $`\operatorname{GL}_n`, {forward (full := TauCeti.HallAlgebra.constOne)}`constOne`,
+  {forward (full := TauCeti.HallAlgebra.rankPart)}`rankPart`, and
+  {forward (full := TauCeti.HallAlgebra.moebius)}`moebius`.
 
 ## Provenance
 
-* Adapted from `New.evalGL_labelChar_map` in `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean`
-  of `grh-lean` (https://github.com/lsernau/grh-lean, commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  extracting the general field-isomorphism functoriality `HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂`
-  and its compatibility with `toClassFunction`, `constOne`, `rankPart`, and `moebius`.
+* Adapted from the source's lemma on evaluating label characters under field maps in
+  [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters] of grh-lean
+  (https://github.com/lsernau/grh-lean, commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), extracting the general field-isomorphism functoriality
+  $`\operatorname{HallAlgebra}(k_1) \simeq_{\mathbb{C}\text{-alg}} \operatorname{HallAlgebra}(k_2)`
+  and its compatibility with
+  {forward (full := TauCeti.HallAlgebra.toClassFunction)}`toClassFunction`,
+  {forward (full := TauCeti.HallAlgebra.constOne)}`constOne`,
+  {forward (full := TauCeti.HallAlgebra.rankPart)}`rankPart`, and
+  {forward (full := TauCeti.HallAlgebra.moebius)}`moebius`.
+
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -50,8 +67,8 @@ variable {k₁ k₂ : Type*} [Field k₁] [Field k₂]
 
 attribute [local instance] RingHomInvPair.of_ringEquiv RingHomInvPair.of_ringEquiv_symm
 
-/-- The `ℂ`-algebra isomorphism `HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂` induced by a field
-isomorphism `σ : k₁ ≃+* k₂`. -/
+/-- The $`\mathbb{C}`-algebra isomorphism {lean}`HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂` induced by a
+field isomorphism {lean}`σ : k₁ ≃+* k₂`. -/
 noncomputable def map (σ : k₁ ≃+* k₂) : HallAlgebra k₁ ≃ₐ[ℂ] HallAlgebra k₂ where
   toFun F c := F (SimilarityClass.map σ.symm c)
   invFun F c := F (SimilarityClass.map σ c)
@@ -79,37 +96,40 @@ noncomputable def map (σ : k₁ ≃+* k₂) : HallAlgebra k₁ ≃ₐ[ℂ] Hall
     have hQ := map_ofEnd_invtQuot e he W
     simp [← hR, ← hQ]
 
-/-- Evaluating `HallAlgebra.map σ F` at `c` evaluates `F` at `SimilarityClass.map σ.symm c`. -/
+/-- Evaluating {lean}`HallAlgebra.map σ F` at {lean}`c` evaluates {lean}`F` at
+{lean}`SimilarityClass.map σ.symm c`. -/
 @[simp]
 theorem map_apply (σ : k₁ ≃+* k₂) (F : HallAlgebra k₁) (c : SimilarityClass k₂) :
     map σ F c = F (SimilarityClass.map σ.symm c) := by rfl
 
-/-- Evaluating `HallAlgebra.map σ F` at `SimilarityClass.map σ c` recovers `F c`.
-Not tagged `@[simp]` because `map_apply` together with `SimilarityClass.map_symm_map`
-already simplifies the left-hand side to `F c` (tagging it would fail `simpNF`). -/
+/-- Evaluating {lean}`HallAlgebra.map σ F` at {lean}`SimilarityClass.map σ c` recovers {lean}`F c`.
+Not tagged {attr}`@[simp]` because {name}`map_apply` together with
+{name}`SimilarityClass.map_symm_map` already simplifies the left-hand side to {lean}`F c` (tagging
+it would fail the simpNF linter). -/
 theorem map_apply_map (σ : k₁ ≃+* k₂) (F : HallAlgebra k₁) (c : SimilarityClass k₁) :
     map σ F (SimilarityClass.map σ c) = F c := by
   simp
 
-/-- `HallAlgebra.map` sends the identity ring isomorphism to the identity algebra equivalence. -/
+/-- {name}`HallAlgebra.map` sends the identity ring isomorphism to the identity algebra equivalence.
+-/
 @[simp]
 theorem map_refl : map (RingEquiv.refl k₁) = AlgEquiv.refl := by
   ext F c
   simp
 
-/-- `HallAlgebra.map` respects composition of field isomorphisms. -/
+/-- {name}`HallAlgebra.map` respects composition of field isomorphisms. -/
 @[simp]
 theorem map_trans {k₃ : Type*} [Field k₃] (σ : k₁ ≃+* k₂) (τ : k₂ ≃+* k₃) :
     map (σ.trans τ) = (map σ).trans (map τ) := by
   ext F c
   simp [RingEquiv.symm_trans]
 
-/-- The inverse of `HallAlgebra.map σ` is `HallAlgebra.map σ.symm`. -/
+/-- The inverse of {lean}`HallAlgebra.map σ` is {lean}`HallAlgebra.map σ.symm`. -/
 @[simp]
 theorem map_symm (σ : k₁ ≃+* k₂) : (map σ).symm = map σ.symm :=
   AlgEquiv.ext fun _ ↦ ext fun _ ↦ by rfl
 
-/-- `HallAlgebra.map σ` commutes with restriction to `GL_n`. -/
+/-- {lean}`HallAlgebra.map σ` commutes with restriction to $`\operatorname{GL}_n`. -/
 theorem toClassFunction_map (σ : k₁ ≃+* k₂) (F : HallAlgebra k₁)
     {n : Type*} [Fintype n] [DecidableEq n] (g : Matrix.GeneralLinearGroup n k₁) :
     ((map σ F).toClassFunction n).val (g.map (σ : k₁ →+* k₂)) = (F.toClassFunction n).val g := by
@@ -120,18 +140,18 @@ theorem toClassFunction_map (σ : k₁ ≃+* k₂) (F : HallAlgebra k₁)
     simp [Matrix.GeneralLinearGroup.map_apply]
   rw [hg, ← map_ofEnd_mulVecLin, map_apply_map]
 
-/-- `HallAlgebra.map σ` preserves `constOne`. -/
+/-- {lean}`HallAlgebra.map σ` preserves {name}`constOne`. -/
 @[simp]
 theorem map_constOne (σ : k₁ ≃+* k₂) : map σ (constOne : HallAlgebra k₁) = constOne :=
   ext fun c ↦ by simp [constOne_apply]
 
-/-- `HallAlgebra.map σ` commutes with `rankPart n`. -/
+/-- {lean}`HallAlgebra.map σ` commutes with $`\operatorname{rankPart}(n)`. -/
 @[simp]
 theorem map_rankPart (σ : k₁ ≃+* k₂) (n : ℕ) (F : HallAlgebra k₁) :
     map σ (rankPart n F) = rankPart n (map σ F) :=
   ext fun c ↦ by simp [rankPart_apply]
 
-/-- `HallAlgebra.map σ` preserves `moebius`. -/
+/-- {lean}`HallAlgebra.map σ` preserves {name}`moebius`. -/
 @[simp]
 theorem map_moebius [Finite k₁] [Finite k₂] (σ : k₁ ≃+* k₂) :
     map σ (moebius : HallAlgebra k₁) = moebius := by

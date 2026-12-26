@@ -11,27 +11,31 @@ public import TauCeti.QuantumGroups.UqSl2.Star
 public import TauCeti.QuantumGroups.QuantumInteger.Order
 public import Mathlib.LinearAlgebra.Matrix.SesquilinearForm
 public import Mathlib.Analysis.InnerProductSpace.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The invariant metric on positive ladder modules
 
-For real `0 < q` with `q - q⁻¹ ≠ 0` (in particular, for `0 < q < 1`), the positive
-ladder module has an orthogonal basis with squared lengths
-`h₀ = 1` and `hⱼ / hⱼ₋₁ = [m-j+1]_q / ([j]_q q^(m-2j))`. The resulting positive definite
-Hermitian form makes the action of the compact real form a star representation. The metric is
-packaged as named `InnerProductSpace.Core` data, without installing a global norm on the
-underlying algebraic module. At a generic real parameter, every invariant sesquilinear form on
-the positive ladder module is a scalar multiple of this one (`eq_smul_invariantForm`).
+For real $`0 < q` with $`q - q^{-1} \ne 0` (in particular, for $`0 < q < 1`), the positive ladder
+module has an orthogonal basis with squared lengths $`h_0 = 1` and
+$`h_j / h_{j-1} = [m-j+1]_q / ([j]_q q^{m-2j})`. The resulting positive definite Hermitian form
+makes the action of the compact real form a star representation. The metric is packaged as named
+{name}`InnerProductSpace.Core` data, without installing a global norm on the underlying algebraic
+module. At a generic real parameter, every invariant sesquilinear form on the positive ladder module
+is a scalar multiple of this one
+({forward (full := TauCeti.UqSl2.LadderModule.eq_smul_invariantForm)}`eq_smul_invariantForm`).
 
-The diagonal form uses Mathlib's `Matrix.toLinearMapₛₗ₂` in the ladder basis. The compact
-real-form convention is `E* = KF`, not `E* = F`.
+The diagonal form uses Mathlib's {name}`Matrix.toLinearMapₛₗ₂` in the ladder basis. The compact
+real-form convention is $`E^* = KF`, not $`E^* = F`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Chapter 3, for the
-  compact real form of `U_q(sl₂)` and the invariant inner products on its finite-dimensional
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Chapter 3, for the
+  compact real form of $`U_q(sl_2)` and the invariant inner products on its finite-dimensional
   representations.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section VI.3, for the
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section VI.3, for the
   finite-dimensional ladder modules and their weight bases.
 -/
 
@@ -41,7 +45,7 @@ open Module ComplexConjugate
 
 namespace TauCeti.UqSl2.LadderModule
 
-/-- Squared length of the `j`th positive ladder vector, normalized at the highest vector. -/
+/-- Squared length of the {lean}`j`th positive ladder vector, normalized at the highest vector. -/
 def innerWeight (q : ℝ) (m j : ℕ) : ℝ :=
   ∏ t ∈ Finset.range j,
     quantumInteger q ((m : ℤ) - t) /
@@ -52,7 +56,7 @@ def innerWeight (q : ℝ) (m j : ℕ) : ℝ :=
 theorem innerWeight_zero (q : ℝ) (m : ℕ) : innerWeight q m 0 = 1 := by
   simp [innerWeight]
 
-/-- The successive-length recurrence dictated by `E* = KF`. -/
+/-- The successive-length recurrence dictated by $`E^* = KF`. -/
 theorem innerWeight_succ (q : ℝ) (m j : ℕ) :
     innerWeight q m (j + 1) = innerWeight q m j *
       (quantumInteger q ((m : ℤ) - j) /
@@ -60,7 +64,7 @@ theorem innerWeight_succ (q : ℝ) (m j : ℕ) :
   unfold innerWeight
   rw [Finset.prod_range_succ]
 
-/-- The squared length of the lower fundamental ladder vector is `q`. -/
+/-- The squared length of the lower fundamental ladder vector is {lean}`q`. -/
 @[simp]
 theorem innerWeight_one_one {q : ℝ} (hd : q - q⁻¹ ≠ 0) : innerWeight q 1 1 = q := by
   simp [innerWeight, quantumInteger_one hd]
@@ -79,8 +83,8 @@ theorem innerWeight_pos {q : ℝ} (hq : 0 < q) (hd : q - q⁻¹ ≠ 0) {m j : �
     exact_mod_cast quantumInteger_pos hq hd (Nat.succ_pos t)
   exact div_pos hnum (mul_pos hden (zpow_pos hq _))
 
-/-- The Hermitian form with diagonal squared lengths `innerWeight`, conjugate-linear in its
-first argument. It is positive definite for `0 < q` with `q - q⁻¹ ≠ 0`. -/
+/-- The Hermitian form with diagonal squared lengths {name}`innerWeight`, conjugate-linear in its
+first argument. It is positive definite for $`0 < q` with $`q - q^{-1} \ne 0`. -/
 def invariantForm (q : ℝ) (m : ℕ) :
     LadderModule (q : ℂ) m 1 →ₗ⋆[ℂ] LadderModule (q : ℂ) m 1 →ₗ[ℂ] ℂ :=
   Matrix.toLinearMapₛₗ₂ (starRingEnd ℂ) (basis (q : ℂ) m 1) (basis (q : ℂ) m 1)
@@ -111,7 +115,7 @@ theorem invariantForm_symm (q : ℝ) (m : ℕ) (v w : LadderModule (q : ℂ) m 1
   ring
 
 /-- The real part of the squared length is a weighted sum of squared moduli.
-The weights are positive when `0 < q` and `q - q⁻¹ ≠ 0`. -/
+The weights are positive when $`0 < q` and $`q - q^{-1} \ne 0`. -/
 theorem re_invariantForm_self (q : ℝ) (m : ℕ) (v : LadderModule (q : ℂ) m 1) :
     (invariantForm q m v v).re =
       ∑ i, Complex.normSq ((basis (q : ℂ) m 1).repr v i) * innerWeight q m i := by
@@ -306,7 +310,8 @@ section Uniqueness
 
 variable {q : ℝ} {m : ℕ}
 
-/-- The squared lengths obey `[j + 1]_q q^(m - 2(j + 1)) hⱼ₊₁ = [m - j]_q hⱼ` over `ℂ`. -/
+/-- The squared lengths obey $`[j + 1]_q q^{m - 2(j + 1)} h_{j+1} = [m - j]_q h_j` over
+$`\mathbb{C}`. -/
 private theorem quantumInteger_mul_zpow_mul_innerWeight_succ
     (hq : IsGenericQuantumParameter (q : ℂ)) (j : ℕ) :
     quantumInteger (q : ℂ) (j + 1) * (q : ℂ) ^ ((m : ℤ) - 2 * (j + 1)) *
@@ -336,9 +341,10 @@ private theorem eq_mul_innerWeight (hq : IsGenericQuantumParameter (q : ℂ)) {d
 
 variable [Fact ((q : ℂ) ≠ 0)]
 
-/-- At a generic real parameter the invariant metric is unique up to a scalar: every
-sesquilinear form on the positive ladder module that is invariant for the compact real form is
-the multiple `⟪v₀, v₀⟫' • invariantForm q m`. Invariance under `K` and `E` already forces this. -/
+/-- At a generic real parameter the invariant metric is unique up to a scalar: every sesquilinear
+form on the positive ladder module that is invariant for the compact real form is the multiple
+$`\langle v_0, v_0 \rangle'` times {lean}`invariantForm q m`. Invariance under $`K` and $`E` already
+forces this. -/
 theorem eq_smul_invariantForm (hq : IsGenericQuantumParameter (q : ℂ))
     (B : LadderModule (q : ℂ) m 1 →ₗ⋆[ℂ] LadderModule (q : ℂ) m 1 →ₗ[ℂ] ℂ)
     (hB : ∀ (a : UqSl2 (q : ℂ)) (x y : LadderModule (q : ℂ) m 1),

@@ -14,129 +14,138 @@ import TauCeti.Algebra.Order.BigOperators.Ring.Finset
 import TauCeti.RepresentationTheory.Intertwining
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The virtual-character lattice
 
-The characters of the finite-dimensional representations of a monoid `G` over a field `k` are
-closed under addition, the character of a direct sum being the sum of the characters, but in
-general not under negation: over `ℂ` a character takes the positive value `dim V` at `1`. The
-additive subgroup of `G → k` they generate, `TauCeti.virtualCharacters k G`, is the
-**virtual-character lattice**: its elements are the *virtual characters* of `G`, the differences of
-genuine characters.
+The characters of the finite-dimensional representations of a monoid $`G` over a field $`k` are
+closed under addition, the character of a direct sum being the sum of the characters, but in general
+not under negation: over $`\mathbb{C}` a character takes the positive value $`\dim V` at $`1`. The
+additive subgroup of $`G \to k` they generate, {name}`TauCeti.virtualCharacters` of $`k` and $`G`,
+is the *virtual-character lattice*: its elements are the _virtual characters_ of $`G`, the
+differences of genuine characters.
 
 It is an additive subgroup rather than a subring, but it is closed under the pointwise product
-(`TauCeti.mul_mem_virtualCharacters`), because the pointwise product of two characters is the
-character of the tensor product, and it contains the constant function `1`, the character of the
-trivial representation.
+({forward}`TauCeti.mul_mem_virtualCharacters`), because the pointwise product of two characters is
+the character of the tensor product, and it contains the constant function $`1`, the character of
+the trivial representation.
 
-Over an algebraically closed field in which `|G|` is invertible, and for `G` a finite group, the
-lattice is pinned down completely: it is the `ℤ`-span of the finitely many irreducible characters
-(`TauCeti.virtualCharacters_eq_closure_irreducibleCharacters`), which are a basis of the class
-functions. Every character is even a `ℕ`-combination of them, because its coefficient against `χᵢ`
-is the dimension of an intertwiner space. Consequently the character pairing takes *integer* values
-on the lattice: pairing two integer combinations of the irreducible characters gives the dot
-product of their integer coefficients. That integrality is what makes the classical norm-`1` test
-work — a virtual character of norm `1` is, up to sign, an irreducible character.
+Over an algebraically closed field in which $`|G|` is invertible, and for $`G` a finite group, the
+lattice is pinned down completely: it is the $`\mathbb{Z}`-span of the finitely many irreducible
+characters ({forward}`TauCeti.virtualCharacters_eq_closure_irreducibleCharacters`), which are a
+basis of the class functions. Every character is even a $`\mathbb{N}`-combination of them, because
+its coefficient against $`\chi_i` is the dimension of an intertwiner space. Consequently the
+character pairing takes _integer_ values on the lattice: pairing two integer combinations of the
+irreducible characters gives the dot product of their integer coefficients. That integrality is what
+makes the classical norm-$`1` test work — a virtual character of norm $`1` is, up to sign, an
+irreducible character.
 
-Over a field of characteristic zero that is not algebraically closed the irreducible characters
-need not be orthonormal, but the norm-`1` test survives in the form that realizes representations
-over a smaller field: writing a virtual character as `χ_A - χ_B` and cancelling the summands that
-`A` and `B` share, a virtual character of norm `1` and natural degree is the character of a simple
-representation whose endomorphisms are the scalars
-(`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`). This is how an irreducible
-complex character that is an integer combination of characters of representations over a subfield
-`K` of `ℂ` is seen to be the character of a representation over `K`.
+Over a field of characteristic zero that is not algebraically closed the irreducible characters need
+not be orthonormal, but the norm-$`1` test survives in the form that realizes representations over a
+smaller field: writing a virtual character as $`\chi_A - \chi_B` and cancelling the summands that
+$`A` and $`B` share, a virtual character of norm $`1` and natural degree is the character of a
+simple representation whose endomorphisms are the scalars
+({forward}`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`). This is how an
+irreducible complex character that is an integer combination of characters of representations over a
+subfield $`K` of $`\mathbb{C}` is seen to be the character of a representation over $`K`.
 
 ## Main definitions
 
-* `TauCeti.virtualCharacters`: the virtual-character lattice of `G` over `k`.
+* {forward}`TauCeti.virtualCharacters`: the virtual-character lattice of $`G` over $`k`.
 
 ## Main results
 
-* `FDRep.exists_character_eq_of_sub_smul_eq_nsmul`: if a character minus a signed irreducible
-  character is `n ≥ 2` times a virtual character, that virtual character is a genuine character.
+* {forward}`FDRep.exists_character_eq_of_sub_smul_eq_nsmul`: if a character minus a signed
+  irreducible character is $`n \ge 2` times a virtual character, that virtual character is a genuine
+  character.
 
-* `TauCeti.mem_virtualCharacters_iff_exists_eq_character_sub_character`: the virtual characters
-  are exactly the differences of two characters, with `TauCeti.exists_eq_character_sub_character`
-  its forward direction.
-* `TauCeti.mul_mem_virtualCharacters` and `TauCeti.one_mem_virtualCharacters`: the lattice is
-  closed under the pointwise product and contains the constant `1`.
-* `TauCeti.one_mem_span_character`, `TauCeti.comp_mem_span_character`,
-  `TauCeti.mul_mem_span_character`, `TauCeti.prod_mem_span_character`, and
-  `TauCeti.apply_conj_of_mem_span_character`: closure of the `Z`-span of characters under `1`,
-  pullback, pointwise products, finite products, and conjugation invariance for any coefficient
-  semiring `Z` with `[Algebra Z k]`, from which the `ℤ`-lattice results specialize.
-* `TauCeti.neg_one_pow_smul_mem_virtualCharacters`: the lattice is closed under multiplication by
-  the signs `(-1) ^ n`.
-* `TauCeti.comp_mem_virtualCharacters`: pulling back along a monoid homomorphism preserves virtual
-  characters, and `TauCeti.ClassFunction.comap_mem_virtualCharacters` is its form for class
-  functions.
-* `TauCeti.ClassFunction.ofCharacter_mem_virtualCharacters`: the class function of a
+* {forward}`TauCeti.mem_virtualCharacters_iff_exists_eq_character_sub_character`: the virtual
+  characters are exactly the differences of two characters, with
+  {forward}`TauCeti.exists_eq_character_sub_character` its forward direction.
+* {forward}`TauCeti.mul_mem_virtualCharacters` and {forward}`TauCeti.one_mem_virtualCharacters`: the
+  lattice is closed under the pointwise product and contains the constant $`1`.
+* {forward}`TauCeti.one_mem_span_character`, {forward}`TauCeti.comp_mem_span_character`,
+  {forward}`TauCeti.mul_mem_span_character`, {forward}`TauCeti.prod_mem_span_character`, and
+  {forward}`TauCeti.apply_conj_of_mem_span_character`: closure of the $`Z`-span of characters under
+  $`1`, pullback, pointwise products, finite products, and conjugation invariance for any
+  coefficient semiring $`Z` with an {name}`Algebra` structure of $`k` over $`Z`, from which the
+  $`\mathbb{Z}`-lattice results specialize.
+* {forward}`TauCeti.neg_one_pow_smul_mem_virtualCharacters`: the lattice is closed under
+  multiplication by the signs $`(-1)^n`.
+* {forward}`TauCeti.comp_mem_virtualCharacters`: pulling back along a monoid homomorphism preserves
+  virtual characters, and {forward}`TauCeti.ClassFunction.comap_mem_virtualCharacters` is its form
+  for class functions.
+* {forward}`TauCeti.ClassFunction.ofCharacter_mem_virtualCharacters`: the class function of a
   representation is a virtual character.
-* `TauCeti.irreducibleCharacters_subset_virtualCharacters`: every irreducible character is a
-  virtual character.
-* `TauCeti.virtualCharacters_le_classFunction`: a virtual character is a class function, and
-  `TauCeti.conj_apply_of_mem_virtualCharacters`: over `ℂ` inverting the argument conjugates the
-  value, `conj (f g) = f g⁻¹`.
-* `TauCeti.character_eq_sum_nsmul_irreducibleCharacter`: **a character is the sum of the
-  irreducible characters weighted by their multiplicities**, and
-  `TauCeti.virtualCharacters_eq_closure_irreducibleCharacters`: **the lattice is the `ℤ`-span of
-  the irreducible characters**, with `TauCeti.mem_virtualCharacters_iff` its elementwise form.
-* `TauCeti.mem_of_mem_span_of_mem_virtualCharacters`: **a virtual character that is a
-  `ℤ[ζ]`-combination of elements of a subgroup of the lattice is an integer combination of them**,
-  and more generally for any subring of `k` retracting additively onto `ℤ`.
-* `TauCeti.characterPairing_eq_intCast_sum` and `TauCeti.exists_characterPairing_eq_intCast`: **the
-  character pairing is integer-valued on the lattice**, computed by the dot product of the integer
-  coefficients.
-* `TauCeti.mem_virtualCharacters_of_forall_exists_characterPairing_eq_intCast`: conversely, a
-  class function with integer pairings against every irreducible character is a virtual character.
-* `TauCeti.exists_eq_irreducibleCharacter_or_neg`: **a virtual character of norm `1` is `±` an
-  irreducible character**, and `TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`
-  fixes the sign when its degree is a natural number;
-  `TauCeti.mem_irreducibleCharacters_of_forall_exists_natCast_mul_eq_intCast` replaces virtuality
-  by coefficients in `n⁻¹ ℤ`, one of them a nonzero integer.
-* `TauCeti.inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two`: the norm of `1 - ξ` is `2` for
-  any nontrivial linear character of a finite group.
-* `TauCeti.exists_characterPairing_self_eq_natCast` and
-  `TauCeti.characterPairing_self_eq_zero_iff`: the norm of a virtual character is a natural number,
-  zero only for `0`, and at least `2` for a nonzero virtual character of degree `0`
-  (`TauCeti.exists_two_le_and_characterPairing_self_eq_natCast`);
-  `TauCeti.exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter`: **a
-  virtual character of norm `2` and degree `0` is a difference of two distinct irreducible
-  characters**.
-* `TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`: **over any field of
-  characteristic zero, a virtual character of norm `1` and natural degree is the character of a
-  simple representation whose endomorphisms are the scalars**.
-* `TauCeti.natCard_nsmul_mem_span_irreducibleCharacters`: **`|G|` times a class function with
-  values in a subring `A` containing the character values is an `A`-combination of the irreducible
-  characters**.
+* {forward}`TauCeti.irreducibleCharacters_subset_virtualCharacters`: every irreducible character is
+  a virtual character.
+* {forward}`TauCeti.virtualCharacters_le_classFunction`: a virtual character is a class function,
+  and {forward}`TauCeti.conj_apply_of_mem_virtualCharacters`: over $`\mathbb{C}` inverting the
+  argument conjugates the value, $`\operatorname{conj}(f(g)) = f(g^{-1})`.
+* {forward}`TauCeti.character_eq_sum_nsmul_irreducibleCharacter`: *a character is the sum of the
+  irreducible characters weighted by their multiplicities*, and
+  {forward}`TauCeti.virtualCharacters_eq_closure_irreducibleCharacters`: *the lattice is the
+  $`\mathbb{Z}`-span of the irreducible characters*, with
+  {forward}`TauCeti.mem_virtualCharacters_iff` its elementwise form.
+* {forward}`TauCeti.mem_of_mem_span_of_mem_virtualCharacters`: *a virtual character that is a
+  $`\mathbb{Z}[\zeta]`-combination of elements of a subgroup of the lattice is an integer
+  combination of them*, and more generally for any subring of $`k` retracting additively onto
+  $`\mathbb{Z}`.
+* {forward}`TauCeti.characterPairing_eq_intCast_sum` and
+  {forward}`TauCeti.exists_characterPairing_eq_intCast`: *the character pairing is integer-valued on
+  the lattice*, computed by the dot product of the integer coefficients.
+* {forward}`TauCeti.mem_virtualCharacters_of_forall_exists_characterPairing_eq_intCast`: conversely,
+  a class function with integer pairings against every irreducible character is a virtual character.
+* {forward}`TauCeti.exists_eq_irreducibleCharacter_or_neg`: *a virtual character of norm $`1` is
+  $`\pm` an irreducible character*, and
+  {forward}`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one` fixes the sign when
+  its degree is a natural number;
+  {forward}`TauCeti.mem_irreducibleCharacters_of_forall_exists_natCast_mul_eq_intCast` replaces
+  virtuality by coefficients in $`n^{-1} \mathbb{Z}`, one of them a nonzero integer.
+* {forward}`TauCeti.inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two`: the norm of $`1 - \xi` is
+  $`2` for any nontrivial linear character of a finite group.
+* {forward}`TauCeti.exists_characterPairing_self_eq_natCast` and
+  {forward}`TauCeti.characterPairing_self_eq_zero_iff`: the norm of a virtual character is a natural
+  number, zero only for $`0`, and at least $`2` for a nonzero virtual character of degree $`0`
+  ({forward}`TauCeti.exists_two_le_and_characterPairing_self_eq_natCast`);
+  {forward}`TauCeti.exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter`: *a virtual
+  character of norm $`2` and degree $`0` is a difference of two distinct irreducible characters*.
+* {forward}`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`: *over any field of
+  characteristic zero, a virtual character of norm $`1` and natural degree is the character of a
+  simple representation whose endomorphisms are the scalars*.
+* {forward}`TauCeti.natCard_nsmul_mem_span_irreducibleCharacters`: *$`|G|` times a class function
+  with values in a subring $`A` containing the character values is an $`A`-combination of the
+  irreducible characters*.
 
 ## Implementation notes
 
-The lattice is generated by the characters of the bundled representations `FDRep k G`, which makes
-closure under the pointwise product immediate from `FDRep.char_tensor`. The set
-`TauCeti.irreducibleCharacters`, by contrast, is cut out by representations on the coordinate
-spaces `Fin n → k`; `FDRep.of` mediates between the two, and nothing is lost, since the character
-of an irreducible representation on an arbitrary finite-dimensional space already lies in
-`TauCeti.irreducibleCharacters`.
+The lattice is generated by the characters of the bundled representations {name}`FDRep` of $`G` over
+$`k`, which makes closure under the pointwise product immediate from {name}`FDRep.char_tensor`. The
+set {name}`TauCeti.irreducibleCharacters`, by contrast, is cut out by representations on the
+coordinate spaces {forward_lean}`Fin n → k`; {name}`FDRep.of` mediates between the two, and nothing
+is lost, since the character of an irreducible representation on an arbitrary finite-dimensional
+space already lies in {name}`TauCeti.irreducibleCharacters`.
 
-The lattice is an `AddSubgroup (G → k)` and not a `Subring (G → k)`: the additive structure is what
-the integrality arguments downstream use, and closure under the pointwise product is recorded as the
-lemma `TauCeti.mul_mem_virtualCharacters` rather than built into the interface. The coefficients in
-`TauCeti.mem_virtualCharacters_iff` are genuine integers, the scalars `(c i : k)` appearing only
-because the ambient module is a `k`-module; they are determined by the element only in
-characteristic zero, since in positive characteristic the cast `ℤ → k` is not injective.
+The lattice is an {name}`AddSubgroup` of $`G \to k` and not a {name}`Subring` of $`G \to k`: the
+additive structure is what the integrality arguments downstream use, and closure under the pointwise
+product is recorded as the lemma {forward}`TauCeti.mul_mem_virtualCharacters` rather than built into
+the interface. The coefficients in {forward}`TauCeti.mem_virtualCharacters_iff` are genuine
+integers, the scalars $`c(i)` cast into $`k` appearing only because the ambient module is a
+$`k`-module; they are determined by the element only in characteristic zero, since in positive
+characteristic the cast $`\mathbb{Z} \to k` is not injective.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 2 and Lemma 4.7, or
-J.-P. Serre, *Linear Representations of Finite Groups* (1977), Sections 2.5 and 9. The norm-`1`
+See I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 2 and Lemma 4.7, or
+J.-P. Serre, _Linear Representations of Finite Groups_ (1977), Sections 2.5 and 9. The norm-$`1`
 test over an arbitrary field of characteristic zero is the argument of Serre, Section 12.3
 (realizability over cyclotomic fields), and of Isaacs, Chapter 10.
 
-The positivity argument in `FDRep.exists_character_eq_of_sub_smul_eq_nsmul` is from
-G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+The positivity argument in {forward}`FDRep.exists_character_eq_of_sub_smul_eq_nsmul` is from
+G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
 Canad. J. Math. 20 (1968), Theorem 4 (a), p. 1478. Its formal proof is adapted from
 [Tau Ceti PR #61651](https://github.com/TauCetiProject/TauCeti/pull/61651),
 by the Tau Ceti contributors.
@@ -156,23 +165,23 @@ variable {k : Type u} {G : Type v} [Field k] [Monoid G]
 
 variable (k G)
 
-/-- **The virtual-character lattice** of `G` over `k`: the additive subgroup of `G → k` generated
-by the characters of the finite-dimensional representations of `G`.
+/-- *The virtual-character lattice* of {lean}`G` over {lean}`k`: the additive subgroup of $`G \to k`
+generated by the characters of the finite-dimensional representations of {lean}`G`.
 
-Its elements, the *virtual characters*, are the differences of genuine characters: characters are
+Its elements, the _virtual characters_, are the differences of genuine characters: characters are
 closed under addition, so an integer combination of them is a difference of two of them. -/
 noncomputable def virtualCharacters : AddSubgroup (G → k) :=
   AddSubgroup.closure (Set.range (FDRep.character : FDRep k G → G → k))
 
 variable {k G}
 
-/-- **A character is a virtual character.** -/
+/-- *A character is a virtual character.* -/
 @[simp]
 theorem character_mem_virtualCharacters (V : FDRep k G) :
     V.character ∈ virtualCharacters k G :=
   AddSubgroup.subset_closure ⟨V, rfl⟩
 
-/-- **The generation principle for the virtual-character lattice**: an additive subgroup of `G → k`
+/-- *The generation principle for the virtual-character lattice*: an additive subgroup of $`G \to k`
 containing every character contains every virtual character. -/
 theorem virtualCharacters_le {H : AddSubgroup (G → k)} (h : ∀ V : FDRep k G, V.character ∈ H) :
     virtualCharacters k G ≤ H := by
@@ -181,7 +190,7 @@ theorem virtualCharacters_le {H : AddSubgroup (G → k)} (h : ∀ V : FDRep k G,
   exact h V
 
 open CategoryTheory.Limits in
-/-- **A virtual character is a difference of two characters**: the characters are closed under
+/-- *A virtual character is a difference of two characters*: the characters are closed under
 addition, the character of a direct sum being the sum of the characters, so an integer combination
 of characters is the character of one representation minus that of another. -/
 theorem exists_eq_character_sub_character {f : G → k} (hf : f ∈ virtualCharacters k G) :
@@ -199,17 +208,17 @@ theorem exists_eq_character_sub_character {f : G → k} (hf : f ∈ virtualChara
     obtain ⟨A, B, rfl⟩ := hf
     exact ⟨B, A, (neg_sub _ _)⟩
 
-/-- **A function `G → k` is a virtual character exactly when it is a difference of two
-characters.** This holds over any field and for any monoid `G`, unlike the description
-`TauCeti.mem_virtualCharacters_iff` as an integer combination of irreducible characters. -/
+/-- *A function $`G \to k` is a virtual character exactly when it is a difference of two
+characters.* This holds over any field and for any monoid {lean}`G`, unlike the description
+{forward}`TauCeti.mem_virtualCharacters_iff` as an integer combination of irreducible characters. -/
 theorem mem_virtualCharacters_iff_exists_eq_character_sub_character {f : G → k} :
     f ∈ virtualCharacters k G ↔ ∃ A B : FDRep k G, f = A.character - B.character :=
   ⟨exists_eq_character_sub_character, by
     rintro ⟨A, B, rfl⟩
     exact sub_mem (character_mem_virtualCharacters A) (character_mem_virtualCharacters B)⟩
 
-/-- `virtualCharacters k G` is the `ℤ`-span of the characters of finite-dimensional
-representations of `G`. -/
+/-- {lean}`virtualCharacters k G` is the $`\mathbb{Z}`-span of the characters of finite-dimensional
+representations of {lean}`G`. -/
 theorem virtualCharacters_eq_span_int :
     virtualCharacters k G =
       (Submodule.span ℤ (Set.range (FDRep.character : FDRep k G → G → k))).toAddSubgroup :=
@@ -219,12 +228,12 @@ section CharacterSpan
 
 variable {Z : Type*} [CommSemiring Z] [Algebra Z k]
 
-/-- The constant function `1` lies in the `Z`-span of characters of `G`. -/
+/-- The constant function $`1` lies in the {lean}`Z`-span of characters of {lean}`G`. -/
 theorem one_mem_span_character :
     (1 : G → k) ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k)) :=
   Submodule.subset_span ⟨𝟙_ (FDRep k G), FDRep.char_tensorUnit k G⟩
 
-/-- Pulling back along a monoid homomorphism preserves the `Z`-span of characters. -/
+/-- Pulling back along a monoid homomorphism preserves the {lean}`Z`-span of characters. -/
 theorem comp_mem_span_character {H : Type w} [Monoid H] (φ : H →* G)
     {f : G → k} (hf : f ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k))) :
     f ∘ φ ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k H → H → k)) := by
@@ -237,7 +246,7 @@ theorem comp_mem_span_character {H : Type w} [Monoid H] (φ : H →* G)
   | add x y _ _ hx hy => exact add_mem hx hy
   | smul c x _ hx => exact Submodule.smul_mem _ c hx
 
-/-- The `Z`-span of characters is closed under pointwise multiplication. -/
+/-- The {lean}`Z`-span of characters is closed under pointwise multiplication. -/
 theorem mul_mem_span_character {f g : G → k}
     (hf : f ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k)))
     (hg : g ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k))) :
@@ -256,7 +265,7 @@ theorem mul_mem_span_character {f g : G → k}
   | add x y _ _ hx hy => rw [add_mul]; exact add_mem hx hy
   | smul c x _ hx => rw [smul_mul_assoc]; exact Submodule.smul_mem _ c hx
 
-/-- The `Z`-span of characters is closed under finite pointwise products. -/
+/-- The {lean}`Z`-span of characters is closed under finite pointwise products. -/
 theorem prod_mem_span_character {ι : Type*} (s : Finset ι) {f : ι → G → k}
     (hf : ∀ a ∈ s, f a ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k))) :
     (∏ a ∈ s, f a) ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k)) := by
@@ -270,44 +279,44 @@ theorem prod_mem_span_character {ι : Type*} (s : Finset ι) {f : ι → G → k
 
 end CharacterSpan
 
-/-- **The virtual-character lattice is closed under the pointwise product.** The product of two
+/-- *The virtual-character lattice is closed under the pointwise product.* The product of two
 characters is the character of the tensor product, and multiplication by a fixed function is
 additive, so the property propagates through the additive generation of the lattice.
 
-The lattice is nevertheless kept as an `AddSubgroup`: multiplicativity is recorded by this lemma
-rather than by bundling the carrier as a `Subring (G → k)`. -/
+The lattice is nevertheless kept as an {name}`AddSubgroup`: multiplicativity is recorded by this
+lemma rather than by bundling the carrier as a {lean}`Subring (G → k)`. -/
 theorem mul_mem_virtualCharacters {f g : G → k} (hf : f ∈ virtualCharacters k G)
     (hg : g ∈ virtualCharacters k G) : f * g ∈ virtualCharacters k G := by
   rw [virtualCharacters_eq_span_int] at hf hg ⊢
   exact mul_mem_span_character (Z := ℤ) hf hg
 
-/-- Virtual characters are closed under multiplication by the signs `(-1) ^ n`. -/
+/-- Virtual characters are closed under multiplication by the signs $`(-1)^n`. -/
 theorem neg_one_pow_smul_mem_virtualCharacters (n : ℕ) {f : G → k}
     (hf : f ∈ virtualCharacters k G) : ((-1 : k) ^ n • f) ∈ virtualCharacters k G := by
   rcases Nat.even_or_odd n with h | h
   · simpa [h.neg_one_pow] using hf
   · simpa [h.neg_one_pow] using neg_mem hf
 
-/-- **The constant function `1` is a virtual character**, being the character of the trivial
+/-- *The constant function $`1` is a virtual character*, being the character of the trivial
 one-dimensional representation. -/
 @[simp]
 theorem one_mem_virtualCharacters : (1 : G → k) ∈ virtualCharacters k G := by
   rw [virtualCharacters_eq_span_int]
   exact one_mem_span_character (Z := ℤ)
 
-/-- **Pulling back along a monoid homomorphism preserves virtual characters.** The pullback
-`f ∘ φ` of a character along `φ : H →* G` is the character of the representation restricted along
-`φ`, Mathlib's `Action.res`, and pullback is additive, so the property propagates through the
-additive generation of the lattice. Restriction to a subgroup and inflation from a quotient are
-the two instances. -/
+/-- *Pulling back along a monoid homomorphism preserves virtual characters.* The pullback
+$`f \circ \varphi` of a character along {lean}`φ : H →* G` is the character of the representation
+restricted along {lean}`φ`, Mathlib's {name}`Action.res`, and pullback is additive, so the property
+propagates through the additive generation of the lattice. Restriction to a subgroup and inflation
+from a quotient are the two instances. -/
 theorem comp_mem_virtualCharacters {H : Type w} [Monoid H] (φ : H →* G) {f : G → k}
     (hf : f ∈ virtualCharacters k G) : f ∘ φ ∈ virtualCharacters k H := by
   rw [virtualCharacters_eq_span_int] at hf ⊢
   exact comp_mem_span_character (Z := ℤ) φ hf
 
-/-- **Pulling back along a monoid homomorphism preserves `A`-combinations of virtual characters**,
-for any subring `A` of `k`: pullback is `A`-linear and, by `TauCeti.comp_mem_virtualCharacters`,
-carries virtual characters to virtual characters. -/
+/-- *Pulling back along a monoid homomorphism preserves {lean}`A`-combinations of virtual
+characters*, for any subring {lean}`A` of {lean}`k`: pullback is {lean}`A`-linear and, by
+{name}`TauCeti.comp_mem_virtualCharacters`, carries virtual characters to virtual characters. -/
 theorem comp_mem_span_virtualCharacters (A : Subring k) {H : Type w} [Monoid H] (φ : H →* G)
     {f : G → k} (hf : f ∈ Submodule.span A (virtualCharacters k G : Set (G → k))) :
     f ∘ φ ∈ Submodule.span A (virtualCharacters k H : Set (H → k)) :=
@@ -321,7 +330,8 @@ section ClassFunctions
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- Every function in the `Z`-span of characters of a group `G` is conjugation-invariant. -/
+/-- Every function in the {lean}`Z`-span of characters of a group {lean}`G` is
+conjugation-invariant. -/
 theorem apply_conj_of_mem_span_character {Z : Type*} [CommSemiring Z] [Algebra Z k] {f : G → k}
     (hf : f ∈ Submodule.span Z (Set.range (FDRep.character : FDRep k G → G → k))) (y c : G) :
     f (c * y * c⁻¹) = f y := by
@@ -331,18 +341,19 @@ theorem apply_conj_of_mem_span_character {Z : Type*} [CommSemiring Z] [Algebra Z
   | add x₁ x₂ _ _ hx₁ hx₂ => simp [hx₁, hx₂]
   | smul t x _ hx => simp [hx]
 
-/-- **The virtual-character lattice is contained in the class functions**: a virtual character is
+/-- *The virtual-character lattice is contained in the class functions*: a virtual character is
 constant on conjugacy classes, being an integer combination of characters, each of which is.
 
-Applied to a hypothesis `hf : f ∈ virtualCharacters k G` this gives `f ∈ ClassFunction k G`. -/
+Applied to a hypothesis $`hf : f \in \operatorname{virtualCharacters}(k, G)` this gives
+$`f \in \operatorname{ClassFunction}(k, G)`. -/
 theorem virtualCharacters_le_classFunction :
     virtualCharacters k G ≤ (ClassFunction k G).toAddSubgroup := fun _ hf ↦ by
   rw [virtualCharacters_eq_span_int] at hf
   exact ClassFunction.mem_iff.mpr fun y c ↦ apply_conj_of_mem_span_character (Z := ℤ) hf y c
 
-/-- **The class function of a representation is a virtual character**: for a finite-dimensional
-representation it is the character of `FDRep.ofShrink ρ`, and otherwise it is `0`. The carrier may
-live in any universe. -/
+/-- *The class function of a representation is a virtual character*: for a finite-dimensional
+representation it is the character of {name}`FDRep.ofShrink` applied to {lean}`ρ`, and otherwise it
+is $`0`. The carrier may live in any universe. -/
 @[simp]
 theorem ClassFunction.ofCharacter_mem_virtualCharacters {V : Type w} [AddCommGroup V] [Module k V]
     (ρ : Representation k G V) :
@@ -357,9 +368,9 @@ theorem ClassFunction.ofCharacter_mem_virtualCharacters {V : Type w} [AddCommGro
     rw [h]
     exact zero_mem _
 
-/-- **Pulling a class function back along a group homomorphism preserves virtual characters**:
-`TauCeti.comp_mem_virtualCharacters` for `TauCeti.ClassFunction.comap`. Restriction to a subgroup
-`N` is the case `φ = N.subtype`. -/
+/-- *Pulling a class function back along a group homomorphism preserves virtual characters*:
+{name}`TauCeti.comp_mem_virtualCharacters` for {name}`TauCeti.ClassFunction.comap`. Restriction to a
+subgroup $`N` is the case {lean}`φ` equal to {name}`Subgroup.subtype` of $`N`. -/
 theorem ClassFunction.comap_mem_virtualCharacters {H : Type w} [Group H] (φ : H →* G)
     {f : ClassFunction k G} (hf : (f : G → k) ∈ virtualCharacters k G) :
     (ClassFunction.comap φ f : H → k) ∈ virtualCharacters k H := by
@@ -373,15 +384,15 @@ section Complex
 
 variable {G : Type v} [Group G] [Finite G]
 
-/-- **Over `ℂ`, inverting the argument conjugates the value of a virtual character** of a finite
-group: `conj (f g) = f g⁻¹`. This holds for genuine characters (`FDRep.conj_char`), and
-both sides are additive in `f`.
+/-- *Over $`\mathbb{C}`, inverting the argument conjugates the value of a virtual character* of a
+finite group: $`\operatorname{conj}(f(g)) = f(g^{-1})`. This holds for genuine characters
+({name}`FDRep.conj_char`), and both sides are additive in {lean}`f`.
 
-This is not a `simp` lemma: `TauCeti.character_mem_virtualCharacters` and
-`TauCeti.irreducibleCharacter_mem_virtualCharacters` discharge its hypothesis, so as a conditional
-`simp` lemma it fires on the characters themselves and makes the more specific
-`FDRep.conj_char` and `TauCeti.conj_irreducibleCharacter` redundant, which the `simpNF`
-linter rejects. -/
+This is not a {tactic}`simp` lemma: {name}`TauCeti.character_mem_virtualCharacters` and
+{forward}`TauCeti.irreducibleCharacter_mem_virtualCharacters` discharge its hypothesis, so as a
+conditional {tactic}`simp` lemma it fires on the characters themselves and makes the more specific
+{name}`FDRep.conj_char` and {name}`TauCeti.conj_irreducibleCharacter` redundant, which the
+{name}`Batteries.Linter.simpNF` linter rejects. -/
 theorem conj_apply_of_mem_virtualCharacters {f : G → ℂ} (hf : f ∈ virtualCharacters ℂ G) (g : G) :
     (starRingEnd ℂ) (f g) = f g⁻¹ := by
   have key : ∀ x ∈ AddSubgroup.closure (Set.range (FDRep.character : FDRep ℂ G → G → ℂ)),
@@ -410,7 +421,7 @@ theorem irreducibleCharacters_subset_range :
   obtain ⟨n, ρ, -, rfl⟩ := mem_irreducibleCharacters_iff.mp hf
   exact ⟨FDRep.of ρ, rfl⟩
 
-/-- **Every irreducible character is a virtual character.** -/
+/-- *Every irreducible character is a virtual character.* -/
 theorem irreducibleCharacters_subset_virtualCharacters :
     irreducibleCharacters k G ⊆ virtualCharacters k G := fun _ hf => by
   obtain ⟨V, rfl⟩ := irreducibleCharacters_subset_range hf
@@ -423,10 +434,11 @@ section Lattice
 variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **A character is the sum of the irreducible characters weighted by their multiplicities.** The
-coefficient of `χᵢ` in the expansion of `χ_V` in the basis of irreducible characters is the pairing
-`⟨χᵢ, χ_V⟩`, which is the dimension of the space of intertwiners `V → Vᵢ`, so the coefficients are
-natural numbers: the multiplicities with which the irreducibles occur in `V`. -/
+/-- *A character is the sum of the irreducible characters weighted by their multiplicities.* The
+coefficient of $`\chi_i` in the expansion of $`\chi_V` in the basis of irreducible characters is the
+pairing $`\langle\chi_i, \chi_V\rangle`, which is the dimension of the space of intertwiners
+$`V \to V_i`, so the coefficients are natural numbers: the multiplicities with which the
+irreducibles occur in {lean}`V`. -/
 theorem character_eq_sum_nsmul_irreducibleCharacter (V : FDRep k G) :
     V.character = ∑ i, finrank k (Representation.IntertwiningMap V.ρ
       (irreducibleRepresentation k i)) • irreducibleCharacter k i := by
@@ -442,35 +454,35 @@ theorem character_eq_sum_nsmul_irreducibleCharacter (V : FDRep k G) :
   rw [ClassFunction.characterPairing_ofCharacter_eq_finrank (irreducibleRepresentation k i) V.ρ,
     Pi.smul_apply, nsmul_eq_mul, character_irreducibleRepresentation]
 
-/-- **Every character lies in the `ℤ`-span of the irreducible characters**, its multiplicities
-being natural numbers. -/
+/-- *Every character lies in the $`\mathbb{Z}`-span of the irreducible characters*, its
+multiplicities being natural numbers. -/
 theorem character_mem_closure_irreducibleCharacters (V : FDRep k G) :
     V.character ∈ AddSubgroup.closure (irreducibleCharacters k G) := by
   rw [character_eq_sum_nsmul_irreducibleCharacter V]
   exact AddSubgroup.sum_mem _ fun i _ =>
     AddSubgroup.nsmul_mem _ (AddSubgroup.subset_closure (irreducibleCharacter_mem k i)) _
 
-/-- **The virtual-character lattice is the `ℤ`-span of the irreducible characters.** One inclusion
-is that every character expands over the irreducible characters with natural-number coefficients;
-the other is that an irreducible character is a character. -/
+/-- *The virtual-character lattice is the $`\mathbb{Z}`-span of the irreducible characters.* One
+inclusion is that every character expands over the irreducible characters with natural-number
+coefficients; the other is that an irreducible character is a character. -/
 theorem virtualCharacters_eq_closure_irreducibleCharacters :
     virtualCharacters k G = AddSubgroup.closure (irreducibleCharacters k G) :=
   le_antisymm (virtualCharacters_le character_mem_closure_irreducibleCharacters)
     ((AddSubgroup.closure_le _).mpr fun _ hf =>
       AddSubgroup.subset_closure (irreducibleCharacters_subset_range hf))
 
-/-- **An irreducible character is a virtual character.** -/
+/-- *An irreducible character is a virtual character.* -/
 @[simp]
 theorem irreducibleCharacter_mem_virtualCharacters (i : Fin (Nat.card (ConjClasses G))) :
     irreducibleCharacter k i ∈ virtualCharacters k G :=
   irreducibleCharacters_subset_virtualCharacters (irreducibleCharacter_mem k i)
 
-/-- **A function `G → k` is a virtual character exactly when it is an integer combination of the
-irreducible characters.**
+/-- *A function $`G \to k` is a virtual character exactly when it is an integer combination of the
+irreducible characters.*
 
-The coefficients `c` are genuine integers, but they are pinned down by `f` only in characteristic
-zero: what the irreducible characters determine are the scalars `(c i : k)`, and in positive
-characteristic the cast `ℤ → k` is not injective. -/
+The coefficients $`c` are genuine integers, but they are pinned down by {lean}`f` only in
+characteristic zero: what the irreducible characters determine are the scalars $`c(i)` cast into
+$`k`, and in positive characteristic the cast $`\mathbb{Z} \to k` is not injective. -/
 theorem mem_virtualCharacters_iff {f : G → k} :
     f ∈ virtualCharacters k G ↔
       ∃ c : Fin (Nat.card (ConjClasses G)) → ℤ,
@@ -489,8 +501,8 @@ theorem mem_virtualCharacters_iff {f : G → k} :
   rw [heq, eq_comm]
 
 omit [Invertible (Nat.card G : k)] in
-/-- If a character differs from a signed irreducible character by `n` times a virtual
-character, for `n ≥ 2`, that virtual character is a genuine character. -/
+/-- If a character differs from a signed irreducible character by {lean}`n` times a virtual
+character, for $`n \ge 2`, that virtual character is a genuine character. -/
 theorem _root_.FDRep.exists_character_eq_of_sub_smul_eq_nsmul [Finite G] [CharZero k]
     (V : FDRep k G) {θ f : G → k} (hθ : θ ∈ irreducibleCharacters k G)
     (hf : f ∈ virtualCharacters k G) {n : ℕ} (hn : 2 ≤ n) (ε : ℤˣ)
@@ -529,11 +541,13 @@ theorem _root_.FDRep.exists_character_eq_of_sub_smul_eq_nsmul [Finite G] [CharZe
     rw [← Nat.cast_smul_eq_nsmul k, ← Int.cast_natCast, Int.toNat_of_nonneg (hnonneg i)]
 
 omit [Invertible (Nat.card G : k)] in
-/-- **Virtual characters descend from `A`-coefficients to integer coefficients.** Let `A` be a
-subring of `k` admitting an additive map `t : A → ℤ` with `t 1 = 1`, such as `ℤ[ζ]` for a root of
-unity `ζ` in characteristic zero (`PowerBasis.exists_linearMap_apply_one`). If `V` is an additive
-subgroup of the virtual characters, then a virtual character that is an `A`-linear combination of
-elements of `V` already lies in `V`: `Submodule.span A V ∩ R(G) = V`. -/
+/-- *Virtual characters descend from {lean}`A`-coefficients to integer coefficients.* Let {lean}`A`
+be a subring of {lean}`k` admitting an additive map $`t : A \to \mathbb{Z}` with {lean}`t 1 = 1`,
+such as $`\mathbb{Z}[\zeta]` for a root of unity $`\zeta` in characteristic zero
+({name (scope := "TauCeti.RingTheory.PowerBasis")}`PowerBasis.exists_linearMap_apply_one`). If
+{lean}`V` is an additive subgroup of the virtual characters, then a virtual character that is an
+{lean}`A`-linear combination of elements of {lean}`V` already lies in {lean}`V`:
+$`\operatorname{span}_A(V) \cap R(G) = V`. -/
 theorem mem_of_mem_span_of_mem_virtualCharacters [Finite G] (A : Subring k) (t : A →+ ℤ)
     (ht : t 1 = 1)
     {V : AddSubgroup (G → k)} (hV : V ≤ virtualCharacters k G) {f : G → k}
@@ -556,7 +570,7 @@ theorem mem_of_mem_span_of_mem_virtualCharacters [Finite G] (A : Subring k) (t :
     (V := V.toIntSubmodule) (hspan ▸ AddSubgroup.toIntSubmodule.monotone hV) (hspan ▸ hf) hfA
 
 /-- Reading an integer combination of irreducible characters back inside
-`TauCeti.ClassFunction`. -/
+{name}`TauCeti.ClassFunction`. -/
 private theorem eq_sum_smul_ofCharacter {f : ClassFunction k G}
     {c : Fin (Nat.card (ConjClasses G)) → ℤ}
     (hc : (f : G → k) = ∑ i, (c i : k) • irreducibleCharacter k i) :
@@ -573,12 +587,13 @@ section Subring
 variable {k : Type u} {G : Type v} [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **A class function with values in a subring `A` is, once multiplied by `|G|`, an
-`A`-combination of the irreducible characters**, provided `A` contains the values of the
-irreducible characters: the coefficient of `χᵢ` in `|G| • f` is the group sum `∑ g, χᵢ(g) f(g⁻¹)`.
+/-- *A class function with values in a subring {lean}`A` is, once multiplied by $`|G|`, an
+{lean}`A`-combination of the irreducible characters*, provided {lean}`A` contains the values of the
+irreducible characters: the coefficient of $`\chi_i` in $`|G| \cdot f` is the group sum
+$`\sum_g \chi_i(g) f(g^{-1})`.
 
-This is the expansion of a class function in the basis of irreducible characters with the
-division by `|G|` in the character pairing cleared, so that only the ring operations of `A` are
+This is the expansion of a class function in the basis of irreducible characters with the division
+by $`|G|` in the character pairing cleared, so that only the ring operations of {lean}`A` are
 needed. It is the integrality input of Brauer's induction theorem. -/
 theorem natCard_nsmul_mem_span_irreducibleCharacters (A : Subring k) {f : G → k}
     (hf : f ∈ ClassFunction k G) (hfA : ∀ g, f g ∈ A)
@@ -611,8 +626,8 @@ section Pairing
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **The character pairing of two virtual characters is the dot product of their integer
-coefficients.** The irreducible characters are orthonormal, so pairing two integer combinations of
+/-- *The character pairing of two virtual characters is the dot product of their integer
+coefficients.* The irreducible characters are orthonormal, so pairing two integer combinations of
 them multiplies the coefficients termwise. -/
 theorem characterPairing_eq_intCast_sum {f₁ f₂ : ClassFunction k G}
     {c d : Fin (Nat.card (ConjClasses G)) → ℤ}
@@ -628,9 +643,9 @@ theorem characterPairing_eq_intCast_sum {f₁ f₂ : ClassFunction k G}
   exact Finset.sum_congr rfl fun i _ => mul_comm _ _
 
 omit [IsAlgClosed k] [Invertible (Nat.card G : k)] in
-/-- **The character pairing is integer-valued on the virtual-character lattice.** If `|G|` is
-zero in `k` the normalization `|G|⁻¹` of the pairing is `0`, so the pairing vanishes and the
-statement holds trivially; it is only meaningful when `|G|` is invertible in `k`. -/
+/-- *The character pairing is integer-valued on the virtual-character lattice.* If $`|G|` is zero in
+{lean}`k` the normalization $`|G|^{-1}` of the pairing is $`0`, so the pairing vanishes and the
+statement holds trivially; it is only meaningful when $`|G|` is invertible in {lean}`k`. -/
 theorem exists_characterPairing_eq_intCast {f₁ f₂ : ClassFunction k G}
     (h₁ : (f₁ : G → k) ∈ virtualCharacters k G) (h₂ : (f₂ : G → k) ∈ virtualCharacters k G) :
     ∃ n : ℤ, ClassFunction.characterPairing f₁ f₂ = (n : k) := by
@@ -650,8 +665,8 @@ theorem exists_characterPairing_eq_intCast {f₁ f₂ : ClassFunction k G}
   push_cast
   ring
 
-/-- **A class function whose pairings with the irreducible characters are integers is a virtual
-character**, the converse of `TauCeti.exists_characterPairing_eq_intCast`: it is the integer
+/-- *A class function whose pairings with the irreducible characters are integers is a virtual
+character*, the converse of {name}`TauCeti.exists_characterPairing_eq_intCast`: it is the integer
 combination of the irreducible characters with these pairings as coefficients. -/
 theorem mem_virtualCharacters_of_forall_exists_characterPairing_eq_intCast
     {f : ClassFunction k G}
@@ -673,8 +688,9 @@ section LinearCharacterNorm
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- **The norm of `1 - ξ`.** For a nontrivial linear character `ξ` of a finite group,
-`|G|⁻¹ ∑_g (1 - ξ(g)) (1 - ξ(g⁻¹)) = 2`: the two terms `ξ` and `ξ⁻¹` sum to zero over `G`. -/
+/-- *The norm of $`1 - \xi`.* For a nontrivial linear character {lean}`ξ` of a finite group,
+$`|G|^{-1} \sum_g (1 - \xi(g)) (1 - \xi(g^{-1})) = 2`: the two terms {lean}`ξ` and $`\xi^{-1}` sum
+to zero over {lean}`G`. -/
 theorem inv_natCard_mul_sum_one_sub_mul_one_sub_inv_eq_two [Fintype G] [CharZero k] {ξ : G →* kˣ}
     (hξ : ξ ≠ 1) :
     (Nat.card G : k)⁻¹ * ∑ g, (1 - (ξ g : k)) * (1 - (ξ g⁻¹ : k)) = 2 := by
@@ -700,14 +716,14 @@ section Norm
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G] [IsAlgClosed k] [CharZero k]
   [Invertible (Nat.card G : k)]
 
-/-- **A virtual character of norm `1` is `±` an irreducible character.** Writing the virtual
-character as `∑ᵢ cᵢ χᵢ` with integer coefficients, its norm is `∑ᵢ cᵢ²`; a sum of squares of
-integers is `1` only when a single coefficient is `±1` and the rest vanish.
+/-- *A virtual character of norm $`1` is $`\pm` an irreducible character.* Writing the virtual
+character as $`\sum_i c_i \chi_i` with integer coefficients, its norm is $`\sum_i c_i^2`; a sum of
+squares of integers is $`1` only when a single coefficient is $`\pm1` and the rest vanish.
 
-This is the norm-`1` classification of virtual characters: the conclusion is genuinely a sign
-ambiguity, since `-χᵢ` also has norm `1` and is not itself an irreducible character. It specializes
-to the usual irreducibility test only for a genuine character, where the coefficients are
-non-negative and so the negative case cannot occur. It is the tool behind the
+This is the norm-$`1` classification of virtual characters: the conclusion is genuinely a sign
+ambiguity, since $`-\chi_i` also has norm $`1` and is not itself an irreducible character. It
+specializes to the usual irreducibility test only for a genuine character, where the coefficients
+are non-negative and so the negative case cannot occur. It is the tool behind the
 exceptional-character arguments of Frobenius's theorem. -/
 theorem exists_eq_irreducibleCharacter_or_neg {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G)
@@ -742,8 +758,8 @@ theorem exists_eq_irreducibleCharacter_or_neg {f : ClassFunction k G}
   · exact Or.inr (by rw [hval, h]; simp)
 
 omit [CharZero k] in
-/-- **The norm of a virtual character is a natural number**: writing it as `∑ᵢ cᵢ χᵢ` with integer
-coefficients, its norm is `∑ᵢ cᵢ²`. -/
+/-- *The norm of a virtual character is a natural number*: writing it as $`\sum_i c_i \chi_i` with
+integer coefficients, its norm is $`\sum_i c_i^2`. -/
 theorem exists_characterPairing_self_eq_natCast {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G) :
     ∃ n : ℕ, ClassFunction.characterPairing f f = n := by
@@ -752,7 +768,7 @@ theorem exists_characterPairing_self_eq_natCast {f : ClassFunction k G}
   rw [characterPairing_eq_intCast_sum hc hc, ← Int.cast_natCast,
     Int.toNat_of_nonneg (Finset.sum_nonneg fun i _ => mul_self_nonneg (c i))]
 
-/-- **A virtual character of norm `0` vanishes**: its norm `∑ᵢ cᵢ²` is a sum of squares of
+/-- *A virtual character of norm $`0` vanishes*: its norm $`\sum_i c_i^2` is a sum of squares of
 integers. -/
 theorem characterPairing_self_eq_zero_iff {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G) :
@@ -767,9 +783,9 @@ theorem characterPairing_self_eq_zero_iff {f : ClassFunction k G}
   rw [← Submodule.coe_eq_zero, hc]
   simp [hzero]
 
-/-- **A nonzero virtual character of degree `0` has norm at least `2`**: its norm is a natural
-number, not `0` since it is nonzero, and not `1`, since a virtual character of norm `1` is `±` an
-irreducible character, of nonzero degree. -/
+/-- *A nonzero virtual character of degree $`0` has norm at least $`2`*: its norm is a natural
+number, not $`0` since it is nonzero, and not $`1`, since a virtual character of norm $`1` is $`\pm`
+an irreducible character, of nonzero degree. -/
 theorem exists_two_le_and_characterPairing_self_eq_natCast {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G) (hf0 : f ≠ 0) (hdeg : (f : G → k) 1 = 0) :
     ∃ n : ℕ, 2 ≤ n ∧ ClassFunction.characterPairing f f = n := by
@@ -782,9 +798,9 @@ theorem exists_two_le_and_characterPairing_self_eq_natCast {f : ClassFunction k 
         simp [irreducibleCharacter_one, (characterDegree_pos k i).ne'] at hdeg
   · omega
 
-/-- **A virtual character of norm `2` and degree `0` is a difference of two distinct irreducible
-characters.** Writing it as `∑ᵢ cᵢ χᵢ`, the norm `∑ᵢ cᵢ² = 2` leaves exactly two coefficients
-`±1`, and the degree `∑ᵢ cᵢ χᵢ(1) = 0` gives them opposite signs. -/
+/-- *A virtual character of norm $`2` and degree $`0` is a difference of two distinct irreducible
+characters.* Writing it as $`\sum_i c_i \chi_i`, the norm $`\sum_i c_i^2 = 2` leaves exactly two
+coefficients $`\pm1`, and the degree $`\sum_i c_i \chi_i(1) = 0` gives them opposite signs. -/
 theorem exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G)
     (hnorm : ClassFunction.characterPairing f f = 2) (hdeg : (f : G → k) 1 = 0) :
@@ -833,9 +849,9 @@ theorem exists_ne_and_eq_irreducibleCharacter_sub_irreducibleCharacter {f : Clas
   · omega
 
 omit [Invertible (Nat.card G : k)] in
-/-- **A virtual character of norm `1` whose degree is a natural number is an irreducible
-character.** By `TauCeti.exists_eq_irreducibleCharacter_or_neg` it is `±χ`, and `-χ` is excluded:
-its degree `-χ(1)` is negative, so it is not the image of a natural number. -/
+/-- *A virtual character of norm $`1` whose degree is a natural number is an irreducible character.*
+By {name}`TauCeti.exists_eq_irreducibleCharacter_or_neg` it is $`\pm\chi`, and $`-\chi` is excluded:
+its degree $`-\chi(1)` is negative, so it is not the image of a natural number. -/
 theorem mem_irreducibleCharacters_of_characterPairing_self_eq_one {f : ClassFunction k G}
     (hf : (f : G → k) ∈ virtualCharacters k G)
     (hnorm : ClassFunction.characterPairing f f = 1) {n : ℕ} (hn : (f : G → k) 1 = n) :
@@ -856,14 +872,15 @@ theorem mem_irreducibleCharacters_of_characterPairing_self_eq_one {f : ClassFunc
 
 omit [Invertible (Nat.card G : k)] in
 open ClassFunction Finset in
-/-- **A class function of norm `1` with coefficients in `n⁻¹ ℤ` and a nonzero integer coefficient
-is `±` an irreducible character, hence an irreducible character when its degree is natural.** If
-`n ≠ 0` times the pairing `⟨ψ, f⟩` with every irreducible character `ψ` is an integer, then in the
-basis `χᵢ` of irreducible characters `n • f = ∑ zᵢ χᵢ` with `∑ zᵢ² = n²`; a term `(n w)²` with
-`w ≠ 0` leaves no room for the others and forces `w = ±1`. So `f = w ψ₀` is a virtual character,
-and `TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one` applies.
+/-- *A class function of norm $`1` with coefficients in $`n^{-1} \mathbb{Z}` and a nonzero integer
+coefficient is $`\pm` an irreducible character, hence an irreducible character when its degree is
+natural.* If $`n \ne 0` times the pairing $`\langle\psi, f\rangle` with every irreducible character
+$`\psi` is an integer, then in the basis $`\chi_i` of irreducible characters
+$`n \cdot f = \sum z_i \chi_i` with $`\sum z_i^2 = n^2`; a term $`(n w)^2` with $`w \ne 0` leaves no
+room for the others and forces $`w = \pm1`. So $`f = w \psi_0` is a virtual character, and
+{name}`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one` applies.
 
-Unlike that test, this one does not assume that `f` is a virtual character: the bounded
+Unlike that test, this one does not assume that {lean}`f` is a virtual character: the bounded
 denominators of the coefficients and one nonzero integer coefficient replace it. -/
 theorem mem_irreducibleCharacters_of_forall_exists_natCast_mul_eq_intCast
     {f : ClassFunction k G} (hnorm : characterPairing f f = 1) {n : ℕ} (hn : n ≠ 0)
@@ -921,10 +938,11 @@ open Module
 
 variable {k : Type u} {G : Type v} [Field k] [Group G]
 
-/-- The cancellation step of `TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`:
-a nonzero intertwiner `σ → ρ` between semisimple representations exhibits a common summand, the
-image of a complement of its kernel, and cancelling it from `χ_ρ - χ_σ` leaves the difference of
-the characters of a complement of that image in `ρ` and of the kernel. -/
+/-- The cancellation step of
+{forward}`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one`: a nonzero intertwiner
+$`\sigma \to \rho` between semisimple representations exhibits a common summand, the image of a
+complement of its kernel, and cancelling it from $`\chi_{\rho} - \chi_{\sigma}` leaves the
+difference of the characters of a complement of that image in {lean}`ρ` and of the kernel. -/
 private theorem exists_char_sub_eq_of_ne_zero {V W : Type*} [AddCommGroup V] [Module k V]
     [FiniteDimensional k V] [AddCommGroup W] [Module k W] [FiniteDimensional k W]
     {ρ : Representation k G V} {σ : Representation k G W} [ρ.IsSemisimpleRepresentation]
@@ -967,22 +985,24 @@ private theorem exists_char_sub_eq_of_ne_zero {V W : Type*} [AddCommGroup V] [Mo
     abel
 
 open _root_.Representation in
-/-- **A virtual character of norm `1` and natural degree is the character of an absolutely
-irreducible representation, over any field of characteristic zero.** If `f` is an integer
-combination of characters of representations of `G` over `k`, with `⟨f, f⟩ = 1` and `f 1` a
-natural number, then `f` is the character of a simple object `V` of `FDRep k G` whose equivariant
-endomorphisms are the scalars.
+/-- *A virtual character of norm $`1` and natural degree is the character of an absolutely
+irreducible representation, over any field of characteristic zero.* If {lean}`f` is an integer
+combination of characters of representations of {lean}`G` over {lean}`k`, with
+$`\langle f, f\rangle = 1` and {lean}`(f : G → k) 1` a natural number, then {lean}`f` is the
+character of a simple object $`V` of {lean}`FDRep k G` whose equivariant endomorphisms are the
+scalars.
 
 Over an algebraically closed field this is
-`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`. Over a general field the
-irreducible characters need not be orthonormal (the rotation representation of `ℤ/3` on `ℝ²` is
-irreducible of norm `2`), so instead `f = χ_A - χ_B` is reduced by cancelling common summands of
-`A` and `B` until no nonzero intertwiner `B → A` is left; then `⟨f, f⟩ = dim End(A) + dim End(B)`
-forces one of `A`, `B` to be zero and the other to have one-dimensional endomorphism algebra, and
-the degree rules out `A = 0`.
+{name}`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`. Over a general field the
+irreducible characters need not be orthonormal (the rotation representation of $`\mathbb{Z}/3` on
+$`\mathbb{R}^2` is irreducible of norm $`2`), so instead $`f = \chi_A - \chi_B` is reduced by
+cancelling common summands of $`A` and $`B` until no nonzero intertwiner $`B \to A` is left; then
+$`\langle f, f\rangle = \dim \operatorname{End}(A) + \dim \operatorname{End}(B)` forces one of $`A`,
+$`B` to be zero and the other to have one-dimensional endomorphism algebra, and the degree rules out
+$`A = 0`.
 
-This is the step that turns a character identity over a subfield `k` of `ℂ` into the realizability
-over `k` of an irreducible complex representation. -/
+This is the step that turns a character identity over a subfield {lean}`k` of $`\mathbb{C}` into the
+realizability over {lean}`k` of an irreducible complex representation. -/
 theorem exists_simple_character_eq_of_characterPairing_self_eq_one [Fintype G] [CharZero k]
     {f : ClassFunction k G} (hf : (f : G → k) ∈ virtualCharacters k G)
     (hnorm : ClassFunction.characterPairing f f = 1) {n : ℕ} (hn : (f : G → k) 1 = n) :

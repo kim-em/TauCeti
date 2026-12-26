@@ -10,19 +10,22 @@ public import TauCeti.QuantumGroups.UqSl2.Basic
 
 import Mathlib.Tactic.NormNum
 
-/-!
-# Rescaling automorphisms of U_q(sl₂)
+set_option doc.verso true
 
-The assignments `E ↦ t E`, `F ↦ t⁻¹ F`, `K ↦ K`, `K⁻¹ ↦ K⁻¹` preserve the
-rank-one presentation. They give a multiplicative family of algebra automorphisms
-`UqSl2.rescale`, parametrized by complex units. No restriction on `q` is needed.
+/-!
+# Rescaling automorphisms of $`U_q(sl_2)`
+
+The assignments $`E \mapsto t E`, $`F \mapsto t^{-1} F`, $`K \mapsto K`,
+$`K^{-1} \mapsto K^{-1}` preserve the rank-one presentation. They give a multiplicative family
+of algebra automorphisms {name (full := TauCeti.UqSl2.rescale)}`UqSl2.rescale`, parametrized by
+complex units. No restriction on $`q` is needed.
 
 These automorphisms record the freedom to normalize raising and lowering operators
-without changing the weight operator. On an ordered monomial `F^a K^b E^c`, the
-rescaling factor is `t⁻ᵃ tᶜ`; the integer power of `K` is unchanged.
+without changing the weight operator. On an ordered monomial $`F^a K^b E^c`, the
+rescaling factor is $`t^{-a} t^c`; the integer power of $`K` is unchanged.
 
-For nonzero `q`, conjugation by `K` is the rescaling automorphism with parameter `q²`, so
-conjugation by `K ^ b` multiplies `E` by `q ^ (2b)`.
+For nonzero $`q`, conjugation by $`K` is the rescaling automorphism with parameter $`q^2`, so
+conjugation by $`K^b` multiplies $`E` by $`q^{2b}`.
 -/
 
 public section
@@ -78,7 +81,7 @@ private theorem rescaleAlgHom_mul (s t : ℂˣ) :
     rescaleAlgHom q (s * t) = (rescaleAlgHom q s).comp (rescaleAlgHom q t) := by
   apply hom_ext <;> simp [smul_smul, mul_comm]
 
-/-- Rescale `E` by a complex unit and `F` by its inverse, fixing `K` and `K⁻¹`.
+/-- Rescale $`E` by a complex unit and $`F` by its inverse, fixing $`K` and $`K^{-1}`.
 Multiplication of parameters corresponds to composition of algebra automorphisms. -/
 def rescale : ℂˣ →* (UqSl2 q ≃ₐ[ℂ] UqSl2 q) where
   toFun t := AlgEquiv.ofAlgHom (rescaleAlgHom q t) (rescaleAlgHom q t⁻¹)
@@ -122,7 +125,7 @@ variable {q}
     congrArg (fun u : (UqSl2 q)ˣ => (u : UqSl2 q))
       ((Units.map φ).map_zpow (kUnit q) b)
 
-/-- An ordered monomial has rescaling weight `c - a`, independently of its `K` exponent.
+/-- An ordered monomial has rescaling weight $`c - a`, independently of its $`K` exponent.
 This formula does not assume linear independence of the ordered monomials. -/
 theorem rescale_orderedMonomial (t : ℂˣ) (a c : ℕ) (b : ℤ) :
     rescale q t (f q ^ a * ((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) * e q ^ c) =
@@ -132,7 +135,7 @@ theorem rescale_orderedMonomial (t : ℂˣ) (a c : ℕ) (b : ℤ) :
 
 variable [Fact (q ≠ 0)]
 
-/-- Conjugation by `K` is the rescaling automorphism with parameter `q²`. -/
+/-- Conjugation by $`K` is the rescaling automorphism with parameter $`q^2`. -/
 theorem toAlgEquiv_conjAct_kUnit :
     MulSemiringAction.toAlgEquiv ℂ (UqSl2 q) (ConjAct.toConjAct (kUnit q)) =
       rescale q (Units.mk0 q Fact.out ^ 2) := by
@@ -142,7 +145,7 @@ theorem toAlgEquiv_conjAct_kUnit :
   · simp [ConjAct.units_smul_def, k_mul_f, mul_assoc, smul_smul, sq]
   · simp [ConjAct.units_smul_def, mul_assoc]
 
-/-- Conjugation by an integer power of `K` rescales `E`. -/
+/-- Conjugation by an integer power of $`K` rescales $`E`. -/
 theorem kUnit_zpow_mul_e_mul_inv (b : ℤ) :
     ((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) * e q * ((kUnit q ^ b)⁻¹ : (UqSl2 q)ˣ) =
       q ^ (2 * b) • e q := by
@@ -157,7 +160,7 @@ theorem kUnit_zpow_mul_e_mul_inv (b : ℤ) :
     ← zpow_mul]
   norm_num
 
-/-- Commuting `E` past an integer power of `K` multiplies by `q ^ (-2b)`. -/
+/-- Commuting $`E` past an integer power of $`K` multiplies by $`q^{-2b}`. -/
 theorem e_mul_kUnit_zpow (b : ℤ) :
     e q * ((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) =
       q ^ (-2 * b) • (((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) * e q) := by

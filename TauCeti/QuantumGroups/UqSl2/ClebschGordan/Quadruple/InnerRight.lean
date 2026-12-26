@@ -8,6 +8,8 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Recoupling
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.FamilyTensor
 
+set_option doc.verso true
+
 /-!
 # Complete coordinates for the inner-right-associated fourfold tensor
 

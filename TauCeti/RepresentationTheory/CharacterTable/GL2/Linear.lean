@@ -12,49 +12,64 @@ public import TauCeti.RepresentationTheory.CharacterTable.GL2.CharacterValues
 public import TauCeti.RepresentationTheory.CharacterTable.Table
 -- Non-public: a one-dimensional representation is irreducible, inside a proof only.
 import TauCeti.RepresentationTheory.Irreducible
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Linear characters and Steinberg twists of `GL₂(𝔽_q)`
+# Linear characters and Steinberg twists of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-Every multiplicative character `α : Fˣ →* ℂˣ` gives a one-dimensional representation of
-`GL₂(F)` by precomposition with the determinant. This file packages that representation as
-`TauCeti.GL2Linear F α`, proves that distinct `α` give distinct character rows, and computes its
-character on the four families of conjugacy classes.
+Every multiplicative character $`\alpha` (a monoid homomorphism from $`F^\times` to
+$`\mathbb{C}^\times`) gives a one-dimensional representation of $`\operatorname{GL}_2(F)` by
+precomposition with the determinant. This file packages that representation as
+{forward}`TauCeti.GL2Linear` of $`F` and $`\alpha`, proves that distinct $`\alpha` give distinct
+character rows, and computes its character on the four families of conjugacy classes.
 
-Tensoring with `TauCeti.GL2Steinberg F` gives the corresponding Steinberg twist
-`TauCeti.GL2SteinbergTwist F α`. Its character is the pointwise product of the determinant
-character and the untwisted Steinberg character, so the four values are
+Tensoring with {name}`TauCeti.GL2Steinberg` of $`F` gives the corresponding Steinberg twist
+{forward}`TauCeti.GL2SteinbergTwist` of $`F` and $`\alpha`. Its character is the pointwise product
+of the determinant character and the untwisted Steinberg character, so the four values are
 
-`q α(a²)`, `α(ab)`, `0`, and `-α(N_{E/F}(x))`
+$`q \alpha(a^2)`, $`\alpha(ab)`, $`0`, and $`-\alpha(N_{E/F}(x))`
 
 on scalar, split semisimple, non-semisimple, and elliptic representatives. These are the two
-boundary rows of the principal series `Ind_B^{GL₂}(α ⊗ α)`; their representation-level splitting
-is `TauCeti.nonempty_iso_GL2PrincipalSeries_self` in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/Boundary.lean`.
+boundary rows of the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \alpha)`; their representation-level
+splitting is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.nonempty_iso_GL2PrincipalSeries_self`
+in {module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary`.
 
 ## Main definitions
 
-* `TauCeti.GL2LinearChar`: the character `α ∘ det` as a homomorphism to `ℂˣ`.
-* `TauCeti.GL2LinearRep`: the corresponding representation on the line `ℂ`.
-* `TauCeti.GL2Linear`: its one-dimensional representation.
-* `TauCeti.GL2SteinbergTwist`: the determinant-character twist of the Steinberg representation.
+* {forward}`TauCeti.GL2LinearChar`: the character $`\alpha \circ \det` as a homomorphism to
+  $`\mathbb{C}^x`.
+* {forward}`TauCeti.GL2LinearRep`: the corresponding representation on the line $`\mathbb{C}`.
+* {forward}`TauCeti.GL2Linear`: its one-dimensional representation.
+* {forward}`TauCeti.GL2SteinbergTwist`: the determinant-character twist of the Steinberg
+  representation.
 
 ## Main results
 
-* `TauCeti.character_GL2Linear` and `TauCeti.character_GL2SteinbergTwist`: the character formulas
-  at an arbitrary group element.
-* `TauCeti.GL2LinearChar_comp_gl2BorelSubtype`: restriction to the Borel subgroup is the boundary
-  character `α ⊗ α`.
-* `TauCeti.GL2Linear_character_injective`: distinct multiplicative characters give distinct rows.
-* `TauCeti.character_GL2Linear_mem_irreducibleCharacters`: the linear characters are irreducible
-  characters of `GL₂(F)`.
-* The `_scalar`, `_diagGL`, `_jordanGL`, and `_gl2NonSplitTorusHom` theorems compute both families
-  on the four class representatives.
+* {forward}`TauCeti.character_GL2Linear` and {forward}`TauCeti.character_GL2SteinbergTwist`: the
+  character formulas at an arbitrary group element.
+* {forward}`TauCeti.GL2LinearChar_comp_gl2BorelSubtype`: restriction to the Borel subgroup is the
+  boundary character $`\alpha \otimes \alpha`.
+* {forward}`TauCeti.GL2Linear_character_injective`: distinct multiplicative characters give distinct
+  rows.
+* {forward}`TauCeti.character_GL2Linear_mem_irreducibleCharacters`: the linear characters are
+  irreducible characters of $`\operatorname{GL}_2(F)`.
+* {forward}`TauCeti.character_GL2Linear_scalar`, {forward}`TauCeti.character_GL2Linear_diagGL`,
+  {forward}`TauCeti.character_GL2Linear_jordanGL`, and
+  {forward}`TauCeti.character_GL2Linear_gl2NonSplitTorusHom`, and likewise
+  {forward}`TauCeti.character_GL2SteinbergTwist_scalar`,
+  {forward}`TauCeti.character_GL2SteinbergTwist_diagGL`,
+  {forward}`TauCeti.character_GL2SteinbergTwist_jordanGL`, and
+  {forward}`TauCeti.character_GL2SteinbergTwist_gl2NonSplitTorusHom`, compute both families on the
+  four class representatives.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), §5.2.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
 -/
 
 public section
@@ -72,8 +87,8 @@ variable {F : Type u} [CommRing F]
 
 /-! ### The linear representations -/
 
-/-- **The determinant character attached to `α`.** This is the multiplicative character of
-`GL₂(F)` sending `g` to `α(det g)`. -/
+/-- *The determinant character attached to {lean}`α`.* This is the multiplicative character of
+$`\operatorname{GL}_2(F)` sending $`g` to $`\alpha(\det g)`. -/
 def GL2LinearChar (α : Fˣ →* ℂˣ) : GL (Fin 2) F →* ℂˣ :=
   α.comp Matrix.GeneralLinearGroup.det
 
@@ -82,23 +97,24 @@ theorem GL2LinearChar_apply (α : Fˣ →* ℂˣ) (g : GL (Fin 2) F) :
     GL2LinearChar α g = α (Matrix.GeneralLinearGroup.det g) :=
   (rfl)
 
-/-- **The one-dimensional representation `α ∘ det` of `GL₂(F)`.** -/
+/-- *The one-dimensional representation $`\alpha \circ \det` of $`\operatorname{GL}_2(F)`.* -/
 def GL2LinearRep (α : Fˣ →* ℂˣ) : Representation ℂ (GL (Fin 2) F) ℂ :=
   Representation.ofLinearCharacter (GL2LinearChar α)
 
-/-- `TauCeti.GL2LinearRep` is the generic one-dimensional representation associated to
-`TauCeti.GL2LinearChar`. -/
+/-- {name}`TauCeti.GL2LinearRep` is the generic one-dimensional representation associated to
+{name}`TauCeti.GL2LinearChar`. -/
 theorem GL2LinearRep_def (α : Fˣ →* ℂˣ) :
     GL2LinearRep α = Representation.ofLinearCharacter (GL2LinearChar α) :=
   (rfl)
 
-/-- **The one-dimensional representation `α ∘ det` of `GL₂(F)`, bundled in `FDRep`.** -/
+/-- *The one-dimensional representation $`\alpha \circ \det` of $`\operatorname{GL}_2(F)`, bundled
+in {name}`FDRep`.* -/
 noncomputable def GL2Linear (F : Type u) [CommRing F] (α : Fˣ →* ℂˣ) :
     FDRep ℂ (GL (Fin 2) F) :=
   FDRep.of (GL2LinearRep α)
 
-/-- `TauCeti.GL2Linear` is the one-dimensional representation associated to
-`TauCeti.GL2LinearChar`. -/
+/-- {name}`TauCeti.GL2Linear` is the one-dimensional representation associated to
+{name}`TauCeti.GL2LinearChar`. -/
 theorem GL2Linear_def (α : Fˣ →* ℂˣ) :
     GL2Linear F α = FDRep.of (GL2LinearRep α) :=
   (rfl)
@@ -109,7 +125,7 @@ theorem finrank_GL2Linear (α : Fˣ →* ℂˣ) :
     Module.finrank ℂ (GL2Linear F α) = 1 :=
   Module.finrank_self ℂ
 
-/-- **The character of `TauCeti.GL2Linear F α` is `α ∘ det`.** -/
+/-- *The character of {lean}`TauCeti.GL2Linear F α` is $`\alpha \circ \det`.* -/
 @[simp]
 theorem character_GL2Linear (α : Fˣ →* ℂˣ) (g : GL (Fin 2) F) :
     (GL2Linear F α).character g = (α (Matrix.GeneralLinearGroup.det g) : ℂ) := by
@@ -118,8 +134,8 @@ theorem character_GL2Linear (α : Fˣ →* ℂˣ) (g : GL (Fin 2) F) :
   simpa only [FDRep.character, FDRep.of_ρ', Representation.character, GL2LinearChar_apply] using
     Representation.char_ofLinearCharacter (GL2LinearChar α) g
 
-/-- **Determinant characters of `GL₂` remember their parameter.** Surjectivity of the determinant
-shows that precomposition with it is injective. -/
+/-- *Determinant characters of $`\operatorname{GL}_2` remember their parameter.* Surjectivity of the
+determinant shows that precomposition with it is injective. -/
 theorem GL2LinearChar_injective : Function.Injective (GL2LinearChar (F := F)) := by
   intro α β h
   apply MonoidHom.ext
@@ -128,7 +144,7 @@ theorem GL2LinearChar_injective : Function.Injective (GL2LinearChar (F := F)) :=
   have := congrArg (fun χ : GL (Fin 2) F →* ℂˣ => χ g) h
   simpa [GL2LinearChar_apply, hg] using this
 
-/-- **Distinct parameters give distinct linear character rows of `GL₂`.** -/
+/-- *Distinct parameters give distinct linear character rows of $`\operatorname{GL}_2`.* -/
 theorem GL2Linear_character_injective :
     Function.Injective fun α : Fˣ →* ℂˣ => (GL2Linear F α).character := by
   intro α β h
@@ -139,8 +155,8 @@ theorem GL2Linear_character_injective :
   have := congrFun h g
   simpa using this
 
-/-- **The linear characters `α ∘ det` are irreducible characters of `GL₂(F)`**, being the
-characters of one-dimensional representations. -/
+/-- *The linear characters $`\alpha \circ \det` are irreducible characters of
+$`\operatorname{GL}_2(F)`*, being the characters of one-dimensional representations. -/
 @[simp]
 theorem character_GL2Linear_mem_irreducibleCharacters (α : Fˣ →* ℂˣ) :
     (GL2Linear F α).character ∈ irreducibleCharacters ℂ (GL (Fin 2) F) :=
@@ -148,7 +164,8 @@ theorem character_GL2Linear_mem_irreducibleCharacters (α : Fˣ →* ℂˣ) :
     Representation.isIrreducible_of_finrank_eq_one _ (finrank_GL2Linear α)
   character_mem_irreducibleCharacters (GL2Linear F α).ρ
 
-/-- **The determinant character restricts to the boundary Borel character `α ⊗ α`.** -/
+/-- *The determinant character restricts to the boundary Borel character $`\alpha \otimes \alpha`.*
+-/
 @[simp]
 theorem GL2LinearChar_comp_gl2BorelSubtype (α : Fˣ →* ℂˣ) :
     (GL2LinearChar α).comp (GL2Borel F).subtype = GL2Borel.linearChar α α := by
@@ -156,8 +173,8 @@ theorem GL2LinearChar_comp_gl2BorelSubtype (α : Fˣ →* ℂˣ) :
   intro g
   exact (GL2Borel.linearChar_self α g).symm
 
-/-- **The linear representation restricts to the one-dimensional Borel representation at the
-boundary pair `(α, α)`.** -/
+/-- *The linear representation restricts to the one-dimensional Borel representation at the
+boundary pair $`(\alpha, \alpha)`.* -/
 @[simp]
 theorem GL2LinearRep_comp_gl2BorelSubtype (α : Fˣ →* ℂˣ) :
     (GL2LinearRep α).comp (GL2Borel F).subtype = GL2Borel.linearRep α α := by
@@ -166,22 +183,22 @@ theorem GL2LinearRep_comp_gl2BorelSubtype (α : Fˣ →* ℂˣ) :
 
 /-! ### The linear character row -/
 
-/-- The linear character at a scalar matrix is `α(a²)`. -/
+/-- The linear character at a scalar matrix is $`\alpha(a^2)`. -/
 theorem character_GL2Linear_scalar (α : Fˣ →* ℂˣ) (a : Fˣ) :
     (GL2Linear F α).character (Matrix.GeneralLinearGroup.scalar (Fin 2) a) = (α (a ^ 2) : ℂ) := by
   rw [character_GL2Linear, Matrix.GeneralLinearGroup.det_scalar]
   norm_num
 
-/-- The linear character at a split semisimple representative is `α(ab)`. The formula does not
-need the usual `a ≠ b` hypothesis because it is an identity for every diagonal matrix. -/
+/-- The linear character at a split semisimple representative is $`\alpha(ab)`. The formula does not
+need the usual $`a \ne b` hypothesis because it is an identity for every diagonal matrix. -/
 theorem character_GL2Linear_diagGL (α : Fˣ →* ℂˣ) (a b : Fˣ) :
     (GL2Linear F α).character (GeneralLinearGroup.diagonal ![a, b]) = (α (a * b) : ℂ) := by
   rw [character_GL2Linear, det_diagGL]
   simp [Fin.prod_univ_two]
 
-/-- The linear character at a Jordan-form matrix `jordanGL a b` is `α(a²)`. The value does not
-depend on the upper-right entry `b`, so no hypothesis on it is needed; the matrix represents the
-non-semisimple family exactly when `b ≠ 0`. -/
+/-- The linear character at a Jordan-form matrix {lean}`jordanGL a b` is $`\alpha(a^2)`. The value
+does not depend on the upper-right entry {lean}`b`, so no hypothesis on it is needed; the matrix
+represents the non-semisimple family exactly when $`b \ne 0`. -/
 theorem character_GL2Linear_jordanGL (α : Fˣ →* ℂˣ) (a : Fˣ) (b : F) :
     (GL2Linear F α).character (jordanGL a b) = (α (a ^ 2) : ℂ) := by
   rw [character_GL2Linear, det_jordanGL]
@@ -210,9 +227,11 @@ section FiniteField
 
 variable [Fintype F]
 
-/-- **The Steinberg representation twisted by `α ∘ det`.** These are the degree-`q` boundary
-constituents of the principal series. Their dimension and character values are proved below;
-`TauCeti.nonempty_iso_GL2PrincipalSeries_self` identifies them as constituents. -/
+/-- *The Steinberg representation twisted by $`\alpha \circ \det`.* These are the degree-$`q`
+boundary constituents of the principal series. Their dimension and character values are proved
+below;
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.nonempty_iso_GL2PrincipalSeries_self`
+identifies them as constituents. -/
 noncomputable def GL2SteinbergTwist (F : Type u) [Field F] [Fintype F] (α : Fˣ →* ℂˣ) :
     FDRep ℂ (GL (Fin 2) F) :=
   GL2Linear F α ⊗ GL2Steinberg F
@@ -223,7 +242,7 @@ theorem GL2SteinbergTwist_def (α : Fˣ →* ℂˣ) :
     GL2SteinbergTwist F α = GL2Linear F α ⊗ GL2Steinberg F :=
   (rfl)
 
-/-- The Steinberg twist has dimension `q`, being the tensor product of a line with the Steinberg
+/-- The Steinberg twist has dimension $`q`, being the tensor product of a line with the Steinberg
 representation. -/
 @[simp]
 theorem finrank_GL2SteinbergTwist (α : Fˣ →* ℂˣ) :
@@ -233,8 +252,8 @@ theorem finrank_GL2SteinbergTwist (α : Fˣ →* ℂˣ) :
       Module.finrank ℂ (TensorProduct ℂ (GL2Linear F α) (GL2Steinberg F)) := rfl
   rw [hcarrier, Module.finrank_tensorProduct, finrank_GL2Linear, finrank_GL2Steinberg, one_mul]
 
-/-- **The character of a Steinberg twist is the determinant character times the Steinberg
-character.** -/
+/-- *The character of a Steinberg twist is the determinant character times the Steinberg
+character.* -/
 @[simp]
 theorem character_GL2SteinbergTwist (α : Fˣ →* ℂˣ) (g : GL (Fin 2) F) :
     (GL2SteinbergTwist F α).character g =
@@ -242,7 +261,7 @@ theorem character_GL2SteinbergTwist (α : Fˣ →* ℂˣ) (g : GL (Fin 2) F) :
   rw [GL2SteinbergTwist_def, congrFun (FDRep.char_tensor (GL2Linear F α) (GL2Steinberg F)) g,
     Pi.mul_apply, character_GL2Linear]
 
-/-- The Steinberg twist at a scalar matrix is `q α(a²)`. -/
+/-- The Steinberg twist at a scalar matrix is $`q \alpha(a^2)`. -/
 theorem character_GL2SteinbergTwist_scalar (α : Fˣ →* ℂˣ) (a : Fˣ) :
     (GL2SteinbergTwist F α).character (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =
       (Fintype.card F : ℂ) * α (a ^ 2) := by
@@ -251,15 +270,15 @@ theorem character_GL2SteinbergTwist_scalar (α : Fˣ →* ℂˣ) (a : Fˣ) :
   norm_num
   ring
 
-/-- The Steinberg twist at a split semisimple representative is `α(ab)`. -/
+/-- The Steinberg twist at a split semisimple representative is $`\alpha(ab)`. -/
 theorem character_GL2SteinbergTwist_diagGL (α : Fˣ →* ℂˣ) {a b : Fˣ} (hab : a ≠ b) :
     (GL2SteinbergTwist F α).character (GeneralLinearGroup.diagonal ![a, b]) = (α (a * b) : ℂ) := by
   rw [character_GL2SteinbergTwist, det_diagGL, character_GL2Steinberg_diagGL hab]
   simp [Fin.prod_univ_two]
 
-/-- **Distinct parameters give distinct Steinberg-twist character rows.** At `diag(a, 1)` the
-Steinberg character is `1` whenever `a ≠ 1`, so the row recovers `α(a)`; every character has value
-`1` at the remaining element. -/
+/-- *Distinct parameters give distinct Steinberg-twist character rows.* At
+$`\operatorname{diag}(a, 1)` the Steinberg character is $`1` whenever $`a \ne 1`, so the row
+recovers $`\alpha(a)`; every character has value $`1` at the remaining element. -/
 theorem GL2SteinbergTwist_character_injective :
     Function.Injective fun α : Fˣ →* ℂˣ => (GL2SteinbergTwist F α).character := by
   intro α β h
@@ -286,7 +305,7 @@ section Elliptic
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- The Steinberg twist at an elliptic element is the negative of `α` at its field norm. -/
+/-- The Steinberg twist at an elliptic element is the negative of {lean}`α` at its field norm. -/
 theorem character_GL2SteinbergTwist_gl2NonSplitTorusHom (α : Fˣ →* ℂˣ) {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
     (GL2SteinbergTwist F α).character (GL2NonSplitTorusHom F E x) =

@@ -10,78 +10,89 @@ public import TauCeti.RepresentationTheory.Augmentation.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Basic
 public import TauCeti.RepresentationTheory.Induction.Character
 public import TauCeti.RepresentationTheory.Induction.DoubleCosetPairing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Steinberg representation of `GL₂(𝔽_q)`
+# The Steinberg representation of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-The Borel subgroup `B` of `GL₂(𝔽_q)` has index `q + 1`, and `GL₂` permutes the cosets `GL₂ ⧸ B`
-— the points of the projective line. The resulting permutation representation `ℂ[GL₂ ⧸ B]` has the
-same character as the principal series `Ind_B^{GL₂}(1 ⊗ 1)` of
-`TauCeti/RepresentationTheory/CharacterTable/GL2/PrincipalSeries/Basic.lean` at the boundary value
-`α = β = 1`, where it is reducible: it contains the line spanned by the sum of the cosets, on
-which `GL₂` acts trivially. The complement of that line is the **Steinberg representation**
-`TauCeti.GL2Steinberg`, of dimension `q`.
+The Borel subgroup $`B` of $`\operatorname{GL}_2(\mathbb{F}_q)` has index $`q + 1`, and
+$`\operatorname{GL}_2` permutes the cosets $`\operatorname{GL}_2 / B` — the points of the projective
+line. The resulting permutation representation $`\mathbb{C}[\operatorname{GL}_2 / B]` has the same
+character as the principal series $`\operatorname{Ind}_B^{\operatorname{GL}_2}(1 \otimes 1)` of
+{module}`TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Basic` at the boundary
+value $`\alpha = \beta = 1`, where it is reducible: it contains the line spanned by the sum of the
+cosets, on which $`\operatorname{GL}_2` acts trivially. The complement of that line is the
+*Steinberg representation* {forward}`TauCeti.GL2Steinberg`, of dimension $`q`.
 
-This file builds it as the augmentation subrepresentation of `ℂ[GL₂ ⧸ B]` — the elements whose
-coefficients sum to zero, of `TauCeti/RepresentationTheory/Augmentation/Basic.lean` — and computes
-its dimension and its character. The character values are the fixed-coset counts less one, and the
-Bruhat decomposition then gives the character-theoretic form of irreducibility: the Steinberg
-character has norm `1` for the character pairing of
-`TauCeti/RepresentationTheory/CharacterTable/Pairing.lean`. Everything proved here is an identity
-between characters; irreducibility itself is not proved here. The splitting of the boundary
-principal series as a representation is `TauCeti.nonempty_iso_GL2PrincipalSeries_self` in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/Boundary.lean`.
+This file builds it as the augmentation subrepresentation of $`\mathbb{C}[\operatorname{GL}_2 / B]`
+— the elements whose coefficients sum to zero, of
+{module}`TauCeti.RepresentationTheory.Augmentation.Basic` — and computes its dimension and its
+character. The character values are the fixed-coset counts less one, and the Bruhat decomposition
+then gives the character-theoretic form of irreducibility: the Steinberg character has norm $`1` for
+the character pairing of {module}`TauCeti.RepresentationTheory.CharacterTable.Pairing`. Everything
+proved here is an identity between characters; irreducibility itself is not proved here. The
+splitting of the boundary principal series as a representation is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.nonempty_iso_GL2PrincipalSeries_self`
+in {module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary`.
 
 ## Main definitions
 
-* `TauCeti.GL2Steinberg`: the Steinberg representation of `GL₂(𝔽_q)`.
-* `TauCeti.GL2SteinbergEquiv`: it carries the augmentation subrepresentation of `ℂ[GL₂ ⧸ B]`, so
-  that consumers can read anything about it off that subrepresentation.
+* {forward}`TauCeti.GL2Steinberg`: the Steinberg representation of
+  $`\operatorname{GL}_2(\mathbb{F}_q)`.
+* {forward}`TauCeti.GL2SteinbergEquiv`: it carries the augmentation subrepresentation of
+  $`\mathbb{C}[\operatorname{GL}_2 / B]`, so that consumers can read anything about it off that
+  subrepresentation.
 
 ## Main statements
 
-* `TauCeti.finrank_GL2Steinberg`: the Steinberg representation has dimension `q`. Its character at
-  the identity is that dimension, by Mathlib's `FDRep.char_one`.
-* `TauCeti.character_GL2Steinberg`: its character at `g` is the number of cosets of `B` fixed by
-  `g`, less one.
-* `TauCeti.character_GL2PrincipalSeries_one_one_eq_character_ofMulAction`: the boundary principal
-  series `TauCeti.GL2PrincipalSeries F 1 1` has the character of `ℂ[GL₂ ⧸ B]`, whence
-  `TauCeti.character_GL2PrincipalSeries_one_one_eq_one_add`: its character is the trivial character
-  `1` plus the Steinberg character.
-* `TauCeti.characterPairing_GL2Steinberg_self`: the Steinberg character has norm `1`, by
-  `TauCeti.characterPairing_ofMulAction_quotient_sub_punit_eq_card_doubleCosetQuotient_sub_one`
+* {forward}`TauCeti.finrank_GL2Steinberg`: the Steinberg representation has dimension $`q`. Its
+  character at the identity is that dimension, by Mathlib's {name}`FDRep.char_one`.
+* {forward}`TauCeti.character_GL2Steinberg`: its character at $`g` is the number of cosets of $`B`
+  fixed by $`g`, less one.
+* {forward}`TauCeti.character_GL2PrincipalSeries_one_one_eq_character_ofMulAction`: the boundary
+  principal series {name}`TauCeti.GL2PrincipalSeries` at $`1, 1` has the character of
+  $`\mathbb{C}[\operatorname{GL}_2 / B]`, whence
+  {forward}`TauCeti.character_GL2PrincipalSeries_one_one_eq_one_add`: its character is the trivial
+  character $`1` plus the Steinberg character.
+* {forward}`TauCeti.characterPairing_GL2Steinberg_self`: the Steinberg character has norm $`1`, by
+  {name}`TauCeti.characterPairing_ofMulAction_quotient_sub_punit_eq_card_doubleCosetQuotient_sub_one`
   and the two double cosets of the Bruhat decomposition.
 
 ## Implementation notes
 
-An object of `FDRep ℂ G` carries a `ℂ`-module in `Type`, while the coset space `GL₂(F) ⧸ B` lies
-in the universe of `F`; `TauCeti.GL2Steinberg` therefore transports the carrier down with
-`FDRep.ofShrink`, exactly as `TauCeti.indFDRep` does for induced representations, so that the
-construction stays universe-polymorphic in `F`. The transport itself is never reasoned about here:
-the dimension and the character below go through the generic transfer lemmas
-`FDRep.finrank_ofShrink` and `FDRep.character_ofShrink`, and `TauCeti.GL2SteinbergEquiv` — the
-comparison equivalence that `FDRep.ofShrinkEquiv` supplies — is public so that consumers can read
-off anything else the same way. It is not a restatement they could do without: the body of
-`TauCeti.GL2Steinberg` is not exposed, so `FDRep.ofShrinkEquiv` does not elaborate at that type
-outside this file.
+An object of {name}`FDRep` over $`\mathbb{C}` carries a $`\mathbb{C}`-module in {lean}`Type`, while
+the coset space $`\operatorname{GL}_2(F) / B` lies in the universe of $`F`;
+{forward}`TauCeti.GL2Steinberg` therefore transports the carrier down with {name}`FDRep.ofShrink`,
+exactly as {name}`TauCeti.indFDRep` does for induced representations, so that the construction stays
+universe-polymorphic in $`F`. The transport itself is never reasoned about here: the dimension and
+the character below go through the generic transfer lemmas {name}`FDRep.finrank_ofShrink` and
+{name}`FDRep.character_ofShrink`, and {forward}`TauCeti.GL2SteinbergEquiv` — the comparison
+equivalence that {name}`FDRep.ofShrinkEquiv` supplies — is public so that consumers can read off
+anything else the same way. It is not a restatement they could do without: the body of
+{forward}`TauCeti.GL2Steinberg` is not exposed, so {name}`FDRep.ofShrinkEquiv` does not elaborate at
+that type outside this file.
 
-`TauCeti.characterPairing_GL2Steinberg_self` carries a `[DecidableEq F]` hypothesis, which the
-other statements do not. It is used, not decorative: `TauCeti.ClassFunction.characterPairing`
-averages over a `Fintype` of the group, and a `Fintype (GL (Fin 2) F)` instance needs decidable
-equality on the matrix entries.
+{forward}`TauCeti.characterPairing_GL2Steinberg_self` carries a {forward_lean}`[DecidableEq F]`
+hypothesis, which the other statements do not. It is used, not decorative:
+{name}`TauCeti.ClassFunction.characterPairing` averages over a {name}`Fintype` of the group, and a
+{name}`Fintype` instance on $`\operatorname{GL}_2(F)` needs decidable equality on the matrix
+entries.
 
 The irreducibility of the Steinberg representation is packaged downstream as
-`TauCeti.simple_GL2Steinberg`, using the norm computed here and Mathlib's
-`FDRep.simple_iff_char_is_norm_one`. That criterion is stated for a coefficient field and a group
-in the same universe, so the downstream theorem necessarily pins `F : Type`; keeping it out of
-this file preserves the universe polymorphism of the construction and character computation. It
-also keeps the fundamental theorem of algebra, needed for the `IsAlgClosed ℂ` instance, out of
-this foundational module.
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.simple_GL2Steinberg`,
+using the norm computed here and Mathlib's
+{name (scope := "Mathlib.RepresentationTheory.FinGroupCharZero")}`FDRep.simple_iff_char_is_norm_one`.
+That criterion is stated for a coefficient field and a group in the same universe, so the downstream
+theorem necessarily pins $`F` to {lean}`Type`; keeping it out of this file preserves the
+universe polymorphism of the construction and character computation. It also keeps the fundamental
+theorem of algebra, needed for the {lean}`IsAlgClosed ℂ` instance, out of this foundational module.
 
 ## References
 
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 5.2.
 -/
 
 public section
@@ -96,33 +107,34 @@ universe u
 
 variable (F : Type u) [Field F] [Fintype F]
 
-/-! ### The definition and the dimension -/
+/-! # The definition and the dimension -/
 
-/-- **The Steinberg representation of `GL₂(𝔽_q)`**: the augmentation subrepresentation of the
-permutation representation `ℂ[GL₂ ⧸ B]` on the cosets of the Borel subgroup, that is, the
-complement of its invariant line. It has dimension `q`, and `ℂ[GL₂ ⧸ B]` has the character of the
-boundary principal series `Ind_B^{GL₂}(1 ⊗ 1)`. -/
+/-- *The Steinberg representation of $`\operatorname{GL}_2(\mathbb{F}_q)`*: the augmentation
+subrepresentation of the permutation representation $`\mathbb{C}[\operatorname{GL}_2 / B]` on the
+cosets of the Borel subgroup, that is, the complement of its invariant line. It has dimension $`q`,
+and $`\mathbb{C}[\operatorname{GL}_2 / B]` has the character of the boundary principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(1 \otimes 1)`. -/
 noncomputable def GL2Steinberg : FDRep ℂ (GL (Fin 2) F) :=
   FDRep.ofShrink (augmentationSubrepresentation ℂ (GL (Fin 2) F)
     (GL (Fin 2) F ⧸ GL2Borel F)).toRepresentation
 
-/-- **The Steinberg representation carries the augmentation subrepresentation of `ℂ[GL₂ ⧸ B]`.**
-Shrinking the carrier to `Type` is a change of model, not of representation, so everything about
-`TauCeti.GL2Steinberg` may be read off the augmentation subrepresentation through this
-equivalence. -/
+/-- *The Steinberg representation carries the augmentation subrepresentation of
+$`\mathbb{C}[\operatorname{GL}_2 / B]`.* Shrinking the carrier to {lean}`Type` is a change of model,
+not of representation, so everything about {name}`TauCeti.GL2Steinberg` may be read off the
+augmentation subrepresentation through this equivalence. -/
 noncomputable def GL2SteinbergEquiv : Representation.Equiv (GL2Steinberg F).ρ
     (augmentationSubrepresentation ℂ (GL (Fin 2) F)
       (GL (Fin 2) F ⧸ GL2Borel F)).toRepresentation :=
   FDRep.ofShrinkEquiv _
 
-/-- **The projective line over `𝔽_q` has `q + 1` points**, against a chosen `Fintype` structure on
-the coset space. This is `TauCeti.GL2Borel.index_eq` at the `Fintype.card` spelling that the
-dimension computation below rewrites with. -/
+/-- *The projective line over $`\mathbb{F}_q` has $`q + 1` points*, against a chosen {name}`Fintype`
+structure on the coset space. This is {name}`TauCeti.GL2Borel.index_eq` at the {name}`Fintype.card`
+spelling that the dimension computation below rewrites with. -/
 private theorem fintypeCard_quotient_gl2Borel [Fintype (GL (Fin 2) F ⧸ GL2Borel F)] :
     Fintype.card (GL (Fin 2) F ⧸ GL2Borel F) = Fintype.card F + 1 := by
   rw [← Nat.card_eq_fintype_card, ← Subgroup.index_eq_card, GL2Borel.index_eq]
 
-/-- **The Steinberg representation has dimension `q`**, one less than the `q + 1` points of the
+/-- *The Steinberg representation has dimension $`q`*, one less than the $`q + 1` points of the
 projective line. -/
 @[simp]
 theorem finrank_GL2Steinberg : Module.finrank ℂ (GL2Steinberg F) = Fintype.card F := by
@@ -131,11 +143,11 @@ theorem finrank_GL2Steinberg : Module.finrank ℂ (GL2Steinberg F) = Fintype.car
     fintypeCard_quotient_gl2Borel]
   omega
 
-/-! ### The character -/
+/-! # The character -/
 
-/-- **The Steinberg character counts fixed points on the projective line, less one.** The
-permutation character of `ℂ[GL₂ ⧸ B]` is the number of cosets fixed by `g`, and the invariant line
-accounts for exactly `1` of it. -/
+/-- *The Steinberg character counts fixed points on the projective line, less one.* The permutation
+character of $`\mathbb{C}[\operatorname{GL}_2 / B]` is the number of cosets fixed by {lean}`g`, and
+the invariant line accounts for exactly $`1` of it. -/
 @[simp]
 theorem character_GL2Steinberg (g : GL (Fin 2) F) :
     (GL2Steinberg F).character g
@@ -143,13 +155,14 @@ theorem character_GL2Steinberg (g : GL (Fin 2) F) :
   rw [GL2Steinberg, FDRep.character_ofShrink, character_augmentationSubrepresentation,
     char_ofMulAction]
 
-/-! ### The character of the boundary principal series -/
+/-! # The character of the boundary principal series -/
 
-/-- **The boundary principal series has the character of the permutation representation on the
-projective line.** At `α = β = 1` the character of `Ind_B^{GL₂}(1 ⊗ 1)` is the character of
-`ℂ[GL₂ ⧸ B]`, because inducing the trivial character of `B` is inducing the trivial
-representation. The two representations are only shown to have the same character here, not
-identified. -/
+/-- *The boundary principal series has the character of the permutation representation on the
+projective line.* At $`\alpha = \beta = 1` the character of
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(1 \otimes 1)` is the character of
+$`\mathbb{C}[\operatorname{GL}_2 / B]`, because inducing the trivial character of $`B` is inducing
+the trivial representation. The two representations are only shown to have the same character here,
+not identified. -/
 theorem character_GL2PrincipalSeries_one_one_eq_character_ofMulAction (g : GL (Fin 2) F) :
     (GL2PrincipalSeries F 1 1).character g
       = (Representation.ofMulAction ℂ (GL (Fin 2) F) (GL (Fin 2) F ⧸ GL2Borel F)).character g := by
@@ -163,10 +176,12 @@ theorem character_GL2PrincipalSeries_one_one_eq_character_ofMulAction (g : GL (F
     Subgroup.indClassFun_ofFDRep_character, character_indFDRep, FDRep.of_ρ', char_ind_trivial,
     char_ofMulAction]
 
-/-- **The character of the boundary principal series is `1` plus the Steinberg character.** The
-`1` is the trivial character, carried by the invariant line of `ℂ[GL₂ ⧸ B]`. This is the
-character-theoretic form of the two-constituent splitting; the corresponding isomorphism of
-representations is `TauCeti.nonempty_iso_GL2PrincipalSeries_self`. -/
+/-- *The character of the boundary principal series is $`1` plus the Steinberg character.* The $`1`
+is the trivial character, carried by the invariant line of $`\mathbb{C}[\operatorname{GL}_2 / B]`.
+This is the character-theoretic form of the two-constituent splitting; the corresponding isomorphism
+of representations is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.nonempty_iso_GL2PrincipalSeries_self`.
+-/
 @[simp]
 theorem character_GL2PrincipalSeries_one_one_eq_one_add (g : GL (Fin 2) F) :
     (GL2PrincipalSeries F 1 1).character g = 1 + (GL2Steinberg F).character g := by
@@ -174,16 +189,17 @@ theorem character_GL2PrincipalSeries_one_one_eq_one_add (g : GL (Fin 2) F) :
     char_ofMulAction]
   ring
 
-/-! ### The norm of the Steinberg character -/
+/-! # The norm of the Steinberg character -/
 
 section Pairing
 
 variable [DecidableEq F]
 
-/-- **The Steinberg character has norm `1`.** This is the character-theoretic form of the
-irreducibility of the Steinberg representation; `TauCeti.simple_GL2Steinberg` in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/Boundary.lean` packages it as
-`CategoryTheory.Simple`. -/
+/-- *The Steinberg character has norm $`1`.* This is the character-theoretic form of the
+irreducibility of the Steinberg representation;
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary")}`TauCeti.simple_GL2Steinberg`
+in {Lean.Doc.module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.Boundary` packages it
+as {name}`CategoryTheory.Simple`. -/
 @[simp]
 theorem characterPairing_GL2Steinberg_self :
     characterPairing (ofFDRep (GL2Steinberg F)) (ofFDRep (GL2Steinberg F)) = 1 := by

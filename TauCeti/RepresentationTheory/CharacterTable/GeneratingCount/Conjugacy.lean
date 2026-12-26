@@ -8,6 +8,8 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GeneratingCount.Basic
 public import TauCeti.Algebra.Group.Subgroup.Conjugates
 
+set_option doc.verso true
+
 /-!
 # Generating counts grouped by subgroup conjugacy
 
@@ -21,7 +23,7 @@ an ambient class to a subgroup need not give a single class of that subgroup.
 
 ## References
 
-* S. K. Lando and A. K. Zvonkin, *Graphs on Surfaces and Their Applications* (2004), §5.3.
+* S. K. Lando and A. K. Zvonkin, _Graphs on Surfaces and Their Applications_ (2004), §5.3.
 -/
 
 public section
@@ -60,10 +62,10 @@ ambient conjugacy classes. -/
     (fun p ↦ (hmem p).symm)).symm
 
 open scoped Classical in
-/-- The product-one triples in `H` are counted by conjugacy classes of subgroups of `H`.
-The multiplicity of `K ≤ H` is `[H : N_H(K)]`, so the subgroup-index bookkeeping is
-`[H : K] = [H : N_H(K)] * [N_H(K) : K]`, not a weight of `[H : K]`. The three entry
-classes remain classes of the ambient group `G`. -/
+/-- The product-one triples in {lean}`H` are counted by conjugacy classes of subgroups of {lean}`H`.
+The multiplicity of $`K \le H` is $`[H : N_H(K)]`, so the subgroup-index bookkeeping is
+$`[H : K] = [H : N_H(K)] \cdot [N_H(K) : K]`, not a weight of $`[H : K]`. The three entry
+classes remain classes of the ambient group {lean}`G`. -/
 theorem card_productOneTriplesIn_eq_sum_conjugacy_generating
     (C0 C1 Cinf : ConjClasses G) (H : Subgroup G) :
     (productOneTriplesIn C0 C1 Cinf H).card =

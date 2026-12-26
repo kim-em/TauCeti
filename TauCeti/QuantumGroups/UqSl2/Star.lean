@@ -8,50 +8,59 @@ module
 public import TauCeti.Algebra.HopfAlgebra.Star
 public import TauCeti.Algebra.Star.ConjOpposite
 public import TauCeti.QuantumGroups.UqSl2.Antipode
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The compact real form of `U_q(sl₂)`
+# The compact real form of $`U_q(sl_2)`
 
-For a real parameter `q`, the quantized enveloping algebra `UqSl2 q` carries the star structure
-of its compact real form: the conjugate-linear antimultiplicative involution with
+For a real parameter $`q`, the quantized enveloping algebra
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q` carries the star structure of its compact real form:
+the conjugate-linear antimultiplicative involution with
 
-`K* = K`, `E* = K F`, `F* = E K⁻¹` (and hence `(K⁻¹)* = K⁻¹`).
+$`K^* = K`, $`E^* = K F`, $`F^* = E K^{-1}` (and hence $`(K^{-1})^* = K^{-1}`).
 
 These assignments respect the defining relations because the relations have real coefficients:
-`K F K = q² K K F` and `E = q⁻² K E K⁻¹` are the conjugated forms of the `K E` and `K F`
-relations, and `K F E K⁻¹ = F E` turns the starred commutator back into `E F - F E`.
+$`K F K = q^2 K K F` and $`E = q^{-2} K E K^{-1}` are the conjugated forms of the $`K E` and $`K F`
+relations, and $`K F E K^{-1} = F E` turns the starred commutator back into $`E F - F E`.
 
-For a real nonzero `q`, the star structure is compatible with the Hopf structure: the coproduct
-is a star homomorphism, `Δ(x*) = Δ(x)*`, so `UqSl2 q` is a Hopf star algebra. The general theory
-of Hopf star algebras then gives `ε(x*) = conj (ε x)` and `S(S(x*)*) = x`; consequently the
-inverse of the antipode is `x ↦ S(x*)*`. This is the structure with respect to which invariant inner
-products on its modules are defined, and through which its finite-dimensional modules are compared
-with the unitary corepresentations of the compact quantum group `SU_q(2)`.
+For a real nonzero $`q`, the star structure is compatible with the Hopf structure: the coproduct is
+a star homomorphism, $`\Delta(x^*) = \Delta(x)^*`, so {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q`
+is a Hopf star algebra. The general theory of Hopf star algebras then gives
+$`\varepsilon(x^*) = \operatorname{conj}(\varepsilon(x))` and $`S(S(x^*)^*) = x`; consequently the
+inverse of the antipode is $`x \mapsto S(x^*)^*`. This is the structure with respect to which
+invariant inner products on its modules are defined, and through which its finite-dimensional
+modules are compared with the unitary corepresentations of the compact quantum group
+$`\operatorname{SU}_q(2)`.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.instStarRing`: for a real parameter `q`, the star structure with `K* = K`,
-  `E* = K F` and `F* = E K⁻¹`; it is conjugate-linear (`TauCeti.UqSl2.instStarModule`).
-* `TauCeti.UqSl2.instStarCoalgebra`: for a real nonzero parameter `q`, the coproduct is a star
-  homomorphism, making `UqSl2 q` a Hopf star algebra.
+* {forward}`TauCeti.UqSl2.instStarRing`: for a real parameter $`q`, the star structure with
+  $`K^* = K`, $`E^* = K F` and $`F^* = E K^{-1}`; it is conjugate-linear
+  ({forward}`TauCeti.UqSl2.instStarModule`).
+* {forward}`TauCeti.UqSl2.instStarCoalgebra`: for a real nonzero parameter $`q`, the coproduct is a
+  star homomorphism, making {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q` a Hopf star algebra.
 
 ## Main results
 
-* `TauCeti.UqSl2.star_e`, `star_f`, `star_k`, `star_kInv`: the star of the generators.
-* `TauCeti.UqSl2.star_antipode_star`: the inverse of the antipode is `x ↦ S(x*)*`.
+* {forward}`TauCeti.UqSl2.star_e`, {forward (full := TauCeti.UqSl2.star_f)}`star_f`,
+  {forward (full := TauCeti.UqSl2.star_k)}`star_k`,
+  {forward (full := TauCeti.UqSl2.star_kInv)}`star_kInv`: the star of the generators.
+* {forward}`TauCeti.UqSl2.star_antipode_star`: the inverse of the antipode is $`x \mapsto S(x^*)^*`.
 
 ## Implementation notes
 
-A conjugate-linear antimultiplicative map out of `UqSl2 q` is obtained from the universal property
-of the presentation as a complex algebra map into the opposite algebra on which complex scalars
-act through complex conjugation, `TauCeti.ConjOpposite`.
+A conjugate-linear antimultiplicative map out of {forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q` is
+obtained from the universal property of the presentation as a complex algebra map into the opposite
+algebra on which complex scalars act through complex conjugation, {name}`TauCeti.ConjOpposite`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Chapter 3, for the real forms of `U_q(sl₂)` and their Hopf star structures, there stated for
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Chapter 3, for the real forms of $`U_q(sl_2)` and their Hopf star structures, there stated for
   a different coproduct convention.
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the rank-one Hopf convention.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the rank-one Hopf convention.
 -/
 
 public section
@@ -111,8 +120,9 @@ private theorem starFun_generator (g : Generator) :
     starFun q (generator q g) = ofConj ((starTuple q).toFun g) := by
   simp only [starFun, lift_generator]
 
-/-- For a real parameter `q`, the star structure of the compact real form of `UqSl2 q`: the
-conjugate-linear antimultiplicative involution with `K* = K`, `E* = K F` and `F* = E K⁻¹`. -/
+/-- For a real parameter {lean}`q`, the star structure of the compact real form of {lean}`UqSl2 q`:
+the conjugate-linear antimultiplicative involution with $`K^* = K`, $`E^* = K F` and
+$`F^* = E K^{-1}`. -/
 @[no_expose]
 noncomputable instance instStarRing : StarRing (UqSl2 q) where
   star := starFun q
@@ -131,25 +141,25 @@ noncomputable instance instStarRing : StarRing (UqSl2 q) where
 instance instStarModule : StarModule ℂ (UqSl2 q) where
   star_smul := starFun_smul q
 
-/-- The star structure is `starFun`, by definition of the instance. -/
+/-- The star structure is {name}`starFun`, by definition of the instance. -/
 private theorem star_eq_starFun (x : UqSl2 q) : star x = starFun q x := rfl
 
-/-- The star of the raising generator is `E* = K F`. -/
+/-- The star of the raising generator is $`E^* = K F`. -/
 @[simp]
 theorem star_e : star (e q) = k q * f q := by
   simp [star_eq_starFun, starFun_generator, starTuple, ofConj_toConj]
 
-/-- The star of the lowering generator is `F* = E K⁻¹`. -/
+/-- The star of the lowering generator is $`F^* = E K^{-1}`. -/
 @[simp]
 theorem star_f : star (f q) = e q * kInv q := by
   simp [star_eq_starFun, starFun_generator, starTuple, ofConj_toConj]
 
-/-- The weight generator is self-adjoint: `K* = K`. -/
+/-- The weight generator is self-adjoint: $`K^* = K`. -/
 @[simp]
 theorem star_k : star (k q) = k q := by
   simp [star_eq_starFun, starFun_generator, starTuple, ofConj_toConj]
 
-/-- The inverse weight generator is self-adjoint: `(K⁻¹)* = K⁻¹`. -/
+/-- The inverse weight generator is self-adjoint: $`(K^{-1})^* = K^{-1}`. -/
 @[simp]
 theorem star_kInv : star (kInv q) = kInv q := by
   simp [star_eq_starFun, starFun_generator, starTuple, ofConj_toConj]
@@ -158,8 +168,8 @@ theorem star_kInv : star (kInv q) = kInv q := by
 
 variable [Fact (q ≠ 0)]
 
-/-- For a real nonzero `q`, the coproduct is a star homomorphism, `Δ(x*) = Δ(x)*`, so `UqSl2 q`
-is a Hopf star algebra. -/
+/-- For a real nonzero {lean}`q`, the coproduct is a star homomorphism,
+$`\Delta(x^*) = \Delta(x)^*`, so {lean}`UqSl2 q` is a Hopf star algebra. -/
 instance instStarCoalgebra : StarCoalgebra ℂ (UqSl2 q) where
   comul_star x := by
     induction x using UqSl2.induction with
@@ -170,7 +180,7 @@ instance instStarCoalgebra : StarCoalgebra ℂ (UqSl2 q) where
     | add a b ha hb => simp only [star_add, map_add, ha, hb]
     | mul a b ha hb => simp only [star_mul, Bialgebra.comul_mul, ha, hb]
 
-/-- The inverse of the antipode is `x ↦ S(x*)*`. -/
+/-- The inverse of the antipode is $`x \mapsto S(x^*)^*`. -/
 theorem star_antipode_star (x : UqSl2 q) :
     star (antipode ℂ (star x)) = (antipodeEquiv q).symm (MulOpposite.op x) := by
   rw [eq_comm, AlgEquiv.symm_apply_eq, antipodeEquiv_apply,

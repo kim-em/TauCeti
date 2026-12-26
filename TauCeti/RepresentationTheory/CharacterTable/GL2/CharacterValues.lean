@@ -15,58 +15,66 @@ public import TauCeti.RepresentationTheory.CharacterTable.GL2.Steinberg
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveLine
 -- The boundary principal-series row is the general principal-series row at `α = β = 1`.
 public import TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.CharacterValues
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Steinberg character of `GL₂(𝔽_q)` on the four families of conjugacy classes
+# The Steinberg character of $`\operatorname{GL}_2(\mathbb{F}_q)` on the four families of conjugacy
+classes
 
-`TauCeti.character_GL2Steinberg` computes the Steinberg character of `GL₂(𝔽_q)` at `g` as the
-number of points of the projective line fixed by `g`, less one. The conjugacy classes of `GL₂(𝔽_q)`
-fall into four families, and
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjectiveLine.lean` counts the fixed points of a
-representative of each: `q + 1` for a **central** scalar matrix, `2` for a **split semisimple**
-diagonal matrix with distinct entries, `1` for a **non-semisimple** Jordan block, and `0` for an
-**elliptic** element of the non-split torus that does not come from `F`. This file reads off the
-resulting row of the character table,
+{name}`TauCeti.character_GL2Steinberg` computes the Steinberg character of
+$`\operatorname{GL}_2(\mathbb{F}_q)` at $`g` as the number of points of the projective line fixed by
+$`g`, less one. The conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_q)` fall into four
+families, and {module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveLine` counts the
+fixed points of a representative of each: $`q + 1` for a *central* scalar matrix, $`2` for a *split
+semisimple* diagonal matrix with distinct entries, $`1` for a *non-semisimple* Jordan block, and
+$`0` for an *elliptic* element of the non-split torus that does not come from $`F`. This file reads
+off the resulting row of the character table,
 
-`χ_St = q`, `1`, `0`, `-1`
+$`\chi_{\mathrm{St}} = q`, $`1`, $`0`, $`-1`
 
 on the four families, together with the row of the boundary principal series
-`Ind_B^{GL₂}(1 ⊗ 1) = 1 + χ_St`, which is `q + 1`, `2`, `1`, `0` — the fixed-point counts
-themselves, as they must be for a permutation character.
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(1 \otimes 1) = 1 + \chi_{\mathrm{St}}`, which is
+$`q + 1`, $`2`, $`1`, $`0` — the fixed-point counts themselves, as they must be for a permutation
+character.
 
-That these four values determine the Steinberg character outright is a statement about the
-conjugacy classes, not about the representation: every element of `GL₂(𝔽_q)` is conjugate to one of
-the four representatives (`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean`
-classifies the classes by trace and determinant, and the elliptic normal form is the one that needs
-the quadratic extension), and a character is a class function. That exhaustion is
-`TauCeti.exists_isConj_normalForm` of
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/NormalForm.lean`; it is not invoked here, the
-values below being stated at the normal forms themselves.
+That these four values determine the Steinberg character outright is a statement about the conjugacy
+classes, not about the representation: every element of $`\operatorname{GL}_2(\mathbb{F}_q)` is
+conjugate to one of the four representatives
+({module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes` classifies the
+classes by trace and determinant, and the elliptic normal form is the one that needs the quadratic
+extension), and a character is a class function. That exhaustion is
+{name (scope := "TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm")}`TauCeti.exists_isConj_normalForm`
+of {module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm`; it is not invoked
+here, the values below being stated at the normal forms themselves.
 
 ## Main results
 
-* `TauCeti.character_GL2Steinberg_scalar`, `TauCeti.character_GL2Steinberg_diagGL`,
-  `TauCeti.character_GL2Steinberg_jordanGL` and
-  `TauCeti.character_GL2Steinberg_gl2NonSplitTorusHom`: the Steinberg character takes the values
-  `q`, `1`, `0` and `-1` on the four families.
-* `TauCeti.character_GL2PrincipalSeries_one_one_scalar` and its three companions: the character of
-  the boundary principal series takes the values `q + 1`, `2`, `1` and `0`.
+* {forward}`TauCeti.character_GL2Steinberg_scalar`,
+  {forward}`TauCeti.character_GL2Steinberg_diagGL`,
+  {forward}`TauCeti.character_GL2Steinberg_jordanGL` and
+  {forward}`TauCeti.character_GL2Steinberg_gl2NonSplitTorusHom`: the Steinberg character takes the
+  values $`q`, $`1`, $`0` and $`-1` on the four families.
+* {forward}`TauCeti.character_GL2PrincipalSeries_one_one_scalar` and its three companions: the
+  character of the boundary principal series takes the values $`q + 1`, $`2`, $`1` and $`0`.
 
-None of those eight values is a `simp` lemma. `TauCeti.character_GL2Steinberg` is itself `@[simp]`,
-so `simp` rewrites the left-hand side of each of them to a fixed-coset count, and then, `F` being
-finite, on to a `Fintype.card` by `Nat.card_eq_fintype_card`; so none of the eight is in
-`simp`-normal form.
+None of those eight values is a {tactic}`simp` lemma. {name}`TauCeti.character_GL2Steinberg` is
+itself {attr}`@[simp]`, so {tactic}`simp` rewrites the left-hand side of each of them to a
+fixed-coset count, and then, $`F` being finite, on to a {name}`Fintype.card` by
+{name}`Nat.card_eq_fintype_card`; so none of the eight is in {tactic}`simp`-normal form.
 
 For a matrix with irreducible characteristic polynomial,
-`Matrix.GeneralLinearGroup.character_GL2Steinberg_of_irreducible_charpoly` simplifies its
-Steinberg character to `-1` before the fixed-coset expansion. This applies directly to every
+{forward}`Matrix.GeneralLinearGroup.character_GL2Steinberg_of_irreducible_charpoly` simplifies its
+Steinberg character to $`-1` before the fixed-coset expansion. This applies directly to every
 such matrix over a finite field.
 
 ## References
 
-This supplies the Steinberg row of the character-value formulas for `GL₂(𝔽_q)`. See also W. Fulton
-and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2, and C. Bonnafé,
-*Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
+This supplies the Steinberg row of the character-value formulas for
+$`\operatorname{GL}_2(\mathbb{F}_q)`. See also W. Fulton and J. Harris, _Representation Theory: A
+First Course_, GTM 129, §5.2, and C. Bonnafé, _Representations of
+$`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
 -/
 
 public section
@@ -81,8 +89,8 @@ variable {F : Type u} [Field F] [Fintype F]
 
 /-! ### The Steinberg character -/
 
-/-- **The Steinberg character at a central element is `q`.** A scalar matrix fixes every point of
-the projective line, so the permutation character is `q + 1` and the invariant line accounts for
+/-- *The Steinberg character at a central element is $`q`.* A scalar matrix fixes every point of
+the projective line, so the permutation character is $`q + 1` and the invariant line accounts for
 one of it. -/
 theorem character_GL2Steinberg_scalar (u : Fˣ) :
     (GL2Steinberg F).character (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
@@ -91,15 +99,15 @@ theorem character_GL2Steinberg_scalar (u : Fˣ) :
   push_cast
   ring
 
-/-- **The Steinberg character at a split semisimple element is `1`.** A diagonal matrix with
+/-- *The Steinberg character at a split semisimple element is $`1`.* A diagonal matrix with
 distinct entries fixes exactly the two coordinate axes. -/
 theorem character_GL2Steinberg_diagGL {a b : Fˣ} (hab : a ≠ b) :
     (GL2Steinberg F).character (Matrix.GeneralLinearGroup.diagonal ![a, b]) = 1 := by
   rw [character_GL2Steinberg, GL2Borel.natCard_fixedCosets_diagGL hab]
   norm_num
 
-/-- **The Steinberg character at a non-semisimple element is `0`.** A Jordan block fixes exactly the
-line of its single eigenvector, so the permutation character is `1` and the invariant line is all
+/-- *The Steinberg character at a non-semisimple element is $`0`.* A Jordan block fixes exactly the
+line of its single eigenvector, so the permutation character is $`1` and the invariant line is all
 of it. -/
 theorem character_GL2Steinberg_jordanGL (a : Fˣ) {b : F} (hb : b ≠ 0) :
     (GL2Steinberg F).character (jordanGL a b) = 0 := by
@@ -110,9 +118,9 @@ section Elliptic
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **The Steinberg character at an elliptic element is `-1`.** An element of the non-split torus
-coming from `E ∖ F` has no eigenline over `F`, so it fixes no point of the projective line at all
-and only the invariant line contributes. -/
+/-- *The Steinberg character at an elliptic element is $`-1`.* An element of the non-split torus
+coming from $`E \setminus F` has no eigenline over {lean}`F`, so it fixes no point of the projective
+line at all and only the invariant line contributes. -/
 theorem character_GL2Steinberg_gl2NonSplitTorusHom {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
     (GL2Steinberg F).character (GL2NonSplitTorusHom F E x) = -1 := by
@@ -123,26 +131,26 @@ end Elliptic
 
 /-! ### The boundary principal series
 
-At `α = β = 1` the principal series is the permutation representation of the projective line, so
-its character is the fixed-point count itself: one more than the Steinberg value. These four
-values are the general principal-series row
-(`TauCeti/RepresentationTheory/CharacterTable/GL2/PrincipalSeries/CharacterValues.lean`) at the
-trivial pair of characters, and are read off it rather than proved a second time. -/
+At $`\alpha = \beta = 1` the principal series is the permutation representation of the projective
+line, so its character is the fixed-point count itself: one more than the Steinberg value. These
+four values are the general principal-series row
+({Lean.Doc.module}`TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.CharacterValues`)
+at the trivial pair of characters, and are read off it rather than proved a second time. -/
 
-/-- The boundary principal series has character `q + 1` at a central element. -/
+/-- The boundary principal series has character $`q + 1` at a central element. -/
 theorem character_GL2PrincipalSeries_one_one_scalar (u : Fˣ) :
     (GL2PrincipalSeries F 1 1).character (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
       (Fintype.card F : ℂ) + 1 := by
   rw [character_GL2PrincipalSeries_scalar]
   simp
 
-/-- The boundary principal series has character `2` at a split semisimple element. -/
+/-- The boundary principal series has character $`2` at a split semisimple element. -/
 theorem character_GL2PrincipalSeries_one_one_diagGL {a b : Fˣ} (hab : a ≠ b) :
     (GL2PrincipalSeries F 1 1).character (Matrix.GeneralLinearGroup.diagonal ![a, b]) = 2 := by
   rw [character_GL2PrincipalSeries_diagGL _ _ hab]
   norm_num
 
-/-- The boundary principal series has character `1` at a non-semisimple element. -/
+/-- The boundary principal series has character $`1` at a non-semisimple element. -/
 theorem character_GL2PrincipalSeries_one_one_jordanGL (a : Fˣ) {b : F} (hb : b ≠ 0) :
     (GL2PrincipalSeries F 1 1).character (jordanGL a b) = 1 := by
   rw [character_GL2PrincipalSeries_jordanGL _ _ a hb]
@@ -152,7 +160,7 @@ section Elliptic
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- The boundary principal series has character `0` at an elliptic element: no point of the
+/-- The boundary principal series has character $`0` at an elliptic element: no point of the
 projective line is fixed, so the permutation character vanishes. -/
 theorem character_GL2PrincipalSeries_one_one_gl2NonSplitTorusHom {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
@@ -164,8 +172,8 @@ end Elliptic
 end TauCeti
 
 open TauCeti in
-/-- The Steinberg character on an element of `GL₂` over a finite field with irreducible
-characteristic polynomial has value `-1`. -/
+/-- The Steinberg character on an element of $`\operatorname{GL}_2` over a finite field with
+irreducible characteristic polynomial has value $`-1`. -/
 @[simp high]
 theorem Matrix.GeneralLinearGroup.character_GL2Steinberg_of_irreducible_charpoly {F : Type*}
     [Field F] [Fintype F] (g : GL (Fin 2) F) (hg : Irreducible g.val.charpoly) :

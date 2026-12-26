@@ -12,27 +12,31 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm
 import TauCeti.FieldTheory.Quadratic
 import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.RingTheory.RootsOfUnity.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character table of `GL₂(𝔽₂)`
+# The character table of $`\operatorname{GL}_2(\mathbb{F}_2)`
 
 Over a field with two elements the principal-series family is empty, and the cuspidal
 character has degree one. This file computes the full table, not just the degrees, from
-`TauCeti.GL2CharacterTable` and the existing character-value formulas. Its columns are the
+{name}`TauCeti.GL2CharacterTable` and the existing character-value formulas. Its columns are the
 identity, the nonidentity unipotent class, and the elliptic class, labelled respectively by
-`1`, `(X - 1)²`, and `X² + X + 1` through `TauCeti.conjClassesGLFinTwoEquiv`.
-The rows are the trivial, cuspidal, and Steinberg characters, with degrees `1, 1, 2`.
-Thus the matrix is the familiar table of `S₃`, with columns of sizes `1, 3, 2`.
+$`1`, $`(X - 1)^2`, and $`X^2 + X + 1` through {name}`TauCeti.conjClassesGLFinTwoEquiv`.
+The rows are the trivial, cuspidal, and Steinberg characters, with degrees $`1, 1, 2`.
+Thus the matrix is the familiar table of $`S_3`, with columns of sizes $`1, 3, 2`.
 
 ## Main results
 
-* `TauCeti.bijective_gl2FieldTwoClassIndex`: the three columns exhaust the conjugacy classes.
-* `TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldTwoCharacterTable`: the
-  parametrized table is the explicit `3 × 3` matrix after enumerating its rows.
+* {forward}`TauCeti.bijective_gl2FieldTwoClassIndex`: the three columns exhaust the conjugacy
+  classes.
+* {forward}`TauCeti.exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldTwoCharacterTable`: the
+  parametrized table is the explicit $`3 \times 3` matrix after enumerating its rows.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
 -/
 
 public section
@@ -41,8 +45,8 @@ open Matrix
 
 namespace TauCeti
 
-/-- The three class labels of `GL₂(𝔽₂)`: the identity, the nonidentity unipotent class,
-and the elliptic class with characteristic polynomial `X² + X + 1`. -/
+/-- The three class labels of $`\operatorname{GL}_2(\mathbb{F}_2)`: the identity, the nonidentity
+unipotent class, and the elliptic class with characteristic polynomial $`X^2 + X + 1`. -/
 def gl2FieldTwoClassIndex (F : Type*) [Field F] : Fin 3 → Fˣ ⊕ F × Fˣ :=
   ![.inl 1, .inr (0, 1), .inr (1, 1)]
 
@@ -52,12 +56,12 @@ theorem gl2FieldTwoClassIndex_apply (F : Type*) [Field F] (j : Fin 3) :
     gl2FieldTwoClassIndex F j = ![.inl 1, .inr (0, 1), .inr (1, 1)] j :=
   (rfl)
 
-/-- The character table of `GL₂(𝔽₂)`, with rows trivial, cuspidal, and Steinberg,
-and columns identity, nonidentity unipotent, and elliptic. -/
+/-- The character table of $`\operatorname{GL}_2(\mathbb{F}_2)`, with rows trivial, cuspidal, and
+Steinberg, and columns identity, nonidentity unipotent, and elliptic. -/
 noncomputable def gl2FieldTwoCharacterTable : Matrix (Fin 3) (Fin 3) ℂ :=
   !![1, 1, 1; 1, -1, 1; 2, 0, -1]
 
-/-- The entries of the character table of `GL₂(𝔽₂)`. -/
+/-- The entries of the character table of $`\operatorname{GL}_2(\mathbb{F}_2)`. -/
 @[simp]
 theorem gl2FieldTwoCharacterTable_apply (i j : Fin 3) :
     gl2FieldTwoCharacterTable i j = !![1, 1, 1; 1, -1, 1; 2, 0, -1] i j :=
@@ -67,7 +71,8 @@ section Columns
 
 variable {F : Type*} [Field F] [Fintype F]
 
-/-- The column labels list every conjugacy class of `GL₂(𝔽₂)` exactly once. -/
+/-- The column labels list every conjugacy class of $`\operatorname{GL}_2(\mathbb{F}_2)` exactly
+once. -/
 theorem bijective_gl2FieldTwoClassIndex (hF : Fintype.card F = 2) :
     Function.Bijective (gl2FieldTwoClassIndex F) := by
   refine Function.Injective.bijective_of_nat_card_le (fun i j h => ?_) ?_
@@ -87,7 +92,7 @@ private theorem fieldTwo_facts (hF : Fintype.card F = 2) :
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- The quadratic extension contains a root of `X² + X + 1`, outside the base field. -/
+/-- The quadratic extension contains a root of $`X^2 + X + 1`, outside the base field. -/
 private theorem exists_fieldTwo_root (hF : Fintype.card F = 2) :
     ∃ u : Eˣ, (u : E) * u = u + 1 ∧ (u : E) ∉ Set.range (algebraMap F E) := by
   obtain ⟨-, hroot⟩ := fieldTwo_facts hF
@@ -131,7 +136,7 @@ private theorem character_fieldTwoNormalForm (hF : Fintype.card F = 2) {u : Eˣ}
     ClassFunction.eq_of_isConj (ClassFunction.ofFDRep V)
       (isConj_fieldTwoNormalForm hF hu hout j)
 
-/-- A general-position character of the extension takes primitive cube-root values at `u`. -/
+/-- A general-position character of the extension takes primitive cube-root values at {lean}`u`. -/
 private theorem fieldTwo_cuspidal_value (hF : Fintype.card F = 2) {u : Eˣ}
     (hu : (u : E) * u = u + 1) (hout : (u : E) ∉ Set.range (algebraMap F E))
     (θ : Eˣ →* ℂˣ) (hθ : θ.comp (powMonoidHom (Fintype.card F)) ≠ θ) :
@@ -210,9 +215,9 @@ private theorem exists_fieldTwo_row (hF : Fintype.card F = 2) (i : GL2CharacterP
         fieldTwo_cuspidal_value hF hu hout θ.val θ.property]
       norm_num
 
-/-- The full character table of `GL₂(𝔽₂)`: for any quadratic extension, an enumeration of
-its irreducible parameters gives the explicit matrix, with the columns labelled by
-`TauCeti.gl2FieldTwoClassIndex`. -/
+/-- The full character table of $`\operatorname{GL}_2(\mathbb{F}_2)`: for any quadratic extension,
+an enumeration of its irreducible parameters gives the explicit matrix, with the columns labelled by
+{name}`TauCeti.gl2FieldTwoClassIndex`. -/
 theorem exists_equiv_submatrix_GL2CharacterTable_eq_gl2FieldTwoCharacterTable
     (hF : Fintype.card F = 2) :
     ∃ e : Fin 3 ≃ GL2CharacterParam F E,

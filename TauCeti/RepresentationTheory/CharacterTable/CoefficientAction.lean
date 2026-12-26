@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.BaseChange
 import TauCeti.RepresentationTheory.FDRep.Basic
 
+set_option doc.verso true
+
 /-!
 # Changing coefficients of virtual characters
 
@@ -19,12 +21,12 @@ transport automorphisms of a splitting field to complex virtual characters.
 The construction works over arbitrary fields and for representations of arbitrary monoids;
 changing coefficients is additive and respects scalar extension.
 
-The preservation of virtual characters uses `Representation.character_baseChange`.
+The preservation of virtual characters uses {name}`Representation.character_baseChange`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), §12.4.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 9.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), §12.4.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 9.
 -/
 
 public section

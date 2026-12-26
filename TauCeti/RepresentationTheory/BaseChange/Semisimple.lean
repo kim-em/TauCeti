@@ -22,29 +22,34 @@ import TauCeti.RepresentationTheory.Irreducible.Absolute.BaseChange
 import TauCeti.RepresentationTheory.Irreducible.Absolute.RankOne
 import TauCeti.RepresentationTheory.Semisimple
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple representations under base change
 
-Let `k` be a perfect field and `ρ` a finite-dimensional semisimple representation of a monoid `G`
-over `k`. Then for every field extension `L / k` the base change `L ⊗[k] ρ` is semisimple
-(`Representation.isSemisimpleRepresentation_baseChange`). The continuous version is in
-`TauCeti.RepresentationTheory.Continuous.BaseChangeSemisimple`.
+Let $`k` be a perfect field and $`\rho` a finite-dimensional semisimple representation of a monoid
+$`G` over $`k`. Then for every field extension $`L / k` the base change $`L \otimes_{k} \rho` is
+semisimple ({forward}`Representation.isSemisimpleRepresentation_baseChange`). The continuous version
+is in {module -checked}`TauCeti.RepresentationTheory.Continuous.BaseChangeSemisimple`.
 
-The proof applies `TauCeti.isSemisimpleModule_tensorProduct_of_perfectField` to the image `B` of
-`k[G]` in `End_k(V)`, with `V` as a `B`-module: `L ⊗[k] V` is a semisimple module over `L ⊗[k] B`,
-and `L[G]` acts on it through a surjection onto `L ⊗[k] B`.
+The proof applies {name}`TauCeti.isSemisimpleModule_tensorProduct_of_perfectField` to the image $`B`
+of $`k[G]` in $`\operatorname{End}_k(V)`, with $`V` as a $`B`-module: $`L \otimes_{k} V` is a
+semisimple module over $`L \otimes_{k} B`, and $`L[G]` acts on it through a surjection onto
+$`L \otimes_{k} B`.
 
-This fails for imperfect `k`: for `k = 𝔽_p(s)`, `L = k(s^{1/p})` and `G = Lˣ` acting on `V = L`
-by multiplication, `V` is simple, but `L ⊗[k] V` is the regular module of the non-reduced ring
-`L ⊗[k] L`, which is not semisimple.
+This fails for imperfect $`k`: for $`k = \mathbb{F}_p(s)`, $`L = k(s^{1/p})` and $`G = L^x` acting
+on $`V = L` by multiplication, $`V` is simple, but $`L \otimes_{k} V` is the regular module of the
+non-reduced ring $`L \otimes_{k} L`, which is not semisimple.
 
-Over an arbitrary field `k`, a semisimple representation on a plane in which some operator `ρ g`
-has an eigenvalue in `k` without being a scalar also stays semisimple under every base change
-(`Representation.isSemisimpleRepresentation_baseChange_of_hasEigenvalue_of_finrank_eq_two`). Such
-a plane is either a sum of two lines or absolutely irreducible. This applies to a two-dimensional
-Galois representation over a field of characteristic other than `2` in which a complex
-conjugation acts with trace `0`.
+Over an arbitrary field $`k`, a semisimple representation on a plane in which some operator
+$`\rho g` has an eigenvalue in $`k` without being a scalar also stays semisimple under every base
+change
+({forward}`Representation.isSemisimpleRepresentation_baseChange_of_hasEigenvalue_of_finrank_eq_two`).
+Such a plane is either a sum of two lines or absolutely irreducible. This applies to a
+two-dimensional Galois representation over a field of characteristic other than $`2` in which a
+complex conjugation acts with trace $`0`.
 -/
 
 public section
@@ -56,17 +61,18 @@ namespace Representation
 variable {k G V : Type*} [Field k] [Monoid G] [AddCommGroup V] [Module k V]
   (L : Type*) [Field L] [Algebra k L]
 
-/-- The `k`-algebra map `L[G] → L ⊗[k] B` sending `c • g` to `c ⊗ ψ g`, for a `k`-algebra map
-`ψ : k[G] → B`: the identification `L[G] ≃ k[G] ⊗[k] L ≃ L ⊗[k] k[G]` followed by the tensor map
-of `ψ`. -/
+/-- The {lean}`k`-algebra map $`L[G] \to L \otimes_{k} B` sending $`c \cdot g` to
+$`c \otimes \psi g`, for a {lean}`k`-algebra map $`\psi : k[G] \to B`: the identification
+$`L[G] \simeq k[G] \otimes_{k} L \simeq L \otimes_{k} k[G]` followed by the tensor map of {lean}`ψ`.
+-/
 private noncomputable abbrev liftBaseChange {B : Type*} [Ring B] [Algebra k B]
     (ψ : k[G] →ₐ[k] B) : L[G] →ₐ[k] L ⊗[k] B :=
   (Algebra.TensorProduct.map (AlgHom.id k L) ψ).comp
     ((Algebra.TensorProduct.comm k k[G] L).toAlgHom.comp
       (MonoidAlgebra.tensorAlgEquiv k L G).symm.toAlgHom)
 
-/-- `r ∈ L[G]` acts on `L ⊗[k] V` through `L ⊗[k] B`, for `B` the image of `k[G]` in `End_k(V)`,
-as it does through the base-changed representation. -/
+/-- $`r \in L[G]` acts on $`L \otimes_{k} V` through $`L \otimes_{k} B`, for $`B` the image of
+$`k[G]` in $`\operatorname{End}_k(V)`, as it does through the base-changed representation. -/
 private theorem tensorPairAction_liftBaseChange_apply (ρ : Representation k G V) (r : L[G])
     (x : L ⊗[k] V) :
     TauCeti.BialgebraModule.tensorPairAction k L V (A := L) (B := ρ.asAlgebraHom.range)
@@ -80,9 +86,9 @@ private theorem tensorPairAction_liftBaseChange_apply (ρ : Representation k G V
     | add x y hx hy => rw [map_add, map_add, hx, hy]
     | tmul l v => simp [Subalgebra.smul_def, TensorProduct.smul_tmul']
 
-/-- **Semisimplicity is preserved by base change over a perfect field.** A finite-dimensional
-semisimple representation of a monoid over a perfect field `k` remains semisimple after extending
-scalars to any field extension `L / k`. -/
+/-- *Semisimplicity is preserved by base change over a perfect field.* A finite-dimensional
+semisimple representation of a monoid over a perfect field {lean}`k` remains semisimple after
+extending scalars to any field extension $`L / k`. -/
 instance isSemisimpleRepresentation_baseChange [PerfectField k] [FiniteDimensional k V]
     (ρ : Representation k G V) [ρ.IsSemisimpleRepresentation] :
     (ρ.baseChange L).IsSemisimpleRepresentation := by
@@ -106,14 +112,16 @@ instance isSemisimpleRepresentation_baseChange [PerfectField k] [FiniteDimension
           (MonoidAlgebra.tensorAlgEquiv k L G).symm.surjective))
     fun r x ↦ tensorPairAction_liftBaseChange_apply L ρ r x).mpr hss
 
-/-- **Semisimplicity of a plane survives base change in the presence of a nonscalar operator with
-an eigenvalue.** Let `ρ` be a semisimple representation of a monoid over any field `k` on a plane,
-and suppose some operator `ρ g` has an eigenvalue `a ∈ k` without being the scalar `a`. Then the
-extension of scalars of `ρ` to every field `L` is semisimple; `k` need not be perfect.
+/-- *Semisimplicity of a plane survives base change in the presence of a nonscalar operator with an
+eigenvalue.* Let {lean}`ρ` be a semisimple representation of a monoid over any field {lean}`k` on a
+plane, and suppose some operator {lean}`ρ g` has an eigenvalue $`a \in k` without being the scalar
+{lean}`a`. Then the extension of scalars of {lean}`ρ` to every field {lean}`L` is semisimple;
+{lean}`k` need not be perfect.
 
-The operator `ρ g` cannot be dropped: for `k = 𝔽₂(s)`, the field `k(√s)`, on which its group of
-units acts by multiplication, is an irreducible plane over `k`, while its extension of scalars to
-`k(√s)` is the regular module of the non-reduced ring `k(√s) ⊗[k] k(√s)`. -/
+The operator {lean}`ρ g` cannot be dropped: for $`k = \mathbb{F}_2(s)`, the field $`k(\sqrt{s})`, on
+which its group of units acts by multiplication, is an irreducible plane over {lean}`k`, while its
+extension of scalars to $`k(\sqrt{s})` is the regular module of the non-reduced ring
+$`k(\sqrt{s}) \otimes_{k} k(\sqrt{s})`. -/
 theorem isSemisimpleRepresentation_baseChange_of_hasEigenvalue_of_finrank_eq_two
     (ρ : Representation k G V) [ρ.IsSemisimpleRepresentation] (hdim : Module.finrank k V = 2)
     {g : G} {a : k} (ha : Module.End.HasEigenvalue (ρ g) a)

@@ -8,12 +8,15 @@ module
 public import Mathlib.Algebra.Module.CharacterModule
 public import Mathlib.RepresentationTheory.Intertwining
 
+set_option doc.verso true
+
 /-!
 # Additive character duals of representations
 
-The additive character dual of an `R`-linear representation on `M` is the representation on
-`CharacterModule M = Hom(M, ℚ/ℤ)` given by precomposition with the inverse action. Its scalar
-action also comes from precomposition on `M`; no `R`-module structure on `ℚ/ℤ` is required.
+The additive character dual of an $`R`-linear representation on $`M` is the representation on
+$`\operatorname{CharacterModule}(M) = \operatorname{Hom}(M, \mathbb{Q}/\mathbb{Z})` given by
+precomposition with the inverse action. Its scalar action also comes from precomposition on $`M`; no
+$`R`-module structure on $`\mathbb{Q}/\mathbb{Z}` is required.
 
 Equivariant coefficient maps induce maps in the opposite direction on character duals.
 Restriction along a group homomorphism commutes with this construction. These are the
@@ -30,7 +33,7 @@ variable {R G M N P : Type*} [CommRing R] [Group G]
   [AddCommGroup P] [Module R P]
 
 /-- The contragredient representation on additive characters, with action
-`(g • η)(m) = η(g⁻¹ • m)`. -/
+$`(g \cdot \eta)(m) = \eta(g^{-1} \cdot m)`. -/
 def characterDual (ρ : Representation R G M) : Representation R G (CharacterModule M) where
   toFun g := CharacterModule.dual (ρ g⁻¹)
   map_one' := by

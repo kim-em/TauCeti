@@ -12,83 +12,89 @@ public import TauCeti.RepresentationTheory.Subrepresentation.Quotient
 -- The entrywise identity `Matrix.sum_sum_J_mul_J` for the loop value.
 import TauCeti.LinearAlgebra.SymplecticGroup
 import Mathlib.LinearAlgebra.BilinearForm.Orthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace splitting of the symplectic tensor powers
 
-Let `V = k^{2n}` carry the standard alternating form `ω` of `Matrix.J`. The symplectic harmonic
-tensors `TauCeti.symplecticHarmonicTensors k n d` are the common kernel of the contractions
-`V^{⊗d} → V^{⊗(d-2)}` of two distinct slots against `ω`. The **trace tensors**
-`TauCeti.symplecticTraceTensors k n d` are the sum of the images of the single-arc Brauer
-generators `TauCeti.symplecticCupCapAt k n d i j`: the tensors obtained by inserting the
-invariant bivector of `-J` into some pair of slots of a tensor of degree `d - 2`. This file proves
-that over a star-ordered field, such as `ℚ`, `ℝ` or `ℂ`, the two are complementary
-subrepresentations of `V^{⊗d}`
-(`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`), so that the quotient
-of `V^{⊗d}` by the trace tensors is a copy of the harmonic tensors
-(`TauCeti.quotientSymplecticTraceTensorsEquivHarmonicTensors`). This is the first
-step of the trace filtration of the symplectic tensor powers, the symplectic counterpart of
-`TauCeti.isCompl_harmonicTensorsSubrep_orthogonalTraceTensors`.
+Let $`V = k^{2n}` carry the standard alternating form $`\omega` of {name}`Matrix.J`. The symplectic
+harmonic tensors {name}`TauCeti.symplecticHarmonicTensors` of $`k`, $`n` and $`d` are the common
+kernel of the contractions $`V^{\otimes d} \to V^{\otimes(d-2)}` of two distinct slots against
+$`\omega`. The *trace tensors* {forward}`TauCeti.symplecticTraceTensors` of $`k`, $`n` and $`d` are
+the sum of the images of the single-arc Brauer generators {name}`TauCeti.symplecticCupCapAt` of
+$`k`, $`n`, $`d`, $`i` and $`j`: the tensors obtained by inserting the invariant bivector of $`-J`
+into some pair of slots of a tensor of degree $`d - 2`. This file proves that over a star-ordered
+field, such as $`\mathbb{Q}`, $`\mathbb{R}` or $`\mathbb{C}`, the two are complementary
+subrepresentations of $`V^{\otimes d}`
+({forward}`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`), so that the
+quotient of $`V^{\otimes d}` by the trace tensors is a copy of the harmonic tensors
+({forward}`TauCeti.quotientSymplecticTraceTensorsEquivHarmonicTensors`). This is the first step of
+the trace filtration of the symplectic tensor powers, the symplectic counterpart of
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.TraceSplitting")}`TauCeti.isCompl_harmonicTensorsSubrep_orthogonalTraceTensors`.
 
 ## The argument
 
-An arc factors as an insertion after a contraction: `e i j` contracts the slots `i` and `j`
-against `ω` and then inserts the bivector of `-J` into them
-(`TauCeti.symplecticCupCapAt_eq_comp_contractTensorPair`). For `n > 0` the insertion has a left
-inverse, the contraction of the same two slots against a coordinate form reading off one
-coefficient of `-J` equal to `1`; for `n = 0` the tensor power of the zero module in positive
-degree is itself zero. Either way the arc and the contraction have the same kernel for every `n`
-and over every commutative ring (`TauCeti.ker_symplecticCupCapAt`); no invertibility of the loop
-value `-2n` is needed. Contracting against `ω` itself instead closes a loop, which gives the loop
-rule `TauCeti.contractTensorPair_stdSymplecticBilinForm_comp_symplecticCupCapAt` for the
-contraction.
+An arc factors as an insertion after a contraction: $`e(i, j)` contracts the slots $`i` and $`j`
+against $`\omega` and then inserts the bivector of $`-J` into them
+({forward}`TauCeti.symplecticCupCapAt_eq_comp_contractTensorPair`). For $`n > 0` the insertion has a
+left inverse, the contraction of the same two slots against a coordinate form reading off one
+coefficient of $`-J` equal to $`1`; for $`n = 0` the tensor power of the zero module in positive
+degree is itself zero. Either way the arc and the contraction have the same kernel for every $`n`
+and over every commutative ring ({forward}`TauCeti.ker_symplecticCupCapAt`); no invertibility of the
+loop value $`-2n` is needed. Contracting against $`\omega` itself instead closes a loop, which gives
+the loop rule {forward}`TauCeti.contractTensorPair_stdSymplecticBilinForm_comp_symplecticCupCapAt`
+for the contraction.
 
 The splitting itself is Hermitian rather than combinatorial, exactly as in the orthogonal case. In
-the monomial basis the coefficient of `e_w` in the image of `e_u` under an arc is
-`-(J (u i) (u j) * J (w i) (w j))` when `u` and `w` agree off the two strands, and `0` otherwise
-(`TauCeti.piTensorProduct_repr_symplecticCupCapAt_piTensorProduct`). This is symmetric in `u` and
-`w`, and its entries are integers, which every star structure fixes, so every arc is self-adjoint
-for the Hermitian form in which the monomial basis is orthonormal. The common kernel of finitely
-many such operators complements the sum of their images over a star-ordered field
-(`LinearMap.isCompl_iInf_ker_iSup_range_of_isHermitian_toMatrix`). The sign of the alternating
+the monomial basis the coefficient of $`e_w` in the image of $`e_u` under an arc is
+$`-(J(u(i), u(j)) \cdot J(w(i), w(j)))` when $`u` and $`w` agree off the two strands, and $`0`
+otherwise ({name}`TauCeti.piTensorProduct_repr_symplecticCupCapAt_piTensorProduct`). This is
+symmetric in $`u` and $`w`, and its entries are integers, which every star structure fixes, so every
+arc is self-adjoint for the Hermitian form in which the monomial basis is orthonormal. The common
+kernel of finitely many such operators complements the sum of their images over a star-ordered field
+({name}`LinearMap.isCompl_iInf_ker_iSup_range_of_isHermitian_toMatrix`). The sign of the alternating
 form does not enter: the two sign changes it forces on an arc cancel.
 
-On two strands the trace tensors are the **trace line** `TauCeti.symplecticTraceLine`, the span of
-the invariant bivector, on which the symplectic group acts trivially
-(`TauCeti.symplecticTraceTensors_two`), and the splitting reads `V ⊗ V = ker (cap) ⊕ k · cup`.
-There it needs only the loop value `-2n` to be invertible, `cap ∘ cup` being multiplication by it.
-For `n = 1`, where the symplectic group is `SL₂` and the alternating form is minus the determinant,
-the kernel of the cap is the symmetric square of `k²` and the trace line is spanned by
-`e₁ ⊗ e₂ - e₂ ⊗ e₁`.
+On two strands the trace tensors are the *trace line* {forward}`TauCeti.symplecticTraceLine`, the
+span of the invariant bivector, on which the symplectic group acts trivially
+({forward}`TauCeti.symplecticTraceTensors_two`), and the splitting reads
+$`V \otimes V = \ker(\operatorname{cap}) \oplus k \cdot \operatorname{cup}`. There it needs only the
+loop value $`-2n` to be invertible, $`\operatorname{cap} \circ \operatorname{cup}` being
+multiplication by it. For $`n = 1`, where the symplectic group is $`\operatorname{SL}_2` and the
+alternating form is minus the determinant, the kernel of the cap is the symmetric square of $`k^2`
+and the trace line is spanned by $`e_1 \otimes e_2 - e_2 \otimes e_1`.
 
 ## Main definitions
 
-* `TauCeti.symplecticTraceTensors`: in degree `d`, the sum of the images of the arcs, a
-  subrepresentation of `V^{⊗d}`.
-* `TauCeti.symplecticTraceLine`: the image of the cup in `V ⊗ V`, a subrepresentation on which
-  the symplectic group acts trivially.
-* `TauCeti.quotientSymplecticTraceTensorsEquivHarmonicTensors`: over a star-ordered field the
-  quotient of `V^{⊗d}` by the trace tensors is equivalent to the harmonic tensors, as a
+* {forward}`TauCeti.symplecticTraceTensors`: in degree $`d`, the sum of the images of the arcs, a
+  subrepresentation of $`V^{\otimes d}`.
+* {forward}`TauCeti.symplecticTraceLine`: the image of the cup in $`V \otimes V`, a
+  subrepresentation on which the symplectic group acts trivially.
+* {forward}`TauCeti.quotientSymplecticTraceTensorsEquivHarmonicTensors`: over a star-ordered field
+  the quotient of $`V^{\otimes d}` by the trace tensors is equivalent to the harmonic tensors, as a
   representation of the symplectic group.
 
 ## Main results
 
-* `TauCeti.symplecticCupCapAt_eq_comp_contractTensorPair`: an arc is the insertion of the
-  bivector of `-J` after the contraction of its two slots.
-* `TauCeti.ker_symplecticCupCapAt` and
-  `TauCeti.symplecticHarmonicTensors_eq_iInf_ker_symplecticCupCapAt`: an arc and the contraction
-  of its slots have the same kernel, so the harmonic tensors are the common kernel of the arcs.
-* `TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`: **the trace
-  splitting** of `V^{⊗d}` over a star-ordered field.
-* `TauCeti.finrank_symplecticHarmonicTensors_add_finrank_symplecticTraceTensors`: over every
-  field the dimensions of the harmonic tensors and of the trace tensors add up to `(2n)^d`.
-* `TauCeti.isCompl_ker_symplecticCap_range_symplecticCup` and
-  `TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceLine`: on two strands the same
-  splitting holds over every commutative ring in which the loop value `-2n` is invertible.
+* {forward}`TauCeti.symplecticCupCapAt_eq_comp_contractTensorPair`: an arc is the insertion of the
+  bivector of $`-J` after the contraction of its two slots.
+* {forward}`TauCeti.ker_symplecticCupCapAt` and
+  {forward}`TauCeti.symplecticHarmonicTensors_eq_iInf_ker_symplecticCupCapAt`: an arc and the
+  contraction of its slots have the same kernel, so the harmonic tensors are the common kernel of
+  the arcs.
+* {forward}`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`: *the trace
+  splitting* of $`V^{\otimes d}` over a star-ordered field.
+* {forward}`TauCeti.finrank_symplecticHarmonicTensors_add_finrank_symplecticTraceTensors`: over
+  every field the dimensions of the harmonic tensors and of the trace tensors add up to $`(2n)^d`.
+* {forward}`TauCeti.isCompl_ker_symplecticCap_range_symplecticCup` and
+  {forward}`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceLine`: on two strands the
+  same splitting holds over every commutative ring in which the loop value $`-2n` is invertible.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 10, for the harmonic tensors of the symplectic group and the trace filtration.
 -/
 
@@ -109,9 +115,9 @@ variable [CommRing k]
 
 /-! ### An arc is an insertion after a contraction -/
 
-/-- **An arc factors through the contraction of its two slots.** The generator `e i j` contracts
-the slots `i` and `j` against the standard alternating form and then inserts the bivector of
-`-J`, `∑ₓ ∑_y (-J) x y • eₓ ⊗ e_y`, into the same two slots. -/
+/-- *An arc factors through the contraction of its two slots.* The generator $`e(i, j)` contracts
+the slots {lean}`i` and {lean}`j` against the standard alternating form and then inserts the
+bivector of $`-J`, $`\sum_x \sum_y (-J)(x, y) \cdot e_x \otimes e_y`, into the same two slots. -/
 theorem symplecticCupCapAt_eq_comp_contractTensorPair {i j : Fin d} (hij : i ≠ j) :
     symplecticCupCapAt k n d i j =
       (∑ x : Fin n ⊕ Fin n, ∑ y : Fin n ⊕ Fin n, (-Matrix.J (Fin n) k x y) •
@@ -134,9 +140,9 @@ theorem symplecticCupCapAt_eq_comp_contractTensorPair {i j : Fin d} (hij : i ≠
     LinearMap.sum_apply, LinearMap.smul_apply, PiTensorProduct.insertPair_tprod, hfun, neg_smul,
     Finset.sum_neg_distrib]
 
-/-- **Contracting the two slots of an arc** against any bilinear form `B` multiplies the
-contraction against the alternating form by the pairing of the inserted bivector under `B`,
-`∑ₓ ∑_y (-J) x y * B eₓ e_y`. -/
+/-- *Contracting the two slots of an arc* against any bilinear form {lean}`B` multiplies the
+contraction against the alternating form by the pairing of the inserted bivector under {lean}`B`,
+$`\sum_x \sum_y (-J)(x, y) \cdot B(e_x, e_y)`. -/
 theorem _root_.LinearMap.contractTensorPair_comp_symplecticCupCapAt
     (B : LinearMap.BilinForm k ((Fin n ⊕ Fin n) → k)) {i j : Fin d} (hij : i ≠ j) :
     B.contractTensorPair i j hij ∘ₗ symplecticCupCapAt k n d i j =
@@ -151,8 +157,8 @@ theorem _root_.LinearMap.contractTensorPair_comp_symplecticCupCapAt
     LinearMap.contractTensorPair_comp_insertPair, LinearMap.id_apply, smul_smul,
     ← Finset.sum_smul]
 
-/-- **The loop rule for the contraction.** Contracting the two slots of an arc against the
-alternating form closes a loop, which multiplies by the symplectic loop value `-2n`. -/
+/-- *The loop rule for the contraction.* Contracting the two slots of an arc against the
+alternating form closes a loop, which multiplies by the symplectic loop value $`-2n`. -/
 theorem contractTensorPair_stdSymplecticBilinForm_comp_symplecticCupCapAt {i j : Fin d}
     (hij : i ≠ j) :
     (stdSymplecticBilinForm k n).contractTensorPair i j hij ∘ₗ symplecticCupCapAt k n d i j =
@@ -161,8 +167,8 @@ theorem contractTensorPair_stdSymplecticBilinForm_comp_symplecticCupCapAt {i j :
   simp only [stdSymplecticBilinForm_single_single, neg_mul, Finset.sum_neg_distrib,
     Matrix.sum_sum_J_mul_J, Fintype.card_fin]
 
-/-- **An arc and the contraction of its two slots have the same kernel**, for every `n` and over
-every commutative ring; no invertibility of the loop value `-2n` is needed. -/
+/-- *An arc and the contraction of its two slots have the same kernel*, for every {lean}`n` and over
+every commutative ring; no invertibility of the loop value $`-2n` is needed. -/
 theorem ker_symplecticCupCapAt {i j : Fin d} (hij : i ≠ j) :
     LinearMap.ker (symplecticCupCapAt k n d i j) =
       LinearMap.ker ((stdSymplecticBilinForm k n).contractTensorPair i j hij) := by
@@ -197,8 +203,8 @@ theorem ker_symplecticCupCapAt {i j : Fin d} (hij : i ≠ j) :
   · rw [symplecticCupCapAt_eq_comp_contractTensorPair hij]
     exact LinearMap.ker_le_ker_comp _ _
 
-/-- **The harmonic tensors are the common kernel of the arcs**: the arc on two slots kills a
-tensor exactly when the contraction of those slots does (`TauCeti.ker_symplecticCupCapAt`). -/
+/-- *The harmonic tensors are the common kernel of the arcs*: the arc on two slots kills a
+tensor exactly when the contraction of those slots does ({name}`TauCeti.ker_symplecticCupCapAt`). -/
 theorem symplecticHarmonicTensors_eq_iInf_ker_symplecticCupCapAt :
     symplecticHarmonicTensors k n d =
       ⨅ (i : Fin d) (j : Fin d) (_ : i ≠ j), LinearMap.ker (symplecticCupCapAt k n d i j) := by
@@ -212,11 +218,11 @@ section TraceTensors
 
 variable (k n d)
 
-/-- **The trace tensors** of `V^{⊗d}`: the sum of the images of the arcs
-`TauCeti.symplecticCupCapAt k n d i j`, that is, of the tensors obtained by inserting the
-invariant bivector of `-J` into some pair of distinct slots. It is a subrepresentation because
-every arc commutes with the diagonal action of the symplectic group. On two strands it is the
-trace line (`TauCeti.symplecticTraceTensors_two`). -/
+/-- *The trace tensors* of $`V^{\otimes d}`: the sum of the images of the arcs
+{name}`TauCeti.symplecticCupCapAt` of $`k`, $`n`, $`d`, $`i` and $`j`, that is, of the tensors
+obtained by inserting the invariant bivector of $`-J` into some pair of distinct slots. It is a
+subrepresentation because every arc commutes with the diagonal action of the symplectic group. On
+two strands it is the trace line ({forward}`TauCeti.symplecticTraceTensors_two`). -/
 noncomputable def symplecticTraceTensors :
     Subrepresentation ((stdSymplecticRep k n).tensorPower d) where
   toSubmodule := ⨆ (i : Fin d) (j : Fin d) (_ : i ≠ j),
@@ -267,11 +273,12 @@ section StarOrderedField
 variable (k n d)
 variable [Field k] [PartialOrder k] [StarRing k] [StarOrderedRing k]
 
-/-- **The harmonic tensors complement the images of the arcs** over a star-ordered field, such as
-`ℚ`, `ℝ` or `ℂ` (with `ComplexOrder`): `V^{⊗d}` is the direct sum of the common kernel of the
-contractions and the sum of the images of the arcs.
+/-- *The harmonic tensors complement the images of the arcs* over a star-ordered field, such as
+$`\mathbb{Q}`, $`\mathbb{R}` or $`\mathbb{C}` (with the order {name}`Complex.partialOrder` scoped in
+ComplexOrder): $`V^{\otimes d}` is the direct sum of the common kernel of the contractions and the
+sum of the images of the arcs.
 
-Some such hypothesis on `k` is needed: on two strands over a field in which `2n` is a nonzero
+Some such hypothesis on {lean}`k` is needed: on two strands over a field in which $`2n` is a nonzero
 multiple of the characteristic, the cap kills the cup, so the trace line is a nonzero subspace of
 the harmonic tensors. -/
 theorem isCompl_symplecticHarmonicTensors_iSup_range_symplecticCupCapAt :
@@ -284,21 +291,22 @@ theorem isCompl_symplecticHarmonicTensors_iSup_range_symplecticCupCapAt :
   simpa only [iInf_subtype, iSup_subtype, iInf_prod, iSup_prod,
     ← symplecticHarmonicTensors_eq_iInf_ker_symplecticCupCapAt] using h
 
-/-- **The trace splitting of the symplectic tensor power.** Over a star-ordered field the
-harmonic tensors and the trace tensors are complementary subrepresentations of `V^{⊗d}`, so
-`Subrepresentation.equivProdOfIsCompl` presents `V^{⊗d}` as their direct sum. -/
+/-- *The trace splitting of the symplectic tensor power.* Over a star-ordered field the
+harmonic tensors and the trace tensors are complementary subrepresentations of $`V^{\otimes d}`, so
+{name}`Subrepresentation.equivProdOfIsCompl` presents $`V^{\otimes d}` as their direct sum. -/
 theorem isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors :
     IsCompl (symplecticHarmonicTensorsSubrep k n d) (symplecticTraceTensors k n d) :=
   Subrepresentation.isCompl_toSubmodule.mp <| by
     rw [symplecticHarmonicTensorsSubrep_toSubmodule, symplecticTraceTensors_toSubmodule]
     exact isCompl_symplecticHarmonicTensors_iSup_range_symplecticCupCapAt k n d
 
-/-- **The quotient by the trace tensors is the space of harmonic tensors.** Over a star-ordered
-field, such as `ℚ`, `ℝ` or `ℂ` (with `ComplexOrder`), the quotient of `V^{⊗d}` by the trace
-tensors is equivalent, as a representation of the symplectic group, to the harmonic tensors, which
-complement them (`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`). The
-equivalence sends the class of a tensor to its harmonic component
-(`Subrepresentation.quotientEquivOfIsCompl`). -/
+/-- *The quotient by the trace tensors is the space of harmonic tensors.* Over a star-ordered field,
+such as $`\mathbb{Q}`, $`\mathbb{R}` or $`\mathbb{C}` (with {name}`Complex.partialOrder` from
+ComplexOrder), the quotient of $`V^{\otimes d}` by the trace tensors is equivalent, as a
+representation of the symplectic group, to the harmonic tensors, which complement them
+({name}`TauCeti.isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceTensors`). The equivalence
+sends the class of a tensor to its harmonic component
+({name}`Subrepresentation.quotientEquivOfIsCompl`). -/
 noncomputable def quotientSymplecticTraceTensorsEquivHarmonicTensors :
     (symplecticTraceTensors k n d).quotient.Equiv
       (symplecticHarmonicTensorsSubrep k n d).toRepresentation :=
@@ -343,10 +351,11 @@ section Field
 variable (k n d)
 variable [Field k]
 
-/-- **The harmonic tensors and the trace tensors have complementary dimensions** over every
-field, including fields of characteristic two, over which the two subspaces can intersect: the
-dimensions of `TauCeti.symplecticHarmonicTensors k n d` and of
-`TauCeti.symplecticTraceTensors k n d` add up to `(2 * n) ^ d`, the dimension of `V^{⊗d}`. -/
+/-- *The harmonic tensors and the trace tensors have complementary dimensions* over every field,
+including fields of characteristic two, over which the two subspaces can intersect: the dimensions
+of {lean}`TauCeti.symplecticHarmonicTensors k n d` and of
+{lean}`TauCeti.symplecticTraceTensors k n d` add up to $`(2 \cdot n)^d`, the dimension of
+$`V^{\otimes d}`. -/
 theorem finrank_symplecticHarmonicTensors_add_finrank_symplecticTraceTensors :
     Module.finrank k (symplecticHarmonicTensors k n d) +
       Module.finrank k (symplecticTraceTensors k n d).toSubmodule = (2 * n) ^ d := by
@@ -399,10 +408,10 @@ variable [CommRing k]
 
 variable (k n)
 
-/-- **The trace line** of the tensor square of the standard symplectic representation: the image
-of the cup, the span of the invariant bivector `∑ₓ ∑_y (-J) x y • eₓ ⊗ e_y`. It is a
-subrepresentation, on which the symplectic group acts trivially
-(`TauCeti.tensorPower_apply_of_mem_symplecticTraceLine`), because the cup is invariant. -/
+/-- *The trace line* of the tensor square of the standard symplectic representation: the image of
+the cup, the span of the invariant bivector $`\sum_x \sum_y (-J)(x, y) \cdot e_x \otimes e_y`. It is
+a subrepresentation, on which the symplectic group acts trivially
+({forward}`TauCeti.tensorPower_apply_of_mem_symplecticTraceLine`), because the cup is invariant. -/
 noncomputable def symplecticTraceLine :
     Subrepresentation ((stdSymplecticRep k n).tensorPower 2) where
   toSubmodule := LinearMap.range (symplecticCup k n)
@@ -424,7 +433,7 @@ theorem mem_symplecticTraceLine_iff {x : ⨂[k]^2 ((Fin n ⊕ Fin n) → k)} :
     x ∈ symplecticTraceLine k n ↔ ∃ c : k, symplecticCup k n c = x := by
   rw [← Subrepresentation.mem_toSubmodule, symplecticTraceLine_toSubmodule, LinearMap.mem_range]
 
-/-- **The symplectic group fixes the trace line pointwise**: the trace summand of the tensor
+/-- *The symplectic group fixes the trace line pointwise*: the trace summand of the tensor
 square is the trivial representation. -/
 theorem tensorPower_apply_of_mem_symplecticTraceLine (g : Matrix.symplecticGroup (Fin n) k)
     {x : ⨂[k]^2 ((Fin n ⊕ Fin n) → k)} (hx : x ∈ symplecticTraceLine k n) :
@@ -434,8 +443,9 @@ theorem tensorPower_apply_of_mem_symplecticTraceLine (g : Matrix.symplecticGroup
 
 variable (k n)
 
-/-- **On two strands the trace tensors are the trace line**: the only arc is the Brauer generator
-`e = cup ∘ cap`, whose image is that of the cup (`TauCeti.range_symplecticCupCap`). -/
+/-- *On two strands the trace tensors are the trace line*: the only arc is the Brauer generator
+$`e = \operatorname{cup} \circ \operatorname{cap}`, whose image is that of the cup
+({name}`TauCeti.range_symplecticCupCap`). -/
 theorem symplecticTraceTensors_two : symplecticTraceTensors k n 2 = symplecticTraceLine k n := by
   refine Subrepresentation.toSubmodule_injective (le_antisymm ?_ ?_)
   · rw [symplecticTraceTensors_toSubmodule_le_iff]
@@ -448,10 +458,10 @@ theorem symplecticTraceTensors_two : symplecticTraceTensors k n 2 = symplecticTr
   · rw [symplecticTraceLine_toSubmodule, ← range_symplecticCupCap, ← symplecticCupCapAt_zero_one]
     exact range_symplecticCupCapAt_le_symplecticTraceTensors (by decide)
 
-/-- **The trace splitting of the symplectic tensor square** when the loop value `-2n` is
-invertible in `k`: `V ⊗ V` is the direct sum of the kernel of the cap, the harmonic tensors, and
-the image of the cup, the trace line. Some such hypothesis is needed: where `(2n : k) = 0` the cap
-kills the cup, so for `n ≠ 0` the trace line lies inside the harmonic tensors instead. -/
+/-- *The trace splitting of the symplectic tensor square* when the loop value $`-2n` is invertible
+in {lean}`k`: $`V \otimes V` is the direct sum of the kernel of the cap, the harmonic tensors, and
+the image of the cup, the trace line. Some such hypothesis is needed: where $`(2n : k) = 0` the cap
+kills the cup, so for $`n \ne 0` the trace line lies inside the harmonic tensors instead. -/
 theorem isCompl_ker_symplecticCap_range_symplecticCup (hn : IsUnit (2 * n : k)) :
     IsCompl (LinearMap.ker (symplecticCap k n)) (LinearMap.range (symplecticCup k n)) := by
   obtain ⟨u, hu⟩ := hn.neg
@@ -467,9 +477,9 @@ theorem isCompl_ker_symplecticCap_range_symplecticCup (hn : IsUnit (2 * n : k)) 
       sub_add_cancel _ _⟩
     rw [LinearMap.mem_ker, map_sub, hloop, Units.mul_inv_cancel_left, sub_self]
 
-/-- **The trace splitting of the symplectic tensor square** as representations: when `2n` is
-invertible in `k`, the harmonic tensors and the trace line are complementary subrepresentations of
-`V ⊗ V`. -/
+/-- *The trace splitting of the symplectic tensor square* as representations: when $`2n` is
+invertible in {lean}`k`, the harmonic tensors and the trace line are complementary
+subrepresentations of $`V \otimes V`. -/
 theorem isCompl_symplecticHarmonicTensorsSubrep_symplecticTraceLine (hn : IsUnit (2 * n : k)) :
     IsCompl (symplecticHarmonicTensorsSubrep k n 2) (symplecticTraceLine k n) :=
   Subrepresentation.isCompl_toSubmodule.mp <| by

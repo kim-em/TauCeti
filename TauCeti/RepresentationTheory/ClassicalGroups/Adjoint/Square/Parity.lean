@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.Adjoint.Square.Embedding
 
+set_option doc.verso true
+
 /-!
 # Tensor-flip parity of the two adjoint embeddings
 

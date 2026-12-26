@@ -10,6 +10,8 @@ import Mathlib.LinearAlgebra.FreeModule.Finite.Matrix
 import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 import TauCeti.RepresentationTheory.Character.Basic
 
+set_option doc.verso true
+
 /-!
 # Translates of character differences
 

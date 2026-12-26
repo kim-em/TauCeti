@@ -9,24 +9,29 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.TwoStrand
 public import TauCeti.RepresentationTheory.ClassicalGroups.Orthogonal
 public import TauCeti.RepresentationTheory.Symmetric.TensorAction.Basic
 public import TauCeti.RepresentationTheory.Tensor.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cap, the cup, and the Brauer relations on the tensor square
 
-The orthogonal group acts on `V = kⁿ` preserving the coordinate dot product, and the dot product
-is a map `V ⊗ V → k`: read as a diagram it is a **cap**, an arc joining the two bottom points.
-The dual copairing `k → V ⊗ V`, the **cup** `1 ↦ ∑ⱼ eⱼ ⊗ eⱼ`, is the same arc drawn at the top.
-It is the coordinate form read backwards rather than an inverse of the cap: the two have different
-sources and targets, and the composite `cap ∘ cup` is multiplication by `n`, not the identity.
-Composing a cap with a cup gives the diagram `e` on two strands, and permuting the two tensor
-factors gives the crossing `s`. Together with the identity these are the three Brauer diagrams on
-two strands, and this file proves the three relations they satisfy on `V^{⊗2}`,
+The orthogonal group acts on $`V = k^n` preserving the coordinate dot product, and the dot product
+is a map $`V \otimes V \to k`: read as a diagram it is a *cap*, an arc joining the two bottom
+points. The dual copairing $`k \to V \otimes V`, the *cup* $`1 \mapsto \sum_j e_j \otimes e_j`, is
+the same arc drawn at the top. It is the coordinate form read backwards rather than an inverse of
+the cap: the two have different sources and targets, and the composite
+$`\operatorname{cap} \circ \operatorname{cup}` is multiplication by $`n`, not the identity.
+Composing a cap with a cup gives the diagram $`e` on two strands, and permuting the two tensor
+factors gives the crossing $`s`. Together with the identity these are the three Brauer diagrams on
+two strands, and this file proves the three relations they satisfy on $`V^{\otimes2}`,
 
-`s * s = 1`, `e * e = δ • e`, `s * e = e * s = e`, with the loop value `δ = n = dim V`,
+$`s \cdot s = 1`, $`e \cdot e = \delta \cdot e`, $`s \cdot e = e \cdot s = e`, with the loop value
+$`\delta = n = \dim V`,
 
-together with the invariance of the cap and the cup under the orthogonal group, from which `e`
+together with the invariance of the cap and the cup under the orthogonal group, from which $`e`
 commutes with the diagonal orthogonal action. The loop value is where the dimension enters: a
-closed loop, a cup stacked under a cap, evaluates to the trace `n` of the dot product.
+closed loop, a cup stacked under a cap, evaluates to the trace $`n` of the dot product.
 
 The cap, the cup and the relations need no subtraction, so they are stated over a commutative
 semiring, as are the two invariance statements for a bare matrix; only the two statements that an
@@ -34,54 +39,60 @@ antisymmetric tensor is killed by the cap, which do subtract, and the orthogonal
 a commutative ring.
 
 The two invariance statements are recorded for a bare matrix rather than only for an element of
-`Matrix.orthogonalGroup (Fin n) k`, because they consume the defining identity from opposite
-sides: the cap is preserved by every `A` with `Aᵀ * A = 1`, and the cup by every `A` with
-`A * Aᵀ = 1`. The two conditions are equivalent, and Mathlib's orthogonal group records both, but
-which side a proof uses is the visible difference between contracting a pair of inputs and
-expanding a pair of outputs.
+the orthogonal group {name}`Matrix.orthogonalGroup` of $`n \times n` matrices over $`k`, because
+they consume the defining identity from opposite sides: the cap is preserved by every $`A` with
+$`A^T \cdot A = 1`, and the cup by every $`A` with $`A \cdot A^T = 1`. The two conditions are
+equivalent, and Mathlib's orthogonal group records both, but which side a proof uses is the
+visible difference between contracting a pair of inputs and expanding a pair of outputs.
 
-The crossing is *not* given a name of its own: it is the permutation action
-`TauCeti.permTensorAction k n 2 (Equiv.swap 0 1)` of the transposition, which is exactly the
-statement that the symmetric group sits inside the Brauer algebra as the diagrams with no arc.
+The crossing is _not_ given a name of its own: it is the permutation action
+{name}`TauCeti.permTensorAction` on $`V^{\otimes 2}` of the transposition {name}`Equiv.swap` of
+$`0` and $`1`, which is exactly the statement that the symmetric group sits inside the Brauer
+algebra as the diagrams with no arc.
 
 ## Main definitions
 
-* `TauCeti.orthogonalCap`: the cap `V ⊗ V → k`, the coordinate dot product.
-* `TauCeti.orthogonalCup`: the cup `k → V ⊗ V`, `1 ↦ ∑ⱼ eⱼ ⊗ eⱼ`.
-* `TauCeti.orthogonalCupCap`: the Brauer generator `e`, the composite `cup ∘ₗ cap` of a cap on the
-  two inputs with a cup on the two outputs.
+* {forward}`TauCeti.orthogonalCap`: the cap $`V \otimes V \to k`, the coordinate dot product.
+* {forward}`TauCeti.orthogonalCup`: the cup $`k \to V \otimes V`,
+  $`1 \mapsto \sum_j e_j \otimes e_j`.
+* {forward}`TauCeti.orthogonalCupCap`: the Brauer generator $`e`, the composite
+  $`\operatorname{cup} \circ_{\ell} \operatorname{cap}` of a cap on the two inputs with a cup on the
+  two outputs.
 
 ## Main results
 
-* `TauCeti.orthogonalCap_comp_orthogonalCup`: the loop value, `cap ∘ cup = n`.
-* `TauCeti.orthogonalCup_injective`: the cup is injective as soon as `V ≠ 0`, so a cup may be
-  cancelled from the top of a diagram, and `TauCeti.orthogonalCap_surjective`: the cap is
-  surjective there, its companion.
-* `TauCeti.range_orthogonalCup`: the image of the cup is the line spanned by the invariant form.
-* `TauCeti.sub_permTensorAction_swap_mem_ker_orthogonalCap` and
-  `TauCeti.mem_ker_orthogonalCap_of_permTensorAction_swap_eq_neg`: the antisymmetrization `x - s x`
-  of any tensor is killed by the cap, and so is every antisymmetric tensor once `2` is regular,
-  the cap being symmetric.
-* `TauCeti.orthogonalCupCap_mul_self`: `e * e = n • e`.
-* `TauCeti.ker_orthogonalCupCap` and `TauCeti.range_orthogonalCupCap`: the generator `e` has the
-  same kernel as the cap and the same image as the cup, so the kernel and image calculus of `e`
-  never leaves the cap/cup level.
-* `TauCeti.permTensorAction_swap_mul_orthogonalCupCap` and
-  `TauCeti.orthogonalCupCap_mul_permTensorAction_swap`: `s * e = e` and `e * s = e`.
-* `TauCeti.permTensorAction_swap_mul_self`: `s * s = 1`.
-* `TauCeti.orthogonalCap_comp_piTensorProductMap` and
-  `TauCeti.piTensorProductMap_comp_orthogonalCup`: the cap and the cup are invariant.
-* `TauCeti.commute_orthogonalCupCap_tensorPower`: the generator `e` commutes with the diagonal
-  action of the orthogonal group. The corresponding statement for the crossing `s` is the
-  restriction along `TauCeti.orthogonalGroupToGL` of the general-linear
-  `commute_permTensorAction_tensorPowerRep`, in
-  `TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic`.
+* {forward}`TauCeti.orthogonalCap_comp_orthogonalCup`: the loop value,
+  $`\operatorname{cap} \circ \operatorname{cup} = n`.
+* {forward}`TauCeti.orthogonalCup_injective`: the cup is injective as soon as $`V \ne 0`, so a cup
+  may be cancelled from the top of a diagram, and {forward}`TauCeti.orthogonalCap_surjective`: the
+  cap is surjective there, its companion.
+* {forward}`TauCeti.range_orthogonalCup`: the image of the cup is the line spanned by the invariant
+  form.
+* {forward}`TauCeti.sub_permTensorAction_swap_mem_ker_orthogonalCap` and
+  {forward}`TauCeti.mem_ker_orthogonalCap_of_permTensorAction_swap_eq_neg`: the antisymmetrization
+  $`x - s(x)` of any tensor is killed by the cap, and so is every antisymmetric tensor once $`2` is
+  regular, the cap being symmetric.
+* {forward}`TauCeti.orthogonalCupCap_mul_self`: $`e \cdot e = n \cdot e`.
+* {forward}`TauCeti.ker_orthogonalCupCap` and {forward}`TauCeti.range_orthogonalCupCap`: the
+  generator $`e` has the same kernel as the cap and the same image as the cup, so the kernel and
+  image calculus of $`e` never leaves the cap/cup level.
+* {forward}`TauCeti.permTensorAction_swap_mul_orthogonalCupCap` and
+  {forward}`TauCeti.orthogonalCupCap_mul_permTensorAction_swap`: $`s \cdot e = e` and
+  $`e \cdot s = e`.
+* {forward}`TauCeti.permTensorAction_swap_mul_self`: $`s \cdot s = 1`.
+* {forward}`TauCeti.orthogonalCap_comp_piTensorProductMap` and
+  {forward}`TauCeti.piTensorProductMap_comp_orthogonalCup`: the cap and the cup are invariant.
+* {forward}`TauCeti.commute_orthogonalCupCap_tensorPower`: the generator $`e` commutes with the
+  diagonal action of the orthogonal group. The corresponding statement for the crossing $`s` is the
+  restriction along {name}`TauCeti.orthogonalGroupToGL` of the general-linear
+  {name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic")}`TauCeti.commute_permTensorAction_tensorPowerRep`,
+  in {module -checked}`TauCeti.RepresentationTheory.ClassicalGroups.TensorPower.Basic`.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 9.
 -/
 
@@ -102,9 +113,9 @@ variable [CommSemiring k]
 
 section Cap
 
-/-- The coordinate dot product as a multilinear map on two copies of `kⁿ`. This is an
-implementation detail of `TauCeti.orthogonalCap`; the public interface is
-`TauCeti.orthogonalCap_tprod`. -/
+/-- The coordinate dot product as a multilinear map on two copies of $`k^n`. This is an
+implementation detail of {forward}`TauCeti.orthogonalCap`; the public interface is
+{forward}`TauCeti.orthogonalCap_tprod`. -/
 private noncomputable def orthogonalCapMultilinear :
     MultilinearMap (RingHom.id k) (fun _ : Fin 2 => (Fin n → k)) k :=
   ∑ j : Fin n,
@@ -114,7 +125,7 @@ private theorem orthogonalCapMultilinear_apply (v : Fin 2 → (Fin n → k)) :
     orthogonalCapMultilinear k n v = v 0 ⬝ᵥ v 1 := by
   simp [orthogonalCapMultilinear, Fin.prod_univ_two, dotProduct]
 
-/-- **The cap**: the coordinate dot product, read as a linear map on the tensor square. It is the
+/-- *The cap*: the coordinate dot product, read as a linear map on the tensor square. It is the
 invariant symmetric form of the orthogonal group, drawn as an arc joining the two bottom points
 of a Brauer diagram. -/
 noncomputable def orthogonalCap : (⨂[k]^2 (Fin n → k)) →ₗ[k] k :=
@@ -125,9 +136,9 @@ theorem orthogonalCap_tprod (v : Fin 2 → (Fin n → k)) :
     orthogonalCap k n (PiTensorProduct.tprod k v) = v 0 ⬝ᵥ v 1 := by
   rw [orthogonalCap, PiTensorProduct.lift.tprod, orthogonalCapMultilinear_apply]
 
-/-- **The cap is surjective** once there is a coordinate to contract: it sends the pure tensor
-`e₀ ⊗ e₀` of the first standard basis vector with itself to `1`. No invertibility of the loop
-value is needed, which is why the codimension counts downstream survive in every
+/-- *The cap is surjective* once there is a coordinate to contract: it sends the pure tensor
+$`e_0 \otimes e_0` of the first standard basis vector with itself to $`1`. No invertibility of the
+loop value is needed, which is why the codimension counts downstream survive in every
 characteristic. -/
 theorem orthogonalCap_surjective [NeZero n] : Function.Surjective (orthogonalCap k n) := by
   intro c
@@ -139,10 +150,10 @@ end Cap
 
 section Cup
 
-/-- **The cup**: the copairing `1 ↦ ∑ⱼ eⱼ ⊗ eⱼ` dual to the cap, drawn as an arc joining the two
-top points of a Brauer diagram. It is not an inverse of the cap — the two have different sources
-and targets, and `TauCeti.orthogonalCap_comp_orthogonalCup` computes their composite to be
-multiplication by `n`. -/
+/-- *The cup*: the copairing $`1 \mapsto \sum_j e_j \otimes e_j` dual to the cap, drawn as an arc
+joining the two top points of a Brauer diagram. It is not an inverse of the cap — the two have
+different sources and targets, and {forward}`TauCeti.orthogonalCap_comp_orthogonalCup` computes
+their composite to be multiplication by {lean}`n`. -/
 noncomputable def orthogonalCup : k →ₗ[k] (⨂[k]^2 (Fin n → k)) :=
   LinearMap.toSpanSingleton k _
     (∑ j : Fin n, PiTensorProduct.tprod k fun _ : Fin 2 => Pi.single j (1 : k))
@@ -159,8 +170,8 @@ theorem orthogonalCup_apply_one :
   rw [orthogonalCup_apply, one_smul]
 
 /-- The product of the first coordinates of the two factors, as a linear functional on the tensor
-square. This is an implementation detail of `TauCeti.orthogonalCup_injective`, where it is the
-left inverse that reads a scalar back off its cup. -/
+square. This is an implementation detail of {forward}`TauCeti.orthogonalCup_injective`, where it is
+the left inverse that reads a scalar back off its cup. -/
 private noncomputable def firstCoordProd [NeZero n] : (⨂[k]^2 (Fin n → k)) →ₗ[k] k :=
   PiTensorProduct.lift
     ((MultilinearMap.mkPiAlgebra k (Fin 2) k).compLinearMap fun _ : Fin 2 =>
@@ -177,16 +188,16 @@ private theorem firstCoordProd_orthogonalCup [NeZero n] (c : k) :
   rw [orthogonalCup_apply, map_smul, map_sum]
   simp [hterm]
 
-/-- **The cup is injective** as soon as `V ≠ 0`: the product of the first coordinates of the two
-factors takes the value `1` on `∑ⱼ eⱼ ⊗ eⱼ`, so it is a left inverse of the cup. A cup may
-therefore be cancelled from the top of a diagram, which is what turns the vanishing of the
-Brauer generator `e` into the vanishing of the cap. -/
+/-- *The cup is injective* as soon as $`V \ne 0`: the product of the first coordinates of the two
+factors takes the value $`1` on $`\sum_j e_j \otimes e_j`, so it is a left inverse of the cup. A cup
+may therefore be cancelled from the top of a diagram, which is what turns the vanishing of the
+Brauer generator $`e` into the vanishing of the cap. -/
 theorem orthogonalCup_injective [NeZero n] : Function.Injective (orthogonalCup k n) := by
   intro a b hab
   rw [← firstCoordProd_orthogonalCup k n a, ← firstCoordProd_orthogonalCup k n b, hab]
 
-/-- The image of the cup is the line spanned by the invariant form `∑ⱼ eⱼ ⊗ eⱼ`, the cup being
-multiplication by that form. -/
+/-- The image of the cup is the line spanned by the invariant form $`\sum_j e_j \otimes e_j`, the
+cup being multiplication by that form. -/
 theorem range_orthogonalCup :
     LinearMap.range (orthogonalCup k n) = Submodule.span k {orthogonalCup k n 1} := by
   have h : orthogonalCup k n =
@@ -198,8 +209,8 @@ end Cup
 
 section Loop
 
-/-- **The loop value.** A cup stacked under a cap closes into a loop, and the loop evaluates to
-the trace `n` of the coordinate dot product. -/
+/-- *The loop value.* A cup stacked under a cap closes into a loop, and the loop evaluates to
+the trace {lean}`n` of the coordinate dot product. -/
 theorem orthogonalCap_comp_orthogonalCup_apply (c : k) :
     orthogonalCap k n (orthogonalCup k n c) = (n : k) * c := by
   rw [orthogonalCup_apply, map_smul, map_sum]
@@ -210,7 +221,8 @@ theorem orthogonalCap_comp_orthogonalCup_apply (c : k) :
     simp
   simp [h, mul_comm]
 
-/-- The loop value, as an identity of linear maps: `cap ∘ cup` is multiplication by `n`. -/
+/-- The loop value, as an identity of linear maps: $`\operatorname{cap} \circ \operatorname{cup}` is
+multiplication by {lean}`n`. -/
 theorem orthogonalCap_comp_orthogonalCup :
     orthogonalCap k n ∘ₗ orthogonalCup k n = (n : k) • LinearMap.id := by
   refine LinearMap.ext fun c => ?_
@@ -221,9 +233,10 @@ end Loop
 
 section Generators
 
-/-- **The Brauer generator `e`** on two strands: a cap on the two inputs followed by a cup on the
-two outputs. The name follows the written order of the composite `cup ∘ₗ cap`, as in
-`TauCeti.orthogonalCap_comp_orthogonalCup` for the loop. -/
+/-- *The Brauer generator $`e`* on two strands: a cap on the two inputs followed by a cup on the two
+outputs. The name follows the written order of the composite
+$`\operatorname{cup} \circ_{\ell} \operatorname{cap}`, as in
+{name}`TauCeti.orthogonalCap_comp_orthogonalCup` for the loop. -/
 noncomputable def orthogonalCupCap : Module.End k (⨂[k]^2 (Fin n → k)) :=
   orthogonalCup k n ∘ₗ orthogonalCap k n
 
@@ -232,9 +245,9 @@ theorem orthogonalCupCap_apply (x : ⨂[k]^2 (Fin n → k)) :
     orthogonalCupCap k n x = orthogonalCup k n (orthogonalCap k n x) :=
   (rfl)
 
-/-- **The kernel of the Brauer generator `e = cup ∘ cap` is the kernel of the cap alone**: the cup
-may be cancelled from the top of the diagram, being injective once `V ≠ 0`; and in dimension zero
-the cap is itself the zero map, so both kernels are everything. -/
+/-- *The kernel of the Brauer generator $`e = \operatorname{cup} \circ \operatorname{cap}` is the
+kernel of the cap alone*: the cup may be cancelled from the top of the diagram, being injective once
+$`V \ne 0`; and in dimension zero the cap is itself the zero map, so both kernels are everything. -/
 theorem ker_orthogonalCupCap :
     LinearMap.ker (orthogonalCupCap k n) = LinearMap.ker (orthogonalCap k n) := by
   ext x
@@ -247,8 +260,9 @@ theorem ker_orthogonalCupCap :
     simp [hcap]
   · exact orthogonalCup_injective k n (by rw [h, map_zero])
 
-/-- **The image of the Brauer generator `e = cup ∘ cap` is the image of the cup alone**, the cap
-being surjective once `V ≠ 0`. For `n = 0` the cup is the zero map and both images are `⊥`. -/
+/-- *The image of the Brauer generator $`e = \operatorname{cup} \circ \operatorname{cap}` is the
+image of the cup alone*, the cap being surjective once $`V \ne 0`. For $`n = 0` the cup is the zero
+map and both images are {lean}`(⊥ : Submodule k (⨂[k]^2 (Fin n → k)))`. -/
 theorem range_orthogonalCupCap :
     LinearMap.range (orthogonalCupCap k n) = LinearMap.range (orthogonalCup k n) := by
   rw [orthogonalCupCap]
@@ -258,8 +272,8 @@ theorem range_orthogonalCupCap :
   · rw [LinearMap.range_comp_of_range_eq_top _
       (LinearMap.range_eq_top_of_surjective _ (orthogonalCap_surjective k (m + 1)))]
 
-/-- **The relation `e² = δ e`** at the loop value `δ = n`: the middle of `e * e` is a closed
-loop. -/
+/-- *The relation $`e^2 = \delta e`* at the loop value $`\delta = n`: the middle of $`e \cdot e` is
+a closed loop. -/
 @[simp]
 theorem orthogonalCupCap_mul_self :
     orthogonalCupCap k n * orthogonalCupCap k n = (n : k) • orthogonalCupCap k n := by
@@ -267,11 +281,11 @@ theorem orthogonalCupCap_mul_self :
   rw [mul_apply_eq_comp, LinearMap.smul_apply, orthogonalCupCap_apply, orthogonalCupCap_apply,
     orthogonalCap_comp_orthogonalCup_apply, ← smul_eq_mul, map_smul]
 
-/-- **The relation `s² = 1`**: the crossing is an involution.
+/-- *The relation $`s^2 = 1`*: the crossing is an involution.
 
-This and the two absorption relations below are deliberately not `simp` lemmas: the existing
-`TauCeti.permTensorAction_apply` rewrites `permTensorAction k n 2 (Equiv.swap 0 1)` to a
-`PiTensorProduct.reindex`, so their left-hand sides are not in `simp`-normal form. -/
+This and the two absorption relations below are deliberately not {tactic}`simp` lemmas: the existing
+{name}`TauCeti.permTensorAction_apply` rewrites {lean}`permTensorAction k n 2 (Equiv.swap 0 1)` to a
+{name}`PiTensorProduct.reindex`, so their left-hand sides are not in {tactic}`simp`-normal form. -/
 theorem permTensorAction_swap_mul_self :
     permTensorAction k n 2 (Equiv.swap 0 1) * permTensorAction k n 2 (Equiv.swap 0 1) = 1 := by
   rw [← map_mul, Equiv.swap_mul_self, map_one]
@@ -294,7 +308,7 @@ theorem orthogonalCap_comp_permTensorAction_swap :
     orthogonalCap_tprod, Equiv.symm_swap]
   exact dotProduct_comm _ _
 
-/-- **The relation `s e = e`**: the crossing is absorbed by the cup on top of `e`. -/
+/-- *The relation $`s e = e`*: the crossing is absorbed by the cup on top of $`e`. -/
 theorem permTensorAction_swap_mul_orthogonalCupCap :
     permTensorAction k n 2 (Equiv.swap 0 1) * orthogonalCupCap k n = orthogonalCupCap k n := by
   refine LinearMap.ext fun x => ?_
@@ -302,7 +316,7 @@ theorem permTensorAction_swap_mul_orthogonalCupCap :
     Function.comp_apply] using
     LinearMap.congr_fun (permTensorAction_swap_comp_orthogonalCup k n) (orthogonalCap k n x)
 
-/-- **The relation `e s = e`**: the crossing is absorbed by the cap at the bottom of `e`. -/
+/-- *The relation $`e s = e`*: the crossing is absorbed by the cap at the bottom of $`e`. -/
 theorem orthogonalCupCap_mul_permTensorAction_swap :
     orthogonalCupCap k n * permTensorAction k n 2 (Equiv.swap 0 1) = orthogonalCupCap k n := by
   refine LinearMap.ext fun x => ?_
@@ -317,11 +331,11 @@ section Invariance
 
 variable {k n}
 
-/-- **The cap is invariant** under every matrix `A` with `Aᵀ * A = 1`: such a matrix preserves
-the coordinate dot product, which is what the cap contracts against.
+/-- *The cap is invariant* under every matrix {lean}`A` with $`A^T \cdot A = 1`: such a matrix
+preserves the coordinate dot product, which is what the cap contracts against.
 
-`TauCeti.stdOrthogonalRep_dotProduct_stdOrthogonalRep` is the same computation for an element of
-the orthogonal group, but it is unavailable at this generality: the orthogonal group needs a
+{name}`TauCeti.stdOrthogonalRep_dotProduct_stdOrthogonalRep` is the same computation for an element
+of the orthogonal group, but it is unavailable at this generality: the orthogonal group needs a
 commutative ring. -/
 theorem orthogonalCap_comp_piTensorProductMap {A : Matrix (Fin n) (Fin n) k} (hA : Aᵀ * A = 1) :
     orthogonalCap k n ∘ₗ PiTensorProduct.map (fun _ : Fin 2 => Matrix.mulVecLin A) =
@@ -332,8 +346,8 @@ theorem orthogonalCap_comp_piTensorProductMap {A : Matrix (Fin n) (Fin n) k} (hA
     PiTensorProduct.map_tprod, orthogonalCap_tprod, Matrix.mulVecLin_apply]
   rw [Matrix.dotProduct_mulVec, Matrix.vecMul_mulVec, hA, Matrix.vecMul_one]
 
-/-- **The cup is invariant** under every matrix `A` with `A * Aᵀ = 1`. This is the other one-sided
-identity: the cap consumes `Aᵀ * A = 1` and the cup consumes `A * Aᵀ = 1`. -/
+/-- *The cup is invariant* under every matrix {lean}`A` with $`A \cdot A^T = 1`. This is the other
+one-sided identity: the cap consumes $`A^T \cdot A = 1` and the cup consumes $`A \cdot A^T = 1`. -/
 theorem piTensorProductMap_comp_orthogonalCup {A : Matrix (Fin n) (Fin n) k} (hA : A * Aᵀ = 1) :
     PiTensorProduct.map (fun _ : Fin 2 => Matrix.mulVecLin A) ∘ₗ orthogonalCup k n =
       orthogonalCup k n := by
@@ -381,7 +395,7 @@ variable [CommRing k]
 
 section Antisymmetric
 
-/-- **The antisymmetrization of a tensor is killed by the cap**: the cap is unchanged by the
+/-- *The antisymmetrization of a tensor is killed by the cap*: the cap is unchanged by the
 crossing, because the coordinate dot product is symmetric. -/
 theorem sub_permTensorAction_swap_mem_ker_orthogonalCap (x : ⨂[k]^2 (Fin n → k)) :
     x - permTensorAction k n 2 (Equiv.swap 0 1) x ∈ LinearMap.ker (orthogonalCap k n) := by
@@ -390,15 +404,16 @@ theorem sub_permTensorAction_swap_mem_ker_orthogonalCap (x : ⨂[k]^2 (Fin n →
     LinearMap.congr_fun (orthogonalCap_comp_permTensorAction_swap k n) x
   rw [LinearMap.mem_ker, map_sub, h, sub_self]
 
-/-- **An antisymmetric tensor is killed by the cap.** This is the exterior square sitting inside
-the kernel of the cap. Regularity of `2` is not what identifies the antisymmetric tensors as the
-`-1`-eigenspace of the crossing — that is a matter of definition, in every characteristic — but
-what turns the vanishing of the antisymmetrization into the vanishing of the contraction: the cap
-is unchanged by the crossing, so it kills `x - s · x`, which is `2 • x` once `s · x = -x`, and
-that says `2 * cap x = 0`; cancelling the regular `2` leaves `cap x = 0`. So this is not the
-two-strand case of the downstream `TauCeti.mem_harmonicTensors_of_forall_swap_eq_neg`, which
-inverts `2` rather than merely cancelling it; over a ring where `2` is regular but not
-invertible — `ℤ`, say — only the statement here applies. -/
+/-- *An antisymmetric tensor is killed by the cap.* This is the exterior square sitting inside the
+kernel of the cap. Regularity of $`2` is not what identifies the antisymmetric tensors as the
+$`-1`-eigenspace of the crossing — that is a matter of definition, in every characteristic — but
+what turns the vanishing of the antisymmetrization into the vanishing of the contraction: the cap is
+unchanged by the crossing, so it kills $`x - s \cdot x`, which is $`2 \cdot x` once
+$`s \cdot x = -x`, and that says $`2 \cdot \operatorname{cap}(x) = 0`; cancelling the regular $`2`
+leaves $`\operatorname{cap}(x) = 0`. So this is not the two-strand case of the downstream
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Harmonic")}`TauCeti.mem_harmonicTensors_of_forall_swap_eq_neg`,
+which inverts $`2` rather than merely cancelling it; over a ring where $`2` is regular but not
+invertible — $`\mathbb{Z}`, say — only the statement here applies. -/
 theorem mem_ker_orthogonalCap_of_permTensorAction_swap_eq_neg (h2 : IsRegular (2 : k))
     {x : ⨂[k]^2 (Fin n → k)} (hx : permTensorAction k n 2 (Equiv.swap 0 1) x = -x) :
     x ∈ LinearMap.ker (orthogonalCap k n) := by
@@ -422,7 +437,7 @@ theorem tensorPower_comp_orthogonalCup (g : Matrix.orthogonalGroup (Fin n) k) :
   simpa only [stdOrthogonalRep_apply] using
     piTensorProductMap_comp_orthogonalCup ((Matrix.mem_orthogonalGroup_iff (Fin n) k).mp g.prop)
 
-/-- **The Brauer generator `e` commutes with the orthogonal group.** This is the two-strand case
+/-- *The Brauer generator $`e` commutes with the orthogonal group.* This is the two-strand case
 of the statement that the diagram action and the orthogonal action centralize one another. -/
 theorem commute_orthogonalCupCap_tensorPower (g : Matrix.orthogonalGroup (Fin n) k) :
     Commute (orthogonalCupCap k n) ((stdOrthogonalRep k n).tensorPower 2 g) := by

@@ -11,26 +11,35 @@ import Mathlib.Algebra.BigOperators.Field
 import Mathlib.LinearAlgebra.Dimension.Constructions
 import TauCeti.Algebra.Algebra.Bilinear
 
+set_option doc.verso true
+
 /-!
 # Torus-mean formulas for adjoints and products of Green's cuspidal functions
 
-Using `TauCeti.HallAlgebra.blockAverage_fun_mul_moebius` and the single-factor torus identity
-`TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius`, we compute the adjoint action of
-`greenCuspidal` on `B · μ`, and iterate to express the pairing of parabolic products of
-`greenCuspidal`, `greenTau`, and `labelChar` against `B · μ` as a mean over `∏ j, (L j)ˣ`.
+Using {name}`TauCeti.HallAlgebra.blockAverage_fun_mul_moebius` and the single-factor torus identity
+{name}`TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius`, we compute the adjoint action
+of {name}`TauCeti.HallAlgebra.greenCuspidal` on $`B \cdot \mu`, and iterate to express the pairing
+of parabolic products of {name}`TauCeti.HallAlgebra.greenCuspidal`,
+{name}`TauCeti.HallAlgebra.greenTau`, and {name}`TauCeti.HallAlgebra.labelChar` against
+$`B \cdot \mu` as a mean over $`\prod_j L_j^\times`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Adapted from `rankInner_labelChar_mul_eq_finMean` in
-  `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean` of `grh-lean`
-  (https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to arbitrary families of finite
-  extensions `L : Fin b → Type*` and arbitrary functions `η : Fin b → K → ℂ`.
+* Adapted from the source's analogous lemma for {name}`TauCeti.HallAlgebra.labelChar` in
+  [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters] of grh-lean
+  ([github.com/lsernau/grh-lean](https://github.com/lsernau/grh-lean), commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), generalized to arbitrary families of finite extensions
+  $`L : \operatorname{Fin}(b) \to \mathrm{Type}` and arbitrary functions
+  $`\eta : \operatorname{Fin}(b) \to K \to \mathbb{C}`.
+
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -48,8 +57,8 @@ variable {k K L V : Type*} [Field k] [Fintype k] [DecidableEq k] [Field K] [Alge
   [Field L] [Finite L] [Algebra k L]
   [AddCommGroup V] [Module k V] [FiniteDimensional k V]
 
-/-- The adjoint `∂_{[L:k], C_η} (B · μ)` at `f` is `μ(f)` times the mean over `u ∈ Lˣ` of
-`conj (η (φ u)) · B(f ⊕ (u ·))`. -/
+/-- The adjoint $`\partial_{[L:k], C_\eta} (B \cdot \mu)` at {lean}`f` is $`\mu(f)` times the mean
+over $`u \in L^x` of $`\operatorname{conj}(\eta(\varphi(u))) \cdot B(f \oplus (u \cdot))`. -/
 theorem mulAdjoint_greenCuspidal_fun_mul_moebius (η : K → ℂ) (φ : L →ₐ[k] K) (B : HallAlgebra k)
     (f : Module.End k V) :
     mulAdjoint (finrank k L) (greenCuspidal K η) (fun c ↦ B c * moebius c) (ofEnd f) =
@@ -72,9 +81,10 @@ section Product
 
 variable {k K : Type*} [Field k] [Fintype k] [DecidableEq k] [Field K] [Algebra k K]
 
-/-- **Product torus identity.** Pairing `∏ j, rankPart [L j : k] C_{η j}` with `B · μ` in rank
-`∑ j, [L j : k]` equals `𝔼 u : ∀ j, (L j)ˣ, (∏ j, conj (η j (φ j (u j)))) · B(u ·)`, where `u`
-acts by componentwise multiplication on `∀ j, L j`. -/
+/-- *Product torus identity.* Pairing $`\prod_j \operatorname{rankPart}([L_j : k], C_{\eta_j})` with
+$`B \cdot \mu` in rank $`\sum_j [L_j : k]` equals
+$`\mathbb{E}_{u \in \prod_j L_j^\times} \left(\prod_j \operatorname{conj}(\eta_j(\varphi_j(u_j)))\right) \cdot B(u \cdot)`,
+where $`u` acts by componentwise multiplication on {lean}`∀ j, L j`. -/
 theorem rankInner_prod_rankPart_greenCuspidal_fun_mul_moebius :
     ∀ {b : ℕ} (L : Fin b → Type*) [∀ j, Field (L j)] [∀ j, Finite (L j)] [∀ j, Algebra k (L j)]
       (φ : ∀ j, L j →ₐ[k] K) (η : Fin b → K → ℂ) (B : HallAlgebra k),
@@ -124,10 +134,12 @@ variable (T : MulChar K ℂ) {b : ℕ} (P : Fin b → k[X]) (x : Fin b → K) (L
   [∀ j, Field (L j)] [∀ j, Finite (L j)] [∀ j, Algebra k (L j)]
   (φ : ∀ j, L j →ₐ[k] K) (B : HallAlgebra k)
 
-/-- **Product torus identity for `greenTau`.** For irreducible polynomials `P j` with roots
-`x j ∈ K` and extensions `L j` of degree `[L j : k] = deg (P j)`,
-`(-1)^{∑ deg (P j)} ⟨∏ j, greenTau T (P j), B · μ⟩` equals
-`𝔼 u : ∀ j, (L j)ˣ, (∏ j, conj (T.thetaChar (|L j| - 1) (x j) (φ j (u j)))) · B(u ·)`. -/
+/-- *Product torus identity for {name}`greenTau`.* For irreducible polynomials $`P_j` with roots
+$`x j \in K` and extensions $`L_j` of degree $`[L_j : k] = \deg(P_j)`,
+$`(-1)^{\sum_j \deg(P_j)} \langle \prod_j \operatorname{greenTau}(T, P_j), B \cdot \mu \rangle`
+equals
+$`\mathbb{E}_{u \in \prod_j L_j^\times} \left(\prod_j \operatorname{conj}(\operatorname{thetaChar}_T(|L_j| - 1, x_j, \varphi_j(u_j)))\right) \cdot B(u \cdot)`.
+-/
 theorem rankInner_prod_greenTau_fun_mul_moebius (hP : ∀ j, Irreducible (P j))
     (hx : ∀ j, aeval (x j) (P j) = 0) (hdeg : ∀ j, finrank k (L j) = (P j).natDegree) :
     (-1 : ℂ) ^ (∑ j : Fin b, (P j).natDegree) * rankInner (∑ j : Fin b, (P j).natDegree)
@@ -152,10 +164,11 @@ theorem rankInner_prod_greenTau_fun_mul_moebius (hP : ∀ j, Irreducible (P j))
     ← Finset.sum_congr rfl fun j _ ↦ hdeg j]
   exact rankInner_prod_rankPart_greenCuspidal_fun_mul_moebius L φ _ B
 
-/-- **Product torus identity for `labelChar`.** For irreducible polynomials `P j` with roots
-`x j ∈ K` and extensions `L j` of degree `[L j : k] = deg (P j)`, the pairing of
-`labelChar T (∏ j, P j)` with `B · μ`, multiplied by `(-1)^{∑ deg (P j)}`, equals
-`𝔼 u : ∀ j, (L j)ˣ, (∏ j, conj (T.thetaChar (|L j| - 1) (x j) (φ j (u j)))) · B(u ·)`. -/
+/-- *Product torus identity for {name}`labelChar`.* For irreducible polynomials $`P_j` with roots
+$`x j \in K` and extensions $`L_j` of degree $`[L_j : k] = \deg(P_j)`, the pairing of
+{lean}`labelChar T (∏ j, P j)` with $`B \cdot \mu`, multiplied by $`(-1)^{\sum_j \deg(P_j)}`, equals
+$`\mathbb{E}_{u \in \prod_j L_j^\times} \left(\prod_j \operatorname{conj}(\operatorname{thetaChar}_T(|L_j| - 1, x_j, \varphi_j(u_j)))\right) \cdot B(u \cdot)`.
+-/
 theorem rankInner_labelChar_prod_fun_mul_moebius (hP : ∀ j, Irreducible (P j))
     (hx : ∀ j, aeval (x j) (P j) = 0) (hdeg : ∀ j, finrank k (L j) = (P j).natDegree) :
     (-1 : ℂ) ^ (∑ j : Fin b, (P j).natDegree) * rankInner (∑ j : Fin b, (P j).natDegree)

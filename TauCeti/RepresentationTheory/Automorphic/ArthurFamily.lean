@@ -13,16 +13,18 @@ import TauCeti.Analysis.Calculus.IteratedDeriv.Leibniz
 import TauCeti.Topology.Algebra.Module.Baire
 import TauCeti.Topology.ContinuousOn.PuncturedNhds
 
+set_option doc.verso true
+
 /-!
 # Smooth regularization of Arthur families
 
-This is the analytic part of Arthur's Lemma 17.1 for a finite system of chambers.
-The parameter space `E` is real, typically the imaginary dual of a Levi height space.
-Choose one real equation `ℓ i` for each unoriented coroot wall. Chamber `p` has simple
-walls `S p`. If evaluation on the corresponding coroot is `b p i * ℓ i x`, take
-`a p = (∏ i ∈ S p, b p i) / vol p`, where `vol p` is the coroot lattice covolume.
-Thus the complex coefficient includes orientations, the imaginary units and the Haar
-normalization.
+This is the analytic part of Arthur's Lemma 17.1 for a finite system of chambers. The parameter
+space $`E` is real, typically the imaginary dual of a Levi height space. Choose one real equation
+$`\mathcal{l} i` for each unoriented coroot wall. Chamber $`p` has simple walls $`S(p)`. If
+evaluation on the corresponding coroot is $`b(p, i) \cdot \mathcal{l}(i, x)`, take
+$`a(p) = \left(\prod_{i \in S(p)} b(p, i)\right) / \operatorname{vol}(p)`, where
+$`\operatorname{vol} p` is the coroot lattice covolume. Thus the complex coefficient includes
+orientations, the imaginary units and the Haar normalization.
 
 The geometric input is that crossing a wall reverses the sign of the denominator with
 that wall's factor removed, upon restriction to the wall. Given this law and agreement
@@ -33,7 +35,7 @@ operators, as in the regularization of normalized intertwining operators.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.1, pp. 93–94.
 -/
 
@@ -49,7 +51,7 @@ namespace TauCeti.ArthurFamily
 variable {E F ι P : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
   [NormedAddCommGroup F] [NormedSpace ℂ F]
 
-/-- Product denominator for a chamber, with the signed normalization in `a`. -/
+/-- Product denominator for a chamber, with the signed normalization in {lean}`a`. -/
 def theta (ℓ : ι → E →L[ℝ] ℝ) (s : Finset ι) (a : ℂ) (x : E) : ℂ :=
   a * ∏ i ∈ s, (ℓ i x : ℂ)
 
@@ -68,8 +70,8 @@ theorem theta_smul (ℓ : ι → E →L[ℝ] ℝ) (s : Finset ι) (a : ℂ) (t :
 
 variable [DecidableEq ι]
 
-/-- Wall data sufficient for regularization. The permutation `σ i` acts on chambers incident
-to wall `i`. Only the reduced denominators and the members on that wall enter the matching
+/-- Wall data sufficient for regularization. The permutation $`\sigma i` acts on chambers incident
+to wall $`i`. Only the reduced denominators and the members on that wall enter the matching
 conditions. In particular, no condition on a sum of quotients is required. -/
 structure IsCompatible (ℓ : ι → E →L[ℝ] ℝ) (S : P → Finset ι) (a : P → ℂ)
     (σ : ∀ i, Equiv.Perm {p // i ∈ S p}) (c : P → E → F) : Prop where
@@ -215,8 +217,8 @@ theorem regularizedSum_of_isEmpty [IsEmpty ι] (h : IsCompatible ℓ S a σ c) (
   rw [h.regularizedSum_eq x (fun i ↦ isEmptyElim i)]
   simp [Finset.eq_empty_of_isEmpty]
 
-/-- Compute the zero value along any regular direction `y` when all chambers have rank `n`.
-Only the homogeneous Taylor terms of order `n` contribute. -/
+/-- Compute the zero value along any regular direction {lean}`y` when all chambers have rank
+{lean}`n`. Only the homogeneous Taylor terms of order {lean}`n` contribute. -/
 theorem regularizedSum_zero_eq_sum_iteratedDeriv [Finite ι] (h : IsCompatible ℓ S a σ c)
     {n : ℕ} (hn : ∀ p, (S p).card = n) {y : E} (hy : ∀ i, ℓ i y ≠ 0) :
     h.regularizedSum 0 = (n.factorial : ℝ)⁻¹ •
@@ -252,7 +254,7 @@ section RankOne
 
 open Complex
 
-/-- Two members on a line, with coefficients `b` and `-b`, give a compatible family exactly
+/-- Two members on a line, with coefficients {lean}`b` and $`-b`, give a compatible family exactly
 when they are smooth and agree at zero. -/
 theorem isCompatible_rankOne_iff {c : Bool → ℝ → F} (b : ℂ) :
     IsCompatible (fun _ : Unit ↦ ContinuousLinearMap.id ℝ ℝ) (fun _ : Bool ↦ univ)
@@ -272,8 +274,8 @@ theorem isCompatible_rankOne_iff {c : Bool → ℝ → F} (b : ℂ) :
     have : x = 0 := by simpa only [ContinuousLinearMap.id_apply] using hx
     cases p <;> simp [this, h0]
 
-/-- The rank-one limit on the punctured complex line with denominators `z / v` and
-`-z / v`. It suffices that the two members are differentiable at zero and agree there. -/
+/-- The rank-one limit on the punctured complex line with denominators $`z / v` and
+$`-z / v`. It suffices that the two members are differentiable at zero and agree there. -/
 theorem tendsto_rankOne {c : Bool → ℂ → F} {d : Bool → F}
     (hd : ∀ p, HasDerivAt (c p) (d p) 0) (h0 : c true 0 = c false 0) (v : ℂ) :
     Tendsto (fun z ↦ (z / v)⁻¹ • c true z + (-z / v)⁻¹ • c false z)
@@ -281,8 +283,8 @@ theorem tendsto_rankOne {c : Bool → ℂ → F} {d : Bool → F}
   refine (((hd true).sub (hd false)).tendsto_slope_zero.const_smul v).congr fun z ↦ ?_
   simp [h0, smul_smul, div_eq_mul_inv, sub_eq_add_neg]
 
-/-- For the imaginary parameter `z = I * t` and covolume `v`, the smooth regularization
-at zero agrees with the full complex limit. In particular, the pair `z, 0` gives `v`. -/
+/-- For the imaginary parameter $`z = I \cdot t` and covolume {lean}`v`, the smooth regularization
+at zero agrees with the full complex limit. In particular, the pair $`z, 0` gives {lean}`v`. -/
 theorem regularizedSum_rankOne_zero {c : Bool → ℂ → F} {d : Bool → F}
     (hc : ∀ p, ContDiff ℝ ∞ fun t : ℝ ↦ c p (I * t))
     (hd : ∀ p, HasDerivAt (c p) (d p) 0) (h0 : c true 0 = c false 0) (v : ℂ) :

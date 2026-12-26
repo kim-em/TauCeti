@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.Augmentation.Basic
 import TauCeti.LinearAlgebra.Projection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A module splitting of augmentation
@@ -15,8 +18,8 @@ Choosing an index splits the augmentation sequence as modules: subtract the coef
 at that index to project onto the sum-zero submodule. This projection is not generally
 equivariant, since the chosen index need not be fixed. It gives a split presentation of the
 augmentation module that remains exact after arbitrary extension of scalars. Over a commutative
-ring it also shows that every linear form on the augmentation module extends to `R[X]`
-(`TauCeti.dualRestrict_augmentationSubrepresentation_surjective`).
+ring it also shows that every linear form on the augmentation module extends to $`R[X]`
+({forward}`TauCeti.dualRestrict_augmentationSubrepresentation_surjective`).
 -/
 
 public noncomputable section
@@ -31,7 +34,7 @@ private theorem isCompl_augmentation_single (x₀ : X) :
   rw [toSubmodule_augmentationSubrepresentation]
   exact (LinearMap.isCompl_span_singleton_ker (by simp)).symm
 
-/-- Project onto the sum-zero permutation module by subtracting the coefficient sum at `x₀`.
+/-- Project onto the sum-zero permutation module by subtracting the coefficient sum at {lean}`x₀`.
 This is a module map, not in general an equivariant map: the chosen index need not be fixed. -/
 def augmentationProjection (x₀ : X) : MonoidAlgebra R X →ₗ[R]
     (augmentationSubrepresentation R G X).toSubmodule :=
@@ -74,7 +77,7 @@ theorem augmentationProjection_surjective (x₀ : X) :
   Submodule.projectionOnto_surjective (isCompl_augmentation_single R G X x₀)
 
 variable {G X} in
-/-- Every linear form on the augmentation subrepresentation extends to `R[X]`, over any
+/-- Every linear form on the augmentation subrepresentation extends to $`R[X]`, over any
 commutative ring: compose it with the sum-zero projection at any index. -/
 theorem dualRestrict_augmentationSubrepresentation_surjective (R : Type*) [CommRing R] :
     Function.Surjective (augmentationSubrepresentation R G X).toSubmodule.dualRestrict := by

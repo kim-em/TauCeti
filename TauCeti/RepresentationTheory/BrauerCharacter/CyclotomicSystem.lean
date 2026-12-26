@@ -7,31 +7,37 @@ module
 
 public import TauCeti.NumberTheory.Cyclotomic.Completion
 public import TauCeti.RepresentationTheory.BrauerCharacter.Lattice
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Brauer characters at the cyclotomic `p`-modular system
+# Brauer characters at the cyclotomic $`p`-modular system
 
-Let `F = ℚ⟮complexRoot e⟯ ⊆ ℂ` and let `v` be a finite place of `F`, with completion `F_v`,
-valuation ring `O` and residue field `k`. For `m ∣ e` invertible in `O`, Brauer characters over `k`
-are read in `ℂ` through the root bijection of the system
-`TauCeti.Cyclotomic.residueRootsOfUnityEquivComplex v hm hmv`, from the `m`-th roots of unity of
-`k` to those of `ℂ`. It sends the reduction of an `m`-th root of unity `x` of `𝓞 F` to `x` read in
-`ℂ` (`TauCeti.Cyclotomic.residueRootsOfUnityEquivComplex_residue`). With `m = e'`, the part of `e`
-prime to `p`, it is the default identification under which Brauer characters over `k` are read.
+Let $`F = \mathbb{Q}(\operatorname{complexRoot}(e)) \subseteq \mathbb{C}` and let $`v` be a finite
+place of $`F`, with completion $`F_v`, valuation ring $`O` and residue field $`k`. For $`m \mid e`
+invertible in $`O`, Brauer characters over $`k` are read in $`\mathbb{C}` through the root bijection
+of the system {name}`TauCeti.Cyclotomic.residueRootsOfUnityEquivComplex` applied to $`v` and the
+hypotheses hm and hmv, from the $`m`-th roots of unity of $`k` to those of $`\mathbb{C}`. It sends
+the reduction of an $`m`-th root of unity $`x` of $`\mathcal{O} F` to $`x` read in $`\mathbb{C}`
+({name}`TauCeti.Cyclotomic.residueRootsOfUnityEquivComplex_residue`). With $`m = e'`, the part of
+$`e` prime to $`p`, it is the default identification under which Brauer characters over $`k` are
+read.
 
-For a `G`-stable lattice `M` over `O` and a `p`-regular element `g` whose order divides `m`, the
-Brauer character of the reduction `k ⊗[O] M` at `g` is the ordinary character `tr (g | M)`, an
-element of `O`, read in `ℂ` through `F`: there is `c ∈ F` mapping to `tr (g | M)` in `F_v`, and the
-Brauer character is `c ∈ ℂ` (`TauCeti.Cyclotomic.exists_brauerCharacter_baseChange_eq`).
+For a $`G`-stable lattice $`M` over $`O` and a $`p`-regular element $`g` whose order divides $`m`,
+the Brauer character of the reduction $`k \otimes_{O} M` at $`g` is the ordinary character
+$`\operatorname{tr}(g \mid M)`, an element of $`O`, read in $`\mathbb{C}` through $`F`: there is
+$`c \in F` mapping to $`\operatorname{tr}(g \mid M)` in $`F_v`, and the Brauer character is
+$`c \in \mathbb{C}` ({forward}`TauCeti.Cyclotomic.exists_brauerCharacter_baseChange_eq`).
 
 ## Main results
 
-* `TauCeti.Cyclotomic.exists_brauerCharacter_baseChange_eq`: Brauer characters of reductions of
-  lattices are the ordinary characters read in `ℂ` through `F`.
+* {forward}`TauCeti.Cyclotomic.exists_brauerCharacter_baseChange_eq`: Brauer characters of
+  reductions of lattices are the ordinary characters read in $`\mathbb{C}` through $`F`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, Lemma 10.1.1, p. 170, and Proposition 10.1.3,
   pp. 170–171.
 -/
@@ -50,11 +56,12 @@ local notation "F" => complexField e
 local notation "O" => v.adicCompletionIntegers (complexField e)
 local notation "Fv" => v.adicCompletion (complexField e)
 
-/-- **Brauer characters of reductions of lattices at the cyclotomic system.** Let `σ` be a
-representation of `G` on a finite free `O`-module `M` (a `G`-stable lattice), and let `g` be a
-`p`-regular element whose order divides `m`. Then the ordinary character `tr (σ g)` comes from an
-element `c` of `F`, and the Brauer character of the reduction `k ⊗[O] M` at `g`, read through the
-root bijection of the system, is `c` in `ℂ`. -/
+/-- *Brauer characters of reductions of lattices at the cyclotomic system.* Let {lean}`σ` be a
+representation of {lean}`G` on a finite free $`O`-module {lean}`M` (a {lean}`G`-stable lattice), and
+let {lean}`g` be a {lean}`p`-regular element whose order divides {lean}`m`. Then the ordinary
+character $`tr(\sigma(g))` comes from an element $`c` of $`F`, and the Brauer character of the
+reduction $`k \otimes_{O} M` at {lean}`g`, read through the root bijection of the system, is $`c` in
+$`\mathbb{C}`. -/
 theorem exists_brauerCharacter_baseChange_eq {G M : Type*} [Monoid G] [AddCommGroup M]
     [Module O M] [Module.Free O M] [Module.Finite O M] (σ : Representation O G M) (p : ℕ)
     (hm : m ∣ e) (hmv : (m : 𝓞 F) ∉ v.asIdeal) {g : G} (hg : p.Coprime (orderOf g))

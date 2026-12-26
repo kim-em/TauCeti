@@ -7,26 +7,31 @@ module
 
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.PolynomialFunctions.BlockSucc
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Rationality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Rational representations under the block inclusion
 
-The block inclusion `TauCeti.glBlockSucc : GL (Fin n) ℂ →* GL (Fin (n + 1)) ℂ` replaces a
-matrix `g` by `diag(g, 1)`.  Polynomial and rational functions pull back along it
-(`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_polynomialFunctions` and
-`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_rationalFunctions`), so polynomial and
+The block inclusion {name}`TauCeti.glBlockSucc`, a monoid homomorphism
+$`GL_n(\mathbb{C}) \to GL_{n+1}(\mathbb{C})`, replaces a matrix $`g`
+by $`\operatorname{diag}(g, 1)`.  Polynomial and rational functions pull back along it
+({name}`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_polynomialFunctions` and
+{name}`TauCeti.Matrix.GeneralLinearGroup.comp_glBlockSucc_mem_rationalFunctions`), so polynomial and
 rational representations remain so after restriction.
 
 Applying this to the rational Weyl representations gives the coordinate-regularity statement needed
-by the `GL (n + 1) ↓ GL n` branching problem.  This file does not construct the multiplicity-free
-decomposition of that restriction; the decomposition additionally needs the highest-weight
-classification and complete reducibility.
+by the $`GL(n + 1) \downarrow GL(n)` branching problem. This file does not construct the
+multiplicity-free decomposition of that restriction; the decomposition additionally needs the
+highest-weight classification and complete reducibility.
 
 ## Main results
 
-* `TauCeti.IsPolynomialRep.comp_glBlockSucc` and `TauCeti.IsRationalRep.comp_glBlockSucc`:
-  polynomiality and rationality are preserved by restriction.
-* `TauCeti.isRationalRep_rationalWeylRep_comp_glBlockSucc`: the restricted rational Weyl
+* {forward}`TauCeti.IsPolynomialRep.comp_glBlockSucc` and
+  {forward}`TauCeti.IsRationalRep.comp_glBlockSucc`: polynomiality and rationality are preserved by
+  restriction.
+* {forward}`TauCeti.isRationalRep_rationalWeylRep_comp_glBlockSucc`: the restricted rational Weyl
   representation is rational.
 -/
 
@@ -45,8 +50,8 @@ open _root_.TauCeti.Matrix.GeneralLinearGroup
 variable {n : ℕ} {W : Type v} [AddCommMonoid W] [Module ℂ W]
 variable {ρ : Representation ℂ (GL (Fin (n + 1)) ℂ) W}
 
-/-- **A polynomial representation remains polynomial after restriction along the block
-inclusion.** -/
+/-- *A polynomial representation remains polynomial after restriction along the block
+inclusion.* -/
 theorem IsPolynomialRep.comp_glBlockSucc (h : IsPolynomialRep ρ) :
     IsPolynomialRep (ρ.comp (glBlockSucc ℂ n)) := by
   obtain ⟨b, -⟩ := (isPolynomialRep_iff ρ).mp h
@@ -54,7 +59,7 @@ theorem IsPolynomialRep.comp_glBlockSucc (h : IsPolynomialRep ρ) :
     comp_glBlockSucc_mem_polynomialFunctions
       ((isPolynomialRep_iff_forall_mem_polynomialFunctions b).mp h i j)
 
-/-- **A rational representation remains rational after restriction along the block inclusion.** -/
+/-- *A rational representation remains rational after restriction along the block inclusion.* -/
 theorem IsRationalRep.comp_glBlockSucc (h : IsRationalRep ρ) :
     IsRationalRep (ρ.comp (glBlockSucc ℂ n)) := by
   obtain ⟨b, -⟩ := (isRationalRep_iff ρ).mp h
@@ -66,8 +71,9 @@ end Representations
 
 /-! ## Restricted rational Weyl representations -/
 
-/-- **The restriction of a rational Weyl representation from `GL (n + 1)` to `GL n` is
-rational.**  This is the rationality input for its multiplicity-free branching decomposition. -/
+/-- *The restriction of a rational Weyl representation from $`\operatorname{GL} (n + 1)` to
+$`\operatorname{GL} n` is rational.* This is the rationality input for its multiplicity-free
+branching decomposition. -/
 @[simp]
 theorem isRationalRep_rationalWeylRep_comp_glBlockSucc (n : ℕ)
     (l : DominantWeight (n + 1)) :

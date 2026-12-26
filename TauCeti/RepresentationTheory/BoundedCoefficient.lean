@@ -8,28 +8,34 @@ module
 public import TauCeti.Analysis.Normed.Group.Finsupp
 public import TauCeti.RepresentationTheory.AsAlgebraHom
 import Mathlib.Analysis.Real.Sqrt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Norm bounds from representation coefficients
 
-Let `ρ` be a representation of a monoid `G` and let `a = Σ_g a_g g` be an element of the monoid
-algebra with eigenvector `x`: `Σ_g a_g ρ(g) x = θ x`. If some coefficient `g ↦ ℓ(ρ(g) x)` of `x`,
-for a linear map `ℓ` to a normed module, is bounded and `ℓ x ≠ 0`, then `‖θ‖ ≤ Σ_g ‖a_g‖`, the `ℓ¹`
-norm of `a`. The reason is that the
-coefficient `f(g) = ℓ(ρ(g) x)` satisfies `θ f(g) = Σ_{g'} a_{g'} f(g g')`, so that
-`‖θ‖ ‖f(g)‖ ≤ (Σ_{g'} ‖a_{g'}‖) sup ‖f‖` for every `g`, and taking the supremum over `g` gives the
-bound. If `𝕜` has a multiplicative norm (`[NormedCommRing 𝕜] [NormMulClass 𝕜]`, for example a normed
-field), one can take `E = 𝕜` and `ℓ` a linear form. The boundedness hypothesis then concerns the
-matrix coefficient `g ↦ ℓ(ρ(g) x)`. For `ℓ = id` the coefficient is the orbit map `g ↦ ρ(g) x`
-itself. This case requires a normed carrier and a bounded orbit of `x`, which holds for instance
-when `ρ` acts by isometries.
+Let $`\rho` be a representation of a monoid $`G` and let $`a = \Sigma_g a_g g` be an element of the
+monoid algebra with eigenvector $`x`: $`\Sigma_g a_g \rho(g) x = \theta x`. If some coefficient
+$`g \mapsto \mathcal{l}(\rho(g) x)` of $`x`, for a linear map $`\mathcal{l}` to a normed module, is
+bounded and $`\mathcal{l} x \ne 0`, then $`\|\theta\| \le \Sigma_g \|a_g\|`, the $`\mathcal{l}^1`
+norm of $`a`. The reason is that the coefficient $`f(g) = \mathcal{l}(\rho(g) x)` satisfies
+$`\theta f(g) = \Sigma_{g'} a_{g'} f(g g')`, so that
+$`\|\theta\| \|f(g)\| \le (\Sigma_{g'} \|a_{g'}\|) \sup \|f\|` for every $`g`, and taking the
+supremum over $`g` gives the bound. If $`\mathbb{k}` has a multiplicative norm
+({name}`NormedCommRing` 𝕜 and {name}`NormMulClass` 𝕜, for example a normed field), one can take
+$`E = \mathbb{k}` and $`\mathcal{l}` a linear form. The boundedness hypothesis then concerns the
+matrix coefficient $`g \mapsto \mathcal{l}(\rho(g) x)`. For $`\mathcal{l} = id` the coefficient is
+the orbit map $`g \mapsto \rho(g) x` itself. This case requires a normed carrier and a bounded orbit
+of $`x`, which holds for instance when $`\rho` acts by isometries.
 
-For a compact open subgroup `K` of a locally profinite group `G` and a function `h` on `G/K` with
-finite support, the action `Σ_{c ∈ G/K} h(c) ρ(c) x` of `h` on a `K`-fixed vector `x` is the action
-of the element `Σ_c h(c) c` of the monoid algebra, for any choice of representatives `c` of the
-cosets, and its `ℓ¹` norm is `Σ_c |h(c)|`. The results below therefore give the bound
-`|θ(h)| ≤ Σ_{c ∈ G/K} |h(c)|` for the eigenvalues `θ(h)` of the spherical Hecke algebra
-`ℋ(G, K)` on a `K`-fixed vector with a bounded coefficient, or of a unitarisable representation.
+For a compact open subgroup $`K` of a locally profinite group $`G` and a function $`h` on $`G/K`
+with finite support, the action $`\Sigma_{c \in G/K} h(c) \rho(c) x` of $`h` on a $`K`-fixed vector
+$`x` is the action of the element $`\Sigma_c h(c) c` of the monoid algebra, for any choice of
+representatives $`c` of the cosets, and its $`\mathcal{l}^1` norm is $`\Sigma_c |h(c)|`. The results
+below therefore give the bound $`|\theta(h)| \le \Sigma_{c \in G/K} |h(c)|` for the eigenvalues
+$`\theta(h)` of the spherical Hecke algebra $`\mathcal{H}(G, K)` on a $`K`-fixed vector with a
+bounded coefficient, or of a unitarisable representation.
 
 More generally, bounds on semilinear observations of the translates of a vector give bounds on
 observations of its image under a monoid algebra operator. The loss in a weighted sum of squared
@@ -38,25 +44,30 @@ coefficients to be measured after a scalar map without requiring that map to pre
 
 ## Main results
 
-* `Representation.norm_le_sum_norm_of_bddAbove_coeff`: the bound for an eigenvector with a bounded
-  coefficient `g ↦ ℓ (ρ g x)` with `ℓ x ≠ 0`, for `ℓ` a linear map to a normed module.
-* `Representation.norm_le_sum_norm_of_bddAbove_norm`: the case `ℓ = id`, an eigenvector with a
-  bounded orbit in a normed carrier.
-* `Representation.norm_le_sum_norm_of_norm_apply_eq`: the bound for a representation by isometries.
-* `Representation.norm_map_asAlgebraHom_apply_le`: the pointwise bound for a semilinear observation.
-* `Representation.sum_norm_sq_asAlgebraHom_apply_le`: the weighted squared bound.
-* `Representation.sum_norm_sq_card_smul_asAlgebraHom_apply_le`: the weighted bound for a scaled
-  operator with coefficient norms at most one.
+* {forward}`Representation.norm_le_sum_norm_of_bddAbove_coeff`: the bound for an eigenvector with a
+  bounded coefficient $`g \mapsto \mathcal{l}(\rho(g) x)` with $`\mathcal{l} x \ne 0`, for
+  $`\mathcal{l}` a linear map to a normed module.
+* {forward}`Representation.norm_le_sum_norm_of_bddAbove_norm`: the case $`\mathcal{l} = id`, an
+  eigenvector with a bounded orbit in a normed carrier.
+* {forward}`Representation.norm_le_sum_norm_of_norm_apply_eq`: the bound for a representation by
+  isometries.
+* {forward}`Representation.norm_map_asAlgebraHom_apply_le`: the pointwise bound for a semilinear
+  observation.
+* {forward}`Representation.sum_norm_sq_asAlgebraHom_apply_le`: the weighted squared bound.
+* {forward}`Representation.sum_norm_sq_card_smul_asAlgebraHom_apply_le`: the weighted bound for a
+  scaled operator with coefficient norms at most one.
 
 ## References
 
-* Levent Alpöge, Lean formalization `leanprover-community/riemann-hypothesis`, commit `40e56ba`:
-  `GlobalTheory.Core.Rk.BdSplit.norm_le_card` in
-  `src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/`
-  `SphericalParameterBoundSplitPlace.lean` and `GlobalTheory.SatakeBound.Rep.norm_le_card` in
-  `src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/NormLeCard.lean`.
-* The scaled bound gives the class-sum estimate used in `New.Data.normSqAt_goodProjTranslate_le`
-  in `grh/src/New/UpperBound/Size/ArchimedeanSize.lean` of lsernau/grh-lean (revision `72fead1`).
+* Levent Alpöge, Lean formalization
+  [leanprover-community/riemann-hypothesis](https://github.com/leanprover-community/riemann-hypothesis),
+  commit 40e56ba: the source's split-place bound lemma in
+  src/Development/AbelianVarietyTheory/Proofs/DecoratedLatticeProofs/
+  SphericalParameterBoundSplitPlace.lean and the source's Satake-bound lemma for representations in
+  src/Development/AbelianVarietyTheory/Proofs/TwistedOperators/NormLeCard.lean.
+* The scaled bound gives the class-sum estimate used in the source's squared-norm bound for good
+  projection translates in grh/src/New/UpperBound/Size/ArchimedeanSize.lean of lsernau/grh-lean
+  (revision 72fead1).
 -/
 
 public section
@@ -69,10 +80,11 @@ open MonoidAlgebra
 
 variable {𝕜 G E : Type*} [Monoid G]
 
-/-- Let `x` be an eigenvector of `a = Σ_g a_g g` in a representation `ρ`, with eigenvalue `θ`.
-If some linear map `ℓ` to a normed module has `ℓ x ≠ 0` and the coefficient `g ↦ ℓ (ρ g x)` is
-bounded, then `‖θ‖ ≤ Σ_g ‖a_g‖`. When `𝕜` has a multiplicative norm
-(`[NormedCommRing 𝕜] [NormMulClass 𝕜]`), a linear form `ℓ : Module.Dual 𝕜 V` is the case `E = 𝕜`. -/
+/-- Let {lean}`x` be an eigenvector of $`a = \Sigma_g a_g g` in a representation {lean}`ρ`, with
+eigenvalue {lean}`θ`. If some linear map {lean}`ℓ` to a normed module has {lean}`ℓ x ≠ 0` and the
+coefficient $`g \mapsto \mathcal{l}(\rho(g) x)` is bounded, then $`\|\theta\| \le \Sigma_g \|a_g\|`.
+When {lean}`𝕜` has a multiplicative norm ({name}`NormedCommRing` 𝕜 and {name}`NormMulClass` 𝕜), a
+linear form {lean}`ℓ : Module.Dual 𝕜 V` is the case $`E = \mathbb{k}`. -/
 theorem norm_le_sum_norm_of_bddAbove_coeff [SeminormedCommRing 𝕜] {V : Type*} [AddCommMonoid V]
     [Module 𝕜 V] [NormedAddCommGroup E] [Module 𝕜 E] [NormSMulClass 𝕜 E]
     (ρ : Representation 𝕜 G V) {a : 𝕜[G]} {x : V} {θ : 𝕜} (hθ : ρ.asAlgebraHom a x = θ • x)
@@ -83,9 +95,10 @@ theorem norm_le_sum_norm_of_bddAbove_coeff [SeminormedCommRing 𝕜] {V : Type*}
   rw [← map_smul, ← map_smul, ← hθ, ρ.apply_asAlgebraHom_apply, map_finsuppSum]
   simp only [map_smul]
 
-/-- Let `x` be an eigenvector of `a = Σ_g a_g g` in a representation `ρ` on a normed space, with
-eigenvalue `θ`. If the orbit of `x` is bounded, then `‖θ‖ ≤ Σ_g ‖a_g‖`. This is the case `ℓ = id`
-of `Representation.norm_le_sum_norm_of_bddAbove_coeff`. -/
+/-- Let {lean}`x` be an eigenvector of $`a = \Sigma_g a_g g` in a representation {lean}`ρ` on a
+normed space, with eigenvalue {lean}`θ`. If the orbit of {lean}`x` is bounded, then
+$`\|\theta\| \le \Sigma_g \|a_g\|`. This is the case $`\mathcal{l} = id` of
+{name}`Representation.norm_le_sum_norm_of_bddAbove_coeff`. -/
 theorem norm_le_sum_norm_of_bddAbove_norm [SeminormedCommRing 𝕜] {V : Type*}
     [NormedAddCommGroup V] [Module 𝕜 V] [NormSMulClass 𝕜 V] (ρ : Representation 𝕜 G V)
     {a : 𝕜[G]} {x : V} {θ : 𝕜} (hθ : ρ.asAlgebraHom a x = θ • x) (hx : x ≠ 0)
@@ -93,8 +106,8 @@ theorem norm_le_sum_norm_of_bddAbove_norm [SeminormedCommRing 𝕜] {V : Type*}
     ‖θ‖ ≤ a.coeff.sum fun _ c ↦ ‖c‖ :=
   ρ.norm_le_sum_norm_of_bddAbove_coeff hθ LinearMap.id hx hbdd
 
-/-- Let `x ≠ 0` be an eigenvector of `a = Σ_g a_g g` in a representation `ρ` by isometries of a
-normed space, with eigenvalue `θ`. Then `‖θ‖ ≤ Σ_g ‖a_g‖`. -/
+/-- Let $`x \ne 0` be an eigenvector of $`a = \Sigma_g a_g g` in a representation {lean}`ρ` by
+isometries of a normed space, with eigenvalue {lean}`θ`. Then $`\|\theta\| \le \Sigma_g \|a_g\|`. -/
 theorem norm_le_sum_norm_of_norm_apply_eq [SeminormedCommRing 𝕜] {V : Type*}
     [NormedAddCommGroup V] [Module 𝕜 V] [NormSMulClass 𝕜 V] (ρ : Representation 𝕜 G V)
     (hρ : ∀ g v, ‖ρ g v‖ = ‖v‖) {a : 𝕜[G]} {x : V} {θ : 𝕜}
@@ -142,9 +155,10 @@ theorem sum_norm_sq_asAlgebraHom_apply_le {ι : Type*} (ρ : Representation k G 
   apply mul_le_mul_of_nonneg_left _ (hw i hi)
   simpa only [mul_pow, Real.sq_sqrt hB₀] using pow_le_pow_left₀ (norm_nonneg _) hn 2
 
-/-- For a finite monoid `G`, suppose the coefficient norms of `e` after applying the scalar
-map are at most one. Applying `e` to a translate of `x` and scaling by `|G|` bounds the
-weighted sum of squared observations by `|G|⁴` times the total weight times the orbit bound. -/
+/-- For a finite monoid {lean}`G`, suppose the coefficient norms of {lean}`e` after applying the
+scalar map are at most one. Applying {lean}`e` to a translate of {lean}`x` and scaling by $`|G|`
+bounds the weighted sum of squared observations by $`|G|^4` times the total weight times the orbit
+bound. -/
 theorem sum_norm_sq_card_smul_asAlgebraHom_apply_le {ι : Type*} [Fintype G]
     (ρ : Representation k G V) (e : MonoidAlgebra k G) (x : V) (g : G) (s : Finset ι)
     (f : ι → V →ₛₗ[σ] E) {w : ι → ℝ} {B : ℝ} (hw : ∀ i ∈ s, 0 ≤ w i)

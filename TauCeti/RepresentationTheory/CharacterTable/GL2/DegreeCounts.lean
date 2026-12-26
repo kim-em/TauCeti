@@ -12,54 +12,61 @@ import Mathlib.FieldTheory.Finite.Extension
 -- Non-public: `AddChar.IsPrimitive.ne_one` shows that the canonical additive character is
 -- nontrivial, as the classification theorem needs.
 import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Degrees of the irreducible characters of `GL₂(𝔽_q)`
+# Degrees of the irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-Let `F` be a finite field with `q ≥ 3` elements and let `E/F` be a degree-two extension. The
-classification of the irreducible complex characters of `GL₂(F)` separates them into four
-families. This file identifies each family intrinsically by its degree and counts the characters
-of each degree:
+Let $`F` be a finite field with $`q \ge 3` elements and let $`E/F` be a degree-two extension. The
+classification of the irreducible complex characters of $`\operatorname{GL}_2(F)` separates them
+into four families. This file identifies each family intrinsically by its degree and counts the
+characters of each degree:
 
-* `q - 1` characters have degree `1`;
-* `q - 1` characters have degree `q`;
-* `(q - 1)(q - 2)/2` characters have degree `q + 1`;
-* `q(q - 1)/2` characters have degree `q - 1`.
+* $`q - 1` characters have degree $`1`;
+* $`q - 1` characters have degree $`q`;
+* $`(q - 1)(q - 2)/2` characters have degree $`q + 1`;
+* $`q(q - 1)/2` characters have degree $`q - 1`.
 
-`TauCeti.GL2_sum_degreeCount_mul_degree_sq_eq_natCard` verifies that the squares of the four
-degrees, with these multiplicities, sum to the order of `GL₂(F)`; it needs no lower bound on `q`.
+{forward}`TauCeti.GL2_sum_degreeCount_mul_degree_sq_eq_natCard` verifies that the squares of the
+four degrees, with these multiplicities, sum to the order of $`\operatorname{GL}_2(F)`; it needs no
+lower bound on $`q`.
 
-The lower bound `q ≥ 3` is necessary for the degree-`1` and degree-`(q - 1)` identifications, since
-at `q = 2` those two degrees coincide. A separate section treats that degenerate case: over the
-field with two elements the principal series is empty and the three irreducible characters of
-`GL₂(𝔽₂)` have degrees `1`, `1` and `2`, which are the degrees of `S₃`. The last section specializes
-the counts to the smallest uniform case `q = 3`, where all four families occur: the eight
-irreducible characters of `GL₂(𝔽₃)` have degrees `1, 1, 2, 2, 2, 3, 3, 4`.
+The lower bound $`q \ge 3` is necessary for the degree-$`1` and degree-$`(q - 1)` identifications,
+since at $`q = 2` those two degrees coincide. A separate section treats that degenerate case: over
+the field with two elements the principal series is empty and the three irreducible characters of
+$`\operatorname{GL}_2(\mathbb{F}_2)` have degrees $`1`, $`1` and $`2`, which are the degrees of
+$`S_3`. The last section specializes the counts to the smallest uniform case $`q = 3`, where all
+four families occur: the eight irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_3)` have
+degrees $`1, 1, 2, 2, 2, 3, 3, 4`.
 
 ## Main results
 
-* `TauCeti.irreducibleCharacters_GL2_degree_one_eq_range` and its three companions identify the
-  irreducible characters of each degree with the corresponding constructed family.
-* `TauCeti.ncard_irreducibleCharacters_GL2_degree_one` and its three companions count those sets.
-* `TauCeti.image_degree_irreducibleCharacters_GL2`: for `q ≥ 3` the irreducible characters have
-  exactly the four degrees `1`, `q - 1`, `q` and `q + 1`.
-* `TauCeti.GL2_sum_degreeCount_mul_degree_sq_eq_natCard` adds the four degree counts, each
+* {forward}`TauCeti.irreducibleCharacters_GL2_degree_one_eq_range` and its three companions identify
+  the irreducible characters of each degree with the corresponding constructed family.
+* {forward}`TauCeti.ncard_irreducibleCharacters_GL2_degree_one` and its three companions count those
+  sets.
+* {forward}`TauCeti.image_degree_irreducibleCharacters_GL2`: for $`q \ge 3` the irreducible
+  characters have exactly the four degrees $`1`, $`q - 1`, $`q` and $`q + 1`.
+* {forward}`TauCeti.GL2_sum_degreeCount_mul_degree_sq_eq_natCard` adds the four degree counts, each
   weighted by the square of the degree it counts.
-* `TauCeti.image_character_GL2PrincipalSeries_eq_empty_of_card_eq_two`: the principal series of
-  `GL₂(𝔽₂)` is empty.
-* `TauCeti.image_degree_irreducibleCharacters_GL2_of_card_eq_two`,
-  `TauCeti.ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_two` and
-  `TauCeti.ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_two`: `GL₂(𝔽₂)` has two
-  irreducible characters of degree `1` and one of degree `2`, and no others.
-* `TauCeti.image_degree_irreducibleCharacters_GL2_of_card_eq_three` and
-  `TauCeti.ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_three` with its three companions:
-  `GL₂(𝔽₃)` has two irreducible characters of degree `1`, three of degree `2`, two of degree `3`
-  and one of degree `4`, and no others.
+* {forward}`TauCeti.image_character_GL2PrincipalSeries_eq_empty_of_card_eq_two`: the principal
+  series of $`\operatorname{GL}_2(\mathbb{F}_2)` is empty.
+* {forward}`TauCeti.image_degree_irreducibleCharacters_GL2_of_card_eq_two`,
+  {forward}`TauCeti.ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_two` and
+  {forward}`TauCeti.ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_two`:
+  $`\operatorname{GL}_2(\mathbb{F}_2)` has two irreducible characters of degree $`1` and one of
+  degree $`2`, and no others.
+* {forward}`TauCeti.image_degree_irreducibleCharacters_GL2_of_card_eq_three` and
+  {forward}`TauCeti.ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_three` with its three
+  companions: $`\operatorname{GL}_2(\mathbb{F}_3)` has two irreducible characters of degree $`1`,
+  three of degree $`2`, two of degree $`3` and one of degree $`4`, and no others.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Section 5.2.
-* I. Piatetski-Shapiro, *Complex Representations of GL(2, K) for Finite Fields K*,
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, Section 5.2.
+* I. Piatetski-Shapiro, _Complex Representations of GL(2, K) for Finite Fields K_,
   Contemporary Mathematics 16, AMS (1983), Sections 4--5.
 -/
 
@@ -117,7 +124,8 @@ private theorem character_degree_eq_of_mem_cuspidal (E : Type*) [Field E] [Algeb
   rw [GL2CuspidalVirtualCharacter_apply_one theta psi,
     Nat.cast_sub Fintype.card_pos, Nat.cast_one]
 
-/-- The degree-one irreducible characters of `GL₂(F)` are exactly the linear characters. -/
+/-- The degree-one irreducible characters of $`\operatorname{GL}_2(F)` are exactly the linear
+characters. -/
 theorem irreducibleCharacters_GL2_degree_one_eq_range (hq : 3 ≤ Fintype.card F) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 1} =
       Set.range fun alpha : Fˣ →* ℂˣ => (GL2Linear F alpha).character := by
@@ -139,7 +147,8 @@ theorem irreducibleCharacters_GL2_degree_one_eq_range (hq : 3 ≤ Fintype.card F
   · intro hlin
     exact ⟨Or.inl (Or.inl (Or.inl hlin)), character_degree_eq_of_mem_linear F hlin⟩
 
-/-- The irreducible characters of `GL₂(F)` of degree `q` are exactly the Steinberg twists. -/
+/-- The irreducible characters of $`\operatorname{GL}_2(F)` of degree $`q` are exactly the Steinberg
+twists. -/
 theorem irreducibleCharacters_GL2_degree_card_eq_range :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = Fintype.card F} =
       Set.range fun alpha : Fˣ →* ℂˣ => (GL2SteinbergTwist F alpha).character := by
@@ -162,8 +171,8 @@ theorem irreducibleCharacters_GL2_degree_card_eq_range :
   · intro hstein
     exact ⟨Or.inl (Or.inl (Or.inr hstein)), character_degree_eq_of_mem_steinberg F hstein⟩
 
-/-- The irreducible characters of `GL₂(F)` of degree `q + 1` are exactly the principal-series
-characters. -/
+/-- The irreducible characters of $`\operatorname{GL}_2(F)` of degree $`q + 1` are exactly the
+principal-series characters. -/
 theorem irreducibleCharacters_GL2_degree_card_add_one_eq_image :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = Fintype.card F + 1} =
       (fun p : (Fˣ →* ℂˣ) × (Fˣ →* ℂˣ) =>
@@ -187,8 +196,8 @@ theorem irreducibleCharacters_GL2_degree_card_add_one_eq_image :
   · intro hprincipal
     exact ⟨Or.inl (Or.inr hprincipal), character_degree_eq_of_mem_principalSeries F hprincipal⟩
 
-/-- The irreducible characters of `GL₂(F)` of degree `q - 1` are exactly the cuspidal
-characters. -/
+/-- The irreducible characters of $`\operatorname{GL}_2(F)` of degree $`q - 1` are exactly the
+cuspidal characters. -/
 theorem irreducibleCharacters_GL2_degree_card_sub_one_eq_image (E : Type*) [Field E] [Algebra F E]
     [Algebra.IsQuadraticExtension F E] {psi : AddChar F ℂ} (hpsi : psi ≠ 1)
     (hq : 3 ≤ Fintype.card F) :
@@ -213,7 +222,7 @@ theorem irreducibleCharacters_GL2_degree_card_sub_one_eq_image (E : Type*) [Fiel
   · intro hcuspidal
     exact ⟨Or.inr hcuspidal, character_degree_eq_of_mem_cuspidal F E hcuspidal⟩
 
-/-- There are `q - 1` irreducible characters of `GL₂(F)` of degree one. -/
+/-- There are $`q - 1` irreducible characters of $`\operatorname{GL}_2(F)` of degree one. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_one (hq : 3 ≤ Fintype.card F) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 1}.ncard =
@@ -221,7 +230,7 @@ theorem ncard_irreducibleCharacters_GL2_degree_one (hq : 3 ≤ Fintype.card F) :
   rw [irreducibleCharacters_GL2_degree_one_eq_range F hq,
     ncard_range_character_GL2Linear]
 
-/-- There are `q - 1` irreducible characters of `GL₂(F)` of degree `q`. -/
+/-- There are $`q - 1` irreducible characters of $`\operatorname{GL}_2(F)` of degree $`q`. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_card :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) |
@@ -229,7 +238,8 @@ theorem ncard_irreducibleCharacters_GL2_degree_card :
   rw [irreducibleCharacters_GL2_degree_card_eq_range F,
     ncard_range_character_GL2SteinbergTwist]
 
-/-- There are `(q - 1)(q - 2)/2` irreducible characters of `GL₂(F)` of degree `q + 1`. -/
+/-- There are $`(q - 1)(q - 2)/2` irreducible characters of $`\operatorname{GL}_2(F)` of degree
+$`q + 1`. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_card_add_one :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) |
@@ -238,7 +248,8 @@ theorem ncard_irreducibleCharacters_GL2_degree_card_add_one :
   rw [irreducibleCharacters_GL2_degree_card_add_one_eq_image F,
     ncard_image_character_GL2PrincipalSeries]
 
-/-- There are `q(q - 1)/2` irreducible characters of `GL₂(F)` of degree `q - 1`. -/
+/-- There are $`q(q - 1)/2` irreducible characters of $`\operatorname{GL}_2(F)` of degree $`q - 1`.
+-/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_card_sub_one (hq : 3 ≤ Fintype.card F) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) |
@@ -248,8 +259,9 @@ theorem ncard_irreducibleCharacters_GL2_degree_card_sub_one (hq : 3 ≤ Fintype.
       (AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive F).ne_one hq,
     ncard_image_GL2CuspidalVirtualCharacter F (gl2QuadraticExtension F)]
 
-/-- The four degree counts `q - 1`, `q - 1`, `(q - 1)(q - 2)/2`, and `q(q - 1)/2`, weighted by
-the squares of the degrees `1`, `q`, `q + 1`, and `q - 1` they count, add up to `|GL₂(F)|`. -/
+/-- The four degree counts $`q - 1`, $`q - 1`, $`(q - 1)(q - 2)/2`, and $`q(q - 1)/2`, weighted by
+the squares of the degrees $`1`, $`q`, $`q + 1`, and $`q - 1` they count, add up to
+$`|\operatorname{GL}_2(F)|`. -/
 theorem GL2_sum_degreeCount_mul_degree_sq_eq_natCard :
     (Fintype.card F - 1) * 1 ^ 2 +
           (Fintype.card F - 1) * Fintype.card F ^ 2 +
@@ -272,9 +284,9 @@ theorem GL2_sum_degreeCount_mul_degree_sq_eq_natCard :
     Nat.cast_div_charZero hprincipal, Nat.cast_div_charZero hcuspidal]
   ring
 
-/-- **The degrees of the irreducible characters of `GL₂(F)` are `1`, `q - 1`, `q` and `q + 1`**
-for `q ≥ 3`: the linear characters have degree `1`, the cuspidal ones `q - 1`, the Steinberg twists
-`q` and the principal series `q + 1`, and each family is nonempty. -/
+/-- *The degrees of the irreducible characters of $`\operatorname{GL}_2(F)` are $`1`, $`q - 1`, $`q`
+and $`q + 1`* for $`q \ge 3`: the linear characters have degree $`1`, the cuspidal ones $`q - 1`,
+the Steinberg twists $`q` and the principal series $`q + 1`, and each family is nonempty. -/
 theorem image_degree_irreducibleCharacters_GL2 (hq : 3 ≤ Fintype.card F) :
     (fun chi => chi 1) '' irreducibleCharacters ℂ (GL (Fin 2) F) =
       {1, ((Fintype.card F - 1 : ℕ) : ℂ), (Fintype.card F : ℂ), (Fintype.card F : ℂ) + 1} := by
@@ -304,19 +316,20 @@ theorem image_degree_irreducibleCharacters_GL2 (hq : 3 ≤ Fintype.card F) :
     · rw [ncard_irreducibleCharacters_GL2_degree_card_add_one F]
       exact (Nat.div_pos (Nat.mul_le_mul (by omega : 2 ≤ _) (by omega : 1 ≤ _)) two_pos).ne'
 
-/-! ### The degenerate case `q = 2`
+/-! ### The degenerate case $`q = 2`
 
 Over the field with two elements the four families of the classification degenerate: there is one
-linear character and one Steinberg twist, the principal series is empty because `Fˣ` carries only
-the trivial character, and the single cuspidal character has degree `q - 1 = 1`, the same degree as
-the linear one. So the three irreducible characters of `GL₂(𝔽₂)` have degrees `1`, `1` and `2`,
-which are the degrees of `S₃`; the isomorphism `GL₂(𝔽₂) ≅ S₃` itself is proved in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/SymmetricGroup.lean`. -/
+linear character and one Steinberg twist, the principal series is empty because $`F^x` carries only
+the trivial character, and the single cuspidal character has degree $`q - 1 = 1`, the same degree as
+the linear one. So the three irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_2)` have
+degrees $`1`, $`1` and $`2`, which are the degrees of $`S_3`; the isomorphism
+$`\operatorname{GL}_2(\mathbb{F}_2) \cong S_3` itself is proved in
+{Lean.Doc.module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.SymmetricGroup`. -/
 
 section CardTwo
 
-/-- **There are no principal-series characters of `GL₂(𝔽₂)`**: a principal series needs two
-distinct characters of `Fˣ`, and `Fˣ` is trivial. -/
+/-- *There are no principal-series characters of $`\operatorname{GL}_2(\mathbb{F}_2)`*: a principal
+series needs two distinct characters of $`F^x`, and $`F^x` is trivial. -/
 theorem image_character_GL2PrincipalSeries_eq_empty_of_card_eq_two (hq : Fintype.card F = 2) :
     (fun p : (Fˣ →* ℂˣ) × (Fˣ →* ℂˣ) => (GL2PrincipalSeries F p.1 p.2).character) ''
       {p | p.1 ≠ p.2} = ∅ := by
@@ -325,9 +338,9 @@ theorem image_character_GL2PrincipalSeries_eq_empty_of_card_eq_two (hq : Fintype
   rw [Set.image_eq_empty, Set.eq_empty_iff_forall_notMem]
   exact fun p hp => hp (Subsingleton.elim p.1 p.2)
 
-/-- **Every irreducible character of `GL₂(𝔽₂)` has degree `1` or `2`**: the linear and cuspidal
-characters have degree `1`, the Steinberg twist has degree `q = 2`, and the principal series, whose
-degree would be `3`, is empty. -/
+/-- *Every irreducible character of $`\operatorname{GL}_2(\mathbb{F}_2)` has degree $`1` or $`2`*:
+the linear and cuspidal characters have degree $`1`, the Steinberg twist has degree $`q = 2`, and
+the principal series, whose degree would be $`3`, is empty. -/
 theorem character_degree_eq_one_or_two_of_card_eq_two (hq : Fintype.card F = 2)
     {chi : GL (Fin 2) F → ℂ} (hchi : chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F)) :
     chi 1 = 1 ∨ chi 1 = 2 := by
@@ -344,8 +357,8 @@ theorem character_degree_eq_one_or_two_of_card_eq_two (hq : Fintype.card F = 2)
     rw [character_degree_eq_of_mem_cuspidal F (gl2QuadraticExtension F) hcuspidal, hq]
     norm_num
 
-/-- **The degrees of the irreducible characters of `GL₂(𝔽₂)` are `1` and `2`**: both occur, the
-first on the linear character and the second on the Steinberg character. -/
+/-- *The degrees of the irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_2)` are $`1` and
+$`2`*: both occur, the first on the linear character and the second on the Steinberg character. -/
 theorem image_degree_irreducibleCharacters_GL2_of_card_eq_two (hq : Fintype.card F = 2) :
     (fun chi => chi 1) '' irreducibleCharacters ℂ (GL (Fin 2) F) = {1, 2} := by
   refine Set.Subset.antisymm ?_ ?_
@@ -360,7 +373,8 @@ theorem image_degree_irreducibleCharacters_GL2_of_card_eq_two (hq : Fintype.card
         character_degree_eq_of_mem_linear F ⟨1, rfl⟩⟩
     · exact ⟨_, character_GL2SteinbergTwist_mem_irreducibleCharacters F 1, hsteinberg⟩
 
-/-- **`GL₂(𝔽₂)` has one irreducible character of degree `2`**, the Steinberg character. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_2)` has one irreducible character of degree $`2`*, the
+Steinberg character. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_two (hq : Fintype.card F = 2) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 2}.ncard = 1 := by
@@ -368,8 +382,8 @@ theorem ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_two (hq : Fintype.
   have h2 : ((Fintype.card F : ℕ) : ℂ) = 2 := by rw [hq]; norm_num
   rw [← h2, ncard_irreducibleCharacters_GL2_degree_card F, hq]
 
-/-- **`GL₂(𝔽₂)` has no irreducible character of degree `3`**: the degree `q + 1` belongs to the
-principal series, which is empty. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_2)` has no irreducible character of degree $`3`*: the degree
+$`q + 1` belongs to the principal series, which is empty. -/
 theorem irreducibleCharacters_GL2_degree_three_eq_empty_of_card_eq_two
     (hq : Fintype.card F = 2) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 3} = ∅ := by
@@ -378,9 +392,9 @@ theorem irreducibleCharacters_GL2_degree_three_eq_empty_of_card_eq_two
   rw [← h3, irreducibleCharacters_GL2_degree_card_add_one_eq_image F,
     image_character_GL2PrincipalSeries_eq_empty_of_card_eq_two F hq]
 
-/-- **`GL₂(𝔽₂)` has two irreducible characters of degree `1`**, the trivial character and the
-cuspidal one: there are `q² - 1 = 3` irreducible characters in all, and one of them has
-degree `2`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_2)` has two irreducible characters of degree $`1`*, the
+trivial character and the cuspidal one: there are $`q^2 - 1 = 3` irreducible characters in all, and
+one of them has degree $`2`. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_two (hq : Fintype.card F = 2) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 1}.ncard = 2 := by
@@ -407,29 +421,29 @@ theorem ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_two (hq : Fintype.
 
 end CardTwo
 
-/-! ### The uniform case `q = 3`
+/-! ### The uniform case $`q = 3`
 
-Over the field with three elements all four families are present, and the degrees `1`, `q`,
-`q + 1` and `q - 1` are the four distinct numbers `1`, `3`, `4` and `2`. The general counts give
-two linear characters, two Steinberg twists, one principal series and three cuspidal characters,
-so `GL₂(𝔽₃)` has eight irreducible characters, of degrees `1, 1, 2, 2, 2, 3, 3, 4`; their squares
-add up to `48`, the order of the group. The eight conjugacy classes they are evaluated on, of sizes
-`1, 1, 6, 6, 6, 8, 8, 12`, are listed in
-`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ClassSize.lean`. -/
+Over the field with three elements all four families are present, and the degrees $`1`, $`q`,
+$`q + 1` and $`q - 1` are the four distinct numbers $`1`, $`3`, $`4` and $`2`. The general counts
+give two linear characters, two Steinberg twists, one principal series and three cuspidal
+characters, so $`\operatorname{GL}_2(\mathbb{F}_3)` has eight irreducible characters, of degrees
+$`1, 1, 2, 2, 2, 3, 3, 4`; their squares add up to $`48`, the order of the group. The eight
+conjugacy classes they are evaluated on, of sizes $`1, 1, 6, 6, 6, 8, 8, 12`, are listed in
+{Lean.Doc.module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ClassSize`. -/
 
 section CardThree
 
 -- Unlike its three companions this is not a `@[simp]` lemma: its left-hand side is that of the
 -- general `@[simp]` lemma `ncard_irreducibleCharacters_GL2_degree_one`, so `simp [hq]` already
 -- proves it, and the `simpNF` linter rejects the attribute.
-/-- **`GL₂(𝔽₃)` has two irreducible characters of degree `1`**, the characters `α ∘ det` for the
-two characters `α` of `𝔽₃ˣ`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_3)` has two irreducible characters of degree $`1`*, the
+characters $`\alpha \circ \det` for the two characters $`\alpha` of $`\mathbb{F}_3^x`. -/
 theorem ncard_irreducibleCharacters_GL2_degree_one_of_card_eq_three (hq : Fintype.card F = 3) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 1}.ncard = 2 := by
   rw [ncard_irreducibleCharacters_GL2_degree_one F hq.ge, hq]
 
-/-- **`GL₂(𝔽₃)` has three irreducible characters of degree `2`**, the cuspidal characters: the
-degree `q - 1` is `2`, and there are `q (q - 1) / 2 = 3` of them. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_3)` has three irreducible characters of degree $`2`*, the
+cuspidal characters: the degree $`q - 1` is $`2`, and there are $`q(q - 1) / 2 = 3` of them. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_three (hq : Fintype.card F = 3) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 2}.ncard = 3 := by
@@ -437,7 +451,8 @@ theorem ncard_irreducibleCharacters_GL2_degree_two_of_card_eq_three (hq : Fintyp
   have h2 : ((Fintype.card F - 1 : ℕ) : ℂ) = 2 := by rw [hq]; norm_num
   rw [← h2, ncard_irreducibleCharacters_GL2_degree_card_sub_one F hq.ge, hq]
 
-/-- **`GL₂(𝔽₃)` has two irreducible characters of degree `3`**, the Steinberg twists. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_3)` has two irreducible characters of degree $`3`*, the
+Steinberg twists. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_three_of_card_eq_three (hq : Fintype.card F = 3) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 3}.ncard = 2 := by
@@ -445,8 +460,8 @@ theorem ncard_irreducibleCharacters_GL2_degree_three_of_card_eq_three (hq : Fint
   have h3 : ((Fintype.card F : ℕ) : ℂ) = 3 := by rw [hq]; norm_num
   rw [← h3, ncard_irreducibleCharacters_GL2_degree_card F, hq]
 
-/-- **`GL₂(𝔽₃)` has one irreducible character of degree `4`**, the principal series attached to
-the two distinct characters of `𝔽₃ˣ`. -/
+/-- *$`\operatorname{GL}_2(\mathbb{F}_3)` has one irreducible character of degree $`4`*, the
+principal series attached to the two distinct characters of $`\mathbb{F}_3^x`. -/
 @[simp]
 theorem ncard_irreducibleCharacters_GL2_degree_four_of_card_eq_three (hq : Fintype.card F = 3) :
     {chi ∈ irreducibleCharacters ℂ (GL (Fin 2) F) | chi 1 = 4}.ncard = 1 := by
@@ -454,9 +469,9 @@ theorem ncard_irreducibleCharacters_GL2_degree_four_of_card_eq_three (hq : Finty
   have h4 : ((Fintype.card F : ℕ) : ℂ) + 1 = 4 := by rw [hq]; norm_num
   rw [← h4, ncard_irreducibleCharacters_GL2_degree_card_add_one F, hq]
 
-/-- **The degrees of the irreducible characters of `GL₂(𝔽₃)` are `1`, `2`, `3` and `4`**: the
-linear characters have degree `1`, the cuspidal ones `q - 1 = 2`, the Steinberg twists `q = 3` and
-the principal series `q + 1 = 4`, and each family is nonempty. -/
+/-- *The degrees of the irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_3)` are $`1`,
+$`2`, $`3` and $`4`*: the linear characters have degree $`1`, the cuspidal ones $`q - 1 = 2`, the
+Steinberg twists $`q = 3` and the principal series $`q + 1 = 4`, and each family is nonempty. -/
 theorem image_degree_irreducibleCharacters_GL2_of_card_eq_three (hq : Fintype.card F = 3) :
     (fun chi => chi 1) '' irreducibleCharacters ℂ (GL (Fin 2) F) = {1, 2, 3, 4} := by
   rw [image_degree_irreducibleCharacters_GL2 F hq.ge, hq]

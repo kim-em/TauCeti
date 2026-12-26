@@ -8,55 +8,60 @@ module
 public import TauCeti.GroupTheory.AlmostConjugate
 public import TauCeti.RepresentationTheory.CharacterTable.Determined
 public import TauCeti.RepresentationTheory.Induction.Permutation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Permutation representations in characteristic zero are classified by fixed-point counts
 
-Let `G` be a group acting on finite types `X` and `Y`, and let `k` be a field of
-characteristic zero. The character of the permutation representation `k[X]` at `g` is the number
-of points of `X` fixed by `g`, cast into `k` (`TauCeti.char_ofMulAction`), and over a field of
+Let $`G` be a group acting on finite types $`X` and $`Y`, and let $`k` be a field of characteristic
+zero. The character of the permutation representation $`k[X]` at $`g` is the number of points of
+$`X` fixed by $`g`, cast into $`k` ({name}`TauCeti.char_ofMulAction`), and over a field of
 characteristic zero a finite-dimensional representation of a finite group is determined by its
-character (`Representation.nonempty_equiv_of_character_eq`). The two actions factor through a
-finite group, namely the image of `G` in `Perm X × Perm Y`, and the characteristic-zero hypothesis
-makes the cast injective, so the two statements combine into an exact criterion:
+character ({name}`Representation.nonempty_equiv_of_character_eq`). The two actions factor through a
+finite group, namely the image of $`G` in $`\operatorname{Perm}(X) \times \operatorname{Perm}(Y)`,
+and the characteristic-zero hypothesis makes the cast injective, so the two statements combine into
+an exact criterion:
 
-`k[X] ≃ k[Y]` as representations of `G` **if and only if** `#X^g = #Y^g` for every `g : G`.
+$`k[X] \simeq k[Y]` as representations of $`G` *if and only if* $`\#X^g = \#Y^g` for every $`g : G`.
 
 Both directions need the characteristic-zero hypothesis, for different reasons. Without it the
 fixed-point counts are only visible modulo the characteristic, so an isomorphism says less; and
 without it a representation of a finite group is not determined by its character at all.
 
-The criterion is strictly weaker than an equivalence of `G`-sets: an equivariant equivalence
-`X ≃ Y` gives an equivalence of permutation representations
-(`TauCeti.ofMulActionEquivCongr`), but the converse fails, and the subgroup form below is exactly
-where it fails. Taking `X = G ⧸ H` and `Y = G ⧸ K` for subgroups `H` and `K`, the criterion says
-that the trivial representations of `H` and of `K` induce to equivalent representations of `G`
-precisely when every element of `G` fixes as many cosets of `H` as of `K` — the classical condition
-of Gassmann, satisfied by non-conjugate subgroups, so that `G ⧸ H` and `G ⧸ K` need not be
-isomorphic `G`-sets. By the fixed-coset identity `Subgroup.natCard_fixedBy_mul_natCard` the
-condition says that `H` and `K` are almost conjugate, meeting every conjugacy class of `G` in the
-same number of elements (`Subgroup.almostConjugate_iff_forall_natCard_fixedBy_eq`). Nothing about
-Gassmann's examples is proved here; what is proved is the criterion they are examples for.
+The criterion is strictly weaker than an equivalence of $`G`-sets: an equivariant equivalence
+$`X \simeq Y` gives an equivalence of permutation representations
+({name}`TauCeti.ofMulActionEquivCongr`), but the converse fails, and the subgroup form below is
+exactly where it fails. Taking $`X = G / H` and $`Y = G / K` for subgroups $`H` and $`K`, the
+criterion says that the trivial representations of $`H` and of $`K` induce to equivalent
+representations of $`G` precisely when every element of $`G` fixes as many cosets of $`H` as of $`K`
+— the classical condition of Gassmann, satisfied by non-conjugate subgroups, so that $`G / H` and
+$`G / K` need not be isomorphic $`G`-sets. By the fixed-coset identity
+{name}`Subgroup.natCard_fixedBy_mul_natCard` the condition says that $`H` and $`K` are almost
+conjugate, meeting every conjugacy class of $`G` in the same number of elements
+({name}`Subgroup.almostConjugate_iff_forall_natCard_fixedBy_eq`). Nothing about Gassmann's examples
+is proved here; what is proved is the criterion they are examples for.
 
 ## Main statements
 
-* `TauCeti.natCard_fixedBy_eq_of_nonempty_equiv_ofMulAction`: equivalent permutation representations
-  have equal fixed-point counts.
-* `TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq`: **the classification** —
-  over a field of characteristic zero, two permutation representations of a group on finite sets are
-  equivalent exactly when the fixed-point counts of the underlying `G`-sets agree.
-* `TauCeti.nonempty_iso_repOfMulAction_iff_forall_natCard_fixedBy_eq`: the same classification,
-  read on the objects of `Rep k G`.
-* `TauCeti.nonempty_equiv_ind_trivial_iff_forall_natCard_fixedBy_eq`: the subgroup form, for the
-  representations induced from the trivial representations of two subgroups.
-* `TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`: two subgroups are almost conjugate
-  exactly when the permutation representations on their coset spaces are equivalent.
+* {forward}`TauCeti.natCard_fixedBy_eq_of_nonempty_equiv_ofMulAction`: equivalent permutation
+  representations have equal fixed-point counts.
+* {forward}`TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq`: *the classification*
+  — over a field of characteristic zero, two permutation representations of a group on finite sets
+  are equivalent exactly when the fixed-point counts of the underlying $`G`-sets agree.
+* {forward}`TauCeti.nonempty_iso_repOfMulAction_iff_forall_natCard_fixedBy_eq`: the same
+  classification, read on the objects of {name}`Rep` $`k` $`G`.
+* {forward}`TauCeti.nonempty_equiv_ind_trivial_iff_forall_natCard_fixedBy_eq`: the subgroup form,
+  for the representations induced from the trivial representations of two subgroups.
+* {forward}`TauCeti.almostConjugate_iff_nonempty_equiv_ofMulAction`: two subgroups are almost
+  conjugate exactly when the permutation representations on their coset spaces are equivalent.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Springer GTM 42 (1977), Part I, §2.3
+* J.-P. Serre, _Linear Representations of Finite Groups_, Springer GTM 42 (1977), Part I, §2.3
   (characters determine representations) and §3.3 (permutation representations).
-* F. Gassmann, *Bemerkungen zur vorstehenden Arbeit von Hurwitz*, Math. Z. **25** (1926), 665–675,
+* F. Gassmann, _Bemerkungen zur vorstehenden Arbeit von Hurwitz_, Math. Z. *25* (1926), 665–675,
   for the subgroup condition the last statement characterizes.
 -/
 
@@ -75,9 +80,9 @@ section Classification
 variable {X Y : Type w} [MulAction G X] [MulAction G Y] [Finite X] [Finite Y]
 
 omit [Finite G] in
-/-- **Equivalent permutation representations have equal fixed-point counts.** Equivalent
-representations have equal characters, the character of `k[X]` at `g` is `#X^g` cast into `k`, and
-in characteristic zero that cast is injective. -/
+/-- *Equivalent permutation representations have equal fixed-point counts.* Equivalent
+representations have equal characters, the character of $`k[X]` at {lean}`g` is $`\#X^g` cast into
+{lean}`k`, and in characteristic zero that cast is injective. -/
 theorem natCard_fixedBy_eq_of_nonempty_equiv_ofMulAction [CharZero k]
     (h : Nonempty ((ofMulAction k G X).Equiv (ofMulAction k G Y))) (g : G) :
     Nat.card (fixedBy X g) = Nat.card (fixedBy Y g) := by
@@ -87,10 +92,10 @@ theorem natCard_fixedBy_eq_of_nonempty_equiv_ofMulAction [CharZero k]
   exact Nat.cast_injective hchar
 
 omit [Finite G] in
-/-- **Permutation representations in characteristic zero are classified by fixed-point counts.**
-For a group `G` acting on finite types `X` and `Y` and a field `k` of characteristic zero,
-the permutation representations `k[X]` and `k[Y]` are equivalent exactly when `g` fixes as many
-points of `X` as of `Y`, for every `g : G`. -/
+/-- *Permutation representations in characteristic zero are classified by fixed-point counts.* For a
+group {lean}`G` acting on finite types {lean}`X` and {lean}`Y` and a field {lean}`k` of
+characteristic zero, the permutation representations $`k[X]` and $`k[Y]` are equivalent exactly when
+$`g` fixes as many points of {lean}`X` as of {lean}`Y`, for every $`g : G`. -/
 theorem nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq [CharZero k] :
     Nonempty ((ofMulAction k G X).Equiv (ofMulAction k G Y)) ↔
       ∀ g : G, Nat.card (fixedBy X g) = Nat.card (fixedBy Y g) := by
@@ -118,12 +123,12 @@ theorem nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq [CharZero k] :
   exact φ.isIntertwining' _
 
 omit [Finite G] in
-/-- **The classification in `Rep k G`.** The permutation representations of two finite `G`-sets are
-isomorphic as objects of `Rep k G`, over a field of characteristic zero, exactly when the
-fixed-point counts agree. This is
-`TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq` read through `Rep.mkIso` and
-`Representation.equivOfIso`, which identify the two notions of sameness on the objects
-`Rep.of ρ`. -/
+/-- *The classification in {lean}`Rep k G`.* The permutation representations of two finite
+{lean}`G`-sets are isomorphic as objects of {lean}`Rep k G`, over a field of characteristic zero,
+exactly when the fixed-point counts agree. This is
+{name}`TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq` read through
+{name}`Rep.mkIso` and {name}`Representation.equivOfIso`, which identify the two notions of sameness
+on the objects {name}`Rep.of` $`\rho`. -/
 theorem nonempty_iso_repOfMulAction_iff_forall_natCard_fixedBy_eq [CharZero k] :
     Nonempty (Rep.ofMulAction k G X ≅ Rep.ofMulAction k G Y) ↔
       ∀ g : G, Nat.card (fixedBy X g) = Nat.card (fixedBy Y g) := by
@@ -139,14 +144,15 @@ section Subgroup
 variable (H K : Subgroup G)
 
 omit [Finite G] in
-/-- **The subgroup form of the classification.** The trivial representations of two subgroups `H`
-and `K` of finite index in a group `G` induce to equivalent representations of `G`, over a field of
-characteristic zero, exactly when every `g : G` fixes as many cosets of `H` as of `K`.
+/-- *The subgroup form of the classification.* The trivial representations of two subgroups
+{lean}`H` and {lean}`K` of finite index in a group {lean}`G` induce to equivalent representations of
+{lean}`G`, over a field of characteristic zero, exactly when every $`g : G` fixes as many cosets of
+{lean}`H` as of {lean}`K`.
 
 The induced representations are the permutation representations on the coset spaces
-(`TauCeti.indTrivialEquiv`), so this is
-`TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq` at `X = G ⧸ H` and
-`Y = G ⧸ K`. -/
+({name}`TauCeti.indTrivialEquiv`), so this is
+{name}`TauCeti.nonempty_equiv_ofMulAction_iff_forall_natCard_fixedBy_eq` at $`X = G / H` and
+$`Y = G / K`. -/
 theorem nonempty_equiv_ind_trivial_iff_forall_natCard_fixedBy_eq [CharZero k]
     [Finite (G ⧸ H)] [Finite (G ⧸ K)] :
     Nonempty (((Representation.trivial k H k).ind H.subtype).Equiv
@@ -157,10 +163,10 @@ theorem nonempty_equiv_ind_trivial_iff_forall_natCard_fixedBy_eq [CharZero k]
   exact ⟨fun ⟨φ⟩ ↦ ⟨((indTrivialEquiv k H).symm.trans φ).trans (indTrivialEquiv k K)⟩,
     fun ⟨φ⟩ ↦ ⟨((indTrivialEquiv k H).trans φ).trans (indTrivialEquiv k K).symm⟩⟩
 
-/-- **Almost-conjugate subgroups are those with equivalent permutation representations.** Two
-subgroups `H` and `K` of a finite group `G` meet every conjugacy class of `G` in the same number of
-elements exactly when, over a field of characteristic zero, the permutation representations
-`k[G ⧸ H]` and `k[G ⧸ K]` are equivalent. -/
+/-- *Almost-conjugate subgroups are those with equivalent permutation representations.* Two
+subgroups {lean}`H` and {lean}`K` of a finite group {lean}`G` meet every conjugacy class of
+{lean}`G` in the same number of elements exactly when, over a field of characteristic zero, the
+permutation representations $`k[G / H]` and $`k[G / K]` are equivalent. -/
 theorem almostConjugate_iff_nonempty_equiv_ofMulAction [CharZero k] :
     H.AlmostConjugate K ↔
       Nonempty ((ofMulAction k G (G ⧸ H)).Equiv (ofMulAction k G (G ⧸ K))) :=

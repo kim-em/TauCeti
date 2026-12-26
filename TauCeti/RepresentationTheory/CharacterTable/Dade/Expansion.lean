@@ -13,43 +13,48 @@ import TauCeti.Algebra.Group.Subgroup.Normalizer
 import TauCeti.GroupTheory.GroupAction.Orbit.ConjSet
 import TauCeti.GroupTheory.SemidirectProduct.CyclicCoset
 import TauCeti.RepresentationTheory.Induction.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Dade map as a signed sum of inductions, and its integrality
 
-Let `(L, A, H)` be Dade data in a finite group `G` (`TauCeti.DadeDatum`). For a nonempty subset
-`B` of `A` let `M(B) = H(B) ⋊ N_L(B)` (`TauCeti.dadeSubgroup`), and for a class function `f` of `L`
-let `f_B` be its pullback to `M(B)` along the projection `M(B) → N_L(B) ≤ L`
-(`TauCeti.DadeDatum.dadeProjection`). This file proves that the Dade map of `f ∈ CF(L, A)` is
-`∑ (-1) ^ (|B| + 1) Ind_{M(B)}^G f_B`, the sum over representatives `B` of the `L`-classes of
-nonempty subsets of `A` (Peterfalvi (2.10)). Pullback and induction preserve virtual characters, so
-the Dade map carries virtual characters of `L` to virtual characters of `G` (Peterfalvi (2.6)(b)).
-With the isometry already known, this completes the existence of the Dade isometry.
+Let $`(L, A, H)` be Dade data in a finite group $`G` ({name}`TauCeti.DadeDatum`). For a nonempty
+subset $`B` of $`A` let $`M(B) = H(B) \rtimes N_L(B)` ({name}`TauCeti.dadeSubgroup`), and for a
+class function $`f` of $`L` let $`f_B` be its pullback to $`M(B)` along the projection
+$`M(B) \to N_L(B) \le L` ({name}`TauCeti.DadeDatum.dadeProjection`). This file proves that the Dade
+map of $`f \in \operatorname{CF}(L, A)` is $`\sum (-1)^{|B| + 1} \operatorname{Ind}_{M(B)}^G f_B`,
+the sum over representatives $`B` of the $`L`-classes of nonempty subsets of $`A` (Peterfalvi
+(2.10)). Pullback and induction preserve virtual characters, so the Dade map carries virtual
+characters of $`L` to virtual characters of $`G` (Peterfalvi (2.6)(b)). With the isometry already
+known, this completes the existence of the Dade isometry.
 
-Summed over all nonempty `B ⊆ A`, with the weights `|N_L(B)|` that count the conjugates of `B`, the
-terms attached to a base point `a` are averages of a class function over the cosets `a H(B)`, for
-the `B` normalized by `a`. The element `a` has order prime to `|H(B)|` and its centralizer in `H(B)`
-is `H(B ∪ {a})`, so the average over `a H(B)` is the average over `a H(B ∪ {a})`
-(`Subgroup.natCard_nsmul_sum_mul_eq_of_coprime`). Adding or removing `a` therefore pairs off all
-terms with opposite signs, except the one at `B = {a}`, whose partner is the excluded empty set.
-That term is the average over `a (H a)`, which is the contribution of `a` to the Dade map.
+Summed over all nonempty $`B \subseteq A`, with the weights $`|N_L(B)|` that count the conjugates of
+$`B`, the terms attached to a base point $`a` are averages of a class function over the cosets
+$`a H(B)`, for the $`B` normalized by $`a`. The element $`a` has order prime to $`|H(B)|` and its
+centralizer in $`H(B)` is $`H(B \cup \{a\})`, so the average over $`a H(B)` is the average over
+$`a H(B \cup \{a\})` ({name}`Subgroup.natCard_nsmul_sum_mul_eq_of_coprime`). Adding or removing $`a`
+therefore pairs off all terms with opposite signs, except the one at $`B = \{a\}`, whose partner is
+the excluded empty set. That term is the average over $`a H(a)`, which is the contribution of $`a`
+to the Dade map.
 
 ## Main results
 
-* `TauCeti.DadeDatum.dadeMap_eq_sum`: the expansion as a sum over representatives of the
-  `L`-classes of nonempty subsets of `A` (Peterfalvi (2.10)).
-* `TauCeti.DadeDatum.exists_representatives`: such representatives exist.
-* `TauCeti.DadeDatum.dadeMap_mem_virtualCharacters`: the Dade map carries virtual characters of `L`
-  to virtual characters of `G` (Peterfalvi (2.6)(b)).
-* `TauCeti.DadeDatum.isDadeExtension_dadeMap`,
-  `TauCeti.DadeDatum.isDadeExtension_iff_eq_dadeMap`: the Dade map is the Dade isometry, and the
-  only one.
+* {forward}`TauCeti.DadeDatum.dadeMap_eq_sum`: the expansion as a sum over representatives of the
+  $`L`-classes of nonempty subsets of $`A` (Peterfalvi (2.10)).
+* {forward}`TauCeti.DadeDatum.exists_representatives`: such representatives exist.
+* {forward}`TauCeti.DadeDatum.dadeMap_mem_virtualCharacters`: the Dade map carries virtual
+  characters of $`L` to virtual characters of $`G` (Peterfalvi (2.6)(b)).
+* {forward}`TauCeti.DadeDatum.isDadeExtension_dadeMap`,
+  {forward}`TauCeti.DadeDatum.isDadeExtension_iff_eq_dadeMap`: the Dade map is the Dade isometry,
+  and the only one.
 
 ## References
 
-* T. Peterfalvi, *Character Theory for the Odd Order Theorem*, LMS Lecture Note Series 272,
+* T. Peterfalvi, _Character Theory for the Odd Order Theorem_, LMS Lecture Note Series 272,
   Cambridge University Press (2000), Part I, §2.
-* E. C. Dade, *Lifting group characters*, Ann. of Math. 79 (1964), 590–596.
+* E. C. Dade, _Lifting group characters_, Ann. of Math. 79 (1964), 590–596.
 -/
 
 public section
@@ -65,7 +70,7 @@ variable {G : Type*} [Group G] [Fintype G] {k : Type*} [Field k]
 /-! ### Averages over cosets -/
 
 open Classical in
-/-- The number of elements conjugating `x` to `y`. -/
+/-- The number of elements conjugating {lean}`x` to {lean}`y`. -/
 private noncomputable def conjCount (k : Type*) [Field k] (x y : G) : k :=
   ∑ g : G, if g⁻¹ * x * g = y then 1 else 0
 
@@ -86,8 +91,8 @@ private theorem conjCount_conj_left (x y c : G) :
   simp only [Equiv.coe_mulLeft, h]
 
 open Classical in
-/-- The average over the coset `a N` of the function counting the elements conjugating `x` to a
-given point. -/
+/-- The average over the coset $`a N` of the function counting the elements conjugating {lean}`x` to
+a given point. -/
 private noncomputable def cosetAvg (k : Type*) [Field k] (x : G) (N : Subgroup G) (a : G) : k :=
   (Nat.card N : k)⁻¹ * ∑ n : N, conjCount k x (a * n)
 
@@ -106,7 +111,8 @@ private theorem cosetAvg_conj_left (x c : G) (N : Subgroup G) (a : G) :
     cosetAvg k (c * x * c⁻¹) N a = cosetAvg k x N a := by
   simp only [cosetAvg, conjCount_conj_left]
 
-/-- Adding `a` to a nonempty `B` normalized by `a` does not change the average over `a H(B)`. -/
+/-- Adding {lean}`a` to a nonempty {lean}`B` normalized by {lean}`a` does not change the average
+over $`a H(B)`. -/
 private theorem DadeDatum.cosetAvg_insert [CharZero k] (hD : DadeDatum L A H) (hB : B ⊆ A)
     (hne : B.Nonempty) {a : G} (ha : a ∈ A) (haB : a ∈ normalizer B) (x : G) :
     cosetAvg k x (dadeKernel H (insert a B)) a = cosetAvg k x (dadeKernel H B) a := by
@@ -125,8 +131,8 @@ private theorem DadeDatum.cosetAvg_insert [CharZero k] (hD : DadeDatum L A H) (h
   linear_combination -h
 
 open Classical in
-/-- **The cancellation.** In the signed sum of the averages over `a H(B)`, over the nonempty
-`B ⊆ A` normalized by `a ∈ A`, only `B = {a}` survives. -/
+/-- *The cancellation.* In the signed sum of the averages over $`a H(B)`, over the nonempty
+$`B \subseteq A` normalized by $`a \in A`, only $`B = \{a\}` survives. -/
 private theorem DadeDatum.sum_cosetAvg [CharZero k] (hD : DadeDatum L A H) {a : G} (ha : a ∈ A)
     (x : G) :
     ∑ B : Set G with (B.Nonempty ∧ B ⊆ A) ∧ a ∈ normalizer B,
@@ -173,15 +179,15 @@ private theorem DadeDatum.sum_cosetAvg [CharZero k] (hD : DadeDatum L A H) {a : 
 /-! ### The induced class functions -/
 
 open Classical in
-/-- `|N_L(B)|` times the value at `x` of the class function induced from the pullback of `f` to
-`M(B)`, written as a sum over base points. -/
+/-- $`|N_L(B)|` times the value at {lean}`x` of the class function induced from the pullback of
+{lean}`f` to $`M(B)`, written as a sum over base points. -/
 private noncomputable def localValue (H : G → Subgroup G) (f : ClassFunction k L) (x : G)
     (B : Set G) : k :=
   ∑ l : L, if (l : G) ∈ normalizer B then f.val l * cosetAvg k x (dadeKernel H B) l else 0
 
 open Classical in
-/-- The value of the pullback of `f` to `M(B)`, extended by zero, as a sum over the factorizations
-`l * n` with `l ∈ N_L(B)` and `n ∈ H(B)`. -/
+/-- The value of the pullback of {lean}`f` to $`M(B)`, extended by zero, as a sum over the
+factorizations $`l \cdot n` with $`l \in N_L(B)` and $`n \in H(B)`. -/
 private theorem DadeDatum.dite_comap_dadeProjection (hD : DadeDatum L A H) (hB : B ⊆ A)
     (hne : B.Nonempty) (f : ClassFunction k L) (z : G) :
     (if h : z ∈ dadeSubgroup L H B then
@@ -235,8 +241,8 @@ private theorem DadeDatum.natCard_mul_indClassFun [CharZero k] (hD : DadeDatum L
   exact mul_left_cancel₀ hcard h
 
 open Classical in
-/-- An element `g` conjugates `b * v` into the coset `l (H l)` exactly when it conjugates `b` to
-`l`. -/
+/-- An element $`g` conjugates $`b \cdot v` into the coset $`l H(l)` exactly when it conjugates
+{lean}`b` to {lean}`l`. -/
 private theorem DadeDatum.sum_conjCount_mul (hD : DadeDatum L A H) {b v : G} (hb : b ∈ A)
     (hv : v ∈ H b) {l : L} (hl : (l : G) ∈ A) :
     ∑ n : H l, conjCount k (b * v) (l * n) = ∑ g : G, if g * b * g⁻¹ = l then 1 else 0 := by
@@ -255,7 +261,7 @@ private theorem DadeDatum.sum_conjCount_mul (hD : DadeDatum L A H) {b v : G} (hb
   · simp [hgl]
 
 open Classical in
-/-- The term at `l` of the surviving sum, at the point `b * v` of the Dade support. -/
+/-- The term at {lean}`l` of the surviving sum, at the point $`b \cdot v` of the Dade support. -/
 private theorem DadeDatum.mul_cosetAvg (hD : DadeDatum L A H) (f : supportedClassFunctions k L A)
     {b v : G} (hb : b ∈ A) (hv : v ∈ H b) {l : L} (hl : (l : G) ∈ A) :
     f.val.val l * cosetAvg k (b * v) (H l) l = ∑ g : G, if g * b * g⁻¹ = l then
@@ -341,10 +347,11 @@ private theorem DadeDatum.localValue_conj_smul (hD : DadeDatum L A H) (hB : B �
   simp only [MulEquiv.toEquiv_eq_coe, EquivLike.coe_coe, MulAut.conj_apply, coe_mul, coe_inv, hmem,
     hD.dadeKernel_conj_smul hB l.property, cosetAvg_conj, ClassFunction.apply_conj]
 
-/-- **The Dade map as a signed sum of inductions** (Peterfalvi (2.10)). Let `R` be a set of
-representatives of the `L`-conjugacy classes of nonempty subsets of `A`. For `f ∈ CF(L, A)`, the
-Dade map of `f` is the sum over `B ∈ R` of `(-1) ^ (|B| + 1)` times the class function induced from
-the pullback of `f` to `M(B) = H(B) ⋊ N_L(B)`. -/
+/-- *The Dade map as a signed sum of inductions* (Peterfalvi (2.10)). Let {lean}`R` be a set of
+representatives of the {lean}`L`-conjugacy classes of nonempty subsets of {lean}`A`. For
+$`f \in \operatorname{CF}(L, A)`, the Dade map of {lean}`f` is the sum over $`B \in R` of
+$`(-1)^{|B| + 1}` times the class function induced from the pullback of {lean}`f` to
+$`M(B) = H(B) \rtimes N_L(B)`. -/
 theorem DadeDatum.dadeMap_eq_sum {G : Type*} [Group G] [Finite G] {k : Type*} [Field k] [CharZero k]
     {L : Subgroup G} {A : Set G} {H : G → Subgroup G} (hD : DadeDatum L A H) {R : Finset (Set G)}
     (hRA : ∀ B ∈ R, B.Nonempty ∧ B ⊆ A)
@@ -393,8 +400,8 @@ theorem DadeDatum.dadeMap_eq_sum {G : Type*} [Group G] [Finite G] {k : Type*} [F
     exact hB ⟨hne.smul_set, hD.conj_smul_subset hCA hl⟩
 
 omit [Fintype G] in
-/-- The `L`-conjugacy classes of nonempty subsets of `A` have a set of representatives `R`, as
-`TauCeti.DadeDatum.dadeMap_eq_sum` requires. -/
+/-- The {lean}`L`-conjugacy classes of nonempty subsets of {lean}`A` have a set of representatives
+$`R`, as {name}`TauCeti.DadeDatum.dadeMap_eq_sum` requires. -/
 theorem DadeDatum.exists_representatives [Finite G] (hD : DadeDatum L A H) :
     ∃ R : Finset (Set G), (∀ B ∈ R, B.Nonempty ∧ B ⊆ A) ∧
       ∀ B ⊆ A, B.Nonempty → ∃! C, C ∈ R ∧ ∃ l ∈ L, MulAut.conj l • C = B := by
@@ -417,8 +424,9 @@ theorem DadeDatum.exists_representatives [Finite G] (hD : DadeDatum L A H) :
 
 /-! ### Integrality and the Dade isometry -/
 
-/-- **The Dade map carries virtual characters to virtual characters** (Peterfalvi (2.6)(b)): if
-`f ∈ CF(L, A)` is a virtual character of `L`, its Dade map is a virtual character of `G`. -/
+/-- *The Dade map carries virtual characters to virtual characters* (Peterfalvi (2.6)(b)): if
+$`f \in \operatorname{CF}(L, A)` is a virtual character of {lean}`L`, its Dade map is a virtual
+character of {lean}`G`. -/
 theorem DadeDatum.dadeMap_mem_virtualCharacters {G : Type*} [Group G] [Finite G] {k : Type*}
     [Field k] [CharZero k] {L : Subgroup G} {A : Set G} {H : G → Subgroup G}
     (hD : DadeDatum L A H) {f : supportedClassFunctions k L A}
@@ -434,14 +442,15 @@ section Extension
 
 variable {K : Type*} [RCLike K] [Fintype L]
 
-/-- **The Dade isometry exists** (Peterfalvi, Definition (2.5) and (2.6)): under Dade data, the Dade
-map preserves the normalized Hermitian pairing, takes the value `f a` at each `a * u` with `a ∈ A`
-and `u ∈ H a`, and carries virtual characters of `L` to virtual characters of `G`. -/
+/-- *The Dade isometry exists* (Peterfalvi, Definition (2.5) and (2.6)): under Dade data, the Dade
+map preserves the normalized Hermitian pairing, takes the value $`f(a)` at each $`a \cdot u` with
+$`a \in A` and $`u \in H a`, and carries virtual characters of {lean}`L` to virtual characters of
+{lean}`G`. -/
 theorem DadeDatum.isDadeExtension_dadeMap (hD : DadeDatum L A H) :
     IsDadeExtension L A H (dadeMap K L A H) :=
   hD.isDadeExtension_iff.2 ⟨rfl, fun _ => hD.dadeMap_mem_virtualCharacters⟩
 
-/-- **Existence and uniqueness of the Dade isometry** (Peterfalvi (2.6)): under Dade data, the Dade
+/-- *Existence and uniqueness of the Dade isometry* (Peterfalvi (2.6)): under Dade data, the Dade
 isometries are exactly the Dade map. -/
 theorem DadeDatum.isDadeExtension_iff_eq_dadeMap (hD : DadeDatum L A H)
     {T : supportedClassFunctions K L A →ₗ[K] ClassFunction K G} :

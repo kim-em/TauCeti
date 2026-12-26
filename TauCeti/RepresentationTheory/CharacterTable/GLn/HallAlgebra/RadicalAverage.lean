@@ -13,22 +13,28 @@ import TauCeti.LinearAlgebra.Matrix.Submatrix.Basic
 import TauCeti.RepresentationTheory.Character.CosetAverage
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Frobenius
 
+set_option doc.verso true
+
 /-!
 # Unipotent radical sums for Hall-cuspidal characters
 
-The Hall block average at two identity blocks is the average over the unipotent radical
-of the corresponding coordinate parabolic. For a representation whose character is
-Hall-cuspidal, this forces the entire radical averaging operator to vanish. Consequently
-its central character element has zero coefficient sum on every translate of the radical,
-not just on translates in the parabolic. In particular, if the character is realized by
-Green's function `τ_P`, Hall cuspidality is supplied by `HallAlgebra.isCuspidal_greenTau`.
+The Hall block average at two identity blocks is the average over the unipotent radical of the
+corresponding coordinate parabolic. For a representation whose character is Hall-cuspidal, this
+forces the entire radical averaging operator to vanish. Consequently its central character element
+has zero coefficient sum on every translate of the radical, not just on translates in the parabolic.
+In particular, if the character is realized by Green's function $`\tau_P`, Hall cuspidality is
+supplied by
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.GreenTau.Basic")}`HallAlgebra.isCuspidal_greenTau`.
 
-This is the finite cancellation used in `New.sum_coeff_labelIdem_radicalHom` in
-`Lib/Adelic/TraceFormula/CuspidalType.lean` of [lsernau/grh-lean][short-proof]. The Hall
-cuspidality input for the functions `τ_P` is Green's *The characters of the finite general
+This is the finite cancellation used in the source's lemma on the coefficient sum of the label
+idempotent along the radical homomorphism in
+[Lib/Adelic/TraceFormula/CuspidalType.lean][CuspidalType] of [lsernau/grh-lean][short-proof]. The
+Hall cuspidality input for the functions $`\tau_P` is Green's *The characters of the finite general
 linear groups* (1955).
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CuspidalType.lean
+
+[CuspidalType]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/Adelic/TraceFormula/CuspidalType.lean
 -/
 
 public section

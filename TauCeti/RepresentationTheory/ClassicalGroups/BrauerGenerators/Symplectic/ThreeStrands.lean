@@ -6,36 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.TraceSplitting
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The three cup placements on three strands
 
-Let `V = R^{2n}` carry the standard alternating form. For `p = 0`, `1`, `2` the map
-`TauCeti.symplecticThreeStrandCup R n p : V → V^{⊗3}` inserts the inverse-form cup into the slot
-pair `01`, `02`, or `12` and places its input vector in the single remaining slot; write `D₀₁`,
-`D₀₂`, `D₁₂` for these three placements. In every symplectic rank each placement is injective,
-its image is the image of the corresponding arc `TauCeti.symplecticCupCapAt`, and the image of
-their sum `TauCeti.symplecticThreeStrandCupSum R n : V³ → V^{⊗3}` is exactly the trace tensors
-`TauCeti.symplecticTraceTensors R n 3`.
+Let $`V = R^{2n}` carry the standard alternating form. For $`p = 0`, $`1`, $`2` the map
+{forward}`TauCeti.symplecticThreeStrandCup` for $`R`, $`n` and $`p`, of type $`V \to V^{\otimes 3}`,
+inserts the inverse-form cup into the slot pair $`01`, $`02`, or $`12` and places its input vector
+in the single remaining slot; write $`D_{01}`, $`D_{02}`, $`D_{12}` for these three placements. In
+every symplectic rank each placement is injective, its image is the image of the corresponding arc
+{name}`TauCeti.symplecticCupCapAt`, and the image of their sum
+{forward}`TauCeti.symplecticThreeStrandCupSum` for $`R` and $`n`, of type
+$`V^3 \to V^{\otimes 3}`, is exactly the trace tensors {name}`TauCeti.symplecticTraceTensors` for
+$`R`, $`n` and $`3`.
 
-So the trace part of the tensor cube is a quotient of three copies of `V`, and decomposing the
-tensor cube into its harmonic and trace parts requires knowing how many of these copies survive.
-In symplectic rank one, where `V = R²`, the placements satisfy `D₀₁ - D₀₂ + D₁₂ = 0`, and this
-is their entire relation: the kernel of `TauCeti.symplecticThreeStrandCupSum R 1` consists
-exactly of the vectors `(v, -v, v)`. Hence only two copies of `V` survive, parametrized by the
-first two placements (`TauCeti.symplecticThreeStrandCupSumRangeEquivRankOne`), and over a ring
-with the strong rank condition the trace tensors have rank four rather than six. Over every field
-the harmonic tensors of the rank-one tensor cube then have dimension `8 - 4 = 4`, by the general
-dimension count
-`TauCeti.finrank_symplecticHarmonicTensors_add_finrank_symplecticTraceTensors`.
+So the trace part of the tensor cube is a quotient of three copies of $`V`, and decomposing the
+tensor cube into its harmonic and trace parts requires knowing how many of these copies survive. In
+symplectic rank one, where $`V = R^2`, the placements satisfy $`D_{01} - D_{02} + D_{12} = 0`, and
+this is their entire relation: the kernel of {forward}`TauCeti.symplecticThreeStrandCupSum` for $`R`
+and $`1` consists exactly of the vectors $`(v, -v, v)`. Hence only two copies of $`V` survive,
+parametrized by the first two placements
+({forward}`TauCeti.symplecticThreeStrandCupSumRangeEquivRankOne`), and over a ring with the strong
+rank condition the trace tensors have rank four rather than six. Over every field the harmonic
+tensors of the rank-one tensor cube then have dimension $`8 - 4 = 4`, by the general dimension count
+{name}`TauCeti.finrank_symplecticHarmonicTensors_add_finrank_symplecticTraceTensors`.
 
-The cups use the bivector of `-Matrix.J`, consistently with `TauCeti.symplecticCup`.
+The cups use the bivector of $`-J`, consistently with {name}`TauCeti.symplecticCup`.
 
 ## References
 
 * R. Dipper, S. Doty, J. Hu, *Brauer algebras, symplectic Schur algebras and
   Schur–Weyl duality*, Trans. Amer. Math. Soc. 360 (2008), 189–213, §1.
-* R. Goodman, N. R. Wallach, *Symmetry, Representations, and Invariants*, §10.1.
+* R. Goodman, N. R. Wallach, _Symmetry, Representations, and Invariants_, §10.1.
 -/
 
 public section
@@ -48,8 +53,8 @@ universe u
 
 variable (R : Type u) [CommRing R] (n : ℕ)
 
-/-- Insert the inverse symplectic cup into a tensor cube. The index `0`, `1`, or `2`
-selects the pair `01`, `02`, or `12`, respectively; the free slot keeps the input vector. -/
+/-- Insert the inverse symplectic cup into a tensor cube. The index $`0`, $`1`, or $`2`
+selects the pair $`01`, $`02`, or $`12`, respectively; the free slot keeps the input vector. -/
 noncomputable def symplecticThreeStrandCup (p : Fin 3) :
     ((Fin n ⊕ Fin n) → R) →ₗ[R] ⨂[R]^3 ((Fin n ⊕ Fin n) → R) :=
   ∑ a : Fin n ⊕ Fin n, ∑ b : Fin n ⊕ Fin n, (-(Matrix.J (Fin n) R a b)) •
@@ -164,22 +169,25 @@ private theorem cupCapAt_tprod (p : Fin 3) (v : Fin 3 → ((Fin n ⊕ Fin n) →
   · simp [symplecticThreeStrandCup_two_apply, -Fintype.sum_sum_type, Finset.smul_sum,
       neg_smul (M := ⨂[R]^3 ((Fin n ⊕ Fin n) → R)), Finset.sum_neg_distrib]
 
-/-- The arc on slots `0, 1` of a pure tensor cube is the cup placement
-`symplecticThreeStrandCup R n 0` on the last vector, scaled by the pairing of the first two. -/
+/-- The arc on slots $`0, 1` of a pure tensor cube is the cup placement
+{lean}`symplecticThreeStrandCup R n 0` on the last vector, scaled by the pairing of the first two.
+-/
 theorem symplecticCupCapAt_three_zero_one_tprod (v : Fin 3 → ((Fin n ⊕ Fin n) → R)) :
     symplecticCupCapAt R n 3 0 1 (PiTensorProduct.tprod R v) =
       stdSymplecticBilinForm R n (v 0) (v 1) • symplecticThreeStrandCup R n 0 (v 2) :=
   cupCapAt_tprod 0 v
 
-/-- The arc on slots `0, 2` of a pure tensor cube is the cup placement
-`symplecticThreeStrandCup R n 1` on the middle vector, scaled by the pairing of the outer two. -/
+/-- The arc on slots $`0, 2` of a pure tensor cube is the cup placement
+{lean}`symplecticThreeStrandCup R n 1` on the middle vector, scaled by the pairing of the outer two.
+-/
 theorem symplecticCupCapAt_three_zero_two_tprod (v : Fin 3 → ((Fin n ⊕ Fin n) → R)) :
     symplecticCupCapAt R n 3 0 2 (PiTensorProduct.tprod R v) =
       stdSymplecticBilinForm R n (v 0) (v 2) • symplecticThreeStrandCup R n 1 (v 1) :=
   cupCapAt_tprod 1 v
 
-/-- The arc on slots `1, 2` of a pure tensor cube is the cup placement
-`symplecticThreeStrandCup R n 2` on the first vector, scaled by the pairing of the last two. -/
+/-- The arc on slots $`1, 2` of a pure tensor cube is the cup placement
+{lean}`symplecticThreeStrandCup R n 2` on the first vector, scaled by the pairing of the last two.
+-/
 theorem symplecticCupCapAt_three_one_two_tprod (v : Fin 3 → ((Fin n ⊕ Fin n) → R)) :
     symplecticCupCapAt R n 3 1 2 (PiTensorProduct.tprod R v) =
       stdSymplecticBilinForm R n (v 1) (v 2) • symplecticThreeStrandCup R n 2 (v 0) :=
@@ -209,25 +217,25 @@ private theorem range_cupCapAt (p : Fin 3) :
     rw [map_neg, cupCapAt_tprod]
     fin_cases p <;> simp [w, x₀, y₀, Matrix.J, neg_smul (M := ⨂[R]^3 ((Fin n ⊕ Fin n) → R))]
 
-/-- The image of the arc on slots `0, 1` is the image of `symplecticThreeStrandCup R n 0`. -/
+/-- The image of the arc on slots $`0, 1` is the image of {lean}`symplecticThreeStrandCup R n 0`. -/
 theorem range_symplecticCupCapAt_three_zero_one :
     LinearMap.range (symplecticCupCapAt R n 3 0 1) =
       LinearMap.range (symplecticThreeStrandCup R n 0) :=
   range_cupCapAt 0
 
-/-- The image of the arc on slots `0, 2` is the image of `symplecticThreeStrandCup R n 1`. -/
+/-- The image of the arc on slots $`0, 2` is the image of {lean}`symplecticThreeStrandCup R n 1`. -/
 theorem range_symplecticCupCapAt_three_zero_two :
     LinearMap.range (symplecticCupCapAt R n 3 0 2) =
       LinearMap.range (symplecticThreeStrandCup R n 1) :=
   range_cupCapAt 1
 
-/-- The image of the arc on slots `1, 2` is the image of `symplecticThreeStrandCup R n 2`. -/
+/-- The image of the arc on slots $`1, 2` is the image of {lean}`symplecticThreeStrandCup R n 2`. -/
 theorem range_symplecticCupCapAt_three_one_two :
     LinearMap.range (symplecticCupCapAt R n 3 1 2) =
       LinearMap.range (symplecticThreeStrandCup R n 2) :=
   range_cupCapAt 2
 
-/-- Each cup image lies in the image of `symplecticThreeStrandCupSum R n`. -/
+/-- Each cup image lies in the image of {lean}`symplecticThreeStrandCupSum R n`. -/
 theorem range_symplecticThreeStrandCup_le_range_symplecticThreeStrandCupSum (p : Fin 3) :
     LinearMap.range (symplecticThreeStrandCup R n p) ≤
       LinearMap.range (symplecticThreeStrandCupSum R n) := by
@@ -242,8 +250,8 @@ theorem range_symplecticThreeStrandCup_le_symplecticTraceTensors (p : Fin 3) :
   apply range_symplecticCupCapAt_le_symplecticTraceTensors
   fin_cases p <;> decide
 
-/-- The image of `symplecticThreeStrandCupSum R n`, that is, the sum of the three cup images, is
-exactly the trace tensors `symplecticTraceTensors R n 3`. -/
+/-- The image of {lean}`symplecticThreeStrandCupSum R n`, that is, the sum of the three cup images,
+is exactly the trace tensors {lean}`symplecticTraceTensors R n 3`. -/
 theorem range_symplecticThreeStrandCupSum :
     LinearMap.range (symplecticThreeStrandCupSum R n) =
       (symplecticTraceTensors R n 3).toSubmodule := by
@@ -304,7 +312,7 @@ theorem ker_symplecticThreeStrandCup (p : Fin 3) :
     LinearMap.ker (symplecticThreeStrandCup R n p) = ⊥ :=
   LinearMap.ker_eq_bot.mpr (symplecticThreeStrandCup_injective p)
 
-/-- Over a ring with the strong rank condition, each individual cup image has rank `2 * n`. -/
+/-- Over a ring with the strong rank condition, each individual cup image has rank $`2 \cdot n`. -/
 theorem finrank_range_symplecticThreeStrandCup [StrongRankCondition R] (p : Fin 3) :
     Module.finrank R (LinearMap.range (symplecticThreeStrandCup R n p)) = 2 * n := by
   rw [LinearMap.finrank_range_of_inj (symplecticThreeStrandCup_injective p)]
@@ -358,7 +366,7 @@ theorem symplecticThreeStrandCupSum_rankOne_eq_zero_iff (v : Fin 3 → ((Fin 1 �
       sub_eq_add_neg] using h
 
 /-- In rank one the first two placements reach the sum of all three, by the signed relation
-`symplecticThreeStrandCup_rankOne_zero_sub_one_add_two_eq_zero`. -/
+{name}`symplecticThreeStrandCup_rankOne_zero_sub_one_add_two_eq_zero`. -/
 private theorem cupSum_rankOne_eq (v : Fin 3 → ((Fin 1 ⊕ Fin 1) → R)) :
     symplecticThreeStrandCupSum R 1 v =
       symplecticThreeStrandCup R 1 0 (v 0 - v 2) + symplecticThreeStrandCup R 1 1 (v 1 + v 2) := by
@@ -392,10 +400,10 @@ private theorem bijective_codRestrict_coprod :
     exact ⟨(v 0 - v 2, v 1 + v 2), Subtype.ext (by simp [cupSum_rankOne_eq])⟩
 
 variable (R) in
-/-- The `R`-linear map
-`(x, y) ↦ symplecticThreeStrandCup R 1 0 x + symplecticThreeStrandCup R 1 1 y`, as an equivalence
-from two copies of the rank-one coordinate module onto the image of
-`symplecticThreeStrandCupSum R 1`. -/
+/-- The {lean}`R`-linear map
+{lean}`fun (x, y) => symplecticThreeStrandCup R 1 0 x + symplecticThreeStrandCup R 1 1 y`, as an
+equivalence from two copies of the rank-one coordinate module onto the image of
+{lean}`symplecticThreeStrandCupSum R 1`. -/
 noncomputable def symplecticThreeStrandCupSumRangeEquivRankOne :
     (((Fin 1 ⊕ Fin 1) → R) × ((Fin 1 ⊕ Fin 1) → R)) ≃ₗ[R]
       LinearMap.range (symplecticThreeStrandCupSum R 1) :=
@@ -409,8 +417,8 @@ theorem symplecticThreeStrandCupSumRangeEquivRankOne_apply
   rw [symplecticThreeStrandCupSumRangeEquivRankOne, LinearEquiv.ofBijective_apply,
     LinearMap.codRestrict_apply, LinearMap.coprod_apply]
 
-/-- The inverse of `symplecticThreeStrandCupSumRangeEquivRankOne R` sends the image of `v` under
-`symplecticThreeStrandCupSum R 1` to `(v 0 - v 2, v 1 + v 2)`. -/
+/-- The inverse of {lean}`symplecticThreeStrandCupSumRangeEquivRankOne R` sends the image of
+{lean}`v` under {lean}`symplecticThreeStrandCupSum R 1` to {lean}`(v 0 - v 2, v 1 + v 2)`. -/
 @[simp]
 theorem symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk
     (v : Fin 3 → ((Fin 1 ⊕ Fin 1) → R))
@@ -420,8 +428,8 @@ theorem symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk
   rw [LinearEquiv.symm_apply_eq]
   exact Subtype.ext (by simp [cupSum_rankOne_eq])
 
-/-- `symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk` stated with
-`LinearMap.rangeRestrict`. -/
+/-- {name}`symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk` stated with
+{name}`LinearMap.rangeRestrict`. -/
 @[simp]
 theorem symplecticThreeStrandCupSumRangeEquivRankOne_symm_rangeRestrict
     (v : Fin 3 → ((Fin 1 ⊕ Fin 1) → R)) :
@@ -429,8 +437,8 @@ theorem symplecticThreeStrandCupSumRangeEquivRankOne_symm_rangeRestrict
         ((symplecticThreeStrandCupSum R 1).rangeRestrict v) = (v 0 - v 2, v 1 + v 2) :=
   symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk v _
 
-/-- The inverse of `symplecticThreeStrandCupSumRangeEquivRankOne R` on a single cup placement:
-the placements `0`, `1`, `2` of `v` have coordinates `(v, 0)`, `(0, v)`, `(-v, v)`. -/
+/-- The inverse of {lean}`symplecticThreeStrandCupSumRangeEquivRankOne R` on a single cup placement:
+the placements $`0`, $`1`, $`2` of {lean}`v` have coordinates $`(v, 0)`, $`(0, v)`, $`(-v, v)`. -/
 @[simp]
 theorem symplecticThreeStrandCupSumRangeEquivRankOne_symm_mk_symplecticThreeStrandCup
     (p : Fin 3) (v : (Fin 1 ⊕ Fin 1) → R)

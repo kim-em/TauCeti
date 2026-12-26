@@ -9,39 +9,45 @@ public import TauCeti.RepresentationTheory.CharacterTable.External.Basic
 import Mathlib.RingTheory.RootsOfUnity.AlgebraicallyClosed
 import TauCeti.Algebra.BigOperators.Finset.Periodic
 import TauCeti.RingTheory.RootsOfUnity.Orthogonality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Characters of `A × C` with a cyclic factor that are constant off a subgroup
+# Characters of $`A \times C` with a cyclic factor that are constant off a subgroup
 
-Let `A` be a finite cyclic group, `C` a finite group, and `Φ` the character of a representation of
-`A × C` over an algebraically closed field of characteristic zero. Suppose that on the elements
-`x` of `A` outside a proper subgroup `B`, `Φ (x, t) = θ(x) L(t)` for a linear character `θ` of `A`
-and a function `L` on `C`. Then `Φ (1, ·) - L` is `|A : B|` times a character of `C`
-(`FDRep.exists_sub_eq_index_nsmul_character_of_forall_notMem`).
+Let $`A` be a finite cyclic group, $`C` a finite group, and $`\Phi` the character of a
+representation of $`A \times C` over an algebraically closed field of characteristic zero. Suppose
+that on the elements $`x` of $`A` outside a proper subgroup $`B`, $`\Phi (x, t) = \theta(x) L(t)`
+for a linear character $`\theta` of $`A` and a function $`L` on $`C`. Then $`\Phi (1, \cdot) - L` is
+$`|A : B|` times a character of $`C`
+({forward}`FDRep.exists_sub_eq_index_nsmul_character_of_forall_notMem`).
 
-For instance, if `A` has prime order `p` and `B = 1`, then `Φ (1, ·) - L` is `p` times a
-character. With `θ = 1`, `L = 0` and `B = 1` it says that if `Φ (x, t) = 0` whenever `x ≠ 1`,
-then `Φ (1, ·)` is `|A|` times a character of `C`.
+For instance, if $`A` has prime order $`p` and $`B = 1`, then $`\Phi (1, \cdot) - L` is $`p` times a
+character. With $`\theta = 1`, $`L = 0` and $`B = 1` it says that if $`\Phi (x, t) = 0` whenever
+$`x \ne 1`, then $`\Phi (1, \cdot)` is $`|A|` times a character of $`C`.
 
-This is the divisibility step in Glauberman's restriction formula for a coprime cyclic acting
-group: there `A` acts on a group `Γ` fixing `C`, `Φ` is the canonical extension of a character
-`χ` of `Γ` read on `A × C`, and `L` is a signed multiple of the cyclic correspondent of `χ`.
+This is the divisibility step in Glauberman's restriction formula for a coprime cyclic acting group:
+there $`A` acts on a group $`\Gamma` fixing $`C`, $`\Phi` is the canonical extension of a character
+$`\chi` of $`\Gamma` read on $`A \times C`, and $`L` is a signed multiple of the cyclic
+correspondent of $`\chi`.
 
 ## Proof
 
-Fix a generator `a` of `A`, `n = |A|`, and a linear character `ω` of `A` with `ω(a)` a primitive
-`n`-th root of unity, so that the linear characters of `A` are the powers `ω^i`. Pairing `Φ` with
-`θ ω^i` in the variable of `A` gives characters `F_i` of `C`
-(`FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`). The functions
-`G_i = |A|⁻¹ ∑_x ω(x)^i (θ(x) Φ(x⁻¹, ·) - L)` differ from `F_i` by a multiple of `L` that vanishes
-when `n ∤ i`, sum to `Φ(1, ·) - L` over `i < n`, and are periodic in `i` with period `|B|`: the
-summand of `x ∈ B` is unchanged because `ω(x)^|B| = 1`, and the summand of `x ∉ B` vanishes by
-hypothesis. So the sum over `i < n = |A : B| |B|` is `|A : B|` times the sum of the characters
-`F_{|B|}, …, F_{2|B| - 1}`.
+Fix a generator $`a` of $`A`, $`n = |A|`, and a linear character $`\omega` of $`A` with $`\omega(a)`
+a primitive $`n`-th root of unity, so that the linear characters of $`A` are the powers $`\omega^i`.
+Pairing $`\Phi` with $`\theta \omega^i` in the variable of $`A` gives characters $`F_i` of $`C`
+({name}`FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`). The functions
+$`G_i = |A|^{-1} \sum_x \omega(x)^i (\theta(x) \Phi(x^{-1}, \cdot) - L)` differ from $`F_i` by a
+multiple of $`L` that vanishes when $`n \nmid i`, sum to $`\Phi(1, \cdot) - L` over $`i < n`, and
+are periodic in $`i` with period $`|B|`: the summand of $`x \in B` is unchanged because
+$`\omega(x)^{|B|} = 1`, and the summand of $`x \notin B` vanishes by hypothesis. So the sum over
+$`i < n = |A : B| |B|` is $`|A : B|` times the sum of the characters
+$`F_{|B|}, \ldots, F_{2|B| - 1}`.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, proof of Corollary 5 (b), p. 1475.
 -/
 
@@ -54,17 +60,18 @@ namespace TauCeti
 variable {k A C : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group A] [IsCyclic A] [Finite A]
   [Group C] [Finite C]
 
-/-- For `1 < d` and `r < m`, the number `r + m` lies strictly between `0` and `m * d`. -/
+/-- For $`1 < d` and $`r < m`, the number $`r + m` lies strictly between $`0` and $`m \cdot d`. -/
 private theorem not_mul_dvd_add_self {m d r : ℕ} (hd : 1 < d) (hr : r < m) : ¬ m * d ∣ r + m :=
   fun h => by
     have := Nat.le_of_dvd (by omega) h
     nlinarith
 
-/-- **Divisibility of a character of `A × C` that is constant off a subgroup of the cyclic
-factor.** Let `A` be finite cyclic, `B` a proper subgroup of `A`, `θ` a linear character of `A` and
-`L` a function on `C`. If the character of a representation `V` of `A × C` satisfies
-`χ_V (x, t) = θ(x) L(t)` for every `x ∉ B`, then `χ_V (1, ·) - L` is `|A : B|` times the character
-of a representation of `C`. -/
+/-- *Divisibility of a character of $`A \times C` that is constant off a subgroup of the cyclic
+factor.* Let {lean}`A` be finite cyclic, {lean}`B` a proper subgroup of {lean}`A`, {lean}`θ` a
+linear character of {lean}`A` and {lean}`L` a function on {lean}`C`. If the character of a
+representation {lean}`V` of $`A \times C` satisfies $`\chi_V (x, t) = \theta(x) L(t)` for every
+$`x \notin B`, then $`\chi_V (1, \cdot) - L` is $`|A : B|` times the character of a representation
+of {lean}`C`. -/
 theorem _root_.FDRep.exists_sub_eq_index_nsmul_character_of_forall_notMem (V : FDRep k (A × C))
     {B : Subgroup A} (hB : B ≠ ⊤) (θ : A →* kˣ) (L : C → k)
     (h : ∀ x ∉ B, ∀ t, V.character (x, t) = θ x * L t) :

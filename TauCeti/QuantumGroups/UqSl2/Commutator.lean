@@ -10,17 +10,19 @@ public import TauCeti.QuantumGroups.UqSl2.Basic
 
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
-# Commuting powers in `U_q(sl₂)`
+# Commuting powers in $`U_q(sl_2)`
 
-This file gives the closed formula for commuting the raising generator `E` past a power of the
-lowering generator `F`.  It is the calculation that detects the highest weight of a finite
+This file gives the closed formula for commuting the raising generator $`E` past a power of the
+lowering generator $`F`.  It is the calculation that detects the highest weight of a finite
 lowering string, and is also used in the finite-dimensional complete-reducibility argument.
-We also record a parameter-free form, valid even at `q = ±1`, that only remembers that the
-correction term is `F ^ n` times a combination of `K` and `K⁻¹`.
-Finally we commute `F ^ a` past an integer power of the group-like element `K`.
+We also record a parameter-free form, valid even at $`q = \pm1`, that only remembers that the
+correction term is $`F^n` times a combination of $`K` and $`K^{-1}`.
+Finally we commute $`F^a` past an integer power of the group-like element $`K`.
 
-The convention follows A. Virelizier, *Quantum groups*, Section 2.4.
+The convention follows A. Virelizier, _Quantum groups_, Section 2.4.
 -/
 
 public section
@@ -29,22 +31,22 @@ namespace TauCeti.UqSl2
 
 variable {q : ℂ}
 
-/-- Commuting `K` past a natural power of `F`. -/
+/-- Commuting $`K` past a natural power of $`F`. -/
 theorem k_mul_f_pow (r : ℕ) :
     k q * f q ^ r = (q⁻¹ ^ 2) ^ r • (f q ^ r * k q) := by
   have h : SemiconjBy (k q) (f q) (q⁻¹ ^ 2 • f q) := by
     rw [SemiconjBy, k_mul_f, smul_mul_assoc]
   rw [(h.pow_right r).eq, smul_pow, smul_mul_assoc]
 
-/-- Commuting `K⁻¹` past a natural power of `F`. -/
+/-- Commuting $`K^{-1}` past a natural power of $`F`. -/
 theorem kInv_mul_f_pow (r : ℕ) :
     kInv q * f q ^ r = (q ^ 2) ^ r • (f q ^ r * kInv q) := by
   have h : SemiconjBy (kInv q) (f q) (q ^ 2 • f q) := by
     rw [SemiconjBy, kInv_mul_f, smul_mul_assoc]
   rw [(h.pow_right r).eq, smul_pow, smul_mul_assoc]
 
-/-- The commutator formula for `E` and a natural power of `F`:
-`E F^r = F^r E + [r]_q F^(r-1) (q^(1-r) K - q^(r-1) K⁻¹) / (q-q⁻¹)`. -/
+/-- The commutator formula for $`E` and a natural power of $`F`:
+$`E F^r = F^r E + [r]_q F^{r-1} (q^{1-r} K - q^{r-1} K^{-1}) / (q-q^{-1})`. -/
 theorem e_mul_f_pow (r : ℕ) :
     e q * f q ^ r = f q ^ r * e q +
       (quantumInteger q r * (q - q⁻¹)⁻¹) • (f q ^ (r - 1) *
@@ -92,9 +94,9 @@ theorem e_mul_f_pow (r : ℕ) :
     linear_combination (norm := module)
       hk • (f q ^ (r + 1) * k q) - hkInv • (f q ^ (r + 1) * kInv q)
 
-/-- Commuting `E` past a positive power of `F` leaves a correction `F ^ n (α K + β K⁻¹)` for some
-`α β : ℂ`, for every `q`, including `q = ±1`, where the correction vanishes and one may take
-`α = β = 0`. -/
+/-- Commuting $`E` past a positive power of $`F` leaves a correction
+$`F^n (\alpha K + \beta K^{-1})` for some $`\alpha \beta : \mathbb{C}`, for every {lean}`q`,
+including $`q = \pm1`, where the correction vanishes and one may take $`\alpha = \beta = 0`. -/
 theorem exists_e_mul_f_pow_succ (n : ℕ) : ∃ α β : ℂ,
     e q * f q ^ (n + 1) = f q ^ (n + 1) * e q + f q ^ n * (α • k q + β • kInv q) := by
   refine ⟨quantumInteger q (n + 1) * (q - q⁻¹)⁻¹ * q⁻¹ ^ n,
@@ -105,7 +107,7 @@ theorem exists_e_mul_f_pow_succ (n : ℕ) : ∃ α β : ℂ,
   abel
 
 variable (q) in
-/-- Moving `F` past an arbitrary integer power of `K` multiplies by `q ^ (2b)`. -/
+/-- Moving $`F` past an arbitrary integer power of $`K` multiplies by $`q^{2b}`. -/
 theorem f_mul_kUnit_zpow (b : ℤ) :
     f q * ((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) =
       q ^ (2 * b) •
@@ -158,7 +160,7 @@ theorem f_mul_kUnit_zpow (b : ℤ) :
           ← zpow_add₀ (Fact.out : q ≠ 0)]
 
 variable (q) in
-/-- Moving a natural power of `F` past an integer power of `K`. -/
+/-- Moving a natural power of $`F` past an integer power of $`K`. -/
 theorem f_pow_mul_kUnit_zpow (a : ℕ) (b : ℤ) :
     f q ^ a * ((kUnit q ^ b : (UqSl2 q)ˣ) : UqSl2 q) =
       q ^ (2 * b * a) •

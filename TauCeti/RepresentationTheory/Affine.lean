@@ -6,14 +6,17 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Affine actions associated to cocycles
 
-A representation `ρ` and a one-cocycle `b` define the affine action
-`g • v = ρ g v + b g`. This construction retains the original module as its carrier;
-install `Representation.affineMulAction` locally to avoid conflicting with the linear action.
-Differences transform by `ρ`, and adding a coboundary conjugates the action by a translation.
+A representation $`\rho` and a one-cocycle $`b` define the affine action
+$`g \cdot v = \rho g v + b g`. This construction retains the original module as its carrier; install
+{forward}`Representation.affineMulAction` locally to avoid conflicting with the linear action.
+Differences transform by $`\rho`, and adding a coboundary conjugates the action by a translation.
 These facts apply, in particular, to the nonequivariance cocycle of a moment map.
 -/
 
@@ -25,7 +28,7 @@ variable {k G V : Type*} [Semiring k] [Monoid G] [AddCommGroup V] [Module k V]
   (ρ : Representation k G V) (b : G → V)
   (hb : ∀ g h, b (g * h) = ρ g (b h) + b g)
 
-/-- The affine action with linear part `ρ` and translation cocycle `b`.
+/-- The affine action with linear part {lean}`ρ` and translation cocycle {lean}`b`.
 This is not a global instance: a different cocycle gives a different action on the same carrier. -/
 @[instance_reducible]
 def affineMulAction : MulAction G V where
@@ -41,8 +44,8 @@ def affineMulAction : MulAction G V where
     change ρ (g * h) v + b (g * h) = ρ g (ρ h v + b h) + b g
     simp [hb, map_mul, mul_apply_eq_comp, add_assoc]
 
-/-- Evaluation of the affine action. Not a simp lemma: its left-hand side `g • v` has variable
-types and a non-canonical action, so `simp` would try it on every scalar multiplication. -/
+/-- Evaluation of the affine action. Not a simp lemma: its left-hand side $`g \cdot v` has variable
+types and a non-canonical action, so {tactic}`simp` would try it on every scalar multiplication. -/
 theorem affineMulAction_smul (g : G) (v : V) :
     letI := ρ.affineMulAction b hb
     g • v = ρ g v + b g :=
@@ -61,7 +64,8 @@ theorem affineMulAction_smul_eq_self_iff (g : G) (v : V) :
     g • v = v ↔ b g = v - ρ g v := by
   simp only [affineMulAction_smul, eq_sub_iff_add_eq, add_comm]
 
-/-- Changing a cocycle by `c - ρ g c` conjugates its affine action by translation by `c`. -/
+/-- Changing a cocycle by {lean}`c - ρ g c` conjugates its affine action by translation by
+{lean}`c`. -/
 theorem affineMulAction_smul_add {b' : G → V}
     (hb' : ∀ g h, b' (g * h) = ρ g (b' h) + b' g) {c : V} {g : G}
     (hc : b' g = b g + c - ρ g c) (v : V) :

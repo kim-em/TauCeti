@@ -12,36 +12,45 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Shinta
 
 import Mathlib.FieldTheory.Finite.Extension
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Shintani.TorusLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shintani lifting of eigenvalue sums
 
-For a finite-field extension `k ⊆ k'`, a field `K ⊇ k`, and a function `η : K → ℂ`, this file
-specializes the general rank-induction lifting theorems in
-`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Shintani.Lift` to Green's cuspidal
-function `C_η = greenCuspidal K η` and the eigenvalue sum `β_η = eigenvalueSum K η`:
+For a finite-field extension $`k \subseteq k'`, a field $`K \supseteq k`, and a function
+$`\eta : K \to \mathbb{C}`, this file specializes the general rank-induction lifting theorems in
+{module}`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Shintani.Lift` to Green's
+cuspidal function $`C_{\eta} = \operatorname{greenCuspidal}(K, \eta)` and the eigenvalue sum
+$`\beta_{\eta} = \operatorname{eigenvalueSum}(K, \eta)`:
 
-* `TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum_of_pointwiseMul_moebius`: an `R`-lift of
-  `C_η · μ` yields an `R`-lift of `β_η`.
-* `exists_liftsTo_eigenvalueSum_of_descendsTo_greenCuspidal_pointwiseMul_moebius`:
-  if for every positive rank `m + 1` some `R`-linear combination of characters of
-  `GL_{m+1}(k') ⋊ Gal(k'/k)` descends to `C_η · μ`, then `β_η` lifts over `R` (handling rank `0`
-  automatically).
-* `TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum`: for `K ⊇ k'` algebraically closed and a
-  multiplicative character `θ` of `K`, the eigenvalue sum `β_θ` lifts over every `R`.
+* {forward}`TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum_of_pointwiseMul_moebius`: an $`R`-lift
+  of $`C_{\eta} \cdot \mu` yields an $`R`-lift of $`\beta_{\eta}`.
+* {forward (full := TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum_of_descendsTo_greenCuspidal_pointwiseMul_moebius)}`exists_liftsTo_eigenvalueSum_of_descendsTo_greenCuspidal_pointwiseMul_moebius`:
+  if for every positive rank $`m + 1` some $`R`-linear combination of characters of
+  $`\operatorname{GL}_{m+1}(k') \rtimes \operatorname{Gal}(k'/k)` descends to $`C_{\eta} \cdot \mu`,
+  then $`\beta_{\eta}` lifts over $`R` (handling rank $`0` automatically).
+* {forward}`TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum`: for $`K \supseteq k'` algebraically
+  closed and a multiplicative character $`\theta` of $`K`, the eigenvalue sum $`\beta_{\theta}`
+  lifts over every $`R`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
-* Adapted from `New.exists_lift_brauerLift` in `src/Lib/LocalGL/Shintani/CosetDescent.lean` of
-  grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC).
-  `exists_liftsTo_eigenvalueSum` ports the same lemma from
-  leanprover-community/riemann-hypothesis at `bc0e48a9c6`
+* Adapted from the source's Brauer-lift lifting lemma in
+  [src/Lib/LocalGL/Shintani/CosetDescent.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/LocalGL/Shintani/CosetDescent.lean)
+  of grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207](https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207), Apache 2.0, Copyright 2026 Anthropic PBC).
+  {forward (full := TauCeti.HallAlgebra.exists_liftsTo_eigenvalueSum)}`exists_liftsTo_eigenvalueSum`
+  ports the same lemma from leanprover-community/riemann-hypothesis at
+  [bc0e48a9c6][riemannhypothesis-bc0e48a]
   (https://github.com/leanprover-community/riemann-hypothesis, the same path, Apache 2.0).
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
 -/
 
 public section
@@ -51,7 +60,8 @@ namespace TauCeti.HallAlgebra
 variable {R k k' K : Type*} [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k']
   [CommRing R] [Algebra R ℂ] [Field K] [Algebra k K]
 
-/-- If `C_η · μ` lifts over `R`, then the eigenvalue sum `β_η = eigenvalueSum K η` lifts over `R`.
+/-- If $`C_{\eta} \cdot \mu` lifts over {lean}`R`, then the eigenvalue sum
+$`\beta_{\eta} = \operatorname{eigenvalueSum}(K, \eta)` lifts over {lean}`R`.
 -/
 theorem exists_liftsTo_eigenvalueSum_of_pointwiseMul_moebius (η : K → ℂ) {I : HallAlgebra k'}
     (hI : LiftsTo R (fun c ↦ greenCuspidal K η c * moebius c : HallAlgebra k) I) :
@@ -59,9 +69,10 @@ theorem exists_liftsTo_eigenvalueSum_of_pointwiseMul_moebius (η : K → ℂ) {I
   hI.exists_of_pointwiseMul_moebius (greenCuspidal_mul_constOne (k := k) K η) (fun _ ↦ rfl)
     (greenCuspidal_eq_mul_constOne (k := k) K η fun _ ↦ rfl)
 
-/-- If for every positive rank `m + 1` some `R`-linear combination of characters of
-`GL_{m+1}(k') ⋊ Gal(k'/k)` descends to `C_η · μ`, then the eigenvalue sum `β_η = eigenvalueSum K η`
-lifts over `R`. -/
+/-- If for every positive rank $`m + 1` some {lean}`R`-linear combination of characters of
+$`\operatorname{GL}_{m+1}(k') \rtimes \operatorname{Gal}(k'/k)` descends to $`C_{\eta} \cdot \mu`,
+then the eigenvalue sum $`\beta_{\eta} = \operatorname{eigenvalueSum}(K, \eta)` lifts over
+{lean}`R`. -/
 theorem exists_liftsTo_eigenvalueSum_of_descendsTo_greenCuspidal_pointwiseMul_moebius (η : K → ℂ)
     (h : ∀ m : ℕ, ∃ Φ ∈ Submodule.span R
         (Set.range (FDRep.character (G := GalSemidirect k k' (Fin (m + 1))))),
@@ -78,9 +89,10 @@ theorem exists_liftsTo_eigenvalueSum_of_descendsTo_greenCuspidal_pointwiseMul_mo
   exact exists_liftsTo_eigenvalueSum_of_pointwiseMul_moebius (k := k) (k' := k') (R := R) η hI
 
 open scoped TensorProduct in
-/-- For an algebraically closed field `K ⊇ k'` and a multiplicative character `θ` of `K`, the
-eigenvalue sum `β_θ = eigenvalueSum K θ` lifts over every `R`: some `B : HallAlgebra k'` satisfies
-`LiftsTo R β_θ B`. -/
+/-- For an algebraically closed field $`K \supseteq k'` and a multiplicative character {lean}`θ` of
+{lean}`K`, the eigenvalue sum $`\beta_{\theta} = \operatorname{eigenvalueSum}(K, \theta)` lifts over
+every {lean}`R`: some $`B` in {lean}`HallAlgebra k'` satisfies
+$`\operatorname{LiftsTo}(R, \beta_{\theta}, B)`. -/
 theorem exists_liftsTo_eigenvalueSum [Algebra k' K] [IsScalarTower k k' K] [IsAlgClosed K]
     (θ : MulChar K ℂ) :
     ∃ B : HallAlgebra k', LiftsTo R (eigenvalueSum K θ : HallAlgebra k) B := by

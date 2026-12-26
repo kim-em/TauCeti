@@ -18,74 +18,100 @@ import TauCeti.LinearAlgebra.GeneralLinearGroup.SubmoduleOrbit
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Basis
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.LinearAlgebra.Submodule.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The adjoint of the induction product, and cuspidal elements
 
-For class functions `A`, `A′` on all square matrices over a finite field `k`, the inner product
-in rank `n` is `⟨A, A′⟩_n = |GL_n(k)|⁻¹ Σ_{g ∈ GL_n(k)} conj (A g) · A′ g`. For `f` and `d`, the
-function `∂_{d,f} A : a ↦ ⟨f, δA(a, ·)⟩_d` pairs `f` with the block average of `A`. It is the
-adjoint of multiplication by `f` when `f` lives in size `d`, and for cuspidal `f` and `d ≠ 0`,
-`∂_{d,f}` is a derivation (it satisfies the Leibniz rule).
+For class functions $`A`, $`A'` on all square matrices over a finite field $`k`, the inner product
+in rank $`n` is
+$`\langle A, A'\rangle_n = |\operatorname{GL}_n(k)|^{-1} \sum_{g \in \operatorname{GL}_n(k)} \operatorname{conj}(A(g)) \cdot A'(g)`.
+For $`f` and $`d`, the function
+$`\partial_{d,f} A : a \mapsto \langle f, \delta A(a, \cdot)\rangle_d` pairs $`f` with the block
+average of $`A`. It is the adjoint of multiplication by $`f` when $`f` lives in size $`d`, and for
+cuspidal $`f` and $`d \ne 0`, $`\partial_{d,f}` is a derivation (it satisfies the Leibniz rule).
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.rankInner n A A′`: the inner product `⟨A, A′⟩_n` over `GL_n(k)`.
-* `TauCeti.HallAlgebra.mulAdjoint d f A`: the function `∂_{d,f} A`.
-* `TauCeti.HallAlgebra.mulAdjointDerivation hc hd`: `∂_{d,c}` bundled as a
-  `Derivation ℂ (HallAlgebra k) (HallAlgebra k)` when `rankPart d c` is cuspidal and `d ≠ 0`.
+* {forward}`TauCeti.HallAlgebra.rankInner` applied to $`n`, $`A` and $`A′`: the inner product
+  $`\langle A, A'\rangle_n` over $`\operatorname{GL}_n(k)`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint` applied to $`d`, $`f` and $`A`: the function
+  $`\partial_{d,f} A`.
+* {forward}`TauCeti.HallAlgebra.mulAdjointDerivation` applied to the hypotheses hc and hd:
+  $`\partial_{d,c}` bundled as a a {name}`Derivation` over $`\mathbb{C}` of
+  {name}`TauCeti.HallAlgebra` $`k` into itself when $`\operatorname{rankPart}(d, c)` is cuspidal and
+  $`d \ne 0`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.rankInner_mul_eq_sum_mulAdjoint`:
-  `⟨A ∗ B, X⟩_n = Σ_{p + q = n} ⟨A, ∂_{q,B} X⟩_p`. The pairs `(g, U)` of an invertible `g` and a
-  `g`-invariant subspace `U` are counted by `U` first: the subspaces of one dimension form one
-  orbit of `GL_n(k)`, and the stabiliser of `U` is the group of block upper triangular maps for
-  `V = U ⊕ Z`, parametrised by its three blocks.
-* `TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint` (adjunction): if `f` vanishes off
-  the classes of size `d`, then `⟨f ∗ A′, A⟩_{d+n} = ⟨A′, ∂_{d,f} A⟩_n`.
-* `TauCeti.HallAlgebra.rankInner_eq_of_support_one`,
-  `TauCeti.HallAlgebra.mulAdjoint_ofEnd_eq_of_support_one`, and
-  `TauCeti.HallAlgebra.mul_ofEnd_one_mul_natCard_GL`: inner-product and adjoint evaluation against
-  functions supported on identity classes, yielding parabolic index scaling of `(f ∗ F)(1_{d+m})`.
-* `TauCeti.HallAlgebra.mulAdjoint_of_isCuspidal`: for cuspidal `c` and `d ≠ 0`,
-  `∂_{d,f} c = ⟨f, c⟩_d · 1`.
-* `TauCeti.HallAlgebra.rankInner_mul_of_isCuspidal`: for cuspidal `c` and `d ≠ 0`,
-  `⟨c, F ∗ H⟩_d = ⟨c, F⟩_d · H(o) + F(o) · ⟨c, H⟩_d`, for the class `o` of size `0`.
-* `TauCeti.HallAlgebra.mulAdjoint_mul`: for cuspidal `c` and `d ≠ 0`, `∂_{d,c}` is a derivation,
-  by Mackey's formula `TauCeti.HallAlgebra.blockAverage_mul`.
-* `TauCeti.HallAlgebra.mulAdjoint_one`, `TauCeti.HallAlgebra.mulAdjoint_one_of_ne_zero`,
-  `TauCeti.HallAlgebra.mulAdjoint_constOne`, and
-  `TauCeti.HallAlgebra.mulAdjoint_constOne_eq_zero_iff`: action of `∂_{d,f}` on `1` and `𝟙`.
-* `TauCeti.HallAlgebra.rankInner_prod_mul_of_mulAdjoint_eq_zero`:
-  `⟨∏_{i ∈ s} f_i, A * B⟩_r = B o * ⟨∏_{i ∈ s} f_i, A⟩_r` when each `f_i` is cuspidal, supported
-  in rank `d_i`, and satisfies `∂_{d_i, f_i} B = 0`.
-* `TauCeti.HallAlgebra.rankInner_prod_mul_constOne` and
-  `TauCeti.HallAlgebra.rankInner_prod_mul_moebius`: invariance of `⟨∏_{i ∈ s} f_i, ·⟩_r` under
-  right multiplication by `𝟙` and `μ` when each `f_i` is cuspidal, supported in rank `d_i`, and
-  orthogonal to `𝟙`.
-* `TauCeti.HallAlgebra.rankInner_mul_constOne_eq_zero`: `⟨f * F, 𝟙⟩_r = 0` whenever `f` is
-  supported in rank `d` with `⟨f, 𝟙⟩_d = 0`.
+* {forward}`TauCeti.HallAlgebra.rankInner_mul_eq_sum_mulAdjoint`:
+  $`\langle A \ast B, X\rangle_n = \sum_{p + q = n} \langle A, \partial_{q,B} X\rangle_p`. The pairs
+  $`(g, U)` of an invertible $`g` and a $`g`-invariant subspace $`U` are counted by $`U` first: the
+  subspaces of one dimension form one orbit of $`\operatorname{GL}_n(k)`, and the stabiliser of $`U`
+  is the group of block upper triangular maps for $`V = U \oplus Z`, parametrised by its three
+  blocks.
+* {forward}`TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint` (adjunction): if $`f`
+  vanishes off the classes of size $`d`, then
+  $`\langle f \ast A', A\rangle_{d+n} = \langle A', \partial_{d,f} A\rangle_n`.
+* {forward}`TauCeti.HallAlgebra.rankInner_eq_of_support_one`,
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_ofEnd_eq_of_support_one`, and
+  {forward}`TauCeti.HallAlgebra.mul_ofEnd_one_mul_natCard_GL`: inner-product and adjoint evaluation
+  against functions supported on identity classes, yielding parabolic index scaling of
+  $`(f * F)(1_{d+m})`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_of_isCuspidal`: for cuspidal $`c` and $`d \ne 0`,
+  $`\partial_{d,f} c = \langle f, c\rangle_d \cdot 1`.
+* {forward}`TauCeti.HallAlgebra.rankInner_mul_of_isCuspidal`: for cuspidal $`c` and $`d \ne 0`,
+  $`\langle c, F * H\rangle_d = \langle c, F\rangle_d \cdot H(o) + F(o) \cdot \langle c, H\rangle_d`,
+  for the class $`o` of size $`0`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_mul`: for cuspidal $`c` and $`d \ne 0`, $`\partial_{d,c}`
+  is a derivation, by Mackey's formula {name}`TauCeti.HallAlgebra.blockAverage_mul`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_one`,
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_one_of_ne_zero`,
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_constOne`, and
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_constOne_eq_zero_iff`: action of $`\partial_{d,f}` on
+  $`1` and $`𝟙`.
+* {forward}`TauCeti.HallAlgebra.rankInner_prod_mul_of_mulAdjoint_eq_zero`:
+  $`\langle \prod_{i \in s} f_i, A * B\rangle_r = B(o) \cdot \langle \prod_{i \in s} f_i, A\rangle_r`
+  when each $`f_i` is cuspidal, supported in rank $`d_i`, and satisfies
+  $`\partial_{d_i, f_i} B = 0`.
+* {forward}`TauCeti.HallAlgebra.rankInner_prod_mul_constOne` and
+  {forward}`TauCeti.HallAlgebra.rankInner_prod_mul_moebius`: invariance of
+  $`\langle\prod_{i \in s} f_i, \cdot\rangle_r` under right multiplication by $`𝟙` and $`\mu` when
+  each $`f_i` is cuspidal, supported in rank $`d_i`, and orthogonal to $`𝟙`.
+* {forward}`TauCeti.HallAlgebra.rankInner_mul_constOne_eq_zero`:
+  $`\langle f \cdot F, 𝟙\rangle_r = 0` whenever $`f` is supported in rank $`d` with
+  $`\langle f, 𝟙\rangle_d = 0`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* A. V. Zelevinsky, *Representations of finite classical groups: a Hopf algebra approach*,
+* A. V. Zelevinsky, _Representations of finite classical groups: a Hopf algebra approach_,
   Lecture Notes in Math. 869 (1981), §9.
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean
+* Adapted from the file src/Lib/LocalGL/Green/HallAlgebra.lean in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall.rankInner`, `New.Hall.skew`, `New.Hall.rankInner_eq_classInner_simClassOf`,
-  `New.Hall.rankInner_mul_eq_sum_skew`, `New.Hall.rankInner_mul_eq_rankInner_skew`,
-  `New.Hall.mul_apply_of_dim_zero`, `New.Hall.rankInner_mul_of_isCuspidal`,
-  `New.Hall.skew_of_isCuspidal` and `New.Hall.skew_mul`; the finite means `New.finMean` of
-  `src/Lib/General/Groups/CharacterTheory.lean` are `Mathlib`'s `Finset.expect` here.
-* `rankInner_prod_mul_of_mulAdjoint_eq_zero`, `rankInner_prod_mul_constOne`,
-  `rankInner_prod_mul_moebius`, and `rankInner_mul_constOne_eq_zero` are adapted from
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
-  Apache 2.0, Copyright 2026 Anthropic PBC): `New.rankInner_labelChar_mul_constOne`, generalized
-  to arbitrary multisets of cuspidal functions and a general right factor `B`.
+  New.Hall.rankInner (here {forward}`TauCeti.HallAlgebra.rankInner`), New.Hall.skew (here
+  {forward}`TauCeti.HallAlgebra.mulAdjoint`), New.Hall.rankInner\_eq\_classInner\_simClassOf,
+  New.Hall.rankInner\_mul\_eq\_sum\_skew (here
+  {forward}`TauCeti.HallAlgebra.rankInner_mul_eq_sum_mulAdjoint`),
+  New.Hall.rankInner\_mul\_eq\_rankInner\_skew (here
+  {forward}`TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint`),
+  New.Hall.mul\_apply\_of\_dim\_zero, New.Hall.rankInner\_mul\_of\_isCuspidal (here
+  {forward}`TauCeti.HallAlgebra.rankInner_mul_of_isCuspidal`), New.Hall.skew\_of\_isCuspidal (here
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_of_isCuspidal`) and New.Hall.skew\_mul (here
+  {forward}`TauCeti.HallAlgebra.mulAdjoint_mul`); the finite means New.finMean of the file
+  src/Lib/General/Groups/CharacterTheory.lean are Mathlib's {name}`Finset.expect` here.
+* {forward (full := TauCeti.HallAlgebra.rankInner_prod_mul_of_mulAdjoint_eq_zero)}`rankInner_prod_mul_of_mulAdjoint_eq_zero`,
+  {forward (full := TauCeti.HallAlgebra.rankInner_prod_mul_constOne)}`rankInner_prod_mul_constOne`,
+  {forward (full := TauCeti.HallAlgebra.rankInner_prod_mul_moebius)}`rankInner_prod_mul_moebius`,
+  and
+  {forward (full := TauCeti.HallAlgebra.rankInner_mul_constOne_eq_zero)}`rankInner_mul_constOne_eq_zero`
+  are adapted from src/Lib/LocalGL/Green/LabelCharacters.lean in grh-lean
+  (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache
+  2.0, Copyright 2026 Anthropic PBC): New.rankInner\_labelChar\_mul\_constOne, generalized to
+  arbitrary multisets of cuspidal functions and a general right factor $`B`.
 -/
 
 public section
@@ -100,41 +126,43 @@ namespace TauCeti.HallAlgebra
 
 variable {k : Type*} [Field k] [Fintype k] [DecidableEq k]
 
-/-- The inner product `⟨A, A′⟩_n`: the mean over `g ∈ GL_n(k)` of `conj (A g) · A′ g`. -/
+/-- The inner product $`\langle A, A'\rangle_n`: the mean over $`g \in \operatorname{GL}_n(k)` of
+$`\operatorname{conj}(A(g)) \cdot A'(g)`. -/
 noncomputable def rankInner (n : ℕ) (F H : HallAlgebra k) : ℂ :=
   𝔼 g : GL (Fin n) k, conj (F (ofEnd (Matrix.toLin' (g : Matrix (Fin n) (Fin n) k)))) *
     H (ofEnd (Matrix.toLin' (g : Matrix (Fin n) (Fin n) k)))
 
-/-- The inner product `⟨A, A′⟩_n` is the mean over `g ∈ GL_n(k)` of `conj (A g) · A′ g`. -/
+/-- The inner product $`\langle A, A'\rangle_n` is the mean over $`g \in \operatorname{GL}_n(k)` of
+$`\operatorname{conj}(A(g)) \cdot A'(g)`. -/
 theorem rankInner_def (n : ℕ) (F H : HallAlgebra k) :
     rankInner n F H =
       𝔼 g : GL (Fin n) k, conj (F (ofEnd (Matrix.toLin' (g : Matrix (Fin n) (Fin n) k)))) *
         H (ofEnd (Matrix.toLin' (g : Matrix (Fin n) (Fin n) k))) :=
   (rfl)
 
-/-- The function `∂_{d,f} A : a ↦ ⟨f, δA(a, ·)⟩_d`, pairing `f` in rank `d` with the block average
-of `A`. -/
+/-- The function $`\partial_{d,f} A : a \mapsto \langle f, \delta A(a, \cdot)\rangle_d`, pairing
+{lean}`f` in rank {lean}`d` with the block average of $`A`. -/
 noncomputable def mulAdjoint (d : ℕ) (f F : HallAlgebra k) : HallAlgebra k :=
   fun a ↦ rankInner d f (blockAverage F a)
 
-/-- The value of `∂_{d,f} A` at `a` is `⟨f, δA(a, ·)⟩_d`. -/
+/-- The value of $`\partial_{d,f} A` at {lean}`a` is $`\langle f, \delta A(a, \cdot)\rangle_d`. -/
 @[simp]
 theorem mulAdjoint_apply (d : ℕ) (f F : HallAlgebra k) (a : SimilarityClass k) :
     mulAdjoint d f F a = rankInner d f (blockAverage F a) :=
   (rfl)
 
-/-- The function `∂_{d,f} 0` is `0`. -/
+/-- The function $`\partial_{d,f} 0` is $`0`. -/
 @[simp]
 theorem mulAdjoint_zero (d : ℕ) (f : HallAlgebra k) : mulAdjoint d f 0 = 0 :=
   ext fun _ ↦ by simp [rankInner_def]
 
-/-- The function `∂_{d,f} A` is additive in `A`. -/
+/-- The function $`\partial_{d,f} A` is additive in $`A`. -/
 @[simp]
 theorem mulAdjoint_add (d : ℕ) (f F H : HallAlgebra k) :
     mulAdjoint d f (F + H) = mulAdjoint d f F + mulAdjoint d f H :=
   ext fun _ ↦ by simp [rankInner_def, mul_add, Finset.expect_add_distrib]
 
-/-- The function `∂_{d,f} A` commutes with complex scalars in `A`. -/
+/-- The function $`\partial_{d,f} A` commutes with complex scalars in $`A`. -/
 @[simp]
 theorem mulAdjoint_smul (d : ℕ) (f : HallAlgebra k) (c : ℂ) (F : HallAlgebra k) :
     mulAdjoint d f (c • F) = c • mulAdjoint d f F :=
@@ -155,7 +183,7 @@ attribute [local instance low] Fintype.ofFinite
 
 variable {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
 
-/-- The inner product in rank `dim V` is the mean over the automorphisms of `V`. -/
+/-- The inner product in rank $`\dim V` is the mean over the automorphisms of {lean}`V`. -/
 theorem rankInner_finrank_eq_expect [Fintype (Module.End k V)ˣ] (F H : HallAlgebra k) :
     rankInner (finrank k V) F H =
       𝔼 g : (Module.End k V)ˣ, conj (F (ofEnd (g : Module.End k V))) *
@@ -185,15 +213,16 @@ variable {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
 
 variable {U Z : Submodule k V} (hUZ : IsCompl U Z)
 
-/-- The term of a pair `(g, U)` in the expansion of `⟨A ∗ B, X⟩`. -/
+/-- The term of a pair $`(g, U)` in the expansion of $`\langle A * B, X\rangle`. -/
 private noncomputable def pairTerm (A B X : HallAlgebra k) (g : (Module.End k V)ˣ)
     {U : Submodule k V} (hU : U ∈ (g : Module.End k V).invtSubmodule) : ℂ :=
   conj (A (ofEnd ((g : Module.End k V).invtRestrict hU))) *
     conj (B (ofEnd ((g : Module.End k V).invtQuot hU))) * X (ofEnd (g : Module.End k V))
 
 omit [Fintype k] [DecidableEq k] in
-/-- On the automorphism with blocks `a`, `b`, `x`, the restriction to `U` has the class of `a`, the
-map on `V ⧸ U` the class of `b`, and the whole map the class of the block map on `U × Z`. -/
+/-- On the automorphism with blocks {lean}`a`, {lean}`b`, {lean}`x`, the restriction to {lean}`U`
+has the class of {lean}`a`, the map on $`V / U` the class of {lean}`b`, and the whole map the class
+of the block map on $`U \times Z`. -/
 private theorem pairTerm_blockUnit (A B X : HallAlgebra k) (a : (Module.End k U)ˣ)
     (b : (Module.End k Z)ˣ) (x : Z →ₗ[k] U) :
     pairTerm A B X (blockUnit hUZ a b x)
@@ -213,8 +242,8 @@ private theorem pairTerm_blockUnit (A B X : HallAlgebra k) (a : (Module.End k U)
   simp [e]
 
 include hUZ in
-/-- The mean over the stabiliser of `U` of the term of `(g, U)` is `⟨A, ∂_{q,B} X⟩_p`, with
-`p = dim U` and `q = dim Z`. -/
+/-- The mean over the stabiliser of {lean}`U` of the term of $`(g, U)` is
+$`\langle A, \partial_{q,B} X\rangle_p`, with $`p = \dim U` and $`q = \dim Z`. -/
 private theorem expect_stabilizer (A B X : HallAlgebra k) :
     𝔼 g : stabilizer (Module.End k V)ˣ U,
         pairTerm A B X g (Submodule.mem_invtSubmodule_of_mem_stabilizer (M := V) (U := U) g.prop) =
@@ -233,7 +262,7 @@ private theorem expect_stabilizer (A B X : HallAlgebra k) :
 
 end Stabilizer
 
-/-! ### Counting the pairs `(g, U)` by `U` -/
+/-! ### Counting the pairs $`(g, U)` by $`U` -/
 
 section Orbit
 
@@ -243,8 +272,8 @@ attribute [local instance low] Fintype.ofFinite
 
 variable {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
 
-/-- The sum over the stabiliser of `U` of the term of `(g, U)` is `|Stab(U)|` times
-`⟨A, ∂_{q,B} X⟩_p`, with `p = dim U` and `q = dim V - p`. -/
+/-- The sum over the stabiliser of {lean}`U` of the term of $`(g, U)` is $`|\operatorname{Stab}(U)|`
+times $`\langle A, \partial_{q,B} X\rangle_p`, with $`p = \dim U` and $`q = \dim V - p`. -/
 private theorem sum_stabilizer_pairTerm (A B X : HallAlgebra k) (U : Submodule k V) :
     ∑ g : stabilizer (Module.End k V)ˣ U,
         pairTerm A B X g (Submodule.mem_invtSubmodule_of_mem_stabilizer (M := V) (U := U) g.prop) =
@@ -258,7 +287,8 @@ private theorem sum_stabilizer_pairTerm (A B X : HallAlgebra k) (U : Submodule k
   rw [Fintype.expect_eq_sum_div_card, h_dim] at h_mean
   rw [← h_mean, mul_div_cancel₀ _ (Nat.cast_ne_zero.2 Fintype.card_ne_zero)]
 
-/-- `⟨A ∗ B, X⟩` in rank `dim V`, expanded over the dimension `p` of the invariant subspace. -/
+/-- $`\langle A * B, X\rangle` in rank $`\dim V`, expanded over the dimension $`p` of the invariant
+subspace. -/
 private theorem rankInner_mul_finrank (A B X : HallAlgebra k) :
     rankInner (finrank k V) (A * B) X =
       ∑ p ∈ Finset.range (finrank k V + 1),
@@ -312,7 +342,7 @@ end Orbit
 
 section Adjunction
 
-/-- `⟨A ∗ B, X⟩_n = Σ_{p + q = n} ⟨A, ∂_{q,B} X⟩_p`. -/
+/-- $`\langle A \ast B, X\rangle_n = \sum_{p + q = n} \langle A, \partial_{q,B} X\rangle_p`. -/
 theorem rankInner_mul_eq_sum_mulAdjoint (n : ℕ) (A B X : HallAlgebra k) :
     rankInner n (A * B) X =
       ∑ p ∈ Finset.antidiagonal n, rankInner p.1 A (mulAdjoint p.2 B X) := by
@@ -348,20 +378,20 @@ theorem rankInner_sum_right {ι : Type*} (s : Finset ι) (n : ℕ) (F : HallAlge
     (H : ι → HallAlgebra k) : rankInner n F (∑ i ∈ s, H i) = ∑ i ∈ s, rankInner n F (H i) := by
   simp [rankInner, Finset.mul_sum, Finset.expect_sum_comm]
 
-/-- The inner product vanishes if its first argument vanishes on the classes of size `n`. -/
+/-- The inner product vanishes if its first argument vanishes on the classes of size {lean}`n`. -/
 theorem rankInner_eq_zero_of_left {n : ℕ} {F : HallAlgebra k}
     (hF : ∀ c : SimilarityClass k, c.dim = n → F c = 0) (H : HallAlgebra k) :
     rankInner n F H = 0 :=
   Finset.expect_eq_zero fun g _ ↦ by rw [hF _ (by simp), map_zero, zero_mul]
 
-/-- The inner product vanishes if its second argument vanishes on the classes of size `n`. -/
+/-- The inner product vanishes if its second argument vanishes on the classes of size {lean}`n`. -/
 theorem rankInner_eq_zero_of_right {n : ℕ} (F : HallAlgebra k) {H : HallAlgebra k}
     (hH : ∀ c : SimilarityClass k, c.dim = n → H c = 0) :
     rankInner n F H = 0 :=
   Finset.expect_eq_zero fun g _ ↦ by rw [hH _ (by simp), mul_zero]
 
-/-- The rank-`n` inner product with `H|_m` on the right is `⟨F, H⟩_n` if `n = m` and `0`
-otherwise. -/
+/-- The rank-{lean}`n` inner product with $`H|_m` on the right is $`\langle F, H\rangle_n` if
+$`n = m` and $`0` otherwise. -/
 @[simp]
 theorem rankInner_rankPart_right (n m : ℕ) (F H : HallAlgebra k) :
     rankInner n F (rankPart m H) = if n = m then rankInner n F H else 0 := by
@@ -370,29 +400,29 @@ theorem rankInner_rankPart_right (n m : ℕ) (F H : HallAlgebra k) :
     simp [rankInner_def, rankPart_apply]
   · exact rankInner_eq_zero_of_right F (fun c hc ↦ by simp [rankPart_apply, hc, h])
 
-/-- The rank-`n` inner product with `F|_m` on the left is `⟨F, H⟩_n` if `n = m` and `0`
-otherwise. -/
+/-- The rank-{lean}`n` inner product with $`F|_m` on the left is $`\langle F, H\rangle_n` if
+$`n = m` and $`0` otherwise. -/
 @[simp]
 theorem rankInner_rankPart_left (n m : ℕ) (F H : HallAlgebra k) :
     rankInner n (rankPart m F) H = if n = m then rankInner n F H else 0 := by
   rw [← conj_rankInner, rankInner_rankPart_right, apply_ite conj, conj_rankInner, map_zero]
 
-/-- `∂_{d, f|_m} F` equals `∂_{d, f} F` if `d = m` and `0` otherwise. -/
+/-- $`\partial_{d, f|_m} F` equals $`\partial_{d, f} F` if $`d = m` and $`0` otherwise. -/
 @[simp]
 theorem mulAdjoint_rankPart_left (d m : ℕ) (f F : HallAlgebra k) :
     mulAdjoint d (rankPart m f) F = if d = m then mulAdjoint d f F else 0 := by
   ext a
   split_ifs with h <;> simp [h]
 
-/-- In rank `0` the inner product is the product of the values at the class of size `0`. -/
+/-- In rank $`0` the inner product is the product of the values at the class of size $`0`. -/
 theorem rankInner_zero (F H : HallAlgebra k) {o : SimilarityClass k} (ho : o.dim = 0) :
     rankInner 0 F H = conj (F o) * H o := by
   have h_class (g : GL (Fin 0) k) : ofEnd (g : Matrix (Fin 0) (Fin 0) k).mulVecLin = o :=
     eq_of_dim_eq_zero (by simp) ho
   simp [rankInner, h_class]
 
-/-- **Adjunction.** If `f` vanishes off the classes of size `d`, then
-`⟨f ∗ A′, A⟩_{d+n} = ⟨A′, ∂_{d,f} A⟩_n`. -/
+/-- *Adjunction.* If {lean}`f` vanishes off the classes of size {lean}`d`, then
+$`\langle f \ast A', A\rangle_{d+n} = \langle A', \partial_{d,f} A\rangle_n`. -/
 theorem rankInner_mul_eq_rankInner_mulAdjoint {d : ℕ} (n : ℕ) {f : HallAlgebra k}
     (hf : ∀ c : SimilarityClass k, c.dim ≠ d → f c = 0) (A' A : HallAlgebra k) :
     rankInner (d + n) (f * A') A = rankInner n A' (mulAdjoint d f A) := by
@@ -406,8 +436,9 @@ theorem rankInner_mul_eq_rankInner_mulAdjoint {d : ℕ} (n : ℕ) {f : HallAlgeb
   exact rankInner_eq_zero_of_right _ fun a _ ↦
     rankInner_eq_zero_of_left (fun c hc ↦ hf c (hc ▸ hq)) _
 
-/-- If `H` vanishes on all non-identity classes of size `n`, then `⟨F, H⟩_n` is
-`|GL_n(k)|⁻¹ · conj (F(1_n)) · H(1_n)`. -/
+/-- If {lean}`H` vanishes on all non-identity classes of size {lean}`n`, then
+$`\langle F, H\rangle_n` is
+$`|\operatorname{GL}_n(k)|^{-1} \cdot \operatorname{conj}(F(1_n)) \cdot H(1_n)`. -/
 theorem rankInner_eq_of_support_one {n : ℕ} (F : HallAlgebra k) {H : HallAlgebra k}
     (hH : ∀ g : GL (Fin n) k, g ≠ 1 →
       H (ofEnd (Matrix.toLin' (g : Matrix (Fin n) (Fin n) k))) = 0) :
@@ -419,9 +450,10 @@ theorem rankInner_eq_of_support_one {n : ℕ} (F : HallAlgebra k) {H : HallAlgeb
     (fun g _ hg ↦ by rw [hH g hg, mul_zero])]
   simp [NNRat.smul_def, Nat.card_eq_fintype_card]
 
-/-- If `H` vanishes on all non-identity classes, then `∂_{d, f} H` at an invertible `m × m` matrix
-`a` vanishes for `a ≠ 1`, and at `a = 1` equals
-`|GL_d(k)|⁻¹ · conj (f(1_d)) · (|k| ^ (d * m))⁻¹ · H(1_{m + d})`. -/
+/-- If {lean}`H` vanishes on all non-identity classes, then $`\partial_{d, f} H` at an invertible
+$`m \times m` matrix {lean}`a` vanishes for $`a \ne 1`, and at $`a = 1` equals
+$`|\operatorname{GL}_d(k)|^{-1} \cdot \operatorname{conj}(f(1_d)) \cdot (|k|^{d \cdot m})^{-1} \cdot H(1_{m + d})`.
+-/
 theorem mulAdjoint_ofEnd_eq_of_support_one {d m : ℕ} (f : HallAlgebra k) {H : HallAlgebra k}
     (hH : ∀ c : SimilarityClass k, c.rep ≠ 1 → H c = 0)
     (a : GL (Fin m) k) :
@@ -472,7 +504,9 @@ theorem mulAdjoint_ofEnd_eq_of_support_one {d m : ℕ} (f : HallAlgebra k) {H : 
 
 variable {c : HallAlgebra k}
 
-/-- For cuspidal `c` and `d ≠ 0`, `∂_{d,f} c` is `⟨f, c⟩_d` times the unit. -/
+/-- For cuspidal {lean}`c` and $`d \ne 0`, $`\partial_{d,f} c` is $`\langle f, c\rangle_d` times the
+unit.
+-/
 theorem mulAdjoint_of_isCuspidal (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0) (f : HallAlgebra k) :
     mulAdjoint d f c = rankInner d f c • 1 := by
   ext o
@@ -484,8 +518,8 @@ theorem mulAdjoint_of_isCuspidal (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0) (f
       hc.blockAverage_eq_zero ho (hb ▸ hd)]
     simp [ho]
 
-/-- For cuspidal `c` and `d ≠ 0`, the pairing with `c` in rank `d` satisfies the Leibniz rule, the
-other factor being evaluated at the class `o` of size `0`. -/
+/-- For cuspidal {lean}`c` and $`d \ne 0`, the pairing with {lean}`c` in rank {lean}`d` satisfies
+the Leibniz rule, the other factor being evaluated at the class {lean}`o` of size $`0`. -/
 theorem rankInner_mul_of_isCuspidal (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0)
     (F H : HallAlgebra k) {o : SimilarityClass k} (ho : o.dim = 0) :
     rankInner d c (F * H) = rankInner d c F * H o + F o * rankInner d c H := by
@@ -512,8 +546,8 @@ theorem rankInner_mul_of_isCuspidal (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0)
   simp [rankInner_smul_right, conj_rankInner]
   ring
 
-/-- **Leibniz rule.** For cuspidal `c` and `d ≠ 0`, `∂_{d,c}` is a derivation of the Hall
-algebra: `∂_{d,c}(A ∗ A′) = ∂_{d,c} A ∗ A′ + A ∗ ∂_{d,c} A′`. -/
+/-- *Leibniz rule.* For cuspidal {lean}`c` and $`d \ne 0`, $`\partial_{d,c}` is a derivation of the
+Hall algebra: $`\partial_{d,c}(A \ast A') = \partial_{d,c} A \ast A' + A \ast \partial_{d,c} A'`. -/
 theorem mulAdjoint_mul (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0) (F H : HallAlgebra k) :
     mulAdjoint d c (F * H) = mulAdjoint d c F * H + F * mulAdjoint d c H := by
   refine ext_ofEnd fun _ g ↦ ?_
@@ -532,9 +566,10 @@ theorem mulAdjoint_mul (hc : c.IsCuspidal) {d : ℕ} (hd : d ≠ 0) (F H : HallA
   rw [rankInner_mul_of_isCuspidal hc hd _ _ ho, mulAdjoint_apply, mulAdjoint_apply,
     blockAverage_of_dim_eq_zero_right _ ho, blockAverage_of_dim_eq_zero_right _ ho]
 
-/-- The multiplication adjoint `∂_{d, f}` scales the unit `1` by `⟨f, 1⟩_d`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/TauFunctions.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- The multiplication adjoint $`\partial_{d, f}` scales the unit $`1` by $`\langle f, 1\rangle_d`.
+Adapted from grh-lean
+([src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/TauFunctions.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 theorem mulAdjoint_one (d : ℕ) (f : HallAlgebra k) :
     mulAdjoint d f 1 = rankInner d f 1 • 1 := by
   ext a
@@ -542,36 +577,40 @@ theorem mulAdjoint_one (d : ℕ) (f : HallAlgebra k) :
     ext fun b ↦ by simp [blockAverage_one]
   rw [mulAdjoint_apply, hba, rankInner_smul_right, smul_apply, mul_comm]
 
-/-- For `d ≠ 0` and any `f`, the multiplication adjoint `∂_{d, f}` annihilates the unit `1`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/TauFunctions.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- For $`d \ne 0` and any {lean}`f`, the multiplication adjoint $`\partial_{d, f}` annihilates the
+unit $`1`. Adapted from grh-lean
+([src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/TauFunctions.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 @[simp]
 theorem mulAdjoint_one_of_ne_zero {d : ℕ} (hd : d ≠ 0) (f : HallAlgebra k) :
     mulAdjoint d f 1 = 0 := by
   rw [mulAdjoint_one, one_eq_rankPart]
   simp [hd]
 
-/-- The multiplication adjoint `∂_{d, f}` scales the constant function `𝟙` by `⟨f, 𝟙⟩_d`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/LabelCharacters.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- The multiplication adjoint $`\partial_{d, f}` scales the constant function $`𝟙` by
+$`\langle f, 𝟙\rangle_d`. Adapted from grh-lean
+([src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/LabelCharacters.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 theorem mulAdjoint_constOne (d : ℕ) (f : HallAlgebra k) :
     mulAdjoint d f constOne = rankInner d f constOne • constOne := by
   ext a
   simp [blockAverage_constOne]
 
-/-- `∂_{d, f} 𝟙 = 0` iff `⟨f, 𝟙⟩_d = 0`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/LabelCharacters.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- $`\partial_{d, f} 𝟙 = 0` iff $`\langle f, 𝟙\rangle_d = 0`.
+Adapted from grh-lean
+([src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/LabelCharacters.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 @[simp]
 theorem mulAdjoint_constOne_eq_zero_iff (d : ℕ) (f : HallAlgebra k) :
     mulAdjoint d f constOne = 0 ↔ rankInner d f constOne = 0 := by
   rw [mulAdjoint_constOne, smul_eq_zero_iff_left constOne_ne_zero]
 
-/-- For `c` whose rank-`d` part is cuspidal and `d ≠ 0`, `mulAdjoint d c` bundled as a
-`ℂ`-derivation of `HallAlgebra k`. To apply the finite-product Leibniz rule
-`Derivation.leibniz_prod` to this derivation, import `TauCeti.RingTheory.Derivation.Basic`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/TauFunctions.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- For {lean}`c` whose rank-{lean}`d` part is cuspidal and $`d \ne 0`, {lean}`mulAdjoint d c`
+bundled as a $`\mathbb{C}`-derivation of {lean}`HallAlgebra k`. To apply the finite-product Leibniz
+rule {name (scope := "TauCeti.RingTheory.Derivation.Basic")}`Derivation.leibniz_prod` to this
+derivation, import {module -checked}`TauCeti.RingTheory.Derivation.Basic`. Adapted from grh-lean
+([src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/TauFunctions.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 noncomputable def mulAdjointDerivation {c : HallAlgebra k} {d : ℕ}
     (hc : (rankPart d c).IsCuspidal) (hd : d ≠ 0) :
     Derivation ℂ (HallAlgebra k) (HallAlgebra k) :=
@@ -585,8 +624,8 @@ noncomputable def mulAdjointDerivation {c : HallAlgebra k} {d : ℕ}
       simp only [LinearMap.coe_mk, AddHom.coe_mk, smul_eq_mul]
       rw [h, add_comm, mul_comm (mulAdjoint d c F)]
 
-/-- Evaluating the bundled derivation `mulAdjointDerivation hc hd` at `F` gives
-`mulAdjoint d c F`. -/
+/-- Evaluating the bundled derivation {lean}`mulAdjointDerivation hc hd` at {lean}`F` gives
+{lean}`mulAdjoint d c F`. -/
 @[simp]
 theorem mulAdjointDerivation_apply {c : HallAlgebra k} {d : ℕ}
     (hc : (rankPart d c).IsCuspidal) (hd : d ≠ 0) (F : HallAlgebra k) :
@@ -594,8 +633,8 @@ theorem mulAdjointDerivation_apply {c : HallAlgebra k} {d : ℕ}
   rw [mulAdjointDerivation]
   simp only [Derivation.coe_mk', LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- If `c` has cuspidal rank-`d` part (`d ≠ 0`) and `mulAdjoint d c` annihilates every factor in a
-multiset `s`, then it annihilates their Hall-algebra product. -/
+/-- If {lean}`c` has cuspidal rank-{lean}`d` part ($`d \ne 0`) and {lean}`mulAdjoint d c`
+annihilates every factor in a multiset {lean}`s`, then it annihilates their Hall-algebra product. -/
 theorem mulAdjoint_multiset_prod_eq_zero {ι : Type*} {d : ℕ} {c : HallAlgebra k}
     (hc : (rankPart d c).IsCuspidal) (hd : d ≠ 0)
     {s : Multiset ι} {g : ι → HallAlgebra k} (hg : ∀ i ∈ s, mulAdjoint d c (g i) = 0) :
@@ -609,9 +648,9 @@ theorem mulAdjoint_multiset_prod_eq_zero {ι : Type*} {d : ℕ} {c : HallAlgebra
       ih fun i hi ↦ hg i (Multiset.mem_cons_of_mem hi), smul_zero, zero_add,
       mulAdjointDerivation_apply, hg a (Multiset.mem_cons_self a s), smul_zero]
 
-/-- If every factor `f i` (`i ∈ s`) is cuspidal, supported in rank `d i`, and satisfies
-`∂_{d i, f i} B = 0`, then right multiplication by `B` scales the rank-`r` inner product with
-`∏_{i ∈ s} f i` by the rank-`0` value `B o`. -/
+/-- If every factor $`f(i)` ($`i \in s`) is cuspidal, supported in rank $`d(i)`, and satisfies
+$`\partial_{d(i), f(i)} B = 0`, then right multiplication by {lean}`B` scales the rank-{lean}`r`
+inner product with $`\prod_{i \in s} f i` by the rank-$`0` value {lean}`B o`. -/
 theorem rankInner_prod_mul_of_mulAdjoint_eq_zero {ι : Type*} {s : Multiset ι} {d : ι → ℕ}
     {f : ι → HallAlgebra k} {B : HallAlgebra k}
     (hf_cusp : ∀ i ∈ s, (f i).IsCuspidal)
@@ -660,8 +699,8 @@ theorem rankInner_prod_mul_of_mulAdjoint_eq_zero {ι : Type*} {s : Multiset ι} 
         exact ih (fun j hj ↦ hf_cusp j (h_sub j hj)) (fun j hj ↦ hf_dim j (h_sub j hj))
           (fun j hj ↦ hB j (h_sub j hj)) m (mulAdjoint (d i) (f i) A)
 
-/-- If every factor `f i` (`i ∈ s`) is cuspidal, supported in rank `d i`, and orthogonal to `𝟙`,
-then pairing with `∏_{i ∈ s} f i` is invariant under right multiplication by `𝟙`. -/
+/-- If every factor $`f(i)` ($`i \in s`) is cuspidal, supported in rank $`d(i)`, and orthogonal to
+$`𝟙`, then pairing with $`\prod_{i \in s} f i` is invariant under right multiplication by $`𝟙`. -/
 theorem rankInner_prod_mul_constOne {ι : Type*} {s : Multiset ι} {d : ι → ℕ}
     {f : ι → HallAlgebra k} (hf_cusp : ∀ i ∈ s, (f i).IsCuspidal)
     (hf_dim : ∀ i ∈ s, ∀ c : SimilarityClass k, c.dim ≠ d i → f i c = 0)
@@ -672,8 +711,10 @@ theorem rankInner_prod_mul_constOne {ι : Type*} {s : Multiset ι} {d : ι → �
     (fun i hi ↦ (mulAdjoint_constOne_eq_zero_iff (d i) (f i)).mpr (h_orth i hi)) r A
     (by simp [o] : o.dim = 0)
 
-/-- If every factor `f i` (`i ∈ s`) is cuspidal, supported in rank `d i`, and orthogonal to `𝟙`,
-then pairing with `∏_{i ∈ s} f i` is invariant under right multiplication by `μ = moebius`. -/
+/-- If every factor $`f(i)` ($`i \in s`) is cuspidal, supported in rank $`d(i)`, and orthogonal to
+$`𝟙`, then pairing with $`\prod_{i \in s} f i` is invariant under right multiplication by $`\mu` =
+{name}`moebius`.
+-/
 theorem rankInner_prod_mul_moebius {ι : Type*} {s : Multiset ι} {d : ι → ℕ}
     {f : ι → HallAlgebra k} (hf_cusp : ∀ i ∈ s, (f i).IsCuspidal)
     (hf_dim : ∀ i ∈ s, ∀ c : SimilarityClass k, c.dim ≠ d i → f i c = 0)
@@ -682,8 +723,8 @@ theorem rankInner_prod_mul_moebius {ι : Type*} {s : Multiset ι} {d : ι → �
   rw [← rankInner_prod_mul_constOne hf_cusp hf_dim h_orth r (A * moebius), mul_assoc,
     moebius_mul_constOne, mul_one]
 
-/-- Any Hall-algebra product `f * F` whose first factor is supported in rank `d` and orthogonal to
-`𝟙` is orthogonal to `𝟙` in every rank `r`. -/
+/-- Any Hall-algebra product $`f \cdot F` whose first factor is supported in rank {lean}`d` and
+orthogonal to $`𝟙` is orthogonal to $`𝟙` in every rank {lean}`r`. -/
 theorem rankInner_mul_constOne_eq_zero {d : ℕ} {f : HallAlgebra k}
     (hf_dim : ∀ c : SimilarityClass k, c.dim ≠ d → f c = 0)
     (h_orth : rankInner d f constOne = 0) (F : HallAlgebra k) (r : ℕ) :
@@ -702,10 +743,12 @@ section IdentityEval
 
 variable {k : Type*} [Field k] [Finite k]
 
-/-- If `f : HallAlgebra k` vanishes off dimension `d`, then for any `F : HallAlgebra k`,
-`(f * F)(1_{d+m}) · |GL_d(k)| · |GL_m(k)| · |k| ^ (d * m) = f(1_d) · F(1_m) · |GL_{d+m}(k)|`.
-Adapted from grh-lean (`src/Lib/LocalGL/Green/TauFunctions.lean`, Apache 2.0, Copyright 2026
-Anthropic PBC). -/
+/-- If {lean}`f : HallAlgebra k` vanishes off dimension {lean}`d`, then for any
+{lean}`F : HallAlgebra k`,
+$`(f \cdot F)(1_{d+m}) \cdot |\operatorname{GL}_d(k)| \cdot |\operatorname{GL}_m(k)| \cdot |k|^{d \cdot m} = f(1_d) \cdot F(1_m) \cdot |\operatorname{GL}_{d+m}(k)|`.
+Adapted from grh-lean
+([src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/LocalGL/Green/TauFunctions.lean),
+Apache 2.0, Copyright 2026 Anthropic PBC). -/
 theorem mul_ofEnd_one_mul_natCard_GL {d : ℕ} {f : HallAlgebra k}
     (hf : ∀ c : SimilarityClass k, c.dim ≠ d → f c = 0) (m : ℕ) (F : HallAlgebra k) :
     (f * F) (ofEnd (1 : Module.End k (Fin (d + m) → k))) *

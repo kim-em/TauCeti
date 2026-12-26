@@ -8,42 +8,45 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.CentralCharacter
 public import TauCeti.RepresentationTheory.CharacterTable.Values
 public import TauCeti.RingTheory.IntegralClosure.Rat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree of an irreducible character divides the group order
 
-For an irreducible representation `ρ` of a finite group `G` over an algebraically closed field of
-characteristic zero, the degree `χ(1) = dim V` divides `|G|`.
+For an irreducible representation $`\rho` of a finite group $`G` over an algebraically closed field
+of characteristic zero, the degree $`\chi(1) = \dim V` divides $`|G|`.
 
-The proof is the classical one. First orthogonality gives `∑_g χ(g) χ(g⁻¹) = |G|`. Collecting that
-sum one conjugacy class at a time and substituting the class-sum identity
-`ωᵪ(K_C) · χ(1) = |C| · χ(g_C)` for the central character turns it into
+The proof is the classical one. First orthogonality gives $`\sum_g \chi(g) \chi(g^{-1}) = |G|`.
+Collecting that sum one conjugacy class at a time and substituting the class-sum identity
+$`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g_C)` for the central character turns it into
 
-`χ(1) · ∑_C ωᵪ(K_C) χ(g_C⁻¹) = |G|`.
+$`\chi(1) \cdot \sum_C \omega_\chi(K_C) \chi(g_C^{-1}) = |G|`.
 
 Every factor of the remaining sum is an algebraic integer -- the values of a central character on
-the class sums because the class sums are integral over `ℤ`, the character values because they are
-sums of roots of unity -- so `|G| / χ(1)` is an algebraic integer. It is also rational, and a
-rational algebraic integer is an integer, so `χ(1)` divides `|G|`.
+the class sums because the class sums are integral over $`\mathbb{Z}`, the character values because
+they are sums of roots of unity -- so $`|G| / \chi(1)` is an algebraic integer. It is also rational,
+and a rational algebraic integer is an integer, so $`\chi(1)` divides $`|G|`.
 
 ## Main statements
 
-* `TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card`: the division-free identity
-  `χ(1) · ∑_C ωᵪ(K_C) χ(g_C⁻¹) = |G|`.
-* `Representation.finrank_dvd_card` and `FDRep.finrank_dvd_card`: the degree of an
+* {forward}`TauCeti.Representation.finrank_mul_sum_centralCharacter_eq_card`: the division-free
+  identity $`\chi(1) \cdot \sum_C \omega_\chi(K_C) \chi(g_C^{-1}) = |G|`.
+* {forward}`Representation.finrank_dvd_card` and {forward}`FDRep.finrank_dvd_card`: the degree of an
   irreducible representation divides the order of the group.
 
 ## Implementation notes
 
-The character value at the inverse, `g ↦ χ(g⁻¹)`, is the character of the dual representation
-(`Representation.char_dual`), so the sum over conjugacy classes is indexed through
-`TauCeti.ClassFunction.toConjClasses` of that character rather than through a choice of class
-representatives. The corresponding representative form is
-`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`.
+The character value at the inverse, $`g \mapsto \chi(g^{-1})`, is the character of the dual
+representation ({name}`Representation.char_dual`), so the sum over conjugacy classes is indexed
+through {name}`TauCeti.ClassFunction.toConjClasses` of that character rather than through a choice
+of class representatives. The corresponding representative form is
+{name}`TauCeti.Representation.centralCharacter_classSumCenter_mul_character_one`.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 3.11, or J.-P. Serre, *Linear
+See I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 3.11, or J.-P. Serre, *Linear
 Representations of Finite Groups*, Section 6.5.
 -/
 
@@ -60,8 +63,8 @@ variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
 section Divisibility
 
-/-- The pointwise product `g ↦ χ(g) χ(g⁻¹)` is a class function: conjugation acts on `g` and on
-`g⁻¹` simultaneously. -/
+/-- The pointwise product $`g \mapsto \chi(g) \chi(g^{-1})` is a class function: conjugation acts on
+{lean}`g` and on $`g^{-1}` simultaneously. -/
 private theorem character_mul_character_inv_mem_classFunction (ρ : Representation k G V) :
     (fun g : G => ρ.character g * ρ.character g⁻¹) ∈ ClassFunction k G := by
   refine ClassFunction.mem_iff.mpr fun g h => ?_
@@ -71,13 +74,14 @@ private theorem character_mul_character_inv_mem_classFunction (ρ : Representati
 variable [Fintype G] [DecidableEq G] [IsAlgClosed k] [FiniteDimensional k V]
   (ρ : Representation k G V) [ρ.IsIrreducible]
 
-/-- **The degree times an algebraic integer is the group order.**
+/-- *The degree times an algebraic integer is the group order.*
 
 Collecting first orthogonality one conjugacy class at a time and substituting
-`ωᵪ(K_C) · χ(1) = |C| · χ(g_C)` gives `χ(1) · ∑_C ωᵪ(K_C) χ(g_C⁻¹) = |G|`, where `g_C` is any
-element of the class `C` and the value `χ(g_C⁻¹)` is read off the character of the dual
-representation. Both factors of each summand are algebraic integers, which is what makes this the
-divisibility statement `Representation.finrank_dvd_card`. -/
+$`\omega_\chi(K_C) \cdot \chi(1) = |C| \cdot \chi(g_C)` gives
+$`\chi(1) \cdot \sum_C \omega_\chi(K_C) \chi(g_C^{-1}) = |G|`, where $`g_C` is any element of the
+class $`C` and the value $`\chi(g_C^{-1})` is read off the character of the dual representation.
+Both factors of each summand are algebraic integers, which is what makes this the divisibility
+statement {forward}`Representation.finrank_dvd_card`. -/
 theorem finrank_mul_sum_centralCharacter_eq_card [Invertible (Nat.card G : k)] :
     (finrank k V : k) * ∑ C : ConjClasses G, centralCharacter ρ (classSumCenter C) *
         ClassFunction.toConjClasses (ClassFunction.ofCharacter ρ.dual) C = Nat.card G := by
@@ -110,11 +114,11 @@ variable [IsAlgClosed k] [CharZero k]
   (ρ : Representation k G V) [ρ.IsIrreducible]
 
 include ρ in
-/-- **The degree of an irreducible character divides the order of the group.**
+/-- *The degree of an irreducible character divides the order of the group.*
 
 Over an algebraically closed field of characteristic zero, the dimension of an irreducible
-representation of a finite group `G` divides `|G|`. For an infinite group `Nat.card G = 0` and the
-statement is trivial. -/
+representation of a finite group {lean}`G` divides $`|G|`. For an infinite group
+{lean}`Nat.card G = 0` and the statement is trivial. -/
 theorem _root_.Representation.finrank_dvd_card : finrank k V ∣ Nat.card G := by
   classical
   rcases finite_or_infinite G with hG | hG
@@ -141,7 +145,7 @@ namespace FDRep
 
 variable {k G : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G]
 
-/-- **The degree of an irreducible character divides the order of the group**, for a bundled
+/-- *The degree of an irreducible character divides the order of the group*, for a bundled
 finite-dimensional representation. -/
 theorem _root_.FDRep.finrank_dvd_card (X : FDRep k G) [_root_.Representation.IsIrreducible X.ρ] :
     finrank k X ∣ Nat.card G :=

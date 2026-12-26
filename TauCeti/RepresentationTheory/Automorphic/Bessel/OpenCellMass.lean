@@ -9,22 +9,32 @@ public import TauCeti.MeasureTheory.Measure.HermitianMatrix.GramDensity
 public import TauCeti.NumberTheory.NumberField.Discriminant.Archimedean
 
 import TauCeti.NumberTheory.NumberField.Discriminant.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frame masses and the open-cell normalization
 
-For a frame with `ρ` hyperbolic planes, the rank increases from `k` to `k + 2ρ + 1`.
-`prod_sphereMass_mul_unitaryGroupVolume_div` cancels the consecutive sphere factors
-against the ratio of unitary-group volumes in `GramDensity`.
-`prod_frameMass_mul_openCellConstant` combines this cancellation at the infinite places with
-`NumberField.prod_different_generator_pow_mult_eq_abs_discr` and
-`NumberField.prod_different_generator_eq_rootDiscr_pow`
-for a principal different to give the normalized constant
-in the bound for the second moment of the Bessel Poincaré map.
+For a frame with $`\rho` hyperbolic planes, the rank increases from $`k` to $`k + 2\rho + 1`.
+{name (full := TauCeti.prod_sphereMass_mul_unitaryGroupVolume_div)}`prod_sphereMass_mul_unitaryGroupVolume_div`
+cancels the consecutive sphere factors against the ratio of unitary-group volumes in the Gram
+density module.
+{forward (full := TauCeti.prod_frameMass_mul_openCellConstant)}`prod_frameMass_mul_openCellConstant`
+combines this cancellation at the infinite places with
+{name (full := TauCeti.NumberField.prod_different_generator_pow_mult_eq_abs_discr)}`NumberField.prod_different_generator_pow_mult_eq_abs_discr`
+and
+{name (full := TauCeti.NumberField.prod_different_generator_eq_rootDiscr_pow)}`NumberField.prod_different_generator_eq_rootDiscr_pow`
+for a principal different to give the normalized constant in the bound for the second moment of the
+Bessel Poincaré map.
 
-The normalization follows `New.Data.prod_frameMass_mul_openCellConst_eq` in
-`New/Spanning/Unfolding/FrameMass.lean` of [lsernau/grh-lean](https://github.com/lsernau/grh-lean)
-at revision `72fead1` (Apache 2.0, Copyright 2026 Anthropic, PBC).
+The normalization follows the source's frame-mass normalization lemma in
+[New/Spanning/Unfolding/FrameMass.lean][FrameMass] of
+[lsernau/grh-lean](https://github.com/lsernau/grh-lean) at revision [72fead1][grhlean-72fead1]
+(Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[FrameMass]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FrameMass.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -34,11 +44,11 @@ open scoped Nat NumberField
 
 namespace TauCeti
 
-/-- For a totally complex number field with a principal different, the product of the
-archimedean frame masses times the open-cell constant to the number of infinite places,
-and times `|disc E|^(ρ/2)`, equals the Siegel normalization times the level and finite
-adelic volume factors. The level factors have already been canceled on the right,
-so the identity also holds at level zero. -/
+/-- For a totally complex number field with a principal different, the product of the archimedean
+frame masses times the open-cell constant to the number of infinite places, and times
+$`|\operatorname{disc}(E)|^{\rho/2}`, equals the Siegel normalization times the level and finite
+adelic volume factors. The level factors have already been canceled on the right, so the identity
+also holds at level zero. -/
 theorem prod_frameMass_mul_openCellConstant {E : Type*} [Field E] [_root_.NumberField E]
     [IsTotallyComplex E] {δ : 𝓞 E} (hδ : differentIdeal ℤ (𝓞 E) = Ideal.span {δ})
     (k ρ : ℕ) (N : ℝ) :

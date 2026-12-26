@@ -9,18 +9,20 @@ public import TauCeti.RepresentationTheory.CharacterTable.Pairing
 import TauCeti.RepresentationTheory.AsAlgebraHom
 import TauCeti.RepresentationTheory.NormInvariants
 
+set_option doc.verso true
+
 /-!
 # Character constituents of class functions with constant complement sum
 
-Suppose that a class function on a finite group satisfies `f(g) + f(cg) = d`.
-If the group order is invertible in the coefficient field, twice the pairing of `f` with the
-trivial character equals `d`. On every nontrivial irreducible whose character pairs nontrivially
-with `f`, `c` acts as minus the identity.
+Suppose that a class function on a finite group satisfies $`f(g) + f(cg) = d`.
+If the group order is invertible in the coefficient field, twice the pairing of $`f` with the
+trivial character equals $`d`. On every nontrivial irreducible whose character pairs nontrivially
+with $`f`, $`c` acts as minus the identity.
 When the order is invertible and the class function has an expansion in irreducible characters
 with coefficients given by the character pairing, these two conditions also recover the
 complement identity.
 
-For a finite Galois quotient carrying a CM class function, take `c` to be complex conjugation.
+For a finite Galois quotient carrying a CM class function, take $`c` to be complex conjugation.
 This separates the trivial character from the totally odd characters in the analytic height.
 The result applies to every finite quotient through which the function factors.
 
@@ -84,9 +86,9 @@ theorem apply_eq_neg_one_of_add_apply_mul_left_eq_const_of_characterPairing_ne_z
 
 /-- Suppose the group order is invertible in the coefficient field and a class function has an
 irreducible character expansion with coefficients given by the character pairing. The sum of the
-class function and its left translate equals `d` precisely when twice the trivial coefficient
-equals `d` and `c` acts by minus the identity on every nontrivial representation with nonzero
-coefficient in the expansion. -/
+class function and its left translate equals {lean}`d` precisely when twice the trivial coefficient
+equals {lean}`d` and {lean}`c` acts by minus the identity on every nontrivial representation with
+nonzero coefficient in the expansion. -/
 theorem add_apply_mul_left_eq_const_iff_characterPairing_trivial_and_apply_eq_neg_one_of_expansion
     (f : ClassFunction k G) {ι : Type*} [Fintype ι] {V : ι → Type*}
     [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]

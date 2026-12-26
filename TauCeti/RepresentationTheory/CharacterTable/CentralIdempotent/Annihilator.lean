@@ -9,35 +9,44 @@ public import TauCeti.Algebra.MonoidAlgebra.SubgroupCharSum
 public import TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent
 
 import TauCeti.RepresentationTheory.SubgroupCharSum
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Annihilators of character sums and primitive central idempotents
 
-For a representation `ρ` of a finite group `G` over a field `k`, this file characterizes the
-elements `a : k[G]` annihilating `TauCeti.Representation.characterSum ρ` or
-`TauCeti.Representation.primitiveCentralIdempotent ρ`, and specializes the criterion to subgroup
-character sums `TauCeti.subgroupCharSum χ H`:
+For a representation $`\rho` of a finite group $`G` over a field $`k`, this file characterizes the
+elements $`a : k[G]` annihilating $`\operatorname{characterSum}(\rho)` or
+$`\operatorname{primitiveCentralIdempotent}(\rho)`, and specializes the criterion to subgroup
+character sums $`\operatorname{subgroupCharSum}(\chi, H)`:
 
-* `Representation.mul_characterSum_eq_zero_of_asAlgebraHom_eq_zero` and
-  `Representation.mul_primitiveCentralIdempotent_eq_zero_of_asAlgebraHom_eq_zero`: any element
-  acting as zero on `ρ` annihilates `characterSum ρ` and `primitiveCentralIdempotent ρ`.
-* `Representation.mul_primitiveCentralIdempotent_eq_zero_iff` and
-  `Representation.mul_characterSum_eq_zero_iff`: for irreducible `ρ` over an algebraically closed
-  field with `|G|` invertible, annihilating `primitiveCentralIdempotent ρ` or `characterSum ρ` is
-  equivalent to `ρ.asAlgebraHom a = 0`.
-* `Representation.subgroupCharSum_mul_characterSum_eq_zero`,
-  `Representation.subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero`, and
-  `Representation.subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero_iff`: vanishing criteria
-  for multiplying a subgroup character sum with `characterSum ρ` or
-  `primitiveCentralIdempotent ρ`.
+* {forward}`Representation.mul_characterSum_eq_zero_of_asAlgebraHom_eq_zero` and
+  {forward}`Representation.mul_primitiveCentralIdempotent_eq_zero_of_asAlgebraHom_eq_zero`: any
+  element acting as zero on $`\rho` annihilates $`\operatorname{characterSum}(\rho)` and
+  $`\operatorname{primitiveCentralIdempotent}(\rho)`.
+* {forward}`Representation.mul_primitiveCentralIdempotent_eq_zero_iff` and
+  {forward}`Representation.mul_characterSum_eq_zero_iff`: for irreducible $`\rho` over an
+  algebraically closed field with $`|G|` invertible, annihilating
+  $`\operatorname{primitiveCentralIdempotent}(\rho)` or $`\operatorname{characterSum}(\rho)` is
+  equivalent to $`\operatorname{asAlgebraHom}_\rho(a) = 0`.
+* {forward}`Representation.subgroupCharSum_mul_characterSum_eq_zero`,
+  {forward}`Representation.subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero`, and
+  {forward}`Representation.subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero_iff`: vanishing
+  criteria for multiplying a subgroup character sum with $`\operatorname{characterSum}(\rho)` or
+  $`\operatorname{primitiveCentralIdempotent}(\rho)`.
 
 ## References
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-  file `src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.hyperplaneSum_mul_labelIdem`),
-  generalized from hyperplane fixer sums and Green's label idempotents on `GL_n(𝔽_q)` over `ℂ` to
-  arbitrary finite groups, subgroups, multiplicative characters, and representations over a field.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), file [src/Lib/LocalGL/Green/LabelCharacters.lean][LabelCharacters] (the source's lemma on
+  multiplying a hyperplane sum with a label idempotent), generalized from hyperplane fixer sums and
+  Green's label idempotents on $`\operatorname{GL}_n(\mathbb{F}_q)` over $`\mathbb{C}` to arbitrary
+  finite groups, subgroups, multiplicative characters, and representations over a field.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LabelCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/LabelCharacters.lean
 -/
 
 public section
@@ -51,15 +60,15 @@ section Annihilator
 variable {k G V : Type*} [Field k] [Group G] [Fintype G]
   [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 
-/-- Any group-algebra element acting as zero on `ρ` annihilates
-`TauCeti.Representation.characterSum ρ`. -/
+/-- Any group-algebra element acting as zero on {lean}`ρ` annihilates
+{lean}`TauCeti.Representation.characterSum ρ`. -/
 theorem mul_characterSum_eq_zero_of_asAlgebraHom_eq_zero {a : k[G]}
     (ha : ρ.asAlgebraHom a = 0) : a * TauCeti.Representation.characterSum ρ = 0 := by
   ext g
   simp [ρ.mul_characterSum_coeff, ha]
 
-/-- Any group-algebra element acting as zero on `ρ` annihilates
-`TauCeti.Representation.primitiveCentralIdempotent ρ`. -/
+/-- Any group-algebra element acting as zero on {lean}`ρ` annihilates
+{lean}`TauCeti.Representation.primitiveCentralIdempotent ρ`. -/
 theorem mul_primitiveCentralIdempotent_eq_zero_of_asAlgebraHom_eq_zero {a : k[G]}
     (ha : ρ.asAlgebraHom a = 0) :
     a * TauCeti.Representation.primitiveCentralIdempotent ρ = 0 := by
@@ -74,9 +83,9 @@ variable {k G V : Type*} [Field k] [Group G] [Fintype G]
   [AddCommGroup V] [Module k V] [IsAlgClosed k] [Invertible (Nat.card G : k)]
   (ρ : Representation k G V) [ρ.IsIrreducible]
 
-/-- Over an algebraically closed field with `|G|` invertible, `a : k[G]` annihilates
-`TauCeti.Representation.primitiveCentralIdempotent ρ` iff it acts as zero on the irreducible
-`ρ`. -/
+/-- Over an algebraically closed field with $`|G|` invertible, $`a : k[G]` annihilates
+{lean}`TauCeti.Representation.primitiveCentralIdempotent ρ` iff it acts as zero on the irreducible
+{lean}`ρ`. -/
 theorem mul_primitiveCentralIdempotent_eq_zero_iff {a : k[G]} :
     a * TauCeti.Representation.primitiveCentralIdempotent ρ = 0 ↔ ρ.asAlgebraHom a = 0 := by
   refine ⟨fun h ↦ ?_, ρ.mul_primitiveCentralIdempotent_eq_zero_of_asAlgebraHom_eq_zero⟩
@@ -86,8 +95,8 @@ theorem mul_primitiveCentralIdempotent_eq_zero_iff {a : k[G]} :
     mul_one, map_zero] at hmap
   exact hmap
 
-/-- Over an algebraically closed field with `|G|` invertible, `a : k[G]` annihilates
-`TauCeti.Representation.characterSum ρ` iff it acts as zero on the irreducible `ρ`. -/
+/-- Over an algebraically closed field with $`|G|` invertible, $`a : k[G]` annihilates
+{lean}`TauCeti.Representation.characterSum ρ` iff it acts as zero on the irreducible {lean}`ρ`. -/
 theorem mul_characterSum_eq_zero_iff {a : k[G]} :
     a * TauCeti.Representation.characterSum ρ = 0 ↔ ρ.asAlgebraHom a = 0 := by
   refine ⟨fun h ↦ ρ.mul_primitiveCentralIdempotent_eq_zero_iff.mp ?_,
@@ -101,8 +110,9 @@ section SubgroupCharSum
 variable {k G V : Type*} [Field k] [Group G] [Fintype G]
   [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 
-/-- In characteristic zero, for finite-dimensional `ρ`, `∑ h : H, χ h * ρ.character h = 0` implies
-`TauCeti.subgroupCharSum χ H * TauCeti.Representation.characterSum ρ = 0` in `k[G]`. -/
+/-- In characteristic zero, for finite-dimensional {lean}`ρ`,
+{lean}`∑ h : H, χ h * ρ.character h = 0` implies
+{lean}`TauCeti.subgroupCharSum χ H * TauCeti.Representation.characterSum ρ = 0` in $`k[G]`. -/
 theorem subgroupCharSum_mul_characterSum_eq_zero [CharZero k] [FiniteDimensional k V]
     (χ : G →* k) (H : Subgroup G) [Fintype H]
     (hsum : ∑ h : H, χ (h : G) * ρ.character (h : G) = 0) :
@@ -110,9 +120,10 @@ theorem subgroupCharSum_mul_characterSum_eq_zero [CharZero k] [FiniteDimensional
   ρ.mul_characterSum_eq_zero_of_asAlgebraHom_eq_zero
     ((TauCeti.asAlgebraHom_subgroupCharSum_eq_zero_iff χ H ρ).mpr hsum)
 
-/-- In characteristic zero, for finite-dimensional `ρ`, `∑ h : H, χ h * ρ.character h = 0` implies
-`TauCeti.subgroupCharSum χ H * TauCeti.Representation.primitiveCentralIdempotent ρ = 0` in
-`k[G]`. -/
+/-- In characteristic zero, for finite-dimensional {lean}`ρ`,
+{lean}`∑ h : H, χ h * ρ.character h = 0` implies
+{lean}`TauCeti.subgroupCharSum χ H * TauCeti.Representation.primitiveCentralIdempotent ρ = 0` in
+$`k[G]`. -/
 theorem subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero [CharZero k]
     [FiniteDimensional k V] (χ : G →* k) (H : Subgroup G) [Fintype H]
     (hsum : ∑ h : H, χ (h : G) * ρ.character (h : G) = 0) :
@@ -120,9 +131,10 @@ theorem subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero [CharZero k]
   ρ.mul_primitiveCentralIdempotent_eq_zero_of_asAlgebraHom_eq_zero
     ((TauCeti.asAlgebraHom_subgroupCharSum_eq_zero_iff χ H ρ).mpr hsum)
 
-/-- Over an algebraically closed field of characteristic zero, for irreducible `ρ`,
-`TauCeti.subgroupCharSum χ H` annihilates `TauCeti.Representation.primitiveCentralIdempotent ρ` iff
-`∑ h : H, χ h * ρ.character h = 0`. -/
+/-- Over an algebraically closed field of characteristic zero, for irreducible {lean}`ρ`,
+{lean}`TauCeti.subgroupCharSum χ H` annihilates
+{lean}`TauCeti.Representation.primitiveCentralIdempotent ρ` iff
+{lean}`∑ h : H, χ h * ρ.character h = 0`. -/
 theorem subgroupCharSum_mul_primitiveCentralIdempotent_eq_zero_iff [CharZero k] [IsAlgClosed k]
     [ρ.IsIrreducible] (χ : G →* k) (H : Subgroup G) [Fintype H] :
     TauCeti.subgroupCharSum χ H * TauCeti.Representation.primitiveCentralIdempotent ρ = 0 ↔

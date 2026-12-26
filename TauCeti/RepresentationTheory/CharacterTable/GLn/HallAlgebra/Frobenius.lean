@@ -9,47 +9,54 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.UpperTriangular.Bl
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Adjunction
 import Mathlib.LinearAlgebra.Matrix.SchurComplement
 import TauCeti.Algebra.BigOperators.Expect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius reciprocity for the Hall algebra
 
-Let `k` be a finite field and `b : n → ι` a ranking of a finite index set by a linear order. The
-invertible matrices that are block upper triangular for `b` form the parabolic subgroup
-`P_b = TauCeti.blockTriangularGroup k b` of `GL n k`, with diagonal blocks `g_a ∈ GL_{n_a}(k)`,
-`n_a = #{i | b i = a}`. For class functions `A_a` on all square matrices (elements of
-`TauCeti.HallAlgebra k`) and a class function `Y` on `GL n k`,
+Let $`k` be a finite field and $`b : n \to \iota` a ranking of a finite index set by a linear order.
+The invertible matrices that are block upper triangular for $`b` form the parabolic subgroup
+$`P_b = \operatorname{blockTriangularGroup}(k, b)` of $`\operatorname{GL}(n, k)`, with diagonal
+blocks $`g_a \in \operatorname{GL}_{n_a}(k)`, $`n_a = \#\{i \mid b(i) = a\}`. For class functions
+$`A_a` on all square matrices (elements of {name}`TauCeti.HallAlgebra` over $`k`) and a class
+function $`Y` on $`\operatorname{GL}(n, k)`,
 
-`⟨(∏_a A_a|_{n_a})|_{GL n k}, Y⟩_{GL n k} = ⟨g ↦ ∏_a A_a(g_a), Y|_{P_b}⟩_{P_b}`,
+$`\langle(\prod_a A_a|_{n_a})|_{\operatorname{GL} n k}, Y\rangle_{\operatorname{GL} n k} = \langle g \mapsto \prod_a A_a(g_a), Y|_{P_b}\rangle_{P_b}`,
 
-the product on the left taken with the induction product `∗`. So on `GL n k` the product `∗` of
-the Hall algebra is Harish-Chandra (parabolic) induction from the Levi factor `∏_a GL_{n_a}(k)`.
+the product on the left taken with the induction product $`\ast`. So on $`\operatorname{GL}(n, k)`
+the product $`\ast` of the Hall algebra is Harish-Chandra (parabolic) induction from the Levi factor
+$`\prod_a \operatorname{GL}_{n_a}(k)`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.expect_toClassFunction_eq_rankInner`: the inner product `⟨A, A′⟩_{#n}` is
-  the mean over `GL n k` for any finite index type `n`.
-* `TauCeti.HallAlgebra.exists_toClassFunction_eq`: every class function on `GL n k` is the
-  restriction of an element of the Hall algebra.
-* `TauCeti.HallAlgebra.blockAverage_toLin'`: the block average at the classes of two square
+* {forward}`TauCeti.HallAlgebra.expect_toClassFunction_eq_rankInner`: the inner product
+  $`\langle A, A' \rangle_{\# n}` is the mean over $`\operatorname{GL}(n, k)` for any finite index
+  type $`n`.
+* {forward}`TauCeti.HallAlgebra.exists_toClassFunction_eq`: every class function on
+  $`\operatorname{GL}(n, k)` is the restriction of an element of the Hall algebra.
+* {forward}`TauCeti.HallAlgebra.blockAverage_toLin'`: the block average at the classes of two square
   matrices is the mean over the upper right blocks of the block upper triangular matrices.
-* `TauCeti.HallAlgebra.expect_toClassFunction_prod_rankPart` (Frobenius reciprocity): the
-  identity above. The proof removes the largest level `m` and uses the adjunction
-  `TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint`: an element of `P_b`, with the
-  indices of level `m` put last, is a block matrix with zero lower left block, so `P_b` is
-  parametrised by `P_{b′}` (`b′` the ranking of the other indices), `GL_{n_m}(k)` and the upper
-  right block, and the mean over `P_b` is the mean over these three that computes the adjoint.
+* {forward}`TauCeti.HallAlgebra.expect_toClassFunction_prod_rankPart` (Frobenius reciprocity): the
+  identity above. The proof removes the largest level $`m` and uses the adjunction
+  {name}`TauCeti.HallAlgebra.rankInner_mul_eq_rankInner_mulAdjoint`: an element of $`P_b`, with the
+  indices of level $`m` put last, is a block matrix with zero lower left block, so $`P_b` is
+  parametrised by $`P_{b'}` ($`b'` the ranking of the other indices), $`\operatorname{GL}_{n_m}(k)`
+  and the upper right block, and the mean over $`P_b` is the mean over these three that computes the
+  adjoint.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* A. V. Zelevinsky, *Representations of finite classical groups: a Hopf algebra approach*,
+* A. V. Zelevinsky, _Representations of finite classical groups: a Hopf algebra approach_,
   Lecture Notes in Math. 869 (1981).
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean
+* Adapted from the file src/Lib/LocalGL/Green/HallAlgebra.lean in grh-lean
   (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.exists_eq_evalGL` and `New.classInner_evalGL_prod`, with the
-  parabolic subgroup `New.parabolic` and its blocks `New.blockHom` replaced by
-  `TauCeti.blockTriangularGroup` and `TauCeti.BlockTriangularGroup.diagBlock`.
+  the source's lemma exists_eq_evalGL and the source's lemma classInner_evalGL_prod, with the
+  parabolic subgroup the source's parabolic and its blocks the source's blockHom replaced by
+  {name}`TauCeti.blockTriangularGroup` and {name}`TauCeti.BlockTriangularGroup.diagBlock`.
 -/
 
 public section
@@ -61,20 +68,22 @@ namespace TauCeti
 
 namespace HallAlgebra
 
-/-! ### Class functions on `GL n k` -/
+/-! ### Class functions on $`\operatorname{GL}(n, k)` -/
 
 section GeneralLinear
 
 variable {k : Type*} [Field k] (n : Type*) [Fintype n] [DecidableEq n]
 
-/-- Every class function on `GL n k` is `g ↦ X(g)` for an element `X` of the Hall algebra. -/
+/-- Every class function on {lean}`GL n k` is $`g \mapsto X(g)` for an element $`X` of the Hall
+algebra. -/
 theorem exists_toClassFunction_eq (Y : ClassFunction ℂ (GL n k)) :
     ∃ X : HallAlgebra k, X.toClassFunction n = Y :=
   ⟨extendByZero n Y, toClassFunction_extendByZero Y⟩
 
 variable [Fintype k] [DecidableEq k]
 
-/-- The inner product `⟨A, A′⟩_{#n}` is the mean over `g ∈ GL n k` of `conj (A g) · A′ g`. -/
+/-- The inner product $`\langle A, A' \rangle_{\# n}` is the mean over
+$`g \in \operatorname{GL} n k` of $`\operatorname{conj}(A(g)) \cdot A'(g)`. -/
 theorem expect_toClassFunction_eq_rankInner (F H : HallAlgebra k) :
     𝔼 g : GL n k, conj ((F.toClassFunction n).val g) * (H.toClassFunction n).val g =
       rankInner (Fintype.card n) F H := by
@@ -93,8 +102,9 @@ section Blocks
 variable {k : Type*} [Field k] [Fintype k]
   {n₁ n₂ : Type*} [Fintype n₁] [DecidableEq n₁] [Fintype n₂] [DecidableEq n₂]
 
-/-- The block average at the classes of two square matrices `A` and `C` is the mean, over the
-matrices `M`, of the value at the block upper triangular matrix with blocks `A`, `M` and `C`. -/
+/-- The block average at the classes of two square matrices {lean}`A` and {lean}`C` is the mean,
+over the matrices $`M`, of the value at the block upper triangular matrix with blocks {lean}`A`,
+$`M` and {lean}`C`. -/
 theorem blockAverage_toLin' (F : HallAlgebra k) (A : Matrix n₁ n₁ k) (C : Matrix n₂ n₂ k) :
     blockAverage F (ofEnd (toLin' A)) (ofEnd (toLin' C)) =
       𝔼 M : Matrix n₁ n₂ k, F (ofEnd (toLin' (fromBlocks A M 0 C))) := by
@@ -106,8 +116,9 @@ theorem blockAverage_toLin' (F : HallAlgebra k) (A : Matrix n₁ n₁ k) (C : Ma
 
 variable [DecidableEq k]
 
-/-- `∂_{#n₂,f} X` at the class of `A` is the mean over `c ∈ GL n₂ k` and the matrices `M` of
-`conj (f c)` times `X` at the block upper triangular matrix with blocks `A`, `M` and `c`. -/
+/-- $`\partial_{\# n_2, f} X` at the class of {lean}`A` is the mean over
+$`c \in \operatorname{GL} n_2 k` and the matrices $`M` of $`\operatorname{conj}(f(c))` times
+{lean}`X` at the block upper triangular matrix with blocks {lean}`A`, $`M` and $`c`. -/
 theorem mulAdjoint_toLin' (f X : HallAlgebra k) (A : Matrix n₁ n₁ k) :
     mulAdjoint (Fintype.card n₂) f X (ofEnd (toLin' A)) =
       𝔼 c : GL n₂ k, 𝔼 M : Matrix n₁ n₂ k, conj ((f.toClassFunction n₂).val c) *
@@ -124,11 +135,11 @@ section Assemble
 
 variable {k : Type*} [Field k] {ι : Type*} [LinearOrder ι] {n : Type*} (b : n → ι) (m : ι)
 
-/-- The indices of level other than `m`, followed by those of level `m`. -/
+/-- The indices of level other than {lean}`m`, followed by those of level {lean}`m`. -/
 private def splitEquiv : {i // ¬b i = m} ⊕ {i // b i = m} ≃ n :=
   (Equiv.sumComm _ _).trans (Equiv.sumCompl fun i ↦ b i = m)
 
-/-- The ranking of the indices of level other than `m`. -/
+/-- The ranking of the indices of level other than {lean}`m`. -/
 private abbrev restLevel : {i // ¬b i = m} → ι := fun i ↦ b i
 
 variable {b m}
@@ -143,8 +154,8 @@ private theorem splitEquiv_symm_apply_of_eq {i : n} (hi : b i = m) :
 
 variable (b m) [Fintype n] [DecidableEq n]
 
-/-- The invertible matrix with diagonal blocks `h` (levels other than `m`) and `c` (level `m`) and
-upper right block `M`, its indices reordered by `splitEquiv`. -/
+/-- The invertible matrix with diagonal blocks $`h` (levels other than {lean}`m`) and $`c` (level
+{lean}`m`) and upper right block $`M`, its indices reordered by {name}`splitEquiv`. -/
 private noncomputable def assembleGL
     (t : GL {i // ¬b i = m} k × GL {i // b i = m} k × Matrix {i // ¬b i = m} {i // b i = m} k) :
     GL n k :=
@@ -174,8 +185,8 @@ private theorem assembleGL_mem (hm : ∀ i, b i ≤ m)
       fromBlocks_apply₁₁]
     exact h_tri (i := ⟨i, hi⟩) (j := ⟨j, hj⟩) hij
 
-/-- An element of `P_b` from an element of `P_{b′}`, an element of `GL_{n_m}(k)` and an upper
-right block. -/
+/-- An element of $`P_b` from an element of $`P_{b'}`, an element of $`\operatorname{GL}_{n_m}(k)`
+and an upper right block. -/
 private noncomputable def assemble (hm : ∀ i, b i ≤ m)
     (t : blockTriangularGroup k (restLevel b m) × GL {i // b i = m} k ×
       Matrix {i // ¬b i = m} {i // b i = m} k) :
@@ -267,7 +278,7 @@ section Frobenius
 
 variable {k : Type*} [Field k] [Fintype k] [DecidableEq k] {ι : Type*} [LinearOrder ι]
 
-/-- Frobenius reciprocity with no levels: then `n` is empty. -/
+/-- Frobenius reciprocity with no levels: then {lean}`n` is empty. -/
 private theorem rankInner_prod_rankPart_empty (F : ι → HallAlgebra k) {n : Type*} [Fintype n]
     [DecidableEq n] (b : n → ι) (hs : ∀ i, b i ∈ (∅ : Finset ι))
     [Fintype (blockTriangularGroup k b)] (X : HallAlgebra k) :
@@ -283,8 +294,9 @@ private theorem rankInner_prod_rankPart_empty (F : ι → HallAlgebra k) {n : Ty
   rw [Fintype.card_eq_zero, rankInner_zero _ _ ho]
   simp [h_class]
 
-/-- The step of Frobenius reciprocity: the largest level `m` is moved to the other side by the
-adjunction, and `P_b` is assembled from `P_{b′}`, `GL_{n_m}(k)` and the upper right block. -/
+/-- The step of Frobenius reciprocity: the largest level {lean}`m` is moved to the other side by the
+adjunction, and $`P_b` is assembled from $`P_{b'}`, $`\operatorname{GL}_{n_m}(k)` and the upper
+right block. -/
 private theorem rankInner_prod_rankPart_insert (F : ι → HallAlgebra k) {m : ι} {s : Finset ι}
     (hm : ∀ a ∈ s, a < m) {n : Type*} [Fintype n] [DecidableEq n] (b : n → ι)
     (hs : ∀ i, b i ∈ insert m s) [Fintype (blockTriangularGroup k b)] (X : HallAlgebra k)
@@ -332,7 +344,8 @@ private theorem rankInner_prod_rankPart_insert (F : ι → HallAlgebra k) {m : �
     diagBlock_assemble_self, toClassFunction_rankPart, map_mul]
   ring
 
-/-- Frobenius reciprocity for the restriction to `GL n k` of an element `X` of the Hall algebra. -/
+/-- Frobenius reciprocity for the restriction to {lean}`GL n k` of an element {lean}`X` of the Hall
+algebra. -/
 private theorem rankInner_prod_rankPart (F : ι → HallAlgebra k) (s : Finset ι) {n : Type*}
     [Fintype n] [DecidableEq n] (b : n → ι) (hs : ∀ i, b i ∈ s)
     [Fintype (blockTriangularGroup k b)] (X : HallAlgebra k) :
@@ -345,13 +358,14 @@ private theorem rankInner_prod_rankPart (F : ι → HallAlgebra k) (s : Finset �
   | insert m s hm ih =>
     exact rankInner_prod_rankPart_insert F hm b hs X fun b' hs' _ X ↦ ih b' hs' X
 
-/-- **Frobenius reciprocity.** Let `b` rank the indices `n` by a linear order, with all levels in
-`s`, and let `P_b = blockTriangularGroup k b` be the parabolic subgroup of `GL n k` of the block
-upper triangular matrices, with diagonal blocks `g_a ∈ GL {i // b i = a} k`. For `A_a` in the Hall
-algebra and a class function `Y` on `GL n k`, the inner product over `GL n k` of the restriction
-of the induction product `∏_a A_a|_{n_a}` with `Y` is the inner product over `P_b` of
-`g ↦ ∏_a A_a(g_a)` with the restriction of `Y`. So on `GL n k` the product of the Hall algebra is
-parabolic induction. -/
+/-- *Frobenius reciprocity.* Let {lean}`b` rank the indices {lean}`n` by a linear order, with all
+levels in {lean}`s`, and let $`P_b = \operatorname{blockTriangularGroup}(k, b)` be the parabolic
+subgroup of {lean}`GL n k` of the block upper triangular matrices, with diagonal blocks
+$`g_a \in \operatorname{GL}(\{i \mid b(i) = a\}, k)`. For $`A_a` in the Hall algebra and a class
+function {lean}`Y` on {lean}`GL n k`, the inner product over {lean}`GL n k` of the restriction of
+the induction product $`\prod_a A_a|_{n_a}` with {lean}`Y` is the inner product over $`P_b` of
+$`g \mapsto \prod_a A_a(g_a)` with the restriction of {lean}`Y`. So on {lean}`GL n k` the product of
+the Hall algebra is parabolic induction. -/
 theorem expect_toClassFunction_prod_rankPart {n : Type*} [Fintype n] [DecidableEq n]
     (b : n → ι) (F : ι → HallAlgebra k) {s : Finset ι} (hs : ∀ i, b i ∈ s)
     [Fintype (blockTriangularGroup k b)] (Y : ClassFunction ℂ (GL n k)) :

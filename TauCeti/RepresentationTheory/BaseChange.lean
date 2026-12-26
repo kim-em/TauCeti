@@ -34,6 +34,9 @@ import TauCeti.Algebra.Category.FGModuleCat.Basic
 -- lemmas `FDRep.hom_hom_hom_comm`, `FDRep.tensorUnit_ρ` and `FDRep.tensor_ρ`, and the isomorphism
 -- constructor `LinearEquiv.toFDRepIso` are used only inside proofs and definition bodies.
 import TauCeti.RepresentationTheory.FDRep.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of representations
@@ -41,35 +44,38 @@ import TauCeti.RepresentationTheory.FDRep.Basic
 This file extends a representation's scalars to a possibly noncommutative algebra by base-changing
 each linear endomorphism. A nonzero common fixed vector after scalar extension to an algebra free
 over the base semiring descends to a nonzero common fixed vector over that semiring. Freeness is
-inferred automatically for ring algebras over a field. For a semiring algebra `A` over a field `K`,
-first install `let : AddCommGroup A := Module.addCommMonoidToAddCommGroup K`.
+inferred automatically for ring algebras over a field. For a semiring algebra $`A` over a field
+$`K`, first install {tactic}`let : AddCommGroup A := Module.addCommMonoidToAddCommGroup K`.
 
-Two invariants survive the extension unchanged. The **character** is the trace of a linear map, and
+Two invariants survive the extension unchanged. The *character* is the trace of a linear map, and
 the trace of a base-changed endomorphism is the image of the trace
-(`LinearMap.trace_baseChange`), so the character of `L ⊗[K] V` is the character of `V` read in `L`.
-The **intertwiner space** between two representations of a finite monoid commutes with flat scalar
-extension of commutative rings when the source is finite free. An intertwiner is a linear map killed
-by the finite family of conditions `σ g ∘ₗ f = f ∘ₗ ρ g`, so its space is a kernel, and flat
-extension commutes with that kernel (`LinearMap.tensorKerEquiv`). The version for any monoid and a
-free coefficient algebra, and the resulting invariance of intertwiner dimensions over a field, are
-in `TauCeti.RepresentationTheory.BaseChange.Intertwiner`.
+({name}`LinearMap.trace_baseChange`), so the character of $`L \otimes_{K} V` is the character of
+$`V` read in $`L`. The *intertwiner space* between two representations of a finite monoid commutes
+with flat scalar extension of commutative rings when the source is finite free. An intertwiner is a
+linear map killed by the finite family of conditions $`\sigma(g) \circ f = f \circ \rho(g)`, so its
+space is a kernel, and flat extension commutes with that kernel ({name}`LinearMap.tensorKerEquiv`).
+The version for any monoid and a free coefficient algebra, and the resulting invariance of
+intertwiner dimensions over a field, are in
+{module -checked}`TauCeti.RepresentationTheory.BaseChange.Intertwiner`.
 
 For a group finitely generated as a monoid, the invariant submodule commutes with flat scalar
 extension of commutative rings. Invariants are the kernel of the finite family of maps
-`ρ(g) - 1` indexed by a generating set. Flatness preserves that kernel, and the finite product
+$`\rho(g) - 1` indexed by a generating set. Flatness preserves that kernel, and the finite product
 comparison identifies the base-changed family with the invariance conditions after scalar extension.
-For an arbitrary group the natural comparison map `A ⊗_R V^G → (A ⊗_R V)^G` is still injective
-when `A` is flat over `R`, since it is the scalar extension of the inclusion `V^G → V`.
+For an arbitrary group the natural comparison map $`A \otimes_R V^G \to (A \otimes_R V)^G` is still
+injective when $`A` is flat over $`R`, since it is the scalar extension of the inclusion
+$`V^G \to V`.
 
-**Permutation representations are preserved outright.** A `G`-set `X` gives the free module
-`R[X]` with `G` permuting its basis, and extending the scalars along `R → A` gives `A[X]` with the
-same permutation: both sides are free on the basis `X`, and the identification matches the basis
+*Permutation representations are preserved outright.* A $`G`-set $`X` gives the free module $`R[X]`
+with $`G` permuting its basis, and extending the scalars along $`R \to A` gives $`A[X]` with the
+same permutation: both sides are free on the basis $`X`, and the identification matches the basis
 vectors, which the two actions permute in the same way. The permutation module also occurs in the
-unbundled form `X →₀ R` with the `DistribMulAction` that pushes the support forward
-(`Finsupp.comapDistribMulAction`); that form is the same representation read on coefficients
-(`TauCeti.ofDistribMulActionComapEquiv`, in `TauCeti.RepresentationTheory.PermutationModule`), so
-its scalar extension is a permutation representation too. Over `R = ℤ` this says that the reduction
-of a permutation lattice `ℤ[X]` modulo a prime is `k[X]` and its rationalization is `ℚ[X]`.
+unbundled form $`X \to_0 R` with the {name}`DistribMulAction` that pushes the support forward
+({name}`Finsupp.comapDistribMulAction`); that form is the same representation read on coefficients
+({name}`TauCeti.ofDistribMulActionComapEquiv`, in
+{module}`TauCeti.RepresentationTheory.PermutationModule`), so its scalar extension is a permutation
+representation too. Over $`R = \mathbb{Z}` this says that the reduction of a permutation lattice
+$`\mathbb{Z}[X]` modulo a prime is $`k[X]` and its rationalization is $`\mathbb{Q}[X]`.
 
 Scalar extension is also an additive functor on finitely generated representations over commutative
 rings, with comparison isomorphisms for tensor units and tensor products. These constructions apply
@@ -77,60 +83,69 @@ to torsion modules and do not require the coefficient algebra to be flat.
 
 ## Main declarations
 
-* `Representation.baseChange`: scalar extension of a representation.
-* `Representation.ker_baseChange`: scalar extension to a faithful algebra keeps the kernel of a
-  representation on a flat module.
-* `Representation.asAlgebraHom_baseChange_mapAlgHom`: an element of `R[G]`, with its coefficients
-  mapped to `A`, acts on `A ⊗_R V` as the base change of its action on `V`.
-* `Representation.invariantsBaseChangeEquiv`: flat scalar extension of commutative rings
+* {forward}`Representation.baseChange`: scalar extension of a representation.
+* {forward}`Representation.ker_baseChange`: scalar extension to a faithful algebra keeps the kernel
+  of a representation on a flat module.
+* {forward}`Representation.asAlgebraHom_baseChange_mapAlgHom`: an element of $`R[G]`, with its
+  coefficients mapped to $`A`, acts on $`A \otimes_R V` as the base change of its action on $`V`.
+* {forward}`Representation.invariantsBaseChangeEquiv`: flat scalar extension of commutative rings
   commutes with taking the invariants of a group finitely generated as a monoid.
-* `Representation.invariantsBaseChangeMap`: the comparison map `A ⊗_R V^G → (A ⊗_R V)^G`
-  for commutative rings, injective for flat `A`
-  (`Representation.invariantsBaseChangeMap_injective`).
-* `Representation.averageMap_baseChange`: the averaging projection commutes with scalar
+* {forward}`Representation.invariantsBaseChangeMap`: the comparison map
+  $`A \otimes_R V^G \to (A \otimes_R V)^G` for commutative rings, injective for flat $`A`
+  ({forward}`Representation.invariantsBaseChangeMap_injective`).
+* {forward}`Representation.averageMap_baseChange`: the averaging projection commutes with scalar
   extension.
-* `Representation.one_tmul_mem_invariants_baseChange_iff`: over a field of characteristic zero,
-  `1 ⊗ v` is invariant under the base change of a `ℤ`-representation exactly when `v` is fixed up
-  to torsion.
-* `Representation.equivFinsuppOfBasisLeft_apply_fixed_of_baseChange`: the coordinates of a fixed
-  vector of a free scalar extension are fixed.
-* `Representation.exists_common_fixed_vector_of_baseChange`: descent of a nonzero common
+* {forward}`Representation.one_tmul_mem_invariants_baseChange_iff`: over a field of characteristic
+  zero, $`1 \otimes v` is invariant under the base change of a $`\mathbb{Z}`-representation exactly
+  when $`v` is fixed up to torsion.
+* {forward}`Representation.equivFinsuppOfBasisLeft_apply_fixed_of_baseChange`: the coordinates of a
+  fixed vector of a free scalar extension are fixed.
+* {forward}`Representation.exists_common_fixed_vector_of_baseChange`: descent of a nonzero common
   fixed vector.
-* `Representation.character_baseChange`: the character of a base-changed representation is the
-  image of the character.
-* `FDRep.character_baseChange`: the same for the scalar extension of an object of `FDRep`.
-* `TauCeti.ClassFunction.ofFDRep_baseChange`: the same as class functions, the coefficients changed
-  along `algebraMap K L`.
-* `Representation.intertwiningDefectAt_baseChange` and
-  `Representation.intertwiningDefectAt_homBaseChangeEquiv`: the intertwining defect
-  `Representation.intertwiningDefectAt` commutes with scalar extension.
-* `Representation.intertwiningMapBaseChangeEquiv`: flat scalar extension of commutative rings
-  commutes with intertwiner spaces for finite monoids and finite free source modules.
-* `Representation.baseChangeLinHomEquiv`: for a finite projective source, scalar extension of the
-  representation `linHom ρ σ` on `Hom(V, W)` is `linHom` of the scalar extensions.
-* `Representation.IntertwiningMap.baseChange`: base change transports an intertwining map.
-* `Representation.IntertwiningMap.coe_equivLinearMapAsModule_baseChange`: the module map of a
-  base-changed intertwining map `f` is `A ⊗ f`.
-* `Representation.Equiv.baseChange`: base change transports an equivalence of representations.
-* `Representation.baseChangeSelfEquiv`: extension of scalars to the coefficient ring itself is
-  equivalent to the original representation.
-* `LinearMap.isIntertwiningMap_liftBaseChange_iff`: the `A`-linear extension of an `R`-linear map
-  intertwines the base-changed representation exactly when the map intertwines on `V`.
-* `Representation.baseChangeQuotSMulTopEquiv`: if `r` maps to `0` in `A`, the base change of `ρ`
-  is the base change of its reduction `ρ.quotSMulTop r` modulo `r`.
-* `TauCeti.baseChangeOfMulActionEquiv`: the base change of `R[X]` is `A[X]`.
-* `TauCeti.baseChangeOfMulActionEquiv_one_tmul`: on `1 ⊗ x` the identification
-  `A ⊗_R R[G] ≅ A[G]` extends the coefficients of `x` to `A`.
-* `TauCeti.coeff_baseChangeOfMulActionEquiv_one_tmul`: the identification `A ⊗_R R[X] ≅ A[X]`
-  maps `1 ⊗ v` to `v` with its coefficients mapped to `A`.
-* `TauCeti.baseChangeComapEquiv`: the base change of the permutation module `X →₀ R` is `A[X]`.
-* `Representation.baseChangeRestrictScalarsIntEquiv`: a `ZMod n`-representation is its own
-  reduction, `ZMod n ⊗_ℤ ρ.restrictScalars ℤ ≅ ρ`.
-* `TauCeti.baseChangeFDRepHom` and `TauCeti.baseChangeFDRep`: scalar extension of an equivariant
-  map, and scalar extension as an additive functor `FDRep k G ⥤ FDRep k' G`.
-* `TauCeti.baseChangeFDRepUnitIso` and `TauCeti.baseChangeFDRepTensorIso`: the comparison
-  isomorphisms `k' ⊗[k] k ≅ k'` and `k' ⊗[k] (V ⊗ W) ≅ (k' ⊗[k] V) ⊗ (k' ⊗[k] W)`, which make the
-  functor compatible with the monoidal structures.
+* {forward}`Representation.character_baseChange`: the character of a base-changed representation is
+  the image of the character.
+* {forward}`FDRep.character_baseChange`: the same for the scalar extension of an object of
+  {name}`FDRep`.
+* {forward}`TauCeti.ClassFunction.ofFDRep_baseChange`: the same as class functions, the coefficients
+  changed along {name}`algebraMap` from $`K` to $`L`.
+* {forward}`Representation.intertwiningDefectAt_baseChange` and
+  {forward}`Representation.intertwiningDefectAt_homBaseChangeEquiv`: the intertwining defect
+  {name}`Representation.intertwiningDefectAt` commutes with scalar extension.
+* {forward}`Representation.intertwiningMapBaseChangeEquiv`: flat scalar extension of commutative
+  rings commutes with intertwiner spaces for finite monoids and finite free source modules.
+* {forward}`Representation.baseChangeLinHomEquiv`: for a finite projective source, scalar extension
+  of the representation $`\operatorname{linHom}(\rho, \sigma)` on $`\operatorname{Hom}(V, W)` is
+  {name}`Representation.linHom` of the scalar extensions.
+* {forward}`Representation.IntertwiningMap.baseChange`: base change transports an intertwining map.
+* {forward}`Representation.IntertwiningMap.coe_equivLinearMapAsModule_baseChange`: the module map of
+  a base-changed intertwining map $`f` is $`A \otimes f`.
+* {forward}`Representation.Equiv.baseChange`: base change transports an equivalence of
+  representations.
+* {forward}`Representation.baseChangeSelfEquiv`: extension of scalars to the coefficient ring itself
+  is equivalent to the original representation.
+* {forward}`LinearMap.isIntertwiningMap_liftBaseChange_iff`: the $`A`-linear extension of an
+  $`R`-linear map intertwines the base-changed representation exactly when the map intertwines on
+  $`V`.
+* {forward}`Representation.baseChangeQuotSMulTopEquiv`: if $`r` maps to $`0` in $`A`, the base
+  change of $`\rho` is the base change of its reduction {name}`Representation.quotSMulTop` of ρ and
+  r modulo $`r`.
+* {forward}`TauCeti.baseChangeOfMulActionEquiv`: the base change of $`R[X]` is $`A[X]`.
+* {forward}`TauCeti.baseChangeOfMulActionEquiv_one_tmul`: on $`1 \otimes x` the identification
+  $`A \otimes_R R[G] \cong A[G]` extends the coefficients of $`x` to $`A`.
+* {forward}`TauCeti.coeff_baseChangeOfMulActionEquiv_one_tmul`: the identification
+  $`A \otimes_R R[X] \cong A[X]` maps $`1 \otimes v` to $`v` with its coefficients mapped to $`A`.
+* {forward}`TauCeti.baseChangeComapEquiv`: the base change of the permutation module $`X \to_0 R` is
+  $`A[X]`.
+* {forward}`Representation.baseChangeRestrictScalarsIntEquiv`: a
+  {forward_lean}`ZMod n`-representation is its own reduction,
+  $`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} \operatorname{restrictScalars}_{\mathbb{Z}}(\rho) \cong \rho`.
+* {forward}`TauCeti.baseChangeFDRepHom` and {forward}`TauCeti.baseChangeFDRep`: scalar extension of
+  an equivariant map, and scalar extension as an additive functor
+  $`\operatorname{FDRep}(k, G) \to \operatorname{FDRep}(k', G)`.
+* {forward}`TauCeti.baseChangeFDRepUnitIso` and {forward}`TauCeti.baseChangeFDRepTensorIso`: the
+  comparison isomorphisms $`k' \otimes_{k} k \cong k'` and
+  $`k' \otimes_{k} (V \otimes W) \cong (k' \otimes_{k} V) \otimes (k' \otimes_{k} W)`, which make
+  the functor compatible with the monoidal structures.
 -/
 
 public section
@@ -181,7 +196,7 @@ theorem ker_le_ker_baseChange {G : Type*} [Group G] (A : Type v) [Semiring A] [A
   simp [baseChange_apply, hg, Module.End.one_eq_id]
 
 /-- Extension of scalars to a faithful algebra does not change the kernel of a representation on a
-flat module, since `v ↦ 1 ⊗ v` is then injective. -/
+flat module, since $`v \mapsto 1 \otimes v` is then injective. -/
 @[simp]
 theorem ker_baseChange {G : Type*} [Group G] (A : Type v) [Semiring A] [Algebra R A]
     [FaithfulSMul R A] [Module.Flat R V] (ρ : Representation R G V) :
@@ -193,18 +208,20 @@ theorem ker_baseChange {G : Type*} [Group G] (A : Type v) [Semiring A] [Algebra 
   exact Module.Flat.tensorProduct_mk_injective R V A
     (by simpa using LinearMap.congr_fun hg (1 ⊗ₜ v))
 
-/-- **Extension of scalars to the coefficient ring itself is trivial**: `R ⊗[R] V ≃ V`,
-`r ⊗ v ↦ r • v` (Mathlib's `TensorProduct.lid`), is an equivalence of representations. -/
+/-- *Extension of scalars to the coefficient ring itself is trivial*: $`R \otimes_{R} V \simeq V`,
+$`r \otimes v \mapsto r \cdot v` (Mathlib's {name}`TensorProduct.lid`), is an equivalence of
+representations. -/
 def baseChangeSelfEquiv (ρ : Representation R G V) : (baseChange R ρ).Equiv ρ :=
   .mk (_root_.TensorProduct.lid R V) fun g ↦ by ext; simp
 
-/-- The identification `R ⊗[R] V ≃ V` is the scalar multiplication on pure tensors. -/
+/-- The identification $`R \otimes_{R} V \simeq V` is the scalar multiplication on pure tensors. -/
 @[simp]
 theorem baseChangeSelfEquiv_tmul (ρ : Representation R G V) (r : R) (v : V) :
     ρ.baseChangeSelfEquiv (r ⊗ₜ v) = r • v :=
   _root_.TensorProduct.lid_tmul v r
 
-/-- The inverse of the identification `R ⊗[R] V ≃ V` sends `v` to `1 ⊗ v`. -/
+/-- The inverse of the identification $`R \otimes_{R} V \simeq V` sends {lean}`v` to $`1 \otimes v`.
+-/
 @[simp]
 theorem baseChangeSelfEquiv_symm_apply (ρ : Representation R G V) (v : V) :
     ρ.baseChangeSelfEquiv.symm v = 1 ⊗ₜ v :=
@@ -218,7 +235,7 @@ variable {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A]
 variable {W : Type x} [AddCommMonoid W] [Module R W] {X : Type y} [AddCommMonoid X] [Module R X]
 
 /-- The base change of a product representation is the product of the base changes, as
-representations: the underlying linear equivalence is `TensorProduct.prodRight`. -/
+representations: the underlying linear equivalence is {name}`TensorProduct.prodRight`. -/
 noncomputable def baseChangeProdEquiv
     (ρ : Representation R G W) (σ : Representation R G X) :
     Representation.Equiv ((ρ.prod σ).baseChange A)
@@ -234,8 +251,8 @@ noncomputable def baseChangeProdEquiv
       simp only [map_add]
       rw [hx, hy]
 
-/-- The base change of a product representation sends a pure tensor `a ⊗ (w, x)` to the pair
-of pure tensors `(a ⊗ w, a ⊗ x)`. -/
+/-- The base change of a product representation sends a pure tensor $`a \otimes (w, x)` to the pair
+of pure tensors $`(a \otimes w, a \otimes x)`. -/
 @[simp]
 theorem baseChangeProdEquiv_tmul (ρ : Representation R G W) (σ : Representation R G X)
     (a : A) (w : W) (x : X) :
@@ -249,8 +266,8 @@ section AsAlgebraHom
 variable {R : Type u} {A : Type v} [CommSemiring R] [CommSemiring A] [Algebra R A]
 variable [AddCommMonoid V] [Module R V]
 
-/-- An element of `R[G]`, read in `A[G]` by mapping its coefficients to `A`, acts on the base
-change of `ρ` as the base change of its action on `V`. -/
+/-- An element of $`R[G]`, read in $`A[G]` by mapping its coefficients to {lean}`A`, acts on the
+base change of {lean}`ρ` as the base change of its action on {lean}`V`. -/
 @[simp]
 theorem asAlgebraHom_baseChange_mapAlgHom (ρ : Representation R G V) (a : MonoidAlgebra R G) :
     (baseChange A ρ).asAlgebraHom (MonoidAlgebra.mapAlgHom G (Algebra.ofId R A) a) =
@@ -261,7 +278,8 @@ theorem asAlgebraHom_baseChange_mapAlgHom (ρ : Representation R G V) (a : Monoi
   | single g c => simp [asAlgebraHom_single, LinearMap.baseChange_smul, algebraMap_smul]
 
 /-- The action of a basis element of the monoid algebra on a pure tensor in a base-changed
-representation: `single g b` sends `c ⊗ v` to `(b * c) ⊗ (ρ g v)`. -/
+representation: {lean}`MonoidAlgebra.single g b` sends $`c \otimes v` to
+$`(b \cdot c) \otimes (\rho(g, v))`. -/
 theorem asAlgebraHom_baseChange_single_tmul (ρ : Representation R G V) (g : G) (b c : A)
     (v : V) :
     (ρ.baseChange A).asAlgebraHom (MonoidAlgebra.single g b) (c ⊗ₜ[R] v) =
@@ -322,9 +340,10 @@ variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 variable [AddCommGroup V] [Module R V] [Module.Flat R A]
 
 omit [Module.Flat R A] in
-/-- The natural comparison map `A ⊗_R V^G → (A ⊗_R V)^G`, the base change of the inclusion of the
-invariants. Applied to the restriction of `ρ` to a subgroup `U`, it is `A ⊗_R V^U → (A ⊗_R V)^U`
-(`Representation.baseChange_comp`). No flatness and no finiteness of `G` is needed to define it. -/
+/-- The natural comparison map $`A \otimes_R V^G \to (A \otimes_R V)^G`, the base change of the
+inclusion of the invariants. Applied to the restriction of {lean}`ρ` to a subgroup $`U`, it is
+$`A \otimes_R V^U \to (A \otimes_R V)^U` ({name}`Representation.baseChange_comp`). No flatness and
+no finiteness of {lean}`G` is needed to define it. -/
 noncomputable def invariantsBaseChangeMap (ρ : Representation R G V) :
     A ⊗[R] ρ.invariants →ₗ[A] (baseChange A ρ).invariants :=
   (AlgebraTensorModule.lTensor A A ρ.invariants.subtype).codRestrict _ fun x ↦ by
@@ -346,7 +365,7 @@ theorem coe_invariantsBaseChangeMap_tmul (ρ : Representation R G V) (a : A) (v 
     (ρ.invariantsBaseChangeMap (a ⊗ₜ[R] v) : A ⊗[R] V) = a ⊗ₜ[R] (v : V) :=
   (rfl)
 
-/-- **The comparison map is injective for flat coefficients.** -/
+/-- *The comparison map is injective for flat coefficients.* -/
 theorem invariantsBaseChangeMap_injective (ρ : Representation R G V) :
     Function.Injective (ρ.invariantsBaseChangeMap (A := A)) := by
   intro x y h
@@ -364,9 +383,9 @@ theorem invariantsBaseChangeMap_bijective [Monoid.FG G] (ρ : Representation R G
     ρ.invariants (mem_invariants ρ)).2 ((mem_invariants _ _).1 y.property)
   exact ⟨x, Subtype.ext ((ρ.coe_invariantsBaseChangeMap x).trans hx)⟩
 
-/-- For a flat extension of commutative rings `R → A` and a group `G` finitely generated as a
-monoid, the canonical comparison identifies the scalar extension of the invariant submodule
-of `ρ` with the invariants of the scalar-extended representation. -/
+/-- For a flat extension of commutative rings $`R \to A` and a group {lean}`G` finitely generated as
+a monoid, the canonical comparison identifies the scalar extension of the invariant submodule of
+{lean}`ρ` with the invariants of the scalar-extended representation. -/
 noncomputable def invariantsBaseChangeEquiv [Monoid.FG G] (ρ : Representation R G V) :
     A ⊗[R] ρ.invariants ≃ₗ[A] (baseChange A ρ).invariants :=
   LinearEquiv.ofBijective _ ρ.invariantsBaseChangeMap_bijective
@@ -398,9 +417,9 @@ variable {R : Type u} {A : Type v} [CommRing R] [CommRing A] [Algebra R A]
 variable [Invertible (Fintype.card G : R)] [Invertible (Fintype.card G : A)]
 variable [AddCommGroup V] [Module R V]
 
-/-- **Averaging commutes with scalar extension.** When `#G` is invertible, the averaging
-projection of the scalar-extended representation is the scalar extension of the averaging
-projection. No flatness of `A` over `R` is needed. -/
+/-- *Averaging commutes with scalar extension.* When {lean}`Fintype.card G` is invertible, the
+averaging projection of the scalar-extended representation is the scalar extension of the averaging
+projection. No flatness of {lean}`A` over {lean}`R` is needed. -/
 theorem averageMap_baseChange (ρ : Representation R G V) :
     (baseChange A ρ).averageMap = ρ.averageMap.baseChange A := by
   -- The inverse of `#G` in `A` is the image of its inverse in `R`.
@@ -419,10 +438,10 @@ section Torsion
 variable {G : Type w} [Group G] {A : Type v} [Field A] [CharZero A]
 variable [AddCommGroup V] [Module ℤ V]
 
-/-- **Vectors fixed up to torsion**: for a representation `ρ` over `ℤ` and a field `A` of
-characteristic zero, `1 ⊗ v` is invariant under the scalar extension of `ρ` to `A` exactly when
-every `ρ g v - v` has finite additive order, since `1 ⊗ m` vanishes in `A ⊗[ℤ] V` exactly when
-`m` is torsion. -/
+/-- *Vectors fixed up to torsion*: for a representation {lean}`ρ` over $`\mathbb{Z}` and a field
+{lean}`A` of characteristic zero, $`1 \otimes v` is invariant under the scalar extension of
+{lean}`ρ` to {lean}`A` exactly when every $`\rho g v - v` has finite additive order, since
+$`1 \otimes m` vanishes in $`A \otimes_{\mathbb{Z}} V` exactly when $`m` is torsion. -/
 theorem one_tmul_mem_invariants_baseChange_iff (ρ : Representation ℤ G V) (v : V) :
     (1 : A) ⊗ₜ[ℤ] v ∈ (baseChange A ρ).invariants ↔ ∀ g, IsOfFinAddOrder (ρ g v - v) := by
   simp only [mem_invariants, baseChange_apply, LinearMap.baseChange_tmul,
@@ -434,8 +453,9 @@ variable {R : Type u} {A : Type v} [CommSemiring R] [Semiring A] [Algebra R A]
 variable [Module.Free R A] [AddCommMonoid V] [Module R V]
 
 omit [Module.Free R A] in
-/-- If `w ∈ A ⊗[R] V` is fixed by the scalar extension of `ρ`, then so is each coordinate of `w`
-in a basis of `A`: writing `w = ∑ bᵢ ⊗ vᵢ`, the group acts on the coefficients `vᵢ`. -/
+/-- If $`w \in A \otimes_{R} V` is fixed by the scalar extension of {lean}`ρ`, then so is each
+coordinate of {lean}`w` in a basis of {lean}`A`: writing $`w = \sum_i b_i \otimes v_i`, the group
+acts on the coefficients $`v_i`. -/
 theorem equivFinsuppOfBasisLeft_apply_fixed_of_baseChange {ι : Type*} [DecidableEq ι]
     (b : Module.Basis ι R A) (ρ : Representation R G V) {w : A ⊗[R] V}
     (hfixed : ∀ g, baseChange A ρ g w = w) (i : ι) (g : G) :
@@ -448,9 +468,9 @@ theorem equivFinsuppOfBasisLeft_apply_fixed_of_baseChange {ι : Type*} [Decidabl
 semiring descends to a nonzero common fixed vector over the base semiring. Neither commutativity
 nor nontriviality of the coefficient algebra is needed.
 
-Freeness is inferred automatically for ring algebras over a field. For a semiring algebra `A` over
-a field `K`, first install
-`let : AddCommGroup A := Module.addCommMonoidToAddCommGroup K`. -/
+Freeness is inferred automatically for ring algebras over a field. For a semiring algebra {lean}`A`
+over a field $`K`, first install
+{tactic}`let : AddCommGroup A := Module.addCommMonoidToAddCommGroup K`. -/
 theorem exists_common_fixed_vector_of_baseChange
     (ρ : Representation R G V) {w : A ⊗[R] V} (hw : w ≠ 0)
     (hfixed : ∀ g, baseChange A ρ g w = w) :
@@ -473,9 +493,9 @@ variable {V : Type*} [AddCommGroup V] [Module K V]
 
 namespace Representation
 
-/-- **The character is unchanged by base change**, read through the structure map: the character of
-`L ⊗[K] V` at `g` is the image in `L` of the character of `V` at `g`, because the trace of a
-base-changed endomorphism is the image of its trace. -/
+/-- *The character is unchanged by base change*, read through the structure map: the character of
+$`L \otimes_{K} V` at {lean}`g` is the image in {lean}`L` of the character of {lean}`V` at
+{lean}`g`, because the trace of a base-changed endomorphism is the image of its trace. -/
 @[simp]
 theorem character_baseChange {G : Type*} [Monoid G]
     (ρ : Representation K G V) (g : G) :
@@ -497,11 +517,13 @@ end Representation
 
 namespace FDRep
 
-/-- **The character of a scalar extension in `FDRep`** is the character of the original
-representation read in the larger field: `χ_{L ⊗[K] V} = algebraMap K L ∘ χ_V`.
+/-- *The character of a scalar extension in {name}`FDRep`* is the character of the original
+representation read in the larger field:
+$`\chi_{L \otimes_K V} = \operatorname{algebraMap}(K, L) \circ \chi_V`.
 
-Not `@[simp]`: its left-hand side is not in simp normal form, since `simp` already rewrites it
-with `FDRep.character_of` and then the pointwise `Representation.character_baseChange`. -/
+Not {attr}`@[simp]`: its left-hand side is not in simp normal form, since {tactic}`simp` already
+rewrites it with {name}`FDRep.character_of` and then the pointwise
+{name}`Representation.character_baseChange`. -/
 theorem character_baseChange {K L : Type u} [Field K] [Field L] [Algebra K L]
     {G : Type*} [Monoid G] (V : FDRep K G) :
     (FDRep.of (Representation.baseChange L V.ρ)).character =
@@ -514,8 +536,8 @@ end FDRep
 
 namespace TauCeti.ClassFunction
 
-/-- **The class function of a scalar extension in `FDRep`** is the class function of the original
-representation with its coefficients changed along `algebraMap K L`. -/
+/-- *The class function of a scalar extension in {name}`FDRep`* is the class function of the
+original representation with its coefficients changed along {lean}`algebraMap K L`. -/
 @[simp]
 theorem ofFDRep_baseChange {K L : Type u} [Field K] [Field L]
     [Algebra K L] {G : Type*} [Group G] (V : FDRep K G) :
@@ -543,9 +565,10 @@ variable {R : Type*} [CommSemiring R] {G : Type*} [Monoid G]
 
 namespace Representation.IntertwiningMap
 
-/-- **Base change transports an intertwining map**: `A ⊗ f : A ⊗[R] V → A ⊗[R] W` intertwines the
-base-changed representations, because the extension acts on the second factor, where `f` already
-intertwines the two actions. -/
+/-- *Base change transports an intertwining map*:
+$`A \otimes f : A \otimes_{R} V \to A \otimes_{R} W` intertwines the base-changed representations,
+because the extension acts on the second factor, where {lean}`f` already intertwines the two
+actions. -/
 def baseChange (f : IntertwiningMap ρ σ) (A : Type*) [Semiring A] [Algebra R A] :
     IntertwiningMap (Representation.baseChange A ρ) (Representation.baseChange A σ) where
   toLinearMap := f.toLinearMap.baseChange A
@@ -568,15 +591,15 @@ theorem toLinearMap_baseChange
   (rfl)
 
 /-- A base-changed intertwining map has the same underlying function as the base change of the
-underlying linear map. Not `@[simp]`: it would rewrite the left-hand side of
-`Representation.IntertwiningMap.baseChange_tmul`. -/
+underlying linear map. Not {attr}`@[simp]`: it would rewrite the left-hand side of
+{name}`Representation.IntertwiningMap.baseChange_tmul`. -/
 theorem coe_baseChange (f : IntertwiningMap ρ σ) (A : Type*) [Semiring A] [Algebra R A] :
     ⇑(f.baseChange A) = f.toLinearMap.baseChange A :=
   (rfl)
 
-/-- The `A[G]`-linear map attached to a base-changed intertwining map `f` is `A ⊗ f` on the
-underlying types: `Representation.IntertwiningMap.equivLinearMapAsModule` keeps the
-underlying function (`Representation.IntertwiningMap.equivLinearMapAsModule_apply`). -/
+/-- The $`A[G]`-linear map attached to a base-changed intertwining map {lean}`f` is $`A \otimes f`
+on the underlying types: {name}`Representation.IntertwiningMap.equivLinearMapAsModule` keeps the
+underlying function ({name}`Representation.IntertwiningMap.equivLinearMapAsModule_apply`). -/
 theorem coe_equivLinearMapAsModule_baseChange (f : IntertwiningMap ρ σ) (A : Type*)
     [CommSemiring A] [Algebra R A] :
     ⇑(equivLinearMapAsModule _ _ (f.baseChange A)) = f.toLinearMap.lTensor A := by
@@ -586,8 +609,8 @@ theorem coe_equivLinearMapAsModule_baseChange (f : IntertwiningMap ρ σ) (A : T
   -- `f.toLinearMap.baseChange A` (`Representation.IntertwiningMap.toLinearMap_baseChange`).
   rfl
 
-/-- **Base change preserves composition**: the base change of `g ∘ f` is the composite of the base
-changes `A ⊗ g ∘ A ⊗ f`. -/
+/-- *Base change preserves composition*: the base change of $`g \circ f` is the composite of the
+base changes $`A \otimes g \circ A \otimes f`. -/
 @[simp]
 theorem baseChange_comp {U : Type*} [AddCommMonoid U]
     [Module R U] {τ : Representation R G U}
@@ -596,8 +619,8 @@ theorem baseChange_comp {U : Type*} [AddCommMonoid U]
     (g.comp f).baseChange A = (g.baseChange A).comp (f.baseChange A) :=
   ext (LinearMap.baseChange_comp ..)
 
-/-- **Base change preserves a scalar composite**: if `g ∘ f` is multiplication by `r : R`, then so
-is the composite of the base changes `A ⊗ g ∘ A ⊗ f`. -/
+/-- *Base change preserves a scalar composite*: if $`g \circ f` is multiplication by $`r : R`, then
+so is the composite of the base changes $`A \otimes g \circ A \otimes f`. -/
 theorem baseChange_apply_baseChange_apply_of_comp_eq_smul
     {f : IntertwiningMap ρ σ} {g : IntertwiningMap σ ρ}
     {r : R} (hgf : ∀ v, g (f v) = r • v) (A : Type*) [Semiring A] [Algebra R A]
@@ -622,10 +645,10 @@ end Representation.IntertwiningMap
 
 namespace Representation.Equiv
 
-/-- **Base change transports an equivalence of representations**: an equivariant isomorphism
-`ρ ≃ σ` becomes an equivariant isomorphism `A ⊗[R] V ≃ A ⊗[R] W` after extending the scalars,
-because the extension acts on the second factor, where the equivalence already intertwines the
-two actions. -/
+/-- *Base change transports an equivalence of representations*: an equivariant isomorphism
+$`\rho \simeq \sigma` becomes an equivariant isomorphism $`A \otimes_{R} V \simeq A \otimes_{R} W`
+after extending the scalars, because the extension acts on the second factor, where the equivalence
+already intertwines the two actions. -/
 def baseChange (φ : ρ.Equiv σ) (A : Type*) [Semiring A] [Algebra R A] :
     (Representation.baseChange A ρ).Equiv (Representation.baseChange A σ) :=
   .mk (AlgebraTensorModule.congr (LinearEquiv.refl A A) φ.toLinearEquiv) fun g => by
@@ -653,9 +676,10 @@ end Representation.Equiv
 
 namespace LinearMap
 
-/-- **The `A`-linear extension of an `R`-linear map intertwines exactly when the map does**: for
-a representation `σ` on an `A`-module `U`, the extension `A ⊗[R] V → U` of `c : V → U` intertwines
-the base change of `ρ` with `σ` if and only if `c (ρ g v) = σ g (c v)` for all `g` and `v`. -/
+/-- *The {lean}`A`-linear extension of an {lean}`R`-linear map intertwines exactly when the map
+does*: for a representation {lean}`σ` on an {lean}`A`-module {lean}`U`, the extension
+$`A \otimes_{R} V \to U` of $`c : V \to U` intertwines the base change of {lean}`ρ` with {lean}`σ`
+if and only if $`c(\rho(g, v)) = \sigma(g, c(v))` for all $`g` and $`v`. -/
 theorem isIntertwiningMap_liftBaseChange_iff {A : Type*} [CommSemiring A]
     [Algebra R A] {U : Type*} [AddCommMonoid U] [Module R U] [Module A U] [IsScalarTower R A U]
     (ρ : Representation R G V) (σ : Representation A G U) (c : V →ₗ[R] U) :
@@ -677,11 +701,12 @@ variable {R A G V : Type*} [CommRing R] [Ring A] [Algebra R A] [Monoid G] [AddCo
 
 namespace Representation
 
-/-- **Base change only sees the reduction modulo a vanishing scalar.** If `r : R` maps to `0` in
-the `R`-algebra `A`, the base change of the quotient map `V → V ⧸ rV` is an equivalence
-`A ⊗[R] V ≃ A ⊗[R] (V ⧸ rV)` between the base changes of `ρ` and of its reduction
-`ρ.quotSMulTop r`. For `R = ℤ` and `A` of characteristic `ℓ`, the reduction `A ⊗[ℤ] V` of a
-`G`-module is that of `V ⧸ ℓV`. -/
+/-- *Base change only sees the reduction modulo a vanishing scalar.* If $`r : R` maps to $`0` in the
+{lean}`R`-algebra {lean}`A`, the base change of the quotient map $`V \to V / rV` is an equivalence
+$`A \otimes_R V \simeq A \otimes_R (V / rV)` between the base changes of {lean}`ρ` and of its
+reduction {lean}`ρ.quotSMulTop r`. For $`R = \mathbb{Z}` and {lean}`A` of characteristic
+$`\mathcal{l}`, the reduction $`A \otimes_{\mathbb{Z}} V` of a {lean}`G`-module is that of
+$`V / \ell V`. -/
 noncomputable def baseChangeQuotSMulTopEquiv
     (ρ : Representation R G V) {r : R} (hr : algebraMap R A r = 0) :
     (baseChange A ρ).Equiv (baseChange A (ρ.quotSMulTop r)) :=
@@ -689,15 +714,15 @@ noncomputable def baseChangeQuotSMulTopEquiv
     ext v
     simp
 
-/-- `Representation.baseChangeQuotSMulTopEquiv` reduces the second factor of a pure tensor. -/
+/-- {name}`Representation.baseChangeQuotSMulTopEquiv` reduces the second factor of a pure tensor. -/
 @[simp]
 theorem baseChangeQuotSMulTopEquiv_tmul (ρ : Representation R G V)
     {r : R} (hr : algebraMap R A r = 0) (a : A) (v : V) :
     ρ.baseChangeQuotSMulTopEquiv hr (a ⊗ₜ[R] v) = a ⊗ₜ[R] Submodule.Quotient.mk v :=
   (rfl)
 
-/-- The inverse of `Representation.baseChangeQuotSMulTopEquiv` lifts the second factor of a pure
-tensor along the quotient map. -/
+/-- The inverse of {name}`Representation.baseChangeQuotSMulTopEquiv` lifts the second factor of a
+pure tensor along the quotient map. -/
 @[simp]
 theorem baseChangeQuotSMulTopEquiv_symm_tmul
     (ρ : Representation R G V) {r : R} (hr : algebraMap R A r = 0) (a : A) (v : V) :
@@ -719,9 +744,9 @@ variable {W : Type*} [AddCommGroup W] [Module K W]
 
 namespace Representation
 
-/-- **The intertwining defect of a base-changed map is the base change of its defect**: the
-intertwining defect at `g` of `f.baseChange L` for the base-changed representations is the base
-change of the defect of `f`. -/
+/-- *The intertwining defect of a base-changed map is the base change of its defect*: the
+intertwining defect at {lean}`g` of {lean}`f.baseChange L` for the base-changed representations is
+the base change of the defect of {lean}`f`. -/
 theorem intertwiningDefectAt_baseChange (ρ : Representation K G V) (σ : Representation K G W)
     (g : G) (f : V →ₗ[K] W) :
     intertwiningDefectAt (baseChange L ρ) (baseChange L σ) g (f.baseChange L)
@@ -729,10 +754,10 @@ theorem intertwiningDefectAt_baseChange (ρ : Representation K G V) (σ : Repres
   rw [intertwiningDefectAt_apply, intertwiningDefectAt_apply, LinearMap.baseChange_sub,
     LinearMap.baseChange_comp, LinearMap.baseChange_comp, baseChange_apply, baseChange_apply]
 
-/-- The **intertwining defect** of a linear map `f : V →ₗ[K] W`: the family
-`g ↦ σ g ∘ₗ f - f ∘ₗ ρ g`, whose vanishing is exactly the intertwining condition. Writing the
-intertwiner space as the kernel of a single linear map is what makes it visibly compatible with
-base change, `L` being flat over `K`. -/
+/-- The *intertwining defect* of a linear map $`f`, $`K`-linear from $`V` to $`W`: the family
+$`g \mapsto \sigma(g) \circ f - f \circ \rho(g)`, whose vanishing is exactly the intertwining
+condition. Writing the intertwiner space as the kernel of a single linear map is what makes it
+visibly compatible with base change, $`L` being flat over {lean}`K`. -/
 private def intertwiningDefect (ρ : Representation K G V) (σ : Representation K G W) :
     (V →ₗ[K] W) →ₗ[K] (G → (V →ₗ[K] W)) :=
   LinearMap.pi (intertwiningDefectAt ρ σ)
@@ -755,9 +780,10 @@ private def intertwiningMapEquivKerDefect (ρ : Representation K G V)
   left_inv _ := rfl
   right_inv _ := rfl
 
-/-- The identification `L ⊗[K] Hom_K(V, W) ≃ Hom_L(L ⊗ V, L ⊗ W)` carries the scalar extension
-of the intertwining defect at `g` to the intertwining defect at `g` of the base-changed
-representations. -/
+/-- The identification
+$`L \otimes_{K} \operatorname{Hom}_K(V, W) \simeq \operatorname{Hom}_L(L \otimes V, L \otimes W)`
+carries the scalar extension of the intertwining defect at {lean}`g` to the intertwining defect at
+{lean}`g` of the base-changed representations. -/
 theorem intertwiningDefectAt_homBaseChangeEquiv [Module.Projective K V] [Module.Finite K V]
     (ρ : Representation K G V) (σ : Representation K G W) (g : G) (x : L ⊗[K] (V →ₗ[K] W)) :
     intertwiningDefectAt (baseChange L ρ) (baseChange L σ) g
@@ -809,7 +835,7 @@ private theorem comap_ker_intertwiningDefect_baseChange [Finite G]
 
 /-- Flat scalar extension commutes with the intertwiner space for a finite monoid and a finite
 free source module. On pure tensors this is scalar multiplication of the base-changed
-intertwining map (`Representation.intertwiningMapBaseChangeEquiv_tmul`). -/
+intertwining map ({forward}`Representation.intertwiningMapBaseChangeEquiv_tmul`). -/
 noncomputable def intertwiningMapBaseChangeEquiv
     [Module.Flat K L] [Finite G]
     (ρ : Representation K G V) (σ : Representation K G W) :
@@ -856,9 +882,11 @@ variable {W : Type*} [AddCommGroup W] [Module K W]
 
 namespace Representation
 
-/-- **Scalar extension commutes with the representation on `Hom`.** For `V` finite projective, the
-identification `L ⊗_K Hom_K(V, W) ≃ Hom_L(L ⊗_K V, L ⊗_K W)` intertwines the scalar extension of
-`linHom ρ σ` with `linHom` of the scalar extensions. -/
+/-- *Scalar extension commutes with the representation on $`\operatorname{Hom}`.* For {lean}`V`
+finite projective, the identification
+$`L \otimes_K \operatorname{Hom}_K(V, W) \simeq \operatorname{Hom}_L(L \otimes_K V, L \otimes_K W)`
+intertwines the scalar extension of {lean}`linHom ρ σ` with {name}`linHom` of the scalar extensions.
+-/
 noncomputable def baseChangeLinHomEquiv [Module.Projective K V] [Module.Finite K V]
     (ρ : Representation K G V) (σ : Representation K G W) :
     (baseChange L (linHom ρ σ)).Equiv (linHom (baseChange L ρ) (baseChange L σ)) :=
@@ -869,8 +897,8 @@ noncomputable def baseChangeLinHomEquiv [Module.Projective K V] [Module.Finite K
       ext v
       simp [IsBaseChange.equiv_tmul, linHom_apply, LinearMap.baseChange_comp]
 
-/-- `Representation.baseChangeLinHomEquiv` sends `a ⊗ f` to `a` times the scalar extension of
-`f`. -/
+/-- {name}`Representation.baseChangeLinHomEquiv` sends $`a \otimes f` to {lean}`a` times the scalar
+extension of {lean}`f`. -/
 @[simp]
 theorem baseChangeLinHomEquiv_tmul [Module.Projective K V] [Module.Finite K V]
     (ρ : Representation K G V) (σ : Representation K G W) (a : L) (f : V →ₗ[K] W) :
@@ -890,12 +918,12 @@ section PermutationModule
 variable (R : Type*) [CommSemiring R] (A : Type*) [Semiring A] [Algebra R A]
   (G : Type*) [Monoid G] (X : Type*) [MulAction G X]
 
-/-- **The base change of a permutation representation is the permutation representation over the
-target ring**: extending the scalars of `R[X]` along the structure map `R → A` of an
-`R`-algebra `A` gives `A[X]`, equivariantly for a monoid acting on `X`. Nothing is asked of that
-structure map — `A` need not contain `R` — beyond its being an `R`-algebra. Both sides are free on
-the basis `X` and the identification matches those basis vectors, which the two actions permute in
-the same way. -/
+/-- *The base change of a permutation representation is the permutation representation over the
+target ring*: extending the scalars of $`R[X]` along the structure map $`R \to A` of an
+{lean}`R`-algebra {lean}`A` gives $`A[X]`, equivariantly for a monoid acting on {lean}`X`. Nothing
+is asked of that structure map — {lean}`A` need not contain {lean}`R` — beyond its being an
+{lean}`R`-algebra. Both sides are free on the basis {lean}`X` and the identification matches those
+basis vectors, which the two actions permute in the same way. -/
 noncomputable def baseChangeOfMulActionEquiv :
     (Representation.baseChange A (Representation.ofMulAction R G X)).Equiv
       (Representation.ofMulAction A G X) :=
@@ -914,7 +942,7 @@ noncomputable def baseChangeOfMulActionEquiv :
 
 variable {R A X}
 
-/-- `TauCeti.baseChangeOfMulActionEquiv` on the pure tensors spanning the scalar extension. -/
+/-- {name}`TauCeti.baseChangeOfMulActionEquiv` on the pure tensors spanning the scalar extension. -/
 @[simp]
 theorem baseChangeOfMulActionEquiv_tmul_single (a : A) (x : X) (r : R) :
     baseChangeOfMulActionEquiv R A G X (a ⊗ₜ[R] MonoidAlgebra.single x r)
@@ -933,8 +961,9 @@ theorem baseChangeOfMulActionEquiv_tmul_single (a : A) (x : X) (r : R) :
   rw [ht, map_smul, h]
   simp only [MonoidAlgebra.smul_single', mul_one]
 
-/-- `TauCeti.baseChangeOfMulActionEquiv` carries the element of `A[X]` supported at `x` with
-coefficient `a` back to the pure tensor `a ⊗ₜ single x 1`; at `a = 1` this matches the two bases. -/
+/-- {name}`TauCeti.baseChangeOfMulActionEquiv` carries the element of $`A[X]` supported at {lean}`x`
+with coefficient {lean}`a` back to the pure tensor $`a \otimes \operatorname{single}(x, 1)`; at
+$`a = 1` this matches the two bases. -/
 @[simp]
 theorem baseChangeOfMulActionEquiv_symm_single (a : A) (x : X) :
     (baseChangeOfMulActionEquiv R A G X).symm (MonoidAlgebra.single x a)
@@ -944,8 +973,8 @@ theorem baseChangeOfMulActionEquiv_symm_single (a : A) (x : X) :
     rw [baseChangeOfMulActionEquiv_tmul_single, one_smul]
   rw [← h, Representation.Equiv.symm_apply_apply]
 
-/-- On `1 ⊗ x` the identification `A ⊗_R R[G] ≅ A[G]` extends the coefficients of `x` along the
-structure map `R → A`. -/
+/-- On $`1 \otimes x` the identification $`A \otimes_R R[G] \cong A[G]` extends the coefficients of
+{lean}`x` along the structure map $`R \to A`. -/
 theorem baseChangeOfMulActionEquiv_one_tmul (x : MonoidAlgebra R G) :
     baseChangeOfMulActionEquiv R A G G (1 ⊗ₜ x) =
       MonoidAlgebra.mapAlgHom G (Algebra.ofId R A) x := by
@@ -954,8 +983,8 @@ theorem baseChangeOfMulActionEquiv_one_tmul (x : MonoidAlgebra R G) :
   | add x y hx hy => rw [TensorProduct.tmul_add, map_add, hx, hy, map_add]
   | single g r => simp [Algebra.smul_def]
 
-/-- The identification `A ⊗_R R[X] ≅ A[X]` maps `1 ⊗ v` to `v` with its coefficients mapped to
-`A`. -/
+/-- The identification $`A \otimes_R R[X] \cong A[X]` maps $`1 \otimes v` to {lean}`v` with its
+coefficients mapped to {lean}`A`. -/
 @[simp]
 theorem coeff_baseChangeOfMulActionEquiv_one_tmul (v : MonoidAlgebra R X) (x : X) :
     (baseChangeOfMulActionEquiv R A G X (1 ⊗ₜ v)).coeff x = algebraMap R A (v.coeff x) := by
@@ -980,11 +1009,13 @@ attribute [local instance] Finsupp.comapSMul Finsupp.comapMulAction Finsupp.coma
 variable (R : Type*) [CommSemiring R] (A : Type*) [Semiring A] [Algebra R A]
   (G : Type*) [Monoid G] (X : Type*) [MulAction G X]
 
-/-- **The base change of a permutation module is a permutation representation.** At `R = ℤ` this
-says that extending the scalars of the permutation lattice `ℤ[X] = X →₀ ℤ` along `ℤ → A` gives the
-permutation representation `A[X]`: the reduction of `ℤ[X]` modulo a prime is `k[X]`, and its
-rationalization is `ℚ[X]`. It is `TauCeti.ofDistribMulActionComapEquiv` base-changed along
-`Representation.Equiv.baseChange` and followed by `TauCeti.baseChangeOfMulActionEquiv`. -/
+/-- *The base change of a permutation module is a permutation representation.* At $`R = \mathbb{Z}`
+this says that extending the scalars of the permutation lattice
+$`\mathbb{Z}[X] = X \to_0 \mathbb{Z}` along $`\mathbb{Z} \to A` gives the permutation representation
+$`A[X]`: the reduction of $`\mathbb{Z}[X]` modulo a prime is $`k[X]`, and its rationalization is
+$`\mathbb{Q}[X]`. It is {name}`TauCeti.ofDistribMulActionComapEquiv` base-changed along
+{name}`Representation.Equiv.baseChange` and followed by {name}`TauCeti.baseChangeOfMulActionEquiv`.
+-/
 noncomputable def baseChangeComapEquiv :
     (Representation.baseChange A
         (Representation.ofDistribMulAction R G (X →₀ R))).Equiv
@@ -993,7 +1024,7 @@ noncomputable def baseChangeComapEquiv :
 
 variable {R A X}
 
-/-- `TauCeti.baseChangeComapEquiv` on the pure tensors spanning the scalar extension. -/
+/-- {name}`TauCeti.baseChangeComapEquiv` on the pure tensors spanning the scalar extension. -/
 @[simp]
 theorem baseChangeComapEquiv_tmul_single (a : A) (x : X) (r : R) :
     baseChangeComapEquiv R A G X (a ⊗ₜ[R] Finsupp.single x r)
@@ -1002,8 +1033,8 @@ theorem baseChangeComapEquiv_tmul_single (a : A) (x : X) (r : R) :
     Representation.Equiv.baseChange_tmul, ofDistribMulActionComapEquiv_apply,
     MonoidAlgebra.ofCoeff_single, baseChangeOfMulActionEquiv_tmul_single]
 
-/-- `TauCeti.baseChangeComapEquiv` carries the element of `A[X]` supported at `x` with coefficient
-`a` back to the pure tensor `a ⊗ₜ single x 1`. -/
+/-- {name}`TauCeti.baseChangeComapEquiv` carries the element of $`A[X]` supported at {lean}`x` with
+coefficient {lean}`a` back to the pure tensor $`a \otimes \operatorname{single}(x, 1)`. -/
 @[simp]
 theorem baseChangeComapEquiv_symm_single (a : A) (x : X) :
     (baseChangeComapEquiv R A G X).symm (MonoidAlgebra.single x a)
@@ -1026,8 +1057,8 @@ universe u v
 variable {k : Type u} (k' : Type u) [CommRing k] [CommRing k'] [Algebra k k']
   {G : Type v} [Monoid G]
 
-/-- **Base change of an equivariant map.** An equivariant map `V → W` extends to the equivariant
-map `k' ⊗[k] V → k' ⊗[k] W` that acts on the second factor. -/
+/-- *Base change of an equivariant map.* An equivariant map $`V \to W` extends to the equivariant
+map $`k' \otimes_{k} V \to k' \otimes_{k} W` that acts on the second factor. -/
 noncomputable def baseChangeFDRepHom {V W : FDRep k G} (φ : V ⟶ W) :
     (FDRep.of (Representation.baseChange k' V.ρ) : FDRep k' G) ⟶
       FDRep.of (Representation.baseChange k' W.ρ) where
@@ -1049,13 +1080,14 @@ theorem baseChangeFDRepHom_hom_hom_hom {V W : FDRep k G} (φ : V ⟶ W) :
 -- `LinearMap.baseChange_eq_lTensor`. This is the reading
 -- `TauCeti.shortExact_map_baseChangeFDRep` needs, the flatness lemmas being stated for
 -- `LinearMap.lTensor`.
-/-- **The function underlying the base change of an equivariant map is `LinearMap.lTensor k'`** of
-the function underlying it, the two maps differing only in the ring they are linear over. -/
+/-- *The function underlying the base change of an equivariant map is {name}`LinearMap.lTensor`
+applied to $`k'`* of the function underlying it, the two maps differing only in the ring they are
+linear over. -/
 theorem coe_baseChangeFDRepHom_hom_hom_hom {V W : FDRep k G} (φ : V ⟶ W) :
     ⇑(baseChangeFDRepHom k' φ).hom.hom.hom = ⇑(LinearMap.lTensor k' φ.hom.hom.hom) := by
   rw [baseChangeFDRepHom_hom_hom_hom, LinearMap.baseChange_eq_lTensor]
 
-/-- **Base change of equivariant maps is additive.** -/
+/-- *Base change of equivariant maps is additive.* -/
 theorem baseChangeFDRepHom_add {V W : FDRep k G} (φ ψ : V ⟶ W) :
     baseChangeFDRepHom k' (φ + ψ) = baseChangeFDRepHom k' φ + baseChangeFDRepHom k' ψ :=
   Action.hom_ext _ _ <| FGModuleCat.hom_ext <| by simp [LinearMap.baseChange_add]
@@ -1064,10 +1096,9 @@ theorem baseChangeFDRepHom_add {V W : FDRep k G} (φ ψ : V ⟶ W) :
 -- `(baseChangeFDRep k').obj`, so `TauCeti.baseChangeFDRep_map` does not even typecheck against an
 -- opaque `obj`. The body of `TauCeti.baseChangeFDRepHom` remains unexposed, with its underlying
 -- linear map described by `TauCeti.baseChangeFDRepHom_hom_hom_hom`.
-/-- **Scalar extension as a functor on finitely generated representations.** Over commutative
-rings, it sends a representation `V` of `G` over `k` to `k' ⊗[k] V` with `g` acting by
-`1 ⊗ V.ρ g`, and an
-equivariant map to its base change. -/
+/-- *Scalar extension as a functor on finitely generated representations.* Over commutative rings,
+it sends a representation $`V` of {lean}`G` over {lean}`k` to $`k' \otimes_{k} V` with $`g` acting
+by $`1 \otimes \rho_V(g)`, and an equivariant map to its base change. -/
 @[expose]
 noncomputable def baseChangeFDRep : FDRep k G ⥤ FDRep k' G where
   obj V := FDRep.of (Representation.baseChange k' V.ρ)
@@ -1094,7 +1125,8 @@ theorem baseChangeFDRep_map {V W : FDRep k G} (φ : V ⟶ W) :
 instance : (baseChangeFDRep (k := k) k' (G := G)).Additive where
   map_add {_ _ φ ψ} := baseChangeFDRepHom_add k' φ ψ
 
-/-- **The tensor unit is preserved**: `k' ⊗[k] k` is the trivial representation on `k'`. -/
+/-- *The tensor unit is preserved*: $`k' \otimes_{k} k` is the trivial representation on {lean}`k'`.
+-/
 noncomputable def baseChangeFDRepUnitIso :
     (FDRep.of (Representation.baseChange k' (𝟙_ (FDRep k G)).ρ) : FDRep k' G) ≅
       𝟙_ (FDRep k' G) :=
@@ -1104,8 +1136,8 @@ noncomputable def baseChangeFDRepUnitIso :
     | tmul a x => simp
     | add x y _ _ => simp_all
 
-/-- **Tensor products are preserved**: extending the scalars of a tensor product of
-representations gives the tensor product over `k'` of the extensions. -/
+/-- *Tensor products are preserved*: extending the scalars of a tensor product of
+representations gives the tensor product over {lean}`k'` of the extensions. -/
 noncomputable def baseChangeFDRepTensorIso (X Y : FDRep k G) :
     (FDRep.of (Representation.baseChange k' (X ⊗ Y).ρ) : FDRep k' G) ≅
       FDRep.of (Representation.baseChange k' X.ρ) ⊗
@@ -1130,7 +1162,7 @@ end TauCeti
 
 end BaseChangeConstructions
 
-/-! ### `ZMod n`-representations as their own reductions -/
+/-! ### {forward_lean}`ZMod n`-representations as their own reductions -/
 
 open TensorProduct
 
@@ -1138,10 +1170,11 @@ namespace Representation
 
 variable {n : ℕ} {G : Type*} [Monoid G] {W : Type*} [AddCommGroup W] [Module (ZMod n) W]
 
-/-- **The reduction of a `ZMod n`-module is itself**: `r ⊗ w ↦ r • w` is a `G`-equivariant
-`ZMod n`-linear isomorphism `ZMod n ⊗_ℤ W ≃ W` for every representation `ρ` of `G` over
-`ZMod n`. It is Mathlib's `TensorProduct.lidOfCompatibleSMul`, which applies because every element
-of `ZMod n` is the image of an integer. -/
+/-- *The reduction of a {lean}`ZMod n`-module is itself*: $`r \otimes w \mapsto r \cdot w` is a
+{lean}`G`-equivariant {lean}`ZMod n`-linear isomorphism
+$`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} W \simeq W` for every representation {lean}`ρ` of
+{lean}`G` over {lean}`ZMod n`. It is Mathlib's {name}`TensorProduct.lidOfCompatibleSMul`, which
+applies because every element of {lean}`ZMod n` is the image of an integer. -/
 noncomputable def baseChangeRestrictScalarsIntEquiv (ρ : Representation (ZMod n) G W) :
     (baseChange (ZMod n) (ρ.restrictScalars ℤ)).Equiv ρ :=
   haveI : CompatibleSMul ℤ (ZMod n) (ZMod n) W :=
@@ -1150,7 +1183,8 @@ noncomputable def baseChangeRestrictScalarsIntEquiv (ρ : Representation (ZMod n
     ext w
     simp [TensorProduct.lidOfCompatibleSMul_tmul, baseChange_apply]
 
-/-- The equivalence `ZMod n ⊗_ℤ W ≃ W` is the scalar multiplication on pure tensors. -/
+/-- The equivalence $`\operatorname{ZMod}(n) \otimes_{\mathbb{Z}} W \simeq W` is the scalar
+multiplication on pure tensors. -/
 @[simp]
 theorem baseChangeRestrictScalarsIntEquiv_tmul (ρ : Representation (ZMod n) G W) (r : ZMod n)
     (w : W) : ρ.baseChangeRestrictScalarsIntEquiv (r ⊗ₜ w) = r • w := by

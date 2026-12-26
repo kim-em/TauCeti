@@ -10,11 +10,13 @@ import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Restriction
 import Mathlib.GroupTheory.Nilpotent
 import TauCeti.GroupTheory.Solvable.Composition.Series
 
-/-!
-# Restriction of Glauberman lifts for `p`-groups
+set_option doc.verso true
 
-For a finite `p`-group acting coprimely on a finite group, the character lifted along any
-composition series restricts to the original irreducible character, up to sign, modulo `p`
+/-!
+# Restriction of Glauberman lifts for $`p`-groups
+
+For a finite $`p`-group acting coprimely on a finite group, the character lifted along any
+composition series restricts to the original irreducible character, up to sign, modulo $`p`
 times a genuine character. The representation supplying the remainder may be zero.
 
 The formula is independent of any normality of the series terms in the whole acting group.
@@ -25,7 +27,7 @@ It is the multiplicity characterization used to compare composition-series const
 The formal proof is adapted from Tau Ceti PR #61651
 (https://github.com/TauCetiProject/TauCeti/pull/61651), by the Tau Ceti contributors.
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Theorem 4 (a), p. 1478.
 -/
 
@@ -38,8 +40,8 @@ namespace TauCeti
 variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Group S]
   [MulDistribMulAction S Γ] [Finite Γ] {p : ℕ} [Fact p.Prime]
 
-/-- For a cyclic `p`-group factor `T/(U ∩ T)`, a single inverse-correspondence step restricts to
-the input character up to sign and `p` times a character of `C_Γ(T)`. -/
+/-- For a cyclic {lean}`p`-group factor $`T/(U \cap T)`, a single inverse-correspondence step
+restricts to the input character up to sign and {lean}`p` times a character of $`C_{\Gamma}(T)`. -/
 theorem glaubermanStep_exists_sub_smul_eq_nsmul_character {U T : Subgroup S} [Finite T]
     [(U.subgroupOf T).Normal] [IsCyclic (T ⧸ U.subgroupOf T)]
     (hA : IsPGroup p (T ⧸ U.subgroupOf T)) (hcop : (Nat.card Γ).Coprime (Nat.card T))
@@ -120,9 +122,9 @@ private theorem glaubermanStage_exists_sub_smul_eq_nsmul_virtualCharacter
     simp only [f₀, Function.comp_apply, Pi.mul_apply, Pi.intCast_apply]
     linear_combination hx₀ + ((ε₀ : ℤ) : k) * hx₁
 
-/-- **Glauberman's restriction formula for a `p`-group** (Glauberman 1968, Theorem 4 (a)).
-For any composition series of a finite `p`-group acting coprimely, the restriction of its
-Glauberman lift differs from a signed copy of the input irreducible character by `p` times
+/-- *Glauberman's restriction formula for a {lean}`p`-group* (Glauberman 1968, Theorem 4 (a)).
+For any composition series of a finite {lean}`p`-group acting coprimely, the restriction of its
+Glauberman lift differs from a signed copy of the input irreducible character by {lean}`p` times
 a genuine character. The remainder is allowed to be zero. -/
 theorem glaubermanLift_exists_sub_smul_eq_nsmul_character
     (hS : IsPGroup p S) (hcop : (Nat.card Γ).Coprime (Nat.card S))

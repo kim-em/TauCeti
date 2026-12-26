@@ -9,56 +9,63 @@ public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.WithoutSerre
 
 import Mathlib.RingTheory.Coalgebra.MonoidAlgebra
 import TauCeti.Algebra.MonoidAlgebra.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The triangular decomposition of the quantized enveloping algebra without Serre relations
 
-Let `D` be a symmetrizable Cartan datum, `q ≠ 0` an element of a field `K`, and
-`U' = QuantizedEnvelopingAlgebra.WithoutSerre D q` the algebra with generators `Eᵢ`, `Fᵢ`, `K_y`
-subject only to the torus and mixed relations. Let `T = K⟨θᵢ : i ∈ ι⟩` be the free algebra on the
-simple generators. This file proves that the triangular map
+Let $`D` be a symmetrizable Cartan datum, $`q \ne 0` an element of a field $`K`, and
+$`U'` = {name}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre` of $`D` and $`q`, the algebra with
+generators $`E_i`, $`F_i`, $`K_y` subject only to the torus and mixed relations. Let
+$`T = K\langle\theta_i : i \in \iota\rangle` be the free algebra on the simple generators. This file
+proves that the triangular map
 
-  `T ⊗ K[Y] ⊗ T → U'`,  `x ⊗ e_w ⊗ z ↦ x(F) K_w z(E)`
+  $`T \otimes K[Y] \otimes T \to U'`,  $`x \otimes e_w \otimes z \mapsto x(F) K_w z(E)`
 
-is a linear isomorphism: as a vector space, `U'` is the tensor product of the free algebra in the
-`Fᵢ`, the group algebra of the full torus, and the free algebra in the `Eᵢ`.
+is a linear isomorphism: as a vector space, $`U'` is the tensor product of the free algebra in the
+$`F_i`, the group algebra of the full torus, and the free algebra in the $`E_i`.
 
-The inverse is the orbit map `u ↦ u · (1 ⊗ e_0 ⊗ 1)` of a representation of `U'` on
-`V = T ⊗ K[Y] ⊗ T`. Writing `sᵧ` for the diagonal scaling `θⱼ ↦ q^(-⟨αⱼ, y⟩) θⱼ` of `T`, and
-`Lᵢ`, `Rᵢ` for the left and right skew derivatives for the bicharacter `cartanBraiding D q`:
+The inverse is the orbit map $`u \mapsto u \cdot (1 \otimes e_0 \otimes 1)` of a representation of
+$`U'` on $`V = T \otimes K[Y] \otimes T`. Writing {forward_lean}`sᵧ` for the diagonal scaling
+$`\theta_j \mapsto q^{-\langle\alpha_j, y\rangle} \theta_j` of $`T`, and $`L_i`, $`R_i` for the left
+and right skew derivatives for the bicharacter $`\operatorname{cartanBraiding}(D, q)`:
 
-* `Fⱼ (x ⊗ e_w ⊗ z) = θⱼ x ⊗ e_w ⊗ z`;
-* `K_y (x ⊗ e_w ⊗ z) = sᵧ x ⊗ e_(y + w) ⊗ z`;
-* `Eᵢ (x ⊗ e_w ⊗ z) = (sᵢ Lᵢ x ⊗ e_(dᵢhᵢ + w) ⊗ z - Rᵢ x ⊗ e_(-dᵢhᵢ + w) ⊗ z) / (qᵢ - qᵢ⁻¹)
-  + q^(-⟨αᵢ, w⟩) x ⊗ e_w ⊗ θᵢ z`, with `sᵢ = s_(dᵢhᵢ)`.
+* $`F_j (x \otimes e_w \otimes z) = \theta_j x \otimes e_w \otimes z`;
+* $`K_y (x \otimes e_w \otimes z) = s_y x \otimes e_{y + w} \otimes z`;
+* $`E_i (x \otimes e_w \otimes z) = (s_i L_i x \otimes e_{d_i h_i + w} \otimes z - R_i x \otimes e_{-d_i h_i + w} \otimes z) / (q_i - q_i^{-1}) + q^{-\langle \alpha_i, w \rangle} x \otimes e_w \otimes \theta_i z`,
+  with $`s_i = s_{d_ih_i}`.
 
 These formulas are forced by the commutator formula
-`[Eᵢ, x(F)] = (Kᵢ Lᵢ(x)(F) - Rᵢ(x)(F) Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)` (`TauCeti.lift_mul_sub_mul_lift`), which
-also shows that the triangular map intertwines this action with left multiplication on `U'`. Hence
-the triangular map composed with the orbit map is the identity of `U'`, and evaluating on
-`x ⊗ e_w ⊗ z` shows that the orbit map composed with the triangular map is the identity of `V`.
+$`[E_i, x(F)] = (K_i L_i(x)(F) - R_i(x)(F) K_i^{-1}) / (q_i - q_i^{-1})`
+({name}`TauCeti.lift_mul_sub_mul_lift`), which also shows that the triangular map intertwines this
+action with left multiplication on $`U'`. Hence the triangular map composed with the orbit map is
+the identity of $`U'`, and evaluating on $`x \otimes e_w \otimes z` shows that the orbit map
+composed with the triangular map is the identity of $`V`.
 
-At `q = 0` the relation `K_y Eᵢ K_(-y) = q^⟨αᵢ, y⟩ Eᵢ` forces `Eᵢ = 0`, so the hypothesis `q ≠ 0` is
-needed.
+At $`q = 0` the relation $`K_y E_i K_{-y} = q^{\langle \alpha_i, y \rangle} E_i` forces $`E_i = 0`,
+so the hypothesis $`q \ne 0` is needed.
 
 ## Main definitions
 
-* `TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularRep`: the representation of `U'` on
-  `T ⊗ K[Y] ⊗ T`.
-* `TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularEquiv`: the triangular map as a linear
-  equivalence `T ⊗ K[Y] ⊗ T ≃ₗ[K] U'`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularRep`: the representation of
+  $`U'` on $`T \otimes K[Y] \otimes T`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularEquiv`: the triangular map as
+  a linear equivalence $`T \otimes K[Y] \otimes T \simeq_{K} U'`.
 
 ## Main results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularMap_bijective`: the triangular map
-  `T ⊗ K[Y] ⊗ T → U'` is bijective for `q ≠ 0`.
-* `TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.torusAlgHom_injective`,
-  `negativeAlgHom_injective`, `positiveAlgHom_injective`: the three factors embed into `U'` (the
-  torus for every `q`).
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.triangularMap_bijective`: the triangular
+  map $`T \otimes K[Y] \otimes T \to U'` is bijective for $`q \ne 0`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.torusAlgHom_injective`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.negativeAlgHom_injective)}`negativeAlgHom_injective`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre.positiveAlgHom_injective)}`positiveAlgHom_injective`:
+  the three factors embed into $`U'` (the torus for every $`q`).
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §3.2.
 * I. Heckenberger, *Lusztig isomorphisms for Drinfel'd doubles of bosonizations of Nichols
   algebras of diagonal type*, J. Algebra 323 (2010), Proposition 4.14 and Lemma 4.15.
@@ -80,14 +87,15 @@ namespace WithoutSerre
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
   (D : CartanDatum ι X Y) (q : K)
 
-/-! ### The module `T ⊗ K[Y] ⊗ T` -/
+/-! ### The module $`T \otimes K[Y] \otimes T` -/
 
-/-- The module `T ⊗ K[Y] ⊗ T` on which `U'` acts, for the free algebra `T` on the simple
-generators. -/
+/-- The module $`T \otimes K[Y] \otimes T` on which $`U'` acts, for the free algebra $`T` on the
+simple generators. -/
 abbrev TriangularModule (K ι Y : Type*) [CommSemiring K] : Type _ :=
   FreeAlgebra K ι ⊗[K] (AddMonoidAlgebra K Y ⊗[K] FreeAlgebra K ι)
 
-/-- The diagonal operator `e_w ↦ q^(-⟨αᵢ, w⟩) e_w` of `K[Y]`, by which `Eᵢ` moves past `K_w`. -/
+/-- The diagonal operator $`e_w \mapsto q^{-\langle\alpha_i, w\rangle} e_w` of $`K[Y]`, by which
+$`E_i` moves past $`K_w`. -/
 def torusTwist (i : ι) : AddMonoidAlgebra K Y →ₗ[K] AddMonoidAlgebra K Y :=
   Finsupp.linearCombination K
       (fun w => q ^ (-D.pairing (D.root i) w) • AddMonoidAlgebra.single w (1 : K)) ∘ₗ
@@ -99,13 +107,13 @@ theorem torusTwist_single (i : ι) (w : Y) (c : K) :
       q ^ (-D.pairing (D.root i) w) • AddMonoidAlgebra.single w c := by
   simp [torusTwist, mul_comm]
 
-/-- The operator `K_y (x ⊗ e_w ⊗ z) = sᵧ x ⊗ e_(y + w) ⊗ z`. -/
+/-- The operator $`K_y (x \otimes e_w \otimes z) = s_y x \otimes e_{y + w} \otimes z`. -/
 def triangularK (y : Y) : Module.End K (TriangularModule K ι Y) :=
   TensorProduct.map (diagScale (torusScale D q y)).toLinearMap
     ((LinearMap.mulLeft K (AddMonoidAlgebra.single y (1 : K))).rTensor _)
 
 omit [AddCommGroup Y] in
-/-- The operator `Fⱼ (x ⊗ e_w ⊗ z) = θⱼ x ⊗ e_w ⊗ z`. -/
+/-- The operator $`F_j (x \otimes e_w \otimes z) = \theta_j x \otimes e_w \otimes z`. -/
 def triangularF (j : ι) : Module.End K (TriangularModule K ι Y) :=
   (LinearMap.mulLeft K (FreeAlgebra.ι K j)).rTensor _
 
@@ -123,16 +131,16 @@ theorem triangularF_tmul (j : ι) (w : Y) (x z : FreeAlgebra K ι) :
       (FreeAlgebra.ι K j * x) ⊗ₜ (AddMonoidAlgebra.single w 1 ⊗ₜ z) := by
   simp [triangularF]
 
-/-! ### The defining relations on `T ⊗ K[Y] ⊗ T` -/
+/-! ### The defining relations on $`T \otimes K[Y] \otimes T` -/
 
-/-- `K_0 = 1` on `T ⊗ K[Y] ⊗ T`. -/
+/-- $`K_0 = 1` on $`T \otimes K[Y] \otimes T`. -/
 @[simp]
 theorem triangularK_zero : triangularK D q 0 = (1 : Module.End K (TriangularModule K ι Y)) := by
   refine AddMonoidAlgebra.ext_threefold' fun x w z => ?_
   simp
 
 variable {q} in
-/-- `K_y K_z = K_(y + z)` on `T ⊗ K[Y] ⊗ T`. -/
+/-- $`K_y K_z = K_{y + z}` on $`T \otimes K[Y] \otimes T`. -/
 theorem triangularK_mul_triangularK (hq : q ≠ 0) (y z : Y) :
     triangularK D q y * triangularK D q z =
       (triangularK D q (y + z) : Module.End K (TriangularModule K ι Y)) := by
@@ -153,7 +161,7 @@ private theorem diagScale_torusScale_neg (hq : q ≠ 0) (y : Y) (x : FreeAlgebra
   simpa using diagScale_torusScale_conj D hq y 1 x
 
 variable {q} in
-/-- `K_y Fⱼ K_(-y) = q^(-⟨αⱼ, y⟩) Fⱼ` on `T ⊗ K[Y] ⊗ T`. -/
+/-- $`K_y F_j K_{-y} = q^{-\langle\alpha_j, y\rangle} F_j` on $`T \otimes K[Y] \otimes T`. -/
 theorem triangularK_mul_triangularF_mul_triangularK_neg (hq : q ≠ 0) (y : Y) (j : ι) :
     triangularK D q y * triangularF j * triangularK D q (-y) =
       q ^ (-D.pairing (D.root j) y) •
@@ -165,8 +173,9 @@ section Representation
 
 variable [DecidableEq ι]
 
-/-- The operator `Eᵢ (x ⊗ e_w ⊗ z) = (sᵢ Lᵢ x ⊗ e_(dᵢhᵢ + w) ⊗ z - Rᵢ x ⊗ e_(-dᵢhᵢ + w) ⊗ z) /
-(qᵢ - qᵢ⁻¹) + q^(-⟨αᵢ, w⟩) x ⊗ e_w ⊗ θᵢ z`. -/
+/-- The operator
+$`E_i (x \otimes e_w \otimes z) = (s_i L_i x \otimes e_{d_i h_i + w} \otimes z - R_i x \otimes e_{-d_i h_i + w} \otimes z) / (q_i - q_i^{-1}) + q^{-\langle \alpha_i, w \rangle} x \otimes e_w \otimes \theta_i z`.
+-/
 def triangularE (i : ι) : Module.End K (TriangularModule K ι Y) :=
   (q ^ D.symmetrizer i - (q ^ D.symmetrizer i)⁻¹)⁻¹ •
       (TensorProduct.map
@@ -194,8 +203,9 @@ theorem triangularE_tmul (i : ι) (w : Y) (x z : FreeAlgebra K ι) :
 
 variable {q}
 
-/-- `K_y Eᵢ K_(-y) = q^⟨αᵢ, y⟩ Eᵢ` on `T ⊗ K[Y] ⊗ T`: the skew derivatives lower the degree by
-`αᵢ`, and `Eᵢ` multiplies the positive factor by `θᵢ`. -/
+/-- $`K_y E_i K_{-y} = q^{\langle \alpha_i, y \rangle} E_i` on $`T \otimes K[Y] \otimes T`: the skew
+derivatives lower the degree by $`\alpha_i`, and $`E_i` multiplies the positive factor by
+$`\theta_i`. -/
 theorem triangularK_mul_triangularE_mul_triangularK_neg (hq : q ≠ 0) (y : Y) (i : ι) :
     triangularK D q y * triangularE D q i * triangularK D q (-y) =
       q ^ D.pairing (D.root i) y •
@@ -211,8 +221,10 @@ theorem triangularK_mul_triangularE_mul_triangularK_neg (hq : q ≠ 0) (y : Y) (
     add_neg_cancel_left, smul_add, smul_sub, smul_smul]
   module
 
-/-- The mixed relation `Eᵢ Fⱼ - Fⱼ Eᵢ = δᵢⱼ (Kᵢ - Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)` on `T ⊗ K[Y] ⊗ T`, from the
-skew Leibniz rules `Lᵢ (θⱼ x) = δᵢⱼ x + χ i j θⱼ Lᵢ x` and `Rᵢ (θⱼ x) = θⱼ Rᵢ x + δᵢⱼ (χ i · x)`. -/
+/-- The mixed relation $`E_i F_j - F_j E_i = \delta_{ij} (K_i - K_i^{-1}) / (q_i - q_i^{-1})` on
+$`T \otimes K[Y] \otimes T`, from the skew Leibniz rules
+$`L_i(\theta_j x) = \delta_{ij} x + \chi(i, j) \theta_j L_i x` and
+$`R_i(\theta_j x) = \theta_j R_i x + \delta_{ij} (\chi(i) \cdot x)`. -/
 theorem triangularE_mul_triangularF_sub_triangularF_mul_triangularE (i j : ι) :
     triangularE D q i * triangularF j - triangularF j * triangularE D q i =
       if i = j then
@@ -239,10 +251,10 @@ theorem triangularE_mul_triangularF_sub_triangularF_mul_triangularE (i j : ι) :
       smul_zero]
     module
 
-/-! ### The representation of `U'` on `T ⊗ K[Y] ⊗ T` -/
+/-! ### The representation of $`U'` on $`T \otimes K[Y] \otimes T` -/
 
-/-- The operators `Eᵢ`, `Fⱼ`, `K_y` on `T ⊗ K[Y] ⊗ T` satisfy the torus and mixed relations, for
-`q ≠ 0`. -/
+/-- The operators $`E_i`, $`F_j`, $`K_y` on $`T \otimes K[Y] \otimes T` satisfy the torus and mixed
+relations, for $`q \ne 0`. -/
 def triangularTuple (hq : q ≠ 0) :
     GeneratorTuple D q (Module.End K (TriangularModule K ι Y)) where
   e := triangularE D q
@@ -257,9 +269,9 @@ def triangularTuple (hq : q ≠ 0) :
   commutator_ne hij := by
     simp [triangularE_mul_triangularF_sub_triangularF_mul_triangularE D, hij]
 
-/-- For `q ≠ 0`, the representation of `U'` on `T ⊗ K[Y] ⊗ T` in which `Fⱼ` multiplies the negative
-factor by `θⱼ`, `K_y` shifts the torus and scales, and `Eᵢ` acts by the skew derivatives on the
-negative factor and by `θᵢ` on the positive factor. -/
+/-- For $`q \ne 0`, the representation of $`U'` on $`T \otimes K[Y] \otimes T` in which $`F_j`
+multiplies the negative factor by $`\theta_j`, $`K_y` shifts the torus and scales, and $`E_i` acts
+by the skew derivatives on the negative factor and by $`\theta_i` on the positive factor. -/
 def triangularRep (hq : q ≠ 0) : WithoutSerre D q →ₐ[K] Module.End K (TriangularModule K ι Y) :=
   lift (triangularTuple D hq)
 
@@ -270,7 +282,7 @@ def triangularRep (hq : q ≠ 0) : WithoutSerre D q →ₐ[K] Module.End K (Tria
 @[simp] theorem triangularRep_k (hq : q ≠ 0) (y : Y) :
     triangularRep D hq (k D q y) = triangularK D q y := lift_k _ y
 
-/-- A word `x` in the `Fⱼ` acts by left multiplication on the negative factor. -/
+/-- A word {lean}`x` in the $`F_j` acts by left multiplication on the negative factor. -/
 theorem triangularRep_negativeAlgHom (hq : q ≠ 0) (x x' : FreeAlgebra K ι)
     (t : AddMonoidAlgebra K Y ⊗[K] FreeAlgebra K ι) :
     triangularRep D hq (negativeAlgHom D q x) (x' ⊗ₜ t) = (x * x') ⊗ₜ t := by
@@ -280,8 +292,8 @@ theorem triangularRep_negativeAlgHom (hq : q ≠ 0) (x x' : FreeAlgebra K ι)
   | mul x y hx hy => rw [map_mul, map_mul, mul_apply_eq_comp, hy, hx, mul_assoc]
   | add x y hx hy => simp [hx, hy, add_mul, add_tmul]
 
-/-- A word `z` in the `Eᵢ` acts on the vectors `1 ⊗ e_0 ⊗ z'` by left multiplication on the positive
-factor. -/
+/-- A word {lean}`z` in the $`E_i` acts on the vectors $`1 \otimes e_0 \otimes z'` by left
+multiplication on the positive factor. -/
 theorem triangularRep_positiveAlgHom (hq : q ≠ 0) (z z' : FreeAlgebra K ι) :
     triangularRep D hq (positiveAlgHom D q z) (1 ⊗ₜ (AddMonoidAlgebra.single 0 1 ⊗ₜ z')) =
       1 ⊗ₜ (AddMonoidAlgebra.single 0 1 ⊗ₜ (z * z')) := by
@@ -291,7 +303,8 @@ theorem triangularRep_positiveAlgHom (hq : q ≠ 0) (z z' : FreeAlgebra K ι) :
   | mul x y hx hy => rw [map_mul, map_mul, mul_apply_eq_comp, hy, hx, mul_assoc]
   | add x y hx hy => simp [hx, hy, add_mul, tmul_add]
 
-/-- The orbit map `u ↦ u · (1 ⊗ e_0 ⊗ 1)` inverts the triangular map on `x ⊗ e_w ⊗ z`. -/
+/-- The orbit map $`u \mapsto u \cdot (1 \otimes e_0 \otimes 1)` inverts the triangular map on
+$`x \otimes e_w \otimes z`. -/
 theorem triangularRep_triangularMap (hq : q ≠ 0) (x : FreeAlgebra K ι) (w : Y)
     (z : FreeAlgebra K ι) :
     triangularRep D hq (triangularMap D q (x ⊗ₜ (AddMonoidAlgebra.single w 1 ⊗ₜ z)))
@@ -301,9 +314,9 @@ theorem triangularRep_triangularMap (hq : q ≠ 0) (x : FreeAlgebra K ι) (w : Y
 
 end Representation
 
-/-! ### Moving `K_y` past words in the `Fⱼ` -/
+/-! ### Moving $`K_y` past words in the $`F_j` -/
 
-/-- `K_y x(F) = (sᵧ x)(F) K_y`. -/
+/-- $`K_y x(F) = (s_y x)(F) K_y`. -/
 theorem k_mul_negativeAlgHom (y : Y) (x : FreeAlgebra K ι) :
     k D q y * negativeAlgHom D q x =
       negativeAlgHom D q (diagScale (torusScale D q y) x) * k D q y := by
@@ -311,9 +324,9 @@ theorem k_mul_negativeAlgHom (y : Y) (x : FreeAlgebra K ι) :
   exact mul_lift_eq_lift_diagScale_mul (torusScale D q y)
     (fun j => by rw [k_mul_f, torusScale_apply]) x
 
-/-! ### Moving `K_y` past words in the `Eᵢ` -/
+/-! ### Moving $`K_y` past words in the $`E_i` -/
 
-/-- `z(E) K_y = K_y (sᵧ z)(E)`. -/
+/-- $`z(E) K_y = K_y (s_y z)(E)`. -/
 theorem positiveAlgHom_mul_k (y : Y) (z : FreeAlgebra K ι) :
     positiveAlgHom D q z * k D q y =
       k D q y * positiveAlgHom D q (diagScale (torusScale D q y) z) := by
@@ -325,8 +338,8 @@ theorem positiveAlgHom_mul_k (y : Y) (z : FreeAlgebra K ι) :
 
 variable {D q}
 
-/-- The triangular map intertwines `Fⱼ`, `K_y` and `Eᵢ` on `T ⊗ K[Y] ⊗ T` with left multiplication
-on `U'`, on the vectors `x ⊗ e_w ⊗ z`. -/
+/-- The triangular map intertwines $`F_j`, $`K_y` and $`E_i` on $`T \otimes K[Y] \otimes T` with
+left multiplication on $`U'`, on the vectors $`x \otimes e_w \otimes z`. -/
 private theorem triangularMap_triangularRep_generator_tmul [DecidableEq ι] (hq : q ≠ 0)
     (g : Generator ι Y) (x : FreeAlgebra K ι) (w : Y) (z : FreeAlgebra K ι) :
     triangularMap D q (triangularRep D hq (mkAlgHom D q (FreeAlgebra.ι K g))
@@ -348,8 +361,8 @@ private theorem triangularMap_triangularRep_generator_tmul [DecidableEq ι] (hq 
       torusAlgHom_single, one_smul]
     rw [← mul_assoc (k D q y), k_mul_negativeAlgHom, mul_assoc, k_mul_k_assoc]
 
-/-- The triangular map intertwines each generator's action on `T ⊗ K[Y] ⊗ T` with left
-multiplication on `U'`. -/
+/-- The triangular map intertwines each generator's action on $`T \otimes K[Y] \otimes T` with left
+multiplication on $`U'`. -/
 private theorem triangularMap_triangularRep_generator [DecidableEq ι] (hq : q ≠ 0)
     (g : Generator ι Y) (v : TriangularModule K ι Y) :
     triangularMap D q (triangularRep D hq (mkAlgHom D q (FreeAlgebra.ι K g)) v) =
@@ -359,8 +372,8 @@ private theorem triangularMap_triangularRep_generator [DecidableEq ι] (hq : q �
     (ψ := LinearMap.mulLeft K (mkAlgHom D q (FreeAlgebra.ι K g)) ∘ₗ triangularMap D q)
     (triangularMap_triangularRep_generator_tmul hq g)) v
 
-/-- The triangular map intertwines the representation of `U'` on `T ⊗ K[Y] ⊗ T` with left
-multiplication. -/
+/-- The triangular map intertwines the representation of $`U'` on $`T \otimes K[Y] \otimes T` with
+left multiplication. -/
 theorem triangularMap_triangularRep [DecidableEq ι] (hq : q ≠ 0) (u : WithoutSerre D q)
     (v : TriangularModule K ι Y) :
     triangularMap D q (triangularRep D hq u v) = u * triangularMap D q v := by
@@ -374,8 +387,9 @@ theorem triangularMap_triangularRep [DecidableEq ι] (hq : q ≠ 0) (u : Without
 
 /-! ### The triangular decomposition -/
 
-/-- **Triangular decomposition of `U'`.** For `q ≠ 0`, the multiplication map
-`T ⊗ K[Y] ⊗ T → U'`, `x ⊗ e_w ⊗ z ↦ x(F) K_w z(E)`, is bijective. -/
+/-- *Triangular decomposition of $`U'`.* For $`q \ne 0`, the multiplication map
+$`T \otimes K[Y] \otimes T \to U'`, $`x \otimes e_w \otimes z \mapsto x(F) K_w z(E)`, is bijective.
+-/
 theorem triangularMap_bijective (hq : q ≠ 0) : Function.Bijective (triangularMap D q) := by
   classical
   let v₀ : TriangularModule K ι Y := 1 ⊗ₜ (AddMonoidAlgebra.single 0 1 ⊗ₜ 1)
@@ -388,8 +402,8 @@ theorem triangularMap_bijective (hq : q ≠ 0) : Function.Bijective (triangularM
   rw [triangularMap_triangularRep, triangularMap_tmul]
   simp
 
-/-- The triangular decomposition `T ⊗ K[Y] ⊗ T ≃ₗ[K] U'` for `q ≠ 0`, given by
-`x ⊗ e_w ⊗ z ↦ x(F) K_w z(E)`. -/
+/-- The triangular decomposition $`T \otimes K[Y] \otimes T \simeq_{K} U'` for $`q \ne 0`, given by
+$`x \otimes e_w \otimes z \mapsto x(F) K_w z(E)`. -/
 def triangularEquiv (hq : q ≠ 0) : TriangularModule K ι Y ≃ₗ[K] WithoutSerre D q :=
   LinearEquiv.ofBijective (triangularMap D q) (triangularMap_bijective hq)
 
@@ -397,7 +411,8 @@ def triangularEquiv (hq : q ≠ 0) : TriangularModule K ι Y ≃ₗ[K] WithoutSe
 theorem triangularEquiv_apply (hq : q ≠ 0) (v : TriangularModule K ι Y) :
     triangularEquiv hq v = triangularMap D q v := (rfl)
 
-/-- The inverse of the triangular decomposition is the orbit map `u ↦ u · (1 ⊗ e_0 ⊗ 1)`. -/
+/-- The inverse of the triangular decomposition is the orbit map
+$`u \mapsto u \cdot (1 \otimes e_0 \otimes 1)`. -/
 @[simp]
 theorem triangularEquiv_symm_apply [DecidableEq ι] (hq : q ≠ 0) (u : WithoutSerre D q) :
     (triangularEquiv hq).symm u =
@@ -406,8 +421,8 @@ theorem triangularEquiv_symm_apply [DecidableEq ι] (hq : q ≠ 0) (u : WithoutS
     triangularMap_tmul]
   simp
 
-/-- The toral generators of `U'` span a copy of the group algebra: `K[Y] → U'`, `e_y ↦ K_y`, is
-injective. -/
+/-- The toral generators of $`U'` span a copy of the group algebra: $`K[Y] \to U'`,
+$`e_y \mapsto K_y`, is injective. -/
 theorem torusAlgHom_injective : Function.Injective (torusAlgHom D q) := by
   rcases eq_or_ne q 0 with rfl | hq
   · exact (lift_torusZeroTuple_leftInverse (K := K) D).injective
@@ -421,8 +436,8 @@ theorem torusAlgHom_injective : Function.Injective (torusAlgHom D q) := by
   rw [key, key] at h
   simpa [π] using congrArg π ((triangularMap_bijective hq).1 h)
 
-/-- For `q ≠ 0`, the `Fᵢ` generate a copy of the free algebra: `T → U'`, `θᵢ ↦ Fᵢ`, is
-injective. -/
+/-- For $`q \ne 0`, the $`F_i` generate a copy of the free algebra: $`T \to U'`,
+$`\theta_i \mapsto F_i`, is injective. -/
 theorem negativeAlgHom_injective (hq : q ≠ 0) : Function.Injective (negativeAlgHom D q) := by
   let π : TriangularModule K ι Y →ₗ[K] FreeAlgebra K ι :=
     (TensorProduct.rid K _).toLinearMap ∘ₗ
@@ -436,8 +451,8 @@ theorem negativeAlgHom_injective (hq : q ≠ 0) : Function.Injective (negativeAl
   simpa [π, AddMonoidAlgebra.one_def, AddMonoidAlgebra.counit_single] using
     congrArg π ((triangularMap_bijective hq).1 h)
 
-/-- For `q ≠ 0`, the `Eᵢ` generate a copy of the free algebra: `T → U'`, `θᵢ ↦ Eᵢ`, is
-injective. -/
+/-- For $`q \ne 0`, the $`E_i` generate a copy of the free algebra: $`T \to U'`,
+$`\theta_i \mapsto E_i`, is injective. -/
 theorem positiveAlgHom_injective (hq : q ≠ 0) : Function.Injective (positiveAlgHom D q) := by
   let π : TriangularModule K ι Y →ₗ[K] FreeAlgebra K ι :=
     (TensorProduct.lid K _).toLinearMap ∘ₗ TensorProduct.map FreeAlgebra.algebraMapInv.toLinearMap

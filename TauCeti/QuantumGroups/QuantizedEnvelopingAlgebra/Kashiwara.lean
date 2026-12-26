@@ -7,24 +7,32 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Antipode
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kashiwara's generators and anti-involutions
 
-The change from the Drinfeld–Jimbo generators to `eᵢ = Kᵢ⁻¹ Eᵢ` and `fᵢ = Fᵢ Kᵢ` is an
+The change from the Drinfeld–Jimbo generators to $`e_i = K_i^{-1} E_i` and $`f_i = F_i K_i` is an
 algebra automorphism fixing the torus. This lets us use the same presentation in both
 normalizations. In Kashiwara's generators, the two commuting anti-involutions reverse
 products. One fixes the root generators and inverts the torus, while the other exchanges
 the raising and lowering operators and fixes the torus.
 
-* `kashiwaraEquiv` combines `reverseOpEquiv` with `antipodeEquiv` and a sign change.
-* `kashiwaraStar` and `kashiwaraPhi` are Kashiwara's `*` and `φ`, bundled as algebra
-  equivalences to the opposite algebra. Apply `MulOpposite.unop` to read their values in `U`.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.kashiwaraEquiv)}`kashiwaraEquiv` combines
+  {name (full := TauCeti.QuantizedEnvelopingAlgebra.reverseOpEquiv)}`reverseOpEquiv` with
+  {name (full := TauCeti.QuantizedEnvelopingAlgebra.antipodeEquiv)}`antipodeEquiv` and a sign
+  change.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.kashiwaraStar)}`kashiwaraStar` and
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.kashiwaraPhi)}`kashiwaraPhi` are Kashiwara's
+  $`*` and $`\varphi`, bundled as algebra equivalences to the opposite algebra. Apply
+  {name}`MulOpposite.unop` to read their values in $`U`.
 
 ## References
 
-* M. Kashiwara, *On crystal bases*, §§2.1–2.2.
-* M. Kashiwara, *Global crystal bases of quantum groups*, (1.2.2)–(1.2.3).
+* M. Kashiwara, _On crystal bases_, §§2.1–2.2.
+* M. Kashiwara, _Global crystal bases of quantum groups_, (1.2.2)–(1.2.3).
 -/
 
 public section
@@ -42,7 +50,8 @@ local notation "U" => QuantizedEnvelopingAlgebra D q
 
 /-! ### The change of generators -/
 
-/-- The algebra automorphism taking `Eᵢ, Fᵢ` to `Kᵢ⁻¹ Eᵢ, Fᵢ Kᵢ` and fixing every `K_y`. -/
+/-- The algebra automorphism taking $`E_i, F_i` to $`K_i^{-1} E_i, F_i K_i` and fixing every $`K_y`.
+-/
 def kashiwaraEquiv : U ≃ₐ[K] U :=
   ((rescale D q fun _ => -1).trans (reverseOpEquiv D q)).trans
     (AlgEquiv.opComm (antipodeEquiv D q))
@@ -156,7 +165,7 @@ theorem serreNormalizedF_eq_zero {i j : ι} (hij : i ≠ j)
 
 /-! ### Kashiwara's commuting anti-involutions -/
 
-/-- Kashiwara's `*` fixes `normalizedE` and `normalizedF` and inverts the torus. -/
+/-- Kashiwara's $`*` fixes {name}`normalizedE` and {name}`normalizedF` and inverts the torus. -/
 def kashiwaraStar : U ≃ₐ[K] Uᵐᵒᵖ :=
   ((kashiwaraEquiv D q).symm.trans (reverseOpEquiv D q)).trans
     (AlgEquiv.op (kashiwaraEquiv D q))
@@ -189,7 +198,8 @@ def kashiwaraStar : U ≃ₐ[K] Uᵐᵒᵖ :=
     kashiwaraStar D q (f D q i) = op (simpleK D q i * normalizedF D q i) := by
   simp [kashiwaraStar]
 
-/-- Kashiwara's `φ` interchanges `normalizedE` and `normalizedF` and fixes the torus. -/
+/-- Kashiwara's $`\varphi` interchanges {name}`normalizedE` and {name}`normalizedF` and fixes the
+torus. -/
 def kashiwaraPhi : U ≃ₐ[K] Uᵐᵒᵖ :=
   ((kashiwaraEquiv D q).symm.trans (chevalleyInvolution D q)).trans
     ((reverseOpEquiv D q).trans (AlgEquiv.op (kashiwaraEquiv D q)))
@@ -224,12 +234,12 @@ def kashiwaraPhi : U ≃ₐ[K] Uᵐᵒᵖ :=
   have hf : f D q i = normalizedF D q i * simpleKInv D q i := by simp [normalizedF_def, mul_assoc]
   simpa using congrArg (kashiwaraPhi D q) hf
 
-/-- Kashiwara's `*` is involutive. -/
+/-- Kashiwara's $`*` is involutive. -/
 @[simp] theorem kashiwaraStar_unop_kashiwaraStar (x : U) :
     kashiwaraStar D q (unop (kashiwaraStar D q x)) = op x := by
   induction x using normalized_induction D q <;> simp_all [Algebra.algebraMap_eq_smul_one]
 
-/-- Kashiwara's `φ` is involutive. -/
+/-- Kashiwara's $`\varphi` is involutive. -/
 @[simp] theorem kashiwaraPhi_unop_kashiwaraPhi (x : U) :
     kashiwaraPhi D q (unop (kashiwaraPhi D q x)) = op x := by
   induction x using normalized_induction D q <;> simp_all [Algebra.algebraMap_eq_smul_one]
@@ -242,7 +252,7 @@ def kashiwaraPhi : U ≃ₐ[K] Uᵐᵒᵖ :=
     (kashiwaraPhi D q).symm x = unop (kashiwaraPhi D q (unop x)) := by
   rw [AlgEquiv.symm_apply_eq, kashiwaraPhi_unop_kashiwaraPhi, op_unop]
 
-/-- The anti-involutions `*` and `φ` commute on the entire algebra. -/
+/-- The anti-involutions $`*` and $`\varphi` commute on the entire algebra. -/
 theorem kashiwaraStar_unop_kashiwaraPhi (x : U) :
     kashiwaraStar D q (unop (kashiwaraPhi D q x)) =
       kashiwaraPhi D q (unop (kashiwaraStar D q x)) := by

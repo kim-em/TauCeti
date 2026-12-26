@@ -10,6 +10,8 @@ public import TauCeti.QuantumGroups.QuantumInteger.Chebyshev
 public import Mathlib.Algebra.Order.Field.Basic
 public import Mathlib.Algebra.Order.BigOperators.Group.Finset
 
+set_option doc.verso true
+
 /-!
 # Positive quantum integers
 

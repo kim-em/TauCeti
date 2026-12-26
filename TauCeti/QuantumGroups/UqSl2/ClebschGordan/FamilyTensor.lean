@@ -9,6 +9,8 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Basic
 public import TauCeti.Algebra.Bialgebra.Module.Pi
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Projection
 
+set_option doc.verso true
+
 /-!
 # Tensoring a finite family of signed ladder channels
 

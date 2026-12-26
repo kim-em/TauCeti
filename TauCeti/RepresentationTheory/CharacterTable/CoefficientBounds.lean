@@ -8,20 +8,25 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Values
 public import TauCeti.RingTheory.Cyclotomic.Bounds
 
+set_option doc.verso true
+
 /-!
 # Quantitative power-basis bounds for character values
 
-A character at an element satisfying `g ^ e = 1` is a sum of `dim V` many `e`-th roots of unity.
+A character at an element satisfying $`g^e = 1` is a sum of $`\dim V` many $`e`-th roots of unity.
 Consequently its exact cyclotomic representative has coefficients of absolute value at most
-`dim V * Cyclotomic.rootCoeffBound e`. For a central character on a class of size `m`, the
-identity `dim V * ω = m * χ` cancels the degree and gives the bound `m * rootCoeffBound e`.
+$`\dim V \cdot \operatorname{rootCoeffBound}(e)` (see
+{name}`TauCeti.Cyclotomic.rootCoeffBound`). For a central character on a class of size $`m`, the
+identity $`\dim V \cdot \omega = m \cdot \chi` cancels the degree and gives the bound
+$`m \cdot \operatorname{rootCoeffBound}(e)`.
 
 These bounds apply to the actual coefficient vectors used by modular reconstruction. They do
 not assume that the roots of unity have coefficients bounded by one in the power basis.
 
-The eigenvalue description used here is `Representation.exists_multiset_rootsOfUnity_char_eq_sum`.
-See J.-P. Serre, *Linear Representations of Finite Groups*, §§2.1 and 6.3, for characters as sums
-of eigenvalues and the central-character conversion.
+The eigenvalue description used here is
+{name}`Representation.exists_multiset_rootsOfUnity_char_eq_sum`. See J.-P. Serre, _Linear
+Representations of Finite Groups_, §§2.1 and 6.3, for characters as sums of eigenvalues and the
+central-character conversion.
 -/
 
 public section
@@ -34,7 +39,7 @@ variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V]
 variable [FiniteDimensional ℂ V] {e : ℕ} [NeZero e]
 
 /-- Every power-basis coefficient of an exact character value is bounded by the degree times
-the largest coefficient of an `e`-th root of unity. No irreducibility hypothesis is needed. -/
+the largest coefficient of an {lean}`e`-th root of unity. No irreducibility hypothesis is needed. -/
 theorem coeff_natAbs_le_of_complexEmbedding_eq_char (ρ : Representation ℂ G V)
     {g : G} (hg : g ^ e = 1) {x : Cyclotomic e}
     (hx : Cyclotomic.complexEmbedding x = ρ.character g) (j : ℕ) :
@@ -45,8 +50,9 @@ theorem coeff_natAbs_le_of_complexEmbedding_eq_char (ρ : Representation ℂ G V
   have hxy : x = y := Cyclotomic.complexEmbedding_injective (hx.trans (hsum.trans hy.symm))
   simpa only [hxy, hcard] using hbound j
 
-/-- For an exact value satisfying `dim V * ω = m * χ(g)`, every coefficient is bounded by
-`m * rootCoeffBound e`. This is the degree-independent bound on central-character values. -/
+/-- For an exact value satisfying $`\dim V \cdot \omega = m \cdot \chi(g)`, every coefficient is
+bounded by $`m \cdot \operatorname{rootCoeffBound}(e)`. This is the degree-independent bound on
+central-character values. -/
 theorem coeff_natAbs_le_of_finrank_mul_complexEmbedding_eq_natCast_mul_char
     (ρ : Representation ℂ G V)
     {g : G} (hg : g ^ e = 1) (hdim : 0 < finrank ℂ V) {x : Cyclotomic e} {m : ℕ}

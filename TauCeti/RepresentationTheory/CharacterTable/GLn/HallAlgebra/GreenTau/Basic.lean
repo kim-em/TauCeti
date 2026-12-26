@@ -13,90 +13,110 @@ import TauCeti.Algebra.Polynomial.Coeff.Basic
 import TauCeti.Algebra.Polynomial.Normalize
 import TauCeti.FieldTheory.Finite.Irreducible
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Cuspidal.Product
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's cuspidal functions `τ_P` attached to irreducible polynomials
+# Green's cuspidal functions $`\tau_P` attached to irreducible polynomials
 
-Let `k` be a finite field with `q` elements, `K` a field extension of `k`, and `T : MulChar K ℂ` a
-multiplicative character. For a polynomial `P ∈ k[X]` of degree `d`, let `x ∈ K` be chosen via
-`Classical.epsilon` among the roots of `P` in `K` (so `x` is a root of `P` whenever `P` has a root
-in `K`, for instance when `K` is algebraically closed and `P` is nonconstant; otherwise `x` is
-arbitrary and the value is
-unspecified), and let `θ_x = T.thetaChar (q ^ d - 1) x` be the root-indexed character from
-`TauCeti.NumberTheory.MulChar.ThetaChar.Basic`. **Green's cuspidal function** of `P` is
+Let $`k` be a finite field with $`q` elements, $`K` a field extension of $`k`, and $`T`, a
+{name}`MulChar` from $`K` to $`\mathbb{C}`, that is, a multiplicative character. For a polynomial
+$`P \in k[X]` of degree $`d`, let $`x \in K` be chosen via {name}`Classical.epsilon` among the roots
+of $`P` in $`K` (so $`x` is a root of $`P` whenever $`P` has a root in $`K`, for instance when $`K`
+is algebraically closed and $`P` is nonconstant; otherwise $`x` is arbitrary and the value is
+unspecified), and let $`\theta_x` = {name}`MulChar.thetaChar` of $`T` at $`q^d - 1` and $`x` be the
+root-indexed character from {module}`TauCeti.NumberTheory.MulChar.ThetaChar.Basic`. *Green's
+cuspidal function* of $`P` is
 
-`τ_P := (-1) ^ d • (C_{θ_x})|_d ∈ HallAlgebra k`,
+$`\tau_P := (-1)^d \cdot (C_{\theta_x})|_d` in {name}`TauCeti.HallAlgebra` $`k`,
 
-the signed rank-`d` part of `TauCeti.HallAlgebra.greenCuspidal K θ_x`.
+the signed rank-$`d` part of $`\operatorname{greenCuspidal}(K, \theta_x)`.
 
-This file defines `TauCeti.HallAlgebra.greenTau` and proves its basic structural properties:
-vanishing off degree `deg P` (`greenTau_eq_zero_of_dim_ne`), cuspidality (`isCuspidal_greenTau`),
-compatibility of `greenCuspidal` in any positive rank `n` with powering a `(q ^ n - 1)`-th root of
-unity (`rankPart_greenCuspidal_thetaChar_pow`), and independence of `τ_P` from the choice of root
-`x ∈ K` when `P` is irreducible (`greenTau_eq`).
+This file defines {forward}`TauCeti.HallAlgebra.greenTau` and proves its basic structural
+properties: vanishing off degree $`\deg P`
+({forward (full := TauCeti.HallAlgebra.greenTau_eq_zero_of_dim_ne)}`greenTau_eq_zero_of_dim_ne`),
+cuspidality ({forward (full := TauCeti.HallAlgebra.isCuspidal_greenTau)}`isCuspidal_greenTau`),
+compatibility of {name (full := TauCeti.HallAlgebra.greenCuspidal)}`greenCuspidal` in any positive
+rank $`n` with powering a $`(q^n - 1)`-th root of unity
+({forward (full := TauCeti.HallAlgebra.rankPart_greenCuspidal_thetaChar_pow)}`rankPart_greenCuspidal_thetaChar_pow`),
+and independence of $`\tau_P` from the choice of root $`x \in K` when $`P` is irreducible
+({forward (full := TauCeti.HallAlgebra.greenTau_eq)}`greenTau_eq`).
 
-When moreover `T` is injective on the `(q ^ d - 1)`-th roots of unity of `K` and `P` has a root
-in `K`, the `τ_P` of the monic irreducible `P` with `P(0) ≠ 0` are orthonormal for the inner
-products `⟨·, ·⟩_d` on `GL_d(k)` (`rankInner_greenTau`), and `τ_P` is orthogonal to the constant
-function `𝟙` when also `P(1) ≠ 0` (`mulAdjoint_greenTau_constOne_eq_zero`). Consequently, for any
-multiset `s` of irreducible polynomials `P ∈ k[X]` with `P(0) ≠ 0`, `P(1) ≠ 0`, a root in `K`, and
-`T` injective on the `(q ^ deg P - 1)`-th roots of unity, pairing with `∏_{P ∈ s} τ_P` is invariant
-under right multiplication by `𝟙` (`rankInner_prod_greenTau_mul_constOne`). The first result
-feeds the orthonormality of the Hall products of the `τ_P` indexed by squarefree labels; the second
-and third feed the pairing identity for the products `A ∗ 𝟙`. Irreducibility of the resulting
-characters needs a separate character argument.
+When moreover $`T` is injective on the $`(q^d - 1)`-th roots of unity of $`K` and $`P` has a root in
+$`K`, the $`\tau_P` of the monic irreducible $`P` with $`P(0) \ne 0` are orthonormal for the inner
+products $`\langle\cdot, \cdot\rangle_d` on $`\operatorname{GL}_d(k)`
+({forward (full := TauCeti.HallAlgebra.rankInner_greenTau)}`rankInner_greenTau`), and $`\tau_P` is
+orthogonal to the constant function $`𝟙` when also $`P(1) \ne 0`
+({forward (full := TauCeti.HallAlgebra.mulAdjoint_greenTau_constOne_eq_zero)}`mulAdjoint_greenTau_constOne_eq_zero`).
+Consequently, for any multiset $`s` of irreducible polynomials $`P \in k[X]` with $`P(0) \ne 0`,
+$`P(1) \ne 0`, a root in $`K`, and $`T` injective on the $`(q^{\deg P} - 1)`-th roots of unity,
+pairing with $`\prod_{P \in s} \tau_P` is invariant under right multiplication by $`𝟙`
+({forward (full := TauCeti.HallAlgebra.rankInner_prod_greenTau_mul_constOne)}`rankInner_prod_greenTau_mul_constOne`).
+The first result feeds the orthonormality of the Hall products of the $`\tau_P` indexed by
+squarefree labels; the second and third feed the pairing identity for the products $`A * 𝟙`.
+Irreducibility of the resulting characters needs a separate character argument.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.greenTau`: Green's cuspidal function `τ_P = (-1)^d • (C_{θ_x})|_d`.
+* {forward}`TauCeti.HallAlgebra.greenTau`: Green's cuspidal function
+  $`\tau_P = (-1)^d \cdot (C_{\theta_x})|_d`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.greenTau_eq_zero_of_dim_ne`: `τ_P` vanishes on classes of
-  dimension `≠ deg P`.
-* `TauCeti.HallAlgebra.rankPart_greenTau_self`, `TauCeti.HallAlgebra.rankPart_greenTau_of_ne`:
-  `τ_P` lies in rank `deg P`.
-* `TauCeti.HallAlgebra.isCuspidal_greenTau`: `τ_P` is cuspidal.
-* `TauCeti.HallAlgebra.rankPart_greenCuspidal_thetaChar_pow`: in rank `n ≠ 0`, for any
-  `(q ^ n - 1)`-th root of unity `x ∈ K` and `a ≠ 0`, replacing `x` by `x ^ a` agrees with
-  composing `θ_x` with `z ↦ z ^ a`.
-* `TauCeti.HallAlgebra.greenTau_eq`: for irreducible `P`, any root `x ∈ K` of `P` yields the
-  same function `τ_P`.
-* `TauCeti.HallAlgebra.greenTau_normalize`: `τ_{normalize P} = τ_P` for any polynomial `P`.
-* `TauCeti.HallAlgebra.rankInner_greenTau_eq_ite_normalize`,
-  `TauCeti.HallAlgebra.rankInner_greenTau`: orthonormality,
-  `⟨τ_P, τ_S⟩_{deg P} = if normalize P = normalize S then 1 else 0` (and `if P = S then 1 else 0`
-  for monic `P, S`).
-* `TauCeti.HallAlgebra.mulAdjoint_greenTau_prod_eq_zero`: `∂_{deg P, τ_P} (∏_{Q ∈ s} τ_Q) = 0` for
-  a multiset `s` of irreducibles none of which is associate to `P`.
-* `TauCeti.HallAlgebra.rankInner_prod_greenTau`: orthonormality
-  `⟨∏ P ∈ s, τ_P, ∏ Q ∈ t, τ_Q⟩_{∑ P ∈ s, deg P} = if s = t then 1 else 0`.
-* `TauCeti.HallAlgebra.mulAdjoint_greenTau_constOne_eq_zero`: if `P(1) ≠ 0`, then
-  `∂_{deg P, τ_P} 𝟙 = 0`.
-* `TauCeti.HallAlgebra.rankInner_prod_greenTau_mul_constOne`: invariance
-  `⟨∏_{P ∈ s} τ_P, A * 𝟙⟩_r = ⟨∏_{P ∈ s} τ_P, A⟩_r` for irreducible `P ∈ s` with `P(0) ≠ 0`,
-  `P(1) ≠ 0`, a root in `K`, and `T` injective on the `(|k| ^ deg P - 1)`-th roots of unity.
+* {forward}`TauCeti.HallAlgebra.greenTau_eq_zero_of_dim_ne`: $`\tau_P` vanishes on classes of
+  dimension $`\ne \deg P`.
+* {forward}`TauCeti.HallAlgebra.rankPart_greenTau_self`,
+  {forward}`TauCeti.HallAlgebra.rankPart_greenTau_of_ne`: $`\tau_P` lies in rank $`\deg P`.
+* {forward}`TauCeti.HallAlgebra.isCuspidal_greenTau`: $`\tau_P` is cuspidal.
+* {forward}`TauCeti.HallAlgebra.rankPart_greenCuspidal_thetaChar_pow`: in rank $`n \ne 0`, for any
+  $`(q^n - 1)`-th root of unity $`x \in K` and $`a \ne 0`, replacing $`x` by $`x^a` agrees with
+  composing $`\theta_x` with $`z \mapsto z^a`.
+* {forward}`TauCeti.HallAlgebra.greenTau_eq`: for irreducible $`P`, any root $`x \in K` of $`P`
+  yields the same function $`\tau_P`.
+* {forward}`TauCeti.HallAlgebra.greenTau_normalize`: $`\tau_{\operatorname{normalize}(P)} = \tau_P`
+  for any polynomial $`P`.
+* {forward}`TauCeti.HallAlgebra.rankInner_greenTau_eq_ite_normalize`,
+  {forward}`TauCeti.HallAlgebra.rankInner_greenTau`: orthonormality,
+  $`\langle\tau_P, \tau_S\rangle_{\deg P} = \text{if } \operatorname{normalize}(P) = \operatorname{normalize}(S) \text{ then } 1 \text{ else } 0`
+  (and $`\text{if } P = S \text{ then } 1 \text{ else } 0` for monic $`P, S`).
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_prod_eq_zero`:
+  $`\partial_{\deg P, \tau_P}\left(\prod_{Q \in s} \tau_Q\right) = 0` for a multiset $`s` of
+  irreducibles none of which is associate to $`P`.
+* {forward}`TauCeti.HallAlgebra.rankInner_prod_greenTau`: orthonormality
+  $`\langle\prod_{P \in s} \tau_P, \prod_{Q \in t} \tau_Q\rangle_{\sum_{P \in s} \deg P} = \text{if } s = t \text{ then } 1 \text{ else } 0`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_constOne_eq_zero`: if $`P(1) \ne 0`, then
+  $`\partial_{\deg P, \tau_P} 𝟙 = 0`.
+* {forward}`TauCeti.HallAlgebra.rankInner_prod_greenTau_mul_constOne`: invariance
+  $`\langle\prod_{P \in s} \tau_P, A \cdot 𝟙\rangle_r = \langle\prod_{P \in s} \tau_P, A\rangle_r`
+  for irreducible $`P \in s` with $`P(0) \ne 0`, $`P(1) \ne 0`, a root in $`K`, and $`T` injective
+  on the $`(|k|^{\deg P} - 1)`-th roots of unity.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Adapted from `src/Lib/LocalGL/Green/TauFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.greenTau`, `New.isCuspidal_greenTau`, `New.greenTau_eq_zero_of_dim_ne`,
-  `New.rankInner_greenTau`,
-  `New.rankPart_greenCuspidal_pow`, and `New.greenTau_eq`.
-* `rankInner_prod_greenTau_mul_constOne` is adapted from
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean at commit 647eeedb4f0aad9f7b0068b7d46818b5e505f4fe,
-  Apache 2.0, Copyright 2026 Anthropic PBC): `New.rankInner_labelChar_mul_constOne`, generalized
-  to arbitrary multisets of irreducible polynomials with roots in `K`.
-* Adapted from `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.skew_greenTau_labelChar_eq_zero` and `New.rankInner_labelChar`.
+* Adapted from
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's definition of the tau functions, its cuspidality lemma, its lemma on vanishing off the
+  degree, its orthonormality lemma, its lemma on the rank part of Green's cuspidal function under
+  powering, and its lemma on independence of the chosen root.
+* {forward (full := TauCeti.HallAlgebra.rankInner_prod_greenTau_mul_constOne)}`rankInner_prod_greenTau_mul_constOne`
+  is adapted from
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean at commit
+  647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic PBC): the source's
+  lemma on invariance of the label-character pairing under multiplication by the constant function,
+  generalized to arbitrary multisets of irreducible polynomials with roots in $`K`.
+* Adapted from
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's lemma on the vanishing of the skew pairing of a tau function with a label character and
+  its orthonormality lemma for label characters.
 -/
 
 public section
@@ -109,43 +129,46 @@ open TauCeti.SimilarityClass
 
 variable {k : Type*} [Field k] [Finite k] {K : Type*} [Field K] [Algebra k K]
 
-/-- Green's cuspidal function `τ_P`: `(-1) ^ deg P` times the rank-`deg P` part of
-`greenCuspidal K (T.thetaChar (|k| ^ deg P - 1) x)`, where `x ∈ K` is chosen by `Classical.epsilon`
-among the roots of `P` in `K`. This is meaningful when `P` has a root in `K` (for example, when `K`
-is algebraically closed and `P` is nonconstant; for irreducible `P`, `greenTau_eq`
-shows it is independent of the chosen root); otherwise the value is unspecified. -/
+/-- Green's cuspidal function $`\tau_P`: $`(-1)^{\deg P}` times the rank-$`\deg P` part of
+$`\operatorname{greenCuspidal}(K, \operatorname{thetaChar}_T(|k|^{\deg P} - 1, x))`, where
+$`x \in K` is chosen by {name}`Classical.epsilon` among the roots of {lean}`P` in {lean}`K`. This is
+meaningful when {lean}`P` has a root in {lean}`K` (for example, when {lean}`K` is algebraically
+closed and {lean}`P` is nonconstant; for irreducible {lean}`P`, {forward}`greenTau_eq` shows it is
+independent of the chosen root); otherwise the value is unspecified. -/
 noncomputable def greenTau (T : MulChar K ℂ) (P : k[X]) : HallAlgebra k :=
   (-1 : ℂ) ^ P.natDegree •
     rankPart P.natDegree
       (greenCuspidal K (T.thetaChar (Nat.card k ^ P.natDegree - 1)
         (Classical.epsilon fun x : K ↦ aeval x P = 0)))
 
-/-- Green's cuspidal function `τ_P` vanishes on classes whose dimension differs from `deg P`. -/
+/-- Green's cuspidal function $`\tau_P` vanishes on classes whose dimension differs from $`\deg P`.
+-/
 @[simp]
 theorem greenTau_eq_zero_of_dim_ne (T : MulChar K ℂ) (P : k[X]) {c : SimilarityClass k}
     (hc : c.dim ≠ P.natDegree) : greenTau T P c = 0 := by
   simp [greenTau, rankPart_apply, hc]
 
-/-- Green's cuspidal function `τ_P` lies in rank `deg P`. -/
+/-- Green's cuspidal function $`\tau_P` lies in rank $`\deg P`. -/
 @[simp]
 theorem rankPart_greenTau_self (T : MulChar K ℂ) (P : k[X]) :
     rankPart P.natDegree (greenTau T P) = greenTau T P :=
   (rankPart_eq_self_iff _ _).2 fun _ hc ↦ greenTau_eq_zero_of_dim_ne T P hc
 
-/-- The projection of Green's cuspidal function `τ_P` to a rank other than `deg P` vanishes. -/
+/-- The projection of Green's cuspidal function $`\tau_P` to a rank other than $`\deg P` vanishes.
+-/
 @[simp]
 theorem rankPart_greenTau_of_ne (T : MulChar K ℂ) (P : k[X]) {n : ℕ} (hn : n ≠ P.natDegree) :
     rankPart n (greenTau T P) = 0 := by
   rw [← rankPart_greenTau_self, rankPart_rankPart_of_ne hn]
 
-/-- Green's cuspidal function `τ_P` is cuspidal. -/
+/-- Green's cuspidal function $`\tau_P` is cuspidal. -/
 theorem isCuspidal_greenTau [Fintype k] (T : MulChar K ℂ) (P : k[X]) :
     (greenTau T P).IsCuspidal :=
   ((isCuspidal_greenCuspidal K _).rankPart P.natDegree).smul _
 
-/-- In any positive rank `n`, for a `(|k| ^ n - 1)`-th root of unity `x ∈ K` and `a ≠ 0`, replacing
-`x` by `x ^ a` in `T.thetaChar (|k| ^ n - 1)` has the same effect on `greenCuspidal` as composing
-with `z ↦ z ^ a`. -/
+/-- In any positive rank {lean}`n`, for a $`(|k|^n - 1)`-th root of unity $`x \in K` and $`a \ne 0`,
+replacing {lean}`x` by $`x^a` in {lean}`T.thetaChar (Nat.card k ^ n - 1)` has the same effect on
+{name}`greenCuspidal` as composing with $`z \mapsto z^a`. -/
 theorem rankPart_greenCuspidal_thetaChar_pow (T : MulChar K ℂ) {n : ℕ} (hn : n ≠ 0) {x : K}
     (hx : x ^ (Nat.card k ^ n - 1) = 1) {a : ℕ} (ha : a ≠ 0) :
     rankPart n (greenCuspidal (k := k) K (T.thetaChar (Nat.card k ^ n - 1) (x ^ a))) =
@@ -155,8 +178,8 @@ theorem rankPart_greenCuspidal_thetaChar_pow (T : MulChar K ℂ) {n : ℕ} (hn :
   exact rankPart_greenCuspidal_congr (by simp [zero_pow ha, MulChar.map_zero]) fun z _ hz_pow ↦
     T.thetaChar_pow_apply_eq_apply_pow (Nat.sub_ne_zero_of_lt hQ) hx hz_pow a
 
-/-- For an irreducible polynomial `P ∈ k[X]`, any root `x ∈ K` of `P` may replace the chosen root
-in `TauCeti.HallAlgebra.greenTau T P`. -/
+/-- For an irreducible polynomial $`P \in k[X]`, any root $`x \in K` of {lean}`P` may replace the
+chosen root in {lean}`TauCeti.HallAlgebra.greenTau T P`. -/
 theorem greenTau_eq (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
     {x : K} (hx : aeval x P = 0) :
     greenTau T P = (-1 : ℂ) ^ P.natDegree •
@@ -180,7 +203,8 @@ theorem greenTau_eq (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
       rankPart_greenCuspidal_thetaChar_pow T hP.natDegree_pos.ne' hx_pow h_pow_ne,
       greenCuspidal_comp_pow_card_pow]
 
-/-- Normalizing a polynomial `P ∈ k[X]` does not change `TauCeti.HallAlgebra.greenTau T P`. -/
+/-- Normalizing a polynomial $`P \in k[X]` does not change {lean}`TauCeti.HallAlgebra.greenTau T P`.
+-/
 @[simp]
 theorem greenTau_normalize [DecidableEq k] (T : MulChar K ℂ) (P : k[X]) :
     greenTau T (normalize P) = greenTau T P := by
@@ -188,11 +212,11 @@ theorem greenTau_normalize [DecidableEq k] (T : MulChar K ℂ) (P : k[X]) :
 
 /-! ### Orthonormality
 
-The proofs pair `τ_P` with `τ_S` through the Leibniz rule for the cuspidal `C_{θ_x}` and the torus
-identity (`TauCeti.HallAlgebra.rankInner_greenCuspidal_greenCuspidal`), for a finite extension `L`
-of `k` of degree `deg P` embedded in `K`. This turns the inner product into means over `Lˣ` of
-products of the characters `θ`, which are evaluated by their orthogonality
-(`MulChar.expect_units_conj_thetaChar_mul_thetaChar`). -/
+The proofs pair $`\tau_P` with $`\tau_S` through the Leibniz rule for the cuspidal $`C_{\theta_x}`
+and the torus identity ({name}`TauCeti.HallAlgebra.rankInner_greenCuspidal_greenCuspidal`), for a
+finite extension $`L` of $`k` of degree $`\deg P` embedded in $`K`. This turns the inner product
+into means over $`L^x` of products of the characters $`\theta`, which are evaluated by their
+orthogonality ({name}`MulChar.expect_units_conj_thetaChar_mul_thetaChar`). -/
 
 section Orthonormality
 
@@ -205,9 +229,9 @@ variable {T : MulChar K ℂ} {P : k[X]}
 
 variable [Fintype k] [DecidableEq k]
 
-/-- For a finite extension `L` of `k` of degree `d = deg P` embedded in `K`, the inner product of
-`τ_P` and `τ_S` with `deg S = d` counts the conjugates `y ^ |k| ^ i`, `i < d`, of a root `y` of `S`
-that are equal to a root `x` of `P`. -/
+/-- For a finite extension {lean}`L` of {lean}`k` of degree $`d = \deg P` embedded in {lean}`K`, the
+inner product of $`\tau_P` and $`\tau_S` with $`\deg S = d` counts the conjugates $`y^{|k|^i}`,
+$`i < d`, of a root {lean}`y` of {lean}`S` that are equal to a root {lean}`x` of {lean}`P`. -/
 private theorem rankInner_greenTau_eq_sum [DecidableEq K] {L : Type*} [Field L] [Finite L]
     [Algebra k L] (φ : L →ₐ[k] K) (hL : finrank k L = P.natDegree)
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1}) (hP : Irreducible P)
@@ -243,11 +267,12 @@ private theorem rankInner_greenTau_eq_sum [DecidableEq K] {L : Type*} [Field L] 
   simp_rw [h_conj]
   exact T.expect_units_conj_thetaChar_mul_thetaChar (φ : L →* K) φ.injective hT hx1 hyi
 
-/-- **Orthonormality of Green's cuspidal functions.** Let `K` be an extension of the finite field
-`k` and `T` a multiplicative character of `K`, injective on the `(|k| ^ deg P - 1)`-th roots of
-unity. For monic irreducible `P` and `S` in `k[X]` with nonzero constant terms, such that `P` has a
-root in `K` (for instance, `K` algebraically closed), `⟨τ_P, τ_S⟩_{deg P}` is `1` if `P = S` and
-`0` otherwise. -/
+/-- *Orthonormality of Green's cuspidal functions.* Let {lean}`K` be an extension of the finite
+field {lean}`k` and {lean}`T` a multiplicative character of {lean}`K`, injective on the
+$`(|k|^{\deg P} - 1)`-th roots of unity. For monic irreducible {lean}`P` and {lean}`S` in $`k[X]`
+with nonzero constant terms, such that {lean}`P` has a root in {lean}`K` (for instance, {lean}`K`
+algebraically closed), $`\langle\tau_P, \tau_S\rangle_{\deg P}` is $`1` if $`P = S` and $`0`
+otherwise. -/
 theorem rankInner_greenTau (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hPm : P.Monic) (hP0 : P.coeff 0 ≠ 0) (hPK : ∃ x : K, aeval x P = 0)
     {S : k[X]} (hS : Irreducible S) (hSm : S.Monic) (hS0 : S.coeff 0 ≠ 0) :
@@ -288,11 +313,12 @@ theorem rankInner_greenTau (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree 
       Multiset.count_map, Nat.card_eq_fintype_card]
   rw [← h_count, TauCeti.FiniteField.aroots_eq_map_pow_card_pow hS hy, ← h_sum, hdeg]
 
-/-- **Orthonormality of Green's cuspidal functions up to associates.** Let `K` be an extension of
-the finite field `k` and `T` a multiplicative character of `K`, injective on the
-`(|k| ^ deg P - 1)`-th roots of unity. For irreducible `P` and `S` in `k[X]` with nonzero constant
-terms, such that `P` has a root in `K` (for instance, `K` algebraically closed),
-`⟨τ_P, τ_S⟩_{deg P}` is `1` if `normalize P = normalize S` and `0` otherwise. -/
+/-- *Orthonormality of Green's cuspidal functions up to associates.* Let {lean}`K` be an extension
+of the finite field {lean}`k` and {lean}`T` a multiplicative character of {lean}`K`, injective on
+the $`(|k|^{\deg P} - 1)`-th roots of unity. For irreducible {lean}`P` and {lean}`S` in $`k[X]` with
+nonzero constant terms, such that {lean}`P` has a root in {lean}`K` (for instance, {lean}`K`
+algebraically closed), $`\langle\tau_P, \tau_S\rangle_{\deg P}` is $`1` if
+{lean}`normalize P = normalize S` and $`0` otherwise. -/
 theorem rankInner_greenTau_eq_ite_normalize
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0) (hPK : ∃ x : K, aeval x P = 0)
@@ -307,10 +333,10 @@ theorem rankInner_greenTau_eq_ite_normalize
     ((associated_normalize S).irreducible hS) (monic_normalize hS.ne_zero)
     (coeff_zero_ne_zero_of_dvd (associated_normalize S).symm.dvd hS0)
 
-/-- If `P` is irreducible with `P(0) ≠ 0`, a root in `K`, and `s` is a multiset of irreducibles
-with nonzero constant terms none of which is associate to `P`, then
-`∂_{deg P, τ_P} (∏_{Q ∈ s} τ_Q) = 0` whenever `T` is injective on the `(|k| ^ deg P - 1)`-th
-roots of unity. -/
+/-- If {lean}`P` is irreducible with $`P(0) \ne 0`, a root in {lean}`K`, and {lean}`s` is a multiset
+of irreducibles with nonzero constant terms none of which is associate to {lean}`P`, then
+$`\partial_{\deg P, \tau_P}\left(\prod_{Q \in s} \tau_Q\right) = 0` whenever {lean}`T` is injective
+on the $`(|k|^{\deg P} - 1)`-th roots of unity. -/
 theorem mulAdjoint_greenTau_prod_eq_zero
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0) (hPK : ∃ x : K, aeval x P = 0)
@@ -323,10 +349,11 @@ theorem mulAdjoint_greenTau_prod_eq_zero
   rw [mulAdjoint_of_isCuspidal (isCuspidal_greenTau T Q) hP.natDegree_pos.ne',
     rankInner_greenTau_eq_ite_normalize hT hP hP0 hPK hQ_irr hQ0, ite_eq_right hPQ, zero_smul]
 
-/-- **Orthonormality of parabolic products of Green's cuspidal functions.** For finite sets `s, t`
-of monic irreducibles over `k` with nonzero constant terms, such that every `P ∈ s` has a root in
-`K` and `T` is injective on the `(|k| ^ deg P - 1)`-th roots of unity,
-`⟨∏ P ∈ s, τ_P, ∏ Q ∈ t, τ_Q⟩_{∑ P ∈ s, deg P} = if s = t then 1 else 0`. -/
+/-- *Orthonormality of parabolic products of Green's cuspidal functions.* For finite sets $`s, t` of
+monic irreducibles over {lean}`k` with nonzero constant terms, such that every $`P \in s` has a root
+in {lean}`K` and {lean}`T` is injective on the $`(|k|^{\deg P} - 1)`-th roots of unity,
+$`\langle\prod_{P \in s} \tau_P, \prod_{Q \in t} \tau_Q\rangle_{\sum_{P \in s} \deg P} = \text{if } s = t \text{ then } 1 \text{ else } 0`.
+-/
 theorem rankInner_prod_greenTau {s t : Finset k[X]}
     (hT : ∀ P ∈ s, Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hs : ∀ P ∈ s, Irreducible P ∧ P.Monic ∧ P.coeff 0 ≠ 0 ∧ ∃ x : K, aeval x P = 0)
@@ -348,10 +375,11 @@ theorem rankInner_prod_greenTau {s t : Finset k[X]}
     rw [rankInner_greenTau (hT P hP) hPi hPm hP0 hPK hPi hPm hP0, ite_eq_left rfl]
   · rw [ite_eq_right hst, ite_eq_right hst]
 
-/-- Let `K` be an extension of the finite field `k` and `T` a multiplicative character of `K`,
-injective on the `(|k| ^ deg P - 1)`-th roots of unity. For irreducible `P` with `P(0) ≠ 0` and
-`P(1) ≠ 0` that has a root in `K` (for instance, `K` algebraically closed),
-`∂_{deg P, τ_P} 𝟙 = 0`, that is, `⟨τ_P, 𝟙⟩_{deg P} = 0`. -/
+/-- Let {lean}`K` be an extension of the finite field {lean}`k` and {lean}`T` a multiplicative
+character of {lean}`K`, injective on the $`(|k|^{\deg P} - 1)`-th roots of unity. For irreducible
+{lean}`P` with $`P(0) \ne 0` and $`P(1) \ne 0` that has a root in {lean}`K` (for instance, {lean}`K`
+algebraically closed), $`\partial_{\deg P, \tau_P} 𝟙 = 0`, that is,
+$`\langle\tau_P, 𝟙\rangle_{\deg P} = 0`. -/
 theorem mulAdjoint_greenTau_constOne_eq_zero
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1}) (hP : Irreducible P)
     (hP0 : P.coeff 0 ≠ 0) (hP1 : P.eval 1 ≠ 0) (hPK : ∃ x : K, aeval x P = 0) :
@@ -382,9 +410,9 @@ theorem mulAdjoint_greenTau_constOne_eq_zero
   -- and one from `Fintype.ofFinite`; `Fintype (AdjoinRoot P)ˣ` is a subsingleton.
   exact congrArg (Finset.expect · _) (congrArg (@Finset.univ _) (Subsingleton.elim _ _))
 
-/-- For any multiset `s` of irreducible polynomials in `k[X]` with nonzero constant terms,
-`P(1) ≠ 0`, roots in `K`, and `T` injective on the `(|k| ^ deg P - 1)`-th roots of unity, pairing
-with `∏_{P ∈ s} τ_P` is invariant under right multiplication by `𝟙`. -/
+/-- For any multiset {lean}`s` of irreducible polynomials in $`k[X]` with nonzero constant terms,
+$`P(1) \ne 0`, roots in {lean}`K`, and {lean}`T` injective on the $`(|k|^{\deg P} - 1)`-th roots of
+unity, pairing with $`\prod_{P \in s} \tau_P` is invariant under right multiplication by $`𝟙`. -/
 theorem rankInner_prod_greenTau_mul_constOne (T : MulChar K ℂ) {s : Multiset k[X]}
     (hT : ∀ P ∈ s, Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (h_irred : ∀ P ∈ s, Irreducible P) (h_coeff : ∀ P ∈ s, P.coeff 0 ≠ 0)

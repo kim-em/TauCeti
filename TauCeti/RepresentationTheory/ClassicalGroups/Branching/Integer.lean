@@ -10,20 +10,22 @@ public import Mathlib.Data.Int.Interval
 public import Mathlib.Order.Interval.Finset.Fin
 public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 
+set_option doc.verso true
+
 /-!
 # The integral branching coefficient for general linear groups
 
-The branching integer for `GL (m + 1) ↓ GL m` multiplies the differences of shifted
-weights between each entry of the interlacing defect sets and every entry of the smaller weight.
-Interlacing keeps all these differences nonzero and bounds their sizes by the spread of the
-larger weight plus `m - 1`.
+The branching integer for $`\operatorname{GL}(m + 1) \downarrow \operatorname{GL}(m)` multiplies the
+differences of shifted weights between each entry of the interlacing defect sets and every entry of
+the smaller weight. Interlacing keeps all these differences nonzero and bounds their sizes by the
+spread of the larger weight plus $`m - 1`.
 
 ## References
 
 Levent Alpöge's Lean formalization of the Riemann hypothesis defines the intervals in
-`Formalism.BranchingDeterminantCap.rset` and states the nonvanishing and bound in
-`Formalism.BranchingDeterminantCap.CapConst`, both in
-`Formalism/BranchSandwichDivisors/StatementR.lean`.
+the source's interval definition and states the nonvanishing and bound in
+the source's capacity statement, both in
+the source file StatementR.lean of the BranchSandwichDivisors directory.
 -/
 
 public section
@@ -32,15 +34,15 @@ namespace TauCeti
 
 open Finset
 
-/-- The integers from `λᵢ₊₁` through `min(λᵢ, λᵢ₊₁ + D₀)`, with `σᵢ` erased, where
-`D₀ = ∑ⱼ (σⱼ - λⱼ₊₁)`. -/
+/-- The integers from $`\lambda_{i+1}` through $`\min(\lambda_i, \lambda_{i+1} + D_0)`, with
+$`\sigma_i` erased, where $`D_0 = \sum_j (\sigma_j - \lambda_{j+1})`. -/
 def interlacingDefectSet (m : ℕ) (lam : Fin (m + 1) → ℤ) (sigma : Fin m → ℤ) (i : Fin m) :
     Finset ℤ :=
   (Icc (lam i.succ) (min (lam i.castSucc) (lam i.succ + ∑ j : Fin m, (sigma j - lam j.succ)))).erase
     (sigma i)
 
-/-- The branching integer `c_Br` is the product of `(v - i) - (σⱼ - j)` over the defect entries
-`v` at each index `i` and all indices `j` of the smaller weight. -/
+/-- The branching integer $`c_{\mathrm{Br}}` is the product of $`(v - i) - (\sigma_j - j)` over the
+defect entries $`v` at each index $`i` and all indices $`j` of the smaller weight. -/
 def branchingInteger (m : ℕ) (lam : Fin (m + 1) → ℤ) (sigma : Fin m → ℤ) : ℤ :=
   ∏ i : Fin m, ∏ v ∈ interlacingDefectSet m lam sigma i,
     ∏ j : Fin m, ((v - (i : ℕ)) - (sigma j - (j : ℕ)))
@@ -58,14 +60,14 @@ theorem mem_interlacingDefectSet :
 theorem sigma_notMem_interlacingDefectSet : sigma i ∉ interlacingDefectSet m lam sigma i := by
   simp
 
-/-- Every entry of the defect set at `i` lies between `λᵢ₊₁` and `λᵢ`. -/
+/-- Every entry of the defect set at {lean}`i` lies between $`\lambda_{i+1}` and $`\lambda_i`. -/
 theorem mem_Icc_of_mem_interlacingDefectSet (hv : v ∈ interlacingDefectSet m lam sigma i) :
     v ∈ Icc (lam i.succ) (lam i.castSucc) := by
   obtain ⟨-, hvLow, hvHigh⟩ := mem_interlacingDefectSet.mp hv
   exact mem_Icc.mpr ⟨hvLow, hvHigh.trans (min_le_left _ _)⟩
 
-/-- For interlacing weights, the number of defects in row `i` is the smaller of the
-adjacent weight gap and the total defect `∑ j, (σⱼ - λⱼ₊₁)`. -/
+/-- For interlacing weights, the number of defects in row {lean}`i` is the smaller of the
+adjacent weight gap and the total defect $`\sum_j (\sigma_j - \lambda_{j+1})`. -/
 theorem card_interlacingDefectSet (h : Interlaces sigma lam) (i : Fin m) :
     (interlacingDefectSet m lam sigma i).card =
       (min (lam i.castSucc - lam i.succ) (∑ j : Fin m, (sigma j - lam j.succ))).toNat := by
@@ -90,8 +92,9 @@ theorem branchingInteger_zero (lam : Fin 1 → ℤ) (sigma : Fin 0 → ℤ) :
 
 end API
 
-/-- For interlacing weights, the branching integer is nonzero and bounded in absolute value
-by `(λ₀ - λₘ + m - 1)^(m * D₁)`, where `D₁` is the sum of the sizes of the defect sets. -/
+/-- For interlacing weights, the branching integer is nonzero and bounded in absolute value by
+$`(\lambda_0 - \lambda_m + m - 1)^{m D_1}`, where $`D_1` is the sum of the sizes of the defect sets.
+-/
 theorem branchingInteger_ne_zero_and_abs_le (m : ℕ) (lam : Fin (m + 1) → ℤ) (sigma : Fin m → ℤ)
     (hinterlace : Interlaces sigma lam) :
     branchingInteger m lam sigma ≠ 0 ∧

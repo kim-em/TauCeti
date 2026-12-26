@@ -8,22 +8,33 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.GreenTau.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Green's degree formula for `Ξ_c = labelChar T c`
+# Green's degree formula for $`\Xi_c = \operatorname{labelChar}(T, c)`
 
-For a finite field `k`, extension `K / k`, `T : MulChar K ℂ`, nonzero `c ∈ k[X]` splitting over
-`K`, and finite type `n` with `|n| = deg c`, `toClassFunction_labelChar_one_mul_prod` proves
-`Ξ_c(1) · ∏_{P ∈ normalizedFactors c} (|k| ^ deg P - 1) = ∏_{i < |n|} (|k| ^ (i + 1) - 1)`
+For a finite field $`k`, extension $`K / k`, $`T` a {name}`MulChar` from $`K` to $`\mathbb{C}`,
+nonzero $`c \in k[X]` splitting over $`K`, and finite type $`n` with $`|n| = \deg c`,
+{forward (full := TauCeti.HallAlgebra.toClassFunction_labelChar_one_mul_prod)}`toClassFunction_labelChar_one_mul_prod`
+proves
+$`\Xi_c(1) \cdot \prod_{P \in \operatorname{normalizedFactors}(c)} (|k|^{\deg P} - 1) = \prod_{i < |n|} (|k|^{i + 1} - 1)`
 (product over irreducible factors counted with multiplicity), derived from
-`TauCeti.HallAlgebra.prod_greenTau_ofEnd_one_mul`.
+{name}`TauCeti.HallAlgebra.prod_greenTau_ofEnd_one_mul`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. AMS 80 (1955), 402–447.
-* Adapted from `New.labelChar_degree_bounds` in `grh/src/Lib/LocalGL/Green/TauFunctions.lean`
-  (`https://github.com/lsernau/grh-lean`, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized to the exact degree formula.
+* J. A. Green, _The characters of the finite general linear groups_, Trans. AMS 80 (1955), 402–447.
+* Adapted from the source's lemma bounding the degree of label characters in
+  [grh/src/Lib/LocalGL/Green/TauFunctions.lean][TauFunctions]
+  ([https://github.com/lsernau/grh-lean][grhlean], commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+  PBC), generalized to the exact degree formula.
+
+[TauFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/TauFunctions.lean
+[grhlean]: https://github.com/lsernau/grh-lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -35,9 +46,10 @@ namespace TauCeti.HallAlgebra
 variable {k : Type*} [Field k] [Finite k]
 
 open scoped Classical in
-/-- **Green's degree formula** for `Ξ_c = labelChar T c`: for nonzero `c ∈ k[X]` splitting over `K`
-and finite type `n` with `|n| = deg c`,
-`Ξ_c(1) · ∏_{P ∈ normalizedFactors c} (|k| ^ deg P - 1) = ∏_{i < |n|} (|k| ^ (i + 1) - 1)`. -/
+/-- *Green's degree formula* for $`\Xi_c = \operatorname{labelChar}(T, c)`: for nonzero
+$`c \in k[X]` splitting over {lean}`K` and finite type {lean}`n` with $`|n| = \deg c`,
+$`\Xi_c(1) \cdot \prod_{P \in \operatorname{normalizedFactors}(c)} (|k|^{\deg P} - 1) = \prod_{i < |n|} (|k|^{i + 1} - 1)`.
+-/
 theorem toClassFunction_labelChar_one_mul_prod {K : Type*} [Field K] [Algebra k K]
     (T : MulChar K ℂ) {c : k[X]} (hc : c ≠ 0) (hsplits : (c.map (algebraMap k K)).Splits)
     {n : Type*} [Fintype n] [DecidableEq n] (hn : Fintype.card n = c.natDegree) :

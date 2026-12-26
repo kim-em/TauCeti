@@ -8,6 +8,8 @@ module
 public import Mathlib.Analysis.Normed.Ring.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic
 
+set_option doc.verso true
+
 /-!
 # Conjugacy averaging and class-function pairings
 
@@ -17,9 +19,9 @@ product, the squared norm of the pairing is therefore bounded by the squared coe
 on that factor times the squared norm of the averaged function on the whole product. This gives
 trace bounds for central group-algebra elements tested against non-class functions.
 
-The use of this estimate for Bessel trace functions follows
-`New.Filling.re_sum_coeff_mul_trace_besselTranslate_le` in
-[`New/Spanning/Unfolding/Moments.lean`][moments] of `grh-lean`.
+The use of this estimate for Bessel trace functions follows the source's lemma bounding the real
+part of a coefficient-weighted sum of traces of Bessel translates in
+[New/Spanning/Unfolding/Moments.lean][moments] of the grh-lean project.
 
 [moments]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/Moments.lean
 -/

@@ -8,22 +8,25 @@ module
 public import TauCeti.Analysis.Convex.Polyhedron.VertexBasis
 public import TauCeti.RepresentationTheory.Automorphic.Regularization
 import TauCeti.LinearAlgebra.Basis.IndexEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Vertex sums for determinant splitting of Arthur families
 
-Intersect two closed dual chambers after translating the second by a generic `δ`. A vertex
-`x` selects the faces containing `x` and `x - δ` in their relative interiors. The two lists
+Intersect two closed dual chambers after translating the second by a generic $`\delta`. A vertex
+$`x` selects the faces containing $`x` and $`x - \delta` in their relative interiors. The two lists
 of active coroots together form a basis. Thus the reciprocal denominator of that basis
 incorporates the determinant for the two complementary spans, by
-`Module.Basis.arthurTheta_map_prodEquivOfIsCompl`.
+{name}`Module.Basis.arthurTheta_map_prodEquivOfIsCompl`.
 
-`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_arthurVertexSum` expands
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_arthurVertexSum` expands
 the regularized product off the walls into these vertex sums. For chambers with disjoint
 interiors the coefficient vanishes. On the diagonal the unique vertex gives the reciprocal
 of the original denominator, with no change of Haar normalization.
 
-`TauCeti.arthurVertexSum_eq_zero` works for any simple polyhedron whose normals admit
+{forward}`TauCeti.arthurVertexSum_eq_zero` works for any simple polyhedron whose normals admit
 no strictly positive form. Expand one evaluation in the basis at each vertex and pair
 the resulting terms along the bounded edges. The change in covolume exactly accounts
 for the change in edge direction. The chosen evaluation annihilates the unbounded edge
@@ -31,7 +34,7 @@ directions.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.6 and (17.14), pp. 100–101.
 -/
 
@@ -55,20 +58,21 @@ variable (h : ∀ x : Set.extremePoints ℝ (polyhedron (Dual.eval ℝ E ∘ v) 
   LinearIndepOn ℝ v (activeSet (Dual.eval ℝ E ∘ v) d x))
   (μ : Measure E) [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] (ξ : E →ₗ[ℝ] K)
 
-/-- The sum of reciprocal Arthur denominators of the active normal bases at all vertices
-of `d i ≤ x (v i)`. The hypothesis `h` expresses simplicity of this presentation. -/
+/-- The sum of reciprocal Arthur denominators of the active normal bases at all vertices of
+{lean}`∀ (x : Module.Dual ℝ E) (i : ι), d i ≤ x (v i)`. The hypothesis {lean}`h` expresses
+simplicity of this presentation. -/
 def arthurVertexSum : K :=
   haveI := (finite_extremePoints_polyhedron (f := Dual.eval ℝ E ∘ v) (c := d)).fintype
   haveI := fun x : 𝒱 ↦ Fintype.ofFinite (𝒜 x)
   ∑ x : 𝒱, ((dualVertexBasis x (h x)).arthurTheta μ ξ)⁻¹
 
-/-- The vertex sum for arbitrary `Fintype` instances on the vertices and their active sets. -/
+/-- The vertex sum for arbitrary {name}`Fintype` instances on the vertices and their active sets. -/
 theorem arthurVertexSum_def [Fintype 𝒱] [∀ x : 𝒱, Fintype (𝒜 x)] :
     arthurVertexSum h μ ξ = ∑ x : 𝒱, ((dualVertexBasis x (h x)).arthurTheta μ ξ)⁻¹ := by
   unfold arthurVertexSum
   congr!
 
-/-- **Vanishing of the vertex sum.** If the recession cone has no direction strictly
+/-- *Vanishing of the vertex sum.* If the recession cone has no direction strictly
 positive on all normals, the sum of reciprocal Arthur denominators is zero at every
 parameter off the normal hyperplanes. The polyhedron may be empty or unbounded. -/
 theorem arthurVertexSum_eq_zero (hpos : ¬∃ x : Dual ℝ E, ∀ i, 0 < x (v i))
@@ -112,7 +116,7 @@ end TauCeti
 
 open TauCeti
 
-/-- **Diagonal coefficient.** Two translates of the same dual chamber intersect in a
+/-- *Diagonal coefficient.* Two translates of the same dual chamber intersect in a
 translate of that chamber. If the active presentation is simple, the vertex sum is exactly
 the original reciprocal denominator, even at singular parameters. -/
 theorem Module.Basis.arthurVertexSum_self [Fintype ι] (b : Basis ι ℝ E) {d : ι ⊕ ι → ℝ}
@@ -171,12 +175,12 @@ variable {E : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 variable {P F : Type*} {ι : P → Type*} [Fintype P] [∀ p, Fintype (ι p)] {V : Submodule ℝ E}
   {b : ∀ p, Basis (ι p) ℝ V} {τ : Equiv.Perm (Σ p, ι p)}
 
-/-- **Vertex expansion of the product off the walls.** For a chamber system with disjoint
+/-- *Vertex expansion of the product off the walls.* For a chamber system with disjoint
 open chambers and a translation making all pairwise intersections simple, the coefficient
-of `c p x * d q x` is the sum over vertices of the intersection for `p, q`. This is the
+of $`c(p, x) \cdot d(q, x)` is the sum over vertices of the intersection for $`p, q`. This is the
 expansion before collecting terms with the same two faces in determinant splitting.
 The translation hypothesis can be obtained from
-`TauCeti.exists_dual_forall_linearIndepOn_activeSet`. -/
+{name}`TauCeti.exists_dual_forall_linearIndepOn_activeSet`. -/
 theorem regularizedSum_mul_eq_sum_arthurVertexSum [NormedRing F] [NormedAlgebra ℂ F]
     {c d : P → StrongDual ℝ E → F} (hc : IsCorootFamily b τ c) (hd : IsCorootFamily b τ d)
     [MeasurableSpace V] [BorelSpace V] (μ : Measure V)

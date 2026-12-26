@@ -9,48 +9,59 @@ public import TauCeti.LinearAlgebra.RootSystem.Alcove
 public import TauCeti.QuantumGroups.RootOfUnity.Alcove
 public import TauCeti.QuantumGroups.RootOfUnity.LevelPairing
 import TauCeti.LinearAlgebra.RootSystem.Chamber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The level-`ℓ` alcove as the fundamental alcove of the level-`ℓ` pairing
+# The level-$`\mathcal{l}` alcove as the fundamental alcove of the level-$`\mathcal{l}` pairing
 
-Let `P` be a finite, reduced, irreducible, crystallographic root pairing over a linearly ordered
-field `K`, with a base `b`, a symmetrizer `d` and a level `ℓ > 0`, and let `P_ℓ` be the level-`ℓ`
-pairing (`RootPairing.levelPairing`), with roots `β^∨/ℓ_β` acting on the weights `M` and the base
-`b.levelPairing` with the same simple indices. Sawin's level-`ℓ` alcove `C_ℓ` is the set of
-dominant integral weights `λ` such that `λ + ρ` lies in the open fundamental alcove
-`RootPairing.fundamentalAlcove P_ℓ (b.levelPairing hd ℓ)` of `P_ℓ`.
+Let $`P` be a finite, reduced, irreducible, crystallographic root pairing over a linearly ordered
+field $`K`, with a base $`b`, a symmetrizer $`d` and a level $`\mathcal{l} > 0`, and let
+$`P_{\mathcal{l}}` be the level-$`\mathcal{l}` pairing ({name}`RootPairing.levelPairing`), with
+roots $`\beta^\vee/\mathcal{l}_{\beta}` acting on the weights $`M` and the base
+{name}`RootPairing.Base.levelPairing` of $`b` with the same simple indices. Sawin's
+level-$`\mathcal{l}` alcove $`C_{\mathcal{l}}` is the set of dominant integral weights $`\lambda`
+such that $`\lambda + \rho` lies in the open fundamental alcove
+$`\operatorname{fundamentalAlcove}(P_{\mathcal{l}}, \operatorname{levelPairing}(b, hd, \mathcal{l}))`
+of $`P_{\mathcal{l}}`.
 
-That alcove is described by the roots of `P` alone: a weight `y` lies in it exactly when
-`0 < ⟨y, β^∨⟩ < ℓ_β` for every positive root `β`
-(`RootPairing.mem_fundamentalAlcove_levelPairing_iff`).
-When every `d_β` is prime to `ℓ`, so that `ℓ_β = ℓ`, the largest of the `⟨y, β^∨⟩` is the pairing
-with the highest coroot `θ_s^∨`, and the alcove is cut out by the simple coroots and
-`⟨y, θ_s^∨⟩ < ℓ` (`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_coprime`). When every `d_β`
-divides `ℓ`, so that `ℓ_β d_β = ℓ`, the largest of the `d_β ⟨y, β^∨⟩` is `d_θ ⟨y, θ^∨⟩`, since
-`d_β β^∨` is the image of `β` under a linear map (`RootPairing.IsSymmetrizer.exists_linearMap`),
-and the alcove is cut out by the simple coroots and `d_θ ⟨y, θ^∨⟩ < ℓ`
-(`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_dvd`).
+That alcove is described by the roots of $`P` alone: a weight $`y` lies in it exactly when
+$`0 < \langle y, \beta^\vee \rangle < \mathcal{l}_{\beta}` for every positive root $`\beta`
+({forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff`). When every $`d_{\beta}` is prime to
+$`\mathcal{l}`, so that $`\mathcal{l}_{\beta} = \mathcal{l}`, the largest of the
+$`\langle y, \beta^\vee \rangle` is the pairing with the highest coroot $`\theta_s^\vee`, and the
+alcove is cut out by the simple coroots and $`\langle y, \theta_s^\vee \rangle < \mathcal{l}`
+({forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_coprime`). When every $`d_{\beta}`
+divides $`\mathcal{l}`, so that $`\mathcal{l}_{\beta} d_{\beta} = \mathcal{l}`, the largest of the
+$`d_{\beta} \langle y, \beta^\vee \rangle` is $`d_{\theta} \langle y, \theta^\vee \rangle`, since
+$`d_{\beta} \beta^\vee` is the image of $`\beta` under a linear map
+({name}`RootPairing.IsSymmetrizer.exists_linearMap`), and the alcove is cut out by the simple
+coroots and $`d_{\theta} \langle y, \theta^\vee \rangle < \mathcal{l}`
+({forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_dvd`).
 
-For a symmetrizer normalized so that `d_θ` is the lacing number `m`, `m` divides `ℓ` exactly in the
-second case, and these are the two conditions defining `RootPairing.Base.levelAlcove`. So
-`levelAlcove` is `{λ ∈ X⁺ : λ + ρ ∈ fundamentalAlcove P_ℓ}`
-(`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`,
-`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`).
+For a symmetrizer normalized so that $`d_{\theta}` is the lacing number $`m`, $`m` divides
+$`\mathcal{l}` exactly in the second case, and these are the two conditions defining
+{name}`RootPairing.Base.levelAlcove`. So {name (full := RootPairing.Base.levelAlcove)}`levelAlcove`
+is $`\{\lambda \in X^+ : \lambda + \rho \in \operatorname{fundamentalAlcove}(P_{\mathcal{l}})\}`
+({forward}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`,
+{forward}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`).
 
 ## Main results
 
-* `RootPairing.mem_fundamentalAlcove_levelPairing_iff`: the fundamental alcove of `P_ℓ` is the set
-  of weights `y` with `0 < ⟨y, β^∨⟩ < ℓ_β` for every positive root `β`.
-* `RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_coprime`,
-  `RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_dvd`: its walls in the two cases.
-* `RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`,
-  `RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`:
-  **`C_ℓ` is the set of dominant integral weights `λ` with `λ + ρ` in the fundamental alcove of
-  `P_ℓ`.**
+* {forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff`: the fundamental alcove of
+  $`P_{\mathcal{l}}` is the set of weights $`y` with
+  $`0 < \langle y, \beta^\vee \rangle < \mathcal{l}_{\beta}` for every positive root $`\beta`.
+* {forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_coprime`,
+  {forward}`RootPairing.mem_fundamentalAlcove_levelPairing_iff_of_dvd`: its walls in the two cases.
+* {forward}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime`,
+  {forward}`RootPairing.Base.mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd`:
+  *$`C_{\mathcal{l}}` is the set of dominant integral weights $`\lambda` with $`\lambda + \rho` in
+  the fundamental alcove of $`P_{\mathcal{l}}`.*
 
 ## References
 
-* S. F. Sawin, *Quantum groups at roots of unity and modularity*, J. Knot Theory Ramifications 15
+* S. F. Sawin, _Quantum groups at roots of unity and modularity_, J. Knot Theory Ramifications 15
   (2006), §2.
 -/
 
@@ -65,8 +76,8 @@ variable {ι K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [A
   [P.IsCrystallographic] [P.IsReduced] [P.IsIrreducible] {d : ι → ℕ} (hd : P.IsSymmetrizer d)
   (ℓ : ℕ) [NeZero ℓ] (b : P.Base)
 
-/-- **The fundamental alcove of the level-`ℓ` pairing** is the set of weights `y` with
-`0 < ⟨y, β^∨⟩ < ℓ_β` for every positive root `β`. -/
+/-- *The fundamental alcove of the level-{lean}`ℓ` pairing* is the set of weights {lean}`y` with
+$`0 < \langle y, \beta^\vee \rangle < \mathcal{l}_{\beta}` for every positive root $`\beta`. -/
 theorem mem_fundamentalAlcove_levelPairing_iff {y : M} :
     y ∈ fundamentalAlcove (P.levelPairing hd ℓ) (b.levelPairing hd ℓ) ↔
       ∀ j, b.IsPos j → 0 < P.coroot' j y ∧ P.coroot' j y < rootLevel d ℓ j := by
@@ -75,8 +86,8 @@ theorem mem_fundamentalAlcove_levelPairing_iff {y : M} :
   have hl : (0 : K) < rootLevel d ℓ j := by exact_mod_cast rootLevel_pos j
   rw [root'_levelPairing, mul_pos_iff_of_pos_left (inv_pos.mpr hl), inv_mul_lt_iff₀ hl, mul_one]
 
-/-- **The walls of the fundamental alcove of the level-`ℓ` pairing when every `d_β` is prime to
-`ℓ`**: the simple coroots and `⟨y, θ_s^∨⟩ = ℓ`. -/
+/-- *The walls of the fundamental alcove of the level-{lean}`ℓ` pairing when every $`d_{\beta}` is
+prime to {lean}`ℓ`*: the simple coroots and $`\langle y, \theta_s^\vee \rangle = \mathcal{l}`. -/
 theorem mem_fundamentalAlcove_levelPairing_iff_of_coprime (h : ∀ i, ℓ.Coprime (d i)) {y : M} :
     y ∈ fundamentalAlcove (P.levelPairing hd ℓ) (b.levelPairing hd ℓ) ↔
       (∀ i ∈ b.support, 0 < P.coroot' i y) ∧ P.coroot' b.highestShortRoot y < ℓ := by
@@ -87,8 +98,9 @@ theorem mem_fundamentalAlcove_levelPairing_iff_of_coprime (h : ∀ i, ℓ.Coprim
       ((mem_posRoots P b j).mpr hj),
     (b.coroot'_le_coroot'_highestShortRoot (fun i hi ↦ (hy i hi).le) j).trans_lt hθ⟩
 
-/-- **The walls of the fundamental alcove of the level-`ℓ` pairing when every `d_β` divides
-`ℓ`**: the simple coroots and `d_θ ⟨y, θ^∨⟩ = ℓ`. -/
+/-- *The walls of the fundamental alcove of the level-{lean}`ℓ` pairing when every $`d_{\beta}`
+divides {lean}`ℓ`*: the simple coroots and
+$`d_{\theta} \langle y, \theta^\vee \rangle = \mathcal{l}`. -/
 theorem mem_fundamentalAlcove_levelPairing_iff_of_dvd (h : ∀ i, d i ∣ ℓ) {y : M} :
     y ∈ fundamentalAlcove (P.levelPairing hd ℓ) (b.levelPairing hd ℓ) ↔
       (∀ i ∈ b.support, 0 < P.coroot' i y) ∧
@@ -116,17 +128,19 @@ variable {ι K M N : Type*} [Field K] [LinearOrder K] [IsStrictOrderedRing K] [A
   (hd : P.IsSymmetrizer d) {ℓ : ℕ} [NeZero ℓ] {b : P.Base}
 
 omit [Fintype ι] [Nonempty ι] [P.IsIrreducible] in
-/-- At a dominant integral weight `x`, every simple coroot is positive on `x + ρ`: a case of
-`TauCeti.add_weylVector_mem_openDominantChamber`. -/
+/-- At a dominant integral weight {lean}`x`, every simple coroot is positive on $`x + \rho`: a case
+of {name}`TauCeti.add_weylVector_mem_openDominantChamber`. -/
 private theorem coroot'_add_weylVector_pos_of_integral [Finite ι] {x : M}
     (hx : ∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) :
     ∀ i ∈ b.support, 0 < P.coroot' i (x + weylVector P b) :=
   (mem_openDominantChamber P b _).mp <| add_weylVector_mem_openDominantChamber P b <|
     (mem_dominantChamber P b x).mpr fun i hi ↦ by obtain ⟨n, hn⟩ := hx i hi; rw [hn]; positivity
 
-/-- **`C_ℓ` is `{λ ∈ X⁺ : λ + ρ ∈ fundamentalAlcove P_ℓ}` when the lacing number does not divide
-`ℓ`**: if every `d_β` is prime to `ℓ`, a weight lies in `C_ℓ` exactly when it is dominant
-integral and `λ + ρ` lies in the fundamental alcove of `P_ℓ`. -/
+/-- *$`C_{\mathcal{l}}` is
+$`\{\lambda \in X^+ : \lambda + \rho \in \operatorname{fundamentalAlcove}(P_{\mathcal{l}})\}` when
+the lacing number does not divide {lean}`ℓ`*: if every $`d_{\beta}` is prime to {lean}`ℓ`, a weight
+lies in $`C_{\mathcal{l}}` exactly when it is dominant integral and $`\lambda + \rho` lies in the
+fundamental alcove of $`P_{\mathcal{l}}`. -/
 theorem mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime
     (hm : ¬b.lacingNumber ∣ (ℓ : ℤ)) (h : ∀ i, ℓ.Coprime (d i)) {x : M} :
     x ∈ b.levelAlcove ℓ ↔ (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧
@@ -136,9 +150,11 @@ theorem mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_coprime
   exact ⟨fun ⟨hx, hθ⟩ ↦ ⟨hx, coroot'_add_weylVector_pos_of_integral hx, hθ⟩,
     fun ⟨hx, _, hθ⟩ ↦ ⟨hx, hθ⟩⟩
 
-/-- **`C_ℓ` is `{λ ∈ X⁺ : λ + ρ ∈ fundamentalAlcove P_ℓ}` when the lacing number divides `ℓ`**:
-if every `d_β` divides `ℓ` and `d_θ` is the lacing number, a weight lies in `C_ℓ` exactly when it
-is dominant integral and `λ + ρ` lies in the fundamental alcove of `P_ℓ`. -/
+/-- *$`C_{\mathcal{l}}` is
+$`\{\lambda \in X^+ : \lambda + \rho \in \operatorname{fundamentalAlcove}(P_{\mathcal{l}})\}` when
+the lacing number divides {lean}`ℓ`*: if every $`d_{\beta}` divides {lean}`ℓ` and $`d_{\theta}` is
+the lacing number, a weight lies in $`C_{\mathcal{l}}` exactly when it is dominant integral and
+$`\lambda + \rho` lies in the fundamental alcove of $`P_{\mathcal{l}}`. -/
 theorem mem_levelAlcove_iff_add_weylVector_mem_fundamentalAlcove_of_dvd (h : ∀ i, d i ∣ ℓ)
     (hθ : (d b.highestRoot : ℤ) = b.lacingNumber) {x : M} :
     x ∈ b.levelAlcove ℓ ↔ (∀ i ∈ b.support, ∃ n : ℕ, P.coroot' i x = n) ∧

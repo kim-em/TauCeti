@@ -9,34 +9,39 @@ public import Mathlib.Algebra.Field.ZMod
 public import Mathlib.RepresentationTheory.Character
 public import TauCeti.RepresentationTheory.BrauerNesbitt
 import TauCeti.LinearAlgebra.Charpoly.FinrankTwo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The trace form of Brauer–Nesbitt in dimension two
 
-The characteristic polynomial of an endomorphism `f` of a two-dimensional space is
-`X ^ 2 - tr(f) X + det(f)`, and `tr(f²) = tr(f)² - 2 det(f)`. Over a field with `2 ≠ 0`, the
-resulting statement for two-dimensional representations is the case `d = 2` of the trace
-form of Brauer–Nesbitt (`Representation.nonempty_equiv_of_character_eq_of_factorial_ne_zero`).
+The characteristic polynomial of an endomorphism $`f` of a two-dimensional space is
+$`X^2 - tr(f) X + \det(f)`, and $`tr(f^2) = tr(f)^2 - 2 \det(f)`. Over a field with $`2 \ne 0`, the
+resulting statement for two-dimensional representations is the case $`d = 2` of the trace form of
+Brauer–Nesbitt
+({name (scope := "TauCeti.RepresentationTheory.BrauerNesbitt.TraceForm")}`Representation.nonempty_equiv_of_character_eq_of_factorial_ne_zero`).
 
-Over `𝔽₂` the trace of `f²` does not recover `det f`, but for a group the determinant of `ρ g` is a
-unit of `𝔽₂`, hence `1` (`Representation.det_apply_eq_one`). So the characteristic polynomials
-agree, and Brauer–Nesbitt
-(`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`) shows that
-two-dimensional semisimple representations of a group over `𝔽₂` with equal characters are again
-equivalent.
+Over $`\mathbb{F}_2` the trace of $`f^2` does not recover $`\det f`, but for a group the determinant
+of $`\rho g` is a unit of $`\mathbb{F}_2`, hence $`1` ({name}`Representation.det_apply_eq_one`). So
+the characteristic polynomials agree, and Brauer–Nesbitt
+({name}`Representation.nonempty_equiv_of_charpoly_eq_of_isSemisimpleRepresentation`) shows that
+two-dimensional semisimple representations of a group over $`\mathbb{F}_2` with equal characters are
+again equivalent.
 
 ## Main results
 
-* `Representation.nonempty_equiv_of_character_eq_of_finrank_eq_two_zmod_two`: two-dimensional
-  semisimple representations of a group over `𝔽₂` with equal characters are equivalent.
+* {forward}`Representation.nonempty_equiv_of_character_eq_of_finrank_eq_two_zmod_two`:
+  two-dimensional semisimple representations of a group over $`\mathbb{F}_2` with equal characters
+  are equivalent.
 
 ## References
 
-* H. Darmon, F. Diamond and R. Taylor, *Fermat's Last Theorem*, Proposition 2.6, the trace form
-  of Brauer–Nesbitt in characteristic `p > d` and its case `k = 𝔽₂`, `d = 2` for groups.
-* P. Deligne and J.-P. Serre, *Formes modulaires de poids 1*, Ann. Sci. ENS 7 (1974), proof of
+* H. Darmon, F. Diamond and R. Taylor, _Fermat's Last Theorem_, Proposition 2.6, the trace form of
+  Brauer–Nesbitt in characteristic $`p > d` and its case $`k = \mathbb{F}_2`, $`d = 2` for groups.
+* P. Deligne and J.-P. Serre, _Formes modulaires de poids 1_, Ann. Sci. ENS 7 (1974), proof of
   Lemme 6.13.
-* C. W. Curtis and I. Reiner, *Representation theory of finite groups and associative algebras*,
+* C. W. Curtis and I. Reiner, _Representation theory of finite groups and associative algebras_,
   Theorem 30.16 (Brauer–Nesbitt).
 -/
 
@@ -48,9 +53,10 @@ namespace Representation
 
 variable {G : Type*} [Group G]
 
-/-- **Brauer–Nesbitt in dimension two over `𝔽₂`, trace form**: two semisimple two-dimensional
-representations of a group over `𝔽₂` with the same character are equivalent. The determinant of
-`ρ g` is a unit of `𝔽₂`, hence `1`, so the characteristic polynomials agree. -/
+/-- *Brauer–Nesbitt in dimension two over $`\mathbb{F}_2`, trace form*: two semisimple
+two-dimensional representations of a group over $`\mathbb{F}_2` with the same character are
+equivalent. The determinant of $`\rho g` is a unit of $`\mathbb{F}_2`, hence $`1`, so the
+characteristic polynomials agree. -/
 theorem nonempty_equiv_of_character_eq_of_finrank_eq_two_zmod_two {V W : Type*} [AddCommGroup V]
     [Module (ZMod 2) V] [AddCommGroup W] [Module (ZMod 2) W] (ρ : Representation (ZMod 2) G V)
     (σ : Representation (ZMod 2) G W) [ρ.IsSemisimpleRepresentation]

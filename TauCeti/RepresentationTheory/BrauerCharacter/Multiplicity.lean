@@ -8,29 +8,35 @@ module
 public import TauCeti.RepresentationTheory.BrauerCharacter.Basic
 public import TauCeti.RepresentationTheory.Subrepresentation.Multiplicity
 import TauCeti.LinearAlgebra.Charpoly.Degree
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Expansion of Brauer characters by Jordan–Hölder multiplicities
 
-For every finite-dimensional representation `ρ` and every finite family `σ` of pairwise
+For every finite-dimensional representation $`\rho` and every finite family $`\sigma` of pairwise
 inequivalent representations that represents every irreducible representation in the
-universe of `ρ`,
+universe of $`\rho`,
 
-`ρ.brauerCharacter p τ = ∑ i, [ρ : S i] • (σ i).brauerCharacter p τ`,
+$`\operatorname{brauerCharacter}(\rho, p, \tau) = \sum_i [\rho : S_i] \cdot \operatorname{brauerCharacter}(\sigma_i, p, \tau)`,
 
-the character-theoretic form of the equality of classes `[ρ] = ∑ i, [ρ : S i] [S i]` in
-`G₀(k[G])`. The expansion needs no irreducibility hypothesis on the family `σ`: pairwise
-inequivalence (`hpair`) and completeness (`hcomp`) suffice, since a member of the family
-that occurs in `ρ` is forced to be irreducible by completeness itself.
+the character-theoretic form of the equality of classes $`[\rho] = \sum_i [\rho : S_i] [S_i]` in
+$`G_0(k[G])`. The expansion needs no irreducibility hypothesis on the family $`\sigma`: pairwise
+inequivalence (the hypothesis hpair of
+{forward}`Representation.brauerCharacter_eq_sum_jordanHolderMultiplicity`) and completeness (the
+hypothesis hcomp of {forward}`Representation.brauerCharacter_eq_sum_jordanHolderMultiplicity`)
+suffice, since a member of the family that occurs in $`\rho` is forced to be irreducible by
+completeness itself.
 
 ## Main results
 
-* `Representation.brauerCharacter_eq_sum_jordanHolderMultiplicity`: the expansion of a
+* {forward}`Representation.brauerCharacter_eq_sum_jordanHolderMultiplicity`: the expansion of a
   Brauer character in the irreducible Brauer characters by Jordan–Hölder multiplicities.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge Studies in Advanced
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge Studies in Advanced
   Mathematics 161, Cambridge University Press, 2016, §10.1, Proposition 10.1.3(5).
 -/
 
@@ -74,9 +80,9 @@ private theorem brauerCharacter_eq_sum_of_subsingleton [hsubV : Subsingleton V]
   · exact Representation.brauerCharacter_of_not_coprime p τ ρ hg
 
 omit [Finite G] [∀ (i : I), (σ i).IsIrreducible] in
-/-- The expansion holds when `ρ.asModule` is simple: completeness supplies an equivalent
+/-- The expansion holds when {lean}`ρ.asModule` is simple: completeness supplies an equivalent
 
-irreducible `σ i₀`, the multiplicity is one at `i₀` and zero elsewhere, and the Brauer
+irreducible $`\sigma i_0`, the multiplicity is one at $`i_0` and zero elsewhere, and the Brauer
 characters of equivalent representations agree. -/
 private theorem brauerCharacter_eq_sum_of_isSimpleModule
     (hpair : Pairwise fun i j ↦ IsEmpty ((σ i).Equiv (σ j)))
@@ -111,12 +117,14 @@ private theorem brauerCharacter_eq_sum_of_isSimpleModule
   · simp
 
 omit [Finite G] [∀ (i : I), (σ i).IsIrreducible] in
-/-- The expansion holds in the remaining case of the induction: `ρ.asModule` is neither a
-subsingleton nor simple, so nonsimplicity supplies a subrepresentation strictly between `⊥`
-and `⊤` — `⊥` does not cover `⊤` in `Subrepresentation ρ`, since a cover would make the
-submodule lattice of `ρ.asModule` a simple order, read across
-`Subrepresentation.subrepresentationSubmoduleOrderIso` — and the expansion for `ρ` assembles
-from the expansions of that subrepresentation and of the quotient representation. -/
+/-- The expansion holds in the remaining case of the induction: {lean}`ρ.asModule` is neither a
+subsingleton nor simple, so nonsimplicity supplies a subrepresentation strictly between
+{lean}`(⊥ : Subrepresentation ρ)` and {lean}`(⊤ : Subrepresentation ρ)` —
+{lean}`(⊥ : Subrepresentation ρ)` does not cover {lean}`(⊤ : Subrepresentation ρ)` in
+{lean}`Subrepresentation ρ`, since a cover would make the submodule lattice of {lean}`ρ.asModule` a
+simple order, read across {name}`Subrepresentation.subrepresentationSubmoduleOrderIso` — and the
+expansion for {lean}`ρ` assembles from the expansions of that subrepresentation and of the quotient
+representation. -/
 private theorem brauerCharacter_eq_sum_of_not_subsingleton_of_not_isSimpleModule
     (n : ℕ) (g : G)
     (ih : ∀ {V' : Type u_1} [AddCommGroup V'] [Module k V'] [FiniteDimensional k V']
@@ -169,11 +177,11 @@ private theorem brauerCharacter_eq_sum_of_not_subsingleton_of_not_isSimpleModule
   rw [hadd i]; push_cast; ring
 
 omit [Finite G] [∀ (i : I), (σ i).IsIrreducible] in
-/-- Auxiliary form of `brauerCharacter_eq_sum_jordanHolderMultiplicity`: the Brauer character
-of any representation whose underlying space has finite rank at most `n`, expanded in the
-irreducible Brauer characters by Jordan–Hölder multiplicities, under the same pairwise
-inequivalence (`hpair`) and completeness (`hcomp`) hypotheses on the family `σ`. No
-irreducibility hypothesis on the members of `σ` is assumed: the section's irreducibility
+/-- Auxiliary form of {forward}`brauerCharacter_eq_sum_jordanHolderMultiplicity`: the Brauer
+character of any representation whose underlying space has finite rank at most {lean}`n`, expanded
+in the irreducible Brauer characters by Jordan–Hölder multiplicities, under the same pairwise
+inequivalence ({lean}`hpair`) and completeness ({lean}`hcomp`) hypotheses on the family {lean}`σ`.
+No irreducibility hypothesis on the members of {lean}`σ` is assumed: the section's irreducibility
 instance is omitted, here as in the three case lemmas. -/
 private theorem brauerCharacter_eq_sum_jordanHolderMultiplicity_aux
     (hpair : Pairwise fun i j ↦ IsEmpty ((σ i).Equiv (σ j)))
@@ -197,17 +205,17 @@ private theorem brauerCharacter_eq_sum_jordanHolderMultiplicity_aux
         hsub hsimple
 
 omit [Finite G] [∀ (i : I), (σ i).IsIrreducible] in
-/-- **Expansion of a Brauer character in the irreducible Brauer characters**
-(Webb, Proposition 10.1.3(5)). For every finite-dimensional representation `ρ`, the Brauer
-character of `ρ` is the sum over the family `σ` of the Jordan–Hölder multiplicity of
-`(σ i).asModule` in `ρ.asModule`, times the Brauer character of `σ i`. No irreducibility
-hypothesis on the members of the family is needed: its hypotheses are pairwise
-inequivalence (`hpair`) and completeness (`hcomp`: every irreducible representation in
-the universe of `ρ` is equivalent to some `σ i`) — a member that occurs in `ρ.asModule`
-is then forced to be irreducible by completeness itself.
-The sum runs over the whole family; a member that does not occur in `ρ.asModule` has
-multiplicity zero and contributes nothing. This is the character-theoretic form of the
-equality of classes `[ρ] = ∑ i, [ρ : S i] [S i]` in `G₀(k[G])`. -/
+/-- *Expansion of a Brauer character in the irreducible Brauer characters* (Webb, Proposition
+10.1.3(5)). For every finite-dimensional representation {lean}`ρ`, the Brauer character of {lean}`ρ`
+is the sum over the family {lean}`σ` of the Jordan–Hölder multiplicity of the module
+({name}`Representation.asModule`) of $`\sigma i` in {lean}`ρ.asModule`, times the Brauer character
+of $`\sigma i`. No irreducibility hypothesis on the members of the family is needed: its
+hypotheses are pairwise inequivalence ({lean}`hpair`) and
+completeness ({lean}`hcomp`: every irreducible representation in the universe of {lean}`ρ` is
+equivalent to some $`\sigma i`) — a member that occurs in {lean}`ρ.asModule` is then forced to be
+irreducible by completeness itself. The sum runs over the whole family; a member that does not occur
+in {lean}`ρ.asModule` has multiplicity zero and contributes nothing. This is the character-theoretic
+form of the equality of classes $`[\rho] = \sum_i [\rho : S_i] [S_i]` in $`G_0(k[G])`. -/
 theorem brauerCharacter_eq_sum_jordanHolderMultiplicity
     (hpair : Pairwise fun i j ↦ IsEmpty ((σ i).Equiv (σ j)))
     (hcomp : ∀ (W' : Type u_1) [AddCommGroup W'] [Module k W'] [FiniteDimensional k W']

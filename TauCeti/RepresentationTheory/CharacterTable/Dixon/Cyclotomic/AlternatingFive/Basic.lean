@@ -8,48 +8,51 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Alternating.Five
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Cyclotomic.Checker
 public import TauCeti.RingTheory.Cyclotomic.Power
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact cyclotomic candidate-table data for the alternating group of degree five
 
-This file records exact candidate character-table data for `A₅`. Its conjugacy classes use the
-numbering fixed by `TauCeti.alternatingGroupFiveClassData` and have sizes `1`, `15`, `20`, `12`,
-and `12`.
-If `ζ` is the distinguished primitive fifth root in `TauCeti.Cyclotomic 5`, the two
-quadratic values have canonical representatives
+This file records exact candidate character-table data for $`A_5`. Its conjugacy classes use the
+numbering fixed by {name}`TauCeti.alternatingGroupFiveClassData` and have sizes $`1`, $`15`, $`20`,
+$`12`, and $`12`. If $`\zeta` is the distinguished primitive fifth root in
+{lean}`TauCeti.Cyclotomic 5`, the two quadratic values have canonical representatives
 
 ```
 φ  = -ζ³ - ζ²,
 φ' =  ζ³ + ζ² + 1.
 ```
 
-These are the roots of `X² - X - 1`. The two degree-three rows exchange `φ` and `φ'` on the
-two classes of five-cycles. The central-character rows satisfy the class-algebra eigenrow equations,
-so together with the central-to-ordinary conversion, degree constraints, and Hermitian row
-orthogonality they certify the displayed table as the character table of `A₅` up to row
+These are the roots of $`X^2 - X - 1`. The two degree-three rows exchange $`\varphi` and $`\varphi'`
+on the two classes of five-cycles. The central-character rows satisfy the class-algebra eigenrow
+equations, so together with the central-to-ordinary conversion, degree constraints, and Hermitian
+row orthogonality they certify the displayed table as the character table of $`A_5` up to row
 permutation.
 
 ## Main definitions
 
-* `TauCeti.alternatingGroupFiveCandidateCentralCharacterTable`: candidate central-character data.
-* `TauCeti.alternatingGroupFiveCandidateCharacterTable`: candidate ordinary character data.
-* `TauCeti.alternatingGroupFiveCandidateCharacterDegrees`: the candidate degrees `1`, `3`, `3`,
-  `4`, and `5`.
+* {forward}`TauCeti.alternatingGroupFiveCandidateCentralCharacterTable`: candidate central-character
+  data.
+* {forward}`TauCeti.alternatingGroupFiveCandidateCharacterTable`: candidate ordinary character data.
+* {forward}`TauCeti.alternatingGroupFiveCandidateCharacterDegrees`: the candidate degrees $`1`,
+  $`3`, $`3`, $`4`, and $`5`.
 
 ## Main results
 
-* `TauCeti.alternatingGroupFive_candidateDegree_mul_candidateCentralCharacterTable`: the candidate
-  central and ordinary data agree under the division-free conversion formula.
-* `TauCeti.alternatingGroupFive_candidateCharacterTable_orthogonal`: the candidate rows satisfy
-  Hermitian orthogonality.
-* `TauCeti.isCyclotomicCharacterTableSpec_alternatingGroupFive`: the exact tables pass the
+* {forward}`TauCeti.alternatingGroupFive_candidateDegree_mul_candidateCentralCharacterTable`: the
+  candidate central and ordinary data agree under the division-free conversion formula.
+* {forward}`TauCeti.alternatingGroupFive_candidateCharacterTable_orthogonal`: the candidate rows
+  satisfy Hermitian orthogonality.
+* {forward}`TauCeti.isCyclotomicCharacterTableSpec_alternatingGroupFive`: the exact tables pass the
   cyclotomic character-table certificate.
-* `TauCeti.isCharacterTableSpec_alternatingGroupFive`: the distinguished complex embedding of the
-  displayed ordinary table is the character table of `A₅` up to row permutation.
+* {forward}`TauCeti.isCharacterTableSpec_alternatingGroupFive`: the distinguished complex embedding
+  of the displayed ordinary table is the character table of $`A_5` up to row permutation.
 
 ## References
 
-The candidate is the classical displayed `A₅` table; see J.-P. Serre, *Linear Representations of
+The candidate is the classical displayed $`A_5` table; see J.-P. Serre, *Linear Representations of
 Finite Groups*, §5.2.
 -/
 
@@ -62,16 +65,16 @@ open Matrix
 /-- The numbered conjugacy classes of the alternating group of degree five. -/
 abbrev AlternatingGroupFiveClassIndex := Fin alternatingGroupFiveClassData.numClasses
 
-/-- The positive golden-ratio character value `(1 + √5) / 2`, represented in
-`TauCeti.Cyclotomic 5`. -/
+/-- The positive golden-ratio character value $`(1 + \sqrt{5}) / 2`, represented in
+{lean}`TauCeti.Cyclotomic 5`. -/
 abbrev alternatingGroupFiveGolden : Cyclotomic 5 :=
   Cyclotomic.ofCoeffList 5 [-1, -1, 0, 0]
 
-/-- The Galois conjugate `(1 - √5) / 2` of the positive golden-ratio character value. -/
+/-- The Galois conjugate $`(1 - \sqrt{5}) / 2` of the positive golden-ratio character value. -/
 abbrev alternatingGroupFiveGoldenGaloisConjugate : Cyclotomic 5 :=
   Cyclotomic.ofCoeffList 5 [1, 1, 0, 1]
 
-/-- The cyclotomic Galois automorphism `ζ ↦ ζ²` of `TauCeti.Cyclotomic 5`. -/
+/-- The cyclotomic Galois automorphism $`\zeta \mapsto \zeta^2` of {lean}`TauCeti.Cyclotomic 5`. -/
 noncomputable def alternatingGroupFiveGaloisEquiv : Cyclotomic 5 ≃+* Cyclotomic 5 := by
   let σ2 : Cyclotomic 5 →+* Cyclotomic 5 :=
     Cyclotomic.powRingHom (e := 5) (n := 2) (by decide)
@@ -106,7 +109,7 @@ theorem alternatingGroupFiveGaloisEquiv_zeta :
     alternatingGroupFiveGaloisEquiv (Cyclotomic.zeta 5) = Cyclotomic.zeta 5 ^ 2 := by
   rw [alternatingGroupFiveGaloisEquiv_apply, Cyclotomic.powRingHom_zeta]
 
-/-- The Galois automorphism `ζ ↦ ζ²` exchanges the two golden-ratio values. -/
+/-- The Galois automorphism $`\zeta \mapsto \zeta^2` exchanges the two golden-ratio values. -/
 @[simp]
 theorem alternatingGroupFiveGaloisEquiv_golden :
     alternatingGroupFiveGaloisEquiv alternatingGroupFiveGolden =
@@ -117,8 +120,8 @@ theorem alternatingGroupFiveGaloisEquiv_golden :
   norm_num [Polynomial.ofCoeffList_cons]
   decide
 
-/-- The Galois automorphism `ζ ↦ ζ²` sends the conjugate golden-ratio value back to the
-positive one. -/
+/-- The Galois automorphism $`\zeta \mapsto \zeta^2` sends the conjugate golden-ratio value back to
+the positive one. -/
 @[simp]
 theorem alternatingGroupFiveGaloisEquiv_galoisConjugate :
     alternatingGroupFiveGaloisEquiv alternatingGroupFiveGoldenGaloisConjugate =
@@ -161,7 +164,7 @@ theorem star_alternatingGroupFiveGoldenGaloisConjugate :
   intro j
   fin_cases j <;> decide
 
-/-- Exact candidate central-character data for `A₅`. Columns are the identity, double
+/-- Exact candidate central-character data for $`A_5`. Columns are the identity, double
 transpositions, three-cycles, and the two classes of five-cycles. -/
 def alternatingGroupFiveCandidateCentralCharacterTable :
     Matrix AlternatingGroupFiveClassIndex AlternatingGroupFiveClassIndex (Cyclotomic 5) :=
@@ -188,7 +191,7 @@ theorem alternatingGroupFiveCandidateCentralCharacterTable_apply
         (finCongr numClasses_alternatingGroupFiveClassData j)) := by
   fin_cases i <;> fin_cases j <;> decide
 
-/-- Exact candidate ordinary character data for `A₅`, in the same row and column order as the
+/-- Exact candidate ordinary character data for $`A_5`, in the same row and column order as the
 candidate central-character data. -/
 def alternatingGroupFiveCandidateCharacterTable :
     Matrix AlternatingGroupFiveClassIndex AlternatingGroupFiveClassIndex (Cyclotomic 5) :=
@@ -219,7 +222,7 @@ theorem alternatingGroupFiveCandidateCharacterTable_apply
 def alternatingGroupFiveCandidateCharacterDegrees : AlternatingGroupFiveClassIndex → ℕ :=
   ![1, 3, 3, 4, 5]
 
-/-- The entries of the candidate degree vector are `1`, `3`, `3`, `4`, and `5`. -/
+/-- The entries of the candidate degree vector are $`1`, $`3`, $`3`, $`4`, and $`5`. -/
 @[simp]
 theorem alternatingGroupFiveCandidateCharacterDegrees_apply (i : AlternatingGroupFiveClassIndex) :
     alternatingGroupFiveCandidateCharacterDegrees i =
@@ -248,7 +251,8 @@ theorem alternatingGroupFiveCandidateCharacterTable_row_one_ne_row_two :
       alternatingGroupFiveCandidateCharacterTable ⟨2, by simp⟩ := by
   decide
 
-/-- The Galois automorphism `ζ ↦ ζ²` exchanges the two degree-three candidate rows. -/
+/-- The Galois automorphism $`\zeta \mapsto \zeta^2` exchanges the two degree-three candidate rows.
+-/
 @[simp]
 theorem alternatingGroupFiveGaloisEquiv_candidateCharacterTable_row_one
     (j : AlternatingGroupFiveClassIndex) :
@@ -262,8 +266,8 @@ theorem alternatingGroupFiveGaloisEquiv_candidateCharacterTable_row_one
     alternatingGroupFiveCandidateCharacterTable_apply, hj]
   fin_cases j <;> norm_num; simp only [map_ofNat]
 
-/-- The Galois automorphism `ζ ↦ ζ²` exchanges the two degree-three candidate rows in the
-opposite direction as well. -/
+/-- The Galois automorphism $`\zeta \mapsto \zeta^2` exchanges the two degree-three candidate rows
+in the opposite direction as well. -/
 @[simp]
 theorem alternatingGroupFiveGaloisEquiv_candidateCharacterTable_row_two
     (j : AlternatingGroupFiveClassIndex) :
@@ -292,7 +296,7 @@ theorem alternatingGroupFiveCandidateCentralCharacterTable_index_one
   rw [hindex]
   fin_cases i <;> decide
 
-/-- Every candidate degree is positive and divides the order of `A₅`. -/
+/-- Every candidate degree is positive and divides the order of $`A_5`. -/
 theorem alternatingGroupFive_candidateCharacterDegrees_pos_and_dvd
     (i : AlternatingGroupFiveClassIndex) :
     0 < alternatingGroupFiveCandidateCharacterDegrees i ∧
@@ -300,7 +304,7 @@ theorem alternatingGroupFive_candidateCharacterDegrees_pos_and_dvd
   rw [nat_card_alternatingGroup, Nat.card_eq_fintype_card, Fintype.card_fin]
   fin_cases i <;> decide
 
-/-- The sum of the squares of the candidate degrees is the order of `A₅`. -/
+/-- The sum of the squares of the candidate degrees is the order of $`A_5`. -/
 theorem alternatingGroupFive_sum_candidateCharacterDegrees_sq :
     ∑ i, alternatingGroupFiveCandidateCharacterDegrees i ^ 2 =
       Nat.card (alternatingGroup (Fin 5)) := by
@@ -386,7 +390,7 @@ theorem isModularEigenrow_alternatingGroupFiveCandidateCentralCharacterTable
   rw [structureConstantTable_alternatingGroupFiveClassData]
   fin_cases i <;> decide +kernel
 
-/-- **The displayed exact `A₅` tables pass the cyclotomic character-table certificate.** -/
+/-- *The displayed exact $`A_5` tables pass the cyclotomic character-table certificate.* -/
 theorem isCyclotomicCharacterTableSpec_alternatingGroupFive :
     alternatingGroupFiveClassData.IsCyclotomicCharacterTableSpec 5
       alternatingGroupFiveCandidateCentralCharacterTable
@@ -406,7 +410,7 @@ theorem isCyclotomicCharacterTableSpec_alternatingGroupFive :
     simpa only [Nat.card_eq_fintype_card] using
       alternatingGroupFive_candidateCharacterTable_orthogonal i j
 
-/-- The executable exact cyclotomic checker accepts the displayed `A₅` tables. -/
+/-- The executable exact cyclotomic checker accepts the displayed $`A_5` tables. -/
 theorem cyclotomicCharacterTableChecker_alternatingGroupFive :
     alternatingGroupFiveClassData.cyclotomicCharacterTableChecker 5
       alternatingGroupFiveCandidateCentralCharacterTable
@@ -415,8 +419,8 @@ theorem cyclotomicCharacterTableChecker_alternatingGroupFive :
   (alternatingGroupFiveClassData.cyclotomicCharacterTableChecker_eq_true_iff 5 _ _ _).2
     isCyclotomicCharacterTableSpec_alternatingGroupFive
 
-/-- **The distinguished complex embedding of the displayed exact table is the character table of
-`A₅` up to row permutation.** -/
+/-- *The distinguished complex embedding of the displayed exact table is the character table of
+$`A_5` up to row permutation.* -/
 theorem isCharacterTableSpec_alternatingGroupFive :
     IsCharacterTableSpec (alternatingGroup (Fin 5))
       (alternatingGroupFiveClassData.complexTableOfCyclotomic 5

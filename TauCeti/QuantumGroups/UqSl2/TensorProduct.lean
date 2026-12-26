@@ -7,17 +7,22 @@ module
 
 public import TauCeti.Algebra.Bialgebra.Module.TensorProduct
 public import TauCeti.QuantumGroups.UqSl2.Hopf
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor actions of the rank-one quantum group
 
-The generic bialgebra tensor product gives an action of `UqSl2 q` on the algebraic tensor
-product of any two native modules. This file records the generator actions for the coproduct
-`ΔE = E ⊗ 1 + K ⊗ E`, `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`, and `ΔK = K ⊗ K`.
-In particular, the two terms in the root-generator formulas retain their prescribed order.
-No finite-dimensionality or generic-parameter hypothesis is needed beyond `q ≠ 0`.
+The generic bialgebra tensor product gives an action of
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q` on the algebraic tensor product of any two native
+modules. This file records the generator actions for the coproduct
+$`\Delta E = E \otimes 1 + K \otimes E`, $`\Delta F = F \otimes K^{-1} + 1 \otimes F`, and
+$`\Delta K = K \otimes K`. In particular, the two terms in the root-generator formulas retain their
+prescribed order. No finite-dimensionality or generic-parameter hypothesis is needed beyond
+$`q \ne 0`.
 
-The coproduct conventions follow A. Virelizier, *Quantum groups*, Sections 2.3--2.4.
+The coproduct conventions follow A. Virelizier, _Quantum groups_, Sections 2.3--2.4.
 -/
 
 public section
@@ -32,7 +37,7 @@ variable [IsScalarTower ℂ (UqSl2 q) M]
 variable [AddCommMonoid N] [Module ℂ N] [Module (UqSl2 q) N]
 variable [IsScalarTower ℂ (UqSl2 q) N]
 
-/-- The raising generator acts through `E ⊗ 1 + K ⊗ E`. -/
+/-- The raising generator acts through $`E \otimes 1 + K \otimes E`. -/
 @[simp] theorem e_smul_tmul (m : M) (n : N) :
     e q • tmul ℂ (UqSl2 q) m n =
       tmul ℂ (UqSl2 q) (e q • m) n +
@@ -40,7 +45,7 @@ variable [IsScalarTower ℂ (UqSl2 q) N]
   apply (tensorEquiv ℂ (UqSl2 q) M N).injective
   simp [tensorAction_apply]
 
-/-- The lowering generator acts through `F ⊗ K⁻¹ + 1 ⊗ F`. -/
+/-- The lowering generator acts through $`F \otimes K^{-1} + 1 \otimes F`. -/
 @[simp] theorem f_smul_tmul (m : M) (n : N) :
     f q • tmul ℂ (UqSl2 q) m n =
       tmul ℂ (UqSl2 q) (f q • m) (kInv q • n) +

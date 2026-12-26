@@ -9,22 +9,24 @@ public import TauCeti.RepresentationTheory.CharacterTable.Table
 import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 public import TauCeti.RepresentationTheory.CoprimeAction
 
+set_option doc.verso true
+
 /-!
 # The kernel in the equality case of Glauberman's restriction formula
 
-Let `S` act coprimely on the finite group `Γ`, with `S` or `Γ` solvable, and put
-`C = FixedPoints.subgroup S Γ`. If a character `χ` extends to `Γ ⋊ S` and its restriction
-to `C` is irreducible, then `Γ = C · ker χ`. We express the conclusion by a character
-equation: each `g` has the form `c h`,
-with `c ∈ C` and `χ(h) = χ(1)`.
+Let $`S` act coprimely on the finite group $`\Gamma`, with $`S` or $`\Gamma` solvable, and put $`C`,
+the subgroup {name}`FixedPoints.subgroup` of elements of $`\Gamma` fixed by $`S`. If a character
+$`\chi` extends to $`\Gamma \rtimes S` and its restriction to $`C` is irreducible, then
+$`\Gamma = C \cdot \ker \chi`. We express the conclusion by a character equation: each $`g` has the
+form $`c h`, with $`c \in C` and $`\chi(h) = \chi(1)`.
 
-In particular, if `χ|_C = ε λ` for a sign `ε` and an irreducible character `λ`, then
-`ε = 1` and this kernel conclusion holds. This is the equality case of Glauberman's
-restriction formula; it needs no cyclicity assumption on the acting group.
+In particular, if $`\chi|_C = \varepsilon \lambda` for a sign $`\varepsilon` and an irreducible
+character $`\lambda`, then $`\varepsilon = 1` and this kernel conclusion holds. This is the equality
+case of Glauberman's restriction formula; it needs no cyclicity assumption on the acting group.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), Corollary 5 (b), p. 1474.
 -/
 
@@ -41,7 +43,7 @@ variable {k Γ S V : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [G
   [FiniteDimensional k V]
   (ρ : Representation k (Γ ⋊[MulDistribMulAction.toMulAut S Γ] S) V)
 
-/-- If an extension restricts irreducibly to the fixed subgroup, every element of `Γ`
+/-- If an extension restricts irreducibly to the fixed subgroup, every element of {lean}`Γ`
 is a fixed element times an element on which its character takes its degree. -/
 theorem exists_mem_fixedPoints_subgroup_inv_mul_character_eq_character_one
     (hcop : (Nat.card Γ).Coprime (Nat.card S))
@@ -59,10 +61,10 @@ theorem exists_mem_fixedPoints_subgroup_inv_mul_character_eq_character_one
     simpa using MonoidHom.mem_ker.1 hc
   simp only [Representation.character, heq, map_one]
 
-/-- **The equality case of Glauberman's restriction formula.** If the restriction of an
-extension to the fixed subgroup is a signed irreducible character, the sign is positive
-and `Γ = C · ker χ`, expressed by a fixed element and a character equation for every `g`.
-Here `χ` is the character of the restriction of `ρ` to `Γ`. -/
+/-- *The equality case of Glauberman's restriction formula.* If the restriction of an extension to
+the fixed subgroup is a signed irreducible character, the sign is positive and
+$`\Gamma = C \cdot \ker \chi`, expressed by a fixed element and a character equation for every $`g`.
+Here $`\chi` is the character of the restriction of {lean}`ρ` to {lean}`Γ`. -/
 theorem eq_one_and_exists_mem_fixedPoints_subgroup_inv_mul_character_eq_character_one
     (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hsolv : Group.IsSolvable S ∨ Group.IsSolvable Γ)

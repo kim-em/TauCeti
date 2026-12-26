@@ -10,60 +10,69 @@ import TauCeti.GroupTheory.SemidirectProduct.CyclicCoset
 import TauCeti.RepresentationTheory.CharacterTable.Coset.Orthogonality
 import TauCeti.RepresentationTheory.CharacterTable.External.Basic
 import TauCeti.RepresentationTheory.CharacterTable.Gallagher
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign of the canonical extension on a generator coset
 
-Let a finite cyclic group `S` act on a finite group `Γ` with coprime orders, let
-`C = FixedPoints.subgroup S Γ` be the fixed-point subgroup, and let `ψ` be the canonical extension
-(`TauCeti.IsCanonicalExtension`) to `Γ ⋊ S` of an `S`-invariant irreducible character `χ` of `Γ`,
-over an algebraically closed field of characteristic zero. Glauberman's Theorem 3 says that there
-are a unique sign `ε = ±1` and a unique irreducible character `χ*` of `C` with
-`ψ (a t) = ε χ*(t)` for every generator `a` of `S` and every `t ∈ C`
-(`TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`). For
-`SL(2, 3) = Q₈ ⋊ C₃` and the two-dimensional character of `Q₈`, `ε = -1` and `χ*` is the sign
-character of `C = {±1}`.
+Let a finite cyclic group $`S` act on a finite group $`\Gamma` with coprime orders, let $`C`
+({name}`FixedPoints.subgroup` of $`S` acting on $`\Gamma`) be the fixed-point subgroup, and let
+$`\psi` be the canonical extension ({name}`TauCeti.IsCanonicalExtension`) to $`\Gamma \rtimes S` of
+an $`S`-invariant irreducible character $`\chi` of $`\Gamma`, over an algebraically closed field of
+characteristic zero. Glauberman's Theorem 3 says that there are a unique sign $`\varepsilon = \pm1`
+and a unique irreducible character $`\chi^*` of $`C` with $`\psi(a(t)) = \varepsilon(\chi)\cdot(t)`
+for every generator $`a` of $`S` and every $`t \in C`
+({forward}`TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`). For
+$`\operatorname{SL}(2, 3) = Q_8 \rtimes C_3` and the two-dimensional character of $`Q_8`,
+$`\varepsilon = -1` and $`\chi^*` is the sign character of $`C = \{\pm 1\}`.
 
-The proof follows Glauberman. Fix a generator `a`; the function `f : t ↦ ψ (a t)` is a class
-function on `C`, since `a` commutes with `C`.
+The proof follows Glauberman. Fix a generator $`a`; the function $`f \colon t \mapsto \psi(a t)` is
+a class function on $`C`, since $`a` commutes with $`C`.
 
-* `f` has norm `1`. As `ψ` restricts irreducibly to `Γ`, its self-pairing over the coset `a Γ` is
-  `|Γ|` (`Representation.sum_character_mul_mul_character_mul_inv_eq_card`). Each element of the
-  coset is conjugate under `Γ` to some `a t` with `t ∈ C`, with class sizes `|Γ : C|` times those
-  in `C` (`TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime`), so the self-pairing over `a C`
-  is `|C|`. A power `j` coprime to `|S|` with `a ^ j = a⁻¹` gives `ψ ((a t)⁻¹) = ψ (a t⁻¹)`
-  (`TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`), so this is the norm of `f`
-  (`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_natCard`).
-* `f` is a virtual character of `C`. The map `(t, s) ↦ inl t * inr s` is a homomorphism
-  `C × S → Γ ⋊ S`, so `ψ` pulls back to a character of `C × S`. Pairing it in the first variable
-  with an irreducible character `β` of `C` leaves a virtual character of `S`
-  (`TauCeti.inv_natCard_mul_sum_mul_apply_mem_virtualCharacters`) whose value at `a` is the
-  pairing of `β` with `f`. That virtual character is fixed by the power maps coprime to `|S|`, so
-  it is integer-valued (`TauCeti.exists_int_eq_of_forall_apply_pow_eq`).
-* A virtual character of norm `1` is `±` an irreducible character
-  (`TauCeti.exists_eq_irreducibleCharacter_or_neg`).
+* $`f` has norm $`1`. As $`\psi` restricts irreducibly to $`\Gamma`, its self-pairing over the coset
+  $`a \Gamma` is $`|\Gamma|`
+  ({name}`Representation.sum_character_mul_mul_character_mul_inv_eq_card`). Each element of the
+  coset is conjugate under $`\Gamma` to some $`a t` with $`t \in C`, with class sizes
+  $`|\Gamma : C|` times those in $`C` ({name}`TauCeti.natCard_nsmul_sum_inr_mul_inl_eq_of_coprime`),
+  so the self-pairing over $`a C` is $`|C|`. A power $`j` coprime to $`|S|` with $`a^j = a^{-1}`
+  gives $`\psi ((a t)^{-1}) = \psi (a t^{-1})`
+  ({name}`TauCeti.IsCanonicalExtension.apply_inr_pow_mul_inl`), so this is the norm of $`f`
+  ({forward}`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_natCard`).
+* $`f` is a virtual character of $`C`. The map
+  $`(t, s) \mapsto \operatorname{inl}(t) \cdot \operatorname{inr}(s)` is a homomorphism
+  $`C \times S \to \Gamma \rtimes S`, so $`\psi` pulls back to a character of $`C \times S`. Pairing
+  it in the first variable with an irreducible character $`\beta` of $`C` leaves a virtual character
+  of $`S` ({name}`TauCeti.inv_natCard_mul_sum_mul_apply_mem_virtualCharacters`) whose value at $`a`
+  is the pairing of $`\beta` with $`f`. That virtual character is fixed by the power maps coprime to
+  $`|S|`, so it is integer-valued ({name}`TauCeti.exists_int_eq_of_forall_apply_pow_eq`).
+* A virtual character of norm $`1` is $`\pm` an irreducible character
+  ({name}`TauCeti.exists_eq_irreducibleCharacter_or_neg`).
 
-The pair `(ε, χ*)` does not depend on the generator: another generator is `a ^ j` with `j` coprime
-to `|S|`, and `ψ (a ^ j t) = ψ (a t)`. It is unique because irreducible characters have positive
-degree.
+The pair $`(\varepsilon, \chi^*)` does not depend on the generator: another generator is $`a^j` with
+$`j` coprime to $`|S|`, and $`\psi(a^j t) = \psi(a t)`. It is unique because irreducible characters
+have positive degree.
 
 ## Main results
 
-* `TauCeti.IsCanonicalExtension.apply_inr_inv_mul_inl`: `ψ (s⁻¹ t) = ψ (s t)` for `t ∈ C`.
-* `TauCeti.IsCanonicalExtension.inv_natCard_mul_sum_mem_virtualCharacters`: pairing the coset
-  functions `t ↦ ψ (s t)` with an irreducible character of `C` gives a virtual character of `S`.
-* `TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_natCard`: the
-  norm identity `∑_{t ∈ C} ψ (a t) ψ (a t⁻¹) = |C|`.
-* `TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_zero`: the
-  canonical extensions of distinct invariant irreducible characters are orthogonal on `a C`.
-* `TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter`: for a generator `a`,
-  `t ↦ ψ (a t)` is `±` an irreducible character of `C`.
-* `TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`: Glauberman's sign
-  and cyclic correspondent, unique and the same for every generator.
+* {forward}`TauCeti.IsCanonicalExtension.apply_inr_inv_mul_inl`: $`\psi(s^{-1} t) = \psi(s t)` for
+  $`t \in C`.
+* {forward}`TauCeti.IsCanonicalExtension.inv_natCard_mul_sum_mem_virtualCharacters`: pairing the
+  coset functions $`t \mapsto \psi(s t)` with an irreducible character of $`C` gives a virtual
+  character of $`S`.
+* {forward}`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_natCard`:
+  the norm identity $`\sum_{t \in C} \psi(a t) \psi(a t^{-1}) = |C|`.
+* {forward}`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_zero`:
+  the canonical extensions of distinct invariant irreducible characters are orthogonal on $`a C`.
+* {forward}`TauCeti.IsCanonicalExtension.exists_sign_mul_irreducibleCharacter`: for a generator
+  $`a`, $`t \mapsto \psi(a t)` is $`\pm` an irreducible character of $`C`.
+* {forward}`TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`: Glauberman's
+  sign and cyclic correspondent, unique and the same for every generator.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Theorem 3, p. 1472.
 * B. Hartley and A. Turull, *On characters of coprime operator groups and the Glauberman character
   correspondence*, J. reine angew. Math. 451 (1994), 175–219, Proposition 3.2, p. 182.
@@ -79,8 +88,9 @@ variable {k Γ S : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group Γ] [Gro
   [MulDistribMulAction S Γ] [Finite Γ] [Finite S] {χ : Γ → k}
   {ψ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
 
-/-- On the fixed points, the canonical extension takes the same values on the cosets of `inr s`
-and `inr s⁻¹`: `s⁻¹ = s ^ (|S| - 1)` and `|S| - 1` is coprime to `|S|`. -/
+/-- On the fixed points, the canonical extension takes the same values on the cosets of
+$`\operatorname{inr}(s)` and $`\operatorname{inr}(s^{-1})`: $`s^{-1} = s^{|S| - 1}` and $`|S| - 1`
+is coprime to $`|S|`. -/
 theorem IsCanonicalExtension.apply_inr_inv_mul_inl
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) (s : S) {t : Γ}
@@ -92,8 +102,8 @@ theorem IsCanonicalExtension.apply_inr_inv_mul_inl
     (Nat.coprime_self_sub_left Nat.card_pos).2 (Nat.coprime_one_left _)
   rw [← hs, hψ.apply_inr_pow_mul_inl hcop hχ hj ((FixedPoints.mem_subgroup S Γ _).1 ht s)]
 
-/-- On the coset of `inr s`, the canonical extension takes the same value at `(inr s * inl t)⁻¹`
-as at `inr s * inl t⁻¹`, for `t ∈ C`. -/
+/-- On the coset of $`\operatorname{inr}(s)`, the canonical extension takes the same value at
+{lean}`(inr s * inl t)⁻¹` as at {lean}`inr s * inl t⁻¹`, for $`t \in C`. -/
 private theorem IsCanonicalExtension.apply_inv_inr_mul_inl
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) (s : S) {t : Γ}
@@ -103,8 +113,9 @@ private theorem IsCanonicalExtension.apply_inv_inr_mul_inl
     hψ.apply_inr_inv_mul_inl hcop hχ s (inv_mem ht)]
 
 omit [IsAlgClosed k] [CharZero k] [Finite Γ] [Finite S] in
-/-- The canonical extension restricted to the coset of `inr s`, read on `C`, is a class function
-of `C`: conjugation by `inl c` for `c ∈ C` fixes `inr s`. -/
+/-- The canonical extension restricted to the coset of $`\operatorname{inr}(s)`, read on $`C`, is a
+class function of $`C`: conjugation by {name (full := SemidirectProduct.inl)}`inl` $`c` for
+$`c \in C` fixes $`\operatorname{inr}(s)`. -/
 private theorem IsCanonicalExtension.apply_inr_mul_inl_mem_classFunction {χ : Γ → k}
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) (s : S) :
     (fun t : FixedPoints.subgroup S Γ => ψ (inr s * inl (t : Γ))) ∈
@@ -117,10 +128,10 @@ private theorem IsCanonicalExtension.apply_inr_mul_inl_mem_classFunction {χ : �
   congr 1
   simp only [mul_assoc, hc.symm.left_comm]
 
-/-- **Pairings over the generator coset reduce to `C`.** For `S` generated by `a` and of order
-coprime to `|Γ|`, and canonical extensions `ψ₁` and `ψ₂`, the second of an `S`-invariant
-irreducible character, the pairing of `ψ₁` and `ψ₂` over the coset `a Γ` is `|Γ : C|` times
-`∑_{t ∈ C} ψ₁ (a t) ψ₂ (a t⁻¹)`. -/
+/-- *Pairings over the generator coset reduce to $`C`.* For {lean}`S` generated by {lean}`a` and of
+order coprime to $`|\Gamma|`, and canonical extensions {lean}`ψ₁` and {lean}`ψ₂`, the second of an
+{lean}`S`-invariant irreducible character, the pairing of {lean}`ψ₁` and {lean}`ψ₂` over the coset
+$`a \Gamma` is $`|\Gamma : C|` times $`\sum_{t \in C} \psi_1(a t) \psi_2(a t^{-1})`. -/
 private theorem IsCanonicalExtension.natCard_mul_sum_inr_mul_inl_eq [Fintype Γ]
     [Fintype (FixedPoints.subgroup S Γ)] (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ₁ χ₂ : Γ → k} {ψ₁ ψ₂ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
@@ -143,9 +154,10 @@ private theorem IsCanonicalExtension.natCard_mul_sum_inr_mul_inl_eq [Fintype Γ]
   rw [hred]
   exact congrArg _ (Finset.sum_congr rfl fun t _ => by rw [hinv t])
 
-/-- **The norm identity on the generator coset** (Glauberman 1968, proof of Theorem 3). For `S`
-generated by `a` and of order coprime to `|Γ|`, the canonical extension `ψ` of an `S`-invariant
-irreducible character satisfies `∑_{t ∈ C} ψ (a t) ψ (a t⁻¹) = |C|`. -/
+/-- *The norm identity on the generator coset* (Glauberman 1968, proof of Theorem 3). For {lean}`S`
+generated by {lean}`a` and of order coprime to $`|\Gamma|`, the canonical extension {lean}`ψ` of an
+{lean}`S`-invariant irreducible character satisfies
+$`\sum_{t \in C} \psi(a t) \psi(a t^{-1}) = |C|`. -/
 theorem IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_natCard
     [Fintype (FixedPoints.subgroup S Γ)] (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hχ : χ ∈ irreducibleCharacters k Γ)
@@ -176,9 +188,10 @@ theorem IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_
   have hΓ0 : (Nat.card Γ : k) ≠ 0 := Nat.cast_ne_zero.2 Nat.card_pos.ne'
   exact mul_left_cancel₀ hΓ0 (by rw [← hred, mul_comm])
 
-/-- **Orthogonality on the generator coset** (Glauberman 1968, proof of Theorem 3). For `S`
-generated by `a` and of order coprime to `|Γ|`, the canonical extensions `ψ₁` and `ψ₂` of two
-distinct `S`-invariant irreducible characters satisfy `∑_{t ∈ C} ψ₁ (a t) ψ₂ (a t⁻¹) = 0`. -/
+/-- *Orthogonality on the generator coset* (Glauberman 1968, proof of Theorem 3). For {lean}`S`
+generated by {lean}`a` and of order coprime to $`|\Gamma|`, the canonical extensions {lean}`ψ₁` and
+{lean}`ψ₂` of two distinct {lean}`S`-invariant irreducible characters satisfy
+$`\sum_{t \in C} \psi_1(a t) \psi_2(a t^{-1}) = 0`. -/
 theorem IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_zero
     [Fintype (FixedPoints.subgroup S Γ)] (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {χ₁ χ₂ : Γ → k} {ψ₁ ψ₂ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
@@ -206,9 +219,9 @@ theorem IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_
   exact (mul_eq_zero.1 hred.symm).resolve_left (Nat.cast_ne_zero.2 Nat.card_pos.ne')
 
 omit [IsAlgClosed k] [CharZero k] [Finite Γ] in
-/-- **Pairing the coset functions with a character of `C`.** Pairing `(t, s) ↦ ψ (s t)` on
-`C × S` in the first variable with an irreducible character `β` of `C` gives the virtual character
-`s ↦ |C|⁻¹ ∑_{t ∈ C} β(t) ψ (s t⁻¹)` of `S`. -/
+/-- *Pairing the coset functions with a character of $`C`.* Pairing $`(t, s) \mapsto \psi(s t)` on
+$`C \times S` in the first variable with an irreducible character {lean}`β` of $`C` gives the
+virtual character $`s \mapsto |C|^{-1} \sum_{t \in C} \beta(t) \psi(s t^{-1})` of {lean}`S`. -/
 theorem IsCanonicalExtension.inv_natCard_mul_sum_mem_virtualCharacters [IsAlgClosed k]
     [CharZero k] [Fintype (FixedPoints.subgroup S Γ)]
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ)
@@ -225,8 +238,8 @@ theorem IsCanonicalExtension.inv_natCard_mul_sum_mem_virtualCharacters [IsAlgClo
     (comp_mem_virtualCharacters h
       (irreducibleCharacters_subset_virtualCharacters (isCanonicalExtension_iff.1 hψ).1)) hβ
 
-/-- **The pairings of the coset function are integers.** For `a ∈ S` and an irreducible character
-`β` of `C`, the pairing of `β` with `t ↦ ψ (a t)` is an integer. -/
+/-- *The pairings of the coset function are integers.* For $`a \in S` and an irreducible character
+{lean}`β` of $`C`, the pairing of {lean}`β` with $`t \mapsto \psi(a t)` is an integer. -/
 private theorem IsCanonicalExtension.exists_characterPairing_eq_intCast
     [Fintype (FixedPoints.subgroup S Γ)] (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hχ : χ ∈ irreducibleCharacters k Γ)
@@ -244,10 +257,11 @@ private theorem IsCanonicalExtension.exists_characterPairing_eq_intCast
         ((FixedPoints.mem_subgroup S Γ _).1 (t⁻¹).property s)]) a
   exact ⟨z, by rw [ClassFunction.characterPairing_apply, ← hz]⟩
 
-/-- **Glauberman's sign on a generator coset** (Glauberman 1968, Theorem 3, p. 1472). Let `a`
-generate `S`, of order coprime to `|Γ|`, and let `ψ` be the canonical extension of an
-`S`-invariant irreducible character of `Γ`. There are a sign `ε` and an irreducible character `β`
-of `C` with `ψ (a t) = ε β(t)` for all `t ∈ C`. -/
+/-- *Glauberman's sign on a generator coset* (Glauberman 1968, Theorem 3, p. 1472). Let {lean}`a`
+generate {lean}`S`, of order coprime to $`|\Gamma|`, and let {lean}`ψ` be the canonical extension of
+an {lean}`S`-invariant irreducible character of {lean}`Γ`. There are a sign $`\varepsilon` and an
+irreducible character $`\beta` of $`C` with $`\psi(a t) = \varepsilon \beta(t)` for all $`t \in C`.
+-/
 theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) {a : S}
@@ -273,11 +287,11 @@ theorem IsCanonicalExtension.exists_sign_mul_irreducibleCharacter
   · exact ⟨1, _, irreducibleCharacter_mem k i, fun t => by simpa [f] using congrFun hi t⟩
   · exact ⟨-1, _, irreducibleCharacter_mem k i, fun t => by simpa [f] using congrFun hi t⟩
 
-/-- **Glauberman's sign and cyclic correspondent** (Glauberman 1968, Theorem 3, p. 1472). Let a
-finite cyclic group `S` act on `Γ` with coprime orders and let `ψ` be the canonical extension of an
-`S`-invariant irreducible character of `Γ`. There is exactly one pair of a sign `ε` and an
-irreducible character `β` of `C` with `ψ (a t) = ε β(t)` for every generator `a` of `S` and every
-`t ∈ C`. -/
+/-- *Glauberman's sign and cyclic correspondent* (Glauberman 1968, Theorem 3, p. 1472). Let a finite
+cyclic group {lean}`S` act on {lean}`Γ` with coprime orders and let {lean}`ψ` be the canonical
+extension of an {lean}`S`-invariant irreducible character of {lean}`Γ`. There is exactly one pair of
+a sign $`\varepsilon` and an irreducible character $`\beta` of $`C` with
+$`\psi(a t) = \varepsilon \beta(t)` for every generator $`a` of {lean}`S` and every $`t \in C`. -/
 theorem IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter [IsCyclic S]
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) :

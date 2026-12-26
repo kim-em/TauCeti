@@ -10,17 +10,19 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Basic
 
 import TauCeti.Algebra.Field.Basic
 
+set_option doc.verso true
+
 /-!
 # The native cup and the lowest Clebsch–Gordan vector
 
 The fundamental Clebsch–Gordan vector has native tensor-basis coordinates
-b₀₁ − q ([1]q / [1]q) • b₁₀. It equals the native cup exactly when q² ≠ 1,
+b₀₁ − q (\[1\]q / \[1\]q) • b₁₀. It equals the native cup exactly when q² ≠ 1,
 including q² = −1, where the cup remains nonzero and its cap vanishes.
 At q = ±1 the totalized quantum-integer ratio gives b₀₁ instead.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for
   the Clebsch–Gordan decomposition and its highest-weight tensors. The comparison
   here uses the repository's ladder basis and totalized quantum-integer convention.
 -/
@@ -33,7 +35,7 @@ open BialgebraModule Module
 
 variable (q : ℂ) [Fact (q ≠ 0)]
 
-/-- The CG vector has coefficient −q[1]_q/[1]_q in the tensor basis. -/
+/-- The CG vector has coefficient −q\[1\]_q/\[1\]_q in the tensor basis. -/
 private theorem clebschGordanVector_one_eq_ladderTensorSquareBasis :
     clebschGordanVector q 1 1 1 1 1 = ladderTensorSquareBasis q (0, 1) +
       (-q * quantumInteger q 1 / quantumInteger q 1) • ladderTensorSquareBasis q (1, 0) := by
@@ -51,7 +53,7 @@ private theorem ladderTensorSquareCup_eq_clebschGordanVector_one_of_sq_ne_one
   rw [ladderTensorSquareCup_eq]
   simp only [mul_one, div_one, neg_smul, sub_eq_add_neg]
 
-/-- At q² = 1, the coefficient −q[1]_q/[1]_q is zero, leaving the pure tensor b₀₁. -/
+/-- At q² = 1, the coefficient −q\[1\]_q/\[1\]_q is zero, leaving the pure tensor b₀₁. -/
 theorem clebschGordanVector_one_of_sq_eq_one (hq : q ^ 2 = 1) :
     clebschGordanVector q 1 1 1 1 1 = ladderTensorSquareBasis q (0, 1) := by
   have h1 : quantumInteger q 1 = 0 :=

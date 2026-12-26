@@ -9,39 +9,50 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabo
 
 import TauCeti.Algebra.BigOperators.Fin
 import TauCeti.Data.Fin.PrefixCount
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Möbius inverse of the constant function and the Steinberg alternating sum
 
-In Green's Hall algebra `TauCeti.HallAlgebra k` over a finite field `k`, the restriction
-`moebius.toClassFunction (Fin (n + 1))` of the Möbius inverse `μ = constOne⁻¹` to
-`GL (Fin (n + 1)) k` equals the alternating sum
-`∑ s : Finset (Fin n), (-1) ^ (s.card + 1) • P_s.indClassFunction 1`, where
-`P_s := blockTriangularGroup k (fun i ↦ (s.filter (·.castSucc < i)).card)` is the standard
-parabolic (block-triangular) subgroup determined by the cut set `s`. Classically, this alternating
-sum of parabolic permutation characters is `(-1) ^ (n + 1)` times the Steinberg character of
-`GL (Fin (n + 1)) k`.
+In Green's Hall algebra {name}`TauCeti.HallAlgebra` $`k` over a finite field $`k`, the restriction
+$`\operatorname{toClassFunction}(\operatorname{moebius}, \operatorname{Fin}(n + 1))` of the Möbius
+inverse $`\mu = \operatorname{constOne}^{-1}` to $`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`
+equals the alternating sum
+$`\sum_{s \subseteq \operatorname{Fin}(n)} (-1)^{\operatorname{card}(s) + 1} \cdot \operatorname{indClassFunction}(P_s, 1)`,
+where
+$`P_s := \operatorname{blockTriangularGroup}(k, i \mapsto \operatorname{card}(\{j \in s \mid \operatorname{castSucc}(j) < i\}))`
+is the standard parabolic (block-triangular) subgroup determined by the cut set $`s`. Classically,
+this alternating sum of parabolic permutation characters is $`(-1)^{n + 1}` times the Steinberg
+character of $`\operatorname{GL}(\operatorname{Fin}(n + 1), k)`.
 
-The proof proceeds by strong induction from `μ * 𝟙 = 1` and the graded convolution formula
-(`TauCeti.HallAlgebra.rankPart_mul`), expanding `rankPart (n + 1) μ` over cut sets
-`s : Finset (Fin n)` and translating each term via parabolic induction.
+The proof proceeds by strong induction from $`\mu \cdot 𝟙 = 1` and the graded convolution formula
+({name}`TauCeti.HallAlgebra.rankPart_mul`), expanding $`\operatorname{rankPart}(n + 1, \mu)` over
+cut sets $`s \subseteq \operatorname{Fin}(n)` and translating each term via parabolic induction.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.rankPart_moebius_succ_eq_neg_sub_sum`: graded recurrence for
-  `rankPart (n + 1) μ` from `μ * 𝟙 = 1`.
-* `TauCeti.HallAlgebra.rankPart_moebius_succ`: alternating-sum expansion of `rankPart (n + 1) μ`.
-* `TauCeti.HallAlgebra.toClassFunction_moebius_eq_sum_indClassFunction`: bundled alternating-sum
-  identity for `moebius.toClassFunction (Fin (n + 1))` in `ClassFunction ℂ (GL (Fin (n + 1)) k)`.
+* {forward}`TauCeti.HallAlgebra.rankPart_moebius_succ_eq_neg_sub_sum`: graded recurrence for
+  $`\operatorname{rankPart}(n + 1, \mu)` from $`\mu \cdot 𝟙 = 1`.
+* {forward}`TauCeti.HallAlgebra.rankPart_moebius_succ`: alternating-sum expansion of
+  $`\operatorname{rankPart}(n + 1, \mu)`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_moebius_eq_sum_indClassFunction`: bundled
+  alternating-sum identity for {name}`TauCeti.HallAlgebra.toClassFunction` of
+  {name}`TauCeti.HallAlgebra.moebius` at $`\operatorname{Fin}(n + 1)` in
+  $`\operatorname{ClassFunction}(\mathbb{C}, \operatorname{GL}(\operatorname{Fin}(n + 1), k))`.
 
 ## References
 
-* R. W. Carter, *Finite groups of Lie type: conjugacy classes and complex characters*, Wiley (1985).
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* R. W. Carter, _Finite groups of Lie type: conjugacy classes and complex characters_, Wiley (1985).
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Builds on `TauCeti.HallAlgebra.moebius` and `TauCeti.HallAlgebra.constOne` (adapted from
-  `src/Lib/LocalGL/Green/HallAlgebra.lean` and `src/Lib/LocalGL/Green/CuspidalFunctions.lean` in
-  grh-lean, https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Builds on {name}`TauCeti.HallAlgebra.moebius` and {name}`TauCeti.HallAlgebra.constOne` (adapted
+  from
+  [src/Lib/LocalGL/Green/HallAlgebra.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/HallAlgebra.lean)
+  and
+  [src/Lib/LocalGL/Green/CuspidalFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/CuspidalFunctions.lean)
+  in grh-lean, https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -67,7 +78,8 @@ namespace TauCeti.HallAlgebra
 
 variable {k : Type*} [Field k] [Finite k]
 
-/-- Graded recurrence for `rankPart (n + 1) moebius` from `moebius * constOne = 1`. -/
+/-- Graded recurrence for {lean}`rankPart (n + 1) (moebius : HallAlgebra k)` from
+{lean}`(moebius : HallAlgebra k) * constOne = 1`. -/
 theorem rankPart_moebius_succ_eq_neg_sub_sum (n : ℕ) :
     rankPart (n + 1) (moebius : HallAlgebra k) = -rankPart (n + 1) constOne -
       ∑ j : Fin n, rankPart (j.val + 1) moebius * rankPart (n - j.val) constOne := by
@@ -82,7 +94,8 @@ theorem rankPart_moebius_succ_eq_neg_sub_sum (n : ℕ) :
   rw [eq_neg_of_add_eq_zero_right (hsplit.symm.trans hzero)]
   abel
 
-/-- Alternating-sum expansion of `rankPart (n + 1) moebius` over cut sets `s : Finset (Fin n)`. -/
+/-- Alternating-sum expansion of {lean}`rankPart (n + 1) (moebius : HallAlgebra k)` over cut sets
+$`s \subseteq \operatorname{Fin}(n)`. -/
 theorem rankPart_moebius_succ (n : ℕ) :
     rankPart (n + 1) (moebius : HallAlgebra k) =
       ∑ s : Finset (Fin n), (-1 : ℂ) ^ (s.card + 1) •
@@ -108,11 +121,13 @@ theorem rankPart_moebius_succ (n : ℕ) :
     congr 1
     ring
 
-/-- **Steinberg alternating sum for `moebius` on `GL (Fin (n + 1)) k`.** As an element of
-`ClassFunction ℂ (GL (Fin (n + 1)) k)`, the restriction of `μ = constOne⁻¹` to
-`GL (Fin (n + 1)) k` is the alternating sum over all cut sets `s : Finset (Fin n)` of
-`(-1) ^ (s.card + 1)` times the parabolic permutation character induced from
-`blockTriangularGroup k (fun i ↦ (s.filter (·.castSucc < i)).card)`. -/
+/-- *Steinberg alternating sum for {name}`moebius` on {lean}`GL (Fin (n + 1)) k`.* As an element of
+{lean}`ClassFunction ℂ (GL (Fin (n + 1)) k)`, the restriction of
+$`\mu = \operatorname{constOne}^{-1}` to {lean}`GL (Fin (n + 1)) k` is the alternating sum over all
+cut sets $`s \subseteq \operatorname{Fin}(n)` of $`(-1)^{\operatorname{card}(s) + 1}` times the
+parabolic permutation character induced from
+$`\operatorname{blockTriangularGroup}(k, i \mapsto \operatorname{card}(\{j \in s \mid \operatorname{castSucc}(j) < i\}))`.
+-/
 theorem toClassFunction_moebius_eq_sum_indClassFunction (n : ℕ) :
     moebius.toClassFunction (Fin (n + 1)) =
       ∑ s : Finset (Fin n), (-1 : ℂ) ^ (s.card + 1) •

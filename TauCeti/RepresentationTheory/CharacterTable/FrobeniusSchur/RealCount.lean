@@ -8,84 +8,89 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.InvolutionCount
 public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.Trichotomy
 public import TauCeti.RepresentationTheory.CharacterTable.RealClasses
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Orthogonal and symplectic rows, and the unweighted sum of the Frobenius-Schur indicators
 
-Over an algebraically closed field `k` of characteristic zero in which `|G|` is invertible, the
-Frobenius-Schur indicator of a row of the character table takes only the values `1`, `0` and `-1`
-(`TauCeti.frobeniusSchurIndicatorRow_eq_one_or_eq_zero_or_eq_neg_one`), and the three values name
-the **orthogonal**, the **complex** and the **symplectic** rows.  This file counts them.
+Over an algebraically closed field $`k` of characteristic zero in which $`|G|` is invertible, the
+Frobenius-Schur indicator of a row of the character table takes only the values $`1`, $`0` and $`-1`
+({name}`TauCeti.frobeniusSchurIndicatorRow_eq_one_or_eq_zero_or_eq_neg_one`), and the three values
+name the *orthogonal*, the *complex* and the *symplectic* rows. This file counts them.
 
 The one computation behind everything is that an irreducible representation carries a
 one-dimensional space of invariant bilinear forms when its character is inversion-invariant, and
-none otherwise.  That is a comparison of two facts already in the library.  On one side the
-invariant forms are as many as the invariants of the tensor square
-(`Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`), and
-Mathlib's `Representation.card_inv_mul_sum_char_eq_finrank` counts those invariants as the average
-`|G|⁻¹ ∑_g χ(g)²` of the squared character.  On the other side
-`TauCeti.card_inv_mul_sum_irreducibleCharacter_sq` evaluates that very average, for a row of the
-character table, as `1` or `0` according as inversion fixes the row.  So the dimension is the
+none otherwise. That is a comparison of two facts already in the library. On one side the invariant
+forms are as many as the invariants of the tensor square
+({name}`Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`), and Mathlib's
+{name}`Representation.card_inv_mul_sum_char_eq_finrank` counts those invariants as the average
+$`|G|^{-1} \sum_g \chi(g)^2` of the squared character. On the other side
+{name}`TauCeti.card_inv_mul_sum_irreducibleCharacter_sq` evaluates that very average, for a row of
+the character table, as $`1` or $`0` according as inversion fixes the row. So the dimension is the
 invariance indicator, and the indicator of the row is nonzero exactly on the inversion-invariant
 rows.
 
-Three counts follow.  The orthogonal and the symplectic rows together are as many as the real
+Three counts follow. The orthogonal and the symplectic rows together are as many as the real
 conjugacy classes, because the inversion-invariant rows already are
-(`TauCeti.card_inversionInvariant_eq_card_realClasses`); the remaining, complex, rows make up the
-rest of the table; and the **unweighted** sum `∑ᵢ ν₂(χᵢ)` is the difference
-`#{orthogonal} - #{symplectic}`.  That unweighted sum is not the weighted one of
-`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`, whose terms
-carry the degrees `χᵢ(1)` and which counts the solutions of `g² = 1`; every degree being `1` is
-enough for the two to agree.
+({name}`TauCeti.card_inversionInvariant_eq_card_realClasses`); the remaining, complex, rows make up
+the rest of the table; and the *unweighted* sum $`\sum_i \nu_2(\chi_i)` is the difference
+$`\#\{\text{orthogonal}\} - \#\{\text{symplectic}\}`. That unweighted sum is not the weighted one of
+{name}`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`, whose
+terms carry the degrees $`\chi_i(1)` and which counts the solutions of $`g^2 = 1`; every degree
+being $`1` is enough for the two to agree.
 
-A group all of whose rows are orthogonal is **totally orthogonal**.  Two consequences are recorded
-in that case: every conjugacy class is real, and the solutions of `g² = 1` are as many as the sum of
+A group all of whose rows are orthogonal is *totally orthogonal*. Two consequences are recorded in
+that case: every conjugacy class is real, and the solutions of $`g^2 = 1` are as many as the sum of
 the degrees.
 
 ## Main results
 
-* `Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms`: **the average of the
-  squared character counts the invariant bilinear forms**, the squared-character form of Mathlib's
-  `Representation.card_inv_mul_sum_char_eq_finrank`.
-* `TauCeti.finrank_invariantForms_irreducibleRepresentation`: **a row of the character table has a
-  line of invariant forms when inversion fixes it, and none otherwise**.
-* `TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff` and
-  `TauCeti.frobeniusSchurIndicatorRow_ne_zero_iff`: **the complex rows are exactly the rows that
-  inversion does not fix**.
-* `TauCeti.card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses`: the rows with nonzero
-  indicator are as many as the real conjugacy classes.
-* `TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses`: **the orthogonal and the
-  symplectic rows together are as many as the real conjugacy classes**, with
-  `TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realValued` the same count against the
-  conjugation-fixed rows over `ℂ`.
-* `TauCeti.card_complexRow_add_card_realClasses_eq_card_conjClasses`: the complex rows fill up the
-  rest of the table.
-* `TauCeti.sum_frobeniusSchurIndicatorRow`: **the unweighted sum of the row indicators is
-  `#{orthogonal} - #{symplectic}`**.
-* `TauCeti.card_realClasses_eq_card_conjClasses_of_forall_frobeniusSchurIndicatorRow_eq_one` and
-  `TauCeti.card_squareRoot_one_eq_sum_characterDegree_of_forall_frobeniusSchurIndicatorRow_eq_one`:
-  for a totally orthogonal group every class is real, and `#{g : g² = 1} = ∑ᵢ χᵢ(1)`.
+* {forward}`Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms`: *the average of
+  the squared character counts the invariant bilinear forms*, the squared-character form of
+  Mathlib's {name}`Representation.card_inv_mul_sum_char_eq_finrank`.
+* {forward}`TauCeti.finrank_invariantForms_irreducibleRepresentation`: *a row of the character table
+  has a line of invariant forms when inversion fixes it, and none otherwise*.
+* {forward}`TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff` and
+  {forward}`TauCeti.frobeniusSchurIndicatorRow_ne_zero_iff`: *the complex rows are exactly the rows
+  that inversion does not fix*.
+* {forward}`TauCeti.card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses`: the rows with
+  nonzero indicator are as many as the real conjugacy classes.
+* {forward}`TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses`: *the orthogonal
+  and the symplectic rows together are as many as the real conjugacy classes*, with
+  {forward}`TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realValued` the same count
+  against the conjugation-fixed rows over $`\mathbb{C}`.
+* {forward}`TauCeti.card_complexRow_add_card_realClasses_eq_card_conjClasses`: the complex rows fill
+  up the rest of the table.
+* {forward}`TauCeti.sum_frobeniusSchurIndicatorRow`: *the unweighted sum of the row indicators is
+  $`\#\{\text{orthogonal}\} - \#\{\text{symplectic}\}`*.
+* {forward}`TauCeti.card_realClasses_eq_card_conjClasses_of_forall_frobeniusSchurIndicatorRow_eq_one`
+  and
+  {forward}`TauCeti.card_squareRoot_one_eq_sum_characterDegree_of_forall_frobeniusSchurIndicatorRow_eq_one`:
+  for a totally orthogonal group every class is real, and $`\#\{g : g^2 = 1\} = \sum_i \chi_i(1)`.
 
 ## Implementation notes
 
-The counts are stated with `Nat.card` on subtypes of the row index type, matching
-`TauCeti.card_inversionInvariant_eq_card_realClasses` and
-`TauCeti.card_realValued_eq_card_realClasses`, against which they are compared; the decompositions
-are performed by `subtypeOrEquiv` and `Equiv.sumCompl` rather than by `Finset.filter`, so no
-decidability hypothesis reaches a statement.
+The counts are stated with {name}`Nat.card` on subtypes of the row index type, matching
+{name}`TauCeti.card_inversionInvariant_eq_card_realClasses` and
+{name}`TauCeti.card_realValued_eq_card_realClasses`, against which they are compared; the
+decompositions are performed by {name}`subtypeOrEquiv` and {name}`Equiv.sumCompl` rather than by
+{name}`Finset.filter`, so no decidability hypothesis reaches a statement.
 
-`Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms` takes a Mathlib
-`Representation` as its first explicit argument, so that it is available by dot notation it is
-declared into the root `Representation` namespace rather than into `TauCeti.Representation`.
-Everything indexed by a row of the character table is named in plain `TauCeti`, as in the sibling
-module `TauCeti/RepresentationTheory/CharacterTable/FrobeniusSchur/InvolutionCount.lean`.
+{forward}`Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms` takes a Mathlib
+{name}`Representation` as its first explicit argument, so that it is available by dot notation it is
+declared into the root {name}`Representation` namespace rather than into the namespace
+TauCeti.Representation. Everything indexed by a row of the character table is named in plain
+TauCeti, as in the sibling module
+{module}`TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.InvolutionCount`.
 
-The results about the rows of the character table take the field in `Type` rather than an arbitrary
-universe, matching `TauCeti.frobeniusSchurIndicatorRow`.
+The results about the rows of the character table take the field in {lean}`Type` rather than an
+arbitrary universe, matching {name}`TauCeti.frobeniusSchurIndicatorRow`.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 4, and J.-P. Serre, *Linear
+See I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 4, and J.-P. Serre, *Linear
 Representations of Finite Groups*, GTM 42 (1977), §13.2.
 -/
 
@@ -102,14 +107,14 @@ open TauCeti TauCeti.Representation
 variable {k : Type*} {G : Type*} {V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V] [Fintype G] [Invertible (Nat.card G : k)]
 
-/-- **The average of the squared character counts the invariant bilinear forms**:
-`|G|⁻¹ ∑_g χ(g)² = dim {invariant forms}`, as an identity in `k`.
+/-- *The average of the squared character counts the invariant bilinear forms*:
+$`|G|^{-1} \sum_g \chi(g)^2 = \dim \{\text{invariant forms}\}`, as an identity in {lean}`k`.
 
-This is Mathlib's `Representation.card_inv_mul_sum_char_eq_finrank` applied to the tensor square
-`ρ ⊗ ρ`, whose character is `χ²`, together with
-`Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`, which counts the
-invariant forms of `ρ` as the invariants of that tensor square.  As with the character average, in
-characteristic `p` this is an identity of residues only. -/
+This is Mathlib's {name}`Representation.card_inv_mul_sum_char_eq_finrank` applied to the tensor
+square $`\rho \otimes \rho`, whose character is $`\chi^2`, together with
+{name}`Representation.finrank_invariantForms_eq_finrank_invariants_tprod_self`, which counts the
+invariant forms of {lean}`ρ` as the invariants of that tensor square. As with the character average,
+in characteristic $`p` this is an identity of residues only. -/
 theorem card_inv_mul_sum_character_sq_eq_finrank_invariantForms (ρ : Representation k G V) :
     (Nat.card G : k)⁻¹ * ∑ g : G, ρ.character g ^ 2 = finrank k (invariantForms ρ) := by
   rw [finrank_invariantForms_eq_finrank_invariants_tprod_self ρ,
@@ -128,12 +133,12 @@ variable (k : Type) (G : Type v) [Field k] [CharZero k] [Group G] [Fintype G] [I
 
 variable {G} in
 open scoped Classical in
-/-- **A row of the character table has a line of invariant forms when inversion fixes it, and none
-otherwise.**  A representation affording the row is irreducible, so by Schur's lemma it admits at
+/-- *A row of the character table has a line of invariant forms when inversion fixes it, and none
+otherwise.*  A representation affording the row is irreducible, so by Schur's lemma it admits at
 most one invariant bilinear form up to scalars; which of the two cases occurs is decided by the
-average `|G|⁻¹ ∑_g χ(g)²`, computed on one side by
-`Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms` and on the other by
-`TauCeti.card_inv_mul_sum_irreducibleCharacter_sq`. -/
+average $`|G|^{-1} \sum_g \chi(g)^2`, computed on one side by
+{name}`Representation.card_inv_mul_sum_character_sq_eq_finrank_invariantForms` and on the other by
+{name}`TauCeti.card_inv_mul_sum_irreducibleCharacter_sq`. -/
 theorem finrank_invariantForms_irreducibleRepresentation (i : Fin (Nat.card (ConjClasses G))) :
     finrank k (Representation.invariantForms (irreducibleRepresentation k i)) =
       if ∀ g : G, irreducibleCharacter k i g⁻¹ = irreducibleCharacter k i g then 1 else 0 := by
@@ -148,11 +153,11 @@ theorem finrank_invariantForms_irreducibleRepresentation (i : Fin (Nat.card (Con
     exact Nat.cast_eq_zero.mp (by rw [← hcount, hvalue, ite_eq_right hfix])
 
 variable {G} in
-/-- **The complex rows are exactly the rows that inversion does not fix.**  The indicator of a row
+/-- *The complex rows are exactly the rows that inversion does not fix.* The indicator of a row
 vanishes precisely when the row carries no nonzero invariant bilinear form
-(`TauCeti.Representation.frobeniusSchurIndicator_eq_zero_iff`), and by
-`TauCeti.finrank_invariantForms_irreducibleRepresentation` that happens precisely when inverting the
-class changes the row. -/
+({name}`TauCeti.Representation.frobeniusSchurIndicator_eq_zero_iff`), and by
+{name}`TauCeti.finrank_invariantForms_irreducibleRepresentation` that happens precisely when
+inverting the class changes the row. -/
 theorem frobeniusSchurIndicatorRow_eq_zero_iff (i : Fin (Nat.card (ConjClasses G))) :
     frobeniusSchurIndicatorRow k i = 0 ↔
       ¬ ∀ C : ConjClasses G, characterTable k G i C⁻¹ = characterTable k G i C := by
@@ -169,8 +174,8 @@ theorem frobeniusSchurIndicatorRow_eq_zero_iff (i : Fin (Nat.card (ConjClasses G
   · simp [hfix]
 
 variable {G} in
-/-- **The orthogonal and the symplectic rows are exactly the rows that inversion fixes**, the
-contrapositive form of `TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff`. -/
+/-- *The orthogonal and the symplectic rows are exactly the rows that inversion fixes*, the
+contrapositive form of {name}`TauCeti.frobeniusSchurIndicatorRow_eq_zero_iff`. -/
 theorem frobeniusSchurIndicatorRow_ne_zero_iff (i : Fin (Nat.card (ConjClasses G))) :
     frobeniusSchurIndicatorRow k i ≠ 0 ↔
       ∀ C : ConjClasses G, characterTable k G i C⁻¹ = characterTable k G i C := by
@@ -183,9 +188,9 @@ section Counting
 variable (k : Type) (G : Type v) [Field k] [CharZero k] [Group G] [Fintype G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **The rows with nonzero Frobenius-Schur indicator are as many as the real conjugacy classes.**
-This is `TauCeti.card_inversionInvariant_eq_card_realClasses` read through
-`TauCeti.frobeniusSchurIndicatorRow_ne_zero_iff`. -/
+/-- *The rows with nonzero Frobenius-Schur indicator are as many as the real conjugacy classes.*
+This is {name}`TauCeti.card_inversionInvariant_eq_card_realClasses` read through
+{name}`TauCeti.frobeniusSchurIndicatorRow_ne_zero_iff`. -/
 theorem card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow k i ≠ 0} =
       Nat.card {C : ConjClasses G // IsRealClass C} := by
@@ -194,7 +199,7 @@ theorem card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses :
     (Equiv.subtypeEquivRight fun i => frobeniusSchurIndicatorRow_ne_zero_iff k i)
 
 /-- The orthogonal and the symplectic rows are disjoint families: in characteristic zero no row has
-indicator both `1` and `-1`. -/
+indicator both $`1` and $`-1`. -/
 private theorem disjoint_frobeniusSchurIndicatorRow_eq_one_eq_neg_one :
     Disjoint (fun i : Fin (Nat.card (ConjClasses G)) => frobeniusSchurIndicatorRow k i = 1)
       (fun i => frobeniusSchurIndicatorRow k i = -1) := by
@@ -203,14 +208,15 @@ private theorem disjoint_frobeniusSchurIndicatorRow_eq_one_eq_neg_one :
   exact Pi.disjoint_iff.mpr fun _ =>
     Prop.disjoint_iff.mpr fun h => hne (h.2.symm.trans h.1)
 
-/-- **The orthogonal and the symplectic rows of the character table together are as many as the real
-conjugacy classes.**
+/-- *The orthogonal and the symplectic rows of the character table together are as many as the real
+conjugacy classes.*
 
-The orthogonal rows are those with Frobenius-Schur indicator `1`, so by
-`TauCeti.Representation.frobeniusSchurIndicator_eq_one_iff` those carrying a nondegenerate invariant
-symmetric form, and the symplectic rows are those with indicator `-1`, carrying a nondegenerate
-invariant alternating one.  The two families are disjoint and exhaust the rows with nonzero
-indicator, which `TauCeti.card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses` counts. -/
+The orthogonal rows are those with Frobenius-Schur indicator $`1`, so by
+{name}`TauCeti.Representation.frobeniusSchurIndicator_eq_one_iff` those carrying a nondegenerate
+invariant symmetric form, and the symplectic rows are those with indicator $`-1`, carrying a
+nondegenerate invariant alternating one. The two families are disjoint and exhaust the rows with
+nonzero indicator, which {name}`TauCeti.card_frobeniusSchurIndicatorRow_ne_zero_eq_card_realClasses`
+counts. -/
 theorem card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow k i = 1} +
         Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow k i = -1} =
@@ -229,8 +235,8 @@ theorem card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses :
       (subtypeOrEquiv _ _ (disjoint_frobeniusSchurIndicatorRow_eq_one_eq_neg_one k G)),
     Nat.card_sum]
 
-/-- **The complex rows fill up the rest of the character table.**  A row is complex, that is has
-Frobenius-Schur indicator `0`, exactly when inversion moves it, and the rows inversion fixes are as
+/-- *The complex rows fill up the rest of the character table.*  A row is complex, that is has
+Frobenius-Schur indicator $`0`, exactly when inversion moves it, and the rows inversion fixes are as
 many as the real conjugacy classes. -/
 theorem card_complexRow_add_card_realClasses_eq_card_conjClasses :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow k i = 0} +
@@ -243,13 +249,13 @@ theorem card_complexRow_add_card_realClasses_eq_card_conjClasses :
       (Equiv.sumCompl fun i : Fin (Nat.card (ConjClasses G)) => frobeniusSchurIndicatorRow k i = 0)]
   simp
 
-/-- **The unweighted sum of the Frobenius-Schur indicators of the rows counts the orthogonal rows
-minus the symplectic ones.**
+/-- *The unweighted sum of the Frobenius-Schur indicators of the rows counts the orthogonal rows
+minus the symplectic ones.*
 
-Each row contributes `1`, `0` or `-1`, so the sum is the difference of the two counts.  This is not
-the weighted sum of
-`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`, whose terms
-carry the degrees `χᵢ(1)` and which counts the solutions of `g² = 1`. -/
+Each row contributes $`1`, $`0` or $`-1`, so the sum is the difference of the two counts. This is
+not the weighted sum of
+{name}`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree`, whose
+terms carry the degrees $`\chi_i(1)` and which counts the solutions of $`g^2 = 1`. -/
 theorem sum_frobeniusSchurIndicatorRow :
     ∑ i : Fin (Nat.card (ConjClasses G)), frobeniusSchurIndicatorRow k i =
       (Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow k i = 1} : k) -
@@ -283,8 +289,8 @@ section TotallyOrthogonal
 variable (k : Type) (G : Type v) [Field k] [CharZero k] [Group G] [Fintype G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **For a totally orthogonal group every conjugacy class is real.**  If every row of the character
-table has indicator `1`, then every row is inversion-invariant, and the rows inversion fixes are as
+/-- *For a totally orthogonal group every conjugacy class is real.*  If every row of the character
+table has indicator $`1`, then every row is inversion-invariant, and the rows inversion fixes are as
 many as the real classes. -/
 theorem card_realClasses_eq_card_conjClasses_of_forall_frobeniusSchurIndicatorRow_eq_one
     (h : ∀ i : Fin (Nat.card (ConjClasses G)), frobeniusSchurIndicatorRow k i = 1) :
@@ -294,11 +300,11 @@ theorem card_realClasses_eq_card_conjClasses_of_forall_frobeniusSchurIndicatorRo
   simp
 
 omit [CharZero k] in
-/-- **For a totally orthogonal group the number of solutions of `g² = 1` is the sum of the
-degrees** of the irreducible characters, as an identity in `k`.  This is the involution-counting
-formula `TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree` with
-every indicator equal to `1`.  Characteristic zero is not assumed here, so in characteristic `p`
-the two sides are compared only as residues, not as integers. -/
+/-- *For a totally orthogonal group the number of solutions of $`g^2 = 1` is the sum of the degrees*
+of the irreducible characters, as an identity in {lean}`k`. This is the involution-counting formula
+{name}`TauCeti.card_squareRoot_one_eq_sum_frobeniusSchurIndicatorRow_mul_characterDegree` with every
+indicator equal to $`1`. Characteristic zero is not assumed here, so in characteristic $`p` the two
+sides are compared only as residues, not as integers. -/
 theorem card_squareRoot_one_eq_sum_characterDegree_of_forall_frobeniusSchurIndicatorRow_eq_one
     (h : ∀ i : Fin (Nat.card (ConjClasses G)), frobeniusSchurIndicatorRow k i = 1) :
     (Nat.card {g : G // g * g = 1} : k) =
@@ -312,11 +318,11 @@ section Complex
 
 variable (G : Type v) [Group G] [Fintype G]
 
-/-- **The real-valued irreducible complex characters split into the orthogonal and the symplectic
-ones.**  Over `ℂ` a row of the character table is fixed by complex conjugation exactly when it is
-fixed by inverting the class (`TauCeti.conj_characterTable`), so
-`TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses` and
-`TauCeti.card_realValued_eq_card_realClasses` count the same family in two ways. -/
+/-- *The real-valued irreducible complex characters split into the orthogonal and the symplectic
+ones.* Over $`\mathbb{C}` a row of the character table is fixed by complex conjugation exactly when
+it is fixed by inverting the class ({name}`TauCeti.conj_characterTable`), so
+{name}`TauCeti.card_orthogonalRow_add_card_symplecticRow_eq_card_realClasses` and
+{name}`TauCeti.card_realValued_eq_card_realClasses` count the same family in two ways. -/
 theorem card_orthogonalRow_add_card_symplecticRow_eq_card_realValued :
     Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow ℂ i = 1} +
         Nat.card {i : Fin (Nat.card (ConjClasses G)) // frobeniusSchurIndicatorRow ℂ i = -1} =

@@ -9,18 +9,24 @@ public import Mathlib.Analysis.Real.Sqrt
 import Mathlib.Algebra.BigOperators.Ring.Finset
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Second moments over a full set of Bessel frame fixers
 
-Fixing a frame vector at all `f` chosen places puts the nonscalar reductions in the range of
+Fixing a frame vector at all $`f` chosen places puts the nonscalar reductions in the range of
 the many-meeting-place estimate. The scalar cosets have a separate cardinality bound. This
 file combines the two contributions with the error from expanding the squares, giving the
 full-assignment estimate for concentration on intersections of local fixers.
 
-The estimates follow `New.Filling.secondMoment_fixer_univ_le` in
-`New/Spanning/Unfolding/MomentBounds.lean` of [lsernau/grh-lean][short-proof] (revision `72fead1`).
+The estimates follow the source's lemma on the second moment of the fixer over the full group in
+[New/Spanning/Unfolding/MomentBounds.lean][MomentBounds] of [lsernau/grh-lean][short-proof]
+(revision [72fead1][grhlean-72fead1]).
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead1/grh/src
+
+[MomentBounds]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -29,7 +35,7 @@ open Finset Real
 
 namespace TauCeti.Bessel
 
-/-- The gap between `11kf` and `6kf` pays for the scalar cosets and the identity error. -/
+/-- The gap between $`11kf` and $`6kf` pays for the scalar cosets and the identity error. -/
 private theorem scalar_coset_budget {b I C : ℝ} {M k f : ℕ} (hb : 8 ≤ b) (hI : 0 ≤ I)
     (hM : (M : ℝ) ≤ b ^ 23) (hrank : 23 * f + 1 ≤ 5 * (k * f))
     (hid : b ^ (11 * (k * f)) * I ≤ C) :
@@ -49,7 +55,7 @@ private theorem scalar_coset_budget {b I C : ℝ} {M k f : ℕ} (hb : 8 ≤ b) (
     _ = b ^ (11 * (k * f)) * I := by rw [← pow_add]; congr 2; omega
     _ ≤ _ := hid
 
-/-- After fixing vectors at every chosen place, the link bound saves an extra `b^(2kf)`. -/
+/-- After fixing vectors at every chosen place, the link bound saves an extra $`b^{2kf}`. -/
 private theorem meeting_place_budget {b p C : ℝ} {n : ℕ} (hb : 8 ≤ b) (hC : 0 ≤ C)
     (hn : 0 < n) (hp : b ^ 10 ≤ p) :
     (b ^ 2 / p) ^ n * C ≤ C / b ^ (6 * n) / 8 := by
@@ -73,12 +79,13 @@ private theorem meeting_place_budget {b p C : ℝ} {n : ℕ} (hb : 8 ≤ b) (hC 
     _ ≤ C / (b ^ (6 * n) * 8) := div_le_div_of_nonneg_left hC (by positivity) hpow
     _ = _ := (div_div _ _ _).symm
 
-/-- Let `F` be a set of reductions fixing a frame vector at each of `f` places, and `S` the
-scalar cosets. A scalar mass bound and the square-root bound on `F \ S` imply that the mass
-on `F` is at most the main second moment `C` divided by `b^(6kf)`. Here `M` is the product of
-the two level primes and `k` is the source rank. The nonscalar bound uses the many-meeting-place
-contribution `(b² / p)^(kf) C` and the expansion error `√I / b^15`, where `I` is the identity
-second moment and `p` is the first level prime. -/
+/-- Let {lean}`F` be a set of reductions fixing a frame vector at each of {lean}`f` places, and
+{lean}`S` the scalar cosets. A scalar mass bound and the square-root bound on {lean}`F \ S` imply
+that the mass on {lean}`F` is at most the main second moment {lean}`C` divided by $`b^{6kf}`. Here
+{lean}`M` is the product of the two level primes and {lean}`k` is the source rank. The nonscalar
+bound uses the many-meeting-place contribution $`(b^2 / p)^{kf} C` and the expansion error
+$`\sqrt{I} / b^{15}`, where {lean}`I` is the identity second moment and {lean}`p` is the first level
+prime. -/
 theorem sum_secondMoment_le_of_full_fixer {G : Type*} [DecidableEq G] (F S : Finset G)
     (β : G → ℝ) {b p I C : ℝ} {M k f : ℕ}
     (hb : 8 ≤ b) (hI : 0 ≤ I) (hM : (M : ℝ) ≤ b ^ 23)

@@ -10,6 +10,8 @@ public import TauCeti.Algebra.Lie.SpecialLinear.SymmetricProduct
 public import Mathlib.RepresentationTheory.Intertwining
 import TauCeti.LinearAlgebra.Matrix.SpecialLinearGroup.ConjAct
 
+set_option doc.verso true
+
 /-!
 # The alternating and symmetric product intertwiners for the adjoint square of SLₙ
 

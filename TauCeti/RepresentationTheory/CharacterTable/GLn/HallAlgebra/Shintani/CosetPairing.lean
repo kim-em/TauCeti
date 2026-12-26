@@ -13,25 +13,33 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Adjunc
 
 import TauCeti.GroupTheory.GroupAction.Effective
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Frobenius
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shintani coset pairing in prime degree
 
-For a prime-degree Galois extension `k'/k`, combining
-`TauCeti.fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank` with
-`SemidirectProduct.card_mul_inv_card_mul_sum_star_mul_eq_add_sub_one_mul` yields the Shintani
+For a prime-degree Galois extension $`k'/k`, combining
+{name}`TauCeti.fixedSubgroup_glMapMulAut_eq_range_map_of_prime_finrank` with
+{name}`SemidirectProduct.card_mul_inv_card_mul_sum_star_mul_eq_add_sub_one_mul` yields the Shintani
 pairing formula
-`|Gal(k'/k)| · ⟨Ψ, Ψ'⟩_{E_n} = ⟨Ψ|_{GL_n(k')}, Ψ'|_{GL_n(k')}⟩ + (|Gal(k'/k)| - 1) · ⟨A, A'⟩_n`
-on `E_n = GL_n(k') ⋊ Gal(k'/k)` (`TauCeti.HallAlgebra.card_aut_mul_expect_conj_mul_eq`).
+$`|\operatorname{Gal}(k'/k)| \cdot \langle\Psi, \Psi'\rangle_{E_n} = \langle\Psi|_{\operatorname{GL}_n(k')}, \Psi'|_{\operatorname{GL}_n(k')}\rangle + (|\operatorname{Gal}(k'/k)| - 1) \cdot \langle A, A'\rangle_n`
+on $`E_n = \operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)`
+({forward}`TauCeti.HallAlgebra.card_aut_mul_expect_conj_mul_eq`).
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
-* Adapted from `New.DescendsTo.card_mul_classInner` in
-  `src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean` of grh-lean
-  (https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-  Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from the source's lemma on descended functions relating cardinality and the class inner
+  product in [src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean][LiftingGreenCharacters] of
+  grh-lean (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[LiftingGreenCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/LiftingGreenCharacters.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -42,11 +50,13 @@ open scoped BigOperators
 
 namespace TauCeti.HallAlgebra
 
-/-- **Shintani coset pairing in prime degree (`§5.4(c)`).** Let `k'/k` be a prime-degree extension
-of finite fields and `E_n = GL_n(k') ⋊ Gal(k'/k)`. If `GL_n(k')`-conjugation-invariant functions
-`Ψ, Ψ'` on `E_n` descend (`MonoidHom.DescendsOnCoset`) on every non-identity coset `σ ≠ 1` to
-`A, A' ∈ HallAlgebra k`, then
-`|Gal(k'/k)| · ⟨Ψ, Ψ'⟩_{E_n} = ⟨Ψ|_{GL_n(k')}, Ψ'|_{GL_n(k')}⟩ + (|Gal(k'/k)| - 1) · ⟨A, A'⟩_n`. -/
+/-- *Shintani coset pairing in prime degree (§5.4(c)).* Let $`k'/k` be a prime-degree extension of
+finite fields and $`E_n = \operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)`. If
+$`\operatorname{GL}_n(k')`-conjugation-invariant functions $`\Psi, \Psi'` on $`E_n` descend
+({name}`MonoidHom.DescendsOnCoset`) on every non-identity coset $`\sigma \ne 1` to {lean}`A` and
+{lean}`A'` in {lean}`HallAlgebra k`, then
+$`|\operatorname{Gal}(k'/k)| \cdot \langle\Psi, \Psi'\rangle_{E_n} = \langle\Psi|_{\operatorname{GL}_n(k')}, \Psi'|_{\operatorname{GL}_n(k')}\rangle + (|\operatorname{Gal}(k'/k)| - 1) \cdot \langle A, A'\rangle_n`.
+-/
 theorem card_aut_mul_expect_conj_mul_eq {k k' n : Type*} [Field k] [Field k'] [Algebra k k']
     [Fintype k] [DecidableEq k] [Finite k'] [Fintype n] [DecidableEq n]
     (hp : Nat.Prime (Module.finrank k k')) [Fintype (GL n k')]

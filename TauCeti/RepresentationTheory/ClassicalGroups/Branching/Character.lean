@@ -9,30 +9,33 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Block.Succ
 public import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Character
 public import TauCeti.RingTheory.MvPolynomial.Symmetric.Schur.Branching
 
+set_option doc.verso true
+
 /-!
 # Branching of Weyl-module characters on the diagonal torus
 
-The character of the Weyl module of a shape `μ` on `GL (n + 1)` restricts to the diagonal
-torus `(kˣ)ⁿ × kˣ` as
+The character of the Weyl module of a shape $`\mu` on $`\operatorname{GL} (n + 1)` restricts to the
+diagonal torus $`(k^x)^n \times k^x` as
 
-`χ_μ(diag(t, z)) = ∑_ν z ^ (|μ| - |ν|) * χ_ν(diag t)`,
+$`\chi_\mu(\operatorname{diag}(t, z)) = \sum_\nu z^{|\mu| - |\nu|} \cdot \chi_\nu(\operatorname{diag}(t))`,
 
-where `ν` ranges over the shapes interlacing `μ` with at most `n` rows. Setting `z = 1`
-gives the character identity for the upper-left block inclusion `GL n → GL (n + 1)`.
-Each interlacing shape occurs once. The formula includes the empty rank and shapes with
-more than `n + 1` rows, whose Weyl modules vanish.
+where $`\nu` ranges over the shapes interlacing $`\mu` with at most $`n` rows. Setting $`z = 1`
+gives the character identity for the upper-left block inclusion
+$`\operatorname{GL} n \to \operatorname{GL} (n + 1)`. Each interlacing shape occurs once. The
+formula includes the empty rank and shapes with more than $`n + 1` rows, whose Weyl modules vanish.
 
 These are identities of group characters evaluated on the diagonal torus, not isomorphisms
 of restricted representations. They provide the character calculation for multiplicity-free
 branching; identifying the representation summands is a separate step.
 
-The proofs combine `TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`, the Weyl-module
-character formula, with `TauCeti.eval_snoc_diagramSchurPoly`, the Schur-polynomial branching
-identity. The `FDRep` forms also apply to `TauCeti.schurFunctor` over `ℂ`.
+The proofs combine {name}`TauCeti.char_weylRepOfShape_diagonal_eq_eval_diagramSchurPoly`, the
+Weyl-module character formula, with {name}`TauCeti.eval_snoc_diagramSchurPoly`, the Schur-polynomial
+branching identity. The {name}`FDRep` forms also apply to {name}`TauCeti.schurFunctor` over
+$`\mathbb{C}`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15
   and Appendix A: Schur characters and branching of general linear representations.
 -/
 
@@ -44,9 +47,9 @@ universe u
 
 variable (k : Type u) [Field k] [CharZero k] (n : ℕ) (μ : YoungDiagram)
 
-/-- On diagonal matrices `diag(t, z)` of `GL (n + 1)`, the Weyl character branches over
-interlacing shapes.
-The last coordinate records the number of boxes removed from the shape. -/
+/-- On diagonal matrices $`\operatorname{diag}(t, z)` of $`\operatorname{GL} (n + 1)`, the Weyl
+character branches over interlacing shapes. The last coordinate records the number of boxes removed
+from the shape. -/
 theorem char_weylRepOfShape_diagonal_snoc (t : Fin n → kˣ) (z : kˣ) :
     Representation.character (V := ↥(weylModuleOfShape k (n + 1) μ).toSubmodule)
         (weylRepOfShape k (n + 1) μ) (Matrix.GeneralLinearGroup.diagonal (Fin.snoc t z)) =
@@ -81,7 +84,7 @@ theorem char_weylRepOfShape_glBlockSucc_diagGL (t : Fin n → kˣ) :
   simp
 
 /-- The block-restriction character identity on the diagonal torus for the bundled Weyl
-module, equivalently the Schur functor over `ℂ`. -/
+module, equivalently the Schur functor over $`\mathbb{C}`. -/
 theorem char_weylFDRepOfShape_glBlockSucc_diagGL (t : Fin n → kˣ) :
     (weylFDRepOfShape k (n + 1) μ).character (glBlockSucc k n
         (Matrix.GeneralLinearGroup.diagonal t)) =

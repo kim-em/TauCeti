@@ -18,89 +18,122 @@ import Mathlib.Tactic.LinearCombination
 import TauCeti.LinearAlgebra.Charpoly.Degree
 import TauCeti.LinearAlgebra.Charpoly.Inverse
 import TauCeti.LinearAlgebra.Charpoly.Quotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The ring of class functions on all square matrices over a finite field
 
-For a field `k`, the *Hall algebra* `TauCeti.HallAlgebra k` is the space of complex functions on
-the similarity classes of square matrices over `k` of all sizes, invertible or not
-(`TauCeti.SimilarityClass k`). For finite `k` its product is
-`(A ∗ A′)(g) = Σ_W A(g|_W) · A′(g|_{V/W})`, the sum over the `g`-invariant subspaces `W` of the
-space `V` on which `g` acts. This is Green's form of parabolic (Harish-Chandra) induction of class
-functions of the groups `GL_n(k)`; the identification with induction from block upper triangular
-subgroups is not proved here.
+For a field $`k`, the _Hall algebra_ {forward}`TauCeti.HallAlgebra` $`k` is the space of complex
+functions on the similarity classes of square matrices over $`k` of all sizes, invertible or not
+({name}`TauCeti.SimilarityClass` $`k`). For finite $`k` its product is
+$`(A * A')(g) = \Sigma_W A(g|_W) \cdot A'(g|_{V/W})`, the sum over the $`g`-invariant subspaces $`W`
+of the space $`V` on which $`g` acts. This is Green's form of parabolic (Harish-Chandra) induction
+of class functions of the groups $`\operatorname{GL}_n(k)`; the identification with induction from
+block upper triangular subgroups is not proved here.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra k`: the complex functions on similarity classes over `k`.
-* `TauCeti.HallAlgebra.constOne`: the constant function `𝟙` with value `1`.
-* `TauCeti.HallAlgebra.rankPart n A`: the function `A|_n`, equal to `A` on classes of size `n` and
-  to `0` elsewhere.
-* `TauCeti.HallAlgebra.toClassFunction A n`: the class function `g ↦ A(g)` on `GL_n(k)`.
-* `TauCeti.HallAlgebra.extendByZero n Y` and `TauCeti.HallAlgebra.ofClassFunction f`: extension by
-  zero of a class function on `GL n k` (or a sequence on all `GL (Fin n) k`) to `HallAlgebra k`.
-* `TauCeti.HallAlgebra.forall_toClassFunction_eq_zero_iff`: `F` vanishes on every `GL (Fin n) k` iff
-  it vanishes on every invertible similarity class.
-* `TauCeti.HallAlgebra.moebius`: the inverse `μ` of `𝟙` for the product.
-* `TauCeti.HallAlgebra.eigenvalueSum K η`: the class function `β_η`, the sum of `η : K → ℂ` over
-  the roots in a field `K ⊇ k` of the characteristic polynomial.
-* `TauCeti.HallAlgebra.greenCuspidal K η`: Green's cuspidal function `C_η = (β_η · μ) ∗ 𝟙`.
+* {forward}`TauCeti.HallAlgebra` $`k`: the complex functions on similarity classes over $`k`.
+* {forward}`TauCeti.HallAlgebra.constOne`: the constant function $`𝟙` with value $`1`.
+* {forward}`TauCeti.HallAlgebra.rankPart` $`n` $`A`: the function $`A|_n`, equal to $`A` on classes
+  of size $`n` and to $`0` elsewhere.
+* {forward}`TauCeti.HallAlgebra.toClassFunction` $`A` $`n`: the class function $`g \mapsto A(g)` on
+  $`\operatorname{GL}_n(k)`.
+* {forward}`TauCeti.HallAlgebra.extendByZero` $`n` $`Y` and
+  {forward}`TauCeti.HallAlgebra.ofClassFunction` $`f`: extension by zero of a class function on
+  $`\operatorname{GL}(n, k)` (or a sequence on all $`\operatorname{GL}(\operatorname{Fin}(n), k)`)
+  to {forward}`TauCeti.HallAlgebra` $`k`.
+* {forward}`TauCeti.HallAlgebra.forall_toClassFunction_eq_zero_iff`: $`F` vanishes on every
+  $`\operatorname{GL}(\operatorname{Fin}(n), k)` iff it vanishes on every invertible similarity
+  class.
+* {forward}`TauCeti.HallAlgebra.moebius`: the inverse $`\mu` of $`𝟙` for the product.
+* {forward}`TauCeti.HallAlgebra.eigenvalueSum` $`K` η: the class function $`\beta_{\eta}`, the sum
+  of $`\eta : K \to \mathbb{C}` over the roots in a field $`K \supseteq k` of the characteristic
+  polynomial.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal` $`K` η: Green's cuspidal function
+  $`C_{\eta} = (\beta_{\eta} \cdot \mu) * 𝟙`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.mul_ofEnd`: the product at the class of any endomorphism `g` is the sum
-  over the `g`-invariant subspaces, whatever the space on which `g` acts.
-* `TauCeti.HallAlgebra.instCommRing`, `TauCeti.HallAlgebra.instAlgebra`: for finite `k`, the
-  product makes `HallAlgebra k` a commutative `ℂ`-algebra, with unit the indicator of the
-  classes of size `0`. Associativity compares two sums over chains `U ≤ W` of invariant subspaces;
-  commutativity holds because `g` is similar to its transpose (`ofEnd_dualMap`), for which the
-  annihilators exchange the roles of `W` and `V ⧸ W`.
-* `TauCeti.HallAlgebra.isUnit_constOne`: `𝟙` is invertible, since `(1 - 𝟙)^m` vanishes on the
-  classes of size less than `m`, so the geometric series in `1 - 𝟙` is finite on each class.
-* `Module.End.sum_moebius_ofEnd_invtRestrict`: `μ ∗ 𝟙 = 1` at the class of `g` on a
-  `g`-invariant subspace `W`, as `∑_{U ≤ W} μ(g|_U) = [W = 0]` over the `g`-invariant `U`.
-* `TauCeti.HallAlgebra.exists_mem_add_apply_eq_zero_of_dim_lt`,
-  `TauCeti.HallAlgebra.toClassFunction_eq_neg_of_add_apply_eq_zero`: in a Möbius-closed subring
-  containing `𝟙`, some `J` makes `F + J` vanish below any given dimension, so `F` agrees with `-J`
-  on each `GL_m(k)`.
-* `TauCeti.HallAlgebra.greenCuspidal_ofEnd`: `C_η` at the class of `g` is the sum of `β_η · μ` at
-  the classes of `g` on the `g`-invariant subspaces.
-* `TauCeti.HallAlgebra.eigenvalueSum_ofEnd_eq_add`,
-  `TauCeti.HallAlgebra.eigenvalueSum_ofEnd_prodMap`,
-  `TauCeti.HallAlgebra.eigenvalueSum_ofEnd_congr_of_isUnit`,
-  `TauCeti.HallAlgebra.toClassFunction_eigenvalueSum_congr`: `β_η` is additive along an invariant
-  subspace and its quotient, additive on block diagonal maps, and on invertible endomorphisms (and
-  `GL n k`) depends only on the values of `η` on nonzero elements of `K`.
-* `TauCeti.HallAlgebra.eigenvalueSum_comp_algHom`, `TauCeti.HallAlgebra.greenCuspidal_comp_algHom`,
-  `TauCeti.HallAlgebra.eigenvalueSum_comp_pow_card_pow`,
-  `TauCeti.HallAlgebra.greenCuspidal_comp_pow_card_pow`: precomposing `η` with any `k`-algebra
-  endomorphism of `K` (in particular a power of the `|k|`-Frobenius map) leaves `β_η` and `C_η`
-  unchanged.
+* {forward}`TauCeti.HallAlgebra.mul_ofEnd`: the product at the class of any endomorphism $`g` is the
+  sum over the $`g`-invariant subspaces, whatever the space on which $`g` acts.
+* {forward}`TauCeti.HallAlgebra.instCommRing`, {forward}`TauCeti.HallAlgebra.instAlgebra`: for
+  finite $`k`, the product makes {forward}`TauCeti.HallAlgebra` $`k` a commutative
+  $`\mathbb{C}`-algebra, with unit the indicator of the classes of size $`0`. Associativity compares
+  two sums over chains $`U \le W` of invariant subspaces; commutativity holds because $`g` is
+  similar to its transpose ({name (full := TauCeti.SimilarityClass.ofEnd_dualMap)}`ofEnd_dualMap`),
+  for which the annihilators exchange the roles of $`W` and $`V / W`.
+* {forward}`TauCeti.HallAlgebra.isUnit_constOne`: $`𝟙` is invertible, since $`(1 - 𝟙)^m` vanishes on
+  the classes of size less than $`m`, so the geometric series in $`1 - 𝟙` is finite on each class.
+* {forward}`Module.End.sum_moebius_ofEnd_invtRestrict`: $`\mu * 𝟙 = 1` at the class of $`g` on a
+  $`g`-invariant subspace $`W`, as $`\sum_{U \le W} \mu(g|_U) = [W = 0]` over the $`g`-invariant
+  $`U`.
+* {forward}`TauCeti.HallAlgebra.exists_mem_add_apply_eq_zero_of_dim_lt`,
+  {forward}`TauCeti.HallAlgebra.toClassFunction_eq_neg_of_add_apply_eq_zero`: in a Möbius-closed
+  subring containing $`𝟙`, some $`J` makes $`F + J` vanish below any given dimension, so $`F` agrees
+  with $`-J` on each $`\operatorname{GL}_m(k)`.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_ofEnd`: $`C_{\eta}` at the class of $`g` is the sum of
+  $`\beta_{\eta} \cdot \mu` at the classes of $`g` on the $`g`-invariant subspaces.
+* {forward}`TauCeti.HallAlgebra.eigenvalueSum_ofEnd_eq_add`,
+  {forward}`TauCeti.HallAlgebra.eigenvalueSum_ofEnd_prodMap`,
+  {forward}`TauCeti.HallAlgebra.eigenvalueSum_ofEnd_congr_of_isUnit`,
+  {forward}`TauCeti.HallAlgebra.toClassFunction_eigenvalueSum_congr`: $`\beta_{\eta}` is additive
+  along an invariant subspace and its quotient, additive on block diagonal maps, and on invertible
+  endomorphisms (and $`\operatorname{GL}(n, k)`) depends only on the values of $`\eta` on nonzero
+  elements of $`K`.
+* {forward}`TauCeti.HallAlgebra.eigenvalueSum_comp_algHom`,
+  {forward}`TauCeti.HallAlgebra.greenCuspidal_comp_algHom`,
+  {forward}`TauCeti.HallAlgebra.eigenvalueSum_comp_pow_card_pow`,
+  {forward}`TauCeti.HallAlgebra.greenCuspidal_comp_pow_card_pow`: precomposing $`\eta` with any
+  $`k`-algebra endomorphism of $`K` (in particular a power of the $`|k|`-Frobenius map) leaves
+  $`\beta_{\eta}` and $`C_{\eta}` unchanged.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* I. G. Macdonald, *Symmetric Functions and Hall Polynomials*, 2nd ed. (1995), Chapters II
+* I. G. Macdonald, _Symmetric Functions and Hall Polynomials_, 2nd ed. (1995), Chapters II
   and IV.
 * Z. Chen, arXiv:2408.06191, Proposition 3.2 (the ring on all square matrices).
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall`, `New.Hall.constOne`, `New.Hall.rankPart`, `New.Hall.evalGL`, `New.Hall.moebius`,
-  `New.Hall.mulMoebius`, `New.Hall.brauerLift`, `New.Hall.greenCuspidal`, `New.Hall.mul_apply`,
-  `New.Hall.mul_simClassOf`, `New.Hall.mul_apply_eq_zero_of_dim_lt`, the `CommRing` and
-  `Algebra ℂ` instances, `New.Hall.one_sub_constOne_pow_apply_eq_zero` and
-  `New.Hall.isUnit_constOne`. The inverse of `𝟙` is built here from truncated geometric series
-  rather than from a topology.
-* `Module.End.sum_moebius_invtRestrict_eq_one_apply` and `moebius_eq_one_of_dim_eq_zero` are
-  adapted from
-  `src/Lib/LocalGL/Green/CuspidalFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.Hall.sum_moebius_simClassOf_endOnSub` and `New.Hall.moebius_eq_one_of_dim_eq_zero`.
-* `TauCeti.HallAlgebra.exists_mem_add_apply_eq_zero_of_dim_lt` is adapted from
-  `New.exists_lift_greenCuspidal_add_eq_zero` in `src/Lib/LocalGL/Shintani/CosetDescent.lean` of
-  grh-lean (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from [src/Lib/LocalGL/Green/HallAlgebra.lean][HallAlgebra] in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's Hall
+  algebra type, the source's version of {forward}`TauCeti.HallAlgebra.constOne`, the source's
+  version of {forward}`TauCeti.HallAlgebra.rankPart`, the source's evaluation on general linear
+  groups, the source's version of {forward}`TauCeti.HallAlgebra.moebius`,
+  [New.Hall.mulMoebius][HallAlgebra-529], [New.Hall.brauerLift][HallAlgebra-549],
+  [New.Hall.greenCuspidal][HallAlgebra-553], [New.Hall.mul\_apply][HallAlgebra-221],
+  [New.Hall.mul\_simClassOf][HallAlgebra-351],
+  [New.Hall.mul\_apply\_eq\_zero\_of\_dim\_lt][HallAlgebra-228], the {name}`CommRing` and
+  {lean}`Algebra ℂ` instances, the source's version of
+  {forward}`TauCeti.HallAlgebra.one_sub_constOne_pow_apply_eq_zero` and
+  [New.Hall.isUnit\_constOne][HallAlgebra-478]. The inverse of $`𝟙` is built here from truncated
+  geometric series rather than from a topology.
+* {forward}`Module.End.sum_moebius_invtRestrict_eq_one_apply` and
+  {forward (full := TauCeti.HallAlgebra.moebius_eq_one_of_dim_eq_zero)}`moebius_eq_one_of_dim_eq_zero`
+  are adapted from [src/Lib/LocalGL/Green/CuspidalFunctions.lean][CuspidalFunctions] in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's
+  Möbius sum over invariant subspaces and the source's version of
+  {forward}`TauCeti.HallAlgebra.moebius_eq_one_of_dim_eq_zero`.
+* {forward}`TauCeti.HallAlgebra.exists_mem_add_apply_eq_zero_of_dim_lt` is adapted from
+  the source's lemma on lifts of Green's cuspidal function in
+  [src/Lib/LocalGL/Shintani/CosetDescent.lean][CosetDescent] of grh-lean
+  (https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[HallAlgebra]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean
+[HallAlgebra-221]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L221
+[HallAlgebra-228]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L228
+[HallAlgebra-351]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L351
+[HallAlgebra-478]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L478
+[HallAlgebra-529]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L529
+[HallAlgebra-549]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L549
+[HallAlgebra-553]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/HallAlgebra.lean#L553
+[CuspidalFunctions]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/CuspidalFunctions.lean
+[CosetDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -109,11 +142,11 @@ open Module TauCeti.SimilarityClass
 
 namespace TauCeti
 
-/-- The *Hall algebra* `𝓗(k)`: the complex functions on the similarity classes of square
-matrices over `k` of all sizes. For finite `k` its product is the induction product over
-invariant subspaces (`TauCeti.HallAlgebra.mul_ofEnd`).
+/-- The _Hall algebra_ $`\mathcal{H}(k)`: the complex functions on the similarity classes of square
+matrices over {lean}`k` of all sizes. For finite {lean}`k` its product is the induction product over
+invariant subspaces ({forward}`TauCeti.HallAlgebra.mul_ofEnd`).
 
-The definition is reducible at implicit transparency, so that `A c` is type-correct when
+The definition is reducible at implicit transparency, so that $`A(c)` is type-correct when
 rewriting, while instance search does not see the pointwise product of functions. -/
 @[expose, implicit_reducible]
 def HallAlgebra (k : Type*) [Field k] : Type _ :=
@@ -137,7 +170,7 @@ theorem ext {F H : HallAlgebra k} (h : ∀ c, F c = H c) : F = H :=
   funext h
 
 /-- Two functions on similarity classes are equal if they agree at the class of every
-endomorphism of every `Fin n → k`. -/
+endomorphism of every {forward_lean}`Fin n → k`. -/
 theorem ext_ofEnd {F H : HallAlgebra k}
     (h : ∀ (n : ℕ) (g : Module.End k (Fin n → k)), F (ofEnd g) = H (ofEnd g)) : F = H :=
   ext fun c ↦ by rw [← ofEnd_rep c, h]
@@ -173,40 +206,42 @@ theorem finset_sum_apply {ι : Type*} (s : Finset ι) (F : ι → HallAlgebra k)
     (c : SimilarityClass k) : (∑ i ∈ s, F i) c = ∑ i ∈ s, F i c :=
   Finset.sum_apply c s F
 
-/-- The constant function `𝟙` with value `1` on every class, of every size. -/
+/-- The constant function $`𝟙` with value $`1` on every class, of every size. -/
 def constOne : HallAlgebra k :=
   fun _ ↦ 1
 
-/-- The value of `𝟙` at every class is `1`. -/
+/-- The value of $`𝟙` at every class is $`1`. -/
 @[simp]
 theorem constOne_apply (c : SimilarityClass k) : (constOne : HallAlgebra k) c = 1 :=
   (rfl)
 
-/-- The constant function `𝟙` is nonzero. -/
+/-- The constant function $`𝟙` is nonzero. -/
 @[simp]
 theorem constOne_ne_zero : (constOne : HallAlgebra k) ≠ 0 := fun h ↦ by
   have h0 := congrArg (fun F : HallAlgebra k ↦ F (ofEnd (0 : Module.End k (Fin 0 → k)))) h
   simp [constOne_apply, zero_apply] at h0
 
-/-- The rank-`n` part `A|_n` of `A` as a `ℂ`-linear projection: equal to `A` on the classes of
-size `n` and to `0` on the others. -/
+/-- The rank-{lean}`n` part $`A|_n` of $`A` as a $`\mathbb{C}`-linear projection: equal to $`A` on
+the classes of size {lean}`n` and to $`0` on the others. -/
 def rankPart (n : ℕ) : HallAlgebra k →ₗ[ℂ] HallAlgebra k where
   toFun F c := if c.dim = n then F c else 0
   map_add' F H := by ext c; by_cases h : c.dim = n <;> simp [h]
   map_smul' a F := by ext c; by_cases h : c.dim = n <;> simp [h]
 
-/-- The value of `A|_n` at a class. -/
+/-- The value of $`A|_n` at a class. -/
 @[simp]
 theorem rankPart_apply (n : ℕ) (F : HallAlgebra k) (c : SimilarityClass k) :
     rankPart n F c = if c.dim = n then F c else 0 :=
   (rfl)
 
-/-- `rankPart n F` is the indicator of `F` on the fiber `SimilarityClass.dim ⁻¹' {n}`. -/
+/-- {lean}`rankPart n F` is the indicator of {lean}`F` on the fiber
+{lean}`(SimilarityClass.dim ⁻¹' {n} : Set (SimilarityClass k))`.
+-/
 theorem rankPart_eq_indicator (n : ℕ) (F : HallAlgebra k) :
     rankPart n F = (SimilarityClass.dim ⁻¹' {n}).indicator F :=
   ext fun c ↦ by simp [rankPart_apply, Set.indicator]
 
-/-- Composing two rank projections gives the same projection when the ranks coincide and `0`
+/-- Composing two rank projections gives the same projection when the ranks coincide and $`0`
 otherwise. -/
 theorem rankPart_rankPart (m n : ℕ) (F : HallAlgebra k) :
     rankPart m (rankPart n F) = if m = n then rankPart n F else 0 := by
@@ -219,38 +254,40 @@ theorem rankPart_rankPart (m n : ℕ) (F : HallAlgebra k) :
     ext c
     simp
 
-/-- Applying `rankPart n` twice is the same as applying it once. -/
+/-- Applying {lean}`rankPart (k := k) n` twice is the same as applying it once. -/
 @[simp]
 theorem rankPart_rankPart_self (n : ℕ) (F : HallAlgebra k) :
     rankPart n (rankPart n F) = rankPart n F := by
   simp [rankPart_rankPart]
 
-/-- Applying `rankPart m` after `rankPart n` for `m ≠ n` gives `0`. -/
+/-- Applying {lean}`rankPart (k := k) m` after {lean}`rankPart (k := k) n` for $`m \ne n` gives
+$`0`. -/
 @[simp]
 theorem rankPart_rankPart_of_ne {m n : ℕ} (h : m ≠ n) (F : HallAlgebra k) :
     rankPart m (rankPart n F) = 0 := by
   simp [rankPart_rankPart, h]
 
-/-- An element is fixed by `rankPart n` if and only if it vanishes off the classes of size `n`. -/
+/-- An element is fixed by {lean}`rankPart (k := k) n` if and only if it vanishes off the classes of
+size {lean}`n`. -/
 theorem rankPart_eq_self_iff (n : ℕ) (F : HallAlgebra k) :
     rankPart n F = F ↔ ∀ c : SimilarityClass k, c.dim ≠ n → F c = 0 := by
   rw [rankPart_eq_indicator, Set.indicator_eq_self, Function.support_subset_iff']
   simp
 
-/-- The unit of the Hall algebra: the indicator of the classes of size `0`. -/
+/-- The unit of the Hall algebra: the indicator of the classes of size $`0`. -/
 instance : One (HallAlgebra k) :=
   ⟨rankPart 0 constOne⟩
 
-/-- The unit of the Hall algebra is the rank-`0` part of `𝟙`. -/
+/-- The unit of the Hall algebra is the rank-$`0` part of $`𝟙`. -/
 theorem one_eq_rankPart : (1 : HallAlgebra k) = rankPart 0 constOne :=
   (rfl)
 
-/-- The unit `1` is the indicator of the classes of size `0`. -/
+/-- The unit $`1` is the indicator of the classes of size $`0`. -/
 @[simp]
 theorem one_apply (c : SimilarityClass k) : (1 : HallAlgebra k) c = if c.dim = 0 then 1 else 0 := by
   rw [one_eq_rankPart, rankPart_apply, constOne_apply]
 
-/-- The value of `A` at the class of `g`, as a class function on `GL_n(k)`. -/
+/-- The value of $`A` at the class of $`g`, as a class function on $`\operatorname{GL}_n(k)`. -/
 noncomputable def toClassFunction (F : HallAlgebra k) (n : Type*) [Fintype n] [DecidableEq n] :
     ClassFunction ℂ (GL n k) where
   val g := F (ofEnd (Matrix.toLin' (g : Matrix n n k)))
@@ -260,20 +297,21 @@ noncomputable def toClassFunction (F : HallAlgebra k) (n : Type*) [Fintype n] [D
       fun x ↦ ?_).symm
     simp [Matrix.mulVec_mulVec, Matrix.mul_assoc]
 
-/-- The class function `g ↦ A(g)` on `GL_n(k)` takes the value of `A` at the class of `g`. -/
+/-- The class function $`g \mapsto A(g)` on $`\operatorname{GL}_n(k)` takes the value of $`A` at the
+class of {lean}`g`. -/
 @[simp]
 theorem toClassFunction_apply (F : HallAlgebra k) {n : Type*} [Fintype n] [DecidableEq n]
     (g : GL n k) : (F.toClassFunction n).val g = F (ofEnd (Matrix.toLin' (g : Matrix n n k))) :=
   (rfl)
 
-/-- Restricting `A|_{|ι|}` to `GL ι k` agrees with restricting `A` to `GL ι k`. -/
+/-- Restricting $`A|_{|\iota|}` to {lean}`GL ι k` agrees with restricting $`A` to {lean}`GL ι k`. -/
 @[simp]
 theorem toClassFunction_rankPart (F : HallAlgebra k) (ι : Type*) [Fintype ι] [DecidableEq ι] :
     (rankPart (Fintype.card ι) F).toClassFunction ι = F.toClassFunction ι := by
   ext g
   simp [toClassFunction_apply, rankPart_apply, dim_ofEnd, Module.finrank_fintype_fun_eq_card]
 
-/-- Restricting `A|_d` to `GL ι k` vanishes whenever `d ≠ |ι|`. -/
+/-- Restricting $`A|_d` to {lean}`GL ι k` vanishes whenever $`d \ne |\iota|`. -/
 theorem toClassFunction_rankPart_of_ne {d : ℕ} (F : HallAlgebra k) (ι : Type*)
     [Fintype ι] [DecidableEq ι] (hd : d ≠ Fintype.card ι) :
     (rankPart d F).toClassFunction ι = 0 := by
@@ -281,29 +319,29 @@ theorem toClassFunction_rankPart_of_ne {d : ℕ} (F : HallAlgebra k) (ι : Type*
   simp [toClassFunction_apply, rankPart_apply, dim_ofEnd, Module.finrank_fintype_fun_eq_card,
     hd.symm]
 
-/-- The zero Hall-algebra element restricts to the zero class function on `GL n k`. -/
+/-- The zero Hall-algebra element restricts to the zero class function on {lean}`GL n k`. -/
 @[simp]
 theorem toClassFunction_zero (n : Type*) [Fintype n] [DecidableEq n] :
     (0 : HallAlgebra k).toClassFunction n = 0 := by
   ext g
   simp [toClassFunction_apply]
 
-/-- `toClassFunction` is additive. -/
+/-- {name}`toClassFunction` is additive. -/
 @[simp]
 theorem toClassFunction_add (F H : HallAlgebra k) (n : Type*) [Fintype n] [DecidableEq n] :
     (F + H).toClassFunction n = F.toClassFunction n + H.toClassFunction n := by
   ext g
   simp [toClassFunction_apply]
 
-/-- `toClassFunction` respects negation. -/
+/-- {name}`toClassFunction` respects negation. -/
 @[simp]
 theorem toClassFunction_neg (F : HallAlgebra k) (n : Type*) [Fintype n] [DecidableEq n] :
     (-F).toClassFunction n = -(F.toClassFunction n) := by
   ext g
   simp [toClassFunction_apply]
 
-/-- If `F + J` vanishes on all similarity classes of dimension `< m + 1`, then `F` and `-J`
-induce the same class function on `GL (Fin m) k`. -/
+/-- If $`F + J` vanishes on all similarity classes of dimension $`< m + 1`, then {lean}`F` and $`-J`
+induce the same class function on {lean}`GL (Fin m) k`. -/
 theorem toClassFunction_eq_neg_of_add_apply_eq_zero {F J : HallAlgebra k} {m : ℕ}
     (h : ∀ c : SimilarityClass k, c.dim < m + 1 → (F + J : HallAlgebra k) c = 0) :
     F.toClassFunction (Fin m) = (-J).toClassFunction (Fin m) := by
@@ -312,7 +350,7 @@ theorem toClassFunction_eq_neg_of_add_apply_eq_zero {F J : HallAlgebra k} {m : �
   simp only [toClassFunction_apply, HallAlgebra.add_apply, HallAlgebra.neg_apply] at h0 ⊢
   linear_combination h0
 
-/-- `toClassFunction` distributes over finite sums. -/
+/-- {name}`toClassFunction` distributes over finite sums. -/
 @[simp]
 theorem toClassFunction_sum {ι : Type*} (s : Finset ι) (f : ι → HallAlgebra k)
     (n : Type*) [Fintype n] [DecidableEq n] :
@@ -320,30 +358,31 @@ theorem toClassFunction_sum {ι : Type*} (s : Finset ι) (f : ι → HallAlgebra
   ext g
   simp [toClassFunction_apply]
 
-/-- The constant function `constOne` restricts to the constant-`1` function on `GL n k`. -/
+/-- The constant function {name}`constOne` restricts to the constant-$`1` function on
+{lean}`GL n k`. -/
 @[simp]
 theorem toClassFunction_constOne (n : Type*) [Fintype n] [DecidableEq n] :
     ((constOne : HallAlgebra k).toClassFunction n).val = 1 := by
   funext g
   simp [toClassFunction_apply, constOne_apply]
 
-/-- Reindexing along `e : n ≃ m` identifies the class functions of `F` on `GL n k` and
-`GL m k`. -/
+/-- Reindexing along $`e : n \simeq m` identifies the class functions of {lean}`F` on {lean}`GL n k`
+and {lean}`GL m k`. -/
 theorem toClassFunction_reindexGL (F : HallAlgebra k) {n m : Type*} [Fintype n] [DecidableEq n]
     [Fintype m] [DecidableEq m] (e : n ≃ m) (g : GL n k) :
     (F.toClassFunction n).val g = (F.toClassFunction m).val (e.reindexGL k g) := by
   rw [toClassFunction_apply, toClassFunction_apply, Equiv.coe_reindexGL,
     ofEnd_toLin'_submatrix e.symm (g : Matrix n n k)]
 
-/-- Extend a class function `Y` on `GL n k` by zero to a function on all similarity classes over
-`k`. -/
+/-- Extend a class function {lean}`Y` on {lean}`GL n k` by zero to a function on all similarity
+classes over {lean}`k`. -/
 noncomputable def extendByZero (n : Type*) [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) : HallAlgebra k :=
   fun c ↦
     open scoped Classical in
     if h : ∃ g : GL n k, ofEnd (Matrix.toLin' (g : Matrix n n k)) = c then Y.val h.choose else 0
 
-/-- `extendByZero n` maps `0` to `0`. -/
+/-- {lean}`extendByZero (k := k) n` maps $`0` to $`0`. -/
 @[simp]
 theorem extendByZero_zero (n : Type*) [Fintype n] [DecidableEq n] :
     extendByZero (k := k) n 0 = 0 := by
@@ -352,7 +391,7 @@ theorem extendByZero_zero (n : Type*) [Fintype n] [DecidableEq n] :
   simp only [extendByZero, zero_apply]
   split_ifs <;> simp
 
-/-- `extendByZero n` is additive. -/
+/-- {lean}`extendByZero (k := k) n` is additive. -/
 @[simp]
 theorem extendByZero_add {n : Type*} [Fintype n] [DecidableEq n]
     (Y₁ Y₂ : ClassFunction ℂ (GL n k)) :
@@ -362,7 +401,7 @@ theorem extendByZero_add {n : Type*} [Fintype n] [DecidableEq n]
   simp only [extendByZero, add_apply]
   split_ifs <;> simp
 
-/-- `extendByZero n` commutes with complex scalar multiplication. -/
+/-- {lean}`extendByZero (k := k) n` commutes with complex scalar multiplication. -/
 @[simp]
 theorem extendByZero_smul {n : Type*} [Fintype n] [DecidableEq n] (a : ℂ)
     (Y : ClassFunction ℂ (GL n k)) :
@@ -372,7 +411,7 @@ theorem extendByZero_smul {n : Type*} [Fintype n] [DecidableEq n] (a : ℂ)
   simp only [extendByZero, smul_apply]
   split_ifs <;> simp
 
-/-- Restricting `extendByZero n Y` back to `GL n k` recovers `Y`. -/
+/-- Restricting {lean}`extendByZero n Y` back to {lean}`GL n k` recovers {lean}`Y`. -/
 @[simp]
 theorem toClassFunction_extendByZero {n : Type*} [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) : (extendByZero n Y).toClassFunction n = Y := by
@@ -383,7 +422,9 @@ theorem toClassFunction_extendByZero {n : Type*} [Fintype n] [DecidableEq n]
   simp only [toClassFunction_apply, extendByZero, h, ↓reduceDIte]
   exact ClassFunction.eq_of_isConj Y (isConj_of_ofEnd_toLin'_eq h.choose_spec)
 
-/-- Evaluating `extendByZero n Y` on the similarity class of `g : GL n k` gives `Y g`. -/
+/-- Evaluating {lean}`extendByZero n Y` on the similarity class of {lean}`g : GL n k` gives
+{lean}`Y.val g`.
+-/
 @[simp]
 theorem extendByZero_ofEnd_mulVecLin {n : Type*} [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) (g : GL n k) :
@@ -391,14 +432,15 @@ theorem extendByZero_ofEnd_mulVecLin {n : Type*} [Fintype n] [DecidableEq n]
   rw [← Matrix.toLin'_apply', ← toClassFunction_apply (extendByZero n Y) g,
     toClassFunction_extendByZero]
 
-/-- Evaluating `extendByZero (Fin n) Y` on the similarity class `⟨n, ConjClasses.mk g⟩` of
-`g : GL (Fin n) k` gives `Y g`. -/
+/-- Evaluating {lean}`extendByZero (Fin n) Y` on the similarity class
+{lean}`(⟨n, ConjClasses.mk (g : Matrix (Fin n) (Fin n) k)⟩ : SimilarityClass k)` of
+{lean}`g : GL (Fin n) k` gives {lean}`Y.val g`. -/
 @[simp]
 theorem extendByZero_mk {n : ℕ} (Y : ClassFunction ℂ (GL (Fin n) k)) (g : GL (Fin n) k) :
     extendByZero (Fin n) Y ⟨n, ConjClasses.mk (g : Matrix (Fin n) (Fin n) k)⟩ = Y.val g := by
   rw [← ofEnd_mulVecLin, extendByZero_ofEnd_mulVecLin]
 
-/-- `extendByZero n Y` is supported in rank `Fintype.card n`. -/
+/-- {lean}`extendByZero n Y` is supported in rank {lean}`Fintype.card n`. -/
 @[simp]
 theorem rankPart_extendByZero {n : Type*} [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) :
@@ -412,14 +454,17 @@ theorem rankPart_extendByZero {n : Type*} [Fintype n] [DecidableEq n]
     rintro ⟨g, rfl⟩
     exact absurd (dim_ofEnd_toLin' (g : Matrix n n k)) hdim
 
-/-- `extendByZero n Y` vanishes on every similarity class whose dimension differs from `#n`. -/
+/-- {lean}`extendByZero n Y` vanishes on every similarity class whose dimension differs from
+{lean}`Fintype.card n`.
+-/
 theorem extendByZero_eq_zero_of_dim_ne {n : Type*} [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) {c : SimilarityClass k} (hc : c.dim ≠ Fintype.card n) :
     extendByZero n Y c = 0 := by
   rw [← rankPart_extendByZero Y, rankPart_apply]
   exact ite_eq_right_iff.mpr fun h ↦ (hc h).elim
 
-/-- `extendByZero n Y` vanishes on every similarity class whose representative is not invertible. -/
+/-- {lean}`extendByZero n Y` vanishes on every similarity class whose representative is not
+invertible. -/
 theorem extendByZero_eq_zero_of_not_isUnit {n : Type*} [Fintype n] [DecidableEq n]
     (Y : ClassFunction ℂ (GL n k)) {c : SimilarityClass k} (hc : ¬ IsUnit c.rep) :
     extendByZero n Y c = 0 := by
@@ -428,41 +473,42 @@ theorem extendByZero_eq_zero_of_not_isUnit {n : Type*} [Fintype n] [DecidableEq 
   rintro ⟨g, rfl⟩
   exact absurd (isUnit_rep_ofEnd_toLin' g) hc
 
-/-- Extend a sequence of class functions on `GL (Fin n) k` (for all `n : ℕ`) by zero on
-non-invertible similarity classes. -/
+/-- Extend a sequence of class functions on $`\operatorname{GL}(\operatorname{Fin}(n), k)` (for all
+$`n : \mathbb{N}`) by zero on non-invertible similarity classes. -/
 noncomputable def ofClassFunction (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) :
     HallAlgebra k :=
   fun c ↦ extendByZero (Fin c.dim) (f c.dim) c
 
-/-- `ofClassFunction` maps `0` to `0`. -/
+/-- {name}`ofClassFunction` maps $`0` to $`0`. -/
 @[simp]
 theorem ofClassFunction_zero :
     ofClassFunction (k := k) (0 : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) = 0 := by
   refine ext fun c ↦ ?_
   simp [ofClassFunction]
 
-/-- `ofClassFunction` is additive. -/
+/-- {name}`ofClassFunction` is additive. -/
 @[simp]
 theorem ofClassFunction_add (f₁ f₂ : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) :
     ofClassFunction (f₁ + f₂) = ofClassFunction f₁ + ofClassFunction f₂ := by
   refine ext fun c ↦ ?_
   simp [ofClassFunction]
 
-/-- `ofClassFunction` commutes with complex scalar multiplication. -/
+/-- {name}`ofClassFunction` commutes with complex scalar multiplication. -/
 @[simp]
 theorem ofClassFunction_smul (a : ℂ) (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) :
     ofClassFunction (a • f) = a • ofClassFunction f := by
   refine ext fun c ↦ ?_
   simp [ofClassFunction]
 
-/-- `ofClassFunction f` vanishes on every similarity class whose representative is not
+/-- {lean}`ofClassFunction f` vanishes on every similarity class whose representative is not
 invertible. -/
 theorem ofClassFunction_eq_zero_of_not_isUnit (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k))
     {c : SimilarityClass k} (hc : ¬ IsUnit c.rep) : ofClassFunction f c = 0 :=
   extendByZero_eq_zero_of_not_isUnit (f c.dim) hc
 
-/-- Restricting `ofClassFunction f` to `GL (Fin n) k` recovers `f n`, so the restriction map from
-`HallAlgebra k` to `∀ n, ClassFunction ℂ (GL (Fin n) k)` is surjective. -/
+/-- Restricting {lean}`ofClassFunction f` to {lean}`GL (Fin n) k` recovers {lean}`f n`, so the
+restriction map from {lean}`HallAlgebra k` to {lean}`∀ n, ClassFunction ℂ (GL (Fin n) k)` is
+surjective. -/
 @[simp]
 theorem toClassFunction_ofClassFunction (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) (n : ℕ) :
     (ofClassFunction f).toClassFunction (Fin n) = f n := by
@@ -477,7 +523,8 @@ theorem toClassFunction_ofClassFunction (f : ∀ n : ℕ, ClassFunction ℂ (GL 
     rw [Matrix.toLin'_apply', extendByZero_ofEnd_mulVecLin]
   exact h _ hdim _ rfl
 
-/-- Evaluating `ofClassFunction f` on the similarity class of `g : GL (Fin n) k` gives `f n g`. -/
+/-- Evaluating {lean}`ofClassFunction f` on the similarity class of {lean}`g : GL (Fin n) k` gives
+{lean}`(f n).val g`. -/
 @[simp]
 theorem ofClassFunction_mk (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) {n : ℕ}
     (g : GL (Fin n) k) :
@@ -485,8 +532,8 @@ theorem ofClassFunction_mk (f : ∀ n : ℕ, ClassFunction ℂ (GL (Fin n) k)) {
   rw [← ofEnd_mulVecLin, ← Matrix.toLin'_apply', ← toClassFunction_apply (ofClassFunction f) g,
     toClassFunction_ofClassFunction]
 
-/-- A function `F : HallAlgebra k` vanishes on `GL (Fin n) k` for every `n` if and only if it
-vanishes on every invertible similarity class. -/
+/-- A function {lean}`F : HallAlgebra k` vanishes on $`\operatorname{GL}(\operatorname{Fin}(n), k)`
+for every $`n` if and only if it vanishes on every invertible similarity class. -/
 theorem forall_toClassFunction_eq_zero_iff (F : HallAlgebra k) :
     (∀ n : ℕ, F.toClassFunction (Fin n) = 0) ↔ ∀ c : SimilarityClass k, IsUnit c.rep → F c = 0 := by
   refine ⟨fun h c hc ↦ ?_, fun h n ↦ Subtype.ext (funext fun g ↦ ?_)⟩
@@ -500,12 +547,13 @@ theorem forall_toClassFunction_eq_zero_iff (F : HallAlgebra k) :
 
 section Mul
 
-/-- The *induction product*: `(A ∗ A′)(c)` is the sum, over the subspaces `W` invariant under the
-chosen representative `g` of `c`, of `A` at the class of `g` on `W` times `A′` at the class of
-`g` on the quotient by `W`. By `mul_ofEnd` any representative gives the same sum. The sum is a
-`finsum`; it is meant for finite `k`, where there are finitely many invariant subspaces. For
-infinite `k` the `finsum` may be a junk `0`. The lemmas of this section hold for any field, while
-the ring laws (`instCommRing`, `instAlgebra`) and `isUnit_constOne` assume `Finite k`. -/
+/-- The _induction product_: $`(A * A')(c)` is the sum, over the subspaces $`W` invariant under the
+chosen representative $`g` of $`c`, of $`A` at the class of $`g` on $`W` times $`A'` at the class of
+$`g` on the quotient by $`W`. By {forward}`mul_ofEnd` any representative gives the same sum. The sum
+is a {name}`finsum`; it is meant for finite {lean}`k`, where there are finitely many invariant
+subspaces. For infinite {lean}`k` the {name}`finsum` may be a junk $`0`. The lemmas of this section
+hold for any field, while the ring laws ({forward}`instCommRing`, {forward}`instAlgebra`) and
+{forward}`isUnit_constOne` assume {lean}`Finite k`. -/
 noncomputable instance : Mul (HallAlgebra k) where
   mul F H c := ∑ᶠ W : c.rep.invtSubmodule,
     F (ofEnd (c.rep.invtRestrict W.prop)) * H (ofEnd (c.rep.invtQuot W.prop))
@@ -535,9 +583,9 @@ private theorem finsum_invtSubmodule_congr (F H : HallAlgebra k) (e : V ≃ₗ[k
   rw [ofEnd_invtRestrict_comap e.toLinearMap he e.injective U.prop (by simp),
     ofEnd_invtQuot_comap e.toLinearMap he e.surjective U.prop]
 
-/-- The product at the class of an endomorphism `g` of any finite-dimensional space `V` is the sum,
-over the `g`-invariant subspaces `W`, of `A` at the class of `g` on `W` times `A′` at the class of
-`g` on `V ⧸ W`. -/
+/-- The product at the class of an endomorphism {lean}`g` of any finite-dimensional space {lean}`V`
+is the sum, over the {lean}`g`-invariant subspaces $`W`, of $`A` at the class of {lean}`g` on $`W`
+times $`A'` at the class of {lean}`g` on $`V / W`. -/
 theorem mul_ofEnd (F H : HallAlgebra k) (g : Module.End k V) :
     (F * H) (ofEnd g) =
       ∑ᶠ W : g.invtSubmodule,
@@ -545,14 +593,14 @@ theorem mul_ofEnd (F H : HallAlgebra k) (g : Module.End k V) :
   obtain ⟨e, he⟩ := ofEnd_eq_iff.1 (ofEnd_rep (ofEnd g))
   exact finsum_invtSubmodule_congr F H e he
 
-/-- `mul_ofEnd` as a sum over a finite type. -/
+/-- {name}`mul_ofEnd` as a sum over a finite type. -/
 theorem mul_ofEnd_eq_sum [Fintype g.invtSubmodule] (F H : HallAlgebra k) :
     (F * H) (ofEnd g) =
       ∑ W : g.invtSubmodule, F (ofEnd (g.invtRestrict W.prop)) * H (ofEnd (g.invtQuot W.prop)) := by
   rw [mul_ofEnd, finsum_eq_sum_of_fintype]
 
-/-- If `A` vanishes on classes of size less than `m` and `A′` on classes of size less than `n`,
-then `A ∗ A′` vanishes on classes of size less than `m + n`. -/
+/-- If $`A` vanishes on classes of size less than {lean}`m` and $`A'` on classes of size less than
+{lean}`n`, then $`A * A'` vanishes on classes of size less than $`m + n`. -/
 theorem mul_apply_eq_zero_of_dim_lt {F H : HallAlgebra k} {m n : ℕ}
     (hF : ∀ c : SimilarityClass k, c.dim < m → F c = 0)
     (hH : ∀ c : SimilarityClass k, c.dim < n → H c = 0) (c : SimilarityClass k)
@@ -566,8 +614,8 @@ theorem mul_apply_eq_zero_of_dim_lt {F H : HallAlgebra k} {m n : ℕ}
   · rw [hF _ (by simpa using h_lt), zero_mul]
   · rw [hH _ (by simp; omega), mul_zero]
 
-/-- If `A` vanishes on classes of size greater than `m` and `A′` on classes of size greater than
-`n`, then `A ∗ A′` vanishes on classes of size greater than `m + n`. -/
+/-- If $`A` vanishes on classes of size greater than {lean}`m` and $`A'` on classes of size greater
+than {lean}`n`, then $`A * A'` vanishes on classes of size greater than $`m + n`. -/
 theorem mul_apply_eq_zero_of_lt_dim {F H : HallAlgebra k} {m n : ℕ}
     (hF : ∀ c : SimilarityClass k, m < c.dim → F c = 0)
     (hH : ∀ c : SimilarityClass k, n < c.dim → H c = 0) (c : SimilarityClass k)
@@ -581,8 +629,8 @@ theorem mul_apply_eq_zero_of_lt_dim {F H : HallAlgebra k} {m n : ℕ}
   · rw [hF _ (by simpa using h_gt), zero_mul]
   · rw [hH _ (by simp; omega), mul_zero]
 
-/-- The induction product of a rank-`m` element and a rank-`n` element is supported in rank
-`m + n`. -/
+/-- The induction product of a rank-{lean}`m` element and a rank-{lean}`n` element is supported in
+rank $`m + n`. -/
 @[simp]
 theorem rankPart_mul_rankPart (m n : ℕ) (F H : HallAlgebra k) :
     rankPart (m + n) (rankPart m F * rankPart n H) = rankPart m F * rankPart n H := by
@@ -594,7 +642,7 @@ theorem rankPart_mul_rankPart (m n : ℕ) (F H : HallAlgebra k) :
   · exact mul_apply_eq_zero_of_lt_dim
       (fun d hd ↦ by simp [hd.ne']) (fun d hd ↦ by simp [hd.ne']) c h_gt
 
-/-- The rank-`m` part of a Hall-algebra product decomposes over complementary rank parts. -/
+/-- The rank-{lean}`m` part of a Hall-algebra product decomposes over complementary rank parts. -/
 theorem rankPart_mul [Finite k] (m : ℕ) (F H : HallAlgebra k) :
     rankPart m (F * H) = ∑ r ∈ Finset.range (m + 1), rankPart r F * rankPart (m - r) H := by
   classical
@@ -620,8 +668,8 @@ theorem rankPart_mul [Finite k] (m : ℕ) (F H : HallAlgebra k) :
     rw [Nat.add_sub_cancel' (Nat.lt_succ_iff.mp (Finset.mem_range.mp hr))] at hsupp
     rw [← hsupp, rankPart_apply, dim_ofEnd, Module.finrank_fin_fun]; simp [hnm]
 
-/-- The value of `A ∗ A′` at a class `c` only depends on the values of `A′` at classes of size at
-most `c.dim`. -/
+/-- The value of $`A * A'` at a class {lean}`c` only depends on the values of $`A'` at classes of
+size at most {lean}`c.dim`. -/
 theorem mul_apply_congr_right (F : HallAlgebra k) {H H' : HallAlgebra k} (c : SimilarityClass k)
     (h : ∀ c' : SimilarityClass k, c'.dim ≤ c.dim → H c' = H' c') : (F * H) c = (F * H') c := by
   rw [← ofEnd_rep c, mul_ofEnd, mul_ofEnd]
@@ -642,12 +690,12 @@ variable {V : Type*} [AddCommGroup V] [Module k V]
 variable [Finite k] [Module.Finite k V]
 
 omit [Finite k] in
-/-- The induction product with `0` on the left vanishes. -/
+/-- The induction product with $`0` on the left vanishes. -/
 protected theorem zero_mul (F : HallAlgebra k) : 0 * F = 0 :=
   ext_ofEnd fun _ g ↦ by simp [mul_ofEnd]
 
 omit [Finite k] in
-/-- The induction product with `0` on the right vanishes. -/
+/-- The induction product with $`0` on the right vanishes. -/
 protected theorem mul_zero (F : HallAlgebra k) : F * 0 = 0 :=
   ext_ofEnd fun _ g ↦ by simp [mul_ofEnd]
 
@@ -661,7 +709,7 @@ protected theorem right_distrib (F G H : HallAlgebra k) : (F + G) * H = F * H + 
   refine ext_ofEnd fun _ g ↦ ?_
   simp [mul_ofEnd_eq_sum, add_mul, Finset.sum_add_distrib]
 
-/-- The indicator of the classes of size `0` is a left unit for the induction product. -/
+/-- The indicator of the classes of size $`0` is a left unit for the induction product. -/
 protected theorem one_mul (F : HallAlgebra k) : 1 * F = F := by
   refine ext_ofEnd fun _ g ↦ ?_
   -- Only `W = ⊥` contributes, and there the quotient map is the identity.
@@ -672,7 +720,7 @@ protected theorem one_mul (F : HallAlgebra k) : 1 * F = F := by
   · have : W.val ≠ ⊥ := fun h ↦ hW (Subtype.ext h)
     simp [one_apply, Submodule.finrank_eq_zero, this]
 
-/-- The indicator of the classes of size `0` is a right unit for the induction product. -/
+/-- The indicator of the classes of size $`0` is a right unit for the induction product. -/
 protected theorem mul_one (F : HallAlgebra k) : F * 1 = F := by
   refine ext_ofEnd fun _ g ↦ ?_
   -- Only `W = ⊤` contributes, and there the restriction is `g` itself.
@@ -686,7 +734,7 @@ protected theorem mul_one (F : HallAlgebra k) : F * 1 = F := by
     have h_lt := Submodule.finrank_lt this
     rw [one_apply, ite_eq_right (by simp; omega), mul_zero]
 
-/-- The term of a chain `U ≤ W` of invariant subspaces in the two iterated products. -/
+/-- The term of a chain $`U \le W` of invariant subspaces in the two iterated products. -/
 private noncomputable def chainTerm (F G H : HallAlgebra k) (g : Module.End k V)
     (U W : g.invtSubmodule) : ℂ :=
   F (ofEnd (g.invtRestrict U.prop)) * G (ofEnd ((g.invtRestrict W.prop).invtQuot
@@ -694,7 +742,8 @@ private noncomputable def chainTerm (F G H : HallAlgebra k) (g : Module.End k V)
     H (ofEnd (g.invtQuot W.prop))
 
 open scoped Classical in
-/-- `((A ∗ B) ∗ C)(g)` is the sum of `chainTerm` over the chains `U ≤ W`, grouped by `W`. -/
+/-- $`((A * B) * C)(g)` is the sum of {name}`chainTerm` over the chains $`U \le W`, grouped by
+{lean}`W`. -/
 private theorem mul_mul_ofEnd_term (F G H : HallAlgebra k) (g : Module.End k V)
     (W : g.invtSubmodule) [Fintype g.invtSubmodule] :
     (F * G) (ofEnd (g.invtRestrict W.prop)) * H (ofEnd (g.invtQuot W.prop)) =
@@ -712,7 +761,8 @@ private theorem mul_mul_ofEnd_term (F G H : HallAlgebra k) (g : Module.End k V)
     W.val.injective_subtype U.prop (by simpa using (Finset.mem_filter.1 hU).2)]
 
 open scoped Classical in
-/-- `(A ∗ (B ∗ C))(g)` is the sum of `chainTerm` over the chains `U ≤ W`, grouped by `U`. -/
+/-- $`(A * (B * C))(g)` is the sum of {name}`chainTerm` over the chains $`U \le W`, grouped by
+{lean}`U`. -/
 private theorem mul_ofEnd_mul_term (F G H : HallAlgebra k) (g : Module.End k V)
     (U : g.invtSubmodule) [Fintype g.invtSubmodule] :
     F (ofEnd (g.invtRestrict U.prop)) * (G * H) (ofEnd (g.invtQuot U.prop)) =
@@ -755,8 +805,8 @@ protected theorem mul_comm (F H : HallAlgebra k) : F * H = H * F := by
   simp only [E, Equiv.coe_fn_mk, ofEnd_invtRestrict_dualAnnihilator W.prop,
     ofEnd_invtQuot_dualAnnihilator W.prop, mul_comm]
 
-/-- For finite `k`, the induction product makes the class functions on all square matrices a
-commutative ring, with unit the indicator of the classes of size `0`. -/
+/-- For finite {lean}`k`, the induction product makes the class functions on all square matrices a
+commutative ring, with unit the indicator of the classes of size $`0`. -/
 noncomputable instance instCommRing : CommRing (HallAlgebra k) where
   __ := (inferInstance : AddCommGroup (HallAlgebra k))
   mul_assoc := HallAlgebra.mul_assoc
@@ -768,8 +818,8 @@ noncomputable instance instCommRing : CommRing (HallAlgebra k) where
   right_distrib := HallAlgebra.right_distrib
   mul_comm := HallAlgebra.mul_comm
 
-/-- For finite `k`, the class functions on all square matrices form a `ℂ`-algebra under the
-induction product, with `ℂ` acting pointwise. -/
+/-- For finite {lean}`k`, the class functions on all square matrices form a $`\mathbb{C}`-algebra
+under the induction product, with $`\mathbb{C}` acting pointwise. -/
 noncomputable instance instAlgebra : Algebra ℂ (HallAlgebra k) :=
   Algebra.ofModule
     (fun a F H ↦ ext_ofEnd fun _ g ↦ by
@@ -778,9 +828,9 @@ noncomputable instance instAlgebra : Algebra ℂ (HallAlgebra k) :=
     (fun a F H ↦ ext_ofEnd fun _ g ↦ by
       simp [mul_ofEnd_eq_sum, Finset.mul_sum, mul_left_comm])
 
-/-! ### The constant function `𝟙` is a unit -/
+/-! ### The constant function $`𝟙` is a unit -/
 
-/-- `(1 - 𝟙)^m` vanishes on the classes of size less than `m`. -/
+/-- $`(1 - 𝟙)^m` vanishes on the classes of size less than {lean}`m`. -/
 theorem one_sub_constOne_pow_apply_eq_zero (m : ℕ) (c : SimilarityClass k) (hc : c.dim < m) :
     ((1 - constOne : HallAlgebra k) ^ m) c = 0 := by
   induction m generalizing c with
@@ -791,18 +841,18 @@ theorem one_sub_constOne_pow_apply_eq_zero (m : ℕ) (c : SimilarityClass k) (hc
     refine mul_apply_eq_zero_of_dim_lt ih (fun c hc ↦ ?_) c hc
     simp [one_apply, show c.dim = 0 by omega]
 
-/-- The truncated geometric series `c ↦ ∑ i ≤ c.dim, (1 - 𝟙)^i c` inverting `constOne` in
-`HallAlgebra k`. -/
+/-- The truncated geometric series $`c \mapsto \sum_{i \le \operatorname{dim}(c)} (1 - 𝟙)^i(c)`
+inverting {name}`constOne` in {lean}`HallAlgebra k`. -/
 noncomputable def moebiusSeries : HallAlgebra k :=
   fun c ↦ ∑ i ∈ Finset.range (c.dim + 1), ((1 - constOne : HallAlgebra k) ^ i) c
 
-/-- Evaluation of `moebiusSeries` at a similarity class `c`. -/
+/-- Evaluation of {name}`moebiusSeries` at a similarity class {lean}`c`. -/
 @[simp]
 theorem moebiusSeries_apply (c : SimilarityClass k) :
     moebiusSeries c = ∑ i ∈ Finset.range (c.dim + 1), ((1 - constOne : HallAlgebra k) ^ i) c := by
   rfl
 
-/-- `𝟙` multiplies `moebiusSeries` to `1`. -/
+/-- $`𝟙` multiplies {name}`moebiusSeries` to $`1`. -/
 theorem constOne_mul_moebiusSeries : (constOne : HallAlgebra k) * moebiusSeries = 1 := by
   -- The geometric series in `E = 1 - 𝟙` is finite at each class, since `E ^ i` vanishes on the
   -- classes of size less than `i`; its sum inverts `𝟙 = 1 - E`.
@@ -818,40 +868,41 @@ theorem constOne_mul_moebiusSeries : (constOne : HallAlgebra k) * moebiusSeries 
   rw [h_trunc, h_one, mul_neg_geom_sum, sub_apply,
     one_sub_constOne_pow_apply_eq_zero _ c (by omega), sub_zero]
 
-/-- The constant function `𝟙` is invertible for the induction product. -/
+/-- The constant function $`𝟙` is invertible for the induction product. -/
 theorem isUnit_constOne : IsUnit (constOne : HallAlgebra k) :=
   IsUnit.of_mul_eq_one _ constOne_mul_moebiusSeries
 
-/-- The inverse `μ = 𝟙⁻¹` of the constant function `𝟙` for the induction product. -/
+/-- The inverse $`\mu = 𝟙^{-1}` of the constant function $`𝟙` for the induction product. -/
 noncomputable def moebius : HallAlgebra k :=
   Ring.inverse constOne
 
-/-- `μ` is a right inverse of `𝟙`. -/
+/-- $`\mu` is a right inverse of $`𝟙`. -/
 @[simp]
 theorem constOne_mul_moebius : (constOne : HallAlgebra k) * moebius = 1 :=
   Ring.mul_inverse_cancel _ isUnit_constOne
 
-/-- `μ` is a left inverse of `𝟙`. -/
+/-- $`\mu` is a left inverse of $`𝟙`. -/
 @[simp]
 theorem moebius_mul_constOne : (moebius : HallAlgebra k) * constOne = 1 :=
   Ring.inverse_mul_cancel _ isUnit_constOne
 
-/-- The Möbius function `moebius = constOne⁻¹` equals the truncated geometric series
-`moebiusSeries`. -/
+/-- The Möbius function $`\operatorname{moebius} = \operatorname{constOne}^{-1}` equals the
+truncated geometric series {name}`moebiusSeries`. -/
 theorem moebius_eq_moebiusSeries : (moebius : HallAlgebra k) = moebiusSeries := by
   calc (moebius : HallAlgebra k) = moebius * (constOne * moebiusSeries) := by
         rw [constOne_mul_moebiusSeries, mul_one]
     _ = moebiusSeries := by rw [← mul_assoc, moebius_mul_constOne, one_mul]
 
-/-- Finite geometric-series formula for `moebius = constOne⁻¹` at a similarity class `c`. -/
+/-- Finite geometric-series formula for $`\operatorname{moebius} = \operatorname{constOne}^{-1}` at
+a similarity class {lean}`c`. -/
 theorem moebius_apply_eq_sum (c : SimilarityClass k) :
     moebius c = ∑ i ∈ Finset.range (c.dim + 1), ((1 - constOne : HallAlgebra k) ^ i) c := by
   rw [moebius_eq_moebiusSeries, moebiusSeries_apply]
 
 open scoped Classical in
-/-- For a `g`-invariant subspace `W`, the values of `μ` at the restrictions of `g` to the
-`g`-invariant subspaces `U ≤ W` sum to `1` if `W = 0` and to `0` otherwise. This is `μ ∗ 𝟙 = 1`
-at the class of `g` on `W`. -/
+/-- For a {lean}`g`-invariant subspace {lean}`W`, the values of $`\mu` at the restrictions of
+{lean}`g` to the {lean}`g`-invariant subspaces $`U \le W` sum to $`1` if $`W = 0` and to $`0`
+otherwise. This is $`\mu * 𝟙 = 1` at the class of {lean}`g` on {lean}`W`. -/
 theorem _root_.Module.End.sum_moebius_ofEnd_invtRestrict (g : Module.End k V)
     [Fintype g.invtSubmodule] (W : g.invtSubmodule) :
     ∑ U ∈ Finset.univ.filter (fun U : g.invtSubmodule ↦ U ≤ W),
@@ -871,8 +922,8 @@ theorem _root_.Module.End.sum_moebius_ofEnd_invtRestrict (g : Module.End k V)
   rw [ofEnd_invtRestrict_comap _ (g.coe_invtRestrict_apply W.prop) W.val.injective_subtype
     U.prop (by simpa using (Finset.mem_filter.1 hU).2)]
 
-/-- At the class of `g`, the sum of `μ` at the classes of `g` on the `g`-invariant subspaces is the
-value of the unit `1`. -/
+/-- At the class of {lean}`g`, the sum of $`\mu` at the classes of {lean}`g` on the
+{lean}`g`-invariant subspaces is the value of the unit $`1`. -/
 theorem _root_.Module.End.sum_moebius_invtRestrict_eq_one_apply {V : Type*} [AddCommGroup V]
     [Module k V] [Module.Finite k V] (g : Module.End k V) [Fintype g.invtSubmodule] :
     ∑ U : g.invtSubmodule, moebius (ofEnd (g.invtRestrict U.prop)) =
@@ -880,7 +931,7 @@ theorem _root_.Module.End.sum_moebius_invtRestrict_eq_one_apply {V : Type*} [Add
   rw [← moebius_mul_constOne, mul_ofEnd_eq_sum]
   simp
 
-/-- `μ` is `1` on the class of size `0`. -/
+/-- $`\mu` is $`1` on the class of size $`0`. -/
 @[simp]
 theorem moebius_eq_one_of_dim_eq_zero {o : SimilarityClass k} (h : o.dim = 0) : moebius o = 1 := by
   have := Fintype.ofFinite o.rep.invtSubmodule
@@ -892,7 +943,7 @@ theorem moebius_eq_one_of_dim_eq_zero {o : SimilarityClass k} (h : o.dim = 0) : 
     eq_of_dim_eq_zero (c := ofEnd (o.rep.invtRestrict (⊥ : o.rep.invtSubmodule).prop)) (by simp)
       h] at key
 
-/-- The rank-`0` component of `moebius` is `1`. -/
+/-- The rank-$`0` component of {name}`moebius` is $`1`. -/
 @[simp]
 theorem rankPart_zero_moebius : rankPart 0 (moebius : HallAlgebra k) = 1 := by
   ext c
@@ -901,11 +952,13 @@ theorem rankPart_zero_moebius : rankPart 0 (moebius : HallAlgebra k) = 1 := by
   · exact moebius_eq_one_of_dim_eq_zero hc
   · rfl
 
-/-- **Rank-induction approximation in a Möbius-closed subring of `HallAlgebra k`.** Given a subring
-`S ≤ HallAlgebra k` containing `constOne` and closed under pointwise multiplication by `moebius`,
-and elements `F, B, E : HallAlgebra k` satisfying `F * constOne = -B`, `E c = B c * moebius c`,
-`F = E * constOne`, and `(c ↦ F c * moebius c) ∈ S`, for every `N : ℕ` there exists `J ∈ S`
-such that `F + J` vanishes on all similarity classes of dimension `< N`. -/
+/-- *Rank-induction approximation in a Möbius-closed subring of {lean}`HallAlgebra k`.* Given a
+subring {lean}`S : Subring (HallAlgebra k)` containing {name}`constOne` and closed under pointwise
+multiplication by {name}`moebius`, and elements {lean}`F`, {lean}`B`, {lean}`E` of type
+{lean}`HallAlgebra k` satisfying {lean}`F * constOne = -B`,
+$`E(c) = B(c) \cdot \operatorname{moebius}(c)`, {lean}`F = E * constOne`, and
+{lean}`(fun c ↦ F c * moebius c : HallAlgebra k) ∈ S`, for every $`N : \mathbb{N}` there exists
+$`J \in S` such that $`F + J` vanishes on all similarity classes of dimension $`< N`. -/
 theorem exists_mem_add_apply_eq_zero_of_dim_lt (S : Subring (HallAlgebra k))
     (h1 : constOne ∈ S)
     (hμ : ∀ G ∈ S, (fun c ↦ G c * moebius c : HallAlgebra k) ∈ S)
@@ -938,32 +991,32 @@ section Green
 
 variable (K : Type*) [Field K] [Algebra k K]
 
-/-- The eigenvalue sum `β_η` of a function `η : K → ℂ` on a field `K ⊇ k`: the class function
-sending a class to the sum of `η` over the roots in `K` of its characteristic polynomial, counted
-with multiplicity. -/
+/-- The eigenvalue sum $`\beta_{\eta}` of a function $`\eta : K \to \mathbb{C}` on a field
+$`K \supseteq k`: the class function sending a class to the sum of {lean}`η` over the roots in
+{lean}`K` of its characteristic polynomial, counted with multiplicity. -/
 noncomputable def eigenvalueSum (η : K → ℂ) : HallAlgebra k :=
   fun c ↦ ((c.charpoly.aroots K).map η).sum
 
-/-- The eigenvalue sum at the class of `g` is the sum of `η` over the roots of the
-characteristic polynomial of `g`. -/
+/-- The eigenvalue sum at the class of {lean}`g` is the sum of {lean}`η` over the roots of the
+characteristic polynomial of {lean}`g`. -/
 @[simp]
 theorem eigenvalueSum_ofEnd (η : K → ℂ) {V : Type*} [AddCommGroup V] [Module k V]
     [Module.Finite k V] (g : Module.End k V) :
     eigenvalueSum K η (ofEnd g) = ((g.charpoly.aroots K).map η).sum := by
   rw [eigenvalueSum, charpoly_ofEnd]
 
-/-- The eigenvalue sum of the zero function is `0`. -/
+/-- The eigenvalue sum of the zero function is $`0`. -/
 @[simp]
 theorem eigenvalueSum_zero : (eigenvalueSum K (0 : K → ℂ) : HallAlgebra k) = 0 :=
   ext_ofEnd fun _ g ↦ by simp [eigenvalueSum_ofEnd]
 
-/-- The eigenvalue sum is additive in `η : K → ℂ`. -/
+/-- The eigenvalue sum is additive in $`\eta : K \to \mathbb{C}`. -/
 @[simp]
 theorem eigenvalueSum_add (η₁ η₂ : K → ℂ) :
     (eigenvalueSum K (η₁ + η₂) : HallAlgebra k) = eigenvalueSum K η₁ + eigenvalueSum K η₂ :=
   ext_ofEnd fun _ g ↦ by simp [eigenvalueSum_ofEnd]
 
-/-- The eigenvalue sum commutes with complex scalar multiplication in `η : K → ℂ`. -/
+/-- The eigenvalue sum commutes with complex scalar multiplication in $`\eta : K \to \mathbb{C}`. -/
 @[simp]
 theorem eigenvalueSum_smul (c : ℂ) (η : K → ℂ) :
     (eigenvalueSum K (c • η) : HallAlgebra k) = c • eigenvalueSum K η :=
@@ -971,21 +1024,21 @@ theorem eigenvalueSum_smul (c : ℂ) (η : K → ℂ) :
     simp only [eigenvalueSum_ofEnd, smul_apply, Pi.smul_apply, smul_eq_mul]
     rw [← Multiset.sum_map_mul_left]
 
-/-- The eigenvalue sum commutes with negation in `η : K → ℂ`. -/
+/-- The eigenvalue sum commutes with negation in $`\eta : K \to \mathbb{C}`. -/
 @[simp]
 theorem eigenvalueSum_neg (η : K → ℂ) :
     (eigenvalueSum K (-η) : HallAlgebra k) = -eigenvalueSum K η := by
   have h : (-η : K → ℂ) = (-1 : ℂ) • η := by ext x; simp
   rw [h, eigenvalueSum_smul, neg_one_smul]
 
-/-- The eigenvalue sum commutes with subtraction in `η : K → ℂ`. -/
+/-- The eigenvalue sum commutes with subtraction in $`\eta : K \to \mathbb{C}`. -/
 @[simp]
 theorem eigenvalueSum_sub (η₁ η₂ : K → ℂ) :
     (eigenvalueSum K (η₁ - η₂) : HallAlgebra k) = eigenvalueSum K η₁ - eigenvalueSum K η₂ := by
   rw [sub_eq_add_neg, eigenvalueSum_add, eigenvalueSum_neg, sub_eq_add_neg]
 
-/-- If `η₁` and `η₂` agree on every root of `g.charpoly` in `K`, then they have the same
-eigenvalue sum at `g`. -/
+/-- If {lean}`η₁` and {lean}`η₂` agree on every root of {lean}`g.charpoly` in {lean}`K`, then they
+have the same eigenvalue sum at {lean}`g`. -/
 theorem eigenvalueSum_ofEnd_congr {V : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V]
     {g : Module.End k V} {η₁ η₂ : K → ℂ}
     (h : ∀ x ∈ g.charpoly.aroots K, η₁ x = η₂ x) :
@@ -993,8 +1046,9 @@ theorem eigenvalueSum_ofEnd_congr {V : Type*} [AddCommGroup V] [Module k V] [Mod
   rw [eigenvalueSum_ofEnd, eigenvalueSum_ofEnd]
   exact congrArg Multiset.sum (Multiset.map_congr rfl h)
 
-/-- On an invertible endomorphism `g`, the eigenvalue sum `eigenvalueSum K η (ofEnd g)` depends
-only on the values of `η` on nonzero elements of `K`. -/
+/-- On an invertible endomorphism {lean}`g`, the eigenvalue sum
+$`\operatorname{eigenvalueSum}(K, \eta)(\operatorname{ofEnd}(g))` depends only on the values of
+$`\eta` on nonzero elements of {lean}`K`. -/
 theorem eigenvalueSum_ofEnd_congr_of_isUnit {V : Type*} [AddCommGroup V] [Module k V]
     [Module.Finite k V] {g : Module.End k V} (hg : IsUnit g) {η₁ η₂ : K → ℂ}
     (hη : ∀ x : K, x ≠ 0 → η₁ x = η₂ x) :
@@ -1002,8 +1056,9 @@ theorem eigenvalueSum_ofEnd_congr_of_isUnit {V : Type*} [AddCommGroup V] [Module
   have h0 := LinearMap.zero_notMem_aroots_charpoly hg K
   exact eigenvalueSum_ofEnd_congr K fun α hα ↦ hη α fun h ↦ h0 (h ▸ hα)
 
-/-- On invertible matrices `GL n k`, the eigenvalue sum `eigenvalueSum K η` depends only on the
-values of `η` on nonzero elements of `K`. -/
+/-- On invertible matrices {lean}`GL n k`, the eigenvalue sum
+$`\operatorname{eigenvalueSum}(K, \eta)` depends only on the values of $`\eta` on nonzero elements
+of {lean}`K`. -/
 theorem toClassFunction_eigenvalueSum_congr {η₁ η₂ : K → ℂ} (hη : ∀ x : K, x ≠ 0 → η₁ x = η₂ x)
     (n : Type*) [Fintype n] [DecidableEq n] :
     (eigenvalueSum (k := k) K η₁).toClassFunction n =
@@ -1015,8 +1070,8 @@ theorem toClassFunction_eigenvalueSum_congr {η₁ η₂ : K → ℂ} (hη : ∀
 variable {V V' W : Type*} [AddCommGroup V] [Module k V] [Module.Finite k V] [AddCommGroup V']
   [Module k V'] [Module.Finite k V'] [AddCommGroup W] [Module k W] [Module.Finite k W]
 
-/-- If the characteristic polynomial of `g` is the product of those of `a` and `b`, the eigenvalue
-sum at `g` is the sum of those at `a` and at `b`. -/
+/-- If the characteristic polynomial of {lean}`g` is the product of those of {lean}`a` and
+{lean}`b`, the eigenvalue sum at {lean}`g` is the sum of those at {lean}`a` and at {lean}`b`. -/
 theorem eigenvalueSum_ofEnd_eq_add_of_charpoly_eq_mul (η : K → ℂ) {g : Module.End k V}
     {a : Module.End k V'} {b : Module.End k W} (h : g.charpoly = a.charpoly * b.charpoly) :
     eigenvalueSum K η (ofEnd g) = eigenvalueSum K η (ofEnd a) + eigenvalueSum K η (ofEnd b) := by
@@ -1038,27 +1093,29 @@ theorem eigenvalueSum_ofEnd_prodMap (η : K → ℂ) (a : Module.End k V) (b : M
       eigenvalueSum K η (ofEnd a) + eigenvalueSum K η (ofEnd b) :=
   eigenvalueSum_ofEnd_eq_add_of_charpoly_eq_mul K η (LinearMap.charpoly_prodMap a b)
 
-/-- The eigenvalue sum vanishes on the class of size `0`. -/
+/-- The eigenvalue sum vanishes on the class of size $`0`. -/
 theorem eigenvalueSum_eq_zero_of_dim_eq_zero (η : K → ℂ) {o : SimilarityClass k} (h : o.dim = 0) :
     eigenvalueSum K η o = 0 := by
   have : Subsingleton (Fin o.dim → k) := by rw [h]; infer_instance
   rw [← ofEnd_rep o, eigenvalueSum_ofEnd, LinearMap.charpoly_eq_one_of_subsingleton]
   simp
 
-/-- *Green's cuspidal function* `C_η = (β_η · μ) ∗ 𝟙`, where `β_η · μ` is the pointwise product of
-the eigenvalue sum with the inverse `μ` of `𝟙`, and `∗` the induction product. -/
+/-- _Green's cuspidal function_ $`C_{\eta} = (\beta_{\eta} \cdot \mu) * 𝟙`, where
+$`\beta_{\eta} \cdot \mu` is the pointwise product of the eigenvalue sum with the inverse $`\mu` of
+$`𝟙`, and $`*` the induction product. -/
 noncomputable def greenCuspidal [Finite k] (η : K → ℂ) : HallAlgebra k :=
   -- `HallAlgebra k` is by definition `SimilarityClass k → ℂ`, so the pointwise product is a
   -- function into `ℂ`; the `show` makes `*` the induction product rather than the pointwise one.
   (show HallAlgebra k from fun c ↦ eigenvalueSum K η c * moebius c) * constOne
 
-/-- Green's cuspidal function is `F ∗ 𝟙` for the pointwise product `F = β_η · μ`. -/
+/-- Green's cuspidal function is $`F * 𝟙` for the pointwise product $`F = \beta_{\eta} \cdot \mu`.
+-/
 theorem greenCuspidal_eq_mul_constOne [Finite k] (η : K → ℂ) {F : HallAlgebra k}
     (hF : ∀ c, F c = eigenvalueSum K η c * moebius c) : greenCuspidal K η = F * constOne := by
   rw [ext hF, greenCuspidal]
 
-/-- Green's cuspidal function at the class of `g` is the sum, over the `g`-invariant subspaces `W`,
-of `β_η · μ` at the class of `g` on `W`. -/
+/-- Green's cuspidal function at the class of {lean}`g` is the sum, over the {lean}`g`-invariant
+subspaces $`W`, of $`\beta_{\eta} \cdot \mu` at the class of {lean}`g` on $`W`. -/
 theorem greenCuspidal_ofEnd [Finite k] (η : K → ℂ) {V : Type*} [AddCommGroup V] [Module k V]
     [Module.Finite k V] (g : Module.End k V) :
     greenCuspidal K η (ofEnd g) =
@@ -1067,8 +1124,8 @@ theorem greenCuspidal_ofEnd [Finite k] (η : K → ℂ) {V : Type*} [AddCommGrou
   simp [greenCuspidal_eq_mul_constOne K η (F := fun c ↦ eigenvalueSum K η c * moebius c)
     fun _ ↦ rfl, mul_ofEnd, constOne_apply]
 
-/-- Precomposing `η : K → ℂ` with any `k`-algebra endomorphism `σ : K →ₐ[k] K` leaves
-`eigenvalueSum K η` unchanged. -/
+/-- Precomposing $`\eta : K \to \mathbb{C}` with any {lean}`k`-algebra endomorphism
+{lean}`σ : K →ₐ[k] K` leaves {lean}`eigenvalueSum (k := k) K η` unchanged. -/
 theorem eigenvalueSum_comp_algHom (σ : K →ₐ[k] K) (η : K → ℂ) :
     eigenvalueSum (k := k) K (η ∘ σ) = eigenvalueSum K η := by
   ext c
@@ -1083,24 +1140,24 @@ theorem eigenvalueSum_comp_algHom (σ : K →ₐ[k] K) (η : K → ℂ) :
     Multiset.eq_of_le_of_card_le h_le (Multiset.card_map _ _).ge
   simpa [eigenvalueSum, Multiset.map_map] using congrArg (fun s ↦ (s.map η).sum) h_roots
 
-/-- Precomposing `η : K → ℂ` with any `k`-algebra endomorphism `σ : K →ₐ[k] K` leaves
-`greenCuspidal K η` unchanged. -/
+/-- Precomposing $`\eta : K \to \mathbb{C}` with any {lean}`k`-algebra endomorphism
+{lean}`σ : K →ₐ[k] K` leaves {lean}`greenCuspidal (k := k) K η` unchanged. -/
 theorem greenCuspidal_comp_algHom [Finite k] (σ : K →ₐ[k] K) (η : K → ℂ) :
     greenCuspidal (k := k) K (η ∘ σ) = greenCuspidal K η := by
   have h_eig (c : SimilarityClass k) : eigenvalueSum K (η ∘ σ) c = eigenvalueSum K η c :=
     congrFun (eigenvalueSum_comp_algHom K σ η) c
   simp_rw [greenCuspidal, h_eig]
 
-/-- For a finite field `k`, precomposing `η : K → ℂ` with the `i`-th power of the `|k|`-Frobenius
-map leaves `eigenvalueSum K η` unchanged. -/
+/-- For a finite field {lean}`k`, precomposing $`\eta : K \to \mathbb{C}` with the {lean}`i`-th
+power of the $`|k|`-Frobenius map leaves {lean}`eigenvalueSum (k := k) K η` unchanged. -/
 theorem eigenvalueSum_comp_pow_card_pow [Finite k] (η : K → ℂ) (i : ℕ) :
     eigenvalueSum (k := k) K (fun z : K ↦ η (z ^ Nat.card k ^ i)) = eigenvalueSum K η := by
   have := Fintype.ofFinite k
   simpa [Function.comp_def, _root_.FiniteField.coe_frobeniusAlgHom, Nat.card_eq_fintype_card]
     using eigenvalueSum_comp_algHom K (_root_.FiniteField.frobeniusAlgHom k K ^ i) η
 
-/-- For a finite field `k`, precomposing `η : K → ℂ` with the `i`-th power of the `|k|`-Frobenius
-map leaves `greenCuspidal K η` unchanged. -/
+/-- For a finite field {lean}`k`, precomposing $`\eta : K \to \mathbb{C}` with the {lean}`i`-th
+power of the $`|k|`-Frobenius map leaves {lean}`greenCuspidal (k := k) K η` unchanged. -/
 theorem greenCuspidal_comp_pow_card_pow [Finite k] (η : K → ℂ) (i : ℕ) :
     greenCuspidal (k := k) K (fun z : K ↦ η (z ^ Nat.card k ^ i)) = greenCuspidal K η := by
   have := Fintype.ofFinite k

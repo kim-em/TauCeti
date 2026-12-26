@@ -11,37 +11,48 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelC
 import Mathlib.RingTheory.Polynomial.UniqueFactorization
 import TauCeti.Algebra.Polynomial.Coeff.Basic
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinant twisting and linear-factor evaluation of Green's class functions `Ξ_c`
+# Determinant twisting and linear-factor evaluation of Green's class functions $`\Xi_c`
 
-Let `k` be a finite field, `K` a field extension of `k`, and `T : MulChar K ℂ` a multiplicative
-character. Lifting `MulChar.greenTau_X_sub_C` and `MulChar.greenTau_scaleRoots` along the monoid
-homomorphism `TauCeti.HallAlgebra.labelChar T : k[X] →* HallAlgebra k` and the `ℂ`-algebra
-endomorphism `MulChar.detTwist χ`, this file establishes:
+Let $`k` be a finite field, $`K` a field extension of $`k`, and
+$`T \colon \operatorname{MulChar}(K, \mathbb{C})` a multiplicative character. Lifting
+{name}`MulChar.greenTau_X_sub_C` and {name}`MulChar.greenTau_scaleRoots` along the monoid
+homomorphism {name}`TauCeti.HallAlgebra.labelChar` $`T` from $`k[X]` to {name}`TauCeti.HallAlgebra`
+$`k` and the $`\mathbb{C}`-algebra endomorphism $`\operatorname{detTwist}(\chi)`, this file
+establishes:
 
-* `MulChar.labelChar_X_sub_C`: in degree `1`, `Ξ_{X - a}` equals the rank-`1` part of `χ.detChar`
-  whenever `χ : MulChar k ℂ` agrees with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`.
-* `MulChar.toClassFunction_labelChar_X_sub_C`: evaluation of `Ξ_{X - a}` on `GL_n(k)`.
-* `MulChar.labelChar_prod_X_sub_C`: for a split product `∏ i ∈ s, (X - C (a i))`, `Ξ_c` is the
-  Hall-algebra product of the rank-`1` determinant characters `rankPart 1 (χ i).detChar`.
-* `MulChar.labelChar_scaleRoots`: for any polynomial `c ∈ k[X]` with `c.coeff 0 ≠ 0` that splits
-  over `K` and any unit `a : kˣ`, `Ξ_{c.scaleRoots a} = χ.detTwist Ξ_c`.
-* `MulChar.toClassFunction_labelChar_scaleRoots`: on `GL_n(k)`, scaling the roots of `c` by `a`
-  multiplies `Ξ_c` pointwise by `χ ∘ det`.
+* {forward}`MulChar.labelChar_X_sub_C`: in degree $`1`, $`\Xi_{X - a}` equals the rank-$`1` part of
+  $`\operatorname{detChar}(\chi)` whenever $`\chi \colon \operatorname{MulChar}(k, \mathbb{C})`
+  agrees with {name}`MulChar.thetaChar` applied to $`T`, $`|k| - 1` and
+  $`\operatorname{algebraMap}_{k,K}(a)` on $`k`.
+* {forward}`MulChar.toClassFunction_labelChar_X_sub_C`: evaluation of $`\Xi_{X - a}` on
+  $`\operatorname{GL}_n(k)`.
+* {forward}`MulChar.labelChar_prod_X_sub_C`: for a split product $`\prod_{i \in s} (X - C(a(i)))`,
+  $`\Xi_c` is the Hall-algebra product of the rank-$`1` determinant characters
+  $`\operatorname{rankPart}(1, \operatorname{detChar}(\chi(i)))`.
+* {forward}`MulChar.labelChar_scaleRoots`: for any polynomial $`c \in k[X]` with
+  $`\operatorname{coeff}(c, 0) \ne 0` that splits over $`K` and any unit $`a : k^x`,
+  $`\Xi_{\operatorname{scaleRoots}(c, a)} = \operatorname{detTwist}(\chi)(\Xi_c)`.
+* {forward}`MulChar.toClassFunction_labelChar_scaleRoots`: on $`\operatorname{GL}_n(k)`, scaling the
+  roots of $`c` by $`a` multiplies $`\Xi_c` pointwise by $`\chi \circ \det`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Adapted from `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.labelChar_X_sub_C` and `New.evalGL_labelChar_mul_det`, generalized from labels over an
-  algebraically closed field to arbitrary polynomials with nonzero constant term that split over
-  `K`.
+* Adapted from
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the
+  source's degree-one label character lemma and its lemma on twisting a label character by a
+  determinant character, generalized from labels over an algebraically closed field to arbitrary
+  polynomials with nonzero constant term that split over $`K`.
 -/
 
 public section
@@ -52,18 +63,20 @@ namespace MulChar
 
 variable {k : Type*} [Field k] [Finite k] {K : Type*} [Field K] [Algebra k K]
 
-/-- In degree `1`, Green's class function `Ξ_{X - a}` equals the rank-`1` part of `χ.detChar`
-for any multiplicative character `χ : MulChar k ℂ` agreeing with
-`T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- In degree $`1`, Green's class function $`\Xi_{X - a}` equals the rank-$`1` part of
+{lean}`χ.detChar` for any multiplicative character {lean}`χ : MulChar k ℂ` agreeing with
+{name}`MulChar.thetaChar` applied to $`T`, $`|k| - 1` and $`\operatorname{algebraMap}_{k,K}(a)` on
+{lean}`k`. -/
 theorem labelChar_X_sub_C (T : MulChar K ℂ) (a : k) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K a) (algebraMap k K x)) :
     labelChar T (X - C a) = rankPart 1 χ.detChar := by
   rw [labelChar_eq_greenTau T (irreducible_X_sub_C a), T.greenTau_X_sub_C a χ hχ]
 
-/-- On `GL_n(k)`, Green's class function `Ξ_{X - a}` evaluates to `χ (det g)` when `|n| = 1`
-and `0` otherwise, where `χ : MulChar k ℂ` agrees with
-`T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- On $`\operatorname{GL}_n(k)`, Green's class function $`\Xi_{X - a}` evaluates to $`\chi(\det g)`
+when $`|n| = 1` and $`0` otherwise, where {lean}`χ : MulChar k ℂ` agrees with
+{name}`MulChar.thetaChar` applied to $`T`, $`|k| - 1` and $`\operatorname{algebraMap}_{k,K}(a)` on
+{lean}`k`. -/
 theorem toClassFunction_labelChar_X_sub_C (T : MulChar K ℂ) (a : k) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K a) (algebraMap k K x))
@@ -73,9 +86,11 @@ theorem toClassFunction_labelChar_X_sub_C (T : MulChar K ℂ) (a : k) (χ : MulC
   rw [T.labelChar_X_sub_C a χ hχ, toClassFunction_apply, rankPart_apply, dim_ofEnd,
     Module.finrank_fintype_fun_eq_card, detChar_ofEnd, Matrix.toLin'_apply', Matrix.det_mulVecLin]
 
-/-- For a finite product of linear factors `∏ i ∈ s, (X - C (a i))`, Green's class function `Ξ_c`
-is the Hall-algebra product of the rank-`1` determinant characters `rankPart 1 (χ i).detChar`,
-where each `χ i` agrees with `T.thetaChar (|k| - 1) (algebraMap k K (a i))` on `k`. -/
+/-- For a finite product of linear factors {lean}`∏ i ∈ s, (X - C (a i))`, Green's class function
+$`\Xi_c` is the Hall-algebra product of the rank-$`1` determinant characters
+$`\operatorname{rankPart}(1, \operatorname{detChar}(\chi(i)))`, where each $`\chi i` agrees with
+{name}`MulChar.thetaChar` applied to $`T`, $`|k| - 1` and $`\operatorname{algebraMap}_{k,K}(a(i))`
+on {lean}`k`. -/
 theorem labelChar_prod_X_sub_C (T : MulChar K ℂ) {ι : Type*} (s : Finset ι)
     (a : ι → k) (χ : ι → MulChar k ℂ)
     (hχ : ∀ i ∈ s, ∀ x : k,
@@ -84,9 +99,10 @@ theorem labelChar_prod_X_sub_C (T : MulChar K ℂ) {ι : Type*} (s : Finset ι)
   rw [map_prod]
   exact Finset.prod_congr rfl fun i hi ↦ T.labelChar_X_sub_C (a i) (χ i) (hχ i hi)
 
-/-- Scaling the roots of a polynomial `c ∈ k[X]` with `c.coeff 0 ≠ 0` that splits over `K` by a
-unit `a : kˣ` twists Green's class function `Ξ_c` by `χ.detTwist`, where `χ : MulChar k ℂ` agrees
-with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- Scaling the roots of a polynomial $`c \in k[X]` with {lean}`c.coeff 0 ≠ 0` that splits over
+{lean}`K` by a unit $`a : k^x` twists Green's class function $`\Xi_c` by {lean}`χ.detTwist`, where
+{lean}`χ : MulChar k ℂ` agrees with {name}`MulChar.thetaChar` applied to $`T`, $`|k| - 1` and
+$`\operatorname{algebraMap}_{k,K}(a)` on {lean}`k`. -/
 theorem labelChar_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K (a : k)) (algebraMap k K x))
@@ -121,9 +137,11 @@ theorem labelChar_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
   exact Multiset.map_congr rfl fun P hP ↦ by
     simpa only [Function.comp_apply, scaleRootsMulEquiv_apply] using hfactor P hP
 
-/-- For a polynomial `c ∈ k[X]` with `c.coeff 0 ≠ 0` that splits over `K`, a unit `a : kˣ`, and
-`χ : MulChar k ℂ` agreeing with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`, the value of
-`Ξ_{c.scaleRoots a}` at `g ∈ GL_n(k)` is `χ (det g) * Ξ_c(g)`. -/
+/-- For a polynomial $`c \in k[X]` with {lean}`c.coeff 0 ≠ 0` that splits over {lean}`K`, a unit
+$`a : k^x`, and {lean}`χ : MulChar k ℂ` agreeing with {name}`MulChar.thetaChar` applied to $`T`,
+$`|k| - 1` and $`\operatorname{algebraMap}_{k,K}(a)` on {lean}`k`, the value of
+$`\Xi_{\operatorname{scaleRoots}(c, a)}` at $`g \in \operatorname{GL}_n(k)` is
+$`\chi(\det g) \cdot \Xi_c(g)`. -/
 theorem toClassFunction_labelChar_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K (a : k)) (algebraMap k K x))

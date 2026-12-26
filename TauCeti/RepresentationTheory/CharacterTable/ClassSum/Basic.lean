@@ -9,13 +9,15 @@ public import TauCeti.Algebra.Group.ConjFinite
 public import Mathlib.Algebra.Algebra.Subalgebra.Basic
 public import Mathlib.Algebra.MonoidAlgebra.Basic
 
+set_option doc.verso true
+
 /-!
 # Class sums in a finite group algebra
 
 This file defines the element of a group algebra obtained by summing the members of a conjugacy
-class.  It proves that every class sum is central, the first input to the class-algebra side of
-finite-group character theory.  Dually, `TauCeti.classCoeff k C` is the `k`-linear functional
-on `k[G]` summing the coefficients over the members of `C`.
+class. It proves that every class sum is central, the first input to the class-algebra side of
+finite-group character theory. Dually, {forward}`TauCeti.classCoeff` applied to $`k` and $`C` is the
+$`k`-linear functional on $`k[G]` summing the coefficients over the members of $`C`.
 -/
 
 public section
@@ -28,7 +30,7 @@ variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 
 section
 
-/-- The sum in `k[G]` of the elements in the conjugacy class `C`. -/
+/-- The sum in $`k[G]` of the elements in the conjugacy class {lean}`C`. -/
 noncomputable def classSum (k : Type*) [Semiring k] (C : ConjClasses G) : MonoidAlgebra k G :=
   ∑ x : C.carrier, MonoidAlgebra.of k G x
 
@@ -37,7 +39,8 @@ theorem classSum_eq_sum {k : Type*} [Semiring k] (C : ConjClasses G) :
     classSum k C = ∑ x : C.carrier, MonoidAlgebra.of k G x := by
   rfl
 
-/-- The coefficient of `g` in the class sum of `C` is `1` if `g` lies in `C`, and `0` otherwise. -/
+/-- The coefficient of {lean}`g` in the class sum of {lean}`C` is $`1` if {lean}`g` lies in
+{lean}`C`, and $`0` otherwise. -/
 @[simp]
 theorem classSum_coeff {k : Type*} [Semiring k] (C : ConjClasses G) (g : G) :
     (classSum k C).coeff g = if ConjClasses.mk g = C then 1 else 0 := by
@@ -55,7 +58,7 @@ theorem classSum_coeff {k : Type*} [Semiring k] (C : ConjClasses G) (g : G) :
     exact ConjClasses.mem_carrier_iff_mk_eq.mp c.property
 
 omit [Fintype G] [DecidableEq G] in
-/-- Conjugation by `g` permutes every conjugacy class. -/
+/-- Conjugation by {lean}`g` permutes every conjugacy class. -/
 def conjugateCarrierEquiv (g : G) (C : ConjClasses G) : C.carrier ≃ C.carrier where
   toFun x := ⟨g * x * g⁻¹, by
     rw [ConjClasses.mem_carrier_iff_mk_eq]
@@ -77,7 +80,7 @@ def conjugateCarrierEquiv (g : G) (C : ConjClasses G) : C.carrier ≃ C.carrier 
     simp [mul_assoc]
 
 omit [Fintype G] [DecidableEq G] in
-/-- `conjugateCarrierEquiv g C` sends `x` to its conjugate `g * x * g⁻¹`. -/
+/-- {lean}`conjugateCarrierEquiv g C` sends {lean}`x` to its conjugate $`g \cdot x \cdot g^{-1}`. -/
 @[simp]
 theorem conjugateCarrierEquiv_apply (g : G) (C : ConjClasses G) (x : C.carrier) :
     (conjugateCarrierEquiv g C x : G) = g * x * g⁻¹ := by
@@ -95,7 +98,8 @@ theorem classSum_commutes {k : Type*} [Semiring k] (C : ConjClasses G) (g : G) :
 
 end
 
-/-- The conjugacy class of a central element `g` is `{g}`, so its class sum is `g`. -/
+/-- The conjugacy class of a central element {lean}`g` is {lean}`({g} : Set G)`, so its class sum is
+{lean}`g`. -/
 theorem classSum_mk_of_mem_center (k : Type*) [Semiring k] {g : G} (hg : g ∈ Subgroup.center G) :
     classSum k (ConjClasses.mk g) = MonoidAlgebra.of k G g := by
   ext x
@@ -104,8 +108,8 @@ theorem classSum_mk_of_mem_center (k : Type*) [Semiring k] {g : G} (hg : g ∈ S
   exact if_congr ⟨fun h => h.eq_of_right_mem_center hg, fun h => h ▸ IsConj.refl x⟩
     rfl rfl
 
-/-- The class sum of the conjugacy class of `1` is the unit of the group algebra: that class is the
-singleton `{1}` (`ConjClasses.carrier_mk_one`). -/
+/-- The class sum of the conjugacy class of $`1` is the unit of the group algebra: that class is the
+singleton {lean}`({1} : Set G)` ({name}`ConjClasses.carrier_mk_one`). -/
 @[simp]
 theorem classSum_mk_one (k : Type*) [Semiring k] :
     classSum k (ConjClasses.mk (1 : G)) = 1 := by
@@ -127,14 +131,14 @@ theorem classSum_mem_center (k : Type*) [CommSemiring k] (C : ConjClasses G) :
 
 end TauCeti
 
-/-! ### Coefficient sums over a conjugacy class -/
+/-! ## Coefficient sums over a conjugacy class -/
 
 namespace TauCeti
 
 variable {G : Type*} [Group G] [Fintype G]
 
 open Classical in
-/-- The sum of the coefficients of an element of `k[G]` over a conjugacy class. -/
+/-- The sum of the coefficients of an element of $`k[G]` over a conjugacy class. -/
 noncomputable def classCoeff (k : Type*) [CommSemiring k] (C : ConjClasses G) :
     MonoidAlgebra k G →ₗ[k] k where
   toFun x := ∑ g ∈ Finset.univ.filter (fun g ↦ ConjClasses.mk g = C), x.coeff g
@@ -142,14 +146,16 @@ noncomputable def classCoeff (k : Type*) [CommSemiring k] (C : ConjClasses G) :
   map_smul' r x := by simp [MonoidAlgebra.coeff_smul, Finset.mul_sum]
 
 open Classical in
-/-- `classCoeff k C x` is the sum of the coefficients of `x` at the members of `C`. -/
+/-- {lean}`classCoeff k C x` is the sum of the coefficients of {lean}`x` at the members of
+{lean}`C`. -/
 theorem classCoeff_apply {k : Type*} [CommSemiring k] (C : ConjClasses G)
     (x : MonoidAlgebra k G) :
     classCoeff k C x = ∑ g ∈ Finset.univ.filter (fun g ↦ ConjClasses.mk g = C), x.coeff g :=
   (rfl)
 
 open Classical in
-/-- The coefficient sum over `C` of `single h r` is `r` if `h ∈ C`, and `0` otherwise. -/
+/-- The coefficient sum over {lean}`C` of {lean}`MonoidAlgebra.single h r` is {lean}`r` if
+$`h \in C`, and $`0` otherwise. -/
 @[simp]
 theorem classCoeff_single {k : Type*} [CommSemiring k] (C : ConjClasses G) (h : G) (r : k) :
     classCoeff k C (MonoidAlgebra.single h r) = if ConjClasses.mk h = C then r else 0 := by

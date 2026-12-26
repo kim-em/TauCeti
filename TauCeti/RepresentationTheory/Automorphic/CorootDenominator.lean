@@ -13,35 +13,38 @@ import TauCeti.Data.Finset.Equiv
 import TauCeti.LinearAlgebra.Basis.Block
 import TauCeti.LinearAlgebra.Determinant.Update
 import TauCeti.MeasureTheory.Measure.Haar.OfBasis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Arthur's coroot denominator and the splitting coefficient
 
-For a basis `b` of simple coroots in a real vector space with fixed Haar measure `μ`,
-`b.arthurTheta μ ξ` is the product of the evaluations of `ξ` on the coroots divided by the
-covolume of their integer span. The parameter is real-linear, so one can use real parameters
-or complex parameters, in particular imaginary ones, on the same space.
+For a basis $`b` of simple coroots in a real vector space with fixed Haar measure $`\mu`,
+$`\operatorname{arthurTheta}_b(\mu, \xi)` is the product of the evaluations of $`\xi` on the coroots
+divided by the covolume of their integer span. The parameter is real-linear, so one can use real
+parameters or complex parameters, in particular imaginary ones, on the same space.
 
-`Module.Basis.arthurTheta_map_prodEquivOfIsCompl` computes this denominator on a basis
+{forward}`Module.Basis.arthurTheta_map_prodEquivOfIsCompl` computes this denominator on a basis
 obtained by concatenating bases of complementary subspaces. Its reciprocal carries exactly
 the splitting coefficient multiplying the two reciprocal denominators. Applying this to a
 particular chamber requires identifying its coroot rays with those in the concatenation.
 Reindexing and rescaling by positive factors do not affect the result.
 
-`b.arthurThetaReduced μ i ξ` omits the evaluation at `b i` but keeps the full lattice covolume.
-For a chamber indexed by a finite set of walls, the two product formulas in wall
-coordinates use one coefficient for both the full and the reduced product. The coefficient
+$`\operatorname{arthurThetaReduced}_b(\mu, i, \xi)` omits the evaluation at $`b(i)` but keeps the
+full lattice covolume. For a chamber indexed by a finite set of walls, the two product formulas in
+wall coordinates use one coefficient for both the full and the reduced product. The coefficient
 contains all the signed conversion factors from the chosen equations to coroot evaluations,
 including the factor at the deleted wall.
 
-For imaginary parameters, `LinearIndependent.arthurNormalization` combines the powers
+For imaginary parameters, {forward}`LinearIndependent.arthurNormalization` combines the powers
 of the imaginary unit with the inverse covolume on the span of the selected coroots.
 The ratio of full to partial normalizations cancels the scaling of the remaining rays
-in `Module.Basis.arthurNormalization_div_mul_prod`.
+in {forward}`Module.Basis.arthurNormalization_div_mul_prod`.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §15, (15.7), and §17, pp. 93–101.
 -/
 
@@ -62,7 +65,7 @@ section Invariant
 
 variable [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] (ξ : E →ₗ[ℝ] K)
 
-/-- Arthur's denominator for the coroot basis `b`. The scalar comparing the fixed measure
+/-- Arthur's denominator for the coroot basis {lean}`b`. The scalar comparing the fixed measure
 with the basis Haar measure is the lattice covolume. -/
 def arthurTheta : K :=
   (∏ i, ξ (b i)) / algebraMap ℝ K (μ.addHaarScalarFactor b.addHaar : ℝ)
@@ -147,7 +150,7 @@ end Invariant
     b.arthurTheta b.addHaar ξ = ∏ i, ξ (b i) := by
   simp [arthurTheta_def]
 
-/-- Moving a subspace of `V` into the ambient space preserves the coroot denominator
+/-- Moving a subspace of {lean}`V` into the ambient space preserves the coroot denominator
 when the Haar measure is pushed forward and the same linear form is restricted. -/
 theorem arthurTheta_map_subtype {V : Submodule ℝ E} {U : Submodule ℝ V}
     (a : Basis ι ℝ (U.map V.subtype)) (ν : Measure U) [ν.IsAddHaarMeasure]
@@ -196,7 +199,7 @@ variable [Fintype ι] [DecidableEq ι]
   (b : Basis ι ℝ E) (μ : Measure E) [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ]
   (i : ι) (ξ : E →ₗ[ℝ] K)
 
-/-- Arthur's denominator with evaluation at the coroot `b i` omitted from the product.
+/-- Arthur's denominator with evaluation at the coroot {lean}`b i` omitted from the product.
 This is defined on the wall itself, where division by that evaluation would lose information. -/
 def arthurThetaReduced : K :=
   (∏ k ∈ univ.erase i, ξ (b k)) / algebraMap ℝ K (μ.addHaarScalarFactor b.addHaar : ℝ)
@@ -294,8 +297,8 @@ section WallCoordinates
 variable {W : Type*} {s : Finset W} (b : Basis s ℝ E) (μ : Measure E)
   [μ.IsAddLeftInvariant] [IsFiniteMeasureOnCompacts μ] (ξ : E →ₗ[ℝ] K) {a : s → K} {x : W → K}
 
-/-- Express the denominator using one equation per wall. Here `x` lists their values at
-the spectral parameter, and `a` converts these values into evaluations on coroots. -/
+/-- Express the denominator using one equation per wall. Here {lean}`x` lists their values at
+the spectral parameter, and {lean}`a` converts these values into evaluations on coroots. -/
 theorem arthurTheta_eq_mul_prod_of_apply_eq_mul (h : ∀ k, ξ (b k) = a k * x k) :
     b.arthurTheta μ ξ =
       ((∏ k, a k) / algebraMap ℝ K (covolume (span ℤ (Set.range b)) μ)) * ∏ k ∈ s, x k := by
@@ -303,7 +306,7 @@ theorem arthurTheta_eq_mul_prod_of_apply_eq_mul (h : ∀ k, ξ (b k) = a k * x k
     div_mul_eq_mul_div]
 
 /-- Delete the common wall equation, retaining its conversion factor. This formula needs
-no relation at `i` and applies even where other equations also vanish. -/
+no relation at {lean}`i` and applies even where other equations also vanish. -/
 theorem mul_arthurThetaReduced_eq_mul_prod_erase_of_apply_eq_mul [DecidableEq W] (i : s)
     (h : ∀ k, k ≠ i → ξ (b k) = a k * x k) :
     a i * b.arthurThetaReduced μ i ξ =
@@ -334,7 +337,7 @@ variable {E ι κ : Type*} [NormedAddCommGroup E] [NormedSpace ℝ E]
 namespace LinearIndependent
 
 /-- The imaginary unit factors and inverse lattice covolume in the denominator for
-the coroots in `s`. The measure lives on their span. -/
+the coroots in {lean}`s`. The measure lives on their span. -/
 def arthurNormalization {s : Finset ι} (hs : LinearIndependent ℝ (v ∘ (Subtype.val : ↥s → ι)))
     (μ : Measure (span ℝ (Set.range (v ∘ (Subtype.val : ↥s → ι))))) [μ.IsAddHaarMeasure] : ℂˣ :=
   let b := Basis.span hs
@@ -403,7 +406,7 @@ variable [hμ : ∀ (U : Submodule ℝ E) [FiniteDimensional ℝ U], (μ U).IsAd
   (b : Basis ι ℝ W) (c : Basis κ ℝ W) (e : ι ≃ κ) {r : ι → ℝ} {t s : Finset ι}
   [Fintype ι] [DecidableEq ι]
 
-/-- The change of the partial normalization for a set `s` of coroots when the remaining
+/-- The change of the partial normalization for a set {lean}`s` of coroots when the remaining
 coroots change diagonally modulo their span. The determinant of the full change of basis
 is taken after matching the indices. The absolute value allows either orientation. -/
 theorem arthurNormalization_mul_abs_det

@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.GelfandTsetlin.Basic
 public import TauCeti.RepresentationTheory.DiscreteSeries.RegularParameter.Basic
 import Mathlib.Algebra.BigOperators.Intervals
 
+set_option doc.verso true
+
 /-!
 # Branching of highest weights by shortening columns
 
@@ -25,19 +27,19 @@ open Finset
 
 namespace TauCeti
 
-/-- The column count at height `h` after retaining `kept h` of the columns at each height
-and shortening the other columns by one box. Only positive heights in the new rank matter. -/
+/-- The column count at height {lean}`h` after retaining {lean}`kept h` of the columns at each
+height and shortening the other columns by one box. Only positive heights in the new rank matter. -/
 def branchColumnCount (c kept : ℕ → ℕ) (h : ℕ) : ℕ :=
   kept h + (c (h + 1) - kept (h + 1))
 
-/-- The new columns at height `h` consist of the kept columns at that height and the
-shortened columns of height `h + 1`. -/
+/-- The new columns at height {lean}`h` consist of the kept columns at that height and the
+shortened columns of height $`h + 1`. -/
 theorem branchColumnCount_def (c kept : ℕ → ℕ) (h : ℕ) :
     branchColumnCount c kept h = kept h + (c (h + 1) - kept (h + 1)) := (rfl)
 
-/-- For a rank-`n + 1` weight, shortening the specified columns gives the next row of the
-original weight plus the columns kept at height `i + 1`. The new determinant shift absorbs
-all columns kept at the new full height `n`. -/
+/-- For a rank-$`n + 1` weight, shortening the specified columns gives the next row of the
+original weight plus the columns kept at height $`i + 1`. The new determinant shift absorbs
+all columns kept at the new full height {lean}`n`. -/
 theorem columnHighestWeight_branchColumnCount {n i : ℕ} (hi : i < n)
     {c kept : ℕ → ℕ} (hle : ∀ h ∈ Ioo (i + 1) (n + 1), kept h ≤ c h) (e : ℤ) :
     columnHighestWeight n (branchColumnCount c kept) (e + kept n) i =
@@ -61,8 +63,8 @@ theorem columnHighestWeight_branchColumnCount {n i : ℕ} (hi : i < n)
   rw [hc, sum_sub_distrib, hshift (fun h ↦ (c h : ℤ)), hshift (fun h ↦ (kept h : ℤ))]
   omega
 
-/-- Shortening columns as prescribed by `branchColumnCount` gives interlacing in rank
-one less, with the kept columns of height `n` absorbed into the new determinant shift. -/
+/-- Shortening columns as prescribed by {name}`branchColumnCount` gives interlacing in rank
+one less, with the kept columns of height {lean}`n` absorbed into the new determinant shift. -/
 theorem interlaces_columnHighestWeight_branchColumnCount {n : ℕ} {c kept : ℕ → ℕ}
     (hle : ∀ h ∈ Ioo 0 (n + 1), kept h ≤ c h) (e : ℤ) :
     Interlaces (fun i : Fin n ↦ columnHighestWeight n (branchColumnCount c kept) (e + kept n) i)

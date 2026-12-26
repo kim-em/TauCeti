@@ -11,58 +11,69 @@ public import TauCeti.QuantumGroups.UqSl2.LadderModule.NormalizedBasis
 public import Mathlib.LinearAlgebra.Matrix.ToLin
 import TauCeti.Algebra.HopfAlgebra.Antipode
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental matrix representation of `U_q(sl₂)`
+# The fundamental matrix representation of $`U_q(sl_2)`
 
-For a parameter `q` with `q - q⁻¹ ≠ 0` and a unit `β`, this file defines the algebra map
-`TauCeti.UqSl2.fundamentalRep q hq β : UqSl2 q →ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ` with
+For a parameter $`q` with $`q - q^{-1} \ne 0` and a unit $`\beta`, this file defines the algebra map
+{forward}`TauCeti.UqSl2.fundamentalRep` $`q` hq $`\beta` from $`U_q(sl_2)` to
+{lean}`Matrix (Fin 2) (Fin 2) ℂ` over $`\mathbb{C}` with
 
-`E ↦ [[0, β], [0, 0]]`, `F ↦ [[0, 0], [β⁻¹, 0]]`, `K ↦ diag(q, q⁻¹)`, `K⁻¹ ↦ diag(q⁻¹, q)`.
+$`E \mapsto [[0, \beta], [0, 0]]`, $`F \mapsto [[0, 0], [\beta^{-1}, 0]]`,
+$`K \mapsto \operatorname{diag}(q, q^{-1})`, $`K^{-1} \mapsto \operatorname{diag}(q^{-1}, q)`.
 
-It is the action of `U_q(sl₂)` on the two-dimensional positive ladder module `L_1^+` in the basis
-`v₀, β v₁`; the scalar `β` records the normalization of that basis. For `β = 1` this is the ladder
-basis (`TauCeti.UqSl2.fundamentalRep_one_eq_toMatrixAlgEquiv_basis`), and for real `q > 0` and
-`β = q^(-1/2)` it is the orthonormal basis of the invariant inner product
-(`TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`). The matrices of this
-representation are the values of the Hopf pairing of `U_q(sl₂)` with the quantum coordinate algebra
-`O_q(SL₂)` on its fundamental matrix, see `TauCeti.QuantumGroups.OqSL2.Pairing`.
+It is the action of $`U_q(sl_2)` on the two-dimensional positive ladder module $`L_1^+` in the basis
+$`v_0, \beta v_1`; the scalar $`\beta` records the normalization of that basis. For $`\beta = 1`
+this is the ladder basis ({forward}`TauCeti.UqSl2.fundamentalRep_one_eq_toMatrixAlgEquiv_basis`),
+and for real $`q > 0` and $`\beta = q^{-1/2}` it is the orthonormal basis of the invariant inner
+product ({forward}`TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`). The matrices
+of this representation are the values of the Hopf pairing of $`U_q(sl_2)` with the quantum
+coordinate algebra $`O_q(\operatorname{SL}_2)` on its fundamental matrix, see
+{module -checked}`TauCeti.QuantumGroups.OqSL2.Pairing`.
 
-At `β = 1`, coordinates in `LadderModule.basis q 1 1` give a `UqSl2 q`-linear equivalence from
-`LadderModule q 1 1` to `Fin 2 → ℂ`, with the action through `fundamentalRep q hq 1`.
+At $`\beta = 1`, coordinates in
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`LadderModule.basis q 1 1` give a
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`-linear equivalence from
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`LadderModule q 1 1` to {lean}`Fin 2 → ℂ`, with the
+action through {forward}`TauCeti.UqSl2.fundamentalRep` for $`q`, hq and $`\beta = 1`.
 
 The antipode acts on the fundamental representation by the quantum adjugate,
-`ρ(S x) = [[ρ(x)₁₁, -q⁻¹ ρ(x)₀₁], [-q ρ(x)₁₀, ρ(x)₀₀]]`
-(`TauCeti.UqSl2.fundamentalRep_antipode`), matching the antipode of `O_q(SL₂)` on its
-generators.
+$`\rho(S x) = [[\rho(x)_{11}, -q^{-1} \rho(x)_{01}], [-q \rho(x)_{10}, \rho(x)_{00}]]`
+({forward}`TauCeti.UqSl2.fundamentalRep_antipode`), matching the antipode of
+$`O_q(\operatorname{SL}_2)` on its generators.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.fundamentalRep`: the fundamental representation as an algebra map to `2 × 2`
-  matrices.
-* `TauCeti.UqSl2.fundamentalColumnModule`: the named fundamental coordinate action.
-* `TauCeti.UqSl2.fundamentalLadderEquiv`: the `UqSl2 q`-linear equivalence from the positive
-  ladder module at `β = 1` to its two coordinates.
+* {forward}`TauCeti.UqSl2.fundamentalRep`: the fundamental representation as an algebra map to
+  $`2 \times 2` matrices.
+* {forward}`TauCeti.UqSl2.fundamentalColumnModule`: the named fundamental coordinate action.
+* {forward}`TauCeti.UqSl2.fundamentalLadderEquiv`: the
+  {forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`-linear equivalence from the positive
+  ladder module at $`\beta = 1` to its two coordinates.
 
 ## Main results
 
-* `TauCeti.UqSl2.fundamentalRep_e` and its companions: the values on the generators.
-* `TauCeti.UqSl2.fundamentalRep_one_eq_toMatrixAlgEquiv_basis`,
-  `TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`: comparison with the action
-  on `L_1^+` in the ladder basis and in the orthonormal basis.
-* `Complex.star_mk0_inv_sqrt`: the orthonormal basis parameter satisfies the star
+* {forward}`TauCeti.UqSl2.fundamentalRep_e` and its companions: the values on the generators.
+* {forward}`TauCeti.UqSl2.fundamentalRep_one_eq_toMatrixAlgEquiv_basis`,
+  {forward}`TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`: comparison with the
+  action on $`L_1^+` in the ladder basis and in the orthonormal basis.
+* {name}`Complex.star_mk0_inv_sqrt`: the orthonormal basis parameter satisfies the star
   normalization.
-* `TauCeti.UqSl2.fundamentalRep_star`: preservation of the compact star structure in a
+* {forward}`TauCeti.UqSl2.fundamentalRep_star`: preservation of the compact star structure in a
   unitary normalization.
-* `TauCeti.UqSl2.fundamentalRep_antipode`: the antipode acts by the quantum adjugate.
-* `TauCeti.UqSl2.fundamentalRep_surjective`: the image is the full `2 × 2` matrix algebra.
-* `TauCeti.UqSl2.LadderModule.basis_one_equivFun_smul`: ladder coordinates intertwine the action
-  with `fundamentalRep q hq 1`.
+* {forward}`TauCeti.UqSl2.fundamentalRep_antipode`: the antipode acts by the quantum adjugate.
+* {forward}`TauCeti.UqSl2.fundamentalRep_surjective`: the image is the full $`2 \times 2` matrix
+  algebra.
+* {forward}`TauCeti.UqSl2.LadderModule.basis_one_equivFun_smul`: ladder coordinates intertwine the
+  action with {forward}`TauCeti.UqSl2.fundamentalRep` for $`q`, hq and $`\beta = 1`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Chapter 3, for the finite-dimensional representations of `U_q(sl₂)`.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Chapter 3, for the finite-dimensional representations of $`U_q(sl_2)`.
 -/
 
 public section
@@ -99,37 +110,38 @@ private noncomputable def fundamentalTuple (q : ℂ) (hq : q - q⁻¹ ≠ 0) (β
     ext i j
     fin_cases i <;> fin_cases j <;> simp [hq, h]
 
-/-- **The fundamental representation of `U_q(sl₂)`**, for `q - q⁻¹ ≠ 0` and a unit `β`: the
-algebra map to `2 × 2` matrices with `E ↦ [[0, β], [0, 0]]`, `F ↦ [[0, 0], [β⁻¹, 0]]` and
-`K ↦ diag(q, q⁻¹)`. It is the action on `L_1^+` in the basis `v₀, β v₁`. -/
+/-- *The fundamental representation of $`U_q(sl_2)`*, for $`q - q^{-1} \ne 0` and a unit {lean}`β`:
+the algebra map to $`2 \times 2` matrices with $`E \mapsto [[0, \beta], [0, 0]]`,
+$`F \mapsto [[0, 0], [\beta^{-1}, 0]]` and $`K \mapsto \operatorname{diag}(q, q^{-1})`. It is the
+action on $`L_1^+` in the basis $`v_0, \beta v_1`. -/
 noncomputable def fundamentalRep (q : ℂ) (hq : q - q⁻¹ ≠ 0) (β : ℂˣ) :
     UqSl2 q →ₐ[ℂ] Matrix (Fin 2) (Fin 2) ℂ :=
   lift (fundamentalTuple q hq β)
 
 variable {q : ℂ} (hq : q - q⁻¹ ≠ 0) (β : ℂˣ)
 
-/-- The fundamental representation sends `E` to `[[0, β], [0, 0]]`. -/
+/-- The fundamental representation sends $`E` to $`[[0, \beta], [0, 0]]`. -/
 @[simp]
 theorem fundamentalRep_e : fundamentalRep q hq β (e q) = !![0, (β : ℂ); 0, 0] := by
   simp [fundamentalRep, fundamentalTuple]
 
-/-- The fundamental representation sends `F` to `[[0, 0], [β⁻¹, 0]]`. -/
+/-- The fundamental representation sends $`F` to $`[[0, 0], [\beta^{-1}, 0]]`. -/
 @[simp]
 theorem fundamentalRep_f : fundamentalRep q hq β (f q) = !![0, 0; ((β⁻¹ : ℂˣ) : ℂ), 0] := by
   simp [fundamentalRep, fundamentalTuple]
 
-/-- The fundamental representation sends `K` to `diag(q, q⁻¹)`. -/
+/-- The fundamental representation sends $`K` to $`\operatorname{diag}(q, q^{-1})`. -/
 @[simp]
 theorem fundamentalRep_k : fundamentalRep q hq β (k q) = !![q, 0; 0, q⁻¹] := by
   simp [fundamentalRep, fundamentalTuple]
 
-/-- The fundamental representation sends `K⁻¹` to `diag(q⁻¹, q)`. -/
+/-- The fundamental representation sends $`K^{-1}` to $`\operatorname{diag}(q^{-1}, q)`. -/
 @[simp]
 theorem fundamentalRep_kInv : fundamentalRep q hq β (kInv q) = !![q⁻¹, 0; 0, q] := by
   simp [fundamentalRep, fundamentalTuple]
 
-/-- For `β = 1` the fundamental representation is the action on the positive ladder module
-`L_1^+` in its ladder basis `v₀, v₁`. -/
+/-- For $`\beta = 1` the fundamental representation is the action on the positive ladder module
+$`L_1^+` in its ladder basis $`v_0, v_1`. -/
 theorem fundamentalRep_one_eq_toMatrixAlgEquiv_basis [Fact (q ≠ 0)] :
     fundamentalRep q hq 1 =
       (LinearMap.toMatrixAlgEquiv (LadderModule.basis q 1 1)).toAlgHom.comp
@@ -141,8 +153,8 @@ theorem fundamentalRep_one_eq_toMatrixAlgEquiv_basis [Fact (q ≠ 0)] :
     ext i j <;> fin_cases i <;> fin_cases j <;>
     simp [ladderMatrixE_apply, ladderMatrixF_apply, ladderMatrixK_apply]
 
-/-- For real `q > 0` and `β = q^(-1/2)` the fundamental representation is the action on the
-positive ladder module `L_1^+` in the orthonormal basis of its invariant inner product. -/
+/-- For real $`q > 0` and $`\beta = q^{-1/2}` the fundamental representation is the action on the
+positive ladder module $`L_1^+` in the orthonormal basis of its invariant inner product. -/
 theorem fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis {q : ℝ} (hq : 0 < q)
     (hd : q - q⁻¹ ≠ 0) [Fact ((q : ℂ) ≠ 0)] :
     fundamentalRep (q : ℂ) (by exact_mod_cast hd)
@@ -155,8 +167,8 @@ theorem fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis {q : ℝ} (hq : 0 < q
       LadderModule.toMatrix_rep_f_normalizedBasis_one,
       LadderModule.toMatrix_rep_k_normalizedBasis_one]
 
-/-- The fundamental representation preserves the compact star structure when the basis
-normalization satisfies `conj β = q⁻¹ β⁻¹`, equivalently `|β|² = q⁻¹`. -/
+/-- The fundamental representation preserves the compact star structure when the basis normalization
+satisfies $`\operatorname{conj}(\beta) = q^{-1}(\beta^{-1})`, equivalently $`|\beta|^2 = q^{-1}`. -/
 @[simp]
 theorem fundamentalRep_star [Fact (IsSelfAdjoint q)]
     (hβ : star (β : ℂ) = q⁻¹ * (β : ℂ)⁻¹) (x : UqSl2 q) :
@@ -171,7 +183,7 @@ theorem fundamentalRep_star [Fact (IsSelfAdjoint q)]
   | add x y hx hy => simp only [star_add, map_add, hx, hy]
 
 /-- The antipode acts on the fundamental representation by the quantum adjugate:
-`ρ(S x) = [[ρ(x)₁₁, -q⁻¹ ρ(x)₀₁], [-q ρ(x)₁₀, ρ(x)₀₀]]`. -/
+$`\rho(S x) = [[\rho(x)_{11}, -q^{-1} \rho(x)_{01}], [-q \rho(x)_{10}, \rho(x)_{00}]]`. -/
 theorem fundamentalRep_antipode [Fact (q ≠ 0)] (x : UqSl2 q) :
     fundamentalRep q hq β (HopfAlgebra.antipode ℂ x) =
       !![fundamentalRep q hq β x 1 1, -q⁻¹ * fundamentalRep q hq β x 0 1;
@@ -206,8 +218,8 @@ theorem fundamentalRep_surjective (q : ℂ) (hq : q - q⁻¹ ≠ 0) (β : ℂˣ)
 
 noncomputable section
 
-/-- Coordinates in the ladder basis `LadderModule.basis q 1 1` intertwine the fundamental matrix
-action at β=1. -/
+/-- Coordinates in the ladder basis {lean}`LadderModule.basis q 1 1` intertwine the fundamental
+matrix action at β=1. -/
 theorem LadderModule.basis_one_equivFun_smul (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     letI : Fact (q ≠ 0) := ⟨ne_zero_of_sub_inv_ne_zero hq⟩
     ∀ (x : UqSl2 q) (v : LadderModule q 1 1),
@@ -229,7 +241,7 @@ theorem LadderModule.basis_one_equivFun_smul (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
       (LadderModule.basis q 1 1) (LadderModule.rep q 1 1 x) v).symm
 
 /-- The action on two coordinates pulled back through the fundamental representation at β = 1.
-Use this structure as a local instance when working with `fundamentalLadderEquiv`. -/
+Use this structure as a local instance when working with {forward}`fundamentalLadderEquiv`. -/
 abbrev fundamentalColumnModule (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     Module (UqSl2 q) (Fin 2 → ℂ) :=
   Module.compHom (Fin 2 → ℂ) (fundamentalRep q hq 1).toRingHom
@@ -240,8 +252,9 @@ abbrev fundamentalColumnModule (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     letI := fundamentalColumnModule q hq
     x • w = fundamentalRep q hq 1 x *ᵥ w := rfl
 
-/-- The `UqSl2 q`-linear equivalence from `LadderModule q 1 1` to `Fin 2 → ℂ`, with the action
-through `fundamentalRep q hq 1`, given by coordinates in `LadderModule.basis q 1 1`. -/
+/-- The {lean}`UqSl2 q`-linear equivalence from {lean}`LadderModule q 1 1` to {lean}`Fin 2 → ℂ`,
+with the action through {lean}`fundamentalRep q hq 1`, given by coordinates in
+{lean}`LadderModule.basis q 1 1`. -/
 def fundamentalLadderEquiv (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     letI : Fact (q ≠ 0) := ⟨ne_zero_of_sub_inv_ne_zero hq⟩
     letI := fundamentalColumnModule q hq
@@ -254,7 +267,7 @@ def fundamentalLadderEquiv (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
       rw [fundamentalColumnModule_smul]
       exact LadderModule.basis_one_equivFun_smul q hq x v }
 
-/-- The action equivalence uses coordinates in the ladder basis `LadderModule.basis q 1 1`. -/
+/-- The action equivalence uses coordinates in the ladder basis {lean}`LadderModule.basis q 1 1`. -/
 @[simp] theorem fundamentalLadderEquiv_apply (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     letI : Fact (q ≠ 0) := ⟨ne_zero_of_sub_inv_ne_zero hq⟩
     ∀ (v : LadderModule q 1 1),
@@ -265,7 +278,7 @@ def fundamentalLadderEquiv (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
   rfl
 
 /-- The inverse action equivalence reconstructs a vector from its coordinates in the ladder basis
-`LadderModule.basis q 1 1`. -/
+{lean}`LadderModule.basis q 1 1`. -/
 @[simp] theorem fundamentalLadderEquiv_symm_apply (q : ℂ) (hq : q - q⁻¹ ≠ 0) :
     letI : Fact (q ≠ 0) := ⟨ne_zero_of_sub_inv_ne_zero hq⟩
     ∀ (w : Fin 2 → ℂ),

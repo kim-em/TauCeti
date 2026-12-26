@@ -9,47 +9,56 @@ public import TauCeti.FieldTheory.Finite.Minpoly.BaseChange
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Basic
 import TauCeti.Data.Nat.GCD
 import TauCeti.FieldTheory.Finite.Minpoly.Orbit
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Green's label characters along finite field extensions
 
-Let `k ⊆ k'` be finite fields of degree `l = [k' : k]`, let `K` be a field extending `k'` with
-multiplicative character `T : MulChar K ℂ`, and let `P ∈ k[X]` be irreducible of degree `m` with
-`P(0) ≠ 0` and root `x ∈ K`. Put `d = gcd(m, l)`.
+Let $`k \subseteq k'` be finite fields of degree $`l = [k' : k]`, let $`K` be a field extending
+$`k'` with multiplicative character $`T \colon \operatorname{MulChar}(K, \mathbb{C})`, and let
+$`P \in k[X]` be irreducible of degree $`m` with $`P(0) \ne 0` and root $`x \in K`. Put
+$`d = \gcd(m, l)`.
 
-This file describes the base-changed label character `Ξ_{P'} = labelChar (k := k') T (P.map _)`
-in the Hall algebra `HallAlgebra k'`:
+This file describes the base-changed label character
+$`\Xi_{P'} = \operatorname{labelChar}_{k'}(T, P')` in the Hall algebra {name}`TauCeti.HallAlgebra`
+over $`k'`:
 
-* `Ξ_{P'}` factors as the product of the `d` cuspidal functions
-  `greenTau (k := k') T (minpoly k' (x ^ |k| ^ i))` for `0 ≤ i < d`
-  (`TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`).
-* Each factor `τ_{P_i}` has rank `m / d` and is attached to the norm-and-Frobenius character
-  `z ↦ θ_P(z ^ ∑_{j < l / d} (|k|^m)^j) ^ (|k|^i)`
-  (`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`).
-* In the inert case `gcd(m, l) = 1` (`d = 1`), `Ξ_{P'} = τ_{P'}`
-  (`TauCeti.HallAlgebra.labelChar_map_eq_greenTau_of_coprime_finrank`) is attached to the
-  norm-lifted character `z ↦ θ_P(z ^ ∑_{j < l} (|k|^m)^j)`
-  (`TauCeti.HallAlgebra.greenTau_map_eq_rankPart_greenCuspidal_norm`).
-* In the split case `l ∣ m` (`d = l`), each factor `τ_{P_i}` has rank `m / l` and is formed over
-  the same cardinality `Q = |k|^m` from the Frobenius-conjugate character `θ_P ^ (|k|^i)`
-  (`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow_of_dvd`).
+* $`\Xi_{P'}` factors as the product of the $`d` cuspidal functions
+  {name}`TauCeti.HallAlgebra.greenTau` over $`k'` of $`T` and
+  $`\operatorname{minpoly}_{k'}(x^{|k|^i})` for $`0 \le i < d`
+  ({forward}`TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`).
+* Each factor $`\tau_{P_i}` has rank $`m / d` and is attached to the norm-and-Frobenius character
+  $`z \mapsto \theta_P\left(z^{\sum_{j < l / d} (|k|^m)^j}\right)^{|k|^i}`
+  ({forward}`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`).
+* In the inert case $`\gcd(m, l) = 1` ($`d = 1`), $`\Xi_{P'} = \tau_{P'}`
+  ({forward}`TauCeti.HallAlgebra.labelChar_map_eq_greenTau_of_coprime_finrank`) is attached to the
+  norm-lifted character $`z \mapsto \theta_P\left(z^{\sum_{j < l} (|k|^m)^j}\right)`
+  ({forward}`TauCeti.HallAlgebra.greenTau_map_eq_rankPart_greenCuspidal_norm`).
+* In the split case $`l \mid m` ($`d = l`), each factor $`\tau_{P_i}` has rank $`m / l` and is
+  formed over the same cardinality $`Q = |k|^m` from the Frobenius-conjugate character
+  $`\theta_P^{|k|^i}` ({forward}`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow_of_dvd`).
 
 ## Main results
 
-* `TauCeti.HallAlgebra.labelChar_map_eq_greenTau_of_coprime_finrank`: `Ξ_{P'} = τ_{P'}` when
-  `Nat.Coprime P.natDegree (Module.finrank k k')`.
-* `TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`: factorization of
-  `labelChar T (P.map _)` into `gcd(deg P, [k' : k])` Green cuspidal functions.
-* `TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`: general-`gcd` character identification for
-  each factor `τ_{minpoly k' (x ^ |k| ^ i)}`.
-* `TauCeti.HallAlgebra.greenTau_map_eq_rankPart_greenCuspidal_norm`: inert-case corollary (`d = 1`).
-* `TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow_of_dvd`: split-case corollary (`l ∣ m`).
+* {forward}`TauCeti.HallAlgebra.labelChar_map_eq_greenTau_of_coprime_finrank`:
+  $`\Xi_{P'} = \tau_{P'}` when {name}`Nat.Coprime` of {name}`Polynomial.natDegree` of $`P` and
+  {name}`Module.finrank` of $`k'` over $`k`.
+* {forward}`TauCeti.HallAlgebra.labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow`: factorization
+  of $`\operatorname{labelChar}(T, P')` into $`\gcd(\deg P, [k' : k])` Green cuspidal functions.
+* {forward}`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow`: general-{name}`gcd` character
+  identification for each factor $`\tau_{\operatorname{minpoly}_{k'}(x^{|k|^i})}`.
+* {forward}`TauCeti.HallAlgebra.greenTau_map_eq_rankPart_greenCuspidal_norm`: inert-case corollary
+  ($`d = 1`).
+* {forward}`TauCeti.HallAlgebra.greenTau_minpoly_pow_card_pow_of_dvd`: split-case corollary
+  ($`l \mid m`).
 
 ## References
 
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
-  J. Math. Soc. Japan **28** (1976), 396–414.
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. **80**
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
+  J. Math. Soc. Japan *28* (1976), 396–414.
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. *80*
   (1955), 402–447.
 -/
 
@@ -63,8 +72,8 @@ namespace TauCeti.HallAlgebra
 variable {k k' K : Type*} [Field k] [Field k'] [Finite k'] [Algebra k k']
   [Field K] [Algebra k' K]
 
-/-- In the inert case `Nat.Coprime P.natDegree (Module.finrank k k')`, the base-changed label
-character `Ξ_{P'}` is the single Green cuspidal function `τ_{P'}`. -/
+/-- In the inert case {lean}`Nat.Coprime P.natDegree (Module.finrank k k')`, the base-changed label
+character $`\Xi_{P'}` is the single Green cuspidal function $`\tau_{P'}`. -/
 theorem labelChar_map_eq_greenTau_of_coprime_finrank (T : MulChar K ℂ) {P : k[X]}
     (hP : Irreducible P) (hcop : Nat.Coprime P.natDegree (Module.finrank k k')) :
     labelChar (k := k') T (P.map (algebraMap k k')) =
@@ -73,9 +82,10 @@ theorem labelChar_map_eq_greenTau_of_coprime_finrank (T : MulChar K ℂ) {P : k[
 
 variable [Finite k] [Algebra k K] [IsScalarTower k k' K]
 
-/-- Over a finite field extension `k'/k`, the base-changed label character of an irreducible
-`P ∈ k[X]` with root `x ∈ K` factors as the product of the `gcd(deg P, [k' : k])` Green cuspidal
-functions `greenTau T (minpoly k' (x ^ |k| ^ i))`. -/
+/-- Over a finite field extension $`k'/k`, the base-changed label character of an irreducible
+$`P \in k[X]` with root $`x \in K` factors as the product of the $`\gcd(\deg P, [k' : k])` Green
+cuspidal functions {name}`TauCeti.HallAlgebra.greenTau` of $`T` and
+$`\operatorname{minpoly}_{k'}(x^{|k|^i})`. -/
 theorem labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow (T : MulChar K ℂ) {P : k[X]}
     (hP : Irreducible P) {x : K} (hx : aeval x P = 0) :
     labelChar (k := k') T (P.map (algebraMap k k')) =
@@ -88,10 +98,11 @@ theorem labelChar_map_eq_prod_greenTau_minpoly_pow_card_pow (T : MulChar K ℂ) 
   exact labelChar_eq_greenTau T
     (irreducible_minpoly_of_aeval_eq_zero hP.ne_zero (aeval_pow_card_pow_eq_zero hx i))
 
-/-- General-`gcd` character identification for each irreducible factor `minpoly k' (x ^ |k| ^ i)`
-of `P.map (algebraMap k k')`: with `d = gcd(deg P, [k' : k])`, its Green cuspidal function has
-rank `deg P / d` and is attached to the norm-and-Frobenius character
-`z ↦ θ_P(z ^ ∑_{j < [k' : k] / d} (|k| ^ deg P) ^ j) ^ (|k| ^ i)`. -/
+/-- General-{name}`gcd` character identification for each irreducible factor
+{lean}`minpoly k' (x ^ Nat.card k ^ i)` of {lean}`P.map (algebraMap k k')`: with
+$`d = \gcd(\deg P, [k' : k])`, its Green cuspidal function has rank $`\deg P / d` and is attached to
+the norm-and-Frobenius character
+$`z \mapsto \theta_P\left(z^{\sum_{j < [k' : k] / d} (|k|^{\deg P})^j}\right)^{|k|^i}`. -/
 theorem greenTau_minpoly_pow_card_pow (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
     (hP0 : P.coeff 0 ≠ 0) {x : K} (hx : aeval x P = 0) (i : ℕ) :
     greenTau (k := k') T (minpoly k' (x ^ (Nat.card k ^ i))) =
@@ -129,9 +140,9 @@ theorem greenTau_minpoly_pow_card_pow (T : MulChar K ℂ) {P : k[X]} (hP : Irred
   · rw [hcard] at hz_pow ⊢
     exact T.thetaChar_eq_apply_norm_pow hQ hr_pos.ne' (Nat.card k ^ i) hx_pow hz_pow
 
-/-- In the inert case `Nat.Coprime P.natDegree (Module.finrank k k')`, the base-changed Green
-cuspidal function `τ_{P'}` is attached to the norm-lifted character
-`z ↦ θ_P(z ^ ∑_{j < [k' : k]} (|k| ^ deg P) ^ j)`. -/
+/-- In the inert case {lean}`Nat.Coprime P.natDegree (Module.finrank k k')`, the base-changed Green
+cuspidal function $`\tau_{P'}` is attached to the norm-lifted character
+$`z \mapsto \theta_P\left(z^{\sum_{j < [k' : k]} (|k|^{\deg P})^j}\right)`. -/
 theorem greenTau_map_eq_rankPart_greenCuspidal_norm (T : MulChar K ℂ) {P : k[X]}
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0)
     (hcop : Nat.Coprime P.natDegree (Module.finrank k k')) {x : K} (hx : aeval x P = 0) :
@@ -148,10 +159,10 @@ theorem greenTau_map_eq_rankPart_greenCuspidal_norm (T : MulChar K ℂ) {P : k[X
     simpa only [Fin.prod_univ_one, Fin.val_zero, pow_zero, pow_one] using hlabel
   rw [hgreen, hgen]
 
-/-- In the split case `Module.finrank k k' ∣ P.natDegree`, each irreducible factor
-`minpoly k' (x ^ |k| ^ i)` of `P.map (algebraMap k k')` gives the Green cuspidal function of rank
-`P.natDegree / [k' : k]` attached to the Frobenius-conjugate character
-`(T.thetaChar (|k| ^ deg P - 1) x) ^ (|k| ^ i)`. -/
+/-- In the split case {lean}`Module.finrank k k' ∣ P.natDegree`, each irreducible factor
+{lean}`minpoly k' (x ^ Nat.card k ^ i)` of {lean}`P.map (algebraMap k k')` gives the Green cuspidal
+function of rank {lean}`P.natDegree / Module.finrank k k'` attached to the Frobenius-conjugate
+character $`\operatorname{thetaChar}_T(|k|^{\deg P} - 1, x)^{|k|^i}`. -/
 theorem greenTau_minpoly_pow_card_pow_of_dvd (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
     (hP0 : P.coeff 0 ≠ 0) (hdvd : Module.finrank k k' ∣ P.natDegree) {x : K} (hx : aeval x P = 0)
     (i : ℕ) :

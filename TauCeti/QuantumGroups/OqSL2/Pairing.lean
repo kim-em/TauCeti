@@ -15,75 +15,87 @@ import Mathlib.RingTheory.MatrixAlgebra
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.LinearCombination
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf pairing of `U_q(sl₂)` and `O_q(SL₂)`
+# The Hopf pairing of $`U_q(sl_2)` and $`O_q(\operatorname{SL}_2)`
 
-For `q - q⁻¹ ≠ 0` and a unit `β`, this file constructs the bilinear form
-`TauCeti.UqSl2.hopfPairing hq β : UqSl2 q →ₗ[ℂ] OqSL2 q →ₗ[ℂ] ℂ` determined by the matrix
-coefficients of the fundamental representation `ρ = TauCeti.UqSl2.fundamentalRep q hq β`,
+For $`q - q^{-1} \ne 0` and a unit $`\beta`, this file constructs the bilinear form
+{forward}`TauCeti.UqSl2.hopfPairing` at hq and $`\beta`, a $`\mathbb{C}`-linear map
+$`U_q(sl_2) \to_{\mathbb{C}} O_q(\operatorname{SL}_2) \to_{\mathbb{C}} \mathbb{C}`,
+determined by the matrix coefficients of the fundamental representation $`\rho`, given by
+{name}`TauCeti.UqSl2.fundamentalRep` at q, hq and $`\beta`,
 
-`⟨x, u_ij⟩ = ρ(x)_ij`,
+$`\langle x, u_{ij}\rangle = \rho(x)_{ij}`,
 
-where `u = [[a, b], [c, d]]` is the fundamental matrix of `O_q(SL₂)`. On the generators,
-`⟨K, u⟩ = diag(q, q⁻¹)`, `⟨E, u⟩ = [[0, β], [0, 0]]` and `⟨F, u⟩ = [[0, 0], [β⁻¹, 0]]`; for real
-`q > 0` and `β = q^(-1/2)` these are the matrix coefficients of the positive ladder module `L_1^+`
-in the orthonormal basis of its invariant inner product
-(`TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`).
+where $`u = [[a, b], [c, d]]` is the fundamental matrix of $`O_q(\operatorname{SL}_2)`. On the
+generators, $`\langle K, u\rangle = \operatorname{diag}(q, q^{-1})`,
+$`\langle E, u\rangle = [[0, \beta], [0, 0]]` and
+$`\langle F, u\rangle = [[0, 0], [\beta^{-1}, 0]]`; for real $`q > 0` and $`\beta = q^{-1/2}` these
+are the matrix coefficients of the positive ladder module $`L_1^+` in the orthonormal basis of its
+invariant inner product ({name}`TauCeti.UqSl2.fundamentalRep_eq_toMatrixAlgEquiv_normalizedBasis`).
 
 It is a Hopf pairing:
 
-* `⟨x, f g⟩ = ∑ ⟨x₍₁₎, f⟩ ⟨x₍₂₎, g⟩` and `⟨x, 1⟩ = ε(x)`;
-* `⟨x y, f⟩ = ∑ ⟨x, f₍₁₎⟩ ⟨y, f₍₂₎⟩` and `⟨1, f⟩ = ε(f)`;
-* `⟨S x, f⟩ = ⟨x, S f⟩`.
+* $`\langle x, f g\rangle = \sum \langle x_{(1)}, f\rangle \langle x_{(2)}, g\rangle` and
+  $`\langle x, 1\rangle = \varepsilon(x)`;
+* $`\langle x y, f\rangle = \sum \langle x, f_{(1)}\rangle \langle y, f_{(2)}\rangle` and
+  $`\langle1, f\rangle = \varepsilon(f)`;
+* $`\langle S x, f\rangle = \langle x, S f\rangle`.
 
 For a real parameter and a unitary basis normalization, it also respects the compact star
-structures: `⟨x*, f⟩ = conj ⟨x, S(f)*⟩`, or equivalently
-`⟨x, f*⟩ = conj ⟨S(x)*, f⟩`.
+structures: $`\langle x^*, f\rangle = \overline{\langle x, S(f)^*\rangle}`, or equivalently
+$`\langle x, f^*\rangle = \overline{\langle S(x)^*, f\rangle}`.
 
 It is the only bilinear form satisfying the first pair of equations with these values on the
-fundamental matrix (`TauCeti.UqSl2.eq_hopfPairing`).
+fundamental matrix ({forward}`TauCeti.UqSl2.eq_hopfPairing`).
 
 ## Main definitions
 
-* `TauCeti.UqSl2.hopfPairing`: the pairing, as a bilinear map.
+* {forward}`TauCeti.UqSl2.hopfPairing`: the pairing, as a bilinear map.
 
 ## Main results
 
-* `TauCeti.UqSl2.hopfPairing_fundamentalMatrix`: `⟨x, u_ij⟩ = ρ(x)_ij`, with the `@[simp]` forms
-  `hopfPairing_a`, `hopfPairing_b`, `hopfPairing_c`, `hopfPairing_d`.
-* `TauCeti.UqSl2.hopfPairing_mul_right`, `TauCeti.UqSl2.hopfPairing_one_right`,
-  `TauCeti.UqSl2.hopfPairing_mul_left`, `TauCeti.UqSl2.hopfPairing_one_left`: the four Hopf
-  pairing equations.
-* `TauCeti.UqSl2.hopfPairing_antipode`: compatibility with the antipodes.
-* `TauCeti.UqSl2.hopfPairing_star_left`, `TauCeti.UqSl2.hopfPairing_star_right`: compatibility
-  with the compact involutions, including the orthonormal normalization for positive real `q`
-  in `TauCeti.UqSl2.hopfPairing_star_left_normalized` and
-  `TauCeti.UqSl2.hopfPairing_star_right_normalized`.
-* `TauCeti.UqSl2.eq_hopfPairing`: uniqueness of the pairing.
+* {forward}`TauCeti.UqSl2.hopfPairing_fundamentalMatrix`:
+  $`\langle x, u_{ij}\rangle = \rho(x)_{ij}`, with the {attr}`@[simp]` forms
+  {forward (full := TauCeti.UqSl2.hopfPairing_a)}`hopfPairing_a`,
+  {forward (full := TauCeti.UqSl2.hopfPairing_b)}`hopfPairing_b`,
+  {forward (full := TauCeti.UqSl2.hopfPairing_c)}`hopfPairing_c`,
+  {forward (full := TauCeti.UqSl2.hopfPairing_d)}`hopfPairing_d`.
+* {forward}`TauCeti.UqSl2.hopfPairing_mul_right`, {forward}`TauCeti.UqSl2.hopfPairing_one_right`,
+  {forward}`TauCeti.UqSl2.hopfPairing_mul_left`, {forward}`TauCeti.UqSl2.hopfPairing_one_left`: the
+  four Hopf pairing equations.
+* {forward}`TauCeti.UqSl2.hopfPairing_antipode`: compatibility with the antipodes.
+* {forward}`TauCeti.UqSl2.hopfPairing_star_left`, {forward}`TauCeti.UqSl2.hopfPairing_star_right`:
+  compatibility with the compact involutions, including the orthonormal normalization for positive
+  real $`q` in {forward}`TauCeti.UqSl2.hopfPairing_star_left_normalized` and
+  {forward}`TauCeti.UqSl2.hopfPairing_star_right_normalized`.
+* {forward}`TauCeti.UqSl2.eq_hopfPairing`: uniqueness of the pairing.
 
 ## Implementation notes
 
-The pairing is built as an algebra map from `O_q(SL₂)` into the convolution algebra of linear
-functionals on `U_q(sl₂)`, sending `u_ij` to the coefficient functional `x ↦ ρ(x)_ij`. The
-defining relations of `O_q(SL₂)` hold for these functionals because the vector `v₀ ⊗ v₁ - q v₁
-⊗ v₀` of `ℂ² ⊗ ℂ²` and the functional with the same coordinates are invariant under `(ρ ⊗ ρ) ∘
-Δ`. The vector's coordinates are taken from `ladderTensorSquareCup` via
-`ladderTensorSquareBasis_repr_ladderTensorSquareCup`. The products of two coefficient functionals
-are the
-entries of
-`(ρ ⊗ ρ)(Δ x)`, and the two invariance statements, read entry by entry, are four relations
-each, which together give the seven relations of `O_q(SL₂)`. The equations on the `U_q(sl₂)`
-side then hold on the generators of `O_q(SL₂)` by multiplicativity of `ρ` and its antipode
-formula, and extend because both sides are algebra maps (respectively anti-multiplicative) in
-`f`.
+The pairing is built as an algebra map from $`O_q(\operatorname{SL}_2)` into the convolution algebra
+of linear functionals on $`U_q(sl_2)`, sending $`u_{ij}` to the coefficient functional
+$`x \mapsto \rho(x)_{ij}`. The defining relations of $`O_q(\operatorname{SL}_2)` hold for these
+functionals because the vector $`v_0 \otimes v_1 - q\, v_1 \otimes v_0` of
+$`\mathbb{C}^2 \otimes \mathbb{C}^2` and the functional with the same coordinates are invariant
+under $`(\rho \otimes \rho) \circ \Delta`. The vector's coordinates are taken from
+{forward_lean (ns := TauCeti.UqSl2)}`ladderTensorSquareCup` via
+{name (full := TauCeti.UqSl2.ladderTensorSquareBasis_repr_ladderTensorSquareCup)}`ladderTensorSquareBasis_repr_ladderTensorSquareCup`.
+The products of two coefficient functionals are the entries of $`(\rho \otimes \rho)(\Delta x)`, and
+the two invariance statements, read entry by entry, are four relations each, which together give the
+seven relations of $`O_q(\operatorname{SL}_2)`. The equations on the $`U_q(sl_2)` side then hold on
+the generators of $`O_q(\operatorname{SL}_2)` by multiplicativity of $`\rho` and its antipode
+formula, and extend because both sides are algebra maps (respectively anti-multiplicative) in $`f`.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Chapter 4, for the dual pairing of `U_q(sl₂)` and `O(SL_q(2))`.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Section VII.4, for the duality
-  between `U_q(sl₂)` and `SL_q(2)`.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Chapter 4, for the dual pairing of $`U_q(sl_2)` and $`O(\operatorname{SL}_q(2))`.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Section VII.4, for the duality
+  between $`U_q(sl_2)` and $`\operatorname{SL}_q(2)`.
 -/
 
 public section
@@ -95,7 +107,7 @@ namespace TauCeti.UqSl2
 
 variable {q : ℂ} (hq : q - q⁻¹ ≠ 0) (β : ℂˣ)
 
-/-- The matrix coefficient `x ↦ ρ(x)_ij` of the fundamental representation. -/
+/-- The matrix coefficient $`x \mapsto \rho(x)_{ij}` of the fundamental representation. -/
 private noncomputable def coeff (i j : Fin 2) : WithConv (UqSl2 q →ₗ[ℂ] ℂ) :=
   toConv (Matrix.entryLinearMap ℂ ℂ i j ∘ₗ (fundamentalRep q hq β).toLinearMap)
 
@@ -104,8 +116,8 @@ private theorem coeff_apply (i j : Fin 2) (x : UqSl2 q) :
 
 variable [Fact (q ≠ 0)]
 
-/-- The tensor square `x ↦ (ρ ⊗ ρ)(Δ x)` of the fundamental representation, as `4 × 4` matrices
-indexed by `Fin 2 × Fin 2`. -/
+/-- The tensor square $`x \mapsto (\rho \otimes \rho)(\Delta x)` of the fundamental representation,
+as $`4 \times 4` matrices indexed by {lean}`Fin 2 × Fin 2`. -/
 private noncomputable def tensorRep : UqSl2 q →ₐ[ℂ] Matrix (Fin 2 × Fin 2) (Fin 2 × Fin 2) ℂ :=
   (Algebra.TensorProduct.lmul' ℂ (S := ℂ)).mapMatrix.comp <|
     (Matrix.kroneckerTMulAlgEquiv (Fin 2) (Fin 2) ℂ ℂ ℂ ℂ).toAlgHom.comp <|
@@ -121,7 +133,7 @@ private theorem tensorRep_apply (x : UqSl2 q) (i k j l : Fin 2) :
   | tmul y z => simp [coeff_apply]
   | add s t hs ht => simp_all
 
-/-- `v₀ ⊗ v₁ - q v₁ ⊗ v₀` is an invariant vector of the tensor square. -/
+/-- $`v_0 \otimes v_1 - q v_1 \otimes v_0` is an invariant vector of the tensor square. -/
 private theorem tensorRep_mulVec_cup (x : UqSl2 q) :
     tensorRep hq β x *ᵥ (⇑((ladderTensorSquareBasis q).repr (ladderTensorSquareCup q))) =
       Coalgebra.counit (R := ℂ) x •
@@ -139,8 +151,8 @@ private theorem tensorRep_mulVec_cup (x : UqSl2 q) :
       mul_comm]
   | add x y hx hy => rw [map_add, Matrix.add_mulVec, hx, hy, map_add, add_smul]
 
-/-- The functional with the coordinates of `v₀ ⊗ v₁ - q v₁ ⊗ v₀` is invariant for the tensor
-square. -/
+/-- The functional with the coordinates of $`v_0 \otimes v_1 - q v_1 \otimes v_0` is invariant for
+the tensor square. -/
 private theorem cup_vecMul_tensorRep (x : UqSl2 q) :
     (⇑((ladderTensorSquareBasis q).repr (ladderTensorSquareCup q))) ᵥ* tensorRep hq β x =
       Coalgebra.counit (R := ℂ) x •
@@ -183,14 +195,14 @@ private theorem coeff_relation_of_cap (j l : Fin 2) :
     LinearMap.convAlgebraMap_apply, ladderTensorSquareBasis_repr_ladderTensorSquareCup]
   fin_cases j <;> fin_cases l <;> simp at h ⊢ <;> linear_combination h
 
-/-- The coefficient functionals of `b` and `c` commute. -/
+/-- The coefficient functionals of $`b` and $`c` commute. -/
 private theorem coeff_b_mul_coeff_c :
     coeff hq β 0 1 * coeff hq β 1 0 = coeff hq β 1 0 * coeff hq β 0 1 := by
   have h := (coeff_relation_of_cup hq β 0 1).trans (coeff_relation_of_cap hq β 0 1).symm
   have hq0 : q ≠ 0 := Fact.out
   simpa [smul_smul, hq0] using congrArg (q⁻¹ • ·) (sub_right_injective h)
 
-/-- The coefficient functionals satisfy the defining relations of `O_q(SL₂)`. -/
+/-- The coefficient functionals satisfy the defining relations of $`O_q(\operatorname{SL}_2)`. -/
 private noncomputable def pairingTuple : OqSL2.GeneratorTuple q (WithConv (UqSl2 q →ₗ[ℂ] ℂ)) where
   a := coeff hq β 0 0
   b := coeff hq β 0 1
@@ -222,8 +234,8 @@ private noncomputable def pairingTuple : OqSL2.GeneratorTuple q (WithConv (UqSl2
     simpa [ladderTensorSquareBasis_repr_ladderTensorSquareCup] using
       coeff_relation_of_cup hq β 0 1
 
-/-- The algebra map `f ↦ ⟨·, f⟩` from `O_q(SL₂)` to the convolution algebra of functionals on
-`U_q(sl₂)`. -/
+/-- The algebra map $`f \mapsto \langle\cdot, f\rangle` from $`O_q(\operatorname{SL}_2)` to the
+convolution algebra of functionals on $`U_q(sl_2)`. -/
 private noncomputable def pairingAlgHom : OqSL2 q →ₐ[ℂ] WithConv (UqSl2 q →ₗ[ℂ] ℂ) :=
   OqSL2.lift (pairingTuple hq β)
 
@@ -231,9 +243,11 @@ private theorem pairingAlgHom_fundamentalMatrix (i j : Fin 2) :
     pairingAlgHom hq β (OqSL2.fundamentalMatrix q i j) = coeff hq β i j := by
   fin_cases i <;> fin_cases j <;> simp [pairingAlgHom, pairingTuple]
 
-/-- **The Hopf pairing of `U_q(sl₂)` and `O_q(SL₂)`** for `q - q⁻¹ ≠ 0` and a unit `β`: the
-bilinear form with `⟨x, u_ij⟩ = ρ(x)_ij` on the fundamental matrix `u` of `O_q(SL₂)`, where
-`ρ = fundamentalRep q hq β`, which satisfies the Hopf pairing equations. -/
+/-- *The Hopf pairing of $`U_q(sl_2)` and $`O_q(\operatorname{SL}_2)`* for $`q - q^{-1} \ne 0` and a
+unit {lean}`β`: the bilinear form with $`\langle x, u_{ij}\rangle = \rho(x)_{ij}` on the fundamental
+matrix $`u` of $`O_q(\operatorname{SL}_2)`, where
+$`\rho = \operatorname{fundamentalRep}(q, hq, \beta)`, which satisfies the Hopf pairing equations.
+-/
 noncomputable def hopfPairing : UqSl2 q →ₗ[ℂ] OqSL2 q →ₗ[ℂ] ℂ :=
   ((WithConv.linearEquiv ℂ (UqSl2 q →ₗ[ℂ] ℂ)).toLinearMap ∘ₗ
     (pairingAlgHom hq β).toLinearMap).flip
@@ -244,50 +258,51 @@ private theorem flip_hopfPairing (f : OqSL2 q) :
 private theorem hopfPairing_apply (x : UqSl2 q) (f : OqSL2 q) :
     hopfPairing hq β x f = pairingAlgHom hq β f x := (rfl)
 
-/-- The pairing with the fundamental matrix of `O_q(SL₂)` is the fundamental representation:
-`⟨x, u_ij⟩ = ρ(x)_ij`. -/
+/-- The pairing with the fundamental matrix of $`O_q(\operatorname{SL}_2)` is the fundamental
+representation: $`\langle x, u_{ij}\rangle = \rho(x)_{ij}`. -/
 theorem hopfPairing_fundamentalMatrix (x : UqSl2 q) (i j : Fin 2) :
     hopfPairing hq β x (OqSL2.fundamentalMatrix q i j) = fundamentalRep q hq β x i j := by
   rw [hopfPairing_apply, pairingAlgHom_fundamentalMatrix, coeff_apply]
 
-/-- `⟨x, a⟩ = ρ(x)_00`. -/
+/-- $`\langle x, a\rangle = \rho(x)_{00}`. -/
 @[simp]
 theorem hopfPairing_a (x : UqSl2 q) :
     hopfPairing hq β x (OqSL2.a q) = fundamentalRep q hq β x 0 0 := by
   simpa using hopfPairing_fundamentalMatrix hq β x 0 0
 
-/-- `⟨x, b⟩ = ρ(x)_01`. -/
+/-- $`\langle x, b\rangle = \rho(x)_{01}`. -/
 @[simp]
 theorem hopfPairing_b (x : UqSl2 q) :
     hopfPairing hq β x (OqSL2.b q) = fundamentalRep q hq β x 0 1 := by
   simpa using hopfPairing_fundamentalMatrix hq β x 0 1
 
-/-- `⟨x, c⟩ = ρ(x)_10`. -/
+/-- $`\langle x, c\rangle = \rho(x)_{10}`. -/
 @[simp]
 theorem hopfPairing_c (x : UqSl2 q) :
     hopfPairing hq β x (OqSL2.c q) = fundamentalRep q hq β x 1 0 := by
   simpa using hopfPairing_fundamentalMatrix hq β x 1 0
 
-/-- `⟨x, d⟩ = ρ(x)_11`. -/
+/-- $`\langle x, d\rangle = \rho(x)_{11}`. -/
 @[simp]
 theorem hopfPairing_d (x : UqSl2 q) :
     hopfPairing hq β x (OqSL2.d q) = fundamentalRep q hq β x 1 1 := by
   simpa using hopfPairing_fundamentalMatrix hq β x 1 1
 
-/-- `⟨x, 1⟩ = ε(x)`. -/
+/-- $`\langle x, 1\rangle = \varepsilon(x)`. -/
 @[simp]
 theorem hopfPairing_one_right (x : UqSl2 q) :
     hopfPairing hq β x 1 = Coalgebra.counit (R := ℂ) x := by
   rw [hopfPairing_apply, map_one, LinearMap.convOne_apply, Algebra.algebraMap_self_apply]
 
-/-- **The right pairing equation** `⟨x, f g⟩ = ∑ ⟨x₍₁₎, f⟩ ⟨x₍₂₎, g⟩`: the pairing turns the
-multiplication of `O_q(SL₂)` into the coproduct of `U_q(sl₂)`. -/
+/-- *The right pairing equation*
+$`\langle x, f g\rangle = \sum \langle x_{(1)}, f\rangle \langle x_{(2)}, g\rangle`: the pairing
+turns the multiplication of $`O_q(\operatorname{SL}_2)` into the coproduct of $`U_q(sl_2)`. -/
 theorem hopfPairing_mul_right (x : UqSl2 q) (f g : OqSL2 q) :
     hopfPairing hq β x (f * g) = LinearMap.mul' ℂ ℂ (TensorProduct.map
       ((hopfPairing hq β).flip f) ((hopfPairing hq β).flip g) (Coalgebra.comul x)) := by
   rw [hopfPairing_apply, map_mul, LinearMap.convMul_apply, flip_hopfPairing, flip_hopfPairing]
 
-/-- `⟨1, f⟩ = ε(f)`. -/
+/-- $`\langle1, f\rangle = \varepsilon(f)`. -/
 @[simp]
 theorem hopfPairing_one_left (f : OqSL2 q) :
     hopfPairing hq β 1 f = Coalgebra.counit (R := ℂ) f := by
@@ -302,10 +317,10 @@ theorem hopfPairing_one_left (f : OqSL2 q) :
 
 /-! ### The left pairing equation -/
 
-/-- Transposed multiplication `φ ↦ (x ⊗ y ↦ φ (x * y))` after the pairing algebra map is the
-exterior product of the pairing on the two tensor legs of the coproduct. Both sides are algebra
-maps out of `O_q(SL₂)`, so it suffices to compare them on the fundamental matrix, where the
-identity is multiplicativity of the fundamental representation. -/
+/-- Transposed multiplication $`\varphi \mapsto (x \otimes y \mapsto \varphi(x y))` after the
+pairing algebra map is the exterior product of the pairing on the two tensor legs of the coproduct.
+Both sides are algebra maps out of $`O_q(\operatorname{SL}_2)`, so it suffices to compare them on
+the fundamental matrix, where the identity is multiplicativity of the fundamental representation. -/
 private theorem convolutionDelta_pairingAlgHom (f : OqSL2 q) :
     TauCeti.Bialgebra.convolutionDelta ℂ ℂ (UqSl2 q) (pairingAlgHom hq β f) =
       mulTensorAlgHom
@@ -325,8 +340,9 @@ private theorem convolutionDelta_pairingAlgHom (f : OqSL2 q) :
     exact OqSL2.hom_ext_fundamentalMatrix key
   exact congrArg (· f) hT
 
-/-- **The left pairing equation** `⟨x y, f⟩ = ∑ ⟨x, f₍₁₎⟩ ⟨y, f₍₂₎⟩`: the pairing turns the
-multiplication of `U_q(sl₂)` into the coproduct of `O_q(SL₂)`. -/
+/-- *The left pairing equation*
+$`\langle x y, f\rangle = \sum \langle x, f_{(1)}\rangle \langle y, f_{(2)}\rangle`: the pairing
+turns the multiplication of $`U_q(sl_2)` into the coproduct of $`O_q(\operatorname{SL}_2)`. -/
 theorem hopfPairing_mul_left (x y : UqSl2 q) (f : OqSL2 q) :
     hopfPairing hq β (x * y) f = LinearMap.mul' ℂ ℂ (TensorProduct.map
       (hopfPairing hq β x) (hopfPairing hq β y) (Coalgebra.comul f)) := by
@@ -340,7 +356,7 @@ theorem hopfPairing_mul_left (x y : UqSl2 q) (f : OqSL2 q) :
 
 /-! ### The antipode -/
 
-/-- The pairing intertwines the antipodes: `⟨S x, f⟩ = ⟨x, S f⟩`. -/
+/-- The pairing intertwines the antipodes: $`\langle S x, f\rangle = \langle x, S f\rangle`. -/
 theorem hopfPairing_antipode (x : UqSl2 q) (f : OqSL2 q) :
     hopfPairing hq β (HopfAlgebra.antipode ℂ x) f =
       hopfPairing hq β x (HopfAlgebra.antipode ℂ f) := by
@@ -359,8 +375,8 @@ theorem hopfPairing_antipode (x : UqSl2 q) (f : OqSL2 q) :
 
 /-! ### Compatibility with the compact star structures -/
 
-/-- For a unitary normalization of the fundamental representation, the Hopf pairing
-intertwines the compact involutions by `⟨x*, f⟩ = conj ⟨x, S(f)*⟩`. -/
+/-- For a unitary normalization of the fundamental representation, the Hopf pairing intertwines the
+compact involutions by $`\langle x^*, f\rangle = \overline{\langle x, S(f)^*\rangle}`. -/
 theorem hopfPairing_star_left [Fact (IsSelfAdjoint q)]
     (hβ : star (β : ℂ) = q⁻¹ * (β : ℂ)⁻¹) (x : UqSl2 q) (f : OqSL2 q) :
     hopfPairing hq β (star x) f =
@@ -385,7 +401,7 @@ theorem hopfPairing_star_left [Fact (IsSelfAdjoint q)]
   | add f g hf hg => simp only [map_add, star_add, hf, hg]
 
 /-- The star identity with the involution on the coordinate algebra:
-`⟨x, f*⟩ = conj ⟨S(x)*, f⟩`. -/
+$`\langle x, f^*\rangle = \overline{\langle S(x)^*, f\rangle}`. -/
 theorem hopfPairing_star_right [Fact (IsSelfAdjoint q)]
     (hβ : star (β : ℂ) = q⁻¹ * (β : ℂ)⁻¹) (x : UqSl2 q) (f : OqSL2 q) :
     hopfPairing hq β x (star f) =
@@ -393,7 +409,7 @@ theorem hopfPairing_star_right [Fact (IsSelfAdjoint q)]
   rw [hopfPairing_star_left hq β hβ, star_star, hopfPairing_antipode,
     ← HopfAlgebra.antipode_star_antipode_star (R := ℂ) (star f), star_star]
 
-/-- For positive real `q` and the orthonormal normalization `β = q^(-1/2)`,
+/-- For positive real {lean}`q` and the orthonormal normalization $`\beta = q^{-1/2}`,
 the Hopf pairing respects the compact involutions. -/
 theorem hopfPairing_star_left_normalized {q : ℝ} (hq : 0 < q) (hd : q - q⁻¹ ≠ 0)
     (x : UqSl2 (q : ℂ)) (f : OqSL2 (q : ℂ)) :
@@ -408,7 +424,7 @@ theorem hopfPairing_star_left_normalized {q : ℝ} (hq : 0 < q) (hd : q - q⁻¹
   let : Fact ((q : ℂ) ≠ 0) := ⟨by exact_mod_cast hq.ne'⟩
   exact hopfPairing_star_left _ _ (Complex.star_mk0_inv_sqrt hq) x f
 
-/-- For positive real `q` and the orthonormal normalization `β = q^(-1/2)`,
+/-- For positive real {lean}`q` and the orthonormal normalization $`\beta = q^{-1/2}`,
 the star identity with the involution on the coordinate algebra. -/
 theorem hopfPairing_star_right_normalized {q : ℝ} (hq : 0 < q) (hd : q - q⁻¹ ≠ 0)
     (x : UqSl2 (q : ℂ)) (f : OqSL2 (q : ℂ)) :
@@ -425,9 +441,11 @@ theorem hopfPairing_star_right_normalized {q : ℝ} (hq : 0 < q) (hd : q - q⁻�
 
 /-! ### Uniqueness -/
 
-/-- **Uniqueness of the pairing**: a bilinear form satisfying the right pairing equations
-`⟨x, 1⟩ = ε(x)` and `⟨x, f g⟩ = ∑ ⟨x₍₁₎, f⟩ ⟨x₍₂₎, g⟩`, with `⟨x, u_ij⟩ = ρ(x)_ij` on the
-fundamental matrix, is `hopfPairing hq β`. -/
+/-- *Uniqueness of the pairing*: a bilinear form satisfying the right pairing equations
+$`\langle x, 1\rangle = \varepsilon(x)` and
+$`\langle x, f g\rangle = \sum \langle x_{(1)}, f\rangle \langle x_{(2)}, g\rangle`, with
+$`\langle x, u_{ij}\rangle = \rho(x)_{ij}` on the fundamental matrix, is {lean}`hopfPairing hq β`.
+-/
 theorem eq_hopfPairing {P : UqSl2 q →ₗ[ℂ] OqSL2 q →ₗ[ℂ] ℂ}
     (hone : ∀ x, P x 1 = Coalgebra.counit (R := ℂ) x)
     (hmul : ∀ x f g, P x (f * g) =

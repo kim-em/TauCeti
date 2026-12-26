@@ -8,6 +8,8 @@ module
 public import TauCeti.LinearAlgebra.PiTensorProduct.Contraction
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Symplectic.Basic
 
+set_option doc.verso true
+
 /-!
 # Symplectic harmonic tensors
 
@@ -22,12 +24,14 @@ orthogonal factors are harmonic; in particular every pure power is harmonic. The
 supply the traceless parts used in the symplectic Weyl construction and the trace filtration.
 No irreducibility or splitting of that filtration is asserted here.
 
-The definition parallels `TauCeti.harmonicTensors`, but uses the contraction maps themselves,
-so it needs neither a nonzero dimension nor an invertible loop value.
+The definition parallels
+{name (scope := "TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Harmonic")}`TauCeti.harmonicTensors`,
+but uses the contraction maps themselves, so it needs neither a nonzero dimension nor an invertible
+loop value.
 
 ## References
 
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), Chapter 10.
 -/
 

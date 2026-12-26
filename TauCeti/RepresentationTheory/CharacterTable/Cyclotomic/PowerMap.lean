@@ -9,19 +9,21 @@ public import TauCeti.LinearAlgebra.End.FiniteOrder
 public import Mathlib.RepresentationTheory.Character
 public import TauCeti.RingTheory.Cyclotomic.Basic
 
+set_option doc.verso true
+
 /-!
 # Power maps on exact cyclotomic character values
 
-When `g ^ e = 1` (equivalently, the order of `g` divides `e`), an exact cyclotomic integer
-in `Cyclotomic e` representing `χ(g)` can be evaluated at another primitive root. Replacing the
-distinguished root by its `n`-th power gives `χ(g ^ n)`. This formulation uses ring homomorphisms
-from the exact integer ring, so it applies before extending them to fields.
-It supplies the power-map identity needed to align modular residues for cyclotomic lifting.
+When $`g^e = 1` (equivalently, the order of $`g` divides $`e`), an exact cyclotomic integer in
+$`\operatorname{Cyclotomic}(e)` representing $`\chi(g)` can be evaluated at another primitive root.
+Replacing the distinguished root by its $`n`-th power gives $`\chi(g^n)`. This formulation uses ring
+homomorphisms from the exact integer ring, so it applies before extending them to fields. It
+supplies the power-map identity needed to align modular residues for cyclotomic lifting.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, §12.4.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Lemma 9.16.
+* J.-P. Serre, _Linear Representations of Finite Groups_, §12.4.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Lemma 9.16.
 -/
 
 public section
@@ -32,8 +34,9 @@ open TauCeti Module
 
 variable {G V : Type*} [Monoid G] [AddCommGroup V] [Module ℂ V] {e : ℕ} [NeZero e]
 
-/-- Evaluating an exact cyclotomic character value at the `n`-th power of the distinguished
-root gives the character value at `g ^ n`, provided `g ^ e = 1` (the order of `g` divides `e`). -/
+/-- Evaluating an exact cyclotomic character value at the {lean}`n`-th power of the distinguished
+root gives the character value at $`g^n`, provided $`g^e = 1` (the order of {lean}`g` divides
+{lean}`e`). -/
 theorem map_cyclotomic_character_eq_character_pow (ρ : Representation ℂ G V)
     {g : G} (hg : g ^ e = 1) {x : Cyclotomic e}
     (hx : Cyclotomic.complexEmbedding x = ρ.character g)

@@ -7,6 +7,9 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.EigenvectorSearch
 public import TauCeti.RepresentationTheory.CharacterTable.Specification
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exact certificates for character tables
@@ -17,31 +20,33 @@ ordinary table over a commutative ring with a chosen conjugation are certified b
 identities: normalized common eigenrows, positive degrees of the right total size,
 central-to-ordinary conversion, and Hermitian row orthogonality.
 
-The certificate is executable whenever equality in the coefficient ring is decidable.  Its
-soundness theorem is stated for a ring homomorphism to `ℂ` that preserves `star`; consequently the
-same proof serves both the integer-valued stage and the exact cyclotomic stage.
+The certificate is executable whenever equality in the coefficient ring is decidable. Its soundness
+theorem is stated for a ring homomorphism to $`\mathbb{C}` that preserves {name}`star`; consequently
+the same proof serves both the integer-valued stage and the exact cyclotomic stage.
 
 ## Main definitions
 
-* `TauCeti.ClassData.IsExactCharacterTableSpec`: an exact numbered certificate over a
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec`: an exact numbered certificate over a
   commutative ring with a chosen conjugation operation.
-* `TauCeti.ClassData.exactCharacterTableChecker`: its executable Boolean checker.
+* {forward}`TauCeti.ClassData.exactCharacterTableChecker`: its executable Boolean checker.
 
 ## Main result
 
-* `TauCeti.ClassData.IsExactCharacterTableSpec.isCharacterTableSpec`: a certified exact table
-  maps to the complex character-table specification under any star-preserving ring homomorphism.
-* `TauCeti.ClassData.IsExactCharacterTableSpec.sum_characterDegree_eq_sum_degree`: its supplied
-  degree vector sums to the character degrees of the group.
-* `TauCeti.ClassData.IsExactCharacterTableSpec.exists_equiv_characterTable`: the rows of the
-  character table, numbered along a certified exact table, with their values and degrees.
-* `TauCeti.ClassData.IsExactCharacterTableSpec.irreducibleCharacters_eq_range`: the irreducible
-  characters are the mapped rows of a certified exact table, read through the class numbering.
-* `TauCeti.ClassData.IsExactCharacterTableSpec.map_central_injective`: central rows remain
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec.isCharacterTableSpec`: a certified exact
+  table maps to the complex character-table specification under any star-preserving ring
+  homomorphism.
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec.sum_characterDegree_eq_sum_degree`: its
+  supplied degree vector sums to the character degrees of the group.
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec.exists_equiv_characterTable`: the rows of
+  the character table, numbered along a certified exact table, with their values and degrees.
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec.irreducibleCharacters_eq_range`: the
+  irreducible characters are the mapped rows of a certified exact table, read through the class
+  numbering.
+* {forward}`TauCeti.ClassData.IsExactCharacterTableSpec.map_central_injective`: central rows remain
   distinct under maps to rings without zero divisors in which the group order is nonzero.
 
-The certificate follows J. D. Dixon, *High speed computation of group characters*, Numer. Math.
-10 (1967), 446--450, and G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic
+The certificate follows J. D. Dixon, _High speed computation of group characters_, Numer. Math.
+10 (1967), 446--450, and G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic
 Comput. 9 (1990), 601--606.
 -/
 
@@ -59,12 +64,13 @@ variable {G : Type u} [Group G] [Fintype G] [DecidableEq G]
 variable (d : ClassData G)
 variable {R : Type v} [CommRing R]
 
-/-- **An exact certificate for a numbered character table over a commutative ring.**
+/-- *An exact certificate for a numbered character table over a commutative ring.*
 
-`omega` is the central-character table, `table` is the ordinary table, and `degree` gives their
-common row indexing of the character degrees.  The `conj` argument is the exact operation that
-maps to complex conjugation: it specializes to the identity over `ℤ` and to exact cyclotomic
-conjugation over a cyclotomic coefficient ring. -/
+{lean}`omega` is the central-character table, {name (scope := "scripts.DocRoles")}`table` is the
+ordinary table, and {lean}`degree` gives their common row indexing of the character degrees. The
+{lean}`conj` argument is the exact operation that maps to complex conjugation: it specializes to the
+identity over $`\mathbb{Z}` and to exact cyclotomic conjugation over a cyclotomic coefficient ring.
+-/
 structure IsExactCharacterTableSpec
     (conj : R → R)
     (omega table : Matrix (Fin d.numClasses) (Fin d.numClasses) R)
@@ -227,7 +233,7 @@ private theorem central_eigen_map (f : R →+* ℂ) (i : Fin d.numClasses) :
   (h.central_eigen i).map f
 
 /-- The normalized row of the mapped ordinary table is the corresponding mapped central row,
-with both transported from the numbering of `d` to conjugacy classes. -/
+with both transported from the numbering of {lean}`d` to conjugacy classes. -/
 theorem centralCharacterRow_reindexTableOfMap (f : R →+* ℂ)
     (i : Fin (Nat.card (ConjClasses G))) :
     centralCharacterRow (d.reindexTableOfMap f table) i =
@@ -279,8 +285,8 @@ private theorem row_orthonormal_reindexTableOfMap (f : R →+* ℂ)
   rw [if_congr hij rfl rfl]
   split_ifs <;> simp [hG]
 
-/-- **A certified exact table satisfies the complex character-table specification after mapping
-through a star-preserving ring homomorphism.** -/
+/-- *A certified exact table satisfies the complex character-table specification after mapping
+through a star-preserving ring homomorphism.* -/
 theorem isCharacterTableSpec (f : R →+* ℂ) (hf : ∀ x, f (conj x) = star (f x)) :
     IsCharacterTableSpec G (d.reindexTableOfMap f table) where
   exists_degree i := by
@@ -301,8 +307,8 @@ theorem isCharacterTableSpec (f : R →+* ℂ) (hf : ∀ x, f (conj x) = star (f
     exact (d.isModularEigenrow_iff_isClassEigenrow _).mp
       (h.central_eigen_map f ((finCongr d.numClasses_eq_card_conjClasses).symm i))
 
-/-- **The supplied degree vector of a certified exact table sums to the sum of the character
-degrees of `G`.** -/
+/-- *The supplied degree vector of a certified exact table sums to the sum of the character
+degrees of {lean}`G`.* -/
 theorem sum_characterDegree_eq_sum_degree (f : R →+* ℂ)
     (hf : ∀ x, f (conj x) = star (f x)) :
     ∑ i, characterDegree ℂ (G := G) i = ∑ j, degree j := by
@@ -316,19 +322,21 @@ theorem sum_characterDegree_eq_sum_degree (f : R →+* ℂ)
   rw [hcol] at key
   exact_mod_cast key.symm
 
-/-- **The rows of a certified exact table are the irreducible characters** of `G`: for a
-star-preserving ring homomorphism `f` to `ℂ`, the irreducible complex characters are exactly the
-functions `g ↦ f (table i (d.index g))`. -/
+/-- *The rows of a certified exact table are the irreducible characters* of {lean}`G`: for a
+star-preserving ring homomorphism {lean}`f` to $`\mathbb{C}`, the irreducible complex characters are
+exactly the functions $`g \mapsto f(\operatorname{table}(i, \operatorname{index}_d(g)))`. -/
 theorem irreducibleCharacters_eq_range (f : R →+* ℂ) (hf : ∀ x, f (conj x) = star (f x)) :
     irreducibleCharacters ℂ G = Set.range fun i g => f (table i (d.index g)) := by
   rw [(h.isCharacterTableSpec f hf).irreducibleCharacters_eq_range,
     ← (finCongr d.numClasses_eq_card_conjClasses).surjective.range_comp]
   simp [Function.comp_def, ClassData.equivConjClasses_symm_apply]
 
-/-- **The rows of the character table, numbered along a certified exact table**: for a
-star-preserving ring homomorphism `f` to `ℂ`, some bijection `τ` from the numbering of `d` to the
-rows of `TauCeti.characterTable` sends each row `j` of `table` to a row of the character table whose
-value at `g` is `f (table j (d.index g))` and whose degree is `degree j`. -/
+/-- *The rows of the character table, numbered along a certified exact table*: for a star-preserving
+ring homomorphism {lean}`f` to $`\mathbb{C}`, some bijection $`\tau` from the numbering of {lean}`d`
+to the rows of {name}`TauCeti.characterTable` sends each row $`j` of
+{name (scope := "scripts.DocRoles")}`table` to a row of the character table whose value at $`g` is
+$`f(\operatorname{table}(j, \operatorname{index}_d(g)))` and whose degree is
+$`\operatorname{degree}(j)`. -/
 theorem exists_equiv_characterTable (f : R →+* ℂ) (hf : ∀ x, f (conj x) = star (f x)) :
     ∃ τ : Fin d.numClasses ≃ Fin (Nat.card (ConjClasses G)),
       (∀ j g, characterTable ℂ G (τ j) (ConjClasses.mk g) = f (table j (d.index g))) ∧

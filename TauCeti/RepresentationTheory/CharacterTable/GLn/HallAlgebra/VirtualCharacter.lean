@@ -14,48 +14,58 @@ import TauCeti.Data.Fin.Basic
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabolic.Induction
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Torus.Induction
 import TauCeti.RepresentationTheory.Induction.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The virtual-character subring of the Hall algebra of `GL_n(k)`
+# The virtual-character subring of the Hall algebra of $`\operatorname{GL}_n(k)`
 
-For a finite field `k`, the elements `F : TauCeti.HallAlgebra k` whose restriction
-`(F.toClassFunction (Fin m)).val` lies in `TauCeti.virtualCharacters ℂ (GL (Fin m) k)` for every
-`m : ℕ` form a subring `TauCeti.HallAlgebra.virtualCharSubring k` of `TauCeti.HallAlgebra k`.
+For a finite field $`k`, the elements $`F \in \operatorname{HallAlgebra}(k)` whose restriction
+$`\operatorname{toClassFunction}(F, \operatorname{Fin}(m))` lies in
+$`\operatorname{virtualCharacters}(\mathbb{C}, \operatorname{GL}(\operatorname{Fin}(m), k))`
+for every $`m : \mathbb{N}` form a subring {forward}`TauCeti.HallAlgebra.virtualCharSubring` $`k` of
+{name}`TauCeti.HallAlgebra` $`k`.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.virtualCharSubring`: subring of virtual-character elements.
+* {forward}`TauCeti.HallAlgebra.virtualCharSubring`: subring of virtual-character elements.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.toClassFunction_rankPart_mul_rankPart_mem_virtualCharacters`,
-  `TauCeti.HallAlgebra.mem_virtualCharSubring_iff`,
-  `TauCeti.HallAlgebra.toClassFunction_mem_virtualCharacters`,
-  `TauCeti.HallAlgebra.rankPart_mem_virtualCharSubring`,
-  `TauCeti.HallAlgebra.pointwiseMul_mem_virtualCharSubring`,
-  `TauCeti.HallAlgebra.constOne_mem_virtualCharSubring`,
-  `TauCeti.HallAlgebra.moebius_mem_virtualCharSubring`,
-  `TauCeti.HallAlgebra.greenCuspidal_mem_virtualCharSubring_of_eigenvalueSum_mem`,
-  `MulChar.detChar_mem_virtualCharSubring`,
-  `MulChar.detTwist_mem_virtualCharSubring`,
-  `MulChar.labelChar_mem_virtualCharSubring_of_greenTau_mem`: generators and closure properties.
-* `MulChar.toClassFunction_greenCuspidal_fun_mul_moebius_mem_virtualCharacters`,
-  `MulChar.greenCuspidal_fun_mul_moebius_mem_virtualCharSubring`: virtual-character membership for
-  the pointwise product `C_θ · μ`.
-* `MulChar.greenCuspidal_mem_virtualCharSubring`,
-  `MulChar.eigenvalueSum_mem_virtualCharSubring`,
-  `MulChar.greenTau_mem_virtualCharSubring`,
-  `MulChar.labelChar_mem_virtualCharSubring`: unconditional virtual-character membership of
-  `C_θ`, `β_θ`, `τ_P`, and `Ξ_c` over an algebraically closed extension `K / k`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_rankPart_mul_rankPart_mem_virtualCharacters`,
+  {forward}`TauCeti.HallAlgebra.mem_virtualCharSubring_iff`,
+  {forward}`TauCeti.HallAlgebra.toClassFunction_mem_virtualCharacters`,
+  {forward}`TauCeti.HallAlgebra.rankPart_mem_virtualCharSubring`,
+  {forward}`TauCeti.HallAlgebra.pointwiseMul_mem_virtualCharSubring`,
+  {forward}`TauCeti.HallAlgebra.constOne_mem_virtualCharSubring`,
+  {forward}`TauCeti.HallAlgebra.moebius_mem_virtualCharSubring`,
+  {forward}`TauCeti.HallAlgebra.greenCuspidal_mem_virtualCharSubring_of_eigenvalueSum_mem`,
+  {forward}`MulChar.detChar_mem_virtualCharSubring`,
+  {forward}`MulChar.detTwist_mem_virtualCharSubring`,
+  {forward}`MulChar.labelChar_mem_virtualCharSubring_of_greenTau_mem`: generators and closure
+  properties.
+* {forward}`MulChar.toClassFunction_greenCuspidal_fun_mul_moebius_mem_virtualCharacters`,
+  {forward}`MulChar.greenCuspidal_fun_mul_moebius_mem_virtualCharSubring`: virtual-character
+  membership for the pointwise product $`C_{\theta} \cdot \mu`.
+* {forward}`MulChar.greenCuspidal_mem_virtualCharSubring`,
+  {forward}`MulChar.eigenvalueSum_mem_virtualCharSubring`,
+  {forward}`MulChar.greenTau_mem_virtualCharSubring`,
+  {forward}`MulChar.labelChar_mem_virtualCharSubring`: unconditional virtual-character membership of
+  $`C_{\theta}`, $`\beta_{\theta}`, $`\tau_P`, and $`\Xi_c` over an algebraically closed extension
+  $`K / k`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* Adapted from `src/Lib/LocalGL/Green/HallAlgebra.lean`,
-  `src/Lib/LocalGL/Green/LabelCharacters.lean`, and
-  `src/Lib/LocalGL/Shintani/CosetDescent.lean` (`New.exists_lift_brauerLift`) in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from
+  [src/Lib/LocalGL/Green/HallAlgebra.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/HallAlgebra.lean),
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean),
+  and
+  [src/Lib/LocalGL/Shintani/CosetDescent.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Shintani/CosetDescent.lean)
+  (the source's lemma New.exists_lift_brauerLift) in grh-lean (https://github.com/lsernau/grh-lean,
+  Apache 2.0, Copyright 2026 Anthropic PBC).
 -/
 
 public section
@@ -79,9 +89,9 @@ private theorem toClassFunction_mem_virtualCharacters_of_equiv {F : HallAlgebra 
 
 variable [Finite k]
 
-/-- If `F` restricts to a virtual character on `GL (Fin r) k` and `H` restricts to a virtual
-character on `GL (Fin (m - r)) k`, then `rankPart r F * rankPart (m - r) H` restricts to a
-virtual character on `GL (Fin m) k`. -/
+/-- If {lean}`F` restricts to a virtual character on {lean}`GL (Fin r) k` and {lean}`H` restricts to
+a virtual character on {lean}`GL (Fin (m - r)) k`, then {lean}`rankPart r F * rankPart (m - r) H`
+restricts to a virtual character on {lean}`GL (Fin m) k`. -/
 theorem toClassFunction_rankPart_mul_rankPart_mem_virtualCharacters {F H : HallAlgebra k}
     {r m : ℕ}
     (hF : (F.toClassFunction (Fin r)).val ∈ virtualCharacters ℂ (GL (Fin r) k))
@@ -108,8 +118,8 @@ theorem toClassFunction_rankPart_mul_rankPart_mem_virtualCharacters {F H : HallA
     exact zero_mem _
 
 variable (k) in
-/-- The subring of `HallAlgebra k` of elements restricting to virtual characters on `GL (Fin m) k`
-for every `m : ℕ`. -/
+/-- The subring of {lean}`HallAlgebra k` of elements restricting to virtual characters on
+$`\operatorname{GL}(\operatorname{Fin}(m), k)` for every $`m : \mathbb{N}`. -/
 noncomputable def virtualCharSubring : Subring (HallAlgebra k) where
   carrier := {F | ∀ m : ℕ, (F.toClassFunction (Fin m)).val ∈ virtualCharacters ℂ (GL (Fin m) k)}
   zero_mem' m := by
@@ -138,20 +148,20 @@ noncomputable def virtualCharSubring : Subring (HallAlgebra k) where
     exact AddSubgroup.sum_mem _ fun r _ ↦
       toClassFunction_rankPart_mul_rankPart_mem_virtualCharacters (hF r) (hH (m - r))
 
-/-- Membership criterion for `virtualCharSubring k`. -/
+/-- Membership criterion for {lean}`virtualCharSubring k`. -/
 theorem mem_virtualCharSubring_iff {F : HallAlgebra k} :
     F ∈ virtualCharSubring k ↔
       ∀ m : ℕ, (F.toClassFunction (Fin m)).val ∈ virtualCharacters ℂ (GL (Fin m) k) := Iff.rfl
 
-/-- Elements of `virtualCharSubring k` restrict to virtual characters on `GL n k` for any finite
-index type `n`. -/
+/-- Elements of {lean}`virtualCharSubring k` restrict to virtual characters on {lean}`GL n k` for
+any finite index type {lean}`n`. -/
 theorem toClassFunction_mem_virtualCharacters {F : HallAlgebra k} (hF : F ∈ virtualCharSubring k)
     (n : Type*) [Fintype n] [DecidableEq n] :
     (F.toClassFunction n).val ∈ virtualCharacters ℂ (GL n k) :=
   toClassFunction_mem_virtualCharacters_of_equiv (Fintype.equivFin n)
     (mem_virtualCharSubring_iff.mp hF _)
 
-/-- The rank projection `rankPart d` preserves `virtualCharSubring k`. -/
+/-- The rank projection $`\operatorname{rankPart}(d)` preserves {lean}`virtualCharSubring k`. -/
 theorem rankPart_mem_virtualCharSubring {F : HallAlgebra k} (hF : F ∈ virtualCharSubring k)
     (d : ℕ) : rankPart d F ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -165,7 +175,7 @@ theorem rankPart_mem_virtualCharSubring {F : HallAlgebra k} (hF : F ∈ virtualC
   · rw [toClassFunction_rankPart_of_ne F (Fin m) (by simpa using hmd), Submodule.coe_zero]
     exact zero_mem _
 
-/-- The pointwise (tensor) product preserves `virtualCharSubring k`. -/
+/-- The pointwise (tensor) product preserves {lean}`virtualCharSubring k`. -/
 theorem pointwiseMul_mem_virtualCharSubring {F H : HallAlgebra k}
     (hF : F ∈ virtualCharSubring k) (hH : H ∈ virtualCharSubring k) :
     (fun c : SimilarityClass k ↦ F c * H c : HallAlgebra k) ∈ virtualCharSubring k := by
@@ -178,7 +188,7 @@ theorem pointwiseMul_mem_virtualCharSubring {F H : HallAlgebra k}
   exact mul_mem_virtualCharacters (mem_virtualCharSubring_iff.mp hF m)
     (mem_virtualCharSubring_iff.mp hH m)
 
-/-- The constant function `constOne` lies in `virtualCharSubring k`. -/
+/-- The constant function {name}`constOne` lies in {lean}`virtualCharSubring k`. -/
 @[simp]
 theorem constOne_mem_virtualCharSubring : (constOne : HallAlgebra k) ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -186,7 +196,8 @@ theorem constOne_mem_virtualCharSubring : (constOne : HallAlgebra k) ∈ virtual
   rw [toClassFunction_constOne]
   exact one_mem_virtualCharacters
 
-/-- The Möbius function `moebius = constOne⁻¹` lies in `virtualCharSubring k`. -/
+/-- The Möbius function $`\operatorname{moebius} = \operatorname{constOne}^{-1}` lies in
+{lean}`virtualCharSubring k`. -/
 @[simp]
 theorem moebius_mem_virtualCharSubring : (moebius : HallAlgebra k) ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -203,7 +214,8 @@ theorem moebius_mem_virtualCharSubring : (moebius : HallAlgebra k) ∈ virtualCh
   rw [heq]
   exact mem_virtualCharSubring_iff.mp hS m
 
-/-- If `eigenvalueSum K η` lies in `virtualCharSubring k`, then so does `greenCuspidal K η`. -/
+/-- If $`\operatorname{eigenvalueSum}(K, \eta)` lies in {lean}`virtualCharSubring k`, then so does
+$`\operatorname{greenCuspidal}(K, \eta)`. -/
 theorem greenCuspidal_mem_virtualCharSubring_of_eigenvalueSum_mem {K : Type*} [Field K]
     [Algebra k K] {η : K → ℂ} (hη : (eigenvalueSum K η : HallAlgebra k) ∈ virtualCharSubring k) :
     (greenCuspidal K η : HallAlgebra k) ∈ virtualCharSubring k := by
@@ -221,7 +233,7 @@ open scoped Polynomial
 
 variable {k : Type*} [Field k] [Finite k]
 
-/-- Every determinant character `χ.detChar` lies in `virtualCharSubring k`. -/
+/-- Every determinant character {lean}`χ.detChar` lies in {lean}`virtualCharSubring k`. -/
 @[simp]
 theorem detChar_mem_virtualCharSubring (χ : MulChar k ℂ) : χ.detChar ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -235,14 +247,14 @@ theorem detChar_mem_virtualCharSubring (χ : MulChar k ℂ) : χ.detChar ∈ vir
   rw [heq]
   exact TauCeti.character_mem_virtualCharacters _
 
-/-- Determinant twisting `χ.detTwist` preserves `virtualCharSubring k`. -/
+/-- Determinant twisting {lean}`χ.detTwist` preserves {lean}`virtualCharSubring k`. -/
 theorem detTwist_mem_virtualCharSubring (χ : MulChar k ℂ) {F : HallAlgebra k}
     (hF : F ∈ virtualCharSubring k) : χ.detTwist F ∈ virtualCharSubring k := by
   have heq : χ.detTwist F = (fun c ↦ χ.detChar c * F c) := funext fun c ↦ χ.detTwist_apply F c
   exact heq ▸ pointwiseMul_mem_virtualCharSubring χ.detChar_mem_virtualCharSubring hF
 
-/-- If `greenTau T P ∈ virtualCharSubring k` for every monic irreducible `P : k[X]`, then
-`labelChar T c ∈ virtualCharSubring k` for every `c : k[X]`. -/
+/-- If $`\operatorname{greenTau}(T, P) \in \operatorname{virtualCharSubring}(k)` for every monic
+irreducible $`P : k[X]`, then {lean}`labelChar T c ∈ virtualCharSubring k` for every $`c : k[X]`. -/
 theorem labelChar_mem_virtualCharSubring_of_greenTau_mem {K : Type*} [Field K] [Algebra k K]
     (T : MulChar K ℂ)
     (hT : ∀ P : k[X], P.Monic → Irreducible P → greenTau T P ∈ virtualCharSubring k)
@@ -262,9 +274,10 @@ open Module
 
 variable {K : Type*} [Field K] [Algebra k K]
 
-/-- For a finite field extension `L / k` of degree `m` with a `k`-algebra map `φ : L →ₐ[k] K` and
-a multiplicative character `θ : MulChar K ℂ`, the restriction of `C_θ · μ` to `GL_m(k)` is a
-virtual character (it agrees with a character induced from the nonsplit torus `Lˣ ↪ GL_m(k)`). -/
+/-- For a finite field extension $`L / k` of degree {lean}`m` with a {lean}`k`-algebra map
+{lean}`φ : L →ₐ[k] K` and a multiplicative character {lean}`θ : MulChar K ℂ`, the restriction of
+$`C_{\theta} \cdot \mu` to $`\operatorname{GL}_m(k)` is a virtual character (it agrees with a
+character induced from the nonsplit torus $`L^x \hookrightarrow \operatorname{GL}_m(k)`). -/
 theorem toClassFunction_greenCuspidal_fun_mul_moebius_mem_virtualCharacters {L : Type*} [Field L]
     [Algebra k L] [Finite L] {m : ℕ} (hrank : finrank k L = m) (φ : L →ₐ[k] K)
     (θ : MulChar K ℂ) :
@@ -276,8 +289,8 @@ theorem toClassFunction_greenCuspidal_fun_mul_moebius_mem_virtualCharacters {L :
 
 variable [IsAlgClosed K]
 
-/-- For a multiplicative character `θ : MulChar K ℂ` of an algebraically closed extension `K / k`,
-the pointwise product `C_θ · μ` lies in `virtualCharSubring k`. -/
+/-- For a multiplicative character {lean}`θ : MulChar K ℂ` of an algebraically closed extension
+$`K / k`, the pointwise product $`C_{\theta} \cdot \mu` lies in {lean}`virtualCharSubring k`. -/
 theorem greenCuspidal_fun_mul_moebius_mem_virtualCharSubring (θ : MulChar K ℂ) :
     (fun c ↦ greenCuspidal K θ c * moebius c : HallAlgebra k) ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -289,8 +302,8 @@ theorem greenCuspidal_fun_mul_moebius_mem_virtualCharSubring (θ : MulChar K ℂ
     exact θ.toClassFunction_greenCuspidal_fun_mul_moebius_mem_virtualCharacters
       (FiniteField.finrank_extension k (ringChar k) (m + 1)) IsAlgClosed.lift
 
-/-- Green's cuspidal function `C_θ` of a multiplicative character `θ : MulChar K ℂ` lies in
-`virtualCharSubring k`. -/
+/-- Green's cuspidal function $`C_{\theta}` of a multiplicative character {lean}`θ : MulChar K ℂ`
+lies in {lean}`virtualCharSubring k`. -/
 theorem greenCuspidal_mem_virtualCharSubring (θ : MulChar K ℂ) :
     (greenCuspidal K θ : HallAlgebra k) ∈ virtualCharSubring k := by
   rw [mem_virtualCharSubring_iff]
@@ -304,8 +317,8 @@ theorem greenCuspidal_mem_virtualCharSubring (θ : MulChar K ℂ) :
   rw [congrArg Subtype.val (toClassFunction_eq_neg_of_add_apply_eq_zero hJ0)]
   exact mem_virtualCharSubring_iff.mp (neg_mem hJ) m
 
-/-- **Eigenvalue sums are virtual characters:** for a multiplicative character `θ : MulChar K ℂ`,
-`eigenvalueSum K θ ∈ virtualCharSubring k`. -/
+/-- *Eigenvalue sums are virtual characters:* for a multiplicative character
+{lean}`θ : MulChar K ℂ`, {lean}`eigenvalueSum K θ ∈ virtualCharSubring k`. -/
 theorem eigenvalueSum_mem_virtualCharSubring (θ : MulChar K ℂ) :
     (eigenvalueSum K θ : HallAlgebra k) ∈ virtualCharSubring k := by
   have h : (eigenvalueSum K θ : HallAlgebra k) = -(greenCuspidal K θ * constOne) := by
@@ -313,8 +326,8 @@ theorem eigenvalueSum_mem_virtualCharSubring (θ : MulChar K ℂ) :
   rw [h]
   exact neg_mem (mul_mem θ.greenCuspidal_mem_virtualCharSubring constOne_mem_virtualCharSubring)
 
-/-- Green's cuspidal function `τ_P = greenTau T P` of an irreducible polynomial `P` lies in
-`virtualCharSubring k`. -/
+/-- Green's cuspidal function $`\tau_P = \operatorname{greenTau}(T, P)` of an irreducible polynomial
+{lean}`P` lies in {lean}`virtualCharSubring k`. -/
 theorem greenTau_mem_virtualCharSubring (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P) :
     greenTau T P ∈ virtualCharSubring k := by
   obtain ⟨x, hx⟩ := IsAlgClosed.exists_aeval_eq_zero K P hP.degree_pos.ne'
@@ -323,7 +336,8 @@ theorem greenTau_mem_virtualCharSubring (T : MulChar K ℂ) {P : k[X]} (hP : Irr
   exact zsmul_mem (rankPart_mem_virtualCharSubring
     (T.thetaChar _ _).greenCuspidal_mem_virtualCharSubring P.natDegree) _
 
-/-- Green's class function `Ξ_c = labelChar T c` lies in `virtualCharSubring k`. -/
+/-- Green's class function $`\Xi_c = \operatorname{labelChar}(T, c)` lies in
+{lean}`virtualCharSubring k`. -/
 theorem labelChar_mem_virtualCharSubring (T : MulChar K ℂ) (c : k[X]) :
     labelChar T c ∈ virtualCharSubring k :=
   T.labelChar_mem_virtualCharSubring_of_greenTau_mem

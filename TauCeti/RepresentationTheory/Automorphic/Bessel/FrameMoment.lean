@@ -8,6 +8,8 @@ module
 public import Mathlib.Algebra.Order.BigOperators.Ring.Finset
 public import Mathlib.Basic.Real.Basic
 
+set_option doc.verso true
+
 /-!
 # Frame-mass bounds in the Bessel second moment
 
@@ -16,10 +18,11 @@ level residue space. The same factor occurs in the exact number of source classe
 this count converts the corrected mass comparison into bounds for the two weighted frame
 terms of the second moment, with no additional loss in the error factor.
 
-The normalization is that of `New.Data.card_mul_prod_frameMass_le` in
-[lsernau/grh-lean, `New/Spanning/Unfolding/FillingAdmissible.lean`][short-proof].
+The normalization is that of [New.Data.card\_mul\_prod\_frameMass\_le][short-proof-517] in
+[lsernau/grh-lean, New/Spanning/Unfolding/FillingAdmissible.lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean
+[short-proof-517]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/FillingAdmissible.lean#L517
 -/
 
 public section
@@ -28,16 +31,16 @@ open Finset
 
 namespace TauCeti
 
-/-- Bound both frame terms by `error` times the main second moment
-`((C : ℝ) * ∏ v, d v) ^ 2 / ((∏ v, deg v) * massR)`, where `massR` is the
-mass at the target rank. Here `a` is the size of a level residue space, `a - 1` counts its
-nonzero vectors, and `H` is the order of the reduced middle group. The source class count
-`C` is the product of `H`, the nonzero-vector counts, and the source mass `massK`. At each
-place `v`, `d v` is a real weight (the Bessel coordinate count in the application), `deg v` is
-the formal degree, and `fr v` is the frame mass. With `f` places, `hmass` bounds the product
-of the frame masses times `massR` and the correction `(a / (a - 1)) ^ (2 * f)` by
-`error * a ^ f * massK`.
-The same `error` bounds both weighted terms relative to the main second moment. -/
+/-- Bound both frame terms by {lean}`error` times the main second moment
+{lean}`((C : ℝ) * ∏ v, d v) ^ 2 / ((∏ v, deg v) * massR)`, where {lean}`massR` is the mass at the
+target rank. Here {lean}`a` is the size of a level residue space, $`a - 1` counts its nonzero
+vectors, and {lean}`H` is the order of the reduced middle group. The source class count {lean}`C` is
+the product of {lean}`H`, the nonzero-vector counts, and the source mass {lean}`massK`. At each
+place $`v`, $`d(v)` is a real weight (the Bessel coordinate count in the application), $`\deg v` is
+the formal degree, and $`\operatorname{fr}(v)` is the frame mass. With $`f` places, {lean}`hmass`
+bounds the product of the frame masses times {lean}`massR` and the correction
+$`(a / (a - 1))^{2 \cdot f}` by $`\operatorname{error} \cdot a^{f} \cdot \operatorname{massK}`. The
+same {lean}`error` bounds both weighted terms relative to the main second moment. -/
 theorem card_mul_prod_frameMass_le {ι : Type*} [Fintype ι] (d : ι → ℝ)
     {fr deg : ι → ℝ} {a massK massR error : ℝ} {H C : ℕ} (ha : 1 < a)
     (hfr : 0 ≤ ∏ v, fr v) (hdeg : 0 ≤ ∏ v, deg v) (hmassR : 0 < massR)

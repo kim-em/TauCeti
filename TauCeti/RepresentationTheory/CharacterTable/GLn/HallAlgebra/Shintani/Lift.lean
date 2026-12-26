@@ -23,76 +23,104 @@ import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Parabolic.Ind
 import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.Induction.Character
 import TauCeti.RepresentationTheory.Induction.ShintaniDescent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shintani descent and lifts of Hall-algebra functions along finite-field extensions
 
-For an extension of finite fields `k ⊆ k'`, let `E_n = GL_n(k') ⋊ Gal(k'/k)` be the semidirect
-product where `Gal(k'/k)` acts entrywise on `GL_n(k')` (`TauCeti.HallAlgebra.GalSemidirect`).
-Given an intermediate field `k₀` and `X ∈ HallAlgebra k₀`, a function `Φ : E_n → ℂ` *descends* to
-`X` (`TauCeti.HallAlgebra.DescendsTo`) if `Φ(s) = X(s^{ord σ})` for every `σ ∈ Gal(k'/k)` with
-fixed field `k₀` and every `s ∈ E_n` over `σ` with `s^{ord σ} ∈ GL_n(k₀)`. For a commutative
-semiring `Z` with a homomorphism to `ℂ`, `F ∈ HallAlgebra k` *lifts* to `F' ∈ HallAlgebra k'` over
-`Z` (`TauCeti.HallAlgebra.LiftsTo`) if in every rank `m` some `Z`-linear combination of characters
-of `E_m` descends simultaneously to `F` over `k` and to `F'` over `k'`.
+For an extension of finite fields $`k \subseteq k'`, let
+$`E_n = \operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` be the semidirect product where
+$`\operatorname{Gal}(k'/k)` acts entrywise on $`\operatorname{GL}_n(k')`
+({forward}`TauCeti.HallAlgebra.GalSemidirect`). Given an intermediate field $`k_0` and $`X` in
+{name}`TauCeti.HallAlgebra` $`k_0`, a function $`\Phi : E_n \to \mathbb{C}` _descends_ to $`X`
+({forward}`TauCeti.HallAlgebra.DescendsTo`) if $`\Phi(s) = X(s^{\operatorname{ord} \sigma})` for
+every $`\sigma \in \operatorname{Gal}(k'/k)` with fixed field $`k_0` and every $`s \in E_n` over
+$`\sigma` with $`s^{\operatorname{ord} \sigma} \in \operatorname{GL}_n(k_0)`. For a commutative
+semiring $`Z` with a homomorphism to $`\mathbb{C}`, $`F` in {name}`TauCeti.HallAlgebra` $`k` _lifts_
+to $`F'` in {name}`TauCeti.HallAlgebra` $`k'` over $`Z` ({forward}`TauCeti.HallAlgebra.LiftsTo`) if
+in every rank $`m` some $`Z`-linear combination of characters of $`E_m` descends simultaneously to
+$`F` over $`k` and to $`F'` over $`k'`.
 
 ## Main definitions
 
-* `TauCeti.HallAlgebra.GalSemidirect`: the semidirect product `GL_n(k') ⋊ Gal(k'/k)`.
-* `TauCeti.HallAlgebra.GalSemidirect.reindex`: reindexing
-  `GalSemidirect k k' n →* GalSemidirect k k' m` along an equivalence `e : n ≃ m`.
-* `TauCeti.HallAlgebra.DescendsTo`: Shintani descent of a function on `GalSemidirect k k' n` to
-  an element of `HallAlgebra k₀`.
-* `TauCeti.HallAlgebra.HasCommonLift`, `TauCeti.HallAlgebra.LiftsTo`: existence of a `Z`-linear
-  combination of characters of `GalSemidirect k k' n` descending to both `F` and `F'`.
+* {forward}`TauCeti.HallAlgebra.GalSemidirect`: the semidirect product
+  $`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)`.
+* {forward}`TauCeti.HallAlgebra.GalSemidirect.reindex`: reindexing a monoid homomorphism from
+  $`\operatorname{GalSemidirect}(k, k', n)` to $`\operatorname{GalSemidirect}(k, k', m)` along an
+  equivalence $`e : n \simeq m`.
+* {forward}`TauCeti.HallAlgebra.DescendsTo`: Shintani descent of a function on
+  $`\operatorname{GalSemidirect}(k, k', n)` to an element of $`\operatorname{HallAlgebra}(k_0)`.
+* {forward}`TauCeti.HallAlgebra.HasCommonLift`, {forward}`TauCeti.HallAlgebra.LiftsTo`: existence of
+  a $`Z`-linear combination of characters of $`\operatorname{GalSemidirect}(k, k', n)` descending to
+  both $`F` and $`F'`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.descendsTo_iff_forall`, `TauCeti.HallAlgebra.hasCommonLift_iff`,
-  `TauCeti.HallAlgebra.liftsTo_iff_forall`: characterizing equivalences for `DescendsTo`,
-  `HasCommonLift`, and `LiftsTo`.
-* `TauCeti.HallAlgebra.descendsTo_self_iff`, `TauCeti.HallAlgebra.DescendsTo.congr_toClassFunction`,
-  `TauCeti.HallAlgebra.DescendsTo.comp_reindex`,
-  `TauCeti.HallAlgebra.indClassFun_galSemidirect_eq_of_pow_orderOf`,
-  `TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic`: descent to `HallAlgebra k'` is
-  restriction to `GL_n(k')`, and descent respects equality of rank restrictions, reindexing, and
-  induction from subgroups `B ⋊ Gal(k'/k)` closed under polynomial adjoin (including parabolic
+* {forward}`TauCeti.HallAlgebra.descendsTo_iff_forall`,
+  {forward}`TauCeti.HallAlgebra.hasCommonLift_iff`,
+  {forward}`TauCeti.HallAlgebra.liftsTo_iff_forall`: characterizing equivalences for
+  {forward (full := TauCeti.HallAlgebra.DescendsTo)}`DescendsTo`,
+  {forward (full := TauCeti.HallAlgebra.HasCommonLift)}`HasCommonLift`, and
+  {forward (full := TauCeti.HallAlgebra.LiftsTo)}`LiftsTo`.
+* {forward}`TauCeti.HallAlgebra.descendsTo_self_iff`,
+  {forward}`TauCeti.HallAlgebra.DescendsTo.congr_toClassFunction`,
+  {forward}`TauCeti.HallAlgebra.DescendsTo.comp_reindex`,
+  {forward}`TauCeti.HallAlgebra.indClassFun_galSemidirect_eq_of_pow_orderOf`,
+  {forward}`TauCeti.HallAlgebra.DescendsTo.indClassFun_parabolic`: descent to
+  $`\operatorname{HallAlgebra}(k')` is restriction to $`\operatorname{GL}_n(k')`, and descent
+  respects equality of rank restrictions, reindexing, and induction from subgroups
+  $`B \rtimes \operatorname{Gal}(k'/k)` closed under polynomial adjoin (including parabolic
   induction).
-* `TauCeti.HallAlgebra.LiftsTo.hasCommonLift`, `TauCeti.HallAlgebra.LiftsTo.exists_of_descendsTo`,
-  `TauCeti.HallAlgebra.LiftsTo.exists_iff_forall_descendsTo`,
-  `TauCeti.HallAlgebra.LiftsTo.zero`, `TauCeti.HallAlgebra.LiftsTo.rankPart_of_hasCommonLift`,
-  `TauCeti.HallAlgebra.LiftsTo.constOne`, `TauCeti.HallAlgebra.LiftsTo.one`,
-  `TauCeti.HallAlgebra.LiftsTo.add`, `TauCeti.HallAlgebra.LiftsTo.sub`,
-  `TauCeti.HallAlgebra.LiftsTo.mul`, `TauCeti.HallAlgebra.LiftsTo.pow`,
-  `TauCeti.HallAlgebra.LiftsTo.pointwiseMul`, `TauCeti.HallAlgebra.LiftsTo.moebius`,
-  `TauCeti.HallAlgebra.LiftsTo.pointwiseMul_moebius`,
-  `TauCeti.HallAlgebra.LiftsTo.neg_one_pow_smul_rankPart_pointwiseMul_moebius_mul_constOne`,
-  `TauCeti.HallAlgebra.LiftsTo.domainSubring`,
-  `TauCeti.HallAlgebra.LiftsTo.mem_domainSubring`,
-  `TauCeti.HallAlgebra.LiftsTo.exists_neg_of_pointwiseMul_moebius`,
-  `TauCeti.HallAlgebra.LiftsTo.exists_of_pointwiseMul_moebius`:
-  closure properties of Shintani lifts under differences, induction products, pointwise products,
-  the Möbius inverse `μ = 𝟙⁻¹`, and rank-induction descent.
-* `TauCeti.HallAlgebra.LiftsTo.toClassFunction_mem_span_character`: a lift along the trivial
-  extension `k' = k` restricts to a `Z`-linear combination of characters of `GL_n(k)`.
-* `TauCeti.HallAlgebra.LiftsTo.zero_card_aut_smul_constOne`,
-  `TauCeti.HallAlgebra.LiftsTo.add_card_aut_smul_constOne`: for a nontrivial extension `k ⊊ k'`,
-  `LiftsTo Z 0 (|Gal(k'/k)| • constOne)` holds, so `LiftsTo Z A A'` implies
-  `LiftsTo Z A (A' + |Gal(k'/k)| • constOne)`.
+* {forward}`TauCeti.HallAlgebra.LiftsTo.hasCommonLift`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.exists_of_descendsTo`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.exists_iff_forall_descendsTo`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.zero`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.rankPart_of_hasCommonLift`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.constOne`, {forward}`TauCeti.HallAlgebra.LiftsTo.one`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.add`, {forward}`TauCeti.HallAlgebra.LiftsTo.sub`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.mul`, {forward}`TauCeti.HallAlgebra.LiftsTo.pow`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.pointwiseMul`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.moebius`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.pointwiseMul_moebius`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.neg_one_pow_smul_rankPart_pointwiseMul_moebius_mul_constOne`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.domainSubring`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.mem_domainSubring`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.exists_neg_of_pointwiseMul_moebius`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.exists_of_pointwiseMul_moebius`: closure properties of
+  Shintani lifts under differences, induction products, pointwise products, the Möbius inverse
+  $`\mu = 𝟙^{-1}`, and rank-induction descent.
+* {forward}`TauCeti.HallAlgebra.LiftsTo.toClassFunction_mem_span_character`: a lift along the
+  trivial extension $`k' = k` restricts to a $`Z`-linear combination of characters of
+  $`\operatorname{GL}_n(k)`.
+* {forward}`TauCeti.HallAlgebra.LiftsTo.zero_card_aut_smul_constOne`,
+  {forward}`TauCeti.HallAlgebra.LiftsTo.add_card_aut_smul_constOne`: for a nontrivial extension
+  $`k \subsetneq k'`,
+  $`\operatorname{LiftsTo}(Z, 0, |\operatorname{Gal}(k'/k)| \bullet \operatorname{constOne})` holds,
+  so $`\operatorname{LiftsTo}(Z, A, A')` implies
+  $`\operatorname{LiftsTo}(Z, A, A' + |\operatorname{Gal}(k'/k)| \bullet \operatorname{constOne})`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* T. A. Springer, *Caractères de groupes de Chevalley finis*, Sém. Bourbaki 441 (1973/74), 1.1–1.7.
-* T. Shintani, *Two remarks on irreducible characters of finite general linear groups*,
+* T. A. Springer, _Caractères de groupes de Chevalley finis_, Sém. Bourbaki 441 (1973/74), 1.1–1.7.
+* T. Shintani, _Two remarks on irreducible characters of finite general linear groups_,
   J. Math. Soc. Japan 28 (1976), 396–414.
-* Adapted from `src/Lib/LocalGL/Shintani/CosetDescent.lean` (`New.DescendsTo`,
-  `New.HasCommonLift`, `New.Lift`, `New.Lift.exists_lift_of_descendsTo`, `New.Lift.lift_constOne`,
-  `New.Lift.one`, `New.Lift.sub`, `New.Lift.mul`, `New.Lift.mulMoebius`,
-  `New.Lift.rankPart_mulMoebius_mul_constOne`, `New.Lift.evalGL_mem_virtualChars`,
-  `New.exists_lift_greenCuspidal_add_eq_zero`) of https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207` (Apache 2.0, Copyright 2026 Anthropic PBC).
+* Adapted from [src/Lib/LocalGL/Shintani/CosetDescent.lean][CosetDescent] (the source's DescendsTo
+  definition, the source's HasCommonLift definition, the source's Lift definition, the source's
+  lemma that descent yields a lift, the source's lift lemma for constOne, the source's lift lemma
+  for the unit, the source's lift lemma for differences, the source's lift lemma for products, the
+  source's mulMoebius lift lemma, the source's lift lemma for the signed rank part of the mulMoebius
+  product with constOne, the source's lemma that a lift evaluates to a virtual character, and the
+  source's lemma that a Green cuspidal lift sums to zero) of
+  https://github.com/lsernau/grh-lean at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1] (Apache 2.0, Copyright 2026 Anthropic
+  PBC).
+
+[CosetDescent]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Shintani/CosetDescent.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -104,13 +132,15 @@ namespace TauCeti.HallAlgebra
 
 /-! ### Definitions -/
 
-/-- The semidirect product `GL_n(k') ⋊ Gal(k'/k)`, where `Gal(k'/k)` acts entrywise on `GL_n(k')`.
+/-- The semidirect product $`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)`, where
+$`\operatorname{Gal}(k'/k)` acts entrywise on $`\operatorname{GL}_n(k')`.
 -/
 abbrev GalSemidirect (k k' n : Type*) [Field k] [Field k'] [Algebra k k'] [Fintype n]
     [DecidableEq n] : Type _ :=
   GL n k' ⋊[glMapMulAut n k' (k' ≃ₐ[k] k')] (k' ≃ₐ[k] k')
 
-/-- Reindexing the matrix rows and columns of `GalSemidirect k k' n` along `e : n ≃ m`. -/
+/-- Reindexing the matrix rows and columns of {lean}`GalSemidirect k k' n` along $`e : n \simeq m`.
+-/
 def GalSemidirect.reindex {k k' n m : Type*} [Field k] [Field k'] [Algebra k k']
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] (e : n ≃ m) :
     GalSemidirect k k' n →* GalSemidirect k k' m :=
@@ -118,7 +148,7 @@ def GalSemidirect.reindex {k k' n m : Type*} [Field k] [Field k'] [Algebra k k']
     ext g i j
     simp [Equiv.coe_reindexGL]
 
-/-- The matrix component of `GalSemidirect.reindex e s`. -/
+/-- The matrix component of {lean}`GalSemidirect.reindex e s`. -/
 @[simp]
 theorem GalSemidirect.reindex_apply_left {k k' n m : Type*} [Field k] [Field k'] [Algebra k k']
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] (e : n ≃ m)
@@ -126,7 +156,7 @@ theorem GalSemidirect.reindex_apply_left {k k' n m : Type*} [Field k] [Field k']
     (GalSemidirect.reindex e s).left = e.reindexGL k' s.left := by
   rfl
 
-/-- The Galois component of `GalSemidirect.reindex e s`. -/
+/-- The Galois component of {lean}`GalSemidirect.reindex e s`. -/
 @[simp]
 theorem GalSemidirect.reindex_apply_right {k k' n m : Type*} [Field k] [Field k'] [Algebra k k']
     [Fintype n] [DecidableEq n] [Fintype m] [DecidableEq m] (e : n ≃ m)
@@ -134,9 +164,10 @@ theorem GalSemidirect.reindex_apply_right {k k' n m : Type*} [Field k] [Field k'
     (GalSemidirect.reindex e s).right = s.right := by
   rfl
 
-/-- A function `Φ` on `GL_n(k') ⋊ Gal(k'/k)` *descends* to `X ∈ HallAlgebra k₀` if for every
-`σ ∈ Gal(k'/k)` whose fixed field is `k₀` and every `s` over `σ` with `s^{ord σ} = γ ∈ GL_n(k₀)`,
-`Φ s = X(γ)`. -/
+/-- A function {lean}`Φ` on $`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` _descends_
+to $`X` in {name}`TauCeti.HallAlgebra` $`k_0` if for every $`\sigma \in \operatorname{Gal}(k'/k)`
+whose fixed field is {lean}`k₀` and every $`s` over $`\sigma` with
+$`s^{\operatorname{ord} \sigma} = \gamma \in \operatorname{GL}_n(k_0)`, $`\Phi s = X(\gamma)`. -/
 def DescendsTo {k k' k₀ n : Type*} [Field k] [Field k'] [Field k₀] [Algebra k k'] [Algebra k₀ k']
     [Fintype n] [DecidableEq n] (Φ : GalSemidirect k k' n → ℂ) (X : HallAlgebra k₀) : Prop :=
   ∀ (σ : k' ≃ₐ[k] k'), Set.range (algebraMap k₀ k') = Function.fixedPoints σ →
@@ -144,7 +175,7 @@ def DescendsTo {k k' k₀ n : Type*} [Field k] [Field k'] [Field k₀] [Algebra 
       s.right = σ → s ^ orderOf σ = inl (γ.map (algebraMap k₀ k')) →
       Φ s = (X.toClassFunction n).val γ
 
-/-- Unfolding lemma for `DescendsTo`. -/
+/-- Unfolding lemma for {name}`DescendsTo`. -/
 theorem descendsTo_iff_forall {k k' k₀ n : Type*} [Field k] [Field k'] [Field k₀] [Algebra k k']
     [Algebra k₀ k'] [Fintype n] [DecidableEq n] {Φ : GalSemidirect k k' n → ℂ}
     {X : HallAlgebra k₀} :
@@ -155,15 +186,16 @@ theorem descendsTo_iff_forall {k k' k₀ n : Type*} [Field k] [Field k'] [Field 
           Φ s = (X.toClassFunction n).val γ :=
   Iff.rfl
 
-/-- Some `Z`-linear combination of characters of `GL_n(k') ⋊ Gal(k'/k)` descends simultaneously to
-`F ∈ HallAlgebra k` and to `F' ∈ HallAlgebra k'`. -/
+/-- Some {lean}`Z`-linear combination of characters of
+$`\operatorname{GL}_n(k') \rtimes \operatorname{Gal}(k'/k)` descends simultaneously to
+$`F` in {name}`TauCeti.HallAlgebra` $`k` and to $`F'` in {name}`TauCeti.HallAlgebra` $`k'`. -/
 def HasCommonLift (Z : Type*) {k k' : Type*} [CommSemiring Z] [Algebra Z ℂ]
     [Field k] [Field k'] [Algebra k k'] (F : HallAlgebra k) (F' : HallAlgebra k')
     (n : Type*) [Fintype n] [DecidableEq n] : Prop :=
   ∃ Φ ∈ Submodule.span Z (Set.range (FDRep.character : FDRep ℂ (GalSemidirect k k' n) → _)),
     DescendsTo Φ F ∧ DescendsTo Φ F'
 
-/-- Unfolding lemma for `HasCommonLift`. -/
+/-- Unfolding lemma for {name}`HasCommonLift`. -/
 theorem hasCommonLift_iff {Z k k' n : Type*} [CommSemiring Z] [Algebra Z ℂ]
     [Field k] [Field k'] [Algebra k k'] [Fintype n] [DecidableEq n]
     {F : HallAlgebra k} {F' : HallAlgebra k'} :
@@ -172,13 +204,14 @@ theorem hasCommonLift_iff {Z k k' n : Type*} [CommSemiring Z] [Algebra Z ℂ]
         DescendsTo Φ F ∧ DescendsTo Φ F' :=
   Iff.rfl
 
-/-- `F ∈ HallAlgebra k` *lifts* to `F' ∈ HallAlgebra k'` over `Z` if `HasCommonLift Z F F' (Fin m)`
-holds for every rank `m : ℕ`. -/
+/-- $`F` in {name}`TauCeti.HallAlgebra` $`k` _lifts_ to $`F'` in {name}`TauCeti.HallAlgebra` $`k'`
+over {lean}`Z` if $`\operatorname{HasCommonLift}(Z, F, F', \operatorname{Fin}(m))` holds for every
+rank $`m : \mathbb{N}`. -/
 def LiftsTo (Z : Type*) {k k' : Type*} [CommSemiring Z] [Algebra Z ℂ]
     [Field k] [Field k'] [Algebra k k'] (F : HallAlgebra k) (F' : HallAlgebra k') : Prop :=
   ∀ m : ℕ, HasCommonLift Z F F' (Fin m)
 
-/-- Unfolding lemma for `LiftsTo`. -/
+/-- Unfolding lemma for {name}`LiftsTo`. -/
 theorem liftsTo_iff_forall {Z k k' : Type*} [CommSemiring Z] [Algebra Z ℂ]
     [Field k] [Field k'] [Algebra k k'] {F : HallAlgebra k} {F' : HallAlgebra k'} :
     LiftsTo Z F F' ↔ ∀ m : ℕ, HasCommonLift Z F F' (Fin m) :=
@@ -192,7 +225,7 @@ variable {k k' k₀ Z R n : Type*} [Field k] [Field k'] [Field k₀] [Algebra k 
   [CommSemiring Z] [Algebra Z ℂ] [CommRing R] [Algebra R ℂ]
   [Fintype n] [DecidableEq n] {F G : HallAlgebra k} {F' G' : HallAlgebra k'}
 
-/-- Descent to `HallAlgebra k'` is equivalent to agreement on `GL_n(k')`. -/
+/-- Descent to {lean}`HallAlgebra k'` is equivalent to agreement on $`\operatorname{GL}_n(k')`. -/
 @[simp]
 theorem descendsTo_self_iff {Φ : GalSemidirect k k' n → ℂ} :
     DescendsTo Φ F' ↔ (fun g : GL n k' ↦ Φ (inl g)) = (F'.toClassFunction n).val := by
@@ -204,7 +237,7 @@ theorem descendsTo_self_iff {Φ : GalSemidirect k k' n → ℂ} :
   have hs : s = inl (γ.map (algebraMap k' k')) := by simpa using hγ
   simpa [hs] using congrFun h γ
 
-/-- Descent depends only on the restricted class function on `GL n k₀`. -/
+/-- Descent depends only on the restricted class function on {lean}`GL n k₀`. -/
 theorem DescendsTo.congr_toClassFunction {Φ : GalSemidirect k k' n → ℂ} {X Y : HallAlgebra k₀}
     (hΦ : DescendsTo Φ X) (hXY : X.toClassFunction n = Y.toClassFunction n) :
     DescendsTo Φ Y :=
@@ -212,8 +245,9 @@ theorem DescendsTo.congr_toClassFunction {Φ : GalSemidirect k k' n → ℂ} {X 
     (descendsTo_iff_forall.mp hΦ σ hσ s γ hs hγ).trans
       (congrFun (congrArg Subtype.val hXY) γ)
 
-/-- If in every rank `m` some `Z`-linear combination of characters of `GL_m(k') ⋊ Gal(k'/k)`
-descends to `F : HallAlgebra k`, then `F` lifts over `Z` to some `F' : HallAlgebra k'`. -/
+/-- If in every rank $`m` some {lean}`Z`-linear combination of characters of
+$`\operatorname{GL}_m(k') \rtimes \operatorname{Gal}(k'/k)` descends to {lean}`F : HallAlgebra k`,
+then {lean}`F` lifts over {lean}`Z` to some $`F'` in {lean}`HallAlgebra k'`. -/
 theorem LiftsTo.exists_of_descendsTo
     (h : ∀ m : ℕ, ∃ Φ ∈ Submodule.span Z
         (Set.range (FDRep.character (G := GalSemidirect k k' (Fin m)))),
@@ -229,8 +263,9 @@ theorem LiftsTo.exists_of_descendsTo
   rw [toClassFunction_ofClassFunction]
   rfl
 
-/-- `F : HallAlgebra k` admits a `Z`-lift to `HallAlgebra k'` if and only if in every rank `m`
-some `Z`-linear combination of characters of `GL_m(k') ⋊ Gal(k'/k)` descends to `F`. -/
+/-- {lean}`F : HallAlgebra k` admits a {lean}`Z`-lift to {lean}`HallAlgebra k'` if and only if in
+every rank $`m` some {lean}`Z`-linear combination of characters of
+$`\operatorname{GL}_m(k') \rtimes \operatorname{Gal}(k'/k)` descends to {lean}`F`. -/
 theorem LiftsTo.exists_iff_forall_descendsTo :
     (∃ F' : HallAlgebra k', LiftsTo Z F F') ↔
       ∀ m : ℕ, ∃ Φ ∈ Submodule.span Z
@@ -241,7 +276,7 @@ theorem LiftsTo.exists_iff_forall_descendsTo :
     ⟨Φ, hΦ, hdesc⟩,
     LiftsTo.exists_of_descendsTo⟩
 
-/-- Reindexing rows and columns along `e : n ≃ m` preserves `DescendsTo`. -/
+/-- Reindexing rows and columns along $`e : n \simeq m` preserves {name}`DescendsTo`. -/
 theorem DescendsTo.comp_reindex {m : Type*} [Fintype m] [DecidableEq m] (e : n ≃ m)
     {Φ : GalSemidirect k k' m → ℂ} {X : HallAlgebra k₀} (hΦ : DescendsTo Φ X) :
     DescendsTo (Φ ∘ GalSemidirect.reindex e) X := by
@@ -255,7 +290,7 @@ theorem DescendsTo.comp_reindex {m : Type*} [Fintype m] [DecidableEq m] (e : n �
   exact (hΦ σ hσ (GalSemidirect.reindex e s) (e.reindexGL k₀ γ) hs hpow).trans
     (toClassFunction_reindexGL X e γ).symm
 
-/-- A `LiftsTo` relation yields a common lift on every finite index type `n`. -/
+/-- A {name}`LiftsTo` relation yields a common lift on every finite index type {lean}`n`. -/
 theorem LiftsTo.hasCommonLift (h : LiftsTo Z F F') (n : Type*) [Fintype n] [DecidableEq n] :
     HasCommonLift Z F F' n := by
   obtain ⟨Φ, hΦ, hF, hF'⟩ := h (Fintype.card n)
@@ -263,8 +298,9 @@ theorem LiftsTo.hasCommonLift (h : LiftsTo Z F F') (n : Type*) [Fintype n] [Deci
     comp_mem_span_character (GalSemidirect.reindex (Fintype.equivFin n)) hΦ,
     hF.comp_reindex (Fintype.equivFin n), hF'.comp_reindex (Fintype.equivFin n)⟩
 
-/-- If `F` lifts to `G` along the trivial extension `k' = k`, then `F.toClassFunction n` is a
-`Z`-linear combination of characters of `GL_n(k)`. -/
+/-- If {lean}`F` lifts to {lean}`G` along the trivial extension $`k' = k`, then
+{lean}`F.toClassFunction n` is a {lean}`Z`-linear combination of characters of
+$`\operatorname{GL}_n(k)`. -/
 theorem LiftsTo.toClassFunction_mem_span_character (h : LiftsTo Z F G) :
     (F.toClassFunction n).val ∈
       Submodule.span Z (Set.range (FDRep.character : FDRep ℂ (GL n k) → _)) := by
@@ -276,7 +312,7 @@ theorem LiftsTo.toClassFunction_mem_span_character (h : LiftsTo Z F G) :
 theorem LiftsTo.zero : LiftsTo Z (0 : HallAlgebra k) (0 : HallAlgebra k') :=
   fun _ ↦ ⟨0, zero_mem _, fun _ _ _ _ _ _ ↦ by simp, fun _ _ _ _ _ _ ↦ by simp⟩
 
-/-- A common lift in rank `m` gives a lift of the rank-`m` parts in all ranks. -/
+/-- A common lift in rank {lean}`m` gives a lift of the rank-{lean}`m` parts in all ranks. -/
 theorem LiftsTo.rankPart_of_hasCommonLift {m : ℕ} (h : HasCommonLift Z F F' (Fin m)) :
     LiftsTo Z (rankPart m F) (rankPart m F') := by
   intro r
@@ -289,13 +325,13 @@ theorem LiftsTo.rankPart_of_hasCommonLift {m : ℕ} (h : HasCommonLift Z F F' (F
       intro σ _ s γ _ _ <;>
       simp [toClassFunction_rankPart_of_ne _ (Fin r) (by simpa using hr.symm)]
 
-/-- The constant function `constOne` lifts to itself through the trivial character. -/
+/-- The constant function {name}`constOne` lifts to itself through the trivial character. -/
 theorem LiftsTo.constOne :
     LiftsTo Z (HallAlgebra.constOne : HallAlgebra k) (HallAlgebra.constOne : HallAlgebra k') :=
   fun _ ↦ ⟨1, one_mem_span_character,
     fun _ _ _ _ _ _ ↦ by simp, fun _ _ _ _ _ _ ↦ by simp⟩
 
-/-- The unit `1` of the induction product lifts to itself. -/
+/-- The unit $`1` of the induction product lifts to itself. -/
 @[simp]
 theorem LiftsTo.one : LiftsTo Z (1 : HallAlgebra k) (1 : HallAlgebra k') := by
   rw [one_eq_rankPart, one_eq_rankPart]
@@ -335,8 +371,8 @@ theorem LiftsTo.pointwiseMul (hF : LiftsTo Z F F') (hG : LiftsTo Z G G') :
   · intro σ hσ s γ hs hγ
     simp [toClassFunction_apply, hΦF' σ hσ s γ hs hγ, hΨG' σ hσ s γ hs hγ]
 
-/-- Parabolic induction of a product of `Z`-character combinations on diagonal blocks stays in the
-`Z`-span of characters of `GalSemidirect k k' n`. -/
+/-- Parabolic induction of a product of {lean}`Z`-character combinations on diagonal blocks stays in
+the {lean}`Z`-span of characters of {lean}`GalSemidirect k k' n`. -/
 theorem indClassFun_parabolic_mem_span_character {ι : Type*} [Fintype ι] [LinearOrder ι]
     (b : n → ι) [(semidirectBlockTriangularGroup (R := k') (G := k' ≃ₐ[k] k') b).FiniteIndex]
     {Φ : ∀ a : ι, GalSemidirect k k' {i // b i = a} → ℂ}
@@ -356,13 +392,16 @@ theorem indClassFun_parabolic_mem_span_character {ι : Type*} [Fintype ι] [Line
 
 variable [Finite k']
 
-/-- **Shintani descent for induced class functions on `GalSemidirect k k' n`.** Given
-`B ≤ GL n k'` closed under `Algebra.adjoin k' {g}`, `P ≤ GalSemidirect k k' n` with
-`s ∈ P ↔ s.left ∈ B`, `B₀ ≤ GL n k₀` with `g.map (algebraMap k₀ k') ∈ B ↔ g ∈ B₀`,
-conjugation-invariant `Ψ : P → ℂ` and `X : B₀ → ℂ` matching on the `σ`-coset for an automorphism
-`σ : k' ≃ₐ[k] k'` with fixed field `k₀` (`Set.range (algebraMap k₀ k') = Function.fixedPoints σ`),
-we have `P.indClassFun Ψ s = B₀.indClassFun X γ` whenever `s` lies over `σ` with
-`s ^ orderOf σ = inl (γ.map (algebraMap k₀ k'))`. -/
+/-- *Shintani descent for induced class functions on {lean}`GalSemidirect k k' n`.* Given
+$`B \le \operatorname{GL} n k'` closed under {name}`Algebra.adjoin` of $`\{g\}` over $`k'`,
+{lean}`P` ≤ {lean}`GalSemidirect k k' n` with {lean}`s ∈ P ↔ s.left ∈ B`,
+$`B_0 \le \operatorname{GL} n k_0` with
+{lean}`∀ g : GL n k₀, g.map (algebraMap k₀ k') ∈ B ↔ g ∈ B₀`, conjugation-invariant
+$`\Psi : P \to \mathbb{C}` and $`X : B_0 \to \mathbb{C}` matching on the {lean}`σ`-coset for an
+automorphism {lean}`σ : k' ≃ₐ[k] k'` with fixed field {lean}`k₀`
+({lean}`Set.range (algebraMap k₀ k') = Function.fixedPoints σ`), we have
+{lean}`P.indClassFun Ψ s = B₀.indClassFun X γ` whenever {lean}`s` lies over {lean}`σ` with
+{lean}`s ^ orderOf σ = inl (γ.map (algebraMap k₀ k'))`. -/
 theorem indClassFun_galSemidirect_eq_of_pow_orderOf [Finite k₀]
     {B : Subgroup (GL n k')} {P : Subgroup (GalSemidirect k k' n)} [P.FiniteIndex]
     (hP : ∀ s, s ∈ P ↔ s.left ∈ B)
@@ -405,10 +444,11 @@ theorem indClassFun_galSemidirect_eq_of_pow_orderOf [Finite k₀]
   rw [h1, Subgroup.indClassFun_mulEquiv B₀ e hmem_iff hX_conj γ]
   congr 1; funext p; exact congrArg X (Subtype.ext (e.symm_apply_apply p.val))
 
-/-- If conjugation-invariant functions `Ψ a` on the diagonal blocks
-`GalSemidirect k k' {i // b i = a}` descend to `Y a ∈ HallAlgebra k₀`, then the parabolic induction
-of `s ↦ ∏ a, Ψ a (semidirectDiagBlock b a s)` descends to
-`∏ a, rankPart (Fintype.card {i // b i = a}) (Y a)`. -/
+/-- If conjugation-invariant functions $`\Psi a` on the diagonal blocks
+$`\operatorname{GalSemidirect}(k, k', \{i \mid b(i) = a\})` descend to $`Y(a)` in
+{lean}`HallAlgebra k₀`, then the parabolic induction of
+{lean}`fun s ↦ ∏ a, Ψ a (semidirectDiagBlock b a s)` descends to
+{lean}`∏ a, rankPart (Fintype.card {i // b i = a}) (Y a)`. -/
 theorem DescendsTo.indClassFun_parabolic [Finite k₀] {ι : Type*} [Fintype ι] [LinearOrder ι]
     (b : n → ι) [(semidirectBlockTriangularGroup (R := k') (G := k' ≃ₐ[k] k') b).FiniteIndex]
     {Ψ : ∀ a : ι, GalSemidirect k k' {i // b i = a} → ℂ}
@@ -479,7 +519,9 @@ theorem LiftsTo.pow (hF : LiftsTo Z F F') (d : ℕ) : LiftsTo Z (F ^ d) (F' ^ d)
   | zero => simp
   | succ d ih => rw [pow_succ, pow_succ]; exact ih.mul hF
 
-/-- The Möbius inverse `moebius = constOne⁻¹` lifts to itself over any commutative ring `R`. -/
+/-- The Möbius inverse $`\operatorname{moebius} = \operatorname{constOne}^{-1}` lifts to itself over
+any commutative ring {lean}`R`.
+-/
 theorem LiftsTo.moebius :
     LiftsTo R (HallAlgebra.moebius : HallAlgebra k) (HallAlgebra.moebius : HallAlgebra k') := by
   intro m
@@ -499,14 +541,16 @@ theorem LiftsTo.moebius :
     simpa [toClassFunction_apply, moebius_eq_moebiusSeries, moebiusSeries_apply] using
       hΦk' σ hσ s γ hs hγ
 
-/-- If `F` lifts to `F'` over a commutative ring `R`, then `F · μ` lifts to `F' · μ`. -/
+/-- If {lean}`F` lifts to {lean}`F'` over a commutative ring {lean}`R`, then $`F \cdot \mu` lifts to
+$`F' \cdot \mu`. -/
 theorem LiftsTo.pointwiseMul_moebius (hF : LiftsTo R F F') :
     LiftsTo R (fun c ↦ F c * HallAlgebra.moebius c : HallAlgebra k)
       (fun c ↦ F' c * HallAlgebra.moebius c : HallAlgebra k') :=
   hF.pointwiseMul LiftsTo.moebius
 
-/-- If `F` lifts to `F'` over a commutative ring `R`, then `(-1)^m • rankPart m ((F · μ) * 𝟙)`
-lifts to `(-1)^m • rankPart m ((F' · μ) * 𝟙)`. -/
+/-- If {lean}`F` lifts to {lean}`F'` over a commutative ring {lean}`R`, then
+$`(-1)^m \bullet \operatorname{rankPart}(m, (F \cdot \mu) * 𝟙)` lifts to
+$`(-1)^m \bullet \operatorname{rankPart}(m, (F' \cdot \mu) * 𝟙)`. -/
 theorem LiftsTo.neg_one_pow_smul_rankPart_pointwiseMul_moebius_mul_constOne (m : ℕ)
     (hF : LiftsTo R F F') :
     LiftsTo R ((-1 : ℂ) ^ m • rankPart m
@@ -520,9 +564,10 @@ theorem LiftsTo.neg_one_pow_smul_rankPart_pointwiseMul_moebius_mul_constOne (m :
   · simpa [hm.neg_one_pow] using hpart
   · simpa [hm.neg_one_pow] using LiftsTo.zero.sub hpart
 
-/-- For a nontrivial extension of finite fields `k ⊊ k'`, the zero function on `k` lifts to
-`|Gal(k'/k)| • constOne` on `k'`, witnessed by the character induced from the trivial character
-of the normal subgroup `GL_m(k')`. -/
+/-- For a nontrivial extension of finite fields $`k \subsetneq k'`, the zero function on {lean}`k`
+lifts to $`|\operatorname{Gal}(k'/k)| \bullet \operatorname{constOne}` on {lean}`k'`, witnessed by
+the character induced from the trivial character of the normal subgroup $`\operatorname{GL}_m(k')`.
+-/
 theorem LiftsTo.zero_card_aut_smul_constOne {Z : Type*} [CommSemiring Z] [Algebra Z ℂ]
     (hproper : ¬Function.Surjective (algebraMap k k')) :
     LiftsTo Z (0 : HallAlgebra k)
@@ -553,16 +598,17 @@ theorem LiftsTo.zero_card_aut_smul_constOne {Z : Type*} [CommSemiring Z] [Algebr
       toClassFunction_apply, HallAlgebra.smul_apply, HallAlgebra.constOne_apply]
     simp only [H, SemidirectProduct.index_ker_rightHom]
 
-/-- For a nontrivial extension of finite fields `k ⊊ k'`, the relation `LiftsTo Z A A'` does not
-determine `A'` from `A`: it also implies `LiftsTo Z A (A' + |Gal(k'/k)| • constOne)`. -/
+/-- For a nontrivial extension of finite fields $`k \subsetneq k'`, the relation
+{lean}`LiftsTo Z A A'` does not determine {lean}`A'` from {lean}`A`: it also implies
+$`\operatorname{LiftsTo}(Z, A, A' + |\operatorname{Gal}(k'/k)| \bullet \operatorname{constOne})`. -/
 theorem LiftsTo.add_card_aut_smul_constOne {Z : Type*} [CommSemiring Z] [Algebra Z ℂ]
     (hproper : ¬Function.Surjective (algebraMap k k')) {A : HallAlgebra k} {A' : HallAlgebra k'}
     (h : LiftsTo Z A A') :
     LiftsTo Z A (A' + (Nat.card (k' ≃ₐ[k] k') : ℂ) • (HallAlgebra.constOne : HallAlgebra k')) := by
   simpa using h.add (LiftsTo.zero_card_aut_smul_constOne hproper)
 
-/-- The subring of `HallAlgebra k` consisting of elements admitting an `R`-lift to
-`HallAlgebra k'`. -/
+/-- The subring of {lean}`HallAlgebra k` consisting of elements admitting an {lean}`R`-lift to
+{lean}`HallAlgebra k'`. -/
 def LiftsTo.domainSubring (R : Type*) [CommRing R] [Algebra R ℂ] (k k' : Type*)
     [Field k] [Field k'] [Algebra k k'] [Finite k] [Finite k'] : Subring (HallAlgebra k) where
   carrier := {F | ∃ F' : HallAlgebra k', LiftsTo R F F'}
@@ -572,15 +618,17 @@ def LiftsTo.domainSubring (R : Type*) [CommRing R] [Algebra R ℂ] (k k' : Type*
   zero_mem' := ⟨0, LiftsTo.zero⟩
   neg_mem' := fun ⟨_, hF⟩ ↦ ⟨_, by simpa using LiftsTo.zero.sub hF⟩
 
-/-- Membership in `LiftsTo.domainSubring R k k'` is existence of an `R`-lift in `HallAlgebra k'`.
+/-- Membership in {lean}`LiftsTo.domainSubring R k k'` is existence of an {lean}`R`-lift in
+{lean}`HallAlgebra k'`.
 -/
 @[simp]
 theorem LiftsTo.mem_domainSubring {F : HallAlgebra k} :
     F ∈ LiftsTo.domainSubring R k k' ↔ ∃ F' : HallAlgebra k', LiftsTo R F F' :=
   Iff.rfl
 
-/-- Given `F, B, E : HallAlgebra k` with `F * constOne = -B`, `E c = B c * moebius c`, and
-`F = E * constOne`, an `R`-lift of `F · μ` yields an `R`-lift of `-F`. -/
+/-- Given {lean}`F`, {lean}`B`, {lean}`E` in {lean}`HallAlgebra k` with {lean}`F * constOne = -B`,
+$`E(c) = B(c) \cdot \operatorname{moebius}(c)`, and {lean}`F = E * constOne`, an {lean}`R`-lift of
+$`F \cdot \mu` yields an {lean}`R`-lift of $`-F`. -/
 theorem LiftsTo.exists_neg_of_pointwiseMul_moebius {F B E : HallAlgebra k}
     (hFB : F * HallAlgebra.constOne = -B) (hE : ∀ c, E c = B c * HallAlgebra.moebius c)
     (hF : F = E * HallAlgebra.constOne) {I : HallAlgebra k'}
@@ -596,8 +644,9 @@ theorem LiftsTo.exists_neg_of_pointwiseMul_moebius {F B E : HallAlgebra k}
       toClassFunction_neg, neg_neg]
   exact ⟨Φ, hΦ, hΦ_J.congr_toClassFunction heq⟩
 
-/-- Given `F, B, E : HallAlgebra k` with `F * constOne = -B`, `E c = B c * moebius c`, and
-`F = E * constOne`, an `R`-lift of `F · μ` yields an `R`-lift of `B`. -/
+/-- Given {lean}`F`, {lean}`B`, {lean}`E` in {lean}`HallAlgebra k` with {lean}`F * constOne = -B`,
+$`E(c) = B(c) \cdot \operatorname{moebius}(c)`, and {lean}`F = E * constOne`, an {lean}`R`-lift of
+$`F \cdot \mu` yields an {lean}`R`-lift of {lean}`B`. -/
 theorem LiftsTo.exists_of_pointwiseMul_moebius {F B E : HallAlgebra k}
     (hFB : F * HallAlgebra.constOne = -B) (hE : ∀ c, E c = B c * HallAlgebra.moebius c)
     (hF : F = E * HallAlgebra.constOne) {I : HallAlgebra k'}

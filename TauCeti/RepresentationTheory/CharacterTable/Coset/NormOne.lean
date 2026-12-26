@@ -13,6 +13,8 @@ import TauCeti.NumberTheory.NumberField.ComplexConjugation.NormOne
 import TauCeti.RepresentationTheory.CharacterTable.Coset.Orthogonality
 import TauCeti.RepresentationTheory.Induction.Clifford.CharacterPackets
 
+set_option doc.verso true
+
 /-!
 # Virtual characters of norm one on a coset
 
@@ -23,7 +25,7 @@ cyclotomic field. Coset orthogonality converts the norm-one condition to a sum o
 absolute values; arithmetic rigidity then leaves one root-of-unity coefficient.
 
 The split prime-index norm-one statement with a complex scalar is due to Levent Alpöge's Lean
-formalization, <https://github.com/leanprover-community/riemann-hypothesis>. Here the normal
+formalization, {url}`https://github.com/leanprover-community/riemann-hypothesis`. Here the normal
 subgroup need not admit a complement, and the scalar is a cyclotomic root of unity.
 -/
 
@@ -38,7 +40,8 @@ variable {G : Type} [Group G] {N : Subgroup G} [N.Normal]
 
 /-- A virtual character of squared norm one on the generator coset of a normal subgroup of prime
 index agrees there with a cyclotomic root of unity times an extension of a stable irreducible
-character. The group extension `N → G → G ⧸ N` need not split (no complement to `N` is assumed). -/
+character. The group extension $`N \to G \to G / N` need not split (no complement to {lean}`N` is
+assumed). -/
 theorem exists_rootOfUnity_mul_extension_eq_on_coset_of_norm_eq_one
     (hp : N.index.Prime) {x : G} (hx : x ∉ N) [Fintype N]
     {ζ : ℂ} (hζ : IsPrimitiveRoot ζ N.index) {X : G → ℂ}

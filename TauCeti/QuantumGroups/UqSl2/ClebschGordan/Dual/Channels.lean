@@ -8,20 +8,22 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Dual.Basic
 public import TauCeti.Algebra.HopfAlgebra.Module.TensorDual
 
+set_option doc.verso true
+
 /-!
 # Rigid pairings of Clebsch–Gordan channels
 
-The right dual of a tensor product reverses its factors. Identifying each signed ladder
-with its contragredient gives a nondegenerate pairing between `L_n^δ ⊗ L_m^ε` and
-`L_m^ε ⊗ L_n^δ`. This file compares that actual rigid pairing with the normalized
-Clebsch–Gordan inclusions. Distinct channels are orthogonal. On matching channels the
-pairing is a nonzero scalar times the normalized contragredient pairing of the ladder.
-The scalar is extracted by Schur's lemma; no new choice of duality or channel normalization
-is made. This comparison allows channel projections to be recovered by contraction.
+The right dual of a tensor product reverses its factors. Identifying each signed ladder with its
+contragredient gives a nondegenerate pairing between $`L_n^{\delta} \otimes L_m^{\varepsilon}` and
+$`L_m^{\varepsilon} \otimes L_n^{\delta}`. This file compares that actual rigid pairing with the
+normalized Clebsch–Gordan inclusions. Distinct channels are orthogonal. On matching channels the
+pairing is a nonzero scalar times the normalized contragredient pairing of the ladder. The scalar is
+extracted by Schur's lemma; no new choice of duality or channel normalization is made. This
+comparison allows channel projections to be recovered by contraction.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XIV,
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XIV,
   for Clebsch–Gordan decompositions and contragredient duality.
 -/
 
@@ -51,8 +53,8 @@ theorem dualEquiv_ladderTensorDualEquiv_tmul (hq : IsGenericQuantumParameter q)
       (tmul ℂ (UqSl2 q) v w) = contragredientEquiv hq x v * contragredientEquiv hq y w := by
   simp [ladderTensorDualEquiv]
 
-/-- Restrict the reversed tensor-dual comparison to channel `i`, contract with channel `j`,
-and identify the resulting ladder dual with its normalized ladder. -/
+/-- Restrict the reversed tensor-dual comparison to channel {lean}`i`, contract with channel
+{lean}`j`, and identify the resulting ladder dual with its normalized ladder. -/
 def clebschGordanDualChannel (hq : IsGenericQuantumParameter q)
     (i : Fin (min n m + 1)) (j : Fin (min m n + 1)) :
     LadderModule q (n + m - 2 * i) (δ * ε) →ₗ[UqSl2 q]

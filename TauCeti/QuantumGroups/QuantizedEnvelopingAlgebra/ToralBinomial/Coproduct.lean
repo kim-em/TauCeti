@@ -6,35 +6,40 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.ToralBinomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The coproduct of toral binomials
 
-For a parameter `u` in a field `K` with `u^s ≠ u^(-s)` for `1 ≤ s ≤ m`, this file proves the
-coproduct formula
+For a parameter $`u` in a field $`K` with $`u^s \ne u^{-s}` for $`1 \le s \le m`, this file proves
+the coproduct formula
 
-`Δ([K_y; c choose m]_u) =
-  ∑_{a+b=m} u^(cb) [K_y; c choose a]_u K_y^b ⊗ K_y^(-a) [K_y; 0 choose b]_u`
+$`\Delta\left(\left[{K_y; c \atop m}\right]_u\right) = \sum_{a+b=m} u^{cb} \left[{K_y; c \atop a}\right]_u K_y^b \otimes K_y^{-a} \left[{K_y; 0 \atop b}\right]_u`
 
-in `QuantizedEnvelopingAlgebra D q ⊗[K] QuantizedEnvelopingAlgebra D q`. It is the
-`q`-Vandermonde identity `TauCeti.laurentEval_mul_toralBinomialPolynomial` of
-`ToralBinomial/Polynomial.lean`, transported to `U_q ⊗[K] U_q` through `K[T;T⁻¹] ⊗[K] K[T;T⁻¹]`.
-When some `u^s = u^(-s)` with `1 ≤ s ≤ m`, the binomial is zero and the formula need not hold.
+in
+$`\operatorname{QuantizedEnvelopingAlgebra}(D, q) \otimes_{K} \operatorname{QuantizedEnvelopingAlgebra}(D, q)`.
+It is the $`q`-Vandermonde identity {name}`TauCeti.laurentEval_mul_toralBinomialPolynomial` of
+{module}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.ToralBinomial.Polynomial`, transported to
+$`U_q \otimes_{K} U_q` through $`K[T;T^{-1}] \otimes_{K} K[T;T^{-1}]`. When some $`u^s = u^{-s}`
+with $`1 \le s \le m`, the binomial is zero and the formula need not hold.
 
-For the generators of Lusztig's integral form, the full-lattice binomials (`u = q = v`) and the
-simple-coroot binomials (`u = vᵢ`, `y = dᵢhᵢ`, `c = 0`), the coefficients `u^(cb)` are powers of
-`v` and both tensor factors of each summand are again generators times toral elements, which is
-how `IntegralForm/Coproduct.lean` uses the formula.
+For the generators of Lusztig's integral form, the full-lattice binomials ($`u = q = v`) and the
+simple-coroot binomials ($`u = v_i`, $`y = d_ih_i`, $`c = 0`), the coefficients $`u^{cb}` are powers
+of $`v` and both tensor factors of each summand are again generators times toral elements, which is
+how {module -checked}`TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.IntegralForm.Coproduct` uses
+the formula.
 
 ## Main results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_toralBinomial`: the coproduct of
-  `[K_y; c choose m]_u`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.comulAlgHom_toralBinomial`: the coproduct of
+  $`\left[{K_y; c \atop m}\right]_u`.
 
 ## References
 
-* G. Lusztig, *Quantum groups at roots of 1*, Geom. Dedicata 35 (1990), 89--113, §§2.3, 3.1.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Math. 110, Birkhäuser, 1993, §1.3.
+* G. Lusztig, _Quantum groups at roots of 1_, Geom. Dedicata 35 (1990), 89--113, §§2.3, 3.1.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Math. 110, Birkhäuser, 1993, §1.3.
 -/
 
 public section
@@ -51,9 +56,9 @@ section Coproduct
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [DecidableEq ι]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- **Coproduct of toral binomials**: when `u^s ≠ u^(-s)` for `1 ≤ s ≤ m`,
-`Δ([K_y; c choose m]_u) = ∑_{a=0}^m u^(c(m-a)) • ([K_y; c choose a]_u K_y^(m-a) ⊗
-K_y^(-a) [K_y; 0 choose m-a]_u)`. -/
+/-- *Coproduct of toral binomials*: when $`u^s \ne u^{-s}` for $`1 \le s \le m`,
+$`\Delta\left(\left[{K_y; c \atop m}\right]_u\right) = \sum_{a=0}^m u^{c(m-a)} \cdot \left(\left[{K_y; c \atop a}\right]_u K_y^{m-a} \otimes K_y^{-a} \left[{K_y; 0 \atop m-a}\right]_u\right)`.
+-/
 theorem comulAlgHom_toralBinomial {u : K} {m : ℕ}
     (hm : ∀ s < m, u ^ ((s : ℤ) + 1) - u ^ (-((s : ℤ) + 1)) ≠ 0) (y : Y) (c : ℤ) :
     comulAlgHom D q (toralBinomial D q u y c m) =

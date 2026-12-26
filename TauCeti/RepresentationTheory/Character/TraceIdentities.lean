@@ -10,16 +10,19 @@ public import TauCeti.RepresentationTheory.Character.OfGL
 import TauCeti.Algebra.MonoidAlgebra.CyclicLinearForm
 import TauCeti.RingTheory.TraceFunctional.Realization
 import TauCeti.RepresentationTheory.Subrepresentation.Semisimple
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Semisimple realization from all trace identities
 
-Over an algebraically closed field of characteristic zero, every function on a group satisfying
-all polynomial identities among traces of homomorphisms to `GL n k`, for any finite index type
-`n`, is the character of a semisimple representation on `n → k`. Empty index types are allowed.
-The hypothesis requires every polynomial trace identity, which is stronger than the
-pseudocharacter relations. The result is therefore weaker than Taylor–Rouquier reconstruction
-from a pseudocharacter.
+Over an algebraically closed field of characteristic zero, every function on a group satisfying all
+polynomial identities among traces of homomorphisms to $`\operatorname{GL}(n, k)`, for any finite
+index type $`n`, is the character of a semisimple representation on $`n \to k`. Empty index types
+are allowed. The hypothesis requires every polynomial trace identity, which is stronger than the
+pseudocharacter relations. The result is therefore weaker than Taylor–Rouquier reconstruction from a
+pseudocharacter.
 
 The proof extends the function to the group algebra and quotients by the trace-pairing kernel.
 Evaluation minors bound the dimension of this quotient. Integral Newton polynomials detect
@@ -28,27 +31,30 @@ then realizes the trace, and semisimplification supplies native representation s
 
 ## Main results
 
-* `TauCeti.exists_isSemisimpleRepresentation_character_eq_of_trace_identities` gives a native
-  semisimple representation on `n → k` with the prescribed character.
-* `TauCeti.exists_gl_trace_eq_of_trace_identities` gives the corresponding homomorphism to
-  `GL n k`, using the same finite index type as the trace identities hypothesis.
+* {forward}`TauCeti.exists_isSemisimpleRepresentation_character_eq_of_trace_identities` gives a
+  native semisimple representation on $`n \to k` with the prescribed character.
+* {forward}`TauCeti.exists_gl_trace_eq_of_trace_identities` gives the corresponding homomorphism to
+  $`\operatorname{GL}(n, k)`, using the same finite index type as the trace identities hypothesis.
 
 ## Provenance
 
-The reconstruction adapts `New.exists_rep_of_trace_identities`, `New.linearExtension`,
-`New.eval_linearExtension_eq_zero` in
-`src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0,
-Copyright 2026 Anthropic, PBC).
-The trace radical and quotient trace use `LinearMap.traceRadical` and `LinearMap.quotientTrace`.
-The native semisimplification interface is new here.
+The reconstruction adapts the source's existence theorem for a representation with prescribed trace
+identities, the source's linear extension construction, the source's lemma that the linear extension
+evaluates to zero in
+[src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean][Pseudorepresentations] in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC). The trace radical and quotient trace use {name}`LinearMap.traceRadical` and
+{name}`LinearMap.quotientTrace`. The native semisimplification interface is new here.
 
 ## References
 
-* R. Taylor, *Galois representations associated to Siegel modular forms of low weight*,
+* R. Taylor, _Galois representations associated to Siegel modular forms of low weight_,
   Duke Math. J. 63 (1991), Theorem 1.
-* R. Rouquier, *Caractérisation des caractères et pseudo-caractères*, J. Algebra 180 (1996),
+* R. Rouquier, _Caractérisation des caractères et pseudo-caractères_, J. Algebra 180 (1996),
   571–586. https://www.math.ucla.edu/~rouquier/papers.html
+
+[Pseudorepresentations]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/GaloisRep/Pseudocharacter/Pseudorepresentations.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,9 +73,9 @@ section
 
 variable [CommSemiring k] [Monoid G] [Fintype n] [DecidableEq n]
 
-/-- If `T : G → k` obeys every polynomial identity among traces of homomorphisms `G →* GL n k`, then
-its linear extension to `k[G]` obeys every polynomial identity among traces of algebra maps
-`k[G] →ₐ[k] Matrix n n k`. -/
+/-- If $`T : G \to k` obeys every polynomial identity among traces of homomorphisms
+{lean}`G →* GL n k`, then its linear extension to $`k[G]` obeys every polynomial identity among
+traces of algebra maps {lean}`k[G] →ₐ[k] Matrix n n k`. -/
 private lemma eval_linearExtension_eq_zero {T : G → k}
     (h_identities : ∀ B : MvPolynomial G k,
       (∀ x : G →* GL n k, eval (fun g : G ↦ (x g).val.trace) B = 0) → eval T B = 0)
@@ -112,8 +118,9 @@ private lemma exists_matrix_trace [IsAlgClosed k] [CharZero k] {T : G → k}
   refine ⟨r, fun g ↦ ?_⟩
   simpa [r] using hφ (MonoidAlgebra.of k G g)
 
-/-- A function satisfying every polynomial identity among traces of homomorphisms to `GL n k`
-is the character of a semisimple representation on `n → k`. The finite type `n` may be empty. -/
+/-- A function satisfying every polynomial identity among traces of homomorphisms to {lean}`GL n k`
+is the character of a semisimple representation on $`n \to k`. The finite type {lean}`n` may be
+empty. -/
 theorem exists_isSemisimpleRepresentation_character_eq_of_trace_identities
     [IsAlgClosed k] [CharZero k] {T : G → k}
     (h : ∀ B : MvPolynomial G k,
@@ -136,8 +143,9 @@ theorem exists_isSemisimpleRepresentation_character_eq_of_trace_identities
     he.toLinearEquiv.surjective, ?_⟩
   simpa only [← Representation.char_iso he, σ, ρ.char_semisimplification] using hchar
 
-/-- Matrix form of semisimple realization from all polynomial trace identities. Semisimplicity
-is expressed using the associated native representation on `n → k`, for any finite type `n`. -/
+/-- Matrix form of semisimple realization from all polynomial trace identities. Semisimplicity is
+expressed using the associated native representation on $`n \to k`, for any finite type {lean}`n`.
+-/
 theorem exists_gl_trace_eq_of_trace_identities [IsAlgClosed k] [CharZero k] {T : G → k}
     (h : ∀ B : MvPolynomial G k,
       (∀ x : G →* GL n k, eval (fun g ↦ (x g).val.trace) B = 0) → eval T B = 0) :

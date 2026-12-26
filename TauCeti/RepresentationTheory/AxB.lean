@@ -12,28 +12,32 @@ import TauCeti.Analysis.MellinTransform.Basic
 import TauCeti.Analysis.SpecialFunctions.Gamma.Vertical.ExponentialMellin
 import TauCeti.Analysis.SpecialFunctions.Pow.Complex
 import TauCeti.MeasureTheory.Measure.Haar.MultHaar
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The positive affine group in Mellin coordinates
 
-The operators `R_λ(a,b) f(x) = exp(λ b x) f(a x)` form a representation on functions on
-the line. For `Re(-λb) > 0` and `c < Re w`, the Mellin transform on the positive half-line
-turns these operators into integral operators with kernel `TauCeti.affineGammaKernel`.
-The kernel includes the factor `1/(2πi)`, so parametrizing the contour by `z = c + is`
-leaves a factor `i` in front of the integral.
+The operators $`R_\lambda(a,b) f(x) = \exp(\lambda b x) f(a x)` form a representation on functions
+on the line. For $`\operatorname{Re}(-\lambda b) > 0` and $`c < \operatorname{Re} w`, the Mellin
+transform on the positive half-line turns these operators into integral operators with kernel
+{name}`TauCeti.affineGammaKernel`. The kernel includes the factor $`1/(2\pi i)`, so parametrizing
+the contour by $`z = c + is` leaves a factor $`i` in front of the integral.
 
-We use Cahen–Mellin inversion (`Asymptotics.integral_Gamma_mul_cpow_neg`) on the exponential
-multiplier. Thus `TauCeti.AxB.hasMellin_affineAction` only requires absolute convergence
+We use Cahen–Mellin inversion ({name}`Asymptotics.integral_Gamma_mul_cpow_neg`) on the exponential
+multiplier. Thus {forward}`TauCeti.AxB.hasMellin_affineAction` only requires absolute convergence
 of the input Mellin transform on the chosen line. In particular, the kernel acts on locally
 integrable functions with compact support in the open half-line
-(`TauCeti.AxB.mellin_affineAction_eq_integral`).
+({forward}`TauCeti.AxB.mellin_affineAction_eq_integral`).
 
 ## References
 
-* N. Ja. Vilenkin and A. U. Klimyk, *Representation of Lie Groups and Special Functions*,
+* N. Ja. Vilenkin and A. U. Klimyk, _Representation of Lie Groups and Special Functions_,
   Vol. 1, §§3.4.1–3.4.3, pp. 128–132.
 * The action and kernel identity follow the conventions of B. Braams, lean-SFVK,
-  <https://github.com/bjbraams/lean-SFVK>, `SFVK/AffineHeisenberg/Affine.lean`.
+  {url}`https://github.com/bjbraams/lean-SFVK`,
+  [SFVK/AffineHeisenberg/Affine.lean](https://github.com/bjbraams/lean-SFVK/blob/19dece668aff6add1ad2acb09df4b15ce3bec596/SFVK/AffineHeisenberg/Affine.lean).
 -/
 
 public section
@@ -45,7 +49,7 @@ open scoped Real
 
 namespace TauCeti.AxB
 
-/-- Vilenkin–Klimyk's operator `R_λ(a,b)` on functions on the line. -/
+/-- Vilenkin–Klimyk's operator $`R_\lambda(a,b)` on functions on the line. -/
 def affineAction (lam : ℂ) (g : AxB) (f : ℝ → ℂ) (x : ℝ) : ℂ :=
   exp (lam * g.b * x) * f (g.a * x)
 
@@ -60,7 +64,7 @@ theorem affineAction_one (lam : ℂ) (f : ℝ → ℂ) : affineAction lam 1 f = 
   funext x
   simp
 
-/-- The operators respect the affine product `(a,b)(a',b') = (aa',ab'+b)`. -/
+/-- The operators respect the affine product $`(a,b)(a',b') = (aa',ab'+b)`. -/
 theorem affineAction_mul (lam : ℂ) (g h : AxB) (f : ℝ → ℂ) :
     affineAction lam (g * h) f = affineAction lam g (affineAction lam h f) := by
   funext x
@@ -69,7 +73,7 @@ theorem affineAction_mul (lam : ℂ) (g h : AxB) (f : ℝ → ℂ) :
 
 variable {lam w : ℂ} {g : AxB} {c : ℝ}
 
-/-- Separate the exponential inversion kernel at `w - z` from the power `x ^ w`.
+/-- Separate the exponential inversion kernel at $`w - z` from the power $`x^w`.
 The dilation in the input power cancels the dilation in the Gamma kernel. -/
 private theorem affineGammaKernel_mul_cpow (lam w z : ℂ) (g : AxB) {x : ℝ} (hx : 0 < x) :
     affineGammaKernel lam g.a g.b w z * ((g.a * x : ℝ) : ℂ) ^ z =
@@ -83,8 +87,8 @@ private theorem affineGammaKernel_mul_cpow (lam w z : ℂ) (g : AxB) {x : ℝ} (
     cpow_sub _ _ ha, cpow_sub _ _ hx', cpow_neg]
   field_simp
 
-/-- The Gamma kernel applied to the powers `(ax)^z` recovers the multiplier times `x^w`,
-with absolute convergence on every line to the left of `w`. -/
+/-- The Gamma kernel applied to the powers $`(ax)^z` recovers the multiplier times $`x^w`,
+with absolute convergence on every line to the left of {lean}`w`. -/
 theorem integral_affineGammaKernel_mul_cpow (hlam : 0 < (-lam * g.b).re) (hc : c < w.re)
     {x : ℝ} (hx : 0 < x) :
     Integrable (fun s : ℝ ↦ affineGammaKernel lam g.a g.b w (c + s * I) *
@@ -106,7 +110,7 @@ theorem integral_affineGammaKernel_mul_cpow (hlam : 0 < (-lam * g.b).re) (hc : c
   rw [harg]
   field_simp
 
-/-- Absolute convergence of the affine Gamma kernel on the contour `Re z = c`. -/
+/-- Absolute convergence of the affine Gamma kernel on the contour $`\operatorname{Re} z = c`. -/
 theorem verticalIntegrable_affineGammaKernel (hlam : 0 < (-lam * g.b).re) (hc : c < w.re) :
     VerticalIntegrable (affineGammaKernel lam g.a g.b w) c := by
   simpa only [VerticalIntegrable, mul_inv_cancel₀ g.a_ne_zero, ofReal_one, one_cpow, mul_one] using
@@ -138,7 +142,7 @@ private theorem integrable_kernel_prod (hlam : 0 < (-lam * g.b).re) (hc : c < w.
   simp only [Function.uncurry, Function.comp_apply, norm_mul, norm_smul,
     norm_cpow_eq_rpow_re_of_pos hax, add_re, mul_I_re, ofReal_im, neg_zero, add_zero, le_refl]
 
-/-- In the other order of integration, dilation invariance of `dx/x` gives the Mellin
+/-- In the other order of integration, dilation invariance of $`dx/x` gives the Mellin
 transform of the input function. -/
 private theorem integral_kernel_multHaar (lam w z : ℂ) (g : AxB) (f : ℝ → ℂ) :
     (∫ x, affineGammaKernel lam g.a g.b w z *
@@ -156,9 +160,9 @@ theorem verticalIntegrable_affineGammaKernel_mul_mellin (hlam : 0 < (-lam * g.b)
   simpa only [VerticalIntegrable, Function.uncurry_apply_pair, integral_kernel_multHaar] using
     (integrable_kernel_prod hlam hc hf).integral_prod_left
 
-/-- The Mellin transform of `R_λ(g) f` converges at `w` and is given by the affine Gamma
-kernel on `Re z = c` whenever the input transform converges absolutely there, `c < Re w`
-and `Re(-λb) > 0`. -/
+/-- The Mellin transform of $`R_\lambda(g) f` converges at {lean}`w` and is given by the affine
+Gamma kernel on $`\operatorname{Re} z = c` whenever the input transform converges absolutely there,
+$`c < \operatorname{Re} w` and $`\operatorname{Re}(-\lambda b) > 0`. -/
 theorem hasMellin_affineAction (hlam : 0 < (-lam * g.b).re) (hc : c < w.re)
     (hf : MellinConvergent f c) :
     HasMellin (affineAction lam g f) w

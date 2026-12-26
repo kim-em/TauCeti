@@ -8,65 +8,72 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.BlockRepresentation
 public import TauCeti.RepresentationTheory.CharacterTable.Independence
 public import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completeness of the irreducible characters, and the second orthogonality relation
 
-Let `G` be a finite group and `k` an algebraically closed field in which `|G|` is invertible. The
-characters of pairwise inequivalent irreducible representations of `G` are orthonormal, hence
-linearly independent, and there are at most as many of them as `G` has conjugacy classes
-(`TauCeti/RepresentationTheory/CharacterTable/Independence.lean`). This file supplies the matching
-lower bound and everything it unlocks.
+Let $`G` be a finite group and $`k` an algebraically closed field in which $`|G|` is invertible. The
+characters of pairwise inequivalent irreducible representations of $`G` are orthonormal, hence
+linearly independent, and there are at most as many of them as $`G` has conjugacy classes
+({module}`TauCeti.RepresentationTheory.CharacterTable.Independence`). This file supplies the
+matching lower bound and everything it unlocks.
 
-The lower bound comes from the Wedderburn presentation of `k[G]`: its blocks are indexed by the
+The lower bound comes from the Wedderburn presentation of $`k[G]`: its blocks are indexed by the
 conjugacy classes and each carries an irreducible representation, pairwise inequivalent
-(`TauCeti.exists_irreducible_family_conjClasses`). A family of that size therefore has linearly
-independent characters in a space of exactly that dimension, so **the characters are a basis of the
-class functions**: this is completeness, and `TauCeti.ClassFunction.le_span_irreducibleCharacters`
-is the spanning statement it amounts to.
+({name}`TauCeti.exists_irreducible_family_conjClasses`). A family of that size therefore has
+linearly independent characters in a space of exactly that dimension, so *the characters are a basis
+of the class functions*: this is completeness, and
+{forward}`TauCeti.ClassFunction.le_span_irreducibleCharacters` is the spanning statement it amounts
+to.
 
 Expanding a class function in that basis is easy because the basis is orthonormal for
-`TauCeti.ClassFunction.characterPairing`: the coefficient of `χᵢ` in `f` is `⟨χᵢ, f⟩`, so a class
-function is determined by its pairings with the `χᵢ`. Applying the expansion to the indicator
-function of a conjugacy class, whose pairings are computed by
-`TauCeti.ClassFunction.characterPairing_classIndicator_inv`, gives the **second (column)
-orthogonality relation** `|C_g| · ∑ᵢ χᵢ(g) χᵢ(h⁻¹) = |G|` or `0` according as `g` and `h` are
-conjugate or not.
+{name}`TauCeti.ClassFunction.characterPairing`: the coefficient of $`\chi_i` in $`f` is
+$`\langle\chi_i, f\rangle`, so a class function is determined by its pairings with the $`\chi_i`.
+Applying the expansion to the indicator function of a conjugacy class, whose pairings are computed
+by {name}`TauCeti.ClassFunction.characterPairing_classIndicator_inv`, gives the *second (column)
+orthogonality relation* $`|C_g| \cdot \sum_i \chi_i(g) \chi_i(h^{-1}) = |G|` or $`0` according as
+$`g` and $`h` are conjugate or not.
 
 ## Main statements
 
-* `TauCeti.ClassFunction.basisOfIrreducibleCharacters`: **the characters of a family of pairwise
-  inequivalent irreducible representations indexed by as many indices as `G` has conjugacy classes
-  form a basis of the class functions**, with `TauCeti.ClassFunction.exists_basis_ofCharacter` the
-  statement that such a family exists.
-* `TauCeti.ClassFunction.le_span_irreducibleCharacters`: **completeness**, in the form that every
-  class function lies in the span of the irreducible characters.
-* `TauCeti.ClassFunction.sum_characterPairing_smul_ofCharacter`: the expansion of a class function
-  in that basis, with coefficients the pairings against the irreducible characters, and
-  `TauCeti.ClassFunction.eq_of_forall_characterPairing_ofCharacter_eq` the consequence that a class
-  function is determined by those pairings.
-* `TauCeti.ClassFunction.exists_nonempty_equiv`: **such a family is a complete list of the
-  irreducibles**, every irreducible representation being equivalent to one of its members.
-* `TauCeti.ClassFunction.exists_equiv_nonempty_equiv`: two such families are relabellings of
-  each other.
-* `TauCeti.sum_finrank_sq_eq_card`: the squares of the dimensions of such a family add up to `|G|`,
-  and `TauCeti.sum_finrank_mul_character`: `∑ᵢ dim(Vᵢ) χᵢ(g)` is `|G|` at `g = 1` and `0` elsewhere.
-* `TauCeti.ClassFunction.card_conjClass_mul_sum_char_mul_char_inv`: **the second orthogonality
-  relation**, in a form free of division, and `TauCeti.ClassFunction.sum_char_mul_char_inv` in the
-  quotient form `|G| / |C_g|`.
+* {forward}`TauCeti.ClassFunction.basisOfIrreducibleCharacters`: *the characters of a family of
+  pairwise inequivalent irreducible representations indexed by as many indices as $`G` has conjugacy
+  classes form a basis of the class functions*, with
+  {forward}`TauCeti.ClassFunction.exists_basis_ofCharacter` the statement that such a family exists.
+* {forward}`TauCeti.ClassFunction.le_span_irreducibleCharacters`: *completeness*, in the form that
+  every class function lies in the span of the irreducible characters.
+* {forward}`TauCeti.ClassFunction.sum_characterPairing_smul_ofCharacter`: the expansion of a class
+  function in that basis, with coefficients the pairings against the irreducible characters, and
+  {forward}`TauCeti.ClassFunction.eq_of_forall_characterPairing_ofCharacter_eq` the consequence that
+  a class function is determined by those pairings.
+* {forward}`TauCeti.ClassFunction.exists_nonempty_equiv`: *such a family is a complete list of the
+  irreducibles*, every irreducible representation being equivalent to one of its members.
+* {forward}`TauCeti.ClassFunction.exists_equiv_nonempty_equiv`: two such families are relabellings
+  of each other.
+* {forward}`TauCeti.sum_finrank_sq_eq_card`: the squares of the dimensions of such a family add up
+  to $`|G|`, and {forward}`TauCeti.sum_finrank_mul_character`: $`\sum_i \dim(V_i) \chi_i(g)` is
+  $`|G|` at $`g = 1` and $`0` elsewhere.
+* {forward}`TauCeti.ClassFunction.card_conjClass_mul_sum_char_mul_char_inv`: *the second
+  orthogonality relation*, in a form free of division, and
+  {forward}`TauCeti.ClassFunction.sum_char_mul_char_inv` in the quotient form $`|G| / |C_g|`.
 
 ## Implementation notes
 
-The irreducibles are produced on the coordinate spaces `Fin n → k` rather than as simple objects of
-`FDRep k G`, because a Wedderburn block is a matrix algebra acting on its column space, and because
-`FDRep k G` carries only representations on types in the universe of `k`. The
-`Representation`-level statements are the ones the rest of the theory uses; a consumer holding a
-simple object of `FDRep k G` reaches them through `FDRep.simple_iff_isIrreducible`.
+The irreducibles are produced on the coordinate spaces {forward_lean}`Fin n → k` rather than as
+simple objects of $`\operatorname{FDRep}(k, G)`, because a Wedderburn block is a matrix algebra
+acting on its column space, and because $`\operatorname{FDRep}(k, G)` carries only representations
+on types in the universe of $`k`. The {name}`Representation`-level statements are the ones the rest
+of the theory uses; a consumer holding a simple object of $`\operatorname{FDRep}(k, G)` reaches them
+through
+{name (scope := "TauCeti.RepresentationTheory.Simple.Basic")}`FDRep.simple_iff_isIrreducible`.
 
 ## References
 
-See I. M. Isaacs, *Character Theory of Finite Groups* (1976), Theorem 2.18 and Corollary 2.14, or
-J.-P. Serre, *Linear Representations of Finite Groups*, Sections 2.5 and 6.4.
+See I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Theorem 2.18 and Corollary 2.14, or
+J.-P. Serre, _Linear Representations of Finite Groups_, Sections 2.5 and 6.4.
 -/
 
 public section
@@ -88,9 +95,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [IsAlgClosed k
 
 include hind hcard
 
-/-- **The irreducible characters are a basis of the class functions.** The characters of a family of
+/-- *The irreducible characters are a basis of the class functions.* The characters of a family of
 pairwise inequivalent irreducible representations are linearly independent, and if the family is
-indexed by as many indices as `G` has conjugacy classes then there are as many of them as the
+indexed by as many indices as {lean}`G` has conjugacy classes then there are as many of them as the
 dimension of the class functions. -/
 noncomputable def basisOfIrreducibleCharacters : Module.Basis ι k (ClassFunction k G) :=
   letI := Fintype.ofFinite G
@@ -111,7 +118,7 @@ theorem basisOfIrreducibleCharacters_apply (i : ι) :
   congrFun (coe_basisOfIrreducibleCharacters ρ hind hcard) i
 
 omit [Finite ι] in
-/-- **Completeness**: the irreducible characters span the class functions. -/
+/-- *Completeness*: the irreducible characters span the class functions. -/
 theorem span_range_ofCharacter_eq_top :
     Submodule.span k (Set.range fun i => ofCharacter (ρ i)) =
       (⊤ : Submodule k (ClassFunction k G)) := by
@@ -136,8 +143,9 @@ variable [Fintype ι] {V : ι → Type w}
 
 include hind hcard
 
-/-- **The expansion of a class function in the basis of irreducible characters.** The basis is
-orthonormal for the character pairing, so the coefficient of `χᵢ` is the pairing `⟨χᵢ, f⟩`. -/
+/-- *The expansion of a class function in the basis of irreducible characters.* The basis is
+orthonormal for the character pairing, so the coefficient of $`\chi_i` is the pairing
+$`\langle\chi_i, f\rangle`. -/
 theorem sum_characterPairing_smul_ofCharacter (f : ClassFunction k G) :
     ∑ i, characterPairing (ofCharacter (ρ i)) f • ofCharacter (ρ i) = f := by
   classical
@@ -172,7 +180,7 @@ variable {V : ι → Type w} [∀ i, AddCommGroup (V i)] [∀ i, Module k (V i)]
 
 include hind hcard
 
-/-- **A class function is determined by its pairings with the irreducible characters**: two class
+/-- *A class function is determined by its pairings with the irreducible characters*: two class
 functions with the same pairing against every character of a complete family of pairwise
 inequivalent irreducible representations are equal. -/
 theorem eq_of_forall_characterPairing_ofCharacter_eq [Finite ι] {f₁ f₂ : ClassFunction k G}
@@ -197,9 +205,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [IsAlgClosed k
 include hind hcard
 
 open scoped Classical in
-/-- **The second (column) orthogonality relation**, in a form free of division: the columns of the
-character table at `g` and at `h`, weighted by the size of the class of `g`, sum to `|G|` when `g`
-and `h` are conjugate and to `0` otherwise. -/
+/-- *The second (column) orthogonality relation*, in a form free of division: the columns of the
+character table at {lean}`g` and at {lean}`h`, weighted by the size of the class of {lean}`g`, sum
+to $`|G|` when {lean}`g` and {lean}`h` are conjugate and to $`0` otherwise. -/
 theorem card_conjClass_mul_sum_char_mul_char_inv (g h : G) :
     (Nat.card (ConjClasses.mk g).carrier : k) *
         ∑ i, (ρ i).character g * (ρ i).character h⁻¹ =
@@ -231,9 +239,9 @@ theorem card_conjClass_mul_sum_char_mul_char_inv (g h : G) :
   split <;> simp
 
 open scoped Classical in
-/-- **The second (column) orthogonality relation** in its quotient form: the columns of the
-character table at `g` and at `h` sum to `|G| / |C_g|` when `g` and `h` are conjugate, and to `0`
-otherwise. -/
+/-- *The second (column) orthogonality relation* in its quotient form: the columns of the character
+table at {lean}`g` and at {lean}`h` sum to $`|G| / |C_g|` when {lean}`g` and {lean}`h` are
+conjugate, and to $`0` otherwise. -/
 theorem sum_char_mul_char_inv (g h : G) :
     ∑ i, (ρ i).character g * (ρ i).character h⁻¹ =
       if IsConj g h then (Nat.card G : k) / Nat.card (ConjClasses.mk g).carrier else 0 := by
@@ -262,10 +270,10 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Finite G] [IsAlgClosed k
 
 include hind hcard
 
-/-- **A complete family exhausts the irreducibles**: every irreducible
-representation of `G` is equivalent to a member of the family. Were it equivalent to none of them,
-its character would be orthogonal to a basis of the class functions, hence zero; but an irreducible
-character pairs to `1` with itself. -/
+/-- *A complete family exhausts the irreducibles*: every irreducible representation of {lean}`G` is
+equivalent to a member of the family. Were it equivalent to none of them, its character would be
+orthogonal to a basis of the class functions, hence zero; but an irreducible character pairs to $`1`
+with itself. -/
 theorem exists_nonempty_equiv {W : Type*} [AddCommGroup W] [Module k W]
     (σ : Representation k G W) [σ.IsIrreducible] : ∃ i, Nonempty (σ.Equiv (ρ i)) := by
   have : Finite ι := Nat.finite_of_card_ne_zero (by rw [hcard]; exact Nat.card_pos.ne')
@@ -281,7 +289,7 @@ theorem exists_nonempty_equiv {W : Type*} [AddCommGroup W] [Module k W]
   rw [h0] at h1
   simp at h1
 
-/-- **Two complete families of irreducibles are relabellings of each other**: there is a bijection
+/-- *Two complete families of irreducibles are relabellings of each other*: there is a bijection
 between their indices matching each member of the first family with an equivalent member of the
 second. -/
 theorem exists_equiv_nonempty_equiv {κ : Type*} {W : κ → Type*} [∀ j, AddCommGroup (W j)]
@@ -303,12 +311,12 @@ section Existence
 variable (k : Type u) (G : Type v) [Field k] [Group G] [IsAlgClosed k]
   [Invertible (Nat.card G : k)]
 
-/-- **The irreducible characters of a finite group are a basis of its class functions.** There is a
-family of pairwise inequivalent irreducible representations of `G` indexed by the conjugacy classes
-of `G`, and its characters are a basis of the class functions.
+/-- *The irreducible characters of a finite group are a basis of its class functions.* There is a
+family of pairwise inequivalent irreducible representations of {lean}`G` indexed by the conjugacy
+classes of {lean}`G`, and its characters are a basis of the class functions.
 
 The count is sharp in both directions: no larger family of pairwise inequivalent irreducibles exists
-by `TauCeti.ClassFunction.card_le_card_conjClasses`. -/
+by {name}`TauCeti.ClassFunction.card_le_card_conjClasses`. -/
 theorem exists_basis_ofCharacter :
     ∃ (d : ConjClasses G → ℕ) (ρ : ∀ C, Representation k G (Fin (d C) → k))
       (b : Module.Basis (ConjClasses G) k (ClassFunction k G)),
@@ -321,14 +329,15 @@ theorem exists_basis_ofCharacter :
   exact ⟨d, ρ, basisOfIrreducibleCharacters ρ hind rfl, hirr,
     basisOfIrreducibleCharacters_apply ρ hind rfl⟩
 
-/-- **Completeness**: every class function is a linear combination of irreducible characters.
+/-- *Completeness*: every class function is a linear combination of irreducible characters.
 
 Only this inclusion is stated: every character is itself a class function, so the span is contained
-in `TauCeti.ClassFunction k G` for free, and the irreducible characters do not span all of `G → k`
-unless `G` is abelian.
+in {lean}`TauCeti.ClassFunction k G` for free, and the irreducible characters do not span all of
+$`G \to k` unless {lean}`G` is abelian.
 
-This is the `Representation`-level form, spanning by the characters of the irreducible
-representations on the coordinate spaces `Fin n → k` that the Wedderburn blocks produce. -/
+This is the {name}`Representation`-level form, spanning by the characters of the irreducible
+representations on the coordinate spaces {forward_lean}`Fin n → k` that the Wedderburn blocks
+produce. -/
 theorem le_span_irreducibleCharacters :
     ClassFunction k G ≤ Submodule.span k
       {f : G → k | ∃ (n : ℕ) (ρ : Representation k G (Fin n → k)), ρ.IsIrreducible ∧
@@ -363,9 +372,9 @@ variable {k G : Type*} [Field k] [Group G] [Finite G] [IsAlgClosed k]
 
 include hind hcard
 
-/-- **The squares of the dimensions of a complete family of irreducibles add up to `|G|`**: the
-family is a relabelling of the blocks of a Wedderburn presentation of `k[G]`, whose squared
-dimensions add up to the dimension `|G|` of `k[G]`. -/
+/-- *The squares of the dimensions of a complete family of irreducibles add up to $`|G|`*: the
+family is a relabelling of the blocks of a Wedderburn presentation of $`k[G]`, whose squared
+dimensions add up to the dimension $`|G|` of $`k[G]`. -/
 theorem sum_finrank_sq_eq_card : ∑ i, Module.finrank k (V i) ^ 2 = Nat.card G := by
   have : NeZero (Nat.card G : k) := ⟨Invertible.ne_zero _⟩
   let _ : Fintype (ConjClasses G) := Fintype.ofFinite (ConjClasses G)
@@ -377,8 +386,8 @@ theorem sum_finrank_sq_eq_card : ∑ i, Module.finrank k (V i) ^ 2 = Nat.card G 
   rw [(he i).some.toLinearEquiv.finrank_eq, Module.finrank_fin_fun]
 
 open scoped Classical in
-/-- **The degree-weighted sum of the characters of a complete family of irreducibles**:
-`∑ᵢ dim(Vᵢ) χᵢ(g)` is `|G|` at the identity and `0` elsewhere. -/
+/-- *The degree-weighted sum of the characters of a complete family of irreducibles*:
+$`\sum_i \dim(V_i) \chi_i(g)` is $`|G|` at the identity and $`0` elsewhere. -/
 theorem sum_finrank_mul_character (g : G) :
     ∑ i, (Module.finrank k (V i) : k) * (ρ i).character g =
       if g = 1 then (Nat.card G : k) else 0 := by

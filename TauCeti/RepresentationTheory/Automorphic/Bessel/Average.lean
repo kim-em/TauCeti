@@ -11,20 +11,26 @@ public import Mathlib.MeasureTheory.Group.Measure
 import Mathlib.MeasureTheory.Group.Integral
 import TauCeti.MeasureTheory.Integral.Prod.Basic
 
+set_option doc.verso true
+
 /-!
 # Bessel averages of matrix coefficients
 
-A scalar matrix coefficient on `G` can be averaged along a homomorphism `j : S →* G`
-against the inverse of an isometric action of `S`. For a right-invariant averaging measure,
-the average is covariant under left translation along `j`. Absolute integrability of the
+A scalar matrix coefficient on $`G` can be averaged along a homomorphism $`j` from $`S` to $`G`
+against the inverse of an isometric action of $`S`. For a right-invariant averaging measure,
+the average is covariant under left translation along $`j`. Absolute integrability of the
 orbital translates and a uniform bound on their masses suffice to interchange the subgroup
 average with an integrable reproducing right convolution kernel.
 
-The normalization and the change of variables follow `New.DiscreteSeries.besselAverage` and
-`New.DiscreteSeries.convolve_besselAverage` in `New/Spanning/Bessel/Average.lean` and
-`New/Spanning/Bessel/LargeFunction.lean` of [lsernau/grh-lean][short-proof].
+The normalization and the change of variables follow the source's definition of the Bessel average
+and the source's lemma on the convolution of the Bessel average in
+[New/Spanning/Bessel/Average.lean][Average] and
+[New/Spanning/Bessel/LargeFunction.lean][LargeFunction] of [lsernau/grh-lean][short-proof].
 
 [short-proof]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207/grh
+
+[Average]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/Average.lean
+[LargeFunction]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Bessel/LargeFunction.lean
 -/
 
 public section
@@ -36,8 +42,8 @@ namespace TauCeti
 variable {G S E : Type*} [Group G] [Group S] [MeasurableSpace S]
   [NormedAddCommGroup E] [NormedSpace ℂ E]
 
-/-- Average the coefficient `c` based at `x` against the inverse of the isometric action `ρ`,
-using the right invariant measure on the averaging group in applications. -/
+/-- Average the coefficient {lean}`c` based at {lean}`x` against the inverse of the isometric action
+{lean}`ρ`, using the right invariant measure on the averaging group in applications. -/
 noncomputable def besselAverage (ν : Measure S) (j : S →* G) (ρ : S →* E ≃ₗᵢ[ℂ] E)
     (c : G → ℂ) (v : E) (x y : G) : E :=
   ∫ s, c (x⁻¹ * j s * y) • ρ s⁻¹ v ∂ν
@@ -92,8 +98,8 @@ theorem eNorm_besselAverage_le (ν : Measure S) (j : S →* G) (ρ : S →* E �
   refine (eNorm_integral_le_lintegral_eNorm _).trans_eq (lintegral_congr fun s ↦ ?_)
   rw [eNorm_smul, LinearIsometryEquiv.eNorm_map]
 
-/-- For a right-invariant averaging measure `ν`, left translation by `j t` acts on the
-Bessel average by `ρ t`. -/
+/-- For a right-invariant averaging measure {lean}`ν`, left translation by {lean}`j t` acts on the
+Bessel average by {lean}`ρ t`. -/
 @[simp] theorem besselAverage_mul [MeasurableMul S] (ν : Measure S) [Measure.IsMulRightInvariant ν]
     (j : S →* G) (ρ : S →* E ≃ₗᵢ[ℂ] E) (c : G → ℂ) (v : E) (x y : G) (t : S) :
     besselAverage ν j ρ c v x (j t * y) = ρ t (besselAverage ν j ρ c v x y) := by
@@ -111,7 +117,7 @@ Bessel average by `ρ t`. -/
 
 variable {ν : Measure S} {j : S →* G} {ρ : S →* E ≃ₗᵢ[ℂ] E} {c : G → ℂ} {v : E}
 
-/-- Absolute convergence of the orbital integral of `c` implies absolute convergence of
+/-- Absolute convergence of the orbital integral of {lean}`c` implies absolute convergence of
 its vector-valued average. The orbit of the chosen vector need only be a.e. strongly measurable. -/
 theorem integrable_besselAverage_integrand (x y : G)
     (hv : AEStronglyMeasurable (fun s : S ↦ ρ s⁻¹ v) ν)
@@ -151,8 +157,8 @@ theorem stronglyMeasurable_besselAverage [SFinite ν] (x : G) (hj : Measurable j
   rw [besselAverage_def]
   exact integral_congr_ae (hv.ae_eq_mk.mono fun s hs ↦ congrArg (c (x⁻¹ * j s * y) • ·) hs)
 
-/-- If the measure `μq` unfolds along `j` to the left-invariant measure `μ`, then the Bessel average
-of a `μ`-integrable coefficient is `μq`-integrable. -/
+/-- If the measure {lean}`μq` unfolds along {lean}`j` to the left-invariant measure {lean}`μ`, then
+the Bessel average of a {lean}`μ`-integrable coefficient is {lean}`μq`-integrable. -/
 theorem integrable_besselAverage [SFinite ν] {μq μ : Measure G} [μ.IsMulLeftInvariant]
     (hunfold : MeasurePreserving (fun a : G × S ↦ j a.2 * a.1) (μq.prod ν) μ)
     (hj : Measurable j) (hc : Measurable c) (hcμ : Integrable c μ)
@@ -163,9 +169,9 @@ theorem integrable_besselAverage [SFinite ν] {μq μ : Measure G} [μ.IsMulLeft
     (stronglyMeasurable_besselAverage x hj hc hv).aestronglyMeasurable (.of_forall fun y ↦ ?_)
   simpa only [Function.comp_def, mul_assoc] using norm_besselAverage_le ν j ρ c v x y
 
-/-- A reproducing right-convolution kernel reproduces the Bessel average at `y` if the orbital
-translates at `y * g` are absolutely integrable for almost every `g` and their masses are
-integrable against the kernel norm. The weight `e` is the kernel at the inverse argument. -/
+/-- A reproducing right-convolution kernel reproduces the Bessel average at {lean}`y` if the orbital
+translates at $`y \cdot g` are absolutely integrable for almost every $`g` and their masses are
+integrable against the kernel norm. The weight {lean}`e` is the kernel at the inverse argument. -/
 theorem integral_smul_besselAverage_eq_of_integrable_mass [SFinite ν]
     (μ : Measure G) [SFinite μ] {e : G → ℂ} (x y : G)
     (hj : Measurable j) (hc : Measurable c) (hv : AEStronglyMeasurable (fun s : S ↦ ρ s⁻¹ v) ν)
@@ -204,7 +210,7 @@ theorem integral_smul_besselAverage_eq_of_integrable_mass [SFinite ν]
 
 /-- An integrable reproducing right-convolution kernel also reproduces the Bessel average when
 all orbital translates of the coefficient are absolutely integrable with uniformly bounded
-masses. The weight `e` is the kernel at the inverse argument. -/
+masses. The weight {lean}`e` is the kernel at the inverse argument. -/
 theorem integral_smul_besselAverage_eq [SFinite ν]
     (μ : Measure G) [SFinite μ] {e : G → ℂ} (x y : G)
     (hj : Measurable j) (hc : Measurable c) (hv : AEStronglyMeasurable (fun s : S ↦ ρ s⁻¹ v) ν)

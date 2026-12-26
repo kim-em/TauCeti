@@ -12,6 +12,8 @@ import all Mathlib.RingTheory.HopfAlgebra.Basic
 import TauCeti.Algebra.HopfAlgebra.Basic
 import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Sum
 
+set_option doc.verso true
+
 /-!
 # The Hopf algebra of the Drinfeld–Jimbo presentation
 
@@ -19,7 +21,7 @@ The Serre presentation has a counit for every parameter. When each simple-root p
 nonzero and of infinite multiplicative order, the Drinfeld–Jimbo comparison transports the
 Hopf structure to the Serre presentation.
 
-See G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser,
+See G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser,
 1993, §3.1 and Theorem 33.1.3.
 -/
 
@@ -34,7 +36,7 @@ variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
 
 local notation "S" => SerrePresentation D q
 
-/-- The counit of the Serre presentation sends `Eᵢ` and `Fᵢ` to `0` and `K_y` to `1`. -/
+/-- The counit of the Serre presentation sends $`E_i` and $`F_i` to $`0` and $`K_y` to $`1`. -/
 noncomputable def SerrePresentation.counitAlgHom : S →ₐ[K] K :=
   SerrePresentation.lift WithoutSerre.counitTuple (fun _ _ _ => by simp [serreSum_def])
     (fun _ _ _ => by simp [serreSum_def])
@@ -168,7 +170,7 @@ noncomputable instance SerrePresentation.instHopfAlgebra : HopfAlgebra K S :=
     mul_antipode_lTensor_comul := by exact equiv.hopfAlgebra.mul_antipode_lTensor_comul }
 
 /-- The antipode on the Serre presentation is transported from the quantized enveloping algebra by
-`serrePresentationEquiv`. -/
+{name}`serrePresentationEquiv`. -/
 theorem SerrePresentation.hopfAlgebra_antipode [DecidableEq ι] :
     HopfAlgebra.antipode K (A := S) =
       (φ).symm.toLinearMap ∘ₗ HopfAlgebra.antipode K (A := U) ∘ₗ (φ).toLinearMap := by

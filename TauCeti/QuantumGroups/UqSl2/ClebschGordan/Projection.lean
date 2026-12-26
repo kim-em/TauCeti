@@ -10,25 +10,27 @@ public import TauCeti.QuantumGroups.UqSl2.LadderModule.Schur
 public import Mathlib.LinearAlgebra.Lagrange
 public import Mathlib.LinearAlgebra.Eigenspace.Minpoly
 
+set_option doc.verso true
+
 /-!
 # Inverse Clebsch–Gordan maps and Casimir spectral projections
 
-The normalized Clebsch–Gordan inclusions admit module-linear projections back to each
-signed ladder summand. Their composites are the spectral projections of the Casimir:
-the projection onto channel `j` is the Lagrange polynomial which is one at that channel's
-Casimir scalar and zero at the other channel scalars, evaluated on the Casimir action.
-Thus each channel is exactly a Casimir eigenspace, and these projections resolve the
-identity, commute with every module endomorphism, and are natural with respect to module
-maps on the two tensor factors via `LadderModule.schurScalar`. The projections extract
-components in the normalized highest-vector and lowering string bases, as needed when
+The normalized Clebsch–Gordan inclusions admit module-linear projections back to each signed ladder
+summand. Their composites are the spectral projections of the Casimir: the projection onto channel
+$`j` is the Lagrange polynomial which is one at that channel's Casimir scalar and zero at the other
+channel scalars, evaluated on the Casimir action. Thus each channel is exactly a Casimir eigenspace,
+and these projections resolve the identity, commute with every module endomorphism, and are natural
+with respect to module maps on the two tensor factors via
+{name (full := TauCeti.UqSl2.LadderModule.schurScalar)}`LadderModule.schurScalar`. The projections
+extract components in the normalized highest-vector and lowering string bases, as needed when
 comparing iterated tensor decompositions.
 
-The inclusions and their normalization are those of `clebschGordanInclusion`; no choice of
-basis or normalization is made in defining the inverse maps.
+The inclusions and their normalization are those of {name}`TauCeti.UqSl2.clebschGordanInclusion`; no
+choice of basis or normalization is made in defining the inverse maps.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for the
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for the
   signed Clebsch–Gordan decomposition.
 -/
 
@@ -40,8 +42,8 @@ open BialgebraModule LadderModule
 
 variable {q : ℂ} [Fact (q ≠ 0)] {m n : ℕ} {ε δ : ℤˣ}
 
-/-- The inverse Clebsch–Gordan map onto channel `j`, with the normalization of
-`clebschGordanInclusion`. -/
+/-- The inverse Clebsch–Gordan map onto channel {lean}`j`, with the normalization of
+{name}`clebschGordanInclusion`. -/
 def clebschGordanProjection (hq : IsGenericQuantumParameter q) (j : Fin (min m n + 1)) :
     Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ) →ₗ[UqSl2 q]
       LadderModule q (m + n - 2 * j) (ε * δ) :=
@@ -53,7 +55,7 @@ theorem clebschGordanProjection_apply (hq : IsGenericQuantumParameter q)
     (x : Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)) :
     clebschGordanProjection hq j x = (clebschGordanEquiv hq).symm x j := (rfl)
 
-/-- The inverse map recovers the `j`-th component of a Clebsch–Gordan expansion. -/
+/-- The inverse map recovers the {lean}`j`-th component of a Clebsch–Gordan expansion. -/
 @[simp]
 theorem clebschGordanProjection_equiv (hq : IsGenericQuantumParameter q)
     (j : Fin (min m n + 1))
@@ -214,9 +216,9 @@ theorem tensorMap_apply_eq_schurScalar_smul (hq : IsGenericQuantumParameter q)
       ← smul_tmul', tmul_smul, smul_smul, mul_comm]
   | hadd _ _ hx hy => rw [map_add, hx, hy, smul_add]
 
-/-- At a generic parameter, a tensor product `f ⊗ g` of ladder-module intertwiners either acts on
-matching modules (`m = m'`, `ε = ε'`, `n = n'`, `δ = δ'`) or vanishes together with
-`schurScalar f * schurScalar g`. -/
+/-- At a generic parameter, a tensor product $`f \otimes g` of ladder-module intertwiners either
+acts on matching modules ($`m = m'`, $`\varepsilon = \varepsilon'`, $`n = n'`, $`\delta = \delta'`)
+or vanishes together with {lean}`schurScalar f * schurScalar g`. -/
 private theorem eq_and_eq_or_tensorMap_eq_zero (hq : IsGenericQuantumParameter q)
     {m' n' : ℕ} {ε' δ' : ℤˣ}
     (f : LadderModule q m ε →ₗ[UqSl2 q] LadderModule q m' ε')
@@ -231,9 +233,10 @@ private theorem eq_and_eq_or_tensorMap_eq_zero (hq : IsGenericQuantumParameter q
   · have hf := hom_eq_zero_of_ne hq (by tauto) f
     exact .inr ⟨by simp [hf], by simp [hf]⟩
 
-/-- Naturality of the Clebsch–Gordan inclusions on the ladder vectors `v_l` across arbitrary
-`UqSl2 q`-intertwiners `f : L_m^ε → L_{m'}^{ε'}` and `g : L_n^δ → L_{n'}^{δ'}` at matching
-channel indices `(j : ℕ) = (j' : ℕ)`. -/
+/-- Naturality of the Clebsch–Gordan inclusions on the ladder vectors $`v_l` across arbitrary
+{lean}`UqSl2 q`-intertwiners $`f : L_m^{\varepsilon} \to L_{m'}^{\varepsilon'}` and
+$`g : L_n^{\delta} \to L_{n'}^{\delta'}` at matching channel indices
+$`(j : \mathbb{N}) = (j' : \mathbb{N})`. -/
 theorem tensorMap_clebschGordanInclusion_vec (hq : IsGenericQuantumParameter q)
     {m' n' : ℕ} {ε' δ' : ℤˣ}
     (f : LadderModule q m ε →ₗ[UqSl2 q] LadderModule q m' ε')
@@ -246,10 +249,10 @@ theorem tensorMap_clebschGordanInclusion_vec (hq : IsGenericQuantumParameter q)
     exact tensorMap_apply_eq_schurScalar_smul hq f g _
   · simp [h0, hs0]
 
-/-- Naturality of the channel spectral projections
-`clebschGordanInclusion ∘ clebschGordanProjection` across arbitrary `UqSl2 q`-intertwiners
-`f : L_m^ε → L_{m'}^{ε'}` and `g : L_n^δ → L_{n'}^{δ'}` at matching channel indices
-`(j : ℕ) = (j' : ℕ)`. -/
+/-- Naturality of the channel spectral projections {name}`clebschGordanInclusion` $`\circ`
+{name}`clebschGordanProjection` across arbitrary {lean}`UqSl2 q`-intertwiners
+$`f : L_m^{\varepsilon} \to L_{m'}^{\varepsilon'}` and $`g : L_n^{\delta} \to L_{n'}^{\delta'}` at
+matching channel indices $`(j : \mathbb{N}) = (j' : \mathbb{N})`. -/
 theorem clebschGordanInclusion_projection_tensorMap (hq : IsGenericQuantumParameter q)
     {m' n' : ℕ} {ε' δ' : ℤˣ}
     (f : LadderModule q m ε →ₗ[UqSl2 q] LadderModule q m' ε')
@@ -266,7 +269,8 @@ theorem clebschGordanInclusion_projection_tensorMap (hq : IsGenericQuantumParame
   · simp [h0]
 
 /-- Naturality of Clebsch–Gordan inclusions and projections across arbitrary factor intertwiners
-`f : L_m^ε → L_{m'}^{ε'}` and `g : L_n^δ → L_{n'}^{δ'}` on the ladder vectors `v_l`. -/
+$`f : L_m^{\varepsilon} \to L_{m'}^{\varepsilon'}` and $`g : L_n^{\delta} \to L_{n'}^{\delta'}` on
+the ladder vectors $`v_l`. -/
 theorem clebschGordanProjection_tensorMap_inclusion_vec (hq : IsGenericQuantumParameter q)
     {m' n' : ℕ} {ε' δ' : ℤˣ}
     (f : LadderModule q m ε →ₗ[UqSl2 q] LadderModule q m' ε')

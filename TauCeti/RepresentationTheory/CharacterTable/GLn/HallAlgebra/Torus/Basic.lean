@@ -19,61 +19,74 @@ import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 import TauCeti.RingTheory.Jacobson.FiniteType
 import Mathlib.Algebra.BigOperators.Field
 import Mathlib.FieldTheory.Finite.GaloisField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Green's cuspidal functions at multiplication by a field generator, and the torus identity
 
-Let `k` be a finite field, `μ = TauCeti.HallAlgebra.moebius` the inverse of the constant function
-`𝟙` in the Hall algebra `TauCeti.HallAlgebra k`, and `C_η = TauCeti.HallAlgebra.greenCuspidal K η`
-Green's cuspidal function of `η : K → ℂ`.
+Let $`k` be a finite field, $`\mu` = {name}`TauCeti.HallAlgebra.moebius` the inverse of the constant
+function $`𝟙` in the Hall algebra {name}`TauCeti.HallAlgebra` $`k`, and $`C_{\eta}` =
+{name}`TauCeti.HallAlgebra.greenCuspidal` $`K` $`\eta` Green's cuspidal function of
+$`\eta : K \to \mathbb{C}`.
 
-Let `z` generate a finite extension `F = k[z]` with `Q` elements, let `V` be an `F`-vector space of
-dimension `d`, let `g` be multiplication by `z` on `V` viewed as a `k`-linear map, and let
-`N = ∏_{0 ≤ i < d} (X - Q ^ i)`. The `g`-invariant subspaces of `V` are its `F`-subspaces, so the
-polynomial `M = ∑_W μ(g|_{V/W}) X ^ {dim_F W}` is monic of degree `d`. Its value at `Q ^ j` counts
-the `j`-tuples of vectors of `V`, each weighted by the sum of `μ(g|_{V/W})` over the `W` containing
-the span of the tuple, which is `0` as long as that span is not `V`, that is for `j < d`. So
-`M = N`, and `μ(g) = M(0) = N(0)` and `C_η(g) = -N'(1) · ∑_α η(α)`, the sum over the roots `α`
-in `K` of the minimal polynomial of `z`.
+Let $`z` generate a finite extension $`F = k[z]` with $`Q` elements, let $`V` be an $`F`-vector
+space of dimension $`d`, let $`g` be multiplication by $`z` on $`V` viewed as a $`k`-linear map, and
+let $`N = \prod_{0 \le i < d} (X - Q^i)`. The $`g`-invariant subspaces of $`V` are its
+$`F`-subspaces, so the polynomial $`M = \sum_W \mu(g|_{V/W}) X^{\dim_F W}` is monic of degree $`d`.
+Its value at $`Q^j` counts the $`j`-tuples of vectors of $`V`, each weighted by the sum of
+$`\mu(g|_{V/W})` over the $`W` containing the span of the tuple, which is $`0` as long as that span
+is not $`V`, that is for $`j < d`. So $`M = N`, and $`\mu(g) = M(0) = N(0)` and
+$`C_{\eta}(g) = -N'(1) \cdot \sum_{\alpha} \eta(\alpha)`, the sum over the roots $`\alpha` in $`K`
+of the minimal polynomial of $`z`.
 
-The torus identity is the form in which `C_η` is used: for a finite extension `L` of `k` of degree
-`m` and a `k`-algebra map `φ : L → K`, `⟨C_η, B · μ⟩_m` is the mean over `z ∈ Lˣ` of
-`conj (η (φ z)) · B(z ·)`. On `GL_m(k)`, `C_η · μ` vanishes off the classes that are semisimple with
+The torus identity is the form in which $`C_{\eta}` is used: for a finite extension $`L` of $`k` of
+degree $`m` and a $`k`-algebra map $`\varphi : L \to K`, $`\langle C_{\eta}, B \cdot \mu\rangle_m`
+is the mean over $`z \in L^x` of $`\operatorname{conj}(\eta(\varphi(z))) \cdot B(z \cdot)`. On
+$`\operatorname{GL}_m(k)`, $`C_{\eta} \cdot \mu` vanishes off the classes that are semisimple with
 characteristic polynomial a power of an irreducible polynomial (by
-`TauCeti.HallAlgebra.IsCuspidal.exists_charpoly_eq_pow` and
-`Module.End.isSemisimple_of_moebius_ne_zero`), and these are the conjugates of multiplication by
-an element `y ∈ Lˣ` (by `Module.End.IsSemisimple.exists_conj_lmul_eq`); there `C_η · μ` is
-computed by the first part, applied to the field `k(y)` acting on `L`. So `C_η · μ` is induced
-from the subgroup `Lˣ` of `GL_k(L)`.
+{name}`TauCeti.HallAlgebra.IsCuspidal.exists_charpoly_eq_pow` and
+{name}`Module.End.isSemisimple_of_moebius_ne_zero`), and these are the conjugates of multiplication
+by an element $`y \in L^x` (by {name}`Module.End.IsSemisimple.exists_conj_lmul_eq`); there
+$`C_{\eta} \cdot \mu` is computed by the first part, applied to the field $`k(y)` acting on $`L`. So
+$`C_{\eta} \cdot \mu` is induced from the subgroup $`L^x` of $`\operatorname{GL}_k(L)`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.moebius_ofEnd_lsmul`: `μ(g) = N(0)`; in particular
-  `TauCeti.HallAlgebra.moebius_ofEnd_one`: `μ(1) = (-1) ^ d |k| ^ binom(d, 2)`.
-* `TauCeti.HallAlgebra.greenCuspidal_ofEnd_lsmul`: `C_η(g) = -N'(1) · ∑_α η(α)`.
-* `TauCeti.HallAlgebra.greenCuspidal_mul_moebius_ofEnd_lsmul`:
-  `C_η(g) μ(g) (|V| - 1) = ∑_α η(α) · |{h ∈ GL_k(V) : h z = z h}|` for every `z ∈ F` and every
-  nonzero finite-dimensional `V`, by applying the generator case to `k(z)`.
-* `TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius`: the torus identity
-  `⟨C_η, B · μ⟩_m = 𝔼 z : Lˣ, conj (η (φ z)) · B(z ·)`.
-* `TauCeti.HallAlgebra.rankInner_greenCuspidal_greenCuspidal`: the inner product of two Green's
-  cuspidal functions, `⟨C_η, C_η'⟩_m = 𝔼 z : Lˣ, conj (η (φ z)) · Σ_{i < m} η' (φ z ^ |k| ^ i)`.
-  The sum runs over all `m` Frobenius iterates, with repetitions.
-* `TauCeti.HallAlgebra.rankInner_greenCuspidal_constOne`:
-  `⟨C_η, 𝟙⟩_m = -𝔼 z : Lˣ, conj (η (φ z))`.
+* {forward}`TauCeti.HallAlgebra.moebius_ofEnd_lsmul`: $`\mu(g) = N(0)`; in particular
+  {forward}`TauCeti.HallAlgebra.moebius_ofEnd_one`: $`\mu(1) = (-1)^d |k|^{\binom{d}{2}}`.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_ofEnd_lsmul`:
+  $`C_{\eta}(g) = -N'(1) \cdot \sum_{\alpha} \eta(\alpha)`.
+* {forward}`TauCeti.HallAlgebra.greenCuspidal_mul_moebius_ofEnd_lsmul`:
+  $`C_{\eta}(g) \mu(g) (|V| - 1) = \sum_{\alpha} \eta(\alpha) \cdot |\{h \in \operatorname{GL}_k(V) : h z = z h\}|`
+  for every $`z \in F` and every nonzero finite-dimensional $`V`, by applying the generator case to
+  $`k(z)`.
+* {forward}`TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius`: the torus identity
+  $`\langle C_{\eta}, B \cdot \mu\rangle_m = \mathbb{E}_{z \in L^\times} \operatorname{conj}(\eta(\varphi(z))) \cdot B(z \cdot)`.
+* {forward}`TauCeti.HallAlgebra.rankInner_greenCuspidal_greenCuspidal`: the inner product of two
+  Green's cuspidal functions,
+  $`\langle C_{\eta}, C_{\eta}'\rangle_m = \mathbb{E}_{z \in L^\times} \operatorname{conj}(\eta(\varphi(z))) \cdot \sum_{i < m} \eta'(\varphi(z)^{|k|^i})`.
+  The sum runs over all $`m` Frobenius iterates, with repetitions.
+* {forward}`TauCeti.HallAlgebra.rankInner_greenCuspidal_constOne`:
+  $`\langle C_{\eta}, \mathbb{1}\rangle_m = -\mathbb{E}_{z \in L^\times} \operatorname{conj}(\eta(\varphi(z)))`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
-* R. W. Carter, *Finite groups of Lie type: conjugacy classes and complex characters*, Wiley
+* R. W. Carter, _Finite groups of Lie type: conjugacy classes and complex characters_, Wiley
   (1985), for the product of the Steinberg character with a cuspidal character.
-* Adapted from `src/Lib/LocalGL/Green/CuspidalFunctions.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.moebius_and_greenCuspidal_lsmul`, `New.moebius_simClassOf_lsmul`,
-  `New.mulMoebius_greenCuspidal_lsmul`, `New.card_GL_eq_prod` and
-  `New.rankInner_greenCuspidal_mulMoebius`; the inner products with `C_η'` and with `𝟙` follow the
-  first steps of `New.rankInner_greenTau` in `src/Lib/LocalGL/Green/TauFunctions.lean`.
+* Adapted from
+  [src/Lib/LocalGL/Green/CuspidalFunctions.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/LocalGL/Green/CuspidalFunctions.lean)
+  in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
+  its lemma evaluating the Möbius function and Green's cuspidal function at a multiplication map,
+  its lemma on the Möbius function of the similarity class of a multiplication map, its lemma on
+  the product of the Green cuspidal function with the Möbius function of a multiplication map,
+  its product formula for the order of the general linear group and its inner product of Green's
+  cuspidal function with a Möbius multiple; the inner products with $`C_{\eta}'` and with $`𝟙`
+  follow the first steps of the source's inner product formula for Green's tau functions in
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/HEAD/src/Lib/LocalGL/Green/TauFunctions.lean).
 -/
 
 public section
@@ -93,9 +106,9 @@ section Generator
 variable [Finite k]
 
 open scoped Classical in
-/-- For a `g`-invariant subspace `U ≠ V`, the values `μ(g|_{V/W})` at the `g`-invariant subspaces
-`W ⊇ U` add up to `0`: they are the values of `μ` at the quotients of `g|_{V/U}`, which add up to
-`(𝟙 ∗ μ)(g|_{V/U}) = 1(g|_{V/U}) = 0`. -/
+/-- For a {lean}`g`-invariant subspace $`U \ne V`, the values $`\mu(g|_{V/W})` at the
+{lean}`g`-invariant subspaces $`W \supseteq U` add up to $`0`: they are the values of $`\mu` at the
+quotients of $`g|_{V/U}`, which add up to $`(𝟙 * \mu)(g|_{V/U}) = 1(g|_{V/U}) = 0`. -/
 private theorem sum_moebius_invtQuot_ge_eq_zero (g : Module.End k V) [Fintype g.invtSubmodule]
     {U : g.invtSubmodule} (hU : U ≠ ⊤) :
     ∑ W with U ≤ W, moebius (ofEnd (g.invtQuot W.prop)) = 0 := by
@@ -122,8 +135,9 @@ variable {F : Type*} [Field F] [Algebra k F] [Module F V] [IsScalarTower k F V]
   {z : F}
 
 omit [Finite k] in
-/-- On a subspace `W` invariant under multiplication by a generator `z` of `F`, the eigenvalue sum
-is `dim_F W` times the sum of `η` over the roots of the minimal polynomial of `z`. -/
+/-- On a subspace {lean}`W` invariant under multiplication by a generator {lean}`z` of {lean}`F`,
+the eigenvalue sum is $`\dim_F W` times the sum of {lean}`η` over the roots of the minimal
+polynomial of {lean}`z`. -/
 private theorem eigenvalueSum_ofEnd_invtRestrict_lsmul (hz : Algebra.adjoin k {z} = ⊤)
     {K : Type*} [Field K] [Algebra k K] (η : K → ℂ) (W : (Algebra.lsmul k k V z).invtSubmodule) :
     eigenvalueSum K η (ofEnd ((Algebra.lsmul k k V z).invtRestrict W.prop)) =
@@ -142,10 +156,11 @@ private theorem eigenvalueSum_ofEnd_invtRestrict_lsmul (hz : Algebra.adjoin k {z
     Multiset.map_nsmul, Multiset.sum_nsmul, nsmul_eq_mul]
 
 open scoped Classical in
-/-- With `g` multiplication by a generator `z` of `F`, the polynomial `∑_W μ(g|_{V/W}) X ^ dim_F W`
-over the `g`-invariant subspaces `W` vanishes at `|F| ^ j` for `j < dim_F V`: there
-`(|F| ^ j) ^ dim_F W` counts the `j`-tuples of vectors of `W`, and each tuple contributes the sum of
-`μ(g|_{V/W})` over the `W` containing its span, which is `0` as that span is not `V`. -/
+/-- With $`g` multiplication by a generator {lean}`z` of {lean}`F`, the polynomial
+$`\sum_W \mu(g|_{V/W}) X^{\dim_F W}` over the $`g`-invariant subspaces $`W` vanishes at $`|F|^j` for
+$`j < \dim_F V`: there $`(|F|^j)^{\dim_F W}` counts the {lean}`j`-tuples of vectors of $`W`, and
+each tuple contributes the sum of $`\mu(g|_{V/W})` over the $`W` containing its span, which is $`0`
+as that span is not {lean}`V`. -/
 private theorem eval_sum_monomial_moebius_eq_zero (hz : Algebra.adjoin k {z} = ⊤)
     [Fintype (Algebra.lsmul k k V z).invtSubmodule] {j : ℕ} (hj : j < finrank F V) :
     (∑ W : (Algebra.lsmul k k V z).invtSubmodule,
@@ -182,9 +197,10 @@ private theorem eval_sum_monomial_moebius_eq_zero (hz : Algebra.adjoin k {z} = �
   exact Finset.sum_congr (Finset.filter_congr fun W _ ↦ e.symm_apply_le.symm) fun _ _ ↦ rfl
 
 open scoped Classical in
-/-- With `g` multiplication by a generator `z` of `F`, the polynomial `∑_W μ(g|_{V/W}) X ^ dim_F W`
-over the `g`-invariant subspaces `W` is `N = ∏_{0 ≤ i < dim_F V} (X - |F| ^ i)`: both are monic of
-degree `dim_F V`, and both vanish at `|F| ^ j` for `j < dim_F V`. -/
+/-- With $`g` multiplication by a generator {lean}`z` of {lean}`F`, the polynomial
+$`\sum_W \mu(g|_{V/W}) X^{\dim_F W}` over the $`g`-invariant subspaces $`W` is
+$`N = \prod_{0 \le i < \dim_F V} (X - |F|^i)`: both are monic of degree $`\dim_F V`, and both vanish
+at $`|F|^j` for $`j < \dim_F V`. -/
 private theorem sum_monomial_moebius_eq_nodal (hz : Algebra.adjoin k {z} = ⊤)
     [Fintype (Algebra.lsmul k k V z).invtSubmodule] :
     ∑ W : (Algebra.lsmul k k V z).invtSubmodule,
@@ -227,9 +243,9 @@ private theorem sum_monomial_moebius_eq_nodal (hz : Algebra.adjoin k {z} = ⊤)
   · intro j hj
     rw [eval_nodal_at_node hj, hM, eval_sum_monomial_moebius_eq_zero hz (mem_range.1 hj)]
 
-/-- Let `z` generate the finite extension `F = k[z]`, and let `g` be multiplication by `z` on an
-`F`-vector space `V`, viewed as a `k`-linear map. Then `μ(g) = N(0)` for
-`N = ∏_{0 ≤ i < dim_F V} (X - |F| ^ i)`. -/
+/-- Let {lean}`z` generate the finite extension $`F = k[z]`, and let $`g` be multiplication by
+{lean}`z` on an {lean}`F`-vector space {lean}`V`, viewed as a {lean}`k`-linear map. Then
+$`\mu(g) = N(0)` for $`N = \prod_{0 \le i < \dim_F V} (X - |F|^i)`. -/
 theorem moebius_ofEnd_lsmul (hz : Algebra.adjoin k {z} = ⊤) :
     moebius (ofEnd (Algebra.lsmul k k V z)) =
       (nodal (range (finrank F V)) fun i ↦ (Nat.card F : ℂ) ^ i).eval 0 := by
@@ -247,8 +263,8 @@ theorem moebius_ofEnd_lsmul (hz : Algebra.adjoin k {z} = ⊤) :
   simp only [one_apply, dim_ofEnd, eval_monomial, zero_pow_eq, h_zero, ite_mul, one_mul, zero_mul,
     mul_ite, mul_one, mul_zero]
 
-/-- The Möbius function at the identity of `V`: `μ(1) = (-1) ^ d |k| ^ binom(d, 2)` for
-`d = dim_k V`. -/
+/-- The Möbius function at the identity of {lean}`V`: $`\mu(1) = (-1)^d |k|^{\binom{d}{2}}` for
+$`d = \dim_k V`. -/
 @[simp]
 theorem moebius_ofEnd_one :
     moebius (ofEnd (1 : End k V)) =
@@ -258,10 +274,11 @@ theorem moebius_ofEnd_one :
   have h := moebius_ofEnd_lsmul (V := V) hz
   rwa [(by ext; simp : Algebra.lsmul k k V (1 : k) = 1), eval_nodal_range_pow_at_zero] at h
 
-/-- Let `z` generate the finite extension `F = k[z]`, and let `g` be multiplication by `z` on an
-`F`-vector space `V`, viewed as a `k`-linear map. Then `C_η(g) = -N'(1) · ∑_α η(α)` for
-`N = ∏_{0 ≤ i < dim_F V} (X - |F| ^ i)`, the sum over the roots `α` in `K` of the minimal
-polynomial of `z`, with multiplicity. -/
+/-- Let {lean}`z` generate the finite extension $`F = k[z]`, and let $`g` be multiplication by
+{lean}`z` on an {lean}`F`-vector space {lean}`V`, viewed as a {lean}`k`-linear map. Then
+$`C_{\eta}(g) = -N'(1) \cdot \sum_{\alpha} \eta(\alpha)` for
+$`N = \prod_{0 \le i < \dim_F V} (X - |F|^i)`, the sum over the roots $`\alpha` in {lean}`K` of the
+minimal polynomial of {lean}`z`, with multiplicity. -/
 theorem greenCuspidal_ofEnd_lsmul (hz : Algebra.adjoin k {z} = ⊤) {K : Type*} [Field K]
     [Algebra k K] (η : K → ℂ) :
     greenCuspidal K η (ofEnd (Algebra.lsmul k k V z)) =
@@ -277,9 +294,9 @@ theorem greenCuspidal_ofEnd_lsmul (hz : Algebra.adjoin k {z} = ⊤) {K : Type*} 
     mul_one]
   ring
 
-/-- For `N = ∏_{0 ≤ i ≤ n} (X - Q ^ i)`:
-`-N'(1) N(0) (Q ^ (n + 1) - 1) = Q ^ binom(n + 1, 2) ∏_{i ≤ n} (Q ^ (i + 1) - 1)`, which is the
-order of `GL_{n+1}` over a field with `Q` elements. -/
+/-- For $`N = \prod_{0 \le i \le n} (X - Q^i)`:
+$`-N'(1) N(0) (Q^{n+1} - 1) = Q^{\binom{n+1}{2}} \prod_{i \le n} (Q^{i+1} - 1)`, which is the
+order of $`\operatorname{GL}_{n+1}` over a field with {lean}`Q` elements. -/
 private theorem neg_derivative_nodal_mul_eval_zero (Q : ℂ) (n : ℕ) :
     -(nodal (range (n + 1)) fun i ↦ Q ^ i).derivative.eval 1 *
         (nodal (range (n + 1)) fun i ↦ Q ^ i).eval 0 * (Q ^ (n + 1) - 1) =
@@ -290,8 +307,9 @@ private theorem neg_derivative_nodal_mul_eval_zero (Q : ℂ) (n : ℕ) :
   linear_combination Q ^ (n + 1).choose 2 * (∏ i ∈ range n, (Q ^ (i + 1) - 1)) *
     (Q ^ (n + 1) - 1) * h_sq
 
-/-- `greenCuspidal_mul_moebius_ofEnd_lsmul` when `z` generates `F`: there the centraliser of `z`
-is `GL_F(V)`, whose order is compared with the values of `C_η` and `μ` at multiplication by `z`. -/
+/-- {forward}`greenCuspidal_mul_moebius_ofEnd_lsmul` when {lean}`z` generates {lean}`F`: there the
+centraliser of {lean}`z` is $`\operatorname{GL}_F(V)`, whose order is compared with the values of
+$`C_{\eta}` and $`\mu` at multiplication by {lean}`z`. -/
 private theorem greenCuspidal_mul_moebius_ofEnd_lsmul_of_adjoin_eq_top
     (hz : Algebra.adjoin k {z} = ⊤) [Nontrivial V] {K : Type*} [Field K] [Algebra k K]
     (η : K → ℂ) :
@@ -318,10 +336,11 @@ private theorem greenCuspidal_mul_moebius_ofEnd_lsmul_of_adjoin_eq_top
   rw [← neg_derivative_nodal_mul_eval_zero]
   ring
 
-/-- Let `z` be an element of a field `F`, and let `g` be multiplication by `z` on a nonzero
-`F`-vector space `V`, viewed as a `k`-linear map. Then
-`C_η(g) μ(g) (|V| - 1) = ∑_α η(α) · |{h ∈ GL_k(V) : h z = z h}|`, the sum over the roots `α` in
-`K` of the minimal polynomial of `z`, with multiplicity. -/
+/-- Let {lean}`z` be an element of a field {lean}`F`, and let $`g` be multiplication by {lean}`z` on
+a nonzero {lean}`F`-vector space {lean}`V`, viewed as a {lean}`k`-linear map. Then
+$`C_{\eta}(g) \mu(g) (|V| - 1) = \sum_{\alpha} \eta(\alpha) \cdot |\{h \in \operatorname{GL}_k(V) : h z = z h\}|`,
+the sum over the roots $`\alpha` in {lean}`K` of the minimal polynomial of {lean}`z`, with
+multiplicity. -/
 theorem greenCuspidal_mul_moebius_ofEnd_lsmul [Nontrivial V] {K : Type*} [Field K] [Algebra k K]
     (η : K → ℂ) :
     greenCuspidal K η (ofEnd (Algebra.lsmul k k V z)) * moebius (ofEnd (Algebra.lsmul k k V z)) *
@@ -364,9 +383,10 @@ private instance : Finite (Module.End k L) := Module.finite_of_finite k
 private instance : Finite (L ≃ₗ[k] L) :=
   .of_injective (fun e : L ≃ₗ[k] L ↦ (e : Module.End k L)) LinearEquiv.toLinearMap_injective
 
-/-- At multiplication by `y` on `L`, `|Lˣ| C_η μ` is the sum of `η` over the roots in `K` of the
-minimal polynomial of `y`, times the order of the centraliser of `y` in `GL_k(L)`; this is
-`greenCuspidal_mul_moebius_ofEnd_lsmul` for `y` acting on `L`. -/
+/-- At multiplication by {lean}`y` on {lean}`L`, $`|L^x| C_{\eta} \mu` is the sum of {lean}`η` over
+the roots in {lean}`K` of the minimal polynomial of {lean}`y`, times the order of the centraliser of
+{lean}`y` in $`\operatorname{GL}_k(L)`; this is {name}`greenCuspidal_mul_moebius_ofEnd_lsmul` for
+{lean}`y` acting on {lean}`L`. -/
 private theorem card_units_mul_greenCuspidal_mul_moebius_lmul (y : L) :
     Nat.card Lˣ * (greenCuspidal K η (ofEnd (Algebra.lmul k L y)) *
       moebius (ofEnd (Algebra.lmul k L y))) =
@@ -379,7 +399,8 @@ private theorem card_units_mul_greenCuspidal_mul_moebius_lmul (y : L) :
   rw [mul_comm]
   exact h_card
 
-/-- Multiplication on `L` conjugated by `e`, as a `k`-algebra map `L → End_k(L)`. -/
+/-- Multiplication on {lean}`L` conjugated by {lean}`e`, as a {lean}`k`-algebra map
+$`L \to \operatorname{End}_k(L)`. -/
 private noncomputable def conjLmul (e : L ≃ₗ[k] L) : L →ₐ[k] Module.End k L :=
   (e.conjAlgEquiv k).toAlgHom.comp (Algebra.lmul k L)
 
@@ -389,8 +410,8 @@ private theorem conjLmul_apply (e : L ≃ₗ[k] L) (z : L) :
   rfl
 
 omit [Finite k] in
-/-- If multiplication by `z` conjugated by `e` is multiplication by `y` conjugated by `a`, then `z`
-is a root of the minimal polynomial of `y`. -/
+/-- If multiplication by {lean}`z` conjugated by {lean}`e` is multiplication by {lean}`y` conjugated
+by {lean}`a`, then {lean}`z` is a root of the minimal polynomial of {lean}`y`. -/
 private theorem aeval_minpoly_eq_zero_of_conjLmul_eq {y z : L} {e a : L ≃ₗ[k] L}
     (h : conjLmul e z = conjLmul a y) : aeval z (minpoly k y) = 0 := by
   have h0 : conjLmul e (aeval z (minpoly k y)) = 0 := by
@@ -398,10 +419,11 @@ private theorem aeval_minpoly_eq_zero_of_conjLmul_eq {y z : L} {e a : L ≃ₗ[k
   exact (conjLmul e).toRingHom.injective (h0.trans (map_zero _).symm)
 
 open scoped Classical in
-/-- `C_η · μ` on `GL_k(L)` is induced from the function `η ∘ φ` on the subgroup `Lˣ`. For an
-arbitrary endomorphism `g` of `L`, `|Lˣ| C_η(g) μ(g)` is the sum over all `z ∈ L` of `η(φ z)` times
-the number of `e ∈ GL_k(L)` that conjugate multiplication by `z` to `g`; only `z ∈ Lˣ` contribute
-when `g` is invertible. -/
+/-- $`C_{\eta} \cdot \mu` on $`\operatorname{GL}_k(L)` is induced from the function
+$`\eta \circ \varphi` on the subgroup $`L^x`. For an arbitrary endomorphism {lean}`g` of {lean}`L`,
+$`|L^x| C_{\eta}(g) \mu(g)` is the sum over all $`z \in L` of $`\eta(\varphi z)` times the number of
+$`e \in \operatorname{GL}_k(L)` that conjugate multiplication by $`z` to {lean}`g`; only
+$`z \in L^x` contribute when {lean}`g` is invertible. -/
 private theorem card_units_mul_greenCuspidal_mul_moebius (φ : L →ₐ[k] K) (g : Module.End k L) :
     Nat.card Lˣ * (greenCuspidal K η (ofEnd g) * moebius (ofEnd g)) =
       ∑ z : L, η (φ z) * Nat.card {e : L ≃ₗ[k] L // conjLmul e z = g} := by
@@ -452,8 +474,9 @@ private theorem card_units_mul_greenCuspidal_mul_moebius (φ : L →ₐ[k] K) (g
     exact (a * h).toEquiv.forall_congr h_iff
 
 open scoped Classical in
-/-- Summing `B` over `GL_k(L)` against the number of `e` conjugating multiplication by `z` to `g`
-gives `|GL_k(L)| B(z ·)` for `z ≠ 0`, and `0` for `z = 0`. -/
+/-- Summing {lean}`B` over $`\operatorname{GL}_k(L)` against the number of $`e` conjugating
+multiplication by {lean}`z` to $`g` gives $`|\operatorname{GL}_k(L)| B(z \cdot)` for $`z \ne 0`, and
+$`0` for $`z = 0`. -/
 private theorem sum_card_conjLmul_eq_mul (B : HallAlgebra k) (z : L) :
     ∑ g : (Module.End k L)ˣ, (Nat.card {e : L ≃ₗ[k] L // conjLmul e z = g} : ℂ) *
         B (ofEnd (g : Module.End k L)) =
@@ -480,10 +503,11 @@ private theorem sum_card_conjLmul_eq_mul (B : HallAlgebra k) (z : L) :
     Nat.card_congr (LinearMap.GeneralLinearGroup.generalLinearEquiv k L).toEquiv]
 
 variable [Fintype k] [DecidableEq k] in
-/-- **The torus identity.** Let `L` be a finite extension of the finite field `k` and
-`φ : L → K` a `k`-algebra map. For every `B` in the Hall algebra, the inner product in rank
-`[L : k]` of Green's cuspidal function `C_η` with the pointwise product `B · μ` is the mean over
-`z ∈ Lˣ` of `conj (η (φ z))` times `B` at multiplication by `z` on `L`. -/
+/-- *The torus identity.* Let {lean}`L` be a finite extension of the finite field {lean}`k` and
+$`\varphi : L \to K` a {lean}`k`-algebra map. For every {lean}`B` in the Hall algebra, the inner
+product in rank $`[L : k]` of Green's cuspidal function $`C_{\eta}` with the pointwise product
+$`B \cdot \mu` is the mean over $`z \in L^x` of $`\operatorname{conj}(\eta(\varphi(z)))` times
+{lean}`B` at multiplication by $`z` on {lean}`L`. -/
 theorem rankInner_greenCuspidal_fun_mul_moebius (φ : L →ₐ[k] K) (B : HallAlgebra k) :
     rankInner (finrank k L) (greenCuspidal K η) (fun c ↦ B c * moebius c) =
       𝔼 z : Lˣ, conj (η (φ z)) * B (ofEnd (Algebra.lmul k L z)) := by
@@ -530,10 +554,11 @@ theorem rankInner_greenCuspidal_fun_mul_moebius (φ : L →ₐ[k] K) (B : HallAl
   exact congrArg (@Finset.univ Lˣ) (Subsingleton.elim _ _)
 
 variable [Fintype k] [DecidableEq k] in
-/-- **The inner product of two Green's cuspidal functions.** Let `L` be a finite extension of the
-finite field `k` of degree `m` and `φ : L → K` a `k`-algebra map. Then `⟨C_η, C_η'⟩_m` is the mean
-over `z ∈ Lˣ` of `conj (η (φ z))` times the sum of `η'` over all `m` Frobenius iterates
-`φ z ^ |k| ^ i`, `i < m`, of `φ z`, counted with repetitions. -/
+/-- *The inner product of two Green's cuspidal functions.* Let {lean}`L` be a finite extension of
+the finite field {lean}`k` of degree $`m` and $`\varphi : L \to K` a {lean}`k`-algebra map. Then
+$`\langle C_{\eta}, C_{\eta}'\rangle_m` is the mean over $`z \in L^x` of
+$`\operatorname{conj}(\eta(\varphi(z)))` times the sum of {lean}`η'` over all $`m` Frobenius
+iterates $`\varphi(z)^{|k|^i}`, $`i < m`, of $`\varphi z`, counted with repetitions. -/
 theorem rankInner_greenCuspidal_greenCuspidal (φ : L →ₐ[k] K) (η' : K → ℂ) :
     rankInner (finrank k L) (greenCuspidal K η : HallAlgebra k) (greenCuspidal K η') =
       𝔼 z : Lˣ, conj (η (φ z)) *
@@ -557,9 +582,10 @@ theorem rankInner_greenCuspidal_greenCuspidal (φ : L →ₐ[k] K) (η' : K → 
     Finset.sum_eq_multiset_sum, Finset.range_val, Function.comp_def]
 
 variable [Fintype k] [DecidableEq k] in
-/-- Let `L` be a finite extension of the finite field `k` of degree `m` and `φ : L → K` a
-`k`-algebra map. The inner product of Green's cuspidal function `C_η` with the constant function
-`𝟙` in rank `m` is minus the mean of `conj (η (φ z))` over `z ∈ Lˣ`. -/
+/-- Let {lean}`L` be a finite extension of the finite field {lean}`k` of degree $`m` and
+$`\varphi : L \to K` a {lean}`k`-algebra map. The inner product of Green's cuspidal function
+$`C_{\eta}` with the constant function $`𝟙` in rank $`m` is minus the mean of
+$`\operatorname{conj}(\eta(\varphi(z)))` over $`z \in L^x`. -/
 theorem rankInner_greenCuspidal_constOne (φ : L →ₐ[k] K) :
     rankInner (finrank k L) (greenCuspidal K η : HallAlgebra k) constOne =
       -𝔼 z : Lˣ, conj (η (φ z)) := by

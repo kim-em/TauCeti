@@ -9,23 +9,25 @@ public import TauCeti.RepresentationTheory.ClassicalGroups.Branching.Decompositi
 import TauCeti.RepresentationTheory.ClassicalGroups.WeylModule.Weight.HighestWeight
 import TauCeti.RepresentationTheory.Rep.DirectSum.Basic
 
+set_option doc.verso true
+
 /-!
 # Canonical summands in the branching of rational Weyl modules
 
-The restriction of the rational Weyl module `V_λ` from `GL (n + 1) ℂ` to `GL n ℂ` has
-exactly one subrepresentation isomorphic to `V_μ` for each dominant weight `μ` interlacing `λ`.
-This strengthens an abstract branching equivalence to a uniqueness statement about subspaces
-inside the given module. Iterating these unique summands is the construction of the canonical
-lines underlying a Gelfand–Tsetlin basis; choosing vectors and their normalization is additional
-data.
+The restriction of the rational Weyl module $`V_{\lambda}` from
+$`\operatorname{GL} (n + 1) \mathbb{C}` to $`\operatorname{GL} n \mathbb{C}` has exactly one
+subrepresentation isomorphic to $`V_{\mu}` for each dominant weight $`\mu` interlacing $`\lambda`.
+This strengthens an abstract branching equivalence to a uniqueness statement about subspaces inside
+the given module. Iterating these unique summands is the construction of the canonical lines
+underlying a Gelfand–Tsetlin basis; choosing vectors and their normalization is additional data.
 
 The intertwining spaces into and out of the restriction both have dimension one for an
 interlacing weight and zero otherwise.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course* (1991), Lecture 15.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants* (2009), Section 8.1.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_ (1991), Lecture 15.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_ (2009), Section 8.1.
 -/
 
 public section
@@ -36,8 +38,9 @@ namespace TauCeti
 
 variable {n : ℕ}
 
-/-- The multiplicity of `V_μ` in the restriction of `V_λ` to `GL n ℂ` is one exactly when
-`μ` interlaces `λ`, and zero otherwise. This includes arbitrary integer dominant weights. -/
+/-- The multiplicity of $`V_{\mu}` in the restriction of $`V_{\lambda}` to
+$`\operatorname{GL} n \mathbb{C}` is one exactly when $`\mu` interlaces $`\lambda`, and zero
+otherwise. This includes arbitrary integer dominant weights. -/
 @[simp]
 theorem finrank_intertwiningMap_rationalWeylRep_comp_glBlockSucc
     (l : DominantWeight (n + 1)) (m : DominantWeight n) :
@@ -77,8 +80,9 @@ theorem finrank_intertwiningMap_rationalWeylRep_comp_glBlockSucc
     (fun j : DominantWeight n => if m = j then (1 : ℕ) else 0)]
   simp only [Finset.sum_ite_eq]
 
-/-- The multiplicity of `V_μ` as a quotient of the restriction of `V_λ` to `GL n ℂ`
-is one exactly when `μ` interlaces `λ`, and zero otherwise. -/
+/-- The multiplicity of $`V_{\mu}` as a quotient of the restriction of $`V_{\lambda}` to
+$`\operatorname{GL} n \mathbb{C}` is one exactly when $`\mu` interlaces $`\lambda`, and zero
+otherwise. -/
 @[simp]
 theorem finrank_intertwiningMap_from_rationalWeylRep_comp_glBlockSucc
     (l : DominantWeight (n + 1)) (m : DominantWeight n) :

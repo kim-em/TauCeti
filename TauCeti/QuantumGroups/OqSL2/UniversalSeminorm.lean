@@ -8,26 +8,29 @@ module
 public import TauCeti.QuantumGroups.OqSL2.NormBounds
 public import TauCeti.Analysis.CStarAlgebra.UniversalSeminorm
 
+set_option doc.verso true
+
 /-!
-# The universal C*-seminorm of the compact quantum coordinate algebra
+# The universal C\*-seminorm of the compact quantum coordinate algebra
 
-For a real nonzero parameter, the norms of all star representations of `OqSL2 q` have a
-finite common bound on each algebra element, given by its monomial coefficients. Their
-supremum is therefore a seminorm satisfying the C*-identity. It is the least bound for all
-star homomorphisms into C*-algebras, including targets in arbitrary universes.
+For a real nonzero parameter, the norms of all star representations of
+{forward_lean (ns := TauCeti)}`OqSL2 q` have a finite common bound on each algebra element,
+given by its monomial coefficients. Their supremum is therefore a seminorm satisfying the
+C\*-identity. It is the least bound for all star homomorphisms into C\*-algebras, including
+targets in arbitrary universes.
 
-The shared construction `TauCeti.CStarAlgebra.universalSeminorm` defines the supremum using
+The shared construction {name}`TauCeti.CStarAlgebra.universalSeminorm` defines the supremum using
 Hilbert spaces in the universe of the source algebra. The compression theorem
-`AlgHom.exists_isometry_mapsTo_mem_range` removes the universe restriction, and the faithful
-Gelfand–Naimark representation then handles arbitrary C*-algebra targets. These results
-are supplied by `TauCeti.Analysis.CStarAlgebra.UniversalSeminorm`.
+{name}`AlgHom.exists_isometry_mapsTo_mem_range` removes the universe restriction, and the faithful
+Gelfand–Naimark representation then handles arbitrary C\*-algebra targets. These results
+are supplied by {module}`TauCeti.Analysis.CStarAlgebra.UniversalSeminorm`.
 
 This constructs a seminorm; it does not assert faithfulness on the coordinate algebra.
 
 ## References
 
-* T. Timmermann, *An Invitation to Quantum Groups and Duality*, §6.2, for the
-  universal C*-presentation of `SU_q(2)`.
+* T. Timmermann, _An Invitation to Quantum Groups and Duality_, §6.2, for the
+  universal C\*-presentation of $`SU_q(2)`.
 -/
 
 public noncomputable section
@@ -43,7 +46,7 @@ theorem bddAbove_representationSeminorms :
     ⟨((monomialBasis q).repr x).sum (fun _ r => ‖r‖),
       fun _ _ _ _ ρ => StarAlgHom.norm_oqSL2_apply_le_sum_norm_repr ρ x⟩
 
-/-- The universal C*-seminorm of the compact real form of `OqSL2 q`, defined using
+/-- The universal C\*-seminorm of the compact real form of {lean}`OqSL2 q`, defined using
 star representations on small Hilbert spaces. It bounds representations in all universes. -/
 def universalSeminorm : Seminorm ℂ (OqSL2 q) :=
   CStarAlgebra.universalSeminorm (OqSL2 q)
@@ -60,7 +63,7 @@ open TauCeti TauCeti.OqSL2
 
 variable {q : ℂ} [Fact (IsSelfAdjoint q)] [Fact (q ≠ 0)]
 
-/-- The universal seminorm bounds star homomorphisms into C*-algebras in every universe. -/
+/-- The universal seminorm bounds star homomorphisms into C\*-algebras in every universe. -/
 theorem norm_oqSL2_apply_le_universalSeminorm {B : Type*} [CStarAlgebra B]
     (φ : OqSL2 q →⋆ₐ[ℂ] B) (x : OqSL2 q) : ‖φ x‖ ≤ universalSeminorm q x :=
   CStarAlgebra.norm_apply_le_universalSeminorm (bddAbove_representationSeminorms q) φ x
@@ -107,7 +110,7 @@ theorem universalSeminorm_star (x : OqSL2 q) :
     universalSeminorm q (star x) = universalSeminorm q x :=
   CStarAlgebra.universalSeminorm_star (bddAbove_representationSeminorms q) x
 
-/-- The universal seminorm satisfies the C*-identity. -/
+/-- The universal seminorm satisfies the C\*-identity. -/
 theorem universalSeminorm_star_mul_self (x : OqSL2 q) :
     universalSeminorm q (star x * x) = universalSeminorm q x * universalSeminorm q x :=
   CStarAlgebra.universalSeminorm_star_mul_self (bddAbove_representationSeminorms q) x

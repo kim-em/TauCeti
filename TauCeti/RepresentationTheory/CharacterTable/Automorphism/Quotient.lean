@@ -7,6 +7,8 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Automorphism
 
+set_option doc.verso true
+
 /-!
 # The quotient action on irreducible characters
 

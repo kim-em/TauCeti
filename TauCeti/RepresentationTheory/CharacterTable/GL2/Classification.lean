@@ -32,59 +32,68 @@ import Mathlib.FieldTheory.Finiteness
 -- Non-public: at most `n - 1` characters of a finite cyclic group are fixed by the `n`-th power
 -- map.
 import TauCeti.GroupTheory.SpecificGroups.Cyclic.Dual
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The irreducible characters of `GL₂(𝔽_q)`
+# The irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-Let `F` be a finite field with `q` elements and `E/F` a degree-`2` extension. This file proves
-that the four families of irreducible characters of `GL₂(F)` constructed in the surrounding files
-exhaust the irreducible characters of `GL₂(F)`:
+Let $`F` be a finite field with $`q` elements and $`E/F` a degree-$`2` extension. This file proves
+that the four families of irreducible characters of $`\operatorname{GL}_2(F)` constructed in the
+surrounding files exhaust the irreducible characters of $`\operatorname{GL}_2(F)`:
 
-* the `q - 1` **linear** characters `α ∘ det` (`TauCeti.GL2Linear`), of degree `1`;
-* the `q - 1` **Steinberg twists** `(α ∘ det) ⊗ St` (`TauCeti.GL2SteinbergTwist`), of degree `q`;
-* the **principal series** `Ind_B^{GL₂}(α ⊗ β)` with `α ≠ β` (`TauCeti.GL2PrincipalSeries`), of
-  degree `q + 1`, parametrised by the unordered pairs `{α, β}`;
-* the **cuspidal** characters attached to the characters `θ` of `Eˣ` with `θ^q ≠ θ`
-  (`TauCeti.GL2CuspidalVirtualCharacter`), of degree `q - 1`, parametrised by the orbits
-  `{θ, θ^q}`.
+* the $`q - 1` *linear* characters $`\alpha \circ \det` ({name}`TauCeti.GL2Linear`), of degree $`1`;
+* the $`q - 1` *Steinberg twists* $`(\alpha \circ \det) \otimes \operatorname{St}`
+  ({name}`TauCeti.GL2SteinbergTwist`), of degree $`q`;
+* the *principal series* $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` with
+  $`\alpha \ne \beta` ({name}`TauCeti.GL2PrincipalSeries`), of degree $`q + 1`, parametrised by the
+  unordered pairs $`\{\alpha, \beta\}`;
+* the *cuspidal* characters attached to the characters $`\theta` of $`E^x` with
+  $`\theta^q \ne \theta` ({name}`TauCeti.GL2CuspidalVirtualCharacter`), of degree $`q - 1`,
+  parametrised by the orbits $`\{\theta, \theta^q\}`.
 
-The proof is a count. The four families are pairwise disjoint, since their members differ in
-degree or in their value at the unipotent Jordan block `!![1, 1; 0, 1]`, and the within-family
-identifications (`TauCeti.GL2Linear_character_injective`,
-`TauCeti.GL2SteinbergTwist_character_injective`, `TauCeti.nonempty_iso_GL2PrincipalSeries_iff`
-and `TauCeti.GL2CuspidalVirtualCharacter_eq_iff`) give the four families exactly `q - 1`,
-`q - 1` and `½ (q - 1) (q - 2)` members and at least `½ q (q - 1)` members respectively, whose
-sum is `q² - 1`. That is the number of conjugacy classes of `GL₂(F)`
-(`TauCeti.card_conjClasses_GL2`), hence the number of irreducible characters
-(`TauCeti.card_irreducibleCharacters`), so nothing is missing; and the cuspidal family then has
-exactly `½ q (q - 1)` members.
+The proof is a count. The four families are pairwise disjoint, since their members differ in degree
+or in their value at the unipotent Jordan block {lean}`!![1, 1; 0, 1]`, and the within-family
+identifications ({name}`TauCeti.GL2Linear_character_injective`,
+{name}`TauCeti.GL2SteinbergTwist_character_injective`,
+{name}`TauCeti.nonempty_iso_GL2PrincipalSeries_iff` and
+{name}`TauCeti.GL2CuspidalVirtualCharacter_eq_iff`) give the four families exactly $`q - 1`,
+$`q - 1` and $`\tfrac{1}{2} (q - 1) (q - 2)` members and at least $`\tfrac{1}{2} q (q - 1)` members
+respectively, whose sum is $`q^2 - 1`. That is the number of conjugacy classes of
+$`\operatorname{GL}_2(F)` ({name}`TauCeti.card_conjClasses_GL2`), hence the number of irreducible
+characters ({name}`TauCeti.card_irreducibleCharacters`), so nothing is missing; and the cuspidal
+family then has exactly $`\tfrac{1}{2} q (q - 1)` members.
 
-The cuspidal bound uses that at most `q - 1` characters of `Eˣ` are fixed by `θ ↦ θ^q`
-(`IsCyclic.natCard_monoidHom_comp_powMonoidHom_eq_eq_gcd`, as `Eˣ` is cyclic), and that the
-character group of `Eˣ` has order `q² - 1` (`CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity`).
+The cuspidal bound uses that at most $`q - 1` characters of $`E^x` are fixed by
+$`\theta \mapsto \theta^q` ({name}`IsCyclic.natCard_monoidHom_comp_powMonoidHom_eq_eq_gcd`, as
+$`E^x` is cyclic), and that the character group of $`E^x` has order $`q^2 - 1`
+({name}`CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity`).
 
-The membership of the four families in `TauCeti.irreducibleCharacters` is recorded beside their
-irreducibility: `TauCeti.character_GL2Linear_mem_irreducibleCharacters`,
-`TauCeti.character_GL2SteinbergTwist_mem_irreducibleCharacters`,
-`TauCeti.character_GL2PrincipalSeries_mem_irreducibleCharacters` and
-`TauCeti.GL2CuspidalVirtualCharacter_mem_irreducibleCharacters`.
+The membership of the four families in {name}`TauCeti.irreducibleCharacters` is recorded beside
+their irreducibility: {name}`TauCeti.character_GL2Linear_mem_irreducibleCharacters`,
+{name}`TauCeti.character_GL2SteinbergTwist_mem_irreducibleCharacters`,
+{name}`TauCeti.character_GL2PrincipalSeries_mem_irreducibleCharacters` and
+{name}`TauCeti.GL2CuspidalVirtualCharacter_mem_irreducibleCharacters`.
 
 ## Main results
 
-* `TauCeti.character_GL2Linear_ne_character_GL2SteinbergTwist` and its five companions: the four
-  families are pairwise disjoint.
-* `TauCeti.ncard_range_character_GL2Linear`, `TauCeti.ncard_range_character_GL2SteinbergTwist`,
-  `TauCeti.ncard_image_character_GL2PrincipalSeries` and
-  `TauCeti.ncard_image_GL2CuspidalVirtualCharacter`: the four families have `q - 1`, `q - 1`,
-  `½ (q - 1) (q - 2)` and `½ q (q - 1)` members.
-* `TauCeti.irreducibleCharacters_GL2_eq_union`: **the irreducible characters of `GL₂(F)` are
-  exactly the linear, Steinberg-twist, principal-series and cuspidal characters.**
+* {forward}`TauCeti.character_GL2Linear_ne_character_GL2SteinbergTwist` and its five companions: the
+  four families are pairwise disjoint.
+* {forward}`TauCeti.ncard_range_character_GL2Linear`,
+  {forward}`TauCeti.ncard_range_character_GL2SteinbergTwist`,
+  {forward}`TauCeti.ncard_image_character_GL2PrincipalSeries` and
+  {forward}`TauCeti.ncard_image_GL2CuspidalVirtualCharacter`: the four families have $`q - 1`,
+  $`q - 1`, $`\tfrac{1}{2} (q - 1) (q - 2)` and $`\tfrac{1}{2} q (q - 1)` members.
+* {forward}`TauCeti.irreducibleCharacters_GL2_eq_union`: *the irreducible characters of
+  $`\operatorname{GL}_2(F)` are exactly the linear, Steinberg-twist, principal-series and cuspidal
+  characters.*
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* I. Piatetski-Shapiro, *Complex Representations of `GL(2, K)` for Finite Fields `K`*,
-  Contemporary Mathematics 16, AMS (1983), §§4–5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* I. Piatetski-Shapiro, _Complex Representations of $`\operatorname{GL}(2, K)` for Finite Fields
+  $`K`_, Contemporary Mathematics 16, AMS (1983), §§4–5.
 -/
 
 public section
@@ -97,17 +106,17 @@ universe u
 
 /-! ### The four families are pairwise disjoint
 
-The linear-versus-Steinberg and linear-versus-cuspidal comparisons are made at the unipotent
-Jordan block `!![1, 1; 0, 1]`, where the linear characters take the value `1`, the Steinberg twists
-`0` and the cuspidal characters `-1`; the other four, including Steinberg-versus-cuspidal, are made
-at the identity, where the degrees `1`, `q`, `q + 1` and `q - 1` differ. -/
+The linear-versus-Steinberg and linear-versus-cuspidal comparisons are made at the unipotent Jordan
+block {lean}`!![1, 1; 0, 1]`, where the linear characters take the value $`1`, the Steinberg twists
+$`0` and the cuspidal characters $`-1`; the other four, including Steinberg-versus-cuspidal, are
+made at the identity, where the degrees $`1`, $`q`, $`q + 1` and $`q - 1` differ. -/
 
 section Distinct
 
 variable {F : Type u} [Field F] [Fintype F]
 
-/-- A linear character is not a Steinberg twist: at the Jordan block they take the values `1`
-and `0`. -/
+/-- A linear character is not a Steinberg twist: at the Jordan block they take the values $`1`
+and $`0`. -/
 theorem character_GL2Linear_ne_character_GL2SteinbergTwist (α β : Fˣ →* ℂˣ) :
     (GL2Linear F α).character ≠ (GL2SteinbergTwist F β).character := by
   intro h
@@ -115,7 +124,7 @@ theorem character_GL2Linear_ne_character_GL2SteinbergTwist (α β : Fˣ →* ℂ
   rw [character_GL2Linear_jordanGL, character_GL2SteinbergTwist_jordanGL β 1 one_ne_zero] at this
   simp at this
 
-/-- A linear character is not a principal-series character: their degrees are `1` and `q + 1`. -/
+/-- A linear character is not a principal-series character: their degrees are $`1` and $`q + 1`. -/
 theorem character_GL2Linear_ne_character_GL2PrincipalSeries (α β γ : Fˣ →* ℂˣ) :
     (GL2Linear F α).character ≠ (GL2PrincipalSeries F β γ).character := by
   intro h
@@ -125,7 +134,7 @@ theorem character_GL2Linear_ne_character_GL2PrincipalSeries (α β γ : Fˣ →*
   norm_cast at h1
   omega
 
-/-- A Steinberg twist is not a principal-series character: their degrees are `q` and `q + 1`. -/
+/-- A Steinberg twist is not a principal-series character: their degrees are $`q` and $`q + 1`. -/
 theorem character_GL2SteinbergTwist_ne_character_GL2PrincipalSeries (α β γ : Fˣ →* ℂˣ) :
     (GL2SteinbergTwist F α).character ≠ (GL2PrincipalSeries F β γ).character := by
   intro h
@@ -136,8 +145,8 @@ theorem character_GL2SteinbergTwist_ne_character_GL2PrincipalSeries (α β γ : 
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- A linear character is not a cuspidal character: at the Jordan block they take the values `1`
-and `-1`. -/
+/-- A linear character is not a cuspidal character: at the Jordan block they take the values $`1`
+and $`-1`. -/
 theorem character_GL2Linear_ne_GL2CuspidalVirtualCharacter (α : Fˣ →* ℂˣ) (θ : Eˣ →* ℂˣ)
     {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
     (GL2Linear F α).character ≠ (GL2CuspidalVirtualCharacter F E θ ψ).val := by
@@ -147,7 +156,7 @@ theorem character_GL2Linear_ne_GL2CuspidalVirtualCharacter (α : Fˣ →* ℂˣ)
     GL2CuspidalVirtualCharacter_apply_jordanGL θ hψ 1 one_ne_zero] at this
   norm_num at this
 
-/-- A Steinberg twist is not a cuspidal character: their degrees are `q` and `q - 1`. -/
+/-- A Steinberg twist is not a cuspidal character: their degrees are $`q` and $`q - 1`. -/
 theorem character_GL2SteinbergTwist_ne_GL2CuspidalVirtualCharacter (α : Fˣ →* ℂˣ)
     (θ : Eˣ →* ℂˣ) (ψ : AddChar F ℂ) :
     (GL2SteinbergTwist F α).character ≠ (GL2CuspidalVirtualCharacter F E θ ψ).val := by
@@ -157,8 +166,8 @@ theorem character_GL2SteinbergTwist_ne_GL2CuspidalVirtualCharacter (α : Fˣ →
   have h1 : (1 : ℂ) = 0 := by linear_combination this
   norm_num at h1
 
-/-- A principal-series character is not a cuspidal character: their degrees are `q + 1` and
-`q - 1`. -/
+/-- A principal-series character is not a cuspidal character: their degrees are $`q + 1` and
+$`q - 1`. -/
 theorem character_GL2PrincipalSeries_ne_GL2CuspidalVirtualCharacter (α β : Fˣ →* ℂˣ)
     (θ : Eˣ →* ℂˣ) (ψ : AddChar F ℂ) :
     (GL2PrincipalSeries F α β).character ≠ (GL2CuspidalVirtualCharacter F E θ ψ).val := by
@@ -172,11 +181,13 @@ end Distinct
 
 /-! ### The sizes of the four families
 
-The linear characters and the Steinberg twists are counted by their parameters `α`, `q - 1` each.
-The principal series are counted by the unordered pairs `{α, β}` with `α ≠ β`: the fibres of
-`(α, β) ↦ χ(Ind_B(α ⊗ β))` on the off-diagonal pairs are exactly the two orders of a pair. The
-cuspidal family is bounded below by the orbits `{θ, θ^q}` of the characters `θ` of `Eˣ` with
-`θ^q ≠ θ`; its exact size is a consequence of the classification, recorded after it. -/
+The linear characters and the Steinberg twists are counted by their parameters $`\alpha`, $`q - 1`
+each. The principal series are counted by the unordered pairs $`\{\alpha, \beta\}` with
+$`\alpha \ne \beta`: the fibres of
+$`(\alpha, \beta) \mapsto \chi(\operatorname{Ind}_B(\alpha \otimes \beta))` on the off-diagonal
+pairs are exactly the two orders of a pair. The cuspidal family is bounded below by the orbits
+$`\{\theta, \theta^q\}` of the characters $`\theta` of $`E^x` with $`\theta^q \ne \theta`; its exact
+size is a consequence of the classification, recorded after it. -/
 
 section Count
 
@@ -184,14 +195,17 @@ section Parameters
 
 variable (F : Type u) [Field F] [Fintype F]
 
-/-- **There are `q - 1` linear characters of `GL₂(F)`**, one for each `α : Fˣ →* ℂˣ`. -/
+/-- *There are $`q - 1` linear characters of $`\operatorname{GL}_2(F)`*, one for each
+monoid homomorphism $`\alpha` from $`F^\times` to $`\mathbb{C}^\times`. -/
 @[simp]
 theorem ncard_range_character_GL2Linear :
     (Set.range fun α : Fˣ →* ℂˣ => (GL2Linear F α).character).ncard = Fintype.card F - 1 := by
   rw [Set.ncard_range_of_injective GL2Linear_character_injective,
     CommGroup.card_monoidHom_of_hasEnoughRootsOfUnity, Nat.card_units, Nat.card_eq_fintype_card]
 
-/-- **There are `q - 1` Steinberg twists of `GL₂(F)`**, one for each `α : Fˣ →* ℂˣ`. -/
+/-- *There are $`q - 1` Steinberg twists of $`\operatorname{GL}_2(F)`*, one for each monoid
+homomorphism $`\alpha` from $`F^\times` to $`\mathbb{C}^\times`.
+-/
 @[simp]
 theorem ncard_range_character_GL2SteinbergTwist :
     (Set.range fun α : Fˣ →* ℂˣ => (GL2SteinbergTwist F α).character).ncard =
@@ -204,9 +218,10 @@ end Parameters
 variable (F : Type) [Field F] [Fintype F]
 
 open Classical in
-/-- The fibre of `(α, β) ↦ χ(Ind_B(α ⊗ β))` on the off-diagonal pairs through `(α, β)` is exactly
-`{(α, β), (β, α)}`: the two orders of a pair give isomorphic principal series, and nothing else
-does. -/
+/-- The fibre of $`(\alpha, \beta) \mapsto \chi(\operatorname{Ind}_B(\alpha \otimes \beta))` on the
+off-diagonal pairs through $`(\alpha, \beta)` is exactly
+{lean}`({(α, β), (β, α)} : Finset ((Fˣ →* ℂˣ) × (Fˣ →* ℂˣ)))`: the two orders of a pair give
+isomorphic principal series, and nothing else does. -/
 private theorem filter_character_GL2PrincipalSeries_eq {α β : Fˣ →* ℂˣ} (hαβ : α ≠ β) :
     ((Finset.univ : Finset (Fˣ →* ℂˣ)).offDiag.filter
       fun p : (Fˣ →* ℂˣ) × (Fˣ →* ℂˣ) =>
@@ -226,8 +241,9 @@ private theorem filter_character_GL2PrincipalSeries_eq {α β : Fˣ →* ℂˣ} 
     · refine ⟨hαβ.symm, FDRep.char_iso ?_⟩
       exact ((nonempty_iso_GL2PrincipalSeries_iff F).mpr (Or.inr ⟨rfl, rfl⟩)).some
 
-/-- **There are `½ (q - 1) (q - 2)` principal-series characters of `GL₂(F)`**, one for each
-unordered pair `{α, β}` of distinct characters of `Fˣ`. -/
+/-- *There are $`\tfrac{1}{2} (q - 1) (q - 2)` principal-series characters of
+$`\operatorname{GL}_2(F)`*, one for each unordered pair $`\{\alpha, \beta\}` of distinct characters
+of $`F^x`. -/
 @[simp]
 theorem ncard_image_character_GL2PrincipalSeries :
     ((fun p : (Fˣ →* ℂˣ) × (Fˣ →* ℂˣ) => (GL2PrincipalSeries F p.1 p.2).character) ''
@@ -275,8 +291,8 @@ variable (F : Type) [Field F] [Fintype F] (E : Type*) [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E]
 
 open Classical in
-/-- Two cuspidal parameters giving the same character lie in one orbit `{θ, θ^q}`, so each fibre
-of `θ ↦ χ_θ` has at most two elements. -/
+/-- Two cuspidal parameters giving the same character lie in one orbit $`\{\theta, \theta^q\}`, so
+each fibre of $`\theta \mapsto \chi_{\theta}` has at most two elements. -/
 private theorem card_filter_GL2CuspidalVirtualCharacter_le {ψ : AddChar F ℂ} (hψ : ψ ≠ 1)
     (s : Finset (Eˣ →* ℂˣ))
     {f : GL (Fin 2) F → ℂ}
@@ -291,9 +307,10 @@ private theorem card_filter_GL2CuspidalVirtualCharacter_le {ψ : AddChar F ℂ} 
   · exact Finset.mem_insert.mpr (Or.inl h)
   · exact Finset.mem_insert.mpr (Or.inr (Finset.mem_singleton.mpr h))
 
-/-- **The cuspidal family has at least `½ q (q - 1)` members**, in the form
-`q² - 1 ≤ 2 · #cuspidal + (q - 1)`: the character group of `Eˣ` has `q² - 1` elements, at most
-`q - 1` of them are fixed by `θ ↦ θ^q`, and `θ ↦ χ_θ` is at most two-to-one on the rest. -/
+/-- *The cuspidal family has at least $`\tfrac{1}{2} q (q - 1)` members*, in the form
+$`q^2 - 1 \le 2 \cdot \#\mathrm{cuspidal} + (q - 1)`: the character group of $`E^x` has $`q^2 - 1`
+elements, at most $`q - 1` of them are fixed by $`\theta \mapsto \theta^q`, and
+$`\theta \mapsto \chi_{\theta}` is at most two-to-one on the rest. -/
 private theorem le_two_mul_ncard_image_GL2CuspidalVirtualCharacter {ψ : AddChar F ℂ}
     (hψ : ψ ≠ 1) :
     Fintype.card F ^ 2 - 1 ≤
@@ -326,11 +343,12 @@ private theorem le_two_mul_ncard_image_GL2CuspidalVirtualCharacter {ψ : AddChar
     exact Nat.gcd_le_right _ (Nat.sub_pos_of_lt Fintype.one_lt_card)
   omega
 
-/-- The arithmetic of the count, for `q ≥ 2`: the linear, Steinberg-twist and principal-series
-families account for `2 (q - 1) + ½ (q - 1) (q - 2)` of the `q² - 1` irreducible characters, and
-the `½ q (q - 1)` left for the cuspidal family equal `(q - 1) + ½ (q - 1) (q - 2)`, which is what
-the lower bound `q² - 1 ≤ 2 · #cuspidal + (q - 1)` of
-`TauCeti.le_two_mul_ncard_image_GL2CuspidalVirtualCharacter` compares against. -/
+/-- The arithmetic of the count, for $`q \ge 2`: the linear, Steinberg-twist and principal-series
+families account for $`2 (q - 1) + \tfrac{1}{2} (q - 1) (q - 2)` of the $`q^2 - 1` irreducible
+characters, and the $`\tfrac{1}{2} q (q - 1)` left for the cuspidal family equal
+$`(q - 1) + \tfrac{1}{2} (q - 1) (q - 2)`, which is what the lower bound
+$`q^2 - 1 \le 2 \cdot \#\mathrm{cuspidal} + (q - 1)` of
+{name}`TauCeti.le_two_mul_ncard_image_GL2CuspidalVirtualCharacter` compares against. -/
 private theorem count_arith {q : ℕ} (hq : 2 ≤ q) :
     q ^ 2 - 1 = (q - 1) + (q - 1) + (q - 1) * (q - 2) / 2 + q * (q - 1) / 2 ∧
       q * (q - 1) / 2 = (q - 1) + (q - 1) * (q - 2) / 2 := by
@@ -389,14 +407,17 @@ private theorem ncard_union_eq_add {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
     · exact character_GL2PrincipalSeries_ne_GL2CuspidalVirtualCharacter p.1 p.2 θ ψ hθ.symm
   rw [Set.ncard_union_eq hABPC, Set.ncard_union_eq hABP, Set.ncard_union_eq hAB]
 
-/-- **The irreducible characters of `GL₂(𝔽_q)`.** For a finite field `F` with `q` elements, a
-degree-`2` extension `E/F` and a nontrivial additive character `ψ` of `F`, the irreducible
-characters of `GL₂(F)` are exactly the linear characters `α ∘ det`, the Steinberg twists
-`(α ∘ det) ⊗ St`, the principal series `Ind_B^{GL₂}(α ⊗ β)` with `α ≠ β`, and the cuspidal
-characters attached to the characters `θ` of `Eˣ` with `θ^q ≠ θ`.
+/-- *The irreducible characters of $`\operatorname{GL}_2(\mathbb{F}_q)`.* For a finite field
+{lean}`F` with $`q` elements, a degree-$`2` extension $`E/F` and a nontrivial additive character
+{lean}`ψ` of {lean}`F`, the irreducible characters of $`\operatorname{GL}_2(F)` are exactly the
+linear characters $`\alpha \circ \det`, the Steinberg twists
+$`(\alpha \circ \det) \otimes \operatorname{St}`, the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` with $`\alpha \ne \beta`, and
+the cuspidal characters attached to the characters $`\theta` of $`E^x` with $`\theta^q \ne \theta`.
 
-The four families are pairwise disjoint, and together they have at least `q² - 1` members, the
-number of conjugacy classes of `GL₂(F)`; so they exhaust the irreducible characters. -/
+The four families are pairwise disjoint, and together they have at least $`q^2 - 1` members, the
+number of conjugacy classes of $`\operatorname{GL}_2(F)`; so they exhaust the irreducible
+characters. -/
 theorem irreducibleCharacters_GL2_eq_union {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
     irreducibleCharacters ℂ (GL (Fin 2) F) =
       Set.range (fun α : Fˣ →* ℂˣ => (GL2Linear F α).character) ∪
@@ -425,10 +446,10 @@ theorem irreducibleCharacters_GL2_eq_union {ψ : AddChar F ℂ} (hψ : ψ ≠ 1)
     have := count_arith (Fintype.one_lt_card (α := F))
     omega
 
-/-- **There are `½ q (q - 1)` cuspidal characters of `GL₂(F)`** for a nontrivial additive
-character `ψ`, one for each orbit `{θ, θ^q}` of the characters `θ` of `Eˣ` with `θ^q ≠ θ`: the
-other three families account for `2 (q - 1) + ½ (q - 1) (q - 2)` of the `q² - 1` irreducible
-characters. -/
+/-- *There are $`\tfrac{1}{2} q (q - 1)` cuspidal characters of $`\operatorname{GL}_2(F)`* for a
+nontrivial additive character {lean}`ψ`, one for each orbit $`\{\theta, \theta^q\}` of the
+characters $`\theta` of $`E^x` with $`\theta^q \ne \theta`: the other three families account for
+$`2 (q - 1) + \tfrac{1}{2} (q - 1) (q - 2)` of the $`q^2 - 1` irreducible characters. -/
 private theorem ncard_image_GL2CuspidalVirtualCharacter_of_ne_one {ψ : AddChar F ℂ}
     (hψ : ψ ≠ 1) :
     ((fun θ : Eˣ →* ℂˣ => (GL2CuspidalVirtualCharacter F E θ ψ).val) ''
@@ -442,10 +463,10 @@ private theorem ncard_image_GL2CuspidalVirtualCharacter_of_ne_one {ψ : AddChar 
   have := (count_arith (Fintype.one_lt_card (α := F))).1
   omega
 
-/-- **Counting the cuspidal virtual characters.** For every additive character `ψ`, the virtual
-characters `χ_θ` with `θ^q ≠ θ` take `½ q (q - 1)` distinct values, one for each orbit
-`{θ, θ^q}` of characters of `Eˣ`; for nontrivial `ψ` these are the cuspidal characters of
-`GL₂(F)`. -/
+/-- *Counting the cuspidal virtual characters.* For every additive character {lean}`ψ`, the virtual
+characters $`\chi_{\theta}` with $`\theta^q \ne \theta` take $`\tfrac{1}{2} q (q - 1)` distinct
+values, one for each orbit $`\{\theta, \theta^q\}` of characters of $`E^x`; for nontrivial {lean}`ψ`
+these are the cuspidal characters of $`\operatorname{GL}_2(F)`. -/
 @[simp]
 theorem ncard_image_GL2CuspidalVirtualCharacter (ψ : AddChar F ℂ) :
     ((fun θ : Eˣ →* ℂˣ => (GL2CuspidalVirtualCharacter F E θ ψ).val) ''

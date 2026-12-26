@@ -7,51 +7,60 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Cyclic.Sign
 public import TauCeti.RepresentationTheory.CharacterTable.Glauberman.Invariant
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glauberman's cyclic correspondence
 
-Let a finite cyclic group `S` act on a finite group `Γ` with coprime orders and let
-`C = FixedPoints.subgroup S Γ`. For an `S`-invariant irreducible character `χ` of `Γ`, with
-canonical extension `ψ` to `Γ ⋊ S`, Glauberman's Theorem 3 gives a sign `ε` and an irreducible
-character `χ*` of `C` with `ψ (a t) = ε χ*(t)` for every generator `a` of `S` and every `t ∈ C`
-(`TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`). This file names
-`χ*` as `TauCeti.cyclicCorrespondent S χ` and proves the second half of Glauberman's theorem: the
-map `χ ↦ χ*` is a bijection from the `S`-invariant irreducible characters of `Γ` onto the
-irreducible characters of `C`. For `SL(2, 3) = Q₈ ⋊ C₃` it sends the trivial character to the
-trivial character and the two-dimensional character of `Q₈` to the sign character of `{±1}`.
+Let a finite cyclic group $`S` act on a finite group $`\Gamma` with coprime orders and let $`C`, the
+subgroup {name}`FixedPoints.subgroup` of points of $`\Gamma` fixed by $`S`. For an $`S`-invariant
+irreducible character $`\chi` of $`\Gamma`, with canonical extension $`\psi` to $`\Gamma \rtimes S`,
+Glauberman's Theorem 3 gives a sign $`\varepsilon` and an irreducible character $`\chi^*` of $`C`
+with $`\psi(a(t)) = \varepsilon(\chi)\cdot(t)` for every generator $`a` of $`S` and every $`t \in C`
+({name}`TauCeti.IsCanonicalExtension.existsUnique_sign_mul_irreducibleCharacter`). This file names
+$`\chi^*` as $`\chi^*` and proves the second half of Glauberman's theorem: the map
+$`\chi \mapsto \chi^*` is a bijection from the $`S`-invariant irreducible characters of $`\Gamma`
+onto the irreducible characters of $`C`. For $`\operatorname{SL}(2, 3) = Q_8 \rtimes C_3` it sends
+the trivial character to the trivial character and the two-dimensional character of $`Q_8` to the
+sign character of $`\{\pm 1\}`.
 
 The map is injective because the canonical extensions of distinct invariant characters are
-orthogonal on the generator coset `a C`
-(`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_zero`), while
-the correspondent of each has norm `1` there. It is surjective because both sets have the same
-size: by Brauer's permutation lemma `S` fixes as many irreducible characters as conjugacy classes
-of `Γ`, and the classes fixed by `S` are those meeting `C`, one for each class of `C`
-(`TauCeti.natCard_invariantIrreducibleCharacters_eq_natCard_irreducibleCharacters_of_isCyclic`).
+orthogonal on the generator coset $`aC`
+({name}`TauCeti.IsCanonicalExtension.sum_apply_inr_mul_inl_mul_apply_inr_mul_inl_inv_eq_zero`),
+while the correspondent of each has norm $`1` there. It is surjective because both sets have the
+same size: by Brauer's permutation lemma $`S` fixes as many irreducible characters as conjugacy
+classes of $`\Gamma`, and the classes fixed by $`S` are those meeting $`C`, one for each class of
+$`C`
+({name}`TauCeti.natCard_invariantIrreducibleCharacters_eq_natCard_irreducibleCharacters_of_isCyclic`).
 
 ## Main definitions
 
-* `TauCeti.cyclicCorrespondent S χ`: Glauberman's cyclic correspondent of `χ`, an irreducible
-  character of `C` when `S` is cyclic, of order coprime to `|Γ|`, and `χ` is `S`-invariant and
-  irreducible.
-* `TauCeti.cyclicCorrespondentInv S β`: the inverse correspondence, the `S`-invariant irreducible
-  character of `Γ` whose correspondent is the irreducible character `β` of `C`.
+* $`\chi^*`: Glauberman's cyclic correspondent of $`\chi`, an irreducible
+  character of $`C` when $`S` is cyclic, of order coprime to $`|\Gamma|`, and $`\chi` is
+  $`S`-invariant and irreducible.
+* {forward}`TauCeti.cyclicCorrespondentInv` applied to $`S` and $`\beta`: the inverse
+  correspondence, the $`S`-invariant irreducible character of $`\Gamma` whose correspondent is the
+  irreducible character $`\beta` of $`C`.
 
 ## Main results
 
-* `TauCeti.IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent`: `ψ (a t) = ε χ*(t)` for a
-  sign `ε`, every generator `a` and every `t ∈ C`.
-* `TauCeti.IsCanonicalExtension.cyclicCorrespondent_eq_iff`: `χ*` is the irreducible character
-  `β` of `C` with `ψ (a t) = ± β(t)` for one generator `a`.
-* `TauCeti.cyclicCorrespondent_bijOn`: `χ ↦ χ*` is a bijection from the `S`-invariant irreducible
-  characters of `Γ` onto the irreducible characters of `C`.
-* `TauCeti.cyclicCorrespondentInv_bijOn`: the inverse is a bijection in the other direction.
+* {forward}`TauCeti.IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent`:
+  $`\psi(a(t)) = \varepsilon(\chi)\cdot(t)` for a sign $`\varepsilon`, every generator $`a` and
+  every $`t \in C`.
+* {forward}`TauCeti.IsCanonicalExtension.cyclicCorrespondent_eq_iff`: $`\chi^*` is the irreducible
+  character $`\beta` of $`C` with $`\psi(at) = \pm \beta(t)` for one generator $`a`.
+* {forward}`TauCeti.cyclicCorrespondent_bijOn`: $`\chi \mapsto \chi^*` is a bijection from the
+  $`S`-invariant irreducible characters of $`\Gamma` onto the irreducible characters of $`C`.
+* {forward}`TauCeti.cyclicCorrespondentInv_bijOn`: the inverse is a bijection in the other
+  direction.
 
 ## References
 
-* G. Glauberman, *Correspondences of characters for relatively prime operator groups*,
+* G. Glauberman, _Correspondences of characters for relatively prime operator groups_,
   Canad. J. Math. 20 (1968), 1465–1488, Theorem 3, p. 1472.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Theorem 6.32 and Chapter 13.
+* I. M. Isaacs, _Character Theory of Finite Groups_, Theorem 6.32 and Chapter 13.
 -/
 
 public section
@@ -63,13 +72,15 @@ namespace TauCeti
 variable {k Γ S : Type*} [Field k] [Group Γ] [Group S] [MulDistribMulAction S Γ]
 
 variable (S) in
-/-- **Glauberman's cyclic correspondent** `χ*` of `χ : Γ → k`: the irreducible character `β` of
-`C = FixedPoints.subgroup S Γ` such that, for a canonical extension `ψ` of `χ` to `Γ ⋊ S` and a
-sign `ε`, `ψ (a t) = ε β(t)` for every generator `a` of `S` and every `t ∈ C` (Glauberman 1968,
-Theorem 3, p. 1472). When `S` is finite cyclic of order coprime to `|Γ|` and `χ` is an
-`S`-invariant irreducible character over an algebraically closed field of characteristic zero,
-there is exactly one such `β` (`TauCeti.IsCanonicalExtension.cyclicCorrespondent_eq_iff`);
-otherwise the value is an arbitrary such `β`, or `0` if there is none. -/
+/-- *Glauberman's cyclic correspondent* $`\chi^*` of $`\chi : \Gamma \to k`: the irreducible
+character $`\beta` of $`C` = {lean}`FixedPoints.subgroup S Γ` such that, for a canonical
+extension $`\psi` of {lean}`χ` to $`\Gamma \rtimes S` and a sign $`\varepsilon`,
+$`\psi(at) = \varepsilon \beta(t)` for every generator $`a` of {lean}`S` and every $`t \in C`
+(Glauberman 1968, Theorem 3, p. 1472). When
+{lean}`S` is finite cyclic of order coprime to $`|\Gamma|` and {lean}`χ` is an {lean}`S`-invariant
+irreducible character over an algebraically closed field of characteristic zero, there is exactly
+one such $`\beta` ({forward}`TauCeti.IsCanonicalExtension.cyclicCorrespondent_eq_iff`); otherwise
+the value is an arbitrary such $`\beta`, or $`0` if there is none. -/
 noncomputable def cyclicCorrespondent (χ : Γ → k) : FixedPoints.subgroup S Γ → k :=
   open scoped Classical in
   if h : ∃ β : FixedPoints.subgroup S Γ → k, β ∈ irreducibleCharacters k _ ∧
@@ -82,8 +93,8 @@ noncomputable def cyclicCorrespondent (χ : Γ → k) : FixedPoints.subgroup S �
 variable [IsAlgClosed k] [CharZero k] [Finite Γ] [Finite S] [IsCyclic S] {χ : Γ → k}
   {ψ : Γ ⋊[MulDistribMulAction.toMulAut S Γ] S → k}
 
-/-- The correspondent of `χ` is an irreducible character of `C` satisfying the defining sign
-relation with every canonical extension of `χ`. -/
+/-- The correspondent of {lean}`χ` is an irreducible character of $`C` satisfying the defining sign
+relation with every canonical extension of {lean}`χ`. -/
 private theorem IsCanonicalExtension.cyclicCorrespondent_spec
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) :
@@ -103,8 +114,9 @@ private theorem IsCanonicalExtension.cyclicCorrespondent_spec
   obtain rfl := (existsUnique_canonicalExtension hcop hχ hψ.apply_aut).unique hψ' hψ
   exact ⟨hβ, ε, h⟩
 
-/-- **Glauberman's cyclic correspondent is an irreducible character** of `C`, for an `S`-invariant
-irreducible character `χ` and `S` cyclic of order coprime to `|Γ|`. -/
+/-- *Glauberman's cyclic correspondent is an irreducible character* of $`C`, for an
+{lean}`S`-invariant irreducible character {lean}`χ` and {lean}`S` cyclic of order coprime to
+$`|\Gamma|`. -/
 theorem cyclicCorrespondent_mem_irreducibleCharacters (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hχ : χ ∈ invariantIrreducibleCharacters k S Γ) :
     cyclicCorrespondent S χ ∈ irreducibleCharacters k (FixedPoints.subgroup S Γ) := by
@@ -113,10 +125,11 @@ theorem cyclicCorrespondent_mem_irreducibleCharacters (hcop : (Nat.card Γ).Copr
     hcop hχ.1 fun s g => hχ.2 s g
   exact (hψ.cyclicCorrespondent_spec hcop hχ.1).1
 
-/-- **The sign relation of the cyclic correspondent** (Glauberman 1968, Theorem 3, p. 1472). For
-`S` cyclic of order coprime to `|Γ|` and the canonical extension `ψ` of an irreducible character
-`χ`, there is a sign `ε` with `ψ (a t) = ε χ*(t)` for every generator `a` of `S` and every
-`t ∈ C`. -/
+/-- *The sign relation of the cyclic correspondent* (Glauberman 1968, Theorem 3, p. 1472). For
+{lean}`S` cyclic of order coprime to $`|\Gamma|` and the canonical extension {lean}`ψ` of an
+irreducible character {lean}`χ`, there is a sign $`\varepsilon` with
+$`\psi(a(t)) = \varepsilon(\chi)\cdot(t)` for every generator $`a` of {lean}`S` and every
+$`t \in C`. -/
 theorem IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) :
@@ -124,10 +137,10 @@ theorem IsCanonicalExtension.exists_sign_mul_cyclicCorrespondent
       ψ (inr a * inl (t : Γ)) = ((ε : ℤ) : k) * cyclicCorrespondent S χ t :=
   (hψ.cyclicCorrespondent_spec hcop hχ).2
 
-/-- **Characterisation of the cyclic correspondent.** For `S` cyclic of order coprime to `|Γ|`,
-the canonical extension `ψ` of an irreducible character `χ` and a single generator `a` of `S`, the
-correspondent `χ*` is the unique irreducible character `β` of `C` with `ψ (a t) = ± β(t)` for all
-`t ∈ C`. -/
+/-- *Characterisation of the cyclic correspondent.* For {lean}`S` cyclic of order coprime to
+$`|\Gamma|`, the canonical extension {lean}`ψ` of an irreducible character {lean}`χ` and a single
+generator {lean}`a` of {lean}`S`, the correspondent $`\chi^*` is the unique irreducible character
+{lean}`β` of $`C` with $`\psi(at) = \pm \beta(t)` for all $`t \in C`. -/
 theorem IsCanonicalExtension.cyclicCorrespondent_eq_iff
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) (hχ : χ ∈ irreducibleCharacters k Γ)
     (hψ : IsCanonicalExtension (MulDistribMulAction.toMulAut S Γ) χ ψ) {a : S}
@@ -147,10 +160,11 @@ theorem IsCanonicalExtension.cyclicCorrespondent_eq_iff
     (y₁ := (ε, β)) (y₂ := (ε₀, cyclicCorrespondent S χ)) ⟨hβ, hgen⟩ ⟨hmem, h₀⟩
   exact (congrArg Prod.snd huniq).symm
 
-/-- **Glauberman's cyclic correspondence is a bijection** (Glauberman 1968, Theorem 3, p. 1472).
-For a cyclic group `S` acting on `Γ` with coprime orders, over an algebraically closed field of
-characteristic zero, `χ ↦ χ*` maps the `S`-invariant irreducible characters of `Γ` bijectively
-onto the irreducible characters of `C = FixedPoints.subgroup S Γ`. -/
+/-- *Glauberman's cyclic correspondence is a bijection* (Glauberman 1968, Theorem 3, p. 1472). For a
+cyclic group {lean}`S` acting on {lean}`Γ` with coprime orders, over an algebraically closed field
+of characteristic zero, $`\chi \mapsto \chi^*` maps the {lean}`S`-invariant irreducible characters
+of {lean}`Γ` bijectively onto the irreducible characters of
+$`C` = {lean}`FixedPoints.subgroup S Γ`. -/
 theorem cyclicCorrespondent_bijOn (hcop : (Nat.card Γ).Coprime (Nat.card S)) :
     Set.BijOn (cyclicCorrespondent S) (invariantIrreducibleCharacters k S Γ)
       (irreducibleCharacters k (FixedPoints.subgroup S Γ)) := by
@@ -186,38 +200,38 @@ theorem cyclicCorrespondent_bijOn (hcop : (Nat.card Γ).Coprime (Nat.card S)) :
     natCard_invariantIrreducibleCharacters_eq_natCard_irreducibleCharacters_of_isCyclic hcop]
 
 variable (S) in
-/-- **The inverse of Glauberman's cyclic correspondence**, written `Λ^{cyc}` by Glauberman: the
-`S`-invariant irreducible character `χ` of `Γ` whose cyclic correspondent is `β`. When `S` is
-finite cyclic of order coprime to `|Γ|` and `β` is an irreducible character of
-`C = FixedPoints.subgroup S Γ`, over an algebraically closed field of characteristic zero, this
-character exists and is unique (`TauCeti.cyclicCorrespondentInv_bijOn`); otherwise the value is
-unspecified. -/
+/-- *The inverse of Glauberman's cyclic correspondence*, written $`\Lambda^{\mathrm{cyc}}` by
+Glauberman: the {lean}`S`-invariant irreducible character $`\chi` of {lean}`Γ` whose cyclic
+correspondent is {lean}`β`. When {lean}`S` is finite cyclic of order coprime to $`|\Gamma|` and
+{lean}`β` is an irreducible character of $`C` = {lean}`FixedPoints.subgroup S Γ`, over an
+algebraically closed field of characteristic zero, this character exists and is unique
+({forward}`TauCeti.cyclicCorrespondentInv_bijOn`); otherwise the value is unspecified. -/
 noncomputable def cyclicCorrespondentInv (β : FixedPoints.subgroup S Γ → k) : Γ → k :=
   Function.invFunOn (cyclicCorrespondent S) (invariantIrreducibleCharacters k S Γ) β
 
-/-- The inverse of the cyclic correspondence maps the irreducible characters of `C` bijectively
-onto the `S`-invariant irreducible characters of `Γ`. -/
+/-- The inverse of the cyclic correspondence maps the irreducible characters of $`C` bijectively
+onto the {lean}`S`-invariant irreducible characters of {lean}`Γ`. -/
 theorem cyclicCorrespondentInv_bijOn (hcop : (Nat.card Γ).Coprime (Nat.card S)) :
     Set.BijOn (cyclicCorrespondentInv (k := k) S)
       (irreducibleCharacters k (FixedPoints.subgroup S Γ)) (invariantIrreducibleCharacters k S Γ) :=
   (cyclicCorrespondent_bijOn hcop).symm (cyclicCorrespondent_bijOn hcop).invOn_invFunOn.symm
 
-/-- The inverse of the cyclic correspondence takes values in the `S`-invariant irreducible
-characters of `Γ`. -/
+/-- The inverse of the cyclic correspondence takes values in the {lean}`S`-invariant irreducible
+characters of {lean}`Γ`. -/
 theorem cyclicCorrespondentInv_mem_invariantIrreducibleCharacters
     (hcop : (Nat.card Γ).Coprime (Nat.card S)) {β : FixedPoints.subgroup S Γ → k}
     (hβ : β ∈ irreducibleCharacters k (FixedPoints.subgroup S Γ)) :
     cyclicCorrespondentInv S β ∈ invariantIrreducibleCharacters k S Γ :=
   (cyclicCorrespondentInv_bijOn hcop).mapsTo hβ
 
-/-- The cyclic correspondent of `cyclicCorrespondentInv S β` is `β`. -/
+/-- The cyclic correspondent of {lean}`cyclicCorrespondentInv S β` is {lean}`β`. -/
 theorem cyclicCorrespondent_cyclicCorrespondentInv (hcop : (Nat.card Γ).Coprime (Nat.card S))
     {β : FixedPoints.subgroup S Γ → k}
     (hβ : β ∈ irreducibleCharacters k (FixedPoints.subgroup S Γ)) :
     cyclicCorrespondent S (cyclicCorrespondentInv S β) = β :=
   (cyclicCorrespondent_bijOn hcop).invOn_invFunOn.2 hβ
 
-/-- An `S`-invariant irreducible character is recovered from its cyclic correspondent. -/
+/-- An {lean}`S`-invariant irreducible character is recovered from its cyclic correspondent. -/
 theorem cyclicCorrespondentInv_cyclicCorrespondent (hcop : (Nat.card Γ).Coprime (Nat.card S))
     (hχ : χ ∈ invariantIrreducibleCharacters k S Γ) :
     cyclicCorrespondentInv S (cyclicCorrespondent S χ) = χ :=

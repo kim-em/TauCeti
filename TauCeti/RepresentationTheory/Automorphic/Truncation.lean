@@ -12,31 +12,36 @@ public import Mathlib.MeasureTheory.Integral.IntegrableOn
 public import TauCeti.Analysis.InnerProductSpace.Projection.Interval
 import TauCeti.Algebra.Ring.Parity
 import TauCeti.Combinatorics.Enumerative.IncidenceAlgebra.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Truncation cones and Arthur's translated cutoff
 
-Let `b` be a basis of simple coroots in a Euclidean space with Weyl-invariant inner product.
-Index standard parabolics by the subsets of simple roots in their Levis. For `I ⊆ J` the
-relative height space is `b.relativeSpan I J` and the relative coroots are `b.relativeBasis h`.
-Pairing with them evaluates the relative simple roots up to positive factors. The coordinates
-in this basis evaluate the dual fundamental weights. Both cone tests use strict positivity.
+Let $`b` be a basis of simple coroots in a Euclidean space with Weyl-invariant inner product. Index
+standard parabolics by the subsets of simple roots in their Levis. For $`I \subseteq J` the relative
+height space is $`\operatorname{relativeSpan}(b, I, J)` and the relative coroots are
+{forward}`Module.Basis.relativeBasis` of $`b` and $`h : I \subseteq J`. Pairing with them evaluates
+the relative simple roots up to positive factors. The coordinates in this basis evaluate the dual
+fundamental weights. Both cone tests use strict positivity.
 
-* `Module.Basis.arthurTau` and `Module.Basis.arthurHatTau` are the two cone indicators,
-  as elements of the incidence algebra on finite subsets.
-* `Module.Basis.arthurGammaPrime` is the alternating convolution of the first indicator at `H`
-  with the second at `H - T`. Its factorization `Module.Basis.arthurGammaPrime_eq_prod` gives
-  compact support and integrability on the relative height space.
-* At `T = 0` the two indicators, with the relative rank sign on the dual one, are
-  convolution inverses. For arbitrary `T`, `Module.Basis.arthurHatTau_sub` expands the
-  translated dual indicator as a sum over `I ⊆ K ⊆ J`, including both endpoints. Each term
-  weights the untranslated dual indicator on `[I, K]` by the signed cutoff on `[K, J]`.
+* {forward}`Module.Basis.arthurTau` and {forward}`Module.Basis.arthurHatTau` are the two cone
+  indicators, as elements of the incidence algebra on finite subsets.
+* {forward}`Module.Basis.arthurGammaPrime` is the alternating convolution of the first indicator at
+  $`H` with the second at $`H - T`. Its factorization
+  {forward}`Module.Basis.arthurGammaPrime_eq_prod` gives compact support and integrability on the
+  relative height space.
+* At $`T = 0` the two indicators, with the relative rank sign on the dual one, are convolution
+  inverses. For arbitrary $`T`, {forward}`Module.Basis.arthurHatTau_sub` expands the translated dual
+  indicator as a sum over $`I \subseteq K \subseteq J`, including both endpoints. Each term weights
+  the untranslated dual indicator on $`[I, K]` by the signed cutoff on $`[K, J]`.
 
 The arguments work for any basis, without restrictions on its Gram matrix.
 
 ## References
 
-* J. Arthur, *An Introduction to the Trace Formula*, §8 (8.10)–(8.11), §9 (9.1)
+* J. Arthur, _An Introduction to the Trace Formula_, §8 (8.10)–(8.11), §9 (9.1)
   and Lemma 9.2(a).
 -/
 
@@ -52,7 +57,7 @@ variable {ι E : Type*} [DecidableEq ι] [NormedAddCommGroup E] [InnerProductSpa
 
 /-! ## The two open cones -/
 
-/-- The strict root-cone indicator `τ`. For each new index, pair the height orthogonal to
+/-- The strict root-cone indicator $`\tau`. For each new index, pair the height orthogonal to
 the smaller Levi with the corresponding simple coroot. -/
 def arthurTau : IncidenceAlgebra ℝ (Finset ι) where
   toFun I J := if I ⊆ J then
@@ -60,7 +65,7 @@ def arthurTau : IncidenceAlgebra ℝ (Finset ι) where
     else 0
   eq_zero_of_not_le' _ _ h := ite_eq_right h
 
-/-- The strict dual-weight cone indicator `τ̂`. For each new index, test the corresponding
+/-- The strict dual-weight cone indicator $`\hat{\tau}`. For each new index, test the corresponding
 coordinate of the projection onto the coroot span of the larger Levi. -/
 def arthurHatTau : IncidenceAlgebra ℝ (Finset ι) where
   toFun I J := if I ⊆ J then
@@ -82,7 +87,7 @@ theorem arthurHatTau_apply (h : I ⊆ J) :
         if 0 < b.repr ((span ℝ (b '' (J : Set ι))).starProjection H) i then 1 else 0 := by
   simp [arthurHatTau, h]
 
-/-- `τ` tests the inner products of the projected height with the relative coroots. -/
+/-- $`\tau` tests the inner products of the projected height with the relative coroots. -/
 theorem arthurTau_eq_ite (h : I ⊆ J) :
     b.arthurTau H I J =
       if ∀ i, 0 < ⟪(b.relativeSpan I J).orthogonalProjectionOnto H, b.relativeBasis h i⟫
@@ -90,7 +95,7 @@ theorem arthurTau_eq_ite (h : I ⊆ J) :
   rw [b.arthurTau_apply H h, ← Finset.prod_coe_sort, Fintype.prod_boole]
   simp_rw [b.inner_orthogonalProjectionOnto_relativeBasis h]
 
-/-- `τ̂` tests the coordinates of the projected height in the relative coroot basis. -/
+/-- $`\hat{\tau}` tests the coordinates of the projected height in the relative coroot basis. -/
 theorem arthurHatTau_eq_ite (h : I ⊆ J) :
     b.arthurHatTau H I J =
       if ∀ i, 0 < (b.relativeBasis h).repr ((b.relativeSpan I J).orthogonalProjectionOnto H) i
@@ -117,7 +122,7 @@ def signedArthurHatTau : IncidenceAlgebra ℝ (Finset ι) where
 theorem signedArthurHatTau_apply (I J : Finset ι) :
     b.signedArthurHatTau H I J = (-1) ^ #(J \ I) * b.arthurHatTau H I J := (rfl)
 
-/-- Arthur's `Γ′(H,T)` on every interval of standard parabolics. -/
+/-- Arthur's $`\Gamma'(H,T)` on every interval of standard parabolics. -/
 def arthurGammaPrime : IncidenceAlgebra ℝ (Finset ι) :=
   b.arthurTau H * b.signedArthurHatTau (H - T)
 
@@ -125,7 +130,7 @@ def arthurGammaPrime : IncidenceAlgebra ℝ (Finset ι) :=
 theorem arthurGammaPrime_eq_mul :
     b.arthurGammaPrime H T = b.arthurTau H * b.signedArthurHatTau (H - T) := (rfl)
 
-/-- The alternating sum defining `Γ′` uses the rank from the intermediate Levi to the top. -/
+/-- The alternating sum defining $`\Gamma'` uses the rank from the intermediate Levi to the top. -/
 theorem arthurGammaPrime_apply (I J : Finset ι) :
     b.arthurGammaPrime H T I J = ∑ K ∈ Icc I J,
       (-1) ^ #(J \ K) * b.arthurTau H I K * b.arthurHatTau (H - T) K J := by
@@ -135,8 +140,8 @@ theorem arthurGammaPrime_apply (I J : Finset ι) :
 theorem arthurGammaPrime_self (I : Finset ι) : b.arthurGammaPrime H T I I = 1 := by
   simp [arthurGammaPrime_apply]
 
-/-- Each relative simple root contributes the difference of the strict root test at `H` and
-the strict dual-weight test at `H - T`. This factorization includes all chamber walls. -/
+/-- Each relative simple root contributes the difference of the strict root test at {lean}`H` and
+the strict dual-weight test at $`H - T`. This factorization includes all chamber walls. -/
 theorem arthurGammaPrime_eq_prod (h : I ⊆ J) :
     b.arthurGammaPrime H T I J = ∏ i : ↥(J \ I),
       ((if 0 < ⟪(b.relativeSpan I J).orthogonalProjectionOnto H, b.relativeBasis h i⟫
@@ -199,7 +204,7 @@ theorem inner_nonpos_of_arthurGammaPrime_ne_zero (hne : b.arthurGammaPrime H T I
   · exact mul_nonpos_of_nonneg_of_nonpos hw.le (le_of_not_gt hr)
   · simp at hne
 
-/-- The support of `Γ′` projects into the closed ball of radius the length of the projected
+/-- The support of $`\Gamma'` projects into the closed ball of radius the length of the projected
 translation parameter. -/
 theorem norm_le_of_arthurGammaPrime_ne_zero (hne : b.arthurGammaPrime H T I J ≠ 0) :
     ‖(b.relativeSpan I J).orthogonalProjectionOnto H‖ ≤
@@ -224,7 +229,7 @@ theorem hasCompactSupport_arthurGammaPrime (I J : Finset ι) :
 
 /-! ## Langlands' two cancellation identities and translation -/
 
-/-- At zero translation `Γ′` vanishes on proper intervals, even on chamber walls. -/
+/-- At zero translation $`\Gamma'` vanishes on proper intervals, even on chamber walls. -/
 @[simp]
 theorem arthurGammaPrime_zero : b.arthurGammaPrime H 0 = 1 := by
   ext I J h
@@ -291,7 +296,7 @@ theorem arthurTau_eq_arthurHatTau_of_covBy (h : I ⋖ J) :
   simpa [h.ne, sub_eq_zero] using (b.arthurGammaPrime_of_covBy H 0 h).symm
 
 /-- On the line of the new coroot, nonnegative translation cuts out the half-open interval
-`(0,t]`. Projecting both arguments to the relative coroot gives the same values. -/
+$`(0,t]`. Projecting both arguments to the relative coroot gives the same values. -/
 theorem arthurGammaPrime_smul_insert {i : ι} (hi : i ∉ I) (h : ℝ) {t : ℝ} (ht : 0 ≤ t) :
     b.arthurGammaPrime (h • b i) (t • b i) I (insert i I) = if 0 < h ∧ h ≤ t then 1 else 0 := by
   have hc := covBy_insert hi
@@ -353,8 +358,8 @@ theorem integrable_arthurGammaPrime (I J : Finset ι) [MeasurableSpace (b.relati
 
 /-! ## The two cones in type A₂
 
-In a simple coroot basis with the A₂ Gram matrix, the weight coordinates `(1/3, 5/3)`
-give root coordinates `(-1, 3)`. At this height every incidence inverse of `τ` needs a
+In a simple coroot basis with the A₂ Gram matrix, the weight coordinates $`(1/3, 5/3)`
+give root coordinates $`(-1, 3)`. At this height every incidence inverse of $`\tau` needs a
 nonzero entry on the full interval, so retaining just the diagonal and singleton steps fails.
 -/
 

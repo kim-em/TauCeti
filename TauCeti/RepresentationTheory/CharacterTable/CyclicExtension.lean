@@ -9,6 +9,8 @@ public import TauCeti.RepresentationTheory.CharacterTable.Table
 import TauCeti.RepresentationTheory.Character.Basic
 import TauCeti.RepresentationTheory.Induction.Clifford.Extension.Cyclic
 
+set_option doc.verso true
+
 /-!
 # Irreducible character extensions across cyclic quotients
 
@@ -18,8 +20,8 @@ of a generator. In prime index any element outside the subgroup serves as such a
 This supplies an initial extension for Gallagher's correspondence.
 
 The split prime-index case is also a statement in Levent Alpöge's Lean development
-<https://github.com/leanprover-community/riemann-hypothesis>
-(`GlobalTheory.T.exists_semidirect_character_ext_of_stable`).
+{url}`https://github.com/leanprover-community/riemann-hypothesis`
+(the lemma there on extending characters of semidirect products from stable characters).
 -/
 
 public section

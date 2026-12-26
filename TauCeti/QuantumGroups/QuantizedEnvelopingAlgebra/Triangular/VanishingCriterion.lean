@@ -7,29 +7,37 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Grading
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Triangular.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A vanishing criterion in the positive half
 
-For a symmetrizable Cartan datum and `q` with every `qₖ - qₖ⁻¹` nonzero, an element `x` of the
-positive half `U⁺` of `QuantizedEnvelopingAlgebra D q`, homogeneous of nonzero degree, vanishes as
-soon as each commutator `x Fₖ - Fₖ x` lies in `U⁺ Kₖ⁻¹`. This is the quantum group form of
-Lusztig's criterion that an element of `f` killed by all right skew derivations `rₖ` is a scalar.
+For a symmetrizable Cartan datum and $`q` with every $`q_k - q_k^{-1}` nonzero, an element $`x` of
+the positive half $`U^+` of $`\operatorname{QuantizedEnvelopingAlgebra}(D, q)`, homogeneous of
+nonzero degree, vanishes as soon as each commutator $`x F_k - F_k x` lies in $`U^+ K_k^{-1}`. This
+is the quantum group form of Lusztig's criterion that an element of $`f` killed by all right skew
+derivations $`r_k` is a scalar.
 
 ## Main results
 
-* `positiveHalf_eq_zero_of_mul_f_sub`: the criterion.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.positiveHalf_eq_zero_of_mul_f_sub)}`positiveHalf_eq_zero_of_mul_f_sub`:
+  the criterion.
 
 ## Implementation notes
 
-By `positiveHalf_mul_f_sub_f_mul_positiveHalf`, `x Fₖ - Fₖ x` is a combination of `Rₖ(x) Kₖ` and
-`Kₖ⁻¹ Lₖ(x)` for the right and left skew derivatives `Rₖ`, `Lₖ`. If it lies in `U⁺ Kₖ⁻¹`, comparing
-torus components in the triangular decomposition forces `Rₖ(x) = 0`. When all `Rₖ(x)` vanish, `x` is
-a scalar (`forall_halfRemoveRight_eq_zero_iff`), hence zero in nonzero degree.
+By
+{name (full := TauCeti.QuantizedEnvelopingAlgebra.positiveHalf_mul_f_sub_f_mul_positiveHalf)}`positiveHalf_mul_f_sub_f_mul_positiveHalf`,
+$`x F_k - F_k x` is a combination of $`R_k(x) K_k` and $`K_k^{-1} L_k(x)` for the right and left
+skew derivatives $`R_k`, $`L_k`. If it lies in $`U^+ K_k^{-1}`, comparing torus components in the
+triangular decomposition forces $`R_k(x) = 0`. When all $`R_k(x)` vanish, $`x` is a scalar
+({name (full := TauCeti.forall_halfRemoveRight_eq_zero_iff)}`forall_halfRemoveRight_eq_zero_iff`),
+hence zero in nonzero degree.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.2.15 and §3.1.6.
 -/
 
@@ -46,8 +54,8 @@ local notation "χ" => cartanBraiding D q
 local notation "H" => Half χ (cartanBraiding_symm D q)
 local notation "U" => QuantizedEnvelopingAlgebra D q
 
-/-- In the triangular decomposition, `K_y` times an element of the positive half is an element of
-the positive half only when it vanishes, for `y ≠ 0`. -/
+/-- In the triangular decomposition, $`K_y` times an element of the positive half is an element of
+the positive half only when it vanishes, for $`y \ne 0`. -/
 private theorem eq_zero_of_k_mul_positiveHalf_eq (hq : q ≠ 0) {y : Y} (hy : y ≠ 0) {a b : H}
     (h : k D q y * positiveHalf D q a = positiveHalf D q b) : a = 0 := by
   have h1 := triangularEquiv_symm_mul hq 1 a (AddMonoidAlgebra.single y 1)
@@ -66,8 +74,8 @@ private theorem eq_zero_of_k_mul_positiveHalf_eq (hq : q ≠ 0) {y : Y} (hy : y 
   simp [φ, Ne.symm hy] at this
   exact this.symm
 
-/-- An element of `U⁺` whose commutator with `Fₖ` has no `Kₖ`-component, for one `k`, has vanishing
-right skew derivative `Rₖ`. -/
+/-- An element of $`U^+` whose commutator with $`F_k` has no $`K_k`-component, for one {name}`k`,
+has vanishing right skew derivative $`R_k`. -/
 private theorem halfRemoveRight_eq_zero_of_mul_f_sub (hq : q ≠ 0) {k' : ι}
     (hsub : q ^ D.symmetrizer k' - (q ^ D.symmetrizer k')⁻¹ ≠ 0) {x w : H}
     (h : positiveHalf D q x * f D q k' - f D q k' * positiveHalf D q x =
@@ -111,9 +119,9 @@ private theorem halfRemoveRight_eq_zero_of_mul_f_sub (hq : q ≠ 0) {k' : ι}
         rw [← mul_assoc, k_mul_k_neg, one_mul]
     _ = 0 := by rw [this, mul_zero, zero_mul]
 
-/-- **A vanishing criterion in `U⁺`.** When every `qₖ - qₖ⁻¹` is nonzero, an element of the
-positive half, homogeneous of nonzero degree, whose commutator with every `Fₖ` lies in `U⁺ Kₖ⁻¹`
-vanishes (Lusztig1993 1.2.15 and 3.1.6). -/
+/-- *A vanishing criterion in $`U^+`.* When every $`q_k - q_k^{-1}` is nonzero, an element of the
+positive half, homogeneous of nonzero degree, whose commutator with every $`F_k` lies in
+$`U^+ K_k^{-1}` vanishes (Lusztig1993 1.2.15 and 3.1.6). -/
 theorem positiveHalf_eq_zero_of_mul_f_sub
     (hsub : ∀ k', q ^ D.symmetrizer k' - (q ^ D.symmetrizer k')⁻¹ ≠ 0) {μ : ι →₀ ℤ} (hμ : μ ≠ 0)
     {x : H} (hx : positiveHalf D q x ∈ gradedPiece D q μ)

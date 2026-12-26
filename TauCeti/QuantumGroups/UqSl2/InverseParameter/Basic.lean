@@ -7,19 +7,21 @@ module
 
 public import TauCeti.QuantumGroups.UqSl2.Basic
 
+set_option doc.verso true
+
 /-!
 # Inverting the parameter of the quantized enveloping algebra of sl₂
 
-The presentations at `q⁻¹` and `q` are isomorphic: fixing `E` and `F` while exchanging `K`
-and `K⁻¹` preserves all the defining relations.  This file constructs that algebra isomorphism
+The presentations at $`q^{-1}` and $`q` are isomorphic: fixing $`E` and $`F` while exchanging $`K`
+and $`K^{-1}` preserves all the defining relations.  This file constructs that algebra isomorphism
 and records its action, in both directions, on the four generators.
 
 The coproduct transported through this algebra isomorphism is developed in
-`TauCeti.QuantumGroups.UqSl2.InverseParameter.Coproduct`.
+{module -checked}`TauCeti.QuantumGroups.UqSl2.InverseParameter.Coproduct`.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Section 2.3, for the rank-one presentation conventions.
+* A. Virelizier, _Quantum groups_, Section 2.3, for the rank-one presentation conventions.
 -/
 
 public section
@@ -31,8 +33,8 @@ at the inverse parameter is available to importers. -/
 instance instFactInvNeZero (q : ℂ) [Fact (q ≠ 0)] : Fact (q⁻¹ ≠ 0) :=
   ⟨inv_ne_zero Fact.out⟩
 
-/-- The generators of `UqSl2 q`, with `K` and `K⁻¹` exchanged, satisfy the relations at any
-parameter `p = q⁻¹`.  Taking `p` general lets the same tuple serve both directions. -/
+/-- The generators of {lean}`UqSl2 q`, with $`K` and $`K^{-1}` exchanged, satisfy the relations at
+any parameter $`p = q^{-1}`. Taking {lean}`p` general lets the same tuple serve both directions. -/
 private noncomputable def inverseParameterTuple (p q : ℂ) (hpq : p = q⁻¹) :
     GeneratorTuple p (UqSl2 q) where
   e := e q
@@ -89,55 +91,55 @@ private theorem inverseParameterHom_leftInverse (q : ℂ) :
       AlgHom.id ℂ (UqSl2 q⁻¹) := by
   apply hom_ext <;> simp
 
-/-- The complex algebra isomorphism `UqSl2 q⁻¹ ≃ UqSl2 q` fixing `E` and `F` and
-exchanging `K` with `K⁻¹`. -/
+/-- The complex algebra isomorphism {lean}`UqSl2 q⁻¹ ≃ UqSl2 q` fixing $`E` and $`F` and
+exchanging $`K` with $`K^{-1}`. -/
 noncomputable def inverseParameterEquiv (q : ℂ) : UqSl2 q⁻¹ ≃ₐ[ℂ] UqSl2 q :=
   AlgEquiv.ofAlgHom (inverseParameterHom q⁻¹ q rfl) (inverseParameterHom q q⁻¹ (inv_inv q).symm)
     (inverseParameterHom_rightInverse q) (inverseParameterHom_leftInverse q)
 
-/-- Parameter inversion fixes the raising generator `E`. -/
+/-- Parameter inversion fixes the raising generator $`E`. -/
 @[simp]
 theorem inverseParameterEquiv_apply_e (q : ℂ) :
     inverseParameterEquiv q (e q⁻¹) = e q := by
   exact inverseParameterHom_e q⁻¹ q rfl
 
-/-- Parameter inversion fixes the lowering generator `F`. -/
+/-- Parameter inversion fixes the lowering generator $`F`. -/
 @[simp]
 theorem inverseParameterEquiv_apply_f (q : ℂ) :
     inverseParameterEquiv q (f q⁻¹) = f q := by
   exact inverseParameterHom_f q⁻¹ q rfl
 
-/-- Parameter inversion sends the source weight generator `K` to `K⁻¹`. -/
+/-- Parameter inversion sends the source weight generator $`K` to $`K^{-1}`. -/
 @[simp]
 theorem inverseParameterEquiv_apply_k (q : ℂ) :
     inverseParameterEquiv q (k q⁻¹) = kInv q := by
   exact inverseParameterHom_k q⁻¹ q rfl
 
-/-- Parameter inversion sends the source inverse weight generator `K⁻¹` to `K`. -/
+/-- Parameter inversion sends the source inverse weight generator $`K^{-1}` to $`K`. -/
 @[simp]
 theorem inverseParameterEquiv_apply_kInv (q : ℂ) :
     inverseParameterEquiv q (kInv q⁻¹) = k q := by
   exact inverseParameterHom_kInv q⁻¹ q rfl
 
-/-- The inverse parameter isomorphism fixes the raising generator `E`. -/
+/-- The inverse parameter isomorphism fixes the raising generator $`E`. -/
 @[simp]
 theorem inverseParameterEquiv_symm_apply_e (q : ℂ) :
     (inverseParameterEquiv q).symm (e q) = e q⁻¹ := by
   exact inverseParameterHom_e q q⁻¹ (inv_inv q).symm
 
-/-- The inverse parameter isomorphism fixes the lowering generator `F`. -/
+/-- The inverse parameter isomorphism fixes the lowering generator $`F`. -/
 @[simp]
 theorem inverseParameterEquiv_symm_apply_f (q : ℂ) :
     (inverseParameterEquiv q).symm (f q) = f q⁻¹ := by
   exact inverseParameterHom_f q q⁻¹ (inv_inv q).symm
 
-/-- The inverse parameter isomorphism sends `K` to the inverse weight generator. -/
+/-- The inverse parameter isomorphism sends $`K` to the inverse weight generator. -/
 @[simp]
 theorem inverseParameterEquiv_symm_apply_k (q : ℂ) :
     (inverseParameterEquiv q).symm (k q) = kInv q⁻¹ := by
   exact inverseParameterHom_k q q⁻¹ (inv_inv q).symm
 
-/-- The inverse parameter isomorphism sends `K⁻¹` to the weight generator. -/
+/-- The inverse parameter isomorphism sends $`K^{-1}` to the weight generator. -/
 @[simp]
 theorem inverseParameterEquiv_symm_apply_kInv (q : ℂ) :
     (inverseParameterEquiv q).symm (kInv q) = k q⁻¹ := by

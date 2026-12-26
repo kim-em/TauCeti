@@ -6,39 +6,43 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.QuantumGroups.HalfAlgebra.Serre.Decomposition
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rank-one calculation in the Serre half algebra
 
-Let `H` be the Serre half algebra (`TauCeti.HalfSerre`), fix a simple root `i`, and put
-`t = qᵢ = q^(dᵢ)`, so that `χ i i = t²`. On an element `x` of degree `β`, with `m = ⟨β, hᵢ⟩`, the
-diagonal scaling `σᵢ` acts by `t^m`, and the braided adjoint action `eᵢ = ad θᵢ` and the left skew
-derivative `Lᵢ` satisfy
+Let $`H` be the Serre half algebra ({name}`TauCeti.HalfSerre`), fix a simple root $`i`, and put
+$`t = q_i = q^{d_i}`, so that $`\chi i i = t^2`. On an element $`x` of degree $`\beta`, with
+$`m = \langle\beta, h_i\rangle`, the diagonal scaling $`\sigma_i` acts by $`t^m`, and the braided
+adjoint action $`e_i = ad \theta_i` and the left skew derivative $`L_i` satisfy
 
-  `Lᵢ (eᵢ x) - t² eᵢ (Lᵢ x) = (1 - t^(2m)) x`,
+  $`L_i (e_i x) - t^2 e_i (L_i x) = (1 - t^{2m}) x`,
 
-the rank-one relation `[eᵢ, fᵢ] = (kᵢ - kᵢ⁻¹) / (t - t⁻¹)` for `fᵢ = t^(2 - m) / (t - t⁻¹) Lᵢ`.
-Consequently, if `Lᵢ x = 0` and `r` is maximal with `eᵢ^r x ≠ 0`, then
-`Lᵢ (eᵢ^(r + 1) x) = t^r [r + 1]_t (1 - t^(2(m + r))) eᵢ^r x` vanishes, which forces `m = -r ≤ 0`
-when `t` is not a root of unity. This is the step of the proof of the Serre presentation theorem
-that bounds the degrees of primitive elements.
+the rank-one relation $`[e_i, f_i] = (k_i - k_i^{-1}) / (t - t^{-1})` for
+$`f_i = t^{2 - m} / (t - t^{-1}) L_i`. Consequently, if $`L_i x = 0` and $`r` is maximal with
+$`e_i^r x \ne 0`, then $`L_i (e_i^{r + 1} x) = t^r [r + 1]_t (1 - t^{2(m + r)}) e_i^r x` vanishes,
+which forces $`m = -r \le 0` when $`t` is not a root of unity. This is the step of the proof of the
+Serre presentation theorem that bounds the degrees of primitive elements.
 
-The statements use the eigenvalue of `σᵢ` instead of a grading, so they apply to any element on
-which `σᵢ` acts by `t^m`.
+The statements use the eigenvalue of $`\sigma_i` instead of a grading, so they apply to any element
+on which $`\sigma_i` acts by $`t^m`.
 
 ## Main results
 
-* `TauCeti.halfSerreRemove_halfSerreAd`: `Lᵢ (ad θᵢ x) = t² ad θᵢ (Lᵢ x) + x - σᵢ² x`.
-* `TauCeti.halfSerreRemove_halfSerreAd_iterate_succ`: if `Lᵢ x = 0` and `σᵢ x = t^m x`, then
-  `Lᵢ (eᵢ^(n + 1) x) = t^n [n + 1]_t (1 - t^(2(m + n))) eᵢ^n x`.
-* `TauCeti.eq_neg_of_halfSerreRemove_eq_zero_of_halfSerreAd_iterate`: if moreover
-  `eᵢ^r x ≠ 0 = eᵢ^(r + 1) x` and `t` is not a root of unity, then `m = -r`.
+* {forward}`TauCeti.halfSerreRemove_halfSerreAd`:
+  $`L_i (\operatorname{ad} \theta_i x) = t^2 \operatorname{ad} \theta_i (L_i x) + x - \sigma_i^2 x`.
+* {forward}`TauCeti.halfSerreRemove_halfSerreAd_iterate_succ`: if $`L_i x = 0` and
+  $`\sigma_i x = t^m x`, then $`L_i (e_i^{n + 1} x) = t^n [n + 1]_t (1 - t^{2(m + n)}) e_i^n x`.
+* {forward}`TauCeti.eq_neg_of_halfSerreRemove_eq_zero_of_halfSerreAd_iterate`: if moreover
+  $`e_i^r x \ne 0 = e_i^{r + 1} x` and $`t` is not a root of unity, then $`m = -r`.
 
 ## References
 
 * I. Heckenberger, *Lusztig isomorphisms for Drinfel'd doubles of bosonizations of Nichols
   algebras of diagonal type*, J. Algebra 323 (2010), Lemma 6.5.
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §1.4 and §33.1.
 -/
 
@@ -56,9 +60,10 @@ variable {D : CartanDatum I X Y} {q : K}
 variable [DecidableEq I]
 variable (hfac : ∀ i j, i ≠ j → quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0)
 
-/-- **The rank-one commutation relation**:
-`Lᵢ (ad θᵢ x) = χ i i ad θᵢ (Lᵢ x) + x - σᵢ (σᵢ x)`. On an element where `σᵢ` acts by `t^m`, with
-`χ i i = t²`, this is `Lᵢ eᵢ x - t² eᵢ Lᵢ x = (1 - t^(2m)) x`. -/
+/-- *The rank-one commutation relation*:
+$`L_i (\operatorname{ad} \theta_i x) = \chi(i, i) \operatorname{ad} \theta_i (L_i x) + x - \sigma_i (\sigma_i x)`.
+On an element where $`\sigma_i` acts by $`t^m`, with $`\chi i i = t^2`, this is
+$`L_i e_i x - t^2 e_i L_i x = (1 - t^{2m}) x`. -/
 theorem halfSerreRemove_halfSerreAd (i : I) (x : HalfSerre D q) :
     halfSerreRemove D q hfac i (halfSerreAd D q i x) =
       cartanBraiding D q i i • halfSerreAd D q i (halfSerreRemove D q hfac i x) + x -
@@ -69,7 +74,7 @@ theorem halfSerreRemove_halfSerreAd (i : I) (x : HalfSerre D q) :
     smul_mul_assoc, mul_one, one_mul]
   abel
 
-/-- The recursion of the lowering coefficients `(1 + χ + ⋯ + χⁿ) (1 - s² χⁿ)`. -/
+/-- The recursion of the lowering coefficients $`(1 + \chi + \cdots + \chi^n) (1 - s^2 \chi^n)`. -/
 private theorem lowering_coeff_succ (χ s : K) (n : ℕ) :
     χ * ((∑ k ∈ range (n + 1), χ ^ k) * (1 - s ^ 2 * χ ^ n)) + 1 -
         χ ^ (n + 1) * s * (χ ^ (n + 1) * s) =
@@ -79,9 +84,9 @@ private theorem lowering_coeff_succ (χ s : K) (n : ℕ) :
   rw [sum_range_succ _ (n + 1)]
   linear_combination -h
 
-/-- **Lowering an adjoint string.** If `Lᵢ x = 0` and `σᵢ x = s x`, then, with `χ = χ i i`,
-`Lᵢ (eᵢ^(n + 1) x) = (1 + χ + ⋯ + χⁿ) (1 - s² χⁿ) eᵢ^n x`. For `χ = t²` and `s = t^m` the
-coefficient is `t^n [n + 1]_t (1 - t^(2(m + n)))`. -/
+/-- *Lowering an adjoint string.* If $`L_i x = 0` and $`\sigma_i x = s x`, then, with
+$`\chi = \chi i i`, $`L_i (e_i^{n + 1} x) = (1 + \chi + \cdots + \chi^n) (1 - s^2 \chi^n) e_i^n x`.
+For $`\chi = t^2` and $`s = t^m` the coefficient is $`t^n [n + 1]_t (1 - t^{2(m + n)})`. -/
 theorem halfSerreRemove_halfSerreAd_iterate_succ {i : I} {s : K} {x : HalfSerre D q}
     (hL : halfSerreRemove D q hfac i x = 0)
     (hσ : halfSerreScale D q (cartanBraiding D q i) x = s • x) (n : ℕ) :
@@ -101,8 +106,9 @@ theorem halfSerreRemove_halfSerreAd_iterate_succ {i : I} {s : K} {x : HalfSerre 
       halfSerreScale_halfSerreAd_iterate_of_eq_smul i hσ, ← lowering_coeff_succ]
     module
 
-/-- **The rank-one bound.** Let `t = qᵢ` not be a root of unity, let `Lᵢ x = 0` and
-`σᵢ x = t^m x`, and let `r` be maximal with `eᵢ^r x ≠ 0`. Then `m = -r`; in particular `m ≤ 0`. -/
+/-- *The rank-one bound.* Let $`t = q_i` not be a root of unity, let $`L_i x = 0` and
+$`\sigma_i x = t^m x`, and let {lean}`r` be maximal with $`e_i^r x \ne 0`. Then $`m = -r`; in
+particular $`m \le 0`. -/
 theorem eq_neg_of_halfSerreRemove_eq_zero_of_halfSerreAd_iterate {i : I} {m : ℤ}
     {x : HalfSerre D q}
     (ht : IsGenericQuantumParameter (q ^ D.symmetrizer i))

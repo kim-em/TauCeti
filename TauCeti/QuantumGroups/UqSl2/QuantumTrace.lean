@@ -7,26 +7,30 @@ module
 
 public import Mathlib.LinearAlgebra.Trace
 public import TauCeti.QuantumGroups.UqSl2.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Quantum traces of `U_q(sl₂)`-modules
+# Quantum traces of $`U_q(sl_2)`-modules
 
-The square of the antipode of `U_q(sl₂)` is conjugation by `K⁻¹`, so a finite-dimensional module
-`V` is identified with its double dual by `v ↦ (ξ ↦ ξ(K⁻¹ v))`. The two traces of a module
-endomorphism `φ` induced by this identification are the twisted traces `tr_V(K⁻¹ φ)` and
-`tr_V(K φ)`. This file proves that they coincide, for every module and every module
-endomorphism, as soon as `q - q⁻¹ ≠ 0`; no finiteness, genericity or semisimplicity is needed.
+The square of the antipode of $`U_q(sl_2)` is conjugation by $`K^{-1}`, so a finite-dimensional
+module $`V` is identified with its double dual by $`v \mapsto (\xi \mapsto \xi(K^{-1} v))`. The two
+traces of a module endomorphism $`\varphi` induced by this identification are the twisted traces
+$`tr_V(K^{-1} \varphi)` and $`tr_V(K \varphi)`. This file proves that they coincide, for every
+module and every module endomorphism, as soon as $`q - q^{-1} \ne 0`; no finiteness, genericity or
+semisimplicity is needed.
 
 ## Main results
 
-* `TauCeti.UqSl2.trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp`: `tr_V(K φ) = tr_V(K⁻¹ φ)` for
-  every module endomorphism `φ`.
+* {forward}`TauCeti.UqSl2.trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp`:
+  $`tr_V(K \varphi) = tr_V(K^{-1} \varphi)` for every module endomorphism $`\varphi`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter XIV, for quantum traces
   and quantum dimensions of modules over Hopf algebras.
-* A. Virelizier, *Quantum groups*, Section 2.3, for the rank-one Hopf convention.
+* A. Virelizier, _Quantum groups_, Section 2.3, for the rank-one Hopf convention.
 -/
 
 public section
@@ -36,8 +40,9 @@ namespace TauCeti.UqSl2
 variable {q : ℂ} {V : Type*} [AddCommGroup V] [Module ℂ V]
   [Module (UqSl2 q) V] [IsScalarTower ℂ (UqSl2 q) V]
 
-/-- **The two quantum traces agree.** For `q - q⁻¹ ≠ 0` and every `UqSl2 q`-linear endomorphism
-`φ` of a module `V`, the traces of `K ∘ φ` and of `K⁻¹ ∘ φ` coincide. -/
+/-- *The two quantum traces agree.* For $`q - q^{-1} \ne 0` and every {lean}`UqSl2 q`-linear
+endomorphism {lean}`φ` of a module {lean}`V`, the traces of $`K \circ \varphi` and of
+$`K^{-1} \circ \varphi` coincide. -/
 theorem trace_lsmul_k_comp_eq_trace_lsmul_kInv_comp (hq : q - q⁻¹ ≠ 0)
     (φ : V →ₗ[UqSl2 q] V) :
     LinearMap.trace ℂ V (Algebra.lsmul ℂ ℂ V (k q) ∘ₗ φ.restrictScalars ℂ) =

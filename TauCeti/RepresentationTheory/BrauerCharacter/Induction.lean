@@ -10,28 +10,33 @@ public import TauCeti.RepresentationTheory.Induction.ClassFunction
 public import TauCeti.RepresentationTheory.Induction.FiniteDimensional.Basic
 import TauCeti.GroupTheory.OrderOfElement.Basic
 import TauCeti.RepresentationTheory.BrauerCharacter.CycleTrace
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Brauer characters of induced representations
 
-The Brauer character of a representation induced from a finite-index subgroup is the induced
-class function of the Brauer character of the original representation. In the right-coset model
-of induction, `g` permutes the coordinates by `S.rightCosetPerm g` and acts on each coordinate by
-an element of the subgroup; by
-`TauCeti.sum_map_rootsOfUnityLift_roots_charpoly_eq_sum_ite_of_weightedPerm`, only the cosets
-fixed by `g` contribute to the lifted characteristic-root sum. Inverting the representatives turns
+The Brauer character of a representation induced from a finite-index subgroup is the induced class
+function of the Brauer character of the original representation. In the right-coset model of
+induction, $`g` permutes the coordinates by {name}`Subgroup.rightCosetPerm` of $`S` applied to $`g`
+and acts on each coordinate by an element of the subgroup; by
+{name}`TauCeti.sum_map_rootsOfUnityLift_roots_charpoly_eq_sum_ite_of_weightedPerm`, only the cosets
+fixed by $`g` contribute to the lifted characteristic-root sum. Inverting the representatives turns
 the sum over fixed right cosets into the usual sum over left cosets.
 
 ## Main results
 
-* `Representation.brauerCharacter_ind_eq_indClassFun`: at an element whose order divides `m`, the
-  Brauer character of `Representation.ind S.subtype σ` is `S.indClassFun (σ.brauerCharacter p τ)`.
-* `Representation.brauerCharacter_ind_eq_inv_mul_sum`: when `|S|` is invertible in `L`, this is
-  `g ↦ |S|⁻¹ ∑_{x ∈ G, x⁻¹ g x ∈ S} φ(x⁻¹ g x)`.
+* {forward}`Representation.brauerCharacter_ind_eq_indClassFun`: at an element whose order divides
+  $`m`, the Brauer character of the induced representation {name}`Representation.ind` along
+  {name}`Subgroup.subtype` of $`S` applied to $`\sigma` is the class function induced from $`S` of
+  the Brauer character of $`\sigma` with respect to $`p` and $`\tau`.
+* {forward}`Representation.brauerCharacter_ind_eq_inv_mul_sum`: when $`|S|` is invertible in $`L`,
+  this is $`g \mapsto |S|^{-1} \sum_{x \in G,\ x^{-1} g x \in S} \varphi(x^{-1} g x)`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, 2016, §10.1, p. 170, and
+* P. Webb, _A Course in Finite Group Representation Theory_, 2016, §10.1, p. 170, and
   Proposition 10.1.3, pp. 170–171.
 -/
 
@@ -50,7 +55,7 @@ section CommRing
 variable [CommRing L]
 
 /-- The contribution of one right coset: zero unless the coset is fixed, in which case it is the
-Brauer character at the conjugate of `g` into the subgroup. -/
+Brauer character at the conjugate of {lean}`g` into the subgroup. -/
 private theorem brauerCharacter_rightCoset_term
     [DecidableEq (Quotient (QuotientGroup.rightRel S))]
     (p : ℕ) (τ : rootsOfUnity m k ≃* rootsOfUnity m L)
@@ -98,10 +103,10 @@ private theorem brauerCharacter_ind_eq_indClassFun_of_coprime [IsDomain L] [S.Fi
   rw [Finset.sum_congr rfl fun q _ ↦ brauerCharacter_rightCoset_term p τ σ hg q]
   exact S.sum_rightCosets_indTerm_eq_indClassFun (σ.brauerCharacter_mem_classFunction p τ) g
 
-/-- **Brauer characters of induced representations.** At an element whose order divides `m`,
-the Brauer character of the representation induced from a finite-index subgroup `S` is the
+/-- *Brauer characters of induced representations.* At an element whose order divides {lean}`m`,
+the Brauer character of the representation induced from a finite-index subgroup {lean}`S` is the
 induced class function of the Brauer character of the original representation. Both sides
-vanish at elements whose order is not prime to `p`. -/
+vanish at elements whose order is not prime to {lean}`p`. -/
 theorem brauerCharacter_ind_eq_indClassFun [IsDomain L] [S.FiniteIndex]
     [HasEnoughRootsOfUnity k m]
     (p : ℕ) (τ : rootsOfUnity m k ≃* rootsOfUnity m L)
@@ -124,9 +129,10 @@ end CommRing
 variable [Field L]
 
 open scoped Classical in
-/-- **Brauer characters of induced representations, averaged over the group.** When the order
-of the subgroup is invertible, the Brauer character of an induced representation at an element
-`g` whose order divides `m` is `|S|⁻¹ ∑_{x ∈ G, x⁻¹ g x ∈ S} φ(x⁻¹ g x)`. -/
+/-- *Brauer characters of induced representations, averaged over the group.* When the order of the
+subgroup is invertible, the Brauer character of an induced representation at an element {lean}`g`
+whose order divides {lean}`m` is $`|S|^{-1} \sum_{x \in G,\ x^{-1} g x \in S} \varphi(x^{-1} g x)`.
+-/
 theorem brauerCharacter_ind_eq_inv_mul_sum [Fintype G] [HasEnoughRootsOfUnity k m]
     (p : ℕ) (τ : rootsOfUnity m k ≃* rootsOfUnity m L)
     (σ : Representation k S W) {g : G} (hm : orderOf g ∣ m) (hS : IsUnit (Nat.card S : L)) :

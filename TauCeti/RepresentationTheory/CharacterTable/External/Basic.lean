@@ -12,60 +12,66 @@ public import TauCeti.RepresentationTheory.CharacterTable.Table
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import TauCeti.RepresentationTheory.Irreducible.ExternalTensor
 import TauCeti.SetTheory.Cardinal.Finite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Irreducible representations of product groups
 
 Over an algebraically closed field whose characteristic divides neither group order, every
-irreducible representation of a finite product group `G × H` is equivalent to the external tensor
-product of the irreducible models `TauCeti.irreducibleRepresentation` in a unique pair of rows of
-the character tables of `G` and `H`. The representation being classified may have its carrier in
-any universe. The proof combines factorization of the character pairing with the count of
-conjugacy classes, using the existing completeness theorem for irreducible families. For
-arbitrary monoids, the classification of irreducible representations of a product by external
-tensor products is `FDRep.externalTensor_classification`.
+irreducible representation of a finite product group $`G \times H` is equivalent to the external
+tensor product of the irreducible models {name}`TauCeti.irreducibleRepresentation` in a unique pair
+of rows of the character tables of $`G` and $`H`. The representation being classified may have its
+carrier in any universe. The proof combines factorization of the character pairing with the count of
+conjugacy classes, using the existing completeness theorem for irreducible families. For arbitrary
+monoids, the classification of irreducible representations of a product by external tensor products
+is {name}`FDRep.externalTensor_classification`.
 
-The same classification organizes the character table of `G × H`. Its rows correspond to pairs
-of rows of the tables of `G` and `H`, the row of `(i, j)` carrying the character
-`(g, h) ↦ χᵢ(g) χⱼ(h)`. Its columns correspond to pairs of conjugacy classes. Under these two
-relabellings the table of `G × H` is the Kronecker product of the two tables.
+The same classification organizes the character table of $`G \times H`. Its rows correspond to pairs
+of rows of the tables of $`G` and $`H`, the row of $`(i, j)` carrying the character
+$`(g, h) \mapsto \chi_i(g) \chi_j(h)`. Its columns correspond to pairs of conjugacy classes. Under
+these two relabellings the table of $`G \times H` is the Kronecker product of the two tables.
 
 Class functions of the two factors combine in the same way: for two characters, their external
-product `TauCeti.ClassFunction.externalProduct`, `(g, h) ↦ f(g) f'(h)`, is the character of the
-external tensor product.
+product {name}`TauCeti.ClassFunction.externalProduct`, $`(g, h) \mapsto f(g) f'(h)`, is the
+character of the external tensor product.
 
 ## Main definitions
 
-* `TauCeti.irreducibleIndexProdEquiv`: the rows of the character table of `G × H` as pairs of
-  rows of the tables of `G` and `H`.
+* {forward}`TauCeti.irreducibleIndexProdEquiv`: the rows of the character table of $`G \times H` as
+  pairs of rows of the tables of $`G` and $`H`.
 
 ## Main results
 
-* `TauCeti.ClassFunction.ofCharacter_externalTensor`: the class function of an external tensor
-  product is the external product of the class functions of the factors.
-* `Representation.characterPairing_externalTensor`: the character pairing of external tensor
-  products is the product of the pairings of the factors.
-* `Representation.existsUnique_nonempty_equiv_externalTensor`: every irreducible representation
-  of `G × H` is the external tensor product of the irreducible models in a unique pair of rows.
-* `TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm` and
-  `TauCeti.nonempty_equiv_irreducibleRepresentation_irreducibleIndexProdEquiv_symm`: the row of
-  `(i, j)` carries the product character, afforded by the external tensor product of the
-  representations in the rows `i` and `j`.
-* `TauCeti.characterDegree_irreducibleIndexProdEquiv_symm` and `TauCeti.characterDegree_prod`:
-  degrees multiply.
-* `TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm_eq_one_iff`: the trivial character
-  of `G × H` is the row of the pair of trivial rows.
-* `TauCeti.submatrix_characterTable_prod` and `TauCeti.reindex_characterTable_prod`: the
-  character table of `G × H` is the Kronecker product of the tables of `G` and `H`.
-* `TauCeti.inv_natCard_mul_sum_mul_apply_mem_virtualCharacters`: pairing a virtual character of
-  `G × H` in the first variable with an irreducible character of `G` leaves a virtual character
-  of `H`.
-* `FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`: pairing a character of `G × H` in
-  the first variable with an irreducible character of `G` leaves a character of `H`.
+* {forward}`TauCeti.ClassFunction.ofCharacter_externalTensor`: the class function of an external
+  tensor product is the external product of the class functions of the factors.
+* {forward}`Representation.characterPairing_externalTensor`: the character pairing of external
+  tensor products is the product of the pairings of the factors.
+* {forward}`Representation.existsUnique_nonempty_equiv_externalTensor`: every irreducible
+  representation of $`G \times H` is the external tensor product of the irreducible models in a
+  unique pair of rows.
+* {forward}`TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm` and
+  {forward}`TauCeti.nonempty_equiv_irreducibleRepresentation_irreducibleIndexProdEquiv_symm`: the
+  row of $`(i, j)` carries the product character, afforded by the external tensor product of the
+  representations in the rows $`i` and $`j`.
+* {forward}`TauCeti.characterDegree_irreducibleIndexProdEquiv_symm` and
+  {forward}`TauCeti.characterDegree_prod`: degrees multiply.
+* {forward}`TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm_eq_one_iff`: the trivial
+  character of $`G \times H` is the row of the pair of trivial rows.
+* {forward}`TauCeti.submatrix_characterTable_prod` and
+  {forward}`TauCeti.reindex_characterTable_prod`: the character table of $`G \times H` is the
+  Kronecker product of the tables of $`G` and $`H`.
+* {forward}`TauCeti.inv_natCard_mul_sum_mul_apply_mem_virtualCharacters`: pairing a virtual
+  character of $`G \times H` in the first variable with an irreducible character of $`G` leaves a
+  virtual character of $`H`.
+* {forward}`FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`: pairing a character of
+  $`G \times H` in the first variable with an irreducible character of $`G` leaves a character of
+  $`H`.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, Exercise 2.36, with the
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, Exercise 2.36, with the
   uniqueness of the factors from Theorem 2.12.
 -/
 
@@ -173,8 +179,8 @@ open scoped Kronecker
 variable (k : Type*) {G H : Type*} [Field k] [Group G] [Group H]
   [IsAlgClosed k] [Invertible (Nat.card G : k)] [Invertible (Nat.card H : k)]
 
-/-- The product of the `i`-th irreducible character of `G` and the `j`-th one of `H` is an
-irreducible character of `G × H`, that of the external tensor product. -/
+/-- The product of the {lean}`i`-th irreducible character of {lean}`G` and the {lean}`j`-th one of
+{lean}`H` is an irreducible character of $`G \times H`, that of the external tensor product. -/
 private theorem mul_irreducibleCharacter_mem (i : Fin (Nat.card (ConjClasses G)))
     (j : Fin (Nat.card (ConjClasses H))) :
     (fun x : G × H => irreducibleCharacter k i x.1 * irreducibleCharacter k j x.2) ∈
@@ -207,10 +213,10 @@ private theorem injective_mul_irreducibleCharacter :
 
 variable (G H)
 
-/-- **The rows of the character table of `G × H` are the pairs of rows of the two tables.** The
-row of the pair `(i, j)` is the irreducible character `(g, h) ↦ χᵢ(g) χⱼ(h)` of the external
-tensor product of the `i`-th irreducible of `G` and the `j`-th irreducible of `H`
-(`TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm`). -/
+/-- *The rows of the character table of $`G \times H` are the pairs of rows of the two tables.* The
+row of the pair $`(i, j)` is the irreducible character $`(g, h) \mapsto \chi_i(g) \chi_j(h)` of the
+external tensor product of the $`i`-th irreducible of {lean}`G` and the $`j`-th irreducible of
+{lean}`H` ({forward}`TauCeti.irreducibleCharacter_irreducibleIndexProdEquiv_symm`). -/
 noncomputable def irreducibleIndexProdEquiv :
     Fin (Nat.card (ConjClasses (G × H))) ≃
       Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H)) :=
@@ -224,8 +230,8 @@ noncomputable def irreducibleIndexProdEquiv :
 
 variable {G H}
 
-/-- The irreducible character in the row of the pair `(i, j)` is the product of the `i`-th
-irreducible character of `G` and the `j`-th one of `H`. -/
+/-- The irreducible character in the row of the pair $`(i, j)` is the product of the $`i`-th
+irreducible character of {lean}`G` and the $`j`-th one of {lean}`H`. -/
 @[simp]
 theorem irreducibleCharacter_irreducibleIndexProdEquiv_symm
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H))) (x : G × H) :
@@ -233,14 +239,14 @@ theorem irreducibleCharacter_irreducibleIndexProdEquiv_symm
       irreducibleCharacter k q.1 x.1 * irreducibleCharacter k q.2 x.2 := by
   simp [irreducibleIndexProdEquiv, ← coe_finEquivIrreducibleCharacters_apply]
 
-/-- Every irreducible character of `G × H` is the product of the irreducible characters of `G`
-and `H` in the rows of its pair of indices. -/
+/-- Every irreducible character of $`G \times H` is the product of the irreducible characters of
+{lean}`G` and {lean}`H` in the rows of its pair of indices. -/
 theorem irreducibleCharacter_prod_apply (p : Fin (Nat.card (ConjClasses (G × H)))) (x : G × H) :
     irreducibleCharacter k p x = irreducibleCharacter k (irreducibleIndexProdEquiv k G H p).1 x.1 *
       irreducibleCharacter k (irreducibleIndexProdEquiv k G H p).2 x.2 := by
   rw [← irreducibleCharacter_irreducibleIndexProdEquiv_symm, Equiv.symm_apply_apply]
 
-/-- The pair of indices of a row of the character table of `G × H` is characterized by its
+/-- The pair of indices of a row of the character table of $`G \times H` is characterized by its
 character. -/
 theorem irreducibleIndexProdEquiv_eq_iff (p : Fin (Nat.card (ConjClasses (G × H))))
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H))) :
@@ -250,8 +256,8 @@ theorem irreducibleIndexProdEquiv_eq_iff (p : Fin (Nat.card (ConjClasses (G × H
   rw [← Equiv.eq_symm_apply, ← (irreducibleCharacter_injective k).eq_iff]
   exact Eq.congr_right (funext fun x => irreducibleCharacter_irreducibleIndexProdEquiv_symm k _ x)
 
-/-- **The representation in the row of the pair `(i, j)` is the external tensor product** of the
-representations in the rows `i` and `j`, up to equivalence. -/
+/-- *The representation in the row of the pair $`(i, j)` is the external tensor product* of the
+representations in the rows $`i` and $`j`, up to equivalence. -/
 theorem nonempty_equiv_irreducibleRepresentation_irreducibleIndexProdEquiv_symm
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H))) :
     Nonempty ((irreducibleRepresentation k ((irreducibleIndexProdEquiv k G H).symm q)).Equiv
@@ -261,7 +267,7 @@ theorem nonempty_equiv_irreducibleRepresentation_irreducibleIndexProdEquiv_symm
   refine Representation.nonempty_equiv_of_character_eq_of_isIrreducible _ _ (funext fun x => ?_)
   simp
 
-/-- The pair of indices of a row of the character table of `G × H` is the unique pair whose
+/-- The pair of indices of a row of the character table of $`G \times H` is the unique pair whose
 external tensor product is equivalent to the representation in that row. -/
 theorem irreducibleIndexProdEquiv_eq_iff_nonempty_equiv
     (p : Fin (Nat.card (ConjClasses (G × H))))
@@ -275,16 +281,17 @@ theorem irreducibleIndexProdEquiv_eq_iff_nonempty_equiv
   · rw [← character_irreducibleRepresentation, Representation.char_iso e]
     exact funext fun x => by simp
 
-/-- Every representation in a row of the character table of `G × H` is equivalent to the external
-tensor product of the representations of `G` and `H` in the rows of its pair of indices. -/
+/-- Every representation in a row of the character table of $`G \times H` is equivalent to the
+external tensor product of the representations of {lean}`G` and {lean}`H` in the rows of its pair of
+indices. -/
 theorem nonempty_equiv_irreducibleRepresentation_prod (p : Fin (Nat.card (ConjClasses (G × H)))) :
     Nonempty ((irreducibleRepresentation k p).Equiv
       ((irreducibleRepresentation k (irreducibleIndexProdEquiv k G H p).1).externalTensor
         (irreducibleRepresentation k (irreducibleIndexProdEquiv k G H p).2))) :=
   (irreducibleIndexProdEquiv_eq_iff_nonempty_equiv k p _).1 rfl
 
-/-- **Degrees multiply**: the degree in the row of the pair `(i, j)` is the product of the degrees
-in the rows `i` and `j`. -/
+/-- *Degrees multiply*: the degree in the row of the pair $`(i, j)` is the product of the degrees
+in the rows $`i` and $`j`. -/
 @[simp]
 theorem characterDegree_irreducibleIndexProdEquiv_symm
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H))) :
@@ -293,15 +300,15 @@ theorem characterDegree_irreducibleIndexProdEquiv_symm
   obtain ⟨e⟩ := nonempty_equiv_irreducibleRepresentation_irreducibleIndexProdEquiv_symm k q
   simpa using e.toLinearEquiv.finrank_eq
 
-/-- Every degree of `G × H` is the product of the degrees of `G` and `H` in the rows of its pair
-of indices. -/
+/-- Every degree of $`G \times H` is the product of the degrees of {lean}`G` and {lean}`H` in the
+rows of its pair of indices. -/
 theorem characterDegree_prod (p : Fin (Nat.card (ConjClasses (G × H)))) :
     characterDegree k p = characterDegree k (irreducibleIndexProdEquiv k G H p).1 *
       characterDegree k (irreducibleIndexProdEquiv k G H p).2 := by
   rw [← characterDegree_irreducibleIndexProdEquiv_symm, Equiv.symm_apply_apply]
 
-/-- **The trivial character of `G × H` sits in the row of the pair of trivial rows**: the row of
-`(i, j)` is the trivial character exactly when the rows `i` and `j` are. -/
+/-- *The trivial character of $`G \times H` sits in the row of the pair of trivial rows*: the row of
+$`(i, j)` is the trivial character exactly when the rows $`i` and $`j` are. -/
 @[simp]
 theorem irreducibleCharacter_irreducibleIndexProdEquiv_symm_eq_one_iff
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H))) :
@@ -320,7 +327,7 @@ theorem irreducibleCharacter_irreducibleIndexProdEquiv_symm_eq_one_iff
   · rintro ⟨hi, hj⟩
     exact funext fun x => by simp [hi, hj]
 
-/-- A row of the character table of `G × H` is the trivial character exactly when the rows of
+/-- A row of the character table of $`G \times H` is the trivial character exactly when the rows of
 its pair of indices are. -/
 theorem irreducibleCharacter_prod_eq_one_iff (p : Fin (Nat.card (ConjClasses (G × H)))) :
     irreducibleCharacter k p = (fun _ => 1) ↔
@@ -328,8 +335,9 @@ theorem irreducibleCharacter_prod_eq_one_iff (p : Fin (Nat.card (ConjClasses (G 
         irreducibleCharacter k (irreducibleIndexProdEquiv k G H p).2 = (fun _ => 1) := by
   rw [← irreducibleCharacter_irreducibleIndexProdEquiv_symm_eq_one_iff, Equiv.symm_apply_apply]
 
-/-- The entry of the character table of `G × H` in the row of the pair `(i, j)` and the column of
-the pair of classes `(C, D)` is the product of the corresponding entries of the two tables. -/
+/-- The entry of the character table of $`G \times H` in the row of the pair $`(i, j)` and the
+column of the pair of classes $`(C, D)` is the product of the corresponding entries of the two
+tables. -/
 @[simp]
 theorem characterTable_irreducibleIndexProdEquiv_symm_prodEquiv_symm
     (q : Fin (Nat.card (ConjClasses G)) × Fin (Nat.card (ConjClasses H)))
@@ -342,8 +350,9 @@ theorem characterTable_irreducibleIndexProdEquiv_symm_prodEquiv_symm
   obtain ⟨h, rfl⟩ := ConjClasses.mk_surjective D
   simp
 
-/-- Every entry of the character table of `G × H` is the product of the entries of the tables of
-`G` and `H` in the rows of its pair of indices and the columns of its pair of classes. -/
+/-- Every entry of the character table of $`G \times H` is the product of the entries of the tables
+of {lean}`G` and {lean}`H` in the rows of its pair of indices and the columns of its pair of
+classes. -/
 theorem characterTable_prod_apply (p : Fin (Nat.card (ConjClasses (G × H))))
     (C : ConjClasses (G × H)) :
     characterTable k (G × H) p C =
@@ -355,8 +364,8 @@ theorem characterTable_prod_apply (p : Fin (Nat.card (ConjClasses (G × H))))
 
 variable (G H)
 
-/-- The character table of `G × H`, with its rows and columns relabelled by pairs of rows and
-pairs of conjugacy classes, is the Kronecker product of the tables of `G` and `H`. -/
+/-- The character table of $`G \times H`, with its rows and columns relabelled by pairs of rows and
+pairs of conjugacy classes, is the Kronecker product of the tables of {lean}`G` and {lean}`H`. -/
 @[simp]
 theorem submatrix_characterTable_prod :
     (characterTable k (G × H)).submatrix (irreducibleIndexProdEquiv k G H).symm
@@ -365,9 +374,9 @@ theorem submatrix_characterTable_prod :
   ext ⟨i, j⟩ ⟨C, D⟩
   simp
 
-/-- **The character table of `G × H` is the Kronecker product of the tables of `G` and `H`**,
-once its rows are indexed by pairs of rows (`TauCeti.irreducibleIndexProdEquiv`) and its columns
-by pairs of conjugacy classes (`ConjClasses.prodEquiv`). -/
+/-- *The character table of $`G \times H` is the Kronecker product of the tables of {lean}`G` and
+{lean}`H`*, once its rows are indexed by pairs of rows ({name}`TauCeti.irreducibleIndexProdEquiv`)
+and its columns by pairs of conjugacy classes ({name}`ConjClasses.prodEquiv`). -/
 theorem reindex_characterTable_prod :
     Matrix.reindex (irreducibleIndexProdEquiv k G H) (ConjClasses.prodEquiv G H)
         (characterTable k (G × H)) =
@@ -384,8 +393,9 @@ variable {k G H : Type*} [Field k] [IsAlgClosed k] [CharZero k] [Group G] [Group
   [Finite H]
 
 open scoped Classical in
-/-- Pairing an irreducible character `χ × μ` of `G × H` in the first variable with an irreducible
-character `β` of `G` gives `μ` when `χ = β` and `0` otherwise. -/
+/-- Pairing an irreducible character $`\chi \times \mu` of $`G \times H` in the first variable with
+an irreducible character $`\beta` of {lean}`G` gives $`\mu` when $`\chi = \beta` and $`0` otherwise.
+-/
 private theorem inv_natCard_mul_sum_mul_irreducibleCharacter_apply
     (i : Fin (Nat.card (ConjClasses G))) (p : Fin (Nat.card (ConjClasses (G × H)))) :
     (fun h => (Nat.card G : k)⁻¹ * ∑ g, irreducibleCharacter k i g *
@@ -399,11 +409,11 @@ private theorem inv_natCard_mul_sum_mul_irreducibleCharacter_apply
   rw [Finset.sum_congr rfl fun g _ => (mul_assoc _ _ _).symm, ← Finset.sum_mul, hsum]
   split_ifs <;> simp
 
-/-- **Pairing in the first variable preserves virtual characters.** For a virtual character `Φ` of
-`G × H` and an irreducible character `β` of `G`, the function
-`h ↦ |G|⁻¹ ∑ g, β g Φ (g⁻¹, h)`, the character pairing of `β` with `Φ (·, h)`, is a virtual
-character of `H`. For a genuine character `Φ` it is a genuine character, by
-`FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`. -/
+/-- *Pairing in the first variable preserves virtual characters.* For a virtual character {lean}`Φ`
+of $`G \times H` and an irreducible character {lean}`β` of {lean}`G`, the function
+$`h \mapsto |G|^{-1} \sum_{g} \beta(g) \Phi(g^{-1}, h)`, the character pairing of {lean}`β` with
+$`\Phi (\cdot, h)`, is a virtual character of {lean}`H`. For a genuine character {lean}`Φ` it is a
+genuine character, by {forward}`FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply`. -/
 theorem inv_natCard_mul_sum_mul_apply_mem_virtualCharacters {Φ : G × H → k}
     (hΦ : Φ ∈ virtualCharacters k (G × H)) {β : G → k} (hβ : β ∈ irreducibleCharacters k G) :
     (fun h => (Nat.card G : k)⁻¹ * ∑ g, β g * Φ (g⁻¹, h)) ∈ virtualCharacters k H := by
@@ -431,9 +441,10 @@ theorem inv_natCard_mul_sum_mul_apply_mem_virtualCharacters {Φ : G × H → k}
   · exact irreducibleCharacter_mem_virtualCharacters _
   · exact zero_mem _
 
-/-- **Pairing in the first variable preserves characters.** For a representation `V` of `G × H`
-and an irreducible character `β` of `G`, the function `h ↦ |G|⁻¹ ∑ g, β g χ_V (g⁻¹, h)` is the
-character of a representation of `H` (mathematically, of the multiplicity space of `β` in `V`). -/
+/-- *Pairing in the first variable preserves characters.* For a representation {lean}`V` of
+$`G \times H` and an irreducible character {lean}`β` of {lean}`G`, the function
+$`h \mapsto |G|^{-1} \sum_{g} \beta(g) \chi_V(g^{-1}, h)` is the character of a representation of
+{lean}`H` (mathematically, of the multiplicity space of {lean}`β` in {lean}`V`). -/
 theorem _root_.FDRep.exists_character_eq_inv_natCard_mul_sum_mul_apply (V : FDRep k (G × H))
     {β : G → k} (hβ : β ∈ irreducibleCharacters k G) :
     ∃ W : FDRep k H,

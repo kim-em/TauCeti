@@ -11,49 +11,53 @@ import TauCeti.LinearAlgebra.Eigenspace.DiagonalBasis
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Frobenius
 import TauCeti.LinearAlgebra.Matrix.Charpoly.Newton
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recognition by Brauer characters
 
-Let `k` be a field of characteristic `p` containing a primitive `m`-th root of unity, `G` a finite
-group in which the order of every `p`-regular element divides `m`, and
-`τ : rootsOfUnity m k ≃* rootsOfUnity m L` an identification with the `m`-th roots of unity of a
-field `L` of characteristic zero (for instance `L = ℂ`). Two finite-dimensional representations of
-`G` over `k` have the same Brauer character exactly when they have the same composition factors
-with multiplicity, that is, equivalent semisimplifications
-(`Representation.nonempty_equiv_semisimplification_iff_brauerCharacter_eq`), and a semisimple
-representation is determined up to equivalence by its Brauer character
-(`Representation.nonempty_equiv_of_brauerCharacter_eq_of_isSemisimpleRepresentation`). The field
-`k` need not be algebraically closed.
+Let $`k` be a field of characteristic $`p` containing a primitive $`m`-th root of unity, $`G` a
+finite group in which the order of every $`p`-regular element divides $`m`, and
+$`\tau : \operatorname{rootsOfUnity}(m, k) \simeq_{*} \operatorname{rootsOfUnity}(m, L)` an
+identification with the $`m`-th roots of unity of a field $`L` of characteristic zero (for instance
+$`L = \mathbb{C}`). Two finite-dimensional representations of $`G` over $`k` have the same Brauer
+character exactly when they have the same composition factors with multiplicity, that is, equivalent
+semisimplifications
+({forward}`Representation.nonempty_equiv_semisimplification_iff_brauerCharacter_eq`), and a
+semisimple representation is determined up to equivalence by its Brauer character
+({forward}`Representation.nonempty_equiv_of_brauerCharacter_eq_of_isSemisimpleRepresentation`). The
+field $`k` need not be algebraically closed.
 
 The proof reduces to the Brauer–Nesbitt theorem
-(`Representation.nonempty_equiv_semisimplification_iff_charpoly_eq`) by showing that the Brauer
-character determines the characteristic polynomial at every element
-(`Representation.charpoly_eq_of_brauerCharacter_eq`).
+({name}`Representation.nonempty_equiv_semisimplification_iff_charpoly_eq`) by showing that the
+Brauer character determines the characteristic polynomial at every element
+({forward}`Representation.charpoly_eq_of_brauerCharacter_eq`).
 
-* At a `p`-regular `g`, `ρ g` is diagonal in some basis with `m`-th roots of unity `dᵢ` on the
-  diagonal, so the Brauer character at `g ^ j` is the power sum `∑ᵢ τ(dᵢ) ^ j`. In characteristic
-  zero the power sums determine the multiset of the `τ(dᵢ)` (Newton's identities, through
-  `Matrix.charpoly_eq_of_trace_pow_eq`), hence the multiset of the `dᵢ`, which are the roots of the
-  characteristic polynomial of `ρ g`.
-* An arbitrary `g` has a power `g ^ (p ^ a)` that is `p`-regular, and in characteristic `p` the
-  characteristic polynomial of `(ρ g) ^ (p ^ a)` determines that of `ρ g`
-  (`LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`).
+* At a $`p`-regular $`g`, $`\rho g` is diagonal in some basis with $`m`-th roots of unity $`d_i` on
+  the diagonal, so the Brauer character at $`g^j` is the power sum $`\sum_i \tau(d_i)^j`. In
+  characteristic zero the power sums determine the multiset of the $`\tau(d_i)` (Newton's
+  identities, through {name}`Matrix.charpoly_eq_of_trace_pow_eq`), hence the multiset of the $`d_i`,
+  which are the roots of the characteristic polynomial of $`\rho g`.
+* An arbitrary $`g` has a power $`g^{p^a}` that is $`p`-regular, and in characteristic $`p` the
+  characteristic polynomial of $`(\rho g)^{p^a}` determines that of $`\rho g`
+  ({name}`LinearMap.charpoly_eq_of_charpoly_pow_char_pow_eq`).
 
 ## Main results
 
-* `Representation.charpoly_eq_of_forall_brauerCharacter_pow_eq`: at a `p`-regular `g`, the Brauer
-  character on the powers of `g` determines the characteristic polynomial of `ρ g`.
-* `Representation.charpoly_eq_of_brauerCharacter_eq`: the Brauer character determines the
+* {forward}`Representation.charpoly_eq_of_forall_brauerCharacter_pow_eq`: at a $`p`-regular $`g`,
+  the Brauer character on the powers of $`g` determines the characteristic polynomial of $`\rho g`.
+* {forward}`Representation.charpoly_eq_of_brauerCharacter_eq`: the Brauer character determines the
   characteristic polynomial at every element.
-* `Representation.nonempty_equiv_semisimplification_iff_brauerCharacter_eq`: **recognition of
-  composition factors.** Equal Brauer characters if and only if equivalent semisimplifications.
-* `Representation.nonempty_equiv_of_brauerCharacter_eq_of_isSemisimpleRepresentation`: a
+* {forward}`Representation.nonempty_equiv_semisimplification_iff_brauerCharacter_eq`: *recognition
+  of composition factors.* Equal Brauer characters if and only if equivalent semisimplifications.
+* {forward}`Representation.nonempty_equiv_of_brauerCharacter_eq_of_isSemisimpleRepresentation`: a
   semisimple representation is determined by its Brauer character.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   Theorem 10.2.2, p. 176.
 -/
 
@@ -72,8 +76,9 @@ variable {k L G V W : Type*} [Field k] [Field L] [CharZero L] {m : ℕ} [NeZero 
   {σ : Representation k G W}
 
 omit [CharZero L] in
-/-- If `ρ g` is diagonal in the basis `b` with `m`-th roots of unity `d i` on the diagonal, the
-Brauer character at a `p`-regular power `g ^ j` is the power sum `∑ i, τ(d i) ^ j`. -/
+/-- If {lean}`ρ g` is diagonal in the basis {lean}`b` with {lean}`m`-th roots of unity $`d(i)` on
+the diagonal, the Brauer character at a {lean}`p`-regular power $`g^j` is the power sum
+$`\sum_i \tau(d(i))^j`. -/
 private theorem brauerCharacter_pow_eq_sum {g : G} (hg : p.Coprime (orderOf g)) {ι : Type*}
     [Fintype ι] (b : Basis ι k V) {d : ι → k} (hb : ∀ i, ρ g (b i) = d i • b i)
     (hd : ∀ i, d i ^ m = 1) (j : ℕ) :
@@ -86,10 +91,11 @@ private theorem brauerCharacter_pow_eq_sum {g : G} (hg : p.Coprime (orderOf g)) 
     (hg.coprime_dvd_right (orderOf_pow_dvd j)) b hbj]
   exact Finset.sum_congr rfl fun i _ ↦ rootsOfUnityLift_pow τ (hd i) j
 
-/-- **The Brauer character on the powers of a `p`-regular element determines its characteristic
-polynomial.** If `k` contains a primitive `m`-th root of unity, the order of `g` is prime to `p`
-and divides `m`, and `ρ` and `σ` have the same Brauer character at every power of `g`, then `ρ g`
-and `σ g` have the same characteristic polynomial. -/
+/-- *The Brauer character on the powers of a {lean}`p`-regular element determines its characteristic
+polynomial.* If {lean}`k` contains a primitive {lean}`m`-th root of unity, the order of {lean}`g` is
+prime to {lean}`p` and divides {lean}`m`, and {lean}`ρ` and {lean}`σ` have the same Brauer character
+at every power of {lean}`g`, then {lean}`ρ g` and {lean}`σ g` have the same characteristic
+polynomial. -/
 theorem charpoly_eq_of_forall_brauerCharacter_pow_eq [HasEnoughRootsOfUnity k m] {g : G}
     (hg : p.Coprime (orderOf g)) (hgm : orderOf g ∣ m)
     (h : ∀ j, ρ.brauerCharacter p τ (g ^ j) = σ.brauerCharacter p τ (g ^ j)) :
@@ -122,10 +128,11 @@ theorem charpoly_eq_of_forall_brauerCharacter_pow_eq [HasEnoughRootsOfUnity k m]
   have := congrArg (fun s ↦ (s.map fun x ↦ X - C x).prod) hd_eq
   simpa only [Finset.prod_eq_multiset_prod, Multiset.map_map, Function.comp_def] using this
 
-/-- **The Brauer character determines the characteristic polynomials.** Let `k` be a field of
-characteristic `p` containing a primitive `m`-th root of unity, and `G` a finite group in which
-the order of every `p`-regular element divides `m`. Two finite-dimensional representations with
-the same Brauer character have the same characteristic polynomial at every element of `G`. -/
+/-- *The Brauer character determines the characteristic polynomials.* Let {lean}`k` be a field of
+characteristic {lean}`p` containing a primitive {lean}`m`-th root of unity, and {lean}`G` a finite
+group in which the order of every {lean}`p`-regular element divides {lean}`m`. Two
+finite-dimensional representations with the same Brauer character have the same characteristic
+polynomial at every element of {lean}`G`. -/
 theorem charpoly_eq_of_brauerCharacter_eq [Finite G] [Fact p.Prime] [CharP k p]
     [HasEnoughRootsOfUnity k m] (hdvd : ∀ g : G, p.Coprime (orderOf g) → orderOf g ∣ m)
     (h : ρ.brauerCharacter p τ = σ.brauerCharacter p τ) (g : G) :
@@ -143,11 +150,12 @@ theorem charpoly_eq_of_brauerCharacter_eq [Finite G] [Fact p.Prime] [CharP k p]
   exact charpoly_eq_of_forall_brauerCharacter_pow_eq p τ hcop (hdvd _ hcop)
     fun j ↦ congrFun h _
 
-/-- **Recognition of composition factors by Brauer characters.** Let `k` be a field of
-characteristic `p` containing a primitive `m`-th root of unity, and `G` a finite group in which
-the order of every `p`-regular element divides `m`. Two finite-dimensional representations of `G`
-over `k` have the same Brauer character if and only if they have the same composition factors with
-multiplicity, that is, equivalent semisimplifications. -/
+/-- *Recognition of composition factors by Brauer characters.* Let {lean}`k` be a field of
+characteristic {lean}`p` containing a primitive {lean}`m`-th root of unity, and {lean}`G` a finite
+group in which the order of every {lean}`p`-regular element divides {lean}`m`. Two
+finite-dimensional representations of {lean}`G` over {lean}`k` have the same Brauer character if and
+only if they have the same composition factors with multiplicity, that is, equivalent
+semisimplifications. -/
 theorem nonempty_equiv_semisimplification_iff_brauerCharacter_eq [Finite G] [Fact p.Prime]
     [CharP k p] [HasEnoughRootsOfUnity k m]
     (hdvd : ∀ g : G, p.Coprime (orderOf g) → orderOf g ∣ m) :
@@ -159,10 +167,11 @@ theorem nonempty_equiv_semisimplification_iff_brauerCharacter_eq [Finite G] [Fac
   · rw [brauerCharacter_of_coprime p τ _ hg, brauerCharacter_of_coprime p τ _ hg, h g]
   · rw [brauerCharacter_of_not_coprime p τ _ hg, brauerCharacter_of_not_coprime p τ _ hg]
 
-/-- **A semisimple representation is determined by its Brauer character.** Let `k` be a field of
-characteristic `p` containing a primitive `m`-th root of unity, and `G` a finite group in which
-the order of every `p`-regular element divides `m`. Two finite-dimensional semisimple
-representations of `G` over `k` with the same Brauer character are equivalent. -/
+/-- *A semisimple representation is determined by its Brauer character.* Let {lean}`k` be a field of
+characteristic {lean}`p` containing a primitive {lean}`m`-th root of unity, and {lean}`G` a finite
+group in which the order of every {lean}`p`-regular element divides {lean}`m`. Two
+finite-dimensional semisimple representations of {lean}`G` over {lean}`k` with the same Brauer
+character are equivalent. -/
 theorem nonempty_equiv_of_brauerCharacter_eq_of_isSemisimpleRepresentation [Finite G]
     [Fact p.Prime] [CharP k p] [HasEnoughRootsOfUnity k m]
     (hdvd : ∀ g : G, p.Coprime (orderOf g) → orderOf g ∣ m) [ρ.IsSemisimpleRepresentation]

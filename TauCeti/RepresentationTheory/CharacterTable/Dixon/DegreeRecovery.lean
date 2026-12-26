@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ExactChecker
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Executable degree recovery from exact central characters
@@ -14,20 +17,22 @@ The positive degree belonging to a central-character row is determined by its we
 Hermitian norm. Clearing the class-size denominators makes this calculation executable in
 the coefficient semiring itself, including the integers and exact cyclotomic integers.
 
-`clearedClassRowNorm` multiplies the usual norm by the product of all class sizes.
-`recoverCharacterDegree?` tests positive divisors of the group order against the resulting
-degree-square equation. It returns `none` if no degree passes. Over a coefficient semiring
-admitting a homomorphism to a characteristic-zero domain, at most one degree passes.
-For every certified exact character table, recovery returns its degree on each row.
+{forward (full := TauCeti.ClassData.clearedClassRowNorm)}`clearedClassRowNorm` multiplies the usual
+norm by the product of all class sizes.
+{forward (full := TauCeti.ClassData.recoverCharacterDegree?)}`recoverCharacterDegree?` tests
+positive divisors of the group order against the resulting degree-square equation. It returns
+{name}`none` if no degree passes. Over a coefficient semiring admitting a homomorphism to a
+characteristic-zero domain, at most one degree passes. For every certified exact character table,
+recovery returns its degree on each row.
 
 This allows the Dixon--Schneider conversion from central to ordinary characters to recover
 degrees independently, instead of enumerating vectors of possible degrees.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numer. Math. **10** (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numer. Math. *10* (1967),
   446–450.
-* I. M. Isaacs, *Character Theory of Finite Groups*, Chapter 3, for recovery of character
+* I. M. Isaacs, _Character Theory of Finite Groups_, Chapter 3, for recovery of character
   degrees from central characters and row orthogonality.
 -/
 
@@ -39,7 +44,7 @@ variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 variable (d : ClassData G) {R : Type*} [CommSemiring R]
 
 /-- The weighted Hermitian norm of a numbered row, with all class-size denominators cleared
-by their product. The coefficient of coordinate `k` is the product of the other class sizes. -/
+by their product. The coefficient of coordinate $`k` is the product of the other class sizes. -/
 def clearedClassRowNorm (conj : R → R) (row : Fin d.numClasses → R) : R :=
   ∑ k, (∏ j ∈ Finset.univ.erase k, (d.classFinset j).card : ℕ) * row k * conj (row k)
 
@@ -140,7 +145,7 @@ private theorem degree_eq_of_norm_eq {K : Type*} [CommSemiring K] [IsDomain K] [
     exact_mod_cast mul_right_cancel₀ hnorm (hm'.trans hn'.symm)
   exact Nat.pow_left_injective (by decide : 2 ≠ 0) hsq
 
-/-- Recovery succeeds with `n` exactly when `n` is a positive divisor of the group order
+/-- Recovery succeeds with {lean}`n` exactly when {lean}`n` is a positive divisor of the group order
 satisfying the degree-square equation. A homomorphism to a characteristic-zero domain ensures
 that no competing natural degree can satisfy it. -/
 theorem recoverCharacterDegree?_eq_some_iff [DecidableEq R]

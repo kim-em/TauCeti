@@ -10,18 +10,21 @@ public import TauCeti.QuantumGroups.QuantumInteger.RootOfUnity
 
 import Mathlib.Algebra.Field.ZMod
 
+set_option doc.verso true
+
 /-!
 # Quantum order and multiplicative order
 
-For a unit `u ≠ ±1` in a commutative ring without zero divisors, the vanishing indices of
-`qInt R (u + u⁻¹)` are exactly the multiples of `orderOf (u ^ 2)`. Consequently the quantum
-order of `u + u⁻¹` is `orderOf (u ^ 2)` when `u` has finite order, and is infinite otherwise.
-In particular, a unit of even order `2ℓ` gives quantum order `ℓ`, whereas a unit of odd
-order `ℓ` gives quantum order `ℓ`. This distinction translates root-of-unity hypotheses
-into the first-vanishing-index hypotheses used for Jones–Wenzl projections.
+For a unit $`u \ne \pm1` in a commutative ring without zero divisors, the vanishing indices of
+$`\operatorname{qInt}(R, u + u^{-1})` are exactly the multiples of $`\operatorname{orderOf}(u^2)`.
+Consequently the quantum order of $`u + u^{-1}` is $`\operatorname{orderOf}(u^2)` when $`u` has
+finite order, and is infinite otherwise. In particular, a unit of even order $`2\mathcal{l}` gives
+quantum order $`\mathcal{l}`, whereas a unit of odd order $`\mathcal{l}` gives quantum order
+$`\mathcal{l}`. This distinction translates root-of-unity hypotheses into the first-vanishing-index
+hypotheses used for Jones–Wenzl projections.
 
-These comparisons hold in positive characteristic too, provided `u ≠ ±1`. At the excluded
-units, the evaluations at `±2` are instead governed by the characteristic of the ring.
+These comparisons hold in positive characteristic too, provided $`u \ne \pm1`. At the excluded
+units, the evaluations at $`\pm2` are instead governed by the characteristic of the ring.
 
 ## References
 
@@ -35,7 +38,7 @@ namespace TauCeti
 
 variable {R : Type*} [CommRing R] [NoZeroDivisors R] {u : Rˣ}
 
-/-- For a finite-order unit other than `±1`, the quantum order is the multiplicative order
+/-- For a finite-order unit other than $`\pm1`, the quantum order is the multiplicative order
 of its square. -/
 theorem quantumOrder_add_inv_eq_orderOf_sq (hu₁ : u ≠ 1) (hu₂ : u ≠ -1)
     (hu : IsOfFinOrder u) :
@@ -47,7 +50,7 @@ theorem quantumOrder_add_inv_eq_orderOf_sq (hu₁ : u ≠ 1) (hu₂ : u ≠ -1)
     have hd := (qInt_add_inv_eq_zero_iff_orderOf_sq_dvd hu₁ hu₂ k).mp hz
     exact (not_le_of_gt hkl) (Nat.le_of_dvd hk hd)
 
-/-- Away from `±1`, the quantum order is infinite exactly when the unit has infinite
+/-- Away from $`\pm1`, the quantum order is infinite exactly when the unit has infinite
 multiplicative order. -/
 theorem quantumOrder_add_inv_eq_top_iff (hu₁ : u ≠ 1) (hu₂ : u ≠ -1) :
     quantumOrder ((u : R) + ↑u⁻¹) = ⊤ ↔ ¬ IsOfFinOrder u := by
@@ -60,14 +63,14 @@ theorem quantumOrder_add_inv_eq_top_iff (hu₁ : u ≠ 1) (hu₂ : u ≠ -1) :
     have hp := pow_two_mul_eq_one_of_qInt_add_inv_eq_zero hz
     exact hu ((isOfFinOrder_iff_pow_eq_one).mpr ⟨2 * n, by omega, hp⟩)
 
-/-- In the finite-order case, the quantum order is the order of `u` divided by its gcd
+/-- In the finite-order case, the quantum order is the order of {lean}`u` divided by its gcd
 with two. No characteristic-zero assumption is needed. -/
 theorem quantumOrder_add_inv_eq_div_gcd (hu₁ : u ≠ 1) (hu₂ : u ≠ -1)
     (hu : IsOfFinOrder u) :
     quantumOrder ((u : R) + ↑u⁻¹) = (orderOf u / (orderOf u).gcd 2 : ℕ) := by
   rw [quantumOrder_add_inv_eq_orderOf_sq hu₁ hu₂ hu, orderOf_pow' _ (by decide : 2 ≠ 0)]
 
-/-- A unit of even finite order `2ℓ`, other than `-1`, gives quantum order `ℓ`. -/
+/-- A unit of even finite order $`2\mathcal{l}`, other than $`-1`, gives quantum order {lean}`ℓ`. -/
 theorem quantumOrder_add_inv_of_orderOf_eq_two_mul (hu₂ : u ≠ -1)
     {ℓ : ℕ} (hℓ : 0 < ℓ) (hu : orderOf u = 2 * ℓ) :
     quantumOrder ((u : R) + ↑u⁻¹) = ℓ := by
@@ -79,7 +82,7 @@ theorem quantumOrder_add_inv_of_orderOf_eq_two_mul (hu₂ : u ≠ -1)
   rw [quantumOrder_add_inv_eq_orderOf_sq hu₁ hu₂ hfin,
     orderOf_pow_of_dvd (by decide : 2 ≠ 0) (by simp [hu]), hu, Nat.mul_div_right _ (by decide)]
 
-/-- A unit of odd finite order, other than `1`, gives the same quantum order. -/
+/-- A unit of odd finite order, other than $`1`, gives the same quantum order. -/
 theorem quantumOrder_add_inv_of_odd_orderOf (hu₁ : u ≠ 1)
     (hu : Odd (orderOf u)) : quantumOrder ((u : R) + ↑u⁻¹) = (orderOf u : ℕ∞) := by
   have hu₂ : u ≠ -1 := by

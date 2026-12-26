@@ -7,6 +7,9 @@ module
 
 public import Mathlib.LinearAlgebra.Matrix.SpecialLinearGroup
 public import TauCeti.RepresentationTheory.Character.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant-power representations of the general linear group
@@ -17,18 +20,19 @@ polynomial representations.
 
 ## Main definitions
 
-* `TauCeti.detPowerRep` is the representation on the scalar module with action by `det(g)^m`.
-* `TauCeti.detRep` is the determinant representation, the case `m = 1`.
-* `TauCeti.tprodDetPowerSLEquiv`: the restriction of `det^m ⊗ ρ` to `SL n k` is the restriction of
-  `ρ`, along `TensorProduct.lid`.
+* {forward}`TauCeti.detPowerRep` is the representation on the scalar module with action by
+  $`\det(g)^m`.
+* {forward}`TauCeti.detRep` is the determinant representation, the case $`m = 1`.
+* {forward}`TauCeti.tprodDetPowerSLEquiv`: the restriction of $`\det^m \otimes \rho` to
+  $`\operatorname{SL}(n, k)` is the restriction of $`\rho`, along {name}`TensorProduct.lid`.
 
 ## Main results
 
-* `TauCeti.detPowerRep_def` is its defining equation, as the one-dimensional representation of the
-  linear character `det ^ m`.
-* `TauCeti.detPowerRep_comp_toGL`: every determinant power restricts to the trivial
-  representation of the special linear subgroup, which is why **the determinant twist is invisible
-  to `SL n k`** (`TauCeti.tprodDetPowerSLEquiv`).
+* {forward}`TauCeti.detPowerRep_def` is its defining equation, as the one-dimensional representation
+  of the linear character $`\det^m`.
+* {forward}`TauCeti.detPowerRep_comp_toGL`: every determinant power restricts to the trivial
+  representation of the special linear subgroup, which is why *the determinant twist is invisible
+  to $`\operatorname{SL}(n, k)`* ({forward}`TauCeti.tprodDetPowerSLEquiv`).
 -/
 
 public section
@@ -46,20 +50,20 @@ section CommRing
 
 variable [CommRing k]
 
-/-- The one-dimensional representation of `GL n k` on which `g` acts by `det(g)^m`. This is the
-representation carrying the linear character `det ^ m`. -/
+/-- The one-dimensional representation of $`\operatorname{GL}(n, k)` on which $`g` acts by
+$`\det(g)^m`. This is the representation carrying the linear character $`\det^m`. -/
 def detPowerRep (m : ℤ) : Representation k (GL (Fin n) k) k :=
   Representation.ofLinearCharacter ((Matrix.GeneralLinearGroup.det : GL (Fin n) k →* kˣ) ^ m)
 
-/-- The defining equation of `TauCeti.detPowerRep`: it is the one-dimensional representation of
-the linear character `det ^ m`.  The body is not exposed, so this is how a downstream module
-applies the general theory of `Representation.ofLinearCharacter` and of its twists to it. -/
+/-- The defining equation of {name}`TauCeti.detPowerRep`: it is the one-dimensional representation
+of the linear character $`\det^m`. The body is not exposed, so this is how a downstream module
+applies the general theory of {name}`Representation.ofLinearCharacter` and of its twists to it. -/
 theorem detPowerRep_def (m : ℤ) :
     detPowerRep k n m =
       Representation.ofLinearCharacter ((Matrix.GeneralLinearGroup.det : GL (Fin n) k →* kˣ) ^ m) :=
   (rfl)
 
-/-- The determinant representation of `GL n k`. -/
+/-- The determinant representation of $`\operatorname{GL}(n, k)`. -/
 abbrev detRep : Representation k (GL (Fin n) k) k := detPowerRep k n 1
 
 /-- The determinant-power action is scalar multiplication by the indicated determinant power. -/
@@ -83,7 +87,8 @@ theorem detPowerRep_add_apply (m l : ℤ) (g : GL (Fin n) k) (x : k) :
   simp only [detPowerRep_apply, zpow_add, Units.val_mul]
   rw [mul_assoc]
 
-/-- Every determinant-power representation restricts to the trivial representation of `SL n k`. -/
+/-- Every determinant-power representation restricts to the trivial representation of
+$`\operatorname{SL}(n, k)`. -/
 @[simp]
 theorem detPowerRep_comp_toGL (m : ℤ) : (detPowerRep k n m).comp Matrix.SpecialLinearGroup.toGL =
       Representation.trivial k (Matrix.SpecialLinearGroup (Fin n) k) k := by
@@ -98,10 +103,11 @@ theorem detPowerRep_comp_toGL (m : ℤ) : (detPowerRep k n m).comp Matrix.Specia
 
 /-! ## The determinant twist on the special linear group -/
 
-/-- **`TensorProduct.lid` carries the restricted action of `det^m ⊗ ρ` to the restricted action of
-`ρ`**: the determinant is `1` on `SL n k`, so the twisting factor is `1`.  This is the
-equivariance datum behind `TauCeti.tprodDetPowerSLEquiv`, recorded on elements so that it can be
-used without unfolding that equivalence. -/
+/-- *{name}`TensorProduct.lid` carries the restricted action of $`\det^m \otimes \rho` to the
+restricted action of {lean}`ρ`*: the determinant is $`1` on $`\operatorname{SL}(n, k)`, so the
+twisting factor is $`1`. This is the equivariance datum behind
+{forward}`TauCeti.tprodDetPowerSLEquiv`, recorded on elements so that it can be used without
+unfolding that equivalence. -/
 theorem lid_detPowerRep_tprod_toGL_apply {V : Type v} [AddCommMonoid V] [Module k V] (m : ℤ)
     (ρ : Representation k (GL (Fin n) k) V) (g : Matrix.SpecialLinearGroup (Fin n) k)
     (x : k ⊗[k] V) :
@@ -114,10 +120,11 @@ theorem lid_detPowerRep_tprod_toGL_apply {V : Type v} [AddCommMonoid V] [Module 
   rw [detPowerRep_def, Representation.lid_ofLinearCharacter_tprod_apply, hdet, Units.val_one,
     one_smul]
 
-/-- **The determinant twist is invisible to the special linear group**: for every representation
-`ρ` of `GL n k`, the restriction of `det^m ⊗ ρ` to `SL n k` is the restriction of `ρ`, along
-`TensorProduct.lid`.  This is the restricted counterpart of
-`Representation.tprodEquivCharTwist`, where the twisting character `det ^ m` has become `1`. -/
+/-- *The determinant twist is invisible to the special linear group*: for every representation
+{lean}`ρ` of $`\operatorname{GL}(n, k)`, the restriction of $`\det^m \otimes \rho` to
+$`\operatorname{SL}(n, k)` is the restriction of {lean}`ρ`, along {name}`TensorProduct.lid`. This is
+the restricted counterpart of {name}`Representation.tprodEquivCharTwist`, where the twisting
+character $`\det^m` has become $`1`. -/
 noncomputable def tprodDetPowerSLEquiv {V : Type v} [AddCommMonoid V] [Module k V] (m : ℤ)
     (ρ : Representation k (GL (Fin n) k) V) :
     Representation.Equiv
@@ -166,9 +173,10 @@ theorem char_detPowerRep (m : ℤ) (g : GL (Fin n) k) :
 
 /-- The bundled determinant-power character is the corresponding determinant power.
 
-This is deliberately not a `simp` lemma: `TauCeti.detPowerFDRep` is a reducible abbreviation for
-`FDRep.ofLinearCharacter (det ^ m)`, so `FDRep.char_ofLinearCharacter` already reduces
-its left-hand side. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`TauCeti.detPowerFDRep` is a reducible
+abbreviation for
+{lean}`FDRep.ofLinearCharacter ((Matrix.GeneralLinearGroup.det : GL (Fin n) k →* kˣ) ^ m)`, so
+{name}`FDRep.char_ofLinearCharacter` already reduces its left-hand side. -/
 theorem char_detPowerFDRep (m : ℤ) (g : GL (Fin n) k) :
     (detPowerFDRep k n m).character g = (↑((Matrix.GeneralLinearGroup.det g) ^ m) : k) :=
   FDRep.char_ofLinearCharacter _ g

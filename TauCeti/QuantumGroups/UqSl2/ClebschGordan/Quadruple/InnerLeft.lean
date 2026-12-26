@@ -8,11 +8,13 @@ module
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Recoupling
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.FamilyTensor
 
+set_option doc.verso true
+
 /-!
 # Complete coordinates for the inner-left-associated fourfold tensor
 
 The existing binary and right triple Clebsch–Gordan equivalences assemble every
-finite channel of `(L_m ⊗ (L_n ⊗ L_p)) ⊗ L_r`. The indices are those of
+finite channel of $`(L_m \otimes (L_n \otimes L_p)) \otimes L_r`. The indices are those of
 the existing right triple decomposition followed by
 the binary decomposition with the fourth factor.
 -/

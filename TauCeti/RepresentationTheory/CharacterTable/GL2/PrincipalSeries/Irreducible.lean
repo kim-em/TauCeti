@@ -35,86 +35,97 @@ import TauCeti.RepresentationTheory.CharacterTable.Determined
 import Mathlib.Algebra.Field.Shrink
 import Mathlib.Algebra.Ring.Shrink
 import Mathlib.Data.Fintype.Shrink
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The principal series of `GL₂(𝔽_q)` is irreducible exactly off the diagonal
+# The principal series of $`\operatorname{GL}_2(\mathbb{F}_q)` is irreducible exactly off the
+diagonal
 
-The principal series `Ind_B^{GL₂}(α ⊗ β)` of `GL₂(𝔽_q)` is irreducible if and only if the two
-characters `α, β : 𝔽_qˣ → ℂˣ` are distinct. Its definition and its dimension `q + 1` are in
-`TauCeti/RepresentationTheory/CharacterTable/GL2/PrincipalSeries/Basic.lean`.
+The principal series $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` of
+$`\operatorname{GL}_2(\mathbb{F}_q)` is irreducible if and only if the two characters
+$`\alpha, \beta : \mathbb{F}_q^x \to \mathbb{C}^x` are distinct. Its definition and its dimension
+$`q + 1` are in {module}`TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Basic`.
 
-The proof is the Mackey irreducibility criterion `TauCeti.simple_indFDRep_iff` run against the
-Bruhat decomposition. The criterion says that `Ind_B^{GL₂} A` is irreducible exactly when `A` is
-irreducible and, for every `s ∉ B`, the restrictions of `A` and of its conjugate `{}^s A` to
-`B ⊓ sBs⁻¹` share no nonzero intertwiner. The Borel representation `α ⊗ β` is a line, hence
-irreducible, and Bruhat collapses the second condition: every `s ∉ B` is `b₁ w b₂` for the Weyl
-element `w = !![0, 1; 1, 0]`, and Mackey disjointness depends only on the double coset
-(`TauCeti.mackeyDisjoint_mul_left_mul_right_iff`), so the whole criterion becomes one condition
-at `w`.
+The proof is the Mackey irreducibility criterion {name}`TauCeti.simple_indFDRep_iff` run against the
+Bruhat decomposition. The criterion says that $`\operatorname{Ind}_B^{\operatorname{GL}_2} A` is
+irreducible exactly when $`A` is irreducible and, for every $`s \notin B`, the restrictions of $`A`
+and of its conjugate $`{}^s A` to $`B \sqcap sBs^{-1}` share no nonzero intertwiner. The Borel
+representation $`\alpha \otimes \beta` is a line, hence irreducible, and Bruhat collapses the second
+condition: every $`s \notin B` is $`b_1 w b_2` for the Weyl element
+{forward_lean}`w = !![0, 1; 1, 0]`, and Mackey disjointness depends only on the double coset
+({name}`TauCeti.mackeyDisjoint_mul_left_mul_right_iff`), so the whole criterion becomes one
+condition at $`w`.
 
-At `w` the two restrictions are again lines, so Schur's lemma
-(`FDRep.finrank_hom_simple_simple`) turns disjointness into non-isomorphism. More generally, the
-restriction attached to `(α, β)` is isomorphic to the Weyl-conjugated restriction attached to
-`(γ, δ)` exactly when `α = δ` and `β = γ`: the diagonal matrices `diag(a, 1)` and `diag(1, b)`
-recover both equalities, while conjugation by `w` swaps the two diagonal coordinates. Specializing
-to `(γ, δ) = (α, β)` gives the required criterion `α ≠ β`.
+At $`w` the two restrictions are again lines, so Schur's lemma
+({name}`FDRep.finrank_hom_simple_simple`) turns disjointness into non-isomorphism. More generally,
+the restriction attached to $`(\alpha, \beta)` is isomorphic to the Weyl-conjugated restriction
+attached to $`(\gamma, \delta)` exactly when $`\alpha = \delta` and $`\beta = \gamma`: the diagonal
+matrices $`\operatorname{diag}(a, 1)` and $`\operatorname{diag}(1, b)` recover both equalities,
+while conjugation by $`w` swaps the two diagonal coordinates. Specializing to
+$`(\gamma, \delta) = (\alpha, \beta)` gives the required criterion $`\alpha \ne \beta`.
 
 ## Main definitions
 
-* `TauCeti.GL2Borel.mackeyTorusElt`: a diagonal matrix, read as an element of the Mackey subgroup
-  at the Weyl element; this is where the two sides of the Mackey condition are compared.
+* {forward}`TauCeti.GL2Borel.mackeyTorusElt`: a diagonal matrix, read as an element of the Mackey
+  subgroup at the Weyl element; this is where the two sides of the Mackey condition are compared.
 
 ## Main statements
 
-* `TauCeti.GL2Borel.inv_weyl_mul_torusHom_mul_weyl`: conjugating a diagonal matrix by the Weyl
-  element swaps its two entries.
-* `TauCeti.GL2Borel.nonempty_iso_mackey_weyl_iff`: the two Weyl-cell restrictions are isomorphic
-  exactly when their parameter pairs are swapped.
-* `TauCeti.GL2Borel.mackeyDisjoint_weyl_iff`: the single Mackey condition, at the Weyl element,
-  holds exactly when `α ≠ β`.
-* `TauCeti.character_GL2PrincipalSeries_mapEquiv` and
-  `TauCeti.nonempty_iso_res_GL2PrincipalSeries_mapEquiv`: a ring isomorphism `e : F ≃+* F'`
-  carries the principal series of `GL₂(F')` to that of `GL₂(F)` with the pulled-back characters.
-* `TauCeti.simple_GL2PrincipalSeries_comp_unitsMap_iff`: irreducibility is invariant under such
-  a transport.
-* `TauCeti.simple_GL2PrincipalSeries_iff`: **the principal series `Ind_B^{GL₂}(α ⊗ β)` is
-  irreducible if and only if `α ≠ β`**, for a finite field in any universe.
-* `TauCeti.character_GL2PrincipalSeries_mem_irreducibleCharacters`: for `α ≠ β`, its character is
-  an irreducible character of `GL₂(F)`.
+* {forward}`TauCeti.GL2Borel.inv_weyl_mul_torusHom_mul_weyl`: conjugating a diagonal matrix by the
+  Weyl element swaps its two entries.
+* {forward}`TauCeti.GL2Borel.nonempty_iso_mackey_weyl_iff`: the two Weyl-cell restrictions are
+  isomorphic exactly when their parameter pairs are swapped.
+* {forward}`TauCeti.GL2Borel.mackeyDisjoint_weyl_iff`: the single Mackey condition, at the Weyl
+  element, holds exactly when $`\alpha \ne \beta`.
+* {forward}`TauCeti.character_GL2PrincipalSeries_mapEquiv` and
+  {forward}`TauCeti.nonempty_iso_res_GL2PrincipalSeries_mapEquiv`: a ring isomorphism
+  $`e \colon F \simeq_{+*} F'` carries the principal series of $`\operatorname{GL}_2(F')` to that of
+  $`\operatorname{GL}_2(F)` with the pulled-back characters.
+* {forward}`TauCeti.simple_GL2PrincipalSeries_comp_unitsMap_iff`: irreducibility is invariant under
+  such a transport.
+* {forward}`TauCeti.simple_GL2PrincipalSeries_iff`: *the principal series
+  $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` is irreducible if and only if
+  $`\alpha \ne \beta`*, for a finite field in any universe.
+* {forward}`TauCeti.character_GL2PrincipalSeries_mem_irreducibleCharacters`: for
+  $`\alpha \ne \beta`, its character is an irreducible character of $`\operatorname{GL}_2(F)`.
 
 ## Implementation notes
 
-The Mackey criterion `TauCeti.simple_indFDRep_iff` and the predicate `TauCeti.MackeyDisjoint`
-it consumes are both stated for a coefficient field and a group in one universe
-`{k G : Type u}`, and the coefficient field here is `ℂ : Type`. The Mackey argument is therefore
-run only for `F : Type`, where `GL (Fin 2) F` lies in `Type` too. The purely group-theoretic
-lemmas about the Weyl conjugation keep both an arbitrary universe and an arbitrary commutative
-ring.
+The Mackey criterion {name}`TauCeti.simple_indFDRep_iff` and the predicate
+{name}`TauCeti.MackeyDisjoint` it consumes are both stated for a coefficient field and a group in
+one universe $`k, G : \operatorname{Type}\ u`, and the coefficient field here is {lean}`ℂ : Type`.
+The Mackey argument is therefore run only for {forward_lean (ns := TauCeti)}`(F : Type)`, where
+$`\operatorname{GL}(\operatorname{Fin}(2), F)` lies in {lean}`Type` too. The purely group-theoretic
+lemmas about the Weyl conjugation keep both an arbitrary universe and an arbitrary commutative ring.
 
-A finite field `F : Type u` is reached from its small model `Shrink.{0} F : Type` along the ring
-isomorphism `Shrink.ringEquiv`. Over a ring isomorphism `e`, the naturality of induced characters
-under the group isomorphism `GL₂(e)` (`TauCeti.character_indFDRep_mulEquiv`) identifies the
-characters of the two principal series; characters determine representations in characteristic zero
-(`FDRep.nonempty_iso_of_character_eq`), and restriction along a group isomorphism is an equivalence
-of categories (`Action.resEquiv`), which preserves and reflects simple objects. Composition with the
-bijection `Units.map e` preserves the condition `α ≠ β`.
+A finite field {forward_lean (ns := TauCeti)}`(F : Type u)` is reached from its small model
+{name}`Shrink` of $`F` in universe $`0`, of type {lean}`Type` along the ring isomorphism
+{name}`Shrink.ringEquiv`. Over a ring isomorphism $`e`, the naturality of induced characters under
+the group isomorphism $`\operatorname{GL}_2(e)` ({name}`TauCeti.character_indFDRep_mulEquiv`)
+identifies the characters of the two principal series; characters determine representations in
+characteristic zero ({name}`FDRep.nonempty_iso_of_character_eq`), and restriction along a group
+isomorphism is an equivalence of categories ({name}`Action.resEquiv`), which preserves and reflects
+simple objects. Composition with the bijection {name}`Units.map` applied to $`e` preserves the
+condition $`\alpha \ne \beta`.
 
-Mackey disjointness is unfolded through `TauCeti.mackeyDisjoint_iff_finrank_eq_zero` and Schur's
-lemma rather than by exhibiting intertwiners by hand: both sides of the Mackey condition at `w`
-are one-dimensional, so `FDRep.finrank_hom_simple_simple` reduces the condition to the existence
-of an isomorphism, and for one-dimensional representations an isomorphism is exactly an equality
-of the characters they carry.
+Mackey disjointness is unfolded through {name}`TauCeti.mackeyDisjoint_iff_finrank_eq_zero` and
+Schur's lemma rather than by exhibiting intertwiners by hand: both sides of the Mackey condition at
+$`w` are one-dimensional, so {name}`FDRep.finrank_hom_simple_simple` reduces the condition to the
+existence of an isomorphism, and for one-dimensional representations an isomorphism is exactly an
+equality of the characters they carry.
 
-The membership `diag(a, 1) ∈ B ⊓ wBw⁻¹` is all that is used of the Mackey subgroup; the file
-deliberately does not compute `B ⊓ wBw⁻¹` to be the split torus, because the reducible direction
-needs no such description — `α ∘ det` is conjugation-invariant on all of `GL₂`, not only on the
-torus.
+The membership $`\operatorname{diag}(a, 1) \in B \sqcap wBw^{-1}` is all that is used of the Mackey
+subgroup; the file deliberately does not compute $`B \sqcap wBw^{-1}` to be the split torus, because
+the reducible direction needs no such description — $`\alpha \circ \det` is conjugation-invariant on
+all of $`\operatorname{GL}_2`, not only on the torus.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42, §7.3, Proposition 23.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, Lecture 5.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42, §7.3, Proposition 23.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, Lecture 5.2.
 -/
 
 public section
@@ -123,9 +134,10 @@ open CategoryTheory Matrix
 
 namespace TauCeti
 
-/-- **A representation on a line is a simple object of `FDRep k G`.** Private packaging of
-`Representation.isIrreducible_of_finrank_eq_one` and
-`TauCeti.FDRep.simple_of_isIrreducible`, used only to feed Schur's lemma below. -/
+/-- *A representation on a line is a simple object of $`\operatorname{FDRep}(k, G)`.* Private
+packaging of {name}`Representation.isIrreducible_of_finrank_eq_one` and
+{name (scope := "TauCeti.RepresentationTheory.Simple.Basic")}`TauCeti.FDRep.simple_of_isIrreducible`,
+used only to feed Schur's lemma below. -/
 private theorem simple_of_finrank_eq_one {k : Type u} {S : Type v} [Field k] [Group S]
     (X : FDRep k S) (h : Module.finrank k X = 1) : Simple X :=
   have : Representation.IsIrreducible X.ρ :=
@@ -140,9 +152,9 @@ section CommRing
 
 variable {R : Type*} [CommRing R]
 
-/-- **Conjugating a diagonal matrix by the Weyl element swaps its two entries.** This is the whole
-geometric content of the Mackey condition for the principal series: the `w`-conjugate of the
-character `α ⊗ β` is `β ⊗ α`. -/
+/-- *Conjugating a diagonal matrix by the Weyl element swaps its two entries.* This is the whole
+geometric content of the Mackey condition for the principal series: the $`w`-conjugate of the
+character $`\alpha \otimes \beta` is $`\beta \otimes \alpha`. -/
 theorem inv_weyl_mul_torusHom_mul_weyl (p : Rˣ × Rˣ) :
     (GL2WeylElement R)⁻¹ * ((torusHom p : GL2Borel R) : GL (Fin 2) R) * GL2WeylElement R
       = ((torusHom (p.2, p.1) : GL2Borel R) : GL (Fin 2) R) := by
@@ -151,8 +163,8 @@ theorem inv_weyl_mul_torusHom_mul_weyl (p : Rˣ × Rˣ) :
   fin_cases i <;> fin_cases j <;>
     simp [Units.val_mul, Matrix.mul_apply, Fin.sum_univ_two]
 
-/-- **The diagonal matrices lie in the Mackey subgroup at the Weyl element.** They are upper
-triangular, and so are their `w`-conjugates, which are again diagonal. -/
+/-- *The diagonal matrices lie in the Mackey subgroup at the Weyl element.* They are upper
+triangular, and so are their $`w`-conjugates, which are again diagonal. -/
 theorem torusHom_mem_mackeySubgroup_weyl (p : Rˣ × Rˣ) :
     ((torusHom p : GL2Borel R) : GL (Fin 2) R)
       ∈ mackeySubgroup (GL2WeylElement R) (GL2Borel R) (GL2Borel R) := by
@@ -160,9 +172,9 @@ theorem torusHom_mem_mackeySubgroup_weyl (p : Rˣ × Rˣ) :
   rw [inv_weyl_mul_torusHom_mul_weyl]
   exact (torusHom (p.2, p.1)).property
 
-/-- The diagonal matrix `diag(a, d)`, read as an element of the Mackey subgroup at the Weyl
-element viewed inside the Borel subgroup. This is the one element the character computation is
-performed at. -/
+/-- The diagonal matrix $`\operatorname{diag}(a, d)`, read as an element of the Mackey subgroup at
+the Weyl element viewed inside the Borel subgroup. This is the one element the character computation
+is performed at. -/
 def mackeyTorusElt (p : Rˣ × Rˣ) :
     ((mackeySubgroup (GL2WeylElement R) (GL2Borel R) (GL2Borel R)).subgroupOf (GL2Borel R)) :=
   ⟨torusHom p, Subgroup.mem_subgroupOf.mpr (torusHom_mem_mackeySubgroup_weyl p)⟩
@@ -171,9 +183,9 @@ def mackeyTorusElt (p : Rˣ × Rˣ) :
 theorem coe_mackeyTorusElt (p : Rˣ × Rˣ) : (mackeyTorusElt p : GL2Borel R) = torusHom p :=
   (rfl)
 
-/-- **The Mackey conjugation swaps the two torus coordinates.** Together with
-`TauCeti.GL2Borel.linearChar_torusHom` this is what makes the two sides of the Mackey condition
-take the values `α a` and `β a` at `diag(a, 1)`. -/
+/-- *The Mackey conjugation swaps the two torus coordinates.* Together with
+{name}`TauCeti.GL2Borel.linearChar_torusHom` this is what makes the two sides of the Mackey
+condition take the values $`\alpha a` and $`\beta a` at $`\operatorname{diag}(a, 1)`. -/
 @[simp]
 theorem mackeyToH_mackeyTorusElt (p : Rˣ × Rˣ) :
     mackeyToH (GL2WeylElement R) (GL2Borel R) (GL2Borel R) (mackeyTorusElt p)
@@ -181,7 +193,7 @@ theorem mackeyToH_mackeyTorusElt (p : Rˣ × Rˣ) :
   Subtype.ext <| by
     rw [coe_mackeyToH_apply, coe_mackeyTorusElt, inv_weyl_mul_torusHom_mul_weyl]
 
-/-- **Mackey conjugation at the Weyl element swaps the diagonal coordinates.** This is the
+/-- *Mackey conjugation at the Weyl element swaps the diagonal coordinates.* This is the
 coordinate form of the Weyl action on the split torus. It applies to every element of the Mackey
 subgroup; no diagonal-matrix hypothesis is needed, since conjugation by the Weyl element swaps
 the two diagonal entries of an arbitrary matrix. -/
@@ -198,9 +210,9 @@ theorem diag_mackeyToH (g : (mackeySubgroup (GL2WeylElement R) (GL2Borel R)
       gl2WeylElement_eq_permutationGL_swap,
       coe_permutationGL_inv_mul_mul_permutationGL_apply, Equiv.swap_apply_right]
 
-/-- **The determinant does not see the Mackey conjugation.** Conjugation is inner and the
+/-- *The determinant does not see the Mackey conjugation.* Conjugation is inner and the
 determinant is a homomorphism into a commutative group, so it is unchanged; this is why the
-boundary character `α ∘ det` gives a reducible principal series. -/
+boundary character $`\alpha \circ \det` gives a reducible principal series. -/
 theorem det_mackeyToH (g : (mackeySubgroup (GL2WeylElement R) (GL2Borel R)
     (GL2Borel R)).subgroupOf (GL2Borel R)) :
     Matrix.GeneralLinearGroup.det
@@ -217,7 +229,7 @@ section CommRing
 
 variable {F : Type*} [CommRing F]
 
-/-- **The two Weyl-cell restrictions are isomorphic exactly when their parameters are swapped.**
+/-- *The two Weyl-cell restrictions are isomorphic exactly when their parameters are swapped.*
 This characterization supplies the Weyl-cell contribution to the principal-series intertwining
 number. -/
 @[simp]
@@ -259,10 +271,10 @@ section CommRing
 
 variable {F : Type} [CommRing F]
 
-/-- **The Mackey condition of the principal series, at the Weyl element.** The restrictions of
-`α ⊗ β` and of its `w`-conjugate to `B ⊓ wBw⁻¹` are disjoint exactly when `α ≠ β`. Together with
-the Bruhat decomposition this is the whole content of
-`TauCeti.simple_GL2PrincipalSeries_iff`. -/
+/-- *The Mackey condition of the principal series, at the Weyl element.* The restrictions of
+$`\alpha \otimes \beta` and of its $`w`-conjugate to $`B \sqcap wBw^{-1}` are disjoint exactly when
+$`\alpha \ne \beta`. Together with the Bruhat decomposition this is the whole content of
+{forward}`TauCeti.simple_GL2PrincipalSeries_iff`. -/
 @[simp]
 theorem mackeyDisjoint_weyl_iff (α β : Fˣ →* ℂˣ) :
     MackeyDisjoint (GL2BorelRep F α β) (GL2WeylElement F) ↔ α ≠ β := by
@@ -290,9 +302,10 @@ section FiniteField
 
 variable (F : Type) [Field F] [Fintype F]
 
-/-- The irreducibility criterion for a field in `Type`, where the Mackey criterion applies directly
-because `GL (Fin 2) F` and `ℂ` lie in one universe. `TauCeti.simple_GL2PrincipalSeries_iff`
-transports it to a finite field in an arbitrary universe. -/
+/-- The irreducibility criterion for a field in {lean}`Type`, where the Mackey criterion applies
+directly because {lean}`GL (Fin 2) F` and $`\mathbb{C}` lie in one universe.
+{forward}`TauCeti.simple_GL2PrincipalSeries_iff` transports it to a finite field in an arbitrary
+universe. -/
 private theorem simple_GL2PrincipalSeries_iff_of_type (α β : Fˣ →* ℂˣ) :
     Simple (GL2PrincipalSeries F α β) ↔ α ≠ β := by
   rw [GL2PrincipalSeries_def, simple_indFDRep_iff (GL2BorelRep F α β)]
@@ -316,10 +329,11 @@ section RingEquiv
 
 variable {F : Type u} {F' : Type v} [Field F] [Fintype F] [Field F'] [Fintype F'] (e : F ≃+* F')
 
-/-- **The principal-series character is natural in the field.** For a ring isomorphism
-`e : F ≃+* F'` of finite fields, the character of `Ind_B^{GL₂}(α ⊗ β)` over `F'` at the image of
-`g` under `GL₂(e)` is the character over `F` at `g` of the principal series of the pulled-back
-characters `α ∘ e` and `β ∘ e`. -/
+/-- *The principal-series character is natural in the field.* For a ring isomorphism
+{lean}`e : F ≃+* F'` of finite fields, the character of
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` over {lean}`F'` at the image of
+{lean}`g` under $`\operatorname{GL}_2(e)` is the character over {lean}`F` at {lean}`g` of the
+principal series of the pulled-back characters $`\alpha \circ e` and $`\beta \circ e`. -/
 theorem character_GL2PrincipalSeries_mapEquiv (α β : F'ˣ →* ℂˣ) (g : GL (Fin 2) F) :
     (GL2PrincipalSeries F' α β).character (GeneralLinearGroup.mapEquiv (Fin 2) e g) =
       (GL2PrincipalSeries F (α.comp (Units.map (e : F →* F')))
@@ -335,9 +349,11 @@ theorem character_GL2PrincipalSeries_mapEquiv (α β : F'ˣ →* ℂˣ) (g : GL 
   rw [GL2PrincipalSeries_def, GL2PrincipalSeries_def]
   exact character_indFDRep_mulEquiv φ hmem _ _ (fun y => by simp [hdiag]) g
 
-/-- **The principal series is natural in the field.** Restricting the principal series of
-`GL₂(F')` along the isomorphism `GL₂(e) : GL₂(F) ≃* GL₂(F')` gives the principal series of `GL₂(F)`
-of the pulled-back characters `α ∘ e` and `β ∘ e`. -/
+/-- *The principal series is natural in the field.* Restricting the principal series of
+$`\operatorname{GL}_2(F')` along the isomorphism
+$`\operatorname{GL}_2(e) : \operatorname{GL}_2(F) \simeq_{*} \operatorname{GL}_2(F')` gives the
+principal series of $`\operatorname{GL}_2(F)` of the pulled-back characters $`\alpha \circ e` and
+$`\beta \circ e`. -/
 theorem nonempty_iso_res_GL2PrincipalSeries_mapEquiv (α β : F'ˣ →* ℂˣ) :
     Nonempty ((Action.res (FGModuleCat ℂ)
         (GeneralLinearGroup.mapEquiv (Fin 2) e : GL (Fin 2) F →* GL (Fin 2) F')).obj
@@ -347,10 +363,12 @@ theorem nonempty_iso_res_GL2PrincipalSeries_mapEquiv (α β : F'ˣ →* ℂˣ) :
     rw [FDRep.character_actionRes]
     exact character_GL2PrincipalSeries_mapEquiv e α β g)
 
-/-- **Irreducibility of the principal series is invariant under a ring isomorphism of the field.**
-For `e : F ≃+* F'` and characters `α, β : F'ˣ →* ℂˣ`, the principal series
-`Ind_B^{GL₂}((α ∘ e) ⊗ (β ∘ e))` of `GL₂(F)` is simple if and only if the principal series
-`Ind_B^{GL₂}(α ⊗ β)` of `GL₂(F')` is simple. -/
+/-- *Irreducibility of the principal series is invariant under a ring isomorphism of the field.* For
+{lean}`e : F ≃+* F'` and characters {lean}`α`, {lean}`β` of type {lean}`F'ˣ →* ℂˣ`, the principal
+series $`\operatorname{Ind}_B^{\operatorname{GL}_2}((\alpha \circ e) \otimes (\beta \circ e))` of
+$`\operatorname{GL}_2(F)` is simple if and only if the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` of $`\operatorname{GL}_2(F')` is
+simple. -/
 theorem simple_GL2PrincipalSeries_comp_unitsMap_iff (α β : F'ˣ →* ℂˣ) :
     Simple (GL2PrincipalSeries F (α.comp (Units.map (e : F →* F')))
         (β.comp (Units.map (e : F →* F')))) ↔ Simple (GL2PrincipalSeries F' α β) := by
@@ -371,14 +389,15 @@ section FiniteField
 
 variable (F : Type u) [Field F] [Fintype F]
 
-/-- **The principal series is irreducible exactly off the diagonal.** For a finite field `F` and
-characters `α, β : Fˣ → ℂˣ`, the parabolically induced representation `Ind_B^{GL₂}(α ⊗ β)` of
-`GL₂(F)` is irreducible if and only if `α ≠ β`.
+/-- *The principal series is irreducible exactly off the diagonal.* For a finite field {lean}`F` and
+characters $`\alpha, \beta : F^x \to \mathbb{C}^x`, the parabolically induced representation
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` of $`\operatorname{GL}_2(F)` is
+irreducible if and only if $`\alpha \ne \beta`.
 
-Together with `TauCeti.finrank_GL2PrincipalSeries` this produces the `(q + 1)`-dimensional family
-of the character table of `GL₂(𝔽_q)`; at `α = β` the induced representation is the reducible one
-whose two constituents are the linear character `α ∘ det` and a twist of the Steinberg
-representation. -/
+Together with {name}`TauCeti.finrank_GL2PrincipalSeries` this produces the $`(q + 1)`-dimensional
+family of the character table of $`\operatorname{GL}_2(\mathbb{F}_q)`; at $`\alpha = \beta` the
+induced representation is the reducible one whose two constituents are the linear character
+$`\alpha \circ \det` and a twist of the Steinberg representation. -/
 @[simp]
 theorem simple_GL2PrincipalSeries_iff (α β : Fˣ →* ℂˣ) :
     Simple (GL2PrincipalSeries F α β) ↔ α ≠ β := by
@@ -389,7 +408,8 @@ theorem simple_GL2PrincipalSeries_iff (α β : Fˣ →* ℂˣ) :
   rw [← simple_GL2PrincipalSeries_comp_unitsMap_iff e, simple_GL2PrincipalSeries_iff_of_type,
     ne_eq, ne_eq, MonoidHom.cancel_right he]
 
-/-- **The principal series with `α ≠ β` are irreducible characters of `GL₂(F)`.** -/
+/-- *The principal series with $`\alpha \ne \beta` are irreducible characters of
+$`\operatorname{GL}_2(F)`.* -/
 -- Not `@[simp]`: `simp` already proves this from the `@[simp]` lemmas
 -- `TauCeti.simple_GL2PrincipalSeries_iff` and `FDRep.character_mem_irreducibleCharacters`, so the
 -- simpNF linter rejects the attribute.

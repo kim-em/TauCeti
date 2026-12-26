@@ -13,29 +13,33 @@ import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.Algebra.Polynomial.Laurent.Detection
 import TauCeti.QuantumGroups.QuantumInteger.Gaussian
 import TauCeti.QuantumGroups.QuantumInteger.Laurent.Lucas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The `q`-Lucas theorem for an integer upper index
+# The $`q`-Lucas theorem for an integer upper index
 
-The Gaussian binomial `[n k]_t` with an integer upper index `n` is, for `t = v²`, the product of
-`v^(k(n-k))` and the value at `v` of the signed Laurent Gaussian
-`TauCeti.signedLaurentQuantumBinomial`. This file proves this comparison and uses it to transfer the
-quantum Lucas theorem to the standard parameter. If `ζ` is a primitive `m`-th root of unity in a
-field, `n = n₁ m + n₀` with `n₁ ∈ ℤ` and `0 ≤ n₀ < m`, and `k = k₁ m + k₀` with `0 ≤ k₀ < m`, then
+The Gaussian binomial $`[n k]_t` with an integer upper index $`n` is, for $`t = v^2`, the product of
+$`v^{k(n-k)}` and the value at $`v` of the signed Laurent Gaussian
+{name}`TauCeti.signedLaurentQuantumBinomial`. This file proves this comparison and uses it to
+transfer the quantum Lucas theorem to the standard parameter. If $`\zeta` is a primitive $`m`-th
+root of unity in a field, $`n = n_1 m + n_0` with $`n_1 \in \mathbb{Z}` and $`0 \le n_0 < m`, and
+$`k = k_1 m + k_0` with $`0 \le k_0 < m`, then
 
-`[n k]_ζ = binom(n₁, k₁) [n₀ k₀]_ζ`.
+$`\begin{bmatrix} n \\ k \end{bmatrix}_\zeta = \operatorname{binom}(n_1, k_1) \begin{bmatrix} n_0 \\ k_0 \end{bmatrix}_\zeta`.
 
-In the standard parameter there is no additional sign or power of `ζ`.
+In the standard parameter there is no additional sign or power of $`\zeta`.
 
 ## Main results
 
-* `TauCeti.signedGaussianBinomial_sq`: the comparison of the two parameters, over a commutative
-  ring.
-* `TauCeti.signedGaussianBinomial_mul_add_mul_add`: the `q`-Lucas theorem.
+* {forward}`TauCeti.signedGaussianBinomial_sq`: the comparison of the two parameters, over a
+  commutative ring.
+* {forward}`TauCeti.signedGaussianBinomial_mul_add_mul_add`: the $`q`-Lucas theorem.
 
 ## References
 
-* S. Formichella and A. Straub, *Gaussian binomial coefficients with negative arguments*,
+* S. Formichella and A. Straub, _Gaussian binomial coefficients with negative arguments_,
   arXiv:1802.02684, Theorem 1.7.
 -/
 
@@ -76,9 +80,9 @@ private theorem signedGaussianBinomial_sq_of_field (v : Kˣ) (n : ℤ) (k : ℕ)
       Units.val_pow_eq_pow_val, gaussianBinomial_sq hv, Nat.add_sub_cancel, hexp]
     ring
 
-/-- **Comparison of the two parameters**: for a unit `v` of a commutative ring and every integer
-`n`, `[n k]_(v²) = v^(k(n-k)) [n choose k]_v`, where the right side is the signed Laurent Gaussian
-at `v`. -/
+/-- *Comparison of the two parameters*: for a unit {lean}`v` of a commutative ring and every integer
+{lean}`n`, $`\begin{bmatrix} n \\ k \end{bmatrix}_{v^2} = v^{k(n-k)} \binom{n}{k}_v`, where the
+right side is the signed Laurent Gaussian at {lean}`v`. -/
 theorem signedGaussianBinomial_sq {R : Type*} [CommRing R] (v : Rˣ) (n : ℤ) (k : ℕ) :
     signedGaussianBinomial (v ^ 2) n k =
       ((v ^ (k * (n - k) : ℤ) : Rˣ) : R) * laurentEval v (signedLaurentQuantumBinomial n k) := by
@@ -95,10 +99,12 @@ theorem signedGaussianBinomial_sq {R : Type*} [CommRing R] (v : Rˣ) (n : ℤ) (
   rw [← hv, ← map_signedGaussianBinomial, h, map_mul,
     laurentEval_T]
 
-/-- **The `q`-Lucas theorem for an integer upper index.** Let `ζ` be a primitive `m`-th root of
-unity in a field, `n₀ < m` and `k₀ < m`. Then for every integer `n₁` and natural number `k₁`,
-`[n₁ m + n₀ k₁ m + k₀]_ζ = binom(n₁, k₁) [n₀ k₀]_ζ`. The factor `binom(n₁, k₁)` is the integer
-`Ring.choose n₁ k₁`, cast to the field as in `TauCeti.signedGaussianBinomial_one`. -/
+/-- *The $`q`-Lucas theorem for an integer upper index.* Let {lean}`ζ` be a primitive {lean}`m`-th
+root of unity in a field, $`n_0 < m` and $`k_0 < m`. Then for every integer {lean}`n₁` and natural
+number {lean}`k₁`,
+$`\begin{bmatrix} n_1 m + n_0 \\ k_1 m + k_0 \end{bmatrix}_\zeta = \operatorname{binom}(n_1, k_1) \begin{bmatrix} n_0 \\ k_0 \end{bmatrix}_\zeta`.
+The factor $`\operatorname{binom}(n_1, k_1)` is the integer {lean}`Ring.choose n₁ k₁`, cast to the
+field as in {name}`TauCeti.signedGaussianBinomial_one`. -/
 theorem signedGaussianBinomial_mul_add_mul_add {ζ : Kˣ} {m : ℕ} (hζ : IsPrimitiveRoot (ζ : K) m)
     (n₁ : ℤ) (k₁ : ℕ) {n₀ k₀ : ℕ} (hn₀ : n₀ < m) (hk₀ : k₀ < m) :
     signedGaussianBinomial ζ (n₁ * m + n₀) (k₁ * m + k₀ : ℕ) =

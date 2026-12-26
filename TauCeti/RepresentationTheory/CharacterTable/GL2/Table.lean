@@ -18,64 +18,79 @@ import TauCeti.NumberTheory.LegendreSymbol.AddCharacter
 import TauCeti.FieldTheory.Finite.FrobeniusFixed
 -- Non-public: `TauCeti.card_conjClasses_GL2` counts the conjugacy classes of `GL₂(𝔽_q)`.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character table of `GL₂(𝔽_q)`
+# The character table of $`\operatorname{GL}_2(\mathbb{F}_q)`
 
-Let `F` be a finite field with `q` elements and `E/F` a degree-`2` extension. The irreducible
-complex characters of `GL₂(F)` come in four families
-(`TauCeti.irreducibleCharacters_GL2_eq_union`), and this file assembles them into a square
+Let $`F` be a finite field with $`q` elements and $`E/F` a degree-$`2` extension. The irreducible
+complex characters of $`\operatorname{GL}_2(F)` come in four families
+({name}`TauCeti.irreducibleCharacters_GL2_eq_union`), and this file assembles them into a square
 character table whose rows are labelled by the classical parameters rather than by an arbitrary
 enumeration.
 
-The row labels form the type `TauCeti.GL2CharacterParam F E`, with one constructor per family:
+The row labels form the type {forward}`TauCeti.GL2CharacterParam` of $`F` and $`E`, with one
+constructor per family:
 
-* `linear α`, for a character `α` of `Fˣ`: the linear character `α ∘ det`, of degree `1`;
-* `steinbergTwist α`: the Steinberg twist `(α ∘ det) ⊗ St`, of degree `q`;
-* `principalSeries {α, β}`, for an unordered pair of distinct characters of `Fˣ`: the principal
-  series `Ind_B^{GL₂}(α ⊗ β)`, of degree `q + 1`;
-* `cuspidal {θ, θ^q}`, for an orbit of the `q`-power map on the characters `θ` of `Eˣ` with
-  `θ^q ≠ θ`: the cuspidal character attached to `θ`, of degree `q - 1`.
+* $`\operatorname{linear}(\alpha)`, for a character $`\alpha` of $`F^x`: the linear character
+  $`\alpha \circ \det`, of degree $`1`;
+* $`\operatorname{steinbergTwist}(\alpha)`: the Steinberg twist
+  $`(\alpha \circ \det) \otimes \operatorname{St}`, of degree $`q`;
+* $`\operatorname{principalSeries}(\{\alpha, \beta\})`, for an unordered pair of distinct characters
+  of $`F^x`: the principal series
+  $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)`, of degree $`q + 1`;
+* $`\operatorname{cuspidal}(\{\theta, \theta^q\})`, for an orbit of the $`q`-power map on the
+  characters $`\theta` of $`E^x` with $`\theta^q \ne \theta`: the cuspidal character attached to
+  $`\theta`, of degree $`q - 1`.
 
-The orbit relation on cuspidal parameters is `TauCeti.gl2CuspidalSetoid`; it is an equivalence
-relation because the `q`-power map is an involution on `Eˣ`. The two quotients (unordered pairs
-and orbits) are exactly the within-family identifications, so the parametrisation is a bijection
-onto the irreducible characters (`TauCeti.GL2CharacterParam.equivIrreducibleCharacters`), and
-there are `q² - 1` parameters, as many as conjugacy classes.
+The orbit relation on cuspidal parameters is {forward}`TauCeti.gl2CuspidalSetoid`; it is an
+equivalence relation because the $`q`-power map is an involution on $`E^x`. The two quotients
+(unordered pairs and orbits) are exactly the within-family identifications, so the parametrisation
+is a bijection onto the irreducible characters
+({forward}`TauCeti.GL2CharacterParam.equivIrreducibleCharacters`), and there are $`q^2 - 1`
+parameters, as many as conjugacy classes.
 
-The table `TauCeti.GL2CharacterTable F E` has these rows and the conjugacy classes of `GL₂(F)` as
-columns. It is the character table of `GL₂(F)` with its rows relabelled
-(`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`); consequently its rows are orthonormal
-for the character pairing, its identity column lists the degrees `1`, `q`, `q + 1` and `q - 1` of
-the four families, and every enumeration of its rows satisfies the specification of a character
-table. The entries on the four families of conjugacy classes are the value formulas of the four
-families, reached through `TauCeti.GL2CharacterTable_apply` and the `coe_classFunction_*` lemmas.
+The table {forward}`TauCeti.GL2CharacterTable` of $`F` and $`E` has these rows and the conjugacy
+classes of $`\operatorname{GL}_2(F)` as columns. It is the character table of
+$`\operatorname{GL}_2(F)` with its rows relabelled
+({forward}`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`); consequently its rows are
+orthonormal for the character pairing, its identity column lists the degrees $`1`, $`q`, $`q + 1`
+and $`q - 1` of the four families, and every enumeration of its rows satisfies the specification of
+a character table. The entries on the four families of conjugacy classes are the value formulas of
+the four families, reached through {forward}`TauCeti.GL2CharacterTable_apply` and the lemmas
+{forward}`TauCeti.GL2CharacterParam.coe_classFunction_linear`,
+{forward}`TauCeti.GL2CharacterParam.coe_classFunction_steinbergTwist`,
+{forward}`TauCeti.GL2CharacterParam.coe_classFunction_principalSeries_mk` and
+{forward}`TauCeti.GL2CharacterParam.coe_classFunction_cuspidal_mk`.
 
-No lower bound on `q` is assumed: for `q = 2` the principal-series family is simply empty.
+No lower bound on $`q` is assumed: for $`q = 2` the principal-series family is simply empty.
 
 ## Main definitions
 
-* `TauCeti.GL2CharacterParam`: the classical parameters of the irreducible characters.
-* `TauCeti.GL2CharacterParam.classFunction`: the irreducible character with a given parameter.
-* `TauCeti.GL2CharacterTable`: the character table with rows labelled by parameters.
+* {forward}`TauCeti.GL2CharacterParam`: the classical parameters of the irreducible characters.
+* {forward}`TauCeti.GL2CharacterParam.classFunction`: the irreducible character with a given
+  parameter.
+* {forward}`TauCeti.GL2CharacterTable`: the character table with rows labelled by parameters.
 
 ## Main results
 
-* `TauCeti.GL2CharacterParam.equivIrreducibleCharacters`: the parameters are in bijection with
-  the irreducible characters.
-* `TauCeti.natCard_GL2CharacterParam`: there are `q² - 1` of them.
-* `TauCeti.GL2CharacterTable_eq_submatrix_characterTable`: the table is the character table up to
-  relabelling its rows.
-* `TauCeti.GL2CharacterParam.characterPairing_classFunction`: its rows are orthonormal.
-* `TauCeti.GL2CharacterTable_mk_one`: its identity column lists the four degrees.
-* `TauCeti.isCharacterTableSpec_GL2CharacterTable_submatrix`: it satisfies the specification of a
-  character table.
+* {forward}`TauCeti.GL2CharacterParam.equivIrreducibleCharacters`: the parameters are in bijection
+  with the irreducible characters.
+* {forward}`TauCeti.natCard_GL2CharacterParam`: there are $`q^2 - 1` of them.
+* {forward}`TauCeti.GL2CharacterTable_eq_submatrix_characterTable`: the table is the character table
+  up to relabelling its rows.
+* {forward}`TauCeti.GL2CharacterParam.characterPairing_classFunction`: its rows are orthonormal.
+* {forward}`TauCeti.GL2CharacterTable_mk_one`: its identity column lists the four degrees.
+* {forward}`TauCeti.isCharacterTableSpec_GL2CharacterTable_submatrix`: it satisfies the
+  specification of a character table.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* I. Piatetski-Shapiro, *Complex Representations of `GL(2, K)` for Finite Fields `K`*,
-  Contemporary Mathematics 16, AMS (1983), §§4–5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* I. Piatetski-Shapiro, _Complex Representations of $`\operatorname{GL}(2, K)` for Finite Fields
+  $`K`_, Contemporary Mathematics 16, AMS (1983), §§4–5.
 -/
 
 public section
@@ -89,10 +104,11 @@ section Param
 variable (F : Type) [Field F] [Fintype F] (E : Type*) [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E]
 
-/-- **The orbit relation on cuspidal parameters.** Two characters `θ, θ'` of `Eˣ` in general
-position (`θ^q ≠ θ`) are related when `θ'` lies in the orbit `{θ, θ^q}` of the `q`-power map. This
-is an equivalence relation because the `q`-power map is an involution on `Eˣ`, and its classes are
-exactly the fibres of `θ ↦ χ_θ` (`TauCeti.GL2CuspidalVirtualCharacter_eq_iff`). -/
+/-- *The orbit relation on cuspidal parameters.* Two characters $`\theta, \theta'` of $`E^x` in
+general position ($`\theta^q \ne \theta`) are related when $`\theta'` lies in the orbit
+$`\{\theta, \theta^q\}` of the $`q`-power map. This is an equivalence relation because the
+$`q`-power map is an involution on $`E^x`, and its classes are exactly the fibres of
+$`\theta \mapsto \chi_{\theta}` ({name}`TauCeti.GL2CuspidalVirtualCharacter_eq_iff`). -/
 def gl2CuspidalSetoid :
     Setoid {θ : Eˣ →* ℂˣ // θ.comp (powMonoidHom (Fintype.card F)) ≠ θ} where
   r θ θ' := θ'.val = θ.val ∨ θ'.val = θ.val.comp (powMonoidHom (Fintype.card F))
@@ -114,8 +130,8 @@ def gl2CuspidalSetoid :
       · exact Or.inl (by rw [hθ', hθ, h])
 
 variable {F E} in
-/-- Two cuspidal parameters are related by `TauCeti.gl2CuspidalSetoid` exactly when the second
-lies in the orbit `{θ, θ^q}` of the first. -/
+/-- Two cuspidal parameters are related by {name}`TauCeti.gl2CuspidalSetoid` exactly when the second
+lies in the orbit $`\{\theta, \theta^q\}` of the first. -/
 @[simp]
 theorem gl2CuspidalSetoid_apply
     {θ θ' : {θ : Eˣ →* ℂˣ // θ.comp (powMonoidHom (Fintype.card F)) ≠ θ}} :
@@ -123,20 +139,24 @@ theorem gl2CuspidalSetoid_apply
       θ'.val = θ.val ∨ θ'.val = θ.val.comp (powMonoidHom (Fintype.card F)) :=
   Iff.rfl
 
-/-- **The classical parameters of the irreducible characters of `GL₂(𝔽_q)`**, one constructor
-for each of the four families: a character `α` of `Fˣ` for the linear characters `α ∘ det` and
-for the Steinberg twists `(α ∘ det) ⊗ St`, an unordered pair `{α, β}` of distinct characters of
-`Fˣ` for the principal series `Ind_B^{GL₂}(α ⊗ β)`, and an orbit `{θ, θ^q}` of characters of `Eˣ`
-with `θ^q ≠ θ` for the cuspidal characters. -/
+/-- *The classical parameters of the irreducible characters of
+$`\operatorname{GL}_2(\mathbb{F}_q)`*, one constructor for each of the four families: a character
+$`\alpha` of $`F^x` for the linear characters $`\alpha \circ \det` and for the Steinberg twists
+$`(\alpha \circ \det) \otimes \operatorname{St}`, an unordered pair $`\{\alpha, \beta\}` of distinct
+characters of $`F^x` for the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)`, and an orbit
+$`\{\theta, \theta^q\}` of characters of $`E^x` with $`\theta^q \ne \theta` for the cuspidal
+characters. -/
 inductive GL2CharacterParam where
-  /-- The parameter of the linear character `α ∘ det`. -/
+  /-- The parameter of the linear character $`\alpha \circ \det`. -/
   | linear (α : Fˣ →* ℂˣ)
-  /-- The parameter of the Steinberg twist `(α ∘ det) ⊗ St`. -/
+  /-- The parameter of the Steinberg twist $`(\alpha \circ \det) \otimes \operatorname{St}`. -/
   | steinbergTwist (α : Fˣ →* ℂˣ)
-  /-- The parameter of the principal series `Ind_B^{GL₂}(α ⊗ β)`, for `s = {α, β}` with
-  `α ≠ β`. -/
+  /-- The parameter of the principal series
+  $`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)`, for $`s = \{\alpha, \beta\}`
+  with $`\alpha \ne \beta`. -/
   | principalSeries (s : Sym2 (Fˣ →* ℂˣ)) (hs : ¬ s.IsDiag)
-  /-- The parameter of the cuspidal character attached to the orbit `{θ, θ^q}`. -/
+  /-- The parameter of the cuspidal character attached to the orbit $`\{\theta, \theta^q\}`. -/
   | cuspidal (o : Quotient (gl2CuspidalSetoid F E))
 
 variable {F E}
@@ -152,8 +172,8 @@ private theorem ofFDRep_GL2PrincipalSeries_comm (α β : Fˣ →* ℂˣ) :
     rw [ClassFunction.ofFDRep_apply, ClassFunction.ofFDRep_apply,
       FDRep.char_iso (nonempty_iso_GL2PrincipalSeries_swap F α β).some])
 
-/-- The cuspidal virtual character, built from Mathlib's canonical additive character of `F`, is
-constant on the orbits `{θ, θ^q}`, so it descends to cuspidal parameters. -/
+/-- The cuspidal virtual character, built from Mathlib's canonical additive character of {lean}`F`,
+is constant on the orbits $`\{\theta, \theta^q\}`, so it descends to cuspidal parameters. -/
 private theorem GL2CuspidalVirtualCharacter_eq_of_rel
     {θ θ' : {θ : Eˣ →* ℂˣ // θ.comp (powMonoidHom (Fintype.card F)) ≠ θ}}
     (h : (gl2CuspidalSetoid F E) θ θ') :
@@ -162,9 +182,11 @@ private theorem GL2CuspidalVirtualCharacter_eq_of_rel
   rcases h with h | h <;> rw [h]
   rw [GL2CuspidalVirtualCharacter_comp_powMonoidHom]
 
-/-- **The irreducible character of `GL₂(𝔽_q)` with a given parameter**, as a class function: the
-character of `α ∘ det`, of `(α ∘ det) ⊗ St`, of `Ind_B^{GL₂}(α ⊗ β)`, or of the cuspidal
-representation attached to `θ`, according to the family of the parameter. -/
+/-- *The irreducible character of $`\operatorname{GL}_2(\mathbb{F}_q)` with a given parameter*, as a
+class function: the character of $`\alpha \circ \det`, of
+$`(\alpha \circ \det) \otimes \operatorname{St}`, of
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)`, or of the cuspidal
+representation attached to $`\theta`, according to the family of the parameter. -/
 noncomputable def classFunction : GL2CharacterParam F E → ClassFunction ℂ (GL (Fin 2) F)
   | linear α => ClassFunction.ofFDRep (GL2Linear F α)
   | steinbergTwist α => ClassFunction.ofFDRep (GL2SteinbergTwist F α)
@@ -176,36 +198,37 @@ noncomputable def classFunction : GL2CharacterParam F E → ClassFunction ℂ (G
         GL2CuspidalVirtualCharacter F E θ.val (AddChar.FiniteField.primitiveChar_to_Complex F))
       (fun _ _ h => GL2CuspidalVirtualCharacter_eq_of_rel h) o
 
-/-- The row of a linear parameter, as a function, is the character of `α ∘ det`. -/
+/-- The row of a linear parameter, as a function, is the character of $`\alpha \circ \det`. -/
 @[simp]
 theorem coe_classFunction_linear (α : Fˣ →* ℂˣ) :
     ((linear (E := E) α).classFunction : GL (Fin 2) F → ℂ) = (GL2Linear F α).character :=
   funext (ClassFunction.ofFDRep_apply _)
 
-/-- The row of a Steinberg parameter, as a function, is the character of `(α ∘ det) ⊗ St`. -/
+/-- The row of a Steinberg parameter, as a function, is the character of
+$`(\alpha \circ \det) \otimes \operatorname{St}`. -/
 @[simp]
 theorem coe_classFunction_steinbergTwist (α : Fˣ →* ℂˣ) :
     ((steinbergTwist (E := E) α).classFunction : GL (Fin 2) F → ℂ) =
       (GL2SteinbergTwist F α).character :=
   funext (ClassFunction.ofFDRep_apply _)
 
-/-- The row of a principal-series parameter `{α, β}`, as a function, is the character of
-`Ind_B^{GL₂}(α ⊗ β)`. -/
+/-- The row of a principal-series parameter $`\{\alpha, \beta\}`, as a function, is the character of
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)`. -/
 @[simp]
 theorem coe_classFunction_principalSeries_mk (α β : Fˣ →* ℂˣ) (h : ¬ s(α, β).IsDiag) :
     ((principalSeries (E := E) s(α, β) h).classFunction : GL (Fin 2) F → ℂ) =
       (GL2PrincipalSeries F α β).character :=
   funext (ClassFunction.ofFDRep_apply _)
 
-/-- The row of a cuspidal parameter `{θ, θ^q}`, as a function, is the character of the cuspidal
-representation attached to `θ`. -/
+/-- The row of a cuspidal parameter $`\{\theta, \theta^q\}`, as a function, is the character of the
+cuspidal representation attached to {lean}`θ`. -/
 @[simp]
 theorem coe_classFunction_cuspidal_mk
     (θ : {θ : Eˣ →* ℂˣ // θ.comp (powMonoidHom (Fintype.card F)) ≠ θ}) :
     ((cuspidal ⟦θ⟧).classFunction : GL (Fin 2) F → ℂ) = (GL2Cuspidal θ.val θ.property).character :=
   (character_GL2Cuspidal θ.val θ.property).symm
 
-/-- The row of a parameter is an irreducible character of `GL₂(F)`. -/
+/-- The row of a parameter is an irreducible character of $`\operatorname{GL}_2(F)`. -/
 theorem classFunction_mem_irreducibleCharacters (i : GL2CharacterParam F E) :
     (i.classFunction : GL (Fin 2) F → ℂ) ∈ irreducibleCharacters ℂ (GL (Fin 2) F) := by
   rcases i with α | α | ⟨s, hs⟩ | o
@@ -224,11 +247,11 @@ theorem classFunction_mem_irreducibleCharacters (i : GL2CharacterParam F E) :
       rw [coe_classFunction_cuspidal_mk]
       exact (GL2Cuspidal θ.val θ.property).character_mem_irreducibleCharacters
 
-/-- **Distinct parameters have distinct characters.** Across families this is the disjointness of
-the four families; within a family it is the identification of the parameters: a character of
-`Fˣ` for the linear characters and the Steinberg twists, the unordered pair for the principal
-series (`TauCeti.nonempty_iso_GL2PrincipalSeries_iff`) and the orbit `{θ, θ^q}` for the cuspidal
-characters (`TauCeti.GL2CuspidalVirtualCharacter_eq_iff`). -/
+/-- *Distinct parameters have distinct characters.* Across families this is the disjointness of the
+four families; within a family it is the identification of the parameters: a character of $`F^x` for
+the linear characters and the Steinberg twists, the unordered pair for the principal series
+({name}`TauCeti.nonempty_iso_GL2PrincipalSeries_iff`) and the orbit $`\{\theta, \theta^q\}` for the
+cuspidal characters ({name}`TauCeti.GL2CuspidalVirtualCharacter_eq_iff`). -/
 theorem coe_classFunction_injective :
     Function.Injective fun i : GL2CharacterParam F E => (i.classFunction : GL (Fin 2) F → ℂ) := by
   have hψ := (AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive F).ne_one
@@ -264,8 +287,9 @@ theorem coe_classFunction_injective :
     exact Quotient.sound
       ((GL2CuspidalVirtualCharacter_eq_iff _ _ hψ hψ).mp (Subtype.ext hij))
 
-/-- **Every irreducible character of `GL₂(F)` has a parameter.** This is the classification
-`TauCeti.irreducibleCharacters_GL2_eq_union`, read through the parametrisation. -/
+/-- *Every irreducible character of $`\operatorname{GL}_2(F)` has a parameter.* This is the
+classification {name}`TauCeti.irreducibleCharacters_GL2_eq_union`, read through the parametrisation.
+-/
 theorem exists_coe_classFunction_eq {f : GL (Fin 2) F → ℂ}
     (hf : f ∈ irreducibleCharacters ℂ (GL (Fin 2) F)) :
     ∃ i : GL2CharacterParam F E, (i.classFunction : GL (Fin 2) F → ℂ) = f := by
@@ -279,8 +303,8 @@ theorem exists_coe_classFunction_eq {f : GL (Fin 2) F → ℂ}
   · exact ⟨cuspidal ⟦⟨θ, hθ⟩⟧, rfl⟩
 
 variable (F E) in
-/-- **The parameters are in bijection with the irreducible characters of `GL₂(F)`**, a parameter
-going to the character of its family. -/
+/-- *The parameters are in bijection with the irreducible characters of $`\operatorname{GL}_2(F)`*,
+a parameter going to the character of its family. -/
 noncomputable def equivIrreducibleCharacters :
     GL2CharacterParam F E ≃ irreducibleCharacters ℂ (GL (Fin 2) F) :=
   Equiv.ofBijective (fun i => ⟨i.classFunction, i.classFunction_mem_irreducibleCharacters⟩)
@@ -301,8 +325,8 @@ instance : Finite (GL2CharacterParam F E) :=
     rw [Nat.card_congr (equivIrreducibleCharacters F E), card_irreducibleCharacters]
     exact Nat.card_pos.ne')
 
-/-- The degree of the irreducible character with a given parameter: `1` for the linear
-characters, `q` for the Steinberg twists, `q + 1` for the principal series and `q - 1` for the
+/-- The degree of the irreducible character with a given parameter: $`1` for the linear
+characters, $`q` for the Steinberg twists, $`q + 1` for the principal series and $`q - 1` for the
 cuspidal characters. -/
 def degree : GL2CharacterParam F E → ℕ
   | linear _ => 1
@@ -310,22 +334,23 @@ def degree : GL2CharacterParam F E → ℕ
   | principalSeries _ _ => Fintype.card F + 1
   | cuspidal _ => Fintype.card F - 1
 
-/-- The linear characters have degree `1`. -/
+/-- The linear characters have degree $`1`. -/
 @[simp] theorem degree_linear (α : Fˣ →* ℂˣ) : (linear (E := E) α).degree = 1 := (rfl)
 
-/-- The Steinberg twists have degree `q`. -/
+/-- The Steinberg twists have degree $`q`. -/
 @[simp] theorem degree_steinbergTwist (α : Fˣ →* ℂˣ) :
     (steinbergTwist (E := E) α).degree = Fintype.card F := (rfl)
 
-/-- The principal series have degree `q + 1`. -/
+/-- The principal series have degree $`q + 1`. -/
 @[simp] theorem degree_principalSeries (s : Sym2 (Fˣ →* ℂˣ)) (hs : ¬ s.IsDiag) :
     (principalSeries (E := E) s hs).degree = Fintype.card F + 1 := (rfl)
 
-/-- The cuspidal characters have degree `q - 1`. -/
+/-- The cuspidal characters have degree $`q - 1`. -/
 @[simp] theorem degree_cuspidal (o : Quotient (gl2CuspidalSetoid F E)) :
     (cuspidal o).degree = Fintype.card F - 1 := (rfl)
 
-/-- The irreducible character with a given parameter takes the value `degree` at the identity. -/
+/-- The irreducible character with a given parameter takes the value {name}`degree` at the identity.
+-/
 @[simp]
 theorem classFunction_apply_one (i : GL2CharacterParam F E) :
     (i.classFunction : GL (Fin 2) F → ℂ) 1 = i.degree := by
@@ -340,7 +365,7 @@ theorem classFunction_apply_one (i : GL2CharacterParam F E) :
 end GL2CharacterParam
 
 variable (F E) in
-/-- **There are `q² - 1` parameters**, as many as conjugacy classes of `GL₂(F)`. -/
+/-- *There are $`q^2 - 1` parameters*, as many as conjugacy classes of $`\operatorname{GL}_2(F)`. -/
 theorem natCard_GL2CharacterParam :
     Nat.card (GL2CharacterParam F E) = Fintype.card F ^ 2 - 1 := by
   let _ : Invertible (Nat.card (GL (Fin 2) F) : ℂ) :=
@@ -355,25 +380,26 @@ section Table
 variable (F : Type) [Field F] [Fintype F] (E : Type*) [Field E] [Algebra F E]
   [Algebra.IsQuadraticExtension F E]
 
-/-- **The character table of `GL₂(𝔽_q)`**, with rows labelled by the classical parameters
-`TauCeti.GL2CharacterParam F E` and columns by the conjugacy classes: the entry in row `i` and
-column `C` is the value of the irreducible character with parameter `i` on `C`. -/
+/-- *The character table of $`\operatorname{GL}_2(\mathbb{F}_q)`*, with rows labelled by the
+classical parameters {lean}`TauCeti.GL2CharacterParam F E` and columns by the conjugacy classes: the
+entry in row $`i` and column $`C` is the value of the irreducible character with parameter $`i` on
+$`C`. -/
 noncomputable def GL2CharacterTable :
     Matrix (GL2CharacterParam F E) (ConjClasses (GL (Fin 2) F)) ℂ := fun i =>
   ClassFunction.toConjClasses i.classFunction
 
 variable {F E}
 
-/-- The entry of the table in row `i` and the column of `g` is the value at `g` of the irreducible
-character with parameter `i`. -/
+/-- The entry of the table in row {lean}`i` and the column of {lean}`g` is the value at {lean}`g` of
+the irreducible character with parameter {lean}`i`. -/
 @[simp]
 theorem GL2CharacterTable_apply (i : GL2CharacterParam F E) (g : GL (Fin 2) F) :
     GL2CharacterTable F E i (ConjClasses.mk g) = (i.classFunction : GL (Fin 2) F → ℂ) g :=
   ClassFunction.toConjClasses_mk _ g
 
-/-- An explicit matrix containing every parameter row is the full `GL₂` character table
-up to an enumeration of its rows, provided its columns enumerate all conjugacy classes and
-its row index has at most as many elements as the parameter type. -/
+/-- An explicit matrix containing every parameter row is the full $`\operatorname{GL}_2` character
+table up to an enumeration of its rows, provided its columns enumerate all conjugacy classes and its
+row index has at most as many elements as the parameter type. -/
 theorem exists_equiv_submatrix_GL2CharacterTable_eq {ι κ : Type*} [Finite ι]
     (c : κ → ConjClasses (GL (Fin 2) F)) (hc : Function.Bijective c)
     (M : Matrix ι κ ℂ)
@@ -390,15 +416,16 @@ theorem exists_equiv_submatrix_GL2CharacterTable_eq {ι κ : Type*} [Finite ι]
   refine ⟨(Equiv.ofBijective f hbij).symm, Matrix.ext fun k j => ?_⟩
   rw [submatrix_apply, hf, Equiv.ofBijective_apply_symm_apply f hbij k]
 
-/-- **The identity column lists the degrees** `1`, `q`, `q + 1` and `q - 1` of the four
+/-- *The identity column lists the degrees* $`1`, $`q`, $`q + 1` and $`q - 1` of the four
 families. -/
 theorem GL2CharacterTable_mk_one (i : GL2CharacterParam F E) :
     GL2CharacterTable F E i (ConjClasses.mk 1) = i.degree := by
   rw [GL2CharacterTable_apply, GL2CharacterParam.classFunction_apply_one]
 
 variable (F E) in
-/-- **The table is the character table of `GL₂(F)` with its rows relabelled**: row `i` is the row
-of `TauCeti.characterTable` enumerating the irreducible character with parameter `i`. -/
+/-- *The table is the character table of $`\operatorname{GL}_2(F)` with its rows relabelled*: row
+$`i` is the row of {name}`TauCeti.characterTable` enumerating the irreducible character with
+parameter $`i`. -/
 theorem GL2CharacterTable_eq_submatrix_characterTable :
     GL2CharacterTable F E = (characterTable ℂ (GL (Fin 2) F)).submatrix
       ((GL2CharacterParam.equivIrreducibleCharacters F E).trans
@@ -410,8 +437,8 @@ theorem GL2CharacterTable_eq_submatrix_characterTable :
     GL2CharacterParam.coe_equivIrreducibleCharacters_apply]
 
 open Classical in
-/-- **The rows of the table are orthonormal** for the character pairing: the irreducible
-characters with parameters `i` and `j` pair to `1` when `i = j` and to `0` otherwise. -/
+/-- *The rows of the table are orthonormal* for the character pairing: the irreducible characters
+with parameters {lean}`i` and {lean}`j` pair to $`1` when $`i = j` and to $`0` otherwise. -/
 theorem GL2CharacterParam.characterPairing_classFunction
     (i j : GL2CharacterParam F E) :
     ClassFunction.characterPairing i.classFunction j.classFunction = if i = j then 1 else 0 := by
@@ -426,10 +453,11 @@ theorem GL2CharacterParam.characterPairing_classFunction
   rw [h, h, characterPairing_ofCharacter_irreducibleRepresentation_orthonormal]
   simp only [τ.apply_eq_iff_eq]
 
-/-- **The table satisfies the specification of a character table**, under any enumeration of its
-rows by `Fin (q² - 1)`: its identity column lists positive divisors of `|GL₂(F)|` whose squares sum
-to `|GL₂(F)|`, its rows are orthonormal for the class-size weighted Hermitian pairing, and its
-normalized rows are common eigenrows of the class-multiplication matrices. -/
+/-- *The table satisfies the specification of a character table*, under any enumeration of its rows
+by $`\operatorname{Fin}(q^2 - 1)`: its identity column lists positive divisors of
+$`|\operatorname{GL}_2(F)|` whose squares sum to $`|\operatorname{GL}_2(F)|`, its rows are
+orthonormal for the class-size weighted Hermitian pairing, and its normalized rows are common
+eigenrows of the class-multiplication matrices. -/
 theorem isCharacterTableSpec_GL2CharacterTable_submatrix [Fintype (GL (Fin 2) F)]
     [DecidableEq (GL (Fin 2) F)]
     (e : Fin (Nat.card (ConjClasses (GL (Fin 2) F))) ≃ GL2CharacterParam F E) :

@@ -8,19 +8,24 @@ module
 public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix
 public import TauCeti.QuantumGroups.OqSL2.Pairing
 public import TauCeti.LinearAlgebra.Matrix.ToLin
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The fundamental right comodule of `O_q(SL₂)`
+# The fundamental right comodule of $`O_q(\operatorname{SL}_2)`
 
-The fundamental matrix defines a right coaction on column vectors in `ℂ²`. Contracting this
-coaction with the Hopf pairing gives the fundamental `U_q(sl₂)` representation as a linear map.
+The fundamental matrix defines a right coaction on column vectors in $`\mathbb{C}^2`. Contracting
+this coaction with the Hopf pairing gives the fundamental $`U_q(sl_2)` representation as a linear
+map.
 
 ## Main declarations
 
-* `TauCeti.OqSL2.fundamentalComodule`: the right comodule with fundamental coefficient matrix.
-* `TauCeti.UqSl2.pairedFundamentalAction_eq_mulVecLin`: its paired action is the fundamental
-  representation on column vectors.
-* `TauCeti.UqSl2.pairedFundamentalAction_normalizedBasis_equivFun`: normalized coordinates
+* {forward}`TauCeti.OqSL2.fundamentalComodule`: the right comodule with fundamental coefficient
+  matrix.
+* {forward}`TauCeti.UqSl2.pairedFundamentalAction_eq_mulVecLin`: its paired action is the
+  fundamental representation on column vectors.
+* {forward}`TauCeti.UqSl2.pairedFundamentalAction_normalizedBasis_equivFun`: normalized coordinates
   intertwine the positive fundamental ladder action and the paired action.
 -/
 
@@ -69,7 +74,7 @@ noncomputable def pairedFundamentalAction {q : ℂ}
   simpa only [Matrix.col_apply, Pi.basisFun_repr] using
     (Pi.basisFun ℂ (Fin 2)).sum_repr ((fundamentalRep q hq β x).col j)
 
-/-- For positive real `q`, normalized coordinates intertwine the positive fundamental ladder
+/-- For positive real {lean}`q`, normalized coordinates intertwine the positive fundamental ladder
 action with the action obtained from the fundamental right comodule by the Hopf pairing. -/
 theorem pairedFundamentalAction_normalizedBasis_equivFun {q : ℝ} (hq : 0 < q)
     (hd : q - q⁻¹ ≠ 0) (x : UqSl2 (q : ℂ)) (v : LadderModule (q : ℂ) 1 1) :

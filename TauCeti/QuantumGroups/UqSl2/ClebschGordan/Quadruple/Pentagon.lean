@@ -9,6 +9,8 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.Recoupling
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.InnerLeft
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.InnerRight
 
+set_option doc.verso true
+
 /-! # Pentagon between the five complete channel spaces
 
 Each edge is the actual coproduct tensor associator expressed in the normalized
@@ -20,9 +22,9 @@ recoupling maps, including preservation of the middle inner channel.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XII.
-* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra `U_q(sl(2))`,
-  `q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XII.
+* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra $`U_q(sl(2))`,
+  $`q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
   (for the quantum recoupling pentagon relation, up to basis rescaling).
 
 -/

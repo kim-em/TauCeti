@@ -9,37 +9,46 @@ public import TauCeti.QuantumGroups.OqSL2.Basic
 public import Mathlib.RingTheory.HopfAlgebra.Convolution
 import Mathlib.Tactic.FieldSimp
 import Mathlib.Tactic.Module
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Hopf algebra structure on `O_q(SL₂)`
+# The Hopf algebra structure on $`O_q(\operatorname{SL}_2)`
 
-For a nonzero parameter `q`, the quantum coordinate algebra `OqSL2 q` is a Hopf algebra with the
-matrix coproduct and counit of its fundamental matrix `u = [[a, b], [c, d]]`,
+For a nonzero parameter $`q`, the quantum coordinate algebra
+{forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q` is a Hopf algebra with the matrix coproduct and counit
+of its fundamental matrix $`u = [[a, b], [c, d]]`,
 
-`Δ(u_ij) = ∑_k u_ik ⊗ u_kj`,  `ε(u_ij) = δ_ij`,
+$`\Delta(u_{ij}) = \sum_k u_{ik} \otimes u_{kj}`,  $`\varepsilon(u_{ij}) = \delta_{ij}`,
 
-and the antipode `S(a) = d`, `S(b) = -q⁻¹ b`, `S(c) = -q c`, `S(d) = a`, the quantum adjugate
-of `u`. The coproduct and counit descend through the presentation's universal property because the
-relations of `OqSL2 q` are those of a quantum matrix with quantum determinant one; the antipode
-descends as an algebra map into the opposite algebra, and the antipode identities reduce to the
-two forms `a d - q b c = 1` and `d a - q⁻¹ b c = 1` of the quantum determinant relation.
+and the antipode $`S(a) = d`, $`S(b) = -q^{-1} b`, $`S(c) = -q c`, $`S(d) = a`, the quantum adjugate
+of $`u`. The coproduct and counit descend through the presentation's universal property because the
+relations of {forward_lean (ns := TauCeti.OqSL2)}`OqSL2 q` are those of a quantum matrix with
+quantum determinant one; the antipode descends as an algebra map into the opposite algebra, and the
+antipode identities reduce to the two forms $`a d - q b c = 1` and $`d a - q^{-1} b c = 1` of the
+quantum determinant relation.
 
 ## Main definitions
 
-* `TauCeti.OqSL2.instBialgebra`, `TauCeti.OqSL2.instHopfAlgebra`: the Hopf algebra structure.
+* {forward}`TauCeti.OqSL2.instBialgebra`, {forward}`TauCeti.OqSL2.instHopfAlgebra`: the Hopf algebra
+  structure.
 
 ## Main results
 
-* `TauCeti.OqSL2.comul_fundamentalMatrix`: `Δ(u_ij) = ∑_k u_ik ⊗ u_kj`.
-* `TauCeti.OqSL2.counit_fundamentalMatrix`: `ε(u_ij) = δ_ij`.
-* `TauCeti.OqSL2.comul_a` and its companions, `counit_a`, `antipode_a` and their companions: the
-  values of the structure maps on the generators.
+* {forward}`TauCeti.OqSL2.comul_fundamentalMatrix`:
+  $`\Delta(u_{ij}) = \sum_k u_{ik} \otimes u_{kj}`.
+* {forward}`TauCeti.OqSL2.counit_fundamentalMatrix`: $`\varepsilon(u_{ij}) = \delta_{ij}`.
+* {forward}`TauCeti.OqSL2.comul_a` and its companions,
+  {forward (full := TauCeti.OqSL2.counit_a)}`counit_a`,
+  {forward (full := TauCeti.OqSL2.antipode_a)}`antipode_a` and their companions: the values of the
+  structure maps on the generators.
 
 ## References
 
-* A. Klimyk and K. Schmüdgen, *Quantum Groups and Their Representations*, Springer, 1997,
-  Section 4.1.2, for the Hopf structure of `O_q(SL(2))`.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Sections IV.6 and IV.7.
+* A. Klimyk and K. Schmüdgen, _Quantum Groups and Their Representations_, Springer, 1997,
+  Section 4.1.2, for the Hopf structure of $`O_q(\operatorname{SL}(2))`.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Sections IV.6 and IV.7.
 -/
 
 public section
@@ -50,7 +59,7 @@ namespace TauCeti.OqSL2
 
 variable (q : ℂ) [Fact (q ≠ 0)]
 
-/-- The parameter `q` is nonzero, from the instance `Fact (q ≠ 0)`. -/
+/-- The parameter {lean}`q` is nonzero, from the instance {lean}`Fact (q ≠ 0)`. -/
 theorem q_ne_zero : q ≠ 0 := Fact.out
 
 /- Each relation check below expands products of generators, brings every product of two
@@ -81,7 +90,8 @@ private def comulTuple : GeneratorTuple q (OqSL2 q ⊗[ℂ] OqSL2 q) where
   a_mul_d_sub_d_mul_a := by normalize_oqSL2
   a_mul_d_sub_b_mul_c := by normalize_oqSL2
 
-/-- The matrix coproduct `Δ(u_ij) = ∑_k u_ik ⊗ u_kj` of the fundamental matrix. -/
+/-- The matrix coproduct $`\Delta(u_{ij}) = \sum_k u_{ik} \otimes u_{kj}` of the fundamental matrix.
+-/
 def comul : OqSL2 q →ₐ[ℂ] OqSL2 q ⊗[ℂ] OqSL2 q := lift (comulTuple q)
 
 @[local simp] private theorem comul_aAux :
@@ -113,7 +123,7 @@ private def counitTuple (q : ℂ) : GeneratorTuple q ℂ where
   a_mul_d_sub_d_mul_a := by simp
   a_mul_d_sub_b_mul_c := by simp
 
-/-- The counit `ε(u_ij) = δ_ij` of the fundamental matrix. -/
+/-- The counit $`\varepsilon(u_{ij}) = \delta_{ij}` of the fundamental matrix. -/
 def counit (q : ℂ) : OqSL2 q →ₐ[ℂ] ℂ := lift (counitTuple q)
 
 omit [Fact (q ≠ 0)] in
@@ -128,39 +138,39 @@ omit [Fact (q ≠ 0)] in
 omit [Fact (q ≠ 0)] in
 @[local simp] private theorem counit_dAux : counit q (d q) = 1 := by simp [counit, counitTuple]
 
-/-- The bialgebra structure of `O_q(SL₂)`, with the matrix coproduct and counit. -/
+/-- The bialgebra structure of $`O_q(\operatorname{SL}_2)`, with the matrix coproduct and counit. -/
 noncomputable instance instBialgebra : Bialgebra ℂ (OqSL2 q) :=
   Bialgebra.ofAlgHom (comul q) (counit q)
     (by apply hom_ext <;> simp [TensorProduct.add_tmul, TensorProduct.tmul_add] <;> abel)
     (by apply hom_ext <;> simp)
     (by apply hom_ext <;> simp)
 
-/-- The coproduct of `a`. -/
+/-- The coproduct of {name}`a`. -/
 @[simp] theorem comul_a : Coalgebra.comul (R := ℂ) (a q) = a q ⊗ₜ[ℂ] a q + b q ⊗ₜ[ℂ] c q :=
   comul_aAux q
 
-/-- The coproduct of `b`. -/
+/-- The coproduct of {name}`b`. -/
 @[simp] theorem comul_b : Coalgebra.comul (R := ℂ) (b q) = a q ⊗ₜ[ℂ] b q + b q ⊗ₜ[ℂ] d q :=
   comul_bAux q
 
-/-- The coproduct of `c`. -/
+/-- The coproduct of {name}`c`. -/
 @[simp] theorem comul_c : Coalgebra.comul (R := ℂ) (c q) = c q ⊗ₜ[ℂ] a q + d q ⊗ₜ[ℂ] c q :=
   comul_cAux q
 
-/-- The coproduct of `d`. -/
+/-- The coproduct of {name}`d`. -/
 @[simp] theorem comul_d : Coalgebra.comul (R := ℂ) (d q) = c q ⊗ₜ[ℂ] b q + d q ⊗ₜ[ℂ] d q :=
   comul_dAux q
 
-/-- The counit of `a` is one. -/
+/-- The counit of {name}`a` is one. -/
 @[simp] theorem counit_a : Coalgebra.counit (R := ℂ) (a q) = 1 := counit_aAux q
 
-/-- The counit of `b` is zero. -/
+/-- The counit of {name}`b` is zero. -/
 @[simp] theorem counit_b : Coalgebra.counit (R := ℂ) (b q) = 0 := counit_bAux q
 
-/-- The counit of `c` is zero. -/
+/-- The counit of {name}`c` is zero. -/
 @[simp] theorem counit_c : Coalgebra.counit (R := ℂ) (c q) = 0 := counit_cAux q
 
-/-- The counit of `d` is one. -/
+/-- The counit of {name}`d` is one. -/
 @[simp] theorem counit_d : Coalgebra.counit (R := ℂ) (d q) = 1 := counit_dAux q
 
 private noncomputable def antipodeTuple : GeneratorTuple q (OqSL2 q)ᵐᵒᵖ where
@@ -176,7 +186,7 @@ private noncomputable def antipodeTuple : GeneratorTuple q (OqSL2 q)ᵐᵒᵖ wh
   a_mul_d_sub_d_mul_a := MulOpposite.unop_injective (by normalize_oqSL2)
   a_mul_d_sub_b_mul_c := MulOpposite.unop_injective (by normalize_oqSL2)
 
-/-- The antipode, the quantum adjugate `S(u) = [[d, -q⁻¹ b], [-q c, a]]`, as an algebra map into
+/-- The antipode, the quantum adjugate $`S(u) = [[d, -q^{-1} b], [-q c, a]]`, as an algebra map into
 the opposite algebra. -/
 noncomputable def antipodeOp : OqSL2 q →ₐ[ℂ] (OqSL2 q)ᵐᵒᵖ := lift (antipodeTuple q)
 
@@ -196,7 +206,7 @@ noncomputable def antipodeOp : OqSL2 q →ₐ[ℂ] (OqSL2 q)ᵐᵒᵖ := lift (a
     antipodeOp q (d q) = MulOpposite.op (a q) := by
   simp [antipodeOp, antipodeTuple]
 
-/-- The Hopf algebra structure of `O_q(SL₂)`. -/
+/-- The Hopf algebra structure of $`O_q(\operatorname{SL}_2)`. -/
 noncomputable instance instHopfAlgebra : HopfAlgebra ℂ (OqSL2 q) :=
   -- Mathlib's constructor extends the antipode identities from the generators.
   HopfAlgebra.ofAntipodeOfAdjoin (antipodeOp q) (adjoin_range_generator q)
@@ -219,30 +229,31 @@ noncomputable instance instHopfAlgebra : HopfAlgebra ℂ (OqSL2 q) :=
           LinearMap.mul'_apply, Algebra.linearMap_apply, map_one, map_zero] <;>
         normalize_oqSL2)
 
-/-- The antipode of `a` is `d`. -/
+/-- The antipode of {name}`a` is {name}`d`. -/
 @[simp] theorem antipode_a : HopfAlgebra.antipode ℂ (a q) = d q := by
   simp [HopfAlgebra.antipode]
 
-/-- The antipode of `b` is `-q⁻¹ b`. -/
+/-- The antipode of {name}`b` is $`-q^{-1} b`. -/
 @[simp] theorem antipode_b : HopfAlgebra.antipode ℂ (b q) = -q⁻¹ • b q := by
   simp [HopfAlgebra.antipode]
 
-/-- The antipode of `c` is `-q c`. -/
+/-- The antipode of {name}`c` is {lean}`-q • c q`. -/
 @[simp] theorem antipode_c : HopfAlgebra.antipode ℂ (c q) = -q • c q := by
   simp [HopfAlgebra.antipode]
 
-/-- The antipode of `d` is `a`. -/
+/-- The antipode of {name}`d` is {name}`a`. -/
 @[simp] theorem antipode_d : HopfAlgebra.antipode ℂ (d q) = a q := by
   simp [HopfAlgebra.antipode]
 
 /-- The coproduct of the fundamental matrix is the matrix coproduct
-`Δ(u_ij) = ∑_k u_ik ⊗ u_kj`. -/
+$`\Delta(u_{ij}) = \sum_k u_{ik} \otimes u_{kj}`. -/
 theorem comul_fundamentalMatrix (i j : Fin 2) :
     Coalgebra.comul (R := ℂ) (fundamentalMatrix q i j) =
       ∑ k, fundamentalMatrix q i k ⊗ₜ[ℂ] fundamentalMatrix q k j := by
   fin_cases i <;> fin_cases j <;> simp [Fin.sum_univ_two]
 
-/-- The counit of the fundamental matrix is the identity matrix, `ε(u_ij) = δ_ij`. -/
+/-- The counit of the fundamental matrix is the identity matrix,
+$`\varepsilon(u_{ij}) = \delta_{ij}`. -/
 theorem counit_fundamentalMatrix (i j : Fin 2) :
     Coalgebra.counit (R := ℂ) (fundamentalMatrix q i j) = (1 : Matrix (Fin 2) (Fin 2) ℂ) i j := by
   fin_cases i <;> fin_cases j <;> simp

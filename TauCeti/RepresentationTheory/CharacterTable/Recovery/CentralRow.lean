@@ -7,28 +7,31 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Eigenrow
 public import TauCeti.RepresentationTheory.CharacterTable.Recovery
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The degree identity of a central character row
 
-With `n = |G|` and `s_C = |C|`, a row `Ω = (C ↦ ωᵪ(K_C))` of the central character table satisfies
-`T = ∑_C (n / s_C) Ω(C) Ω(C⁻¹) = (n / χ(1)) ^ 2`, where each quotient `n / s_C` is exact. This is
-Dixon's degree formula `TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card` with the
-denominators of the class sizes cleared. The equation `m ^ 2 * T = n ^ 2` has the degree as its only
-natural-number solution, so the row determines the degree without reference to the ordinary
-character table.
+With $`n = |G|` and $`s_C = |C|`, a row $`\Omega = (C \mapsto \omega_\chi(K_C))` of the central
+character table satisfies $`T = \sum_C (n / s_C) \Omega(C) \Omega(C^{-1}) = (n / \chi(1))^2`, where
+each quotient $`n / s_C` is exact. This is Dixon's degree formula
+{name}`TauCeti.Representation.finrank_sq_mul_classRowNorm_eq_card` with the denominators of the
+class sizes cleared. The equation $`m^2 \cdot T = n^2` has the degree as its only natural-number
+solution, so the row determines the degree without reference to the ordinary character table.
 
 ## Main statements
 
-* `TauCeti.characterDegree_sq_mul_sum_centralCharacterTable_eq_card_sq`: the division-free degree
-  identity.
-* `TauCeti.sum_centralRow_eq_card_div_sq`: the degree identity for a descended row.
-* `TauCeti.natCast_sq_mul_sum_centralRow_eq_iff`: the degree is the unique solution.
+* {forward}`TauCeti.characterDegree_sq_mul_sum_centralCharacterTable_eq_card_sq`: the division-free
+  degree identity.
+* {forward}`TauCeti.sum_centralRow_eq_card_div_sq`: the degree identity for a descended row.
+* {forward}`TauCeti.natCast_sq_mul_sum_centralRow_eq_iff`: the degree is the unique solution.
 
 ## References
 
-* W. Fulton, J. Harris, *Representation Theory*, Theorem 2.12.
-* J. D. Dixon, *High speed computation of group characters* (1967).
+* W. Fulton, J. Harris, _Representation Theory_, Theorem 2.12.
+* J. D. Dixon, _High speed computation of group characters_ (1967).
 -/
 
 public section
@@ -39,9 +42,9 @@ namespace TauCeti
 
 variable {G : Type*} [Group G] [Fintype G] [DecidableEq G]
 
-/-- **The division-free degree identity.** Over any algebraically closed field in which `|G|` is
-invertible, `χ(1) ^ 2 * ∑_C (|G| / |C|) Ω(C) Ω(C⁻¹) = |G| ^ 2`, the quotients being exact natural
-number divisions. -/
+/-- *The division-free degree identity.* Over any algebraically closed field in which $`|G|` is
+invertible, $`\chi(1)^2 \cdot \sum_C (|G| / |C|) \Omega(C) \Omega(C^{-1}) = |G|^2`, the quotients
+being exact natural number divisions. -/
 theorem characterDegree_sq_mul_sum_centralCharacterTable_eq_card_sq {k : Type*} [Field k]
     [IsAlgClosed k] [Invertible (Nat.card G : k)] (i : Fin (Nat.card (ConjClasses G))) :
     (characterDegree k i : k) ^ 2 * ∑ C : ConjClasses G,
@@ -70,9 +73,9 @@ theorem characterDegree_sq_mul_sum_centralCharacterTable_eq_card_sq {k : Type*} 
 variable {K : Type*} [Field K] [Algebra K ℂ] {i : Fin (Nat.card (ConjClasses G))}
   {w : ConjClasses G → K}
 
-/-- **The degree identity for a descended row.** In a field `K` embedded in `ℂ`, a row descending a
-row of the central character table satisfies
-`∑_C (|G| / |C|) w(C) w(C⁻¹) = (|G| / χ(1)) ^ 2`. -/
+/-- *The degree identity for a descended row.* In a field {lean}`K` embedded in $`\mathbb{C}`, a row
+descending a row of the central character table satisfies
+$`\sum_C (|G| / |C|) w(C) w(C^{-1}) = (|G| / \chi(1))^2`. -/
 theorem sum_centralRow_eq_card_div_sq
     (hw : ∀ C, algebraMap K ℂ (w C) = centralCharacterTable ℂ G i C) :
     ∑ C : ConjClasses G, ((Nat.card G / Nat.card C.carrier : ℕ) : K) * w C * w C⁻¹ =
@@ -83,8 +86,8 @@ theorem sum_centralRow_eq_card_div_sq
   rw [div_pow, eq_div_iff (pow_ne_zero 2 hd), mul_comm]
   exact characterDegree_sq_mul_sum_centralCharacterTable_eq_card_sq i
 
-/-- **The row determines the degree.** The degree `χ(1)` is the unique natural number `m` with
-`m ^ 2 * ∑_C (|G| / |C|) w(C) w(C⁻¹) = |G| ^ 2`. -/
+/-- *The row determines the degree.* The degree $`\chi(1)` is the unique natural number {lean}`m`
+with $`m^2 \cdot \sum_C (|G| / |C|) w(C) w(C^{-1}) = |G|^2`. -/
 theorem natCast_sq_mul_sum_centralRow_eq_iff
     (hw : ∀ C, algebraMap K ℂ (w C) = centralCharacterTable ℂ G i C) (m : ℕ) :
     (m : K) ^ 2 *

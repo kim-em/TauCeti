@@ -9,56 +9,61 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.CharacterTable.Determined
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
 import Mathlib.Algebra.CharP.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Realizing a representation over a subfield from its character
 
-Let `L / K` be an extension of fields of characteristic zero and `G` a finite group. A
-representation `W` of `G` over `L` is *realized over `K`* by a representation `V` over `K` when the
-scalar extension `L ⊗[K] V` is isomorphic to `W`. The character of `L ⊗[K] V` is the character of
-`V` read in `L` (`FDRep.character_baseChange`), so the character of a representation realized
-over `K` is a character of `G` over `K`.
+Let $`L / K` be an extension of fields of characteristic zero and $`G` a finite group. A
+representation $`W` of $`G` over $`L` is _realized over $`K`_ by a representation $`V` over $`K`
+when the scalar extension $`L \otimes_{K} V` is isomorphic to $`W`. The character of
+$`L \otimes_{K} V` is the character of $`V` read in $`L` ({name}`FDRep.character_baseChange`), so
+the character of a representation realized over $`K` is a character of $`G` over $`K`.
 
-For an absolutely irreducible `W`, one whose equivariant endomorphisms are the scalars, the
-converse holds in the strongest form a character can give: if the character of `W` is merely an
-*integer combination* of characters of representations over `K`, then `W` is realized over `K`
-(`FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`). The character `χ` of `W` has
-norm `⟨χ, χ⟩ = dim End(W) = 1`, the character pairing commutes with the change of coefficients
-(`TauCeti.ClassFunction.characterPairing_map`), and `algebraMap K L` is injective, so the virtual
-character over `K` with image `χ` also has norm `1` and degree `dim W`. By the norm-one criterion
-`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one` it is the character of an
-absolutely irreducible representation `V` over `K`, and `L ⊗[K] V` has the same character as `W`,
-so is isomorphic to it because representations of a finite group in characteristic zero are
+For an absolutely irreducible $`W`, one whose equivariant endomorphisms are the scalars, the
+converse holds in the strongest form a character can give: if the character of $`W` is merely an
+_integer combination_ of characters of representations over $`K`, then $`W` is realized over $`K`
+({forward}`FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`). The character $`\chi` of
+$`W` has norm $`\langle\chi, \chi\rangle = \dim \operatorname{End}(W) = 1`, the character pairing
+commutes with the change of coefficients ({name}`TauCeti.ClassFunction.characterPairing_map`), and
+{name}`algebraMap` from $`K` to $`L` is injective, so the virtual character over $`K` with image
+$`\chi` also has norm $`1` and degree $`\dim W`. By the norm-one criterion
+{name}`TauCeti.exists_simple_character_eq_of_characterPairing_self_eq_one` it is the character of an
+absolutely irreducible representation $`V` over $`K`, and $`L \otimes_{K} V` has the same character
+as $`W`, so is isomorphic to it because representations of a finite group in characteristic zero are
 determined by their characters.
 
-Over an algebraically closed `L`, such as `ℂ`, every simple object of `FDRep L G` is absolutely
-irreducible, so an irreducible complex representation is realized over a subfield `K` exactly when
-its character lies in the image of the virtual characters over `K`
-(`FDRep.exists_nonempty_iso_baseChange_iff_of_simple`). This is how a character identity proves a
-field of definition: Brauer's theorem in its field-of-definition form writes every irreducible
-complex character of `G` as an integer combination of characters of representations over the
-cyclotomic field `ℚ(ζ_e)`, `e` the exponent of `G`, and the theorem here realizes the
-representation itself over `ℚ(ζ_e)`.
+Over an algebraically closed $`L`, such as $`\mathbb{C}`, every simple object of
+$`\operatorname{FDRep}(L, G)` is absolutely irreducible, so an irreducible complex representation is
+realized over a subfield $`K` exactly when its character lies in the image of the virtual characters
+over $`K` ({forward}`FDRep.exists_nonempty_iso_baseChange_iff_of_simple`). This is how a character
+identity proves a field of definition: Brauer's theorem in its field-of-definition form writes every
+irreducible complex character of $`G` as an integer combination of characters of representations
+over the cyclotomic field $`\mathbb{Q}(\zeta_e)`, $`e` the exponent of $`G`, and the theorem here
+realizes the representation itself over $`\mathbb{Q}(\zeta_e)`.
 
-The hypothesis is about integer combinations, and cannot be weakened to `K`-valued characters: the
+The hypothesis is about integer combinations, and cannot be weakened to $`K`-valued characters: the
 two-dimensional irreducible complex representation of the quaternion group has rational character
-but is not realized over `ℝ`, and only twice its character is the character of a representation
-over `ℝ`.
+but is not realized over $`\mathbb{R}`, and only twice its character is the character of a
+representation over $`\mathbb{R}`.
 
 ## Main results
 
-* `FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`: an absolutely irreducible
-  representation over `L` whose character is the image of a virtual character over `K` is the
-  scalar extension of an absolutely irreducible representation over `K`.
-* `FDRep.exists_nonempty_iso_baseChange_iff`: an absolutely irreducible representation over `L`
-  is realized over `K` exactly when its character is the image of a virtual character over `K`.
-* `FDRep.exists_nonempty_iso_baseChange_iff_of_simple`: the same over an algebraically closed
-  `L`, for simple objects of `FDRep L G`.
+* {forward}`FDRep.exists_simple_nonempty_iso_baseChange_of_character_eq`: an absolutely irreducible
+  representation over $`L` whose character is the image of a virtual character over $`K` is the
+  scalar extension of an absolutely irreducible representation over $`K`.
+* {forward}`FDRep.exists_nonempty_iso_baseChange_iff`: an absolutely irreducible representation over
+  $`L` is realized over $`K` exactly when its character is the image of a virtual character over
+  $`K`.
+* {forward}`FDRep.exists_nonempty_iso_baseChange_iff_of_simple`: the same over an algebraically
+  closed $`L`, for simple objects of $`\operatorname{FDRep}(L, G)`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), Section 12.3.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 10.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), Section 12.3.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 10.
 -/
 
 public section
@@ -72,12 +77,13 @@ namespace FDRep
 variable {K L : Type u} [Field K] [Field L] [Algebra K L] [CharZero K]
 variable {G : Type v} [Group G] [Finite G]
 
-/-- **An absolutely irreducible representation whose character is an integer combination of
-characters over a subfield is realized over that subfield.** Let `L / K` be an extension of fields
-of characteristic zero and `W` a representation of the finite group `G` over `L` whose equivariant
-endomorphisms are the scalars. If the character of `W` is the image of a virtual character `f` of
-`G` over `K`, then `W` is the scalar extension `L ⊗[K] V` of a simple representation `V` over `K`
-whose equivariant endomorphisms are again the scalars. -/
+/-- *An absolutely irreducible representation whose character is an integer combination of
+characters over a subfield is realized over that subfield.* Let $`L / K` be an extension of fields
+of characteristic zero and {lean}`W` a representation of the finite group {lean}`G` over {lean}`L`
+whose equivariant endomorphisms are the scalars. If the character of {lean}`W` is the image of a
+virtual character {lean}`f` of {lean}`G` over {lean}`K`, then {lean}`W` is the scalar extension
+$`L \otimes_{K} V` of a simple representation $`V` over {lean}`K` whose equivariant endomorphisms
+are again the scalars. -/
 theorem exists_simple_nonempty_iso_baseChange_of_character_eq (W : FDRep L G)
     (hW : finrank L (W ⟶ W) = 1) {f : G → K} (hf : f ∈ virtualCharacters K G)
     (hχ : W.character = algebraMap K L ∘ f) :
@@ -105,10 +111,10 @@ theorem exists_simple_nonempty_iso_baseChange_of_character_eq (W : FDRep L G)
   refine ⟨V, hV, hEnd, FDRep.nonempty_iso_of_character_eq _ _ ?_⟩
   rw [FDRep.character_baseChange, hVχ, hχ]
 
-/-- **Realizability over a subfield is a property of the character.** For an extension `L / K` of
-fields of characteristic zero, a representation `W` of a finite group over `L` whose equivariant
-endomorphisms are the scalars is isomorphic to a scalar extension `L ⊗[K] V` exactly when its
-character is the image of a virtual character of `G` over `K`. -/
+/-- *Realizability over a subfield is a property of the character.* For an extension $`L / K` of
+fields of characteristic zero, a representation {lean}`W` of a finite group over {lean}`L` whose
+equivariant endomorphisms are the scalars is isomorphic to a scalar extension $`L \otimes_{K} V`
+exactly when its character is the image of a virtual character of {lean}`G` over {lean}`K`. -/
 theorem exists_nonempty_iso_baseChange_iff (W : FDRep L G)
     (hW : finrank L (W ⟶ W) = 1) :
     (∃ V : FDRep K G, Nonempty (FDRep.of (Representation.baseChange L V.ρ) ≅ W)) ↔
@@ -119,10 +125,10 @@ theorem exists_nonempty_iso_baseChange_iff (W : FDRep L G)
   · obtain ⟨V, -, -, e⟩ := W.exists_simple_nonempty_iso_baseChange_of_character_eq hW hf hχ
     exact ⟨V, e⟩
 
-/-- **An irreducible representation over an algebraically closed field is realized over a subfield
-exactly when its character is the image of a virtual character over the subfield.** For instance,
-an irreducible complex representation is realized over a subfield `K` of `ℂ` when its character
-is an integer combination of characters of representations over `K`. -/
+/-- *An irreducible representation over an algebraically closed field is realized over a subfield
+exactly when its character is the image of a virtual character over the subfield.* For instance, an
+irreducible complex representation is realized over a subfield {lean}`K` of $`\mathbb{C}` when its
+character is an integer combination of characters of representations over {lean}`K`. -/
 theorem exists_nonempty_iso_baseChange_iff_of_simple [IsAlgClosed L]
     (W : FDRep L G) [Simple W] :
     (∃ V : FDRep K G, Nonempty (FDRep.of (Representation.baseChange L V.ρ) ≅ W)) ↔

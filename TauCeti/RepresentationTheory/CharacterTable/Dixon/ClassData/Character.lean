@@ -6,24 +6,29 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Fusion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Characters at the class representatives
 
-Characters over any commutative ring are class functions. Class data `d : TauCeti.ClassData G`
-lists one representative `d.rep i` of every conjugacy class. So two characters of `G` agree as
-soon as they agree at the representatives `d.rep i`: an identity of characters reduces to finitely
-many checks, one per numbered class.
+Characters over any commutative ring are class functions. Class data $`d` of type
+{name}`TauCeti.ClassData` $`G` lists one representative $`\operatorname{rep}_d(i)` of every
+conjugacy class. So two characters of $`G` agree as soon as they agree at the representatives
+{name}`TauCeti.ClassData.rep` $`i` of $`d`: an identity of characters reduces to finitely many
+checks, one per numbered class.
 
 ## Main results
 
-* `TauCeti.ClassData.character_rep_index`: a character takes at each element its value at the
-  representative of the class of that element.
-* `TauCeti.ClassData.character_rep_fusion`: a restricted character takes at each representative of
-  `dH` the value of the original character at the fused representative in `dG`.
-* `TauCeti.ClassData.character_eq_of_rep`: two characters agreeing at the class representatives
-  of `d` are equal.
-* `TauCeti.ClassData.finrank_intertwiningMap_of_character_rep`: in characteristic zero, the
+* {forward}`TauCeti.ClassData.character_rep_index`: a character takes at each element its value at
+  the representative of the class of that element.
+* {forward}`TauCeti.ClassData.character_rep_fusion`: a restricted character takes at each
+  representative of $`d_H` the value of the original character at the fused representative in
+  $`d_G`.
+* {forward}`TauCeti.ClassData.character_eq_of_rep`: two characters agreeing at the class
+  representatives of $`d` are equal.
+* {forward}`TauCeti.ClassData.finrank_intertwiningMap_of_character_rep`: in characteristic zero, the
   dimension of the space of intertwiners between two representations whose characters take
   integer values at the class representatives is the pairing of those values.
 -/
@@ -38,16 +43,17 @@ section CommRing
 
 variable [CommRing k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 
-/-- A character takes at each element `g` its value at the representative `d.rep (d.index g)`
-of the class of `g`, since characters are class functions. -/
+/-- A character takes at each element {lean}`g` its value at the representative
+{lean}`d.rep (d.index g)` of the class of {lean}`g`, since characters are class functions. -/
 theorem character_rep_index [DecidableRel (IsConj : G → G → Prop)] (d : ClassData G)
     (ρ : Representation k G V) (g : G) :
     ρ.character (d.rep (d.index g)) = ρ.character g := by
   simpa only [ClassFunction.ofCharacter_apply] using
     ClassFunction.eq_of_isConj (ClassFunction.ofCharacter ρ) (d.isConj_rep_index g)
 
-/-- **Character restriction along a fusion map**: the character of `ρ.comp φ` at the `i`-th
-representative of `dH` equals the character of `ρ` at the fused representative in `dG`. -/
+/-- *Character restriction along a fusion map*: the character of {lean}`ρ.comp φ` at the
+{lean}`i`-th representative of {lean}`dH` equals the character of {lean}`ρ` at the fused
+representative in {lean}`dG`. -/
 theorem character_rep_fusion {H : Type*} [Group H] (dH : ClassData H) (dG : ClassData G)
     [DecidableRel (IsConj : G → G → Prop)] (φ : H →* G) (ρ : Representation k G V)
     (i : Fin dH.numClasses) :
@@ -55,8 +61,9 @@ theorem character_rep_fusion {H : Type*} [Group H] (dH : ClassData H) (dG : Clas
       ρ.character (dG.rep (dH.fusion dG φ i)) :=
   (dG.character_rep_index ρ (φ (dH.rep i))).symm
 
-/-- **Characters are determined at the class representatives** of class data `d`: characters are
-class functions and every element is conjugate to some `d.rep i`. -/
+/-- *Characters are determined at the class representatives* of class data {lean}`d`: characters are
+class functions and every element is conjugate to some {name}`TauCeti.ClassData.rep` $`i` of $`d`.
+-/
 theorem character_eq_of_rep (d : ClassData G) {ρ : Representation k G V}
     {ρ' : Representation k G W} (h : ∀ i, ρ.character (d.rep i) = ρ'.character (d.rep i)) :
     ρ.character = ρ'.character := by
@@ -68,10 +75,11 @@ end CommRing
 
 variable [Field k] [Group G] [AddCommGroup V] [Module k V] [AddCommGroup W] [Module k W]
 
-/-- **Hom-dimensions from the characters at the class representatives**: in characteristic zero,
-if the characters of `ρ` and `σ` take the integer values `a` and `b` at the class representatives
-of `d`, the space of intertwiners from `ρ` to `σ` has dimension `n` as soon as the pairing
-`∑_g b(g) a(g⁻¹)` of these values over `G` is `|G| n`. -/
+/-- *Hom-dimensions from the characters at the class representatives*: in characteristic zero, if
+the characters of {lean}`ρ` and {lean}`σ` take the integer values {lean}`a` and {lean}`b` at the
+class representatives of {lean}`d`, the space of intertwiners from {lean}`ρ` to {lean}`σ` has
+dimension {lean}`n` as soon as the pairing $`\sum_g b(g) a(g^{-1})` of these values over {lean}`G`
+is $`|G| n`. -/
 theorem finrank_intertwiningMap_of_character_rep [CharZero k] [Fintype G]
     [DecidableRel (IsConj : G → G → Prop)] [FiniteDimensional k V] [FiniteDimensional k W]
     (d : ClassData G) {ρ : Representation k G V} {σ : Representation k G W}

@@ -11,33 +11,57 @@ public import TauCeti.Algebra.Bialgebra.Module.Pi
 public import TauCeti.LinearAlgebra.Pi
 
 import TauCeti.Algebra.BigOperators.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Recoupling three signed ladder modules
 
-There are two normalized decompositions of a triple tensor product `L_m^ε ⊗ L_n^δ ⊗ L_p^ζ` at a
-generic parameter `q`: first decompose the left pair (`clebschGordanLeftEquiv`), or first decompose
-the right pair (`clebschGordanRightEquiv`). `clebschGordanRecouplingEquiv` changes between their
-channel coordinates through the coproduct tensor associator `BialgebraModule.assoc`, without
-choosing any additional normalizations beyond `clebschGordanInclusion`.
+There are two normalized decompositions of a triple tensor product
+$`L_m^{\varepsilon} \otimes L_n^{\delta} \otimes L_p^{\zeta}` at a generic parameter $`q`: first
+decompose the left pair
+({forward (full := TauCeti.UqSl2.clebschGordanLeftEquiv)}`clebschGordanLeftEquiv`), or first
+decompose the right pair
+({forward (full := TauCeti.UqSl2.clebschGordanRightEquiv)}`clebschGordanRightEquiv`).
+{forward (full := TauCeti.UqSl2.clebschGordanRecouplingEquiv)}`clebschGordanRecouplingEquiv` changes
+between their channel coordinates through the coproduct tensor associator
+{name (full := TauCeti.BialgebraModule.assoc)}`BialgebraModule.assoc`, without choosing any
+additional normalizations beyond
+{name (full := TauCeti.UqSl2.clebschGordanInclusion)}`clebschGordanInclusion`.
 
 ## Main definitions and results
 
-* `clebschGordanLeftInclusion`, `clebschGordanRightInclusion`, `clebschGordanLeftProjection`,
-  `clebschGordanRightProjection`: normalized triple-product channel inclusions and projections.
-* `recouplingHom`, `invRecouplingHom`: channel-to-channel recoupling intertwiners through `assoc`
-  and `assoc.symm`.
-* `recouplingCoeff`, `invRecouplingCoeff`: Schur scalars of `recouplingHom` and `invRecouplingHom`,
-  governing their action on every ladder vector `v_l` (`recouplingHom_vec`, `invRecouplingHom_vec`)
-  and vanishing on mismatched channel weights.
-* `assoc_clebschGordanLeftInclusion_vec`, `assoc_symm_clebschGordanRightInclusion_vec`: explicit
-  triple-product expansions of `assoc` and `assoc.symm` on every channel ladder vector `v_l`.
-* `sum_invRecouplingCoeff_mul_recouplingCoeff`, `sum_recouplingCoeff_mul_invRecouplingCoeff`:
-  channel-summed orthogonality of `recouplingCoeff` and `invRecouplingCoeff`.
+* {forward (full := TauCeti.UqSl2.clebschGordanLeftInclusion)}`clebschGordanLeftInclusion`,
+  {forward (full := TauCeti.UqSl2.clebschGordanRightInclusion)}`clebschGordanRightInclusion`,
+  {forward (full := TauCeti.UqSl2.clebschGordanLeftProjection)}`clebschGordanLeftProjection`,
+  {forward (full := TauCeti.UqSl2.clebschGordanRightProjection)}`clebschGordanRightProjection`:
+  normalized triple-product channel inclusions and projections.
+* {forward (full := TauCeti.UqSl2.recouplingHom)}`recouplingHom`,
+  {forward (full := TauCeti.UqSl2.invRecouplingHom)}`invRecouplingHom`: channel-to-channel
+  recoupling intertwiners through {name (full := TauCeti.BialgebraModule.assoc)}`assoc` and
+  {name (full := LinearEquiv.symm)}`symm` of {name (full := TauCeti.BialgebraModule.assoc)}`assoc`.
+* {forward (full := TauCeti.UqSl2.recouplingCoeff)}`recouplingCoeff`,
+  {forward (full := TauCeti.UqSl2.invRecouplingCoeff)}`invRecouplingCoeff`: Schur scalars of
+  {forward (full := TauCeti.UqSl2.recouplingHom)}`recouplingHom` and
+  {forward (full := TauCeti.UqSl2.invRecouplingHom)}`invRecouplingHom`, governing their action on
+  every ladder vector $`v_l`
+  ({forward (full := TauCeti.UqSl2.recouplingHom_vec)}`recouplingHom_vec`,
+  {forward (full := TauCeti.UqSl2.invRecouplingHom_vec)}`invRecouplingHom_vec`) and vanishing on
+  mismatched channel weights.
+* {forward (full := TauCeti.UqSl2.assoc_clebschGordanLeftInclusion_vec)}`assoc_clebschGordanLeftInclusion_vec`,
+  {forward (full := TauCeti.UqSl2.assoc_symm_clebschGordanRightInclusion_vec)}`assoc_symm_clebschGordanRightInclusion_vec`:
+  explicit triple-product expansions of {name (full := TauCeti.BialgebraModule.assoc)}`assoc` and
+  {name (full := LinearEquiv.symm)}`symm` of {name (full := TauCeti.BialgebraModule.assoc)}`assoc`
+  on every channel ladder vector $`v_l`.
+* {forward (full := TauCeti.UqSl2.sum_invRecouplingCoeff_mul_recouplingCoeff)}`sum_invRecouplingCoeff_mul_recouplingCoeff`,
+  {forward (full := TauCeti.UqSl2.sum_recouplingCoeff_mul_invRecouplingCoeff)}`sum_recouplingCoeff_mul_invRecouplingCoeff`:
+  channel-summed orthogonality of {forward (full := TauCeti.UqSl2.recouplingCoeff)}`recouplingCoeff`
+  and {forward (full := TauCeti.UqSl2.invRecouplingCoeff)}`invRecouplingCoeff`.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XII,
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XII,
   for Clebsch–Gordan decompositions and recoupling.
 -/
 
@@ -49,15 +73,15 @@ open BialgebraModule LadderModule
 
 variable (q : ℂ) [Fact (q ≠ 0)] (m n p : ℕ) (ε δ ζ : ℤˣ)
 
-/-- Channel coordinates obtained by coupling `L_m^ε` with `L_n^δ` first, and then with
-`L_p^ζ`. The first channel has highest weight `m + n - 2i`. -/
+/-- Channel coordinates obtained by coupling $`L_m^{\varepsilon}` with $`L_n^{\delta}` first, and
+then with $`L_p^{\zeta}`. The first channel has highest weight $`m + n - 2i`. -/
 abbrev ClebschGordanLeft :=
   ∀ i : Fin (min m n + 1),
     ∀ j : Fin (min (m + n - 2 * (i : ℕ)) p + 1),
       LadderModule q (m + n - 2 * (i : ℕ) + p - 2 * (j : ℕ)) ((ε * δ) * ζ)
 
-/-- Channel coordinates obtained by coupling `L_n^δ` with `L_p^ζ` first, and then with
-`L_m^ε`. The first channel has highest weight `n + p - 2i`. -/
+/-- Channel coordinates obtained by coupling $`L_n^{\delta}` with $`L_p^{\zeta}` first, and then
+with $`L_m^{\varepsilon}`. The first channel has highest weight $`n + p - 2i`. -/
 abbrev ClebschGordanRight :=
   ∀ i : Fin (min n p + 1),
     ∀ j : Fin (min m (n + p - 2 * (i : ℕ)) + 1),
@@ -102,8 +126,8 @@ Clebsch–Gordan inclusions, tensoring the first inclusion with the identity. -/
   rw [← LinearMap.comp_apply, ← tensorMap_comp, clebschGordanEquiv_comp_single]
   simp
 
-/-- On one right channel the decomposition is the composite of its two normalized
-Clebsch–Gordan inclusions, tensoring the identity on `L_m^ε` with the right-pair inclusion. -/
+/-- On one right channel the decomposition is the composite of its two normalized Clebsch–Gordan
+inclusions, tensoring the identity on $`L_m^{\varepsilon}` with the right-pair inclusion. -/
 @[simp] theorem clebschGordanRightEquiv_single (hq : IsGenericQuantumParameter q)
     (i : Fin (min n p + 1)) (j : Fin (min m (n + p - 2 * (i : ℕ)) + 1))
     (x : LadderModule q (m + (n + p - 2 * (i : ℕ)) - 2 * (j : ℕ)) (ε * (δ * ζ))) :
@@ -200,7 +224,8 @@ theorem clebschGordanRecouplingEquiv_symm_single_apply (hq : IsGenericQuantumPar
 
 /-! ### Triple-product channel inclusions, projections, and recoupling intertwiners -/
 
-/-- Inclusion of the `(i, j)` left-associated channel into `(L_m^ε ⊗ L_n^δ) ⊗ L_p^ζ`. -/
+/-- Inclusion of the $`(i, j)` left-associated channel into
+$`(L_m^{\varepsilon} \otimes L_n^{\delta}) \otimes L_p^{\zeta}`. -/
 def clebschGordanLeftInclusion (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     LadderModule q (m + n - 2 * (i : ℕ) + p - 2 * (j : ℕ)) ((ε * δ) * ζ) →ₗ[UqSl2 q]
@@ -209,14 +234,15 @@ def clebschGordanLeftInclusion (hq : IsGenericQuantumParameter q) (i : Fin (min 
   (tensorMap ℂ (UqSl2 q) (clebschGordanInclusion hq i) LinearMap.id).comp
     (clebschGordanInclusion hq j)
 
-/-- Definitional composite formula for `clebschGordanLeftInclusion`. -/
+/-- Definitional composite formula for {name}`clebschGordanLeftInclusion`. -/
 theorem clebschGordanLeftInclusion_def (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     clebschGordanLeftInclusion (ε := ε) (δ := δ) (ζ := ζ) hq i j =
       (tensorMap ℂ (UqSl2 q) (clebschGordanInclusion hq i) LinearMap.id).comp
         (clebschGordanInclusion hq j) := (rfl)
 
-/-- Inclusion of the `(r, s)` right-associated channel into `L_m^ε ⊗ (L_n^δ ⊗ L_p^ζ)`. -/
+/-- Inclusion of the $`(r, s)` right-associated channel into
+$`L_m^{\varepsilon} \otimes (L_n^{\delta} \otimes L_p^{\zeta})`. -/
 def clebschGordanRightInclusion (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     LadderModule q (m + (n + p - 2 * (r : ℕ)) - 2 * (s : ℕ)) (ε * (δ * ζ)) →ₗ[UqSl2 q]
@@ -225,14 +251,15 @@ def clebschGordanRightInclusion (hq : IsGenericQuantumParameter q) (r : Fin (min
   (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanInclusion hq r)).comp
     (clebschGordanInclusion hq s)
 
-/-- Definitional composite formula for `clebschGordanRightInclusion`. -/
+/-- Definitional composite formula for {name}`clebschGordanRightInclusion`. -/
 theorem clebschGordanRightInclusion_def (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     clebschGordanRightInclusion (ε := ε) (δ := δ) (ζ := ζ) hq r s =
       (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanInclusion hq r)).comp
         (clebschGordanInclusion hq s) := (rfl)
 
-/-- Projection of `(L_m^ε ⊗ L_n^δ) ⊗ L_p^ζ` onto its `(i, j)` left-associated channel. -/
+/-- Projection of $`(L_m^{\varepsilon} \otimes L_n^{\delta}) \otimes L_p^{\zeta}` onto its $`(i, j)`
+left-associated channel. -/
 def clebschGordanLeftProjection (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     Tensor ℂ (UqSl2 q) (Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ))
@@ -241,14 +268,15 @@ def clebschGordanLeftProjection (hq : IsGenericQuantumParameter q) (i : Fin (min
   (clebschGordanProjection hq j).comp
     (tensorMap ℂ (UqSl2 q) (clebschGordanProjection hq i) LinearMap.id)
 
-/-- Definitional composite formula for `clebschGordanLeftProjection`. -/
+/-- Definitional composite formula for {name}`clebschGordanLeftProjection`. -/
 theorem clebschGordanLeftProjection_def (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     clebschGordanLeftProjection (ε := ε) (δ := δ) (ζ := ζ) hq i j =
       (clebschGordanProjection hq j).comp
         (tensorMap ℂ (UqSl2 q) (clebschGordanProjection hq i) LinearMap.id) := (rfl)
 
-/-- Projection of `L_m^ε ⊗ (L_n^δ ⊗ L_p^ζ)` onto its `(r, s)` right-associated channel. -/
+/-- Projection of $`L_m^{\varepsilon} \otimes (L_n^{\delta} \otimes L_p^{\zeta})` onto its $`(r, s)`
+right-associated channel. -/
 def clebschGordanRightProjection (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     Tensor ℂ (UqSl2 q) (LadderModule q m ε)
@@ -257,21 +285,23 @@ def clebschGordanRightProjection (hq : IsGenericQuantumParameter q) (r : Fin (mi
   (clebschGordanProjection hq s).comp
     (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanProjection hq r))
 
-/-- Definitional composite formula for `clebschGordanRightProjection`. -/
+/-- Definitional composite formula for {name}`clebschGordanRightProjection`. -/
 theorem clebschGordanRightProjection_def (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     clebschGordanRightProjection (ε := ε) (δ := δ) (ζ := ζ) hq r s =
       (clebschGordanProjection hq s).comp
         (tensorMap ℂ (UqSl2 q) LinearMap.id (clebschGordanProjection hq r)) := (rfl)
 
-/-- `clebschGordanLeftInclusion` agrees with `clebschGordanLeftEquiv` on a single channel. -/
+/-- {name}`clebschGordanLeftInclusion` agrees with {name}`clebschGordanLeftEquiv` on a single
+channel. -/
 theorem clebschGordanLeftInclusion_eq_single (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))
     (x : LadderModule q (m + n - 2 * (i : ℕ) + p - 2 * (j : ℕ)) ((ε * δ) * ζ)) :
     clebschGordanLeftInclusion hq i j x = clebschGordanLeftEquiv hq (Pi.single i (Pi.single j x)) :=
   (clebschGordanLeftEquiv_single hq i j x).symm
 
-/-- `clebschGordanRightInclusion` agrees with `clebschGordanRightEquiv` on a single channel. -/
+/-- {name}`clebschGordanRightInclusion` agrees with {name}`clebschGordanRightEquiv` on a single
+channel. -/
 theorem clebschGordanRightInclusion_eq_single (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
     (x : LadderModule q (m + (n + p - 2 * (r : ℕ)) - 2 * (s : ℕ)) (ε * (δ * ζ))) :
@@ -279,7 +309,8 @@ theorem clebschGordanRightInclusion_eq_single (hq : IsGenericQuantumParameter q)
       clebschGordanRightEquiv hq (Pi.single r (Pi.single s x)) :=
   (clebschGordanRightEquiv_single hq r s x).symm
 
-/-- `clebschGordanLeftProjection` extracts `(i, j)` of `(clebschGordanLeftEquiv).symm`. -/
+/-- {name}`clebschGordanLeftProjection` extracts $`(i, j)` of
+{lean}`(clebschGordanLeftEquiv hq).symm`. -/
 theorem clebschGordanLeftProjection_eq_symm (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))
     (x : Tensor ℂ (UqSl2 q) (Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ))
@@ -287,7 +318,8 @@ theorem clebschGordanLeftProjection_eq_symm (hq : IsGenericQuantumParameter q)
     clebschGordanLeftProjection hq i j x = (clebschGordanLeftEquiv hq).symm x i j :=
   (clebschGordanLeftEquiv_symm_apply hq x i j).symm
 
-/-- `clebschGordanRightProjection` extracts `(r, s)` of `(clebschGordanRightEquiv).symm`. -/
+/-- {name}`clebschGordanRightProjection` extracts $`(r, s)` of
+{lean}`(clebschGordanRightEquiv hq).symm`. -/
 theorem clebschGordanRightProjection_eq_symm (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
     (x : Tensor ℂ (UqSl2 q) (LadderModule q m ε)
@@ -295,7 +327,8 @@ theorem clebschGordanRightProjection_eq_symm (hq : IsGenericQuantumParameter q)
     clebschGordanRightProjection hq r s x = (clebschGordanRightEquiv hq).symm x r s :=
   (clebschGordanRightEquiv_symm_apply hq x r s).symm
 
-/-- `clebschGordanLeftInclusion` sends `v₀` to the left-coupled `α₀ = 1` highest-weight vector. -/
+/-- {name}`clebschGordanLeftInclusion` sends $`v_0` to the left-coupled $`\alpha_0 = 1`
+highest-weight vector. -/
 @[simp] theorem clebschGordanLeftInclusion_vec_zero (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     clebschGordanLeftInclusion (ε := ε) (δ := δ) (ζ := ζ) hq i j (vec q _ _ 0) =
@@ -303,7 +336,8 @@ theorem clebschGordanRightProjection_eq_symm (hq : IsGenericQuantumParameter q)
         (clebschGordanVector q (m + n - 2 * (i : ℕ)) (ε * δ) p ζ j) := by
   simp [clebschGordanLeftInclusion]
 
-/-- `clebschGordanRightInclusion` sends `v₀` to the right-coupled `α₀ = 1` highest-weight vector. -/
+/-- {name}`clebschGordanRightInclusion` sends $`v_0` to the right-coupled $`\alpha_0 = 1`
+highest-weight vector. -/
 @[simp] theorem clebschGordanRightInclusion_vec_zero (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     clebschGordanRightInclusion (ε := ε) (δ := δ) (ζ := ζ) hq r s (vec q _ _ 0) =
@@ -311,21 +345,24 @@ theorem clebschGordanRightProjection_eq_symm (hq : IsGenericQuantumParameter q)
         (clebschGordanVector q m ε (n + p - 2 * (r : ℕ)) (δ * ζ) s) := by
   simp [clebschGordanRightInclusion]
 
-/-- On an outer `j = 0` channel, `clebschGordanLeftInclusion` sends `v₀` to `w_i ⊗ v₀`. -/
+/-- On an outer $`j = 0` channel, {name}`clebschGordanLeftInclusion` sends $`v_0` to
+$`w_i \otimes v_0`. -/
 theorem clebschGordanLeftInclusion_zero_vec_zero (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) :
     clebschGordanLeftInclusion (p := p) (ε := ε) (δ := δ) (ζ := ζ) hq i 0 (vec q _ _ 0) =
       tmul ℂ (UqSl2 q) (clebschGordanVector q m ε n δ i) (vec q p ζ 0) := by
   rw [clebschGordanLeftInclusion_vec_zero]; simp
 
-/-- On an outer `s = 0` channel, `clebschGordanRightInclusion` sends `v₀` to `v₀ ⊗ w_r`. -/
+/-- On an outer $`s = 0` channel, {name}`clebschGordanRightInclusion` sends $`v_0` to
+$`v_0 \otimes w_r`. -/
 theorem clebschGordanRightInclusion_zero_vec_zero (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) :
     clebschGordanRightInclusion (m := m) (ε := ε) (δ := δ) (ζ := ζ) hq r 0 (vec q _ _ 0) =
       tmul ℂ (UqSl2 q) (vec q m ε 0) (clebschGordanVector q n δ p ζ r) := by
   rw [clebschGordanRightInclusion_vec_zero]; simp
 
-/-- `clebschGordanLeftInclusion` sends `v_l` to the normalized `F`-ladder string of `v₀`. -/
+/-- {name}`clebschGordanLeftInclusion` sends $`v_l` to the normalized $`F`-ladder string of $`v_0`.
+-/
 theorem clebschGordanLeftInclusion_vec (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (l : ℕ) :
     clebschGordanLeftInclusion (ε := ε) (δ := δ) (ζ := ζ) hq i j (vec q _ _ l) =
@@ -335,7 +372,8 @@ theorem clebschGordanLeftInclusion_vec (hq : IsGenericQuantumParameter q) (i : F
     LinearMap.map_smul_of_tower, map_smul]
   rw [clebschGordanLeftInclusion_vec_zero]
 
-/-- `clebschGordanRightInclusion` sends `v_l` to the normalized `F`-ladder string of `v₀`. -/
+/-- {name}`clebschGordanRightInclusion` sends $`v_l` to the normalized $`F`-ladder string of $`v_0`.
+-/
 theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (l : ℕ) :
     clebschGordanRightInclusion (ε := ε) (δ := δ) (ζ := ζ) hq r s (vec q _ _ l) =
@@ -361,7 +399,7 @@ theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : 
   rw [clebschGordanRightInclusion_eq_single, clebschGordanRightProjection_eq_symm,
     LinearEquiv.symm_apply_apply]; simp
 
-/-- Distinct left-associated channels are annihilated by `clebschGordanLeftProjection`. -/
+/-- Distinct left-associated channels are annihilated by {name}`clebschGordanLeftProjection`. -/
 @[simp] theorem clebschGordanLeftProjection_inclusion_of_ne (hq : IsGenericQuantumParameter q)
     {i₁ i₂ : Fin (min m n + 1)} {j₁ : Fin (min (m + n - 2 * (i₁ : ℕ)) p + 1)}
     {j₂ : Fin (min (m + n - 2 * (i₂ : ℕ)) p + 1)}
@@ -374,7 +412,7 @@ theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : 
   · subst hi; simp [Pi.single_eq_of_ne (fun hj : j₁ = j₂ => by subst hj; simp at h)]
   · simp [Pi.single_eq_of_ne hi]
 
-/-- Distinct right-associated channels are annihilated by `clebschGordanRightProjection`. -/
+/-- Distinct right-associated channels are annihilated by {name}`clebschGordanRightProjection`. -/
 @[simp] theorem clebschGordanRightProjection_inclusion_of_ne (hq : IsGenericQuantumParameter q)
     {r₁ r₂ : Fin (min n p + 1)} {s₁ : Fin (min m (n + p - 2 * (r₁ : ℕ)) + 1)}
     {s₂ : Fin (min m (n + p - 2 * (r₂ : ℕ)) + 1)}
@@ -387,21 +425,23 @@ theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : 
   · subst hr; simp [Pi.single_eq_of_ne (fun hs : s₁ = s₂ => by subst hs; simp at h)]
   · simp [Pi.single_eq_of_ne hr]
 
-/-- Composing a left channel projection with its left channel inclusion gives `LinearMap.id`. -/
+/-- Composing a left channel projection with its left channel inclusion gives {name}`LinearMap.id`.
+-/
 @[simp] theorem clebschGordanLeftProjection_comp_inclusion_self (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     (clebschGordanLeftProjection (ε := ε) (δ := δ) (ζ := ζ) hq i j).comp
       (clebschGordanLeftInclusion hq i j) = LinearMap.id :=
   LinearMap.ext (clebschGordanLeftProjection_inclusion_self hq i j)
 
-/-- Composing a right channel projection with its right channel inclusion gives `LinearMap.id`. -/
+/-- Composing a right channel projection with its right channel inclusion gives
+{name}`LinearMap.id`. -/
 @[simp] theorem clebschGordanRightProjection_comp_inclusion_self (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     (clebschGordanRightProjection (ε := ε) (δ := δ) (ζ := ζ) hq r s).comp
       (clebschGordanRightInclusion hq r s) = LinearMap.id :=
   LinearMap.ext (clebschGordanRightProjection_inclusion_self hq r s)
 
-/-- Composing a left channel projection with a distinct left channel inclusion gives `0`. -/
+/-- Composing a left channel projection with a distinct left channel inclusion gives $`0`. -/
 @[simp] theorem clebschGordanLeftProjection_comp_inclusion_of_ne (hq : IsGenericQuantumParameter q)
     {i₁ i₂ : Fin (min m n + 1)} {j₁ : Fin (min (m + n - 2 * (i₁ : ℕ)) p + 1)}
     {j₂ : Fin (min (m + n - 2 * (i₂ : ℕ)) p + 1)}
@@ -410,7 +450,7 @@ theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : 
       (clebschGordanLeftInclusion hq i₂ j₂) = 0 :=
   LinearMap.ext (clebschGordanLeftProjection_inclusion_of_ne hq h)
 
-/-- Composing a right channel projection with a distinct right channel inclusion gives `0`. -/
+/-- Composing a right channel projection with a distinct right channel inclusion gives $`0`. -/
 @[simp] theorem clebschGordanRightProjection_comp_inclusion_of_ne (hq : IsGenericQuantumParameter q)
     {r₁ r₂ : Fin (min n p + 1)} {s₁ : Fin (min m (n + p - 2 * (r₁ : ℕ)) + 1)}
     {s₂ : Fin (min m (n + p - 2 * (r₂ : ℕ)) + 1)}
@@ -419,7 +459,8 @@ theorem clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q) (r : 
       (clebschGordanRightInclusion hq r₂ s₂) = 0 :=
   LinearMap.ext (clebschGordanRightProjection_inclusion_of_ne hq h)
 
-/-- Channel-to-channel recoupling intertwiner `(i, j) → (r, s)` through `BialgebraModule.assoc`. -/
+/-- Channel-to-channel recoupling intertwiner $`(i, j) \to (r, s)` through
+{name}`BialgebraModule.assoc`. -/
 def recouplingHom (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
@@ -429,7 +470,7 @@ def recouplingHom (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     ((assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)
       (LadderModule q p ζ)).toLinearMap.comp (clebschGordanLeftInclusion hq i j))
 
-/-- Definitional composite formula for `recouplingHom`. -/
+/-- Definitional composite formula for {name}`recouplingHom`. -/
 theorem recouplingHom_def (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
@@ -438,7 +479,9 @@ theorem recouplingHom_def (hq : IsGenericQuantumParameter q) (i : Fin (min m n +
         ((assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)
           (LadderModule q p ζ)).toLinearMap.comp (clebschGordanLeftInclusion hq i j)) := (rfl)
 
-/-- Inverse recoupling intertwiner `(r, s) → (i, j)` through `(BialgebraModule.assoc).symm`. -/
+/-- Inverse recoupling intertwiner $`(r, s) \to (i, j)` through
+{name (full := LinearEquiv.symm)}`symm` of
+{name (full := TauCeti.BialgebraModule.assoc)}`BialgebraModule.assoc`. -/
 def invRecouplingHom (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
@@ -448,7 +491,7 @@ def invRecouplingHom (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     ((assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)
       (LadderModule q p ζ)).symm.toLinearMap.comp (clebschGordanRightInclusion hq r s))
 
-/-- Definitional composite formula for `invRecouplingHom`. -/
+/-- Definitional composite formula for {name}`invRecouplingHom`. -/
 theorem invRecouplingHom_def (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
@@ -457,7 +500,8 @@ theorem invRecouplingHom_def (hq : IsGenericQuantumParameter q) (r : Fin (min n 
         (LadderModule q n δ) (LadderModule q p ζ)).symm.toLinearMap.comp
           (clebschGordanRightInclusion hq r s)) := (rfl)
 
-/-- `recouplingHom` agrees with coordinate `(r, s)` of `clebschGordanRecouplingEquiv`. -/
+/-- {name}`recouplingHom` agrees with coordinate $`(r, s)` of {name}`clebschGordanRecouplingEquiv`.
+-/
 theorem recouplingHom_apply (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1))
@@ -466,7 +510,8 @@ theorem recouplingHom_apply (hq : IsGenericQuantumParameter q) (i : Fin (min m n
       clebschGordanRecouplingEquiv hq (Pi.single i (Pi.single j x)) r s :=
   (clebschGordanRecouplingEquiv_single_apply hq i j r s x).symm
 
-/-- `invRecouplingHom` agrees with coordinate `(i, j)` of `(clebschGordanRecouplingEquiv).symm`. -/
+/-- {name}`invRecouplingHom` agrees with coordinate $`(i, j)` of
+{lean}`(clebschGordanRecouplingEquiv (ε := ε) (δ := δ) (ζ := ζ) hq).symm`. -/
 theorem invRecouplingHom_apply (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1))
@@ -481,35 +526,35 @@ section RecouplingScalars
 
 omit [Fact (q ≠ 0)]
 
-/-- Scalar recoupling coefficient from left channel `(i, j)` to right channel `(r, s)`. -/
+/-- Scalar recoupling coefficient from left channel $`(i, j)` to right channel $`(r, s)`. -/
 def recouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) : ℂ :=
   letI : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
   schurScalar (recouplingHom (ε := ε) (δ := δ) (ζ := ζ) hq i j r s)
 
-/-- Definitional Schur-scalar formula for `recouplingCoeff`. -/
+/-- Definitional Schur-scalar formula for {name}`recouplingCoeff`. -/
 theorem recouplingCoeff_def [Fact (q ≠ 0)] (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     recouplingCoeff hq ε δ ζ i j r s =
       schurScalar (recouplingHom (ε := ε) (δ := δ) (ζ := ζ) hq i j r s) := (rfl)
 
-/-- Inverse scalar recoupling coefficient from right channel `(r, s)` to left channel `(i, j)`. -/
+/-- Inverse scalar recoupling coefficient from right channel $`(r, s)` to left channel $`(i, j)`. -/
 def invRecouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) : ℂ :=
   letI : Fact (q ≠ 0) := ⟨hq.ne_zero⟩
   schurScalar (invRecouplingHom (ε := ε) (δ := δ) (ζ := ζ) hq r s i j)
 
-/-- Definitional Schur-scalar formula for `invRecouplingCoeff`. -/
+/-- Definitional Schur-scalar formula for {name}`invRecouplingCoeff`. -/
 theorem invRecouplingCoeff_def [Fact (q ≠ 0)] (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     invRecouplingCoeff hq ε δ ζ r s i j =
       schurScalar (invRecouplingHom (ε := ε) (δ := δ) (ζ := ζ) hq r s i j) := (rfl)
 
-/-- Congruence of `recouplingCoeff` along equality of underlying natural-number indices. -/
+/-- Congruence of {name}`recouplingCoeff` along equality of underlying natural-number indices. -/
 theorem recouplingCoeff_congr (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i₁ i₂ : Fin (min m n + 1)} {j₁ : Fin (min (m + n - 2 * (i₁ : ℕ)) p + 1)}
     {j₂ : Fin (min (m + n - 2 * (i₂ : ℕ)) p + 1)} {r₁ r₂ : Fin (min n p + 1)}
@@ -520,7 +565,7 @@ theorem recouplingCoeff_congr (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤ
   obtain rfl := Fin.ext hi; obtain rfl := Fin.ext hj
   obtain rfl := Fin.ext hr; obtain rfl := Fin.ext hs; rfl
 
-/-- Congruence of `invRecouplingCoeff` along equality of underlying natural-number indices. -/
+/-- Congruence of {name}`invRecouplingCoeff` along equality of underlying natural-number indices. -/
 theorem invRecouplingCoeff_congr (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {r₁ r₂ : Fin (min n p + 1)} {s₁ : Fin (min m (n + p - 2 * (r₁ : ℕ)) + 1)}
     {s₂ : Fin (min m (n + p - 2 * (r₂ : ℕ)) + 1)} {i₁ i₂ : Fin (min m n + 1)}
@@ -531,7 +576,8 @@ theorem invRecouplingCoeff_congr (hq : IsGenericQuantumParameter q) (ε δ ζ : 
   obtain rfl := Fin.ext hr; obtain rfl := Fin.ext hs
   obtain rfl := Fin.ext hi; obtain rfl := Fin.ext hj; rfl
 
-/-- `recouplingCoeff` vanishes when the left and right channels have distinct total weights. -/
+/-- {name}`recouplingCoeff` vanishes when the left and right channels have distinct total weights.
+-/
 theorem recouplingCoeff_eq_zero_of_ne (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {r : Fin (min n p + 1)}
     {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)}
@@ -539,7 +585,8 @@ theorem recouplingCoeff_eq_zero_of_ne (hq : IsGenericQuantumParameter q) (ε δ 
     recouplingCoeff hq ε δ ζ i j r s = 0 :=
   letI : Fact (q ≠ 0) := ⟨hq.ne_zero⟩; schurScalar_eq_zero_of_ne hq (.inl hne) _
 
-/-- `invRecouplingCoeff` vanishes when the right and left channels have distinct total weights. -/
+/-- {name}`invRecouplingCoeff` vanishes when the right and left channels have distinct total
+weights. -/
 theorem invRecouplingCoeff_eq_zero_of_ne (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {r : Fin (min n p + 1)} {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {i : Fin (min m n + 1)}
     {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)}
@@ -547,7 +594,7 @@ theorem invRecouplingCoeff_eq_zero_of_ne (hq : IsGenericQuantumParameter q) (ε 
     invRecouplingCoeff hq ε δ ζ r s i j = 0 :=
   letI : Fact (q ≠ 0) := ⟨hq.ne_zero⟩; schurScalar_eq_zero_of_ne hq (.inl hne) _
 
-/-- `recouplingCoeff` vanishes when the right outer coupling to `k` is inadmissible. -/
+/-- {name}`recouplingCoeff` vanishes when the right outer coupling to {name}`k` is inadmissible. -/
 theorem recouplingCoeff_eq_zero_of_not_channel_right (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {r : Fin (min n p + 1)}
     {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {k : ℕ}
@@ -557,7 +604,8 @@ theorem recouplingCoeff_eq_zero_of_not_channel_right (hq : IsGenericQuantumParam
   recouplingCoeff_eq_zero_of_ne hq ε δ ζ fun heq =>
     hnot (SU2.isTriad_def.mpr ⟨s, heq.symm.trans hk⟩)
 
-/-- `recouplingCoeff` vanishes off the unique right outer index `hmv.index` for total weight `k`. -/
+/-- {name}`recouplingCoeff` vanishes off the unique right outer index {lean}`hmv.index` for total
+weight {name}`k`. -/
 theorem recouplingCoeff_eq_zero_of_ne_index_right (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {r : Fin (min n p + 1)}
     {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {k : ℕ}
@@ -567,7 +615,7 @@ theorem recouplingCoeff_eq_zero_of_ne_index_right (hq : IsGenericQuantumParamete
   recouplingCoeff_eq_zero_of_ne hq ε δ ζ fun heq =>
     hs (hmv.index_eq_of_eq (heq.symm.trans hk)).symm
 
-/-- `recouplingCoeff` vanishes when the left outer coupling to `k` is inadmissible. -/
+/-- {name}`recouplingCoeff` vanishes when the left outer coupling to {name}`k` is inadmissible. -/
 theorem recouplingCoeff_eq_zero_of_not_channel_left (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {r : Fin (min n p + 1)}
     {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {k : ℕ}
@@ -577,7 +625,8 @@ theorem recouplingCoeff_eq_zero_of_not_channel_left (hq : IsGenericQuantumParame
   recouplingCoeff_eq_zero_of_ne hq ε δ ζ fun heq =>
     hnot (SU2.isTriad_def.mpr ⟨j, heq.trans hk⟩)
 
-/-- `recouplingCoeff` vanishes off the unique left outer index `hup.index` for total weight `k`. -/
+/-- {name}`recouplingCoeff` vanishes off the unique left outer index {lean}`hup.index` for total
+weight {name}`k`. -/
 theorem recouplingCoeff_eq_zero_of_ne_index_left (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {r : Fin (min n p + 1)}
     {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {k : ℕ}
@@ -587,7 +636,8 @@ theorem recouplingCoeff_eq_zero_of_ne_index_left (hq : IsGenericQuantumParameter
   recouplingCoeff_eq_zero_of_ne hq ε δ ζ fun heq =>
     hj (hup.index_eq_of_eq (heq.trans hk)).symm
 
-/-- `invRecouplingCoeff` vanishes when the left outer coupling to `k` is inadmissible. -/
+/-- {name}`invRecouplingCoeff` vanishes when the left outer coupling to {name}`k` is inadmissible.
+-/
 theorem invRecouplingCoeff_eq_zero_of_not_channel_left (hq : IsGenericQuantumParameter q)
     (ε δ ζ : ℤˣ) {r : Fin (min n p + 1)} {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)}
     {i : Fin (min m n + 1)} {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {k : ℕ}
@@ -597,7 +647,8 @@ theorem invRecouplingCoeff_eq_zero_of_not_channel_left (hq : IsGenericQuantumPar
   invRecouplingCoeff_eq_zero_of_ne hq ε δ ζ fun heq =>
     hnot (SU2.isTriad_def.mpr ⟨j, heq.symm.trans hk⟩)
 
-/-- `invRecouplingCoeff` vanishes off the unique left outer index `hup.index` for weight `k`. -/
+/-- {name}`invRecouplingCoeff` vanishes off the unique left outer index {lean}`hup.index` for weight
+{name}`k`. -/
 theorem invRecouplingCoeff_eq_zero_of_ne_index_left (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     {r : Fin (min n p + 1)} {s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)} {i : Fin (min m n + 1)}
     {j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)} {k : ℕ}
@@ -609,7 +660,8 @@ theorem invRecouplingCoeff_eq_zero_of_ne_index_left (hq : IsGenericQuantumParame
 
 end RecouplingScalars
 
-/-- `recouplingHom` acts on every ladder vector `v_l` by multiplication by `recouplingCoeff`. -/
+/-- {name}`recouplingHom` acts on every ladder vector $`v_l` by multiplication by
+{name}`recouplingCoeff`. -/
 @[simp] theorem recouplingHom_vec (hq : IsGenericQuantumParameter q) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (l : ℤ) :
@@ -617,7 +669,7 @@ end RecouplingScalars
       recouplingCoeff hq ε δ ζ i j r s • vec q _ _ l :=
   apply_vec_eq_schurScalar_smul hq _ l
 
-/-- `invRecouplingHom` acts on every ladder vector `v_l` by `invRecouplingCoeff`. -/
+/-- {name}`invRecouplingHom` acts on every ladder vector $`v_l` by {name}`invRecouplingCoeff`. -/
 @[simp] theorem invRecouplingHom_vec (hq : IsGenericQuantumParameter q) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (l : ℤ) :
@@ -625,7 +677,8 @@ end RecouplingScalars
       invRecouplingCoeff hq ε δ ζ r s i j • vec q _ _ l :=
   apply_vec_eq_schurScalar_smul hq _ l
 
-/-- Action of `clebschGordanRecouplingEquiv` on every ladder vector `v_l` of a left channel. -/
+/-- Action of {name}`clebschGordanRecouplingEquiv` on every ladder vector $`v_l` of a left channel.
+-/
 @[simp] theorem clebschGordanRecouplingEquiv_single_vec (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (r : Fin (min n p + 1))
     (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (l : ℤ) :
@@ -634,7 +687,8 @@ end RecouplingScalars
       recouplingCoeff hq ε δ ζ i j r s • vec q _ _ l := by
   rw [← recouplingHom_apply, recouplingHom_vec]
 
-/-- Action of `(clebschGordanRecouplingEquiv).symm` on every `v_l` of a right channel. -/
+/-- Action of {lean}`(clebschGordanRecouplingEquiv (ε := ε) (δ := δ) (ζ := ζ) hq).symm` on every
+$`v_l` of a right channel. -/
 @[simp] theorem clebschGordanRecouplingEquiv_symm_single_vec (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (i : Fin (min m n + 1))
     (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (l : ℤ) :
@@ -643,7 +697,7 @@ end RecouplingScalars
       invRecouplingCoeff hq ε δ ζ r s i j • vec q _ _ l := by
   rw [← invRecouplingHom_apply, invRecouplingHom_vec]
 
-/-- Operator-level expansion of `assoc` composed with `clebschGordanLeftInclusion`. -/
+/-- Operator-level expansion of {name}`assoc` composed with {name}`clebschGordanLeftInclusion`. -/
 theorem assoc_comp_clebschGordanLeftInclusion (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) :
     (assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)
@@ -657,7 +711,8 @@ theorem assoc_comp_clebschGordanLeftInclusion (hq : IsGenericQuantumParameter q)
   simp only [map_sum, LinearMap.sum_apply, LinearMap.comp_apply,
     ← clebschGordanRightInclusion_eq_single, recouplingHom_apply]
 
-/-- Operator-level inverse expansion of `assoc.symm` composed with `clebschGordanRightInclusion`. -/
+/-- Operator-level inverse expansion of {name}`assoc`'s inverse ({name}`LinearEquiv.symm`)
+composed with {name}`clebschGordanRightInclusion`. -/
 theorem assoc_symm_comp_clebschGordanRightInclusion (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) :
     (assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ)
@@ -671,8 +726,8 @@ theorem assoc_symm_comp_clebschGordanRightInclusion (hq : IsGenericQuantumParame
   simp only [map_sum, LinearMap.sum_apply, LinearMap.comp_apply,
     ← clebschGordanLeftInclusion_eq_single, invRecouplingHom_apply]
 
-/-- **Triple-product recoupling expansion.** Under `BialgebraModule.assoc`, every `v_l` of left
-channel `(i, j)` expands in the right-channel `v_l` with coefficients `recouplingCoeff`. -/
+/-- *Triple-product recoupling expansion.* Under {name}`BialgebraModule.assoc`, every $`v_l` of left
+channel $`(i, j)` expands in the right-channel $`v_l` with coefficients {name}`recouplingCoeff`. -/
 theorem assoc_clebschGordanLeftInclusion_vec (hq : IsGenericQuantumParameter q)
     (i : Fin (min m n + 1)) (j : Fin (min (m + n - 2 * (i : ℕ)) p + 1)) (l : ℤ) :
     assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ) (LadderModule q p ζ)
@@ -683,8 +738,10 @@ theorem assoc_clebschGordanLeftInclusion_vec (hq : IsGenericQuantumParameter q)
     recouplingHom_vec, LinearMap.map_smul_of_tower] using LinearMap.congr_fun
     (assoc_comp_clebschGordanLeftInclusion (ε := ε) (δ := δ) (ζ := ζ) hq i j) (vec q _ _ l)
 
-/-- **Inverse triple-product recoupling expansion.** Under `(BialgebraModule.assoc).symm`, every
-`v_l` of right channel `(r, s)` expands in the left-channel `v_l` via `invRecouplingCoeff`. -/
+/-- *Inverse triple-product recoupling expansion.* Under {name (full := LinearEquiv.symm)}`symm` of
+{name (full := TauCeti.BialgebraModule.assoc)}`BialgebraModule.assoc`, every $`v_l` of right channel
+$`(r, s)` expands in the left-channel $`v_l` via {name}`invRecouplingCoeff`.
+-/
 theorem assoc_symm_clebschGordanRightInclusion_vec (hq : IsGenericQuantumParameter q)
     (r : Fin (min n p + 1)) (s : Fin (min m (n + p - 2 * (r : ℕ)) + 1)) (l : ℤ) :
     (assoc ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q n δ) (LadderModule q p ζ)).symm
@@ -696,7 +753,7 @@ theorem assoc_symm_clebschGordanRightInclusion_vec (hq : IsGenericQuantumParamet
     (assoc_symm_comp_clebschGordanRightInclusion (ε := ε) (δ := δ) (ζ := ζ) hq r s) (vec q _ _ l)
 
 omit [Fact (q ≠ 0)] in
-/-- Channel-summed left orthogonality of `invRecouplingCoeff` and `recouplingCoeff`. -/
+/-- Channel-summed left orthogonality of {name}`invRecouplingCoeff` and {name}`recouplingCoeff`. -/
 theorem sum_invRecouplingCoeff_mul_recouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (i₁ i₂ : Fin (min m n + 1)) (j₁ : Fin (min (m + n - 2 * (i₁ : ℕ)) p + 1))
     (j₂ : Fin (min (m + n - 2 * (i₂ : ℕ)) p + 1)) :
@@ -723,7 +780,7 @@ theorem sum_invRecouplingCoeff_mul_recouplingCoeff (hq : IsGenericQuantumParamet
   · rw [clebschGordanLeftProjection_inclusion_of_ne hq (not_and_or.mp hij), zero_smul]
 
 omit [Fact (q ≠ 0)] in
-/-- Channel-summed right orthogonality of `recouplingCoeff` and `invRecouplingCoeff`. -/
+/-- Channel-summed right orthogonality of {name}`recouplingCoeff` and {name}`invRecouplingCoeff`. -/
 theorem sum_recouplingCoeff_mul_invRecouplingCoeff (hq : IsGenericQuantumParameter q) (ε δ ζ : ℤˣ)
     (r₁ r₂ : Fin (min n p + 1)) (s₁ : Fin (min m (n + p - 2 * (r₁ : ℕ)) + 1))
     (s₂ : Fin (min m (n + p - 2 * (r₂ : ℕ)) + 1)) :

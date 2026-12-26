@@ -12,35 +12,42 @@ import Mathlib.FieldTheory.Finite.Basic
 import TauCeti.Algebra.GroupWithZero.Basic
 import TauCeti.LinearAlgebra.Charpoly.Roots
 import TauCeti.RingTheory.Polynomial.ScaleRoots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Determinant twisting and rank-one evaluation of Green's cuspidal functions `τ_P`
+# Determinant twisting and rank-one evaluation of Green's cuspidal functions $`\tau_P`
 
-Let `k` be a finite field, `K` a field extension of `k`, and `T : MulChar K ℂ` a multiplicative
-character. This file relates `TauCeti.HallAlgebra.greenTau` to `MulChar.detChar` and
-`MulChar.detTwist`:
+Let $`k` be a finite field, $`K` a field extension of $`k`, and
+$`T : \operatorname{MulChar}(K, \mathbb{C})` a multiplicative character. This file relates
+{name}`TauCeti.HallAlgebra.greenTau` to {name}`MulChar.detChar` and {name}`MulChar.detTwist`:
 
-* `MulChar.greenTau_X_sub_C`: in degree `1`, `τ_{X - a}` equals the rank-`1` part of `χ.detChar`
-  whenever `χ : MulChar k ℂ` agrees with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`.
-* `MulChar.rankPart_greenCuspidal_thetaChar_mul`: in any rank `n`, multiplying an
-  `(|k| ^ n - 1)`-th root of unity `y ∈ K` by a unit `a : kˣ` twists the rank-`n` part of
-  `greenCuspidal K (T.thetaChar (|k| ^ n - 1) y)` by `χ.detTwist`.
-* `MulChar.greenTau_scaleRoots` and `MulChar.toClassFunction_greenTau_scaleRoots`: for an
-  irreducible `P ∈ k[X]` with `P.coeff 0 ≠ 0` that has a root in `K` and `a : kˣ`,
-  `τ_{P.scaleRoots a} = χ.detTwist τ_P`, so on `GL_n(k)` scaling the roots of `P` multiplies
-  `τ_P` pointwise by `χ ∘ det`.
+* {forward}`MulChar.greenTau_X_sub_C`: in degree $`1`, $`\tau_{X - a}` equals the rank-$`1` part of
+  $`\operatorname{detChar}(\chi)` whenever $`\chi : \operatorname{MulChar}(k, \mathbb{C})` agrees
+  with $`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(k, K, a))` on $`k`.
+* {forward}`MulChar.rankPart_greenCuspidal_thetaChar_mul`: in any rank $`n`, multiplying an
+  $`(|k|^n - 1)`-th root of unity $`y \in K` by a unit $`a : k^x` twists the rank-$`n` part of
+  $`\operatorname{greenCuspidal}(K, \operatorname{thetaChar}(T, |k|^n - 1, y))` by
+  $`\operatorname{detTwist}(\chi)`.
+* {forward}`MulChar.greenTau_scaleRoots` and {forward}`MulChar.toClassFunction_greenTau_scaleRoots`:
+  for an irreducible $`P \in k[X]` with $`\operatorname{coeff}(P, 0) \ne 0` that has a root in $`K`
+  and $`a : k^x`, $`\tau_{\operatorname{scaleRoots}(P, a)} = \operatorname{detTwist}(\chi)(\tau_P)`,
+  so on $`\operatorname{GL}_n(k)` scaling the roots of $`P` multiplies $`\tau_P` pointwise by
+  $`\chi \circ \det`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Adapted from `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.labelChar_X_sub_C` and the irreducible-factor step of `New.evalGL_labelChar_mul_det`,
-  formulated directly for `TauCeti.HallAlgebra.greenTau` and `MulChar.detTwist`.
+* Adapted from the source file Lib/LocalGL/Green/LabelCharacters.lean in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's
+  lemma for the linear factor $`X - C(a)` and the irreducible-factor step of the source's
+  determinant-twist lemma for label characters, formulated directly for
+  {name}`TauCeti.HallAlgebra.greenTau` and {name}`MulChar.detTwist`.
 -/
 
 public section
@@ -51,9 +58,9 @@ namespace MulChar
 
 variable {k : Type*} [Field k] [Finite k] {K : Type*} [Field K] [Algebra k K]
 
-/-- In degree `1`, Green's cuspidal function `τ_{X - a}` equals the rank-`1` part of `χ.detChar`
-for any multiplicative character `χ : MulChar k ℂ` agreeing with
-`T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- In degree $`1`, Green's cuspidal function $`\tau_{X - a}` equals the rank-$`1` part of
+{lean}`χ.detChar` for any multiplicative character {lean}`χ : MulChar k ℂ` agreeing with
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(k, K, a))` on {lean}`k`. -/
 theorem greenTau_X_sub_C (T : MulChar K ℂ) (a : k) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K a) (algebraMap k K x)) :
@@ -86,9 +93,11 @@ theorem greenTau_X_sub_C (T : MulChar K ℂ) (a : k) (χ : MulChar k ℂ)
     rw [h1, neg_neg, eigenvalueSum_ofEnd, hμ, Multiset.map_singleton,
       Multiset.sum_singleton, detChar_ofEnd, hχ, hdet]
 
-/-- In any rank `n`, multiplying an `(|k| ^ n - 1)`-th root of unity `y ∈ K` by a unit `a : kˣ`
-twists the rank-`n` part of `greenCuspidal K (T.thetaChar (|k| ^ n - 1) y)` by `χ.detTwist`,
-where `χ` agrees with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- In any rank {lean}`n`, multiplying an $`(|k|^n - 1)`-th root of unity $`y \in K` by a unit
+$`a : k^x` twists the rank-{lean}`n` part of
+$`\operatorname{greenCuspidal}(K, \operatorname{thetaChar}(T, |k|^n - 1, y))` by {lean}`χ.detTwist`,
+where {lean}`χ` agrees with
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(k, K, a))` on {lean}`k`. -/
 theorem rankPart_greenCuspidal_thetaChar_mul (T : MulChar K ℂ) (n : ℕ) (a : kˣ) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K (a : k)) (algebraMap k K x))
@@ -132,9 +141,10 @@ theorem rankPart_greenCuspidal_thetaChar_mul (T : MulChar K ℂ) (n : ℕ) (a : 
       simpa only [pow_one] using congrArg (· * T.thetaChar (Nat.card k ^ m - 1) y z)
         (T.thetaChar_eq_apply_norm_pow hq hn 1 ha_pow hz_pow)
 
-/-- Scaling the roots of an irreducible polynomial `P ∈ k[X]` with `P.coeff 0 ≠ 0` that has a root
-in `K` by a unit `a : kˣ` twists Green's cuspidal function `τ_P` by `χ.detTwist`, where
-`χ : MulChar k ℂ` agrees with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`. -/
+/-- Scaling the roots of an irreducible polynomial $`P \in k[X]` with {lean}`P.coeff 0 ≠ 0` that has
+a root in {lean}`K` by a unit $`a : k^x` twists Green's cuspidal function $`\tau_P` by
+{lean}`χ.detTwist`, where {lean}`χ : MulChar k ℂ` agrees with
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(k, K, a))` on {lean}`k`. -/
 theorem greenTau_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K (a : k)) (algebraMap k K x))
@@ -148,9 +158,11 @@ theorem greenTau_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
   rw [greenTau_eq T hP hy, greenTau_eq T (hP.scaleRoots a.isUnit) hy_scaled, natDegree_scaleRoots,
     map_smul, T.rankPart_greenCuspidal_thetaChar_mul P.natDegree a χ hχ hy_pow]
 
-/-- For an irreducible polynomial `P ∈ k[X]` with `P.coeff 0 ≠ 0` and a root in `K`, a unit
-`a : kˣ`, and `χ : MulChar k ℂ` agreeing with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`,
-the value of `τ_{P.scaleRoots a}` at `g ∈ GL_n(k)` is `χ (det g) * τ_P(g)`. -/
+/-- For an irreducible polynomial $`P \in k[X]` with {lean}`P.coeff 0 ≠ 0` and a root in {lean}`K`,
+a unit $`a : k^x`, and {lean}`χ : MulChar k ℂ` agreeing with
+$`\operatorname{thetaChar}(T, |k| - 1, \operatorname{algebraMap}(k, K, a))` on {lean}`k`, the value
+of $`\tau_{\operatorname{scaleRoots}(P, a)}` at $`g \in \operatorname{GL}_n(k)` is
+$`\chi(\det g) \cdot \tau_P(g)`. -/
 theorem toClassFunction_greenTau_scaleRoots (T : MulChar K ℂ) (a : kˣ) (χ : MulChar k ℂ)
     (hχ : ∀ x : k,
       χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K (a : k)) (algebraMap k K x))

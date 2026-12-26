@@ -15,60 +15,86 @@ import TauCeti.Algebra.Algebra.Subalgebra.Lattice
 import TauCeti.Algebra.FreeAlgebra
 import TauCeti.Algebra.Algebra.Basic
 import TauCeti.Algebra.Star.Free
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The quantized enveloping algebra of a Cartan datum
 
-Given a symmetrizable Cartan datum `D : CartanDatum ι X Y` (`TauCeti.CartanDatum`) and `q` in a
-field `K`, this file defines `TauCeti.QuantizedEnvelopingAlgebra D q` by generators `Eᵢ`, `Fᵢ`
-(`i : ι`) and `K_y` (`y : Y`) subject to:
-* `K_0 = 1` and `K_y K_z = K_(y + z)`;
-* `K_y Eᵢ K_(-y) = q^⟨αᵢ, y⟩ Eᵢ` and `K_y Fᵢ K_(-y) = q^(-⟨αᵢ, y⟩) Fᵢ`;
-* `Eᵢ Fⱼ - Fⱼ Eᵢ = δᵢⱼ (Kᵢ - Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)` with `qᵢ = q^(dᵢ)` and `Kᵢ = K_(dᵢ hᵢ)`;
-* `x(E) = 0` and `x(F) = 0` for every `x` in the radical `J` of Lusztig's form on the free algebra
-  `T = K⟨θᵢ⟩` (`TauCeti.halfRadical`), for the bicharacter `χ i j = qᵢ^(aᵢⱼ)`
-  (`TauCeti.cartanBraiding`).
+Given a symmetrizable Cartan datum $`D : \operatorname{CartanDatum}(\iota, X, Y)`
+({name}`TauCeti.CartanDatum`) and $`q` in a field $`K`, this file defines
+{forward}`TauCeti.QuantizedEnvelopingAlgebra` applied to $`D` and $`q` by generators $`E_i`, $`F_i`
+($`i : \iota`) and $`K_y` ($`y : Y`) subject to:
+* $`K_0 = 1` and $`K_y K_z = K_{y + z}`;
+* $`K_y E_i K_{-y} = q^{\langle\alpha_i, y\rangle} E_i` and
+  $`K_y F_i K_{-y} = q^{-\langle\alpha_i, y\rangle} F_i`;
+* $`E_i F_j - F_j E_i = \delta_{ij} (K_i - K_i^{-1}) / (q_i - q_i^{-1})` with $`q_i = q^{d_i}` and
+  $`K_i = K_{d_i h_i}`;
+* $`x(E) = 0` and $`x(F) = 0` for every $`x` in the radical $`J` of Lusztig's form on the free
+  algebra $`T = K\langle\theta_i\rangle` ({name}`TauCeti.halfRadical`), for the bicharacter
+  $`\chi i j = q_i^{a_{ij}}` ({name}`TauCeti.cartanBraiding`).
 
-So `θᵢ ↦ Eᵢ` and `θᵢ ↦ Fᵢ` define algebra maps from Lusztig's algebra `f = T / J` (`TauCeti.Half`)
-to the quantized enveloping algebra. In Lusztig's definition, the radical gives the relations.
-When each `qᵢ` is nonzero and has no positive power equal to one, the quantum Serre elements
-generate `J`, yielding the Drinfeld–Jimbo presentation
-(`TauCeti.QuantizedEnvelopingAlgebra.serrePresentationEquiv`).
+So $`\theta_i \mapsto E_i` and $`\theta_i \mapsto F_i` define algebra maps from Lusztig's algebra
+$`f = T / J` ({name}`TauCeti.Half`) to the quantized enveloping algebra. In Lusztig's definition,
+the radical gives the relations. When each $`q_i` is nonzero and has no positive power equal to one,
+the quantum Serre elements generate $`J`, yielding the Drinfeld–Jimbo presentation
+({name (scope := "TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Serre.Presentation")}`TauCeti.QuantizedEnvelopingAlgebra.serrePresentationEquiv`).
 
-Including `K_y` for every `y ∈ Y` retains central directions (`⟨αᵢ, c⟩ = 0` for all `i`) and
-intermediate lattices, without finiteness or freeness assumptions on `ι`, `X`, `Y`.
-The quotient is defined for every `q : K` (forcing `Eᵢ = Fᵢ = 0` at `q = 0`).
+Including $`K_y` for every $`y \in Y` retains central directions ($`\langle\alpha_i, c\rangle = 0`
+for all $`i`) and intermediate lattices, without finiteness or freeness assumptions on $`\iota`,
+$`X`, $`Y`. The quotient is defined for every $`q : K` (forcing $`E_i = F_i = 0` at $`q = 0`).
 
 ## Main definitions and results
 
-* `TauCeti.QuantizedEnvelopingAlgebra`: the quantized enveloping algebra, on the generator
-  alphabet `TauCeti.QuantizedEnvelopingAlgebra.Generator`.
-* `TauCeti.QuantizedEnvelopingAlgebra.e`, `f`, `k`, `simpleK`, `simpleKInv`, `normalizedE`,
-  `normalizedF`, `kUnitsHom`: generators, normalized root operators, and toral units.
-* `TauCeti.QuantizedEnvelopingAlgebra.positiveHalf`, `negativeHalf`, `torusAlgHom`: the algebra
-  maps from `f`, `θᵢ ↦ Eᵢ` and `θᵢ ↦ Fᵢ`, and from the group algebra `K[Y]`, `e_y ↦ K_y`.
-* `TauCeti.QuantizedEnvelopingAlgebra.quantumDividedPower_e_succ_mul_f_sub`: the rank-one
-  commutator `[Eᵢ^(m+1), Fᵢ] = Eᵢ^(m) (qᵢ^m Kᵢ - qᵢ^(-m) Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)`, and
-  `TauCeti.QuantizedEnvelopingAlgebra.e_mul_f_pow_succ_sub`:
-  `[Eᵢ, Fᵢⁿ⁺¹] = [n + 1]ᵢ Fᵢⁿ (qᵢ^(-n) Kᵢ - qᵢ^n Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)`.
-* `TauCeti.QuantizedEnvelopingAlgebra.GeneratorTuple`, `lift`, `liftEquiv`, `hom_ext`, `induction`:
-  universal property and generator induction; `GeneratorTuple` extends the tuples of the algebra
-  without Serre relations by the vanishing of `J` in both halves.
-* `TauCeti.QuantizedEnvelopingAlgebra.ofWithoutSerre`: the quotient map from the algebra without
-  Serre relations, `TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre`, through which the torus and
-  mixed relations and the toral commutation rules are transported.
-* `TauCeti.QuantizedEnvelopingAlgebra.rescale`, `chevalleyInvolution`, `reverseOpEquiv`, `map`:
-  diagonal rescaling, Chevalley involution, word reversal, and maps along `CartanDatum.Hom`;
-  `TauCeti.QuantizedEnvelopingAlgebra.reverse` is word reversal as a linear automorphism of `U`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra`: the quantized enveloping algebra, on the generator
+  alphabet {name}`TauCeti.QuantizedEnvelopingAlgebra.Generator`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.e`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.f)}`f`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.k)}`k`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.simpleK)}`simpleK`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.simpleKInv)}`simpleKInv`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.normalizedE)}`normalizedE`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.normalizedF)}`normalizedF`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.kUnitsHom)}`kUnitsHom`: generators,
+  normalized root operators, and toral units.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.positiveHalf`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.negativeHalf)}`negativeHalf`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.torusAlgHom)}`torusAlgHom`: the algebra maps
+  from {forward (full := TauCeti.QuantizedEnvelopingAlgebra.f)}`f`, $`\theta_i \mapsto E_i` and
+  $`\theta_i \mapsto F_i`, and from the group algebra $`K[Y]`, $`e_y \mapsto K_y`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.quantumDividedPower_e_succ_mul_f_sub`: the rank-one
+  commutator $`[E_i^{m+1}, F_i] = E_i^m (q_i^m K_i - q_i^{-m} K_i^{-1}) / (q_i - q_i^{-1})`, and
+  {forward}`TauCeti.QuantizedEnvelopingAlgebra.e_mul_f_pow_succ_sub`:
+  $`[E_i, F_i^{n+1}] = [n + 1]_i F_i^n (q_i^{-n} K_i - q_i^n K_i^{-1}) / (q_i - q_i^{-1})`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.GeneratorTuple`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.lift)}`lift`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.liftEquiv)}`liftEquiv`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.hom_ext)}`hom_ext`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.induction)}`induction`: universal property
+  and generator induction;
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.GeneratorTuple)}`GeneratorTuple` extends the
+  tuples of the algebra without Serre relations by the vanishing of $`J` in both halves.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.ofWithoutSerre`: the quotient map from the algebra
+  without Serre relations, {name}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre`, through which
+  the torus and mixed relations and the toral commutation rules are transported.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.rescale`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.chevalleyInvolution)}`chevalleyInvolution`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.reverseOpEquiv)}`reverseOpEquiv`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.map)}`map`: diagonal rescaling, Chevalley
+  involution, word reversal, and maps along
+  {name (full := TauCeti.CartanDatum.Hom)}`CartanDatum.Hom`;
+  {forward}`TauCeti.QuantizedEnvelopingAlgebra.reverse` is word reversal as a linear automorphism of
+  $`U`.
 
 The opposite-algebra construction of reversal follows the pattern of
-`TauCeti.KLR.QuiverHeckeAlgebra.reverseOpEquiv`.
+{name (scope := "TauCeti.RepresentationTheory.KLR.Symmetries.Basic")}`TauCeti.KLR.QuiverHeckeAlgebra.reverseOpEquiv`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993, §3.1.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
-* S. Lentner, *Quantum groups and Nichols algebras acting on conformal field theories*, Adv. Math.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993, §3.1.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
+* S. Lentner, _Quantum groups and Nichols algebras acting on conformal field theories_, Adv. Math.
   268 (2015), 247--316, Definition 3.2.
 -/
 
@@ -78,9 +104,10 @@ open Finset
 
 namespace TauCeti
 
-/-- The quantized enveloping algebra `U_q(D)` of a symmetrizable Cartan datum
-`D : CartanDatum ι X Y` at the parameter `q : K`: the quotient of the free algebra on the `Eᵢ`,
-`Fᵢ`, `K_y` by the torus and mixed relations and by the radical of Lusztig's form in both halves. -/
+/-- The quantized enveloping algebra $`U_q(D)` of a symmetrizable Cartan datum
+{lean}`D : CartanDatum ι X Y` at the parameter $`q : K`: the quotient of the free algebra on the
+$`E_i`, $`F_i`, $`K_y` by the torus and mixed relations and by the radical of Lusztig's form in both
+halves. -/
 def QuantizedEnvelopingAlgebra {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K]
     [DecidableEq ι] (D : CartanDatum ι X Y) (q : K) : Type _ :=
   RingQuot (QuantizedEnvelopingAlgebra.PresentationRelation D q (halfRadical (cartanBraiding D q)))
@@ -94,9 +121,9 @@ variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [Decidab
 
 noncomputable instance : Ring (QuantizedEnvelopingAlgebra D q) :=
   inferInstanceAs (Ring (RingQuot (PresentationRelation D q (halfRadical (cartanBraiding D q)))))
-/-- `QuantizedEnvelopingAlgebra D q` is an algebra over every commutative semiring `R` acting on
-`K`, for instance over `ℤ[v, v⁻¹]` when `K` is a field of fractions of it; for `R = K` this is the
-`K`-algebra structure of the quotient. -/
+/-- {lean}`QuantizedEnvelopingAlgebra D q` is an algebra over every commutative semiring {lean}`R`
+acting on {lean}`K`, for instance over $`\mathbb{Z}[v, v^{-1}]` when {lean}`K` is a field of
+fractions of it; for $`R = K` this is the {lean}`K`-algebra structure of the quotient. -/
 noncomputable instance {R : Type*} [CommSemiring R] [Algebra R K] :
     Algebra R (QuantizedEnvelopingAlgebra D q) :=
   inferInstanceAs
@@ -107,32 +134,32 @@ instance {R : Type*} [CommSemiring R] [Algebra R K] :
     (IsScalarTower R K (RingQuot (PresentationRelation D q (halfRadical (cartanBraiding D q)))))
 noncomputable instance : Inhabited (QuantizedEnvelopingAlgebra D q) := ⟨0⟩
 
-/-- The quotient algebra map from the free algebra onto `QuantizedEnvelopingAlgebra D q`. -/
+/-- The quotient algebra map from the free algebra onto {lean}`QuantizedEnvelopingAlgebra D q`. -/
 noncomputable def mkAlgHom : FreeAlgebra K (Generator ι Y) →ₐ[K] QuantizedEnvelopingAlgebra D q :=
   RingQuot.mkAlgHom K (PresentationRelation D q (halfRadical (cartanBraiding D q)))
 theorem mkAlgHom_surjective : Function.Surjective (mkAlgHom D q) :=
   RingQuot.mkAlgHom_surjective K (PresentationRelation D q (halfRadical (cartanBraiding D q)))
 
-/-- The image in `QuantizedEnvelopingAlgebra D q` of a generator in `Generator ι Y`. -/
+/-- The image in {lean}`QuantizedEnvelopingAlgebra D q` of a generator in {lean}`Generator ι Y`. -/
 noncomputable def generator (g : Generator ι Y) : QuantizedEnvelopingAlgebra D q :=
   mkAlgHom D q (FreeAlgebra.ι K g)
 @[simp] theorem mkAlgHom_ι (g : Generator ι Y) :
     mkAlgHom D q (FreeAlgebra.ι K g) = generator D q g := (rfl)
 
-/-- The raising generator `Eᵢ` of `QuantizedEnvelopingAlgebra D q`. -/
+/-- The raising generator $`E_i` of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 noncomputable def e (i : ι) : QuantizedEnvelopingAlgebra D q := generator D q (.e i)
-/-- The lowering generator `Fᵢ` of `QuantizedEnvelopingAlgebra D q`. -/
+/-- The lowering generator $`F_i` of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 noncomputable def f (i : ι) : QuantizedEnvelopingAlgebra D q := generator D q (.f i)
-/-- The toral generator `K_y` (`y ∈ Y`) of `QuantizedEnvelopingAlgebra D q`. -/
+/-- The toral generator $`K_y` ($`y \in Y`) of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 noncomputable def k (y : Y) : QuantizedEnvelopingAlgebra D q := generator D q (.k y)
-/-- The simple toral generator `Kᵢ = K_(dᵢ hᵢ)`. -/
+/-- The simple toral generator $`K_i = K_{d_i h_i}`. -/
 noncomputable def simpleK (i : ι) : QuantizedEnvelopingAlgebra D q := k D q (D.simpleTorus i)
-/-- The inverse simple toral generator `Kᵢ⁻¹ = K_(-dᵢ hᵢ)`. -/
+/-- The inverse simple toral generator $`K_i^{-1} = K_{-d_i h_i}`. -/
 noncomputable def simpleKInv (i : ι) : QuantizedEnvelopingAlgebra D q := k D q (-D.simpleTorus i)
-/-- The normalized raising operator `eᵢ = Kᵢ⁻¹ Eᵢ`. -/
+/-- The normalized raising operator $`e_i = K_i^{-1} E_i`. -/
 noncomputable def normalizedE (i : ι) : QuantizedEnvelopingAlgebra D q :=
   simpleKInv D q i * e D q i
-/-- The normalized lowering operator `fᵢ = Fᵢ Kᵢ`. -/
+/-- The normalized lowering operator $`f_i = F_i K_i`. -/
 noncomputable def normalizedF (i : ι) : QuantizedEnvelopingAlgebra D q :=
   f D q i * simpleK D q i
 
@@ -149,9 +176,9 @@ theorem normalizedF_def (i : ι) : normalizedF D q i = f D q i * simpleK D q i :
 
 /-! ### The quotient map from the algebra without Serre relations -/
 
-/-- The quotient map `U' → U` from the algebra without Serre relations
-(`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre`), imposing the radical of Lusztig's form on both
-halves. -/
+/-- The quotient map $`U' \to U` from the algebra without Serre relations
+({name}`TauCeti.QuantizedEnvelopingAlgebra.WithoutSerre`), imposing the radical of Lusztig's form on
+both halves. -/
 noncomputable def ofWithoutSerre : WithoutSerre D q →ₐ[K] QuantizedEnvelopingAlgebra D q :=
   PresentationRelation.quotientMap D q (halfRadical (cartanBraiding D q))
 
@@ -222,8 +249,8 @@ theorem commute_k_k (y z : Y) : Commute (k D q y) (k D q z) := by
     simpleKInv D q i * (simpleK D q i * x) = x := by
   rw [← mul_assoc, simpleKInv_mul_simpleK, one_mul]
 
-/-- The group homomorphism `Multiplicative Y →* (QuantizedEnvelopingAlgebra D q)ˣ` sending
-`ofAdd y` to the unit `K_y` with inverse `K_(-y)`. -/
+/-- The group homomorphism {lean}`Multiplicative Y →* (QuantizedEnvelopingAlgebra D q)ˣ` sending
+$`\operatorname{ofAdd}(y)` to the unit $`K_y` with inverse $`K_{-y}`. -/
 noncomputable def kUnitsHom : Multiplicative Y →* (QuantizedEnvelopingAlgebra D q)ˣ :=
   (Units.map (ofWithoutSerre D q).toMonoidHom).comp (WithoutSerre.kUnitsHom D q)
 
@@ -256,7 +283,7 @@ theorem k_mul_f_mul_k_neg (y : Y) (i : ι) :
     k D q y * f D q i * k D q (-y) = q ^ (-D.pairing (D.root i) y) • f D q i := by
   simpa using congrArg (ofWithoutSerre D q) (WithoutSerre.k_mul_f_mul_k_neg D q y i)
 
-/-- At `q = 0`, every raising generator `Eᵢ` and lowering generator `Fᵢ` vanishes. -/
+/-- At $`q = 0`, every raising generator $`E_i` and lowering generator $`F_i` vanishes. -/
 @[simp] theorem e_zero (i : ι) : e D (0 : K) i = 0 := by
   have h := congrArg (fun x => k D (0 : K) (-D.coroot i) * x * k D (0 : K) (D.coroot i))
     (k_mul_e_mul_k_neg D (0 : K) (D.coroot i) i)
@@ -328,7 +355,7 @@ theorem commute_simpleKInv_simpleKInv (i j : ι) :
 
 /-! ### Commutator relations -/
 
-/-- The diagonal commutator relation `Eᵢ Fᵢ - Fᵢ Eᵢ = (Kᵢ - Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)`. -/
+/-- The diagonal commutator relation $`E_i F_i - F_i E_i = (K_i - K_i^{-1}) / (q_i - q_i^{-1})`. -/
 theorem e_mul_f_sub_f_mul_e_self (i : ι) :
     e D q i * f D q i - f D q i * e D q i =
       (q ^ D.symmetrizer i - (q ^ D.symmetrizer i)⁻¹)⁻¹ •
@@ -336,7 +363,7 @@ theorem e_mul_f_sub_f_mul_e_self (i : ι) :
   simpa [simpleK_def, simpleKInv_def] using
     congrArg (ofWithoutSerre D q) (WithoutSerre.e_mul_f_sub_f_mul_e D q i i)
 
-/-- The off-diagonal commutator relation `Eᵢ Fⱼ - Fⱼ Eᵢ = 0` for `i ≠ j`. -/
+/-- The off-diagonal commutator relation $`E_i F_j - F_j E_i = 0` for $`i \ne j`. -/
 theorem e_mul_f_sub_f_mul_e_of_ne {i j : ι} (hij : i ≠ j) :
     e D q i * f D q j - f D q j * e D q i = 0 := by
   simpa [hij] using congrArg (ofWithoutSerre D q) (WithoutSerre.e_mul_f_sub_f_mul_e D q i j)
@@ -344,7 +371,7 @@ theorem e_mul_f_sub_f_mul_e_of_ne {i j : ι} (hij : i ≠ j) :
 theorem commute_e_f {i j : ι} (hij : i ≠ j) : Commute (e D q i) (f D q j) :=
   sub_eq_zero.mp (e_mul_f_sub_f_mul_e_of_ne D q hij)
 
-/-- Combined `Eᵢ`--`Fⱼ` commutator formula. -/
+/-- Combined $`E_i`--$`F_j` commutator formula. -/
 theorem e_mul_f_sub_f_mul_e (i j : ι) :
     e D q i * f D q j - f D q j * e D q i =
       if i = j then
@@ -359,21 +386,21 @@ section RankOne
 
 variable {D q}
 
-/-- Moving `K_y` left past a divided power of `Eᵢ`:
-`Eᵢ^(n) K_y = (q^(-⟨αᵢ, y⟩))^n K_y Eᵢ^(n)`. -/
+/-- Moving $`K_y` left past a divided power of $`E_i`:
+$`E_i^n K_y = (q^{-\langle\alpha_i, y\rangle})^n K_y E_i^n`. -/
 theorem quantumDividedPower_e_mul_k (q' : K) (y : Y) (i : ι) (n : ℕ) :
     quantumDividedPower q' (e D q i) n * k D q y =
       (q ^ (-D.pairing (D.root i) y)) ^ n • (k D q y * quantumDividedPower q' (e D q i) n) :=
   quantumDividedPower_mul_of_mul_eq_smul_mul q' (e_mul_k D q y i) n
 
-/-- `Kᵢ Eᵢ^(n) = qᵢ^(2n) Eᵢ^(n) Kᵢ`. -/
+/-- $`K_i E_i^n = q_i^{2n} E_i^n K_i`. -/
 theorem simpleK_mul_quantumDividedPower_e (q' : K) (i : ι) (n : ℕ) :
     simpleK D q i * quantumDividedPower q' (e D q i) n =
       ((q ^ D.symmetrizer i) ^ (2 : ℤ)) ^ n •
         (quantumDividedPower q' (e D q i) n * simpleK D q i) := by
   rw [simpleK_def, k_mul_quantumDividedPower_e, zpow_pairing_simpleTorus, D.cartan_apply_self]
 
-/-- `Kᵢ⁻¹ Eᵢ^(n) = qᵢ^(-2n) Eᵢ^(n) Kᵢ⁻¹`. -/
+/-- $`K_i^{-1} E_i^n = q_i^{-2n} E_i^n K_i^{-1}`. -/
 theorem simpleKInv_mul_quantumDividedPower_e (q' : K) (i : ι) (n : ℕ) :
     simpleKInv D q i * quantumDividedPower q' (e D q i) n =
       ((q ^ D.symmetrizer i) ^ (-2 : ℤ)) ^ n •
@@ -381,7 +408,7 @@ theorem simpleKInv_mul_quantumDividedPower_e (q' : K) (i : ι) (n : ℕ) :
   rw [simpleKInv_def, k_mul_quantumDividedPower_e, map_neg, zpow_neg, zpow_pairing_simpleTorus,
     D.cartan_apply_self, ← zpow_neg]
 
-/-- `Eᵢ^(n) Kᵢ = qᵢ^(-2n) Kᵢ Eᵢ^(n)`. -/
+/-- $`E_i^n K_i = q_i^{-2n} K_i E_i^n`. -/
 theorem quantumDividedPower_e_mul_simpleK (q' : K) (i : ι) (n : ℕ) :
     quantumDividedPower q' (e D q i) n * simpleK D q i =
       ((q ^ D.symmetrizer i) ^ (-2 : ℤ)) ^ n •
@@ -389,7 +416,7 @@ theorem quantumDividedPower_e_mul_simpleK (q' : K) (i : ι) (n : ℕ) :
   rw [simpleK_def, quantumDividedPower_e_mul_k, zpow_neg, zpow_pairing_simpleTorus,
     D.cartan_apply_self, ← zpow_neg]
 
-/-- `Eᵢ^(n) Kᵢ⁻¹ = qᵢ^(2n) Kᵢ⁻¹ Eᵢ^(n)`. -/
+/-- $`E_i^n K_i^{-1} = q_i^{2n} K_i^{-1} E_i^n`. -/
 theorem quantumDividedPower_e_mul_simpleKInv (q' : K) (i : ι) (n : ℕ) :
     quantumDividedPower q' (e D q i) n * simpleKInv D q i =
       ((q ^ D.symmetrizer i) ^ (2 : ℤ)) ^ n •
@@ -398,7 +425,7 @@ theorem quantumDividedPower_e_mul_simpleKInv (q' : K) (i : ι) (n : ℕ) :
     D.cartan_apply_self]
 
 /-- The rank-one commutator
-`Eᵢ^(m+1) Fᵢ - Fᵢ Eᵢ^(m+1) = Eᵢ^(m) (qᵢ^m Kᵢ - qᵢ^(-m) Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)`. -/
+$`E_i^{m+1} F_i - F_i E_i^{m+1} = E_i^m (q_i^m K_i - q_i^{-m} K_i^{-1}) / (q_i - q_i^{-1})`. -/
 theorem quantumDividedPower_e_succ_mul_f_sub (i : ι) (m : ℕ)
     (hm : quantumFactorial (q ^ D.symmetrizer i) (m + 1) ≠ 0) :
     quantumDividedPower (q ^ D.symmetrizer i) (e D q i) (m + 1) * f D q i -
@@ -437,13 +464,13 @@ theorem quantumDividedPower_e_succ_mul_f_sub (i : ι) (m : ℕ)
       -hc1 • ((qi - qi⁻¹)⁻¹ • (quantumDividedPower qi (e D q i) (m + 1) * simpleK D q i)) +
       hc2 • ((qi - qi⁻¹)⁻¹ • (quantumDividedPower qi (e D q i) (m + 1) * simpleKInv D q i))
 
-/-- `Kᵢ Fᵢⁿ = qᵢ^(-2n) Fᵢⁿ Kᵢ`. -/
+/-- $`K_i F_i^n = q_i^{-2n} F_i^n K_i`. -/
 theorem simpleK_mul_f_pow (i : ι) (n : ℕ) :
     simpleK D q i * f D q i ^ n =
       ((q ^ D.symmetrizer i) ^ (-2 : ℤ)) ^ n • (f D q i ^ n * simpleK D q i) :=
   mul_pow_of_mul_eq_smul_mul (by rw [simpleK_mul_f, D.cartan_apply_self]) n
 
-/-- `Kᵢ⁻¹ Fᵢⁿ = qᵢ^(2n) Fᵢⁿ Kᵢ⁻¹`. -/
+/-- $`K_i^{-1} F_i^n = q_i^{2n} F_i^n K_i^{-1}`. -/
 theorem simpleKInv_mul_f_pow (i : ι) (n : ℕ) :
     simpleKInv D q i * f D q i ^ n =
       ((q ^ D.symmetrizer i) ^ (2 : ℤ)) ^ n • (f D q i ^ n * simpleKInv D q i) :=
@@ -463,7 +490,7 @@ end RankOne
   exact congrArg (FreeAlgebra.lift K · x) (funext (ofWithoutSerre_f D q))
 
 variable {D q} in
-/-- The radical of Lusztig's form vanishes on the `Eᵢ`. -/
+/-- The radical of Lusztig's form vanishes on the $`E_i`. -/
 theorem freeAlgebraLift_e_eq_zero_of_mem_halfRadical {x : FreeAlgebra K ι}
     (hx : x ∈ halfRadical (cartanBraiding D q)) :
     FreeAlgebra.lift K (e D q) x = 0 := by
@@ -471,19 +498,19 @@ theorem freeAlgebraLift_e_eq_zero_of_mem_halfRadical {x : FreeAlgebra K ι}
   exact PresentationRelation.quotientMap_positiveAlgHom_eq_zero hx
 
 variable {D q} in
-/-- The radical of Lusztig's form vanishes on the `Fᵢ`. -/
+/-- The radical of Lusztig's form vanishes on the $`F_i`. -/
 theorem freeAlgebraLift_f_eq_zero_of_mem_halfRadical {x : FreeAlgebra K ι}
     (hx : x ∈ halfRadical (cartanBraiding D q)) :
     FreeAlgebra.lift K (f D q) x = 0 := by
   rw [← ofWithoutSerre_negativeAlgHom]
   exact PresentationRelation.quotientMap_negativeAlgHom_eq_zero hx
 
-/-- The algebra map `f → U`, `θᵢ ↦ Eᵢ`, from Lusztig's algebra `f = T / J`. -/
+/-- The algebra map $`f \to U`, $`\theta_i \mapsto E_i`, from Lusztig's algebra $`f = T / J`. -/
 noncomputable def positiveHalf :
     Half (cartanBraiding D q) (cartanBraiding_symm D q) →ₐ[K] QuantizedEnvelopingAlgebra D q :=
   halfLift _ _ (FreeAlgebra.lift K (e D q)) fun _ => freeAlgebraLift_e_eq_zero_of_mem_halfRadical
 
-/-- The algebra map `f → U`, `θᵢ ↦ Fᵢ`, from Lusztig's algebra `f = T / J`. -/
+/-- The algebra map $`f \to U`, $`\theta_i \mapsto F_i`, from Lusztig's algebra $`f = T / J`. -/
 noncomputable def negativeHalf :
     Half (cartanBraiding D q) (cartanBraiding_symm D q) →ₐ[K] QuantizedEnvelopingAlgebra D q :=
   halfLift _ _ (FreeAlgebra.lift K (f D q)) fun _ => freeAlgebraLift_f_eq_zero_of_mem_halfRadical
@@ -501,7 +528,7 @@ noncomputable def negativeHalf :
     negativeHalf D q (halfGenerator _ (cartanBraiding_symm D q) i) = f D q i := by
   rw [← halfMk_ι, negativeHalf_halfMk, FreeAlgebra.lift_ι_apply]
 
-/-- Conjugation `u ↦ K_y u K_(-y)` as an algebra endomorphism. -/
+/-- Conjugation $`u \mapsto K_y u K_{-y}` as an algebra endomorphism. -/
 private noncomputable def conjK (y : Y) :
     QuantizedEnvelopingAlgebra D q →ₐ[K] QuantizedEnvelopingAlgebra D q where
   toFun u := k D q y * u * k D q (-y)
@@ -516,7 +543,8 @@ private noncomputable def conjK (y : Y) :
 private theorem conjK_apply (y : Y) (u : QuantizedEnvelopingAlgebra D q) :
     conjK D q y u = k D q y * u * k D q (-y) := (rfl)
 
-/-- Conjugating the positive half by `K_y` rescales each generator `θᵢ` by `q^⟨αᵢ, y⟩`. -/
+/-- Conjugating the positive half by $`K_y` rescales each generator $`\theta_i` by
+$`q^{\langle\alpha_i, y\rangle}`. -/
 theorem k_mul_positiveHalf_mul_k_neg (y : Y)
     (v : Half (cartanBraiding D q) (cartanBraiding_symm D q)) :
     k D q y * positiveHalf D q v * k D q (-y) =
@@ -546,7 +574,8 @@ theorem e_mul_negativeHalf_sub_negativeHalf_mul_e (i : ι)
       (WithoutSerre.e_mul_negativeAlgHom_sub_negativeAlgHom_mul_e D q i x)
 
 /-- The rank-one commutator
-`Eᵢ Fᵢⁿ⁺¹ - Fᵢⁿ⁺¹ Eᵢ = [n + 1]ᵢ Fᵢⁿ (qᵢ^(-n) Kᵢ - qᵢ^n Kᵢ⁻¹) / (qᵢ - qᵢ⁻¹)`. -/
+$`E_i F_i^{n+1} - F_i^{n+1} E_i = [n + 1]_i F_i^n (q_i^{-n} K_i - q_i^n K_i^{-1}) / (q_i - q_i^{-1})`.
+-/
 theorem e_mul_f_pow_succ_sub (i : ι) (n : ℕ) :
     e D q i * f D q i ^ (n + 1) - f D q i ^ (n + 1) * e D q i =
       (quantumInteger (q ^ D.symmetrizer i) ((n : ℤ) + 1) *
@@ -595,8 +624,8 @@ theorem positiveHalf_mul_f_sub_f_mul_positiveHalf (i : ι)
     congrArg (ofWithoutSerre D q)
       (WithoutSerre.positiveAlgHom_mul_f_sub_f_mul_positiveAlgHom D q i x)
 
-/-- The algebra map `K[Y] → U` sending `e_y` to `K_y`. Its image is the subalgebra `U⁰` spanned by
-the toral generators. -/
+/-- The algebra map $`K[Y] \to U` sending $`e_y` to $`K_y`. Its image is the subalgebra $`U^0`
+spanned by the toral generators. -/
 noncomputable def torusAlgHom : AddMonoidAlgebra K Y →ₐ[K] QuantizedEnvelopingAlgebra D q :=
   (ofWithoutSerre D q).comp (WithoutSerre.torusAlgHom D q)
 
@@ -604,30 +633,32 @@ noncomputable def torusAlgHom : AddMonoidAlgebra K Y →ₐ[K] QuantizedEnvelopi
     torusAlgHom D q (AddMonoidAlgebra.single y c) = c • k D q y := by
   simp [torusAlgHom]
 
-/-- The torus map of `U` is the image of the torus map of the algebra without Serre relations. -/
+/-- The torus map of $`U` is the image of the torus map of the algebra without Serre relations. -/
 @[simp] theorem ofWithoutSerre_torusAlgHom (a : AddMonoidAlgebra K Y) :
     ofWithoutSerre D q (WithoutSerre.torusAlgHom D q a) = torusAlgHom D q a := (rfl)
 
-/-- The image of `f → U`, `θᵢ ↦ Fᵢ`, is the subalgebra `U⁻` generated by the `Fᵢ`. -/
+/-- The image of $`f \to U`, $`\theta_i \mapsto F_i`, is the subalgebra $`U^-` generated by the
+$`F_i`. -/
 theorem range_negativeHalf : (negativeHalf D q).range = Algebra.adjoin K (Set.range (f D q)) := by
   simpa only [← Set.range_comp, Function.comp_def, negativeHalf_generator] using
     (Algebra.adjoin_image_eq_range (negativeHalf D q)
       (adjoin_range_halfGenerator (cartanBraiding D q) (cartanBraiding_symm D q))).symm
 
-/-- The image of `f → U`, `θᵢ ↦ Eᵢ`, is the subalgebra `U⁺` generated by the `Eᵢ`. -/
+/-- The image of $`f \to U`, $`\theta_i \mapsto E_i`, is the subalgebra $`U^+` generated by the
+$`E_i`. -/
 theorem range_positiveHalf : (positiveHalf D q).range = Algebra.adjoin K (Set.range (e D q)) := by
   simpa only [← Set.range_comp, Function.comp_def, positiveHalf_generator] using
     (Algebra.adjoin_image_eq_range (positiveHalf D q)
       (adjoin_range_halfGenerator (cartanBraiding D q) (cartanBraiding_symm D q))).symm
 
-/-- The image of `K[Y] → U` is the subalgebra `U⁰` generated by the toral generators `K_y`. -/
+/-- The image of $`K[Y] \to U` is the subalgebra $`U^0` generated by the toral generators $`K_y`. -/
 theorem range_torusAlgHom : (torusAlgHom D q).range = Algebra.adjoin K (Set.range (k D q)) := by
   simpa only [← Set.range_comp, Function.comp_def, AddMonoidAlgebra.basis_apply,
     torusAlgHom_single, one_smul] using
     (Algebra.adjoin_image_eq_range (torusAlgHom D q)
       (TauCeti.Algebra.adjoin_eq_top_of_span_eq_top (AddMonoidAlgebra.basis Y K).span_eq)).symm
 
-/-- When `aᵢⱼ = 0`, `Eᵢ` and `Eⱼ` commute. -/
+/-- When $`a_{ij} = 0`, $`E_i` and $`E_j` commute. -/
 theorem commute_e_e_of_cartan_eq_zero {i j : ι} (hcartan : D.cartan i j = 0) :
     Commute (e D q i) (e D q j) := by
   simpa [sub_eq_zero, commute_iff_eq] using
@@ -635,7 +666,7 @@ theorem commute_e_e_of_cartan_eq_zero {i j : ι} (hcartan : D.cartan i j = 0) :
       (ι_mul_ι_sub_mem_halfRadical (i := i) (j := j) (by simp [cartanBraiding_apply, hcartan])
       (by rw [cartanBraiding_symm D q j i]; simp [cartanBraiding_apply, hcartan]))
 
-/-- When `aᵢⱼ = 0`, `Fᵢ` and `Fⱼ` commute. -/
+/-- When $`a_{ij} = 0`, $`F_i` and $`F_j` commute. -/
 theorem commute_f_f_of_cartan_eq_zero {i j : ι} (hcartan : D.cartan i j = 0) :
     Commute (f D q i) (f D q j) := by
   simpa [sub_eq_zero, commute_iff_eq] using
@@ -645,22 +676,23 @@ theorem commute_f_f_of_cartan_eq_zero {i j : ι} (hcartan : D.cartan i j = 0) :
 
 /-! ### Universal property and generator induction -/
 
-/-- A tuple of elements `(e, f, k)` in a `K`-algebra `A` satisfying the defining relations of
-`QuantizedEnvelopingAlgebra D q`. Extensional on `(e, f, k)`. -/
+/-- A tuple of elements $`(e, f, k)` in a {lean}`K`-algebra {lean}`A` satisfying the defining
+relations of {lean}`QuantizedEnvelopingAlgebra D q`. Extensional on $`(e, f, k)`. -/
 @[ext]
 structure GeneratorTuple (A : Type*) [Ring A] [Algebra K A]
     extends WithoutSerre.GeneratorTuple D q A where
-  /-- The radical of Lusztig's form vanishes on the `e i`. -/
+  /-- The radical of Lusztig's form vanishes on the $`e(i)`. -/
   radical_e : ∀ x ∈ halfRadical (cartanBraiding D q), FreeAlgebra.lift K e x = 0
-  /-- The radical of Lusztig's form vanishes on the `f i`. -/
+  /-- The radical of Lusztig's form vanishes on the $`f(i)`. -/
   radical_f : ∀ x ∈ halfRadical (cartanBraiding D q), FreeAlgebra.lift K f x = 0
 
 section Lift
 
 variable {D q} {A : Type*} [Ring A] [Algebra K A]
 
-/-- **Universal property of `QuantizedEnvelopingAlgebra`**: a `GeneratorTuple` in a `K`-algebra `A`
-extends uniquely to a `K`-algebra homomorphism `QuantizedEnvelopingAlgebra D q →ₐ[K] A`. -/
+/-- *Universal property of {name}`QuantizedEnvelopingAlgebra`*: a {name}`GeneratorTuple` in a
+{lean}`K`-algebra {lean}`A` extends uniquely to a {lean}`K`-algebra homomorphism
+{lean}`QuantizedEnvelopingAlgebra D q →ₐ[K] A`. -/
 noncomputable def lift (T : GeneratorTuple D q A) : QuantizedEnvelopingAlgebra D q →ₐ[K] A :=
   PresentationRelation.lift (WithoutSerre.lift T.toGeneratorTuple)
     (fun x hx => by
@@ -670,7 +702,7 @@ noncomputable def lift (T : GeneratorTuple D q A) : QuantizedEnvelopingAlgebra D
       rw [WithoutSerre.negativeAlgHom_def, FreeAlgebra.hom_map_lift]
       simpa only [Function.comp_def, WithoutSerre.lift_f] using T.radical_f x hx)
 
-/-- `lift T` restricts along the quotient map to the lift of the underlying tuple of `U'`. -/
+/-- {lean}`lift T` restricts along the quotient map to the lift of the underlying tuple of $`U'`. -/
 @[simp] theorem lift_comp_ofWithoutSerre (T : GeneratorTuple D q A) :
     (lift T).comp (ofWithoutSerre D q) = WithoutSerre.lift T.toGeneratorTuple :=
   AlgHom.ext fun u => PresentationRelation.lift_quotientMap _ _ _ u
@@ -693,8 +725,8 @@ noncomputable def lift (T : GeneratorTuple D q A) : QuantizedEnvelopingAlgebra D
 @[simp] theorem lift_simpleKInv (T : GeneratorTuple D q A) (i : ι) :
     lift T (simpleKInv D q i) = T.k (-D.simpleTorus i) := lift_k T (-D.simpleTorus i)
 
-/-- Two `K`-algebra homomorphisms out of `QuantizedEnvelopingAlgebra D q` agreeing on `e`, `f`, and
-`k` are equal. -/
+/-- Two {lean}`K`-algebra homomorphisms out of {lean}`QuantizedEnvelopingAlgebra D q` agreeing on
+{name}`e`, {name}`f`, and {name}`k` are equal. -/
 @[ext high]
 theorem hom_ext {B : Type*} [Semiring B] [Algebra K B]
     {φ ψ : QuantizedEnvelopingAlgebra D q →ₐ[K] B}
@@ -705,8 +737,8 @@ theorem hom_ext {B : Type*} [Semiring B] [Algebra K B]
     (fun i => (ofWithoutSerre_f D q i).symm ▸ hf i)
     (fun y => (ofWithoutSerre_k D q y).symm ▸ hk y)
 
-/-- Equivalence between `K`-algebra maps `QuantizedEnvelopingAlgebra D q →ₐ[K] A` and
-`GeneratorTuple D q A`. -/
+/-- Equivalence between {lean}`K`-algebra maps {lean}`QuantizedEnvelopingAlgebra D q →ₐ[K] A` and
+{lean}`GeneratorTuple D q A`. -/
 noncomputable def liftEquiv :
     (QuantizedEnvelopingAlgebra D q →ₐ[K] A) ≃ GeneratorTuple D q A where
   toFun φ :=
@@ -738,7 +770,8 @@ noncomputable def liftEquiv :
 
 end Lift
 
-/-- The generators `Generator ι Y` generate `QuantizedEnvelopingAlgebra D q` as a `K`-algebra. -/
+/-- The generators {lean}`Generator ι Y` generate {lean}`QuantizedEnvelopingAlgebra D q` as a
+{lean}`K`-algebra. -/
 theorem adjoin_range_generator :
     Algebra.adjoin K (Set.range (generator D q)) = ⊤ := by
   rw [Algebra.adjoin_range_eq_range_freeAlgebra_lift]
@@ -747,8 +780,9 @@ theorem adjoin_range_generator :
   rw [h, AlgHom.range_eq_top]
   exact mkAlgHom_surjective D q
 
-/-- Induction principle on `QuantizedEnvelopingAlgebra D q`: a predicate holding on scalars and on
-all generators `e i`, `f i`, `k y`, and closed under addition and multiplication, holds everywhere.
+/-- Induction principle on {lean}`QuantizedEnvelopingAlgebra D q`: a predicate holding on scalars
+and on all generators $`e(i)`, $`f(i)`, $`k(y)`, and closed under addition and multiplication, holds
+everywhere.
 -/
 @[elab_as_elim]
 theorem induction {P : QuantizedEnvelopingAlgebra D q → Prop}
@@ -766,8 +800,8 @@ theorem induction {P : QuantizedEnvelopingAlgebra D q → Prop}
   | add a b _ _ ha hb => exact add a b ha hb
   | mul a b _ _ ha hb => exact mul a b ha hb
 
-/-- An element commuting with all generators `e i`, `f i`, and `k y` commutes with every element of
-`QuantizedEnvelopingAlgebra D q`. -/
+/-- An element commuting with all generators $`e(i)`, $`f(i)`, and $`k(y)` commutes with every
+element of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 theorem commute_of_commute_generators {z : QuantizedEnvelopingAlgebra D q}
     (he : ∀ i, Commute (e D q i) z) (hf : ∀ i, Commute (f D q i) z)
     (hk : ∀ y, Commute (k D q y) z) (u : QuantizedEnvelopingAlgebra D q) : Commute u z := by
@@ -776,8 +810,8 @@ theorem commute_of_commute_generators {z : QuantizedEnvelopingAlgebra D q}
   · rw [adjoin_range_generator]; exact Algebra.mem_top
   · rintro _ ⟨i | i | y, rfl⟩; exacts [(he i).symm, (hf i).symm, (hk y).symm]
 
-/-- For a root-annihilating coweight `c ∈ Y` (`⟨αᵢ, c⟩ = 0` for all `i`), `K_c` commutes with every
-element of `QuantizedEnvelopingAlgebra D q`. -/
+/-- For a root-annihilating coweight $`c \in Y` ($`\langle\alpha_i, c\rangle = 0` for all $`i`),
+$`K_c` commutes with every element of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 theorem commute_k_of_pairing_root_eq_zero {c : Y}
     (hc : ∀ i, D.pairing (D.root i) c = 0) (u : QuantizedEnvelopingAlgebra D q) :
     Commute u (k D q c) := by
@@ -786,8 +820,8 @@ theorem commute_k_of_pairing_root_eq_zero {c : Y}
   · rw [Commute, SemiconjBy, e_mul_k, hc i, neg_zero, zpow_zero, one_smul]
   · rw [Commute, SemiconjBy, f_mul_k, hc i, zpow_zero, one_smul]
 
-/-- For a root-annihilating coweight `c ∈ Y` (`⟨αᵢ, c⟩ = 0` for all `i`), `K_c` belongs to the
-center of `QuantizedEnvelopingAlgebra D q`. -/
+/-- For a root-annihilating coweight $`c \in Y` ($`\langle\alpha_i, c\rangle = 0` for all $`i`),
+$`K_c` belongs to the center of {lean}`QuantizedEnvelopingAlgebra D q`. -/
 theorem k_mem_center_of_pairing_root_eq_zero {c : Y} (hc : ∀ i, D.pairing (D.root i) c = 0) :
     k D q c ∈ Subalgebra.center K (QuantizedEnvelopingAlgebra D q) :=
   Subalgebra.mem_center_iff.mpr (commute_k_of_pairing_root_eq_zero D q hc)
@@ -817,8 +851,9 @@ private noncomputable def rescaleTuple (c : ι → Kˣ) :
     rw [← FreeAlgebra.lift_diagScale]
     exact freeAlgebraLift_f_eq_zero_of_mem_halfRadical (diagScale_mem_halfRadical _ hx)
 
-/-- Diagonal rescaling automorphism of `QuantizedEnvelopingAlgebra D q`: for units `c : ι → Kˣ`,
-sends `Eᵢ ↦ cᵢ • Eᵢ`, `Fᵢ ↦ cᵢ⁻¹ • Fᵢ`, and `K_y ↦ K_y`. -/
+/-- Diagonal rescaling automorphism of {lean}`QuantizedEnvelopingAlgebra D q`: for units
+$`c : \iota \to K^x`, sends $`E_i \mapsto c_i \cdot E_i`, $`F_i \mapsto c_i^{-1} \cdot F_i`, and
+$`K_y \mapsto K_y`. -/
 noncomputable def rescale (c : ι → Kˣ) :
     QuantizedEnvelopingAlgebra D q ≃ₐ[K] QuantizedEnvelopingAlgebra D q :=
   AlgEquiv.ofAlgHom (lift (rescaleTuple D q c)) (lift (rescaleTuple D q fun i => (c i)⁻¹))
@@ -851,8 +886,8 @@ private noncomputable def chevalleyTuple :
   radical_e _ := freeAlgebraLift_f_eq_zero_of_mem_halfRadical
   radical_f _ := freeAlgebraLift_e_eq_zero_of_mem_halfRadical
 
-/-- The Chevalley `K`-algebra involution `ω` of `QuantizedEnvelopingAlgebra D q`, swapping
-`Eᵢ ↔ Fᵢ` and sending `K_y ↦ K_(-y)`. -/
+/-- The Chevalley {lean}`K`-algebra involution $`\omega` of {lean}`QuantizedEnvelopingAlgebra D q`,
+swapping $`E_i \leftrightarrow F_i` and sending $`K_y \mapsto K_{-y}`. -/
 noncomputable def chevalleyInvolution :
     QuantizedEnvelopingAlgebra D q ≃ₐ[K] QuantizedEnvelopingAlgebra D q :=
   AlgEquiv.ofAlgHom (lift (chevalleyTuple D q)) (lift (chevalleyTuple D q))
@@ -870,7 +905,7 @@ noncomputable def chevalleyInvolution :
     chevalleyInvolution D q (chevalleyInvolution D q u) = u :=
   (chevalleyInvolution D q).symm_apply_apply u
 
-/-- The Chevalley involution exchanges the two canonical maps from `f`. -/
+/-- The Chevalley involution exchanges the two canonical maps from {name}`f`. -/
 @[simp] theorem chevalleyInvolution_negativeHalf
     (x : Half (cartanBraiding D q) (cartanBraiding_symm D q)) :
     chevalleyInvolution D q (negativeHalf D q x) = positiveHalf D q x := by
@@ -878,7 +913,7 @@ noncomputable def chevalleyInvolution :
     half_algHom_ext_generators (cartanBraiding D q) (cartanBraiding_symm D q) fun i => by simp
   exact DFunLike.congr_fun h x
 
-/-- The Chevalley involution exchanges the two canonical maps from `f`. -/
+/-- The Chevalley involution exchanges the two canonical maps from {name}`f`. -/
 @[simp] theorem chevalleyInvolution_positiveHalf
     (z : Half (cartanBraiding D q) (cartanBraiding_symm D q)) :
     chevalleyInvolution D q (positiveHalf D q z) = negativeHalf D q z := by
@@ -915,7 +950,7 @@ private theorem reverse_comp_self :
       AlgHom.id K U := by
   apply hom_ext <;> intro <;> simp [AlgHom.opComm_apply_apply, reverseTuple]
 
-/-- The anti-involution fixing the original root generators and sending `K_y` to `K_(-y)`. -/
+/-- The anti-involution fixing the original root generators and sending $`K_y` to $`K_{-y}`. -/
 def reverseOpEquiv : U ≃ₐ[K] Uᵐᵒᵖ :=
   AlgEquiv.ofAlgHom (lift (reverseTuple D q)) (AlgHom.opComm (lift (reverseTuple D q)))
     (AlgHom.ext fun a => unop_injective <| by
@@ -947,8 +982,8 @@ def reverseOpEquiv : U ≃ₐ[K] Uᵐᵒᵖ :=
     reverseOpEquiv D q (unop (reverseOpEquiv D q x)) = op x := by
   simpa only [reverseOpEquiv_symm_apply, unop_op] using (reverseOpEquiv D q).apply_symm_apply (op x)
 
-/-- The anti-involution `σ` of `U` fixing every `Eᵢ` and `Fᵢ` and sending `K_y` to `K_(-y)`, as a
-linear automorphism of `U`; it reverses products (`reverse_mul`). -/
+/-- The anti-involution $`\sigma` of $`U` fixing every $`E_i` and $`F_i` and sending $`K_y` to
+$`K_{-y}`, as a linear automorphism of $`U`; it reverses products ({forward}`reverse_mul`). -/
 def reverse : U ≃ₗ[K] U :=
   (reverseOpEquiv D q).toLinearEquiv.trans (opLinearEquiv K).symm
 
@@ -993,9 +1028,9 @@ variable {ι X Y X' Y' X'' Y'' K : Type*}
   [AddCommGroup X''] [AddCommGroup Y''] [Field K] [DecidableEq ι]
   {D : CartanDatum ι X Y} {D' : CartanDatum ι X' Y'} {D'' : CartanDatum ι X'' Y''}
 
-/-- A morphism of Cartan data `φ : CartanDatum.Hom D D'` induces a `K`-algebra homomorphism
-`QuantizedEnvelopingAlgebra D q →ₐ[K] QuantizedEnvelopingAlgebra D' q` sending `Eᵢ ↦ Eᵢ`,
-`Fᵢ ↦ Fᵢ`, and `K_y ↦ K_(φ y)`. -/
+/-- A morphism of Cartan data {lean}`φ : CartanDatum.Hom D D'` induces a {lean}`K`-algebra
+homomorphism {lean}`QuantizedEnvelopingAlgebra D q →ₐ[K] QuantizedEnvelopingAlgebra D' q` sending
+$`E_i \mapsto E_i`, $`F_i \mapsto F_i`, and $`K_y \mapsto K_{\varphi y}`. -/
 noncomputable def map (φ : CartanDatum.Hom D D') (q : K) :
     QuantizedEnvelopingAlgebra D q →ₐ[K] QuantizedEnvelopingAlgebra D' q :=
   lift

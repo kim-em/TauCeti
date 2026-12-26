@@ -6,77 +6,89 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.Tensor.Square
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Frobenius-Schur indicator
 
-For a finite group `G` and a finite-dimensional representation `ρ` of `G` over a field `k`, the
-**Frobenius-Schur indicator** is the average of the character over squares,
-`ν₂(ρ) = |G|⁻¹ ∑_g χ(g²)`.
+For a finite group $`G` and a finite-dimensional representation $`\rho` of $`G` over a field $`k`,
+the *Frobenius-Schur indicator* is the average of the character over squares,
+$`\nu_2(\rho) = |G|^{-1} \sum_g \chi(g^2)`.
 
-The point of the indicator is what it counts. Mathlib's `Representation.character` averages to the
-dimension of the invariants (`Representation.card_inv_mul_sum_char_eq_finrank`), and
-`Representation.char_symmetricSquare_sub_char_exteriorSquare` says that the summand `χ(g²)` is the
-difference of the symmetric-square and exterior-square characters at `g`. Averaging that identity
-gives the main result of this file: the indicator is the signed count
+The point of the indicator is what it counts. Mathlib's {name}`Representation.character` averages to
+the dimension of the invariants ({name}`Representation.card_inv_mul_sum_char_eq_finrank`), and
+{name}`Representation.char_symmetricSquare_sub_char_exteriorSquare` says that the summand
+$`\chi(g^2)` is the difference of the symmetric-square and exterior-square characters at $`g`.
+Averaging that identity gives the main result of this file: the indicator is the signed count
 
-`ν₂(ρ) = dim (Sym²V)ᴳ - dim (Λ²V)ᴳ`
+$`\nu_2(\rho) = \dim (\operatorname{Sym}^2 V)^G - \dim (\Lambda^2 V)^G`
 
 of the invariants in the symmetric and exterior squares. Reading the companion identity
-`Representation.char_tensorSquare` the same way shows that those same two invariant dimensions sum
-to the dimension of the invariants of `V ⊗ V`.
+{name}`Representation.char_tensorSquare` the same way shows that those same two invariant dimensions
+sum to the dimension of the invariants of $`V \otimes V`.
 
-Both identities are proved in `k` wherever `|G|` is invertible in `k`, with **no hypothesis on
-characteristic two**, because the two character identities they average hold over every field: the
+Both identities are proved in $`k` wherever $`|G|` is invertible in $`k`, with *no hypothesis on
+characteristic two*, because the two character identities they average hold over every field: the
 tensor square need not split for the two invariant counts to add up. The price is that a count of
-invariants only ever appears here through its image in `k`, so in characteristic `p` the additivity
-of the invariant dimensions is an identity of residues. For any finite group over a field of
-characteristic zero it upgrades to an equality of natural numbers, and there the indicator is an
+invariants only ever appears here through its image in $`k`, so in characteristic $`p` the
+additivity of the invariant dimensions is an identity of residues. For any finite group over a field
+of characteristic zero it upgrades to an equality of natural numbers, and there the indicator is an
 integer.
 
-The `FDRep`-level indicator and its agreement with this module-level one are at the end of the file.
+The {name}`FDRep`-level indicator and its agreement with this module-level one are at the end of the
+file.
 
 ## Main definitions
 
-* `TauCeti.Representation.frobeniusSchurIndicator`: `ν₂(ρ) = |G|⁻¹ ∑_g χ(g²)`.
-* `FDRep.frobeniusSchurIndicator`: the same indicator, for a `V : FDRep k G`.
+* {forward}`TauCeti.Representation.frobeniusSchurIndicator`:
+  $`\nu_2(\rho) = |G|^{-1} \sum_g \chi(g^2)`.
+* {forward}`FDRep.frobeniusSchurIndicator`: the same indicator, for $`V` in {name}`FDRep` over
+  $`k` and $`G`.
 
 ## Main results
 
-* `TauCeti.Representation.frobeniusSchurIndicator_eq_sub_finrank_invariants`: **the indicator is
-  the signed count of invariants in the two squares**, `ν₂(ρ) = dim (Sym²V)ᴳ - dim (Λ²V)ᴳ`.
-* `TauCeti.Representation.finrank_invariants_tprod_self`: **the two invariant dimensions add to
-  that of the tensor square**, `dim (V ⊗ V)ᴳ = dim (Sym²V)ᴳ + dim (Λ²V)ᴳ`, as an identity in `k`
-  in general (`TauCeti.Representation.finrank_invariants_tprod_self_cast`) and as natural numbers
-  in characteristic zero.
-* `TauCeti.Representation.frobeniusSchurIndicator_eq_intCast`: in characteristic zero the indicator
-  is the integer `dim (Sym²V)ᴳ - dim (Λ²V)ᴳ`.
-* `FDRep.frobeniusSchurIndicator_def`: the `FDRep`-level indicator is the indicator of the
-  underlying representation.
+* {forward}`TauCeti.Representation.frobeniusSchurIndicator_eq_sub_finrank_invariants`: *the
+  indicator is the signed count of invariants in the two squares*,
+  $`\nu_2(\rho) = \dim (\operatorname{Sym}^2 V)^G - \dim (\Lambda^2 V)^G`.
+* {forward}`TauCeti.Representation.finrank_invariants_tprod_self`: *the two invariant dimensions add
+  to that of the tensor square*,
+  $`\dim (V \otimes V)^G = \dim (\operatorname{Sym}^2 V)^G + \dim (\Lambda^2 V)^G`, as an identity
+  in $`k` in general ({forward}`TauCeti.Representation.finrank_invariants_tprod_self_cast`) and as
+  natural numbers in characteristic zero.
+* {forward}`TauCeti.Representation.frobeniusSchurIndicator_eq_intCast`: in characteristic zero the
+  indicator is the integer $`\dim (\operatorname{Sym}^2 V)^G - \dim (\Lambda^2 V)^G`.
+* {forward}`FDRep.frobeniusSchurIndicator_def`: the {name}`FDRep`-level indicator is the indicator
+  of the underlying representation.
 
 ## Implementation notes
 
-The definition asks only for a `Fintype G`: invertibility of `|G|` is a hypothesis of the theorems,
-not of the object. The two statements that do not mention the indicator build the `Fintype` they
-average over inside their proofs. The identity in `k` takes only `Invertible (Nat.card G : k)`,
-which already forces `G` to be finite since `Nat.card` of an infinite type is `0`; the
-natural-number form takes `Finite G` and `CharZero k` and builds that invertibility instance in its
-proof.
+The definition asks only for a {forward_lean}`Fintype G`: invertibility of $`|G|` is a hypothesis of
+the theorems, not of the object. The two statements that do not mention the indicator build the
+{name}`Fintype` they average over inside their proofs. The identity in $`k` takes only
+{forward_lean}`∀ (k : Type) [Field k], Invertible (Nat.card G : k)`, which already forces $`G` to be
+finite since {name}`Nat.card` of an infinite type is $`0`; the natural-number form takes
+{forward_lean}`Finite G` and {forward_lean}`∀ (k : Type) [Field k], CharZero k` and builds that
+invertibility instance in its proof.
 
-The `FDRep`-level indicator is the module-level one applied to `V.ρ` rather than a second copy of
-the average, so `FDRep.frobeniusSchurIndicator_def` unfolds that one definition and nothing
-else, and every theorem about the average transfers through it. Neither definition is `@[expose]`d,
-so the two `_def` lemmas are the only route to the two averages from another module; that is what
-they are for. It is also why both are proved by a parenthesised `(rfl)`: a proof written
-syntactically as `:= rfl` is implicitly tagged `@[defeq]`, and validating that tag on an exported
-theorem asks that every definition it unfolds be exposed, which these two deliberately are not. The
-parentheses suppress the tag, which is what `@[defeq]`'s own documentation prescribes them for; a
-bare `rfl` does not compile here.
+The {name}`FDRep`-level indicator is the module-level one applied to {name}`FDRep.ρ` of $`V` rather
+than a second copy of the average, so {forward}`FDRep.frobeniusSchurIndicator_def` unfolds that one
+definition and nothing else, and every theorem about the average transfers through it. Neither
+definition is {attr}`@[expose]`d, so the two lemmas
+{forward}`TauCeti.Representation.frobeniusSchurIndicator_def` and
+{forward}`FDRep.frobeniusSchurIndicator_def` are the only route to the two averages from another
+module; that is what they are for. It is also why both are proved by a parenthesised
+{lean}`(rfl)`: a proof written syntactically as
+{lit}`:= rfl` is implicitly tagged {attr}`@[defeq]`, and
+validating that tag on an exported theorem asks that every definition it unfolds be exposed, which
+these two deliberately are not. The parentheses suppress the tag, which is what {attr}`@[defeq]`'s
+own documentation prescribes them for; a bare {name}`rfl` does not compile here.
 
 ## References
 
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Lemma 4.4 and Theorem 4.5.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §13.2.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Lemma 4.4 and Theorem 4.5.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §13.2.
 -/
 
 public section
@@ -95,14 +107,14 @@ section Fintype
 
 variable [Field k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
 
-/-- **The Frobenius-Schur indicator** of a representation of a finite group,
-`ν₂(ρ) = |G|⁻¹ ∑_g χ(g²)`. It is the theorems below, not the average itself, that ask for `V` to be
-finite-dimensional and for `|G|` to be invertible in `k`. -/
+/-- *The Frobenius-Schur indicator* of a representation of a finite group,
+$`\nu_2(\rho) = |G|^{-1} \sum_g \chi(g^2)`. It is the theorems below, not the average itself, that
+ask for {lean}`V` to be finite-dimensional and for $`|G|` to be invertible in {lean}`k`. -/
 noncomputable def frobeniusSchurIndicator (ρ : Representation k G V) : k :=
   (Nat.card G : k)⁻¹ * ∑ g : G, ρ.character (g ^ 2)
 
-/-- The defining equation of the indicator, `ν₂(ρ) = |G|⁻¹ ∑_g χ(g²)`. The definition is not
-`@[expose]`d, so this is how it unfolds outside this file. -/
+/-- The defining equation of the indicator, $`\nu_2(\rho) = |G|^{-1} \sum_g \chi(g^2)`. The
+definition is not {attr}`@[expose]`d, so this is how it unfolds outside this file. -/
 theorem frobeniusSchurIndicator_def (ρ : Representation k G V) :
     frobeniusSchurIndicator ρ = (Nat.card G : k)⁻¹ * ∑ g : G, ρ.character (g ^ 2) :=
   (rfl)
@@ -116,8 +128,8 @@ theorem frobeniusSchurIndicator_eq_of_equiv {W : Type w'} [AddCommGroup W] [Modu
 
 variable [FiniteDimensional k V]
 
-/-- The Frobenius-Schur indicator of a trivial representation is its dimension: every `χ(g²)` is
-`dim V`, and the average of a constant is that constant. -/
+/-- The Frobenius-Schur indicator of a trivial representation is its dimension: every $`\chi(g^2)`
+is $`\dim V`, and the average of a constant is that constant. -/
 @[simp]
 theorem frobeniusSchurIndicator_trivial [Invertible (Nat.card G : k)] :
     frobeniusSchurIndicator (Representation.trivial k G V) = (finrank k V : k) := by
@@ -130,11 +142,11 @@ theorem frobeniusSchurIndicator_trivial [Invertible (Nat.card G : k)] :
     Fintype.card_eq_nat_card, nsmul_eq_mul]
   rw [← mul_assoc, inv_mul_cancel₀ (Invertible.ne_zero _), one_mul]
 
-/-- **The Frobenius-Schur indicator counts invariants in the two squares.** Averaging
-`Representation.char_symmetricSquare_sub_char_exteriorSquare` over the group,
-`ν₂(ρ) = dim (Sym²V)ᴳ - dim (Λ²V)ᴳ`.
+/-- *The Frobenius-Schur indicator counts invariants in the two squares.* Averaging
+{name}`Representation.char_symmetricSquare_sub_char_exteriorSquare` over the group,
+$`\nu_2(\rho) = \dim (\operatorname{Sym}^2 V)^G - \dim (\Lambda^2 V)^G`.
 
-This holds over every field in which `|G|` is invertible, characteristic two included, because the
+This holds over every field in which $`|G|` is invertible, characteristic two included, because the
 character identity it averages does; what fails in characteristic two is the splitting of the
 tensor square itself, not this count. -/
 theorem frobeniusSchurIndicator_eq_sub_finrank_invariants [Invertible (Nat.card G : k)]
@@ -155,14 +167,14 @@ variable [Field k] [Group G] [Finite G] [AddCommGroup V] [Module k V] [FiniteDim
   [Invertible (Nat.card G : k)]
 
 omit [Finite G] in
-/-- **The two invariant dimensions add to that of the tensor square**, as an identity in `k`:
-averaging `Representation.char_tensorSquare` gives `dim (V ⊗ V)ᴳ = dim (Sym²V)ᴳ + dim (Λ²V)ᴳ`
-in `k`.
+/-- *The two invariant dimensions add to that of the tensor square*, as an identity in {lean}`k`:
+averaging {name}`Representation.char_tensorSquare` gives
+$`\dim (V \otimes V)^G = \dim (\operatorname{Sym}^2 V)^G + \dim (\Lambda^2 V)^G` in {lean}`k`.
 
-As with `TauCeti.Representation.frobeniusSchurIndicator_eq_sub_finrank_invariants`, no hypothesis
-on characteristic two is needed: this is an equality of invariant dimensions, not a decomposition
-of the tensor square. In characteristic `p` it is an identity of residues only; see
-`TauCeti.Representation.finrank_invariants_tprod_self` for the characteristic-zero form. -/
+As with {name}`TauCeti.Representation.frobeniusSchurIndicator_eq_sub_finrank_invariants`, no
+hypothesis on characteristic two is needed: this is an equality of invariant dimensions, not a
+decomposition of the tensor square. In characteristic $`p` it is an identity of residues only; see
+{forward}`TauCeti.Representation.finrank_invariants_tprod_self` for the characteristic-zero form. -/
 theorem finrank_invariants_tprod_self_cast (ρ : Representation k G V) :
     (finrank k (Representation.tprod ρ ρ).invariants : k) =
       (finrank k (ρ.symmetricPower 2).invariants : k) +
@@ -177,8 +189,9 @@ theorem finrank_invariants_tprod_self_cast (ρ : Representation k G V) :
   rw [← Representation.char_tensorSquare ρ g, Representation.char_tensor, Pi.mul_apply, sq]
 
 omit [Invertible (Nat.card G : k)] in
-/-- **The two invariant dimensions add to that of the tensor square**, as natural numbers: over a
-field of characteristic zero, `dim (V ⊗ V)ᴳ = dim (Sym²V)ᴳ + dim (Λ²V)ᴳ`. -/
+/-- *The two invariant dimensions add to that of the tensor square*, as natural numbers: over a
+field of characteristic zero,
+$`\dim (V \otimes V)^G = \dim (\operatorname{Sym}^2 V)^G + \dim (\Lambda^2 V)^G`. -/
 theorem finrank_invariants_tprod_self [CharZero k] (ρ : Representation k G V) :
     finrank k (Representation.tprod ρ ρ).invariants =
       finrank k (ρ.symmetricPower 2).invariants + finrank k (ρ.exteriorPower 2).invariants := by
@@ -193,9 +206,9 @@ section CharZero
 variable [Field k] [CharZero k] [Group G] [Fintype G] [AddCommGroup V] [Module k V]
   [FiniteDimensional k V]
 
-/-- **In characteristic zero the Frobenius-Schur indicator is an integer**, namely the difference
-`dim (Sym²V)ᴳ - dim (Λ²V)ᴳ` of the two invariant counts. In characteristic zero `|G|` is
-automatically invertible, so no such hypothesis is needed. -/
+/-- *In characteristic zero the Frobenius-Schur indicator is an integer*, namely the difference
+$`\dim (\operatorname{Sym}^2 V)^G - \dim (\Lambda^2 V)^G` of the two invariant counts. In
+characteristic zero $`|G|` is automatically invertible, so no such hypothesis is needed. -/
 theorem frobeniusSchurIndicator_eq_intCast (ρ : Representation k G V) :
     frobeniusSchurIndicator ρ =
       (((finrank k (ρ.symmetricPower 2).invariants : ℤ) -
@@ -214,14 +227,15 @@ namespace FDRep
 
 variable [Field k] [Group G] [Fintype G]
 
-/-- **The Frobenius-Schur indicator** of a finite-dimensional representation presented as an
-object of `FDRep k G`: the indicator `|G|⁻¹ ∑_g χ(g²)` of the underlying representation `V.ρ`. -/
+/-- *The Frobenius-Schur indicator* of a finite-dimensional representation presented as an object of
+{lean}`FDRep k G`: the indicator $`|G|^{-1} \sum_g \chi(g^2)` of the underlying representation
+{lean}`V.ρ`. -/
 noncomputable def _root_.FDRep.frobeniusSchurIndicator (V : FDRep k G) : k :=
   Representation.frobeniusSchurIndicator V.ρ
 
-/-- The two forms of the indicator agree: the `FDRep`-level indicator of `V` is the indicator of
-the underlying representation `V.ρ`. It is a `simp` lemma, so results proved on the module spine
-apply to the `FDRep`-level indicator automatically. -/
+/-- The two forms of the indicator agree: the {name}`FDRep`-level indicator of {lean}`V` is the
+indicator of the underlying representation {lean}`V.ρ`. It is a {tactic}`simp` lemma, so results
+proved on the module spine apply to the {name}`FDRep`-level indicator automatically. -/
 @[simp]
 theorem _root_.FDRep.frobeniusSchurIndicator_def (V : FDRep k G) :
     FDRep.frobeniusSchurIndicator V = Representation.frobeniusSchurIndicator V.ρ :=

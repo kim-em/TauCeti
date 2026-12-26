@@ -9,6 +9,8 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Projection
 public import TauCeti.Algebra.Bialgebra.Module.Pi
 public import TauCeti.LinearAlgebra.Pi
 
+set_option doc.verso true
+
 /-! # Two-pair channel coordinates for four signed ladders
 
 The middle bracketing first couples the two pairs independently and then couples
@@ -23,7 +25,7 @@ open BialgebraModule LadderModule
 
 variable (q : ℂ) [Fact (q ≠ 0)] (m n p r : ℕ) (ε δ ζ θ : ℤˣ)
 
-/-- Channel coordinates for the bracketing `(L_m ⊗ L_n) ⊗ (L_p ⊗ L_r)`. -/
+/-- Channel coordinates for the bracketing $`(L_m \otimes L_n) \otimes (L_p \otimes L_r)`. -/
 abbrev ClebschGordanQuadMiddle :=
   ∀ i : Fin (min m n + 1), ∀ j : Fin (min p r + 1),
     ∀ k : Fin (min (m + n - 2 * (i : ℕ)) (p + r - 2 * (j : ℕ)) + 1),

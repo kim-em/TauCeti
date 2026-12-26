@@ -6,48 +6,54 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RepresentationTheory.ClassicalGroups.BrauerGenerators.Orthogonal.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Brauer algebra acts by intertwiners of the orthogonal group
 
-The action `TauCeti.brauerActionOrth` of the Brauer algebra `B_k(n)` on the tensor power
-`(Rⁿ)^{⊗k}` commutes with the diagonal action `g ↦ g^{⊗k}` of every matrix `g` preserving the
-standard symmetric form, that is, with `gᵀ * g = 1`. Equivalently, the image of the Brauer algebra
-lies in the commutant of the orthogonal group acting on the tensor power
-(`TauCeti.range_brauerActionOrth_le_centralizer`). This is the easy half of Brauer's
+The action {name}`TauCeti.brauerActionOrth` of the Brauer algebra $`B_k(n)` on the tensor power
+$`(R^n)^{\otimes k}` commutes with the diagonal action $`g \mapsto g^{\otimes k}` of every matrix
+$`g` preserving the standard symmetric form, that is, with $`g^T \cdot g = 1`. Equivalently, the
+image of the Brauer algebra lies in the commutant of the orthogonal group acting on the tensor power
+({forward}`TauCeti.range_brauerActionOrth_le_centralizer`). This is the easy half of Brauer's
 Schur-Weyl duality for the orthogonal group; the converse inclusion, the first fundamental theorem
-of invariant theory for `O(n)`, needs more hypotheses on `R` and is not part of this file.
+of invariant theory for $`O(n)`, needs more hypotheses on $`R` and is not part of this file.
 
 The proof works one diagram at a time and does not use generators of the Brauer algebra. In the
-monomial basis a diagram `D` acts by the matrix `M` whose `(v, u)` entry is `1` when the labelling
-`Sum.elim u v` of the `2 * k` boundary points is constant on the arcs of `D`, and `g^{⊗k}` acts by
-the Kronecker power `K = Matrix.kroneckerPower (Fin k) g` with `(v, u)` entry `∏ i, g (v i) (u i)`.
-Conjugating `M` by `K` sums, over the labellings `m` constant on the arcs of `D`, the product of the
-entries `g (ℓ x) (m x)` at all boundary points `x`, where `ℓ` is the outer labelling. Such an `m` is
-the same as a free choice of one label per arc (`TauCeti.BrauerDiagram.isConstantOnArcsEquiv`), so
-the sum factors as a product over the arcs, and the factor of an arc with endpoints `x` and `y` is
-`∑ c, g (ℓ x) c * g (ℓ y) c = (g * gᵀ) (ℓ x) (ℓ y)`, which is `1` when `ℓ x = ℓ y` and `0` otherwise
-(`TauCeti.BrauerDiagram.sum_isConstantOnArcs_prod_apply`). So `K * M * Kᵀ = M`, and since also
-`Kᵀ * K = 1` the matrices `M` and `K` commute.
+monomial basis a diagram $`D` acts by the matrix $`M` whose $`(v, u)` entry is $`1` when the
+labelling {forward_lean}`Sum.elim u v` of the $`2 \cdot k` boundary points is constant on the arcs
+of $`D`, and $`g^{\otimes k}` acts by the Kronecker power $`K` $`=` {name}`Matrix.kroneckerPower` of
+$`\operatorname{Fin}(k)` and $`g` with $`(v, u)` entry $`\prod_i g(v(i), u(i))`. Conjugating $`M` by
+$`K` sums, over the labellings $`m` constant on the arcs of $`D`, the product of the entries
+$`g(\ell(x), m(x))` at all boundary points $`x`, where $`\mathcal{l}` is the outer labelling. Such
+an $`m` is the same as a free choice of one label per arc
+({name}`TauCeti.BrauerDiagram.isConstantOnArcsEquiv`), so the sum factors as a product over the
+arcs, and the factor of an arc with endpoints $`x` and $`y` is
+$`\sum_c g(\ell(x), c) \cdot g(\ell(y), c) = (g \cdot g^T)(\ell(x), \ell(y))`, which is $`1` when
+$`\mathcal{l} x = \mathcal{l} y` and $`0` otherwise
+({forward}`TauCeti.BrauerDiagram.sum_isConstantOnArcs_prod_apply`). So $`K \cdot M \cdot K^T = M`,
+and since also $`K^T \cdot K = 1` the matrices $`M` and $`K` commute.
 
 ## Main results
 
-* `TauCeti.BrauerDiagram.sum_isConstantOnArcs_prod_apply`: the invariance of the arc tensor of a
-  Brauer diagram under a matrix with `A * Aᵀ = 1`.
-* `TauCeti.BrauerDiagram.commute_orthogonalActionMatrix_kroneckerPower`: the matrix of a Brauer
-  diagram commutes with the Kronecker power of a matrix with `Aᵀ * A = 1`.
-* `TauCeti.commute_brauerActionOrth_piTensorProductMap`: every element of the Brauer algebra acts by
-  an operator commuting with `A^{⊗k}` when `Aᵀ * A = 1`.
-* `TauCeti.commute_brauerActionOrth_tensorPower` and
-  `TauCeti.range_brauerActionOrth_le_centralizer`: the same for the tensor power of the standard
-  representation of the orthogonal group, packaged as an inclusion of the image of the Brauer
-  algebra in the commutant of the group.
+* {forward}`TauCeti.BrauerDiagram.sum_isConstantOnArcs_prod_apply`: the invariance of the arc tensor
+  of a Brauer diagram under a matrix with $`A \cdot A^T = 1`.
+* {forward}`TauCeti.BrauerDiagram.commute_orthogonalActionMatrix_kroneckerPower`: the matrix of a
+  Brauer diagram commutes with the Kronecker power of a matrix with $`A^T \cdot A = 1`.
+* {forward}`TauCeti.commute_brauerActionOrth_piTensorProductMap`: every element of the Brauer
+  algebra acts by an operator commuting with $`A^{\otimes k}` when $`A^T \cdot A = 1`.
+* {forward}`TauCeti.commute_brauerActionOrth_tensorPower` and
+  {forward}`TauCeti.range_brauerActionOrth_le_centralizer`: the same for the tensor power of the
+  standard representation of the orthogonal group, packaged as an inclusion of the image of the
+  Brauer algebra in the commutant of the group.
 
 ## References
 
-* [R. Brauer, *On algebras which are connected with the semisimple continuous groups*][brauer1937],
-  Annals of Mathematics 38 (1937), 857-872.
-* R. Goodman and N. R. Wallach, *Symmetry, Representations, and Invariants*, Springer GTM 255
+* {cite "brauer1937"}[R. Brauer, _On algebras which are connected with the semisimple continuous
+  groups_], Annals of Mathematics 38 (1937), 857-872.
+* R. Goodman and N. R. Wallach, _Symmetry, Representations, and Invariants_, Springer GTM 255
   (2009), §10.1.
 -/
 
@@ -65,11 +71,12 @@ variable {k : ℕ}
 
 variable {R : Type u} [CommSemiring R] {ι : Type*} [Fintype ι] [DecidableEq ι]
 
-/-- **The arc tensor of a Brauer diagram is invariant.** For a matrix `A` with `A * Aᵀ = 1`,
-summing the products `∏ x, A (ℓ x) (m x)` over the labellings `m` of the boundary points constant
-on the arcs of `D` gives `1` when the labelling `ℓ` is itself constant on the arcs of `D`, and `0`
-otherwise. In other words, the tensor `∑ m, e_m` over those labellings, the product over the arcs
-of the copairing `∑ c, e_c ⊗ e_c`, is fixed by `A` acting on every boundary point. -/
+/-- *The arc tensor of a Brauer diagram is invariant.* For a matrix {lean}`A` with
+$`A \cdot A^T = 1`, summing the products $`\prod_x A(\ell(x), m(x))` over the labellings $`m` of the
+boundary points constant on the arcs of {lean}`D` gives $`1` when the labelling {lean}`ℓ` is itself
+constant on the arcs of {lean}`D`, and $`0` otherwise. In other words, the tensor $`\sum_m e_m` over
+those labellings, the product over the arcs of the copairing $`\sum_c e_c \otimes e_c`, is fixed by
+{lean}`A` acting on every boundary point. -/
 theorem sum_isConstantOnArcs_prod_apply (D : BrauerDiagram k) {A : Matrix ι ι R}
     (hA : A * Aᵀ = 1) (ℓ : Fin k ⊕ Fin k → ι) :
     ∑ m with D.IsConstantOnArcs m, ∏ x, A (ℓ x) (m x) =
@@ -104,9 +111,10 @@ theorem sum_isConstantOnArcs_prod_apply (D : BrauerDiagram k) {A : Matrix ι ι 
           rw [D.apply_apply] at hx
           exact hx.symm
 
-/-- **The matrix of a Brauer diagram commutes with orthogonal matrices.** For a matrix `A` with
-`Aᵀ * A = 1`, the matrix `TauCeti.BrauerDiagram.orthogonalActionMatrix` of `D` commutes with the
-Kronecker power of `A`, the matrix of `A` acting diagonally on the `k`-th tensor power. -/
+/-- *The matrix of a Brauer diagram commutes with orthogonal matrices.* For a matrix {lean}`A` with
+$`A^T \cdot A = 1`, the matrix {name}`TauCeti.BrauerDiagram.orthogonalActionMatrix` of {lean}`D`
+commutes with the Kronecker power of {lean}`A`, the matrix of {lean}`A` acting diagonally on the
+{lean}`k`-th tensor power. -/
 theorem commute_orthogonalActionMatrix_kroneckerPower (D : BrauerDiagram k)
     {A : Matrix ι ι R} (hA : Aᵀ * A = 1) :
     Commute (D.orthogonalActionMatrix R ι) (A.kroneckerPower (Fin k)) := by
@@ -141,9 +149,9 @@ section CommSemiring
 
 variable [CommSemiring R]
 
-/-- **The Brauer algebra commutes with orthogonal matrices.** Every element of the Brauer algebra
-`B_k(n)` acts on `(Rⁿ)^{⊗k}` by an operator commuting with the diagonal action of each matrix `A`
-with `Aᵀ * A = 1`. -/
+/-- *The Brauer algebra commutes with orthogonal matrices.* Every element of the Brauer algebra
+$`B_k(n)` acts on $`(R^n)^{\otimes k}` by an operator commuting with the diagonal action of each
+matrix {lean}`A` with $`A^T \cdot A = 1`. -/
 theorem commute_brauerActionOrth_piTensorProductMap (x : BrauerAlgebra R (n : R) k)
     {A : Matrix (Fin n) (Fin n) R} (hA : Aᵀ * A = 1) :
     Commute (brauerActionOrth R n k x) (PiTensorProduct.map fun _ : Fin k => A.mulVecLin) := by
@@ -167,8 +175,8 @@ section CommRing
 
 variable [CommRing R]
 
-/-- **The Brauer algebra acts by intertwiners of the orthogonal group.** Every element of the
-Brauer algebra `B_k(n)` acts on `(Rⁿ)^{⊗k}` by an operator commuting with the tensor power of the
+/-- *The Brauer algebra acts by intertwiners of the orthogonal group.* Every element of the Brauer
+algebra $`B_k(n)` acts on $`(R^n)^{\otimes k}` by an operator commuting with the tensor power of the
 standard representation of the orthogonal group. -/
 theorem commute_brauerActionOrth_tensorPower (x : BrauerAlgebra R (n : R) k)
     (g : Matrix.orthogonalGroup (Fin n) R) :
@@ -178,8 +186,8 @@ theorem commute_brauerActionOrth_tensorPower (x : BrauerAlgebra R (n : R) k)
     commute_brauerActionOrth_piTensorProductMap R n k x
       ((Matrix.mem_orthogonalGroup_iff' (Fin n) R).mp g.prop)
 
-/-- **The image of the Brauer algebra lies in the commutant of the orthogonal group** acting on the
-tensor power `(Rⁿ)^{⊗k}`. -/
+/-- *The image of the Brauer algebra lies in the commutant of the orthogonal group* acting on the
+tensor power $`(R^n)^{\otimes k}`. -/
 theorem range_brauerActionOrth_le_centralizer :
     (brauerActionOrth R n k).range ≤
       Subalgebra.centralizer R (Set.range ((stdOrthogonalRep R n).tensorPower k)) := by

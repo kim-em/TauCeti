@@ -10,28 +10,32 @@ public import TauCeti.QuantumGroups.UqSl2.LadderModule.Basic
 
 import TauCeti.Algebra.BigOperators.Intervals
 import TauCeti.Algebra.BigOperators.ZPow
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Contragredients of the signed ladder modules
 
-For a generic parameter, each signed simple `L_m^ε` is isomorphic to its contragredient
-with action `(a φ)(v) = φ(S(a)v)`. The isomorphism sends the highest vector to the coordinate
-functional of the lowest vector. Its other values are the normalized lowering string of that
-functional. An explicit finite-product formula gives all matrix entries, including the zero
+For a generic parameter, each signed simple $`L_m^{\varepsilon}` is isomorphic to its contragredient
+with action $`(a \varphi)(v) = \varphi(S(a)v)`. The isomorphism sends the highest vector to the
+coordinate functional of the lowest vector. Its other values are the normalized lowering string of
+that functional. An explicit finite-product formula gives all matrix entries, including the zero
 entries outside the reversed diagonal.
 
-The construction uses `AlgHom.hopfDual` and the highest-vector universal property
-`LadderModule.lift`. The dual action is installed only locally; the exported equivalence is
-complex-linear and its intertwining theorem specifies the representation explicitly. Its corner
-entry is `C(v_m)(v₀) = (-ε)^m q^m`.
+The construction uses {name}`AlgHom.hopfDual` and the highest-vector universal property
+{name (full := TauCeti.UqSl2.LadderModule.lift)}`LadderModule.lift`. The dual action is installed
+only locally; the exported equivalence is complex-linear and its intertwining theorem specifies the
+representation explicitly. Its corner entry is $`C(v_m)(v_0) = (-\varepsilon)^m q^m`.
 
-The same isomorphism, read as an isomorphism of `UqSl2 q`-modules onto the contragredient module
-`TauCeti.BialgebraModule.Dual` used by the right duals of finite modules, is
-`LadderModule.hopfDualEquiv`.
+The same isomorphism, read as an isomorphism of
+{forward_lean (ns := TauCeti.UqSl2.LadderModule)}`UqSl2 q`-modules onto the contragredient module
+{name}`TauCeti.BialgebraModule.Dual` used by the right duals of finite modules, is
+{forward (full := TauCeti.UqSl2.LadderModule.hopfDualEquiv)}`LadderModule.hopfDualEquiv`.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the antipode convention.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the antipode convention.
 -/
 
 public noncomputable section
@@ -189,9 +193,9 @@ theorem contragredientEquiv_symm_intertwines (hq : IsGenericQuantumParameter q) 
   apply (contragredientEquiv hq).injective
   simp [contragredientEquiv_intertwines]
 
-/-- The corner entry of the contragredient isomorphism: the lowest vector `v_m` is sent to
-`(-ε)^m q^m` times the coordinate functional of the highest vector, so its value on `v₀` is
-`(-ε)^m q^m`. -/
+/-- The corner entry of the contragredient isomorphism: the lowest vector $`v_m` is sent to
+$`(-\varepsilon)^m q^m` times the coordinate functional of the highest vector, so its value on
+$`v_0` is $`(-\varepsilon)^m q^m`. -/
 theorem contragredientEquiv_vec_apply_vec_zero (hq : IsGenericQuantumParameter q) :
     contragredientEquiv (m := m) (ε := ε) hq (vec q m ε m) (vec q m ε 0) =
       (-(ε : ℂ)) ^ m * q ^ m := by
@@ -210,22 +214,24 @@ theorem contragredientEquiv_vec_apply_vec_zero (hq : IsGenericQuantumParameter q
   rw [← quantumFactorial_def, show (m : ℤ) * m - m * (m - 1) = m by ring, zpow_natCast]
   field_simp [quantumFactorial_ne_zero hq m]
 
-/-- The contragredient isomorphism of `L_m^ε` as an isomorphism of `UqSl2 q`-modules onto the
-contragredient module `BialgebraModule.Dual`, the right dual of the rigid structure on finite
-modules. Its underlying linear map is `contragredientEquiv`. -/
+/-- The contragredient isomorphism of $`L_m^{\varepsilon}` as an isomorphism of
+{lean}`UqSl2 q`-modules onto the contragredient module {name}`BialgebraModule.Dual`, the right dual
+of the rigid structure on finite modules. Its underlying linear map is {name}`contragredientEquiv`.
+-/
 def hopfDualEquiv (hq : IsGenericQuantumParameter q) :
     LadderModule q m ε ≃ₗ[UqSl2 q] BialgebraModule.Dual ℂ (UqSl2 q) (LadderModule q m ε) where
   __ := (contragredientEquiv hq).trans (BialgebraModule.dualEquiv ℂ (UqSl2 q) _).symm
   map_smul' a v := (BialgebraModule.dualEquiv ℂ (UqSl2 q) _).injective <|
     LinearMap.ext fun w => by simp [smul_def, contragredientEquiv_intertwines]
 
-/-- The functional underlying the image of a vector is its image under `contragredientEquiv`. -/
+/-- The functional underlying the image of a vector is its image under {name}`contragredientEquiv`.
+-/
 @[simp]
 theorem dualEquiv_hopfDualEquiv (hq : IsGenericQuantumParameter q) (v : LadderModule q m ε) :
     BialgebraModule.dualEquiv ℂ (UqSl2 q) _ (hopfDualEquiv hq v) = contragredientEquiv hq v :=
   LinearEquiv.apply_symm_apply _ _
 
-/-- The inverse isomorphism is the inverse of `contragredientEquiv` on the underlying
+/-- The inverse isomorphism is the inverse of {name}`contragredientEquiv` on the underlying
 functional. -/
 @[simp]
 theorem hopfDualEquiv_symm_apply (hq : IsGenericQuantumParameter q)

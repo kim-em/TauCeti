@@ -7,35 +7,45 @@ module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Basic
 import TauCeti.QuantumGroups.HalfAlgebra.Relations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The antipode of the quantized enveloping algebra
 
-This file constructs the antipode of `TauCeti.QuantizedEnvelopingAlgebra D q` unconditionally for
-every Cartan datum `D` and parameter `q` in a field `K`, identifies `S²` with a diagonal rescaling
-automorphism to prove bijectivity, computes `S⁻¹` on generators, and establishes the action of `S`
-on quantum divided powers and its naturality under `CartanDatum.Hom`.
+This file constructs the antipode of {name}`TauCeti.QuantizedEnvelopingAlgebra` applied to $`D` and
+$`q` unconditionally for every Cartan datum $`D` and parameter $`q` in a field $`K`, identifies
+$`S^2` with a diagonal rescaling automorphism to prove bijectivity, computes $`S^{-1}` on
+generators, and establishes the action of $`S` on quantum divided powers and its naturality under
+{name (full := TauCeti.CartanDatum.Hom)}`CartanDatum.Hom`.
 
-On an element `x` of the free algebra of multidegree `ν`, the antipode `S(x(E))` is a scalar
-multiple of `K_(-ν) x*(E)`, with `x*` the word reversal of `x`. The relations of Lusztig's radical
-are therefore preserved because the radical is homogeneous and stable under word reversal
-(`TauCeti.lift_op_eq_zero_of_mem_halfRadical`, `TauCeti.lift_mul_eq_zero_of_mem_halfRadical`).
+On an element $`x` of the free algebra of multidegree $`\nu`, the antipode $`S(x(E))` is a scalar
+multiple of $`K_{-\nu}(x)\cdot(E)`, with $`x^*` the word reversal of $`x`. The relations of
+Lusztig's radical are therefore preserved because the radical is homogeneous and stable under word
+reversal ({name}`TauCeti.lift_op_eq_zero_of_mem_halfRadical`,
+{name}`TauCeti.lift_mul_eq_zero_of_mem_halfRadical`).
 
 ## Main definitions and results
 
-* `TauCeti.QuantizedEnvelopingAlgebra.antipodeOp`: the antipode `U_q(D) →ₐ[K] U_q(D)ᵐᵒᵖ` sending
-  `Eᵢ ↦ op(-(Kᵢ⁻¹ Eᵢ))`, `Fᵢ ↦ op(-(Fᵢ Kᵢ))`, and `K_y ↦ op(K_(-y))`.
-* `TauCeti.QuantizedEnvelopingAlgebra.antipodeSqEquiv`, `antipodeEquiv`, `antipodeLinearEquiv`:
-  `S²` as an algebra automorphism, `S` as `U_q(D) ≃ₐ[K] U_q(D)ᵐᵒᵖ` and `U_q(D) ≃ₗ[K] U_q(D)`, and
-  `S⁻¹` on generators.
-* `TauCeti.QuantizedEnvelopingAlgebra.antipodeLinearEquiv_quantumDividedPower_e`,
-  `antipodeLinearEquiv_quantumDividedPower_f`, `map_antipodeLinearEquiv`: divided-power formulas
-  and naturality under `CartanDatum.Hom`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.antipodeOp`: the antipode a $`K`-algebra homomorphism
+  $`U_q(D) \to U_q(D)^{\mathrm{op}}` sending $`E_i \mapsto op(-(K_i^{-1} E_i))`,
+  $`F_i \mapsto op(-(F_i K_i))`, and $`K_y \mapsto op(K_{-y})`.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.antipodeSqEquiv`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.antipodeEquiv)}`antipodeEquiv`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.antipodeLinearEquiv)}`antipodeLinearEquiv`:
+  $`S^2` as an algebra automorphism, $`S` as $`U_q(D) \simeq_{K\text{-alg}} U_q(D)^{\mathrm{op}}`
+  and $`U_q(D) \simeq_{K\text{-lin}} U_q(D)`, and $`S^{-1}` on generators.
+* {forward}`TauCeti.QuantizedEnvelopingAlgebra.antipodeLinearEquiv_quantumDividedPower_e`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.antipodeLinearEquiv_quantumDividedPower_f)}`antipodeLinearEquiv_quantumDividedPower_f`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.map_antipodeLinearEquiv)}`map_antipodeLinearEquiv`:
+  divided-power formulas and naturality under
+  {name (full := TauCeti.CartanDatum.Hom)}`CartanDatum.Hom`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993, §3.3.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993, §3.3.
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996, Ch. 4.
 -/
 
 public section
@@ -51,7 +61,7 @@ section Antipode
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [DecidableEq ι]
   (D : CartanDatum ι X Y) (q : K)
 
-/-- `(-(Kᵢ⁻¹ Eᵢ))^(n) = ((-1)^n qᵢ^(n(n - 1))) • (Kᵢ^(-n) Eᵢ^(n))`. -/
+/-- $`(-(K_i^{-1} E_i))^n = ((-1)^n q_i^{n(n - 1)}) \cdot (K_i^{-n} E_i^n)`. -/
 theorem quantumDividedPower_neg_simpleKInv_mul_e (i : ι) (n : ℕ) :
     quantumDividedPower (q ^ D.symmetrizer i) (-(simpleKInv D q i * e D q i)) n =
       ((-1 : K) ^ n * (q ^ D.symmetrizer i) ^ (n * (n - 1))) •
@@ -62,7 +72,7 @@ theorem quantumDividedPower_neg_simpleKInv_mul_e (i : ι) (n : ℕ) :
   rw [← neg_one_smul K (simpleKInv D q i * e D q i), quantumDividedPower_smul,
     quantumDividedPower_mul_of_mul_eq_sq_smul_mul _ hcomm, smul_smul]
 
-/-- `(-(Fᵢ Kᵢ))^(n) = ((-1)^n qᵢ^(-n(n - 1))) • (Fᵢ^(n) Kᵢ^n)`. -/
+/-- $`(-(F_i K_i))^n = ((-1)^n q_i^{-n(n - 1)}) \cdot (F_i^n K_i^n)`. -/
 theorem quantumDividedPower_neg_f_mul_simpleK (i : ι) (n : ℕ) :
     quantumDividedPower (q ^ D.symmetrizer i) (-(f D q i * simpleK D q i)) n =
       ((-1 : K) ^ n * ((q ^ D.symmetrizer i)⁻¹) ^ (n * (n - 1))) •
@@ -73,7 +83,7 @@ theorem quantumDividedPower_neg_f_mul_simpleK (i : ι) (n : ℕ) :
   rw [← neg_one_smul K (f D q i * simpleK D q i), quantumDividedPower_smul,
     quantumDividedPower_mul_of_mul_eq_sq_smul_mul' _ hcomm, smul_smul]
 
-/-- Raising divided powers acquire the factor `qᵢ^(n(n-1))` and a torus factor on the left. -/
+/-- Raising divided powers acquire the factor $`q_i^{n(n-1)}` and a torus factor on the left. -/
 theorem quantumDividedPower_normalizedE (i : ι) (n : ℕ) :
     quantumDividedPower (q ^ D.symmetrizer i) (normalizedE D q i) n =
       (q ^ D.symmetrizer i) ^ (n * (n - 1)) •
@@ -83,7 +93,7 @@ theorem quantumDividedPower_normalizedE (i : ι) (n : ℕ) :
   exact smul_right_injective (QuantizedEnvelopingAlgebra D q)
     (pow_ne_zero n (neg_ne_zero.mpr one_ne_zero)) h
 
-/-- Lowering divided powers acquire the factor `qᵢ^(-n(n-1))` and a torus factor on the right. -/
+/-- Lowering divided powers acquire the factor $`q_i^{-n(n-1)}` and a torus factor on the right. -/
 theorem quantumDividedPower_normalizedF (i : ι) (n : ℕ) :
     quantumDividedPower (q ^ D.symmetrizer i) (normalizedF D q i) n =
       ((q ^ D.symmetrizer i)⁻¹) ^ (n * (n - 1)) •
@@ -200,8 +210,8 @@ private noncomputable def antipodeTuple :
   radical_e _ := antipode_radical_e D q
   radical_f _ := antipode_radical_f D q
 
-/-- The antipode `S : U_q(D) →ₐ[K] U_q(D)ᵐᵒᵖ` as an algebra homomorphism into the opposite
-algebra, defined unconditionally for every parameter `q : K`. -/
+/-- The antipode $`S : U_q(D) \to U_q(D)^{\mathrm{op}}` over $`K` as an algebra homomorphism into
+the opposite algebra, defined unconditionally for every parameter $`q : K`. -/
 noncomputable def antipodeOp :
     QuantizedEnvelopingAlgebra D q →ₐ[K] (QuantizedEnvelopingAlgebra D q)ᵐᵒᵖ :=
   lift (antipodeTuple D q)
@@ -225,8 +235,8 @@ open Classical in
 private noncomputable def antipodeSqUnit (D : CartanDatum ι X Y) (q : K) (i : ι) : Kˣ :=
   if hq : q = 0 then 1 else (Units.mk0 (q ^ D.symmetrizer i) (pow_ne_zero _ hq))⁻¹ ^ 2
 
-/-- The square `S²` of the antipode as an algebra automorphism of `U_q(D)`, rescaling `Eᵢ` by
-`qᵢ⁻²` and `Fᵢ` by `qᵢ²` and fixing `K_y`. -/
+/-- The square $`S^2` of the antipode as an algebra automorphism of $`U_q(D)`, rescaling $`E_i` by
+$`q_i^{-2}` and $`F_i` by $`q_i^2` and fixing $`K_y`. -/
 noncomputable def antipodeSqEquiv :
     QuantizedEnvelopingAlgebra D q ≃ₐ[K] QuantizedEnvelopingAlgebra D q :=
   rescale D q (antipodeSqUnit D q)
@@ -262,7 +272,8 @@ private theorem antipodeOp_bijective : Function.Bijective (antipodeOp D q) := by
   obtain ⟨z, hz⟩ := hcomp.2.of_comp y.unop
   exact ⟨z.unop, MulOpposite.unop_injective (by simpa using hz)⟩
 
-/-- The antipode as an algebra equivalence `U_q(D) ≃ₐ[K] U_q(D)ᵐᵒᵖ` onto the opposite algebra. -/
+/-- The antipode as an algebra equivalence $`U_q(D) \simeq_{K\text{-alg}} U_q(D)^{\mathrm{op}}` onto
+the opposite algebra. -/
 noncomputable def antipodeEquiv :
     QuantizedEnvelopingAlgebra D q ≃ₐ[K] (QuantizedEnvelopingAlgebra D q)ᵐᵒᵖ :=
   AlgEquiv.ofBijective (antipodeOp D q) (antipodeOp_bijective D q)
@@ -271,7 +282,7 @@ noncomputable def antipodeEquiv :
 @[simp] theorem antipodeEquiv_apply (x : QuantizedEnvelopingAlgebra D q) :
     antipodeEquiv D q x = antipodeOp D q x := (rfl)
 
-/-- The antipode as a `K`-linear equivalence `U_q(D) ≃ₗ[K] U_q(D)`. -/
+/-- The antipode as a {lean}`K`-linear equivalence $`U_q(D) \simeq_{K\text{-lin}} U_q(D)`. -/
 noncomputable def antipodeLinearEquiv :
     QuantizedEnvelopingAlgebra D q ≃ₗ[K] QuantizedEnvelopingAlgebra D q :=
   (antipodeEquiv D q).toLinearEquiv.trans (MulOpposite.opLinearEquiv K).symm
@@ -282,7 +293,7 @@ theorem antipodeLinearEquiv_apply (x : QuantizedEnvelopingAlgebra D q) :
     (antipodeEquiv D q).symm (MulOpposite.op x) = (antipodeLinearEquiv D q).symm x := (rfl)
 @[simp] theorem antipodeLinearEquiv_one : antipodeLinearEquiv D q 1 = 1 := by
   simp [antipodeLinearEquiv_apply]
-/-- The antipode is anti-multiplicative: `S (x * y) = S y * S x`. -/
+/-- The antipode is anti-multiplicative: $`S(x \cdot y) = S(y) \cdot S(x)`. -/
 @[simp] theorem antipodeLinearEquiv_mul (x y : QuantizedEnvelopingAlgebra D q) :
     antipodeLinearEquiv D q (x * y) = antipodeLinearEquiv D q y * antipodeLinearEquiv D q x := by
   simp [antipodeLinearEquiv_apply]
@@ -301,7 +312,7 @@ theorem antipodeLinearEquiv_apply (x : QuantizedEnvelopingAlgebra D q) :
     antipodeLinearEquiv D q (simpleKInv D q i) = simpleK D q i := by
   simp [simpleK_def, simpleKInv_def]
 
-/-- Applying `antipodeLinearEquiv` twice agrees with `antipodeSqEquiv`. -/
+/-- Applying {name}`antipodeLinearEquiv` twice agrees with {name}`antipodeSqEquiv`. -/
 theorem antipodeLinearEquiv_antipodeLinearEquiv (x : QuantizedEnvelopingAlgebra D q) :
     antipodeLinearEquiv D q (antipodeLinearEquiv D q x) = antipodeSqEquiv D q x := by
   simpa [antipodeLinearEquiv_apply] using
@@ -334,8 +345,8 @@ theorem antipodeLinearEquiv_antipodeLinearEquiv_k (y : Y) :
     (antipodeLinearEquiv D q).symm (simpleKInv D q i) = simpleK D q i := by
   simp [simpleK_def, simpleKInv_def]
 
-/-- **Antipode of raising divided powers**:
-`S(Eᵢ^(n)) = ((-1)^n qᵢ^(n(n - 1))) • (Kᵢ^(-n) Eᵢ^(n))`. -/
+/-- *Antipode of raising divided powers*:
+$`S(E_i^n) = ((-1)^n q_i^{n(n - 1)}) \cdot (K_i^{-n} E_i^n)`. -/
 theorem antipodeLinearEquiv_quantumDividedPower_e (i : ι) (n : ℕ) :
     antipodeLinearEquiv D q (quantumDividedPower (q ^ D.symmetrizer i) (e D q i) n) =
       ((-1 : K) ^ n * (q ^ D.symmetrizer i) ^ (n * (n - 1))) •
@@ -343,8 +354,8 @@ theorem antipodeLinearEquiv_quantumDividedPower_e (i : ι) (n : ℕ) :
   rw [antipodeLinearEquiv_apply, map_quantumDividedPower, antipodeOp_e, unop_quantumDividedPower,
     MulOpposite.unop_op, quantumDividedPower_neg_simpleKInv_mul_e]
 
-/-- **Antipode of lowering divided powers**:
-`S(Fᵢ^(n)) = ((-1)^n qᵢ^(-n(n - 1))) • (Fᵢ^(n) Kᵢ^n)`. -/
+/-- *Antipode of lowering divided powers*:
+$`S(F_i^n) = ((-1)^n q_i^{-n(n - 1)}) \cdot (F_i^n K_i^n)`. -/
 theorem antipodeLinearEquiv_quantumDividedPower_f (i : ι) (n : ℕ) :
     antipodeLinearEquiv D q (quantumDividedPower (q ^ D.symmetrizer i) (f D q i) n) =
       ((-1 : K) ^ n * ((q ^ D.symmetrizer i)⁻¹) ^ (n * (n - 1))) •
@@ -360,7 +371,8 @@ variable {ι X Y X' Y' K : Type*} [AddCommGroup X] [AddCommGroup Y]
   [AddCommGroup X'] [AddCommGroup Y'] [Field K] [DecidableEq ι]
   {D : CartanDatum ι X Y} {D' : CartanDatum ι X' Y'}
 
-/-- `map φ q` intertwines the antipode: `map φ q (S x) = S (map φ q x)`. -/
+/-- {lean}`map φ q` intertwines the antipode:
+$`\operatorname{map}(\varphi, q)(S(x)) = S(\operatorname{map}(\varphi, q)(x))`. -/
 @[simp] theorem map_antipodeLinearEquiv (φ : CartanDatum.Hom D D') (q : K)
     (x : QuantizedEnvelopingAlgebra D q) :
     map φ q (antipodeLinearEquiv D q x) = antipodeLinearEquiv D' q (map φ q x) := by

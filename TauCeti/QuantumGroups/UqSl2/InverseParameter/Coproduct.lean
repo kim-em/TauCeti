@@ -9,24 +9,30 @@ public import TauCeti.QuantumGroups.UqSl2.InverseParameter.Basic
 public import TauCeti.QuantumGroups.UqSl2.Hopf
 import TauCeti.QuantumGroups.UqSl2.PBW
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coproduct under inversion of the quantum parameter
 
-The algebra isomorphism `inverseParameterEquiv q` fixes `E, F` and exchanges `K, K⁻¹`.
-Transporting the coproduct from `UqSl2 q⁻¹` therefore gives
-`E ↦ E ⊗ 1 + K⁻¹ ⊗ E`, `F ↦ F ⊗ K + 1 ⊗ F` and `K ↦ K ⊗ K`.
-The counit is unchanged. These formulas specify the tensor action when comparing modules
-through parameter inversion; using the standard coproduct at `q` would give a different action.
+The algebra isomorphism {forward_lean (ns := TauCeti.UqSl2)}`inverseParameterEquiv q` fixes $`E, F`
+and exchanges $`K, K^{-1}`. Transporting the coproduct from
+{forward_lean (ns := TauCeti.UqSl2)}`UqSl2 q⁻¹` therefore gives
+$`E \mapsto E \otimes 1 + K^{-1} \otimes E`, $`F \mapsto F \otimes K + 1 \otimes F` and
+$`K \mapsto K \otimes K`. The counit is unchanged. These formulas specify the tensor action when
+comparing modules through parameter inversion; using the standard coproduct at $`q` would give a
+different action.
 
 We construct the transported algebra homomorphism, prove its coassociativity and counit laws,
 and use PBW coefficients to show that it differs from the standard coproduct for every nonzero
 parameter, including the roots of unity. In particular the algebra isomorphism is not a
 bialgebra isomorphism for the standard structures.
 
-The construction uses `inverseParameterEquiv`, the native Hopf structure of `UqSl2`, and its
-`pbwBasis`. The presentation and coproduct conventions follow A. Virelizier, *Quantum groups*,
-Sections 2.3--2.4.
+The construction uses {forward_lean (ns := TauCeti.UqSl2)}`inverseParameterEquiv`, the native Hopf
+structure of {forward_lean (ns := TauCeti.UqSl2)}`UqSl2`, and its
+{forward_lean (ns := TauCeti.UqSl2)}`pbwBasis`. The presentation and coproduct conventions follow A.
+Virelizier, _Quantum groups_, Sections 2.3--2.4.
 -/
 
 public section
@@ -37,8 +43,8 @@ namespace TauCeti.UqSl2
 
 variable (q : ℂ) [Fact (q ≠ 0)]
 
-/-- The coproduct on `UqSl2 q` transported from the parameter `q⁻¹` through
-`inverseParameterEquiv q`. It has the same group-like weight generators but the opposite
+/-- The coproduct on {lean}`UqSl2 q` transported from the parameter $`q^{-1}` through
+{lean}`inverseParameterEquiv q`. It has the same group-like weight generators but the opposite
 choices of weight generator in the skew-primitive formulas. -/
 noncomputable def inverseParameterComul : UqSl2 q →ₐ[ℂ] UqSl2 q ⊗[ℂ] UqSl2 q :=
   (Algebra.TensorProduct.map (inverseParameterEquiv q).toAlgHom
@@ -60,13 +66,13 @@ theorem inverseParameterComul_inverseParameterEquiv (x : UqSl2 q⁻¹) :
         (inverseParameterEquiv q).toAlgHom (Coalgebra.comul x) := by
   rw [inverseParameterComul_apply, AlgEquiv.symm_apply_apply]
 
-/-- In the transported coproduct, `E` is skew primitive relative to `K⁻¹`. -/
+/-- In the transported coproduct, $`E` is skew primitive relative to $`K^{-1}`. -/
 @[simp]
 theorem inverseParameterComul_e :
     inverseParameterComul q (e q) = e q ⊗ₜ[ℂ] 1 + kInv q ⊗ₜ[ℂ] e q := by
   simp [inverseParameterComul_apply]
 
-/-- In the transported coproduct, `F` is skew primitive relative to `K`. -/
+/-- In the transported coproduct, $`F` is skew primitive relative to $`K`. -/
 @[simp]
 theorem inverseParameterComul_f :
     inverseParameterComul q (f q) = f q ⊗ₜ[ℂ] k q + 1 ⊗ₜ[ℂ] f q := by
@@ -84,7 +90,7 @@ theorem inverseParameterComul_kInv :
     inverseParameterComul q (kInv q) = kInv q ⊗ₜ[ℂ] kInv q := by
   simp [inverseParameterComul_apply]
 
-/-- The standard counits at `q⁻¹` and `q` agree under the parameter isomorphism. -/
+/-- The standard counits at $`q^{-1}` and {lean}`q` agree under the parameter isomorphism. -/
 @[simp]
 theorem counit_inverseParameterEquiv (x : UqSl2 q⁻¹) :
     Coalgebra.counit (R := ℂ) (inverseParameterEquiv q x) = Coalgebra.counit x := by
@@ -118,8 +124,8 @@ theorem lTensor_counit_comp_inverseParameterComul :
         (Algebra.TensorProduct.rid ℂ ℂ (UqSl2 q)).symm.toAlgHom := by
   apply hom_ext <;> simp
 
-/-- Parameter inversion fails to preserve the standard coproduct already on `E`, for every
-nonzero parameter. This includes `q = 1`: in the denominator presentation `K` and `K⁻¹` are
+/-- Parameter inversion fails to preserve the standard coproduct already on $`E`, for every
+nonzero parameter. This includes $`q = 1`: in the denominator presentation $`K` and $`K^{-1}` are
 still distinct PBW monomials. -/
 theorem inverseParameterComul_e_ne_comul :
     inverseParameterComul q (e q) ≠ Coalgebra.comul (R := ℂ) (e q) := by

@@ -27,68 +27,75 @@ import Mathlib.RingTheory.IntegralDomain
 -- Non-public: the fundamental theorem of algebra supplies the `IsAlgClosed ℂ` instance of the
 -- norm-`1` classification of virtual characters.
 import Mathlib.Analysis.Complex.Polynomial.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cuspidal characters of `GL₂(𝔽_q)` are irreducible
+# The cuspidal characters of $`\operatorname{GL}_2(\mathbb{F}_q)` are irreducible
 
-Let `F` be a finite field with `q` elements, `E/F` a degree-`2` extension, `θ` a character of `Eˣ`
-with `θ^q ≠ θ` and `ψ` a nontrivial additive character of `F`.  This file proves that the cuspidal
-virtual character
+Let $`F` be a finite field with $`q` elements, $`E/F` a degree-$`2` extension, $`\theta` a character
+of $`E^x` with $`\theta^q \ne \theta` and $`\psi` a nontrivial additive character of $`F`. This file
+proves that the cuspidal virtual character
 
-`χ_θ = χ(Ind_{Z U}^{GL₂(F)} (θ|_{Fˣ} ⊗ ψ)) - χ(Ind_{Eˣ}^{GL₂(F)} θ)`
+$`\chi_{\theta} = \chi(\operatorname{Ind}_{Z U}^{\operatorname{GL}_2(F)} (\theta|_{F^x} \otimes \psi)) - \chi(\operatorname{Ind}_{E^x}^{\operatorname{GL}_2(F)} \theta)`
 
-of `TauCeti/RepresentationTheory/CharacterTable/GL2/Cuspidal/Basic.lean` has norm `1`, and hence,
-having positive degree `q - 1`, is the character of an irreducible representation of `GL₂(F)`.
-Classically, this character belongs to the cuspidal (discrete series) family attached to `θ`.
+of {module}`TauCeti.RepresentationTheory.CharacterTable.GL2.Cuspidal.Basic` has norm $`1`, and
+hence, having positive degree $`q - 1`, is the character of an irreducible representation of
+$`\operatorname{GL}_2(F)`. Classically, this character belongs to the cuspidal (discrete series)
+family attached to $`\theta`.
 
 ## The norm computation
 
-Pairing `χ_θ` with itself splits along its two induced terms, and Frobenius reciprocity turns each
-pairing with an induced character into an average over the inducing subgroup, where the four
-values of `χ_θ` are known.
+Pairing $`\chi_{\theta}` with itself splits along its two induced terms, and Frobenius reciprocity
+turns each pairing with an induced character into an average over the inducing subgroup, where the
+four values of $`\chi_{\theta}` are known.
 
-* On the scalar--unipotent subgroup `Z U ≃ Fˣ × F`, an element `(a, y)` is a scalar if `y = 0` and
-  a nontrivial Jordan block otherwise, so `χ_θ` takes the values `(q - 1) θ(a)` and `-θ(a)` there.
-  Against the inducing character `θ(a) ψ(y)` the summand is `q - 1` at `y = 0` and `-ψ(-y)`
-  otherwise; `ψ` sums to zero over `F`, so each `a` contributes `q`, and the average is
-  `(q - 1) q / |Z U| = 1`.
-* On the non-split torus `Eˣ`, an element `u` is a scalar if it comes from `Fˣ` and elliptic
-  otherwise, where `χ_θ` takes the value `-(θ(u) + θ(u^q))`.  Against the inducing character `θ`
-  the summand is `q - 1` on `Fˣ` and `-(1 + θ(u^q) θ(u)⁻¹)` off it.  The character
-  `u ↦ θ(u^q) θ(u)⁻¹` of `Eˣ` is trivial on `Fˣ` and nontrivial exactly when `θ^q ≠ θ`, in which
-  case it sums to zero over `Eˣ`; the total is then `(q - 1)² - q (q - 1) + (q - 1) = 0`.
+* On the scalar--unipotent subgroup $`Z U \simeq F^x \times F`, an element $`(a, y)` is a scalar if
+  $`y = 0` and a nontrivial Jordan block otherwise, so $`\chi_{\theta}` takes the values
+  $`(q - 1) \theta(a)` and $`-\theta(a)` there. Against the inducing character $`\theta(a) \psi(y)`
+  the summand is $`q - 1` at $`y = 0` and $`-\psi(-y)` otherwise; $`\psi` sums to zero over $`F`, so
+  each $`a` contributes $`q`, and the average is $`(q - 1) q / |Z U| = 1`.
+* On the non-split torus $`E^x`, an element $`u` is a scalar if it comes from $`F^x` and elliptic
+  otherwise, where $`\chi_{\theta}` takes the value $`-(\theta(u) + \theta(u^q))`. Against the
+  inducing character $`\theta` the summand is $`q - 1` on $`F^x` and
+  $`-(1 + \theta(u^q) \theta(u)^{-1})` off it. The character $`u \mapsto \theta(u^q) \theta(u)^{-1}`
+  of $`E^x` is trivial on $`F^x` and nontrivial exactly when $`\theta^q \ne \theta`, in which case
+  it sums to zero over $`E^x`; the total is then $`(q - 1)^2 - q (q - 1) + (q - 1) = 0`.
 
-So `⟨χ_θ, χ_θ⟩ = 1 - 0 = 1`.  A virtual character of norm `1` is `±` an irreducible character, and
-the sign is fixed by the degree `q - 1`, a natural number
-(`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`).
+So $`\langle\chi_{\theta}, \chi_{\theta}\rangle = 1 - 0 = 1`. A virtual character of norm $`1` is
+$`\pm` an irreducible character, and the sign is fixed by the degree $`q - 1`, a natural number
+({name}`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`).
 
 ## Main results
 
-* `TauCeti.characterPairing_GL2ScalarUnipotentInduction_GL2CuspidalVirtualCharacter`: the cuspidal
-  virtual character occurs once in the Gelfand-Graev term.
-* `TauCeti.characterPairing_GL2EllipticInduction_GL2CuspidalVirtualCharacter`: for `θ^q ≠ θ` it is
-  orthogonal to the character induced from the non-split torus.
-* `TauCeti.characterPairing_GL2CuspidalVirtualCharacter_self`: for `θ^q ≠ θ` it has norm `1`.
-* `TauCeti.GL2CuspidalVirtualCharacter_mem_irreducibleCharacters`: **for `θ^q ≠ θ` the cuspidal
-  virtual character is an irreducible character of `GL₂(F)`.**
-* `TauCeti.GL2Cuspidal`: the corresponding irreducible representation, using Mathlib's canonical
-  primitive additive character internally.
+* {forward}`TauCeti.characterPairing_GL2ScalarUnipotentInduction_GL2CuspidalVirtualCharacter`: the
+  cuspidal virtual character occurs once in the Gelfand-Graev term.
+* {forward}`TauCeti.characterPairing_GL2EllipticInduction_GL2CuspidalVirtualCharacter`: for
+  $`\theta^q \ne \theta` it is orthogonal to the character induced from the non-split torus.
+* {forward}`TauCeti.characterPairing_GL2CuspidalVirtualCharacter_self`: for $`\theta^q \ne \theta`
+  it has norm $`1`.
+* {forward}`TauCeti.GL2CuspidalVirtualCharacter_mem_irreducibleCharacters`: *for
+  $`\theta^q \ne \theta` the cuspidal virtual character is an irreducible character of
+  $`\operatorname{GL}_2(F)`.*
+* {forward}`TauCeti.GL2Cuspidal`: the corresponding irreducible representation, using Mathlib's
+  canonical primitive additive character internally.
 
 ## Implementation notes
 
-The pairing theorems carry a `[DecidableEq F]` hypothesis, as
-`TauCeti.characterPairing_GL2Steinberg_self` does: the character pairing needs the finite type of
-`GL₂(F)`.  The irreducibility theorem, whose statement does not mention the pairing, supplies it
-classically in its proof.
+The pairing theorems carry a {forward_lean}`[DecidableEq F]` hypothesis, as
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.Steinberg")}`TauCeti.characterPairing_GL2Steinberg_self`
+does: the character pairing needs the finite type of $`\operatorname{GL}_2(F)`. The irreducibility
+theorem, whose statement does not mention the pairing, supplies it classically in its proof.
 
 ## References
 
-* C. J. Bushnell and G. Henniart, *The Local Langlands Conjecture for `GL(2)`*,
+* C. J. Bushnell and G. Henniart, _The Local Langlands Conjecture for $`\operatorname{GL}(2)`_,
   Springer (2006), §6, for the induced-character difference construction and its irreducibility.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`*, Springer (2011), Chapter 6.
-* I. Piatetski-Shapiro, *Complex Representations of `GL(2, K)` for Finite Fields `K`*,
-  Contemporary Mathematics 16, AMS (1983), §5.
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_, Springer (2011), Chapter 6.
+* I. Piatetski-Shapiro, _Complex Representations of $`\operatorname{GL}(2, K)` for Finite Fields
+  $`K`_, Contemporary Mathematics 16, AMS (1983), §5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
 -/
 
 public section
@@ -102,9 +109,9 @@ variable {F : Type*} [Field F] [Fintype F] {E : Type*} [Field E] [Algebra F E]
 
 /-! ### The two sums over the inducing subgroups -/
 
-/-- **The cuspidal virtual character against the Gelfand-Graev line, summed over `Z U`.**  In the
-coordinates `(a, y) ∈ Fˣ × F` the summand is `q - 1` at `y = 0` and `-ψ(-y)` otherwise, so each
-`a` contributes `q`. -/
+/-- *The cuspidal virtual character against the Gelfand-Graev line, summed over $`Z U`.* In the
+coordinates $`(a, y) \in F^x \times F` the summand is $`q - 1` at $`y = 0` and $`-\psi(-y)`
+otherwise, so each $`a` contributes $`q`. -/
 private theorem sum_GL2CuspidalVirtualCharacter_mul_GL2ScalarUnipotentRep
     [Fintype (GL2ScalarUnipotent F)] (θ : Eˣ →* ℂˣ) {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
     ∑ s : GL2ScalarUnipotent F, (GL2CuspidalVirtualCharacter F E θ ψ).val s *
@@ -150,9 +157,10 @@ private theorem sum_GL2CuspidalVirtualCharacter_mul_GL2ScalarUnipotentRep
   rw [Finset.sum_congr rfl fun a _ => hinner a, Finset.sum_const, Finset.card_univ,
     Fintype.card_units, nsmul_eq_mul, Nat.cast_sub Fintype.card_pos, Nat.cast_one]
 
-/-- **The cuspidal virtual character against `θ`, summed over the non-split torus.**  The summand
-is `q - 1` on the units coming from `Fˣ` and `-(1 + θ(u^q) θ(u)⁻¹)` off them; for `θ^q ≠ θ` the
-character `u ↦ θ(u^q) θ(u)⁻¹` is nontrivial and the total vanishes. -/
+/-- *The cuspidal virtual character against {lean}`θ`, summed over the non-split torus.* The summand
+is $`q - 1` on the units coming from $`F^x` and $`-(1 + \theta(u^q) \theta(u)^{-1})` off them; for
+$`\theta^q \ne \theta` the character $`u \mapsto \theta(u^q) \theta(u)^{-1}` is nontrivial and the
+total vanishes. -/
 private theorem sum_GL2CuspidalVirtualCharacter_mul_GL2NonSplitTorusRep
     [Fintype (GL2NonSplitTorus F E)] {θ : Eˣ →* ℂˣ}
     (hθ : θ.comp (powMonoidHom (Fintype.card F)) ≠ θ) (ψ : AddChar F ℂ) :
@@ -215,8 +223,9 @@ section Pairing
 
 variable [DecidableEq F]
 
-/-- **The cuspidal virtual character occurs once in the Gelfand-Graev term**: its pairing with the
-character induced from `Z U` by `(a, t) ↦ θ(a) ψ(t)` is `1`, for every nontrivial `ψ`. -/
+/-- *The cuspidal virtual character occurs once in the Gelfand-Graev term*: its pairing with the
+character induced from $`Z U` by $`(a, t) \mapsto \theta(a) \psi(t)` is $`1`, for every nontrivial
+{lean}`ψ`. -/
 @[simp]
 theorem characterPairing_GL2ScalarUnipotentInduction_GL2CuspidalVirtualCharacter
     (θ : Eˣ →* ℂˣ) {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
@@ -238,8 +247,8 @@ theorem characterPairing_GL2ScalarUnipotentInduction_GL2CuspidalVirtualCharacter
       (Nat.cast_ne_zero.mpr Fintype.card_pos.ne')
   exact inv_mul_cancel₀ hq
 
-/-- **For `θ^q ≠ θ` the cuspidal virtual character is orthogonal to the elliptic induction**
-`Ind_{Eˣ}^{GL₂(F)} θ`. -/
+/-- *For $`\theta^q \ne \theta` the cuspidal virtual character is orthogonal to the elliptic
+induction* $`\operatorname{Ind}_{E^x}^{\operatorname{GL}_2(F)} \theta`. -/
 @[simp]
 theorem characterPairing_GL2EllipticInduction_GL2CuspidalVirtualCharacter {θ : Eˣ →* ℂˣ}
     (hθ : θ.comp (powMonoidHom (Fintype.card F)) ≠ θ) (ψ : AddChar F ℂ) :
@@ -253,8 +262,8 @@ theorem characterPairing_GL2EllipticInduction_GL2CuspidalVirtualCharacter {θ : 
   simp only [ClassFunction.comap_apply, Subgroup.coe_subtype, ClassFunction.ofFDRep_apply]
   rw [sum_GL2CuspidalVirtualCharacter_mul_GL2NonSplitTorusRep hθ ψ, mul_zero]
 
-/-- **For `θ^q ≠ θ` and `ψ` nontrivial the cuspidal virtual character has norm `1`**: it pairs to
-`1` with the Gelfand-Graev term and to `0` with the elliptic induction. -/
+/-- *For $`\theta^q \ne \theta` and {lean}`ψ` nontrivial the cuspidal virtual character has norm
+$`1`*: it pairs to $`1` with the Gelfand-Graev term and to $`0` with the elliptic induction. -/
 @[simp]
 theorem characterPairing_GL2CuspidalVirtualCharacter_self {θ : Eˣ →* ℂˣ}
     (hθ : θ.comp (powMonoidHom (Fintype.card F)) ≠ θ) {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
@@ -267,10 +276,11 @@ theorem characterPairing_GL2CuspidalVirtualCharacter_self {θ : Eˣ →* ℂˣ}
 
 end Pairing
 
-/-- **The cuspidal characters of `GL₂(𝔽_q)` are irreducible**: for a character `θ` of `Eˣ` with
-`θ^q ≠ θ` and a nontrivial additive character `ψ`, the cuspidal virtual character is the character
-of an irreducible complex representation of `GL₂(F)`, of degree `q - 1`
-(`TauCeti.GL2CuspidalVirtualCharacter_apply_one`). -/
+/-- *The cuspidal characters of $`\operatorname{GL}_2(\mathbb{F}_q)` are irreducible*: for a
+character {lean}`θ` of $`E^x` with $`\theta^q \ne \theta` and a nontrivial additive character
+{lean}`ψ`, the cuspidal virtual character is the character of an irreducible complex representation
+of $`\operatorname{GL}_2(F)`, of degree $`q - 1`
+({name}`TauCeti.GL2CuspidalVirtualCharacter_apply_one`). -/
 theorem GL2CuspidalVirtualCharacter_mem_irreducibleCharacters {θ : Eˣ →* ℂˣ}
     (hθ : θ.comp (powMonoidHom (Fintype.card F)) ≠ θ) {ψ : AddChar F ℂ} (hψ : ψ ≠ 1) :
     (GL2CuspidalVirtualCharacter F E θ ψ).val ∈ irreducibleCharacters ℂ (GL (Fin 2) F) := by
@@ -305,16 +315,17 @@ private theorem gl2CuspidalRepresentation_spec (theta : Eˣ →* ℂˣ) (psi : A
         (GL2CuspidalVirtualCharacter F E theta psi).val :=
   (exists_gl2Cuspidal theta psi hpsi htheta).choose_spec.choose_spec
 
-/-- **The cuspidal representation of `GL₂(𝔽_q)` attached to a general-position character
-`θ : Eˣ → ℂˣ`.** The auxiliary additive character is Mathlib's canonical primitive complex
-character of `F`, so it does not appear in the public cuspidal datum. -/
+/-- *The cuspidal representation of $`\operatorname{GL}_2(\mathbb{F}_q)` attached to a
+general-position character $`\theta : E^x \to \mathbb{C}^x`.* The auxiliary additive character is
+Mathlib's canonical primitive complex character of {lean}`F`, so it does not appear in the public
+cuspidal datum. -/
 noncomputable def GL2Cuspidal (theta : Eˣ →* ℂˣ)
     (htheta : theta.comp (powMonoidHom (Fintype.card F)) ≠ theta) : FDRep ℂ (GL (Fin 2) F) :=
   FDRep.of (gl2CuspidalRepresentation theta
     (AddChar.FiniteField.primitiveChar_to_Complex F)
     (AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive F).ne_one htheta)
 
-/-- The character of `TauCeti.GL2Cuspidal` is the cuspidal virtual character from which it was
+/-- The character of {name}`TauCeti.GL2Cuspidal` is the cuspidal virtual character from which it was
 constructed. -/
 @[simp]
 theorem character_GL2Cuspidal (theta : Eˣ →* ℂˣ)
@@ -327,7 +338,7 @@ theorem character_GL2Cuspidal (theta : Eˣ →* ℂˣ)
     (AddChar.FiniteField.primitiveChar_to_Complex F)
     (AddChar.FiniteField.primitiveChar_to_Complex_isPrimitive F).ne_one htheta).2
 
-/-- The cuspidal representation has degree `q - 1`. -/
+/-- The cuspidal representation has degree $`q - 1`. -/
 @[simp]
 theorem finrank_GL2Cuspidal (theta : Eˣ →* ℂˣ)
     (htheta : theta.comp (powMonoidHom (Fintype.card F)) ≠ theta) :

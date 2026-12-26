@@ -10,20 +10,27 @@ public import Mathlib.RingTheory.GradedAlgebra.Basic
 public import TauCeti.Algebra.DirectSum.Internal
 
 import Mathlib.Data.Finset.NatAntidiagonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The total-degree grading of the quantum plane
 
-For any parameter in a commutative semiring, the monomials `y^j x^k` of total degree `j + k`
-span a homogeneous submodule. Its degree-`n` basis is indexed by `Fin (n + 1)`, with vector
-`y^j x^(n - j)`. Multiplication adds the total degrees even when the parameter is zero.
+For any parameter in a commutative semiring, the monomials $`y^j x^k` of total degree $`j + k` span
+a homogeneous submodule. Its degree-$`n` basis is indexed by {forward_lean}`Fin (n + 1)`, with
+vector $`y^j x^{n - j}`. Multiplication adds the total degrees even when the parameter is zero.
 
 The finite indexing uses the native equivalence between the natural antidiagonal and
-`Fin (n + 1)`. No invertibility or nontriviality assumption is needed for these constructions.
+{forward_lean}`Fin (n + 1)`. No invertibility or nontriviality assumption is needed for these
+constructions.
 
-`mem_homogeneousSubmodule_iff` characterizes a component by its monomial coefficients.
-`decompose_basis` computes the direct-sum decomposition of a monomial; the two generators
-belong to degree one by `x_mem_homogeneousSubmodule` and `y_mem_homogeneousSubmodule`.
+{forward (full := TauCeti.QuantumPlane.mem_homogeneousSubmodule_iff)}`mem_homogeneousSubmodule_iff`
+characterizes a component by its monomial coefficients.
+{forward (full := TauCeti.QuantumPlane.decompose_basis)}`decompose_basis` computes the direct-sum
+decomposition of a monomial; the two generators belong to degree one by
+{forward (full := TauCeti.QuantumPlane.x_mem_homogeneousSubmodule)}`x_mem_homogeneousSubmodule` and
+{forward (full := TauCeti.QuantumPlane.y_mem_homogeneousSubmodule)}`y_mem_homogeneousSubmodule`.
 -/
 
 public noncomputable section
@@ -34,7 +41,7 @@ namespace TauCeti.QuantumPlane
 
 variable {R : Type*} [CommSemiring R] (q : R)
 
-/-- The homogeneous component of total degree `n` in the quantum plane. -/
+/-- The homogeneous component of total degree {lean}`n` in the quantum plane. -/
 def homogeneousSubmodule (n : ℕ) : Submodule R (QuantumPlane q) :=
   Submodule.span R (Set.range fun p : Finset.antidiagonal n => basis q p)
 
@@ -61,14 +68,14 @@ theorem basis_mem_homogeneousSubmodule (j k : ℕ) :
     basis q (j, k) ∈ homogeneousSubmodule q (j + k) :=
   Submodule.subset_span ⟨⟨(j, k), Finset.mem_antidiagonal.mpr rfl⟩, rfl⟩
 
-/-- The degree-`n` monomial basis, indexed by the exponent of `y`. -/
+/-- The degree-{lean}`n` monomial basis, indexed by the exponent of {name}`y`. -/
 def homogeneousBasis (n : ℕ) : Module.Basis (Fin (n + 1)) R (homogeneousSubmodule q n) :=
   (((basis q).spanImageFiber (fun p => p.1 + p.2) n).reindex
     ((Equiv.subtypeEquivRight fun _ => Finset.mem_antidiagonal.symm).trans
       (Finset.Nat.antidiagonalEquivFin n))).map
     (LinearEquiv.ofEq _ _ (homogeneousSubmodule_eq_span q n).symm)
 
-/-- The `j`th homogeneous basis vector is the ordered monomial `y^j x^(n - j)`. -/
+/-- The {lean}`j`th homogeneous basis vector is the ordered monomial $`y^j x^{n - j}`. -/
 @[simp]
 theorem coe_homogeneousBasis (n : ℕ) (j : Fin (n + 1)) :
     (homogeneousBasis q n j : QuantumPlane q) = y q ^ (j : ℕ) * x q ^ (n - j) := by
@@ -120,12 +127,12 @@ theorem decompose_basis (j k : ℕ) :
         ⟨basis q (j, k), basis_mem_homogeneousSubmodule q j k⟩ :=
   DirectSum.decompose_of_mem _ (basis_mem_homogeneousSubmodule q j k)
 
-/-- The generator `x` is homogeneous of degree one. -/
+/-- The generator {name}`x` is homogeneous of degree one. -/
 theorem x_mem_homogeneousSubmodule : x q ∈ homogeneousSubmodule q 1 := by
   rw [x_eq_basis]
   exact basis_mem_homogeneousSubmodule q 0 1
 
-/-- The generator `y` is homogeneous of degree one. -/
+/-- The generator {name}`y` is homogeneous of degree one. -/
 theorem y_mem_homogeneousSubmodule : y q ∈ homogeneousSubmodule q 1 := by
   rw [y_eq_basis]
   exact basis_mem_homogeneousSubmodule q 1 0

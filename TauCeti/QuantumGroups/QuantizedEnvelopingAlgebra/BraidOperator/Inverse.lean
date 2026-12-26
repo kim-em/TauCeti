@@ -6,27 +6,34 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.BraidOperator.Image
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Strings in the braid images of the root generators
 
-For `j ≠ i` and `n = -aᵢⱼ`, Lusztig's inverse braid operator sends `Eⱼ` and `Fⱼ` to
-`qᵢ⁻¹`-strings of `Eᵢ` with `Eⱼ` and of `Fᵢ` with `Fⱼ`. This file evaluates the braid images of
-these strings: the string of `Tᵢ(Fᵢ) = -Kᵢ⁻¹Eᵢ` with `Tᵢ(Fⱼ)` is `Fⱼ`, and the string of
-`Tᵢ(Eᵢ) = -FᵢKᵢ` with `Tᵢ(Eⱼ)` is `(-qᵢ)ⁿ Eⱼ`. These identities say that `Tᵢ` undoes its
-candidate inverse on the generators.
+For $`j \ne i` and $`n = -a_{ij}`, Lusztig's inverse braid operator sends $`E_j` and $`F_j` to
+$`q_i^{-1}`-strings of $`E_i` with $`E_j` and of $`F_i` with $`F_j`. This file evaluates the braid
+images of these strings: the string of $`T_i(F_i) = -K_i^{-1}E_i` with $`T_i(F_j)` is $`F_j`, and
+the string of $`T_i(E_i) = -F_iK_i` with $`T_i(E_j)` is $`(-q_i)^n E_j`. These identities say that
+$`T_i` undoes its candidate inverse on the generators.
 
 ## Main results
 
-* `qCommString_normalizedE_adStringF`, `qCommString_normalizedF_adStringE`: the strings of
-  `Kᵢ⁻¹Eᵢ` with the top lowering string, and of `FᵢKᵢ` with the top raising string.
-* `qCommString_braidImage_f`, `qCommString_braidImage_e`: the braid images of the strings.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.qCommString_normalizedE_adStringF)}`qCommString_normalizedE_adStringF`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.qCommString_normalizedF_adStringE)}`qCommString_normalizedF_adStringE`:
+  the strings of $`K_i^{-1}E_i` with the top lowering string, and of $`F_iK_i` with the top raising
+  string.
+* {forward (full := TauCeti.QuantizedEnvelopingAlgebra.qCommString_braidImage_f)}`qCommString_braidImage_f`,
+  {forward (full := TauCeti.QuantizedEnvelopingAlgebra.qCommString_braidImage_e)}`qCommString_braidImage_e`:
+  the braid images of the strings.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, Progress in Mathematics 110, Birkhäuser, 1993,
+* G. Lusztig, _Introduction to Quantum Groups_, Progress in Mathematics 110, Birkhäuser, 1993,
   §37.1.
-* J. C. Jantzen, *Lectures on Quantum Groups*, Graduate Studies in Mathematics 6, AMS, 1996,
+* J. C. Jantzen, _Lectures on Quantum Groups_, Graduate Studies in Mathematics 6, AMS, 1996,
   Chapter 8.
 -/
 
@@ -39,8 +46,8 @@ namespace TauCeti.QuantizedEnvelopingAlgebra
 variable {ι X Y K : Type*} [AddCommGroup X] [AddCommGroup Y] [Field K] [DecidableEq ι]
   {D : CartanDatum ι X Y} {q : K}
 
-/-- The `Kᵢ⁻¹Eᵢ`-string in the parameter `qᵢ⁻¹` lowers the top lowering string `yₙ`, `n = -aᵢⱼ`:
-its `r`-th term is `qᵢ^(r(n - r - 1)) yₙ₋ᵣ`. -/
+/-- The $`K_i^{-1}E_i`-string in the parameter $`q_i^{-1}` lowers the top lowering string $`y_n`,
+$`n = -a_{ij}`: its {lean}`r`-th term is $`q_i^{r(n - r - 1)} y_{n-r}`. -/
 theorem qCommString_normalizedE_adStringF {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) {r : ℕ}
     (hr : r ≤ (-D.cartan i j).toNat) :
@@ -91,8 +98,8 @@ theorem qCommString_normalizedE_adStringF {i j : ι} (hij : i ≠ j)
     rw [e1, e2]
     linear_combination (norm := module) e4 • adStringF D q i j s
 
-/-- The `FᵢKᵢ`-string in the parameter `qᵢ⁻¹` lowers the top raising string `xₙ`, `n = -aᵢⱼ`, to
-`qᵢⁿ Eⱼ`. -/
+/-- The $`F_iK_i`-string in the parameter $`q_i^{-1}` lowers the top raising string $`x_n`,
+$`n = -a_{ij}`, to $`q_i^n E_j`. -/
 theorem qCommString_normalizedF_adStringE {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     qCommString (q ^ D.symmetrizer i)⁻¹ (D.cartan i j) (normalizedF D q i)
@@ -120,8 +127,8 @@ theorem qCommString_normalizedF_adStringE {i j : ι} (hij : i ≠ j)
     congr 1; ring
   rw [← inv_smul_smul₀ hc (qCommString _ _ _ _ _), h, smul_smul, hs]
 
-/-- `Tᵢ` sends the string of `Fᵢ` with `Fⱼ` defining `Tᵢ⁻¹(Fⱼ)` back to `Fⱼ`:
-`∑_(r ≤ n) (-1)^r qᵢ^r Tᵢ(Fᵢ)^(n-r) Tᵢ(Fⱼ) Tᵢ(Fᵢ)^(r) = Fⱼ` with `n = -aᵢⱼ`. -/
+/-- $`T_i` sends the string of $`F_i` with $`F_j` defining $`T_i^{-1}(F_j)` back to $`F_j`:
+$`\sum_{r \le n} (-1)^r q_i^r T_i(F_i)^{n-r} T_i(F_j) T_i(F_i)^r = F_j` with $`n = -a_{ij}`. -/
 theorem qCommString_braidImage_f {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     qCommString (q ^ D.symmetrizer i)⁻¹ (D.cartan i j) (braidImage D q i (.f i))
@@ -137,7 +144,8 @@ theorem qCommString_braidImage_f {i j : ι} (hij : i ≠ j)
   rw [e, zpow_neg, zpow_natCast qi n, ← mul_pow, neg_one_mul, neg_neg,
     mul_inv_cancel₀ (pow_ne_zero _ hq), one_smul]
 
-/-- `Tᵢ` sends the string of `Eᵢ` with `Eⱼ` defining `Tᵢ⁻¹(Eⱼ)` to `(-qᵢ)ⁿ Eⱼ`, `n = -aᵢⱼ`. -/
+/-- $`T_i` sends the string of $`E_i` with $`E_j` defining $`T_i^{-1}(E_j)` to $`(-q_i)^n E_j`,
+$`n = -a_{ij}`. -/
 theorem qCommString_braidImage_e {i j : ι} (hij : i ≠ j)
     (hfac : quantumFactorial (q ^ D.symmetrizer i) (D.serreLength i j) ≠ 0) :
     qCommString (q ^ D.symmetrizer i)⁻¹ (D.cartan i j) (braidImage D q i (.e i))

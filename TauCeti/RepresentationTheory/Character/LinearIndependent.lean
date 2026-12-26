@@ -10,42 +10,46 @@ public import TauCeti.GroupTheory.OrderOfElement.PPart
 import TauCeti.RepresentationTheory.GroupAlgebra.PRegularClasses
 import TauCeti.RepresentationTheory.Irreducible
 import TauCeti.RepresentationTheory.Irreducible.Absolute.Independence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Linear independence of characters in every characteristic
 
-Over an algebraically closed field `k` of any characteristic, the characters of pairwise
-inequivalent finite-dimensional irreducible representations of a monoid `G` are linearly
-independent over `k` (`TauCeti.linearIndependent_character`). When `|G|` is invertible in
-`k` this also follows from the orthogonality relations
-(`TauCeti.ClassFunction.linearIndependent_ofCharacter`); the argument here uses no pairing and so
-applies in the modular case as well. By Burnside's theorem the representations are absolutely
-irreducible, so this is a case of
-`Representation.linearIndependent_character_of_isAbsolutelyIrreducible`, a density argument: an
-element of `k[G]` acting as a rank-one idempotent on one irreducible and as zero on the others has
-trace `1` on the first and `0` on the others.
+Over an algebraically closed field $`k` of any characteristic, the characters of pairwise
+inequivalent finite-dimensional irreducible representations of a monoid $`G` are linearly
+independent over $`k` ({forward}`TauCeti.linearIndependent_character`). When $`|G|` is invertible in
+$`k` this also follows from the orthogonality relations
+({name (scope := "TauCeti.RepresentationTheory.CharacterTable.Independence")}`TauCeti.ClassFunction.linearIndependent_ofCharacter`);
+the argument here uses no pairing and so applies in the modular case as well. By Burnside's theorem
+the representations are absolutely irreducible, so this is a case of
+{name}`Representation.linearIndependent_character_of_isAbsolutelyIrreducible`, a density argument:
+an element of $`k[G]` acting as a rank-one idempotent on one irreducible and as zero on the others
+has trace $`1` on the first and $`0` on the others.
 
-In characteristic `p` the trace of `g` agrees with the trace of its `p`-regular part
-`TauCeti.pFreePart p g` (`Representation.character_pFreePart`): the `p`-part acts unipotently,
-so `ρ g - ρ (pFreePart p g)` is nilpotent. Hence for a finite group, the characters of pairwise
-inequivalent irreducibles stay linearly independent as functions on the `p`-regular elements
-alone (`TauCeti.linearIndependent_character_pRegular`). This is the input from which the linear
+In characteristic $`p` the trace of $`g` agrees with the trace of its $`p`-regular part
+{name}`TauCeti.pFreePart` applied to $`p` and $`g` ({forward}`Representation.character_pFreePart`):
+the $`p`-part acts unipotently, so $`\rho(g) - \rho(\operatorname{pFreePart}(p, g))` is nilpotent.
+Hence for a finite group, the characters of pairwise inequivalent irreducibles stay linearly
+independent as functions on the $`p`-regular elements alone
+({forward}`TauCeti.linearIndependent_character_pRegular`). This is the input from which the linear
 independence of the irreducible Brauer characters is deduced.
 
 ## Main results
 
-* `TauCeti.linearIndependent_character`: the characters of pairwise inequivalent
+* {forward}`TauCeti.linearIndependent_character`: the characters of pairwise inequivalent
   finite-dimensional irreducible representations over an algebraically closed field are linearly
   independent.
-* `Representation.character_pFreePart`: in characteristic `p`, the character takes the same value
-  at `g` and at its `p`-regular part.
-* `TauCeti.linearIndependent_character_pRegular`: in characteristic `p`, the same characters are
-  linearly independent on the `p`-regular elements of a finite group.
+* {forward}`Representation.character_pFreePart`: in characteristic $`p`, the character takes the
+  same value at $`g` and at its $`p`-regular part.
+* {forward}`TauCeti.linearIndependent_character_pRegular`: in characteristic $`p`, the same
+  characters are linearly independent on the $`p`-regular elements of a finite group.
 
 ## References
 
-* S. Lang, *Algebra*, revised third edition, Springer (2002), Chapter XVII, §3.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge University Press (2016),
+* S. Lang, _Algebra_, revised third edition, Springer (2002), Chapter XVII, §3.
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge University Press (2016),
   Lemma 9.3.4.
 -/
 
@@ -57,8 +61,9 @@ namespace Representation
 
 variable {k G V : Type*} [Field k] [Group G] [AddCommGroup V] [Module k V]
 
-/-- **Characters only see the `p`-regular part.** In characteristic `p`, the character of a
-representation takes the same value at `g` and at its `p`-regular part `pFreePart p g`. -/
+/-- *Characters only see the {lean}`p`-regular part.* In characteristic {lean}`p`, the character of
+a representation takes the same value at {lean}`g` and at its {lean}`p`-regular part
+$`\operatorname{pFreePart}(p, g)`. -/
 @[simp]
 theorem character_pFreePart (p : ℕ) [Fact p.Prime] [CharP k p] (ρ : Representation k G V)
     (g : G) : ρ.character (TauCeti.pFreePart p g) = ρ.character g := by
@@ -78,8 +83,8 @@ section Monoid
 
 variable [Monoid G] [IsAlgClosed k]
 
-/-- **The characters of pairwise inequivalent finite-dimensional irreducible representations are
-linearly independent**, over an algebraically closed field of any characteristic. -/
+/-- *The characters of pairwise inequivalent finite-dimensional irreducible representations are
+linearly independent*, over an algebraically closed field of any characteristic. -/
 theorem linearIndependent_character (ρ : ∀ i, Representation k G (V i))
     [∀ i, (ρ i).IsIrreducible] (h : Pairwise fun i j ↦ IsEmpty ((ρ i).Equiv (ρ j))) :
     LinearIndependent k fun i ↦ (ρ i).character :=
@@ -90,9 +95,9 @@ end Monoid
 
 variable [IsAlgClosed k]
 
-/-- **Independence on the `p`-regular elements.** Over an algebraically closed field of
-characteristic `p`, the characters of pairwise inequivalent irreducible representations of a
-finite group are linearly independent as functions on the `p`-regular elements. -/
+/-- *Independence on the {lean}`p`-regular elements.* Over an algebraically closed field of
+characteristic {lean}`p`, the characters of pairwise inequivalent irreducible representations of a
+finite group are linearly independent as functions on the {lean}`p`-regular elements. -/
 theorem linearIndependent_character_pRegular [Group G] [Finite G] (p : ℕ) [Fact p.Prime]
     [CharP k p] (ρ : ∀ i, Representation k G (V i)) [∀ i, (ρ i).IsIrreducible]
     (h : Pairwise fun i j ↦ IsEmpty ((ρ i).Equiv (ρ j))) :

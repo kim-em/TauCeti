@@ -8,54 +8,62 @@ module
 public import TauCeti.LinearAlgebra.Matrix.JointEigenvalueSearch.Refinement
 public import TauCeti.RepresentationTheory.CharacterTable.ClassSum.Eigenrow
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Searching for modular central-character rows
 
 The Dixon--Schneider algorithm applies simultaneous left-eigenvector search to the class-
-multiplication matrices.  This file makes that specialization executable for
-`TauCeti.ClassData`: `TauCeti.ClassData.centralCharacterSearch` searches the transposed numbered
-class matrices, and hence returns eigenvalue tuples rather than arbitrarily scaled eigenvectors.
+multiplication matrices. This file makes that specialization executable for
+{name}`TauCeti.ClassData`: {forward}`TauCeti.ClassData.centralCharacterSearch` searches the
+transposed numbered class matrices, and hence returns eigenvalue tuples rather than arbitrarily
+scaled eigenvectors.
 
-The main correctness theorem, `TauCeti.ClassData.mem_centralCharacterSearch`, identifies the
-output exactly with normalized common eigenrows.  The normalization is not imposed by an extra
-filter.  Multiplication by the identity class forces its eigenvalue to be `1`, and evaluating the
-other eigenvector equations in the identity coordinate shows that every returned eigenvalue tuple
-is the unique normalization of its common eigenvector.
+The main correctness theorem, {forward}`TauCeti.ClassData.mem_centralCharacterSearch`, identifies
+the output exactly with normalized common eigenrows. The normalization is not imposed by an extra
+filter. Multiplication by the identity class forces its eigenvalue to be $`1`, and evaluating the
+other eigenvector equations in the identity coordinate shows that every returned eigenvalue tuple is
+the unique normalization of its common eigenvector.
 
 This is the bridge between the generic finite-field search in
-`TauCeti.LinearAlgebra.Matrix.JointEigenvalueSearch.Refinement` and the reduced central-character
-table in the Dixon--Schneider pipeline. Nothing here counts the output. Under a general splitting
-hypothesis the count is `TauCeti.ClassData.card_centralCharacterSearch`; its good-prime
-specialization is
-`TauCeti.ClassData.card_centralCharacterSearch_of_isGoodDixonPrime`.
+{module}`TauCeti.LinearAlgebra.Matrix.JointEigenvalueSearch.Refinement` and the reduced
+central-character table in the Dixon--Schneider pipeline. Nothing here counts the output. Under a
+general splitting hypothesis the count is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount")}`TauCeti.ClassData.card_centralCharacterSearch`;
+its good-prime specialization is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount")}`TauCeti.ClassData.card_centralCharacterSearch_of_isGoodDixonPrime`.
 
 ## Main definitions
 
-* `TauCeti.ClassData.modularClassMatrix`: a numbered integral class matrix reduced into a field.
-* `TauCeti.ClassData.IsModularEigenrow`: the numbered common-eigenrow condition.
-* `TauCeti.ClassData.reindexModularRow`: transport from numbered rows to conjugacy-class rows,
-  bundled on the normalized eigenrows as `TauCeti.ClassData.modularEigenrowEquiv`.
-* `TauCeti.ClassData.centralCharacterSearch`: the executable simultaneous eigenvalue search.
+* {forward}`TauCeti.ClassData.modularClassMatrix`: a numbered integral class matrix reduced into a
+  field.
+* {forward}`TauCeti.ClassData.IsModularEigenrow`: the numbered common-eigenrow condition.
+* {forward}`TauCeti.ClassData.reindexModularRow`: transport from numbered rows to conjugacy-class
+  rows, bundled on the normalized eigenrows as {forward}`TauCeti.ClassData.modularEigenrowEquiv`.
+* {forward}`TauCeti.ClassData.centralCharacterSearch`: the executable simultaneous eigenvalue
+  search.
 
 ## Main results
 
-* `TauCeti.ClassData.modularClassMatrix_eq_submatrix`: the numbered modular matrices are a
+* {forward}`TauCeti.ClassData.modularClassMatrix_eq_submatrix`: the numbered modular matrices are a
   renumbering of the class-indexed ones, so their theory transports.
-* `TauCeti.ClassData.IsModularEigenrow.map`: ring homomorphisms preserve modular eigenrows.
-* `TauCeti.ClassData.modularClassMatrix_index_one`: the identity-class matrix is the identity.
-* `TauCeti.ClassData.vecMul_modularClassMatrix_apply_index_one`: the identity coordinate of
-  `v ᵥ* Mᵢ` is `v i`.
-* `TauCeti.ClassData.mem_centralCharacterSearch`: search membership is exactly the normalized
-  common-eigenrow condition.
-* `TauCeti.ClassData.mem_centralCharacterSearch_iff_exists_algHom`: a searched tuple is exactly
-  the row of an algebra homomorphism out of the modular centre.
+* {forward}`TauCeti.ClassData.IsModularEigenrow.map`: ring homomorphisms preserve modular eigenrows.
+* {forward}`TauCeti.ClassData.modularClassMatrix_index_one`: the identity-class matrix is the
+  identity.
+* {forward}`TauCeti.ClassData.vecMul_modularClassMatrix_apply_index_one`: the identity coordinate of
+  $`v \cdot M_i` is $`v(i)`.
+* {forward}`TauCeti.ClassData.mem_centralCharacterSearch`: search membership is exactly the
+  normalized common-eigenrow condition.
+* {forward}`TauCeti.ClassData.mem_centralCharacterSearch_iff_exists_algHom`: a searched tuple is
+  exactly the row of an algebra homomorphism out of the modular centre.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601--606.
 -/
 
@@ -74,7 +82,8 @@ section CommRing
 
 variable {F : Type*} [CommRing F]
 
-/-- The `i`-th numbered class-multiplication matrix, reduced from `ℤ` into `F`. -/
+/-- The {lean}`i`-th numbered class-multiplication matrix, reduced from $`\mathbb{Z}` into
+{lean}`F`. -/
 @[expose] def modularClassMatrix (i : Fin d.numClasses) :
     Matrix (Fin d.numClasses) (Fin d.numClasses) F :=
   (d.classMultMatrix i).map (Int.cast : ℤ → F)
@@ -84,8 +93,8 @@ theorem modularClassMatrix_apply (i j k : Fin d.numClasses) :
     d.modularClassMatrix (F := F) i j k = (d.structureConstant i k j : F) := by
   simp [modularClassMatrix]
 
-/-- **The numbered modular class matrix is a renumbering of the class-indexed one.** This is
-`TauCeti.ClassData.classMultMatrix_eq_submatrix` pushed through the reduction map, and is what
+/-- *The numbered modular class matrix is a renumbering of the class-indexed one.* This is
+{name}`TauCeti.ClassData.classMultMatrix_eq_submatrix` pushed through the reduction map, and is what
 transports the class-indexed matrix API to the numbered family. -/
 theorem modularClassMatrix_eq_submatrix (i : Fin d.numClasses) :
     d.modularClassMatrix (F := F) i =
@@ -93,13 +102,13 @@ theorem modularClassMatrix_eq_submatrix (i : Fin d.numClasses) :
         d.equivConjClasses d.equivConjClasses := by
   rw [modularClassMatrix, d.classMultMatrix_eq_submatrix i, Matrix.submatrix_map]
 
-/-- A numbered row is a common left eigenrow when its eigenvalue for the `i`-th class matrix is
-its own `i`-th entry. -/
+/-- A numbered row is a common left eigenrow when its eigenvalue for the $`i`-th class matrix is
+its own $`i`-th entry. -/
 def IsModularEigenrow (v : Fin d.numClasses → F) : Prop :=
   ∀ i, v ᵥ* d.modularClassMatrix i = v i • v
 
-/-- `TauCeti.ClassData.IsModularEigenrow` restated in its defining vector form, for consumers that
-want the literal eigenvector equation without unfolding the definition. -/
+/-- {name}`TauCeti.ClassData.IsModularEigenrow` restated in its defining vector form, for consumers
+that want the literal eigenvector equation without unfolding the definition. -/
 theorem isModularEigenrow_def (v : Fin d.numClasses → F) :
     d.IsModularEigenrow v ↔ ∀ i, v ᵥ* d.modularClassMatrix i = v i • v :=
   Iff.rfl
@@ -145,7 +154,7 @@ theorem IsModularEigenrow.map {d : ClassData G} {S : Type*} [CommRing S]
     _ = f (v i) * f (v j) := by rw [map_mul]
 
 /-- Renumbering identifies the executable numbered eigenrow condition with the class-indexed
-`TauCeti.IsClassEigenrow` predicate used by the class-algebra API. -/
+{name}`TauCeti.IsClassEigenrow` predicate used by the class-algebra API. -/
 theorem isModularEigenrow_iff_isClassEigenrow (v : Fin d.numClasses → F) :
     d.IsModularEigenrow v ↔ IsClassEigenrow (d.reindexModularRow v) := by
   rw [d.isModularEigenrow_iff, TauCeti.isClassEigenrow_iff]
@@ -162,10 +171,10 @@ theorem isModularEigenrow_iff_isClassEigenrow (v : Fin d.numClasses → F) :
     simpa only [equivConjClasses_apply, reindexModularRow_classOf,
       d.structureConstant_eq] using hij
 
-/-- **Renumbering matches the normalized numbered eigenrows with the normalized class-indexed
-ones**, bundling `TauCeti.ClassData.reindexModularRow` and
-`TauCeti.ClassData.isModularEigenrow_iff_isClassEigenrow` as an equivalence.  It is what carries a
-count of the class-indexed eigenrows over to the output of the executable search. -/
+/-- *Renumbering matches the normalized numbered eigenrows with the normalized class-indexed ones*,
+bundling {name}`TauCeti.ClassData.reindexModularRow` and
+{name}`TauCeti.ClassData.isModularEigenrow_iff_isClassEigenrow` as an equivalence. It is what
+carries a count of the class-indexed eigenrows over to the output of the executable search. -/
 def modularEigenrowEquiv :
     {a : Fin d.numClasses → F // a (d.index 1) = 1 ∧ d.IsModularEigenrow a} ≃
       {v : ConjClasses G → F // v (ConjClasses.mk (1 : G)) = 1 ∧ IsClassEigenrow v} :=
@@ -201,16 +210,16 @@ theorem modularEigenrowEquiv_symm_apply
   rw [Equiv.symm_symm, d.equivConjClasses_apply]
 
 /-- The numbered modular class matrix belonging to the identity conjugacy class is the identity
-matrix.  This is `TauCeti.classMultMatrix_mk_one`, renumbered. -/
+matrix.  This is {name}`TauCeti.classMultMatrix_mk_one`, renumbered. -/
 @[simp]
 theorem modularClassMatrix_index_one :
     d.modularClassMatrix (F := F) (d.index 1) = 1 := by
   rw [d.modularClassMatrix_eq_submatrix, d.classOf_index, TauCeti.classMultMatrix_mk_one,
     Matrix.map_one _ Int.cast_zero Int.cast_one, Matrix.submatrix_one_equiv]
 
-/-- The identity coordinate of `v ᵥ* Mᵢ` is `v i`.  This coordinate is what turns the
+/-- The identity coordinate of $`v \cdot M_i` is {lean}`v i`.  This coordinate is what turns the
 eigenvalues found by simultaneous search into a canonically normalized eigenrow.  It is
-`TauCeti.vecMul_classMultMatrix_apply` at the class of `1`, renumbered. -/
+{name}`TauCeti.vecMul_classMultMatrix_apply` at the class of $`1`, renumbered. -/
 theorem vecMul_modularClassMatrix_apply_index_one (v : Fin d.numClasses → F)
     (i : Fin d.numClasses) :
     (v ᵥ* d.modularClassMatrix i) (d.index 1) = v i := by
@@ -233,13 +242,14 @@ variable {F : Type*} [Field F] [Fintype F] [DecidableEq F]
 
 /-- Search for the simultaneous left-eigenvalue tuples of the numbered modular class matrices.
 
-The generic search is a column-eigenvector search, so the family is transposed here.  The output
-is a `Finset`, making this definition directly executable for `ZMod p` and other finite fields. -/
+The generic search is a column-eigenvector search, so the family is transposed here. The output is a
+{name}`Finset`, making this definition directly executable for {forward_lean}`ZMod p` and other
+finite fields. -/
 @[expose] def centralCharacterSearch : Finset (Fin d.numClasses → F) :=
   jointEigenvalueSearch fun i => (d.modularClassMatrix i)ᵀ
 
-/-- A tuple returned by `TauCeti.ClassData.centralCharacterSearch` is normalized at the identity
-class. -/
+/-- A tuple returned by {name}`TauCeti.ClassData.centralCharacterSearch` is normalized at the
+identity class. -/
 theorem apply_index_one_eq_one_of_mem_centralCharacterSearch
     {a : Fin d.numClasses → F} (ha : a ∈ d.centralCharacterSearch) :
     a (d.index 1) = 1 := by
@@ -290,7 +300,7 @@ theorem isModularEigenrow_of_mem_centralCharacterSearch
   intro i
   simpa only [ha_eq] using hscaled i
 
-/-- **Correctness of the modular central-character search.**  A tuple occurs exactly when it is a
+/-- *Correctness of the modular central-character search.*  A tuple occurs exactly when it is a
 normalized common left eigenrow of the numbered class-multiplication matrices.
 
 The forward implication is the normalization argument: any nonzero common eigenvector has a
@@ -311,13 +321,16 @@ theorem mem_centralCharacterSearch {a : Fin d.numClasses → F} :
     have := congrFun h (d.index 1)
     simp [ha_one] at this
 
-/-- **The searched rows are exactly the modular central characters.**  Membership in the
+/-- *The searched rows are exactly the modular central characters.*  Membership in the
 executable search is equivalent to being the values on numbered class sums of an algebra
-homomorphism from the centre of `F[G]` to `F`.
+homomorphism from the centre of $`F[G]` to {lean}`F`.
 
-This statement does not require the good-prime hypothesis. The exact count under a general
-splitting hypothesis is `TauCeti.ClassData.card_centralCharacterSearch`; at a good Dixon prime it is
-`TauCeti.ClassData.card_centralCharacterSearch_of_isGoodDixonPrime`. -/
+This statement does not require the good-prime hypothesis. The exact count under a general splitting
+hypothesis is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount")}`TauCeti.ClassData.card_centralCharacterSearch`;
+at a good Dixon prime it is
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.CentralCharacterCount")}`TauCeti.ClassData.card_centralCharacterSearch_of_isGoodDixonPrime`.
+-/
 theorem mem_centralCharacterSearch_iff_exists_algHom {a : Fin d.numClasses → F} :
     a ∈ d.centralCharacterSearch ↔
       ∃ φ : Subalgebra.center F (MonoidAlgebra F G) →ₐ[F] F,

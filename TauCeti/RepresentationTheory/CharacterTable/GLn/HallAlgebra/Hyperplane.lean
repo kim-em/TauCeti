@@ -12,33 +12,44 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.DetTwi
 import Mathlib.LinearAlgebra.Dual.Lemmas
 import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.LinearAlgebra.Unimodular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Hyperplane-fixer averages in the Hall algebra of `GL_n(k)`
+# Hyperplane-fixer averages in the Hall algebra of $`\operatorname{GL}_n(k)`
 
-For a finite field `k`, a finite-dimensional `k`-vector space `V`, and a nonzero linear functional
-`φ : Module.Dual k V` with kernel `H = LinearMap.ker φ`, the pointwise fixer
-`N = fixingSubgroup (Module.End k V)ˣ (H : Set V)` is parametrized bijectively by
-`(Module.End k k)ˣ × (k →ₗ[k] H)` via `LinearEquiv.fixingSubgroupEquivProd`.
-Averaging `F (ofEnd g) * χ⁻¹ (LinearMap.det g)` over `g ∈ N` evaluates the rank-`1` multiplication
-adjoint `mulAdjoint 1 χ.detChar F` at `ofEnd (1 : Module.End k H)`.
+For a finite field $`k`, a finite-dimensional $`k`-vector space $`V`, and a nonzero linear
+functional $`\varphi` (an element of {name}`Module.Dual`) with kernel
+$`H = \ker \varphi`, the pointwise fixer
+$`N = \operatorname{fixingSubgroup}(\operatorname{End}_k(V)^\times, H)` is parametrized bijectively
+by $`\operatorname{End}_k(k)^\times` times the space of $`k`-linear maps from $`k` to $`H` via
+{name}`LinearEquiv.fixingSubgroupEquivProd`. Averaging
+$`F(\operatorname{ofEnd}(g)) \cdot \chi^{-1}(\det g)` over $`g \in N` evaluates the rank-$`1`
+multiplication adjoint $`\operatorname{mulAdjoint}(1, \operatorname{detChar}(\chi), F)` at
+$`\operatorname{ofEnd}(1_{\operatorname{End}_k(H)})`.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup`: the average of
-  `F (ofEnd g) * χ⁻¹ (LinearMap.det g)` over `fixingSubgroup (Module.End k V)ˣ (ker φ)` equals
-  `mulAdjoint 1 χ.detChar F (ofEnd (1 : Module.End k (ker φ)))`.
-* `TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup_eq_zero_of_isCuspidal` and
-  `TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup_multiset_prod_eq_zero`: vanishing
-  corollaries for cuspidal functions (when `2 ≤ finrank k V`) and products of cuspidal functions
-  orthogonal to `χ.detChar` in rank `1`.
+* {forward}`TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup`: the average of
+  $`F(\operatorname{ofEnd}(g)) \cdot \chi^{-1}(\det g)` over
+  $`\operatorname{fixingSubgroup}(\operatorname{End}_k(V)^\times, \ker \varphi)` equals
+  $`\operatorname{mulAdjoint}(1, \operatorname{detChar}(\chi), F)(\operatorname{ofEnd}(1_{\operatorname{End}_k(\ker \varphi)}))`.
+* {forward}`TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup_eq_zero_of_isCuspidal` and
+  {forward}`TauCeti.HallAlgebra.expect_ofEnd_mul_inv_det_fixingSubgroup_multiset_prod_eq_zero`:
+  vanishing corollaries for cuspidal functions (when $`2 \le \operatorname{finrank}(k, V)`) and
+  products of cuspidal functions orthogonal to $`\operatorname{detChar}(\chi)` in rank $`1`.
 
 ## References
 
-* Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic PBC),
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.finMean_labelChar_mul_inv_det_hyperplaneGroup`,
-  `New.skew_detChar_labelChar_eq_zero`).
+* Adapted from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic
+  PBC), [src/Lib/LocalGL/Green/LabelCharacters.lean][LabelCharacters] (the source's lemma on the
+  mean of label characters times the inverse determinant over the hyperplane group, the source's
+  lemma on the vanishing of the skew pairing of the determinant character with label characters).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LabelCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/LabelCharacters.lean
 -/
 
 public section
@@ -48,10 +59,11 @@ open scoped BigOperators
 
 namespace TauCeti.HallAlgebra
 
-/-- For a nonzero linear functional `φ : Module.Dual k V`, the average of
-`F (ofEnd g) * χ⁻¹ (LinearMap.det g)` over the pointwise fixer
-`fixingSubgroup (Module.End k V)ˣ (LinearMap.ker φ : Set V)` equals the rank-`1` multiplication
-adjoint `mulAdjoint 1 χ.detChar F` evaluated at the identity on `LinearMap.ker φ`. -/
+/-- For a nonzero linear functional {lean}`φ : Module.Dual k V`, the average of
+$`F(\operatorname{ofEnd}(g)) \cdot \chi^{-1}(\det g)` over the pointwise fixer
+{lean}`fixingSubgroup (Module.End k V)ˣ (LinearMap.ker φ : Set V)` equals the rank-$`1`
+multiplication adjoint {lean}`mulAdjoint 1 χ.detChar F` evaluated at the identity on
+{lean}`LinearMap.ker φ`. -/
 theorem expect_ofEnd_mul_inv_det_fixingSubgroup
     {k V : Type*} [Field k] [Fintype k] [DecidableEq k]
     [AddCommGroup V] [Module k V] [Module.Finite k V]
@@ -88,9 +100,9 @@ theorem expect_ofEnd_mul_inv_det_fixingSubgroup
     ← Complex.star_def, MulChar.star_apply', blockAverage_ofEnd, Finset.mul_expect]
   exact Finset.expect_congr rfl fun _ _ ↦ mul_comm _ _
 
-/-- If `F : HallAlgebra k` is cuspidal and `2 ≤ Module.finrank k V`, then the average of
-`F (ofEnd g) * χ⁻¹ (LinearMap.det g)` over the pointwise fixer of any hyperplane `LinearMap.ker φ`
-(`φ ≠ 0`) vanishes. -/
+/-- If {lean}`F : HallAlgebra k` is cuspidal and {lean}`2 ≤ Module.finrank k V`, then the average of
+$`F(\operatorname{ofEnd}(g)) \cdot \chi^{-1}(\det g)` over the pointwise fixer of any hyperplane
+{lean}`LinearMap.ker φ` ($`\varphi \ne 0`) vanishes. -/
 theorem expect_ofEnd_mul_inv_det_fixingSubgroup_eq_zero_of_isCuspidal
     {k V : Type*} [Field k] [Fintype k]
     [AddCommGroup V] [Module k V] [Module.Finite k V]
@@ -107,9 +119,10 @@ theorem expect_ofEnd_mul_inv_det_fixingSubgroup_eq_zero_of_isCuspidal
     omega
   simp [hker]
 
-/-- If `g : ι → HallAlgebra k` is a family of cuspidal functions each orthogonal to `χ.detChar` in
-rank `1`, then the average of `(s.map g).prod (ofEnd u) * χ⁻¹ (LinearMap.det u)` over the pointwise
-fixer of any hyperplane `LinearMap.ker φ` (`φ ≠ 0`) vanishes. -/
+/-- If {lean}`g : ι → HallAlgebra k` is a family of cuspidal functions each orthogonal to
+{lean}`χ.detChar` in rank $`1`, then the average of
+$`\left(\prod_{i \in s} g(i)\right)(\operatorname{ofEnd}(u)) \cdot \chi^{-1}(\det u)` over the
+pointwise fixer of any hyperplane {lean}`LinearMap.ker φ` ($`\varphi \ne 0`) vanishes. -/
 theorem expect_ofEnd_mul_inv_det_fixingSubgroup_multiset_prod_eq_zero
     {k ι V : Type*} [Field k] [Fintype k] [DecidableEq k]
     [AddCommGroup V] [Module k V] [Module.Finite k V]

@@ -10,55 +10,71 @@ public import TauCeti.QuantumGroups.UqSl2.TensorProduct
 
 import Mathlib.LinearAlgebra.Basis.SMul
 import Mathlib.LinearAlgebra.TensorProduct.Basis
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensoring signed ladder modules with the sign representation
 
-The one-dimensional signed ladder module `L_0^-`, on which `K` acts by `-1` and `E`, `F` act by
-zero, is the sign representation of `U_q(sl₂)`. Tensoring with it on either side reverses the
+The one-dimensional signed ladder module $`L_0^-`, on which $`K` acts by $`-1` and $`E`, $`F` act by
+zero, is the sign representation of $`U_q(sl_2)`. Tensoring with it on either side reverses the
 sign of a signed ladder module:
 
-`L_0^- ⊗ L_m^ε ≃ L_m^(-ε) ≃ L_m^ε ⊗ L_0^-`,
+$`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{-\varepsilon} \simeq L_m^{\varepsilon} \otimes L_0^-`,
 
-for the coproduct action `ΔE = E ⊗ 1 + K ⊗ E`, `ΔF = F ⊗ K⁻¹ + 1 ⊗ F`, `ΔK = K ⊗ K`.
+for the coproduct action $`\Delta E = E \otimes 1 + K \otimes E`,
+$`\Delta F = F \otimes K^{-1} + 1 \otimes F`, $`\Delta K = K \otimes K`.
 
-The two tensor orders need different basis rescalings. Write `w = v₀` for the basis vector of
-`L_0^-` and `v_j` for the ladder vectors of `L_m^ε` and of `L_m^(-ε)`.
+The two tensor orders need different basis rescalings. Write $`w = v_0` for the basis vector of
+$`L_0^-` and $`v_j` for the ladder vectors of $`L_m^{\varepsilon}` and of $`L_m^{-\varepsilon}`.
 
-* `signTensorEquiv : L_0^- ⊗ L_m^ε ≃ L_m^(-ε)` sends `w ⊗ v_j` to `v_j`. The sign of the left
-  factor flips the sign of `K` through `ΔK = K ⊗ K`; among the `E` and `F` actions it enters
-  only through the `K ⊗ E` term of `ΔE`, which already matches the sign change
-  `E v_j = -ε [m - j + 1]_q v_(j - 1)` of `L_m^(-ε)`.
-* `tensorSignEquiv : L_m^ε ⊗ L_0^- ≃ L_m^(-ε)` sends `v_j ⊗ w` to `(-1)^j v_j`. Here the sign of
-  the right factor enters through the `F ⊗ K⁻¹` term of `ΔF`, and the alternating rescaling
-  moves it from `F` to `E`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorEquiv`,
+  $`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{-\varepsilon}`, sends $`w \otimes v_j` to $`v_j`.
+  The sign of the left factor flips the sign of $`K` through $`\Delta K = K \otimes K`; among the
+  $`E` and $`F` actions it enters only through the $`K \otimes E` term of $`\Delta E`, which
+  already matches the sign change $`E v_j = -\varepsilon [m - j + 1]_q v_{j - 1}` of
+  $`L_m^{-\varepsilon}`.
+* {forward}`TauCeti.UqSl2.LadderModule.tensorSignEquiv`,
+  $`L_m^{\varepsilon} \otimes L_0^- \simeq L_m^{-\varepsilon}`, sends $`v_j \otimes w` to
+  $`(-1)^j v_j`. Here the sign of the right factor enters through the $`F \otimes K^{-1}` term of
+  $`\Delta F`, and the alternating rescaling moves it from $`F` to $`E`.
 
-Consequently `signTensorCommEquiv : L_0^- ⊗ L_m^ε ≃ L_m^ε ⊗ L_0^-` sends `w ⊗ v_j` to
-`(-1)^j v_j ⊗ w`. The rescaling cannot be dropped: for `m ≥ 1` (and `q ≠ ±1`) no module map sends
-every `x ⊗ y` to `y ⊗ x` (`not_exists_linearMap_tmul_eq_tmul`).
+Consequently {forward}`TauCeti.UqSl2.LadderModule.signTensorCommEquiv`,
+$`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{\varepsilon} \otimes L_0^-`, sends $`w \otimes v_j` to
+$`(-1)^j v_j \otimes w`. The rescaling cannot be dropped: for $`m \ge 1` (and $`q \ne \pm1`) no
+module map sends every $`x \otimes y` to $`y \otimes x`
+({forward (full := TauCeti.UqSl2.LadderModule.not_exists_linearMap_tmul_eq_tmul)}`not_exists_linearMap_tmul_eq_tmul`).
 
-Only `q ≠ 0` is needed for the isomorphisms; no genericity hypothesis is used.
+Only $`q \ne 0` is needed for the isomorphisms; no genericity hypothesis is used.
 
 ## Main definitions
 
-* `TauCeti.UqSl2.LadderModule.signTensorEquiv`: `L_0^- ⊗ L_m^ε ≃ L_m^(-ε)`.
-* `TauCeti.UqSl2.LadderModule.tensorSignEquiv`: `L_m^ε ⊗ L_0^- ≃ L_m^(-ε)`.
-* `TauCeti.UqSl2.LadderModule.signTensorCommEquiv`: `L_0^- ⊗ L_m^ε ≃ L_m^ε ⊗ L_0^-`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorEquiv`:
+  $`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{-\varepsilon}`.
+* {forward}`TauCeti.UqSl2.LadderModule.tensorSignEquiv`:
+  $`L_m^{\varepsilon} \otimes L_0^- \simeq L_m^{-\varepsilon}`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorCommEquiv`:
+  $`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{\varepsilon} \otimes L_0^-`.
 
 ## Main results
 
-* `TauCeti.UqSl2.LadderModule.signTensorEquiv_tmul_vec`: `w ⊗ v_j ↦ v_j`.
-* `TauCeti.UqSl2.LadderModule.tensorSignEquiv_tmul_vec`: `v_j ⊗ w ↦ (-1)^j v_j`.
-* `TauCeti.UqSl2.LadderModule.signTensorCommEquiv_tmul_vec`: `w ⊗ v_j ↦ (-1)^j v_j ⊗ w`.
-* `TauCeti.UqSl2.LadderModule.signTensorCommEquiv_symm_tmul_vec`: `v_j ⊗ w ↦ (-1)^j w ⊗ v_j`.
-* `TauCeti.UqSl2.LadderModule.not_exists_linearMap_tmul_eq_tmul`: the flip of tensor factors is
-  not a module map `L_0^- ⊗ L_m^ε → L_m^ε ⊗ L_0^-` for `m ≥ 1`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorEquiv_tmul_vec`: $`w \otimes v_j \mapsto v_j`.
+* {forward}`TauCeti.UqSl2.LadderModule.tensorSignEquiv_tmul_vec`:
+  $`v_j \otimes w \mapsto (-1)^j v_j`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorCommEquiv_tmul_vec`:
+  $`w \otimes v_j \mapsto (-1)^j v_j \otimes w`.
+* {forward}`TauCeti.UqSl2.LadderModule.signTensorCommEquiv_symm_tmul_vec`:
+  $`v_j \otimes w \mapsto (-1)^j w \otimes v_j`.
+* {forward}`TauCeti.UqSl2.LadderModule.not_exists_linearMap_tmul_eq_tmul`: the flip of tensor
+  factors is not a module map $`L_0^- \otimes L_m^{\varepsilon} \to L_m^{\varepsilon} \otimes L_0^-`
+  for $`m \ge 1`.
 
 ## References
 
-* A. Virelizier, *Quantum groups*, Sections 2.3--2.4, for the coproduct convention.
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for tensor
-  products of the modules `V_(ε,n)`, which are the modules `L_n^ε` here.
+* A. Virelizier, _Quantum groups_, Sections 2.3--2.4, for the coproduct convention.
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for tensor
+  products of the modules $`V_{\varepsilon,n}`, which are the modules $`L_n^{\varepsilon}` here.
 -/
 
 public noncomputable section
@@ -77,14 +93,14 @@ private theorem vec_sign : vec q 0 (-1) 0 = basis q 0 (-1) 0 := by
 /-! ### The sign representation on the left -/
 
 variable (q m ε) in
-/-- The basis `w ⊗ v_j` of `L_0^- ⊗ L_m^ε`. -/
+/-- The basis $`w \otimes v_j` of $`L_0^- \otimes L_m^{\varepsilon}`. -/
 private def signTensorBasis :
     Basis (Fin (m + 1)) ℂ (Tensor ℂ (UqSl2 q) (LadderModule q 0 (-1)) (LadderModule q m ε)) :=
   (((basis q 0 (-1)).tensorProduct (basis q m ε)).reindex
     (Equiv.uniqueProd (Fin (m + 1)) (Fin 1))).map (tensorEquiv ℂ (UqSl2 q) _ _).symm
 
 variable (q m ε) in
-/-- The complex-linear map `v_j ↦ w ⊗ v_j`. -/
+/-- The complex-linear map $`v_j \mapsto w \otimes v_j`. -/
 private def signTensorLinearEquiv :
     LadderModule q m (-ε) ≃ₗ[ℂ]
       Tensor ℂ (UqSl2 q) (LadderModule q 0 (-1)) (LadderModule q m ε) :=
@@ -117,7 +133,7 @@ private theorem signTensorLinearEquiv_k_smul (j : ℤ) :
 
 variable (q m ε) in
 /-- Tensoring with the sign representation on the left reverses the sign of a ladder module:
-`L_0^- ⊗ L_m^ε ≃ L_m^(-ε)`, sending `w ⊗ v_j` to `v_j`. -/
+$`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{-\varepsilon}`, sending $`w \otimes v_j` to $`v_j`. -/
 def signTensorEquiv :
     Tensor ℂ (UqSl2 q) (LadderModule q 0 (-1)) (LadderModule q m ε) ≃ₗ[UqSl2 q]
       LadderModule q m (-ε) :=
@@ -129,7 +145,7 @@ def signTensorEquiv :
       convert (signTensorLinearEquiv q m ε).bijective
       exact funext (homOfVec_apply _ _ _ _))).symm
 
-/-- The inverse of `signTensorEquiv` sends `v_j` to `w ⊗ v_j`. -/
+/-- The inverse of {name}`signTensorEquiv` sends $`v_j` to $`w \otimes v_j`. -/
 @[simp]
 theorem signTensorEquiv_symm_vec (j : ℤ) :
     (signTensorEquiv q m ε).symm (vec q m (-ε) j) =
@@ -137,7 +153,7 @@ theorem signTensorEquiv_symm_vec (j : ℤ) :
   rw [signTensorEquiv, LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply, homOfVec_apply,
     LinearEquiv.coe_toLinearMap, signTensorLinearEquiv_vec]
 
-/-- `signTensorEquiv` sends `w ⊗ v_j` to `v_j`. -/
+/-- {name}`signTensorEquiv` sends $`w \otimes v_j` to $`v_j`. -/
 @[simp]
 theorem signTensorEquiv_tmul_vec (j : ℤ) :
     signTensorEquiv q m ε (tmul ℂ (UqSl2 q) (vec q 0 (-1) 0) (vec q m ε j)) = vec q m (-ε) j := by
@@ -146,7 +162,7 @@ theorem signTensorEquiv_tmul_vec (j : ℤ) :
 /-! ### The sign representation on the right -/
 
 variable (q m ε) in
-/-- The basis `(-1)^j v_j ⊗ w` of `L_m^ε ⊗ L_0^-`. -/
+/-- The basis $`(-1)^j v_j \otimes w` of $`L_m^{\varepsilon} \otimes L_0^-`. -/
 private def tensorSignBasis :
     Basis (Fin (m + 1)) ℂ (Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q 0 (-1))) :=
   ((((basis q m ε).tensorProduct (basis q 0 (-1))).reindex
@@ -154,7 +170,7 @@ private def tensorSignBasis :
     fun i => (-1) ^ (i : ℕ)
 
 variable (q m ε) in
-/-- The complex-linear map `v_j ↦ (-1)^j v_j ⊗ w`. -/
+/-- The complex-linear map $`v_j \mapsto (-1)^j v_j \otimes w`. -/
 private def tensorSignLinearEquiv :
     LadderModule q m (-ε) ≃ₗ[ℂ]
       Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q 0 (-1)) :=
@@ -190,7 +206,8 @@ private theorem tensorSignLinearEquiv_k_smul (j : ℤ) :
 
 variable (q m ε) in
 /-- Tensoring with the sign representation on the right reverses the sign of a ladder module:
-`L_m^ε ⊗ L_0^- ≃ L_m^(-ε)`, sending `v_j ⊗ w` to `(-1)^j v_j`. -/
+$`L_m^{\varepsilon} \otimes L_0^- \simeq L_m^{-\varepsilon}`, sending $`v_j \otimes w` to
+$`(-1)^j v_j`. -/
 def tensorSignEquiv :
     Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q 0 (-1)) ≃ₗ[UqSl2 q]
       LadderModule q m (-ε) :=
@@ -202,7 +219,7 @@ def tensorSignEquiv :
       convert (tensorSignLinearEquiv q m ε).bijective
       exact funext (homOfVec_apply _ _ _ _))).symm
 
-/-- The inverse of `tensorSignEquiv` sends `v_j` to `(-1)^j v_j ⊗ w`. -/
+/-- The inverse of {name}`tensorSignEquiv` sends $`v_j` to $`(-1)^j v_j \otimes w`. -/
 @[simp]
 theorem tensorSignEquiv_symm_vec (j : ℤ) :
     (tensorSignEquiv q m ε).symm (vec q m (-ε) j) =
@@ -210,7 +227,7 @@ theorem tensorSignEquiv_symm_vec (j : ℤ) :
   rw [tensorSignEquiv, LinearEquiv.symm_symm, LinearEquiv.ofBijective_apply, homOfVec_apply,
     LinearEquiv.coe_toLinearMap, tensorSignLinearEquiv_vec]
 
-/-- `tensorSignEquiv` sends `v_j ⊗ w` to `(-1)^j v_j`. -/
+/-- {name}`tensorSignEquiv` sends $`v_j \otimes w` to $`(-1)^j v_j`. -/
 @[simp]
 theorem tensorSignEquiv_tmul_vec (j : ℤ) :
     tensorSignEquiv q m ε (tmul ℂ (UqSl2 q) (vec q m ε j) (vec q 0 (-1) 0)) =
@@ -223,20 +240,21 @@ theorem tensorSignEquiv_tmul_vec (j : ℤ) :
 
 variable (q m ε) in
 /-- The two tensor orders of the sign representation with a ladder module are isomorphic:
-`L_0^- ⊗ L_m^ε ≃ L_m^ε ⊗ L_0^-`, sending `w ⊗ v_j` to `(-1)^j v_j ⊗ w`. -/
+$`L_0^- \otimes L_m^{\varepsilon} \simeq L_m^{\varepsilon} \otimes L_0^-`, sending $`w \otimes v_j`
+to $`(-1)^j v_j \otimes w`. -/
 def signTensorCommEquiv :
     Tensor ℂ (UqSl2 q) (LadderModule q 0 (-1)) (LadderModule q m ε) ≃ₗ[UqSl2 q]
       Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q 0 (-1)) :=
   (signTensorEquiv q m ε).trans (tensorSignEquiv q m ε).symm
 
-/-- `signTensorCommEquiv` sends `w ⊗ v_j` to `(-1)^j v_j ⊗ w`. -/
+/-- {name}`signTensorCommEquiv` sends $`w \otimes v_j` to $`(-1)^j v_j \otimes w`. -/
 @[simp]
 theorem signTensorCommEquiv_tmul_vec (j : ℤ) :
     signTensorCommEquiv q m ε (tmul ℂ (UqSl2 q) (vec q 0 (-1) 0) (vec q m ε j)) =
       (-1 : ℂ) ^ j • tmul ℂ (UqSl2 q) (vec q m ε j) (vec q 0 (-1) 0) := by
   simp [signTensorCommEquiv]
 
-/-- The inverse of `signTensorCommEquiv` sends `v_j ⊗ w` to `(-1)^j w ⊗ v_j`. -/
+/-- The inverse of {name}`signTensorCommEquiv` sends $`v_j \otimes w` to $`(-1)^j w \otimes v_j`. -/
 @[simp]
 theorem signTensorCommEquiv_symm_tmul_vec (j : ℤ) :
     (signTensorCommEquiv q m ε).symm (tmul ℂ (UqSl2 q) (vec q m ε j) (vec q 0 (-1) 0)) =
@@ -245,9 +263,10 @@ theorem signTensorCommEquiv_symm_tmul_vec (j : ℤ) :
     smul_smul, ← mul_zpow]
   simp
 
-/-- For `m ≥ 1` and `q ≠ ±1`, no module map `L_0^- ⊗ L_m^ε → L_m^ε ⊗ L_0^-` flips the tensor
-factors: the flip does not commute with `F`. Hence the alternating rescaling in
-`signTensorCommEquiv` cannot be dropped. -/
+/-- For $`m \ge 1` and $`q \ne \pm1`, no module map
+$`L_0^- \otimes L_m^{\varepsilon} \to L_m^{\varepsilon} \otimes L_0^-` flips the tensor factors: the
+flip does not commute with $`F`. Hence the alternating rescaling in {name}`signTensorCommEquiv`
+cannot be dropped. -/
 theorem not_exists_linearMap_tmul_eq_tmul (hq : q - q⁻¹ ≠ 0) (hm : 1 ≤ m) :
     ¬ ∃ φ : Tensor ℂ (UqSl2 q) (LadderModule q 0 (-1)) (LadderModule q m ε) →ₗ[UqSl2 q]
         Tensor ℂ (UqSl2 q) (LadderModule q m ε) (LadderModule q 0 (-1)),

@@ -6,18 +6,21 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RepresentationTheory.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A representation as a homomorphism to the invertible endomorphisms
 
-A representation `ρ` of a group `G` on a module `V` over `k` is also a group homomorphism
-`Representation.asGroupHom` from `G` to the group `(V →ₗ[k] V)ˣ` of invertible endomorphisms of
-`V`. This file collects basic facts about that homomorphism.
+A representation $`\rho` of a group $`G` on a module $`V` over $`k` is also a group homomorphism
+{name}`Representation.asGroupHom` from $`G` to the group $`\operatorname{End}_k(V)^\times` of
+invertible endomorphisms of $`V`. This file collects basic facts about that homomorphism.
 
 ## Main results
 
-* `Representation.asGroupHom_injective`: for a faithful representation the homomorphism to the
-  invertible endomorphisms is injective.
+* {forward}`Representation.asGroupHom_injective`: for a faithful representation the homomorphism to
+  the invertible endomorphisms is injective.
 -/
 
 public section

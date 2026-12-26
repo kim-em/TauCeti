@@ -26,7 +26,7 @@ $`T = K\langle\theta_i\rangle` modulo the radical $`J` of Lusztig's form for thi
 
 For $`i \ne j` and $`m = 1 - a_{ij}`, the quantum Serre element of $`T` is
 $`S_{ij} = \sum_{r + s = m} (-1)^r \theta_i^r \theta_j \theta_i^s`, with divided powers in $`q_i`;
-it is {name}`QuantizedEnvelopingAlgebra.serreSum` applied to $`D`, $`q`, {name}`FreeAlgebra.ι` $`K`, $`i` and $`j`. This file shows that every
+it is $`\operatorname{serreSum}(D, q, \iota_K, i, j)`. This file shows that every
 left skew derivative $`L_k` kills $`S_{ij}`, provided $`[m]_{q_i}! \ne 0`. Since $`S_{ij}` has no
 constant term and the common kernel of the $`L_k` modulo $`J` consists of the scalars, $`S_{ij}`
 lies in $`J`: the quantum Serre relations hold in $`f`. It also records how $`S_{ij}` transforms

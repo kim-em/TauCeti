@@ -10,26 +10,34 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.GreenT
 import TauCeti.Data.Nat.Choose.Basic
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Card
 
+set_option doc.verso true
+
 /-!
 # Degree formulas for parabolic products of Green's cuspidal functions
 
-For a finite field `k` with `q = |k|`, a field extension `K / k`, and `T : MulChar K ℂ`, Green's
-cuspidal function `τ_P = TauCeti.HallAlgebra.greenTau T P` of an irreducible `P ∈ k[X]` of degree
-`d` with a root in `K` satisfies `τ_P(1_d) · (q^d - 1) · q^(d.choose 2) = |GL_d(k)|`. Inducting
-via parabolic index scaling (`TauCeti.HallAlgebra.mul_ofEnd_one_mul_natCard_GL`) over any multiset
-`s` of irreducible polynomials with roots in `K` gives Green's degree formula for `∏_{P ∈ s} τ_P`.
+For a finite field $`k` with $`q = |k|`, a field extension $`K / k`, and $`T`, a multiplicative
+character ({name}`MulChar`) from $`K` to $`\mathbb{C}`, Green's cuspidal function $`\tau_P`, that is
+{name}`TauCeti.HallAlgebra.greenTau` applied to $`T` and $`P` of an irreducible $`P \in k[X]` of
+degree $`d` with a root in $`K` satisfies
+$`\tau_P(1_d) \cdot (q^d - 1) \cdot q^{\binom{d}{2}} = |\operatorname{GL}_d(k)|`. Inducting via
+parabolic index scaling ({name}`TauCeti.HallAlgebra.mul_ofEnd_one_mul_natCard_GL`) over any multiset
+$`s` of irreducible polynomials with roots in $`K` gives Green's degree formula for
+$`\prod_{P \in s} \tau_P`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447 (degree formula for products of cuspidal functions).
 
 ## Provenance
 
-* Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026
-  Anthropic PBC), `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.mulMoebius_greenCuspidal_one_mul`,
-  `New.rankInner_greenTau_mul_mulMoebius`, `New.labelChar_degree_bounds`), generalized from
-  squarefree label polynomials to arbitrary multisets of irreducible polynomials with roots in `K`.
+* Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic
+  PBC),
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  (the source's lemma on the Möbius product of the cuspidal function at the identity, the source's
+  lemma on the rank inner product of the Green function with the Möbius product, the source's lemma
+  bounding the degrees of label characters), generalized from squarefree label polynomials to
+  arbitrary multisets of irreducible polynomials with roots in $`K`.
 -/
 
 public section
@@ -43,8 +51,9 @@ open TauCeti.SimilarityClass
 
 variable {k : Type*} [Field k] [Finite k] {K : Type*} [Field K] [Algebra k K]
 
-/-- Green's cuspidal function `τ_P` of an irreducible polynomial `P ∈ k[X]` of degree `d` with a
-root in `K` satisfies `τ_P(1_d) · (|k| ^ d - 1) · |k| ^ d.choose 2 = |GL_d(k)|`. -/
+/-- Green's cuspidal function $`\tau_P` of an irreducible polynomial $`P \in k[X]` of degree $`d`
+with a root in {lean}`K` satisfies
+$`\tau_P(1_d) \cdot (|k|^d - 1) \cdot |k|^{\binom{d}{2}} = |\operatorname{GL}_d(k)|`. -/
 theorem greenTau_ofEnd_one_mul (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible P)
     {x : K} (hx : Polynomial.aeval x P = 0) :
     greenTau T P (ofEnd (1 : Module.End k (Fin P.natDegree → k))) *
@@ -73,10 +82,11 @@ theorem greenTau_ofEnd_one_mul (T : MulChar K ℂ) {P : k[X]} (hP : Irreducible 
         rw [moebius_ofEnd_one, Module.finrank_fin_fun]; ring
     _ = Nat.card (GL (Fin P.natDegree) k) := h1
 
-/-- Green's degree formula for a parabolic induction product of Green's cuspidal functions `τ_P`:
-for any multiset `s` of irreducible polynomials in `k[X]` with roots in `K` and total degree
-`r = ∑_{P ∈ s} deg P`,
-`(∏_{P ∈ s} τ_P)(1_r) · |k| ^ r.choose 2 · ∏_{P ∈ s} (|k| ^ deg P - 1) = |GL_r(k)|`. -/
+/-- Green's degree formula for a parabolic induction product of Green's cuspidal functions
+$`\tau_P`: for any multiset {lean}`s` of irreducible polynomials in $`k[X]` with roots in {lean}`K`
+and total degree $`r = \sum_{P \in s} \deg P`,
+$`\left(\prod_{P \in s} \tau_P\right)(1_r) \cdot |k|^{\binom{r}{2}} \cdot \prod_{P \in s} (|k|^{\deg P} - 1) = |\operatorname{GL}_r(k)|`.
+-/
 theorem prod_greenTau_ofEnd_one_mul (T : MulChar K ℂ) (s : Multiset k[X])
     (hs : ∀ P ∈ s, Irreducible P ∧ ∃ x : K, Polynomial.aeval x P = 0) :
     (s.map (greenTau T)).prod

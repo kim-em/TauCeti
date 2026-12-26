@@ -14,29 +14,32 @@ import TauCeti.Algebra.Polynomial.Roots
 import TauCeti.GroupTheory.Perm.Cycle.Enumeration
 import TauCeti.GroupTheory.Perm.Cycle.RootsOfUnity
 import TauCeti.LinearAlgebra.Pi.CycleCoordinates
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifted characteristic roots of a weighted coordinate permutation
 
-For a finite-order operator on a space of functions over a field containing enough `m`-th roots
+For a finite-order operator on a space of functions over a field containing enough $`m`-th roots
 of unity, its permutation of the coordinates gives a product decomposition by cycles. On a
 nontrivial cycle, a diagonal linear equivalence conjugates the operator to a nontrivial root of
 unity times itself. The lifted characteristic-root sum for that cycle consequently vanishes.
 
 This is the eigenvalue calculation behind the induction formula for Brauer characters: in the
-right-coset coordinates of an induced module, an element `g` permutes the cosets and acts on each
-coordinate by an element of the subgroup, and only the cosets fixed by `g` contribute to its
+right-coset coordinates of an induced module, an element $`g` permutes the cosets and acts on each
+coordinate by an element of the subgroup, and only the cosets fixed by $`g` contribute to its
 Brauer character.
 
 ## Main results
 
-* `TauCeti.sum_map_rootsOfUnityLift_roots_charpoly_eq_sum_ite_of_weightedPerm`: for
-  `f v x = A x (v (p x))` with `f ^ m = 1`, the sum of the lifted characteristic roots of `f` is
-  the sum, over the fixed points `x` of `p`, of the lifted characteristic-root sums of `A x`.
+* {forward}`TauCeti.sum_map_rootsOfUnityLift_roots_charpoly_eq_sum_ite_of_weightedPerm`: for
+  $`f(v)(x) = A(x)(v(p(x)))` with $`f^m = 1`, the sum of the lifted characteristic roots of $`f` is
+  the sum, over the fixed points $`x` of $`p`, of the lifted characteristic-root sums of $`A(x)`.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, 2016, §10.1, p. 170, and
+* P. Webb, _A Course in Finite Group Representation Theory_, 2016, §10.1, p. 170, and
   Proposition 10.1.3, pp. 170–171.
 -/
 

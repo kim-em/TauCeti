@@ -7,45 +7,54 @@ module
 
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Cuspidal.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.HarishChandra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Harish-Chandra recursion for Green's cuspidal functions
 
-Let `k` be a finite field, `K` an extension field of `k`, and `η : K → ℂ`. In the Hall algebra
-`TauCeti.HallAlgebra k`, Green's cuspidal function `C_η = TauCeti.HallAlgebra.greenCuspidal K η`
-vanishes in rank `0` and satisfies `C_η ∗ 𝟙 = -β_η`
-(`TauCeti.HallAlgebra.greenCuspidal_mul_constOne`), where `β_η = eigenvalueSum K η` is the
-eigenvalue sum.
+Let $`k` be a finite field, $`K` an extension field of $`k`, and $`\eta : K \to \mathbb{C}`. In the
+Hall algebra {name}`TauCeti.HallAlgebra` $`k`, Green's cuspidal function $`C_{\eta} = `
+{name}`TauCeti.HallAlgebra.greenCuspidal` applied to $`K` and $`\eta` vanishes in rank $`0` and
+satisfies $`C_{\eta} * 𝟙 = -\beta_{\eta}` ({name}`TauCeti.HallAlgebra.greenCuspidal_mul_constOne`),
+where $`\beta_{\eta} = \operatorname{eigenvalueSum}(K, \eta)` is the eigenvalue sum.
 
-Restricting this identity to `GL_n(k)` via `toClassFunction_mul_eq_sum_harishChandraIndFin`
-expresses `β_η|_{GL_n(k)}` as the negative of the Harish-Chandra sum
-`∑_{1 ≤ a ≤ n} harishChandraIndFin a (C_η|_{GL_a(k)}) 1`. Since `𝟙` is a unit in `HallAlgebra k`
-(`TauCeti.HallAlgebra.isUnit_constOne`), its image under `toClassFunctionRingHom` cancels in
-`GLClassFunctionSeq k`, uniquely characterizing `-C_η|_{GL_n(k)}` among all sequences of class
-functions on `GL_n(k)` (`n ≥ 1`) satisfying the same Harish-Chandra recursion. This uniqueness
-statement is the tool for identifying `C_η|_{GL_n(k)}` with minus a Deligne–Lusztig character of a
-Coxeter torus once that character is shown to satisfy the same recursion.
+Restricting this identity to $`\operatorname{GL}_n(k)` via
+{name (full := TauCeti.HallAlgebra.toClassFunction_mul_eq_sum_harishChandraIndFin)}`toClassFunction_mul_eq_sum_harishChandraIndFin`
+expresses $`\beta_{\eta}|_{\operatorname{GL}_n(k)}` as the negative of the Harish-Chandra sum
+$`\sum_{1 \le a \le n} \operatorname{harishChandraIndFin}(a, C_{\eta}|_{\operatorname{GL}_a(k)}, 1)`.
+Since $`𝟙` is a unit in {name}`TauCeti.HallAlgebra` $`k`
+({name}`TauCeti.HallAlgebra.isUnit_constOne`), its image under
+{name (full := TauCeti.HallAlgebra.toClassFunctionRingHom)}`toClassFunctionRingHom` cancels in
+{name}`TauCeti.HallAlgebra.GLClassFunctionSeq` $`k`, uniquely characterizing
+$`-C_{\eta}|_{\operatorname{GL}_n(k)}` among all sequences of class functions on
+$`\operatorname{GL}_n(k)` ($`n \ge 1`) satisfying the same Harish-Chandra recursion. This uniqueness
+statement is the tool for identifying $`C_{\eta}|_{\operatorname{GL}_n(k)}` with minus a
+Deligne–Lusztig character of a Coxeter torus once that character is shown to satisfy the same
+recursion.
 
 ## Main results
 
-* `TauCeti.HallAlgebra.toClassFunction_eigenvalueSum_eq_neg_sum_harishChandraIndFin`:
-  `β_η|_{GL_n(k)} = -∑_{1 ≤ a ≤ n} harishChandraIndFin a (C_η|_{GL_a(k)}) 1`.
-* `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_eq_neg_of_sum_harishChandraIndFin`: any
-  sequence of class functions `R` on `GL_{m+1}(k)` whose Harish-Chandra sums against `1` equal
-  `β_η|_{GL_n(k)}` satisfies `C_η|_{GL_{m+1}(k)} = -R m` for every `m`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_eigenvalueSum_eq_neg_sum_harishChandraIndFin`:
+  $`\beta_{\eta}|_{\operatorname{GL}_n(k)} = -\sum_{1 \le a \le n} \operatorname{harishChandraIndFin}(a, C_{\eta}|_{\operatorname{GL}_a(k)}, 1)`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_eq_neg_of_sum_harishChandraIndFin`:
+  any sequence of class functions $`R` on $`\operatorname{GL}_{m+1}(k)` whose Harish-Chandra sums
+  against $`1` equal $`\beta_{\eta}|_{\operatorname{GL}_n(k)}` satisfies
+  $`C_{\eta}|_{\operatorname{GL}_{m+1}(k)} = -R(m)` for every $`m`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447, Theorems 2, 12.
-* P. Deligne and G. Lusztig, *Representations of reductive groups over finite fields*, Ann. of
+* P. Deligne and G. Lusztig, _Representations of reductive groups over finite fields_, Ann. of
   Math. (2) 103 (1976), 103–161.
 
 ## Provenance
 
 Original formalization built on
-`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Cuspidal.Basic` and
-`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.HarishChandra`.
+{module}`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Cuspidal.Basic` and
+{module}`TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.HarishChandra`.
 -/
 
 public section
@@ -57,8 +66,10 @@ namespace TauCeti.HallAlgebra
 variable {k : Type*} [Field k]
 variable (K : Type*) [Field K] [Algebra k K]
 
-/-- Restricting `C_η ∗ 𝟙 = -β_η` to `GL (Fin n) k` writes `β_η|_{GL_n(k)}` as the negative of the
-Harish-Chandra sum `∑_{1 ≤ a ≤ n} harishChandraIndFin a (C_η|_{GL_a(k)}) 1`. -/
+/-- Restricting $`C_{\eta} * 𝟙 = -\beta_{\eta}` to {lean}`GL (Fin n) k` writes
+$`\beta_{\eta}|_{\operatorname{GL}_n(k)}` as the negative of the Harish-Chandra sum
+$`\sum_{1 \le a \le n} \operatorname{harishChandraIndFin}(a, C_{\eta}|_{\operatorname{GL}_a(k)}, 1)`.
+-/
 theorem toClassFunction_eigenvalueSum_eq_neg_sum_harishChandraIndFin [Fintype k] (η : K → ℂ)
     (n : ℕ) :
     (eigenvalueSum (k := k) K η).toClassFunction (Fin n) =
@@ -76,10 +87,11 @@ theorem toClassFunction_eigenvalueSum_eq_neg_sum_harishChandraIndFin [Fintype k]
   rw [hzero, harishChandraIndFin_zero_left, zero_add] at hmul
   simpa only [Fin.val_succ] using neg_eq_iff_eq_neg.mp hmul.symm
 
-/-- **Uniqueness of Green's cuspidal functions on `GL_n(k)` under Harish-Chandra recursion:**
-if `R m` (`m ≥ 0`) is a sequence of class functions on `GL (Fin (m + 1)) k` whose Harish-Chandra
-sums against the trivial character equal `β_η|_{GL_n(k)}` for every `n`, then
-`C_η|_{GL_{m+1}(k)} = -R m` for every `m`. -/
+/-- *Uniqueness of Green's cuspidal functions on $`\operatorname{GL}_n(k)` under Harish-Chandra
+recursion:* if {lean}`R m` ($`m \ge 0`) is a sequence of class functions on
+{lean}`GL (Fin (m + 1)) k` whose Harish-Chandra sums against the trivial character equal
+$`\beta_{\eta}|_{\operatorname{GL}_n(k)}` for every $`n`, then
+$`C_{\eta}|_{\operatorname{GL}_{m+1}(k)} = -R(m)` for every {lean}`m`. -/
 theorem toClassFunction_greenCuspidal_eq_neg_of_sum_harishChandraIndFin [Fintype k] (η : K → ℂ)
     (R : ∀ m : ℕ, ClassFunction ℂ (GL (Fin (m + 1)) k))
     (hR : ∀ n : ℕ,

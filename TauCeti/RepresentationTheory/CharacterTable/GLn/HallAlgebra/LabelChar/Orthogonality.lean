@@ -9,49 +9,60 @@ public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.GreenT
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.LabelChar.Basic
 
 import TauCeti.Algebra.Polynomial.Coeff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Adjoint action and orthonormality for Green's class functions `Ξ_c`
+# Adjoint action and orthonormality for Green's class functions $`\Xi_c`
 
-Let `k` be a finite field, `K` a field extension of `k`, and `T : MulChar K ℂ` a multiplicative
-character. This file proves the multiplication-adjoint and orthogonality properties of Green's
-class functions `Ξ_c = TauCeti.HallAlgebra.labelChar T c` in `TauCeti.HallAlgebra k`:
+Let $`k` be a finite field, $`K` a field extension of $`k`, and
+$`T : \operatorname{MulChar}(K, \mathbb{C})` a multiplicative character. This file proves the
+multiplication-adjoint and orthogonality properties of Green's class functions $`\Xi_c`, that is
+{name}`TauCeti.HallAlgebra.labelChar` applied to $`T` and $`c`, in {name}`TauCeti.HallAlgebra` over
+$`k`:
 
-* `TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_eq_zero`: for irreducible `P` with
-  `P(0) ≠ 0` and a root in `K`, and `T` injective on the `(|k|^{deg P} - 1)`-th roots of unity,
-  if `¬ P ∣ c` and `c(0) ≠ 0`, then `∂_{deg P, τ_P} Ξ_c = 0`.
-* `TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_pow_mul`: under the same hypotheses,
-  `∂_{deg P, τ_P} Ξ_{P ^ (m + 1) * c} = (m + 1 : ℂ) • Ξ_{P ^ m * c}` for every `m : ℕ`.
-* `TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_mul`: the `m = 0` specialization,
-  `∂_{deg P, τ_P} Ξ_{P * c} = Ξ_c`.
-* `TauCeti.HallAlgebra.mulAdjoint_rankPart_detChar_labelChar_eq_zero`: for a nonzero `a ∈ k`,
-  `T` injective on the `(|k| - 1)`-th roots of unity, and a character `χ : MulChar k ℂ` agreeing
-  with `T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`, if `c(a) ≠ 0` and `c(0) ≠ 0`, then
-  `∂_{1, (detChar χ)|_1} Ξ_c = 0`.
-* `TauCeti.HallAlgebra.rankInner_labelChar_mul_constOne`: if for every irreducible factor `P` of
-  `c`, `T` is injective on the `(|k|^{deg P} - 1)`-th roots of unity and `P` has a root in `K`,
-  and `c(0) ≠ 0`, `c(1) ≠ 0`, then `⟨Ξ_c, A ∗ 𝟙⟩_r = ⟨Ξ_c, A⟩_r` for every `r : ℕ` and
-  `A ∈ HallAlgebra k`.
-* `TauCeti.HallAlgebra.rankInner_labelChar_eq_ite_normalize`,
-  `TauCeti.HallAlgebra.rankInner_labelChar`: **orthonormality of `Ξ_c`** — if for every
-  irreducible factor `P` of `c`, `T` is injective on the `(|k|^{deg P} - 1)`-th roots of unity and
-  `P` has a root in `K`, `c, c' ∈ k[X]` have nonzero constant terms, and `c` is squarefree, then
-  `⟨Ξ_c, Ξ_{c'}⟩_{deg c}` is `1` if `normalize c = normalize c'` (or `c = c'` when `c, c'` are
-  monic) and `0` otherwise.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_eq_zero`: for irreducible $`P` with
+  $`P(0) \ne 0` and a root in $`K`, and $`T` injective on the $`(|k|^{\deg P} - 1)`-th roots of
+  unity, if $`\neg P \mid c` and $`c(0) \ne 0`, then $`\partial_{\deg P, \tau_P} \Xi_c = 0`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_pow_mul`: under the same hypotheses,
+  $`\partial_{\deg P, \tau_P} \Xi_{P^{m + 1} c} = (m + 1 : \mathbb{C}) \cdot \Xi_{P^m c}` for every
+  $`m : \mathbb{N}`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_mul`: the $`m = 0` specialization,
+  $`\partial_{\deg P, \tau_P} \Xi_{P c} = \Xi_c`.
+* {forward}`TauCeti.HallAlgebra.mulAdjoint_rankPart_detChar_labelChar_eq_zero`: for a nonzero
+  $`a \in k`, $`T` injective on the $`(|k| - 1)`-th roots of unity, and a character
+  $`\chi : \operatorname{MulChar}(k, \mathbb{C})` agreeing with {name}`MulChar.thetaChar` applied to
+  $`T`, $`|k| - 1` and $`\operatorname{algebraMap}_{k, K}(a)` on $`k`, if $`c(a) \ne 0` and
+  $`c(0) \ne 0`, then $`\partial_{1, (\operatorname{detChar} \chi)|_1} \Xi_c = 0`.
+* {forward}`TauCeti.HallAlgebra.rankInner_labelChar_mul_constOne`: if for every irreducible factor
+  $`P` of $`c`, $`T` is injective on the $`(|k|^{\deg P} - 1)`-th roots of unity and $`P` has a root
+  in $`K`, and $`c(0) \ne 0`, $`c(1) \ne 0`, then
+  $`\langle\Xi_c, A * 𝟙\rangle_r = \langle\Xi_c, A\rangle_r` for every $`r : \mathbb{N}` and
+  $`A` in {name}`TauCeti.HallAlgebra` $`k`.
+* {forward}`TauCeti.HallAlgebra.rankInner_labelChar_eq_ite_normalize`,
+  {forward}`TauCeti.HallAlgebra.rankInner_labelChar`: *orthonormality of $`\Xi_c`* — if for every
+  irreducible factor $`P` of $`c`, $`T` is injective on the $`(|k|^{\deg P} - 1)`-th roots of unity
+  and $`P` has a root in $`K`, $`c, c' \in k[X]` have nonzero constant terms, and $`c` is
+  squarefree, then $`\langle\Xi_c, \Xi_{c'}\rangle_{\deg c}` is $`1` if
+  $`\operatorname{normalize}(c) = \operatorname{normalize}(c')` (or $`c = c'` when $`c, c'` are
+  monic) and $`0` otherwise.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
-* Adapted from `src/Lib/LocalGL/Green/LabelCharacters.lean` in grh-lean
-  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC):
-  `New.skew_greenTau_labelChar_eq_zero`, `New.skew_detChar_labelChar_eq_zero`,
-  `New.rankInner_labelChar_mul_constOne`, and `New.rankInner_labelChar`, generalized by dropping
-  unnecessary `Monic`, `Squarefree`, `IsAlgClosed`, and equal-degree hypotheses where they are not
-  used.
+* Adapted from the file src/Lib/LocalGL/Green/LabelCharacters.lean in grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic PBC): the source's skew
+  version of {forward}`TauCeti.HallAlgebra.mulAdjoint_greenTau_labelChar_eq_zero`, the source's skew
+  version of {forward}`TauCeti.HallAlgebra.mulAdjoint_rankPart_detChar_labelChar_eq_zero`, the
+  source's version of {forward}`TauCeti.HallAlgebra.rankInner_labelChar_mul_constOne`, and the
+  source's version of {forward}`TauCeti.HallAlgebra.rankInner_labelChar`, generalized by dropping
+  unnecessary {name (full := Polynomial.Monic)}`Monic`, {name}`Squarefree`, {name}`IsAlgClosed`, and
+  equal-degree hypotheses where they are not used.
 -/
 
 public section
@@ -65,9 +76,10 @@ open TauCeti.SimilarityClass
 variable {k : Type*} [Field k] [Fintype k] [DecidableEq k] {K : Type*} [Field K] [Algebra k K]
   (T : MulChar K ℂ)
 
-/-- If `P` is an irreducible polynomial with `P(0) ≠ 0` and a root in `K`, `T` is injective on
-`{x | x ^ (|k| ^ deg P - 1) = 1}`, and `c` has nonzero constant term and is not divisible by `P`,
-then the multiplication adjoint `∂_{deg P, τ_P}` kills `Ξ_c`. -/
+/-- If {lean}`P` is an irreducible polynomial with $`P(0) \ne 0` and a root in {lean}`K`, {lean}`T`
+is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}`, and {lean}`c` has nonzero constant term and
+is not divisible by {lean}`P`, then the multiplication adjoint $`\partial_{\deg P, \tau_P}` kills
+$`\Xi_c`. -/
 theorem mulAdjoint_greenTau_labelChar_eq_zero {P c : k[X]}
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0)
@@ -81,9 +93,11 @@ theorem mulAdjoint_greenTau_labelChar_eq_zero {P c : k[X]}
   exact ⟨irreducible_of_normalized_factor Q hQ, coeff_zero_ne_zero_of_dvd hQdvd hc0,
     fun h ↦ hnd ((normalize_eq_normalize_iff.mp h).left.trans hQdvd)⟩
 
-/-- If `P` is an irreducible polynomial with `P(0) ≠ 0` and a root in `K`, `T` is injective on
-`{x | x ^ (|k| ^ deg P - 1) = 1}`, and `c` has nonzero constant term and is not divisible by `P`,
-then `∂_{deg P, τ_P} Ξ_{P ^ (m + 1) * c} = (m + 1 : ℂ) • Ξ_{P ^ m * c}` for every `m : ℕ`. -/
+/-- If {lean}`P` is an irreducible polynomial with $`P(0) \ne 0` and a root in {lean}`K`, {lean}`T`
+is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}`, and {lean}`c` has nonzero constant term and
+is not divisible by {lean}`P`, then
+$`\partial_{\deg P, \tau_P} \Xi_{P^{m + 1} c} = (m + 1 : \mathbb{C}) \cdot \Xi_{P^m c}` for every
+$`m : \mathbb{N}`. -/
 theorem mulAdjoint_greenTau_labelChar_pow_mul {P c : k[X]}
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0)
@@ -103,9 +117,9 @@ theorem mulAdjoint_greenTau_labelChar_pow_mul {P c : k[X]}
     labelChar_eq_greenTau T hP, ← Nat.cast_smul_eq_nsmul ℂ, Nat.cast_add, Nat.cast_one,
     smul_mul_assoc, mul_comm (labelChar T c)]
 
-/-- If `P` is an irreducible polynomial with `P(0) ≠ 0` and a root in `K`, `T` is injective on
-`{x | x ^ (|k| ^ deg P - 1) = 1}`, and `c` has nonzero constant term and is not divisible by `P`,
-then `∂_{deg P, τ_P} Ξ_{P * c} = Ξ_c`. -/
+/-- If {lean}`P` is an irreducible polynomial with $`P(0) \ne 0` and a root in {lean}`K`, {lean}`T`
+is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}`, and {lean}`c` has nonzero constant term and
+is not divisible by {lean}`P`, then $`\partial_{\deg P, \tau_P} \Xi_{P c} = \Xi_c`. -/
 theorem mulAdjoint_greenTau_labelChar_mul {P c : k[X]}
     (hT : Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
     (hP : Irreducible P) (hP0 : P.coeff 0 ≠ 0)
@@ -113,9 +127,10 @@ theorem mulAdjoint_greenTau_labelChar_mul {P c : k[X]}
     mulAdjoint P.natDegree (greenTau T P) (labelChar T (P * c)) = labelChar T c := by
   simpa using mulAdjoint_greenTau_labelChar_pow_mul T hT hP hP0 hPK hc0 hnd 0
 
-/-- If `a ≠ 0` is not a root of `c` (with `c(0) ≠ 0`), `T` is injective on
-`{x | x ^ (|k| - 1) = 1}`, and `χ : MulChar k ℂ` agrees with
-`T.thetaChar (|k| - 1) (algebraMap k K a)` on `k`, then `∂_{1, (detChar χ)|_1} Ξ_c = 0`. -/
+/-- If $`a \ne 0` is not a root of {lean}`c` (with $`c(0) \ne 0`), {lean}`T` is injective on
+$`\{x \mid x^{|k| - 1} = 1\}`, and {lean}`χ : MulChar k ℂ` agrees with {name}`MulChar.thetaChar`
+applied to $`T`, $`|k| - 1` and $`\operatorname{algebraMap}_{k, K}(a)` on {lean}`k`, then
+$`\partial_{1, (\operatorname{detChar} \chi)|_1} \Xi_c = 0`. -/
 theorem mulAdjoint_rankPart_detChar_labelChar_eq_zero {a : k} (ha : a ≠ 0) (χ : MulChar k ℂ)
     (hχ : ∀ x : k, χ x = T.thetaChar (Nat.card k - 1) (algebraMap k K a) (algebraMap k K x))
     (hT : Set.InjOn T {x | x ^ (Nat.card k - 1) = 1})
@@ -125,10 +140,11 @@ theorem mulAdjoint_rankPart_detChar_labelChar_eq_zero {a : k} (ha : a ≠ 0) (χ
   exact mulAdjoint_greenTau_labelChar_eq_zero T (by simpa using hT) (irreducible_X_sub_C a)
     (by simp [ha]) ⟨algebraMap k K a, by simp⟩ hc0 (mt dvd_iff_isRoot.mp h_eval)
 
-/-- If `c ∈ k[X]` has `c(0) ≠ 0`, `c(1) ≠ 0`, and for every irreducible factor `P` of `c`, `T` is
-injective on `{x | x ^ (|k| ^ deg P - 1) = 1}` and `P` has a root in `K` (for instance, `T` is
-injective on `Kˣ` and `K` is algebraically closed), then `⟨Ξ_c, A ∗ 𝟙⟩_r = ⟨Ξ_c, A⟩_r` for every
-`r : ℕ` and `A ∈ HallAlgebra k`. -/
+/-- If $`c \in k[X]` has $`c(0) \ne 0`, $`c(1) \ne 0`, and for every irreducible factor $`P` of
+{lean}`c`, {lean}`T` is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}` and $`P` has a root in
+{lean}`K` (for instance, {lean}`T` is injective on $`K^x` and {lean}`K` is algebraically closed),
+then $`\langle\Xi_c, A * 𝟙\rangle_r = \langle\Xi_c, A\rangle_r` for every $`r : \mathbb{N}` and
+$`A` in {name}`TauCeti.HallAlgebra` $`k`. -/
 theorem rankInner_labelChar_mul_constOne {c : k[X]}
     (hT : ∀ P : k[X], Irreducible P → P ∣ c →
       Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
@@ -150,10 +166,11 @@ theorem rankInner_labelChar_mul_constOne {c : k[X]}
     (fun P hP ↦ hcK P (irreducible_of_normalized_factor P hP) (dvd_of_mem_normalizedFactors hP))
     r A
 
-/-- **Orthonormality of Green's class functions `Ξ_c`.** Let `c, c' ∈ k[X]` be monic polynomials
-with nonzero constant terms, and assume `c` is squarefree and for every irreducible factor `P` of
-`c`, `T` is injective on `{x | x ^ (|k| ^ deg P - 1) = 1}` and `P` has a root in `K`. Then
-`⟨Ξ_c, Ξ_{c'}⟩_{deg c} = 1` if `c = c'` and `0` otherwise. -/
+/-- *Orthonormality of Green's class functions $`\Xi_c`.* Let $`c, c' \in k[X]` be monic polynomials
+with nonzero constant terms, and assume {lean}`c` is squarefree and for every irreducible factor
+$`P` of {lean}`c`, {lean}`T` is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}` and $`P` has a
+root in {lean}`K`. Then $`\langle\Xi_c, \Xi_{c'}\rangle_{\deg c} = 1` if $`c = c'` and $`0`
+otherwise. -/
 theorem rankInner_labelChar {c c' : k[X]}
     (hT : ∀ P : k[X], Irreducible P → P ∣ c →
       Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})
@@ -206,10 +223,11 @@ theorem rankInner_labelChar {c c' : k[X]}
         rw [mulAdjoint_greenTau_labelChar_eq_zero T hTP hP hP0 (hcK P hP (dvd_mul_right P d))
           hc'0 hPdvd, ite_eq_right fun h : P * d = c' ↦ hPdvd (h ▸ dvd_mul_right P d),
           rankInner_eq_zero_of_right _ fun _ _ ↦ zero_apply _]
-/-- **Orthonormality of Green's class functions `Ξ_c` up to associates.** Let `c, c' ∈ k[X]` have
-nonzero constant terms, and assume `c` is squarefree and for every irreducible factor `P` of `c`,
-`T` is injective on `{x | x ^ (|k| ^ deg P - 1) = 1}` and `P` has a root in `K`. Then
-`⟨Ξ_c, Ξ_{c'}⟩_{deg c} = 1` if `normalize c = normalize c'` and `0` otherwise. -/
+/-- *Orthonormality of Green's class functions $`\Xi_c` up to associates.* Let $`c, c' \in k[X]`
+have nonzero constant terms, and assume {lean}`c` is squarefree and for every irreducible factor
+$`P` of {lean}`c`, {lean}`T` is injective on $`\{x \mid x^{|k|^{\deg P} - 1} = 1\}` and $`P` has a
+root in {lean}`K`. Then $`\langle\Xi_c, \Xi_{c'}\rangle_{\deg c} = 1` if
+{lean}`normalize c = normalize c'` and $`0` otherwise. -/
 theorem rankInner_labelChar_eq_ite_normalize {c c' : k[X]}
     (hT : ∀ P : k[X], Irreducible P → P ∣ c →
       Set.InjOn T {x | x ^ (Nat.card k ^ P.natDegree - 1) = 1})

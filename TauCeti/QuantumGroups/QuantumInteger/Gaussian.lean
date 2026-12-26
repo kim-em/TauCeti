@@ -8,19 +8,23 @@ module
 public import TauCeti.QuantumGroups.QuantumInteger.Binomial
 public import TauCeti.RingTheory.Polynomial.GaussianBinomial.Basic
 import Mathlib.Tactic.FieldSimp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Gaussian and symmetric quantum binomial coefficients
 
-The Gaussian binomial coefficient `TauCeti.gaussianBinomial` is the non-symmetric normalization of
-the symmetric quantum binomial coefficient `TauCeti.quantumBinomial`: over a field,
-`[n k]_(q²) = q^(k (n-k)) [n choose k]_q` for `q ≠ 0`. Unlike the symmetric coefficient, the
-Gaussian coefficient needs neither inverses nor a square root of the parameter.
+The Gaussian binomial coefficient {name}`TauCeti.gaussianBinomial` is the non-symmetric
+normalization of the symmetric quantum binomial coefficient {name}`TauCeti.quantumBinomial`: over a
+field, $`\genfrac{[}{]}{0pt}{}{n}{k}_{q^2} = q^{k(n-k)} \binom{n}{k}_q` for $`q \ne 0`. Unlike the
+symmetric coefficient, the Gaussian coefficient needs neither inverses nor a square root of the
+parameter.
 
 ## Main results
 
-* `TauCeti.gaussianBinomial_sq`: the comparison of `TauCeti.gaussianBinomial` with
-  `TauCeti.quantumBinomial`.
+* {forward}`TauCeti.gaussianBinomial_sq`: the comparison of {name}`TauCeti.gaussianBinomial` with
+  {name}`TauCeti.quantumBinomial`.
 -/
 
 public section
@@ -28,7 +32,8 @@ public section
 namespace TauCeti
 
 /-- The Gaussian binomial coefficient is the non-symmetric normalization of the symmetric quantum
-binomial coefficient: `[n k]_(q²) = q^(k (n-k)) [n choose k]_q` for `q ≠ 0` in a field. -/
+binomial coefficient: $`\genfrac{[}{]}{0pt}{}{n}{k}_{q^2} = q^{k(n-k)} \binom{n}{k}_q` for
+$`q \ne 0` in a field. -/
 theorem gaussianBinomial_sq {K : Type*} [Field K] {q : K} (hq : q ≠ 0) (n k : ℕ) :
     gaussianBinomial (q ^ 2) n k = q ^ (k * (n - k)) * quantumBinomial q n k := by
   induction n generalizing k with

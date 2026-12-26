@@ -11,18 +11,20 @@ public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Generator
 public import TauCeti.QuantumGroups.QuantumInteger.Basic
 public import TauCeti.RingTheory.GradedAlgebra.Generators
 
+set_option doc.verso true
+
 /-!
 # The full torus action on Lusztig's half
 
-For a Cartan datum and a nonzero parameter `q`, the full toral lattice `Y` acts on the half
-algebra by sending `θᵢ` to `q^⟨αᵢ,y⟩ θᵢ`. The action descends from the free algebra by diagonal
-scaling. It acts by the weight character on each word span of fixed multidegree, and the two
-skew derivatives transform by the character of the deleted simple root. At a generic parameter
-the kernel is the common annihilator of the simple roots in `Y`.
+For a Cartan datum and a nonzero parameter $`q`, the full toral lattice $`Y` acts on the half
+algebra by sending $`\theta_i` to $`q^{\langle \alpha_i, y\rangle} \theta_i`. The action descends
+from the free algebra by diagonal scaling. It acts by the weight character on each word span of
+fixed multidegree, and the two skew derivatives transform by the character of the deleted simple
+root. At a generic parameter the kernel is the common annihilator of the simple roots in $`Y`.
 
 ## References
 
-* G. Lusztig, *Introduction to Quantum Groups*, §1.2 and §3.1, for the radical quotient and
+* G. Lusztig, _Introduction to Quantum Groups_, §1.2 and §3.1, for the radical quotient and
   toral conjugation on the positive generators.
 -/
 
@@ -42,8 +44,9 @@ local notation "χ" => cartanBraiding D q
 local notation "hχ" => cartanBraiding_symm D q
 local notation "H" => Half χ hχ
 
-/-- The full toral lattice acts on the positive half by algebra automorphisms. The coefficients
-are `torusScale D q (-y)` because `torusScale` gives the conjugation on the negative generators. -/
+/-- The full toral lattice acts on the positive half by algebra automorphisms. The coefficients are
+$`\operatorname{torusScale}(D, q, -y)` because {name}`torusScale` gives the conjugation on the
+negative generators. -/
 def halfTorusAction : Multiplicative Y →* (H ≃ₐ[K] H) where
   toFun y := AlgEquiv.ofAlgHom
     (halfScale χ hχ (torusScale D q (-y.toAdd))) (halfScale χ hχ (torusScale D q y.toAdd))
@@ -74,7 +77,8 @@ theorem halfTorusAction_halfMk (y : Y) (x : FreeAlgebra K I) :
       halfMk χ hχ (FreeAlgebra.diagScale (torusScale D q (-y)) x) := by
   rw [← AlgEquiv.coe_toAlgHom, halfTorusAction_toAlgHom, halfScale_halfMk]
 
-/-- The action of `y` multiplies each simple generator by `q^⟨αᵢ,y⟩`. -/
+/-- The action of {lean}`y` multiplies each simple generator by $`q^{\langle \alpha_i, y\rangle}`.
+-/
 @[simp]
 theorem halfTorusAction_generator (y : Y) (i : I) :
     halfTorusAction D hq (Multiplicative.ofAdd y) (halfGenerator χ hχ i) =
@@ -88,7 +92,7 @@ theorem halfTorusAction_simpleTorus_toAlgHom (i : I) :
       halfScale χ hχ (χ i) := by
   rw [halfTorusAction_toAlgHom, torusScale_neg_simpleTorus]
 
-/-- The left skew derivative removes the toral weight of the `i`th simple root. -/
+/-- The left skew derivative removes the toral weight of the {lean}`i`th simple root. -/
 theorem halfRemove_halfTorusAction (y : Y) (i : I) (x : H) :
     halfRemove χ hχ i (halfTorusAction D hq (Multiplicative.ofAdd y) x) =
       q ^ D.pairing (D.root i) y • halfTorusAction D hq (Multiplicative.ofAdd y)
@@ -96,7 +100,7 @@ theorem halfRemove_halfTorusAction (y : Y) (i : I) (x : H) :
   simp only [← AlgEquiv.coe_toAlgHom, halfTorusAction_toAlgHom, halfRemove_halfScale,
     torusScale_apply, map_neg, neg_neg]
 
-/-- The right skew derivative removes the toral weight of the `i`th simple root. -/
+/-- The right skew derivative removes the toral weight of the {lean}`i`th simple root. -/
 theorem halfRemoveRight_halfTorusAction (y : Y) (i : I) (x : H) :
     halfRemoveRight χ hχ i (halfTorusAction D hq (Multiplicative.ofAdd y) x) =
       q ^ D.pairing (D.root i) y • halfTorusAction D hq (Multiplicative.ofAdd y)
@@ -104,7 +108,8 @@ theorem halfRemoveRight_halfTorusAction (y : Y) (i : I) (x : H) :
   simp only [← AlgEquiv.coe_toAlgHom, halfTorusAction_toAlgHom, halfRemoveRight_halfScale,
     torusScale_apply, map_neg, neg_neg]
 
-/-- On the span of words of multidegree `ν`, the torus acts by the character of `∑ᵢ νᵢ αᵢ`. -/
+/-- On the span of words of multidegree {lean}`ν`, the torus acts by the character of
+$`\sum_i \nu_i \alpha_i`. -/
 theorem halfTorusAction_of_mem_wordSpan (y : Y) {ν : I →₀ ℕ} {x : H}
     (hx : x ∈ GradedAlgebra.wordSpan K (halfGenerator χ hχ) (fun i => Finsupp.single i 1) ν) :
     halfTorusAction D hq (Multiplicative.ofAdd y) x =

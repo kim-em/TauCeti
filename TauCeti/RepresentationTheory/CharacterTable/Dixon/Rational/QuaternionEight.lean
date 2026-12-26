@@ -9,55 +9,61 @@ public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Centra
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.ClassData.Quaternion
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Quaternion
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Solver
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Dixon computation for the quaternion group of order eight
 
 This file runs the rational stage of the Dixon--Schneider character-table algorithm for
-`QuaternionGroup 2`.  Its five numbered conjugacy classes have sizes `[1, 1, 2, 2, 2]`.
-Reducing modulo the certified good prime `5`, the simultaneous eigenrow search returns exactly
-the reductions of the five rows displayed in `TauCeti.quaternionGroupTwoCentralCharacterTable`.
+{lean}`QuaternionGroup 2`. Its five numbered conjugacy classes have sizes $`[1, 1, 2, 2, 2]`.
+Reducing modulo the certified good prime $`5`, the simultaneous eigenrow search returns exactly the
+reductions of the five rows displayed in {forward}`TauCeti.quaternionGroupTwoCentralCharacterTable`.
 
-Each displayed row is checked against the computed structure constants, while the good-prime
-count theorem supplies completeness of the modular search.  Signed least representatives modulo
-`5` then recover the integral central-character rows.  The displayed candidate degrees and ordinary
-table are verified by the division-free conversion identity, the degree-square sum, and weighted
-row orthogonality.  The ordinary table is the same matrix as the table of `DihedralGroup 4`, the
+Each displayed row is checked against the computed structure constants, while the good-prime count
+theorem supplies completeness of the modular search. Signed least representatives modulo $`5` then
+recover the integral central-character rows. The displayed candidate degrees and ordinary table are
+verified by the division-free conversion identity, the degree-square sum, and weighted row
+orthogonality. The ordinary table is the same matrix as the table of {lean}`DihedralGroup 4`, the
 classical example of nonisomorphic groups with equal character tables.
 
 ## Main definitions
 
-* `TauCeti.quaternionGroupTwoCentralCharacterTable`: the five integral central-character rows.
-* `TauCeti.quaternionGroupTwoModularCentralRows`: their reductions modulo `5`.
-* `TauCeti.quaternionGroupTwoCharacterTable`: the displayed ordinary integral character table.
+* {forward}`TauCeti.quaternionGroupTwoCentralCharacterTable`: the five integral central-character
+  rows.
+* {forward}`TauCeti.quaternionGroupTwoModularCentralRows`: their reductions modulo $`5`.
+* {forward}`TauCeti.quaternionGroupTwoCharacterTable`: the displayed ordinary integral character
+  table.
 
 ## Main results
 
-* `TauCeti.quaternionGroupTwo_centralCharacterSearch`: the modular search returns exactly the
-  displayed reductions.
-* `TauCeti.quaternionGroupTwo_valMinAbs_centralCharacterTable`: signed least representatives lift
-  every modular entry to the displayed integer.
-* `TauCeti.quaternionGroupTwo_degree_mul_centralCharacterTable`: the division-free conversion to
-  the ordinary character table.
-* `TauCeti.isIntegerCharacterTableSpec_quaternionGroupTwo`: the exact integral certificate.
-* `TauCeti.integerCharacterTableChecker_quaternionGroupTwo`: the executable checker accepts the
-  displayed tables and degrees.
-* `TauCeti.isSome_dixonRationalCharacterTable_quaternionGroupTwo`: the assembled rational solver
-  succeeds on the certified prime.
-* `TauCeti.isCharacterTableSpec_quaternionGroupTwo`: the displayed ordinary table, cast to `ℂ`,
-  satisfies the character-table specification.
-* `TauCeti.irreducibleCharacters_quaternionGroupTwo`: the irreducible complex characters are the
-  rows of the displayed table.
+* {forward}`TauCeti.quaternionGroupTwo_centralCharacterSearch`: the modular search returns exactly
+  the displayed reductions.
+* {forward}`TauCeti.quaternionGroupTwo_valMinAbs_centralCharacterTable`: signed least
+  representatives lift every modular entry to the displayed integer.
+* {forward}`TauCeti.quaternionGroupTwo_degree_mul_centralCharacterTable`: the division-free
+  conversion to the ordinary character table.
+* {forward}`TauCeti.isIntegerCharacterTableSpec_quaternionGroupTwo`: the exact integral certificate.
+* {forward}`TauCeti.integerCharacterTableChecker_quaternionGroupTwo`: the executable checker accepts
+  the displayed tables and degrees.
+* {forward}`TauCeti.isSome_dixonRationalCharacterTable_quaternionGroupTwo`: the assembled rational
+  solver succeeds on the certified prime.
+* {forward}`TauCeti.isCharacterTableSpec_quaternionGroupTwo`: the displayed ordinary table, cast to
+  $`\mathbb{C}`, satisfies the character-table specification.
+* {forward}`TauCeti.irreducibleCharacters_quaternionGroupTwo`: the irreducible complex characters
+  are the rows of the displayed table.
 
 ## References
 
-* J. D. Dixon, *High speed computation of group characters*, Numerische Mathematik 10 (1967),
+* J. D. Dixon, _High speed computation of group characters_, Numerische Mathematik 10 (1967),
   446--450.
-* G. Schneider, *Dixon's character table algorithm revisited*, J. Symbolic Comput. 9 (1990),
+* G. Schneider, _Dixon's character table algorithm revisited_, J. Symbolic Comput. 9 (1990),
   601--606.
 * The formal template is
-  `TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Dihedral.Four`; this file and its
-  quaternion class-data and good-prime prerequisites adapt the corresponding dihedral development.
+  {module -checked}`TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Dihedral.Four`; this
+  file and its quaternion class-data and good-prime prerequisites adapt the corresponding dihedral
+  development.
 -/
 
 public section
@@ -71,9 +77,9 @@ local instance : Fact (Nat.Prime 5) := ⟨by decide⟩
 /-- The numbered conjugacy classes of the quaternion group of order eight. -/
 abbrev QuaternionGroupTwoClassIndex := Fin (quaternionClassData 2).numClasses
 
-/-- **The integral central-character table of the quaternion group of order eight.** Columns
-follow `TauCeti.quaternionClassData 2`: the identity, the central element of order two, and the
-three classes consisting of a pair of quaternion units. -/
+/-- *The integral central-character table of the quaternion group of order eight.* Columns follow
+{lean}`TauCeti.quaternionClassData 2`: the identity, the central element of order two, and the three
+classes consisting of a pair of quaternion units. -/
 def quaternionGroupTwoCentralCharacterTable :
     Matrix QuaternionGroupTwoClassIndex QuaternionGroupTwoClassIndex ℤ :=
   !![1,  1,  2,  2,  2;
@@ -94,7 +100,7 @@ theorem quaternionGroupTwoCentralCharacterTable_apply
          1, -1,  0,  0,  0] i j := by
   rfl
 
-/-- The five central-character rows reduced modulo the certified Dixon prime `5`. -/
+/-- The five central-character rows reduced modulo the certified Dixon prime $`5`. -/
 def quaternionGroupTwoModularCentralRows :
     Finset (QuaternionGroupTwoClassIndex → ZMod 5) :=
   (quaternionClassData 2).rowsOfMap (fun x : ℤ => (x : ZMod 5))
@@ -125,7 +131,7 @@ theorem isClassEigenrow_quaternionGroupTwoCentralCharacterTable
   ((quaternionClassData 2).isModularEigenrow_iff_isClassEigenrow _).mp
     (isModularEigenrow_quaternionGroupTwoCentralCharacterTable_int i)
 
-/-- Every displayed reduction is a simultaneous eigenrow over `ZMod 5`. -/
+/-- Every displayed reduction is a simultaneous eigenrow over {lean}`ZMod 5`. -/
 theorem isModularEigenrow_quaternionGroupTwoCentralCharacterTable_zmod
     (i : QuaternionGroupTwoClassIndex) :
     (quaternionClassData 2).IsModularEigenrow
@@ -140,8 +146,8 @@ theorem card_quaternionGroupTwoModularCentralRows :
     quaternionGroupTwoModularCentralRows.card = 5 := by
   decide
 
-/-- **The executable modular central-character search for `QuaternionGroup 2` returns precisely
-the five displayed reductions.** -/
+/-- *The executable modular central-character search for {lean}`QuaternionGroup 2` returns precisely
+the five displayed reductions.* -/
 theorem quaternionGroupTwo_centralCharacterSearch :
     (quaternionClassData 2).centralCharacterSearch (F := ZMod 5) =
       quaternionGroupTwoModularCentralRows := by
@@ -155,7 +161,7 @@ theorem quaternionGroupTwo_centralCharacterSearch :
   · simpa only [quaternionGroupTwoModularCentralRows, numClasses_quaternionClassData_two] using
       card_quaternionGroupTwoModularCentralRows
 
-/-- **Signed least representatives modulo `5` recover the integral central-character table.** -/
+/-- *Signed least representatives modulo $`5` recover the integral central-character table.* -/
 theorem quaternionGroupTwo_valMinAbs_centralCharacterTable
     (i j : QuaternionGroupTwoClassIndex) :
     ((quaternionGroupTwoCentralCharacterTable i j : ZMod 5)).valMinAbs =
@@ -164,8 +170,8 @@ theorem quaternionGroupTwo_valMinAbs_centralCharacterTable
   apply ZMod.valMinAbs_intCast_of_two_mul_natAbs_lt
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **The rational lift is exactly the displayed integral central-character table, up to row
-order.** -/
+/-- *The rational lift is exactly the displayed integral central-character table, up to row
+order.* -/
 theorem quaternionGroupTwo_liftedCentralRows :
     (quaternionClassData 2).liftedCentralRows 5 =
       Finset.univ.image fun i => quaternionGroupTwoCentralCharacterTable i := by
@@ -186,7 +192,7 @@ theorem quaternionGroupTwoCharacterDegrees_apply (i : QuaternionGroupTwoClassInd
     quaternionGroupTwoCharacterDegrees i = ![1, 1, 1, 1, 2] i := by
   rfl
 
-/-- **The displayed candidate integral character table for the quaternion group of order eight.**
+/-- *The displayed candidate integral character table for the quaternion group of order eight.*
 The results below verify its conversion from the displayed central-character table, degree-square
 sum, and weighted row orthogonality. -/
 def quaternionGroupTwoCharacterTable :
@@ -208,8 +214,9 @@ theorem quaternionGroupTwoCharacterTable_apply (i j : QuaternionGroupTwoClassInd
          2, -2,  0,  0,  0] i j := by
   rfl
 
-/-- **Division-free conversion from central characters to ordinary characters.** For every row
-`i` and numbered conjugacy class `j`, `degree i * omega i j = |K_j| * chi i j`. -/
+/-- *Division-free conversion from central characters to ordinary characters.* For every row
+{lean}`i` and numbered conjugacy class {lean}`j`,
+$`\operatorname{degree}(i) \cdot \omega(i, j) = |K_j| \cdot \chi(i, j)`. -/
 theorem quaternionGroupTwo_degree_mul_centralCharacterTable
     (i j : QuaternionGroupTwoClassIndex) :
     (quaternionGroupTwoCharacterDegrees i : ℤ) *
@@ -219,7 +226,7 @@ theorem quaternionGroupTwo_degree_mul_centralCharacterTable
     quaternionGroupTwoCentralCharacterTable_apply, quaternionGroupTwoCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- The displayed degrees are positive and divide the order of `QuaternionGroup 2`. -/
+/-- The displayed degrees are positive and divide the order of {lean}`QuaternionGroup 2`. -/
 theorem quaternionGroupTwo_characterDegrees_pos_and_dvd (i : QuaternionGroupTwoClassIndex) :
     0 < quaternionGroupTwoCharacterDegrees i ∧
       quaternionGroupTwoCharacterDegrees i ∣ Nat.card (QuaternionGroup 2) := by
@@ -243,8 +250,8 @@ theorem quaternionGroupTwo_characterTable_orthogonal (i j : QuaternionGroupTwoCl
   simp only [quaternionGroupTwoCharacterTable_apply]
   fin_cases i <;> fin_cases j <;> decide
 
-/-- **The rational Dixon output for the quaternion group of order eight has an exact
-character-table certificate.** The certificate assembles the integral class-algebra
+/-- *The rational Dixon output for the quaternion group of order eight has an exact
+character-table certificate.* The certificate assembles the integral class-algebra
 eigenvectors, character degrees, conversion identity, and weighted row orthogonality. -/
 theorem isIntegerCharacterTableSpec_quaternionGroupTwo :
     (quaternionClassData 2).IsIntegerCharacterTableSpec
@@ -263,7 +270,7 @@ theorem isIntegerCharacterTableSpec_quaternionGroupTwo :
     simpa only [Nat.card_eq_fintype_card, Nat.cast_ite, Nat.cast_zero] using
       quaternionGroupTwo_characterTable_orthogonal i j
 
-/-- The executable exact checker accepts the rational Dixon output for `QuaternionGroup 2`. -/
+/-- The executable exact checker accepts the rational Dixon output for {lean}`QuaternionGroup 2`. -/
 theorem integerCharacterTableChecker_quaternionGroupTwo :
     (quaternionClassData 2).integerCharacterTableChecker
       quaternionGroupTwoCentralCharacterTable quaternionGroupTwoCharacterTable
@@ -271,8 +278,8 @@ theorem integerCharacterTableChecker_quaternionGroupTwo :
   rw [(quaternionClassData 2).integerCharacterTableChecker_eq_true_iff]
   exact isIntegerCharacterTableSpec_quaternionGroupTwo
 
-/-- **The assembled rational Dixon--Schneider solver succeeds on the certified prime for
-`QuaternionGroup 2`.** -/
+/-- *The assembled rational Dixon--Schneider solver succeeds on the certified prime for
+{lean}`QuaternionGroup 2`.* -/
 theorem isSome_dixonRationalCharacterTable_quaternionGroupTwo :
     ((quaternionClassData 2).dixonRationalCharacterTable? 5).isSome = true := by
   rw [(quaternionClassData 2).isSome_dixonRationalCharacterTable_iff]
@@ -282,18 +289,20 @@ theorem isSome_dixonRationalCharacterTable_quaternionGroupTwo :
   rw [quaternionGroupTwo_liftedCentralRows]
   exact Finset.mem_image.mpr ⟨i, Finset.mem_univ i, rfl⟩
 
-/-- **The exact rational Dixon output for `QuaternionGroup 2`, cast to `ℂ`, satisfies the
-character-table specification.** Consequently it is the ordinary complex character table up to
-a row permutation. -/
+/-- *The exact rational Dixon output for {lean}`QuaternionGroup 2`, cast to $`\mathbb{C}`, satisfies
+the character-table specification.* Consequently it is the ordinary complex character table up to a
+row permutation. -/
 theorem isCharacterTableSpec_quaternionGroupTwo :
     IsCharacterTableSpec (QuaternionGroup 2)
       ((quaternionClassData 2).complexTableOfInteger quaternionGroupTwoCharacterTable) :=
   isIntegerCharacterTableSpec_quaternionGroupTwo.isCharacterTableSpec
 
-/-- **The irreducible characters of the quaternion group of order eight** are the five rows of
-the displayed table `TauCeti.quaternionGroupTwoCharacterTable`, read through the class numbering
-`(quaternionClassData 2).index`, whose classes have representatives `a 0`, `a 2`, `xa 2`, `a 3`
-and `xa 3`. -/
+/-- *The irreducible characters of the quaternion group of order eight* are the five rows of the
+displayed table {name}`TauCeti.quaternionGroupTwoCharacterTable`, read through the class numbering
+{lean}`(quaternionClassData 2).index`, whose classes have representatives
+{lean}`(QuaternionGroup.a 0 : QuaternionGroup 2)`,
+{lean}`(QuaternionGroup.a 2 : QuaternionGroup 2)`, $`\operatorname{xa}(2)`,
+{lean}`(QuaternionGroup.a 3 : QuaternionGroup 2)` and $`\operatorname{xa}(3)`. -/
 theorem irreducibleCharacters_quaternionGroupTwo :
     irreducibleCharacters ℂ (QuaternionGroup 2) = Set.range fun i g =>
       (quaternionGroupTwoCharacterTable i ((quaternionClassData 2).index g) : ℂ) :=

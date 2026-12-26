@@ -8,64 +8,76 @@ module
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.RepresentationTheory.CharacterTable.CentralIdempotent
 public import TauCeti.RepresentationTheory.CharacterTable.VirtualCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Central idempotents attached to class functions and irreducible characters
 
-To any class function `f : TauCeti.ClassFunction k G` on a finite group `G` over a field `k`,
-this file attaches the central group-algebra element
+To any class function $`f \in \operatorname{ClassFunction}(k, G)` on a finite group $`G` over a
+field $`k`, this file attaches the central group-algebra element
 
-`e_f = (|G|⁻¹ * f 1) • ∑_g f(g⁻¹) g`
+$`e_f = (|G|^{-1} f(1)) \cdot \sum_g f(g^{-1})\, g`
 
-(`TauCeti.Representation.classFunctionIdempotent` and its central counterpart
-`TauCeti.Representation.classFunctionIdempotentCenter`). Unlike
-`TauCeti.Representation.primitiveCentralIdempotent`, which takes a bundled representation `ρ`, this
-construction takes only the class function `f` itself, so it applies directly to families of
-characters indexed by algebraic data (such as Green's label characters `Ξ_c` on `GL_n(𝔽_q)`).
+({forward}`TauCeti.Representation.classFunctionIdempotent` and its central counterpart
+{forward}`TauCeti.Representation.classFunctionIdempotentCenter`). Unlike
+{name}`TauCeti.Representation.primitiveCentralIdempotent`, which takes a bundled representation
+$`\rho`, this construction takes only the class function $`f` itself, so it applies directly to
+families of characters indexed by algebraic data (such as Green's label characters $`\Xi_c` on
+$`\operatorname{GL}_n(\mathbb{F}_q)`).
 
-When `f = ClassFunction.ofCharacter ρ`, the element agrees with `primitiveCentralIdempotent ρ`;
-over `ℂ`, when `f` is a virtual character, `f g⁻¹ = star (f g)` recovers the Hermitian coefficient
-formula `(f 1 / |G|) * star (f g)`. Over an algebraically closed field `k` in which `|G|` is
-invertible, any family of class functions whose nonzero entries are distinct irreducible characters
-yields a family of pairwise orthogonal central idempotents.
+When $`f = \operatorname{ofCharacter}(\rho)`
+({name}`TauCeti.ClassFunction.ofCharacter`), the element agrees with
+$`\operatorname{primitiveCentralIdempotent}(\rho)`; over $`\mathbb{C}`, when $`f` is a virtual
+character, $`f(g^{-1}) = \operatorname{star}(f(g))` recovers the Hermitian coefficient formula
+$`(f(1) / |G|) \cdot \operatorname{star}(f(g))`. Over an algebraically closed field $`k` in which
+$`|G|` is invertible, any family of class functions whose nonzero entries are distinct irreducible
+characters yields a family of pairwise orthogonal central idempotents.
 
 ## Main definitions
 
-* `TauCeti.Representation.classFunctionIdempotentCenter`: the central element
-  `(|G|⁻¹ * f 1) • ∑_g f(g⁻¹) g` in `Subalgebra.center k k[G]` attached to a class function `f`.
-* `TauCeti.Representation.classFunctionIdempotent`: the same element in `k[G]`.
+* {forward}`TauCeti.Representation.classFunctionIdempotentCenter`: the central element
+  $`(|G|^{-1} f(1)) \cdot \sum_g f(g^{-1})\, g` in the center {name}`Subalgebra.center` of $`k[G]`
+  over $`k` attached to a class function $`f`.
+* {forward}`TauCeti.Representation.classFunctionIdempotent`: the same element in $`k[G]`.
 
 ## Main statements
 
-* `TauCeti.Representation.classFunctionIdempotentCenter_coe`,
-  `TauCeti.Representation.classFunctionIdempotent_mem_center`,
-  `TauCeti.Representation.classFunctionIdempotent_coeff`,
-  `TauCeti.Representation.classFunctionIdempotent_eq_sum`,
-  `TauCeti.Representation.classFunctionIdempotent_zero`,
-  `TauCeti.Representation.classFunctionIdempotentCenter_zero`: centrality, coefficient, sum, and
-  zero formulas.
-* `Representation.classFunctionIdempotent_ofCharacter`,
-  `Representation.classFunctionIdempotentCenter_ofCharacter`: agreement with
-  `TauCeti.Representation.primitiveCentralIdempotent` on representation characters.
-* `TauCeti.Representation.classFunctionIdempotent_coeff_of_mem_virtualCharacters`: over `ℂ`, the
-  coefficients of a virtual character's element are `(f 1 / |G|) * star (f g)`.
-* `TauCeti.Representation.classFunctionIdempotent_mul_classFunctionIdempotent`,
-  `TauCeti.Representation.isIdempotentElem_classFunctionIdempotent`,
-  `TauCeti.Representation.classFunctionIdempotent_ne_zero`: product law, idempotency, and
+* {forward}`TauCeti.Representation.classFunctionIdempotentCenter_coe`,
+  {forward}`TauCeti.Representation.classFunctionIdempotent_mem_center`,
+  {forward}`TauCeti.Representation.classFunctionIdempotent_coeff`,
+  {forward}`TauCeti.Representation.classFunctionIdempotent_eq_sum`,
+  {forward}`TauCeti.Representation.classFunctionIdempotent_zero`,
+  {forward}`TauCeti.Representation.classFunctionIdempotentCenter_zero`: centrality, coefficient,
+  sum, and zero formulas.
+* {forward}`Representation.classFunctionIdempotent_ofCharacter`,
+  {forward}`Representation.classFunctionIdempotentCenter_ofCharacter`: agreement with
+  {name}`TauCeti.Representation.primitiveCentralIdempotent` on representation characters.
+* {forward}`TauCeti.Representation.classFunctionIdempotent_coeff_of_mem_virtualCharacters`: over
+  $`\mathbb{C}`, the coefficients of a virtual character's element are
+  $`(f(1) / |G|) \cdot \operatorname{star}(f(g))`.
+* {forward}`TauCeti.Representation.classFunctionIdempotent_mul_classFunctionIdempotent`,
+  {forward}`TauCeti.Representation.isIdempotentElem_classFunctionIdempotent`,
+  {forward}`TauCeti.Representation.classFunctionIdempotent_ne_zero`: product law, idempotency, and
   nonvanishing for irreducible characters.
-* `TauCeti.Representation.orthogonalIdempotents_classFunctionIdempotent`,
-  `TauCeti.Representation.orthogonalIdempotents_classFunctionIdempotentCenter`: orthogonality for
-  families of class functions whose nonzero entries are distinct irreducible characters.
+* {forward}`TauCeti.Representation.orthogonalIdempotents_classFunctionIdempotent`,
+  {forward}`TauCeti.Representation.orthogonalIdempotents_classFunctionIdempotentCenter`:
+  orthogonality for families of class functions whose nonzero entries are distinct irreducible
+  characters.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-`src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.labelIdem`,
-`New.labelIdem_eq_primitiveCentralIdempotent`, `New.labelIdem_orthogonal`,
-`New.isClassFunction_labelIdem_coeff`), generalized from Green's label characters on `GL_n(k)` over
-`ℂ` to arbitrary class functions and irreducible-character families on any finite group `G` over a
-field `k`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), [src/Lib/LocalGL/Green/LabelCharacters.lean][LabelCharacters] (the source's label idempotent,
+its agreement with the primitive central idempotent, its orthogonality lemma,
+the class-function property of its coefficients), generalized from Green's label characters on
+$`\operatorname{GL}_n(k)` over $`\mathbb{C}` to arbitrary class functions and irreducible-character
+families on any finite group $`G` over a field $`k`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[LabelCharacters]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/LocalGL/Green/LabelCharacters.lean
 -/
 
 public section
@@ -83,18 +95,22 @@ section Basic
 variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G]
 
 open scoped Classical in
-/-- The central group-algebra element `(|G|⁻¹ * f 1) • ∑_g f(g⁻¹) g` attached to a class function
-`f : ClassFunction k G`, read as an element of `Subalgebra.center k k[G]`. -/
+/-- The central group-algebra element $`(|G|^{-1} f(1)) \cdot \sum_g f(g^{-1})\, g` attached to a
+class function {lean}`f : ClassFunction k G`, read as an element of
+{lean}`Subalgebra.center k k[G]`. -/
 noncomputable def classFunctionIdempotentCenter (f : ClassFunction k G) :
     Subalgebra.center k k[G] :=
   ((Nat.card G : k)⁻¹ * f.val 1) •
     ofConjClassesCenter (ClassFunction.toConjClasses (ClassFunction.invMap f))
 
-/-- The group-algebra element `(|G|⁻¹ * f 1) • ∑_g f(g⁻¹) g` attached to a class function `f`. -/
+/-- The group-algebra element $`(|G|^{-1} f(1)) \cdot \sum_g f(g^{-1})\, g` attached to a class
+function {lean}`f`.
+-/
 noncomputable def classFunctionIdempotent (f : ClassFunction k G) : k[G] :=
   classFunctionIdempotentCenter f
 
-/-- Coercing `classFunctionIdempotentCenter f` to `k[G]` yields `classFunctionIdempotent f`. -/
+/-- Coercing {lean}`classFunctionIdempotentCenter f` to $`k[G]` yields
+{lean}`classFunctionIdempotent f`. -/
 @[simp]
 theorem classFunctionIdempotentCenter_coe (f : ClassFunction k G) :
     (classFunctionIdempotentCenter f : k[G]) = classFunctionIdempotent f :=
@@ -105,14 +121,16 @@ theorem classFunctionIdempotent_mem_center (f : ClassFunction k G) :
     classFunctionIdempotent f ∈ Subalgebra.center k k[G] :=
   (classFunctionIdempotentCenter f).property
 
-/-- The coefficient of `g` in `classFunctionIdempotent f` is `|G|⁻¹ * f 1 * f g⁻¹`. -/
+/-- The coefficient of {lean}`g` in {lean}`classFunctionIdempotent f` is $`|G|^{-1} f(1) f(g^{-1})`.
+-/
 @[simp]
 theorem classFunctionIdempotent_coeff (f : ClassFunction k G) (g : G) :
     (classFunctionIdempotent f).coeff g = (Nat.card G : k)⁻¹ * f.val 1 * f.val g⁻¹ := by
   classical
   simp [classFunctionIdempotent, classFunctionIdempotentCenter, ClassFunction.invMap_apply]
 
-/-- Sum expansion `classFunctionIdempotent f = ∑ g, MonoidAlgebra.single g (|G|⁻¹ * f 1 * f g⁻¹)`.
+/-- Sum expansion
+{lean}`classFunctionIdempotent f = ∑ g, MonoidAlgebra.single g ((Nat.card G : k)⁻¹ * f.val 1 * f.val g⁻¹)`.
 -/
 theorem classFunctionIdempotent_eq_sum (f : ClassFunction k G) :
     classFunctionIdempotent f =
@@ -121,30 +139,30 @@ theorem classFunctionIdempotent_eq_sum (f : ClassFunction k G) :
   ext g
   simp [MonoidAlgebra.coeff_sum, sum_apply, Finsupp.single_apply]
 
-/-- The element attached to the zero class function is `0`. -/
+/-- The element attached to the zero class function is $`0`. -/
 @[simp]
 theorem classFunctionIdempotent_zero :
     classFunctionIdempotent (0 : ClassFunction k G) = 0 := by
   ext g
   simp
 
-/-- The central element attached to the zero class function is `0`. -/
+/-- The central element attached to the zero class function is $`0`. -/
 @[simp]
 theorem classFunctionIdempotentCenter_zero :
     classFunctionIdempotentCenter (0 : ClassFunction k G) = 0 := by
   apply Subtype.ext
   exact classFunctionIdempotent_zero
 
-/-- On the character of a representation `ρ`, `classFunctionIdempotent` agrees with
-`TauCeti.Representation.primitiveCentralIdempotent ρ`. -/
+/-- On the character of a representation {lean}`ρ`, {name}`classFunctionIdempotent` agrees with
+{lean}`TauCeti.Representation.primitiveCentralIdempotent ρ`. -/
 theorem _root_.Representation.classFunctionIdempotent_ofCharacter {V : Type w} [AddCommGroup V]
     [Module k V] (ρ : Representation k G V) :
     classFunctionIdempotent (ClassFunction.ofCharacter ρ) = primitiveCentralIdempotent ρ := by
   ext g
   simp [ClassFunction.ofCharacter_apply]
 
-/-- On the character of a representation `ρ`, `classFunctionIdempotentCenter` agrees with
-`TauCeti.Representation.primitiveCentralIdempotentCenter ρ`. -/
+/-- On the character of a representation {lean}`ρ`, {name}`classFunctionIdempotentCenter` agrees
+with {lean}`TauCeti.Representation.primitiveCentralIdempotentCenter ρ`. -/
 theorem _root_.Representation.classFunctionIdempotentCenter_ofCharacter {V : Type w}
     [AddCommGroup V] [Module k V] (ρ : Representation k G V) :
     classFunctionIdempotentCenter (ClassFunction.ofCharacter ρ) =
@@ -159,8 +177,8 @@ section Complex
 
 variable {G : Type v} [Group G] [Fintype G]
 
-/-- Over `ℂ`, for a virtual character `f`, the coefficient of `g` in `classFunctionIdempotent f`
-is `(f 1 / |G|) * star (f g)`. -/
+/-- Over $`\mathbb{C}`, for a virtual character {lean}`f`, the coefficient of {lean}`g` in
+{lean}`classFunctionIdempotent f` is $`(f(1) / |G|) \cdot \operatorname{star}(f(g))`. -/
 theorem classFunctionIdempotent_coeff_of_mem_virtualCharacters {f : ClassFunction ℂ G}
     (hf : (f : G → ℂ) ∈ virtualCharacters ℂ G) (g : G) :
     (classFunctionIdempotent f).coeff g = f.val 1 / Nat.card G * star (f.val g) := by
@@ -175,8 +193,9 @@ variable {k : Type u} {G : Type v} [Field k] [Group G] [Fintype G]
   [IsAlgClosed k] [Invertible (Nat.card G : k)]
 
 open scoped Classical in
-/-- **Product law for irreducible-character idempotents**: for `f₁, f₂ ∈ irreducibleCharacters k G`,
-`e_{f₁} * e_{f₂}` equals `e_{f₁}` when `f₁ = f₂` and `0` otherwise. -/
+/-- *Product law for irreducible-character idempotents*: for
+$`f_1, f_2 \in \operatorname{irreducibleCharacters}(k, G)`, $`e_{f_1} \cdot e_{f_2}` equals
+$`e_{f_1}` when $`f_1 = f_2` and $`0` otherwise. -/
 theorem classFunctionIdempotent_mul_classFunctionIdempotent {f₁ f₂ : ClassFunction k G}
     (hf₁ : (f₁ : G → k) ∈ irreducibleCharacters k G)
     (hf₂ : (f₂ : G → k) ∈ irreducibleCharacters k G) :
@@ -221,7 +240,7 @@ theorem classFunctionIdempotent_ne_zero {f : ClassFunction k G}
   exact primitiveCentralIdempotent_ne_zero ρ
 
 /-- Any family of class functions whose nonzero entries are pairwise distinct irreducible
-characters yields a family of orthogonal idempotents in `k[G]`. -/
+characters yields a family of orthogonal idempotents in $`k[G]`. -/
 theorem orthogonalIdempotents_classFunctionIdempotent {ι : Type*} {f : ι → ClassFunction k G}
     (hf : ∀ i, f i = 0 ∨ (f i : G → k) ∈ irreducibleCharacters k G)
     (hinj : ∀ i j, f i ≠ 0 → f i = f j → i = j) :
@@ -241,7 +260,7 @@ theorem orthogonalIdempotents_classFunctionIdempotent {ι : Type*} {f : ι → C
         rw [classFunctionIdempotent_mul_classFunctionIdempotent hi_irr hj_irr, ite_eq_right hne]
 
 /-- Any family of class functions whose nonzero entries are pairwise distinct irreducible
-characters yields a family of orthogonal idempotents in `Subalgebra.center k k[G]`. -/
+characters yields a family of orthogonal idempotents in {lean}`Subalgebra.center k k[G]`. -/
 theorem orthogonalIdempotents_classFunctionIdempotentCenter {ι : Type*} {f : ι → ClassFunction k G}
     (hf : ∀ i, f i = 0 ∨ (f i : G → k) ∈ irreducibleCharacters k G)
     (hinj : ∀ i j, f i ≠ 0 → f i = f j → i = j) :

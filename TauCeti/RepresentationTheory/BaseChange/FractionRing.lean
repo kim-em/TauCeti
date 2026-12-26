@@ -13,37 +13,40 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.Subrepresentation
 import Mathlib.RingTheory.Nakayama
 import TauCeti.RingTheory.Ideal.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Generic fibres of lattices over a discrete valuation ring
 
-Let `O` be a discrete valuation ring and `K` a fraction field of `O`. A
-torsion-free `O`-module `W` embeds in its generic fibre `K ⊗_O W` under
-`x ↦ 1 ⊗ x` (`Module.IsTorsionFree.mk_one_injective_of_isFractionRing`, in
-`TauCeti.Algebra.Module.Torsion.Localization`), and every vector of the
-generic fibre has a nonzero multiple in the image of `W`, and Mathlib's
+Let $`O` be a discrete valuation ring and $`K` a fraction field of $`O`. A
+torsion-free $`O`-module $`W` embeds in its generic fibre $`K \otimes_O W` under
+$`x \mapsto 1 \otimes x` ({name}`Module.IsTorsionFree.mk_one_injective_of_isFractionRing`, in
+{module}`TauCeti.Algebra.Module.Torsion.Localization`), and every vector of the
+generic fibre has a nonzero multiple in the image of $`W`, and Mathlib's
 lattice correspondence for submodules of a localization
-(`Submodule.localized'gi`) identifies every subspace of `K ⊗_O W` with the
-localization of its lattice in `W`.
+({name}`Submodule.localized'gi`) identifies every subspace of $`K \otimes_O W` with the
+localization of its lattice in $`W`.
 
-These two facts give a criterion for irreducibility after base change: if `ρ`
-is a representation of a monoid `H` on a nonzero finitely generated
-torsion-free `O`-module `W` such that every `H`-stable submodule of `W`
-reduces modulo a uniformizer to `0` or to all of `W`, then the base change of
-`ρ` to `K` is irreducible. This is the generic-fibre step in lifting simple
-modules from the residue field of `O` to a fraction field of `O`.
+These two facts give a criterion for irreducibility after base change: if $`\rho`
+is a representation of a monoid $`H` on a nonzero finitely generated
+torsion-free $`O`-module $`W` such that every $`H`-stable submodule of $`W`
+reduces modulo a uniformizer to $`0` or to all of $`W`, then the base change of
+$`\rho` to $`K` is irreducible. This is the generic-fibre step in lifting simple
+modules from the residue field of $`O` to a fraction field of $`O`.
 
 ## Main results
 
-* `Representation.isIrreducible_baseChange_of_isFractionRing`: a lattice whose
-  stable submodules all reduce to `0` or to everything has irreducible
+* {forward}`Representation.isIrreducible_baseChange_of_isFractionRing`: a lattice whose
+  stable submodules all reduce to $`0` or to everything has irreducible
   generic fibre.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, Graduate Texts in
+* J.-P. Serre, _Linear Representations of Finite Groups_, Graduate Texts in
   Mathematics 42, Springer (1977), Part III, §15.5 and §16.1.
-* P. Webb, *A Course in Finite Group Representation Theory*, Cambridge
+* P. Webb, _A Course in Finite Group Representation Theory_, Cambridge
   University Press (2016), §9.4.
 -/
 
@@ -58,10 +61,11 @@ variable {O : Type*} [CommRing O] [IsDomain O] [IsDiscreteValuationRing O] {H : 
   [Monoid H] {W : Type*} [AddCommGroup W] [Module O W] (K : Type*) [Field K] [Algebra O K]
   [IsFractionRing O K]
 
-/-- **A lattice with simple reduction has a simple generic fibre.** Let `ρ` be a representation of
-`H` on a nonzero finitely generated torsion-free module `W` over a discrete valuation ring `O`
-with uniformizer `ϖ`, such that every `H`-stable submodule of `W` reduces to `0` or to all of
-`W ⧸ ϖ W`. Then the base change of `ρ` to a fraction field `K` of `O` is irreducible. -/
+/-- *A lattice with simple reduction has a simple generic fibre.* Let {lean}`ρ` be a representation
+of {lean}`H` on a nonzero finitely generated torsion-free module {lean}`W` over a discrete valuation
+ring {lean}`O` with uniformizer {lean}`ϖ`, such that every {lean}`H`-stable submodule of {lean}`W`
+reduces to $`0` or to all of $`W / \varpi W`. Then the base change of {lean}`ρ` to a fraction field
+{lean}`K` of {lean}`O` is irreducible. -/
 theorem _root_.Representation.isIrreducible_baseChange_of_isFractionRing [Module.Finite O W]
     [Module.IsTorsionFree O W] [Nontrivial W] (ρ : Representation O H W) {ϖ : O}
     (hϖ : Irreducible ϖ)

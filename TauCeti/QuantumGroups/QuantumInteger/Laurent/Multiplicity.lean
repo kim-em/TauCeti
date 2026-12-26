@@ -6,21 +6,24 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.QuantumGroups.QuantumInteger.Laurent.Binomial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Shift multiplicities of symmetric quantum binomials
 
-The symmetric Laurent Gaussian coefficient `[n choose k]` is a sum of monomials indexed by
-`k`-element subsets of `{0, …, n-1}`. The subset `s` contributes the shift
-`2 * (∑ i ∈ s, i) - k * (n - 1)`, with subtraction in the integers. Consequently every Laurent
-coefficient is a nonnegative integer, counting subsets with the prescribed shift, and there
-are `n.choose k` summands counted with multiplicity.
+The symmetric Laurent Gaussian coefficient $`\begin{bmatrix} n \\ k \end{bmatrix}` is a sum of
+monomials indexed by $`k`-element subsets of $`\{0, \ldots, n-1\}`. The subset $`s` contributes the
+shift {forward_lean}`2 * (∑ i ∈ s, i) - k * (n - 1)`, with subtraction in the integers. Consequently
+every Laurent coefficient is a nonnegative integer, counting subsets with the prescribed shift, and
+there are {forward_lean}`Nat.choose n k` summands counted with multiplicity.
 
 This expansion turns the Laurent coefficients used in graded web decompositions into finite
 families of grading shifts. It uses the existing symmetric quantum binomial, so its variable
 is independent of any equivariant coefficient parameters.
 
-The normalization is that of J. C. Jantzen, *Lectures on Quantum Groups*, Chapter 0.
+The normalization is that of J. C. Jantzen, _Lectures on Quantum Groups_, Chapter 0.
 -/
 
 public section
@@ -31,8 +34,8 @@ open Finset LaurentPolynomial
 
 namespace TauCeti
 
-/-- The symmetric Laurent quantum binomial is the sum of the shifts indexed by `k`-element
-subsets of `range n`. All exponent arithmetic is in `ℤ`, including when `n = 0`. -/
+/-- The symmetric Laurent quantum binomial is the sum of the shifts indexed by {lean}`k`-element
+subsets of {lean}`range n`. All exponent arithmetic is in $`\mathbb{Z}`, including when $`n = 0`. -/
 theorem laurentQuantumBinomial_eq_sum_powersetCard (n k : ℕ) :
     laurentQuantumBinomial n k =
       ∑ s ∈ (range n).powersetCard k,
@@ -101,7 +104,7 @@ theorem coeff_laurentQuantumBinomial_ne_zero_iff (n k : ℕ) (d : ℤ) :
   simp only [Nat.cast_ne_zero, ne_eq, card_eq_zero, filter_eq_empty_iff]
   simp only [not_forall, not_not, exists_prop, mem_powersetCard, and_assoc]
 
-/-- There is an explicit finite family of shifts, with `n.choose k` members, whose monomials
+/-- There is an explicit finite family of shifts, with {lean}`n.choose k` members, whose monomials
 sum to the symmetric quantum binomial. Repeated exponents retain their multiplicity. -/
 theorem exists_shifts_laurentQuantumBinomial (n k : ℕ) :
     ∃ d : Fin (n.choose k) → ℤ,

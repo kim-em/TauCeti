@@ -8,50 +8,53 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.Dihedral.Three
 public import TauCeti.RepresentationTheory.CharacterTable.Dixon.Rational.SymmetricFour.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.FrobeniusSchur.TotallyOrthogonal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The symmetric groups `S₃` and `S₄` are totally orthogonal
+# The symmetric groups $`S_3` and $`S_4` are totally orthogonal
 
-Every irreducible complex representation of `S₃` and of `S₄` is orthogonal: its Frobenius-Schur
-indicator is `1`. By `TauCeti.card_squareRoot_one_eq_sum_characterDegree_iff` this is the
+Every irreducible complex representation of $`S_3` and of $`S_4` is orthogonal: its Frobenius-Schur
+indicator is $`1`. By {name}`TauCeti.card_squareRoot_one_eq_sum_characterDegree_iff` this is the
 numerical coincidence
 
-`#{g : g² = 1} = ∑_χ χ(1)`,
+$`\#\{g : g^2 = 1\} = \sum_{\chi} \chi(1)`,
 
-which is checked here on both groups. The square roots of `1` are counted by evaluation, and the
+which is checked here on both groups. The square roots of $`1` are counted by evaluation, and the
 character degrees are read off the certified character tables
-(`TauCeti.isIntegerCharacterTableSpec_dihedralGroupThree` and
-`TauCeti.isIntegerCharacterTableSpec_symmetricGroupFour`) through
-`TauCeti.ClassData.IsIntegerCharacterTableSpec.sum_characterDegree_eq_sum_degree`:
+({name}`TauCeti.isIntegerCharacterTableSpec_dihedralGroupThree` and
+{name}`TauCeti.isIntegerCharacterTableSpec_symmetricGroupFour`) through
+{name}`TauCeti.ClassData.IsIntegerCharacterTableSpec.sum_characterDegree_eq_sum_degree`:
 
-* `S₃`, realized as `DihedralGroup 3`, has the identity and three transpositions, and degrees
-  `1 + 1 + 2 = 4`;
-* `S₄ = Equiv.Perm (Fin 4)` has the identity, six transpositions and three double transpositions,
-  and degrees `1 + 1 + 2 + 3 + 3 = 10`.
+* $`S_3`, realized as {lean}`DihedralGroup 3`, has the identity and three transpositions, and
+  degrees $`1 + 1 + 2 = 4`;
+* {forward_lean}`S₄ = Equiv.Perm (Fin 4)` has the identity, six transpositions and three double
+  transpositions, and degrees $`1 + 1 + 2 + 3 + 3 = 10`.
 
 ## Main statements
 
-* `TauCeti.frobeniusSchurIndicatorRow_dihedralGroupThree_eq_one`: every row of the character table
-  of `S₃` has Frobenius-Schur indicator `1`.
-* `TauCeti.frobeniusSchurIndicatorRow_symmetricGroupFour_eq_one`: the same for `S₄`.
+* {forward}`TauCeti.frobeniusSchurIndicatorRow_dihedralGroupThree_eq_one`: every row of the
+  character table of $`S_3` has Frobenius-Schur indicator $`1`.
+* {forward}`TauCeti.frobeniusSchurIndicatorRow_symmetricGroupFour_eq_one`: the same for $`S_4`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42 (1977), §5.8 and §13.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42 (1977), §5.8 and §13.2.
 -/
 
 public section
 
 namespace TauCeti
 
-/-- `S₃`, realized as `DihedralGroup 3`, has four solutions of `g² = 1`: the identity and the three
-reflections. -/
+/-- $`S_3`, realized as {lean}`DihedralGroup 3`, has four solutions of $`g^2 = 1`: the identity and
+the three reflections. -/
 theorem card_squareRoot_one_dihedralGroupThree :
     Nat.card {g : DihedralGroup 3 // g * g = 1} = 4 := by
   rw [Nat.card_eq_fintype_card]
   decide
 
-/-- The character degrees of `S₃`, realized as `DihedralGroup 3`, sum to `4`. -/
+/-- The character degrees of $`S_3`, realized as {lean}`DihedralGroup 3`, sum to $`4`. -/
 @[simp]
 theorem sum_characterDegree_dihedralGroupThree :
     ∑ i, characterDegree ℂ (G := DihedralGroup 3) i = 4 := by
@@ -59,8 +62,8 @@ theorem sum_characterDegree_dihedralGroupThree :
   simp only [dihedralGroupThreeCharacterDegrees_apply]
   decide
 
-/-- **`S₃` is totally orthogonal**: every row of the character table of `DihedralGroup 3` has
-Frobenius-Schur indicator `1`. -/
+/-- *$`S_3` is totally orthogonal*: every row of the character table of {lean}`DihedralGroup 3` has
+Frobenius-Schur indicator $`1`. -/
 @[simp]
 theorem frobeniusSchurIndicatorRow_dihedralGroupThree_eq_one
     (i : Fin (Nat.card (ConjClasses (DihedralGroup 3)))) :
@@ -68,14 +71,14 @@ theorem frobeniusSchurIndicatorRow_dihedralGroupThree_eq_one
   (card_squareRoot_one_eq_sum_characterDegree_iff ℂ (DihedralGroup 3)).mp
     (by rw [card_squareRoot_one_dihedralGroupThree, sum_characterDegree_dihedralGroupThree]) i
 
-/-- `S₄` has ten solutions of `g² = 1`: the identity, the six transpositions and the three double
-transpositions. -/
+/-- $`S_4` has ten solutions of $`g^2 = 1`: the identity, the six transpositions and the three
+double transpositions. -/
 theorem card_squareRoot_one_symmetricGroupFour :
     Nat.card {g : Equiv.Perm (Fin 4) // g * g = 1} = 10 := by
   rw [Nat.card_eq_fintype_card]
   decide
 
-/-- The character degrees of `S₄` sum to `10`. -/
+/-- The character degrees of $`S_4` sum to $`10`. -/
 @[simp]
 theorem sum_characterDegree_symmetricGroupFour :
     ∑ i, characterDegree ℂ (G := Equiv.Perm (Fin 4)) i = 10 := by
@@ -83,8 +86,8 @@ theorem sum_characterDegree_symmetricGroupFour :
   simp only [symmetricGroupFourCharacterDegrees_apply]
   decide
 
-/-- **`S₄` is totally orthogonal**: every row of the character table of `Equiv.Perm (Fin 4)` has
-Frobenius-Schur indicator `1`. -/
+/-- *$`S_4` is totally orthogonal*: every row of the character table of {lean}`Equiv.Perm (Fin 4)`
+has Frobenius-Schur indicator $`1`. -/
 @[simp]
 theorem frobeniusSchurIndicatorRow_symmetricGroupFour_eq_one
     (i : Fin (Nat.card (ConjClasses (Equiv.Perm (Fin 4))))) :

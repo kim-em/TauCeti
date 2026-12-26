@@ -11,24 +11,29 @@ public import TauCeti.RepresentationTheory.CharacterTable.ClassFunction.Basic
 -- `Matrix.GeneralLinearGroup.diagonal`,
 -- `TauCeti.jordanGL` and `TauCeti.GL2NonSplitTorusHom` occur in its hypotheses.
 public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.NormalForm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Class functions on `GL₂(𝔽_q)` are determined by the four normal forms
+# Class functions on $`\operatorname{GL}_2(\mathbb{F}_q)` are determined by the four normal forms
 
-Over a finite field `F` with a supplied degree-`2` extension `E/F`, every element of `GL₂(F)` is
-conjugate to a central scalar, to a split semisimple `diag (a, b)` with `a ≠ b`, to a Jordan block
-`!![a, 1; 0, a]`, or to the matrix of multiplication by an element of `E` outside `F`
-(`TauCeti.exists_isConj_normalForm`).  A class function is constant on conjugacy classes, so two
-class functions agreeing on those four families are equal.
+Over a finite field $`F` with a supplied degree-$`2` extension $`E/F`, every element of
+$`\operatorname{GL}_2(F)` is conjugate to a central scalar, to a split semisimple
+$`\operatorname{diag}(a, b)` with $`a \ne b`, to a Jordan block {forward_lean}`!![a, 1; 0, a]`, or
+to the matrix of multiplication by an element of $`E` outside $`F`
+({name}`TauCeti.exists_isConj_normalForm`). A class function is constant on conjugacy classes, so
+two class functions agreeing on those four families are equal.
 
-This is the extensionality principle behind every row of the character table of `GL₂(𝔽_q)`: the
-character values there are computed at the four normal forms one family at a time, and this is
-what turns four such computations into an identity of class functions.
+This is the extensionality principle behind every row of the character table of
+$`\operatorname{GL}_2(\mathbb{F}_q)`: the character values there are computed at the four normal
+forms one family at a time, and this is what turns four such computations into an identity of class
+functions.
 
 ## Main results
 
-* `TauCeti.ClassFunction.ext_gl2NormalForm`: two class functions on `GL₂(F)` agreeing on
-  the four normal forms are equal.
+* {forward}`TauCeti.ClassFunction.ext_gl2NormalForm`: two class functions on
+  $`\operatorname{GL}_2(F)` agreeing on the four normal forms are equal.
 -/
 
 public section
@@ -41,10 +46,10 @@ namespace ClassFunction
 
 variable {F : Type*} [Field F] [Finite F] {k : Type*} [Semiring k]
 
-/-- **Two class functions on `GL₂(F)` that agree on the four normal forms are equal.**  `F` is a
-finite field and `E/F` a supplied degree-`2` extension, which is what makes the elliptic family
-available; the four hypotheses are read at the representatives of
-`TauCeti.exists_isConj_normalForm`. -/
+/-- *Two class functions on $`\operatorname{GL}_2(F)` that agree on the four normal forms are
+equal.* {lean}`F` is a finite field and $`E/F` a supplied degree-$`2` extension, which is what makes
+the elliptic family available; the four hypotheses are read at the representatives of
+{name}`TauCeti.exists_isConj_normalForm`. -/
 theorem ext_gl2NormalForm (E : Type*) [Field E] [Algebra F E]
     [Algebra.IsQuadraticExtension F E] {f₁ f₂ : ClassFunction k (GL (Fin 2) F)}
     (hscalar : ∀ a : Fˣ, f₁.val (Matrix.GeneralLinearGroup.scalar (Fin 2) a) =

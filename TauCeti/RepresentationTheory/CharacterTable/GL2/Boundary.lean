@@ -17,45 +17,51 @@ import TauCeti.RepresentationTheory.CharacterTable.Determined
 import Mathlib.Analysis.Complex.Polynomial.Basic
 -- Mathlib's character-norm criterion packages the irreducibility of the two constituents.
 import Mathlib.RepresentationTheory.FinGroupCharZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The boundary principal series of `GL₂` splits
+# The boundary principal series of $`\operatorname{GL}_2` splits
 
-For a finite field `F` and a multiplicative character `α : Fˣ → ℂˣ`, the principal series at
-the repeated parameter `(α, α)` is reducible. This file identifies its two constituents:
+For a finite field $`F` and a multiplicative character $`\alpha : F^x \to \mathbb{C}^x`, the
+principal series at the repeated parameter $`(\alpha, \alpha)` is reducible. This file identifies
+its two constituents:
 
-```text
+```
 Ind_B^GL₂(α ⊗ α) ≅ (α ∘ det) ⊕ ((α ∘ det) ⊗ St).
 ```
 
-The character identity is the projection formula for induction. The Borel character `α ⊗ α`
-is the restriction of the determinant character `α ∘ det`, so its induction is the product of
-that character with `Ind_B^GL₂(1)`. The latter is the permutation representation on the
-projective line and has character `1 + χ_St`. Distributing the determinant character gives the
-characters of `TauCeti.GL2Linear F α` and `TauCeti.GL2SteinbergTwist F α`. Character theory over
-`ℂ` then promotes this identity to an isomorphism of representations.
+The character identity is the projection formula for induction. The Borel character
+$`\alpha \otimes \alpha` is the restriction of the determinant character $`\alpha \circ \det`, so
+its induction is the product of that character with
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(1)`. The latter is the permutation representation on
+the projective line and has character $`1 + \chi_{\mathrm{St}}`. Distributing the determinant
+character gives the characters of {name}`TauCeti.GL2Linear` and
+{name}`TauCeti.GL2SteinbergTwist`, applied to $`F` and $`\alpha`. Character theory over
+$`\mathbb{C}` then promotes this identity to an isomorphism of representations.
 
-This splitting separates the two boundary families in the character table of `GL₂(F)`: the
-linear representations have dimension `1`, while their Steinberg twists have dimension
-`Fintype.card F`.
+This splitting separates the two boundary families in the character table of
+$`\operatorname{GL}_2(F)`: the linear representations have dimension $`1`, while their Steinberg
+twists have dimension {name}`Fintype.card` of $`F`.
 
 ## Main results
 
-* `TauCeti.character_GL2PrincipalSeries_self_eq_add`: its two character constituents are the
-  linear and Steinberg-twist characters.
-* `TauCeti.simple_GL2Steinberg` and `TauCeti.simple_GL2SteinbergTwist`: the Steinberg
-  representation and all its determinant twists are irreducible (for universe-small finite
-  fields); `TauCeti.character_GL2SteinbergTwist_mem_irreducibleCharacters` records that the
-  Steinberg twists are irreducible characters of `GL₂(F)`.
-* `TauCeti.nonempty_iso_GL2PrincipalSeries_self`: the boundary principal series is the biproduct
-  of those two representations.
+* {forward}`TauCeti.character_GL2PrincipalSeries_self_eq_add`: its two character constituents are
+  the linear and Steinberg-twist characters.
+* {forward}`TauCeti.simple_GL2Steinberg` and {forward}`TauCeti.simple_GL2SteinbergTwist`: the
+  Steinberg representation and all its determinant twists are irreducible (for universe-small finite
+  fields); {forward}`TauCeti.character_GL2SteinbergTwist_mem_irreducibleCharacters` records that the
+  Steinberg twists are irreducible characters of $`\operatorname{GL}_2(F)`.
+* {forward}`TauCeti.nonempty_iso_GL2PrincipalSeries_self`: the boundary principal series is the
+  biproduct of those two representations.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* J.-P. Serre, *Linear Representations of Finite Groups*, GTM 42, Chapter 7 — cited only for the
-  projection formula for induced characters, not for the `GL₂` decomposition itself, which is
-  Fulton–Harris above.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* J.-P. Serre, _Linear Representations of Finite Groups_, GTM 42, Chapter 7 — cited only for the
+  projection formula for induced characters, not for the $`\operatorname{GL}_2` decomposition
+  itself, which is Fulton–Harris above.
 -/
 
 public section
@@ -68,8 +74,8 @@ universe u
 
 variable (F : Type u) [Field F] [Fintype F]
 
-/-- **The repeated-parameter principal series has the sum of the linear and Steinberg-twist
-characters.** This is the character-theoretic two-constituent decomposition at the boundary of
+/-- *The repeated-parameter principal series has the sum of the linear and Steinberg-twist
+characters.* This is the character-theoretic two-constituent decomposition at the boundary of
 the principal series. -/
 @[simp]
 theorem character_GL2PrincipalSeries_self_eq_add (α : Fˣ →* ℂˣ) :
@@ -88,16 +94,16 @@ theorem character_GL2PrincipalSeries_self_eq_add (α : Fˣ →* ℂˣ) :
 /-! ### Irreducibility of the constituents
 
 Mathlib's character-norm criterion currently requires the coefficient field and the group in the
-same universe. Accordingly the two Steinberg packaging results below use `F : Type`. The
-representations, their splitting, and the irreducibility of the linear constituent all remain
+same universe. Accordingly the two Steinberg packaging results below use $`F` of type {lean}`Type`.
+The representations, their splitting, and the irreducibility of the linear constituent all remain
 universe-polymorphic. -/
 
 section SmallUniverse
 
 variable (F : Type) [Field F] [Fintype F]
 
-/-- **The Steinberg representation of `GL₂(F)` is irreducible** for a universe-small finite
-field `F`. -/
+/-- *The Steinberg representation of $`\operatorname{GL}_2(F)` is irreducible* for a universe-small
+finite field {lean}`F`. -/
 theorem simple_GL2Steinberg : Simple (GL2Steinberg F) := by
   classical
   apply (FDRep.simple_iff_char_is_norm_one (GL2Steinberg F)).mpr
@@ -108,8 +114,8 @@ theorem simple_GL2Steinberg : Simple (GL2Steinberg F) := by
   field_simp [hcard] at h
   simpa only [ClassFunction.ofFDRep_apply] using h
 
-/-- **Every determinant twist of the Steinberg representation is irreducible** for a
-universe-small finite field `F`. -/
+/-- *Every determinant twist of the Steinberg representation is irreducible* for a
+universe-small finite field {lean}`F`. -/
 theorem simple_GL2SteinbergTwist (α : Fˣ →* ℂˣ) : Simple (GL2SteinbergTwist F α) := by
   classical
   apply (FDRep.simple_iff_char_is_norm_one (GL2SteinbergTwist F α)).mpr
@@ -127,7 +133,7 @@ theorem simple_GL2SteinbergTwist (α : Fˣ →* ℂˣ) : Simple (GL2SteinbergTwi
           simp [mul_assoc, mul_left_comm]
     _ = Nat.card (GL (Fin 2) F) := h
 
-/-- **The Steinberg twists are irreducible characters of `GL₂(F)`.** -/
+/-- *The Steinberg twists are irreducible characters of $`\operatorname{GL}_2(F)`.* -/
 @[simp]
 theorem character_GL2SteinbergTwist_mem_irreducibleCharacters (α : Fˣ →* ℂˣ) :
     (GL2SteinbergTwist F α).character ∈ irreducibleCharacters ℂ (GL (Fin 2) F) :=
@@ -136,10 +142,10 @@ theorem character_GL2SteinbergTwist_mem_irreducibleCharacters (α : Fˣ →* ℂ
 
 end SmallUniverse
 
-/-- **The boundary principal series splits into its linear and Steinberg constituents.** For a
-multiplicative character `α : Fˣ → ℂˣ`,
-`Ind_B^GL₂(α ⊗ α)` is isomorphic to the biproduct of the determinant character `α ∘ det` and its
-Steinberg twist. -/
+/-- *The boundary principal series splits into its linear and Steinberg constituents.* For a
+multiplicative character $`\alpha : F^x \to \mathbb{C}^x`,
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \alpha)` is isomorphic to the biproduct
+of the determinant character $`\alpha \circ \det` and its Steinberg twist. -/
 theorem nonempty_iso_GL2PrincipalSeries_self (α : Fˣ →* ℂˣ) :
     Nonempty (GL2PrincipalSeries F α α ≅ GL2Linear F α ⊞ GL2SteinbergTwist F α) := by
   apply FDRep.nonempty_iso_of_character_eq

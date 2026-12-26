@@ -9,6 +9,9 @@ public import TauCeti.Analysis.Convex.Polyhedron.Chamber
 public import TauCeti.RepresentationTheory.Automorphic.PartialRegularization
 public import TauCeti.RepresentationTheory.Automorphic.VertexSum
 import TauCeti.LinearAlgebra.Basis.IndexEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant splitting of Arthur families
@@ -19,18 +22,18 @@ normal spaces. Each vertex contributes the determinant of addition on those spac
 times two reciprocal face denominators. Collecting all presentations of the same
 two faces gives a product of partial regularized sums.
 
-The measures on the normal spaces are taken inside the relative height space `V`.
-The members keep their full spectral parameter on the imaginary dual of `E`.
+The measures on the normal spaces are taken inside the relative height space $`V`.
+The members keep their full spectral parameter on the imaginary dual of $`E`.
 The proof combines the vertex formula
-`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_arthurVertexSum` with
-`Module.Basis.sum_splittingFaces` and
-`Module.Basis.arthurTheta_map_prodEquivOfIsCompl`. Continuity gives
-`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_splittingFaces`
+{name}`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_arthurVertexSum` with
+{name}`Module.Basis.sum_splittingFaces` and
+{name}`Module.Basis.arthurTheta_map_prodEquivOfIsCompl`. Continuity gives
+{forward}`TauCeti.ArthurFamily.IsCorootFamily.regularizedSum_mul_eq_sum_splittingFaces`
 at every parameter, including zero.
 
 ## References
 
-* James Arthur, *An Introduction to the Trace Formula*, Clay Mathematics Proceedings 4
+* James Arthur, _An Introduction to the Trace Formula_, Clay Mathematics Proceedings 4
   (2005), §17, Lemma 17.6 and (17.14), pp. 100–101.
 -/
 
@@ -105,10 +108,10 @@ variable {P F : Type*} {ι : P → Type*} [Fintype P] [∀ p, Fintype (ι p)]
 variable [FiniteDimensional ℝ V]
 
 open scoped Classical in
-/-- **Determinant splitting.** Translate by any `δ` making the chamber intersections simple,
-as provided by `TauCeti.exists_dual_forall_linearIndepOn_activeSet`. For pairwise disjoint
+/-- *Determinant splitting.* Translate by any {lean}`δ` making the chamber intersections simple,
+as provided by {name}`TauCeti.exists_dual_forall_linearIndepOn_activeSet`. For pairwise disjoint
 open chambers the regularized product splits over the resulting pairs of faces. The
-coefficient compares the fixed measure `μ` with the product of the two normal measures
+coefficient compares the fixed measure {lean}`μ` with the product of the two normal measures
 under addition. The identity includes zero and preserves the order of operator products. -/
 theorem regularizedSum_mul_eq_sum_splittingFaces [NormedRing F] [NormedAlgebra ℂ F]
     {c d : P → StrongDual ℝ E → F} (hc : IsCorootFamily b τ c) (hd : IsCorootFamily b τ d)

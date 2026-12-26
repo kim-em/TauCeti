@@ -9,40 +9,46 @@ public import TauCeti.RepresentationTheory.BaseChange
 public import TauCeti.RepresentationTheory.CharacterTable.IdempotentDecomposition
 import Mathlib.RingTheory.AlgebraTower
 import TauCeti.Algebra.MonoidAlgebra.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Primitive central idempotents of absolutely irreducible characters over any field
 
-For a representation `ρ` of a finite group `G` over any field `k`, with character `χ`, the element
+For a representation $`\rho` of a finite group $`G` over any field $`k`, with character $`\chi`, the
+element
 
-`e_χ = (χ(1) / |G|) ∑_g χ(g⁻¹) g`
+$`e_{\chi} = (\chi(1) / |G|) \sum_g \chi(g^{-1}) g`
 
-of `k[G]` is `TauCeti.Representation.primitiveCentralIdempotent ρ`. It is compatible with scalar
-extension: along any field extension `k → K` it maps to the element attached to the base change
-`K ⊗[k] ρ` (`Representation.mapRingHom_primitiveCentralIdempotent`).
+of $`k[G]` is $`\operatorname{primitiveCentralIdempotent}(\rho)`. It is compatible with scalar
+extension: along any field extension $`k \to K` it maps to the element attached to the base change
+$`K \otimes_{k} \rho` ({forward}`Representation.mapRingHom_primitiveCentralIdempotent`).
 
-So when `ρ` stays irreducible over an algebraically closed extension `K` of `k` (it is absolutely
-irreducible) and `|G|` is invertible in `k`, `e_χ` is the primitive central idempotent of
-`K ⊗[k] ρ` read in `k[G]`, and the identities proved over `K` descend to `k[G]`, the map
-`k[G] → K[G]` being injective: `e_χ` is a nonzero central idempotent, the elements attached to
-representations whose base changes are not isomorphic are orthogonal, and for a family of
-representations over `k` whose base changes form a complete list of irreducible representations
-over `K` (the case of a field `k` that splits `G`), they sum to `1`. Compatibility with scalar
-extension also lets `e_χ` be computed over a number field `F` and then mapped to a completion `F_v`
-of `F`, where it is the element attached to the base change of `ρ` to `F_v`.
+So when $`\rho` stays irreducible over an algebraically closed extension $`K` of $`k` (it is
+absolutely irreducible) and $`|G|` is invertible in $`k`, $`e_{\chi}` is the primitive central
+idempotent of $`K \otimes_{k} \rho` read in $`k[G]`, and the identities proved over $`K` descend to
+$`k[G]`, the map $`k[G] \to K[G]` being injective: $`e_{\chi}` is a nonzero central idempotent, the
+elements attached to representations whose base changes are not isomorphic are orthogonal, and for a
+family of representations over $`k` whose base changes form a complete list of irreducible
+representations over $`K` (the case of a field $`k` that splits $`G`), they sum to $`1`.
+Compatibility with scalar extension also lets $`e_{\chi}` be computed over a number field $`F` and
+then mapped to a completion $`F_v` of $`F`, where it is the element attached to the base change of
+$`\rho` to $`F_v`.
 
 ## Main results
 
-* `Representation.mapRingHom_primitiveCentralIdempotent`: compatibility with scalar extension.
-* `Representation.isIdempotentElem_primitiveCentralIdempotent_of_baseChange`,
-  `Representation.primitiveCentralIdempotent_ne_zero_of_baseChange`,
-  `Representation.primitiveCentralIdempotent_mul_primitiveCentralIdempotent_of_baseChange`,
-  `TauCeti.Representation.sum_primitiveCentralIdempotent_of_baseChange`: idempotence,
+* {forward}`Representation.mapRingHom_primitiveCentralIdempotent`: compatibility with scalar
+  extension.
+* {forward}`Representation.isIdempotentElem_primitiveCentralIdempotent_of_baseChange`,
+  {forward}`Representation.primitiveCentralIdempotent_ne_zero_of_baseChange`,
+  {forward}`Representation.primitiveCentralIdempotent_mul_primitiveCentralIdempotent_of_baseChange`,
+  {forward}`TauCeti.Representation.sum_primitiveCentralIdempotent_of_baseChange`: idempotence,
   nonvanishing, orthogonality and completeness for absolutely irreducible representations.
 
 ## References
 
-* P. Webb, *A Course in Finite Group Representation Theory*, 2016, Theorem 3.6.2, p. 42.
+* P. Webb, _A Course in Finite Group Representation Theory_, 2016, Theorem 3.6.2, p. 42.
 -/
 
 public section
@@ -57,8 +63,8 @@ variable {k : Type*} {G : Type*} [Field k] [Group G] [Fintype G]
 variable {V : Type*} [AddCommGroup V] [Module k V] (ρ : Representation k G V)
 variable (K : Type*) [Field K] [Algebra k K]
 
-/-- **Compatibility with scalar extension.** Along a field extension `k → K`, the element attached
-to `ρ` maps to the element attached to the base change `K ⊗[k] ρ`. -/
+/-- *Compatibility with scalar extension.* Along a field extension $`k \to K`, the element attached
+to {lean}`ρ` maps to the element attached to the base change $`K \otimes_{k} \rho`. -/
 @[simp]
 theorem mapRingHom_primitiveCentralIdempotent :
     MonoidAlgebra.mapRingHom G (algebraMap k K) (primitiveCentralIdempotent ρ) =
@@ -70,8 +76,9 @@ variable [IsAlgClosed K] [(ρ.baseChange K).IsIrreducible]
 variable [Invertible (Nat.card G : k)]
 
 include K in
-/-- **Idempotence.** If `|G|` is invertible in `k` and `ρ` stays irreducible over an algebraically
-closed extension of `k`, then `primitiveCentralIdempotent ρ` is idempotent. -/
+/-- *Idempotence.* If $`|G|` is invertible in {lean}`k` and {lean}`ρ` stays irreducible over an
+algebraically closed extension of {lean}`k`, then {lean}`primitiveCentralIdempotent ρ` is
+idempotent. -/
 theorem isIdempotentElem_primitiveCentralIdempotent_of_baseChange :
     IsIdempotentElem (primitiveCentralIdempotent ρ) := by
   let := IsScalarTower.invertibleAlgebraCoeNat (R := k) (A := K) (Nat.card G)
@@ -80,8 +87,8 @@ theorem isIdempotentElem_primitiveCentralIdempotent_of_baseChange :
   exact (isIdempotentElem_primitiveCentralIdempotent _).eq
 
 include K in
-/-- **Nonvanishing.** If `|G|` is invertible in `k` and `ρ` stays irreducible over an
-algebraically closed extension of `k`, then `primitiveCentralIdempotent ρ ≠ 0`. -/
+/-- *Nonvanishing.* If $`|G|` is invertible in {lean}`k` and {lean}`ρ` stays irreducible over an
+algebraically closed extension of {lean}`k`, then {lean}`primitiveCentralIdempotent ρ ≠ 0`. -/
 theorem primitiveCentralIdempotent_ne_zero_of_baseChange : primitiveCentralIdempotent ρ ≠ 0 := by
   let := IsScalarTower.invertibleAlgebraCoeNat (R := k) (A := K) (Nat.card G)
   intro h
@@ -89,9 +96,10 @@ theorem primitiveCentralIdempotent_ne_zero_of_baseChange : primitiveCentralIdemp
   rw [← mapRingHom_primitiveCentralIdempotent, h, map_zero]
 
 include K in
-/-- **Orthogonality.** If `|G|` is invertible in `k` and `ρ`, `σ` stay irreducible over an
-algebraically closed extension `K` of `k`, with `K ⊗[k] ρ` and `K ⊗[k] σ` not isomorphic, then
-the elements attached to `ρ` and `σ` are orthogonal. -/
+/-- *Orthogonality.* If $`|G|` is invertible in {lean}`k` and {lean}`ρ`, {lean}`σ` stay irreducible
+over an algebraically closed extension {lean}`K` of {lean}`k`, with $`K \otimes_{k} \rho` and
+$`K \otimes_{k} \sigma` not isomorphic, then the elements attached to {lean}`ρ` and {lean}`σ` are
+orthogonal. -/
 theorem primitiveCentralIdempotent_mul_primitiveCentralIdempotent_of_baseChange
     {W : Type*} [AddCommGroup W] [Module k W] (σ : Representation k G W)
     [(σ.baseChange K).IsIrreducible] (h : IsEmpty ((ρ.baseChange K).Equiv (σ.baseChange K))) :
@@ -119,11 +127,11 @@ variable {ι : Type*} [Fintype ι] {V : ι → Type w} [∀ i, AddCommGroup (V i
   (ρ : ∀ i, Representation k G (V i)) [∀ i, ((ρ i).baseChange K).IsIrreducible]
 
 include K in
-/-- **The elements attached to a complete list of absolutely irreducible representations form a
-complete family of orthogonal idempotents.** Let `ρ i` be representations over `k`, with `|G|`
-invertible in `k`, whose base changes to an algebraically closed extension `K` are irreducible,
-pairwise non-isomorphic and as many as the conjugacy classes of `G`: a complete list of the
-irreducible representations over `K`, all defined over `k`. -/
+/-- *The elements attached to a complete list of absolutely irreducible representations form a
+complete family of orthogonal idempotents.* Let $`\rho i` be representations over {lean}`k`, with
+$`|G|` invertible in {lean}`k`, whose base changes to an algebraically closed extension {lean}`K`
+are irreducible, pairwise non-isomorphic and as many as the conjugacy classes of {lean}`G`: a
+complete list of the irreducible representations over {lean}`K`, all defined over {lean}`k`. -/
 theorem completeOrthogonalIdempotents_primitiveCentralIdempotent_of_baseChange
     (hind : Pairwise fun i j ↦ IsEmpty (((ρ i).baseChange K).Equiv ((ρ j).baseChange K)))
     (hcard : Nat.card ι = Nat.card (ConjClasses G)) :
@@ -136,9 +144,9 @@ theorem completeOrthogonalIdempotents_primitiveCentralIdempotent_of_baseChange
     completeOrthogonalIdempotents_primitiveCentralIdempotent (fun i ↦ (ρ i).baseChange K) hind hcard
 
 include K in
-/-- **Completeness.** The elements attached to a complete list of absolutely irreducible
-representations, as in `completeOrthogonalIdempotents_primitiveCentralIdempotent_of_baseChange`,
-sum to `1`. -/
+/-- *Completeness.* The elements attached to a complete list of absolutely irreducible
+representations, as in
+{name}`completeOrthogonalIdempotents_primitiveCentralIdempotent_of_baseChange`, sum to $`1`. -/
 theorem sum_primitiveCentralIdempotent_of_baseChange
     (hind : Pairwise fun i j ↦ IsEmpty (((ρ i).baseChange K).Equiv ((ρ j).baseChange K)))
     (hcard : Nat.card ι = Nat.card (ConjClasses G)) :

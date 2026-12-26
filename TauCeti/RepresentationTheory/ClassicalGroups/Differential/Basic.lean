@@ -20,69 +20,79 @@ public import TauCeti.Algebra.Coalgebra.Comodule.MatrixCoefficient.FromMatrix
 public import TauCeti.Algebra.Lie.DirectSum
 import TauCeti.Algebra.Lie.UniversalEnveloping.Basic
 import TauCeti.RingTheory.FiniteType.Tensor.PointSeparation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The differential of a rational representation of `GL n ℂ`
+# The differential of a rational representation of $`\operatorname{GL} n \mathbb{C}`
 
-A rational representation `ρ` of `GL n ℂ` (`TauCeti.IsRationalRep`), whose matrix entries are
-polynomials in the entries of `g` divided by powers of `det g`, is the same thing as a
-representation of the algebraic group `GLₙ`: a comodule over its coordinate Hopf algebra `O(GLₙ)`.
-This file constructs that comodule, `TauCeti.IsRationalRep.comodule`, characterizes it as the
-unique comodule on which each invertible matrix `g` acts by `ρ g`, and differentiates it at the
-identity. Since the tangent Lie algebra of `GLₙ` is the matrix Lie algebra
-(`TauCeti.GeneralLinear.tangentLieEquivMatrix`), this gives the differential
+A rational representation $`\rho` of $`\operatorname{GL} n \mathbb{C}`
+({name}`TauCeti.IsRationalRep`), whose matrix entries are polynomials in the entries of $`g` divided
+by powers of $`\det g`, is the same thing as a representation of the algebraic group
+$`\operatorname{GL}_n`: a comodule over its coordinate Hopf algebra $`O(\operatorname{GL}_n)`. This
+file constructs that comodule, {forward}`TauCeti.IsRationalRep.comodule`, characterizes it as the
+unique comodule on which each invertible matrix $`g` acts by $`\rho g`, and differentiates it at the
+identity. Since the tangent Lie algebra of $`\operatorname{GL}_n` is the matrix Lie algebra
+({name}`TauCeti.GeneralLinear.tangentLieEquivMatrix`), this gives the differential
 
-`dρ : 𝔤𝔩ₙ(ℂ) →ₗ⁅ℂ⁆ End W`,
+$`d\rho`, a $`\mathbb{C}`-linear Lie algebra homomorphism from $`\mathfrak{gl}_n(\mathbb{C})` to
+$`\operatorname{End}(W)`,
 
-`TauCeti.IsRationalRep.differential`, a representation of the Lie algebra of `n × n` complex
-matrices. The construction is algebraic: it differentiates the matrix coefficients of `ρ`, viewed
-as elements of `O(GLₙ)`, at the identity, and needs no topology on `W`. On the standard
-representation `ℂⁿ` it is matrix multiplication (`TauCeti.IsRationalRep.differential_stdRep`).
+{forward}`TauCeti.IsRationalRep.differential`, a representation of the Lie algebra of $`n \times n`
+complex matrices. The construction is algebraic: it differentiates the matrix coefficients of
+$`\rho`, viewed as elements of $`O(\operatorname{GL}_n)`, at the identity, and needs no topology on
+$`W`. On the standard representation $`\mathbb{C}^n` it is matrix multiplication
+({forward}`TauCeti.IsRationalRep.differential_stdRep`).
 
-Because `GLₙ` is connected and `ℂ` is algebraically closed of characteristic zero, the differential
-loses nothing that the subspace and morphism structure of `ρ` sees: a subspace is
-`ρ`-invariant exactly when it is `dρ`-stable, a vector is `ρ`-fixed exactly when `dρ` kills it, and
-a linear map intertwines two rational representations exactly when it intertwines their
-differentials. These statements let the representation theory of the Lie algebra `𝔤𝔩ₙ` be applied
-to rational representations of the group, and conversely.
+Because $`\operatorname{GL}_n` is connected and $`\mathbb{C}` is algebraically closed of
+characteristic zero, the differential loses nothing that the subspace and morphism structure of
+$`\rho` sees: a subspace is $`\rho`-invariant exactly when it is $`d\rho`-stable, a vector is
+$`\rho`-fixed exactly when $`d\rho` kills it, and a linear map intertwines two rational
+representations exactly when it intertwines their differentials. These statements let the
+representation theory of the Lie algebra $`\mathfrak{gl}_n` be applied to rational representations
+of the group, and conversely.
 
 ## Main definitions
 
-* `TauCeti.IsRationalRep.comodule`: the `O(GLₙ)`-comodule of a rational representation.
-* `TauCeti.IsRationalRep.differential`: the differential of a rational representation, a Lie
-  algebra representation of `𝔤𝔩ₙ(ℂ)`.
+* {forward}`TauCeti.IsRationalRep.comodule`: the $`O(\operatorname{GL}_n)`-comodule of a rational
+  representation.
+* {forward}`TauCeti.IsRationalRep.differential`: the differential of a rational representation, a
+  Lie algebra representation of $`\mathfrak{gl}_n(\mathbb{C})`.
 
 ## Main results
 
-* `TauCeti.IsRationalRep.basePointsRepresentation_comodule`: each invertible matrix `g` acts on
-  the comodule by `ρ g`; `TauCeti.IsRationalRep.eq_comodule`: no other comodule structure does.
-* `TauCeti.IsRationalRep.differential_stdRep`: the standard representation differentiates to
-  matrix multiplication.
-* `TauCeti.IsRationalRep.mem_invtSubmodule_iff_forall_mem_invtSubmodule_differential`: the
-  invariant subspaces of `ρ` are the subspaces stable under `dρ`.
-* `TauCeti.IsRationalRep.isIrreducible_differential`: an irreducible rational representation is
-  irreducible for `𝔤𝔩ₙ`.
-* `TauCeti.IsRationalRep.mem_invariants_iff_forall_differential_apply_eq_zero`: the invariants of
-  `ρ` are the vectors killed by `dρ`.
-* `TauCeti.IsRationalRep.isIntertwiningMap_iff_forall_map_differential`: the intertwiners of two
-  rational representations are the intertwiners of their differentials.
-* `TauCeti.IsRationalRep.map_lift_differential_apply`: they also intertwine the actions of the
-  universal enveloping algebra `U(𝔤𝔩ₙ)`.
-* `TauCeti.IsRationalRep.lieModuleEquivOfEquiv`: an equivalence of rational representations is an
-  isomorphism of the differentiated `𝔤𝔩ₙ`-modules.
-* `TauCeti.IsRationalRep.differential_tprod`: the differential of a tensor product of rational
-  representations is the tensor product of their differentials, `dρ X ⊗ 1 + 1 ⊗ dσ X`.
-* `TauCeti.IsRationalRep.tprodLieModuleEquiv`: isomorphisms of `𝔤𝔩ₙ`-modules out of two
-  differentiated rational representations tensor to one out of their differentiated tensor
-  product.
-* `TauCeti.IsRationalRep.differential_directSum` and
-  `TauCeti.IsRationalRep.directSumLieModuleEquiv`: the same for finite direct sums.
+* {forward}`TauCeti.IsRationalRep.basePointsRepresentation_comodule`: each invertible matrix $`g`
+  acts on the comodule by $`\rho g`; {forward}`TauCeti.IsRationalRep.eq_comodule`: no other comodule
+  structure does.
+* {forward}`TauCeti.IsRationalRep.differential_stdRep`: the standard representation differentiates
+  to matrix multiplication.
+* {forward}`TauCeti.IsRationalRep.mem_invtSubmodule_iff_forall_mem_invtSubmodule_differential`: the
+  invariant subspaces of $`\rho` are the subspaces stable under $`d\rho`.
+* {forward}`TauCeti.IsRationalRep.isIrreducible_differential`: an irreducible rational
+  representation is irreducible for $`\mathfrak{gl}_n`.
+* {forward}`TauCeti.IsRationalRep.mem_invariants_iff_forall_differential_apply_eq_zero`: the
+  invariants of $`\rho` are the vectors killed by $`d\rho`.
+* {forward}`TauCeti.IsRationalRep.isIntertwiningMap_iff_forall_map_differential`: the intertwiners
+  of two rational representations are the intertwiners of their differentials.
+* {forward}`TauCeti.IsRationalRep.map_lift_differential_apply`: they also intertwine the actions of
+  the universal enveloping algebra $`U(\mathfrak{gl}_n)`.
+* {forward}`TauCeti.IsRationalRep.lieModuleEquivOfEquiv`: an equivalence of rational representations
+  is an isomorphism of the differentiated $`\mathfrak{gl}_n`-modules.
+* {forward}`TauCeti.IsRationalRep.differential_tprod`: the differential of a tensor product of
+  rational representations is the tensor product of their differentials,
+  $`d\rho(X) \otimes 1 + 1 \otimes d\sigma(X)`.
+* {forward}`TauCeti.IsRationalRep.tprodLieModuleEquiv`: isomorphisms of $`\mathfrak{gl}_n`-modules
+  out of two differentiated rational representations tensor to one out of their differentiated
+  tensor product.
+* {forward}`TauCeti.IsRationalRep.differential_directSum` and
+  {forward}`TauCeti.IsRationalRep.directSumLieModuleEquiv`: the same for finite direct sums.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, Part I, Chapters 2 and 7.
-* J. S. Milne, *Algebraic Groups* (2017), Chapters 4 and 10.
-* J. E. Humphreys, *Linear Algebraic Groups*, §13.
+* J. C. Jantzen, _Representations of Algebraic Groups_, Part I, Chapters 2 and 7.
+* J. S. Milne, _Algebraic Groups_ (2017), Chapters 4 and 10.
+* J. E. Humphreys, _Linear Algebraic Groups_, §13.
 -/
 
 public section
@@ -108,7 +118,7 @@ variable {ι : Type*} [Fintype ι] [DecidableEq ι] {b : Module.Basis ι ℂ W}
   {Y : Matrix ι ι (coordinateHopfAlgebra ℂ n)}
 
 /-- In every finite basis, the matrix entries of a rational representation are coordinate
-functions on `GLₙ`. -/
+functions on $`\operatorname{GL}_n`. -/
 private theorem exists_coefficients (hρ : IsRationalRep ρ) (b : Module.Basis ι ℂ W) :
     ∃ Y : Matrix ι ι (coordinateHopfAlgebra ℂ n), ∀ g i j,
       (generalLinearToPoint n g).ofConv (Y i j) = LinearMap.toMatrix b b (ρ g) i j := by
@@ -141,12 +151,14 @@ private theorem counit_coefficients
 
 end Coefficients
 
-/-- **The comodule of a rational representation.** A rational representation `ρ` of `GL n ℂ` is
-a right comodule over the coordinate Hopf algebra `O(GLₙ)`: for a basis `b` of `W`, a vector `w`
-coacts by `∑ᵢ bᵢ ⊗ cᵢ(w)`, where `cᵢ(w) ∈ O(GLₙ)` is the coordinate function
-`g ↦ bᵢ*(ρ g w)`. This is the representation of the algebraic group `GLₙ` on which each invertible
-matrix `g` acts by `ρ g` (`TauCeti.IsRationalRep.basePointsRepresentation_comodule`), and it does
-not depend on the basis (`TauCeti.IsRationalRep.eq_comodule`). -/
+/-- *The comodule of a rational representation.* A rational representation {lean}`ρ` of
+$`\operatorname{GL} n \mathbb{C}` is a right comodule over the coordinate Hopf algebra
+$`O(\operatorname{GL}_n)`: for a basis $`b` of {lean}`W`, a vector $`w` coacts by
+$`\sum_i b_i \otimes c_i(w)`, where $`c_i(w) \in O(\operatorname{GL}_n)` is the coordinate function
+$`g \mapsto b_i^*(\rho(g)(w))`. This is the representation of the algebraic group
+$`\operatorname{GL}_n` on which each invertible matrix $`g` acts by $`\rho g`
+({forward}`TauCeti.IsRationalRep.basePointsRepresentation_comodule`), and it does not depend on the
+basis ({forward}`TauCeti.IsRationalRep.eq_comodule`). -/
 @[instance_reducible]
 noncomputable def comodule (hρ : IsRationalRep ρ) : Comodule ℂ (coordinateHopfAlgebra ℂ n) W :=
   have := hρ.finite
@@ -155,7 +167,7 @@ noncomputable def comodule (hρ : IsRationalRep ρ) : Comodule ℂ (coordinateHo
     ((Comodule.map_comul_iff ℂ _).mpr (comul_coefficients hY)) (counit_coefficients hY)
   Comodule.Transport (Module.finBasis ℂ W).equivFun.symm
 
-/-- In the basis used to build it, the coefficient matrix of `TauCeti.IsRationalRep.comodule`
+/-- In the basis used to build it, the coefficient matrix of {name}`TauCeti.IsRationalRep.comodule`
 evaluates at each point to the matrix of the representation. -/
 private theorem apply_coefficientMatrix_comodule [Module.Finite ℂ W] (hρ : IsRationalRep ρ)
     (g : GL (Fin n) ℂ) (i j : Fin (Module.finrank ℂ W)) :
@@ -175,8 +187,9 @@ private theorem apply_coefficientMatrix_comodule [Module.Finite ℂ W] (hρ : Is
     Comodule.matrixCoact_apply_basisFun]
   simp [Module.Basis.coord_apply, Finsupp.single_apply]
 
-/-- **The comodule of a rational representation integrates it**: the complex point of `GLₙ`
-attached to `g` acts on `TauCeti.IsRationalRep.comodule` by `ρ g`. -/
+/-- *The comodule of a rational representation integrates it*: the complex point of
+$`\operatorname{GL}_n` attached to {lean}`g` acts on {name}`TauCeti.IsRationalRep.comodule` by
+{lean}`ρ g`. -/
 @[simp]
 theorem basePointsRepresentation_comodule (hρ : IsRationalRep ρ) (g : GL (Fin n) ℂ) :
     letI := hρ.comodule
@@ -190,8 +203,8 @@ theorem basePointsRepresentation_comodule (hρ : IsRationalRep ρ) (g : GL (Fin 
     Comodule.coefficientMatrix_apply, Comodule.apply_matrixCoefficient,
     Module.Basis.coord_apply]
 
-/-- Every complex point `p` of `GLₙ` acts on `TauCeti.IsRationalRep.comodule` by `ρ` of the
-invertible matrix `p` names. -/
+/-- Every complex point {lean}`p` of $`\operatorname{GL}_n` acts on
+{name}`TauCeti.IsRationalRep.comodule` by {lean}`ρ` of the invertible matrix {lean}`p` names. -/
 theorem basePointsRepresentation_comodule_eq_pointsMulEquiv (hρ : IsRationalRep ρ)
     (p : WithConv (coordinateHopfAlgebra ℂ n →ₐ[ℂ] ℂ)) :
     letI := hρ.comodule
@@ -215,9 +228,9 @@ private theorem apply_coefficientMatrix_of_basePointsRepresentation_eq {ι : Typ
   rw [Comodule.coefficientMatrix_apply, Comodule.apply_matrixCoefficient, hc,
     Module.Basis.coord_apply, LinearMap.toMatrix_apply]
 
-/-- **`TauCeti.IsRationalRep.comodule` is the only comodule integrating `ρ`**: every comodule
-structure on `W` on which each complex point `g` of `GLₙ` acts by `ρ g` is
-`TauCeti.IsRationalRep.comodule`. -/
+/-- *{name}`TauCeti.IsRationalRep.comodule` is the only comodule integrating {lean}`ρ`*: every
+comodule structure on {lean}`W` on which each complex point $`g` of $`\operatorname{GL}_n` acts by
+$`\rho g` is {name}`TauCeti.IsRationalRep.comodule`. -/
 theorem eq_comodule (hρ : IsRationalRep ρ) (c : Comodule ℂ (coordinateHopfAlgebra ℂ n) W)
     (hc : ∀ g : GL (Fin n) ℂ, letI := c
       Comodule.basePointsRepresentation (H := coordinateHopfAlgebra ℂ n) W
@@ -241,11 +254,12 @@ theorem eq_comodule (hρ : IsRationalRep ρ) (c : Comodule ℂ (coordinateHopfAl
   simp only [hcoeff] at hc'
   exact hc'.trans hρ'.symm
 
-/-- **The differential of a rational representation**: the representation `dρ` of the matrix Lie
-algebra `𝔤𝔩ₙ(ℂ)` on `W` obtained by differentiating `TauCeti.IsRationalRep.comodule` at the
-identity, through the identification `TauCeti.GeneralLinear.tangentLieEquivMatrix` of the tangent
-Lie algebra of `GLₙ` with `n × n` matrices. In a basis, the matrix entries of `dρ X` are the
-derivatives along `X` at the identity of the matrix coefficients of `ρ`. -/
+/-- *The differential of a rational representation*: the representation $`d\rho` of the matrix Lie
+algebra $`\mathfrak{gl}_n(\mathbb{C})` on {lean}`W` obtained by differentiating
+{name}`TauCeti.IsRationalRep.comodule` at the identity, through the identification
+{name}`TauCeti.GeneralLinear.tangentLieEquivMatrix` of the tangent Lie algebra of
+$`\operatorname{GL}_n` with $`n \times n` matrices. In a basis, the matrix entries of $`d\rho(X)`
+are the derivatives along $`X` at the identity of the matrix coefficients of {lean}`ρ`. -/
 noncomputable def differential (hρ : IsRationalRep ρ) :
     Matrix (Fin n) (Fin n) ℂ →ₗ⁅ℂ⁆ Module.End ℂ W :=
   letI := hρ.comodule
@@ -260,8 +274,8 @@ theorem differential_apply (hρ : IsRationalRep ρ) (X : Matrix (Fin n) (Fin n) 
       ((tangentLieEquivMatrix (R := ℂ) (B := ℂ) n).symm X) :=
   (rfl)
 
-/-- **The standard representation differentiates to matrix multiplication**: a matrix `X` acts
-on `ℂⁿ` through the differential of `TauCeti.stdRep` by `v ↦ X *ᵥ v`. -/
+/-- *The standard representation differentiates to matrix multiplication*: a matrix {lean}`X` acts
+on $`\mathbb{C}^n` through the differential of {name}`TauCeti.stdRep` by $`v \mapsto X v`. -/
 @[simp]
 theorem differential_stdRep (h : IsRationalRep (stdRep ℂ n)) (X : Matrix (Fin n) (Fin n) ℂ) :
     h.differential X = Matrix.mulVecLin X := by
@@ -281,8 +295,9 @@ theorem differential_stdRep (h : IsRationalRep (stdRep ℂ n)) (X : Matrix (Fin 
     ← tangentLieEquivMatrix_apply, LieEquiv.apply_symm_apply]
   simp [Matrix.mulVec, dotProduct, Pi.single_apply]
 
-/-- **The invariant subspaces of a rational representation are the `𝔤𝔩ₙ`-stable subspaces**:
-a subspace is preserved by every `ρ g` exactly when it is preserved by every `dρ X`. -/
+/-- *The invariant subspaces of a rational representation are the $`\mathfrak{gl}_n`-stable
+subspaces*: a subspace is preserved by every $`\rho g` exactly when it is preserved by every
+$`d\rho(X)`. -/
 theorem mem_invtSubmodule_iff_forall_mem_invtSubmodule_differential (hρ : IsRationalRep ρ)
     (U : Submodule ℂ W) :
     U ∈ Representation.invtSubmodule ρ ↔
@@ -306,9 +321,9 @@ theorem mem_invtSubmodule_iff_forall_mem_invtSubmodule_differential (hρ : IsRat
   have hd := h (tangentLieEquivMatrix n d) hw
   rwa [differential_apply, LieEquiv.symm_apply_apply] at hd
 
-/-- **An irreducible rational representation is irreducible for `𝔤𝔩ₙ`**: through its
+/-- *An irreducible rational representation is irreducible for $`\mathfrak{gl}_n`*: through its
 differential, an irreducible rational representation is an irreducible module over the matrix Lie
-algebra `𝔤𝔩ₙ(ℂ)`. -/
+algebra $`\mathfrak{gl}_n(\mathbb{C})`. -/
 theorem isIrreducible_differential (hρ : IsRationalRep ρ) [ρ.IsIrreducible] :
     letI := LieRingModule.compLieHom W hρ.differential
     LieModule.IsIrreducible ℂ (Matrix (Fin n) (Fin n) ℂ) W := by
@@ -325,8 +340,8 @@ theorem isIrreducible_differential (hρ : IsRationalRep ρ) [ρ.IsIrreducible] :
       (congrArg Subrepresentation.toSubmodule h)) hN
   · exact (LieSubmodule.toSubmodule_eq_top N).mp (congrArg Subrepresentation.toSubmodule h)
 
-/-- **The invariants of a rational representation are the vectors killed by `𝔤𝔩ₙ`**: a vector
-is fixed by every `ρ g` exactly when every `dρ X` sends it to zero. -/
+/-- *The invariants of a rational representation are the vectors killed by $`\mathfrak{gl}_n`*: a
+vector is fixed by every $`\rho g` exactly when every $`d\rho(X)` sends it to zero. -/
 theorem mem_invariants_iff_forall_differential_apply_eq_zero (hρ : IsRationalRep ρ) (w : W) :
     w ∈ ρ.invariants ↔ ∀ X, hρ.differential X w = 0 := by
   let H := FiniteTypeCommHopfAlgCat.of ℂ (coordinateHopfAlgebra ℂ n)
@@ -348,8 +363,8 @@ section Intertwining
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ (GL (Fin n) ℂ) V}
 
-/-- Evaluating the image of a coaction under a linear map at a point of `GLₙ` gives the image of
-that point's action. -/
+/-- Evaluating the image of a coaction under a linear map at a point of $`\operatorname{GL}_n` gives
+the image of that point's action. -/
 private theorem comm_lTensor_map_coact (hρ : IsRationalRep ρ)
     (p : coordinateHopfAlgebra ℂ n →ₐ[ℂ] ℂ) (f : W →ₗ[ℂ] V) (w : W) :
     letI := hρ.comodule
@@ -371,9 +386,9 @@ private theorem comm_lTensor_map_coact (hρ : IsRationalRep ρ)
       LinearMap.id_comp, LinearMap.comp_id]
   rw [hcomm, h1, ← hp, map_tmul, LinearMap.id_apply]
 
-/-- **Intertwiners of rational representations are the `𝔤𝔩ₙ`-intertwiners.** A linear map
-between rational representations of `GL n ℂ` commutes with the group actions exactly when it
-commutes with their differentials. -/
+/-- *Intertwiners of rational representations are the $`\mathfrak{gl}_n`-intertwiners.* A linear map
+between rational representations of $`\operatorname{GL} n \mathbb{C}` commutes with the group
+actions exactly when it commutes with their differentials. -/
 theorem isIntertwiningMap_iff_forall_map_differential (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (f : W →ₗ[ℂ] V) :
     Representation.IsIntertwiningMap ρ σ f ↔
@@ -405,9 +420,9 @@ theorem isIntertwiningMap_iff_forall_map_differential (hρ : IsRationalRep ρ) (
   have hd := h (tangentLieEquivMatrix n d) w
   rwa [differential_apply, differential_apply, LieEquiv.symm_apply_apply] at hd
 
-/-- **Intertwiners of rational representations intertwine the enveloping-algebra actions** of
-their differentials: a linear map commuting with the actions of `GL n ℂ` commutes with the action
-of every element of `U(𝔤𝔩ₙ)`. -/
+/-- *Intertwiners of rational representations intertwine the enveloping-algebra actions* of their
+differentials: a linear map commuting with the actions of $`\operatorname{GL} n \mathbb{C}` commutes
+with the action of every element of $`U(\mathfrak{gl}_n)`. -/
 theorem map_lift_differential_apply (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     {f : W →ₗ[ℂ] V} (hf : Representation.IsIntertwiningMap ρ σ f)
     (u : UniversalEnvelopingAlgebra ℂ (Matrix (Fin n) (Fin n) ℂ)) (w : W) :
@@ -420,9 +435,9 @@ theorem map_lift_differential_apply (hρ : IsRationalRep ρ) (hσ : IsRationalRe
   | add a b ha hb => simp only [map_add, LinearMap.add_apply, ha, hb]
   | mul a b ha hb => simp only [map_mul, mul_apply_eq_comp, ha, hb]
 
-/-- **Equivalent rational representations have isomorphic differentials**: an equivalence of
-rational representations of `GL n ℂ` is an isomorphism between the `𝔤𝔩ₙ`-modules given by their
-differentials. -/
+/-- *Equivalent rational representations have isomorphic differentials*: an equivalence of rational
+representations of $`\operatorname{GL} n \mathbb{C}` is an isomorphism between the
+$`\mathfrak{gl}_n`-modules given by their differentials. -/
 noncomputable def lieModuleEquivOfEquiv (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (φ : ρ.Equiv σ) :
     letI := LieRingModule.compLieHom W hρ.differential
@@ -435,7 +450,7 @@ noncomputable def lieModuleEquivOfEquiv (hρ : IsRationalRep ρ) (hσ : IsRation
       (hρ.isIntertwiningMap_iff_forall_map_differential hσ φ.toLinearEquiv.toLinearMap).mp
         ⟨φ.toIntertwiningMap.isIntertwining⟩ X w }
 
-/-- `TauCeti.IsRationalRep.lieModuleEquivOfEquiv` is the given equivalence. -/
+/-- {name}`TauCeti.IsRationalRep.lieModuleEquivOfEquiv` is the given equivalence. -/
 @[simp]
 theorem lieModuleEquivOfEquiv_apply (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (φ : ρ.Equiv σ) (w : W) :
@@ -448,8 +463,8 @@ section TensorProduct
 
 variable {V : Type*} [AddCommGroup V] [Module ℂ V] {σ : Representation ℂ (GL (Fin n) ℂ) V}
 
-/-- **The comodule of a tensor product of rational representations** is the diagonal tensor
-product (`TauCeti.Comodule.tensor`) of their comodules. -/
+/-- *The comodule of a tensor product of rational representations* is the diagonal tensor
+product ({name}`TauCeti.Comodule.tensor`) of their comodules. -/
 theorem comodule_tprod (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ) :
     (hρ.tprod hσ).comodule =
       (letI := hρ.comodule; letI := hσ.comodule
@@ -461,8 +476,8 @@ theorem comodule_tprod (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ) :
   rw [Comodule.basePointsRepresentation_tensor_tmul, basePointsRepresentation_comodule,
     basePointsRepresentation_comodule, Representation.tprod_apply, TensorProduct.map_tmul]
 
-/-- **The differential of a tensor product of rational representations** acts by the Leibniz
-rule: `d(ρ ⊗ σ) X (w ⊗ v) = dρ X w ⊗ v + w ⊗ dσ X v`. -/
+/-- *The differential of a tensor product of rational representations* acts by the Leibniz rule:
+$`d(\rho \otimes \sigma)(X)(w \otimes v) = d\rho(X)(w) \otimes v + w \otimes d\sigma(X)(v)`. -/
 theorem differential_tprod_tmul (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (X : Matrix (Fin n) (Fin n) ℂ) (w : W) (v : V) :
     (hρ.tprod hσ).differential X (w ⊗ₜ v) =
@@ -472,9 +487,10 @@ theorem differential_tprod_tmul (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ
   rw [differential_apply, differential_apply, differential_apply, comodule_tprod,
     Comodule.differential_tensor_tmul]
 
-/-- **The differential of a tensor product of rational representations** is the tensor product
-of their differentials, `d(ρ ⊗ σ) X = dρ X ⊗ 1 + 1 ⊗ dσ X`: differentiating carries the tensor
-product of representations of `GL n ℂ` to the tensor product of representations of `𝔤𝔩ₙ(ℂ)`. -/
+/-- *The differential of a tensor product of rational representations* is the tensor product of
+their differentials, $`d(\rho \otimes \sigma)(X) = d\rho(X) \otimes 1 + 1 \otimes d\sigma(X)`:
+differentiating carries the tensor product of representations of $`\operatorname{GL} n \mathbb{C}`
+to the tensor product of representations of $`\mathfrak{gl}_n(\mathbb{C})`. -/
 theorem differential_tprod (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (X : Matrix (Fin n) (Fin n) ℂ) :
     (hρ.tprod hσ).differential X =
@@ -487,10 +503,11 @@ variable {M N : Type*} [AddCommGroup M] [Module ℂ M] [LieRingModule (Matrix (F
   [LieModule ℂ (Matrix (Fin n) (Fin n) ℂ) M] [AddCommGroup N] [Module ℂ N]
   [LieRingModule (Matrix (Fin n) (Fin n) ℂ) N] [LieModule ℂ (Matrix (Fin n) (Fin n) ℂ) N]
 
-/-- **Differentiation preserves tensor products of `𝔤𝔩ₙ`-modules**: isomorphisms of `𝔤𝔩ₙ`-modules
-`e₁ : W ≅ M` and `e₂ : V ≅ N`, the sources carrying the differentials of rational
-representations `ρ` and `σ`, tensor to an isomorphism `W ⊗ V ≅ M ⊗ N` whose source carries the
-differential of `ρ ⊗ σ` and whose target carries the tensor product `𝔤𝔩ₙ`-module structure. -/
+/-- *Differentiation preserves tensor products of $`\mathfrak{gl}_n`-modules*: isomorphisms of
+$`\mathfrak{gl}_n`-modules $`e_1 : W \cong M` and $`e_2 : V \cong N`, the sources carrying the
+differentials of rational representations {lean}`ρ` and {lean}`σ`, tensor to an isomorphism
+$`W \otimes V \cong M \otimes N` whose source carries the differential of $`\rho \otimes \sigma` and
+whose target carries the tensor product $`\mathfrak{gl}_n`-module structure. -/
 noncomputable def tprodLieModuleEquiv (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (e₁ : letI := LieRingModule.compLieHom W hρ.differential
       W ≃ₗ⁅ℂ,Matrix (Fin n) (Fin n) ℂ⁆ M)
@@ -520,7 +537,7 @@ noncomputable def tprodLieModuleEquiv (hρ : IsRationalRep ρ) (hσ : IsRational
         LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap]
       rw [differential_tprod hρ hσ, hf] }
 
-/-- `TauCeti.IsRationalRep.tprodLieModuleEquiv` acts on pure tensors factorwise. -/
+/-- {name}`TauCeti.IsRationalRep.tprodLieModuleEquiv` acts on pure tensors factorwise. -/
 @[simp]
 theorem tprodLieModuleEquiv_tmul (hρ : IsRationalRep ρ) (hσ : IsRationalRep σ)
     (e₁ : letI := LieRingModule.compLieHom W hρ.differential
@@ -537,9 +554,10 @@ section DirectSum
 variable {ι : Type*} [Finite ι] {V : ι → Type*} [∀ i, AddCommGroup (V i)] [∀ i, Module ℂ (V i)]
   {σ : ∀ i, Representation ℂ (GL (Fin n) ℂ) (V i)}
 
-/-- **The differential of a finite direct sum of rational representations** is the direct sum of
-their differentials: differentiating carries direct sums of representations of `GL n ℂ` to direct
-sums of representations of `𝔤𝔩ₙ(ℂ)`. -/
+/-- *The differential of a finite direct sum of rational representations* is the direct sum of their
+differentials: differentiating carries direct sums of representations of
+$`\operatorname{GL} n \mathbb{C}` to direct sums of representations of
+$`\mathfrak{gl}_n(\mathbb{C})`. -/
 theorem differential_directSum (h : ∀ i, IsRationalRep (σ i)) (X : Matrix (Fin n) (Fin n) ℂ) :
     (IsRationalRep.directSum h).differential X = DirectSum.lmap fun i ↦ (h i).differential X := by
   classical
@@ -554,10 +572,11 @@ theorem differential_directSum (h : ∀ i, IsRationalRep (σ i)) (X : Matrix (Fi
 variable {M : ι → Type*} [∀ i, AddCommGroup (M i)] [∀ i, Module ℂ (M i)]
   [∀ i, LieRingModule (Matrix (Fin n) (Fin n) ℂ) (M i)]
 
-/-- **Differentiation preserves finite direct sums of `𝔤𝔩ₙ`-modules**: isomorphisms of
-`𝔤𝔩ₙ`-modules `e i : V i ≅ M i`, each source carrying the differential of a rational representation
-`σ i`, sum to an isomorphism `⨁ i, V i ≅ ⨁ i, M i` whose source carries the differential of the
-direct sum of the `σ i` and whose target carries the direct sum `𝔤𝔩ₙ`-module structure. -/
+/-- *Differentiation preserves finite direct sums of $`\mathfrak{gl}_n`-modules*: isomorphisms of
+$`\mathfrak{gl}_n`-modules $`e i : V i \cong M i`, each source carrying the differential of a
+rational representation $`\sigma i`, sum to an isomorphism
+$`\bigoplus i, V i \cong \bigoplus i, M i` whose source carries the differential of the direct sum
+of the $`\sigma i` and whose target carries the direct sum $`\mathfrak{gl}_n`-module structure. -/
 noncomputable def directSumLieModuleEquiv (h : ∀ i, IsRationalRep (σ i))
     (e : ∀ i, letI := LieRingModule.compLieHom (V i) (h i).differential
       V i ≃ₗ⁅ℂ,Matrix (Fin n) (Fin n) ℂ⁆ M i) :
@@ -581,7 +600,7 @@ noncomputable def directSumLieModuleEquiv (h : ∀ i, IsRationalRep (σ i))
         LinearMap.coe_toAddHom, LinearEquiv.coe_toLinearMap]
       rw [differential_directSum h, hf] }
 
-/-- `TauCeti.IsRationalRep.directSumLieModuleEquiv` acts componentwise. -/
+/-- {name}`TauCeti.IsRationalRep.directSumLieModuleEquiv` acts componentwise. -/
 @[simp]
 theorem directSumLieModuleEquiv_apply (h : ∀ i, IsRationalRep (σ i))
     (e : ∀ i, letI := LieRingModule.compLieHom (V i) (h i).differential

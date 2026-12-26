@@ -19,50 +19,59 @@ public import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveLine
 -- Non-public: that the Weyl element is the permutation matrix of the transposition is what
 -- computes the second fixed coset of a split semisimple element, inside a proof only.
 import TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Diagonal.Bruhat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The character of the principal series of `GL₂(𝔽_q)` on the four families of conjugacy classes
+# The character of the principal series of $`\operatorname{GL}_2(\mathbb{F}_q)` on the four families
+of conjugacy classes
 
-The conjugacy classes of `GL₂(𝔽_q)` fall into four families
-(`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/Conjugacy/Classes.lean`), with representatives
-the **central** scalar `diag(a, a)`, the **split semisimple** `diag(a, b)` with `a ≠ b`, the
-**non-semisimple** Jordan block `!![a, b; 0, a]` with `b ≠ 0`, and the **elliptic** image of an
-element of `E ∖ F` under the non-split torus of a quadratic extension `E/F`. This file evaluates
-the character of the principal series `Ind_B^{GL₂}(α ⊗ β)` at each of the four, giving the row
+The conjugacy classes of $`\operatorname{GL}_2(\mathbb{F}_q)` fall into four families
+({module -checked}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.Conjugacy.Classes`), with
+representatives the *central* scalar $`\operatorname{diag}(a, a)`, the *split semisimple*
+$`\operatorname{diag}(a, b)` with $`a \ne b`, the *non-semisimple* Jordan block
+{forward_lean}`!![a, b; 0, a]` with $`b \ne 0`, and the *elliptic* image of an element of
+$`E \setminus F` under the non-split torus of a quadratic extension $`E/F`. This file evaluates the
+character of the principal series
+$`\operatorname{Ind}_B^{\operatorname{GL}_2}(\alpha \otimes \beta)` at each of the four, giving the
+row
 
-`χ_{α,β} = (q + 1) α(a) β(a)`, `α(a) β(b) + α(b) β(a)`, `α(a) β(a)`, `0`
+$`\chi_{\alpha,\beta} = (q + 1) \alpha(a) \beta(a)`, $`\alpha(a) \beta(b) + \alpha(b) \beta(a)`,
+$`\alpha(a) \beta(a)`, $`0`
 
-of the character table of `GL₂(𝔽_q)`. At `α = β = 1` these are the fixed-point counts on the
-projective line, which is the boundary case
-`TauCeti/RepresentationTheory/CharacterTable/GL2/CharacterValues.lean` reads off.
+of the character table of $`\operatorname{GL}_2(\mathbb{F}_q)`. At $`\alpha = \beta = 1` these are
+the fixed-point counts on the projective line, which is the boundary case
+{module -checked}`TauCeti.RepresentationTheory.CharacterTable.GL2.CharacterValues` reads off.
 
 The computation is the induced-character formula in the form
-`Subgroup.indClassFun_eq_sum_of_smul_eq_self_mem`: the character of an induction at `g` is the sum
-of the inducing character over the cosets of `B` that `g` fixes, evaluated at the conjugate of `g`
-into `B` that each such coset exhibits. Which cosets are fixed is already known — a scalar fixes
-all `q + 1` of them, a split semisimple element exactly `2`, a Jordan block exactly `1`, and an
-elliptic element none
-(`TauCeti/LinearAlgebra/Matrix/GeneralLinearGroup/ProjectiveLine.lean`) — and those counts are
-enough to *identify* the fixed cosets, because in each case a list of that many fixed cosets is at
-hand: the trivial coset `B` and, for a split semisimple element, the coset of the Weyl element
-`w = !![0, 1; 1, 0]`. Conjugating `diag(a, b)` by `w` swaps the two entries, which is where the
-second summand `α(b) β(a)` comes from.
+{name}`Subgroup.indClassFun_eq_sum_of_smul_eq_self_mem`: the character of an induction at $`g` is
+the sum of the inducing character over the cosets of $`B` that $`g` fixes, evaluated at the
+conjugate of $`g` into $`B` that each such coset exhibits. Which cosets are fixed is already known —
+a scalar fixes all $`q + 1` of them, a split semisimple element exactly $`2`, a Jordan block exactly
+$`1`, and an elliptic element none
+({module}`TauCeti.LinearAlgebra.Matrix.GeneralLinearGroup.ProjectiveLine`) — and those counts are
+enough to _identify_ the fixed cosets, because in each case a list of that many fixed cosets is at
+hand: the trivial coset $`B` and, for a split semisimple element, the coset of the Weyl element
+{forward_lean}`w = !![0, 1; 1, 0]`. Conjugating $`\operatorname{diag}(a, b)` by $`w` swaps the two
+entries, which is where the second summand $`\alpha(b) \beta(a)` comes from.
 
-Only the central formula contains `q`, as the index `q + 1` of the Borel subgroup, and it is the
-one whose fixed-coset count `TauCeti.GL2Borel.natCard_fixedCosets_scalar` is about a finite field.
-The other three counts hold over any field; all four proofs still need `F` finite, because the
-coset sum they run on is the one of a finite-index subgroup.
+Only the central formula contains $`q`, as the index $`q + 1` of the Borel subgroup, and it is the
+one whose fixed-coset count {name}`TauCeti.GL2Borel.natCard_fixedCosets_scalar` is about a finite
+field. The other three counts hold over any field; all four proofs still need $`F` finite, because
+the coset sum they run on is the one of a finite-index subgroup.
 
 ## Main results
 
-* `TauCeti.character_GL2PrincipalSeries_scalar`, `TauCeti.character_GL2PrincipalSeries_diagGL`,
-  `TauCeti.character_GL2PrincipalSeries_jordanGL` and
-  `TauCeti.character_GL2PrincipalSeries_gl2NonSplitTorusHom`: the four values above.
+* {forward}`TauCeti.character_GL2PrincipalSeries_scalar`,
+  {forward}`TauCeti.character_GL2PrincipalSeries_diagGL`,
+  {forward}`TauCeti.character_GL2PrincipalSeries_jordanGL` and
+  {forward}`TauCeti.character_GL2PrincipalSeries_gl2NonSplitTorusHom`: the four values above.
 
 ## References
 
-* W. Fulton and J. Harris, *Representation Theory: A First Course*, GTM 129, §5.2.
-* C. Bonnafé, *Representations of `SL₂(𝔽_q)`* (2011), Chapter 5.
+* W. Fulton and J. Harris, _Representation Theory: A First Course_, GTM 129, §5.2.
+* C. Bonnafé, _Representations of $`\operatorname{SL}_2(\mathbb{F}_q)`_ (2011), Chapter 5.
 -/
 
 public section
@@ -76,16 +85,15 @@ universe u
 variable {F : Type u} [Field F]
 
 /-- Conjugating a diagonal matrix by the Weyl element swaps its two entries. This is
-`TauCeti.permutationGL_mul_diagGL_mul_inv` at the transposition, which
-`TauCeti.gl2WeylElement_eq_permutationGL_swap` identifies the Weyl element with.
+{name}`TauCeti.permutationGL_mul_diagGL_mul_inv` at the transposition, which
+{name}`TauCeti.gl2WeylElement_eq_permutationGL_swap` identifies the Weyl element with.
 
-`TauCeti.GL2Borel.inv_weyl_mul_torusHom_mul_weyl` is the same fact for the split torus
-`TauCeti.GL2Borel.torusHom` of the Borel subgroup rather than for
-`Matrix.GeneralLinearGroup.diagonal`. The two
-presentations of a diagonal matrix are equal but not definitionally so, and the conjugacy-class
-representatives of `GL₂(𝔽_q)` are stated with `Matrix.GeneralLinearGroup.diagonal`; nothing is
-recomputed here, the
-general permutation lemma above does the work. -/
+{name (scope := "TauCeti.RepresentationTheory.CharacterTable.GL2.PrincipalSeries.Irreducible")}`TauCeti.GL2Borel.inv_weyl_mul_torusHom_mul_weyl`
+is the same fact for the split torus {name}`TauCeti.GL2Borel.torusHom` of the Borel subgroup rather
+than for {name}`Matrix.GeneralLinearGroup.diagonal`. The two presentations of a diagonal matrix are
+equal but not definitionally so, and the conjugacy-class representatives of
+$`\operatorname{GL}_2(\mathbb{F}_q)` are stated with {name}`Matrix.GeneralLinearGroup.diagonal`;
+nothing is recomputed here, the general permutation lemma above does the work. -/
 private theorem inv_gl2WeylElement_mul_diagGL_mul_gl2WeylElement (a b : Fˣ) :
     (GL2WeylElement F)⁻¹ * Matrix.GeneralLinearGroup.diagonal ![a,
         b] * GL2WeylElement F = Matrix.GeneralLinearGroup.diagonal ![b, a] := by
@@ -101,7 +109,8 @@ private theorem inv_gl2WeylElement_mul_diagGL_mul_gl2WeylElement (a b : Fˣ) :
 
 variable (α β : Fˣ →* ℂˣ)
 
-/-- The character of the Borel representation `α ⊗ β`, read off the two diagonal entries. -/
+/-- The character of the Borel representation $`\alpha \otimes \beta`, read off the two diagonal
+entries. -/
 private theorem character_GL2BorelRep_eq (g : GL2Borel F) {a b : Fˣ}
     (h0 : ((g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = (a : F))
     (h1 : ((g : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 1 1 = (b : F)) :
@@ -110,8 +119,8 @@ private theorem character_GL2BorelRep_eq (g : GL2Borel F) {a b : Fˣ}
   have hb : (GL2Borel.diag g).2 = b := Units.ext (by rw [GL2Borel.diag_snd_val]; exact h1)
   rw [character_GL2BorelRep, GL2Borel.linearChar_apply, ha, hb, Units.val_mul]
 
-/-- The summand of the induced-character formula at a representative `x` whose conjugate
-`x⁻¹ g x` is a named element `c` of the Borel subgroup with known diagonal entries. -/
+/-- The summand of the induced-character formula at a representative {lean}`x` whose conjugate
+$`x^{-1} g x` is a named element {lean}`c` of the Borel subgroup with known diagonal entries. -/
 private theorem indTerm_character_GL2BorelRep_eq (a b : Fˣ) {g x : GL (Fin 2) F} {c : GL2Borel F}
     (hc : x⁻¹ * g * x = (c : GL (Fin 2) F))
     (h0 : ((c : GL (Fin 2) F) : Matrix (Fin 2) (Fin 2) F) 0 0 = (a : F))
@@ -132,7 +141,7 @@ private theorem character_GL2BorelRep_mem_classFunction :
   ClassFunction.mem_iff.mpr fun s t => (GL2BorelRep F α β).char_conj s t
 
 /-- The summand may be computed at any representative of its coset, in particular at a chosen one
-rather than at `Quotient.out`. -/
+rather than at {name}`Quotient.out`. -/
 private theorem indTerm_out_eq (g x : GL (Fin 2) F) :
     Function.indTerm (GL2BorelRep F α β).character g
         (Quotient.out (QuotientGroup.mk x : GL (Fin 2) F ⧸ GL2Borel F)) =
@@ -152,9 +161,9 @@ private theorem character_GL2PrincipalSeries_eq_indClassFun (g : GL (Fin 2) F) :
       Subgroup.indClassFun (GL2Borel F) (GL2BorelRep F α β).character g := by
   rw [GL2PrincipalSeries_def, ← Subgroup.indClassFun_ofFDRep_character]
 
-/-- **The principal series has character `(q + 1) α(a) β(a)` at a central element.** A scalar
-matrix is central, so every one of the `q + 1` cosets of the Borel subgroup is fixed, and each
-contributes the value of `α ⊗ β` at the scalar itself. -/
+/-- *The principal series has character $`(q + 1) \alpha(a) \beta(a)` at a central element.* A
+scalar matrix is central, so every one of the $`q + 1` cosets of the Borel subgroup is fixed, and
+each contributes the value of $`\alpha \otimes \beta` at the scalar itself. -/
 theorem character_GL2PrincipalSeries_scalar (u : Fˣ) :
     (GL2PrincipalSeries F α β).character (Matrix.GeneralLinearGroup.scalar (Fin 2) u) =
       ((Fintype.card F : ℂ) + 1) * ((α u : ℂ) * (β u : ℂ)) := by
@@ -175,10 +184,11 @@ theorem character_GL2PrincipalSeries_scalar (u : Fˣ) :
   push_cast
   ring
 
-/-- **The principal series has character `α(a) β(b) + α(b) β(a)` at a split semisimple element.**
-A diagonal matrix with distinct entries fixes exactly two cosets of the Borel subgroup, the
-trivial one and the one of the Weyl element; conjugating by the Weyl element swaps the two
-diagonal entries, so the two cosets contribute `α(a) β(b)` and `α(b) β(a)`. -/
+/-- *The principal series has character $`\alpha(a) \beta(b) + \alpha(b) \beta(a)` at a split
+semisimple element.* A diagonal matrix with distinct entries fixes exactly two cosets of the Borel
+subgroup, the trivial one and the one of the Weyl element; conjugating by the Weyl element swaps the
+two diagonal entries, so the two cosets contribute $`\alpha(a) \beta(b)` and $`\alpha(b) \beta(a)`.
+-/
 theorem character_GL2PrincipalSeries_diagGL {a b : Fˣ} (hab : a ≠ b) :
     (GL2PrincipalSeries F α β).character (Matrix.GeneralLinearGroup.diagonal ![a, b]) =
       (α a : ℂ) * (β b : ℂ) + (α b : ℂ) * (β a : ℂ) := by
@@ -213,9 +223,9 @@ theorem character_GL2PrincipalSeries_diagGL {a b : Fˣ} (hab : a ≠ b) :
     indTerm_character_GL2BorelRep_eq α β a b (c := ⟨_, hab'⟩) (by group) (by simp) (by simp),
     indTerm_character_GL2BorelRep_eq α β b a (c := ⟨_, hba⟩) hconj (by simp) (by simp)]
 
-/-- **The principal series has character `α(a) β(a)` at a non-semisimple element.** A Jordan block
-fixes exactly one coset of the Borel subgroup, the trivial one, and it is upper triangular with
-both diagonal entries equal to `a`. -/
+/-- *The principal series has character $`\alpha(a) \beta(a)` at a non-semisimple element.* A Jordan
+block fixes exactly one coset of the Borel subgroup, the trivial one, and it is upper triangular
+with both diagonal entries equal to {lean}`a`. -/
 theorem character_GL2PrincipalSeries_jordanGL (a : Fˣ) {b : F} (hb : b ≠ 0) :
     (GL2PrincipalSeries F α β).character (jordanGL a b) = (α a : ℂ) * (β a : ℂ) := by
   classical
@@ -240,9 +250,9 @@ section Elliptic
 
 variable {E : Type*} [Field E] [Algebra F E] [Algebra.IsQuadraticExtension F E]
 
-/-- **The principal series vanishes at an elliptic element.** An element of the non-split torus
-coming from `E ∖ F` has no eigenline over `F`, so it fixes no coset of the Borel subgroup and the
-induced-character sum is empty. -/
+/-- *The principal series vanishes at an elliptic element.* An element of the non-split torus coming
+from $`E \setminus F` has no eigenline over {lean}`F`, so it fixes no coset of the Borel subgroup
+and the induced-character sum is empty. -/
 theorem character_GL2PrincipalSeries_gl2NonSplitTorusHom {x : Eˣ}
     (hx : (x : E) ∉ Set.range (algebraMap F E)) :
     (GL2PrincipalSeries F α β).character (GL2NonSplitTorusHom F E x) = 0 := by

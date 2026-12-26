@@ -9,6 +9,8 @@ public import TauCeti.QuantumGroups.HalfAlgebra.GramMatrix
 public import TauCeti.QuantumGroups.QuantumInteger.Laurent.Basic
 public import TauCeti.QuantumGroups.QuantizedEnvelopingAlgebra.Generator
 
+set_option doc.verso true
+
 /-!
 # Specialization of the Cartan half algebra
 

@@ -9,44 +9,63 @@ public import Mathlib.NumberTheory.MulChar.Basic
 public import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Basic
 
 import Mathlib.LinearAlgebra.Charpoly.BaseChange
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Determinant character and twisting endomorphisms on the Hall algebra
 
-For a multiplicative character `χ : MulChar k ℂ` of a field `k`, the determinant character
-`χ.detChar` sends a similarity class `c` to `χ ((-1) ^ c.dim * c.charpoly.coeff 0)` (which equals
-`χ g.det` at `ofEnd g`). Because the determinant is multiplicative along invariant subspaces and
-quotients (`LinearMap.det_eq_det_mul_det`), pointwise multiplication by `χ.detChar` defines a
-`ℂ`-algebra endomorphism `χ.detTwist` of `TauCeti.HallAlgebra k` when `k` is finite. Restricting
-`χ.detTwist F` to `GL_n(k)` via `TauCeti.HallAlgebra.toClassFunction` gives the restriction of `F`
-multiplied pointwise by `χ ∘ det`.
+For a multiplicative character $`\chi`, a {name}`MulChar` from $`k` to $`\mathbb{C}` of a field
+$`k`, the determinant character $`\operatorname{detChar}(\chi)` sends a similarity class $`c` to
+$`\chi((-1)^{\operatorname{dim}(c)} \cdot \operatorname{coeff}(\operatorname{charpoly}(c), 0))`
+(which equals $`\chi(\det(g))` at $`\operatorname{ofEnd}(g)`). Because the determinant is
+multiplicative along invariant subspaces and quotients ({name}`LinearMap.det_eq_det_mul_det`),
+pointwise multiplication by $`\operatorname{detChar}(\chi)` defines a $`\mathbb{C}`-algebra
+endomorphism $`\operatorname{detTwist}(\chi)` of {name}`TauCeti.HallAlgebra` over $`k` when $`k` is
+finite. Restricting $`\operatorname{detTwist}(\chi)(F)` to $`\operatorname{GL}_n(k)` via
+{name}`TauCeti.HallAlgebra.toClassFunction` gives the restriction of $`F` multiplied pointwise by
+$`\chi \circ \det`.
 
-* `MulChar.detChar`: the class function `c ↦ χ ((-1) ^ c.dim * c.charpoly.coeff 0)`.
-* `MulChar.detChar_apply`: explicit coefficient formula for `χ.detChar c`.
-* `MulChar.detChar_ofEnd`: `χ.detChar (ofEnd g) = χ g.det`.
-* `MulChar.detChar_eq_one_of_dim_eq_zero`: `χ.detChar o = 1` when `o.dim = 0`.
-* `MulChar.detChar_ne_zero`: `χ.detChar ≠ 0`.
-* `MulChar.detChar_ofEnd_eq_mul`: multiplicativity of `χ.detChar` along an invariant subspace and
-  its quotient.
-* `MulChar.detTwist`: the `ℂ`-algebra endomorphism `F ↦ fun c ↦ χ.detChar c * F c` of
-  `HallAlgebra k` for finite `k`.
-* `MulChar.detTwist_apply`: evaluation rule `(χ.detTwist F) c = χ.detChar c * F c`.
-* `MulChar.detTwist_mul`: composition law `(χ₁ * χ₂).detTwist F = χ₁.detTwist (χ₂.detTwist F)`.
-* `MulChar.detTwist_constOne`: `χ.detTwist constOne = χ.detChar`.
-* `MulChar.detTwist_rankPart`: `χ.detTwist` commutes with `TauCeti.HallAlgebra.rankPart`.
-* `MulChar.toClassFunction_detChar` and `MulChar.toClassFunction_detTwist`: evaluation of
-  `χ.detChar` and `χ.detTwist F` on `GL_n(k)` via `TauCeti.HallAlgebra.toClassFunction`.
+* {forward}`MulChar.detChar`: the class function
+  $`c \mapsto \chi((-1)^{\operatorname{dim}(c)} \cdot \operatorname{coeff}(\operatorname{charpoly}(c), 0))`.
+* {forward}`MulChar.detChar_apply`: explicit coefficient formula for
+  $`\operatorname{detChar}(\chi)(c)`.
+* {forward}`MulChar.detChar_ofEnd`:
+  $`\operatorname{detChar}(\chi)(\operatorname{ofEnd}(g)) = \chi(\det(g))`.
+* {forward}`MulChar.detChar_eq_one_of_dim_eq_zero`: $`\operatorname{detChar}(\chi)(o) = 1` when
+  $`\operatorname{dim}(o) = 0`.
+* {forward}`MulChar.detChar_ne_zero`: $`\operatorname{detChar}(\chi) \ne 0`.
+* {forward}`MulChar.detChar_ofEnd_eq_mul`: multiplicativity of $`\operatorname{detChar}(\chi)` along
+  an invariant subspace and its quotient.
+* {forward}`MulChar.detTwist`: the $`\mathbb{C}`-algebra endomorphism
+  $`F \mapsto (c \mapsto \operatorname{detChar}(\chi)(c) \cdot F(c))` of
+  {name (full := TauCeti.HallAlgebra)}`HallAlgebra` over $`k` for finite $`k`.
+* {forward}`MulChar.detTwist_apply`: evaluation rule
+  $`\operatorname{detTwist}(\chi)(F)(c) = \operatorname{detChar}(\chi)(c) \cdot F(c)`.
+* {forward}`MulChar.detTwist_mul`: composition law
+  $`\operatorname{detTwist}(\chi_1 \chi_2)(F) = \operatorname{detTwist}(\chi_1)(\operatorname{detTwist}(\chi_2)(F))`.
+* {forward}`MulChar.detTwist_constOne`:
+  $`\operatorname{detTwist}(\chi)(\operatorname{constOne}) = \operatorname{detChar}(\chi)`.
+* {forward}`MulChar.detTwist_rankPart`: $`\operatorname{detTwist}(\chi)` commutes with
+  {name}`TauCeti.HallAlgebra.rankPart`.
+* {forward}`MulChar.toClassFunction_detChar` and {forward}`MulChar.toClassFunction_detTwist`:
+  evaluation of $`\operatorname{detChar}(\chi)` and $`\operatorname{detTwist}(\chi)(F)` on
+  $`\operatorname{GL}_n(k)` via {name}`TauCeti.HallAlgebra.toClassFunction`.
 
 ## References
 
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 
 ## Provenance
 
 * Adapted from grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic,
-  PBC), files `src/Lib/LocalGL/Green/TauFunctions.lean` (`New.detChar`) and
-  `src/Lib/LocalGL/Green/LabelCharacters.lean` (`New.evalGL_labelChar_mul_det`).
+  PBC), files
+  [src/Lib/LocalGL/Green/TauFunctions.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/TauFunctions.lean)
+  (the source's determinant character definition) and
+  [src/Lib/LocalGL/Green/LabelCharacters.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/LocalGL/Green/LabelCharacters.lean)
+  (the source's lemma evaluating a label character twisted by the determinant on GL).
 -/
 
 public section
@@ -59,18 +78,19 @@ section Field
 
 variable {k : Type*} [Field k]
 
-/-- The determinant character `χ ∘ det` as an element of `HallAlgebra k`, defined on a
-similarity class `c` via the constant term of its characteristic polynomial. -/
+/-- The determinant character $`\chi \circ \det` as an element of {lean}`HallAlgebra k`, defined on
+a similarity class $`c` via the constant term of its characteristic polynomial. -/
 noncomputable def detChar (χ : MulChar k ℂ) : HallAlgebra k :=
   fun c ↦ χ ((-1) ^ c.dim * c.charpoly.coeff 0)
 
-/-- Coefficient formula for the determinant character `χ.detChar` on an arbitrary similarity
+/-- Coefficient formula for the determinant character {lean}`χ.detChar` on an arbitrary similarity
 class. -/
 theorem detChar_apply (χ : MulChar k ℂ) (c : SimilarityClass k) :
     χ.detChar c = χ ((-1) ^ c.dim * c.charpoly.coeff 0) := by
   rfl
 
-/-- At the similarity class of an endomorphism `g`, `χ.detChar` evaluates to `χ g.det`. -/
+/-- At the similarity class of an endomorphism {lean}`g`, {lean}`χ.detChar` evaluates to
+{lean}`χ g.det`. -/
 @[simp]
 theorem detChar_ofEnd (χ : MulChar k ℂ) {V : Type*} [AddCommGroup V] [Module k V]
     [Module.Finite k V] (g : Module.End k V) :
@@ -78,7 +98,7 @@ theorem detChar_ofEnd (χ : MulChar k ℂ) {V : Type*} [AddCommGroup V] [Module 
   simp only [detChar_apply, dim_ofEnd, charpoly_ofEnd]
   rw [LinearMap.det_eq_sign_charpoly_coeff]
 
-/-- On a dimension-zero similarity class, `χ.detChar` takes the value `1`. -/
+/-- On a dimension-zero similarity class, {lean}`χ.detChar` takes the value $`1`. -/
 @[simp]
 theorem detChar_eq_one_of_dim_eq_zero (χ : MulChar k ℂ) {o : SimilarityClass k} (h : o.dim = 0) :
     χ.detChar o = 1 := by
@@ -86,7 +106,8 @@ theorem detChar_eq_one_of_dim_eq_zero (χ : MulChar k ℂ) {o : SimilarityClass 
   rw [← ofEnd_rep o]
   simp [-ofEnd_rep, LinearMap.det_eq_one_of_subsingleton]
 
-/-- Every determinant character `χ.detChar` is nonzero (it equals `1` on the rank-`0` class). -/
+/-- Every determinant character {lean}`χ.detChar` is nonzero (it equals $`1` on the rank-$`0`
+class). -/
 @[simp]
 theorem detChar_ne_zero (χ : MulChar k ℂ) : χ.detChar ≠ 0 := by
   intro h
@@ -103,7 +124,8 @@ theorem detChar_ofEnd_eq_mul (χ : MulChar k ℂ) {V : Type*} [AddCommGroup V] [
   simp only [detChar_ofEnd, Module.End.invtRestrict_def, Module.End.invtQuot_def, ← map_mul]
   rw [LinearMap.det_eq_det_mul_det U g ((Module.End.mem_invtSubmodule g).1 hU)]
 
-/-- Restricting `χ.detChar` to `GL_n(k)` via `toClassFunction` gives `χ ∘ det`. -/
+/-- Restricting {lean}`χ.detChar` to $`\operatorname{GL}_n(k)` via {name}`toClassFunction` gives
+$`\chi \circ \det`. -/
 theorem toClassFunction_detChar (χ : MulChar k ℂ) {n : Type*} [Fintype n] [DecidableEq n]
     (g : Matrix.GeneralLinearGroup n k) :
     (χ.detChar.toClassFunction n).val g = χ (g : Matrix n n k).det := by
@@ -115,8 +137,8 @@ section Finite
 
 variable {k : Type*} [Field k] [Finite k]
 
-/-- Pointwise multiplication by `χ.detChar` defines a `ℂ`-algebra endomorphism of
-`HallAlgebra k`. -/
+/-- Pointwise multiplication by {lean}`χ.detChar` defines a $`\mathbb{C}`-algebra endomorphism of
+{lean}`HallAlgebra k`. -/
 noncomputable def detTwist (χ : MulChar k ℂ) : HallAlgebra k →ₐ[ℂ] HallAlgebra k :=
   let f : HallAlgebra k →ₗ[ℂ] HallAlgebra k :=
     { toFun F c := χ.detChar c * F c
@@ -137,7 +159,8 @@ noncomputable def detTwist (χ : MulChar k ℂ) : HallAlgebra k →ₐ[ℂ] Hall
       rw [detChar_ofEnd_eq_mul χ U.property]
       ring)
 
-/-- Evaluating `χ.detTwist F` at a similarity class `c` multiplies `F c` by `χ.detChar c`. -/
+/-- Evaluating {lean}`χ.detTwist F` at a similarity class {lean}`c` multiplies {lean}`F c` by
+{lean}`χ.detChar c`. -/
 @[simp]
 theorem detTwist_apply (χ : MulChar k ℂ) (F : HallAlgebra k) (c : SimilarityClass k) :
     χ.detTwist F c = χ.detChar c * F c := by
@@ -149,21 +172,23 @@ theorem detTwist_mul (χ₁ χ₂ : MulChar k ℂ) (F : HallAlgebra k) :
   ext c
   simp [detTwist_apply, detChar_apply, mul_assoc]
 
-/-- Twisting the constant function `𝟙` by `χ` yields the determinant character `χ.detChar`. -/
+/-- Twisting the constant function $`𝟙` by {lean}`χ` yields the determinant character
+{lean}`χ.detChar`. -/
 @[simp]
 theorem detTwist_constOne (χ : MulChar k ℂ) : χ.detTwist constOne = χ.detChar := by
   ext c
   simp [detTwist_apply, constOne_apply]
 
-/-- Twisting by `χ.detChar` commutes with restriction to similarity classes of a given rank. -/
+/-- Twisting by {lean}`χ.detChar` commutes with restriction to similarity classes of a given rank.
+-/
 @[simp]
 theorem detTwist_rankPart (χ : MulChar k ℂ) (n : ℕ) (F : HallAlgebra k) :
     χ.detTwist (rankPart n F) = rankPart n (χ.detTwist F) := by
   ext c
   by_cases h : c.dim = n <;> simp [rankPart_apply, h]
 
-/-- Restricting `χ.detTwist F` to `GL_n(k)` via `toClassFunction` multiplies `F` pointwise by
-`χ ∘ det`. -/
+/-- Restricting {lean}`χ.detTwist F` to $`\operatorname{GL}_n(k)` via {name}`toClassFunction`
+multiplies {lean}`F` pointwise by $`\chi \circ \det`. -/
 theorem toClassFunction_detTwist (χ : MulChar k ℂ) (F : HallAlgebra k) {n : Type*} [Fintype n]
     [DecidableEq n] (g : Matrix.GeneralLinearGroup n k) :
     ((χ.detTwist F).toClassFunction n).val g =

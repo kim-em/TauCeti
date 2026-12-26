@@ -10,15 +10,17 @@ public import TauCeti.QuantumGroups.HalfAlgebra.Serre.CoefficientRing
 
 import Mathlib.Algebra.GroupWithZero.Units.Lemmas
 
+set_option doc.verso true
+
 /-!
 # The localized Serre presentation
 
-The quantum factorials at each simple-root parameter are units in the Serre coefficient
-ring. The divided-power Serre relations therefore define a quotient over this ring.
-Scalar extension along evaluation at a generic parameter identifies this quotient with
-the field-valued Serre presentation, generator for generator.
-The generator-membership and spanning lemmas are
-`SerrePresentation.generator_mem_gradedPiece` and `SerrePresentation.iSup_gradedPiece`
+The quantum factorials at each simple-root parameter are units in the Serre coefficient ring. The
+divided-power Serre relations therefore define a quotient over this ring. Scalar extension along
+evaluation at a generic parameter identifies this quotient with the field-valued Serre presentation,
+generator for generator. The generator-membership and spanning lemmas are
+{name (full := TauCeti.SerrePresentation.generator_mem_gradedPiece)}`SerrePresentation.generator_mem_gradedPiece`
+and {name (full := TauCeti.SerrePresentation.iSup_gradedPiece)}`SerrePresentation.iSup_gradedPiece`
 with the localized power coefficients.
 
 The relations use the divided-power convention of G. Lusztig, *Introduction to Quantum
@@ -54,7 +56,7 @@ abbrev HalfSerre := SerrePresentation.HalfSerre D (serreCoefficients D)
 abbrev halfSerreGenerator (i : I) : HalfSerre D :=
   SerrePresentation.generator D (serreCoefficients D) i
 
-/-- The submodule spanned by the simple-generator words of multidegree `ν`. -/
+/-- The submodule spanned by the simple-generator words of multidegree {lean}`ν`. -/
 abbrev halfSerreGradedPiece (ν : I →₀ ℕ) : Submodule Rₛ (HalfSerre D) :=
   SerrePresentation.gradedPiece D (serreCoefficients D) ν
 

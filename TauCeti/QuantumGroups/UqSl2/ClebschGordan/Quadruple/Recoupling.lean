@@ -9,18 +9,20 @@ public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.Left
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.Middle
 public import TauCeti.QuantumGroups.UqSl2.ClebschGordan.Quadruple.Right
 
+set_option doc.verso true
+
 /-! # Complete fourfold recoupling coordinates
 
 The normalized channel equivalences turn the two-step associator path into an
 invertible map on the complete channel spaces. Its entries are exactly the
-existing `quadRecouplingHom`, and its factorization passes through the two-pair
+existing {name}`TauCeti.UqSl2.quadRecouplingHom`, and its factorization passes through the two-pair
 middle coordinates.
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapters VII and XII.
-* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra `U_q(sl(2))`,
-  `q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapters VII and XII.
+* A. N. Kirillov and N. Yu. Reshetikhin, *Representations of the algebra $`U_q(sl(2))`,
+  $`q`-orthogonal polynomials and invariants of links*, World Scientific, 1989, pp. 285--339
   (for the quantum recoupling pentagon relation, up to basis rescaling).
 
 -/

@@ -8,27 +8,32 @@ module
 public import TauCeti.RepresentationTheory.CharacterTable.CoefficientAction
 public import TauCeti.RepresentationTheory.CharacterTable.Galois
 import TauCeti.RepresentationTheory.Induction.Cyclotomic.SplittingField
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic Galois actions on characters
 
-If `K` contains a primitive `n`-th root of unity and the exponent of the finite group `G` divides
-`n`, Brauer splitting identifies the virtual-character lattice over an algebraically closed
-extension `L` with the lattice over `K`. Transporting coefficient automorphisms along this
-identification gives the Galois action on virtual characters over `L`. Its value formula is
-`(σ · χ)(g) = χ(g ^ j)`, with `j` the cyclotomic exponent `autToPow` of `σ`.
+If $`K` contains a primitive $`n`-th root of unity and the exponent of the finite group $`G` divides
+$`n`, Brauer splitting identifies the virtual-character lattice over an algebraically closed
+extension $`L` with the lattice over $`K`. Transporting coefficient automorphisms along this
+identification gives the Galois action on virtual characters over $`L`. Its value formula is
+$`(\sigma \cdot \chi)(g) = \chi(g^j)`, with $`j` the cyclotomic exponent
+{forward_lean (ns := IsPrimitiveRoot)}`autToPow` of $`\sigma`.
 
 The action permutes the irreducible characters, preserving their degrees. In particular it applies
-to `K = ℚ(ζ_e) ⊆ ℂ`, `L = ℂ`, and the group exponent `e`.
-No extension of an automorphism of `K` to the whole field `L` is chosen.
+to $`K = \mathbb{Q}(\zeta_e) \subseteq \mathbb{C}`, $`L = \mathbb{C}`, and the group exponent $`e`.
+No extension of an automorphism of $`K` to the whole field $`L` is chosen.
 
-The lattice identification is `TauCeti.virtualCharacters_eq_map_of_isPrimitiveRoot`, and
-irreducibility is detected by `TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`.
+The lattice identification is {name}`TauCeti.virtualCharacters_eq_map_of_isPrimitiveRoot`, and
+irreducibility is detected by
+{name}`TauCeti.mem_irreducibleCharacters_of_characterPairing_self_eq_one`.
 
 ## References
 
-* J.-P. Serre, *Linear Representations of Finite Groups* (1977), §§12.3–12.4.
-* I. M. Isaacs, *Character Theory of Finite Groups* (1976), Chapter 9.
+* J.-P. Serre, _Linear Representations of Finite Groups_ (1977), §§12.3–12.4.
+* I. M. Isaacs, _Character Theory of Finite Groups_ (1976), Chapter 9.
 -/
 
 public section

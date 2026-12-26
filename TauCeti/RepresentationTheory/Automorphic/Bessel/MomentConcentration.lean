@@ -9,6 +9,8 @@ public import Mathlib.Basic.Real.Basic
 public import TauCeti.Data.Finset.PartialIntersection
 import Mathlib.Tactic.Linarith
 
+set_option doc.verso true
+
 /-!
 # Concentration of a second moment on intersections of fixers
 
@@ -17,7 +19,8 @@ fixers. If a further fixer captures too much of the moment, include it and charg
 against a factor in the bound. At a selected intersection, either every place has been used,
 or the open-cell estimate can be combined with a relative estimate for its complement.
 
-This is the concentration and absorption argument of `New.Filling.sum_secondMoment_le` in
+This is the concentration and absorption argument of the source's second-moment bound for the
+filling in
 [lsernau/grh-lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Spanning/Unfolding/MomentBounds.lean).
 -/
 
@@ -32,9 +35,9 @@ open Classical in
 fixers: the bound at a full assignment, the open-cell bound at a partial assignment, and the
 relative bound off the open cell when no single extension at some unused place is heavy.
 
-Here `β` is the moment at each group element, with nonnegative total. The set `A i d` fixes
-vector `d` at place `i`, `U` consists of the open reductions, and `C` is the main moment.
-For the Bessel estimate the concentration factor `r` is `b ^ (6 * k)`. -/
+Here {lean}`β` is the moment at each group element, with nonnegative total. The set $`A(i, d)` fixes
+vector $`d` at place $`i`, {lean}`U` consists of the open reductions, and {lean}`C` is the main
+moment. For the Bessel estimate the concentration factor {lean}`r` is $`b^{6 \cdot k}`. -/
 theorem sum_secondMoment_le {ι G : Type*} [Fintype ι] [Fintype G] {D : ι → Type*}
     (A : (i : ι) → D i → Finset G) (U : Finset G) (β : G → ℝ) (hβ : 0 ≤ ∑ g, β g)
     {r b C : ℝ} (hr : 0 ≤ r) (hb : 9 ≤ 4 * b ^ 4)

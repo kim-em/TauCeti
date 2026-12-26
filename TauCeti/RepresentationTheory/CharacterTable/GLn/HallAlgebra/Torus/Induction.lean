@@ -17,55 +17,72 @@ import Mathlib.NumberTheory.MulChar.Lemmas
 import TauCeti.RepresentationTheory.CharacterTable.GLn.HallAlgebra.Torus.Basic
 import TauCeti.RepresentationTheory.Induction.FrobeniusReciprocity
 import TauCeti.RepresentationTheory.Induction.LinearCharacter
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Induction from the Coxeter torus and Green's cuspidal functions
 
-Let `L` be a finite extension of a finite field `k`, `K` a field containing `k`, `φ : L →ₐ[k] K`,
-and `η : K → ℂ`. Relative to any `k`-basis `b : Module.Basis ι k L`, the embedding
-`TauCeti.unitsLeftMulMatrix b : Lˣ →* GL ι k` identifies `Lˣ` with the nonsplit (Coxeter) torus
-`(TauCeti.unitsLeftMulMatrix b).range ≤ GL ι k`.
+Let $`L` be a finite extension of a finite field $`k`, $`K` a field containing $`k`, a $`k`-algebra
+homomorphism $`\varphi : L \to K`, and $`\eta : K \to \mathbb{C}`. Relative to any $`k`-basis
+$`b` (a {name}`Module.Basis` of $`L` over $`k` indexed by $`\iota`), the embedding
+$`\operatorname{unitsLeftMulMatrix}(b) : L^x \to \operatorname{GL} \iota k` identifies $`L^x` with
+the nonsplit (Coxeter) torus the range of {name}`TauCeti.unitsLeftMulMatrix` $`b`, a subgroup of
+$`\operatorname{GL} \iota k`.
 
-Combining the torus identity `TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius` with
-`TauCeti.HallAlgebra.expect_toClassFunction_eq_rankInner` gives the character-pairing formula
-`TauCeti.HallAlgebra.characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius` against any
-class function on `GL ι k`. By Frobenius reciprocity (`TauCeti.characterPairing_ind`) and
-nondegeneracy of `ClassFunction.characterPairing`, the restriction of the pointwise product
-`C_η · μ` to `GL ι k` equals the class function induced from `η ∘ φ` on
-`(TauCeti.unitsLeftMulMatrix b).range`
-(`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`). When `η` is a
-multiplicative character `θ : MulChar K ℂ`, this is the character of the induced representation
-from `θ ∘ φ`
-(`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep`),
-whose value at `1` is the index `[GL ι k : (unitsLeftMulMatrix b).range]`
-(`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_one`).
+Combining the torus identity {name}`TauCeti.HallAlgebra.rankInner_greenCuspidal_fun_mul_moebius`
+with {name}`TauCeti.HallAlgebra.expect_toClassFunction_eq_rankInner` gives the character-pairing
+formula
+{forward}`TauCeti.HallAlgebra.characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius`
+against any class function on $`\operatorname{GL} \iota k`. By Frobenius reciprocity
+({name}`TauCeti.characterPairing_ind`) and nondegeneracy of
+{name (full := TauCeti.ClassFunction.characterPairing)}`ClassFunction.characterPairing`, the
+restriction of the pointwise product $`C_{\eta} \cdot \mu` to $`\operatorname{GL} \iota k` equals
+the class function induced from $`\eta \circ \varphi` on the range of
+{name}`TauCeti.unitsLeftMulMatrix` $`b`
+({forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`). When
+$`\eta` is a multiplicative character $`\theta` (a {name}`MulChar` from $`K` to $`\mathbb{C}`), this
+is the character of the induced representation from $`\theta \circ \varphi`
+({forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep`),
+whose value at $`1` is the index
+$`[\operatorname{GL} \iota k : \operatorname{range}(\operatorname{unitsLeftMulMatrix}(b))]`
+({forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_one`).
 
 ## Main results
 
-* `TauCeti.HallAlgebra.rankInner_greenCuspidal_mul_moebius_eq_expect`: the rank-`finrank k L`
-  inner product of `C_η · μ` with any `Y` equals the torus mean over `Lˣ`.
-* `TauCeti.HallAlgebra.characterPairing_toClassFunction_of_rankInner_eq`: pairing `X|_{GL ι k}`
-  against any class function `h` reduces to the mean over `Aˣ` whenever `rankInner |ι| X Y` is the
-  corresponding torus mean.
-* `TauCeti.HallAlgebra.characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius`: pairing
-  `(C_η · μ)|_{GL ι k}` against any class function `h` reduces to the mean over `Lˣ`.
-* `TauCeti.HallAlgebra.toClassFunction_eq_indClassFun_of_rankInner_eq`: a Hall-algebra function
-  whose rank-`|ι|` inner product with every `Y` is a torus mean over `Aˣ` restricts on `GL ι k`
-  to the class function induced from `(unitsLeftMulMatrix B).range`.
-* `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`: on `GL ι k`
-  for any `k`-basis `b : Module.Basis ι k L`, `(C_η · μ)|_{GL ι k}` equals `Subgroup.indClassFun`
-  of `η ∘ φ` from `(TauCeti.unitsLeftMulMatrix b).range`.
-* `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep`: for a
-  multiplicative character `θ : MulChar K ℂ`, `(C_θ · μ)|_{GL ι k}` is the character of the
-  representation induced from `θ ∘ φ` on `(TauCeti.unitsLeftMulMatrix b).range`.
-* `TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_one`: evaluation at
-  `1 ∈ GL ι k` gives `(TauCeti.unitsLeftMulMatrix b).range.index`.
+* {forward}`TauCeti.HallAlgebra.rankInner_greenCuspidal_mul_moebius_eq_expect`: the
+  rank-$`\operatorname{finrank}(k, L)` inner product of $`C_{\eta} \cdot \mu` with any $`Y` equals
+  the torus mean over $`L^x`.
+* {forward}`TauCeti.HallAlgebra.characterPairing_toClassFunction_of_rankInner_eq`: pairing
+  $`X|_{\operatorname{GL} \iota k}` against any class function $`h` reduces to the mean over $`A^x`
+  whenever the rank-$`|\iota|` inner product {name}`TauCeti.HallAlgebra.rankInner` of $`X` and $`Y`
+  is the corresponding torus mean.
+* {forward}`TauCeti.HallAlgebra.characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius`:
+  pairing $`(C_{\eta} \cdot \mu)|_{\operatorname{GL} \iota k}` against any class function $`h`
+  reduces to the mean over $`L^x`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_eq_indClassFun_of_rankInner_eq`: a Hall-algebra
+  function whose rank-$`|\iota|` inner product with every $`Y` is a torus mean over $`A^x` restricts
+  on $`\operatorname{GL} \iota k` to the class function induced from the range of
+  {name}`TauCeti.unitsLeftMulMatrix` $`B`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun`: on
+  $`\operatorname{GL} \iota k` for any $`k`-basis $`b` (a
+  {name}`Module.Basis` of $`L` over $`k` indexed by $`\iota`),
+  $`(C_{\eta} \cdot \mu)|_{\operatorname{GL} \iota k}` equals {name}`Subgroup.indClassFun` of
+  $`\eta \circ \varphi` from the range of {name}`TauCeti.unitsLeftMulMatrix` $`b`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep`:
+  for a multiplicative character $`\theta` (a {name}`MulChar` from $`K` to $`\mathbb{C}`),
+  $`(C_{\theta} \cdot \mu)|_{\operatorname{GL} \iota k}` is the character of the representation
+  induced from $`\theta \circ \varphi` on the range of {name}`TauCeti.unitsLeftMulMatrix` $`b`.
+* {forward}`TauCeti.HallAlgebra.toClassFunction_greenCuspidal_fun_mul_moebius_one`: evaluation at
+  $`1 \in \operatorname{GL} \iota k` gives the {name}`Subgroup.index` of the range of
+  {name}`TauCeti.unitsLeftMulMatrix` $`b`.
 
 ## References
 
-* R. W. Carter, *Finite Groups of Lie Type: Conjugacy Classes and Complex Characters*, Wiley
+* R. W. Carter, _Finite Groups of Lie Type: Conjugacy Classes and Complex Characters_, Wiley
   (1985), Theorem 7.5.3 (the product of a Deligne–Lusztig character with the Steinberg character).
-* J. A. Green, *The characters of the finite general linear groups*, Trans. Amer. Math. Soc. 80
+* J. A. Green, _The characters of the finite general linear groups_, Trans. Amer. Math. Soc. 80
   (1955), 402–447.
 -/
 
@@ -80,9 +97,10 @@ section Induction
 
 variable {k K L : Type*} [Field k] [Finite k] [Field K] [Algebra k K] [Field L] [Algebra k L]
 
-/-- Pairing `X.toClassFunction ι` against any class function `h` on `GL ι k` reduces to the mean
-over `Aˣ` along any map `j : Aˣ → GL ι k` realizing left multiplication on `A` whenever
-`rankInner (Fintype.card ι) X Y` equals the corresponding torus mean for every `Y`. -/
+/-- Pairing {lean}`X.toClassFunction ι` against any class function {lean}`h` on {lean}`GL ι k`
+reduces to the mean over $`A^x` along any map {lean}`j : Aˣ → GL ι k` realizing left multiplication
+on {lean}`A` whenever {lean}`rankInner (Fintype.card ι) X` evaluated at $`Y` equals the
+corresponding torus mean for every $`Y`. -/
 theorem characterPairing_toClassFunction_of_rankInner_eq {k A ι : Type*} [Field k] [Fintype k]
     [DecidableEq k] [Ring A] [Algebra k A] [Module.Finite k A] [Fintype ι] [DecidableEq ι]
     [Fintype Aˣ] [Fintype (GL ι k)] {η : Aˣ → ℂ} {j : Aˣ → GL ι k}
@@ -116,8 +134,9 @@ theorem characterPairing_toClassFunction_of_rankInner_eq {k A ι : Type*} [Field
   · congr! 2 with z
     rw [← hj z, hYval (j z)]
 
-/-- The rank-`finrank k L` inner product of `C_η · μ` with any `Y : HallAlgebra k` equals the
-torus mean over `Lˣ` of `conj (η (φ z)) * Y (ofEnd (Algebra.lmul k L z))`. -/
+/-- The rank-{lean}`finrank k L` inner product of $`C_{\eta} \cdot \mu` with any
+{lean}`Y : HallAlgebra k` equals the torus mean over $`L^x` of
+{lean}`fun z : Lˣ => conj (η (φ z)) * Y (ofEnd (Algebra.lmul k L z))`. -/
 theorem rankInner_greenCuspidal_mul_moebius_eq_expect [Fintype k] [DecidableEq k] [Finite L]
     [Fintype Lˣ] (φ : L →ₐ[k] K) (η : K → ℂ) (Y : HallAlgebra k) :
     rankInner (finrank k L) (fun c ↦ greenCuspidal K η c * moebius c) Y =
@@ -129,9 +148,10 @@ theorem rankInner_greenCuspidal_mul_moebius_eq_expect [Fintype k] [DecidableEq k
   refine Eq.trans ?_ (htorus.trans (by congr!))
   congr 1; funext g; simp only [toClassFunction_apply, map_mul, conj_moebius]; ring
 
-/-- Pairing `(C_η · μ)|_{GL ι k}` against any class function `h` on `GL ι k` reduces via the torus
-identity to the mean over `Lˣ` along any map `j : Lˣ → GL ι k` realizing left multiplication on
-`L` when `finrank k L = Fintype.card ι`. -/
+/-- Pairing $`(C_{\eta} \cdot \mu)|_{\operatorname{GL} \iota k}` against any class function
+{lean}`h` on {lean}`GL ι k` reduces via the torus identity to the mean over $`L^x` along any map
+{lean}`j : Lˣ → GL ι k` realizing left multiplication on {lean}`L` when
+{lean}`finrank k L = Fintype.card ι`. -/
 theorem characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius {ι : Type*} [Fintype ι]
     [DecidableEq ι] [Finite L] [Fintype Lˣ] [Fintype (GL ι k)]
     (hrank : finrank k L = Fintype.card ι) (φ : L →ₐ[k] K) (η : K → ℂ) {j : Lˣ → GL ι k}
@@ -147,11 +167,12 @@ theorem characterPairing_toClassFunction_greenCuspidal_fun_mul_moebius {ι : Typ
   exact characterPairing_toClassFunction_of_rankInner_eq (η := fun z : Lˣ ↦ η (φ z)) hj _
     (fun Y ↦ hrank ▸ rankInner_greenCuspidal_mul_moebius_eq_expect φ η Y) h
 
-/-- If `A` is a finite `k`-algebra with basis `B : Module.Basis ι k A` and `X : HallAlgebra k` has
-rank-`|ι|` inner product with every `Y` equal to the mean over `t ∈ Aˣ` of
-`conj (η t) * Y (ofEnd (Algebra.lmul k A t))` for a conjugation-invariant `η : Aˣ → ℂ`, then
-`(X.toClassFunction ι).val` equals the class function induced from `(unitsLeftMulMatrix B).range`
-by `η` transferred along `unitsLeftMulMatrix B`. -/
+/-- If {lean}`A` is a finite {lean}`k`-algebra with basis {lean}`B : Module.Basis ι k A` and
+{lean}`X : HallAlgebra k` has rank-$`|\iota|` inner product with every $`Y` equal to the mean over
+$`t \in A^x` of $`\overline{\eta(t)} \cdot Y(\operatorname{ofEnd}(\operatorname{lmul}_{k,A}(t)))`
+for a conjugation-invariant $`\eta : A^x \to \mathbb{C}`, then {lean}`(X.toClassFunction ι).val`
+equals the class function induced from {lean}`(unitsLeftMulMatrix B).range` by {lean}`η` transferred
+along {lean}`unitsLeftMulMatrix B`. -/
 theorem toClassFunction_eq_indClassFun_of_rankInner_eq {k A ι : Type*} [Field k] [Fintype k]
     [DecidableEq k] [Ring A] [Algebra k A] [Module.Finite k A] [Fintype ι] [DecidableEq ι]
     [Fintype Aˣ] (B : Module.Basis ι k A) {η : Aˣ → ℂ} (hη : ∀ y c : Aˣ, η (c * y * c⁻¹) = η y)
@@ -184,9 +205,10 @@ theorem toClassFunction_eq_indClassFun_of_rankInner_eq {k A ι : Type*} [Field k
     simp [f, ht]
   exact (congrArg Subtype.val heq).trans (funext (Subgroup.indClassFunction_apply Tsub f))
 
-/-- **Torus induction formula for `C_η · μ` on `GL ι k`.** Relative to any `k`-basis
-`b : Module.Basis ι k L`, the restriction of `C_η · μ` to `GL ι k` equals the class function
-induced from `η ∘ φ` on `(TauCeti.unitsLeftMulMatrix b).range`. -/
+/-- *Torus induction formula for $`C_{\eta} \cdot \mu` on {lean}`GL ι k`.* Relative to any
+{lean}`k`-basis {lean}`b : Module.Basis ι k L`, the restriction of $`C_{\eta} \cdot \mu` to
+{lean}`GL ι k` equals the class function induced from $`\eta \circ \varphi` on
+{lean}`(TauCeti.unitsLeftMulMatrix b).range`. -/
 theorem toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun {ι : Type*} [Fintype ι]
     [DecidableEq ι] (b : Module.Basis ι k L) (φ : L →ₐ[k] K) (η : K → ℂ) :
     (HallAlgebra.toClassFunction (fun c ↦ greenCuspidal K η c * moebius c) ι).val =
@@ -200,9 +222,10 @@ theorem toClassFunction_greenCuspidal_fun_mul_moebius_eq_indClassFun {ι : Type*
     (fun y c ↦ by rw [mul_inv_cancel_comm]) _ fun Y ↦
       Module.finrank_eq_card_basis b ▸ rankInner_greenCuspidal_mul_moebius_eq_expect φ η Y
 
-/-- When `θ : MulChar K ℂ` is a multiplicative character, `(C_θ · μ)|_{GL ι k}` is the character
-of the representation induced from the linear character `θ ∘ φ` on
-`(TauCeti.unitsLeftMulMatrix b).range`. -/
+/-- When {lean}`θ : MulChar K ℂ` is a multiplicative character,
+$`(C_{\theta} \cdot \mu)|_{\operatorname{GL} \iota k}` is the character of the representation
+induced from the linear character $`\theta \circ \varphi` on
+{lean}`(TauCeti.unitsLeftMulMatrix b).range`. -/
 theorem toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep {ι : Type*}
     [Fintype ι] [DecidableEq ι] (b : Module.Basis ι k L) (φ : L →ₐ[k] K) (θ : MulChar K ℂ) :
     (HallAlgebra.toClassFunction (fun c ↦ greenCuspidal K θ c * moebius c) ι).val =
@@ -217,8 +240,9 @@ theorem toClassFunction_greenCuspidal_fun_mul_moebius_eq_character_indFDRep {ι 
   congr 1; funext t
   simp [FDRep.char_ofLinearCharacter]
 
-/-- The degree (value at `1`) of `(C_θ · μ)|_{GL ι k}` for a multiplicative character
-`θ : MulChar K ℂ` is the index of `(TauCeti.unitsLeftMulMatrix b).range` in `GL ι k`. -/
+/-- The degree (value at $`1`) of $`(C_{\theta} \cdot \mu)|_{\operatorname{GL} \iota k}` for a
+multiplicative character {lean}`θ : MulChar K ℂ` is the index of
+{lean}`(TauCeti.unitsLeftMulMatrix b).range` in {lean}`GL ι k`. -/
 theorem toClassFunction_greenCuspidal_fun_mul_moebius_one {ι : Type*} [Fintype ι] [DecidableEq ι]
     (b : Module.Basis ι k L) (φ : L →ₐ[k] K) (θ : MulChar K ℂ) :
     (HallAlgebra.toClassFunction

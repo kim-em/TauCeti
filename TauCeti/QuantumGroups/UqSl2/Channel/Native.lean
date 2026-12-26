@@ -11,6 +11,8 @@ public import Mathlib.LinearAlgebra.TensorProduct.Basis
 
 import Mathlib.Tactic
 
+set_option doc.verso true
+
 /-!
 # The invariant tensor and contraction of the fundamental representation
 
@@ -20,11 +22,11 @@ the counit action. Their coordinates supply the coefficients of the OqSL2 pairin
 
 ## References
 
-* C. Kassel, *Quantum Groups*, Graduate Texts in Mathematics 155, Chapter VII, for
-  the fundamental representation of `U_q(sl₂)` and its invariant tensor.
-* A. Virelizier, *Quantum groups*, Section 4.1, for the evaluation and coevaluation
+* C. Kassel, _Quantum Groups_, Graduate Texts in Mathematics 155, Chapter VII, for
+  the fundamental representation of $`U_q(sl_2)` and its invariant tensor.
+* A. Virelizier, _Quantum groups_, Section 4.1, for the evaluation and coevaluation
   morphisms of the fundamental representation. Here the ladder basis fixes the
-  unnormalized tensor `v₀ ⊗ v₁ − q v₁ ⊗ v₀` and contraction `x₀₁ − q x₁₀`.
+  unnormalized tensor $`v_0 \otimes v_1 - q v_1 \otimes v_0` and contraction $`x_{01} - q x_{10}`.
 -/
 
 public noncomputable section
