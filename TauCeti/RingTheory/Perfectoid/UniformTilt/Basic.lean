@@ -13,99 +13,119 @@ import TauCeti.RingTheory.Perfection
 import Mathlib.LinearAlgebra.SModEq.Pow
 import Mathlib.Topology.Algebra.IsUniformGroup.Basic
 import Mathlib.Topology.UniformSpace.UniformApproximation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tilt of a complete uniform Tate ring
 
-Fix a prime `p` and let `B` be a complete Hausdorff uniform Tate ring in which `p` is
-topologically nilpotent; `B` is not assumed perfectoid. Its *tilt* is the multiplicative monoid
-`B♭ = lim_{x ↦ x ^ p} B` of compatible systems `(x⁽ⁿ⁾)ₙ` with `(x⁽ⁿ⁺¹⁾) ^ p = x⁽ⁿ⁾` (Mathlib's
-`Perfection B p`), with coordinatewise multiplication and the *limit addition*
-`(x + y)⁽ⁱ⁾ = lim_{m → ∞} (x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m`.
-This file constructs that addition and shows that it makes `B♭` a perfect commutative ring of
-characteristic `p` (when `B ≠ 0`), functorial in continuous ring homomorphisms `g : B → C`. With
-the inverse-limit topology, induced by the coordinates from the product topology on `ℕ → B`, and
-the uniform structure of its additive group, `B♭` is a complete Hausdorff topological ring, and
-the coordinates and the maps `g♭` are continuous.
-Coordinatewise addition is not the ring structure, as it does not in general preserve compatible
-systems; when `p = 0` in `B` the two additions agree.
+Fix a prime $`p` and let $`B` be a complete Hausdorff uniform Tate ring in which $`p` is
+topologically nilpotent; $`B` is not assumed perfectoid. Its _tilt_ is the multiplicative monoid
+$`B^\flat = \lim_{x \mapsto x^p} B` of compatible systems $`(x^{(n)})_n` with
+$`(x^{(n+1)})^p = x^{(n)}` (Mathlib's {name}`Perfection` of $`B` and $`p`), with coordinatewise
+multiplication and the _limit addition_
+$`(x + y)^{(i)} = \lim_{m \to \infty} (x^{(i+m)} + y^{(i+m)})^{p^m}`. This file constructs that
+addition and shows that it makes $`B^\flat` a perfect commutative ring of characteristic $`p` (when
+$`B \ne 0`), functorial in continuous ring homomorphisms $`g : B \to C`. With the inverse-limit
+topology, induced by the coordinates from the product topology on $`\mathbb{N} \to B`, and the
+uniform structure of its additive group, $`B^\flat` is a complete Hausdorff topological ring, and
+the coordinates and the maps $`g^\flat` are continuous. Coordinatewise addition is not the ring
+structure, as it does not in general preserve compatible systems; when $`p = 0` in $`B` the two
+additions agree.
 
-The type synonym `TauCeti.Perfectoid.uniformTilt p B` carries the ring structure, so that it does
-not clash with Mathlib's coordinatewise ring structure on `Perfection B p` when `B` has
-characteristic `p`.
+The type synonym {forward}`TauCeti.Perfectoid.uniformTilt` of $`p` and $`B` carries the ring
+structure, so that it does not clash with Mathlib's coordinatewise ring structure on
+{name}`Perfection` of $`B` and $`p` when $`B` has characteristic $`p`.
 
 ## Implementation notes
 
-The usual proof of convergence estimates with a power-multiplicative norm. Here the estimates
-are made inside the ring, with the power-bounded subring `B°` playing the closed unit ball. For
-`c ∈ B°` and `N : ℕ` let `W(c, N) = {z | c * z ^ p ^ N ∈ B°}` (for a power-multiplicative norm,
-these are the `z` with `|z| ≤ |c|⁻¹ ^ (1 / p ^ N)`). Since `B°` is integrally closed in `B`, a
-product `z₁ ^ a * z₂ ^ b` of elements of `W(c, N)` with `a + b ≤ p ^ N` satisfies
-`c * z₁ ^ a * z₂ ^ b ∈ B°`; hence `W(c, N)` is an additive subgroup and degree-`p` monomials in
-`W(c, N + 1)` lie in `W(c, N)`. With the binomial theorem this gives, for `β, δ ∈ W(c, N + n)`
-and `k ≥ 1`, `(β + p ^ k * δ) ^ p ^ n - β ^ p ^ n ∈ p ^ (k + n) • W(c, N)`.
-Every coordinate `x⁽ⁿ⁾` of an element of `B♭` lies in `W(c, n)` once `c` is a power of a
-pseudouniformiser with `c * x⁽⁰⁾ ∈ B°`, and `W(c, 0) = c⁻¹ B°` is bounded because `B` is uniform.
-So the defining sequence has consecutive differences in `p ^ (m + 1) • c⁻¹ B°`, which tend to zero
-because `p` is topologically nilpotent, and its limit is congruent to `x⁽ⁱ⁾ + y⁽ⁱ⁾` modulo
-`p • W(c, i)`. The ring axioms follow from this congruence: two sequences congruent modulo `p` in
-this sense have the same limit.
+The usual proof of convergence estimates with a power-multiplicative norm. Here the estimates are
+made inside the ring, with the power-bounded subring $`B^\circ` playing the closed unit ball. For
+$`c \in B^\circ` and $`N : \mathbb{N}` let $`W(c, N) = \{z \mid c \cdot z^{p^N} \in B^\circ\}` (for
+a power-multiplicative norm, these are the $`z` with $`|z| \le (|c|^{-1})^{1 / p^N}`). Since
+$`B^\circ` is integrally closed in $`B`, a product $`z_1^a \cdot z_2^b` of elements of $`W(c, N)`
+with $`a + b \le p^N` satisfies $`c \cdot z_1^a \cdot z_2^b \in B^\circ`; hence $`W(c, N)` is an
+additive subgroup and degree-$`p` monomials in $`W(c, N + 1)` lie in $`W(c, N)`. With the binomial
+theorem this gives, for $`\beta, \delta \in W(c, N + n)` and $`k \ge 1`,
+$`(\beta + p^k \cdot \delta)^{p^n} - \beta^{p^n} \in p^{k + n} \cdot W(c, N)`. Every coordinate
+$`x^{(n)}` of an element of $`B^\flat` lies in $`W(c, n)` once $`c` is a power of a
+pseudouniformiser with $`c \cdot x^{(0)} \in B^\circ`, and $`W(c, 0) = c^{-1} B^\circ` is bounded
+because $`B` is uniform. So the defining sequence has consecutive differences in
+$`p^{m + 1} \cdot c^{-1} B^\circ`, which tend to zero because $`p` is topologically nilpotent, and
+its limit is congruent to $`x^{(i)} + y^{(i)}` modulo $`p \cdot W(c, i)`. The ring axioms follow
+from this congruence: two sequences congruent modulo $`p` in this sense have the same limit.
 
-The same estimates are uniform: the error `(x + y)⁽ⁱ⁾ - (x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m` lies in
-`p ^ (m + 1) c⁻¹ B°` for all `x, y` whose zeroth coordinates are moved into `B°` by `c`, which is an
-open condition. So each coordinate of `x + y` is a locally uniform limit of continuous functions,
-and addition is continuous. Similarly the coordinates are uniformly continuous on such sets for
-the additive uniformity, which contain a member of every Cauchy filter; the limits of the
-coordinates of a Cauchy filter then form a compatible system, its limit in `B♭`.
+The same estimates are uniform: the error $`(x + y)^{(i)} - (x^{(i+m)} + y^{(i+m)})^{p^m}` lies in
+$`p^{m + 1} c^{-1} B^\circ` for all $`x, y` whose zeroth coordinates are moved into $`B^\circ` by
+$`c`, which is an open condition. So each coordinate of $`x + y` is a locally uniform limit of
+continuous functions, and addition is continuous. Similarly the coordinates are uniformly continuous
+on such sets for the additive uniformity, which contain a member of every Cauchy filter; the limits
+of the coordinates of a Cauchy filter then form a compatible system, its limit in $`B^\flat`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.uniformTilt p B`: the tilt `B♭`, a type synonym for `Perfection B p`.
-* `TauCeti.Perfectoid.uniformTilt.commRing`: its commutative ring structure (the instance
-  `uniformTilt.instCommRing`), with the multiplication of `Perfection B p` and the limit addition.
-* `TauCeti.Perfectoid.uniformTilt.coeff n : uniformTilt p B →* B`: the `n`-th coordinate.
-* `TauCeti.Perfectoid.uniformTilt.coeffMonoidWithZeroHom n : uniformTilt p B →*₀ B`: the `n`-th
-  coordinate as a monoid-with-zero homomorphism.
-* `TauCeti.Perfectoid.uniformTilt.mk`: the element with a given compatible system of coordinates.
-* `TauCeti.Perfectoid.uniformTilt.map g hg : uniformTilt p B →+* uniformTilt p C`: the ring
-  homomorphism `g♭`, `(x⁽ⁿ⁾)ₙ ↦ (g x⁽ⁿ⁾)ₙ`, induced by a continuous ring homomorphism `g : B → C`.
-* `TauCeti.Perfectoid.uniformTilt.instTopologicalSpace`: the inverse-limit topology, and
-  `TauCeti.Perfectoid.uniformTilt.instUniformSpace`: the uniform structure of the additive group.
+* {forward}`TauCeti.Perfectoid.uniformTilt` of $`p` and $`B`: the tilt $`B^\flat`, a type synonym
+  for {name}`Perfection` of $`B` and $`p`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.commRing`: its commutative ring structure (the instance
+  {forward (full := TauCeti.Perfectoid.uniformTilt.instCommRing)}`uniformTilt.instCommRing`), with
+  the multiplication of {name}`Perfection` of $`B` and $`p` and the limit addition.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff` of $`n`, a monoid homomorphism
+  $`B^\flat \to B`: the $`n`-th coordinate.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeffMonoidWithZeroHom` of $`n`, a monoid-with-zero
+  homomorphism $`B^\flat \to B`: the $`n`-th coordinate.
+* {forward}`TauCeti.Perfectoid.uniformTilt.mk`: the element with a given compatible system of
+  coordinates.
+* {forward}`TauCeti.Perfectoid.uniformTilt.map` applied to $`g` and its continuity hypothesis hg, a
+  ring homomorphism from uniformTilt $`p` $`B` to uniformTilt $`p` $`C`: the ring homomorphism
+  $`g^\flat`, $`(x^{(n)})_n \mapsto (g x^{(n)})_n`, induced by a continuous ring homomorphism
+  $`g : B \to C`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.instTopologicalSpace`: the inverse-limit topology, and
+  {forward}`TauCeti.Perfectoid.uniformTilt.instUniformSpace`: the uniform structure of the additive
+  group.
 
 ## Main results
 
-* `TauCeti.Perfectoid.uniformTilt.coeff_add`: the limit formula for the coordinates of a sum.
-* `TauCeti.Perfectoid.uniformTilt.coeff_add_sub_mem`: for `x, y` with power-bounded zeroth
-  coordinates, `(x + y)⁽ⁱ⁾ - x⁽ⁱ⁾ - y⁽ⁱ⁾ ∈ p • B°`.
-* `TauCeti.Perfectoid.uniformTilt.coeff_add_sub_mem_of_forall_mem`: for a closed subring
-  `A ⊆ B°` and `x, y` with all coordinates in `A`, `(x + y)⁽ⁱ⁾ - x⁽ⁱ⁾ - y⁽ⁱ⁾ ∈ p • A`.
-* `TauCeti.Perfectoid.uniformTilt.coeff_add_of_charP`: in characteristic `p` the addition is
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_add`: the limit formula for the coordinates of a
+  sum.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_add_sub_mem`: for $`x, y` with power-bounded zeroth
+  coordinates, $`(x + y)^{(i)} - x^{(i)} - y^{(i)} \in p \cdot B^\circ`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_add_sub_mem_of_forall_mem`: for a closed subring
+  $`A \subseteq B^\circ` and $`x, y` with all coordinates in $`A`,
+  $`(x + y)^{(i)} - x^{(i)} - y^{(i)} \in p \cdot A`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_add_of_charP`: in characteristic $`p` the addition
+  is coordinatewise.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_zero_eq_zero_iff`: in the tilt of a reduced ring,
+  $`x^\sharp = 0` only for $`x = 0`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.perfectRing` and
+  {forward}`TauCeti.Perfectoid.uniformTilt.charP`: the tilt is perfect, and of characteristic $`p`
+  when $`B` is nonzero.
+* {forward}`TauCeti.Perfectoid.uniformTilt.coeff_map`,
+  {forward}`TauCeti.Perfectoid.uniformTilt.map_id` and
+  {forward}`TauCeti.Perfectoid.uniformTilt.map_comp`: $`g^\flat` acts coordinatewise, and tilting is
+  a functor.
+* {forward}`TauCeti.Perfectoid.uniformTilt.isEmbedding_coeff`: the coordinates embed the tilt into
+  $`\mathbb{N} \to B`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.tendsto_nhds_iff` and
+  {forward}`TauCeti.Perfectoid.uniformTilt.continuous_iff`: convergence and continuity are
   coordinatewise.
-* `TauCeti.Perfectoid.uniformTilt.coeff_zero_eq_zero_iff`: in the tilt of a reduced ring, `x♯ = 0`
-  only for `x = 0`.
-* `TauCeti.Perfectoid.uniformTilt.perfectRing` and `TauCeti.Perfectoid.uniformTilt.charP`: the tilt
-  is perfect, and of characteristic `p` when `B` is nonzero.
-* `TauCeti.Perfectoid.uniformTilt.coeff_map`, `TauCeti.Perfectoid.uniformTilt.map_id` and
-  `TauCeti.Perfectoid.uniformTilt.map_comp`: `g♭` acts coordinatewise, and tilting is a functor.
-* `TauCeti.Perfectoid.uniformTilt.isEmbedding_coeff`: the coordinates embed the tilt into
-  `ℕ → B`.
-* `TauCeti.Perfectoid.uniformTilt.tendsto_nhds_iff` and
-  `TauCeti.Perfectoid.uniformTilt.continuous_iff`: convergence and continuity are coordinatewise.
-* `TauCeti.Perfectoid.uniformTilt.instIsTopologicalRing`,
-  `TauCeti.Perfectoid.uniformTilt.instCompleteSpace` and
-  `TauCeti.Perfectoid.uniformTilt.instT2Space`: the tilt is a complete Hausdorff topological ring.
-* `TauCeti.Perfectoid.uniformTilt.continuous_coeff` and
-  `TauCeti.Perfectoid.uniformTilt.continuous_map`: the coordinates and `g♭` are continuous.
-* `Finset.span_image_uniformTilt_coeff_zero_eq_top_of_exists_isUnit` and
-  `Finset.isOpen_span_image_uniformTilt_coeff_zero_of_exists_isUnit`: sharp images of a finite
-  subset of `B♭` containing a unit generate the unit (hence open) ideal of `B`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.instIsTopologicalRing`,
+  {forward}`TauCeti.Perfectoid.uniformTilt.instCompleteSpace` and
+  {forward}`TauCeti.Perfectoid.uniformTilt.instT2Space`: the tilt is a complete Hausdorff
+  topological ring.
+* {forward}`TauCeti.Perfectoid.uniformTilt.continuous_coeff` and
+  {forward}`TauCeti.Perfectoid.uniformTilt.continuous_map`: the coordinates and $`g^\flat` are
+  continuous.
+* {forward}`Finset.span_image_uniformTilt_coeff_zero_eq_top_of_exists_isUnit` and
+  {forward}`Finset.isOpen_span_image_uniformTilt_coeff_zero_of_exists_isUnit`: sharp images of a
+  finite subset of $`B^\flat` containing a unit generate the unit (hence open) ideal of $`B`.
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1(a) and (d).
-* P. Scholze, *Étale cohomology of diamonds*, Definition 3.9 and Lemma 3.10.
-* P. Scholze, *Perfectoid spaces*, Lemma 3.4 and Proposition 5.17.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1(a) and (d).
+* P. Scholze, _Étale cohomology of diamonds_, Definition 3.9 and Lemma 3.10.
+* P. Scholze, _Perfectoid spaces_, Lemma 3.4 and Proposition 5.17.
 -/
 
 public section
@@ -116,9 +136,10 @@ namespace TauCeti.Perfectoid
 
 variable (p : ℕ) (B : Type*) [CommRing B]
 
-/-- The *tilt* `B♭ = lim_{x ↦ x ^ p} B` of a complete uniform Tate ring `B` in which `p` is
-topologically nilpotent: Mathlib's monoid `Perfection B p` of compatible systems of `p`-th roots,
-renamed to carry the ring structure with the limit addition (`uniformTilt.instCommRing`). -/
+/-- The _tilt_ $`B^\flat = \lim_{x \mapsto x^p} B` of a complete uniform Tate ring {lean}`B` in
+which {lean}`p` is topologically nilpotent: Mathlib's monoid {lean}`Perfection B p` of compatible
+systems of {lean}`p`-th roots, renamed to carry the ring structure with the limit addition
+({forward}`uniformTilt.instCommRing`). -/
 @[expose] def uniformTilt : Type _ := Perfection B p
 
 variable {p B}
@@ -129,7 +150,8 @@ variable [hp : Fact p.Prime] [TopologicalSpace B] [NonarchimedeanAddGroup B]
   [SeparatelyContinuousMul B]
 
 variable (p) in
-/-- For `c ∈ B°`, the additive subgroup `W(c, N)` of elements `z` with `c * z ^ p ^ N ∈ B°`. -/
+/-- For $`c \in B^\circ`, the additive subgroup $`W(c, N)` of elements $`z` with
+$`c \cdot z^{p^N} \in B^\circ`. -/
 private def boundSubgroup (c : powerBoundedSubring B) (N : ℕ) : AddSubgroup B where
   carrier := {z | (c : B) * z ^ p ^ N ∈ powerBoundedSubring B}
   zero_mem' := by
@@ -147,7 +169,7 @@ private def boundSubgroup (c : powerBoundedSubring B) (N : ℕ) : AddSubgroup B 
     exact mul_mem (pow_mem (neg_mem (one_mem _)) _) hS
 
 variable (p) in
-/-- The additive subgroup `p ^ k • W(c, N)`. -/
+/-- The additive subgroup $`p^k \cdot W(c, N)`. -/
 private def scaledSubgroup (c : powerBoundedSubring B) (N k : ℕ) : AddSubgroup B :=
   (boundSubgroup p c N).map (AddMonoidHom.mulLeft ((p : B) ^ k))
 
@@ -164,18 +186,18 @@ private theorem mem_boundSubgroup_one {N : ℕ} {z : B} :
     z ∈ boundSubgroup p (1 : powerBoundedSubring B) N ↔ z ^ p ^ N ∈ powerBoundedSubring B := by
   rw [mem_boundSubgroup, OneMemClass.coe_one, one_mul]
 
-/-- `W(c, N)` is a module over `B°`. -/
+/-- $`W(c, N)` is a module over $`B^\circ`. -/
 private theorem mul_mem_boundSubgroup {N : ℕ} {a z : B} (ha : a ∈ powerBoundedSubring B)
     (hz : z ∈ boundSubgroup p c N) : a * z ∈ boundSubgroup p c N := by
   rw [mem_boundSubgroup, mul_pow, mul_left_comm]
   exact mul_mem (pow_mem ha _) hz
 
-/-- `z ^ p ^ n` lies in `W(c, M)` exactly when `z` lies in `W(c, M + n)`. -/
+/-- $`z^{p^n}` lies in $`W(c, M)` exactly when {lean}`z` lies in $`W(c, M + n)`. -/
 private theorem pow_mem_boundSubgroup_iff {M n : ℕ} {z : B} :
     z ^ p ^ n ∈ boundSubgroup p c M ↔ z ∈ boundSubgroup p c (M + n) := by
   rw [mem_boundSubgroup, mem_boundSubgroup, ← pow_mul, ← pow_add, add_comm n]
 
-/-- The subgroups `W(c, N)` decrease with `N`. -/
+/-- The subgroups $`W(c, N)` decrease with {lean}`N`. -/
 private theorem boundSubgroup_succ_le (N : ℕ) :
     boundSubgroup p c (N + 1) ≤ boundSubgroup p c N := by
   intro z hz
@@ -191,7 +213,7 @@ private theorem boundSubgroup_succ_le (N : ℕ) :
 private theorem antitone_boundSubgroup : Antitone (boundSubgroup p c) :=
   antitone_nat_of_succ_le boundSubgroup_succ_le
 
-/-- Monomials of degree `p` in two elements of `W(c, N + 1)` lie in `W(c, N)`. -/
+/-- Monomials of degree {lean}`p` in two elements of $`W(c, N + 1)` lie in $`W(c, N)`. -/
 private theorem pow_mul_pow_mem_boundSubgroup {N j l : ℕ} {S T : B} (hjl : j + l = p)
     (hS : S ∈ boundSubgroup p c (N + 1)) (hT : T ∈ boundSubgroup p c (N + 1)) :
     S ^ j * T ^ l ∈ boundSubgroup p c N := by
@@ -199,7 +221,7 @@ private theorem pow_mul_pow_mem_boundSubgroup {N j l : ℕ} {S T : B} (hjl : j +
   exact mul_pow_mul_pow_mem_powerBoundedSubring
     (by rw [← add_mul, hjl, pow_succ, mul_comm]) c.property hS hT
 
-/-- A multiple `p ^ e * z` of `z ∈ W(c, N)` lies in `p ^ k • W(c, N)` for `k ≤ e`. -/
+/-- A multiple $`p^e \cdot z` of $`z \in W(c, N)` lies in $`p^k \cdot W(c, N)` for $`k \le e`. -/
 private theorem pow_mul_mem_scaledSubgroup {N k e : ℕ} (hke : k ≤ e) {z : B}
     (hz : z ∈ boundSubgroup p c N) : (p : B) ^ e * z ∈ scaledSubgroup p c N k := by
   obtain ⟨r, rfl⟩ := Nat.exists_eq_add_of_le hke
@@ -207,8 +229,8 @@ private theorem pow_mul_mem_scaledSubgroup {N k e : ℕ} (hke : k ≤ e) {z : B}
     mul_mem_boundSubgroup (pow_mem (natCast_mem _ p) r) hz, ?_⟩
   ring
 
-/-- **The binomial step for sums**: for `S, T ∈ W(c, N + 1)`,
-`(S + T) ^ p - S ^ p - T ^ p ∈ p • W(c, N)`. -/
+/-- *The binomial step for sums*: for $`S, T \in W(c, N + 1)`,
+$`(S + T)^p - S^p - T^p \in p \cdot W(c, N)`. -/
 private theorem add_pow_sub_pow_sub_pow_mem {N : ℕ} {S T : B}
     (hS : S ∈ boundSubgroup p c (N + 1)) (hT : T ∈ boundSubgroup p c (N + 1)) :
     (S + T) ^ p - S ^ p - T ^ p ∈ scaledSubgroup p c N 1 := by
@@ -220,8 +242,8 @@ private theorem add_pow_sub_pow_sub_pow_mem {N : ℕ} {S T : B}
   exact pow_mul_mem_scaledSubgroup le_rfl (mul_mem_boundSubgroup (natCast_mem _ _)
     (pow_mul_pow_mem_boundSubgroup (by omega) hS hT))
 
-/-- **The binomial step for a `p`-adically small perturbation**: for `S, T ∈ W(c, N + 1)` and
-`k ≥ 1`, `(S + p ^ k * T) ^ p - S ^ p ∈ p ^ (k + 1) • W(c, N)`. -/
+/-- *The binomial step for a {lean}`p`-adically small perturbation*: for $`S, T \in W(c, N + 1)` and
+$`k \ge 1`, $`(S + p^k \cdot T)^p - S^p \in p^{k + 1} \cdot W(c, N)`. -/
 private theorem add_pow_mul_pow_sub_pow_mem {N k : ℕ} (hk : k ≠ 0) {S T : B}
     (hS : S ∈ boundSubgroup p c (N + 1)) (hT : T ∈ boundSubgroup p c (N + 1)) :
     (S + (p : B) ^ k * T) ^ p - S ^ p ∈ scaledSubgroup p c N (k + 1) := by
@@ -242,8 +264,8 @@ private theorem add_pow_mul_pow_sub_pow_mem {N k : ℕ} (hk : k ≠ 0) {S T : B}
       (by have := Nat.le_mul_of_pos_right k (Nat.sub_pos_of_lt hj.2); omega)
       (mul_mem_boundSubgroup (natCast_mem _ _) (pow_mul_pow_mem_boundSubgroup (by omega) hS hT))
 
-/-- The binomial step for negation: for `S ∈ W(c, N + 1)`, `(-S) ^ p + S ^ p ∈ p • W(c, N)`.
-It vanishes for odd `p`, and is `2 * S ^ 2` for `p = 2`. -/
+/-- The binomial step for negation: for $`S \in W(c, N + 1)`, $`(-S)^p + S^p \in p \cdot W(c, N)`.
+It vanishes for odd {lean}`p`, and is $`2 \cdot S^2` for $`p = 2`. -/
 private theorem neg_pow_add_pow_mem {N : ℕ} {S : B} (hS : S ∈ boundSubgroup p c (N + 1)) :
     (-S) ^ p + S ^ p ∈ scaledSubgroup p c N 1 := by
   rcases hp.out.eq_two_or_odd' with h | h
@@ -257,8 +279,8 @@ private theorem neg_pow_add_pow_mem {N : ℕ} {S : B} (hS : S ∈ boundSubgroup 
   · rw [h.neg_pow, neg_add_cancel]
     exact zero_mem _
 
-/-- **Iterated binomial step**: for `β, δ ∈ W(c, N + n)` and `k ≥ 1`,
-`(β + p ^ k * δ) ^ p ^ n - β ^ p ^ n ∈ p ^ (k + n) • W(c, N)`. -/
+/-- *Iterated binomial step*: for $`\beta, \delta \in W(c, N + n)` and $`k \ge 1`,
+$`(\beta + p^k \cdot \delta)^{p^n} - \beta^{p^n} \in p^{k + n} \cdot W(c, N)`. -/
 private theorem add_pow_mul_pow_pow_sub_pow_pow_mem {k : ℕ} (hk : k ≠ 0) :
     ∀ (n N : ℕ) {β δ : B}, β ∈ boundSubgroup p c (N + n) → δ ∈ boundSubgroup p c (N + n) →
       (β + (p : B) ^ k * δ) ^ p ^ n - β ^ p ^ n ∈ scaledSubgroup p c N (k + n)
@@ -274,9 +296,9 @@ private theorem add_pow_mul_pow_pow_sub_pow_pow_mem {k : ℕ} (hk : k ≠ 0) :
     exact add_pow_mul_pow_sub_pow_mem (by omega) (pow_mem_boundSubgroup_iff.mpr hβ) hδ'
 
 variable (p c) in
-/-- A sequence `σ` is *quasi-compatible* for the bound `c` when `σ N ∈ W(c, N)` and
-`σ (N + 1) ^ p ≡ σ N` modulo `p • W(c, N)`. Coordinate sequences of elements of the tilt are
-compatible, and sums of quasi-compatible sequences are quasi-compatible. -/
+/-- A sequence {lean}`σ` is _quasi-compatible_ for the bound {lean}`c` when $`\sigma N \in W(c, N)`
+and $`\sigma (N + 1)^p \equiv \sigma N` modulo $`p \cdot W(c, N)`. Coordinate sequences of elements
+of the tilt are compatible, and sums of quasi-compatible sequences are quasi-compatible. -/
 private def IsQuasiCompatible (σ : ℕ → B) : Prop :=
   ∀ N, σ N ∈ boundSubgroup p c N ∧ σ (N + 1) ^ p - σ N ∈ scaledSubgroup p c N 1
 
@@ -299,7 +321,8 @@ private theorem IsQuasiCompatible.neg {σ : ℕ → B} (hσ : IsQuasiCompatible 
   rw [h]
   exact sub_mem (neg_pow_add_pow_mem (hσ (N + 1)).1) (hσ N).2
 
-/-- A compatible sequence whose zeroth term is moved into `B°` by `c` is quasi-compatible. -/
+/-- A compatible sequence whose zeroth term is moved into $`B^\circ` by {lean}`c` is
+quasi-compatible. -/
 private theorem isQuasiCompatible_of_pow {σ : ℕ → B} (hσ : ∀ N, σ (N + 1) ^ p = σ N)
     (h0 : (c : B) * σ 0 ∈ powerBoundedSubring B) : IsQuasiCompatible p c σ := by
   have hpow : ∀ N, σ N ^ p ^ N = σ 0 := fun N ↦ by
@@ -309,7 +332,7 @@ private theorem isQuasiCompatible_of_pow {σ : ℕ → B} (hσ : ∀ N, σ (N + 
   exact fun N ↦ ⟨by rw [mem_boundSubgroup, hpow]; exact h0, by rw [hσ, sub_self]; exact zero_mem _⟩
 
 /-- The coordinate sequence of an element of the tilt is quasi-compatible for any bound moving its
-zeroth coordinate into `B°`. -/
+zeroth coordinate into $`B^\circ`. -/
 private theorem isQuasiCompatible_val (x : Perfection B p)
     (hx : (c : B) * x.val 0 ∈ powerBoundedSubring B) : IsQuasiCompatible p c x.val :=
   isQuasiCompatible_of_pow x.property hx
@@ -321,7 +344,7 @@ section TiltLim
 variable [TopologicalSpace B]
 
 variable (p) in
-/-- The limit `lim_{m → ∞} σ (i + m) ^ p ^ m` defining the coordinates of the tilt. -/
+/-- The limit $`\lim_{m \to \infty} \sigma (i + m)^{p^m}` defining the coordinates of the tilt. -/
 private noncomputable def tiltLim (σ : ℕ → B) (i : ℕ) : B :=
   limUnder atTop fun m ↦ σ (i + m) ^ p ^ m
 
@@ -348,9 +371,10 @@ private theorem isClosed_boundSubgroup (N : ℕ) : IsClosed (boundSubgroup p c N
     (isOpen_powerBoundedSubring B)).preimage (continuous_const.mul (continuous_pow _))
 
 omit hp in
-/-- For a unit `c ∈ B°`, the set `c⁻¹ B° = {z | c * z ∈ B°}` is bounded: every neighbourhood `U`
-of zero contains `V * c⁻¹ B°` for some neighbourhood `V` of zero, and `V` contains `p ^ (m + 1)`
-for large `m` since `p` is topologically nilpotent. -/
+/-- For a unit $`c \in B^\circ`, the set $`c^{-1} B^\circ = \{z \mid c \cdot z \in B^\circ\}` is
+bounded: every neighbourhood {lean}`U` of zero contains $`V \cdot c^{-1} B^\circ` for some
+neighbourhood $`V` of zero, and $`V` contains $`p^{m + 1}` for large $`m` since {lean}`p` is
+topologically nilpotent. -/
 private theorem exists_mem_nhds_mul_mem [IsUniform B]
     [hpn : Fact (IsTopologicallyNilpotent (p : B))] (hc : IsUnit (c : B)) {U : Set B}
     (hU : U ∈ 𝓝 0) : ∃ V ∈ 𝓝 (0 : B),
@@ -362,8 +386,10 @@ private theorem exists_mem_nhds_mul_mem [IsUniform B]
     hVU (Set.mul_mem_mul hv (Set.mem_mul.mpr ⟨_, rfl, _, hz, hc.unit.inv_mul_cancel_left z⟩)),
     (tendsto_add_atTop_iff_nat 1).mpr hpn.out hV⟩
 
-/-- For a unit `c ∈ B°` and `γ m ∈ W(c, 0)`, the multiples `p ^ m * γ m` tend to zero: `W(c, 0)`
-is contained in the bounded set `c⁻¹ B°` and `p` is topologically nilpotent. -/
+/-- For a unit $`c \in B^\circ` and $`\gamma m \in W(c, 0)`, the multiples $`p^m \cdot \gamma(m)`
+tend to zero: $`W(c, 0)` is contained in the bounded set $`c^{-1} B^\circ` and {lean}`p` is
+topologically nilpotent.
+-/
 private theorem tendsto_pow_mul [IsUniform B] [hpn : Fact (IsTopologicallyNilpotent (p : B))]
     (hc : IsUnit (c : B)) {γ : ℕ → B}
     (hγ : ∀ m, γ m ∈ boundSubgroup p c 0) :
@@ -383,8 +409,8 @@ variable [hp : Fact p.Prime] [UniformSpace B] [IsUniformAddGroup B] [IsTopologic
   [hpn : Fact (IsTopologicallyNilpotent (p : B))] {c : powerBoundedSubring B}
 
 omit [T2Space B] in
-/-- **The defining limit exists**: for a quasi-compatible `σ`, the sequence `σ (i + m) ^ p ^ m`
-converges, to `σ i + p * G` for some `G ∈ W(c, i)`. -/
+/-- *The defining limit exists*: for a quasi-compatible {lean}`σ`, the sequence
+$`\sigma (i + m)^{p^m}` converges, to $`\sigma(i) + p \cdot G` for some $`G \in W(c, i)`. -/
 private theorem exists_tendsto (hc : IsUnit (c : B)) {σ : ℕ → B}
     (hσ : IsQuasiCompatible p c σ) (i : ℕ) : ∃ G ∈ boundSubgroup p c i,
       Tendsto (fun m ↦ σ (i + m) ^ p ^ m) atTop (𝓝 (σ i + p * G)) := by
@@ -423,7 +449,7 @@ private theorem tendsto_tiltLim (hc : IsUnit (c : B)) {σ : ℕ → B}
   have ⟨_, _, h⟩ := exists_tendsto hc hσ i
   tendsto_nhds_limUnder ⟨_, h⟩
 
-/-- The limit is congruent to `σ i` modulo `p • W(c, i)`. -/
+/-- The limit is congruent to {lean}`σ i` modulo $`p \cdot W(c, i)`. -/
 private theorem tiltLim_sub_mem (hc : IsUnit (c : B)) {σ : ℕ → B}
     (hσ : IsQuasiCompatible p c σ) (i : ℕ) :
     tiltLim p σ i - σ i ∈ scaledSubgroup p c i 1 := by
@@ -445,7 +471,7 @@ private theorem isQuasiCompatible_tiltLim (hc : IsUnit (c : B)) {σ : ℕ → B}
   rw [← sub_add_cancel (tiltLim p σ N) (σ N), ← he]
   exact add_mem (mul_mem_boundSubgroup (pow_mem (natCast_mem _ p) 1) hG) (hσ N).1
 
-/-- **Sequences congruent modulo `p` have the same limit.** -/
+/-- *Sequences congruent modulo {lean}`p` have the same limit.* -/
 private theorem tiltLim_congr (hc : IsUnit (c : B)) {σ τ : ℕ → B}
     (hσ : IsQuasiCompatible p c σ) (hτ : IsQuasiCompatible p c τ)
     (h : ∀ N, σ N - τ N ∈ scaledSubgroup p c N 1) : tiltLim p σ = tiltLim p τ := by
@@ -478,7 +504,7 @@ private theorem val_mul (x y : Perfection B p) : (x * y).val = x.val * y.val := 
 private theorem val_pow (x : Perfection B p) (i m : ℕ) : x.val (i + m) ^ p ^ m = x.val i :=
   Perfection.coeffMonoidHom_pow_p_pow' x i m
 
-/-- The element of the tilt with a given compatible system `(x n)ₙ` of `p`-th roots as its
+/-- The element of the tilt with a given compatible system $`(x n)_n` of {lean}`p`-th roots as its
 coordinates. -/
 def mk (x : ℕ → B) (hx : ∀ n, x (n + 1) ^ p = x n) : uniformTilt p B :=
   (⟨x, hx⟩ : Perfection B p)
@@ -505,10 +531,10 @@ section Topology
 
 variable [TopologicalSpace B]
 
-/-- The *inverse-limit topology* of the tilt: the topology induced by the coordinates
-`x ↦ (x⁽ⁿ⁾)ₙ` from the product topology on `ℕ → B`, so that `x` is close to `y` when finitely many
-coordinates are. Since each coordinate determines the earlier ones, this is the topology of
-`lim_{x ↦ x ^ p} B`. -/
+/-- The _inverse-limit topology_ of the tilt: the topology induced by the coordinates
+$`x \mapsto (x^{(n)})_n` from the product topology on $`\mathbb{N} \to B`, so that $`x` is close to
+$`y` when finitely many coordinates are. Since each coordinate determines the earlier ones, this is
+the topology of $`\lim_{x \mapsto x^p} B`. -/
 instance instTopologicalSpace : TopologicalSpace (uniformTilt p B) :=
   inferInstanceAs (TopologicalSpace (Perfection B p))
 
@@ -522,7 +548,7 @@ variable [hp : Fact p.Prime] [UniformSpace B] [IsUniformAddGroup B] [IsTopologic
   [IsTateRing B] [CompleteSpace B] [T2Space B] [IsUniform B]
   [hpn : Fact (IsTopologicallyNilpotent (p : B))]
 
-/-- The limit addition `(x + y)⁽ⁱ⁾ = lim_m (x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m`. -/
+/-- The limit addition $`(x + y)^{(i)} = \lim_m (x^{(i+m)} + y^{(i+m)})^{p^m}`. -/
 private noncomputable def add' (x y : Perfection B p) : Perfection B p :=
   ⟨tiltLim p (x.val + y.val), fun i ↦ by
     obtain ⟨c, hc, h⟩ := IsTateRing.exists_isUnit_mul_mem_powerBoundedSubring
@@ -530,8 +556,8 @@ private noncomputable def add' (x y : Perfection B p) : Perfection B p :=
     exact tiltLim_succ_pow hc ((isQuasiCompatible_val x (h _ (by simp))).add
       (isQuasiCompatible_val y (h _ (by simp)))) i⟩
 
-/-- The negation `(-x)⁽ⁱ⁾ = lim_m (-x⁽ⁱ⁺ᵐ⁾) ^ p ^ m`: coordinatewise for odd `p`, and the identity
-for `p = 2`. -/
+/-- The negation $`(-x)^{(i)} = \lim_m (-x^{(i+m)})^{p^m}`: coordinatewise for odd {lean}`p`, and
+the identity for $`p = 2`. -/
 private noncomputable def neg' (x : Perfection B p) : Perfection B p :=
   ⟨tiltLim p (-x.val), fun i ↦ by
     obtain ⟨c, hc, h⟩ := IsTateRing.exists_isUnit_mul_mem_powerBoundedSubring
@@ -594,8 +620,9 @@ private theorem zero'_add' (x : Perfection B p) : add' zero' x = x := by
 private theorem add'_mul (x y z : Perfection B p) : add' x y * z = add' (x * z) (y * z) := by
   rw [mul_comm, mul_add', mul_comm z x, mul_comm z y]
 
-/-- The ring structure of the tilt, on the underlying type `Perfection B p`. It is not an instance
-there, as it would clash with Mathlib's coordinatewise ring structure in characteristic `p`. -/
+/-- The ring structure of the tilt, on the underlying type {lean}`Perfection B p`. It is not an
+instance there, as it would clash with Mathlib's coordinatewise ring structure in characteristic
+{lean}`p`. -/
 @[instance_reducible]
 private noncomputable def commRingAux : CommRing (Perfection B p) :=
   { (inferInstance : CommMonoid (Perfection B p)) with
@@ -615,27 +642,29 @@ private noncomputable def commRingAux : CommRing (Perfection B p) :=
     zero_mul := zero'_mul
     mul_zero := mul_zero' }
 
-/-- **The tilt is a commutative ring** under the multiplication of `Perfection B p` and the limit
-addition `(x + y)⁽ⁱ⁾ = lim_{m → ∞} (x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m` (Kedlaya, *Arizona Winter School
-notes*, Lemma 2.7.1(a)); it is registered as the instance `uniformTilt.instCommRing`. Its addition
-is characterised by `uniformTilt.coeff_add`. -/
+/-- *The tilt is a commutative ring* under the multiplication of {lean}`Perfection B p` and the
+limit addition $`(x + y)^{(i)} = \lim_{m \to \infty} (x^{(i+m)} + y^{(i+m)})^{p^m}` (Kedlaya,
+*Arizona Winter School notes*, Lemma 2.7.1(a)); it is registered as the instance
+{forward}`uniformTilt.instCommRing`. Its addition is characterised by
+{forward}`uniformTilt.coeff_add`. -/
 @[instance_reducible]
 protected noncomputable def commRing : CommRing (uniformTilt p B) :=
   commRingAux
 
-/-- The tilt carries the ring structure `uniformTilt.commRing`. -/
+/-- The tilt carries the ring structure {name}`uniformTilt.commRing`. -/
 noncomputable instance instCommRing : CommRing (uniformTilt p B) :=
   uniformTilt.commRing
 
 variable (p B) in
-/-- The `n`-th coordinate `x ↦ x⁽ⁿ⁾` of the tilt, a monoid homomorphism to `B`. -/
+/-- The {lean}`n`-th coordinate $`x \mapsto x^{(n)}` of the tilt, a monoid homomorphism to
+{lean}`B`. -/
 noncomputable def coeff (n : ℕ) : uniformTilt p B →* B :=
   Perfection.coeffMonoidHom B p n
 
 private theorem coeff_apply (x : uniformTilt p B) (n : ℕ) :
     coeff p B n x = (x : Perfection B p).val n := rfl
 
-/-- The coordinates of `uniformTilt.mk x hx` are the terms of `x`. -/
+/-- The coordinates of {lean}`uniformTilt.mk x hx` are the terms of {lean}`x`. -/
 @[simp]
 theorem coeff_mk (x : ℕ → B) (hx : ∀ n, x (n + 1) ^ p = x n) (n : ℕ) :
     coeff p B n (mk x hx) = x n := (rfl)
@@ -648,16 +677,16 @@ private theorem coeff_add_eq (x y : uniformTilt p B) (n : ℕ) :
 theorem ext {x y : uniformTilt p B} (h : ∀ n, coeff p B n x = coeff p B n y) : x = y :=
   Perfection.extMonoid h
 
-/-- The coordinates form a compatible system of `p`-th roots. -/
+/-- The coordinates form a compatible system of {lean}`p`-th roots. -/
 @[simp]
 theorem coeff_pow_p (x : uniformTilt p B) (n : ℕ) : coeff p B (n + 1) x ^ p = coeff p B n x :=
   Perfection.coeffMonoidHom_pow_p' x n
 
-/-- Every element of the tilt is built by `uniformTilt.mk` from its coordinates. -/
+/-- Every element of the tilt is built by {name}`uniformTilt.mk` from its coordinates. -/
 @[simp]
 theorem mk_coeff (x : uniformTilt p B) : mk (fun n ↦ coeff p B n x) (coeff_pow_p x) = x := (rfl)
 
-/-- Iterating `coeff_pow_p`: `(x⁽ⁿ⁺ᵐ⁾) ^ p ^ m = x⁽ⁿ⁾`. -/
+/-- Iterating {name}`coeff_pow_p`: $`(x^{(n+m)})^{p^m} = x^{(n)}`. -/
 @[simp]
 theorem coeff_pow_p_pow (x : uniformTilt p B) (n m : ℕ) :
     coeff p B (n + m) x ^ p ^ m = coeff p B n x :=
@@ -668,8 +697,8 @@ theorem coeff_pow_p_pow (x : uniformTilt p B) (n m : ℕ) :
 theorem coeff_zero (n : ℕ) : coeff p B n 0 = 0 := (rfl)
 
 variable (p B) in
-/-- The `n`-th coordinate `x ↦ x⁽ⁿ⁾` of the tilt as a monoid-with-zero homomorphism to `B`, so that
-lemmas such as `map_div₀` apply to it. -/
+/-- The {lean}`n`-th coordinate $`x \mapsto x^{(n)}` of the tilt as a monoid-with-zero homomorphism
+to {lean}`B`, so that lemmas such as {name}`map_div₀` apply to it. -/
 noncomputable def coeffMonoidWithZeroHom (n : ℕ) : uniformTilt p B →*₀ B :=
   { coeff p B n with map_zero' := coeff_zero n }
 
@@ -684,8 +713,8 @@ theorem isUnit_iff_coeff_zero {x : uniformTilt p B} :
   -- `uniformTilt p B` is `Perfection B p`, with the same multiplication and coordinates
   ⟨fun hx ↦ hx.map _, (Perfection.isLocalHom_coeffMonoidHom (M := B) (p := p) 0).map_nonunit x⟩
 
-/-- **In the tilt of a reduced ring, `x♯ = 0` only for `x = 0`**: every coordinate `x⁽ⁿ⁾` is a
-`p ^ n`-th root of `x♯`. -/
+/-- *In the tilt of a reduced ring, $`x^\sharp = 0` only for $`x = 0`*: every coordinate $`x^{(n)}`
+is a $`p^n`-th root of $`x^\sharp`. -/
 @[simp]
 theorem coeff_zero_eq_zero_iff [IsReduced B] {x : uniformTilt p B} :
     coeff p B 0 x = 0 ↔ x = 0 := by
@@ -694,8 +723,8 @@ theorem coeff_zero_eq_zero_iff [IsReduced B] {x : uniformTilt p B} :
   refine IsReduced.eq_zero _ ⟨p ^ n, ?_⟩
   rw [← h, ← coeff_pow_p_pow x 0 n, zero_add]
 
-/-- **The limit formula for the addition**:
-`(x + y)⁽ⁱ⁾ = lim_{m → ∞} (x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m`. -/
+/-- *The limit formula for the addition*:
+$`(x + y)^{(i)} = \lim_{m \to \infty} (x^{(i+m)} + y^{(i+m)})^{p^m}`. -/
 theorem coeff_add (x y : uniformTilt p B) (i : ℕ) :
     Tendsto (fun m ↦ (coeff p B (i + m) x + coeff p B (i + m) y) ^ p ^ m) atTop
       (𝓝 (coeff p B i (x + y))) := by
@@ -706,8 +735,8 @@ theorem coeff_add (x y : uniformTilt p B) (i : ℕ) :
   exact tendsto_tiltLim hc ((isQuasiCompatible_val _ (h _ (by simp))).add
     (isQuasiCompatible_val _ (h _ (by simp)))) i
 
-/-- **The coordinates are additive modulo `p`** on elements with power-bounded zeroth coordinate:
-`(x + y)⁽ⁱ⁾ - x⁽ⁱ⁾ - y⁽ⁱ⁾ ∈ p • B°`. -/
+/-- *The coordinates are additive modulo {lean}`p`* on elements with power-bounded zeroth
+coordinate: $`(x + y)^{(i)} - x^{(i)} - y^{(i)} \in p \cdot B^\circ`. -/
 theorem coeff_add_sub_mem {x y : uniformTilt p B} (hx : coeff p B 0 x ∈ powerBoundedSubring B)
     (hy : coeff p B 0 y ∈ powerBoundedSubring B) (i : ℕ) :
     coeff p B i (x + y) - coeff p B i x - coeff p B i y ∈
@@ -727,8 +756,9 @@ theorem coeff_add_sub_mem {x y : uniformTilt p B} (hx : coeff p B 0 x ∈ powerB
   simp only [coeff_apply]
   linear_combination he
 
-/-- **The coordinates are additive modulo `p` on a closed subring of `B°`**: if all coordinates of
-`x` and `y` lie in a closed subring `A ⊆ B°`, then `(x + y)⁽ⁱ⁾ - x⁽ⁱ⁾ - y⁽ⁱ⁾ ∈ p • A`. -/
+/-- *The coordinates are additive modulo {lean}`p` on a closed subring of $`B^\circ`*: if all
+coordinates of {lean}`x` and {lean}`y` lie in a closed subring $`A \subseteq B^\circ`, then
+$`(x + y)^{(i)} - x^{(i)} - y^{(i)} \in p \cdot A`. -/
 theorem coeff_add_sub_mem_of_forall_mem {A : Subring B} (hA : IsClosed (A : Set B))
     (hAB : A ≤ powerBoundedSubring B) {x y : uniformTilt p B} (hx : ∀ n, coeff p B n x ∈ A)
     (hy : ∀ n, coeff p B n y ∈ A) (i : ℕ) :
@@ -774,14 +804,14 @@ theorem coeff_add_sub_mem_of_forall_mem {A : Subring B} (hA : IsClosed (A : Set 
   simp only [hs, add_zero, pow_zero, pow_one]
   ring
 
-/-- **In characteristic `p` the addition is coordinatewise.** -/
+/-- *In characteristic {lean}`p` the addition is coordinatewise.* -/
 @[simp]
 theorem coeff_add_of_charP [CharP B p] (x y : uniformTilt p B) (n : ℕ) :
     coeff p B n (x + y) = coeff p B n x + coeff p B n y := by
   refine tendsto_nhds_unique (coeff_add x y n) (tendsto_const_nhds.congr fun m ↦ ?_)
   rw [add_pow_char_pow, coeff_pow_p_pow, coeff_pow_p_pow]
 
-/-- **The tilt is perfect**: `x ↦ x ^ p` is bijective, with inverse shifting the coordinates. -/
+/-- *The tilt is perfect*: $`x \mapsto x^p` is bijective, with inverse shifting the coordinates. -/
 instance perfectRing : PerfectRing (uniformTilt p B) p :=
   inferInstanceAs (PerfectRing (Perfection B p) p)
 
@@ -789,7 +819,8 @@ instance perfectRing : PerfectRing (uniformTilt p B) p :=
 instance nontrivial [Nontrivial B] : Nontrivial (uniformTilt p B) :=
   ⟨⟨0, 1, fun h ↦ zero_ne_one (congrArg (coeff p B 0) h)⟩⟩
 
-/-- The coordinates of the natural number `n` in the tilt are congruent to `n` modulo `p • B°`. -/
+/-- The coordinates of the natural number {lean}`n` in the tilt are congruent to {lean}`n` modulo
+$`p \cdot B^\circ`. -/
 private theorem coeff_natCast_sub_mem (n N : ℕ) :
     coeff p B N (n : uniformTilt p B) - n ∈ scaledSubgroup p (1 : powerBoundedSubring B) N 1 := by
   induction n generalizing N with
@@ -816,7 +847,7 @@ private theorem coeff_natCast_sub_mem (n N : ℕ) :
     rw [hσ_def]
     ring
 
-/-- **The tilt of a nonzero ring has characteristic `p`.** -/
+/-- *The tilt of a nonzero ring has characteristic {lean}`p`.* -/
 instance charP [Nontrivial B] : CharP (uniformTilt p B) p := by
   refine (CharP.charP_iff_prime_eq_zero hp.out).mpr (ext fun N ↦ ?_)
   rw [coeff_zero]
@@ -843,8 +874,8 @@ instance charP [Nontrivial B] : CharP (uniformTilt p B) p := by
 
 section Topology
 
-/-- The coordinates `x ↦ (x⁽ⁿ⁾)ₙ` embed the tilt, with its inverse-limit topology, into the
-product `ℕ → B`. -/
+/-- The coordinates $`x \mapsto (x^{(n)})_n` embed the tilt, with its inverse-limit topology, into
+the product $`\mathbb{N} \to B`. -/
 theorem isEmbedding_coeff : IsEmbedding fun (x : uniformTilt p B) n ↦ coeff p B n x :=
   Perfection.isEmbedding_val
 
@@ -859,15 +890,15 @@ theorem continuous_iff {X : Type*} [TopologicalSpace X] {f : X → uniformTilt p
     Continuous f ↔ ∀ n, Continuous fun a ↦ coeff p B n (f a) :=
   isEmbedding_coeff.isInducing.continuous_iff.trans continuous_pi_iff
 
-/-- Each coordinate `x ↦ x⁽ⁿ⁾` of the tilt is continuous; for `n = 0` this is continuity of the
-sharp map `x ↦ x♯`. -/
+/-- Each coordinate $`x \mapsto x^{(n)}` of the tilt is continuous; for $`n = 0` this is continuity
+of the sharp map $`x \mapsto x^\sharp`. -/
 @[fun_prop, continuity]
 theorem continuous_coeff (n : ℕ) : Continuous (coeff p B n) :=
   continuous_iff.mp continuous_id n
 
-/-- The defining sequence `(x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m` of `(x + y)⁽ⁱ⁾` approximates it modulo
-`p ^ (m + 1) c⁻¹ B°`, uniformly over the `x, y` whose zeroth coordinates are moved into `B°` by
-the unit `c ∈ B°`. -/
+/-- The defining sequence $`(x^{(i+m)} + y^{(i+m)})^{p^m}` of $`(x + y)^{(i)}` approximates it
+modulo $`p^{m + 1} c^{-1} B^\circ`, uniformly over the $`x, y` whose zeroth coordinates are moved
+into $`B^\circ` by the unit $`c \in B^\circ`. -/
 private theorem coeff_add_sub_pow_mem {c : powerBoundedSubring B} (hc : IsUnit (c : B))
     {x y : uniformTilt p B} (hx : (c : B) * coeff p B 0 x ∈ powerBoundedSubring B)
     (hy : (c : B) * coeff p B 0 y ∈ powerBoundedSubring B) (i m : ℕ) :
@@ -891,9 +922,9 @@ private theorem coeff_add_sub_pow_mem {c : powerBoundedSubring B} (hc : IsUnit (
   simp only [Pi.add_apply, coeff_apply] at he' ⊢
   linear_combination he'
 
-/-- **Addition on the tilt is continuous**: each coordinate `(x + y)⁽ⁱ⁾` is the locally uniform
-limit of the continuous functions `(x⁽ⁱ⁺ᵐ⁾ + y⁽ⁱ⁺ᵐ⁾) ^ p ^ m`. Multiplication is coordinatewise,
-so `uniformTilt.instIsTopologicalRing` needs only this. -/
+/-- *Addition on the tilt is continuous*: each coordinate $`(x + y)^{(i)}` is the locally uniform
+limit of the continuous functions $`(x^{(i+m)} + y^{(i+m)})^{p^m}`. Multiplication is
+coordinatewise, so {forward}`uniformTilt.instIsTopologicalRing` needs only this. -/
 private theorem continuous_add' :
     Continuous fun q : uniformTilt p B × uniformTilt p B ↦ q.1 + q.2 := by
   refine continuous_iff.mpr fun i ↦ TendstoLocallyUniformly.continuous (p := atTop)
@@ -916,7 +947,7 @@ private theorem continuous_add' :
   rw [he]
   exact hVU _ hm _ hδ
 
-/-- **The tilt is a topological ring** for the inverse-limit topology (Kedlaya, *Arizona Winter
+/-- *The tilt is a topological ring* for the inverse-limit topology (Kedlaya, *Arizona Winter
 School notes*, Lemma 2.7.1(a)). -/
 instance instIsTopologicalRing : IsTopologicalRing (uniformTilt p B) :=
   have hmul : Continuous fun q : uniformTilt p B × uniformTilt p B ↦ q.1 * q.2 :=
@@ -927,8 +958,8 @@ instance instIsTopologicalRing : IsTopologicalRing (uniformTilt p B) :=
       (hmul.comp ((continuous_const (y := (-1 : uniformTilt p B))).prodMk continuous_id)).congr
         neg_one_mul }
 
-/-- Adding an element of the neighbourhood `{d | d⁽⁰⁾ ∈ B°}` of zero preserves the bound `c` on
-the zeroth coordinate. -/
+/-- Adding an element of the neighbourhood $`\{d \mid d^{(0)} \in B^\circ\}` of zero preserves the
+bound {lean}`c` on the zeroth coordinate. -/
 private theorem mul_coeff_zero_add_mem {c : powerBoundedSubring B} (hc : IsUnit (c : B))
     {x d : uniformTilt p B} (hx : (c : B) * coeff p B 0 x ∈ powerBoundedSubring B)
     (hd : coeff p B 0 d ∈ powerBoundedSubring B) :
@@ -942,8 +973,9 @@ private theorem mul_coeff_zero_add_mem {c : powerBoundedSubring B} (hc : IsUnit 
   rw [h]
   exact sub_mem (add_mem hx hd') (mul_mem (natCast_mem _ p) hδ)
 
-/-- Each coordinate of the tilt is uniformly continuous on the set `{x | c * x⁽⁰⁾ ∈ B°}`, for the
-uniform structure of the additive group of the tilt. -/
+/-- Each coordinate of the tilt is uniformly continuous on the set
+$`\{x \mid c \cdot x^{(0)} \in B^\circ\}`, for the uniform structure of the additive group of the
+tilt. -/
 private theorem exists_coeff_add_sub_mem {c : powerBoundedSubring B} (hc : IsUnit (c : B))
     (n : ℕ) {U : Set B} (hU : U ∈ 𝓝 0) : ∃ W ∈ 𝓝 (0 : uniformTilt p B), ∀ x d,
       (c : B) * coeff p B 0 x ∈ powerBoundedSubring B → d ∈ W →
@@ -994,11 +1026,11 @@ private theorem exists_coeff_add_sub_mem {c : powerBoundedSubring B} (hc : IsUni
 noncomputable instance instUniformSpace : UniformSpace (uniformTilt p B) :=
   IsTopologicalAddGroup.rightUniformSpace (uniformTilt p B)
 
-/-- The tilt is a uniform additive group for `uniformTilt.instUniformSpace`. -/
+/-- The tilt is a uniform additive group for {name}`uniformTilt.instUniformSpace`. -/
 instance instIsUniformAddGroup : IsUniformAddGroup (uniformTilt p B) :=
   isUniformAddGroup_of_addCommGroup
 
-/-- **The tilt is complete** for the uniform structure of its additive group (Kedlaya, *Arizona
+/-- *The tilt is complete* for the uniform structure of its additive group (Kedlaya, *Arizona
 Winter School notes*, Lemma 2.7.1(a)). -/
 instance instCompleteSpace : CompleteSpace (uniformTilt p B) := by
   refine ⟨fun {F} hF ↦ ?_⟩
@@ -1052,9 +1084,11 @@ variable {C D : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTo
   [IsTateRing D] [CompleteSpace D] [T2Space D] [IsUniform D]
   [Fact (IsTopologicallyNilpotent (p : D))]
 
-/-- **Functoriality of the tilt**: a continuous ring homomorphism `g : B → C` induces the ring
-homomorphism `g♭ : B♭ → C♭`, `(x⁽ⁿ⁾)ₙ ↦ (g x⁽ⁿ⁾)ₙ` (Kedlaya, *Arizona Winter School notes*,
-Lemma 2.7.1(d)). Continuity of `g` is what makes `g♭` additive for the limit addition. -/
+/-- *Functoriality of the tilt*: a continuous ring homomorphism $`g : B \to C` induces the ring
+homomorphism $`g^\flat : B^\flat \to C^\flat`, $`(x^{(n)})_n \mapsto (g x^{(n)})_n` (Kedlaya,
+_Arizona Winter School notes_, Lemma 2.7.1(d)). Continuity of {lean}`g` is what makes $`g^\flat`
+additive for the limit addition.
+-/
 noncomputable def map (g : B →+* C) (hg : Continuous g) : uniformTilt p B →+* uniformTilt p C :=
   { (Perfection.mapMonoidHom p g.toMonoidHom : uniformTilt p B →* uniformTilt p C) with
     map_zero' := ext fun n ↦
@@ -1067,30 +1101,30 @@ noncomputable def map (g : B →+* C) (hg : Continuous g) : uniformTilt p B →+
       simp only [Function.comp_apply, map_pow, map_add]
       rfl }
 
-/-- The coordinates of `g♭ x` are the images under `g` of the coordinates of `x`; for `n = 0` this
-is `(g♭ x)♯ = g x♯`. -/
+/-- The coordinates of $`g^\flat(x)` are the images under {lean}`g` of the coordinates of {lean}`x`;
+for $`n = 0` this is $`(g^\flat(x))^\sharp = g(x^\sharp)`. -/
 @[simp]
 theorem coeff_map (g : B →+* C) (hg : Continuous g) (x : uniformTilt p B) (n : ℕ) :
     coeff p C n (map g hg x) = g (coeff p B n x) :=
   Perfection.coeffMonoidHom_mapMonoidHom p g.toMonoidHom x n
 
-/-- The identity of `B` induces the identity of the tilt. -/
+/-- The identity of {lean}`B` induces the identity of the tilt. -/
 @[simp]
 theorem map_id : map (RingHom.id B) continuous_id = RingHom.id (uniformTilt p B) :=
   RingHom.ext fun _ ↦ ext fun _ ↦ by simp
 
-/-- Tilting is functorial: `(g₂ ∘ g₁)♭ = g₂♭ ∘ g₁♭`. -/
+/-- Tilting is functorial: $`(g_2 \circ g_1)^\flat = g_2^\flat \circ g_1^\flat`. -/
 theorem map_comp (g₁ : B →+* C) (hg₁ : Continuous g₁) (g₂ : C →+* D) (hg₂ : Continuous g₂) :
     map (g₂.comp g₁) (hg₂.comp hg₁) = (map g₂ hg₂).comp (map (p := p) g₁ hg₁) :=
   RingHom.ext fun _ ↦ ext fun _ ↦ by simp
 
-/-- Pointwise form of `uniformTilt.map_comp`. -/
+/-- Pointwise form of {name}`uniformTilt.map_comp`. -/
 @[simp]
 theorem map_map (g₁ : B →+* C) (hg₁ : Continuous g₁) (g₂ : C →+* D) (hg₂ : Continuous g₂)
     (x : uniformTilt p B) : map g₂ hg₂ (map g₁ hg₁ x) = map (g₂.comp g₁) (hg₂.comp hg₁) x :=
   ext fun _ ↦ by simp
 
-/-- The ring homomorphism `g♭` induced by a continuous `g` is continuous. -/
+/-- The ring homomorphism $`g^\flat` induced by a continuous {lean}`g` is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_map (g : B →+* C) (hg : Continuous g) : Continuous (map (p := p) g hg) :=
   continuous_iff.mpr fun n ↦ by simp only [coeff_map]; fun_prop
@@ -1110,8 +1144,8 @@ variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [UniformSpace B]
   [IsUniform B] [Fact (IsTopologicallyNilpotent (p : B))]
 
 open scoped Classical in
-/-- If a finite subset `T` of `B♭` contains a unit, then the sharp images of elements of `T`
-generate the unit ideal of `B`. -/
+/-- If a finite subset {lean}`T` of $`B^\flat` contains a unit, then the sharp images of elements of
+{lean}`T` generate the unit ideal of {lean}`B`. -/
 theorem span_image_uniformTilt_coeff_zero_eq_top_of_exists_isUnit
     (T : Finset (uniformTilt p B)) (hT : ∃ f ∈ T, IsUnit f) :
     Ideal.span ((T.image (uniformTilt.coeff p B 0) : Finset B) : Set B) = ⊤ := by
@@ -1120,8 +1154,8 @@ theorem span_image_uniformTilt_coeff_zero_eq_top_of_exists_isUnit
   exact Ideal.subset_span (Finset.mem_coe.mpr (Finset.mem_image_of_mem _ hfT))
 
 open scoped Classical in
-/-- If a finite subset `T` of `B♭` contains a unit, then the sharp images `T♯` generate an open
-ideal of `B`. -/
+/-- If a finite subset {lean}`T` of $`B^\flat` contains a unit, then the sharp images $`T^\sharp`
+generate an open ideal of {lean}`B`. -/
 theorem isOpen_span_image_uniformTilt_coeff_zero_of_exists_isUnit
     (T : Finset (uniformTilt p B)) (hT : ∃ f ∈ T, IsUnit f) :
     IsOpen

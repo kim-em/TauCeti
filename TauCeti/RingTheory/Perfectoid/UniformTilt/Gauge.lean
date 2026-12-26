@@ -8,12 +8,14 @@ module
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Tate
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Gauge
 
+set_option doc.verso true
+
 /-!
 # The spectral gauge under the sharp map
 
-A pseudouniformiser with compatible roots in a complete uniform Tate ring `B` determines a
+A pseudouniformiser with compatible roots in a complete uniform Tate ring $`B` determines a
 pseudouniformiser in its tilt. Shifting the compatible sequence gives the roots of this tilted
-parameter. For these parameters the sharp map preserves the spectral gauge, even when `B` is
+parameter. For these parameters the sharp map preserves the spectral gauge, even when $`B` is
 not perfectoid. In particular, the spectral gauge of a perfectoid ring pulls back to the
 spectral gauge of its tilt.
 
@@ -23,8 +25,8 @@ it need not preserve addition. The comparison includes zero rings.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, proof of Lemma 5.21.
-* K. S. Kedlaya and R. Liu, *Relative p-adic Hodge theory II: imperfect period rings*,
+* P. Scholze, _Perfectoid spaces_, proof of Lemma 5.21.
+* K. S. Kedlaya and R. Liu, _Relative p-adic Hodge theory II: imperfect period rings_,
   proof of Theorem 3.3.8.
 -/
 
@@ -61,7 +63,7 @@ theorem isPseudoUniformizer_toTilt (ϖ : PseudoUniformizerRoots p B) :
 variable [NonarchimedeanRing (uniformTilt p B)]
 
 /-- The roots of the tilted parameter, obtained by shifting the original sequence.
-An ambient Tate-ring instance can be supplied by `uniformTilt.isTateRing_of_sharp`. -/
+An ambient Tate-ring instance can be supplied by {name}`uniformTilt.isTateRing_of_sharp`. -/
 noncomputable def tiltRoots (ϖ : PseudoUniformizerRoots p B) :
     PseudoUniformizerRoots p (uniformTilt p B) where
   roots := Perfection.liftMonoidHom p (uniformTilt p B) (uniformTilt p B)
@@ -78,7 +80,7 @@ noncomputable def tiltRoots (ϖ : PseudoUniformizerRoots p B) :
     rw [hz']
     exact dvd_zero _
 
-/-- The `m`-th coordinate of the `n`-th root of the tilted parameter is the `(n+m)`-th
+/-- The {lean}`m`-th coordinate of the {lean}`n`-th root of the tilted parameter is the $`(n+m)`-th
 root of the original parameter. -/
 @[simp]
 theorem coeff_tiltRoots_root (ϖ : PseudoUniformizerRoots p B) (n m : ℕ) :
@@ -122,7 +124,7 @@ end FractionalPowers
 
 variable [IsTateRing (uniformTilt p B)] [IsUniform (uniformTilt p B)]
 
-/-- **The spectral gauge is preserved by sharp.** The root systems need only agree after
+/-- *The spectral gauge is preserved by sharp.* The root systems need only agree after
 applying sharp; no perfectoid hypothesis on the original ring is needed. -/
 theorem gauge_sharp (ϖ : PseudoUniformizerRoots p B)
     (ψ : PseudoUniformizerRoots p (uniformTilt p B))

@@ -9,32 +9,40 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Residue
 
 import Mathlib.RingTheory.WittVector.Identities
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Triviality of `φ ^ n ∘ f` on the Witt residue specialization
+# Triviality of $`\varphi^n \circ f` on the Witt residue specialization
 
-Let `A` be a local ring in which the prime `p` is not a unit, and let `f : A →+* A` be a ring
-endomorphism satisfying `a - f a ^ p ^ n ∈ maximalIdeal A` for all `a : A`. Then `φ ^ n ∘ f`
-acts trivially on `PreTilt.residue A p : PreTilt A p →+* ResidueField A`, and `φ ^ n ∘ W(f♭)` acts
-trivially on `W(PreTilt A p) →+* W(ResidueField A)`.
+Let $`A` be a local ring in which the prime $`p` is not a unit, and let $`f`, a ring homomorphism
+from $`A` to $`A`, be a ring endomorphism satisfying
+$`a - f(a)^{p^n} \in \operatorname{maximalIdeal}(A)` for all $`a : A`. Then $`\varphi^n \circ f`
+acts trivially on the ring homomorphism {name}`PreTilt.residue` (for $`A` and $`p`) from
+$`\operatorname{PreTilt}(A, p)` to $`\operatorname{ResidueField}(A)`, and
+$`\varphi^n \circ W(f^\flat)` acts trivially on the ring homomorphism from
+$`W(\operatorname{PreTilt}(A, p))` to $`W(\operatorname{ResidueField}(A))`.
 
 ## Main results
 
-* `PreTilt.residue_map_pow_prime_pow`, `PreTilt.residue_iterate_frobenius_map`: `φ ^ n ∘ f` acts
-  trivially on `PreTilt.residue A p`.
-* `WittVector.map_residue_iterate_frobenius_map`: `φ ^ n ∘ W(f♭)` acts trivially on
-  `W(A♭) → W(ResidueField A)`.
+* {forward}`PreTilt.residue_map_pow_prime_pow`, {forward}`PreTilt.residue_iterate_frobenius_map`:
+  $`\varphi^n \circ f` acts trivially on {name}`PreTilt.residue` (for $`A` and $`p`).
+* {forward}`WittVector.map_residue_iterate_frobenius_map`: $`\varphi^n \circ W(f^\flat)` acts
+  trivially on $`W(A^\flat) \to W(\operatorname{ResidueField}(A))`.
 
 ## Provenance
 
-Generalizes the local-ring step behind `New.Period.toWittResidue_smul_of_isFrob` in
-`src/Lib/PadicHodge/PeriodRings/Ainf.lean` in grh-lean (https://github.com/lsernau/grh-lean,
-commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC), working directly on zeroth
-coordinates of `PreTilt A p`.
+Generalizes the local-ring step behind the source's Witt-residue lemma for Frobenius-compatible
+endomorphisms in the source file src/Lib/PadicHodge/PeriodRings/Ainf.lean in grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), working directly on zeroth coordinates of {name}`PreTilt` $`A` $`p`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994), §2.
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994), §2.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,8 +53,8 @@ namespace PreTilt
 
 variable {A : Type*} [CommRing A] [IsLocalRing A] {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : A)]
 
-/-- If `a - f a ^ p ^ n ∈ maximalIdeal A` for all `a : A`, then
-`PreTilt.residue A p (PreTilt.map p f x) ^ p ^ n = PreTilt.residue A p x`. -/
+/-- If $`a - f(a)^{p^n} \in \operatorname{maximalIdeal}(A)` for all $`a : A`, then
+{lean}`PreTilt.residue A p (PreTilt.map p f x) ^ p ^ n = PreTilt.residue A p x`. -/
 theorem residue_map_pow_prime_pow {f : A →+* A} {n : ℕ}
     (hf : ∀ a : A, a - f a ^ p ^ n ∈ maximalIdeal A) (x : PreTilt A p) :
     PreTilt.residue A p (PreTilt.map p f x) ^ p ^ n = PreTilt.residue A p x := by
@@ -59,8 +67,8 @@ theorem residue_map_pow_prime_pow {f : A →+* A} {n : ℕ}
   rw [map_sub, map_pow, sub_eq_zero] at hsub
   exact hsub.symm
 
-/-- If `a - f a ^ p ^ n ∈ maximalIdeal A` for all `a : A`, then `φ ^ n ∘ f` acts trivially on
-`PreTilt.residue A p`. -/
+/-- If $`a - f(a)^{p^n} \in \operatorname{maximalIdeal}(A)` for all $`a : A`, then
+$`\varphi^n \circ f` acts trivially on {lean}`PreTilt.residue A p`. -/
 theorem residue_iterate_frobenius_map {f : A →+* A} {n : ℕ}
     (hf : ∀ a : A, a - f a ^ p ^ n ∈ maximalIdeal A) (x : PreTilt A p) :
     PreTilt.residue A p ((frobenius (PreTilt A p) p)^[n] (PreTilt.map p f x)) =
@@ -74,8 +82,9 @@ namespace WittVector
 
 variable {A : Type*} [CommRing A] [IsLocalRing A] {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : A)]
 
-/-- If `a - f a ^ p ^ n ∈ maximalIdeal A` for all `a : A`, then `φ ^ n ∘ W(f♭)` acts trivially
-on the Witt residue specialization `W(A♭) → W(ResidueField A)`. -/
+/-- If $`a - f(a)^{p^n} \in \operatorname{maximalIdeal}(A)` for all $`a : A`, then
+$`\varphi^n \circ W(f^\flat)` acts trivially on the Witt residue specialization
+$`W(A^\flat) \to W(\operatorname{ResidueField}(A))`. -/
 theorem map_residue_iterate_frobenius_map {f : A →+* A} {n : ℕ}
     (hf : ∀ a : A, a - f a ^ p ^ n ∈ maximalIdeal A) (w : WittVector p (PreTilt A p)) :
     map (PreTilt.residue A p)

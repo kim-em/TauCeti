@@ -17,29 +17,32 @@ set_option doc.verso true
 # Graded changes of basis of the parity complex and handle slides
 
 Let $`D` be an index-graded matrix of Novikov series on the deck group $`H`, for an even index
-character `ψ : H →+ ℤ`, with $`D \cdot D = 0`, read by rows, and let `parityComplex ψ g deg D` be
-its finite based parity complex over the Novikov series `Λ = Nov(R, K, N|K)` on $`K = \ker \psi`
+character $`\psi`, an additive homomorphism from $`H` to $`\mathbb{Z}`, with $`D \cdot D = 0`, read
+by rows, and let $`\operatorname{parityComplex}(\psi, g, \deg, D)` be its finite based parity
+complex over the Novikov series $`\Lambda = \operatorname{Nov}(R, K, N|_K)` on $`K = \ker \psi`
 ({name}`TauCeti.NovikovSeries.parityComplex`). A change of the based Floer–Novikov complex that
 keeps the generators and their reference lifts is a _degree-preserving_ invertible matrix $`P` of
-Novikov series on $`H`, whose entry `P i k` has $`\psi`-degree $`\deg i - \deg k`: it replaces the
-generator $`i` by `∑ₖ P i k • k`, and the differential $`D` by $`P \cdot D \cdot P^{-1}`. The two
-standard examples are the handle slides of Hutchings' generalized Morse theory:
+Novikov series on $`H`, whose entry $`P(i, k)` has $`\psi`-degree $`\deg i - \deg k`: it replaces
+the generator $`i` by $`\sum_k P(i, k) \cdot k`, and the differential $`D` by
+$`P \cdot D \cdot P^{-1}`. The two standard examples are the handle slides of Hutchings' generalized
+Morse theory:
 
 * a *Type I slide* of a generator $`a` over a different generator $`b`, the transvection
-  $`a \mapsto a + c \cdot b` (`Matrix.transvection a b c`) by a series $`c` of $`\psi`-degree
-  $`\deg a - \deg b`, whose terms are the deck translates of $`b` of the degree of $`a`;
+  $`a \mapsto a + c \cdot b` ({name}`Matrix.transvection` of $`a`, $`b` and $`c`) by a series $`c`
+  of $`\psi`-degree $`\deg a - \deg b`, whose terms are the deck translates of $`b` of the degree of
+  $`a`;
 * a *Type II slide*, the self-slide of a generator $`a` over its own deck translates, which
   multiplies $`a` by a unit $`v` of $`\Lambda` such as $`1 + s` for a series $`s` of positive
   period.
 
-Moving each entry `P i k` to degree $`0` and restricting it to $`K`, as the parity matrix does for
-$`D`, gives the *parity change of basis* of $`P`
+Moving each entry $`P(i, k)` to degree $`0` and restricting it to $`K`, as the parity matrix does
+for $`D`, gives the *parity change of basis* of $`P`
 ({forward}`TauCeti.NovikovSeries.parityBasisChange`), a matrix over $`\Lambda`. It is multiplicative
 ({forward}`TauCeti.NovikovSeries.parityBasisChange_mul`) and turns the conjugation of $`D` into the
 conjugation of its parity matrix ({forward}`TauCeti.NovikovSeries.parityMatrix_mul_mul`). It
 preserves the parities of the degrees, since the indices are even, so it gives an isomorphism of
 parity complexes ({forward}`TauCeti.NovikovSeries.parityComplexBasisChangeIso`) which sends the
-generator $`i` to `∑ₖ (parityBasisChange P) i k • k`.
+generator $`i` to $`\sum_k \operatorname{parityBasisChange}(P)(i, k) \cdot k`.
 
 The *change-of-basis formula* for the parity torsion
 ({forward}`TauCeti.NovikovSeries.parityComplexTorsion_mul_mul_mul_det`) follows: if $`B_0` and
@@ -121,9 +124,9 @@ section Semiring
 variable [CommSemiring R] {ι : Type*} (g : H) (deg : ι → ℤ)
 
 /-- The *parity change of basis* of a matrix {lean}`P` of Novikov series on {lean}`H` whose entry
-`P i k` has {lean}`ψ`-degree $`\deg i - \deg k`: each entry moved to degree $`0` and restricted to
-$`\ker \psi`, a matrix over the Novikov series on $`\ker \psi`. When {lean}`P` is a change of basis
-of an index-graded complex, it is the corresponding change of basis of the parity complex
+$`P(i, k)` has {lean}`ψ`-degree $`\deg i - \deg k`: each entry moved to degree $`0` and restricted
+to $`\ker \psi`, a matrix over the Novikov series on $`\ker \psi`. When {lean}`P` is a change of
+basis of an index-graded complex, it is the corresponding change of basis of the parity complex
 ({forward}`TauCeti.NovikovSeries.parityComplexBasisChangeIso`). -/
 def parityBasisChange (P : Matrix ι ι (NovikovSeries R H N)) :
     Matrix ι ι (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :=
@@ -171,7 +174,8 @@ theorem mul_apply_mem_gradeBy [Fintype ι] {m n : ℤ} {A B : Matrix ι ι (Novi
 /-- Moving the entries of a product of graded matrices to degree $`0` is the product of the moved
 matrices: if {lean}`ψ g` divides every index and the entries of {lean}`A` have degrees
 $`\deg i + m - \deg k`, then the entry $`(i, l)` of $`A \cdot B`, moved from degree
-{lean}`deg i + (m + n) - deg l`, is the sum over $`k` of the moved entries `A i k` and `B k l`. -/
+{lean}`deg i + (m + n) - deg l`, is the sum over $`k` of the moved entries $`A(i, k)` and
+$`B(k, l)`. -/
 private theorem shiftToKer_mul_apply [Fintype ι] (hg : ∀ h, ψ g ∣ ψ h) {m n : ℤ}
     {A B : Matrix ι ι (NovikovSeries R H N)} (hA : ∀ i k, A i k ∈ gradeBy R N ψ (deg i + m - deg k))
     (i l : ι) :
@@ -236,8 +240,9 @@ theorem intCast_deg_eq_of_parityBasisChange_ne_zero (hψ : ∀ h, Even (ψ h))
   push_cast at h2
   exact (sub_eq_zero.1 h2).symm
 
-/-- Multiplying a generator {lean}`a` by a series on $`\ker \psi`, the diagonal matrix
-`diagonal (Pi.mulSingle a u)`, is degree-preserving. -/
+/-- Multiplying a generator {lean}`a` by a series {lean}`u` on $`\ker \psi`, the diagonal matrix
+$`\operatorname{diag}(u e_a)` (with $`e_a` the indicator of {lean}`a`, other entries being $`1`), is
+degree-preserving. -/
 theorem diagonal_mulSingle_algebraMap_apply_mem_gradeBy [DecidableEq ι] (a : ι)
     (u : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) (i k : ι) :
     diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) u)) i k ∈
@@ -356,7 +361,8 @@ variable {P P' : Matrix ι ι (NovikovSeries R H N)}
 
 /-- *Graded change of basis of the parity complex.* A degree-preserving matrix {lean}`P` with
 inverse {lean}`P'` gives an isomorphism from the parity complex of $`P \cdot D \cdot P'` to the
-parity complex of {lean}`D`, which sends the generator $`i` to `∑ₖ (parityBasisChange P) i k • k`
+parity complex of {lean}`D`, which sends the generator $`i` to
+$`\sum_k \operatorname{parityBasisChange}(P)(i, k) \cdot k`
 ({forward}`parityComplexBasisChangeIso_hom_f_basis`). -/
 def parityComplexBasisChangeIso :
     parityComplex ψ g deg (P * D * P') hg hψ hD' hDD' ≅ parityComplex ψ g deg D hg hψ hD hDD where
@@ -379,7 +385,7 @@ def parityComplexBasisChangeIso :
     exact gradedMatrixComplexHom_one
 
 /-- The change-of-basis isomorphism sends the generator {lean}`i` to
-`∑ₖ (parityBasisChange P) i k • k`. -/
+$`\sum_k \operatorname{parityBasisChange}(P)(i, k) \cdot k`. -/
 @[simp]
 theorem parityComplexBasisChangeIso_hom_f_basis (a : ZMod 2)
     (i : {i // ((deg i : ℤ) : ZMod 2) = a}) :
@@ -391,7 +397,7 @@ theorem parityComplexBasisChangeIso_hom_f_basis (a : ZMod 2)
   gradedMatrixComplexHom_f_basis a i
 
 /-- The inverse of the change-of-basis isomorphism sends the generator {lean}`i` to
-`∑ₖ (parityBasisChange P') i k • k`. -/
+$`\sum_k \operatorname{parityBasisChange}(P')(i, k) \cdot k`. -/
 @[simp]
 theorem parityComplexBasisChangeIso_inv_f_basis (a : ZMod 2)
     (i : {i // ((deg i : ℤ) : ZMod 2) = a}) :
@@ -567,9 +573,9 @@ variable {v w : NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)} (hvw : v * w = 1
 
 include hvw in
 /-- The change-of-basis formula for multiplying a generator {lean}`a` by a unit {lean}`v` with
-inverse {lean}`w`, which replaces {lean}`D` by
-`diagonal (Pi.mulSingle a v) * D * diagonal (Pi.mulSingle a w)`: the determinant {lean}`v` appears
-on the side of the parity of {lean}`a`. -/
+inverse {lean}`w`, which replaces {lean}`D` by $`\operatorname{diag}(v e_a) \cdot D \cdot
+\operatorname{diag}(w e_a)` (with $`e_a` the indicator of {lean}`a`, other entries being $`1`): the
+determinant {lean}`v` appears on the side of the parity of {lean}`a`. -/
 private theorem parityComplexTorsion_diagonal_mulSingle_mul_det :
     parityComplexTorsion ψ g deg
         (diagonal (Pi.mulSingle a (algebraMap _ (NovikovSeries R H N) v)) * D *

@@ -11,44 +11,48 @@ import TauCeti.Algebra.Polynomial.Comp.NegX
 import TauCeti.RingTheory.Polynomial.Cyclotomic.CompNegX
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Computable
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Migotti
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Cyclotomic polynomials with coefficients in `{-1, 0, 1}`
+# Cyclotomic polynomials with coefficients in $`\{-1, 0, 1\}`
 
-If `n` has at most two odd prime factors, every coefficient of the cyclotomic polynomial `Φₙ`
-over `ℤ` lies in `{-1, 0, 1}`. The proof reduces to Migotti's theorem
-`Polynomial.coeff_cyclotomic_mul_mem` for `Φ_{pq}` by two rules: `Φ_{mp}(x) = Φ_m(x^p)` when the
-prime `p` divides `m`, which spreads out the coefficients without changing them, and
-`Φ_{2m}(x) = Φ_m(-x)` for odd `m > 1`, which changes only their signs. Every `n < 105` has at most
-two odd prime factors, since `3 · 5 · 7 = 105`, so the coefficients of `Φₙ` lie in `{-1, 0, 1}`
-for all `n < 105`; and `Φ₁₀₅` has the coefficient `-2` at `x⁷` and at `x⁴¹`, all its other
-coefficients lying in `{-1, 0, 1}`. Thus `105` is the least `n` for which `Φₙ` has a coefficient
-outside `{-1, 0, 1}`. For `n = 0` the statements concern Mathlib's convention `Φ₀ = 1`.
+If $`n` has at most two odd prime factors, every coefficient of the cyclotomic polynomial $`\Phi_n`
+over $`\mathbb{Z}` lies in $`\{-1, 0, 1\}`. The proof reduces to Migotti's theorem
+{name}`Polynomial.coeff_cyclotomic_mul_mem` for $`\Phi_{pq}` by two rules:
+$`\Phi_{mp}(x) = \Phi_m(x^p)` when the prime $`p` divides $`m`, which spreads out the coefficients
+without changing them, and $`\Phi_{2m}(x) = \Phi_m(-x)` for odd $`m > 1`, which changes only their
+signs. Every $`n < 105` has at most two odd prime factors, since $`3 \cdot 5 \cdot 7 = 105`, so the
+coefficients of $`\Phi_n` lie in $`\{-1, 0, 1\}` for all $`n < 105`; and $`\Phi_{105}` has the
+coefficient $`-2` at $`x^7` and at $`x^{41}`, all its other coefficients lying in $`\{-1, 0, 1\}`.
+Thus $`105` is the least $`n` for which $`\Phi_n` has a coefficient outside $`\{-1, 0, 1\}`. For
+$`n = 0` the statements concern Mathlib's convention $`\Phi_0 = 1`.
 
 ## Main results
 
-* `Polynomial.coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two`: at most two odd prime
+* {forward}`Polynomial.coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two`: at most two odd prime
   factors.
-* `Polynomial.coeff_cyclotomic_mem_of_lt_105`: all `n < 105`.
-* `Polynomial.coeff_cyclotomic_105`: the coefficients of `Φ₁₀₅`.
+* {forward}`Polynomial.coeff_cyclotomic_mem_of_lt_105`: all $`n < 105`.
+* {forward}`Polynomial.coeff_cyclotomic_105`: the coefficients of $`\Phi_{105}`.
 
-The first proof is adapted from `POLY/Cyclotomic/Coefficients.lean` of B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>. The coefficients of `Φ₁₀₅` are computed in the kernel
-by `TauCeti.cyclotomicCoeffs`.
+The first proof is adapted from the file POLY/Cyclotomic/Coefficients.lean of B. Braams, lean-POLY,
+{url}`https://github.com/bjbraams/lean-POLY`. The coefficients of $`\Phi_{105}` are computed in the
+kernel by {name}`TauCeti.cyclotomicCoeffs`.
 
 ## References
 
-* I. Stewart, *Galois Theory*, 4th ed., CRC Press, 2015, Exercises 21.9–21.12, p. 264.
-* S. Lang, *Algebra*, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002, p. 281.
+* I. Stewart, _Galois Theory_, 4th ed., CRC Press, 2015, Exercises 21.9–21.12, p. 264.
+* S. Lang, _Algebra_, revised 3rd ed., Graduate Texts in Mathematics 211, Springer, 2002, p. 281.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- For a set `s` of at most two primes, every coefficient of `Φ_{∏ s}` lies in `{-1, 0, 1}`:
-the product is `1`, a prime `p`, whose coefficients reappear spread out in `Φ_{p²}`, or a
-product of two distinct primes (Migotti). -/
+/-- For a set {lean}`s` of at most two primes, every coefficient of $`\Phi_{\prod s}` lies in
+$`\{-1, 0, 1\}`: the product is $`1`, a prime $`p`, whose coefficients reappear spread out in
+$`\Phi_{p^2}`, or a product of two distinct primes (Migotti). -/
 private theorem coeff_cyclotomic_prod_mem {s : Finset ℕ} (hs : ∀ p ∈ s, p.Prime)
     (hcard : s.card ≤ 2) (i : ℕ) :
     (cyclotomic (∏ p ∈ s, p) ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by
@@ -66,7 +70,8 @@ private theorem coeff_cyclotomic_prod_mem {s : Finset ℕ} (hs : ∀ p ∈ s, p.
     rw [Finset.prod_pair hpq]
     exact coeff_cyclotomic_mul_mem (hs p (by simp)) (hs q (by simp)) i
 
-/-- If `n` has at most two odd prime factors, every coefficient of `Φₙ` lies in `{-1, 0, 1}`. -/
+/-- If {lean}`n` has at most two odd prime factors, every coefficient of $`\Phi_n` lies in
+$`\{-1, 0, 1\}`. -/
 theorem coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two {n : ℕ}
     (hn : {p ∈ n.primeFactors | Odd p}.card ≤ 2) (i : ℕ) :
     (cyclotomic n ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by
@@ -108,14 +113,14 @@ theorem coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two {n : ℕ}
         (bound ⟨p, by rw [hm]; ring⟩) _
     · simp
 
-/-- For `n < 105` every coefficient of `Φₙ` lies in `{-1, 0, 1}`. -/
+/-- For $`n < 105` every coefficient of $`\Phi_n` lies in $`\{-1, 0, 1\}`. -/
 theorem coeff_cyclotomic_mem_of_lt_105 {n : ℕ} (hn : n < 105) (i : ℕ) :
     (cyclotomic n ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by
   have h : ∀ m : ℕ, m < 105 → {p ∈ m.primeFactors | Odd p}.card ≤ 2 := by decide +kernel
   exact coeff_cyclotomic_mem_of_card_odd_primeFactors_le_two (h n hn) i
 
-/-- The coefficients of `x⁷` and `x⁴¹` in `Φ₁₀₅` are `-2`, and every other coefficient lies in
-`{-1, 0, 1}`. -/
+/-- The coefficients of $`x^7` and $`x^{41}` in $`\Phi_{105}` are $`-2`, and every other coefficient
+lies in $`\{-1, 0, 1\}`. -/
 theorem coeff_cyclotomic_105 :
     (cyclotomic 105 ℤ).coeff 7 = -2 ∧ (cyclotomic 105 ℤ).coeff 41 = -2 ∧
       ∀ i, i ≠ 7 → i ≠ 41 → (cyclotomic 105 ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by

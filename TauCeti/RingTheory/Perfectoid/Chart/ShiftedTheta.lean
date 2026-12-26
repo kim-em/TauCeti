@@ -7,36 +7,51 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.Chart.Frobenius
 public import TauCeti.RingTheory.Perfectoid.ShiftedFontaineTheta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Shifted Fontaine maps and `φⁿ(E)`-divisibility on a chart
+# Shifted Fontaine maps and $`\varphi^n(E)`-divisibility on a chart
 
-For a chart `c : TauCeti.Perfectoid.Chart p A f` in `W(A♭)` with constant ring
-`Λ = W(frobeniusFixedSubring A♭ p f)`, chart ring `c.S`, and iterated Eisenstein elements
-`c.frobE n = (c.frobenius ^ n) E ∈ c.S`, this file links `c.frobE n` to the `n`-fold
-Frobenius-shifted Fontaine map `θ_n = θ ∘ φ⁻ⁿ : W(A♭) → A`
-(`TauCeti.WittVector.fontaineThetaShifted`).
+For a chart $`c`, a {name}`TauCeti.Perfectoid.Chart` for $`p`, $`A`, $`f` in $`W(A^\flat)` with
+constant ring $`\Lambda = W(\operatorname{frobeniusFixedSubring}(A^\flat, p, f))`, chart ring
+{name}`TauCeti.Perfectoid.Chart.S` of $`c`, and iterated Eisenstein elements
+{name}`TauCeti.Perfectoid.Chart.frobE`
+$`(c, n) = \operatorname{frobenius}(c)^n(E) \in \operatorname{S}(c)`, this file links
+{name}`TauCeti.Perfectoid.Chart.frobE` of $`c` at $`n` to the $`n`-fold Frobenius-shifted Fontaine
+map $`\theta_n = \theta \circ \varphi^{-n} : W(A^\flat) \to A`
+({name}`TauCeti.WittVector.fontaineThetaShifted`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.not_frobE_dvd_natCast_prime`,
-  `TauCeti.Perfectoid.Chart.not_natCast_prime_dvd_frobE`:
-  non-divisibility between `c.frobE n` and `p` in `W(A♭)`.
-* `TauCeti.Perfectoid.Chart.exists_sub_smul_eq_frobE_smul_of_dvd`,
-  `TauCeti.Perfectoid.Chart.exists_frobE_dvd_sub_of_dvd`:
-  lifting `θ_n`-divisibility along a `c.S`-linear map modulo `c.frobE n`.
-* `TauCeti.Perfectoid.Chart.exists_eq_C_mul_of_dvd_fontaineThetaShifted`:
-  divisibility of polynomials over `Λ` of degree `< p ^ n * c.e` from `θ_n`-divisibility via
-  Weierstrass division (`Chart.existsUnique_frobE_dvd_sub`).
+* {forward}`TauCeti.Perfectoid.Chart.not_frobE_dvd_natCast_prime`,
+  {forward}`TauCeti.Perfectoid.Chart.not_natCast_prime_dvd_frobE`: non-divisibility between
+  {name}`TauCeti.Perfectoid.Chart.frobE` of $`c` at $`n` and $`p` in $`W(A^\flat)`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_sub_smul_eq_frobE_smul_of_dvd`,
+  {forward}`TauCeti.Perfectoid.Chart.exists_frobE_dvd_sub_of_dvd`: lifting $`\theta_n`-divisibility
+  along a {name}`TauCeti.Perfectoid.Chart.S` of $`c`-linear map modulo
+  {name}`TauCeti.Perfectoid.Chart.frobE` of $`c` at $`n`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_eq_C_mul_of_dvd_fontaineThetaShifted`: divisibility of
+  polynomials over $`\Lambda` of degree $`< p^n \cdot \operatorname{e}(c)` from
+  $`\theta_n`-divisibility via Weierstrass division
+  ({name (full := TauCeti.Perfectoid.Chart.existsUnique_frobE_dvd_sub)}`Chart.existsUnique_frobE_dvd_sub`).
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicHodge/Kisin/Charts.lean` (`exists_frobE_dvd_sub_of_dvd`) and
-`src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean` (`not_p_dvd_val_frobE`, `not_frobE_dvd_p`,
-`exists_eq_smul_of_dvd_theta`), generalized from `O_C`, `A_inf`, and `p ^ m` to arbitrary charts
-`Chart p A f`, `c.S`-modules, and scalars `α ∈ Λ`.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicHodge/Kisin/Charts.lean][Charts]
+({forward (full := TauCeti.Perfectoid.Chart.exists_frobE_dvd_sub_of_dvd)}`exists_frobE_dvd_sub_of_dvd`)
+and [src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean][KummerChartDeRham] (the source's lemma that
+$`p` does not divide the valuation of its frobE, the source's lemma that its frobE does not divide
+$`p`, the source's lemma extracting a scalar factor from $`\theta`-divisibility), generalized from
+$`O_C`, $`A_{\inf}`, and $`p^m` to arbitrary charts {name}`TauCeti.Perfectoid.Chart` for $`p`, $`A`,
+$`f`, {name}`TauCeti.Perfectoid.Chart.S` of $`c`-modules, and scalars $`\alpha \in \Lambda`.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Charts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Charts.lean
+[KummerChartDeRham]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean
 -/
 
 public section
@@ -48,13 +63,14 @@ namespace TauCeti.Perfectoid.Chart
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A]
   [IsAdicComplete (Ideal.span {(p : A)}) A] [Fact ¬IsUnit (p : A)] {f : ℕ} (c : Chart p A f)
 
-/-- If `(p : A) ≠ 0`, then `c.frobE n` does not divide `p` in `W(A♭)`. -/
+/-- If $`(p : A) \ne 0`, then {lean}`c.frobE n` does not divide {lean}`p` in $`W(A^\flat)`. -/
 theorem not_frobE_dvd_natCast_prime (hp : (p : A) ≠ 0) (n : ℕ) :
     ¬(c.frobE n : WittVector p (PreTilt A p)) ∣ (p : WittVector p (PreTilt A p)) := by
   rw [c.coe_frobE_eq_frobeniusEquiv_pow n, c.frobeniusEquiv_pow_E_dvd_iff n, map_natCast]
   exact hp
 
-/-- If `c.uniformizer ^ c.e ≠ 0` in `A♭`, then `p` does not divide `c.frobE n` in `W(A♭)`. -/
+/-- If {lean}`c.uniformizer ^ c.e ≠ 0` in $`A^\flat`, then {lean}`p` does not divide
+{lean}`c.frobE n` in $`W(A^\flat)`. -/
 theorem not_natCast_prime_dvd_frobE (hϖ : c.uniformizer ^ c.e ≠ 0) (n : ℕ) :
     ¬(p : WittVector p (PreTilt A p)) ∣ (c.frobE n : WittVector p (PreTilt A p)) := by
   intro hdvd
@@ -70,8 +86,10 @@ theorem not_natCast_prime_dvd_frobE (hϖ : c.uniformizer ^ c.e ≠ 0) (n : ℕ) 
     teichmuller_coeff_zero, CharP.cast_eq_zero, zero_mul] at h0
   exact hϖ h0
 
-/-- Lifting `θ_n`-divisibility along a `c.S`-linear map `g : W(A♭) →ₗ[c.S] M`: if `θ` is
-surjective and `θ_n(α) ∣ θ_n(r)` in `A`, then `g r - α • x = c.frobE n • y` for some `x, y : M`. -/
+/-- Lifting $`\theta_n`-divisibility along a {lean}`c.S`-linear map
+{lean}`g : WittVector p (PreTilt A p) →ₗ[c.S] M`: if $`\theta` is surjective and
+$`\theta_n(\alpha) \mid \theta_n(r)` in {lean}`A`, then
+$`g(r) - \alpha \bullet x = \operatorname{frobE}(c, n) \bullet y` for some $`x, y : M`. -/
 theorem exists_sub_smul_eq_frobE_smul_of_dvd {M : Type*} [AddCommGroup M] [Module c.S M]
     (hθ : Function.Surjective (fontaineTheta A p)) (n : ℕ)
     (g : WittVector p (PreTilt A p) →ₗ[c.S] M) (α : c.S) (r : WittVector p (PreTilt A p))
@@ -88,8 +106,10 @@ theorem exists_sub_smul_eq_frobE_smul_of_dvd {M : Type*} [AddCommGroup M] [Modul
     simpa [c.coe_frobE_eq_frobeniusEquiv_pow n, Subring.smul_def] using hb
   exact ⟨g a, g b, by simpa only [map_sub, map_smul] using congrArg g hb'⟩
 
-/-- Lifting `θ_n`-divisibility along `g : W(A♭) →ₗ[c.S] c.S`: if `θ` is surjective and
-`θ_n(α) ∣ θ_n(r)` in `A`, then `c.frobE n ∣ g r - α * x` in `c.S` for some `x : c.S`. -/
+/-- Lifting $`\theta_n`-divisibility along {lean}`g : WittVector p (PreTilt A p) →ₗ[c.S] c.S`: if
+$`\theta` is surjective and
+$`\theta_n(\alpha) \mid \theta_n(r)` in {lean}`A`, then
+$`\operatorname{frobE}(c, n) \mid g(r) - \alpha x` in {lean}`c.S` for some $`x` in {lean}`c.S`. -/
 theorem exists_frobE_dvd_sub_of_dvd (hθ : Function.Surjective (fontaineTheta A p)) (n : ℕ)
     (g : WittVector p (PreTilt A p) →ₗ[c.S] c.S) (α : c.S) (r : WittVector p (PreTilt A p))
     (h : TauCeti.WittVector.fontaineThetaShifted A p n α ∣
@@ -98,10 +118,11 @@ theorem exists_frobE_dvd_sub_of_dvd (hθ : Function.Surjective (fontaineTheta A 
   obtain ⟨x, y, hxy⟩ := c.exists_sub_smul_eq_frobE_smul_of_dvd hθ n g α r h
   exact ⟨x, y, by simpa only [smul_eq_mul] using hxy⟩
 
-/-- If `A♭` is a domain, `(p : A) ≠ 0`, `θ` is surjective, and `g : W(A♭) →ₗ[c.S] c.S` fixes
-`c.seriesMap Q` for a polynomial `Q` over `Λ` of degree `< p ^ n * c.e`, then
-`θ_n(α) ∣ θ_n(c.seriesMap Q)` for `α ∈ Λ` implies `Q = C α * Q'` for some `Q'` of degree
-`< p ^ n * c.e`. -/
+/-- If $`A^\flat` is a domain, $`(p : A) \ne 0`, $`\theta` is surjective, and
+{lean}`g : WittVector p (PreTilt A p) →ₗ[c.S] c.S` fixes {lean}`c.seriesMap Q` for a polynomial
+{lean}`Q` over $`\Lambda` of degree $`< p^n \cdot \operatorname{e}(c)`, then
+$`\theta_n(\alpha) \mid \theta_n(\operatorname{seriesMap}(c, Q))` for $`\alpha \in \Lambda` implies
+$`Q = C(\alpha) \cdot Q'` for some $`Q'` of degree $`< p^n \cdot \operatorname{e}(c)`. -/
 theorem exists_eq_C_mul_of_dvd_fontaineThetaShifted [IsDomain (PreTilt A p)] (hpA : (p : A) ≠ 0)
     (hθ : Function.Surjective (fontaineTheta A p)) (n : ℕ)
     (g : WittVector p (PreTilt A p) →ₗ[c.S] c.S)

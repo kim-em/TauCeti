@@ -7,45 +7,50 @@ module
 
 public import Mathlib.RingTheory.Nullstellensatz
 public import Mathlib.RingTheory.Spectrum.Prime.Defs
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The weak Nullstellensatz
 
-Let `K` be an algebraically closed extension of a field `k` and `σ` a finite type. An ideal of
-`k[X_σ]` whose polynomials have no common zero in `K^σ` is the unit ideal. This is the weak form of
-Hilbert's Nullstellensatz, read off from Mathlib's strong form
-`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`: the vanishing ideal of the empty set is the unit
-ideal, so an ideal with empty zero locus has unit radical. It is the form in which a polynomial
-condition checked at the points of `K^σ` gives an identity in `k[X_σ]`.
+Let $`K` be an algebraically closed extension of a field $`k` and $`\sigma` a finite type. An ideal
+of $`k[X_{\sigma}]` whose polynomials have no common zero in $`K^{\sigma}` is the unit ideal. This
+is the weak form of Hilbert's Nullstellensatz, read off from Mathlib's strong form
+{name}`MvPolynomial.vanishingIdeal_zeroLocus_eq_radical`: the vanishing ideal of the empty set is
+the unit ideal, so an ideal with empty zero locus has unit radical. It is the form in which a
+polynomial condition checked at the points of $`K^{\sigma}` gives an identity in $`k[X_{\sigma}]`.
 
 ## Main results
 
-* `MvPolynomial.zeroLocus_eq_empty_iff`: an ideal of `k[X_σ]` has no zero in `K^σ` exactly when it
-  is the unit ideal.
-* `MvPolynomial.span_eq_top_iff_forall_exists_aeval_ne_zero`: a set of polynomials generates the
-  unit ideal exactly when they have no common zero in `K^σ`.
-* `Ideal.exists_mem_zeroLocus_of_isMaximal`: over an algebraically closed field,
+* {forward}`MvPolynomial.zeroLocus_eq_empty_iff`: an ideal of $`k[X_{\sigma}]` has no zero in
+  $`K^{\sigma}` exactly when it is the unit ideal.
+* {forward}`MvPolynomial.span_eq_top_iff_forall_exists_aeval_ne_zero`: a set of polynomials
+  generates the unit ideal exactly when they have no common zero in $`K^{\sigma}`.
+* {forward}`Ideal.exists_mem_zeroLocus_of_isMaximal`: over an algebraically closed field,
   reduction to an integral residue field is evaluation at a point of the zero locus.
-* `Ideal.exists_mem_zeroLocus_comap_eq_vanishingIdeal`: over an algebraically closed field, a
-  maximal ideal of `K[X_σ] ⧸ I` with integral residue field pulls back to the ideal of polynomials
-  vanishing at a point of the zero locus.
-* `MvPolynomial.vanishingIdeal_singleton_injective`: a point of `K^σ` is determined by the ideal
-  of polynomials in `K[X_σ]` vanishing at it.
-* `MvPolynomial.comap_ker_liftₐ_aeval`: conversely, the kernel of evaluation at a point of the
-  zero locus of `I` on `K[X_σ] ⧸ I` pulls back to the ideal of polynomials vanishing at it.
-* `MvPolynomial.mk_sub_algebraMap_eval_mem`: modulo an ideal of `K[X_σ] ⧸ I` that pulls back to
-  the ideal of polynomials vanishing at `a`, the class of `f` is congruent to the scalar `f(a)`.
-* `MvPolynomial.bijOn_zeroLocus_of_comap_eq_vanishingIdeal`: a choice, for each prime ideal of
-  `K[X_σ] ⧸ I`, of a point whose vanishing ideal is its preimage is a bijection from the prime
-  spectrum of `K[X_σ] ⧸ I` onto the zero locus of `I`.
+* {forward}`Ideal.exists_mem_zeroLocus_comap_eq_vanishingIdeal`: over an algebraically closed field,
+  a maximal ideal of $`K[X_{\sigma}] / I` with integral residue field pulls back to the ideal of
+  polynomials vanishing at a point of the zero locus.
+* {forward}`MvPolynomial.vanishingIdeal_singleton_injective`: a point of $`K^{\sigma}` is determined
+  by the ideal of polynomials in $`K[X_{\sigma}]` vanishing at it.
+* {forward}`MvPolynomial.comap_ker_liftₐ_aeval`: conversely, the kernel of evaluation at a point of
+  the zero locus of $`I` on $`K[X_{\sigma}] / I` pulls back to the ideal of polynomials vanishing at
+  it.
+* {forward}`MvPolynomial.mk_sub_algebraMap_eval_mem`: modulo an ideal of $`K[X_{\sigma}] / I` that
+  pulls back to the ideal of polynomials vanishing at $`a`, the class of $`f` is congruent to the
+  scalar $`f(a)`.
+* {forward}`MvPolynomial.bijOn_zeroLocus_of_comap_eq_vanishingIdeal`: a choice, for each prime ideal
+  of $`K[X_{\sigma}] / I`, of a point whose vanishing ideal is its preimage is a bijection from the
+  prime spectrum of $`K[X_{\sigma}] / I` onto the zero locus of $`I`.
 -/
 
 public section
 
 namespace MvPolynomial
 
-/-- A point of `K^σ` is determined by the ideal of polynomials in `K[X_σ]` vanishing at it:
-`X i - C (a i)` vanishes at `b` only when `b i = a i`. -/
+/-- A point of $`K^{\sigma}` is determined by the ideal of polynomials in $`K[X_{\sigma}]` vanishing
+at it: $`X_i - C(a(i))` vanishes at $`b` only when $`b(i) = a(i)`. -/
 theorem vanishingIdeal_singleton_injective {σ K : Type*} [Field K] :
     Function.Injective fun a : σ → K ↦ (vanishingIdeal K {a} : Ideal (MvPolynomial σ K)) := by
   intro a b (h : vanishingIdeal K {a} = vanishingIdeal K {b})
@@ -54,8 +59,9 @@ theorem vanishingIdeal_singleton_injective {σ K : Type*} [Field K] :
   rw [h, mem_vanishingIdeal_singleton_iff] at hi
   simpa [sub_eq_zero, eq_comm] using hi
 
-/-- For a point `a` of `I`, the kernel of evaluation at `a` on `MvPolynomial σ K ⧸ I` pulls back
-to the ideal of polynomials vanishing at `a`: it is the maximal ideal of `a` in the quotient. -/
+/-- For a point {lean}`a` of {lean}`I`, the kernel of evaluation at {lean}`a` on
+{lean}`MvPolynomial σ K ⧸ I` pulls back to the ideal of polynomials vanishing at {lean}`a`: it is
+the maximal ideal of {lean}`a` in the quotient. -/
 theorem comap_ker_liftₐ_aeval {σ K : Type*} [Field K] {I : Ideal (MvPolynomial σ K)} {a : σ → K}
     (ha : a ∈ zeroLocus K I) :
     (RingHom.ker (Ideal.Quotient.liftₐ I (aeval a) (mem_zeroLocus_iff.mp ha) :
@@ -63,8 +69,9 @@ theorem comap_ker_liftₐ_aeval {σ K : Type*} [Field K] {I : Ideal (MvPolynomia
   ext p
   simp [Ideal.Quotient.liftₐ_apply]
 
-/-- Modulo an ideal `P` of `MvPolynomial σ K ⧸ I` whose preimage in `MvPolynomial σ K` is the
-ideal of polynomials vanishing at `a`, the class of `f` is congruent to the scalar `f(a)`. -/
+/-- Modulo an ideal {lean}`P` of {lean}`MvPolynomial σ K ⧸ I` whose preimage in
+{lean}`MvPolynomial σ K` is the ideal of polynomials vanishing at {lean}`a`, the class of {lean}`f`
+is congruent to the scalar $`f(a)`. -/
 theorem mk_sub_algebraMap_eval_mem {σ K : Type*} [Field K] {I : Ideal (MvPolynomial σ K)}
     {P : Ideal (MvPolynomial σ K ⧸ I)} {a : σ → K}
     (ha : P.comap (Ideal.Quotient.mk I) = vanishingIdeal K {a}) (f : MvPolynomial σ K) :
@@ -73,9 +80,10 @@ theorem mk_sub_algebraMap_eval_mem {σ K : Type*} [Field K] {I : Ideal (MvPolyno
     mem_vanishingIdeal_singleton_iff]
   simp
 
-/-- If `a` assigns to each prime ideal `P` of `MvPolynomial σ K ⧸ I` a point whose ideal of
-vanishing polynomials is the preimage of `P` in `MvPolynomial σ K`, then `a` is a bijection from
-the prime spectrum of `MvPolynomial σ K ⧸ I` onto the zero locus of `I`. -/
+/-- If {lean}`a` assigns to each prime ideal $`P` of {lean}`MvPolynomial σ K ⧸ I` a point whose
+ideal of vanishing polynomials is the preimage of $`P` in {lean}`MvPolynomial σ K`, then {lean}`a`
+is a bijection from the prime spectrum of {lean}`MvPolynomial σ K ⧸ I` onto the zero locus of
+{lean}`I`. -/
 theorem bijOn_zeroLocus_of_comap_eq_vanishingIdeal {σ K : Type*} [Field K]
     {I : Ideal (MvPolynomial σ K)} {a : PrimeSpectrum (MvPolynomial σ K ⧸ I) → σ → K}
     (ha : ∀ P, P.asIdeal.comap (Ideal.Quotient.mk I) = vanishingIdeal K {a P}) :
@@ -92,9 +100,9 @@ theorem bijOn_zeroLocus_of_comap_eq_vanishingIdeal {σ K : Type*} [Field K]
     exact ⟨⟨_, this⟩, Set.mem_univ _,
       vanishingIdeal_singleton_injective ((ha _).symm.trans (comap_ker_liftₐ_aeval hx))⟩
 
-/-- If the residue field at a maximal ideal `M` of the polynomial quotient by `I` is integral
-over an algebraically closed field `K`, reduction modulo `M` is evaluation at a point of
-`zeroLocus K I` followed by the residue-field algebra map. -/
+/-- If the residue field at a maximal ideal {lean}`M` of the polynomial quotient by {lean}`I` is
+integral over an algebraically closed field {lean}`K`, reduction modulo {lean}`M` is evaluation at a
+point of {lean}`zeroLocus K I` followed by the residue-field algebra map. -/
 theorem _root_.Ideal.exists_mem_zeroLocus_of_isMaximal {σ K : Type*} [Field K] [IsAlgClosed K]
     {I : Ideal (MvPolynomial σ K)} (M : Ideal (MvPolynomial σ K ⧸ I)) [M.IsMaximal]
     [Algebra.IsIntegral K ((MvPolynomial σ K ⧸ I) ⧸ M)] :
@@ -119,9 +127,9 @@ theorem _root_.Ideal.exists_mem_zeroLocus_of_isMaximal {σ K : Type*} [Field K] 
     simpa only [q, AlgHom.comp_apply, Ideal.Quotient.mkₐ_eq_mk, he, aeval_eq_eval]
       using (hq p).symm
 
-/-- Over an algebraically closed field `K`, a maximal ideal `M` of `MvPolynomial σ K ⧸ I` whose
-residue field is integral over `K` pulls back to the ideal of polynomials vanishing at a point of
-`zeroLocus K I`. -/
+/-- Over an algebraically closed field {lean}`K`, a maximal ideal {lean}`M` of
+{lean}`MvPolynomial σ K ⧸ I` whose residue field is integral over {lean}`K` pulls back to the ideal
+of polynomials vanishing at a point of {lean}`zeroLocus K I`. -/
 theorem _root_.Ideal.exists_mem_zeroLocus_comap_eq_vanishingIdeal {σ K : Type*} [Field K]
     [IsAlgClosed K] {I : Ideal (MvPolynomial σ K)} (M : Ideal (MvPolynomial σ K ⧸ I)) [M.IsMaximal]
     [Algebra.IsIntegral K ((MvPolynomial σ K ⧸ I) ⧸ M)] :
@@ -134,16 +142,16 @@ theorem _root_.Ideal.exists_mem_zeroLocus_comap_eq_vanishingIdeal {σ K : Type*}
 
 variable {k K σ : Type*} [Field k] [Field K] [Algebra k K] [IsAlgClosed K] [Finite σ]
 
-/-- **The weak Nullstellensatz**: for an algebraically closed extension `K` of `k`, an ideal of
-`k[X_σ]` has no zero in `K^σ` exactly when it is the unit ideal. -/
+/-- *The weak Nullstellensatz*: for an algebraically closed extension {lean}`K` of {lean}`k`, an
+ideal of $`k[X_{\sigma}]` has no zero in $`K^{\sigma}` exactly when it is the unit ideal. -/
 theorem zeroLocus_eq_empty_iff {I : Ideal (MvPolynomial σ k)} :
     zeroLocus K I = ∅ ↔ I = ⊤ := by
   refine ⟨fun h ↦ ?_, fun h ↦ by simp [h]⟩
   rw [← I.radical_eq_top, ← vanishingIdeal_zeroLocus_eq_radical (K := K), h, vanishingIdeal_empty]
 
-/-- **The weak Nullstellensatz for generators**: for an algebraically closed extension `K` of
-`k`, polynomials in `k[X_σ]` generate the unit ideal exactly when they have no common zero in
-`K^σ`. -/
+/-- *The weak Nullstellensatz for generators*: for an algebraically closed extension {lean}`K` of
+{lean}`k`, polynomials in $`k[X_{\sigma}]` generate the unit ideal exactly when they have no common
+zero in $`K^{\sigma}`. -/
 theorem span_eq_top_iff_forall_exists_aeval_ne_zero {S : Set (MvPolynomial σ k)} :
     Ideal.span S = ⊤ ↔ ∀ x : σ → K, ∃ p ∈ S, aeval x p ≠ 0 := by
   rw [← zeroLocus_eq_empty_iff (K := K), zeroLocus_span, Set.eq_empty_iff_forall_notMem]

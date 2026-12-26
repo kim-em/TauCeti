@@ -7,28 +7,34 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.Algebra.Polynomial.Reverse
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic polynomials are palindromic
 
-For `n ≠ 1` the coefficient sequence of the cyclotomic polynomial `Φ_n` reads the same in both
-directions: over any commutative ring, reflecting `cyclotomic n R` at its degree `φ(n)` returns
-`cyclotomic n R`, so its coefficients of index `k` and `φ(n) - k` agree for `k ≤ φ(n)`. The
-exception is `Φ_1 = X - 1`, whose reflection `1 - X` is `-Φ_1`.
+For $`n \ne 1` the coefficient sequence of the cyclotomic polynomial $`\Phi_n` reads the same in
+both directions: over any commutative ring, reflecting $`\operatorname{cyclotomic}(n, R)` at its
+degree $`\varphi(n)` returns $`\operatorname{cyclotomic}(n, R)`, so its coefficients of index $`k`
+and $`\varphi(n) - k` agree for $`k \le \varphi(n)`. The exception is $`\Phi_1 = X - 1`, whose
+reflection $`1 - X` is $`-\Phi_1`.
 
-Palindromicity is what makes the two-variable cyclotomic values `Φ_n(a, b)` symmetric in `a`
-and `b` for `n ≠ 1`.
+Palindromicity is what makes the two-variable cyclotomic values $`\Phi_n(a, b)` symmetric in $`a`
+and $`b` for $`n \ne 1`.
 
 ## Main results
 
-* `Polynomial.reflect_cyclotomic`: `(cyclotomic n R).reflect n.totient = cyclotomic n R` for
-  `n ≠ 1`.
-* `Polynomial.coeff_cyclotomic_totient_sub`: for `n ≠ 1` and `k ≤ φ(n)`, the coefficients of
-  `cyclotomic n R` of index `φ(n) - k` and `k` agree.
-* `Polynomial.reverse_cyclotomic`: `(cyclotomic n R).reverse = cyclotomic n R` for `n ≠ 1`.
-* `Polynomial.reverse_cyclotomic_one` gives the opposite sign for the first cyclotomic polynomial.
-* `Polynomial.reverse_prod_cyclotomic`: a finite product of `cyclotomic (m i) R` with
-  `m i ≠ 1` is reciprocal.
+* {forward}`Polynomial.reflect_cyclotomic`: reflecting $`\operatorname{cyclotomic}(n, R)` at
+  $`\varphi(n)` returns $`\operatorname{cyclotomic}(n, R)` for $`n \ne 1`.
+* {forward}`Polynomial.coeff_cyclotomic_totient_sub`: for $`n \ne 1` and $`k \le \varphi(n)`, the
+  coefficients of $`\operatorname{cyclotomic}(n, R)` of index $`\varphi(n) - k` and $`k` agree.
+* {forward}`Polynomial.reverse_cyclotomic`: the reverse of $`\operatorname{cyclotomic}(n, R)` is
+  $`\operatorname{cyclotomic}(n, R)` for $`n \ne 1`.
+* {forward}`Polynomial.reverse_cyclotomic_one` gives the opposite sign for the first cyclotomic
+  polynomial.
+* {forward}`Polynomial.reverse_prod_cyclotomic`: a finite product of
+  $`\operatorname{cyclotomic}(m(i), R)` with $`m i \ne 1` is reciprocal.
 -/
 
 public section
@@ -44,7 +50,7 @@ reflection of `X ^ n - 1` at `n` is `-(X ^ n - 1)`, the proper divisors of `n �
 single sign of `Φ_1`, and the remaining factor is cancelled because it is monic. The statement
 below, covering `n = 1` as well, is the one carried through that induction. -/
 
-/-- Reflecting `Φ_n` at `φ(n)` negates it when `n = 1` and fixes it otherwise. -/
+/-- Reflecting $`\Phi_n` at $`\varphi(n)` negates it when $`n = 1` and fixes it otherwise. -/
 private theorem reflect_cyclotomic_eq_C_mul (n : ℕ) :
     (cyclotomic n R).reflect n.totient = C (if n = 1 then -1 else 1) * cyclotomic n R := by
   induction n using Nat.strong_induction_on with | _ n ih
@@ -79,14 +85,15 @@ private theorem reflect_cyclotomic_eq_C_mul (n : ℕ) :
     linear_combination -key
   simp [sub_eq_zero.mp (hmonic.mul_left_eq_zero_iff.mp hzero), hn.ne']
 
-/-- **Cyclotomic polynomials are palindromic.** For `n ≠ 1`, reflecting `Φ_n` at its degree
-`φ(n)` returns `Φ_n`. -/
+/-- *Cyclotomic polynomials are palindromic.* For $`n \ne 1`, reflecting $`\Phi_n` at its degree
+$`\varphi(n)` returns $`\Phi_n`. -/
 @[simp]
 theorem reflect_cyclotomic {n : ℕ} (hn : n ≠ 1) :
     (cyclotomic n R).reflect n.totient = cyclotomic n R := by
   simp [reflect_cyclotomic_eq_C_mul, hn]
 
-/-- For `n ≠ 1` and `k ≤ φ(n)`, the coefficients of `Φ_n` of index `φ(n) - k` and `k` agree. -/
+/-- For $`n \ne 1` and $`k \le \varphi(n)`, the coefficients of $`\Phi_n` of index $`\varphi(n) - k`
+and {lean}`k` agree. -/
 @[simp]
 theorem coeff_cyclotomic_totient_sub {n k : ℕ} (hn : n ≠ 1) (hk : k ≤ n.totient) :
     (cyclotomic n R).coeff (n.totient - k) = (cyclotomic n R).coeff k := by
@@ -95,7 +102,8 @@ theorem coeff_cyclotomic_totient_sub {n k : ℕ} (hn : n ≠ 1) (hk : k ≤ n.to
 
 end
 
-/-- **Cyclotomic polynomials are reciprocal.** For `n ≠ 1`, reversing `Φ_n` returns `Φ_n`. -/
+/-- *Cyclotomic polynomials are reciprocal.* For $`n \ne 1`, reversing $`\Phi_n` returns $`\Phi_n`.
+-/
 @[simp]
 theorem reverse_cyclotomic {R : Type*} [Ring R] {n : ℕ} (hn : n ≠ 1) :
     (cyclotomic n R).reverse = cyclotomic n R := by
@@ -109,7 +117,7 @@ theorem reverse_cyclotomic_one {R : Type*} [Ring R] :
     (cyclotomic 1 R).reverse = -cyclotomic 1 R := by
   simpa [neg_sub] using reverse_X_pow_sub_C 1 (1 : R)
 
-/-- A finite product of cyclotomic polynomials of orders different from `1` is reciprocal. -/
+/-- A finite product of cyclotomic polynomials of orders different from $`1` is reciprocal. -/
 theorem reverse_prod_cyclotomic {R ι : Type*} [CommRing R] (s : Finset ι) (m : ι → ℕ)
     (hm : ∀ i ∈ s, m i ≠ 1) :
     (∏ i ∈ s, cyclotomic (m i) R).reverse = ∏ i ∈ s, cyclotomic (m i) R := by

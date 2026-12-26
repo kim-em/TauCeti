@@ -15,15 +15,19 @@ set_option doc.verso true
 # The parity torsions under a change of coefficients
 
 Let $`D` be an index-graded matrix of Novikov series on the deck group $`H`, for an even index
-character `ψ : H →+ ℤ` and a deck transformation $`g` whose index divides every index, with
-$`D \cdot D = 0`. Its finite based parity complex lives over the Novikov series `Nov(R, K, N|K)` on
-the kernel $`K = \ker \psi` ({name}`TauCeti.NovikovSeries.parityComplex`), and its parity torsion in
-a reduced Artinian algebra $`Q` over that ring ({name}`TauCeti.NovikovSeries.parityComplexTorsion`).
-The Floer–Novikov complex is built with integer coefficients, while the zeta function that corrects
-its torsion has rational coefficients, so the two have to be compared after changing the
-coefficients from $`\mathbb{Z}` to $`\mathbb{Q}`. This file does so for an arbitrary ring
-homomorphism `ρ : R →+* S`, applied to every coefficient by
-`P_ρ = mapRingHom ρ (AddMonoidHom.id _) _`.
+character
+{forward_lean (ns := TauCeti.NovikovSeries)}`fun (H : Type) [AddCommGroup H] (ψ : H →+ ℤ) => ψ` and
+a deck transformation $`g` whose index divides every index, with $`D \cdot D = 0`. Its finite based
+parity complex lives over the Novikov series $`\operatorname{Nov}(R, K, N|K)` on the kernel
+$`K = \ker \psi` ({name}`TauCeti.NovikovSeries.parityComplex`), and its parity torsion in a reduced
+Artinian algebra $`Q` over that ring ({name}`TauCeti.NovikovSeries.parityComplexTorsion`). The
+Floer–Novikov complex is built with integer coefficients, while the zeta function that corrects its
+torsion has rational coefficients, so the two have to be compared after changing the coefficients
+from $`\mathbb{Z}` to $`\mathbb{Q}`. This file does so for an arbitrary ring homomorphism
+{forward_lean (ns := TauCeti.NovikovSeries)}`fun (R S : Type) [CommRing R] [CommRing S] (ρ : R →+* S) => ρ`,
+applied to every coefficient by $`P_{\rho}` =
+{name (full := TauCeti.NovikovSeries.mapRingHom)}`mapRingHom` applied to $`\rho`, to
+{name}`AddMonoidHom.id` and to the period condition.
 
 The parity torsion is natural in ring homomorphisms of the Novikov rings on $`\ker \psi` that carry
 one parity matrix entrywise to another
@@ -37,17 +41,18 @@ $`\ker \psi` ({name}`TauCeti.NovikovSeries.shiftToKer_map`), hence with the pari
 {module}`TauCeti.RingTheory.NovikovSeries.ParityComplex.Basic`): the parity matrix of $`P_{\rho} D`
 is $`P_{\rho}` applied to the parity matrix of $`D`. So the parity complex of $`P_{\rho} D` has, in
 the same bases of generators, the differentials of the parity complex of $`D` with $`\rho` applied
-to their entries. If a ring homomorphism `φ : Q →+* Q'` into a reduced Artinian algebra over
-`Nov(S, K, N|K)` is compatible with $`P_{\rho}`, it therefore sends the parity torsion of $`D` to
-that of $`P_{\rho} D` ({forward}`TauCeti.NovikovSeries.map_parityComplexTorsion_map_mapRingHom`),
-and their classes modulo signed deck monomials correspondingly
+to their entries. If a ring homomorphism $`\varphi \colon Q \to_{+*} Q'` into a reduced Artinian
+algebra over $`\operatorname{Nov}(S, K, N|K)` is compatible with $`P_{\rho}`, it therefore
+sends the parity torsion of $`D` to that of $`P_{\rho} D`
+({forward}`TauCeti.NovikovSeries.map_parityComplexTorsion_map_mapRingHom`), and their classes modulo
+signed deck monomials correspondingly
 ({forward}`TauCeti.NovikovSeries.map_parityComplexTorsionClass_map_mapRingHom`).
 
 For $`\rho` injective into a domain and $`H` finitely generated, such as the inclusion
-{lean}`ℤ →+* ℚ`, take for $`Q` and $`Q'` the total rings of fractions of `Nov(R, K, N|K)` and
-`Nov(S, K, N|K)` and for $`\varphi` the map induced by $`P_{\rho}`, which is injective
-({name}`TauCeti.NovikovSeries.map_mapRingHom_injective`). Then the integral parity torsion is zero,
-or a unit, exactly when the rational one is
+{lean}`ℤ →+* ℚ`, take for $`Q` and $`Q'` the total rings of fractions of
+$`\operatorname{Nov}(R, K, N|K)` and $`\operatorname{Nov}(S, K, N|K)` and for $`\varphi` the map
+induced by $`P_{\rho}`, which is injective ({name}`TauCeti.NovikovSeries.map_mapRingHom_injective`).
+Then the integral parity torsion is zero, or a unit, exactly when the rational one is
 ({forward}`TauCeti.NovikovSeries.parityComplexTorsion_map_mapRingHom_eq_zero_iff`,
 {forward}`TauCeti.NovikovSeries.isUnit_parityComplexTorsion_map_mapRingHom_iff`). Component by
 component, the rational parity torsion lies in a prime of the rational total ring of fractions
@@ -130,9 +135,10 @@ variable [CommRing R] [CommRing S] (ρ : R →+* S) {ι : Type v} [Fintype ι] {
   [IsReduced Q'] [Algebra (NovikovSeries S ψ.ker (N.comp ψ.ker.subtype)) Q']
 
 /-- *The parity torsion under a change of coefficients.* A ring homomorphism {lean}`φ : Q →+* Q'`
-between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(S, K, N|K)`, compatible with
-applying {lean}`ρ` to the coefficients, sends the parity torsion of {lean}`D` to the parity torsion
-of {lean}`D` with {lean}`ρ` applied to its coefficients. -/
+between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(S, K, N|K)`, compatible with applying {lean}`ρ` to the coefficients, sends the
+parity torsion of {lean}`D` to the parity torsion of {lean}`D` with {lean}`ρ` applied to its
+coefficients. -/
 theorem map_parityComplexTorsion_map_mapRingHom (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries S ψ.ker (N.comp ψ.ker.subtype)) Q').comp
@@ -144,9 +150,10 @@ theorem map_parityComplexTorsion_map_mapRingHom (φ : Q →+* Q')
     (parityMatrix_map_mapRingHom ψ g deg D ρ) φ hφ
 
 /-- *The parity torsion class under a change of coefficients.* A ring homomorphism
-{lean}`φ : Q →+* Q'` between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(S, K, N|K)`,
-compatible with applying {lean}`ρ` to the coefficients, sends the parity torsion class of {lean}`D`
-to the parity torsion class of {lean}`D` with {lean}`ρ` applied to its coefficients. -/
+{lean}`φ : Q →+* Q'` between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(S, K, N|K)`, compatible with applying {lean}`ρ` to the coefficients, sends the
+parity torsion class of {lean}`D` to the parity torsion class of {lean}`D` with {lean}`ρ` applied to
+its coefficients. -/
 theorem map_parityComplexTorsionClass_map_mapRingHom (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries S ψ.ker (N.comp ψ.ker.subtype)) Q').comp
@@ -204,10 +211,10 @@ theorem isUnit_parityComplexTorsion_map_mapRingHom_iff :
 
 /-- *Component compatibility.* For an injective change of coefficients {lean}`ρ` into a domain, such
 as {lean}`ℤ →+* ℚ`, the parity torsion with changed coefficients lies in a prime {lean}`m'` of the
-total ring of fractions of `Nov(S, K, N|K)` exactly when the original parity torsion lies in the
-preimage of {lean}`m'`. Both rings being reduced and Artinian, this says that the component of the
-one torsion in the field of {lean}`m'` vanishes exactly when the component of the other in the field
-of its preimage does. -/
+total ring of fractions of $`\operatorname{Nov}(S, K, N|K)` exactly when the original parity torsion
+lies in the preimage of {lean}`m'`. Both rings being reduced and Artinian, this says that the
+component of the one torsion in the field of {lean}`m'` vanishes exactly when the component of the
+other in the field of its preimage does. -/
 theorem parityComplexTorsion_map_mapRingHom_mem_iff (m' : PrimeSpectrum Q') :
     parityComplexTorsion ψ g deg (D.map (mapRingHom ρ (AddMonoidHom.id H)
         exists_period_rescale_id)) hg hψ hD' hDD' Q' ∈ m'.asIdeal ↔
@@ -225,10 +232,10 @@ end FractionRing
 section SignRefined
 
 /-- *The sign-refined parity torsion under a change of coefficients.* A ring homomorphism
-{lean}`φ : Q →+* Q'` between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(S, K, N|K)`,
-compatible with applying {lean}`ρ` to the coefficients, sends the sign-refined parity torsion of
-{lean}`D` to the sign-refined parity torsion of {lean}`D` with {lean}`ρ` applied to its
-coefficients. -/
+{lean}`φ : Q →+* Q'` between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(S, K, N|K)`, compatible with applying {lean}`ρ` to the coefficients, sends the
+sign-refined parity torsion of {lean}`D` to the sign-refined parity torsion of {lean}`D` with
+{lean}`ρ` applied to its coefficients. -/
 theorem map_signRefinedParityComplexTorsion_map_mapRingHom (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries S ψ.ker (N.comp ψ.ker.subtype)) Q').comp
@@ -240,10 +247,10 @@ theorem map_signRefinedParityComplexTorsion_map_mapRingHom (φ : Q →+* Q')
     (parityMatrix_map_mapRingHom ψ g deg D ρ) φ hφ
 
 /-- *The sign-refined parity torsion class under a change of coefficients.* A ring homomorphism
-{lean}`φ : Q →+* Q'` between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(S, K, N|K)`,
-compatible with applying {lean}`ρ` to the coefficients, sends the sign-refined parity torsion class
-of {lean}`D` to the sign-refined parity torsion class of {lean}`D` with {lean}`ρ` applied to its
-coefficients. -/
+{lean}`φ : Q →+* Q'` between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(S, K, N|K)`, compatible with applying {lean}`ρ` to the coefficients, sends the
+sign-refined parity torsion class of {lean}`D` to the sign-refined parity torsion class of {lean}`D`
+with {lean}`ρ` applied to its coefficients. -/
 theorem map_signRefinedParityComplexTorsionClass_map_mapRingHom (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries S ψ.ker (N.comp ψ.ker.subtype)) Q').comp
@@ -302,9 +309,10 @@ theorem isUnit_signRefinedParityComplexTorsion_map_mapRingHom_iff :
 
 /-- *Component compatibility.* For an injective change of coefficients {lean}`ρ` into a domain, such
 as {lean}`ℤ →+* ℚ`, the sign-refined parity torsion with changed coefficients lies in a prime
-{lean}`m'` of the total ring of fractions of `Nov(S, K, N|K)` exactly when the original sign-refined
-parity torsion lies in the preimage of {lean}`m'`: its component in the field of {lean}`m'` vanishes
-exactly when the component of the original one in the field of the preimage does. -/
+{lean}`m'` of the total ring of fractions of $`\operatorname{Nov}(S, K, N|K)` exactly when the
+original sign-refined parity torsion lies in the preimage of {lean}`m'`: its component in the field
+of {lean}`m'` vanishes exactly when the component of the original one in the field of the preimage
+does. -/
 theorem signRefinedParityComplexTorsion_map_mapRingHom_mem_iff (m' : PrimeSpectrum Q') :
     signRefinedParityComplexTorsion ψ g deg (D.map (mapRingHom ρ (AddMonoidHom.id H)
         exists_period_rescale_id)) hg hψ hD' hDD' Q' ∈ m'.asIdeal ↔

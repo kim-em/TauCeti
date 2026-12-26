@@ -9,61 +9,73 @@ public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Level
 public import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
 
 import TauCeti.RingTheory.WittVector.Complete
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The infinite Witt specialization kernel
 
-Let `C` be a complete perfectoid nonarchimedean field of residue characteristic `p`, with
-valuation ring `O_C`, tilt `O_C♭` and `A_inf = W(O_C♭)`. Fix `ε ∈ O_C♭` such that the sharp of
-`ε ^ (1 / p)` is a primitive `p`-th root of unity, and let `μ = [ε] - 1` and
-`ξ_r = ∏_{j < r} φ^(-j)(ξ)` be the cyclotomic periods. We prove that the ideals `(ξ_r)`,
-`r ≥ 1`, intersect in `(μ)`:
+Let $`C` be a complete perfectoid nonarchimedean field of residue characteristic $`p`, with
+valuation ring $`O_C`, tilt $`O_C^\flat` and $`A_{\inf} = W(O_C^\flat)`. Fix
+$`\varepsilon \in O_C^\flat` such that the sharp of $`\varepsilon^{1 / p}` is a primitive $`p`-th
+root of unity, and let $`\mu = [\varepsilon] - 1` and $`\xi_r = \prod_{j < r} \varphi^{-j}(\xi)` be
+the cyclotomic periods. We prove that the ideals $`(\xi_r)`, $`r \ge 1`, intersect in $`(\mu)`:
 
-`⋂_{r ≥ 1} (ξ_r) = (μ)`.
+$`\bigcap_{r \ge 1} (\xi_r) = (\mu)`.
 
-In Lemma 3.23 of Bhatt–Morrow–Scholze, `ξ_r` generates the kernel of the specialization map
-`θ_r`, and this intersection is read as the kernel of `θ_∞ : A_inf → W(O_C)`; the formal result
-here is the ideal identity.
+In Lemma 3.23 of Bhatt–Morrow–Scholze, $`\xi_r` generates the kernel of the specialization map
+$`\theta_r`, and this intersection is read as the kernel of
+$`\theta_\infty \colon A_{\inf} \to W(O_C)`; the formal result here is the ideal identity.
 
-Instead of the limit argument of the reference, we characterize `(μ)` directly: `a ∈ (μ)` if and
-only if `θ(φ^j(a)) = 0` for every `j ≥ 0`. The ideal `I` of such `a` contains `μ` and is
-saturated for `p`. Its zeroth Witt coordinates are all divisible by that of `μ`: otherwise
-`μ₀ = a₀ * c` for some `a ∈ I` and a nonunit `c ∈ O_C♭`, and writing `a = ξ * b` (Fontaine's
-kernel is `(ξ)`) shows that `φ(b) ∈ I` with `μ₀ = φ(b)₀ * c ^ p`. Iterating, every power of `c`
-divides `μ₀ ≠ 0`, which is impossible by `PreTilt.eq_zero_of_forall_pow_dvd`. Then
-`WittVector.eq_span_singleton_of_coeff_zero_dvd` gives `I = (μ)`. Finally, `a ∈ (ξ_(j+1))`
-forces `θ(φ^j(a)) = 0`, because `ξ` divides `φ^j(ξ_(j+1))`.
+Instead of the limit argument of the reference, we characterize $`(\mu)` directly: $`a \in (\mu)` if
+and only if $`\theta(\varphi^j(a)) = 0` for every $`j \ge 0`. The ideal $`I` of such $`a` contains
+$`\mu` and is saturated for $`p`. Its zeroth Witt coordinates are all divisible by that of $`\mu`:
+otherwise $`\mu_0 = a_0 \cdot c` for some $`a \in I` and a nonunit $`c \in O_C^\flat`, and writing
+$`a = \xi \cdot b` (Fontaine's kernel is $`(\xi)`) shows that $`\varphi(b) \in I` with
+$`\mu_0 = \varphi(b)_0 \cdot c^p`. Iterating, every power of $`c` divides $`\mu_0 \ne 0`, which is
+impossible by {name}`PreTilt.eq_zero_of_forall_pow_dvd`. Then
+{name}`WittVector.eq_span_singleton_of_coeff_zero_dvd` gives $`I = (\mu)`. Finally,
+$`a \in (\xi_{j+1})` forces $`\theta(\varphi^j(a)) = 0`, because $`\xi` divides
+$`\varphi^j(\xi_{j+1})`.
 
-As a consequence the ideal `(μ)` does not depend on the choice of `ε`.
+As a consequence the ideal $`(\mu)` does not depend on the choice of $`\varepsilon`.
 
 ## Main results
 
-* `PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`: if `θ(φ^j(a)) = 0` for all `j`,
-  then `μ ∣ a`.
-* `PreTilt.mem_span_mu_iff`: `a ∈ (μ)` if and only if `θ(φ^j(a)) = 0` for all `j`.
-* `PreTilt.frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero`,
-  `PreTilt.mem_span_frobeniusEquiv_symm_mu_iff`: the same for `τ = φ^(-1)(μ)` and `j ≥ 1`: `a ∈ (τ)`
-  if and only if `θ(φ^(j+1)(a)) = 0` for all `j`.
-* `PreTilt.span_mu_eq_span_mu`: the ideal `(μ)` is independent of `ε`.
-* `PreTilt.iInf_span_xiLevel_eq_span_mu`: `⋂_{r ≥ 1} (ξ_r) = (μ)`.
-* `PreTilt.mu_dvd_teichmuller_sub_one`: if `η♯ = 1`, then `μ ∣ [η] - 1`.
-* `PreTilt.teichmuller_mul_mu_dvd_sub_of_untilt_eq`: if `ϖ'♯ = ϖ♯`, then `[ϖ] * μ ∣ [ϖ'] - [ϖ]`.
+* {forward}`PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`: if $`\theta(\varphi^j(a)) = 0`
+  for all $`j`, then $`\mu \mid a`.
+* {forward}`PreTilt.mem_span_mu_iff`: $`a \in (\mu)` if and only if $`\theta(\varphi^j(a)) = 0` for
+  all $`j`.
+* {forward}`PreTilt.frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero`,
+  {forward}`PreTilt.mem_span_frobeniusEquiv_symm_mu_iff`: the same for $`\tau = \varphi^{-1}(\mu)`
+  and $`j \ge 1`: $`a \in (\tau)` if and only if $`\theta(\varphi^{j+1}(a)) = 0` for all $`j`.
+* {forward}`PreTilt.span_mu_eq_span_mu`: the ideal $`(\mu)` is independent of $`\varepsilon`.
+* {forward}`PreTilt.iInf_span_xiLevel_eq_span_mu`: $`\bigcap_{r \ge 1} (\xi_r) = (\mu)`.
+* {forward}`PreTilt.mu_dvd_teichmuller_sub_one`: if $`\eta^\sharp = 1`, then $`\mu \mid [\eta] - 1`.
+* {forward}`PreTilt.teichmuller_mul_mu_dvd_sub_of_untilt_eq`: if $`\varpi'^\sharp = \varpi^\sharp`,
+  then $`[\varpi] \cdot \mu \mid [\varpi'] - [\varpi]`.
 
 ## Provenance
 
-The divisibility criterion `PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero` and the
-coordinate argument behind it are adapted from `New.Period.mu_dvd_of_theta_frobEnd`,
-`New.Period.Witt.dvd_of_mem_of_constantCoeff_dvd` and the auxiliary
-`pow_pow_dvd_constantCoeff_mu_of_eq_mul` in `src/Lib/PadicHodge/PeriodRings/Ainf.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
-they are proved for `C = ℂ_p` with a fixed compatible system of roots of unity. The `τ` statements
-`PreTilt.frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero` and
-`PreTilt.mem_span_frobeniusEquiv_symm_mu_iff` follow `New.Period.tau_dvd_of_theta_frobEnd` in the
-same file.
+The divisibility criterion {forward}`PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero` and the
+coordinate argument behind it are adapted from the source's lemma that $`\mu` divides an element
+killed by $`\theta` after every Frobenius iterate,
+[New.Period.Witt.dvd\_of\_mem\_of\_constantCoeff\_dvd][grh-Ainf-469]
+and the auxiliary the source's lemma on powers dividing the constant coefficient of $`\mu` in
+[src/Lib/PadicHodge/PeriodRings/Ainf.lean][grh-Ainf] of grh-lean (https://github.com/lsernau/grh-lean, Apache
+2.0, Copyright 2026 Anthropic, PBC), where they are proved for $`C = \mathbb{C}_p` with a fixed
+compatible system of roots of unity. The $`\tau` statements
+{forward}`PreTilt.frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero` and
+{forward}`PreTilt.mem_span_frobeniusEquiv_symm_mu_iff` follow the source's analogous lemma for
+$`\tau` in the same file.
 
 ## References
 
-* Bhatt, Morrow and Scholze, *Integral p-adic Hodge theory*, arXiv:1602.03148v3, Lemma 3.23.
+* Bhatt, Morrow and Scholze, _Integral p-adic Hodge theory_, arXiv:1602.03148v3, Lemma 3.23.
+
+[grh-Ainf-469]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/Ainf.lean#L469
+[grh-Ainf]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/Ainf.lean
 -/
 
 public section
@@ -80,8 +92,9 @@ variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUlt
   [CompleteSpace C] [IsPerfectoidTateRing p C]
   [Fact ¬IsUnit (p : 𝒪[C])] [IsAdicComplete (Ideal.span {(p : 𝒪[C])}) (𝒪[C])]
 
-/-- The induction behind `mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`: if `a` is killed by
-every `θ ∘ φ^j` and `μ₀ = a₀ * c`, then `c ^ p ^ n` divides `μ₀` for every `n`. -/
+/-- The induction behind {forward}`mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`: if {lean}`a` is
+killed by every $`\theta \circ \varphi^j` and $`\mu_0 = a_0 \cdot c`, then $`c^{p^n}` divides
+$`\mu_0` for every {lean}`n`. -/
 private theorem pow_pow_dvd_coeff_zero_mu (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p) (n : ℕ) :
@@ -120,8 +133,9 @@ private theorem pow_pow_dvd_coeff_zero_mu (ε : PreTilt (𝒪[C]) p)
         mul_pow]
     simpa only [← pow_mul, ← pow_succ'] using ih _ (c ^ p) hb h2
 
-/-- **Divisibility by `μ`.** If the sharp of `ε ^ (1 / p)` is a primitive `p`-th root of unity and
-`θ(φ^j(a)) = 0` for every `j ≥ 0`, then `μ` divides `a`. -/
+/-- *Divisibility by $`\mu`.* If the sharp of $`\varepsilon^{1 / p}` is a primitive {lean}`p`-th
+root of unity and $`\theta(\varphi^j(a)) = 0` for every $`j \ge 0`, then $`\mu` divides {lean}`a`.
+-/
 theorem mu_dvd_of_forall_fontaineTheta_iterate_eq_zero (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -153,7 +167,8 @@ theorem mu_dvd_of_forall_fontaineTheta_iterate_eq_zero (ε : PreTilt (𝒪[C]) p
             (pow_pow_dvd_coeff_zero_mu ε hε n x c ((hmem x).mp hx) hc))
   exact Ideal.mem_span_singleton.mp (hI ▸ (hmem a).mpr ha)
 
-/-- If `η ∈ 𝒪[C]♭` has untilt `1`, then `μ = [ε] - 1` divides `[η] - 1` in `W(𝒪[C]♭)`. -/
+/-- If $`\eta \in \mathcal{O}[C]^\flat` has untilt $`1`, then $`\mu = [\varepsilon] - 1` divides
+$`[\eta] - 1` in $`W(\mathcal{O}[C]^\flat)`. -/
 theorem mu_dvd_teichmuller_sub_one (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -163,8 +178,9 @@ theorem mu_dvd_teichmuller_sub_one (ε : PreTilt (𝒪[C]) p)
   exact mu_dvd_of_forall_fontaineTheta_iterate_eq_zero ε hε
     (fontaineTheta_iterate_frobeniusEquiv_mu_eq_zero η hη)
 
-/-- **Teichmüller difference divisibility.** If two elements `ϖ, ϖ' ∈ 𝒪[C]♭` have the same untilt,
-then `[ϖ] * μ` divides `[ϖ'] - [ϖ]` in `W(𝒪[C]♭)`. -/
+/-- *Teichmüller difference divisibility.* If two elements
+$`\varpi, \varpi' \in \mathcal{O}[C]^\flat` have the same untilt, then $`[\varpi] \cdot \mu` divides
+$`[\varpi'] - [\varpi]` in $`W(\mathcal{O}[C]^\flat)`. -/
 theorem teichmuller_mul_mu_dvd_sub_of_untilt_eq (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -180,7 +196,8 @@ theorem teichmuller_mul_mu_dvd_sub_of_untilt_eq (ε : PreTilt (𝒪[C]) p)
     rw [hη, map_mul, ← mul_sub_one]
     exact mul_dvd_mul_left _ (mu_dvd_teichmuller_sub_one ε hε hη_one)
 
-/-- An element of `A_inf` lies in `(μ)` exactly when it is killed by `θ ∘ φ^j` for every `j ≥ 0`.
+/-- An element of $`A_{\inf}` lies in $`(\mu)` exactly when it is killed by
+$`\theta \circ \varphi^j` for every $`j \ge 0`.
 -/
 theorem mem_span_mu_iff (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
@@ -195,9 +212,9 @@ theorem mem_span_mu_iff (ε : PreTilt (𝒪[C]) p)
     fontaineTheta_iterate_frobeniusEquiv_mu_eq_zero ε (ε.untilt_eq_one_of_isPrimitiveRoot hε),
     zero_mul]
 
-/-- An element of `A_inf` lies in `(τ)`, where `τ = φ^(-1)(μ)`, exactly when it is killed by
-`θ ∘ φ^j` for every `j ≥ 1`, provided the sharp of `ε ^ (1 / p)` is a primitive `p`-th root of
-unity. -/
+/-- An element of $`A_{\inf}` lies in $`(\tau)`, where $`\tau = \varphi^{-1}(\mu)`, exactly when it
+is killed by $`\theta \circ \varphi^j` for every $`j \ge 1`, provided the sharp of
+$`\varepsilon^{1 / p}` is a primitive {lean}`p`-th root of unity. -/
 theorem mem_span_frobeniusEquiv_symm_mu_iff (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -208,8 +225,9 @@ theorem mem_span_frobeniusEquiv_symm_mu_iff (ε : PreTilt (𝒪[C]) p)
     RingEquiv.apply_symm_apply, ← Ideal.mem_span_singleton, mem_span_mu_iff ε hε]
   simp only [Function.iterate_succ_apply]
 
-/-- **Divisibility by `τ = φ^(-1)(μ)`.** If the sharp of `ε ^ (1 / p)` is a primitive `p`-th root
-of unity and `θ(φ^j(a)) = 0` for every `j ≥ 1`, then `φ^(-1)(μ)` divides `a`. -/
+/-- *Divisibility by $`\tau = \varphi^{-1}(\mu)`.* If the sharp of $`\varepsilon^{1 / p}` is a
+primitive {lean}`p`-th root of unity and $`\theta(\varphi^j(a)) = 0` for every $`j \ge 1`, then
+$`\varphi^{-1}(\mu)` divides {lean}`a`. -/
 theorem frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero
     (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
@@ -219,8 +237,8 @@ theorem frobeniusEquiv_symm_mu_dvd_of_forall_fontaineTheta_iterate_succ_eq_zero
     (frobeniusEquiv p (PreTilt (𝒪[C]) p)).symm (mu p ε) ∣ a :=
   Ideal.mem_span_singleton.mp ((mem_span_frobeniusEquiv_symm_mu_iff ε hε).mpr ha)
 
-/-- The ideal `(μ)` does not depend on the choice of `ε`: any two admissible compatible systems
-of roots of unity give the same ideal. -/
+/-- The ideal $`(\mu)` does not depend on the choice of {lean}`ε`: any two admissible compatible
+systems of roots of unity give the same ideal. -/
 theorem span_mu_eq_span_mu (ε ε' : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -230,7 +248,7 @@ theorem span_mu_eq_span_mu (ε ε' : PreTilt (𝒪[C]) p)
   ext a
   rw [mem_span_mu_iff ε hε, mem_span_mu_iff ε' hε']
 
-/-- Any two admissible choices of `ε` give associated elements `μ`. -/
+/-- Any two admissible choices of {lean}`ε` give associated elements $`\mu`. -/
 theorem associated_mu (ε ε' : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -239,8 +257,9 @@ theorem associated_mu (ε ε' : PreTilt (𝒪[C]) p)
     Associated (mu p ε) (mu p ε') :=
   Ideal.span_singleton_eq_span_singleton.mp (span_mu_eq_span_mu ε ε' hε hε')
 
-/-- **The infinite Witt specialization kernel.** The ideals `(ξ_r)`, `r ≥ 1`, intersect in `(μ)`.
-In Bhatt–Morrow–Scholze, Lemma 3.23, this is the kernel of `θ_∞ : A_inf → W(O_C)`. -/
+/-- *The infinite Witt specialization kernel.* The ideals $`(\xi_r)`, $`r \ge 1`, intersect in
+$`(\mu)`. In Bhatt–Morrow–Scholze, Lemma 3.23, this is the kernel of
+$`\theta_\infty \colon A_{\inf} \to W(O_C)`. -/
 theorem iInf_span_xiLevel_eq_span_mu (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p) :

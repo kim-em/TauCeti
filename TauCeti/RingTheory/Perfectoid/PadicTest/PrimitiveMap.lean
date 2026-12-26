@@ -12,48 +12,67 @@ import TauCeti.RingTheory.Perfectoid.PadicTest.Tilt
 import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.Comap
 import TauCeti.RingTheory.Spectrum.Prime.Topology
 import TauCeti.Topology.LocallyConstant.Comap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally constant functions and the primitive map on `p`-adic tests
+# Locally constant functions and the primitive map on $`p`-adic tests
 
-For a `p`-adic test `c : PadicTest p R` with ring `S = c.ProdRing` and generic ring
-`T = c.GenericRing = S[1/p]`, the localization map `S → T` is injective
-(`TauCeti.PadicTest.algebraMap_genericRing_injective`) and lifts all idempotents
-(`TauCeti.PadicTest.surjOn_isIdempotentElem_genericRing`), so pullback along `Spec T → Spec S` is
-a bijection on locally constant functions
-(`TauCeti.PadicTest.locallyConstant_comap_genericRing_bijective`) and a ring isomorphism for
-semiring-valued locally constant functions
-(`TauCeti.PadicTest.locallyConstantGenericRingRingEquiv`).
+For a $`p`-adic test $`c` of type {forward_lean (ns := TauCeti)}`PadicTest p R` with ring
+$`S` (the {name}`TauCeti.PadicTest.ProdRing` of $`c`) and generic ring $`T = S[1/p]` (the
+{name}`TauCeti.PadicTest.GenericRing` of $`c`), the localization map $`S \to T` is
+injective ({name}`TauCeti.PadicTest.algebraMap_genericRing_injective`) and lifts all idempotents
+({forward}`TauCeti.PadicTest.surjOn_isIdempotentElem_genericRing`), so pullback along
+$`\operatorname{Spec} T \to \operatorname{Spec} S` is a bijection on locally constant functions
+({forward}`TauCeti.PadicTest.locallyConstant_comap_genericRing_bijective`) and a ring isomorphism
+for semiring-valued locally constant functions
+({forward}`TauCeti.PadicTest.locallyConstantGenericRingRingEquiv`).
 
-Composing its inverse with `TauCeti.PreTilt.locallyConstantToPreTilt` gives the natural ring
-homomorphism
-`TauCeti.PadicTest.locallyConstantToTiltRing : LocallyConstant (PrimeSpectrum T) (ZMod p) →+* S♭`.
-Extending scalars to `PreTilt R p` via `Algebra.TensorProduct.lift` produces the *primitive map*
-`TauCeti.PadicTest.primitiveMap : PreTilt R p ⊗[ZMod p] LC(T) →ₐ[PreTilt R p] S♭`.
+Composing its inverse with {name}`TauCeti.PreTilt.locallyConstantToPreTilt` gives the natural ring
+homomorphism {forward}`TauCeti.PadicTest.locallyConstantToTiltRing` from locally constant
+$`\operatorname{ZMod}(p)`-valued functions on $`\operatorname{Spec} T` to $`S^\flat` (the
+{name}`TauCeti.PadicTest.TiltRing` of $`c`).
+Extending scalars to $`\operatorname{PreTilt}(R, p)` via {name}`Algebra.TensorProduct.lift` produces
+the _primitive map_ {forward}`TauCeti.PadicTest.primitiveMap`, a
+$`\operatorname{PreTilt}(R, p)`-algebra map
+$`\operatorname{PreTilt}(R, p) \otimes_{\operatorname{ZMod}(p)} \operatorname{LC}(T) \to S^\flat`.
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.surjOn_isIdempotentElem_genericRing`: every idempotent of `c.GenericRing`
-  lifts to an idempotent of `c.ProdRing`.
-* `TauCeti.PadicTest.locallyConstant_comap_genericRing_bijective` and
-  `TauCeti.PadicTest.locallyConstantGenericRingRingEquiv`
-  (`locallyConstantGenericRingRingEquiv_apply`,
-  `locallyConstantGenericRingRingEquiv_symm_apply_comap`,
-  `comap_locallyConstantGenericRingRingEquiv_symm`): pullback along
-  `Spec c.GenericRing → Spec c.ProdRing` is a natural bijection and ring isomorphism on locally
+* {forward}`TauCeti.PadicTest.surjOn_isIdempotentElem_genericRing`: every idempotent of
+  the generic ring of $`c` lifts to an idempotent of its product ring.
+* {forward}`TauCeti.PadicTest.locallyConstant_comap_genericRing_bijective` and
+  {forward}`TauCeti.PadicTest.locallyConstantGenericRingRingEquiv`
+  ({forward (full := TauCeti.PadicTest.locallyConstantGenericRingRingEquiv_apply)}`locallyConstantGenericRingRingEquiv_apply`,
+  {forward (full := TauCeti.PadicTest.locallyConstantGenericRingRingEquiv_symm_apply_comap)}`locallyConstantGenericRingRingEquiv_symm_apply_comap`,
+  {forward (full := TauCeti.PadicTest.comap_locallyConstantGenericRingRingEquiv_symm)}`comap_locallyConstantGenericRingRingEquiv_symm`):
+  pullback along the map from $`\operatorname{Spec}` of the generic ring
+  ({name}`TauCeti.PadicTest.GenericRing`) of $`c` to $`\operatorname{Spec}` of its product ring
+  ({name}`TauCeti.PadicTest.ProdRing`) is a natural bijection and ring isomorphism on locally
   constant functions.
-* `TauCeti.PadicTest.locallyConstantToTiltRing` (`coeff_locallyConstantToTiltRing`,
-  `map_locallyConstantToTiltRing`): natural ring homomorphism from locally constant
-  `ZMod p`-valued functions on `Spec c.GenericRing` to `c.TiltRing`.
-* `TauCeti.PadicTest.primitiveMap` (`primitiveMap_tmul`, `tiltAlgHom_primitiveMap`): the natural
-  `PreTilt R p`-algebra map `PreTilt R p ⊗[ZMod p] LC(c.GenericRing) →ₐ[PreTilt R p] S♭`.
+* {forward}`TauCeti.PadicTest.locallyConstantToTiltRing`
+  ({forward (full := TauCeti.PadicTest.coeff_locallyConstantToTiltRing)}`coeff_locallyConstantToTiltRing`,
+  {forward (full := TauCeti.PadicTest.map_locallyConstantToTiltRing)}`map_locallyConstantToTiltRing`):
+  natural ring homomorphism from locally constant {forward_lean}`ZMod p`-valued functions on
+  $`\operatorname{Spec}` of the generic ring {name}`TauCeti.PadicTest.GenericRing` of $`c` to
+  {name}`TauCeti.PadicTest.TiltRing` of $`c`.
+* {forward}`TauCeti.PadicTest.primitiveMap`
+  ({forward (full := TauCeti.PadicTest.primitiveMap_tmul)}`primitiveMap_tmul`,
+  {forward (full := TauCeti.PadicTest.tiltAlgHom_primitiveMap)}`tiltAlgHom_primitiveMap`): the
+  natural $`\operatorname{PreTilt}(R, p)`-algebra map from
+  $`\operatorname{PreTilt}(R, p) \otimes_{\operatorname{ZMod}(p)} \operatorname{LC}(T)` to
+  $`S^\flat`, where $`T` is the generic ring {name}`TauCeti.PadicTest.GenericRing` of $`c`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` (`New.Variety.locConstToTilt`,
-`New.Variety.primitiveMap`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] (the
+source's definition New.Variety.locConstToTilt, the source's definition New.Variety.primitiveMap).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
 -/
 
 public section
@@ -66,8 +85,8 @@ namespace TauCeti.PadicTest
 
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R]
 
-/-- Every idempotent of the generic ring `c.GenericRing = c.ProdRing[1/p]` is the image of an
-idempotent of `c.ProdRing`. -/
+/-- Every idempotent of the generic ring {lean}`c.GenericRing`, the localization of
+{lean}`c.ProdRing` away from $`p`, is the image of an idempotent of {lean}`c.ProdRing`. -/
 theorem surjOn_isIdempotentElem_genericRing (c : PadicTest p R) :
     Set.SurjOn (algebraMap c.ProdRing c.GenericRing)
       {e | IsIdempotentElem e} {e | IsIdempotentElem e} := by
@@ -106,8 +125,10 @@ theorem surjOn_isIdempotentElem_genericRing (c : PadicTest p R) :
   apply hunit.mul_right_cancel
   rw [← map_mul, mul_comm e₀, ← hre, hmk]
 
-/-- Pullback along `Spec c.GenericRing → Spec c.ProdRing` is bijective on locally constant
-functions valued in any type `α`. -/
+/-- Pullback along the map from $`\operatorname{Spec}` of the generic ring
+({name}`TauCeti.PadicTest.GenericRing`) of $`c` to $`\operatorname{Spec}` of its product ring
+({name}`TauCeti.PadicTest.ProdRing`) is bijective on locally constant functions valued in any type
+{lean}`α`. -/
 theorem locallyConstant_comap_genericRing_bijective (c : PadicTest p R) (α : Type*) :
     Function.Bijective
       (LocallyConstant.comap
@@ -126,8 +147,10 @@ theorem locallyConstant_comap_genericRing_bijective (c : PadicTest p R) (α : Ty
   · exact PrimeSpectrum.locallyConstant_comap_surjective_of_surjOn_isIdempotentElem _
       c.surjOn_isIdempotentElem_genericRing
 
-/-- The ring isomorphism between semiring-valued locally constant functions on `Spec c.ProdRing`
-and on `Spec c.GenericRing`, given by pullback along `algebraMap c.ProdRing c.GenericRing`. -/
+/-- The ring isomorphism between semiring-valued locally constant functions on
+$`\operatorname{Spec}` of the product ring {name}`TauCeti.PadicTest.ProdRing` of $`c` and on
+$`\operatorname{Spec}` of the generic ring {name}`TauCeti.PadicTest.GenericRing` of $`c`, given by
+pullback along {lean}`algebraMap c.ProdRing c.GenericRing`. -/
 noncomputable def locallyConstantGenericRingRingEquiv (c : PadicTest p R) (α : Type*)
     [Semiring α] :
     LocallyConstant (PrimeSpectrum c.ProdRing) α ≃+*
@@ -153,8 +176,8 @@ theorem locallyConstantGenericRingRingEquiv_symm_apply_comap (c : PadicTest p R)
         (PrimeSpectrum.comap (algebraMap c.ProdRing c.GenericRing) q) = x q :=
   DFunLike.congr_fun ((c.locallyConstantGenericRingRingEquiv α).apply_symm_apply x) q
 
-/-- Naturality of `(locallyConstantGenericRingRingEquiv α).symm` with respect to a map of
-`p`-adic tests. -/
+/-- Naturality of {lean}`(c.locallyConstantGenericRingRingEquiv α).symm` with respect to a map of
+{lean}`p`-adic tests. -/
 theorem comap_locallyConstantGenericRingRingEquiv_symm {c d : PadicTest p R} (α : Type*)
     [Semiring α] (f : c.ProdRing →ₐ[R] d.ProdRing)
     (x : LocallyConstant (PrimeSpectrum c.GenericRing) α) :
@@ -176,16 +199,19 @@ theorem comap_locallyConstantGenericRingRingEquiv_symm {c d : PadicTest p R} (α
     exact RingHom.ext fun r ↦ (genericRingMap_algebraMap (c := c) f r).symm
   rw [hsq, locallyConstantGenericRingRingEquiv_symm_apply_comap]
 
-/-- The natural ring homomorphism from locally constant `ZMod p`-valued functions on
-`Spec c.GenericRing` to the tilt `c.TiltRing`. It extends a function to `Spec c.ProdRing` via
-`locallyConstantGenericRingRingEquiv` and applies `PreTilt.locallyConstantToPreTilt`. -/
+/-- The natural ring homomorphism from locally constant {lean}`ZMod p`-valued functions on
+$`\operatorname{Spec}` of the generic ring {name}`TauCeti.PadicTest.GenericRing` of $`c` to the tilt
+{lean}`c.TiltRing`. It extends a function to $`\operatorname{Spec}` of the product ring
+{name}`TauCeti.PadicTest.ProdRing` of $`c` via {name}`locallyConstantGenericRingRingEquiv` and
+applies {name}`PreTilt.locallyConstantToPreTilt`. -/
 noncomputable def locallyConstantToTiltRing (c : PadicTest p R) :
     LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p) →+* c.TiltRing :=
   (PreTilt.locallyConstantToPreTilt (p := p) c.ProdRing).comp
     (c.locallyConstantGenericRingRingEquiv (ZMod p)).symm.toRingHom
 
-/-- Every coordinate of `c.locallyConstantToTiltRing x` is the evaluation in `ModP c.ProdRing p` of
-the extension of `x` to `Spec c.ProdRing`. -/
+/-- Every coordinate of {lean}`c.locallyConstantToTiltRing x` is the evaluation in
+{lean}`ModP c.ProdRing p` of the extension of {lean}`x` to $`\operatorname{Spec}` of the product
+ring {name}`TauCeti.PadicTest.ProdRing` of $`c`. -/
 @[simp]
 theorem coeff_locallyConstantToTiltRing (c : PadicTest p R) (n : ℕ)
     (x : LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p)) :
@@ -194,7 +220,8 @@ theorem coeff_locallyConstantToTiltRing (c : PadicTest p R) (n : ℕ)
         ((c.locallyConstantGenericRingRingEquiv (ZMod p)).symm x) :=
   PreTilt.coeff_locallyConstantToPreTilt c.ProdRing n _
 
-/-- Naturality of `locallyConstantToTiltRing` with respect to a map of `p`-adic tests. -/
+/-- Naturality of {name}`locallyConstantToTiltRing` with respect to a map of {lean}`p`-adic tests.
+-/
 theorem map_locallyConstantToTiltRing {c d : PadicTest p R} (f : c.ProdRing →ₐ[R] d.ProdRing)
     (x : LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p)) :
     PreTilt.map p f.toRingHom (c.locallyConstantToTiltRing x) =
@@ -205,8 +232,10 @@ theorem map_locallyConstantToTiltRing {c d : PadicTest p R} (f : c.ProdRing →�
     RingHom.coe_coe, PreTilt.map_locallyConstantToPreTilt,
     comap_locallyConstantGenericRingRingEquiv_symm]
 
-/-- The primitive map `PreTilt R p ⊗[ZMod p] LC(c.GenericRing) →ₐ[PreTilt R p] c.TiltRing`,
-extending `c.locallyConstantToTiltRing` by `PreTilt R p`-linearity. -/
+/-- The primitive map, a {lean}`PreTilt R p`-algebra map from
+{lean}`PreTilt R p ⊗[ZMod p] LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p)` to
+{lean}`c.TiltRing`, extending
+{lean}`c.locallyConstantToTiltRing` by {lean}`PreTilt R p`-linearity. -/
 noncomputable def primitiveMap [Fact ¬IsUnit (p : R)] [Algebra (ZMod p) (PreTilt R p)]
     (c : PadicTest p R) :
     PreTilt R p ⊗[ZMod p] LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p) →ₐ[PreTilt R p]
@@ -232,7 +261,7 @@ theorem primitiveMap_tmul [Fact ¬IsUnit (p : R)] [Algebra (ZMod p) (PreTilt R p
       algebraMap (PreTilt R p) c.TiltRing a * c.locallyConstantToTiltRing x := by
   simp [primitiveMap]
 
-/-- Naturality of `primitiveMap` with respect to a map of `p`-adic tests. -/
+/-- Naturality of {name}`primitiveMap` with respect to a map of {lean}`p`-adic tests. -/
 theorem tiltAlgHom_primitiveMap [Fact ¬IsUnit (p : R)] [Algebra (ZMod p) (PreTilt R p)]
     {c d : PadicTest p R} (f : c.ProdRing →ₐ[R] d.ProdRing)
     (z : PreTilt R p ⊗[ZMod p] LocallyConstant (PrimeSpectrum c.GenericRing) (ZMod p)) :

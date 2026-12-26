@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.Huber.Perfect
 public import TauCeti.Topology.Algebra.IsUniformGroup.Subring
 public import Mathlib.Algebra.CharP.Subring
 
+set_option doc.verso true
+
 /-!
 # Perfectoid closures inside a tilt
 
@@ -20,11 +22,11 @@ The closure carries the subspace topology, not an abstract completion topology.
 
 The algebraic input is that inverse Frobenius preserves the image of a perfect ring; continuity
 then makes it preserve the closure. The general version of this input is proved for perfect
-complete Tate rings in `RingHom.perfectRing_topologicalClosure_range`.
+complete Tate rings in {name}`RingHom.perfectRing_topologicalClosure_range`.
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
   Arizona Winter School 2017, Lemma 2.7.1(c).
 -/
 
@@ -40,7 +42,7 @@ variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [UniformSpace B]
   {A : Type*} [CommRing A] [PerfectRing A p]
 
 /-- The closure of a perfect ring's image in a tilt is perfectoid if the image contains a unit
-whose sharp is a pseudouniformiser, and contains its inverse. The original ring `B` need not
+whose sharp is a pseudouniformiser, and contains its inverse. The original ring {lean}`B` need not
 be perfectoid; zero rings are included. -/
 theorem isPerfectoidTateRing_topologicalClosure_range (f : A →+* uniformTilt p B)
     (u : (uniformTilt p B)ˣ) (hu : IsPseudoUniformizer (coeff p B 0 u.val))

@@ -9,48 +9,54 @@ public import TauCeti.RingTheory.Perfectoid.Integral.Map
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Pi
 
 import TauCeti.Algebra.Ring.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Products of integral perfectoid rings
 
-Let `(A i)` be an arbitrary family of commutative rings. This file shows that the product
-`∏ A i` is integral perfectoid (`TauCeti.Perfectoid.IsIntegralPerfectoid`) exactly when every
-factor `A i` is (Česnavičius–Scholze, *Purity for flat cohomology*, Proposition 2.1.11(d)). No
-finiteness is assumed on the index type, and no factor need be nonzero: the empty product is the
+Let $`(A_i)` be an arbitrary family of commutative rings. This file shows that the product
+$`\prod_i A_i` is integral perfectoid ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`) exactly when
+every factor $`A_i` is (Česnavičius–Scholze, _Purity for flat cohomology_, Proposition 2.1.11(d)).
+No finiteness is assumed on the index type, and no factor need be nonzero: the empty product is the
 zero ring, and zero factors may occur.
 
 Each of the three defining conditions is checked coordinatewise.
 
-* **Adic element.** For `π = (π i)`, `π ^ p ∣ p` holds in `∏ A i` exactly when it holds in every
-  factor, and `∏ A i` is `π`-adically complete exactly when every `A i` is `π i`-adically
-  complete (`TauCeti.isAdicComplete_pi_span_singleton_iff`), as the ideal `(π ^ n)` of a product
-  consists of the families of multiples of the `π i ^ n`.
-* **Frobenius.** Reduction modulo `p` commutes with products (`ModP.piEquiv`), so Frobenius on
-  `(∏ A i) ⧸ p` is surjective exactly when it is on every `A i ⧸ p`.
-* **Fontaine kernel.** When every factor is nonzero, `A_inf(∏ A i) ≅ ∏ A_inf(A i)` carries
-  `ker θ` onto `∏ ker θ_i` (`PreTilt.map_wittVectorPiEquiv_ker_fontaineTheta`), and a product of
-  ideals is principal exactly when every factor is (`Ideal.isPrincipal_pi_iff`,
-  `PreTilt.isPrincipal_ker_fontaineTheta_pi_iff`).
+* *Adic element.* For $`\pi = (\pi i)`, $`\pi^p \mid p` holds in $`\prod_i A_i` exactly when it
+  holds in every factor, and $`\prod_i A_i` is $`\pi`-adically complete exactly when every $`A_i` is
+  $`\pi i`-adically complete ({name}`TauCeti.isAdicComplete_pi_span_singleton_iff`), as the ideal
+  $`(\pi^n)` of a product consists of the families of multiples of the $`\pi i^n`.
+* *Frobenius.* Reduction modulo $`p` commutes with products ({name}`ModP.piEquiv`), so Frobenius on
+  $`(\prod_i A_i) / p` is surjective exactly when it is on every $`A i / p`.
+* *Fontaine kernel.* When every factor is nonzero,
+  $`A_{\mathrm{inf}}(\prod_i A_i) \simeq_{+*} \prod_i A_{\mathrm{inf}}(A_i)` carries $`\ker \theta`
+  onto $`\prod_i \ker \theta_i` ({name}`PreTilt.map_wittVectorPiEquiv_ker_fontaineTheta`), and a
+  product of ideals is principal exactly when every factor is
+  ({name (scope := "TauCeti.RingTheory.Ideal.IsPrincipal")}`Ideal.isPrincipal_pi_iff`,
+  {name}`PreTilt.isPrincipal_ker_fontaineTheta_pi_iff`).
 
-Zero factors have no tilt in Mathlib's sense, since `p` is a unit there. They are removed first:
-`∏ A i` is isomorphic to the product of its nonzero factors (`RingEquiv.piNontrivial`), and
-integral perfectoidness is invariant under ring isomorphisms
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.of_ringEquiv`). The tilt of the product is the product
-of the tilts (`PreTilt.piEquiv`).
+Zero factors have no tilt in Mathlib's sense, since $`p` is a unit there. They are removed first:
+$`\prod_i A_i` is isomorphic to the product of its nonzero factors ({name}`RingEquiv.piNontrivial`),
+and integral perfectoidness is invariant under ring isomorphisms
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_ringEquiv`). The tilt of the product is the
+product of the tilts ({name}`PreTilt.piEquiv`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.isIntegralPerfectoid_pi_iff`: `∏ A i` is integral perfectoid if and only if
-  every `A i` is.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.pi`: the corresponding instance.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.of_pi`: every factor of an integral perfectoid product
-  is integral perfectoid.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.prod`: the product `R × S` of two integral perfectoid
-  rings is integral perfectoid, as the product of the family `![ULift R, ULift S]`.
+* {forward}`TauCeti.Perfectoid.isIntegralPerfectoid_pi_iff`: $`\prod_i A_i` is integral perfectoid
+  if and only if every $`A_i` is.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.pi`: the corresponding instance.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_pi`: every factor of an integral perfectoid
+  product is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.prod`: the product $`R \times S` of two integral
+  perfectoid rings is integral perfectoid, as the product of the family
+  $`(\operatorname{ULift}(R), \operatorname{ULift}(S))`.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.1.1 and Proposition 2.1.11(d).
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.1.1 and Proposition 2.1.11(d).
 -/
 
 public section
@@ -110,9 +116,9 @@ private theorem of_pi_of_nontrivial [IsIntegralPerfectoid p (∀ i, A i)] (j : �
 
 end IsIntegralPerfectoid
 
-/-- **Products of integral perfectoid rings** (Česnavičius–Scholze, *Purity for flat cohomology*,
-Proposition 2.1.11(d)). The product `∏ A i` of an arbitrary family of commutative rings is
-integral perfectoid if and only if every factor `A i` is. The family may be empty, or contain zero
+/-- *Products of integral perfectoid rings* (Česnavičius–Scholze, _Purity for flat cohomology_,
+Proposition 2.1.11(d)). The product $`\prod_i A_i` of an arbitrary family of commutative rings is
+integral perfectoid if and only if every factor $`A_i` is. The family may be empty, or contain zero
 rings. -/
 theorem isIntegralPerfectoid_pi_iff :
     IsIntegralPerfectoid p (∀ i, A i) ↔ ∀ i, IsIntegralPerfectoid p (A i) := by
@@ -139,7 +145,7 @@ instance pi [∀ i, IsIntegralPerfectoid p (A i)] : IsIntegralPerfectoid p (∀ 
 theorem of_pi [IsIntegralPerfectoid p (∀ i, A i)] (i : ι) : IsIntegralPerfectoid p (A i) :=
   isIntegralPerfectoid_pi_iff.mp ‹_› i
 
-/-- **Binary products.** The product `R × S` of two integral perfectoid rings is integral
+/-- *Binary products.* The product $`R \times S` of two integral perfectoid rings is integral
 perfectoid. -/
 instance prod {R : Type u} {S : Type v} [CommRing R] [CommRing S] [IsIntegralPerfectoid p R]
     [IsIntegralPerfectoid p S] : IsIntegralPerfectoid p (R × S) := by

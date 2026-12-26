@@ -7,28 +7,31 @@ module
 
 public import TauCeti.Algebra.MonoidAlgebra.TorsionClass
 public import TauCeti.RingTheory.NovikovSeries.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The sign/monomial quotient for Novikov torsion
 
 The monomials of a Novikov ring give units in every algebra over that ring.
-`NovikovSeries.TorsionClass R N Q` quotients all of `Q` by their signed action.
-Taking `Q` to be a total quotient ring gives the target for dynamical torsion,
-including its nonacyclic field components. No domain or acyclicity assumption
-is needed to form this quotient.
+{forward}`TauCeti.NovikovSeries.TorsionClass` of $`R`, $`N` and $`Q` quotients all of $`Q` by their
+signed action. Taking $`Q` to be a total quotient ring gives the target for dynamical torsion,
+including its nonacyclic field components. No domain or acyclicity assumption is needed to form this
+quotient.
 
 The inclusion from the group ring induces an injective map on torsion classes
 of total quotient rings. Thus passing to the Novikov completion introduces no
 new sign/monomial identifications of cellular torsions.
 
 A map of algebras compatible with changing the coefficients of the Novikov ring along a ring
-homomorphism `ρ : R →+* S` sends deck units to deck units
-(`TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_mapRingHom`), so it also descends to
+homomorphism $`\rho` from $`R` to $`S` sends deck units to deck units
+({forward}`TauCeti.NovikovSeries.units_map_deckUnitsHom_of_comp_mapRingHom`), so it also descends to
 torsion classes, for instance from integral to rational coefficients.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 -/
 
@@ -42,7 +45,7 @@ variable (R : Type*) {H : Type*} [CommRing R] [AddCommGroup H] (N : H →+ ℝ)
   (Q : Type*) [CommRing Q] [Algebra (NovikovSeries R H N) Q]
 
 /-- The target of torsion modulo signs and deck monomials, including scalars that are not units.
-For Novikov torsion, `Q` is a total quotient ring of `NovikovSeries R H N`. -/
+For Novikov torsion, {lean}`Q` is a total quotient ring of {lean}`NovikovSeries R H N`. -/
 abbrev TorsionClass := TauCeti.TorsionClass
   (AddMonoidAlgebra.deckUnitsHom R
     ((algebraMap (NovikovSeries R H N) Q).comp ofAddMonoidAlgebra))
@@ -63,10 +66,11 @@ theorem map_deckUnitsHom (Q₀ : Type*) [CommRing Q₀]
       ((algebraMap (NovikovSeries R H N) Q).comp ofAddMonoidAlgebra) h := by
   rw [AddMonoidAlgebra.units_map_deckUnitsHom, IsLocalization.map_comp]
 
-/-- **Changing coefficients respects the deck units.** If a ring homomorphism `φ : Q →+* Q'`
-between algebras over `Nov(R, H, N)` and `Nov(S, H, N)` is compatible with applying `ρ : R →+* S`
-to the coefficients, it sends the deck unit `e^h` of `Q` to the deck unit `e^h` of `Q'`. So it
-descends to torsion classes (`TauCeti.TorsionClass.map`). -/
+/-- *Changing coefficients respects the deck units.* If a ring homomorphism {lean}`φ : Q →+* Q'`
+between algebras over $`\operatorname{Nov}(R, H, N)` and $`\operatorname{Nov}(S, H, N)` is
+compatible with applying {lean}`ρ : R →+* S` to the coefficients, it sends the deck unit $`e^h` of
+{lean}`Q` to the deck unit $`e^h` of {lean}`Q'`. So it descends to torsion classes
+({name}`TauCeti.TorsionClass.map`). -/
 theorem units_map_deckUnitsHom_of_comp_mapRingHom {S : Type*} [CommRing S] {ρ : R →+* S}
     {Q' : Type*} [CommRing Q'] [Algebra (NovikovSeries S H N) Q'] {φ : Q →+* Q'}
     (hφ : φ.comp (algebraMap (NovikovSeries R H N) Q) =

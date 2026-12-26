@@ -13,56 +13,72 @@ import TauCeti.RingTheory.AdicCompletion.DerivedComplete.Module
 import TauCeti.RingTheory.Perfectoid.AMax.Reduction
 import TauCeti.RingTheory.Ideal.ApproxKernel
 import TauCeti.RingTheory.Regular.PrimePair
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Fontaine's map `θ` on `B⁺_max`: surjectivity and kernel
+# Fontaine's map $`\theta` on $`B^+_{\max}`: surjectivity and kernel
 
-Let `S` be a perfect ring of characteristic `p` and `ε : S`, with `ξ = xi p ε`, `μ = mu p ε` and
-`A_max = AMax p ε`, `B⁺_max = BMaxPlus p ε`. This file proves that `W(S)` approximates `A_max` and
-`B⁺_max` modulo multiples of divisors of `ξ - p b`, and deduces the structure of Fontaine's map
-`θ : B⁺_max → A[1/p]` when `S = A♭`.
+Let $`S` be a perfect ring of characteristic $`p` and $`\varepsilon : S`, with
+$`\xi = xi p \varepsilon`, $`\mu = mu p \varepsilon` and
+$`A_{\max} = \operatorname{AMax}(p, \varepsilon)`,
+$`B^+_{\max} = \operatorname{BMaxPlus}(p, \varepsilon)`. This file proves that $`W(S)` approximates
+$`A_{\max}` and $`B^+_{\max}` modulo multiples of divisors of $`\xi - p b`, and deduces the
+structure of Fontaine's map $`\theta : B^+_{\max} \to A[1/p]` when $`S = A^\flat`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.AMax.exists_eq_aeval_add_natCast_mul`: modulo `p`, every element of `A_max`
-  is a polynomial in `ξ / p` with coefficients in `W(S)`.
-* `TauCeti.Perfectoid.AMax.exists_eq_algebraMap_add_xiDivP_sub_mul`:
-  `A_max = W(S) + (ξ / p - b) A_max` for every `b ∈ W(S)`.
-* `TauCeti.Perfectoid.AMax.exists_natCast_pow_mul_eq_algebraMap_add`: if `ν ∣ ξ - p b` in `W(S)`,
-  then `p ^ n y ∈ W(S) + ν ^ n A_max` for every `y ∈ A_max`.
-* `TauCeti.Perfectoid.AMax.exists_natCast_sq_mul_eq_algebraMap_add_mu_mul`: `p ^ 2 A_max` lies in
-  `W(S) + μ A_max`.
-* `TauCeti.Perfectoid.BMaxPlus.exists_natCast_pow_mul_eq_algebraMap_add_mu_mul`: every
-  `y ∈ B⁺_max` has a multiple `p ^ n y` in `W(S) + μ B⁺_max`.
-* `TauCeti.Perfectoid.BMaxPlus.theta_surjective`: `θ : B⁺_max → A[1/p]` is surjective when
-  Fontaine's map `W(A♭) → A` is.
-* `TauCeti.Perfectoid.BMaxPlus.ker_theta`: the kernel of `θ` on `B⁺_max` is `ξ B⁺_max` when the
-  kernel of Fontaine's map on `W(A♭)` is `ξ W(A♭)`.
-* `TauCeti.Perfectoid.BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`: if moreover `ξ`
-  generates the kernel of Fontaine's map, an element of `B⁺_max` whose image under `θ` is a
-  nonzerodivisor of `A[1/p]` is a nonzerodivisor of `B⁺_max`.
-* `TauCeti.Perfectoid.BMaxPlus.dvd_of_forall_theta_iterate_frobenius_eq_zero`: for `p`-torsion-free
-  `A`, if `ν ∈ W(A♭)` divides every `a` with `θ (φ ^ s j a) = 0` for all `j`, then `ν` divides in
-  `B⁺_max` every `y` with `θ (φ ^ s j y) = 0` for all `j`.
+* {forward}`TauCeti.Perfectoid.AMax.exists_eq_aeval_add_natCast_mul`: modulo $`p`, every element of
+  $`A_{\max}` is a polynomial in $`\xi / p` with coefficients in $`W(S)`.
+* {forward}`TauCeti.Perfectoid.AMax.exists_eq_algebraMap_add_xiDivP_sub_mul`:
+  $`A_{\max} = W(S) + (\xi / p - b) A_{\max}` for every $`b \in W(S)`.
+* {forward}`TauCeti.Perfectoid.AMax.exists_natCast_pow_mul_eq_algebraMap_add`: if
+  $`\nu \mid \xi - p b` in $`W(S)`, then $`p^n y \in W(S) + \nu^n A_{\max}` for every
+  $`y \in A_{\max}`.
+* {forward}`TauCeti.Perfectoid.AMax.exists_natCast_sq_mul_eq_algebraMap_add_mu_mul`: $`p^2 A_{\max}`
+  lies in $`W(S) + \mu A_{\max}`.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.exists_natCast_pow_mul_eq_algebraMap_add_mu_mul`: every
+  $`y \in B^+_{\max}` has a multiple $`p^n y` in $`W(S) + \mu B^+_{\max}`.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.theta_surjective`: $`\theta : B^+_{\max} \to A[1/p]` is
+  surjective when Fontaine's map $`W(A^\flat) \to A` is.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.ker_theta`: the kernel of $`\theta` on $`B^+_{\max}` is
+  $`\xi B^+_{\max}` when the kernel of Fontaine's map on $`W(A^\flat)` is $`\xi W(A^\flat)`.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`: if
+  moreover $`\xi` generates the kernel of Fontaine's map, an element of $`B^+_{\max}` whose image
+  under $`\theta` is a nonzerodivisor of $`A[1/p]` is a nonzerodivisor of $`B^+_{\max}`.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.dvd_of_forall_theta_iterate_frobenius_eq_zero`: for
+  $`p`-torsion-free $`A`, if $`\nu \in W(A^\flat)` divides every $`a` with
+  $`\theta(\varphi^{s(j)}(a)) = 0` for all $`j`, then $`\nu` divides in $`B^+_{\max}` every $`y`
+  with $`\theta(\varphi^{s(j)}(y)) = 0` for all $`j`.
 
 ## Provenance
 
 Adapted from the community Riemann Hypothesis project
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descending from `grh-lean`, https://github.com/lsernau/grh-lean),
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.thetaBPlus_surjective`,
-`New.Period.Amax.exists_p_pow_mul_eq_add`, `New.Period.BPlus.exists_Ainf_approx`,
-`New.Period.BPlus.dvd_of_thetaBPlus_frobEnd_eq_zero`, `New.Period.thetaBPlus_eq_zero_iff`),
-rewritten for `AMax p ε`, the `p`-adic completion of `W(S)[ξ/p] ⊆ W(S)[1/p]`, over an arbitrary
-perfect ring `S`. The abstract transfer steps are `RingHom.ker_eq_span_singleton_of_approx` and
-`RingHom.dvd_of_forall_iterate_map_eq_zero`. The nonzerodivisor criterion
-`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors` is not in the community repository; it
-combines `BMaxPlus.ker_theta` with the `ξ`-adic separatedness `BMaxPlus.eq_zero_of_forall_pow_dvd`.
+(https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descending from grh-lean,
+https://github.com/lsernau/grh-lean),
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's surjectivity
+theorem for $`\theta` on $`B^+`, the source's $`p`-power approximation lemma for $`A_{\max}`, the
+source's $`A_{\inf}`-approximation lemma for $`B^+`, the source's divisibility lemma for Frobenius
+iterates in $`B^+`, the source's description of the kernel of $`\theta` on $`B^+`), rewritten for
+$`\operatorname{AMax}(p, \varepsilon)`, the $`p`-adic completion of
+$`W(S)[\xi/p] \subseteq W(S)[1/p]`, over an arbitrary perfect ring $`S`. The abstract transfer steps
+are {name}`RingHom.ker_eq_span_singleton_of_approx` and
+{name}`RingHom.dvd_of_forall_iterate_map_eq_zero`. The nonzerodivisor criterion
+{forward (full := TauCeti.Perfectoid.BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors)}`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`
+is not in the community repository; it combines
+{forward (full := TauCeti.Perfectoid.BMaxPlus.ker_theta)}`BMaxPlus.ker_theta` with the $`\xi`-adic
+separatedness
+{name (full := TauCeti.Perfectoid.BMaxPlus.eq_zero_of_forall_pow_dvd)}`BMaxPlus.eq_zero_of_forall_pow_dvd`.
 
 ## References
 
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), 485–571.
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), 485–571.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[CrystallineRings]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
@@ -75,7 +91,8 @@ variable (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p] [PerfectR
 
 namespace AMax
 
-/-- Modulo `p`, every element of `A_max` is a polynomial in `ξ / p` with coefficients in `W(S)`. -/
+/-- Modulo {lean}`p`, every element of $`A_{\max}` is a polynomial in $`\xi / p` with coefficients
+in $`W(S)`. -/
 theorem exists_eq_aeval_add_natCast_mul (ε : S) (z : AMax p ε) :
     ∃ (P : (WittVector p S)[X]) (w : AMax p ε),
       z = aeval (xiDivP p ε) P + (p : AMax p ε) * w := by
@@ -93,8 +110,8 @@ theorem exists_eq_aeval_add_natCast_mul (ε : S) (z : AMax p ε) :
   rw [← algebraMap_xiDivP, aeval_algebraMap_apply]
   exact eq_add_of_sub_eq' hw
 
-/-- For every `b ∈ W(S)`, every element of `A_max` is `c + (ξ / p - b) w` with `c ∈ W(S)` and
-`w ∈ A_max`. -/
+/-- For every $`b \in W(S)`, every element of $`A_{\max}` is $`c + (\xi / p - b) w` with
+$`c \in W(S)` and $`w \in A_{\max}`. -/
 theorem exists_eq_algebraMap_add_xiDivP_sub_mul (ε : S) (b : WittVector p S) (z : AMax p ε) :
     ∃ (c : WittVector p S) (w : AMax p ε), z = algebraMap (WittVector p S) (AMax p ε) c +
       (xiDivP p ε - algebraMap (WittVector p S) (AMax p ε) b) * w := by
@@ -120,8 +137,8 @@ theorem exists_eq_algebraMap_add_xiDivP_sub_mul (ε : S) (b : WittVector p S) (z
     u.toAddMonoidHom (map_smul u _) id happrox z
   exact ⟨c, w, by simpa [u] using hcw.symm⟩
 
-/-- If `ν ∣ ξ - p b` in `W(S)`, then for every `n` and every `y ∈ A_max` there are `a ∈ W(S)` and
-`z ∈ A_max` with `p ^ n y = a + ν ^ n z`. -/
+/-- If $`\nu \mid \xi - p b` in $`W(S)`, then for every {lean}`n` and every $`y \in A_{\max}` there
+are $`a \in W(S)` and $`z \in A_{\max}` with $`p^n y = a + \nu^n z`. -/
 theorem exists_natCast_pow_mul_eq_algebraMap_add (ε : S) {ν b : WittVector p S}
     (hν : ν ∣ xi p ε - p * b) (n : ℕ) (y : AMax p ε) :
     ∃ (a : WittVector p S) (z : AMax p ε), (p : AMax p ε) ^ n * y =
@@ -143,7 +160,8 @@ theorem exists_natCast_pow_mul_eq_algebraMap_add (ε : S) {ν b : WittVector p S
     rw [pow_succ', mul_assoc, hz, map_mul, map_add, map_mul, map_pow, map_natCast]
     linear_combination (algebraMap (WittVector p S) (AMax p ε) ν ^ n * w) * hpX
 
-/-- Every `y ∈ A_max` satisfies `p ^ 2 y = a + μ z` for some `a ∈ W(S)` and `z ∈ A_max`. -/
+/-- Every $`y \in A_{\max}` satisfies $`p^2 y = a + \mu z` for some $`a \in W(S)` and
+$`z \in A_{\max}`. -/
 theorem exists_natCast_sq_mul_eq_algebraMap_add_mu_mul (ε : S) (y : AMax p ε) :
     ∃ (a : WittVector p S) (z : AMax p ε), (p : AMax p ε) ^ 2 * y =
       algebraMap (WittVector p S) (AMax p ε) a +
@@ -164,8 +182,8 @@ end AMax
 
 namespace BMaxPlus
 
-/-- Every `y ∈ B⁺_max` has a multiple `p ^ n y` of the form `a + μ z` with `a ∈ W(S)` and
-`z ∈ B⁺_max`. -/
+/-- Every $`y \in B^+_{\max}` has a multiple $`p^n y` of the form $`a + \mu z` with $`a \in W(S)`
+and $`z \in B^+_{\max}`. -/
 theorem exists_natCast_pow_mul_eq_algebraMap_add_mu_mul (ε : S) (y : BMaxPlus p ε) :
     ∃ (n : ℕ) (a : WittVector p S) (z : BMaxPlus p ε), (p : BMaxPlus p ε) ^ n * y =
       algebraMap (WittVector p S) (BMaxPlus p ε) a +
@@ -191,7 +209,7 @@ variable {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)] [IsAdicComplete (Ideal
     (xi p ε))
   (hθ : fontaineTheta A p (xi p ε) = 0)
 
-/-- `θ : B⁺_max → A[1/p]` is surjective when Fontaine's map `W(A♭) → A` is. -/
+/-- $`\theta : B^+_{\max} \to A[1/p]` is surjective when Fontaine's map $`W(A^\flat) \to A` is. -/
 theorem theta_surjective (hsurj : Function.Surjective (fontaineTheta A p)) :
     Function.Surjective (theta p ε hξ hθ) := by
   have : IsLocalization.Away (fontaineTheta A p (p : WittVector p (PreTilt A p)))
@@ -203,8 +221,8 @@ theorem theta_surjective (hsurj : Function.Surjective (fontaineTheta A p)) :
     (p := (p : WittVector p (PreTilt A p))) (theta_algebraMap_wittVector p ε hξ hθ) hsurj
     (by simpa only [map_natCast] using isUnit_natCast p ε)
 
-/-- The kernel of `θ : B⁺_max → A[1/p]` is `ξ B⁺_max` when the kernel of Fontaine's map on
-`W(A♭)` is `ξ W(A♭)`. -/
+/-- The kernel of $`\theta : B^+_{\max} \to A[1/p]` is $`\xi B^+_{\max}` when the kernel of
+Fontaine's map on $`W(A^\flat)` is $`\xi W(A^\flat)`. -/
 theorem ker_theta (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {xi p ε}) :
     RingHom.ker (theta p ε hξ hθ) =
       Ideal.span {algebraMap (WittVector p (PreTilt A p)) (BMaxPlus p ε) (xi p ε)} := by
@@ -224,10 +242,10 @@ theorem ker_theta (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {xi p ε}
       ((hker' _).mp (by simpa only [map_mul, map_pow, map_natCast] using hk))
   · rw [RingHom.comp_apply, (hker' a).mpr ha, map_zero]
 
-/-- Let `ξ` generate the kernel of Fontaine's map on `W(A♭)`. An element `u` of `B⁺_max` whose
-image under `θ` is a nonzerodivisor of `A[1/p]` is a nonzerodivisor of `B⁺_max`: if `u y = 0`,
-then `θ y = 0`, so `ξ ∣ y`, and cancelling `ξ` and repeating shows that every power of `ξ`
-divides `y`. -/
+/-- Let $`\xi` generate the kernel of Fontaine's map on $`W(A^\flat)`. An element {lean}`u` of
+$`B^+_{\max}` whose image under $`\theta` is a nonzerodivisor of $`A[1/p]` is a nonzerodivisor of
+$`B^+_{\max}`: if $`u y = 0`, then $`\theta y = 0`, so $`\xi \mid y`, and cancelling $`\xi` and
+repeating shows that every power of $`\xi` divides $`y`. -/
 theorem mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors
     (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {xi p ε}) {u : BMaxPlus p ε}
     (hu : theta p ε hξ hθ u ∈ nonZeroDivisors (Localization.Away (p : A))) :
@@ -246,9 +264,9 @@ theorem mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors
     exact mul_dvd_mul_left ξ (ih y₁ (mem_nonZeroDivisors_iff_left.mp
       (algebraMap_xi_mem_nonZeroDivisors p ε hξ) _ (by rw [← mul_assoc, hy])))
 
-/-- Let `ν ∈ W(A♭)` divide every `a` with `θ (φ ^ s j a) = 0` for all `j`, where `φ` is the
-Frobenius. If `A` is `p`-torsion-free, then `ν` divides in `B⁺_max` every `y` with
-`θ (φ ^ s j y) = 0` for all `j`. -/
+/-- Let $`\nu \in W(A^\flat)` divide every $`a` with $`\theta(\varphi^{s(j)}(a)) = 0` for all $`j`,
+where $`\varphi` is the Frobenius. If {lean}`A` is {lean}`p`-torsion-free, then {lean}`ν` divides in
+$`B^+_{\max}` every {lean}`y` with $`\theta(\varphi^{s(j)}(y)) = 0` for all $`j`. -/
 theorem dvd_of_forall_theta_iterate_frobenius_eq_zero (hA : (p : A) ∈ nonZeroDivisors A)
     {ν : WittVector p (PreTilt A p)} {s : ℕ → ℕ}
     (hν : ∀ a, (∀ j, fontaineTheta A p ((frobeniusEquiv p (PreTilt A p))^[s j] a) = 0) → ν ∣ a)

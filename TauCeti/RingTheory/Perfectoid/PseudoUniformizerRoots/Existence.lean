@@ -9,39 +9,44 @@ public import TauCeti.RingTheory.Perfectoid.Basic
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Basic
 import Mathlib.RingTheory.Teichmuller
 import TauCeti.RingTheory.Jacobson.Associated
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Existence of pseudouniformisers with compatible `p`-power roots
+# Existence of pseudouniformisers with compatible $`p`-power roots
 
-Every perfectoid Tate ring `R` has a pseudouniformiser with compatible `p`-power roots
-(Scholze, *Étale cohomology of diamonds*, Lemma 3.10). More precisely, let `R` be a complete
-Hausdorff uniform Huber ring and `ϖ₁ ∈ R°` a pseudouniformiser with `ϖ₁ ^ p ∣ p` in `R°` such that
-every element of `R°` is a `p`-th power modulo `ϖ₁ ^ p`. Then some compatible system
-`ϖ♭ = (ϖ ^ (1 / p ^ n))ₙ` of `p`-power roots in `R°` has `ϖ ≡ ϖ₁` modulo `ϖ₁ ^ p R°`. So
-`ϖ = ϖ₁ u` for a unit `u` of `R°`, and `ϖ` is again a pseudouniformiser with `ϖ ^ p ∣ p` in `R°`.
+Every perfectoid Tate ring $`R` has a pseudouniformiser with compatible $`p`-power roots (Scholze,
+_Étale cohomology of diamonds_, Lemma 3.10). More precisely, let $`R` be a complete Hausdorff
+uniform Huber ring and $`\varpi_1 \in R^\circ` a pseudouniformiser with $`\varpi_1^p \mid p` in
+$`R^\circ` such that every element of $`R^\circ` is a $`p`-th power modulo $`\varpi_1^p`. Then some
+compatible system $`\varpi^\flat = (\varpi^{1/p^n})_n` of $`p`-power roots in $`R^\circ` has
+$`\varpi \equiv \varpi_1` modulo $`\varpi_1^p R^\circ`. So $`\varpi = \varpi_1 u` for a unit $`u` of
+$`R^\circ`, and $`\varpi` is again a pseudouniformiser with $`\varpi^p \mid p` in $`R^\circ`.
 
-The proof follows Scholze. The ring `R°` is open and bounded, hence `ϖ₁ ^ p`-adically complete.
-Frobenius on `R° ⧸ (ϖ₁ ^ p)` is surjective by hypothesis, so the class of `ϖ₁` is the zeroth term
-of an element of the perfection `lim_{x ↦ x ^ p} R° ⧸ (ϖ₁ ^ p)`. That perfection is
-multiplicatively isomorphic to `lim_{x ↦ x ^ p} R°` (Mathlib's `Perfection.quotientMulEquiv`,
-built from the Teichmüller map), and the corresponding compatible system in `R°` is `ϖ♭`. The
-unit `u` comes from `ϖ₁` lying in the Jacobson radical of the complete ring `R°`; this is where
-`p ≥ 2` is used.
+The proof follows Scholze. The ring $`R^\circ` is open and bounded, hence $`\varpi_1^p`-adically
+complete. Frobenius on $`R^\circ / (\varpi_1^p)` is surjective by hypothesis, so the class of
+$`\varpi_1` is the zeroth term of an element of the perfection
+$`\lim_{x \mapsto x^p} R^\circ / (\varpi_1^p)`. That perfection is multiplicatively isomorphic to
+$`\lim_{x \mapsto x^p} R^\circ` (Mathlib's {name}`Perfection.quotientMulEquiv`, built from the
+Teichmüller map), and the corresponding compatible system in $`R^\circ` is $`\varpi^\flat`. The unit
+$`u` comes from $`\varpi_1` lying in the Jacobson radical of the complete ring $`R^\circ`; this is
+where $`p \ge 2` is used.
 
 ## Main results
 
-* `TauCeti.Perfectoid.PseudoUniformizerRoots.exists_pow_dvd_rootPB_zero_sub_and_associated`:
-  a pseudouniformiser `ϖ₁` with `ϖ₁ ^ p ∣ p` in `R°`, for which Frobenius
-  `R° ⧸ (ϖ₁) → R° ⧸ (ϖ₁ ^ p)` is surjective, is congruent modulo `ϖ₁ ^ p`, and associated in `R°`,
-  to a pseudouniformiser with compatible roots.
-* `TauCeti.Perfectoid.PseudoUniformizerRoots.nonempty`: every perfectoid Tate ring has a
-  pseudouniformiser with compatible `p`-power roots.
+* {forward}`TauCeti.Perfectoid.PseudoUniformizerRoots.exists_pow_dvd_rootPB_zero_sub_and_associated`:
+  a pseudouniformiser $`\varpi_1` with $`\varpi_1^p \mid p` in $`R^\circ`, for which Frobenius
+  $`R^\circ / (\varpi_1) \to R^\circ / (\varpi_1^p)` is surjective, is congruent modulo
+  $`\varpi_1^p`, and associated in $`R^\circ`, to a pseudouniformiser with compatible roots.
+* {forward}`TauCeti.Perfectoid.PseudoUniformizerRoots.nonempty`: every perfectoid Tate ring has a
+  pseudouniformiser with compatible $`p`-power roots.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10 and its proof.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, Lemma 6.2.2 and its proof.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.9.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10 and its proof.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, Lemma 6.2.2 and its proof.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.9.
 -/
 
 public section
@@ -60,10 +65,11 @@ variable [T0Space R] [IsHuberRing R] [IsUniform R] [Nontrivial R] (ϖ₁ : power
   (hs : ∀ x : powerBoundedSubring R, ∃ y, ϖ₁ ^ p ∣ x - y ^ p)
 
 include hϖ₁ hdvd hs in
-/-- For nonzero `R`, the compatible system of `p`-power roots in `R°` lifting `ϖ₁`: Frobenius on
-`R° ⧸ (ϖ₁ ^ p)` is surjective, so the class of `ϖ₁` is the zeroth term of an element of the
-perfection of `R° ⧸ (ϖ₁ ^ p)`, which lifts along the Teichmüller isomorphism
-`Perfection.quotientMulEquiv`, `R°` being `ϖ₁ ^ p`-adically complete. -/
+/-- For nonzero {lean}`R`, the compatible system of {lean}`p`-power roots in $`R^\circ` lifting
+{lean}`ϖ₁`: Frobenius on $`R^\circ / (\varpi_1^p)` is surjective, so the class of {lean}`ϖ₁` is the
+zeroth term of an element of the perfection of $`R^\circ / (\varpi_1^p)`, which lifts along the
+Teichmüller isomorphism {name}`Perfection.quotientMulEquiv`, $`R^\circ` being $`\varpi_1^p`-adically
+complete. -/
 private theorem exists_coeffMonoidHom_zero_sub_dvd :
     ∃ ψ : Perfection (powerBoundedSubring R) p,
       ϖ₁ ^ p ∣ Perfection.coeffMonoidHom _ p 0 ψ - ϖ₁ := by
@@ -99,11 +105,12 @@ private theorem exists_coeffMonoidHom_zero_sub_dvd :
 
 end Uniform
 
-/-- **Pseudouniformisers with compatible roots, with a prescribed pseudouniformiser.** Let `R`
-be a complete Hausdorff uniform Huber ring and `ϖ₁ ∈ R°` a pseudouniformiser with
-`ϖ₁ ^ p ∣ p` in `R°` such that every element of `R°` is a `p`-th power modulo `ϖ₁ ^ p`. Then some
-pseudouniformiser `ϖ` with compatible `p`-power roots has `ϖ ≡ ϖ₁` modulo `ϖ₁ ^ p` and is
-associated to `ϖ₁` in `R°` (Scholze, *Étale cohomology of diamonds*, proof of Lemma 3.10). -/
+/-- *Pseudouniformisers with compatible roots, with a prescribed pseudouniformiser.* Let {lean}`R`
+be a complete Hausdorff uniform Huber ring and $`\varpi_1 \in R^\circ` a pseudouniformiser with
+$`\varpi_1^p \mid p` in $`R^\circ` such that every element of $`R^\circ` is a {lean}`p`-th power
+modulo $`\varpi_1^p`. Then some pseudouniformiser $`\varpi` with compatible {lean}`p`-power roots
+has $`\varpi \equiv \varpi_1` modulo $`\varpi_1^p` and is associated to {lean}`ϖ₁` in $`R^\circ`
+(Scholze, _Étale cohomology of diamonds_, proof of Lemma 3.10). -/
 theorem exists_pow_dvd_rootPB_zero_sub_and_associated [T0Space R] [IsHuberRing R] [IsUniform R]
     (ϖ₁ : powerBoundedSubring R)
     (hϖ₁ : IsPseudoUniformizer (ϖ₁ : R)) (hdvd : ϖ₁ ^ p ∣ (p : powerBoundedSubring R))
@@ -140,8 +147,8 @@ theorem exists_pow_dvd_rootPB_zero_sub_and_associated [T0Space R] [IsHuberRing R
   · rw [rootPB_ofPowerBounded]
     exact ⟨u, hu⟩
 
-/-- **Every perfectoid Tate ring has a pseudouniformiser with compatible `p`-power roots**
-(Scholze, *Étale cohomology of diamonds*, Lemma 3.10). -/
+/-- *Every perfectoid Tate ring has a pseudouniformiser with compatible {lean}`p`-power roots*
+(Scholze, _Étale cohomology of diamonds_, Lemma 3.10). -/
 instance nonempty [T2Space R] [IsTateRing R] [IsPerfectoidTateRing p R] :
     Nonempty (PseudoUniformizerRoots p R) := by
   have := IsPerfectoidTateRing.isUniform p (R := R)

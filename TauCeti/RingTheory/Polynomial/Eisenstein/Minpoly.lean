@@ -7,6 +7,9 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Minimal polynomials of Eisenstein roots
@@ -16,8 +19,8 @@ associated to the minimal polynomial of any of its roots in a torsion-free domai
 
 ## Main results
 
-* `Polynomial.IsEisensteinAt.associated_minpoly` and
-  `Polynomial.IsEisensteinAt.associated_map_minpoly_of_isFractionRing` identify the minimal
+* {forward}`Polynomial.IsEisensteinAt.associated_minpoly` and
+  {forward}`Polynomial.IsEisensteinAt.associated_map_minpoly_of_isFractionRing` identify the minimal
   polynomial up to a unit, over the domain and over its fraction field, respectively.
 -/
 
@@ -28,8 +31,8 @@ namespace Polynomial.IsEisensteinAt
 variable {R S : Type*} [CommRing R] [IsDomain R] [IsIntegrallyClosed R]
   [CommRing S] [IsDomain S] [Algebra R S] [Module.IsTorsionFree R S]
 
-/-- The minimal polynomial of a root of an Eisenstein polynomial `f` with unit leading coefficient
-over an integrally closed domain is associated to `f`. -/
+/-- The minimal polynomial of a root of an Eisenstein polynomial {lean}`f` with unit leading
+coefficient over an integrally closed domain is associated to {lean}`f`. -/
 theorem associated_minpoly {𝓟 : Ideal R} [𝓟.IsPrime] {f : R[X]} {ξ : S}
     (hf : f.IsEisensteinAt 𝓟) (hlc : IsUnit f.leadingCoeff)
     (hroot : (f.map (algebraMap R S)).IsRoot ξ) : Associated (minpoly R ξ) f := by

@@ -11,46 +11,64 @@ public import TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Basic
 import Mathlib.Algebra.CharP.Subring
 import TauCeti.RingTheory.Huber.Pair.Complete
 import TauCeti.RingTheory.WittVector.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functoriality and `p`-recovery of untilts
+# Functoriality and $`p`-recovery of untilts
 
-This file develops the morphisms attached to the untilt `untilt p P J` of a Huber pair
-`P = (R, R⁺)` along an ideal `J ⊆ 𝕎 R⁺`:
+This file develops the morphisms attached to the untilt $`\operatorname{untilt}(p, P, J)` of a Huber
+pair $`P = (R, R^+)` along an ideal $`J \subseteq \mathbb{W} R^+`:
 
-* **Functoriality** `untilt.map` sends a ring homomorphism `f : R →+* S` carrying `P.plus` into
-  `Q.plus` with `J ≤ J'.comap (WittVector.map f⁺)` to a ring homomorphism
-  `untilt p P J →+* untilt p Q J'` compatible with `algebraMap` (`untilt.map_algebraMap`),
-  `sharpPlus` (`untilt.map_sharpPlus`), and `sharp` (`untilt.map_sharp`), and preserving
-  `untiltPlus` (`untilt.map_mem_untiltPlus`). No primitivity assumption on `J` or `J'` is needed;
-  when `R` and `S` are Tate rings and `f` is continuous, `untilt.map` is continuous
-  (`untilt.continuous_map`).
-* **Recovery along `(p)`**: for a perfect Tate ring `R` of characteristic `p`,
-  `untilt.spanPEquivSelf` specialises `untilt.spanPEquiv` to `untilt p P (span {p}) ≃+* R` whose
-  inverse is `untilt.sharp`, identifies `untiltPlus` with `R⁺`, and is a homeomorphism whenever
-  `R` is uniform (`untilt.isHomeomorph_spanPEquivSelf`).
+* *Functoriality* {forward (full := TauCeti.Perfectoid.untilt.map)}`untilt.map` sends a ring
+  homomorphism $`f` from $`R` to $`S` carrying $`P^+` into $`Q^+` with
+  $`J \le (\mathbb{W} f^+)^{-1}(J')` to a ring homomorphism from $`\operatorname{untilt}(p, P, J)`
+  to $`\operatorname{untilt}(p, Q, J')` compatible with {name}`algebraMap`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_algebraMap)}`untilt.map_algebraMap`),
+  {forward_lean (ns := TauCeti.Perfectoid.untilt)}`sharpPlus`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_sharpPlus)}`untilt.map_sharpPlus`), and
+  {forward_lean (ns := TauCeti.Perfectoid.untilt)}`sharp`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_sharp)}`untilt.map_sharp`), and preserving
+  {forward_lean (ns := TauCeti.Perfectoid.untilt)}`untiltPlus`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_mem_untiltPlus)}`untilt.map_mem_untiltPlus`). No
+  primitivity assumption on $`J` or $`J'` is needed; when $`R` and $`S` are Tate rings and $`f` is
+  continuous, {forward (full := TauCeti.Perfectoid.untilt.map)}`untilt.map` is continuous
+  ({forward (full := TauCeti.Perfectoid.untilt.continuous_map)}`untilt.continuous_map`).
+* *Recovery along $`(p)`*: for a perfect Tate ring $`R` of characteristic $`p`,
+  {forward (full := TauCeti.Perfectoid.untilt.spanPEquivSelf)}`untilt.spanPEquivSelf` specialises
+  {name (full := TauCeti.Perfectoid.untilt.spanPEquiv)}`untilt.spanPEquiv` to
+  $`\operatorname{untilt}(p, P, \operatorname{span}\{p\}) \simeq_{+*} R` whose inverse is
+  {name (full := TauCeti.Perfectoid.untilt.sharp)}`untilt.sharp`, identifies
+  {forward_lean (ns := TauCeti.Perfectoid.untilt)}`untiltPlus` with $`R^+`, and is a homeomorphism
+  whenever $`R` is uniform
+  ({forward (full := TauCeti.Perfectoid.untilt.isHomeomorph_spanPEquivSelf)}`untilt.isHomeomorph_spanPEquivSelf`).
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.untilt.map`: functoriality `untilt p P J →+* untilt p Q J'`.
-* `TauCeti.Perfectoid.untilt.spanPEquivSelf`: `untilt p P (span {p}) ≃+* R`.
+* {forward}`TauCeti.Perfectoid.untilt.map`: functoriality from $`\operatorname{untilt}(p, P, J)` to
+  $`\operatorname{untilt}(p, Q, J')`.
+* {forward}`TauCeti.Perfectoid.untilt.spanPEquivSelf`:
+  $`\operatorname{untilt}(p, P, \operatorname{span}\{p\}) \simeq_{+*} R`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.untilt.map_algebraMap`, `TauCeti.Perfectoid.untilt.map_sharpPlus`,
-  `TauCeti.Perfectoid.untilt.map_sharp`, `TauCeti.Perfectoid.untilt.map_id`,
-  `TauCeti.Perfectoid.untilt.map_comp`, `TauCeti.Perfectoid.untilt.continuous_map`.
-* `TauCeti.Perfectoid.untilt.spanPEquivSelf_algebraMap`,
-  `TauCeti.Perfectoid.untilt.spanPEquivSelf_symm_apply`,
-  `TauCeti.Perfectoid.untilt.spanPEquivSelf_sharp`,
-  `TauCeti.Perfectoid.untilt.mem_untiltPlus_iff_spanPEquivSelf_mem`,
-  `TauCeti.Perfectoid.untilt.isHomeomorph_spanPEquivSelf`.
+* {forward}`TauCeti.Perfectoid.untilt.map_algebraMap`,
+  {forward}`TauCeti.Perfectoid.untilt.map_sharpPlus`,
+  {forward}`TauCeti.Perfectoid.untilt.map_sharp`, {forward}`TauCeti.Perfectoid.untilt.map_id`,
+  {forward}`TauCeti.Perfectoid.untilt.map_comp`,
+  {forward}`TauCeti.Perfectoid.untilt.continuous_map`.
+* {forward}`TauCeti.Perfectoid.untilt.spanPEquivSelf_algebraMap`,
+  {forward}`TauCeti.Perfectoid.untilt.spanPEquivSelf_symm_apply`,
+  {forward}`TauCeti.Perfectoid.untilt.spanPEquivSelf_sharp`,
+  {forward}`TauCeti.Perfectoid.untilt.mem_untiltPlus_iff_spanPEquivSelf_mem`,
+  {forward}`TauCeti.Perfectoid.untilt.isHomeomorph_spanPEquivSelf`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Theorem 3.17 and its proof.
-* P. Scholze and J. Weinstein, *Berkeley lectures on `p`-adic geometry*, Theorem 6.2.11.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Theorem 2.3.9.
+* P. Scholze, _Étale cohomology of diamonds_, Theorem 3.17 and its proof.
+* P. Scholze and J. Weinstein, _Berkeley lectures on $`p`-adic geometry_, Theorem 6.2.11.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Theorem 2.3.9.
 -/
 
 public section
@@ -68,9 +86,11 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [TopologicalSpace R
   [IsHuberRing S] {P : Pair R} {Q : Pair S} {J : Ideal (WittVector p P.plus)}
   {J' : Ideal (WittVector p Q.plus)}
 
-/-- **Functoriality of the untilt**: a ring homomorphism `f : R →+* S` carrying `P.plus` into
-`Q.plus` with `J ≤ J'.comap (WittVector.map f⁺)` induces a ring homomorphism
-`untilt p P J →+* untilt p Q J'`, for arbitrary ideals `J` and `J'`. -/
+/-- *Functoriality of the untilt*: a ring homomorphism {lean}`f : R →+* S` carrying {lean}`P.plus`
+into {lean}`Q.plus` with
+{lean}`J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus))`
+induces a ring homomorphism
+{lean}`untilt p P J →+* untilt p Q J'`, for arbitrary ideals {lean}`J` and {lean}`J'`. -/
 noncomputable def map (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus))) :
     untilt p P J →+* untilt p Q J' :=
@@ -84,7 +104,7 @@ noncomputable def map (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus
     exact Submonoid.mem_map_of_mem _ (mem_untiltDenominators.mpr
       ⟨f.restrict P.plus Q.plus hfplus a, ha.map f, rfl⟩)
 
-/-- `untilt.map` commutes with the canonical map from `𝕎 R⁺`. -/
+/-- {name}`untilt.map` commutes with the canonical map from $`\mathbb{W} R^+`. -/
 @[simp]
 theorem map_algebraMap (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus)))
@@ -94,7 +114,7 @@ theorem map_algebraMap (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plu
         (Ideal.Quotient.mk J' (WittVector.map (f.restrict P.plus Q.plus hfplus) w)) := by
   simp [map]
 
-/-- `untilt.map` carries `untiltPlus` into `untiltPlus`. -/
+/-- {name}`untilt.map` carries {name}`untiltPlus` into {name}`untiltPlus`. -/
 theorem map_mem_untiltPlus (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus)))
     {x : untilt p P J} (hx : x ∈ untiltPlus p P J) :
@@ -104,7 +124,7 @@ theorem map_mem_untiltPlus (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q
   rw [map_algebraMap]
   exact mem_untiltPlus.mpr ⟨_, rfl⟩
 
-/-- `untilt.map` intertwines the sharp maps on `P.plus`. -/
+/-- {name}`untilt.map` intertwines the sharp maps on {lean}`P.plus`. -/
 @[simp]
 theorem map_sharpPlus (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus))) (a : P.plus) :
@@ -113,7 +133,7 @@ theorem map_sharpPlus (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus
   rw [sharpPlus_apply, sharpPlus_apply, algebraMap_apply, algebraMap_apply, map_algebraMap,
     map_teichmuller]
 
-/-- `untilt.map` is the identity on the identity ring homomorphism. -/
+/-- {name}`untilt.map` is the identity on the identity ring homomorphism. -/
 @[simp]
 theorem map_id (hJ : J ≤ J.comap (WittVector.map ((RingHom.id R).restrict P.plus P.plus
     fun _ hx ↦ hx))) :
@@ -124,7 +144,7 @@ theorem map_id (hJ : J ≤ J.comap (WittVector.map ((RingHom.id R).restrict P.pl
   have hid : (RingHom.id R).restrict P.plus P.plus (fun _ hx ↦ hx) = RingHom.id P.plus := rfl
   rw [hid, WittVector.map_id, RingHom.id_apply]
 
-/-- `untilt.map` respects composition of ring homomorphisms. -/
+/-- {name}`untilt.map` respects composition of ring homomorphisms. -/
 theorem map_comp {T : Type*} [CommRing T] [TopologicalSpace T] [IsTopologicalRing T]
     [IsHuberRing T] {P' : Pair T} {J'' : Ideal (WittVector p P'.plus)}
     (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
@@ -154,7 +174,7 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [TopologicalSpace R
   [IsTateRing S] {P : Pair R} {Q : Pair S} {J : Ideal (WittVector p P.plus)}
   {J' : Ideal (WittVector p Q.plus)}
 
-/-- `untilt.map` intertwines `sharp` on `R`. -/
+/-- {name}`untilt.map` intertwines {name}`sharp` on {lean}`R`. -/
 @[simp]
 theorem map_sharp (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus))) (x : R) :
@@ -169,9 +189,9 @@ theorem map_sharp (f : R →+* S) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
       rfl
   exact DFunLike.congr_fun heq x
 
-/-- **Continuity of `untilt.map`**: for a continuous plus-preserving ring homomorphism between
-Tate rings with `J ≤ J'.comap (𝕎 f⁺)`, the induced map on untilts is continuous, for arbitrary
-ideals `J` and `J'`. -/
+/-- *Continuity of {name}`untilt.map`*: for a continuous plus-preserving ring homomorphism between
+Tate rings with $`J \le \operatorname{comap}(\mathbb{W}(f^+), J')`, the induced map on untilts is
+continuous, for arbitrary ideals {lean}`J` and {lean}`J'`. -/
 theorem continuous_map (f : R →+* S) (hf : Continuous f) (hfplus : ∀ x ∈ P.plus, f x ∈ Q.plus)
     (hJ : J ≤ J'.comap (WittVector.map (f.restrict P.plus Q.plus hfplus))) :
     Continuous (map f hfplus hJ) := by
@@ -190,15 +210,16 @@ theorem continuous_map (f : R →+* S) (hf : Continuous f) (hfplus : ∀ x ∈ P
 
 end TateMap
 
-/-! ### Recovery along `(p)` -/
+/-! ### Recovery along $`(p)` -/
 
 section SpanPEquivSelf
 
 variable (p : ℕ) [Fact p.Prime] {R : Type*} [CommRing R] [TopologicalSpace R]
   [IsTopologicalRing R] [IsTateRing R] [CharP R p] [PerfectRing R p] (P : Pair R)
 
-/-- **Recovery of `R` from the untilt along `(p)`**: for a perfect Tate ring `R` of characteristic
-`p`, `untilt p P (Ideal.span {p}) ≃+* R` as rings, specialising `untilt.spanPEquiv`. -/
+/-- *Recovery of {lean}`R` from the untilt along $`(p)`*: for a perfect Tate ring {lean}`R` of
+characteristic {lean}`p`, {lean}`untilt p P (Ideal.span {(p : WittVector p P.plus)}) ≃+* R` as
+rings, specialising {name}`untilt.spanPEquiv`. -/
 noncomputable def spanPEquivSelf :
     untilt p P (Ideal.span {(p : WittVector p P.plus)}) ≃+* R :=
   let hϖ := P.isRingOfIntegralElements.exists_isPseudoUniformizer.choose_spec
@@ -206,7 +227,7 @@ noncomputable def spanPEquivSelf :
     hϖ.isTopologicallyNilpotent hϖ.isUnit
   spanPEquiv hϖ R
 
-/-- `spanPEquivSelf` sends the class of a Witt vector `w` to its zeroth coordinate. -/
+/-- {name}`spanPEquivSelf` sends the class of a Witt vector {lean}`w` to its zeroth coordinate. -/
 @[simp]
 theorem spanPEquivSelf_algebraMap (w : WittVector p P.plus) :
     spanPEquivSelf p P (algebraMap (WittVector p P.plus ⧸ Ideal.span {(p : WittVector p P.plus)})
@@ -218,7 +239,7 @@ theorem spanPEquivSelf_algebraMap (w : WittVector p P.plus) :
   rw [← algebraMap_apply]
   exact spanPEquiv_algebraMap hϖ R w
 
-/-- The inverse of `spanPEquivSelf` is `sharp` along `(p)`. -/
+/-- The inverse of {name}`spanPEquivSelf` is {name}`sharp` along $`(p)`. -/
 @[simp]
 theorem spanPEquivSelf_symm_apply (x : R) :
     (spanPEquivSelf p P).symm x = sharp p P (Ideal.span {(p : WittVector p P.plus)}) x := by
@@ -234,14 +255,14 @@ theorem spanPEquivSelf_symm_apply (x : R) :
       exact (spanPEquiv_symm_algebraMap hϖ R a).trans (by rw [sharpPlus_apply, algebraMap_apply])
   exact DFunLike.congr_fun heq x
 
-/-- `spanPEquivSelf` is left-inverse to `sharp`. -/
+/-- {name}`spanPEquivSelf` is left-inverse to {name}`sharp`. -/
 @[simp]
 theorem spanPEquivSelf_sharp (x : R) :
     spanPEquivSelf p P (sharp p P (Ideal.span {(p : WittVector p P.plus)}) x) = x := by
   rw [← spanPEquivSelf_symm_apply, RingEquiv.apply_symm_apply]
 
 -- Not `@[simp]`: `TauCeti.Perfectoid.mem_untiltPlus` already simplifies the LHS.
-/-- Under `spanPEquivSelf`, `untiltPlus` corresponds to `P.plus`. -/
+/-- Under {name}`spanPEquivSelf`, {name}`untiltPlus` corresponds to {lean}`P.plus`. -/
 theorem mem_untiltPlus_iff_spanPEquivSelf_mem
     {x : untilt p P (Ideal.span {(p : WittVector p P.plus)})} :
     x ∈ untiltPlus p P (Ideal.span {(p : WittVector p P.plus)}) ↔
@@ -261,8 +282,8 @@ theorem mem_untiltPlus_iff_spanPEquivSelf_mem
       sharpPlus_mem_untiltPlus (J := Ideal.span {(p : WittVector p P.plus)})
         ⟨spanPEquivSelf p P x, hx⟩
 
-/-- **`spanPEquivSelf` is a homeomorphism** whenever `R` is uniform (in particular whenever `R`
-is a perfect complete Hausdorff Tate ring of characteristic `p`). -/
+/-- *{name}`spanPEquivSelf` is a homeomorphism* whenever {lean}`R` is uniform (in particular
+whenever {lean}`R` is a perfect complete Hausdorff Tate ring of characteristic {lean}`p`). -/
 theorem isHomeomorph_spanPEquivSelf [IsUniform R] : IsHomeomorph (spanPEquivSelf p P) := by
   obtain ⟨ϖ, hϖ⟩ := P.isRingOfIntegralElements.exists_isPseudoUniformizer
   let D : PairOfDefinition R := PairOfDefinition.ofIsPseudoUniformizer P.plus

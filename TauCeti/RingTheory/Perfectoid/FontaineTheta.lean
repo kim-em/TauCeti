@@ -11,68 +11,79 @@ public import TauCeti.RingTheory.AdicCompletion.Perfection
 public import TauCeti.RingTheory.Perfectoid.Untilt
 public import TauCeti.RingTheory.WittVector.Primitive.Quotient
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The kernel of Fontaine's map
 
-This file determines the kernel of Mathlib's Fontaine map `θ : W(A♭) → A`
-(`WittVector.fontaineTheta`, where `A♭ = PreTilt A p`) in two settings:
+This file determines the kernel of Mathlib's Fontaine map $`\theta : W(A^\flat) \to A`
+({name}`WittVector.fontaineTheta`, where $`A^\flat = \operatorname{PreTilt}(A, p)`) in two settings:
 
-1. **Characteristic `p`:** when `A` has characteristic `p`, `p = 0` in `A`, `A ⧸ p = A`, `A♭` is
-   the perfection of `A`, and `θ` sends a Witt vector to the zeroth coordinate of its zeroth Witt
-   component. So `ker θ = (p)` as soon as the zeroth coordinate `A♭ → A` is injective, for instance
-   when `A` is reduced. Conversely, if `ker θ = (ξ)` is principal, the zeroth coordinate is
-   injective (Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, proof of Lemma 3.10 and
-   Example 3.15): its kernel `J` is `(ξ₀)`, since `θ` kills `[j]` for `j ∈ J`; the first two Witt
-   coordinates of `p = ξ a` give `ξ₀ a₀ = 0` and `ξ₀ ^ p a₁ + ξ₁ a₀ ^ p = 1`, so `ξ₀ = ξ₀ e` for
-   the idempotent `e = ξ₀ ^ p a₁ ∈ J`; and an idempotent of `A♭` has all coordinates equal, so
-   `e = 0` and `J = (ξ₀) = 0`.
-2. **Regular `π`-adic setting** (Scholze, *Étale cohomology of diamonds*, Lemma 3.14;
-   Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.10): let `A` be
-   `π`-adically complete for a nonzerodivisor `π` with `π ^ p ∣ p` and bijective relative Frobenius
-   `A ⧸ (π) → A ⧸ (π ^ p)`. When `π = ϖ.untilt` for `ϖ : A♭`, approximating `-p` modulo `π p` by
-   untilts produces `α : W(A♭)` such that `ξ := p + [ϖ] α` lies in `ker θ`. Equipping `A♭` with its
-   `(ϖ)`-adic topology makes `ξ` primitive, hence distinguished and a nonzerodivisor of `W(A♭)`.
-   Repeated division using `(ξ, [ϖ]) = (p, [ϖ])` and `[ϖ]`-adic separatedness of `W(A♭) ⧸ (ξ)`
-   shows `ker θ = (ξ)`. More generally, a `π` without pre-chosen `p`-power roots is associated to
-   some `ϖ.untilt`.
+1. *Characteristic $`p`:* when $`A` has characteristic $`p`, $`p = 0` in $`A`, $`A / p = A`,
+   $`A^\flat` is the perfection of $`A`, and $`\theta` sends a Witt vector to the zeroth coordinate
+   of its zeroth Witt component. So $`\ker \theta = (p)` as soon as the zeroth coordinate
+   $`A^\flat \to A` is injective, for instance when $`A` is reduced. Conversely, if
+   $`\ker \theta = (\xi)` is principal, the zeroth coordinate is injective (Bhatt–Morrow–Scholze,
+   _Integral $`p`-adic Hodge theory_, proof of Lemma 3.10 and Example 3.15): its kernel $`J` is
+   $`(\xi_0)`, since $`\theta` kills $`[j]` for $`j \in J`; the first two Witt coordinates of
+   $`p = \xi a` give $`\xi_0 a_0 = 0` and $`\xi_0^p a_1 + \xi_1 a_0^p = 1`, so $`\xi_0 = \xi_0 e`
+   for the idempotent $`e = \xi_0^p a_1 \in J`; and an idempotent of $`A^\flat` has all coordinates
+   equal, so $`e = 0` and $`J = (\xi_0) = 0`.
+2. *Regular $`\pi`-adic setting* (Scholze, _Étale cohomology of diamonds_, Lemma 3.14;
+   Bhatt–Morrow–Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.10): let $`A` be $`\pi`-adically
+   complete for a nonzerodivisor $`\pi` with $`\pi^p \mid p` and bijective relative Frobenius
+   $`A / (\pi) \to A / (\pi^p)`. When $`\pi` is the untilt $`\varpi^\sharp` of $`\varpi` for
+   $`\varpi \in A^\flat`, approximating $`-p` modulo $`\pi p` by untilts produces
+   $`\alpha \in W(A^\flat)` such that $`\xi := p + [\varpi] \alpha` lies in $`\ker \theta`.
+   Equipping $`A^\flat` with its $`(\varpi)`-adic topology makes $`\xi` primitive, hence
+   distinguished and a nonzerodivisor of $`W(A^\flat)`. Repeated division using
+   $`(\xi, [\varpi]) = (p, [\varpi])` and $`[\varpi]`-adic separatedness of $`W(A^\flat) / (\xi)`
+   shows $`\ker \theta = (\xi)`. More generally, a $`\pi` without pre-chosen $`p`-power roots is
+   associated to some the untilt $`\varpi^\sharp` of $`\varpi`.
 
-For every `p`-adically complete `A`, the zeroth Witt coordinate of an element of `ker θ` reduces to
-`0` modulo `p`, hence lies in the Jacobson radical of `A♭`. For integral perfectoid rings this
-characterises the generators of `ker θ` as its distinguished elements
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`).
+For every $`p`-adically complete $`A`, the zeroth Witt coordinate of an element of $`\ker \theta`
+reduces to $`0` modulo $`p`, hence lies in the Jacobson radical of $`A^\flat`. For integral
+perfectoid rings this characterises the generators of $`\ker \theta` as its distinguished elements
+({name (scope := "TauCeti.RingTheory.Perfectoid.Integral.Tilt")}`TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`).
 
 ## Main results
 
-* `WittVector.fontaineTheta_eq_zero_iff_of_preTilt_coeff_zero_injective`,
-  `WittVector.ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective`: in characteristic `p`,
-  if the zeroth tilt coordinate is injective, `θ x = 0 ↔ x.coeff 0 = 0` and `ker θ = (p)`;
-  `WittVector.fontaineTheta_eq_zero_iff`, `WittVector.ker_fontaineTheta_eq_span_p` are the case of
-  a reduced ring.
-* `PreTilt.coeff_zero_injective_of_isPrincipal_ker_fontaineTheta`,
-  `WittVector.ker_fontaineTheta_eq_span_p_of_isPrincipal`,
-  `WittVector.isPrincipal_ker_fontaineTheta_iff_preTilt_coeff_zero_injective`: in characteristic
-  `p`, a principal `ker θ` makes the zeroth tilt coordinate injective, hence is `(p)`.
-* `WittVector.surjective_fontaineTheta_of_frobeniusModPow_surjective`: `θ` is surjective when `A`
-  is `π`-adically complete with `π ^ p ∣ p` and surjective Frobenius `A ⧸ (π) → A ⧸ (π ^ p)`.
-* `WittVector.exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul`: when `ϖ.untilt ∈ A⁰` has
-  `ϖ.untilt ^ p ∣ p`, `A` is `(ϖ.untilt)`-adically complete, and relative Frobenius is bijective,
-  `ker θ = (p + [ϖ] α)` for some `α : W(A♭)` with `p + [ϖ] α` distinguished and a nonzerodivisor.
-* `WittVector.exists_isDistinguished_mem_nonZeroDivisors_ker_fontaineTheta`: the same for an
-  arbitrary nonzerodivisor `π : A` with `π ^ p ∣ p`, `[IsAdicComplete (span {π}) A]`, and bijective
-  relative Frobenius.
-* `WittVector.coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta`: the zeroth Witt coordinate of an
-  element of `ker θ` lies in the Jacobson radical of `A♭`.
-* `WittVector.natCast_dvd_fontaineTheta_sub_untilt`: `θ x ≡ (x₀)♯` modulo `p`.
-* `WittVector.fontaineTheta_teichmuller_add_natCast_mul`: `θ([x] + p s) = x♯ + p θ(s)`.
-* `WittVector.associated_untilt_coeff_zero_of_isDistinguished`: for a distinguished `ξ ∈ ker θ`,
-  `(ξ₀)♯` is a unit multiple of `p`.
+* {forward}`WittVector.fontaineTheta_eq_zero_iff_of_preTilt_coeff_zero_injective`,
+  {forward}`WittVector.ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective`: in
+  characteristic $`p`, if the zeroth tilt coordinate is injective, $`\theta(x) = 0 \iff x_0 = 0` and
+  $`\ker \theta = (p)`; {forward}`WittVector.fontaineTheta_eq_zero_iff`,
+  {forward}`WittVector.ker_fontaineTheta_eq_span_p` are the case of a reduced ring.
+* {forward}`PreTilt.coeff_zero_injective_of_isPrincipal_ker_fontaineTheta`,
+  {forward}`WittVector.ker_fontaineTheta_eq_span_p_of_isPrincipal`,
+  {forward}`WittVector.isPrincipal_ker_fontaineTheta_iff_preTilt_coeff_zero_injective`: in
+  characteristic $`p`, a principal $`\ker \theta` makes the zeroth tilt coordinate injective, hence
+  is $`(p)`.
+* {forward}`WittVector.surjective_fontaineTheta_of_frobeniusModPow_surjective`: $`\theta` is
+  surjective when $`A` is $`\pi`-adically complete with $`\pi^p \mid p` and surjective Frobenius
+  $`A / (\pi) \to A / (\pi^p)`.
+* {forward}`WittVector.exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul`: when
+  $`\varpi^\sharp \in A^0` has $`(\varpi^\sharp)^p \mid p`, $`A` is $`(\varpi^\sharp)`-adically
+  complete, and relative Frobenius is bijective, $`\ker \theta = (p + [\varpi] \alpha)` for some
+  $`\alpha \in W(A^\flat)` with $`p + [\varpi] \alpha` distinguished and a nonzerodivisor.
+* {forward}`WittVector.exists_isDistinguished_mem_nonZeroDivisors_ker_fontaineTheta`: the same for
+  an arbitrary nonzerodivisor $`\pi : A` with $`\pi^p \mid p`, $`A` is $`(\pi)`-adically complete,
+  and bijective relative Frobenius.
+* {forward}`WittVector.coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta`: the zeroth Witt coordinate
+  of an element of $`\ker \theta` lies in the Jacobson radical of $`A^\flat`.
+* {forward}`WittVector.natCast_dvd_fontaineTheta_sub_untilt`: $`\theta(x) \equiv (x_0)^\sharp`
+  modulo $`p`.
+* {forward}`WittVector.fontaineTheta_teichmuller_add_natCast_mul`:
+  $`\theta([x] + p s) = x^\sharp + p\,\theta(s)`.
+* {forward}`WittVector.associated_untilt_coeff_zero_of_isDistinguished`: for a distinguished
+  $`\xi \in \ker \theta`, $`(\xi_0)^\sharp` is a unit multiple of $`p`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Definition 3.5, Lemma 3.10
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Definition 3.5, Lemma 3.10
   and Example 3.15.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.14.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.14.
 -/
 
 public section
@@ -87,24 +98,24 @@ section CharP
 variable {A : Type*} [CommRing A] {p : ℕ} [hp : Fact p.Prime] [CharP A p]
   [Fact ¬IsUnit (p : A)] [IsAdicComplete (span {(p : A)}) A]
 
-/-- In characteristic `p`, Fontaine's map `θ : W(A♭) → A` vanishes at `x` exactly when the zeroth
-coordinate in `A ⧸ p` of the zeroth Witt component of `x` does. -/
+/-- In characteristic {lean}`p`, Fontaine's map $`\theta : W(A^\flat) \to A` vanishes at {lean}`x`
+exactly when the zeroth coordinate in $`A / p` of the zeroth Witt component of {lean}`x` does. -/
 theorem fontaineTheta_eq_zero_iff_preTilt_coeff_coeff_zero_eq_zero
     (x : WittVector p (PreTilt A p)) :
     fontaineTheta A p x = 0 ↔ PreTilt.coeff 0 (x.coeff 0) = 0 := by
   -- `p = 0` in `A`, so reduction modulo `p` is injective
   rw [← mk_fontaineTheta, _root_.map_eq_zero_iff _ (ModP.mk_bijective (CharP.cast_eq_zero A p)).1]
 
-/-- **Fontaine's map in characteristic `p`.** For a ring `A` of characteristic `p` whose zeroth
-tilt coordinate `A♭ → A ⧸ p` is injective, `θ : W(A♭) → A` vanishes exactly on the Witt vectors
-with vanishing zeroth component. -/
+/-- *Fontaine's map in characteristic {lean}`p`.* For a ring {lean}`A` of characteristic {lean}`p`
+whose zeroth tilt coordinate $`A^\flat \to A / p` is injective, $`\theta : W(A^\flat) \to A`
+vanishes exactly on the Witt vectors with vanishing zeroth component. -/
 theorem fontaineTheta_eq_zero_iff_of_preTilt_coeff_zero_injective
     (hinj : Function.Injective (PreTilt.coeff (O := A) (p := p) 0))
     (x : WittVector p (PreTilt A p)) : fontaineTheta A p x = 0 ↔ x.coeff 0 = 0 := by
   rw [fontaineTheta_eq_zero_iff_preTilt_coeff_coeff_zero_eq_zero, _root_.map_eq_zero_iff _ hinj]
 
-/-- **The kernel of Fontaine's map in characteristic `p` is `(p)`** when the zeroth tilt
-coordinate `A♭ → A ⧸ p` is injective. -/
+/-- *The kernel of Fontaine's map in characteristic {lean}`p` is $`(p)`* when the zeroth tilt
+coordinate $`A^\flat \to A / p` is injective. -/
 theorem ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective
     (hinj : Function.Injective (PreTilt.coeff (O := A) (p := p) 0)) :
     RingHom.ker (fontaineTheta A p) = span {(p : WittVector p (PreTilt A p))} := by
@@ -112,24 +123,26 @@ theorem ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective
   rw [RingHom.mem_ker, fontaineTheta_eq_zero_iff_of_preTilt_coeff_zero_injective hinj,
     mem_span_p_iff_coeff_zero_eq_zero]
 
-/-- **Fontaine's map in characteristic `p`.** For a reduced ring `A` of characteristic `p`,
-`θ : W(A♭) → A` vanishes exactly on the Witt vectors with vanishing zeroth component. -/
+/-- *Fontaine's map in characteristic {lean}`p`.* For a reduced ring {lean}`A` of characteristic
+{lean}`p`, $`\theta : W(A^\flat) \to A` vanishes exactly on the Witt vectors with vanishing zeroth
+component. -/
 theorem fontaineTheta_eq_zero_iff [IsReduced A] (x : WittVector p (PreTilt A p)) :
     fontaineTheta A p x = 0 ↔ x.coeff 0 = 0 :=
   fontaineTheta_eq_zero_iff_of_preTilt_coeff_zero_injective (PreTilt.coeff_injective 0) x
 
-/-- **The kernel of Fontaine's map in characteristic `p` is `(p)`.** For a reduced ring `A` of
-characteristic `p`, the kernel of `θ : W(A♭) → A` is generated by `p`; in particular it is
-principal, as the definition of integral perfectoid rings requires. -/
+/-- *The kernel of Fontaine's map in characteristic {lean}`p` is $`(p)`.* For a reduced ring
+{lean}`A` of characteristic {lean}`p`, the kernel of $`\theta : W(A^\flat) \to A` is generated by
+{lean}`p`; in particular it is principal, as the definition of integral perfectoid rings requires.
+-/
 theorem ker_fontaineTheta_eq_span_p [IsReduced A] :
     RingHom.ker (fontaineTheta A p) = span {(p : WittVector p (PreTilt A p))} :=
   ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective (PreTilt.coeff_injective 0)
 
-/-- **A principal Fontaine kernel in characteristic `p` makes the tilt embed modulo `p`**
-(Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, proof of Lemma 3.10 and Example 3.15).
-If `A` has characteristic `p` and the kernel of `θ : W(A♭) → A` is principal, then the zeroth
-coordinate `A♭ → A ⧸ p` of the tilt is injective. Neither reducedness of `A` nor surjectivity of
-Frobenius is assumed. -/
+/-- *A principal Fontaine kernel in characteristic {lean}`p` makes the tilt embed modulo {lean}`p`*
+(Bhatt–Morrow–Scholze, _Integral {lean}`p`-adic Hodge theory_, proof of Lemma 3.10 and Example
+3.15). If {lean}`A` has characteristic {lean}`p` and the kernel of $`\theta : W(A^\flat) \to A` is
+principal, then the zeroth coordinate $`A^\flat \to A / p` of the tilt is injective. Neither
+reducedness of {lean}`A` nor surjectivity of Frobenius is assumed. -/
 theorem _root_.PreTilt.coeff_zero_injective_of_isPrincipal_ker_fontaineTheta
     (h : (RingHom.ker (fontaineTheta A p)).IsPrincipal) :
     Function.Injective (PreTilt.coeff (O := A) (p := p) 0) := by
@@ -172,17 +185,18 @@ theorem _root_.PreTilt.coeff_zero_injective_of_isPrincipal_ker_fontaineTheta
   obtain ⟨c, rfl⟩ := hJ j hj
   rw [← hξe, zero_mul]
 
-/-- **Principal Fontaine kernels in characteristic `p` are `(p)`** (Bhatt–Morrow–Scholze,
-*Integral `p`-adic Hodge theory*, proof of Lemma 3.10 and Example 3.15). If `A` has
-characteristic `p` and the kernel of `θ : W(A♭) → A` is principal, then it is generated by `p`. -/
+/-- *Principal Fontaine kernels in characteristic {lean}`p` are $`(p)`* (Bhatt–Morrow–Scholze,
+_Integral {lean}`p`-adic Hodge theory_, proof of Lemma 3.10 and Example 3.15). If {lean}`A` has
+characteristic {lean}`p` and the kernel of $`\theta : W(A^\flat) \to A` is principal, then it is
+generated by {lean}`p`. -/
 theorem ker_fontaineTheta_eq_span_p_of_isPrincipal
     (h : (RingHom.ker (fontaineTheta A p)).IsPrincipal) :
     RingHom.ker (fontaineTheta A p) = span {(p : WittVector p (PreTilt A p))} :=
   ker_fontaineTheta_eq_span_p_of_preTilt_coeff_zero_injective
     (PreTilt.coeff_zero_injective_of_isPrincipal_ker_fontaineTheta h)
 
-/-- In characteristic `p`, the kernel of Fontaine's map `θ : W(A♭) → A` is principal exactly when
-the zeroth tilt coordinate `A♭ → A ⧸ p` is injective. -/
+/-- In characteristic {lean}`p`, the kernel of Fontaine's map $`\theta : W(A^\flat) \to A` is
+principal exactly when the zeroth tilt coordinate $`A^\flat \to A / p` is injective. -/
 theorem isPrincipal_ker_fontaineTheta_iff_preTilt_coeff_zero_injective :
     (RingHom.ker (fontaineTheta A p)).IsPrincipal ↔
       Function.Injective (PreTilt.coeff (O := A) (p := p) 0) :=
@@ -196,9 +210,10 @@ section Kernel
 variable {A : Type*} [CommRing A] {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (span {(p : A)}) A]
 
-/-- **Zeroth Witt coordinates of `ker θ` lie in the Jacobson radical.** If `ξ ∈ ker θ`, its zeroth
-Witt coordinate `ξ₀ ∈ A♭` reduces modulo `p` to `θ ξ = 0` (`WittVector.mk_fontaineTheta`), so
-`PreTilt A p` is `(ξ₀)`-adically complete and `ξ₀` lies in its Jacobson radical. -/
+/-- *Zeroth Witt coordinates of $`\ker \theta` lie in the Jacobson radical.* If
+$`\xi \in \ker \theta`, its zeroth Witt coordinate $`\xi_0 \in A^\flat` reduces modulo {lean}`p` to
+$`\theta \xi = 0` ({name}`WittVector.mk_fontaineTheta`), so {lean}`PreTilt A p` is
+$`(\xi_0)`-adically complete and $`\xi_0` lies in its Jacobson radical. -/
 theorem coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta {ξ : WittVector p (PreTilt A p)}
     (hξ : ξ ∈ RingHom.ker (fontaineTheta A p)) : ξ.coeff 0 ∈ Ring.jacobson (PreTilt A p) := by
   have h : PreTilt.coeff 0 (ξ.coeff 0) = 0 := by
@@ -207,22 +222,24 @@ theorem coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta {ξ : WittVector p (Pre
     Perfection.isAdicComplete_span_singleton_of_coeff_zero_eq_zero h
   exact IsAdicComplete.le_jacobson _ (mem_span_singleton_self _)
 
-/-- **Fontaine's map modulo `p`.** For every `x : W(A♭)`, `θ x` agrees modulo `p` with the sharp
-`(x₀)♯` of its zeroth Witt coordinate: both reduce to the zeroth coordinate of `x₀` in `A ⧸ p`. -/
+/-- *Fontaine's map modulo {lean}`p`.* For every $`x \in W(A^\flat)`, $`\theta x` agrees modulo
+{lean}`p` with the sharp $`(x_0)^\sharp` of its zeroth Witt coordinate: both reduce to the zeroth
+coordinate of $`x_0` in $`A / p`. -/
 theorem natCast_dvd_fontaineTheta_sub_untilt (x : WittVector p (PreTilt A p)) :
     (p : A) ∣ fontaineTheta A p x - (x.coeff 0).untilt := by
   rw [← mem_span_singleton, ← Ideal.Quotient.eq, mk_fontaineTheta, PreTilt.mk_untilt_eq_coeff_zero]
 
-/-- `θ([x] + p s) = x♯ + p θ(s)`: Fontaine's map on a Witt vector split as its Teichmüller part
-plus a multiple of `p` (`WittVector.exists_eq_teichmuller_add_natCast_mul`). -/
+/-- $`\theta([x] + p s) = x^\sharp + p\,\theta(s)`: Fontaine's map on a Witt vector split as its
+Teichmüller part plus a multiple of {lean}`p`
+({name}`WittVector.exists_eq_teichmuller_add_natCast_mul`). -/
 theorem fontaineTheta_teichmuller_add_natCast_mul (x : PreTilt A p)
     (s : WittVector p (PreTilt A p)) :
     fontaineTheta A p (teichmuller p x + p * s) = x.untilt + p * fontaineTheta A p s := by
   rw [map_add, map_mul, map_natCast, fontaineTheta_teichmuller]
 
-/-- **The sharp of the zeroth Witt coordinate of a distinguished element of `ker θ` is a unit
-multiple of `p`.** Writing a distinguished `ξ` as `[ξ₀] + p u` with `u` a unit,
-`0 = θ(ξ) = (ξ₀)♯ + p θ(u)`. -/
+/-- *The sharp of the zeroth Witt coordinate of a distinguished element of $`\ker \theta` is a unit
+multiple of {lean}`p`.* Writing a distinguished {lean}`ξ` as $`[\xi_0] + p u` with $`u` a unit,
+$`0 = \theta(\xi) = (\xi_0)^\sharp + p\,\theta(u)`. -/
 theorem associated_untilt_coeff_zero_of_isDistinguished {ξ : WittVector p (PreTilt A p)}
     (hξ : ξ ∈ RingHom.ker (fontaineTheta A p)) (hd : ξ.IsDistinguished) :
     Associated (ξ.coeff 0).untilt (p : A) := by
@@ -243,17 +260,17 @@ variable {A : Type*} [CommRing A] {p : ℕ} [hp : Fact p.Prime] [Fact ¬IsUnit (
 
 local notation "A♭" => PreTilt A p
 
-/-- **Surjectivity of Fontaine's `θ` from relative Frobenius.** If `A` is `π`-adically complete
-with `π ^ p ∣ p` and surjective relative Frobenius `A ⧸ (π) → A ⧸ (π ^ p)`, then
-`fontaineTheta A p` is surjective. -/
+/-- *Surjectivity of Fontaine's $`\theta` from relative Frobenius.* If {lean}`A` is
+{lean}`π`-adically complete with $`\pi^p \mid p` and surjective relative Frobenius
+$`A / (\pi) \to A / (\pi^p)`, then {lean}`fontaineTheta A p` is surjective. -/
 theorem surjective_fontaineTheta_of_frobeniusModPow_surjective {π : A}
     {hdvd : π ^ p ∣ (p : A)} [IsAdicComplete (span {π}) A]
     (hsurj : Function.Surjective (TauCeti.frobeniusModPow p hdvd)) :
     Function.Surjective (fontaineTheta A p) :=
   surjective_fontaineTheta (TauCeti.surjective_frobenius_modP_of_frobeniusModPow_surjective hsurj)
 
-/-- Approximating `-p` modulo `ϖ.untilt * p` by an untilt produces `α : W(A♭)` such that
-`p + [ϖ] α ∈ ker θ`. -/
+/-- Approximating $`-p` modulo {lean}`ϖ.untilt * p` by an untilt produces $`\alpha \in W(A^\flat)`
+such that $`p + [\varpi] \alpha \in \ker \theta`. -/
 private theorem exists_ker_p_add_teichmuller_mul {ϖ : A♭} {hdvd : ϖ.untilt ^ p ∣ (p : A)}
     [IsAdicComplete (span {ϖ.untilt}) A] (hreg : ϖ.untilt ∈ A⁰)
     (hbij : Function.Bijective (TauCeti.frobeniusModPow p hdvd)) :
@@ -272,8 +289,9 @@ private theorem exists_ker_p_add_teichmuller_mul {ϖ : A♭} {hdvd : ϖ.untilt ^
   suffices (p : A) + ϖ.untilt * (g.untilt + (p : A) * c) = 0 by simpa [hw]
   linear_combination -hc - map_mul PreTilt.untilt ϖ g
 
-/-- One `[ϖ]`-division step inside `ker θ`: if `ξ ∈ ker θ` is distinguished with `ϖ ∣ ξ.coeff 0`,
-then every `x ∈ ker θ` satisfies `x ≡ [ϖ] y (mod ξ)` for some `y ∈ ker θ`. -/
+/-- One $`[\varpi]`-division step inside $`\ker \theta`: if $`\xi \in \ker \theta` is distinguished
+with {lean}`ϖ ∣ ξ.coeff 0`, then every $`x \in \ker \theta` satisfies
+$`x \equiv [\varpi] y \pmod{\xi}` for some $`y \in \ker \theta`. -/
 private theorem ker_fontaineTheta_div_step {ϖ : A♭} {hdvd : ϖ.untilt ^ p ∣ (p : A)}
     (hreg : ϖ.untilt ∈ A⁰) (hinj : Function.Injective (TauCeti.frobeniusModPow p hdvd))
     {ξ : WittVector p A♭} (hξ : ξ.IsDistinguished) (hξ₀ : ϖ ∣ ξ.coeff 0)
@@ -299,9 +317,9 @@ private theorem ker_fontaineTheta_div_step {ϖ : A♭} {hdvd : ϖ.untilt ^ p ∣
   refine ⟨⟨y, hy_ker⟩, mem_span_singleton.mpr ⟨u, ?_⟩⟩
   linear_combination -huy
 
-/-- If `ξ ∈ ker θ` is distinguished with `ϖ ∣ ξ.coeff 0`, then every element of `ker θ` is
-divisible by `ξ`, since its image in the `[ϖ]`-adically Hausdorff quotient `W(A♭) ⧸ (ξ)` is
-divisible by `[ϖ] ^ n` for all `n`. -/
+/-- If $`\xi \in \ker \theta` is distinguished with {lean}`ϖ ∣ ξ.coeff 0`, then every element of
+$`\ker \theta` is divisible by {lean}`ξ`, since its image in the $`[\varpi]`-adically Hausdorff
+quotient $`W(A^\flat) / (\xi)` is divisible by $`[\varpi]^n` for all $`n`. -/
 private theorem ker_fontaineTheta_le_span {ϖ : A♭} {hdvd : ϖ.untilt ^ p ∣ (p : A)}
     [IsAdicComplete (span {ϖ.untilt}) A] (hreg : ϖ.untilt ∈ A⁰)
     (hinj : Function.Injective (TauCeti.frobeniusModPow p hdvd))
@@ -330,12 +348,14 @@ private theorem ker_fontaineTheta_le_span {ϖ : A♭} {hdvd : ϖ.untilt ^ p ∣ 
   rw [smul_eq_mul, mul_top, SModEq.zero, span_singleton_pow, mem_span_singleton]
   exact ⟨_, hpow n ⟨x, hx⟩⟩
 
-/-- **Generator of `ker θ` of the form `p + [ϖ] α`** (Scholze, *Étale cohomology of diamonds*,
-Lemma 3.14; Bhatt–Morrow–Scholze, Lemma 3.10). Let `ϖ : PreTilt A p` be such that `ϖ.untilt` is a
-nonzerodivisor of `A` with `ϖ.untilt ^ p ∣ p`, `A` is `(ϖ.untilt)`-adically complete, and relative
-Frobenius `A ⧸ (ϖ.untilt) → A ⧸ (ϖ.untilt ^ p)` is bijective. Then there exists
-`α : W(PreTilt A p)` such that `ξ := p + [ϖ] α` is distinguished, is a nonzerodivisor of
-`W(PreTilt A p)`, and generates `ker (fontaineTheta A p)`. -/
+/-- *Generator of $`\ker \theta` of the form $`p + [\varpi] \alpha`* (Scholze, _Étale cohomology of
+diamonds_, Lemma 3.14; Bhatt–Morrow–Scholze, Lemma 3.10). Let {lean}`ϖ : PreTilt A p` be such that
+{lean}`ϖ.untilt` is a nonzerodivisor of {lean}`A` with {lean}`ϖ.untilt ^ p ∣ p`, {lean}`A` is
+{lean}`(ϖ.untilt)`-adically complete, and relative Frobenius
+$`A / (\varpi^\sharp) \to A / ((\varpi^\sharp)^p)` is bijective. Then there exists
+$`\alpha \in W(\operatorname{PreTilt}(A, p))` such that $`\xi := p + [\varpi] \alpha` is
+distinguished, is a nonzerodivisor of $`W(\operatorname{PreTilt}(A, p))`, and generates
+$`\ker(\operatorname{fontaineTheta}(A, p))`. -/
 theorem exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul {ϖ : A♭}
     {hdvd : ϖ.untilt ^ p ∣ (p : A)} [IsAdicComplete (span {ϖ.untilt}) A] (hreg : ϖ.untilt ∈ A⁰)
     (hbij : Function.Bijective (TauCeti.frobeniusModPow p hdvd)) :
@@ -355,8 +375,9 @@ theorem exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul {ϖ : A♭}
   refine ⟨α, hξ, hξ_reg, le_antisymm (ker_fontaineTheta_le_span hreg hbij.1 hξ hξ₀_dvd hker) ?_⟩
   exact span_le.mpr (Set.singleton_subset_iff.mpr hker)
 
-/-- Transport `(π)`-adic completeness, regularity, and bijectivity of relative Frobenius along an
-associated element `ϖ : PreTilt A p` obtained from `PreTilt.exists_associated_untilt`. -/
+/-- Transport $`(\pi)`-adic completeness, regularity, and bijectivity of relative Frobenius along an
+associated element $`\varpi \in \operatorname{PreTilt}(A, p)` obtained from
+{name}`PreTilt.exists_associated_untilt`. -/
 private theorem exists_untilt_of_frobeniusModPow_bijective {π : A} {hdvd : π ^ p ∣ (p : A)}
     [IsAdicComplete (span {π}) A] (hreg : π ∈ A⁰)
     (hbij : Function.Bijective (TauCeti.frobeniusModPow p hdvd)) :
@@ -382,10 +403,11 @@ private theorem exists_untilt_of_frobeniusModPow_bijective {π : A} {hdvd : π ^
   have hreg' : ϖ.untilt ∈ A⁰ := hu ▸ mul_mem hreg u.isUnit.mem_nonZeroDivisors
   exact ⟨ϖ, hdvd', hc, hreg', hinj', hsurj'⟩
 
-/-- **Regular distinguished generator of `ker θ`** (Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge
-theory*, Lemma 3.10). If `A` is `π`-adically complete for a nonzerodivisor `π` with `π ^ p ∣ p` and
-bijective relative Frobenius `A ⧸ (π) → A ⧸ (π ^ p)`, then `ker (fontaineTheta A p)` is generated
-by a distinguished nonzerodivisor of `W(PreTilt A p)`. -/
+/-- *Regular distinguished generator of $`\ker \theta`* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, Lemma 3.10). If {lean}`A` is {lean}`π`-adically complete for a
+nonzerodivisor {lean}`π` with $`\pi^p \mid p` and bijective relative Frobenius
+$`A / (\pi) \to A / (\pi^p)`, then $`\ker(\operatorname{fontaineTheta}(A, p))` is generated by a
+distinguished nonzerodivisor of $`W(\operatorname{PreTilt}(A, p))`. -/
 theorem exists_isDistinguished_mem_nonZeroDivisors_ker_fontaineTheta {π : A}
     {hdvd : π ^ p ∣ (p : A)} [IsAdicComplete (span {π}) A] (hreg : π ∈ A⁰)
     (hbij : Function.Bijective (TauCeti.frobeniusModPow p hdvd)) :
@@ -399,8 +421,9 @@ theorem exists_isDistinguished_mem_nonZeroDivisors_ker_fontaineTheta {π : A}
 
 end Regular
 
-/-- If `x ↦ x ^ p` is surjective on `A` and `ker (fontaineTheta A p) ≤ Ideal.span {w}`, then the
-untilt of the zeroth Witt coordinate of `w` divides `p` in `A`. -/
+/-- If $`x \mapsto x^p` is surjective on {lean}`A` and
+{lean}`RingHom.ker (fontaineTheta A p) ≤ Ideal.span {w}`, then the untilt of the zeroth Witt
+coordinate of {lean}`w` divides {lean}`p` in {lean}`A`. -/
 theorem untilt_coeff_zero_dvd_natCast {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A]
     [Fact ¬IsUnit (p : A)] [IsAdicComplete (Ideal.span {(p : A)}) A]
     {w : WittVector p (PreTilt A p)}

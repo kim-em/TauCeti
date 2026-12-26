@@ -7,26 +7,30 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Tate
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectoid tilts of uniform algebras
 
-Let `A` be a perfectoid Tate ring and `B` a complete Hausdorff uniform Tate ring in which `p`
-is topologically nilpotent. A continuous ring homomorphism `A → B` makes the tilt of `B` a
-perfectoid Tate ring, even though `B` itself need not be perfectoid. Indeed, transport a
-pseudouniformiser with compatible roots from `A` to `B`, then apply the compatible-parameter
+Let $`A` be a perfectoid Tate ring and $`B` a complete Hausdorff uniform Tate ring in which $`p`
+is topologically nilpotent. A continuous ring homomorphism $`A \to B` makes the tilt of $`B` a
+perfectoid Tate ring, even though $`B` itself need not be perfectoid. Indeed, transport a
+pseudouniformiser with compatible roots from $`A` to $`B`, then apply the compatible-parameter
 criterion for the tilt.
 
-The hypotheses on `B` are the standing hypotheses of `uniformTilt`'s ring structure. In
-particular, no perfectoid base *field*, injectivity of the homomorphism, or nonzero-ring
-hypothesis is required. The Tate structure can be installed using
-`RingHom.isTateRing_uniformTilt`, after which `RingHom.isPerfectoidTateRing_uniformTilt` applies.
+The hypotheses on $`B` are the standing hypotheses of
+{name (full := TauCeti.Perfectoid.uniformTilt)}`uniformTilt`'s ring structure. In particular, no
+perfectoid base _field_, injectivity of the homomorphism, or nonzero-ring hypothesis is required.
+The Tate structure can be installed using {forward}`RingHom.isTateRing_uniformTilt`, after which
+{forward}`RingHom.isPerfectoidTateRing_uniformTilt` applies.
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
   Arizona Winter School 2017, Lemma 2.7.1(c).
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10.
 -/
 
 public section

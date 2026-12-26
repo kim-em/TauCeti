@@ -11,42 +11,48 @@ import Mathlib.Algebra.GCDMonoid.IntegrallyClosed
 import TauCeti.RingTheory.Perfect.Localization
 import TauCeti.RingTheory.Valuation.ValuationRing.AdicComplete
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of integral perfectoid valuation rings
 
-Let `V` be a valuation ring which is integral perfectoid, and let `𝔮` be a prime of `V`, nonzero
-when `p ≠ 0` in `V`. Then the localization `V_𝔮` is integral perfectoid; it is a valuation ring by
-`TauCeti.ValuationRing.of_isLocalization`.
+Let $`V` be a valuation ring which is integral perfectoid, and let $`\mathfrak{q}` be a prime of
+$`V`, nonzero when $`p \ne 0` in $`V`. Then the localization $`V_{\mathfrak{q}}` is integral
+perfectoid; it is a valuation ring by {name}`TauCeti.ValuationRing.of_isLocalization`.
 
-If `p = 0` in `V`, then `V` is a perfect ring, and so is every localization of it. Otherwise
-`V` is complete for some nonzero `π` with `π ^ p ∣ p`, and `π ∈ 𝔮` because `𝔮 ≠ 0` and `V` is
-`π`-adically separated. Then `V_𝔮` is `π`-adically complete, `π` is a nonzerodivisor of the
-domain `V_𝔮`, and relative Frobenius `V_𝔮 ⧸ π → V_𝔮 ⧸ π ^ p` is bijective:
+If $`p = 0` in $`V`, then $`V` is a perfect ring, and so is every localization of it. Otherwise $`V`
+is complete for some nonzero $`\pi` with $`\pi^p \mid p`, and $`\pi \in \mathfrak{q}` because
+$`\mathfrak{q} \ne 0` and $`V` is $`\pi`-adically separated. Then $`V_{\mathfrak{q}}` is
+$`\pi`-adically complete, $`\pi` is a nonzerodivisor of the domain $`V_{\mathfrak{q}}`, and relative
+Frobenius $`V_{\mathfrak{q}} / \pi \to V_{\mathfrak{q}} / \pi^p` is bijective:
 
-* it is surjective because it is on `V` and `π ∈ 𝔮`
-  (`TauCeti.frobeniusModPow_surjective_of_isLocalization_atPrime`);
-* it is injective because the valuation ring `V_𝔮` is integrally closed, so that `π ^ p ∣ y ^ p`
-  forces `π ∣ y`.
+* it is surjective because it is on $`V` and $`\pi \in \mathfrak{q}`
+  ({name}`TauCeti.frobeniusModPow_surjective_of_isLocalization_atPrime`);
+* it is injective because the valuation ring $`V_{\mathfrak{q}}` is integrally closed, so that
+  $`\pi^p \mid y^p` forces $`\pi \mid y`.
 
-Bhatt–Morrow–Scholze's criterion (`IsIntegralPerfectoid.of_bijective_frobeniusModPow`) concludes.
+Bhatt–Morrow–Scholze's criterion
+({name (full := TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow)}`IsIntegralPerfectoid.of_bijective_frobeniusModPow`)
+concludes.
 
-The zero prime must be excluded when `p ≠ 0`: then `V_0` is the fraction field of `V`, in which `p`
-is a unit, and a nonzero ring in which `p` is a unit is not `p`-adically separated. In an integral
-perfectoid valuation ring `V` with `p ≠ 0`, which is `π`-adically separated with `π ^ p ∣ p`, the
-nonzero primes are those containing `p`, and the smallest of them, `√(pV)`, gives the rank-one
-localization of `V`.
+The zero prime must be excluded when $`p \ne 0`: then $`V_0` is the fraction field of $`V`, in which
+$`p` is a unit, and a nonzero ring in which $`p` is a unit is not $`p`-adically separated. In an
+integral perfectoid valuation ring $`V` with $`p \ne 0`, which is $`\pi`-adically separated with
+$`\pi^p \mid p`, the nonzero primes are those containing $`p`, and the smallest of them,
+$`\sqrt{pV}`, gives the rank-one localization of $`V`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.of_isLocalization_atPrime`: the localization of an
-  integral perfectoid valuation ring at a prime, nonzero unless `p = 0`, is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_isLocalization_atPrime`: the localization of
+  an integral perfectoid valuation ring at a prime, nonzero unless $`p = 0`, is integral perfectoid.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, proof of Proposition 2.1.9, third
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, proof of Proposition 2.1.9, third
   paragraph.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.10.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.10.
 -/
 
 public section
@@ -58,9 +64,9 @@ namespace TauCeti.Perfectoid.IsIntegralPerfectoid
 variable {p : ℕ} [Fact p.Prime] {V : Type*} [CommRing V] [IsDomain V] [ValuationRing V]
   [IsIntegralPerfectoid p V]
 
-/-- **Localizations of integral perfectoid valuation rings.** Let `V` be an integral perfectoid
-valuation ring and `𝔮` a prime of `V` which is nonzero unless `p = 0` in `V`. Then the
-localization of `V` at `𝔮` is integral perfectoid. -/
+/-- *Localizations of integral perfectoid valuation rings.* Let {lean}`V` be an integral perfectoid
+valuation ring and $`\mathfrak{q}` a prime of {lean}`V` which is nonzero unless $`p = 0` in
+{lean}`V`. Then the localization of {lean}`V` at $`\mathfrak{q}` is integral perfectoid. -/
 theorem of_isLocalization_atPrime (q : Ideal V) [q.IsPrime] (hq : (p : V) = 0 ∨ q ≠ ⊥)
     (S : Type*) [CommRing S] [Algebra V S] [IsLocalization.AtPrime S q] :
     IsIntegralPerfectoid p S := by

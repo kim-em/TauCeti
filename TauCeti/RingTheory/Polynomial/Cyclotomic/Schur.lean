@@ -7,41 +7,48 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.NumberTheory.PrimeCounting.MediumPrimeProducts.Asymptotics
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Schur's theorem on the coefficients of cyclotomic polynomials
 
-Let `s` be a finite set of primes with an odd number `t` of elements, and suppose that the sum of
-any two distinct elements of `s` exceeds `M`. Then, over every ring,
-`Φ_{∏ s} · (1 - x) ≡ 1 - ∑_{p ∈ s} x^p` modulo `x^{M+1}`, so the coefficient of `x^k` in
-`Φ_{∏ s}` is `1 - #{p ∈ s | p ≤ k}` for `k ≤ M`. If `M` is the largest element of `s`, the
-coefficients of `x^M` and `x^{M-2}` are `1 - t` and `2 - t` (Schur). Sets of primes with the
-required sum property exist in every size: any `t` primes in an interval `[x/2, x]` will do, and
-such an interval contains at least `t` primes for large `x` by the prime number theorem.
+Let $`s` be a finite set of primes with an odd number $`t` of elements, and suppose that the sum of
+any two distinct elements of $`s` exceeds $`M`. Then, over every ring,
+$`\Phi_{\prod s} \cdot (1 - x) \equiv 1 - \sum_{p \in s} x^p` modulo $`x^{M+1}`, so the coefficient
+of $`x^k` in $`\Phi_{\prod s}` is $`1 - \#\{p \in s \mid p \le k\}` for $`k \le M`. If $`M` is the
+largest element of $`s`, the coefficients of $`x^M` and $`x^{M-2}` are $`1 - t` and $`2 - t`
+(Schur). Sets of primes with the required sum property exist in every size: any $`t` primes in an
+interval $`[x/2, x]` will do, and such an interval contains at least $`t` primes for large $`x` by
+the prime number theorem.
 
 ## Main results
 
-* `Polynomial.exists_primes_schur`: for every `t` there is a set of `t` primes in which the sum
-  of any two distinct elements exceeds every element.
-* `Polynomial.coeff_cyclotomic_prod_mul_one_sub_X`: for a set `s` of an odd number of primes
-  whose pairwise sums of distinct elements exceed `M`, the coefficients of `Φ_{∏ s} · (1 - x)`
-  and `1 - ∑_{p ∈ s} x^p` agree up to `x^M`.
-* `Polynomial.coeff_cyclotomic_prod_eq_one_sub_card_filter`: under the same hypotheses, the
-  coefficient of `x^k` in `Φ_{∏ s}` is `1 - #{p ∈ s | p ≤ k}` for `k ≤ M`.
-* `Polynomial.coeff_cyclotomic_prod_of_isGreatest` (Schur): if moreover `M` is the largest
-  element of `s`, the coefficients of `x^M` and `x^{M-2}` in `Φ_{∏ s}` are `1 - #s` and `2 - #s`.
+* {forward}`Polynomial.exists_primes_schur`: for every $`t` there is a set of $`t` primes in which
+  the sum of any two distinct elements exceeds every element.
+* {forward}`Polynomial.coeff_cyclotomic_prod_mul_one_sub_X`: for a set $`s` of an odd number of
+  primes whose pairwise sums of distinct elements exceed $`M`, the coefficients of
+  $`\Phi_{\prod s} \cdot (1 - x)` and $`1 - \sum_{p \in s} x^p` agree up to $`x^M`.
+* {forward}`Polynomial.coeff_cyclotomic_prod_eq_one_sub_card_filter`: under the same hypotheses, the
+  coefficient of $`x^k` in $`\Phi_{\prod s}` is $`1 - \#\{p \in s \mid p \le k\}` for $`k \le M`.
+* {forward}`Polynomial.coeff_cyclotomic_prod_of_isGreatest` (Schur): if moreover $`M` is the largest
+  element of $`s`, the coefficients of $`x^M` and $`x^{M-2}` in $`\Phi_{\prod s}` are $`1 - \#s` and
+  $`2 - \#s`.
 
 The truncation is proved by adding one prime at a time with Mathlib's
-`Polynomial.cyclotomic_expand_eq_cyclotomic_mul` (`Φ_m(x^p) = Φ_{mp} Φ_m` for a prime `p ∤ m`),
-keeping track of both parities of the number of primes. The proofs are adapted from
-`POLY/Cyclotomic/Coefficients.lean` of B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>.
+{name}`Polynomial.cyclotomic_expand_eq_cyclotomic_mul` ($`\Phi_m(x^p) = \Phi_{mp} \Phi_m` for a
+prime $`p \nmid m`), keeping track of both parities of the number of primes. The proofs are adapted
+from
+[POLY/Cyclotomic/Coefficients.lean](https://github.com/bjbraams/lean-POLY/blob/main/POLY/Cyclotomic/Coefficients.lean)
+of B. Braams, [bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY),
+{url}`https://github.com/bjbraams/lean-POLY`.
 
 ## References
 
-* N. Bourbaki, *Algebra II, Chapters 4–7*, Springer, 2003, Chapter V, §11, Exercise 19(b),
+* N. Bourbaki, _Algebra II, Chapters 4–7_, Springer, 2003, Chapter V, §11, Exercise 19(b),
   p. A.V.165.
-* V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004,
+* V. V. Prasolov, _Polynomials_, Algorithms and Computation in Mathematics 11, Springer, 2004,
   §3.3.7, pp. 96–97.
 -/
 
@@ -49,9 +56,9 @@ public section
 
 namespace Polynomial
 
-/-- The cross terms of the truncation vanish modulo `x^{M+1}`: if a ring homomorphism `π` kills
-`x^{M+1}`, then for `p ∈ s` and `S ⊆ s` not containing `p` it kills both
-`x^p · ∑_{q ∈ S} x^q` and `∑_{q ∈ S} x^{pq}`. -/
+/-- The cross terms of the truncation vanish modulo $`x^{M+1}`: if a ring homomorphism {lean}`π`
+kills $`x^{M+1}`, then for $`p \in s` and $`S \subseteq s` not containing {lean}`p` it kills both
+$`x^p \cdot \sum_{q \in S} x^q` and $`\sum_{q \in S} x^{pq}`. -/
 private theorem map_X_pow_mul_sum_eq_zero {R Q : Type*} [Semiring R] [Semiring Q]
     (π : R[X] →+* Q) {M : ℕ} (hπ : π (X ^ (M + 1)) = 0) {s S : Finset ℕ} {p : ℕ}
     (hs : ∀ p ∈ s, p.Prime) (hsum : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → M < p + q) (hp : p ∈ s)
@@ -68,9 +75,10 @@ private theorem map_X_pow_mul_sum_eq_zero {R Q : Type*} [Semiring R] [Semiring Q
     have h3 := (hs q (hS hq)).two_le
     nlinarith
 
-/-- Both parities of the truncation of `Φ_{∏ S}` modulo `x^{M+1}`, for the induction on `S`:
-writing `σ = ∑_{q ∈ S} x^q`, one has `Φ_{∏ S} · (1 - x) ≡ 1 - σ` for `#S` odd and
-`Φ_{∏ S} · (1 - σ) ≡ 1 - x` for `#S` even. -/
+/-- Both parities of the truncation of $`\Phi_{\prod S}` modulo $`x^{M+1}`, for the induction on
+{lean}`S`: writing $`\sigma = \sum_{q \in S} x^q`, one has
+$`\Phi_{\prod S} \cdot (1 - x) \equiv 1 - \sigma` for $`\#S` odd and
+$`\Phi_{\prod S} \cdot (1 - \sigma) \equiv 1 - x` for $`\#S` even. -/
 private theorem mk_cyclotomic_prod_mul {R : Type*} [CommRing R] {s : Finset ℕ} {M : ℕ}
     (hs : ∀ p ∈ s, p.Prime) (hsum : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → M < p + q) {S : Finset ℕ} (hS : S ⊆ s)
     (hne : S.Nonempty) :
@@ -132,9 +140,11 @@ private theorem mk_cyclotomic_prod_mul {R : Type*} [CommRing R] {s : Finset ℕ}
 
 variable {R : Type*} [Ring R]
 
-/-- **Truncation of `Φ_{p₁⋯p_t}`**: if `s` is a set of an odd number of primes and the sum of
-any two distinct elements of `s` exceeds `M`, then `Φ_{∏ s} · (1 - x)` and `1 - ∑_{p ∈ s} x^p`
-have the same coefficient of `x^k` for every `k ≤ M`, over every ring. -/
+/-- *Truncation of $`\Phi_{p_1\cdots p_t}`*: if {lean}`s` is a set of an odd number of primes and
+the sum of any two distinct elements of {lean}`s` exceeds {lean}`M`, then
+$`\Phi_{\prod s} \cdot (1 - x)` and $`1 - \sum_{p \in s} x^p` have the same coefficient of $`x^k`
+for every $`k \le M`, over every ring.
+-/
 theorem coeff_cyclotomic_prod_mul_one_sub_X {s : Finset ℕ} {M : ℕ} (hs : ∀ p ∈ s, p.Prime)
     (hodd : Odd s.card) (hsum : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → M < p + q) {k : ℕ} (hk : k ≤ M) :
     (cyclotomic (∏ p ∈ s, p) R * (1 - X)).coeff k = (1 - ∑ p ∈ s, X ^ p : R[X]).coeff k := by
@@ -152,9 +162,9 @@ theorem coeff_cyclotomic_prod_mul_one_sub_X {s : Finset ℕ} {M : ℕ} (hs : ∀
       map_X]
   rw [hL, hR, coeff_map, coeff_map, hZ]
 
-/-- If `s` is a set of an odd number of primes and the sum of any two distinct elements of `s`
-exceeds `M`, then for `k ≤ M` the coefficient of `x^k` in `Φ_{∏ s}` is `1 - #{p ∈ s | p ≤ k}`,
-over every ring. -/
+/-- If {lean}`s` is a set of an odd number of primes and the sum of any two distinct elements of
+{lean}`s` exceeds {lean}`M`, then for $`k \le M` the coefficient of $`x^k` in $`\Phi_{\prod s}` is
+$`1 - \#\{p \in s \mid p \le k\}`, over every ring. -/
 theorem coeff_cyclotomic_prod_eq_one_sub_card_filter {s : Finset ℕ} {M : ℕ}
     (hs : ∀ p ∈ s, p.Prime) (hodd : Odd s.card) (hsum : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → M < p + q)
     {k : ℕ} (hk : k ≤ M) :
@@ -186,10 +196,10 @@ theorem coeff_cyclotomic_prod_eq_one_sub_card_filter {s : Finset ℕ} {M : ℕ}
     rw [this, hsplit, Finset.sum_add_distrib]
     abel
 
-/-- **Schur's theorem**: if `s` is a set of an odd number of primes with largest element `M` and
-the sum of any two distinct elements of `s` exceeds `M`, then the coefficients of `x^M` and
-`x^{M-2}` in `Φ_{∏ s}` are `1 - #s` and `2 - #s`, over every ring. For `s = {2}`
-these are the coefficients of `x²` and `x⁰` in `Φ₂ = x + 1`. -/
+/-- *Schur's theorem*: if {lean}`s` is a set of an odd number of primes with largest element
+{lean}`M` and the sum of any two distinct elements of {lean}`s` exceeds {lean}`M`, then the
+coefficients of $`x^M` and $`x^{M-2}` in $`\Phi_{\prod s}` are $`1 - \#s` and $`2 - \#s`, over every
+ring. For {lean}`s = {2}` these are the coefficients of $`x^2` and $`x^0` in $`\Phi_2 = x + 1`. -/
 theorem coeff_cyclotomic_prod_of_isGreatest {s : Finset ℕ} {M : ℕ} (hs : ∀ p ∈ s, p.Prime)
     (hodd : Odd s.card) (hM : IsGreatest (s : Set ℕ) M)
     (hsum : ∀ p ∈ s, ∀ q ∈ s, p ≠ q → M < p + q) :
@@ -235,9 +245,10 @@ theorem coeff_cyclotomic_prod_of_isGreatest {s : Finset ℕ} {M : ℕ} (hs : ∀
     Nat.cast_sub (Finset.card_pos.mpr ⟨M, hMs⟩)]
   exact ⟨rfl, by rw [Nat.cast_one, sub_sub_eq_add_sub, one_add_one_eq_two]⟩
 
-/-- **Primes for Schur's theorem**: for every `t` there is a set of `t` primes in which the sum of
-any two distinct elements exceeds every element. Any `t` primes in an interval `[x/2, x]` have
-this property, and such an interval contains at least `t` primes for `x` large. -/
+/-- *Primes for Schur's theorem*: for every {lean}`t` there is a set of {lean}`t` primes in which
+the sum of any two distinct elements exceeds every element. Any {lean}`t` primes in an interval
+$`[x/2, x]` have this property, and such an interval contains at least {lean}`t` primes for $`x`
+large. -/
 theorem exists_primes_schur (t : ℕ) :
     ∃ s : Finset ℕ, s.card = t ∧ (∀ p ∈ s, p.Prime) ∧
       ∀ p ∈ s, ∀ q ∈ s, ∀ r ∈ s, p ≠ q → r < p + q := by

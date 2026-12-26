@@ -7,31 +7,37 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Basic
 public import TauCeti.RingTheory.Valuation.Continuous.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous valuations on the tilt via the sharp map
 
-Let `B` be a complete Hausdorff uniform Tate ring in which `p` is topologically nilpotent. Any
-continuous valuation `v` on `B` pulls back along the multiplicative sharp map `♯ : B♭ → B`
-(`x ↦ x⁽⁰⁾`) to a continuous valuation `v ∘ ♯` on `B♭`. Although `♯` is not additive, the limit
-formula `(a + b)♯ = lim_m (a⁽ᵐ⁾ + b⁽ᵐ⁾)^{p^m}` together with local constancy of `v` off its
-support (`Valuation.IsContinuous.eventually_eq`) yields the ultrametric inequality
-`v((a + b)♯) ≤ max (v(a♯)) (v(b♯))`.
+Let $`B` be a complete Hausdorff uniform Tate ring in which $`p` is topologically nilpotent. Any
+continuous valuation $`v` on $`B` pulls back along the multiplicative sharp map
+$`\sharp : B^\flat \to B` ($`x \mapsto x^{(0)}`) to a continuous valuation $`v \circ \sharp` on
+$`B^\flat`. Although $`\sharp` is not additive, the limit formula
+$`(a + b)^\sharp = \lim_m (a^{(m)} + b^{(m)})^{p^m}` together with local constancy of $`v` off its
+support ({name}`Valuation.IsContinuous.eventually_eq`) yields the ultrametric inequality
+$`v((a + b)^\sharp) \le \max(v(a^\sharp), v(b^\sharp))`.
 
 ## Main definitions
 
-* `Valuation.uniformTilt`: pullback of a continuous valuation on `B` along
-  `♯ : uniformTilt p B → B`.
+* {forward}`Valuation.uniformTilt`: pullback of a continuous valuation on $`B` along
+  $`\sharp` : {forward_lean}`TauCeti.Perfectoid.uniformTilt p B → B`.
 
 ## Main results
 
-* `Valuation.uniformTilt_apply`: evaluation formula `v.uniformTilt hv a = v (coeff p B 0 a)`.
-* `Valuation.isContinuous_uniformTilt`: `v.uniformTilt hv` is continuous.
+* {forward}`Valuation.uniformTilt_apply`: evaluation formula
+  $`\operatorname{uniformTilt}(v, hv)(a) = v(\operatorname{coeff}(p, B, 0, a))`.
+* {forward}`Valuation.isContinuous_uniformTilt`: {name}`Valuation.uniformTilt` of $`v` and $`hv` is
+  continuous.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), §6, proof of Theorem 6.3.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, Arizona
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), §6, proof of Theorem 6.3.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, Arizona
   Winter School 2017, Lemma 2.6.12.
 -/
 
@@ -46,8 +52,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {B : Type*} [CommRing B] [UniformSpace B]
   [IsUniformAddGroup B] [IsTopologicalRing B] [IsTateRing B] [CompleteSpace B] [T2Space B]
   [IsUniform B] [Fact (IsTopologicallyNilpotent (p : B))]
 
-/-- Pulling back a continuous valuation `v` on `B` along the sharp map `♯ : uniformTilt p B → B`
-yields a valuation on `uniformTilt p B`. -/
+/-- Pulling back a continuous valuation {lean}`v` on {lean}`B` along the sharp map $`\sharp` :
+{forward_lean}`TauCeti.Perfectoid.uniformTilt p B → B` yields a valuation on
+{lean}`TauCeti.Perfectoid.uniformTilt p B`. -/
 noncomputable def uniformTilt {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation B Γ₀) (hv : v.IsContinuous) :
     Valuation (TauCeti.Perfectoid.uniformTilt p B) Γ₀ where
@@ -71,15 +78,17 @@ noncomputable def uniformTilt {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ
           pow_le_pow_left (v.map_add _ _) (p ^ m)
         _ = max (v (coeff p B 0 a)) (v (coeff p B 0 b)) := by rw [max_pow, ha, hb]
 
-/-- Evaluating `v.uniformTilt hv` at `a` applies `v` to the zeroth coordinate `a♯`. -/
+/-- Evaluating {lean}`v.uniformTilt (p := p) hv` at {lean}`a` applies {lean}`v` to the zeroth
+coordinate $`a^\sharp`. -/
 @[simp]
 theorem uniformTilt_apply {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation B Γ₀) (hv : v.IsContinuous) (a : TauCeti.Perfectoid.uniformTilt p B) :
     v.uniformTilt (p := p) hv a = v (coeff p B 0 a) :=
   (rfl)
 
-/-- The pullback of a continuous valuation `v` on `B` along `♯ : uniformTilt p B → B` is
-continuous on `uniformTilt p B`. -/
+/-- The pullback of a continuous valuation {lean}`v` on {lean}`B` along $`\sharp` :
+{forward_lean}`TauCeti.Perfectoid.uniformTilt p B → B` is continuous on
+{lean}`TauCeti.Perfectoid.uniformTilt p B`. -/
 theorem isContinuous_uniformTilt {Γ₀ : Type*} [LinearOrderedCommGroupWithZero Γ₀]
     (v : Valuation B Γ₀) (hv : v.IsContinuous) :
     (v.uniformTilt (p := p) hv).IsContinuous := by

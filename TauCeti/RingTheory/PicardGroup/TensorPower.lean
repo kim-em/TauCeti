@@ -8,23 +8,28 @@ module
 public import Mathlib.LinearAlgebra.TensorPower.Basic
 public import TauCeti.LinearAlgebra.TensorPower.Basic
 public import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tensor powers of invertible modules
 
-The tensor powers `⨂[R]^n M` of an invertible module `M` are invertible
-(`Module.Invertible.tensorPower`), and their class in the Picard group is the `n`-th power of the
-class of `M` (`CommRing.Pic.mk_tensorPower`). Pure tensors of an invertible module are controlled
-by diagonal tensors: if `ξ y` is the value of a functional on a vector, then
-`ξ y ^ n • (x₁ ⊗ ⋯ ⊗ xₙ) = (∏ ξ xᵢ) • (y ⊗ ⋯ ⊗ y)`
-(`Module.Invertible.apply_pow_card_smul_tprod`).
+The tensor powers $`\bigotimes[R]^n M` of an invertible module $`M` are invertible
+({forward}`Module.Invertible.tensorPower`), and their class in the Picard group is the $`n`-th power
+of the class of $`M` ({forward}`CommRing.Pic.mk_tensorPower`). Pure tensors of an invertible module
+are controlled by diagonal tensors: if $`\xi y` is the value of a functional on a vector, then
+$`\xi(y)^n \cdot (x_1 \otimes \cdots \otimes x_n) = \left(\prod_i \xi(x_i)\right) \cdot (y \otimes \cdots \otimes y)`
+({forward}`Module.Invertible.apply_pow_card_smul_tprod`).
 
 ## Main declarations
 
-* `Module.Invertible.apply_pow_card_smul_tprod`: `ξ y ^ n • ⨂ xᵢ = (∏ ξ xᵢ) • ⨂ y` in an
+* {forward}`Module.Invertible.apply_pow_card_smul_tprod`:
+  $`\xi(y)^n \cdot \bigotimes_i x_i = \left(\prod_i \xi(x_i)\right) \cdot \bigotimes y` in an
   invertible module.
-* `Module.Invertible.tensorPower`: tensor powers of an invertible module are invertible.
-* `CommRing.Pic.mk_tensorPower`: the class of `⨂[R]^n L` is the `n`-th power of the class of `L`.
+* {forward}`Module.Invertible.tensorPower`: tensor powers of an invertible module are invertible.
+* {forward}`CommRing.Pic.mk_tensorPower`: the class of $`\bigotimes[R]^n L` is the $`n`-th power of
+  the class of $`L`.
 -/
 
 public section
@@ -39,8 +44,9 @@ namespace Module.Invertible
 
 variable [Module.Invertible R M]
 
-/-- In an invertible module, scaling a pure tensor `x₁ ⊗ ⋯ ⊗ xₙ` by `ξ y ^ n` gives a multiple of
-the diagonal tensor `y ⊗ ⋯ ⊗ y`, with coefficient `∏ ξ xᵢ`. -/
+/-- In an invertible module, scaling a pure tensor $`x_1 \otimes \cdots \otimes x_n` by $`\xi y^n`
+gives a multiple of the diagonal tensor $`y \otimes \cdots \otimes y`, with coefficient
+$`\prod_i \xi(x_i)`. -/
 theorem apply_pow_card_smul_tprod {ι : Type*} [Fintype ι] (ξ : Dual R M) (y : M) (x : ι → M) :
     ξ y ^ Fintype.card ι • tprod R x = (∏ i, ξ (x i)) • tprod R fun _ : ι ↦ y := by
   calc ξ y ^ Fintype.card ι • tprod R x = tprod R fun i ↦ ξ y • x i := by
@@ -60,8 +66,8 @@ namespace CommRing.Pic
 
 variable [Module.Invertible R M]
 
-/-- The class of the `n`-th tensor power `⨂[R]^n M` in the Picard group is the `n`-th power of
-the class of `M`. -/
+/-- The class of the {lean}`n`-th tensor power $`\bigotimes[R]^n M` in the Picard group is the
+{lean}`n`-th power of the class of {lean}`M`. -/
 theorem mk_tensorPower (n : ℕ) : Pic.mk R (⨂[R]^n M) = Pic.mk R M ^ n := by
   induction n with
   | zero =>

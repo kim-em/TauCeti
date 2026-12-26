@@ -9,47 +9,55 @@ public import Mathlib.Algebra.Homology.CochainComplexOpposite
 public import TauCeti.Algebra.Homology.ReidemeisterTorsion.Componentwise.ParityFold
 public import TauCeti.RingTheory.NovikovSeries.IntegerComplex
 public import TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity torsion and the torsion of the integer complex when the index vanishes
 
-Let `D` be an index-graded matrix of Novikov series on the deck group `H`, for an index character
-`ψ : H →+ ℤ` and a deck transformation `g` whose index divides every index, with `D * D = 0`.
-Its finite based parity complex `TauCeti.NovikovSeries.parityComplex` over the Novikov series
-`Λ = Nov(R, ker ψ, N)` reads the degrees of the generators modulo two, and its integer complex
-`TauCeti.NovikovSeries.integerComplex` is the complex of the lifts of the generators to the
-covering, graded by their integer degrees. The two are exact together
-(`TauCeti.NovikovSeries.parityComplex_acyclic_iff`).
+Let $`D` be an index-graded matrix of Novikov series on the deck group $`H`, for an index character
+$`\psi`, an additive group homomorphism from $`H` to $`\mathbb{Z}` and a deck transformation $`g`
+whose index divides every index, with $`D \cdot D = 0`. Its finite based parity complex
+{name}`TauCeti.NovikovSeries.parityComplex` over the Novikov series
+$`\Lambda = \operatorname{Nov}(R, \ker \psi, N)` reads the degrees of the generators modulo two, and
+its integer complex {name}`TauCeti.NovikovSeries.integerComplex` is the complex of the lifts of the
+generators to the covering, graded by their integer degrees. The two are exact together
+({name}`TauCeti.NovikovSeries.parityComplex_acyclic_iff`).
 
-When `ψ ≠ 0` the integer complex is periodic with infinitely many nonzero terms, and has no
-Reidemeister torsion. When `ψ = 0` it is bounded: its term of degree `n` is free on the generators
-of degree `n`, and its differential is the parity matrix, which then raises the integer degrees
-by one (`TauCeti.NovikovSeries.deg_eq_add_one_of_parityMatrix_ne_zero_of_eq_zero`). This is the
-situation of a Floer–Novikov complex whose relative grading is an integer grading, and the parity
-complex is the parity fold of the integer complex (`ChainComplex.parityFold`), read in homological
-degrees through `K₋ⱼ = K^{-j}` (the restriction along `ComplexShape.embeddingDownIntUpInt`).
+When $`\psi \ne 0` the integer complex is periodic with infinitely many nonzero terms, and has no
+Reidemeister torsion. When $`\psi = 0` it is bounded: its term of degree $`n` is free on the
+generators of degree $`n`, and its differential is the parity matrix, which then raises the integer
+degrees by one ({name}`TauCeti.NovikovSeries.deg_eq_add_one_of_parityMatrix_ne_zero_of_eq_zero`).
+This is the situation of a Floer–Novikov complex whose relative grading is an integer grading, and
+the parity complex is the parity fold of the integer complex ({name}`ChainComplex.parityFold`), read
+in homological degrees through $`K_{-j} = K^{-j}` (the restriction along
+{name}`ComplexShape.embeddingDownIntUpInt`).
 
-This file compares the two torsions in a reduced Artinian `Λ`-algebra `Q`, such as the total ring
-of fractions of `Λ`. The parity torsion (`TauCeti.NovikovSeries.parityComplexTorsion`) is `ε`
-times the componentwise Reidemeister torsion of the integer complex in the bases of lifts of the
-generators, for an element `ε` of `Q` with `ε * ε = 1`
-(`TauCeti.NovikovSeries.exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion`).
-In each residue field of `Q`, `ε` is `1` or `-1`: the sign of the comparison between the torsion
-of a parity fold and the Reidemeister torsion of the folded complex
-(`ChainComplex.exists_componentwiseParityTorsion_parityFold_eq_mul`), which depends on the ranks
-of the differentials over that field. In particular the parity torsion vanishes in the same
-residue fields as the torsion of the integer complex (in the namespace `TauCeti.NovikovSeries`,
-`mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero`).
-No generator of `ψ(H)` is chosen: when `ψ = 0`, every `g` has an index dividing every index.
+This file compares the two torsions in a reduced Artinian $`\Lambda`-algebra $`Q`, such as the total
+ring of fractions of $`\Lambda`. The parity torsion
+({name}`TauCeti.NovikovSeries.parityComplexTorsion`) is $`\varepsilon` times the componentwise
+Reidemeister torsion of the integer complex in the bases of lifts of the generators, for an element
+$`\varepsilon` of $`Q` with $`\varepsilon \cdot \varepsilon = 1`
+({forward}`TauCeti.NovikovSeries.exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion`).
+In each residue field of $`Q`, $`\varepsilon` is $`1` or $`-1`: the sign of the comparison between
+the torsion of a parity fold and the Reidemeister torsion of the folded complex
+({name}`ChainComplex.exists_componentwiseParityTorsion_parityFold_eq_mul`), which depends on the
+ranks of the differentials over that field. In particular the parity torsion vanishes in the same
+residue fields as the torsion of the integer complex (in the namespace
+{name}`TauCeti.NovikovSeries`,
+{forward (full := TauCeti.NovikovSeries.mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero)}`mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero`).
+No generator of $`\psi(H)` is chosen: when $`\psi = 0`, every $`g` has an index dividing every
+index.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion`:
-  when `ψ = 0`, the parity torsion is the componentwise Reidemeister torsion of the integer
-  complex, up to an element `ε` with `ε * ε = 1`.
-* `mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero`, in the
-  namespace `TauCeti.NovikovSeries`: when `ψ = 0`, the two torsions vanish in the same residue
-  fields.
+* {forward}`TauCeti.NovikovSeries.exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion`:
+  when $`\psi = 0`, the parity torsion is the componentwise Reidemeister torsion of the integer
+  complex, up to an element $`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`.
+* {forward (full := TauCeti.NovikovSeries.mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero)}`mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero`,
+  in the namespace {name}`TauCeti.NovikovSeries`: when $`\psi = 0`, the two torsions vanish in the
+  same residue fields.
 
 ## References
 
@@ -73,13 +81,15 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} {ψ : H �
   {ι : Type v} [Fintype ι] {g : H} {deg : ι → ℤ} {D : Matrix ι ι (NovikovSeries R H N)}
   (hg : ∀ h, ψ g ∣ ψ h) (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k)) (hDD : D * D = 0)
 
-/-- When `ψ = 0`, the lifts of degree `n` of the generators are the generators of degree `n`. -/
+/-- When $`\psi = 0`, the lifts of degree {lean}`n` of the generators are the generators of degree
+{lean}`n`. -/
 private theorem dvd_sub_iff_of_eq_zero (hψ₀ : ψ = 0) {n d : ℤ} : ψ g ∣ n - d ↔ d = n := by
   rw [hψ₀, AddMonoidHom.zero_apply, zero_dvd_iff, sub_eq_zero, eq_comm]
 
-/-- When `ψ = 0`, the coefficient of the lift of `k` in the differential of the lift of `i` in the
-integer complex is the entry of the parity matrix, whatever the degrees `n` and `n'`: it vanishes
-when `n' ≠ n + 1`, since the parity matrix raises the degrees by one. -/
+/-- When $`\psi = 0`, the coefficient of the lift of {lean}`k` in the differential of the lift of
+{lean}`i` in the integer complex is the entry of the parity matrix, whatever the degrees {lean}`n`
+and {lean}`n'`: it vanishes when $`n' \ne n + 1`, since the parity matrix raises the degrees by one.
+-/
 private theorem repr_integerComplex_d_integerComplexBasis (hψ₀ : ψ = 0) (n n' : ℤ)
     (i : {i // ψ g ∣ n - deg i}) (k : {k // ψ g ∣ n' - deg k}) :
     (integerComplexBasis ψ hg hD hDD n').repr
@@ -97,8 +107,8 @@ private theorem repr_integerComplex_d_integerComplexBasis (hψ₀ : ψ = 0) (n n
   have hk := (dvd_sub_iff_of_eq_zero hψ₀).1 k.property
   omega
 
-/-- When `ψ = 0`, the generators of parity `r` are the lifts of the degrees `j` of parity `r` of
-the integer complex read homologically, the generators `i` with `deg i = -j`. -/
+/-- When $`\psi = 0`, the generators of parity {lean}`r` are the lifts of the degrees $`j` of parity
+{lean}`r` of the integer complex read homologically, the generators $`i` with $`\deg i = -j`. -/
 private def parityFoldGeneratorEquiv (hψ₀ : ψ = 0) (r : ZMod 2) :
     (Σ j : ChainComplex.parityFoldDegrees (Finset.univ.image fun i ↦ -deg i) r,
         {i // ψ g ∣ -(j : ℤ) - deg i}) ≃ {i // ((deg i : ℤ) : ZMod 2) = r} where
@@ -118,11 +128,12 @@ private def parityFoldGeneratorEquiv (hψ₀ : ψ = 0) (r : ZMod 2) :
 variable (Q : Type*) [CommRing Q] [IsArtinianRing Q] [IsReduced Q]
   [Algebra (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q]
 
-/-- **The parity torsion is the torsion of the integer complex when the index vanishes.** Let `D`
-be an index-graded matrix of Novikov series with `D * D = 0`, for the index character `ψ = 0`.
-Then its parity torsion is `ε` times the componentwise Reidemeister torsion of its integer complex,
-read homologically, in the bases of lifts of the generators, for some `ε` with `ε * ε = 1`: in each
-residue field of `Q` the two torsions agree up to sign. -/
+/-- *The parity torsion is the torsion of the integer complex when the index vanishes.* Let
+{lean}`D` be an index-graded matrix of Novikov series with $`D \cdot D = 0`, for the index character
+$`\psi = 0`. Then its parity torsion is $`\varepsilon` times the componentwise Reidemeister torsion
+of its integer complex, read homologically, in the bases of lifts of the generators, for some
+$`\varepsilon` with $`\varepsilon \cdot \varepsilon = 1`: in each residue field of {lean}`Q` the two
+torsions agree up to sign. -/
 theorem exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion (hψ₀ : ψ = 0)
     (hψ : ∀ h, Even (ψ h)) :
     ∃ ε : Q, ε * ε = 1 ∧ parityComplexTorsion ψ g deg D hg hψ hD hDD Q =
@@ -178,8 +189,8 @@ theorem exists_parityComplexTorsion_eq_mul_componentwiseReidemeisterTorsion (hψ
   -- The generator underlying `(parityFoldGeneratorEquiv hψ₀ r).symm i` is `i`, by definition.
   rfl
 
-/-- **The parity torsion and the torsion of the integer complex vanish in the same residue
-fields** when the index vanishes: over a residue field of `Q`, the parity complex is acyclic
+/-- *The parity torsion and the torsion of the integer complex vanish in the same residue
+fields* when the index vanishes: over a residue field of {lean}`Q`, the parity complex is acyclic
 exactly when the integer complex is. -/
 theorem mk_parityComplexTorsion_eq_zero_iff_mk_componentwiseReidemeisterTorsion_eq_zero
     (hψ₀ : ψ = 0) (hψ : ∀ h, Even (ψ h)) (p : MaximalSpectrum Q) :

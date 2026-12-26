@@ -7,54 +7,60 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.AdjoinRoot
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Factorial polynomials at `q = z_m (1 - u)`
+# Factorial polynomials at $`q = z_m (1 - u)`
 
-For `m ≥ 1` let `A_m(R) = R[q]/(Φ_m)` be the universal cyclotomic algebra of order `m`, with root
-`z_m`, the class of `q`. The polynomial Taylor expansion `TauCeti.polyTaylor R m` sends a polynomial
-`g` to `g(z_m (1 - u))` in `A_m(R)[u]`: it maps `g` to `A_m(R)[q]` and substitutes
-`q = z_m (1 - u)`. Its constant coefficient is the value `g(z_m)`.
+For $`m \ge 1` let $`A_m(R) = R[q]/(\Phi_m)` be the universal cyclotomic algebra of order $`m`, with
+root $`z_m`, the class of $`q`. The polynomial Taylor expansion {forward}`TauCeti.polyTaylor` of
+$`R` and $`m` sends a polynomial $`g` to $`g(z_m (1 - u))` in $`A_m(R)[u]`: it maps $`g` to
+$`A_m(R)[q]` and substitutes $`q = z_m (1 - u)`. Its constant coefficient is the value $`g(z_m)`.
 
-The factorial polynomial `P_n = (1 - q) ⋯ (1 - q ^ n)` becomes divisible by `u ^ ⌊n / m⌋`: since
-`z_m ^ m = 1`, each of its `⌊n / m⌋` factors `1 - q ^ (m a)` becomes `1 - (1 - u) ^ (m a)`, a
-multiple of `u`. This is a lower bound on the vanishing order, not its exact value.
+The factorial polynomial $`P_n = (1 - q) \cdots (1 - q^n)` becomes divisible by
+$`u^{\lfloor n / m\rfloor}`: since $`z_m^m = 1`, each of its $`\lfloor n / m\rfloor` factors
+$`1 - q^{m a}` becomes $`1 - (1 - u)^{m a}`, a multiple of $`u`. This is a lower bound on the
+vanishing order, not its exact value.
 
-At `n = m l - 1` the first surviving coefficient, of `u ^ (l - 1)`, is the integer
-`D_{m,l} = m ^ (2 l - 1) (l - 1)!`, `TauCeti.leadingTaylorFactor m l`. The factors of
-`P_{m l - 1}` fall into the `l - 1` multiples `1 - q ^ (m a)`, `1 ≤ a < l`, and `l` complete blocks
-of nonmultiples `1 - q ^ (m b + r)`, `0 ≤ b < l`, `1 ≤ r < m`. The factor `1 - (1 - u) ^ (m a)` is
-`u` times a polynomial with constant coefficient `m a`, and each block has constant coefficient
-`∏_{r = 1}^{m - 1} (1 - z_m ^ r) = m`. So the coefficient of `u ^ (l - 1)` is
-`m ^ (l - 1) (l - 1)! m ^ l`. The computation is an identity over every ring; no factor is
-cancelled.
+At $`n = m l - 1` the first surviving coefficient, of $`u^{l - 1}`, is the integer
+$`D_{m,l} = m^{2 l - 1} (l - 1)!`, {forward_lean}`TauCeti.leadingTaylorFactor m l`. The factors of
+$`P_{m l - 1}` fall into the $`l - 1` multiples $`1 - q^{m a}`, $`1 \le a < l`, and $`l` complete
+blocks of nonmultiples $`1 - q^{m b + r}`, $`0 \le b < l`, $`1 \le r < m`. The factor
+$`1 - (1 - u)^{m a}` is $`u` times a polynomial with constant coefficient $`m a`, and each block has
+constant coefficient $`\prod_{r = 1}^{m - 1} (1 - z_m^r) = m`. So the coefficient of $`u^{l - 1}` is
+$`m^{l - 1} (l - 1)! m^l`. The computation is an identity over every ring; no factor is cancelled.
 
 ## Main definitions
 
-* `TauCeti.polyTaylor R m`: the `R`-algebra map `R[q] → A_m(R)[u]`, `g ↦ g(z_m (1 - u))`.
-* `TauCeti.leadingTaylorFactor m l`: the integer `D_{m,l} = m ^ (2 l - 1) (l - 1)!`.
+* {forward}`TauCeti.polyTaylor` of $`R` and $`m`: the $`R`-algebra map $`R[q] \to A_m(R)[u]`,
+  $`g \mapsto g(z_m (1 - u))`.
+* {forward_lean}`TauCeti.leadingTaylorFactor m l`: the integer $`D_{m,l} = m^{2 l - 1} (l - 1)!`.
 
 ## Main results
 
-* `TauCeti.polyTaylor_apply`: `polyTaylor R m g` is `g` mapped to `A_m(R)[q]` with
-  `q = z_m (1 - u)` substituted.
-* `TauCeti.coeff_zero_polyTaylor`: its constant coefficient is `g(z_m)`.
-* `TauCeti.polyTaylor_map`: coefficient naturality, along the map `A_m(R) → A_m(S)` induced by a
-  ring homomorphism `R →+* S`.
-* `TauCeti.X_pow_div_dvd_polyTaylor_factorialPoly`: `u ^ ⌊n / m⌋ ∣ P_n(z_m (1 - u))`.
-* `TauCeti.leadingTaylorFactor_succ`, `TauCeti.leadingTaylorFactor_pos`: the recursion
-  `D_{m,l+1} = m ^ 2 l D_{m,l}` and positivity.
-* `TauCeti.leadingTaylorFactor_dvd_factorial_pow`: `D_{m,l}` divides `(m l)! ^ (2 l)`.
-* `TauCeti.leadingTaylorFactor_div_dvd_factorial_pow`: `D_{m,⌊N/m⌋}` divides `N! ^ (2 ⌊N/m⌋)`.
-* `TauCeti.coeff_polyTaylor_factorialPoly_mul_sub_one`: the coefficient of `u ^ (l - 1)` in
-  `P_{m l - 1}(z_m (1 - u))` is `D_{m,l}`; the lower coefficients vanish by
-  `TauCeti.coeff_polyTaylor_factorialPoly_of_lt`.
-* `TauCeti.X_pow_dvd_polyTaylor_factorialPoly_sub_leadingTaylorFactor_mul`: the same statement as
-  the congruence `P_{m l - 1}(z_m (1 - u)) ≡ D_{m,l} u ^ (l - 1) (mod u ^ l)`.
+* {forward}`TauCeti.polyTaylor_apply`: $`\operatorname{polyTaylor}(R, m, g)` is $`g` mapped to
+  $`A_m(R)[q]` with $`q = z_m (1 - u)` substituted.
+* {forward}`TauCeti.coeff_zero_polyTaylor`: its constant coefficient is $`g(z_m)`.
+* {forward}`TauCeti.polyTaylor_map`: coefficient naturality, along the map $`A_m(R) \to A_m(S)`
+  induced by a ring homomorphism from $`R` to $`S`.
+* {forward}`TauCeti.X_pow_div_dvd_polyTaylor_factorialPoly`:
+  $`u^{\lfloor n / m\rfloor} \mid P_n(z_m (1 - u))`.
+* {forward}`TauCeti.leadingTaylorFactor_succ`, {forward}`TauCeti.leadingTaylorFactor_pos`: the
+  recursion $`D_{m,l+1} = m^2 l D_{m,l}` and positivity.
+* {forward}`TauCeti.leadingTaylorFactor_dvd_factorial_pow`: $`D_{m,l}` divides $`(m l)!^{2 l}`.
+* {forward}`TauCeti.leadingTaylorFactor_div_dvd_factorial_pow`: $`D_{m,\lfloor N/m\rfloor}` divides
+  $`N!^{2 \lfloor N/m\rfloor}`.
+* {forward}`TauCeti.coeff_polyTaylor_factorialPoly_mul_sub_one`: the coefficient of $`u^{l - 1}` in
+  $`P_{m l - 1}(z_m (1 - u))` is $`D_{m,l}`; the lower coefficients vanish by
+  {forward}`TauCeti.coeff_polyTaylor_factorialPoly_of_lt`.
+* {forward}`TauCeti.X_pow_dvd_polyTaylor_factorialPoly_sub_leadingTaylorFactor_mul`: the same
+  statement as the congruence $`P_{m l - 1}(z_m (1 - u)) \equiv D_{m,l} u^{l - 1} \pmod{u^l}`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, (310)–(311) and the calculation following (310), p. 61.
 -/
 
@@ -68,8 +74,8 @@ section PolyTaylor
 
 variable (R : Type*) [CommRing R] (m : ℕ)
 
-/-- The polynomial Taylor expansion at order `m`, `g ↦ g(z_m (1 - u))` in `A_m(R)[u]`, where
-`A_m(R) = R[q]/(Φ_m)` and `z_m` is its root. -/
+/-- The polynomial Taylor expansion at order {lean}`m`, $`g \mapsto g(z_m (1 - u))` in $`A_m(R)[u]`,
+where $`A_m(R) = R[q]/(\Phi_m)` and $`z_m` is its root. -/
 noncomputable def polyTaylor : R[X] →ₐ[R] (AdjoinRoot (cyclotomic m R))[X] :=
   aeval (C (AdjoinRoot.root (cyclotomic m R)) * (1 - X))
 
@@ -79,23 +85,23 @@ theorem polyTaylor_X : polyTaylor R m X = C (AdjoinRoot.root (cyclotomic m R)) *
 
 variable {R m}
 
-/-- `polyTaylor R m g` maps `g` to `A_m(R)[q]` and substitutes `q = z_m (1 - u)`. -/
+/-- {lean}`polyTaylor R m g` maps {lean}`g` to $`A_m(R)[q]` and substitutes $`q = z_m (1 - u)`. -/
 theorem polyTaylor_apply (g : R[X]) :
     polyTaylor R m g = (g.map (algebraMap R (AdjoinRoot (cyclotomic m R)))).comp
       (C (AdjoinRoot.root (cyclotomic m R)) * (1 - X)) := by
   rw [polyTaylor, comp_eq_aeval, aeval_map_algebraMap]
 
-/-- The constant coefficient of `g(z_m (1 - u))` is the value `g(z_m)`, the class of `g` in
-`A_m(R)`. -/
+/-- The constant coefficient of $`g(z_m (1 - u))` is the value $`g(z_m)`, the class of {lean}`g` in
+$`A_m(R)`. -/
 @[simp]
 theorem coeff_zero_polyTaylor (g : R[X]) :
     (polyTaylor R m g).coeff 0 = AdjoinRoot.mk (cyclotomic m R) g := by
   rw [coeff_zero_eq_eval_zero, polyTaylor_apply, eval_comp, eval_map_algebraMap]
   simp
 
-/-- **Coefficient naturality.** For `φ : R →+* S`, the polynomial Taylor expansion over `S` of the
-coefficient change of `g` is the coefficient change of that of `g`, along the map
-`A_m(R) → A_m(S)` induced by `φ`. -/
+/-- *Coefficient naturality.* For {lean}`φ : R →+* S`, the polynomial Taylor expansion over
+{lean}`S` of the coefficient change of {lean}`g` is the coefficient change of that of {lean}`g`,
+along the map $`A_m(R) \to A_m(S)` induced by {lean}`φ`. -/
 theorem polyTaylor_map {S : Type*} [CommRing S] (φ : R →+* S) (g : R[X]) :
     polyTaylor S m (g.map φ) =
       (polyTaylor R m g).map (AdjoinRoot.map φ _ _ (map_cyclotomic m φ).symm.dvd) := by
@@ -107,8 +113,8 @@ theorem polyTaylor_map {S : Type*} [CommRing S] (φ : R →+* S) (g : R[X]) :
     · simp [polyTaylor]
   exact congr($h g)
 
-/-- At `q = z_m (1 - u)` the factor `1 - q ^ (m a)` becomes `1 - (1 - u) ^ (m a)`, since
-`z_m ^ m = 1`; it is `u ∑_{i < m a} (1 - u) ^ i`. -/
+/-- At $`q = z_m (1 - u)` the factor $`1 - q^{m a}` becomes $`1 - (1 - u)^{m a}`, since
+$`z_m^m = 1`; it is $`u \sum_{i < m a} (1 - u)^i`. -/
 theorem polyTaylor_one_sub_X_pow_mul (a : ℕ) :
     polyTaylor R m (1 - X ^ (m * a)) = X * ∑ i ∈ range (m * a), (1 - X) ^ i := by
   have hz : C (AdjoinRoot.root (cyclotomic m R)) ^ (m * a) = 1 := by
@@ -116,10 +122,11 @@ theorem polyTaylor_one_sub_X_pow_mul (a : ℕ) :
   simp only [map_sub, map_one, map_pow, polyTaylor_X, mul_pow, hz, one_mul]
   rw [← mul_neg_geom_sum, sub_sub_cancel]
 
-/-- **Vanishing order.** `u ^ ⌊n / m⌋` divides `P_n(z_m (1 - u))`: by
-`X_sub_C_pow_dvd_factorialPoly`, `(q - z_m) ^ ⌊n / m⌋` divides `P_n`, and `q - z_m` becomes
-`-z_m u`. This is a lower bound on the vanishing order: at `m = 1`, `P_2(1 - u) = 2 u ^ 2 - u ^ 3`,
-and over `ZMod 2` its leading integer `2` vanishes, so `u ^ 3` divides it. -/
+/-- *Vanishing order.* $`u^{\lfloor n / m\rfloor}` divides $`P_n(z_m (1 - u))`: by
+{name}`X_sub_C_pow_dvd_factorialPoly`, $`(q - z_m)^{\lfloor n / m\rfloor}` divides $`P_n`, and
+$`q - z_m` becomes $`-z_m u`. This is a lower bound on the vanishing order: at $`m = 1`,
+$`P_2(1 - u) = 2 u^2 - u^3`, and over {lean}`ZMod 2` its leading integer $`2` vanishes, so $`u^3`
+divides it. -/
 theorem X_pow_div_dvd_polyTaylor_factorialPoly (n : ℕ) :
     X ^ (n / m) ∣ polyTaylor R m (factorialPoly R n) := by
   rcases m.eq_zero_or_pos with rfl | hm
@@ -133,7 +140,7 @@ theorem X_pow_div_dvd_polyTaylor_factorialPoly (n : ℕ) :
   refine (Dvd.intro_left ((-C (AdjoinRoot.root (cyclotomic m R))) ^ (n / m)) ?_).trans h
   ring
 
-/-- The coefficients of `u ^ k`, `k < ⌊n / m⌋`, of `P_n(z_m (1 - u))` vanish. -/
+/-- The coefficients of $`u^k`, $`k < \lfloor n / m\rfloor`, of $`P_n(z_m (1 - u))` vanish. -/
 theorem coeff_polyTaylor_factorialPoly_of_lt {n k : ℕ} (hk : k < n / m) :
     (polyTaylor R m (factorialPoly R n)).coeff k = 0 :=
   X_pow_dvd_iff.1 (X_pow_div_dvd_polyTaylor_factorialPoly n) k hk
@@ -142,8 +149,8 @@ end PolyTaylor
 
 section LeadingCoefficient
 
-/-- The leading factorial Taylor factor `D_{m,l} = m ^ (2 l - 1) (l - 1)!`, for positive `m` and
-`l`. At `l = 0` the formula gives `1` (`leadingTaylorFactor_zero`). -/
+/-- The leading factorial Taylor factor $`D_{m,l} = m^{2 l - 1} (l - 1)!`, for positive {lean}`m`
+and {lean}`l`. At $`l = 0` the formula gives $`1` ({forward}`leadingTaylorFactor_zero`). -/
 def leadingTaylorFactor (m l : ℕ) : ℕ :=
   m ^ (2 * l - 1) * (l - 1).factorial
 
@@ -159,7 +166,7 @@ theorem leadingTaylorFactor_zero (m : ℕ) : leadingTaylorFactor m 0 = 1 := by
 theorem leadingTaylorFactor_one (m : ℕ) : leadingTaylorFactor m 1 = m := by
   simp [leadingTaylorFactor_def]
 
-/-- The recursion `D_{m,l+1} = m ^ 2 l D_{m,l}` for `l ≠ 0`. -/
+/-- The recursion $`D_{m,l+1} = m^2 l D_{m,l}` for $`l \ne 0`. -/
 theorem leadingTaylorFactor_succ (m : ℕ) {l : ℕ} (hl : l ≠ 0) :
     leadingTaylorFactor m (l + 1) = m ^ 2 * l * leadingTaylorFactor m l := by
   obtain ⟨l, rfl⟩ := Nat.exists_eq_add_one_of_ne_zero hl
@@ -170,8 +177,8 @@ theorem leadingTaylorFactor_succ (m : ℕ) {l : ℕ} (hl : l ≠ 0) :
 theorem leadingTaylorFactor_pos {m : ℕ} (hm : 0 < m) (l : ℕ) : 0 < leadingTaylorFactor m l :=
   Nat.mul_pos (pow_pos hm _) (Nat.factorial_pos _)
 
-/-- `D_{m,l}` divides `(m l)! ^ (2 l)`, as `m` and `(l - 1)!` divide `(m l)!` for `m ≥ 1`. So
-`D_{m,l}` is not a zero divisor of a ring in which `(m l)!` is not one. -/
+/-- $`D_{m,l}` divides $`(m l)!^{2 l}`, as {lean}`m` and $`(l - 1)!` divide $`(m l)!` for
+$`m \ge 1`. So $`D_{m,l}` is not a zero divisor of a ring in which $`(m l)!` is not one. -/
 theorem leadingTaylorFactor_dvd_factorial_pow {m : ℕ} (hm : 0 < m) (l : ℕ) :
     leadingTaylorFactor m l ∣ (m * l).factorial ^ (2 * l) := by
   rcases l.eq_zero_or_pos with rfl | hl
@@ -180,7 +187,7 @@ theorem leadingTaylorFactor_dvd_factorial_pow {m : ℕ} (hm : 0 < m) (l : ℕ) :
   exact mul_dvd_mul (pow_dvd_pow_of_dvd (Nat.dvd_factorial hm (Nat.le_mul_of_pos_right m hl)) _)
     (Nat.factorial_dvd_factorial ((Nat.sub_le l 1).trans (Nat.le_mul_of_pos_left l hm)))
 
-/-- `D_{m,⌊N/m⌋}` divides `N! ^ (2 ⌊N/m⌋)`. -/
+/-- $`D_{m,\lfloor N/m\rfloor}` divides $`N!^{2 \lfloor N/m\rfloor}`. -/
 theorem leadingTaylorFactor_div_dvd_factorial_pow (m N : ℕ) :
     leadingTaylorFactor m (N / m) ∣ N.factorial ^ (2 * (N / m)) := by
   rcases m.eq_zero_or_pos with rfl | hm
@@ -190,11 +197,11 @@ theorem leadingTaylorFactor_div_dvd_factorial_pow (m N : ℕ) :
 
 variable {R : Type*} [CommRing R]
 
-/-- The block form of the leading coefficient: for `m = M + 1`, `P_{m L + M}(z_m (1 - u))` is
-`u ^ L` times a polynomial with constant coefficient `D_{m,L+1}`. Passing from `L` to `L + 1`
-multiplies by the `m` factors `1 - q ^ (m (L + 1) + i)`, `i < m`. The factor at `i = 0` is `u` times
-a polynomial with constant coefficient `m (L + 1)`, and the others have constant coefficients
-`1 - z_m ^ i`, whose product is `m`. -/
+/-- The block form of the leading coefficient: for $`m = M + 1`, $`P_{m L + M}(z_m (1 - u))` is
+$`u^L` times a polynomial with constant coefficient $`D_{m,L+1}`. Passing from {lean}`L` to $`L + 1`
+multiplies by the $`m` factors $`1 - q^{m (L + 1) + i}`, $`i < m`. The factor at $`i = 0` is $`u`
+times a polynomial with constant coefficient $`m(L + 1)`, and the others have constant coefficients
+$`1 - z_m^i`, whose product is $`m`. -/
 private theorem exists_polyTaylor_factorialPoly_eq_X_pow_mul (M L : ℕ) :
     ∃ S : (AdjoinRoot (cyclotomic (M + 1) R))[X],
       polyTaylor R (M + 1) (factorialPoly R ((M + 1) * L + M)) = X ^ L * S ∧
@@ -235,8 +242,8 @@ private theorem exists_polyTaylor_factorialPoly_eq_X_pow_mul (M L : ℕ) :
       push_cast
       ring
 
-/-- `P_{m l - 1}(z_m (1 - u))` is `u ^ (l - 1)` times a polynomial with constant coefficient
-`D_{m,l}`. For `m = 0` the algebra `A_0(R)` is zero, and for `l = 0` both sides are `1`. -/
+/-- $`P_{m l - 1}(z_m (1 - u))` is $`u^{l - 1}` times a polynomial with constant coefficient
+$`D_{m,l}`. For $`m = 0` the algebra $`A_0(R)` is zero, and for $`l = 0` both sides are $`1`. -/
 theorem exists_polyTaylor_factorialPoly_mul_sub_one_eq_X_pow_mul (m l : ℕ) :
     ∃ S : (AdjoinRoot (cyclotomic m R))[X],
       polyTaylor R m (factorialPoly R (m * l - 1)) = X ^ (l - 1) * S ∧
@@ -249,16 +256,17 @@ theorem exists_polyTaylor_factorialPoly_mul_sub_one_eq_X_pow_mul (m l : ℕ) :
   rw [show (M + 1) * (L + 1) - 1 = (M + 1) * L + M by ring_nf; omega, Nat.add_sub_cancel]
   exact exists_polyTaylor_factorialPoly_eq_X_pow_mul M L
 
-/-- **The leading factorial Taylor coefficient.** The coefficient of `u ^ (l - 1)` in
-`P_{m l - 1}(z_m (1 - u))` is `D_{m,l} = m ^ (2 l - 1) (l - 1)!`. The lower coefficients vanish by
-`coeff_polyTaylor_factorialPoly_of_lt`, since `⌊(m l - 1) / m⌋ = l - 1` for `m ≥ 1`. -/
+/-- *The leading factorial Taylor coefficient.* The coefficient of $`u^{l - 1}` in
+$`P_{m l - 1}(z_m (1 - u))` is $`D_{m,l} = m^{2 l - 1} (l - 1)!`. The lower coefficients vanish by
+{name}`coeff_polyTaylor_factorialPoly_of_lt`, since $`\lfloor(m l - 1) / m\rfloor = l - 1` for
+$`m \ge 1`. -/
 theorem coeff_polyTaylor_factorialPoly_mul_sub_one (m l : ℕ) :
     (polyTaylor R m (factorialPoly R (m * l - 1))).coeff (l - 1) = leadingTaylorFactor m l := by
   obtain ⟨S, hS, hS0⟩ := exists_polyTaylor_factorialPoly_mul_sub_one_eq_X_pow_mul (R := R) m l
   rw [hS, coeff_X_pow_mul', ite_eq_left le_rfl, Nat.sub_self, hS0]
 
-/-- **The leading factorial Taylor coefficient, as a congruence.**
-`P_{m l - 1}(z_m (1 - u)) ≡ D_{m,l} u ^ (l - 1) (mod u ^ l)`. -/
+/-- *The leading factorial Taylor coefficient, as a congruence.*
+$`P_{m l - 1}(z_m (1 - u)) \equiv D_{m,l} u^{l - 1} \pmod{u^l}`. -/
 theorem X_pow_dvd_polyTaylor_factorialPoly_sub_leadingTaylorFactor_mul (m l : ℕ) :
     X ^ l ∣ polyTaylor R m (factorialPoly R (m * l - 1)) -
       (leadingTaylorFactor m l : (AdjoinRoot (cyclotomic m R))[X]) * X ^ (l - 1) := by

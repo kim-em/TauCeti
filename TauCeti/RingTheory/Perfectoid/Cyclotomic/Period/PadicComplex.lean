@@ -12,38 +12,49 @@ public import TauCeti.RingTheory.Perfectoid.Cyclotomic.RootSystem
 public import TauCeti.RingTheory.Perfectoid.Padic
 
 import TauCeti.NumberTheory.Padics.Complex.Huber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `(𝓞_ℂ_[p], ℂ_[p])` as a period ring pair
+# $`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` as a period ring pair
 
-For every prime `p`, the ring of integers `𝓞_ℂ_[p]` of `ℂ_[p]` is `p`-adically complete and
-absolutely integrally closed, so its tilt `PreTilt 𝓞_ℂ_[p] p` contains a primitive root system `ε`.
-With the `W(PreTilt 𝓞_ℂ_[p] p)`-algebra structure given by Fontaine's map `θ`, the pair
-`(𝓞_ℂ_[p], ℂ_[p])` satisfies `TauCeti.Perfectoid.IsPeriodRingPair`. The cyclotomic period `ξ`
-associated to any such system generates the kernel of `θ`.
+For every prime $`p`, the ring of integers $`{\mathcal{O}_{\mathbb{C}}}_p` of $`\mathbb{C}_p` is
+$`p`-adically complete and absolutely integrally closed, so its tilt
+$`\operatorname{PreTilt}({\mathcal{O}_{\mathbb{C}}}_p, p)` contains a primitive root system
+$`\varepsilon`. With the $`W(\operatorname{PreTilt}({\mathcal{O}_{\mathbb{C}}}_p, p))`-algebra
+structure given by Fontaine's map $`\theta`, the pair
+$`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` satisfies
+{name}`TauCeti.Perfectoid.IsPeriodRingPair`. The cyclotomic period $`\xi` associated to any such
+system generates the kernel of $`\theta`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsPeriodRingPair.exists_padicComplex`: the concrete `(𝓞_ℂ_[p], ℂ_[p])`
-  period ring pair witness for every prime `p`.
-* `TauCeti.PadicComplexInt.ker_fontaineTheta_eq_span_xi`: the cyclotomic `ξ` generates the kernel
-  of `θ`.
+* {forward}`TauCeti.Perfectoid.IsPeriodRingPair.exists_padicComplex`: the concrete
+  $`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` period ring pair witness for every prime $`p`.
+* {forward}`TauCeti.PadicComplexInt.ker_fontaineTheta_eq_span_xi`: the cyclotomic $`\xi` generates
+  the kernel of $`\theta`.
 
 ## Provenance
 
-Adapted from `New.Variety.isPeriodRingPair_OC` in
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted from the source's period ring pair theorem for $`{\mathcal{O}_{\mathbb{C}}}_p` in
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] of grh-lean
+(<https://github.com/lsernau/grh-lean>, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
 
 namespace TauCeti.Perfectoid.IsPeriodRingPair
 
-/-- The concrete `(𝓞_ℂ_[p], ℂ_[p])` period ring pair witness: for every prime `p`, when
-`𝓞_ℂ_[p]` is equipped with Fontaine's map `WittVector.fontaineTheta 𝓞_ℂ_[p] p`, there exists
-`ε : PreTilt 𝓞_ℂ_[p] p` such that `(𝓞_ℂ_[p], ℂ_[p])` satisfies `IsPeriodRingPair`. -/
+/-- The concrete $`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` period ring pair witness: for every
+prime {lean}`p`, when $`{\mathcal{O}_{\mathbb{C}}}_p` is equipped with Fontaine's map
+{lean}`WittVector.fontaineTheta 𝓞_ℂ_[p] p`, there exists $`\varepsilon` in {lean}`PreTilt 𝓞_ℂ_[p] p`
+such that $`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` satisfies {name}`IsPeriodRingPair`. -/
 theorem exists_padicComplex (p : ℕ) [Fact p.Prime]
     [Algebra (WittVector p (PreTilt 𝓞_ℂ_[p] p)) 𝓞_ℂ_[p]]
     (hθ : algebraMap (WittVector p (PreTilt 𝓞_ℂ_[p] p)) 𝓞_ℂ_[p] =
@@ -61,8 +72,8 @@ open TauCeti.Perfectoid
 
 variable {p : ℕ} [Fact p.Prime]
 
-/-- For a primitive compatible system of roots of unity in `𝓞_ℂ_[p]`, the cyclotomic
-period `ξ` generates Fontaine's kernel. -/
+/-- For a primitive compatible system of roots of unity in $`{\mathcal{O}_{\mathbb{C}}}_p`, the
+cyclotomic period $`\xi` generates Fontaine's kernel. -/
 theorem ker_fontaineTheta_eq_span_xi {ε : PreTilt 𝓞_ℂ_[p] p}
     (hε : ε.IsPrimitiveRootSystem) :
     RingHom.ker (WittVector.fontaineTheta 𝓞_ℂ_[p] p) = Ideal.span {xi p ε} := by

@@ -8,24 +8,27 @@ module
 public import Mathlib.FieldTheory.Perfect
 public import Mathlib.RingTheory.Localization.Defs
 import TauCeti.RingTheory.Perfect.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Localizations of perfect rings
 
-A localization `S` of a perfect ring `R` of exponential characteristic `p` is perfect. The `p`-th
-power map of `S` is injective because an element of `R` killing a `p`-th power `b ^ p` kills `b`,
-and it is surjective because, for `x ∈ R` and a denominator `s`, the fraction
-`x / s = x s ^ (p - 1) / s ^ p` is the `p`-th power of `(x s ^ (p - 1)) ^ (1 / p) / s`. No
-saturation of the submonoid is needed, and `S` may be the zero ring.
+A localization $`S` of a perfect ring $`R` of exponential characteristic $`p` is perfect. The
+$`p`-th power map of $`S` is injective because an element of $`R` killing a $`p`-th power $`b^p`
+kills $`b`, and it is surjective because, for $`x \in R` and a denominator $`s`, the fraction
+$`x / s = x s^{p - 1} / s^p` is the $`p`-th power of $`(x s^{p - 1})^{1 / p} / s`. No saturation of
+the submonoid is needed, and $`S` may be the zero ring.
 
 ## Main results
 
-* `IsLocalization.perfectRing`: a localization of a perfect ring is perfect.
+* {forward}`IsLocalization.perfectRing`: a localization of a perfect ring is perfect.
 -/
 
 public section
 
-/-- A localization of a perfect ring of exponential characteristic `p` is perfect. -/
+/-- A localization of a perfect ring of exponential characteristic {lean}`p` is perfect. -/
 theorem IsLocalization.perfectRing {R : Type*} [CommRing R] (p : ℕ) [ExpChar R p]
     [PerfectRing R p] (M : Submonoid R) (S : Type*) [CommRing S] [Algebra R S]
     [IsLocalization M S] : PerfectRing S p := by

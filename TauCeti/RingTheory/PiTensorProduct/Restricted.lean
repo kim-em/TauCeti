@@ -9,51 +9,60 @@ public import Mathlib.Algebra.Colimit.DirectLimit
 public import TauCeti.Algebra.Group.Idempotent
 public import TauCeti.LinearAlgebra.PiTensorProduct.Restricted
 public import TauCeti.RingTheory.PiTensorProduct.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restricted tensor products of algebras stabilized by idempotents
 
-Let `A i` be nonunital, not necessarily associative, algebras over a commutative semiring `R`,
-indexed by a possibly infinite type `ι`, and `e i ∈ A i` idempotents. Adjoining the idempotents at
-the places of `T \ S` is multiplicative, `(x ⊗ e) (y ⊗ e) = x y ⊗ e e = x y ⊗ e`, because the
-`e i` are idempotent (they need not be units), so the transition maps
-`TauCeti.RestrictedTensor.stageMap R e` of the restricted tensor product are morphisms of nonunital
-algebras between the finite tensor products `⨂_{i ∈ S} A i`. Their direct limit
-`TauCeti.RestrictedTensorAlgebra R A e he` is a nonunital `R`-algebra, the **restricted tensor
-product of the `A i` stabilized by the `e i`**: the product of two elements is computed at a common
-finite stage (`TauCeti.RestrictedTensorAlgebra.ofFinite_mul_ofFinite`), where pure tensors multiply
-factorwise (`TauCeti.RestrictedTensorAlgebra.ofFinite_tprod_mul_ofFinite_tprod`,
-`TauCeti.RestrictedTensorAlgebra.tprod_mul_tprod`). As a module it is
-the restricted tensor product `TauCeti.RestrictedTensor R A e`
-(`TauCeti.RestrictedTensorAlgebra.linearEquiv`). Morphisms of nonunital algebras out of it
+Let $`A_i` be nonunital, not necessarily associative, algebras over a commutative semiring $`R`,
+indexed by a possibly infinite type $`\iota`, and $`e i \in A i` idempotents. Adjoining the
+idempotents at the places of $`T \setminus S` is multiplicative,
+$`(x \otimes e) (y \otimes e) = x y \otimes e e = x y \otimes e`, because the $`e_i` are idempotent
+(they need not be units), so the transition maps {name}`TauCeti.RestrictedTensor.stageMap` applied
+to $`R` and $`e` of the restricted tensor product are morphisms of nonunital algebras between the
+finite tensor products $`\bigotimes_{i \in S} A_i`. Their direct limit
+{forward}`TauCeti.RestrictedTensorAlgebra` applied to $`R`, $`A`, $`e` and the idempotency proof he
+is a nonunital $`R`-algebra, the *restricted tensor product of the $`A_i` stabilized by the $`e_i`*:
+the product of two elements is computed at a common finite stage
+({forward}`TauCeti.RestrictedTensorAlgebra.ofFinite_mul_ofFinite`), where pure tensors multiply
+factorwise ({forward}`TauCeti.RestrictedTensorAlgebra.ofFinite_tprod_mul_ofFinite_tprod`,
+{forward}`TauCeti.RestrictedTensorAlgebra.tprod_mul_tprod`). As a module it is the restricted tensor
+product {name}`TauCeti.RestrictedTensor` applied to $`R`, $`A` and $`e`
+({forward}`TauCeti.RestrictedTensorAlgebra.linearEquiv`). Morphisms of nonunital algebras out of it
 correspond to compatible morphisms out of the finite stages
-(`TauCeti.RestrictedTensorAlgebra.lift`). When the `A i` are associative, so is the product.
+({forward}`TauCeti.RestrictedTensorAlgebra.lift`). When the $`A_i` are associative, so is the
+product.
 
 ## Main definitions
 
-* `TauCeti.RestrictedTensor.stageNonUnitalAlgHom`: the transition map as a morphism of nonunital
-  algebras.
-* `TauCeti.RestrictedTensorAlgebra R A e he`: the restricted tensor product algebra.
-* `TauCeti.RestrictedTensorAlgebra.ofFinite`: the inclusion of a finite stage.
-* `TauCeti.RestrictedTensorAlgebra.tprod`: restricted pure tensors.
-* `TauCeti.RestrictedTensorAlgebra.lift`: the universal property.
-* `TauCeti.RestrictedTensorAlgebra.linearEquiv`: the identification with
-  `TauCeti.RestrictedTensor R A e` as modules.
+* {forward}`TauCeti.RestrictedTensor.stageNonUnitalAlgHom`: the transition map as a morphism of
+  nonunital algebras.
+* {forward}`TauCeti.RestrictedTensorAlgebra` applied to $`R`, $`A`, $`e` and $`he`: the restricted
+  tensor product algebra.
+* {forward}`TauCeti.RestrictedTensorAlgebra.ofFinite`: the inclusion of a finite stage.
+* {forward}`TauCeti.RestrictedTensorAlgebra.tprod`: restricted pure tensors.
+* {forward}`TauCeti.RestrictedTensorAlgebra.lift`: the universal property.
+* {forward}`TauCeti.RestrictedTensorAlgebra.linearEquiv`: the identification with
+  {name}`TauCeti.RestrictedTensor` applied to $`R`, $`A` and $`e` as modules.
 
 ## Main results
 
-* `TauCeti.RestrictedTensor.stageMap_mul`: adjoining idempotents is multiplicative.
-* `TauCeti.RestrictedTensorAlgebra.ofFinite_mul_ofFinite`: products are computed at a common finite
-  stage.
-* `TauCeti.RestrictedTensorAlgebra.ofFinite_eq_ofFinite_iff`: equality is detected at a common
-  finite stage.
-* `TauCeti.RestrictedTensorAlgebra.linearEquiv_ofFinite`: the identification on finite stages.
-* `TauCeti.RestrictedTensorAlgebra.tprod_mul_tprod`: restricted pure tensors multiply factorwise.
+* {forward}`TauCeti.RestrictedTensor.stageMap_mul`: adjoining idempotents is multiplicative.
+* {forward}`TauCeti.RestrictedTensorAlgebra.ofFinite_mul_ofFinite`: products are computed at a
+  common finite stage.
+* {forward}`TauCeti.RestrictedTensorAlgebra.ofFinite_eq_ofFinite_iff`: equality is detected at a
+  common finite stage.
+* {forward}`TauCeti.RestrictedTensorAlgebra.linearEquiv_ofFinite`: the identification on finite
+  stages.
+* {forward}`TauCeti.RestrictedTensorAlgebra.tprod_mul_tprod`: restricted pure tensors multiply
+  factorwise.
 
 ## References
 
-* D. Flath, *Decomposition of representations into tensor products*, in *Automorphic forms,
-  representations and L-functions*, Proc. Sympos. Pure Math. **33**, Part 1 (1979), §2.
+* D. Flath, _Decomposition of representations into tensor products_, in *Automorphic forms,
+  representations and L-functions*, Proc. Sympos. Pure Math. *33*, Part 1 (1979), §2.
 -/
 
 public noncomputable section
@@ -70,8 +79,8 @@ namespace RestrictedTensor
 
 variable {R A e}
 
-/-- **Adjoining idempotents is multiplicative.** If every `e i` is idempotent, the transition map
-adjoining the `e i` at the places of `T \ S` preserves products. -/
+/-- *Adjoining idempotents is multiplicative.* If every $`e_i` is idempotent, the transition map
+adjoining the $`e_i` at the places of {lean}`T \ S` preserves products. -/
 theorem stageMap_mul (he : ∀ i, IsIdempotentElem (e i)) {S T : Finset ι} (h : S ⊆ T)
     (x y : ⨂[R] i : S, A i) :
     stageMap R e h (x * y) = stageMap R e h x * stageMap R e h y := by
@@ -103,7 +112,7 @@ theorem coe_stageNonUnitalAlgHom (he : ∀ i, IsIdempotentElem (e i)) {S T : Fin
     (h : S ⊆ T) : ⇑(stageNonUnitalAlgHom R e he h) = stageMap R e h :=
   (rfl)
 
-/-- The finite tensor products of the `A i`, with the transition maps adjoining idempotents, form
+/-- The finite tensor products of the $`A_i`, with the transition maps adjoining idempotents, form
 a directed system of nonunital algebras. -/
 instance directedSystemStageNonUnitalAlgHom (he : ∀ i, IsIdempotentElem (e i)) :
     DirectedSystem (fun S : Finset ι ↦ ⨂[R] i : S, A i)
@@ -119,10 +128,10 @@ end RestrictedTensor
 
 open RestrictedTensor
 
-/-- The **restricted tensor product of algebras stabilized by idempotents**: the direct limit, over
-finite sets `S` of indices, of the algebras `⨂_{i ∈ S} A i` along the multiplicative maps adjoining
-the idempotents `e i`. It is reducible to the direct limit, whose algebraic structure it
-inherits. -/
+/-- The *restricted tensor product of algebras stabilized by idempotents*: the direct limit, over
+finite sets $`S` of indices, of the algebras $`\bigotimes_{i \in S} A_i` along the multiplicative
+maps adjoining the idempotents $`e_i`. It is reducible to the direct limit, whose algebraic
+structure it inherits. -/
 abbrev RestrictedTensorAlgebra (he : ∀ i, IsIdempotentElem (e i)) : Type _ :=
   DirectLimit (fun S : Finset ι ↦ ⨂[R] i : S, A i) fun _ _ h ↦ stageNonUnitalAlgHom R e he h
 
@@ -130,7 +139,7 @@ namespace RestrictedTensorAlgebra
 
 variable {R A e} (he : ∀ i, IsIdempotentElem (e i))
 
-/-- The inclusion of the finite stage `S`, a morphism of nonunital algebras. -/
+/-- The inclusion of the finite stage {lean}`S`, a morphism of nonunital algebras. -/
 def ofFinite (S : Finset ι) : (⨂[R] i : S, A i) →ₙₐ[R] RestrictedTensorAlgebra R A e he :=
   DirectLimit.NonUnitalAlgebra.of (fun S : Finset ι ↦ ⨂[R] i : S, A i)
     (fun _ _ h ↦ stageNonUnitalAlgHom R e he h) S
@@ -157,7 +166,7 @@ theorem exists_ofFinite (z : RestrictedTensorAlgebra R A e he) :
   DirectLimit.induction (C := fun z ↦ ∃ (S : Finset ι) (x : ⨂[R] i : S, A i), ofFinite he S x = z)
     _ (fun S x ↦ ⟨S, x, rfl⟩) z
 
-/-- **Products are computed at a common finite stage.** -/
+/-- *Products are computed at a common finite stage.* -/
 theorem ofFinite_mul_ofFinite {S T : Finset ι} (x : ⨂[R] i : S, A i) (y : ⨂[R] i : T, A i) :
     ofFinite he S x * ofFinite he T y =
       ofFinite he (S ∪ T)
@@ -173,7 +182,7 @@ theorem ofFinite_tprod_mul_ofFinite_tprod (S : Finset ι) (f g : ∀ i : S, A i)
 
 variable (he) in
 /-- As a module, the restricted tensor product algebra is the restricted tensor product of the
-`A i` with reference vectors `e i`. -/
+$`A_i` with reference vectors $`e_i`. -/
 def linearEquiv : RestrictedTensorAlgebra R A e he ≃ₗ[R] RestrictedTensor R A e :=
   LinearEquiv.ofLinearMap
     (DirectLimit.Module.lift R (Finset ι) _ _ (fun S ↦ RestrictedTensor.ofFinite R A e S)
@@ -210,8 +219,9 @@ theorem ofFinite_eq_ofFinite_iff {S T : Finset ι} (x : ⨂[R] i : S, A i) (y : 
     RestrictedTensor.ofFinite_eq_ofFinite_iff]
 
 variable (R he) in
-/-- The restricted pure tensor `⨂ₜ f` of a family `f` equal to the idempotents `e` at all but
-finitely many places, computed at the finite stage of the places where `f` differs from `e`. -/
+/-- The restricted pure tensor {lean}`⨂ₜ[R] i, f i` of a family {lean}`f` equal to the idempotents
+{lean}`e` at all but finitely many places, computed at the finite stage of the places where
+{lean}`f` differs from {lean}`e`. -/
 def tprod (f : ∀ i, A i) (hf : {i | f i ≠ e i}.Finite) : RestrictedTensorAlgebra R A e he :=
   ofFinite he hf.toFinset (⨂ₜ[R] i, f i)
 
@@ -234,7 +244,8 @@ theorem tprod_eq_ofFinite (f : ∀ i, A i) (hf : {i | f i ≠ e i}.Finite) (S : 
   rw [← linearEquiv_symm_tprod, RestrictedTensor.tprod_eq_ofFinite f hf S hS,
     linearEquiv_symm_ofFinite]
 
-/-- **Restricted pure tensors multiply factorwise**: `(⨂ f i) (⨂ g i) = ⨂ f i g i`. -/
+/-- *Restricted pure tensors multiply factorwise*:
+$`(\bigotimes f i) (\bigotimes g i) = \bigotimes f i g i`. -/
 @[simp]
 theorem tprod_mul_tprod (f g : ∀ i, A i) (hf : {i | f i ≠ e i}.Finite)
     (hg : {i | g i ≠ e i}.Finite) :

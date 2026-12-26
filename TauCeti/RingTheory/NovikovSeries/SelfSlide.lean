@@ -8,63 +8,66 @@ module
 public import TauCeti.GroupTheory.SelfSlide.CyclicQuotient
 public import TauCeti.RingTheory.NovikovSeries.Norm
 import TauCeti.RingTheory.NovikovSeries.Grading
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Logarithmic norm elimination for self-slides
 
-A self-slide is a handle slide from a critical point to a translate of itself by a deck
-class `h`. On an acyclic component, invariance of the product `τ * ζ` across such an event
-reduces to showing that a principal unit is `1`. This unit is the product of the chain-torsion
-and zeta change factors, namely the post-to-pre ratio of `τ * ζ`. Cyclic covers detect its
-logarithmic coefficients: in the cover associated to `(f.castZMod (d * k)).ker`, where
-`f h = d > 0`, lifted slides whose lift-index differences are not divisible by `k` connect
-distinct critical points. The elimination theorems take the resulting norm comparisons as
-cutoff hypotheses.
+A self-slide is a handle slide from a critical point to a translate of itself by a deck class $`h`.
+On an acyclic component, invariance of the product $`\tau \cdot \zeta` across such an event reduces
+to showing that a principal unit is $`1`. This unit is the product of the chain-torsion and zeta
+change factors, namely the post-to-pre ratio of $`\tau \cdot \zeta`. Cyclic covers detect its
+logarithmic coefficients: in the cover associated to $`\ker\left(f \bmod d \cdot k\right)`, where
+$`f(h) = d > 0`, lifted slides whose lift-index differences are not divisible by $`k` connect
+distinct critical points. The elimination theorems take the resulting norm comparisons as cutoff
+hypotheses.
 
-For `k > 0`, this kernel retains the multiple `k • h`. For a principal unit `u`, agreement
-of the norm with `1` below a cutoff strictly above `N (k • h)` kills the coefficient of
-`log u` at `k • h`. When `f` is surjective, the norm's logarithmic coefficient is exactly
-`d * k` times the original coefficient; elimination itself does not require surjectivity.
+For $`k > 0`, this kernel retains the multiple $`k \cdot h`. For a principal unit $`u`, agreement
+of the norm with $`1` below a cutoff strictly above $`N (k \cdot h)` kills the coefficient of
+$`\log u` at $`k \cdot h`. When $`f` is surjective, the norm's logarithmic coefficient is exactly
+$`d \cdot k` times the original coefficient; elimination itself does not require surjectivity.
 
-Assume `0 < N h`. Applying this for every `k ≥ 2`, together with vanishing of the
-`h`-coefficient, eliminates a positive logarithmic series supported on the integer multiples
-of `h`. Such a series starts in filtration `2 * N h`; the same bound holds for `u - 1`
-when a principal unit `u` is supported on these multiples and has zero `h`-coefficient.
-The norm cutoffs then imply `u = 1`. Each cover may use any cutoff strictly above `N (k • h)`.
+Assume $`0 < N(h)`. Applying this for every $`k \ge 2`, together with vanishing of the
+$`h`-coefficient, eliminates a positive logarithmic series supported on the integer multiples
+of $`h`. Such a series starts in filtration $`2 \cdot N(h)`; the same bound holds for $`u - 1`
+when a principal unit $`u` is supported on these multiples and has zero $`h`-coefficient.
+The norm cutoffs then imply $`u = 1`. Each cover may use any cutoff strictly above $`N (k \cdot h)`.
 The class need not be primitive, the ambient exponent group may have torsion, and the
-commutative `ℚ`-algebra of coefficients may have zero divisors.
+commutative $`\mathbb{Q}`-algebra of coefficients may have zero divisors.
 
-The ratio is a product `x * y` of a change factor `x` of the torsion, the self-slide series or its
-inverse, and the change `y` of the zeta function. Principal units supported on the multiples of
-`h` are closed under products and inverses, and their `h`-coefficients add, since the product of
-two positive series supported there starts at `2 • h`. So the ratio has zero `h`-coefficient
-exactly when the `h`-coefficients of `x` and `y` are opposite.
+The ratio is a product $`x \cdot y` of a change factor $`x` of the torsion, the self-slide series or
+its inverse, and the change $`y` of the zeta function. Principal units supported on the multiples of
+$`h` are closed under products and inverses, and their $`h`-coefficients add, since the product of
+two positive series supported there starts at $`2 \cdot h`. So the ratio has zero $`h`-coefficient
+exactly when the $`h`-coefficients of $`x` and $`y` are opposite.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.support_subset_setOf_exists_two_le_and_eq_nsmul_of_mem_posIdeal`:
+* {forward}`TauCeti.NovikovSeries.support_subset_setOf_exists_two_le_and_eq_nsmul_of_mem_posIdeal`:
   removing the first coefficient of a positive cyclically supported series leaves only indices
   at least two.
-* `TauCeti.NovikovSeries.mem_periodIdeal_two_mul_of_support_subset_zmultiples` and
-  `TauCeti.NovikovSeries.sub_one_mem_periodIdeal_two_mul_of_support_subset_zmultiples`:
+* {forward}`TauCeti.NovikovSeries.mem_periodIdeal_two_mul_of_support_subset_zmultiples` and
+  {forward}`TauCeti.NovikovSeries.sub_one_mem_periodIdeal_two_mul_of_support_subset_zmultiples`:
   the resulting filtration bounds for positive series and principal units.
-* `TauCeti.NovikovSeries.coeff_mul_of_support_subset_zmultiples` and
-  `TauCeti.NovikovSeries.coeff_coe_inv_of_support_subset_zmultiples`: the `h`-coefficients of
-  principal units supported on the multiples of `h` add under products and change sign under
+* {forward}`TauCeti.NovikovSeries.coeff_mul_of_support_subset_zmultiples` and
+  {forward}`TauCeti.NovikovSeries.coeff_coe_inv_of_support_subset_zmultiples`: the $`h`-coefficients
+  of principal units supported on the multiples of $`h` add under products and change sign under
   inverses.
-* `TauCeti.NovikovSeries.coeff_log_algebraNorm_ker_castZMod`: the logarithmic coefficient
+* {forward}`TauCeti.NovikovSeries.coeff_log_algebraNorm_ker_castZMod`: the logarithmic coefficient
   formula for a surjective cyclic coordinate.
-* `TauCeti.NovikovSeries.eq_zero_of_forall_algebraNorm_exp_sub_one_mem_periodFiltration`:
+* {forward}`TauCeti.NovikovSeries.eq_zero_of_forall_algebraNorm_exp_sub_one_mem_periodFiltration`:
   elimination of a positive logarithmic series from its cyclic-cover norm cutoffs.
-* `TauCeti.NovikovSeries.eq_one_of_forall_algebraNorm_sub_one_mem_periodFiltration`:
-  a principal unit with vanishing `h`-coefficient and these norm cutoffs equals `1`.
-* `TauCeti.NovikovSeries.mul_eq_one_of_forall_algebraNorm_mul_sub_one_mem_periodFiltration`:
-  two principal units with opposite `h`-coefficients are inverse if their product satisfies these
+* {forward}`TauCeti.NovikovSeries.eq_one_of_forall_algebraNorm_sub_one_mem_periodFiltration`:
+  a principal unit with vanishing $`h`-coefficient and these norm cutoffs equals $`1`.
+* {forward}`TauCeti.NovikovSeries.mul_eq_one_of_forall_algebraNorm_mul_sub_one_mem_periodFiltration`:
+  two principal units with opposite $`h`-coefficients are inverse if their product satisfies these
   norm cutoffs. This is the form in which a zeta factor cancels a torsion factor.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14
   (2002), §§3.4–3.5.
 -/
 
@@ -78,8 +81,8 @@ section Ring
 
 variable {R H : Type*} [Ring R] [AddGroup H] {N : H →+ ℝ} {h : H}
 
-/-- An integer multiple `z • h` of a positive-period class `h` in the support of a positive series
-has a positive index `z`. -/
+/-- An integer multiple $`z \cdot h` of a positive-period class {lean}`h` in the support of a
+positive series has a positive index {lean}`z`. -/
 theorem pos_of_zsmul_mem_support_of_mem_posIdeal (hpos : 0 < N h) {a : nonnegSubring R N}
     (ha : a ∈ posIdeal R N) {z : ℤ} (hz : z • h ∈ (a : NovikovSeries R H N).support) : 0 < z := by
   by_contra hz'
@@ -125,7 +128,7 @@ theorem mem_periodIdeal_two_mul_of_support_subset_zmultiples
   have hperiod : N (k • h) = (k : ℝ) * N h := by simp
   nlinarith
 
-/-- A principal unit with cyclic support and zero first coefficient differs from `1` only
+/-- A principal unit with cyclic support and zero first coefficient differs from $`1` only
 in periods at least twice the positive generator period. -/
 theorem sub_one_mem_periodIdeal_two_mul_of_support_subset_zmultiples
     (hpos : 0 < N h) {u : nonnegSubring R N} (hu : u - 1 ∈ posIdeal R N)
@@ -138,8 +141,8 @@ theorem sub_one_mem_periodIdeal_two_mul_of_support_subset_zmultiples
   · rw [AddSubgroupClass.coe_sub, Subring.coe_one, coeff_sub, hfirst,
       one_def, coeff_single_of_ne hhne, sub_zero]
 
-/-- A positive series supported on the integer multiples of a positive-period class `h` lies in
-the period filtration at `N h`: its exponents are the positive multiples of `h`. -/
+/-- A positive series supported on the integer multiples of a positive-period class {lean}`h` lies
+in the period filtration at {lean}`N h`: its exponents are the positive multiples of {lean}`h`. -/
 theorem mem_periodIdeal_of_support_subset_zmultiples
     (hpos : 0 < N h) {a : nonnegSubring R N} (ha : a ∈ posIdeal R N)
     (hsupp : (a : NovikovSeries R H N).support ⊆ (AddSubgroup.zmultiples h : Set H)) :
@@ -153,9 +156,9 @@ theorem mem_periodIdeal_of_support_subset_zmultiples
   have hz' : (1 : ℝ) ≤ z := by exact_mod_cast hz
   nlinarith
 
-/-- For principal units supported on the integer multiples of a positive-period class `h`, the
-coefficient of a product at `h` is the sum of the coefficients at `h`: the product of their
-positive parts starts at `2 • h`. -/
+/-- For principal units supported on the integer multiples of a positive-period class {lean}`h`, the
+coefficient of a product at {lean}`h` is the sum of the coefficients at {lean}`h`: the product of
+their positive parts starts at $`2 \cdot h`. -/
 theorem coeff_mul_of_support_subset_zmultiples (hpos : 0 < N h) {x y : nonnegSubring R N}
     (hx : x - 1 ∈ posIdeal R N) (hy : y - 1 ∈ posIdeal R N)
     (hxs : (x : NovikovSeries R H N).support ⊆ (AddSubgroup.zmultiples h : Set H))
@@ -178,8 +181,8 @@ theorem coeff_mul_of_support_subset_zmultiples (hpos : 0 < N h) {x y : nonnegSub
   simp only [Subring.coe_mul, hxy, coeff_add, coeff_sub, hprod, hone]
   abel
 
-/-- For a principal unit supported on the integer multiples of a positive-period class `h`, the
-coefficient of its inverse at `h` is the negative of its coefficient at `h`. -/
+/-- For a principal unit supported on the integer multiples of a positive-period class {lean}`h`,
+the coefficient of its inverse at {lean}`h` is the negative of its coefficient at {lean}`h`. -/
 theorem coeff_coe_inv_of_support_subset_zmultiples (hpos : 0 < N h)
     {u : (nonnegSubring R N)ˣ} (hu : (u : nonnegSubring R N) - 1 ∈ posIdeal R N)
     (hsupp : ((u : nonnegSubring R N) : NovikovSeries R H N).support ⊆
@@ -198,9 +201,9 @@ end Ring
 variable {R H : Type*} [CommRing R] [Algebra ℚ R] [AddCommGroup H]
   {N : H →+ ℝ} {f : H →+ ℤ} {d : ℕ} [NeZero d] {h : H}
 
-/-- For a principal unit over a commutative `ℚ`-algebra and a surjective integral coordinate,
-the norm over its reduction kernel modulo a positive `n` multiplies each logarithmic
-coefficient at a kernel exponent by the cover degree `n`. -/
+/-- For a principal unit over a commutative $`\mathbb{Q}`-algebra and a surjective integral
+coordinate, the norm over its reduction kernel modulo a positive {lean}`n` multiplies each
+logarithmic coefficient at a kernel exponent by the cover degree {lean}`n`. -/
 theorem coeff_log_algebraNorm_ker_castZMod {n : ℕ} [NeZero n]
     (hf : Function.Surjective f) {u : nonnegSubring R N}
     (hu : u - 1 ∈ posIdeal R N) (x : (f.castZMod n).ker) :
@@ -210,10 +213,10 @@ theorem coeff_log_algebraNorm_ker_castZMod {n : ℕ} [NeZero n]
         n • (NormedSpace.log (u : NovikovSeries R H N)).coeff x := by
   rw [coeff_log_algebraNorm _ hu, f.index_ker_castZMod _ hf]
 
-/-- Over a commutative `ℚ`-algebra, let `f h = d > 0` and `0 < N h`. A positive series
-supported on the integer multiples of `h` vanishes if its `h`-coefficient is zero and, for
-every `k ≥ 2`, the norm of its exponential in `(f.castZMod (d * k)).ker` agrees with `1`
-below some cutoff strictly above `N (k • h)`. -/
+/-- Over a commutative $`\mathbb{Q}`-algebra, let $`f(h) = d > 0` and {lean}`0 < N h`. A positive
+series supported on the integer multiples of {lean}`h` vanishes if its {lean}`h`-coefficient is zero
+and, for every $`k \ge 2`, the norm of its exponential in $`\ker\left(f \bmod d \cdot k\right)`
+agrees with $`1` below some cutoff strictly above $`N (k \cdot h)`. -/
 theorem eq_zero_of_forall_algebraNorm_exp_sub_one_mem_periodFiltration
     (hh : f h = d) (hpos : 0 < N h) {a : nonnegSubring R N} (ha : a ∈ posIdeal R N)
     (hsupp : (a : NovikovSeries R H N).support ⊆ (AddSubgroup.zmultiples h : Set H))
@@ -241,10 +244,11 @@ theorem eq_zero_of_forall_algebraNorm_exp_sub_one_mem_periodFiltration
     hC (by simpa only [coe_exp_nonnegSubring] using hcutC)
   exact hg (by simpa only [← coe_log_nonnegSubring, hnil.log_exp] using hz)
 
-/-- Over a commutative `ℚ`-algebra, let `f h = d > 0` and `0 < N h`. A principal unit `u`
-is `1` if `u` is supported on the integer multiples of `h`, its `h`-coefficient is zero,
-and for every `k ≥ 2` its norm over `(f.castZMod (d * k)).ker` agrees with `1` below some
-cutoff strictly above `N (k • h)`. -/
+/-- Over a commutative $`\mathbb{Q}`-algebra, let $`f(h) = d > 0` and {lean}`0 < N h`. A principal
+unit {lean}`u` is $`1` if {lean}`u` is supported on the integer multiples of {lean}`h`, its
+{lean}`h`-coefficient is zero, and for every $`k \ge 2` its norm over
+$`\ker\left(f \bmod d \cdot k\right)` agrees with $`1` below some cutoff strictly above
+$`N (k \cdot h)`. -/
 theorem eq_one_of_forall_algebraNorm_sub_one_mem_periodFiltration
     (hh : f h = d) (hpos : 0 < N h) {u : nonnegSubring R N}
     (hu : u - 1 ∈ posIdeal R N)
@@ -272,10 +276,11 @@ theorem eq_one_of_forall_algebraNorm_sub_one_mem_periodFiltration
         simpa only [← coe_exp_nonnegSubring, hnil.exp_log] using hcutC⟩)
   rw [← hnil.exp_log, hlog, NormedSpace.exp_zero]
 
-/-- Over a commutative `ℚ`-algebra, let `f h = d > 0` and `0 < N h`. Two principal units `x`
-and `y` supported on the integer multiples of `h`, with opposite coefficients at `h`, are inverse
-to each other if, for every `k ≥ 2`, the norm of `x * y` over `(f.castZMod (d * k)).ker` agrees
-with `1` below some cutoff strictly above `N (k • h)`. -/
+/-- Over a commutative $`\mathbb{Q}`-algebra, let $`f(h) = d > 0` and {lean}`0 < N h`. Two principal
+units {lean}`x` and {lean}`y` supported on the integer multiples of {lean}`h`, with opposite
+coefficients at {lean}`h`, are inverse to each other if, for every $`k \ge 2`, the norm of
+$`x \cdot y` over $`\ker\left(f \bmod d \cdot k\right)` agrees with $`1` below some cutoff strictly
+above $`N (k \cdot h)`. -/
 theorem mul_eq_one_of_forall_algebraNorm_mul_sub_one_mem_periodFiltration
     (hh : f h = d) (hpos : 0 < N h) {x y : nonnegSubring R N}
     (hx : x - 1 ∈ posIdeal R N) (hy : y - 1 ∈ posIdeal R N)

@@ -6,38 +6,46 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.PiTensorProduct.FiberwiseMul
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The factorwise action of a product of monoids on an indexed tensor product
 
-If for each `i` a monoid `G i` acts on an `R`-algebra `A i` by `R`-algebra endomorphisms, then the
-product monoid `∀ i, G i` acts on `⨂[R] i, A i` factorwise, by `g • ⨂ₜ aᵢ = ⨂ₜ (g i • aᵢ)`.
-Geometrically, the fibre product of the `Spec (A i)` over `Spec R` carries the product of the
-actions. This is the indexed analogue of `Algebra.TensorProduct.prodMulSemiringAction`, and the
-action under which a finite tensor product of torsors is a torsor under the product group.
+If for each $`i` a monoid $`G(i)` acts on an $`R`-algebra $`A(i)` by $`R`-algebra endomorphisms,
+then the product monoid $`\forall i,\ G(i)` acts on $`\bigotimes[R] i, A i` factorwise, by
+$`g \cdot \bigotimes_{t} a_i = \bigotimes_{t} (g(i) \cdot a_i)`. Geometrically, the fibre product of
+the $`\operatorname{Spec}(A(i))` over $`\operatorname{Spec} R` carries the product of the actions.
+This is the indexed analogue of
+{name (scope := "TauCeti.Algebra.TensorProduct.MulSemiringAction")}`Algebra.TensorProduct.prodMulSemiringAction`,
+and the action under which a finite tensor product of torsors is a torsor under the product group.
 
-For a map `f : σ → τ` of finite index types and a family of commutative algebras `A` on `τ`,
-multiplication along the fibres of `f`, `PiTensorProduct.fiberwiseMul f`, is equivariant along
-the restriction `(∀ j, G j) → ∀ i, G (f i)`, `g ↦ g ∘ f`.
+For a map $`f : \sigma \to \tau` of finite index types and a family of commutative algebras $`A` on
+$`\tau`, multiplication along the fibres of $`f`, {forward}`PiTensorProduct.fiberwiseMul` $`f`, is
+equivariant along the restriction $`\left(\forall j,\ G(j)\right) \to \forall i,\ G(f(i))`,
+$`g \mapsto g \circ f`.
 
 ## Main definitions
 
-* `PiTensorProduct.piMulSemiringAction`: the factorwise action of `∀ i, G i` on `⨂[R] i, A i`,
-  by `R`-algebra endomorphisms.
+* {forward}`PiTensorProduct.piMulSemiringAction`: the factorwise action of $`\forall i,\ G(i)` on
+  $`\bigotimes[R] i, A i`, by $`R`-algebra endomorphisms.
 
 ## Main results
 
-* `PiTensorProduct.piMulSemiringAction_smul_tprod`,
-  `PiTensorProduct.piMulSemiringAction_smul_singleAlgHom`: the action on pure tensors and on the
-  factor inclusions.
-* `PiTensorProduct.fiberwiseMul_piMulSemiringAction_smul`: `fiberwiseMul f` is equivariant along
-  `g ↦ g ∘ f`.
+* {forward}`PiTensorProduct.piMulSemiringAction_smul_tprod`,
+  {forward}`PiTensorProduct.piMulSemiringAction_smul_singleAlgHom`: the action on pure tensors and
+  on the factor inclusions.
+* {forward}`PiTensorProduct.fiberwiseMul_piMulSemiringAction_smul`:
+  $`\operatorname{fiberwiseMul}(f)` is equivariant along $`g \mapsto g \circ f`.
 
 ## Implementation notes
 
-The action is not a global instance, following `Algebra.TensorProduct.prodMulSemiringAction`: when
-`∀ i, G i` also acts on `R`, Mathlib's action of scalars through `R`
-(`PiTensorProduct.hasSMul'`) would make the action of `∀ i, G i` on `⨂[R] i, A i` ambiguous.
+The action is not a global instance, following
+{name (scope := "TauCeti.Algebra.TensorProduct.MulSemiringAction")}`Algebra.TensorProduct.prodMulSemiringAction`:
+when $`\forall i,\ G(i)` also acts on $`R`, Mathlib's action of scalars through $`R`
+({name}`PiTensorProduct.hasSMul'`) would make the action of $`\forall i,\ G(i)` on
+$`\bigotimes[R] i, A i` ambiguous.
 -/
 
 public section
@@ -50,11 +58,12 @@ variable {R : Type*} [CommSemiring R] {ι : Type*} (A : ι → Type*) [∀ i, Se
   [∀ i, Algebra R (A i)] (G : ι → Type*) [∀ i, Monoid (G i)] [∀ i, MulSemiringAction (G i) (A i)]
   [∀ i, SMulCommClass (G i) R (A i)]
 
-/-- Monoids `G i` acting on `R`-algebras `A i` by `R`-algebra endomorphisms give an action of
-`∀ i, G i` on `⨂[R] i, A i` by `R`-algebra endomorphisms: `g • ⨂ₜ aᵢ = ⨂ₜ (g i • aᵢ)`.
+/-- Monoids $`G(i)` acting on {lean}`R`-algebras $`A(i)` by {lean}`R`-algebra endomorphisms give an
+action of {lean}`∀ i, G i` on {lean}`⨂[R] i, A i` by {lean}`R`-algebra endomorphisms:
+$`g \cdot \bigotimes_{t} a_i = \bigotimes_{t} (g(i) \cdot a_i)`.
 
-This is not a global instance: when `∀ i, G i` also acts on `R`, Mathlib's action of scalars
-through `R` would make the action on `⨂[R] i, A i` ambiguous. -/
+This is not a global instance: when {lean}`∀ i, G i` also acts on {lean}`R`, Mathlib's action of
+scalars through {lean}`R` would make the action on {lean}`⨂[R] i, A i` ambiguous. -/
 noncomputable abbrev piMulSemiringAction : MulSemiringAction (∀ i, G i) (⨂[R] i, A i) where
   smul g := mapAlgHom fun i ↦ MulSemiringAction.toAlgHom R (A i) (g i)
   one_smul x := DFunLike.congr_fun ((congrArg mapAlgHom <| funext fun i ↦
@@ -70,7 +79,8 @@ attribute [local instance] piMulSemiringAction
 
 variable {A G}
 
-/-- The factorwise action of `g : ∀ i, G i` is the `R`-algebra map applying `g i` in slot `i`. -/
+/-- The factorwise action of {lean}`g : ∀ i, G i` is the {lean}`R`-algebra map applying $`g(i)` in
+slot $`i`. -/
 theorem piMulSemiringAction_smul_def (g : ∀ i, G i) (x : ⨂[R] i, A i) :
     g • x = mapAlgHom (fun i ↦ MulSemiringAction.toAlgHom R (A i) (g i)) x :=
   (rfl)
@@ -81,14 +91,15 @@ theorem piMulSemiringAction_smul_tprod (g : ∀ i, G i) (a : ∀ i, A i) :
     g • tprod R a = tprod R fun i ↦ g i • a i := by
   simp [piMulSemiringAction_smul_def]
 
-/-- The factorwise action on the factor inclusion at `i` acts by `g i` in slot `i`. It is a
-pre-simp lemma since `singleAlgHom_apply` would otherwise unfold the factor inclusion first. -/
+/-- The factorwise action on the factor inclusion at {lean}`i` acts by {lean}`g i` in slot
+{lean}`i`. It is a pre-simp lemma since {name}`singleAlgHom_apply` would otherwise unfold the factor
+inclusion first. -/
 @[simp↓]
 theorem piMulSemiringAction_smul_singleAlgHom [DecidableEq ι] (g : ∀ i, G i) (i : ι) (a : A i) :
     g • singleAlgHom (R := R) i a = singleAlgHom i (g i • a) := by
   rw [piMulSemiringAction_smul_def, mapAlgHom_singleAlgHom, MulSemiringAction.toAlgHom_apply]
 
-/-- The factorwise action is by `R`-linear maps. -/
+/-- The factorwise action is by {lean}`R`-linear maps. -/
 instance piMulSemiringAction_smulCommClass : SMulCommClass (∀ i, G i) R (⨂[R] i, A i) where
   smul_comm g r x := by
     simp only [piMulSemiringAction_smul_def, map_smul]
@@ -99,8 +110,8 @@ variable {σ τ : Type*} [Fintype σ] [DecidableEq τ] {A : τ → Type*}
   [∀ j, CommSemiring (A j)] [∀ j, Algebra R (A j)] {G : τ → Type*} [∀ j, Monoid (G j)]
   [∀ j, MulSemiringAction (G j) (A j)] [∀ j, SMulCommClass (G j) R (A j)]
 
-/-- Multiplication along the fibres of `f : σ → τ` is equivariant along the restriction
-`g ↦ g ∘ f` from `∀ j, G j` to `∀ i, G (f i)`. -/
+/-- Multiplication along the fibres of $`f : \sigma \to \tau` is equivariant along the restriction
+$`g \mapsto g \circ f` from {lean}`∀ j, G j` to {lean}`∀ i, G (f i)`. -/
 theorem fiberwiseMul_piMulSemiringAction_smul (f : σ → τ) (g : ∀ j, G j)
     (x : ⨂[R] i, A (f i)) :
     fiberwiseMul f ((fun i ↦ g (f i)) • x) = g • fiberwiseMul f x := by

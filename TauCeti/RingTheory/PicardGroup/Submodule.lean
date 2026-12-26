@@ -9,19 +9,22 @@ public import Mathlib.RingTheory.PicardGroup
 import Mathlib.RingTheory.Ideal.Colon
 import TauCeti.RingTheory.Ideal.Dual
 import TauCeti.RingTheory.PicardGroup.Contraction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Freeness and principality of invertible submodules
 
-A submodule whose underlying module is invertible is free exactly when it is principal.
-This identifies trivial invertible-module classes with principal submodules, over any
-commutative semiring. An invertible ideal is principal near each prime
-(`Ideal.exists_mul_mem_span_singleton`), and a local generator of a faithful ideal is a
+A submodule whose underlying module is invertible is free exactly when it is principal. This
+identifies trivial invertible-module classes with principal submodules, over any commutative
+semiring. An invertible ideal is principal near each prime
+({forward}`Ideal.exists_mul_mem_span_singleton`), and a local generator of a faithful ideal is a
 nonzerodivisor near that prime
-(`Ideal.algebraMap_mem_nonZeroDivisors_of_mul_mem_span_singleton`). The isomorphism `I ⊗ J ≃ I * J`
-of invertible submodules of an algebra is multiplication (`Submodule.coe_tensorEquivMul_tmul`).
-An invertible ideal cancels from colon ideals, `(I J : I) = J`
-(`Ideal.mul_colon_eq_of_invertible`).
+({forward}`Ideal.algebraMap_mem_nonZeroDivisors_of_mul_mem_span_singleton`). The isomorphism
+$`I \otimes J \simeq I \cdot J` of invertible submodules of an algebra is multiplication
+({forward}`Submodule.coe_tensorEquivMul_tmul`). An invertible ideal cancels from colon ideals,
+$`(I J : I) = J` ({forward}`Ideal.mul_colon_eq_of_invertible`).
 -/
 
 public section
@@ -51,7 +54,8 @@ theorem free_iff_isPrincipal (I : Submodule R P) [Module.Invertible R I] :
       exact ⟨a, rfl⟩
     exact ⟨(LinearEquiv.ofBijective f (Module.Invertible.bijective_of_surjective hf)).symm⟩
 
-/-- The isomorphism `I ⊗ J ≃ I * J` of invertible submodules of an algebra is multiplication. -/
+/-- The isomorphism $`I \otimes J \simeq I \cdot J` of invertible submodules of an algebra is
+multiplication. -/
 theorem coe_tensorEquivMul_tmul {A : Type*} [Semiring A] [Algebra R A] [FaithfulSMul R A]
     (I J : (Submodule R A)ˣ) (x : (I : Submodule R A)) (y : (J : Submodule R A)) :
     (tensorEquivMul I J (x ⊗ₜ y) : A) = x * y := by
@@ -62,8 +66,8 @@ end Submodule
 
 namespace Ideal
 
-/-- An invertible ideal is principal near each prime: for `J` invertible and `m` prime there are
-`e ∈ J` and `s ∉ m` such that `s x ∈ (e)` for every `x ∈ J`. -/
+/-- An invertible ideal is principal near each prime: for {lean}`J` invertible and {lean}`m` prime
+there are $`e \in J` and $`s \notin m` such that $`s x \in (e)` for every $`x \in J`. -/
 theorem exists_mul_mem_span_singleton {B : Type*} [CommSemiring B] (J : Ideal B)
     [Module.Invertible B J] (m : Ideal B) [m.IsPrime] :
     ∃ e ∈ J, ∃ s ∉ m, ∀ x ∈ J, s * x ∈ Ideal.span {e} := by
@@ -83,9 +87,9 @@ theorem exists_mul_mem_span_singleton {B : Type*} [CommSemiring B] (J : Ideal B)
   rw [h2, map_smul, smul_eq_mul, smul_eq_mul] at h3
   rw [mul_comm (i.1 i.2), ← h3, mul_comm]
 
-/-- An invertible ideal cancels from colon ideals: `(I J : I) = J`. Writing
-`1 = ∑ fᵢ(aᵢ)` with `aᵢ ∈ I` and `fᵢ : I → B`, an element `y` with `y I ⊆ I J` is
-`∑ fᵢ(y aᵢ) ∈ J`. -/
+/-- An invertible ideal cancels from colon ideals: $`(I J : I) = J`. Writing $`1 = \sum_i f_i(a_i)`
+with $`a_i \in I` and $`f_i : I \to B`, an element $`y` with $`y I \subseteq I J` is
+$`\sum_i f_i(y a_i) \in J`. -/
 @[simp]
 theorem mul_colon_eq_of_invertible {B : Type*} [CommSemiring B] (I J : Ideal B)
     [Module.Invertible B I] : (I * J).colon (I : Set B) = J := by
@@ -99,9 +103,10 @@ theorem mul_colon_eq_of_invertible {B : Type*} [CommSemiring B] (I J : Ideal B)
   · rw [smul_eq_mul, mul_comm y a]
     exact Ideal.mul_mem_mul ha hy
 
-/-- If `J` is a faithful ideal and `t J ⊆ (d)` for some `t ∉ m`, then `d` becomes a nonzerodivisor
-in the localization at the prime `m`. This applies to a local generator `d` of an invertible ideal
-(`Ideal.exists_mul_mem_span_singleton`), since invertible ideals are faithful. -/
+/-- If {lean}`J` is a faithful ideal and $`t J \subseteq (d)` for some $`t \notin m`, then {lean}`d`
+becomes a nonzerodivisor in the localization at the prime {lean}`m`. This applies to a local
+generator {lean}`d` of an invertible ideal ({name}`Ideal.exists_mul_mem_span_singleton`), since
+invertible ideals are faithful. -/
 theorem algebraMap_mem_nonZeroDivisors_of_mul_mem_span_singleton {B S : Type*} [CommRing B]
     [CommRing S] [Algebra B S] (m : Ideal B) [m.IsPrime] [IsLocalization.AtPrime S m]
     (J : Ideal B) [FaithfulSMul B J] {d t : B} (ht : t ∉ m)

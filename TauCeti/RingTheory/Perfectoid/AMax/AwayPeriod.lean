@@ -7,59 +7,74 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.AMax.CyclotomicLogarithm
 public import TauCeti.RingTheory.Perfectoid.AMax.Invariants
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The localization `B⁺_max[1/t]` and its Frobenius
+# The localization $`B^+_{\max}[1/t]` and its Frobenius
 
-Let `S` be a perfect ring of characteristic `p` and `ε : S`. Write `D̂` for the `p`-adically
-completed divided-power envelope of `(ξ)` in `W(S)` (`periodPDEnvelopeCompletion`), and
-`B⁺_cris` for `D̂[1/p]`. The period `t = log[ε]` attached to the supplied `ε` is the image
-`bCrisPlusPeriod p ε` of `cyclotomicLogarithm p ε` in `B⁺_cris`; its image under `toBMaxPlus` is
-the period of `B⁺_max = BMaxPlus p ε`. This file defines the principal localization
-`B⁺_max[1/t]` of `B⁺_max` at that image. For `S` the tilt of `𝓞_{ℂ_p}` and
-`ε = (1, ζ_p, ζ_{p²}, …)` a compatible system of primitive `p`-power roots of unity, it is
-Colmez's period ring `B_max`. For other data it is just the localization (for `ε = 1`, `t = 0`
-and the ring is zero).
+Let $`S` be a perfect ring of characteristic $`p` and $`\varepsilon : S`. Write $`\hat{D}` for the
+$`p`-adically completed divided-power envelope of $`(\xi)` in $`W(S)`
+({forward_lean (ns := TauCeti.Perfectoid.BMaxAwayPeriod)}`periodPDEnvelopeCompletion`), and
+$`B^+_{\mathrm{cris}}` for $`\hat{D}[1/p]`. The period $`t = \log[\varepsilon]` attached to the
+supplied $`\varepsilon` is the image $`\operatorname{bCrisPlusPeriod}(p, \varepsilon)` of
+$`\operatorname{cyclotomicLogarithm}(p, \varepsilon)` in $`B^+_{\mathrm{cris}}`; its image under
+{forward_lean (ns := TauCeti.Perfectoid.BMaxAwayPeriod)}`toBMaxPlus` is the period of $`B^+_{\max}`
+= {forward_lean (ns := TauCeti.Perfectoid)}`BMaxPlus p ε`. This file defines the principal
+localization $`B^+_{\max}[1/t]` of $`B^+_{\max}` at that image. For $`S` the tilt of
+$`\mathcal{O}_{\mathbb{C}_p}` and $`\varepsilon = (1, \zeta_p, \zeta_{p^2}, \ldots)` a compatible
+system of primitive $`p`-power roots of unity, it is Colmez's period ring $`B_{\max}`. For other
+data it is just the localization (for $`\varepsilon = 1`, $`t = 0` and the ring is zero).
 
-Since `φ(t) = p t` and `p` is a unit of `B⁺_cris`, the Frobenius image of `t` is a unit of
-`B⁺_cris[1/t]` (`isUnit_algebraMap_frobenius_bCrisPlusPeriod`), so the generic
-`bMaxAwayFrobenius` extends Frobenius to `B⁺_max[1/t]` for every `ε`. The comparison map
-`B⁺_cris[1/t] → B⁺_max[1/t]` and the isomorphism of Frobenius-fixed subrings are the generic
-`Localization.awayMap (toBMaxPlus p ε)`, `bMaxAwayFrobenius_awayMap_toBMaxPlus` and
-`bMaxAwayFrobeniusEqLocusEquiv` at this `t`.
+Since $`\varphi(t) = p t` and $`p` is a unit of $`B^+_{\mathrm{cris}}`, the Frobenius image of $`t`
+is a unit of $`B^+_{\mathrm{cris}}[1/t]`
+({name (full := TauCeti.Perfectoid.isUnit_algebraMap_frobenius_bCrisPlusPeriod)}`isUnit_algebraMap_frobenius_bCrisPlusPeriod`),
+so the generic {forward_lean (ns := TauCeti.Perfectoid.BMaxAwayPeriod)}`bMaxAwayFrobenius` extends
+Frobenius to $`B^+_{\max}[1/t]` for every $`\varepsilon`. The comparison map
+$`B^+_{\mathrm{cris}}[1/t] \to B^+_{\max}[1/t]` and the isomorphism of Frobenius-fixed subrings are
+the generic {name}`Localization.awayMap` applied to
+{forward_lean (ns := TauCeti.Perfectoid)}`toBMaxPlus p ε`,
+{name (full := TauCeti.Perfectoid.bMaxAwayFrobenius_awayMap_toBMaxPlus)}`bMaxAwayFrobenius_awayMap_toBMaxPlus`
+and {forward_lean (ns := TauCeti.Perfectoid.BMaxAwayPeriod)}`bMaxAwayFrobeniusEqLocusEquiv` at this
+$`t`.
 
-Over the tilt of a `p`-adically complete domain `A` in which `p` is not a unit, if `ξ` generates
-the kernel of Fontaine's map and `ε ^ (1 / p)` does not untilt to `1`, then `t` is a
-nonzerodivisor of `B⁺_max`, so `B⁺_max → B⁺_max[1/t]` is injective.
+Over the tilt of a $`p`-adically complete domain $`A` in which $`p` is not a unit, if $`\xi`
+generates the kernel of Fontaine's map and $`\varepsilon^{1 / p}` does not untilt to $`1`, then $`t`
+is a nonzerodivisor of $`B^+_{\max}`, so $`B^+_{\max} \to B^+_{\max}[1/t]` is injective.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.BMaxAwayPeriod`: the principal localization `B⁺_max[1/t]`.
-* `TauCeti.Perfectoid.BMaxAwayPeriod.frobenius`: the Frobenius endomorphism of `B⁺_max[1/t]`.
+* {forward}`TauCeti.Perfectoid.BMaxAwayPeriod`: the principal localization $`B^+_{\max}[1/t]`.
+* {forward}`TauCeti.Perfectoid.BMaxAwayPeriod.frobenius`: the Frobenius endomorphism of
+  $`B^+_{\max}[1/t]`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.BMaxAwayPeriod.frobenius_period`: `φ(t) = p t` in `B⁺_max[1/t]`.
-* `TauCeti.Perfectoid.BMaxAwayPeriod.algebraMap_injective`: `B⁺_max → B⁺_max[1/t]` is injective
-  over the tilt of a `p`-adically complete domain in which `p` is not a unit, when `ξ` generates
-  the kernel of Fontaine's map and `ε ^ (1 / p)` does not untilt to `1`.
+* {forward}`TauCeti.Perfectoid.BMaxAwayPeriod.frobenius_period`: $`\varphi(t) = p t` in
+  $`B^+_{\max}[1/t]`.
+* {forward}`TauCeti.Perfectoid.BMaxAwayPeriod.algebraMap_injective`:
+  $`B^+_{\max} \to B^+_{\max}[1/t]` is injective over the tilt of a $`p`-adically complete domain in
+  which $`p` is not a unit, when $`\xi` generates the kernel of Fontaine's map and
+  $`\varepsilon^{1 / p}` does not untilt to $`1`.
 
 ## Implementation notes
 
-The ring depends on the supplied `ε`, like `AMax p ε` and `BMaxPlus p ε`: it is the localization
-at the period attached to `ε`. When `ε` comes from a basis of the Tate module, this is the
-localization at the line of periods spanned by `t`. Galois actions are not treated here.
+The ring depends on the supplied $`\varepsilon`, like $`\operatorname{AMax}(p, \varepsilon)` and
+$`\operatorname{BMaxPlus}(p, \varepsilon)`: it is the localization at the period attached to
+$`\varepsilon`. When $`\varepsilon` comes from a basis of the Tate module, this is the localization
+at the line of periods spanned by $`t`. Galois actions are not treated here.
 
 ## References
 
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), §III.2.
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque **223** (1994), §§2.3–4.1.
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), §III.2.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque *223* (1994), §§2.3–4.1.
 
 ## Provenance
 
-Original formalization built on `TauCeti.RingTheory.Perfectoid.AMax.Invariants` and
-`TauCeti.RingTheory.Perfectoid.AMax.CyclotomicLogarithm`.
+Original formalization built on {module}`TauCeti.RingTheory.Perfectoid.AMax.Invariants` and
+{module}`TauCeti.RingTheory.Perfectoid.AMax.CyclotomicLogarithm`.
 -/
 
 public section
@@ -69,20 +84,22 @@ namespace TauCeti.Perfectoid
 variable (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p] [PerfectRing S p]
   [Algebra ℤ_[p] (WittVector p S)]
 
-/-- The principal localization `B⁺_max[1/t]` of `B⁺_max` at the period `t = log[ε]` attached to
-`ε`. For `S` the tilt of `𝓞_{ℂ_p}` and `ε` a compatible system of primitive `p`-power roots of
-unity, this is Colmez's period ring `B_max`. -/
+/-- The principal localization $`B^+_{\max}[1/t]` of $`B^+_{\max}` at the period
+$`t = \log[\varepsilon]` attached to {lean}`ε`. For {lean}`S` the tilt of
+$`\mathcal{O}_{\mathbb{C}_p}` and {lean}`ε` a compatible system of primitive {lean}`p`-power roots
+of unity, this is Colmez's period ring $`B_{\max}`.
+-/
 noncomputable abbrev BMaxAwayPeriod (ε : S) :=
   Localization.Away (toBMaxPlus p ε (bCrisPlusPeriod p ε))
 
 namespace BMaxAwayPeriod
 
-/-- The Frobenius endomorphism of `B⁺_max[1/t]`: the generic `bMaxAwayFrobenius` at the period
-`t`, which extends `BMaxPlus.frobenius`. -/
+/-- The Frobenius endomorphism of $`B^+_{\max}[1/t]`: the generic {name}`bMaxAwayFrobenius` at the
+period $`t`, which extends {name}`BMaxPlus.frobenius`. -/
 noncomputable abbrev frobenius (ε : S) : BMaxAwayPeriod p ε →+* BMaxAwayPeriod p ε :=
   bMaxAwayFrobenius p ε (bCrisPlusPeriod p ε) (isUnit_algebraMap_frobenius_bCrisPlusPeriod p ε)
 
-/-- Frobenius multiplies the period `t` of `B⁺_max[1/t]` by `p`. -/
+/-- Frobenius multiplies the period $`t` of $`B^+_{\max}[1/t]` by {lean}`p`. -/
 theorem frobenius_period (ε : S) :
     frobenius p ε (algebraMap (BMaxPlus p ε) (BMaxAwayPeriod p ε)
         (toBMaxPlus p ε (bCrisPlusPeriod p ε))) =
@@ -97,10 +114,10 @@ section Tilt
 variable {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)] [IsAdicComplete (Ideal.span {(p : A)}) A]
   [Algebra ℤ_[p] (WittVector p (PreTilt A p))]
 
-/-- Let `A` be a `p`-adically complete domain in which `p` is not a unit. The map
-`B⁺_max → B⁺_max[1/t]` is injective when `ξ` generates the kernel of Fontaine's map and
-`ε ^ (1 / p)` does not untilt to `1`. Regularity of `ξ` modulo `p` follows from these hypotheses
-(`isSMulRegular_xi`), since the tilt of a domain is a domain. -/
+/-- Let {lean}`A` be a {lean}`p`-adically complete domain in which {lean}`p` is not a unit. The map
+$`B^+_{\max} \to B^+_{\max}[1/t]` is injective when $`\xi` generates the kernel of Fontaine's map
+and $`\varepsilon^{1 / p}` does not untilt to $`1`. Regularity of $`\xi` modulo {lean}`p` follows
+from these hypotheses ({name}`isSMulRegular_xi`), since the tilt of a domain is a domain. -/
 theorem BMaxAwayPeriod.algebraMap_injective [IsDomain A] (ε : PreTilt A p)
     (hker : RingHom.ker (WittVector.fontaineTheta A p) = Ideal.span {xi p ε})
     (hε : PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε) ≠ 1) :

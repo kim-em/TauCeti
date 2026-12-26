@@ -11,33 +11,39 @@ public import Mathlib.RingTheory.RootsOfUnity.PrimitiveRoots
 public import TauCeti.RingTheory.DividedPowers.FactorialDvdPowIdeal
 
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic divisibility for rational powers of Teichmüller lifts
 
-In the `p`-adic Hodge theory setting, for a `p`-adically complete domain `A` with
-`¬IsUnit (p : A)`, a ring map `ι : W(A♭) →+* R`, and a local homomorphism `π : R →+* Q` satisfying
-`π ∘ ι = q ∘ θ` for Fontaine's map `θ : W(A♭) →+* A` with `ker θ ≤ (ξ)`, any divisor `c` of `ι ξ`
-gives `c * (ι [ε a] - 1) ∣ ι [ε 1] - 1` whenever `(ε (1 / a.den))♯` is a primitive `a.den`-th root
-of unity (`1 < a.den`). Specializing `π` to `R → R ⧸ factorialDvdPowIdeal R` when
-`(p : R) ∈ Ring.jacobson R` (in particular when `R` is `p`-adically complete, such as `A_max`) and
-`c = p` yields `p * (ι [ε a] - 1) ∣ ι [ε 1] - 1`.
+In the $`p`-adic Hodge theory setting, for a $`p`-adically complete domain $`A` with
+$`\neg \operatorname{IsUnit}(p)` in $`A`, a ring map $`\iota` from $`W(A^\flat)` to $`R`, and a
+local homomorphism $`\pi` from $`R` to $`Q` satisfying $`\pi \circ \iota = q \circ \theta` for
+Fontaine's map $`\theta` from $`W(A^\flat)` to $`A` with $`\ker \theta \le (\xi)`, any divisor $`c`
+of $`\iota \xi` gives $`c \cdot (\iota([\varepsilon(a)]) - 1) \mid \iota([\varepsilon(1)]) - 1`
+whenever $`(\varepsilon(1 / \operatorname{den}(a)))^\sharp` is a primitive
+$`\operatorname{den}(a)`-th root of unity ($`1 < \operatorname{den}(a)`). Specializing $`\pi` to
+$`R \to R / \operatorname{factorialDvdPowIdeal}(R)` when $`p \in \operatorname{jacobson}(R)` (in
+particular when $`R` is $`p`-adically complete, such as $`A_{\max}`) and $`c = p` yields
+$`p \cdot (\iota([\varepsilon(a)]) - 1) \mid \iota([\varepsilon(1)]) - 1`.
 
 ## Main results
 
-* `RingHom.mul_map_teichmuller_sub_one_dvd`: cyclotomic divisibility for rational powers of
-  Teichmüller lifts along `ι : W(A♭) →+* R` factoring through Fontaine's map `θ`.
-* `RingHom.natCast_mul_map_teichmuller_sub_one_dvd`,
-  `RingHom.natCast_mul_map_teichmuller_sub_one_dvd_of_isAdicComplete`: specializations to the
-  divided-power quotient `R → R ⧸ factorialDvdPowIdeal R`.
+* {forward}`RingHom.mul_map_teichmuller_sub_one_dvd`: cyclotomic divisibility for rational powers of
+  Teichmüller lifts along $`\iota` from $`W(A^\flat)` to $`R` factoring through Fontaine's map
+  $`\theta`.
+* {forward}`RingHom.natCast_mul_map_teichmuller_sub_one_dvd`,
+  {forward}`RingHom.natCast_mul_map_teichmuller_sub_one_dvd_of_isAdicComplete`: specializations to
+  the divided-power quotient $`R \to R / \operatorname{factorialDvdPowIdeal}(R)`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `cf8d57980d503952316f62ee86a46790e7d60e8c`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Crystalline/ComparisonMap.lean`
-(`New.Variety.CrysPeriodAlgebra.p_mul_teichmuller_sub_one_dvd`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+cf8d57980d503952316f62ee86a46790e7d60e8c, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Crystalline/ComparisonMap.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/PadicComparison/Crystalline/ComparisonMap.lean)
+(the source's corresponding divisibility lemma for crystalline period algebras).
 -/
 
 public section
@@ -51,10 +57,12 @@ variable {p : ℕ} [hp : Fact p.Prime]
   [IsAdicComplete (Ideal.span {(p : A)}) A]
   {R : Type*} [CommRing R]
 
-/-- Cyclotomic divisibility for rational powers of Teichmüller lifts along `ι : W(A♭) →+* R`
-factoring as `π ∘ ι = q ∘ θ` for a local homomorphism `π : R →+* Q`. If `ker θ ≤ (ξ)`, `c ∣ ι ξ`,
-and `(ε (1 / a.den))♯` is a primitive `a.den`-th root of unity (`1 < a.den`), then
-`c * (ι [ε a] - 1) ∣ ι [ε 1] - 1`. -/
+/-- Cyclotomic divisibility for rational powers of Teichmüller lifts along $`\iota` from
+$`W(A^\flat)` to $`R` factoring as $`\pi \circ \iota = q \circ \theta` for a local homomorphism
+{lean}`π : R →+* Q`. If $`\ker \theta \le (\xi)`, {lean}`c ∣ ι ξ`, and
+$`(\varepsilon(1 / \operatorname{den}(a)))^\sharp` is a primitive {lean}`a.den`-th root of unity
+({lean}`1 < a.den`), then $`c \cdot (\iota([\varepsilon(a)]) - 1) \mid \iota([\varepsilon(1)]) - 1`.
+-/
 theorem mul_map_teichmuller_sub_one_dvd {Q : Type*} [Semiring Q]
     (ι : WittVector p (PreTilt A p) →+* R) (π : R →+* Q) [IsLocalHom π] (q : A →+* Q)
     (hcomm : π.comp ι = q.comp (WittVector.fontaineTheta A p))
@@ -79,9 +87,10 @@ theorem mul_map_teichmuller_sub_one_dvd {Q : Type*} [Semiring Q]
     rw [hr, ← RingHom.comp_apply, hcomm, RingHom.comp_apply, WittVector.fontaineTheta_teichmuller]
   exact π.mul_apply_ofAdd_sub_one_dvd_apply_ofAdd_one_sub_one q r ha hπx hζ hc_dvd
 
-/-- Specialization of `RingHom.mul_map_teichmuller_sub_one_dvd` to
-`R → R ⧸ factorialDvdPowIdeal R` when `(p : R) ∈ Ring.jacobson R`: if `p ∣ ι ξ`, then
-`p * (ι [ε a] - 1) ∣ ι [ε 1] - 1`. -/
+/-- Specialization of {name}`RingHom.mul_map_teichmuller_sub_one_dvd` to
+$`R \to R / \operatorname{factorialDvdPowIdeal}(R)` when {lean}`(p : R) ∈ Ring.jacobson R`: if
+$`p \mid \iota \xi`, then $`p \cdot (\iota([\varepsilon(a)]) - 1) \mid \iota([\varepsilon(1)]) - 1`.
+-/
 theorem natCast_mul_map_teichmuller_sub_one_dvd (ι : WittVector p (PreTilt A p) →+* R)
     (hjac : (p : R) ∈ Ring.jacobson R) (q : A →+* R ⧸ TauCeti.factorialDvdPowIdeal R)
     (hcomm : (Ideal.Quotient.mk (TauCeti.factorialDvdPowIdeal R)).comp ι =
@@ -97,8 +106,9 @@ theorem natCast_mul_map_teichmuller_sub_one_dvd (ι : WittVector p (PreTilt A p)
   exact ι.mul_map_teichmuller_sub_one_dvd (Ideal.Quotient.mk (TauCeti.factorialDvdPowIdeal R)) q
     hcomm ε hker hpξ ha hζ
 
-/-- Specialization of `RingHom.natCast_mul_map_teichmuller_sub_one_dvd` to a `p`-adically complete
-ring `R` (such as `A_max`): if `p ∣ ι ξ`, then `p * (ι [ε a] - 1) ∣ ι [ε 1] - 1`. -/
+/-- Specialization of {name}`RingHom.natCast_mul_map_teichmuller_sub_one_dvd` to a
+{lean}`p`-adically complete ring {lean}`R` (such as $`A_{\max}`): if $`p \mid \iota \xi`, then
+$`p \cdot (\iota([\varepsilon(a)]) - 1) \mid \iota([\varepsilon(1)]) - 1`. -/
 theorem natCast_mul_map_teichmuller_sub_one_dvd_of_isAdicComplete
     [IsAdicComplete (Ideal.span {(p : R)}) R] (ι : WittVector p (PreTilt A p) →+* R)
     (q : A →+* R ⧸ TauCeti.factorialDvdPowIdeal R)

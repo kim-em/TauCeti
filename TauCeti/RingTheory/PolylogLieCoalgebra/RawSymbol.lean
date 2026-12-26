@@ -9,46 +9,52 @@ public import Mathlib.Algebra.Group.Units.Hom
 public import Mathlib.LinearAlgebra.Finsupp.VectorSpace
 public import Mathlib.Algebra.Module.Rat
 
+set_option doc.verso true
+
 /-!
 # Raw single and double polylogarithm symbols
 
 Goncharov and Rudenko present the weight-three and weight-four parts of their polylogarithmic
-Lie coalgebra of a field `F` by *single symbols* `{x}ₙ` and *double symbols* `{x, y}ₙ₋₁,₁` for
-units `x, y ∈ Fˣ`, modulo one generic functional equation on configurations of points of `ℙ¹(F)`
-and all of its specializations. Before any relation is imposed, the symbols span the free
-rational vector space on the disjoint union `Fˣ ⊔ (Fˣ × Fˣ)`.
+Lie coalgebra of a field $`F` by _single symbols_ $`\{x\}_n` and _double symbols_
+$`\{x, y\}_{n-1,1}` for units $`x, y \in F^\times`, modulo one generic functional equation on
+configurations of points of $`\mathbb{P}^1(F)` and all of its specializations. Before any
+relation is imposed, the symbols span the free rational vector space on the disjoint
+union $`F^\times \sqcup (F^\times \times F^\times)`.
 
-This file defines that free module, `TauCeti.RawPolylogSymbols F`, with its single generators
-`TauCeti.RawPolylogSymbols.single x` and double generators
-`TauCeti.RawPolylogSymbols.double x y`. The same module serves as the raw module in weight three
-(symbols `S₃(x)`, `D₂₁(x, y)`) and in weight four (symbols `S₄(x)`, `D₃₁(x, y)`); the weight only
-enters through the relations and through the specialization table
-(`TauCeti.RawPolylogSymbols.specializeAlong`).
+This file defines that free module, {forward}`TauCeti.RawPolylogSymbols` of $`F`, with its
+single generators {forward}`TauCeti.RawPolylogSymbols.single` of $`x` and double generators
+{forward}`TauCeti.RawPolylogSymbols.double` of $`x` and $`y`. The same module serves as the raw
+module in weight three (symbols $`S_3(x)`, $`D_{21}(x, y)`) and in weight four (symbols
+$`S_4(x)`, $`D_{31}(x, y)`); the weight only enters through the relations and through the
+specialization table (in {module -checked}`TauCeti.RingTheory.PolylogLieCoalgebra.Specialization`).
 
 ## Main definitions
 
-* `TauCeti.RawPolylogSymbols F`: the free `ℚ`-module on single and double symbols of units of `F`.
-* `TauCeti.RawPolylogSymbols.basis`: its basis of generators, indexed by `Fˣ ⊕ (Fˣ × Fˣ)`.
-* `TauCeti.RawPolylogSymbols.lift`: the linear map determined by values on the generators.
-* `TauCeti.RawPolylogSymbols.map`: the linear map induced by a monoid hom `F →* K`, for
+* {forward}`TauCeti.RawPolylogSymbols`: the free {lean}`ℚ`-module on single and double symbols of
+  units of $`F`.
+* {forward}`TauCeti.RawPolylogSymbols.basis`: its basis of generators, indexed by
+  $`F^\times \oplus (F^\times \times F^\times)`.
+* {forward}`TauCeti.RawPolylogSymbols.lift`: the linear map determined by values on the generators.
+* {forward}`TauCeti.RawPolylogSymbols.map`: the linear map induced by a monoid hom $`F \to K`, for
   instance a field embedding, acting on both arguments of every generator.
-* `TauCeti.RawPolylogSymbols.single₀` and `TauCeti.RawPolylogSymbols.double₀`: the symbols of
-  elements of a group with zero, with the convention that a symbol with an argument `0` is the
-  zero vector. Functional equations are written with them, since their arguments are values of
-  rational functions such as cross-ratios.
+* {forward}`TauCeti.RawPolylogSymbols.single₀` and {forward}`TauCeti.RawPolylogSymbols.double₀`:
+  the symbols of elements of a group with zero, with the convention that a symbol with an
+  argument {lean}`0` is the zero vector. Functional equations are written with them, since their
+  arguments are values of rational functions such as cross-ratios.
 
 ## Main results
 
-* `TauCeti.RawPolylogSymbols.hom_ext` and `TauCeti.RawPolylogSymbols.lift_unique`: a linear map
-  out of the raw module is determined by its values on the generators.
-* `TauCeti.RawPolylogSymbols.single_ne_double`: a single and a double generator are never equal,
-  even on the diagonal `x = y`.
-* `TauCeti.RawPolylogSymbols.map_id` and `TauCeti.RawPolylogSymbols.map_comp`: functoriality.
+* {forward}`TauCeti.RawPolylogSymbols.hom_ext` and {forward}`TauCeti.RawPolylogSymbols.lift_unique`:
+  a linear map out of the raw module is determined by its values on the generators.
+* {forward}`TauCeti.RawPolylogSymbols.single_ne_double`: a single and a double generator are
+  never equal, even on the diagonal $`x = y`.
+* {forward}`TauCeti.RawPolylogSymbols.map_id` and {forward}`TauCeti.RawPolylogSymbols.map_comp`:
+  functoriality.
 
 ## References
 
 * A. B. Goncharov and D. Rudenko, *Motivic correlators, cluster varieties and Zagier's
-  conjecture on ζ_F(4)*, §1.2.
+  conjecture on $`\zeta_F(4)`*, §1.2.
 -/
 
 public section
@@ -57,10 +63,10 @@ noncomputable section
 
 namespace TauCeti
 
-/-- The **raw polylogarithm symbol module** of `F`: the free `ℚ`-vector space on the disjoint
-union of `Fˣ` (the single symbols `{x}`) and `Fˣ × Fˣ` (the double symbols `{x, y}`). It is the
-module of raw symbols in both weights three and four, before the Goncharov–Rudenko relations are
-imposed. -/
+/-- The *raw polylogarithm symbol module* of {lean}`F`: the free $`\mathbb{Q}`-vector space on the
+disjoint union of $`F^x` (the single symbols $`\{x\}`) and $`F^x \times F^x` (the double symbols
+$`\{x, y\}`). It is the module of raw symbols in both weights three and four, before the
+Goncharov–Rudenko relations are imposed. -/
 def RawPolylogSymbols (F : Type*) [Monoid F] : Type _ := (Fˣ ⊕ Fˣ × Fˣ) →₀ ℚ
 
 namespace RawPolylogSymbols
@@ -73,15 +79,15 @@ instance : AddCommGroup (RawPolylogSymbols F) :=
 instance : Module ℚ (RawPolylogSymbols F) :=
   inferInstanceAs (Module ℚ ((Fˣ ⊕ Fˣ × Fˣ) →₀ ℚ))
 
-/-- The basis of `RawPolylogSymbols F` given by the single and double generators. -/
+/-- The basis of {lean}`RawPolylogSymbols F` given by the single and double generators. -/
 def basis : Module.Basis (Fˣ ⊕ Fˣ × Fˣ) ℚ (RawPolylogSymbols F) :=
   Finsupp.basisSingleOne
 
-/-- The single symbol `{x}` of a unit `x`. -/
+/-- The single symbol $`\{x\}` of a unit {lean}`x`. -/
 def single (x : Fˣ) : RawPolylogSymbols F :=
   basis (Sum.inl x)
 
-/-- The double symbol `{x, y}` of a pair of units. -/
+/-- The double symbol $`\{x, y\}` of a pair of units. -/
 def double (x y : Fˣ) : RawPolylogSymbols F :=
   basis (Sum.inr (x, y))
 
@@ -137,8 +143,8 @@ theorem hom_ext {M : Type*} [AddCommGroup M] [Module ℚ M]
 
 variable {M : Type*} [AddCommGroup M] [Module ℚ M]
 
-/-- The linear map out of the raw module with prescribed values `f x` on single symbols `{x}`
-and `g x y` on double symbols `{x, y}`. -/
+/-- The linear map out of the raw module with prescribed values $`f(x)` on single symbols $`\{x\}`
+and $`g(x, y)` on double symbols $`\{x, y\}`. -/
 def lift (f : Fˣ → M) (g : Fˣ → Fˣ → M) : RawPolylogSymbols F →ₗ[ℚ] M :=
   basis.constr ℚ (Sum.elim f fun p ↦ g p.1 p.2)
 
@@ -151,8 +157,8 @@ theorem lift_double (f : Fˣ → M) (g : Fˣ → Fˣ → M) (x y : Fˣ) :
     lift f g (double x y) = g x y := by
   rw [lift, double, Module.Basis.constr_basis, Sum.elim_inr]
 
-/-- The universal property: `lift f g` is the only linear map with the prescribed values on the
-generators. -/
+/-- The universal property: {lean}`lift f g` is the only linear map with the prescribed values on
+the generators. -/
 theorem lift_unique {f : Fˣ → M} {g : Fˣ → Fˣ → M} {φ : RawPolylogSymbols F →ₗ[ℚ] M}
     (h₁ : ∀ x, φ (single x) = f x) (h₂ : ∀ x y, φ (double x y) = g x y) : φ = lift f g := by
   ext <;> simp [h₁, h₂]
@@ -163,8 +169,8 @@ theorem lift_self (φ : RawPolylogSymbols F →ₗ[ℚ] M) :
     lift (fun x ↦ φ (single x)) (fun x y ↦ φ (double x y)) = φ :=
   (lift_unique (fun _ ↦ rfl) fun _ _ ↦ rfl).symm
 
-/-- The linear map of raw modules induced by a monoid hom `f : F →* K`, for instance a field
-embedding: it sends `{x}` to `{f x}` and `{x, y}` to `{f x, f y}`. -/
+/-- The linear map of raw modules induced by a monoid hom {lean}`f : F →* K`, for instance a field
+embedding: it sends $`\{x\}` to $`\{f(x)\}` and $`\{x, y\}` to $`\{f(x), f(y)\}`. -/
 def map (f : F →* K) : RawPolylogSymbols F →ₗ[ℚ] RawPolylogSymbols K :=
   lift (fun x ↦ single (Units.map f x)) fun x y ↦ double (Units.map f x) (Units.map f y)
 
@@ -193,14 +199,14 @@ section GroupWithZero
 variable {G H : Type*} [GroupWithZero G] [GroupWithZero H]
 
 open Classical in
-/-- The single symbol `{x}` of an element `x` of a group with zero, with the convention that the
-symbol `{0}` is the zero vector. -/
+/-- The single symbol $`\{x\}` of an element {lean}`x` of a group with zero, with the convention
+that the symbol $`\{0\}` is the zero vector. -/
 def single₀ (x : G) : RawPolylogSymbols G :=
   if hx : x = 0 then 0 else single (Units.mk0 x hx)
 
 open Classical in
-/-- The double symbol `{x, y}` of two elements of a group with zero, with the convention that a
-double symbol with an argument `0` is the zero vector. -/
+/-- The double symbol $`\{x, y\}` of two elements of a group with zero, with the convention that a
+double symbol with an argument $`0` is the zero vector. -/
 def double₀ (x y : G) : RawPolylogSymbols G :=
   if hx : x = 0 then 0 else if hy : y = 0 then 0 else double (Units.mk0 x hx) (Units.mk0 y hy)
 
@@ -231,8 +237,8 @@ theorem double₀_of_ne_zero {x y : G} (hx : x ≠ 0) (hy : y ≠ 0) :
     double₀ x y = double (Units.mk0 x hx) (Units.mk0 y hy) := by
   simp [double₀, hx, hy]
 
-/-- A monoid hom between groups with zero that sends `0` to `0`, for instance a field embedding,
-maps the single symbol of `x` to the single symbol of its image. -/
+/-- A monoid hom between groups with zero that sends $`0` to $`0`, for instance a field embedding,
+maps the single symbol of {lean}`x` to the single symbol of its image. -/
 theorem map_single₀ {f : G →* H} (hf : f 0 = 0) (x : G) :
     map f (single₀ x) = single₀ (f x) := by
   rcases eq_or_ne x 0 with rfl | hx
@@ -240,8 +246,8 @@ theorem map_single₀ {f : G →* H} (hf : f 0 = 0) (x : G) :
   · lift x to Gˣ using IsUnit.mk0 x hx
     simp [← Units.coe_map]
 
-/-- A monoid hom between groups with zero that sends `0` to `0`, for instance a field embedding,
-maps the double symbol of `x` and `y` to the double symbol of their images. -/
+/-- A monoid hom between groups with zero that sends $`0` to $`0`, for instance a field embedding,
+maps the double symbol of {lean}`x` and {lean}`y` to the double symbol of their images. -/
 theorem map_double₀ {f : G →* H} (hf : f 0 = 0) (x y : G) :
     map f (double₀ x y) = double₀ (f x) (f y) := by
   rcases eq_or_ne x 0 with rfl | hx

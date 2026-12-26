@@ -9,27 +9,29 @@ public import Mathlib.Algebra.Polynomial.Expand
 public import Mathlib.LinearAlgebra.Basis.Basic
 public import Mathlib.RingTheory.RingHom.Flat
 
+set_option doc.verso true
+
 /-!
 # A basis for polynomial power substitution
 
-For a positive integer `n`, substitution `t ↦ x ^ n` makes `R[x]` a finite free module over
-`R[t]`, with basis `1, x, …, x ^ (n - 1)`. This file constructs that basis and computes its
-coordinates: the coefficient polynomial in position `i` collects the coefficients in degrees
-congruent to `i` modulo `n`.
+For a positive integer $`n`, substitution $`t \mapsto x^n` makes $`R[x]` a finite free module over
+$`R[t]`, with basis $`1, x, \ldots, x^{n - 1}`. This file constructs that basis and computes its
+coordinates: the coefficient polynomial in position $`i` collects the coefficients in degrees
+congruent to $`i` modulo $`n`.
 
 In particular the power substitution is flat over every commutative ring, including in
-characteristic dividing `n`. This supplies the flat potential map for polynomial matrix
-factorizations of `x ^ n`.
+characteristic dividing $`n`. This supplies the flat potential map for polynomial matrix
+factorizations of $`x^n`.
 
-The basis construction works over a commutative semiring. Its scalar action is restriction
-along Mathlib's `Polynomial.expand R n`, stated using `RingHom.toAlgebra` locally, so the usual
-scalar action on polynomials is unchanged. The construction reuses `Module.Basis.mk`; the
+The basis construction works over a commutative semiring. Its scalar action is restriction along
+Mathlib's {lean}`Polynomial.expand R n`, stated using {name}`RingHom.toAlgebra` locally, so the usual
+scalar action on polynomials is unchanged. The construction reuses {name}`Module.Basis.mk`; the
 coefficient calculation supplies linear independence and the coordinate formula.
 
 ## References
 
-* D. Orlov, *Triangulated categories of singularities and D-branes in Landau–Ginzburg models*,
-  Proceedings of the Steklov Institute of Mathematics **246** (2004), Section 3.
+* D. Orlov, _Triangulated categories of singularities and D-branes in Landau–Ginzburg models_,
+  Proceedings of the Steklov Institute of Mathematics *246* (2004), Section 3.
 -/
 
 public section
@@ -86,21 +88,21 @@ private theorem expand_powers_span (hn : 0 < n) :
     exact heq ▸ Submodule.smul_mem _ (monomial (k / n) a)
       (Submodule.subset_span ⟨⟨k % n, Nat.mod_lt k hn⟩, rfl⟩)
 
-/-- The basis `1, x, …, x ^ (n - 1)` of `R[x]` over `R[t]` for `t ↦ x ^ n`. -/
+/-- The basis $`1, x, \ldots, x^{n - 1}` of $`R[x]` over $`R[t]` for $`t \mapsto x^n`. -/
 def expandBasis (hn : 0 < n) :
     letI : Module R[X] R[X] := (expand R n).toRingHom.toAlgebra.toModule
     Basis (Fin n) R[X] R[X] :=
   letI : Module R[X] R[X] := (expand R n).toRingHom.toAlgebra.toModule
   Basis.mk (expand_powers_linearIndependent R) (expand_powers_span R hn)
 
-/-- The `i`th basis vector for power substitution is `x ^ i`. -/
+/-- The {lean}`i`th basis vector for power substitution is $`x^i`. -/
 @[simp]
 theorem expandBasis_apply (hn : 0 < n) (i : Fin n) :
     expandBasis R hn i = (X ^ (i : ℕ) : R[X]) := by
   let : Module R[X] R[X] := (expand R n).toRingHom.toAlgebra.toModule
   exact Basis.mk_apply _ _ _
 
-/-- The coordinates collect coefficients by residue class modulo `n`. -/
+/-- The coordinates collect coefficients by residue class modulo {lean}`n`. -/
 @[simp]
 theorem expandBasis_repr_coeff (hn : 0 < n) (p : R[X]) (i : Fin n) (k : ℕ) :
     letI : Module R[X] R[X] := (expand R n).toRingHom.toAlgebra.toModule

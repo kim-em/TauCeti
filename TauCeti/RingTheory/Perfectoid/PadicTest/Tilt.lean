@@ -11,63 +11,66 @@ public import TauCeti.RingTheory.Perfectoid.Integral.Tilt
 public import TauCeti.RingTheory.Perfectoid.PadicTest.Basic
 public import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
 public import TauCeti.RingTheory.Perfectoid.Untilt
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tilting `p`-adic tests: perfection, divisibility and full faithfulness
+# Tilting $`p`-adic tests: perfection, divisibility and full faithfulness
 
-Let `c` be a `p`-adic test over a commutative ring `R` (see
-`TauCeti.RingTheory.Perfectoid.PadicTest.Basic`), with ring `S = ∏ i, Cell i` and tilt
-`S♭ = TauCeti.PadicTest.TiltRing`.
+Let $`c` be a $`p`-adic test over a commutative ring $`R` (see
+{module}`TauCeti.RingTheory.Perfectoid.PadicTest.Basic`), with ring
+$`S = \prod_i \operatorname{Cell}(i)` and tilt $`S^\flat` = {name}`TauCeti.PadicTest.TiltRing`.
 
-This file proves tilting statements for `p`-adic tests that specialize the
+This file proves tilting statements for $`p`-adic tests that specialize the
 general integral-perfectoid theory already in the library. The ring of a
 test is integral perfectoid: each cell is, by the instance
-`TauCeti.IsCell.isIntegralPerfectoid` in
-`TauCeti.RingTheory.Perfectoid.PadicTest.Basic`, and integral perfectoid
+{name}`TauCeti.IsCell.isIntegralPerfectoid` in
+{module}`TauCeti.RingTheory.Perfectoid.PadicTest.Basic`, and integral perfectoid
 rings are stable under products
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.pi`).
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.pi`).
 
-* The tilt `S♭` is perfect (Mathlib's `PerfectRing` instance for a
-  perfection), and it contains an element `t` — a choice of `p♭` — whose
-  untilt `t♯` is a unit multiple of `p` and which is a non-zero-divisor on
-  `S♭`
-  (`TauCeti.PadicTest.perfectRing_tilt_and_exists_associated_untilt_isLeftRegular`).
-  Over the ring of integers
-  `O_C` of `ℂ_p` of the references, `p♭` is the fixed element `ξ mod p`; over a
-  general base there is no chosen `ξ`, so the statement is made for every element
-  of `S♭` whose untilt is associated to `p`, and such an element exists by
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`.
-* Divisibility in `S♭` is detected by the untilt map
-  (`TauCeti.PadicTest.dvd_of_untilt_dvd`): if `x♯ ∣ y♯` in `S` then `x ∣ y` in
-  `S♭`. This is the specialization of `TauCeti.PreTilt.untilt_dvd_untilt_iff_pi`
+* The tilt $`S^\flat` is perfect (Mathlib's {name}`PerfectRing` instance for a perfection), and it
+  contains an element $`t` — a choice of $`p^\flat` — whose untilt $`t^\sharp` is a unit multiple of
+  $`p` and which is a non-zero-divisor on $`S^\flat`
+  ({forward}`TauCeti.PadicTest.perfectRing_tilt_and_exists_associated_untilt_isLeftRegular`). Over
+  the ring of integers $`O_C` of $`\mathbb{C}_p` of the references, $`p^\flat` is the fixed element
+  $`\xi \bmod p`; over a general base there is no chosen $`\xi`, so the statement is made for every
+  element of $`S^\flat` whose untilt is associated to $`p`, and such an element exists by
+  {name}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`.
+* Divisibility in $`S^\flat` is detected by the untilt map
+  ({forward}`TauCeti.PadicTest.dvd_of_untilt_dvd`): if $`x^\sharp \mid y^\sharp` in $`S` then
+  $`x \mid y` in $`S^\flat`. This is the specialization of
+  {name (scope := "TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing")}`TauCeti.PreTilt.untilt_dvd_untilt_iff_pi`
   to the family of cells.
-* Tilting is faithful on `p`-adic tests (`TauCeti.PadicTest.tiltFaithful`), and
-  it is full when the base `R` is integral perfectoid
-  (`TauCeti.PadicTest.tiltFull`): a map of tilts compatible with the tilts of the
-  structure maps is the tilt of a map of tests, by
-  `TauCeti.PreTilt.algHomEquiv`. The base `O_C` of the references is integral
-  perfectoid, so this recovers full faithfulness of tilting for tests over `O_C`.
+* Tilting is faithful on $`p`-adic tests ({forward}`TauCeti.PadicTest.tiltFaithful`), and it is full
+  when the base $`R` is integral perfectoid ({forward}`TauCeti.PadicTest.tiltFull`): a map of tilts
+  compatible with the tilts of the structure maps is the tilt of a map of tests, by
+  {name (scope := "TauCeti.RingTheory.Perfectoid.Integral.FullyFaithful")}`TauCeti.PreTilt.algHomEquiv`.
+  The base $`O_C` of the references is integral perfectoid, so this recovers full faithfulness of
+  tilting for tests over $`O_C`.
 
-See also the general-base theory of Fontaine's map, which is not
-specialized in this file: the tensor-product isomorphism
-`TauCeti.PreTilt.tensorWittVectorEquiv` and the bijection on algebra maps
-`TauCeti.PreTilt.wittVectorAlgHomEquiv` are the general forms of the
-isomorphism `O_C ⊗_{A_inf} W(S♭) ≅ S` and of the corresponding bijection
-on algebra maps for the base `O_C` with its chosen generator `ξ` of
-`ker θ`.
+See also the general-base theory of Fontaine's map, which is not specialized in this file: the
+tensor-product isomorphism
+{name (scope := "TauCeti.RingTheory.Perfectoid.Integral.TensorProduct")}`TauCeti.PreTilt.tensorWittVectorEquiv`
+and the bijection on algebra maps {name}`TauCeti.PreTilt.wittVectorAlgHomEquiv` are the general
+forms of the isomorphism $`O_C \otimes_{A_{\inf}} W(S^\flat) \cong S` and of the corresponding
+bijection on algebra maps for the base $`O_C` with its chosen generator $`\xi` of $`\ker \theta`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Publ. Math.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Publ. Math.
   IHÉS 128 (2018), Lemma 3.10.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Theorem 5.2.
-* `grh-lean`, https://github.com/lsernau/grh-lean, file
-  `src/Lib/PadicComparison/Descent/TestCovers.lean` (declarations
-  `New.Variety.PadicTest.isPerfectTorsionFree_tilt`,
-  `New.Variety.PadicTest.dvd_of_untilt_dvd`, and the instances `tilt.Full` and
-  `tilt.Faithful`); Apache 2.0, Copyright 2026 Anthropic, PBC. The statements
-  are adapted from there, with the base `O_C` generalized to a commutative
-  ring `R`, following `TauCeti.PadicTest`.
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Theorem 5.2.
+* grh-lean, https://github.com/lsernau/grh-lean, file
+  src/Lib/PadicComparison/Descent/TestCovers.lean (declarations
+  [New.Variety.PadicTest.isPerfectTorsionFree\_tilt][tilt-src], the source's version of
+  {forward}`TauCeti.PadicTest.dvd_of_untilt_dvd`, and the instances for fullness of tilting and for
+  faithfulness of tilting); Apache 2.0, Copyright 2026 Anthropic, PBC. The statements are adapted
+  from there, with the base $`O_C` generalized to a commutative ring $`R`, following
+  {name}`TauCeti.PadicTest`.
+
+[tilt-src]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCovers.lean#L120
 -/
 
 public section
@@ -90,12 +93,12 @@ attribute [instance] nonempty commRing isCell
 variable [Fact ¬IsUnit (p : R)]
 
 omit [Fact ¬IsUnit (p : R)] in
-/-- **Divisibility in the tilt of a test is detected by the untilt map.** For
-`x, y ∈ S♭`, `x♯ ∣ y♯` in `S` if and only if `x ∣ y` in `S♭`: both sides are
-read off componentwise through the identification of `S♭` with the product of
-the tilts of the cells, where it is
-`TauCeti.PreTilt.untilt_dvd_untilt_iff` for the integrally closed domain
-`Cell i`. -/
+/-- *Divisibility in the tilt of a test is detected by the untilt map.* For $`x, y \in S^\flat`,
+$`x^\sharp \mid y^\sharp` in $`S` if and only if $`x \mid y` in $`S^\flat`: both sides are read off
+componentwise through the identification of $`S^\flat` with the product of the tilts of the cells,
+where it is
+{name (scope := "TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing")}`TauCeti.PreTilt.untilt_dvd_untilt_iff`
+for the integrally closed domain $`\operatorname{Cell}(i)`. -/
 theorem untilt_dvd_untilt_iff {x y : c.TiltRing} :
     x.untilt ∣ y.untilt ↔ x ∣ y := by
   have : ∀ i, IsDomain (c.Cell i) := fun _ ↦ IsCell.toIsDomain (p := p)
@@ -104,13 +107,14 @@ theorem untilt_dvd_untilt_iff {x y : c.TiltRing} :
   exact PreTilt.untilt_dvd_untilt_iff_pi
 
 omit [Fact ¬IsUnit (p : R)] in
-/-- If `x♯ ∣ y♯` in the ring of a `p`-adic test, then `x ∣ y` in its tilt. -/
+/-- If $`x^\sharp \mid y^\sharp` in the ring of a {lean}`p`-adic test, then $`x \mid y` in its tilt.
+-/
 theorem dvd_of_untilt_dvd {x y : c.TiltRing} (h : x.untilt ∣ y.untilt) : x ∣ y :=
   c.untilt_dvd_untilt_iff.mp h
 
 omit [Fact ¬IsUnit (p : R)] in
-/-- An element of the tilt of a `p`-adic test whose untilt is a unit multiple of
-`p` is a non-zero-divisor on the tilt: its untilt is a non-zero-divisor on the
+/-- An element of the tilt of a {lean}`p`-adic test whose untilt is a unit multiple of
+{lean}`p` is a non-zero-divisor on the tilt: its untilt is a non-zero-divisor on the
 ring of the test, and non-zero-divisors lift along the untilt map. -/
 theorem mem_nonZeroDivisors_of_associated_untilt {t : c.TiltRing}
     (ht : Associated t.untilt (p : c.ProdRing)) : t ∈ (c.TiltRing)⁰ := by
@@ -120,13 +124,13 @@ theorem mem_nonZeroDivisors_of_associated_untilt {t : c.TiltRing}
   exact (mul_mem_nonZeroDivisors.mp hmem).1
 
 omit [Fact ¬IsUnit (p : R)] in
-/-- **The tilt of a `p`-adic test is perfect and `p♭`-torsion-free.** The tilt
-`S♭` is a perfect ring, and it contains an element `t` — a choice of `p♭` —
-whose untilt `t♯` is a unit multiple of `p` in `S` and which is regular
-(a non-zero-divisor) on `S♭`. Such a `t` exists because `S` is integral
-perfectoid (`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`),
-and every such `t` is regular by
-`TauCeti.PadicTest.mem_nonZeroDivisors_of_associated_untilt`. -/
+/-- *The tilt of a {lean}`p`-adic test is perfect and $`p^\flat`-torsion-free.* The tilt
+$`S^\flat` is a perfect ring, and it contains an element $`t` — a choice of $`p^\flat` —
+whose untilt $`t^\sharp` is a unit multiple of {lean}`p` in $`S` and which is regular
+(a non-zero-divisor) on $`S^\flat`. Such a $`t` exists because $`S` is integral
+perfectoid ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`),
+and every such $`t` is regular by
+{name}`TauCeti.PadicTest.mem_nonZeroDivisors_of_associated_untilt`. -/
 theorem perfectRing_tilt_and_exists_associated_untilt_isLeftRegular :
     PerfectRing c.TiltRing p ∧
       ∃ t : c.TiltRing, Associated t.untilt (p : c.ProdRing) ∧ IsLeftRegular t := by
@@ -138,9 +142,9 @@ theorem perfectRing_tilt_and_exists_associated_untilt_isLeftRegular :
 
 /-! ### Full faithfulness of tilting -/
 
-/-- Tilting is faithful on `p`-adic tests: a map of tests is determined by its
-tilt, since Fontaine's map `θ` of the ring of the source test is surjective
-(that ring being integral perfectoid) and `θ` intertwines a map with its tilt. -/
+/-- Tilting is faithful on {lean}`p`-adic tests: a map of tests is determined by its
+tilt, since Fontaine's map $`\theta` of the ring of the source test is surjective
+(that ring being integral perfectoid) and $`\theta` intertwines a map with its tilt. -/
 instance tiltFaithful : Functor.Faithful (tilt (p := p) (R := R)) where
   map_injective {X Y} {f g} h := by
     have hfg : tiltAlgHom (c := X) f = tiltAlgHom (c := X) g :=
@@ -156,11 +160,11 @@ instance tiltFaithful : Functor.Faithful (tilt (p := p) (R := R)) where
     intro x
     exact DFunLike.congr_fun hfg x
 
-/-- Tilting is full on `p`-adic tests over an integral perfectoid base: a map of
-tilts compatible with the tilts of the structure maps — which is what being a
-map over the tilt of the base means — is the tilt of a map of tests, by
-`TauCeti.PreTilt.algHomEquiv` applied to the rings of the tests, themselves
-integral perfectoid. -/
+/-- Tilting is full on {lean}`p`-adic tests over an integral perfectoid base: a map of tilts
+compatible with the tilts of the structure maps — which is what being a map over the tilt of the
+base means — is the tilt of a map of tests, by
+{name (scope := "TauCeti.RingTheory.Perfectoid.Integral.FullyFaithful")}`TauCeti.PreTilt.algHomEquiv`
+applied to the rings of the tests, themselves integral perfectoid. -/
 instance tiltFull [Perfectoid.IsIntegralPerfectoid p R] :
     Functor.Full (tilt (p := p) (R := R)) where
   map_surjective {X Y} φ := by

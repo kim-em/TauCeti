@@ -10,30 +10,34 @@ public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.RingTheory.Perfectoid.Basic
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Basic
 import TauCeti.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebraically closed nonarchimedean fields are perfectoid
 
-Let `K` be a complete algebraically closed nontrivially normed field with ultrametric norm, and let
-`p ≠ 0` be a natural number with `‖p‖ < 1` in `K`. Then `K` is a perfectoid Tate ring at `p`: its
-power-bounded subring is the closed unit ball, a `p`-th root `ϖ` of any `c ≠ 0` with
-`‖p‖ ≤ ‖c‖ < 1` (for example `c = p` when `p ≠ 0` in `K`) is a pseudouniformiser with
-`ϖ ^ p ∣ p` in `K°`, and every element of `K°` has a `p`-th root. Choosing compatible `p`-power
-roots of `ϖ` gives a pseudouniformiser with compatible roots; completeness is not needed for this.
-Both characteristics are covered: when `p = 0` in `K` the condition `‖p‖ < 1` is automatic.
+Let $`K` be a complete algebraically closed nontrivially normed field with ultrametric norm, and let
+$`p \ne 0` be a natural number with $`\|p\| < 1` in $`K`. Then $`K` is a perfectoid Tate ring at
+$`p`: its power-bounded subring is the closed unit ball, a $`p`-th root $`\varpi` of any $`c \ne 0`
+with $`\|p\| \le \|c\| < 1` (for example $`c = p` when $`p \ne 0` in $`K`) is a pseudouniformiser
+with $`\varpi^p \mid p` in $`K^{\circ}`, and every element of $`K^{\circ}` has a $`p`-th root.
+Choosing compatible $`p`-power roots of $`\varpi` gives a pseudouniformiser with compatible roots;
+completeness is not needed for this. Both characteristics are covered: when $`p = 0` in $`K` the
+condition $`\|p\| < 1` is automatic.
 
 ## Main results
 
-* `TauCeti.Perfectoid.nonempty_pseudoUniformizerRoots_of_isAlgClosed`: an algebraically closed
-  ultrametric nontrivially normed field with `‖p‖ < 1` has a pseudouniformiser with compatible
-  `p`-power roots.
-* `TauCeti.Perfectoid.isPerfectoidTateRing_of_isAlgClosed`: a complete algebraically closed
-  ultrametric nontrivially normed field with `‖p‖ < 1` is a perfectoid Tate ring at `p`.
+* {forward}`TauCeti.Perfectoid.nonempty_pseudoUniformizerRoots_of_isAlgClosed`: an algebraically
+  closed ultrametric nontrivially normed field with $`\|p\| < 1` has a pseudouniformiser with
+  compatible $`p`-power roots.
+* {forward}`TauCeti.Perfectoid.isPerfectoidTateRing_of_isAlgClosed`: a complete algebraically closed
+  ultrametric nontrivially normed field with $`\|p\| < 1` is a perfectoid Tate ring at $`p`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Definition 3.1.
-* P. Scholze, *Perfectoid spaces*, Definition 3.1 and Proposition 3.8.
+* P. Scholze, _Étale cohomology of diamonds_, Definition 3.1.
+* P. Scholze, _Perfectoid spaces_, Definition 3.1 and Proposition 3.8.
 -/
 
 public section
@@ -42,10 +46,10 @@ open TauCeti.Huber
 
 namespace TauCeti.Perfectoid
 
-/-- **An algebraically closed nonarchimedean field with `‖p‖ < 1` has a pseudouniformiser with
-compatible `p`-power roots.** If `K` is an algebraically closed ultrametric nontrivially normed
-field and `p ≠ 0` is a natural number with `‖(p : K)‖ < 1`, then `K` has a pseudouniformiser
-with compatible `p`-power roots. -/
+/-- *An algebraically closed nonarchimedean field with $`\|p\| < 1` has a pseudouniformiser with
+compatible {lean}`p`-power roots.* If {lean}`K` is an algebraically closed ultrametric nontrivially
+normed field and $`p \ne 0` is a natural number with $`\|(p : K)\| < 1`, then {lean}`K` has a
+pseudouniformiser with compatible {lean}`p`-power roots. -/
 theorem nonempty_pseudoUniformizerRoots_of_isAlgClosed {K : Type*} [NontriviallyNormedField K]
     [IsUltrametricDist K] [IsAlgClosed K] {p : ℕ} [NeZero p] (hpK : ‖(p : K)‖ < 1) :
     Nonempty (PseudoUniformizerRoots p K) := by
@@ -74,11 +78,12 @@ theorem nonempty_pseudoUniformizerRoots_of_isAlgClosed {K : Type*} [Nontrivially
   · ext
     simp [hroots, hϖ, mul_div_cancel₀ _ hc0]
 
-/-- **A complete algebraically closed nonarchimedean field with `‖p‖ < 1` is perfectoid.** If `K`
-is a complete algebraically closed ultrametric nontrivially normed field and `p ≠ 0` is a natural
-number with `‖(p : K)‖ < 1`, then `K` is a perfectoid Tate ring at `p`: a pseudouniformiser `ϖ`
-with compatible roots (`nonempty_pseudoUniformizerRoots_of_isAlgClosed`) has `ϖ ^ p ∣ p` in `K°`,
-and every element of `K°` has a `p`-th root. -/
+/-- *A complete algebraically closed nonarchimedean field with $`\|p\| < 1` is perfectoid.* If
+{lean}`K` is a complete algebraically closed ultrametric nontrivially normed field and $`p \ne 0` is
+a natural number with $`\|(p : K)\| < 1`, then {lean}`K` is a perfectoid Tate ring at {lean}`p`: a
+pseudouniformiser $`\varpi` with compatible roots
+({name}`nonempty_pseudoUniformizerRoots_of_isAlgClosed`) has $`\varpi^p \mid p` in $`K^{\circ}`, and
+every element of $`K^{\circ}` has a {lean}`p`-th root. -/
 theorem isPerfectoidTateRing_of_isAlgClosed {K : Type*} [NontriviallyNormedField K]
     [IsUltrametricDist K] [CompleteSpace K] [IsAlgClosed K] {p : ℕ} [NeZero p]
     (hpK : ‖(p : K)‖ < 1) : IsPerfectoidTateRing p K :=

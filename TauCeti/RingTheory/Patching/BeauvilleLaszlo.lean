@@ -10,71 +10,80 @@ public import TauCeti.RingTheory.Patching.Glueable
 import Mathlib.Algebra.Module.LocalizedModule.Away
 import Mathlib.RingTheory.Localization.BaseChange
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Beauville–Laszlo theorem
 
-Let `(R → R', f)` be a glueing pair (`TauCeti.GlueingPair`), let `R_f` be a localization of `R`
-away from `f` and `R'_f` one of `R'` away from the image `f'` of `f`. A patching datum `D` over
-the square `R → R'`, `R_f → R'_f` is an `R'`-module `M'`, an `R_f`-module `M₁` and an
-isomorphism `α : R'_f ⊗[R'] M' ≃ R'_f ⊗[R_f] M₁`. Its module of sections is
-`M = {(x, y) | α (1 ⊗ x) = 1 ⊗ y}`. This file proves that every patching datum is *effective*:
-`M` is glueable (`TauCeti.IsGlueable`), the comparison maps `R' ⊗[R] M → M'` and
-`R_f ⊗[R] M → M₁` are bijective, and the difference map `M' × M₁ → R'_f ⊗[R_f] M₁` is surjective
-(Stacks, Theorem 15.92.16). Equivalently, the counit `Can (sections D) ⟶ D` of the adjunction
-`Can ⊣ sections` is an isomorphism. Together with the recovery of glueable modules from their
-canonical data (`TauCeti.ExactSquare.isGlueable_iff_bijective_canUnit`) and the descent of
-morphisms (`TauCeti.ExactSquare.canHomEquiv`), this is the Beauville–Laszlo theorem: extension of
-scalars identifies glueable `R`-modules with patching data over the square. No flatness of
-`R → R'` and no noetherian hypothesis are needed, so it applies to the `f`-adic completion of any
-ring in which `f` is a nonzerodivisor (`IsRegular.glueingPair_adicCompletion`).
+Let $`(R \to R', f)` be a glueing pair ({name}`TauCeti.GlueingPair`), let $`R_f` be a localization
+of $`R` away from $`f` and $`R'_f` one of $`R'` away from the image $`f'` of $`f`. A patching datum
+$`D` over the square $`R \to R'`, $`R_f \to R'_f` is an $`R'`-module $`M'`, an $`R_f`-module $`M_1`
+and an isomorphism $`\alpha : R'_f \otimes_{R'} M' \simeq R'_f \otimes_{R_f} M_1`. Its module of
+sections is $`M = \{(x, y) \mid \alpha(1 \otimes x) = 1 \otimes y\}`. This file proves that every
+patching datum is _effective_: $`M` is glueable ({name}`TauCeti.IsGlueable`), the comparison maps
+$`R' \otimes_{R} M \to M'` and $`R_f \otimes_{R} M \to M_1` are bijective, and the difference map
+$`M' \times M_1 \to R'_f \otimes_{R_f} M_1` is surjective (Stacks, Theorem 15.92.16). Equivalently,
+the counit $`\operatorname{Can}(\operatorname{sections}(D)) \longrightarrow D` of the adjunction
+$`\operatorname{Can} \dashv \operatorname{sections}` is an isomorphism. Together with the recovery
+of glueable modules from their canonical data
+({name}`TauCeti.ExactSquare.isGlueable_iff_bijective_canUnit`) and the descent of morphisms
+({name}`TauCeti.ExactSquare.canHomEquiv`), this is the Beauville–Laszlo theorem: extension of
+scalars identifies glueable $`R`-modules with patching data over the square. No flatness of
+$`R \to R'` and no noetherian hypothesis are needed, so it applies to the $`f`-adic completion of
+any ring in which $`f` is a nonzerodivisor
+({name (scope := "TauCeti.RingTheory.AdicCompletion.Fracture")}`IsRegular.glueingPair_adicCompletion`).
 
 Some of these statements hold more generally. The second comparison map is bijective, and the
-sections are glueable, for every patching datum over a square `R → R'`, `R_f → R'_f`, glueing
-pair or not. Surjectivity of the first comparison map and of the difference map only needs `R`
-to be dense in `R'` modulo every power of `f`.
+sections are glueable, for every patching datum over a square $`R \to R'`, $`R_f \to R'_f`, glueing
+pair or not. Surjectivity of the first comparison map and of the difference map only needs $`R`
+to be dense in $`R'` modulo every power of $`f`.
 
-In particular the hypothesis `TauCeti.UniversalPatching` of Kedlaya–Liu, Lemma 1.3.9 holds for
-the square of a glueing pair, and the two corner spectra cover `Spec R`. So the sections of a
-patching datum with finite projective pieces are finite projective over `R`: finite projective
-modules glue along a glueing pair.
+In particular the hypothesis {name}`TauCeti.UniversalPatching` of Kedlaya–Liu, Lemma 1.3.9 holds for
+the square of a glueing pair, and the two corner spectra cover $`\operatorname{Spec} R`. So the
+sections of a patching datum with finite projective pieces are finite projective over $`R`: finite
+projective modules glue along a glueing pair.
 
 ## Main results
 
-* `TauCeti.PatchingData.surjective_compareLeft`, `TauCeti.PatchingData.surjective_transition_sub`:
-  if `R` is dense in `R'` modulo every power of `f`, the first comparison map and the difference
-  map `(x, y) ↦ α (1 ⊗ x) - 1 ⊗ y` are surjective.
-* `TauCeti.PatchingData.bijective_compareRight`: the second comparison map
-  `R_f ⊗[R] M → M₁` is bijective.
-* `TauCeti.PatchingData.isGlueable_sections`: the sections are glueable.
-* `TauCeti.GlueingPair.bijective_compareLeft`: for a glueing pair, the first comparison map
-  `R' ⊗[R] M → M'` is bijective (Stacks, Theorem 15.92.16).
-* `TauCeti.GlueingPair.isIso_compareHom`, `TauCeti.GlueingPair.isIso_counit`: for a glueing pair,
-  every patching datum is isomorphic to the canonical datum of its sections.
-* `TauCeti.GlueingPair.universalPatching`, `TauCeti.GlueingPair.coversMaximal`: the square of a
-  glueing pair satisfies the hypotheses of Kedlaya–Liu, Lemma 1.3.9.
-* `TauCeti.GlueingPair.finite_sections`, `TauCeti.GlueingPair.projective_sections`: the sections
-  of a patching datum with finite projective pieces are finite projective.
+* {forward}`TauCeti.PatchingData.surjective_compareLeft`,
+  {forward}`TauCeti.PatchingData.surjective_transition_sub`: if $`R` is dense in $`R'` modulo every
+  power of $`f`, the first comparison map and the difference map
+  $`(x, y) \mapsto \alpha (1 \otimes x) - 1 \otimes y` are surjective.
+* {forward}`TauCeti.PatchingData.bijective_compareRight`: the second comparison map
+  $`R_f \otimes_{R} M \to M_1` is bijective.
+* {forward}`TauCeti.PatchingData.isGlueable_sections`: the sections are glueable.
+* {forward}`TauCeti.GlueingPair.bijective_compareLeft`: for a glueing pair, the first comparison map
+  $`R' \otimes_{R} M \to M'` is bijective (Stacks, Theorem 15.92.16).
+* {forward}`TauCeti.GlueingPair.isIso_compareHom`, {forward}`TauCeti.GlueingPair.isIso_counit`: for
+  a glueing pair, every patching datum is isomorphic to the canonical datum of its sections.
+* {forward}`TauCeti.GlueingPair.universalPatching`, {forward}`TauCeti.GlueingPair.coversMaximal`:
+  the square of a glueing pair satisfies the hypotheses of Kedlaya–Liu, Lemma 1.3.9.
+* {forward}`TauCeti.GlueingPair.finite_sections`,
+  {forward}`TauCeti.GlueingPair.projective_sections`: the sections of a patching datum with finite
+  projective pieces are finite projective.
 
 ## Implementation notes
 
-Write `f'ᵏ` also for the image of `fᵏ` in the overlap. Each `y ∈ M₁` has a multiple `fᵏ y` that
-is the second coordinate of a section, since `α⁻¹ (1 ⊗ y)` has a numerator in `M'`. This gives
-bijectivity of the second comparison map: the projection `M → M₁` is a localization away from
-`f`. For the first comparison map, write an element of the overlap as `r' ⊗ y` and `r'` as
-`a + f'ᵏ b` with `a ∈ R`. Then `r' ⊗ y` is `1 ⊗ a y` plus `b` times the image of a section, which
-gives surjectivity. For injectivity, the kernel of the first comparison map lies in the
-`f`-power torsion of `R' ⊗[R] M`, because the second comparison map is injective. Over the exact
-square of a glueing pair, that torsion comes from the `f`-power torsion of `M`
-(`TauCeti.ExactSquare.surjOn_torsion'`), on which the first projection is injective.
+Write $`f'^k` also for the image of $`f^k` in the overlap. Each $`y \in M_1` has a multiple $`f^k y`
+that is the second coordinate of a section, since $`\alpha^{-1} (1 \otimes y)` has a numerator in
+$`M'`. This gives bijectivity of the second comparison map: the projection $`M \to M_1` is a
+localization away from $`f`. For the first comparison map, write an element of the overlap as
+$`r' \otimes y` and $`r'` as $`a + f'^k b` with $`a \in R`. Then $`r' \otimes y` is $`1 \otimes a y`
+plus $`b` times the image of a section, which gives surjectivity. For injectivity, the kernel of the
+first comparison map lies in the $`f`-power torsion of $`R' \otimes_{R} M`, because the second
+comparison map is injective. Over the exact square of a glueing pair, that torsion comes from the
+$`f`-power torsion of $`M` ({name}`TauCeti.ExactSquare.surjOn_torsion'`), on which the first
+projection is injective.
 
 ## References
 
 * [The Stacks Project, Section 15.92](https://stacks.math.columbia.edu/tag/0BNI), Theorem 15.92.16
   (Tag 0BP2) and its proof.
-* A. Beauville, Y. Laszlo, *Un lemme de descente*, C. R. Acad. Sci. Paris Sér. I Math. 320
+* A. Beauville, Y. Laszlo, _Un lemme de descente_, C. R. Acad. Sci. Paris Sér. I Math. 320
   (1995), 335–340.
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Lemma 1.3.9 ([arXiv:1301.0792](https://arxiv.org/abs/1301.0792)).
 -/
 
@@ -94,8 +103,8 @@ namespace PatchingData
 
 variable (D : PatchingData R R' R₂ L)
 
-/-- An `f`-power torsion section with vanishing first coordinate vanishes: its second coordinate
-is `f`-power torsion in a module over `R_f`. -/
+/-- An {lean}`f`-power torsion section with vanishing first coordinate vanishes: its second
+coordinate is {lean}`f`-power torsion in a module over $`R_f`. -/
 private theorem eq_zero_of_mem_torsion' {s : D.sections}
     (hs : s ∈ Submodule.torsion' R D.sections (Submonoid.powers f))
     (h₁ : (s : D.left × D.right).1 = 0) : s = 0 := by
@@ -105,14 +114,14 @@ private theorem eq_zero_of_mem_torsion' {s : D.sections}
   rw [← map_pow, algebraMap_smul]
   simpa [Submonoid.smul_def] using congr(($hn : D.left × D.right).2)
 
-/-- **The sections are glueable.** For every patching datum over a square `R → R'`, `R_f → L`,
-the module of sections is glueable for `(R → R', f)`. -/
+/-- *The sections are glueable.* For every patching datum over a square $`R \to R'`, $`R_f \to L`,
+the module of sections is glueable for $`(R \to R', f)`. -/
 theorem isGlueable_sections : IsGlueable R' f D.sections :=
   isGlueable_iff.mpr fun s hs h0 ↦
     D.eq_zero_of_mem_torsion' hs (by simpa using congr(D.compareLeft $h0))
 
 omit [IsScalarTower R R' L] [IsLocalization.Away f R₂] in
-/-- A scalar from `R` moves from the overlap to the second piece. -/
+/-- A scalar from {lean}`R` moves from the overlap to the second piece. -/
 private theorem mul_algebraMap_tmul (l : L) (c : R) (y : D.right) :
     (l * algebraMap R L c) ⊗ₜ[R₂] y = l ⊗ₜ (c • y) := by
   simp [IsScalarTower.algebraMap_apply R R₂ L, mul_comm _ (algebraMap R₂ L _), ← Algebra.smul_def,
@@ -124,7 +133,7 @@ private theorem algebraMap_tmul (c : R) (y : D.right) :
   rw [← D.mul_algebraMap_tmul, one_mul]
 
 omit [Algebra R L] [IsScalarTower R R' L] [IsScalarTower R R₂ L] [IsLocalization.Away f R₂] in
-/-- A scalar from `R'` moves from the first piece into the overlap. -/
+/-- A scalar from {lean}`R'` moves from the first piece into the overlap. -/
 private theorem transition_tmul_smul (b : R') (x : D.left) :
     D.transition (1 ⊗ₜ (b • x)) = algebraMap R' L b • D.transition (1 ⊗ₜ x) := by
   simp [← map_smul, smul_tmul']
@@ -133,8 +142,8 @@ variable [IsLocalization.Away (algebraMap R R' f) L]
 
 omit [IsLocalization.Away f R₂] in
 variable (f) in
-/-- Every element `y` of the second piece becomes the second coordinate of a section after
-multiplication by a power of `f`. -/
+/-- Every element {lean}`y` of the second piece becomes the second coordinate of a section after
+multiplication by a power of {lean}`f`. -/
 private theorem exists_mem_sections_pow_smul (y : D.right) :
     ∃ (k : ℕ) (x : D.left), (x, f ^ k • y) ∈ D.sections := by
   obtain ⟨k, x, hx⟩ := IsLocalizedModule.Away.surj
@@ -148,8 +157,9 @@ private theorem exists_mem_sections_pow_smul (y : D.right) :
         simp [smul_tmul', IsScalarTower.algebraMap_apply R R' L]
     _ = 1 ⊗ₜ (f ^ k • y) := D.algebraMap_tmul _ _
 
-/-- If `R` is dense in `R'` modulo every power of `f`, every element of the overlap is
-`α (1 ⊗ x) + 1 ⊗ y` with `x` in the image of the first comparison map. -/
+/-- If {lean}`R` is dense in {lean}`R'` modulo every power of {lean}`f`, every element of the
+overlap is $`\alpha (1 \otimes x) + 1 \otimes y` with $`x` in the image of the first comparison map.
+-/
 private theorem exists_eq_transition_compareLeft_add
     (hs : ∀ (n : ℕ) (y : R'), ∃ x : R, y - algebraMap R R' x ∈ Ideal.span {algebraMap R R' f ^ n})
     (t : L ⊗[R₂] D.right) :
@@ -188,8 +198,8 @@ private theorem exists_eq_transition_compareLeft_add
           simp only [compareLeft_tmul, transition_tmul_smul, (D.mem_sections_iff _).mp hx,
             smul_tmul', smul_eq_mul, mul_one]
 
-/-- If `R` is dense in `R'` modulo every power of `f`, the first comparison map
-`R' ⊗[R] sections D → M'` is surjective. -/
+/-- If {lean}`R` is dense in {lean}`R'` modulo every power of {lean}`f`, the first comparison map
+$`R' \otimes_{R} \operatorname{sections}(D) \to M'` is surjective. -/
 theorem surjective_compareLeft
     (hs : ∀ (n : ℕ) (y : R'), ∃ x : R, y - algebraMap R R' x ∈ Ideal.span {algebraMap R R' f ^ n}) :
     Function.Surjective D.compareLeft := by
@@ -199,9 +209,10 @@ theorem surjective_compareLeft
     rw [mem_sections_iff, tmul_sub, map_sub, hay, add_sub_cancel_left]
   exact ⟨a + 1 ⊗ₜ ⟨_, hmem⟩, by simp⟩
 
-/-- If `R` is dense in `R'` modulo every power of `f`, the difference map
-`(x, y) ↦ α (1 ⊗ x) - 1 ⊗ y` to the overlap is surjective: the sequence
-`0 → sections D → M' × M₁ → R'_f ⊗[R_f] M₁ → 0` is exact on the right. -/
+/-- If {lean}`R` is dense in {lean}`R'` modulo every power of {lean}`f`, the difference map
+$`(x, y) \mapsto \alpha (1 \otimes x) - 1 \otimes y` to the overlap is surjective: the sequence
+$`0 \to \operatorname{sections}(D) \to M' \times M_1 \to R'_f \otimes_{R_f} M_1 \to 0` is exact on
+the right. -/
 theorem surjective_transition_sub
     (hs : ∀ (n : ℕ) (y : R'), ∃ x : R, y - algebraMap R R' x ∈ Ideal.span {algebraMap R R' f ^ n}) :
     Function.Surjective fun x : D.left × D.right ↦ D.transition (1 ⊗ₜ x.1) - 1 ⊗ₜ x.2 := by
@@ -210,7 +221,8 @@ theorem surjective_transition_sub
   exact ⟨(D.compareLeft a, -y), by simp [tmul_neg]⟩
 
 variable (f) in
-/-- The second projection `sections D → M₁` is a localization away from `f`. -/
+/-- The second projection $`\operatorname{sections}(D) \to M_1` is a localization away from
+{lean}`f`. -/
 private theorem isLocalizedModule_snd :
     IsLocalizedModule.Away f (LinearMap.snd R D.left D.right ∘ₗ D.sections.subtype) := by
   have := isLocalizedModule_id (Submonoid.powers f) D.right R₂
@@ -233,8 +245,8 @@ private theorem isLocalizedModule_snd :
 
 include f in
 variable (f) in
-/-- The second comparison map `R_f ⊗[R] sections D → M₁` of a patching datum over a square
-`R → R'`, `R_f → R'_f` is bijective. -/
+/-- The second comparison map $`R_f \otimes_{R} \operatorname{sections}(D) \to M_1` of a patching
+datum over a square $`R \to R'`, $`R_f \to R'_f` is bijective. -/
 theorem bijective_compareRight : Function.Bijective D.compareRight := by
   have := D.isLocalizedModule_snd f
   have hb := (isLocalizedModule_iff_isBaseChange (Submonoid.powers f) R₂ _).mp this
@@ -252,8 +264,8 @@ variable (h : GlueingPair R' f)
 include h
 
 omit [Algebra R L] [Algebra R' L] [Algebra R₂ L] [IsScalarTower R R' L] [IsScalarTower R R₂ L] in
-/-- The corner spectra of the square of a glueing pair cover the maximal ideals of `R`: every
-prime of `R` comes from `R'` or from `R_f` (Stacks, Lemma 15.92.3). -/
+/-- The corner spectra of the square of a glueing pair cover the maximal ideals of {lean}`R`: every
+prime of {lean}`R` comes from {lean}`R'` or from $`R_f` (Stacks, Lemma 15.92.3). -/
 theorem coversMaximal : ExactSquare.CoversMaximal R R' R₂ :=
   ExactSquare.coversMaximal_iff.mpr fun m hm ↦ by
     have := hm.isPrime
@@ -261,11 +273,11 @@ theorem coversMaximal : ExactSquare.CoversMaximal R R' R₂ :=
 
 variable [IsLocalization.Away (algebraMap R R' f) L]
 
-/-- **The Beauville–Laszlo theorem** (Stacks, Theorem 15.92.16). For a glueing pair
-`(R → R', f)`, the first comparison map `R' ⊗[R] sections D → M'` of every patching datum over the
-square `R → R'`, `R_f → R'_f` is bijective. The second comparison map is bijective as well
-(`TauCeti.PatchingData.bijective_compareRight`), so every patching datum is the canonical datum of
-its sections. -/
+/-- *The Beauville–Laszlo theorem* (Stacks, Theorem 15.92.16). For a glueing pair $`(R \to R', f)`,
+the first comparison map $`R' \otimes_{R} \operatorname{sections}(D) \to M'` of every patching datum
+over the square $`R \to R'`, $`R_f \to R'_f` is bijective. The second comparison map is bijective as
+well ({name}`TauCeti.PatchingData.bijective_compareRight`), so every patching datum is the canonical
+datum of its sections. -/
 theorem bijective_compareLeft (D : PatchingData R R' R₂ L) : Function.Bijective D.compareLeft := by
   refine ⟨(injective_iff_map_eq_zero _).mpr fun t ht ↦ ?_,
     D.surjective_compareLeft h.quotient_surjective⟩
@@ -284,17 +296,18 @@ theorem bijective_compareLeft (D : PatchingData R R' R₂ L) : Function.Bijectiv
   obtain ⟨m, hm, rfl⟩ := (h.exactSquare R₂ L).surjOn_torsion' D.sections ht'
   rw [D.eq_zero_of_mem_torsion' hm (by simpa using ht), map_zero]
 
-/-- For a glueing pair, every patching datum `D` over the square `R → R'`, `R_f → R'_f` is
-isomorphic to the canonical datum of its sections, through the comparison morphism
-`Can (sections D) ⟶ D`. -/
+/-- For a glueing pair, every patching datum {lean}`D` over the square $`R \to R'`, $`R_f \to R'_f`
+is isomorphic to the canonical datum of its sections, through the comparison morphism
+$`\operatorname{Can}(\operatorname{sections}(D)) \longrightarrow D`. -/
 theorem isIso_compareHom (D : PatchingData R R' R₂ L) : IsIso D.compareHom :=
   PatchingData.isIso_of_bijective _
     (by rw [PatchingData.compareHom_left]; exact h.bijective_compareLeft D)
     (by rw [PatchingData.compareHom_right]; exact D.bijective_compareRight f)
 
-/-- For a glueing pair, the counit of the adjunction `Can ⊣ sections` is an isomorphism: the
-sections functor from patching data over the square `R → R'`, `R_f → R'_f` to `R`-modules is
-fully faithful, and every patching datum is in the essential image of `Can`. -/
+/-- For a glueing pair, the counit of the adjunction
+$`\operatorname{Can} \dashv \operatorname{sections}` is an isomorphism: the sections functor from
+patching data over the square $`R \to R'`, $`R_f \to R'_f` to {lean}`R`-modules is fully faithful,
+and every patching datum is in the essential image of $`\operatorname{Can}`. -/
 theorem isIso_counit : IsIso (PatchingData.canAdjunction R R' R₂ L).counit := by
   have (D : PatchingData R R' R₂ L) :
       IsIso ((PatchingData.canAdjunction R R' R₂ L).counit.app D) := by
@@ -302,8 +315,8 @@ theorem isIso_counit : IsIso (PatchingData.canAdjunction R R' R₂ L).counit := 
     exact h.isIso_compareHom D
   exact NatIso.isIso_of_isIso_app _
 
-/-- The square `R → R'`, `R_f → R'_f` of a glueing pair satisfies the surjectivity hypothesis
-`TauCeti.UniversalPatching` of Kedlaya–Liu, Lemma 1.3.9. -/
+/-- The square $`R \to R'`, $`R_f \to R'_f` of a glueing pair satisfies the surjectivity hypothesis
+{name}`TauCeti.UniversalPatching` of Kedlaya–Liu, Lemma 1.3.9. -/
 theorem universalPatching : UniversalPatching R R' R₂ L :=
   universalPatching_iff.mpr fun D _ _ _ _ ↦ D.surjective_compareLeft h.quotient_surjective
 
@@ -311,13 +324,14 @@ variable (D : PatchingData R R' R₂ L) [Module.Finite R' D.left] [Module.Projec
   [Module.Finite R₂ D.right] [Module.Projective R₂ D.right]
 
 /-- For a glueing pair, the sections of a patching datum with finite projective pieces are a
-finitely generated `R`-module. -/
+finitely generated {lean}`R`-module. -/
 theorem finite_sections : Module.Finite R D.sections :=
   (h.exactSquare R₂ L).finite_sections h.universalPatching
 
 /-- For a glueing pair, the sections of a patching datum with finite projective pieces are a
-projective `R`-module. Together with `TauCeti.GlueingPair.finite_sections` and the bijectivity of
-the comparison maps, this says that finite projective modules glue along a glueing pair. -/
+projective {lean}`R`-module. Together with {name}`TauCeti.GlueingPair.finite_sections` and the
+bijectivity of the comparison maps, this says that finite projective modules glue along a glueing
+pair. -/
 theorem projective_sections : Module.Projective R D.sections :=
   (h.exactSquare R₂ L).projective_sections h.universalPatching h.coversMaximal D
 

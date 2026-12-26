@@ -7,53 +7,60 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.Integral.Torsion
 public import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral perfectoid valuation rings and their tilts
 
-Let `A` be a nonzero integral perfectoid ring (`TauCeti.Perfectoid.IsIntegralPerfectoid`), with
-tilt `A♭ = PreTilt A p` and sharp map `x ↦ x♯ = x.untilt`. This file shows that `A` is a valuation
-ring if and only if `A♭` is, whatever the rank, and that in this case every element of `A` is a
-unit multiple of a sharp, so that the sharp map induces an isomorphism of value groups
-`Frac(A♭)ˣ / (A♭)ˣ ≅ Frac(A)ˣ / Aˣ`.
+Let $`A` be a nonzero integral perfectoid ring ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`),
+with tilt $`A^\flat = \operatorname{PreTilt}(A, p)` and sharp map $`x \mapsto x^\sharp` =
+{name}`PreTilt.untilt` of $`x`. This file shows that $`A` is a valuation ring if and only if
+$`A^\flat` is, whatever the rank, and that in this case every element of $`A` is a unit multiple of
+a sharp, so that the sharp map induces an isomorphism of value groups
+$`\operatorname{Frac}(A^\flat)^\times / (A^\flat)^\times \cong \operatorname{Frac}(A)^\times / A^\times`.
 
-One direction holds for every `p`-adically complete valuation ring
-(`PreTilt.instValuationRing`, in `TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing`). For the
-converse, suppose that `A♭` is a valuation ring. Fix a generator `ξ` of `ker θ`; its zeroth Witt
-coordinate `p♭ = ξ₀` has `(p♭)♯` associated to `p`, and `x ↦ x♯` induces `A♭ ⧸ p♭ ≅ A ⧸ p`
-(`PreTilt.quotientSpanEquiv`).
+One direction holds for every $`p`-adically complete valuation ring
+({name}`PreTilt.instValuationRing`, in
+{module}`TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing`). For the converse, suppose that
+$`A^\flat` is a valuation ring. Fix a generator $`\xi` of $`\ker \theta`; its zeroth Witt coordinate
+$`p^\flat = \xi_0` has $`(p^\flat)^\sharp` associated to $`p`, and $`x \mapsto x^\sharp` induces
+$`A^\flat / p^\flat \cong A / p` ({name}`PreTilt.quotientSpanEquiv`).
 
-* **Unit multiples of sharps.** If `p ∤ a`, choose `b` with `a ≡ b♯` modulo `p`. Then `p♭ ∤ b`, so
-  `p♭ = b e` with `e` a nonunit of the local ring `A♭`, and `a = b♯ (1 + e♯ c)` for some `c`, with
-  `1 + e♯ c` a unit, as the sharp map sends the Jacobson radical of `A♭` into that of `A`
-  (`TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_mem_ringJacobson`). In general
-  `a = p ^ n a'` with `p ∤ a'`, as `A` is `p`-adically separated, and `p ^ n` is a unit multiple
-  of `((p♭) ^ n)♯`.
-* **The sharp map detects zero**, as `A♭` is a domain
-  (`TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_eq_zero_iff`).
+* *Unit multiples of sharps.* If $`p \nmid a`, choose $`b` with $`a \equiv b^\sharp` modulo $`p`.
+  Then $`p^\flat \nmid b`, so $`p^\flat = b e` with $`e` a nonunit of the local ring $`A^\flat`, and
+  $`a = b^\sharp (1 + e^\sharp c)` for some $`c`, with $`1 + e^\sharp c` a unit, as the sharp map
+  sends the Jacobson radical of $`A^\flat` into that of $`A`
+  ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_mem_ringJacobson`). In general
+  $`a = p^n a'` with $`p \nmid a'`, as $`A` is $`p`-adically separated, and $`p^n` is a unit
+  multiple of $`((p^\flat)^n)^\sharp`.
+* *The sharp map detects zero*, as $`A^\flat` is a domain
+  ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_eq_zero_iff`).
 
-Together, `A` is a domain, and divisibility in `A` is divisibility of the corresponding elements
-of `A♭`, so it is total. The unit multiples of sharps, and hence the totality of divisibility in
-`A`, only use that divisibility in `A♭` is total (`PreValuationRing`), so they need no domain.
+Together, $`A` is a domain, and divisibility in $`A` is divisibility of the corresponding elements
+of $`A^\flat`, so it is total. The unit multiples of sharps, and hence the totality of divisibility
+in $`A`, only use that divisibility in $`A^\flat` is total ({name}`PreValuationRing`), so they need
+no domain.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_of_preValuationRing_preTilt`:
-  if divisibility in `A♭` is total, every element of `A` is associated to a sharp.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.preValuationRing_of_preValuationRing_preTilt`: if
-  divisibility in `A♭` is total, so is divisibility in `A`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.valuationRing_of_preValuationRing_preTilt`: if `A` is a
-  domain and divisibility in `A♭` is total, then `A` is a valuation ring.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isDomain_of_valuationRing_preTilt`: if `A♭` is a
-  valuation ring, then `A` is a domain.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.valuationRing_iff_preTilt`: `A` is a valuation ring if
-  and only if `A♭` is.
-* `PreTilt.valueGroupMap_surjective`, `PreTilt.valueGroupMap_bijective`: for an integral
-  perfectoid valuation ring, the sharp map on value groups is bijective.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_of_preValuationRing_preTilt`:
+  if divisibility in $`A^\flat` is total, every element of $`A` is associated to a sharp.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.preValuationRing_of_preValuationRing_preTilt`:
+  if divisibility in $`A^\flat` is total, so is divisibility in $`A`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.valuationRing_of_preValuationRing_preTilt`: if
+  $`A` is a domain and divisibility in $`A^\flat` is total, then $`A` is a valuation ring.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isDomain_of_valuationRing_preTilt`: if
+  $`A^\flat` is a valuation ring, then $`A` is a domain.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.valuationRing_iff_preTilt`: $`A` is a valuation
+  ring if and only if $`A^\flat` is.
+* {forward}`PreTilt.valueGroupMap_surjective`, {forward}`PreTilt.valueGroupMap_bijective`: for an
+  integral perfectoid valuation ring, the sharp map on value groups is bijective.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, Proposition 2.1.9 and the second
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, Proposition 2.1.9 and the second
   paragraph of its proof.
 -/
 
@@ -70,8 +77,8 @@ section PreValuationRing
 
 variable [PreValuationRing (PreTilt A p)]
 
-/-- If divisibility in the tilt is total, an element of `A` not divisible by `p` is associated to
-a sharp. -/
+/-- If divisibility in the tilt is total, an element of {lean}`A` not divisible by {lean}`p` is
+associated to a sharp. -/
 private theorem exists_associated_untilt_of_not_dvd {a : A} (ha : ¬(p : A) ∣ a) :
     ∃ b : PreTilt A p, Associated a b.untilt := by
   have : Nontrivial (PreTilt A p) := CharP.nontrivial_of_char_ne_one (Fact.out : p.Prime).ne_one
@@ -92,10 +99,10 @@ private theorem exists_associated_untilt_of_not_dvd {a : A} (ha : ¬(p : A) ∣ 
   rw [IsUnit.unit_spec, ← sub_eq_zero]
   linear_combination c * hv - hc
 
-/-- **Every element is a unit multiple of a sharp** (Česnavičius–Scholze, *Purity for flat
-cohomology*, proof of Proposition 2.1.9). If divisibility in the tilt of an integral perfectoid
-ring `A` is total (for instance, if the tilt is a valuation ring), then every `a ∈ A` is associated
-to `b♯` for some `b ∈ A♭`. -/
+/-- *Every element is a unit multiple of a sharp* (Česnavičius–Scholze, *Purity for flat
+cohomology*, proof of Proposition 2.1.9). If divisibility in the tilt of an integral perfectoid ring
+{lean}`A` is total (for instance, if the tilt is a valuation ring), then every $`a \in A` is
+associated to $`b^\sharp` for some $`b \in A^\flat`. -/
 theorem exists_associated_untilt_of_preValuationRing_preTilt (a : A) :
     ∃ b : PreTilt A p, Associated a b.untilt := by
   obtain ⟨t, ht⟩ := exists_associated_untilt_natCast (p := p) (A := A)
@@ -119,9 +126,9 @@ theorem exists_associated_untilt_of_preValuationRing_preTilt (a : A) :
 
 variable (p) in
 include p in
-/-- **Total divisibility descends from the tilt** (Česnavičius–Scholze, *Purity for flat
-cohomology*, proof of Proposition 2.1.9). If `A` is integral perfectoid with `p` not a unit and
-divisibility in its tilt `A♭` is total, then divisibility in `A` is total. -/
+/-- *Total divisibility descends from the tilt* (Česnavičius–Scholze, *Purity for flat cohomology*,
+proof of Proposition 2.1.9). If {lean}`A` is integral perfectoid with {lean}`p` not a unit and
+divisibility in its tilt $`A^\flat` is total, then divisibility in {lean}`A` is total. -/
 theorem preValuationRing_of_preValuationRing_preTilt : PreValuationRing A :=
   PreValuationRing.iff_dvd_total.mpr ⟨fun a c ↦ by
     obtain ⟨b, hb⟩ := exists_associated_untilt_of_preValuationRing_preTilt (p := p) a
@@ -131,9 +138,11 @@ theorem preValuationRing_of_preValuationRing_preTilt : PreValuationRing A :=
 
 variable (p) in
 include p in
-/-- **A domain whose tilt has total divisibility is a valuation ring** (Česnavičius–Scholze,
-*Purity for flat cohomology*, Proposition 2.1.9). If `A` is an integral perfectoid domain with `p`
-not a unit and divisibility in its tilt `A♭` is total, then `A` is a valuation ring. -/
+/-- *A domain whose tilt has total divisibility is a valuation ring* (Česnavičius–Scholze, _Purity
+for flat cohomology_, Proposition 2.1.9). If {lean}`A` is an integral perfectoid domain with
+{lean}`p` not a unit and divisibility in its tilt $`A^\flat` is total, then {lean}`A` is a valuation
+ring.
+-/
 theorem valuationRing_of_preValuationRing_preTilt [IsDomain A] : ValuationRing A :=
   { toPreValuationRing := preValuationRing_of_preValuationRing_preTilt p }
 
@@ -145,8 +154,9 @@ variable [IsDomain (PreTilt A p)] [ValuationRing (PreTilt A p)]
 
 variable (p) in
 include p in
-/-- **An integral perfectoid ring whose tilt is a valuation ring is a domain.** If `A` is integral
-perfectoid with `p` not a unit and its tilt `A♭` is a valuation domain, then `A` is a domain. -/
+/-- *An integral perfectoid ring whose tilt is a valuation ring is a domain.* If {lean}`A` is
+integral perfectoid with {lean}`p` not a unit and its tilt $`A^\flat` is a valuation domain, then
+{lean}`A` is a domain. -/
 theorem isDomain_of_valuationRing_preTilt : IsDomain A := by
   have : Nontrivial A := ⟨⟨(p : A), 1, fun h ↦ (Fact.out : ¬IsUnit (p : A)) (h ▸ isUnit_one)⟩⟩
   have : NoZeroDivisors A := by
@@ -163,7 +173,7 @@ theorem isDomain_of_valuationRing_preTilt : IsDomain A := by
 end Domain
 
 variable (p A) in
-/-- **Valuation rings under tilting** (Česnavičius–Scholze, *Purity for flat cohomology*,
+/-- *Valuation rings under tilting* (Česnavičius–Scholze, _Purity for flat cohomology_,
 Proposition 2.1.9). A nonzero integral perfectoid ring is a valuation ring if and only if its tilt
 is, whatever the rank. -/
 theorem valuationRing_iff_preTilt :
@@ -184,9 +194,10 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [IsIntegralPerfectoid
   [Algebra (PreTilt A p) K] [IsFractionRing (PreTilt A p) K] [Field L] [Algebra A L]
   [IsFractionRing A L]
 
-/-- **The sharp map on value groups is surjective** for an integral perfectoid valuation ring
-(Česnavičius–Scholze, *Purity for flat cohomology*, Proposition 2.1.9 and its proof): the map
-`Frac(A♭)ˣ / (A♭)ˣ → Frac(A)ˣ / Aˣ` is surjective. -/
+/-- *The sharp map on value groups is surjective* for an integral perfectoid valuation ring
+(Česnavičius–Scholze, _Purity for flat cohomology_, Proposition 2.1.9 and its proof): the map
+$`\operatorname{Frac}(A^\flat)^\times / (A^\flat)^\times \to \operatorname{Frac}(A)^\times / A^\times`
+is surjective. -/
 theorem valueGroupMap_surjective : Function.Surjective (valueGroupMap A p K L) := by
   intro a
   obtain ⟨z, rfl⟩ := ValuationRing.valuation_surjective a
@@ -205,10 +216,11 @@ theorem valueGroupMap_surjective : Function.Surjective (valueGroupMap A p K L) :
   exact le_antisymm ((ValuationRing.valuation_div_le_valuation_div_iff_dvd hc₀ hy₀).mpr h.dvd)
     ((ValuationRing.valuation_div_le_valuation_div_iff_dvd hy₀ hc₀).mpr h.symm.dvd)
 
-/-- **The sharp map on value groups is bijective** for an integral perfectoid valuation ring
-(Česnavičius–Scholze, *Purity for flat cohomology*, Proposition 2.1.9): with
-`PreTilt.valueGroupMap_le_valueGroupMap_iff`, it is an order-preserving isomorphism
-`Frac(A♭)ˣ / (A♭)ˣ ≅ Frac(A)ˣ / Aˣ`. -/
+/-- *The sharp map on value groups is bijective* for an integral perfectoid valuation ring
+(Česnavičius–Scholze, _Purity for flat cohomology_, Proposition 2.1.9): with
+{name}`PreTilt.valueGroupMap_le_valueGroupMap_iff`, it is an order-preserving isomorphism
+$`\operatorname{Frac}(A^\flat)^\times / (A^\flat)^\times \cong \operatorname{Frac}(A)^\times / A^\times`.
+-/
 theorem valueGroupMap_bijective : Function.Bijective (valueGroupMap A p K L) :=
   ⟨valueGroupMap_injective K L, valueGroupMap_surjective K L⟩
 

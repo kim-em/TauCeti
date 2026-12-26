@@ -12,35 +12,41 @@ import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.RingTheory.Huber.Normed
 import TauCeti.RingTheory.Huber.ValuedField
 import TauCeti.RingTheory.Perfectoid.UniformTilt.Theta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The valuation ring of the tilt of a field
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm in which the prime `p`
-is topologically nilpotent, with valuation ring `O_K = 𝒪[K]` and tilt `K♭ = tiltField p K`. The
-valuation ring `𝒪[K♭]` of `K♭`, its closed unit ball, is Mathlib's tilt
-`PreTilt O_K p = lim_{x ↦ x ^ p} O_K ⧸ p` of `O_K`: an element of `𝒪[K♭]` is a compatible system
-of `p`-power roots in `O_K`, and reducing every coordinate modulo `p` gives an element of
-`PreTilt O_K p` (`TauCeti.Perfectoid.uniformTilt.plusEquivPreTilt`). Under this identification
-Mathlib's untilt `PreTilt.untilt` is the sharp map `x ↦ x♯` of `K♭`, so the norm of `K♭` is
-`‖x‖ = ‖x♯‖`.
+Let $`K` be a complete nontrivially normed field with an ultrametric norm in which the prime $`p` is
+topologically nilpotent, with valuation ring $`O_K = \mathcal{O}[K]` and tilt
+$`K^\flat = \operatorname{tiltField}(p, K)`. The valuation ring $`\mathcal{O}[K^\flat]` of
+$`K^\flat`, its closed unit ball, is Mathlib's tilt
+$`\operatorname{PreTilt}(O_K, p) = \lim_{x \mapsto x^p} O_K / p` of $`O_K`: an element of
+$`\mathcal{O}[K^\flat]` is a compatible system of $`p`-power roots in $`O_K`, and reducing every
+coordinate modulo $`p` gives an element of $`\operatorname{PreTilt}(O_K, p)`
+({name}`TauCeti.Perfectoid.uniformTilt.plusEquivPreTilt`). Under this identification Mathlib's
+untilt {name}`PreTilt.untilt` is the sharp map $`x \mapsto x^\sharp` of $`K^\flat`, so the norm of
+$`K^\flat` is $`\|x\| = \|x^\sharp\|`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.tiltField.integerEquivPreTilt p K`: the ring isomorphism
-  `𝒪[K♭] ≃+* PreTilt O_K p` between the valuation ring of the tilt and Mathlib's tilt of `O_K`.
+* {forward}`TauCeti.Perfectoid.tiltField.integerEquivPreTilt` applied to $`p` and $`K`: the ring
+  isomorphism $`\mathcal{O}[K^\flat] \simeq_{+*} \operatorname{PreTilt}(O_K, p)` between the
+  valuation ring of the tilt and Mathlib's tilt of $`O_K`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.tiltField.untilt_integerEquivPreTilt`,
-  `TauCeti.Perfectoid.tiltField.coeff_zero_integerEquivPreTilt_symm`: under this isomorphism the
-  untilt is the sharp map `x ↦ x♯` of `K♭`.
+* {forward}`TauCeti.Perfectoid.tiltField.untilt_integerEquivPreTilt`,
+  {forward}`TauCeti.Perfectoid.tiltField.coeff_zero_integerEquivPreTilt_symm`: under this
+  isomorphism the untilt is the sharp map $`x \mapsto x^\sharp` of $`K^\flat`.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Lemma 3.4.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1.
+* P. Scholze, _Perfectoid spaces_, Lemma 3.4.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1.
 -/
 
 public section
@@ -53,8 +59,9 @@ namespace TauCeti.Perfectoid.tiltField
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
   [CompleteSpace K] [Fact (IsTopologicallyNilpotent (p : K))]
 
-/-- The ring homomorphism `O_K♭ → K♭`: the integral tilt `PreTilt O_K p` is the subring of
-`uniformTilt p K` of compatible systems of `p`-power roots in `O_K`. -/
+/-- The ring homomorphism $`O_{K^\flat} \to K^\flat`: the integral tilt
+$`\operatorname{PreTilt}(O_K, p)` is the subring of {lean}`uniformTilt p K` of compatible systems of
+{lean}`p`-power roots in $`O_K`. -/
 private noncomputable def preTiltToTilt : PreTilt 𝒪[K] p →+* tiltField p K :=
   (WithAbs.equiv (uniformTilt.sharpAbsoluteValue p K)).symm.toRingHom.comp
     ((uniformTilt.plusSubring p (isRingOfIntegralElements_integer K)).subtype.comp
@@ -68,20 +75,20 @@ private theorem preTiltToTilt_apply (x : PreTilt 𝒪[K] p) :
   (rfl)
 
 variable {p K} in
-/-- `preTiltToTilt` is injective. -/
+/-- {name}`preTiltToTilt` is injective. -/
 private theorem preTiltToTilt_injective : Function.Injective (preTiltToTilt p K) :=
   fun x y h ↦ by simpa [preTiltToTilt_apply] using h
 
 variable {p K} in
-/-- `preTiltToTilt` takes values in the closed unit ball. -/
+/-- {name}`preTiltToTilt` takes values in the closed unit ball. -/
 private theorem preTiltToTilt_mem_integer (x : PreTilt 𝒪[K] p) :
     preTiltToTilt p K x ∈ 𝒪[tiltField p K] := by
   rw [mem_integer_iff, preTiltToTilt_apply, norm_toAbs, ← Valued.integer.mem_iff]
   exact uniformTilt.mem_plusSubring_iff.mp (Subtype.property _) 0
 
 variable {p K} in
-/-- Every element of the closed unit ball is a value of `preTiltToTilt`: its coordinates are a
-compatible system of `p`-power roots in `O_K`. -/
+/-- Every element of the closed unit ball is a value of {name}`preTiltToTilt`: its coordinates are a
+compatible system of {lean}`p`-power roots in $`O_K`. -/
 private theorem exists_preTiltToTilt_eq {y : tiltField p K} (hy : y ∈ 𝒪[tiltField p K]) :
     ∃ x, preTiltToTilt p K x = y := by
   have hmem :
@@ -92,18 +99,18 @@ private theorem exists_preTiltToTilt_eq {y : tiltField p K} (hy : y ∈ 𝒪[til
   simp only [preTiltToTilt_apply, RingEquiv.symm_apply_apply, WithAbs.equiv_apply,
     WithAbs.toAbs_ofAbs]
 
-/-- The ring homomorphism `preTiltToTilt` is an isomorphism onto the closed unit ball. -/
+/-- The ring homomorphism {name}`preTiltToTilt` is an isomorphism onto the closed unit ball. -/
 private noncomputable def preTiltEquivInteger : PreTilt 𝒪[K] p ≃+* 𝒪[tiltField p K] :=
   RingEquiv.ofBijective
     ((preTiltToTilt p K).codRestrict 𝒪[tiltField p K] preTiltToTilt_mem_integer)
     ⟨fun _ _ h ↦ preTiltToTilt_injective (congrArg Subtype.val h),
       fun y ↦ (exists_preTiltToTilt_eq y.property).imp fun _ hx ↦ Subtype.ext hx⟩
 
-/-- **The valuation ring of the tilt is the tilt of the valuation ring.** The closed unit ball
-`𝒪[K♭]` of the tilt `K♭ = tiltField p K` is isomorphic to Mathlib's tilt
-`PreTilt O_K p = lim_{x ↦ x ^ p} O_K ⧸ p`, by reducing every coordinate modulo `p`; under this
-isomorphism the untilt is the sharp map (`tiltField.untilt_integerEquivPreTilt`), so
-`‖x‖ = ‖x♯‖`. -/
+/-- *The valuation ring of the tilt is the tilt of the valuation ring.* The closed unit ball
+$`\mathcal{O}[K^\flat]` of the tilt $`K^\flat = \operatorname{tiltField}(p, K)` is isomorphic to
+Mathlib's tilt $`\operatorname{PreTilt}(O_K, p) = \lim_{x \mapsto x^p} O_K / p`, by reducing every
+coordinate modulo {lean}`p`; under this isomorphism the untilt is the sharp map
+({forward}`tiltField.untilt_integerEquivPreTilt`), so $`\|x\| = \|x^\sharp\|`. -/
 noncomputable def integerEquivPreTilt : 𝒪[tiltField p K] ≃+* PreTilt 𝒪[K] p :=
   (preTiltEquivInteger p K).symm
 
@@ -113,9 +120,10 @@ private theorem preTiltToTilt_integerEquivPreTilt (y : 𝒪[tiltField p K]) :
     preTiltToTilt p K (integerEquivPreTilt p K y) = y :=
   congrArg Subtype.val ((preTiltEquivInteger p K).apply_symm_apply y)
 
-/-- **The untilt is the sharp map.** For `y` in the valuation ring of the tilt `K♭`, the untilt of
-the corresponding element of `PreTilt O_K p` is the zeroth coordinate `y♯` of `y`. In particular
-`‖y‖ = ‖(integerEquivPreTilt p K y)♯‖` (`tiltField.norm_def`). -/
+/-- *The untilt is the sharp map.* For {lean}`y` in the valuation ring of the tilt $`K^\flat`, the
+untilt of the corresponding element of $`\operatorname{PreTilt}(O_K, p)` is the zeroth coordinate
+$`y^\sharp` of {lean}`y`. In particular
+$`\|y\| = \|\operatorname{integerEquivPreTilt}(p, K, y)^\sharp\|` ({name}`tiltField.norm_def`). -/
 @[simp]
 theorem untilt_integerEquivPreTilt (y : 𝒪[tiltField p K]) :
     ((integerEquivPreTilt p K y).untilt : K) =
@@ -124,8 +132,8 @@ theorem untilt_integerEquivPreTilt (y : 𝒪[tiltField p K]) :
   rw [← uniformTilt.plusSharp_plusEquivPreTilt_symm (isRingOfIntegralElements_integer K),
     uniformTilt.coe_plusSharp]
 
-/-- **The sharp map is the untilt.** For `x ∈ PreTilt O_K p`, the sharp of the corresponding
-element of the tilt `K♭` is the untilt `x♯`. -/
+/-- *The sharp map is the untilt.* For $`x \in \operatorname{PreTilt}(O_K, p)`, the sharp of the
+corresponding element of the tilt $`K^\flat` is the untilt $`x^\sharp`. -/
 @[simp]
 theorem coeff_zero_integerEquivPreTilt_symm (x : PreTilt 𝒪[K] p) :
     uniformTilt.coeff p K 0 (WithAbs.ofAbs ((integerEquivPreTilt p K).symm x : tiltField p K)) =

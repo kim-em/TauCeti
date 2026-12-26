@@ -6,37 +6,44 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Polynomial.Dickson
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The explicit formula for Dickson polynomials of the first kind
 
-The Dickson polynomial of the first kind `D_n(x, a) = dickson 1 a n` has the explicit expansion
-`D_n(x, a) = ∑_{i ≤ n / 2} (n * C(n - i, i)) / (n - i) * (-a) ^ i * x ^ (n - 2 i)` for `n ≠ 0`.
-The coefficient `(n * C(n - i, i)) / (n - i)` is a natural number, `dicksonCoeff n i`. At `n = 0`
-the formula fails over `ℤ`: `D_0 = 2`, while the sum is `dicksonCoeff 0 0 = 0`.
+The Dickson polynomial of the first kind $`D_n(x, a) = \operatorname{dickson}(1, a, n)` has the
+explicit expansion
+$`D_n(x, a) = \sum_{i \le n / 2} (n \cdot C(n - i, i)) / (n - i) \cdot (-a)^i \cdot x^{n - 2 i}` for
+$`n \ne 0`. The coefficient $`(n \cdot C(n - i, i)) / (n - i)` is a natural number,
+{forward_lean (ns := TauCeti)}`dicksonCoeff n i`. At $`n = 0` the formula fails over $`\mathbb{Z}`:
+$`D_0 = 2`, while the sum is {forward_lean (ns := TauCeti)}`dicksonCoeff 0 0 = 0`.
 
 ## Main definitions
 
-* `TauCeti.dicksonCoeff n i`: the natural number `(n * C(n - i, i)) / (n - i)`.
+* {forward_lean}`TauCeti.dicksonCoeff n i`: the natural number $`(n \cdot C(n - i, i)) / (n - i)`.
 
 ## Main statements
 
-* `TauCeti.sub_mul_dicksonCoeff`: `(n - i) * dicksonCoeff n i = n * C(n - i, i)`, so the
-  quotient is exact.
-* `TauCeti.dicksonCoeff_eq_choose_add_choose`: for `n = m + i + 2`,
-  `dicksonCoeff n (i + 1) = C(m + 1, i + 1) + C(m, i)`.
-* `TauCeti.dicksonCoeff_add_two_add_one`: the rule
-  `dicksonCoeff (n + 2) (i + 1) = dicksonCoeff (n + 1) (i + 1) + dicksonCoeff n i`, for `n + i ≠ 0`.
-* `TauCeti.dickson_one_eq_sum`: the explicit formula for `dickson 1 a n`, `n ≠ 0`, over every
-  commutative ring.
-* `TauCeti.dickson_one_one_comp_two_mul_X`: `D_n(2 x, 1) = 2 T_n(x)` for the Chebyshev
-  polynomial `T_n` of the first kind, over every commutative ring.
+* {forward}`TauCeti.sub_mul_dicksonCoeff`:
+  $`(n - i) \cdot \operatorname{dicksonCoeff}(n, i) = n \cdot C(n - i, i)`, so the quotient is
+  exact.
+* {forward}`TauCeti.dicksonCoeff_eq_choose_add_choose`: for $`n = m + i + 2`,
+  $`\operatorname{dicksonCoeff}(n, i + 1) = C(m + 1, i + 1) + C(m, i)`.
+* {forward}`TauCeti.dicksonCoeff_add_two_add_one`: the rule
+  {forward_lean (ns := TauCeti)}`dicksonCoeff (n + 2) (i + 1) = dicksonCoeff (n + 1) (i + 1) + dicksonCoeff n i`,
+  for $`n + i \ne 0`.
+* {forward}`TauCeti.dickson_one_eq_sum`: the explicit formula for
+  $`\operatorname{dickson}(1, a, n)`, $`n \ne 0`, over every commutative ring.
+* {forward}`TauCeti.dickson_one_one_comp_two_mul_X`: $`D_n(2 x, 1) = 2 T_n(x)` for the Chebyshev
+  polynomial $`T_n` of the first kind, over every commutative ring.
 
 ## References
 
-* A. Schinzel, *Polynomials with Special Regard to Reducibility*, Cambridge University Press,
+* A. Schinzel, _Polynomials with Special Regard to Reducibility_, Cambridge University Press,
   2000, §1.4, Corollary 1, p. 24.
-* R. Lidl and H. Niederreiter, *Finite Fields*, 2nd ed., Cambridge University Press, 1997,
+* R. Lidl and H. Niederreiter, _Finite Fields_, 2nd ed., Cambridge University Press, 1997,
   (7.6) and (7.7), p. 355.
 -/
 
@@ -48,34 +55,34 @@ namespace TauCeti
 
 /-! ### The coefficients -/
 
-/-- The coefficient `(n * C(n - i, i)) / (n - i)` of `(-a) ^ i * X ^ (n - 2 * i)` in the Dickson
-polynomial `dickson 1 a n`, as a quotient of natural numbers. The quotient is exact
-(`sub_mul_dicksonCoeff`). -/
+/-- The coefficient $`(n \cdot C(n - i, i)) / (n - i)` of $`(-a)^i \cdot X^{n - 2 \cdot i}` in the
+Dickson polynomial $`\operatorname{dickson}(1, a, n)`, as a quotient of natural numbers. The
+quotient is exact ({forward}`sub_mul_dicksonCoeff`). -/
 def dicksonCoeff (n i : ℕ) : ℕ :=
   n * (n - i).choose i / (n - i)
 
-/-- The defining formula of `dicksonCoeff`. -/
+/-- The defining formula of {name}`dicksonCoeff`. -/
 theorem dicksonCoeff_def (n i : ℕ) : dicksonCoeff n i = n * (n - i).choose i / (n - i) :=
   (rfl)
 
-/-- `dicksonCoeff 0 i = 0`: the sum of `dickson_one_eq_sum` is `0` at `n = 0`. -/
+/-- {lean}`dicksonCoeff 0 i = 0`: the sum of {forward}`dickson_one_eq_sum` is $`0` at $`n = 0`. -/
 @[simp]
 theorem dicksonCoeff_zero_left (i : ℕ) : dicksonCoeff 0 i = 0 := by
   simp [dicksonCoeff_def]
 
-/-- The leading coefficient: `dicksonCoeff n 0 = 1` for `n ≠ 0`. -/
+/-- The leading coefficient: {lean}`dicksonCoeff n 0 = 1` for $`n \ne 0`. -/
 @[simp]
 theorem dicksonCoeff_zero_right {n : ℕ} (hn : n ≠ 0) : dicksonCoeff n 0 = 1 := by
   simp [dicksonCoeff_def, Nat.div_self (Nat.pos_of_ne_zero hn)]
 
-/-- `dicksonCoeff n i` vanishes for `n < 2 * i`, where `C(n - i, i) = 0`. -/
+/-- {lean}`dicksonCoeff n i` vanishes for $`n < 2 \cdot i`, where $`C(n - i, i) = 0`. -/
 @[simp]
 theorem dicksonCoeff_eq_zero_of_lt {n i : ℕ} (h : n < 2 * i) : dicksonCoeff n i = 0 := by
   rw [dicksonCoeff_def, Nat.choose_eq_zero_of_lt (by omega), mul_zero, Nat.zero_div]
 
-/-- The closed form of `dicksonCoeff n (i + 1)` with two binomial coefficients, for
-`n = m + i + 2`:
-`(n * C(n - i - 1, i + 1)) / (n - i - 1) = C(n - i - 1, i + 1) + C(n - i - 2, i)`. -/
+/-- The closed form of {forward_lean}`dicksonCoeff n (i + 1)` with two binomial coefficients, for
+$`n = m + i + 2`:
+$`(n \cdot C(n - i - 1, i + 1)) / (n - i - 1) = C(n - i - 1, i + 1) + C(n - i - 2, i)`. -/
 theorem dicksonCoeff_eq_choose_add_choose (m i : ℕ) :
     dicksonCoeff (m + i + 2) (i + 1) = (m + 1).choose (i + 1) + m.choose i := by
   have hsub : m + i + 2 - (i + 1) = m + 1 := by omega
@@ -83,8 +90,9 @@ theorem dicksonCoeff_eq_choose_add_choose (m i : ℕ) :
   refine Nat.div_eq_of_eq_mul_left m.succ_pos ?_
   linarith [Nat.add_one_mul_choose_eq m i]
 
-/-- **Integrality of the Dickson coefficients**: `(n - i) * dicksonCoeff n i = n * C(n - i, i)`.
-For `n < 2 * i` both sides are `0`. -/
+/-- *Integrality of the Dickson coefficients*:
+$`(n - i) \cdot \operatorname{dicksonCoeff}(n, i) = n \cdot C(n - i, i)`. For $`n < 2 \cdot i` both
+sides are $`0`. -/
 theorem sub_mul_dicksonCoeff (n i : ℕ) :
     (n - i) * dicksonCoeff n i = n * (n - i).choose i := by
   rcases lt_or_ge n (2 * i) with h | h
@@ -98,9 +106,9 @@ theorem sub_mul_dicksonCoeff (n i : ℕ) :
   rw [dicksonCoeff_eq_choose_add_choose, hsub]
   linarith [Nat.add_one_mul_choose_eq m i]
 
-/-- **Pascal's rule for the Dickson coefficients**:
-`dicksonCoeff (n + 2) (i + 1) = dicksonCoeff (n + 1) (i + 1) + dicksonCoeff n i` for `n + i ≠ 0`.
-At `n = i = 0` the left side is `2` and the right side is `0`. -/
+/-- *Pascal's rule for the Dickson coefficients*:
+{lean}`dicksonCoeff (n + 2) (i + 1) = dicksonCoeff (n + 1) (i + 1) + dicksonCoeff n i` for
+$`n + i \ne 0`. At $`n = i = 0` the left side is $`2` and the right side is $`0`. -/
 theorem dicksonCoeff_add_two_add_one {n i : ℕ} (h : n + i ≠ 0) :
     dicksonCoeff (n + 2) (i + 1) = dicksonCoeff (n + 1) (i + 1) + dicksonCoeff n i := by
   rcases lt_or_ge n (2 * i) with hn | hn
@@ -123,20 +131,21 @@ theorem dicksonCoeff_add_two_add_one {n i : ℕ} (h : n + i ≠ 0) :
 
 variable {R : Type*} [CommRing R]
 
-/-- The term `dicksonCoeff n i * (-a) ^ i * X ^ (n - 2 * i)` of `dickson_one_eq_sum`. -/
+/-- The term {lean}`C ((dicksonCoeff n i : R) * (-a) ^ i) * X ^ (n - 2 * i)` of
+{forward}`dickson_one_eq_sum`. -/
 private noncomputable def dicksonTerm (a : R) (n i : ℕ) : R[X] :=
   C ((dicksonCoeff n i : R) * (-a) ^ i) * X ^ (n - 2 * i)
 
-/-- The term `dicksonTerm a n i` vanishes for `n < 2 * i`. -/
+/-- The term {lean}`dicksonTerm a n i` vanishes for $`n < 2 \cdot i`. -/
 private theorem dicksonTerm_eq_zero (a : R) {n i : ℕ} (h : n < 2 * i) : dicksonTerm a n i = 0 := by
   simp [dicksonTerm, dicksonCoeff_eq_zero_of_lt h]
 
-/-- The leading term: `dicksonTerm a n 0 = X ^ n` for `n ≠ 0`. -/
+/-- The leading term: {lean}`dicksonTerm a n 0 = X ^ n` for $`n \ne 0`. -/
 private theorem dicksonTerm_zero_right (a : R) {n : ℕ} (hn : n ≠ 0) :
     dicksonTerm a n 0 = X ^ n := by
   simp [dicksonTerm, hn]
 
-/-- The recurrence of the terms, from `dicksonCoeff_add_two_add_one`. -/
+/-- The recurrence of the terms, from {name}`dicksonCoeff_add_two_add_one`. -/
 private theorem dicksonTerm_add_two (a : R) {n i : ℕ} (h : n + i ≠ 0) :
     dicksonTerm a (n + 2) (i + 1) =
       X * dicksonTerm a (n + 1) (i + 1) - C a * dicksonTerm a n i := by
@@ -153,7 +162,7 @@ private theorem dicksonTerm_add_two (a : R) {n i : ℕ} (h : n + i ≠ 0) :
   simp only [Nat.cast_add, map_mul, map_add, map_pow, map_neg]
   ring
 
-/-- The recurrence of the sums of terms, for `n ≠ 0`. -/
+/-- The recurrence of the sums of terms, for $`n \ne 0`. -/
 private theorem sum_dicksonTerm_add_two (a : R) {n : ℕ} (hn : n ≠ 0) :
     ∑ i ∈ range (n + 2 + 1), dicksonTerm a (n + 2) i =
       X * ∑ i ∈ range (n + 1 + 1), dicksonTerm a (n + 1) i -
@@ -173,7 +182,8 @@ private theorem sum_dicksonTerm_add_two (a : R) {n : ℕ} (hn : n ≠ 0) :
   rw [htop, hrec, h₀, sum_range_succ' (dicksonTerm a (n + 1))]
   ring
 
-/-- The explicit formula as a sum over `range (n + 1)`; the terms with `n < 2 * i` are `0`. -/
+/-- The explicit formula as a sum over {lean}`range (n + 1)`; the terms with $`n < 2 \cdot i` are
+$`0`. -/
 private theorem dickson_one_eq_sum_dicksonTerm (a : R) {n : ℕ} (hn : n ≠ 0) :
     dickson 1 a n = ∑ i ∈ range (n + 1), dicksonTerm a n i := by
   induction n using Nat.twoStepInduction with
@@ -187,10 +197,10 @@ private theorem dickson_one_eq_sum_dicksonTerm (a : R) {n : ℕ} (hn : n ≠ 0) 
       ring
     rw [dickson_add_two, ih₂ (by omega), ih₁ hn₀, sum_dicksonTerm_add_two a hn₀]
 
-/-- **The explicit formula for Dickson polynomials of the first kind**: for `n ≠ 0`,
-`D_n(X, a) = ∑_{i ≤ n / 2} dicksonCoeff n i * (-a) ^ i * X ^ (n - 2 * i)` over every commutative
-ring (Schinzel, §1.4, Corollary 1; Lidl and Niederreiter, (7.6)). At `n = 0` the formula fails
-over `ℤ`: `D_0 = 2`, while the sum is `0`. -/
+/-- *The explicit formula for Dickson polynomials of the first kind*: for $`n \ne 0`,
+$`D_n(X, a) = \sum_{i \le n / 2} \operatorname{dicksonCoeff}(n, i) \cdot (-a)^i \cdot X^{n - 2 i}`
+over every commutative ring (Schinzel, §1.4, Corollary 1; Lidl and Niederreiter, (7.6)). At $`n = 0`
+the formula fails over $`\mathbb{Z}`: $`D_0 = 2`, while the sum is $`0`. -/
 theorem dickson_one_eq_sum (a : R) {n : ℕ} (hn : n ≠ 0) :
     dickson 1 a n = ∑ i ∈ range (n / 2 + 1),
       C ((dicksonCoeff n i : R) * (-a) ^ i) * X ^ (n - 2 * i) := by
@@ -199,7 +209,7 @@ theorem dickson_one_eq_sum (a : R) {n : ℕ} (hn : n ≠ 0) :
   rw [dickson_one_eq_sum_dicksonTerm a hn, ← hsub]
   simp only [dicksonTerm]
 
-/-- `D_n(2 X, 1) = 2 T_n(X)` over every commutative ring, for the Chebyshev polynomial `T_n` of
+/-- $`D_n(2 X, 1) = 2 T_n(X)` over every commutative ring, for the Chebyshev polynomial $`T_n` of
 the first kind (Lidl and Niederreiter, (7.7)). -/
 theorem dickson_one_one_comp_two_mul_X (n : ℕ) :
     (dickson 1 (1 : R) n).comp (2 * X) = 2 * Chebyshev.T R n := by

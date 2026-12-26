@@ -7,22 +7,30 @@ module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Expand
 public import TauCeti.Analysis.Polynomial.L1Norm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Bounds for cyclotomic trace-dual coefficients
 
-When the level is enlarged without introducing new primes, its cyclotomic polynomial is an
-expansion of the base polynomial and retains its coefficient length.
-`TauCeti.norm_coeff_cyclotomic_mul_divByMonic_X_sub_C_le` bounds the quotient coefficients using
-that length.
-`TauCeti.norm_mul_coeff_cyclotomic_mul_divByMonic_X_sub_C_div_eval_derivative_le` accounts
+When the level is enlarged without introducing new primes, its cyclotomic polynomial is an expansion
+of the base polynomial and retains its coefficient length.
+{forward}`TauCeti.norm_coeff_cyclotomic_mul_divByMonic_X_sub_C_le` bounds the quotient coefficients
+using that length.
+{forward}`TauCeti.norm_mul_coeff_cyclotomic_mul_divByMonic_X_sub_C_div_eval_derivative_le` accounts
 for the derivative in the denominator of the trace-dual basis, using
-`TauCeti.norm_eval_derivative_cyclotomic_mul`.
+{name}`TauCeti.norm_eval_derivative_cyclotomic_mul`.
 
-The trace-dual application follows `New.Parameters.norm_phi_coeff_cyclotomicQuotient_le` in
-`grh/src/New/Derivatives/Vacuum/ShortVectors.lean` of
-lsernau/grh-lean at revision `72fead1`
+The trace-dual application follows
+[New.Parameters.norm\_phi\_coeff\_cyclotomicQuotient\_le][ShortVectors-626] in
+[grh/src/New/Derivatives/Vacuum/ShortVectors.lean][ShortVectors] of
+lsernau/grh-lean at revision [72fead1][grhlean-72fead1]
 (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
+
+[ShortVectors]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean
+[ShortVectors-626]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Vacuum/ShortVectors.lean#L626
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -31,8 +39,9 @@ open Polynomial
 
 namespace TauCeti
 
-/-- At a cyclotomic level `n * m` with no new prime divisors, the coefficients after division
-by `X - C z` for `‖z‖ ≤ 1` are bounded in norm by the coefficient length at level `n`. -/
+/-- At a cyclotomic level $`n \cdot m` with no new prime divisors, the coefficients after division
+by {lean}`X - C z` for $`\|z\| \le 1` are bounded in norm by the coefficient length at level
+{lean}`n`. -/
 theorem norm_coeff_cyclotomic_mul_divByMonic_X_sub_C_le {R : Type*} [SeminormedCommRing R]
     {n m : ℕ} (h : m.primeFactors ⊆ n.primeFactors) {z : R} (hz : ‖z‖ ≤ 1) (i : ℕ) :
     ‖(cyclotomic (n * m) R /ₘ (X - C z)).coeff i‖ ≤ (cyclotomic n R).l1Norm := by
@@ -44,10 +53,10 @@ theorem norm_coeff_cyclotomic_mul_divByMonic_X_sub_C_le {R : Type*} [SeminormedC
     ← l1Norm_expand (cyclotomic n R) hm.bot_lt]
   exact norm_coeff_divByMonic_X_sub_C_le_l1Norm _ hz i
 
-/-- For `‖z‖ = 1`, bound the scaled quotient coefficient divided by the derivative at
-level `n * m`. The numerator is bounded by `‖a‖ * (cyclotomic n ℂ).l1Norm`, and the
-denominator retains the factor `m` from the derivative. If `z` is a primitive root of
-positive order `n * m` and `i < (n * m).totient`, this is the scaled trace-dual coefficient. -/
+/-- For $`\|z\| = 1`, bound the scaled quotient coefficient divided by the derivative at level
+$`n \cdot m`. The numerator is bounded by {lean}`‖a‖ * (cyclotomic n ℂ).l1Norm`, and the denominator
+retains the factor {lean}`m` from the derivative. If {lean}`z` is a primitive root of positive order
+$`n \cdot m` and {lean}`i < (n * m).totient`, this is the scaled trace-dual coefficient. -/
 theorem norm_mul_coeff_cyclotomic_mul_divByMonic_X_sub_C_div_eval_derivative_le
     {n m : ℕ} (h : m.primeFactors ⊆ n.primeFactors) {z : ℂ} (hz : ‖z‖ = 1) (a : ℂ) (i : ℕ) :
     ‖a * (cyclotomic (n * m) ℂ /ₘ (X - C z)).coeff i /

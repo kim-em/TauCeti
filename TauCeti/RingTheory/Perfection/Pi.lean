@@ -8,27 +8,32 @@ module
 public import Mathlib.Algebra.CharP.Basic
 public import Mathlib.Algebra.CharP.Pi
 public import Mathlib.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfections of products
 
-Perfections are computed coordinatewise: for a nonempty family of commutative semirings `R i` of
-characteristic `p`, the perfections of the projections give a ring isomorphism
-`Perfection (∀ i, R i) p ≃+* ∀ i, Perfection (R i) p`, under which the `n`-th coordinate of a
-family is the family of `n`-th coordinates. The family is assumed nonempty so that the product
-has characteristic `p` (`Pi.instCharP`).
+Perfections are computed coordinatewise: for a nonempty family of commutative semirings $`R_i` of
+characteristic $`p`, the perfections of the projections give a ring isomorphism
+$`\operatorname{Perfection}(\prod_i R_i, p) \simeq_{+*} \prod_i \operatorname{Perfection}(R_i, p)`,
+under which the $`n`-th coordinate of a family is the family of $`n`-th coordinates. The family is
+assumed nonempty so that the product has characteristic $`p` ({name}`Pi.instCharP`).
 
 ## Main definitions
 
-* `Perfection.piEquiv`: `Perfection (∀ i, R i) p ≃+* ∀ i, Perfection (R i) p`.
-* `Perfection.prodEquiv`: `Perfection (A × B) p ≃+* Perfection A p × Perfection B p`.
+* {forward}`Perfection.piEquiv`:
+  $`\operatorname{Perfection}(\prod_i R_i, p) \simeq_{+*} \prod_i \operatorname{Perfection}(R_i, p)`.
+* {forward}`Perfection.prodEquiv`:
+  $`\operatorname{Perfection}(A \times B, p) \simeq_{+*} \operatorname{Perfection}(A, p) \times \operatorname{Perfection}(B, p)`.
 
 ## Main results
 
-* `Perfection.coeff_piEquiv_apply`, `Perfection.coeff_piEquiv_symm`: coordinates under
-  `Perfection.piEquiv`.
-* `Perfection.coeff_prodEquiv_apply`, `Perfection.coeff_prodEquiv_symm`: coordinates under
-  `Perfection.prodEquiv`.
+* {forward}`Perfection.coeff_piEquiv_apply`, {forward}`Perfection.coeff_piEquiv_symm`: coordinates
+  under {forward}`Perfection.piEquiv`.
+* {forward}`Perfection.coeff_prodEquiv_apply`, {forward}`Perfection.coeff_prodEquiv_symm`:
+  coordinates under {forward}`Perfection.prodEquiv`.
 -/
 
 public section
@@ -39,8 +44,9 @@ namespace Perfection
 
 variable (p : ℕ) [Fact p.Prime] {R : ι → Type*} [∀ i, CommSemiring (R i)] [∀ i, CharP (R i) p]
 
-/-- **Perfections commute with products**: `Perfection (∀ i, R i) p ≃+* ∀ i, Perfection (R i) p`,
-by the perfections of the projections; coordinates are taken coordinatewise. -/
+/-- *Perfections commute with products*:
+{lean}`Perfection (∀ i, R i) p ≃+* ∀ i, Perfection (R i) p`, by the perfections of the projections;
+coordinates are taken coordinatewise. -/
 def piEquiv : Perfection (∀ i, R i) p ≃+* ∀ i, Perfection (R i) p where
   __ := RingHom.pi fun i ↦ map p (Pi.evalRingHom R i)
   invFun y := ⟨fun n i ↦ coeff (R i) p n (y i), fun n ↦ funext fun i ↦ by
@@ -66,8 +72,8 @@ theorem coeff_piEquiv_symm (y : ∀ i, Perfection (R i) p) (n : ℕ) :
     coeff _ p n ((piEquiv p).symm y) = fun i ↦ coeff (R i) p n (y i) :=
   funext fun i ↦ by rw [← coeff_piEquiv_apply, RingEquiv.apply_symm_apply]
 
-/-- **Perfections commute with binary products**:
-`Perfection (A × B) p ≃+* Perfection A p × Perfection B p`, by the perfections of the two
+/-- *Perfections commute with binary products*:
+{lean}`Perfection (A × B) p ≃+* Perfection A p × Perfection B p`, by the perfections of the two
 projections; coordinates are taken componentwise. -/
 def prodEquiv (p : ℕ) [Fact p.Prime] {A B : Type*} [CommSemiring A] [CommSemiring B]
     [CharP A p] [CharP B p] :

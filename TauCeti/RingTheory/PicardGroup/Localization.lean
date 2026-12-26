@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Module.LocalizedModule.Basic
 import Mathlib.Algebra.Module.FinitePresentation
 import TauCeti.RingTheory.Localization.Module
 
+set_option doc.verso true
+
 /-!
 # Trivializing invertible modules on principal opens
 
@@ -21,8 +23,8 @@ public section
 
 namespace Module.Invertible
 
-/-- When an invertible module becomes free after localization at `S`, it has
-a generator freely spanning it after localization at a single element of `S`. -/
+/-- When an invertible module becomes free after localization at {lean}`S`, it has
+a generator freely spanning it after localization at a single element of {lean}`S`. -/
 theorem exists_bijective_localizedModuleMap_toSpanSingleton {R N : Type*}
     [CommRing R] [AddCommGroup N] [Module R N] [Module.Invertible R N]
     (S : Submonoid R) [Module.Free (Localization S) (LocalizedModule S N)] :

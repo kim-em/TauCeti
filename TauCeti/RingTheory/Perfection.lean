@@ -6,51 +6,59 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coordinates of the perfection of a monoid
 
-For a commutative monoid `M`, Mathlib's `Perfection M p` is the monoid of compatible systems
-`(xₙ)ₙ` with `xₙ₊₁ ^ p = xₙ`. If every element of `M` has a `p`-th root, every element of `M`
-starts such a system, and more generally every coordinate map `Perfection M p → M` is surjective.
-Mathlib proves this for rings of characteristic `p` with surjective Frobenius
-(`Perfection.coeff_surjective`); the statement here needs no ring structure, and applies for
-instance to the multiplicative monoid of an algebraically closed field of any characteristic.
-Each coordinate map also detects units: a compatible system is invertible as soon as one of its
-terms is, since the inverses of its terms are again compatible.
+For a commutative monoid $`M`, Mathlib's $`\operatorname{Perfection}(M, p)` is the monoid of
+compatible systems $`(x_n)_n` with $`x_{n+1}^p = x_n`. If every element of $`M` has a $`p`-th root,
+every element of $`M` starts such a system, and more generally every coordinate map
+$`\operatorname{Perfection}(M, p) \to M` is surjective. Mathlib proves this for rings of
+characteristic $`p` with surjective Frobenius ({name}`Perfection.coeff_surjective`); the statement
+here needs no ring structure, and applies for instance to the multiplicative monoid of an
+algebraically closed field of any characteristic. Each coordinate map also detects units: a
+compatible system is invertible as soon as one of its terms is, since the inverses of its terms are
+again compatible.
 
 ## Main definitions
 
-* `PreTilt.equivPerfection`: the ring isomorphism `PreTilt O p ≃+* Perfection (ModP O p) p`.
-* `Perfection.powIndexEquiv`: resampling at multiples of a positive index identifies compatible
-  `p`-power systems with compatible `p^f`-power systems.
+* {forward}`PreTilt.equivPerfection`: the ring isomorphism
+  $`\operatorname{PreTilt}(O, p) \simeq_{+*} \operatorname{Perfection}(\operatorname{ModP}(O, p), p)`.
+* {forward}`Perfection.powIndexEquiv`: resampling at multiples of a positive index identifies
+  compatible $`p`-power systems with compatible $`p^f`-power systems.
 
 ## Main results
 
-* `Perfection.coeffMonoidHom_surjective`: if `x ↦ x ^ p` is surjective on `M`, so is every
-  coordinate map `Perfection.coeffMonoidHom M p n`.
-* `Perfection.coeffMonoidHom_eq_coeffMonoidHom_zero_of_isIdempotentElem`: all coordinates of an
-  idempotent of `Perfection M p` agree.
-* `Perfection.isLocalHom_coeffMonoidHom`, `Perfection.isLocalHom_coeff`,
-  `PreTilt.isLocalHom_coeff`: an element of a perfection, or of a tilt, is a unit as soon as one
-  of its coordinates is.
-* `Perfection.coeff_lift_apply`: the coordinates of `Perfection.lift p k R φ x` are the values of
-  `φ` at the `p ^ n`-th roots of `x`.
-* `Perfection.coeff_eq_zero_iff`: in the perfection of a reduced ring of characteristic `p`, an
-  element vanishes as soon as one of its coordinates does.
-* `ModP.mk_bijective`: if `p = 0` in `O`, reduction `O → O ⧸ p` is bijective.
-* `ModP.isReduced`: in characteristic `p`, `O ⧸ p` is reduced when `O` is.
-* `PreTilt.ext`, `PreTilt.coeff_equivPerfection`, `PreTilt.coeff_equivPerfection_symm`: coordinate
-  extensionality and coordinate formulas for `PreTilt.equivPerfection`.
-* `PreTilt.coeff_eq_zero_iff`: in `PreTilt O p`, each coordinate detects zero when `O ⧸ p` is
-  reduced.
-* `PreTilt.coeff_injective`: when `O ⧸ p` is reduced, every coordinate of `PreTilt O p` is
-  injective.
-* `PreTilt.coeff_eq_coeff_zero_of_isIdempotentElem`: all coordinates of an idempotent of
-  `PreTilt O p` agree.
-* `TauCeti.pow_pow_of_succ_pow_eq`: in a compatible root sequence, `t (j + k)` is a `p ^ k`-th
-  root of `t j`.
-* `TauCeti.dvd_of_compatible_roots`: in a compatible root sequence, later roots divide earlier ones.
+* {forward}`Perfection.coeffMonoidHom_surjective`: if $`x \mapsto x^p` is surjective on $`M`, so is
+  every coordinate map {name}`Perfection.coeffMonoidHom` at $`M`, $`p`, $`n`.
+* {forward}`Perfection.coeffMonoidHom_eq_coeffMonoidHom_zero_of_isIdempotentElem`: all coordinates
+  of an idempotent of $`\operatorname{Perfection}(M, p)` agree.
+* {forward}`Perfection.isLocalHom_coeffMonoidHom`, {forward}`Perfection.isLocalHom_coeff`,
+  {forward}`PreTilt.isLocalHom_coeff`: an element of a perfection, or of a tilt, is a unit as soon
+  as one of its coordinates is.
+* {forward}`Perfection.coeff_lift_apply`: the coordinates of
+  $`\operatorname{lift}(p, k, R, \varphi, x)` are the values of $`\varphi` at the $`p^n`-th roots of
+  $`x`.
+* {forward}`Perfection.coeff_eq_zero_iff`: in the perfection of a reduced ring of characteristic
+  $`p`, an element vanishes as soon as one of its coordinates does.
+* {forward}`ModP.mk_bijective`: if $`p = 0` in $`O`, reduction $`O \to O / p` is bijective.
+* {forward}`ModP.isReduced`: in characteristic $`p`, $`O / p` is reduced when $`O` is.
+* {forward}`PreTilt.ext`, {forward}`PreTilt.coeff_equivPerfection`,
+  {forward}`PreTilt.coeff_equivPerfection_symm`: coordinate extensionality and coordinate formulas
+  for {forward}`PreTilt.equivPerfection`.
+* {forward}`PreTilt.coeff_eq_zero_iff`: in $`\operatorname{PreTilt}(O, p)`, each coordinate detects
+  zero when $`O / p` is reduced.
+* {forward}`PreTilt.coeff_injective`: when $`O / p` is reduced, every coordinate of
+  $`\operatorname{PreTilt}(O, p)` is injective.
+* {forward}`PreTilt.coeff_eq_coeff_zero_of_isIdempotentElem`: all coordinates of an idempotent of
+  $`\operatorname{PreTilt}(O, p)` agree.
+* {forward}`TauCeti.pow_pow_of_succ_pow_eq`: in a compatible root sequence, $`t(j + k)` is a
+  $`p^k`-th root of $`t(j)`.
+* {forward}`TauCeti.dvd_of_compatible_roots`: in a compatible root sequence, later roots divide
+  earlier ones.
 -/
 
 public section
@@ -59,8 +67,8 @@ namespace Perfection
 
 variable {M : Type*} [CommMonoid M] {p : ℕ}
 
-/-- Restrict a compatible system of `p`-power roots to every `f`-th coordinate. For positive `f`,
-the omitted coordinates are recovered by taking powers of later coordinates. -/
+/-- Restrict a compatible system of {lean}`p`-power roots to every {lean}`f`-th coordinate. For
+positive {lean}`f`, the omitted coordinates are recovered by taking powers of later coordinates. -/
 def powIndexEquiv {f : ℕ} (hf : f ≠ 0) : Perfection M p ≃* Perfection M (p ^ f) := by
   have hidx (n : ℕ) : n * f = n + n * (f - 1) := by
     calc
@@ -101,8 +109,8 @@ theorem coeffMonoidHom_powIndexEquiv_symm {f : ℕ} (hf : f ≠ 0)
       coeffMonoidHom M (p ^ f) n x ^ p ^ (n * (f - 1)) :=
   (rfl)
 
-/-- **If every element of `M` has a `p`-th root, every coordinate of `Perfection M p` is
-surjective.** -/
+/-- *If every element of {lean}`M` has a {lean}`p`-th root, every coordinate of
+{lean}`Perfection M p` is surjective.* -/
 theorem coeffMonoidHom_surjective (h : Function.Surjective fun x : M ↦ x ^ p) (n : ℕ) :
     Function.Surjective (coeffMonoidHom M p n) := by
   intro x
@@ -116,8 +124,8 @@ theorem coeffMonoidHom_surjective (h : Function.Surjective fun x : M ↦ x ^ p) 
   rw [zero_add] at hf
   exact hf.trans (coeffMonoidHom_mk _ _ 0)
 
-/-- **The coordinates of an idempotent of a perfection are all equal.** Every coordinate of an
-idempotent `e` of `Perfection M p` equals its zeroth coordinate. -/
+/-- *The coordinates of an idempotent of a perfection are all equal.* Every coordinate of an
+idempotent {lean}`e` of {lean}`Perfection M p` equals its zeroth coordinate. -/
 theorem coeffMonoidHom_eq_coeffMonoidHom_zero_of_isIdempotentElem {e : Perfection M p}
     (he : IsIdempotentElem e) (n : ℕ) : coeffMonoidHom M p n e = coeffMonoidHom M p 0 e := by
   -- each coordinate is an idempotent, hence its own `p`-th power, and `eₙ₊₁ ^ p = eₙ`
@@ -130,9 +138,9 @@ theorem coeffMonoidHom_eq_coeffMonoidHom_zero_of_isIdempotentElem {e : Perfectio
       rw [pow_zero, ← coeffMonoidHom_pow_p' e (n + 1), pow_zero]
     · exact ((he.map (coeffMonoidHom M p (n + 1))).pow_eq hp).symm
 
-/-- **An element of the perfection is a unit as soon as one of its coordinates is.** Every
-coordinate of `x` is a `p`-power root of its zeroth coordinate, hence a unit, and the inverses of
-the coordinates form a compatible system, which is the inverse of `x`. -/
+/-- *An element of the perfection is a unit as soon as one of its coordinates is.* Every coordinate
+of $`x` is a {lean}`p`-power root of its zeroth coordinate, hence a unit, and the inverses of the
+coordinates form a compatible system, which is the inverse of $`x`. -/
 instance isLocalHom_coeffMonoidHom (n : ℕ) : IsLocalHom (coeffMonoidHom M p n) := by
   refine ⟨fun x hx ↦ ?_⟩
   have h0 : IsUnit (coeffMonoidHom M p 0 x) := by
@@ -155,8 +163,8 @@ instance isLocalHom_coeffMonoidHom (n : ℕ) : IsLocalHom (coeffMonoidHom M p n)
   rw [map_mul, coeffMonoidHom_mk, map_one]
   exact (hu m).mul_val_inv
 
-/-- The `n`-th coordinate of `Perfection.lift p k R φ x` is `φ` applied to the `p ^ n`-th root of
-`x` in the perfect ring `k`. -/
+/-- The {lean}`n`-th coordinate of {lean}`Perfection.lift p k R φ x` is {lean}`φ` applied to the
+$`p^n`-th root of {lean}`x` in the perfect ring {lean}`k`. -/
 theorem coeff_lift_apply [Fact p.Prime] {k R : Type*} [CommSemiring k] [CharP k p]
     [PerfectRing k p] [CommSemiring R] [CharP R p] (φ : k →+* R) (n : ℕ) (x : k) :
     coeff R p n (lift p k R φ x) = φ ((iterateFrobeniusEquiv k p n).symm x) := by
@@ -167,8 +175,10 @@ section Reduced
 
 variable {R : Type*} [CommSemiring R] [Fact p.Prime] [CharP R p] [IsReduced R]
 
-/-- **In the perfection of a reduced ring, each coordinate detects zero.** For `f` in the
-perfection of a reduced ring of characteristic `p`, `coeff n f = 0` if and only if `f = 0`. -/
+/-- *In the perfection of a reduced ring, each coordinate detects zero.* For {lean}`f` in the
+perfection of a reduced ring of characteristic {lean}`p`, {lean}`coeff R p n f = 0` if and only if
+$`f = 0`.
+-/
 @[simp]
 theorem coeff_eq_zero_iff (n : ℕ) {f : Perfection R p} : coeff R p n f = 0 ↔ f = 0 := by
   refine ⟨fun h ↦ ?_, fun h ↦ h ▸ map_zero _⟩
@@ -182,7 +192,7 @@ theorem coeff_eq_zero_iff (n : ℕ) {f : Perfection R p} : coeff R p n f = 0 ↔
 
 end Reduced
 
-/-- **An element of the perfection of a ring is a unit as soon as one of its coordinates is.** -/
+/-- *An element of the perfection of a ring is a unit as soon as one of its coordinates is.* -/
 instance isLocalHom_coeff {R : Type*} [CommSemiring R] [Fact p.Prime] [CharP R p] (n : ℕ) :
     IsLocalHom (coeff R p n) :=
   ⟨fun x hx ↦ isUnit_of_map_unit (coeffMonoidHom R p n) x hx⟩
@@ -193,14 +203,15 @@ namespace ModP
 
 variable {O : Type*} [CommRing O] {p : ℕ}
 
-/-- **If `p = 0` in `O`, reduction modulo `p` is bijective**, since then `O ⧸ p = O ⧸ ⊥`. This
-applies for instance in characteristic `p`, through `CharP.cast_eq_zero`. -/
+/-- *If $`p = 0` in {lean}`O`, reduction modulo {lean}`p` is bijective*, since then
+$`O / p = O / \bot`. This applies for instance in characteristic {lean}`p`, through
+{name}`CharP.cast_eq_zero`. -/
 theorem mk_bijective (hp : (p : O) = 0) :
     Function.Bijective (Ideal.Quotient.mk (Ideal.span {(p : O)})) :=
   (Ideal.Quotient.mk_bijective_iff_eq_bot _).mpr (by simp [hp])
 
-/-- **In characteristic `p`, `O ⧸ p` is reduced when `O` is**, since reduction modulo `p` is an
-isomorphism `O ≃+* O ⧸ p`. -/
+/-- *In characteristic {lean}`p`, $`O / p` is reduced when {lean}`O` is*, since reduction modulo
+{lean}`p` is an isomorphism $`O \simeq_{+*} O / p`. -/
 instance isReduced [CharP O p] [IsReduced O] : IsReduced (ModP O p) :=
   isReduced_of_injective
     (RingEquiv.ofBijective _ (mk_bijective (CharP.cast_eq_zero O p))).symm
@@ -212,52 +223,54 @@ namespace PreTilt
 
 variable {O : Type*} [CommRing O] {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : O)]
 
-/-- Two elements of `PreTilt O p` are equal if all of their `ModP O p` coordinates agree. -/
+/-- Two elements of {lean}`PreTilt O p` are equal if all of their {lean}`ModP O p` coordinates
+agree. -/
 @[ext]
 theorem ext {f g : PreTilt O p} (h : ∀ n, coeff n f = coeff n g) : f = g :=
   Perfection.ext h
 
-/-- The ring isomorphism `PreTilt O p ≃+* Perfection (ModP O p) p`. -/
+/-- The ring isomorphism {lean}`PreTilt O p ≃+* Perfection (ModP O p) p`. -/
 def equivPerfection : PreTilt O p ≃+* Perfection (ModP O p) p :=
   RingEquiv.refl (Perfection (ModP O p) p)
 
-/-- `PreTilt.equivPerfection` preserves coordinates in `ModP O p`. -/
+/-- {name}`PreTilt.equivPerfection` preserves coordinates in {lean}`ModP O p`. -/
 @[simp]
 theorem coeff_equivPerfection (x : PreTilt O p) (n : ℕ) :
     Perfection.coeff (ModP O p) p n (equivPerfection x) = coeff n x := by
   rw [equivPerfection, coeff_def]
   rfl
 
-/-- `PreTilt.equivPerfection.symm` preserves coordinates in `ModP O p`. -/
+/-- {lean}`(PreTilt.equivPerfection (O := O) (p := p)).symm` preserves coordinates in
+{lean}`ModP O p`. -/
 @[simp]
 theorem coeff_equivPerfection_symm (x : Perfection (ModP O p) p) (n : ℕ) :
     coeff n (equivPerfection.symm x) = Perfection.coeff (ModP O p) p n x := by
   rw [equivPerfection, coeff_def]
   rfl
 
-/-- **If `O ⧸ p` is reduced, each coordinate of the tilt detects zero.** For `f` in
-`PreTilt O p`, `coeff n f = 0` if and only if `f = 0`. -/
+/-- *If $`O / p` is reduced, each coordinate of the tilt detects zero.* For {lean}`f` in
+{lean}`PreTilt O p`, {lean}`coeff n f = 0` if and only if $`f = 0`. -/
 @[simp]
 theorem coeff_eq_zero_iff [IsReduced (ModP O p)] (n : ℕ) {f : PreTilt O p} :
     coeff n f = 0 ↔ f = 0 :=
   -- `PreTilt O p` is by definition `Perfection (ModP O p) p`, with `coeff` its coordinate maps
   Perfection.coeff_eq_zero_iff (R := ModP O p) n
 
-/-- **If `O ⧸ p` is reduced, the coordinates of the tilt are injective.** Every coordinate map
-`PreTilt O p → O ⧸ p` is injective; this applies for instance to a reduced ring `O` of
-characteristic `p`, through `ModP.isReduced`. -/
+/-- *If $`O / p` is reduced, the coordinates of the tilt are injective.* Every coordinate map
+{lean}`PreTilt O p → ModP O p` is injective; this applies for instance to a reduced ring {lean}`O`
+of characteristic {lean}`p`, through {name}`ModP.isReduced`. -/
 theorem coeff_injective [IsReduced (ModP O p)] (n : ℕ) :
     Function.Injective (coeff (O := O) (p := p) n) :=
   (injective_iff_map_eq_zero _).mpr fun _ ↦ (coeff_eq_zero_iff n).mp
 
-/-- **The coordinates of an idempotent of the tilt are all equal.** Every coordinate of an
-idempotent `e` of `PreTilt O p` equals its zeroth coordinate. -/
+/-- *The coordinates of an idempotent of the tilt are all equal.* Every coordinate of an
+idempotent {lean}`e` of {lean}`PreTilt O p` equals its zeroth coordinate. -/
 theorem coeff_eq_coeff_zero_of_isIdempotentElem {e : PreTilt O p} (he : IsIdempotentElem e)
     (n : ℕ) : coeff n e = coeff 0 e :=
   -- `PreTilt O p` is by definition `Perfection (ModP O p) p`, with `coeff` its coordinate maps
   Perfection.coeffMonoidHom_eq_coeffMonoidHom_zero_of_isIdempotentElem (M := ModP O p) he n
 
-/-- **An element of the tilt is a unit as soon as one of its coordinates in `O ⧸ p` is.** -/
+/-- *An element of the tilt is a unit as soon as one of its coordinates in $`O / p` is.* -/
 instance isLocalHom_coeff (n : ℕ) : IsLocalHom (coeff (O := O) (p := p) n) :=
   ⟨fun x hx ↦ (isUnit_map_iff equivPerfection x).mp <|
     isUnit_of_map_unit (Perfection.coeff (ModP O p) p n) _ (by rwa [coeff_equivPerfection])⟩
@@ -266,8 +279,8 @@ end PreTilt
 
 namespace TauCeti
 
-/-- For compatible `p`-power roots `t (k + 1) ^ p = t k`, the root `t (j + k)` is a `p ^ k`-th
-root of `t j`. -/
+/-- For compatible {lean}`p`-power roots {lean}`t (k + 1) ^ p = t k`, the root {lean}`t (j + k)` is
+a $`p^k`-th root of {lean}`t j`. -/
 theorem pow_pow_of_succ_pow_eq {M : Type*} [Monoid M] {p : ℕ} {t : ℕ → M}
     (ht : ∀ k, t (k + 1) ^ p = t k) (j k : ℕ) : t (j + k) ^ p ^ k = t j := by
   induction k with

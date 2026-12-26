@@ -9,13 +9,16 @@ public import Mathlib.RingTheory.Finiteness.Projective
 public import Mathlib.RingTheory.LocalRing.Pullback
 public import TauCeti.Algebra.Ring.Opposite
 public import TauCeti.LinearAlgebra.TensorProduct.Balanced.Extension
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patched modules over a commutative square of rings
 
 Consider a commutative square of possibly noncommutative rings
 
-```text
+```
   D ──p₂──→ A₂
   │          │
   p₁         π₂
@@ -23,69 +26,79 @@ Consider a commutative square of possibly noncommutative rings
   A₁ ──π₁──→ Q
 ```
 
-with `π₁ ∘ p₁ = π₂ ∘ p₂`. A *patching triple* consists of a left `A₁`-module `P₁`, a left
-`A₂`-module `P₂` and a `Q`-linear map `α : Q ⊗_{A₁} P₁ → Q ⊗_{A₂} P₂`. Its **patched module** is
+with $`\pi_1 \circ p_1 = \pi_2 \circ p_2`. A _patching triple_ consists of a left $`A_1`-module
+$`P_1`, a left $`A_2`-module $`P_2` and a $`Q`-linear map
+$`\alpha : Q \otimes_{A_1} P_1 \to Q \otimes_{A_2} P_2`. Its *patched module* is
 
-  `M(P₁, P₂, α) = {(x, y) ∈ P₁ × P₂ | α (1 ⊗ x) = 1 ⊗ y}`,
+  $`M(P_1, P_2, \alpha) = \{(x, y) \in P_1 \times P_2 \mid \alpha(1 \otimes x) = 1 \otimes y\}`,
 
-a left `D`-module through `d · (x, y) = (p₁ d · x, p₂ d · y)`. Extension of scalars is
-`TauCeti.BalancedExtension`, so no commutativity is assumed.
+a left $`D`-module through $`d \cdot (x, y) = (p_1 d \cdot x, p_2 d \cdot y)`. Extension of scalars
+is {name}`TauCeti.BalancedExtension`, so no commutativity is assumed.
 
-Every left `D`-module `P` gives a patching triple `(A₁ ⊗_D P, A₂ ⊗_D P, α_P)`, where the gluing
-isomorphism `α_P : Q ⊗_{A₁} (A₁ ⊗_D P) ≃ Q ⊗_{A₂} (A₂ ⊗_D P)` is the composite of the two
-identifications with `Q ⊗_D P` along the two sides of the square, and `p ↦ (1 ⊗ p, 1 ⊗ p)` maps `P`
-into the patched module of its triple. When the square is a fibre product, that is when every pair
-`(a₁, a₂)` with `π₁ a₁ = π₂ a₂` comes from exactly one `d ∈ D`, this map is an isomorphism for
-every finitely generated projective `P`; for `P = D` it is the fibre-product property itself.
-Consequently a `D`-linear map into a finitely generated projective module is the same as a
-compatible pair of maps between the extensions to `A₁` and `A₂`: extension of scalars from `D` to
-patching triples is fully faithful on finitely generated projective modules. No leg of the square
-needs to be surjective for these statements. Surjectivity of a leg is needed for the converse
-direction of Milnor's patching theorem, that every patching triple of finitely generated
-projective modules arises in this way, which is not proved here.
+Every left $`D`-module $`P` gives a patching triple $`(A_1 \otimes_D P, A_2 \otimes_D P, \alpha_P)`,
+where the gluing isomorphism
+$`\alpha_P : Q \otimes_{A_1} (A_1 \otimes_D P) \simeq Q \otimes_{A_2} (A_2 \otimes_D P)` is the
+composite of the two identifications with $`Q \otimes_D P` along the two sides of the square, and
+$`p \mapsto (1 \otimes p, 1 \otimes p)` maps $`P` into the patched module of its triple. When the
+square is a fibre product, that is when every pair $`(a_1, a_2)` with $`\pi_1 a_1 = \pi_2 a_2` comes
+from exactly one $`d \in D`, this map is an isomorphism for every finitely generated projective
+$`P`; for $`P = D` it is the fibre-product property itself. Consequently a $`D`-linear map into a
+finitely generated projective module is the same as a compatible pair of maps between the extensions
+to $`A_1` and $`A_2`: extension of scalars from $`D` to patching triples is fully faithful on
+finitely generated projective modules. No leg of the square needs to be surjective for these
+statements. Surjectivity of a leg is needed for the converse direction of Milnor's patching theorem,
+that every patching triple of finitely generated projective modules arises in this way, which is not
+proved here.
 
-The canonical fibre product of rings is Mathlib's `RingHom.pullback π₁ π₂`, which satisfies the
-fibre-product hypothesis (`RingHom.existsUnique_pullbackFst_eq_and_pullbackSnd_eq`). The statements
-are about left modules over an arbitrary commutative square, rather than over `RingHom.pullback`
-only, so that they also apply to right modules over a fibre product, as left modules over the
-square of opposite rings.
+The canonical fibre product of rings is Mathlib's {name}`RingHom.pullback` applied to π₁ and π₂,
+which satisfies the fibre-product hypothesis
+({forward}`RingHom.existsUnique_pullbackFst_eq_and_pullbackSnd_eq`). The statements are about left
+modules over an arbitrary commutative square, rather than over {name}`RingHom.pullback` only, so
+that they also apply to right modules over a fibre product, as left modules over the square of
+opposite rings.
 
 ## Main definitions
 
-* `TauCeti.PatchedModule h α`: the patched module of a triple `(P₁, P₂, α)` over a commutative
-  square `h : π₁.comp p₁ = π₂.comp p₂`, with its semilinear projections
-  `TauCeti.PatchedModule.fstHom` and `TauCeti.PatchedModule.sndHom`.
-* `TauCeti.PatchedModule.lift`: the universal property of the patched module.
-* `TauCeti.PatchedModule.map`: the `D`-linear map induced by a morphism of patching triples.
-* `TauCeti.PatchedModule.equivOfEq`: the isomorphism of the patched modules of equal gluing maps.
-* `TauCeti.BalancedExtension.commSqEquiv h P`: the gluing isomorphism
-  `Q ⊗_{A₁} (A₁ ⊗_D P) ≃ Q ⊗_{A₂} (A₂ ⊗_D P)`, `t ⊗ (s ⊗ p) ↦ (t * π₁ s) ⊗ (1 ⊗ p)`, with
-  inverse `t ⊗ (s ⊗ p) ↦ (t * π₂ s) ⊗ (1 ⊗ p)`.
-* `TauCeti.toPatchedModule h P`: the `D`-linear map `p ↦ (1 ⊗ p, 1 ⊗ p)` from `P` to the patched
-  module of its triple.
-* `TauCeti.patchedModuleEquiv h hD P`: over a fibre-product square, the isomorphism of a finitely
-  generated projective module with the patched module of its triple.
+* {forward}`TauCeti.PatchedModule` applied to h and α: the patched module of a triple
+  $`(P_1, P_2, \alpha)` over a commutative square $`h : \pi_1 \circ p_1 = \pi_2 \circ p_2`, with its
+  semilinear projections {forward}`TauCeti.PatchedModule.fstHom` and
+  {forward}`TauCeti.PatchedModule.sndHom`.
+* {forward}`TauCeti.PatchedModule.lift`: the universal property of the patched module.
+* {forward}`TauCeti.PatchedModule.map`: the $`D`-linear map induced by a morphism of patching
+  triples.
+* {forward}`TauCeti.PatchedModule.equivOfEq`: the isomorphism of the patched modules of equal gluing
+  maps.
+* {forward}`TauCeti.BalancedExtension.commSqEquiv` applied to h and P: the gluing isomorphism
+  $`Q \otimes_{A_1} (A_1 \otimes_D P) \simeq Q \otimes_{A_2} (A_2 \otimes_D P)`,
+  $`t \otimes (s \otimes p) \mapsto (t \cdot \pi_1(s)) \otimes (1 \otimes p)`, with inverse
+  $`t \otimes (s \otimes p) \mapsto (t \cdot \pi_2(s)) \otimes (1 \otimes p)`.
+* {forward}`TauCeti.toPatchedModule` applied to h and P: the $`D`-linear map
+  $`p \mapsto (1 \otimes p, 1 \otimes p)` from $`P` to the patched module of its triple.
+* {forward}`TauCeti.patchedModuleEquiv` applied to h, hD and P: over a fibre-product square, the
+  isomorphism of a finitely generated projective module with the patched module of its triple.
 
 ## Main results
 
-* `TauCeti.bijective_toPatchedModule`: over a fibre-product square, a finitely generated
+* {forward}`TauCeti.bijective_toPatchedModule`: over a fibre-product square, a finitely generated
   projective module is the patched module of its triple.
-* `TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq`: over a fibre-product square, a
-  compatible pair of maps `A₁ ⊗_D P → A₁ ⊗_D P'`, `A₂ ⊗_D P → A₂ ⊗_D P'` comes from exactly one
-  `D`-linear map `P → P'`, when `P'` is finitely generated projective.
-* `RingHom.existsUnique_pullbackFst_eq_and_pullbackSnd_eq`: `RingHom.pullback π₁ π₂` is a fibre
-  product in this sense, and `RingHom.existsUnique_op_pullbackFst_eq_and_op_pullbackSnd_eq`: so is
-  its opposite ring, over the square `RingHom.op_pullback_comm_sq` of opposite rings.
-* `TauCeti.BalancedExtension.map_lid_comp_commSqEquiv`: the gluing isomorphism of a square whose
-  sides are identities is the identity, and `TauCeti.BalancedExtension.commSqEquiv_paste`: gluing
-  isomorphisms paste.
+* {forward}`TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq`: over a fibre-product square,
+  a compatible pair of maps $`A_1 \otimes_D P \to A_1 \otimes_D P'`,
+  $`A_2 \otimes_D P \to A_2 \otimes_D P'` comes from exactly one $`D`-linear map $`P \to P'`, when
+  $`P'` is finitely generated projective.
+* {forward}`RingHom.existsUnique_pullbackFst_eq_and_pullbackSnd_eq`: {name}`RingHom.pullback`
+  applied to π₁ and π₂ is a fibre product in this sense, and
+  {forward}`RingHom.existsUnique_op_pullbackFst_eq_and_op_pullbackSnd_eq`: so is its opposite ring,
+  over the square {forward}`RingHom.op_pullback_comm_sq` of opposite rings.
+* {forward}`TauCeti.BalancedExtension.map_lid_comp_commSqEquiv`: the gluing isomorphism of a square
+  whose sides are identities is the identity, and
+  {forward}`TauCeti.BalancedExtension.commSqEquiv_paste`: gluing isomorphisms paste.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72, Princeton
-  University Press (1971), §2 (the modules `M(P₁, P₂, h)` over a fibre product of rings, and the
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72, Princeton
+  University Press (1971), §2 (the modules $`M(P_1, P_2, h)` over a fibre product of rings, and the
   identification of a projective module with the patched module of its extensions).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, Theorem 2.7 (Milnor patching).
 -/
 
@@ -102,17 +115,19 @@ section PatchedModule
 
 variable {P₁ P₂ : Type*} [AddCommGroup P₁] [Module A₁ P₁] [AddCommGroup P₂] [Module A₂ P₂]
 
-/-- The **patched module** `M(P₁, P₂, α) = {(x, y) ∈ P₁ × P₂ | α (1 ⊗ x) = 1 ⊗ y}` of a patching
-triple over the commutative square `h : π₁ ∘ p₁ = π₂ ∘ p₂`. It is a left `D`-module through
-`d · (x, y) = (p₁ d · x, p₂ d · y)`; the square `h` enters only through this action. -/
+/-- The *patched module*
+$`M(P_1, P_2, \alpha) = \{(x, y) \in P_1 \times P_2 \mid \alpha(1 \otimes x) = 1 \otimes y\}` of a
+patching triple over the commutative square $`h : \pi_1 \circ p_1 = \pi_2 \circ p_2`. It is a left
+{lean}`D`-module through $`d \cdot (x, y) = (p_1 d \cdot x, p_2 d \cdot y)`; the square $`h` enters
+only through this action. -/
 @[ext]
 structure PatchedModule (_h : π₁.comp p₁ = π₂.comp p₂)
     (α : BalancedExtension π₁ P₁ →ₗ[Q] BalancedExtension π₂ P₂) where
-  /-- The component in `P₁`. -/
+  /-- The component in {lean}`P₁`. -/
   fst : P₁
-  /-- The component in `P₂`. -/
+  /-- The component in {lean}`P₂`. -/
   snd : P₂
-  /-- The patching condition `α (1 ⊗ x) = 1 ⊗ y`. -/
+  /-- The patching condition $`\alpha (1 \otimes x) = 1 \otimes y`. -/
   apply_one_tmul_fst : α (tmul π₁ 1 fst) = tmul π₂ 1 snd
 
 namespace PatchedModule
@@ -178,14 +193,14 @@ instance : Module D (PatchedModule h α) where
   zero_smul x := PatchedModule.ext (by simp) (by simp)
 
 variable (h α) in
-/-- The first projection `M(P₁, P₂, α) → P₁`, semilinear along `p₁`. -/
+/-- The first projection $`M(P_1, P_2, \alpha) \to P_1`, semilinear along {lean}`p₁`. -/
 def fstHom : PatchedModule h α →ₛₗ[p₁] P₁ where
   toFun := fst
   map_add' := fst_add
   map_smul' := fst_smul
 
 variable (h α) in
-/-- The second projection `M(P₁, P₂, α) → P₂`, semilinear along `p₂`. -/
+/-- The second projection $`M(P_1, P_2, \alpha) \to P_2`, semilinear along {lean}`p₂`. -/
 def sndHom : PatchedModule h α →ₛₗ[p₂] P₂ where
   toFun := snd
   map_add' := snd_add
@@ -198,9 +213,10 @@ section Lift
 
 variable {N : Type*} [AddCommGroup N] [Module D N]
 
-/-- **The universal property of the patched module.** A pair of maps `g₁ : N → P₁` and
-`g₂ : N → P₂`, semilinear along `p₁` and `p₂`, with `α (1 ⊗ g₁ n) = 1 ⊗ g₂ n` for every `n`, is a
-`D`-linear map `N → M(P₁, P₂, α)`. -/
+/-- *The universal property of the patched module.* A pair of maps $`g_1 : N \to P_1` and
+$`g_2 : N \to P_2`, semilinear along {lean}`p₁` and {lean}`p₂`, with
+$`\alpha(1 \otimes g_1(n)) = 1 \otimes g_2(n)` for every $`n`, is a {lean}`D`-linear map
+$`N \to M(P_1, P_2, \alpha)`. -/
 def lift (g₁ : N →ₛₗ[p₁] P₁) (g₂ : N →ₛₗ[p₂] P₂)
     (hg : ∀ n, α (tmul π₁ 1 (g₁ n)) = tmul π₂ 1 (g₂ n)) : N →ₗ[D] PatchedModule h α where
   toFun n := ⟨g₁ n, g₂ n, hg n⟩
@@ -227,8 +243,8 @@ theorem sndHom_comp_lift (g₁ : N →ₛₗ[p₁] P₁) (g₂ : N →ₛₗ[p�
     (hg : ∀ n, α (tmul π₁ 1 (g₁ n)) = tmul π₂ 1 (g₂ n)) :
     (sndHom h α).comp (lift g₁ g₂ hg) = g₂ := (rfl)
 
-/-- `D`-linear maps into a patched module are determined by their two components: the uniqueness
-half of the universal property `lift`. -/
+/-- {lean}`D`-linear maps into a patched module are determined by their two components: the
+uniqueness half of the universal property {name}`lift`. -/
 @[ext]
 theorem hom_ext {φ ψ : N →ₗ[D] PatchedModule h α}
     (h₁ : (fstHom h α).comp φ = (fstHom h α).comp ψ)
@@ -244,9 +260,10 @@ variable {P₁' P₂' P₁'' P₂'' : Type*} [AddCommGroup P₁'] [Module A₁ P
   {α' : BalancedExtension π₁ P₁' →ₗ[Q] BalancedExtension π₂ P₂'}
   {α'' : BalancedExtension π₁ P₁'' →ₗ[Q] BalancedExtension π₂ P₂''}
 
-/-- The `D`-linear map `M(P₁, P₂, α) → M(P₁', P₂', α')`, `(x, y) ↦ (g₁ x, g₂ y)`, induced by a
-morphism of patching triples: linear maps `g₁ : P₁ → P₁'` and `g₂ : P₂ → P₂'` whose extensions to
-`Q` intertwine `α` and `α'`. -/
+/-- The {lean}`D`-linear map $`M(P_1, P_2, \alpha) \to M(P_1', P_2', \alpha')`,
+$`(x, y) \mapsto (g_1 x, g_2 y)`, induced by a morphism of patching triples: linear maps
+$`g_1 : P_1 \to P_1'` and $`g_2 : P_2 \to P_2'` whose extensions to {lean}`Q` intertwine {lean}`α`
+and {lean}`α'`. -/
 def map (g₁ : P₁ →ₗ[A₁] P₁') (g₂ : P₂ →ₗ[A₂] P₂')
     (hg : ∀ x, α' (BalancedExtension.map π₁ g₁ x) = BalancedExtension.map π₂ g₂ (α x)) :
     PatchedModule h α →ₗ[D] PatchedModule h α' :=
@@ -284,8 +301,8 @@ section EquivOfEq
 
 variable {α' : BalancedExtension π₁ P₁ →ₗ[Q] BalancedExtension π₂ P₂}
 
-/-- The `D`-linear isomorphism `M(P₁, P₂, α) ≃ M(P₁, P₂, α')`, `(x, y) ↦ (x, y)`, for equal gluing
-maps `α = α'`. -/
+/-- The {lean}`D`-linear isomorphism $`M(P_1, P_2, \alpha) \simeq M(P_1, P_2, \alpha')`,
+$`(x, y) \mapsto (x, y)`, for equal gluing maps $`\alpha = \alpha'`. -/
 def equivOfEq (hα : α = α') : PatchedModule h α ≃ₗ[D] PatchedModule h α' :=
   LinearEquiv.ofLinearMap (map LinearMap.id LinearMap.id fun _ ↦ by simp [hα])
     (map LinearMap.id LinearMap.id fun _ ↦ by simp [hα]) (LinearMap.ext fun _ ↦ rfl)
@@ -324,10 +341,12 @@ section Gluing
 variable (h : π₁.comp p₁ = π₂.comp p₂) (P : Type*) [AddCommGroup P] [Module D P]
   {P' : Type*} [AddCommGroup P'] [Module D P']
 
-/-- The **gluing isomorphism** of the patching triple of a left `D`-module `P` over the commutative
-square `h : π₁ ∘ p₁ = π₂ ∘ p₂`: `Q ⊗_{A₁} (A₁ ⊗_D P) ≃ Q ⊗_D P ≃ Q ⊗_{A₂} (A₂ ⊗_D P)`, the
-composite of the two cancellations of base change along the sides of the square. It sends
-`t ⊗ (s ⊗ p)` to `(t * π₁ s) ⊗ (1 ⊗ p)` (`commSqEquiv_tmul`). -/
+/-- The *gluing isomorphism* of the patching triple of a left {lean}`D`-module {lean}`P` over the
+commutative square $`h : \pi_1 \circ p_1 = \pi_2 \circ p_2`:
+$`Q \otimes_{A_1} (A_1 \otimes_D P) \simeq Q \otimes_D P \simeq Q \otimes_{A_2} (A_2 \otimes_D P)`,
+the composite of the two cancellations of base change along the sides of the square. It sends
+$`t \otimes (s \otimes p)` to $`(t \cdot \pi_1(s)) \otimes (1 \otimes p)`
+({forward}`commSqEquiv_tmul`). -/
 def BalancedExtension.commSqEquiv :
     BalancedExtension π₁ (BalancedExtension p₁ P) ≃ₗ[Q]
       BalancedExtension π₂ (BalancedExtension p₂ P) :=
@@ -364,8 +383,9 @@ theorem BalancedExtension.commSqEquiv_map (g : P →ₗ[D] P')
   | add x y hx hy => simp only [_root_.map_add, hx, hy]
 
 variable (P) in
-/-- The `D`-linear map `p ↦ (1 ⊗ p, 1 ⊗ p)` from a left `D`-module `P` to the patched module of
-its triple `(A₁ ⊗_D P, A₂ ⊗_D P, α_P)`, with `α_P` the gluing isomorphism `commSqEquiv h P`. -/
+/-- The {lean}`D`-linear map $`p \mapsto (1 \otimes p, 1 \otimes p)` from a left {lean}`D`-module
+{lean}`P` to the patched module of its triple $`(A_1 \otimes_D P, A_2 \otimes_D P, \alpha_P)`, with
+$`\alpha_P` the gluing isomorphism {lean}`commSqEquiv h P`. -/
 def toPatchedModule : P →ₗ[D] PatchedModule h (commSqEquiv h P).toLinearMap :=
   PatchedModule.lift (includeRight p₁ P) (includeRight p₂ P) fun x ↦ by simp
 
@@ -379,8 +399,8 @@ theorem PatchedModule.snd_toPatchedModule (x : P) :
     (toPatchedModule h P x).snd = tmul p₂ 1 x := by
   simp [toPatchedModule]
 
-/-- `toPatchedModule` is natural: it intertwines a `D`-linear map `g : P → P'` with the map of
-patched modules induced by the extensions of `g`. -/
+/-- {name}`toPatchedModule` is natural: it intertwines a {lean}`D`-linear map $`g : P \to P'` with
+the map of patched modules induced by the extensions of {lean}`g`. -/
 @[simp]
 theorem PatchedModule.map_toPatchedModule (g : P →ₗ[D] P') (x : P) :
     map (BalancedExtension.map p₁ g) (BalancedExtension.map p₂ g) (commSqEquiv_map h g)
@@ -395,21 +415,24 @@ section Pasting
 variable {A B A' B' A'' B'' : Type*} [Ring A] [Ring B] [Ring A'] [Ring B'] [Ring A''] [Ring B'']
   (X : Type*) [AddCommGroup X] [Module A X]
 
-/-- **The gluing isomorphism of a square with identity sides.** For a square `j ∘ f = f ∘ i` whose
-sides `i` and `j` are identities, up to the equalities `hi` and `hj`, the gluing isomorphism
-`B ⊗_B (B ⊗_A X) ≃ B ⊗_A (A ⊗_A X)` followed by `B ⊗_A (A ⊗_A X) ≃ B ⊗_A X` is the identification
-`B ⊗_B (B ⊗_A X) ≃ B ⊗_A X`; both identifications are `TauCeti.BalancedExtension.lid`. -/
+/-- *The gluing isomorphism of a square with identity sides.* For a square $`j \circ f = f \circ i`
+whose sides {lean}`i` and {lean}`j` are identities, up to the equalities {lean}`hi` and {lean}`hj`,
+the gluing isomorphism $`B \otimes_B (B \otimes_A X) \simeq B \otimes_A (A \otimes_A X)` followed by
+$`B \otimes_A (A \otimes_A X) \simeq B \otimes_A X` is the identification
+$`B \otimes_B (B \otimes_A X) \simeq B \otimes_A X`; both identifications are
+{name}`TauCeti.BalancedExtension.lid`. -/
 theorem BalancedExtension.map_lid_comp_commSqEquiv (f : A →+* B) {i : A →+* A}
     (hi : i = RingHom.id A) {j : B →+* B} (hj : j = RingHom.id B) (h : j.comp f = f.comp i) :
     map f ((congrRingHom hi).trans (lid A X)).toLinearMap ∘ₗ (commSqEquiv h X).toLinearMap =
       ((congrRingHom hj).trans (lid B (BalancedExtension f X))).toLinearMap :=
   hom_ext₂ fun _ ↦ by simp
 
-/-- **The gluing isomorphisms paste.** Let `h ∘ f = f' ∘ g` and `h' ∘ f' = f'' ∘ g'` be squares
-pasted along `f'`, let `h₂ ∘ f = f'' ∘ g₂` be a third square, and let `i ∘ g₂ = g' ∘ g`,
-`j ∘ h₂ = h' ∘ h` and `j ∘ f'' = f'' ∘ i` compare it with the pasted one. Then the two composites of
-gluing isomorphisms `B'' ⊗_{B''} (B'' ⊗_B (B ⊗_A X)) ≃ B'' ⊗_{A''} (A'' ⊗_{A'} (A' ⊗_A X))` agree:
-through the third square, or through the first square and then the second. -/
+/-- *The gluing isomorphisms paste.* Let $`h \circ f = f' \circ g` and $`h' \circ f' = f'' \circ g'`
+be squares pasted along {lean}`f'`, let $`h_2 \circ f = f'' \circ g_2` be a third square, and let
+$`i \circ g_2 = g' \circ g`, $`j \circ h_2 = h' \circ h` and $`j \circ f'' = f'' \circ i` compare it
+with the pasted one. Then the two composites of gluing isomorphisms
+$`B'' \otimes_{B''} (B'' \otimes_B (B \otimes_A X)) \simeq B'' \otimes_{A''} (A'' \otimes_{A'} (A' \otimes_A X))`
+agree: through the third square, or through the first square and then the second. -/
 theorem BalancedExtension.commSqEquiv_paste {f : A →+* B} {g : A →+* A'} {h : B →+* B'}
     {f' : A' →+* B'} {g' : A' →+* A''} {h' : B' →+* B''} {f'' : A'' →+* B''} {g₂ : A →+* A''}
     {h₂ : B →+* B''} {i : A'' →+* A''} {j : B'' →+* B''} (hsq : h.comp f = f'.comp g)
@@ -438,7 +461,7 @@ section FibreProduct
 variable (h : π₁.comp p₁ = π₂.comp p₂) (hD : ∀ a₁ a₂, π₁ a₁ = π₂ a₂ → ∃! d, p₁ d = a₁ ∧ p₂ d = a₂)
 
 /-- On a finite free module the patching condition is the coordinatewise compatibility
-`π₁ ∘ x = π₂ ∘ y` of the coordinate vectors `x` and `y`. -/
+$`\pi_1 \circ x = \pi_2 \circ y` of the coordinate vectors {lean}`x` and {lean}`y`. -/
 private theorem commSqEquiv_one_tmul_eq_iff (ι : Type*) [Fintype ι]
     (x : BalancedExtension p₁ (ι → D)) (y : BalancedExtension p₂ (ι → D)) :
     commSqEquiv h (ι → D) (tmul π₁ 1 x) = tmul π₂ 1 y ↔
@@ -468,7 +491,7 @@ private theorem bijective_toPatchedModule_pi (n : ℕ) :
     · refine (piScalarRight p₂ (Fin n)).injective (funext fun i ↦ ?_)
       simp [(hd i).2]
 
-/-- Bijectivity of `toPatchedModule` passes to direct summands. -/
+/-- Bijectivity of {name}`toPatchedModule` passes to direct summands. -/
 private theorem bijective_toPatchedModule_of_comp_eq_id {P F : Type*} [AddCommGroup P]
     [Module D P] [AddCommGroup F] [Module D F] (i : P →ₗ[D] F) (r : F →ₗ[D] P)
     (hri : r ∘ₗ i = LinearMap.id) (hF : Function.Bijective (toPatchedModule h F)) :
@@ -488,18 +511,19 @@ private theorem bijective_toPatchedModule_of_comp_eq_id {P F : Type*} [AddCommGr
     · simp [← LinearMap.comp_apply (map p₂ r), ← BalancedExtension.map_comp, hri]
 
 include hD in
-/-- **A finitely generated projective module is the patched module of its triple.** Over a
-fibre-product square `π₁ ∘ p₁ = π₂ ∘ p₂`, in which every pair `(a₁, a₂)` with `π₁ a₁ = π₂ a₂`
-comes from exactly one element of `D`, the map `p ↦ (1 ⊗ p, 1 ⊗ p)` from a finitely generated
-projective left `D`-module `P` to the patched module of `(A₁ ⊗_D P, A₂ ⊗_D P, α_P)` is
-bijective. -/
+/-- *A finitely generated projective module is the patched module of its triple.* Over a
+fibre-product square $`\pi_1 \circ p_1 = \pi_2 \circ p_2`, in which every pair $`(a_1, a_2)` with
+$`\pi_1 a_1 = \pi_2 a_2` comes from exactly one element of {lean}`D`, the map
+$`p \mapsto (1 \otimes p, 1 \otimes p)` from a finitely generated projective left {lean}`D`-module
+{lean}`P` to the patched module of $`(A_1 \otimes_D P, A_2 \otimes_D P, \alpha_P)` is bijective. -/
 theorem bijective_toPatchedModule (P : Type*) [AddCommGroup P] [Module D P] [Module.Finite D P]
     [Module.Projective D P] : Function.Bijective (toPatchedModule h P) := by
   obtain ⟨n, f, g, -, -, hfg⟩ := Module.Finite.exists_comp_eq_id_of_projective D P
   exact bijective_toPatchedModule_of_comp_eq_id h g f hfg (bijective_toPatchedModule_pi h hD _)
 
-/-- Over a fibre-product square, a finitely generated projective left `D`-module `P` is isomorphic
-to the patched module of its triple `(A₁ ⊗_D P, A₂ ⊗_D P, α_P)`, by `p ↦ (1 ⊗ p, 1 ⊗ p)`. -/
+/-- Over a fibre-product square, a finitely generated projective left {lean}`D`-module {lean}`P` is
+isomorphic to the patched module of its triple $`(A_1 \otimes_D P, A_2 \otimes_D P, \alpha_P)`, by
+$`p \mapsto (1 \otimes p, 1 \otimes p)`. -/
 noncomputable def patchedModuleEquiv (P : Type*) [AddCommGroup P] [Module D P]
     [Module.Finite D P] [Module.Projective D P] :
     P ≃ₗ[D] PatchedModule h (commSqEquiv h P).toLinearMap :=
@@ -510,7 +534,7 @@ theorem patchedModuleEquiv_apply (P : Type*) [AddCommGroup P] [Module D P] [Modu
     [Module.Projective D P] (x : P) :
     patchedModuleEquiv h hD P x = toPatchedModule h P x := (rfl)
 
-/-- `toPatchedModule` is a left inverse of the inverse of `patchedModuleEquiv`. -/
+/-- {name}`toPatchedModule` is a left inverse of the inverse of {name}`patchedModuleEquiv`. -/
 @[simp]
 theorem toPatchedModule_patchedModuleEquiv_symm_apply (P : Type*) [AddCommGroup P] [Module D P]
     [Module.Finite D P] [Module.Projective D P]
@@ -518,7 +542,7 @@ theorem toPatchedModule_patchedModuleEquiv_symm_apply (P : Type*) [AddCommGroup 
     toPatchedModule h P ((patchedModuleEquiv h hD P).symm m) = m :=
   (patchedModuleEquiv h hD P).apply_symm_apply m
 
-/-- The inverse of `patchedModuleEquiv` undoes `toPatchedModule`. -/
+/-- The inverse of {name}`patchedModuleEquiv` undoes {name}`toPatchedModule`. -/
 @[simp]
 theorem patchedModuleEquiv_symm_toPatchedModule (P : Type*) [AddCommGroup P] [Module D P]
     [Module.Finite D P] [Module.Projective D P] (x : P) :
@@ -526,11 +550,11 @@ theorem patchedModuleEquiv_symm_toPatchedModule (P : Type*) [AddCommGroup P] [Mo
   (patchedModuleEquiv h hD P).symm_apply_apply x
 
 include hD in
-/-- **Extension of scalars to patching triples is fully faithful on finitely generated projective
-modules.** Over a fibre-product square, let `g₁ : A₁ ⊗_D P → A₁ ⊗_D P'` and
-`g₂ : A₂ ⊗_D P → A₂ ⊗_D P'` be linear maps whose extensions to `Q` are intertwined by the gluing
-isomorphisms. If `P'` is finitely generated projective, there is exactly one `D`-linear map
-`g : P → P'` whose extensions are `g₁` and `g₂`. -/
+/-- *Extension of scalars to patching triples is fully faithful on finitely generated projective
+modules.* Over a fibre-product square, let $`g_1 : A_1 \otimes_D P \to A_1 \otimes_D P'` and
+$`g_2 : A_2 \otimes_D P \to A_2 \otimes_D P'` be linear maps whose extensions to {lean}`Q` are
+intertwined by the gluing isomorphisms. If {lean}`P'` is finitely generated projective, there is
+exactly one {lean}`D`-linear map $`g : P \to P'` whose extensions are {lean}`g₁` and {lean}`g₂`. -/
 theorem BalancedExtension.existsUnique_map_eq_and_map_eq {P P' : Type*} [AddCommGroup P]
     [Module D P] [AddCommGroup P'] [Module D P'] [Module.Finite D P'] [Module.Projective D P']
     (g₁ : BalancedExtension p₁ P →ₗ[A₁] BalancedExtension p₁ P')
@@ -559,26 +583,26 @@ namespace RingHom
 
 variable {A₁ A₂ Q : Type*} [Ring A₁] [Ring A₂] [Semiring Q]
 
-/-- The fibre product `RingHom.pullback π₁ π₂` of rings satisfies the fibre-product hypothesis of
-`TauCeti.bijective_toPatchedModule`: a pair `(a₁, a₂)` with `π₁ a₁ = π₂ a₂` is the image of exactly
-one of its elements. -/
+/-- The fibre product {lean}`RingHom.pullback π₁ π₂` of rings satisfies the fibre-product hypothesis
+of {name}`TauCeti.bijective_toPatchedModule`: a pair $`(a_1, a_2)` with {lean}`π₁ a₁ = π₂ a₂` is the
+image of exactly one of its elements. -/
 theorem existsUnique_pullbackFst_eq_and_pullbackSnd_eq (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q) {a₁ : A₁}
     {a₂ : A₂} (h : π₁ a₁ = π₂ a₂) :
     ∃! d : π₁.pullback π₂, π₁.pullbackFst π₂ d = a₁ ∧ π₁.pullbackSnd π₂ d = a₂ :=
   ⟨⟨(a₁, a₂), h⟩, ⟨rfl, rfl⟩, fun _ hd ↦ Subtype.ext (Prod.ext hd.1 hd.2)⟩
 
-/-- The commuting square `π₁ ∘ p₁ = π₂ ∘ p₂` of `RingHom.pullback π₁ π₂`
-(`RingHom.pullback_comm_sq`), read on opposite rings: the square over which right modules over the
-fibre product are patched, as left modules over the opposite rings. -/
+/-- The commuting square $`\pi_1 \circ p_1 = \pi_2 \circ p_2` of {lean}`RingHom.pullback π₁ π₂`
+({name}`RingHom.pullback_comm_sq`), read on opposite rings: the square over which right modules over
+the fibre product are patched, as left modules over the opposite rings. -/
 theorem op_pullback_comm_sq (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q) :
     (RingHom.op π₁).comp (RingHom.op (π₁.pullbackFst π₂)) =
       (RingHom.op π₂).comp (RingHom.op (π₁.pullbackSnd π₂)) :=
   RingHom.op_comp_op_eq_op_comp_op (π₁.pullback_comm_sq π₂)
 
-/-- The square `RingHom.op_pullback_comm_sq` of opposite rings satisfies the fibre-product
-hypothesis of `TauCeti.bijective_toPatchedModule`: a pair `(a₁, a₂)` of elements of `A₁ᵐᵒᵖ` and
-`A₂ᵐᵒᵖ` with the same image in `Qᵐᵒᵖ` is the image of exactly one element of the opposite ring of
-`RingHom.pullback π₁ π₂`. -/
+/-- The square {name}`RingHom.op_pullback_comm_sq` of opposite rings satisfies the fibre-product
+hypothesis of {name}`TauCeti.bijective_toPatchedModule`: a pair $`(a_1, a_2)` of elements of
+$`A_1^{mop}` and $`A_2^{mop}` with the same image in $`Q^{mop}` is the image of exactly one element
+of the opposite ring of {lean}`RingHom.pullback π₁ π₂`. -/
 theorem existsUnique_op_pullbackFst_eq_and_op_pullbackSnd_eq (π₁ : A₁ →+* Q) (π₂ : A₂ →+* Q)
     {a₁ : A₁ᵐᵒᵖ} {a₂ : A₂ᵐᵒᵖ} (h : RingHom.op π₁ a₁ = RingHom.op π₂ a₂) :
     ∃! d : (π₁.pullback π₂)ᵐᵒᵖ,

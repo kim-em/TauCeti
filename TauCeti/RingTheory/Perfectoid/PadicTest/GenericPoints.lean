@@ -11,37 +11,54 @@ public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
 public import TauCeti.AlgebraicGeometry.FunctorOfPoints.Comparison.PointsFunctor.Basic
 public import TauCeti.RingTheory.Perfectoid.PadicTest.Basic
 import TauCeti.AlgebraicGeometry.ValuativeCriterion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Generic-ring points of proper schemes on `p`-adic tests
+# Generic-ring points of proper schemes on $`p`-adic tests
 
-For a `p`-adic test `c : PadicTest p R`, its ring `c.ProdRing = ∀ i, c.Cell i` is a product of
-valuation domains in which `p` is a non-zero-divisor, and its generic ring `c.GenericRing` is the
-localization `c.ProdRing[1/p]`. Whiskering `TauCeti.PadicTest.algToGeneric` with the scheme-points
-functor yields a natural transformation `TauCeti.PadicTest.toGenericRingPoints` from
-`c.ProdRing`-points to `c.GenericRing`-points of any `S`-scheme `X` (along `φ : S →+* R`).
+For a $`p`-adic test $`c`, a {name}`TauCeti.PadicTest` for $`p` and $`R`, its ring
+{name}`TauCeti.PadicTest.ProdRing` of $`c`, the product over $`i` of the cells
+{name}`TauCeti.PadicTest.Cell` of $`c`, is a product of valuation domains in which $`p` is a
+non-zero-divisor, and its generic ring {name}`TauCeti.PadicTest.GenericRing` of $`c` is the
+localization {name}`TauCeti.PadicTest.ProdRing` of $`c` with $`p` inverted. Whiskering
+{name}`TauCeti.PadicTest.algToGeneric` with the scheme-points functor yields a natural
+transformation {forward}`TauCeti.PadicTest.toGenericRingPoints` from
+{name}`TauCeti.PadicTest.ProdRing` of $`c`-points to {name}`TauCeti.PadicTest.GenericRing` of
+$`c`-points of any $`S`-scheme $`X` (along $`\varphi`, a ring homomorphism from $`S` to $`R`).
 
 Applying the valuative criterion for products of valuation domains
-(`AlgebraicGeometry.existsUnique_lift_isLocalization_pi`) shows that `toGenericRingPoints φ X` is a
-natural isomorphism whenever `X` is separated and universally closed (in particular, proper) over
-`Spec S`.
+({name}`AlgebraicGeometry.existsUnique_lift_isLocalization_pi`) shows that
+{forward}`TauCeti.PadicTest.toGenericRingPoints` along $`\varphi` at $`X` is a natural isomorphism
+whenever $`X` is separated and universally closed (in particular, proper) over
+$`\operatorname{Spec} S`.
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.toGenericRingPoints` (`toGenericRingPoints_app`,
-  `toGenericRingPoints_app_apply_left`): the natural transformation of scheme-point functors on
-  `p`-adic tests from `c.ProdRing`-points to `c.GenericRing`-points induced by `algToGeneric`.
-* `TauCeti.PadicTest.algSpec_genericRing_hom`: the structure morphism of `Spec c.GenericRing` over
-  `Spec S` factors through `Spec c.ProdRing`.
-* `TauCeti.PadicTest.isIso_toGenericRingPoints`: `toGenericRingPoints φ X` is a natural isomorphism
-  when `X` is separated and universally closed over `Spec S`.
+* {forward}`TauCeti.PadicTest.toGenericRingPoints`
+  ({forward (full := TauCeti.PadicTest.toGenericRingPoints_app)}`toGenericRingPoints_app`,
+  {forward (full := TauCeti.PadicTest.toGenericRingPoints_app_apply_left)}`toGenericRingPoints_app_apply_left`):
+  the natural transformation of scheme-point functors on $`p`-adic tests from
+  {name}`TauCeti.PadicTest.ProdRing` of $`c`-points to {name}`TauCeti.PadicTest.GenericRing` of
+  $`c`-points induced by {name}`TauCeti.PadicTest.algToGeneric`.
+* {forward}`TauCeti.PadicTest.algSpec_genericRing_hom`: the structure morphism of
+  $`\operatorname{Spec}` of {name}`TauCeti.PadicTest.GenericRing` of $`c` over
+  $`\operatorname{Spec} S` factors through $`\operatorname{Spec}` of
+  {name}`TauCeti.PadicTest.ProdRing` of $`c`.
+* {forward}`TauCeti.PadicTest.isIso_toGenericRingPoints`:
+  {forward}`TauCeti.PadicTest.toGenericRingPoints` along $`\varphi` at $`X` is a natural
+  isomorphism when $`X` is separated and universally closed over $`\operatorname{Spec} S`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean`
-(`New.Variety.PadicTest.bijective_generic_points`, `New.Variety.toGenericPoints`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean][ComparisonTheorem]
+(the source's theorem on bijectivity of generic points, the source's map to generic points).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[ComparisonTheorem]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/ComparisonTheorem.lean
 -/
 
 public section
@@ -52,8 +69,10 @@ open AlgebraicGeometry CategoryTheory Opposite
 
 namespace TauCeti.PadicTest
 
-/-- For an `S`-scheme `X` and a ring homomorphism `φ : S →+* R`, the natural transformation from
-`c.ProdRing`-points of `X` to `c.GenericRing`-points of `X` induced by `algToGeneric`. -/
+/-- For an {lean}`S`-scheme {lean}`X` and a ring homomorphism {lean}`φ : S →+* R`, the natural
+transformation from {name}`TauCeti.PadicTest.ProdRing` of $`c`-points of {lean}`X` to
+{name}`TauCeti.PadicTest.GenericRing` of $`c`-points of {lean}`X` induced by {name}`algToGeneric`.
+-/
 noncomputable def toGenericRingPoints {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRing S]
     [CommRing R] (φ : S →+* R) (X : Over (Spec (CommRingCat.of S))) :
     algFunctor (p := p) (R := R) ⋙ CommAlgCat.restrictScalars.{u} φ ⋙
@@ -73,10 +92,13 @@ theorem toGenericRingPoints_app {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRin
           ((algToGeneric (p := p) (R := R)).app c)).op.op :=
   (rfl)
 
-/-- On underlying scheme morphisms, `toGenericRingPoints φ X` precomposes a `c.ProdRing`-point of
-`X` with `Spec.map (algebraMap c.ProdRing c.GenericRing)`. Not `@[simp]`: `simp` already unfolds the
-left-hand side via `toGenericRingPoints_app`, `pointsFunctor_obj_map_apply`, and
-`algSpec_map_left`. -/
+/-- On underlying scheme morphisms, {lean}`toGenericRingPoints (p := p) φ X` precomposes a
+{lean}`c.ProdRing`-point of {lean}`X` with
+{lean}`Spec.map (CommRingCat.ofHom (algebraMap c.ProdRing c.GenericRing))`. Not
+{attr}`@[simp]`: {tactic}`simp` already unfolds the left-hand side via
+{name}`toGenericRingPoints_app`,
+{name (full := TauCeti.CommAlgCat.pointsFunctor_obj_map_apply)}`pointsFunctor_obj_map_apply`, and
+{name}`algSpec_map_left`. -/
 theorem toGenericRingPoints_app_apply_left {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRing S]
     [CommRing R] (φ : S →+* R) (X : Over (Spec (CommRingCat.of S))) (c : PadicTest p R)
     (y : (algSpec (CommRingCat.of S)).obj
@@ -89,8 +111,10 @@ theorem toGenericRingPoints_app_apply_left {p : ℕ} [Fact p.Prime] {S R : Type 
   -- morphism, which is definitionally `CommRingCat.ofHom (algebraMap c.ProdRing c.GenericRing)`.
   rfl
 
-/-- The structure morphism of `Spec c.GenericRing` over `Spec S` (along `φ : S →+* R`) factors as
-`Spec.map (algebraMap c.ProdRing c.GenericRing)` followed by `Spec.map (c.structureMap.comp φ)`. -/
+/-- The structure morphism of {lean}`Spec (CommRingCat.of c.GenericRing)` over
+$`\operatorname{Spec} S` (along {lean}`φ : S →+* R`) factors as
+{lean}`Spec.map (CommRingCat.ofHom (algebraMap c.ProdRing c.GenericRing))` followed by
+{lean}`Spec.map (CommRingCat.ofHom (c.structureMap.comp φ))`. -/
 theorem algSpec_genericRing_hom {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R]
     (φ : S →+* R) (c : PadicTest p R) :
     ((algSpec (CommRingCat.of S)).obj
@@ -103,9 +127,11 @@ theorem algSpec_genericRing_hom {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRin
   rw [CommAlgCat.algebraMap_restrictScalarsObj φ (CommAlgCat.of R c.GenericRing),
     IsScalarTower.algebraMap_apply R c.ProdRing c.GenericRing, algebraMap_prodRing]
 
-/-- For a separated, universally closed `S`-scheme `X` (in particular, any proper `S`-scheme) and
-`φ : S →+* R`, the natural map `toGenericRingPoints φ X` from `c.ProdRing`-points to
-`c.GenericRing`-points on `p`-adic tests is a natural isomorphism. -/
+/-- For a separated, universally closed {lean}`S`-scheme {lean}`X` (in particular, any proper
+{lean}`S`-scheme) and {lean}`φ : S →+* R`, the natural map
+{lean}`toGenericRingPoints (p := p) φ X` from
+{name}`TauCeti.PadicTest.ProdRing` of $`c`-points to {name}`TauCeti.PadicTest.GenericRing` of
+$`c`-points on {lean}`p`-adic tests is a natural isomorphism. -/
 instance isIso_toGenericRingPoints {p : ℕ} [Fact p.Prime] {S R : Type u} [CommRing S] [CommRing R]
     (φ : S →+* R) (X : Over (Spec (CommRingCat.of S)))
     [IsSeparated X.hom] [UniversallyClosed X.hom] :

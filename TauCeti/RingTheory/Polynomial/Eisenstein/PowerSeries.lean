@@ -11,19 +11,23 @@ public import TauCeti.RingTheory.Polynomial.Eisenstein.Basic
 
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.Polynomial.Eisenstein.DiscreteValuationRing
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein polynomials in power series rings over discrete valuation rings
 
-Over a discrete valuation ring `R` with uniformizer `ϖ`, every monic Eisenstein polynomial
-`f ∈ R[X]` of positive degree `e` can be written as `f = X ^ e + ϖ · Q` with `Q(0) ∈ Rˣ`.
-Inverting `Q` in `R⟦X⟧` produces a unit `A ∈ R⟦X⟧ˣ` satisfying `X ^ e · A + ϖ = A · f`.
+Over a discrete valuation ring $`R` with uniformizer $`\varpi`, every monic Eisenstein polynomial
+$`f \in R[X]` of positive degree $`e` can be written as $`f = X^e + \varpi \cdot Q` with
+$`Q(0) \in R^x`. Inverting $`Q` in $`R[[X]]` produces a unit $`A \in R[[X]]^\times` satisfying
+$`X^e \cdot A + \varpi = A \cdot f`.
 
 ## Main results
 
-* `Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq`: for a monic Eisenstein
-  polynomial `f` of positive degree over a DVR `R` with uniformizer `ϖ`, there exists a unit
-  `A : R⟦X⟧ˣ` with `X ^ f.natDegree * A + C ϖ = A * f`.
+* {forward}`Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq`: for a monic Eisenstein
+  polynomial $`f` of positive degree over a DVR $`R` with uniformizer $`\varpi`, there exists a unit
+  $`A \in R[[X]]^\times` with $`X^{\operatorname{natDegree}(f)} \cdot A + C(\varpi) = A \cdot f`.
 -/
 
 public section
@@ -32,9 +36,9 @@ open Polynomial PowerSeries
 
 namespace Polynomial.IsEisensteinAt
 
-/-- Over a discrete valuation ring `R` with uniformizer `ϖ`, every monic Eisenstein polynomial
-`f : R[X]` of positive degree becomes a unit multiple of `X ^ f.natDegree * A + C ϖ` in `R⟦X⟧` for
-some unit `A : R⟦X⟧ˣ`. -/
+/-- Over a discrete valuation ring {lean}`R` with uniformizer {lean}`ϖ`, every monic Eisenstein
+polynomial $`f : R[X]` of positive degree becomes a unit multiple of $`X^{\operatorname{natDegree}(f)} \cdot A + C(\varpi)` in
+{lean}`R⟦X⟧` for some unit $`A \in R[[X]]^\times`. -/
 theorem exists_unitSeries_X_pow_mul_add_C_eq {R : Type*} [CommRing R] [IsDomain R]
     [IsDiscreteValuationRing R] {ϖ : R} (hϖ : Irreducible ϖ) {f : R[X]}
     (hf : f.IsEisensteinAt (IsLocalRing.maximalIdeal R)) (hmo : f.Monic)

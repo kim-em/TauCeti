@@ -12,26 +12,28 @@ import TauCeti.RingTheory.Perfection.MapEquiv
 import TauCeti.RingTheory.Perfectoid.PreTilt.Lift
 import TauCeti.RingTheory.WittVector.Quotient
 
+set_option doc.verso true
+
 /-!
 # Integral untilts from distinguished Witt vectors
 
-Let `S` be a perfect ring of characteristic `p` and `ξ` a distinguished element of `W(S)`. If
-`S` is complete for the zeroth coordinate of `ξ`, then `W(S) ⧸ (ξ)` is integral perfectoid. Its
-tilt is canonically `S`, with sharp induced by the Teichmüller map and Fontaine's map induced by
-the quotient. This realizes complete perfect algebras as tilts and permits the construction of
+Let $`S` be a perfect ring of characteristic $`p` and $`\xi` a distinguished element of $`W(S)`. If
+$`S` is complete for the zeroth coordinate of $`\xi`, then $`W(S) / (\xi)` is integral perfectoid.
+Its tilt is canonically $`S`, with sharp induced by the Teichmüller map and Fontaine's map induced
+by the quotient. This realizes complete perfect algebras as tilts and permits the construction of
 integral perfectoid rings by lifting the coefficients of a Fontaine kernel generator.
 
-More generally, for an ideal `I` of `W(S)` such that `S` is complete for the image of `I`
-under the zeroth-coordinate map and `p` is a nonunit in `W(S) ⧸ I`, the tilt of `W(S) ⧸ I`
-is canonically `S`. The equivalence is natural for ring homomorphisms inducing maps of the
+More generally, for an ideal $`I` of $`W(S)` such that $`S` is complete for the image of $`I`
+under the zeroth-coordinate map and $`p` is a nonunit in $`W(S) / I`, the tilt of $`W(S) / I`
+is canonically $`S`. The equivalence is natural for ring homomorphisms inducing maps of the
 Witt-vector quotients, and its coordinates are computed by successive inverse Frobenius iterates.
-If the quotient is `p`-adically complete, Fontaine's map corresponds to the quotient map,
+If the quotient is $`p`-adically complete, Fontaine's map corresponds to the quotient map,
 and the sharp of each inverse Frobenius iterate is the corresponding Teichmüller class.
 
 ## References
 
-* K. Česnavičius and P. Scholze, *Purity for flat cohomology*, Proposition 2.1.9 and (2.1.2.1).
-* B. Bhatt, M. Morrow, and P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.2(i).
+* K. Česnavičius and P. Scholze, _Purity for flat cohomology_, Proposition 2.1.9 and (2.1.2.1).
+* B. Bhatt, M. Morrow, and P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.2(i).
 -/
 
 public section
@@ -46,16 +48,16 @@ variable {p : ℕ} [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p] [PerfectR
 variable (I : Ideal (WittVector p S)) [IsAdicComplete (I.map constantCoeff) S]
   [Fact ¬IsUnit (p : WittVector p S ⧸ I)]
 
-/-- A perfect ring complete for the image of `I` under the zeroth Witt coordinate is canonically
-the tilt of `W(S) ⧸ I` when `p` is a nonunit there. -/
+/-- A perfect ring complete for the image of {lean}`I` under the zeroth Witt coordinate is
+canonically the tilt of $`W(S) / I` when {lean}`p` is a nonunit there. -/
 noncomputable def equivPreTiltQuotient : S ≃+* PreTilt (WittVector p S ⧸ I) p := by
   let e : ModP (WittVector p S ⧸ I) p ≃+* S ⧸ I.map constantCoeff := I.wittVectorQuotientPEquiv
   letI : CharP (S ⧸ I.map constantCoeff) p := e.symm.toRingHom.charP e.symm.injective p
   let f := (PerfectionMap.of_isAdicComplete p (I.map constantCoeff)).equiv
   exact (f.trans (Perfection.mapEquiv p e.symm)).trans PreTilt.equivPerfection.symm
 
-/-- The zeroth coordinate of `equivPreTiltQuotient` is the class of the Teichmüller lift modulo
-`I` and `p`. -/
+/-- The zeroth coordinate of {name}`equivPreTiltQuotient` is the class of the Teichmüller lift
+modulo {lean}`I` and {lean}`p`. -/
 private theorem equivPreTiltQuotient_coeff_zero (x : S) :
     PreTilt.coeff 0 (I.equivPreTiltQuotient x) =
       Ideal.Quotient.mk _ (Ideal.Quotient.mk I (teichmuller p x)) := by
@@ -67,8 +69,8 @@ private theorem equivPreTiltQuotient_coeff_zero (x : S) :
       simpa only [teichmuller_coeff_zero] using
         (I.wittVectorQuotientPEquiv_mk_mk (teichmuller p x)).symm
 
-/-- Coordinate `n` of the quotient tilt equivalence is the class modulo `I` and `p` of the
-Teichmüller lift of the `n`th inverse Frobenius iterate. -/
+/-- Coordinate {lean}`n` of the quotient tilt equivalence is the class modulo {lean}`I` and
+{lean}`p` of the Teichmüller lift of the {lean}`n`th inverse Frobenius iterate. -/
 @[simp]
 theorem equivPreTiltQuotient_coeff (n : ℕ) (x : S) :
     PreTilt.coeff n (I.equivPreTiltQuotient x) =
@@ -95,7 +97,7 @@ theorem equivPreTiltQuotient_map {T : Type*} [CommRing T] [CharP T p] [PerfectRi
 
 variable [IsAdicComplete (span {(p : WittVector p S ⧸ I)}) (WittVector p S ⧸ I)]
 
-/-- Under `equivPreTiltQuotient`, Fontaine's map is the quotient map `W(S) → W(S) ⧸ I`. -/
+/-- Under {name}`equivPreTiltQuotient`, Fontaine's map is the quotient map $`W(S) \to W(S) / I`. -/
 theorem equivPreTiltQuotient_fontaineTheta_comp_map :
     (fontaineTheta (WittVector p S ⧸ I) p).comp
       (WittVector.map (I.equivPreTiltQuotient : S →+* _)) = Ideal.Quotient.mk I := by
@@ -108,21 +110,21 @@ theorem equivPreTiltQuotient_fontaineTheta_comp_map :
   simp [e]
 
 /-- Fontaine's map sends a Witt vector transported along the quotient tilt equivalence to its
-class modulo `I`. -/
+class modulo {lean}`I`. -/
 @[simp]
 theorem equivPreTiltQuotient_fontaineTheta_map (w : WittVector p S) :
     fontaineTheta (WittVector p S ⧸ I) p (WittVector.map (I.equivPreTiltQuotient : S →+* _) w) =
       Ideal.Quotient.mk I w :=
   RingHom.congr_fun I.equivPreTiltQuotient_fontaineTheta_comp_map w
 
-/-- The sharp of a coefficient under `equivPreTiltQuotient` is its Teichmüller class. -/
+/-- The sharp of a coefficient under {name}`equivPreTiltQuotient` is its Teichmüller class. -/
 @[simp]
 theorem equivPreTiltQuotient_untilt (x : S) :
     (I.equivPreTiltQuotient x).untilt = Ideal.Quotient.mk I (teichmuller p x) := by
   simpa only [map_teichmuller, fontaineTheta_teichmuller, RingHom.coe_coe] using
     I.equivPreTiltQuotient_fontaineTheta_map (teichmuller p x)
 
-/-- The sharp of the `n`th inverse Frobenius iterate in the quotient tilt is the Teichmüller
+/-- The sharp of the {lean}`n`th inverse Frobenius iterate in the quotient tilt is the Teichmüller
 class of the corresponding iterate in the coefficient ring. -/
 @[simp]
 theorem equivPreTiltQuotient_untilt_iterate_frobeniusEquiv_symm (n : ℕ) (x : S) :
@@ -133,8 +135,8 @@ theorem equivPreTiltQuotient_untilt_iterate_frobeniusEquiv_symm (n : ℕ) (x : S
     (RingHom.map_iterate_frobeniusEquiv_symm p I.equivPreTiltQuotient.toRingHom n x).symm).trans
       (I.equivPreTiltQuotient_untilt _)
 
-/-- Under the Witt-vector map induced by `equivPreTiltQuotient`, the defining ideal `I`
-maps onto the kernel of Fontaine's map for `W(S) ⧸ I`. -/
+/-- Under the Witt-vector map induced by {name}`equivPreTiltQuotient`, the defining ideal {lean}`I`
+maps onto the kernel of Fontaine's map for $`W(S) / I`. -/
 theorem ker_fontaineTheta_quotient_eq_map :
     RingHom.ker (fontaineTheta (WittVector p S ⧸ I) p) =
       I.map (WittVector.map (I.equivPreTiltQuotient : S →+* _)) := by
@@ -161,8 +163,8 @@ local notation "WQ[" x "]" => _ ⧸ Ideal.span (Singleton.singleton x)
 
 namespace IsDistinguished
 
-/-- The quotient of `W(S)` by a distinguished element `ξ` is integral perfectoid when the
-perfect coefficient ring `S` is complete for `ξ₀`. -/
+/-- The quotient of $`W(S)` by a distinguished element {lean}`ξ` is integral perfectoid when the
+perfect coefficient ring {lean}`S` is complete for $`\xi_0`. -/
 theorem isIntegralPerfectoid_quotient (hξ : ξ.IsDistinguished)
     [IsAdicComplete (span {ξ.coeff 0}) S] : TauCeti.Perfectoid.IsIntegralPerfectoid p WQ[ξ] := by
   let t := (_root_.frobeniusEquiv S p).symm (ξ.coeff 0)

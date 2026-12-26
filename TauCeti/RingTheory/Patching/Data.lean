@@ -9,61 +9,74 @@ public import Mathlib.Algebra.Category.ModuleCat.Basic
 public import Mathlib.CategoryTheory.Adjunction.Basic
 public import TauCeti.LinearAlgebra.TensorProduct.Tower
 public import TauCeti.RingTheory.Patching.ExactSquare
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Patching data over a square of rings
 
-Let `R → R₁, R₂ → L` be a commuting square of commutative rings. A *patching datum* over it
-consists of an `R₁`-module `M₁`, an `R₂`-module `M₂` and an `L`-linear identification
-`α : L ⊗[R₁] M₁ ≃ L ⊗[R₂] M₂` of their scalar extensions to the overlap. Its module of
-*sections* is the equalizer `{(x₁, x₂) | α (1 ⊗ x₁) = 1 ⊗ x₂}`, an `R`-module.
-Every `R`-module `N` gives the canonical datum `Can N = (R₁ ⊗[R] N, R₂ ⊗[R] N, can)`.
+Let $`R \to R_1, R_2 \to L` be a commuting square of commutative rings. A _patching datum_ over it
+consists of an $`R_1`-module $`M_1`, an $`R_2`-module $`M_2` and an $`L`-linear identification
+$`\alpha : L \otimes_{R_1} M_1 \simeq L \otimes_{R_2} M_2` of their scalar extensions to the
+overlap. Its module of _sections_ is the equalizer
+$`\{(x_1, x_2) \mid \alpha(1 \otimes x_1) = 1 \otimes x_2\}`, an $`R`-module. Every $`R`-module $`N`
+gives the canonical datum
+$`\operatorname{Can}(N) = (R_1 \otimes_{R} N, R_2 \otimes_{R} N, \operatorname{can})`.
 
-The sections are right adjoint to `Can`: `R`-linear maps `N → sections D` correspond to
-morphisms of patching data `Can N ⟶ D`. When the square is exact (`TauCeti.ExactSquare`) and
-`N` is flat, or the overlap `L` is flat, the unit `N → sections (Can N)` is an isomorphism, so
-`Can` is fully faithful on flat modules, and on all modules when `L` is flat. These are the
-formal foundations of patching finite projective modules over an exact square (Kedlaya–Liu,
-Lemmas 1.3.8–1.3.9) and of Beauville–Laszlo gluing. No cocycle over `R₁ ⊗[R] R₁` is part of the
+The sections are right adjoint to $`\operatorname{Can}`: $`R`-linear maps
+$`N \to \operatorname{sections}(D)` correspond to morphisms of patching data
+$`\operatorname{Can}(N) \longrightarrow D`. When the square is exact ({name}`TauCeti.ExactSquare`)
+and $`N` is flat, or the overlap $`L` is flat, the unit
+$`N \to \operatorname{sections}(\operatorname{Can}(N))` is an isomorphism, so $`\operatorname{Can}`
+is fully faithful on flat modules, and on all modules when $`L` is flat. These are the formal
+foundations of patching finite projective modules over an exact square (Kedlaya–Liu, Lemmas
+1.3.8–1.3.9) and of Beauville–Laszlo gluing. No cocycle over $`R_1 \otimes_{R} R_1` is part of the
 datum: the square replaces a descent datum.
 
-This is the two-module presentation of a glueing datum `(M₁, M₂, M₁₂, ψ₁, ψ₂)`, with
-`α = ψ₂⁻¹ ψ₁`; it has the same sections and morphisms.
+This is the two-module presentation of a glueing datum $`(M_1, M_2, M_{12}, \psi_1, \psi_2)`, with
+$`\alpha = \psi_2^{-1} \psi_1`; it has the same sections and morphisms.
 
 ## Main definitions
 
-* `TauCeti.PatchingData R R₁ R₂ L`: patching data over the square, forming a category.
-* `TauCeti.PatchingData.sections D`: the `R`-module of sections of a datum.
-* `TauCeti.PatchingData.compareLeft`, `TauCeti.PatchingData.compareRight`: the comparison maps
-  `R₁ ⊗[R] sections D → M₁` and `R₂ ⊗[R] sections D → M₂`.
-* `TauCeti.PatchingData.can N`: the canonical datum of an `R`-module.
-* `TauCeti.PatchingData.canHom`: a morphism `Can N ⟶ D` from maps of the two pieces that are
-  compatible on the elements `1 ⊗ n`.
-* `TauCeti.PatchingData.compareHom D`: the comparison morphism `Can (sections D) ⟶ D`, the counit
-  of the adjunction (`TauCeti.PatchingData.canAdjunction_counit_app`).
-* `TauCeti.PatchingData.sectionsFunctor`, `TauCeti.PatchingData.canFunctor` and the adjunction
-  `TauCeti.PatchingData.canAdjunction : canFunctor ⊣ sectionsFunctor`.
+* {forward}`TauCeti.PatchingData` over $`R`, $`R_1`, $`R_2`, $`L`: patching data over the square,
+  forming a category.
+* {forward}`TauCeti.PatchingData.sections` of $`D`: the $`R`-module of sections of a datum.
+* {forward}`TauCeti.PatchingData.compareLeft`, {forward}`TauCeti.PatchingData.compareRight`: the
+  comparison maps $`R_1 \otimes_{R} \operatorname{sections}(D) \to M_1` and
+  $`R_2 \otimes_{R} \operatorname{sections}(D) \to M_2`.
+* {forward_lean}`TauCeti.PatchingData.can N`: the canonical datum of an $`R`-module.
+* {forward}`TauCeti.PatchingData.canHom`: a morphism $`\operatorname{Can}(N) \longrightarrow D` from
+  maps of the two pieces that are compatible on the elements $`1 \otimes n`.
+* {forward}`TauCeti.PatchingData.compareHom` of $`D`: the comparison morphism
+  $`\operatorname{Can}(\operatorname{sections}(D)) \longrightarrow D`, the counit of the adjunction
+  ({forward}`TauCeti.PatchingData.canAdjunction_counit_app`).
+* {forward}`TauCeti.PatchingData.sectionsFunctor`, {forward}`TauCeti.PatchingData.canFunctor` and
+  the adjunction {forward}`TauCeti.PatchingData.canAdjunction` :
+  {forward}`TauCeti.PatchingData.canFunctor` ⊣ {forward}`TauCeti.PatchingData.sectionsFunctor`.
 
 ## Main results
 
-* `TauCeti.PatchingData.isIso_of_bijective`: a morphism of patching data with bijective components
-  is an isomorphism.
-* `TauCeti.PatchingData.mem_sections_can_iff`: the sections of `Can N` are the kernel of the
-  difference map `(R₁ ⊗[R] N) × (R₂ ⊗[R] N) → L ⊗[R] N`.
-* `TauCeti.ExactSquare.bijective_canUnit`: over an exact square, a module whose patching
+* {forward}`TauCeti.PatchingData.isIso_of_bijective`: a morphism of patching data with bijective
+  components is an isomorphism.
+* {forward}`TauCeti.PatchingData.mem_sections_can_iff`: the sections of $`\operatorname{Can}(N)` are
+  the kernel of the difference map
+  $`(R_1 \otimes_{R} N) \times (R_2 \otimes_{R} N) \to L \otimes_{R} N`.
+* {forward}`TauCeti.ExactSquare.bijective_canUnit`: over an exact square, a module whose patching
   diagonal is injective (for instance a flat module, or any module when the overlap is flat) is
   recovered as the sections of its canonical datum. Both comparison maps of its canonical datum
-  are then bijective (`TauCeti.ExactSquare.bijective_compareLeft_can`,
-  `TauCeti.ExactSquare.bijective_compareRight_can`).
-* `TauCeti.ExactSquare.canHomEquiv`: over an exact square, morphisms of canonical data
-  `Can M ⟶ Can N` are exactly the `R`-linear maps `M → N` when the patching diagonal of `N` is
-  injective. A morphism `f` of canonical data is the scalar extension of `canHomEquiv f`
-  (`TauCeti.ExactSquare.left_eq_baseChange_canHomEquiv`,
-  `TauCeti.ExactSquare.right_eq_baseChange_canHomEquiv`).
+  are then bijective ({forward}`TauCeti.ExactSquare.bijective_compareLeft_can`,
+  {forward}`TauCeti.ExactSquare.bijective_compareRight_can`).
+* {forward}`TauCeti.ExactSquare.canHomEquiv`: over an exact square, morphisms of canonical data
+  $`\operatorname{Can}(M) \longrightarrow \operatorname{Can}(N)` are exactly the $`R`-linear maps
+  $`M \to N` when the patching diagonal of $`N` is injective. A morphism $`f` of canonical data is
+  the scalar extension of {forward}`TauCeti.ExactSquare.canHomEquiv` applied to $`f`
+  ({forward}`TauCeti.ExactSquare.left_eq_baseChange_canHomEquiv`,
+  {forward}`TauCeti.ExactSquare.right_eq_baseChange_canHomEquiv`).
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Definition 1.3.7 and Lemmas 1.3.8–1.3.9 ([arXiv:1301.0792](https://arxiv.org/abs/1301.0792)).
 * [The Stacks Project, Section 15.92](https://stacks.math.columbia.edu/tag/0BNI), the category
   of glueing data before Theorem 15.92.16.
@@ -80,31 +93,32 @@ namespace TauCeti
 variable (R R₁ R₂ L : Type u) [CommRing R] [CommRing R₁] [CommRing R₂] [CommRing L]
   [Algebra R R₁] [Algebra R R₂] [Algebra R₁ L] [Algebra R₂ L]
 
-/-- A patching datum over the square `R → R₁, R₂ → L`: an `R₁`-module `left`, an `R₂`-module
-`right` and an `L`-linear identification of their scalar extensions to `L`. The restricted
-`R`-module structures are part of the bundle, compatible with the algebra maps. -/
+/-- A patching datum over the square $`R \to R_1, R_2 \to L`: an {lean}`R₁`-module {tactic}`left`,
+an {lean}`R₂`-module {tactic}`right` and an {lean}`L`-linear identification of their scalar
+extensions to {lean}`L`. The restricted {lean}`R`-module structures are part of the bundle,
+compatible with the algebra maps. -/
 structure PatchingData where
-  /-- The module over the first corner `R₁`. -/
+  /-- The module over the first corner {lean}`R₁`. -/
   left : Type u
-  /-- The module over the second corner `R₂`. -/
+  /-- The module over the second corner {lean}`R₂`. -/
   right : Type u
-  /-- The additive group structure of `left`. -/
+  /-- The additive group structure of {tactic}`left`. -/
   [addCommGroupLeft : AddCommGroup left]
-  /-- The additive group structure of `right`. -/
+  /-- The additive group structure of {tactic}`right`. -/
   [addCommGroupRight : AddCommGroup right]
-  /-- The `R₁`-module structure of `left`. -/
+  /-- The {lean}`R₁`-module structure of {tactic}`left`. -/
   [moduleLeft : Module R₁ left]
-  /-- The `R₂`-module structure of `right`. -/
+  /-- The {lean}`R₂`-module structure of {tactic}`right`. -/
   [moduleRight : Module R₂ right]
-  /-- The restricted `R`-module structure of `left`. -/
+  /-- The restricted {lean}`R`-module structure of {tactic}`left`. -/
   [moduleBaseLeft : Module R left]
-  /-- The restricted `R`-module structure of `right`. -/
+  /-- The restricted {lean}`R`-module structure of {tactic}`right`. -/
   [moduleBaseRight : Module R right]
-  /-- The `R`-action on `left` factors through `R₁`. -/
+  /-- The {lean}`R`-action on {tactic}`left` factors through {lean}`R₁`. -/
   [isScalarTowerLeft : IsScalarTower R R₁ left]
-  /-- The `R`-action on `right` factors through `R₂`. -/
+  /-- The {lean}`R`-action on {tactic}`right` factors through {lean}`R₂`. -/
   [isScalarTowerRight : IsScalarTower R R₂ right]
-  /-- The identification of the two pieces over the overlap `L`. -/
+  /-- The identification of the two pieces over the overlap {lean}`L`. -/
   transition : L ⊗[R₁] left ≃ₗ[L] L ⊗[R₂] right
 
 attribute [instance] PatchingData.addCommGroupLeft PatchingData.addCommGroupRight
@@ -116,18 +130,18 @@ namespace PatchingData
 variable {R R₁ R₂ L}
 
 /-- A morphism of patching data: linear maps of the two pieces that are compatible with the
-identifications over the overlap. Compatibility is tested on the elements `1 ⊗ x`. -/
+identifications over the overlap. Compatibility is tested on the elements $`1 \otimes x`. -/
 @[ext]
 structure Hom (D E : PatchingData R R₁ R₂ L) where
-  /-- The map of the pieces over `R₁`. -/
+  /-- The map of the pieces over {lean}`R₁`. -/
   left : D.left →ₗ[R₁] E.left
-  /-- The map of the pieces over `R₂`. -/
+  /-- The map of the pieces over {lean}`R₂`. -/
   right : D.right →ₗ[R₂] E.right
   /-- The two maps agree over the overlap. -/
   comm : ∀ x : D.left,
     E.transition (1 ⊗ₜ left x) = right.baseChange L (D.transition (1 ⊗ₜ x))
 
-/-- The compatibility of a morphism of patching data, as an equality of `L`-linear maps. -/
+/-- The compatibility of a morphism of patching data, as an equality of {lean}`L`-linear maps. -/
 theorem Hom.transition_comp_baseChange {D E : PatchingData R R₁ R₂ L} (f : Hom D E) :
     E.transition.toLinearMap ∘ₗ f.left.baseChange L =
       f.right.baseChange L ∘ₗ D.transition.toLinearMap := by
@@ -186,9 +200,10 @@ section Sections
 
 variable (D : PatchingData R R₁ R₂ L)
 
-/-- The module of sections of a patching datum: the pairs `(x₁, x₂)` whose images
-`α (1 ⊗ x₁)` and `1 ⊗ x₂` agree over the overlap. It is the module of compatible pairs
-`ker (F.coprod (-G))` of the two maps `F = α ∘ (1 ⊗ ·)` and `G = (1 ⊗ ·)` to the overlap. -/
+/-- The module of sections of a patching datum: the pairs $`(x_1, x_2)` whose images
+$`\alpha (1 \otimes x_1)` and $`1 \otimes x_2` agree over the overlap. It is the module of
+compatible pairs $`\ker\big((x_1, x_2) \mapsto F(x_1) - G(x_2)\big)` of the two maps
+$`F = \alpha \circ (1 \otimes \cdot)` and $`G = (1 \otimes \cdot)` to the overlap. -/
 def sections : Submodule R (D.left × D.right) :=
   LinearMap.ker ((D.transition.toLinearMap.restrictScalars R ∘ₗ
     (TensorProduct.mk R₁ L D.left 1).restrictScalars R).coprod
@@ -199,7 +214,8 @@ theorem mem_sections_iff (x : D.left × D.right) :
     x ∈ D.sections ↔ D.transition (1 ⊗ₜ x.1) = 1 ⊗ₜ x.2 := by
   simp [sections, add_neg_eq_zero]
 
-/-- The transition carries `l ⊗ x₁` to `l ⊗ x₂` for every section `(x₁, x₂)` and every `l : L`. -/
+/-- The transition carries $`l \otimes x_1` to $`l \otimes x_2` for every section $`(x_1, x_2)` and
+every $`l : L`. -/
 theorem transition_tmul_of_mem_sections {x : D.left × D.right} (hx : x ∈ D.sections) (l : L) :
     D.transition (l ⊗ₜ x.1) = l ⊗ₜ x.2 := by
   simpa [smul_tmul', ← map_smul] using congr(l • $((D.mem_sections_iff x).mp hx))
@@ -211,13 +227,13 @@ theorem sections_ext {x y : D.sections}
     (h₂ : (x : D.left × D.right).2 = (y : D.left × D.right).2) : x = y :=
   Subtype.ext (Prod.ext h₁ h₂)
 
-/-- The comparison map `R₁ ⊗[R] sections D → left`, the scalar extension of the first
-projection. -/
+/-- The comparison map $`R_1 \otimes_{R} \operatorname{sections}(D) \to \operatorname{left}`, the
+scalar extension of the first projection. -/
 def compareLeft : R₁ ⊗[R] D.sections →ₗ[R₁] D.left :=
   (LinearMap.fst R D.left D.right ∘ₗ D.sections.subtype).liftBaseChange R₁
 
-/-- The comparison map `R₂ ⊗[R] sections D → right`, the scalar extension of the second
-projection. -/
+/-- The comparison map $`R_2 \otimes_{R} \operatorname{sections}(D) \to \operatorname{right}`, the
+scalar extension of the second projection. -/
 def compareRight : R₂ ⊗[R] D.sections →ₗ[R₂] D.right :=
   (LinearMap.snd R D.left D.right ∘ₗ D.sections.subtype).liftBaseChange R₂
 
@@ -247,7 +263,7 @@ theorem coe_sectionsMap_apply {D E : PatchingData R R₁ R₂ L} (f : D ⟶ E) (
   (rfl)
 
 variable (R R₁ R₂ L) in
-/-- The module of sections, as a functor from patching data to `R`-modules. -/
+/-- The module of sections, as a functor from patching data to {lean}`R`-modules. -/
 -- Exposed so that its objects unfold to the module of sections, as the adjunction requires.
 @[expose, simps]
 def sectionsFunctor : PatchingData R R₁ R₂ L ⥤ ModuleCat.{u} R where
@@ -259,8 +275,9 @@ section Can
 variable (N : Type u) [AddCommGroup N] [Module R N]
 
 variable (R R₁ R₂ L) in
-/-- The canonical patching datum `(R₁ ⊗[R] N, R₂ ⊗[R] N, can)` of an `R`-module `N`, whose
-transition is the identification of both scalar extensions with `L ⊗[R] N`. -/
+/-- The canonical patching datum {lean}`(R₁ ⊗[R] N, R₂ ⊗[R] N, can)` of an {lean}`R`-module
+{lean}`N`, whose transition is the identification of both scalar extensions with $`L \otimes_{R} N`.
+-/
 abbrev can : PatchingData R R₁ R₂ L where
   left := R₁ ⊗[R] N
   right := R₂ ⊗[R] N
@@ -271,8 +288,8 @@ theorem can_transition_tmul (l : L) (a : R₁) (n : N) :
     (can R R₁ R₂ L N).transition (l ⊗ₜ (a ⊗ₜ[R] n)) = (a • l) ⊗ₜ ((1 : R₂) ⊗ₜ[R] n) :=
   (rfl)
 
-/-- The sections of the canonical datum of `N` are the kernel of the difference map
-`(R₁ ⊗[R] N) × (R₂ ⊗[R] N) → L ⊗[R] N`. -/
+/-- The sections of the canonical datum of {lean}`N` are the kernel of the difference map
+$`(R_1 \otimes_{R} N) \times (R_2 \otimes_{R} N) \to L \otimes_{R} N`. -/
 theorem mem_sections_can_iff (x : (R₁ ⊗[R] N) × (R₂ ⊗[R] N)) :
     x ∈ (can R R₁ R₂ L N).sections ↔ patchingDifference R R₁ R₂ L N x = 0 := by
   refine ((can R R₁ R₂ L N).mem_sections_iff x).trans ((LinearEquiv.symm_apply_eq _).trans ?_)
@@ -282,8 +299,9 @@ theorem mem_sections_can_iff (x : (R₁ ⊗[R] N) × (R₂ ⊗[R] N)) :
     ((AlgebraTensorModule.cancelBaseChange_tmul_eq_smul_rTensor 1 x.2).trans (one_smul L _))
 
 variable {N} in
-/-- A morphism `Can N ⟶ D` from maps of the two pieces that are compatible on the elements
-`1 ⊗ n`: compatibility on all of `R₁ ⊗[R] N` follows by linearity. -/
+/-- A morphism $`\operatorname{Can}(N) \longrightarrow D` from maps of the two pieces that are
+compatible on the elements $`1 \otimes n`: compatibility on all of $`R_1 \otimes_{R} N` follows by
+linearity. -/
 def canHom {D : PatchingData R R₁ R₂ L} (f₁ : R₁ ⊗[R] N →ₗ[R₁] D.left)
     (f₂ : R₂ ⊗[R] N →ₗ[R₂] D.right)
     (hf : ∀ n : N, D.transition (1 ⊗ₜ f₁ (1 ⊗ₜ n)) = 1 ⊗ₜ f₂ (1 ⊗ₜ n)) :
@@ -314,7 +332,8 @@ theorem canHom_right {D : PatchingData R R₁ R₂ L} (f₁ : R₁ ⊗[R] N →�
   (rfl)
 
 variable {N} (R₁ R₂ L) in
-/-- The canonical morphism of patching data `Can N ⟶ Can N'` induced by a linear map. -/
+/-- The canonical morphism of patching data
+$`\operatorname{Can}(N) \longrightarrow \operatorname{Can}(N')` induced by a linear map. -/
 def canMap {N' : Type u} [AddCommGroup N'] [Module R N'] (g : N →ₗ[R] N') :
     can R R₁ R₂ L N ⟶ can R R₁ R₂ L N' :=
   canHom (g.baseChange R₁) (g.baseChange R₂) fun _ ↦ by simp
@@ -330,7 +349,7 @@ theorem canMap_right {N' : Type u} [AddCommGroup N'] [Module R N'] (g : N →ₗ
   (rfl)
 
 variable (R R₁ R₂ L) in
-/-- The canonical datum, as a functor from `R`-modules to patching data. -/
+/-- The canonical datum, as a functor from {lean}`R`-modules to patching data. -/
 -- Exposed so that its objects unfold to the canonical data, as the adjunction requires.
 @[expose, simps]
 def canFunctor : ModuleCat.{u} R ⥤ PatchingData R R₁ R₂ L where
@@ -340,7 +359,8 @@ def canFunctor : ModuleCat.{u} R ⥤ PatchingData R R₁ R₂ L where
   map_comp f g := by ext <;> simp [LinearMap.baseChange_comp]
 
 variable (R R₁ R₂ L) in
-/-- The unit `n ↦ (1 ⊗ n, 1 ⊗ n)` from a module to the sections of its canonical datum. -/
+/-- The unit $`n \mapsto (1 \otimes n, 1 \otimes n)` from a module to the sections of its canonical
+datum. -/
 def canUnit : N →ₗ[R] (can R R₁ R₂ L N).sections :=
   (patchingDiagonal R R₁ R₂ N).codRestrict _ fun n ↦ by
     rw [mem_sections_can_iff, ← LinearMap.comp_apply, patchingDifference_comp_patchingDiagonal,
@@ -390,19 +410,20 @@ theorem homEquiv_symm_right (φ : N →ₗ[R] D.sections) :
       (LinearMap.snd R D.left D.right ∘ₗ D.sections.subtype ∘ₗ φ).liftBaseChange R₂ :=
   (rfl)
 
-/-- Naturality of `homEquiv` in the module. -/
+/-- Naturality of {name}`homEquiv` in the module. -/
 theorem homEquiv_symm_comp {N' : Type u} [AddCommGroup N'] [Module R N'] (f : N' →ₗ[R] N)
     (φ : N →ₗ[R] D.sections) :
     (homEquiv N' D).symm (φ ∘ₗ f) = canMap R₁ R₂ L f ≫ (homEquiv N D).symm φ := by
   ext n <;> simp
 
-/-- Naturality of `homEquiv` in the patching datum. -/
+/-- Naturality of {name}`homEquiv` in the patching datum. -/
 theorem homEquiv_comp {E : PatchingData R R₁ R₂ L} (f : can R R₁ R₂ L N ⟶ D) (g : D ⟶ E) :
     homEquiv N E (f ≫ g) = sectionsMap g ∘ₗ homEquiv N D f := by
   ext n <;> simp
 
-/-- The comparison morphism `Can (sections D) ⟶ D`, whose components are `compareLeft` and
-`compareRight`. It is the counit of `Can ⊣ sections` (`canAdjunction_counit_app`). -/
+/-- The comparison morphism $`\operatorname{Can}(\operatorname{sections}(D)) \longrightarrow D`,
+whose components are {name}`compareLeft` and {name}`compareRight`. It is the counit of
+$`\operatorname{Can} \dashv \operatorname{sections}` ({forward}`canAdjunction_counit_app`). -/
 def compareHom : can R R₁ R₂ L D.sections ⟶ D :=
   canHom D.compareLeft D.compareRight fun x ↦ by
     simpa using (D.mem_sections_iff x).mp x.property
@@ -440,7 +461,8 @@ theorem right_comp_compareRight {E : PatchingData R R₁ R₂ L} (f : D ⟶ E) :
 
 variable {N} in
 /-- The comparison map of a canonical datum is a left inverse of the scalar extension of the unit
-`N → sections (Can N)`, on the piece over `R₁`: a triangle identity of `Can ⊣ sections`. -/
+$`N \to \operatorname{sections}(\operatorname{Can}(N))`, on the piece over {lean}`R₁`: a triangle
+identity of $`\operatorname{Can} \dashv \operatorname{sections}`. -/
 theorem compareLeft_can_comp_baseChange_canUnit :
     (can R R₁ R₂ L N).compareLeft ∘ₗ (canUnit R R₁ R₂ L N).baseChange R₁ = LinearMap.id := by
   ext n
@@ -451,7 +473,7 @@ theorem compareLeft_can_comp_baseChange_canUnit :
 
 variable {N} in
 /-- The comparison map of a canonical datum is a left inverse of the scalar extension of the unit
-`N → sections (Can N)`, on the piece over `R₂`. -/
+$`N \to \operatorname{sections}(\operatorname{Can}(N))`, on the piece over {lean}`R₂`. -/
 theorem compareRight_can_comp_baseChange_canUnit :
     (can R R₁ R₂ L N).compareRight ∘ₗ (canUnit R R₁ R₂ L N).baseChange R₂ = LinearMap.id := by
   ext n
@@ -461,7 +483,8 @@ theorem compareRight_can_comp_baseChange_canUnit :
   rw [compareRight_tmul, coe_canUnit_apply, one_smul]
 
 variable (R R₁ R₂ L) in
-/-- The canonical datum is left adjoint to the sections: `Can ⊣ sections`. -/
+/-- The canonical datum is left adjoint to the sections:
+$`\operatorname{Can} \dashv \operatorname{sections}`. -/
 def canAdjunction : canFunctor R R₁ R₂ L ⊣ sectionsFunctor R R₁ R₂ L :=
   Adjunction.mkOfHomEquiv
     { homEquiv N D := (homEquiv N D).trans
@@ -471,15 +494,16 @@ def canAdjunction : canFunctor R R₁ R₂ L ⊣ sectionsFunctor R R₁ R₂ L :
         ext1
         exact homEquiv_comp _ _ f g }
 
-/-- The unit of the adjunction `Can ⊣ sections` is `n ↦ (1 ⊗ n, 1 ⊗ n)`. -/
+/-- The unit of the adjunction $`\operatorname{Can} \dashv \operatorname{sections}` is
+$`n \mapsto (1 \otimes n, 1 \otimes n)`. -/
 theorem canAdjunction_unit_app (N : ModuleCat.{u} R) :
     (canAdjunction R R₁ R₂ L).unit.app N = ModuleCat.ofHom (canUnit R R₁ R₂ L N) := by
   rw [← Adjunction.homEquiv_id, canAdjunction, Adjunction.mkOfHomEquiv_homEquiv]
   ext n
   exact Subtype.ext ((homEquiv_apply_coe _ _ _ n).trans (coe_canUnit_apply N n).symm)
 
-/-- The counit of the adjunction `Can ⊣ sections` is the comparison morphism, with components
-`compareLeft` and `compareRight`. -/
+/-- The counit of the adjunction $`\operatorname{Can} \dashv \operatorname{sections}` is the
+comparison morphism, with components {name}`compareLeft` and {name}`compareRight`. -/
 theorem canAdjunction_counit_app :
     (canAdjunction R R₁ R₂ L).counit.app D = D.compareHom := by
   refine (Adjunction.homEquiv_symm_id _ _).symm.trans
@@ -503,9 +527,10 @@ variable {R R₁ R₂ L} [Algebra R L] [IsScalarTower R R₁ L] [IsScalarTower R
 include h
 
 /-- Over an exact square, a module whose patching diagonal is injective is recovered from its
-canonical patching datum: the unit `N → sections (Can N)` is bijective. The diagonal is injective
-when `N` is flat (`ExactSquare.injective_patchingDiagonal`) or when the overlap `L` is flat
-(`ExactSquare.injective_patchingDiagonal_of_flat_overlap`). -/
+canonical patching datum: the unit $`N \to \operatorname{sections}(\operatorname{Can}(N))` is
+bijective. The diagonal is injective when {lean}`N` is flat
+({name}`ExactSquare.injective_patchingDiagonal`) or when the overlap {lean}`L` is flat
+({name}`ExactSquare.injective_patchingDiagonal_of_flat_overlap`). -/
 theorem bijective_canUnit (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Function.Injective (patchingDiagonal R R₁ R₂ N)) :
     Function.Bijective (canUnit R R₁ R₂ L N) := by
@@ -527,8 +552,9 @@ theorem coe_canUnitEquiv_apply (N : Type u) [AddCommGroup N] [Module R N]
     (h.canUnitEquiv N hN n : (R₁ ⊗[R] N) × (R₂ ⊗[R] N)) = (1 ⊗ₜ n, 1 ⊗ₜ n) :=
   coe_canUnit_apply N n
 
-/-- A left inverse of the scalar extension of the unit `N → sections (Can N)` is bijective, because
-that scalar extension is surjective. -/
+/-- A left inverse of the scalar extension of the unit
+$`N \to \operatorname{sections}(\operatorname{Can}(N))` is bijective, because that scalar extension
+is surjective. -/
 private theorem bijective_of_comp_baseChange_canUnit {S : Type u} [CommRing S] [Algebra R S]
     (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Function.Injective (patchingDiagonal R R₁ R₂ N))
@@ -538,26 +564,29 @@ private theorem bijective_of_comp_baseChange_canUnit {S : Type u} [CommRing S] [
   have he := LinearMap.baseChange_surjective S (h.bijective_canUnit N hN).surjective
   exact ⟨(hl.rightInverse_of_surjective he).injective, hl.surjective⟩
 
-/-- Over an exact square, the first comparison map `R₁ ⊗[R] sections (Can N) → R₁ ⊗[R] N` of the
-canonical datum is bijective when the patching diagonal of `N` is injective, for instance when `N`
-is flat. -/
+/-- Over an exact square, the first comparison map
+$`R_1 \otimes_{R} \operatorname{sections}(\operatorname{Can}(N)) \to R_1 \otimes_{R} N` of the
+canonical datum is bijective when the patching diagonal of {lean}`N` is injective, for instance when
+{lean}`N` is flat. -/
 theorem bijective_compareLeft_can (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Function.Injective (patchingDiagonal R R₁ R₂ N)) :
     Function.Bijective (can R R₁ R₂ L N).compareLeft :=
   h.bijective_of_comp_baseChange_canUnit N hN _ compareLeft_can_comp_baseChange_canUnit
 
-/-- Over an exact square, the second comparison map `R₂ ⊗[R] sections (Can N) → R₂ ⊗[R] N` of the
-canonical datum is bijective when the patching diagonal of `N` is injective, for instance when `N`
-is flat. -/
+/-- Over an exact square, the second comparison map
+$`R_2 \otimes_{R} \operatorname{sections}(\operatorname{Can}(N)) \to R_2 \otimes_{R} N` of the
+canonical datum is bijective when the patching diagonal of {lean}`N` is injective, for instance when
+{lean}`N` is flat. -/
 theorem bijective_compareRight_can (N : Type u) [AddCommGroup N] [Module R N]
     (hN : Function.Injective (patchingDiagonal R R₁ R₂ N)) :
     Function.Bijective (can R R₁ R₂ L N).compareRight :=
   h.bijective_of_comp_baseChange_canUnit N hN _ compareRight_can_comp_baseChange_canUnit
 
-/-- Over an exact square, morphisms of canonical patching data `Can M ⟶ Can N` are exactly the
-`R`-linear maps `M → N` when the patching diagonal of `N` is injective, for instance when `N` or
-the overlap is flat: compatible maps of the two scalar extensions descend uniquely. The inverse is
-`canMap` (`ExactSquare.canHomEquiv_symm_apply`). -/
+/-- Over an exact square, morphisms of canonical patching data
+$`\operatorname{Can}(M) \longrightarrow \operatorname{Can}(N)` are exactly the {lean}`R`-linear maps
+$`M \to N` when the patching diagonal of {lean}`N` is injective, for instance when {lean}`N` or the
+overlap is flat: compatible maps of the two scalar extensions descend uniquely. The inverse is
+{name}`canMap` ({forward}`ExactSquare.canHomEquiv_symm_apply`). -/
 noncomputable def canHomEquiv (M N : Type u) [AddCommGroup M] [Module R M] [AddCommGroup N]
     [Module R N] (hN : Function.Injective (patchingDiagonal R R₁ R₂ N)) :
     (can R R₁ R₂ L M ⟶ can R R₁ R₂ L N) ≃ (M →ₗ[R] N) :=
@@ -579,8 +608,9 @@ theorem canHomEquiv_canMap {M N : Type u} [AddCommGroup M] [Module R M] [AddComm
     h.canHomEquiv M N hN (canMap R₁ R₂ L g) = g := by
   rw [← canHomEquiv_symm_apply h M N hN, Equiv.apply_symm_apply]
 
-/-- Over an exact square, a morphism of canonical data `Can M ⟶ Can N` is, on the piece over
-`R₁`, the scalar extension of the linear map `M → N` it corresponds to. -/
+/-- Over an exact square, a morphism of canonical data
+$`\operatorname{Can}(M) \longrightarrow \operatorname{Can}(N)` is, on the piece over {lean}`R₁`, the
+scalar extension of the linear map $`M \to N` it corresponds to. -/
 theorem left_eq_baseChange_canHomEquiv {M N : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (hN : Function.Injective (patchingDiagonal R R₁ R₂ N))
     (f : can R R₁ R₂ L M ⟶ can R R₁ R₂ L N) :
@@ -588,8 +618,9 @@ theorem left_eq_baseChange_canHomEquiv {M N : Type u} [AddCommGroup M] [Module R
   conv_lhs => rw [← (h.canHomEquiv M N hN).symm_apply_apply f, canHomEquiv_symm_apply,
     canMap_left]
 
-/-- Over an exact square, a morphism of canonical data `Can M ⟶ Can N` is, on the piece over
-`R₂`, the scalar extension of the linear map `M → N` it corresponds to. -/
+/-- Over an exact square, a morphism of canonical data
+$`\operatorname{Can}(M) \longrightarrow \operatorname{Can}(N)` is, on the piece over {lean}`R₂`, the
+scalar extension of the linear map $`M \to N` it corresponds to. -/
 theorem right_eq_baseChange_canHomEquiv {M N : Type u} [AddCommGroup M] [Module R M]
     [AddCommGroup N] [Module R N] (hN : Function.Injective (patchingDiagonal R R₁ R₂ N))
     (f : can R R₁ R₂ L M ⟶ can R R₁ R₂ L N) :

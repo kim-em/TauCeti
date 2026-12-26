@@ -6,29 +6,41 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Perfectoid.BDeRham.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Formally étale sections of `θ : B_dR⁺ → R[1/p]`
+# Formally étale sections of $`\theta : B_{dR}^+ \to R[1/p]`
 
-For a `p`-adically complete commutative ring `R` in which `p` is not a unit, we establish the
-lifting and equivariance properties of `fontaineThetaBDeRhamPlus R p : BDeRhamPlus R p →+* R[1/p]`
-for formally étale and formally unramified `A`-algebras `K`:
+For a $`p`-adically complete commutative ring $`R` in which $`p` is not a unit, we establish the
+lifting and equivariance properties of $`\operatorname{fontaineThetaBDeRhamPlus}(R, p)`, a ring
+homomorphism from $`\operatorname{BDeRhamPlus}(R, p)` to $`R[1/p]` for formally étale and formally
+unramified $`A`-algebras $`K`:
 
-* `TauCeti.bDeRhamPlusEval`, `TauCeti.bDeRhamPlusEval_apply`: evaluation from `BDeRhamPlus R p` to
-  `fontaineThickening R p n` as an `A`-algebra homomorphism.
-* `TauCeti.bDeRhamPlusMap_apply_eq_of_formallyUnramified`: naturality (hence Galois equivariance)
-  of lifts from formally unramified `A`-algebras along `bDeRhamPlusMap`.
-* `TauCeti.bDeRhamPlusLift`, `TauCeti.fontaineThetaBDeRhamPlus_bDeRhamPlusLift`,
-  `TauCeti.eq_bDeRhamPlusLift`, `TauCeti.existsUnique_lift_bDeRhamPlus`: the unique section of
-  `fontaineThetaBDeRhamPlus R p` from a formally étale `A`-algebra `K` into `BDeRhamPlus R p`.
+* {forward}`TauCeti.bDeRhamPlusEval`, {forward}`TauCeti.bDeRhamPlusEval_apply`: evaluation from
+  $`\operatorname{BDeRhamPlus}(R, p)` to $`\operatorname{fontaineThickening}(R, p, n)` as an
+  $`A`-algebra homomorphism.
+* {forward}`TauCeti.bDeRhamPlusMap_apply_eq_of_formallyUnramified`: naturality (hence Galois
+  equivariance) of lifts from formally unramified $`A`-algebras along
+  {name (full := TauCeti.bDeRhamPlusMap)}`bDeRhamPlusMap`.
+* {forward}`TauCeti.bDeRhamPlusLift`, {forward}`TauCeti.fontaineThetaBDeRhamPlus_bDeRhamPlusLift`,
+  {forward}`TauCeti.eq_bDeRhamPlusLift`, {forward}`TauCeti.existsUnique_lift_bDeRhamPlus`: the
+  unique section of $`\operatorname{fontaineThetaBDeRhamPlus}(R, p)` from a formally étale
+  $`A`-algebra $`K` into $`\operatorname{BDeRhamPlus}(R, p)`.
 
 ## Provenance
 
-Adapted from `New.Period.thetaBdR_algebraMap_padicAlgCl` and
-`New.Period.BdR.smul_algebraMap_padicAlgCl` in `src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean`
-of `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to Mathlib's native `BDeRhamPlus`.
+Adapted from the source's lemma on $`\theta` applied to algebra-map images in the $`p`-adic
+algebraic closure and [New.Period.BdR.smul\_algebraMap\_padicAlgCl][DeRhamPeriods-358] in
+[src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean][DeRhamPeriods] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to Mathlib's native {name}`BDeRhamPlus`.
+
+[DeRhamPeriods]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean
+[DeRhamPeriods-358]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean#L358
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -43,8 +55,8 @@ variable {A R : Type*} [CommRing A] [CommRing R] (p : ℕ)
   [Algebra A (BDeRhamPlus R p)]
   [IsScalarTower A (Localization.Away (p : WittVector p (PreTilt R p))) (BDeRhamPlus R p)]
 
-/-- Evaluation from `BDeRhamPlus R p` to the `n`-th infinitesimal Fontaine thickening as an
-`A`-algebra homomorphism. -/
+/-- Evaluation from {lean}`BDeRhamPlus R p` to the {lean}`n`-th infinitesimal Fontaine thickening as
+an {lean}`A`-algebra homomorphism. -/
 noncomputable def bDeRhamPlusEval (n : ℕ) : BDeRhamPlus R p →ₐ[A] fontaineThickening R p n :=
   { (AdicCompletion.evalₐ (RingHom.ker (fontaineThetaInvertP R p)) n).toRingHom with
     commutes' := fun a ↦ by
@@ -62,8 +74,8 @@ theorem bDeRhamPlusEval_apply (n : ℕ) (x : BDeRhamPlus R p) :
 
 variable {K : Type*} [CommRing K] [Algebra A K]
 
-/-- Functoriality (and Galois equivariance) of lifts from a formally unramified `A`-algebra `K`
-into `BDeRhamPlus`. -/
+/-- Functoriality (and Galois equivariance) of lifts from a formally unramified {lean}`A`-algebra
+{lean}`K` into {name}`BDeRhamPlus`. -/
 theorem bDeRhamPlusMap_apply_eq_of_formallyUnramified {S : Type*} [CommRing S]
     [Fact ¬IsUnit (p : S)] [IsAdicComplete (span {(p : S)}) S] [Algebra.FormallyUnramified A K]
     [Algebra A (Localization.Away (p : WittVector p (PreTilt S p)))] [Algebra A (BDeRhamPlus S p)]
@@ -94,8 +106,9 @@ theorem bDeRhamPlusMap_apply_eq_of_formallyUnramified {S : Type*} [CommRing S]
           hproj w) z
     simpa only [AlgHom.comp_apply, bDeRhamPlusEval_apply] using hres
 
-/-- When `θ[1/p]` is surjective and compatible with `A`, every `A`-algebra map from a formally
-étale `A`-algebra `K` into `R[1/p]` lifts uniquely along `fontaineThetaBDeRhamPlus R p`. -/
+/-- When $`\theta[1/p]` is surjective and compatible with {lean}`A`, every {lean}`A`-algebra map
+from a formally étale {lean}`A`-algebra {lean}`K` into $`R[1/p]` lifts uniquely along
+{lean}`fontaineThetaBDeRhamPlus R p`. -/
 theorem existsUnique_lift_bDeRhamPlus [Algebra.FormallyEtale A K]
     [Algebra A (Localization.Away (p : R))]
     (hsurj : Function.Surjective (fontaineThetaInvertP R p))
@@ -141,8 +154,9 @@ theorem existsUnique_lift_bDeRhamPlus [Algebra.FormallyEtale A K]
     simpa using bDeRhamPlusMap_apply_eq_of_formallyUnramified p (RingHom.id R)
       (fun _ ↦ by simp) ρ' ρ (fun w ↦ by simp [hρ' w, hρ w]) z⟩
 
-/-- The unique `A`-algebra lift `K →ₐ[A] BDeRhamPlus R p` of `s : K →ₐ[A] R[1/p]` along
-`fontaineThetaBDeRhamPlus R p` for a formally étale `A`-algebra `K`. -/
+/-- The unique {lean}`A`-algebra lift {lean}`K →ₐ[A] BDeRhamPlus R p` of
+{lean}`(s : K →ₐ[A] Localization.Away (p : R))` along {lean}`fontaineThetaBDeRhamPlus R p` for a
+formally étale {lean}`A`-algebra {lean}`K`. -/
 noncomputable def bDeRhamPlusLift [Algebra.FormallyEtale A K]
     [Algebra A (Localization.Away (p : R))]
     (hsurj : Function.Surjective (fontaineThetaInvertP R p))
@@ -150,7 +164,7 @@ noncomputable def bDeRhamPlusLift [Algebra.FormallyEtale A K]
     (s : K →ₐ[A] Localization.Away (p : R)) : K →ₐ[A] BDeRhamPlus R p :=
   (existsUnique_lift_bDeRhamPlus p hsurj hcomp s).choose
 
-/-- `bDeRhamPlusLift` is a section of `fontaineThetaBDeRhamPlus R p` over `s`. -/
+/-- {name}`bDeRhamPlusLift` is a section of {lean}`fontaineThetaBDeRhamPlus R p` over {lean}`s`. -/
 @[simp]
 theorem fontaineThetaBDeRhamPlus_bDeRhamPlusLift [Algebra.FormallyEtale A K]
     [Algebra A (Localization.Away (p : R))]
@@ -160,8 +174,8 @@ theorem fontaineThetaBDeRhamPlus_bDeRhamPlusLift [Algebra.FormallyEtale A K]
     fontaineThetaBDeRhamPlus R p (bDeRhamPlusLift p hsurj hcomp s z) = s z :=
   (existsUnique_lift_bDeRhamPlus p hsurj hcomp s).choose_spec.left z
 
-/-- Any `A`-algebra map `K →ₐ[A] BDeRhamPlus R p` lifting `s` along `fontaineThetaBDeRhamPlus R p`
-equals `bDeRhamPlusLift`. -/
+/-- Any {lean}`A`-algebra map {lean}`K →ₐ[A] BDeRhamPlus R p` lifting {lean}`s` along
+{lean}`fontaineThetaBDeRhamPlus R p` equals {name}`bDeRhamPlusLift`. -/
 theorem eq_bDeRhamPlusLift [Algebra.FormallyEtale A K] [Algebra A (Localization.Away (p : R))]
     (hsurj : Function.Surjective (fontaineThetaInvertP R p))
     (hcomp : ∀ a : A, fontaineThetaInvertP R p (algebraMap A _ a) = algebraMap A _ a)

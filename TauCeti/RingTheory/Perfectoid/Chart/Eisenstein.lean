@@ -9,30 +9,38 @@ public import TauCeti.RingTheory.Perfectoid.Chart.Existence
 
 import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import TauCeti.RingTheory.Polynomial.Eisenstein.PowerSeries
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Charts in `A_inf` from Eisenstein polynomials
+# Charts in $`A_{\inf}` from Eisenstein polynomials
 
-For a `p`-adically complete integral perfectoid ring `A` whose pretilt `A♭` is a domain, the
-constant ring `Λ = W(𝔽_[A, p, f])` is a discrete valuation ring with uniformizer `p`. Applying
-`Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq` to any monic Eisenstein polynomial
-`E ∈ Λ[X]` at `(p)` of positive degree killed by `θ ∘ kisinMap` at a uniformizer `u ∈ A♭` yields a
-chart `c : Chart p A f` (`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`) whose `seriesMap` is
-`TauCeti.WittVector.kisinMap`, whose ramification degree is `E.natDegree`, whose distinguished
-element `c.E = z ^ e · A(z) + p` is a unit multiple of the image of `E`, and whose unit series
-satisfies `u♯ ^ e · θ(A(z)) = -p`.
+For a $`p`-adically complete integral perfectoid ring $`A` whose pretilt $`A^\flat` is a domain, the
+constant ring $`\Lambda = W(\mathbb{F}_{[A, p, f]})` is a discrete valuation ring with uniformizer
+$`p`. Applying {name}`Polynomial.IsEisensteinAt.exists_unitSeries_X_pow_mul_add_C_eq` to any monic
+Eisenstein polynomial $`E \in \Lambda[X]` at $`(p)` of positive degree killed by
+$`\theta \circ \operatorname{kisinMap}` at a uniformizer $`u \in A^\flat` yields a chart $`c`, a
+{name}`TauCeti.Perfectoid.Chart` for $`p`, $`A`, $`f`,
+({forward}`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`) whose
+{name}`TauCeti.Perfectoid.Chart.seriesMap` is {name}`TauCeti.WittVector.kisinMap`, whose
+ramification degree is {name}`Polynomial.natDegree` of $`E`, whose distinguished element
+{name}`TauCeti.Perfectoid.Chart.E` of $`c`, equal to $`z^{e} \cdot A(z) + p`, is a unit multiple of
+the image of $`E`, and whose unit series satisfies $`(u^\sharp)^{e} \cdot \theta(A(z)) = -p`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`: constructs a `Chart p A f` from a monic
-  Eisenstein polynomial `E ∈ Λ[X]` killed by `θ ∘ kisinMap`, with `c.E` a unit multiple of
-  `kisinMap E` and `u.untilt ^ E.natDegree * θ(c.seriesMap c.unitSeries) = -p`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`: constructs a
+  {name}`TauCeti.Perfectoid.Chart` for $`p`, $`A`, $`f` from a monic Eisenstein polynomial
+  $`E \in \Lambda[X]` killed by $`\theta \circ \operatorname{kisinMap}`, with
+  {name}`TauCeti.Perfectoid.Chart.E` of $`c` a unit multiple of $`\operatorname{kisinMap}(E)` and
+  $`\operatorname{untilt}(u)^{\operatorname{natDegree}(E)} \cdot \theta(\operatorname{seriesMap}_c(\operatorname{unitSeries}_c)) = -p`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, in *Algebraic geometry and number
+* M. Kisin, _Crystalline representations and F-crystals_, in *Algebraic geometry and number
   theory*, Progr. Math. 253 (2006), §1.1.1 and §2.1.1.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   §4.
 -/
 
@@ -45,11 +53,15 @@ namespace TauCeti.Perfectoid.Chart
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (span {(p : A)}) A] [IsIntegralPerfectoid p A]
 
-/-- **Charts from Eisenstein polynomials.** When `A♭` is a domain and `E ∈ Λ[X]` is a monic
-Eisenstein polynomial at `(p)` killed by `θ ∘ kisinMap` at a uniformizer `u ∈ A♭`, the Kisin map
-`Λ⟦X⟧ →+* W(A♭)` completes to a chart `c : Chart p A f` whose distinguished element
-`c.E = z ^ e * A(z) + p` is a unit multiple of `kisinMap E` and whose unit series satisfies
-`u.untilt ^ E.natDegree * θ(c.seriesMap c.unitSeries) = -p`. -/
+/-- *Charts from Eisenstein polynomials.* When $`A^\flat` is a domain and $`E \in \Lambda[X]` is a
+monic Eisenstein polynomial at $`(p)` killed by $`\theta \circ \operatorname{kisinMap}` at a
+uniformizer $`u \in A^\flat`, the Kisin map (a ring homomorphism from $`\Lambda[[X]]` to
+$`W(A^\flat)`) completes to a chart $`c`, a {name}`TauCeti.Perfectoid.Chart` for $`p`, $`A`, $`f`,
+whose distinguished element {name}`TauCeti.Perfectoid.Chart.E` of $`c`, equal to
+$`z^{e} \cdot A(z) + p`, is a unit multiple of $`\operatorname{kisinMap}(E)` and whose unit series
+satisfies
+$`\operatorname{untilt}(u)^{\operatorname{natDegree}(E)} \cdot \theta(\operatorname{seriesMap}_c(\operatorname{unitSeries}_c)) = -p`.
+-/
 theorem exists_of_isEisensteinAt [IsDomain (PreTilt A p)] {f : ℕ} (hf : f ≠ 0)
     {u : PreTilt A p} [IsAdicComplete (span {u}) (PreTilt A p)]
     {E : (WittVector p (frobeniusFixedSubring (PreTilt A p) p f))[X]}

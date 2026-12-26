@@ -8,82 +8,96 @@ module
 public import TauCeti.RingTheory.Frobenius.RootClosure
 public import TauCeti.RingTheory.Perfectoid.Integral.Basic
 public import TauCeti.RingTheory.Perfectoid.ShiftedFontaineTheta
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# An integral perfectoid ring and its tilt modulo divisors of `p`
+# An integral perfectoid ring and its tilt modulo divisors of $`p`
 
-Let `A` be a nonzero integral perfectoid ring (`TauCeti.Perfectoid.IsIntegralPerfectoid`), with
-tilt `A♭ = PreTilt A p`, sharp map `x ↦ x♯ = x.untilt` and Fontaine's map `θ : W(A♭) → A`. No
-nonzerodivisor hypothesis is made: `A` may have `p`-torsion and zero divisors. This file shows that
-`A` and `A♭` agree modulo every divisor of `p` that is a sharp, and deduces that relative Frobenius
-`A ⧸ π → A ⧸ π ^ p` is bijective.
+Let $`A` be a nonzero integral perfectoid ring ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`),
+with tilt $`A^\flat` = {name}`PreTilt` applied to $`A` and $`p`, sharp map $`x \mapsto x^\sharp`,
+where $`x^\sharp` is {name}`PreTilt.untilt` of $`x` and Fontaine's map $`\theta : W(A^\flat) \to A`.
+No nonzerodivisor hypothesis is made: $`A` may have $`p`-torsion and zero divisors. This file shows
+that $`A` and $`A^\flat` agree modulo every divisor of $`p` that is a sharp, and deduces that
+relative Frobenius $`A / \pi \to A / \pi^p` is bijective.
 
-* **Generators of `ker θ`.** The zeroth Witt coordinate of every element of `ker θ` lies in the
-  Jacobson radical of `A♭` (`WittVector.coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta`), so a
-  distinguished multiple `y ξ` of an element `ξ ∈ ker θ` forces `y` to be a unit and `ξ` to be
-  distinguished (`WittVector.isDistinguished_mul_iff_of_coeff_zero_mem_jacobson`). As `ker θ` is
-  principal and contains a distinguished element, an element of `ker θ` generates it exactly when
-  it is distinguished. A generator `ξ = [ξ₀] + p u` then has `(ξ₀)♯ = -p θ(u)`, a unit multiple of
-  `p`, so `A♭` is `(ξ₀)`-adically complete and `ξ` is a nonzerodivisor of `W(A♭)`.
-* **The tilt modulo `t`.** Let `t : A♭` with `t♯ ∣ p`, and let `g = [g₀] + p u` be a distinguished
-  generator of `ker θ`. Comparing Witt coordinates modulo `t` in `p = z g + [t] w` shows `t ∣ g₀`.
-  Hence `ker θ = (p + [t] α)` for some `α` and `ker θ + ([t]) = (p, [t])`, so
-  `A ⧸ t♯ = W(A♭) ⧸ (ker θ, [t])` is `W(A♭) ⧸ (p, [t]) = A♭ ⧸ t`: divisibility by `t` in `A♭` is
-  detected by the sharp map, and `x ↦ x♯` induces a ring isomorphism `A♭ ⧸ (t) ≃+* A ⧸ (t♯)`. For
-  `t = (ϖ♭) ^ p` with `((ϖ♭)♯) ^ p ∣ p` this is `A♭ ⧸ (ϖ♭) ^ p ≅ A ⧸ ((ϖ♭)♯) ^ p`; for `t = p♭`
-  with `(p♭)♯` a unit multiple of `p`, it is `A♭ ⧸ p♭ ≅ A ⧸ p`. Divisibility also shows that the
-  ideal `(t)` of `A♭` depends only on the ideal `(t♯)` of `A`.
-* **Relative Frobenius.** For `π` with `π ^ p ∣ p` and `A` `π`-adically complete, `π` is a unit
-  multiple of some `ϖ♯`, and Frobenius `A ⧸ π → A ⧸ π ^ p` is identified with the Frobenius
-  `A♭ ⧸ ϖ → A♭ ⧸ ϖ ^ p` of the perfect ring `A♭`, which is bijective.
+* *Generators of $`\ker \theta`.* The zeroth Witt coordinate of every element of $`\ker \theta` lies
+  in the Jacobson radical of $`A^\flat`
+  ({name}`WittVector.coeff_zero_mem_jacobson_of_mem_ker_fontaineTheta`), so a distinguished multiple
+  $`y \xi` of an element $`\xi \in \ker \theta` forces $`y` to be a unit and $`\xi` to be
+  distinguished ({name}`WittVector.isDistinguished_mul_iff_of_coeff_zero_mem_jacobson`). As
+  $`\ker \theta` is principal and contains a distinguished element, an element of $`\ker \theta`
+  generates it exactly when it is distinguished. A generator $`\xi = [\xi_0] + p u` then has
+  $`(\xi_0)^\sharp = -p\,\theta(u)`, a unit multiple of $`p`, so $`A^\flat` is $`(\xi_0)`-adically
+  complete and $`\xi` is a nonzerodivisor of $`W(A^\flat)`.
+* *The tilt modulo $`t`.* Let $`t : A^\flat` with $`t^\sharp \mid p`, and let $`g = [g_0] + p u` be
+  a distinguished generator of $`\ker \theta`. Comparing Witt coordinates modulo $`t` in
+  $`p = z g + [t] w` shows $`t \mid g_0`. Hence $`\ker \theta = (p + [t] \alpha)` for some $`\alpha`
+  and $`\ker \theta + ([t]) = (p, [t])`, so $`A / t^\sharp = W(A^\flat) / (\ker \theta, [t])` is
+  $`W(A^\flat) / (p, [t]) = A^\flat / t`: divisibility by $`t` in $`A^\flat` is detected by the
+  sharp map, and $`x \mapsto x^\sharp` induces a ring isomorphism
+  $`A^\flat / (t) \simeq_{+*} A / (t^\sharp)`. For $`t = (\varpi^\flat)^p` with
+  $`((\varpi^\flat)^\sharp)^p \mid p` this is
+  $`A^\flat / (\varpi^\flat)^p \cong A / ((\varpi^\flat)^\sharp)^p`; for $`t = p^\flat` with
+  $`(p^\flat)^\sharp` a unit multiple of $`p`, it is $`A^\flat / p^\flat \cong A / p`. Divisibility
+  also shows that the ideal $`(t)` of $`A^\flat` depends only on the ideal $`(t^\sharp)` of $`A`.
+* *Relative Frobenius.* For $`\pi` with $`\pi^p \mid p` and $`A` $`\pi`-adically complete, $`\pi` is
+  a unit multiple of some $`\varpi^\sharp`, and Frobenius $`A / \pi \to A / \pi^p` is identified
+  with the Frobenius $`A^\flat / \varpi \to A^\flat / \varpi^p` of the perfect ring $`A^\flat`,
+  which is bijective.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.surjective_fontaineThetaShifted`,
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineThetaShifted_eq_span_iff_isDistinguished`,
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineThetaShifted_eq_span`,
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.isPrincipal_ker_fontaineThetaShifted`:
-  surjectivity, distinguished-generator characterization, and principality of `ker θ_n`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`: an
-  element of `ker θ` generates `ker θ` if and only if it is distinguished.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isDistinguished_of_ker_fontaineTheta_eq_span`: every
-  generator of `ker θ` is distinguished.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineTheta_eq_span`:
-  `ker θ` has a distinguished generator.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.dvd_coeff_zero_of_ker_fontaineTheta_eq_span`: for
-  `t♯ ∣ p`, `t` divides the zeroth Witt coordinate of every generator of `ker θ`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul`:
-  for `t♯ ∣ p`, `ker θ = (p + [t] α)` for some `α`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_sup_span_teichmuller`: for `t♯ ∣ p`,
-  `ker θ + ([t]) = (p, [t])`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.dvd_iff_untilt_dvd`: for `t♯ ∣ p`, `t ∣ x` in `A♭` if
-  and only if `t♯ ∣ x♯` in `A`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.span_singleton_eq_span_singleton_iff_untilt`: for
-  `s♯ ∣ p` and `t♯ ∣ p`, `(s) = (t)` in `A♭` if and only if `(s♯) = (t♯)` in `A`.
-* `PreTilt.quotientSpanEquiv`: for `t♯ ∣ p`, the sharp map induces `A♭ ⧸ (t) ≃+* A ⧸ (t♯)`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.associated_untilt_coeff_zero`: for a generator `g` of
-  `ker θ`, `(g₀)♯` is a unit multiple of `p`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`: some `t : A♭` has
-  `t♯` a unit multiple of `p`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_mem_ringJacobson`: the sharp map sends the
-  Jacobson radical of `A♭` into that of `A`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_span_coeff_zero`: for a generator `g` of
-  `ker θ`, `A♭` is `(g₀)`-adically complete.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_preTilt_iff`: for `t♯ ∣ p`,
-  `A♭` is `t`-adically complete if and only if `A` is `t♯`-adically complete.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.mem_nonZeroDivisors_of_ker_fontaineTheta_eq_span`: every
-  generator of `ker θ` is a nonzerodivisor of `W(A♭)`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_injective`,
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_bijective`: for `π ^ p ∣ p` with `A`
-  `π`-adically complete, relative Frobenius `A ⧸ π → A ⧸ π ^ p` is bijective.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isPRootClosed_bot`: if moreover `π` is a
-  nonzerodivisor, `A` is `p`-root closed in `A[1/π]`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.surjective_fontaineThetaShifted`,
+  {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineThetaShifted_eq_span_iff_isDistinguished`,
+  {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineThetaShifted_eq_span`,
+  {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isPrincipal_ker_fontaineThetaShifted`:
+  surjectivity, distinguished-generator characterization, and principality of $`\ker \theta_n`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`:
+  an element of $`\ker \theta` generates $`\ker \theta` if and only if it is distinguished.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isDistinguished_of_ker_fontaineTheta_eq_span`:
+  every generator of $`\ker \theta` is distinguished.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineTheta_eq_span`:
+  $`\ker \theta` has a distinguished generator.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.dvd_coeff_zero_of_ker_fontaineTheta_eq_span`:
+  for $`t^\sharp \mid p`, $`t` divides the zeroth Witt coordinate of every generator of
+  $`\ker \theta`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul`:
+  for $`t^\sharp \mid p`, $`\ker \theta = (p + [t] \alpha)` for some $`\alpha`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_sup_span_teichmuller`: for
+  $`t^\sharp \mid p`, $`\ker \theta + ([t]) = (p, [t])`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.dvd_iff_untilt_dvd`: for $`t^\sharp \mid p`,
+  $`t \mid x` in $`A^\flat` if and only if $`t^\sharp \mid x^\sharp` in $`A`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.span_singleton_eq_span_singleton_iff_untilt`:
+  for $`s^\sharp \mid p` and $`t^\sharp \mid p`, $`(s) = (t)` in $`A^\flat` if and only if
+  $`(s^\sharp) = (t^\sharp)` in $`A`.
+* {forward}`PreTilt.quotientSpanEquiv`: for $`t^\sharp \mid p`, the sharp map induces
+  $`A^\flat / (t) \simeq_{+*} A / (t^\sharp)`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.associated_untilt_coeff_zero`: for a generator
+  $`g` of $`\ker \theta`, $`(g_0)^\sharp` is a unit multiple of $`p`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_associated_untilt_natCast`: some
+  $`t : A^\flat` has $`t^\sharp` a unit multiple of $`p`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.untilt_mem_ringJacobson`: the sharp map sends
+  the Jacobson radical of $`A^\flat` into that of $`A`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_span_coeff_zero`: for a generator
+  $`g` of $`\ker \theta`, $`A^\flat` is $`(g_0)`-adically complete.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_preTilt_iff`: for
+  $`t^\sharp \mid p`, $`A^\flat` is $`t`-adically complete if and only if $`A` is
+  $`t^\sharp`-adically complete.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.mem_nonZeroDivisors_of_ker_fontaineTheta_eq_span`:
+  every generator of $`\ker \theta` is a nonzerodivisor of $`W(A^\flat)`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_injective`,
+  {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_bijective`: for $`\pi^p \mid p`
+  with $`A` $`\pi`-adically complete, relative Frobenius $`A / \pi \to A / \pi^p` is bijective.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isPRootClosed_bot`: if moreover $`\pi` is a
+  nonzerodivisor, $`A` is $`p`-root closed in $`A[1/\pi]`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.10(i) and its proof,
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.10(i) and its proof,
   and Remark 3.11.
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, (2.1.2.2), §2.1.7 and
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, (2.1.2.2), §2.1.7 and
   Proposition 2.1.9.
 -/
 
@@ -100,9 +114,11 @@ section Tilt
 
 variable [Fact ¬IsUnit (p : A)]
 
-/-- `ker θ` contains a distinguished element. If `π ^ p ∣ p` and `A` is `π`-adically complete, then
-`π` is a unit multiple of some `ϖ♯` (Bhatt–Morrow–Scholze, Lemma 3.9), `A♭` is `(ϖ)`-adically
-complete, and writing `p = ϖ♯ θ(γ)` gives the distinguished element `p - [ϖ] γ` of `ker θ`. -/
+/-- $`\ker \theta` contains a distinguished element. If $`\pi^p \mid p` and {lean}`A` is
+$`\pi`-adically complete, then $`\pi` is a unit multiple of some $`\varpi^\sharp`
+(Bhatt–Morrow–Scholze, Lemma 3.9), $`A^\flat` is $`(\varpi)`-adically complete, and writing
+$`p = \varpi^\sharp \theta(\gamma)` gives the distinguished element $`p - [\varpi] \gamma` of
+$`\ker \theta`. -/
 private theorem exists_mem_ker_isDistinguished :
     ∃ ξ ∈ RingHom.ker (fontaineTheta A p), ξ.IsDistinguished := by
   obtain ⟨π, hπ, hπc⟩ := exists_adic_element (p := p) (A := A)
@@ -119,10 +135,10 @@ private theorem exists_mem_ker_isDistinguished :
   rw [RingHom.mem_ker, map_add, map_mul, map_neg, map_natCast, fontaineTheta_teichmuller, hc]
   ring
 
-/-- **Generators of `ker θ` are the distinguished elements of `ker θ`** (Bhatt–Morrow–Scholze,
-*Integral `p`-adic Hodge theory*, Remark 3.11). For an integral perfectoid ring `A`, possibly with
-`p`-torsion, an element `ξ ∈ ker θ` generates `ker θ` if and only if its first Witt coordinate is a
-unit. -/
+/-- *Generators of $`\ker \theta` are the distinguished elements of $`\ker \theta`*
+(Bhatt–Morrow–Scholze, _Integral {lean}`p`-adic Hodge theory_, Remark 3.11). For an integral
+perfectoid ring {lean}`A`, possibly with {lean}`p`-torsion, an element $`\xi \in \ker \theta`
+generates $`\ker \theta` if and only if its first Witt coordinate is a unit. -/
 theorem ker_fontaineTheta_eq_span_iff_isDistinguished {ξ : WittVector p (PreTilt A p)}
     (hξ : ξ ∈ RingHom.ker (fontaineTheta A p)) :
     RingHom.ker (fontaineTheta A p) = span {ξ} ↔ ξ.IsDistinguished := by
@@ -142,13 +158,14 @@ theorem ker_fontaineTheta_eq_span_iff_isDistinguished {ξ : WittVector p (PreTil
     rw [hg, span_singleton_mul_left_unit
       ((isDistinguished_mul_iff_of_coeff_zero_mem_jacobson hg₀ y).mp h).1]
 
-/-- **A generator of `ker θ` is distinguished** (Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge
-theory*, Remark 3.11): the forward direction of `ker_fontaineTheta_eq_span_iff_isDistinguished`. -/
+/-- *A generator of $`\ker \theta` is distinguished* (Bhatt–Morrow–Scholze, *Integral {lean}`p`-adic
+Hodge theory*, Remark 3.11): the forward direction of
+{name}`ker_fontaineTheta_eq_span_iff_isDistinguished`. -/
 theorem isDistinguished_of_ker_fontaineTheta_eq_span {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) : g.IsDistinguished :=
   (ker_fontaineTheta_eq_span_iff_isDistinguished (hg ▸ mem_span_singleton_self g)).mp hg
 
-/-- `ker θ` is generated by a distinguished element. -/
+/-- $`\ker \theta` is generated by a distinguished element. -/
 theorem exists_isDistinguished_ker_fontaineTheta_eq_span :
     ∃ g : WittVector p (PreTilt A p),
       g.IsDistinguished ∧ RingHom.ker (fontaineTheta A p) = span {g} := by
@@ -156,15 +173,15 @@ theorem exists_isDistinguished_ker_fontaineTheta_eq_span :
   rw [submodule_span_eq] at hg
   exact ⟨g, isDistinguished_of_ker_fontaineTheta_eq_span hg, hg⟩
 
-/-- The `n`-fold Frobenius-shifted Fontaine map `θ_n : W(A♭) → A` of an integral perfectoid ring is
-surjective. -/
+/-- The {lean}`n`-fold Frobenius-shifted Fontaine map $`\theta_n : W(A^\flat) \to A` of an integral
+perfectoid ring is surjective. -/
 theorem surjective_fontaineThetaShifted (n : ℕ) :
     Function.Surjective (TauCeti.WittVector.fontaineThetaShifted A p n) :=
   (TauCeti.WittVector.surjective_fontaineThetaShifted_iff n).mpr surjective_fontaineTheta
 
-/-- **Generators of `ker θ_n` are the distinguished elements of `ker θ_n`.** For an integral
-perfectoid ring, an element of `ker θ_n` generates it if and only if its first Witt coordinate is
-a unit. -/
+/-- *Generators of $`\ker \theta_n` are the distinguished elements of $`\ker \theta_n`.* For an
+integral perfectoid ring, an element of $`\ker \theta_n` generates it if and only if its first Witt
+coordinate is a unit. -/
 theorem ker_fontaineThetaShifted_eq_span_iff_isDistinguished (n : ℕ)
     {ξ : WittVector p (PreTilt A p)}
     (hξ : ξ ∈ RingHom.ker (TauCeti.WittVector.fontaineThetaShifted A p n)) :
@@ -176,8 +193,8 @@ theorem ker_fontaineThetaShifted_eq_span_iff_isDistinguished (n : ℕ)
     isDistinguished_frobeniusEquiv_pow_iff,
     ker_fontaineTheta_eq_span_iff_isDistinguished hξ]
 
-/-- `ker θ_n` has a distinguished generator, namely `φⁿ(ξ)` for a distinguished generator `ξ` of
-`ker θ`. -/
+/-- $`\ker \theta_n` has a distinguished generator, namely $`\varphi^n(\xi)` for a distinguished
+generator $`\xi` of $`\ker \theta`. -/
 theorem exists_isDistinguished_ker_fontaineThetaShifted_eq_span (n : ℕ) :
     ∃ g : WittVector p (PreTilt A p),
       g.IsDistinguished ∧
@@ -187,20 +204,20 @@ theorem exists_isDistinguished_ker_fontaineThetaShifted_eq_span (n : ℕ) :
     (isDistinguished_frobeniusEquiv_pow_iff n).mpr hg,
     TauCeti.WittVector.ker_fontaineThetaShifted_eq_span_frobeniusEquiv_pow hker n⟩
 
-/-- The kernel of the `n`-fold Frobenius-shifted Fontaine map of an integral perfectoid ring is
-principal. -/
+/-- The kernel of the {lean}`n`-fold Frobenius-shifted Fontaine map of an integral perfectoid ring
+is principal. -/
 theorem isPrincipal_ker_fontaineThetaShifted (n : ℕ) :
     (RingHom.ker (TauCeti.WittVector.fontaineThetaShifted A p n)).IsPrincipal :=
   have ⟨g, _, hg⟩ := exists_isDistinguished_ker_fontaineThetaShifted_eq_span (p := p) (A := A) n
   ⟨⟨g, hg⟩⟩
 
-/-- **The zeroth Witt coordinate of a generator of `ker θ` is divisible by `t`** whenever
-`t♯ ∣ p`. For instance `(ϖ♭) ^ p ∣ ξ₀` for a generator `ξ` of `ker θ` when `((ϖ♭)♯) ^ p ∣ p`.
-The generator `g = [g₀] + p u` is distinguished
-(`ker_fontaineTheta_eq_span_iff_isDistinguished`). Writing `p = z g + [t] w` gives
-`p (1 - u z) = [g₀] z + [t] w`; modulo `t` the zeroth and first Witt coordinates give
-`t ∣ g₀ z₀` and `t ∣ (1 - u₀ z₀) ^ p - g₀ ^ p z₁`, hence `t ∣ g₀ (1 - g₀ ^ p z₁)`, and
-`1 - g₀ ^ p z₁` is a unit as `g₀` lies in the Jacobson radical. -/
+/-- *The zeroth Witt coordinate of a generator of $`\ker \theta` is divisible by {lean}`t`* whenever
+$`t^\sharp \mid p`. For instance $`(\varpi^\flat)^p \mid \xi_0` for a generator $`\xi` of
+$`\ker \theta` when $`((\varpi^\flat)^\sharp)^p \mid p`. The generator $`g = [g_0] + p u` is
+distinguished ({name}`ker_fontaineTheta_eq_span_iff_isDistinguished`). Writing $`p = z g + [t] w`
+gives $`p (1 - u z) = [g_0] z + [t] w`; modulo {lean}`t` the zeroth and first Witt coordinates give
+$`t \mid g_0 z_0` and $`t \mid (1 - u_0 z_0)^p - g_0^p z_1`, hence $`t \mid g_0 (1 - g_0^p z_1)`,
+and $`1 - g_0^p z_1` is a unit as $`g_0` lies in the Jacobson radical. -/
 theorem dvd_coeff_zero_of_ker_fontaineTheta_eq_span {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) {t : PreTilt A p}
     (ht : t.untilt ∣ (p : A)) : t ∣ g.coeff 0 := by
@@ -251,8 +268,8 @@ theorem dvd_coeff_zero_of_ker_fontaineTheta_eq_span {g : WittVector p (PreTilt A
   convert h using 1
   linear_combination g₀ * (u : WittVector p (PreTilt A p)).coeff 0 ^ p * hz₀
 
-/-- **`ker θ + ([t]) = (p, [t])`** for `t : A♭` with `t♯ ∣ p`. Thus
-`A ⧸ t♯ = W(A♭) ⧸ (ker θ, [t])` is `W(A♭) ⧸ (p, [t]) = A♭ ⧸ t`. -/
+/-- *$`\ker \theta + ([t]) = (p, [t])`* for $`t : A^\flat` with $`t^\sharp \mid p`. Thus
+$`A / t^\sharp = W(A^\flat) / (\ker \theta, [t])` is $`W(A^\flat) / (p, [t]) = A^\flat / t`. -/
 theorem ker_fontaineTheta_sup_span_teichmuller {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) :
     RingHom.ker (fontaineTheta A p) ⊔ span {teichmuller p t} =
       span {(p : WittVector p (PreTilt A p)), teichmuller p t} := by
@@ -260,9 +277,9 @@ theorem ker_fontaineTheta_sup_span_teichmuller {t : PreTilt A p} (ht : t.untilt 
   rw [hg, ← span_insert]
   exact hgd.span_pair_teichmuller_eq (dvd_coeff_zero_of_ker_fontaineTheta_eq_span hg ht)
 
-/-- **A generator of `ker θ` of the form `p + [t] α`** (Bhatt–Morrow–Scholze, *Integral `p`-adic
-Hodge theory*, proof of Lemma 3.10). If `t : A♭` has `t♯ ∣ p`, then `ker θ` is generated by
-`p + [t] α` for some `α : W(A♭)`. -/
+/-- *A generator of $`\ker \theta` of the form $`p + [t] \alpha`* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, proof of Lemma 3.10). If $`t : A^\flat` has $`t^\sharp \mid p`, then
+$`\ker \theta` is generated by $`p + [t] \alpha` for some $`\alpha : W(A^\flat)`. -/
 theorem exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul {t : PreTilt A p}
     (ht : t.untilt ∣ (p : A)) :
     ∃ α : WittVector p (PreTilt A p),
@@ -278,10 +295,11 @@ theorem exists_ker_fontaineTheta_eq_span_p_add_teichmuller_mul {t : PreTilt A p}
     linear_combination -(teichmuller p t * teichmuller p h) * u.mul_inv
   exact ⟨_, by rw [hg, hgu, span_singleton_mul_left_unit u.isUnit]⟩
 
-/-- **Divisibility in the tilt is detected by the sharp map.** If `t : A♭` has `t♯ ∣ p`, then
-`t ∣ x` in `A♭` if and only if `t♯ ∣ x♯` in `A` (Česnavičius–Scholze, *Purity for flat
-cohomology*, (2.1.2.2)). For instance `(ϖ♭) ^ p ∣ p♭` whenever `((ϖ♭)♯) ^ p ∣ p` and `(p♭)♯` is a
-unit multiple of `p`. -/
+/-- *Divisibility in the tilt is detected by the sharp map.* If $`t : A^\flat` has
+$`t^\sharp \mid p`, then $`t \mid x` in $`A^\flat` if and only if $`t^\sharp \mid x^\sharp` in
+{lean}`A` (Česnavičius–Scholze, *Purity for flat cohomology*, (2.1.2.2)). For instance
+$`(\varpi^\flat)^p \mid p^\flat` whenever $`((\varpi^\flat)^\sharp)^p \mid p` and
+$`(p^\flat)^\sharp` is a unit multiple of {lean}`p`. -/
 theorem dvd_iff_untilt_dvd {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) {x : PreTilt A p} :
     t ∣ x ↔ t.untilt ∣ x.untilt := by
   refine ⟨map_dvd PreTilt.untilt, fun ⟨a, ha⟩ ↦ ?_⟩
@@ -296,33 +314,36 @@ theorem dvd_iff_untilt_dvd {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) {x : Pr
     teichmuller_coeff_zero] at hmem
   exact hmem
 
-/-- **The ideal `(t)` of the tilt depends only on `(t♯)`** (Česnavičius–Scholze, *Purity for flat
-cohomology*, (2.1.2.2)). If `s, t : A♭` have `s♯ ∣ p` and `t♯ ∣ p`, then `(s) = (t)` in `A♭` if
-and only if `(s♯) = (t♯)` in `A`. -/
+/-- *The ideal $`(t)` of the tilt depends only on $`(t^\sharp)`* (Česnavičius–Scholze, *Purity for
+flat cohomology*, (2.1.2.2)). If $`s, t : A^\flat` have $`s^\sharp \mid p` and $`t^\sharp \mid p`,
+then $`(s) = (t)` in $`A^\flat` if and only if $`(s^\sharp) = (t^\sharp)` in {lean}`A`. -/
 theorem span_singleton_eq_span_singleton_iff_untilt {s t : PreTilt A p}
     (hs : s.untilt ∣ (p : A)) (ht : t.untilt ∣ (p : A)) :
     span {s} = span {t} ↔ span {s.untilt} = span {t.untilt} := by
   simp only [le_antisymm_iff, span_singleton_le_span_singleton, dvd_iff_untilt_dvd hs,
     dvd_iff_untilt_dvd ht]
 
-/-- **The sharp of `p♭` is a unit multiple of `p`.** If `g` generates `ker θ`, then `(g₀)♯` is
-associated to `p`: writing the distinguished generator as `g = [g₀] + p u` with `u` a unit,
-`0 = θ(g) = (g₀)♯ + p θ(u)`. So `g₀` is a choice of `p♭`. -/
+/-- *The sharp of $`p^\flat` is a unit multiple of {lean}`p`.* If {lean}`g` generates
+$`\ker \theta`, then $`(g_0)^\sharp` is associated to {lean}`p`: writing the distinguished generator
+as $`g = [g_0] + p u` with $`u` a unit, $`0 = \theta(g) = (g_0)^\sharp + p\,\theta(u)`. So $`g_0` is
+a choice of $`p^\flat`. -/
 theorem associated_untilt_coeff_zero {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) :
     Associated (g.coeff 0).untilt (p : A) :=
   associated_untilt_coeff_zero_of_isDistinguished (hg ▸ mem_span_singleton_self g)
     (isDistinguished_of_ker_fontaineTheta_eq_span hg)
 
-/-- **Some sharp is a unit multiple of `p`.** The tilt of an integral perfectoid ring `A` contains
-an element `t` whose sharp `t♯` is associated to `p`; for instance `t = p♭`
-(`associated_untilt_coeff_zero`). -/
+/-- *Some sharp is a unit multiple of {lean}`p`.* The tilt of an integral perfectoid ring {lean}`A`
+contains an element $`t` whose sharp $`t^\sharp` is associated to {lean}`p`; for instance
+$`t = p^\flat` ({name}`associated_untilt_coeff_zero`). -/
 theorem exists_associated_untilt_natCast : ∃ t : PreTilt A p, Associated t.untilt (p : A) :=
   let ⟨_, _, hg⟩ := exists_isDistinguished_ker_fontaineTheta_eq_span (p := p) (A := A)
   ⟨_, associated_untilt_coeff_zero hg⟩
 
-/-- **The sharp map preserves the Jacobson radical.** If `e` lies in the Jacobson radical of the
-tilt of an integral perfectoid ring `A`, then `e♯` lies in the Jacobson radical of `A`. -/
+/-- *The sharp map preserves the Jacobson radical.* If {lean}`e` lies in the Jacobson radical of the
+tilt of an integral perfectoid ring {lean}`A`, then $`e^\sharp` lies in the Jacobson radical of
+{lean}`A`.
+-/
 theorem untilt_mem_ringJacobson {e : PreTilt A p} (he : e ∈ Ring.jacobson (PreTilt A p)) :
     e.untilt ∈ Ring.jacobson A := by
   rw [Ring.mem_jacobson_iff]
@@ -334,10 +355,10 @@ theorem untilt_mem_ringJacobson {e : PreTilt A p} (he : e ∈ Ring.jacobson (Pre
   simpa only [map_add, map_mul, map_one, hy', ← PreTilt.mk_untilt_eq_coeff_zero] using
     (Ring.mem_jacobson_iff.mp he y').map (PreTilt.coeff 0)
 
-/-- **The tilt is complete for the zeroth Witt coordinate of a generator of `ker θ`.** If `g`
-generates `ker θ`, then `A♭` is `(g₀)`-adically complete and separated: `(g₀)♯` is a unit multiple
-of `p` (`associated_untilt_coeff_zero`; Česnavičius–Scholze, *Purity for flat cohomology*,
-§2.1.2). -/
+/-- *The tilt is complete for the zeroth Witt coordinate of a generator of $`\ker \theta`.* If
+{lean}`g` generates $`\ker \theta`, then $`A^\flat` is $`(g_0)`-adically complete and separated:
+$`(g_0)^\sharp` is a unit multiple of {lean}`p` ({name}`associated_untilt_coeff_zero`;
+Česnavičius–Scholze, _Purity for flat cohomology_, §2.1.2). -/
 theorem isAdicComplete_span_coeff_zero {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) :
     IsAdicComplete (span {g.coeff 0}) (PreTilt A p) := by
@@ -348,8 +369,8 @@ theorem isAdicComplete_span_coeff_zero {g : WittVector p (PreTilt A p)}
     infer_instance
   exact PreTilt.isAdicComplete_span_singleton h.dvd
 
-/-- For `t` in the tilt of an integral perfectoid ring with `t♯ ∣ p`, the tilt is `t`-adically
-complete if and only if the ring is `t♯`-adically complete. -/
+/-- For {lean}`t` in the tilt of an integral perfectoid ring with $`t^\sharp \mid p`, the tilt is
+{lean}`t`-adically complete if and only if the ring is $`t^\sharp`-adically complete. -/
 theorem isAdicComplete_preTilt_iff {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) :
     IsAdicComplete (span {t}) (PreTilt A p) ↔ IsAdicComplete (span {t.untilt}) A := by
   refine ⟨fun h ↦ ?_, fun h ↦ PreTilt.isAdicComplete_span_singleton ht⟩
@@ -369,9 +390,10 @@ theorem isAdicComplete_preTilt_iff {t : PreTilt A p} (ht : t.untilt ∣ (p : A))
     rw [Ideal.map_span, Set.image_singleton, RingHom.coe_coe, he]
   exact hmap ▸ (IsAdicComplete.congr_ringEquiv (span {x}) e).mpr hx
 
-/-- **Generators of `ker θ` are nonzerodivisors** (Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge
-theory*, Lemma 3.10 and Remark 3.11). For an integral perfectoid ring `A`, possibly with
-`p`-torsion, every generator of `ker θ` is a nonzerodivisor of `W(A♭)`. -/
+/-- *Generators of $`\ker \theta` are nonzerodivisors* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, Lemma 3.10 and Remark 3.11). For an integral perfectoid ring
+{lean}`A`, possibly with {lean}`p`-torsion, every generator of $`\ker \theta` is a nonzerodivisor of
+$`W(A^\flat)`. -/
 theorem mem_nonZeroDivisors_of_ker_fontaineTheta_eq_span {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) : g ∈ (WittVector p (PreTilt A p))⁰ := by
   have := isAdicComplete_span_coeff_zero hg
@@ -380,10 +402,10 @@ theorem mem_nonZeroDivisors_of_ker_fontaineTheta_eq_span {g : WittVector p (PreT
 
 end Tilt
 
-/-- **Relative Frobenius of an integral perfectoid ring is injective** (Bhatt–Morrow–Scholze,
-*Integral `p`-adic Hodge theory*, Lemma 3.10(i)). If `π ^ p ∣ p` and `A` is `π`-adically
-complete, then Frobenius `A ⧸ (π) → A ⧸ (π ^ p)` is injective: `π ^ p ∣ y ^ p` implies `π ∣ y`.
-No nonzerodivisor hypothesis on `π` is needed. -/
+/-- *Relative Frobenius of an integral perfectoid ring is injective* (Bhatt–Morrow–Scholze,
+_Integral {lean}`p`-adic Hodge theory_, Lemma 3.10(i)). If $`\pi^p \mid p` and {lean}`A` is
+{lean}`π`-adically complete, then Frobenius $`A / (\pi) \to A / (\pi^p)` is injective:
+$`\pi^p \mid y^p` implies $`\pi \mid y`. No nonzerodivisor hypothesis on {lean}`π` is needed. -/
 theorem frobeniusModPow_injective {π : A} (h : π ^ p ∣ (p : A)) [IsAdicComplete (span {π}) A] :
     Function.Injective (frobeniusModPow p h) := by
   rw [frobeniusModPow_injective_iff]
@@ -407,17 +429,17 @@ theorem frobeniusModPow_injective {π : A} (h : π ^ p ∣ (p : A)) [IsAdicCompl
   simpa using dvd_add (map_dvd PreTilt.untilt hϖx)
     (((dvd_pow_self _ hp.out.ne_zero).trans hϖp).trans hpy)
 
-/-- **Relative Frobenius of an integral perfectoid ring is bijective** (Bhatt–Morrow–Scholze,
-*Integral `p`-adic Hodge theory*, Lemma 3.10(i)). If `π ^ p ∣ p` and `A` is `π`-adically
-complete, then Frobenius `A ⧸ (π) → A ⧸ (π ^ p)` is bijective. -/
+/-- *Relative Frobenius of an integral perfectoid ring is bijective* (Bhatt–Morrow–Scholze,
+_Integral {lean}`p`-adic Hodge theory_, Lemma 3.10(i)). If $`\pi^p \mid p` and {lean}`A` is
+{lean}`π`-adically complete, then Frobenius $`A / (\pi) \to A / (\pi^p)` is bijective. -/
 theorem frobeniusModPow_bijective {π : A} (h : π ^ p ∣ (p : A)) [IsAdicComplete (span {π}) A] :
     Function.Bijective (frobeniusModPow p h) :=
   ⟨frobeniusModPow_injective h, frobeniusModPow_surjective h⟩
 
-/-- **An integral perfectoid ring is `p`-root closed away from a regular divisor of `p`**
-(Česnavičius–Scholze, *Purity for flat cohomology*, §2.1.7). If `π ^ p ∣ p`, `A` is `π`-adically
-complete and `π` is a nonzerodivisor, then `A` is `p`-root closed in `B = A[1/π]`: every `s ∈ B`
-with `s ^ p ∈ A` already lies in `A`. -/
+/-- *An integral perfectoid ring is {lean}`p`-root closed away from a regular divisor of {lean}`p`*
+(Česnavičius–Scholze, _Purity for flat cohomology_, §2.1.7). If $`\pi^p \mid p`, {lean}`A` is
+{lean}`π`-adically complete and {lean}`π` is a nonzerodivisor, then {lean}`A` is {lean}`p`-root
+closed in $`B = A[1/\pi]`: every $`s \in B` with $`s^p \in A` already lies in {lean}`A`. -/
 theorem isPRootClosed_bot {π : A} (h : π ^ p ∣ (p : A)) [IsAdicComplete (span {π}) A]
     (hπ : π ∈ A⁰) (B : Type*) [CommRing B] [Algebra A B] [IsLocalization.Away π B] :
     (⊥ : Subalgebra A B).IsPRootClosed p :=
@@ -432,13 +454,14 @@ open TauCeti.Perfectoid
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [IsIntegralPerfectoid p A]
   [Fact ¬IsUnit (p : A)]
 
-/-- **The tilt and the ring agree modulo `t`** (Česnavičius–Scholze, *Purity for flat
-cohomology*, (2.1.2.2); Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, proof of
-Lemma 3.10(i)). For an integral perfectoid ring `A` and `t : PreTilt A p` with `t♯ ∣ p`, the sharp
-map induces a ring isomorphism `PreTilt A p ⧸ (t) ≃+* A ⧸ (t♯)`
-(`PreTilt.quotientSpanEquiv_mk`). With `t = (ϖ♭) ^ p` and `((ϖ♭)♯) ^ p ∣ p` this is
-`A♭ ⧸ (ϖ♭) ^ p ≅ A ⧸ ((ϖ♭)♯) ^ p`, and with `t = p♭` and `(p♭)♯` a unit multiple of `p` it is
-`A♭ ⧸ p♭ ≅ A ⧸ p`. -/
+/-- *The tilt and the ring agree modulo {lean}`t`* (Česnavičius–Scholze, *Purity for flat
+cohomology*, (2.1.2.2); Bhatt–Morrow–Scholze, _Integral {lean}`p`-adic Hodge theory_, proof of Lemma
+3.10(i)). For an integral perfectoid ring {lean}`A` and {lean}`t : PreTilt A p` with
+$`t^\sharp \mid p`, the sharp map induces a ring isomorphism
+{lean}`PreTilt A p ⧸ span {t} ≃+* A ⧸ span {t.untilt}` ({forward}`PreTilt.quotientSpanEquiv_mk`).
+With $`t = (\varpi^\flat)^p` and $`((\varpi^\flat)^\sharp)^p \mid p` this is
+$`A^\flat / (\varpi^\flat)^p \cong A / ((\varpi^\flat)^\sharp)^p`, and with $`t = p^\flat` and
+$`(p^\flat)^\sharp` a unit multiple of {lean}`p` it is $`A^\flat / p^\flat \cong A / p`. -/
 noncomputable def quotientSpanEquiv {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) :
     PreTilt A p ⧸ span {t} ≃+* A ⧸ span {t.untilt} := by
   have hle : span {(p : A)} ≤ span {t.untilt} :=
@@ -454,7 +477,7 @@ noncomputable def quotientSpanEquiv {t : PreTilt A p} (ht : t.untilt ∣ (p : A)
     (Ideal.Quotient.factor_surjective hle).comp (IsIntegralPerfectoid.coeff_surjective 0)
   exact (Ideal.quotEquivOfEq hker.symm).trans (RingHom.quotientKerEquivOfSurjective hsurj)
 
-/-- `PreTilt.quotientSpanEquiv` sends the class of `x` to the class of `x♯`. -/
+/-- {name}`PreTilt.quotientSpanEquiv` sends the class of {lean}`x` to the class of $`x^\sharp`. -/
 @[simp]
 theorem quotientSpanEquiv_mk {t : PreTilt A p} (ht : t.untilt ∣ (p : A)) (x : PreTilt A p) :
     quotientSpanEquiv ht (Ideal.Quotient.mk (span {t}) x) =

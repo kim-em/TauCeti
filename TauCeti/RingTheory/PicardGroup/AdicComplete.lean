@@ -14,29 +14,32 @@ import TauCeti.RingTheory.PicardGroup.BaseChange
 import TauCeti.RingTheory.PicardGroup.Quotient
 import TauCeti.RingTheory.PicardGroup.RankOne
 import TauCeti.RingTheory.Spectrum.Prime.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lifting invertible modules across ideals of completeness
 
-Let `R` be a commutative ring which is adically complete for an ideal `I`. An invertible module
-over `R ⧸ I` lifts to a finite projective `R`-module. The lift has rank one at every prime
-containing `I`. As `I` lies in the Jacobson radical, every prime of `R` specializes to such a prime,
-and the rank of a finite projective module does not change under specialization, so the lift has
-rank one at every prime and is invertible. Reduction modulo `I` therefore induces a bijection on
-Picard groups. No Noetherian or finiteness hypothesis on `I` is needed.
+Let $`R` be a commutative ring which is adically complete for an ideal $`I`. An invertible module
+over $`R / I` lifts to a finite projective $`R`-module. The lift has rank one at every prime
+containing $`I`. As $`I` lies in the Jacobson radical, every prime of $`R` specializes to such a
+prime, and the rank of a finite projective module does not change under specialization, so the lift
+has rank one at every prime and is invertible. Reduction modulo $`I` therefore induces a bijection
+on Picard groups. No Noetherian or finiteness hypothesis on $`I` is needed.
 
 A ring is complete for each of its nilpotent ideals, so this covers infinitesimal thickenings.
 
 ## Main results
 
-* `Module.Invertible.exists_lift_of_isAdicComplete`: invertible modules lift from `R ⧸ I` to an
-  `I`-adically complete ring `R`.
-* `CommRing.Pic.mapRingHom_quotientMk_bijective_of_isAdicComplete`: reduction modulo an ideal of
-  completeness is bijective on Picard groups.
-* `CommRing.Pic.mapRingHom_bijective_of_isAdicComplete_ker`: a surjective ring homomorphism whose
-  source is complete for its kernel induces a bijection on Picard groups.
-* `CommRing.Pic.mapRingHom_bijective_of_isNilpotent_ker`: so does a surjective ring homomorphism
-  with nilpotent kernel.
+* {forward}`Module.Invertible.exists_lift_of_isAdicComplete`: invertible modules lift from $`R / I`
+  to an $`I`-adically complete ring $`R`.
+* {forward}`CommRing.Pic.mapRingHom_quotientMk_bijective_of_isAdicComplete`: reduction modulo an
+  ideal of completeness is bijective on Picard groups.
+* {forward}`CommRing.Pic.mapRingHom_bijective_of_isAdicComplete_ker`: a surjective ring homomorphism
+  whose source is complete for its kernel induces a bijection on Picard groups.
+* {forward}`CommRing.Pic.mapRingHom_bijective_of_isNilpotent_ker`: so does a surjective ring
+  homomorphism with nilpotent kernel.
 
 ## References
 

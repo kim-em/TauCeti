@@ -11,25 +11,31 @@ public import Mathlib.RingTheory.Polynomial.DegreeLT
 import Mathlib.RingTheory.PrincipalIdealDomain
 import Mathlib.Tactic.LinearCombination
 import TauCeti.RingTheory.Polynomial.DegreeLT
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Multiplication maps on polynomials of bounded degree
 
-Two linear maps between the spaces `K[X]_n = Polynomial.degreeLT K n`:
+Two linear maps between the spaces $`K[X]_n` $`=` {name}`Polynomial.degreeLT` $`K` $`n`:
 
-* `Polynomial.mulMod hf g`: for a nonzero `f` over a field, the multiplication by `g` modulo `f`,
-  an endomorphism of `K[X]_(deg f)`. For monic `f` it is
-  `Polynomial.mulModByMonic` (see `Polynomial.mulModByMonic_eq_mulMod`); here `f` need not be
-  monic.
-* `Polynomial.mulLeftDegreeLT d n`: the multiplication by `d`, from `R[X]_(n - deg d)` to
-  `R[X]_n`, injective for `d ≠ 0` without zero divisors.
+* {forward}`Polynomial.mulMod` applied to $`hf` and $`g`: for a nonzero $`f` over a field, the
+  multiplication by $`g` modulo $`f`, an endomorphism of $`K[X]_{\deg f}`. For monic $`f` it is
+  {name (scope := "TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot")}`Polynomial.mulModByMonic`
+  (see
+  {name (scope := "TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot")}`Polynomial.mulModByMonic_eq_mulMod`);
+  here $`f` need not be monic.
+* {forward}`Polynomial.mulLeftDegreeLT` applied to $`d` and $`n`: the multiplication by $`d`, from
+  $`R[X]_{n - \deg d}` to $`R[X]_n`, injective for $`d \ne 0` without zero divisors.
 
 ## Main results
 
-* `Polynomial.range_mulMod`: the range of the multiplication by `g` modulo `f` consists of the
-  multiples of `gcd(f, g)` of degree less than `deg f`, that is, it is the range of
-  `Polynomial.mulLeftDegreeLT (gcd f g) (deg f)`.
-* `Polynomial.finrank_range_mulMod`: so that range has dimension `deg f - deg gcd(f, g)`.
+* {forward}`Polynomial.range_mulMod`: the range of the multiplication by $`g` modulo $`f` consists
+  of the multiples of $`\gcd(f, g)` of degree less than $`\deg f`, that is, it is the range of
+  {forward}`Polynomial.mulLeftDegreeLT` applied to $`\gcd(f, g)` and $`\deg f`.
+* {forward}`Polynomial.finrank_range_mulMod`: so that range has dimension
+  $`\deg f - \deg \gcd(f, g)`.
 -/
 
 public section
@@ -40,8 +46,8 @@ section MulLeft
 
 variable {R : Type*} [CommSemiring R]
 
-/-- Multiplication by `d`, from the polynomials of degree less than `n - deg d` to those of degree
-less than `n`. -/
+/-- Multiplication by {lean}`d`, from the polynomials of degree less than $`n - \deg d` to those of
+degree less than {lean}`n`. -/
 noncomputable def mulLeftDegreeLT (d : R[X]) (n : ℕ) :
     degreeLT R (n - d.natDegree) →ₗ[R] degreeLT R n :=
   (LinearMap.mulLeft R d).restrict fun _ hs ↦ mul_mem_degreeLT_of_natDegree_le le_rfl hs
@@ -53,15 +59,15 @@ theorem mulLeftDegreeLT_apply_coe (d : R[X]) (n : ℕ) (s : degreeLT R (n - d.na
 
 end MulLeft
 
-/-- Without zero divisors, multiplication by a nonzero `d` is injective. -/
+/-- Without zero divisors, multiplication by a nonzero {lean}`d` is injective. -/
 theorem mulLeftDegreeLT_injective {R : Type*} [CommRing R] [NoZeroDivisors R] {d : R[X]}
     (hd : d ≠ 0) (n : ℕ) : Function.Injective (mulLeftDegreeLT d n) := fun _ _ h ↦
   Subtype.ext (mul_left_cancel₀ hd (congrArg Subtype.val h))
 
 variable {K : Type*} [Field K] {f : K[X]} (hf : f ≠ 0) (g : K[X])
 
-/-- Multiplication by `g` modulo `f`, as a `K`-linear endomorphism of the polynomials of degree
-less than `deg f`. -/
+/-- Multiplication by {lean}`g` modulo {lean}`f`, as a {lean}`K`-linear endomorphism of the
+polynomials of degree less than $`\deg f`. -/
 noncomputable def mulMod : degreeLT K f.natDegree →ₗ[K] degreeLT K f.natDegree where
   toFun h := ⟨h * g % f, (mem_degreeLT_natDegree_iff hf).2 (degree_mod_lt _ hf)⟩
   map_add' h₁ h₂ := Subtype.ext (by simp only [Submodule.coe_add, add_mul, add_mod])
@@ -72,8 +78,8 @@ noncomputable def mulMod : degreeLT K f.natDegree →ₗ[K] degreeLT K f.natDegr
 theorem mulMod_apply_coe (h : degreeLT K f.natDegree) : (mulMod hf g h : K[X]) = h * g % f :=
   (rfl)
 
-/-- The range of the multiplication by `g` modulo `f` consists of the multiples of `gcd(f, g)` of
-degree less than `deg f`. -/
+/-- The range of the multiplication by {lean}`g` modulo {lean}`f` consists of the multiples of
+$`\gcd(f, g)` of degree less than $`\deg f`. -/
 theorem range_mulMod [DecidableEq K] :
     LinearMap.range (mulMod hf g) = LinearMap.range (mulLeftDegreeLT (gcd f g) f.natDegree) := by
   apply le_antisymm
@@ -98,7 +104,8 @@ theorem range_mulMod [DecidableEq K] :
     rw [mulMod_apply_coe, mulMod_apply_coe, mulLeftDegreeLT_apply_coe, mod_eq_of_dvd_sub hdvd,
       (mod_eq_self_iff hf).2 hdeg]
 
-/-- The range of the multiplication by `g` modulo `f` has dimension `deg f - deg gcd(f, g)`. -/
+/-- The range of the multiplication by {lean}`g` modulo {lean}`f` has dimension
+$`\deg f - \deg \gcd(f, g)`. -/
 theorem finrank_range_mulMod [DecidableEq K] :
     Module.finrank K (LinearMap.range (mulMod hf g)) = f.natDegree - (gcd f g).natDegree := by
   rw [range_mulMod, LinearMap.finrank_range_of_inj

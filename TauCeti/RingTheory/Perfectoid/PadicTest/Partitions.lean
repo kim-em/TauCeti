@@ -11,38 +11,54 @@ public import TauCeti.RingTheory.Perfectoid.PadicTest.Quotient
 
 import TauCeti.RingTheory.Localization.Prod
 import TauCeti.RingTheory.Perfectoid.PreTilt.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Partitions and binary-product preservation on `p`-adic tests
+# Partitions and binary-product preservation on $`p`-adic tests
 
-Combines universal idempotent quotients of `p`-adic tests (`TauCeti.PadicTest.exists_quotient`)
-with binary-product preservation of tilting (`PreTilt.bijective_prod_map`), Witt vectors
-(`WittVector.bijective_prod_map`), and localization (`IsLocalization.Away.bijective_prod_map`) to
-establish `CategoryTheory.HasPartitions` for the underlying ring functor, the tilt functor, and
-the generic-ring functor `S ↦ S[1/p]` on `p`-adic tests.
+Combines universal idempotent quotients of $`p`-adic tests
+({name}`TauCeti.PadicTest.exists_quotient`) with binary-product preservation of tilting
+({name}`PreTilt.bijective_prod_map`), Witt vectors ({name}`WittVector.bijective_prod_map`), and
+localization ({name}`IsLocalization.Away.bijective_prod_map`) to establish
+{name}`CategoryTheory.HasPartitions` for the underlying ring functor, the tilt functor, and the
+generic-ring functor $`S \mapsto S[1/p]` on $`p`-adic tests.
 
 ## Main results
 
-* `TauCeti.PadicTest.bijective_prod_tilt`: if maps of `p`-adic tests `π₁ : c ⟶ d₁`,
-  `π₂ : c ⟶ d₂` identify `c.ProdRing` with `d₁.ProdRing × d₂.ProdRing`, then their tilts identify
-  `c.TiltRing` with `d₁.TiltRing × d₂.TiltRing`.
-* `TauCeti.PadicTest.bijective_prod_wittVector_tilt`: the corresponding binary-product
-  identification for `WittVector p c.TiltRing`.
-* `TauCeti.PadicTest.bijective_prod_genericRing`: the corresponding binary-product identification
-  for `c.GenericRing = c.ProdRing[1/p]`.
-* `TauCeti.PadicTest.hasPartitions_ringFunctor`: `PadicTest.ringFunctor` has partitions.
-* `TauCeti.PadicTest.hasPartitions_tilt`: `PadicTest.tilt` has partitions along
-  `PadicTest.ringFunctor`.
-* `TauCeti.PadicTest.hasPartitions_genericFunctor`: `PadicTest.genericFunctor` has partitions along
-  `PadicTest.ringFunctor`.
+* {forward}`TauCeti.PadicTest.bijective_prod_tilt`: if maps of $`p`-adic tests
+  $`\pi_1 : c \longrightarrow d_1`, $`\pi_2 : c \longrightarrow d_2` identify
+  {name}`TauCeti.PadicTest.ProdRing` of $`c` with
+  $`\operatorname{ProdRing}(d_1) \times \operatorname{ProdRing}(d_2)`, then their tilts identify
+  {name}`TauCeti.PadicTest.TiltRing` of $`c` with
+  $`\operatorname{TiltRing}(d_1) \times \operatorname{TiltRing}(d_2)`.
+* {forward}`TauCeti.PadicTest.bijective_prod_wittVector_tilt`: the corresponding binary-product
+  identification for {name}`WittVector` $`p` applied to {name}`TauCeti.PadicTest.TiltRing` of $`c`.
+* {forward}`TauCeti.PadicTest.bijective_prod_genericRing`: the corresponding binary-product
+  identification for {name}`TauCeti.PadicTest.GenericRing` of $`c`, that is,
+  {name}`TauCeti.PadicTest.ProdRing` of $`c` with $`p` inverted.
+* {forward}`TauCeti.PadicTest.hasPartitions_ringFunctor`:
+  {name (full := TauCeti.PadicTest.ringFunctor)}`PadicTest.ringFunctor` has partitions.
+* {forward}`TauCeti.PadicTest.hasPartitions_tilt`:
+  {name (full := TauCeti.PadicTest.tilt)}`PadicTest.tilt` has partitions along
+  {name (full := TauCeti.PadicTest.ringFunctor)}`PadicTest.ringFunctor`.
+* {forward}`TauCeti.PadicTest.hasPartitions_genericFunctor`:
+  {name (full := TauCeti.PadicTest.genericFunctor)}`PadicTest.genericFunctor` has partitions along
+  {name (full := TauCeti.PadicTest.ringFunctor)}`PadicTest.ringFunctor`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` (`New.Variety.bijective_prod_tilt`,
-`New.Variety.hasPartitions_periodAlg`) and `src/Lib/PadicComparison/HodgeTate/Map.lean`
-(`New.Variety.hasPartitions_genericCoeff`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] (the
+source's New.Variety.bijective_prod_tilt, the source's New.Variety.hasPartitions_periodAlg) and
+[src/Lib/PadicComparison/HodgeTate/Map.lean][Map] (the source's
+New.Variety.hasPartitions_genericCoeff).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
 -/
 
 public section
@@ -53,9 +69,10 @@ open CategoryTheory
 
 namespace TauCeti.PadicTest
 
-/-- If maps of `p`-adic tests `π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
-`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify `c.ProdRing` with `d₁.ProdRing × d₂.ProdRing`, then
-their tilts identify `c.TiltRing` with `d₁.TiltRing × d₂.TiltRing`. -/
+/-- If maps of {lean}`p`-adic tests {lean}`π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
+{lean}`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify {lean}`c.ProdRing` with
+{lean}`d₁.ProdRing × d₂.ProdRing`, then their tilts identify {lean}`c.TiltRing` with
+{lean}`d₁.TiltRing × d₂.TiltRing`. -/
 theorem bijective_prod_tilt {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
     [Fact ¬IsUnit (p : R)] {c d₁ d₂ : PadicTest p R} (π₁ : c.ProdRing →ₐ[R] d₁.ProdRing)
     (π₂ : c.ProdRing →ₐ[R] d₂.ProdRing)
@@ -64,10 +81,11 @@ theorem bijective_prod_tilt {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
       (tiltAlgHom (c := c) π₁ x, tiltAlgHom (c := c) π₂ x) := by
   simpa only [tiltAlgHom_apply] using PreTilt.bijective_prod_map π₁.toRingHom π₂.toRingHom hπ
 
-/-- If maps of `p`-adic tests `π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
-`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify `c.ProdRing` with `d₁.ProdRing × d₂.ProdRing`, then
-the induced maps on `WittVector p` of their tilts identify `WittVector p c.TiltRing` with
-`WittVector p d₁.TiltRing × WittVector p d₂.TiltRing`. -/
+/-- If maps of {lean}`p`-adic tests {lean}`π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
+{lean}`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify {lean}`c.ProdRing` with
+{lean}`d₁.ProdRing × d₂.ProdRing`, then the induced maps on {lean}`WittVector p` of their tilts
+identify {lean}`WittVector p c.TiltRing` with
+{lean}`WittVector p d₁.TiltRing × WittVector p d₂.TiltRing`. -/
 theorem bijective_prod_wittVector_tilt {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
     [Fact ¬IsUnit (p : R)] {c d₁ d₂ : PadicTest p R} (π₁ : c.ProdRing →ₐ[R] d₁.ProdRing)
     (π₂ : c.ProdRing →ₐ[R] d₂.ProdRing)
@@ -78,7 +96,7 @@ theorem bijective_prod_wittVector_tilt {p : ℕ} [Fact p.Prime] {R : Type u} [Co
   WittVector.bijective_prod_map (tiltAlgHom (c := c) π₁).toRingHom
     (tiltAlgHom (c := c) π₂).toRingHom (bijective_prod_tilt π₁ π₂ hπ)
 
-/-- The underlying ring functor of `p`-adic tests has partitions. -/
+/-- The underlying ring functor of {lean}`p`-adic tests has partitions. -/
 theorem hasPartitions_ringFunctor (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     HasPartitions (ringFunctor (p := p) (R := R))
       (ringFunctor (p := p) (R := R) ⋙ forget₂ CommRingCat.{u} RingCat.{u} ⋙
@@ -89,7 +107,7 @@ theorem hasPartitions_ringFunctor (p : ℕ) [Fact p.Prime] (R : Type u) [CommRin
     -- definitionally, so `hπ` is already the required bijectivity on `AddCommGrpCat`.
     hπ
 
-/-- Tilting on `p`-adic tests has partitions along `PadicTest.ringFunctor`. -/
+/-- Tilting on {lean}`p`-adic tests has partitions along {name}`PadicTest.ringFunctor`. -/
 theorem hasPartitions_tilt (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R]
     [Fact ¬IsUnit (p : R)] :
     HasPartitions (ringFunctor (p := p) (R := R))
@@ -103,10 +121,10 @@ theorem hasPartitions_tilt (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R]
     -- underlying map of `tilt.map π = CommAlgCat.ofHom (tiltAlgHom π)` definitionally.
     bijective_prod_tilt π₁ π₂ hπ
 
-/-- If maps of `p`-adic tests `π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
-`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify `c.ProdRing` with `d₁.ProdRing × d₂.ProdRing`, then
-the induced maps on generic rings identify `c.GenericRing` with
-`d₁.GenericRing × d₂.GenericRing`. -/
+/-- If maps of {lean}`p`-adic tests {lean}`π₁ : c.ProdRing →ₐ[R] d₁.ProdRing` and
+{lean}`π₂ : c.ProdRing →ₐ[R] d₂.ProdRing` identify {lean}`c.ProdRing` with
+{lean}`d₁.ProdRing × d₂.ProdRing`, then the induced maps on generic rings identify
+{lean}`c.GenericRing` with {lean}`d₁.GenericRing × d₂.GenericRing`. -/
 theorem bijective_prod_genericRing {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
     {c d₁ d₂ : PadicTest p R} (π₁ : c.ProdRing →ₐ[R] d₁.ProdRing)
     (π₂ : c.ProdRing →ₐ[R] d₂.ProdRing)
@@ -118,8 +136,8 @@ theorem bijective_prod_genericRing {p : ℕ} [Fact p.Prime] {R : Type u} [CommRi
   simpa only [genericRingMap_apply] using
     IsLocalization.Away.bijective_prod_map (p : c.ProdRing) π₁.toRingHom π₂.toRingHom hπ
 
-/-- The generic-ring functor `S ↦ S[1/p]` on `p`-adic tests has partitions along
-`PadicTest.ringFunctor`. -/
+/-- The generic-ring functor $`S \mapsto S[1/p]` on {lean}`p`-adic tests has partitions along
+{name}`PadicTest.ringFunctor`. -/
 theorem hasPartitions_genericFunctor (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     HasPartitions (ringFunctor (p := p) (R := R))
       (genericFunctor (p := p) (R := R) ⋙

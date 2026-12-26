@@ -13,59 +13,70 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.RootsOfUnity.Complex.CompatibleRoots
 import TauCeti.RingTheory.RootsOfUnity.CyclotomicUnits
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transitions between full cyclotomic algebras
 
-For a commutative ring `B` and an order `m`, the full cyclotomic algebra is `B[X]/Φ_m`, written
-`AdjoinRoot (cyclotomic m B)`, with the distinguished root `ζ_m`, the class of `X`. It is the whole
-quotient, not one of its field factors: `ℚ[X]/Φ_4` is a field but `ℚ(i)[X]/Φ_4` is not.
+For a commutative ring $`B` and an order $`m`, the full cyclotomic algebra is $`B[X]/\Phi_m`,
+written {name}`AdjoinRoot` of $`\operatorname{cyclotomic}(m, B)`, with the distinguished root
+$`\zeta_m`, the class of $`X`. It is the whole quotient, not one of its field factors:
+$`\mathbb{Q}[X]/\Phi_4` is a field but $`\mathbb{Q}(i)[X]/\Phi_4` is not.
 
-For `m ∣ n` the transition `TauCeti.cyclotomicTransition B h : B[X]/Φ_m →ₐ[B] B[X]/Φ_n` sends
-`ζ_m` to `ζ_n ^ e`, where `e = TauCeti.cyclotomicTransitionExponent m n` is the residue modulo `n`
-congruent to `p ^ (v_p(n) - v_p(m))` modulo `p ^ v_p(n)` for every prime `p`. It exists because
-`n / gcd(n, e) = m`, so that `ζ_n ^ e` is a root of `Φ_m` over every ring. For a prime edge
-`m → p * m` with `m = p ^ k * m'` and `p ∤ m'`, the exponent `e` is congruent to `p` modulo
-`p ^ (k + 1)` and to `1` modulo `m'`. The power `ζ_n ^ (n / m)` would not do: under the
-complex realization below `ζ_6 ^ 2` is `ζ_3 ^ 2`, not `ζ_3`.
+For $`m \mid n` the transition {forward}`TauCeti.cyclotomicTransition`, applied to $`B` and the
+divisibility proof $`h`, is a $`B`-algebra homomorphism $`B[X]/\Phi_m \to B[X]/\Phi_n`. It sends
+$`\zeta_m` to $`\zeta_n^e`, where $`e` = {forward}`TauCeti.cyclotomicTransitionExponent` applied to
+$`m` and $`n`, is the residue modulo $`n` congruent to $`p^{v_p(n) - v_p(m)}` modulo $`p^v_p(n)` for
+every prime $`p`. It exists because $`n / \gcd(n, e) = m`, so that $`\zeta_n^e` is a root of
+$`\Phi_m` over every ring. For a prime edge $`m \to p \cdot m` with $`m = p^k \cdot m'` and
+$`p \nmid m'`, the exponent $`e` is congruent to $`p` modulo $`p^{k + 1}` and to $`1` modulo $`m'`.
+The power $`\zeta_n^{n / m}` would not do: under the complex realization below $`\zeta_6^2` is
+$`\zeta_3^2`, not $`\zeta_3`.
 
-The transitions are natural in `B`, the identity from an order to itself, and they compose along
-`l ∣ m ∣ n`, so iterated transitions along different chains of orders agree. They are compatible
-with realizing the roots by any compatible system `ζ` of primitive roots of unity
-(`TauCeti.IsCompatiblePrimitiveRoots`): realizing `ζ_n ^ e` at `ζ n` gives `ζ m`. Over `ℤ` the
-realization at the compatible complex roots `TauCeti.complexCompatibleRoot` is injective
-(`Polynomial.lift_adjoinRoot_cyclotomic_injective`), and so are the transitions to orders `n ≠ 0`.
+The transitions are natural in $`B`, the identity from an order to itself, and they compose along
+$`l \mid m \mid n`, so iterated transitions along different chains of orders agree. They are
+compatible with realizing the roots by any compatible system $`\zeta` of primitive roots of unity
+({name}`TauCeti.IsCompatiblePrimitiveRoots`): realizing $`\zeta_n^e` at $`\zeta n` gives $`\zeta m`.
+Over $`\mathbb{Z}` the realization at the compatible complex roots
+{name}`TauCeti.complexCompatibleRoot` is injective
+({name}`Polynomial.lift_adjoinRoot_cyclotomic_injective`), and so are the transitions to orders
+$`n \ne 0`.
 
-For a prime `p` and `k = v_p(m)`, let `c = ζ_{p m} - ζ_m` in `B[X]/Φ_{p m}`, where `ζ_m` stands for
-its image under the transition. Then `c ^ φ(p ^ (k + 1))` is associated to `p`: on each factor of
-the full cyclotomic algebra over a `p`-adic ring, `c` has valuation `1 / φ(p ^ (k + 1))` for the
-valuation normalized by `v(p) = 1`. In particular `c` is topologically nilpotent for every adic
-topology whose ideal of definition contains `p`.
+For a prime $`p` and $`k = v_p(m)`, let $`c = \zeta_{p m} - \zeta_m` in $`B[X]/\Phi_{p m}`, where
+$`\zeta_m` stands for its image under the transition. Then $`c^{\varphi}(p^{k + 1})` is associated
+to $`p`: on each factor of the full cyclotomic algebra over a $`p`-adic ring, $`c` has valuation
+$`1 / \varphi(p^{k + 1})` for the valuation normalized by $`v(p) = 1`. In particular $`c` is
+topologically nilpotent for every adic topology whose ideal of definition contains $`p`.
 
 ## Main definitions
 
-* `TauCeti.cyclotomicTransition B h`: the transition `B[X]/Φ_m →ₐ[B] B[X]/Φ_n` for `h : m ∣ n`.
+* {forward}`TauCeti.cyclotomicTransition` applied to $`B` and $`h`: the transition $`B`-algebra
+  homomorphism from $`B[X]/\Phi_m` to $`B[X]/\Phi_n` for $`h : m \mid n`.
 
 ## Main results
 
-* `TauCeti.cyclotomicTransition_root`: the transition sends `ζ_m` to `ζ_n ^ e`.
-* `TauCeti.cyclotomicTransition_refl`, `TauCeti.cyclotomicTransition_comp_cyclotomicTransition`:
-  identity and composition.
-* `TauCeti.map_cyclotomicTransition`: naturality in the coefficient ring.
-* `TauCeti.lift_cyclotomicTransition`: compatibility with realizations by compatible systems.
-* `TauCeti.div_gcd_cyclotomicTransitionExponent`: `n / gcd(n, e) = m` for `m ∣ n ≠ 0`.
-* `TauCeti.cyclotomicTransition_injective`: over `ℤ` the transitions to orders `n ≠ 0` are
-  injective.
-* `TauCeti.associated_root_sub_cyclotomicTransition_root_pow_totient`: `c ^ φ(p ^ (k + 1))` is
-  associated to `p`.
-* `TauCeti.isTopologicallyNilpotent_root_sub_cyclotomicTransition_root`: `c` is topologically
-  nilpotent in every adic topology whose ideal of definition contains `p`.
+* {forward}`TauCeti.cyclotomicTransition_root`: the transition sends $`\zeta_m` to $`\zeta_n^e`.
+* {forward}`TauCeti.cyclotomicTransition_refl`,
+  {forward}`TauCeti.cyclotomicTransition_comp_cyclotomicTransition`: identity and composition.
+* {forward}`TauCeti.map_cyclotomicTransition`: naturality in the coefficient ring.
+* {forward}`TauCeti.lift_cyclotomicTransition`: compatibility with realizations by compatible
+  systems.
+* {forward}`TauCeti.div_gcd_cyclotomicTransitionExponent`: $`n / \gcd(n, e) = m` for
+  $`m \mid n \ne 0`.
+* {forward}`TauCeti.cyclotomicTransition_injective`: over $`\mathbb{Z}` the transitions to orders
+  $`n \ne 0` are injective.
+* {forward}`TauCeti.associated_root_sub_cyclotomicTransition_root_pow_totient`:
+  $`c^{\varphi}(p^{k + 1})` is associated to $`p`.
+* {forward}`TauCeti.isTopologicallyNilpotent_root_sub_cyclotomicTransition_root`: $`c` is
+  topologically nilpotent in every adic topology whose ideal of definition contains $`p`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2 (2025), §1.3, pp. 5–6.
-* F. Wagner, *q-Hodge filtrations, Habiro cohomology, and ku*, PhD thesis, §2.2, item 2.11, p. 31.
+* F. Wagner, _q-Hodge filtrations, Habiro cohomology, and ku_, PhD thesis, §2.2, item 2.11, p. 31.
 -/
 
 public section
@@ -76,16 +87,19 @@ namespace TauCeti
 
 variable (B : Type*) [CommRing B] {l m n : ℕ}
 
-/-- The transition exponent `e` from `m` to `n`, for `m ∣ n ≠ 0`, satisfies `n / gcd(n, e) = m`:
-the power `ζ ^ e` of a primitive `n`-th root of unity `ζ` has order `m`. -/
+/-- The transition exponent $`e` from {lean}`m` to {lean}`n`, for $`m \mid n \ne 0`, satisfies
+$`n / \gcd(n, e) = m`: the power $`\zeta^e` of a primitive {lean}`n`-th root of unity $`\zeta` has
+order {lean}`m`. -/
 theorem div_gcd_cyclotomicTransitionExponent (h : m ∣ n) (hn : n ≠ 0) :
     n / n.gcd (cyclotomicTransitionExponent m n).val = m :=
   ((isPrimitiveRoot_complexCompatibleRoot hn).pow_div_gcd _ (Nat.gcd_ne_zero_left hn)).unique
     (isCompatiblePrimitiveRoots_complexCompatibleRoot.pow_cyclotomicTransitionExponent h hn ▸
       isPrimitiveRoot_complexCompatibleRoot (ne_zero_of_dvd_ne_zero hn h))
 
-/-- The transition `B[X]/Φ_m →ₐ[B] B[X]/Φ_n` for `m ∣ n`: it sends the root `ζ_m` to `ζ_n ^ e`, for
-the transition exponent `e = cyclotomicTransitionExponent m n`. -/
+/-- The transition $`B`-algebra homomorphism from $`B[X]/\Phi_m` to $`B[X]/\Phi_n` for $`m \mid n`:
+it sends the root $`\zeta_m` to $`\zeta_n^e`, for the transition exponent
+$`e = \operatorname{cyclotomicTransitionExponent}(m, n)`.
+-/
 noncomputable def cyclotomicTransition (h : m ∣ n) :
     AdjoinRoot (cyclotomic m B) →ₐ[B] AdjoinRoot (cyclotomic n B) :=
   liftAlgHom (cyclotomic m B) (Algebra.ofId B _)
@@ -98,7 +112,7 @@ noncomputable def cyclotomicTransition (h : m ∣ n) :
       rw [div_gcd_cyclotomicTransitionExponent h hn] at h'
       exact h'
 
-/-- The transition sends the root `ζ_m` to `ζ_n ^ e`. -/
+/-- The transition sends the root $`\zeta_m` to $`\zeta_n^e`. -/
 @[simp] theorem cyclotomicTransition_root (h : m ∣ n) :
     cyclotomicTransition B h (root (cyclotomic m B)) =
       root (cyclotomic n B) ^ (cyclotomicTransitionExponent m n).val := by
@@ -119,8 +133,8 @@ noncomputable def cyclotomicTransition (h : m ∣ n) :
   rw [cyclotomicTransition_root, cyclotomicTransitionExponent_self hm, ZMod.val_one_eq_one_mod,
     ← pow_eq_pow_mod 1 (root_adjoinRoot_cyclotomic_pow_eq_one B m), pow_one, AlgHom.id_apply]
 
-/-- **Transitions compose.** For `l ∣ m ∣ n`, the transition from `l` to `n` is the transition
-from `m` to `n` after the transition from `l` to `m`. -/
+/-- *Transitions compose.* For $`l \mid m \mid n`, the transition from {lean}`l` to {lean}`n` is the
+transition from {lean}`m` to {lean}`n` after the transition from {lean}`l` to {lean}`m`. -/
 @[simp] theorem cyclotomicTransition_comp_cyclotomicTransition (h₁ : l ∣ m) (h₂ : m ∣ n) :
     (cyclotomicTransition B h₂).comp (cyclotomicTransition B h₁) =
       cyclotomicTransition B (h₁.trans h₂) := by
@@ -138,7 +152,7 @@ from `m` to `n` after the transition from `l` to `m`. -/
   simp only [AlgHom.comp_apply, cyclotomicTransition_root, map_pow, ← pow_mul]
   rw [pow_eq_pow_mod _ h1, hmod, ← pow_eq_pow_mod _ h1]
 
-/-- **Transitions compose**, applied to an element. -/
+/-- *Transitions compose*, applied to an element. -/
 @[simp] theorem cyclotomicTransition_cyclotomicTransition (h₁ : l ∣ m) (h₂ : m ∣ n)
     (x : AdjoinRoot (cyclotomic l B)) :
     cyclotomicTransition B h₂ (cyclotomicTransition B h₁ x) =
@@ -147,7 +161,7 @@ from `m` to `n` after the transition from `l` to `m`. -/
 
 variable {B}
 
-/-- The transitions commute with every change of coefficients `f : B →+* C`. -/
+/-- The transitions commute with every change of coefficients {lean}`f : B →+* C`. -/
 theorem map_cyclotomicTransition {C : Type*} [CommRing C] (f : B →+* C) (h : m ∣ n)
     (x : AdjoinRoot (cyclotomic m B)) :
     map f (cyclotomic n B) (cyclotomic n C) (map_cyclotomic n f).symm.dvd
@@ -163,9 +177,9 @@ theorem map_cyclotomicTransition {C : Type*} [CommRing C] (f : B →+* C) (h : m
     · simp
   exact RingHom.congr_fun key x
 
-/-- The transitions are compatible with realizing the roots by a compatible system `ζ` of
-primitive roots of unity: for `m ∣ n`, realizing the image of `x` at `ζ n` is realizing `x` at
-`ζ m`. -/
+/-- The transitions are compatible with realizing the roots by a compatible system {lean}`ζ` of
+primitive roots of unity: for $`m \mid n`, realizing the image of {lean}`x` at {lean}`ζ n` is
+realizing {lean}`x` at {lean}`ζ m`. -/
 theorem lift_cyclotomicTransition {R : Type*} [CommRing R] (f : B →+* R) {ζ : ℕ → R}
     (hζ : IsCompatiblePrimitiveRoots ζ) (h : m ∣ n)
     (hm' : (cyclotomic m B).eval₂ f (ζ m) = 0) (hn' : (cyclotomic n B).eval₂ f (ζ n) = 0)
@@ -183,7 +197,7 @@ theorem lift_cyclotomicTransition {R : Type*} [CommRing R] (f : B →+* R) {ζ :
     · simp [hζ.pow_cyclotomicTransitionExponent h hn]
   exact RingHom.congr_fun key x
 
-/-- Over `ℤ` the transitions to an order `n ≠ 0` are injective. -/
+/-- Over $`\mathbb{Z}` the transitions to an order $`n \ne 0` are injective. -/
 theorem cyclotomicTransition_injective (h : m ∣ n) (hn : n ≠ 0) :
     Function.Injective (cyclotomicTransition ℤ h) := by
   have hm := ne_zero_of_dvd_ne_zero hn h
@@ -204,9 +218,9 @@ section RootDifference
 
 variable {p : ℕ}
 
-/-- Over `ℤ`, for a prime `p` and `m ≠ 0` with `k = v_p(m)`, the root `ζ_{p m}` of `ℤ[X]/Φ_{p m}`
-and the image of the root `ζ_m` are `α β` and `α ^ p β` for a primitive `p ^ (k + 1)`-th root of
-unity `α`. -/
+/-- Over $`\mathbb{Z}`, for a prime {lean}`p` and $`m \ne 0` with $`k = v_p(m)`, the root
+$`\zeta_{p m}` of $`\mathbb{Z}[X]/\Phi_{p m}` and the image of the root $`\zeta_m` are
+$`\alpha \beta` and $`\alpha^p \beta` for a primitive $`p^{k + 1}`-th root of unity $`\alpha`. -/
 private theorem exists_root_eq_mul_and_cyclotomicTransition_root_eq (hp : p.Prime) (hm : m ≠ 0) :
     ∃ α β : AdjoinRoot (cyclotomic (p * m) ℤ), IsPrimitiveRoot α (p ^ (m.factorization p + 1)) ∧
       root (cyclotomic (p * m) ℤ) = α * β ∧
@@ -239,7 +253,8 @@ private theorem exists_root_eq_mul_and_cyclotomicTransition_root_eq (hp : p.Prim
   · rw [cyclotomicTransition_root, hpow (dvd_mul_left m p), map_mul, map_pow, hpow hq, hpow hm',
       hζ.apply_prime_pow_succ_pow hp, ← hζ.map_mul_of_coprime (hcop.pow_left _), hsplit]
 
-/-- The case `B = ℤ` of `associated_root_sub_cyclotomicTransition_root_pow_totient`. -/
+/-- The case $`B = \mathbb{Z}` of
+{forward}`associated_root_sub_cyclotomicTransition_root_pow_totient`. -/
 private theorem associated_root_sub_cyclotomicTransition_root_pow_totient_int (hp : p.Prime)
     (m : ℕ) :
     Associated ((root (cyclotomic (p * m) ℤ) -
@@ -274,9 +289,9 @@ private theorem associated_root_sub_cyclotomicTransition_root_pow_totient_int (h
 
 variable (B)
 
-/-- **The root difference of a prime edge.** For a prime `p` and `k = v_p(m)`, the difference
-`c = ζ_{p m} - ζ_m` in `B[X]/Φ_{p m}`, where `ζ_m` stands for its image under the transition, has
-`c ^ φ(p ^ (k + 1))` associated to `p`. -/
+/-- *The root difference of a prime edge.* For a prime {lean}`p` and $`k = v_p(m)`, the difference
+$`c = \zeta_{p m} - \zeta_m` in $`B[X]/\Phi_{p m}`, where $`\zeta_m` stands for its image under the
+transition, has $`c^{\varphi}(p^{k + 1})` associated to {lean}`p`. -/
 theorem associated_root_sub_cyclotomicTransition_root_pow_totient (hp : p.Prime) (m : ℕ) :
     Associated ((root (cyclotomic (p * m) B) -
         cyclotomicTransition B (dvd_mul_left m p) (root (cyclotomic m B))) ^
@@ -285,8 +300,8 @@ theorem associated_root_sub_cyclotomicTransition_root_pow_totient (hp : p.Prime)
     (map (Int.castRingHom B) (cyclotomic (p * m) ℤ) (cyclotomic (p * m) B)
       (map_cyclotomic _ _).symm.dvd)
 
-/-- The root difference `ζ_{p m} - ζ_m` of a prime edge is topologically nilpotent for every adic
-topology on `B[X]/Φ_{p m}` whose ideal of definition contains `p`. -/
+/-- The root difference $`\zeta_{p m} - \zeta_m` of a prime edge is topologically nilpotent for
+every adic topology on $`B[X]/\Phi_{p m}` whose ideal of definition contains {lean}`p`. -/
 theorem isTopologicallyNilpotent_root_sub_cyclotomicTransition_root (hp : p.Prime) (m : ℕ)
     [TopologicalSpace (AdjoinRoot (cyclotomic (p * m) B))]
     {I : Ideal (AdjoinRoot (cyclotomic (p * m) B))} (hI : IsAdic I)

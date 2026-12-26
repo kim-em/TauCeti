@@ -8,26 +8,29 @@ module
 public import TauCeti.RingTheory.Huber.Pair.Complete
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
 
+set_option doc.verso true
+
 /-!
 # Frobenius on rings of integral elements of perfectoid rings
 
-For a perfectoid Tate ring `R`, every ring of integral elements `R⁺` satisfies the
-Frobenius condition: Frobenius on `R⁺/p` is surjective, as is the power map modulo `ϖ p`,
-and the relative Frobenius `R⁺/ϖ → R⁺/ϖᵖ` is bijective. These assertions do not require
-a perfectoid base field or any restriction on the characteristic.
+For a perfectoid Tate ring $`R`, every ring of integral elements $`R^+` satisfies the Frobenius
+condition: Frobenius on $`R^+/p` is surjective, as is the power map modulo $`\varpi p`, and the
+relative Frobenius $`R^+/\varpi \to R^+/\varpi^p` is bijective. These assertions do not require a
+perfectoid base field or any restriction on the characteristic.
 
-The passage from `R°` to `R⁺` uses approximation modulo `ϖ p` in `R°`. The quotient
-of the approximation error by `p` is topologically nilpotent, hence lies in `R⁺`.
-Integral closedness then puts the approximate root in `R⁺` as well.
+The passage from $`R^\circ` to $`R^+` uses approximation modulo $`\varpi p` in $`R^\circ`. The
+quotient of the approximation error by $`p` is topologically nilpotent, hence lies in $`R^+`.
+Integral closedness then puts the approximate root in $`R^+` as well.
 
-We also produce a pseudouniformiser whose `p`-th power divides `p` with a
-topologically nilpotent quotient in `R⁺`. The surjectivity statement on Mathlib's
-`ModP` carrier is the Frobenius hypothesis needed by `surjective_fontaineTheta`.
+We also produce a pseudouniformiser whose $`p`-th power divides $`p` with a topologically nilpotent
+quotient in $`R^+`. The surjectivity statement on Mathlib's {name}`ModP` carrier is the Frobenius
+hypothesis needed by
+{name (scope := "Mathlib.RingTheory.Perfectoid.FontaineTheta")}`surjective_fontaineTheta`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, proof of Lemma 3.20.
-* P. Scholze, *Étale cohomology of diamonds*, Definition 3.1 and Remark 3.2.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, proof of Lemma 3.20.
+* P. Scholze, _Étale cohomology of diamonds_, Definition 3.1 and Remark 3.2.
 -/
 
 public section
@@ -41,7 +44,7 @@ variable {p : ℕ} [Fact p.Prime] {R : Type*} [CommRing R] [UniformSpace R]
   [IsPerfectoidTateRing p R] {Rplus : Subring R}
 
 /-- Every element of any ring of integral elements of a perfectoid Tate ring is a
-`p`-th power modulo `p`, including when the ambient ring is zero. -/
+{lean}`p`-th power modulo {lean}`p`, including when the ambient ring is zero. -/
 theorem exists_natCast_dvd_sub_pow (hplus : IsRingOfIntegralElements Rplus)
     (x : Rplus) : ∃ y : Rplus, (p : Rplus) ∣ x - y ^ p := by
   obtain ⟨ϖ, hϖ, hdvd, -, -⟩ :=
@@ -69,7 +72,7 @@ theorem exists_natCast_dvd_sub_pow (hplus : IsRingOfIntegralElements Rplus)
   linear_combination hzR
 
 /-- A ring of integral elements of a perfectoid Tate ring contains a pseudouniformiser
-whose `p`-th power divides `p` with topologically nilpotent quotient. -/
+whose {lean}`p`-th power divides {lean}`p` with topologically nilpotent quotient. -/
 theorem exists_pseudoUniformizer_natCast_eq_pow_mul
     (hplus : IsRingOfIntegralElements Rplus) :
     ∃ ϖ : Rplus, IsPseudoUniformizer (ϖ : R) ∧
@@ -95,7 +98,7 @@ theorem exists_pseudoUniformizer_natCast_eq_pow_mul
   exact hcR
 
 /-- In any ring of integral elements, perfectoid Frobenius is surjective even modulo
-`ϖ p` for every `ϖ` with `ϖᵖ ∣ p` in that ring. -/
+$`\varpi p` for every {lean}`ϖ` with $`\varpi^p \mid p` in that ring. -/
 theorem exists_mul_natCast_dvd_sub_pow (hplus : IsRingOfIntegralElements Rplus)
     {ϖ : Rplus} (hdvd : ϖ ^ p ∣ (p : Rplus)) (x : Rplus) : ∃ y : Rplus, ϖ * p ∣ x - y ^ p :=
   TauCeti.exists_mul_natCast_dvd_sub_pow hplus.exists_natCast_dvd_sub_pow hdvd x
@@ -111,7 +114,7 @@ theorem bijective_frobeniusModPow (hplus : IsRingOfIntegralElements Rplus)
       (hplus.exists_natCast_dvd_sub_pow x).imp fun _ ↦ hdvd.trans⟩
 
 /-- The prime is not a unit in any ring of integral elements of a nonzero perfectoid
-Tate ring. This supplies the `Fact` hypothesis in Mathlib's integral tilt and Frobenius. -/
+Tate ring. This supplies the {name}`Fact` hypothesis in Mathlib's integral tilt and Frobenius. -/
 theorem not_isUnit_natCast [Nontrivial R] (hplus : IsRingOfIntegralElements Rplus) :
     ¬ IsUnit (p : Rplus) := by
   have := IsPerfectoidTateRing.isUniform p (R := R)
@@ -121,9 +124,9 @@ theorem not_isUnit_natCast [Nontrivial R] (hplus : IsRingOfIntegralElements Rplu
   rw [Subring.coe_natCast, hcR]
   exact (hplus.isPowerBounded_of_mem (Rplus.pow_mem ϖ.property p)).isTopologicallyNilpotent_mul hnil
 
-/-- Frobenius on Mathlib's `ModP R⁺ p` is surjective for every ring of integral elements
-of a perfectoid Tate ring. The nonunit hypothesis required to form this Frobenius is
-supplied by `not_isUnit_natCast` when the ambient ring is nonzero. -/
+/-- Frobenius on Mathlib's $`\operatorname{ModP}(R^+, p)` is surjective for every ring of integral
+elements of a perfectoid Tate ring. The nonunit hypothesis required to form this Frobenius is
+supplied by {name}`not_isUnit_natCast` when the ambient ring is nonzero. -/
 theorem surjective_frobenius_modP (hplus : IsRingOfIntegralElements Rplus)
     [Fact (¬ IsUnit (p : Rplus))] :
     Function.Surjective (frobenius (ModP Rplus p) p) :=

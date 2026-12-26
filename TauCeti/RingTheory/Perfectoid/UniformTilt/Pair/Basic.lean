@@ -9,30 +9,36 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.CharP
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Tate
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Quotient
 import TauCeti.RingTheory.Huber.Reduction
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tilting Huber pairs
 
-For a complete Hausdorff uniform Tate ring `B` in which `p` is topologically nilpotent,
-the integral tilt of a ring of integral elements `B⁺` is again a ring of integral elements,
+For a complete Hausdorff uniform Tate ring $`B` in which $`p` is topologically nilpotent,
+the integral tilt of a ring of integral elements $`B^+` is again a ring of integral elements,
 provided the tilt is Tate. A compatible system with a pseudouniformiser as zeroth coordinate
 supplies this Tate hypothesis.
 
 The main issue is integral closedness: the sharp map is not additive. Modulo the ideal of
-topologically nilpotent elements of `B°`, it is a ring homomorphism. That ideal lies in every
-ring of integral elements, so integral closedness descends to the reduction and can be pulled
-back along sharp. This constructs the plus ring needed to regard tilting as a construction
-on Huber pairs. `Huber.Pair.tilt` and `Huber.Pair.Hom.tilt` give that construction and its
-functoriality on continuous plus-preserving maps. For a perfect ring `B` of characteristic `p`,
-`Huber.Pair.tiltPairHomOfCharP` and `Huber.Pair.tiltPairHomOfCharPSymm` lift
-`uniformTilt.equivOfCharP` and its inverse to mutually inverse morphisms of Huber pairs. The Tate
-hypotheses can be supplied by `RingHom.isTateRing_uniformTilt` for algebras over a perfectoid
-Tate ring.
+topologically nilpotent elements of $`B^{\circ}`, it is a ring homomorphism. That ideal lies in
+every ring of integral elements, so integral closedness descends to the reduction and can be pulled
+back along sharp. This constructs the plus ring needed to regard tilting as a construction on Huber
+pairs. {forward (full := TauCeti.Huber.Pair.tilt)}`Huber.Pair.tilt` and
+{forward (full := TauCeti.Huber.Pair.Hom.tilt)}`Huber.Pair.Hom.tilt` give that construction and its
+functoriality on continuous plus-preserving maps. For a perfect ring $`B` of characteristic $`p`,
+{forward (full := TauCeti.Huber.Pair.tiltPairHomOfCharP)}`Huber.Pair.tiltPairHomOfCharP` and
+{forward (full := TauCeti.Huber.Pair.tiltPairHomOfCharPSymm)}`Huber.Pair.tiltPairHomOfCharPSymm`
+lift {name (full := TauCeti.Perfectoid.uniformTilt.equivOfCharP)}`uniformTilt.equivOfCharP` and its
+inverse to mutually inverse morphisms of Huber pairs. The Tate hypotheses can be supplied by
+{name (scope := "TauCeti.RingTheory.Perfectoid.UniformTilt.OfHom")}`TauCeti.Perfectoid.RingHom.isTateRing_uniformTilt`
+for algebras over a perfectoid Tate ring.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.11.
-* P. Scholze and J. Weinstein, *Berkeley Lectures on p-adic Geometry*, Lemma 6.2.5.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.11.
+* P. Scholze and J. Weinstein, _Berkeley Lectures on p-adic Geometry_, Lemma 6.2.5.
 -/
 
 public section
@@ -168,34 +174,38 @@ section CharP
 
 variable [CharP B p] [PerfectRing B p]
 
-/-- For a perfect ring `B` of characteristic `p`, the self-identification
-`uniformTilt.equivOfCharP p B` as a morphism of Huber pairs `(B♭, B♭⁺) → (B, B⁺)`. -/
+/-- For a perfect ring {lean}`B` of characteristic {lean}`p`, the self-identification
+{lean}`uniformTilt.equivOfCharP p B` as a morphism of Huber pairs
+$`(B^{\flat}, B^{\flat +}) \to (B, B^{+})`. -/
 noncomputable def tiltPairHomOfCharP (P : Pair B) : Hom (P.tilt (p := p)) P where
   toRingHom := (uniformTilt.equivOfCharP p B).toRingHom
   continuous_toRingHom := uniformTilt.continuous_equivOfCharP p B
   map_mem_plus _ hx := by simpa using hx
 
-/-- The inverse of `tiltPairHomOfCharP` as a morphism of Huber pairs `(B, B⁺) → (B♭, B♭⁺)`. -/
+/-- The inverse of {name}`tiltPairHomOfCharP` as a morphism of Huber pairs
+$`(B, B^{+}) \to (B^{\flat}, B^{\flat +})`. -/
 noncomputable def tiltPairHomOfCharPSymm (P : Pair B) : Hom P (P.tilt (p := p)) where
   toRingHom := (uniformTilt.equivOfCharP p B).symm.toRingHom
   continuous_toRingHom := uniformTilt.continuous_equivOfCharP_symm p B
   map_mem_plus _ hx := by simpa using hx
 
-/-- The underlying ring homomorphism of `tiltPairHomOfCharP` is `uniformTilt.equivOfCharP`. -/
+/-- The underlying ring homomorphism of {name}`tiltPairHomOfCharP` is
+{name}`uniformTilt.equivOfCharP`. -/
 @[simp]
 theorem toRingHom_tiltPairHomOfCharP (P : Pair B) :
     (tiltPairHomOfCharP (p := p) P).toRingHom = (uniformTilt.equivOfCharP p B).toRingHom :=
   (rfl)
 
-/-- The underlying ring homomorphism of `tiltPairHomOfCharPSymm` is the inverse of
-`uniformTilt.equivOfCharP`. -/
+/-- The underlying ring homomorphism of {name}`tiltPairHomOfCharPSymm` is the inverse of
+{name}`uniformTilt.equivOfCharP`. -/
 @[simp]
 theorem toRingHom_tiltPairHomOfCharPSymm (P : Pair B) :
     (tiltPairHomOfCharPSymm (p := p) P).toRingHom =
       (uniformTilt.equivOfCharP p B).symm.toRingHom :=
   (rfl)
 
-/-- Composing `tiltPairHomOfCharP` with `tiltPairHomOfCharPSymm` gives the identity morphism. -/
+/-- Composing {name}`tiltPairHomOfCharP` with {name}`tiltPairHomOfCharPSymm` gives the identity
+morphism. -/
 @[simp]
 theorem tiltPairHomOfCharP_comp_symm (P : Pair B) :
     (tiltPairHomOfCharP (p := p) P).comp (tiltPairHomOfCharPSymm (p := p) P) = Hom.id P := by
@@ -203,7 +213,8 @@ theorem tiltPairHomOfCharP_comp_symm (P : Pair B) :
   ext b
   simp
 
-/-- Composing `tiltPairHomOfCharPSymm` with `tiltPairHomOfCharP` gives the identity morphism. -/
+/-- Composing {name}`tiltPairHomOfCharPSymm` with {name}`tiltPairHomOfCharP` gives the identity
+morphism. -/
 @[simp]
 theorem tiltPairHomOfCharPSymm_comp (P : Pair B) :
     (tiltPairHomOfCharPSymm (p := p) P).comp (tiltPairHomOfCharP (p := p) P) =

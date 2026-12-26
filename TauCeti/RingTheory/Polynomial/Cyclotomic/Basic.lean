@@ -12,60 +12,70 @@ import Mathlib.Algebra.Polynomial.Eval.Irreducible
 import Mathlib.RingTheory.Localization.FractionRing
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Basic identities for cyclotomic polynomials
 
-`TauCeti.cyclotomic_four` and `Polynomial.cyclotomic_five` give the fourth and fifth cyclotomic
-polynomials as `X² + 1` and as the finite geometric sum `X⁴ + X³ + X² + X + 1`, over any ring.
+{forward}`TauCeti.cyclotomic_four` and {forward}`Polynomial.cyclotomic_five` give the fourth and
+fifth cyclotomic polynomials as $`X^2 + 1` and as the finite geometric sum
+$`X^4 + X^3 + X^2 + X + 1`, over any ring.
 
-Mathlib defines `Φ₅` abstractly, as a product over primitive roots of unity, and only unfolds it
-to a sum through `Polynomial.cyclotomic_prime`. Recording the expanded form once, as a `simp`
-lemma over an arbitrary ring, lets explicit factorisation and Galois-group computations work with
-the concrete coefficients directly. It is used for the factorisation of `Φ₅` over a field
-containing `√5` in `TauCeti.RingTheory.Polynomial.Cyclotomic.SqrtFive`, and to identify
-`X⁴ + X³ + X² + X + 1` with `Φ₅` in the worked quartic examples in
-`TauCeti.FieldTheory.GaloisGroups.Quartic.Examples`, where its Galois group over `ℚ` is
-computed as `(ℤ/5)ˣ`. The expanded `Φ₄` gives the values of Kontsevich's element at the primitive
-fourth roots of unity in `TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Taylor`.
+Mathlib defines $`\Phi_5` abstractly, as a product over primitive roots of unity, and only unfolds
+it to a sum through {name}`Polynomial.cyclotomic_prime`. Recording the expanded form once, as a
+{tactic}`simp` lemma over an arbitrary ring, lets explicit factorisation and Galois-group
+computations work with the concrete coefficients directly. It is used for the factorisation of
+$`\Phi_5` over a field containing $`\sqrt{5}` in
+{module -checked}`TauCeti.RingTheory.Polynomial.Cyclotomic.SqrtFive`, and to identify
+$`X^4 + X^3 + X^2 + X + 1` with $`\Phi_5` in the worked quartic examples in
+{module -checked}`TauCeti.FieldTheory.GaloisGroups.Quartic.Examples`, where its Galois group over
+$`\mathbb{Q}` is computed as $`(\mathbb{Z}/5)^x`. The expanded $`\Phi_4` gives the values of
+Kontsevich's element at the primitive fourth roots of unity in
+{module -checked}`TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Taylor`.
 
-`Polynomial.cyclotomic_twelve`, `Polynomial.cyclotomic_eighteen` and
-`Polynomial.cyclotomic_thirty` expand `Φ₁₂`, `Φ₁₈` and `Φ₃₀` in the same way, which is what is
-needed to check that these polynomials annihilate an explicit matrix.
+{forward}`Polynomial.cyclotomic_twelve`, {forward}`Polynomial.cyclotomic_eighteen` and
+{forward}`Polynomial.cyclotomic_thirty` expand $`\Phi_{12}`, $`\Phi_{18}` and $`\Phi_{30}` in the
+same way, which is what is needed to check that these polynomials annihilate an explicit matrix.
 
-For odd `m`, `Odd.prod_cyclotomic_two_mul_eq_X_pow_add_one` factors `X ^ m + 1` as the
-product of the `Φ_{2 d}` over the divisors `d` of `m`, and
-`Odd.prod_cyclotomic_two_mul_eq_sum_neg_X_pow` factors the alternating sum
-`∑_{i < m} (-X) ^ i = (X ^ m + 1) / (X + 1)` as the product of the `Φ_{2 d}` over the divisors
-`d ≠ 1`. They are the counterparts for `-X` of Mathlib's
-`Polynomial.prod_cyclotomic_eq_X_pow_sub_one` and `Polynomial.prod_cyclotomic_eq_geom_sum`.
+For odd $`m`, {forward}`Odd.prod_cyclotomic_two_mul_eq_X_pow_add_one` factors $`X^m + 1` as the
+product of the $`\Phi_{2 d}` over the divisors $`d` of $`m`, and
+{forward}`Odd.prod_cyclotomic_two_mul_eq_sum_neg_X_pow` factors the alternating sum
+$`\sum_{i < m} (-X)^i = (X^m + 1) / (X + 1)` as the product of the $`\Phi_{2 d}` over the divisors
+$`d \ne 1`. They are the counterparts for $`-X` of Mathlib's
+{name}`Polynomial.prod_cyclotomic_eq_X_pow_sub_one` and
+{name}`Polynomial.prod_cyclotomic_eq_geom_sum`.
 
-Over a nonzero ring, `Polynomial.cyclotomic_eq_one_iff` records that `Φ_n = 1` exactly when
-`n = 0`, and `Polynomial.isUnit_cyclotomic_iff` that `Φ_n` with `n ≠ 0` is a unit only over the
-zero ring. Over a field, an irreducible `Φ_n` is separable also when `n` is zero in the field, as it
-comes from the prime field, which is perfect (`Polynomial.separable_cyclotomic_of_irreducible`).
-In characteristic `p`, `Polynomial.cyclotomic_mul_prime_pow_eq_pow_of_dvd` gives
-`Φ_{n p ^ e} = Φ_n ^ (p ^ e)` when `p ∣ n`, complementing Mathlib's
-`Polynomial.cyclotomic_mul_prime_pow_eq` for `p ∤ n`, and for every `n`
-`Polynomial.cyclotomic_pow_dvd_cyclotomic_mul_prime_pow` shows that `Φ_n ^ (p ^ e)` divides
-`Φ_{n p ^ (e + 1)}`. Such identities over `ℤ / p` become
-congruences modulo `p` over every ring by `Polynomial.C_dvd_cyclotomic_sub_pow_of_zmod_eq`. Modulo
-an ideal of `R[X]` containing `Φ_k`, the class of `X` is a root of `Φ_k`
-(`Polynomial.isRoot_cyclotomic_mk_X`).
+Over a nonzero ring, {forward}`Polynomial.cyclotomic_eq_one_iff` records that $`\Phi_n = 1` exactly
+when $`n = 0`, and {forward}`Polynomial.isUnit_cyclotomic_iff` that $`\Phi_n` with $`n \ne 0` is a
+unit only over the zero ring. Over a field, an irreducible $`\Phi_n` is separable also when $`n` is
+zero in the field, as it comes from the prime field, which is perfect
+({forward}`Polynomial.separable_cyclotomic_of_irreducible`). In characteristic $`p`,
+{forward}`Polynomial.cyclotomic_mul_prime_pow_eq_pow_of_dvd` gives $`\Phi_{n p^e} = \Phi_n^{p^e}`
+when $`p \mid n`, complementing Mathlib's {name}`Polynomial.cyclotomic_mul_prime_pow_eq` for
+$`p \nmid n`, and for every $`n` {forward}`Polynomial.cyclotomic_pow_dvd_cyclotomic_mul_prime_pow`
+shows that $`\Phi_n^{p^e}` divides $`\Phi_{n p^{e + 1}}`. Such identities over $`\mathbb{Z} / p`
+become congruences modulo $`p` over every ring by
+{forward}`Polynomial.C_dvd_cyclotomic_sub_pow_of_zmod_eq`. Modulo an ideal of $`R[X]` containing
+$`\Phi_k`, the class of $`X` is a root of $`\Phi_k` ({forward}`Polynomial.isRoot_cyclotomic_mk_X`).
 
-Over any ring, `Polynomial.monic_cyclotomic_comp_X_add_one` and
-`Polynomial.natDegree_cyclotomic_comp_X_add_one` record that the shifted cyclotomic polynomial
-`Φ_n(X + 1)` is monic of degree `φ(n)`, and `Polynomial.cyclotomic_comp_X_add_one_dvd` shows that
-`Φ_m(X + 1)` divides `(1 + X) ^ n - 1` whenever `m ∣ n`. The first two are used for the shifted
-prime-power cyclotomic polynomials in `TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow`. Over a
-commutative `ℚ`-algebra, `Polynomial.isCoprime_cyclotomic` and
-`Polynomial.isCoprime_cyclotomic_comp_X_add_one` show that `Φ_m` and `Φ_n` (and hence `Φ_m(X + 1)`
-and `Φ_n(X + 1)`) are coprime for `m ≠ n`, so over a characteristic-zero domain no nonunit
-polynomial can divide both (`Polynomial.not_dvd_cyclotomic_of_dvd`,
-`Polynomial.not_dvd_cyclotomic_comp_X_add_one_of_dvd`). For a prime `p`,
-`Polynomial.coeff_cyclotomic_prime_comp_X_add_one` gives the coefficients of `Φ_p(X + 1)` as the
-binomial coefficients `p choose (n + 1)`; this is the explicit form behind the Eisenstein property
-of `Φ_p(X + 1)` at `p`, and it computes the Newton polygon of `Φ_p(X + 1)` over a `p`-adic field.
+Over any ring, {forward}`Polynomial.monic_cyclotomic_comp_X_add_one` and
+{forward}`Polynomial.natDegree_cyclotomic_comp_X_add_one` record that the shifted cyclotomic
+polynomial $`\Phi_n(X + 1)` is monic of degree $`\varphi(n)`, and
+{forward}`Polynomial.cyclotomic_comp_X_add_one_dvd` shows that $`\Phi_m(X + 1)` divides
+$`(1 + X)^n - 1` whenever $`m \mid n`. The first two are used for the shifted prime-power cyclotomic
+polynomials in {module -checked}`TauCeti.RingTheory.Polynomial.Cyclotomic.PrimePow`. Over a
+commutative $`\mathbb{Q}`-algebra, {forward}`Polynomial.isCoprime_cyclotomic` and
+{forward}`Polynomial.isCoprime_cyclotomic_comp_X_add_one` show that $`\Phi_m` and $`\Phi_n` (and
+hence $`\Phi_m(X + 1)` and $`\Phi_n(X + 1)`) are coprime for $`m \ne n`, so over a
+characteristic-zero domain no nonunit polynomial can divide both
+({forward}`Polynomial.not_dvd_cyclotomic_of_dvd`,
+{forward}`Polynomial.not_dvd_cyclotomic_comp_X_add_one_of_dvd`). For a prime $`p`,
+{forward}`Polynomial.coeff_cyclotomic_prime_comp_X_add_one` gives the coefficients of
+$`\Phi_p(X + 1)` as the binomial coefficients $`\binom{p}{n + 1}`; this is the explicit form behind
+the Eisenstein property of $`\Phi_p(X + 1)` at $`p`, and it computes the Newton polygon of
+$`\Phi_p(X + 1)` over a $`p`-adic field.
 -/
 
 public section
@@ -74,7 +84,7 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The fourth cyclotomic polynomial is `X ^ 2 + 1`. -/
+/-- The fourth cyclotomic polynomial is $`X^2 + 1`. -/
 @[simp]
 theorem cyclotomic_four (R : Type*) [Ring R] : cyclotomic 4 R = X ^ 2 + 1 := by
   suffices cyclotomic 4 ℤ = X ^ 2 + 1 by
@@ -89,7 +99,7 @@ end TauCeti
 
 namespace Polynomial
 
-/-- The fifth cyclotomic polynomial is `X ^ 4 + X ^ 3 + X ^ 2 + X + 1`. -/
+/-- The fifth cyclotomic polynomial is $`X^4 + X^3 + X^2 + X + 1`. -/
 @[simp]
 theorem cyclotomic_five (R : Type*) [Ring R] : cyclotomic 5 R = X ^ 4 + X ^ 3 + X ^ 2 + X + 1 := by
   have : Fact (Nat.Prime 5) := ⟨Nat.prime_five⟩
@@ -97,7 +107,7 @@ theorem cyclotomic_five (R : Type*) [Ring R] : cyclotomic 5 R = X ^ 4 + X ^ 3 + 
   simp only [Finset.sum_range_succ, Finset.sum_range_zero, pow_zero, pow_one, zero_add]
   abel
 
-/-- The twelfth cyclotomic polynomial is `X ^ 4 - X ^ 2 + 1`. -/
+/-- The twelfth cyclotomic polynomial is $`X^4 - X^2 + 1`. -/
 @[simp]
 theorem cyclotomic_twelve (R : Type*) [Ring R] : cyclotomic 12 R = X ^ 4 - X ^ 2 + 1 := by
   suffices cyclotomic 12 ℤ = X ^ 4 - X ^ 2 + 1 by
@@ -108,7 +118,7 @@ theorem cyclotomic_twelve (R : Type*) [Ring R] : cyclotomic 12 R = X ^ 4 - X ^ 2
   simp only [map_add, map_sub, map_pow, expand_X, map_one]
   ring
 
-/-- The eighteenth cyclotomic polynomial is `X ^ 6 - X ^ 3 + 1`. -/
+/-- The eighteenth cyclotomic polynomial is $`X^6 - X^3 + 1`. -/
 @[simp]
 theorem cyclotomic_eighteen (R : Type*) [Ring R] : cyclotomic 18 R = X ^ 6 - X ^ 3 + 1 := by
   suffices cyclotomic 18 ℤ = X ^ 6 - X ^ 3 + 1 by
@@ -119,7 +129,7 @@ theorem cyclotomic_eighteen (R : Type*) [Ring R] : cyclotomic 18 R = X ^ 6 - X ^
   simp only [map_add, map_sub, map_pow, expand_X, map_one]
   ring
 
-/-- The thirtieth cyclotomic polynomial is `X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1`. -/
+/-- The thirtieth cyclotomic polynomial is $`X^8 + X^7 - X^5 - X^4 - X^3 + X + 1`. -/
 @[simp]
 theorem cyclotomic_thirty (R : Type*) [Ring R] :
     cyclotomic 30 R = X ^ 8 + X ^ 7 - X ^ 5 - X ^ 4 - X ^ 3 + X + 1 := by
@@ -132,8 +142,9 @@ theorem cyclotomic_thirty (R : Type*) [Ring R] :
   simp only [map_add, map_sub, map_pow, expand_X, map_one]
   ring
 
-/-- For odd `m`, `X ^ m + 1` is the product of the cyclotomic polynomials `Φ_{2 d}` over the
-divisors `d` of `m`: these are the divisors of `2 m` that do not divide `m`. -/
+/-- For odd {lean}`m`, $`X^m + 1` is the product of the cyclotomic polynomials $`\Phi_{2 d}` over
+the divisors $`d` of {lean}`m`: these are the divisors of {lean}`2 * m` that do not divide
+{lean}`m`. -/
 theorem _root_.Odd.prod_cyclotomic_two_mul_eq_X_pow_add_one {m : ℕ} (hm : Odd m) (R : Type*)
     [CommRing R] :
     ∏ d ∈ m.divisors, cyclotomic (2 * d) R = X ^ m + 1 := by
@@ -163,9 +174,9 @@ theorem _root_.Odd.prod_cyclotomic_two_mul_eq_X_pow_add_one {m : ℕ} (hm : Odd 
   refine mul_left_cancel₀ hne (key.trans ?_)
   ring
 
-/-- For odd `m`, the alternating sum `∑_{i < m} (-X) ^ i` is the product of the cyclotomic
-polynomials `Φ_{2 d}` over the divisors `d ≠ 1` of `m`: it is `(X ^ m + 1) / (X + 1)`, and
-`X + 1 = Φ₂`. -/
+/-- For odd {lean}`m`, the alternating sum $`\sum_{i < m} (-X)^i` is the product of the cyclotomic
+polynomials $`\Phi_{2 d}` over the divisors $`d \ne 1` of {lean}`m`: it is $`(X^m + 1) / (X + 1)`,
+and $`X + 1 = \Phi_2`. -/
 theorem _root_.Odd.prod_cyclotomic_two_mul_eq_sum_neg_X_pow {m : ℕ} (hm : Odd m) (R : Type*)
     [CommRing R] :
     ∏ d ∈ m.divisors.erase 1, cyclotomic (2 * d) R = ∑ i ∈ Finset.range m, (-X) ^ i := by
@@ -184,7 +195,7 @@ section Ring
 
 variable {R : Type*} [Ring R]
 
-/-- `Φ_n(X + 1)` has degree `φ(n)`. -/
+/-- $`\Phi_n(X + 1)` has degree $`\varphi(n)`. -/
 @[simp]
 theorem natDegree_cyclotomic_comp_X_add_one [Nontrivial R] (n : ℕ) :
     ((cyclotomic n R).comp (X + 1)).natDegree = n.totient := by
@@ -193,13 +204,13 @@ theorem natDegree_cyclotomic_comp_X_add_one [Nontrivial R] (n : ℕ) :
     natDegree_cyclotomic]
   simp
 
-/-- Over a nonzero ring, `Φ_n = 1` exactly when `n = 0`: `Φ₀ = 1`, and `Φ_n` has degree
-`φ(n) ≠ 0` for `n ≠ 0`. -/
+/-- Over a nonzero ring, $`\Phi_n = 1` exactly when $`n = 0`: $`\Phi_0 = 1`, and $`\Phi_n` has
+degree $`\varphi(n) \ne 0` for $`n \ne 0`. -/
 @[simp]
 theorem cyclotomic_eq_one_iff [Nontrivial R] {n : ℕ} : cyclotomic n R = 1 ↔ n = 0 :=
   ⟨fun h ↦ by simpa [h] using (natDegree_cyclotomic n R).symm, fun h ↦ h ▸ cyclotomic_zero R⟩
 
-/-- For `n ≠ 0`, `Φ_n` is a unit only over the zero ring, since it is monic and not `1`. -/
+/-- For $`n \ne 0`, $`\Phi_n` is a unit only over the zero ring, since it is monic and not $`1`. -/
 theorem isUnit_cyclotomic_iff {n : ℕ} (hn : n ≠ 0) :
     IsUnit (cyclotomic n R) ↔ Subsingleton R := by
   refine ⟨fun h ↦ ?_, fun _ ↦ isUnit_of_subsingleton _⟩
@@ -207,7 +218,7 @@ theorem isUnit_cyclotomic_iff {n : ℕ} (hn : n ≠ 0) :
   rw [not_subsingleton_iff_nontrivial] at hR
   exact hn (cyclotomic_eq_one_iff.1 ((cyclotomic.monic n R).isUnit_iff.1 h))
 
-/-- An irreducible cyclotomic polynomial has nonzero order, since `Φ₀ = 1`. -/
+/-- An irreducible cyclotomic polynomial has nonzero order, since $`\Phi_0 = 1`. -/
 theorem ne_zero_of_irreducible_cyclotomic {n : ℕ} (h : Irreducible (cyclotomic n R)) : n ≠ 0 := by
   rintro rfl
   exact h.not_isUnit (cyclotomic_zero R ▸ isUnit_one)
@@ -226,8 +237,8 @@ theorem separable_cyclotomic_of_irreducible {K : Type*} [Field K] {n : ℕ}
   · have : CharZero K := CharP.charP_to_charZero K
     exact h.separable
 
-/-- In characteristic `p`, if `p ∣ n` then `Φ_{n p ^ e} = Φ_n ^ (p ^ e)`. This iterates
-`Polynomial.cyclotomic_mul_prime_dvd_eq_pow`. -/
+/-- In characteristic {lean}`p`, if $`p \mid n` then $`\Phi_{n p^e} = \Phi_n^{p^e}`. This iterates
+{name}`Polynomial.cyclotomic_mul_prime_dvd_eq_pow`. -/
 theorem cyclotomic_mul_prime_pow_eq_pow_of_dvd (R : Type*) [Ring R] {n p : ℕ} [Fact p.Prime]
     [CharP R p] (hpn : p ∣ n) (e : ℕ) : cyclotomic (n * p ^ e) R = cyclotomic n R ^ p ^ e := by
   induction e with
@@ -235,7 +246,7 @@ theorem cyclotomic_mul_prime_pow_eq_pow_of_dvd (R : Type*) [Ring R] {n p : ℕ} 
   | succ e ih =>
     rw [pow_succ, ← mul_assoc, cyclotomic_mul_prime_dvd_eq_pow R (hpn.mul_right _), ih, ← pow_mul]
 
-/-- In characteristic `p`, `Φ_n ^ (p ^ e)` divides `Φ_{n p ^ (e + 1)}`. -/
+/-- In characteristic {lean}`p`, $`\Phi_n^{p^e}` divides $`\Phi_{n p^{e + 1}}`. -/
 theorem cyclotomic_pow_dvd_cyclotomic_mul_prime_pow (R : Type*) [Ring R] {p : ℕ} [hp : Fact p.Prime]
     [CharP R p] (n e : ℕ) : cyclotomic n R ^ p ^ e ∣ cyclotomic (n * p ^ (e + 1)) R := by
   -- `Φ_{n p}` is `Φ_n ^ (p - 1)` or `Φ_n ^ p`, and `Φ_{n p ^ (e + 1)} = Φ_{n p} ^ (p ^ e)`.
@@ -248,8 +259,8 @@ theorem cyclotomic_pow_dvd_cyclotomic_mul_prime_pow (R : Type*) [Ring R] {p : �
     ← pow_mul]
   exact pow_dvd_pow _ (Nat.le_mul_of_pos_left _ (Nat.pos_of_ne_zero hj))
 
-/-- An identity `Φ_m = Φ_n ^ d` over `ℤ / p` gives the congruence `Φ_m ≡ Φ_n ^ d (mod p)` over
-every ring. -/
+/-- An identity $`\Phi_m = \Phi_n^d` over $`\mathbb{Z} / p` gives the congruence
+$`\Phi_m \equiv \Phi_n^d \pmod{p}` over every ring. -/
 theorem C_dvd_cyclotomic_sub_pow_of_zmod_eq {m n d p : ℕ}
     (h : cyclotomic m (ZMod p) = cyclotomic n (ZMod p) ^ d) :
     C (p : R) ∣ cyclotomic m R - cyclotomic n R ^ d := by
@@ -262,12 +273,12 @@ theorem C_dvd_cyclotomic_sub_pow_of_zmod_eq {m n d p : ℕ}
     rw [coeff_sub, ← ZMod.intCast_zmod_eq_zero_iff_dvd, Int.cast_sub, hi, sub_self]
   simpa [Polynomial.map_sub, Polynomial.map_pow] using Polynomial.map_dvd (Int.castRingHom R) hℤ
 
-/-- `Φ_n(X + 1)` is monic. -/
+/-- $`\Phi_n(X + 1)` is monic. -/
 theorem monic_cyclotomic_comp_X_add_one (n : ℕ) : ((cyclotomic n R).comp (X + 1)).Monic := by
   simpa using (cyclotomic.monic n R).comp_X_add_C 1
 
-/-- For a prime `p`, the coefficients of `Φ_p(X + 1)` are the binomial coefficients
-`p choose (n + 1)`. -/
+/-- For a prime {lean}`p`, the coefficients of $`\Phi_p(X + 1)` are the binomial coefficients
+$`\binom{p}{n + 1}`. -/
 @[simp]
 theorem coeff_cyclotomic_prime_comp_X_add_one (p : ℕ) [Fact p.Prime] (n : ℕ) :
     ((cyclotomic p R).comp (X + 1)).coeff n = (p.choose (n + 1) : R) := by
@@ -277,7 +288,7 @@ theorem coeff_cyclotomic_prime_comp_X_add_one (p : ℕ) [Fact p.Prime] (n : ℕ)
   · rfl
   · rw [Nat.choose_eq_zero_of_lt (by omega), Nat.cast_zero]
 
-/-- `Φ_m(X + 1)` divides `(1 + X) ^ n - 1` whenever `m ∣ n`. -/
+/-- $`\Phi_m(X + 1)` divides $`(1 + X)^n - 1` whenever $`m \mid n`. -/
 theorem cyclotomic_comp_X_add_one_dvd {m n : ℕ} (h : m ∣ n) :
     (cyclotomic m R).comp (X + 1) ∣ (1 + X) ^ n - 1 := by
   have hZ : (cyclotomic m ℤ).comp (X + 1) ∣ (1 + X : ℤ[X]) ^ n - 1 := by
@@ -288,7 +299,8 @@ theorem cyclotomic_comp_X_add_one_dvd {m n : ℕ} (h : m ∣ n) :
 
 end Ring
 
-/-- Modulo an ideal of `R[X]` containing `Φ_k`, the class of `X` is a root of `Φ_k`. -/
+/-- Modulo an ideal of $`R[X]` containing $`\Phi_k`, the class of {name}`X` is a root of $`\Phi_k`.
+-/
 theorem isRoot_cyclotomic_mk_X {R : Type*} [CommRing R] {M : Ideal R[X]} {k : ℕ}
     (hk : cyclotomic k R ∈ M) : (cyclotomic k (R[X] ⧸ M)).IsRoot (Ideal.Quotient.mk M X) := by
   -- `Φ_k` over `R[X] / M` is the image of `Φ_k` over `R`; evaluating it at the class of `X` gives
@@ -297,20 +309,20 @@ theorem isRoot_cyclotomic_mk_X {R : Type*} [CommRing R] {M : Ideal R[X]} {k : �
   simpa [Ideal.Quotient.eq_zero_iff_mem.2 hk] using
     eval₂_algebraMap_X (cyclotomic k R) (Ideal.Quotient.mkₐ R M)
 
-/-- Over a commutative `ℚ`-algebra, the cyclotomic polynomials `Φ_m` and `Φ_n` are coprime for
-`m ≠ n`. -/
+/-- Over a commutative $`\mathbb{Q}`-algebra, the cyclotomic polynomials $`\Phi_m` and $`\Phi_n` are
+coprime for $`m \ne n`. -/
 theorem isCoprime_cyclotomic {R : Type*} [CommRing R] [Algebra ℚ R] {m n : ℕ} (h : m ≠ n) :
     IsCoprime (cyclotomic m R) (cyclotomic n R) := by
   simpa using (cyclotomic.isCoprime_rat h).map (mapRingHom (algebraMap ℚ R))
 
-/-- Over a commutative `ℚ`-algebra, the shifted cyclotomic polynomials `Φ_m(X + 1)` and
-`Φ_n(X + 1)` are coprime for `m ≠ n`. -/
+/-- Over a commutative $`\mathbb{Q}`-algebra, the shifted cyclotomic polynomials $`\Phi_m(X + 1)`
+and $`\Phi_n(X + 1)` are coprime for $`m \ne n`. -/
 theorem isCoprime_cyclotomic_comp_X_add_one {R : Type*} [CommRing R] [Algebra ℚ R] {m n : ℕ}
     (h : m ≠ n) : IsCoprime ((cyclotomic m R).comp (X + 1)) ((cyclotomic n R).comp (X + 1)) := by
   simpa using (isCoprime_cyclotomic h).map (compRingHom (X + 1 : R[X]))
 
-/-- Over a characteristic-zero integral domain, a nonunit polynomial dividing `Φ_n` divides no
-`Φ_m` with `m ≠ n`. -/
+/-- Over a characteristic-zero integral domain, a nonunit polynomial dividing $`\Phi_n` divides no
+$`\Phi_m` with $`m \ne n`. -/
 theorem not_dvd_cyclotomic_of_dvd {R : Type*} [CommRing R] [IsDomain R] [CharZero R] {F : R[X]}
     (hFu : ¬ IsUnit F) {m n : ℕ} (hmn : m ≠ n) (hdn : F ∣ cyclotomic n R) :
     ¬ F ∣ cyclotomic m R := by
@@ -328,8 +340,8 @@ theorem not_dvd_cyclotomic_of_dvd {R : Type*} [CommRing R] [IsDomain R] [CharZer
     rw [← hdeg, ← leadingCoeff, ← leadingCoeff_mul, ← hFG, (cyclotomic.monic n R).leadingCoeff]
   exact hFu (eq_C_of_natDegree_eq_zero hdeg ▸ (IsUnit.of_mul_eq_one _ h1).map C)
 
-/-- Over a characteristic-zero integral domain, a nonunit polynomial dividing `Φ_n(X + 1)` divides
-no `Φ_m(X + 1)` with `m ≠ n`. -/
+/-- Over a characteristic-zero integral domain, a nonunit polynomial dividing $`\Phi_n(X + 1)`
+divides no $`\Phi_m(X + 1)` with $`m \ne n`. -/
 theorem not_dvd_cyclotomic_comp_X_add_one_of_dvd {R : Type*} [CommRing R] [IsDomain R]
     [CharZero R] {F : R[X]} (hFu : ¬ IsUnit F) {m n : ℕ} (hmn : m ≠ n)
     (hdn : F ∣ (cyclotomic n R).comp (X + 1)) :

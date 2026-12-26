@@ -10,45 +10,58 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
 
 import TauCeti.RingTheory.Perfectoid.Chart.Invariance
 import TauCeti.RingTheory.Perfectoid.Cyclotomic.Specialization.Kernel
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic divisibility and endomorphism invariance for chart rings
 
-Let `C` be a complete perfectoid nonarchimedean field of residue characteristic `p`, with
-valuation ring `𝒪[C]`, tilt `𝒪[C]♭ = PreTilt 𝒪[C] p`, and `A_inf = W(𝒪[C]♭)`. Fix `ε ∈ 𝒪[C]♭`
-such that `(ε ^ (1 / p))♯` is a primitive `p`-th root of unity, with cyclotomic period
-`μ = [ε] - 1` and shifted period `φ⁻¹(μ)`.
+Let $`C` be a complete perfectoid nonarchimedean field of residue characteristic $`p`, with
+valuation ring $`\mathcal{O}[C]`, tilt
+$`\mathcal{O}[C]^\flat = \operatorname{PreTilt}(\mathcal{O}[C], p)`, and
+$`A_{\inf} = W(\mathcal{O}[C]^\flat)`. Fix $`\varepsilon \in \mathcal{O}[C]^\flat` such that
+$`(\varepsilon^{1/p})^\sharp` is a primitive $`p`-th root of unity, with cyclotomic period
+$`\mu = [\varepsilon] - 1` and shifted period $`\varphi^{-1}(\mu)`.
 
-We show that any endomorphism `g : 𝒪[C]♭ →+* 𝒪[C]♭` fixing `𝔽_{p^f}` pointwise and preserving
-`c.uniformizer.untilt` moves elements `s ∈ c.S` only modulo `c.z * μ`:
-`c.z * μ ∣ WittVector.map g s - s`. For an endomorphism `τ : 𝒪[C] →+* 𝒪[C]` whose induced tilt
-map `PreTilt.map p τ` fixes `𝔽_{p^f}` pointwise and which fixes `θ(c.z)`, both `c.z * μ` and
-`c.z * φ⁻¹(μ) * c.E` divide `WittVector.map (PreTilt.map p τ) s - s` for all `s ∈ c.S`. These
-divisibility bounds provide the Galois-action and `B_dR`-filtration estimates when comparing
-Kummer chart rings with `B_dR`.
+We show that any endomorphism $`g` of $`\mathcal{O}[C]^\flat` fixing $`\mathbb{F}_{p^f}` pointwise
+and preserving the untilt of the uniformizer of $`c` moves elements $`s` of the ring $`S` of $`c`
+only modulo $`z \cdot \mu` (with $`z` the element of $`c`): $`z \cdot \mu \mid W(g)(s) - s` (with
+$`z` the element of $`c`, $`W(g)` the induced map on Witt vectors). For an endomorphism $`\tau` of
+$`\mathcal{O}[C]` whose induced tilt map $`\tau^\flat` ({name}`PreTilt.map` at $`p` and $`\tau`)
+fixes $`\mathbb{F}_{p^f}` pointwise and which fixes $`\theta(z)` (with $`z` the element of $`c`),
+both $`z \cdot \mu` (with $`z` the element of $`c`) and $`z \cdot \varphi^{-1}(\mu) \cdot E` (with
+$`z`, $`E` those of $`c`) divide $`W(\tau^\flat)(s) - s` for all $`s` of the ring $`S` of $`c`.
+These divisibility bounds provide the Galois-action and $`B_{\mathrm{dR}}`-filtration estimates
+when comparing Kummer chart rings with $`B_{\mathrm{dR}}`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.z_mul_mu_dvd_map_sub_of_untilt_eq`:
-  `c.z * μ ∣ WittVector.map g s - s` on `c.S`.
-* `TauCeti.Perfectoid.Chart.z_mul_mu_dvd_map_sub`,
-  `TauCeti.Perfectoid.Chart.z_mul_frobeniusEquiv_symm_mu_mul_E_dvd_map_sub`: both `c.z * μ` and
-  `c.z * φ⁻¹(μ) * c.E` divide `WittVector.map (PreTilt.map p τ) s - s` on `c.S`.
+* {forward}`TauCeti.Perfectoid.Chart.z_mul_mu_dvd_map_sub_of_untilt_eq`:
+  $`z \cdot \mu \mid W(g)(s) - s` (with $`z` the element of $`c`) on the ring $`S` of $`c`.
+* {forward}`TauCeti.Perfectoid.Chart.z_mul_mu_dvd_map_sub`,
+  {forward}`TauCeti.Perfectoid.Chart.z_mul_frobeniusEquiv_symm_mu_mul_E_dvd_map_sub`: both
+  $`z \cdot \mu` (with $`z` the element of $`c`) and $`z \cdot \varphi^{-1}(\mu) \cdot E` (with
+  $`z`, $`E` those of $`c`) divide $`W(\tau^\flat)(s) - s` (with $`\tau^\flat` the tilt map
+  {name}`PreTilt.map` of $`\tau`) on the ring $`S` of $`c`.
 
 ## Provenance
 
-Adapted from `New.Lift.KummerChart.zTau_mul_E_dvd_smul_sub` in
-`src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean` of grh-lean
+Adapted from the source's Kummer chart divisibility lemma for the Galois action in
+[src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean][KummerChartDeRham] of grh-lean
 (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized from `ℂ_p` and the Galois action to arbitrary complete nonarchimedean perfectoid
-fields `C` and arbitrary ring endomorphisms.
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized from $`\mathbb{C}_p` and the Galois action to arbitrary complete nonarchimedean
+perfectoid fields $`C` and arbitrary ring endomorphisms.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006).
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006).
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   §3–§4.
+
+[KummerChartDeRham]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,8 +76,9 @@ variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUlt
   [Fact ¬IsUnit (p : 𝒪[C])] [IsAdicComplete (Ideal.span {(p : 𝒪[C])}) (𝒪[C])]
   {f : ℕ} (c : Chart p 𝒪[C] f)
 
-/-- If an endomorphism `g : 𝒪[C]♭ →+* 𝒪[C]♭` fixes `𝔽_{p^f}` pointwise and preserves the untilt of
-`c.uniformizer`, then `c.z * μ` divides `WittVector.map g s - s` for every `s ∈ c.S`. -/
+/-- If an endomorphism $`g` of $`\mathcal{O}[C]^\flat` fixes $`\mathbb{F}_{p^f}` pointwise and
+preserves the untilt of {lean}`c.uniformizer`, then $`z \cdot \mu` (with $`z` the element of $`c`)
+divides {lean}`WittVector.map g s - s` for every {lean}`s ∈ c.S`. -/
 theorem z_mul_mu_dvd_map_sub_of_untilt_eq (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -80,9 +94,10 @@ theorem z_mul_mu_dvd_map_sub_of_untilt_eq (ε : PreTilt (𝒪[C]) p)
   · rw [c.z_def, map_teichmuller]
     exact PreTilt.teichmuller_mul_mu_dvd_sub_of_untilt_eq ε hε hz
 
-/-- If a ring endomorphism `τ : 𝒪[C] →+* 𝒪[C]` induces a map on the tilt fixing `𝔽_{p^f}` pointwise
-and fixes `θ(c.z)`, then `c.z * μ` divides `WittVector.map (PreTilt.map p τ) s - s` for every
-`s ∈ c.S`. -/
+/-- If a ring endomorphism {lean}`τ : 𝒪[C] →+* 𝒪[C]` induces a map on the tilt fixing
+$`\mathbb{F}_{p^f}` pointwise and fixes $`\theta(z)` (with $`z` the element of $`c`), then
+$`z \cdot \mu` (with $`z` the element of $`c`) divides
+{lean}`WittVector.map (PreTilt.map p τ) s - s` for every {lean}`s ∈ c.S`. -/
 theorem z_mul_mu_dvd_map_sub (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)
@@ -95,9 +110,10 @@ theorem z_mul_mu_dvd_map_sub (ε : PreTilt (𝒪[C]) p)
   rw [PreTilt.untilt_natural]
   simpa [c.fontaineTheta_z] using hz
 
-/-- If a ring endomorphism `τ : 𝒪[C] →+* 𝒪[C]` induces a map on the tilt fixing `𝔽_{p^f}` pointwise
-and fixes `θ(c.z)`, then `c.z * φ⁻¹(μ) * c.E` divides `WittVector.map (PreTilt.map p τ) s - s` for
-every `s ∈ c.S`. -/
+/-- If a ring endomorphism {lean}`τ : 𝒪[C] →+* 𝒪[C]` induces a map on the tilt fixing
+$`\mathbb{F}_{p^f}` pointwise and fixes $`\theta(z)` (with $`z` the element of $`c`), then
+$`z \cdot \varphi^{-1}(\mu) \cdot E` (with $`z`, $`E` those of $`c`) divides
+{lean}`WittVector.map (PreTilt.map p τ) s - s` for every {lean}`s ∈ c.S`. -/
 theorem z_mul_frobeniusEquiv_symm_mu_mul_E_dvd_map_sub (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p)

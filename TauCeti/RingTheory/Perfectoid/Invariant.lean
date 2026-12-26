@@ -13,57 +13,64 @@ import Mathlib.Algebra.CharP.Subring
 import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.GroupTheory.Coset.Basic
 import TauCeti.RingTheory.Perfect.Action
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariants of perfectoid Tate rings under finite groups
 
-Let a finite group `G` act on a complete Hausdorff Tate ring `A` by continuous ring automorphisms,
-and let `Aᴳ` be the fixed subring with the subspace topology, a complete Tate ring
-(`TauCeti.Huber.isTateRing_fixedPoints`). When `A` is perfectoid, so is `Aᴳ`, with no condition
-on the order of `G`. This file proves the parts of that theorem that do not need tilting:
+Let a finite group $`G` act on a complete Hausdorff Tate ring $`A` by continuous ring automorphisms,
+and let $`A^G` be the fixed subring with the subspace topology, a complete Tate ring
+({name}`TauCeti.Huber.isTateRing_fixedPoints`). When $`A` is perfectoid, so is $`A^G`, with no
+condition on the order of $`G`. This file proves the parts of that theorem that do not need tilting:
 
-* **An invariant pseudouniformiser with `ϖ ^ p ∣ p`.** If `u ∈ A°` is a pseudouniformiser with
-  `u ^ p ^ (n + 1) ∣ p` in `A°` and `|G| ≤ p ^ n`, then the orbit product `N(u) = ∏ g, g • u` is
-  an invariant pseudouniformiser whose `p`-th power divides `p` in `(Aᴳ)°`
-  (`TauCeti.Perfectoid.exists_isPseudoUniformizer_fixedPoints_pow_dvd_natCast`). Indeed
-  `N(u) ^ p ^ (n + 1)` divides `p ^ |G|`, hence `p ^ p ^ n`, so `(p / N(u) ^ p) ^ p ^ n` is
-  power-bounded, and `A°` is integrally closed in `A`. In a perfectoid ring the `p ^ n`-th roots of
-  a pseudouniformiser supply `u`.
-* **Descent along a subgroup of index prime to `p`.** If `H ≤ G` has index `m` prime to `p` and
-  `Aᴴ` is perfectoid, then so is `Aᴳ`
-  (`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_index`). The invariant
-  pseudouniformiser handles the divisibility condition and uniformity descends from `Aᴴ`. For
-  Frobenius, write `x ∈ (Aᴳ)°` as `y ^ p + p z` in `(Aᴴ)°` and apply the relative trace
-  `T(a) = ∑ q : G ⧸ H, q.out • a`, which takes `Aᴴ` to `Aᴳ`: `m x = ∑ (q.out • y) ^ p + p T(z)`,
-  and `∑ (q.out • y) ^ p ≡ T(y) ^ p` modulo `p`. Since `m` is a unit modulo `p`, `x` is a `p`-th
-  power modulo `ϖ ^ p` in `(Aᴳ)°`. Taking `H` a Sylow `p`-subgroup, `Aᴳ` is perfectoid as soon as
-  `Aᴾ` is (`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_sylow`); taking `H = ⊥`, `Aᴳ`
-  is perfectoid when `p` does not divide `|G|`
-  (`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_card`).
-* **Characteristic `p`.** There, perfectoid means perfect, and a `p`-th root of an invariant
-  element is invariant, so `Aᴳ` is perfectoid for every finite `G`
-  (`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_charP`).
+* *An invariant pseudouniformiser with $`\varpi^p \mid p`.* If $`u \in A^\circ` is a
+  pseudouniformiser with $`u^{p^{n + 1}} \mid p` in $`A^\circ` and $`|G| \le p^n`, then the orbit
+  product $`N(u) = \prod_{g} g \cdot u` is an invariant pseudouniformiser whose $`p`-th power
+  divides $`p` in $`(A^G)^\circ`
+  ({forward}`TauCeti.Perfectoid.exists_isPseudoUniformizer_fixedPoints_pow_dvd_natCast`). Indeed
+  $`N(u)^{p^{n + 1}}` divides $`p^{|G|}`, hence $`p^{p^n}`, so $`(p / N(u)^p)^{p^n}` is
+  power-bounded, and $`A^\circ` is integrally closed in $`A`. In a perfectoid ring the $`p^n`-th
+  roots of a pseudouniformiser supply $`u`.
+* *Descent along a subgroup of index prime to $`p`.* If $`H \le G` has index $`m` prime to $`p` and
+  $`A^H` is perfectoid, then so is $`A^G`
+  ({forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_index`). The invariant
+  pseudouniformiser handles the divisibility condition and uniformity descends from $`A^H`. For
+  Frobenius, write $`x \in (A^G)^\circ` as $`y^p + p z` in $`(A^H)^\circ` and apply the relative
+  trace $`T(a) = \sum_{q \in G / H} \operatorname{out}(q) \cdot a`, which takes $`A^H` to $`A^G`:
+  $`m x = \sum (\operatorname{out}(q) \cdot y)^p + p T(z)`, and
+  $`\sum (\operatorname{out}(q) \cdot y)^p \equiv T(y)^p` modulo $`p`. Since $`m` is a unit modulo
+  $`p`, $`x` is a $`p`-th power modulo $`\varpi^p` in $`(A^G)^\circ`. Taking $`H` a Sylow
+  $`p`-subgroup, $`A^G` is perfectoid as soon as $`A^P` is
+  ({forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_sylow`); taking $`H = \bot`,
+  $`A^G` is perfectoid when $`p` does not divide $`|G|`
+  ({forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_card`).
+* *Characteristic $`p`.* There, perfectoid means perfect, and a $`p`-th root of an invariant
+  element is invariant, so $`A^G` is perfectoid for every finite $`G`
+  ({forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_charP`).
 
-The remaining case, a `p`-group acting on a perfectoid ring of mixed characteristic, needs the
+The remaining case, a $`p`-group acting on a perfectoid ring of mixed characteristic, needs the
 tilt.
 
 ## Main results
 
-* `TauCeti.Perfectoid.exists_isPseudoUniformizer_fixedPoints_pow_dvd_natCast`: an invariant
-  pseudouniformiser `ϖ ∈ (Aᴳ)°` with `ϖ ^ p ∣ p`, for any finite `G`.
-* `TauCeti.Perfectoid.exists_dvd_sub_pow_fixedPoints_of_not_dvd_index`: Frobenius surjectivity
-  descends from `(Aᴴ)° ⧸ p` to `(Aᴳ)° ⧸ ϖ ^ p` along a subgroup of index prime to `p`.
-* `TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_index`,
-  `TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_sylow`,
-  `TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_card`,
-  `TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_charP`: cases in which `Aᴳ` is a
-  perfectoid Tate ring.
+* {forward}`TauCeti.Perfectoid.exists_isPseudoUniformizer_fixedPoints_pow_dvd_natCast`: an invariant
+  pseudouniformiser $`\varpi \in (A^G)^\circ` with $`\varpi^p \mid p`, for any finite $`G`.
+* {forward}`TauCeti.Perfectoid.exists_dvd_sub_pow_fixedPoints_of_not_dvd_index`: Frobenius
+  surjectivity descends from $`(A^H)^\circ / p` to $`(A^G)^\circ / \varpi^p` along a subgroup of
+  index prime to $`p`.
+* {forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_index`,
+  {forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_sylow`,
+  {forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_not_dvd_card`,
+  {forward}`TauCeti.Perfectoid.IsPerfectoidTateRing.fixedPoints_of_charP`: cases in which $`A^G` is
+  a perfectoid Tate ring.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory, II: imperfect period rings*,
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory, II: imperfect period rings_,
   Theorem 3.3.26: invariants of a perfectoid ring under a finite group are perfectoid.
-* D. Hansen, *Quotients of adic spaces by finite groups*, Math. Res. Lett. 28 (2021),
+* D. Hansen, _Quotients of adic spaces by finite groups_, Math. Res. Lett. 28 (2021),
   Theorems 3.5 and 3.6.
 -/
 
@@ -78,10 +85,11 @@ section Topological
 variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [IsTateRing A]
   {G : Type*} [Group G] [Finite G] [MulSemiringAction G A] [ContinuousConstSMul G A]
 
-/-- **An invariant pseudouniformiser whose `p`-th power divides `p`.** Let `u ∈ A°` be a
-pseudouniformiser with `u ^ p ^ (n + 1) ∣ p` in `A°`, for some `n` with `|G| ≤ p ^ n`. Then `Aᴳ`
-has a pseudouniformiser `ϖ ∈ (Aᴳ)°`, namely the orbit product `∏ g, g • u`, with `ϖ ^ p ∣ p` in
-`(Aᴳ)°`. No hypothesis is made on the order of `G`. -/
+/-- *An invariant pseudouniformiser whose {lean}`p`-th power divides {lean}`p`.* Let
+$`u \in A^\circ` be a pseudouniformiser with $`u^{p^{n + 1}} \mid p` in $`A^\circ`, for some
+{lean}`n` with $`|G| \le p^n`. Then $`A^G` has a pseudouniformiser $`\varpi \in (A^G)^\circ`, namely
+the orbit product $`\prod_{g} g \cdot u`, with $`\varpi^p \mid p` in $`(A^G)^\circ`. No hypothesis
+is made on the order of {lean}`G`. -/
 theorem exists_isPseudoUniformizer_fixedPoints_pow_dvd_natCast {p : ℕ}
     {u : powerBoundedSubring A} (hu : IsPseudoUniformizer (u : A)) {n : ℕ}
     (hn : Nat.card G ≤ p ^ n) (hdvd : u ^ p ^ (n + 1) ∣ (p : powerBoundedSubring A)) :
@@ -130,9 +138,9 @@ variable {A : Type*} [CommRing A] [TopologicalSpace A] [IsTopologicalRing A] [Is
 
 omit [Finite G] in
 /-- The relative trace computation behind
-`TauCeti.Perfectoid.exists_dvd_sub_pow_fixedPoints_of_not_dvd_index`: if `X ∈ Aᴳ` is
-`Y ^ p + p Z` with `Y` and `Z` power-bounded, then `[G : H] X ≡ T(Y) ^ p` modulo `p A°`, where
-`T(Y) = ∑ q : G ⧸ H, q.out • Y`. -/
+{forward}`TauCeti.Perfectoid.exists_dvd_sub_pow_fixedPoints_of_not_dvd_index`: if $`X \in A^G` is
+$`Y^p + p Z` with {lean}`Y` and {lean}`Z` power-bounded, then $`[G : H] X \equiv T(Y)^p` modulo
+$`p A^\circ`, where $`T(Y) = \sum_{q \in G / H} \operatorname{out}(q) \cdot Y`. -/
 private theorem exists_natCast_index_mul_sub_pow_eq {p : ℕ} (hp : p.Prime) (H : Subgroup G)
     [Fintype (G ⧸ H)] {X Y Z : A} (hX : ∀ g : G, g • X = X) (hY : IsPowerBounded Y)
     (hZ : IsPowerBounded Z) (hXYZ : X = Y ^ p + p * Z) :
@@ -156,12 +164,14 @@ private theorem exists_natCast_index_mul_sub_pow_eq {p : ℕ} (hp : p.Prime) (H 
   rw [Finset.sum_add_distrib, ← Finset.mul_sum]
   linear_combination -hE'
 
-/-- **Frobenius surjectivity descends along a subgroup of index prime to `p`.** Let `H ≤ G` be a
-subgroup whose index is prime to the prime `p`, such that every element of `(Aᴴ)°` is a `p`-th
-power modulo `p`. Let `ϖ ∈ (Aᴳ)°` be a unit of `A` with `ϖ ^ p ∣ p` in `(Aᴳ)°`. Then every
-element of `(Aᴳ)°` is a `p`-th power modulo `ϖ ^ p`. If `x = y ^ p + p z` in `(Aᴴ)°`, a `p`-th
-root of `x` modulo `ϖ ^ p` is `c T(y)`, where `T(y) = ∑ q : G ⧸ H, q.out • y` is the relative
-trace and `c` inverts the index modulo `p`. -/
+/-- *Frobenius surjectivity descends along a subgroup of index prime to {lean}`p`.* Let $`H \le G`
+be a subgroup whose index is prime to the prime {lean}`p`, such that every element of $`(A^H)^\circ`
+is a {lean}`p`-th power modulo {lean}`p`. Let $`\varpi \in (A^G)^\circ` be a unit of {lean}`A` with
+$`\varpi^p \mid p` in $`(A^G)^\circ`. Then every element of $`(A^G)^\circ` is a {lean}`p`-th power
+modulo $`\varpi^p`. If $`x = y^p + p z` in $`(A^H)^\circ`, a {lean}`p`-th root of {lean}`x` modulo
+$`\varpi^p` is $`c \, T(y)`, where $`T(y) = \sum_{q \in G / H} \operatorname{out}(q) \cdot y` is the
+relative trace and $`c` inverts the index modulo {lean}`p`.
+-/
 theorem exists_dvd_sub_pow_fixedPoints_of_not_dvd_index {p : ℕ} [hp : Fact p.Prime]
     {H : Subgroup G} (hH : ¬p ∣ H.index)
     (hfrob : ∀ x : powerBoundedSubring (FixedPoints.subring A H),
@@ -214,15 +224,16 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [UniformSpace A] [IsU
   [IsTopologicalRing A] [IsTateRing A] [CompleteSpace A] [T2Space A]
   {G : Type*} [Group G] [Finite G] [MulSemiringAction G A] [ContinuousConstSMul G A]
 
-/-- The inclusion `(Aᴴ)° → A°` of power-bounded subrings. -/
+/-- The inclusion $`(A^H)^\circ \to A^\circ` of power-bounded subrings. -/
 private def powerBoundedSubringInclusion (H : Subgroup G) :
     powerBoundedSubring (FixedPoints.subring A H) →+* powerBoundedSubring A :=
   ((FixedPoints.subring A H).subtype.comp (powerBoundedSubring _).subtype).codRestrict _
     fun x ↦ mem_powerBoundedSubring.mpr (mem_powerBoundedSubring_fixedPoints.mp x.property)
 
-/-- **Invariants under a subgroup of index prime to `p`.** Let a finite group `G` act on a complete
-Hausdorff Tate ring `A` by continuous ring automorphisms, and let `H ≤ G` be a subgroup whose index
-is prime to `p`. If the fixed subring `Aᴴ` is a perfectoid Tate ring, then so is `Aᴳ`. -/
+/-- *Invariants under a subgroup of index prime to {lean}`p`.* Let a finite group {lean}`G` act on a
+complete Hausdorff Tate ring {lean}`A` by continuous ring automorphisms, and let $`H \le G` be a
+subgroup whose index is prime to {lean}`p`. If the fixed subring $`A^H` is a perfectoid Tate ring,
+then so is $`A^G`. -/
 theorem IsPerfectoidTateRing.fixedPoints_of_not_dvd_index (H : Subgroup G) (hH : ¬p ∣ H.index)
     [IsPerfectoidTateRing p (FixedPoints.subring A H)] :
     IsPerfectoidTateRing p (FixedPoints.subring A G) := by
@@ -249,15 +260,15 @@ theorem IsPerfectoidTateRing.fixedPoints_of_not_dvd_index (H : Subgroup G) (hH :
     IsPerfectoidTateRing.exists_natCast_dvd_sub_pow
     (hϖ.isUnit.map (FixedPoints.subring A G).subtype) hϖp
 
-/-- **Reduction to a Sylow subgroup.** If the fixed subring `Aᴾ` of a Sylow `p`-subgroup `P` of
-`G` is a perfectoid Tate ring, then so is `Aᴳ`. -/
+/-- *Reduction to a Sylow subgroup.* If the fixed subring $`A^P` of a Sylow {lean}`p`-subgroup
+{lean}`P` of {lean}`G` is a perfectoid Tate ring, then so is $`A^G`. -/
 theorem IsPerfectoidTateRing.fixedPoints_of_sylow (P : Sylow p G)
     [IsPerfectoidTateRing p (FixedPoints.subring A (P : Subgroup G))] :
     IsPerfectoidTateRing p (FixedPoints.subring A G) :=
   fixedPoints_of_not_dvd_index (P : Subgroup G) P.not_dvd_index
 
-/-- **Invariants under a group of order prime to `p`.** If `A` is a perfectoid Tate ring and `p`
-does not divide the order of `G`, then `Aᴳ` is a perfectoid Tate ring. -/
+/-- *Invariants under a group of order prime to {lean}`p`.* If {lean}`A` is a perfectoid Tate ring
+and {lean}`p` does not divide the order of {lean}`G`, then $`A^G` is a perfectoid Tate ring. -/
 theorem IsPerfectoidTateRing.fixedPoints_of_not_dvd_card [IsPerfectoidTateRing p A]
     (hG : ¬p ∣ Nat.card G) : IsPerfectoidTateRing p (FixedPoints.subring A G) := by
   -- The trivial subgroup fixes everything, so its fixed subring is `A`.
@@ -267,9 +278,9 @@ theorem IsPerfectoidTateRing.fixedPoints_of_not_dvd_card [IsPerfectoidTateRing p
     continuous_subtypeVal
   exact fixedPoints_of_not_dvd_index ⊥ (by rwa [Subgroup.index_bot])
 
-/-- **Invariants in characteristic `p`.** A perfectoid Tate ring of characteristic `p` is perfect,
-and the `p`-th root of an invariant element is invariant, so for every finite group `G` the fixed
-subring `Aᴳ` is a perfectoid Tate ring. -/
+/-- *Invariants in characteristic {lean}`p`.* A perfectoid Tate ring of characteristic {lean}`p` is
+perfect, and the {lean}`p`-th root of an invariant element is invariant, so for every finite group
+{lean}`G` the fixed subring $`A^G` is a perfectoid Tate ring. -/
 theorem IsPerfectoidTateRing.fixedPoints_of_charP [CharP A p] [IsPerfectoidTateRing p A] :
     IsPerfectoidTateRing p (FixedPoints.subring A G) := by
   have := IsPerfectoidTateRing.perfectRing (p := p) (R := A)

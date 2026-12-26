@@ -11,72 +11,84 @@ import TauCeti.RingTheory.Ideal.MinimalPrime.Basic
 import TauCeti.RingTheory.Localization.FractionRing
 import TauCeti.Algebra.MonoidAlgebra.Units
 import Mathlib.Topology.Algebra.Group.Neighborhood
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The field components of a Novikov total quotient do not depend on the splitting
 
-Let `N : H →+ ℝ` be a period homomorphism. A splitting `e : H ≃+ F × T` whose second factor lies
-in the period kernel and whose period map `splitPeriod N e` on `F` is injective identifies
-`Nov(R, H, N)` with `Nov(R[T], F, N|F)` (`TauCeti.NovikovSeries.splitRingEquiv`). When `R[T]` is
-reduced with finitely many minimal primes, it embeds a total ring of fractions `Q` of
-`Nov(R, H, N)` into the product, over the minimal primes `𝔭` of `R[T]`, of the Novikov fields
-`Nov(Frac(R[T] ⧸ 𝔭), F, N|F)` (`TauCeti.NovikovSeries.splitFractionReduction`). The orders of these
-Novikov fields give the period topology of the total quotient, in which torsion is cutoff
-continuous. This file proves that these orders, and so that topology, do not depend on the
-splitting.
+Let $`N`, an additive homomorphism from $`H` to $`\mathbb{R}`, be a period homomorphism. A splitting
+$`e : H \simeq_{+} F \times T` whose second factor lies in the period kernel and whose period map
+$`\operatorname{splitPeriod}(N, e)` on $`F` is injective identifies $`\operatorname{Nov}(R, H, N)`
+with $`\operatorname{Nov}(R[T], F, N|F)` ({name}`TauCeti.NovikovSeries.splitRingEquiv`). When
+$`R[T]` is reduced with finitely many minimal primes, it embeds a total ring of fractions $`Q` of
+$`\operatorname{Nov}(R, H, N)` into the product, over the minimal primes $`\mathfrak{p}` of $`R[T]`,
+of the Novikov fields $`\operatorname{Nov}(\operatorname{Frac}(R[T] / \mathfrak{p}), F, N|F)`
+({name}`TauCeti.NovikovSeries.splitFractionReduction`). The orders of these Novikov fields give the
+period topology of the total quotient, in which torsion is cutoff continuous. This file proves that
+these orders, and so that topology, do not depend on the splitting.
 
-For two such splittings `e : H ≃+ F × T` and `e' : H ≃+ F' × T'`, both second factors are the
-period kernel, so `e' ∘ e⁻¹` sends `(x, t)` to `(β x, φ x + α t)`
-(`TauCeti.NovikovSeries.apply_symm_eq_splitBaseEquiv_splitShift_add_splitKernelEquiv`):
-`α : T ≃+ T'` (`TauCeti.NovikovSeries.splitKernelEquiv`) and `β : F ≃+ F'`
-(`TauCeti.NovikovSeries.splitBaseEquiv`) are additive equivalences, `β` preserves periods
-(`TauCeti.NovikovSeries.splitPeriod_splitBaseEquiv`), and `φ : F →+ T'`
-(`TauCeti.NovikovSeries.splitShift`) is a homomorphism. The two splittings of a series therefore
-differ by the relabelling `α` of the coefficients in the group ring, the relabelling `β` of the
-exponents and the multiplication of the coefficient at `x` by the unit `e^{φ x}` of `R[T']`
-(`TauCeti.NovikovSeries.coeff_splitRingEquiv_splitBaseEquiv`).
+For two such splittings $`e : H \simeq_{+} F \times T` and $`e' : H \simeq_{+} F' \times T'`, both
+second factors are the period kernel, so $`e' \circ e^{-1}` sends $`(x, t)` to
+$`(\beta x, \varphi x + \alpha t)`
+({forward}`TauCeti.NovikovSeries.apply_symm_eq_splitBaseEquiv_splitShift_add_splitKernelEquiv`):
+$`\alpha : T \simeq_{+} T'` ({forward}`TauCeti.NovikovSeries.splitKernelEquiv`) and
+$`\beta : F \simeq_{+} F'` ({forward}`TauCeti.NovikovSeries.splitBaseEquiv`) are additive
+equivalences, $`\beta` preserves periods
+({forward}`TauCeti.NovikovSeries.splitPeriod_splitBaseEquiv`), and $`\varphi`, an additive
+homomorphism from $`F` to $`T'`, ({forward}`TauCeti.NovikovSeries.splitShift`) is a homomorphism.
+The two splittings of a series therefore differ by the relabelling $`\alpha` of the coefficients in
+the group ring, the relabelling $`\beta` of the exponents and the multiplication of the coefficient
+at $`x` by the unit $`e^{\varphi x}` of $`R[T']`
+({forward}`TauCeti.NovikovSeries.coeff_splitRingEquiv_splitBaseEquiv`).
 
-Through the ring isomorphism `R[T] ≃ R[T']` induced by `α`, the minimal primes of `R[T']`
-correspond to those of `R[T]` (`TauCeti.NovikovSeries.splitMinimalPrimesEquiv`), with isomorphic
-residue fields (`TauCeti.NovikovSeries.splitResidueEquiv`). For each minimal prime `𝔭'` of `R[T']`
-the comparison `TauCeti.NovikovSeries.splitComparison` from the Novikov field of the corresponding
-minimal prime of `R[T]` to that of `𝔭'` relabels the coefficients and the exponents and twists by
-the units `e^{φ x}`. It carries the component of the first embedding to the component of the
-second, on series (`TauCeti.NovikovSeries.minimalPrimeReduction_splitRingEquiv`) and on the whole
-total ring of fractions (`TauCeti.NovikovSeries.splitFractionReduction_eq_splitComparison`). Since
-it preserves the period filtrations exactly
-(`TauCeti.NovikovSeries.splitComparison_mem_periodFiltration_iff`), the two splittings give
+Through the ring isomorphism $`R[T] \simeq R[T']` induced by $`\alpha`, the minimal primes of
+$`R[T']` correspond to those of $`R[T]` ({forward}`TauCeti.NovikovSeries.splitMinimalPrimesEquiv`),
+with isomorphic residue fields ({forward}`TauCeti.NovikovSeries.splitResidueEquiv`). For each
+minimal prime $`\mathfrak{p}'` of $`R[T']` the comparison
+{forward}`TauCeti.NovikovSeries.splitComparison` from the Novikov field of the corresponding minimal
+prime of $`R[T]` to that of $`\mathfrak{p}'` relabels the coefficients and the exponents and twists
+by the units $`e^{\varphi x}`. It carries the component of the first embedding to the component of
+the second, on series ({forward}`TauCeti.NovikovSeries.minimalPrimeReduction_splitRingEquiv`) and on
+the whole total ring of fractions
+({forward}`TauCeti.NovikovSeries.splitFractionReduction_eq_splitComparison`). Since it preserves the
+period filtrations exactly
+({forward}`TauCeti.NovikovSeries.splitComparison_mem_periodFiltration_iff`), the two splittings give
 
 * the same period filtration on each component
-  (`TauCeti.NovikovSeries.splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv`),
-  the same order (`TauCeti.NovikovSeries.order_splitFractionReduction_splitMinimalPrimesEquiv`) and
-  the same zero components
-  (`TauCeti.NovikovSeries.splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv`);
+  ({forward}`TauCeti.NovikovSeries.splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv`),
+  the same order
+  ({forward}`TauCeti.NovikovSeries.order_splitFractionReduction_splitMinimalPrimesEquiv`) and the
+  same zero components
+  ({forward}`TauCeti.NovikovSeries.splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv`);
 * the same topology on the total ring of fractions
-  (`TauCeti.NovikovSeries.induced_splitFractionReduction`).
+  ({forward}`TauCeti.NovikovSeries.induced_splitFractionReduction`).
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.splitKernelEquiv`, `TauCeti.NovikovSeries.splitBaseEquiv`,
-  `TauCeti.NovikovSeries.splitShift`: the components of the change of splitting.
-* `TauCeti.NovikovSeries.splitMinimalPrimesEquiv`: the bijection of the minimal primes of the two
-  kernel group rings.
-* `TauCeti.NovikovSeries.splitComparison`: the comparison of the corresponding Novikov fields.
+* {forward}`TauCeti.NovikovSeries.splitKernelEquiv`,
+  {forward}`TauCeti.NovikovSeries.splitBaseEquiv`, {forward}`TauCeti.NovikovSeries.splitShift`: the
+  components of the change of splitting.
+* {forward}`TauCeti.NovikovSeries.splitMinimalPrimesEquiv`: the bijection of the minimal primes of
+  the two kernel group rings.
+* {forward}`TauCeti.NovikovSeries.splitComparison`: the comparison of the corresponding Novikov
+  fields.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.splitFractionReduction_eq_splitComparison`: the components of the two
-  embeddings correspond under the comparison.
-* `TauCeti.NovikovSeries.splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv`,
-  `TauCeti.NovikovSeries.order_splitFractionReduction_splitMinimalPrimesEquiv`,
-  `TauCeti.NovikovSeries.splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv`: the period
-  filtrations, orders and zero components do not depend on the splitting.
-* `TauCeti.NovikovSeries.induced_splitFractionReduction`: the topology induced on the total ring of
-  fractions does not depend on the splitting.
+* {forward}`TauCeti.NovikovSeries.splitFractionReduction_eq_splitComparison`: the components of the
+  two embeddings correspond under the comparison.
+* {forward}`TauCeti.NovikovSeries.splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv`,
+  {forward}`TauCeti.NovikovSeries.order_splitFractionReduction_splitMinimalPrimesEquiv`,
+  {forward}`TauCeti.NovikovSeries.splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv`: the
+  period filtrations, orders and zero components do not depend on the splitting.
+* {forward}`TauCeti.NovikovSeries.induced_splitFractionReduction`: the topology induced on the total
+  ring of fractions does not depend on the splitting.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   §2.1 (the field components of the total ring of fractions of a Novikov ring, their embeddings
   into Novikov rings over fields and the order of Definition 2.6).
 -/
@@ -101,13 +113,13 @@ variable {H F T F' T' : Type*} [AddCommGroup H] [AddCommGroup F] [AddCommGroup T
   (hinj : Injective (splitPeriod N e)) (hinj' : Injective (splitPeriod N e'))
 
 include hN hN' hinj' in
-/-- If both second factors lie in the period kernel and the period map on `F'` is injective, then
-`e'` sends the second factor of `e` into its own second factor. -/
+/-- If both second factors lie in the period kernel and the period map on {lean}`F'` is injective,
+then {lean}`e'` sends the second factor of {lean}`e` into its own second factor. -/
 theorem fst_apply_symm_zero (t : T) : (e' (e.symm (0, t))).1 = 0 :=
   hinj' <| by rw [← apply_eq_splitPeriod hN', hN, map_zero]
 
 include hN hN' hinj' in
-/-- Going from the second factor of `e` to that of `e'` and back is the identity. -/
+/-- Going from the second factor of {lean}`e` to that of {lean}`e'` and back is the identity. -/
 private theorem snd_apply_symm_zero_snd_apply_symm_zero (t : T) :
     (e (e'.symm (0, (e' (e.symm (0, t))).2))).2 = t := by
   have h : e' (e.symm (0, t)) = (0, (e' (e.symm (0, t))).2) :=
@@ -116,7 +128,7 @@ private theorem snd_apply_symm_zero_snd_apply_symm_zero (t : T) :
   simp
 
 include hN hN' hinj in
-/-- Going from the first factor of `e` to that of `e'` and back is the identity. -/
+/-- Going from the first factor of {lean}`e` to that of {lean}`e'` and back is the identity. -/
 private theorem fst_apply_symm_fst_apply_symm (x : F) :
     (e (e'.symm ((e' (e.symm (x, 0))).1, 0))).1 = x := by
   have h : ((e' (e.symm (x, 0))).1, (0 : T')) =
@@ -125,8 +137,8 @@ private theorem fst_apply_symm_fst_apply_symm (x : F) :
   rw [h, map_sub, map_sub]
   simp [fst_apply_symm_zero hN' hN hinj]
 
-/-- The identification `α : T ≃+ T'` of the second factors of two splittings whose second factors
-are the period kernel: `e' (e⁻¹ (0, t)) = (0, α t)`. -/
+/-- The identification $`\alpha : T \simeq_{+} T'` of the second factors of two splittings whose
+second factors are the period kernel: $`e' (e^{-1} (0, t)) = (0, \alpha t)`. -/
 def splitKernelEquiv : T ≃+ T' where
   toFun t := (e' (e.symm (0, t))).2
   invFun t' := (e (e'.symm (0, t'))).2
@@ -146,8 +158,8 @@ theorem splitKernelEquiv_symm_apply (t' : T') :
     (splitKernelEquiv hN hN' hinj hinj').symm t' = (e (e'.symm (0, t'))).2 :=
   (rfl)
 
-/-- The identification `β : F ≃+ F'` of the first factors of two splittings whose second factors
-are the period kernel: the first component of `e' (e⁻¹ (x, 0))`. -/
+/-- The identification $`\beta : F \simeq_{+} F'` of the first factors of two splittings whose
+second factors are the period kernel: the first component of $`e' (e^{-1} (x, 0))`. -/
 def splitBaseEquiv : F ≃+ F' where
   toFun x := (e' (e.symm (x, 0))).1
   invFun x' := (e (e'.symm (x', 0))).1
@@ -166,13 +178,15 @@ theorem splitBaseEquiv_symm_apply (x' : F') :
     (splitBaseEquiv hN hN' hinj hinj').symm x' = (e (e'.symm (x', 0))).1 :=
   (rfl)
 
-/-- The **period of the identification of the first factors**: `β` preserves periods. -/
+/-- The *period of the identification of the first factors*: $`\beta` preserves periods. -/
 theorem splitPeriod_splitBaseEquiv (x : F) :
     splitPeriod N e' (splitBaseEquiv hN hN' hinj hinj' x) = splitPeriod N e x := by
   rw [splitBaseEquiv_apply, ← apply_eq_splitPeriod hN', splitPeriod_apply]
 
 variable (e e') in
-/-- The shift `φ : F →+ T'` between two splittings: the second component of `e' (e⁻¹ (x, 0))`. -/
+/-- The shift $`\varphi`, an additive homomorphism from $`F` to $`T'`, between two splittings: the
+second component of $`e' (e^{-1} (x, 0))`.
+-/
 def splitShift : F →+ T' :=
   (AddMonoidHom.snd F' T').comp
     ((e'.toAddMonoidHom.comp e.symm.toAddMonoidHom).comp (AddMonoidHom.inl F T))
@@ -181,7 +195,7 @@ def splitShift : F →+ T' :=
 theorem splitShift_apply (x : F) : splitShift e e' x = (e' (e.symm (x, 0))).2 :=
   (rfl)
 
-/-- **The change of splitting**: `e' (e⁻¹ (x, t)) = (β x, φ x + α t)`. -/
+/-- *The change of splitting*: $`e' (e^{-1} (x, t)) = (\beta x, \varphi x + \alpha t)`. -/
 theorem apply_symm_eq_splitBaseEquiv_splitShift_add_splitKernelEquiv (x : F) (t : T) :
     e' (e.symm (x, t)) =
       (splitBaseEquiv hN hN' hinj hinj' x,
@@ -190,7 +204,8 @@ theorem apply_symm_eq_splitBaseEquiv_splitShift_add_splitKernelEquiv (x : F) (t 
   rw [h, map_add, map_add]
   ext <;> simp [fst_apply_symm_zero hN hN' hinj', splitBaseEquiv_apply]
 
-/-- **The inverse change of splitting**: `e'⁻¹ (β x, t') = e⁻¹ (x, α⁻¹ (t' - φ x))`. -/
+/-- *The inverse change of splitting*:
+$`e'^{-1}(\beta x, t') = e^{-1}(x, \alpha^{-1}(t' - \varphi x))`. -/
 private theorem symm_apply_splitBaseEquiv (x : F) (t' : T') :
     e'.symm (splitBaseEquiv hN hN' hinj hinj' x, t') =
       e.symm (x, (splitKernelEquiv hN hN' hinj hinj').symm (t' - splitShift e e' x)) := by
@@ -210,8 +225,9 @@ variable {R H F T F' T' : Type*} [CommRing R] [AddCommGroup H] [AddCommGroup F] 
   (hN : ∀ t, N (e.symm (0, t)) = 0) (hN' : ∀ t, N (e'.symm (0, t)) = 0)
   (hinj : Injective (splitPeriod N e)) (hinj' : Injective (splitPeriod N e'))
 
-/-- **The two splittings of a series.** The coefficient at `β x` of the second splitting is the
-coefficient at `x` of the first one, relabelled along `α` and multiplied by `e^{φ x}`. -/
+/-- *The two splittings of a series.* The coefficient at $`\beta x` of the second splitting is the
+coefficient at {lean}`x` of the first one, relabelled along $`\alpha` and multiplied by
+$`e^{\varphi x}`. -/
 theorem coeff_splitRingEquiv_splitBaseEquiv (a : NovikovSeries R H N) (x : F) :
     (splitRingEquiv e' hN' a).coeff (splitBaseEquiv hN hN' hinj hinj' x) =
       AddMonoidAlgebra.mapDomainRingEquiv R (splitKernelEquiv hN hN' hinj hinj')
@@ -222,14 +238,14 @@ theorem coeff_splitRingEquiv_splitBaseEquiv (a : NovikovSeries R H N) (x : F) :
     AddMonoidAlgebra.coeff_mapDomainRingEquiv, Finsupp.equivMapDomain_apply, mul_one,
     AddEquiv.coe_toEquiv_symm, symm_apply_splitBaseEquiv hN hN' hinj hinj', sub_eq_add_neg]
 
-/-- The ring isomorphism `R[T] ≃+* R[T']` induced by `α`. -/
+/-- The ring isomorphism $`R[T] \simeq_{+*} R[T']` induced by $`\alpha`. -/
 abbrev splitKernelRingEquiv :
     AddMonoidAlgebra R T ≃+* AddMonoidAlgebra R T' :=
   AddMonoidAlgebra.mapDomainRingEquiv R (splitKernelEquiv hN hN' hinj hinj')
 
-/-- The **minimal primes of the two kernel group rings** correspond: a minimal prime `𝔭'` of
-`R[T']` pulls back along the isomorphism `R[T] ≃+* R[T']` induced by `α` to a minimal prime of
-`R[T]`. -/
+/-- The *minimal primes of the two kernel group rings* correspond: a minimal prime $`\mathfrak{p}'`
+of $`R[T']` pulls back along the isomorphism $`R[T] \simeq_{+*} R[T']` induced by $`\alpha` to a
+minimal prime of $`R[T]`. -/
 def splitMinimalPrimesEquiv :
     minimalPrimes (AddMonoidAlgebra R T') ≃ minimalPrimes (AddMonoidAlgebra R T) :=
   (minimalPrimes.equivOfRingEquiv (splitKernelRingEquiv hN hN' hinj hinj')).symm
@@ -253,7 +269,7 @@ def splitResidueEquiv (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
       FractionRing (AddMonoidAlgebra R T' ⧸ 𝔭'.val) :=
   (splitKernelRingEquiv hN hN' hinj hinj').fractionRingQuotientComap 𝔭'.val
 
-/-- The isomorphism of residue fields reduces `α`. -/
+/-- The isomorphism of residue fields reduces $`\alpha`. -/
 @[simp]
 theorem splitResidueEquiv_algebraMap_mk (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
     (c : AddMonoidAlgebra R T) :
@@ -262,8 +278,8 @@ theorem splitResidueEquiv_algebraMap_mk (𝔭' : minimalPrimes (AddMonoidAlgebra
       algebraMap _ _ (Ideal.Quotient.mk 𝔭'.val (splitKernelRingEquiv hN hN' hinj hinj' c)) :=
   RingEquiv.fractionRingQuotientComap_algebraMap_mk _ _ c
 
-/-- The character `x' ↦ e^{φ (β⁻¹ x')}` of `F'` in the residue field of a minimal prime of
-`R[T']`, by which the comparison of Novikov fields twists. -/
+/-- The character $`x' \mapsto e^{\varphi(\beta^{-1} x')}` of {lean}`F'` in the residue field of a
+minimal prime of $`R[T']`, by which the comparison of Novikov fields twists. -/
 private def splitShiftCharacter (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
     Multiplicative F' →* FractionRing (AddMonoidAlgebra R T' ⧸ 𝔭'.val) :=
   ((algebraMap _ (FractionRing (AddMonoidAlgebra R T' ⧸ 𝔭'.val))).toMonoidHom.comp
@@ -278,9 +294,9 @@ private theorem splitShiftCharacter_ofAdd (𝔭' : minimalPrimes (AddMonoidAlgeb
         (Ideal.Quotient.mk 𝔭'.val (AddMonoidAlgebra.single (splitShift e e' x) 1)) := by
   simp [splitShiftCharacter]
 
-/-- The **comparison of the Novikov fields** of corresponding minimal primes `𝔭` of `R[T]` and
-`𝔭'` of `R[T']`: relabel the coefficients along the isomorphism of residue fields and the exponents
-along `β`, and multiply the coefficient at `β x` by `e^{φ x}`. -/
+/-- The *comparison of the Novikov fields* of corresponding minimal primes $`\mathfrak{p}` of
+$`R[T]` and {lean}`𝔭'` of $`R[T']`: relabel the coefficients along the isomorphism of residue fields
+and the exponents along $`\beta`, and multiply the coefficient at $`\beta x` by $`e^{\varphi x}`. -/
 def splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
     NovikovSeries
         (FractionRing (AddMonoidAlgebra R T ⧸ (splitMinimalPrimesEquiv hN hN' hinj hinj' 𝔭').val))
@@ -292,8 +308,8 @@ def splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
       ⟨1, one_pos, fun x => by
         simp only [AddEquiv.coe_toAddMonoidHom, splitPeriod_splitBaseEquiv, one_mul]⟩)
 
-/-- The coefficient at `β x` of the comparison is `e^{φ x}` times the image of the coefficient at
-`x`. -/
+/-- The coefficient at $`\beta x` of the comparison is $`e^{\varphi x}` times the image of the
+coefficient at {lean}`x`. -/
 @[simp]
 theorem coeff_splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
     (b : NovikovSeries
@@ -307,8 +323,8 @@ theorem coeff_splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
   exact coeff_map_of_injective _ (splitBaseEquiv hN hN' hinj hinj').toAddMonoidHom _
     (splitBaseEquiv hN hN' hinj hinj').injective b x
 
-/-- **The comparison preserves the period filtrations exactly**: the comparison of `b` vanishes
-below the period `C` exactly when `b` does. -/
+/-- *The comparison preserves the period filtrations exactly*: the comparison of {lean}`b` vanishes
+below the period {lean}`C` exactly when {lean}`b` does. -/
 theorem splitComparison_mem_periodFiltration_iff (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
     {b : NovikovSeries
       (FractionRing (AddMonoidAlgebra R T ⧸ (splitMinimalPrimesEquiv hN hN' hinj hinj' 𝔭').val))
@@ -329,7 +345,7 @@ theorem splitComparison_mem_periodFiltration_iff (𝔭' : minimalPrimes (AddMono
     rw [splitPeriod_splitBaseEquiv] at hx'
     rw [coeff_splitComparison, h x hx', map_zero, mul_zero]
 
-/-- The comparison vanishes exactly at `0`. -/
+/-- The comparison vanishes exactly at $`0`. -/
 theorem splitComparison_eq_zero_iff (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
     {b : NovikovSeries
       (FractionRing (AddMonoidAlgebra R T ⧸ (splitMinimalPrimesEquiv hN hN' hinj hinj' 𝔭').val))
@@ -339,7 +355,7 @@ theorem splitComparison_eq_zero_iff (𝔭' : minimalPrimes (AddMonoidAlgebra R T
   exact (splitComparison_mem_periodFiltration_iff hN hN' hinj hinj' 𝔭').1
     (h ▸ (periodFiltration _ _ C).zero_mem)
 
-/-- **The comparison preserves orders.** -/
+/-- *The comparison preserves orders.* -/
 @[simp]
 theorem order_splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T'))
     (b : NovikovSeries
@@ -363,7 +379,7 @@ theorem isInducing_splitComparison (𝔭' : minimalPrimes (AddMonoidAlgebra R T'
   ext C b
   exact (splitComparison_mem_periodFiltration_iff hN hN' hinj hinj' 𝔭').symm
 
-/-- **The components of the two splittings of a series correspond**: the component at `𝔭'` of
+/-- *The components of the two splittings of a series correspond*: the component at {lean}`𝔭'` of
 the reduction of the second splitting is the comparison of the component at the corresponding
 minimal prime of the reduction of the first one. -/
 theorem minimalPrimeReduction_splitRingEquiv (a : NovikovSeries R H N)
@@ -391,7 +407,7 @@ variable {R H F T F' T' : Type*} [CommRing R] [AddCommGroup H] [AddCommGroup F] 
   (Q : Type*) [CommRing Q] [Algebra (NovikovSeries R H N) Q]
   [IsFractionRing (NovikovSeries R H N) Q]
 
-/-- **The field components of the two splittings correspond**: the component at `𝔭'` of the
+/-- *The field components of the two splittings correspond*: the component at {lean}`𝔭'` of the
 embedding of the total ring of fractions through the second splitting is the comparison of the
 component at the corresponding minimal prime of the embedding through the first one. -/
 theorem splitFractionReduction_eq_splitComparison (q : Q)
@@ -408,7 +424,7 @@ theorem splitFractionReduction_eq_splitComparison (q : Q)
       simp [minimalPrimeReduction_splitRingEquiv hN hN' hinj hinj']
   exact RingHom.congr_fun h q
 
-/-- **The period filtration of each field component does not depend on the splitting.** -/
+/-- *The period filtration of each field component does not depend on the splitting.* -/
 theorem splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv (q : Q)
     (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) {C : ℝ} :
     splitFractionReduction hN' hfin' hinj' Q q 𝔭' ∈ periodFiltration _ (splitPeriod N e') C ↔
@@ -417,7 +433,7 @@ theorem splitFractionReduction_mem_periodFiltration_iff_splitMinimalPrimesEquiv 
   rw [splitFractionReduction_eq_splitComparison hN hN' hfin hfin' hinj hinj',
     splitComparison_mem_periodFiltration_iff]
 
-/-- **The order of each field component does not depend on the splitting.** -/
+/-- *The order of each field component does not depend on the splitting.* -/
 theorem order_splitFractionReduction_splitMinimalPrimesEquiv (q : Q)
     (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
     (splitFractionReduction hN' hfin' hinj' Q q 𝔭').order =
@@ -425,7 +441,7 @@ theorem order_splitFractionReduction_splitMinimalPrimesEquiv (q : Q)
         (splitMinimalPrimesEquiv hN hN' hinj hinj' 𝔭')).order := by
   rw [splitFractionReduction_eq_splitComparison hN hN' hfin hfin' hinj hinj', order_splitComparison]
 
-/-- **The vanishing components do not depend on the splitting.** -/
+/-- *The vanishing components do not depend on the splitting.* -/
 theorem splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv (q : Q)
     (𝔭' : minimalPrimes (AddMonoidAlgebra R T')) :
     splitFractionReduction hN' hfin' hinj' Q q 𝔭' = 0 ↔
@@ -434,7 +450,7 @@ theorem splitFractionReduction_eq_zero_iff_splitMinimalPrimesEquiv (q : Q)
   rw [splitFractionReduction_eq_splitComparison hN hN' hfin hfin' hinj hinj',
     splitComparison_eq_zero_iff]
 
-/-- **The period topology of the total ring of fractions does not depend on the splitting**: the
+/-- *The period topology of the total ring of fractions does not depend on the splitting*: the
 topologies induced by the embeddings into the products of Novikov fields agree. -/
 theorem induced_splitFractionReduction :
     TopologicalSpace.induced (splitFractionReduction hN' hfin' hinj' Q) inferInstance =

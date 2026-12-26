@@ -7,60 +7,73 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.Integral.Torsion
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Maps of integral perfectoid rings and `A_inf`
+# Maps of integral perfectoid rings and $`A_{\mathrm{inf}}`
 
-Let `f : A →+* B` be a ring homomorphism between nonzero integral perfectoid rings
-(`TauCeti.Perfectoid.IsIntegralPerfectoid`), with tilts `A♭ = PreTilt A p`, `B♭ = PreTilt B p`,
-the induced map of tilts `f♭ = PreTilt.map p f` and the induced map
-`A_inf(f) = W(f♭) : W(A♭) → W(B♭)`. This file shows how `A_inf(f)` interacts with Fontaine's maps
-`θ_A : W(A♭) → A` and `θ_B : W(B♭) → B`.
+Let $`f \colon A \to B` be a ring homomorphism between nonzero integral perfectoid rings
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`), with tilts $`A^\flat =` {name}`PreTilt` $`A`
+$`p`, $`B^\flat =` {name}`PreTilt` $`B` $`p`, the induced map of tilts $`f^\flat =`
+{name}`PreTilt.map` $`p` $`f` and the induced map
+$`A_{\mathrm{inf}}(f) = W(f^\flat) \colon W(A^\flat) \to W(B^\flat)`. This file shows how
+$`A_{\mathrm{inf}}(f)` interacts with Fontaine's maps $`\theta_A \colon W(A^\flat) \to A` and
+$`\theta_B \colon W(B^\flat) \to B`.
 
-* **Generators of `ker θ`.** For every `f`, `W(f♭)` carries a generator `ξ` of `ker θ_A` to a
-  generator of `ker θ_B`: `W(f♭) ξ` lies in `ker θ_B` by naturality of `θ`, and it is distinguished
-  because `ξ` is, and the distinguished elements of `ker θ_B` are its generators. Hence `W(f♭)` maps
-  `ker θ_A` onto a generating set of `ker θ_B`.
-* **Surjections.** Now let `f` be surjective. Choose a generator `ξ` of `ker θ_A`; then `ξ₀♯` and
-  `(f♭ ξ₀)♯` are unit multiples of `p`, `A♭` is `ξ₀`-adically complete and `B♭` is
-  `f♭ ξ₀`-adically separated. Modulo `f♭ ξ₀`, every element of `B♭` is congruent to the image of an
-  element of `A♭`, because `B♭ ⧸ (f♭ ξ₀) ≅ B ⧸ p` is a quotient of `A ⧸ p ≅ A♭ ⧸ ξ₀`. By
-  completeness, `f♭` and hence `W(f♭)` are surjective. Then `W(f♭)` maps `ker θ_A` onto `ker θ_B`,
-  and `W(A♭)` surjects onto the fibre product `W(B♭) ×_B A`. For `a : A♭` with `a♯` a unit
-  multiple of `p`, also `[a] W(A♭)` surjects onto `[f♭ a] W(B♭) ×_{p B} p A`: the defect of a
-  first lift lies in `B[p]`, which is the sharp of `B♭[f♭ a]` (`PreTilt.torsionByEquiv`).
-* **The kernel of `A_inf(f)`.** Let `K = ker W(f♭)`. Then `θ_A` maps `K` onto `ker f`, and
-  `K ∩ ker θ_A = (ker θ_A) K`, because `W(f♭) ξ` is a nonzerodivisor of `W(B♭)`. Together, `θ_A`
-  induces an isomorphism `K ⧸ ξ K ≅ ker f`.
+* *Generators of $`\ker \theta`.* For every $`f`, $`W(f^\flat)` carries a generator $`\xi` of
+  $`\ker \theta_A` to a generator of $`\ker \theta_B`: $`W(f^\flat)(\xi)` lies in $`\ker \theta_B`
+  by naturality of $`\theta`, and it is distinguished because $`\xi` is, and the distinguished
+  elements of $`\ker \theta_B` are its generators. Hence $`W(f^\flat)` maps $`\ker \theta_A` onto a
+  generating set of $`\ker \theta_B`.
+* *Surjections.* Now let $`f` be surjective. Choose a generator $`\xi` of $`\ker \theta_A`; then
+  $`\xi_0^\sharp` and $`(f^\flat(\xi_0))^\sharp` are unit multiples of $`p`, $`A^\flat` is
+  $`\xi_0`-adically complete and $`B^\flat` is $`f^\flat(\xi_0)`-adically separated. Modulo
+  $`f^\flat(\xi_0)`, every element of $`B^\flat` is congruent to the image of an element of
+  $`A^\flat`, because $`B^\flat / (f^\flat(\xi_0)) \cong B / p` is a quotient of
+  $`A / p \cong A^\flat / \xi_0`. By completeness, $`f^\flat` and hence $`W(f^\flat)` are
+  surjective. Then $`W(f^\flat)` maps $`\ker \theta_A` onto $`\ker \theta_B`, and $`W(A^\flat)`
+  surjects onto the fibre product $`W(B^\flat) \times_B A`. For $`a \in A^\flat` with $`a^\sharp` a
+  unit multiple of $`p`, also $`[a]\, W(A^\flat)` surjects onto
+  $`[f^\flat(a)]\, W(B^\flat) \times_{p B} p A`: the defect of a first lift lies in $`B[p]`, which
+  is the sharp of $`B^\flat[f^\flat(a)]` ({name}`PreTilt.torsionByEquiv`).
+* *The kernel of $`A_{\mathrm{inf}}(f)`.* Let $`K = \ker W(f^\flat)`. Then $`\theta_A` maps $`K`
+  onto $`\ker f`, and $`K \cap \ker \theta_A = (\ker \theta_A) K`, because $`W(f^\flat)(\xi)` is a
+  nonzerodivisor of $`W(B^\flat)`. Together, $`\theta_A` induces an isomorphism
+  $`K / \xi K \cong \ker f`.
 
 These are the identities used to show that fibre products of integral perfectoid rings along a
 surjection are integral perfectoid.
 
-When `f` is a ring isomorphism, `A_inf(f)` is an isomorphism carrying `ker θ_A` onto `ker θ_B`
-(`WittVector.map_mapEquiv_ker_fontaineTheta`); so integral perfectoidness is invariant under ring
-isomorphisms, with no assumption on `B`.
+When $`f` is a ring isomorphism, $`A_{\mathrm{inf}}(f)` is an isomorphism carrying $`\ker \theta_A`
+onto $`\ker \theta_B` ({name}`WittVector.map_mapEquiv_ker_fontaineTheta`); so integral
+perfectoidness is invariant under ring isomorphisms, with no assumption on $`B`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.of_ringEquiv`: a ring isomorphic to an integral
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_ringEquiv`: a ring isomorphic to an integral
   perfectoid ring is integral perfectoid.
-* `WittVector.ker_fontaineTheta_eq_span_map`: `W(f♭)` carries a generator of `ker θ_A` to a
-  generator of `ker θ_B`.
-* `WittVector.map_ker_fontaineTheta`: the ideal generated by `W(f♭) (ker θ_A)` is `ker θ_B`.
-* `PreTilt.map_surjective`: for surjective `f`, the map of tilts `f♭` is surjective; so is
-  `W(f♭)`, by `WittVector.map_surjective`.
-* `WittVector.exists_map_eq_and_fontaineTheta_eq`: for surjective `f`, `W(A♭)` surjects onto the
-  fibre product `W(B♭) ×_B A`.
-* `WittVector.exists_map_teichmuller_mul_eq_and_fontaineTheta_eq`: for surjective `f` and
-  `a : A♭` with `a♯` a unit multiple of `p`, `[a] W(A♭)` surjects onto the fibre product
-  `[f♭ a] W(B♭) ×_{p B} p A`.
-* `WittVector.map_fontaineTheta_ker_map`: for surjective `f`, `θ_A (ker W(f♭)) = ker f`.
-* `WittVector.ker_map_inf_ker_fontaineTheta`: `ker W(f♭) ∩ ker θ_A = (ker θ_A) (ker W(f♭))`.
+* {forward}`WittVector.ker_fontaineTheta_eq_span_map`: $`W(f^\flat)` carries a generator of
+  $`\ker \theta_A` to a generator of $`\ker \theta_B`.
+* {forward}`WittVector.map_ker_fontaineTheta`: the ideal generated by $`W(f^\flat)(\ker \theta_A)`
+  is $`\ker \theta_B`.
+* {forward}`PreTilt.map_surjective`: for surjective $`f`, the map of tilts $`f^\flat` is surjective;
+  so is $`W(f^\flat)`, by {name}`WittVector.map_surjective`.
+* {forward}`WittVector.exists_map_eq_and_fontaineTheta_eq`: for surjective $`f`, $`W(A^\flat)`
+  surjects onto the fibre product $`W(B^\flat) \times_B A`.
+* {forward}`WittVector.exists_map_teichmuller_mul_eq_and_fontaineTheta_eq`: for surjective $`f` and
+  $`a \in A^\flat` with $`a^\sharp` a unit multiple of $`p`, $`[a]\, W(A^\flat)` surjects onto the
+  fibre product $`[f^\flat(a)]\, W(B^\flat) \times_{p B} p A`.
+* {forward}`WittVector.map_fontaineTheta_ker_map`: for surjective $`f`,
+  $`\theta_A(\ker W(f^\flat)) = \ker f`.
+* {forward}`WittVector.ker_map_inf_ker_fontaineTheta`:
+  $`\ker W(f^\flat) \cap \ker \theta_A = (\ker \theta_A)(\ker W(f^\flat))`.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, Proposition 2.1.4 and its proof.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Remark 3.11.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, Proposition 2.1.4 and its proof.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Remark 3.11.
 -/
 
 public section
@@ -71,10 +84,11 @@ section RingEquiv
 
 variable {p : ℕ} [Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B]
 
-/-- **Integral perfectoid rings are invariant under ring isomorphisms.** If `e : A ≃+* B` and `A` is
-integral perfectoid, so is `B`: `e` carries an adic element `π` of `A` to one of `B`, and the
-isomorphism `W(A♭) ≃+* W(B♭)` induced by `e` carries `ker θ_A` onto `ker θ_B`, by naturality of
-Fontaine's map (`WittVector.map_mapEquiv_ker_fontaineTheta`). -/
+/-- *Integral perfectoid rings are invariant under ring isomorphisms.* If {lean}`e : A ≃+* B` and
+{lean}`A` is integral perfectoid, so is {lean}`B`: {lean}`e` carries an adic element $`\pi` of
+{lean}`A` to one of {lean}`B`, and the isomorphism $`W(A^\flat) \simeq_{+*} W(B^\flat)` induced by
+{lean}`e` carries $`\ker \theta_A` onto $`\ker \theta_B`, by naturality of Fontaine's map
+({name}`WittVector.map_mapEquiv_ker_fontaineTheta`). -/
 theorem TauCeti.Perfectoid.IsIntegralPerfectoid.of_ringEquiv [IsIntegralPerfectoid p A]
     (e : A ≃+* B) : IsIntegralPerfectoid p B where
   exists_adic_element := by
@@ -103,9 +117,9 @@ variable {p : ℕ} [Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B]
 
 namespace WittVector
 
-/-- **`A_inf(f)` preserves generators of `ker θ`.** For a ring homomorphism `f : A →+* B` of
-nonzero integral perfectoid rings and a generator `g` of `ker θ_A`, the image `W(f♭) g` generates
-`ker θ_B`. -/
+/-- *$`A_{\mathrm{inf}}(f)` preserves generators of $`\ker \theta`.* For a ring homomorphism
+{lean}`f : A →+* B` of nonzero integral perfectoid rings and a generator {lean}`g` of
+$`\ker \theta_A`, the image $`W(f^\flat)(g)` generates $`\ker \theta_B`. -/
 theorem ker_fontaineTheta_eq_span_map (f : A →+* B) {g : WittVector p (PreTilt A p)}
     (hg : RingHom.ker (fontaineTheta A p) = span {g}) :
     RingHom.ker (fontaineTheta B p) = span {map (PreTilt.map p f) g} := by
@@ -114,11 +128,12 @@ theorem ker_fontaineTheta_eq_span_map (f : A →+* B) {g : WittVector p (PreTilt
     ((IsIntegralPerfectoid.isDistinguished_of_ker_fontaineTheta_eq_span hg).map _)
   rw [RingHom.mem_ker, theta_natural, RingHom.mem_ker.mp hgk, map_zero]
 
-/-- **`A_inf(f)` maps `ker θ_A` to generators of `ker θ_B`.** For a ring homomorphism
-`f : A →+* B` of nonzero integral perfectoid rings, the ideal generated by the image of `ker θ_A`
-under `W(f♭)` is `ker θ_B`. When `f` is surjective, so is `W(f♭)` (`PreTilt.map_surjective`), and
-then `W(f♭)` maps `ker θ_A` onto `ker θ_B` (`Ideal.mem_map_iff_of_surjective`;
-Česnavičius–Scholze, *Purity for flat cohomology*, (2.1.4.1)). -/
+/-- *$`A_{\mathrm{inf}}(f)` maps $`\ker \theta_A` to generators of $`\ker \theta_B`.* For a ring
+homomorphism {lean}`f : A →+* B` of nonzero integral perfectoid rings, the ideal generated by the
+image of $`\ker \theta_A` under $`W(f^\flat)` is $`\ker \theta_B`. When {lean}`f` is surjective, so
+is $`W(f^\flat)` ({forward}`PreTilt.map_surjective`), and then $`W(f^\flat)` maps $`\ker \theta_A`
+onto $`\ker \theta_B` ({name}`Ideal.mem_map_iff_of_surjective`; Česnavičius–Scholze, _Purity for
+flat cohomology_, (2.1.4.1)). -/
 theorem map_ker_fontaineTheta (f : A →+* B) :
     (RingHom.ker (fontaineTheta A p)).map (map (PreTilt.map p f)) =
       RingHom.ker (fontaineTheta B p) := by
@@ -126,10 +141,11 @@ theorem map_ker_fontaineTheta (f : A →+* B) :
     IsIntegralPerfectoid.exists_isDistinguished_ker_fontaineTheta_eq_span (p := p) (A := A)
   rw [hg, map_span, Set.image_singleton, ker_fontaineTheta_eq_span_map f hg]
 
-/-- **The kernel of `A_inf(f)` meets `ker θ_A` in `(ker θ_A) (ker A_inf(f))`.** For a ring
-homomorphism `f : A →+* B` of nonzero integral perfectoid rings, if `ξ y` lies in the kernel of
-`W(f♭)` for a generator `ξ` of `ker θ_A`, then so does `y`, because `W(f♭) ξ` generates `ker θ_B`
-and is therefore a nonzerodivisor of `W(B♭)`. -/
+/-- *The kernel of $`A_{\mathrm{inf}}(f)` meets $`\ker \theta_A` in
+$`(\ker \theta_A)(\ker A_{\mathrm{inf}}(f))`.* For a ring homomorphism {lean}`f : A →+* B` of
+nonzero integral perfectoid rings, if $`\xi y` lies in the kernel of $`W(f^\flat)` for a generator
+$`\xi` of $`\ker \theta_A`, then so does $`y`, because $`W(f^\flat)(\xi)` generates $`\ker \theta_B`
+and is therefore a nonzerodivisor of $`W(B^\flat)`. -/
 theorem ker_map_inf_ker_fontaineTheta (f : A →+* B) :
     RingHom.ker (map (PreTilt.map p f)) ⊓ RingHom.ker (fontaineTheta A p) =
       RingHom.ker (fontaineTheta A p) * RingHom.ker (map (PreTilt.map p f)) := by
@@ -151,10 +167,11 @@ end WittVector
 
 namespace PreTilt
 
-/-- **The tilt of a surjection of integral perfectoid rings is surjective.** If `f : A →+* B` is
+/-- *The tilt of a surjection of integral perfectoid rings is surjective.* If {lean}`f : A →+* B` is
 a surjective ring homomorphism of nonzero integral perfectoid rings, then the induced map of tilts
-`f♭ : A♭ → B♭` is surjective (Česnavičius–Scholze, *Purity for flat cohomology*, proof of
-Proposition 2.1.4). Consequently `W(f♭)` is surjective, by `WittVector.map_surjective`. -/
+$`f^\flat \colon A^\flat \to B^\flat` is surjective (Česnavičius–Scholze, _Purity for flat
+cohomology_, proof of Proposition 2.1.4). Consequently $`W(f^\flat)` is surjective, by
+{name}`WittVector.map_surjective`. -/
 theorem map_surjective {f : A →+* B} (hf : Function.Surjective f) :
     Function.Surjective (map p f) := by
   obtain ⟨g, -, hg⟩ :=
@@ -187,10 +204,10 @@ end PreTilt
 
 namespace WittVector
 
-/-- **`A_inf(A)` surjects onto the fibre product `A_inf(B) ×_B A`** for a surjection
-`f : A →+* B` of nonzero integral perfectoid rings (Česnavičius–Scholze, *Purity for flat
-cohomology*, (2.1.4.1)): if `θ_B w = f a`, then some `v : W(A♭)` has `W(f♭) v = w` and
-`θ_A v = a`. -/
+/-- *$`A_{\mathrm{inf}}(A)` surjects onto the fibre product $`A_{\mathrm{inf}}(B) \times_B A`* for a
+surjection {lean}`f : A →+* B` of nonzero integral perfectoid rings (Česnavičius–Scholze, *Purity
+for flat cohomology*, (2.1.4.1)): if $`\theta_B w = f a`, then some $`v \in W(A^\flat)` has
+$`W(f^\flat)(v) = w` and $`\theta_A v = a`. -/
 theorem exists_map_eq_and_fontaineTheta_eq {f : A →+* B} (hf : Function.Surjective f)
     {w : WittVector p (PreTilt B p)} {a : A} (h : fontaineTheta B p w = f a) :
     ∃ v, map (PreTilt.map p f) v = w ∧ fontaineTheta A p v = a := by
@@ -204,10 +221,11 @@ theorem exists_map_eq_and_fontaineTheta_eq {f : A →+* B} (hf : Function.Surjec
   refine ⟨v - k, by rw [map_sub, hkv, sub_sub_cancel], ?_⟩
   rw [map_sub, RingHom.mem_ker.mp hk, sub_zero]
 
-/-- **`θ_A` maps the kernel of `A_inf(f)` onto `ker f`** for a surjection `f : A →+* B` of
-nonzero integral perfectoid rings. With `WittVector.ker_map_inf_ker_fontaineTheta`, this says that
-`θ_A` induces `ker W(f♭) ⧸ ξ ker W(f♭) ≅ ker f` for a generator `ξ` of `ker θ_A`
-(Česnavičius–Scholze, *Purity for flat cohomology*, Proposition 2.1.4). -/
+/-- *$`\theta_A` maps the kernel of $`A_{\mathrm{inf}}(f)` onto $`\ker f`* for a surjection
+{lean}`f : A →+* B` of nonzero integral perfectoid rings. With
+{name}`WittVector.ker_map_inf_ker_fontaineTheta`, this says that $`\theta_A` induces
+$`\ker W(f^\flat) / \xi \ker W(f^\flat) \cong \ker f` for a generator $`\xi` of $`\ker \theta_A`
+(Česnavičius–Scholze, _Purity for flat cohomology_, Proposition 2.1.4). -/
 theorem map_fontaineTheta_ker_map {f : A →+* B} (hf : Function.Surjective f) :
     (RingHom.ker (map (PreTilt.map p f))).map (fontaineTheta A p) = RingHom.ker f := by
   refine le_antisymm (map_le_iff_le_comap.mpr fun x hx ↦ ?_) fun a ha ↦ ?_
@@ -216,14 +234,16 @@ theorem map_fontaineTheta_ker_map {f : A →+* B} (hf : Function.Surjective f) :
       (w := (0 : WittVector p (PreTilt B p))) (by rw [map_zero, RingHom.mem_ker.mp ha])
     exact mem_map_of_mem _ (RingHom.mem_ker.mpr hv)
 
-/-- **`[p♭] A_inf(A)` surjects onto `[f♭ p♭] A_inf(B) ×_{p B} p A`** for a surjection
-`f : A →+* B` of nonzero integral perfectoid rings and an element `a` of `A♭` whose sharp is a unit
-multiple of `p` (Česnavičius–Scholze, *Purity for flat cohomology*, proof of Proposition 2.1.4):
-if `θ_B ([f♭ a] w') = f (p y)`, then some `w : W(A♭)` has `W(f♭) ([a] w) = [f♭ a] w'` and
-`θ_A ([a] w) = p y`.
+/-- *$`[p^\flat]\, A_{\mathrm{inf}}(A)` surjects onto
+$`[f^\flat(p^\flat)]\, A_{\mathrm{inf}}(B) \times_{p B} p A`* for a surjection {lean}`f : A →+* B`
+of nonzero integral perfectoid rings and an element {lean}`a` of $`A^\flat` whose sharp is a unit
+multiple of {lean}`p` (Česnavičius–Scholze, _Purity for flat cohomology_, proof of Proposition
+2.1.4): if $`\theta_B([f^\flat(a)]\, w') = f(p y)`, then some $`w \in W(A^\flat)` has
+$`W(f^\flat)([a]\, w) = [f^\flat(a)]\, w'` and $`\theta_A ([a] w) = p y`.
 
-With `y = -1` this lifts every element `p + [f♭ a] w'` of `ker θ_B` to the element `p + [a] w` of
-`ker θ_A`, which is distinguished, hence a generator of `ker θ_A`. -/
+With $`y = -1` this lifts every element $`p + [f^\flat(a)]\, w'` of $`\ker \theta_B` to the element
+$`p + [a]\, w` of $`\ker \theta_A`, which is distinguished, hence a generator of $`\ker \theta_A`.
+-/
 theorem exists_map_teichmuller_mul_eq_and_fontaineTheta_eq {f : A →+* B}
     (hf : Function.Surjective f) {a : PreTilt A p} (ha : Associated a.untilt (p : A))
     {w' : WittVector p (PreTilt B p)} {y : A}

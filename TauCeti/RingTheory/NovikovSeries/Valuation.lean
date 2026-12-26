@@ -9,29 +9,34 @@ public import Mathlib.RingTheory.Valuation.ExtendToLocalization
 public import Mathlib.RingTheory.Localization.FractionRing
 public import TauCeti.RingTheory.NovikovSeries.LeadingTerm
 public import TauCeti.RingTheory.NovikovSeries.Topology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The period valuation and its extension to fractions
 
-When the group ring has no zero divisors, the least period of a nonzero Novikov
-series is additive under multiplication. It therefore defines a valuation, with
-values in `WithZero (Multiplicative ℝ)`: a nonzero series of order `c` has value
-`ofAdd (-c)`. Zero has value zero, independently of the convention `order 0 = 0`.
-No injectivity or discreteness assumption on the period homomorphism is needed;
-in particular, finite ties in a period fiber are retained.
+When the group ring has no zero divisors, the least period of a nonzero Novikov series is additive
+under multiplication. It therefore defines a valuation, with values in
+{lean}`WithZero (Multiplicative ℝ)`: a nonzero series of order $`c` has value
+$`\operatorname{ofAdd}(-c)`. Zero has value zero, independently of the convention
+$`\operatorname{order}(0) = 0`. No injectivity or discreteness assumption on the period homomorphism
+is needed; in particular, finite ties in a period fiber are retained.
 
-`periodValuation_le_iff` identifies its closed balls with the existing period
-filtration. `fractionValuation` extends it to any fraction ring, and the formula
-`fractionValuation_div` computes its value from numerator and denominator orders.
-This gives a splitting-free order on fractions of a domain Novikov ring, for use
-in cutoff estimates for inverses and based torsion. It does not assert that the
-fraction ring is complete, or put a valuation on a ring with zero divisors.
+{forward (full := TauCeti.NovikovSeries.periodValuation_le_iff)}`periodValuation_le_iff` identifies
+its closed balls with the existing period filtration.
+{forward (full := TauCeti.NovikovSeries.fractionValuation)}`fractionValuation` extends it to any
+fraction ring, and the formula
+{forward (full := TauCeti.NovikovSeries.fractionValuation_div)}`fractionValuation_div` computes its
+value from numerator and denominator orders. This gives a splitting-free order on fractions of a
+domain Novikov ring, for use in cutoff estimates for inverses and based torsion. It does not assert
+that the fraction ring is complete, or put a valuation on a ring with zero divisors.
 
-The extension uses Mathlib's `Valuation.extendToLocalization`.
+The extension uses Mathlib's {name}`Valuation.extendToLocalization`.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*,
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_,
   Forum Math. 14 (2002), Definition 2.6 and Lemma 2.8.
 -/
 
@@ -49,7 +54,7 @@ variable {R H : Type*} [Ring R] [Nontrivial R] [AddMonoid H]
   [NoZeroDivisors (AddMonoidAlgebra R H)] (N : H →+ ℝ)
 
 /-- The multiplicative period valuation: zero has value zero, and a nonzero
-series of least period `c` has value `ofAdd (-c)`. -/
+series of least period $`c` has value $`\operatorname{ofAdd}(-c)`. -/
 def periodValuation : Valuation (NovikovSeries R H N) (WithZero (Multiplicative ℝ)) := by
   classical
   exact {
@@ -196,10 +201,10 @@ theorem fractionValuation_div {a b : NovikovSeries R H N} (ha : a ≠ 0) (hb : b
   simp [div_eq_mul_inv, ← WithZero.coe_mul, ← WithZero.coe_inv,
     ← ofAdd_add, ← ofAdd_neg, sub_eq_add_neg, add_comm]
 
-/-- Inverting a perturbation above the least period loses twice that period in
-the cutoff: if `b - a` vanishes below `C > order a`, then the difference of the
-inverses in the fraction field has valuation at most `ofAdd (2 * order a - C)`.
-The perturbed denominator is nonzero by `ne_zero_of_sub_mem_periodFiltration`. -/
+/-- Inverting a perturbation above the least period loses twice that period in the cutoff: if
+$`b - a` vanishes below {lean}`C > order a`, then the difference of the inverses in the fraction
+field has valuation at most $`\operatorname{ofAdd}(2 \cdot \operatorname{order}(a) - C)`. The
+perturbed denominator is nonzero by {name}`ne_zero_of_sub_mem_periodFiltration`. -/
 theorem fractionValuation_inv_sub_inv_le {a b : NovikovSeries R H N} (ha : a ≠ 0)
     {C : ℝ} (hC : a.order < C) (hab : b - a ∈ periodFiltration R N C) :
     fractionValuation R N F

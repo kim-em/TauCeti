@@ -9,23 +9,25 @@ public import TauCeti.RingTheory.Perfectoid.BDeRham.Valuation
 public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
 public import TauCeti.RingTheory.Ideal.AdicLogarithm
 
+set_option doc.verso true
+
 /-!
 # The logarithmic uniformizer in the native de Rham ring
 
-For a tilt element `ε` with `ε.untilt = 1`, this file constructs `t = log[ε]` in Mathlib's
-`BDeRhamPlus` whenever the Fontaine kernel is adically complete, by evaluating the formal
-logarithm at `[ε] - 1`. For a primitive compatible system of roots of unity over a complete
-perfectoid field of characteristic zero, it proves that `t` is associated to the image of the
-cyclotomic kernel generator `ξ`, generates the Fontaine kernel, is nonzero, and becomes a unit in
-`BDeRham`. These statements supply the de Rham logarithmic period with which crystalline
-logarithmic periods can be compared.
+For a tilt element $`\varepsilon` with $`\operatorname{untilt}(\varepsilon) = 1`, this file
+constructs $`t = \log[\varepsilon]` in Mathlib's {name}`BDeRhamPlus` whenever the Fontaine kernel is
+adically complete, by evaluating the formal logarithm at $`[\varepsilon] - 1`. For a primitive
+compatible system of roots of unity over a complete perfectoid field of characteristic zero, it
+proves that $`t` is associated to the image of the cyclotomic kernel generator $`\xi`, generates the
+Fontaine kernel, is nonzero, and becomes a unit in {name}`BDeRham`. These statements supply the de
+Rham logarithmic period with which crystalline logarithmic periods can be compared.
 
 Evaluation uses the algebraic completeness of the defining Fontaine-kernel filtration.
 No topology on either native period carrier is selected here.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994),
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994),
   §1.5.4 and §§2.3.3–2.3.4.
 -/
 
@@ -51,18 +53,20 @@ local notation "μ" => Perfectoid.mu p ε
 
 omit [IsAdicComplete J B] in
 include hε in
-/-- The image of `[ε]` minus one belongs to Fontaine's kernel when `ε` untilts to one. -/
+/-- The image of $`[\varepsilon]` minus one belongs to Fontaine's kernel when {lean}`ε` untilts to
+one. -/
 theorem toBDeRhamPlus_teichmuller_sub_one_mem_ker :
     toBDeRhamPlus R p (teichmuller p ε) - 1 ∈ J := by
   simp only [RingHom.mem_ker, map_sub, map_one, fontaineThetaBDeRhamPlus_toBDeRhamPlus,
     fontaineTheta_teichmuller, hε, sub_self]
 
-/-- The de Rham logarithmic period `t = log[ε]`, in the native `BDeRhamPlus` carrier. -/
+/-- The de Rham logarithmic period $`t = \log[\varepsilon]`, in the native {name}`BDeRhamPlus`
+carrier. -/
 def bDeRhamLogarithm : B :=
   (J).adicLogOneAdd ⟨toBDeRhamPlus R p (teichmuller p ε) - 1,
     toBDeRhamPlus_teichmuller_sub_one_mem_ker ε hε⟩
 
-/-- The de Rham logarithm is the adic logarithm of the principal unit `[ε]`. -/
+/-- The de Rham logarithm is the adic logarithm of the principal unit $`[\varepsilon]`. -/
 theorem bDeRhamLogarithm_eq_adicLogOneAdd :
     bDeRhamLogarithm ε hε =
       (J).adicLogOneAdd ⟨toBDeRhamPlus R p (teichmuller p ε) - 1,
@@ -104,7 +108,7 @@ theorem bDeRhamLogarithm_zpow (ε : (PreTilt R p)ˣ) (hε : (ε : PreTilt R p).u
   simpa only [u, ← map_zpow, Units.coe_map, MonoidHom.coe_ofClass] using
     (J).adicLogOneAdd_zpow u hu n
 
-/-- The de Rham logarithm differs from the image of `[ε] - 1` by a unit factor. -/
+/-- The de Rham logarithm differs from the image of $`[\varepsilon] - 1` by a unit factor. -/
 theorem associated_bDeRhamLogarithm_mu :
     Associated (bDeRhamLogarithm ε hε) (toBDeRhamPlus R p μ) := by
   simpa only [bDeRhamLogarithm_eq_adicLogOneAdd, Perfectoid.mu_eq, map_sub, map_one]
@@ -116,7 +120,7 @@ theorem fontaineThetaBDeRhamPlus_bDeRhamLogarithm_eq_zero :
     fontaineThetaBDeRhamPlus R p (bDeRhamLogarithm ε hε) = 0 :=
   (J).adicLogOneAdd_mem _
 
-/-- To first order in the Fontaine kernel, the logarithmic period is `[ε] - 1`. -/
+/-- To first order in the Fontaine kernel, the logarithmic period is $`[\varepsilon] - 1`. -/
 theorem bDeRhamLogarithm_sub_mu_mem_sq :
     bDeRhamLogarithm ε hε - toBDeRhamPlus R p μ ∈ J ^ 2 := by
   simpa only [bDeRhamLogarithm_eq_adicLogOneAdd, Perfectoid.mu_eq, map_sub, map_one]
@@ -139,7 +143,7 @@ local notation "μ" => Perfectoid.mu p ε
 local notation "ξ" => Perfectoid.xi p ε
 
 variable [CharZero C]
-/-- The image of `φ⁻¹([ε] - 1)` is a unit of the native de Rham plus ring. -/
+/-- The image of $`\varphi^{-1}([\varepsilon] - 1)` is a unit of the native de Rham plus ring. -/
 theorem isUnit_toBDeRhamPlus_frobeniusEquiv_symm_mu
     (hζ : PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε) ≠ 1) :
     IsUnit (toBDeRhamPlus (𝒪[C]) p

@@ -19,67 +19,76 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Naturality
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Injective
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.Polynomial.Monic.RootAdjacent
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Taylor rigidity of cyclotomic completions
 
-Let `R` be a domain and let `ζ` be a root of the cyclotomic polynomial `Φ_n` in an `R`-algebra `B`
-containing `R`. Habiro's rigidity theorem says that the Taylor expansion
-`TauCeti.CycloCompletion.taylorAt : R[q]^S → B⟦X⟧` at `ζ` is injective when the set of orders
-`S ∋ n` is connected over `R` (`TauCeti.IsCycloAdjConnected`) and `R` is `p`-adically separated
-for every odd prime `p` dividing `n`, and for `p = 2` when `4 ∣ n`. Habiro states it for domains of
-characteristic zero and roots in an algebraic closure of the fraction field. A connected cyclotomic
-completion containing such a positive order is therefore a domain.
+Let $`R` be a domain and let $`\zeta` be a root of the cyclotomic polynomial $`\Phi_n` in an
+$`R`-algebra $`B` containing $`R`. Habiro's rigidity theorem says that the Taylor expansion
+{forward}`TauCeti.CycloCompletion.taylorAt` $`: R[q]^S \to B[[X]]` at $`\zeta` is injective when the
+set of orders $`S \ni n` is connected over $`R` ({name}`TauCeti.IsCycloAdjConnected`) and $`R` is
+$`p`-adically separated for every odd prime $`p` dividing $`n`, and for $`p = 2` when $`4 \mid n`.
+Habiro states it for domains of characteristic zero and roots in an algebraic closure of the
+fraction field. A connected cyclotomic completion containing such a positive order is therefore a
+domain.
 
-The proof restricts to the order `n`
-(`TauCeti.CycloCompletion.restrict_injective_of_isCycloAdjConnected`) and changes coefficients to
-the domain `D = R[ζ] / Q`, for a prime `Q` lying over `0`, which exists because `R[ζ]` is finite
-over `R`. In `D` the image of `ζ` is a primitive `m`-th root of unity, where `m = n` if `n` is
-nonzero in `R`, and `n = p ^ k * m` with `p ∤ m` if `R` has characteristic `p ∣ n`; then `Φ_n` is
-a power of `Φ_m`. The domain `D` inherits the separation hypotheses because it is a finite
-torsion-free `R`-module (`IsHausdorff.of_finite_of_isTorsionFree`). Over `D` the polynomial `Φ_n`
-is a power of the product of the linear factors `q - ξ` at the primitive `m`-th roots of unity
-`ξ`, so its completion is the completion along these factors. Adjacent roots `ξ`, `ξ'` give
-Habiro's relation `q - ξ ⇒ q - ξ'` (`TauCeti.RootAdjacent.radicalRel`), and the primitive roots
-are joined by chains of adjacent roots (`TauCeti.isChainConnectedOn_setOf_isPrimitiveRoot`). By the
-chain theorem `TauCeti.PolyFamilyLimit.eq_zero_of_monicSeparates`, an element vanishing modulo
-every power of `q - ζ` is zero, and vanishing modulo `(q - ζ) ^ k` is the vanishing of the first
-`k` Taylor coefficients at `ζ`.
+The proof restricts to the order $`n`
+({name}`TauCeti.CycloCompletion.restrict_injective_of_isCycloAdjConnected`) and changes coefficients
+to the domain $`D = R[\zeta] / Q`, for a prime $`Q` lying over $`0`, which exists because
+$`R[\zeta]` is finite over $`R`. In $`D` the image of $`\zeta` is a primitive $`m`-th root of unity,
+where $`m = n` if $`n` is nonzero in $`R`, and $`n = p^k \cdot m` with $`p \nmid m` if $`R` has
+characteristic $`p \mid n`; then $`\Phi_n` is a power of $`\Phi_m`. The domain $`D` inherits the
+separation hypotheses because it is a finite torsion-free $`R`-module
+({name}`IsHausdorff.of_finite_of_isTorsionFree`). Over $`D` the polynomial $`\Phi_n` is a power of
+the product of the linear factors $`q - \xi` at the primitive $`m`-th roots of unity $`\xi`, so its
+completion is the completion along these factors. Adjacent roots $`\xi`, $`\xi'` give Habiro's
+relation $`q - \xi \Rightarrow q - \xi'` ({name}`TauCeti.RootAdjacent.radicalRel`), and the
+primitive roots are joined by chains of adjacent roots
+({name}`TauCeti.isChainConnectedOn_setOf_isPrimitiveRoot`). By the chain theorem
+{name}`TauCeti.PolyFamilyLimit.eq_zero_of_monicSeparates`, an element vanishing modulo every power
+of $`q - \zeta` is zero, and vanishing modulo $`(q - \zeta)^k` is the vanishing of the first $`k`
+Taylor coefficients at $`\zeta`.
 
-Both conditions matter. Over `ℤ` the orders `1` and `6` are not connected, as `Φ₆ - q Φ₁ = 1`, and
-the expansion of `ℤ[q]^{1, 6}` at `1` forgets the component at the order `6`. Over `ℤ[i, 1/2]`,
-which is not separated at `2`, the linear factors `q - i` and `q + i` of `Φ₄` are comaximal, and
-the expansion at `i` forgets the component at `-i`.
+Both conditions matter. Over $`\mathbb{Z}` the orders $`1` and $`6` are not connected, as
+$`\Phi_6 - q \Phi_1 = 1`, and the expansion of $`\mathbb{Z}[q]^{1, 6}` at $`1` forgets the component
+at the order $`6`. Over $`\mathbb{Z}[i, 1/2]`, which is not separated at $`2`, the linear factors
+$`q - i` and $`q + i` of $`\Phi_4` are comaximal, and the expansion at $`i` forgets the component at
+$`-i`.
 
-The separation is not needed when `Φ_n` is irreducible over a field `F` containing `R`
-(`TauCeti.CycloCompletion.taylorAt_injective_of_irreducible`). Every index of `R[q]^{n}` is a power
-`Φ_n ^ k`, and an element whose first `k` Taylor coefficients at `ζ` vanish has a representative
-modulo `Φ_n ^ k` divisible by `(q - ζ) ^ k`. The irreducible `Φ_n` is separable over `F`
-(`Polynomial.separable_cyclotomic_of_irreducible`), so `Φ_n ^ k` divides that representative
-(`Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`). This is Galois descent: as `Φ_n` is
-irreducible over the fraction field of `R`, vanishing to order `k` at one root of `Φ_n` is vanishing
-to order `k` at all its roots, and so divisibility by `Φ_n ^ k`. For instance `ℤ[1/3][q]^{3}` is a
-domain whose Taylor map at a root of `Φ₃` is injective, although `ℤ[1/3]` is not `3`-adically
-separated.
+The separation is not needed when $`\Phi_n` is irreducible over a field $`F` containing $`R`
+({forward}`TauCeti.CycloCompletion.taylorAt_injective_of_irreducible`). Every index of $`R[q]^n` is
+a power $`\Phi_n^k`, and an element whose first $`k` Taylor coefficients at $`\zeta` vanish has a
+representative modulo $`\Phi_n^k` divisible by $`(q - \zeta)^k`. The irreducible $`\Phi_n` is
+separable over $`F` ({name}`Polynomial.separable_cyclotomic_of_irreducible`), so $`\Phi_n^k` divides
+that representative ({name}`Polynomial.Monic.pow_dvd_iff_X_sub_C_pow_dvd_map`). This is Galois
+descent: as $`\Phi_n` is irreducible over the fraction field of $`R`, vanishing to order $`k` at one
+root of $`\Phi_n` is vanishing to order $`k` at all its roots, and so divisibility by $`\Phi_n^k`.
+For instance $`\mathbb{Z}[1/3][q]^3` is a domain whose Taylor map at a root of $`\Phi_3` is
+injective, although $`\mathbb{Z}[1/3]` is not $`3`-adically separated.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.taylorAt_injective`: **Habiro's rigidity theorem.**
-* `TauCeti.CycloCompletion.taylorAt_pos_injective`: its case for the full completion, at the set
-  of all positive orders, over a domain that is `p`-adically separated for every prime `p`.
-* `TauCeti.CycloCompletion.isDomain_of_isCycloAdjConnected`,
-  `TauCeti.CycloCompletion.isDomain_int_of_isCycloAdjConnected`: a connected cyclotomic completion
-  containing a positive order at which `R` is separated as above is a domain; over `ℤ`, any
-  connected one containing a positive order.
-* `TauCeti.CycloCompletion.isDomain_int_pos`: the Habiro ring `ℤ[q]^{ℕ_{>0}}` is a domain, as an
-  instance.
-* `TauCeti.CycloCompletion.taylorAt_injective_of_irreducible`,
-  `TauCeti.CycloCompletion.isDomain_of_isCycloAdjConnected_of_irreducible`: rigidity, and the
-  domain property, without separation when `Φ_n` is irreducible over a field containing `R`.
+* {forward}`TauCeti.CycloCompletion.taylorAt_injective`: *Habiro's rigidity theorem.*
+* {forward}`TauCeti.CycloCompletion.taylorAt_pos_injective`: its case for the full completion, at
+  the set of all positive orders, over a domain that is $`p`-adically separated for every prime
+  $`p`.
+* {forward}`TauCeti.CycloCompletion.isDomain_of_isCycloAdjConnected`,
+  {forward}`TauCeti.CycloCompletion.isDomain_int_of_isCycloAdjConnected`: a connected cyclotomic
+  completion containing a positive order at which $`R` is separated as above is a domain; over
+  $`\mathbb{Z}`, any connected one containing a positive order.
+* {forward}`TauCeti.CycloCompletion.isDomain_int_pos`: the Habiro ring
+  $`\mathbb{Z}[q]^{\mathbb{N}_{>0}}` is a domain, as an instance.
+* {forward}`TauCeti.CycloCompletion.taylorAt_injective_of_irreducible`,
+  {forward}`TauCeti.CycloCompletion.isDomain_of_isCycloAdjConnected_of_irreducible`: rigidity, and
+  the domain property, without separation when $`\Phi_n` is irreducible over a field containing
+  $`R`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Theorem 5.1, Theorem 5.2 and Corollary 5.1, pp. 1137–1138.
 -/
 
@@ -97,7 +106,8 @@ open PolyFamilyLimit
 
 /-! ### Taylor rigidity -/
 
-/-- Taylor rigidity in a domain, for the single order `n`, at a root `ζ` of `Φ_n`. -/
+/-- Taylor rigidity in a domain, for the single order {lean}`n`, at a root {lean}`ζ` of $`\Phi_n`.
+-/
 private theorem taylorAt_singleton_injective {A : Type*} [CommRing A] [IsDomain A] {n : ℕ}
     (hsep : ∀ p : ℕ, p.Prime → p ∣ n → (p ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(p : A)}) A)
     {ζ : A} (hζ' : aeval ζ (cyclotomic n A) = 0) :
@@ -153,10 +163,11 @@ private theorem taylorAt_singleton_injective {A : Type*} [CommRing A] [IsDomain 
   rw [← coe_aeval_eq_eval, ← coeff_taylorAt_of_proj_eq_mk (Set.mem_singleton n) ζ hζ'
     (f := f) (pow_dvd_pow _ hi) hp.symm, hx, map_zero]
 
-/-- **Habiro's rigidity theorem.** Let `R` be a domain, let `S` be a set of orders connected over
-`R`, and let `n ∈ S`. If `R` is `p`-adically separated for every odd prime `p` dividing `n`, and
-for `p = 2` when `4 ∣ n`, then the Taylor expansion of `R[q]^S` at any root `ζ` of `Φ_n` in any
-`R`-algebra `B` containing `R` is injective. -/
+/-- *Habiro's rigidity theorem.* Let {lean}`R` be a domain, let {lean}`S` be a set of orders
+connected over {lean}`R`, and let $`n \in S`. If {lean}`R` is $`p`-adically separated for every odd
+prime $`p` dividing {lean}`n`, and for $`p = 2` when $`4 \mid n`, then the Taylor expansion of
+$`R[q]^S` at any root {lean}`ζ` of $`\Phi_n` in any {lean}`R`-algebra {lean}`B` containing {lean}`R`
+is injective. -/
 theorem taylorAt_injective [IsDomain R] {S : Set ℕ} (hS : IsCycloAdjConnected R S) {n : ℕ}
     (hn : n ∈ S)
     (hsep : ∀ p : ℕ, p.Prime → p ∣ n → (p ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(p : R)}) R)
@@ -206,20 +217,20 @@ theorem taylorAt_injective [IsDomain R] {S : Set ℕ} (hS : IsCycloAdjConnected 
     (A.val : A →+* B) Subtype.val_injective ?_)
   rwa [hB, hB]
 
-/-- **Habiro's rigidity theorem for the full completion.** Let `R` be a domain over which the
-positive orders are connected, that is, `p`-adically separated for every prime `p`. Then the Taylor
-expansion of `R[q]^S`, `S` the set of all positive orders, at any root `ζ` of `Φ_n`, `n > 0`, in any
-`R`-algebra `B` containing `R` is injective. -/
+/-- *Habiro's rigidity theorem for the full completion.* Let {lean}`R` be a domain over which the
+positive orders are connected, that is, $`p`-adically separated for every prime $`p`. Then the
+Taylor expansion of $`R[q]^S`, $`S` the set of all positive orders, at any root {lean}`ζ` of
+$`\Phi_n`, $`n > 0`, in any {lean}`R`-algebra {lean}`B` containing {lean}`R` is injective. -/
 theorem taylorAt_pos_injective [IsDomain R] (hS : IsCycloAdjConnected R {m | 0 < m}) {n : ℕ}
     (hn : 0 < n) {B : Type*} [CommRing B] [Algebra R B] [FaithfulSMul R B] {ζ : B}
     (hζ : aeval ζ (cyclotomic n R) = 0) :
     Function.Injective (taylorAt (S := {m | 0 < m}) hn ζ hζ) :=
   taylorAt_injective hS hn (fun p hp _ _ ↦ isCycloAdjConnected_pos_iff.1 hS p hp) hζ
 
-/-- **A connected cyclotomic completion is a domain** (Habiro, Corollary 5.1). Over a domain `R`,
-if the set of orders `S` is connected and contains a positive order `n` at which `R` is separated
-as in `TauCeti.CycloCompletion.taylorAt_injective`, then `R[q]^S` embeds in a power series ring
-over a field. -/
+/-- *A connected cyclotomic completion is a domain* (Habiro, Corollary 5.1). Over a domain
+{lean}`R`, if the set of orders {lean}`S` is connected and contains a positive order {lean}`n` at
+which {lean}`R` is separated as in {name}`TauCeti.CycloCompletion.taylorAt_injective`, then
+$`R[q]^S` embeds in a power series ring over a field. -/
 theorem isDomain_of_isCycloAdjConnected [IsDomain R] {S : Set ℕ} (hS : IsCycloAdjConnected R S)
     {n : ℕ} (hn : n ∈ S) (hpos : 0 < n)
     (hsep : ∀ p : ℕ, p.Prime → p ∣ n → (p ≠ 2 ∨ 4 ∣ n) → IsHausdorff (Ideal.span {(p : R)}) R) :
@@ -234,22 +245,23 @@ theorem isDomain_of_isCycloAdjConnected [IsDomain R] {S : Set ℕ} (hS : IsCyclo
     rwa [← eval_map_algebraMap, map_cyclotomic]
   exact (taylorAt_injective hS hn hsep hζ').isDomain _
 
-/-- Over `ℤ`, a connected cyclotomic completion with a positive order is a domain. -/
+/-- Over $`\mathbb{Z}`, a connected cyclotomic completion with a positive order is a domain. -/
 theorem isDomain_int_of_isCycloAdjConnected {S : Set ℕ} (hS : IsCycloAdjConnected ℤ S) {n : ℕ}
     (hn : n ∈ S) (hpos : 0 < n) : IsDomain (CycloCompletion ℤ S) :=
   isDomain_of_isCycloAdjConnected hS hn hpos fun _ hp _ _ ↦ hp.isHausdorff_int_span_singleton
 
-/-- The Habiro ring `ℤ[q]^{ℕ_{>0}}`, the integral completion at all positive orders, is a domain
-(Habiro, Corollary 5.1). -/
+/-- The Habiro ring $`\mathbb{Z}[q]^{\mathbb{N}_{>0}}`, the integral completion at all positive
+orders, is a domain (Habiro, Corollary 5.1). -/
 instance isDomain_int_pos : IsDomain (CycloCompletion ℤ {n | 0 < n}) :=
   isDomain_int_of_isCycloAdjConnected isCycloAdjConnected_int_pos (n := 1) Nat.one_pos Nat.one_pos
 
-/-! ### Rigidity when `Φ_n` is irreducible -/
+/-! ### Rigidity when $`\Phi_n` is irreducible -/
 
-/-- **Taylor rigidity at an irreducible `Φ_n`.** Let `S` be a set of orders connected over `R`, and
-let `n ∈ S` be an order such that `Φ_n` is irreducible over a field `F` containing `R`. Then the
-Taylor expansion of `R[q]^S` at any root `ζ` of `Φ_n` in any `R`-algebra `B` containing `R` is
-injective. Unlike `TauCeti.CycloCompletion.taylorAt_injective`, no separation of `R` is needed. -/
+/-- *Taylor rigidity at an irreducible $`\Phi_n`.* Let {lean}`S` be a set of orders connected over
+{lean}`R`, and let $`n \in S` be an order such that $`\Phi_n` is irreducible over a field {lean}`F`
+containing {lean}`R`. Then the Taylor expansion of $`R[q]^S` at any root {lean}`ζ` of $`\Phi_n` in
+any {lean}`R`-algebra {lean}`B` containing {lean}`R` is injective. Unlike
+{name}`TauCeti.CycloCompletion.taylorAt_injective`, no separation of {lean}`R` is needed. -/
 theorem taylorAt_injective_of_irreducible {S : Set ℕ} (hS : IsCycloAdjConnected R S) {n : ℕ}
     (hn : n ∈ S) {F : Type*} [Field F] [Algebra R F] [FaithfulSMul R F]
     (hirr : Irreducible (cyclotomic n F)) {B : Type*} [CommRing B] [Algebra R B]
@@ -279,11 +291,11 @@ theorem taylorAt_injective_of_irreducible {S : Set ℕ} (hS : IsCycloAdjConnecte
     (Set.singleton_subset_iff.2 hn) (hsingle ?_)
   rwa [taylorAt_restrict, taylorAt_restrict]
 
-/-- **A connected cyclotomic completion at an irreducible `Φ_n` is a domain.** If the set of orders
-`S` is connected over `R` and contains an order `n` such that `Φ_n` is irreducible over a field `F`
-containing `R`, then `R[q]^S` is a domain. By
-`TauCeti.CycloCompletion.taylorAt_injective_of_irreducible` at the root of `Φ_n` in the field
-`F[q]/(Φ_n)`, it embeds in the power series over that field. -/
+/-- *A connected cyclotomic completion at an irreducible $`\Phi_n` is a domain.* If the set of
+orders {lean}`S` is connected over {lean}`R` and contains an order {lean}`n` such that $`\Phi_n` is
+irreducible over a field {lean}`F` containing {lean}`R`, then $`R[q]^S` is a domain. By
+{name}`TauCeti.CycloCompletion.taylorAt_injective_of_irreducible` at the root of $`\Phi_n` in the
+field $`F[q]/(\Phi_n)`, it embeds in the power series over that field. -/
 theorem isDomain_of_isCycloAdjConnected_of_irreducible {S : Set ℕ}
     (hS : IsCycloAdjConnected R S) {n : ℕ} (hn : n ∈ S) {F : Type*} [Field F] [Algebra R F]
     [FaithfulSMul R F] (hirr : Irreducible (cyclotomic n F)) : IsDomain (CycloCompletion R S) := by

@@ -17,62 +17,83 @@ import TauCeti.RingTheory.Huber.Reduction
 import TauCeti.RingTheory.Perfectoid.Pair
 import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Huber pair structure and Fontaine kernel of primitive untilts
 
-Let `(R, R⁺)` be a perfect complete Hausdorff Tate Huber pair of characteristic `p`, and let
-`ξ ∈ 𝕎 R⁺` be a primitive element. Building on
-`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Perfectoid` (which proves that the untilt
-`A = untilt p P (Ideal.span {ξ})` is a perfectoid Tate ring with tilt `A♭ ≃+* R` via
-`untilt.tiltEquiv`), this file establishes the Huber-pair and Fontaine-`θ` properties of `(A, A⁺)`:
+Let $`(R, R^+)` be a perfect complete Hausdorff Tate Huber pair of characteristic $`p`, and let
+$`\xi \in \mathbb{W} R^+` be a primitive element. Building on
+{module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Perfectoid` (which proves that the untilt
+$`A = \operatorname{untilt}(p, P, (\xi))` is a perfectoid Tate ring with tilt
+$`A^\flat \simeq_{+*} R` via
+{name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`untilt.tiltEquiv`), this file establishes the
+Huber-pair and Fontaine-$`\theta` properties of $`(A, A^+)`:
 
-* Using Fontaine's surjection `θ : 𝕎((A♭)°) → A°`, we prove that
-  `A⁺ = untiltPlus p P (Ideal.span {ξ})` is integrally closed in `A`
-  (`untilt.isIntegrallyClosedIn_untiltPlus`), hence a ring of integral elements
-  (`untilt.isRingOfIntegralElements_untiltPlus`), yielding the Huber pair `untilt.pair`.
-* Under `untilt.tiltEquiv`, the tilted plus ring `A♭⁺` identifies with `R⁺`
-  (`untilt.mem_tilt_plus_iff`, `untilt.tiltPlusEquiv`), and when `p` is not a unit in `A⁺`,
-  Mathlib's `PreTilt A⁺ p` identifies with `R⁺` (`untilt.preTiltEquiv`).
-* When `A` is nontrivial, `uniformTilt.theta` identifies with the quotient map `𝕎 R⁺ → A⁺`
-  (`untilt.theta_comp_map_tiltPlusEquiv_symm`) so `ker θ` maps to `(ξ)`
-  (`untilt.map_ker_theta_eq_span`); when `p` is not a unit in `A⁺`, Mathlib's
-  `WittVector.fontaineTheta` likewise identifies with `𝕎 R⁺ → A⁺`
-  (`untilt.fontaineTheta_comp_map_preTiltEquiv_symm`) and its kernel maps to `(ξ)`
-  (`untilt.map_ker_fontaineTheta_eq_span`).
-* `untilt.tiltEquiv` is natural with respect to `untilt.map` (`untilt.tiltEquiv_uniformTilt_map`).
+* Using Fontaine's surjection $`\theta : \mathbb{W}((A^\flat)^\circ) \to A^\circ`, we prove that
+  $`A^+ = \operatorname{untiltPlus}(p, P, (\xi))` is integrally closed in $`A`
+  ({forward (full := TauCeti.Perfectoid.untilt.isIntegrallyClosedIn_untiltPlus)}`untilt.isIntegrallyClosedIn_untiltPlus`),
+  hence a ring of integral elements
+  ({forward (full := TauCeti.Perfectoid.untilt.isRingOfIntegralElements_untiltPlus)}`untilt.isRingOfIntegralElements_untiltPlus`),
+  yielding the Huber pair {forward (full := TauCeti.Perfectoid.untilt.pair)}`untilt.pair`.
+* Under {name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`untilt.tiltEquiv`, the tilted plus ring
+  $`A^{\flat +}` identifies with $`R^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.mem_tilt_plus_iff)}`untilt.mem_tilt_plus_iff`,
+  {forward (full := TauCeti.Perfectoid.untilt.tiltPlusEquiv)}`untilt.tiltPlusEquiv`), and when $`p`
+  is not a unit in $`A^+`, Mathlib's {name}`PreTilt` of $`A^+` at $`p` identifies with $`R^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.preTiltEquiv)}`untilt.preTiltEquiv`).
+* When $`A` is nontrivial, {name (full := TauCeti.Perfectoid.uniformTilt.theta)}`uniformTilt.theta`
+  identifies with the quotient map $`\mathbb{W} R^+ \to A^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.theta_comp_map_tiltPlusEquiv_symm)}`untilt.theta_comp_map_tiltPlusEquiv_symm`)
+  so $`\ker \theta` maps to $`(\xi)`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_ker_theta_eq_span)}`untilt.map_ker_theta_eq_span`);
+  when $`p` is not a unit in $`A^+`, Mathlib's {name}`WittVector.fontaineTheta` likewise identifies
+  with $`\mathbb{W} R^+ \to A^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.fontaineTheta_comp_map_preTiltEquiv_symm)}`untilt.fontaineTheta_comp_map_preTiltEquiv_symm`)
+  and its kernel maps to $`(\xi)`
+  ({forward (full := TauCeti.Perfectoid.untilt.map_ker_fontaineTheta_eq_span)}`untilt.map_ker_fontaineTheta_eq_span`).
+* {name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`untilt.tiltEquiv` is natural with respect to
+  {name (full := TauCeti.Perfectoid.untilt.map)}`untilt.map`
+  ({forward (full := TauCeti.Perfectoid.untilt.tiltEquiv_uniformTilt_map)}`untilt.tiltEquiv_uniformTilt_map`).
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.untilt.pair`: the untilt as a `Huber.Pair A` with plus ring `A⁺`.
-* `TauCeti.Perfectoid.untilt.tiltPlusEquiv`: the ring isomorphism `A♭⁺ ≃+* R⁺`.
-* `TauCeti.Perfectoid.untilt.tiltPairHom`, `TauCeti.Perfectoid.untilt.tiltPairHomSymm`:
-  `untilt.tiltEquiv` and its inverse as mutually inverse morphisms of Huber pairs
-  `(A♭, A♭⁺) ⇄ (R, R⁺)`.
-* `TauCeti.Perfectoid.untilt.preTiltEquiv`: the ring isomorphism `PreTilt A⁺ p ≃+* R⁺` (when
-  `p` is not a unit in `A⁺`).
+* {forward}`TauCeti.Perfectoid.untilt.pair`: the untilt as a
+  {name (full := TauCeti.Huber.Pair)}`Huber.Pair` on $`A` with plus ring $`A^+`.
+* {forward}`TauCeti.Perfectoid.untilt.tiltPlusEquiv`: the ring isomorphism
+  $`A^{\flat +} \simeq_{+*} R^+`.
+* {forward}`TauCeti.Perfectoid.untilt.tiltPairHom`,
+  {forward}`TauCeti.Perfectoid.untilt.tiltPairHomSymm`:
+  {name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`untilt.tiltEquiv` and its inverse as mutually
+  inverse morphisms of Huber pairs $`(A^\flat, A^{\flat +}) \rightleftarrows (R, R^+)`.
+* {forward}`TauCeti.Perfectoid.untilt.preTiltEquiv`: the ring isomorphism
+  $`\operatorname{PreTilt}(A^+, p) \simeq_{+*} R^+` (when $`p` is not a unit in $`A^+`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.untilt.isIntegrallyClosedIn_untiltPlus`,
-  `TauCeti.Perfectoid.untilt.isRingOfIntegralElements_untiltPlus`: `A⁺` is a ring of integral
-  elements of `A`.
-* `TauCeti.Perfectoid.untilt.mem_tilt_plus_iff`:
-  `y ∈ (untilt.pair hξ).tilt.plus ↔ tiltEquiv y ∈ R⁺`.
-* `TauCeti.Perfectoid.untilt.map_ker_theta_eq_span`,
-  `TauCeti.Perfectoid.untilt.map_ker_fontaineTheta_eq_span`: under `A♭⁺ ≃+* R⁺` when `A` is
-  nontrivial (resp. `PreTilt A⁺ p ≃+* R⁺` when `p` is not a unit in `A⁺`), `ker θ` maps to
-  `(ξ)`.
-* `TauCeti.Perfectoid.untilt.tiltEquiv_uniformTilt_map`: naturality of `tiltEquiv`.
+* {forward}`TauCeti.Perfectoid.untilt.isIntegrallyClosedIn_untiltPlus`,
+  {forward}`TauCeti.Perfectoid.untilt.isRingOfIntegralElements_untiltPlus`: $`A^+` is a ring of
+  integral elements of $`A`.
+* {forward}`TauCeti.Perfectoid.untilt.mem_tilt_plus_iff`:
+  $`y \in A^{\flat +} \iff \operatorname{tiltEquiv}(y) \in R^+`.
+* {forward}`TauCeti.Perfectoid.untilt.map_ker_theta_eq_span`,
+  {forward}`TauCeti.Perfectoid.untilt.map_ker_fontaineTheta_eq_span`: under
+  $`A^{\flat +} \simeq_{+*} R^+` when $`A` is nontrivial (resp.
+  $`\operatorname{PreTilt}(A^+, p) \simeq_{+*} R^+` when $`p` is not a unit in $`A^+`),
+  $`\ker \theta` maps to $`(\xi)`.
+* {forward}`TauCeti.Perfectoid.untilt.tiltEquiv_uniformTilt_map`: naturality of
+  {name (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`tiltEquiv`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Theorem 3.17.
-* P. Scholze and J. Weinstein, *Berkeley lectures on `p`-adic geometry*, Theorem 6.2.11.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
+* P. Scholze, _Étale cohomology of diamonds_, Theorem 3.17.
+* P. Scholze and J. Weinstein, _Berkeley lectures on $`p`-adic geometry_, Theorem 6.2.11.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
   Arizona Winter School 2017, Lemmas 2.6.14 and 2.7.9.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Theorem 2.3.9.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.21.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Theorem 2.3.9.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.21.
 -/
 
 public section
@@ -87,7 +108,7 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R]
   [CompleteSpace R] [T2Space R] [CharP R p] [PerfectRing R p]
   {P : Pair R} {ξ : WittVector p P.plus}
 
-/-! ### Integral closedness of `A⁺` and the untilt Huber pair -/
+/-! ### Integral closedness of $`A^+` and the untilt Huber pair -/
 
 private theorem tiltEquiv_mem_powerBoundedSubring [Fact ξ.IsPrimitive]
     (b : uniformTilt.plusSubring p
@@ -196,7 +217,8 @@ private theorem theta_natCast_mul_mem_untiltPlus [hξ : Fact ξ.IsPrimitive]
   rw [hval, Subring.coe_neg, ← hz_eq, theta_map_liftToTiltPowerBounded]
   exact neg_mem (mem_untiltPlus.mpr ⟨_, rfl⟩)
 
-/-- For Fontaine's map `Θ : 𝕎((A♭)°) → A°`, we have `Θ w ∈ A⁺ ↔ tiltEquiv (w.coeff 0) ∈ R⁺`. -/
+/-- For Fontaine's map $`\Theta : \mathbb{W}((A^\flat)^\circ) \to A^\circ`, we have
+$`\Theta(w) \in A^+ \iff \operatorname{tiltEquiv}(w_0) \in R^+`. -/
 private theorem theta_mem_untiltPlus_iff [hξ : Fact ξ.IsPrimitive]
     [Nontrivial (untilt p P (Ideal.span {ξ}))]
     (w : WittVector p (uniformTilt.plusSubring p
@@ -294,7 +316,7 @@ private theorem thetaReduction_mem_map_iff [hξ : Fact ξ.IsPrimitive]
   rw [← Subring.mem_comap, Subring.comap_map_eq_self hkerR]
   rfl
 
-/-- **`A⁺` is integrally closed in the untilt `A`** for a primitive element `ξ`. -/
+/-- *$`A^+` is integrally closed in the untilt $`A`* for a primitive element {lean}`ξ`. -/
 theorem isIntegrallyClosedIn_untiltPlus (hξ : ξ.IsPrimitive) :
     IsIntegrallyClosedIn (untiltPlus p P (Ideal.span {ξ})) (untilt p P (Ideal.span {ξ})) := by
   set J := Ideal.span {ξ}
@@ -330,19 +352,19 @@ theorem isIntegrallyClosedIn_untiltPlus (hξ : ξ.IsPrimitive) :
     RingHom.IsIntegralElem.of_comp (f := gA) (hy.map ψ)
   exact (thetaReduction_mem_map_iff y).mp (Subring.isIntegrallyClosedIn_iff.mp hDR hψy)
 
-/-- **`A⁺` is a ring of integral elements of the untilt `A`** for a primitive element `ξ`. -/
+/-- *$`A^+` is a ring of integral elements of the untilt $`A`* for a primitive element {lean}`ξ`. -/
 theorem isRingOfIntegralElements_untiltPlus (hξ : ξ.IsPrimitive) :
     IsRingOfIntegralElements (untiltPlus p P (Ideal.span {ξ})) where
   isOpen := isOpen_untiltPlus
   isIntegrallyClosedIn := isIntegrallyClosedIn_untiltPlus hξ
   le_powerBoundedSubring := untiltPlus_le_powerBoundedSubring
 
-/-- **The untilt Huber pair `(A, A⁺)`** along a primitive element `ξ`. -/
+/-- *The untilt Huber pair $`(A, A^+)`* along a primitive element {lean}`ξ`. -/
 noncomputable def pair (hξ : ξ.IsPrimitive) : Pair (untilt p P (Ideal.span {ξ})) where
   plus := untiltPlus p P (Ideal.span {ξ})
   isRingOfIntegralElements := isRingOfIntegralElements_untiltPlus hξ
 
-/-- The plus ring of `untilt.pair` is `untiltPlus`. -/
+/-- The plus ring of {name}`untilt.pair` is {name}`untiltPlus`. -/
 @[simp]
 theorem pair_plus (hξ : ξ.IsPrimitive) :
     (pair hξ).plus = untiltPlus p P (Ideal.span {ξ}) := by
@@ -350,8 +372,8 @@ theorem pair_plus (hξ : ξ.IsPrimitive) :
 
 -- Not `@[simp]`: `TauCeti.Huber.Pair.tilt_plus` and
 -- `TauCeti.Perfectoid.uniformTilt.mem_plusSubring_iff_coeff_zero` already simplify the LHS.
-/-- An element of `A♭` lies in `(untilt.pair hξ).tilt.plus` iff its image under `tiltEquiv` lies
-in `P.plus`. -/
+/-- An element of $`A^\flat` lies in {lean}`((untilt.pair hξ.out).tilt (p := p)).plus` iff its image
+under {name}`tiltEquiv` lies in {lean}`P.plus`. -/
 theorem mem_tilt_plus_iff [hξ : Fact ξ.IsPrimitive]
     (y : uniformTilt p (untilt p P (Ideal.span {ξ}))) :
     y ∈ ((pair hξ.out).tilt (p := p)).plus ↔
@@ -359,7 +381,7 @@ theorem mem_tilt_plus_iff [hξ : Fact ξ.IsPrimitive]
   rw [Pair.tilt_plus, uniformTilt.mem_plusSubring_iff_coeff_zero, ← sharp_tiltEquiv y,
     pair_plus, sharp_mem_untiltPlus_iff hξ.out]
 
-/-- **Identification of the tilted plus ring `A♭⁺` with `R⁺`**. -/
+/-- *Identification of the tilted plus ring $`A^{\flat +}` with $`R^+`*. -/
 noncomputable def tiltPlusEquiv [hξ : Fact ξ.IsPrimitive] :
     uniformTilt.plusSubring p (isRingOfIntegralElements_untiltPlus hξ.out) ≃+* P.plus :=
   (tiltEquiv (p := p) (P := P) (ξ := ξ)).restrict
@@ -368,7 +390,7 @@ noncomputable def tiltPlusEquiv [hξ : Fact ξ.IsPrimitive] :
       rw [uniformTilt.mem_plusSubring_iff_coeff_zero, ← sharp_tiltEquiv y,
         sharp_mem_untiltPlus_iff hξ.out]
 
-/-- `tiltPlusEquiv` is the restriction of `tiltEquiv`. -/
+/-- {name}`tiltPlusEquiv` is the restriction of {name}`tiltEquiv`. -/
 @[simp]
 theorem coe_tiltPlusEquiv [hξ : Fact ξ.IsPrimitive]
     (y : uniformTilt.plusSubring p (isRingOfIntegralElements_untiltPlus hξ.out)) :
@@ -376,7 +398,8 @@ theorem coe_tiltPlusEquiv [hξ : Fact ξ.IsPrimitive]
       tiltEquiv (p := p) (P := P) (ξ := ξ) y := by
   rfl
 
-/-- `tiltPlusEquiv.symm` is the restriction of `tiltEquiv.symm`. -/
+/-- {lean}`(tiltPlusEquiv (p := p) (P := P) (ξ := ξ)).symm` is the restriction of
+{lean}`(tiltEquiv (p := p) (P := P) (ξ := ξ)).symm`. -/
 @[simp]
 theorem coe_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive] (a : P.plus) :
     ((tiltPlusEquiv (p := p) (P := P) (ξ := ξ)).symm a :
@@ -386,15 +409,16 @@ theorem coe_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive] (a : P.plus) :
   rw [(tiltEquiv (p := p) (P := P) (ξ := ξ)).apply_symm_apply, ← coe_tiltPlusEquiv,
     (tiltPlusEquiv (p := p) (P := P) (ξ := ξ)).apply_symm_apply]
 
-/-- The identification `tiltEquiv : A♭ ≃+* R` as a morphism of Huber pairs
-`(A♭, A♭⁺) → (R, R⁺)`. -/
+/-- The identification {name}`tiltEquiv` $`: A^\flat \simeq_{+*} R` as a morphism of Huber pairs
+$`(A^\flat, A^{\flat +}) \to (R, R^+)`. -/
 noncomputable def tiltPairHom [hξ : Fact ξ.IsPrimitive] :
     Pair.Hom ((pair hξ.out).tilt (p := p)) P where
   toRingHom := (tiltEquiv (p := p) (P := P) (ξ := ξ)).toRingHom
   continuous_toRingHom := isHomeomorph_tiltEquiv.continuous
   map_mem_plus y hy := (mem_tilt_plus_iff y).mp hy
 
-/-- The inverse of `tiltEquiv` as a morphism of Huber pairs `(R, R⁺) → (A♭, A♭⁺)`. -/
+/-- The inverse of {name}`tiltEquiv` as a morphism of Huber pairs
+$`(R, R^+) \to (A^\flat, A^{\flat +})`. -/
 noncomputable def tiltPairHomSymm [hξ : Fact ξ.IsPrimitive] :
     Pair.Hom P ((pair hξ.out).tilt (p := p)) where
   toRingHom := (tiltEquiv (p := p) (P := P) (ξ := ξ)).symm.toRingHom
@@ -403,28 +427,31 @@ noncomputable def tiltPairHomSymm [hξ : Fact ξ.IsPrimitive] :
   map_mem_plus x hx := (mem_tilt_plus_iff _).mpr <| by
     simpa using hx
 
-/-- The underlying ring homomorphism of `tiltPairHom` is `tiltEquiv`. -/
+/-- The underlying ring homomorphism of {name}`tiltPairHom` is {name}`tiltEquiv`. -/
 @[simp]
 theorem toRingHom_tiltPairHom [Fact ξ.IsPrimitive] :
     (tiltPairHom (p := p) (P := P) (ξ := ξ)).toRingHom =
       (tiltEquiv (p := p) (P := P) (ξ := ξ)).toRingHom :=
   (rfl)
 
-/-- The underlying ring homomorphism of `tiltPairHomSymm` is the inverse of `tiltEquiv`. -/
+/-- The underlying ring homomorphism of {name}`tiltPairHomSymm` is the inverse of {name}`tiltEquiv`.
+-/
 @[simp]
 theorem toRingHom_tiltPairHomSymm [Fact ξ.IsPrimitive] :
     (tiltPairHomSymm (p := p) (P := P) (ξ := ξ)).toRingHom =
       (tiltEquiv (p := p) (P := P) (ξ := ξ)).symm.toRingHom :=
   (rfl)
 
-/-- Composing `tiltPairHom` with `tiltPairHomSymm` gives the identity morphism of `(R, R⁺)`. -/
+/-- Composing {name}`tiltPairHom` with {name}`tiltPairHomSymm` gives the identity morphism of
+$`(R, R^+)`. -/
 @[simp]
 theorem tiltPairHom_comp_tiltPairHomSymm [Fact ξ.IsPrimitive] :
     (tiltPairHom (p := p) (P := P) (ξ := ξ)).comp tiltPairHomSymm = Pair.Hom.id P := by
   ext x
   simp
 
-/-- Composing `tiltPairHomSymm` with `tiltPairHom` gives the identity morphism of `(A♭, A♭⁺)`. -/
+/-- Composing {name}`tiltPairHomSymm` with {name}`tiltPairHom` gives the identity morphism of
+$`(A^\flat, A^{\flat +})`. -/
 @[simp]
 theorem tiltPairHomSymm_comp_tiltPairHom [hξ : Fact ξ.IsPrimitive] :
     (tiltPairHomSymm (p := p) (P := P) (ξ := ξ)).comp tiltPairHom =
@@ -432,14 +459,17 @@ theorem tiltPairHomSymm_comp_tiltPairHom [hξ : Fact ξ.IsPrimitive] :
   ext y
   simp
 
-/-- **Identification of `PreTilt A⁺ p` with `R⁺`**, assuming `p` is not a unit in `A⁺`. -/
+/-- *Identification of $`\operatorname{PreTilt}(A^+, p)` with $`R^+`*, assuming {lean}`p` is not a
+unit in $`A^+`. -/
 noncomputable def preTiltEquiv [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))] :
     PreTilt (untiltPlus p P (Ideal.span {ξ})) p ≃+* P.plus :=
   (uniformTilt.plusEquivPreTilt p (isRingOfIntegralElements_untiltPlus hξ.out)).symm.trans
     (tiltPlusEquiv (p := p) (P := P) (ξ := ξ))
 
-/-- `preTiltEquiv` sends `x` to `tiltPlusEquiv (plusEquivPreTilt.symm x)`. -/
+/-- {name}`preTiltEquiv` sends {lean}`x` to
+{lean}`tiltPlusEquiv (p := p) (P := P) (ξ := ξ) ((uniformTilt.plusEquivPreTilt p (isRingOfIntegralElements_untiltPlus hξ.out)).symm x)`.
+-/
 @[simp]
 theorem preTiltEquiv_apply [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))]
@@ -449,7 +479,9 @@ theorem preTiltEquiv_apply [hξ : Fact ξ.IsPrimitive]
         ((uniformTilt.plusEquivPreTilt p (isRingOfIntegralElements_untiltPlus hξ.out)).symm x) := by
   rfl
 
-/-- `preTiltEquiv.symm` sends `a` to `plusEquivPreTilt (tiltPlusEquiv.symm a)`. -/
+/-- {lean}`(preTiltEquiv (p := p) (P := P) (ξ := ξ)).symm` sends {lean}`a` to
+{lean}`uniformTilt.plusEquivPreTilt p (isRingOfIntegralElements_untiltPlus hξ.out) ((tiltPlusEquiv (p := p) (P := P) (ξ := ξ)).symm a)`.
+-/
 @[simp]
 theorem preTiltEquiv_symm_apply [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))] (a : P.plus) :
@@ -460,8 +492,9 @@ theorem preTiltEquiv_symm_apply [hξ : Fact ξ.IsPrimitive]
 
 -- Not `@[simp]`: `simp` already evaluates the LHS via `preTiltEquiv_symm_apply`,
 -- `uniformTilt.coeff_plusEquivPreTilt`, `coe_tiltPlusEquiv_symm`, and `coeff_tiltEquiv_symm`.
-/-- The `n`-th coordinate of `preTiltEquiv.symm a` is the class modulo `p` of
-`sharp ((iterateFrobeniusEquiv P.plus p n).symm a)`. -/
+/-- The {lean}`n`-th coordinate of {lean}`(preTiltEquiv (p := p) (P := P) (ξ := ξ)).symm a` is the
+class modulo {lean}`p` of
+{lean}`sharp p P (Ideal.span {ξ}) ((iterateFrobeniusEquiv P.plus p n).symm a)`. -/
 theorem coeff_preTiltEquiv_symm [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))] (a : P.plus) (n : ℕ) :
     PreTilt.coeff n ((preTiltEquiv (p := p) (P := P) (ξ := ξ)).symm a) =
@@ -474,7 +507,7 @@ theorem coeff_preTiltEquiv_symm [hξ : Fact ξ.IsPrimitive]
   dsimp only
   rw [coe_tiltPlusEquiv_symm, coeff_tiltEquiv_symm, ← Subring.coe_iterateFrobeniusEquiv_symm]
 
-/-! ### Fontaine's `θ` and `ker θ = (ξ)` -/
+/-! ### Fontaine's $`\theta` and $`\ker \theta = (\xi)` -/
 
 section Theta
 
@@ -495,8 +528,8 @@ private theorem map_ker_eq_span_of_comp_map_symm {S : Type*} [CommRing S]
   rw [hmap, Ideal.map_comap_of_equiv eW, RingHom.comap_ker, hsymm, hf,
     RingHom.ker_comp_of_injective _ (quotientEquivUntiltPlus hξ).injective, Ideal.mk_ker]
 
-/-- **Fontaine's `θ_A` coincides with the quotient map `𝕎 R⁺ → A⁺`** under `A♭⁺ ≃+* R⁺`, when
-`A` is nontrivial. -/
+/-- *Fontaine's $`\theta_A` coincides with the quotient map $`\mathbb{W} R^+ \to A^+`* under
+$`A^{\flat +} \simeq_{+*} R^+`, when $`A` is nontrivial. -/
 theorem theta_comp_map_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive]
     [Nontrivial (untilt p P (Ideal.span {ξ}))] :
     (uniformTilt.theta p (isRingOfIntegralElements_untiltPlus hξ.out)).comp
@@ -511,7 +544,8 @@ theorem theta_comp_map_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive]
     RingHom.comp_apply, RingEquiv.toRingHom_eq_coe, RingHom.coe_coe,
     quotientEquivUntiltPlus_mk_teichmuller]
 
-/-- The kernel of `θ_A ∘ 𝕎 (tiltPlusEquiv.symm)` is `(ξ)`, when `A` is nontrivial. -/
+/-- The kernel of $`\theta_A \circ \mathbb{W}(\operatorname{tiltPlusEquiv}^{-1})` is $`(\xi)`, when
+$`A` is nontrivial. -/
 theorem ker_theta_comp_map_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive]
     [Nontrivial (untilt p P (Ideal.span {ξ}))] :
     RingHom.ker ((uniformTilt.theta p (isRingOfIntegralElements_untiltPlus hξ.out)).comp
@@ -520,8 +554,8 @@ theorem ker_theta_comp_map_tiltPlusEquiv_symm [hξ : Fact ξ.IsPrimitive]
   rw [theta_comp_map_tiltPlusEquiv_symm,
     RingHom.ker_comp_of_injective _ (quotientEquivUntiltPlus hξ.out).injective, Ideal.mk_ker]
 
-/-- **The kernel of `θ_A` maps to `(ξ)`** under `WittVector.map tiltPlusEquiv`, when `A` is
-nontrivial. -/
+/-- *The kernel of $`\theta_A` maps to $`(\xi)`* under {name}`WittVector.map` of
+{name}`tiltPlusEquiv`, when $`A` is nontrivial. -/
 theorem map_ker_theta_eq_span [hξ : Fact ξ.IsPrimitive]
     [Nontrivial (untilt p P (Ideal.span {ξ}))] :
     (RingHom.ker (uniformTilt.theta p (isRingOfIntegralElements_untiltPlus hξ.out))).map
@@ -530,9 +564,10 @@ theorem map_ker_theta_eq_span [hξ : Fact ξ.IsPrimitive]
   map_ker_eq_span_of_comp_map_symm hξ.out (tiltPlusEquiv (p := p) (P := P) (ξ := ξ)) _
     (theta_comp_map_tiltPlusEquiv_symm (p := p) (P := P) (ξ := ξ))
 
-/-- Mathlib's `WittVector.fontaineTheta` on `A⁺` coincides with the quotient map `𝕎 R⁺ → A⁺`
-under `preTiltEquiv : PreTilt A⁺ p ≃+* R⁺`, assuming `p` is not a unit in `A⁺` (`A⁺` is
-`p`-adically complete automatically from primitivity). -/
+/-- Mathlib's {name}`WittVector.fontaineTheta` on $`A^+` coincides with the quotient map
+$`\mathbb{W} R^+ \to A^+` under {name}`preTiltEquiv`
+$`: \operatorname{PreTilt}(A^+, p) \simeq_{+*} R^+`, assuming {lean}`p` is not a unit in $`A^+`
+($`A^+` is {lean}`p`-adically complete automatically from primitivity). -/
 theorem fontaineTheta_comp_map_preTiltEquiv_symm [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))] :
     (WittVector.fontaineTheta (untiltPlus p P (Ideal.span {ξ})) p).comp
@@ -552,9 +587,9 @@ theorem fontaineTheta_comp_map_preTiltEquiv_symm [hξ : Fact ξ.IsPrimitive]
   rw [hcomp, ← RingHom.comp_assoc, ← uniformTilt.theta_eq_fontaineTheta,
     theta_comp_map_tiltPlusEquiv_symm]
 
-/-- **The kernel of `WittVector.fontaineTheta A⁺ p` maps to `(ξ)`** under
-`WittVector.map preTiltEquiv`, assuming `p` is not a unit in `A⁺` (`A⁺` is `p`-adically complete
-automatically from primitivity). -/
+/-- *The kernel of {name}`WittVector.fontaineTheta` for $`A^+` and $`p` maps to $`(\xi)`* under
+{name}`WittVector.map` of {name}`preTiltEquiv`, assuming {lean}`p` is not a unit in $`A^+` ($`A^+`
+is {lean}`p`-adically complete automatically from primitivity). -/
 theorem map_ker_fontaineTheta_eq_span [hξ : Fact ξ.IsPrimitive]
     [Fact ¬IsUnit (p : untiltPlus p P (Ideal.span {ξ}))] :
     (RingHom.ker (WittVector.fontaineTheta (untiltPlus p P (Ideal.span {ξ})) p)).map
@@ -565,13 +600,14 @@ theorem map_ker_fontaineTheta_eq_span [hξ : Fact ξ.IsPrimitive]
 
 end Theta
 
-/-! ### Naturality of `tiltEquiv` -/
+/-! ### Naturality of {name}`tiltEquiv` -/
 
 section Naturality
 
-/-- **`tiltEquiv` is natural with respect to `untilt.map`**: for a continuous plus-preserving
-ring homomorphism `f : R →+* S` carrying `(ξ)` into `(ξ')`, `tiltEquiv` intertwines
-`uniformTilt.map (untilt.map f …)` with `f`. -/
+/-- *{name}`tiltEquiv` is natural with respect to {name}`untilt.map`*: for a continuous
+plus-preserving ring homomorphism {lean}`f : R →+* S` carrying $`(\xi)` into $`(\xi')`,
+{name}`tiltEquiv` intertwines {name}`uniformTilt.map` applied to {name}`untilt.map` of {lean}`f`
+with {lean}`f`. -/
 @[simp]
 theorem tiltEquiv_uniformTilt_map
     {S : Type*} [CommRing S] [UniformSpace S] [IsUniformAddGroup S] [IsTopologicalRing S]

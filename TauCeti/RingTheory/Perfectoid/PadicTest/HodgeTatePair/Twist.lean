@@ -9,48 +9,77 @@ public import TauCeti.Algebra.Homology.Ext.FunctorCocycle
 public import TauCeti.Algebra.Homology.Ext.YonedaPower
 public import TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.Basic
 public import TauCeti.RingTheory.Perfectoid.PadicTest.Twist
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Twisting Hodge–Tate pairs and invariance of contraction Yoneda powers
 
-Given a ring endomorphism `g : R →+* R` (such as a Galois automorphism `g ∈ G_p` acting on `O_C`),
-twisting the underlying `p`-adic test `(S, T^r) ↦ (gS, T^r)` defines an endofunctor
-`TauCeti.PadicTest.HodgeTatePair.twistFunctor g` of `HodgeTatePair p R`. Since twisting leaves the
-generic ring `T = S[1/p]`, the free module `T^r`, and the generic-ring homomorphisms unchanged,
-the exterior algebra functor `exteriorAlg p R` is naturally isomorphic to its twist via
-`twistExteriorAlgIso g`, and `(contractionCocycle p R).whiskerLeft (twistFunctor g)` is intertwined
-with `contractionCocycle p R` by `(twistExteriorAlgIso g).inv`. Consequently, every projected
-Yoneda power `(contractionCocycle p R).totalExtClass ^ h ∘ mk₀ π₀` is invariant under twisting.
+Given a ring endomorphism $`g : R \to R` (such as a Galois automorphism $`g \in G_p` acting on
+$`O_C`), twisting the underlying $`p`-adic test $`(S, T^r) \mapsto (gS, T^r)` defines an endofunctor
+{forward}`TauCeti.PadicTest.HodgeTatePair.twistFunctor` applied to $`g` of
+{name (full := TauCeti.PadicTest.HodgeTatePair)}`HodgeTatePair` for $`p` and $`R`. Since twisting
+leaves the generic ring $`T = S[1/p]`, the free module $`T^r`, and the generic-ring homomorphisms
+unchanged, the exterior algebra functor $`\operatorname{exteriorAlg}(p, R)` is naturally isomorphic
+to its twist via {forward}`TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso` applied to $`g`, and
+$`\operatorname{contractionCocycle}(p, R)` whiskered on the left by
+$`\operatorname{twistFunctor}(g)` is intertwined with $`\operatorname{contractionCocycle}(p, R)` by
+$`\operatorname{twistExteriorAlgIso}(g)^{-1}`. Consequently, every projected Yoneda power
+$`\operatorname{totalExtClass}(\operatorname{contractionCocycle}(p, R))^h \circ \operatorname{mk}_0(\pi_0)`
+is invariant under twisting.
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.HodgeTatePair.twist`, `twistHom`, `twistFunctor`: twisting a Hodge–Tate pair
-  and its morphisms along `g : R →+* R`, with `twist_test`, `twist_rank`, `twist_genericRing`,
-  `twist_freeModule`, `twist_id`, `twist_twist`, `twistHom_testHom`, `twistHom_modHom_apply`,
-  `twistFunctor_obj`, `twistFunctor_map`, `twistFunctor_id`, and `twistFunctor_comp`.
-* `TauCeti.PadicTest.HodgeTatePair.twistForgetTestIso` (`twistForgetTestIso_hom_app`,
-  `twistForgetTestIso_inv_app`):
-  `twistFunctor g ⋙ forgetTest p R ≅ forgetTest p R ⋙ PadicTest.twistFunctor g`.
-* `TauCeti.PadicTest.HodgeTatePair.semilinearMap_twistHom`,
-  `TauCeti.PadicTest.HodgeTatePair.semilinearContraction_twistHom`, and
-  `TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso` (`twistExteriorAlgIso_hom_app_apply`,
-  `twistExteriorAlgIso_inv_app_apply`):
-  `twistFunctor g ⋙ exteriorAlg p R ≅ exteriorAlg p R`.
-* `TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso_inv_app_comp_whiskerLeft_component`:
-  `(contractionCocycle p R).whiskerLeft (twistFunctor g)` is intertwined with
-  `contractionCocycle p R` by `(twistExteriorAlgIso g).inv`.
-* `TauCeti.PadicTest.HodgeTatePair.contractionCocycle_totalExtClass_pow_comp_mk₀_twistFunctor`:
-  for any `h : ℕ` and any compatible target `π₀ : exteriorAlg p R ⟶ H`,
-  `eH : twistFunctor g ⋙ H ⟶ H`, restricting `(contractionCocycle p R).totalExtClass ^ h ∘ mk₀ π₀`
-  along `twistFunctor g` and composing with `(twistExteriorAlgIso g).inv` and `eH` recovers
-  `(contractionCocycle p R).totalExtClass ^ h ∘ mk₀ π₀`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.twist`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistHom)}`twistHom`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistFunctor)}`twistFunctor`: twisting a
+  Hodge–Tate pair and its morphisms along $`g` (a ring endomorphism of $`R`), with
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_test)}`twist_test`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_rank)}`twist_rank`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_genericRing)}`twist_genericRing`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_freeModule)}`twist_freeModule`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_id)}`twist_id`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twist_twist)}`twist_twist`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistHom_testHom)}`twistHom_testHom`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistHom_modHom_apply)}`twistHom_modHom_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistFunctor_obj)}`twistFunctor_obj`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistFunctor_map)}`twistFunctor_map`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistFunctor_id)}`twistFunctor_id`, and
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistFunctor_comp)}`twistFunctor_comp`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.twistForgetTestIso`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.twistForgetTestIso_hom_app)}`twistForgetTestIso_hom_app`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistForgetTestIso_inv_app)}`twistForgetTestIso_inv_app`):
+  $`\operatorname{twistFunctor}(g) \ggg \operatorname{forgetTest}(p, R) \cong \operatorname{forgetTest}(p, R) \ggg \operatorname{PadicTest.twistFunctor}(g)`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.semilinearMap_twistHom`,
+  {forward}`TauCeti.PadicTest.HodgeTatePair.semilinearContraction_twistHom`, and
+  {forward}`TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso_hom_app_apply)}`twistExteriorAlgIso_hom_app_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso_inv_app_apply)}`twistExteriorAlgIso_inv_app_apply`):
+  $`\operatorname{twistFunctor}(g) \ggg \operatorname{exteriorAlg}(p, R) \cong \operatorname{exteriorAlg}(p, R)`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso_inv_app_comp_whiskerLeft_component`:
+  $`\operatorname{contractionCocycle}(p, R)` whiskered on the left by
+  $`\operatorname{twistFunctor}(g)` is intertwined with $`\operatorname{contractionCocycle}(p, R)`
+  by $`\operatorname{twistExteriorAlgIso}(g)^{-1}`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.contractionCocycle_totalExtClass_pow_comp_mk₀_twistFunctor`:
+  for any $`h : \mathbb{N}` and any compatible target
+  $`\pi_0 : \operatorname{exteriorAlg}(p, R) \longrightarrow H`,
+  $`\mathit{eH} : \operatorname{twistFunctor}(g) \ggg H \longrightarrow H`, restricting
+  $`\operatorname{totalExtClass}(\operatorname{contractionCocycle}(p, R))^h \circ \operatorname{mk}_0(\pi_0)`
+  along {forward}`TauCeti.PadicTest.HodgeTatePair.twistFunctor` applied to $`g` and composing with
+  $`\operatorname{twistExteriorAlgIso}(g)^{-1}` and $`\mathit{eH}` recovers
+  $`\operatorname{totalExtClass}(\operatorname{contractionCocycle}(p, R))^h \circ \operatorname{mk}_0(\pi_0)`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean` (`New.Variety.HodgeTatePair.galTwist`,
-`New.Variety.HodgeTatePair.contractionPow_galTwist`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean)
+(the source's definition New.Variety.HodgeTatePair.galTwist, the source's theorem on contraction
+powers under the Galois twist).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -63,8 +92,8 @@ namespace TauCeti.PadicTest.HodgeTatePair
 
 variable {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
 
-/-- Twist a Hodge–Tate pair `P = (S, T^r)` by a ring endomorphism `g : R →+* R`, twisting its
-underlying `p`-adic test while keeping the rank unchanged. -/
+/-- Twist a Hodge–Tate pair $`P = (S, T^r)` by a ring endomorphism {lean}`g : R →+* R`, twisting its
+underlying {lean}`p`-adic test while keeping the rank unchanged. -/
 @[expose]
 def twist (g : R →+* R) (P : HodgeTatePair p R) : HodgeTatePair p R :=
   ⟨P.test.twist g, P.rank⟩
@@ -77,12 +106,12 @@ theorem twist_test (g : R →+* R) (P : HodgeTatePair p R) : (P.twist g).test = 
 theorem twist_rank (g : R →+* R) (P : HodgeTatePair p R) : (P.twist g).rank = P.rank :=
   rfl
 
-/-- Twisting leaves the generic ring `P.GenericRing` definitionally unchanged. -/
+/-- Twisting leaves the generic ring {lean}`P.GenericRing` definitionally unchanged. -/
 theorem twist_genericRing (g : R →+* R) (P : HodgeTatePair p R) :
     (P.twist g).GenericRing = P.GenericRing :=
   rfl
 
-/-- Twisting leaves the free module `P.FreeModule` definitionally unchanged. -/
+/-- Twisting leaves the free module {lean}`P.FreeModule` definitionally unchanged. -/
 theorem twist_freeModule (g : R →+* R) (P : HodgeTatePair p R) :
     (P.twist g).FreeModule = P.FreeModule :=
   rfl
@@ -96,7 +125,7 @@ theorem twist_twist (g h : R →+* R) (P : HodgeTatePair p R) :
     (P.twist g).twist h = P.twist (g.comp h) :=
   rfl
 
-/-- Twist a morphism of Hodge–Tate pairs `f : P ⟶ Q` along `g : R →+* R`. -/
+/-- Twist a morphism of Hodge–Tate pairs $`f : P \longrightarrow Q` along {lean}`g : R →+* R`. -/
 noncomputable def twistHom (g : R →+* R) {P Q : HodgeTatePair p R} (f : P ⟶ Q) :
     P.twist g ⟶ Q.twist g where
   testHom := PadicTest.twistHom g f.testHom
@@ -117,7 +146,8 @@ theorem twistHom_modHom_apply (g : R →+* R) {P Q : HodgeTatePair p R} (f : P �
     (m : (P.twist g).FreeModule) : (twistHom g f).modHom m = f.modHom m :=
   (rfl)
 
-/-- The endofunctor `(S, T^r) ↦ (gS, T^r)` on `HodgeTatePair p R` induced by `g : R →+* R`. -/
+/-- The endofunctor $`(S, T^r) \mapsto (gS, T^r)` on {lean}`HodgeTatePair p R` induced by
+{lean}`g : R →+* R`. -/
 @[expose]
 noncomputable def twistFunctor (g : R →+* R) : HodgeTatePair p R ⥤ HodgeTatePair p R where
   obj := twist g
@@ -169,7 +199,7 @@ theorem twistFunctor_comp (g h : R →+* R) :
       exact h₁.trans h₃.symm)
       fun _ ↦ rfl
 
-/-- Twisting commutes strictly with the forgetful functor to `p`-adic tests. -/
+/-- Twisting commutes strictly with the forgetful functor to {lean}`p`-adic tests. -/
 noncomputable def twistForgetTestIso (g : R →+* R) :
     twistFunctor (p := p) g ⋙ forgetTest p R ≅ forgetTest p R ⋙ PadicTest.twistFunctor g :=
   Iso.refl _
@@ -235,9 +265,9 @@ theorem semilinearContraction_twistHom (g : R →+* R) {P Q : HodgeTatePair p R}
       ← semilinearMap_twistHom g f a, ← semilinearMap_twistHom g f b]
     exact ExteriorAlgebra.semilinearContraction_mul (twistHom g f).modHom a b
 
-/-- Twisting leaves the exterior algebra functor `exteriorAlg p R` naturally isomorphic to
-itself (via `Iso.refl _`, using the definitional equalities `twist_genericRing` and
-`twist_freeModule`). -/
+/-- Twisting leaves the exterior algebra functor {lean}`exteriorAlg p R` naturally isomorphic to
+itself (via {name}`Iso.refl`, using the definitional equalities {name}`twist_genericRing` and
+{name}`twist_freeModule`). -/
 noncomputable def twistExteriorAlgIso (g : R →+* R) :
     twistFunctor (p := p) g ⋙ exteriorAlg p R ≅ exteriorAlg p R :=
   -- `twist_genericRing` and `twist_freeModule` are definitional (`rfl`), so `Iso.refl _` gives
@@ -261,8 +291,9 @@ theorem twistExteriorAlgIso_inv_app_apply (g : R →+* R) (P : HodgeTatePair p R
         ((twistExteriorAlgIso (p := p) g).inv.app P) x = x := by
   rfl
 
-/-- Restricting the contraction 1-cocycle along `twistFunctor g` is intertwined with
-`contractionCocycle p R` by `(twistExteriorAlgIso g).inv`. -/
+/-- Restricting the contraction 1-cocycle along
+{forward}`TauCeti.PadicTest.HodgeTatePair.twistFunctor` applied to $`g` is intertwined with
+{lean}`contractionCocycle p R` by $`\operatorname{twistExteriorAlgIso}(g)^{-1}`. -/
 theorem twistExteriorAlgIso_inv_app_comp_whiskerLeft_component (g : R →+* R)
     {P Q : HodgeTatePair p R} (f : P ⟶ Q) :
     (twistExteriorAlgIso (p := p) g).inv.app P ≫
@@ -274,11 +305,14 @@ theorem twistExteriorAlgIso_inv_app_comp_whiskerLeft_component (g : R →+* R)
     ((semilinearContraction_twistHom g f x).trans
       (contractionCocycle_component_apply p R f x).symm)
 
-/-- **Twist invariance of contraction Yoneda powers.** For any `h : ℕ` and any target functor `H`
-with `π₀ : exteriorAlg p R ⟶ H` and `eH : twistFunctor g ⋙ H ⟶ H` compatible with
-`twistExteriorAlgIso g`, restricting `(contractionCocycle p R).totalExtClass ^ h ∘ mk₀ π₀` along
-`twistFunctor g` and composing with `(twistExteriorAlgIso g).inv` and `eH` recovers the same
-class in `TotalExt`. -/
+/-- *Twist invariance of contraction Yoneda powers.* For any $`h : \mathbb{N}` and any target
+functor {lean}`H` with {lean}`π₀ : exteriorAlg p R ⟶ H` and {lean}`eH : twistFunctor g ⋙ H ⟶ H`
+compatible with {forward}`TauCeti.PadicTest.HodgeTatePair.twistExteriorAlgIso` applied to $`g`,
+restricting
+$`\operatorname{totalExtClass}(\operatorname{contractionCocycle}(p, R))^h \circ \operatorname{mk}_0(\pi_0)`
+along {forward}`TauCeti.PadicTest.HodgeTatePair.twistFunctor` applied to $`g` and composing with
+$`\operatorname{twistExteriorAlgIso}(g)^{-1}` and {lean}`eH` recovers the same class in
+{name}`TotalExt`. -/
 theorem contractionCocycle_totalExtClass_pow_comp_mk₀_twistFunctor
     [HasExt.{w} (HodgeTatePair p R ⥤ AddCommGrpCat.{u})]
     (g : R →+* R) {H : HodgeTatePair p R ⥤ AddCommGrpCat.{u}}

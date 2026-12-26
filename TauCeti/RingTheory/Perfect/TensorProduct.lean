@@ -7,46 +7,52 @@ module
 
 public import TauCeti.RingTheory.Ideal.TensorProduct
 public import TauCeti.RingTheory.Perfect.FrobeniusRootIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Tensor products of perfect rings and `Tor₁` of radical quotients
+# Tensor products of perfect rings and $`\operatorname{Tor}_1` of radical quotients
 
-Let `A` be a perfect ring of prime characteristic `p`, let `I` be a radical ideal of `A` and let
-`C` be a perfect `A`-algebra. We show that `I ⊗[A] C → A ⊗[A] C` is injective, that is,
-`Tor₁^A(A ⧸ I, C) = 0`. Thus `I ⊗[A] C` maps isomorphically onto the extended ideal `I C`, which
-is radical by `Ideal.IsRadical.map`, while `(A ⧸ I) ⊗[A] C` is the reduced quotient `C ⧸ I C` by
-`Algebra.TensorProduct.quotIdealMapEquivTensorQuot`. No flatness is involved: `A ⧸ I` is usually
-not flat over `A`.
+Let $`A` be a perfect ring of prime characteristic $`p`, let $`I` be a radical ideal of $`A` and let
+$`C` be a perfect $`A`-algebra. We show that $`I \otimes_{A} C \to A \otimes_{A} C` is injective,
+that is, $`\operatorname{Tor}_1^A(A / I, C) = 0`. Thus $`I \otimes_{A} C` maps isomorphically onto
+the extended ideal $`I C`, which is radical by {name}`Ideal.IsRadical.map`, while
+$`(A / I) \otimes_{A} C` is the reduced quotient $`C / I C` by
+{name}`Algebra.TensorProduct.quotIdealMapEquivTensorQuot`. No flatness is involved: $`A / I` is
+usually not flat over $`A`.
 
-For a Frobenius-root ideal `J_f = √(f)` the statement only needs `C` to be reduced: every element
-of `J_f ⊗[A] C` has the form `f ^ (1 / p ^ n) ⊗ c`, and if `f ^ (1 / p ^ n) c = 0` then this
-tensor vanishes after rewriting it through the next root `f ^ (1 / p ^ (n + 1))`. For the radical
-of a finitely generated ideal, write it as a finite sum of Frobenius-root ideals and use
-`Ideal.sup_subtype_rTensor_injective`: the needed identity `I C ∩ J C = (I ⊓ J) C` is
-`Ideal.IsRadical.map_inf`. A general radical ideal is the directed union of such radicals.
+For a Frobenius-root ideal $`J_f = \sqrt{f}` the statement only needs $`C` to be reduced: every
+element of $`J_f \otimes_{A} C` has the form $`f^{1 / p^n} \otimes c`, and if $`f^{1 / p^n} c = 0`
+then this tensor vanishes after rewriting it through the next root $`f^{1 / p^{n + 1}}`. For the
+radical of a finitely generated ideal, write it as a finite sum of Frobenius-root ideals and use
+{name}`Ideal.sup_subtype_rTensor_injective`: the needed identity $`I C \cap J C = (I \sqcap J) C` is
+{name}`Ideal.IsRadical.map_inf`. A general radical ideal is the directed union of such radicals.
 
-This is the `Tor₁` part of the Tor independence of perfect rings, which asserts
-`Tor_i^A(B, C) = 0` for all `i > 0` and all maps `B ← A → C` of perfect rings, in the case where
-`B = A ⧸ I` is a quotient.
+This is the $`\operatorname{Tor}_1` part of the Tor independence of perfect rings, which asserts
+$`\operatorname{Tor}_i^A(B, C) = 0` for all $`i > 0` and all maps $`B \leftarrow A \to C` of perfect
+rings, in the case where $`B = A / I` is a quotient.
 
-The file also shows that `B ⊗[A] C` is perfect whenever `A`, `B` and `C` are perfect
-(`Algebra.TensorProduct.perfectRing`): its `p`-th root is `b ⊗ c ↦ b ^ (1 / p) ⊗ c ^ (1 / p)`,
-which is well defined because `(a • b) ^ (1 / p) = a ^ (1 / p) • b ^ (1 / p)`. Perfectness of `A`
-is needed: over `A = 𝔽_p[t]`, with `B = 𝔽_p[t ^ (1 / p ^ ∞)]` perfect, the element
-`t ^ (1 / p) ⊗ 1 - 1 ⊗ t ^ (1 / p)` of `B ⊗[A] B` is nonzero, but its `p`-th power vanishes.
+The file also shows that $`B \otimes_{A} C` is perfect whenever $`A`, $`B` and $`C` are perfect
+({forward}`Algebra.TensorProduct.perfectRing`): its $`p`-th root is
+$`b \otimes c \mapsto b^{1 / p} \otimes c^{1 / p}`, which is well defined because
+$`(a \cdot b)^{1 / p} = a^{1 / p} \cdot b^{1 / p}`. Perfectness of $`A` is needed: over
+$`A = \mathbb{F}_p[t]`, with $`B = \mathbb{F}_p[t^{1 / p^{\infty}}]` perfect, the element
+$`t^{1 / p} \otimes 1 - 1 \otimes t^{1 / p}` of $`B \otimes_{A} B` is nonzero, but its $`p`-th power
+vanishes.
 
 ## Main results
 
-* `TauCeti.frobeniusRootIdeal_subtype_rTensor_injective`: `J_f ⊗[A] C → A ⊗[A] C` is injective for
-  every reduced `A`-algebra `C`.
-* `TauCeti.subtype_rTensor_injective_of_isRadical`: `I ⊗[A] C → A ⊗[A] C` is injective for every
-  radical ideal `I` of `A` and every perfect `A`-algebra `C`.
-* `Algebra.TensorProduct.perfectRing`: the tensor product of two perfect algebras over a perfect
-  ring is perfect.
+* {forward}`TauCeti.frobeniusRootIdeal_subtype_rTensor_injective`:
+  $`J_f \otimes_{A} C \to A \otimes_{A} C` is injective for every reduced $`A`-algebra $`C`.
+* {forward}`TauCeti.subtype_rTensor_injective_of_isRadical`: $`I \otimes_{A} C \to A \otimes_{A} C`
+  is injective for every radical ideal $`I` of $`A` and every perfect $`A`-algebra $`C`.
+* {forward}`Algebra.TensorProduct.perfectRing`: the tensor product of two perfect algebras over a
+  perfect ring is perfect.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Lemma 3.16 and its proof.
 -/
 
@@ -59,8 +65,9 @@ namespace TauCeti
 variable {A : Type*} [CommRing A] {p : ℕ} [ExpChar A p] [PerfectRing A p] [hp : Fact p.Prime]
   (C : Type*) [CommRing C] [Algebra A C]
 
-/-- **`Tor₁` of `A ⧸ J_f`.** For a Frobenius-root ideal `J_f = √(f)` of a perfect ring `A` and a
-reduced `A`-algebra `C`, the map `J_f ⊗[A] C → A ⊗[A] C` is injective. -/
+/-- *$`\operatorname{Tor}_1` of $`A / J_f`.* For a Frobenius-root ideal $`J_f = \sqrt{f}` of a
+perfect ring {lean}`A` and a reduced {lean}`A`-algebra {lean}`C`, the map
+$`J_f \otimes_{A} C \to A \otimes_{A} C` is injective. -/
 theorem frobeniusRootIdeal_subtype_rTensor_injective [IsReduced C] (f : A) :
     Function.Injective ((frobeniusRootIdeal A p f).subtype.rTensor C) := by
   -- `ρ n` is the `p ^ n`-th root of `f`, as an element of `J_f`.
@@ -104,9 +111,10 @@ theorem frobeniusRootIdeal_subtype_rTensor_injective [IsReduced C] (f : A) :
       hc, mul_zero]
   rw [tmul_eq hρ', Algebra.smul_def, map_pow, hsc, tmul_zero]
 
-/-- **`Tor₁` of radical quotients of perfect rings.** For a radical ideal `I` of a perfect ring `A`
-and a perfect `A`-algebra `C`, the map `I ⊗[A] C → A ⊗[A] C` is injective, that is,
-`Tor₁^A(A ⧸ I, C) = 0`. -/
+/-- *$`\operatorname{Tor}_1` of radical quotients of perfect rings.* For a radical ideal {lean}`I`
+of a perfect ring {lean}`A` and a perfect {lean}`A`-algebra {lean}`C`, the map
+$`I \otimes_{A} C \to A \otimes_{A} C` is injective, that is,
+$`\operatorname{Tor}_1^A(A / I, C) = 0`. -/
 theorem subtype_rTensor_injective_of_isRadical [ExpChar C p] [PerfectRing C p] {I : Ideal A}
     (hI : I.IsRadical) : Function.Injective (I.subtype.rTensor C) := by
   have := isReduced_of_perfectRing C p
@@ -142,7 +150,8 @@ variable {A B C : Type*} [CommSemiring A] [CommSemiring B] [CommSemiring C] [Alg
   [Algebra A C] (p : ℕ) [ExpChar A p] [PerfectRing A p] [ExpChar B p] [PerfectRing B p]
   [ExpChar C p] [PerfectRing C p]
 
-/-- The `p`-th root of `B ⊗[A] C`, `b ⊗ c ↦ b ^ (1 / p) ⊗ c ^ (1 / p)`, as an additive map. -/
+/-- The {lean}`p`-th root of $`B \otimes_{A} C`, $`b \otimes c \mapsto b^{1 / p} \otimes c^{1 / p}`,
+as an additive map. -/
 private noncomputable def pthRoot : B ⊗[A] C →+ B ⊗[A] C :=
   liftAddHom
     { toFun b :=

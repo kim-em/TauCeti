@@ -11,48 +11,66 @@ public import TauCeti.RingTheory.WittVector.KisinMap
 
 import TauCeti.RingTheory.Perfectoid.Integral.Tilt
 import TauCeti.RingTheory.WittVector.Primitive.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Construction of charts in `A_inf`
+# Construction of charts in $`A_{\inf}`
 
-Let `A` be a `p`-adically complete integral perfectoid ring (`IsIntegralPerfectoid p A`) in which
-`p` is not a unit, with tilt `A♭ = PreTilt A p` and constant ring
-`Λ = W(frobeniusFixedSubring A♭ p f)`.
+Let $`A` be a $`p`-adically complete integral perfectoid ring
+({name (full := TauCeti.Perfectoid.IsIntegralPerfectoid)}`IsIntegralPerfectoid` for $`p` and $`A`)
+in which $`p` is not a unit, with tilt $`A^\flat = \operatorname{PreTilt}(A, p)` and constant ring
+$`\Lambda = W(\operatorname{frobeniusFixedSubring}(A^\flat, p, f))`.
 
-Given `u ∈ A♭` such that `A♭` is `u`-adically complete and `u.untilt ^ e * v = -p` for a unit
-`v : Aˣ`, evaluating power series via the Kisin map
-`TauCeti.WittVector.kisinMap p (frobeniusFixedSubring A♭ p f).subtype u : Λ⟦X⟧ →+* W(A♭)` sends `X`
-to `[u]`. For any unit series `unitSeries : Λ⟦X⟧ˣ` with `θ(kisinMap unitSeries) = v`, the element
-`E = [u] ^ e * kisinMap unitSeries + p` is distinguished in `ker θ`, producing a chart
-`Chart p A f` (`TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg`). Whenever `x : A` lies in the range
-of `PreTilt.untilt : A♭ → A` and satisfies `x ^ e * v = -p`, `x` lifts to `u ∈ A♭` with
-`p ∣ u.untilt ^ e` (so `A♭` is `u`-adically complete), and every unit series lifting `v` under `θ`
-yields a chart (`TauCeti.Perfectoid.Chart.exists_of_pow_mul_eq_neg`).
+Given $`u \in A^\flat` such that $`A^\flat` is $`u`-adically complete and
+$`\operatorname{untilt}(u)^e \cdot v = -p` for a unit $`v : A^x`, evaluating power series via the
+Kisin map $`\operatorname{kisinMap}(p, \operatorname{subtype}, u)`, a ring homomorphism from
+$`\Lambda[[X]]` to $`W(A^\flat)` built from the inclusion of
+$`\operatorname{frobeniusFixedSubring}(A^\flat, p, f)` sends $`X` to $`[u]`. For any unit series
+$`\mathrm{unitSeries} \in \Lambda[[X]]^\times` with
+$`\theta(\operatorname{kisinMap}(\mathrm{unitSeries})) = v`, the element
+$`E = [u]^e \cdot \operatorname{kisinMap}(\mathrm{unitSeries}) + p` is distinguished in
+$`\ker \theta`, producing a chart $`\operatorname{Chart}(p, A, f)`
+({forward}`TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg`). Whenever $`x : A` lies in the range of
+$`\operatorname{untilt} : A^\flat \to A` and satisfies $`x^e \cdot v = -p`, $`x` lifts to
+$`u \in A^\flat` with $`p \mid \operatorname{untilt}(u)^e` (so $`A^\flat` is $`u`-adically
+complete), and every unit series lifting $`v` under $`\theta` yields a chart
+({forward}`TauCeti.Perfectoid.Chart.exists_of_pow_mul_eq_neg`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg` (with `ofUntiltPowMulEqNeg_seriesMap`,
-  `ofUntiltPowMulEqNeg_uniformizer`, `ofUntiltPowMulEqNeg_e`, `ofUntiltPowMulEqNeg_unitSeries`,
-  `ofUntiltPowMulEqNeg_z`): explicit constructor for `Chart p A f` from `u.untilt ^ e * v = -p` and
-  a unit series lifting `v` under `θ` via `TauCeti.WittVector.kisinMap`.
-* `TauCeti.Perfectoid.Chart.exists_of_pow_mul_eq_neg`: a power-series map `ev` with `θ(ev X) = x`
-  that becomes a chart for every unit series lifting `v` under `θ`, whenever `x` lies in the range
-  of `PreTilt.untilt` and `x ^ e * v = -p`.
+* {forward}`TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg` (with
+  {forward (full := TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg_seriesMap)}`ofUntiltPowMulEqNeg_seriesMap`,
+  {forward (full := TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg_uniformizer)}`ofUntiltPowMulEqNeg_uniformizer`,
+  {forward (full := TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg_e)}`ofUntiltPowMulEqNeg_e`,
+  {forward (full := TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg_unitSeries)}`ofUntiltPowMulEqNeg_unitSeries`,
+  {forward (full := TauCeti.Perfectoid.Chart.ofUntiltPowMulEqNeg_z)}`ofUntiltPowMulEqNeg_z`):
+  explicit constructor for $`\operatorname{Chart}(p, A, f)` from
+  $`\operatorname{untilt}(u)^e \cdot v = -p` and a unit series lifting $`v` under $`\theta` via
+  {name}`TauCeti.WittVector.kisinMap`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_of_pow_mul_eq_neg`: a power-series map $`\mathrm{ev}`
+  with $`\theta(ev X) = x` that becomes a chart for every unit series lifting $`v` under $`\theta`,
+  whenever $`x` lies in the range of {name}`PreTilt.untilt` and $`x^e \cdot v = -p`.
 
 ## Provenance
 
-Adapted from `New.Lift.exists_algHom_X_eq` and `New.Lift.exists_chart_of_pow_mul_eq_neg` in
-`src/Lib/PadicHodge/Kisin/Charts.lean` of grh-lean
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `O_C` to arbitrary integral perfectoid
-rings `A` using `TauCeti.WittVector.kisinMap` and
-`IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`.
+Adapted from the source's lemma on lifting algebra homomorphisms with prescribed image of X and the
+source's chart existence lemma from a relation of the form x^e v = -p in
+[src/Lib/PadicHodge/Kisin/Charts.lean][Charts] of grh-lean (https://github.com/lsernau/grh-lean at
+commit [72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), generalized from $`O_C` to arbitrary integral perfectoid rings $`A` using
+{name}`TauCeti.WittVector.kisinMap` and
+{name (full := TauCeti.Perfectoid.IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished)}`IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, Progr. Math. 253 (2006).
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* M. Kisin, _Crystalline representations and F-crystals_, Progr. Math. 253 (2006).
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   Remark 3.11 and §4.
+
+[Charts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Charts.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -73,8 +91,9 @@ variable {f : ℕ} (hf : f ≠ 0) {u : PreTilt A p} [IsAdicComplete (span {u}) (
     (TauCeti.WittVector.kisinMap p (frobeniusFixedSubring (PreTilt A p) p f).subtype u
       unitSeries) = v)
 
-/-- Construct `Chart p A f` over an integral perfectoid ring `A` from `u.untilt ^ e * v = -p` and
-a unit power series lifting `v` under `θ` along `TauCeti.WittVector.kisinMap`. -/
+/-- Construct {lean}`Chart p A f` over an integral perfectoid ring {lean}`A` from
+{lean}`u.untilt ^ e * v = -p` and a unit power series lifting {lean}`v` under $`\theta` along
+{name}`TauCeti.WittVector.kisinMap`. -/
 noncomputable def ofUntiltPowMulEqNeg : Chart p A f where
   f_ne_zero := hf
   seriesMap := TauCeti.WittVector.kisinMap p (frobeniusFixedSubring (PreTilt A p) p f).subtype u
@@ -104,32 +123,32 @@ noncomputable def ofUntiltPowMulEqNeg : Chart p A f where
         ((span {u}).pow_mem_of_mem (mem_span_singleton_self u) e (Nat.pos_of_ne_zero he)) _
     exact (IsIntegralPerfectoid.ker_fontaineTheta_eq_span_iff_isDistinguished hker).mpr hdist
 
-/-- The `seriesMap` of `ofUntiltPowMulEqNeg` is `TauCeti.WittVector.kisinMap`. -/
+/-- The {name}`seriesMap` of {name}`ofUntiltPowMulEqNeg` is {name}`TauCeti.WittVector.kisinMap`. -/
 @[simp]
 theorem ofUntiltPowMulEqNeg_seriesMap :
     (ofUntiltPowMulEqNeg hf h unitSeries hunit).seriesMap =
       TauCeti.WittVector.kisinMap p (frobeniusFixedSubring (PreTilt A p) p f).subtype u :=
   (rfl)
 
-/-- The `uniformizer` of `ofUntiltPowMulEqNeg` is `u`. -/
+/-- The {name}`uniformizer` of {name}`ofUntiltPowMulEqNeg` is {lean}`u`. -/
 @[simp]
 theorem ofUntiltPowMulEqNeg_uniformizer :
     (ofUntiltPowMulEqNeg hf h unitSeries hunit).uniformizer = u :=
   (rfl)
 
-/-- The exponent `e` of `ofUntiltPowMulEqNeg` is `e`. -/
+/-- The exponent {name}`e` of {name}`ofUntiltPowMulEqNeg` is {name}`e`. -/
 @[simp]
 theorem ofUntiltPowMulEqNeg_e :
     (ofUntiltPowMulEqNeg hf h unitSeries hunit).e = e :=
   (rfl)
 
-/-- The `unitSeries` of `ofUntiltPowMulEqNeg` is `unitSeries`. -/
+/-- The {name}`unitSeries` of {name}`ofUntiltPowMulEqNeg` is {name}`unitSeries`. -/
 @[simp]
 theorem ofUntiltPowMulEqNeg_unitSeries :
     (ofUntiltPowMulEqNeg hf h unitSeries hunit).unitSeries = unitSeries :=
   (rfl)
 
-/-- The uniformizer coordinate `z` of `ofUntiltPowMulEqNeg` is `[u]`. -/
+/-- The uniformizer coordinate {name}`z` of {name}`ofUntiltPowMulEqNeg` is $`[u]`. -/
 @[simp]
 theorem ofUntiltPowMulEqNeg_z :
     (ofUntiltPowMulEqNeg hf h unitSeries hunit).z = teichmuller p u := by
@@ -137,10 +156,12 @@ theorem ofUntiltPowMulEqNeg_z :
 
 end OfUntiltPowMulEqNeg
 
-/-- **Charts from an Eisenstein relation, given a unit series.** Over an integral perfectoid ring
-`A`, if `x : A` lies in the range of `PreTilt.untilt` and satisfies `x ^ e * v = -p`, then there
-exists `ev : Λ⟦X⟧ →+* W(A♭)` with `θ(ev X) = x` such that every unit series `unitSeries : Λ⟦X⟧ˣ`
-with `θ(ev unitSeries) = v` completes `ev` to a chart `Chart p A f`. -/
+/-- *Charts from an Eisenstein relation, given a unit series.* Over an integral perfectoid ring
+{lean}`A`, if $`x : A` lies in the range of {name}`PreTilt.untilt` and satisfies
+$`x^e \cdot v = -p`, then there exists $`\mathrm{ev}`, a ring homomorphism from $`\Lambda[[X]]` to
+$`W(A^\flat)`, with $`\theta(ev X) = x` such that every unit series
+$`\mathrm{unitSeries} \in \Lambda[[X]]^\times` with $`\theta(\mathrm{ev}(\mathrm{unitSeries})) = v`
+completes $`\mathrm{ev}` to a chart {lean}`Chart p A f`. -/
 theorem exists_of_pow_mul_eq_neg {f : ℕ} (hf : f ≠ 0)
     {x : A} (hx : x ∈ Set.range (PreTilt.untilt : PreTilt A p → A))
     {e : ℕ} {v : Aˣ} (h : x ^ e * v = -(p : A)) :

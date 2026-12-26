@@ -11,37 +11,41 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Basic
 import TauCeti.RingTheory.AdjoinRoot.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Units of cyclotomic completions
 
-An element of the cyclotomic completion `R[q]^S` is a unit exactly when its residue modulo `Φ_n`
-is a unit for every order `n ∈ S`
-(`TauCeti.CycloCompletion.isUnit_iff_forall_isUnit_proj_cyclotomic`): a polynomial representing
-the residue modulo an index is then coprime to every cyclotomic factor of the index, hence to the
-index, so every residue is a unit. For the image of a polynomial `p`, this says that `p` is
-coprime to `Φ_n` for every `n ∈ S` (`TauCeti.CycloCompletion.isUnit_fromPoly_iff_forall_isCoprime`).
-Together with
-the comaximality of cyclotomic polynomials, this gives Habiro's examples of units:
+An element of the cyclotomic completion $`R[q]^S` is a unit exactly when its residue modulo
+$`\Phi_n` is a unit for every order $`n \in S`
+({forward}`TauCeti.CycloCompletion.isUnit_iff_forall_isUnit_proj_cyclotomic`): a polynomial
+representing the residue modulo an index is then coprime to every cyclotomic factor of the index,
+hence to the index, so every residue is a unit. For the image of a polynomial $`p`, this says that
+$`p` is coprime to $`\Phi_n` for every $`n \in S`
+({name}`TauCeti.CycloCompletion.isUnit_fromPoly_iff_forall_isCoprime`). Together with the
+comaximality of cyclotomic polynomials, this gives Habiro's examples of units:
 
-* `TauCeti.CycloCompletion.isUnit_fromPoly_one_sub_X_iff`: over a nonzero ring, `1 - q` is a unit
-  of `R[q]^S` exactly when `S` does not contain one and, for every positive power `p ^ a ∈ S` of a
-  prime `p`, the prime `p` is a unit of `R`. Over `ℤ` this says that `S` contains neither one nor a
-  prime power.
-* `TauCeti.CycloCompletion.isUnit_fromPoly_sum_neg_X_pow`: for odd `m`, the alternating sum
-  `∑_{i < m} (-q) ^ i` is a unit of `R[q]^S` whenever every order in `S` is coprime to `2 m`. Its
-  cyclotomic factors are the `Φ_{2 d}` for the divisors `d ≠ 1` of `m`
-  (`Odd.prod_cyclotomic_two_mul_eq_sum_neg_X_pow`). The order `2 d` has two distinct prime
-  factors and is coprime to every order of `S`, so `Φ_{2 d}` is comaximal with every `Φ_n`, `n ∈ S`.
+* {forward}`TauCeti.CycloCompletion.isUnit_fromPoly_one_sub_X_iff`: over a nonzero ring, $`1 - q` is
+  a unit of $`R[q]^S` exactly when $`S` does not contain one and, for every positive power
+  $`p^a \in S` of a prime $`p`, the prime $`p` is a unit of $`R`. Over $`\mathbb{Z}` this says that
+  $`S` contains neither one nor a prime power.
+* {forward}`TauCeti.CycloCompletion.isUnit_fromPoly_sum_neg_X_pow`: for odd $`m`, the alternating
+  sum $`\sum_{i < m} (-q)^i` is a unit of $`R[q]^S` whenever every order in $`S` is coprime to
+  $`2 m`. Its cyclotomic factors are the $`\Phi_{2 d}` for the divisors $`d \ne 1` of $`m`
+  ({name}`Odd.prod_cyclotomic_two_mul_eq_sum_neg_X_pow`). The order $`2 d` has two distinct prime
+  factors and is coprime to every order of $`S`, so $`\Phi_{2 d}` is comaximal with every $`\Phi_n`,
+  $`n \in S`.
 
-Conversely, a polynomial `p` that is not coprime to `Φ_m` for some order `m ∈ T` is not a unit of
-`R[q]^T`. So no ring map from a localization of `R[q]^S` away from `p` to `R[q]^T` keeps `p`
-(`TauCeti.CycloCompletion.apply_algebraMap_fromPoly_ne`): inverting such a `p` does not give the
-restriction `R[q]^S → R[q]^T`.
+Conversely, a polynomial $`p` that is not coprime to $`\Phi_m` for some order $`m \in T` is not a
+unit of $`R[q]^T`. So no ring map from a localization of $`R[q]^S` away from $`p` to $`R[q]^T` keeps
+$`p` ({forward}`TauCeti.CycloCompletion.apply_algebraMap_fromPoly_ne`): inverting such a $`p` does
+not give the restriction $`R[q]^S \to R[q]^T`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §7.1, Proposition 7.1 and Remark 7.1, pp. 1141–1142.
 -/
 
@@ -55,8 +59,8 @@ open PolyFamilyLimit
 
 variable {R : Type*} [CommRing R] {S : Set ℕ}
 
-/-- An element of `R[q]^S` is a unit exactly when its residue modulo `Φ_n` is a unit for every order
-`n ∈ S`. -/
+/-- An element of $`R[q]^S` is a unit exactly when its residue modulo $`\Phi_n` is a unit for every
+order $`n \in S`. -/
 theorem isUnit_iff_forall_isUnit_proj_cyclotomic {x : CycloCompletion R S} :
     IsUnit x ↔ ∀ n (hn : n ∈ S),
       IsUnit (proj ⟨cyclotomic n R, cyclotomic_mem_cycloIndex hn⟩ x) := by
@@ -78,9 +82,10 @@ theorem isUnit_iff_forall_isUnit_proj_cyclotomic {x : CycloCompletion R S} :
   | mul g₁ g₂ _ _ ih₁ ih₂ =>
     exact fun hdvd ↦ (ih₁ (dvd_of_mul_right_dvd hdvd)).mul_left (ih₂ (dvd_of_mul_left_dvd hdvd))
 
-/-- Over a nonzero ring, `1 - q` is a unit of `R[q]^S` exactly when `S` does not contain one and,
-for every positive power `p ^ a ∈ S` of a prime `p`, the prime `p` is a unit of `R`. Indeed `Φ_n`
-and `q - 1 = Φ₁` are coprime exactly when the adjacency index of `n` and one is a unit. -/
+/-- Over a nonzero ring, $`1 - q` is a unit of $`R[q]^S` exactly when {lean}`S` does not contain one
+and, for every positive power $`p^a \in S` of a prime $`p`, the prime $`p` is a unit of {lean}`R`.
+Indeed $`\Phi_n` and $`q - 1 = \Phi_1` are coprime exactly when the adjacency index of $`n` and one
+is a unit. -/
 theorem isUnit_fromPoly_one_sub_X_iff [Nontrivial R] :
     IsUnit (fromPoly R S (1 - X)) ↔ ∀ n ∈ S, n ≠ 1 ∧ (IsPrimePow n → IsUnit (n.minFac : R)) := by
   rw [isUnit_fromPoly_iff_forall_isCoprime]
@@ -93,8 +98,8 @@ theorem isUnit_fromPoly_one_sub_X_iff [Nontrivial R] :
   · simp [h1, hpp]
   · simp [h1, hpp]
 
-/-- For odd `m`, the alternating sum `∑_{i < m} (-q) ^ i` is a unit of `R[q]^S` whenever every
-order in `S` is coprime to `2 m`. -/
+/-- For odd {lean}`m`, the alternating sum $`\sum_{i < m} (-q)^i` is a unit of $`R[q]^S` whenever
+every order in {lean}`S` is coprime to $`2 m`. -/
 theorem isUnit_fromPoly_sum_neg_X_pow {m : ℕ} (hm : Odd m) (hS : ∀ n ∈ S, n.Coprime (2 * m)) :
     IsUnit (fromPoly R S (∑ i ∈ Finset.range m, (-X) ^ i)) := by
   rw [← hm.prod_cyclotomic_two_mul_eq_sum_neg_X_pow, isUnit_fromPoly_iff_forall_isCoprime]
@@ -112,9 +117,9 @@ theorem isUnit_fromPoly_sum_neg_X_pow {m : ℕ} (hm : Odd m) (hS : ∀ n ∈ S, 
   · exact cycloAdjIndex_eq_one_of_coprime
       (Nat.Coprime.coprime_dvd_right (mul_dvd_mul_left 2 hdm) (hS n hn)) hn1 (by omega)
 
-/-- If some order `m ∈ T` has `Φ_m` not coprime to the polynomial `p`, then no ring map from a
-localization `L` of `R[q]^S` away from `p` to `R[q]^T` keeps `p`: `p` is a unit of `L` but not of
-`R[q]^T`. -/
+/-- If some order $`m \in T` has $`\Phi_m` not coprime to the polynomial {lean}`p`, then no ring map
+from a localization {lean}`L` of $`R[q]^S` away from {lean}`p` to $`R[q]^T` keeps {lean}`p`:
+{lean}`p` is a unit of {lean}`L` but not of $`R[q]^T`. -/
 theorem apply_algebraMap_fromPoly_ne {T : Set ℕ} {L : Type*} [CommRing L]
     [Algebra (CycloCompletion R S) L] {p : R[X]} [IsLocalization.Away (fromPoly R S p) L]
     {m : ℕ} (hm : m ∈ T) (h : ¬IsCoprime (cyclotomic m R) p) (f : L →+* CycloCompletion R T) :

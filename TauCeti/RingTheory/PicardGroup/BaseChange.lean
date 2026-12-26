@@ -9,26 +9,31 @@ public import Mathlib.RingTheory.PicardGroup
 public import TauCeti.RingTheory.TensorProduct.Maps
 import TauCeti.Algebra.Algebra.Subalgebra.Span
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Base change of Picard groups
 
-For a ring homomorphism `f : R →+* S`, Mathlib's `CommRing.Pic.mapRingHom f` sends the class of an
-invertible `R`-module `M` to the class of `S ⊗[R] M`. This file identifies the base change through
-a spanning semilinear map, and packages the base change along a ring isomorphism as an isomorphism
-of Picard groups.
+For a ring homomorphism $`f` from $`R` to $`S`, Mathlib's {name}`CommRing.Pic.mapRingHom` applied to
+$`f` sends the class of an invertible $`R`-module $`M` to the class of $`S \otimes_{R} M`. This file
+identifies the base change through a spanning semilinear map, and packages the base change along a
+ring isomorphism as an isomorphism of Picard groups.
 
 ## Main declarations
 
-* `CommRing.Pic.mapRingHom_mk_eq_mk`: if an `f`-semilinear map `M → N` to an invertible module
-  spans it, then `N` represents the base change of `M` along `f` in the Picard group.
-* `CommRing.Pic.mapRingEquiv`: the isomorphism of Picard groups induced by a ring isomorphism.
-* `CommRing.Pic.mapRingHom_quotientMk_ker_bijective_iff`: base change along a surjective ring
-  homomorphism `f` is bijective on Picard groups exactly when reduction modulo `ker f` is.
-* `CommRing.Pic.mapRingHom_bijective_of_comp_eq_comp`: in a commutative square
-  `g ∘ f = v ∘ u` of semirings, if base change along `u` and `v` is bijective and base change along
-  `g` is injective on Picard groups, then base change along `f` is bijective on Picard groups.
-* `Subalgebra.exists_baseChange_eq_smul_of_subsingleton_pic`: invertible ideals become
+* {forward}`CommRing.Pic.mapRingHom_mk_eq_mk`: if an $`f`-semilinear map $`M \to N` to an invertible
+  module spans it, then $`N` represents the base change of $`M` along $`f` in the Picard group.
+* {forward}`CommRing.Pic.mapRingEquiv`: the isomorphism of Picard groups induced by a ring
+  isomorphism.
+* {forward}`CommRing.Pic.mapRingHom_quotientMk_ker_bijective_iff`: base change along a surjective
+  ring homomorphism $`f` is bijective on Picard groups exactly when reduction modulo $`\ker f` is.
+* {forward}`CommRing.Pic.mapRingHom_bijective_of_comp_eq_comp`: in a commutative square
+  $`g \circ f = v \circ u` of semirings, if base change along $`u` and $`v` is bijective and base
+  change along $`g` is injective on Picard groups, then base change along $`f` is bijective on
+  Picard groups.
+* {forward}`Subalgebra.exists_baseChange_eq_smul_of_subsingleton_pic`: invertible ideals become
   principal after base change to a subalgebra with trivial Picard group.
 -/
 
@@ -44,9 +49,10 @@ variable {R S : Type*} [CommSemiring R] [CommSemiring S] {f : R →+* S}
   {M N : Type*} [AddCommMonoid M] [Module R M] [Module.Invertible R M]
   [AddCommMonoid N] [Module S N] [Module.Invertible S N]
 
-/-- Let `f : R →+* S`, let `M` be an invertible `R`-module and `N` an invertible `S`-module. If an
-`f`-semilinear map `g : M → N` has image spanning `N` over `S`, then `N` represents the base
-change of `M` along `f` in the Picard group of `S`. -/
+/-- Let {lean}`f : R →+* S`, let {lean}`M` be an invertible {lean}`R`-module and {lean}`N` an
+invertible {lean}`S`-module. If an {lean}`f`-semilinear map $`g : M \to N` has image spanning
+{lean}`N` over {lean}`S`, then {lean}`N` represents the base change of {lean}`M` along {lean}`f` in
+the Picard group of {lean}`S`. -/
 theorem mapRingHom_mk_eq_mk (g : M →ₛₗ[f] N) (hg : Submodule.span S (Set.range g) = ⊤) :
     mapRingHom f (Pic.mk R M) = Pic.mk S N := by
   algebraize [f]
@@ -65,8 +71,8 @@ theorem mapRingHom_mk_eq_mk (g : M →ₛₗ[f] N) (hg : Submodule.span S (Set.r
   exact ⟨AlgebraTensorModule.congr (.refl S S) (mk.linearEquiv R M) ≪≫ₗ
     .ofBijective _ (Module.Invertible.bijective_of_surjective hl)⟩
 
-/-- A ring isomorphism `e : R ≃+* S` induces an isomorphism of Picard groups, sending the class of
-an invertible module `M` to the class of `S ⊗[R] M`. -/
+/-- A ring isomorphism {lean}`e : R ≃+* S` induces an isomorphism of Picard groups, sending the
+class of an invertible module $`M` to the class of $`S \otimes_{R} M`. -/
 def mapRingEquiv (e : R ≃+* S) : Pic R ≃* Pic S :=
   MonoidHom.toMulEquiv (mapRingHom e) (mapRingHom e.symm)
     (by rw [mapRingHom_comp_mapRingHom, RingEquiv.symm_comp, mapRingHom_id])
@@ -76,7 +82,8 @@ def mapRingEquiv (e : R ≃+* S) : Pic R ≃* Pic S :=
 theorem mapRingEquiv_apply (e : R ≃+* S) (L : Pic R) : mapRingEquiv e L = mapRingHom e L :=
   (rfl)
 
-/-- As a function, `mapRingEquiv e` is base change along the ring homomorphism underlying `e`. -/
+/-- As a function, {lean}`mapRingEquiv e` is base change along the ring homomorphism underlying
+{lean}`e`. -/
 @[simp]
 theorem coe_mapRingEquiv (e : R ≃+* S) : ⇑(mapRingEquiv e) = mapRingHom e :=
   funext (mapRingEquiv_apply e)
@@ -85,9 +92,9 @@ theorem coe_mapRingEquiv (e : R ≃+* S) : ⇑(mapRingEquiv e) = mapRingHom e :=
 theorem mapRingEquiv_symm (e : R ≃+* S) : (mapRingEquiv e).symm = mapRingEquiv e.symm :=
   (rfl)
 
-/-- Let `g ∘ f = v ∘ u` be a commutative square of semirings. If base change along `u` and `v` is
-bijective and base change along `g` is injective on Picard groups, then base change along `f` is
-bijective on Picard groups. -/
+/-- Let $`g \circ f = v \circ u` be a commutative square of semirings. If base change along
+{lean}`u` and {lean}`v` is bijective and base change along {lean}`g` is injective on Picard groups,
+then base change along {lean}`f` is bijective on Picard groups. -/
 theorem mapRingHom_bijective_of_comp_eq_comp {A B C D : Type*} [CommSemiring A] [CommSemiring B]
     [CommSemiring C] [CommSemiring D] {f : A →+* B} {g : B →+* D} {u : A →+* C} {v : C →+* D}
     (h : g.comp f = v.comp u) (hg : Function.Injective (mapRingHom g))
@@ -98,8 +105,8 @@ theorem mapRingHom_bijective_of_comp_eq_comp {A B C D : Type*} [CommSemiring A] 
     MonoidHom.coe_comp]
   exact hv.comp hu
 
-/-- Base change along a surjective ring homomorphism `f` is bijective on Picard groups if and only
-if reduction modulo the kernel of `f` is. -/
+/-- Base change along a surjective ring homomorphism {lean}`f` is bijective on Picard groups if and
+only if reduction modulo the kernel of {lean}`f` is. -/
 theorem mapRingHom_quotientMk_ker_bijective_iff {R S : Type*} [CommRing R] [CommSemiring S]
     {f : R →+* S} (hf : Function.Surjective f) :
     Function.Bijective (mapRingHom (Ideal.Quotient.mk (RingHom.ker f))) ↔

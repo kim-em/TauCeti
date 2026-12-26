@@ -9,36 +9,39 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Injecti
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
 import Mathlib.RingTheory.PowerSeries.Inverse
 import TauCeti.RingTheory.AdicCompletion.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Taylor maps of the full cyclotomic completion have proper image
 
-Let `R` be a domain over which the positive orders are connected, that is, `p`-adically separated
-for every prime `p` (`TauCeti.isCycloAdjConnected_pos_iff`): for instance `ℤ`, or the ring of
-integers of a number field. Habiro's rigidity theorem, in the form
-`TauCeti.CycloCompletion.taylorAt_pos_injective`, embeds the full cyclotomic completion `R[q]^S`,
-`S` the set of all positive orders, in the power series ring `B⟦X⟧`, `X = q - ζ`, at each root `ζ`
-of `Φ_n` in an `R`-algebra `B` containing `R`. For `R = ℤ` the completion is the Habiro ring. The
-embedding is never onto.
+Let $`R` be a domain over which the positive orders are connected, that is, $`p`-adically separated
+for every prime $`p` ({name}`TauCeti.isCycloAdjConnected_pos_iff`): for instance $`\mathbb{Z}`, or
+the ring of integers of a number field. Habiro's rigidity theorem, in the form
+{name}`TauCeti.CycloCompletion.taylorAt_pos_injective`, embeds the full cyclotomic completion
+$`R[q]^S`, $`S` the set of all positive orders, in the power series ring $`B[[X]]`,
+$`X = q - \zeta`, at each root $`\zeta` of $`\Phi_n` in an $`R`-algebra $`B` containing $`R`. For
+$`R = \mathbb{Z}` the completion is the Habiro ring. The embedding is never onto.
 
 A bijective Taylor map reflects units, since a power series is a unit as soon as its constant
 coefficient is. So it suffices to find an element of the completion that is not a unit but whose
-value at `ζ` is. No prime number is a unit of `R`, so no natural number other than `1` is. At
-order one, `2 - q` has value `1` at `ζ = 1`, but it is not a unit, since its value at `-1` is
-three. At an order `n ≥ 2`, `1 + Φ_n` has value `1` at `ζ`, but its value at one is `1 + p` if `n`
-is a power of a prime `p`, and `2` otherwise.
+value at $`\zeta` is. No prime number is a unit of $`R`, so no natural number other than $`1` is. At
+order one, $`2 - q` has value $`1` at $`\zeta = 1`, but it is not a unit, since its value at $`-1`
+is three. At an order $`n \ge 2`, $`1 + \Phi_n` has value $`1` at $`\zeta`, but its value at one is
+$`1 + p` if $`n` is a power of a prime $`p`, and $`2` otherwise.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.isUnit_iff_isUnit_evalRoot_of_bijective`: if the Taylor expansion at
-  `ζ` is bijective, an element is a unit exactly when its value at `ζ` is.
-* `TauCeti.CycloCompletion.taylorAt_pos_not_surjective`: the Taylor expansions of the full
+* {forward}`TauCeti.CycloCompletion.isUnit_iff_isUnit_evalRoot_of_bijective`: if the Taylor
+  expansion at $`\zeta` is bijective, an element is a unit exactly when its value at $`\zeta` is.
+* {forward}`TauCeti.CycloCompletion.taylorAt_pos_not_surjective`: the Taylor expansions of the full
   cyclotomic completion over a domain over which the positive orders are connected are not
   surjective.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §1, p. 1128.
 -/
 
@@ -52,19 +55,19 @@ namespace CycloCompletion
 
 variable {R : Type*} [CommRing R] {S : Set ℕ} {n : ℕ} {B : Type*} [CommRing B] [Algebra R B]
 
-/-- If the Taylor expansion of `R[q]^S` at `ζ` is bijective, an element is a unit exactly when its
-value at `ζ` is: a power series is a unit as soon as its constant coefficient is. -/
+/-- If the Taylor expansion of $`R[q]^S` at {lean}`ζ` is bijective, an element is a unit exactly
+when its value at {lean}`ζ` is: a power series is a unit as soon as its constant coefficient is. -/
 theorem isUnit_iff_isUnit_evalRoot_of_bijective {hn : n ∈ S} {ζ : B}
     {hζ : aeval ζ (cyclotomic n R) = 0} (h : Function.Bijective (taylorAt hn ζ hζ))
     {u : CycloCompletion R S} : IsUnit u ↔ IsUnit (evalRoot hn ζ hζ u) := by
   rw [← constantCoeff_taylorAt, ← PowerSeries.isUnit_iff_constantCoeff]
   exact (isUnit_map_iff (AlgEquiv.ofBijective _ h) u).symm
 
-/-- **The Taylor maps of the full completion have proper image** (Habiro, §1, p. 1128). Let `R` be
-a domain over which the positive orders are connected, for instance `ℤ`. At every root `ζ` of
-`Φ_n`, `n > 0`, in an `R`-algebra `B` containing `R`, the Taylor expansion of the full cyclotomic
-completion `R[q]^S`, `S` the set of all positive orders, is not surjective. It is injective by
-`TauCeti.CycloCompletion.taylorAt_pos_injective`. -/
+/-- *The Taylor maps of the full completion have proper image* (Habiro, §1, p. 1128). Let {lean}`R`
+be a domain over which the positive orders are connected, for instance $`\mathbb{Z}`. At every root
+{lean}`ζ` of $`\Phi_n`, $`n > 0`, in an {lean}`R`-algebra {lean}`B` containing {lean}`R`, the Taylor
+expansion of the full cyclotomic completion $`R[q]^S`, $`S` the set of all positive orders, is not
+surjective. It is injective by {name}`TauCeti.CycloCompletion.taylorAt_pos_injective`. -/
 theorem taylorAt_pos_not_surjective [IsDomain R] (hS : IsCycloAdjConnected R {m | 0 < m})
     [FaithfulSMul R B] (hn : 0 < n) {ζ : B} (hζ : aeval ζ (cyclotomic n R) = 0) :
     ¬Function.Surjective (taylorAt (S := {m | 0 < m}) hn ζ hζ) := by

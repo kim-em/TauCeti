@@ -11,69 +11,104 @@ public import TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.ContractionP
 
 import Mathlib.LinearAlgebra.ExteriorAlgebra.Basic
 import TauCeti.Algebra.Homology.Ext.YonedaPower
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Hodge–Tate map on Hodge–Tate pairs: linearity, naturality, degree, and scaling
 
-Given a prime `p`, a commutative ring `R`, and a ring homomorphism
-`ψ : k →+* Localization.Away (p : R)` (in the motivating `p`-adic Hodge theory setting,
-`R = O_C` and `k` embeds in an algebraic closure of `ℚ_p` inside `ℂ_p ≅ O_C[1/p]`), every
-`p`-adic test `S` over `R` has generic ring
-`T = S[1/p]` naturally equipped with a `k`-algebra structure via
-`TauCeti.PadicTest.genericStructureMap`. Sending a Hodge–Tate pair `(S, T ^ r)` to the Hodge pair
-`(T, T ^ ULift (Fin r))` over `k` defines a functor
-`toHodgePair p R ψ : HodgeTatePair p R ⥤ CommAlgCat.HodgePair k` together with a natural
-identification `toHodgePairExteriorHom` of exterior-algebra coefficients.
+Given a prime $`p`, a commutative ring $`R`, and a ring homomorphism $`\psi` from $`k` to
+{name}`Localization.Away` $`p` in $`R` (in the motivating $`p`-adic Hodge theory setting, $`R = O_C`
+and $`k` embeds in an algebraic closure of $`\mathbb{Q}_p` inside $`\mathbb{C}_p \cong O_C[1/p]`),
+every $`p`-adic test $`S` over $`R` has generic ring $`T = S[1/p]` naturally equipped with a
+$`k`-algebra structure via {name}`TauCeti.PadicTest.genericStructureMap`. Sending a Hodge–Tate pair
+$`(S, T^r)` to the Hodge pair $`(T, T^{\operatorname{ULift}(\operatorname{Fin}(r))})` over $`k`
+defines a functor {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair)}`toHodgePair` $`p`
+$`R` $`\psi` from {name (full := TauCeti.PadicTest.HodgeTatePair)}`HodgeTatePair` $`p` $`R` to
+{name (full := TauCeti.CommAlgCat.HodgePair)}`CommAlgCat.HodgePair` $`k`, together with a natural
+identification
+{forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePairExteriorHom)}`toHodgePairExteriorHom`
+of exterior-algebra coefficients.
 
-For any functor `B : HodgeTatePair p R ⥤ CommAlgCat k` equipped with a natural transformation
-`toSqZero : B ⟶ toHodgePair p R ψ ⋙ CommAlgCat.HodgePair.sqZeroExt` (such as
-`B_{S,M} = B_S ×_T (T ⊕ M) → T ⊕ M`) and any functor `N : CommAlgCat k ⥤ AddCommGrpCat`, the
-*Hodge–Tate map* `hodgeTateMap` sends a degree-`q` Hodge cohomology class on `N` to the total
-cohomology `TotalExt (B ⋙ N) (genericAddCommGrp p R)` by pulling back along `toSqZero` and
-composing with the `h`-th contraction power `contractionPow p R h`.
+For any functor $`B` from {name (full := TauCeti.PadicTest.HodgeTatePair)}`HodgeTatePair` $`p` $`R`
+to {name}`CommAlgCat` $`k` equipped with a natural transformation $`\mathrm{toSqZero}` from $`B` to
+the composite of {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair)}`toHodgePair` $`p`
+$`R` $`\psi` with
+{name (full := TauCeti.CommAlgCat.HodgePair.sqZeroExt)}`CommAlgCat.HodgePair.sqZeroExt` (such as
+$`B_{S,M} = B_S \times_T (T \oplus M) \to T \oplus M`) and any functor $`N` from {name}`CommAlgCat`
+$`k` to {name}`AddCommGrpCat`, the _Hodge–Tate map_
+{forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` sends a degree-$`q`
+Hodge cohomology class on $`N` to the total cohomology
+$`\operatorname{TotalExt}(B \ggg N, \operatorname{genericAddCommGrp}(p, R))` by pulling back along
+$`\mathrm{toSqZero}` and composing with the $`h`-th contraction power
+$`\operatorname{contractionPow}(p, R, h)`.
 
 This file establishes the four structural properties of the Hodge–Tate map:
-* homogeneity of degree `q + h` (`exists_hodgeTateMap_eq_directSumOf`);
-* naturality in `N` (`mk₀_comp_hodgeTateMap`);
-* `k`-linearity (`hodgeTateMap_comp_mk₀`);
-* weight-`h` scaling: the scaling `(a, m) ↦ (a, t • m)` of Hodge cohomology becomes multiplication
-  by `t ^ h` (`hodgeTateMap_scale`).
+* homogeneity of degree $`q + h`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.exists_hodgeTateMap_eq_directSumOf)}`exists_hodgeTateMap_eq_directSumOf`);
+* naturality in $`N`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.mk₀_comp_hodgeTateMap)}`mk₀_comp_hodgeTateMap`);
+* $`k`-linearity
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_comp_mk₀)}`hodgeTateMap_comp_mk₀`);
+* weight-$`h` scaling: the scaling $`(a, m) \mapsto (a, t \cdot m)` of Hodge cohomology becomes
+  multiplication by $`t^h`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_scale)}`hodgeTateMap_scale`).
 
 ## Main definitions
 
-* `TauCeti.PadicTest.HodgeTatePair.genericScalar` (`genericScalar_def`,
-  `genericRingMap_genericScalar`): natural scalar family on Hodge–Tate pairs induced by
-  `ψ : k →+* Localization.Away (p : R)`.
-* `TauCeti.PadicTest.HodgeTatePair.freeModuleULiftEquiv` (`freeModuleULiftEquiv_apply`,
-  `freeModuleULiftEquiv_symm_apply`): reindexing equivalence between
-  `ULift (Fin P.rank) → P.GenericRing` and `P.FreeModule`.
-* `TauCeti.PadicTest.HodgeTatePair.toHodgePair` (`toHodgePair_obj_baseAlg`,
-  `toHodgePair_obj_Index`, `toHodgePair_map_alg_apply`, `toHodgePair_map_mod_apply`): the functor
-  `HodgeTatePair p R ⥤ CommAlgCat.HodgePair k` induced by `ψ : k →+* Localization.Away (p : R)`.
-* `TauCeti.PadicTest.HodgeTatePair.toHodgePairExteriorHom` (`toHodgePairExteriorHom_app_apply`,
-  `whiskerLeft_moduleScalarAction_comp_toHodgePairExteriorHom`,
-  `whiskerLeft_whiskerRight_scaleEnd_comp_toHodgePairExteriorHom`):
-  the natural identification of exterior-algebra coefficients along `toHodgePair`, intertwining
-  both scalar multiplication and module scaling.
-* `TauCeti.PadicTest.HodgeTatePair.hodgeTateMap`: the Hodge–Tate map `λ_h`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.genericScalar`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.genericScalar_def)}`genericScalar_def`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.genericRingMap_genericScalar)}`genericRingMap_genericScalar`):
+  natural scalar family on Hodge–Tate pairs induced by $`\psi` from $`k` to
+  {name}`Localization.Away` of $`p` in $`R`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.freeModuleULiftEquiv`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.freeModuleULiftEquiv_apply)}`freeModuleULiftEquiv_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.freeModuleULiftEquiv_symm_apply)}`freeModuleULiftEquiv_symm_apply`):
+  reindexing equivalence between functions from {name}`ULift` ({name}`Fin` of the rank of $`P`) to
+  the generic ring of $`P` and
+  {name (scope := "TauCeti.RingTheory.Perfectoid.PadicTest.HodgeTatePair.Basic")}`TauCeti.PadicTest.HodgeTatePair.FreeModule`
+  of $`P`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.toHodgePair`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair_obj_baseAlg)}`toHodgePair_obj_baseAlg`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair_obj_Index)}`toHodgePair_obj_Index`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair_map_alg_apply)}`toHodgePair_map_alg_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair_map_mod_apply)}`toHodgePair_map_mod_apply`):
+  the functor from {name (full := TauCeti.PadicTest.HodgeTatePair)}`HodgeTatePair` $`p` $`R` to
+  {name (full := TauCeti.CommAlgCat.HodgePair)}`CommAlgCat.HodgePair` $`k` induced by $`\psi` from
+  $`k` to {name}`Localization.Away` of $`p` in $`R`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.toHodgePairExteriorHom`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePairExteriorHom_app_apply)}`toHodgePairExteriorHom_app_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.whiskerLeft_moduleScalarAction_comp_toHodgePairExteriorHom)}`whiskerLeft_moduleScalarAction_comp_toHodgePairExteriorHom`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.whiskerLeft_whiskerRight_scaleEnd_comp_toHodgePairExteriorHom)}`whiskerLeft_whiskerRight_scaleEnd_comp_toHodgePairExteriorHom`):
+  the natural identification of exterior-algebra coefficients along
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.toHodgePair)}`toHodgePair`, intertwining both
+  scalar multiplication and module scaling.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.hodgeTateMap`: the Hodge–Tate map $`\lambda_h`.
 
 ## Main results
 
-* `TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_apply`: `hodgeTateMap` is pull-back along
-  `toSqZero` followed by Yoneda composition with `contractionPow p R h`.
-* `TauCeti.PadicTest.HodgeTatePair.exists_hodgeTateMap_eq_directSumOf`: `hodgeTateMap` lands in
-  degree `q + h`.
-* `TauCeti.PadicTest.HodgeTatePair.mk₀_comp_hodgeTateMap`: `hodgeTateMap` is natural in `N`.
-* `TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_comp_mk₀`: `hodgeTateMap` is `k`-linear.
-* `TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_scale`: `hodgeTateMap` turns the scaling
-  `(a, m) ↦ (a, t • m)` of Hodge cohomology into multiplication by `t ^ h`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_apply`:
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` is pull-back along
+  $`\mathrm{toSqZero}` followed by Yoneda composition with
+  $`\operatorname{contractionPow}(p, R, h)`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.exists_hodgeTateMap_eq_directSumOf`:
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` lands in degree
+  $`q + h`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.mk₀_comp_hodgeTateMap`:
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` is natural in $`N`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_comp_mk₀`:
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` is $`k`-linear.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.hodgeTateMap_scale`:
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.hodgeTateMap)}`hodgeTateMap` turns the scaling
+  $`(a, m) \mapsto (a, t \cdot m)` of Hodge cohomology into multiplication by $`t^h`.
 
 ## References
 
-* B. Bhatt, *The Hodge–Tate decomposition via perfectoid spaces*, §3.4 (construction of the
+* B. Bhatt, _The Hodge–Tate decomposition via perfectoid spaces_, §3.4 (construction of the
   Hodge–Tate map via pullback along the square-zero thickening and Yoneda composition with the
   contraction class).
-* P. Scholze, *p-adic Hodge theory for rigid-analytic varieties*, Forum Math. Pi 1 (2013), e1,
+* P. Scholze, _p-adic Hodge theory for rigid-analytic varieties_, Forum Math. Pi 1 (2013), e1,
   Corollary 1.8.
 
 The map constructed here is an adaptation to Hodge cohomology of functors on test rings;
@@ -81,10 +116,14 @@ bijectivity is not claimed.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/Map.lean` (`New.Variety.HodgeTatePair.toHodgeTest`,
-`New.Variety.hodgeTateMap`, `New.Variety.hodgeTateMap_map`, `New.Variety.hodgeTateMap_scale`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/HodgeTate/Map.lean][Map]
+(New.Variety.HodgeTatePair.toHodgeTest, New.Variety.hodgeTateMap,
+New.Variety.hodgeTateMap\_map, New.Variety.hodgeTateMap\_scale).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
 -/
 
 public section
@@ -99,39 +138,41 @@ section Scalar
 
 variable {p : ℕ} [Fact p.Prime] {R k : Type u} [CommRing R] [CommRing k]
 
-/-- The natural scalar family on Hodge–Tate pairs induced by `t : k` along
-`ψ : k →+* Localization.Away (p : R)`. -/
+/-- The natural scalar family on Hodge–Tate pairs induced by $`t : k` along
+{lean}`ψ : k →+* Localization.Away (p : R)`. -/
 noncomputable def genericScalar (ψ : k →+* Localization.Away (p : R)) (t : k)
     (P : HodgeTatePair p R) : P.GenericRing :=
   P.test.genericStructureMap (ψ t)
 
-/-- Defining equation of `genericScalar`. -/
+/-- Defining equation of {name}`genericScalar`. -/
 theorem genericScalar_def (ψ : k →+* Localization.Away (p : R)) (t : k)
     (P : HodgeTatePair p R) :
     genericScalar ψ t P = P.test.genericStructureMap (ψ t) :=
   (rfl)
 
-/-- `genericScalar ψ t` is preserved by every morphism of Hodge–Tate pairs. -/
+/-- {lean}`genericScalar ψ t` is preserved by every morphism of Hodge–Tate pairs. -/
 @[simp]
 theorem genericRingMap_genericScalar (ψ : k →+* Localization.Away (p : R)) (t : k)
     {P Q : HodgeTatePair p R} (f : P ⟶ Q) :
     genericRingMap (c := P.test) f.testHom (genericScalar ψ t P) = genericScalar ψ t Q :=
   P.test.genericRingMap_genericStructureMap f.testHom (ψ t)
 
-/-- Reindexing `ULift (Fin P.rank) → P.GenericRing` to `P.FreeModule = (Fin P.rank → P.GenericRing)`
-along `Equiv.ulift`. -/
+/-- Reindexing {lean}`ULift (Fin P.rank) → P.GenericRing` to
+{lean}`P.FreeModule = (Fin P.rank → P.GenericRing)` along {name}`Equiv.ulift`. -/
 def freeModuleULiftEquiv (P : HodgeTatePair p R) :
     (ULift.{u} (Fin P.rank) → P.GenericRing) ≃ₗ[P.GenericRing] P.FreeModule :=
   LinearEquiv.funCongrLeft P.GenericRing P.GenericRing (Equiv.ulift (α := Fin P.rank)).symm
 
-/-- `freeModuleULiftEquiv` evaluates at `i : Fin P.rank` by lifting `i`. -/
+/-- {name}`freeModuleULiftEquiv` evaluates at {lean}`i : Fin P.rank` by lifting {lean}`i`. -/
 @[simp]
 theorem freeModuleULiftEquiv_apply (P : HodgeTatePair p R)
     (x : ULift.{u} (Fin P.rank) → P.GenericRing) (i : Fin P.rank) :
     P.freeModuleULiftEquiv x i = x (ULift.up i) := by
   simp [freeModuleULiftEquiv]
 
-/-- `freeModuleULiftEquiv.symm` evaluates at `i : ULift (Fin P.rank)` by unlifting `i`. -/
+/-- {lean}`P.freeModuleULiftEquiv.symm` evaluates at {lean}`i : ULift (Fin P.rank)` by unlifting
+{lean}`i`.
+-/
 @[simp]
 theorem freeModuleULiftEquiv_symm_apply (P : HodgeTatePair p R)
     (x : P.FreeModule) (i : ULift.{u} (Fin P.rank)) :
@@ -144,9 +185,10 @@ section ToHodgePair
 
 variable (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] {k : Type u} [CommRing k]
 
-/-- The functor `HodgeTatePair p R ⥤ CommAlgCat.HodgePair k` induced by
-`ψ : k →+* Localization.Away (p : R)`, sending `(S, T ^ r)` to `(T, T ^ ULift (Fin r))` and
-`(f, (φ₀, φ₁))` to `(f[1/p], φ₁)`. -/
+/-- The functor {lean}`HodgeTatePair p R ⥤ CommAlgCat.HodgePair k` induced by
+{lean}`ψ : k →+* Localization.Away (p : R)`, sending $`(S, T^r)` to
+$`(T, T^{\operatorname{ULift}(\operatorname{Fin}(r))})` and $`(f, (\varphi_0, \varphi_1))` to
+$`(f[1/p], \varphi_1)`. -/
 @[expose]
 noncomputable def toHodgePair (ψ : k →+* Localization.Away (p : R)) :
     HodgeTatePair p R ⥤ TauCeti.CommAlgCat.HodgePair.{u} k where
@@ -196,8 +238,8 @@ noncomputable def toHodgePair (ψ : k →+* Localization.Away (p : R)) :
           (LinearMap.pairComp_apply_snd g.modHom f.modHom (P.freeModuleULiftEquiv m)) j.down
       exact h (Pi.single i 1)
 
-/-- The underlying algebra of `(toHodgePair p R ψ).obj P` is `P.GenericRing` with the `k`-algebra
-structure induced by `P.test.genericStructureMap.comp ψ`. -/
+/-- The underlying algebra of {lean}`(toHodgePair p R ψ).obj P` is {lean}`P.GenericRing` with the
+{lean}`k`-algebra structure induced by {lean}`P.test.genericStructureMap.comp ψ`. -/
 @[simp]
 theorem toHodgePair_obj_baseAlg (ψ : k →+* Localization.Away (p : R)) (P : HodgeTatePair p R) :
     ((toHodgePair p R ψ).obj P).baseAlg =
@@ -205,21 +247,23 @@ theorem toHodgePair_obj_baseAlg (ψ : k →+* Localization.Away (p : R)) (P : Ho
       CommAlgCat.of k P.GenericRing :=
   (rfl)
 
-/-- The index set of `(toHodgePair p R ψ).obj P` is `ULift (Fin P.rank)`. -/
+/-- The index set of {lean}`(toHodgePair p R ψ).obj P` is {lean}`ULift (Fin P.rank)`. -/
 @[simp]
 theorem toHodgePair_obj_Index (ψ : k →+* Localization.Away (p : R)) (P : HodgeTatePair p R) :
     ((toHodgePair p R ψ).obj P).Index = ULift.{u} (Fin P.rank) :=
   (rfl)
 
-/-- The algebra component of `(toHodgePair p R ψ).map f` acts as `genericRingMap f.testHom`. -/
+/-- The algebra component of {lean}`(toHodgePair p R ψ).map f` acts as
+{lean}`genericRingMap (c := P.test) f.testHom`.
+-/
 @[simp]
 theorem toHodgePair_map_alg_apply (ψ : k →+* Localization.Away (p : R))
     {P Q : HodgeTatePair p R} (f : P ⟶ Q) (x : P.GenericRing) :
     ((toHodgePair p R ψ).map f).alg x = genericRingMap (c := P.test) f.testHom x :=
   (rfl)
 
-/-- The module component of `(toHodgePair p R ψ).map f` acts by conjugating `snd ∘ f.modHom` with
-`freeModuleULiftEquiv`. -/
+/-- The module component of {lean}`(toHodgePair p R ψ).map f` acts by conjugating
+{lean}`Prod.snd ∘ f.modHom` with {name}`freeModuleULiftEquiv`. -/
 @[simp]
 theorem toHodgePair_map_mod_apply (ψ : k →+* Localization.Away (p : R))
     {P Q : HodgeTatePair p R} (f : P ⟶ Q) (x : ULift.{u} (Fin P.rank) → P.GenericRing) :
@@ -228,8 +272,8 @@ theorem toHodgePair_map_mod_apply (ψ : k →+* Localization.Away (p : R))
   (rfl)
 
 /-- The natural comparison map
-`toHodgePair p R ψ ⋙ CommAlgCat.HodgePair.exteriorAddCommGrp ⟶ exteriorAlg p R`
-identifying exterior algebras along `freeModuleULiftEquiv`. -/
+{lean}`toHodgePair p R ψ ⋙ CommAlgCat.HodgePair.exteriorAddCommGrp ⟶ exteriorAlg p R`
+identifying exterior algebras along {name}`freeModuleULiftEquiv`. -/
 noncomputable def toHodgePairExteriorHom (ψ : k →+* Localization.Away (p : R)) :
     toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.exteriorAddCommGrp ⟶ exteriorAlg p R where
   app P := AddCommGrpCat.ofHom
@@ -262,8 +306,8 @@ noncomputable def toHodgePairExteriorHom (ψ : k →+* Localization.Away (p : R)
       _ = semilinearMap φ (ExteriorAlgebra.map P.freeModuleULiftEquiv.toLinearMap x) :=
             (semilinearMap_map φ P.freeModuleULiftEquiv.toLinearMap x).symm
 
-/-- At `P`, `(toHodgePairExteriorHom p R ψ).app P` is the exterior-algebra map induced by
-`P.freeModuleULiftEquiv`. -/
+/-- At {lean}`P`, {lean}`(toHodgePairExteriorHom p R ψ).app P` is the exterior-algebra map induced
+by {lean}`P.freeModuleULiftEquiv`. -/
 theorem toHodgePairExteriorHom_app_apply (ψ : k →+* Localization.Away (p : R))
     (P : HodgeTatePair p R)
     (x : ExteriorAlgebra P.GenericRing (ULift.{u} (Fin P.rank) → P.GenericRing)) :
@@ -271,8 +315,8 @@ theorem toHodgePairExteriorHom_app_apply (ψ : k →+* Localization.Away (p : R)
       ExteriorAlgebra.map P.freeModuleULiftEquiv.toLinearMap x :=
   (rfl)
 
-/-- `toHodgePairExteriorHom` intertwines `Functor.moduleScalarAction` on
-`CommAlgCat.HodgePair.exteriorAlg` with `exteriorScalarEnd (genericScalar ψ t)`. -/
+/-- {name}`toHodgePairExteriorHom` intertwines {name}`Functor.moduleScalarAction` on
+{name}`CommAlgCat.HodgePair.exteriorAlg` with {lean}`exteriorScalarEnd (genericScalar ψ t)`. -/
 @[reassoc]
 theorem whiskerLeft_moduleScalarAction_comp_toHodgePairExteriorHom
     (ψ : k →+* Localization.Away (p : R)) (t : k) :
@@ -301,8 +345,8 @@ theorem whiskerLeft_moduleScalarAction_comp_toHodgePairExteriorHom
     ← algebraMap_smul P.GenericRing t y]
   exact map_smul (ExteriorAlgebra.map P.freeModuleULiftEquiv.toLinearMap) (genericScalar ψ t P) y
 
-/-- `toHodgePairExteriorHom` intertwines the module-scaling site endomorphism
-`CommAlgCat.HodgePair.scaleEnd t` with `scaleModule (genericScalar ψ t)`. -/
+/-- {name}`toHodgePairExteriorHom` intertwines the module-scaling site endomorphism
+{lean}`CommAlgCat.HodgePair.scaleEnd t` with {lean}`scaleModule (genericScalar ψ t)`. -/
 @[reassoc]
 theorem whiskerLeft_whiskerRight_scaleEnd_comp_toHodgePairExteriorHom
     (ψ : k →+* Localization.Away (p : R)) (t : k) :
@@ -348,10 +392,11 @@ variable {p : ℕ} [Fact p.Prime] {R k : Type u} [CommRing R] [CommRing k]
   [HasExt.{t} (TauCeti.CommAlgCat.HodgePair.{u} k ⥤ AddCommGrpCat.{u})]
   [HasExt.{w} (HodgeTatePair p R ⥤ AddCommGrpCat.{u})]
 
-/-- The *Hodge–Tate map* `λ_h : H^q_Hodge(N) →+ TotalExt (B ⋙ N) (genericAddCommGrp p R)` for a
-functor `B : HodgeTatePair p R ⥤ CommAlgCat k` equipped with
-`toSqZero : B ⟶ toHodgePair p R ψ ⋙ CommAlgCat.HodgePair.sqZeroExt`. It pulls a Hodge class back
-along `toSqZero` and takes its Yoneda product with `contractionPow p R h`. -/
+/-- The _Hodge–Tate map_ $`\lambda_h`, an additive map from the Hodge cohomology
+$`H^q_{\mathrm{Hodge}}(N)` to {lean}`TotalExt (B ⋙ N) (genericAddCommGrp p R)`, for a functor
+{lean}`B : HodgeTatePair p R ⥤ CommAlgCat k` equipped with
+{lean}`toSqZero : B ⟶ toHodgePair p R ψ ⋙ CommAlgCat.HodgePair.sqZeroExt`. It pulls a Hodge class
+back along {lean}`toSqZero` and takes its Yoneda product with {lean}`contractionPow p R h`. -/
 noncomputable def hodgeTateMap (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)
@@ -362,7 +407,9 @@ noncomputable def hodgeTateMap (ψ : k →+* Localization.Away (p : R))
   Functor.weightedExtComparison (toHodgePair p R ψ) (toHodgePairExteriorHom p R ψ)
     (contractionCocycle p R).extClass (exteriorProj p R) (Functor.whiskerRight toSqZero N) h q
 
-/-- Unfolding `hodgeTateMap` in terms of `totalExtComparison` and `contractionPow`. -/
+/-- Unfolding {name}`hodgeTateMap` in terms of
+{name (full := CategoryTheory.Functor.totalExtComparison)}`totalExtComparison` and
+{name}`contractionPow`. -/
 theorem hodgeTateMap_apply (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)
@@ -377,8 +424,8 @@ theorem hodgeTateMap_apply (ψ : k →+* Localization.Away (p : R))
   rw [hodgeTateMap, Functor.weightedExtComparison_apply, contractionPow_def,
     FunctorCocycle.totalExtClass_def]
 
-/-- **Degree of the Hodge–Tate map.** For a Hodge class `x` of degree `q`, `hodgeTateMap` lands in
-homogeneous degree `q + h`. -/
+/-- *Degree of the Hodge–Tate map.* For a Hodge class {lean}`x` of degree {lean}`q`,
+{name}`hodgeTateMap` lands in homogeneous degree $`q + h`. -/
 theorem exists_hodgeTateMap_eq_directSumOf (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)
@@ -392,9 +439,9 @@ theorem exists_hodgeTateMap_eq_directSumOf (ψ : k →+* Localization.Away (p : 
     (Functor.whiskerRight toSqZero N) q x).comp e rfl, ?_⟩
   rw [hodgeTateMap_apply, Functor.totalExtComparison_of, he, TotalExt.comp_of_of]
 
-/-- **Naturality of the Hodge–Tate map.** For any natural transformation `γ : M ⟶ N` of functors
-`CommAlgCat k ⥤ AddCommGrpCat`, pulling back along `B.whiskerLeft γ` commutes with
-`hodgeTateMap`. -/
+/-- *Naturality of the Hodge–Tate map.* For any natural transformation
+$`\gamma : M \longrightarrow N` of functors {lean}`CommAlgCat k ⥤ AddCommGrpCat`, pulling back along
+{lean}`B.whiskerLeft γ` commutes with {name}`hodgeTateMap`. -/
 theorem mk₀_comp_hodgeTateMap (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)
@@ -411,9 +458,9 @@ theorem mk₀_comp_hodgeTateMap (ψ : k →+* Localization.Away (p : R))
       simp [NatTrans.naturality])
     h q x
 
-/-- **`k`-linearity of the Hodge–Tate map.** Pushing a Hodge class forward by scalar multiplication
-by `t : k` on exterior forms corresponds under `hodgeTateMap` to multiplying by `t` on
-`genericAddCommGrp p R`. -/
+/-- *{lean}`k`-linearity of the Hodge–Tate map.* Pushing a Hodge class forward by scalar
+multiplication by $`t : k` on exterior forms corresponds under {name}`hodgeTateMap` to multiplying
+by {lean}`t` on {lean}`genericAddCommGrp p R`. -/
 theorem hodgeTateMap_comp_mk₀ (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)
@@ -437,8 +484,9 @@ theorem hodgeTateMap_comp_mk₀ (ψ : k →+* Localization.Away (p : R))
     (exteriorScalarEnd_comp_exteriorProj (genericScalar ψ t) (genericRingMap_genericScalar ψ t))
     h q x
 
-/-- **Weight-`h` scaling of the Hodge–Tate map.** Pulling a Hodge class back along the module
-scaling `(a, m) ↦ (a, t • m)` of `CommAlgCat.HodgePair k` multiplies `hodgeTateMap` by `t ^ h`. -/
+/-- *Weight-{lean}`h` scaling of the Hodge–Tate map.* Pulling a Hodge class back along the module
+scaling $`(a, m) \mapsto (a, t \cdot m)` of {lean}`CommAlgCat.HodgePair k` multiplies
+{name}`hodgeTateMap` by $`t^h`. -/
 theorem hodgeTateMap_scale (ψ : k →+* Localization.Away (p : R))
     {B : HodgeTatePair p R ⥤ CommAlgCat.{u} k}
     (toSqZero : B ⟶ toHodgePair p R ψ ⋙ TauCeti.CommAlgCat.HodgePair.sqZeroExt)

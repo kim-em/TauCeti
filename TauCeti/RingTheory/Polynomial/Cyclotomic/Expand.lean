@@ -7,35 +7,43 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.Algebra.Polynomial.Map.ZMod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic expansion and derivative size
 
-When every prime divisor of a positive integer `m` divides `n`, the cyclotomic polynomial
-`Φ_(n*m)` is `Φ_n(X^m)`. At a primitive root of order `n*m`, the norm of its derivative is
-`m` times the norm of `Φ_n′` at the corresponding root of order `n`. Thus the logarithmic
-error after removing the scale `m` is bounded using only the roots at level `n`.
+When every prime divisor of a positive integer $`m` divides $`n`, the cyclotomic polynomial
+$`\Phi_{n\cdot m}` is $`\Phi_n(X^m)`. At a primitive root of order $`n\cdot m`, the norm of its
+derivative is $`m` times the norm of $`\Phi_n'` at the corresponding root of order $`n`. Thus the
+logarithmic error after removing the scale $`m` is bounded using only the roots at level $`n`.
 
-For arbitrary `m` and `a`, the `a`-th power of a primitive `m`-th root of unity is a primitive
-root of order `m / gcd(m, a)`, so `Φ_m` divides `Φ_(m / gcd(m, a))(X^a)` over every commutative
-ring (`TauCeti.cyclotomic_dvd_expand_cyclotomic`). Consequently, in any algebra, the `a`-th power
-of a root of `Φ_m` is a root of `Φ_(m / gcd(m, a))`
-(`TauCeti.aeval_pow_cyclotomic_div_gcd_eq_zero`); no primitivity or domain hypothesis is needed.
+For arbitrary $`m` and $`a`, the $`a`-th power of a primitive $`m`-th root of unity is a primitive
+root of order $`m / \gcd(m, a)`, so $`\Phi_m` divides $`\Phi_{m / \gcd(m, a)}(X^a)` over every
+commutative ring ({forward}`TauCeti.cyclotomic_dvd_expand_cyclotomic`). Consequently, in any
+algebra, the $`a`-th power of a root of $`\Phi_m` is a root of $`\Phi_{m / \gcd(m, a)}`
+({forward}`TauCeti.aeval_pow_cyclotomic_div_gcd_eq_zero`); no primitivity or domain hypothesis is
+needed.
 
-Modulo a prime `p`, the cyclotomic polynomial of order `p ^ a * m` with `p ∤ m` is congruent to
-the `φ(p ^ a)`-th power of that of order `m`, over every ring
-(`TauCeti.C_dvd_cyclotomic_prime_pow_mul_sub_pow`; Habiro, Lemma 4.1). Hence the cyclotomic
-polynomials of two orders with the same `p'`-part lie in each other's radical modulo `p`
-(`TauCeti.cyclotomic_prime_pow_mul_mem_radical`).
+Modulo a prime $`p`, the cyclotomic polynomial of order $`p^a \cdot m` with $`p \nmid m` is
+congruent to the $`\varphi(p^a)`-th power of that of order $`m`, over every ring
+({forward}`TauCeti.C_dvd_cyclotomic_prime_pow_mul_sub_pow`; Habiro, Lemma 4.1). Hence the cyclotomic
+polynomials of two orders with the same $`p'`-part lie in each other's radical modulo $`p`
+({forward}`TauCeti.cyclotomic_prime_pow_mul_mem_radical`).
 
 The derivative estimate is the cyclotomic part of the different estimate
-`New.Parameters.exists_abs_log_le_and_apply_deltaE_eq` in
-`grh/src/New/Derivatives/Field/ChosenPlaces.lean` of <https://github.com/lsernau/grh-lean> (`72fead1`).
+the source's lemma on the different at chosen places in
+[grh/src/New/Derivatives/Field/ChosenPlaces.lean][ChosenPlaces] of
+{url}`https://github.com/lsernau/grh-lean` ([72fead1][grhlean-72fead1]).
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Lemma 4.1 and its congruence (4.1), p. 1134.
+
+[ChosenPlaces]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/ChosenPlaces.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,8 +52,9 @@ namespace TauCeti
 
 open Polynomial
 
-/-- Expanding `Φ_n` by a nonzero factor supported on the primes of `n` gives `Φ_(n*m)`.
-This extends `cyclotomic_expand_eq_cyclotomic` from one prime to a product of primes. -/
+/-- Expanding $`\Phi_n` by a nonzero factor supported on the primes of {lean}`n` gives
+$`\Phi_{n\cdot m}`. This extends {name}`cyclotomic_expand_eq_cyclotomic` from one prime to a product
+of primes. -/
 theorem cyclotomic_expand_eq_cyclotomic_of_primeFactors_subset (R : Type*) [CommRing R]
     {n m : ℕ} (hm : m ≠ 0) (h : m.primeFactors ⊆ n.primeFactors) :
     expand R m (cyclotomic n R) = cyclotomic (n * m) R := by
@@ -66,9 +75,9 @@ theorem cyclotomic_expand_eq_cyclotomic_of_primeFactors_subset (R : Type*) [Comm
       exact Nat.primeFactors_mono (dvd_mul_right n b) (mul_ne_zero hn hb₀) hpn
     rw [expand_mul, hb hb₀ h.2, ha ha₀ h', mul_right_comm, mul_assoc]
 
-/-- `Φ_m` divides `Φ_(m / gcd(m, a))(X^a)` over every commutative ring: the `a`-th power of a
-primitive `m`-th root of unity is a primitive root of order `m / gcd(m, a)`. For `a = 0` this is
-`Φ_m ∣ Φ_1(1) = 0`, and for `m = 0` it is `1 ∣ Φ_0(X^a)`. -/
+/-- $`\Phi_m` divides $`\Phi_{m / \gcd(m, a)}(X^a)` over every commutative ring: the {lean}`a`-th
+power of a primitive {lean}`m`-th root of unity is a primitive root of order $`m / \gcd(m, a)`. For
+$`a = 0` this is $`\Phi_m \mid \Phi_1(1) = 0`, and for $`m = 0` it is $`1 \mid \Phi_0(X^a)`. -/
 theorem cyclotomic_dvd_expand_cyclotomic (R : Type*) [CommRing R] (m a : ℕ) :
     cyclotomic m R ∣ expand R a (cyclotomic (m / m.gcd a) R) := by
   rcases Nat.eq_zero_or_pos m with rfl | hm
@@ -82,15 +91,16 @@ theorem cyclotomic_dvd_expand_cyclotomic (R : Type*) [CommRing R] (m a : ℕ) :
     exact (hμ.pow_div_gcd a hg).isRoot_cyclotomic (Nat.div_gcd_pos_of_pos_left a hm)
   simpa [map_expand] using Polynomial.map_dvd (Int.castRingHom R) h
 
-/-- In any algebra, the `a`-th power of a root of `Φ_m` is a root of `Φ_(m / gcd(m, a))`. -/
+/-- In any algebra, the {lean}`a`-th power of a root of $`\Phi_m` is a root of
+$`\Phi_{m / \gcd(m, a)}`. -/
 theorem aeval_pow_cyclotomic_div_gcd_eq_zero {R B : Type*} [CommRing R] [Semiring B]
     [Algebra R B] {m : ℕ} {ζ : B} (hζ : aeval ζ (cyclotomic m R) = 0) (a : ℕ) :
     aeval (ζ ^ a) (cyclotomic (m / m.gcd a) R) = 0 := by
   obtain ⟨c, hc⟩ := cyclotomic_dvd_expand_cyclotomic R m a
   rw [← expand_aeval, hc, map_mul, hζ, zero_mul]
 
-/-- On the unit circle the derivative of `Φ_(n*m)` has norm `m` times the norm of
-`Φ_n′` at `z ^ m`, when `m` introduces no new prime divisors. -/
+/-- On the unit circle the derivative of $`\Phi_{n\cdot m}` has norm {lean}`m` times the norm of
+$`\Phi_n'` at $`z^m`, when {lean}`m` introduces no new prime divisors. -/
 theorem norm_eval_derivative_cyclotomic_mul {n m : ℕ} {z : ℂ}
     (h : m.primeFactors ⊆ n.primeFactors) (hz : ‖z‖ = 1) :
     ‖(cyclotomic (n * m) ℂ).derivative.eval z‖ =
@@ -100,8 +110,9 @@ theorem norm_eval_derivative_cyclotomic_mul {n m : ℕ} {z : ℂ}
   rw [← cyclotomic_expand_eq_cyclotomic_of_primeFactors_subset ℂ hm h, derivative_expand]
   simp [expand_eval, hz, mul_comm]
 
-/-- At a primitive root of order `n*m`, the norm of the derivative is `m` times a positive
-factor whose absolute logarithm is bounded by a sum over the primitive roots of order `n`. -/
+/-- At a primitive root of order $`n\cdot m`, the norm of the derivative is {lean}`m` times a
+positive factor whose absolute logarithm is bounded by a sum over the primitive roots of order
+{lean}`n`. -/
 theorem exists_pos_norm_eval_derivative_cyclotomic_mul {n m : ℕ} {z : ℂ}
     (h₀ : n * m ≠ 0) (h : m.primeFactors ⊆ n.primeFactors) (hz : IsPrimitiveRoot z (n * m)) :
     ∃ A : ℝ, 0 < A ∧ ‖(cyclotomic (n * m) ℂ).derivative.eval z‖ = (m : ℝ) * A ∧
@@ -128,9 +139,9 @@ open scoped Nat
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- **Habiro's congruence** (Habiro, *Cyclotomic completions of polynomial rings*, 2004,
-Lemma 4.1). Modulo `p`, the cyclotomic polynomial of order `p ^ a * m` with `p ∤ m` is the
-`φ (p ^ a)`-th power of the cyclotomic polynomial of order `m`, over every ring. -/
+/-- *Habiro's congruence* (Habiro, _Cyclotomic completions of polynomial rings_, 2004, Lemma 4.1).
+Modulo {lean}`p`, the cyclotomic polynomial of order $`p^a \cdot m` with $`p \nmid m` is the
+{lean}`φ (p ^ a)`-th power of the cyclotomic polynomial of order {lean}`m`, over every ring. -/
 theorem C_dvd_cyclotomic_prime_pow_mul_sub_pow {p m : ℕ} [hp : Fact p.Prime] (hm : ¬p ∣ m)
     (a : ℕ) : C (p : R) ∣ cyclotomic (p ^ a * m) R - cyclotomic m R ^ φ (p ^ a) := by
   -- Over `ℤ`, the difference vanishes modulo `p` by the identity in characteristic `p`.
@@ -149,8 +160,8 @@ theorem C_dvd_cyclotomic_prime_pow_mul_sub_pow {p m : ℕ} [hp : Fact p.Prime] (
   simpa [Polynomial.map_sub, Polynomial.map_pow, map_cyclotomic_int] using
     Polynomial.map_dvd (Int.castRingHom R) hZ
 
-/-- Two orders with the same `p'`-part have cyclotomic polynomials lying in each other's radical
-modulo `p`: `Φ_{p ^ a * c} ∈ √((Φ_{p ^ b * c}) + p R[X])`. -/
+/-- Two orders with the same $`p'`-part have cyclotomic polynomials lying in each other's radical
+modulo {lean}`p`: $`\Phi_{p^a c} \in \sqrt{(\Phi_{p^b c}) + p R[X]}`. -/
 theorem cyclotomic_prime_pow_mul_mem_radical {p : ℕ} [hp : Fact p.Prime] (c a b : ℕ) :
     cyclotomic (p ^ a * c) R ∈
       (Ideal.span {cyclotomic (p ^ b * c) R} ⊔ (Ideal.span {(p : R)}).map C).radical := by

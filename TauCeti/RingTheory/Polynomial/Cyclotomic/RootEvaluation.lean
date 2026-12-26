@@ -7,26 +7,33 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 
+set_option doc.verso true
+
 /-!
 # Testing polynomial divisibility by roots of unity
 
-If a domain contains a primitive `n`th root, `n > 0`, evaluation at its `n`th roots of unity
-detects divisibility by `X ^ n - 1`, even for coefficients in a smaller ring (monicity lets the
+If a domain contains a primitive $`n`th root, $`n > 0`, evaluation at its $`n`th roots of unity
+detects divisibility by $`X^n - 1`, even for coefficients in a smaller ring (monicity lets the
 divisibility descend along an injective coefficient map). The shifted test generalizes
-`New.Selmer.one_add_X_pow_sub_one_dvd` in `New/Congruences/Selmer/StickelbergerLine.lean` of
-grh-lean (https://github.com/lsernau/grh-lean, at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Adapted from [Tau Ceti PR #51607](https://github.com/TauCetiProject/TauCeti/pull/51607) by
-@sqrt-of-2, at commit `9173d61ce6ddaa47194a1bc771acc526b96d65d1`.
+the source's auxiliary divisibility lemma in
+[New/Congruences/Selmer/StickelbergerLine.lean][StickelbergerLine] of grh-lean
+(https://github.com/lsernau/grh-lean, at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC). Adapted from [Tau Ceti PR #51607](https://github.com/TauCetiProject/TauCeti/pull/51607) by
+@sqrt-of-2, at commit [9173d61ce6ddaa47194a1bc771acc526b96d65d1][TauCeti-9173d61].
+
+[StickelbergerLine]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Congruences/Selmer/StickelbergerLine.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TauCeti-9173d61]: https://github.com/TauCetiProject/TauCeti/tree/9173d61ce6ddaa47194a1bc771acc526b96d65d1
 -/
 
 public section
 
 namespace Polynomial
 
-/-- Over a coefficient ring embedded in a domain containing a primitive `n`th root of unity, with
-`n > 0`, vanishing at the `n`th roots of unity is equivalent to divisibility by `X ^ n - 1`.
-The quotient has coefficients in the original ring. -/
+/-- Over a coefficient ring embedded in a domain containing a primitive {lean}`n`th root of unity,
+with $`n > 0`, vanishing at the {lean}`n`th roots of unity is equivalent to divisibility by
+$`X^n - 1`. The quotient has coefficients in the original ring. -/
 theorem X_pow_sub_one_dvd_iff_forall_eval₂_eq_zero {R K : Type*}
     [CommRing R] [CommRing K] [IsDomain K] (P : R[X])
     (f : R →+* K) (hf : Function.Injective f) {n : ℕ} (hn : 0 < n)
@@ -50,8 +57,8 @@ theorem X_pow_sub_one_dvd_iff_forall_eval₂_eq_zero {R K : Type*}
     rw [Finset.prod_eq_multiset_prod]
     exact (Multiset.prod_X_sub_C_dvd_iff_le_roots hmap s.val).mpr hs
 
-/-- Under the hypotheses of `X_pow_sub_one_dvd_iff_forall_eval₂_eq_zero`, divisibility by
-`(1 + X) ^ n - 1` is equivalent to vanishing at `z - 1` for every `n`th root of unity `z`. -/
+/-- Under the hypotheses of {name}`X_pow_sub_one_dvd_iff_forall_eval₂_eq_zero`, divisibility by
+$`(1 + X)^n - 1` is equivalent to vanishing at $`z - 1` for every {lean}`n`th root of unity $`z`. -/
 theorem one_add_X_pow_sub_one_dvd_iff_forall_eval₂_sub_one_eq_zero
     {R K : Type*} [CommRing R] [CommRing K] [IsDomain K] (P : R[X])
     (f : R →+* K) (hf : Function.Injective f)

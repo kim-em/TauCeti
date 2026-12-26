@@ -8,39 +8,44 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Injective
 import TauCeti.FieldTheory.Minpoly.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation uniqueness at selected roots
 
-Habiro's evaluation uniqueness theorem (`TauCeti.CycloCompletion.universalValues_injective`)
-determines an element of `R[q]^S` by its universal values, its residues in the residue algebras
-`R[q]/(Φ_m)`. This file evaluates at one selected root `ζ_m` of each `Φ_m` instead.
+Habiro's evaluation uniqueness theorem ({name}`TauCeti.CycloCompletion.universalValues_injective`)
+determines an element of $`R[q]^S` by its universal values, its residues in the residue algebras
+$`R[q]/(\Phi_m)`. This file evaluates at one selected root $`\zeta_m` of each $`\Phi_m` instead.
 
-Let `ζ` be a root of `Φ_n` in a nontrivial algebra `K` over a field `F` containing `R`. If `Φ_n` is
-irreducible over `F`, it divides every polynomial over `R` vanishing at `ζ`
-(`Polynomial.Monic.dvd_of_aeval_eq_zero`), so evaluation at `ζ` is injective on `R[q]/(Φ_n)`
-(`TauCeti.CycloCompletion.evalRoot_eq_zero_iff`). Hence the values at selected roots
-determine the universal values, and **Habiro's Theorem 6.2** follows: over a ring algebraic over
-`ℤ`, with `S` connected, if infinitely many orders `m` of `T ⊆ S` are adjacent to one order of `S`
-and every `Φ_m`, `m ∈ T`, is irreducible over `F`, the values at the selected roots determine the
-elements of `R[q]^S` (`TauCeti.CycloCompletion.pi_evalRoot_injective`). Over `ℤ` every `Φ_m` is
-irreducible over `ℚ`, so the values at infinitely many roots of prime order determine an element of
-the Habiro ring.
+Let $`\zeta` be a root of $`\Phi_n` in a nontrivial algebra $`K` over a field $`F` containing $`R`.
+If $`\Phi_n` is irreducible over $`F`, it divides every polynomial over $`R` vanishing at $`\zeta`
+({name}`Polynomial.Monic.dvd_of_aeval_eq_zero`), so evaluation at $`\zeta` is injective on
+$`R[q]/(\Phi_n)` ({forward}`TauCeti.CycloCompletion.evalRoot_eq_zero_iff`). Hence the values at
+selected roots determine the universal values, and *Habiro's Theorem 6.2* follows: over a ring
+algebraic over $`\mathbb{Z}`, with $`S` connected, if infinitely many orders $`m` of
+$`T \subseteq S` are adjacent to one order of $`S` and every $`\Phi_m`, $`m \in T`, is irreducible
+over $`F`, the values at the selected roots determine the elements of $`R[q]^S`
+({forward}`TauCeti.CycloCompletion.pi_evalRoot_injective`). Over $`\mathbb{Z}` every $`\Phi_m` is
+irreducible over $`\mathbb{Q}`, so the values at infinitely many roots of prime order determine an
+element of the Habiro ring.
 
-The irreducibility cannot be dropped from `TauCeti.CycloCompletion.evalRoot_eq_zero_iff`: over
-`ℂ`, where `Φ_4 = (q - i)(q + i)`, evaluation at `i` kills the class of `q - i` modulo `Φ_4`, which
-is not zero.
+The irreducibility cannot be dropped from {forward}`TauCeti.CycloCompletion.evalRoot_eq_zero_iff`:
+over $`\mathbb{C}`, where $`\Phi_4 = (q - i)(q + i)`, evaluation at $`i` kills the class of $`q - i`
+modulo $`\Phi_4`, which is not zero.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.evalRoot_eq_zero_iff`: at a root of `Φ_n`, if `Φ_n` is irreducible over
-  a field containing `R`, a completed element vanishes exactly when its residue modulo `Φ_n` does.
-* `TauCeti.CycloCompletion.pi_evalRoot_injective`: **Habiro's Theorem 6.2**, evaluation
+* {forward}`TauCeti.CycloCompletion.evalRoot_eq_zero_iff`: at a root of $`\Phi_n`, if $`\Phi_n` is
+  irreducible over a field containing $`R`, a completed element vanishes exactly when its residue
+  modulo $`\Phi_n` does.
+* {forward}`TauCeti.CycloCompletion.pi_evalRoot_injective`: *Habiro's Theorem 6.2*, evaluation
   uniqueness at selected roots.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Theorem 6.2 and its proof, pp. 1140–1141.
 -/
 
@@ -56,9 +61,9 @@ namespace CycloCompletion
 
 variable {R : Type*} [CommRing R] {S T : Set ℕ}
 
-/-- Let `ζ` be a root of `Φ_n` in a nontrivial algebra `K` over a field `F` containing `R`. If `Φ_n`
-is irreducible over `F`, a completed element vanishes at `ζ` exactly when its residue modulo `Φ_n`
-vanishes. -/
+/-- Let {lean}`ζ` be a root of $`\Phi_n` in a nontrivial algebra {lean}`K` over a field {lean}`F`
+containing {lean}`R`. If $`\Phi_n` is irreducible over {lean}`F`, a completed element vanishes at
+{lean}`ζ` exactly when its residue modulo $`\Phi_n` vanishes. -/
 theorem evalRoot_eq_zero_iff {F K : Type*} [Field F] [Algebra R F] [FaithfulSMul R F]
     [Ring K] [Nontrivial K] [Algebra R K] [Algebra F K] [IsScalarTower R F K] {n : ℕ}
     (hn : n ∈ S) {ζ : K} (hζ : aeval ζ (cyclotomic n R) = 0) (hirr : Irreducible (cyclotomic n F))
@@ -71,11 +76,11 @@ theorem evalRoot_eq_zero_iff {F K : Type*} [Field F] [Algebra R F] [FaithfulSMul
   exact ⟨(cyclotomic.monic n R).dvd_of_aeval_eq_zero (F := F) (by rwa [map_cyclotomic]) hζ,
     fun ⟨q, hq⟩ ↦ by rw [hq, map_mul, hζ, zero_mul]⟩
 
-/-- **Habiro's Theorem 6.2.** Let `R` be algebraic over `ℤ`, let `S` be connected over `R`, and let
-`T ⊆ S` contain infinitely many orders adjacent to one order `n ∈ S`. Select a root `ζ_m` of `Φ_m`
-for each `m ∈ T` in a nontrivial algebra `K` over a field `F` containing `R`. If every `Φ_m`,
-`m ∈ T`, is irreducible over `F`, the values at the selected roots determine the elements of
-`R[q]^S`. -/
+/-- *Habiro's Theorem 6.2.* Let {lean}`R` be algebraic over $`\mathbb{Z}`, let {lean}`S` be
+connected over {lean}`R`, and let $`T \subseteq S` contain infinitely many orders adjacent to one
+order $`n \in S`. Select a root $`\zeta_m` of $`\Phi_m` for each $`m \in T` in a nontrivial algebra
+{lean}`K` over a field {lean}`F` containing {lean}`R`. If every $`\Phi_m`, $`m \in T`, is
+irreducible over {lean}`F`, the values at the selected roots determine the elements of $`R[q]^S`. -/
 theorem pi_evalRoot_injective [Algebra.IsAlgebraic ℤ R] {F K : Type*} [Field F] [Algebra R F]
     [FaithfulSMul R F] [Ring K] [Nontrivial K] [Algebra R K] [Algebra F K]
     [IsScalarTower R F K] (hS : IsCycloAdjConnected R S) (hTS : T ⊆ S) {n : ℕ} (hn : n ∈ S)

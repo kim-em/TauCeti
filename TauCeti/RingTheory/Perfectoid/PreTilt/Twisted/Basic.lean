@@ -15,22 +15,25 @@ import Mathlib.Algebra.CharP.Quotient
 import TauCeti.LinearAlgebra.SModEq.Basic
 import TauCeti.RingTheory.AdicCompletion.Pi
 import TauCeti.RingTheory.Polynomial.AdicEvaluation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Inverse limits of Frobenius-lifting polynomials
 
-A compatible system for a polynomial `Q` has coordinates `xₙ` with `Q(xₙ₊₁) = xₙ`. If `Q`
-reduces to `X^(p^f)` modulo `I` and `p^f ∈ I`, reduction identifies these systems over an
-`I`-adically complete ring with the `p^f`-power systems over the residue ring. To lift a system,
-lift each residue coordinate and iterate `Q`. Each iteration gains a power of `I`, giving a
-unique limit for each coordinate. For positive `f`, the residue systems identify with Mathlib's
-`Perfection` at `p`. When `p` is prime and the residue ring has characteristic `p`, the perfect
-ring operations on the lifted systems are transported through reduction. When the residue ring is
-moreover perfect, reducing the zeroth coordinate identifies the lifted systems with the residue
-ring itself (`TauCeti.TwistedPreTilt.equivOfPerfectRing`).
+A compatible system for a polynomial $`Q` has coordinates $`x_n` with $`Q(x_{n+1}) = x_n`. If $`Q`
+reduces to $`X^{p^f}` modulo $`I` and $`p^f \in I`, reduction identifies these systems over an
+$`I`-adically complete ring with the $`p^f`-power systems over the residue ring. To lift a system,
+lift each residue coordinate and iterate $`Q`. Each iteration gains a power of $`I`, giving a unique
+limit for each coordinate. For positive $`f`, the residue systems identify with Mathlib's
+{name}`Perfection` at $`p`. When $`p` is prime and the residue ring has characteristic $`p`, the
+perfect ring operations on the lifted systems are transported through reduction. When the residue
+ring is moreover perfect, reducing the zeroth coordinate identifies the lifted systems with the
+residue ring itself ({forward}`TauCeti.TwistedPreTilt.equivOfPerfectRing`).
 
 This is the polynomial inverse-limit construction of Fargues and Fontaine,
-*Courbes et fibrés vectoriels en théorie de Hodge p-adique*, §2.1.1.
+_Courbes et fibrés vectoriels en théorie de Hodge p-adique_, §2.1.1.
 -/
 
 public section
@@ -39,8 +42,8 @@ namespace TauCeti
 
 open Polynomial
 
-/-- The compatible systems for `Q` over `R`. The parameters record the ideal of reduction and
-the prime and exponent used for the transported ring structure. -/
+/-- The compatible systems for {lean}`Q` over {lean}`R`. The parameters record the ideal of
+reduction and the prime and exponent used for the transported ring structure. -/
 @[ext]
 structure TwistedPreTilt {R : Type*} [CommRing R] (I : Ideal R) (p f : ℕ) (Q : R[X]) where
   /-- The coordinates before reduction. -/
@@ -55,13 +58,14 @@ variable {R : Type*} [CommRing R] {I : Ideal R} {p f : ℕ} {Q : R[X]}
 local notation "res" => Ideal.Quotient.mk I
 local notation "T" => TwistedPreTilt I p f Q
 
-/-- The `m`-fold polynomial iterate carries the `(n + m)`-th coordinate to the `n`-th. -/
+/-- The {lean}`m`-fold polynomial iterate carries the $`(n + m)`-th coordinate to the {lean}`n`-th.
+-/
 theorem iterate_eval_coeff (x : T) (n m : ℕ) : (Q.eval)^[m] (x.coeff (n + m)) = x.coeff n := by
   induction m with
   | zero => rfl
   | succ m ih => rw [Function.iterate_succ_apply, ← Nat.add_assoc, x.eval_coeff_succ, ih]
 
-/-- Reduce each coordinate modulo `I` to obtain a compatible system of `p^f`-power roots. -/
+/-- Reduce each coordinate modulo {lean}`I` to obtain a compatible system of $`p^f`-power roots. -/
 def toResidue (hQ : Q.map res = X ^ (p ^ f)) (x : T) : Perfection (R ⧸ I) (p ^ f) :=
   ⟨fun n ↦ res (x.coeff n), fun n ↦ by rw [← map_eval_of_map_eq_X_pow hQ, x.eval_coeff_succ]⟩
 
@@ -76,7 +80,7 @@ variable (hq : (↑(p ^ f : ℕ) : R) ∈ I) (hQ : Q.map (Ideal.Quotient.mk I) =
 include hq hQ
 
 /-- An iterated lift of a residue coordinate approximates the corresponding compatible
-coordinate modulo the next power of `I`. -/
+coordinate modulo the next power of {lean}`I`. -/
 theorem coeff_sub_iterate_eval_mem (x : T) (n m : ℕ) {a : R}
     (ha : res a = res (x.coeff (n + m))) :
     x.coeff n - (Q.eval)^[m] a ∈ I ^ (m + 1) := by
@@ -169,7 +173,7 @@ noncomputable def instCommRing : CommRing T :=
 attribute [instance] instCommRing
 
 /-- Reduction as a ring equivalence to the perfection of the residue ring. Its coordinate at
-index `n * f` is the reduction of the `n`-th polynomial-compatible coordinate. -/
+index $`n \cdot f` is the reduction of the $`n`-th polynomial-compatible coordinate. -/
 noncomputable def equivPerfection : T ≃+* Perfection (R ⧸ I) p :=
   Equiv.ringEquiv (ringPerfectionEquiv (I := I) (p := p) (f := f) (Q := Q))
 
@@ -236,7 +240,7 @@ theorem equivOfPerfectRing_apply (x : T) : equivOfPerfectRing x = res (x.coeff 0
     (by simpa using coeff_equivPerfection x 0)
 
 /-- The inverse identification lifts the inverse Frobenius iterates of a residue class: the
-`n`-th coordinate reduces to its `p ^ (n * f)`-th root. -/
+{lean}`n`-th coordinate reduces to its $`p^{n \cdot f}`-th root. -/
 @[simp]
 theorem mk_coeff_equivOfPerfectRing_symm (a : R ⧸ I) (n : ℕ) :
     res ((equivOfPerfectRing.symm a : T).coeff n) =

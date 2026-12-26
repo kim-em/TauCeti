@@ -10,61 +10,68 @@ public import TauCeti.Algebra.GroupWithZero.Units.UnitVector
 public import TauCeti.RingTheory.BlochGroup.PreBloch
 public import TauCeti.RingTheory.PolylogLieCoalgebra.WeightThree
 
+set_option doc.verso true
+
 /-!
 # The raw weight-four cobracket
 
 Goncharov and Rudenko define the cobracket of their weight-four symbols on the raw symbol module
-`Raw₄(F)` of a field `F`, before imposing any relation. Its target is
-`(L₃(F) ⊗ U(F)) ⊕ Λ²B₂(F)`, where `L₃(F)` is the weight-three presentation
-`TauCeti.PolylogWeightThree F`, `U(F) = ℚ ⊗ Fˣ` is the rationalized unit group and
-`B₂(F) = ℚ ⊗ P(F)` is the rational pre-Bloch group, with symbols `[x]₂ = 1 ⊗ [x]` and
-`[0]₂ = [1]₂ = 0`. On the generators it is
+$`\operatorname{Raw}_4(F)` of a field $`F`, before imposing any relation. Its target is
+$`(L_3(F) \otimes U(F)) \oplus \Lambda^2 B_2(F)`, where $`L_3(F)` is the weight-three
+presentation {name}`TauCeti.PolylogWeightThree` of $`F`, $`U(F) = \mathbb{Q} \otimes F^\times`
+is the rationalized unit group and $`B_2(F) = \mathbb{Q} \otimes P(F)` is the rational pre-Bloch
+group, with symbols $`[x]_2 = 1 \otimes [x]` and $`[0]_2 = [1]_2 = 0`. On the generators it is
 
-```text
+```
 δS₄(x)     = S₃(x) ⊗ x,
 δD₃₁(x, y) = D₂₁(x, y) ⊗ (x/y) + S₃(x/y) ⊗ ((1−x)/(1−y)) + S₃(x) ⊗ (1−1/y) − S₃(y) ⊗ (1−1/x)
              + [x]₂ ∧ [y]₂,
 ```
 
 where a product or ratio in the unit slot stands for the signed sum of the vectors
-`TauCeti.unitVector` of its factors, the vector of `0` being `0`. So the slot `(1−x)/(1−y)` is
-`u(1−x) − u(1−y)`, also when `x = 1` or `y = 1`, and the formula needs no separate cases at the
-degenerate arguments `1` (`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double_one_right`,
-`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double_one_left`).
+{name}`TauCeti.unitVector` of its factors, the vector of $`0` being $`0`. So the slot
+$`(1-x)/(1-y)` is $`u(1-x) - u(1-y)`, also when $`x = 1` or $`y = 1`, and the formula needs no
+separate cases at the degenerate arguments $`1`
+({forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double_one_right`,
+{forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double_one_left`).
 
-The two components are `δ₃₁ : Raw₄(F) → L₃(F) ⊗ U(F)`,
-`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne`, and `δ₂₂ : Raw₄(F) → Λ²B₂(F)`,
-`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`, which vanishes on single symbols. Both
-commute with the maps induced by field embeddings.
+The two components are $`\delta_{31} : \operatorname{Raw}_4(F) \to L_3(F) \otimes U(F)`,
+{forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne`, and
+$`\delta_{22} : \operatorname{Raw}_4(F) \to \Lambda^2 B_2(F)`,
+{forward}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`, which vanishes on single
+symbols. Both commute with the maps induced by field embeddings.
 
-The descent of this map to the weight-four presentation `L₄(F)` is a theorem of Goncharov and
+The descent of this map to the weight-four presentation $`L_4(F)` is a theorem of Goncharov and
 Rudenko, proved through cluster polylogarithms on Stasheff polytopes; this file only constructs
 the map on raw symbols.
 
 ## Main definitions
 
-* `TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne`: the component `δ₃₁` in
-  `L₃(F) ⊗ U(F)`.
-* `TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`: the component `δ₂₂` in `Λ²B₂(F)`.
-* `TauCeti.RawPolylogSymbols.weightFourCobracket`: the raw weight-four cobracket
-  `δ = (δ₃₁, δ₂₂)`.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne`: the component
+  $`\delta_{31}` in $`L_3(F) \otimes U(F)`.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`: the component $`\delta_{22}`
+  in $`\Lambda^2 B_2(F)`.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracket`: the raw weight-four cobracket
+  $`\delta = (\delta_{31}, \delta_{22})`.
 
 ## Main results
 
-* `TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_single`,
-  `TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double`,
-  `TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_single` and
-  `TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_double`: the values on generators.
-* `TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_double_swap`: the `Λ²B₂` component of
-  `δD₃₁(x, y) + δD₃₁(y, x)` vanishes.
-* `TauCeti.RawPolylogSymbols.weightFourCobracket_double_one_one`: `δD₃₁(1, 1) = 0`.
-* `TauCeti.RawPolylogSymbols.map_comp_weightFourCobracket`: the cobracket commutes with the maps
-  induced by a field embedding.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_single`,
+  {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne_double`,
+  {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_single` and
+  {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_double`: the values on
+  generators.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo_double_swap`: the
+  $`\Lambda^2 B_2` component of $`\delta D_{31}(x, y) + \delta D_{31}(y, x)` vanishes.
+* {forward}`TauCeti.RawPolylogSymbols.weightFourCobracket_double_one_one`:
+  $`\delta D_{31}(1, 1) = 0`.
+* {forward}`TauCeti.RawPolylogSymbols.map_comp_weightFourCobracket`: the cobracket commutes with
+  the maps induced by a field embedding.
 
 ## References
 
-* A. B. Goncharov and D. Rudenko, *Motivic correlators, cluster varieties and Zagier's
-  conjecture on ζ_F(4)*, §1.2, item 3, (37)–(38).
+* A. B. Goncharov and D. Rudenko, _Motivic correlators, cluster varieties and Zagier's
+  conjecture on ζ\_F(4)_, §1.2, item 3, (37)–(38).
 -/
 
 public section
@@ -81,9 +88,11 @@ section TwoTwo
 
 variable {F K : Type*} [Field F] [Field K]
 
-/-- The `Λ²B₂` component `δ₂₂ : Raw₄(F) → Λ²B₂(F)` of the raw weight-four cobracket, where
-`B₂(F) = ℚ ⊗ P(F)` is the rational pre-Bloch group: it vanishes on single symbols and sends the
-double symbol `D₃₁(x, y)` to `[x]₂ ∧ [y]₂`, with `[x]₂ = 1 ⊗ [x]`. -/
+/-- The $`\Lambda^2B_2` component $`\delta_{22} : \operatorname{Raw}_4(F) \to \Lambda^2 B_2(F)` of
+the raw weight-four cobracket, where $`B_2(F) = \mathbb{Q} \otimes P(F)` is the rational pre-Bloch
+group: it vanishes on single symbols and sends the double symbol $`D_{31}(x, y)` to
+$`[x]_2 \land [y]_2`, with $`[x]_2 = 1 \otimes [x]`.
+-/
 def weightFourCobracketTwoTwo : RawPolylogSymbols F →ₗ[ℚ] ⋀[ℚ]^2 (ℚ ⊗[ℤ] preBloch F) :=
   lift 0 fun x y ↦
     exteriorPower.ιMulti ℚ 2 ![(1 : ℚ) ⊗ₜ preBlochSymbol (x : F), (1 : ℚ) ⊗ₜ preBlochSymbol (y : F)]
@@ -100,8 +109,9 @@ theorem weightFourCobracketTwoTwo_double (x y : Fˣ) :
         ![(1 : ℚ) ⊗ₜ preBlochSymbol (x : F), (1 : ℚ) ⊗ₜ preBlochSymbol (y : F)] :=
   lift_double _ _ _ _
 
-/-- The `Λ²B₂` component is antisymmetric on double symbols, `[y]₂ ∧ [x]₂ = −[x]₂ ∧ [y]₂`, so
-`δD₃₁(x, y) + δD₃₁(y, x)` has zero `Λ²B₂` component. -/
+/-- The $`\Lambda^2B_2` component is antisymmetric on double symbols,
+$`[y]_2 \land [x]_2 = -[x]_2 \land [y]_2`, so $`\delta D_{31}(x, y) + \delta D_{31}(y, x)` has zero
+$`\Lambda^2B_2` component. -/
 theorem weightFourCobracketTwoTwo_double_swap (x y : Fˣ) :
     weightFourCobracketTwoTwo (double y x) = -weightFourCobracketTwoTwo (double x y) := by
   rw [weightFourCobracketTwoTwo_double, weightFourCobracketTwoTwo_double,
@@ -110,15 +120,15 @@ theorem weightFourCobracketTwoTwo_double_swap (x y : Fˣ) :
   ext i
   fin_cases i <;> simp
 
-/-- The `Λ²B₂` component vanishes on the diagonal double symbols `D₃₁(x, x)`. -/
+/-- The $`\Lambda^2B_2` component vanishes on the diagonal double symbols $`D_{31}(x, x)`. -/
 @[simp high]
 theorem weightFourCobracketTwoTwo_double_self (x : Fˣ) :
     weightFourCobracketTwoTwo (double x x) = 0 := by
   rw [weightFourCobracketTwoTwo_double]
   exact AlternatingMap.map_eq_zero_of_eq _ _ (i := 0) (j := 1) rfl (by decide)
 
-/-- The `Λ²B₂` component commutes with the maps induced by a field embedding `f : F →+* K` on the
-raw symbols and on `Λ²B₂`. -/
+/-- The $`\Lambda^2B_2` component commutes with the maps induced by a field embedding
+{lean}`f : F →+* K` on the raw symbols and on $`\Lambda^2B_2`. -/
 theorem map_comp_weightFourCobracketTwoTwo (f : F →+* K) :
     exteriorPower.map 2 (LinearMap.baseChange ℚ (preBloch.map f).toIntLinearMap) ∘ₗ
         weightFourCobracketTwoTwo =
@@ -136,11 +146,11 @@ section ThreeOne
 
 variable {F K : Type u} [Field F] [Field K]
 
-/-- The `L₃ ⊗ U` component `δ₃₁ : Raw₄(F) → L₃(F) ⊗ U(F)` of the raw weight-four cobracket, with
-`U(F) = ℚ ⊗ Fˣ`. It sends the single symbol `S₄(x)` to `S₃(x) ⊗ x` and the double symbol
-`D₃₁(x, y)` to
-`D₂₁(x, y) ⊗ (x/y) + S₃(x/y) ⊗ (u(1−x) − u(1−y)) + S₃(x) ⊗ u(1−1/y) − S₃(y) ⊗ u(1−1/x)`,
-where `u` is `TauCeti.unitVector`, so `u(0) = 0`. -/
+/-- The $`L_3 \otimes U` component $`\delta_{31} : \operatorname{Raw}_4(F) \to L_3(F) \otimes U(F)`
+of the raw weight-four cobracket, with $`U(F) = \mathbb{Q} \otimes F^x`. It sends the single symbol
+$`S_4(x)` to $`S_3(x) \otimes x` and the double symbol $`D_{31}(x, y)` to
+$`D_{21}(x, y) \otimes (x/y) + S_3(x/y) \otimes (u(1-x) - u(1-y)) + S_3(x) \otimes u(1-1/y) - S_3(y) \otimes u(1-1/x)`,
+where $`u` is {name}`TauCeti.unitVector`, so $`u(0) = 0`. -/
 def weightFourCobracketThreeOne :
     RawPolylogSymbols F →ₗ[ℚ] PolylogWeightThree F ⊗[ℚ] (ℚ ⊗[ℤ] Additive Fˣ) :=
   lift (fun x ↦ PolylogPresentation.single x ⊗ₜ ((1 : ℚ) ⊗ₜ Additive.ofMul x)) fun x y ↦
@@ -166,8 +176,9 @@ theorem weightFourCobracketThreeOne_double (x y : Fˣ) :
         (PolylogPresentation.single y : PolylogWeightThree F) ⊗ₜ unitVector (1 - (x : F)⁻¹) :=
   lift_double _ _ _ _
 
-/-- The `L₃ ⊗ U` component at the degenerate second argument `1`:
-`δ₃₁D₃₁(x, 1) = D₂₁(x, 1) ⊗ x + S₃(x) ⊗ u(1−x) − S₃(1) ⊗ u(1−1/x)`. -/
+/-- The $`L_3 \otimes U` component at the degenerate second argument $`1`:
+$`\delta_{31}D_{31}(x, 1) = D_{21}(x, 1) \otimes x + S_3(x) \otimes u(1-x) - S_3(1) \otimes u(1-1/x)`.
+-/
 theorem weightFourCobracketThreeOne_double_one_right (x : Fˣ) :
     weightFourCobracketThreeOne (double x 1) =
       (PolylogPresentation.double x 1 : PolylogWeightThree F) ⊗ₜ
@@ -176,8 +187,9 @@ theorem weightFourCobracketThreeOne_double_one_right (x : Fˣ) :
         (PolylogPresentation.single 1 : PolylogWeightThree F) ⊗ₜ unitVector (1 - (x : F)⁻¹) := by
   simp
 
-/-- The `L₃ ⊗ U` component at the degenerate first argument `1`:
-`δ₃₁D₃₁(1, y) = −D₂₁(1, y) ⊗ y − S₃(1/y) ⊗ u(1−y) + S₃(1) ⊗ u(1−1/y)`. -/
+/-- The $`L_3 \otimes U` component at the degenerate first argument $`1`:
+$`\delta_{31}D_{31}(1, y) = -D_{21}(1, y) \otimes y - S_3(1/y) \otimes u(1-y) + S_3(1) \otimes u(1-1/y)`.
+-/
 theorem weightFourCobracketThreeOne_double_one_left (y : Fˣ) :
     weightFourCobracketThreeOne (double 1 y) =
       -(PolylogPresentation.double 1 y : PolylogWeightThree F) ⊗ₜ
@@ -188,8 +200,9 @@ theorem weightFourCobracketThreeOne_double_one_left (y : Fˣ) :
     sub_self, unitVector_zero, zero_sub, inv_one, tmul_zero, sub_zero]
   abel
 
-/-- The `L₃ ⊗ U` component commutes with the maps induced by a field embedding `f : F →+* K` on
-the raw symbols, on `L₃` (`TauCeti.PolylogPresentation.map`) and on `U`. -/
+/-- The $`L_3 \otimes U` component commutes with the maps induced by a field embedding
+{lean}`f : F →+* K` on the raw symbols, on $`L_3` ({name}`TauCeti.PolylogPresentation.map`) and on
+$`U`. -/
 theorem map_comp_weightFourCobracketThreeOne (f : F →+* K) :
     TensorProduct.map (PolylogPresentation.map
           map_mem_specializedRelations_of_mem_weightThreeGeneratingRelations f)
@@ -203,12 +216,12 @@ end ThreeOne
 
 variable {F K : Type u} [Field F] [Field K]
 
-/-- The **raw weight-four cobracket** `δ : Raw₄(F) → (L₃(F) ⊗ U(F)) ⊕ Λ²B₂(F)` of Goncharov and
-Rudenko, with components `TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne` and
-`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`:
-`δS₄(x) = S₃(x) ⊗ x` and
-`δD₃₁(x, y) = D₂₁(x, y) ⊗ (x/y) + S₃(x/y) ⊗ ((1−x)/(1−y)) + S₃(x) ⊗ (1−1/y) − S₃(y) ⊗ (1−1/x)
-+ [x]₂ ∧ [y]₂`. -/
+/-- The *raw weight-four cobracket*
+$`\delta : \operatorname{Raw}_4(F) \to (L_3(F) \otimes U(F)) \oplus \Lambda^2 B_2(F)` of Goncharov
+and Rudenko, with components {name}`TauCeti.RawPolylogSymbols.weightFourCobracketThreeOne` and
+{name}`TauCeti.RawPolylogSymbols.weightFourCobracketTwoTwo`: $`\delta S_4(x) = S_3(x) \otimes x` and
+$`\delta D_{31}(x, y) = D_{21}(x, y) \otimes (x/y) + S_3(x/y) \otimes ((1-x)/(1-y)) + S_3(x) \otimes (1-1/y) - S_3(y) \otimes (1-1/x) + [x]_2 \land [y]_2`.
+-/
 def weightFourCobracket :
     RawPolylogSymbols F →ₗ[ℚ]
       (PolylogWeightThree F ⊗[ℚ] (ℚ ⊗[ℤ] Additive Fˣ)) × ⋀[ℚ]^2 (ℚ ⊗[ℤ] preBloch F) :=
@@ -219,13 +232,13 @@ theorem weightFourCobracket_apply (s : RawPolylogSymbols F) :
     weightFourCobracket s = (weightFourCobracketThreeOne s, weightFourCobracketTwoTwo s) :=
   (rfl)
 
-/-- The raw weight-four cobracket vanishes on `D₃₁(1, 1)`. -/
+/-- The raw weight-four cobracket vanishes on $`D_{31}(1, 1)`. -/
 theorem weightFourCobracket_double_one_one :
     weightFourCobracket (double (1 : Fˣ) 1) = 0 := by
   simp
 
-/-- **Functoriality.** The raw weight-four cobracket commutes with the maps induced by a field
-embedding `f : F →+* K`, in both components. -/
+/-- *Functoriality.* The raw weight-four cobracket commutes with the maps induced by a field
+embedding {lean}`f : F →+* K`, in both components. -/
 theorem map_comp_weightFourCobracket (f : F →+* K) :
     LinearMap.prodMap
         (TensorProduct.map (PolylogPresentation.map

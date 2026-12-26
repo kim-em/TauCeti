@@ -10,71 +10,82 @@ public import Mathlib.FieldTheory.Perfect
 public import TauCeti.Algebra.Group.Pow
 public import TauCeti.Algebra.GroupWithZero.Basic
 public import TauCeti.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Roots of elements of perfect rings
 
-Let `R` be a perfect ring of exponential characteristic `p`. Every `x ∈ R` has a unique
-`p ^ n`-th root `(iterateFrobeniusEquiv R p n).symm x` for each `n`. This file records how these
-roots relate to each other, the fact that `R` is reduced when `p` is prime, and the fact that
-`p`-th powers can be cancelled from annihilation relations.
+Let $`R` be a perfect ring of exponential characteristic $`p`. Every $`x \in R` has a unique
+$`p^n`-th root $`\operatorname{iterateFrobeniusEquiv}(R, p, n)^{-1}(x)` for each $`n`. This file
+records how these roots relate to each other, the fact that $`R` is reduced when $`p` is prime, and
+the fact that $`p`-th powers can be cancelled from annihilation relations.
 
 ## Main results
 
-* `MulEquiv.perfectRing`: a multiplicative equivalence preserves bijectivity of the
-  `p`-th power map.
-* `PerfectRing.injective_pow_of_submonoidClass`: the `p`-th power map is injective on any
+* {forward}`MulEquiv.perfectRing`: a multiplicative equivalence preserves bijectivity of the
+  $`p`-th power map.
+* {forward}`PerfectRing.injective_pow_of_submonoidClass`: the $`p`-th power map is injective on any
   submonoid of a perfect monoid.
-* `AlgHom.perfectRing_range`: the range of an algebra homomorphism between perfect rings is
+* {forward}`AlgHom.perfectRing_range`: the range of an algebra homomorphism between perfect rings is
   perfect.
-* `Subalgebra.perfectRing_saturation`: the saturation of a perfect subalgebra of a perfect ring
-  by any submonoid contained in it is perfect.
-* `TauCeti.iterateFrobeniusEquiv_symm_pow`: the `p ^ n`-th power of the `p ^ n`-th root of `x`
-  is `x`.
-* `TauCeti.iterateFrobeniusEquiv_symm_add_pow`: the `p ^ n`-th power of the `p ^ (m + n)`-th root
-  of `x` is its `p ^ m`-th root.
-* `TauCeti.iterateFrobeniusEquiv_symm_succ_pow`: the `p`-th power of the `p ^ (n + 1)`-th root
-  of `x` is its `p ^ n`-th root.
-* `TauCeti.iterateFrobeniusEquiv_symm_zero_apply`: the zeroth inverse Frobenius iterate is the
-  identity.
-* `TauCeti.iterateFrobeniusEquiv_symm_apply_eq_iterate`: `(iterateFrobeniusEquiv R p n).symm x` is
-  `((frobeniusEquiv R p).symm^[n]) x`.
-* `RingHom.map_iterateFrobeniusEquiv_symm`: ring homomorphisms between perfect rings commute with
+* {forward}`Subalgebra.perfectRing_saturation`: the saturation of a perfect subalgebra of a perfect
+  ring by any submonoid contained in it is perfect.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_pow`: the $`p^n`-th power of the $`p^n`-th root of
+  $`x` is $`x`.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_add_pow`: the $`p^n`-th power of the $`p^{m + n}`-th
+  root of $`x` is its $`p^m`-th root.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_succ_pow`: the $`p`-th power of the $`p^{n + 1}`-th
+  root of $`x` is its $`p^n`-th root.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_zero_apply`: the zeroth inverse Frobenius iterate is
+  the identity.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_apply_eq_iterate`:
+  {name (full := RingEquiv.symm)}`symm` of {name}`iterateFrobeniusEquiv` for $`R`, $`p`, $`n`,
+  applied to $`x` is the $`n`-th iterate of {name (full := RingEquiv.symm)}`symm` of
+  {name}`frobeniusEquiv` for $`R`, $`p`, applied to $`x`.
+* {forward}`RingHom.map_iterateFrobeniusEquiv_symm`: ring homomorphisms between perfect rings
+  commute with inverse iterated Frobenius.
+* {forward}`Subring.coe_iterateFrobeniusEquiv_symm`: coercion from a perfect subring commutes with
   inverse iterated Frobenius.
-* `Subring.coe_iterateFrobeniusEquiv_symm`: coercion from a perfect subring commutes with
-  inverse iterated Frobenius.
-* `TauCeti.iterateFrobeniusEquiv_symm_dvd_of_le`: deeper roots of `x` divide shallower ones.
-* `TauCeti.isReduced_of_perfectRing`: a perfect ring of prime characteristic is reduced.
-* `TauCeti.mul_eq_zero_of_mul_pow_eq_zero_of_perfectRing`: `a * b ^ p = 0` implies `a * b = 0`.
-* `TauCeti.mul_iterateFrobeniusEquiv_symm_succ_eq_zero`: an element killing the `p ^ n`-th root
-  of `x` also kills its `p ^ (n + 1)`-th root.
-* `TauCeti.frobeniusEquiv_symm_smul`: over a perfect ring of scalars, `p`-th roots are semilinear
-  along the `p`-th root of the scalars.
-* `TauCeti.isRadical_iff_frobeniusEquiv_symm_mem`: an ideal is radical exactly when it contains
-  the `p`-th roots of its elements.
-* `TauCeti.frobeniusEquiv_symm_sub_one_pow`: in exponential characteristic `p`, `x ^ (1 / p) - 1`
-  is a `p`-th root of `x - 1`.
-* `Ideal.IsRadical.sup`, `Ideal.IsRadical.map`, `Ideal.IsRadical.map_inf`: sums of radical ideals
-  are radical, and extension along a homomorphism of perfect rings preserves radical ideals and
-  their intersections. The first fails for general rings: in `ℚ[x, y]` the sum of the radical
-  ideals `(x)` and `(x - y ^ 2)` is `(x, y ^ 2)`, which is not radical.
-* `Ideal.IsRadical.perfectRing_quotient`, `Ideal.Quotient.perfectRing_iff_isRadical`: the quotient
-  of a perfect ring by a radical ideal is perfect, and in prime characteristic this characterizes
-  radical ideals.
+* {forward}`TauCeti.iterateFrobeniusEquiv_symm_dvd_of_le`: deeper roots of $`x` divide shallower
+  ones.
+* {forward}`TauCeti.isReduced_of_perfectRing`: a perfect ring of prime characteristic is reduced.
+* {forward}`TauCeti.mul_eq_zero_of_mul_pow_eq_zero_of_perfectRing`: $`a \cdot b^p = 0` implies
+  $`a \cdot b = 0`.
+* {forward}`TauCeti.mul_iterateFrobeniusEquiv_symm_succ_eq_zero`: an element killing the $`p^n`-th
+  root of $`x` also kills its $`p^{n + 1}`-th root.
+* {forward}`TauCeti.frobeniusEquiv_symm_smul`: over a perfect ring of scalars, $`p`-th roots are
+  semilinear along the $`p`-th root of the scalars.
+* {forward}`TauCeti.isRadical_iff_frobeniusEquiv_symm_mem`: an ideal is radical exactly when it
+  contains the $`p`-th roots of its elements.
+* {forward}`TauCeti.frobeniusEquiv_symm_sub_one_pow`: in exponential characteristic $`p`,
+  $`x^{1 / p} - 1` is a $`p`-th root of $`x - 1`.
+* {forward}`Ideal.IsRadical.sup`, {forward}`Ideal.IsRadical.map`,
+  {forward}`Ideal.IsRadical.map_inf`: sums of radical ideals are radical, and extension along a
+  homomorphism of perfect rings preserves radical ideals and their intersections. The first fails
+  for general rings: in $`\mathbb{Q}[x, y]` the sum of the radical ideals $`(x)` and $`(x - y^2)` is
+  $`(x, y^2)`, which is not radical.
+* {forward}`Ideal.IsRadical.perfectRing_quotient`,
+  {forward}`Ideal.Quotient.perfectRing_iff_isRadical`: the quotient of a perfect ring by a radical
+  ideal is perfect, and in prime characteristic this characterizes radical ideals.
 
-Every quotient of a perfect ring is semiperfect, by `Function.Surjective.surjective_pow`.
+Every quotient of a perfect ring is semiperfect, by {name}`Function.Surjective.surjective_pow`.
 
 ## Provenance
 
-`AlgHom.perfectRing_range` and `Subalgebra.perfectRing_saturation` are adapted from `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Descent/AlmostDescent.lean` (`perfectRing_saturation_range`).
+{forward}`AlgHom.perfectRing_range` and {forward}`Subalgebra.perfectRing_saturation` are adapted
+from [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[647eeedb][grh-lean commit], Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Descent/AlmostDescent.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Descent/AlmostDescent.lean)
+(the source's lemma on the perfectness of the saturation of a range).
+
+[grh-lean commit]: https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe
 -/
 
 public section
 
-/-- A multiplicative equivalence transports bijectivity of the `p`-th power map. -/
+/-- A multiplicative equivalence transports bijectivity of the {lean}`p`-th power map. -/
 theorem MulEquiv.perfectRing {M N : Type*} [Monoid M] [Monoid N] (e : M ≃* N)
     (p : ℕ) [PerfectRing M p] : PerfectRing N p := by
   refine ⟨(Function.Bijective.of_comp_iff (fun x : N ↦ x ^ p) e.bijective).mp ?_⟩
@@ -83,7 +94,7 @@ theorem MulEquiv.perfectRing {M N : Type*} [Monoid M] [Monoid N] (e : M ≃* N)
   rw [hcomm]
   exact e.bijective.comp PerfectRing.bijective_frobenius
 
-/-- The `p`-th power map is injective on any submonoid of a perfect monoid. -/
+/-- The {lean}`p`-th power map is injective on any submonoid of a perfect monoid. -/
 theorem PerfectRing.injective_pow_of_submonoidClass {A T : Type*} [Monoid A]
     [SetLike T A] [SubmonoidClass T A] {p : ℕ} [PerfectRing A p] (t : T) :
     Function.Injective fun x : t ↦ x ^ p := fun _ _ h ↦
@@ -128,20 +139,20 @@ namespace TauCeti
 
 variable {R : Type*} [CommSemiring R] {p : ℕ} [ExpChar R p] [PerfectRing R p]
 
-/-- The `p ^ n`-th power of the `p ^ n`-th root of `x` is `x`. -/
+/-- The $`p^n`-th power of the $`p^n`-th root of {lean}`x` is {lean}`x`. -/
 @[simp]
 theorem iterateFrobeniusEquiv_symm_pow (x : R) (n : ℕ) :
     (iterateFrobeniusEquiv R p n).symm x ^ p ^ n = x := by
   rw [← iterateFrobeniusEquiv_def, RingEquiv.apply_symm_apply]
 
-/-- The `p ^ n`-th power of the `p ^ (m + n)`-th root of `x` is its `p ^ m`-th root. -/
+/-- The $`p^n`-th power of the $`p^{m + n}`-th root of {lean}`x` is its $`p^m`-th root. -/
 @[simp]
 theorem iterateFrobeniusEquiv_symm_add_pow (x : R) (m n : ℕ) :
     (iterateFrobeniusEquiv R p (m + n)).symm x ^ p ^ n = (iterateFrobeniusEquiv R p m).symm x := by
   rw [add_comm, iterateFrobeniusEquiv_symm_add_apply, ← iterateFrobeniusEquiv_def,
     RingEquiv.apply_symm_apply]
 
-/-- The `p`-th power of the `p ^ (n + 1)`-th root of `x` is its `p ^ n`-th root. -/
+/-- The {lean}`p`-th power of the $`p^{n + 1}`-th root of {lean}`x` is its $`p^n`-th root. -/
 @[simp]
 theorem iterateFrobeniusEquiv_symm_succ_pow (x : R) (n : ℕ) :
     (iterateFrobeniusEquiv R p (n + 1)).symm x ^ p = (iterateFrobeniusEquiv R p n).symm x := by
@@ -154,14 +165,14 @@ theorem iterateFrobeniusEquiv_symm_zero_apply (x : R) :
     (iterateFrobeniusEquiv R p 0).symm x = x := by
   rw [iterateFrobeniusEquiv_zero, RingEquiv.symm_refl, RingEquiv.refl_apply]
 
-/-- The inverse of `iterateFrobeniusEquiv R p n` agrees pointwise with `n`-fold iteration of
-`(frobeniusEquiv R p).symm`. -/
+/-- The inverse of {lean}`iterateFrobeniusEquiv R p n` agrees pointwise with {lean}`n`-fold
+iteration of {lean}`(frobeniusEquiv R p).symm`. -/
 theorem iterateFrobeniusEquiv_symm_apply_eq_iterate (x : R) (n : ℕ) :
     (iterateFrobeniusEquiv R p n).symm x = ((frobeniusEquiv R p).symm^[n]) x := by
   rw [iterateFrobeniusEquiv_symm, RingAut.coe_pow]
 
 /-- Ring homomorphisms between perfect rings of the same exponential characteristic commute with
-taking `p ^ n`-th roots. -/
+taking $`p^n`-th roots. -/
 @[simp]
 theorem _root_.RingHom.map_iterateFrobeniusEquiv_symm {S : Type*} [CommSemiring S]
     [ExpChar S p] [PerfectRing S p] (f : R →+* S) (n : ℕ) (x : R) :
@@ -169,7 +180,7 @@ theorem _root_.RingHom.map_iterateFrobeniusEquiv_symm {S : Type*} [CommSemiring 
   rw [iterateFrobeniusEquiv_symm_apply_eq_iterate, iterateFrobeniusEquiv_symm_apply_eq_iterate,
     RingHom.map_iterate_frobeniusEquiv_symm]
 
-/-- Coercion from a perfect subring commutes with taking `p ^ n`-th roots. -/
+/-- Coercion from a perfect subring commutes with taking $`p^n`-th roots. -/
 @[simp, norm_cast]
 theorem _root_.Subring.coe_iterateFrobeniusEquiv_symm {R : Type*} [CommRing R] {p : ℕ}
     [ExpChar R p] [PerfectRing R p] (S : Subring R) [ExpChar S p] [PerfectRing S p]
@@ -177,15 +188,15 @@ theorem _root_.Subring.coe_iterateFrobeniusEquiv_symm {R : Type*} [CommRing R] {
     ((iterateFrobeniusEquiv S p n).symm a : R) = (iterateFrobeniusEquiv R p n).symm a :=
   S.subtype.map_iterateFrobeniusEquiv_symm n a
 
-/-- Deeper roots of `x` divide shallower ones: the `p ^ n`-th root of `x` divides its
-`p ^ m`-th root when `m ≤ n`. -/
+/-- Deeper roots of {lean}`x` divide shallower ones: the $`p^n`-th root of {lean}`x` divides its
+$`p^m`-th root when $`m \le n`. -/
 theorem iterateFrobeniusEquiv_symm_dvd_of_le (x : R) {m n : ℕ} (h : m ≤ n) :
     (iterateFrobeniusEquiv R p n).symm x ∣ (iterateFrobeniusEquiv R p m).symm x :=
   dvd_of_compatible_roots (r := fun n ↦ (iterateFrobeniusEquiv R p n).symm x)
     (iterateFrobeniusEquiv_symm_succ_pow x) h
 
 variable (R p) in
-/-- A perfect ring of prime characteristic `p` is reduced. -/
+/-- A perfect ring of prime characteristic {lean}`p` is reduced. -/
 theorem isReduced_of_perfectRing [hp : Fact p.Prime] : IsReduced R :=
   -- If `x ^ n = 0`, then the `p ^ n`-th power of `x` vanishes, and Frobenius is injective.
   ⟨fun x ⟨n, hn⟩ ↦ (iterateFrobeniusEquiv R p n).injective <| by
@@ -193,8 +204,8 @@ theorem isReduced_of_perfectRing [hp : Fact p.Prime] : IsReduced R :=
       pow_eq_zero_of_le (Nat.lt_pow_self hp.out.one_lt).le hn]⟩
 
 omit [ExpChar R p] in
-/-- In a perfect ring for the exponent `p`, if `a` kills `b ^ p` then `a` kills
-`b`. -/
+/-- In a perfect ring for the exponent {lean}`p`, if {lean}`a` kills $`b^p` then {lean}`a` kills
+{lean}`b`. -/
 theorem mul_eq_zero_of_mul_pow_eq_zero_of_perfectRing {a b : R} (h : a * b ^ p = 0) :
     a * b = 0 := by
   -- Frobenius is injective; for `p = 0` it is constant, so `R` is trivial.
@@ -206,7 +217,8 @@ theorem mul_eq_zero_of_mul_pow_eq_zero_of_perfectRing {a b : R} (h : a * b ^ p =
       rw [mul_pow, zero_pow q.succ_ne_zero,
         show a ^ (q + 1) * b ^ (q + 1) = a ^ q * (a * b ^ (q + 1)) by ring, h, mul_zero])
 
-/-- If `c` kills the `p ^ n`-th root of `x`, then it kills the `p ^ (n + 1)`-th root of `x`. -/
+/-- If {lean}`c` kills the $`p^n`-th root of {lean}`x`, then it kills the $`p^{n + 1}`-th root of
+{lean}`x`. -/
 theorem mul_iterateFrobeniusEquiv_symm_succ_eq_zero {x c : R} {n : ℕ}
     (h : c * (iterateFrobeniusEquiv R p n).symm x = 0) :
     c * (iterateFrobeniusEquiv R p (n + 1)).symm x = 0 := by
@@ -214,32 +226,32 @@ theorem mul_iterateFrobeniusEquiv_symm_succ_eq_zero {x c : R} {n : ℕ}
   rw [← iterateFrobeniusEquiv_symm_succ_pow x n] at h
   exact mul_eq_zero_of_mul_pow_eq_zero_of_perfectRing h
 
-/-- If `c` kills the `p ^ n`-th root of `x`, then it kills every positive power of the
-`p ^ (n + 1)`-th root of `x`. -/
+/-- If {lean}`c` kills the $`p^n`-th root of {lean}`x`, then it kills every positive power of the
+$`p^{n + 1}`-th root of {lean}`x`. -/
 theorem mul_iterateFrobeniusEquiv_symm_succ_pow_eq_zero {x c : R} {n k : ℕ} (hk : k ≠ 0)
     (h : c * (iterateFrobeniusEquiv R p n).symm x = 0) :
     c * (iterateFrobeniusEquiv R p (n + 1)).symm x ^ k = 0 := by
   obtain ⟨k, rfl⟩ := Nat.exists_eq_succ_of_ne_zero hk
   rw [pow_succ', ← mul_assoc, mul_iterateFrobeniusEquiv_symm_succ_eq_zero h, zero_mul]
 
-/-- Over a perfect ring of scalars `A`, the `p`-th root of `R` is semilinear along the `p`-th root
-of `A`: `(a • x) ^ (1 / p) = a ^ (1 / p) • x ^ (1 / p)`. -/
+/-- Over a perfect ring of scalars {lean}`A`, the {lean}`p`-th root of {lean}`R` is semilinear along
+the {lean}`p`-th root of {lean}`A`: $`(a \cdot x)^{1 / p} = a^{1 / p} \cdot x^{1 / p}`. -/
 theorem frobeniusEquiv_symm_smul {A : Type*} [CommSemiring A] [ExpChar A p] [PerfectRing A p]
     [Algebra A R] (a : A) (x : R) :
     (frobeniusEquiv R p).symm (a • x) =
       (frobeniusEquiv A p).symm a • (frobeniusEquiv R p).symm x := by
   rw [Algebra.smul_def, Algebra.smul_def, map_mul, RingHom.map_frobeniusEquiv_symm]
 
-/-- In a perfect ring of exponential characteristic `p`, `x ^ (1 / p) - 1` is a `p`-th root of
-`x - 1`. -/
+/-- In a perfect ring of exponential characteristic {lean}`p`, $`x^{1 / p} - 1` is a {lean}`p`-th
+root of $`x - 1`. -/
 theorem frobeniusEquiv_symm_sub_one_pow {A : Type*} [CommRing A] [ExpChar A p] [PerfectRing A p]
     (x : A) : ((frobeniusEquiv A p).symm x - 1) ^ p = x - 1 := by
   rw [sub_pow_expChar_of_commute _ (Commute.one_right _), one_pow, frobeniusEquiv_symm_pow_p]
 
 variable (p) [Fact p.Prime]
 
-/-- In a perfect ring of prime characteristic `p`, an ideal is radical exactly when it contains
-the `p`-th roots of its elements. -/
+/-- In a perfect ring of prime characteristic {lean}`p`, an ideal is radical exactly when it
+contains the {lean}`p`-th roots of its elements. -/
 theorem isRadical_iff_frobeniusEquiv_symm_mem {I : Ideal R} :
     I.IsRadical ↔ ∀ x ∈ I, (frobeniusEquiv R p).symm x ∈ I := by
   rw [Ideal.isRadical_iff_pow_one_lt p (Fact.out : p.Prime).one_lt]
@@ -256,7 +268,7 @@ open TauCeti
 variable {R S F : Type*} [CommSemiring R] [CommSemiring S] {I J : Ideal R}
 
 /-- In a perfect ring of prime characteristic, the sum of two radical ideals is radical: taking
-`p`-th roots is additive. -/
+{lean}`p`-th roots is additive. -/
 theorem sup (p : ℕ) [Fact p.Prime] [ExpChar R p] [PerfectRing R p] (hI : I.IsRadical)
     (hJ : J.IsRadical) : (I ⊔ J).IsRadical := by
   refine (isRadical_iff_frobeniusEquiv_symm_mem p).mpr fun x hx ↦ ?_
@@ -291,8 +303,8 @@ theorem map_inf (p : ℕ) [Fact p.Prime] [ExpChar R p] [PerfectRing R p] [ExpCha
     _ ≤ ((I ⊓ J).map (φ : R →+* S)).radical := radical_mono (map_mono mul_le_inf)
     _ = (I ⊓ J).map (φ : R →+* S) := ((hI.inf hJ).map p φ).radical
 
-/-- The quotient of a perfect ring of exponential characteristic `p` by a radical ideal is perfect,
-including the degenerate case `I = ⊤`. -/
+/-- The quotient of a perfect ring of exponential characteristic {lean}`p` by a radical ideal is
+perfect, including the degenerate case $`I = \top`. -/
 theorem perfectRing_quotient {A : Type*} [CommRing A] (p : ℕ) [ExpChar A p] [PerfectRing A p]
     {I : Ideal A} (hI : I.IsRadical) : PerfectRing (A ⧸ I) p where
   bijective_frobenius := by
@@ -310,8 +322,8 @@ end Ideal.IsRadical
 
 namespace Ideal.Quotient
 
-/-- For an ideal `I` of a perfect ring `A` of prime characteristic `p`, the quotient `A ⧸ I` is
-perfect if and only if `I` is radical. -/
+/-- For an ideal {lean}`I` of a perfect ring {lean}`A` of prime characteristic {lean}`p`, the
+quotient $`A / I` is perfect if and only if {lean}`I` is radical. -/
 @[simp]
 theorem perfectRing_iff_isRadical {A : Type*} [CommRing A] (p : ℕ) [hp : Fact p.Prime]
     [ExpChar A p] [PerfectRing A p] {I : Ideal A} :

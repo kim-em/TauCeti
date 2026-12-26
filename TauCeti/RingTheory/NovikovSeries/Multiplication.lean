@@ -18,8 +18,8 @@ set_option doc.verso true
 /-!
 # Convolution of Novikov series
 
-Let $`H` be an additive monoid with a period homomorphism $`N : H \to \mathbb{R}`. The product of two
-Novikov series $`a` and $`b` is their convolution
+Let $`H` be an additive monoid with a period homomorphism $`N : H \to \mathbb{R}`. The product of
+two Novikov series $`a` and $`b` is their convolution
 $`\operatorname{coeff}(a \cdot b, h) = \sum \operatorname{coeff}(a, u) \cdot \operatorname{coeff}(b, v)`,
 the sum running over the pairs $`(u, v)` with $`u + v = h` and both coefficients nonzero. There are
 only finitely many such pairs

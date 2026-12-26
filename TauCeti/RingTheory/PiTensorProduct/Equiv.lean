@@ -14,6 +14,9 @@ public import TauCeti.LinearAlgebra.PiTensorProduct.Option
 public import TauCeti.LinearAlgebra.PiTensorProduct.Sigma
 public import TauCeti.RingTheory.PiTensorProduct.FiberwiseMul
 import Mathlib.LinearAlgebra.PiTensorProduct.Finsupp
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra equivalences for indexed tensor products
@@ -23,30 +26,34 @@ type, and splitting off one factor preserve the algebra structures on indexed te
 Their algebra versions allow algebraic properties stable under binary tensor products to be proved
 by induction on a finite index type.
 
-These constructions upgrade Mathlib's `PiTensorProduct.reindex`, `PiTensorProduct.isEmptyEquiv`,
-and `PiTensorProduct.subsingletonEquiv`, as well as `PiTensorProduct.optionEquiv`. Reindexing along
-permutations gives the action of `Equiv.Perm ι` on a tensor power by algebra automorphisms
-(`PiTensorProduct.permAlgEquiv`).
+These constructions upgrade Mathlib's {name}`PiTensorProduct.reindex`,
+{name}`PiTensorProduct.isEmptyEquiv`, and {name}`PiTensorProduct.subsingletonEquiv`, as well as
+{name}`PiTensorProduct.optionEquiv`. Reindexing along permutations gives the action of
+{forward_lean}`Equiv.Perm ι` on a tensor power by algebra automorphisms
+({forward}`PiTensorProduct.permAlgEquiv`).
 
-Applying algebra equivalences factorwise gives `PiTensorProduct.congrAlgEquiv`, the algebra
-version of Mathlib's `PiTensorProduct.congr`, compatible with `PiTensorProduct.mapAlgHom` and
-`PiTensorProduct.reindexAlgEquiv`; `PiTensorProduct.productMap` and `PiTensorProduct.mulAlgHom` are
-likewise invariant under `PiTensorProduct.reindexAlgEquiv` and `PiTensorProduct.permAlgEquiv`;
-for an arbitrary family of factor maps out of the reindexed factors,
-`PiTensorProduct.productMap_reindexAlgEquiv'` transports the family back along the reindexing. On
-tensor powers of a single commutative algebra, `PiTensorProduct.fiberwiseMul` commutes with
-reindexing along a commuting square of index maps (`PiTensorProduct.reindex_fiberwiseMul`, bundled
-as `PiTensorProduct.reindexAlgEquiv_comp_fiberwiseMul`).
+Applying algebra equivalences factorwise gives {forward}`PiTensorProduct.congrAlgEquiv`, the algebra
+version of Mathlib's {name}`PiTensorProduct.congr`, compatible with
+{name}`PiTensorProduct.mapAlgHom` and {forward}`PiTensorProduct.reindexAlgEquiv`;
+{name}`PiTensorProduct.productMap` and {name}`PiTensorProduct.mulAlgHom` are likewise invariant
+under {forward}`PiTensorProduct.reindexAlgEquiv` and {forward}`PiTensorProduct.permAlgEquiv`; for an
+arbitrary family of factor maps out of the reindexed factors,
+{forward}`PiTensorProduct.productMap_reindexAlgEquiv'` transports the family back along the
+reindexing. On tensor powers of a single commutative algebra, {name}`PiTensorProduct.fiberwiseMul`
+commutes with reindexing along a commuting square of index maps
+({forward}`PiTensorProduct.reindex_fiberwiseMul`, bundled as
+{forward}`PiTensorProduct.reindexAlgEquiv_comp_fiberwiseMul`).
 
-For finite index types, the tensor product of the split algebras `κ i → R` is the split algebra
-of functions on `Π i, κ i` (`PiTensorProduct.piScalarAlgEquiv`), built from Mathlib's
-`PiTensorProduct.ofFinsuppEquiv'`. On a tensor power of `κ → R`, permuting the factors becomes
-precomposition on functions on `ι → κ`.
+For finite index types, the tensor product of the split algebras $`\kappa i \to R` is the split
+algebra of functions on $`\Pi i, \kappa i` ({forward}`PiTensorProduct.piScalarAlgEquiv`), built from
+Mathlib's {name}`PiTensorProduct.ofFinsuppEquiv'`. On a tensor power of $`\kappa \to R`, permuting
+the factors becomes precomposition on functions on $`\iota \to \kappa`.
 
 A finite tensor product of commutative algebras commutes with base change: for a commutative
-`R`-algebra `T`, `T ⊗[R] ⨂[R] i, A i ≃ₐ[T] ⨂[T] i, T ⊗[R] A i`
-(`PiTensorProduct.baseChangeAlgEquiv`), compatibly with permutations of the factors of a tensor
-power. Its inverse is built from the coproduct property `PiTensorProduct.productMap`.
+$`R`-algebra $`T`,
+$`T \otimes_{R} \bigotimes_{R,\, i} A_i \simeq_{T\text{-alg}} \bigotimes_{T,\, i} T \otimes_{R} A_i`
+({forward}`PiTensorProduct.baseChangeAlgEquiv`), compatibly with permutations of the factors of a
+tensor power. Its inverse is built from the coproduct property {name}`PiTensorProduct.productMap`.
 -/
 
 public section
@@ -86,8 +93,9 @@ theorem reindexAlgEquiv_symm_tprod {ι κ : Type*} (A : ι → Type*)
     (reindexAlgEquiv (R := R) A e).symm (tprod R (fun j ↦ a (e.symm j))) = tprod R a := by
   rw [AlgEquiv.symm_apply_eq, reindexAlgEquiv_tprod]
 
-/-- Reindexing along `e` moves the factor inclusion at `i` to the factor inclusion at `e i`. It is
-a pre-simp lemma since `singleAlgHom_apply` would otherwise rewrite the factor inclusion first. -/
+/-- Reindexing along {lean}`e` moves the factor inclusion at {lean}`i` to the factor inclusion at
+{lean}`e i`. It is a pre-simp lemma since {name}`singleAlgHom_apply` would otherwise rewrite the
+factor inclusion first. -/
 @[simp↓]
 theorem reindexAlgEquiv_singleAlgHom {ι κ : Type*} [DecidableEq ι] [DecidableEq κ] {A : Type*}
     [Semiring A] [Algebra R A] (e : ι ≃ κ) (i : ι) (a : A) :
@@ -103,28 +111,30 @@ section Congr
 variable {ι : Type*} {A B : ι → Type*} [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
   [∀ i, Semiring (B i)] [∀ i, Algebra R (B i)]
 
-/-- The tensor product of a family of algebra equivalences `A i ≃ₐ[R] B i`, as an algebra
-equivalence. This upgrades Mathlib's `PiTensorProduct.congr`. -/
+/-- The tensor product of a family of algebra equivalences {lean}`∀ i, A i ≃ₐ[R] B i`, as an algebra
+equivalence. This upgrades Mathlib's {name}`PiTensorProduct.congr`. -/
 noncomputable def congrAlgEquiv (e : ∀ i, A i ≃ₐ[R] B i) : (⨂[R] i, A i) ≃ₐ[R] ⨂[R] i, B i :=
   AlgEquiv.ofLinearEquiv (congr fun i ↦ (e i).toLinearEquiv) <|
     LinearMap.map_mul_iff _ |>.mpr <| by
       ext a b
       simp [tprod_mul_tprod, congr_tprod, Pi.mul_def]
 
-/-- The underlying linear equivalence of `PiTensorProduct.congrAlgEquiv` is
-`PiTensorProduct.congr`. -/
+/-- The underlying linear equivalence of {name}`PiTensorProduct.congrAlgEquiv` is
+{name}`PiTensorProduct.congr`. -/
 @[simp]
 theorem congrAlgEquiv_toLinearEquiv (e : ∀ i, A i ≃ₐ[R] B i) :
     (congrAlgEquiv e).toLinearEquiv = congr fun i ↦ (e i).toLinearEquiv := (rfl)
 
-/-- `PiTensorProduct.congrAlgEquiv e` applies `e i` to the factor in slot `i` of a pure tensor. -/
+/-- {lean}`PiTensorProduct.congrAlgEquiv e` applies $`e(i)` to the factor in slot $`i` of a pure
+tensor. -/
 @[simp]
 theorem congrAlgEquiv_tprod (e : ∀ i, A i ≃ₐ[R] B i) (a : ∀ i, A i) :
     congrAlgEquiv e (tprod R a) = tprod R fun i ↦ e i (a i) :=
   congr_tprod _ a
 
-/-- `PiTensorProduct.congrAlgEquiv e` sends `a` in the slot `i` to `e i a` in the slot `i`. It is
-a pre-simp lemma since `singleAlgHom_apply` would otherwise rewrite the factor inclusion first. -/
+/-- {lean}`PiTensorProduct.congrAlgEquiv e` sends {lean}`a` in the slot {lean}`i` to {lean}`e i a`
+in the slot {lean}`i`. It is a pre-simp lemma since {name}`singleAlgHom_apply` would otherwise
+rewrite the factor inclusion first. -/
 @[simp↓]
 theorem congrAlgEquiv_singleAlgHom [DecidableEq ι] (e : ∀ i, A i ≃ₐ[R] B i) (i : ι) (a : A i) :
     congrAlgEquiv e (singleAlgHom i a) = singleAlgHom i (e i a) := by
@@ -136,27 +146,28 @@ theorem congrAlgEquiv_singleAlgHom [DecidableEq ι] (e : ∀ i, A i ≃ₐ[R] B 
     simp
   · simp [MonoidHom.mulSingle_apply, Pi.mulSingle_eq_of_ne h]
 
-/-- The underlying algebra homomorphism of `PiTensorProduct.congrAlgEquiv` is
-`PiTensorProduct.mapAlgHom`. -/
+/-- The underlying algebra homomorphism of {name}`PiTensorProduct.congrAlgEquiv` is
+{name}`PiTensorProduct.mapAlgHom`. -/
 @[simp]
 theorem congrAlgEquiv_toAlgHom (f : ∀ i, A i ≃ₐ[R] B i) :
     (congrAlgEquiv f).toAlgHom = mapAlgHom fun i ↦ (f i).toAlgHom :=
   AlgHom.toLinearMap_injective <| ext <| MultilinearMap.ext fun a ↦ by simp
 
 variable (R A) in
-/-- `PiTensorProduct.congrAlgEquiv` of the identity equivalences is `AlgEquiv.refl`. -/
+/-- {name}`PiTensorProduct.congrAlgEquiv` of the identity equivalences is {name}`AlgEquiv.refl`. -/
 @[simp]
 theorem congrAlgEquiv_refl :
     congrAlgEquiv (fun i ↦ AlgEquiv.refl (A₁ := A i) (R := R)) = AlgEquiv.refl :=
   AlgEquiv.coe_toAlgHom_injective <| by simp
 
-/-- `PiTensorProduct.congrAlgEquiv` respects slotwise transitivity of algebra equivalences. -/
+/-- {name}`PiTensorProduct.congrAlgEquiv` respects slotwise transitivity of algebra equivalences. -/
 theorem congrAlgEquiv_trans {C : ι → Type*} [∀ i, Semiring (C i)] [∀ i, Algebra R (C i)]
     (f : ∀ i, A i ≃ₐ[R] B i) (g : ∀ i, B i ≃ₐ[R] C i) :
     congrAlgEquiv (fun i ↦ (f i).trans (g i)) = (congrAlgEquiv f).trans (congrAlgEquiv g) :=
   AlgEquiv.toLinearMap_injective <| ext <| MultilinearMap.ext fun a ↦ by simp
 
-/-- The inverse of `PiTensorProduct.congrAlgEquiv` is `congrAlgEquiv` of the slotwise inverses. -/
+/-- The inverse of {name}`PiTensorProduct.congrAlgEquiv` is {name}`congrAlgEquiv` of the slotwise
+inverses. -/
 @[simp]
 theorem congrAlgEquiv_symm (f : ∀ i, A i ≃ₐ[R] B i) :
     (congrAlgEquiv f).symm = congrAlgEquiv fun i ↦ (f i).symm :=
@@ -184,9 +195,9 @@ section Perm
 
 variable {ι : Type*} (A : Type*) [Semiring A] [Algebra R A]
 
-/-- The permutations of `ι` act on the tensor power `⨂[R] _ : ι, A` by algebra automorphisms:
-`σ` moves the factor in slot `i` to slot `σ i`. This is `PiTensorProduct.reindexAlgEquiv` along
-`σ`, made multiplicative in `σ`. -/
+/-- The permutations of {lean}`ι` act on the tensor power {lean}`⨂[R] _ : ι, A` by algebra
+automorphisms: $`\sigma` moves the factor in slot $`i` to slot $`\sigma i`. This is
+{name}`PiTensorProduct.reindexAlgEquiv` along $`\sigma`, made multiplicative in $`\sigma`. -/
 noncomputable def permAlgEquiv : Equiv.Perm ι →* (⨂[R] _ : ι, A) ≃ₐ[R] ⨂[R] _ : ι, A where
   toFun σ := reindexAlgEquiv (fun _ ↦ A) σ
   map_one' := AlgEquiv.ext fun x ↦ by
@@ -205,14 +216,15 @@ variable {A}
 theorem permAlgEquiv_toLinearEquiv (σ : Equiv.Perm ι) :
     (permAlgEquiv (R := R) A σ).toLinearEquiv = reindex R (fun _ ↦ A) σ := (rfl)
 
-/-- A permutation `σ` sends the pure tensor `⨂ₜ xᵢ` to the pure tensor with `x (σ⁻¹ j)` in
-slot `j`. -/
+/-- A permutation {lean}`σ` sends the pure tensor $`\bigotimes_i x_i` to the pure tensor with
+$`x(\sigma^{-1}(j))` in slot $`j`. -/
 @[simp]
 theorem permAlgEquiv_tprod (σ : Equiv.Perm ι) (x : ι → A) :
     permAlgEquiv (R := R) A σ (tprod R x) = tprod R (x ∘ σ.symm) :=
   reindexAlgEquiv_tprod (fun _ ↦ A) σ x
 
-/-- A permutation `σ` moves the factor inclusion at `i` to the factor inclusion at `σ i`. -/
+/-- A permutation {lean}`σ` moves the factor inclusion at {lean}`i` to the factor inclusion at
+{lean}`σ i`. -/
 @[simp↓]
 theorem permAlgEquiv_singleAlgHom [DecidableEq ι] (σ : Equiv.Perm ι) (i : ι) (a : A) :
     permAlgEquiv (R := R) A σ (singleAlgHom i a) = singleAlgHom (σ i) a :=
@@ -236,24 +248,26 @@ variable {σ τ : Type*} [Fintype σ] [Fintype τ] {A : σ → Type*}
   [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)]
   {S : Type*} [CommSemiring S] [Algebra R S]
 
-/-- `PiTensorProduct.productMap` is invariant under `PiTensorProduct.reindexAlgEquiv`. -/
+/-- {name}`PiTensorProduct.productMap` is invariant under {name}`PiTensorProduct.reindexAlgEquiv`.
+-/
 @[simp]
 theorem productMap_reindexAlgEquiv (e : σ ≃ τ) (f : ∀ i, A i →ₐ[R] S) (x : ⨂[R] i, A i) :
     productMap (fun j ↦ f (e.symm j)) (reindexAlgEquiv (R := R) A e x) = productMap f x := by
   rw [← AlgEquiv.toLinearEquiv_apply, reindexAlgEquiv_toLinearEquiv, productMap_reindex]
 
-/-- Precomposing `PiTensorProduct.productMap` with `PiTensorProduct.reindexAlgEquiv` reindexes the
-family of factor maps. -/
+/-- Precomposing {name}`PiTensorProduct.productMap` with {name}`PiTensorProduct.reindexAlgEquiv`
+reindexes the family of factor maps. -/
 @[simp]
 theorem productMap_comp_reindexAlgEquiv (e : σ ≃ τ) (f : ∀ i, A i →ₐ[R] S) :
     (productMap (fun j ↦ f (e.symm j))).comp (reindexAlgEquiv (R := R) A e).toAlgHom =
       productMap f :=
   AlgHom.ext <| productMap_reindexAlgEquiv e f
 
-/-- `PiTensorProduct.productMap g` after `PiTensorProduct.reindexAlgEquiv` along `e`, for any family
-`g` of factor maps out of the reindexed factors: it is the product map of `g` transported back
-along `e` by `Equiv.piCongrLeft'`. Its simp priority is low, so that `simp` uses the cast-free
-`PiTensorProduct.productMap_reindexAlgEquiv` when the factor maps have the form `f (e.symm j)`. -/
+/-- {lean}`PiTensorProduct.productMap g` after {name}`PiTensorProduct.reindexAlgEquiv` along
+{lean}`e`, for any family {lean}`g` of factor maps out of the reindexed factors: it is the product
+map of {lean}`g` transported back along {lean}`e` by {name}`Equiv.piCongrLeft'`. Its simp priority
+is low, so that {tactic}`simp` uses the cast-free {name}`PiTensorProduct.productMap_reindexAlgEquiv`
+when the factor maps have the form $`f(e^{-1}(j))`. -/
 @[simp low]
 theorem productMap_reindexAlgEquiv' (e : σ ≃ τ) (g : ∀ j, A (e.symm j) →ₐ[R] S)
     (x : ⨂[R] i, A i) :
@@ -261,9 +275,10 @@ theorem productMap_reindexAlgEquiv' (e : σ ≃ τ) (g : ∀ j, A (e.symm j) →
       productMap ((e.piCongrLeft' fun i ↦ A i →ₐ[R] S).symm g) x := by
   rw [← AlgEquiv.toLinearEquiv_apply, reindexAlgEquiv_toLinearEquiv, productMap_reindex']
 
-/-- Precomposing `PiTensorProduct.productMap g` with `PiTensorProduct.reindexAlgEquiv` along `e`,
-for any family `g` of factor maps out of the reindexed factors, transports `g` back along `e` by
-`Equiv.piCongrLeft'`. This is the bundled form of `PiTensorProduct.productMap_reindexAlgEquiv'`. -/
+/-- Precomposing {lean}`PiTensorProduct.productMap g` with {name}`PiTensorProduct.reindexAlgEquiv`
+along {lean}`e`, for any family {lean}`g` of factor maps out of the reindexed factors, transports
+{lean}`g` back along {lean}`e` by {name}`Equiv.piCongrLeft'`. This is the bundled form of
+{name}`PiTensorProduct.productMap_reindexAlgEquiv'`. -/
 @[simp low]
 theorem productMap_comp_reindexAlgEquiv' (e : σ ≃ τ) (g : ∀ j, A (e.symm j) →ₐ[R] S) :
     (productMap g).comp (reindexAlgEquiv (R := R) A e).toAlgHom =
@@ -276,15 +291,15 @@ section MulAlgHom
 
 variable {σ τ : Type*} [Fintype σ] [Fintype τ] {B : Type*} [CommSemiring B] [Algebra R B]
 
-/-- `PiTensorProduct.mulAlgHom` is invariant under `PiTensorProduct.reindexAlgEquiv`. -/
+/-- {name}`PiTensorProduct.mulAlgHom` is invariant under {name}`PiTensorProduct.reindexAlgEquiv`. -/
 @[simp]
 theorem mulAlgHom_reindexAlgEquiv (e : σ ≃ τ) (x : ⨂[R] _ : σ, B) :
     mulAlgHom (R := R) (reindexAlgEquiv (R := R) (fun _ ↦ B) e x) = mulAlgHom (R := R) x := by
   rw [mulAlgHom_def, mulAlgHom_def]
   exact productMap_reindexAlgEquiv e (fun _ ↦ AlgHom.id R B) x
 
-/-- Precomposing `PiTensorProduct.mulAlgHom` with `PiTensorProduct.reindexAlgEquiv` recovers
-`PiTensorProduct.mulAlgHom`. -/
+/-- Precomposing {name}`PiTensorProduct.mulAlgHom` with {name}`PiTensorProduct.reindexAlgEquiv`
+recovers {name}`PiTensorProduct.mulAlgHom`. -/
 @[simp]
 theorem mulAlgHom_comp_reindexAlgEquiv (e : σ ≃ τ) :
     (mulAlgHom (R := R) (σ := τ) (B := B)).comp (reindexAlgEquiv (R := R) (fun _ ↦ B) e).toAlgHom =
@@ -292,8 +307,8 @@ theorem mulAlgHom_comp_reindexAlgEquiv (e : σ ≃ τ) :
   rw [mulAlgHom_def, mulAlgHom_def]
   exact productMap_comp_reindexAlgEquiv e (fun _ ↦ AlgHom.id R B)
 
-/-- `PiTensorProduct.mulAlgHom` is invariant under permuting the factors of a finite tensor power
-by `PiTensorProduct.permAlgEquiv`. -/
+/-- {name}`PiTensorProduct.mulAlgHom` is invariant under permuting the factors of a finite tensor
+power by {name}`PiTensorProduct.permAlgEquiv`. -/
 @[simp]
 theorem mulAlgHom_permAlgEquiv (π : Equiv.Perm σ) (x : ⨂[R] _ : σ, B) :
     mulAlgHom (R := R) (permAlgEquiv (R := R) B π x) = mulAlgHom (R := R) x := by
@@ -306,10 +321,11 @@ section FiberwiseMul
 variable {σ τ σ' τ' : Type*} [Fintype σ] [DecidableEq τ] [Fintype σ'] [DecidableEq τ']
   {B : Type*} [CommSemiring B] [Algebra R B]
 
-/-- For tensor powers of a commutative `R`-algebra `B`, `PiTensorProduct.fiberwiseMul` is natural
-in the index map: reindexing along bijections of the source and target carries multiplication
-along `f` to multiplication along `f'` when the square `eτ ∘ f = f' ∘ eσ` commutes. This is the
-bundled form of `PiTensorProduct.reindex_fiberwiseMul`. -/
+/-- For tensor powers of a commutative {lean}`R`-algebra {lean}`B`,
+{name}`PiTensorProduct.fiberwiseMul` is natural in the index map: reindexing along bijections of the
+source and target carries multiplication along {lean}`f` to multiplication along {lean}`f'` when the
+square {lean}`eτ ∘ f = f' ∘ eσ` commutes. This is the bundled form of
+{forward}`PiTensorProduct.reindex_fiberwiseMul`. -/
 theorem reindexAlgEquiv_comp_fiberwiseMul (eσ : σ ≃ σ') (eτ : τ ≃ τ') {f : σ → τ}
     {f' : σ' → τ'} (h : eτ ∘ f = f' ∘ eσ) :
     (reindexAlgEquiv (R := R) (fun _ ↦ B) eτ).toAlgHom.comp (fiberwiseMul (A := fun _ ↦ B) f) =
@@ -321,9 +337,10 @@ theorem reindexAlgEquiv_comp_fiberwiseMul (eσ : σ ≃ σ') (eτ : τ ≃ τ') 
     reindexAlgEquiv_singleAlgHom]
   exact congrArg (singleAlgHom · a) (congr_fun h i)
 
-/-- For tensor powers of a commutative `R`-algebra `B`, `PiTensorProduct.fiberwiseMul` is natural
-in the index map: reindexing along bijections of the source and target carries multiplication
-along `f` to multiplication along `f'` when the square `eτ ∘ f = f' ∘ eσ` commutes. -/
+/-- For tensor powers of a commutative {lean}`R`-algebra {lean}`B`,
+{name}`PiTensorProduct.fiberwiseMul` is natural in the index map: reindexing along bijections of the
+source and target carries multiplication along {lean}`f` to multiplication along {lean}`f'` when the
+square {lean}`eτ ∘ f = f' ∘ eσ` commutes. -/
 theorem reindex_fiberwiseMul (eσ : σ ≃ σ') (eτ : τ ≃ τ') {f : σ → τ} {f' : σ' → τ'}
     (h : eτ ∘ f = f' ∘ eσ) (x : ⨂[R] _ : σ, B) :
     reindex R (fun _ ↦ B) eτ (fiberwiseMul (R := R) (A := fun _ ↦ B) f x) =
@@ -362,8 +379,8 @@ theorem isEmptyAlgEquiv_symm_apply (ι : Type*) [IsEmpty ι] (A : ι → Type*)
   apply (isEmptyAlgEquiv (R := R) ι A).injective
   simp
 
-/-- The tensor product over a subsingleton index type with element `i₀` is isomorphic as an
-algebra to `A i₀`. -/
+/-- The tensor product over a subsingleton index type with element {lean}`i₀` is isomorphic as an
+algebra to {lean}`A i₀`. -/
 noncomputable def subsingletonAlgEquiv {ι : Type*} [Subsingleton ι] (i₀ : ι) (A : ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] : (⨂[R] i, A i) ≃ₐ[R] A i₀ :=
   AlgEquiv.ofLinearEquiv (subsingletonEquiv i₀) <|
@@ -371,23 +388,24 @@ noncomputable def subsingletonAlgEquiv {ι : Type*} [Subsingleton ι] (i₀ : ι
       ext a b
       simp [tprod_mul_tprod, subsingletonEquiv_apply_tprod, Pi.mul_def]
 
-/-- The subsingleton algebra equivalence has `PiTensorProduct.subsingletonEquiv` as its underlying
-linear equivalence. -/
+/-- The subsingleton algebra equivalence has {name}`PiTensorProduct.subsingletonEquiv` as its
+underlying linear equivalence. -/
 @[simp]
 theorem subsingletonAlgEquiv_toLinearEquiv {ι : Type*} [Subsingleton ι] (i₀ : ι) (A : ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] :
     (subsingletonAlgEquiv (R := R) i₀ A).toLinearEquiv = subsingletonEquiv i₀ := (rfl)
 
-/-- Evaluating `PiTensorProduct.subsingletonAlgEquiv` on a pure tensor reads off its entry at
-`i₀`. -/
+/-- Evaluating {name}`PiTensorProduct.subsingletonAlgEquiv` on a pure tensor reads off its entry at
+{lean}`i₀`. -/
 @[simp]
 theorem subsingletonAlgEquiv_tprod {ι : Type*} [Subsingleton ι] (i₀ : ι) (A : ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] (a : ∀ i, A i) :
     subsingletonAlgEquiv (R := R) i₀ A (tprod R a) = a i₀ := by
   simp [subsingletonAlgEquiv, subsingletonEquiv_apply_tprod]
 
-/-- `PiTensorProduct.subsingletonAlgEquiv` is left inverse to the factor inclusion at `i₀`. It is
-a pre-simp lemma since `singleAlgHom_apply` would otherwise rewrite the factor inclusion first. -/
+/-- {name}`PiTensorProduct.subsingletonAlgEquiv` is left inverse to the factor inclusion at
+{lean}`i₀`. It is a pre-simp lemma since {name}`singleAlgHom_apply` would otherwise rewrite the
+factor inclusion first. -/
 @[simp↓]
 theorem subsingletonAlgEquiv_singleAlgHom {ι : Type*} [Subsingleton ι] [DecidableEq ι] (i₀ : ι)
     (A : ι → Type*) [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] (a : A i₀) :
@@ -395,26 +413,27 @@ theorem subsingletonAlgEquiv_singleAlgHom {ι : Type*} [Subsingleton ι] [Decida
   rw [singleAlgHom_apply, subsingletonAlgEquiv_tprod, MonoidHom.mulSingle_apply,
     Pi.mulSingle_eq_same]
 
-/-- The inverse of `PiTensorProduct.subsingletonAlgEquiv` is the factor inclusion
-`PiTensorProduct.singleAlgHom i₀`, sending `a` to the pure tensor `tprod R (Pi.mulSingle i₀ a)`.
+/-- The inverse of {name}`PiTensorProduct.subsingletonAlgEquiv` is the factor inclusion
+{lean}`PiTensorProduct.singleAlgHom (R := R) (A := A) i₀`, sending {lean}`a` to the pure tensor
+{lean}`tprod R (Pi.mulSingle i₀ a)`.
 
-This is an explicit rewrite rule rather than a `simp` lemma because
-`subsingletonAlgEquiv_symm_apply'` is the `simp` normal form for constant families, mirroring
-`PiTensorProduct.subsingletonEquiv_symm_apply`. -/
+This is an explicit rewrite rule rather than a {tactic}`simp` lemma because
+{forward}`subsingletonAlgEquiv_symm_apply'` is the {tactic}`simp` normal form for constant families,
+mirroring {name}`PiTensorProduct.subsingletonEquiv_symm_apply`. -/
 theorem subsingletonAlgEquiv_symm_apply {ι : Type*} [Subsingleton ι] [DecidableEq ι] (i₀ : ι)
     (A : ι → Type*) [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] (a : A i₀) :
     (subsingletonAlgEquiv (R := R) i₀ A).symm a = singleAlgHom i₀ a := by
   rw [AlgEquiv.symm_apply_eq, subsingletonAlgEquiv_singleAlgHom]
 
-/-- For a constant family, the inverse of `PiTensorProduct.subsingletonAlgEquiv` sends `b` to the
-constant pure tensor with entry `b`. -/
+/-- For a constant family, the inverse of {name}`PiTensorProduct.subsingletonAlgEquiv` sends
+{lean}`b` to the constant pure tensor with entry {lean}`b`. -/
 @[simp]
 theorem subsingletonAlgEquiv_symm_apply' {ι : Type*} [Subsingleton ι] (i₀ : ι) {B : Type*}
     [Semiring B] [Algebra R B] (b : B) :
     (subsingletonAlgEquiv (R := R) i₀ (fun _ ↦ B)).symm b = tprod R fun _ ↦ b := by
   rw [AlgEquiv.symm_apply_eq, subsingletonAlgEquiv_tprod]
 
-/-- Splitting off the factor at `none` of an indexed tensor product of algebras. -/
+/-- Splitting off the factor at {name}`none` of an indexed tensor product of algebras. -/
 noncomputable def optionAlgEquiv {ι : Type*} (A : Option ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] :
     (⨂[R] i, A i) ≃ₐ[R] (⨂[R] i, A (some i)) ⊗[R] A none :=
@@ -423,13 +442,14 @@ noncomputable def optionAlgEquiv {ι : Type*} (A : Option ι → Type*)
       ext a b
       simp [tprod_mul_tprod, optionEquiv_tprod, Algebra.TensorProduct.tmul_mul_tmul, Pi.mul_def]
 
-/-- The underlying linear equivalence splits off the same factor at `none`. -/
+/-- The underlying linear equivalence splits off the same factor at {name}`none`. -/
 @[simp]
 theorem optionAlgEquiv_toLinearEquiv {ι : Type*} (A : Option ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] :
     (optionAlgEquiv (R := R) A).toLinearEquiv = optionEquiv A := (rfl)
 
-/-- Splitting off a factor of a pure tensor separates the `some` entries from the `none` entry. -/
+/-- Splitting off a factor of a pure tensor separates the {name}`some` entries from the {name}`none`
+entry. -/
 @[simp]
 theorem optionAlgEquiv_tprod {ι : Type*} (A : Option ι → Type*)
     [∀ i, Semiring (A i)] [∀ i, Algebra R (A i)] (a : ∀ i, A i) :
@@ -448,30 +468,30 @@ section Sigma
 variable {ι : Type*} [Finite ι] {κ : ι → Type*} (A : ∀ i, κ i → Type*)
   [∀ i j, Semiring (A i j)] [∀ i j, Algebra R (A i j)]
 
-/-- Flatten an iterated indexed tensor product of `R`-algebras over a dependent sum, upgrading
-`PiTensorProduct.sigmaEquiv` to an `R`-algebra equivalence. Only the outer index `ι` must be
-finite, and the algebras need not be commutative. -/
+/-- Flatten an iterated indexed tensor product of {lean}`R`-algebras over a dependent sum, upgrading
+{name}`PiTensorProduct.sigmaEquiv` to an {lean}`R`-algebra equivalence. Only the outer index
+{lean}`ι` must be finite, and the algebras need not be commutative. -/
 noncomputable def sigmaAlgEquiv :
     (⨂[R] i : ι, ⨂[R] j : κ i, A i j) ≃ₐ[R] (⨂[R] p : Σ i, κ i, A p.1 p.2) :=
   AlgEquiv.ofLinearEquiv (sigmaEquiv (R := R) (M := A))
     (LinearMap.map_mul_iff _ |>.mpr <| ext_sigma_tprod fun m ↦ ext_sigma_tprod fun n ↦ by
       simp [tprod_mul_tprod, Pi.mul_def])
 
-/-- The underlying linear equivalence of `PiTensorProduct.sigmaAlgEquiv` is
-`PiTensorProduct.sigmaEquiv`. -/
+/-- The underlying linear equivalence of {name}`PiTensorProduct.sigmaAlgEquiv` is
+{name}`PiTensorProduct.sigmaEquiv`. -/
 @[simp]
 theorem sigmaAlgEquiv_toLinearEquiv :
     (sigmaAlgEquiv (R := R) A).toLinearEquiv = sigmaEquiv (R := R) (M := A) := (rfl)
 
-/-- Flattening a tensor of fibrewise pure tensors via `PiTensorProduct.sigmaAlgEquiv` produces the
-corresponding pure tensor on the dependent sum. -/
+/-- Flattening a tensor of fibrewise pure tensors via {name}`PiTensorProduct.sigmaAlgEquiv` produces
+the corresponding pure tensor on the dependent sum. -/
 @[simp]
 theorem sigmaAlgEquiv_tprod (m : ∀ i j, A i j) :
     sigmaAlgEquiv (R := R) A (tprod R fun i ↦ tprod R (m i)) =
       tprod R (fun p : Σ i, κ i ↦ m p.1 p.2) := by
   rw [← AlgEquiv.toLinearEquiv_apply, sigmaAlgEquiv_toLinearEquiv, sigmaEquiv_tprod]
 
-/-- The inverse of `PiTensorProduct.sigmaAlgEquiv` forms one inner pure tensor in each outer
+/-- The inverse of {name}`PiTensorProduct.sigmaAlgEquiv` forms one inner pure tensor in each outer
 coordinate. -/
 @[simp]
 theorem sigmaAlgEquiv_symm_tprod (m : ∀ p : Σ i, κ i, A p.1 p.2) :
@@ -484,15 +504,16 @@ section Prod
 
 variable {ι κ : Type*} [Finite ι] (A : Type*) [Semiring A] [Algebra R A]
 
-/-- Flatten an iterated tensor power of an `R`-algebra along a finite outer index to the tensor
-power indexed by the product, upgrading `PiTensorProduct.prodEquiv` to an `R`-algebra equivalence.
-The inner index can be arbitrary, and `A` need not be commutative. -/
+/-- Flatten an iterated tensor power of an {lean}`R`-algebra along a finite outer index to the
+tensor power indexed by the product, upgrading {name}`PiTensorProduct.prodEquiv` to an
+{lean}`R`-algebra equivalence. The inner index can be arbitrary, and {lean}`A` need not be
+commutative. -/
 noncomputable def prodAlgEquiv : (⨂[R] _ : ι, ⨂[R] _ : κ, A) ≃ₐ[R] (⨂[R] _ : ι × κ, A) :=
   (sigmaAlgEquiv (R := R) (fun (_ : ι) (_ : κ) ↦ A)).trans
     (reindexAlgEquiv (R := R) (fun _ ↦ A) (Equiv.sigmaEquivProd ι κ))
 
-/-- The underlying linear equivalence of `PiTensorProduct.prodAlgEquiv` is
-`PiTensorProduct.prodEquiv`. -/
+/-- The underlying linear equivalence of {name}`PiTensorProduct.prodAlgEquiv` is
+{name}`PiTensorProduct.prodEquiv`. -/
 @[simp]
 theorem prodAlgEquiv_toLinearEquiv :
     (prodAlgEquiv (R := R) (ι := ι) (κ := κ) A).toLinearEquiv =
@@ -500,15 +521,15 @@ theorem prodAlgEquiv_toLinearEquiv :
   rw [prodAlgEquiv, AlgEquiv.toLinearEquiv_trans, sigmaAlgEquiv_toLinearEquiv,
     reindexAlgEquiv_toLinearEquiv, prodEquiv_def]
 
-/-- Flattening a tensor of pure tensors via `PiTensorProduct.prodAlgEquiv` concatenates the two
-index coordinates. -/
+/-- Flattening a tensor of pure tensors via {name}`PiTensorProduct.prodAlgEquiv` concatenates the
+two index coordinates. -/
 @[simp]
 theorem prodAlgEquiv_tprod (m : ι → κ → A) :
     prodAlgEquiv (R := R) A (tprod R fun i ↦ tprod R (m i)) =
       tprod R (fun p : ι × κ ↦ m p.1 p.2) := by
   simp [prodAlgEquiv]
 
-/-- The inverse of `PiTensorProduct.prodAlgEquiv` forms the inner pure tensor in each outer
+/-- The inverse of {name}`PiTensorProduct.prodAlgEquiv` forms the inner pure tensor in each outer
 coordinate. -/
 @[simp]
 theorem prodAlgEquiv_symm_tprod (m : ι × κ → A) :
@@ -523,7 +544,7 @@ section PiScalar
 variable {ι : Type*} [Fintype ι] {κ : ι → Type*} [∀ i, Finite (κ i)]
 
 variable (R κ) in
-/-- The underlying linear equivalence of `PiTensorProduct.piScalarAlgEquiv`. -/
+/-- The underlying linear equivalence of {forward}`PiTensorProduct.piScalarAlgEquiv`. -/
 private noncomputable def piScalarLinearEquiv :
     (⨂[R] i, (κ i → R)) ≃ₗ[R] ((Π i, κ i) → R) := by
   classical
@@ -537,24 +558,26 @@ private theorem piScalarLinearEquiv_tprod (f : Π i, κ i → R) :
   simp [piScalarLinearEquiv]
 
 variable (R κ) in
-/-- For finite index types, the tensor product of the function algebras `κ i → R` is the algebra
-of functions on the product `Π i, κ i`: the pure tensor `⨂ₜ fᵢ` is the function
-`p ↦ ∏ i, fᵢ (p i)`. In particular, a tensor power of a split algebra `κ → R` is split. -/
+/-- For finite index types, the tensor product of the function algebras $`\kappa i \to R` is the
+algebra of functions on the product {lean}`Π i, κ i`: the pure tensor $`\bigotimes_i f_i` is the
+function $`p \mapsto \prod_i f_i(p(i))`. In particular, a tensor power of a split algebra
+$`\kappa \to R` is split. -/
 noncomputable def piScalarAlgEquiv : (⨂[R] i, (κ i → R)) ≃ₐ[R] ((Π i, κ i) → R) :=
   AlgEquiv.ofLinearEquiv (piScalarLinearEquiv R κ) <|
     LinearMap.map_mul_iff _ |>.mpr <| by
       ext f g p
       simp [tprod_mul_tprod, piScalarLinearEquiv_tprod, Finset.prod_mul_distrib]
 
-/-- `PiTensorProduct.piScalarAlgEquiv` sends `⨂ₜ fᵢ` to `p ↦ ∏ i, fᵢ (p i)`. -/
+/-- {name}`PiTensorProduct.piScalarAlgEquiv` sends $`\bigotimes_i f_i` to
+$`p \mapsto \prod_i f_i(p(i))`. -/
 @[simp]
 theorem piScalarAlgEquiv_tprod (f : Π i, κ i → R) :
     piScalarAlgEquiv R κ (tprod R f) = fun p ↦ ∏ i, f i (p i) :=
   piScalarLinearEquiv_tprod f
 
-/-- `PiTensorProduct.piScalarAlgEquiv` sends the function `f` placed in slot `i` to
-`p ↦ f (p i)`. It is a pre-simp lemma since `singleAlgHom_apply` would otherwise rewrite the
-factor inclusion first. -/
+/-- {name}`PiTensorProduct.piScalarAlgEquiv` sends the function {lean}`f` placed in slot {lean}`i`
+to $`p \mapsto f(p(i))`. It is a pre-simp lemma since {name}`singleAlgHom_apply` would otherwise
+rewrite the factor inclusion first. -/
 @[simp↓]
 theorem piScalarAlgEquiv_singleAlgHom [DecidableEq ι] (i : ι) (f : κ i → R) :
     piScalarAlgEquiv R κ (singleAlgHom i f) = fun p ↦ f (p i) := by
@@ -563,8 +586,8 @@ theorem piScalarAlgEquiv_singleAlgHom [DecidableEq ι] (i : ι) (f : κ i → R)
     Pi.apply_mulSingle (fun j (g : κ j → R) ↦ g (p j)) (fun _ ↦ rfl),
     Fintype.prod_pi_mulSingle']
 
-/-- Permuting the tensor factors of a tensor power of a function algebra by `σ` becomes
-precomposition with `σ` on functions on `ι → κ`. -/
+/-- Permuting the tensor factors of a tensor power of a function algebra by {lean}`σ` becomes
+precomposition with {lean}`σ` on functions on $`\iota \to \kappa`. -/
 theorem piScalarAlgEquiv_permAlgEquiv {κ : Type*} [Finite κ] (σ : Equiv.Perm ι)
     (x : ⨂[R] _ : ι, (κ → R)) :
     piScalarAlgEquiv R (fun _ ↦ κ) (permAlgEquiv (κ → R) σ x) =
@@ -588,9 +611,10 @@ variable (T : Type*) [CommSemiring T] [Algebra R T] {ι : Type*} [Fintype ι] [D
   (A : ι → Type*) [∀ i, CommSemiring (A i)] [∀ i, Algebra R (A i)]
 
 /-- Base change of a finite tensor product of commutative algebras: for a commutative
-`R`-algebra `T`, the `T`-algebra `T ⊗[R] ⨂[R] i, A i` is the tensor product over `T` of the base
-changes `T ⊗[R] A i`. It sends `t ⊗ ⨂ₜ aᵢ` to `t • ⨂ₜ (1 ⊗ aᵢ)`
-(`PiTensorProduct.baseChangeAlgEquiv_tmul_tprod`). -/
+{lean}`R`-algebra {lean}`T`, the {lean}`T`-algebra $`T \otimes_{R} \bigotimes[R] i, A i` is the
+tensor product over {lean}`T` of the base changes $`T \otimes_{R} A i`. It sends
+$`t \otimes \bigotimes_i a_i` to $`t \cdot \bigotimes_i (1 \otimes a_i)`
+({forward}`PiTensorProduct.baseChangeAlgEquiv_tmul_tprod`). -/
 noncomputable def baseChangeAlgEquiv : T ⊗[R] (⨂[R] i, A i) ≃ₐ[T] ⨂[T] i, T ⊗[R] A i :=
   AlgEquiv.ofAlgHom
     (Algebra.TensorProduct.lift (Algebra.ofId T _)
@@ -608,7 +632,8 @@ noncomputable def baseChangeAlgEquiv : T ⊗[R] (⨂[R] i, A i) ≃ₐ[T] ⨂[T]
 
 variable {T A}
 
-/-- `PiTensorProduct.baseChangeAlgEquiv` sends `t ⊗ ⨂ₜ aᵢ` to `t • ⨂ₜ (1 ⊗ aᵢ)`. -/
+/-- {name}`PiTensorProduct.baseChangeAlgEquiv` sends $`t \otimes \bigotimes_i a_i` to
+$`t \cdot \bigotimes_i (1 \otimes a_i)`. -/
 @[simp]
 theorem baseChangeAlgEquiv_tmul_tprod (t : T) (a : ∀ i, A i) :
     baseChangeAlgEquiv T A (t ⊗ₜ tprod R a) = t • tprod T fun i ↦ (1 : T) ⊗ₜ[R] a i := by
@@ -616,9 +641,9 @@ theorem baseChangeAlgEquiv_tmul_tprod (t : T) (a : ∀ i, A i) :
     productMap_tprod, Algebra.ofId_apply, ← Algebra.smul_def, tprod_eq_prod_singleAlgHom (R := T)]
   rfl
 
-/-- `PiTensorProduct.baseChangeAlgEquiv` sends `1 ⊗ a`, for `a` in the slot `i`, to `1 ⊗ a` in
-the slot `i`. It is a pre-simp lemma since `singleAlgHom_apply` would otherwise rewrite the factor
-inclusion first. -/
+/-- {name}`PiTensorProduct.baseChangeAlgEquiv` sends $`1 \otimes a`, for {lean}`a` in the slot
+{lean}`i`, to $`1 \otimes a` in the slot {lean}`i`. It is a pre-simp lemma since
+{name}`singleAlgHom_apply` would otherwise rewrite the factor inclusion first. -/
 @[simp↓]
 theorem baseChangeAlgEquiv_one_tmul_singleAlgHom (i : ι) (a : A i) :
     baseChangeAlgEquiv T A (1 ⊗ₜ[R] singleAlgHom i a) = singleAlgHom i ((1 : T) ⊗ₜ[R] a) := by
@@ -626,9 +651,9 @@ theorem baseChangeAlgEquiv_one_tmul_singleAlgHom (i : ι) (a : A i) :
     one_mul, productMap_singleAlgHom]
   rfl
 
-/-- The inverse of `PiTensorProduct.baseChangeAlgEquiv` sends `t ⊗ a` in the slot `i` to
-`t ⊗ a`, with `a` in the slot `i`. It is a pre-simp lemma since `singleAlgHom_apply` would
-otherwise rewrite the factor inclusion first. -/
+/-- The inverse of {name}`PiTensorProduct.baseChangeAlgEquiv` sends $`t \otimes a` in the slot
+{lean}`i` to $`t \otimes a`, with {lean}`a` in the slot {lean}`i`. It is a pre-simp lemma since
+{name}`singleAlgHom_apply` would otherwise rewrite the factor inclusion first. -/
 @[simp↓]
 theorem baseChangeAlgEquiv_symm_singleAlgHom (i : ι) (t : T) (a : A i) :
     (baseChangeAlgEquiv T A).symm (singleAlgHom (A := fun i ↦ T ⊗[R] A i) i (t ⊗ₜ[R] a)) =
@@ -637,7 +662,7 @@ theorem baseChangeAlgEquiv_symm_singleAlgHom (i : ι) (t : T) (a : A i) :
     Algebra.TensorProduct.map_tmul, AlgHom.id_apply]
 
 /-- Base change of tensor powers commutes with permuting the factors: on
-`T ⊗[R] ⨂[R] _ : ι, B` a permutation `σ` acts through the right factor. -/
+$`T \otimes_{R} \bigotimes_{R,\, \iota} B` a permutation {lean}`σ` acts through the right factor. -/
 theorem baseChangeAlgEquiv_map_permAlgEquiv {B : Type*} [CommSemiring B] [Algebra R B]
     (σ : Equiv.Perm ι) (x : T ⊗[R] (⨂[R] _ : ι, B)) :
     baseChangeAlgEquiv T (fun _ ↦ B)

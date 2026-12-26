@@ -9,34 +9,49 @@ public import Mathlib.Algebra.Algebra.ZMod
 public import Mathlib.FieldTheory.Finite.Basic
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
 public import TauCeti.RingTheory.Spectrum.Prime.LocallyConstant.AlgHom
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Locally constant functions into `ModP` and `PreTilt`
+# Locally constant functions into {name}`ModP` and {name}`PreTilt`
 
-For any commutative ring `S` in which a prime `p` is not a unit, restricting a locally constant
-`𝔽_p`-valued function on `Spec S` to `Spec (S/p)` and evaluating via
-`PrimeSpectrum.locallyConstantAlgHom` yields a natural ring homomorphism
-`TauCeti.PreTilt.locallyConstantToModP : LocallyConstant (PrimeSpectrum S) (ZMod p) →+* ModP S p`.
-Because `a ^ p = a` in `ZMod p`, the constant sequence of its values lies in
-`Perfection (ModP S p) p = PreTilt S p`, giving a natural ring homomorphism
-`TauCeti.PreTilt.locallyConstantToPreTilt :`
-`LocallyConstant (PrimeSpectrum S) (ZMod p) →+* PreTilt S p`.
+For any commutative ring $`S` in which a prime $`p` is not a unit, restricting a locally constant
+$`\mathbb{F}_p`-valued function on $`\operatorname{Spec} S` to $`\operatorname{Spec} (S/p)` and
+evaluating via {name}`PrimeSpectrum.locallyConstantAlgHom` yields a natural ring homomorphism
+{forward}`TauCeti.PreTilt.locallyConstantToModP` from locally constant $`\mathbb{Z}/p`-valued
+functions on $`\operatorname{Spec} S` to $`\operatorname{ModP}(S, p)`.
+Because $`a^p = a` in {forward_lean}`ZMod p`, the constant sequence of its values lies in
+$`\operatorname{Perfection}(\operatorname{ModP}(S, p), p) = \operatorname{PreTilt}(S, p)`, giving a
+natural ring homomorphism {forward}`TauCeti.PreTilt.locallyConstantToPreTilt`, a ring homomorphism
+from locally constant $`\mathbb{Z}/p`-valued functions on $`\operatorname{Spec} S` to
+$`\operatorname{PreTilt}(S, p)`.
 
 ## Main definitions and results
 
-* `TauCeti.PreTilt.locallyConstantToModP` (`locallyConstantToModP_eq`,
-  `map_locallyConstantToModP`): canonical ring homomorphism from `ZMod p`-valued locally constant
-  functions on `Spec S` to `ModP S p` and its naturality under `ModP.map`.
-* `TauCeti.PreTilt.locallyConstantToPreTilt` (`coeff_locallyConstantToPreTilt`,
-  `map_locallyConstantToPreTilt`): canonical ring homomorphism from `ZMod p`-valued locally
-  constant functions on `Spec S` to `PreTilt S p` and its naturality under `PreTilt.map`.
+* {forward}`TauCeti.PreTilt.locallyConstantToModP`
+  ({forward (full := TauCeti.PreTilt.locallyConstantToModP_eq)}`locallyConstantToModP_eq`,
+  {forward (full := TauCeti.PreTilt.map_locallyConstantToModP)}`map_locallyConstantToModP`):
+  canonical ring homomorphism from {forward_lean}`ZMod p`-valued locally constant functions on
+  $`\operatorname{Spec} S` to $`\operatorname{ModP}(S, p)` and its naturality under
+  {name}`ModP.map`.
+* {forward}`TauCeti.PreTilt.locallyConstantToPreTilt`
+  ({forward (full := TauCeti.PreTilt.coeff_locallyConstantToPreTilt)}`coeff_locallyConstantToPreTilt`,
+  {forward (full := TauCeti.PreTilt.map_locallyConstantToPreTilt)}`map_locallyConstantToPreTilt`):
+  canonical ring homomorphism from {forward_lean}`ZMod p`-valued locally constant functions on
+  $`\operatorname{Spec} S` to $`\operatorname{PreTilt}(S, p)` and its naturality under
+  {name}`PreTilt.map`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.locConstToTilt` in
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's definition New.Variety.locConstToTilt in
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -45,9 +60,9 @@ namespace TauCeti.PreTilt
 
 variable {p : ℕ} [hp : Fact p.Prime]
 
-/-- The canonical ring homomorphism from locally constant `ZMod p`-valued functions on `Spec S` to
-`ModP S p`, given by restricting to `Spec (ModP S p)` and applying
-`PrimeSpectrum.locallyConstantAlgHom`. -/
+/-- The canonical ring homomorphism from locally constant {lean}`ZMod p`-valued functions on
+$`\operatorname{Spec} S` to {lean}`ModP S p`, given by restricting to $`\operatorname{Spec}` of
+{lean}`ModP S p` and applying {name}`PrimeSpectrum.locallyConstantAlgHom`. -/
 noncomputable def locallyConstantToModP (S : Type*) [CommRing S] [Fact ¬IsUnit (p : S)] :
     LocallyConstant (PrimeSpectrum S) (ZMod p) →+* ModP S p :=
   let _ : Algebra (ZMod p) (ModP S p) := ZMod.algebra (ModP S p) p
@@ -55,8 +70,9 @@ noncomputable def locallyConstantToModP (S : Type*) [CommRing S] [Fact ¬IsUnit 
     (LocallyConstant.comapRingHom
       ⟨PrimeSpectrum.comap (Ideal.Quotient.mk _), PrimeSpectrum.continuous_comap _⟩)
 
-/-- For any `Algebra (ZMod p) (ModP S p)` instance, `locallyConstantToModP S` agrees with
-restricting to `Spec (ModP S p)` and applying `PrimeSpectrum.locallyConstantAlgHom`. -/
+/-- For any {lean}`Algebra (ZMod p) (ModP S p)` instance, {lean}`locallyConstantToModP (p := p) S`
+agrees with restricting to $`\operatorname{Spec}` of {lean}`ModP S p` and applying
+{name}`PrimeSpectrum.locallyConstantAlgHom`. -/
 theorem locallyConstantToModP_eq (S : Type*) [CommRing S] [Fact ¬IsUnit (p : S)]
     [Algebra (ZMod p) (ModP S p)] (x : LocallyConstant (PrimeSpectrum S) (ZMod p)) :
     locallyConstantToModP (p := p) S x =
@@ -68,7 +84,7 @@ theorem locallyConstantToModP_eq (S : Type*) [CommRing S] [Fact ¬IsUnit (p : S)
   cases hinst
   rfl
 
-/-- Naturality of `locallyConstantToModP` with respect to a ring homomorphism. -/
+/-- Naturality of {name}`locallyConstantToModP` with respect to a ring homomorphism. -/
 theorem map_locallyConstantToModP {S T : Type*} [CommRing S] [CommRing T]
     [Fact ¬IsUnit (p : S)] [Fact ¬IsUnit (p : T)] (f : S →+* T)
     (x : LocallyConstant (PrimeSpectrum S) (ZMod p)) :
@@ -94,9 +110,9 @@ theorem map_locallyConstantToModP {S T : Type*} [CommRing S] [CommRing T]
     exact RingHom.ext fun r ↦ ModP.map_mk p f r
   rw [hmod]
 
-/-- The canonical ring homomorphism from locally constant `ZMod p`-valued functions on `Spec S` to
-`PreTilt S p = Perfection (ModP S p) p`, sending a function to the constant sequence of its image
-under `locallyConstantToModP S`. -/
+/-- The canonical ring homomorphism from locally constant {lean}`ZMod p`-valued functions on
+$`\operatorname{Spec} S` to {lean}`PreTilt S p = Perfection (ModP S p) p`, sending a function to the
+constant sequence of its image under {lean}`locallyConstantToModP (p := p) S`. -/
 noncomputable def locallyConstantToPreTilt (S : Type*) [CommRing S] [Fact ¬IsUnit (p : S)] :
     LocallyConstant (PrimeSpectrum S) (ZMod p) →+* PreTilt S p := by
   refine RingHom.codRestrict (RingHom.pi fun _ ↦ locallyConstantToModP (p := p) S)
@@ -106,7 +122,8 @@ noncomputable def locallyConstantToPreTilt (S : Type*) [CommRing S] [Fact ¬IsUn
   ext q
   exact ZMod.pow_card (x q)
 
-/-- Every coordinate of `locallyConstantToPreTilt S x` equals `locallyConstantToModP S x`. -/
+/-- Every coordinate of {lean}`locallyConstantToPreTilt S x` equals
+{lean}`locallyConstantToModP S x`. -/
 @[simp]
 theorem coeff_locallyConstantToPreTilt (S : Type*) [CommRing S] [Fact ¬IsUnit (p : S)] (n : ℕ)
     (x : LocallyConstant (PrimeSpectrum S) (ZMod p)) :
@@ -116,7 +133,7 @@ theorem coeff_locallyConstantToPreTilt (S : Type*) [CommRing S] [Fact ¬IsUnit (
   -- `Perfection.subring`.
   rfl
 
-/-- Naturality of `locallyConstantToPreTilt` with respect to a ring homomorphism. -/
+/-- Naturality of {name}`locallyConstantToPreTilt` with respect to a ring homomorphism. -/
 theorem map_locallyConstantToPreTilt {S T : Type*} [CommRing S] [CommRing T]
     [Fact ¬IsUnit (p : S)] [Fact ¬IsUnit (p : T)] (f : S →+* T)
     (x : LocallyConstant (PrimeSpectrum S) (ZMod p)) :

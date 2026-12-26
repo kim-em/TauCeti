@@ -11,24 +11,26 @@ public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Gauge
 import TauCeti.Analysis.SpecialFunctions.Pow.Asymptotics
 import TauCeti.RingTheory.Perfectoid.Plus
 
+set_option doc.verso true
+
 /-!
 # The metric criterion for perfectoid Tate rings
 
-For a prime `p`, let `R` be a uniform complete Hausdorff Tate ring with a pseudouniformiser `ϖ`
-admitting compatible `p`-power roots and satisfying `ϖ ^ p ∣ p` in the power-bounded subring.
-Then `R` is perfectoid exactly when one constant `0 < c < 1` gives, for every `x : R`, a
-`p`-th-power approximation whose spectral-gauge error is at most `c` times the gauge of `x`.
-In a perfectoid ring, any constant strictly larger than half the gauge of `p` works. The gauge
-of `p` is at most `(1 / 2) ^ p` for the normalized gauge, and vanishes in characteristic `p`.
-The same approximating root is power bounded whenever the input is power bounded and
-the constant is at most one.
+For a prime $`p`, let $`R` be a uniform complete Hausdorff Tate ring with a pseudouniformiser
+$`\varpi` admitting compatible $`p`-power roots and satisfying $`\varpi^p \mid p` in the
+power-bounded subring. Then $`R` is perfectoid exactly when one constant $`0 < c < 1` gives, for
+every $`x : R`, a $`p`-th-power approximation whose spectral-gauge error is at most $`c` times the
+gauge of $`x`. In a perfectoid ring, any constant strictly larger than half the gauge of $`p` works.
+The gauge of $`p` is at most $`(1 / 2)^p` for the normalized gauge, and vanishes in characteristic
+$`p`. The same approximating root is power bounded whenever the input is power bounded and the
+constant is at most one.
 
-For the converse, `1 < p` and a uniform absolute error bound strictly less than one on the
+For the converse, $`1 < p` and a uniform absolute error bound strictly less than one on the
 power-bounded subring suffice.
 
 ## References
 
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Arizona Winter School 2017,
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Arizona Winter School 2017,
   §2.8, Lemma 2.8.3.
 -/
 
@@ -81,11 +83,11 @@ private theorem exists_scaled_gauge_sub_pow_le [Fact p.Prime] [IsPerfectoidTateR
   rw [heq, gauge_zpow_mul]
   exact mul_le_mul_of_nonneg_left he (by positivity)
 
-/-- For prime `p`, given a pseudouniformiser `ϖ` with compatible `p`-power roots and `ϖ ^ p ∣ p`
-in the power-bounded subring, every element of a perfectoid Tate ring admits a `p`-th-power
-approximation with relative spectral-gauge error at most `c` whenever `c > ϖ.gauge (p : R) / 2`,
-including every positive tolerance in characteristic `p`.
-The same witness is power bounded if `x` is power bounded and `c ≤ 1`. -/
+/-- For prime {lean}`p`, given a pseudouniformiser {lean}`ϖ` with compatible {lean}`p`-power roots
+and $`\varpi^p \mid p` in the power-bounded subring, every element of a perfectoid Tate ring admits
+a {lean}`p`-th-power approximation with relative spectral-gauge error at most {lean}`c` whenever
+{lean}`c > ϖ.gauge (p : R) / 2`, including every positive tolerance in characteristic {lean}`p`. The
+same witness is power bounded if {lean}`x` is power bounded and $`c \le 1`. -/
 theorem exists_gauge_sub_pow_le_mul [Fact p.Prime] [IsPerfectoidTateRing p R] {c : ℝ}
     (hc : ϖ.gauge (p : R) / 2 < c) (x : R) :
     ∃ y : R, ϖ.gauge (x - y ^ p) ≤ c * ϖ.gauge x ∧
@@ -119,10 +121,10 @@ theorem exists_gauge_sub_pow_le_mul [Fact p.Prime] [IsPerfectoidTateRing p R] {c
     (2 : ℝ) ^ (-((m : ℝ) / p ^ n)) * a ≤ (c / a * ϖ.gauge x) * a := hbound.le
     _ = c * ϖ.gauge x := by rw [mul_right_comm, div_mul_cancel₀ c ha.ne']
 
-/-- A uniform complete Hausdorff Tate ring is perfectoid if `1 < p` and every power-bounded
-input admits a `p`-th-power approximation with one global absolute spectral-gauge error bound
-less than one. The pseudouniformiser `ϖ` admits compatible `p`-power roots and satisfies
-`ϖ ^ p ∣ p` in the power-bounded subring. -/
+/-- A uniform complete Hausdorff Tate ring is perfectoid if $`1 < p` and every power-bounded
+input admits a {lean}`p`-th-power approximation with one global absolute spectral-gauge error bound
+less than one. The pseudouniformiser {lean}`ϖ` admits compatible {lean}`p`-power roots and satisfies
+$`\varpi^p \mid p` in the power-bounded subring. -/
 theorem isPerfectoidTateRing_of_exists_gauge_sub_pow_le (hp : 1 < p) {c : ℝ}
     (hc : c < 1)
     (h : ∀ x : powerBoundedSubring R, ∃ y : R, ϖ.gauge ((x : R) - y ^ p) ≤ c) :
@@ -146,10 +148,11 @@ theorem isPerfectoidTateRing_of_exists_gauge_sub_pow_le (hp : 1 < p) {c : ℝ}
   apply (ϖ.gauge_le_rpow_iff_rootPB_pow_dvd _ n p).mp
   simpa only [AddSubgroupClass.coe_sub, Subring.coe_pow] using hy.trans hn.le
 
-/-- **The metric criterion for perfectoidness**: for prime `p`, a uniform complete Hausdorff
-Tate ring with a pseudouniformiser `ϖ` admitting compatible `p`-power roots and satisfying
-`ϖ ^ p ∣ p` in the power-bounded subring is perfectoid exactly when one constant `0 < c < 1`
-bounds the relative spectral-gauge error of a `p`-th-power approximation for every element. -/
+/-- *The metric criterion for perfectoidness*: for prime {lean}`p`, a uniform complete Hausdorff
+Tate ring with a pseudouniformiser {lean}`ϖ` admitting compatible {lean}`p`-power roots and
+satisfying $`\varpi^p \mid p` in the power-bounded subring is perfectoid exactly when one constant
+$`0 < c < 1` bounds the relative spectral-gauge error of a {lean}`p`-th-power approximation for
+every element. -/
 theorem isPerfectoidTateRing_iff_exists_gauge_sub_pow_le_mul [Fact p.Prime] :
     IsPerfectoidTateRing p R ↔ ∃ c ∈ Set.Ioo (0 : ℝ) 1,
       ∀ x : R, ∃ y : R, ϖ.gauge (x - y ^ p) ≤ c * ϖ.gauge x := by

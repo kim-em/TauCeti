@@ -8,27 +8,30 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Map
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # A criterion for restrictions with proper image
 
-For sets of orders `T ⊆ S` with `T` finite, an injective restriction `R[q]^S → R[q]^T` between
-Habiro's cyclotomic completions is not surjective when some positive order `k ∈ S` has cyclotomic
-polynomial coprime to those of the orders of `T` over a nonzero quotient `R ⧸ I`. A polynomial
-that is a unit of `R[q]^T` but not of `R[q]^S` witnesses this. The criterion assumes neither
-adjacency of orders nor separation of `R`.
+For sets of orders $`T \subseteq S` with $`T` finite, an injective restriction $`R[q]^S \to R[q]^T`
+between Habiro's cyclotomic completions is not surjective when some positive order $`k \in S` has
+cyclotomic polynomial coprime to those of the orders of $`T` over a nonzero quotient $`R / I`. A
+polynomial that is a unit of $`R[q]^T` but not of $`R[q]^S` witnesses this. The criterion assumes
+neither adjacency of orders nor separation of $`R`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.restrict_not_surjective`: an injective restriction to a finite set of
-  orders `T` is not surjective when the source has a positive order whose cyclotomic polynomial is
-  coprime to those of the orders of `T` over a nonzero quotient of `R`.
+* {forward}`TauCeti.CycloCompletion.restrict_not_surjective`: an injective restriction to a finite
+  set of orders $`T` is not surjective when the source has a positive order whose cyclotomic
+  polynomial is coprime to those of the orders of $`T` over a nonzero quotient of $`R`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
-  (2004), 1127–1146, Proposition 7.4, pp. 1144–1145, which proves three cases over `ℤ` by
-  comparing `p`-adic residues.
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
+  (2004), 1127–1146, Proposition 7.4, pp. 1144–1145, which proves three cases over $`\mathbb{Z}` by
+  comparing $`p`-adic residues.
 -/
 
 public section
@@ -41,9 +44,9 @@ namespace CycloCompletion
 
 variable {R : Type*} [CommRing R]
 
-/-- **Restrictions with proper image.** An injective restriction `R[q]^S → R[q]^T` to a finite
-set of orders `T` is not surjective when some positive order `k ∈ S` has cyclotomic polynomial
-coprime to those of the orders of `T` over a nonzero quotient `R ⧸ I`. -/
+/-- *Restrictions with proper image.* An injective restriction $`R[q]^S \to R[q]^T` to a finite set
+of orders {lean}`T` is not surjective when some positive order $`k \in S` has cyclotomic polynomial
+coprime to those of the orders of {lean}`T` over a nonzero quotient $`R / I`. -/
 theorem restrict_not_surjective {S T : Set ℕ} (hTS : T ⊆ S)
     (hinj : Function.Injective (restrict R hTS)) (hT : T.Finite) {k : ℕ} (hk : k ∈ S)
     (hk0 : 0 < k) {I : Ideal R} (hI : I ≠ ⊤)

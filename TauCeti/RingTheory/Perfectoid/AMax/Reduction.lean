@@ -10,57 +10,72 @@ import Mathlib.RingTheory.Polynomial.Quotient
 import TauCeti.RingTheory.AdicCompletion.Algebra
 import TauCeti.RingTheory.AdicCompletion.Multiplicity
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# `A_max` modulo `p`, and regularity of `ξ` in `A_max` and `B⁺_max`
+# $`A_{\max}` modulo $`p`, and regularity of $`\xi` in $`A_{\max}` and $`B^+_{\max}`
 
-Let `S` be a perfect ring of characteristic `p`, `ε : S`, and suppose that `ξ = xi p ε` is regular
-modulo `p` in `W(S)`. Then `A_max / p` is the polynomial ring over `W(S) / (p, ξ)` in the
-variable `ξ / p`: the map `AMax.reductionModP : A_max →+* (W(S) ⧸ (p, ξ))[X]` sends `P(ξ / p)` to
-the reduction of `P`, is surjective and has kernel `p A_max`, so it induces a ring isomorphism
-`A_max / p ≃+* (W(S) ⧸ (p, ξ))[X]`. Since monic polynomials are regular in a
-polynomial ring, `p ^ m ∣ F(ξ / p) y` implies `p ^ m ∣ y` for monic `F`, and `F(ξ / p)` is a
-nonzerodivisor of the `p`-torsion-free, `p`-adically separated ring `A_max`. In particular `ξ / p`
-and `ξ` are nonzerodivisors of `A_max`, and `ξ` is a nonzerodivisor of `B⁺_max = A_max[1/p]`.
+Let $`S` be a perfect ring of characteristic $`p`, $`\varepsilon : S`, and suppose that
+$`\xi = xi p \varepsilon` is regular modulo $`p` in $`W(S)`. Then $`A_{\max} / p` is the polynomial
+ring over $`W(S) / (p, \xi)` in the variable $`\xi / p`: the ring homomorphism
+{forward (full := TauCeti.Perfectoid.AMax.reductionModP)}`AMax.reductionModP` from $`A_{\max}` to
+$`(W(S) / (p, \xi))[X]` sends $`P(\xi / p)` to the reduction of $`P`, is surjective
+and has kernel $`p A_{\max}`, so it induces a ring isomorphism
+$`A_{\max} / p \simeq_{+*} (W(S) / (p, \xi))[X]`. Since monic polynomials are regular in a
+polynomial ring, $`p^m \mid F(\xi / p) y` implies $`p^m \mid y` for monic $`F`, and $`F(\xi / p)` is
+a nonzerodivisor of the $`p`-torsion-free, $`p`-adically separated ring $`A_{\max}`. In particular
+$`\xi / p` and $`\xi` are nonzerodivisors of $`A_{\max}`, and $`\xi` is a nonzerodivisor of
+$`B^+_{\max} = A_{\max}[1/p]`.
 
-Comparing root multiplicities in the polynomial ring `(W(S) ⧸ (p, ξ))[X]` then shows that `B⁺_max`
-is `(ξ - p a)`-adically separated for every `a ∈ W(S)`.
+Comparing root multiplicities in the polynomial ring $`(W(S) / (p, \xi))[X]` then shows that
+$`B^+_{\max}` is $`(\xi - p a)`-adically separated for every $`a \in W(S)`.
 
-These results feed the proof that the cyclotomic period `t` is nonzero in `A_max` and `B⁺_max`
-(`TauCeti.Perfectoid.toAMax_cyclotomicLogarithm_ne_zero`). There
-`t = (ξ / p) (p φ⁻¹(μ) + (ξ / p) w)`: the regularity of `ξ / p` cancels the factor `ξ / p`, and
-`AMax.reductionModP` detects divisibility by `p` before Fontaine's map is applied. Separatedness at
-`a = 0` says that an element of `B⁺_max` divisible by every power of `ξ` is zero.
+These results feed the proof that the cyclotomic period $`t` is nonzero in $`A_{\max}` and
+$`B^+_{\max}`
+({name (scope := "TauCeti.RingTheory.Perfectoid.AMax.CyclotomicLogarithm")}`TauCeti.Perfectoid.toAMax_cyclotomicLogarithm_ne_zero`).
+There $`t = (\xi / p) (p \varphi^{-1}(\mu) + (\xi / p) w)`: the regularity of $`\xi / p` cancels the
+factor $`\xi / p`, and {forward (full := TauCeti.Perfectoid.AMax.reductionModP)}`AMax.reductionModP`
+detects divisibility by $`p` before Fontaine's map is applied. Separatedness at $`a = 0` says that
+an element of $`B^+_{\max}` divisible by every power of $`\xi` is zero.
 
 ## Main results
 
-* `TauCeti.Perfectoid.AMax.reductionModP`, `TauCeti.Perfectoid.AMax.reductionModP_aeval`,
-  `TauCeti.Perfectoid.AMax.reductionModP_surjective`,
-  `TauCeti.Perfectoid.AMax.ker_reductionModP`: the reduction of `A_max` modulo `p` onto
-  `(W(S) ⧸ (p, ξ))[X]`, with kernel `p A_max`.
-* `TauCeti.Perfectoid.AMax.quotientSpanNatCastEquiv`: the induced ring isomorphism
-  `A_max / p ≃+* (W(S) ⧸ (p, ξ))[X]`.
-* `TauCeti.Perfectoid.AMax.natCast_pow_dvd_of_dvd_aeval_mul`: for monic `F`,
-  `p ^ m ∣ F(ξ / p) y` implies `p ^ m ∣ y` in `A_max`.
-* `TauCeti.Perfectoid.AMax.aeval_xiDivP_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.AMax.xiDivP_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.AMax.algebraMap_xi_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.BMaxPlus.algebraMap_xi_mem_nonZeroDivisors`: regularity of `F(ξ / p)` for
-  monic `F`, of `ξ / p` and of `ξ`.
-* `TauCeti.Perfectoid.BMaxPlus.eq_zero_of_forall_pow_dvd`: an element of `B⁺_max` divisible by
-  every power of `ξ - p a` is zero.
+* {forward}`TauCeti.Perfectoid.AMax.reductionModP`,
+  {forward}`TauCeti.Perfectoid.AMax.reductionModP_aeval`,
+  {forward}`TauCeti.Perfectoid.AMax.reductionModP_surjective`,
+  {forward}`TauCeti.Perfectoid.AMax.ker_reductionModP`: the reduction of $`A_{\max}` modulo $`p`
+  onto $`(W(S) / (p, \xi))[X]`, with kernel $`p A_{\max}`.
+* {forward}`TauCeti.Perfectoid.AMax.quotientSpanNatCastEquiv`: the induced ring isomorphism
+  $`A_{\max} / p \simeq_{+*} (W(S) / (p, \xi))[X]`.
+* {forward}`TauCeti.Perfectoid.AMax.natCast_pow_dvd_of_dvd_aeval_mul`: for monic $`F`,
+  $`p^m \mid F(\xi / p) y` implies $`p^m \mid y` in $`A_{\max}`.
+* {forward}`TauCeti.Perfectoid.AMax.aeval_xiDivP_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.AMax.xiDivP_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.AMax.algebraMap_xi_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.BMaxPlus.algebraMap_xi_mem_nonZeroDivisors`: regularity of
+  $`F(\xi / p)` for monic $`F`, of $`\xi / p` and of $`\xi`.
+* {forward}`TauCeti.Perfectoid.BMaxPlus.eq_zero_of_forall_pow_dvd`: an element of $`B^+_{\max}`
+  divisible by every power of $`\xi - p a` is zero.
 
 ## Provenance
 
 Ported from the community Riemann hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descending from `grh-lean`, https://github.com/lsernau/grh-lean),
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (`New.Period.Amax.exists_reduction_mod_p`,
-`New.Period.Amax.p_pow_dvd_of_dvd_aeval_mul`, `New.Period.BPlus.isRegular_xi`,
-`New.Period.BPlus.eq_zero_of_forall_pow_dvd`), rewritten for Tau Ceti's `AMax p ε` (the
-`p`-adic completion of `W(S)[ξ/p] ⊆ W(S)[1/p]`) over an arbitrary perfect ring `S`. The reduction
-map is `AMax.lift` into the polynomial ring, and the separatedness argument is the abstract
-`RingHom.eq_zero_of_forall_pow_dvd_of_isHausdorff`.
+(https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descending from grh-lean,
+https://github.com/lsernau/grh-lean),
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's lemma on the
+reduction modulo $`p`, the source's divisibility lemma for monic evaluations, the source's
+regularity lemma for $`\xi`, the source's separatedness lemma), rewritten for Tau Ceti's
+{name (full := TauCeti.Perfectoid.AMax)}`AMax` at $`p` and $`\varepsilon` (the
+$`p`-adic completion of $`W(S)[\xi/p] \subseteq W(S)[1/p]`) over an arbitrary perfect ring $`S`.
+The reduction map is {name (full := TauCeti.Perfectoid.AMax.lift)}`AMax.lift` into the
+polynomial ring, and the separatedness argument is the abstract
+{name}`RingHom.eq_zero_of_forall_pow_dvd_of_isHausdorff`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[CrystallineRings]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
@@ -80,42 +95,45 @@ variable (ε : S)
 
 local notation "Ipξ" => Ideal.span {(p : WittVector p S), xi p ε}
 
-/-- `p` vanishes in the polynomial ring over `W(S) ⧸ (p, ξ)`. -/
+/-- {lean}`p` vanishes in the polynomial ring over $`W(S) / (p, \xi)`. -/
 theorem natCast_eq_zero_quotient :
     (p : (W ⧸ Ipξ)[X]) = 0 := by
   rw [← map_natCast Polynomial.C, ← map_natCast (Ideal.Quotient.mk _),
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp)), map_zero]
 
-/-- The polynomial ring over `W(S) ⧸ (p, ξ)` is `p`-adically complete, since `p` vanishes there. -/
+/-- The polynomial ring over $`W(S) / (p, \xi)` is {lean}`p`-adically complete, since {lean}`p`
+vanishes there. -/
 instance isAdicComplete_polynomial_quotient :
     IsAdicComplete (Ideal.span {(p : (W ⧸ Ipξ)[X])}) (W ⧸ Ipξ)[X] := by
   rw [natCast_eq_zero_quotient, Ideal.span_singleton_zero]
   infer_instance
 
-/-- In `(W(S) ⧸ (p, ξ))[X]` both `ξ` and `p` vanish, so `ξ = p X` there. -/
+/-- In $`(W(S) / (p, \xi))[X]` both $`\xi` and {lean}`p` vanish, so $`\xi = p X` there. -/
 private theorem C_mk_xi_eq_natCast_mul_X :
     (Polynomial.C.comp (Ideal.Quotient.mk Ipξ)) (xi p ε) = (p : (W ⧸ Ipξ)[X]) * X := by
   rw [natCast_eq_zero_quotient, zero_mul, RingHom.comp_apply,
     Ideal.Quotient.eq_zero_iff_mem.mpr (Ideal.subset_span (by simp)), map_zero]
 
-/-- Reduction of `A_max` modulo `p`, for `ξ` regular modulo `p` in `W(S)`: the ring homomorphism
-`A_max →+* (W(S) ⧸ (p, ξ))[X]` that reduces `W(S)` and sends `ξ / p` to `X`. It is surjective
-(`AMax.reductionModP_surjective`) with kernel `p A_max` (`AMax.ker_reductionModP`). -/
+/-- Reduction of $`A_{\max}` modulo {lean}`p`, for $`\xi` regular modulo {lean}`p` in $`W(S)`: the
+ring homomorphism from $`A_{\max}` to $`(W(S) / (p, \xi))[X]` that reduces $`W(S)` and sends
+$`\xi / p` to {name}`X`. It is surjective ({forward}`AMax.reductionModP_surjective`) with kernel
+$`p A_{\max}` ({forward}`AMax.ker_reductionModP`). -/
 noncomputable def reductionModP : AMax p ε →+* (W ⧸ Ipξ)[X] :=
   lift p ε hξ (Polynomial.C.comp (Ideal.Quotient.mk Ipξ)) X (C_mk_xi_eq_natCast_mul_X p ε)
 
-/-- `AMax.reductionModP` reduces `W(S)` modulo `(p, ξ)`. -/
+/-- {name}`AMax.reductionModP` reduces $`W(S)` modulo $`(p, \xi)`. -/
 @[simp]
 theorem reductionModP_algebraMap (a : W) :
     reductionModP p ε hξ (algebraMap W (AMax p ε) a) = Polynomial.C (Ideal.Quotient.mk Ipξ a) :=
   lift_algebraMap ..
 
-/-- `AMax.reductionModP` sends `ξ / p` to `X`. -/
+/-- {name}`AMax.reductionModP` sends $`\xi / p` to {name}`X`. -/
 @[simp]
 theorem reductionModP_xiDivP : reductionModP p ε hξ (xiDivP p ε) = X :=
   lift_xiDivP ..
 
-/-- `AMax.reductionModP` sends `P(ξ / p)` to the reduction of `P` modulo `(p, ξ)`. -/
+/-- {name}`AMax.reductionModP` sends $`P(\xi / p)` to the reduction of {lean}`P` modulo $`(p, \xi)`.
+-/
 @[simp]
 theorem reductionModP_aeval (P : W[X]) :
     reductionModP p ε hξ (aeval (xiDivP p ε) P) = P.map (Ideal.Quotient.mk Ipξ) := by
@@ -124,13 +142,13 @@ theorem reductionModP_aeval (P : W[X]) :
     Polynomial.ringHom_ext (fun a ↦ by simp) (by simp)
   simpa using DFunLike.congr_fun h P
 
-/-- `AMax.reductionModP` kills `p A_max`. -/
+/-- {name}`AMax.reductionModP` kills $`p A_{\max}`. -/
 theorem reductionModP_eq_zero_of_natCast_dvd {y : AMax p ε} (hy : (p : AMax p ε) ∣ y) :
     reductionModP p ε hξ y = 0 := by
   obtain ⟨z, rfl⟩ := hy
   rw [map_mul, map_natCast, natCast_eq_zero_quotient, zero_mul]
 
-/-- The kernel of `AMax.reductionModP` is `p A_max`. -/
+/-- The kernel of {name}`AMax.reductionModP` is $`p A_{\max}`. -/
 theorem natCast_dvd_iff_reductionModP_eq_zero (y : AMax p ε) :
     (p : AMax p ε) ∣ y ↔ reductionModP p ε hξ y = 0 := by
   refine ⟨reductionModP_eq_zero_of_natCast_dvd p ε hξ, fun hy ↦ ?_⟩
@@ -164,26 +182,27 @@ theorem natCast_dvd_iff_reductionModP_eq_zero (y : AMax p ε) :
     AlgHom.comp_algebraMap] at h
   exact Ideal.mem_span_singleton.mp (hle h)
 
-/-- The kernel of `AMax.reductionModP` is the ideal `p A_max`. -/
+/-- The kernel of {name}`AMax.reductionModP` is the ideal $`p A_{\max}`. -/
 theorem ker_reductionModP :
     RingHom.ker (reductionModP p ε hξ) = Ideal.span {(p : AMax p ε)} := by
   ext y
   rw [RingHom.mem_ker, Ideal.mem_span_singleton, natCast_dvd_iff_reductionModP_eq_zero]
 
-/-- `AMax.reductionModP` is surjective: every polynomial over `W(S) ⧸ (p, ξ)` lifts to one over
-`W(S)`, which `AMax.reductionModP_aeval` hits. -/
+/-- {name}`AMax.reductionModP` is surjective: every polynomial over $`W(S) / (p, \xi)` lifts to one
+over $`W(S)`, which {name}`AMax.reductionModP_aeval` hits. -/
 theorem reductionModP_surjective : Function.Surjective (reductionModP p ε hξ) := fun f ↦ by
   obtain ⟨P, rfl⟩ := Polynomial.map_surjective _ Ideal.Quotient.mk_surjective f
   exact ⟨_, reductionModP_aeval p ε hξ P⟩
 
-/-- For `ξ` regular modulo `p` in `W(S)`, `A_max / p` is the polynomial ring over `W(S) ⧸ (p, ξ)`
-in `ξ / p`: the ring isomorphism induced by `AMax.reductionModP`. -/
+/-- For $`\xi` regular modulo {lean}`p` in $`W(S)`, $`A_{\max} / p` is the polynomial ring over
+$`W(S) / (p, \xi)` in $`\xi / p`: the ring isomorphism induced by {name}`AMax.reductionModP`. -/
 noncomputable def quotientSpanNatCastEquiv :
     AMax p ε ⧸ Ideal.span {(p : AMax p ε)} ≃+* (W ⧸ Ipξ)[X] :=
   (Ideal.quotEquivOfEq (ker_reductionModP p ε hξ).symm).trans
     (RingHom.quotientKerEquivOfSurjective (reductionModP_surjective p ε hξ))
 
-/-- `AMax.quotientSpanNatCastEquiv` sends the class of `y` to `AMax.reductionModP y`. -/
+/-- {name}`AMax.quotientSpanNatCastEquiv` sends the class of {lean}`y` to
+{lean}`AMax.reductionModP p ε hξ y`. -/
 @[simp]
 theorem quotientSpanNatCastEquiv_mk (y : AMax p ε) :
     quotientSpanNatCastEquiv p ε hξ (Ideal.Quotient.mk _ y) = reductionModP p ε hξ y := by
@@ -191,8 +210,8 @@ theorem quotientSpanNatCastEquiv_mk (y : AMax p ε) :
     RingHom.quotientKerEquivOfSurjective_apply_mk]
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then for a monic polynomial `F` over `W(S)`,
-`p ^ m ∣ F(ξ / p) y` implies `p ^ m ∣ y` in `A_max`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then for a monic polynomial {lean}`F` over
+$`W(S)`, $`p^m \mid F(\xi / p) y` implies $`p^m \mid y` in $`A_{\max}`. -/
 theorem natCast_pow_dvd_of_dvd_aeval_mul {F : W[X]} (hF : F.Monic) {m : ℕ} {y : AMax p ε}
     (h : (p : AMax p ε) ^ m ∣ aeval (xiDivP p ε) F * y) : (p : AMax p ε) ^ m ∣ y := by
   induction m generalizing y with
@@ -211,20 +230,22 @@ theorem natCast_pow_dvd_of_dvd_aeval_mul {F : W[X]} (hF : F.Monic) {m : ℕ} {y 
     exact mul_dvd_mul_left _ (ih ⟨c, hz⟩)
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then for a monic polynomial `F` over `W(S)`, `F(ξ / p)`
-is a nonzerodivisor of `A_max`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then for a monic polynomial {lean}`F` over
+$`W(S)`, $`F(\xi / p)` is a nonzerodivisor of $`A_{\max}`. -/
 theorem aeval_xiDivP_mem_nonZeroDivisors {F : W[X]} (hF : F.Monic) :
     aeval (xiDivP p ε) F ∈ nonZeroDivisors (AMax p ε) :=
   mem_nonZeroDivisors_iff_right.mpr fun y hy ↦ IsHausdorff.eq_zero_of_forall_pow_dvd (p : AMax p ε)
     fun m ↦ natCast_pow_dvd_of_dvd_aeval_mul p ε hξ hF (by rw [mul_comm, hy]; exact dvd_zero _)
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then `ξ / p` is a nonzerodivisor of `A_max`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then $`\xi / p` is a nonzerodivisor of
+$`A_{\max}`. -/
 theorem xiDivP_mem_nonZeroDivisors : xiDivP p ε ∈ nonZeroDivisors (AMax p ε) := by
   simpa using aeval_xiDivP_mem_nonZeroDivisors p ε hξ monic_X
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then `ξ` is a nonzerodivisor of `A_max`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then $`\xi` is a nonzerodivisor of
+$`A_{\max}`. -/
 theorem algebraMap_xi_mem_nonZeroDivisors :
     algebraMap W (AMax p ε) (xi p ε) ∈ nonZeroDivisors (AMax p ε) := by
   rw [← natCast_mul_xiDivP]
@@ -238,7 +259,9 @@ variable (ε : S)
   (hξ : IsSMulRegular (WittVector p S ⧸ Ideal.span {(p : WittVector p S)}) (xi p ε))
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then `ξ` is a nonzerodivisor of `B⁺_max`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then $`\xi` is a nonzerodivisor of
+$`B^+_{\max}`.
+-/
 theorem algebraMap_xi_mem_nonZeroDivisors :
     algebraMap W (BMaxPlus p ε) (xi p ε) ∈ nonZeroDivisors (BMaxPlus p ε) := by
   rw [IsScalarTower.algebraMap_apply W (AMax p ε) (BMaxPlus p ε)]
@@ -246,8 +269,8 @@ theorem algebraMap_xi_mem_nonZeroDivisors :
     (AMax.algebraMap_xi_mem_nonZeroDivisors p ε hξ)
 
 include hξ in
-/-- If `ξ` is regular modulo `p` in `W(S)`, then `B⁺_max` is `(ξ - p a)`-adically separated: an
-element divisible by every power of `ξ - p a`, for some `a ∈ W(S)`, is zero. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then $`B^+_{\max}` is $`(\xi - p a)`-adically
+separated: an element divisible by every power of $`\xi - p a`, for some $`a \in W(S)`, is zero. -/
 theorem eq_zero_of_forall_pow_dvd (a : W) {y : BMaxPlus p ε}
     (hy : ∀ m : ℕ, algebraMap W (BMaxPlus p ε) (xi p ε - p * a) ^ m ∣ y) : y = 0 := by
   have hp : IsUnit (algebraMap (AMax p ε) (BMaxPlus p ε) p) :=

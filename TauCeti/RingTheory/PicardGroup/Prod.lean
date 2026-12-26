@@ -8,38 +8,48 @@ module
 public import Mathlib.RingTheory.PicardGroup
 public import Mathlib.RingTheory.Idempotents
 public import TauCeti.LinearAlgebra.TensorProduct.Prod
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Picard group of a product of rings
 
-Let `A` and `B` be `R`-algebras whose structure maps make `R → A × B` bijective, so that `R` is
-the product ring `A × B` and `Spec R` is the disjoint union of the clopen pieces `Spec A` and
-`Spec B`. Then an invertible `R`-module is determined by its two base changes, and every pair of
-invertible modules over `A` and over `B` glues to an invertible `R`-module, namely their product.
-So extension of scalars to the two factors is an isomorphism of Picard groups
-`Pic R ≃* Pic A × Pic B`, whose inverse sends the classes of `P` and `Q` to the class of `P × Q`.
+Let $`A` and $`B` be $`R`-algebras whose structure maps make $`R \to A \times B` bijective, so that
+$`R` is the product ring $`A \times B` and $`\operatorname{Spec} R` is the disjoint union of the
+clopen pieces $`\operatorname{Spec} A` and $`\operatorname{Spec} B`. Then an invertible $`R`-module
+is determined by its two base changes, and every pair of invertible modules over $`A` and over $`B`
+glues to an invertible $`R`-module, namely their product. So extension of scalars to the two factors
+is an isomorphism of Picard groups
+$`\operatorname{Pic}(R) \simeq_{*} \operatorname{Pic}(A) \times \operatorname{Pic}(B)`, whose
+inverse sends the classes of $`P` and $`Q` to the class of $`P \times Q`.
 
-Two instances are recorded: the product ring `A × B` with its projections, and a ring `R` with
-an idempotent `e`, split as `R / (1 - e) × R / (e)`. The latter is the restriction of a Picard
-class to a clopen subset of `Spec R` and to its complement; it is what makes a Picard class
-locally determined over a finite clopen partition of `Spec R`.
+Two instances are recorded: the product ring $`A \times B` with its projections, and a ring $`R`
+with an idempotent $`e`, split as $`R / (1 - e) \times R / (e)`. The latter is the restriction of a
+Picard class to a clopen subset of $`\operatorname{Spec} R` and to its complement; it is what makes
+a Picard class locally determined over a finite clopen partition of $`\operatorname{Spec} R`.
 
 ## Main declarations
 
-* `Module.Invertible.prod_of_bijective`: the product of an invertible `A`-module and an
-  invertible `B`-module is an invertible `R`-module.
-* `CommRing.Pic.prodEquivOfBijective`: the isomorphism `Pic R ≃* Pic A × Pic B` given by
-  extension of scalars, with `CommRing.Pic.prodEquivOfBijective_symm_mk` computing its inverse.
-* `CommRing.Pic.prodEquiv`: the isomorphism `Pic (A × B) ≃* Pic A × Pic B`, with inverse
-  computed by `CommRing.Pic.prodEquiv_symm_mk`.
-* `CommRing.Pic.prodEquivOfIsIdempotentElem`: for an idempotent `e` of `R`, the isomorphism
-  `Pic R ≃* Pic (R ⧸ span {1 - e}) × Pic (R ⧸ span {e})`, with inverse computed by
-  `CommRing.Pic.prodEquivOfIsIdempotentElem_symm_mk`; `CommRing.Pic.ext_of_isIdempotentElem` says
-  that a Picard class is determined by its base changes to the two factors.
+* {forward}`Module.Invertible.prod_of_bijective`: the product of an invertible $`A`-module and an
+  invertible $`B`-module is an invertible $`R`-module.
+* {forward}`CommRing.Pic.prodEquivOfBijective`: the isomorphism
+  $`\operatorname{Pic}(R) \simeq_{*} \operatorname{Pic}(A) \times \operatorname{Pic}(B)` given by
+  extension of scalars, with {forward}`CommRing.Pic.prodEquivOfBijective_symm_mk` computing its
+  inverse.
+* {forward}`CommRing.Pic.prodEquiv`: the isomorphism
+  $`\operatorname{Pic}(A \times B) \simeq_{*} \operatorname{Pic}(A) \times \operatorname{Pic}(B)`,
+  with inverse computed by {forward}`CommRing.Pic.prodEquiv_symm_mk`.
+* {forward}`CommRing.Pic.prodEquivOfIsIdempotentElem`: for an idempotent $`e` of $`R`, the
+  isomorphism
+  $`\operatorname{Pic}(R) \simeq_{*} \operatorname{Pic}(R / \operatorname{span}\{1 - e\}) \times \operatorname{Pic}(R / \operatorname{span}\{e\})`,
+  with inverse computed by {forward}`CommRing.Pic.prodEquivOfIsIdempotentElem_symm_mk`;
+  {forward}`CommRing.Pic.ext_of_isIdempotentElem` says that a Picard class is determined by its base
+  changes to the two factors.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, AMS, 2013, Chapter I, Section 3 (the Picard group of a commutative ring).
 -/
 
@@ -56,8 +66,8 @@ variable {R A B : Type*} [CommSemiring R] [CommSemiring A] [CommSemiring B] [Alg
 
 include h
 
-/-- Given inverses `P'` of `P` over `A` and `Q'` of `Q` over `B`, the product `P' × Q'` is an
-inverse of `P × Q` over `R`. -/
+/-- Given inverses {lean}`P'` of {lean}`P` over {lean}`A` and {lean}`Q'` of {lean}`Q` over
+{lean}`B`, the product $`P' \times Q'` is an inverse of $`P \times Q` over {lean}`R`. -/
 private noncomputable def tensorProdEquiv {P' Q' : Type*} [AddCommMonoid P'] [Module R P']
     [Module A P'] [IsScalarTower R A P'] [AddCommMonoid Q'] [Module R Q'] [Module B Q']
     [IsScalarTower R B Q'] (eP : P' ⊗[A] P ≃ₗ[A] A) (eQ : Q' ⊗[B] Q ≃ₗ[B] B) :
@@ -78,8 +88,8 @@ private noncomputable def tensorProdEquiv {P' Q' : Type*} [AddCommMonoid P'] [Mo
       ((equivOfCompatibleSMul R B R Q' Q).symm ≪≫ₗ eQ.restrictScalars R) ≪≫ₗ
     (Algebra.linearEquivProdOfBijective h).symm
 
-/-- If `R → A × B` is bijective, the product of an invertible `A`-module and an invertible
-`B`-module is an invertible `R`-module. -/
+/-- If $`R \to A \times B` is bijective, the product of an invertible {lean}`A`-module and an
+invertible {lean}`B`-module is an invertible {lean}`R`-module. -/
 theorem Module.Invertible.prod_of_bijective [Module.Invertible A P] [Module.Invertible B Q] :
     Module.Invertible R (P × Q) :=
   .right (tensorProdEquiv h P Q (Module.Invertible.linearEquiv A P)
@@ -102,16 +112,16 @@ variable (hs : Function.Surjective ((algebraMap R A).prod (algebraMap R B)))
 
 include hs
 
-/-- If `R → A × B` is surjective, the class of the product of an `A`-module `P` and a `B`-module
-`Q` restricts to the class of `P` over `A`. -/
+/-- If $`R \to A \times B` is surjective, the class of the product of an {lean}`A`-module {lean}`P`
+and a {lean}`B`-module {lean}`Q` restricts to the class of {lean}`P` over {lean}`A`. -/
 theorem mapAlgebra_mk_prod_fst_of_surjective [Module.Invertible A P]
     [Module.Invertible R (P × Q)] : mapAlgebra R A (Pic.mk R (P × Q)) = Pic.mk A P := by
   rw [mapAlgebra_apply, mk_eq_mk_iff]
   exact ⟨AlgebraTensorModule.congr (.refl A A) (mk.linearEquiv ..) ≪≫ₗ
     prodRightEquivFstOfSurjective hs P Q⟩
 
-/-- If `R → A × B` is surjective, the class of the product of an `A`-module `P` and a `B`-module
-`Q` restricts to the class of `Q` over `B`. -/
+/-- If $`R \to A \times B` is surjective, the class of the product of an {lean}`A`-module {lean}`P`
+and a {lean}`B`-module {lean}`Q` restricts to the class of {lean}`Q` over {lean}`B`. -/
 theorem mapAlgebra_mk_prod_snd_of_surjective [Module.Invertible B Q]
     [Module.Invertible R (P × Q)] : mapAlgebra R B (Pic.mk R (P × Q)) = Pic.mk B Q := by
   rw [mapAlgebra_apply, mk_eq_mk_iff]
@@ -122,8 +132,8 @@ end Modules
 
 include h
 
-/-- If `R → A × B` is bijective, a Picard class of `R` is determined by its base changes to `A`
-and to `B`. -/
+/-- If $`R \to A \times B` is bijective, a Picard class of {lean}`R` is determined by its base
+changes to {lean}`A` and to {lean}`B`. -/
 theorem prod_mapAlgebra_injective_of_bijective :
     Function.Injective ((mapAlgebra R A).prod (mapAlgebra R B)) := by
   refine (injective_iff_map_eq_one _).mpr fun M hM ↦ ?_
@@ -137,8 +147,8 @@ theorem prod_mapAlgebra_injective_of_bijective :
     (eA.restrictScalars R).prodCongr (eB.restrictScalars R) ≪≫ₗ
     (Algebra.linearEquivProdOfBijective h).symm⟩
 
-/-- If `R → A × B` is bijective, every pair of Picard classes of `A` and of `B` comes from a
-Picard class of `R`. -/
+/-- If $`R \to A \times B` is bijective, every pair of Picard classes of {lean}`A` and of {lean}`B`
+comes from a Picard class of {lean}`R`. -/
 theorem prod_mapAlgebra_surjective_of_bijective :
     Function.Surjective ((mapAlgebra R A).prod (mapAlgebra R B)) := by
   rintro ⟨P, Q⟩
@@ -151,14 +161,14 @@ theorem prod_mapAlgebra_surjective_of_bijective :
   · rw [MonoidHom.prod_apply, mapAlgebra_mk_prod_fst_of_surjective h.surjective, mk_eq_self]
   · rw [MonoidHom.prod_apply, mapAlgebra_mk_prod_snd_of_surjective h.surjective, mk_eq_self]
 
-/-- If `R → A × B` is bijective, extension of scalars to `A` and to `B` is a bijection
-`Pic R → Pic A × Pic B`. -/
+/-- If $`R \to A \times B` is bijective, extension of scalars to {lean}`A` and to {lean}`B` is a
+bijection {lean}`Pic R → Pic A × Pic B`. -/
 theorem prod_mapAlgebra_bijective_of_bijective :
     Function.Bijective ((mapAlgebra R A).prod (mapAlgebra R B)) :=
   ⟨prod_mapAlgebra_injective_of_bijective h, prod_mapAlgebra_surjective_of_bijective h⟩
 
-/-- If `R → A × B` is bijective, then the Picard group of `R` is the product of the Picard
-groups of `A` and `B`, by extension of scalars to each factor. -/
+/-- If $`R \to A \times B` is bijective, then the Picard group of {lean}`R` is the product of the
+Picard groups of {lean}`A` and {lean}`B`, by extension of scalars to each factor. -/
 noncomputable def prodEquivOfBijective : Pic R ≃* Pic A × Pic B :=
   .ofBijective ((mapAlgebra R A).prod (mapAlgebra R B)) (prod_mapAlgebra_bijective_of_bijective h)
 
@@ -167,8 +177,9 @@ theorem prodEquivOfBijective_apply (M : Pic R) :
     prodEquivOfBijective h M = (mapAlgebra R A M, mapAlgebra R B M) := by
   rw [prodEquivOfBijective, MulEquiv.ofBijective_apply, MonoidHom.prod_apply]
 
-/-- If `R → A × B` is bijective, the inverse of `prodEquivOfBijective` sends the classes of an
-invertible `A`-module `P` and an invertible `B`-module `Q` to the class of `P × Q`. -/
+/-- If $`R \to A \times B` is bijective, the inverse of {name}`prodEquivOfBijective` sends the
+classes of an invertible {lean}`A`-module {lean}`P` and an invertible {lean}`B`-module {lean}`Q` to
+the class of $`P \times Q`. -/
 theorem prodEquivOfBijective_symm_mk {P Q : Type*} [AddCommMonoid P] [Module R P] [Module A P]
     [IsScalarTower R A P] [AddCommMonoid Q] [Module R Q] [Module B Q] [IsScalarTower R B Q]
     [Module.Invertible A P] [Module.Invertible B Q] :
@@ -201,8 +212,9 @@ theorem prodEquiv_apply (M : Pic (A × B)) :
   -- `mapRingHom f` is by definition `mapAlgebra` for the algebra structure `f.toAlgebra`.
   exact prodEquivOfBijective_apply (R := A × B) Function.bijective_id M
 
-/-- The inverse of `prodEquiv` sends the classes of an invertible `A`-module `P` and an invertible
-`B`-module `Q` to the class of `P × Q`, on which `A × B` acts through the two projections. -/
+/-- The inverse of {name}`prodEquiv` sends the classes of an invertible {lean}`A`-module {lean}`P`
+and an invertible {lean}`B`-module {lean}`Q` to the class of $`P \times Q`, on which $`A \times B`
+acts through the two projections. -/
 theorem prodEquiv_symm_mk {P Q : Type*} [AddCommMonoid P] [Module A P] [AddCommMonoid Q]
     [Module B Q] [Module.Invertible A P] [Module.Invertible B Q] :
     letI := (RingHom.fst A B).toAlgebra
@@ -227,9 +239,10 @@ section Idempotent
 
 variable {R : Type*} [CommRing R] {e : R}
 
-/-- For an idempotent `e`, the Picard group of `R` is the product of the Picard groups of
-`R ⧸ span {1 - e}` and `R ⧸ span {e}`: a Picard class is determined by, and can be prescribed
-arbitrarily on, a clopen subset of `Spec R` and its complement. -/
+/-- For an idempotent {lean}`e`, the Picard group of {lean}`R` is the product of the Picard groups
+of {lean}`R ⧸ Ideal.span {1 - e}` and {lean}`R ⧸ Ideal.span {e}`: a Picard class is determined by,
+and can be prescribed arbitrarily on, a clopen subset of $`\operatorname{Spec} R` and its
+complement. -/
 noncomputable def prodEquivOfIsIdempotentElem (he : IsIdempotentElem e) :
     Pic R ≃* Pic (R ⧸ Ideal.span {1 - e}) × Pic (R ⧸ Ideal.span {e}) :=
   prodEquivOfBijective <| RingHom.prod_bijective_of_isIdempotentElem he.one_sub he
@@ -241,9 +254,9 @@ theorem prodEquivOfIsIdempotentElem_apply (he : IsIdempotentElem e) (M : Pic R) 
       (mapAlgebra R (R ⧸ Ideal.span {1 - e}) M, mapAlgebra R (R ⧸ Ideal.span {e}) M) :=
   prodEquivOfBijective_apply _ M
 
-/-- For an idempotent `e`, the inverse of `prodEquivOfIsIdempotentElem` glues the classes of an
-invertible module `P` over `R ⧸ span {1 - e}` and an invertible module `Q` over `R ⧸ span {e}` to
-the class of `P × Q`. -/
+/-- For an idempotent {lean}`e`, the inverse of {name}`prodEquivOfIsIdempotentElem` glues the
+classes of an invertible module {lean}`P` over {lean}`R ⧸ Ideal.span {1 - e}` and an invertible
+module {lean}`Q` over {lean}`R ⧸ Ideal.span {e}` to the class of $`P \times Q`. -/
 theorem prodEquivOfIsIdempotentElem_symm_mk (he : IsIdempotentElem e) {P Q : Type*}
     [AddCommMonoid P] [Module R P] [Module (R ⧸ Ideal.span {1 - e}) P]
     [IsScalarTower R (R ⧸ Ideal.span {1 - e}) P] [AddCommMonoid Q] [Module R Q]
@@ -255,9 +268,9 @@ theorem prodEquivOfIsIdempotentElem_symm_mk (he : IsIdempotentElem e) {P Q : Typ
       (Pic.mk (R ⧸ Ideal.span {1 - e}) P, Pic.mk (R ⧸ Ideal.span {e}) Q) = Pic.mk R (P × Q) :=
   prodEquivOfBijective_symm_mk _
 
-/-- For an idempotent `e`, a Picard class over `R` is determined by its base changes to
-`R ⧸ span {1 - e}` and `R ⧸ span {e}`, that is, to the clopen set `D(e)` of `Spec R` and to its
-complement. -/
+/-- For an idempotent {lean}`e`, a Picard class over {lean}`R` is determined by its base changes to
+{lean}`R ⧸ Ideal.span {1 - e}` and {lean}`R ⧸ Ideal.span {e}`, that is, to the clopen set $`D(e)` of
+$`\operatorname{Spec} R` and to its complement. -/
 theorem ext_of_isIdempotentElem (he : IsIdempotentElem e) {L M : Pic R}
     (h₁ : mapRingHom (Ideal.Quotient.mk (Ideal.span {1 - e})) L =
       mapRingHom (Ideal.Quotient.mk (Ideal.span {1 - e})) M)

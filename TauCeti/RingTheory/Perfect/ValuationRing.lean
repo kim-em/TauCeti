@@ -10,6 +10,9 @@ public import Mathlib.RingTheory.Valuation.ValuationRing
 import TauCeti.RingTheory.Ideal.Maps
 import TauCeti.RingTheory.Perfect.Basic
 import TauCeti.RingTheory.Valuation.ValuationRing.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect valuation rings via subalgebra saturation
@@ -19,30 +22,32 @@ divisibility through a perfect valuation domain, constructed via subalgebra satu
 
 ## Main results
 
-* `AlgHom.exists_perfect_valuationRing_factor`: factors a composite `k.comp ψ` of homomorphisms
-  of perfect algebras with totally ordered divisibility through a perfect valuation domain `V`
-  with an injective second factor.
+* {forward}`AlgHom.exists_perfect_valuationRing_factor`: factors a composite $`k \circ \psi` of
+  homomorphisms of perfect algebras with totally ordered divisibility through a perfect valuation
+  domain $`V` with an injective second factor.
 
 ## References
 
-* O. Gabber and S. Kelly, *Points in algebraic geometry*, J. Pure Appl. Algebra 219 (2015),
+* O. Gabber and S. Kelly, _Points in algebraic geometry_, J. Pure Appl. Algebra 219 (2015),
   no. 10, 4667–4680.
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), no. 2, 329–423.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/Descent/AlmostDescent.lean` (`exists_perfect_valuationRing_factor`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+647eeedb4f0aad9f7b0068b7d46818b5e505f4fe, Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicComparison/Descent/AlmostDescent.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/Descent/AlmostDescent.lean)
+({forward (full := AlgHom.exists_perfect_valuationRing_factor)}`exists_perfect_valuationRing_factor`).
 -/
 
 public section
 
-/-- If `ψ : A →ₐ[S] D` and `k : D →ₐ[S] B` are `S`-algebra homomorphisms with `A` and `D` perfect
-(of exponential characteristic `p` on `D`), `B` reduced and nontrivial, and totally ordered
-divisibility on the images of `ψ` and `k`, then `k.comp ψ` factors through a perfect valuation
-domain `V` via `S`-algebra homomorphisms `α : A →ₐ[S] V` and an injective `β : V →ₐ[S] B`. -/
+/-- If {lean}`ψ : A →ₐ[S] D` and {lean}`k : D →ₐ[S] B` are {lean}`S`-algebra homomorphisms with
+{lean}`A` and {lean}`D` perfect (of exponential characteristic {lean}`p` on {lean}`D`), {lean}`B`
+reduced and nontrivial, and totally ordered divisibility on the images of {lean}`ψ` and {lean}`k`,
+then {lean}`k.comp ψ` factors through a perfect valuation domain $`V` via {lean}`S`-algebra
+homomorphisms $`\alpha` from {lean}`A` to $`V` and an injective $`\beta` from $`V` to {lean}`B`. -/
 theorem AlgHom.exists_perfect_valuationRing_factor.{u} {S : Type*} {A : Type*} {D : Type u}
     {B : Type*} [CommRing S] [CommSemiring A] [CommRing D] [CommSemiring B]
     [Algebra S A] [Algebra S D] [Algebra S B] (p : ℕ) [ExpChar D p]

@@ -10,14 +10,17 @@ public import Mathlib.Algebra.Module.Submodule.Range
 public import Mathlib.RingTheory.OrzechProperty
 import Mathlib.LinearAlgebra.DFinsupp
 import Mathlib.RingTheory.Finiteness.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Kernels and bijectivity over rings with the Orzech property
 
 Over a ring with the Orzech property, a surjective endomorphism of a finitely generated module is
 injective. This file records the form of that fact used to identify kernels: if a surjection
-`φ : X ↠ P` onto a finitely generated module kills a submodule `L`, and `P` is abstractly isomorphic
-to `X ⧸ L`, then the kernel of `φ` is exactly `L`.
+$`\varphi : X \twoheadrightarrow P` onto a finitely generated module kills a submodule $`L`, and
+$`P` is abstractly isomorphic to $`X / L`, then the kernel of $`\varphi` is exactly $`L`.
 
 It also records that an endomorphism that is multiplication by a unit on each member of a spanning
 family of submodules is bijective. There the module need not be finitely generated, and the
@@ -25,10 +28,10 @@ submodules need not be independent.
 
 ## Main results
 
-* `OrzechProperty.ker_eq_of_surjective`: a surjection `X ↠ P ≅ X ⧸ L` whose kernel contains `L`
-  has kernel `L`.
-* `LinearMap.bijective_of_forall_mem_eq_units_smul`: an endomorphism that is multiplication by a
-  unit on each member of a spanning family of submodules is bijective.
+* {forward}`OrzechProperty.ker_eq_of_surjective`: a surjection $`X \twoheadrightarrow P \cong X / L`
+  whose kernel contains $`L` has kernel $`L`.
+* {forward}`LinearMap.bijective_of_forall_mem_eq_units_smul`: an endomorphism that is multiplication
+  by a unit on each member of a spanning family of submodules is bijective.
 
 ## References
 
@@ -37,8 +40,9 @@ submodules need not be independent.
 
 public section
 
-/-- A surjection `φ : X ↠ P` onto a finite module over a ring with the Orzech property, whose
-kernel contains `L` and whose target is isomorphic to `X ⧸ L`, has kernel exactly `L`. -/
+/-- A surjection $`\varphi : X \twoheadrightarrow P` onto a finite module over a ring with the
+Orzech property, whose kernel contains {lean}`L` and whose target is isomorphic to $`X / L`, has
+kernel exactly {lean}`L`. -/
 theorem OrzechProperty.ker_eq_of_surjective {R : Type*} [Ring R] [OrzechProperty R]
     {X P : Type*} [AddCommGroup X] [Module R X] [AddCommGroup P] [Module R P] [Module.Finite R P]
     {L : Submodule R X} {φ : X →ₗ[R] P} (hφ : Function.Surjective φ) (hL : L ≤ LinearMap.ker φ)

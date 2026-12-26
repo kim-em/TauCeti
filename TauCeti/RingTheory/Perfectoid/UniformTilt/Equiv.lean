@@ -6,6 +6,9 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Transporting tilts along topological ring isomorphisms
@@ -14,7 +17,7 @@ A ring isomorphism between complete Hausdorff uniform Tate rings, continuous in 
 directions, induces a ring isomorphism between their tilts. It applies the original map to
 every coordinate and is again a homeomorphism. No perfectoid hypothesis is needed.
 
-`RingEquiv.uniformTilt` packages the existing functorial map with the map induced by the
+{forward}`RingEquiv.uniformTilt` packages the existing functorial map with the map induced by the
 inverse. The coordinate formula, compatibility with inversion, identity and composition,
 and the homeomorphism theorem allow a change of presentation of a tilt while retaining
 its ring structure and topology. In particular, the zeroth-coordinate formula preserves
@@ -22,9 +25,9 @@ the sharp map; it does not assert that sharp itself is additive.
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1(d).
-* P. Scholze and J. Weinstein, *Berkeley Lectures on p-adic Geometry*, Theorem 6.2.7.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1(d).
+* P. Scholze and J. Weinstein, _Berkeley Lectures on p-adic Geometry_, Theorem 6.2.7.
 -/
 
 public section

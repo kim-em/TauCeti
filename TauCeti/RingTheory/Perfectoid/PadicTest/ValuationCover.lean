@@ -17,50 +17,56 @@ import TauCeti.RingTheory.Valuation.Extension
 import TauCeti.RingTheory.Valuation.ValuationRing.CompleteOverPrime
 import TauCeti.RingTheory.WittVector.MapEquiv
 import TauCeti.RingTheory.WittVector.RegularSequence
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# A perfect valuation domain maps faithfully flatly to the tilt of a `p`-adic test
+# A perfect valuation domain maps faithfully flatly to the tilt of a $`p`-adic test
 
-Let `R` be a nonzero integral perfectoid ring (the motivating case is `R = O_C`, with tilt
-`R♭ = O♭`), and let `t ∈ R♭` be a choice of `p♭`: an element whose sharp `t♯` is a unit multiple
-of `p` (for instance the zeroth Witt coordinate of a generator of `ker θ_R`, by
-`TauCeti.Perfectoid.IsIntegralPerfectoid.associated_untilt_coeff_zero`). Let `V` be a perfect
-`R♭`-algebra that is a valuation domain, in which `t` is neither zero nor a unit. Then there are a
-`p`-adic test `S` over `R` and an `R♭`-algebra map `φ : V → S♭` such that `V ⧸ ker φ → S♭` is
-faithfully flat and `t` divides every element of `ker φ`
-(`TauCeti.PadicTest.exists_faithfullyFlat_kerLift_tiltRing`).
+Let $`R` be a nonzero integral perfectoid ring (the motivating case is $`R = O_C`, with tilt
+$`R^\flat = O^\flat`), and let $`t \in R^\flat` be a choice of $`p^\flat`: an element whose sharp
+$`t^\sharp` is a unit multiple of $`p` (for instance the zeroth Witt coordinate of a generator of
+$`\ker \theta_R`, by {name}`TauCeti.Perfectoid.IsIntegralPerfectoid.associated_untilt_coeff_zero`).
+Let $`V` be a perfect $`R^\flat`-algebra that is a valuation domain, in which $`t` is neither zero
+nor a unit. Then there are a $`p`-adic test $`S` over $`R` and an $`R^\flat`-algebra map
+$`\varphi : V \to S^\flat` such that $`V / \ker \varphi \to S^\flat` is faithfully flat and $`t`
+divides every element of $`\ker \varphi`
+({forward}`TauCeti.PadicTest.exists_faithfullyFlat_kerLift_tiltRing`).
 
-The test has a single cell, constructed as follows. Let `ξ` generate `ker θ_R` and let `ξ_V` be
-its image in `W(V)`. The zeroth coordinate of `ξ_V` is a nonzero nonunit of `V`, so `p` is a
-non-zero-divisor on `B = W(V) ⧸ (ξ_V)` (`WittVector.mk_natCast_mem_nonZeroDivisors`), and the
-kernel `q` of the map `B → V → κ(V)` to the residue field is a proper ideal containing `p`.
-`TauCeti.exists_isAdicComplete_valuationRing_of_isRegular` gives a cell `W` and a ring map
-`B → W` sending `q` to nonunits. The corresponding map `f : V → W♭`
-(`PreTilt.wittVectorHomEquiv`) is local, since `f(m)♯` is the image of `[m] ∈ q` for `m` in the
-maximal ideal, and it is compatible with the tilt of a ring map `R → W`
-(`PreTilt.exists_map_eq_iff`), because `W(V) → W` kills `ξ_V`. As `f(t)♯` is a unit multiple of
-`p ≠ 0`, `f(t) ≠ 0`, so the kernel of `f` lies in `(t)`, the ideals of `V` being totally ordered.
-Finally `W♭` is a valuation domain (`PreTilt.instValuationRing`), so `f` is faithfully flat
-modulo its kernel (`RingHom.FaithfullyFlat.kerLift_of_isLocalHom`).
+The test has a single cell, constructed as follows. Let $`\xi` generate $`\ker \theta_R` and let
+$`\xi_V` be its image in $`W(V)`. The zeroth coordinate of $`\xi_V` is a nonzero nonunit of $`V`, so
+$`p` is a non-zero-divisor on $`B = W(V) / (\xi_V)`
+({name}`WittVector.mk_natCast_mem_nonZeroDivisors`), and the kernel $`q` of the map
+$`B \to V \to \kappa(V)` to the residue field is a proper ideal containing $`p`.
+{name}`TauCeti.exists_isAdicComplete_valuationRing_of_isRegular` gives a cell $`W` and a ring map
+$`B \to W` sending $`q` to nonunits. The corresponding map $`f : V \to W^\flat`
+({name}`PreTilt.wittVectorHomEquiv`) is local, since $`f(m)^\sharp` is the image of $`[m] \in q` for
+$`m` in the maximal ideal, and it is compatible with the tilt of a ring map $`R \to W`
+({name}`PreTilt.exists_map_eq_iff`), because $`W(V) \to W` kills $`\xi_V`. As $`f(t)^\sharp` is a
+unit multiple of $`p \ne 0`, $`f(t) \ne 0`, so the kernel of $`f` lies in $`(t)`, the ideals of $`V`
+being totally ordered. Finally $`W^\flat` is a valuation domain ({name}`PreTilt.instValuationRing`),
+so $`f` is faithfully flat modulo its kernel ({name}`RingHom.FaithfullyFlat.kerLift_of_isLocalHom`).
 
 This route, through the cells over primes of
-`TauCeti.RingTheory.Valuation.ValuationRing.CompleteOverPrime`, differs from the one in the
+{module}`TauCeti.RingTheory.Valuation.ValuationRing.CompleteOverPrime`, differs from the one in the
 literature cited below.
 
 ## Main results
 
-* `TauCeti.PadicTest.exists_faithfullyFlat_kerLift_tiltRing`: for a perfect valuation domain
-  `V` over `R♭` in which `p♭` is neither zero nor a unit, there are a `p`-adic test `S` and an
-  `R♭`-algebra map `φ : V → S♭` with `V ⧸ ker φ → S♭` faithfully flat and `ker φ ⊆ (p♭)`.
+* {forward}`TauCeti.PadicTest.exists_faithfullyFlat_kerLift_tiltRing`: for a perfect valuation
+  domain $`V` over $`R^\flat` in which $`p^\flat` is neither zero nor a unit, there are a $`p`-adic
+  test $`S` and an $`R^\flat`-algebra map $`\varphi : V \to S^\flat` with
+  $`V / \ker \varphi \to S^\flat` faithfully flat and $`\ker \varphi \subseteq (p^\flat)`.
 
 ## References
 
-* B. Bhatt, P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math. 209
+* B. Bhatt, P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math. 209
   (2017), Theorem 4.1.
-* O. Gabber, S. Kelly, *Points in algebraic geometry*, J. Pure Appl. Algebra 219 (2015),
+* O. Gabber, S. Kelly, _Points in algebraic geometry_, J. Pure Appl. Algebra 219 (2015),
   Theorem 2.3.
-* Compare `New.Variety.exists_faithfullyFlat_padicTest`
-  (`Lib/PadicComparison/Descent/AlmostDescent`, in the folder `grh` of
+* Compare the source's theorem on faithfully flat maps to $`p`-adic tests
+  (the source file Lib/PadicComparison/Descent/AlmostDescent, in the folder grh of
   https://github.com/lsernau/grh-lean, commit 72fead102f663d5c7a407964a13dc0cf9d977207,
   Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
@@ -73,7 +79,7 @@ open Ideal IsLocalRing _root_.WittVector
 
 namespace TauCeti.PadicTest
 
-/-- The `p`-adic test with the single cell `W` and structure map `s : R → W`. -/
+/-- The {lean}`p`-adic test with the single cell {lean}`W` and structure map $`s : R \to W`. -/
 private def oneCellTest {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (W : Type u)
     [CommRing W] [IsCell p W] (s : R →+* W) : PadicTest p R where
   Index := PUnit
@@ -84,9 +90,9 @@ variable {p : ℕ} [hp : Fact p.Prime] {R : Type u} [CommRing R]
   {V : Type u} [CommRing V] [CharP V p] [PerfectRing V p] [Algebra (PreTilt R p) V]
 
 omit [Perfectoid.IsIntegralPerfectoid p R] in
-/-- For `ξ ∈ W(R♭)` whose zeroth coordinate maps to a nonzero nonunit of the local domain `V`,
-there are a cell `W` and a ring map `g : W(V) → W` killing the image of `ξ` and sending the
-Teichmüller lift of every element of the maximal ideal of `V` to a nonunit. -/
+/-- For $`\xi \in W(R^\flat)` whose zeroth coordinate maps to a nonzero nonunit of the local domain
+{lean}`V`, there are a cell $`W` and a ring map $`g : W(V) \to W` killing the image of {lean}`ξ` and
+sending the Teichmüller lift of every element of the maximal ideal of {lean}`V` to a nonunit. -/
 private theorem exists_isCell_ringHom [IsDomain V] [IsLocalRing V]
     {ξ : WittVector p (PreTilt R p)}
     (h0 : algebraMap (PreTilt R p) V (ξ.coeff 0) ≠ 0)
@@ -119,9 +125,10 @@ private theorem exists_isCell_ringHom [IsDomain V] [IsLocalRing V]
       teichmuller_coeff_zero, residue_eq_zero_iff]
     exact hm
 
-/-- For a cell `W` and a ring map `g : W(V) → W` killing the image of a generator `ξ` of `ker θ_R`
-and sending Teichmüller lifts of the maximal ideal of `V` to nonunits, the corresponding map
-`f : V → W♭` is local and is compatible with the tilt of a ring map `R → W`. -/
+/-- For a cell {lean}`W` and a ring map $`g : W(V) \to W` killing the image of a generator {lean}`ξ`
+of $`\ker \theta_R` and sending Teichmüller lifts of the maximal ideal of {lean}`V` to nonunits, the
+corresponding map $`f : V \to W^\flat` is local and is compatible with the tilt of a ring map
+$`R \to W`. -/
 private theorem exists_ringHom_tilt [IsLocalRing V] {ξ : WittVector p (PreTilt R p)}
     (hξ : RingHom.ker (fontaineTheta R p) = span {ξ}) {W : Type u} [CommRing W] [IsCell p W]
     (g : WittVector p V →+* W) (hgξ : g (WittVector.map (algebraMap (PreTilt R p) V) ξ) = 0)
@@ -142,12 +149,14 @@ private theorem exists_ringHom_tilt [IsLocalRing V] {ξ : WittVector p (PreTilt 
   rw [← PreTilt.untilt_wittVectorHomEquiv_symm_apply]
   exact hx.map PreTilt.untilt
 
-/-- **A perfect valuation domain maps faithfully flatly to the tilt of a `p`-adic test.** Let `R`
-be a nonzero integral perfectoid ring and `t ∈ R♭` a choice of `p♭`, that is `t♯` is a unit
-multiple of `p`. Let `V` be a perfect `R♭`-algebra that is a valuation domain, in which `t` is
-neither zero nor a unit. Then there are a `p`-adic test `c` over `R` and an `R♭`-algebra map
-`φ : V → c.TiltRing` to its tilt `S♭` such that the induced map `V ⧸ ker φ → S♭` is faithfully
-flat and `t` divides every element of `ker φ`. -/
+/-- *A perfect valuation domain maps faithfully flatly to the tilt of a {lean}`p`-adic test.* Let
+{lean}`R` be a nonzero integral perfectoid ring and $`t \in R^\flat` a choice of $`p^\flat`, that is
+$`t^\sharp` is a unit multiple of {lean}`p`. Let {lean}`V` be a perfect $`R^\flat`-algebra that is a
+valuation domain, in which {lean}`t` is neither zero nor a unit. Then there are a {lean}`p`-adic
+test $`c` over {lean}`R` and an $`R^\flat`-algebra map $`\varphi : V \to S^\flat` to its tilt
+$`S^\flat` ({name}`PadicTest.TiltRing` of $`c`) such that the induced map
+$`V / \ker \varphi \to S^\flat` is faithfully flat and {lean}`t` divides every element
+of $`\ker \varphi`. -/
 theorem exists_faithfullyFlat_kerLift_tiltRing [IsDomain V] [ValuationRing V] {t : PreTilt R p}
     (ht : Associated t.untilt (p : R)) (h0 : algebraMap (PreTilt R p) V t ≠ 0)
     (hu : ¬IsUnit (algebraMap (PreTilt R p) V t)) :

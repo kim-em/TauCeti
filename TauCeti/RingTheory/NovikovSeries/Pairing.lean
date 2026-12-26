@@ -15,9 +15,9 @@ set_option doc.verso true
 /-!
 # Pairings of vector-valued Novikov series
 
-Let $`H` be a commutative additive monoid with a period homomorphism `N : H →+ ℝ`, let $`R` be a
-commutative semiring and $`p : V \to W \to R` an $`R`-bilinear pairing. Novikov series with
-coefficients in $`V` and in $`W` pair into the Novikov ring
+Let $`H` be a commutative additive monoid with a period homomorphism $`N : H \to \mathbb{R}`, let
+$`R` be a commutative semiring and $`p : V \to W \to R` an $`R`-bilinear pairing. Novikov series
+with coefficients in $`V` and in $`W` pair into the Novikov ring
 $`\Lambda = \operatorname{NovikovSeries}(R, H, N)` by convolution along $`p`,
 
 $`\langle v, w\rangle_h = \sum_{u + u' = h} p (v_u) (w_u')`,

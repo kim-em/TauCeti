@@ -7,21 +7,24 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic polynomials dividing the powers of a polynomial
 
-Let `K` be a domain over a commutative ring `R`, and let `p` be a polynomial over `R` with nonzero
-image in `K[X]`. Then a power of `p` is divisible by the cyclotomic polynomial `Φ_m` for only
-finitely many orders `m` that are nonzero in `K`
-(`Polynomial.finite_setOf_cyclotomic_dvd_pow`). The orders must be nonzero in `K`: over `𝔽₂` every
-`Φ_{2 ^ k} = (q - 1) ^ 2 ^ (k - 1)` with `k > 0` divides a power of `q - 1`.
+Let $`K` be a domain over a commutative ring $`R`, and let $`p` be a polynomial over $`R` with
+nonzero image in $`K[X]`. Then a power of $`p` is divisible by the cyclotomic polynomial $`\Phi_m`
+for only finitely many orders $`m` that are nonzero in $`K`
+({forward}`Polynomial.finite_setOf_cyclotomic_dvd_pow`). The orders must be nonzero in $`K`: over
+$`\mathbb{F}_2` every $`\Phi_{2^k} = (q - 1)^{2^{k - 1}}` with $`k > 0` divides a power of $`q - 1`.
 
 ## Implementation notes
 
-In an algebraic closure `L` of the fraction field of `K`, each such `Φ_m` has a primitive `m`-th
-root of unity as a root. It is then a root of `p`, and its order is `m`. So these orders lie in the
-image under `orderOf` of the finite set of roots of `p` in `L`.
+In an algebraic closure $`L` of the fraction field of $`K`, each such $`\Phi_m` has a primitive
+$`m`-th root of unity as a root. It is then a root of $`p`, and its order is $`m`. So these orders
+lie in the image under {name}`orderOf` of the finite set of roots of $`p` in $`L`.
 -/
 
 public section
@@ -30,9 +33,9 @@ open Polynomial
 
 namespace Polynomial
 
-/-- Let `K` be a domain over `R`. A polynomial over `R` with nonzero image in `K[X]` has a power
-divisible by the cyclotomic polynomial `Φ_m` for only finitely many orders `m` that are nonzero in
-`K`. -/
+/-- Let {lean}`K` be a domain over {lean}`R`. A polynomial over {lean}`R` with nonzero image in
+$`K[X]` has a power divisible by the cyclotomic polynomial $`\Phi_m` for only finitely many orders
+$`m` that are nonzero in {lean}`K`. -/
 theorem finite_setOf_cyclotomic_dvd_pow {R K : Type*} [CommRing R] [CommRing K] [IsDomain K]
     [Algebra R K] {p : R[X]} (hp : p.map (algebraMap R K) ≠ 0) :
     {m : ℕ | (m : K) ≠ 0 ∧ ∃ n, cyclotomic m R ∣ p ^ n}.Finite := by

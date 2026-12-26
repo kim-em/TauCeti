@@ -17,61 +17,72 @@ import Mathlib.Analysis.SpecificLimits.Basic
 import Mathlib.Topology.Algebra.Valued.LocallyCompact
 import TauCeti.RingTheory.AdicCompletion.Perfection
 import TauCeti.Topology.Algebra.Valued.NormedValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The tilt of a `p`-adically complete valuation ring
+# The tilt of a $`p`-adically complete valuation ring
 
-Let `V` be a `p`-adically complete commutative ring in which `p` is not a unit, with tilt
-`V♭ = PreTilt V p` and sharp map `x ↦ x♯ = x.untilt`. Multiplicatively, `x ∈ V♭` is the compatible
-system `(xₙ)ₙ` of `p`-power roots of `x♯` in `V` given by `xₙ = (x ^ (1 / p ^ n))♯`, whose reduction
-modulo `p` is the `n`-th coordinate of `x`. Only this multiplicative description is used here; no
-perfectoid hypothesis is made.
+Let $`V` be a $`p`-adically complete commutative ring in which $`p` is not a unit, with tilt
+$`V^\flat = \operatorname{PreTilt}(V, p)` and sharp map
+$`x \mapsto x^\sharp = \operatorname{untilt}(x)`. Multiplicatively, $`x \in V^\flat` is the
+compatible system $`(x_n)_n` of $`p`-power roots of $`x^\sharp` in $`V` given by
+$`x_n = (x^{1 / p^n})^\sharp`, whose reduction modulo $`p` is the $`n`-th coordinate of $`x`. Only
+this multiplicative description is used here; no perfectoid hypothesis is made.
 
-* If `V` is reduced, `x♯ = 0` forces every `xₙ` to vanish, so the sharp map detects zero, and if
-  `V` is a domain, so is `V♭` (`PreTilt.untilt_eq_zero_iff` and `PreTilt.instIsDomain` in
-  `TauCeti.RingTheory.Perfectoid.Untilt`).
-* If `V` is an integrally closed domain, divisibility in `V♭` is detected after untilting: if
-  `x♯ ∣ y♯` with `x ≠ 0`, then `xₙ ^ p ^ n ∣ yₙ ^ p ^ n`, hence `xₙ ∣ yₙ`, and the quotients
-  `yₙ / xₙ` form a compatible system of roots, that is, an element `z ∈ V♭` with `x z = y`.
-* If `V` is a valuation ring, so is `V♭`: any two sharps are comparable for divisibility.
-* For the valuation ring `O_C` of a nontrivially normed ultrametric field `C`, `c ∈ O_C♭` is a
-  nonunit exactly when `‖c♯‖ < 1`. Hence the tilt is separated: if every power of a nonunit `c`
-  divides `a`, then `a = 0`, because untilting gives `‖a♯‖ ≤ ‖c♯‖ ^ n`. Conversely every nonzero
-  `d` divides some power of a nonunit `c`, and if `p ≠ 0` in `C`, then `p` divides some power of
-  `c♯`, so `O_C♭` is `(c)`-adically complete.
-* For a valuation ring `V`, the sharp map induces an injective order-preserving homomorphism of
-  value groups `Frac(V♭)ˣ / (V♭)ˣ → Frac(V)ˣ / Vˣ`, which need not be surjective: for `V = ℤ_p` the
-  tilt is `𝔽_p`, with trivial value group.
+* If $`V` is reduced, $`x^\sharp = 0` forces every $`x_n` to vanish, so the sharp map detects zero,
+  and if $`V` is a domain, so is $`V^\flat` ({name}`PreTilt.untilt_eq_zero_iff` and
+  {name}`PreTilt.instIsDomain` in {module}`TauCeti.RingTheory.Perfectoid.Untilt`).
+* If $`V` is an integrally closed domain, divisibility in $`V^\flat` is detected after untilting: if
+  $`x^\sharp \mid y^\sharp` with $`x \ne 0`, then $`x_n^{p^n} \mid y_n^{p^n}`, hence
+  $`x_n \mid y_n`, and the quotients $`y_n / x_n` form a compatible system of roots, that is, an
+  element $`z \in V^\flat` with $`x z = y`.
+* If $`V` is a valuation ring, so is $`V^\flat`: any two sharps are comparable for divisibility.
+* For the valuation ring $`O_C` of a nontrivially normed ultrametric field $`C`, $`c \in O_C^\flat`
+  is a nonunit exactly when $`\|c^\sharp\| < 1`. Hence the tilt is separated: if every power of a
+  nonunit $`c` divides $`a`, then $`a = 0`, because untilting gives
+  $`\|a^\sharp\| \le \|c^\sharp\|^n`. Conversely every nonzero $`d` divides some power of a nonunit
+  $`c`, and if $`p \ne 0` in $`C`, then $`p` divides some power of $`c^\sharp`, so $`O_C^\flat` is
+  $`(c)`-adically complete.
+* For a valuation ring $`V`, the sharp map induces an injective order-preserving homomorphism of
+  value groups
+  $`\operatorname{Frac}(V^\flat)^\times / (V^\flat)^\times \to \operatorname{Frac}(V)^\times / V^\times`,
+  which need not be surjective: for $`V = \mathbb{Z}_p` the tilt is $`\mathbb{F}_p`, with trivial
+  value group.
 
-Mathlib's `PreTilt.isDomain` is the case of the ring of integers of a field with a rank-one
-valuation; here `V` is any `p`-adically complete domain.
+Mathlib's {name}`PreTilt.isDomain` is the case of the ring of integers of a field with a rank-one
+valuation; here $`V` is any $`p`-adically complete domain.
 
 ## Main definitions
 
-* `PreTilt.untiltFraction`: the extension `Frac(V♭) → Frac(V)`, `x / y ↦ x♯ / y♯`, of the sharp
-  map of a `p`-adically complete domain.
-* `PreTilt.valueGroupMap`: for a `p`-adically complete valuation ring, the induced homomorphism
-  of value groups.
+* {forward}`PreTilt.untiltFraction`: the extension
+  $`\operatorname{Frac}(V^\flat) \to \operatorname{Frac}(V)`, $`x / y \mapsto x^\sharp / y^\sharp`,
+  of the sharp map of a $`p`-adically complete domain.
+* {forward}`PreTilt.valueGroupMap`: for a $`p`-adically complete valuation ring, the induced
+  homomorphism of value groups.
 
 ## Main results
 
-* `PreTilt.untilt_dvd_untilt_iff`: for an integrally closed domain `V`, `x♯ ∣ y♯` if and only if
-  `x ∣ y`; `PreTilt.untilt_dvd_untilt_iff_pi` is the same for a product of such domains.
-* `PreTilt.instValuationRing`: the tilt of a `p`-adically complete valuation ring is a valuation
-  ring.
-* `PreTilt.norm_untilt_lt_one_iff`: `c ∈ O_C♭` is a nonunit iff `‖c♯‖ < 1`.
-* `PreTilt.eq_zero_of_forall_pow_dvd`: in the tilt of `O_C`, an element divisible by every power
-  of a nonunit is zero.
-* `PreTilt.exists_dvd_pow_of_not_isUnit`: in the tilt of `O_C`, every nonzero element divides
-  some power of every nonunit.
-* `PreTilt.isAdicComplete_span_singleton_of_not_isUnit`: if `p ≠ 0` in `C`, the tilt of `O_C` is
-  `(c)`-adically complete for every nonunit `c`.
-* `PreTilt.valueGroupMap_le_valueGroupMap_iff`, `PreTilt.valueGroupMap_injective`,
-  `PreTilt.valueGroupMap_inj`: the sharp map on value groups is an order embedding.
+* {forward}`PreTilt.untilt_dvd_untilt_iff`: for an integrally closed domain $`V`,
+  $`x^\sharp \mid y^\sharp` if and only if $`x \mid y`; {forward}`PreTilt.untilt_dvd_untilt_iff_pi`
+  is the same for a product of such domains.
+* {forward}`PreTilt.instValuationRing`: the tilt of a $`p`-adically complete valuation ring is a
+  valuation ring.
+* {forward}`PreTilt.norm_untilt_lt_one_iff`: $`c \in O_C^\flat` is a nonunit iff
+  $`\|c^\sharp\| < 1`.
+* {forward}`PreTilt.eq_zero_of_forall_pow_dvd`: in the tilt of $`O_C`, an element divisible by every
+  power of a nonunit is zero.
+* {forward}`PreTilt.exists_dvd_pow_of_not_isUnit`: in the tilt of $`O_C`, every nonzero element
+  divides some power of every nonunit.
+* {forward}`PreTilt.isAdicComplete_span_singleton_of_not_isUnit`: if $`p \ne 0` in $`C`, the tilt of
+  $`O_C` is $`(c)`-adically complete for every nonunit $`c`.
+* {forward}`PreTilt.valueGroupMap_le_valueGroupMap_iff`, {forward}`PreTilt.valueGroupMap_injective`,
+  {forward}`PreTilt.valueGroupMap_inj`: the sharp map on value groups is an order embedding.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, proof of Proposition 2.1.9.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, proof of Proposition 2.1.9.
 -/
 
 public section
@@ -83,8 +94,9 @@ namespace PreTilt
 variable {V : Type*} [CommRing V] {p : ℕ} [hp : Fact p.Prime] [Fact ¬IsUnit (p : V)]
   [IsAdicComplete (span {(p : V)}) V]
 
-/-- Over an integrally closed domain, if `x♯ ∣ y♯` then `x ∣ y` in the tilt: the quotients of the
-`p`-power roots of `y♯` by those of `x♯` form a compatible system of roots. -/
+/-- Over an integrally closed domain, if $`x^\sharp \mid y^\sharp` then $`x \mid y` in the tilt: the
+quotients of the {lean}`p`-power roots of $`y^\sharp` by those of $`x^\sharp` form a compatible
+system of roots. -/
 private theorem dvd_of_untilt_dvd_untilt [IsDomain V] [IsIntegrallyClosed V] {x y : PreTilt V p}
     (h : x.untilt ∣ y.untilt) : x ∣ y := by
   obtain rfl | hx := eq_or_ne x 0
@@ -109,16 +121,18 @@ private theorem dvd_of_untilt_dvd_untilt [IsDomain V] [IsIntegrallyClosed V] {x 
   rw [map_mul, coeff_ofRoots, coeff_eq_mk_untilt_iterate, coeff_eq_mk_untilt_iterate]
   exact (congrArg _ (ht n)).trans (map_mul _ _ _)
 
-/-- **Divisibility in the tilt is detected by the sharp map.** For a `p`-adically complete
-integrally closed domain `V` and `x, y ∈ V♭`, `x♯ ∣ y♯` in `V` if and only if `x ∣ y` in `V♭`. -/
+/-- *Divisibility in the tilt is detected by the sharp map.* For a {lean}`p`-adically complete
+integrally closed domain {lean}`V` and $`x, y \in V^\flat`, $`x^\sharp \mid y^\sharp` in {lean}`V`
+if and only if $`x \mid y` in $`V^\flat`. -/
 theorem untilt_dvd_untilt_iff [IsDomain V] [IsIntegrallyClosed V] {x y : PreTilt V p} :
     x.untilt ∣ y.untilt ↔ x ∣ y :=
   ⟨dvd_of_untilt_dvd_untilt, map_dvd untilt⟩
 
-/-- **Divisibility in the tilt of a product of integrally closed domains is detected by the sharp
-map.** For a family `(W i)` of `p`-adically complete integrally closed domains and
-`x, y ∈ (∏ W i)♭`, `x♯ ∣ y♯` in `∏ W i` if and only if `x ∣ y`: both sides are read off
-componentwise through `(∏ W i)♭ ≅ ∏ (W i)♭` (`PreTilt.piEquiv`). -/
+/-- *Divisibility in the tilt of a product of integrally closed domains is detected by the sharp
+map.* For a family $`(W_i)` of {lean}`p`-adically complete integrally closed domains and
+$`x, y \in (\prod_i W_i)^\flat`, $`x^\sharp \mid y^\sharp` in $`\prod_i W_i` if and only if
+$`x \mid y`: both sides are read off componentwise through
+$`(\prod_i W_i)^\flat \cong \prod_i (W_i)^\flat` ({name}`PreTilt.piEquiv`). -/
 theorem untilt_dvd_untilt_iff_pi {ι : Type*} {W : ι → Type*} [∀ i, CommRing (W i)]
     [∀ i, IsDomain (W i)] [∀ i, IsIntegrallyClosed (W i)] [∀ i, Fact ¬IsUnit (p : W i)]
     [∀ i, IsAdicComplete (span {(p : W i)}) (W i)] [Fact ¬IsUnit (p : ∀ i, W i)]
@@ -126,7 +140,7 @@ theorem untilt_dvd_untilt_iff_pi {ι : Type*} {W : ι → Type*} [∀ i, CommRin
   rw [← map_dvd_iff (piEquiv (A := W) p), pi_dvd_iff, pi_dvd_iff]
   simp_rw [← untilt_dvd_untilt_iff, untilt_piEquiv_apply]
 
-/-- **The tilt of a `p`-adically complete valuation ring is a valuation ring.** -/
+/-- *The tilt of a {lean}`p`-adically complete valuation ring is a valuation ring.* -/
 instance instValuationRing [IsDomain V] [ValuationRing V] : ValuationRing (PreTilt V p) :=
   (ValuationRing.iff_dvd_total).mpr
     ⟨fun x y ↦ (ValuationRing.dvd_total x.untilt y.untilt).imp
@@ -138,16 +152,17 @@ variable [IsDomain V] (K L : Type*) [Field K] [Algebra (PreTilt V p) K]
   [IsFractionRing (PreTilt V p) K] [Field L] [Algebra V L] [IsFractionRing V L]
 
 variable (V p) in
-/-- **The sharp map on fraction fields.** For a `p`-adically complete domain `V`, the sharp map
-`V♭ → V` is multiplicative, preserves zero and sends nonzero elements to nonzero elements, so it
-extends to a homomorphism of monoids with zero `Frac(V♭) → Frac(V)`, `x / y ↦ x♯ / y♯`. -/
+/-- *The sharp map on fraction fields.* For a {lean}`p`-adically complete domain {lean}`V`, the
+sharp map $`V^\flat \to V` is multiplicative, preserves zero and sends nonzero elements to nonzero
+elements, so it extends to a homomorphism of monoids with zero
+$`\operatorname{Frac}(V^\flat) \to \operatorname{Frac}(V)`, $`x / y \mapsto x^\sharp / y^\sharp`. -/
 noncomputable def untiltFraction : K →*₀ L :=
   (IsLocalization.toLocalizationMap (nonZeroDivisors (PreTilt V p)) K).lift₀
     ((algebraMap V L : V →*₀ L).comp { untilt with map_zero' := untilt_zero })
     fun y ↦ IsUnit.mk0 _ <| (map_ne_zero_iff _ (IsFractionRing.injective V L)).mpr <|
       untilt_ne_zero_iff.mpr (nonZeroDivisors.ne_zero y.property)
 
-/-- `PreTilt.untiltFraction` extends the sharp map. -/
+/-- {name}`PreTilt.untiltFraction` extends the sharp map. -/
 @[simp]
 theorem untiltFraction_algebraMap (x : PreTilt V p) :
     untiltFraction V p K L (algebraMap (PreTilt V p) K x) = algebraMap V L x.untilt :=
@@ -156,10 +171,10 @@ theorem untiltFraction_algebraMap (x : PreTilt V p) :
 variable [ValuationRing V]
 
 variable (V p) in
-/-- **The sharp map on value groups.** For a `p`-adically complete valuation ring `V`, the
+/-- *The sharp map on value groups.* For a {lean}`p`-adically complete valuation ring {lean}`V`, the
 extension of the sharp map to fraction fields induces a homomorphism of value groups
-`Frac(V♭)ˣ / (V♭)ˣ → Frac(V)ˣ / Vˣ`, which is injective and order-preserving
-(`PreTilt.valueGroupMap_le_valueGroupMap_iff`). -/
+$`\operatorname{Frac}(V^\flat)^\times / (V^\flat)^\times \to \operatorname{Frac}(V)^\times / V^\times`,
+which is injective and order-preserving ({forward}`PreTilt.valueGroupMap_le_valueGroupMap_iff`). -/
 noncomputable def valueGroupMap :
     ValuationRing.ValueGroup (PreTilt V p) K →*₀ ValuationRing.ValueGroup V L where
   toFun := Quotient.map' (untiltFraction V p K L) <| by
@@ -173,8 +188,8 @@ noncomputable def valueGroupMap :
   map_mul' a b := Quotient.inductionOn₂ a b fun z w ↦
     congrArg Quotient.mk'' (map_mul (untiltFraction V p K L) z w)
 
-/-- The sharp map on value groups sends the value of `z ∈ Frac(V♭)` to the value of its image in
-`Frac(V)`. -/
+/-- The sharp map on value groups sends the value of $`z \in \operatorname{Frac}(V^\flat)` to the
+value of its image in $`\operatorname{Frac}(V)`. -/
 @[simp]
 theorem valueGroupMap_valuation (z : K) :
     valueGroupMap V p K L (ValuationRing.valuation (PreTilt V p) K z) =
@@ -185,7 +200,7 @@ theorem valueGroupMap_valuation (z : K) :
   -- `Quotient.mk'' (f z)` (this is `Quotient.map'_mk''`).
   rfl
 
-/-- **The sharp map on value groups is an order embedding.** -/
+/-- *The sharp map on value groups is an order embedding.* -/
 @[simp]
 theorem valueGroupMap_le_valueGroupMap_iff {a b : ValuationRing.ValueGroup (PreTilt V p) K} :
     valueGroupMap V p K L a ≤ valueGroupMap V p K L b ↔ a ≤ b := by
@@ -201,13 +216,13 @@ theorem valueGroupMap_le_valueGroupMap_iff {a b : ValuationRing.ValueGroup (PreT
     ValuationRing.valuation_div_le_valuation_div_iff_dvd hy₀ hy₀', ← map_mul, ← map_mul,
     untilt_dvd_untilt_iff]
 
-/-- **The sharp map on value groups is injective.** -/
+/-- *The sharp map on value groups is injective.* -/
 theorem valueGroupMap_injective : Function.Injective (valueGroupMap V p K L) :=
   fun _ _ h ↦ le_antisymm ((valueGroupMap_le_valueGroupMap_iff K L).mp h.le)
     ((valueGroupMap_le_valueGroupMap_iff K L).mp h.ge)
 
-/-- Two values in `Frac(V♭)ˣ / (V♭)ˣ` are equal exactly when their images under the sharp map
-on value groups are equal. -/
+/-- Two values in $`\operatorname{Frac}(V^\flat)^\times / (V^\flat)^\times` are equal exactly when
+their images under the sharp map on value groups are equal. -/
 @[simp]
 theorem valueGroupMap_inj {a b : ValuationRing.ValueGroup (PreTilt V p) K} :
     valueGroupMap V p K L a = valueGroupMap V p K L b ↔ a = b :=
@@ -222,8 +237,8 @@ open scoped NormedField Valued
 variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUltrametricDist C]
   [Fact ¬IsUnit (p : 𝒪[C])] [IsAdicComplete (Ideal.span {(p : 𝒪[C])}) (𝒪[C])]
 
-/-- **Nonunits of the tilt of `O_C`.** An element `c` of `O_C♭` is a nonunit exactly when its sharp
-`c♯` has norm less than one. -/
+/-- *Nonunits of the tilt of $`O_C`.* An element {lean}`c` of $`O_C^\flat` is a nonunit exactly when
+its sharp $`c^\sharp` has norm less than one. -/
 theorem norm_untilt_lt_one_iff {c : PreTilt (𝒪[C]) p} : ‖(c.untilt : C)‖ < 1 ↔ ¬IsUnit c := by
   rw [(Valued.integer.mem_iff.mp c.untilt.property).lt_iff_ne, ne_eq, not_iff_not]
   -- `c♯` has norm one iff it is a unit of `O_C`, iff it divides `1♯ = 1`, iff `c` divides `1`.
@@ -231,8 +246,9 @@ theorem norm_untilt_lt_one_iff {c : PreTilt (𝒪[C]) p} : ‖(c.untilt : C)‖ 
     _ ↔ c.untilt ∣ (1 : PreTilt (𝒪[C]) p).untilt := by rw [map_one, isUnit_iff_dvd_one]
     _ ↔ IsUnit c := by rw [untilt_dvd_untilt_iff, isUnit_iff_dvd_one]
 
-/-- **Nonunits of the tilt of `O_C` are topologically nilpotent.** Every nonzero `d ∈ O_C♭`
-divides some power of every nonunit `c`, because `‖c♯‖ ^ n ≤ ‖d♯‖` for large `n`. -/
+/-- *Nonunits of the tilt of $`O_C` are topologically nilpotent.* Every nonzero $`d \in O_C^\flat`
+divides some power of every nonunit {lean}`c`, because $`\|c^\sharp\|^n \le \|d^\sharp\|` for large
+$`n`. -/
 theorem exists_dvd_pow_of_not_isUnit {c d : PreTilt (𝒪[C]) p} (hc : ¬IsUnit c) (hd : d ≠ 0) :
     ∃ n, d ∣ c ^ n := by
   obtain ⟨n, hn⟩ := (Valuation.integer.integers (NormedField.valuation (K := C))
@@ -240,8 +256,9 @@ theorem exists_dvd_pow_of_not_isUnit {c d : PreTilt (𝒪[C]) p} (hc : ¬IsUnit 
       (untilt_ne_zero_iff.mpr hd)
   exact ⟨n, untilt_dvd_untilt_iff.mp (by simpa [map_pow, Ideal.mem_span_singleton] using hn)⟩
 
-/-- **The tilt of `O_C` is complete for every nonunit.** If `p ≠ 0` in `C`, then `O_C♭` is
-`(c)`-adically complete for every nonunit `c`: `p` divides a power of `c♯`. -/
+/-- *The tilt of $`O_C` is complete for every nonunit.* If $`p \ne 0` in {lean}`C`, then
+$`O_C^\flat` is $`(c)`-adically complete for every nonunit {lean}`c`: {lean}`p` divides a power of
+$`c^\sharp`. -/
 theorem isAdicComplete_span_singleton_of_not_isUnit (hp : (p : C) ≠ 0) {c : PreTilt (𝒪[C]) p}
     (hc : ¬IsUnit c) : IsAdicComplete (Ideal.span {c}) (PreTilt (𝒪[C]) p) := by
   have hp' : (p : 𝒪[C]) ≠ 0 := fun h ↦ hp (by simpa using congrArg ((↑) : 𝒪[C] → C) h)
@@ -250,8 +267,8 @@ theorem isAdicComplete_span_singleton_of_not_isUnit (hp : (p : C) ≠ 0) {c : Pr
   exact isAdicComplete_span_singleton_of_dvd_untilt_pow (n := n)
     (by simpa [Ideal.mem_span_singleton] using hn)
 
-/-- **Separatedness of the tilt of `O_C`.** If every power of a nonunit `c` of `O_C♭` divides `a`,
-then `a = 0`. -/
+/-- *Separatedness of the tilt of $`O_C`.* If every power of a nonunit {lean}`c` of $`O_C^\flat`
+divides {lean}`a`, then $`a = 0`. -/
 theorem eq_zero_of_forall_pow_dvd (c : PreTilt (𝒪[C]) p) {a : PreTilt (𝒪[C]) p}
     (hc : ¬IsUnit c) (h : ∀ n, c ^ n ∣ a) : a = 0 := by
   -- untilting, `‖a♯‖ ≤ ‖c♯‖ ^ n` for every `n` while `‖c♯‖ < 1`

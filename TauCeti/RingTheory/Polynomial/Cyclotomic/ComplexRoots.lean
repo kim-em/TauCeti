@@ -9,18 +9,21 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import Mathlib.RingTheory.RootsOfUnity.Complex
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 
+set_option doc.verso true
+
 /-!
 # The complex roots of a cyclotomic polynomial
 
-The complex roots of `Φ_h` are the `exp (2πi e / h)` for `e < h` coprime to `h`, and are simple.
+The complex roots of $`\Phi_h` are the $`\exp(2\pi i e / h)` for $`e < h` coprime to $`h`, and are
+simple.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- The complex roots of `Φ_h` are the `exp (2πi e / h)` for `e < h` coprime to `h`. For `h = 0` the
-polynomial is `1`, which has no roots, and the right side is empty. -/
+/-- The complex roots of $`\Phi_h` are the $`\exp(2\pi i e / h)` for $`e < h` coprime to {lean}`h`.
+For $`h = 0` the polynomial is $`1`, which has no roots, and the right side is empty. -/
 theorem mem_roots_cyclotomic_complex_iff {h : ℕ} (ζ : ℂ) :
     ζ ∈ (cyclotomic h ℂ).roots ↔
       ∃ e ∈ (List.range h).filter (Nat.Coprime · h),
@@ -35,7 +38,7 @@ theorem mem_roots_cyclotomic_complex_iff {h : ℕ} (ζ : ℂ) :
   · rintro ⟨i, hi, hc, h⟩; exact ⟨i, ⟨hi, hc⟩, h⟩
   · rintro ⟨i, ⟨hi, hc⟩, h⟩; exact ⟨i, hi, hc, h⟩
 
-/-- The complex roots of `Φ_h` are simple, also for `h = 0`, where there are none. -/
+/-- The complex roots of $`\Phi_h` are simple, also for $`h = 0`, where there are none. -/
 theorem nodup_roots_cyclotomic_complex (h : ℕ) : (cyclotomic h ℂ).roots.Nodup := by
   rcases eq_or_ne h 0 with rfl | hh
   · simp

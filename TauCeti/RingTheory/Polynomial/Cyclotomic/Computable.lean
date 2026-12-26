@@ -9,29 +9,34 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import Mathlib.Data.List.Nodup
 public import Mathlib.Data.List.TakeWhile
 public import TauCeti.Algebra.Polynomial.Coeff.List
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic polynomials, computably
 
-Mathlib defines `Polynomial.cyclotomic n R` through the primitive `n`-th roots of unity in `ℂ`,
-so nothing about it evaluates: `Polynomial` is a `Finsupp` and `cyclotomic` is `noncomputable`.
-This file computes the coefficients of `Φ_n` over `ℤ` instead, and proves that the computation is
-right.
+Mathlib defines {name}`Polynomial.cyclotomic` applied to $`n` and $`R` through the primitive $`n`-th
+roots of unity in $`\mathbb{C}`, so nothing about it evaluates: {name}`Polynomial` is a
+{name}`Finsupp` and {name (full := Polynomial.cyclotomic)}`cyclotomic` is noncomputable. This file
+computes the coefficients of $`\Phi_n` over $`\mathbb{Z}` instead, and proves that the computation
+is right.
 
-The algorithm is the defining recursion `∏_{d ∣ n} Φ_d = X ^ n - 1` read as a division: starting
-from the coefficients of `X ^ n - 1`, divide successively by `Φ_d` for each proper divisor `d` of
-`n`, each of which is monic and already computed, and what is left is `Φ_n`.  The divisions are
-the synthetic division of `TauCeti.Polynomial.divByMonicList`; the recursion is made structural by
-passing a fuel argument, so that `TauCeti.cyclotomicCoeffs` reduces in the kernel, as the closing
-examples check.
+The algorithm is the defining recursion $`\prod_{d \mid n} \Phi_d = X^n - 1` read as a division:
+starting from the coefficients of $`X^n - 1`, divide successively by $`\Phi_d` for each proper
+divisor $`d` of $`n`, each of which is monic and already computed, and what is left is $`\Phi_n`.
+The divisions are the synthetic division of {name}`TauCeti.Polynomial.divByMonicList`; the recursion
+is made structural by passing a fuel argument, so that {forward}`TauCeti.cyclotomicCoeffs` reduces
+in the kernel, as the closing examples check.
 
-`TauCeti.cyclotomicCoeffs_eq_coeffList` identifies the computed list with Mathlib's
-`Polynomial.coeffList` of `Polynomial.cyclotomic n ℤ`, so it is not merely *a* list of
-coefficients for `Φ_n` but *the* one: leading coefficient first, with no leading zeros.
+{forward}`TauCeti.cyclotomicCoeffs_eq_coeffList` identifies the computed list with Mathlib's
+{name}`Polynomial.coeffList` of {forward_lean}`Polynomial.cyclotomic n ℤ`, so it is not merely _a_
+list of coefficients for $`\Phi_n` but _the_ one: leading coefficient first, with no leading zeros.
 
 This is the arithmetic that the executable Burnside--Dixon--Schneider character-table algorithm
-computes in: the exact cyclotomic integers `ℤ[ζ_e] = ℤ[X]/Φ_e` are coefficient vectors on the
-power basis, and reducing a product modulo `Φ_e` needs the coefficients of `Φ_e` themselves.
+computes in: the exact cyclotomic integers $`\mathbb{Z}[\zeta_e] = \mathbb{Z}[X]/\Phi_e` are
+coefficient vectors on the power basis, and reducing a product modulo $`\Phi_e` needs the
+coefficients of $`\Phi_e` themselves.
 -/
 
 public section
@@ -41,11 +46,11 @@ open TauCeti.Polynomial
 
 namespace TauCeti
 
-/-- The coefficients of `X ^ n - 1`, highest degree first, for `n ≠ 0`. -/
+/-- The coefficients of $`X^n - 1`, highest degree first, for $`n \ne 0`. -/
 @[expose] def xPowSubOneCoeffs (n : ℕ) : List ℤ :=
   (1 :: List.replicate (n - 1) 0) ++ [-1]
 
-/-- `TauCeti.xPowSubOneCoeffs` lists the coefficients of `X ^ n - 1`. -/
+/-- {name}`TauCeti.xPowSubOneCoeffs` lists the coefficients of $`X^n - 1`. -/
 theorem ofCoeffList_reverse_xPowSubOneCoeffs {n : ℕ} (hn : n ≠ 0) :
     ofCoeffList (xPowSubOneCoeffs n).reverse = X ^ n - 1 := by
   rw [xPowSubOneCoeffs, ofCoeffList_reverse_concat, ofCoeffList_reverse_cons]
@@ -54,11 +59,11 @@ theorem ofCoeffList_reverse_xPowSubOneCoeffs {n : ℕ} (hn : n ≠ 0) :
   rw [← pow_succ, Nat.sub_add_cancel (Nat.one_le_iff_ne_zero.2 hn)]
   simp [sub_eq_add_neg]
 
-/-- The coefficients of the `n`-th cyclotomic polynomial over `ℤ`, computed by dividing `X ^ n - 1`
-successively by the cyclotomic polynomials of the proper divisors of `n`.  The first argument is
-fuel, which makes the recursion structural; `TauCeti.cyclotomicCoeffs` supplies enough of it, and
-is the intended interface.  This recursion cannot be `private`, since the exposed body of
-`TauCeti.cyclotomicCoeffs` mentions it. -/
+/-- The coefficients of the $`n`-th cyclotomic polynomial over $`\mathbb{Z}`, computed by dividing
+$`X^n - 1` successively by the cyclotomic polynomials of the proper divisors of $`n`. The first
+argument is fuel, which makes the recursion structural; {forward}`TauCeti.cyclotomicCoeffs` supplies
+enough of it, and is the intended interface. This recursion cannot be private, since the exposed
+body of {forward}`TauCeti.cyclotomicCoeffs` mentions it. -/
 @[expose] def cyclotomicCoeffsAux : ℕ → ℕ → List ℤ
   | 0, _ => [1]
   | fuel + 1, n =>
@@ -68,13 +73,13 @@ is the intended interface.  This recursion cannot be `private`, since the expose
         (fun l d => divByMonicList (cyclotomicCoeffsAux fuel d).tail l)
         (xPowSubOneCoeffs n)).dropWhile (· == 0)
 
-/-- **The coefficients of the `n`-th cyclotomic polynomial over `ℤ`**, highest degree first, as a
-genuine `def`: `cyclotomicCoeffs 12 = [1, 0, -1, 0, 1]`, the coefficients of `X ^ 4 - X ^ 2 + 1`.
-`TauCeti.cyclotomicCoeffs_eq_coeffList` proves that this is `Polynomial.coeffList` of
-`Polynomial.cyclotomic n ℤ`. -/
+/-- *The coefficients of the {lean}`n`-th cyclotomic polynomial over $`\mathbb{Z}`*, highest degree
+first, as a genuine {lit}`def`: {lean}`cyclotomicCoeffs 12 = [1, 0, -1, 0, 1]`, the coefficients of
+$`X^4 - X^2 + 1`. {forward}`TauCeti.cyclotomicCoeffs_eq_coeffList` proves that this is
+{name}`Polynomial.coeffList` of {lean}`Polynomial.cyclotomic n ℤ`. -/
 @[expose] def cyclotomicCoeffs (n : ℕ) : List ℤ := cyclotomicCoeffsAux n n
 
-/-- The computed coefficient list never starts with a zero: it is either `[1]` or the result of
+/-- The computed coefficient list never starts with a zero: it is either $`[1]` or the result of
 dropping the leading zeros. -/
 private theorem headD_cyclotomicCoeffsAux_ne_zero (fuel n : ℕ)
     (h : cyclotomicCoeffsAux fuel n ≠ []) : (cyclotomicCoeffsAux fuel n).headD 0 ≠ 0 := by
@@ -93,10 +98,10 @@ private theorem headD_cyclotomicCoeffsAux_ne_zero (fuel n : ℕ)
       rw [ite_eq_right hn0] at h ⊢
       exact hdrop _ h
 
-/-- **Dividing out a known family of monic factors.**  If the polynomial of `l` is `A` times the
-product of the cyclotomic polynomials indexed by `L`, then dividing successively by those factors
-leaves `A`.  The factors are supplied as coefficient lists through `f`, in the form
-`TauCeti.Polynomial.divByMonicList` consumes them. -/
+/-- *Dividing out a known family of monic factors.* If the polynomial of {lean}`l` is {lean}`A`
+times the product of the cyclotomic polynomials indexed by {lean}`L`, then dividing successively by
+those factors leaves {lean}`A`. The factors are supplied as coefficient lists through {lean}`f`, in
+the form {name}`TauCeti.Polynomial.divByMonicList` consumes them. -/
 private theorem ofCoeffList_reverse_foldl_divByMonicList (f : ℕ → List ℤ) (A : ℤ[X]) (L : List ℕ)
     (l : List ℤ)
     (hf : ∀ d ∈ L, X ^ (f d).tail.length + ofCoeffList ((f d).tail).reverse = cyclotomic d ℤ)
@@ -110,13 +115,13 @@ private theorem ofCoeffList_reverse_foldl_divByMonicList (f : ℕ → List ℤ) 
       List.map_cons, List.prod_cons, ← mul_assoc, mul_comm A, mul_assoc,
       mul_divByMonic_cancel_left _ (cyclotomic.monic d ℤ)]
 
-/-- The list the recursion folds over is exactly the set of proper divisors of `n`. -/
+/-- The list the recursion folds over is exactly the set of proper divisors of {lean}`n`. -/
 private theorem mem_filter_range_iff_mem_properDivisors {n d : ℕ} :
     d ∈ (List.range n).filter (fun d => n % d == 0) ↔ d ∈ n.properDivisors := by
   simp [List.mem_filter, Nat.mem_properDivisors, Nat.dvd_iff_mod_eq_zero, and_comm]
 
-/-- **The recursion computes the cyclotomic polynomial**, once it is given enough fuel: `n` steps
-suffice for `Φ_n`, since each recursive call is at a proper divisor. -/
+/-- *The recursion computes the cyclotomic polynomial*, once it is given enough fuel: {lean}`n`
+steps suffice for $`\Phi_n`, since each recursive call is at a proper divisor. -/
 private theorem ofCoeffList_reverse_cyclotomicCoeffsAux (fuel : ℕ) :
     ∀ n ≤ fuel, ofCoeffList (cyclotomicCoeffsAux fuel n).reverse = cyclotomic n ℤ := by
   induction fuel with
@@ -151,13 +156,13 @@ private theorem ofCoeffList_reverse_cyclotomicCoeffsAux (fuel : ℕ) :
         ← Polynomial.prod_cyclotomic_eq_X_pow_sub_one (Nat.pos_of_ne_zero hn0) ℤ,
         ← Nat.cons_self_properDivisors hn0, Finset.prod_cons]
 
-/-- **The computed coefficients are the coefficients of the cyclotomic polynomial.** -/
+/-- *The computed coefficients are the coefficients of the cyclotomic polynomial.* -/
 @[simp]
 theorem ofCoeffList_reverse_cyclotomicCoeffs (n : ℕ) :
     ofCoeffList (cyclotomicCoeffs n).reverse = cyclotomic n ℤ :=
   ofCoeffList_reverse_cyclotomicCoeffsAux n n le_rfl
 
-/-- The computed list is nonempty, `Φ_n` being nonzero. -/
+/-- The computed list is nonempty, $`\Phi_n` being nonzero. -/
 theorem cyclotomicCoeffs_ne_nil (n : ℕ) : cyclotomicCoeffs n ≠ [] := by
   intro h
   have := ofCoeffList_reverse_cyclotomicCoeffs n
@@ -168,15 +173,17 @@ theorem cyclotomicCoeffs_ne_nil (n : ℕ) : cyclotomicCoeffs n ≠ [] := by
 theorem headD_cyclotomicCoeffs_ne_zero (n : ℕ) : (cyclotomicCoeffs n).headD 0 ≠ 0 :=
   headD_cyclotomicCoeffsAux_ne_zero n n (cyclotomicCoeffs_ne_nil n)
 
-/-- The computed list starts with the leading coefficient `1` of the cyclotomic polynomial.
+/-- The computed list starts with the leading coefficient $`1` of the cyclotomic polynomial.
 
-This is deliberately not a `simp` lemma: `List.headD_eq_head?_getD` is itself `simp`, so the
-left-hand side is not in simp normal form and the `simpNF` linter rejects the annotation. -/
+This is deliberately not a {tactic}`simp` lemma: {name}`List.headD_eq_head?_getD` is itself
+{tactic}`simp`, so the left-hand side is not in simp normal form and the {lit}`simpNF`
+linter rejects the annotation. -/
 theorem headD_cyclotomicCoeffs (n : ℕ) : (cyclotomicCoeffs n).headD 0 = 1 := by
   rw [← leadingCoeff_ofCoeffList_reverse (Or.inr (headD_cyclotomicCoeffs_ne_zero n)),
     ofCoeffList_reverse_cyclotomicCoeffs, (cyclotomic.monic n ℤ).leadingCoeff]
 
-/-- The computed list has one entry for each coefficient of `Φ_n`, whose degree is `φ n`. -/
+/-- The computed list has one entry for each coefficient of $`\Phi_n`, whose degree is $`\varphi n`.
+-/
 @[simp]
 theorem length_cyclotomicCoeffs (n : ℕ) : (cyclotomicCoeffs n).length = n.totient + 1 := by
   have h := natDegree_ofCoeffList_reverse (Or.inr (headD_cyclotomicCoeffs_ne_zero n))
@@ -184,27 +191,29 @@ theorem length_cyclotomicCoeffs (n : ℕ) : (cyclotomicCoeffs n).length = n.toti
   have : (cyclotomicCoeffs n).length ≠ 0 := by simpa using cyclotomicCoeffs_ne_nil n
   omega
 
-/-- **`TauCeti.cyclotomicCoeffs n` is the coefficient list of `Polynomial.cyclotomic n ℤ`**: the
-computation returns the canonical list, leading coefficient first and with no leading zeros.
+/-- *{lean}`TauCeti.cyclotomicCoeffs n` is the coefficient list of
+{lean}`Polynomial.cyclotomic n ℤ`*: the computation returns the canonical list, leading coefficient
+first and with no leading zeros.
 
-This is deliberately not a `simp` lemma: it would rewrite `cyclotomicCoeffs` away, and then
-`TauCeti.length_cyclotomicCoeffs` — which does normalize the vector size, and is `simp` — has a
-left-hand side that is no longer in simp normal form, which the `simpNF` linter rejects. -/
+This is deliberately not a {tactic}`simp` lemma: it would rewrite {name}`cyclotomicCoeffs` away, and
+then {name}`TauCeti.length_cyclotomicCoeffs` — which does normalize the vector size, and is
+{tactic}`simp` — has a left-hand side that is no longer in simp normal form, which the {lit}`simpNF`
+linter rejects. -/
 theorem cyclotomicCoeffs_eq_coeffList (n : ℕ) :
     cyclotomicCoeffs n = (cyclotomic n ℤ).coeffList := by
   rw [← ofCoeffList_reverse_cyclotomicCoeffs n,
     coeffList_ofCoeffList_reverse fun h => headD_cyclotomicCoeffs_ne_zero n (by simp [h])]
 
-/-- **Reduction modulo `Φ_e`**, on coefficient lists: the residue of the polynomial with
-coefficient list `l`, returned as its `φ e` coordinates on the power basis
-`ζ ^ (φ e - 1), …, ζ, 1` of `ℤ[ζ_e] = ℤ[X]/Φ_e`, highest power first.  This is the reduction step
-of multiplication in the exact cyclotomic integers. -/
+/-- *Reduction modulo $`\Phi_e`*, on coefficient lists: the residue of the polynomial with
+coefficient list {lean}`l`, returned as its $`\varphi e` coordinates on the power basis
+$`\zeta^{\varphi e - 1}, \ldots, \zeta, 1` of $`\mathbb{Z}[\zeta_e] = \mathbb{Z}[X]/\Phi_e`, highest
+power first. This is the reduction step of multiplication in the exact cyclotomic integers. -/
 @[expose] def modByCyclotomic (e : ℕ) (l : List ℤ) : List ℤ :=
   modByMonicList (cyclotomicCoeffs e).tail l
 
-/-- The computed list, presented as `TauCeti.Polynomial.divByMonicList` and
-`TauCeti.Polynomial.modByMonicList` consume a monic divisor: `Φ_e` is `X ^ φ e` plus the polynomial
-of the remaining coefficients. -/
+/-- The computed list, presented as {name}`TauCeti.Polynomial.divByMonicList` and
+{name}`TauCeti.Polynomial.modByMonicList` consume a monic divisor: $`\Phi_e` is $`X^{\varphi} e`
+plus the polynomial of the remaining coefficients. -/
 theorem X_pow_add_ofCoeffList_reverse_tail_cyclotomicCoeffs (e : ℕ) :
     X ^ (cyclotomicCoeffs e).tail.length + ofCoeffList ((cyclotomicCoeffs e).tail).reverse
       = cyclotomic e ℤ := by
@@ -212,24 +221,24 @@ theorem X_pow_add_ofCoeffList_reverse_tail_cyclotomicCoeffs (e : ℕ) :
     (ofCoeffList_reverse_cyclotomicCoeffs e ▸ cyclotomic.monic e ℤ),
     ofCoeffList_reverse_cyclotomicCoeffs]
 
-/-- **Reduction modulo `Φ_e` is computed correctly**: it is Mathlib's `%ₘ` by
-`Polynomial.cyclotomic e ℤ`. -/
+/-- *Reduction modulo $`\Phi_e` is computed correctly*: it is Mathlib's
+{lean}`(· %ₘ · : ℤ[X] → ℤ[X] → ℤ[X])` by {lean}`Polynomial.cyclotomic e ℤ`. -/
 @[simp]
 theorem ofCoeffList_reverse_modByCyclotomic (e : ℕ) (l : List ℤ) :
     ofCoeffList (modByCyclotomic e l).reverse = ofCoeffList l.reverse %ₘ cyclotomic e ℤ := by
   rw [modByCyclotomic, ofCoeffList_reverse_modByMonicList,
     X_pow_add_ofCoeffList_reverse_tail_cyclotomicCoeffs]
 
-/-- A residue modulo `Φ_e` is a vector of `φ e` coordinates, one for each element of the power
-basis of `ℤ[ζ_e]`. -/
+/-- A residue modulo $`\Phi_e` is a vector of $`\varphi e` coordinates, one for each element of the
+power basis of $`\mathbb{Z}[\zeta_e]`. -/
 @[simp]
 theorem length_modByCyclotomic (e : ℕ) (l : List ℤ) :
     (modByCyclotomic e l).length = e.totient := by
   rw [modByCyclotomic, length_modByMonicList, List.length_tail, length_cyclotomicCoeffs]
   omega
 
-/-! The computation evaluates in the kernel; `Φ₁ = X - 1`, `Φ₄ = X² + 1`, `Φ₆ = X² - X + 1` and
-`Φ₁₂ = X⁴ - X² + 1`, and `ζ₅ ^ 5 = 1`. -/
+/-! The computation evaluates in the kernel; $`\Phi_1 = X - 1`, $`\Phi_4 = X^2 + 1`,
+$`\Phi_6 = X^2 - X + 1` and $`\Phi_{12} = X^4 - X^2 + 1`, and $`\zeta_5^5 = 1`. -/
 
 example : cyclotomicCoeffs 1 = [1, -1] := by decide
 

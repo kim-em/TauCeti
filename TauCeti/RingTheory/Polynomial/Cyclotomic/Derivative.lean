@@ -10,42 +10,52 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.Algebra.Polynomial.Derivative
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Reflect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Cyclotomic derivatives at roots of unity
 
 Palindromicity determines how the derivative of a cyclotomic polynomial changes when the
 primitive root at which it is evaluated is inverted
-(`IsPrimitiveRoot.eval_derivative_cyclotomic_inv_mul_pow`).
+({forward}`IsPrimitiveRoot.eval_derivative_cyclotomic_inv_mul_pow`).
 
-At any root `ζ` of `Φₙ` in a commutative ring `R`, differentiating
-`X ^ n - 1 = Φₙ * ∏_{d ∣ n, d < n} Φ_d` shows that `Φₙ′(ζ)` divides `n` in `R` with explicit
-integral cofactor `ζ * ∏_{d ∈ n.properDivisors} Φ_d(ζ)`
-(`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`,
-`Polynomial.IsRoot.eval_derivative_cyclotomic_dvd`), without needing any domain, characteristic,
-or different-ideal hypotheses. For a prime-power order `p ^ (k + 1)` the cofactor is
-`(ζ ^ p ^ k - 1) * ζ` (`Polynomial.IsRoot.eval_derivative_cyclotomic_prime_pow_mul`).
+At any root $`\zeta` of $`\Phi_n` in a commutative ring $`R`, differentiating
+$`X^n - 1 = \Phi_n \cdot \prod_{d \mid n, d < n} \Phi_d` shows that $`\Phi_n'(\zeta)` divides $`n`
+in $`R` with explicit integral cofactor
+$`\zeta \cdot \prod_{d \in \operatorname{properDivisors}(n)} \Phi_d(\zeta)`
+({forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`,
+{forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_dvd`), without needing any domain,
+characteristic, or different-ideal hypotheses. For a prime-power order $`p^{k + 1}` the cofactor is
+$`(\zeta^{p^k} - 1) \cdot \zeta`
+({forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_prime_pow_mul`).
 
 ## Main results
 
-* `IsPrimitiveRoot.eval_derivative_cyclotomic_inv_mul_pow`: relation between `Φₙ′(ζ⁻¹)` and
-  `Φₙ′(ζ)` for a primitive `n`-th root of unity (`n > 2`).
-* `Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`: at a root `ζ` of `Φₙ`,
-  `Φₙ′(ζ) * (ζ * ∏ d ∈ n.properDivisors, Φ_d(ζ)) = n`.
-* `Polynomial.IsRoot.eval_derivative_cyclotomic_dvd`: at a root `ζ` of `Φₙ`, `Φₙ′(ζ) ∣ n`.
-* `Polynomial.IsRoot.eval_derivative_cyclotomic_prime_pow_mul`: for a prime `p` and a root `ζ`
-  of `Φ_{p^(k+1)}`, `Φ_{p^(k+1)}′(ζ) * ((ζ ^ p ^ k - 1) * ζ) = p ^ (k + 1)`.
+* {forward}`IsPrimitiveRoot.eval_derivative_cyclotomic_inv_mul_pow`: relation between
+  $`\Phi_n'(\zeta^{-1})` and $`\Phi_n'(\zeta)` for a primitive $`n`-th root of unity ($`n > 2`).
+* {forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`: at a root $`\zeta` of $`\Phi_n`,
+  $`\Phi_n'(\zeta) \cdot \left(\zeta \cdot \prod_{d \in \operatorname{properDivisors}(n)} \Phi_d(\zeta)\right) = n`.
+* {forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_dvd`: at a root $`\zeta` of $`\Phi_n`,
+  $`\Phi_n'(\zeta) \mid n`.
+* {forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_prime_pow_mul`: for a prime $`p` and a root
+  $`\zeta` of $`\Phi_{p^{k+1}}`,
+  $`\Phi_{p^{k+1}}'(\zeta) \cdot ((\zeta^{p^k} - 1) \cdot \zeta) = p^{k + 1}`.
 
 ## Provenance
 
-`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod` and
-`Polynomial.IsRoot.eval_derivative_cyclotomic_dvd` are due to `sqrt-of-2` (Apache 2.0 license).
-The divisibility target and differentiation argument
-are adapted from `New.Parameters.relDifferent_spec` and
-`New.Parameters.eval_derivative_cyclotomic_dvd_q₁` in
-`grh/src/New/Derivatives/Field/PrimeDecomposition.lean` of lsernau/grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead1`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-using Mathlib's `Polynomial.eq_cyclotomic_iff` for the explicit cofactor.
+{forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod` and
+{forward}`Polynomial.IsRoot.eval_derivative_cyclotomic_dvd` are due to
+[sqrt-of-2](https://github.com/sqrt-of-2) (Apache 2.0 license). The divisibility target and
+differentiation argument are adapted from the source's relative-different specification lemma and
+the source's lemma that the derivative of the cyclotomic polynomial at the root divides $`q_1` in
+[grh/src/New/Derivatives/Field/PrimeDecomposition.lean][PrimeDecomposition] of lsernau/grh-lean
+(https://github.com/lsernau/grh-lean, commit [72fead1][grhlean-72fead1], Apache 2.0, Copyright 2026
+Anthropic, PBC), using Mathlib's {name}`Polynomial.eq_cyclotomic_iff` for the explicit cofactor.
+
+[PrimeDecomposition]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/New/Derivatives/Field/PrimeDecomposition.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -54,8 +64,8 @@ open Polynomial
 
 namespace IsPrimitiveRoot
 
-/-- For an order `n > 2`, the derivative of `Φₙ` at the inverse primitive root is minus the
-original derivative times the inverse of `ζ ^ (φ(n) - 2)`. -/
+/-- For an order $`n > 2`, the derivative of $`\Phi_n` at the inverse primitive root is minus the
+original derivative times the inverse of $`\zeta^{\varphi(n) - 2}`. -/
 theorem eval_derivative_cyclotomic_inv_mul_pow {R : Type*} [CommRing R] [IsDomain R]
     {n : ℕ} {ζ : Rˣ} (hζ : IsPrimitiveRoot (ζ : R) n) (hn : 2 < n) :
     (cyclotomic n R).derivative.eval (↑ζ⁻¹ : R) * (ζ : R) ^ (n.totient - 2) =
@@ -78,8 +88,9 @@ namespace Polynomial.IsRoot
 
 variable {R : Type*} [CommRing R] {n : ℕ} {ζ : R}
 
-/-- At a root of `Φₙ`, the product of `Φₙ′(ζ)`, `ζ`, and `Φ_d(ζ)` over the proper divisors
-`d` of `n` is `n`. This holds even in residue characteristic dividing `n`. -/
+/-- At a root of $`\Phi_n`, the product of $`\Phi_n'(\zeta)`, {lean}`ζ`, and $`\Phi_d(\zeta)` over
+the proper divisors $`d` of {lean}`n` is {lean}`n`. This holds even in residue characteristic
+dividing {lean}`n`. -/
 theorem eval_derivative_cyclotomic_mul_prod (hζ : (cyclotomic n R).IsRoot ζ) :
     (cyclotomic n R).derivative.eval ζ *
       (ζ * ∏ d ∈ n.properDivisors, (cyclotomic d R).eval ζ) = (n : R) := by
@@ -99,14 +110,14 @@ theorem eval_derivative_cyclotomic_mul_prod (hζ : (cyclotomic n R).IsRoot ζ) :
     _ = (n : R) * ζ ^ n := by rw [hder, mul_assoc, ← pow_succ, Nat.sub_add_cancel hn]
     _ = n := by simp [hpow]
 
-/-- The value of `Φₙ′` at a root of `Φₙ` divides the level in the coefficient ring. -/
+/-- The value of $`\Phi_n'` at a root of $`\Phi_n` divides the level in the coefficient ring. -/
 theorem eval_derivative_cyclotomic_dvd (hζ : (cyclotomic n R).IsRoot ζ) :
     (cyclotomic n R).derivative.eval ζ ∣ (n : R) :=
   ⟨_, hζ.eval_derivative_cyclotomic_mul_prod.symm⟩
 
-/-- At a root `ζ` of `Φ_{p^(k+1)}` for a prime `p`, the product of `Φ_{p^(k+1)}′(ζ)` with
-`ζ ^ p ^ k - 1` and `ζ` is `p ^ (k + 1)`. This is the prime-power case of
-`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`. -/
+/-- At a root {lean}`ζ` of $`\Phi_{p^{k+1}}` for a prime {lean}`p`, the product of
+$`\Phi_{p^{k+1}}'(\zeta)` with $`\zeta^{p^k} - 1` and {lean}`ζ` is $`p^{k + 1}`. This is the
+prime-power case of {name}`Polynomial.IsRoot.eval_derivative_cyclotomic_mul_prod`. -/
 theorem eval_derivative_cyclotomic_prime_pow_mul {p k : ℕ} [hp : Fact p.Prime]
     (hζ : (cyclotomic (p ^ (k + 1)) R).IsRoot ζ) :
     (cyclotomic (p ^ (k + 1)) R).derivative.eval ζ * ((ζ ^ p ^ k - 1) * ζ) =

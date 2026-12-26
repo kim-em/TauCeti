@@ -7,51 +7,56 @@ module
 
 public import TauCeti.RingTheory.Almost.BasicSetup
 public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.RootIdeal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The almost setup of a perfectoid Tate ring
 
-Let `R` be a Huber ring admitting a pseudouniformiser with compatible `p`-power roots, for
-instance a perfectoid Tate ring (`TauCeti.Perfectoid.PseudoUniformizerRoots.nonempty`). Then the
-ideal `R°°` of topologically nilpotent elements of `R°` is the root ideal of any such system of
-roots, by
-`TauCeti.Perfectoid.PseudoUniformizerRoots.topologicallyNilpotentIdeal_eq_span_range_rootPB`, so
-it is idempotent and flat, and `(R°, R°°)` is a basic setup for almost mathematics.
-The same holds for `(R⁺, R°°)` with `R⁺` any ring of integral elements, the ideal now being the
-topologically nilpotent elements of `R⁺`. This is the setup in which almost-vanishing statements
-about a perfectoid Tate ring, such as the almost acyclicity of `O⁺` on affinoid perfectoid
-spaces, are made.
+Let $`R` be a Huber ring admitting a pseudouniformiser with compatible $`p`-power roots, for
+instance a perfectoid Tate ring
+({name (scope := "TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence")}`TauCeti.Perfectoid.PseudoUniformizerRoots.nonempty`).
+Then the ideal $`R^{\circ\circ}` of topologically nilpotent elements of $`R^\circ` is the root ideal
+of any such system of roots, by
+{name}`TauCeti.Perfectoid.PseudoUniformizerRoots.topologicallyNilpotentIdeal_eq_span_range_rootPB`,
+so it is idempotent and flat, and $`(R^\circ, R^{\circ\circ})` is a basic setup for almost
+mathematics. The same holds for $`(R^+, R^{\circ\circ})` with $`R^+` any ring of integral elements,
+the ideal now being the topologically nilpotent elements of $`R^+`. This is the setup in which
+almost-vanishing statements about a perfectoid Tate ring, such as the almost acyclicity of $`O^+` on
+affinoid perfectoid spaces, are made.
 
-An `R°`-module is almost zero for this setup exactly when it is killed by every
-pseudouniformiser of `R` lying in `R°`, or, equivalently, by every root `ϖ ^ (1 / p ^ n)` of one
-fixed pseudouniformiser `ϖ` with compatible `p`-power roots. The setup itself does not depend on
-any choice of `ϖ`.
+An $`R^\circ`-module is almost zero for this setup exactly when it is killed by every
+pseudouniformiser of $`R` lying in $`R^\circ`, or, equivalently, by every root $`\varpi^{1 / p^n}`
+of one fixed pseudouniformiser $`\varpi` with compatible $`p`-power roots. The setup itself does not
+depend on any choice of $`\varpi`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.almostSetup`: the basic setup `(R°, R°°)`.
-* `TauCeti.Perfectoid.almostSetupPlus`: the basic setup `(R⁺, R°° ∩ R⁺)` for a ring of integral
-  elements `R⁺`; its ideal consists of the topologically nilpotent elements of `R⁺`.
+* {forward}`TauCeti.Perfectoid.almostSetup`: the basic setup $`(R^\circ, R^{\circ\circ})`.
+* {forward}`TauCeti.Perfectoid.almostSetupPlus`: the basic setup $`(R^+, R^{\circ\circ} \cap R^+)`
+  for a ring of integral elements $`R^+`; its ideal consists of the topologically nilpotent elements
+  of $`R^+`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.almostSetup_isAlmostZero_iff`: an `R°`-module is almost zero iff every
-  pseudouniformiser in `R°` kills it.
-* `TauCeti.Perfectoid.almostSetup_isAlmostZero_iff_rootPB`: an `R°`-module is almost zero iff
-  every root `ϖ ^ (1 / p ^ n)` kills it.
-* `TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_iff`: an `R⁺`-module is almost zero iff every
-  pseudouniformiser in `R⁺` kills it.
-* `TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_powerBounded_quotient`: `R° ⧸ R⁺` is almost zero
-  for `(R⁺, R°°)`.
-* `TauCeti.Perfectoid.almostSetupPlus_isAlmostIso_algebraLinearMap`: `R⁺ → R°` is an almost
-  isomorphism for `(R⁺, R°°)`.
+* {forward}`TauCeti.Perfectoid.almostSetup_isAlmostZero_iff`: an $`R^\circ`-module is almost zero
+  iff every pseudouniformiser in $`R^\circ` kills it.
+* {forward}`TauCeti.Perfectoid.almostSetup_isAlmostZero_iff_rootPB`: an $`R^\circ`-module is almost
+  zero iff every root $`\varpi^{1 / p^n}` kills it.
+* {forward}`TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_iff`: an $`R^+`-module is almost zero
+  iff every pseudouniformiser in $`R^+` kills it.
+* {forward}`TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_powerBounded_quotient`: $`R^\circ / R^+`
+  is almost zero for $`(R^+, R^{\circ\circ})`.
+* {forward}`TauCeti.Perfectoid.almostSetupPlus_isAlmostIso_algebraLinearMap`: $`R^+ \to R^\circ` is
+  an almost isomorphism for $`(R^+, R^{\circ\circ})`.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, §3, Definition 3.21 and Example 3.22.
-* P. Scholze, *Perfectoid spaces*, §4, Lemma 4.2 and Definition 4.3.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, §4.1, Example 4.1.3.
-* O. Gabber, L. Ramero, *Almost ring theory*, §2.1.
+* P. Scholze, _Étale cohomology of diamonds_, §3, Definition 3.21 and Example 3.22.
+* P. Scholze, _Perfectoid spaces_, §4, Lemma 4.2 and Definition 4.3.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, §4.1, Example 4.1.3.
+* O. Gabber, L. Ramero, _Almost ring theory_, §2.1.
 -/
 
 public section
@@ -67,10 +72,11 @@ section PowerBounded
 
 variable [IsHuberRing R]
 
-/-- **The almost setup `(R°, R°°)`** of a Huber ring `R` admitting a pseudouniformiser with
-compatible `p`-power roots, for instance of a perfectoid Tate ring: the ideal `R°°` of
-topologically nilpotent elements of `R°` is idempotent and `R°° ⊗[R°] R°°` is flat. The setup
-depends only on `R`, not on a choice of roots. -/
+/-- *The almost setup $`(R^\circ, R^{\circ\circ})`* of a Huber ring {lean}`R` admitting a
+pseudouniformiser with compatible {lean}`p`-power roots, for instance of a perfectoid Tate ring: the
+ideal $`R^{\circ\circ}` of topologically nilpotent elements of $`R^\circ` is idempotent and
+$`R^{\circ\circ} \otimes_{R^\circ} R^{\circ\circ}` is flat. The setup depends only on {lean}`R`, not
+on a choice of roots. -/
 noncomputable def almostSetup : BasicSetup (powerBoundedSubring R) where
   ideal := topologicallyNilpotentIdeal R
   isIdempotentElem :=
@@ -89,8 +95,9 @@ theorem almostSetup_ideal : (almostSetup p R).ideal = topologicallyNilpotentIdea
 
 variable {p R}
 
-/-- An `R°`-module is almost zero for `(R°, R°°)` iff it is killed by every root
-`ϖ ^ (1 / p ^ n)` of one pseudouniformiser `ϖ` with compatible `p`-power roots. -/
+/-- An $`R^\circ`-module is almost zero for $`(R^\circ, R^{\circ\circ})` iff it is killed by every
+root $`\varpi^{1 / p^n}` of one pseudouniformiser {lean}`ϖ` with compatible {lean}`p`-power roots.
+-/
 theorem almostSetup_isAlmostZero_iff_rootPB (ϖ : PseudoUniformizerRoots p R) {M : Type*}
     [AddCommGroup M] [Module (powerBoundedSubring R) M] :
     (almostSetup p R).IsAlmostZero M ↔ ∀ (n : ℕ) (x : M), ϖ.rootPB n • x = 0 := by
@@ -99,8 +106,8 @@ theorem almostSetup_isAlmostZero_iff_rootPB (ϖ : PseudoUniformizerRoots p R) {M
     ← Module.isTorsionBySet_iff_is_torsion_by_span]
   exact ⟨fun h n x ↦ @h x ⟨_, n, rfl⟩, by rintro h x ⟨_, n, rfl⟩; exact h n x⟩
 
-/-- An `R°`-module is almost zero for `(R°, R°°)` iff it is killed by every pseudouniformiser of
-`R` lying in `R°`. -/
+/-- An $`R^\circ`-module is almost zero for $`(R^\circ, R^{\circ\circ})` iff it is killed by every
+pseudouniformiser of {lean}`R` lying in $`R^\circ`. -/
 theorem almostSetup_isAlmostZero_iff {M : Type*} [AddCommGroup M]
     [Module (powerBoundedSubring R) M] :
     (almostSetup p R).IsAlmostZero M ↔
@@ -119,10 +126,10 @@ section Plus
 
 variable {Rplus : Subring R} (h : IsRingOfIntegralElements Rplus)
 
-/-- **The almost setup `(R⁺, R°°)`** of a ring of integral elements `R⁺` in a ring `R` admitting
-a pseudouniformiser with compatible `p`-power roots: the ideal of topologically nilpotent elements
-of `R⁺`, which is `R°°` since `R°° ⊆ R⁺`, is idempotent and its tensor square over `R⁺` is
-flat. -/
+/-- *The almost setup $`(R^+, R^{\circ\circ})`* of a ring of integral elements $`R^+` in a ring
+{lean}`R` admitting a pseudouniformiser with compatible {lean}`p`-power roots: the ideal of
+topologically nilpotent elements of $`R^+`, which is $`R^{\circ\circ}` since
+$`R^{\circ\circ} \subseteq R^+`, is idempotent and its tensor square over $`R^+` is flat. -/
 noncomputable def almostSetupPlus : BasicSetup Rplus where
   ideal := (topologicallyNilpotentIdeal R).comap (Rplus.inclusion h.le_powerBoundedSubring)
   isIdempotentElem :=
@@ -135,14 +142,15 @@ noncomputable def almostSetupPlus : BasicSetup Rplus where
       (ϖ.isPseudoUniformizer_coeffMonoidHom_rootsIn h 0)
     inferInstance
 
-/-- The ideal of `(R⁺, R°°)` is the pullback of `R°°` along the inclusion `R⁺ ⊆ R°`. -/
+/-- The ideal of $`(R^+, R^{\circ\circ})` is the pullback of $`R^{\circ\circ}` along the inclusion
+$`R^+ \subseteq R^\circ`. -/
 theorem almostSetupPlus_ideal :
     (almostSetupPlus p R h).ideal =
       (topologicallyNilpotentIdeal R).comap (Rplus.inclusion h.le_powerBoundedSubring) :=
   (rfl)
 
-/-- The ideal of `(R⁺, R°°)` consists of the elements of `R⁺` that are topologically nilpotent
-in `R`. -/
+/-- The ideal of $`(R^+, R^{\circ\circ})` consists of the elements of $`R^+` that are topologically
+nilpotent in {lean}`R`. -/
 @[simp]
 theorem mem_almostSetupPlus_ideal {x : Rplus} :
     x ∈ (almostSetupPlus p R h).ideal ↔ IsTopologicallyNilpotent (x : R) := by
@@ -151,8 +159,8 @@ theorem mem_almostSetupPlus_ideal {x : Rplus} :
 
 variable {p R}
 
-/-- An `R⁺`-module is almost zero for `(R⁺, R°°)` iff it is killed by every pseudouniformiser of
-`R` lying in `R⁺`. -/
+/-- An $`R^+`-module is almost zero for $`(R^+, R^{\circ\circ})` iff it is killed by every
+pseudouniformiser of {lean}`R` lying in $`R^+`. -/
 theorem almostSetupPlus_isAlmostZero_iff {M : Type*} [AddCommGroup M] [Module Rplus M] :
     (almostSetupPlus p R h).IsAlmostZero M ↔
       ∀ ϖ : Rplus, IsPseudoUniformizer (ϖ : R) → ∀ x : M, ϖ • x = 0 := by
@@ -166,8 +174,8 @@ theorem almostSetupPlus_isAlmostZero_iff {M : Type*} [AddCommGroup M] [Module Rp
   rintro x ⟨_, n, rfl⟩
   exact hM _ (ϖ.isPseudoUniformizer_coeffMonoidHom_rootsIn h n) x
 
-/-- For any ring of integral elements `R⁺` of `R`, the `R⁺`-module quotient `R° ⧸ R⁺` is almost
-zero for `(R⁺, R°°)`. -/
+/-- For any ring of integral elements $`R^+` of {lean}`R`, the $`R^+`-module quotient
+$`R^\circ / R^+` is almost zero for $`(R^+, R^{\circ\circ})`. -/
 theorem almostSetupPlus_isAlmostZero_powerBounded_quotient
     [Algebra Rplus (powerBoundedSubring R)] [IsScalarTower Rplus (powerBoundedSubring R) R] :
     (almostSetupPlus p R h).IsAlmostZero
@@ -188,8 +196,8 @@ theorem almostSetupPlus_isAlmostZero_powerBounded_quotient
   dsimp only [Algebra.linearMap_apply]
   rw [hcoe, Algebra.smul_def, Subring.coe_mul, hcoe]
 
-/-- For any ring of integral elements `R⁺` of `R`, the inclusion `R⁺ →ₗ[R⁺] R°` is an almost
-isomorphism for `(R⁺, R°°)`. -/
+/-- For any ring of integral elements $`R^+` of {lean}`R`, the inclusion $`R^+ \to R^\circ`, as an
+$`R^+`-linear map, is an almost isomorphism for $`(R^+, R^{\circ\circ})`. -/
 theorem almostSetupPlus_isAlmostIso_algebraLinearMap
     [Algebra Rplus (powerBoundedSubring R)] [IsScalarTower Rplus (powerBoundedSubring R) R] :
     (almostSetupPlus p R h).IsAlmostIso (Algebra.linearMap Rplus (powerBoundedSubring R)) := by

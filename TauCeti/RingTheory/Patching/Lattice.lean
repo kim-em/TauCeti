@@ -7,46 +7,53 @@ module
 
 public import TauCeti.Algebra.Module.ProjectiveLattice
 public import TauCeti.RingTheory.Patching.BeauvilleLaszlo
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glueing lattices along a glueing pair
 
-Let `(A → A', f)` be a glueing pair (`TauCeti.GlueingPair`), `K` a localization of `A` away from
-`f` and `K'` the localization of `A'` at the image of the powers of `f`, with `A' → K'` injective.
-This file proves the Beauville–Laszlo theorem for lattices: base change along `A → A'`
-(`TauCeti.ProjectiveLattice.baseChange`) is a bijection
+Let $`(A \to A', f)` be a glueing pair ({name}`TauCeti.GlueingPair`), $`K` a localization of $`A`
+away from $`f` and $`K'` the localization of $`A'` at the image of the powers of $`f`, with
+$`A' \to K'` injective. This file proves the Beauville–Laszlo theorem for lattices: base change
+along $`A \to A'` ({name}`TauCeti.ProjectiveLattice.baseChange`) is a bijection
 
-`TauCeti.GlueingPair.latticeEquiv :`
-`ProjectiveLattice A K (ι → K) ≃ ProjectiveLattice A' K' (ι → K')`
+{forward}`TauCeti.GlueingPair.latticeEquiv` :
+$`\operatorname{ProjectiveLattice}(A, K, \iota \to K) \simeq \operatorname{ProjectiveLattice}(A', K', \iota \to K')`
 
-from the finite projective `A`-lattices in `K^ι` to the finite projective `A'`-lattices in `K'^ι`,
-for every finite type `ι`.
+from the finite projective $`A`-lattices in $`K^{\iota}` to the finite projective $`A'`-lattices in
+$`K'^{\iota}`, for every finite type $`\iota`.
 
-The inverse sends a lattice `Λ` to `Λ ∩ K^ι`, the vectors of `K^ι` whose image lies in `Λ`. This
-is the module of sections of the patching datum formed by `Λ`, the free module `K^ι` and their
-identification over `K'`. It is finite projective over `A` by
-`TauCeti.GlueingPair.finite_sections` and `TauCeti.GlueingPair.projective_sections`, and the
-comparison maps of the Beauville–Laszlo theorem (`TauCeti.GlueingPair.bijective_compareLeft`,
-`TauCeti.PatchingData.bijective_compareRight`) show that it spans `K^ι` and that its base change
-is `Λ`. Conversely, a lattice over `A` is recovered from its base change by exactness of its
-patching sequence (`TauCeti.ExactSquare.exact_patchingDiagonal_patchingDifference`).
+The inverse sends a lattice $`\Lambda` to $`\Lambda \cap K^{\iota}`, the vectors of $`K^{\iota}`
+whose image lies in $`\Lambda`. This is the module of sections of the patching datum formed by
+$`\Lambda`, the free module $`K^{\iota}` and their identification over $`K'`. It is finite
+projective over $`A` by {name}`TauCeti.GlueingPair.finite_sections` and
+{name}`TauCeti.GlueingPair.projective_sections`, and the comparison maps of the Beauville–Laszlo
+theorem ({name}`TauCeti.GlueingPair.bijective_compareLeft`,
+{name}`TauCeti.PatchingData.bijective_compareRight`) show that it spans $`K^{\iota}` and that its
+base change is $`\Lambda`. Conversely, a lattice over $`A` is recovered from its base change by
+exactness of its patching sequence
+({name}`TauCeti.ExactSquare.exact_patchingDiagonal_patchingDifference`).
 
 The bijection sends the standard lattice to the standard lattice and commutes with the action of
-`GL ι K` through its image in `GL ι K'`.
+$`\operatorname{GL} \iota K` through its image in $`\operatorname{GL} \iota K'`.
 
 ## Main declarations
 
-* `TauCeti.GlueingPair.latticeEquiv`: base change from lattices over `A` to lattices over `A'` is
-  a bijection.
-* `TauCeti.GlueingPair.mem_latticeEquiv_symm_apply`: the inverse is the intersection with `K^ι`.
-* `TauCeti.GlueingPair.latticeEquiv_standard`, `TauCeti.GlueingPair.latticeEquiv_GL_smul`:
-  compatibility with the standard lattice and the action of the general linear group.
+* {forward}`TauCeti.GlueingPair.latticeEquiv`: base change from lattices over $`A` to lattices over
+  $`A'` is a bijection.
+* {forward}`TauCeti.GlueingPair.mem_latticeEquiv_symm_apply`: the inverse is the intersection with
+  $`K^{\iota}`.
+* {forward}`TauCeti.GlueingPair.latticeEquiv_standard`,
+  {forward}`TauCeti.GlueingPair.latticeEquiv_GL_smul`: compatibility with the standard lattice and
+  the action of the general linear group.
 
 ## References
 
-* A. Beauville, Y. Laszlo, *Un lemme de descente*, C. R. Acad. Sci. Paris Sér. I Math. 320
+* A. Beauville, Y. Laszlo, _Un lemme de descente_, C. R. Acad. Sci. Paris Sér. I Math. 320
   (1995), 335–340.
-* X. Zhu, *An introduction to affine Grassmannians and the geometric Satake equivalence*, §1.1
+* X. Zhu, _An introduction to affine Grassmannians and the geometric Satake equivalence_, §1.1
   and Lemma 1.1.5.
 * [The Stacks Project, Section 15.92](https://stacks.math.columbia.edu/tag/0BNI),
   Theorem 15.92.16.
@@ -67,16 +74,16 @@ open ProjectiveLattice
 variable {A A' K K' : Type u} [CommRing A] [CommRing A'] [CommRing K] [CommRing K']
   [Algebra A A'] [Algebra A' K']
 
-/-- `K'` is the localization of `A'` away from the image of `f`, the form of the hypothesis that
-the Beauville–Laszlo theorem asks for. -/
+/-- {lean}`K'` is the localization of {lean}`A'` away from the image of {lean}`f`, the form of the
+hypothesis that the Beauville–Laszlo theorem asks for. -/
 private theorem isLocalization_away_algebraMap (f : A)
     [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K'] :
     IsLocalization.Away (algebraMap A A' f) K' := by
   rw [IsLocalization.Away, ← Algebra.algebraMapSubmonoid_powers]
   infer_instance
 
-/-- `K'^ι` is the localization of a lattice `Λ` over `A'` away from the image of `f`: the
-inclusion `Λ → K'^ι` is a base change to `K'`. -/
+/-- $`K'^{\iota}` is the localization of a lattice {lean}`Λ` over {lean}`A'` away from the image of
+{lean}`f`: the inclusion $`\Lambda \to K'^{\iota}` is a base change to {lean}`K'`. -/
 private theorem isBaseChange_subtype {ι : Type*} (f : A)
     [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K']
     (Λ : ProjectiveLattice A' K' (ι → K')) : IsBaseChange K' Λ.toSubmodule.subtype :=
@@ -91,7 +98,7 @@ section Inverse
 variable {ι : Type v}
 
 variable (A K) in
-/-- The vectors of `K^ι` whose image in `K'^ι` lies in the lattice `Λ`. -/
+/-- The vectors of $`K^{\iota}` whose image in $`K'^{\iota}` lies in the lattice {lean}`Λ`. -/
 private noncomputable def latticePart (Λ : ProjectiveLattice A' K' (ι → K')) :
     Submodule A (ι → K) :=
   (Λ.toSubmodule.restrictScalars A).comap
@@ -107,14 +114,15 @@ section Patching
 
 /-! ### The patching datum of a lattice
 
-For `ι` in the universe of `A`, a lattice `Λ` over `A'` and the free module `K^ι` form a patching
-datum over the square of `(A → A', f)`, whose sections are `latticePart A K Λ`. -/
+For $`\iota` in the universe of $`A`, a lattice $`\Lambda` over $`A'` and the free module
+$`K^{\iota}` form a patching datum over the square of $`(A \to A', f)`, whose sections are
+$`\operatorname{latticePart}(A, K, \Lambda)`. -/
 
 variable {ι : Type u} [Finite ι]
 
 variable (K) in
-/-- The patching datum of a lattice `Λ`: the `A'`-module `Λ`, the `K`-module `K^ι` and the
-identification of both over `K'` with `K'^ι`. -/
+/-- The patching datum of a lattice {lean}`Λ`: the {lean}`A'`-module {lean}`Λ`, the {lean}`K`-module
+$`K^{\iota}` and the identification of both over {lean}`K'` with $`K'^{\iota}`. -/
 private noncomputable abbrev patchingDatum (f : A)
     [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K']
     (Λ : ProjectiveLattice A' K' (ι → K')) : PatchingData A A' K K' where
@@ -134,7 +142,8 @@ private theorem mem_sections_patchingDatum {Λ : ProjectiveLattice A' K' (ι →
   -- The two sides differ by the subtype coercion of `Λ`, which is `Submodule.subtype`.
   rfl
 
-/-- The sections of the patching datum of `Λ` are the vectors of `K^ι` whose image lies in `Λ`. -/
+/-- The sections of the patching datum of {lean}`Λ` are the vectors of $`K^{\iota}` whose image lies
+in {lean}`Λ`. -/
 private noncomputable def sectionsEquiv (Λ : ProjectiveLattice A' K' (ι → K')) :
     (patchingDatum K f Λ).sections ≃ₗ[A] latticePart A K Λ where
   toFun s := ⟨s.val.2,
@@ -150,8 +159,8 @@ private noncomputable def sectionsEquiv (Λ : ProjectiveLattice A' K' (ι → K'
 variable [IsLocalization.Away f K] (h : GlueingPair A' f)
 include h
 
-/-- The sections of the patching datum of a lattice are finite projective over `A` and span
-`K^ι`. -/
+/-- The sections of the patching datum of a lattice are finite projective over {lean}`A` and span
+$`K^{\iota}`. -/
 private theorem latticePart_isLattice (Λ : ProjectiveLattice A' K' (ι → K')) :
     Module.Finite A (latticePart A K Λ) ∧ Module.Projective A (latticePart A K Λ) ∧
       Submodule.span K (latticePart A K Λ : Set (ι → K)) = ⊤ := by
@@ -168,7 +177,8 @@ private theorem latticePart_isLattice (Λ : ProjectiveLattice A' K' (ι → K'))
     rw [PatchingData.compareRight_tmul]
     exact Submodule.smul_mem _ b (Submodule.subset_span (sectionsEquiv (f := f) Λ s).property)
 
-/-- The base change of the sections of the patching datum of `Λ` along `A → A'` is `Λ`. -/
+/-- The base change of the sections of the patching datum of {lean}`Λ` along $`A \to A'` is
+{lean}`Λ`. -/
 private theorem span_image_latticePart (Λ : ProjectiveLattice A' K' (ι → K')) :
     Submodule.span A' ((Algebra.linearMap K K').compLeft ι '' latticePart A K Λ) =
       Λ.toSubmodule := by
@@ -194,12 +204,12 @@ section Reindex
 
 /-! ### Reindexing
 
-The patching datum needs the index type in the universe of `A`; a general finite index type is
+The patching datum needs the index type in the universe of $`A`; a general finite index type is
 reindexed by a finite type of that universe. -/
 
 variable {ι κ : Type*}
 
-/-- Reindexing commutes with taking the vectors of `K^ι` in a lattice. -/
+/-- Reindexing commutes with taking the vectors of $`K^{\iota}` in a lattice. -/
 private theorem latticePart_map_funCongrLeft (e : κ ≃ ι) (Λ : ProjectiveLattice A' K' (ι → K')) :
     latticePart A K (Λ.map (LinearEquiv.funCongrLeft K' K' e)) =
       (latticePart A K Λ).map
@@ -214,7 +224,8 @@ variable {f : A} [IsLocalization.Away f K]
   [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K'] (h : GlueingPair A' f)
 include h
 
-/-- Every lattice over `A'` has the vectors of `K^ι` in it as a lattice over `A`. -/
+/-- Every lattice over {lean}`A'` has the vectors of $`K^{\iota}` in it as a lattice over {lean}`A`.
+-/
 private theorem exists_toSubmodule_eq_latticePart [Finite ι]
     (Λ : ProjectiveLattice A' K' (ι → K')) :
     ∃ L : ProjectiveLattice A K (ι → K), L.toSubmodule = latticePart A K Λ := by
@@ -239,8 +250,8 @@ section BaseChangeMap
 
 variable {ι : Type v}
 
-/-- A scalar extension `A' ⊗ L → K'^ι` of a lattice over `A`, followed by the extension to `K'`,
-is the scalar extension to `K'`. -/
+/-- A scalar extension $`A' \otimes L \to K'^{\iota}` of a lattice over {lean}`A`, followed by the
+extension to {lean}`K'`, is the scalar extension to {lean}`K'`. -/
 private theorem baseChangeMap_rTensor_left (L : ProjectiveLattice A K (ι → K))
     (a : A' ⊗[A] L.toSubmodule) :
     L.baseChangeMap (B' := K') ((Algebra.linearMap K K').compLeft ι)
@@ -252,7 +263,7 @@ private theorem baseChangeMap_rTensor_left (L : ProjectiveLattice A K (ι → K)
     simp only [LinearMap.rTensor_tmul, baseChangeMap_tmul, AlgHom.toLinearMap_apply,
       IsScalarTower.coe_toAlgHom', algebraMap_smul]
 
-/-- The same for the scalar extension to `K`, which is the inclusion of `L`. -/
+/-- The same for the scalar extension to {lean}`K`, which is the inclusion of {lean}`L`. -/
 private theorem baseChangeMap_rTensor_right (L : ProjectiveLattice A K (ι → K))
     (b : K ⊗[A] L.toSubmodule) :
     L.baseChangeMap (B' := K') ((Algebra.linearMap K K').compLeft ι)
@@ -273,7 +284,7 @@ variable {ι : Type v} [Finite ι] {f : A} [IsLocalization.Away f K]
   [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K'] (h : GlueingPair A' f)
 include h
 
-/-- The lattice over `A` of the vectors of `K^ι` whose image lies in `Λ`. -/
+/-- The lattice over {lean}`A` of the vectors of $`K^{\iota}` whose image lies in {lean}`Λ`. -/
 private noncomputable def ofLattice (Λ : ProjectiveLattice A' K' (ι → K')) :
     ProjectiveLattice A K (ι → K) where
   toSubmodule := latticePart A K Λ
@@ -281,7 +292,7 @@ private noncomputable def ofLattice (Λ : ProjectiveLattice A' K' (ι → K')) :
   projective := (exists_toSubmodule_eq_latticePart h Λ).elim fun L hL ↦ hL ▸ L.projective
   span_eq_top := (exists_toSubmodule_eq_latticePart h Λ).elim fun L hL ↦ hL ▸ L.span_eq_top
 
-/-- Reindexing commutes with `ofLattice`. -/
+/-- Reindexing commutes with {name}`ofLattice`. -/
 private theorem ofLattice_map_funCongrLeft {κ : Type*} [Finite κ] (e : κ ≃ ι)
     (Λ : ProjectiveLattice A' K' (ι → K')) :
     ofLattice (K := K) h (Λ.map (LinearEquiv.funCongrLeft K' K' e)) =
@@ -292,7 +303,7 @@ private theorem ofLattice_map_funCongrLeft {κ : Type*} [Finite κ] (e : κ ≃ 
 
 variable [FaithfulSMul A' K']
 
-/-- The base change of `ofLattice h Λ` along `A → A'` is `Λ`. -/
+/-- The base change of {lean}`ofLattice (K := K) h Λ` along $`A \to A'` is {lean}`Λ`. -/
 private theorem baseChange_ofLattice (Λ : ProjectiveLattice A' K' (ι → K')) :
     (ofLattice (K := K) h Λ).baseChange A' (Submonoid.powers f)
       (.finitePow ι (.linearMap K K')) = Λ := by
@@ -308,7 +319,8 @@ private theorem baseChange_ofLattice (Λ : ProjectiveLattice A' K' (ι → K')) 
     (LinearEquiv.funCongrLeft K K e) E (fun _ ↦ rfl)] at hE
   simpa only [← map_trans, LinearEquiv.self_trans_symm, map_refl] using congr(map E.symm $hE)
 
-/-- A lattice over `A` is recovered from its base change to `A'` as the vectors of `K^ι` in it. -/
+/-- A lattice over {lean}`A` is recovered from its base change to {lean}`A'` as the vectors of
+$`K^{\iota}` in it. -/
 private theorem latticePart_baseChange (L : ProjectiveLattice A K (ι → K)) :
     latticePart A K (L.baseChange A' (Submonoid.powers f) (.finitePow ι (.linearMap K K'))) =
       L.toSubmodule := by
@@ -341,11 +353,11 @@ private theorem latticePart_baseChange (L : ProjectiveLattice A K (ι → K)) :
   exact l.property
 
 variable (K K' ι) in
-/-- **The Beauville–Laszlo theorem for lattices.** For a glueing pair `(A → A', f)`, base change
-along `A → A'` is a bijection from the finite projective `A`-lattices in `K^ι` to the finite
-projective `A'`-lattices in `K'^ι`, where `K` and `K'` are the localizations away from `f`. Its
-inverse sends `Λ` to the vectors of `K^ι` whose image lies in `Λ`
-(`TauCeti.GlueingPair.mem_latticeEquiv_symm_apply`). -/
+/-- *The Beauville–Laszlo theorem for lattices.* For a glueing pair $`(A \to A', f)`, base change
+along $`A \to A'` is a bijection from the finite projective {lean}`A`-lattices in $`K^{\iota}` to
+the finite projective {lean}`A'`-lattices in $`K'^{\iota}`, where {lean}`K` and {lean}`K'` are the
+localizations away from {lean}`f`. Its inverse sends $`\Lambda` to the vectors of $`K^{\iota}` whose
+image lies in $`\Lambda` ({forward}`TauCeti.GlueingPair.mem_latticeEquiv_symm_apply`). -/
 noncomputable def latticeEquiv :
     ProjectiveLattice A K (ι → K) ≃ ProjectiveLattice A' K' (ι → K') where
   toFun L := L.baseChange A' (Submonoid.powers f) (.finitePow ι (.linearMap K K'))
@@ -353,14 +365,14 @@ noncomputable def latticeEquiv :
   left_inv L := toSubmodule_injective (latticePart_baseChange h L)
   right_inv := baseChange_ofLattice h
 
-/-- The Beauville–Laszlo bijection for lattices is base change along `A → A'`. -/
+/-- The Beauville–Laszlo bijection for lattices is base change along $`A \to A'`. -/
 theorem latticeEquiv_apply (L : ProjectiveLattice A K (ι → K)) :
     h.latticeEquiv K K' ι L =
       L.baseChange A' (Submonoid.powers f) (.finitePow ι (.linearMap K K')) :=
   (rfl)
 
-/-- The inverse of the Beauville–Laszlo bijection for lattices sends a lattice `Λ` to the vectors
-of `K^ι` whose image in `K'^ι` lies in `Λ`. -/
+/-- The inverse of the Beauville–Laszlo bijection for lattices sends a lattice {lean}`Λ` to the
+vectors of $`K^{\iota}` whose image in $`K'^{\iota}` lies in {lean}`Λ`. -/
 @[simp]
 theorem mem_latticeEquiv_symm_apply {Λ : ProjectiveLattice A' K' (ι → K')} {v : ι → K} :
     v ∈ (h.latticeEquiv K K' ι).symm Λ ↔ (fun i ↦ algebraMap K K' (v i)) ∈ Λ :=
@@ -368,8 +380,8 @@ theorem mem_latticeEquiv_symm_apply {Λ : ProjectiveLattice A' K' (ι → K')} {
 
 variable (K K' ι) [FaithfulSMul A K]
 
-/-- The Beauville–Laszlo bijection for lattices sends the standard lattice `A^ι` to the standard
-lattice `A'^ι`. -/
+/-- The Beauville–Laszlo bijection for lattices sends the standard lattice $`A^{\iota}` to the
+standard lattice $`A'^{\iota}`. -/
 @[simp]
 theorem latticeEquiv_standard : h.latticeEquiv K K' ι (standard A K ι) = standard A' K' ι :=
   baseChange_standard _ ι
@@ -390,8 +402,8 @@ open Matrix
 variable {ι : Type v} [Fintype ι] [DecidableEq ι] {f : A} [IsLocalization.Away f K]
   [IsLocalization (Algebra.algebraMapSubmonoid A' (Submonoid.powers f)) K'] [FaithfulSMul A' K']
 
-/-- The Beauville–Laszlo bijection for lattices commutes with the action of `GL ι K`, which acts
-on lattices over `A'` through its image in `GL ι K'`. -/
+/-- The Beauville–Laszlo bijection for lattices commutes with the action of {lean}`GL ι K`, which
+acts on lattices over {lean}`A'` through its image in {lean}`GL ι K'`. -/
 theorem latticeEquiv_GL_smul (h : GlueingPair A' f) (g : GL ι K)
     (L : ProjectiveLattice A K (ι → K)) :
     h.latticeEquiv K K' ι (g • L) =

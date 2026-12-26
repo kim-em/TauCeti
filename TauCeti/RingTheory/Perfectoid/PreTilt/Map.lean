@@ -14,64 +14,76 @@ public import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
 import Mathlib.Algebra.Ring.GeomSum
 import Mathlib.RingTheory.Ideal.Span
 import TauCeti.RingTheory.AdicCompletion.Pi
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Functoriality of the tilt, the sharp map and Fontaine's map
 
-A ring homomorphism `f : A →+* B` sends `p A` into `p B`, so it induces a ring homomorphism
-`ModP.map p f : A ⧸ p → B ⧸ p` and, coordinatewise on compatible systems of `p`-th roots, a ring
-homomorphism of tilts `PreTilt.map p f : A♭ → B♭`. When `A` and `B` are `p`-adically complete,
-the sharp map `x ↦ x♯` (Mathlib's `PreTilt.untilt`) and Fontaine's map
-`θ : W(A♭) → A` (Mathlib's `WittVector.fontaineTheta`) are natural in `f`:
+A ring homomorphism $`f` from $`A` to $`B` sends $`pA` into $`pB`, so it induces a ring homomorphism
+{forward}`ModP.map` $`p` $`f`, a map $`A / p \to B / p` and, coordinatewise on compatible systems of
+$`p`-th roots, a ring homomorphism of tilts {forward}`PreTilt.map` $`p` $`f`, a map
+$`A^\flat \to B^\flat`. When $`A` and $`B` are $`p`-adically complete, the sharp map
+$`x \mapsto x^\sharp` (Mathlib's {name}`PreTilt.untilt`) and Fontaine's map
+$`\theta : W(A^\flat) \to A` (Mathlib's {name}`WittVector.fontaineTheta`) are natural in $`f`:
 
-* `f (x♯) = (PreTilt.map p f x)♯`;
-* `f (θ_A w) = θ_B (W(PreTilt.map p f) w)`.
+* $`f(x^\sharp) = (\operatorname{PreTilt.map}(p, f)(x))^\sharp`;
+* $`f(\theta_A(w)) = \theta_B(W(\operatorname{PreTilt.map}(p, f))(w))`.
 
-The first identity is the case `I = (p)` of the naturality of the Teichmüller map
-(`Perfection.teichmuller₀_map`): `x♯` is the `p`-adic limit of the `p ^ n`-th powers of lifts of
-the coordinates of `x`, and `f` preserves these congruences. The second follows from the first,
-since a ring homomorphism out of `W(A♭)` into a `p`-adically separated ring is determined by its
-values on Teichmüller representatives (`WittVector.ringHom_ext_teichmuller`), and
-`θ [x] = x♯`.
+The first identity is the case $`I = (p)` of the naturality of the Teichmüller map
+({name}`Perfection.teichmuller₀_map`): $`x^\sharp` is the $`p`-adic limit of the $`p^n`-th powers of
+lifts of the coordinates of $`x`, and $`f` preserves these congruences. The second follows from the
+first, since a ring homomorphism out of $`W(A^\flat)` into a $`p`-adically separated ring is
+determined by its values on Teichmüller representatives
+({name}`WittVector.ringHom_ext_teichmuller`), and $`\theta([x]) = x^\sharp`.
 
 These identities let constructions on tilts (products, quotients, base change) be compared with
 the corresponding constructions on the rings themselves.
 
 ## Main definitions
 
-* `ModP.map p f : ModP A p →+* ModP B p`: reduction modulo `p` of a ring homomorphism.
-* `PreTilt.map p f : PreTilt A p →+* PreTilt B p`: the induced homomorphism of tilts.
-* `PreTilt.mapEquiv p e : PreTilt A p ≃+* PreTilt B p`: the induced isomorphism of tilts, for a
-  ring isomorphism `e`.
-* `PreTilt.constOfIdempotent p he : PreTilt R p`: the constant-sequence lift of an idempotent
-  `e : R` to the tilt.
-* `PreTilt.mapAlgHom hS hS' h`: for an `R`-algebra homomorphism `h : S → S'`, its tilt
-  `h♭` as an `R♭`-algebra homomorphism `S♭ → S'♭`.
-* `WittVector.mapTiltAlgHom hS hS' h`: for an `R`-algebra homomorphism `h : S → S'`, the
-  Witt vectors `W(h♭)` of its tilt as a `W(R♭)`-algebra homomorphism `W(S♭) → W(S'♭)`.
-* `WittVector.fontaineThetaAlgHom hR hS`: for `p`-adically complete `R` and an
-  `R`-algebra `S`, Fontaine's map `θ_S` as a `W(R♭)`-algebra homomorphism `W(S♭) → S`.
+* {forward}`ModP.map` $`p` $`f`, a ring homomorphism from {name}`ModP` $`A` $`p` to {name}`ModP`
+  $`B` $`p`: reduction modulo $`p` of a ring homomorphism.
+* {forward}`PreTilt.map` $`p` $`f`, a ring homomorphism from {name}`PreTilt` $`A` $`p` to
+  {name}`PreTilt` $`B` $`p`: the induced homomorphism of tilts.
+* {forward}`PreTilt.mapEquiv` $`p` $`e`, a ring isomorphism from {name}`PreTilt` $`A` $`p` to
+  {name}`PreTilt` $`B` $`p`: the induced isomorphism of tilts, for a ring isomorphism $`e`.
+* {forward}`PreTilt.constOfIdempotent` $`p` $`he`, an element of {name}`PreTilt` $`R` $`p`: the
+  constant-sequence lift of an idempotent $`e : R` to the tilt.
+* {forward}`PreTilt.mapAlgHom` $`hS` $`hS'` $`h`: for an $`R`-algebra homomorphism $`h : S \to S'`,
+  its tilt $`h^\flat` as an $`R^\flat`-algebra homomorphism $`S^\flat \to {S'}^\flat`.
+* {forward}`WittVector.mapTiltAlgHom` $`hS` $`hS'` $`h`: for an $`R`-algebra homomorphism
+  $`h : S \to S'`, the Witt vectors $`W(h^\flat)` of its tilt as a $`W(R^\flat)`-algebra
+  homomorphism $`W(S^\flat) \to W({S'}^\flat)`.
+* {forward}`WittVector.fontaineThetaAlgHom` $`hR` $`hS`: for $`p`-adically complete $`R` and an
+  $`R`-algebra $`S`, Fontaine's map $`\theta_S` as a $`W(R^\flat)`-algebra homomorphism
+  $`W(S^\flat) \to S`.
 
 ## Main results
 
-* `PreTilt.coeff_map`: the coordinates of `PreTilt.map p f x` are the reductions of those of `x`.
-* `PreTilt.map_id`, `PreTilt.map_comp`: functoriality.
-* `PreTilt.untilt_natural`: naturality of the sharp map, `(PreTilt.map p f x)♯ = f (x♯)`.
-* `PreTilt.apply_untilt_eq_of_map_eq`: for `f : A →+* C` and `g : B →+* C` with `C` only
-  `p`-adically Hausdorff, elements of `A♭` and `B♭` with the same image in `C♭` have sharps with the
-  same image in `C`.
-* `WittVector.theta_natural`: naturality of Fontaine's map.
-* `WittVector.map_mapEquiv_ker_fontaineTheta`: a ring isomorphism `e : A ≃+* B` induces an
-  isomorphism `W(A♭) ≃+* W(B♭)` carrying `ker θ_A` onto `ker θ_B`.
-* `PreTilt.map_eq_map_iff`: if `θ_A` is surjective, ring homomorphisms `A → B` with the same tilt
-  are equal.
-* `PreTilt.map_constOfIdempotent`, `PreTilt.map_constOfIdempotent_eq_zero_iff`: functoriality and
-  kernel characterization for constant idempotent lifts.
+* {forward}`PreTilt.coeff_map`: the coordinates of {forward}`PreTilt.map` $`p` $`f` $`x` are the
+  reductions of those of $`x`.
+* {forward}`PreTilt.map_id`, {forward}`PreTilt.map_comp`: functoriality.
+* {forward}`PreTilt.untilt_natural`: naturality of the sharp map,
+  $`(\operatorname{PreTilt.map}(p, f)(x))^\sharp = f(x^\sharp)`.
+* {forward}`PreTilt.apply_untilt_eq_of_map_eq`: for $`f`, a ring homomorphism from $`A` to $`C`, and
+  $`g`, a ring homomorphism from $`B` to $`C`, with $`C` only $`p`-adically Hausdorff, elements of
+  $`A^\flat` and $`B^\flat` with the same image in $`C^\flat` have sharps with the same image in
+  $`C`.
+* {forward}`WittVector.theta_natural`: naturality of Fontaine's map.
+* {forward}`WittVector.map_mapEquiv_ker_fontaineTheta`: a ring isomorphism $`e : A \simeq_{+*} B`
+  induces an isomorphism $`W(A^\flat) \simeq_{+*} W(B^\flat)` carrying $`\ker \theta_A` onto
+  $`\ker \theta_B`.
+* {forward}`PreTilt.map_eq_map_iff`: if $`\theta_A` is surjective, ring homomorphisms $`A \to B`
+  with the same tilt are equal.
+* {forward}`PreTilt.map_constOfIdempotent`, {forward}`PreTilt.map_constOfIdempotent_eq_zero_iff`:
+  functoriality and kernel characterization for constant idempotent lifts.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.2.
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.1.1.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.2.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.1.1.
 -/
 
 public section
@@ -84,8 +96,8 @@ namespace ModP
 
 variable (p : ℕ)
 
-/-- The reduction modulo `p` of a ring homomorphism `f : A →+* B`, as a ring homomorphism
-`A ⧸ p → B ⧸ p`; it is well defined because `f` maps `p A` into `p B`. -/
+/-- The reduction modulo {lean}`p` of a ring homomorphism {lean}`f : A →+* B`, as a ring
+homomorphism $`A / p \to B / p`; it is well defined because {lean}`f` maps $`pA` into $`pB`. -/
 noncomputable def map (f : A →+* B) : ModP A p →+* ModP B p :=
   quotientMap _ f <| span_le.mpr <| Set.singleton_subset_iff.mpr <| by
     rw [SetLike.mem_coe, mem_comap, map_natCast]
@@ -110,8 +122,10 @@ namespace PreTilt
 variable (p : ℕ) [Fact p.Prime] [Fact ¬IsUnit (p : A)] [Fact ¬IsUnit (p : B)]
   [Fact ¬IsUnit (p : C)]
 
-/-- The ring homomorphism of tilts `A♭ → B♭` induced by a ring homomorphism `f : A →+* B`: it
-reduces every coordinate of a compatible system of `p`-th roots in `A ⧸ p` along `f`. -/
+/-- The ring homomorphism of tilts $`A^\flat \to B^\flat` induced by a ring homomorphism
+{lean}`f : A →+* B`: it reduces every coordinate of a compatible system of {lean}`p`-th roots in
+$`A / p` along {lean}`f`.
+-/
 noncomputable def map (f : A →+* B) : PreTilt A p →+* PreTilt B p :=
   Perfection.map p (ModP.map p f)
 
@@ -135,8 +149,9 @@ theorem map_comp (g : B →+* C) (f : A →+* B) :
   RingHom.ext fun x ↦ ext fun n ↦ by simp [ModP.map_comp]
 
 variable (p) in
-/-- The ring isomorphism of tilts `A♭ ≃+* B♭` induced by a ring isomorphism `e : A ≃+* B`: it is
-`PreTilt.map p e`, with inverse `PreTilt.map p e.symm`. -/
+/-- The ring isomorphism of tilts $`A^\flat \simeq_{+*} B^\flat` induced by a ring isomorphism
+{lean}`e : A ≃+* B`: it is {lean}`PreTilt.map p (e : A →+* B)`, with inverse
+{lean}`PreTilt.map p (e.symm : B →+* A)`. -/
 noncomputable def mapEquiv (e : A ≃+* B) : PreTilt A p ≃+* PreTilt B p :=
   .ofRingHom (map p e) (map p e.symm)
     (by rw [← map_comp, RingEquiv.comp_symm, map_id])
@@ -155,8 +170,9 @@ theorem mapEquiv_apply (e : A ≃+* B) (x : PreTilt A p) : mapEquiv p e x = map 
 theorem mapEquiv_symm (e : A ≃+* B) : (mapEquiv p e).symm = mapEquiv p e.symm :=
   (rfl)
 
-/-- **Naturality of the sharp map**: for `p`-adically complete `A` and `B`, a ring homomorphism
-`f : A →+* B` satisfies `(PreTilt.map p f x)♯ = f (x♯)`. -/
+/-- *Naturality of the sharp map*: for {lean}`p`-adically complete {lean}`A` and {lean}`B`, a ring
+homomorphism {lean}`f : A →+* B` satisfies
+{lean}`(PreTilt.map p f x).untilt = f x.untilt`. -/
 @[simp]
 theorem untilt_natural [IsAdicComplete (span {(p : A)}) A] [IsAdicComplete (span {(p : B)}) B]
     (f : A →+* B) (x : PreTilt A p) : (map p f x).untilt = f x.untilt := by
@@ -168,9 +184,10 @@ theorem untilt_natural [IsAdicComplete (span {(p : A)}) A] [IsAdicComplete (span
     simp [ModP.map]
   · rw [← Ideal.map_le_iff_le_comap, Ideal.map_span, Set.image_singleton, map_natCast]
 
-/-- Let `f : A →+* C` and `g : B →+* C` be ring homomorphisms out of `p`-adically complete rings
-into a `p`-adically Hausdorff ring `C`, which need not be complete. If `u ∈ A♭` and `v ∈ B♭` have
-the same image in `C♭`, then `f (u♯) = g (v♯)`. -/
+/-- Let {lean}`f : A →+* C` and {lean}`g : B →+* C` be ring homomorphisms out of {lean}`p`-adically
+complete rings into a {lean}`p`-adically Hausdorff ring {lean}`C`, which need not be complete. If
+$`u \in A^\flat` and $`v \in B^\flat` have the same image in $`C^\flat`, then
+$`f(u^\sharp) = g(v^\sharp)`. -/
 theorem apply_untilt_eq_of_map_eq [IsAdicComplete (span {(p : A)}) A]
     [IsAdicComplete (span {(p : B)}) B] [IsHausdorff (span {(p : C)}) C] {f : A →+* C}
     {g : B →+* C} {u : PreTilt A p} {v : PreTilt B p} (h : map p f u = map p g v) :
@@ -195,22 +212,26 @@ namespace WittVector
 variable {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : A)] [Fact ¬IsUnit (p : B)]
   [IsAdicComplete (span {(p : A)}) A] [IsAdicComplete (span {(p : B)}) B]
 
-/-- **Naturality of Fontaine's map**: for `p`-adically complete `A` and `B` and a ring
-homomorphism `f : A →+* B`, `θ_B ∘ W(PreTilt.map p f) = f ∘ θ_A`. -/
+/-- *Naturality of Fontaine's map*: for {lean}`p`-adically complete {lean}`A` and {lean}`B` and a
+ring homomorphism {lean}`f : A →+* B`,
+{lean}`(fontaineTheta B p).comp (WittVector.map (PreTilt.map p f)) = f.comp (fontaineTheta A p)`.
+-/
 theorem theta_natural_comp (f : A →+* B) :
     (fontaineTheta B p).comp (map (PreTilt.map p f)) = f.comp (fontaineTheta A p) :=
   ringHom_ext_teichmuller fun x ↦ by
     simp [map_teichmuller, fontaineTheta_teichmuller]
 
-/-- **Naturality of Fontaine's map**, elementwise: `θ_B (W(PreTilt.map p f) w) = f (θ_A w)`. -/
+/-- *Naturality of Fontaine's map*, elementwise:
+{lean}`fontaineTheta B p (WittVector.map (PreTilt.map p f) w) = f (fontaineTheta A p w)`. -/
 @[simp]
 theorem theta_natural (f : A →+* B) (w : WittVector p (PreTilt A p)) :
     fontaineTheta B p (map (PreTilt.map p f) w) = f (fontaineTheta A p w) :=
   congr($(theta_natural_comp f) w)
 
-/-- **A ring isomorphism carries the kernel of Fontaine's map onto the kernel of Fontaine's map.**
-For `p`-adically complete `A` and `B` and `e : A ≃+* B`, the isomorphism `W(A♭) ≃+* W(B♭)` induced
-by `e` carries `ker θ_A` onto `ker θ_B`, by naturality of `θ`. -/
+/-- *A ring isomorphism carries the kernel of Fontaine's map onto the kernel of Fontaine's map.* For
+{lean}`p`-adically complete {lean}`A` and {lean}`B` and {lean}`e : A ≃+* B`, the isomorphism
+$`W(A^\flat) \simeq_{+*} W(B^\flat)` induced by {lean}`e` carries $`\ker \theta_A` onto
+$`\ker \theta_B`, by naturality of $`\theta`. -/
 theorem map_mapEquiv_ker_fontaineTheta (e : A ≃+* B) :
     (RingHom.ker (fontaineTheta A p)).map
       (mapEquiv (p := p) (PreTilt.mapEquiv p e) : WittVector p (PreTilt A p) →+* _) =
@@ -226,9 +247,9 @@ namespace PreTilt
 variable {p : ℕ} [Fact p.Prime] [Fact ¬IsUnit (p : A)] [Fact ¬IsUnit (p : B)]
   [IsAdicComplete (span {(p : A)}) A] [IsAdicComplete (span {(p : B)}) B]
 
-/-- **Tilting is faithful on rings with surjective Fontaine map.** If `θ_A` is surjective, for
-instance if `A` is integral perfectoid, two ring homomorphisms `A → B` with the same tilt are
-equal. -/
+/-- *Tilting is faithful on rings with surjective Fontaine map.* If $`\theta_A` is surjective, for
+instance if {lean}`A` is integral perfectoid, two ring homomorphisms $`A \to B` with the same tilt
+are equal. -/
 theorem map_eq_map_iff (hθ : Function.Surjective (WittVector.fontaineTheta A p))
     {h₁ h₂ : A →+* B} : map p h₁ = map p h₂ ↔ h₁ = h₂ := by
   refine ⟨fun h ↦ (RingHom.cancel_right hθ).mp ?_, fun h ↦ h ▸ rfl⟩
@@ -238,14 +259,16 @@ end PreTilt
 
 /-! ### Over a base
 
-Let `R → S` and `R → S'` be ring homomorphisms. Regarding `S♭` and `S'♭` as `R♭`-algebras through
-the tilts of the structure maps, the tilt of an `R`-algebra homomorphism `h : S → S'` is an
-`R♭`-algebra homomorphism `h♭ : S♭ → S'♭`. Similarly, regard `W(S♭)` and `W(S'♭)` as
-`W(R♭)`-algebras through the Witt vectors of the tilts of the structure maps. Then the Witt vectors
-of the tilt of an `R`-algebra homomorphism `h : S → S'` form a `W(R♭)`-algebra homomorphism
-`W(h♭) : W(S♭) → W(S'♭)`. If moreover `R` and `S` are `p`-adically complete, `R` is regarded as a
-`W(R♭)`-algebra through `θ_R`, and `S` through `R`, then naturality of Fontaine's map makes `θ_S`
-a `W(R♭)`-algebra homomorphism. -/
+Let $`R \to S` and $`R \to S'` be ring homomorphisms. Regarding $`S^\flat` and $`{S'}^\flat` as
+$`R^\flat`-algebras through the tilts of the structure maps, the tilt of an $`R`-algebra
+homomorphism $`h : S \to S'` is an $`R^\flat`-algebra homomorphism
+$`h^\flat : S^\flat \to {S'}^\flat`. Similarly, regard $`W(S^\flat)` and $`W({S'}^\flat)` as
+$`W(R^\flat)`-algebras through the Witt vectors of the tilts of the structure maps. Then the Witt
+vectors of the tilt of an $`R`-algebra homomorphism $`h : S \to S'` form a $`W(R^\flat)`-algebra
+homomorphism $`W(h^\flat) : W(S^\flat) \to W({S'}^\flat)`. If moreover $`R` and $`S` are
+$`p`-adically complete, $`R` is regarded as a $`W(R^\flat)`-algebra through $`\theta_R`, and $`S`
+through $`R`, then naturality of Fontaine's map makes $`\theta_S` a $`W(R^\flat)`-algebra
+homomorphism. -/
 
 namespace PreTilt
 
@@ -255,9 +278,9 @@ variable {p : ℕ} [Fact p.Prime] {R S S' S'' : Type*} [CommRing R] [CommRing S]
   [Algebra (PreTilt R p) (PreTilt S p)] [Algebra (PreTilt R p) (PreTilt S' p)]
   [Algebra (PreTilt R p) (PreTilt S'' p)]
 
-/-- The tilt `h♭ : S♭ → S'♭` of an `R`-algebra homomorphism `h : S → S'`, as an
-`R♭`-algebra homomorphism, where `S♭` and `S'♭` are `R♭`-algebras through the tilts of the
-structure maps. -/
+/-- The tilt $`h^\flat : S^\flat \to {S'}^\flat` of an {lean}`R`-algebra homomorphism
+$`h : S \to S'`, as an $`R^\flat`-algebra homomorphism, where $`S^\flat` and $`{S'}^\flat` are
+$`R^\flat`-algebras through the tilts of the structure maps. -/
 noncomputable def mapAlgHom
     (hS : algebraMap (PreTilt R p) (PreTilt S p) = PreTilt.map p (algebraMap R S))
     (hS' : algebraMap (PreTilt R p) (PreTilt S' p) = PreTilt.map p (algebraMap R S'))
@@ -271,7 +294,7 @@ noncomputable def mapAlgHom
     -- `h♭ ∘ (R → S)♭ = (h ∘ (R → S))♭ = (R → S')♭`.
     rw [hS, hS', ← RingHom.comp_apply, ← PreTilt.map_comp, AlgHom.comp_algebraMap]
 
-/-- The underlying ring homomorphism of `mapAlgHom hS hS' h` is `h♭`. -/
+/-- The underlying ring homomorphism of {lean}`mapAlgHom hS hS' h` is $`h^\flat`. -/
 @[simp]
 theorem coe_mapAlgHom
     (hS : algebraMap (PreTilt R p) (PreTilt S p) = PreTilt.map p (algebraMap R S))
@@ -280,7 +303,7 @@ theorem coe_mapAlgHom
     (mapAlgHom hS hS' h : PreTilt S p →+* PreTilt S' p) = PreTilt.map p (h : S →+* S') :=
   (rfl)
 
-/-- `mapAlgHom hS hS' h` sends `x` to `h♭ x`. -/
+/-- {lean}`mapAlgHom hS hS' h` sends {lean}`x` to $`h^\flat(x)`. -/
 @[simp]
 theorem mapAlgHom_apply
     (hS : algebraMap (PreTilt R p) (PreTilt S p) = PreTilt.map p (algebraMap R S))
@@ -314,9 +337,10 @@ variable {p : ℕ} [Fact p.Prime] {R S S' : Type*} [CommRing R] [CommRing S] [Co
   [Fact ¬IsUnit (p : R)] [Fact ¬IsUnit (p : S)] [Fact ¬IsUnit (p : S')] [Algebra R S]
   [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p))]
 
-/-- The Witt vectors `W(h♭) : W(S♭) → W(S'♭)` of the tilt of an `R`-algebra homomorphism
-`h : S → S'`, as a `W(R♭)`-algebra homomorphism, where `W(S♭)` and `W(S'♭)` are `W(R♭)`-algebras
-through the Witt vectors of the tilts of the structure maps. -/
+/-- The Witt vectors $`W(h^\flat) : W(S^\flat) \to W({S'}^\flat)` of the tilt of an
+{lean}`R`-algebra homomorphism $`h : S \to S'`, as a $`W(R^\flat)`-algebra homomorphism, where
+$`W(S^\flat)` and $`W({S'}^\flat)` are $`W(R^\flat)`-algebras through the Witt vectors of the tilts
+of the structure maps. -/
 noncomputable def mapTiltAlgHom [Algebra R S']
     [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S' p))]
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -334,7 +358,7 @@ noncomputable def mapTiltAlgHom [Algebra R S']
     rw [hS, hS', ← RingHom.comp_apply, ← _root_.WittVector.map_comp, ← PreTilt.map_comp,
       AlgHom.comp_algebraMap]
 
-/-- The underlying ring homomorphism of `mapTiltAlgHom hS hS' h` is `W(h♭)`. -/
+/-- The underlying ring homomorphism of {lean}`mapTiltAlgHom hS hS' h` is $`W(h^\flat)`. -/
 @[simp]
 theorem coe_mapTiltAlgHom [Algebra R S']
     [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S' p))]
@@ -347,7 +371,7 @@ theorem coe_mapTiltAlgHom [Algebra R S']
       WittVector.map (PreTilt.map p (h : S →+* S')) :=
   (rfl)
 
-/-- `mapTiltAlgHom hS hS' h` sends `w` to `W(h♭) w`. -/
+/-- {lean}`mapTiltAlgHom hS hS' h` sends {lean}`w` to $`W(h^\flat)(w)`. -/
 @[simp]
 theorem mapTiltAlgHom_apply [Algebra R S']
     [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S' p))]
@@ -363,9 +387,9 @@ variable [IsAdicComplete (span {(p : R)}) R] [IsAdicComplete (span {(p : S)}) S]
   [Algebra (WittVector p (PreTilt R p)) R] [Algebra (WittVector p (PreTilt R p)) S]
   [IsScalarTower (WittVector p (PreTilt R p)) R S]
 
-/-- Fontaine's map `θ_S : W(S♭) → S` as a `W(R♭)`-algebra homomorphism, where `R` is a
-`W(R♭)`-algebra through `θ_R`, `S` through `R`, and `W(S♭)` through the Witt vectors of the tilt of
-the structure map `R → S`. -/
+/-- Fontaine's map $`\theta_S : W(S^\flat) \to S` as a $`W(R^\flat)`-algebra homomorphism, where
+{lean}`R` is a $`W(R^\flat)`-algebra through $`\theta_R`, {lean}`S` through {lean}`R`, and
+$`W(S^\flat)` through the Witt vectors of the tilt of the structure map $`R \to S`. -/
 noncomputable def fontaineThetaAlgHom
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -378,7 +402,7 @@ noncomputable def fontaineThetaAlgHom
       MonoidHom.coe_ofClass]
     rw [hS, theta_natural, IsScalarTower.algebraMap_apply (WittVector p (PreTilt R p)) R S w, hR]
 
-/-- The underlying ring homomorphism of `fontaineThetaAlgHom hR hS` is `θ_S`. -/
+/-- The underlying ring homomorphism of {lean}`fontaineThetaAlgHom hR hS` is $`\theta_S`. -/
 @[simp]
 theorem coe_fontaineThetaAlgHom
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -387,7 +411,7 @@ theorem coe_fontaineThetaAlgHom
     (fontaineThetaAlgHom hR hS : WittVector p (PreTilt S p) →+* S) = fontaineTheta S p :=
   (rfl)
 
-/-- `fontaineThetaAlgHom hR hS` sends `w` to `θ_S w`. -/
+/-- {lean}`fontaineThetaAlgHom hR hS` sends {lean}`w` to $`\theta_S w`. -/
 @[simp]
 theorem fontaineThetaAlgHom_apply
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -405,7 +429,9 @@ section Idempotent
 
 variable {R : Type*} [CommRing R] (p : ℕ) [hp : Fact p.Prime] [Fact ¬IsUnit (p : R)]
 
-/-- The constant sequence `(e mod p, e mod p, …)` in `PreTilt R p` for an idempotent `e : R`. -/
+/-- The constant sequence $`(e \bmod p, e \bmod p, \ldots)` in {lean}`PreTilt R p` for an idempotent
+$`e : R`.
+-/
 noncomputable def constOfIdempotent {e : R} (he : IsIdempotentElem e) : PreTilt R p :=
   ⟨fun _ ↦ Ideal.Quotient.mk _ e, fun _ ↦ by rw [← map_pow, he.pow_eq hp.out.ne_zero]⟩
 
@@ -430,7 +456,7 @@ theorem constOfIdempotent_mul {e₁ e₂ : R} (h₁ : IsIdempotentElem e₁) (h�
       constOfIdempotent p h₁ * constOfIdempotent p h₂ :=
   PreTilt.ext fun n ↦ by simp
 
-/-- `constOfIdempotent p he` is an idempotent of `PreTilt R p`. -/
+/-- {lean}`constOfIdempotent p he` is an idempotent of {lean}`PreTilt R p`. -/
 theorem isIdempotentElem_constOfIdempotent {e : R} (he : IsIdempotentElem e) :
     IsIdempotentElem (constOfIdempotent p he) :=
   PreTilt.ext fun n ↦ by rw [map_mul, coeff_constOfIdempotent, ← map_mul, he.eq]
@@ -445,7 +471,8 @@ theorem map_constOfIdempotent (f : R →+* S) {e : R} (he : IsIdempotentElem e) 
   PreTilt.ext fun n ↦ by
     rw [coeff_map, coeff_constOfIdempotent, coeff_constOfIdempotent, ModP.map_mk]
 
-/-- The tilt of `f : R →+* S` annihilates `constOfIdempotent p he` iff `f e ∈ (p)`. -/
+/-- The tilt of {lean}`f : R →+* S` annihilates {lean}`constOfIdempotent p he` iff $`f e \in (p)`.
+-/
 theorem map_constOfIdempotent_eq_zero_iff (f : R →+* S) {e : R} (he : IsIdempotentElem e) :
     PreTilt.map p f (constOfIdempotent p he) = 0 ↔ f e ∈ Ideal.span {(p : S)} := by
   refine ⟨fun h ↦ Ideal.Quotient.eq_zero_iff_mem.mp ?_, fun h ↦ PreTilt.ext fun n ↦ ?_⟩

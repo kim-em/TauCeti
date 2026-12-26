@@ -7,13 +7,16 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.RingTheory.Polynomial.Roots
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Exponents of roots of unity in polynomial factorizations
 
-Suppose a rational polynomial splits as a product of linear factors with roots `ζ ^ e i`,
-where `ζ` is a primitive `h`-th root of unity and `e i < h`. If the polynomial has any
-primitive `h`-th root, then every residue coprime to `h` occurs among the `e i`.
+Suppose a rational polynomial splits as a product of linear factors with roots $`\zeta^e i`,
+where $`\zeta` is a primitive $`h`-th root of unity and $`e(i) < h`. If the polynomial has any
+primitive $`h`-th root, then every residue coprime to $`h` occurs among the $`e(i)`.
 
 The rationality hypothesis matters: a polynomial over a larger field can have just one
 primitive root without having its cyclotomic conjugates. No simplicity of the roots is
@@ -21,20 +24,20 @@ assumed, so repeated exponents are permitted. This is the arithmetic step that t
 integral characteristic polynomials into constraints on their lists of eigenvalue exponents.
 
 Rationality also makes such a factorization independent of the primitive root and ambient rational
-domain: a rational polynomial equal to `∏ i, (X - ζ ^ e i)` over `K` is equal to
-`∏ i, (X - ξ ^ e i)` over `K₂` for every primitive `h`-th root of unity `ξ`
-(`IsPrimitiveRoot.map_eq_prod_of_map_eq_prod`). Each coefficient of the product is a rational
-polynomial expression in `ζ`, and agreeing with a rational number at `ζ` it does so at every root
-of the cyclotomic polynomial, the minimal polynomial of `ζ`.
+domain: a rational polynomial equal to $`\prod_i (X - \zeta^{e(i)})` over $`K` is equal to
+$`\prod_i (X - \xi^{e(i)})` over $`K_2` for every primitive $`h`-th root of unity $`\xi`
+({forward}`IsPrimitiveRoot.map_eq_prod_of_map_eq_prod`). Each coefficient of the product is a
+rational polynomial expression in $`\zeta`, and agreeing with a rational number at $`\zeta` it does
+so at every root of the cyclotomic polynomial, the minimal polynomial of $`\zeta`.
 
 The ambient rings can be any domains that are rational algebras. The proof uses Mathlib's
-`IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible` and irreducibility of cyclotomic
+{name}`IsPrimitiveRoot.minpoly_eq_cyclotomic_of_irreducible` and irreducibility of cyclotomic
 polynomials over the rationals.
 
-Over a field, if instead the roots `ζ ^ e i` are stable under inversion with multiplicity, as
-for the eigenvalues of a linear map conjugate to its inverse, and no `e i` is divisible by `h`,
-then the residues `e i % h` pair off as `a` and `h - a`, so they add up to `h / 2` per factor
-(`IsPrimitiveRoot.two_mul_sum_mod_eq_mul_card`).
+Over a field, if instead the roots $`\zeta^e i` are stable under inversion with multiplicity, as for
+the eigenvalues of a linear map conjugate to its inverse, and no $`e(i)` is divisible by $`h`, then
+the residues $`e(i) \bmod h` pair off as $`a` and $`h - a`, so they add up to $`h / 2` per factor
+({forward}`IsPrimitiveRoot.two_mul_sum_mod_eq_mul_card`).
 -/
 
 public section
@@ -47,9 +50,9 @@ section Rational
 
 variable {K ι : Type*} [CommRing K] [IsDomain K] [Algebra ℚ K] [Fintype ι]
 
-/-- If a rational polynomial factors with roots `ζ ^ e i`, with all `e i < h`, and has a
-primitive `h`-th root, every residue less than `h` and coprime to `h` occurs in `e`.
-The primitive root already known to be a root need not be `ζ` itself. -/
+/-- If a rational polynomial factors with roots $`\zeta^e i`, with all $`e(i) < h`, and has a
+primitive {lean}`h`-th root, every residue less than {lean}`h` and coprime to {lean}`h` occurs in
+{lean}`e`. The primitive root already known to be a root need not be {lean}`ζ` itself. -/
 theorem exists_eq_of_isRoot_of_map_eq_prod {h : ℕ} {ζ ξ : K}
     (hζ : IsPrimitiveRoot ζ h) (hξ : IsPrimitiveRoot ξ h) {p : ℚ[X]}
     (hp : (p.map (algebraMap ℚ K)).IsRoot ξ) {e : ι → ℕ}
@@ -73,11 +76,11 @@ theorem exists_eq_of_isRoot_of_map_eq_prod {h : ℕ} {ζ ξ : K}
   have hi' : ζ ^ a = ζ ^ e i := sub_eq_zero.mp (by simpa using hi)
   exact ⟨i, (hζ.pow_inj ha (he i) hi').symm⟩
 
-/-- **A rational factorization into powers of a primitive root does not depend on the root or the
-ambient domain.** If a rational polynomial factors as `∏ i, (X - ζ ^ e i)` for a primitive `h`-th
-root of unity `ζ` in one rational domain `K`, then over any rational domain `K₂` it factors as
-`∏ i, (X - ξ ^ e i)` for every primitive `h`-th root of unity `ξ` in `K₂`. The exponents are
-unrestricted and may repeat. -/
+/-- *A rational factorization into powers of a primitive root does not depend on the root or the
+ambient domain.* If a rational polynomial factors as $`\prod_i (X - \zeta^{e(i)})` for a primitive
+{lean}`h`-th root of unity {lean}`ζ` in one rational domain {lean}`K`, then over any rational domain
+{lean}`K₂` it factors as $`\prod_i (X - \xi^{e(i)})` for every primitive {lean}`h`-th root of unity
+{lean}`ξ` in {lean}`K₂`. The exponents are unrestricted and may repeat. -/
 theorem map_eq_prod_of_map_eq_prod {K₂ : Type*} [CommRing K₂] [IsDomain K₂] [Algebra ℚ K₂]
     {h : ℕ} (hh : 0 < h) {ζ : K} {ξ : K₂} (hζ : IsPrimitiveRoot ζ h) (hξ : IsPrimitiveRoot ξ h)
     {p : ℚ[X]} {e : ι → ℕ} (hprod : p.map (algebraMap ℚ K) = ∏ i, (X - C (ζ ^ e i))) :
@@ -111,9 +114,10 @@ section Field
 
 variable {K ι : Type*} [Field K] [Fintype ι]
 
-/-- If the roots `ζ ^ e i` of `∏ i, (X - ζ ^ e i)`, for a primitive `h`-th root of unity `ζ`,
-are stable under inversion with multiplicity, and no `e i` is divisible by `h`, then the residues
-`e i % h` add up to `h / 2` per factor: they pair off as `a` and `h - a`. -/
+/-- If the roots $`\zeta^e i` of $`\prod_i (X - \zeta^{e(i)})`, for a primitive {lean}`h`-th root of
+unity {lean}`ζ`, are stable under inversion with multiplicity, and no $`e(i)` is divisible by
+{lean}`h`, then the residues $`e(i) \bmod h` add up to $`h / 2` per factor: they pair off as $`a`
+and $`h - a`. -/
 theorem two_mul_sum_mod_eq_mul_card {h : ℕ} [NeZero h] {ζ : K} (hζ : IsPrimitiveRoot ζ h)
     {e : ι → ℕ} (he : ∀ i, ¬ h ∣ e i)
     (hprod : ∏ i, (X - C (ζ ^ e i)) = ∏ i, (X - C (ζ⁻¹ ^ e i))) :

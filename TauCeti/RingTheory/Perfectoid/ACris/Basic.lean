@@ -11,6 +11,8 @@ public import TauCeti.RingTheory.DividedPowers.Padic.PrincipalEnvelope.Frobenius
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
 public import TauCeti.RingTheory.WittVector.PadicInt
 
+set_option doc.verso true
+
 /-!
 # Functorial crystalline plus periods
 
@@ -23,7 +25,7 @@ the carriers for two kernel generators, by the identity and composition laws.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §2.3.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §2.3.
 -/
 
 public noncomputable section

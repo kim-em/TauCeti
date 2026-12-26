@@ -10,6 +10,8 @@ public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.LeadingTerm
 public import Mathlib.RingTheory.Localization.FractionRing
 
+set_option doc.verso true
+
 /-!
 # Regularity of Novikov series supported on a subgroup
 
@@ -26,7 +28,7 @@ covers, without assuming that the whole Novikov ring is a domain.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   §3 (one-variable series in the self-slide argument).
 -/
 
@@ -87,7 +89,7 @@ theorem mem_nonZeroDivisors_of_support_subset_of_injective_period [NoZeroDivisor
   exact algebraMap_addSubgroup_mem_nonZeroDivisors_of_injective_period hN
     (fun hb => ha (by rw [hb, map_zero]))
 
-/-- A nonzero series in the variable `e^h`, for `N h ≠ 0`, is a nonzerodivisor. This includes
+/-- A nonzero series in the variable $`e^h`, for {lean}`N h ≠ 0`, is a nonzerodivisor. This includes
 Laurent series with negative powers and does not require the ambient group to be torsion-free. -/
 theorem mem_nonZeroDivisors_of_support_subset_zmultiples [NoZeroDivisors R] {h : H}
     (hh : N h ≠ 0) {a : NovikovSeries R H N}

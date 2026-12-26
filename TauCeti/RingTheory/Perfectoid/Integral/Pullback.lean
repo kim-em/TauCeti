@@ -13,52 +13,60 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.Pullback
 public import TauCeti.RingTheory.Pullback
 
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fibre products of integral perfectoid rings
 
-Let `f : A →+* A'` be a surjection of integral perfectoid rings
-(`TauCeti.Perfectoid.IsIntegralPerfectoid`) and `g : B →+* A'` any ring homomorphism from an
-integral perfectoid ring. This file shows that the fibre product `C = A ×_{A'} B`, the subring
-`f.pullback g` of `A × B` on which `f` and `g` agree, is integral perfectoid
-(Česnavičius–Scholze, *Purity for flat cohomology*, Proposition 2.1.4). No torsion-freeness is
-assumed, and `f` need not have a section.
+Let the ring homomorphism $`f` from $`A` to $`A'` be a surjection of integral perfectoid rings
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`) and $`g`, a ring homomorphism from $`B` to $`A'`,
+any ring homomorphism from an integral perfectoid ring. This file shows that the fibre product
+$`C = A \times_{A'} B`, the subring {name}`RingHom.pullback` of $`f` and $`g` in $`A \times B` on
+which $`f` and $`g` agree, is integral perfectoid (Česnavičius–Scholze, _Purity for flat
+cohomology_, Proposition 2.1.4). No torsion-freeness is assumed, and $`f` need not have a section.
 
-The tilt and `A_inf` of the fibre product are the fibre products of the tilts and of the `A_inf`
-(`PreTilt.pullbackEquiv`, `PreTilt.wittVectorPullbackEquiv`), compatibly with Fontaine's maps,
-once `C` is `p`-adically complete; and `C` is `p`-adically complete because the `p`-power torsion
-of `A'` is killed by `p` (`IsAdicComplete.pullback_span_natCast`). The three defining conditions
-of `C` are then checked on `A_inf(C) = A_inf(A) ×_{A_inf(A')} A_inf(B)`.
+The tilt and $`A_{\inf}` of the fibre product are the fibre products of the tilts and of the
+$`A_{\inf}` ({name}`PreTilt.pullbackEquiv`, {name}`PreTilt.wittVectorPullbackEquiv`), compatibly
+with Fontaine's maps, once $`C` is $`p`-adically complete; and $`C` is $`p`-adically complete
+because the $`p`-power torsion of $`A'` is killed by $`p`
+({name}`IsAdicComplete.pullback_span_natCast`). The three defining conditions of $`C` are then
+checked on $`A_{\inf}(C) = A_{\inf}(A) \times_{A_{\inf}(A')} A_{\inf}(B)`.
 
-* **Fontaine's map is surjective.** Given `(a, b) ∈ C`, lift `b` to `w ∈ A_inf(B)`; since `A_inf(A)`
-  surjects onto `A_inf(A') ×_{A'} A` (`WittVector.exists_map_eq_and_fontaineTheta_eq`), some
-  `v ∈ A_inf(A)` has `θ_A(v) = a` and the same image as `w` in `A_inf(A')`. So `θ_C` is surjective,
-  and every element of `C` is a `p`-th power modulo `p`.
-* **Compatible generators of `ker θ`.** Normalise a generator of `ker θ_B` to `ξ_B = p + [b] β` with
-  `β` a unit, and let `a ∈ A♭` have `a♯` a unit multiple of `p`. In `A'♭`, `f♭ a` divides `g♭ b`,
-  as both have sharp a unit multiple of `p`; so the image of `ξ_B` in `A_inf(A')` is
-  `p + [f♭ a] w'`. It lifts to an element `ξ_A = p + [a] w` of `ker θ_A`
-  (`WittVector.exists_map_teichmuller_mul_eq_and_fontaineTheta_eq`), which is distinguished,
-  hence generates `ker θ_A`. The pair `ξ_C = (ξ_A, ξ_B)` lies in `A_inf(C)` and generates `ker θ_C`:
-  for `(y_A ξ_A, y_B ξ_B)` in `A_inf(C)`, the images of `y_A` and `y_B` in `A_inf(A')` agree,
-  because the image of `ξ_B` is a nonzerodivisor.
-* **An adic element.** `ξ_C` is distinguished, so the sharp of its zeroth Witt coordinate `t` is a
-  unit multiple of `p` in `C`; then `π = (t ^ (1 / p))♯` has `π ^ p = t♯`, and the `π`-adic and
-  `p`-adic topologies of `C` agree.
+* *Fontaine's map is surjective.* Given $`(a, b) \in C`, lift $`b` to $`w \in A_{\inf}(B)`; since
+  $`A_{\inf}(A)` surjects onto $`A_{\inf}(A') \times_{A'} A`
+  ({name}`WittVector.exists_map_eq_and_fontaineTheta_eq`), some $`v \in A_{\inf}(A)` has
+  $`\theta_A(v) = a` and the same image as $`w` in $`A_{\inf}(A')`. So $`\theta_C` is surjective,
+  and every element of $`C` is a $`p`-th power modulo $`p`.
+* *Compatible generators of $`\ker \theta`.* Normalise a generator of $`\ker \theta_B` to
+  $`\xi_B = p + [b] \beta` with $`\beta` a unit, and let $`a \in A^\flat` have $`a^\sharp` a unit
+  multiple of $`p`. In $`A'^\flat`, $`f^\flat(a)` divides $`g^\flat(b)`, as both have sharp a unit
+  multiple of $`p`; so the image of $`\xi_B` in $`A_{\inf}(A')` is $`p + [f^\flat(a)] w'`. It lifts
+  to an element $`\xi_A = p + [a] w` of $`\ker \theta_A`
+  ({name}`WittVector.exists_map_teichmuller_mul_eq_and_fontaineTheta_eq`), which is distinguished,
+  hence generates $`\ker \theta_A`. The pair $`\xi_C = (\xi_A, \xi_B)` lies in $`A_{\inf}(C)` and
+  generates $`\ker \theta_C`: for $`(y_A \xi_A, y_B \xi_B)` in $`A_{\inf}(C)`, the images of $`y_A`
+  and $`y_B` in $`A_{\inf}(A')` agree, because the image of $`\xi_B` is a nonzerodivisor.
+* *An adic element.* $`\xi_C` is distinguished, so the sharp of its zeroth Witt coordinate $`t` is a
+  unit multiple of $`p` in $`C`; then $`\pi = (t^{1/p})^\sharp` has $`\pi^p = t^\sharp`, and the
+  $`\pi`-adic and $`p`-adic topologies of $`C` agree.
 
-When `A'` is the zero ring, `C` is the product `A × B` (`IsIntegralPerfectoid.prod`).
+When $`A'` is the zero ring, $`C` is the product $`A \times B`
+({name (full := TauCeti.Perfectoid.IsIntegralPerfectoid.prod)}`IsIntegralPerfectoid.prod`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_pullback_span_natCast`: for integral
-  perfectoid `A'` and `p`-adically complete `A` and `B`, the fibre product `A ×_{A'} B` is
-  `p`-adically complete.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.pullback`: the fibre product of integral perfectoid
-  rings along a surjection `f : A →+* A'` and any `g : B →+* A'` is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isAdicComplete_pullback_span_natCast`: for
+  integral perfectoid $`A'` and $`p`-adically complete $`A` and $`B`, the fibre product
+  $`A \times_{A'} B` is $`p`-adically complete.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.pullback`: the fibre product of integral
+  perfectoid rings along a surjection the ring homomorphism $`f` from $`A` to $`A'` and any ring
+  homomorphism $`g` from $`B` to $`A'` is integral perfectoid.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, Proposition 2.1.4 and its proof,
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, Proposition 2.1.4 and its proof,
   Example 2.1.5.
 -/
 
@@ -70,10 +78,11 @@ namespace TauCeti.Perfectoid.IsIntegralPerfectoid
 
 variable {p : ℕ} [hp : Fact p.Prime] {A A' B : Type*} [CommRing A] [CommRing A'] [CommRing B]
 
-/-- **Fibre products over an integral perfectoid ring are `p`-adically complete**: if `A` and `B`
-are `p`-adically complete and `A'` is integral perfectoid, then so is `A ×_{A'} B` for any
-`f : A →+* A'` and `g : B →+* A'`. The `p`-power torsion of `A'` is killed by `p`
-(`IsIntegralPerfectoid.natCast_mul_eq_zero_of_natCast_pow_mul_eq_zero`). -/
+/-- *Fibre products over an integral perfectoid ring are {lean}`p`-adically complete*: if {lean}`A`
+and {lean}`B` are {lean}`p`-adically complete and {lean}`A'` is integral perfectoid, then so is
+$`A \times_{A'} B` for any {lean}`f : A →+* A'` and {lean}`g : B →+* A'`. The {lean}`p`-power
+torsion of {lean}`A'` is killed by {lean}`p`
+({name}`IsIntegralPerfectoid.natCast_mul_eq_zero_of_natCast_pow_mul_eq_zero`). -/
 instance isAdicComplete_pullback_span_natCast [IsIntegralPerfectoid p A']
     [IsAdicComplete (span {(p : A)}) A] [IsAdicComplete (span {(p : B)}) B] (f : A →+* A')
     (g : B →+* A') : IsAdicComplete (span {(p : f.pullback g)}) (f.pullback g) :=
@@ -87,7 +96,7 @@ variable [IsIntegralPerfectoid p A] [IsIntegralPerfectoid p A'] [IsIntegralPerfe
 
 include hf
 
-/-- Fontaine's map of `A ×_{A'} B` is surjective. -/
+/-- Fontaine's map of $`A \times_{A'} B` is surjective. -/
 private theorem surjective_fontaineTheta_pullback :
     Function.Surjective (fontaineTheta (f.pullback g) p) := by
   rintro ⟨⟨a, b⟩, hab⟩
@@ -99,8 +108,9 @@ private theorem surjective_fontaineTheta_pullback :
     Subtype.ext ?_⟩
   rw [PreTilt.coe_fontaineTheta_wittVectorPullbackEquiv_symm]
 
-/-- A generator `p + [b] β` of `ker θ_B`, with `β` a unit, has image `p + [f♭ a] w'` in `A_inf(A')`
-for every `a ∈ A♭` with `a♯` a unit multiple of `p`, and so lifts to a generator of `ker θ_A`. -/
+/-- A generator $`p + [b] \beta` of $`\ker \theta_B`, with $`\beta` a unit, has image
+$`p + [f^\flat(a)] w'` in $`A_{\inf}(A')` for every $`a \in A^\flat` with $`a^\sharp` a unit
+multiple of {lean}`p`, and so lifts to a generator of $`\ker \theta_A`. -/
 private theorem exists_ker_fontaineTheta_eq_span_map_eq_map :
     ∃ ξA ξB, RingHom.ker (fontaineTheta A p) = span {ξA} ∧ ξA.IsDistinguished ∧
       RingHom.ker (fontaineTheta B p) = span {ξB} ∧ ξB.IsDistinguished ∧
@@ -148,7 +158,7 @@ private theorem exists_ker_fontaineTheta_eq_span_map_eq_map :
   rw [map_add, map_natCast, hwmap]
   simp [hξB, hr, mul_assoc, a]
 
-/-- `ker θ` of `A ×_{A'} B` is generated by a distinguished element. -/
+/-- $`\ker \theta` of $`A \times_{A'} B` is generated by a distinguished element. -/
 private theorem exists_ker_fontaineTheta_pullback_eq_span :
     ∃ ξ : WittVector p (PreTilt (f.pullback g) p),
       RingHom.ker (fontaineTheta (f.pullback g) p) = span {ξ} ∧ ξ.IsDistinguished := by
@@ -198,10 +208,11 @@ private theorem pullback_of_nontrivial : IsIntegralPerfectoid p (f.pullback g) :
 
 end Nontrivial
 
-/-- **Fibre products of integral perfectoid rings** (Česnavičius–Scholze, *Purity for flat
-cohomology*, Proposition 2.1.4). If `f : A →+* A'` is a surjection of integral perfectoid rings and
-`g : B →+* A'` is any ring homomorphism from an integral perfectoid ring, then the fibre product
-`A ×_{A'} B` (the subring `f.pullback g` of `A × B`) is integral perfectoid. -/
+/-- *Fibre products of integral perfectoid rings* (Česnavičius–Scholze, *Purity for flat
+cohomology*, Proposition 2.1.4). If {lean}`f : A →+* A'` is a surjection of integral perfectoid
+rings and {lean}`g : B →+* A'` is any ring homomorphism from an integral perfectoid ring, then the
+fibre product $`A \times_{A'} B` (the subring {lean}`f.pullback g` of $`A \times B`) is integral
+perfectoid. -/
 theorem pullback [IsIntegralPerfectoid p A] [IsIntegralPerfectoid p A'] [IsIntegralPerfectoid p B]
     {f : A →+* A'} (hf : Function.Surjective f) (g : B →+* A') :
     IsIntegralPerfectoid p (f.pullback g) := by

@@ -10,38 +10,46 @@ public import TauCeti.RingTheory.Perfectoid.Basic
 public import TauCeti.RingTheory.Perfectoid.Untilt
 
 import TauCeti.Algebra.Ring.NonZeroDivisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectoid Tate rings from integral perfectoid rings
 
-Let `p` be a prime and `A₀` a commutative ring with a nonzerodivisor `π ∈ A₀` such that `π ^ p ∣ p`,
-`A₀` is `π`-adically complete and separated, and relative Frobenius
-`A₀ ⧸ (π) → A₀ ⧸ (π ^ p)` is bijective (so `A₀` is an integral perfectoid ring by
-`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`). Let `A = A₀[1/π]` carry a
-topology whose neighbourhoods of zero have basis `πⁿ A₀`. Then `A` is automatically Tate, complete,
-and Hausdorff (`TauCeti.Huber.isTateRing_of_hasBasis`, `completeSpace_of_hasBasis`,
-`t2Space_of_hasBasis`) as well as uniform (`TauCeti.Huber.isUniform_of_dvd_of_pow_dvd_pow`), hence
-a perfectoid Tate ring, and after replacing `π` by an associated element `ϖ.untilt` with compatible
-`p`-power roots `wₙ = ((φ⁻¹)^[n] ϖ).untilt ∈ A₀` (`PreTilt.exists_associated_untilt`), the
-power-bounded elements are `{x ∈ A | ∀ n, wₙ * x ∈ A₀}`, with `A₀ ⊆ A°` and `π A° ⊆ A₀`
-(Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.21).
+Let $`p` be a prime and $`A_0` a commutative ring with a nonzerodivisor $`\pi \in A_0` such that
+$`\pi^p \mid p`, $`A_0` is $`\pi`-adically complete and separated, and relative Frobenius
+$`A_0 / (\pi) \to A_0 / (\pi^p)` is bijective (so $`A_0` is an integral perfectoid ring by
+{name (scope := "TauCeti.RingTheory.Perfectoid.Integral.Basic")}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`).
+Let $`A = A_0[1/\pi]` carry a topology whose neighbourhoods of zero have basis $`\pi^n A_0`. Then
+$`A` is automatically Tate, complete, and Hausdorff ({name}`TauCeti.Huber.isTateRing_of_hasBasis`,
+{name (full := TauCeti.Huber.completeSpace_of_hasBasis)}`completeSpace_of_hasBasis`,
+{name (full := TauCeti.Huber.t2Space_of_hasBasis)}`t2Space_of_hasBasis`) as well as uniform
+({name}`TauCeti.Huber.isUniform_of_dvd_of_pow_dvd_pow`), hence a perfectoid Tate ring, and after
+replacing $`\pi` by an associated element $`\operatorname{untilt}(\varpi)` with compatible
+$`p`-power roots $`w_n = \operatorname{untilt}((\varphi^{-1})^{[n]}(\varpi)) \in A_0`
+({name}`PreTilt.exists_associated_untilt`), the power-bounded elements are
+$`\{x \in A \mid \forall n,\ w_n \cdot x \in A_0\}`, with $`A_0 \subseteq A^\circ` and
+$`\pi A^\circ \subseteq A_0` (Bhatt–Morrow–Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.21).
 
 ## Main results
 
-* `TauCeti.Perfectoid.isPowerBounded_iff_forall_untilt_mul_mem_range`: under
-  `[Fact ¬IsUnit (p : A₀)]`, `IsAdicComplete (span {(p : A₀)}) A₀`, regularity `π ∈ A₀⁰`, and
-  the root condition `π ^ p ∣ a ^ p → π ∣ a`, if `ϖ : PreTilt A₀ p` satisfies
-  `Associated π ϖ.untilt`, then `x ∈ A` is power-bounded iff `wₙ * x ∈ A₀` for all `n` along the
-  compatible tower `wₙ = ((φ⁻¹)^[n] ϖ).untilt`.
-* `TauCeti.Perfectoid.isPerfectoidTateRing_of_bijective_frobeniusModPow`: `A = A₀[1/π]` is a
-  perfectoid Tate ring (with `IsTateRing`, `CompleteSpace`, and `T2Space` inferred from the basis)
-  when `π ∈ A₀⁰`, `π ^ p ∣ p`, `A₀` is `π`-adically complete and separated, and relative Frobenius
-  `A₀ ⧸ (π) → A₀ ⧸ (π ^ p)` is bijective.
+* {forward}`TauCeti.Perfectoid.isPowerBounded_iff_forall_untilt_mul_mem_range`: under $`p` not a
+  unit in $`A_0`, $`A_0` being $`p`-adically complete, regularity $`\pi \in A_0^0`, and the root
+  condition $`\pi^p \mid a^p \to \pi \mid a`, if $`\varpi \in \operatorname{PreTilt}(A_0, p)`
+  satisfies $`\pi \sim \operatorname{untilt}(\varpi)` (that is, {name}`Associated`), then $`x \in A`
+  is power-bounded iff $`w_n \cdot x \in A_0` for all $`n` along the compatible tower
+  $`w_n = \operatorname{untilt}((\varphi^{-1})^{[n]}(\varpi))`.
+* {forward}`TauCeti.Perfectoid.isPerfectoidTateRing_of_bijective_frobeniusModPow`: $`A = A_0[1/\pi]`
+  is a perfectoid Tate ring (with {name (full := TauCeti.Huber.IsTateRing)}`IsTateRing`,
+  {name}`CompleteSpace`, and {name}`T2Space` inferred from the basis) when $`\pi \in A_0^0`,
+  $`\pi^p \mid p`, $`A_0` is $`\pi`-adically complete and separated, and relative Frobenius
+  $`A_0 / (\pi) \to A_0 / (\pi^p)` is bijective.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.21.
-* P. Scholze, *Perfectoid spaces*, Lemmas 5.6–5.7.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.21.
+* P. Scholze, _Perfectoid spaces_, Lemmas 5.6–5.7.
 -/
 
 public section
@@ -56,8 +64,8 @@ section Roots
 variable {p : ℕ} [hp : Fact p.Prime] {A₀ : Type*} [CommRing A₀] {π : A₀}
   {A : Type*} [CommRing A] [Algebra A₀ A]
 
-/-- Regularity and the root condition `w ^ p ∣ a ^ p → w ∣ a` propagate along the `p`-power root
-tower of `ϖ : PreTilt A₀ p`. -/
+/-- Regularity and the root condition $`w^p \mid a^p \to w \mid a` propagate along the
+{lean}`p`-power root tower of {lean}`ϖ : PreTilt A₀ p`. -/
 private theorem root_tower_step [Fact ¬IsUnit (p : A₀)] [IsAdicComplete (span {(p : A₀)}) A₀]
     (hπ : π ∈ A₀⁰) (hroot : ∀ a : A₀, π ^ p ∣ a ^ p → π ∣ a)
     {ϖ : PreTilt A₀ p} (hass : Associated π ϖ.untilt) (n : ℕ) :
@@ -81,11 +89,13 @@ private theorem root_tower_step [Fact ¬IsUnit (p : A₀)] [IsAdicComplete (span
     exact ⟨hreg, fun a ha ↦
       TauCeti.dvd_of_pow_dvd_pow hp.out.ne_zero (hpow.symm ▸ ih.1) (hpow.symm ▸ ih.2) ha⟩
 
-/-- **Characterisation of power-bounded elements of `A₀[1/π]`** (Bhatt–Morrow–Scholze, *Integral
-`p`-adic Hodge theory*, Lemma 3.21): assuming `Fact ¬IsUnit (p : A₀)`, `A₀` `p`-adically complete,
-`π ∈ A₀⁰`, and `π ^ p ∣ a ^ p → π ∣ a`, if `ϖ : PreTilt A₀ p` satisfies `Associated π ϖ.untilt`,
-then an element `x ∈ A₀[1/π]` is power-bounded if and only if `wₙ * x ∈ A₀` for every `n` along the
-compatible `p`-power root tower `wₙ = ((φ⁻¹)^[n] ϖ).untilt` of `ϖ.untilt`. -/
+/-- *Characterisation of power-bounded elements of $`A_0[1/\pi]`* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, Lemma 3.21): assuming {lean}`Fact ¬IsUnit (p : A₀)`, {lean}`A₀`
+{lean}`p`-adically complete, $`\pi \in A_0^0`, and $`\pi^p \mid a^p \to \pi \mid a`, if
+{lean}`ϖ : PreTilt A₀ p` satisfies {lean}`Associated π ϖ.untilt`, then an element
+$`x \in A_0[1/\pi]` is power-bounded if and only if $`w_n \cdot x \in A_0` for every $`n` along the
+compatible {lean}`p`-power root tower $`w_n = \operatorname{untilt}((\varphi^{-1})^{[n]}(\varpi))`
+of {lean}`ϖ.untilt`. -/
 theorem isPowerBounded_iff_forall_untilt_mul_mem_range
     [IsLocalization.Away π A] [TopologicalSpace A] [IsTopologicalRing A]
     [Fact ¬IsUnit (p : A₀)] [IsAdicComplete (span {(p : A₀)}) A₀]
@@ -130,11 +140,11 @@ theorem isPowerBounded_iff_forall_untilt_mul_mem_range
       hmem, ?_⟩
     exact hwu.unit.inv_mul_cancel_left (x ^ m)
 
-/-- **Perfectoid Tate rings from integral perfectoid rings** (Bhatt–Morrow–Scholze, *Integral
-`p`-adic Hodge theory*, Lemma 3.21): if `A₀` is `π`-adically complete for a nonzerodivisor `π` with
-`π ^ p ∣ p` and bijective relative Frobenius `A₀ ⧸ (π) → A₀ ⧸ (π ^ p)`, then `A = A₀[1/π]` equipped
-with its `π`-adic topology is automatically a complete Hausdorff Tate ring and is a perfectoid Tate
-ring. -/
+/-- *Perfectoid Tate rings from integral perfectoid rings* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, Lemma 3.21): if {lean}`A₀` is {lean}`π`-adically complete for a
+nonzerodivisor {lean}`π` with $`\pi^p \mid p` and bijective relative Frobenius
+$`A_0 / (\pi) \to A_0 / (\pi^p)`, then $`A = A_0[1/\pi]` equipped with its {lean}`π`-adic topology
+is automatically a complete Hausdorff Tate ring and is a perfectoid Tate ring. -/
 theorem isPerfectoidTateRing_of_bijective_frobeniusModPow
     [IsLocalization.Away π A] [UniformSpace A] [IsUniformAddGroup A] [IsTopologicalRing A]
     (h : (𝓝 (0 : A)).HasBasis (fun _ : ℕ ↦ True) fun n ↦ (awayNhd π A n : Set A))

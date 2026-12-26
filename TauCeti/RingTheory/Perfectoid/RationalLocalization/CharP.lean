@@ -13,20 +13,22 @@ import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.RingTheory.Huber.LocalizationTopology.Restriction
 import TauCeti.RingTheory.Huber.Perfect
 
+set_option doc.verso true
+
 /-!
 # Rational localizations of perfect Tate rings
 
 The completed rational localization of a perfect complete Hausdorff Tate ring of
-characteristic `p` is perfect. The inverse of Frobenius on the base extends to the
-localization because the `p`-th root of a power-bounded fraction is power-bounded.
+characteristic $`p` is perfect. The inverse of Frobenius on the base extends to the
+localization because the $`p`-th root of a power-bounded fraction is power-bounded.
 This proves that the localized ring is perfectoid and that its plus ring is perfect.
 It also gives stable uniformity of the original ring.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Proposition 3.1.7.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
-  Theorem 2.5.3, the characteristic-`p` case.
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Proposition 3.1.7.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
+  Theorem 2.5.3, the characteristic-$`p` case.
 -/
 
 public section
@@ -79,7 +81,7 @@ private theorem exists_continuous_root_completion_locTopology [CharP A p] :
     (P.isPowerBounded_divBy_locUniformSpace T s S hden ht)
 
 /-- A completed rational localization of a perfect complete Hausdorff Tate ring in which
-`p = 0` is perfect, including when the localization is the zero ring. -/
+$`p = 0` is perfect, including when the localization is the zero ring. -/
 theorem perfectRing_completion_locTopology (hp0 : (p : A) = 0) :
     letI := P.locUniformSpace T s S hden
     letI := P.isUniformAddGroup_locUniformSpace T s S hden
@@ -116,7 +118,7 @@ theorem perfectRing_completion_locTopology (hp0 : (p : A) = 0) :
     Function.RightInverse.surjective (DFunLike.congr_fun hright)⟩⟩
 
 /-- Every completed rational localization of a perfect complete Hausdorff Tate ring in which
-`p = 0` is a perfectoid Tate ring. -/
+$`p = 0` is a perfectoid Tate ring. -/
 theorem isPerfectoidTateRing_completion_locTopology (hp0 : (p : A) = 0) :
     letI := P.locUniformSpace T s S hden
     letI := P.isUniformAddGroup_locUniformSpace T s S hden
@@ -136,8 +138,8 @@ theorem isPerfectoidTateRing_completion_locTopology (hp0 : (p : A) = 0) :
   have : CharP (Completion S) p := charP_of_ringHom_of_prime ρ p
   exact Perfectoid.IsPerfectoidTateRing.of_perfectRing
 
-/-- The plus ring of a completed rational localization is perfect if the base Tate ring is
-perfect, `p = 0` in it, and `Aplus` contains the image of the ideal of definition of `P`. -/
+/-- The plus ring of a completed rational localization is perfect if the base Tate ring is perfect,
+$`p = 0` in it, and {lean}`Aplus` contains the image of the ideal of definition of {lean}`P`. -/
 theorem perfectRing_completedPlusSubring (hp0 : (p : A) = 0) {Aplus : Subring A}
     (hIplus : ∀ j : P.ringOfDefinition, j ∈ P.idealOfDefinition → (j : A) ∈ Aplus) :
     letI := P.locUniformSpace T s S hden
@@ -153,7 +155,7 @@ theorem perfectRing_completedPlusSubring (hp0 : (p : A) = 0) {Aplus : Subring A}
 
 end PairOfDefinition
 
-/-- A perfect complete Hausdorff Tate ring in which `p = 0` is stably uniform. -/
+/-- A perfect complete Hausdorff Tate ring in which $`p = 0` is stably uniform. -/
 theorem isStablyUniform_of_perfectRing (hp0 : (p : A) = 0) : IsStablyUniform A where
   isUniform_rationalLocalization P T s hT := by
     let hden := P.hasDenominatorPower_of_isOpen_span T s (Localization.Away s) hT

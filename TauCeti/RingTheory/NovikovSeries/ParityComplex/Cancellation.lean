@@ -15,14 +15,15 @@ set_option doc.verso true
 # The parity torsion at the death or birth of a pair of generators
 
 Let $`D` be an index-graded matrix of Novikov series on the deck group $`H`, for an even index
-character `ψ : H →+ ℤ`, with $`D \cdot D = 0`, the differential of a Floer–Novikov complex read by
-rows, and let $`\tau(D)` be the torsion of its finite parity complex
-({name}`TauCeti.NovikovSeries.parityComplexTorsion`). When two generators $`p` and $`q`, joined by
-the entry `a = D p q`, die in a generic one-parameter family, the complex after the death is the
-*Schur complement* of $`a` ({name}`Matrix.cancelPair`): in the block form $`[[a, v], [w, N]]` with
-respect to the pair, it is $`N - w a^{-1} v` on the remaining generators. Read backwards, the same
-pair is born. In the Floer–Novikov setting $`a = 1 + b`, where $`b` counts the return trajectories
-from $`p` to $`q` and has positive period, so $`a` is a unit of the Novikov ring.
+character $`\psi`, an additive homomorphism from $`H` to $`\mathbb{Z}`, with $`D \cdot D = 0`, the
+differential of a Floer–Novikov complex read by rows, and let $`\tau(D)` be the torsion of its
+finite parity complex ({name}`TauCeti.NovikovSeries.parityComplexTorsion`). When two generators $`p`
+and $`q`, joined by the entry $`a = D(p, q)`, die in a generic one-parameter family, the complex
+after the death is the *Schur complement* of $`a` ({name}`Matrix.cancelPair`): in the block form
+$`[[a, v], [w, N]]` with respect to the pair, it is $`N - w a^{-1} v` on the remaining generators.
+Read backwards, the same pair is born. In the Floer–Novikov setting $`a = 1 + b`, where $`b` counts
+the return trajectories from $`p` to $`q` and has positive period, so $`a` is a unit of the Novikov
+ring.
 
 When $`a` is a homogeneous unit, its inverse is homogeneous
 ({name}`TauCeti.NovikovSeries.inverse_mem_gradeBy`), so the Schur complement is again index-graded
@@ -79,7 +80,7 @@ open Matrix
 variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} {ψ : H →+ ℤ} {ι : Type*}
   {g : H} {deg : ι → ℤ} {D : Matrix ι ι (NovikovSeries R H N)} {p q : ι}
 
-/-- *The Schur complement of an index-graded matrix is index-graded.* If the entry `D i k` has
+/-- *The Schur complement of an index-graded matrix is index-graded.* If the entry $`D(i, k)` has
 {lean}`ψ`-degree $`\deg i + 1 - \deg k` for all generators, then so does every entry of the Schur
 complement of {lean}`D p q`. -/
 theorem mem_gradeBy_cancelPair (hD : ∀ i k, D i k ∈ gradeBy R N ψ (deg i + 1 - deg k))
@@ -123,8 +124,8 @@ variable [Fintype ι] [DecidableEq ι] (hg : ∀ h, ψ g ∣ ψ h) (hψ : ∀ h,
   [Algebra (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q]
 
 /-- *The parity torsion at the death of a pair joined by the odd-to-even differential.* Let the
-entry `a = D p q` be a unit, with {lean}`p` of odd degree. Then the parity torsion of {lean}`D` is
-$`\varepsilon \cdot a^{-1}` times that of the Schur complement of $`a`, where $`a` is read in the
+entry $`a = D(p, q)` be a unit, with {lean}`p` of odd degree. Then the parity torsion of {lean}`D`
+is $`\varepsilon \cdot a^{-1}` times that of the Schur complement of $`a`, where $`a` is read in the
 kernel of {lean}`ψ` as the entry of the parity matrix, for some $`\varepsilon` with
 $`\varepsilon \cdot \varepsilon = 1`. Read backwards, this is the parity torsion at the birth of the
 pair. -/
@@ -140,9 +141,9 @@ theorem exists_parityComplexTorsion_eq_of_cancel_odd (ha : IsUnit (D p q)) (hp :
     (isUnit_parityMatrix_of_isUnit hg (hD p q) ha) hp.intCast_zmod_two
 
 /-- *The parity torsion at the death of a pair joined by the even-to-odd differential.* Let the
-entry `a = D p q` be a unit, with {lean}`p` of even degree. Then the parity torsion of {lean}`D` is
-$`\varepsilon \cdot a` times that of the Schur complement of $`a`, where $`a` is read in the kernel
-of {lean}`ψ` as the entry of the parity matrix, for some $`\varepsilon` with
+entry $`a = D(p, q)` be a unit, with {lean}`p` of even degree. Then the parity torsion of {lean}`D`
+is $`\varepsilon \cdot a` times that of the Schur complement of $`a`, where $`a` is read in the
+kernel of {lean}`ψ` as the entry of the parity matrix, for some $`\varepsilon` with
 $`\varepsilon \cdot \varepsilon = 1`. Read backwards, this is the parity torsion at the birth of the
 pair. -/
 theorem exists_parityComplexTorsion_eq_of_cancel_even (ha : IsUnit (D p q)) (hp : Even (deg p)) :

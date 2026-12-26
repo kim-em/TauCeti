@@ -4472,3 +4472,5 @@
 2026-12-26 08:50:19 pause: avail 28 GB, swap free 29 GB, load 304
 2026-12-26 09:13:39 chunk 23 done in 2125s: 500 files, chunk cost $43.07, escalated 145, errors 0; total 71973 files, $4733.31
 2026-12-26 09:13:40 chunk 24: 500 files from TauCeti/RingTheory/MvPowerSeries/GaussNorm.lean to TauCeti/RingTheory/Perfectoid/PreTilt/Pi.lean
+2026-12-26 09:53:03 chunk 24 done in 2363s: 500 files, chunk cost $51.83, escalated 161, errors 0; total 72473 files, $4785.14
+2026-12-26 09:53:05 chunk 25: 500 files from TauCeti/RingTheory/Perfectoid/PreTilt/Pullback.lean to TauCeti/RingTheory/PowerSeries/HasseDeriv/Eval.lean

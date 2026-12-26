@@ -14,65 +14,85 @@ import Mathlib.RingTheory.PowerSeries.WeierstrassPreparation
 import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import TauCeti.RingTheory.PowerSeries.Adic.Hom
 import TauCeti.RingTheory.WittVector.Frobenius.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius and Weierstrass division on the ring of a chart
 
-Let `A` be a `p`-adically complete ring in which `p` is not a unit, `A♭ = PreTilt A p` its tilt,
-and `c : TauCeti.Perfectoid.Chart p A f` a chart in `A_inf = W(A♭)` with constant ring
-`Λ = W(frobeniusFixedSubring A♭ p f)`, Teichmüller coordinate `z = [ϖ♭]`, distinguished element
-`E = z ^ e A(z) + p`, and chart ring `S = range c.seriesMap ⊆ A_inf`.
+Let $`A` be a $`p`-adically complete ring in which $`p` is not a unit,
+$`A^\flat = \operatorname{PreTilt}(A, p)` its tilt, and $`c` (a term of
+{name}`TauCeti.Perfectoid.Chart` with parameters $`p`, $`A`, $`f`) a chart in
+$`A_{\inf} = W(A^\flat)` with constant ring
+$`\Lambda = W(\operatorname{frobeniusFixedSubring}(A^\flat, p, f))`, Teichmüller coordinate
+$`z = [\varpi^\flat]`, distinguished element $`E = z^e A(z) + p`, and chart ring
+$`S \subseteq A_{\inf}`, the range of {name}`TauCeti.Perfectoid.Chart.seriesMap` of $`c`.
 
-From the chart axioms alone, `W(A♭)` is `z`-adically separated: `p ∣ θ(z) ^ e` makes `A♭`
-`ϖ♭`-adically complete, `WittVector.isHausdorff_span_p_teichmuller` then gives `(p, [ϖ♭])`-adic
-separatedness, and `(z) ≤ (p, z)` (the instance `TauCeti.Perfectoid.Chart.isHausdorff_span_z`).
-Hence the Witt-vector Frobenius `φ` of `W(A♭)` satisfies
-`φ(c.seriesMap F) = c.seriesMap (PowerSeries.map φ (PowerSeries.expand p F))` for every power
-series `F ∈ Λ⟦X⟧`, by `RingHom.ext_powerSeries_of_isHausdorff`: both sides are ring homomorphisms
-in `F` that agree on constants (`WittVector.map_frobenius`) and send `X` to `z ^ p`
-(`φ([ϖ♭]) = [ϖ♭] ^ p`). In particular `φ` preserves `c.S` and restricts to a ring endomorphism
-`c.frobenius : c.S →+* c.S` with `c.frobenius z = z ^ p`, and the iterates
-`c.frobE n = (c.frobenius ^ n) E` satisfy `c.frobE n = z ^ (p ^ n * e) * U + p` for a unit `U` of
-`c.S`.
+From the chart axioms alone, $`W(A^\flat)` is $`z`-adically separated: $`p \mid \theta(z)^e` makes
+$`A^\flat` $`\varpi^\flat`-adically complete, {name}`WittVector.isHausdorff_span_p_teichmuller` then
+gives $`(p, [\varpi^\flat])`-adic separatedness, and $`(z) \le (p, z)` (the instance
+{name}`TauCeti.Perfectoid.Chart.isHausdorff_span_z`). Hence the Witt-vector Frobenius $`\varphi` of
+$`W(A^\flat)` satisfies
+$`\varphi(\operatorname{seriesMap}_c(F)) = \operatorname{seriesMap}_c(\operatorname{map}(\varphi, \operatorname{expand}(p, F)))`
+for every power series $`F \in \Lambda[\![X]\!]`, by {name}`RingHom.ext_powerSeries_of_isHausdorff`:
+both sides are ring homomorphisms in $`F` that agree on constants ({name}`WittVector.map_frobenius`)
+and send $`X` to $`z^p` ($`\varphi([\varpi^\flat]) = [\varpi^\flat]^p`). In particular $`\varphi`
+preserves {name}`TauCeti.Perfectoid.Chart.S` of $`c` and restricts to a ring endomorphism
+{forward}`TauCeti.Perfectoid.Chart.frobenius` of $`c` (a ring homomorphism from
+{name}`TauCeti.Perfectoid.Chart.S` of $`c` to itself) with $`\operatorname{frobenius}_c(z) = z^p`,
+and the iterates $`\operatorname{frobE}_c(n) = \operatorname{frobenius}_c^n(E)` satisfy
+$`\operatorname{frobE}_c(n) = z^{p^n e} U + p` for a unit $`U` of $`S`.
 
-When in addition `A♭` is a domain and `(p : A) ≠ 0`, `Λ` is a complete discrete valuation ring with
-maximal ideal `(p)` and `c.seriesEquiv` identifies `Λ⟦X⟧ ≃+* c.S`. Transporting Mathlib's
-Weierstrass division (`PowerSeries.exists_isWeierstrassDivision`) along `c.seriesEquiv` yields
-unique Weierstrass division in `c.S` by `c.frobE n` with remainder a polynomial over `Λ` of degree
-strictly less than `p ^ n * c.e`.
+When in addition $`A^\flat` is a domain and $`(p : A) \ne 0`, $`\Lambda` is a complete discrete
+valuation ring with maximal ideal $`(p)` and {name}`TauCeti.Perfectoid.Chart.seriesEquiv` of $`c`
+identifies $`\Lambda[\![X]\!] \simeq_{+*} S`. Transporting Mathlib's Weierstrass division
+({name}`PowerSeries.exists_isWeierstrassDivision`) along
+{name}`TauCeti.Perfectoid.Chart.seriesEquiv` of $`c` yields unique Weierstrass division in
+{name}`TauCeti.Perfectoid.Chart.S` of $`c` by {forward}`TauCeti.Perfectoid.Chart.frobE` of $`c` and
+$`n` with remainder a polynomial over $`\Lambda` of degree strictly less than $`p^n \cdot e`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.Chart.frobenius`: the restriction of the Witt-vector Frobenius to `c.S`.
-* `TauCeti.Perfectoid.Chart.frobE`: the element `φⁿ(E)` of `c.S`.
+* {forward}`TauCeti.Perfectoid.Chart.frobenius`: the restriction of the Witt-vector Frobenius to
+  {name}`TauCeti.Perfectoid.Chart.S` of $`c`.
+* {forward}`TauCeti.Perfectoid.Chart.frobE`: the element $`\varphi^n(E)` of $`S`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.frobenius_seriesMap`:
-  `φ(c.seriesMap F) = c.seriesMap (map φ (expand p F))`.
-* `TauCeti.Perfectoid.Chart.frobenius_mem_S`: the Witt-vector Frobenius preserves `c.S`.
-* `TauCeti.Perfectoid.Chart.frobenius_z`, `TauCeti.Perfectoid.Chart.frobenius_iterate_z`:
-  `φ(z) = z ^ p` and `φ^[n](z) = z ^ (p ^ n)` in `c.S`.
-* `TauCeti.Perfectoid.Chart.frobE_eq`, `TauCeti.Perfectoid.Chart.z_dvd_frobE_sub_p`:
-  `φⁿ(E) = z ^ (p ^ n * e) * φⁿ(A(z)) + p` and `z ∣ φⁿ(E) - p` in `c.S`.
-* `TauCeti.Perfectoid.Chart.existsUnique_frobE_dvd_sub`: unique Weierstrass division by `c.frobE n`
-  in `c.S` with remainder of degree `< p ^ n * c.e`.
-* `TauCeti.Perfectoid.Chart.exists_frobE_dvd_sub_sum_z_pow`: every element of `c.S` is congruent
-  modulo `c.frobE n` to a `Λ`-linear combination of `1, z, …, z ^ (p ^ n * c.e - 1)`.
+* {forward}`TauCeti.Perfectoid.Chart.frobenius_seriesMap`:
+  $`\varphi(\operatorname{seriesMap}_c(F)) = \operatorname{seriesMap}_c(\operatorname{map}(\varphi, \operatorname{expand}(p, F)))`.
+* {forward}`TauCeti.Perfectoid.Chart.frobenius_mem_S`: the Witt-vector Frobenius preserves
+  {name}`TauCeti.Perfectoid.Chart.S` of $`c`.
+* {forward}`TauCeti.Perfectoid.Chart.frobenius_z`,
+  {forward}`TauCeti.Perfectoid.Chart.frobenius_iterate_z`: $`\varphi(z) = z^p` and
+  $`\varphi^n(z) = z^{p^n}` in {name}`TauCeti.Perfectoid.Chart.S` of $`c`.
+* {forward}`TauCeti.Perfectoid.Chart.frobE_eq`,
+  {forward}`TauCeti.Perfectoid.Chart.z_dvd_frobE_sub_p`:
+  $`\varphi^n(E) = z^{p^n \cdot e} \cdot \varphi^n(A(z)) + p` and $`z \mid \varphi^n(E) - p` in
+  {name}`TauCeti.Perfectoid.Chart.S` of $`c`.
+* {forward}`TauCeti.Perfectoid.Chart.existsUnique_frobE_dvd_sub`: unique Weierstrass division by
+  {forward}`TauCeti.Perfectoid.Chart.frobE` of $`c` and $`n` in {name}`TauCeti.Perfectoid.Chart.S`
+  of $`c` with remainder of degree $`< p^n \cdot e`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_frobE_dvd_sub_sum_z_pow`: every element of $`S` is
+  congruent modulo {forward}`TauCeti.Perfectoid.Chart.frobE` of $`c` and $`n` to a $`\Lambda`-linear
+  combination of $`1, z, \ldots, z^{p^n e - 1}`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, in *Algebraic geometry and number
+* M. Kisin, _Crystalline representations and F-crystals_, in *Algebraic geometry and number
   theory*, Progr. Math. 253 (2006).
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Publ. Math. IHÉS 128 (2018),
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Publ. Math. IHÉS 128 (2018),
   §4.
-* Adapted from `New.Lift.Chart.frobEnd_mem`, `New.Lift.Chart.frobEnd_seriesMap`,
-  `New.Lift.Chart.φ`, `New.Lift.Chart.frobE`, `New.Lift.Chart.z_dvd_frobE_sub_p`,
-  `New.Lift.Chart.weierstrass_division`, and `New.Lift.Chart.exists_dvd_sub_sum_z_pow` in
-  `src/Lib/PadicHodge/Kisin/Charts.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-  Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from `O_C` to a
-  `p`-adically complete ring `A` with `¬IsUnit (p : A)` (and `IsDomain (PreTilt A p)` with
-  `(p : A) ≠ 0` for Weierstrass division).
+* Adapted from the source's Frobenius-preserves-the-chart-ring lemma, the source's lemma computing
+  the Frobenius on series, the source's Frobenius endomorphism, the source's definition of the
+  iterates of the Frobenius on E, the source's divisibility lemma for these iterates minus p, the
+  source's Weierstrass division theorem, and the source's lemma on remainders as combinations of
+  powers of z in the file src/Lib/PadicHodge/Kisin/Charts.lean of grh-lean
+  (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), generalized from
+  $`O_C` to a $`p`-adically complete ring $`A` with $`p` not a unit in $`A` (and
+  $`\operatorname{IsDomain}(\operatorname{PreTilt}(A, p))` with $`(p : A) \ne 0` for Weierstrass
+  division).
 -/
 
 public section
@@ -86,8 +106,8 @@ section Frobenius
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (span {(p : A)}) A] {f : ℕ} (c : Chart p A f)
 
-/-- On the image of `c.seriesMap`, the Witt-vector Frobenius applies `WittVector.frobenius` to
-coefficients and substitutes `X ^ p` for `X`. -/
+/-- On the image of {lean}`c.seriesMap`, the Witt-vector Frobenius applies
+{name}`WittVector.frobenius` to coefficients and substitutes $`X^p` for {name}`X`. -/
 @[simp]
 theorem frobenius_seriesMap
     (F : (WittVector p (frobeniusFixedSubring (PreTilt A p) p f))⟦X⟧) :
@@ -115,24 +135,27 @@ theorem frobenius_seriesMap
   simpa [φ, ψ] using RingHom.congr_fun
     (RingHom.ext_powerSeries_of_isHausdorff hC (hφX.trans hψX.symm) hmem) F
 
-/-- The Witt-vector Frobenius of `W(A♭)` maps the chart ring `c.S` into itself. -/
+/-- The Witt-vector Frobenius of $`W(A^\flat)` maps the chart ring {lean}`c.S` into itself. -/
 theorem frobenius_mem_S {s : WittVector p (PreTilt A p)} (hs : s ∈ c.S) :
     WittVector.frobenius s ∈ c.S := by
   obtain ⟨F, rfl⟩ := c.mem_S.mp hs
   rw [c.frobenius_seriesMap]
   exact c.seriesMap_mem_S _
 
-/-- The ring endomorphism of `c.S` obtained by restricting the Witt-vector Frobenius of `W(A♭)`. -/
+/-- The ring endomorphism of {lean}`c.S` obtained by restricting the Witt-vector Frobenius of
+$`W(A^\flat)`. -/
 noncomputable def frobenius : c.S →+* c.S :=
   WittVector.frobenius.restrict c.S c.S fun _ hs ↦ c.frobenius_mem_S hs
 
-/-- Coercing `c.frobenius s` to `W(A♭)` equals `WittVector.frobenius s`. -/
+/-- Coercing {lean}`c.frobenius s` to $`W(A^\flat)` equals
+{lean}`WittVector.frobenius (s : WittVector p (PreTilt A p))`. -/
 @[simp]
 theorem coe_frobenius_apply (s : c.S) :
     (c.frobenius s : WittVector p (PreTilt A p)) = WittVector.frobenius (s : WittVector p _) :=
   RingHom.coe_restrict_apply _ _ _ _ s
 
-/-- Coercing `c.frobenius^[n] s` to `W(A♭)` equals `WittVector.frobenius^[n] s`. -/
+/-- Coercing {lean}`c.frobenius^[n] s` to $`W(A^\flat)` equals
+{lean}`WittVector.frobenius^[n] (s : WittVector p (PreTilt A p))`. -/
 @[simp]
 theorem coe_frobenius_iterate_apply (n : ℕ) (s : c.S) :
     (c.frobenius^[n] s : WittVector p (PreTilt A p)) =
@@ -142,7 +165,7 @@ theorem coe_frobenius_iterate_apply (n : ℕ) (s : c.S) :
   | succ n ih =>
     rw [Function.iterate_succ_apply', Function.iterate_succ_apply', coe_frobenius_apply, ih]
 
-/-- The Frobenius of `c.S` sends `z` to `z ^ p`. -/
+/-- The Frobenius of {lean}`c.S` sends {name}`z` to $`z^p`. -/
 @[simp]
 theorem frobenius_z :
     c.frobenius ⟨c.z, c.z_mem_S⟩ = ⟨c.z, c.z_mem_S⟩ ^ p := by
@@ -150,7 +173,7 @@ theorem frobenius_z :
   simp only [coe_frobenius_apply, Subring.coe_pow]
   rw [c.z_def, frobenius_teichmuller]
 
-/-- The `n`-th iterate of the Frobenius of `c.S` sends `z` to `z ^ (p ^ n)`. -/
+/-- The {lean}`n`-th iterate of the Frobenius of {lean}`c.S` sends {name}`z` to $`z^{p^n}`. -/
 @[simp]
 theorem frobenius_iterate_z (n : ℕ) :
     c.frobenius^[n] ⟨c.z, c.z_mem_S⟩ = ⟨c.z, c.z_mem_S⟩ ^ (p ^ n) := by
@@ -159,38 +182,39 @@ theorem frobenius_iterate_z (n : ℕ) :
   | succ n ih =>
     rw [Function.iterate_succ_apply', ih, map_pow, frobenius_z, ← pow_mul, mul_comm, ← pow_succ]
 
-/-- The element `φⁿ(E)` of the chart ring `c.S`. -/
+/-- The element $`\varphi^n(E)` of the chart ring {lean}`c.S`. -/
 noncomputable def frobE (n : ℕ) : c.S :=
   (c.frobenius ^ n) ⟨c.E, c.E_mem_S⟩
 
-/-- At `n = 0`, `c.frobE 0` is `E`. -/
+/-- At $`n = 0`, {lean}`c.frobE 0` is {name}`E`. -/
 @[simp]
 theorem frobE_zero : c.frobE 0 = ⟨c.E, c.E_mem_S⟩ := by
   simp [frobE]
 
-/-- `c.frobE (n + 1)` is `c.frobenius (c.frobE n)`. -/
+/-- {lean}`c.frobE (n + 1)` is {lean}`c.frobenius (c.frobE n)`. -/
 theorem frobE_succ (n : ℕ) : c.frobE (n + 1) = c.frobenius (c.frobE n) := by
   simp only [frobE, RingHom.coe_pow, Function.iterate_succ_apply']
 
-/-- Coercing `c.frobE n` to `W(A♭)` equals `WittVector.frobenius^[n] c.E`. -/
+/-- Coercing {lean}`c.frobE n` to $`W(A^\flat)` equals {lean}`WittVector.frobenius^[n] c.E`. -/
 @[simp]
 theorem coe_frobE (n : ℕ) :
     (c.frobE n : WittVector p (PreTilt A p)) = WittVector.frobenius^[n] c.E := by
   simpa only [frobE, RingHom.coe_pow] using c.coe_frobenius_iterate_apply n ⟨c.E, c.E_mem_S⟩
 
-/-- Coercing `c.frobE n` to `W(A♭)` equals `(frobeniusEquiv p A♭ ^ n) c.E`. -/
+/-- Coercing {lean}`c.frobE n` to $`W(A^\flat)` equals
+{lean}`(WittVector.frobeniusEquiv p (PreTilt A p) ^ n) c.E`. -/
 theorem coe_frobE_eq_frobeniusEquiv_pow (n : ℕ) :
     (c.frobE n : WittVector p (PreTilt A p)) =
       (WittVector.frobeniusEquiv p (PreTilt A p) ^ n) c.E := by
   rw [c.coe_frobE, RingAut.coe_pow, WittVector.frobeniusEquiv_apply]
 
-/-- The `n`-fold shifted Fontaine map kills `c.frobE n`. -/
+/-- The {lean}`n`-fold shifted Fontaine map kills {lean}`c.frobE n`. -/
 theorem fontaineThetaShifted_frobE (n : ℕ) :
     TauCeti.WittVector.fontaineThetaShifted A p n (c.frobE n) = 0 := by
   rw [c.coe_frobE_eq_frobeniusEquiv_pow n]
   exact (c.frobeniusEquiv_pow_E_dvd_iff n).mp dvd_rfl
 
-/-- Explicit formula `φⁿ(E) = z ^ (p ^ n * e) * φ^[n](A(z)) + p` in `c.S`. -/
+/-- Explicit formula $`\varphi^n(E) = z^{p^n \cdot e} \cdot \varphi^n(A(z)) + p` in {lean}`c.S`. -/
 theorem frobE_eq (n : ℕ) :
     c.frobE n =
       ⟨c.z, c.z_mem_S⟩ ^ (p ^ n * c.e) * c.frobenius^[n] c.unitSeriesS + p := by
@@ -202,7 +226,7 @@ theorem frobE_eq (n : ℕ) :
 private theorem pow_mul_e_ne_zero (n : ℕ) : p ^ n * c.e ≠ 0 :=
   mul_ne_zero (pow_ne_zero n hp.out.ne_zero) c.e_ne_zero
 
-/-- The element `z` divides `φⁿ(E) - p` in `c.S`. -/
+/-- The element {name}`z` divides $`\varphi^n(E) - p` in {lean}`c.S`. -/
 theorem z_dvd_frobE_sub_p (n : ℕ) : ⟨c.z, c.z_mem_S⟩ ∣ c.frobE n - p := by
   rw [c.frobE_eq n, add_sub_cancel_right]
   exact dvd_mul_of_dvd_left (dvd_pow_self _ (c.pow_mul_e_ne_zero n)) _
@@ -214,8 +238,8 @@ section Weierstrass
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (span {(p : A)}) A] {f : ℕ} (c : Chart p A f) [IsDomain (PreTilt A p)]
 
-/-- Under `c.seriesEquiv`, `c.frobenius` corresponds to applying `WittVector.frobenius` to
-coefficients and expanding `X ↦ X ^ p`. -/
+/-- Under {lean}`c.seriesEquiv`, {lean}`c.frobenius` corresponds to applying
+{name}`WittVector.frobenius` to coefficients and expanding $`X \mapsto X^p`. -/
 @[simp]
 theorem frobenius_seriesEquiv (hpA : (p : A) ≠ 0)
     (F : (WittVector p (frobeniusFixedSubring (PreTilt A p) p f))⟦X⟧) :
@@ -225,15 +249,17 @@ theorem frobenius_seriesEquiv (hpA : (p : A) ≠ 0)
   Subtype.ext (by rw [coe_frobenius_apply, coe_seriesEquiv_apply, coe_seriesEquiv_apply,
     c.frobenius_seriesMap])
 
-/-- Under `c.seriesEquiv`, `c.unitSeries` maps to `c.unitSeriesS`. -/
+/-- Under {lean}`c.seriesEquiv`, {lean}`c.unitSeries` maps to {lean}`c.unitSeriesS`. -/
 @[simp]
 theorem seriesEquiv_unitSeries (hpA : (p : A) ≠ 0) :
     c.seriesEquiv hpA c.unitSeries = c.unitSeriesS :=
   Subtype.ext (by rw [coe_seriesEquiv_apply, coe_unitSeriesS])
 
-/-- **Weierstrass division by `φⁿ(E)` in `c.S`.** When `A♭` is a domain and `(p : A) ≠ 0`, every
-element `s ∈ c.S` has a unique remainder `r` of degree `< p ^ n * c.e` over `Λ` such that
-`c.frobE n ∣ s - c.seriesEquiv hpA r` in `c.S`. -/
+/-- *Weierstrass division by $`\varphi^n(E)` in {lean}`c.S`.* When $`A^\flat` is a domain and
+$`(p : A) \ne 0`, every element {lean}`(s : WittVector p (PreTilt A p)) ∈ c.S` has a unique
+remainder $`r` of degree $`< p^n \cdot e` over $`\Lambda` such that
+{lean}`fun r : PowerSeries (WittVector p (frobeniusFixedSubring (PreTilt A p) p f)) ↦ c.frobE n ∣ s - c.seriesEquiv hpA r`
+in {lean}`c.S`. -/
 theorem existsUnique_frobE_dvd_sub (hpA : (p : A) ≠ 0) (n : ℕ) (s : c.S) :
     ∃! r : Polynomial.degreeLT
         (WittVector p (frobeniusFixedSubring (PreTilt A p) p f)) (p ^ n * c.e),
@@ -277,8 +303,8 @@ theorem existsUnique_frobE_dvd_sub (hpA : (p : A) ≠ 0) (n : ℕ) (s : c.S) :
   exact Subtype.ext
     (H.elim hG_ne ⟨hG_ord.symm ▸ Polynomial.mem_degreeLT.mp r'.property, hq'⟩).2.symm
 
-/-- Every element of `c.S` is congruent modulo `c.frobE n` to a `Λ`-linear combination of
-`1, z, …, z ^ (p ^ n * c.e - 1)`. -/
+/-- Every element of {lean}`c.S` is congruent modulo {lean}`c.frobE n` to a $`\Lambda`-linear
+combination of $`1, z, \ldots, z^{p^n e - 1}`. -/
 theorem exists_frobE_dvd_sub_sum_z_pow (hpA : (p : A) ≠ 0) (n : ℕ) (s : c.S) :
     ∃ w : Fin (p ^ n * c.e) → WittVector p (frobeniusFixedSubring (PreTilt A p) p f),
       c.frobE n ∣ s - ∑ i : Fin (p ^ n * c.e),

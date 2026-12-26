@@ -10,49 +10,59 @@ public import TauCeti.RingTheory.Huber.Pair.Complete
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Plus
 import TauCeti.RingTheory.Ideal.Quotient.Frobenius
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Fontaine's map for the tilt of a complete uniform Tate ring
 
-Let `B` be a nonzero complete Hausdorff uniform Tate ring in which `p` is topologically nilpotent,
-with tilt `B♭ = uniformTilt p B`, and let `B⁺ ⊆ B°` be a ring of integral elements, with integral
-tilt `B♭⁺ = lim_{x ↦ x ^ p} B⁺`. Then `p` is not a unit of `B⁺` and `B⁺` is `p`-adically complete,
-so Mathlib's tilt `PreTilt B⁺ p = lim_{x ↦ x ^ p} B⁺ ⧸ p` and Fontaine's map
-`WittVector.fontaineTheta B⁺ p : W(PreTilt B⁺ p) → B⁺` are defined. Reducing every coordinate
-modulo `p` identifies `B♭⁺` with `PreTilt B⁺ p` as rings, and under this identification the sharp
-map `x ↦ x♯ = x⁽⁰⁾` of `B♭⁺` is Mathlib's `PreTilt.untilt`. Transporting `fontaineTheta` along it
-gives *Fontaine's map* `θ_B : W(B♭⁺) → B⁺`, `∑ₙ [xₙ] pⁿ ↦ ∑ₙ xₙ♯ pⁿ`.
+Let $`B` be a nonzero complete Hausdorff uniform Tate ring in which $`p` is topologically nilpotent,
+with tilt $`B^\flat = \operatorname{uniformTilt}(p, B)`, and let $`B^+ \subseteq B^\circ` be a ring
+of integral elements, with integral tilt $`B^{\flat+} = \lim_{x \mapsto x^p} B^+`. Then $`p` is not
+a unit of $`B^+` and $`B^+` is $`p`-adically complete, so Mathlib's tilt
+$`\operatorname{PreTilt}(B^+, p) = \lim_{x \mapsto x^p} B^+ / p` and Fontaine's map
+$`\operatorname{fontaineTheta}(B^+, p) : W(\operatorname{PreTilt}(B^+, p)) \to B^+`
+({name}`WittVector.fontaineTheta`) are defined. Reducing every coordinate modulo $`p` identifies
+$`B^{\flat+}` with $`\operatorname{PreTilt}(B^+, p)` as rings, and under this identification the
+sharp map $`x \mapsto x^\sharp = x^{(0)}` of $`B^{\flat+}` is Mathlib's {name}`PreTilt.untilt`.
+Transporting {name (full := WittVector.fontaineTheta)}`fontaineTheta` along it gives _Fontaine's
+map_ $`\theta_B : W(B^{\flat+}) \to B^+`, $`\sum_n [x_n] p^n \mapsto \sum_n x_n^\sharp p^n`.
 
-The map `θ_B` is the unique ring homomorphism `W(B♭⁺) → B⁺` sending each Teichmüller
-representative `[x]` to `x♯`, it is natural in `B` for continuous plus-preserving ring
-homomorphisms, and it is surjective when Frobenius is surjective on `B⁺ ⧸ p`, for instance when `B`
-is perfectoid. Perfectoidness is not assumed anywhere else.
+The map $`\theta_B` is the unique ring homomorphism $`W(B^{\flat+}) \to B^+` sending each
+Teichmüller representative $`[x]` to $`x^\sharp`, it is natural in $`B` for continuous
+plus-preserving ring homomorphisms, and it is surjective when Frobenius is surjective on $`B^+ / p`,
+for instance when $`B` is perfectoid. Perfectoidness is not assumed anywhere else.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.uniformTilt.plusEquivPreTilt p h`: the ring isomorphism
-  `B♭⁺ ≃+* PreTilt B⁺ p`, `x ↦ (x⁽ⁿ⁾ mod p)ₙ`.
-* `TauCeti.Perfectoid.uniformTilt.theta p h`: Fontaine's map `θ_B : W(B♭⁺) →+* B⁺`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.plusEquivPreTilt` applied to $`p` and $`h`: the ring
+  isomorphism $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`,
+  $`x \mapsto (x^{(n)} \bmod p)_n`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.theta` applied to $`p` and $`h`: Fontaine's map
+  $`\theta_B`, a ring homomorphism $`W(B^{\flat+}) \to B^+`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.uniformTilt.untilt_plusEquivPreTilt`: `PreTilt.untilt` corresponds to the
-  sharp map of `B♭⁺`.
-* `TauCeti.Perfectoid.uniformTilt.theta_eq_fontaineTheta`: `θ_B` is Mathlib's `fontaineTheta`
-  under `B♭⁺ ≃+* PreTilt B⁺ p`.
-* `TauCeti.Perfectoid.uniformTilt.theta_teichmuller`: `θ_B [x] = x♯`.
-* `TauCeti.Perfectoid.uniformTilt.theta_unique`: `θ_B` is the only ring homomorphism with this
-  property.
-* `TauCeti.Perfectoid.uniformTilt.theta_map`: naturality, `θ_C ∘ W(g♭) = g ∘ θ_B`.
-* `TauCeti.Perfectoid.uniformTilt.surjective_theta`: `θ_B` is surjective when Frobenius is
-  surjective modulo `p`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.untilt_plusEquivPreTilt`: {name}`PreTilt.untilt`
+  corresponds to the sharp map of $`B^{\flat+}`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.theta_eq_fontaineTheta`: $`\theta_B` is Mathlib's
+  {name (full := WittVector.fontaineTheta)}`fontaineTheta` under
+  $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.theta_teichmuller`: $`\theta_B([x]) = x^\sharp`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.theta_unique`: $`\theta_B` is the only ring homomorphism
+  with this property.
+* {forward}`TauCeti.Perfectoid.uniformTilt.theta_map`: naturality,
+  $`\theta_C \circ W(g^\flat) = g \circ \theta_B`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.surjective_theta`: $`\theta_B` is surjective when
+  Frobenius is surjective modulo $`p`.
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1 and
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1 and
   Definition 2.7.3.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.2 and Definition 3.5.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.2 and Definition 3.5.
 -/
 
 public section
@@ -74,26 +84,28 @@ section PreTilt
 variable [Fact (¬IsUnit (p : Bplus))]
 
 variable (p) in
-/-- **The integral tilt is Mathlib's `PreTilt`**: reducing every coordinate modulo `p` is a ring
-isomorphism `B♭⁺ ≃+* PreTilt B⁺ p = lim_{x ↦ x ^ p} B⁺ ⧸ p`. This is `plusEquiv` for the ideal
-`(p)`, with Mathlib's `PreTilt` as target. -/
+/-- *The integral tilt is Mathlib's {name}`PreTilt`*: reducing every coordinate modulo {lean}`p` is
+a ring isomorphism
+$`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p) = \lim_{x \mapsto x^p} B^+ / p`. This is
+{name}`plusEquiv` for the ideal $`(p)`, with Mathlib's {name}`PreTilt` as target. -/
 noncomputable def plusEquivPreTilt : plusSubring p h ≃+* PreTilt Bplus p :=
   have := h.isAdicComplete_span_natCast p hpn.out
   plusEquiv h (Ideal.span {(p : Bplus)})
 
-/-- `plusEquivPreTilt` is `plusEquiv` for the ideal `(p)`; this holds by definition, as
-`PreTilt B⁺ p` is defined to be `Perfection (B⁺ ⧸ p) p`. -/
+/-- {name}`plusEquivPreTilt` is {name}`plusEquiv` for the ideal $`(p)`; this holds by definition, as
+$`\operatorname{PreTilt}(B^+, p)` is defined to be $`\operatorname{Perfection}(B^+ / p, p)`. -/
 theorem plusEquivPreTilt_apply [IsAdicComplete (Ideal.span {(p : Bplus)}) Bplus]
     (x : plusSubring p h) : plusEquivPreTilt p h x = plusEquiv h (Ideal.span {(p : Bplus)}) x :=
   (rfl)
 
-/-- The inverse of `plusEquivPreTilt` is the inverse of `plusEquiv` for the ideal `(p)`. -/
+/-- The inverse of {name}`plusEquivPreTilt` is the inverse of {name}`plusEquiv` for the ideal
+$`(p)`. -/
 theorem plusEquivPreTilt_symm_apply [IsAdicComplete (Ideal.span {(p : Bplus)}) Bplus]
     (y : PreTilt Bplus p) :
     (plusEquivPreTilt p h).symm y = (plusEquiv h (Ideal.span {(p : Bplus)})).symm y :=
   (rfl)
 
-/-- `plusEquivPreTilt` reduces every coordinate modulo `p`. -/
+/-- {name}`plusEquivPreTilt` reduces every coordinate modulo {lean}`p`. -/
 @[simp]
 theorem coeff_plusEquivPreTilt (x : plusSubring p h) (n : ℕ) :
     PreTilt.coeff n (plusEquivPreTilt p h x) =
@@ -103,7 +115,7 @@ theorem coeff_plusEquivPreTilt (x : plusSubring p h) (n : ℕ) :
 
 variable [IsAdicComplete (Ideal.span {(p : Bplus)}) Bplus]
 
-/-- The sharp map of the inverse of `plusEquivPreTilt` is Mathlib's `PreTilt.untilt`. -/
+/-- The sharp map of the inverse of {name}`plusEquivPreTilt` is Mathlib's {name}`PreTilt.untilt`. -/
 @[simp]
 theorem plusSharp_plusEquivPreTilt_symm (y : PreTilt Bplus p) :
     plusSharp p h ((plusEquivPreTilt p h).symm y) = PreTilt.untilt y :=
@@ -114,8 +126,9 @@ theorem plusSharp_plusEquivPreTilt_symm (y : PreTilt Bplus p) :
     unfold PreTilt.untilt
     exact congrArg Subtype.val (congrFun Perfection.coe_teichmuller_eq_teichmuller₀ y).symm
 
-/-- **The sharp map is `PreTilt.untilt`**: under `B♭⁺ ≃+* PreTilt B⁺ p`, Mathlib's untilt
-`PreTilt B⁺ p → B⁺` is the sharp map `x ↦ x♯ = x⁽⁰⁾`. -/
+/-- *The sharp map is {name}`PreTilt.untilt`*: under
+$`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`, Mathlib's untilt
+$`\operatorname{PreTilt}(B^+, p) \to B^+` is the sharp map $`x \mapsto x^\sharp = x^{(0)}`. -/
 @[simp]
 theorem untilt_plusEquivPreTilt (x : plusSubring p h) :
     PreTilt.untilt (plusEquivPreTilt p h x) = plusSharp p h x := by
@@ -123,8 +136,9 @@ theorem untilt_plusEquivPreTilt (x : plusSubring p h) :
 
 end PreTilt
 
-/-- Ring homomorphisms from `W(B♭⁺)` to a `p`-adically separated ring agree once they agree on
-Teichmüller representatives, as `B♭⁺ ≃+* PreTilt B⁺ p` is perfect of characteristic `p`. -/
+/-- Ring homomorphisms from $`W(B^{\flat+})` to a {lean}`p`-adically separated ring agree once they
+agree on Teichmüller representatives, as $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)` is
+perfect of characteristic {lean}`p`. -/
 private theorem ringHom_ext_teichmuller [Nontrivial B] {S : Type*} [CommRing S]
     [IsHausdorff (Ideal.span {(p : S)}) S] {f g : 𝕎 (plusSubring p h) →+* S}
     (hfg : ∀ x, f (teichmuller p x) = g (teichmuller p x)) : f = g := by
@@ -145,26 +159,28 @@ section Theta
 variable [Nontrivial B]
 
 variable (p) in
-/-- **Fontaine's map** `θ_B : W(B♭⁺) → B⁺` of the tilt of a nonzero complete uniform Tate ring in
-which `p` is topologically nilpotent, `∑ₙ [xₙ] pⁿ ↦ ∑ₙ xₙ♯ pⁿ`. It is Mathlib's
-`WittVector.fontaineTheta` transported along `B♭⁺ ≃+* PreTilt B⁺ p`
-(`theta_eq_fontaineTheta`), and it is characterised by `θ_B [x] = x♯` (`theta_teichmuller`,
-`theta_unique`). -/
+/-- *Fontaine's map* $`\theta_B : W(B^{\flat+}) \to B^+` of the tilt of a nonzero complete uniform
+Tate ring in which {lean}`p` is topologically nilpotent,
+$`\sum_n [x_n] p^n \mapsto \sum_n x_n^\sharp p^n`. It is Mathlib's {name}`WittVector.fontaineTheta`
+transported along $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`
+({forward}`theta_eq_fontaineTheta`), and it is characterised by $`\theta_B([x]) = x^\sharp`
+({forward}`theta_teichmuller`, {forward}`theta_unique`). -/
 noncomputable def theta : 𝕎 (plusSubring p h) →+* Bplus :=
   have : Fact (¬IsUnit (p : Bplus)) :=
     ⟨h.not_isUnit_natCast_of_isTopologicallyNilpotent p hpn.out⟩
   have := h.isAdicComplete_span_natCast p hpn.out
   (WittVector.fontaineTheta Bplus p).comp (WittVector.map (plusEquivPreTilt p h).toRingHom)
 
-/-- `θ_B` is Mathlib's `fontaineTheta` under the identification `B♭⁺ ≃+* PreTilt B⁺ p`. -/
+/-- $`\theta_B` is Mathlib's {name (full := WittVector.fontaineTheta)}`fontaineTheta` under the
+identification $`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`. -/
 theorem theta_eq_fontaineTheta [Fact (¬IsUnit (p : Bplus))]
     [IsAdicComplete (Ideal.span {(p : Bplus)}) Bplus] :
     theta p h = (WittVector.fontaineTheta Bplus p).comp
       (WittVector.map (plusEquivPreTilt p h).toRingHom) :=
   (rfl)
 
-/-- **`θ_B [x] = x♯`**: Fontaine's map sends the Teichmüller representative of `x ∈ B♭⁺` to its
-sharp. -/
+/-- *$`\theta_B([x]) = x^\sharp`*: Fontaine's map sends the Teichmüller representative of
+$`x \in B^{\flat+}` to its sharp. -/
 @[simp]
 theorem theta_teichmuller (x : plusSubring p h) :
     theta p h (teichmuller p x) = plusSharp p h x := by
@@ -173,15 +189,17 @@ theorem theta_teichmuller (x : plusSubring p h) :
   have := h.isAdicComplete_span_natCast p hpn.out
   simp [theta_eq_fontaineTheta, WittVector.map_teichmuller, WittVector.fontaineTheta_teichmuller]
 
-/-- **Uniqueness of Fontaine's map**: `θ_B` is the only ring homomorphism `W(B♭⁺) → B⁺` sending
-the Teichmüller representative `[x]` to `x♯` for every `x ∈ B♭⁺`. -/
+/-- *Uniqueness of Fontaine's map*: $`\theta_B` is the only ring homomorphism
+$`W(B^{\flat+}) \to B^+` sending the Teichmüller representative $`[x]` to $`x^\sharp` for every
+$`x \in B^{\flat+}`. -/
 theorem theta_unique (f : 𝕎 (plusSubring p h) →+* Bplus)
     (hf : ∀ x, f (teichmuller p x) = plusSharp p h x) : f = theta p h :=
   have := h.isAdicComplete_span_natCast p hpn.out
   ringHom_ext_teichmuller h fun x ↦ by rw [hf, theta_teichmuller]
 
-/-- Fontaine's map is surjective when every element of `B⁺` is a `p`-th power modulo `p`, that is,
-when Frobenius is surjective on `B⁺ ⧸ p`; this holds when `B` is perfectoid. -/
+/-- Fontaine's map is surjective when every element of $`B^+` is a {lean}`p`-th power modulo
+{lean}`p`, that is, when Frobenius is surjective on $`B^+ / p`; this holds when {lean}`B` is
+perfectoid. -/
 theorem surjective_theta (hF : ∀ x : Bplus, ∃ y, (p : Bplus) ∣ x - y ^ p) :
     Function.Surjective (theta p h) := by
   have : Fact (¬IsUnit (p : Bplus)) :=
@@ -197,8 +215,8 @@ variable {C : Type*} [CommRing C] [UniformSpace C] [IsUniformAddGroup C] [IsTopo
   {Cplus : Subring C} (hC : IsRingOfIntegralElements Cplus)
   (g : B →+* C) (hg : Continuous g) (hgplus : ∀ x ∈ Bplus, g x ∈ Cplus)
 
-/-- **Naturality of Fontaine's map**: for a continuous ring homomorphism `g : B → C` carrying `B⁺`
-into `C⁺`, `θ_C ∘ W(g♭) = g ∘ θ_B` on `W(B♭⁺)`. -/
+/-- *Naturality of Fontaine's map*: for a continuous ring homomorphism $`g : B \to C` carrying
+$`B^+` into $`C^+`, $`\theta_C \circ W(g^\flat) = g \circ \theta_B` on $`W(B^{\flat+})`. -/
 theorem theta_map (x : 𝕎 (plusSubring p h)) :
     (theta p hC (WittVector.map ((map (p := p) g hg).restrict _ _
       fun _ hy ↦ map_mem_plusSubring g hg hgplus hy) x) : C) = g (theta p h x) := by

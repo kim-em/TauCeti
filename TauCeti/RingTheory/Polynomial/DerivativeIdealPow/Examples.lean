@@ -11,6 +11,8 @@ import Mathlib.Algebra.Polynomial.Eval.SMul
 import Mathlib.Tactic.IntervalCases
 import Mathlib.Tactic.NormNum
 
+set_option doc.verso true
+
 /-!
 # Examples for derivative divisibility in ideal powers
 
@@ -20,7 +22,7 @@ example differentiates in a variable other than the first.
 
 ## References
 
-* H. Iwaniec and E. Kowalski, *Analytic Number Theory*, Lemma 11.14 and (11.22), p. 283.
+* H. Iwaniec and E. Kowalski, _Analytic Number Theory_, Lemma 11.14 and (11.22), p. 283.
 -/
 
 public section

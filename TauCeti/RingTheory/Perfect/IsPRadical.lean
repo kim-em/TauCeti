@@ -7,34 +7,40 @@ module
 
 public import Mathlib.FieldTheory.IsPerfectClosure
 public import Mathlib.RingTheory.Spectrum.Prime.Homeomorph
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Spectra of `p`-radical ring maps and maps into perfect rings
+# Spectra of $`p`-radical ring maps and maps into perfect rings
 
-A ring map `i : K →+* L` is `p`-radical (Mathlib's `IsPRadical i p`) if some `p ^ n`-th power of
-every element of `L` lies in the image of `K` and the kernel of `i` consists of `p`-nilpotent
-elements. The basic example is the colimit perfection `PerfectClosure K p` of a ring `K` of
-characteristic `p`.
+A ring map $`i` from $`K` to $`L` is $`p`-radical (Mathlib's {name}`IsPRadical` applied to $`i` and
+$`p`) if some $`p^n`-th power of every element of $`L` lies in the image of $`K` and the kernel of
+$`i` consists of $`p`-nilpotent elements. The basic example is the colimit perfection
+{name}`PerfectClosure` applied to $`K` and $`p`, for a ring $`K` of characteristic $`p`.
 
-This file records the facts about `p`-radical maps that make `Spec L → Spec K` behave like a
-perfection: `i` is integral, it induces a homeomorphism of prime spectra, and when `p = 0` in `K`
-every ring map from `K` to a perfect ring extends uniquely along `i`. Unlike Mathlib's
-`PerfectRing.liftEquiv`, the last statement assumes no `ExpChar` instances, so it applies to the
-zero ring, which is perfect but has no exponential characteristic. This is the form needed for the
-ring of global sections of a perfect scheme, which is the zero ring for the empty scheme.
+This file records the facts about $`p`-radical maps that make
+$`\operatorname{Spec} L \to \operatorname{Spec} K` behave like a perfection: $`i` is integral, it
+induces a homeomorphism of prime spectra, and when $`p = 0` in $`K` every ring map from $`K` to a
+perfect ring extends uniquely along $`i`. Unlike Mathlib's {name}`PerfectRing.liftEquiv`, the last
+statement assumes no {name}`ExpChar` instances, so it applies to the zero ring, which is perfect but
+has no exponential characteristic. This is the form needed for the ring of global sections of a
+perfect scheme, which is the zero ring for the empty scheme.
 
 ## Main results
 
-* `IsPRadical.isIntegral`: a `p`-radical ring map is integral.
-* `IsPRadical.isHomeomorph_comap`: a `p`-radical ring map induces a homeomorphism of prime spectra.
-* `IsPRadical.bijective_comp`: if `p = 0` in `K` and `M` is a perfect ring, then precomposition
-  with a `p`-radical map `i : K →+* L` is a bijection `(L →+* M) → (K →+* M)`.
-* `IsPRadical.liftEquiv`: the inverse of this bijection, the extension along `i`, as an
-  equivalence `(K →+* M) ≃ (L →+* M)`.
+* {forward}`IsPRadical.isIntegral`: a $`p`-radical ring map is integral.
+* {forward}`IsPRadical.isHomeomorph_comap`: a $`p`-radical ring map induces a homeomorphism of prime
+  spectra.
+* {forward}`IsPRadical.bijective_comp`: if $`p = 0` in $`K` and $`M` is a perfect ring, then
+  precomposition with a $`p`-radical map $`i` from $`K` to $`L` is a bijection
+  $`(L \to_{+*} M) \to (K \to_{+*} M)` between sets of ring maps.
+* {forward}`IsPRadical.liftEquiv`: the inverse of this bijection, the extension along $`i`, as an
+  equivalence between ring maps from $`K` to $`M` and ring maps from $`L` to $`M`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*, Invent. Math.
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_, Invent. Math.
   209 (2017), Section 3.
 * The Stacks Project, [Tag 0BR8](https://stacks.math.columbia.edu/tag/0BR8), for the
   homeomorphism of spectra.
@@ -47,23 +53,23 @@ namespace IsPRadical
 variable {K L M : Type*} [CommRing K] [CommRing L] [CommRing M] (i : K →+* L) (p : ℕ)
   [IsPRadical i p]
 
-/-- **A `p`-radical ring map is integral**: every element of the target has a `p ^ n`-th power in
+/-- *A {lean}`p`-radical ring map is integral*: every element of the target has a $`p^n`-th power in
 the image of the source. -/
 theorem isIntegral [NeZero p] : i.IsIntegral := fun x ↦ by
   obtain ⟨n, y, hy⟩ := IsPRadical.pow_mem i p x
   let _ := i.toAlgebra
   exact IsIntegral.of_pow (pow_pos (Nat.pos_of_neZero p) n) (hy ▸ i.isIntegralElem_map)
 
-/-- **A `p`-radical ring map induces a homeomorphism of prime spectra.** -/
+/-- *A {lean}`p`-radical ring map induces a homeomorphism of prime spectra.* -/
 theorem isHomeomorph_comap [NeZero p] : IsHomeomorph (PrimeSpectrum.comap i) :=
   PrimeSpectrum.isHomeomorph_comap i
     (fun x ↦ let ⟨n, y, hy⟩ := IsPRadical.pow_mem i p x
       ⟨p ^ n, pow_pos (Nat.pos_of_neZero p) n, y, hy⟩)
     ((IsPRadical.ker_le i p).trans pNilradical_le_nilradical)
 
-/-- **Ring maps into a perfect ring extend uniquely along a `p`-radical map.** If `p = 0` in `K`
-and `M` is a perfect ring, then `f ↦ f.comp i` is a bijection from `L →+* M` to `K →+* M`. The
-ring `M` may be the zero ring. -/
+/-- *Ring maps into a perfect ring extend uniquely along a {lean}`p`-radical map.* If $`p = 0` in
+{lean}`K` and {lean}`M` is a perfect ring, then {lean}`fun f : L →+* M ↦ f.comp i` is a bijection
+from {lean}`L →+* M` to {lean}`K →+* M`. The ring {lean}`M` may be the zero ring. -/
 theorem bijective_comp [hp : Fact p.Prime] (hK : (p : K) = 0) [PerfectRing M p] :
     Function.Bijective fun f : L →+* M ↦ f.comp i := by
   rcases subsingleton_or_nontrivial M with hM' | hM'
@@ -94,10 +100,11 @@ theorem bijective_comp [hp : Fact p.Prime] (hK : (p : K) = 0) [PerfectRing M p] 
     (CharP.charP_iff_prime_eq_zero hp.out).2 (by rw [← map_natCast i, hK, map_zero])
   exact ⟨PerfectRing.lift i j p, PerfectRing.lift_comp i j p⟩
 
-/-- **Ring maps into a perfect ring extend uniquely along a `p`-radical map**, as an equivalence:
-if `p = 0` in `K` and `M` is a perfect ring, a ring map `K →+* M` extends along `i` to `L →+* M`,
-with inverse `f ↦ f.comp i`. Unlike Mathlib's `PerfectRing.liftEquiv`, no `ExpChar` instance is
-assumed, so `M` may be the zero ring. -/
+/-- *Ring maps into a perfect ring extend uniquely along a {lean}`p`-radical map*, as an
+equivalence: if $`p = 0` in {lean}`K` and {lean}`M` is a perfect ring, a ring map {lean}`K →+* M`
+extends along {lean}`i` to {lean}`L →+* M`, with inverse {lean}`fun f : L →+* M ↦ f.comp i`. Unlike
+Mathlib's {name}`PerfectRing.liftEquiv`, no {name}`ExpChar` instance is assumed, so {lean}`M` may be
+the zero ring. -/
 noncomputable def liftEquiv [Fact p.Prime] (hK : (p : K) = 0) [PerfectRing M p] :
     (K →+* M) ≃ (L →+* M) :=
   (Equiv.ofBijective _ (bijective_comp i p hK)).symm

@@ -17,60 +17,68 @@ import TauCeti.LinearAlgebra.TensorProduct.Kernel
 import TauCeti.LinearAlgebra.TensorProduct.Range
 import TauCeti.LinearAlgebra.TensorProduct.Submodule
 import TauCeti.RingTheory.FittingIdeal.Projective.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Finite projective patching data over an exact square
 
-Let `R → R₁, R₂ → L` be an exact square of commutative rings (`TauCeti.ExactSquare`) and let
-`D = (M₁, M₂, α)` be a patching datum over it, with module of sections `M`
-(`TauCeti.PatchingData.sections`). The comparison maps `R₁ ⊗[R] M → M₁` and `R₂ ⊗[R] M → M₂` need
-not be surjective in general. This file proves the results of Kedlaya–Liu that control them.
+Let $`R \to R_1, R_2 \to L` be an exact square of commutative rings ({name}`TauCeti.ExactSquare`)
+and let $`D = (M_1, M_2, \alpha)` be a patching datum over it, with module of sections $`M`
+({name}`TauCeti.PatchingData.sections`). The comparison maps $`R_1 \otimes_{R} M \to M_1` and
+$`R_2 \otimes_{R} M \to M_2` need not be surjective in general. This file proves the results of
+Kedlaya–Liu that control them.
 
-First, surjectivity of the first comparison map already gives surjectivity of the second, and
-every element of the overlap `L ⊗[R₂] M₂` is then a difference `α (1 ⊗ x₁) - 1 ⊗ x₂`. When `M₁`
-and `M₂` are moreover finite, a finitely generated submodule of `M` surjects onto both pieces
-(Kedlaya–Liu, Lemma 1.3.8).
+First, surjectivity of the first comparison map already gives surjectivity of the second, and every
+element of the overlap $`L \otimes_{R_2} M_2` is then a difference
+$`\alpha (1 \otimes x_1) - 1 \otimes x_2`. When $`M_1` and $`M_2` are moreover finite, a finitely
+generated submodule of $`M` surjects onto both pieces (Kedlaya–Liu, Lemma 1.3.8).
 
-Second, suppose that the first comparison map is surjective for *every* patching datum whose
-pieces are finite projective (`TauCeti.UniversalPatching`). Then for every such datum the module of
-sections `M` is finitely presented and both comparison maps are bijective
-(Kedlaya–Liu, Lemma 1.3.9(a)). So the datum is recovered from `M` by extension of scalars. The
-surjectivity hypothesis has to be verified separately for each kind of square: by density for
-glueing squares of complete Tate rings, and by the Beauville–Laszlo argument for completions.
+Second, suppose that the first comparison map is surjective for _every_ patching datum whose pieces
+are finite projective ({forward}`TauCeti.UniversalPatching`). Then for every such datum the module
+of sections $`M` is finitely presented and both comparison maps are bijective (Kedlaya–Liu, Lemma
+1.3.9(a)). So the datum is recovered from $`M` by extension of scalars. The surjectivity hypothesis
+has to be verified separately for each kind of square: by density for glueing squares of complete
+Tate rings, and by the Beauville–Laszlo argument for completions.
 
 Finally, if the corner spectra cover all maximal ideals of the base
-(`TauCeti.ExactSquare.CoversMaximal`), the sections are projective (Kedlaya–Liu, Lemma 1.3.9(b)).
-This descends idempotence of Fitting ideals through the exact square, without requiring flatness
-of either corner map.
+({name}`TauCeti.ExactSquare.CoversMaximal`), the sections are projective (Kedlaya–Liu, Lemma
+1.3.9(b)). This descends idempotence of Fitting ideals through the exact square, without requiring
+flatness of either corner map.
 
-The proof presents `M` by a finite free module `F`: a morphism `Can F ⟶ D` with surjective
-components exists by Lemma 1.3.8. Its kernel is again a finite projective patching datum, because
-both components split, so the hypothesis applies to it. This makes the sequence of sections
-`0 → sections (ker) → F → M → 0` exact on the right, and the five lemma compares it with the
-pieces.
+The proof presents $`M` by a finite free module $`F`: a morphism $`\operatorname{Can}(F) \to D` with
+surjective components exists by Lemma 1.3.8. Its kernel is again a finite projective patching datum,
+because both components split, so the hypothesis applies to it. This makes the sequence of sections
+$`0 \to \operatorname{sections}(\ker) \to F \to M \to 0` exact on the right, and the five lemma
+compares it with the pieces.
 
 ## Main definitions
 
-* `TauCeti.UniversalPatching R R₁ R₂ L`: the first comparison map of every patching datum with
+* {name}`TauCeti.UniversalPatching` R R₁ R₂ L: the first comparison map of every patching datum with
   finite projective pieces is surjective.
 
 ## Main results
 
-* `TauCeti.ExactSquare.exists_transition_compareLeft_sub_compareRight_eq`,
-  `TauCeti.ExactSquare.surjective_compareRight`,
-  `TauCeti.ExactSquare.exists_fg_surjective_compareLeft_compareRight`: Kedlaya–Liu, Lemma 1.3.8.
-* `TauCeti.ExactSquare.finite_sections`, `TauCeti.ExactSquare.finitePresentation_sections`: the
-  sections of a finite projective datum are finitely presented, under `UniversalPatching`.
-* `TauCeti.ExactSquare.bijective_compareLeft`, `TauCeti.ExactSquare.bijective_compareRight`: both
-  comparison maps of a finite projective datum are bijective, under `UniversalPatching`.
-* `TauCeti.ExactSquare.projective_of_baseChange`: projectivity of a finitely presented module
-  is detected by its two scalar extensions under maximal-ideal covering.
-* `TauCeti.ExactSquare.projective_sections`: the sections are projective under
-  `UniversalPatching` and maximal-ideal covering.
+* {forward}`TauCeti.ExactSquare.exists_transition_compareLeft_sub_compareRight_eq`,
+  {forward}`TauCeti.ExactSquare.surjective_compareRight`,
+  {forward}`TauCeti.ExactSquare.exists_fg_surjective_compareLeft_compareRight`: Kedlaya–Liu, Lemma
+  1.3.8.
+* {forward}`TauCeti.ExactSquare.finite_sections`,
+  {forward}`TauCeti.ExactSquare.finitePresentation_sections`: the sections of a finite projective
+  datum are finitely presented, under
+  {forward (full := TauCeti.UniversalPatching)}`UniversalPatching`.
+* {forward}`TauCeti.ExactSquare.bijective_compareLeft`,
+  {forward}`TauCeti.ExactSquare.bijective_compareRight`: both comparison maps of a finite projective
+  datum are bijective, under {forward (full := TauCeti.UniversalPatching)}`UniversalPatching`.
+* {forward}`TauCeti.ExactSquare.projective_of_baseChange`: projectivity of a finitely presented
+  module is detected by its two scalar extensions under maximal-ideal covering.
+* {forward}`TauCeti.ExactSquare.projective_sections`: the sections are projective under
+  {forward (full := TauCeti.UniversalPatching)}`UniversalPatching` and maximal-ideal covering.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   Lemmas 1.3.8 and 1.3.9 ([arXiv:1301.0792](https://arxiv.org/abs/1301.0792)).
 -/
 
@@ -112,7 +120,8 @@ section Kernel
 variable {D E : PatchingData R R₁ R₂ L} (φ : E ⟶ D) (hφ₁ : Function.Surjective (Hom.left φ))
   (hφ₂ : Function.Surjective (Hom.right φ))
 
-/-- The transition of `E` matches the kernels of the two components of `φ` over the overlap. -/
+/-- The transition of {lean}`E` matches the kernels of the two components of {lean}`φ` over the
+overlap. -/
 private theorem map_transition_ker_baseChange :
     (LinearMap.ker ((Hom.left φ).baseChange L)).map (E.transition : _ →ₗ[L] _) =
       LinearMap.ker ((Hom.right φ).baseChange L) := by
@@ -133,7 +142,7 @@ private theorem map_transition_range_baseChange_subtype_ker :
 
 variable [Module.Projective R₁ D.left] [Module.Projective R₂ D.right]
 
-/-- The restriction of the transition of `E` to the kernels of the components of `φ`. -/
+/-- The restriction of the transition of {lean}`E` to the kernels of the components of {lean}`φ`. -/
 private noncomputable def kerTransition :
     L ⊗[R₁] LinearMap.ker (Hom.left φ) ≃ₗ[L] L ⊗[R₂] LinearMap.ker (Hom.right φ) :=
   (LinearEquiv.ofInjective _ (Submodule.baseChange_subtype_injective_of_isComplemented _
@@ -162,8 +171,8 @@ private noncomputable def kerHom : kerData φ hφ₁ hφ₂ ⟶ E :=
       (f := (LinearMap.ker (Hom.left φ)).subtype) (1 : L) x)).symm.trans
         (baseChange_subtype_kerTransition φ hφ₁ hφ₂ (1 ⊗ₜ x)).symm⟩
 
-/-! The following lemmas state the defining properties of the kernel datum in terms of `kerHom`,
-so that the proofs below never unfold `kerData`. -/
+/-! The following lemmas state the defining properties of the kernel datum in terms of
+{name}`kerHom`, so that the proofs below never unfold {name}`kerData`. -/
 
 private theorem baseChange_right_kerHom_transition (x : L ⊗[R₁] (kerData φ hφ₁ hφ₂).left) :
     (Hom.right (kerHom φ hφ₁ hφ₂)).baseChange L ((kerData φ hφ₁ hφ₂).transition x) =
@@ -213,10 +222,10 @@ namespace ExactSquare
 variable (h : ExactSquare R R₁ R₂ L) {D : PatchingData R R₁ R₂ L}
 include h
 
-/-- **Kedlaya–Liu, Lemma 1.3.8(a)**: if the first comparison map of a patching datum over an exact
-square is surjective, every element of the overlap `L ⊗[R₂] M₂` is a difference
-`α (1 ⊗ x₁) - 1 ⊗ x₂`, with `x₁` in the image of the first comparison map and `x₂` in the image of
-the second. -/
+/-- *Kedlaya–Liu, Lemma 1.3.8(a)*: if the first comparison map of a patching datum over an exact
+square is surjective, every element of the overlap $`L \otimes_{R_2} M_2` is a difference
+$`\alpha (1 \otimes x_1) - 1 \otimes x_2`, with $`x_1` in the image of the first comparison map and
+$`x_2` in the image of the second. -/
 theorem exists_transition_compareLeft_sub_compareRight_eq
     (hD : Function.Surjective D.compareLeft) (t : L ⊗[R₂] D.right) :
     ∃ z₁ z₂, D.transition (1 ⊗ₜ D.compareLeft z₁) - 1 ⊗ₜ D.compareRight z₂ = t := by
@@ -242,8 +251,9 @@ theorem exists_transition_compareLeft_sub_compareRight_eq
         D.transition_tmul_of_mem_sections m.property, ← sub_tmul]
       rw [show algebraMap R₁ L b₁ - algebraMap R₂ L b₂ = l * algebraMap R₁ L a from hb, mul_comm]
 
-/-- **Kedlaya–Liu, Lemma 1.3.8(b)**: over an exact square, if the first comparison map
-`R₁ ⊗[R] sections D → M₁` of a patching datum is surjective, so is the second. -/
+/-- *Kedlaya–Liu, Lemma 1.3.8(b)*: over an exact square, if the first comparison map
+$`R_1 \otimes_{R} \operatorname{sections}(D) \to M_1` of a patching datum is surjective, so is the
+second. -/
 theorem surjective_compareRight (hD : Function.Surjective D.compareLeft) :
     Function.Surjective D.compareRight := by
   intro v
@@ -252,7 +262,7 @@ theorem surjective_compareRight (hD : Function.Surjective D.compareLeft) :
     rw [mem_sections_iff, tmul_add, ← hz, sub_add_cancel]
   exact ⟨1 ⊗ₜ ⟨_, hs⟩ - z₂, by simp⟩
 
-/-- **Kedlaya–Liu, Lemma 1.3.8(c)**: over an exact square, if the pieces of a patching datum are
+/-- *Kedlaya–Liu, Lemma 1.3.8(c)*: over an exact square, if the pieces of a patching datum are
 finite and its first comparison map is surjective, some finitely generated submodule of the
 sections already surjects onto both pieces after extension of scalars. -/
 theorem exists_fg_surjective_compareLeft_compareRight [Module.Finite R₁ D.left]
@@ -271,22 +281,22 @@ end ExactSquare
 
 variable (R R₁ R₂ L) in
 /-- The surjectivity hypothesis of Kedlaya–Liu, Lemma 1.3.9: for every patching datum whose two
-pieces are finite projective, the first comparison map `R₁ ⊗[R] sections D → M₁` is surjective.
-Over an exact square the second comparison map is then surjective as well
-(`TauCeti.ExactSquare.surjective_compareRight`). -/
+pieces are finite projective, the first comparison map
+$`R_1 \otimes_{R} \operatorname{sections}(D) \to M_1` is surjective. Over an exact square the second
+comparison map is then surjective as well ({name}`TauCeti.ExactSquare.surjective_compareRight`). -/
 def UniversalPatching : Prop :=
   ∀ D : PatchingData R R₁ R₂ L, Module.Finite R₁ D.left → Module.Projective R₁ D.left →
     Module.Finite R₂ D.right → Module.Projective R₂ D.right → Function.Surjective D.compareLeft
 
-/-- Unfold `UniversalPatching`, to prove it for a specific square. -/
+/-- Unfold {name}`UniversalPatching`, to prove it for a specific square. -/
 theorem universalPatching_iff : UniversalPatching R R₁ R₂ L ↔
     ∀ D : PatchingData R R₁ R₂ L, Module.Finite R₁ D.left → Module.Projective R₁ D.left →
       Module.Finite R₂ D.right → Module.Projective R₂ D.right →
         Function.Surjective D.compareLeft :=
   .rfl
 
-/-- Under `UniversalPatching`, the first comparison map of a patching datum with finite projective
-pieces is surjective. -/
+/-- Under {name}`UniversalPatching`, the first comparison map of a patching datum with finite
+projective pieces is surjective. -/
 theorem UniversalPatching.surjective_compareLeft (hs : UniversalPatching R R₁ R₂ L)
     (D : PatchingData R R₁ R₂ L) [Module.Finite R₁ D.left] [Module.Projective R₁ D.left]
     [Module.Finite R₂ D.right] [Module.Projective R₂ D.right] :
@@ -301,7 +311,7 @@ variable {D E : PatchingData R R₁ R₂ L} [Module.Projective R₁ D.left]
   [Module.Projective R₂ D.right] (φ : E ⟶ D) (hφ₁ : Function.Surjective (Hom.left φ))
   (hφ₂ : Function.Surjective (Hom.right φ))
 
-/-- The sections functor is left exact on the kernel of `φ`. -/
+/-- The sections functor is left exact on the kernel of {lean}`φ`. -/
 private theorem exact_sectionsMap_kerHom :
     Function.Exact (sectionsMap (kerHom φ hφ₁ hφ₂)) (sectionsMap φ) := by
   intro x
@@ -323,8 +333,8 @@ private theorem exact_sectionsMap_kerHom :
     · simpa using (exact_left_kerHom φ hφ₁ hφ₂).apply_apply_eq_zero _
     · simpa using (exact_right_kerHom φ hφ₁ hφ₂).apply_apply_eq_zero _
 
-/-- If the first comparison map of the kernel datum is surjective, every section of `D` lifts to a
-section of `E`. -/
+/-- If the first comparison map of the kernel datum is surjective, every section of {lean}`D` lifts
+to a section of {lean}`E`. -/
 private theorem surjective_sectionsMap (h : ExactSquare R R₁ R₂ L)
     (hK : Function.Surjective (kerData φ hφ₁ hφ₂).compareLeft) :
     Function.Surjective (sectionsMap φ) := by
@@ -352,8 +362,9 @@ private theorem surjective_sectionsMap (h : ExactSquare R R₁ R₂ L)
   · simp [k₁, hy₁, (exact_left_kerHom φ hφ₁ hφ₂).apply_apply_eq_zero]
   · simp [k₂, hy₂, (exact_right_kerHom φ hφ₁ hφ₂).apply_apply_eq_zero]
 
-/-- If `φ` is surjective on sections, the sequence of sections
-`sections (ker φ) → sections E → sections D` stays exact after any extension of scalars. -/
+/-- If {lean}`φ` is surjective on sections, the sequence of sections
+$`\operatorname{sections}(\ker \varphi) \to \operatorname{sections}(E) \to \operatorname{sections}(D)`
+stays exact after any extension of scalars. -/
 private theorem exact_baseChange_sectionsMap (S : Type u) [CommRing S] [Algebra R S]
     (hsec : Function.Surjective (sectionsMap φ)) :
     Function.Exact ((sectionsMap (kerHom φ hφ₁ hφ₂)).baseChange S)
@@ -396,10 +407,10 @@ private theorem exists_hom_can_surjective [Module.Finite R₁ D.left] [Module.Fi
 variable [Module.Finite R₁ D.left] [Module.Projective R₁ D.left] [Module.Finite R₂ D.right]
   [Module.Projective R₂ D.right]
 
-/-- Under `UniversalPatching`, a finite projective patching datum is presented by the canonical
-datum of a finite free module: there is a morphism `Can (R^n) ⟶ D` with surjective components
-whose kernel datum is again finite projective, with surjective first comparison map, and which is
-surjective on sections. -/
+/-- Under {name}`UniversalPatching`, a finite projective patching datum is presented by the
+canonical datum of a finite free module: there is a morphism $`\operatorname{Can}(R^n) \to D` with
+surjective components whose kernel datum is again finite projective, with surjective first
+comparison map, and which is surjective on sections. -/
 private theorem exists_presentation (hs : UniversalPatching R R₁ R₂ L) :
     ∃ (n : ℕ) (φ : can R R₁ R₂ L (Fin n → R) ⟶ D) (hφ₁ : Function.Surjective (Hom.left φ))
       (hφ₂ : Function.Surjective (Hom.right φ)),
@@ -414,15 +425,15 @@ private theorem exists_presentation (hs : UniversalPatching R R₁ R₂ L) :
   have hK := hs.surjective_compareLeft (kerData φ hφ₁ hφ₂)
   exact ⟨n, φ, hφ₁, hφ₂, ⟨‹_›, ‹_›, ‹_›, ‹_›⟩, hK, surjective_sectionsMap φ hφ₁ hφ₂ h hK⟩
 
-/-- Under `UniversalPatching`, the sections of a finite projective patching datum over an exact
-square form a finitely generated module (Kedlaya–Liu, Lemma 1.3.9(a)). -/
+/-- Under {name}`UniversalPatching`, the sections of a finite projective patching datum over an
+exact square form a finitely generated module (Kedlaya–Liu, Lemma 1.3.9(a)). -/
 theorem finite_sections (hs : UniversalPatching R R₁ R₂ L) : Module.Finite R D.sections := by
   obtain ⟨n, φ, _, _, _, _, hsec⟩ := h.exists_presentation (D := D) hs
   have := Module.Finite.equiv (h.canUnitEquiv (L := L) (Fin n → R)
     (h.injective_patchingDiagonal (Fin n → R)))
   exact .of_surjective _ hsec
 
-/-- **Kedlaya–Liu, Lemma 1.3.9(a)**: under `UniversalPatching`, the sections of a finite
+/-- *Kedlaya–Liu, Lemma 1.3.9(a)*: under {name}`UniversalPatching`, the sections of a finite
 projective patching datum over an exact square form a finitely presented module. -/
 theorem finitePresentation_sections (hs : UniversalPatching R R₁ R₂ L) :
     Module.FinitePresentation R D.sections := by
@@ -437,9 +448,9 @@ theorem finitePresentation_sections (hs : UniversalPatching R R₁ R₂ L) :
     Submodule.comap_equiv_eq_map_symm]
   exact (Submodule.fg_range _).map _
 
-/-- **Kedlaya–Liu, Lemma 1.3.9(a)**: under `UniversalPatching`, the first comparison map
-`R₁ ⊗[R] sections D → M₁` of a finite projective patching datum over an exact square is
-bijective. -/
+/-- *Kedlaya–Liu, Lemma 1.3.9(a)*: under {name}`UniversalPatching`, the first comparison map
+$`R_1 \otimes_{R} \operatorname{sections}(D) \to M_1` of a finite projective patching datum over an
+exact square is bijective. -/
 theorem bijective_compareLeft (hs : UniversalPatching R R₁ R₂ L) :
     Function.Bijective D.compareLeft := by
   obtain ⟨n, φ, hφ₁, hφ₂, _, hK, hsec⟩ := h.exists_presentation (D := D) hs
@@ -454,9 +465,9 @@ theorem bijective_compareLeft (hs : UniversalPatching R R₁ R₂ L) :
     (h.bijective_compareLeft_can _ (h.injective_patchingDiagonal _))
     (LinearMap.baseChange_surjective R₁ hsec) hφ₁
 
-/-- **Kedlaya–Liu, Lemma 1.3.9(a)**: under `UniversalPatching`, the second comparison map
-`R₂ ⊗[R] sections D → M₂` of a finite projective patching datum over an exact square is
-bijective. -/
+/-- *Kedlaya–Liu, Lemma 1.3.9(a)*: under {name}`UniversalPatching`, the second comparison map
+$`R_2 \otimes_{R} \operatorname{sections}(D) \to M_2` of a finite projective patching datum over an
+exact square is bijective. -/
 theorem bijective_compareRight (hs : UniversalPatching R R₁ R₂ L) :
     Function.Bijective D.compareRight := by
   obtain ⟨n, φ, hφ₁, hφ₂, _, hK, hsec⟩ := h.exists_presentation (D := D) hs
@@ -471,7 +482,7 @@ theorem bijective_compareRight (hs : UniversalPatching R R₁ R₂ L) :
     (h.bijective_compareRight_can _ (h.injective_patchingDiagonal _))
     (LinearMap.baseChange_surjective R₂ hsec) hφ₂
 
-/-- **Kedlaya–Liu, Lemma 1.3.9(b)**: under universal comparison surjectivity and maximal-ideal
+/-- *Kedlaya–Liu, Lemma 1.3.9(b)*: under universal comparison surjectivity and maximal-ideal
 covering, the sections of a finite projective patching datum are projective over the base. -/
 theorem projective_sections (hs : UniversalPatching R R₁ R₂ L)
     (hcover : CoversMaximal R R₁ R₂)

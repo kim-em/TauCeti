@@ -9,32 +9,37 @@ public import Mathlib.RingTheory.OrderOfVanishing.Noetherian
 public import Mathlib.RingTheory.Spectrum.Maximal.Defs
 import TauCeti.RingTheory.Length
 import TauCeti.RingTheory.Length.Localization
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Invariance and vanishing of the order of vanishing
 
-For a Noetherian domain `R` of Krull dimension at most one with fraction field `K`, Mathlib's
-`Ring.ordFrac R : K →*₀ ℤᵐ⁰` extends the order of vanishing `Ring.ord R x = length (R ⧸ (x))` to the
-fraction field. This file records that the order of vanishing is transported by ring isomorphisms,
-that it turns finite products of non-zero-divisors into sums, and that the order of a nonzero
-element of `R` is trivial exactly when that element is a unit: `R ⧸ (x)` is the zero ring exactly
-when `(x)` is the unit ideal. Mathlib has the forward direction, `Ring.ordFrac_of_isUnit`; the
-converse is what reads "`f` has order zero at a codimension-one point" as "`f` is a unit at that
-point".
+For a Noetherian domain $`R` of Krull dimension at most one with fraction field $`K`, Mathlib's
+{name}`Ring.ordFrac`, a homomorphism $`K \to \mathbb{Z}^{m0}`, extends the order of vanishing
+$`\operatorname{ord}_R(x) = \operatorname{length}(R / (x))` to the fraction field. This file records
+that the order of vanishing is transported by ring isomorphisms, that it turns finite products of
+non-zero-divisors into sums, and that the order of a nonzero element of $`R` is trivial exactly when
+that element is a unit: $`R / (x)` is the zero ring exactly when $`(x)` is the unit ideal. Mathlib
+has the forward direction, {name}`Ring.ordFrac_of_isUnit`; the converse is what reads "$`f` has
+order zero at a codimension-one point" as "$`f` is a unit at that point".
 
 ## Main results
 
-* `TauCeti.Ring.ord_ringEquiv`, `TauCeti.Ring.ordMonoidWithZeroHom_ringEquiv` and
-  `TauCeti.Ring.ordFrac_map_of_ringEquiv`: the order of vanishing is invariant under ring
-  isomorphisms, also as a homomorphism to `ℤᵐ⁰` and on fraction fields;
-* `TauCeti.Ring.ord_algebraMap_isLocalization`: the order of the image of an element is the same
-  in any two localizations at the same submonoid;
-* `TauCeti.Ring.ord_eq_zero_iff`: `Ring.ord R x = 0` exactly when `x` is a unit;
-* `TauCeti.Ring.ord_prod`: the order of a finite product of non-zero-divisors is the sum of the
-  orders;
-* `TauCeti.Ring.isUnit_iff_ordFrac_one`: `x` is a unit exactly when `Ring.ordFrac R x = 1`; this
-  extends Mathlib's `Ring.isUnit_iff_ordFrac_one_of_isDiscreteValuationRing` to Noetherian domains
-  of dimension at most one.
+* {forward}`TauCeti.Ring.ord_ringEquiv`, {forward}`TauCeti.Ring.ordMonoidWithZeroHom_ringEquiv` and
+  {forward}`TauCeti.Ring.ordFrac_map_of_ringEquiv`: the order of vanishing is invariant under ring
+  isomorphisms, also as a homomorphism to $`\mathbb{Z}^{m0}` and on fraction fields;
+* {forward}`TauCeti.Ring.ord_algebraMap_isLocalization`: the order of the image of an element is the
+  same in any two localizations at the same submonoid;
+* {forward}`TauCeti.Ring.ord_eq_zero_iff`: $`\operatorname{ord}_R(x) = 0` exactly when $`x` is a
+  unit;
+* {forward}`TauCeti.Ring.ord_prod`: the order of a finite product of non-zero-divisors is the sum of
+  the orders;
+* {forward}`TauCeti.Ring.isUnit_iff_ordFrac_one`: $`x` is a unit exactly when
+  $`\operatorname{ordFrac}_R(x) = 1`; this extends Mathlib's
+  {name}`Ring.isUnit_iff_ordFrac_one_of_isDiscreteValuationRing` to Noetherian domains of dimension
+  at most one.
 -/
 
 public section
@@ -51,8 +56,9 @@ section Ring
 
 variable {R R' : Type*} [Ring R] [Ring R']
 
-/-- The order of vanishing is invariant under ring isomorphisms: `σ : R ≃+* R'` induces a
-`σ`-semilinear isomorphism `R ⧸ (x) ≃ R' ⧸ (σ x)`, so both quotients have the same length. -/
+/-- The order of vanishing is invariant under ring isomorphisms: {lean}`σ : R ≃+* R'` induces a
+{lean}`σ`-semilinear isomorphism $`R / (x) \simeq R' / (\sigma x)`, so both quotients have the same
+length. -/
 @[simp]
 theorem ord_ringEquiv (σ : R ≃+* R') (x : R) : Ring.ord R' (σ x) = Ring.ord R x := by
   have := RingHomInvPair.of_ringEquiv σ
@@ -65,7 +71,8 @@ end Ring
 
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
-/-- The order of vanishing, as a homomorphism to `ℤᵐ⁰`, is invariant under ring isomorphisms. -/
+/-- The order of vanishing, as a homomorphism to $`\mathbb{Z}^{m0}`, is invariant under ring
+isomorphisms. -/
 @[simp]
 theorem ordMonoidWithZeroHom_ringEquiv [Nontrivial R] [Nontrivial R'] (σ : R ≃+* R') (x : R) :
     Ring.ordMonoidWithZeroHom R' (σ x) = Ring.ordMonoidWithZeroHom R x := by
@@ -79,8 +86,8 @@ variable [IsDomain R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R]
   [IsFractionRing R' K']
 
 /-- The order of vanishing on fraction fields is invariant under ring isomorphisms: if
-`σ : R ≃+* R'` and `τ : K →+* K'` are compatible with the inclusions into the fraction fields, then
-`ordFrac R' (τ k) = ordFrac R k`. -/
+{lean}`σ : R ≃+* R'` and {lean}`τ : K →+* K'` are compatible with the inclusions into the fraction
+fields, then $`\operatorname{ordFrac}(R', \tau(k)) = \operatorname{ordFrac}(R, k)`. -/
 theorem ordFrac_map_of_ringEquiv (σ : R ≃+* R') (τ : K →+* K')
     (h : ∀ a, τ (algebraMap R K a) = algebraMap R' K' (σ a)) (k : K) :
     Ring.ordFrac R' (τ k) = Ring.ordFrac R k := by
@@ -89,8 +96,9 @@ theorem ordFrac_map_of_ringEquiv (σ : R ≃+* R') (τ : K →+* K')
 
 end RingEquiv
 
-/-- The order of vanishing of the image of `b` does not depend on the chosen localization of `B`
-at `M`: the canonical isomorphism between two such localizations transports one to the other. -/
+/-- The order of vanishing of the image of {lean}`b` does not depend on the chosen localization of
+{lean}`B` at {lean}`M`: the canonical isomorphism between two such localizations transports one to
+the other. -/
 theorem ord_algebraMap_isLocalization {B : Type*} [CommRing B] (M : Submonoid B)
     (S S' : Type*) [CommRing S] [CommRing S'] [Algebra B S] [Algebra B S']
     [IsLocalization M S] [IsLocalization M S'] (b : B) :
@@ -101,7 +109,7 @@ theorem ord_algebraMap_isLocalization {B : Type*} [CommRing B] (M : Submonoid B)
 variable {R : Type*} [CommRing R]
 
 /-- The order of vanishing of a ring element is zero exactly when the element is a unit: the
-quotient `R ⧸ (x)` is trivial exactly when `(x)` is the unit ideal. -/
+quotient $`R / (x)` is trivial exactly when $`(x)` is the unit ideal. -/
 theorem ord_eq_zero_iff (x : R) : Ring.ord R x = 0 ↔ IsUnit x := by
   rw [Ring.ord, Module.length_eq_zero_iff, Submodule.Quotient.subsingleton_iff,
     Ideal.span_singleton_eq_top]
@@ -122,7 +130,7 @@ variable [IsDomain R] [IsNoetherianRing R] [Ring.KrullDimLE 1 R]
 
 /-- In a Noetherian domain of dimension at most one, an element is a unit exactly when its order
 of vanishing in the fraction field is trivial. This extends Mathlib's
-`Ring.isUnit_iff_ordFrac_one_of_isDiscreteValuationRing` from discrete valuation rings to
+{name}`Ring.isUnit_iff_ordFrac_one_of_isDiscreteValuationRing` from discrete valuation rings to
 Noetherian domains of dimension at most one, such as the local rings at the codimension-one points
 of a locally Noetherian integral scheme. -/
 theorem isUnit_iff_ordFrac_one {x : R} : IsUnit x ↔ Ring.ordFrac R (algebraMap R K x) = 1 := by
@@ -136,7 +144,7 @@ theorem isUnit_iff_ordFrac_one {x : R} : IsUnit x ↔ Ring.ordFrac R (algebraMap
 
 end Ring
 
-/-- The local order of `b` vanishes outside the maximal ideals containing `b`. -/
+/-- The local order of {lean}`b` vanishes outside the maximal ideals containing {lean}`b`. -/
 theorem support_ord_subset {B : Type*} [CommRing B] (b : B) :
     Function.support (fun m : MaximalSpectrum B ↦
       Ring.ord (Localization.AtPrime m.asIdeal) (algebraMap B _ b)) ⊆
@@ -150,12 +158,12 @@ section LocalLengthDecomposition
 variable {A B : Type*} [CommRing A] [IsDomain A] [IsNoetherianRing A] [Ring.KrullDimLE 1 A]
   [CommRing B] [IsDomain B] [Algebra A B] [Module.Finite A B]
 
-/-- **The length of `B ⧸ bB` as a sum of local orders** (Fulton, *Intersection Theory*,
-Appendix A.3). Let `A` be a local Noetherian domain of dimension at most one and `B` a domain
-finite over `A`. For `b ≠ 0`,
-`length_A (B ⧸ bB) = Σ_m ord_{B_m}(b) [κ(B_m) : κ(A)]`, the sum over the maximal ideals `m` of `B`
-(only those containing `b` contribute), with the residue degree `[κ(B_m) : κ(A)]` read as the
-`A`-length of `κ(B_m)`. -/
+/-- *The length of $`B / bB` as a sum of local orders* (Fulton, _Intersection Theory_, Appendix
+A.3). Let {lean}`A` be a local Noetherian domain of dimension at most one and {lean}`B` a domain
+finite over {lean}`A`. For $`b \ne 0`,
+$`\operatorname{length}_A(B / bB) = \sum_m \operatorname{ord}_{B_m}(b) [\kappa(B_m) : \kappa(A)]`,
+the sum over the maximal ideals $`m` of {lean}`B` (only those containing {lean}`b` contribute), with
+the residue degree $`[\kappa(B_m) : \kappa(A)]` read as the {lean}`A`-length of $`\kappa(B_m)`. -/
 theorem length_quotient_span_singleton_eq_finsum_ord [IsLocalRing A] {b : B} (hb : b ≠ 0) :
     Module.length A (B ⧸ Ideal.span {b}) =
       ∑ᶠ m : MaximalSpectrum B, Ring.ord (Localization.AtPrime m.asIdeal) (algebraMap B _ b) *
@@ -175,9 +183,9 @@ variable {B L : Type*} [CommRing B] [Field L] [Algebra B L] [IsFractionRing B L]
   [∀ m, IsLocalization.AtPrime (R m) m.asIdeal] [∀ m, Algebra (R m) L]
   [∀ m, IsScalarTower B (R m) L] [∀ m, IsFractionRing (R m) L]
 
-/-- For nonzero `b : B`, its order in a localization `R m` of `B` at a maximal ideal `m`,
-computed on the fraction field `L`, is its order in `B_m`. Here `R m` is a Noetherian domain of
-Krull dimension at most one. -/
+/-- For nonzero $`b : B`, its order in a localization {lean}`R m` of {lean}`B` at a maximal ideal
+{lean}`m`, computed on the fraction field {lean}`L`, is its order in $`B_m`. Here {lean}`R m` is a
+Noetherian domain of Krull dimension at most one. -/
 theorem ordFrac_algebraMap_eq_ofAdd_ord (m : MaximalSpectrum B) {b : B} (hb : b ≠ 0) :
     Ring.ordFrac (R m) (algebraMap B L b) = Multiplicative.ofAdd
       ((Ring.ord (Localization.AtPrime m.asIdeal) (algebraMap B _ b)).toNat : ℤ) := by
@@ -194,7 +202,8 @@ theorem ordFrac_algebraMap_eq_ofAdd_ord (m : MaximalSpectrum B) {b : B} (hb : b 
     Ring.ordMonoidWithZeroHom_eq_coe (R m) hy' hn]
 
 omit [IsFractionRing B L] in
-/-- The order of `b ∈ B` is trivial at every maximal ideal of `B` not containing `b`. -/
+/-- The order of $`b \in B` is trivial at every maximal ideal of {lean}`B` not containing {lean}`b`.
+-/
 theorem mulSupport_ordFrac_pow_subset (b : B) (d : MaximalSpectrum B → ℕ) :
     Function.mulSupport (fun m ↦ Ring.ordFrac (R m) (algebraMap B L b) ^ d m) ⊆
       {m | b ∈ m.asIdeal} := by

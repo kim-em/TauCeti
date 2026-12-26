@@ -9,34 +9,46 @@ public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
 
 import Mathlib.RingTheory.Ideal.Prime
 import TauCeti.Algebra.GroupWithZero.Divisibility.Iterate
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius-shift divisibility and non-divisibility for cyclotomic periods
 
-Divisibility and non-divisibility laws for Frobenius translates `φ^a E` of a generator `E` of
-Fontaine's kernel `ker θ` and the shifted cyclotomic period `φ⁻¹(μ(ε))` in `W(A♭)`. In
-particular, these show that distinct translates `φ^a E` and `φ^b E` do not divide each other
-(hence are pairwise non-associate) and do not divide `[ϖ] * φ⁻¹(μ(ε))`, as used in
+Divisibility and non-divisibility laws for Frobenius translates $`\varphi^a E` of a generator $`E`
+of Fontaine's kernel $`\ker \theta` and the shifted cyclotomic period
+$`\varphi^{-1}(\mu(\varepsilon))` in $`W(A^\flat)`. In particular, these show that distinct
+translates $`\varphi^a E` and $`\varphi^b E` do not divide each other (hence are pairwise
+non-associate) and do not divide $`[\varpi] \cdot \varphi^{-1}(\mu(\varepsilon))`, as used in
 Breuil–Kisin module and crystalline de Rham comparison arguments.
 
 ## Main results
 
-* `TauCeti.Perfectoid.teichmuller_mul_frobeniusEquiv_symm_mu_dvd_frobeniusEquiv_pow`:
-  `[ϖ] * φ⁻¹(μ(ε))` divides its `a`-th Frobenius translate in `W(S)`.
-* `TauCeti.Perfectoid.dvd_iterate_succ_frobeniusEquiv_symm_mu`: `E ∣ φ^[c + 1] (φ⁻¹(μ(ε)))`.
-* `TauCeti.Perfectoid.frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_frobeniusEquiv_symm_mu`:
-  `φ^a E ∣ φ^b (φ⁻¹(μ(ε)))` whenever `a < b`.
-* `TauCeti.Perfectoid.not_frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_of_ne`: distinct Frobenius
-  translates `φ^a E` and `φ^b E` do not divide each other over a domain `A`.
-* `TauCeti.Perfectoid.not_frobeniusEquiv_pow_dvd_teichmuller_mul_frobeniusEquiv_symm_mu`:
-  `φ^a E ∤ [ϖ] * φ⁻¹(μ(ε))` over a domain `A` when `ϖ♯ ≠ 0` and `(ε ^ (1 / p))♯ ≠ 1`.
+* {forward}`TauCeti.Perfectoid.teichmuller_mul_frobeniusEquiv_symm_mu_dvd_frobeniusEquiv_pow`:
+  $`[\varpi] \cdot \varphi^{-1}(\mu(\varepsilon))` divides its $`a`-th Frobenius translate in
+  $`W(S)`.
+* {forward}`TauCeti.Perfectoid.dvd_iterate_succ_frobeniusEquiv_symm_mu`:
+  $`E \mid \varphi^{c + 1}(\varphi^{-1}(\mu(\varepsilon)))`.
+* {forward}`TauCeti.Perfectoid.frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_frobeniusEquiv_symm_mu`:
+  $`\varphi^a E \mid \varphi^b (\varphi^{-1}(\mu(\varepsilon)))` whenever $`a < b`.
+* {forward}`TauCeti.Perfectoid.not_frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_of_ne`: distinct
+  Frobenius translates $`\varphi^a E` and $`\varphi^b E` do not divide each other over a domain
+  $`A`.
+* {forward}`TauCeti.Perfectoid.not_frobeniusEquiv_pow_dvd_teichmuller_mul_frobeniusEquiv_symm_mu`:
+  $`\varphi^a E \nmid [\varpi] \cdot \varphi^{-1}(\mu(\varepsilon))` over a domain $`A` when
+  $`\varpi^\sharp \ne 0` and $`(\varepsilon^{1 / p})^\sharp \ne 1`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`cf8d57980d503952316f62ee86a46790e7d60e8c`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean` (`frobE_dvd_phi_pow_tau`,
-`not_frobE_dvd_frobE_of_ne`, `zTau_dvd_phi_pow_smul`, `not_frobE_dvd_zTau`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[cf8d57980d503952316f62ee86a46790e7d60e8c](https://github.com/lsernau/grh-lean/commit/cf8d57980d503952316f62ee86a46790e7d60e8c),
+Apache 2.0, Copyright 2026 Anthropic, PBC), file
+[src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/PadicHodge/Kisin/KummerChartDeRham.lean)
+(the source's lemma that the Frobenius translates of $`E` divide the Frobenius powers of the period,
+the source's lemma that distinct Frobenius translates of $`E` do not divide each other, the source's
+lemma that the shifted period divides its Frobenius powers, the source's lemma that the Frobenius
+translates of $`E` do not divide the shifted period).
 -/
 
 public section
@@ -45,8 +57,9 @@ namespace TauCeti.Perfectoid
 
 open _root_.WittVector
 
-/-- For any `ϖ, ε : S` in a perfect ring of characteristic `p`, `[ϖ] * φ⁻¹(μ(ε))` divides its
-`a`-th Frobenius translate in `W(S)`. -/
+/-- For any $`\varpi, \varepsilon : S` in a perfect ring of characteristic {lean}`p`,
+$`[\varpi] \cdot \varphi^{-1}(\mu(\varepsilon))` divides its {lean}`a`-th Frobenius translate in
+$`W(S)`. -/
 theorem teichmuller_mul_frobeniusEquiv_symm_mu_dvd_frobeniusEquiv_pow {p : ℕ} [Fact p.Prime]
     {S : Type*} [CommRing S] [CharP S p] [PerfectRing S p] (ϖ ε : S) (a : ℕ) :
     teichmuller p ϖ * (frobeniusEquiv p S).symm (mu p ε) ∣
@@ -69,7 +82,8 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A
 local notation "A♭" => PreTilt A p
 local notation "𝕎" => _root_.WittVector p
 
-/-- If `ker θ = (E)` and `ε♯ = 1`, then `E ∣ φ^[c + 1] (φ⁻¹(μ(ε)))` for every `c : ℕ`. -/
+/-- If $`\ker \theta = (E)` and $`\varepsilon^\sharp = 1`, then
+$`E \mid \varphi^{c + 1}(\varphi^{-1}(\mu(\varepsilon)))` for every $`c : \mathbb{N}`. -/
 theorem dvd_iterate_succ_frobeniusEquiv_symm_mu {E : 𝕎 A♭}
     (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {E}) {ε : A♭} (hε : ε.untilt = 1)
     (c : ℕ) : E ∣ ((frobeniusEquiv p A♭)^[c + 1]) ((frobeniusEquiv p A♭).symm (mu p ε)) := by
@@ -77,7 +91,8 @@ theorem dvd_iterate_succ_frobeniusEquiv_symm_mu {E : 𝕎 A♭}
     RingHom.mem_ker]
   exact PreTilt.fontaineTheta_iterate_frobeniusEquiv_mu_eq_zero ε hε c
 
-/-- If `ker θ = (E)` and `ε♯ = 1`, then `φ^a E ∣ φ^b (φ⁻¹(μ(ε)))` whenever `a < b`. -/
+/-- If $`\ker \theta = (E)` and $`\varepsilon^\sharp = 1`, then
+$`\varphi^a E \mid \varphi^b (\varphi^{-1}(\mu(\varepsilon)))` whenever $`a < b`. -/
 theorem frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_frobeniusEquiv_symm_mu {E : 𝕎 A♭}
     (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {E}) {ε : A♭} (hε : ε.untilt = 1)
     {a b : ℕ} (hab : a < b) :
@@ -87,8 +102,9 @@ theorem frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_frobeniusEquiv_symm_mu {E : �
   exact TauCeti.iterate_dvd_iterate_of_lt (frobeniusEquiv p A♭)
     (dvd_iterate_succ_frobeniusEquiv_symm_mu hker hε) hab
 
-/-- Over a domain `A`, if `ker θ = (E)`, `ε♯ = 1`, and `(ε ^ (1 / p))♯ ≠ 1`, then distinct
-Frobenius translates `φ^a E` and `φ^b E` do not divide each other. -/
+/-- Over a domain {lean}`A`, if $`\ker \theta = (E)`, $`\varepsilon^\sharp = 1`, and
+$`(\varepsilon^{1 / p})^\sharp \ne 1`, then distinct Frobenius translates $`\varphi^a E` and
+$`\varphi^b E` do not divide each other. -/
 theorem not_frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_of_ne [IsDomain A] {E : 𝕎 A♭}
     (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {E}) {ε : A♭}
     (hε : ε.untilt = 1) (hζ : PreTilt.untilt ((_root_.frobeniusEquiv A♭ p).symm ε) ≠ 1)
@@ -108,8 +124,9 @@ theorem not_frobeniusEquiv_pow_dvd_frobeniusEquiv_pow_of_ne [IsDomain A] {E : �
   exact TauCeti.not_iterate_dvd_iterate_of_ne (frobeniusEquiv p A♭) hprime hnot
     (dvd_iterate_succ_frobeniusEquiv_symm_mu hker hε) hab
 
-/-- Over a domain `A`, if `ker θ = (E)`, `ϖ♯ ≠ 0`, and `(ε ^ (1 / p))♯ ≠ 1`, then no Frobenius
-translate `φ^a E` divides `[ϖ] * φ⁻¹(μ(ε))`. -/
+/-- Over a domain {lean}`A`, if $`\ker \theta = (E)`, $`\varpi^\sharp \ne 0`, and
+$`(\varepsilon^{1 / p})^\sharp \ne 1`, then no Frobenius translate $`\varphi^a E` divides
+$`[\varpi] \cdot \varphi^{-1}(\mu(\varepsilon))`. -/
 theorem not_frobeniusEquiv_pow_dvd_teichmuller_mul_frobeniusEquiv_symm_mu [IsDomain A] {E : 𝕎 A♭}
     (hker : RingHom.ker (fontaineTheta A p) = Ideal.span {E}) {ϖ ε : A♭} (hϖ : ϖ.untilt ≠ 0)
     (hζ : PreTilt.untilt ((_root_.frobeniusEquiv A♭ p).symm ε) ≠ 1) (a : ℕ) :

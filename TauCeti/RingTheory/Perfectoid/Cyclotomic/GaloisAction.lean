@@ -12,62 +12,75 @@ public import TauCeti.RingTheory.WittVector.PadicInt
 
 import TauCeti.RingTheory.Perfect.Action
 import TauCeti.RingTheory.Perfectoid.Cyclotomic.RootSystem
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The Galois action on the cyclotomic periods of `A_inf`
+# The Galois action on the cyclotomic periods of $`A_{\inf}`
 
-Let `C` be a complete perfectoid nonarchimedean field of residue characteristic `p`, with
-valuation ring `O_C`, tilt `O♭ = O_C♭` and `A_inf = W(O♭)`. Fix `ε ∈ O♭` such that the sharp of
-`ε ^ (1 / p)` is a primitive `p`-th root of unity; then the sharp of `ε ^ (1 / p ^ n)` is a
-primitive `p ^ n`-th root of unity `ζ_{p ^ n}` for every `n`, so `ε` is a compatible system of
-`p`-power roots of unity (`PreTilt.IsPrimitiveRootSystem`; one exists when `C` is algebraically
-closed and `p ≠ 0` in `C`, by `PreTilt.exists_isPrimitiveRootSystem`). Let `μ = [ε] - 1` and
-`τ = [ε ^ (1 / p)] - 1` be the cyclotomic periods.
+Let $`C` be a complete perfectoid nonarchimedean field of residue characteristic $`p`, with
+valuation ring $`O_C`, tilt $`O^\flat = O_C^\flat` and $`A_{\inf} = W(O^\flat)`. Fix
+$`\varepsilon \in O^\flat` such that the sharp of $`\varepsilon^{1 / p}` is a primitive $`p`-th root
+of unity; then the sharp of $`\varepsilon^{1 / p^n}` is a primitive $`p^n`-th root of unity
+$`\zeta_{p^n}` for every $`n`, so $`\varepsilon` is a compatible system of $`p`-power roots of unity
+({name}`PreTilt.IsPrimitiveRootSystem`; one exists when $`C` is algebraically closed and $`p \ne 0`
+in $`C`, by {name}`PreTilt.exists_isPrimitiveRootSystem`). Let $`\mu = [\varepsilon] - 1` and
+$`\tau = [\varepsilon^{1 / p}] - 1` be the cyclotomic periods.
 
-Let a group `G` act on `O_C` by ring automorphisms, for instance `Gal(PadicAlgCl p / ℚ_p)` on the
-valuation ring of `ℂ_p`, and let `χ : G → ℤ_pˣ` be the cyclotomic character of the action, so
-that `g (ζ) = ζ ^ χ(g)` for every root of unity `ζ` of `p`-power order. The group `G` acts on `O♭`
-and on `A_inf`, and:
+Let a group $`G` act on $`O_C` by ring automorphisms, for instance
+$`\operatorname{Gal}(\operatorname{PadicAlgCl}(p) / \mathbb{Q}_p)` on the valuation ring of
+$`\mathbb{C}_p`, and let $`\chi : G \to \mathbb{Z}_p^x` be the cyclotomic character of the action,
+so that $`g (\zeta) = \zeta^{\chi}(g)` for every root of unity $`\zeta` of $`p`-power order. The
+group $`G` acts on $`O^\flat` and on $`A_{\inf}`, and:
 
-* `g(ε) = ε ^ χ(g)`, in the sense that the sharps of the `p ^ n`-th roots of `g(ε)` are those of
-  `ε` raised to the power `χ(g) mod p ^ n`;
-* `μ` divides `g(μ)`, and `g(τ)` is a unit multiple of `τ`;
-* `μ²` divides `g(μ) - χ(g) μ`.
+* $`g(\varepsilon) = \varepsilon^{\chi}(g)`, in the sense that the sharps of the $`p^n`-th roots of
+  $`g(\varepsilon)` are those of $`\varepsilon` raised to the power $`\chi(g) \bmod p^n`;
+* $`\mu` divides $`g(\mu)`, and $`g(\tau)` is a unit multiple of $`\tau`;
+* $`\mu^2` divides $`g(\mu) - \chi(g) \mu`.
 
-For the last statement write `g(μ) = [g(ε)] - 1 = μ c`. It suffices that `θ(φ ^ j c) = χ(g)` for
-every `j ≥ 0`, since the elements killed by every `θ ∘ φ ^ j` are the multiples of `μ`
-(`PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`). Approximate `χ(g)` by a natural
-number `b` modulo `p ^ N`. The sharps of the `p ^ N`-th roots of `g(ε)` and `ε ^ b` agree, so
-`g(ε) = ε ^ b w ^ (p ^ N)` with
-`w♯ = 1`, hence `[w] - 1 = μ d`. Expanding `[ε] ^ b [w] ^ (p ^ N) - 1` with geometric sums gives
-`c = (∑_{i < b} [ε] ^ i) [w] ^ (p ^ N) + d ∑_{i < p ^ N} [w] ^ i`, and `θ ∘ φ ^ j` sends every
-Teichmüller representative of an element with sharp `1` to `1`, so
-`θ(φ ^ j c) = b + p ^ N θ(φ ^ j d) ≡ χ(g)` modulo `p ^ N`. As `O_C` is `p`-adically separated,
-`θ(φ ^ j c) = χ(g)`.
+For the last statement write $`g(\mu) = [g(\varepsilon)] - 1 = \mu c`. It suffices that
+$`\theta(\varphi^j c) = \chi(g)` for every $`j \ge 0`, since the elements killed by every
+$`\theta \circ \varphi^j` are the multiples of $`\mu`
+({name}`PreTilt.mu_dvd_of_forall_fontaineTheta_iterate_eq_zero`). Approximate $`\chi(g)` by a
+natural number $`b` modulo $`p^N`. The sharps of the $`p^N`-th roots of $`g(\varepsilon)` and
+$`\varepsilon^b` agree, so $`g(\varepsilon) = \varepsilon^b w^{p^N}` with $`w^\sharp = 1`, hence
+$`[w] - 1 = \mu d`. Expanding $`[\varepsilon]^b [w]^{p^N} - 1` with geometric sums gives
+$`c = (\sum_{i < b} [\varepsilon]^i) [w]^{p^N} + d \sum_{i < p^N} [w]^i`, and
+$`\theta \circ \varphi^j` sends every Teichmüller representative of an element with sharp $`1` to
+$`1`, so $`\theta(\varphi^j c) = b + p^N \theta(\varphi^j d) \equiv \chi(g)` modulo $`p^N`. As
+$`O_C` is $`p`-adically separated, $`\theta(\varphi^j c) = \chi(g)`.
 
 ## Main results
 
-* `PreTilt.untilt_iterate_frobeniusEquiv_symm_smul`: `g(ε) = ε ^ χ(g)` on the sharps of the
-  `p ^ n`-th roots. This holds for a group acting on any `p`-adically complete domain `A` in place
-  of `O_C`.
-* `PreTilt.mu_dvd_smul_mu`: `μ ∣ g(μ)`.
-* `PreTilt.associated_smul_mu_frobeniusEquiv_symm`: `g(τ)` is a unit multiple of `τ`.
-* `PreTilt.mu_sq_dvd_smul_mu_sub`: `μ² ∣ g(μ) - χ(g) μ`.
+* {forward}`PreTilt.untilt_iterate_frobeniusEquiv_symm_smul`:
+  $`g(\varepsilon) = \varepsilon^{\chi}(g)` on the sharps of the $`p^n`-th roots. This holds for a
+  group acting on any $`p`-adically complete domain $`A` in place of $`O_C`.
+* {forward}`PreTilt.mu_dvd_smul_mu`: $`\mu \mid g(\mu)`.
+* {forward}`PreTilt.associated_smul_mu_frobeniusEquiv_symm`: $`g(\tau)` is a unit multiple of
+  $`\tau`.
+* {forward}`PreTilt.mu_sq_dvd_smul_mu_sub`: $`\mu^2 \mid g(\mu) - \chi(g) \mu`.
 
 ## Provenance
 
-The statements `PreTilt.mu_sq_dvd_smul_mu_sub` and `PreTilt.associated_smul_mu_frobeniusEquiv_symm`
-follow `New.Lift.mu_sq_dvd_smul_mu_sub` (`src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean`) and
-`New.Period.associated_smul_tau` (`src/Lib/PadicHodge/PeriodRings/Ainf.lean`) of grh-lean
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC), where they are proved for `C = ℂ_p`. The proofs here
-were written independently of grh-lean's.
+The statements {forward}`PreTilt.mu_sq_dvd_smul_mu_sub` and
+{forward}`PreTilt.associated_smul_mu_frobeniusEquiv_symm` follow the corresponding lemma of the
+source ([src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean][DeRhamPeriods]) and the source's
+corresponding statement about $`\tau`
+([src/Lib/PadicHodge/PeriodRings/Ainf.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicHodge/PeriodRings/Ainf.lean))
+of grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), where they are proved for $`C = \mathbb{C}_p`. The proofs here were written independently of
+grh-lean's.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes `p`-adiques*, Astérisque 223 (1994).
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
+* J.-M. Fontaine, _Le corps des périodes $`p`-adiques_, Astérisque 223 (1994).
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
   148 (1998).
+
+[DeRhamPeriods]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -79,7 +92,8 @@ namespace TauCeti.Perfectoid
 
 variable {p : ℕ} [Fact p.Prime] {G S : Type*} [Monoid G] [CommRing S] [MulSemiringAction G S]
 
-/-- `g • μ(ε) = μ(g • ε)`: the action on Witt vectors moves the root system. -/
+/-- $`g \cdot \mu(\varepsilon) = \mu(g \cdot \varepsilon)`: the action on Witt vectors moves the
+root system. -/
 @[simp]
 theorem smul_mu (g : G) (ε : S) : g • mu p ε = mu p (g • ε) := by
   rw [mu_eq, mu_eq, smul_sub, smul_teichmuller, smul_one]
@@ -93,8 +107,9 @@ section Teichmuller
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (Ideal.span {(p : A)}) A]
 
-/-- `θ` sends the image of `a ∈ ℤ_p` in `W(A♭)` to an element congruent modulo `p ^ N` to
-`(a.toZModPow N).val`, the least natural number representing `a mod p ^ N`. -/
+/-- $`\theta` sends the image of $`a \in \mathbb{Z}_p` in $`W(A^\flat)` to an element congruent
+modulo $`p^N` to {lean}`(a.toZModPow N).val`, the least natural number representing $`a \bmod p^N`.
+-/
 private theorem natCast_pow_dvd_fontaineTheta_padicIntHom_sub (a : ℤ_[p]) (N : ℕ) :
     (p : A) ^ N ∣ fontaineTheta A p (TauCeti.WittVector.padicIntHom p (PreTilt A p) a) -
       (a.toZModPow N).val := by
@@ -106,9 +121,10 @@ private theorem natCast_pow_dvd_fontaineTheta_padicIntHom_sub (a : ℤ_[p]) (N :
 
 variable [IsDomain A] {G : Type*} [Group G] [MulSemiringAction G A]
 
-/-- **`g(ε) = ε ^ χ(g)`**: for a ring automorphism `g` of a `p`-adically complete domain `A` with
-cyclotomic character `χ(g)`, the sharp of the `p ^ n`-th root of `g(ε)` is the sharp of the
-`p ^ n`-th root of `ε` raised to the power `χ(g) mod p ^ n`. -/
+/-- *$`g(\varepsilon) = \varepsilon^{\chi}(g)`*: for a ring automorphism {lean}`g` of a
+{lean}`p`-adically complete domain {lean}`A` with cyclotomic character $`\chi(g)`, the sharp of the
+$`p^n`-th root of $`g(\varepsilon)` is the sharp of the $`p^n`-th root of {lean}`ε` raised to the
+power $`\chi(g) \bmod p^n`. -/
 theorem untilt_iterate_frobeniusEquiv_symm_smul (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) (g : G) (n : ℕ) :
@@ -128,8 +144,8 @@ section PerfectoidField
 variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUltrametricDist C]
   [CompleteSpace C] [IsPerfectoidTateRing p C] [Fact ¬IsUnit (p : 𝒪[C])]
 
-/-- The key congruence: let `[y] - 1 = μ c`. If the sharps of `y ^ (1 / p ^ N)` and of
-`ε ^ (b / p ^ N)` agree, then `θ (φ ^ j c) ≡ b` modulo `p ^ N`. -/
+/-- The key congruence: let $`[y] - 1 = \mu c`. If the sharps of $`y^{1 / p^N}` and of
+$`\varepsilon^{b / p^N}` agree, then $`\theta(\varphi^j(c)) \equiv b` modulo $`p^N`. -/
 private theorem natCast_pow_dvd_fontaineTheta_iterate_sub (ε : PreTilt 𝒪[C] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝒪[C] p) p).symm ε)) p)
@@ -181,7 +197,7 @@ private theorem natCast_pow_dvd_fontaineTheta_iterate_sub (ε : PreTilt 𝒪[C] 
 
 variable {G : Type*}
 
-/-- `μ` divides `g(μ)` for every ring endomorphism `g` of `O_C`. -/
+/-- $`\mu` divides $`g(\mu)` for every ring endomorphism {lean}`g` of $`O_C`. -/
 theorem mu_dvd_smul_mu [Monoid G] [MulSemiringAction G 𝒪[C]] (ε : PreTilt 𝒪[C] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝒪[C] p) p).symm ε)) p) (g : G) :
@@ -192,8 +208,8 @@ theorem mu_dvd_smul_mu [Monoid G] [MulSemiringAction G 𝒪[C]] (ε : PreTilt �
 
 variable [Group G] [MulSemiringAction G 𝒪[C]]
 
-/-- **`g(τ)` is a unit multiple of `τ`**, where `τ = [ε ^ (1 / p)] - 1` and `g` is a ring
-automorphism of `O_C`. -/
+/-- *$`g(\tau)` is a unit multiple of $`\tau`*, where $`\tau = [\varepsilon^{1 / p}] - 1` and
+{lean}`g` is a ring automorphism of $`O_C`. -/
 theorem associated_smul_mu_frobeniusEquiv_symm (ε : PreTilt 𝒪[C] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝒪[C] p) p).symm ε)) p) (g : G) :
@@ -207,9 +223,10 @@ theorem associated_smul_mu_frobeniusEquiv_symm (ε : PreTilt 𝒪[C] p)
   refine associated_of_dvd_dvd ?_ (hdvd g)
   simpa [smul_smul] using map_dvd (MulSemiringAction.toRingHom G _ g) (hdvd g⁻¹)
 
-/-- Let `[y] - 1 = μ c`, and `a ∈ ℤ_p` with `y = ε ^ a` in the sense that the sharps of the
-`p ^ N`-th roots of `y` are those of `ε` raised to the power `a mod p ^ N`. Then `θ ∘ φ ^ j` sends
-`c` to `a` for every `j`, so `μ` divides `c - a`. -/
+/-- Let $`[y] - 1 = \mu c`, and $`a \in \mathbb{Z}_p` with $`y = \varepsilon^a` in the sense that
+the sharps of the $`p^N`-th roots of {lean}`y` are those of {lean}`ε` raised to the power
+$`a \bmod p^N`. Then $`\theta \circ \varphi^j` sends {lean}`c` to {lean}`a` for every $`j`, so
+$`\mu` divides $`c - a`. -/
 private theorem mu_dvd_sub_padicIntHom (ε : PreTilt 𝒪[C] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝒪[C] p) p).symm ε)) p)
@@ -228,8 +245,9 @@ private theorem mu_dvd_sub_padicIntHom (ε : PreTilt 𝒪[C] p)
   simpa using dvd_sub (natCast_pow_dvd_fontaineTheta_iterate_sub ε hε hc (ha N) j)
     (natCast_pow_dvd_fontaineTheta_padicIntHom_sub a N)
 
-/-- **`μ²` divides `g(μ) - χ(g) μ`** for every ring automorphism `g` of `O_C`, where `χ(g) ∈ ℤ_p`
-is its cyclotomic character, acting on `A_inf` through `ℤ_p → A_inf`. -/
+/-- *$`\mu^2` divides $`g(\mu) - \chi(g) \mu`* for every ring automorphism {lean}`g` of $`O_C`,
+where $`\chi(g) \in \mathbb{Z}_p` is its cyclotomic character, acting on $`A_{\inf}` through
+the map $`\mathbb{Z}_p \to A_{\inf}` ({name}`TauCeti.WittVector.padicIntHom`). -/
 theorem mu_sq_dvd_smul_mu_sub (ε : PreTilt 𝒪[C] p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt 𝒪[C] p) p).symm ε)) p) (g : G) :

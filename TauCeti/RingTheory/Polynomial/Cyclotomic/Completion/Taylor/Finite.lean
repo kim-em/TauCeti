@@ -8,45 +8,53 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Ideal
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Joint
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial.Taylor
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The finite Taylor maps
 
-Let `ι : R[q]^{>0} → TaylorProduct R` be the joint Taylor map, `ι(h)_m = h(z_m (1 - u))`, and let
-`H_{R,N} = TauCeti.CycloCompletion.factorialIdeal R N` and
-`P_{R,N} = TauCeti.TaylorProduct.weightIdeal R N` be the factorial and the weighted Taylor
-filtrations. On a polynomial `g`, the order-`m` component of `ι(g)` is the polynomial
-`g(z_m (1 - u))` of `TauCeti.polyTaylor`. As `H_{R,N}` is the principal ideal of `P_{N-1}`, and
-`u ^ ⌊(N - 1) / m⌋` divides `P_{N-1}(z_m (1 - u))`, the map `ι` sends `H_{R,N}` into `P_{R,N}`.
-Through `R[q]^{>0} / H_{R,N} ≃ R[q]/(P_{N-1})` it induces the finite Taylor map
+Let $`\iota : R[q]^{>0} \to \operatorname{TaylorProduct}(R)` be the joint Taylor map,
+$`\iota(h)_m = h(z_m (1 - u))`, and let $`H_{R,N} = \operatorname{factorialIdeal}(R, N)` and
+$`P_{R,N} = \operatorname{weightIdeal}(R, N)` be the factorial and the weighted Taylor filtrations.
+On a polynomial $`g`, the order-$`m` component of $`\iota(g)` is the polynomial $`g(z_m (1 - u))` of
+{name}`TauCeti.polyTaylor`. As $`H_{R,N}` is the principal ideal of $`P_{N-1}`, and
+$`u^{\lfloor (N - 1) / m \rfloor}` divides $`P_{N-1}(z_m (1 - u))`, the map $`\iota` sends
+$`H_{R,N}` into $`P_{R,N}`. Through $`R[q]^{>0} / H_{R,N} \simeq R[q]/(P_{N-1})` it induces the
+finite Taylor map
 
-`ι_{R,N} : R[q]/(P_{N-1}) → TaylorProduct R / P_{R,N}`.
+$`\iota_{R,N} : R[q]/(P_{N-1}) \to \operatorname{TaylorProduct}(R) / P_{R,N}`.
 
-It sends the class of a polynomial `g` to the class of its polynomial Taylor collection
-`(g(z_m (1 - u)))_m`, and the class of an element `x` of the completion to the class of `ι(x)`.
-It commutes with the reductions from precision `N` to `M ≤ N` and with coefficient changes.
+It sends the class of a polynomial $`g` to the class of its polynomial Taylor collection
+$`(g(z_m (1 - u)))_m`, and the class of an element $`x` of the completion to the class of
+$`\iota(x)`. It commutes with the reductions from precision $`N` to $`M \le N` and with coefficient
+changes.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.finiteIota R N`: the finite Taylor map
-  `R[q]/(P_{N-1}) →ₐ[R] TaylorProduct R ⧸ P_{R,N}`.
+* {forward}`TauCeti.CycloCompletion.finiteIota` applied to $`R` and $`N`: the finite Taylor map an
+  $`R`-algebra homomorphism from $`R[q]/(P_{N-1})` to the quotient of {name}`TauCeti.TaylorProduct`
+  $`R` by $`P_{R,N}`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.iota_fromPoly_eq_polyTaylor`: on a polynomial `g`, the order-`m`
-  component of `ι(g)` is the polynomial `g(z_m (1 - u))`, as a power series.
-* `TauCeti.CycloCompletion.iota_mem_weightIdeal`,
-  `TauCeti.CycloCompletion.factorialIdeal_le_comap_iota`: `ι(H_{R,N}) ⊆ P_{R,N}`.
-* `TauCeti.CycloCompletion.finiteIota_mk`, `TauCeti.CycloCompletion.finiteIota_root`: the
-  polynomial equation, and the value on `q`.
-* `TauCeti.CycloCompletion.finiteIota_quotientFactorialIdealAlgEquiv_mk`: compatibility with `ι` on
-  arbitrary elements of the completion.
-* `TauCeti.CycloCompletion.factorₐ_finiteIota`: the precision transition square.
-* `TauCeti.CycloCompletion.quotientMap_finiteIota`: the coefficient base-change square.
+* {forward}`TauCeti.CycloCompletion.iota_fromPoly_eq_polyTaylor`: on a polynomial $`g`, the
+  order-$`m` component of $`\iota(g)` is the polynomial $`g(z_m (1 - u))`, as a power series.
+* {forward}`TauCeti.CycloCompletion.iota_mem_weightIdeal`,
+  {forward}`TauCeti.CycloCompletion.factorialIdeal_le_comap_iota`:
+  $`\iota(H_{R,N}) \subseteq P_{R,N}`.
+* {forward}`TauCeti.CycloCompletion.finiteIota_mk`,
+  {forward}`TauCeti.CycloCompletion.finiteIota_root`: the polynomial equation, and the value on
+  $`q`.
+* {forward}`TauCeti.CycloCompletion.finiteIota_quotientFactorialIdealAlgEquiv_mk`: compatibility
+  with $`\iota` on arbitrary elements of the completion.
+* {forward}`TauCeti.CycloCompletion.factorₐ_finiteIota`: the precision transition square.
+* {forward}`TauCeti.CycloCompletion.quotientMap_finiteIota`: the coefficient base-change square.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, before (304) and (306), pp. 60–61.
 -/
 
@@ -60,8 +68,8 @@ open PolyFamilyLimit TaylorProduct
 
 variable {R : Type*} [CommRing R]
 
-/-- On a polynomial `g`, the order-`m` component of `ι(g)` is the polynomial `g(z_m (1 - u))` of
-`TauCeti.polyTaylor`, as a power series. -/
+/-- On a polynomial {lean}`g`, the order-{lean}`m` component of $`\iota(g)` is the polynomial
+$`g(z_m (1 - u))` of {name}`TauCeti.polyTaylor`, as a power series. -/
 theorem iota_fromPoly_eq_polyTaylor (g : R[X]) (m : ℕ+) :
     iota R (fromPoly R _ g) m = (polyTaylor R m g : PowerSeries _) := by
   rw [iota_fromPoly]
@@ -76,8 +84,9 @@ theorem iota_fromPoly_eq_polyTaylor (g : R[X]) (m : ℕ+) :
     · simp
   exact (congr($h g)).symm
 
-/-- **`ι` maps `H_{R,N}` into `P_{R,N}`.** `H_{R,N}` is the principal ideal of `P_{N-1}`, and the
-order-`m` component `P_{N-1}(z_m (1 - u))` of `ι(P_{N-1})` is divisible by `u ^ ⌊(N - 1) / m⌋`. -/
+/-- *$`\iota` maps $`H_{R,N}` into $`P_{R,N}`.* $`H_{R,N}` is the principal ideal of $`P_{N-1}`, and
+the order-$`m` component $`P_{N-1}(z_m (1 - u))` of $`\iota(P_{N-1})` is divisible by
+$`u^{\lfloor (N - 1) / m \rfloor}`. -/
 theorem iota_mem_weightIdeal {N : ℕ} {x : CycloCompletion R {n | 0 < n}}
     (hx : x ∈ factorialIdeal R N) : iota R x ∈ weightIdeal R N := by
   rw [factorialIdeal_eq_span, Ideal.mem_span_singleton'] at hx
@@ -88,21 +97,23 @@ theorem iota_mem_weightIdeal {N : ℕ} {x : CycloCompletion R {n | 0 < n}}
   simpa using
     _root_.map_dvd coeToPowerSeries.ringHom (X_pow_div_dvd_polyTaylor_factorialPoly (N - 1))
 
-/-- `H_{R,N} ⊆ ι⁻¹(P_{R,N})`, the form in which `ι` passes to the quotients. -/
+/-- $`H_{R,N} \subseteq \iota^{-1}(P_{R,N})`, the form in which $`\iota` passes to the quotients. -/
 theorem factorialIdeal_le_comap_iota (N : ℕ) :
     factorialIdeal R N ≤ (weightIdeal R N).comap (iota R) :=
   fun _ ↦ iota_mem_weightIdeal
 
 variable (R) in
-/-- **The finite Taylor map** `ι_{R,N} : R[q]/(P_{N-1}) → TaylorProduct R / P_{R,N}`, induced by the
-joint Taylor map `ι`, as `ι(H_{R,N}) ⊆ P_{R,N}` and `R[q]^{>0} / H_{R,N} ≃ R[q]/(P_{N-1})`. -/
+/-- *The finite Taylor map*
+$`\iota_{R,N} : R[q]/(P_{N-1}) \to \operatorname{TaylorProduct}(R) / P_{R,N}`, induced by the joint
+Taylor map $`\iota`, as $`\iota(H_{R,N}) \subseteq P_{R,N}` and
+$`R[q]^{>0} / H_{R,N} \simeq R[q]/(P_{N-1})`. -/
 noncomputable def finiteIota (N : ℕ) :
     AdjoinRoot (factorialPoly R (N - 1)) →ₐ[R] TaylorProduct R ⧸ weightIdeal R N :=
   (Ideal.quotientMapₐ _ (iota R) (factorialIdeal_le_comap_iota N)).comp
     (quotientFactorialIdealAlgEquiv R N).symm.toAlgHom
 
-/-- **Compatibility with `ι`.** The finite Taylor map sends the class of `x` modulo `H_{R,N}` to
-the class of `ι(x)` modulo `P_{R,N}`. -/
+/-- *Compatibility with $`\iota`.* The finite Taylor map sends the class of {lean}`x` modulo
+$`H_{R,N}` to the class of $`\iota(x)` modulo $`P_{R,N}`. -/
 @[simp]
 theorem finiteIota_quotientFactorialIdealAlgEquiv_mk (N : ℕ)
     (x : CycloCompletion R {n | 0 < n}) :
@@ -110,8 +121,8 @@ theorem finiteIota_quotientFactorialIdealAlgEquiv_mk (N : ℕ)
       Ideal.Quotient.mk _ (iota R x) := by
   simp [finiteIota]
 
-/-- **The polynomial equation.** The finite Taylor map sends the class of a polynomial `g` to the
-class of its polynomial Taylor collection `(g(z_m (1 - u)))_m`. -/
+/-- *The polynomial equation.* The finite Taylor map sends the class of a polynomial {lean}`g` to
+the class of its polynomial Taylor collection $`(g(z_m (1 - u)))_m`. -/
 @[simp]
 theorem finiteIota_mk (N : ℕ) (g : R[X]) :
     finiteIota R N (AdjoinRoot.mk _ g) =
@@ -119,7 +130,7 @@ theorem finiteIota_mk (N : ℕ) (g : R[X]) :
   rw [← quotientFactorialIdealAlgEquiv_mk_fromPoly, finiteIota_quotientFactorialIdealAlgEquiv_mk]
   exact congrArg _ (funext (iota_fromPoly_eq_polyTaylor g))
 
-/-- The finite Taylor map sends the class of `q` to the class of `(z_m (1 - u))_m`. -/
+/-- The finite Taylor map sends the class of $`q` to the class of $`(z_m (1 - u))_m`. -/
 @[simp]
 theorem finiteIota_root (N : ℕ) :
     finiteIota R N (AdjoinRoot.root _) = Ideal.Quotient.mk (weightIdeal R N)
@@ -127,9 +138,9 @@ theorem finiteIota_root (N : ℕ) :
   rw [← AdjoinRoot.mk_X, finiteIota_mk]
   exact congrArg _ (funext fun m ↦ by simp)
 
-/-- **The precision transition square.** For `M ≤ N`, the reduction modulo `P_{R,M}` of the finite
-Taylor map at precision `N` is the finite Taylor map at precision `M` of the reduction modulo
-`P_{M-1}`. -/
+/-- *The precision transition square.* For $`M \le N`, the reduction modulo $`P_{R,M}` of the finite
+Taylor map at precision {lean}`N` is the finite Taylor map at precision {lean}`M` of the reduction
+modulo $`P_{M-1}`. -/
 theorem factorₐ_finiteIota {M N : ℕ} (h : M ≤ N) (y : AdjoinRoot (factorialPoly R (N - 1))) :
     Ideal.Quotient.factorₐ R (weightIdeal_antitone h) (finiteIota R N y) =
       finiteIota R M (AdjoinRoot.algHomOfDvd R _ _
@@ -137,8 +148,9 @@ theorem factorₐ_finiteIota {M N : ℕ} (h : M ≤ N) (y : AdjoinRoot (factoria
   obtain ⟨g, rfl⟩ := AdjoinRoot.mk_surjective y
   rw [finiteIota_mk, AdjoinRoot.algHomOfDvd_mk, finiteIota_mk, Ideal.Quotient.factorₐ_apply_mk]
 
-/-- **The coefficient base-change square.** For `φ : R →+* S`, the coefficient change of the finite
-Taylor map over `R` is the finite Taylor map over `S` of the coefficient change. -/
+/-- *The coefficient base-change square.* For {lean}`φ : R →+* S`, the coefficient change of the
+finite Taylor map over {lean}`R` is the finite Taylor map over {lean}`S` of the coefficient change.
+-/
 theorem quotientMap_finiteIota {S : Type*} [CommRing S] (φ : R →+* S) (N : ℕ)
     (y : AdjoinRoot (factorialPoly R (N - 1))) :
     Ideal.quotientMap (weightIdeal S N) (TaylorProduct.map φ) (weightIdeal_le_comap φ N)

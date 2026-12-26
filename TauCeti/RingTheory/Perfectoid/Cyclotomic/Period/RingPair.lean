@@ -8,49 +8,66 @@ module
 public import Mathlib.RingTheory.AdicCompletion.Basic
 public import Mathlib.RingTheory.TensorProduct.Basic
 public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Period ring pairs
 
-For a perfect ring `B` of characteristic `p` with a cyclotomic element `ε : B` and Witt ring
-`A_inf = WittVector p B`, a *period ring pair* `(Λ, K)` consists of:
+For a perfect ring $`B` of characteristic $`p` with a cyclotomic element $`\varepsilon : B` and Witt
+ring $`A_{\mathrm{inf}} = \operatorname{WittVector}(p, B)`, a _period ring pair_ $`(\Lambda, K)`
+consists of:
 
-* an `A_inf`-algebra `Λ` that is `p`-torsion-free (`IsRegular (p : Λ)`) and `p`-adically complete
-  (`IsAdicComplete (Ideal.span {(p : Λ)}) Λ`), with `p` dividing the image of `ξ = xi p ε` in `Λ`;
-* a `Λ`-algebra `K` in which the image of `φ⁻¹(μ)` is a unit.
+* an $`A_{\mathrm{inf}}`-algebra $`\Lambda` that is $`p`-torsion-free
+  ($`\operatorname{IsRegular}(p : \Lambda)`) and $`p`-adically complete
+  ({name}`IsAdicComplete` for the ideal $`(p)` of $`\Lambda`), with $`p` dividing the image of
+  $`\xi = xi p \varepsilon` in $`\Lambda`;
+* a $`\Lambda`-algebra $`K` in which the image of $`\varphi^{-1}(\mu)` is a unit.
 
-The motivating example is `(O_C, ℂ_p)` with `A_inf = W(O_C♭) → O_C` given by Fontaine's map `θ`
-(`TauCeti.Perfectoid.IsPeriodRingPair.of_fontaineTheta`, instantiated for `(𝓞_ℂ_[p], ℂ_[p])` in
-`TauCeti/RingTheory/Perfectoid/Cyclotomic/Period/PadicComplex.lean`), where `θ(ξ) = 0` and
-`θ(φ⁻¹(μ)) = ζ - 1 ≠ 0` is a unit of `ℂ_p`. On the mod-`p` reduction `B ⊗_{A_inf} Λ`, whenever `p`
-divides the image of `ξ` in `Λ`, the class `constantCoeff (xi p ε)` (corresponding to `p♭`) acts as
-zero (`TauCeti.Perfectoid.constantCoeff_xi_smul_eq_zero_of_dvd`).
+The motivating example is $`(O_C, \mathbb{C}_p)` with $`A_{\mathrm{inf}} = W(O_C^\flat) \to O_C`
+given by Fontaine's map $`\theta` ({forward}`TauCeti.Perfectoid.IsPeriodRingPair.of_fontaineTheta`,
+instantiated for $`({\mathcal{O}_{\mathbb{C}}}_p, \mathbb{C}_p)` in
+{module -checked}`TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.PadicComplex`), where
+$`\theta(\xi) = 0` and $`\theta(\varphi^{-1}(\mu)) = \zeta - 1 \ne 0` is a unit of $`\mathbb{C}_p`.
+On the mod-$`p` reduction $`B \otimes_{A_{\mathrm{inf}}} \Lambda`, whenever $`p` divides the image
+of $`\xi` in $`\Lambda`, the class $`\operatorname{constantCoeff}(xi(p, \varepsilon))`
+(corresponding to $`p^\flat`) acts as zero
+({forward}`TauCeti.Perfectoid.constantCoeff_xi_smul_eq_zero_of_dvd`).
 
 ## Main definitions and results
 
-* `TauCeti.Perfectoid.IsPeriodRingPair`: the period ring pair predicate on `(Λ, K)` over
-  `WittVector p B` relative to `ε : B`.
-* `TauCeti.Perfectoid.map_algebraMap_xi_eq_zero_of_dvd`: if `p` divides the image of `ξ` in `Λ`,
-  then any ring homomorphism `f : Λ →+* M` into a ring `M` with `(p : M) = 0` sends `ξ` to `0`.
-* `TauCeti.Perfectoid.constantCoeff_xi_smul_eq_zero_of_dvd`: if `p` divides the image of `ξ` in
-  `Λ`, then on `B ⊗[WittVector p B] Λ` (with `WittVector p B → B` given by
-  `WittVector.constantCoeff`), `WittVector.constantCoeff (xi p ε)` annihilates every element.
-* `TauCeti.Perfectoid.IsPeriodRingPair.of_isScalarTower`: pushing `IsPeriodRingPair` forward along
-  a `K`-algebra `K'` in a scalar tower `Λ → K → K'`.
-* `TauCeti.Perfectoid.IsPeriodRingPair.map_algebraMap_xi_eq_zero`,
-  `TauCeti.Perfectoid.IsPeriodRingPair.constantCoeff_xi_smul_eq_zero`: dot-notation corollaries
-  for period ring pairs.
-* `TauCeti.Perfectoid.IsPeriodRingPair.of_fontaineTheta`: any `p`-adically complete domain `A`
-  with `¬IsUnit (p : A)`, Fontaine's map `θ : W(A♭) → A`, and a field `K` receiving an injective
-  map from `A` forms a period ring pair when `(ε^(1/p))♯` is a primitive `p`-th root of unity.
+* {forward}`TauCeti.Perfectoid.IsPeriodRingPair`: the period ring pair predicate on $`(\Lambda, K)`
+  over $`\operatorname{WittVector}(p, B)` relative to $`\varepsilon : B`.
+* {forward}`TauCeti.Perfectoid.map_algebraMap_xi_eq_zero_of_dvd`: if $`p` divides the image of
+  $`\xi` in $`\Lambda`, then any ring homomorphism $`f` from $`\Lambda` to $`M` into a ring $`M`
+  with $`(p : M) = 0` sends $`\xi` to $`0`.
+* {forward}`TauCeti.Perfectoid.constantCoeff_xi_smul_eq_zero_of_dvd`: if $`p` divides the image of
+  $`\xi` in $`\Lambda`, then on $`B \otimes_{\operatorname{WittVector}(p, B)} \Lambda` (with
+  $`\operatorname{WittVector}(p, B) \to B` given by {name}`WittVector.constantCoeff`),
+  $`\operatorname{constantCoeff}(\xi)` annihilates every element.
+* {forward}`TauCeti.Perfectoid.IsPeriodRingPair.of_isScalarTower`: pushing
+  {forward (full := TauCeti.Perfectoid.IsPeriodRingPair)}`IsPeriodRingPair` forward along a
+  $`K`-algebra $`K'` in a scalar tower $`\Lambda \to K \to K'`.
+* {forward}`TauCeti.Perfectoid.IsPeriodRingPair.map_algebraMap_xi_eq_zero`,
+  {forward}`TauCeti.Perfectoid.IsPeriodRingPair.constantCoeff_xi_smul_eq_zero`: dot-notation
+  corollaries for period ring pairs.
+* {forward}`TauCeti.Perfectoid.IsPeriodRingPair.of_fontaineTheta`: any $`p`-adically complete domain
+  $`A` with $`\neg\operatorname{IsUnit}(p : A)`, Fontaine's map $`\theta : W(A^\flat) \to A`, and a
+  field $`K` receiving an injective map from $`A` forms a period ring pair when
+  $`(\varepsilon^{1/p})^\sharp` is a primitive $`p`-th root of unity.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.IsPeriodRingPair`, `New.Variety.isPeriodRingPair_OC`,
-and `New.Variety.IsPeriodRingPair.pFlat_smul_eq_zero` in
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's period ring pair structure, the source's lemma that $`O_C`
+gives a period ring pair, and the source's lemma that $`p^\flat` acts as zero in
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -59,19 +76,20 @@ open TensorProduct
 
 namespace TauCeti.Perfectoid
 
-/-- A *period ring pair* `(Λ, K)` over `WittVector p B` (relative to `ε : B`): `Λ` is a
-`p`-torsion-free, `p`-adically complete `WittVector p B`-algebra in which `p` divides the image of
-`ξ = xi p ε`, and `K` is a `Λ`-algebra in which the image of `φ⁻¹(μ)` is a unit. -/
+/-- A _period ring pair_ $`(\Lambda, K)` over {lean}`WittVector p B` (relative to
+$`\varepsilon : B`): {lean}`Λ` is a {lean}`p`-torsion-free, {lean}`p`-adically complete
+{lean}`WittVector p B`-algebra in which {lean}`p` divides the image of $`\xi = xi p \varepsilon`,
+and {lean}`K` is a {lean}`Λ`-algebra in which the image of $`\varphi^{-1}(\mu)` is a unit. -/
 structure IsPeriodRingPair {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [CharP B p]
     [PerfectRing B p] (ε : B) (Λ : Type*) [CommRing Λ] [Algebra (WittVector p B) Λ]
     (K : Type*) [CommRing K] [Algebra Λ K] : Prop where
-  /-- `p` is regular (a non-zero-divisor) in `Λ`. -/
+  /-- {lean}`p` is regular (a non-zero-divisor) in {lean}`Λ`. -/
   isRegular_natCast : IsRegular (p : Λ)
-  /-- `Λ` is `p`-adically complete and separated. -/
+  /-- {lean}`Λ` is {lean}`p`-adically complete and separated. -/
   isAdicComplete : IsAdicComplete (Ideal.span {(p : Λ)}) Λ
-  /-- `p` divides the image of `ξ = xi p ε` in `Λ`. -/
+  /-- {lean}`p` divides the image of $`\xi = xi p \varepsilon` in {lean}`Λ`. -/
   dvd_xi : (p : Λ) ∣ algebraMap (WittVector p B) Λ (xi p ε)
-  /-- The image of `φ⁻¹(μ)` in `K` is a unit. -/
+  /-- The image of $`\varphi^{-1}(\mu)` in {lean}`K` is a unit. -/
   isUnit_frobeniusEquiv_symm_mu : IsUnit (algebraMap Λ K
     (algebraMap (WittVector p B) Λ ((WittVector.frobeniusEquiv p B).symm (mu p ε))))
 
@@ -80,8 +98,9 @@ section Divisibility
 variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [CharP B p] [PerfectRing B p]
   {ε : B} {Λ : Type*} [CommRing Λ] [Algebra (WittVector p B) Λ]
 
-/-- If `p` divides the image of `ξ = xi p ε` in `Λ`, then for any ring homomorphism `f : Λ →+* M`
-into a ring `M` in which `p = 0`, the image of `ξ` vanishes. -/
+/-- If {lean}`p` divides the image of $`\xi = xi p \varepsilon` in {lean}`Λ`, then for any ring
+homomorphism {lean}`f : Λ →+* M` into a ring {lean}`M` in which $`p = 0`, the image of $`\xi`
+vanishes. -/
 theorem map_algebraMap_xi_eq_zero_of_dvd
     (hdvd : (p : Λ) ∣ algebraMap (WittVector p B) Λ (xi p ε)) {M : Type*} [CommRing M]
     (f : Λ →+* M) (hpM : (p : M) = 0) :
@@ -90,9 +109,9 @@ theorem map_algebraMap_xi_eq_zero_of_dvd
     simpa only [map_natCast] using map_dvd f hdvd
   rwa [hpM, zero_dvd_iff] at h
 
-/-- If `p` divides the image of `ξ = xi p ε` in `Λ`, then on the base change `B ⊗[WittVector p B] Λ`
-(where `WittVector p B → B` is `WittVector.constantCoeff`), the constant coefficient of `ξ`
-annihilates every element. -/
+/-- If {lean}`p` divides the image of $`\xi = xi p \varepsilon` in {lean}`Λ`, then on the base
+change {lean}`B ⊗[WittVector p B] Λ` (where {lean}`WittVector p B → B` is
+{name}`WittVector.constantCoeff`), the constant coefficient of $`\xi` annihilates every element. -/
 theorem constantCoeff_xi_smul_eq_zero_of_dvd
     (hdvd : (p : Λ) ∣ algebraMap (WittVector p B) Λ (xi p ε)) [Algebra (WittVector p B) B]
     (hcc : algebraMap (WittVector p B) B = WittVector.constantCoeff)
@@ -119,8 +138,8 @@ variable {p : ℕ} [Fact p.Prime] {B : Type*} [CommRing B] [CharP B p] [PerfectR
   {ε : B} {Λ : Type*} [CommRing Λ] [Algebra (WittVector p B) Λ]
   {K : Type*} [CommRing K] [Algebra Λ K]
 
-/-- Pushing the unit condition forward along a `K`-algebra `K'` in a scalar tower `Λ → K → K'`
-preserves the period ring pair property. -/
+/-- Pushing the unit condition forward along a {lean}`K`-algebra {lean}`K'` in a scalar tower
+$`\Lambda \to K \to K'` preserves the period ring pair property. -/
 theorem of_isScalarTower (h : IsPeriodRingPair ε Λ K) (K' : Type*) [CommRing K'] [Algebra Λ K']
     [Algebra K K'] [IsScalarTower Λ K K'] :
     IsPeriodRingPair ε Λ K' where
@@ -131,15 +150,15 @@ theorem of_isScalarTower (h : IsPeriodRingPair ε Λ K) (K' : Type*) [CommRing K
     rw [IsScalarTower.algebraMap_apply Λ K K']
     exact h.isUnit_frobeniusEquiv_symm_mu.map (algebraMap K K')
 
-/-- For any ring homomorphism `f : Λ →+* M` into a ring `M` in which `p = 0`, the image of
-`ξ = xi p ε` vanishes. -/
+/-- For any ring homomorphism {lean}`f : Λ →+* M` into a ring {lean}`M` in which $`p = 0`, the image
+of $`\xi = xi p \varepsilon` vanishes. -/
 theorem map_algebraMap_xi_eq_zero (h : IsPeriodRingPair ε Λ K) {M : Type*} [CommRing M]
     (f : Λ →+* M) (hpM : (p : M) = 0) :
     f (algebraMap (WittVector p B) Λ (xi p ε)) = 0 :=
   map_algebraMap_xi_eq_zero_of_dvd h.dvd_xi f hpM
 
-/-- On the base change `B ⊗[WittVector p B] Λ` (where `WittVector p B → B` is
-`WittVector.constantCoeff`), the constant coefficient of `ξ` annihilates every element. -/
+/-- On the base change {lean}`B ⊗[WittVector p B] Λ` (where {lean}`WittVector p B → B` is
+{name}`WittVector.constantCoeff`), the constant coefficient of $`\xi` annihilates every element. -/
 theorem constantCoeff_xi_smul_eq_zero (h : IsPeriodRingPair ε Λ K) [Algebra (WittVector p B) B]
     (hcc : algebraMap (WittVector p B) B = WittVector.constantCoeff)
     (x : B ⊗[WittVector p B] Λ) :
@@ -148,10 +167,11 @@ theorem constantCoeff_xi_smul_eq_zero (h : IsPeriodRingPair ε Λ K) [Algebra (W
 
 end General
 
-/-- Any `p`-adically complete domain `A` with `¬IsUnit (p : A)`, `W(A♭)`-algebra structure given by
-Fontaine's map `WittVector.fontaineTheta A p`, and a field `K` receiving an injective ring
-homomorphism from `A` (for example `(O_C, ℂ_p)`) forms a period ring pair whenever the sharp
-of `ε^(1/p)` is a primitive `p`-th root of unity. -/
+/-- Any {lean}`p`-adically complete domain {lean}`A` with {lean}`¬IsUnit (p : A)`,
+$`W(A^\flat)`-algebra structure given by Fontaine's map {lean}`WittVector.fontaineTheta A p`, and a
+field {lean}`K` receiving an injective ring homomorphism from {lean}`A` (for example
+$`(O_C, \mathbb{C}_p)`) forms a period ring pair whenever the sharp of $`\varepsilon^{1/p}` is a
+primitive {lean}`p`-th root of unity. -/
 theorem of_fontaineTheta {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [IsDomain A]
     [Fact ¬IsUnit (p : A)] [IsAdicComplete (Ideal.span {(p : A)}) A]
     [Algebra (WittVector p (PreTilt A p)) A]

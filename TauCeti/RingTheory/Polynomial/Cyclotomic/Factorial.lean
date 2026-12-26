@@ -10,116 +10,135 @@ public import TauCeti.Algebra.Ring.QPochhammer.Basic
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.IndexMonoid
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial polynomials
 
-The factorial polynomial `P_N = (q; q)_N = (1 - q) (1 - q²) ⋯ (1 - q ^ N)` over a commutative
-ring `R`. Its multiples form the cofinal system of ideals behind the full cyclotomic (Habiro)
-completion `lim R[q] / (P_N)`, and its products `a_n(q) P_n(q)` are the terms of the factorial
+The factorial polynomial $`P_N = (q; q)_N = (1 - q) (1 - q^2) \cdots (1 - q^N)` over a commutative
+ring $`R`. Its multiples form the cofinal system of ideals behind the full cyclotomic (Habiro)
+completion $`\lim R[q] / (P_N)`, and its products $`a_n(q) P_n(q)` are the terms of the factorial
 expansions of elements of that completion.
 
 The basic fact is the signed cyclotomic factorization
-`(-1) ^ N P_N = ∏_{d = 1}^{N} Φ_d ^ ⌊N / d⌋`, obtained by factoring each `q ^ i - 1` into the
-cyclotomic polynomials of the divisors of `i` and counting, for each `d`, the `⌊N / d⌋` multiples
-of `d` among `1, …, N`. It holds over every commutative ring, including the zero ring. Its sign
-is the one needed for monic division: `P_N` itself has leading coefficient `(-1) ^ N`, so it is
-not monic for odd `N`, but `(-1) ^ N P_N` is a monic cyclotomic index. Consequently the ideals
-`(P_N)` and the cyclotomic ideals `(f)`, `f ∈ cycloIndex R S`, are mutually cofinal for `S` the
-set of all positive orders, and so are the ideals `(P_N)` and `((q ^ m - 1) ^ k)`.
+$`(-1)^N P_N = \prod_{d = 1}^{N} \Phi_d^{\lfloor N / d \rfloor}`, obtained by factoring each
+$`q^i - 1` into the cyclotomic polynomials of the divisors of $`i` and counting, for each $`d`, the
+$`\lfloor N / d\rfloor` multiples of $`d` among $`1, \ldots, N`. It holds over every commutative
+ring, including the zero ring. Its sign is the one needed for monic division: $`P_N` itself has
+leading coefficient $`(-1)^N`, so it is not monic for odd $`N`, but $`(-1)^N P_N` is a monic
+cyclotomic index. Consequently the ideals $`(P_N)` and the cyclotomic ideals $`(f)`,
+$`f \in \operatorname{cycloIndex}(R, S)`, are mutually cofinal for $`S` the set of all positive
+orders, and so are the ideals $`(P_N)` and $`((q^m - 1)^k)`.
 
-Over a ring of characteristic zero the multiplicity `⌊N / d⌋` is sharp for `0 < d`:
-`Φ_d ^ k ∣ P_N` exactly when `d k ≤ N`. In characteristic two it is not, since there `Φ_1 = Φ_2`.
+Over a ring of characteristic zero the multiplicity $`\lfloor N / d\rfloor` is sharp for $`0 < d`:
+$`\Phi_d^k \mid P_N` exactly when $`d k \le N`. In characteristic two it is not, since there
+$`\Phi_1 = \Phi_2`.
 
-Every polynomial `g` has a normalized factorial expansion `g = ∑_{n < N} a_n P_n + P_N r_N` with
-`deg a_n ≤ n`, computed by the recursion `r_0 = g`, `r_n = a_n + (1 - X ^ (n + 1)) r_{n + 1}`:
-`a_n` is the remainder and `-r_{n + 1}` the quotient of `r_n` by the monic `X ^ (n + 1) - 1`. The
-digits `a_n` with `n < N` are unique and depend only on the class of `g` modulo `P_N`; this is what
-lets them pass to the completion `lim R[q] / (P_N)`.
+Every polynomial $`g` has a normalized factorial expansion $`g = \sum_{n < N} a_n P_n + P_N r_N`
+with $`\deg a_n \le n`, computed by the recursion $`r_0 = g`,
+$`r_n = a_n + (1 - X^{n + 1}) r_{n + 1}`: $`a_n` is the remainder and $`-r_{n + 1}` the quotient of
+$`r_n` by the monic $`X^{n + 1} - 1`. The digits $`a_n` with $`n < N` are unique and depend only on
+the class of $`g` modulo $`P_N`; this is what lets them pass to the completion $`\lim R[q] / (P_N)`.
 
-Digits are multiplied by multiplication followed by finite normalization: if `a` and `b` are the
-digits of `g` and `h`, the `n`th digit of `g h` is the `n`th digit of the product of the
-truncations `∑_{m ≤ n} a_m P_m` and `∑_{m ≤ n} b_m P_m`. Normalizing a multiple of `P_{n + 1}`
-produces digits only from position `n + 1` on, so carries move only to higher positions and the
-deeper digits of the factors do not enter.
+Digits are multiplied by multiplication followed by finite normalization: if $`a` and $`b` are the
+digits of $`g` and $`h`, the $`n`th digit of $`g h` is the $`n`th digit of the product of the
+truncations $`\sum_{m \le n} a_m P_m` and $`\sum_{m \le n} b_m P_m`. Normalizing a multiple of
+$`P_{n + 1}` produces digits only from position $`n + 1` on, so carries move only to higher
+positions and the deeper digits of the factors do not enter.
 
 ## Main definitions
 
-* `TauCeti.factorialPoly R N`: the factorial polynomial `P_N = ∏_{i = 1}^{N} (1 - X ^ i)` in
-  `R[X]`, that is, the finite q-Pochhammer product `(X; X)_N`.
-* `TauCeti.factorialIndex R N`: the monic associate `(-1) ^ N P_N` as an index of the full
-  cyclotomic completion.
-* `Polynomial.factorialDigit g n`, `Polynomial.factorialResidual g n`: the normalized factorial
-  digits and residuals of a polynomial.
-* `TauCeti.factorialDigitMul a b`: the normalized digit product of two digit sequences.
+* {forward}`TauCeti.factorialPoly` of $`R` and $`N`: the factorial polynomial
+  $`P_N = \prod_{i = 1}^N (1 - X^i)` in $`R[X]`, that is, the finite q-Pochhammer product
+  $`(X; X)_N`.
+* {forward}`TauCeti.factorialIndex` of $`R` and $`N`: the monic associate $`(-1)^N P_N` as an index
+  of the full cyclotomic completion.
+* {forward}`Polynomial.factorialDigit` of $`g` at $`n`, {forward}`Polynomial.factorialResidual` of
+  $`g` at $`n`: the normalized factorial digits and residuals of a polynomial.
+* {forward}`TauCeti.factorialDigitMul` of $`a` and $`b`: the normalized digit product of two digit
+  sequences.
 
 ## Main results
 
-* `TauCeti.factorialPoly_succ`: `P_{N + 1} = P_N (1 - X ^ (N + 1))`.
-* `TauCeti.X_mul_sum_X_pow_mul_factorialPoly`: the telescoping identity
-  `X ∑_{n < N} X ^ n P_n = 1 - P_N`.
-* `TauCeti.map_factorialPoly`: coefficient change.
-* `TauCeti.factorialPoly_dvd_factorialPoly`: `P_M ∣ P_N` for `M ≤ N`, and
-  `TauCeti.factorialPoly_dvd_sum_Ico_mul_factorialPoly`: `P_M` divides `∑_{M ≤ n < N} c_n P_n`.
-* `TauCeti.neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic`: the signed cyclotomic factorization
-  `(-1) ^ N P_N = ∏_{d = 1}^{N} Φ_d ^ (N / d)`.
-* `TauCeti.monic_neg_one_pow_mul_factorialPoly`, `TauCeti.leadingCoeff_factorialPoly`,
-  `TauCeti.natDegree_factorialPoly`: `(-1) ^ N P_N` is monic, `P_N` has leading coefficient
-  `(-1) ^ N`, and degree `N (N + 1) / 2` over a nontrivial ring.
-* `TauCeti.isSMulRegular_factorialPoly`: `P_N` acts injectively on the polynomial module
-  `PolynomialModule R M` of every `R`-module `M`, as its leading coefficient is a unit.
-* `TauCeti.isRegular_factorialPoly`: `P_N` is a nonzerodivisor, as a unit times a monic polynomial.
-* `TauCeti.prod_cyclotomic_pow_dvd_factorialPoly`: `∏_{d ∈ s} Φ_d ^ e_d ∣ P_N` once
-  `d e_d ≤ N` for every `d ∈ s`.
-* `TauCeti.cyclotomic_dvd_factorialPoly`: `Φ_d ∣ P_N` once `d ≤ N`, over every commutative ring.
-* `TauCeti.exists_dvd_factorialPoly`, `TauCeti.neg_one_pow_mul_factorialPoly_mem_cycloIndex`:
-  every cyclotomic index divides some `P_N`, and `(-1) ^ N P_N` is a cyclotomic index for any
-  set of orders containing `1, …, N`.
-* `TauCeti.X_pow_sub_one_pow_dvd_factorialPoly`, `TauCeti.factorialPoly_dvd_X_pow_sub_one_pow`:
-  `(X ^ m - 1) ^ k ∣ P_N` for `0 < m` and `m k ≤ N`, and `P_N ∣ (X ^ m - 1) ^ N` when every
-  `1 ≤ i ≤ N` divides `m`.
-* `TauCeti.X_sub_C_pow_dvd_factorialPoly`: `(X - ζ) ^ k ∣ P_N` for `ζ ^ d = 1`, `0 < d` and
-  `d k ≤ N`.
-* `TauCeti.coeff_taylor_sum_mul_factorialPoly_of_le`: for such `ζ`, the `k`-th Taylor coefficient
-  at `ζ` of a factorial sum `∑_{n < N} b_n P_n` does not change once `N ≥ d (k + 1)`.
-* `TauCeti.cyclotomic_pow_dvd_factorialPoly_iff`, `TauCeti.cyclotomic_dvd_factorialPoly_iff`:
-  over a ring of characteristic zero, `Φ_d ^ k ∣ P_N ↔ d k ≤ N` and `Φ_d ∣ P_N ↔ d ≤ N`.
-* `TauCeti.eventually_dvd_factorialIndex`: every index of the full completion divides
-  `(-1) ^ N P_N` for all large `N`.
-* `TauCeti.dvd_factorialIndex_iff`: a polynomial divides `(-1) ^ N P_N` exactly when it divides
-  `P_N`.
-* `Polynomial.sum_factorialDigit_mul_add_mul_factorialResidual`: the finite factorial expansion
-  `g = ∑_{n < N} a_n P_n + P_N r_N`, with `Polynomial.degree_factorialDigit_le`: `deg a_n ≤ n`.
-  Hence `Polynomial.factorialPoly_dvd_sub_sum_factorialDigit`: `P_N ∣ g - ∑_{n < N} a_n P_n`.
-* `Polynomial.factorialDigit_eq_of_sum_add_eq`, `Polynomial.factorialResidual_eq_of_sum_add_eq`:
-  uniqueness of bounded-degree factorial expansions.
-* `Polynomial.factorialDigit_eq_of_dvd_sub`: the first `N` digits depend only on the class modulo
-  `P_N`.
-* `Polynomial.factorialDigit_sum_mul_factorialPoly`: digit extraction after reconstruction.
-* `Polynomial.factorialDigit_mul_factorialPoly`: the digits of `a P_n` with `deg a ≤ n` are `a` at
-  `n` and `0` elsewhere.
-* `Polynomial.factorialDigit_add`, `Polynomial.factorialDigit_smul`,
-  `Polynomial.factorialDigit_neg`, `Polynomial.factorialDigit_sub`,
-  `Polynomial.factorialDigit_map`: digits are `R`-linear and commute with coefficient change.
-* `Polynomial.factorialDigit_mul`: the digits of a product of polynomials are the digit product of
-  their digits.
-* `TauCeti.factorialDigitMul_eq_of_lt`: carries move up, so the digit product may be computed
-  from the truncations at any higher precision.
-* `TauCeti.factorialDigitMul_congr`: the `n`th digit of a digit product depends only on the digits
-  up to `n`.
-* `TauCeti.factorialDigitMul_comm`, `TauCeti.factorialDigitMul_add_left`,
-  `TauCeti.factorialDigitMul_add_right`, `TauCeti.factorialDigitMul_smul_left`,
-  `TauCeti.factorialDigitMul_smul_right`, `TauCeti.factorialDigitMul_neg_left`,
-  `TauCeti.factorialDigitMul_neg_right`, `TauCeti.factorialDigitMul_sub_left`,
-  `TauCeti.factorialDigitMul_sub_right`, `TauCeti.factorialDigitMul_zero_left`,
-  `TauCeti.factorialDigitMul_zero_right`, `TauCeti.factorialDigitMul_map`: the digit product is
-  commutative and `R`-bilinear and commutes with coefficient change.
+* {forward}`TauCeti.factorialPoly_succ`: $`P_{N + 1} = P_N (1 - X^{N + 1})`.
+* {forward}`TauCeti.X_mul_sum_X_pow_mul_factorialPoly`: the telescoping identity
+  $`X \sum_{n < N} X^n P_n = 1 - P_N`.
+* {forward}`TauCeti.map_factorialPoly`: coefficient change.
+* {forward}`TauCeti.factorialPoly_dvd_factorialPoly`: $`P_M \mid P_N` for $`M \le N`, and
+  {forward}`TauCeti.factorialPoly_dvd_sum_Ico_mul_factorialPoly`: $`P_M` divides
+  $`\sum_{M \le n < N} c_n P_n`.
+* {forward}`TauCeti.neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic`: the signed cyclotomic
+  factorization $`(-1)^N P_N = \prod_{d = 1}^N \Phi_d^{N / d}`.
+* {forward}`TauCeti.monic_neg_one_pow_mul_factorialPoly`,
+  {forward}`TauCeti.leadingCoeff_factorialPoly`, {forward}`TauCeti.natDegree_factorialPoly`:
+  $`(-1)^N P_N` is monic, $`P_N` has leading coefficient $`(-1)^N`, and degree $`N(N + 1) / 2` over
+  a nontrivial ring.
+* {forward}`TauCeti.isSMulRegular_factorialPoly`: $`P_N` acts injectively on the polynomial module
+  $`\operatorname{PolynomialModule}(R, M)` of every $`R`-module $`M`, as its leading coefficient is
+  a unit.
+* {forward}`TauCeti.isRegular_factorialPoly`: $`P_N` is a nonzerodivisor, as a unit times a monic
+  polynomial.
+* {forward}`TauCeti.prod_cyclotomic_pow_dvd_factorialPoly`: $`\prod_{d \in s} \Phi_d^{e_d} \mid P_N`
+  once $`d e_d \le N` for every $`d \in s`.
+* {forward}`TauCeti.cyclotomic_dvd_factorialPoly`: $`\Phi_d \mid P_N` once $`d \le N`, over every
+  commutative ring.
+* {forward}`TauCeti.exists_dvd_factorialPoly`,
+  {forward}`TauCeti.neg_one_pow_mul_factorialPoly_mem_cycloIndex`: every cyclotomic index divides
+  some $`P_N`, and $`(-1)^N P_N` is a cyclotomic index for any set of orders containing
+  $`1, \ldots, N`.
+* {forward}`TauCeti.X_pow_sub_one_pow_dvd_factorialPoly`,
+  {forward}`TauCeti.factorialPoly_dvd_X_pow_sub_one_pow`: $`(X^m - 1)^k \mid P_N` for $`0 < m` and
+  $`m k \le N`, and $`P_N \mid (X^m - 1)^N` when every $`1 \le i \le N` divides $`m`.
+* {forward}`TauCeti.X_sub_C_pow_dvd_factorialPoly`: $`(X - \zeta)^k \mid P_N` for $`\zeta^d = 1`,
+  $`0 < d` and $`d k \le N`.
+* {forward}`TauCeti.coeff_taylor_sum_mul_factorialPoly_of_le`: for such $`\zeta`, the $`k`-th Taylor
+  coefficient at $`\zeta` of a factorial sum $`\sum_{n < N} b_n P_n` does not change once
+  $`N \ge d (k + 1)`.
+* {forward}`TauCeti.cyclotomic_pow_dvd_factorialPoly_iff`,
+  {forward}`TauCeti.cyclotomic_dvd_factorialPoly_iff`: over a ring of characteristic zero,
+  $`\Phi_d^k \mid P_N \leftrightarrow d k \le N` and $`\Phi_d \mid P_N \leftrightarrow d \le N`.
+* {forward}`TauCeti.eventually_dvd_factorialIndex`: every index of the full completion divides
+  $`(-1)^N P_N` for all large $`N`.
+* {forward}`TauCeti.dvd_factorialIndex_iff`: a polynomial divides $`(-1)^N P_N` exactly when it
+  divides $`P_N`.
+* {forward}`Polynomial.sum_factorialDigit_mul_add_mul_factorialResidual`: the finite factorial
+  expansion $`g = \sum_{n < N} a_n P_n + P_N r_N`, with
+  {forward}`Polynomial.degree_factorialDigit_le`: $`\deg a_n \le n`. Hence
+  {forward}`Polynomial.factorialPoly_dvd_sub_sum_factorialDigit`:
+  $`P_N \mid g - \sum_{n < N} a_n P_n`.
+* {forward}`Polynomial.factorialDigit_eq_of_sum_add_eq`,
+  {forward}`Polynomial.factorialResidual_eq_of_sum_add_eq`: uniqueness of bounded-degree factorial
+  expansions.
+* {forward}`Polynomial.factorialDigit_eq_of_dvd_sub`: the first $`N` digits depend only on the class
+  modulo $`P_N`.
+* {forward}`Polynomial.factorialDigit_sum_mul_factorialPoly`: digit extraction after reconstruction.
+* {forward}`Polynomial.factorialDigit_mul_factorialPoly`: the digits of $`a P_n` with
+  $`\deg a \le n` are $`a` at $`n` and $`0` elsewhere.
+* {forward}`Polynomial.factorialDigit_add`, {forward}`Polynomial.factorialDigit_smul`,
+  {forward}`Polynomial.factorialDigit_neg`, {forward}`Polynomial.factorialDigit_sub`,
+  {forward}`Polynomial.factorialDigit_map`: digits are $`R`-linear and commute with coefficient
+  change.
+* {forward}`Polynomial.factorialDigit_mul`: the digits of a product of polynomials are the digit
+  product of their digits.
+* {forward}`TauCeti.factorialDigitMul_eq_of_lt`: carries move up, so the digit product may be
+  computed from the truncations at any higher precision.
+* {forward}`TauCeti.factorialDigitMul_congr`: the $`n`th digit of a digit product depends only on
+  the digits up to $`n`.
+* {forward}`TauCeti.factorialDigitMul_comm`, {forward}`TauCeti.factorialDigitMul_add_left`,
+  {forward}`TauCeti.factorialDigitMul_add_right`, {forward}`TauCeti.factorialDigitMul_smul_left`,
+  {forward}`TauCeti.factorialDigitMul_smul_right`, {forward}`TauCeti.factorialDigitMul_neg_left`,
+  {forward}`TauCeti.factorialDigitMul_neg_right`, {forward}`TauCeti.factorialDigitMul_sub_left`,
+  {forward}`TauCeti.factorialDigitMul_sub_right`, {forward}`TauCeti.factorialDigitMul_zero_left`,
+  {forward}`TauCeti.factorialDigitMul_zero_right`, {forward}`TauCeti.factorialDigitMul_map`: the
+  digit product is commutative and $`R`-bilinear and commutes with coefficient change.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. RIMS Kyoto Univ. 40 (2004),
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. RIMS Kyoto Univ. 40 (2004),
   1127–1146, §1 and Proposition 7.1.
-* K. Habiro, *Cyclotomic completions of polynomial rings*, arXiv:math/0209324v1, §1 and the
+* K. Habiro, _Cyclotomic completions of polynomial rings_, arXiv:math/0209324v1, §1 and the
   proof of Lemma 3.1.
 -/
 
@@ -133,38 +152,38 @@ section CommRing
 
 variable (R : Type*) [CommRing R] {R' : Type*} [CommRing R']
 
-/-- The factorial polynomial `P_N = (1 - X) (1 - X ^ 2) ⋯ (1 - X ^ N)`, the finite q-Pochhammer
-product `(X; X)_N` in `R[X]`. Its leading coefficient is `(-1) ^ N`, so `(-1) ^ N P_N`, rather
-than `P_N`, is the monic associate used for division. -/
+/-- The factorial polynomial $`P_N = (1 - X) (1 - X^2) \cdots (1 - X^N)`, the finite q-Pochhammer
+product $`(X; X)_N` in $`R[X]`. Its leading coefficient is $`(-1)^N`, so $`(-1)^N P_N`, rather
+than $`P_N`, is the monic associate used for division. -/
 noncomputable def factorialPoly (N : ℕ) : R[X] :=
   qPochhammer X X N
 
-/-- The factorial polynomial is the q-Pochhammer product `(X; X)_N`. -/
+/-- The factorial polynomial is the q-Pochhammer product $`(X; X)_N`. -/
 theorem factorialPoly_eq_qPochhammer (N : ℕ) : factorialPoly R N = qPochhammer X X N :=
   (rfl)
 
-/-- The defining product formula `P_N = ∏_{i < N} (1 - X ^ (i + 1))`. -/
+/-- The defining product formula $`P_N = \prod_{i < N} (1 - X^{i + 1})`. -/
 theorem factorialPoly_def (N : ℕ) :
     factorialPoly R N = ∏ i ∈ range N, (1 - X ^ (i + 1)) := by
   rw [factorialPoly_eq_qPochhammer, qPochhammer_self]
 
-/-- `P_0 = 1`. -/
+/-- $`P_0 = 1`. -/
 @[simp]
 theorem factorialPoly_zero : factorialPoly R 0 = 1 := by
   simp [factorialPoly_eq_qPochhammer]
 
-/-- `P_1 = 1 - X`. -/
+/-- $`P_1 = 1 - X`. -/
 @[simp]
 theorem factorialPoly_one : factorialPoly R 1 = 1 - X := by
   simp [factorialPoly_eq_qPochhammer]
 
-/-- The recursion `P_{N + 1} = P_N (1 - X ^ (N + 1))`. -/
+/-- The recursion $`P_{N + 1} = P_N (1 - X^{N + 1})`. -/
 theorem factorialPoly_succ (N : ℕ) :
     factorialPoly R (N + 1) = factorialPoly R N * (1 - X ^ (N + 1)) := by
   simp [factorialPoly_def, prod_range_succ]
 
-/-- The telescoping identity `X ∑_{n < N} X ^ n P_n = 1 - P_N`. In a ring where `P_N` becomes
-negligible it exhibits `∑_{n ≥ 0} X ^ n P_n` as an inverse of `X`. -/
+/-- The telescoping identity $`X \sum_{n < N} X^n P_n = 1 - P_N`. In a ring where $`P_N` becomes
+negligible it exhibits $`\sum_{n \ge 0} X^n P_n` as an inverse of {name}`X`. -/
 theorem X_mul_sum_X_pow_mul_factorialPoly (N : ℕ) :
     X * ∑ n ∈ range N, X ^ n * factorialPoly R n = 1 - factorialPoly R N := by
   simpa only [mul_sum, mul_assoc, factorialPoly_eq_qPochhammer] using
@@ -178,34 +197,34 @@ theorem map_factorialPoly (φ : R →+* R') (N : ℕ) :
     (factorialPoly R N).map φ = factorialPoly R' N := by
   simp [factorialPoly_eq_qPochhammer]
 
-/-- `P_N (0) = 1`. -/
+/-- $`P_N (0) = 1`. -/
 @[simp]
 theorem eval_zero_factorialPoly (N : ℕ) : (factorialPoly R N).eval 0 = 1 := by
   simp [factorialPoly_def, eval_prod]
 
-/-- The constant coefficient of `P_N` is one. -/
+/-- The constant coefficient of $`P_N` is one. -/
 @[simp]
 theorem coeff_zero_factorialPoly (N : ℕ) : (factorialPoly R N).coeff 0 = 1 := by
   rw [coeff_zero_eq_eval_zero, eval_zero_factorialPoly]
 
-/-- Over a nontrivial ring `P_N ≠ 0`, since its constant coefficient is one. -/
+/-- Over a nontrivial ring $`P_N \ne 0`, since its constant coefficient is one. -/
 @[simp]
 theorem factorialPoly_ne_zero [Nontrivial R] (N : ℕ) : factorialPoly R N ≠ 0 := fun h ↦ by
   simpa [h] using coeff_zero_factorialPoly (R := R) N
 
-/-- `P_M ∣ P_N` for `M ≤ N`. -/
+/-- $`P_M \mid P_N` for $`M \le N`. -/
 theorem factorialPoly_dvd_factorialPoly {M N : ℕ} (h : M ≤ N) :
     factorialPoly R M ∣ factorialPoly R N := by
   rw [factorialPoly_def, factorialPoly_def]
   exact prod_dvd_prod_of_subset _ _ _ (range_subset_range.mpr h)
 
-/-- The terms `c_n P_n` with `M ≤ n` of a factorial sum add up to a multiple of `P_M`. -/
+/-- The terms $`c_n P_n` with $`M \le n` of a factorial sum add up to a multiple of $`P_M`. -/
 theorem factorialPoly_dvd_sum_Ico_mul_factorialPoly (c : ℕ → R[X]) (M N : ℕ) :
     factorialPoly R M ∣ ∑ n ∈ Ico M N, c n * factorialPoly R n :=
   dvd_sum fun _ hn ↦ (factorialPoly_dvd_factorialPoly (mem_Ico.mp hn).1).mul_left _
 
-/-- The sign-corrected factorial polynomial is the product of the monic factors `X ^ i - 1`:
-`(-1) ^ N P_N = ∏_{i < N} (X ^ (i + 1) - 1)`. -/
+/-- The sign-corrected factorial polynomial is the product of the monic factors $`X^i - 1`:
+$`(-1)^N P_N = \prod_{i < N} (X^{i + 1} - 1)`. -/
 theorem neg_one_pow_mul_factorialPoly (N : ℕ) :
     (-1) ^ N * factorialPoly R N = ∏ i ∈ range N, (X ^ (i + 1) - 1) := by
   have h := prod_neg (s := range N) (f := fun i ↦ (1 : R[X]) - X ^ (i + 1))
@@ -213,37 +232,37 @@ theorem neg_one_pow_mul_factorialPoly (N : ℕ) :
   rw [factorialPoly_def, ← h]
   exact prod_congr rfl fun _ _ ↦ neg_sub _ _
 
-/-- `(-1) ^ N P_N` is monic. -/
+/-- $`(-1)^N P_N` is monic. -/
 theorem monic_neg_one_pow_mul_factorialPoly (N : ℕ) :
     ((-1) ^ N * factorialPoly R N).Monic := by
   rw [neg_one_pow_mul_factorialPoly]
   exact monic_prod_of_monic _ _ fun i _ ↦ monic_X_pow_sub_C 1 i.succ_ne_zero
 
-/-- `P_N` is a nonzerodivisor: `(-1) ^ N P_N` is monic. -/
+/-- $`P_N` is a nonzerodivisor: $`(-1)^N P_N` is monic. -/
 theorem isRegular_factorialPoly (N : ℕ) : IsRegular (factorialPoly R N) :=
   (isRegular_mul_iff.1 (monic_neg_one_pow_mul_factorialPoly N).isRegular).2
 
 /-- The signed cyclotomic factorization of the factorial polynomial:
-`(-1) ^ N P_N = ∏_{d = 1}^{N} Φ_d ^ ⌊N / d⌋`. -/
+$`(-1)^N P_N = \prod_{d = 1}^{N} \Phi_d^{\lfloor N / d \rfloor}`. -/
 theorem neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic (N : ℕ) :
     (-1) ^ N * factorialPoly R N = ∏ d ∈ Ioc 0 N, cyclotomic d R ^ (N / d) := by
   rw [neg_one_pow_mul_factorialPoly, ← Nat.prod_Ioc_prod_divisors, ← Ico_add_one_add_one_eq_Ioc,
     ← prod_Ico_add', ← range_eq_Ico]
   exact prod_congr rfl fun i _ ↦ (prod_cyclotomic_eq_X_pow_sub_one i.succ_pos R).symm
 
-/-- `P_N` is `(-1) ^ N` times its monic associate. -/
+/-- $`P_N` is $`(-1)^N` times its monic associate. -/
 private theorem factorialPoly_eq_C_mul (N : ℕ) :
     factorialPoly R N = C ((-1) ^ N) * ((-1) ^ N * factorialPoly R N) := by
   rw [← mul_assoc]
   simp [← mul_pow]
 
-/-- The leading coefficient of `P_N` is `(-1) ^ N`. -/
+/-- The leading coefficient of $`P_N` is $`(-1)^N`. -/
 @[simp]
 theorem leadingCoeff_factorialPoly (N : ℕ) : (factorialPoly R N).leadingCoeff = (-1) ^ N := by
   rw [factorialPoly_eq_C_mul, leadingCoeff_mul_monic (monic_neg_one_pow_mul_factorialPoly N),
     leadingCoeff_C]
 
-/-- Over a nontrivial ring `P_N` has degree `N (N + 1) / 2`. -/
+/-- Over a nontrivial ring $`P_N` has degree $`N(N + 1) / 2`. -/
 @[simp]
 theorem natDegree_factorialPoly [Nontrivial R] (N : ℕ) :
     (factorialPoly R N).natDegree = N * (N + 1) / 2 := by
@@ -255,16 +274,17 @@ theorem natDegree_factorialPoly [Nontrivial R] (N : ℕ) :
   simp [sum_range_succ', mul_comm (N + 1)] at h
   omega
 
-/-- `P_N` acts injectively on the polynomial module `PolynomialModule R M` of every `R`-module `M`,
-with no torsion-freeness assumption on `M`: its leading coefficient `(-1) ^ N` is a unit. -/
+/-- $`P_N` acts injectively on the polynomial module {lean}`PolynomialModule R M` of every
+{lean}`R`-module {lean}`M`, with no torsion-freeness assumption on {lean}`M`: its leading
+coefficient $`(-1)^N` is a unit. -/
 theorem isSMulRegular_factorialPoly (M : Type*) [AddCommGroup M] [Module R M] (N : ℕ) :
     IsSMulRegular (PolynomialModule R M) (factorialPoly R N) :=
   PolynomialModule.isSMulRegular_of_isSMulRegular_leadingCoeff <| by
     rw [leadingCoeff_factorialPoly]
     exact (isUnit_neg_one.pow N).isSMulRegular M
 
-/-- A product `∏_{d ∈ s} Φ_d ^ e_d` of powers of distinct cyclotomic polynomials divides `P_N`
-once `d e_d ≤ N` for every `d ∈ s`. -/
+/-- A product $`\prod_{d \in s} \Phi_d^{e_d}` of powers of distinct cyclotomic polynomials divides
+$`P_N` once $`d e_d \le N` for every $`d \in s`. -/
 theorem prod_cyclotomic_pow_dvd_factorialPoly {s : Finset ℕ} {e : ℕ → ℕ} {N : ℕ}
     (h : ∀ d ∈ s, d * e d ≤ N) : ∏ d ∈ s, cyclotomic d R ^ e d ∣ factorialPoly R N := by
   rw [← ((isUnit_neg_one (α := R[X])).pow N).dvd_mul_left,
@@ -286,19 +306,19 @@ theorem prod_cyclotomic_pow_dvd_factorialPoly {s : Finset ℕ} {e : ℕ → ℕ}
   obtain ⟨hds, hdN⟩ := mem_inter.mp hd
   exact (Nat.le_div_iff_mul_le (mem_Ioc.mp hdN).1).mpr (mul_comm d (e d) ▸ h d hds)
 
-/-- `Φ_d ^ k ∣ P_N` once `d k ≤ N`. -/
+/-- $`\Phi_d^k \mid P_N` once $`d k \le N`. -/
 theorem cyclotomic_pow_dvd_factorialPoly {d k N : ℕ} (h : d * k ≤ N) :
     cyclotomic d R ^ k ∣ factorialPoly R N := by
   simpa using prod_cyclotomic_pow_dvd_factorialPoly (R := R) (s := {d}) (e := fun _ ↦ k)
     (by simpa using h)
 
-/-- `Φ_d ∣ P_N` once `d ≤ N`. -/
+/-- $`\Phi_d \mid P_N` once $`d \le N`. -/
 theorem cyclotomic_dvd_factorialPoly {d N : ℕ} (h : d ≤ N) :
     cyclotomic d R ∣ factorialPoly R N := by
   simpa using cyclotomic_pow_dvd_factorialPoly (R := R) (k := 1) ((mul_one d).trans_le h)
 
 /-- The cofinal chain of cyclotomic indices is dominated by the factorial polynomials:
-`∏_{d ∈ S, 1 ≤ d ≤ N} Φ_d ^ N ∣ P_{N²}`. -/
+$`\prod_{d \in S, 1 \le d \le N} \Phi_d^N \mid P_{N^2}`. -/
 theorem cycloChain_dvd_factorialPoly (S : Set ℕ) (N : ℕ) :
     cycloChain R S N ∣ factorialPoly R (N * N) := by
   classical
@@ -312,15 +332,15 @@ theorem exists_dvd_factorialPoly {S : Set ℕ} {f : R[X]} (hf : f ∈ cycloIndex
   obtain ⟨N, hN⟩ := exists_dvd_cycloChain hf
   exact ⟨N * N, hN.trans (cycloChain_dvd_factorialPoly S N)⟩
 
-/-- The monic associate `(-1) ^ N P_N` is a cyclotomic index for any set of orders containing
-`1, …, N`. -/
+/-- The monic associate $`(-1)^N P_N` is a cyclotomic index for any set of orders containing
+$`1, \ldots, N`. -/
 theorem neg_one_pow_mul_factorialPoly_mem_cycloIndex {S : Set ℕ} {N : ℕ}
     (hS : Set.Ioc 0 N ⊆ S) : (-1) ^ N * factorialPoly R N ∈ cycloIndex R S := by
   rw [neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic]
   exact prod_cyclotomic_pow_mem_cycloIndex _ _ _ fun d hd ↦ hS (by simpa using hd)
 
 variable (R) in
-/-- The monic associate `(-1) ^ N P_N` of the factorial polynomial, as an index of the full
+/-- The monic associate $`(-1)^N P_N` of the factorial polynomial, as an index of the full
 cyclotomic completion, whose orders are all positive integers. -/
 noncomputable def factorialIndex (N : ℕ) : cycloIndex R {n | 0 < n} :=
   ⟨(-1) ^ N * factorialPoly R N, neg_one_pow_mul_factorialPoly_mem_cycloIndex fun _ hn ↦ hn.1⟩
@@ -330,16 +350,16 @@ theorem coe_factorialIndex (N : ℕ) :
     (factorialIndex R N : R[X]) = (-1) ^ N * factorialPoly R N :=
   (rfl)
 
-/-- `(-1) ^ 2 P_2 = Φ₁² Φ₂`: the index `factorialIndex R 2` factors into the cyclotomic polynomials
-of its orders. -/
+/-- $`(-1)^2 P_2 = \Phi_1^2 \Phi_2`: the index {lean}`factorialIndex R 2` factors into the
+cyclotomic polynomials of its orders. -/
 theorem coe_factorialIndex_two :
     (factorialIndex R 2 : R[X]) = cyclotomic 1 R ^ 2 * cyclotomic 2 R := by
   rw [coe_factorialIndex, neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic,
     show Finset.Ioc 0 2 = {1, 2} by decide, Finset.prod_pair (by norm_num : (1 : ℕ) ≠ 2)]
   norm_num
 
-/-- `(-1) ^ 3 P_3 = Φ₁³ Φ₂ Φ₃`: the index `factorialIndex R 3` factors into the cyclotomic
-polynomials of its orders. -/
+/-- $`(-1)^3 P_3 = \Phi_1^3 \Phi_2 \Phi_3`: the index {lean}`factorialIndex R 3` factors into the
+cyclotomic polynomials of its orders. -/
 theorem coe_factorialIndex_three :
     (factorialIndex R 3 : R[X]) = cyclotomic 1 R ^ 3 * (cyclotomic 2 R * cyclotomic 3 R) := by
   rw [coe_factorialIndex, neg_one_pow_mul_factorialPoly_eq_prod_cyclotomic,
@@ -348,51 +368,52 @@ theorem coe_factorialIndex_three :
     Finset.prod_pair (by norm_num : (2 : ℕ) ≠ 3)]
   norm_num
 
-/-- The index `(-1) ^ N P_N` is associated to `P_N`. -/
+/-- The index $`(-1)^N P_N` is associated to $`P_N`. -/
 theorem associated_factorialIndex (N : ℕ) :
     Associated (factorialIndex R N : R[X]) (factorialPoly R N) := by
   rw [coe_factorialIndex]
   exact associated_unit_mul_left _ _ ((isUnit_neg_one (α := R[X])).pow N)
 
-/-- Divisibility by the index `(-1) ^ N P_N` is divisibility by `P_N`. -/
+/-- Divisibility by the index $`(-1)^N P_N` is divisibility by $`P_N`. -/
 theorem factorialIndex_dvd_iff {N : ℕ} {p : R[X]} :
     (factorialIndex R N : R[X]) ∣ p ↔ factorialPoly R N ∣ p :=
   (associated_factorialIndex N).dvd_iff_dvd_left
 
-/-- `(-1) ^ M P_M ∣ (-1) ^ N P_N` for `M ≤ N`. -/
+/-- $`(-1)^M P_M \mid (-1)^N P_N` for $`M \le N`. -/
 theorem factorialIndex_dvd_factorialIndex {M N : ℕ} (h : M ≤ N) :
     (factorialIndex R M : R[X]) ∣ factorialIndex R N :=
   factorialIndex_dvd_iff.mpr ((factorialPoly_dvd_factorialPoly h).trans (dvd_mul_left _ _))
 
-/-- A polynomial divides the index `(-1) ^ N P_N` exactly when it divides `P_N`. -/
+/-- A polynomial divides the index $`(-1)^N P_N` exactly when it divides $`P_N`. -/
 theorem dvd_factorialIndex_iff {N : ℕ} {p : R[X]} :
     p ∣ (factorialIndex R N : R[X]) ↔ p ∣ factorialPoly R N := by
   rw [coe_factorialIndex, ((isUnit_neg_one (α := R[X])).pow N).dvd_mul_left]
 
-/-- Factorial cofinality for the full completion: every index divides `(-1) ^ N P_N` for all
-large `N`. -/
+/-- Factorial cofinality for the full completion: every index divides $`(-1)^N P_N` for all
+large $`N`. -/
 theorem eventually_dvd_factorialIndex (f : cycloIndex R {n | 0 < n}) :
     ∀ᶠ N in Filter.atTop, (f : R[X]) ∣ factorialIndex R N := by
   obtain ⟨N₀, hN₀⟩ := exists_dvd_factorialPoly f.property
   filter_upwards [Filter.eventually_ge_atTop N₀] with N hN
   exact (hN₀.trans (dvd_mul_left _ _)).trans (factorialIndex_dvd_factorialIndex hN)
 
-/-- `(X ^ m - 1) ^ k ∣ P_N` for `0 < m` and `m k ≤ N`: each cyclotomic factor `Φ_d`, `d ∣ m`,
-of `X ^ m - 1` occurs at least `k` times in `P_N`. -/
+/-- $`(X^m - 1)^k \mid P_N` for $`0 < m` and $`m k \le N`: each cyclotomic factor $`\Phi_d`,
+$`d \mid m`, of $`X^m - 1` occurs at least {lean}`k` times in $`P_N`. -/
 theorem X_pow_sub_one_pow_dvd_factorialPoly {m k N : ℕ} (hm : 0 < m) (h : m * k ≤ N) :
     (X ^ m - 1 : R[X]) ^ k ∣ factorialPoly R N := by
   rw [← prod_cyclotomic_eq_X_pow_sub_one hm, ← prod_pow]
   exact prod_cyclotomic_pow_dvd_factorialPoly fun d hd ↦
     (Nat.mul_le_mul_right k (Nat.divisor_le hd)).trans h
 
-/-- `(X - ζ) ^ k ∣ P_N` for `ζ ^ d = 1`, `0 < d` and `d k ≤ N`: `X - ζ` divides `X ^ d - 1`. -/
+/-- $`(X - \zeta)^k \mid P_N` for $`\zeta^d = 1`, $`0 < d` and $`d k \le N`: $`X - \zeta` divides
+$`X^d - 1`. -/
 theorem X_sub_C_pow_dvd_factorialPoly {ζ : R} {d k N : ℕ} (hd : 0 < d) (hζ : ζ ^ d = 1)
     (h : d * k ≤ N) : (X - C ζ) ^ k ∣ factorialPoly R N :=
   (pow_dvd_pow_of_dvd (dvd_iff_isRoot.mpr (by simp [IsRoot, hζ])) k).trans
     (X_pow_sub_one_pow_dvd_factorialPoly hd h)
 
-/-- Extending a factorial sum `∑_{n < N} b_n P_n` beyond `N ≥ d (k + 1)` does not change its
-`k`-th Taylor coefficient at a root `ζ` of `X ^ d - 1`, `0 < d`. -/
+/-- Extending a factorial sum $`\sum_{n < N} b_n P_n` beyond $`N \ge d (k + 1)` does not change its
+{lean}`k`-th Taylor coefficient at a root {lean}`ζ` of $`X^d - 1`, $`0 < d`. -/
 theorem coeff_taylor_sum_mul_factorialPoly_of_le {ζ : R} {d k N M : ℕ} (hd : 0 < d)
     (hζ : ζ ^ d = 1) (hN : d * (k + 1) ≤ N) (hNM : N ≤ M) (b : ℕ → R[X]) :
     (taylor ζ (∑ n ∈ Finset.range M, b n * factorialPoly R n)).coeff k =
@@ -402,7 +423,8 @@ theorem coeff_taylor_sum_mul_factorialPoly_of_le {ζ : R} {d k N M : ℕ} (hd : 
   rw [← Finset.sum_range_add_sum_Ico _ hNM, map_add, coeff_add, hc]
   simp [taylor_mul, coeff_X_pow_mul']
 
-/-- `P_N ∣ (X ^ m - 1) ^ N` when every `1 ≤ i ≤ N` divides `m`, for instance `m = N!`. -/
+/-- $`P_N \mid (X^m - 1)^N` when every $`1 \le i \le N` divides {lean}`m`, for instance $`m = N!`.
+-/
 theorem factorialPoly_dvd_X_pow_sub_one_pow {m N : ℕ} (h : ∀ i ∈ Ioc 0 N, i ∣ m) :
     factorialPoly R N ∣ (X ^ m - 1 : R[X]) ^ N := by
   have hpow : (X ^ m - 1 : R[X]) ^ N = ∏ _i ∈ range N, (X ^ m - 1 : R[X]) := by
@@ -416,8 +438,8 @@ end CommRing
 
 section CharZero
 
-/-- Over `ℚ`, where distinct cyclotomic polynomials are coprime, the multiplicity of `Φ_d` in
-`P_N` is exactly `⌊N / d⌋` for `0 < d`. -/
+/-- Over $`\mathbb{Q}`, where distinct cyclotomic polynomials are coprime, the multiplicity of
+$`\Phi_d` in $`P_N` is exactly $`\lfloor N / d\rfloor` for $`0 < d`. -/
 private theorem cyclotomic_pow_dvd_factorialPoly_rat_iff {d k N : ℕ} (hd : 0 < d) :
     cyclotomic d ℚ ^ k ∣ factorialPoly ℚ N ↔ d * k ≤ N := by
   refine ⟨fun h ↦ ?_, cyclotomic_pow_dvd_factorialPoly⟩
@@ -437,8 +459,8 @@ private theorem cyclotomic_pow_dvd_factorialPoly_rat_iff {d k N : ℕ} (hd : 0 <
   rw [mul_comm, ← Nat.le_div_iff_mul_le hd, ← pow_dvd_pow_iff hirr.ne_zero hirr.not_isUnit]
   exact hcop.dvd_of_dvd_mul_right h
 
-/-- Both sides come from `ℤ[X]` and the divisor is monic, so in characteristic zero the
-divisibility `Φ_d ^ k ∣ P_N` can be decided over `ℤ`. -/
+/-- Both sides come from $`\mathbb{Z}[X]` and the divisor is monic, so in characteristic zero the
+divisibility $`\Phi_d^k \mid P_N` can be decided over $`\mathbb{Z}`. -/
 private theorem cyclotomic_pow_dvd_factorialPoly_iff_int (R : Type*) [CommRing R] [CharZero R]
     (d k N : ℕ) :
     cyclotomic d R ^ k ∣ factorialPoly R N ↔ cyclotomic d ℤ ^ k ∣ factorialPoly ℤ N := by
@@ -447,9 +469,10 @@ private theorem cyclotomic_pow_dvd_factorialPoly_iff_int (R : Type*) [CommRing R
 
 variable {R : Type*} [CommRing R] [CharZero R]
 
-/-- In characteristic zero the multiplicity of `Φ_d` in `P_N` is exactly `⌊N / d⌋` for `0 < d`:
-`Φ_d ^ k ∣ P_N` if and only if `d k ≤ N`. At `d = 0` both sides hold, since `Φ_0 = 1`. No domain
-hypothesis is needed, since the divisibility is decided over `ℤ`. -/
+/-- In characteristic zero the multiplicity of $`\Phi_d` in $`P_N` is exactly
+$`\lfloor N / d\rfloor` for $`0 < d`: $`\Phi_d^k \mid P_N` if and only if $`d k \le N`. At $`d = 0`
+both sides hold, since $`\Phi_0 = 1`. No domain hypothesis is needed, since the divisibility is
+decided over $`\mathbb{Z}`. -/
 @[simp]
 theorem cyclotomic_pow_dvd_factorialPoly_iff {d k N : ℕ} :
     cyclotomic d R ^ k ∣ factorialPoly R N ↔ d * k ≤ N := by
@@ -458,9 +481,9 @@ theorem cyclotomic_pow_dvd_factorialPoly_iff {d k N : ℕ} :
   rw [cyclotomic_pow_dvd_factorialPoly_iff_int, ← cyclotomic_pow_dvd_factorialPoly_iff_int ℚ,
     cyclotomic_pow_dvd_factorialPoly_rat_iff hd]
 
-/-- In characteristic zero `Φ_d ∣ P_N` if and only if `d ≤ N`. This is the case `k = 1` of
-`cyclotomic_pow_dvd_factorialPoly_iff`, stated separately since `simp` rewrites `Φ_d ^ 1` to
-`Φ_d`. -/
+/-- In characteristic zero $`\Phi_d \mid P_N` if and only if $`d \le N`. This is the case $`k = 1`
+of {name}`cyclotomic_pow_dvd_factorialPoly_iff`, stated separately since {tactic}`simp` rewrites
+$`\Phi_d^1` to $`\Phi_d`. -/
 @[simp]
 theorem cyclotomic_dvd_factorialPoly_iff {d N : ℕ} :
     cyclotomic d R ∣ factorialPoly R N ↔ d ≤ N := by
@@ -478,16 +501,17 @@ open TauCeti
 
 variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
 
-/-- The residuals of the normalized factorial expansion of `g`: `r_0 = g`, and `r_{n + 1}` is the
-negative of the quotient of `r_n` by the monic polynomial `X ^ (n + 1) - 1`. Thus
-`r_n = a_n + (1 - X ^ (n + 1)) r_{n + 1}`, where `a_n = g.factorialDigit n` is the remainder. -/
+/-- The residuals of the normalized factorial expansion of {lean}`g`: $`r_0 = g`, and $`r_{n + 1}`
+is the negative of the quotient of $`r_n` by the monic polynomial $`X^{n + 1} - 1`. Thus
+$`r_n = a_n + (1 - X^{n + 1}) r_{n + 1}`, where $`a_n` = {forward_lean}`g.factorialDigit n` is the
+remainder. -/
 noncomputable def factorialResidual (g : R[X]) : ℕ → R[X]
   | 0 => g
   | n + 1 => -(g.factorialResidual n /ₘ (X ^ (n + 1) - 1))
 
-/-- The `n`th normalized factorial digit of `g`: the remainder of the residual `r_n` modulo the
-monic polynomial `X ^ (n + 1) - 1`. The digits are the unique polynomials `a_n` with
-`deg a_n ≤ n` and `g ≡ ∑_{n < N} a_n P_n` modulo every factorial polynomial `P_N`. -/
+/-- The {lean}`n`th normalized factorial digit of {lean}`g`: the remainder of the residual $`r_n`
+modulo the monic polynomial $`X^{n + 1} - 1`. The digits are the unique polynomials $`a_n` with
+$`\deg a_n \le n` and $`g \equiv \sum_{n < N} a_n P_n` modulo every factorial polynomial $`P_N`. -/
 noncomputable def factorialDigit (g : R[X]) (n : ℕ) : R[X] :=
   g.factorialResidual n %ₘ (X ^ (n + 1) - 1)
 
@@ -496,24 +520,24 @@ noncomputable def factorialDigit (g : R[X]) (n : ℕ) : R[X] :=
 theorem factorialResidual_zero (g : R[X]) : g.factorialResidual 0 = g :=
   (rfl)
 
-/-- The factorial residual recursion `r_{n + 1} = -(r_n /ₘ (X ^ (n + 1) - 1))`. -/
+/-- The factorial residual recursion $`r_{n + 1} = -(r_n \mathbin{/_m} (X^{n + 1} - 1))`. -/
 theorem factorialResidual_succ (g : R[X]) (n : ℕ) :
     g.factorialResidual (n + 1) = -(g.factorialResidual n /ₘ (X ^ (n + 1) - 1)) :=
   (rfl)
 
-/-- The `n`th factorial digit is the remainder of `r_n` modulo `X ^ (n + 1) - 1`. -/
+/-- The {lean}`n`th factorial digit is the remainder of $`r_n` modulo $`X^{n + 1} - 1`. -/
 theorem factorialDigit_def (g : R[X]) (n : ℕ) :
     g.factorialDigit n = g.factorialResidual n %ₘ (X ^ (n + 1) - 1) :=
   (rfl)
 
-/-- One step of the factorial recursion: `r_n = a_n + (1 - X ^ (n + 1)) r_{n + 1}`. -/
+/-- One step of the factorial recursion: $`r_n = a_n + (1 - X^{n + 1}) r_{n + 1}`. -/
 theorem factorialDigit_add_mul_factorialResidual_succ (g : R[X]) (n : ℕ) :
     g.factorialDigit n + (1 - X ^ (n + 1)) * g.factorialResidual (n + 1) =
       g.factorialResidual n := by
   rw [factorialDigit_def, factorialResidual_succ, mul_neg, ← neg_mul, neg_sub]
   exact modByMonic_add_div _ _
 
-/-- The `n`th factorial digit has degree at most `n`. -/
+/-- The {lean}`n`th factorial digit has degree at most {lean}`n`. -/
 theorem degree_factorialDigit_le (g : R[X]) (n : ℕ) : (g.factorialDigit n).degree ≤ n := by
   nontriviality R
   refine Order.le_of_lt_succ ?_
@@ -521,8 +545,8 @@ theorem degree_factorialDigit_le (g : R[X]) (n : ℕ) : (g.factorialDigit n).deg
     (monic_X_pow_sub_one (R := R) n.succ_ne_zero)
   rwa [← C_1, degree_X_pow_sub_C n.succ_pos] at h
 
-/-- The factorial expansion of a polynomial up to precision `N`:
-`g = ∑_{n < N} a_n P_n + P_N r_N`. -/
+/-- The factorial expansion of a polynomial up to precision {lean}`N`:
+$`g = \sum_{n < N} a_n P_n + P_N r_N`. -/
 theorem sum_factorialDigit_mul_add_mul_factorialResidual (g : R[X]) (N : ℕ) :
     ∑ n ∈ range N, g.factorialDigit n * factorialPoly R n +
       factorialPoly R N * g.factorialResidual N = g := by
@@ -533,15 +557,15 @@ theorem sum_factorialDigit_mul_add_mul_factorialResidual (g : R[X]) (N : ℕ) :
     conv_rhs => rw [← ih, ← factorialDigit_add_mul_factorialResidual_succ g N]
     ring
 
-/-- A polynomial agrees with its factorial truncation `∑_{n < N} a_n P_n` modulo `P_N`. -/
+/-- A polynomial agrees with its factorial truncation $`\sum_{n < N} a_n P_n` modulo $`P_N`. -/
 theorem factorialPoly_dvd_sub_sum_factorialDigit (g : R[X]) (N : ℕ) :
     factorialPoly R N ∣ g - ∑ n ∈ range N, g.factorialDigit n * factorialPoly R n :=
   ⟨g.factorialResidual N,
     sub_eq_iff_eq_add'.mpr (g.sum_factorialDigit_mul_add_mul_factorialResidual N).symm⟩
 
 /-- Splitting off the zeroth term of a shifted factorial expansion: with the shifted products
-`(X ^ (k + 1); X)_n = (1 - X ^ (k + 1)) ⋯ (1 - X ^ (k + n))`, the terms after the zeroth are
-`1 - X ^ (k + 1)` times an expansion shifted by one more. -/
+$`(X^{k + 1}; X)_n = (1 - X^{k + 1}) \cdots (1 - X^{k + n})`, the terms after the zeroth are
+$`1 - X^{k + 1}` times an expansion shifted by one more. -/
 private theorem sum_qPochhammer_add_mul_succ (k N : ℕ) (e : ℕ → R[X]) (c : R[X]) :
     ∑ n ∈ range (N + 1), e n * qPochhammer (X ^ (k + 1)) X n +
         qPochhammer (X ^ (k + 1)) X (N + 1) * c =
@@ -555,9 +579,9 @@ private theorem sum_qPochhammer_add_mul_succ (k N : ℕ) (e : ℕ → R[X]) (c :
     ← pow_succ]
   ring
 
-/-- Uniqueness of shifted factorial expansions: with digits `a_n` of degree at most `k + n`, the
-expansion `∑_{n < N} a_n (X ^ (k + 1); X)_n + (X ^ (k + 1); X)_N c` determines the digits and the
-remainder `c`. -/
+/-- Uniqueness of shifted factorial expansions: with digits $`a_n` of degree at most $`k + n`, the
+expansion $`\sum_{n < N} a_n (X^{k + 1}; X)_n + (X^{k + 1}; X)_N c` determines the digits and the
+remainder {lean}`c`. -/
 private theorem eq_of_sum_qPochhammer_add_eq (N : ℕ) :
     ∀ (k : ℕ) {a b : ℕ → R[X]} {c d : R[X]},
       (∀ n < N, (a n).degree ≤ (k + n : ℕ)) → (∀ n < N, (b n).degree ≤ (k + n : ℕ)) →
@@ -607,8 +631,8 @@ private theorem eq_of_sum_mul_factorialPoly_add_eq {N : ℕ} {a b : ℕ → R[X]
   exact eq_of_sum_qPochhammer_add_eq N 0 (by simpa using ha) (by simpa using hb)
     (by simpa using h)
 
-/-- **Uniqueness of factorial digits.** If `g = ∑_{n < N} a_n P_n + P_N c` with `deg a_n ≤ n`,
-then the `a_n` are the first `N` factorial digits of `g`. -/
+/-- *Uniqueness of factorial digits.* If $`g = \sum_{n < N} a_n P_n + P_N c` with $`\deg a_n \le n`,
+then the $`a_n` are the first {lean}`N` factorial digits of {lean}`g`. -/
 theorem factorialDigit_eq_of_sum_add_eq {g c : R[X]} {a : ℕ → R[X]} {N : ℕ}
     (ha : ∀ n < N, (a n).degree ≤ n)
     (h : ∑ n ∈ range N, a n * factorialPoly R n + factorialPoly R N * c = g) {n : ℕ}
@@ -616,8 +640,8 @@ theorem factorialDigit_eq_of_sum_add_eq {g c : R[X]} {a : ℕ → R[X]} {N : ℕ
   ((eq_of_sum_mul_factorialPoly_add_eq (fun n _ ↦ degree_factorialDigit_le g n) ha
     ((sum_factorialDigit_mul_add_mul_factorialResidual g N).trans h.symm)).1 n hn)
 
-/-- If `g = ∑_{n < N} a_n P_n + P_N c` with `deg a_n ≤ n`, then `c` is the `N`th factorial
-residual of `g`. -/
+/-- If $`g = \sum_{n < N} a_n P_n + P_N c` with $`\deg a_n \le n`, then {lean}`c` is the {lean}`N`th
+factorial residual of {lean}`g`. -/
 theorem factorialResidual_eq_of_sum_add_eq {g c : R[X]} {a : ℕ → R[X]} {N : ℕ}
     (ha : ∀ n < N, (a n).degree ≤ n)
     (h : ∑ n ∈ range N, a n * factorialPoly R n + factorialPoly R N * c = g) :
@@ -625,14 +649,16 @@ theorem factorialResidual_eq_of_sum_add_eq {g c : R[X]} {a : ℕ → R[X]} {N : 
   (eq_of_sum_mul_factorialPoly_add_eq (fun n _ ↦ degree_factorialDigit_le g n) ha
     ((sum_factorialDigit_mul_add_mul_factorialResidual g N).trans h.symm)).2
 
-/-- Changing `g` by a multiple of `P_N` does not change its first `N` factorial digits. -/
+/-- Changing {lean}`g` by a multiple of $`P_N` does not change its first {lean}`N` factorial digits.
+-/
 theorem factorialDigit_add_factorialPoly_mul (g c : R[X]) {n N : ℕ} (hn : n < N) :
     (g + factorialPoly R N * c).factorialDigit n = g.factorialDigit n := by
   refine factorialDigit_eq_of_sum_add_eq (c := g.factorialResidual N + c)
     (fun n _ ↦ degree_factorialDigit_le g n) ?_ hn
   rw [mul_add, ← add_assoc, sum_factorialDigit_mul_add_mul_factorialResidual]
 
-/-- The first `N` factorial digits of `g` depend only on the class of `g` modulo `P_N`. -/
+/-- The first {lean}`N` factorial digits of {lean}`g` depend only on the class of {lean}`g` modulo
+$`P_N`. -/
 theorem factorialDigit_eq_of_dvd_sub {g g' : R[X]} {N : ℕ} (h : factorialPoly R N ∣ g - g')
     {n : ℕ} (hn : n < N) : g.factorialDigit n = g'.factorialDigit n := by
   obtain ⟨c, hc⟩ := h
@@ -649,8 +675,8 @@ theorem factorialDigit_eq_zero_of_factorialResidual_eq_zero {g : R[X]} {N : ℕ}
   obtain ⟨m, rfl⟩ := Nat.exists_eq_add_of_le hn
   rw [factorialDigit_def, hres, zero_modByMonic]
 
-/-- **Digit extraction after reconstruction.** The factorial digits of a finite factorial sum
-`∑_{i < N} a_i P_i` with `deg a_i ≤ i` are the `a_i`, followed by zeros. -/
+/-- *Digit extraction after reconstruction.* The factorial digits of a finite factorial sum
+$`\sum_{i < N} a_i P_i` with $`\deg a_i \le i` are the $`a_i`, followed by zeros. -/
 theorem factorialDigit_sum_mul_factorialPoly {a : ℕ → R[X]} {N : ℕ}
     (ha : ∀ n < N, (a n).degree ≤ n) (n : ℕ) :
     (∑ i ∈ range N, a i * factorialPoly R i).factorialDigit n = if n < N then a n else 0 := by
@@ -662,7 +688,8 @@ theorem factorialDigit_sum_mul_factorialPoly {a : ℕ → R[X]} {N : ℕ}
   · exact factorialDigit_eq_zero_of_factorialResidual_eq_zero
       (factorialResidual_eq_of_sum_add_eq ha h) (not_lt.mp hn)
 
-/-- The factorial digits of `a P_N` with `deg a ≤ N` are `a` at `N` and `0` elsewhere. -/
+/-- The factorial digits of $`a P_N` with $`\deg a \le N` are {lean}`a` at {lean}`N` and $`0`
+elsewhere. -/
 theorem factorialDigit_mul_factorialPoly {a : R[X]} {N : ℕ} (ha : a.degree ≤ N) (n : ℕ) :
     (a * factorialPoly R N).factorialDigit n = if n = N then a else 0 := by
   have h := factorialDigit_sum_mul_factorialPoly (N := N + 1)
@@ -671,14 +698,14 @@ theorem factorialDigit_mul_factorialPoly {a : R[X]} {N : ℕ} (ha : a.degree ≤
   rw [h]
   by_cases hn : n = N <;> simp [hn]
 
-/-- The factorial digits of `P_N` are `1` at `N` and `0` elsewhere. -/
+/-- The factorial digits of $`P_N` are $`1` at {lean}`N` and $`0` elsewhere. -/
 @[simp]
 theorem factorialDigit_factorialPoly (N n : ℕ) :
     (factorialPoly R N).factorialDigit n = if n = N then 1 else 0 := by
   simpa using factorialDigit_mul_factorialPoly (R := R) (N := N)
     (degree_one_le.trans Nat.WithBot.coe_nonneg) n
 
-/-- The zeroth factorial digit is the value at `q = 1`. -/
+/-- The zeroth factorial digit is the value at $`q = 1`. -/
 theorem factorialDigit_zero_eq_C_eval_one (g : R[X]) : g.factorialDigit 0 = C (g.eval 1) := by
   rw [factorialDigit_def, factorialResidual_zero, zero_add, pow_one, ← C_1,
     modByMonic_X_sub_C_eq_C_eval]
@@ -748,17 +775,17 @@ variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
 
 /-! ### Normalized digit multiplication -/
 
-/-- **Normalized factorial digit multiplication.** The `n`th digit of the product of the digit
-sequences `a` and `b`: the `n`th normalized factorial digit of the product of the truncations
-`∑_{m ≤ n} a_m P_m` and `∑_{m ≤ n} b_m P_m`. These are the digits of products of polynomials
-(`Polynomial.factorialDigit_mul`) and of factorial series. -/
+/-- *Normalized factorial digit multiplication.* The {lean}`n`th digit of the product of the digit
+sequences {lean}`a` and {lean}`b`: the {lean}`n`th normalized factorial digit of the product of the
+truncations $`\sum_{m \le n} a_m P_m` and $`\sum_{m \le n} b_m P_m`. These are the digits of
+products of polynomials ({forward}`Polynomial.factorialDigit_mul`) and of factorial series. -/
 noncomputable def factorialDigitMul (a b : ℕ → R[X]) (n : ℕ) : R[X] :=
   ((∑ m ∈ range (n + 1), a m * factorialPoly R m) *
     ∑ m ∈ range (n + 1), b m * factorialPoly R m).factorialDigit n
 
-/-- **Carries move up.** The `n`th digit of a digit product may be read off the truncations at any
-precision `N > n`: the terms `a_m P_m` and `b_m P_m` with `n < m` change the product by a multiple
-of `P_{n + 1}`, which changes no digit below `n + 1`. -/
+/-- *Carries move up.* The {lean}`n`th digit of a digit product may be read off the truncations at
+any precision $`N > n`: the terms $`a_m P_m` and $`b_m P_m` with $`n < m` change the product by a
+multiple of $`P_{n + 1}`, which changes no digit below $`n + 1`. -/
 theorem factorialDigitMul_eq_of_lt (a b : ℕ → R[X]) {n N : ℕ} (hn : n < N) :
     factorialDigitMul a b n = ((∑ m ∈ range N, a m * factorialPoly R m) *
       ∑ m ∈ range N, b m * factorialPoly R m).factorialDigit n := by
@@ -769,7 +796,7 @@ theorem factorialDigitMul_eq_of_lt (a b : ℕ → R[X]) {n N : ℕ} (hn : n < N)
   rw [factorialDigitMul]
   exact factorialDigit_eq_of_dvd_sub (dvd_mul_sub_mul (h a) (h b)) n.lt_add_one
 
-/-- The `n`th digit of a digit product depends only on the digits up to `n` of the two
+/-- The {lean}`n`th digit of a digit product depends only on the digits up to {lean}`n` of the two
 sequences. -/
 theorem factorialDigitMul_congr {a a' b b' : ℕ → R[X]} {n : ℕ} (ha : ∀ m ≤ n, a m = a' m)
     (hb : ∀ m ≤ n, b m = b' m) : factorialDigitMul a b n = factorialDigitMul a' b' n := by
@@ -779,7 +806,7 @@ theorem factorialDigitMul_congr {a a' b b' : ℕ → R[X]} {n : ℕ} (ha : ∀ m
     sum_congr rfl fun m hm ↦ by rw [h m (Nat.lt_succ_iff.1 (mem_range.1 hm))]
   rw [factorialDigitMul, factorialDigitMul, hsum a a' ha, hsum b b' hb]
 
-/-- **Digit multiplication of polynomials.** The factorial digits of a product of polynomials are
+/-- *Digit multiplication of polynomials.* The factorial digits of a product of polynomials are
 the digit product of the digits of the factors. -/
 theorem _root_.Polynomial.factorialDigit_mul (g h : R[X]) (n : ℕ) :
     (g * h).factorialDigit n = factorialDigitMul g.factorialDigit h.factorialDigit n := by

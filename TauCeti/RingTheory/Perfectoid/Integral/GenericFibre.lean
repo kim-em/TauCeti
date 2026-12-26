@@ -8,42 +8,59 @@ module
 public import Mathlib.RingTheory.Localization.BaseChange
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.RingTheory.Perfectoid.Integral.TensorProduct
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completed period base change and generic-fibre identification
 
-For a morphism `R → S` of nonzero integral perfectoid rings, `TauCeti.PreTilt.tensorWittVectorEquiv`
-gives an `R`-algebra isomorphism `R ⊗_{W(R♭)} W(S♭) ≃ₐ[R] S`. Since `S` is `p`-adically complete,
-completing this isomorphism at `(p)` yields a natural `R`-algebra isomorphism
-`(R ⊗_{W(R♭)} W(S♭))^ ≃ₐ[R] S` (`TauCeti.PreTilt.completedTensorWittVectorEquiv`).
+For a morphism $`R \to S` of nonzero integral perfectoid rings,
+{name}`TauCeti.PreTilt.tensorWittVectorEquiv` gives an $`R`-algebra isomorphism
+$`R \otimes_{W(R^\flat)} W(S^\flat) \simeq_{R\text{-alg}} S`. Since $`S` is $`p`-adically complete,
+completing this isomorphism at $`(p)` yields a natural $`R`-algebra isomorphism
+$`(R \otimes_{W(R^\flat)} W(S^\flat))^{\wedge} \simeq_{R\text{-alg}} S`
+({forward}`TauCeti.PreTilt.completedTensorWittVectorEquiv`).
 
-Inverting `p` on both sides — for any `R`-algebra `K` localizing `R` away from `p` and any
-`S`-algebra `T` localizing `S` away from `p` compatibly with `K` — produces a natural `K`-algebra
-isomorphism `K ⊗[R] (R ⊗_{W(R♭)} W(S♭))^ ≃ₐ[K] T` sending `a ⊗ₜ of (r ⊗ₜ w)` to
-`a • algebraMap S T (r • θ_S w)` (`TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv`).
-For example, with `R = O_C`, `K = ℂ_p`, and `T = S[1/p]`, this identifies
-`ℂ_p ⊗[O_C] (O_C ⊗_{W(O_C♭)} W(S♭))^` with `S[1/p]`.
+Inverting $`p` on both sides — for any $`R`-algebra $`K` localizing $`R` away from $`p` and any
+$`S`-algebra $`T` localizing $`S` away from $`p` compatibly with $`K` — produces a natural
+$`K`-algebra isomorphism
+$`K \otimes_R (R \otimes_{W(R^\flat)} W(S^\flat))^{\wedge} \simeq_{K\text{-alg}} T` sending
+$`a \otimes \operatorname{of}(r \otimes w)` to
+$`a \cdot \operatorname{algebraMap}_{S,T}(r \cdot \theta_S(w))`
+({forward}`TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv`). For example, with
+$`R = O_C`, $`K = \mathbb{C}_p`, and $`T = S[1/p]`, this identifies
+$`\mathbb{C}_p \otimes_{O_C} (O_C \otimes_{W(O_C^\flat)} W(S^\flat))^{\wedge}` with $`S[1/p]`.
 
 ## Main definitions and results
 
-* `TauCeti.PreTilt.completedTensorWittVectorEquiv`: the `R`-algebra isomorphism
-  `(R ⊗_{W(R♭)} W(S♭))^ ≃ₐ[R] S`, with evaluation `completedTensorWittVectorEquiv_of` (and
-  `completedTensorWittVectorEquiv_of_tmul`), inverse formula
-  `completedTensorWittVectorEquiv_symm_apply`, and naturality
-  `completedTensorWittVectorEquiv_comp_map`.
-* `TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv`: the `K`-algebra isomorphism
-  `K ⊗[R] (R ⊗_{W(R♭)} W(S♭))^ ≃ₐ[K] T`, with evaluation
-  `localizationTensorCompletedWittVectorEquiv_tmul` (and
-  `localizationTensorCompletedWittVectorEquiv_tmul_of_tmul`), inverse formula
-  `localizationTensorCompletedWittVectorEquiv_symm_algebraMap`, and naturality
-  `localizationTensorCompletedWittVectorEquiv_comp_map`.
+* {forward}`TauCeti.PreTilt.completedTensorWittVectorEquiv`: the $`R`-algebra isomorphism
+  $`(R \otimes_{W(R^\flat)} W(S^\flat))^{\wedge} \simeq_{R\text{-alg}} S`, with evaluation
+  {forward (full := TauCeti.PreTilt.completedTensorWittVectorEquiv_of)}`completedTensorWittVectorEquiv_of`
+  (and
+  {forward (full := TauCeti.PreTilt.completedTensorWittVectorEquiv_of_tmul)}`completedTensorWittVectorEquiv_of_tmul`),
+  inverse formula
+  {forward (full := TauCeti.PreTilt.completedTensorWittVectorEquiv_symm_apply)}`completedTensorWittVectorEquiv_symm_apply`,
+  and naturality
+  {forward (full := TauCeti.PreTilt.completedTensorWittVectorEquiv_comp_map)}`completedTensorWittVectorEquiv_comp_map`.
+* {forward}`TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv`: the $`K`-algebra
+  isomorphism $`K \otimes_R (R \otimes_{W(R^\flat)} W(S^\flat))^{\wedge} \simeq_{K\text{-alg}} T`,
+  with evaluation
+  {forward (full := TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv_tmul)}`localizationTensorCompletedWittVectorEquiv_tmul`
+  (and
+  {forward (full := TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv_tmul_of_tmul)}`localizationTensorCompletedWittVectorEquiv_tmul_of_tmul`),
+  inverse formula
+  {forward (full := TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv_symm_algebraMap)}`localizationTensorCompletedWittVectorEquiv_symm_algebraMap`,
+  and naturality
+  {forward (full := TauCeti.PreTilt.localizationTensorCompletedWittVectorEquiv_comp_map)}`localizationTensorCompletedWittVectorEquiv_comp_map`.
 
 ## References
 
-* `grh-lean` (https://github.com/lsernau/grh-lean at commit
-  `647eeedb4f0aad9f7b0068b7d46818b5e505f4fe`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-  `src/Lib/PadicComparison/HodgeTate/GenericFibre.lean`
-  (`New.Variety.exists_periodAlg_iso_genericAlg`).
+* [grh-lean](https://github.com/lsernau/grh-lean) (at commit
+  [647eeedb4f0aad9f7b0068b7d46818b5e505f4fe](https://github.com/lsernau/grh-lean/commit/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe),
+  Apache 2.0, Copyright 2026 Anthropic, PBC), file
+  [src/Lib/PadicComparison/HodgeTate/GenericFibre.lean](https://github.com/lsernau/grh-lean/blob/647eeedb4f0aad9f7b0068b7d46818b5e505f4fe/src/Lib/PadicComparison/HodgeTate/GenericFibre.lean)
+  (the source's theorem identifying the period algebra with the generic algebra).
 -/
 
 public section
@@ -60,8 +77,8 @@ variable {p : ℕ} [Fact p.Prime] {R S : Type*} [CommRing R] [CommRing S] [Algeb
   [Algebra (WittVector p (PreTilt R p)) S] [IsScalarTower (WittVector p (PreTilt R p)) R S]
 
 variable (p R S) in
-/-- Completing `tensorWittVectorEquiv` at `(p)` identifies the `p`-adic completion of
-`R ⊗_{W(R♭)} W(S♭)` with `S` as an `R`-algebra. -/
+/-- Completing {name}`tensorWittVectorEquiv` at $`(p)` identifies the {lean}`p`-adic completion of
+$`R \otimes_{W(R^\flat)} W(S^\flat)` with {lean}`S` as an {lean}`R`-algebra. -/
 noncomputable def completedTensorWittVectorEquiv
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -72,8 +89,8 @@ noncomputable def completedTensorWittVectorEquiv
     rw [Ideal.map_span, Set.image_singleton, map_natCast])).trans
     ((AdicCompletion.ofAlgEquiv (span {(p : S)})).restrictScalars R).symm
 
-/-- `completedTensorWittVectorEquiv` sends the completion image of `z` to
-`tensorWittVectorEquiv p R S hR hS z`. -/
+/-- {name}`completedTensorWittVectorEquiv` sends the completion image of {lean}`z` to
+{lean}`tensorWittVectorEquiv p R S hR hS z`. -/
 @[simp]
 theorem completedTensorWittVectorEquiv_of
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -86,7 +103,9 @@ theorem completedTensorWittVectorEquiv_of
       tensorWittVectorEquiv p R S hR hS z := by
   simp [completedTensorWittVectorEquiv]
 
-/-- `completedTensorWittVectorEquiv` sends the completion image of `r ⊗ₜ w` to `r • θ_S w`. -/
+/-- {name}`completedTensorWittVectorEquiv` sends the completion image of
+{lean}`(r ⊗ₜ w : R ⊗[WittVector p (PreTilt R p)] WittVector p (PreTilt S p))` to
+$`r \cdot \theta_S w`. -/
 theorem completedTensorWittVectorEquiv_of_tmul
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -98,8 +117,8 @@ theorem completedTensorWittVectorEquiv_of_tmul
       r • fontaineTheta S p w := by
   simp
 
-/-- The inverse of `completedTensorWittVectorEquiv` sends `s : S` to the completion image of
-`(tensorWittVectorEquiv p R S hR hS).symm s`. -/
+/-- The inverse of {name}`completedTensorWittVectorEquiv` sends $`s : S` to the completion image of
+{lean}`(tensorWittVectorEquiv p R S hR hS).symm s`. -/
 @[simp]
 theorem completedTensorWittVectorEquiv_symm_apply
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -113,7 +132,7 @@ theorem completedTensorWittVectorEquiv_symm_apply
   apply (completedTensorWittVectorEquiv p R S hR hS).injective
   simp [completedTensorWittVectorEquiv]
 
-/-- **Naturality of `completedTensorWittVectorEquiv` in `S`.** -/
+/-- *Naturality of {name}`completedTensorWittVectorEquiv` in {lean}`S`.* -/
 theorem completedTensorWittVectorEquiv_comp_map {S' : Type*} [CommRing S'] [Algebra R S']
     [IsIntegralPerfectoid p S'] [Fact ¬IsUnit (p : S')]
     [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S' p))]
@@ -150,9 +169,10 @@ variable {K T : Type*} [CommRing K] [Algebra R K] [IsLocalization.Away (p : R) K
   [IsScalarTower R S T] [IsScalarTower R K T] [IsLocalization.Away (p : S) T]
 
 variable (p R S K T) in
-/-- Inverting `p` identifies `K ⊗[R] (R ⊗_{W(R♭)} W(S♭))^` with `T = S[1/p]` as a `K`-algebra,
-for any `R`-algebra `K` localizing `R` away from `p` and compatible `S`-algebra `T` localizing `S`
-away from `p`. -/
+/-- Inverting {lean}`p` identifies $`K \otimes_R (R \otimes_{W(R^\flat)} W(S^\flat))^{\wedge}` with
+$`T = S[1/p]` as a {lean}`K`-algebra, for any {lean}`R`-algebra {lean}`K` localizing {lean}`R` away
+from {lean}`p` and compatible {lean}`S`-algebra {lean}`T` localizing {lean}`S` away from {lean}`p`.
+-/
 noncomputable def localizationTensorCompletedWittVectorEquiv
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -170,8 +190,8 @@ noncomputable def localizationTensorCompletedWittVectorEquiv
       (completedTensorWittVectorEquiv p R S hR hS)).trans
     (Algebra.IsPushout.equiv R K S T)
 
-/-- `localizationTensorCompletedWittVectorEquiv` sends `a ⊗ₜ x` to
-`a • algebraMap S T (completedTensorWittVectorEquiv p R S hR hS x)`. -/
+/-- {name}`localizationTensorCompletedWittVectorEquiv` sends {lean}`a ⊗ₜ[R] x` to
+{lean}`a • algebraMap S T (completedTensorWittVectorEquiv p R S hR hS x)`. -/
 @[simp]
 theorem localizationTensorCompletedWittVectorEquiv_tmul
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -185,8 +205,9 @@ theorem localizationTensorCompletedWittVectorEquiv_tmul
       a • algebraMap S T (completedTensorWittVectorEquiv p R S hR hS x) := by
   simp [localizationTensorCompletedWittVectorEquiv, Algebra.IsPushout.equiv_tmul, Algebra.smul_def]
 
-/-- `localizationTensorCompletedWittVectorEquiv` sends `a ⊗ₜ of (r ⊗ₜ w)` to
-`a • algebraMap S T (r • θ_S w)`. -/
+/-- {name}`localizationTensorCompletedWittVectorEquiv` sends
+$`a \otimes \operatorname{of}(r \otimes w)` to
+$`a \cdot \operatorname{algebraMap}_{S,T}(r \cdot \theta_S(w))`. -/
 theorem localizationTensorCompletedWittVectorEquiv_tmul_of_tmul
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
     (hS : algebraMap (WittVector p (PreTilt R p)) (WittVector p (PreTilt S p)) =
@@ -198,8 +219,8 @@ theorem localizationTensorCompletedWittVectorEquiv_tmul_of_tmul
       a • algebraMap S T (r • fontaineTheta S p w) := by
   simp
 
-/-- The inverse of `localizationTensorCompletedWittVectorEquiv` sends `algebraMap S T s` to
-`1 ⊗ₜ (completedTensorWittVectorEquiv p R S hR hS).symm s`. -/
+/-- The inverse of {name}`localizationTensorCompletedWittVectorEquiv` sends {lean}`algebraMap S T s`
+to {lean}`(1 : K) ⊗ₜ[R] (completedTensorWittVectorEquiv p R S hR hS).symm s`. -/
 @[simp]
 theorem localizationTensorCompletedWittVectorEquiv_symm_algebraMap
     (hR : algebraMap (WittVector p (PreTilt R p)) R = fontaineTheta R p)
@@ -211,7 +232,7 @@ theorem localizationTensorCompletedWittVectorEquiv_symm_algebraMap
   apply (localizationTensorCompletedWittVectorEquiv p R S K T hR hS).injective
   simp
 
-/-- **Naturality of `localizationTensorCompletedWittVectorEquiv` in `S`.** -/
+/-- *Naturality of {name}`localizationTensorCompletedWittVectorEquiv` in {lean}`S`.* -/
 theorem localizationTensorCompletedWittVectorEquiv_comp_map
     {S' T' : Type*} [CommRing S'] [Algebra R S'] [IsIntegralPerfectoid p S'] [Fact ¬IsUnit (p : S')]
     [Algebra (WittVector p (PreTilt R p)) (WittVector p (PreTilt S' p))]

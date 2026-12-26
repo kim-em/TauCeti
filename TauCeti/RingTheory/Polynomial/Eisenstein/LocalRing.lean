@@ -8,6 +8,9 @@ module
 public import Mathlib.RingTheory.LocalRing.MaximalIdeal.Basic
 public import Mathlib.RingTheory.Polynomial.Eisenstein.Basic
 public import TauCeti.RingTheory.Polynomial.Monic.OfCoeff.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Eisenstein polynomials over local rings
@@ -16,12 +19,13 @@ Over a local ring, an Eisenstein polynomial at the maximal ideal has a unit lead
 
 ## Main results
 
-* `Polynomial.IsEisensteinAt.isUnit_leadingCoeff`: over a local ring, a polynomial that is
+* {forward}`Polynomial.IsEisensteinAt.isUnit_leadingCoeff`: over a local ring, a polynomial that is
   Eisenstein at the maximal ideal has unit leading coefficient.
-* `Polynomial.IsEisensteinAt.exists_monic_aeval_eq_zero`: an Eisenstein polynomial can be scaled by
-  a unit to a monic Eisenstein polynomial of the same degree with the same roots.
-* `Polynomial.IsEisensteinAt.natDegree_eq_of_map_eq_monicOfCoeff`: an Eisenstein polynomial mapped
-  onto `monicOfCoeff c` over a nontrivial commutative semiring has degree `n`.
+* {forward}`Polynomial.IsEisensteinAt.exists_monic_aeval_eq_zero`: an Eisenstein polynomial can be
+  scaled by a unit to a monic Eisenstein polynomial of the same degree with the same roots.
+* {forward}`Polynomial.IsEisensteinAt.natDegree_eq_of_map_eq_monicOfCoeff`: an Eisenstein polynomial
+  mapped onto $`\operatorname{monicOfCoeff}(c)` over a nontrivial commutative semiring has degree
+  $`n`.
 -/
 
 public section
@@ -38,7 +42,7 @@ theorem isUnit_leadingCoeff (hf : f.IsEisensteinAt (maximalIdeal R)) : IsUnit f.
   notMem_maximalIdeal.mp hf.leading
 
 /-- Over a local ring, an Eisenstein polynomial at the maximal ideal whose map to a nontrivial
-commutative semiring equals `monicOfCoeff c` has degree `n`. -/
+commutative semiring equals $`\operatorname{monicOfCoeff}(c)` has degree {lean}`n`. -/
 theorem natDegree_eq_of_map_eq_monicOfCoeff {S : Type*} [CommSemiring S] [Nontrivial S]
     (hf : f.IsEisensteinAt (maximalIdeal R)) {φ : R →+* S} {n : ℕ} {c : Fin n → S}
     (hmap : f.map φ = TauCeti.Polynomial.monicOfCoeff c) : f.natDegree = n :=

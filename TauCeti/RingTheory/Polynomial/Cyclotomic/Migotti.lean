@@ -9,35 +9,38 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.Algebra.Polynomial.BigOperators
 import TauCeti.NumberTheory.FrobeniusNumber
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Migotti's theorem on the coefficients of `Φ_{pq}`
+# Migotti's theorem on the coefficients of $`\Phi_{pq}`
 
-For primes `p` and `q`, every coefficient of the cyclotomic polynomial `Φ_{pq}` lies in
-`{-1, 0, 1}`. For `p = q` this follows from `Φ_{p²}(X) = Φ_p(X^p)`.
+For primes $`p` and $`q`, every coefficient of the cyclotomic polynomial $`\Phi_{pq}` lies in
+{lean}`({-1, 0, 1} : Set ℤ)`. For $`p = q` this follows from $`\Phi_{p^2}(X) = \Phi_p(X^p)`.
 
-For `p ≠ q`, write `(p - 1) * (q - 1) = r * p + s * q` with natural numbers `r` and `s`. Then
-`Φ_{pq} = A - X^{-pq} B`, where `A` is the sum of the monomials `X^{p i + q j}` for `i ≤ r` and
-`j ≤ s`, and `B` is the sum of the monomials `X^{p i + q j}` for `r < i < q` and `s < j < p`. Both
-identities follow from the product formula `Φ_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)`.
-For `j < p`, the exponents `p i + q j` are pairwise distinct, so `A` and `B` have coefficients in
-`{0, 1}`.
+For $`p \ne q`, write $`(p - 1) \cdot (q - 1) = r \cdot p + s \cdot q` with natural numbers $`r` and
+$`s`. Then $`\Phi_{pq} = A - X^{-pq} B`, where $`A` is the sum of the monomials $`X^{p i + q j}` for
+$`i \le r` and $`j \le s`, and $`B` is the sum of the monomials $`X^{p i + q j}` for $`r < i < q`
+and $`s < j < p`. Both identities follow from the product formula
+$`\Phi_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)`. For $`j < p`, the exponents $`p i + q j`
+are pairwise distinct, so $`A` and $`B` have coefficients in {lean}`({0, 1} : Set ℤ)`.
 
 ## Main statements
 
-* `Polynomial.cyclotomic_mul_mul_X_pow_sub_one`: the product formula
-  `Φ_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)` over every ring.
-* `Polynomial.X_pow_mul_cyclotomic_mul_eq_sub`: the decomposition
-  `X^{pq} Φ_{pq} = X^{pq} A - B` over every ring.
-* `Polynomial.coeff_cyclotomic_mul_mem`: **Migotti's theorem**, for primes `p` and `q` every
-  coefficient of `Φ_{pq}` in `ℤ[X]` lies in `{-1, 0, 1}`.
+* {forward}`Polynomial.cyclotomic_mul_mul_X_pow_sub_one`: the product formula
+  $`\Phi_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)` over every ring.
+* {forward}`Polynomial.X_pow_mul_cyclotomic_mul_eq_sub`: the decomposition
+  $`X^{pq} \Phi_{pq} = X^{pq} A - B` over every ring.
+* {forward}`Polynomial.coeff_cyclotomic_mul_mem`: *Migotti's theorem*, for primes $`p` and $`q`
+  every coefficient of $`\Phi_{pq}` in $`\mathbb{Z}[X]` lies in {lean}`({-1, 0, 1} : Set ℤ)`.
 
 ## References
 
-* I. Stewart, *Galois Theory*, 4th ed., CRC Press, 2015, Exercise 21.10, p. 264.
+* I. Stewart, _Galois Theory_, 4th ed., CRC Press, 2015, Exercise 21.10, p. 264.
 * lean-POLY (https://github.com/bjbraams/lean-POLY, Apache-2.0),
-  `POLY/Cyclotomic/Coefficients.lean`: a prior formalization of the product formula and of
-  Migotti's theorem.
+  [POLY/Cyclotomic/Coefficients.lean](https://github.com/bjbraams/lean-POLY/blob/main/POLY/Cyclotomic/Coefficients.lean):
+  a prior formalization of the product formula and of Migotti's theorem.
 -/
 
 public section
@@ -46,8 +49,8 @@ open Finset
 
 namespace Polynomial
 
-/-- **The product formula for `Φ_{pq}`**: for distinct primes `p` and `q`,
-`Φ_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)` over every ring. -/
+/-- *The product formula for $`\Phi_{pq}`*: for distinct primes {lean}`p` and {lean}`q`,
+$`\Phi_{pq} (X^p - 1) (X^q - 1) = (X^{pq} - 1) (X - 1)` over every ring. -/
 theorem cyclotomic_mul_mul_X_pow_sub_one {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (hpq : p ≠ q)
     (R : Type*) [Ring R] :
     cyclotomic (p * q) R * ((X ^ p - 1) * (X ^ q - 1)) = (X ^ (p * q) - 1) * (X - 1) := by
@@ -65,11 +68,12 @@ theorem cyclotomic_mul_mul_X_pow_sub_one {p q : ℕ} (hp : p.Prime) (hq : q.Prim
   rw [← pow_mul, mul_comm q p] at h2
   linear_combination (X - 1) * h2 - (cyclotomic (p * q) ℤ * (X ^ q - 1)) * h3
 
-/-- **The decomposition of `Φ_{pq}`**: for primes `p` and `q` with
-`(p - 1) * (q - 1) = r * p + s * q` (this forces `p ≠ q`), `X^{pq} Φ_{pq} = X^{pq} A - B` over
-every ring, where `A` is the sum of `X^{p i + q j}` for `i ≤ r`, `j ≤ s`, and `B` is the sum of
-`X^{p i + q j}` for `r < i < q`, `s < j < p`. Each exponent of `B` is at least `p * q + 1`, so
-this is the identity `Φ_{pq} = A - X^{-pq} B` multiplied by `X^{pq}`. -/
+/-- *The decomposition of $`\Phi_{pq}`*: for primes {lean}`p` and {lean}`q` with
+$`(p - 1) \cdot (q - 1) = r \cdot p + s \cdot q` (this forces $`p \ne q`),
+$`X^{pq} \Phi_{pq} = X^{pq} A - B` over every ring, where $`A` is the sum of $`X^{p i + q j}` for
+$`i \le r`, $`j \le s`, and $`B` is the sum of $`X^{p i + q j}` for $`r < i < q`, $`s < j < p`. Each
+exponent of $`B` is at least $`p \cdot q + 1`, so this is the identity $`\Phi_{pq} = A - X^{-pq} B`
+multiplied by $`X^{pq}`. -/
 theorem X_pow_mul_cyclotomic_mul_eq_sub {p q r s : ℕ} (hp : p.Prime) (hq : q.Prime)
     (hrs : (p - 1) * (q - 1) = r * p + s * q) (R : Type*) [Ring R] :
     X ^ (p * q) * cyclotomic (p * q) R =
@@ -116,8 +120,8 @@ theorem X_pow_mul_cyclotomic_mul_eq_sub {p q r s : ℕ} (hp : p.Prime) (hq : q.P
     N * (a - 1) * h2 + (∑ j ∈ Ico (s + 1) p, (X ^ q) ^ j) * (X ^ q - 1) * h3 +
     ((X ^ p) ^ q - a) * h4 + ((X ^ q) ^ p - b) * h5 + (N - a) * h6 - (N - 1) * h7
 
-/-- **Migotti's theorem**: for primes `p` and `q`, every coefficient of `Φ_{pq}` lies in
-`{-1, 0, 1}`. -/
+/-- *Migotti's theorem*: for primes {lean}`p` and {lean}`q`, every coefficient of $`\Phi_{pq}` lies
+in {lean}`({-1, 0, 1} : Set ℤ)`. -/
 theorem coeff_cyclotomic_mul_mem {p q : ℕ} (hp : p.Prime) (hq : q.Prime) (i : ℕ) :
     (cyclotomic (p * q) ℤ).coeff i ∈ ({-1, 0, 1} : Set ℤ) := by
   rcases eq_or_ne p q with rfl | hpq

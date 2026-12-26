@@ -11,27 +11,31 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.Map
 
 import TauCeti.RingTheory.AdicCompletion.Idempotent
 import TauCeti.RingTheory.Localization.Away.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Near-zero ideals in tilts and kernel transfer to the generic fibre
 
-When `A` is a localization of `R` away from a prime `p` and `R` admits idempotent divisibility
-splits against powers of `p`, any ring homomorphism `f : R →+* S` into a `p`-adically separated
-ring `S` whose tilt kills the tilt near-zero ideal of `I : Ideal A` has its compatible
-generic-fibre map `fLoc : A →+* T` killing `I`.
+When $`A` is a localization of $`R` away from a prime $`p` and $`R` admits idempotent divisibility
+splits against powers of $`p`, any ring homomorphism $`f` from $`R` to $`S` into a $`p`-adically
+separated ring $`S` whose tilt kills the tilt near-zero ideal of an ideal $`I` of $`A` has its
+compatible generic-fibre map $`\operatorname{fLoc}` from $`A` to $`T` killing $`I`.
 
 ## Main results
 
-* `PreTilt.constOfIdempotent_mem_nearZeros`: idempotents mapping into `I : Ideal A` lift into
-  `Ideal.nearZeros I gLoc (fun i ↦ RingHom.ker (PreTilt.map p (g i)))`.
-* `PreTilt.le_ker_of_nearZeros_le_ker`, `PreTilt.le_ker_away_of_nearZeros_le_ker`: kernel transfer
-  from the tilt near-zero ideal to `R[1/p]`.
+* {forward}`PreTilt.constOfIdempotent_mem_nearZeros`: idempotents mapping into $`I`, an ideal of
+  $`A`, lift into the near-zero ideal {name}`Ideal.nearZeros` of $`I` along
+  $`\operatorname{gLoc}` for the kernels of the tilt maps {name}`PreTilt.map` of $`p` along $`g_i`.
+* {forward}`PreTilt.le_ker_of_nearZeros_le_ker`, {forward}`PreTilt.le_ker_away_of_nearZeros_le_ker`:
+  kernel transfer from the tilt near-zero ideal to $`R[1/p]`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.PadicTest.le_ker_of_tiltNearZeros_le_ker` in
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `cf8d57980d503952316f62ee86a46790e7d60e8c`,
+Adapted and generalized from the source's lemma on kernels and tilt near-zero ideals in
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean](https://github.com/lsernau/grh-lean/blob/cf8d57980d503952316f62ee86a46790e7d60e8c/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean)
+of grh-lean (https://github.com/lsernau/grh-lean at commit cf8d57980d503952316f62ee86a46790e7d60e8c,
 Apache 2.0, Copyright 2026 Anthropic, PBC).
 -/
 
@@ -46,8 +50,8 @@ variable {R A S T : Type*} [CommRing R] [CommRing A] [CommRing S] [CommRing T]
   (p : ℕ) [hp : Fact p.Prime] [Fact ¬IsUnit (p : R)] [Fact ¬IsUnit (p : S)]
   [∀ i, Fact ¬IsUnit (p : B i)]
 
-/-- An idempotent `e : R` mapping into `I : Ideal A` lifts via `constOfIdempotent p he` into
-`Ideal.nearZeros I gLoc (fun i ↦ RingHom.ker (PreTilt.map p (g i)))`. -/
+/-- An idempotent $`e : R` mapping into {lean}`I : Ideal A` lifts via {lean}`constOfIdempotent p he`
+into {lean}`Ideal.nearZeros I gLoc (fun i ↦ RingHom.ker (PreTilt.map p (g i)))`. -/
 theorem constOfIdempotent_mem_nearZeros [Algebra R A] {I : Ideal A}
     {g : ∀ i : ι, R →+* B i} {gLoc : ∀ i : ι, A →+* C i} {φ : ∀ i : ι, B i →+* C i}
     (hcomm : ∀ i, (φ i).comp (g i) = (gLoc i).comp (algebraMap R A))
@@ -63,10 +67,10 @@ theorem constOfIdempotent_mem_nearZeros [Algebra R A] {I : Ideal A}
     (by rw [map_zero, ← RingHom.comp_apply, hcomm i, RingHom.comp_apply, hone])
   rw [RingHom.mem_ker, map_constOfIdempotent_eq_zero_iff, hge]; exact Ideal.zero_mem _
 
-/-- **Kernel transfer from the tilt near-zero ideal to `A = R[1/p]`.** If `R` admits idempotent
-divisibility splits against powers of `p` and `S` is `p`-adically separated, then any
-`f : R →+* S` whose tilt kills the tilt near-zero ideal of `I : Ideal A` has its compatible
-generic-fibre map `fLoc : A →+* T` killing `I`. -/
+/-- *Kernel transfer from the tilt near-zero ideal to $`A = R[1/p]`.* If {lean}`R` admits idempotent
+divisibility splits against powers of {lean}`p` and {lean}`S` is {lean}`p`-adically separated, then
+any {lean}`f : R →+* S` whose tilt kills the tilt near-zero ideal of {lean}`I : Ideal A` has its
+compatible generic-fibre map {lean}`fLoc : A →+* T` killing {lean}`I`. -/
 theorem le_ker_of_nearZeros_le_ker [Algebra R A] [IsLocalization.Away (p : R) A]
     {I : Ideal A} {g : ∀ i : ι, R →+* B i} {gLoc : ∀ i : ι, A →+* C i}
     {φ : ∀ i : ι, B i →+* C i}
@@ -105,8 +109,9 @@ theorem le_ker_of_nearZeros_le_ker [Algebra R A] [IsLocalization.Away (p : R) A]
   exact RingHom.mem_ker.mpr <| hunit_pk.mul_left_eq_zero.mp <| by
     rw [← map_mul, hr, ← RingHom.comp_apply, ← hfcomm, RingHom.comp_apply, hfr, map_zero]
 
-/-- Specialization of `PreTilt.le_ker_of_nearZeros_le_ker` to canonical localizations away from `p`
-when `S` is `p`-adically separated and each `B i` is `p`-torsion-free. -/
+/-- Specialization of {name}`PreTilt.le_ker_of_nearZeros_le_ker` to canonical localizations away
+from {lean}`p` when {lean}`S` is {lean}`p`-adically separated and each $`B(i)` is
+{lean}`p`-torsion-free. -/
 theorem le_ker_away_of_nearZeros_le_ker [IsHausdorff (Ideal.span {(p : S)}) S]
     {I : Ideal (Localization.Away (p : R))} {g : ∀ i : ι, R →+* B i}
     (hreg : ∀ i, IsSMulRegular (B i) p)

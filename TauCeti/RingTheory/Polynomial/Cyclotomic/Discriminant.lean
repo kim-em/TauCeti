@@ -11,44 +11,50 @@ import TauCeti.Analysis.Complex.ConjugatePairs
 import TauCeti.Analysis.RCLike.Polynomial
 import TauCeti.NumberTheory.NumberField.Index.Discriminant
 import TauCeti.RingTheory.RootsOfUnity.Complex.Im
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Discriminants of cyclotomic polynomials and the sign of their resultants
 
-For the integer cyclotomic polynomials `Φₙ = Polynomial.cyclotomic n ℤ` this file computes the
-discriminant and shows that resultants with `Φₙ` are nonnegative for `n ≥ 3`. The conventions are
-Mathlib's: for monic `f` with roots `α₁, …, αₙ`, `Polynomial.discr f = ∏_{i<j} (αᵢ - αⱼ)²` and
-`Polynomial.resultant f g = ∏ᵢ g(αᵢ)`.
+For the integer cyclotomic polynomials {forward_lean}`Φₙ = Polynomial.cyclotomic n ℤ` this file
+computes the discriminant and shows that resultants with $`\Phi_n` are nonnegative for $`n \ge 3`.
+The conventions are Mathlib's: for monic $`f` with roots $`\alpha_1, \ldots, \alpha_n`,
+$`\operatorname{discr}(f) = \prod_{i<j} (\alpha_i - \alpha_j)^2` and
+$`\operatorname{resultant}(f, g) = \prod_i g(\alpha_i)`.
 
 ## Main results
 
-* `Polynomial.discr_cyclotomic_eq_numberField_discr`: for every `n`, the discriminant of `Φₙ` is
-  the absolute discriminant of the `n`-th cyclotomic field.
-* `Polynomial.discr_cyclotomic`: for every `n`,
-  `Disc(Φₙ) = (-1)^{φ(n)/2} (n^{φ(n)} / ∏_{p ∣ n} p^{φ(n)/(p-1)})`, an exact quotient.
-* `Polynomial.discr_cyclotomic_mul_prod_primeFactors`: for every `n`,
-  `Disc(Φₙ) · ∏_{p ∣ n} p^{φ(n)/(p-1)} = (-1)^{φ(n)/2} n^{φ(n)}`.
-* `Polynomial.intCast_resultant_cyclotomic`: in a domain containing a primitive `n`-th root of
-  unity, `Res(Φₙ, g)` is the product of the values of `g` at the primitive `n`-th roots of unity,
-  for every `n`.
-* `Polynomial.resultant_cyclotomic_nonneg`: `Res(Φₙ, g) ≥ 0` for `n ≥ 3` and `g ∈ ℤ[X]`.
+* {forward}`Polynomial.discr_cyclotomic_eq_numberField_discr`: for every $`n`, the discriminant of
+  $`\Phi_n` is the absolute discriminant of the $`n`-th cyclotomic field.
+* {forward}`Polynomial.discr_cyclotomic`: for every $`n`,
+  $`\operatorname{Disc}(\Phi_n) = (-1)^{\varphi(n)/2} \left(n^{\varphi(n)} / \prod_{p \mid n} p^{\varphi(n)/(p-1)}\right)`,
+  an exact quotient.
+* {forward}`Polynomial.discr_cyclotomic_mul_prod_primeFactors`: for every $`n`,
+  $`\operatorname{Disc}(\Phi_n) \cdot \prod_{p \mid n} p^{\varphi(n)/(p-1)} = (-1)^{\varphi(n)/2} n^{\varphi(n)}`.
+* {forward}`Polynomial.intCast_resultant_cyclotomic`: in a domain containing a primitive $`n`-th
+  root of unity, $`\operatorname{Res}(\Phi_n, g)` is the product of the values of $`g` at the
+  primitive $`n`-th roots of unity, for every $`n`.
+* {forward}`Polynomial.resultant_cyclotomic_nonneg`: $`\operatorname{Res}(\Phi_n, g) \ge 0` for
+  $`n \ge 3` and $`g \in \mathbb{Z}[X]`.
 
 The discriminant is reduced to Mathlib's discriminant of the cyclotomic field,
-`IsCyclotomicExtension.Rat.discr`: the ring of integers of `ℚ(ζₙ)` is `ℤ[ζₙ]`
-(`IsCyclotomicExtension.Rat.adjoin_singleton_eq_top`), so the index formula
-`TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr` with index `1`
-identifies the field discriminant with the discriminant of the minimal polynomial `Φₙ` of `ζₙ`.
-For the resultant, the primitive `n`-th roots of unity, `n ≥ 3`, are not real and come in
-complex-conjugate pairs, so `Res(Φₙ, g)` is a product of squared absolute values
-(`Complex.prod_eq_ofReal_prod_normSq`).
+{name}`IsCyclotomicExtension.Rat.discr`: the ring of integers of $`\mathbb{Q}(\zeta_n)` is
+$`\mathbb{Z}[\zeta_n]` ({name}`IsCyclotomicExtension.Rat.adjoin_singleton_eq_top`), so the index
+formula {name}`TauCeti.NumberField.IntegralPrimitiveElement.discr_minpoly_eq_index_sq_mul_discr`
+with index $`1` identifies the field discriminant with the discriminant of the minimal polynomial
+$`\Phi_n` of $`\zeta_n`. For the resultant, the primitive $`n`-th roots of unity, $`n \ge 3`, are
+not real and come in complex-conjugate pairs, so $`\operatorname{Res}(\Phi_n, g)` is a product of
+squared absolute values ({name}`Complex.prod_eq_ofReal_prod_normSq`).
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Springer, 2004, §3.3.5, p. 94 (discriminant), and §3.3.6, p. 95
+* V. V. Prasolov, _Polynomials_, Springer, 2004, §3.3.5, p. 94 (discriminant), and §3.3.6, p. 95
   (resultants).
 
-The proofs are adapted from B. Braams, `lean-POLY` (<https://github.com/bjbraams/lean-POLY>),
-file `POLY/Cyclotomic/Discriminant.lean`.
+The proofs are adapted from B. Braams, lean-POLY ({url}`https://github.com/bjbraams/lean-POLY`),
+file POLY/Cyclotomic/Discriminant.lean.
 -/
 
 public section
@@ -61,8 +67,9 @@ namespace Polynomial
 
 /-! ### The discriminant -/
 
-/-- **Polynomial and field discriminant**: the discriminant of `Φₙ` over `ℤ` is the absolute
-discriminant of the `n`-th cyclotomic field `K`. For `n = 0`, `Φ₀ = 1` and `K` is `ℚ`. -/
+/-- *Polynomial and field discriminant*: the discriminant of $`\Phi_n` over $`\mathbb{Z}` is the
+absolute discriminant of the {lean}`n`-th cyclotomic field {lean}`K`. For $`n = 0`, $`\Phi_0 = 1`
+and {lean}`K` is $`\mathbb{Q}`. -/
 theorem discr_cyclotomic_eq_numberField_discr (n : ℕ) (K : Type*) [Field K]
     [NumberField K] [IsCyclotomicExtension {n} ℚ K] :
     (cyclotomic n ℤ).discr = NumberField.discr K := by
@@ -80,9 +87,9 @@ theorem discr_cyclotomic_eq_numberField_discr (n : ℕ) (K : Type*) [Field K]
     TauCeti.NumberField.IntegralPrimitiveElement.coe_ofAdjoinEqTop, hζ.minpoly_toInteger] at h
   simpa using h
 
-/-- **Discriminant of `Φₙ`** (Prasolov, §3.3.5): for every `n`,
-`Disc(Φₙ) = (-1)^{φ(n)/2} (n^{φ(n)} / ∏_{p ∣ n} p^{φ(n)/(p-1)})`, the quotient being exact in `ℕ`.
-For `n = 0`, `Φ₀ = 1` and both sides are `1`. -/
+/-- *Discriminant of $`\Phi_n`* (Prasolov, §3.3.5): for every {lean}`n`,
+$`\operatorname{Disc}(\Phi_n) = (-1)^{\varphi(n)/2} \left(n^{\varphi(n)} / \prod_{p \mid n} p^{\varphi(n)/(p-1)}\right)`,
+the quotient being exact in $`\mathbb{N}`. For $`n = 0`, $`\Phi_0 = 1` and both sides are $`1`. -/
 theorem discr_cyclotomic (n : ℕ) :
     (cyclotomic n ℤ).discr = (-1) ^ (n.totient / 2) *
       ((n ^ n.totient / ∏ p ∈ n.primeFactors, p ^ (n.totient / (p - 1)) : ℕ) : ℤ) := by
@@ -102,8 +109,9 @@ theorem discr_cyclotomic (n : ℕ) :
   push_cast
   ring
 
-/-- **Discriminant of `Φₙ`, cleared form** (Prasolov, §3.3.5): for every `n`,
-`Disc(Φₙ) · ∏_{p ∣ n} p^{φ(n)/(p-1)} = (-1)^{φ(n)/2} n^{φ(n)}`. -/
+/-- *Discriminant of $`\Phi_n`, cleared form* (Prasolov, §3.3.5): for every {lean}`n`,
+$`\operatorname{Disc}(\Phi_n) \cdot \prod_{p \mid n} p^{\varphi(n)/(p-1)} = (-1)^{\varphi(n)/2} n^{\varphi(n)}`.
+-/
 theorem discr_cyclotomic_mul_prod_primeFactors (n : ℕ) :
     (cyclotomic n ℤ).discr * ∏ p ∈ n.primeFactors, (p : ℤ) ^ (n.totient / (p - 1)) =
       (-1) ^ (n.totient / 2) * (n : ℤ) ^ n.totient := by
@@ -119,8 +127,9 @@ theorem discr_cyclotomic_mul_prod_primeFactors (n : ℕ) :
 
 /-! ### The sign of resultants -/
 
-/-- In a domain `K` containing a primitive `n`-th root of unity `ζ`, `Res(Φₙ, g)` is the product
-of the values of `g` at the primitive `n`-th roots of unity. For `n = 0` both sides are `1`. -/
+/-- In a domain {lean}`K` containing a primitive {lean}`n`-th root of unity {lean}`ζ`,
+$`\operatorname{Res}(\Phi_n, g)` is the product of the values of {lean}`g` at the primitive
+{lean}`n`-th roots of unity. For $`n = 0` both sides are $`1`. -/
 theorem intCast_resultant_cyclotomic {K : Type*} [CommRing K] [IsDomain K] {ζ : K} {n : ℕ}
     (hζ : IsPrimitiveRoot ζ n) (g : ℤ[X]) :
     ((resultant (cyclotomic n ℤ) g : ℤ) : K) = ∏ μ ∈ primitiveRoots n K, aeval μ g := by
@@ -139,10 +148,10 @@ theorem intCast_resultant_cyclotomic {K : Type*} [CommRing K] [IsDomain K] {ζ :
   rw [hres, resultant_eq_prod_eval _ _ _ natDegree_map_le hsplit, hroots]
   simp [(cyclotomic.monic n K).leadingCoeff, aeval_def, eval₂_eq_eval_map]
 
-/-- **Sign of resultants with `Φₙ`** (Prasolov, §3.3.6, for `g = Φₘ`): for `n ≥ 3` and every
-`g ∈ ℤ[X]`, `Res(Φₙ, g) ≥ 0`. The primitive `n`-th roots of unity are not real and come in pairs
-of complex conjugates, so the product of the values of `g` at them is a product of squared
-absolute values. -/
+/-- *Sign of resultants with $`\Phi_n`* (Prasolov, §3.3.6, for $`g = \Phi_m`): for $`n \ge 3` and
+every $`g \in \mathbb{Z}[X]`, $`\operatorname{Res}(\Phi_n, g) \ge 0`. The primitive {lean}`n`-th
+roots of unity are not real and come in pairs of complex conjugates, so the product of the values of
+{lean}`g` at them is a product of squared absolute values. -/
 theorem resultant_cyclotomic_nonneg {n : ℕ} (hn : 2 < n) (g : ℤ[X]) :
     0 ≤ resultant (cyclotomic n ℤ) g := by
   have h := intCast_resultant_cyclotomic (Complex.isPrimitiveRoot_exp n (by omega)) g

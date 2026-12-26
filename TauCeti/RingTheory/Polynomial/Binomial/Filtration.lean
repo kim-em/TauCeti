@@ -9,25 +9,29 @@ public import TauCeti.RingTheory.Polynomial.Binomial.Basis
 public import Mathlib.LinearAlgebra.Dimension.Finite
 import Mathlib.LinearAlgebra.FreeModule.StrongRankCondition
 import Mathlib.Algebra.CharP.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral degree filtration of the binomial polynomials
 
-The integral span of the polynomials `(X choose i)` inherits the polynomial degree
-filtration. Its stage of degree at most `n` is free on exactly the first `n + 1`
+The integral span of the polynomials $`\binom{X}{i}` inherits the polynomial degree
+filtration. Its stage of degree at most $`n` is free on exactly the first $`n + 1`
 binomial polynomials: no cancellation of higher integral coefficients can lower degree.
 This supplies finite free order stages for the toral factors of integral enveloping
 algebras, including central toral directions.
 
-`ringChooseDegreeLE` is defined by the finite integral span, and
-`mem_ringChooseDegreeLE_iff` identifies it with the intersection with the ordinary
-polynomial degree filtration. `ringChooseDegreeLEBasis` gives its integral basis.
-Multiplication adds the degree bounds, and the union is the full integral binomial span.
+{forward (full := TauCeti.ringChooseDegreeLE)}`ringChooseDegreeLE` is defined by the finite integral
+span, and {forward (full := TauCeti.mem_ringChooseDegreeLE_iff)}`mem_ringChooseDegreeLE_iff`
+identifies it with the intersection with the ordinary polynomial degree filtration.
+{forward (full := TauCeti.ringChooseDegreeLEBasis)}`ringChooseDegreeLEBasis` gives its integral
+basis. Multiplication adds the degree bounds, and the union is the full integral binomial span.
 
 ## References
 
-* J. C. Jantzen, *Representations of Algebraic Groups*, II.1.
-* J. E. Humphreys, *Introduction to Lie Algebras and Representation Theory*, §26.
+* J. C. Jantzen, _Representations of Algebraic Groups_, II.1.
+* J. E. Humphreys, _Introduction to Lie Algebras and Representation Theory_, §26.
 -/
 
 public section
@@ -41,7 +45,7 @@ attribute [local instance] BinomialRing.toHasUniqueDiv
 
 variable (K : Type*) [Ring K] [Algebra ℚ K]
 
-/-- The integral span of the binomial polynomials of degree at most `n`. -/
+/-- The integral span of the binomial polynomials of degree at most {lean}`n`. -/
 noncomputable def ringChooseDegreeLE (n : ℕ) : Submodule ℤ K[X] :=
   span ℤ (Ring.choose (X : K[X]) '' Set.Iic n)
 
@@ -121,7 +125,7 @@ private theorem ringChooseDegreeLE_eq_span_range (n : ℕ) :
   · rintro ⟨i, rfl⟩
     exact ⟨i.val, Nat.le_of_lt_succ i.isLt, rfl⟩
 
-/-- The first `n + 1` binomial polynomials form an integral basis of the degree stage. -/
+/-- The first $`n + 1` binomial polynomials form an integral basis of the degree stage. -/
 noncomputable def ringChooseDegreeLEBasis (n : ℕ) :
     Module.Basis (Fin (n + 1)) ℤ (ringChooseDegreeLE K n) :=
   (Module.Basis.span ((linearIndependent_ringChoose_X_int K).comp
@@ -142,7 +146,7 @@ instance (n : ℕ) : Module.Finite ℤ (ringChooseDegreeLE K n) :=
 instance (n : ℕ) : Module.Free ℤ (ringChooseDegreeLE K n) :=
   Module.Free.of_basis (ringChooseDegreeLEBasis K n)
 
-/-- The integral rank of the degree-`n` stage is `n + 1`. -/
+/-- The integral rank of the degree-{lean}`n` stage is $`n + 1`. -/
 @[simp]
 theorem finrank_ringChooseDegreeLE (n : ℕ) :
     Module.finrank ℤ (ringChooseDegreeLE K n) = n + 1 := by

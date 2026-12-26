@@ -11,53 +11,62 @@ public import TauCeti.RingTheory.Perfectoid.Integral.Reduced
 
 import TauCeti.Algebra.CharP.Lemmas
 import TauCeti.RingTheory.Perfectoid.Integral.RadicalQuotient
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Glueing an integral perfectoid ring along a reduced quotient
 
-If `A` is integral perfectoid and `p ∈ √I`, the reduced quotient `A ⧸ √I` is perfect. For an
-integral perfectoid ring `B` with a map to that quotient, the fibre product `A ×_{A ⧸ √I} B` is
-therefore integral perfectoid (`IsIntegralPerfectoid.pullback_quotient_radical`). In particular,
-one can take `I = (ϖ)` for a divisor `ϖ` of `p`, and `B` a perfect ring of characteristic `p`.
+If $`A` is integral perfectoid and $`p \in \sqrt{I}`, the reduced quotient $`A / \sqrt{I}` is
+perfect. For an integral perfectoid ring $`B` with a map to that quotient, the fibre product
+$`A \times_{A / \sqrt{I}} B` is therefore integral perfectoid
+({forward (full := TauCeti.Perfectoid.IsIntegralPerfectoid.pullback_quotient_radical)}`IsIntegralPerfectoid.pullback_quotient_radical`).
+In particular, one can take $`I = (\varpi)` for a divisor $`\varpi` of $`p`, and $`B` a perfect ring
+of characteristic $`p`.
 
-Conversely, every integral perfectoid ring `A` is glued in this way from a `ϖ`-torsion-free one
-and a perfect one. Let `A` be `ϖ`-adically complete with `ϖ ^ p ∣ p`, and let
-`A_tf = A ⧸ A[ϖ^∞]` be its `ϖ`-torsion-free quotient, which is integral perfectoid
-(`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsion'_powers`). Then
+Conversely, every integral perfectoid ring $`A` is glued in this way from a $`\varpi`-torsion-free
+one and a perfect one. Let $`A` be $`\varpi`-adically complete with $`\varpi^p \mid p`, and let
+$`A_{\mathrm{tf}} = A / A[\varpi^{\infty}]` be its $`\varpi`-torsion-free quotient, which is
+integral perfectoid ({name}`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsion'_powers`). Then
 
-```text
+```
 A ≃ A_tf ×_{(A_tf ⧸ ϖ)_red} (A ⧸ ϖ)_red
 ```
 
-(`IsIntegralPerfectoid.quotientTorsion'PullbackEquiv`), where `(B ⧸ ϖ)_red = B ⧸ √(ϖ)`. The two
-facts behind it are the following.
+({forward (full := TauCeti.Perfectoid.IsIntegralPerfectoid.quotientTorsion'PullbackEquiv)}`IsIntegralPerfectoid.quotientTorsion'PullbackEquiv`),
+where $`(B / \varpi)_{\mathrm{red}} = B / \sqrt{\varpi}`. The two facts behind it are the following.
 
-* **`A[ϖ^∞] ∩ √(ϖ) = 0`.** This holds in every reduced ring
-  (`Submodule.torsion'_powers_inf_radical_span_singleton_eq_bot`), and integral perfectoid rings
-  are reduced.
-* **`A[ϖ^∞] + √(ϖ)` is radical** (`IsIntegralPerfectoid.isRadical_radical_sup_torsion'_powers`),
-  so it is the preimage of `√(ϖ)` from `A_tf`. If `y ^ p = r + w` with `r ∈ √(ϖ)` and `ϖ w = 0`,
-  write `w = v ^ p` with `ϖ v = 0` and `p v = 0`
-  (`IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero_of_pow_dvd`). As `p` kills `v`,
-  `(y - v) ^ p = y ^ p - v ^ p = r`, so `y - v ∈ √(ϖ)` and `y ∈ A[ϖ^∞] + √(ϖ)`.
+* *$`A[\varpi^{\infty}] \cap \sqrt{\varpi} = 0`.* This holds in every reduced ring
+  ({name}`Submodule.torsion'_powers_inf_radical_span_singleton_eq_bot`), and integral perfectoid
+  rings are reduced.
+* *$`A[\varpi^{\infty}] + \sqrt{\varpi}` is radical*
+  ({forward (full := TauCeti.Perfectoid.IsIntegralPerfectoid.isRadical_radical_sup_torsion'_powers)}`IsIntegralPerfectoid.isRadical_radical_sup_torsion'_powers`),
+  so it is the preimage of $`\sqrt{\varpi}` from $`A_{\mathrm{tf}}`. If $`y^p = r + w` with
+  $`r \in \sqrt{\varpi}` and $`\varpi w = 0`, write $`w = v^p` with $`\varpi v = 0` and $`p v = 0`
+  ({name (full := TauCeti.Perfectoid.IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero_of_pow_dvd)}`IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero_of_pow_dvd`).
+  As $`p` kills $`v`, $`(y - v)^p = y^p - v^p = r`, so $`y - v \in \sqrt{\varpi}` and
+  $`y \in A[\varpi^{\infty}] + \sqrt{\varpi}`.
 
-The first fact makes `A → A_tf × A ⧸ √(ϖ)` injective, and the second makes it onto the fibre
-product (`RingHom.quotientPullbackEquiv`).
+The first fact makes $`A \to A_{\mathrm{tf}} \times A / \sqrt{\varpi}` injective, and the second
+makes it onto the fibre product ({name}`RingHom.quotientPullbackEquiv`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.pullback_quotient_radical`: glueing integral perfectoid
-  rings along a reduced quotient containing `p` gives an integral perfectoid ring.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isRadical_radical_sup_torsion'_powers`: the ideal
-  `√(ϖ) + A[ϖ^∞]` is radical.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.comap_radical_span_singleton_mk_torsion'_powers`: the
-  preimage in `A` of `√(ϖ)` from `A_tf` is `√(ϖ) + A[ϖ^∞]`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.quotientTorsion'PullbackEquiv`: the decomposition
-  `A ≃ A_tf ×_{(A_tf ⧸ ϖ)_red} (A ⧸ ϖ)_red`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.pullback_quotient_radical`: glueing integral
+  perfectoid rings along a reduced quotient containing $`p` gives an integral perfectoid ring.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isRadical_radical_sup_torsion'_powers`: the
+  ideal $`\sqrt{\varpi} + A[\varpi^{\infty}]` is radical.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.comap_radical_span_singleton_mk_torsion'_powers`:
+  the preimage in $`A` of $`\sqrt{\varpi}` from $`A_{\mathrm{tf}}` is
+  $`\sqrt{\varpi} + A[\varpi^{\infty}]`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.quotientTorsion'PullbackEquiv`: the
+  decomposition
+  $`A \simeq A_{\mathrm{tf}} \times_{(A_{\mathrm{tf}} / \varpi)_{\mathrm{red}}} (A / \varpi)_{\mathrm{red}}`.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.1.3 and Example 2.1.5.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.1.3 and Example 2.1.5.
 -/
 
 public section
@@ -69,8 +78,8 @@ namespace TauCeti.Perfectoid.IsIntegralPerfectoid
 variable {p : ℕ} [hp : Fact p.Prime] {A B : Type*} [CommRing A] [CommRing B]
   [IsIntegralPerfectoid p A] [IsIntegralPerfectoid p B]
 
-/-- Glueing an integral perfectoid ring `A` to an integral perfectoid ring `B` along the reduced
-quotient `A ⧸ √I` gives an integral perfectoid ring when `p ∈ √I`. -/
+/-- Glueing an integral perfectoid ring {lean}`A` to an integral perfectoid ring {lean}`B` along the
+reduced quotient $`A / \sqrt{I}` gives an integral perfectoid ring when $`p \in \sqrt{I}`. -/
 theorem pullback_quotient_radical {I : Ideal A} (hpI : (p : A) ∈ I.radical)
     (g : B →+* A ⧸ I.radical) : IsIntegralPerfectoid p ((Ideal.Quotient.mk I.radical).pullback g) :=
   have : IsIntegralPerfectoid p (A ⧸ I.radical) := isIntegralPerfectoid_quotient_radical_of_mem hpI
@@ -80,10 +89,11 @@ theorem pullback_quotient_radical {I : Ideal A} (hpI : (p : A) ∈ I.radical)
 
 variable {ϖ : A}
 
-/-- In an integral perfectoid ring `A` that is `ϖ`-adically complete with `ϖ ^ p ∣ p`, the sum
-`√(ϖ) + A[ϖ^∞]` of the radical of `ϖ` and the `ϖ`-power torsion is a radical ideal. Equivalently
-(`comap_radical_span_singleton_mk_torsion'_powers`), it is the preimage of `√(ϖ)` from the
-`ϖ`-torsion-free quotient `A ⧸ A[ϖ^∞]`. -/
+/-- In an integral perfectoid ring {lean}`A` that is {lean}`ϖ`-adically complete with
+$`\varpi^p \mid p`, the sum $`\sqrt{\varpi} + A[\varpi^{\infty}]` of the radical of {lean}`ϖ` and
+the {lean}`ϖ`-power torsion is a radical ideal. Equivalently
+({forward}`comap_radical_span_singleton_mk_torsion'_powers`), it is the preimage of $`\sqrt{\varpi}`
+from the {lean}`ϖ`-torsion-free quotient $`A / A[\varpi^{\infty}]`. -/
 theorem isRadical_radical_sup_torsion'_powers (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] :
     ((span {ϖ}).radical ⊔ Submodule.torsion' A A (Submonoid.powers ϖ)).IsRadical := by
@@ -101,9 +111,11 @@ theorem isRadical_radical_sup_torsion'_powers (hϖ : ϖ ^ p ∣ (p : A))
   rw [← sub_add_cancel y v]
   exact Submodule.add_mem_sup hyv (Submodule.mem_torsionBy_self_iff.mpr hv)
 
-/-- In an integral perfectoid ring `A` that is `ϖ`-adically complete with `ϖ ^ p ∣ p`, the preimage
-of `√(ϖ)` under the quotient map `A → A ⧸ A[ϖ^∞]` is `√(ϖ) + A[ϖ^∞]`. Thus the reduced special fibre
-`(A ⧸ A[ϖ^∞]) ⧸ √(ϖ)` of the `ϖ`-torsion-free quotient is `A ⧸ (√(ϖ) + A[ϖ^∞])`. -/
+/-- In an integral perfectoid ring {lean}`A` that is {lean}`ϖ`-adically complete with
+$`\varpi^p \mid p`, the preimage of $`\sqrt{\varpi}` under the quotient map
+$`A \to A / A[\varpi^{\infty}]` is $`\sqrt{\varpi} + A[\varpi^{\infty}]`. Thus the reduced special
+fibre $`(A / A[\varpi^{\infty}]) / \sqrt{\varpi}` of the {lean}`ϖ`-torsion-free quotient is
+$`A / (\sqrt{\varpi} + A[\varpi^{\infty}])`. -/
 theorem comap_radical_span_singleton_mk_torsion'_powers (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] :
     (span {Ideal.Quotient.mk (Submodule.torsion' A A (Submonoid.powers ϖ)) ϖ}).radical.comap
@@ -119,12 +131,13 @@ theorem comap_radical_span_singleton_mk_torsion'_powers (hϖ : ϖ ^ p ∣ (p : A
     (isRadical_radical_sup_torsion'_powers hϖ)
 
 variable (p) in
-/-- **The torsion-free decomposition of an integral perfectoid ring** (Česnavičius–Scholze,
-*Purity for flat cohomology*, §2.1.3). Let `A` be integral perfectoid and `ϖ`-adically complete
-with `ϖ ^ p ∣ p`, and let `A_tf = A ⧸ A[ϖ^∞]` be its `ϖ`-torsion-free quotient. Then
-`a ↦ ([a], [a])` identifies `A` with the fibre product `A_tf ×_{A_tf ⧸ √(ϖ)} A ⧸ √(ϖ)` of the
-`ϖ`-torsion-free quotient and the reduced special fibre `(A ⧸ ϖ)_red`, over the reduced special
-fibre `(A_tf ⧸ ϖ)_red` of `A_tf`. -/
+/-- *The torsion-free decomposition of an integral perfectoid ring* (Česnavičius–Scholze, _Purity
+for flat cohomology_, §2.1.3). Let {lean}`A` be integral perfectoid and {lean}`ϖ`-adically complete
+with $`\varpi^p \mid p`, and let $`A_{\mathrm{tf}} = A / A[\varpi^{\infty}]` be its
+{lean}`ϖ`-torsion-free quotient. Then $`a \mapsto ([a], [a])` identifies {lean}`A` with the fibre
+product $`A_{\mathrm{tf}} \times_{A_{\mathrm{tf}} / \sqrt{\varpi}} A / \sqrt{\varpi}` of the
+{lean}`ϖ`-torsion-free quotient and the reduced special fibre $`(A / \varpi)_{\mathrm{red}}`, over
+the reduced special fibre $`(A_{\mathrm{tf}} / \varpi)_{\mathrm{red}}` of $`A_{\mathrm{tf}}`. -/
 noncomputable def quotientTorsion'PullbackEquiv (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] :
     A ≃+* (Ideal.Quotient.mk
@@ -142,8 +155,8 @@ noncomputable def quotientTorsion'PullbackEquiv (hϖ : ϖ ^ p ∣ (p : A))
         ((comap_radical_span_singleton_mk_torsion'_powers hϖ).le hx)
       exact ⟨r, hr, Ideal.Quotient.eq.mpr (by rw [sub_add_cancel_left]; exact neg_mem hw)⟩)
 
-/-- The class in `A ⧸ A[ϖ^∞]` of the preimage of a point of the fibre product under
-`quotientTorsion'PullbackEquiv` is its first coordinate. -/
+/-- The class in $`A / A[\varpi^{\infty}]` of the preimage of a point of the fibre product under
+{name}`quotientTorsion'PullbackEquiv` is its first coordinate. -/
 @[simp]
 theorem mk_quotientTorsion'PullbackEquiv_symm_torsion' (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] (x) :
@@ -152,8 +165,8 @@ theorem mk_quotientTorsion'PullbackEquiv_symm_torsion' (hϖ : ϖ ^ p ∣ (p : A)
       (x : (A ⧸ Submodule.torsion' A A (Submonoid.powers ϖ)) × (A ⧸ (span {ϖ}).radical)).1 :=
   RingHom.apply_quotientPullbackEquiv_symm _ _ x
 
-/-- The class in `A ⧸ √(ϖ)` of the preimage of a point of the fibre product under
-`quotientTorsion'PullbackEquiv` is its second coordinate. -/
+/-- The class in $`A / \sqrt{\varpi}` of the preimage of a point of the fibre product under
+{name}`quotientTorsion'PullbackEquiv` is its second coordinate. -/
 @[simp]
 theorem mk_quotientTorsion'PullbackEquiv_symm_radical (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] (x) :
@@ -161,7 +174,8 @@ theorem mk_quotientTorsion'PullbackEquiv_symm_radical (hϖ : ϖ ^ p ∣ (p : A))
       (x : (A ⧸ Submodule.torsion' A A (Submonoid.powers ϖ)) × (A ⧸ (span {ϖ}).radical)).2 :=
   RingHom.mk_quotientPullbackEquiv_symm _ _ x
 
-/-- `quotientTorsion'PullbackEquiv` sends `a` to its classes in `A ⧸ A[ϖ^∞]` and `A ⧸ √(ϖ)`. -/
+/-- {name}`quotientTorsion'PullbackEquiv` sends {lean}`a` to its classes in
+$`A / A[\varpi^{\infty}]` and $`A / \sqrt{\varpi}`. -/
 @[simp]
 theorem coe_quotientTorsion'PullbackEquiv_apply (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] (a : A) :

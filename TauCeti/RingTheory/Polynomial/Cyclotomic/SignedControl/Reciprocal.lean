@@ -10,12 +10,14 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.SignedControl.Basic
 import TauCeti.Algebra.Polynomial.Reverse
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Reflect
 
+set_option doc.verso true
+
 /-!
 # Signed control polynomials in reciprocal coordinates
 
 Inverting a tower generator preserves each signed control ideal integrally. The plus control
 polynomial is reciprocal, while the minus polynomial is anti-reciprocal because it contains
-the factor `X - 1`. Evaluating at a unit and its inverse therefore changes either control
+the factor $`X - 1`. Evaluating at a unit and its inverse therefore changes either control
 element by an explicit unit. No inversion of the residue characteristic is needed.
 
 This gives the ideal comparisons needed when duality replaces the action of
@@ -25,7 +27,7 @@ coefficient rings.
 
 The signed factors follow A. Agboola and B. Howard, *Anticyclotomic Iwasawa theory of CM
 elliptic curves II*, Math. Res. Lett. 12 (2005), §5, pp.618–619. The proofs use cyclotomic
-palindromicity (`Polynomial.reverse_prod_cyclotomic`) and polynomial reversal.
+palindromicity ({name}`Polynomial.reverse_prod_cyclotomic`) and polynomial reversal.
 -/
 
 public section
@@ -34,7 +36,7 @@ namespace Polynomial
 
 variable {R S : Type*} [CommRing R] [CommRing S] {p : ℕ}
 
-/-- Any filtered product of `Φ_{p ^ k}` over `1 ≤ k ≤ n` is reciprocal when `p ≠ 1`. -/
+/-- Any filtered product of $`\Phi_{p^k}` over $`1 \le k \le n` is reciprocal when $`p \ne 1`. -/
 private theorem reverse_prod_filter_Icc_cyclotomic_pow (hp : p ≠ 1) (P : ℕ → Prop)
     [DecidablePred P] (n : ℕ) :
     (∏ k ∈ (Finset.Icc 1 n).filter P, cyclotomic (p ^ k) R).reverse =
@@ -42,8 +44,8 @@ private theorem reverse_prod_filter_Icc_cyclotomic_pow (hp : p ≠ 1) (P : ℕ �
   reverse_prod_cyclotomic _ _ fun k hk h ↦ hp <|
     (pow_eq_one_iff_left (by simp only [Finset.mem_filter, Finset.mem_Icc] at hk; omega)).mp h
 
-/-- The plus signed control polynomial is reciprocal. The condition `p ≠ 1` ensures that
-none of its cyclotomic factors is `X - 1`. -/
+/-- The plus signed control polynomial is reciprocal. The condition $`p \ne 1` ensures that
+none of its cyclotomic factors is $`X - 1`. -/
 @[simp]
 theorem reverse_signedControlPlus (hp : p ≠ 1) (n : ℕ) :
     (signedControlPlus R p n).reverse = signedControlPlus R p n := by

@@ -7,22 +7,26 @@ module
 
 public import Mathlib.Algebra.Polynomial.Degree.Operations
 public import Mathlib.LinearAlgebra.Projectivization.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Polynomials of bounded degree as points of projective space
 
-A polynomial `p` of degree at most `n` is determined by its coefficient vector
-`(p.coeff 0, …, p.coeff n) : Fin (n + 1) → R`, which is nonzero when `p` is
-(`Polynomial.coeff_fin_ne_zero`). Over a division ring this vector spans a point of
-`ℙⁿ = ℙ K (Fin (n + 1) → K)`, and two such polynomials span the same point exactly when they differ
-by a nonzero scalar; the nontrivial direction is `Polynomial.exists_eq_C_mul_of_mk_eq`.
+A polynomial $`p` of degree at most $`n` is determined by its coefficient vector
+$`(\operatorname{coeff}(p, 0), \ldots, \operatorname{coeff}(p, n)) : \operatorname{Fin}(n + 1) \to R`,
+which is nonzero when $`p` is ({forward}`Polynomial.coeff_fin_ne_zero`). Over a division ring this
+vector spans a point of $`\mathbb{P}^n = \mathbb{P}(K, \operatorname{Fin}(n + 1) \to K)`, and two
+such polynomials span the same point exactly when they differ by a nonzero scalar; the nontrivial
+direction is {forward}`Polynomial.exists_eq_C_mul_of_mk_eq`.
 
 ## Main declarations
 
-* `Polynomial.coeff_fin_ne_zero`: the coefficient vector of a nonzero polynomial of degree at most
-  `n` is nonzero.
-* `Polynomial.exists_eq_C_mul_of_mk_eq`: two polynomials of degree at most `n` whose coefficient
-  vectors span the same point of `ℙⁿ` differ by a nonzero scalar.
+* {forward}`Polynomial.coeff_fin_ne_zero`: the coefficient vector of a nonzero polynomial of degree
+  at most $`n` is nonzero.
+* {forward}`Polynomial.exists_eq_C_mul_of_mk_eq`: two polynomials of degree at most $`n` whose
+  coefficient vectors span the same point of $`\mathbb{P}^n` differ by a nonzero scalar.
 -/
 
 public section
@@ -32,8 +36,8 @@ open scoped LinearAlgebra.Projectivization
 
 namespace Polynomial
 
-/-- The coefficient vector `(p.coeff 0, …, p.coeff n)` of a nonzero polynomial of degree at most
-`n` is nonzero: it contains the leading coefficient. -/
+/-- The coefficient vector $`(\operatorname{coeff}(p, 0), \ldots, \operatorname{coeff}(p, n))` of a
+nonzero polynomial of degree at most {lean}`n` is nonzero: it contains the leading coefficient. -/
 theorem coeff_fin_ne_zero {R : Type*} [Semiring R] {n : ℕ} {p : R[X]} (hp : p ≠ 0)
     (hn : p.natDegree ≤ n) :
     (fun k : Fin (n + 1) => p.coeff k) ≠ 0 := by
@@ -41,8 +45,8 @@ theorem coeff_fin_ne_zero {R : Type*} [Semiring R] {n : ℕ} {p : R[X]} (hp : p 
   have := congrFun h ⟨p.natDegree, Nat.lt_succ_of_le hn⟩
   exact hp (leadingCoeff_eq_zero.1 this)
 
-/-- Two polynomials of degree at most `n` whose coefficient vectors span the same point of `ℙⁿ`
-differ by a nonzero scalar. -/
+/-- Two polynomials of degree at most {lean}`n` whose coefficient vectors span the same point of
+$`\mathbb{P}^n` differ by a nonzero scalar. -/
 theorem exists_eq_C_mul_of_mk_eq {K : Type*} [DivisionRing K] {n : ℕ} {p q : K[X]}
     (hp : p.natDegree ≤ n) (hq : q.natDegree ≤ n) (hp₀ : (fun k : Fin (n + 1) => p.coeff k) ≠ 0)
     (hq₀ : (fun k : Fin (n + 1) => q.coeff k) ≠ 0)

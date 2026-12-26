@@ -6,59 +6,67 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Expansion
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Factorial series in the full cyclotomic completion
 
-For an arbitrary sequence of polynomials `b_n ∈ R[q]`, the factorial series `∑_{n ≥ 0} b_n P_n`,
-`P_n = (1 - q) ⋯ (1 - q ^ n)`, converges in the full cyclotomic completion
-`R[q]^{ℕ_{>0}} = CycloCompletion R {n | 0 < n}`, the classical Habiro ring of `R`. No growth
-condition on the coefficients is needed: every index divides `P_n` for all large `n`, so modulo any
-index only finitely many terms survive. Modulo `P_N` the sum is the finite sum `∑_{n < N} b_n P_n`.
+For an arbitrary sequence of polynomials $`b_n \in R[q]`, the factorial series
+$`\sum_{n \ge 0} b_n P_n`, $`P_n = (1 - q) \cdots (1 - q^n)`, converges in the full cyclotomic
+completion $`R[q]^{\mathbb{N}_{>0}}` =
+{forward_lean (ns := TauCeti)}`CycloCompletion R {n | 0 < n}`, the classical Habiro ring of $`R`. No
+growth condition on the coefficients is needed: every index divides $`P_n` for all large $`n`, so
+modulo any index only finitely many terms survive. Modulo $`P_N` the sum is the finite sum
+$`\sum_{n < N} b_n P_n`.
 
 Every element is the factorial series of its normalized factorial digits, but unrestricted
-coefficient sequences are not unique: `(1 - q) P_0 - P_1 = 0`. Only for coefficients with
-`deg b_n ≤ n` are the coefficients the digits of the sum.
+coefficient sequences are not unique: $`(1 - q) P_0 - P_1 = 0`. Only for coefficients with
+$`\deg b_n \le n` are the coefficients the digits of the sum.
 
-Multiplication is computed on digits. Modulo `P_{n + 1}` a product of factorial series is the
-product of the truncations `∑_{m ≤ n} a_m P_m` and `∑_{m ≤ n} b_m P_m`, so its `n`th digit is the
-`n`th digit of that product of polynomials, the normalized digit product
-`TauCeti.factorialDigitMul`. Normalization carries only to higher digits, and the coefficients
+Multiplication is computed on digits. Modulo $`P_{n + 1}` a product of factorial series is the
+product of the truncations $`\sum_{m \le n} a_m P_m` and $`\sum_{m \le n} b_m P_m`, so its $`n`th
+digit is the $`n`th digit of that product of polynomials, the normalized digit product
+{name}`TauCeti.factorialDigitMul`. Normalization carries only to higher digits, and the coefficients
 need not satisfy the degree bound.
 
-The standard example is Kontsevich's element `F = ∑_{n ≥ 0} P_n`, all of whose normalized
+The standard example is Kontsevich's element $`F = \sum_{n \ge 0} P_n`, all of whose normalized
 factorial digits are one.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.factorialSeries b`: the factorial series `∑_{n ≥ 0} b_n P_n`.
-* `TauCeti.CycloCompletion.kontsevich R`: Kontsevich's element `F = ∑_{n ≥ 0} P_n`.
+* {forward}`TauCeti.CycloCompletion.factorialSeries` applied to $`b`: the factorial series
+  $`\sum_{n \ge 0} b_n P_n`.
+* {forward}`TauCeti.CycloCompletion.kontsevich` applied to $`R`: Kontsevich's element
+  $`F = \sum_{n \ge 0} P_n`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.summable_of_forall_mem_span_factorialPoly`: a family whose members
-  lie in `(P_{m_a})` with `m_a → ∞` is summable.
-* `TauCeti.CycloCompletion.hasSum_factorialSeries`: the series is unconditionally summable, with
-  sum `factorialSeries b`.
-* `TauCeti.CycloCompletion.proj_factorialIndex_factorialSeries`: modulo `P_N` the sum is
-  `∑_{n < N} b_n P_n`, and `TauCeti.CycloCompletion.eq_factorialSeries_iff` characterizes the sum
-  by these residues.
-* `TauCeti.CycloCompletion.factorialSeries_add`, `TauCeti.CycloCompletion.factorialSeries_smul`,
-  `TauCeti.CycloCompletion.fromPoly_mul_factorialSeries`,
-  `TauCeti.CycloCompletion.map_factorialSeries`: additivity, scalar and polynomial multiplication,
-  and coefficient change.
-* `TauCeti.CycloCompletion.factorialDigit_factorialSeries`,
-  `TauCeti.CycloCompletion.factorialSeries_factorialDigit`: a series with `deg a_n ≤ n` has digits
-  `a_n`; every element is the series of its digits.
-* `TauCeti.CycloCompletion.factorialDigit_factorialSeries_mul_factorialSeries`: the digits of a
-  product of factorial series are the normalized digit product of their coefficients.
-* `TauCeti.CycloCompletion.factorialDigit_kontsevich`: every digit of `F` is one.
+* {forward}`TauCeti.CycloCompletion.summable_of_forall_mem_span_factorialPoly`: a family whose
+  members lie in $`(P_{m_a})` with $`m_a \to \infty` is summable.
+* {forward}`TauCeti.CycloCompletion.hasSum_factorialSeries`: the series is unconditionally summable,
+  with sum {forward}`TauCeti.CycloCompletion.factorialSeries` applied to $`b`.
+* {forward}`TauCeti.CycloCompletion.proj_factorialIndex_factorialSeries`: modulo $`P_N` the sum is
+  $`\sum_{n < N} b_n P_n`, and {forward}`TauCeti.CycloCompletion.eq_factorialSeries_iff`
+  characterizes the sum by these residues.
+* {forward}`TauCeti.CycloCompletion.factorialSeries_add`,
+  {forward}`TauCeti.CycloCompletion.factorialSeries_smul`,
+  {forward}`TauCeti.CycloCompletion.fromPoly_mul_factorialSeries`,
+  {forward}`TauCeti.CycloCompletion.map_factorialSeries`: additivity, scalar and polynomial
+  multiplication, and coefficient change.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_factorialSeries`,
+  {forward}`TauCeti.CycloCompletion.factorialSeries_factorialDigit`: a series with $`\deg a_n \le n`
+  has digits $`a_n`; every element is the series of its digits.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_factorialSeries_mul_factorialSeries`: the digits
+  of a product of factorial series are the normalized digit product of their coefficients.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_kontsevich`: every digit of $`F` is one.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §1.
-* K. Habiro, *Cyclotomic completions of polynomial rings*, arXiv:math/0209324v1, §1, (2).
+* K. Habiro, _Cyclotomic completions of polynomial rings_, arXiv:math/0209324v1, §1, (2).
 -/
 
 public section
@@ -74,9 +82,9 @@ namespace CycloCompletion
 
 open PolyFamilyLimit
 
-/-- A family in the full completion whose member `x_a` is a multiple of `P_{m_a}`, where
-`m_a → ∞` along the cofinite filter, is summable: modulo each index only finitely many of its
-members are nonzero. -/
+/-- A family in the full completion whose member $`x_a` is a multiple of $`P_{m_a}`, where
+$`m_a \to \infty` along the cofinite filter, is summable: modulo each index only finitely many of
+its members are nonzero. -/
 theorem summable_of_forall_mem_span_factorialPoly {α : Type*}
     {x : α → CycloCompletion R {n | 0 < n}} {m : α → ℕ} (hm : Tendsto m cofinite atTop)
     (hx : ∀ a, x a ∈ Ideal.span {fromPoly R {n | 0 < n} (factorialPoly R (m a))}) :
@@ -87,35 +95,35 @@ theorem summable_of_forall_mem_span_factorialPoly {α : Type*}
   rw [← hc, map_mul, proj_fromPoly,
     AdjoinRoot.mk_eq_zero.mpr (ha.trans (factorialIndex_dvd_iff.mpr dvd_rfl)), mul_zero]
 
-/-- The factorial terms `b_n P_n` of any polynomial sequence are summable in the full completion:
+/-- The factorial terms $`b_n P_n` of any polynomial sequence are summable in the full completion:
 modulo each index only finitely many of them are nonzero. -/
 theorem summable_fromPoly_mul_factorialPoly (b : ℕ → R[X]) :
     Summable fun n ↦ fromPoly R {n | 0 < n} (b n * factorialPoly R n) :=
   summable_of_forall_mem_span_factorialPoly (m := id) (Nat.cofinite_eq_atTop ▸ tendsto_id)
     fun n ↦ Ideal.mem_span_singleton'.mpr ⟨fromPoly R _ (b n), (map_mul _ _ _).symm⟩
 
-/-- The factorial series `∑_{n ≥ 0} b_n P_n` of an arbitrary polynomial sequence `b`, in the full
-cyclotomic completion. -/
+/-- The factorial series $`\sum_{n \ge 0} b_n P_n` of an arbitrary polynomial sequence {lean}`b`, in
+the full cyclotomic completion. -/
 noncomputable def factorialSeries (b : ℕ → R[X]) : CycloCompletion R {n | 0 < n} :=
   ∑' n, fromPoly R {n | 0 < n} (b n * factorialPoly R n)
 
-/-- The factorial series is the sum of the factorial terms `b_n P_n`. -/
+/-- The factorial series is the sum of the factorial terms $`b_n P_n`. -/
 theorem factorialSeries_def (b : ℕ → R[X]) :
     factorialSeries b = ∑' n, fromPoly R {n | 0 < n} (b n * factorialPoly R n) :=
   (rfl)
 
-/-- The factorial terms `b_n P_n` sum to the factorial series. -/
+/-- The factorial terms $`b_n P_n` sum to the factorial series. -/
 theorem hasSum_factorialSeries (b : ℕ → R[X]) :
     HasSum (fun n ↦ fromPoly R {n | 0 < n} (b n * factorialPoly R n)) (factorialSeries b) :=
   (summable_fromPoly_mul_factorialPoly b).hasSum
 
-/-- The polynomial partial sums `∑_{n < N} b_n P_n` converge to the factorial series. -/
+/-- The polynomial partial sums $`\sum_{n < N} b_n P_n` converge to the factorial series. -/
 theorem tendsto_fromPoly_sum_factorialSeries (b : ℕ → R[X]) :
     Tendsto (fun N ↦ fromPoly R {n | 0 < n} (∑ n ∈ range N, b n * factorialPoly R n)) atTop
       (𝓝 (factorialSeries b)) := by
   simpa only [map_sum] using (hasSum_factorialSeries b).tendsto_sum_nat
 
-/-- Modulo each index, the partial sums `∑_{n < N} b_n P_n` eventually agree with the factorial
+/-- Modulo each index, the partial sums $`\sum_{n < N} b_n P_n` eventually agree with the factorial
 series. -/
 theorem eventually_mk_sum_eq_proj_factorialSeries (b : ℕ → R[X]) (f : cycloIndex R {n | 0 < n}) :
     ∀ᶠ N in atTop, AdjoinRoot.mk (f : R[X]) (∑ n ∈ range N, b n * factorialPoly R n) =
@@ -124,8 +132,8 @@ theorem eventually_mk_sum_eq_proj_factorialSeries (b : ℕ → R[X]) (f : cycloI
   filter_upwards [(hasBasis_nhds_zero R _).tendsto_right_iff.mp h f trivial] with N hN
   rwa [SetLike.mem_coe, RingHom.mem_ker, RingHom.coe_coe, map_sub, proj_fromPoly, sub_eq_zero] at hN
 
-/-- **Finite projections of a factorial series.** Modulo `P_N`, the factorial series
-`∑_{n ≥ 0} b_n P_n` is the finite sum `∑_{n < N} b_n P_n`. -/
+/-- *Finite projections of a factorial series.* Modulo $`P_N`, the factorial series
+$`\sum_{n \ge 0} b_n P_n` is the finite sum $`\sum_{n < N} b_n P_n`. -/
 @[simp]
 theorem proj_factorialIndex_factorialSeries (b : ℕ → R[X]) (N : ℕ) :
     proj (factorialIndex R N) (factorialSeries b) =
@@ -136,8 +144,8 @@ theorem proj_factorialIndex_factorialSeries (b : ℕ → R[X]) (N : ℕ) :
   exact AdjoinRoot.mk_eq_zero.mpr
     (factorialIndex_dvd_iff.mpr (factorialPoly_dvd_sum_Ico_mul_factorialPoly b N M))
 
-/-- An element of the full completion is the factorial series `∑_{n ≥ 0} b_n P_n` exactly when it
-agrees with `∑_{n < N} b_n P_n` modulo every `P_N`. -/
+/-- An element of the full completion is the factorial series $`\sum_{n \ge 0} b_n P_n` exactly when
+it agrees with $`\sum_{n < N} b_n P_n` modulo every $`P_N`. -/
 theorem eq_factorialSeries_iff {x : CycloCompletion R {n | 0 < n}} {b : ℕ → R[X]} :
     x = factorialSeries b ↔ ∀ N, proj (factorialIndex R N) x =
       AdjoinRoot.mk _ (∑ n ∈ range N, b n * factorialPoly R n) := by
@@ -145,7 +153,7 @@ theorem eq_factorialSeries_iff {x : CycloCompletion R {n | 0 < n}} {b : ℕ → 
   exact ext_factorialIndex fun N ↦ by rw [h, proj_factorialIndex_factorialSeries]
 
 /-- A factorial series with finitely many nonzero coefficients is the polynomial
-`∑_{n < N} b_n P_n`. -/
+$`\sum_{n < N} b_n P_n`. -/
 theorem factorialSeries_eq_fromPoly_sum {b : ℕ → R[X]} {N : ℕ} (hb : ∀ n, N ≤ n → b n = 0) :
     factorialSeries b = fromPoly R {n | 0 < n} (∑ n ∈ range N, b n * factorialPoly R n) := by
   rw [factorialSeries, map_sum,
@@ -196,9 +204,9 @@ theorem map_factorialSeries (φ : R →+* R') (b : ℕ → R[X]) :
     fun n ↦ ?_).tsum_eq.symm
   simp [map_fromPoly, map_factorialPoly]
 
-/-- **Digits of a bounded-degree factorial series.** For coefficients with `deg a_n ≤ n`, the
-normalized factorial digits of the factorial series `∑_{n ≥ 0} a_n P_n` are the coefficients
-`a_n`. -/
+/-- *Digits of a bounded-degree factorial series.* For coefficients with $`\deg a_n \le n`, the
+normalized factorial digits of the factorial series $`\sum_{n \ge 0} a_n P_n` are the coefficients
+$`a_n`. -/
 theorem factorialDigit_factorialSeries {a : ℕ → R[X]} (ha : ∀ n, (a n).degree ≤ n) :
     (factorialSeries a).factorialDigit = a :=
   factorialDigit_eq_of_eventually ha fun _ ↦ eventually_mk_sum_eq_proj_factorialSeries a _
@@ -210,10 +218,10 @@ theorem factorialSeries_factorialDigit (x : CycloCompletion R {n | 0 < n}) :
     factorialSeries x.factorialDigit = x :=
   (eq_factorialSeries_iff.mpr (proj_factorialIndex x)).symm
 
-/-- **Digits of a product of factorial series.** The digits of the product of the factorial
-series with coefficients `a` and `b` are the digit product of `a` and `b`, whether or not these
-satisfy the degree bound: modulo `P_{n + 1}` the product is that of the truncations
-`∑_{m ≤ n} a_m P_m` and `∑_{m ≤ n} b_m P_m`. -/
+/-- *Digits of a product of factorial series.* The digits of the product of the factorial series
+with coefficients {lean}`a` and {lean}`b` are the digit product of {lean}`a` and {lean}`b`, whether
+or not these satisfy the degree bound: modulo $`P_{n + 1}` the product is that of the truncations
+$`\sum_{m \le n} a_m P_m` and $`\sum_{m \le n} b_m P_m`. -/
 theorem factorialDigit_factorialSeries_mul_factorialSeries (a b : ℕ → R[X]) (n : ℕ) :
     (factorialSeries a * factorialSeries b).factorialDigit n = factorialDigitMul a b n := by
   rw [factorialDigitMul_eq_of_lt a b n.lt_add_one]
@@ -225,7 +233,7 @@ section Kontsevich
 
 variable (R)
 
-/-- Kontsevich's element `F = ∑_{n ≥ 0} P_n = ∑_{n ≥ 0} (q; q)_n` of the full cyclotomic
+/-- Kontsevich's element $`F = \sum_{n \ge 0} P_n = \sum_{n \ge 0} (q; q)_n` of the full cyclotomic
 completion: the factorial series all of whose coefficients are one. -/
 noncomputable def kontsevich : CycloCompletion R {n | 0 < n} :=
   factorialSeries fun _ ↦ 1
@@ -234,7 +242,7 @@ noncomputable def kontsevich : CycloCompletion R {n | 0 < n} :=
 theorem kontsevich_def : kontsevich R = factorialSeries fun _ ↦ 1 :=
   (rfl)
 
-/-- Every normalized factorial digit of Kontsevich's element `F = ∑_{n ≥ 0} P_n` is one. -/
+/-- Every normalized factorial digit of Kontsevich's element $`F = \sum_{n \ge 0} P_n` is one. -/
 @[simp]
 theorem factorialDigit_kontsevich (n : ℕ) : (kontsevich R).factorialDigit n = 1 := by
   rw [kontsevich_def,

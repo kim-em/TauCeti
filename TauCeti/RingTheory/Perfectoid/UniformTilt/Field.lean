@@ -11,44 +11,56 @@ public import TauCeti.RingTheory.Perfectoid.PseudoUniformizerRoots.Existence
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Basic
 import Mathlib.Algebra.CharP.Algebra
 import TauCeti.Topology.Algebra.Valued.NormedValued
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tilt of a perfectoid field
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm in which `p` is
-topologically nilpotent, and let `K♭ = uniformTilt p K` be its tilt. Then `K♭` is a field: an
-element `x` vanishes as soon as its zeroth coordinate `x♯ = x⁽⁰⁾` does, and it is a unit as soon
-as `x♯` is. Moreover `|x|♭ := ‖x♯‖` is an absolute value on `K♭`. It is multiplicative because
-the coordinates are, and it is ultrametric by the limit formula
-`(x + y)♯ = lim_{m → ∞} (x⁽ᵐ⁾ + y⁽ᵐ⁾) ^ p ^ m`, since `‖x⁽ᵐ⁾‖ ^ p ^ m = ‖x♯‖`.
+Let $`K` be a complete nontrivially normed field with an ultrametric norm in which $`p` is
+topologically nilpotent, and let $`K^\flat = \operatorname{uniformTilt}(p, K)` be its tilt. Then
+$`K^\flat` is a field: an element $`x` vanishes as soon as its zeroth coordinate
+$`x^\sharp = x^{(0)}` does, and it is a unit as soon as $`x^\sharp` is. Moreover
+$`|x|^\flat := \|x^\sharp\|` is an absolute value on $`K^\flat`. It is multiplicative because the
+coordinates are, and it is ultrametric by the limit formula
+$`(x + y)^\sharp = \lim_{m \to \infty} (x^{(m)} + y^{(m)})^{p^m}`, since
+$`\|x^{(m)}\|^{p^m} = \|x^\sharp\|`.
 
-The normed field `tiltField p K` is `K♭` with this absolute value, Mathlib's `WithAbs` construction.
-Its norm topology is the inverse-limit topology of `K♭`, because `‖x⁽ⁿ⁾‖ = ‖x♯‖ ^ (1 / p ^ n)`, so
-it is complete. When `K` is a perfectoid field, a pseudouniformiser `ϖ♭` with compatible roots
-gives an element of `tiltField p K` of norm `‖ϖ‖ ∈ (0, 1)`, so `tiltField p K` is a nontrivially
-normed field. It is perfect of characteristic `p`, hence a perfectoid field.
+The normed field {forward}`TauCeti.Perfectoid.tiltField` applied to $`p` and $`K` is $`K^\flat` with
+this absolute value, Mathlib's {name}`WithAbs` construction. Its norm topology is the inverse-limit
+topology of $`K^\flat`, because $`\|x^{(n)}\| = \|x^\sharp\|^{1 / p^n}`, so it is complete. When
+$`K` is a perfectoid field, a pseudouniformiser $`\varpi^\flat` with compatible roots gives an
+element of {forward}`TauCeti.Perfectoid.tiltField` applied to $`p` and $`K` of norm
+$`\|\varpi\| \in (0, 1)`, so {forward}`TauCeti.Perfectoid.tiltField` applied to $`p` and $`K` is a
+nontrivially normed field. It is perfect of characteristic $`p`, hence a perfectoid field.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.uniformTilt.instField`: the tilt of a field is a field.
-* `TauCeti.Perfectoid.uniformTilt.sharpAbsoluteValue p K`: the absolute value `x ↦ ‖x♯‖`.
-* `TauCeti.Perfectoid.tiltField p K`: the tilt `K♭` as a normed field.
+* {forward}`TauCeti.Perfectoid.uniformTilt.instField`: the tilt of a field is a field.
+* {forward}`TauCeti.Perfectoid.uniformTilt.sharpAbsoluteValue` applied to $`p` and $`K`: the
+  absolute value $`x \mapsto \|x^\sharp\|`.
+* {forward}`TauCeti.Perfectoid.tiltField` applied to $`p` and $`K`: the tilt $`K^\flat` as a normed
+  field.
 
 ## Main results
 
-* `TauCeti.Perfectoid.uniformTilt.norm_coeff_zero_add_le`: `‖(x + y)♯‖ ≤ max ‖x♯‖ ‖y♯‖`.
-* `TauCeti.Perfectoid.tiltField.mem_integer_iff`: the valuation ring `𝒪[K♭]` is the closed unit
-  ball of `tiltField p K`.
-* `TauCeti.Perfectoid.tiltField.isHomeomorph_equiv`: the norm topology of `tiltField p K` is the
-  inverse-limit topology of `uniformTilt p K`.
-* `TauCeti.Perfectoid.tiltField.instIsPerfectoidField`: the tilt of a perfectoid field is a
+* {forward}`TauCeti.Perfectoid.uniformTilt.norm_coeff_zero_add_le`:
+  $`\|(x + y)^\sharp\| \le \max(\|x^\sharp\|, \|y^\sharp\|)`.
+* {forward}`TauCeti.Perfectoid.tiltField.mem_integer_iff`: the valuation ring
+  $`\mathcal{O}[K^\flat]` is the closed unit ball of {forward}`TauCeti.Perfectoid.tiltField` applied
+  to $`p` and $`K`.
+* {forward}`TauCeti.Perfectoid.tiltField.isHomeomorph_equiv`: the norm topology of
+  {forward}`TauCeti.Perfectoid.tiltField` applied to $`p` and $`K` is the inverse-limit topology of
+  $`\operatorname{uniformTilt}(p, K)`.
+* {forward}`TauCeti.Perfectoid.tiltField.instIsPerfectoidField`: the tilt of a perfectoid field is a
   perfectoid field.
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, Lemma 3.4.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1.
+* P. Scholze, _Perfectoid spaces_, Lemma 3.4.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1.
 -/
 
 public section
@@ -69,7 +81,7 @@ variable {K : Type*} [Field K] [UniformSpace K] [IsUniformAddGroup K] [IsTopolog
   [Fact (IsTopologicallyNilpotent (p : K))]
 
 variable (p K) in
-/-- **The tilt of a field is a field**: a nonzero `x` has `x♯ ≠ 0`, hence is a unit. -/
+/-- *The tilt of a field is a field*: a nonzero $`x` has $`x^\sharp \ne 0`, hence is a unit. -/
 theorem isField : IsField (uniformTilt p K) where
   exists_pair_ne := exists_pair_ne _
   mul_comm := mul_comm
@@ -87,14 +99,15 @@ section Normed
 variable {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K] [CompleteSpace K]
   [Fact (IsTopologicallyNilpotent (p : K))]
 
-/-- The norm of the `n`-th coordinate is the `p ^ n`-th root of the norm of the zeroth. -/
+/-- The norm of the {lean}`n`-th coordinate is the $`p^n`-th root of the norm of the zeroth. -/
 theorem norm_coeff_pow (x : uniformTilt p K) (n : ℕ) :
     ‖coeff p K n x‖ ^ p ^ n = ‖coeff p K 0 x‖ := by
   rw [← norm_pow, ← coeff_pow_p_pow x 0 n, zero_add]
 
-/-- **The norm of the zeroth coordinate is ultrametric**: `‖(x + y)♯‖ ≤ max ‖x♯‖ ‖y♯‖`. The
-zeroth coordinate is the limit of `(x⁽ᵐ⁾ + y⁽ᵐ⁾) ^ p ^ m`, whose norm is at most
-`max ‖x⁽ᵐ⁾‖ ‖y⁽ᵐ⁾‖ ^ p ^ m = max ‖x♯‖ ‖y♯‖`. -/
+/-- *The norm of the zeroth coordinate is ultrametric*:
+$`\|(x + y)^\sharp\| \le \max(\|x^\sharp\|, \|y^\sharp\|)`. The zeroth coordinate is the limit of
+$`(x^{(m)} + y^{(m)})^{p^m}`, whose norm is at most
+$`\max(\|x^{(m)}\|, \|y^{(m)}\|)^{p^m} = \max(\|x^\sharp\|, \|y^\sharp\|)`. -/
 theorem norm_coeff_zero_add_le (x y : uniformTilt p K) :
     ‖coeff p K 0 (x + y)‖ ≤ max ‖coeff p K 0 x‖ ‖coeff p K 0 y‖ := by
   refine le_of_tendsto' ((continuous_norm.tendsto _).comp (coeff_add x y 0)) fun m ↦ ?_
@@ -106,7 +119,7 @@ theorem norm_coeff_zero_add_le (x y : uniformTilt p K) :
         rw [max_pow_of_nonneg (norm_nonneg _) (norm_nonneg _), norm_coeff_pow, norm_coeff_pow]
 
 variable (p K) in
-/-- The absolute value `|x|♭ = ‖x♯‖` on the tilt of a complete ultrametric field. -/
+/-- The absolute value $`|x|^\flat = \|x^\sharp\|` on the tilt of a complete ultrametric field. -/
 noncomputable def sharpAbsoluteValue : AbsoluteValue (uniformTilt p K) ℝ where
   toFun x := ‖coeff p K 0 x‖
   map_mul' x y := by rw [map_mul, norm_mul]
@@ -115,7 +128,7 @@ noncomputable def sharpAbsoluteValue : AbsoluteValue (uniformTilt p K) ℝ where
   add_le' x y := (norm_coeff_zero_add_le x y).trans
     (max_le_add_of_nonneg (norm_nonneg _) (norm_nonneg _))
 
-/-- The absolute value `sharpAbsoluteValue p K` is the norm of the zeroth coordinate. -/
+/-- The absolute value {lean}`sharpAbsoluteValue p K` is the norm of the zeroth coordinate. -/
 @[simp]
 theorem sharpAbsoluteValue_apply (x : uniformTilt p K) :
     sharpAbsoluteValue p K x = ‖coeff p K 0 x‖ := (rfl)
@@ -131,9 +144,10 @@ section General
 variable (p : ℕ) [Fact p.Prime] (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
   [CompleteSpace K] [Fact (IsTopologicallyNilpotent (p : K))]
 
-/-- The tilt `K♭ = uniformTilt p K` of a complete ultrametric field `K`, as the normed field with
-norm `‖x‖ = ‖x♯‖`. Mathlib's `WithAbs.equiv` identifies it with `uniformTilt p K` as a ring, and
-`tiltField.isHomeomorph_equiv` as a topological space. -/
+/-- The tilt $`K^\flat = \operatorname{uniformTilt}(p, K)` of a complete ultrametric field
+{lean}`K`, as the normed field with norm $`\|x\| = \|x^\sharp\|`. Mathlib's {name}`WithAbs.equiv`
+identifies it with {lean}`uniformTilt p K` as a ring, and {forward}`tiltField.isHomeomorph_equiv` as
+a topological space. -/
 abbrev tiltField : Type _ := WithAbs (sharpAbsoluteValue p K)
 
 namespace tiltField
@@ -143,27 +157,28 @@ variable {p K}
 /-- The norm of the tilt is the norm of the zeroth coordinate. -/
 theorem norm_def (x : tiltField p K) : ‖x‖ = ‖coeff p K 0 (WithAbs.equiv _ x)‖ := (rfl)
 
-/-- The norm of an element of the tilt, viewed in `tiltField p K`, is the norm of its zeroth
+/-- The norm of an element of the tilt, viewed in {lean}`tiltField p K`, is the norm of its zeroth
 coordinate. -/
 @[simp]
 theorem norm_toAbs (x : uniformTilt p K) :
     ‖WithAbs.toAbs (sharpAbsoluteValue p K) x‖ = ‖coeff p K 0 x‖ := (rfl)
 
 variable (p K) in
-/-- **The norm of the tilt is ultrametric.** -/
+/-- *The norm of the tilt is ultrametric.* -/
 instance instIsUltrametricDist : IsUltrametricDist (tiltField p K) :=
   -- `sharpAbsoluteValue p K x` is `‖coeff p K 0 x‖` by definition.
   IsNonarchimedean.isUltrametricDist_withAbs fun x y ↦ norm_coeff_zero_add_le x y
 
-/-- **Membership in the valuation ring of the tilt** is the bound `‖x‖ ≤ 1`. Mathlib's
-`Valued.integer.mem_iff` needs a nontrivially normed field, which `tiltField p K` need not be. -/
+/-- *Membership in the valuation ring of the tilt* is the bound $`\|x\| \le 1`. Mathlib's
+{name (scope := "Mathlib.Topology.Algebra.Valued.LocallyCompact")}`Valued.integer.mem_iff` needs a
+nontrivially normed field, which {lean}`tiltField p K` need not be. -/
 theorem mem_integer_iff {x : tiltField p K} : x ∈ 𝒪[tiltField p K] ↔ ‖x‖ ≤ 1 := by
   simp [Valuation.mem_integer_iff, ← NNReal.coe_le_coe]
 
 variable (p K) in
-/-- **The norm topology of the tilt is its inverse-limit topology**: a sequence tends to zero in
+/-- *The norm topology of the tilt is its inverse-limit topology*: a sequence tends to zero in
 norm exactly when its zeroth coordinates do, and then all coordinates do since
-`‖x⁽ⁿ⁾‖ ^ p ^ n = ‖x♯‖`. -/
+$`\|x^{(n)}\|^{p^n} = \|x^\sharp\|`. -/
 theorem isHomeomorph_equiv : IsHomeomorph (WithAbs.equiv (sharpAbsoluteValue p K)) := by
   set e := WithAbs.equiv (sharpAbsoluteValue p K)
   -- both maps are additive, so continuity at zero suffices
@@ -186,18 +201,18 @@ theorem isHomeomorph_equiv : IsHomeomorph (WithAbs.equiv (sharpAbsoluteValue p K
   exact (Homeomorph.mk e.toEquiv h₁ h₂).isHomeomorph
 
 variable (p K) in
-/-- **The tilt is complete**, its norm topology being the complete inverse-limit topology. -/
+/-- *The tilt is complete*, its norm topology being the complete inverse-limit topology. -/
 instance instCompleteSpace : CompleteSpace (tiltField p K) :=
   (completeSpace_congr (e := (WithAbs.equiv (sharpAbsoluteValue p K)).toEquiv)
     (AddMonoidHom.isUniformEmbedding_of_isEmbedding (f := WithAbs.equiv (sharpAbsoluteValue p K))
       (isHomeomorph_equiv p K).isEmbedding)).mpr inferInstance
 
-/-- **The tilt has characteristic `p`.** -/
+/-- *The tilt has characteristic {lean}`p`.* -/
 instance instCharP : CharP (tiltField p K) p :=
   charP_of_injective_ringHom (f := (WithAbs.equiv (sharpAbsoluteValue p K)).symm.toRingHom)
     (WithAbs.equiv _).symm.injective p
 
-/-- **The tilt is perfect.** -/
+/-- *The tilt is perfect.* -/
 instance instPerfectRing : PerfectRing (tiltField p K) p :=
   PerfectRing.ofSurjective _ p fun y ↦
     ⟨WithAbs.toAbs _ ((frobeniusEquiv (uniformTilt p K) p).symm (WithAbs.ofAbs y)), by
@@ -212,8 +227,8 @@ namespace tiltField
 variable {p : ℕ} [Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
   [CompleteSpace K] [IsPerfectoidField p K]
 
-/-- **The tilt of a perfectoid field is nontrivially normed**: a pseudouniformiser `ϖ♭` with
-compatible roots has norm `‖ϖ‖ ∈ (0, 1)`. -/
+/-- *The tilt of a perfectoid field is nontrivially normed*: a pseudouniformiser $`\varpi^\flat`
+with compatible roots has norm $`\|\varpi\| \in (0, 1)`. -/
 noncomputable instance instNontriviallyNormedField : NontriviallyNormedField (tiltField p K) :=
   NontriviallyNormedField.ofNormNeOne <| by
     obtain ⟨ϖ⟩ := PseudoUniformizerRoots.nonempty (p := p) (R := K)
@@ -224,8 +239,8 @@ noncomputable instance instNontriviallyNormedField : NontriviallyNormedField (ti
     · rw [norm_toAbs, coeff_mk]
       exact hϖ1.ne
 
-/-- **The tilt of a perfectoid field is a perfectoid field** of characteristic `p`, with norm
-`‖x‖ = ‖x♯‖` (Scholze, *Perfectoid spaces*, Lemma 3.4(iii)). -/
+/-- *The tilt of a perfectoid field is a perfectoid field* of characteristic {lean}`p`, with norm
+$`\|x\| = \|x^\sharp\|` (Scholze, _Perfectoid spaces_, Lemma 3.4(iii)). -/
 instance instIsPerfectoidField : IsPerfectoidField p (tiltField p K) :=
   isPerfectoidField_iff_perfectRing.mpr inferInstance
 

@@ -11,67 +11,82 @@ public import TauCeti.RingTheory.PicardGroup.Prod
 public import TauCeti.Topology.LocallyConstant.ClopenRingHom
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.Topology.LocallyConstant.CharFn
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Locally constant powers of Picard classes
 
-Let `R` be a commutative ring and `H(R) = LocallyConstant (Spec R) ℤ` the ring of locally
-constant integer functions on its prime spectrum. A Picard class `L` can be raised to a power
-`f ∈ H(R)`: since `Spec R` is compact, `f` takes finitely many values `n`, on clopen fibres
-`f⁻¹{n}`, and `L ^ f` is the class which is `L ^ n` on the fibre `f⁻¹{n}`. These locally constant
-exponents are needed because the rank of a finite projective module is a locally constant
-function rather than an integer, and the determinant of a product of `K₀`-classes involves the
-determinants of the factors raised to the ranks of the others.
+Let $`R` be a commutative ring and
+$`H(R) = \operatorname{LocallyConstant}(\operatorname{Spec} R, \mathbb{Z})` the ring of locally
+constant integer functions on its prime spectrum. A Picard class $`L` can be raised to a power
+$`f \in H(R)`: since $`\operatorname{Spec} R` is compact, $`f` takes finitely many values $`n`, on
+clopen fibres $`f^{-1}\{n\}`, and $`L^f` is the class which is $`L^n` on the fibre $`f^{-1}\{n\}`.
+These locally constant exponents are needed because the rank of a finite projective module is a
+locally constant function rather than an integer, and the determinant of a product of $`K_0`-classes
+involves the determinants of the factors raised to the ranks of the others.
 
-The construction glues classes along clopen subsets. For an idempotent `e` of `R`, the Picard
-group splits as `Pic R ≃* Pic (R ⧸ (1 - e)) × Pic (R ⧸ (e))`, the restrictions to the clopen
-basic open set `U = D(e) = {p | e ∉ p}` and to its complement. The class
-`CommRing.Pic.mulIndicator he L` is `L` on `U` and trivial on the complement, like
-`Set.mulIndicator`. It is characterised by its base changes: along a ring map `ψ` with `ψ e = 1`
-it becomes the base change of `L`, and along one with `ψ e = 0` it becomes trivial. The
-endomorphisms `mulIndicator` of the additive group `Additive (Pic R)` form a homomorphism of
-Boolean algebras from the clopen subsets of `Spec R` to the idempotent endomorphisms, so
-`LocallyConstant.ringHomOfClopens` extends them to a ring homomorphism
-`H(R) →+* Module.End ℤ (Additive (Pic R))`. This makes the additive Picard group an
-`H(R)`-module. The power `L ^ f` is `f • Additive.ofMul L`, and the exponent laws
-`L ^ (f + g) = L ^ f L ^ g`, `L ^ (f g) = (L ^ g) ^ f`, `L ^ 0 = 1`, `L ^ 1 = L`,
-`(L M) ^ f = L ^ f M ^ f` and `(L⁻¹) ^ f = (L ^ f)⁻¹` are the module axioms. On constant
-functions the action is the usual power.
+The construction glues classes along clopen subsets. For an idempotent $`e` of $`R`, the Picard
+group splits as
+$`\operatorname{Pic} R \simeq_{*} \operatorname{Pic}(R / (1 - e)) \times \operatorname{Pic}(R / (e))`,
+the restrictions to the clopen basic open set $`U = D(e) = \{p \mid e \notin p\}` and to its
+complement. The class {forward}`CommRing.Pic.mulIndicator` applied to $`he` and $`L` is $`L` on $`U`
+and trivial on the complement, like {name}`Set.mulIndicator`. It is characterised by its base
+changes: along a ring map $`\psi` with $`\psi e = 1` it becomes the base change of $`L`, and along
+one with $`\psi e = 0` it becomes trivial. The endomorphisms
+{forward (full := CommRing.Pic.mulIndicator)}`mulIndicator` of the additive group
+$`\operatorname{Additive}(\operatorname{Pic} R)` form a homomorphism of Boolean algebras from the
+clopen subsets of $`\operatorname{Spec} R` to the idempotent endomorphisms, so
+{name}`LocallyConstant.ringHomOfClopens` extends them to a ring homomorphism
+$`H(R) \to \operatorname{End}_{\mathbb{Z}}(\operatorname{Additive}(\operatorname{Pic} R))`.
+This makes the additive Picard group an $`H(R)`-module. The power $`L^f` is the action of $`f` on
+$`\operatorname{ofMul}(L)`, and the exponent laws $`L^{f + g} = L^f L^g`,
+$`L^{f g} = (L^g)^f`, $`L^0 = 1`, $`L^1 = L`, $`(L M)^f = L^f M^f` and $`(L^{-1})^f = (L^f)^{-1}`
+are the module axioms. On constant functions the action is the usual power.
 
 ## Main definitions
 
-* `CommRing.Pic.mulIndicator`: for an idempotent `e`, the endomorphism of `Pic R` sending `L` to
-  the class which is `L` on `D(e)` and trivial on its complement.
-* `CommRing.Pic.locallyConstantToEnd`: the ring homomorphism `H(R) →+* Module.End ℤ (Additive
-  (Pic R))` sending the characteristic function `χ_U` of a clopen set to `mulIndicator`.
-* `CommRing.Pic.instModuleLocallyConstantAdditive`: the resulting `H(R)`-module structure on the
-  additive Picard group.
+* {forward}`CommRing.Pic.mulIndicator`: for an idempotent $`e`, the endomorphism of
+  $`\operatorname{Pic} R` sending $`L` to the class which is $`L` on $`D(e)` and trivial on its
+  complement.
+* {forward}`CommRing.Pic.locallyConstantToEnd`: the ring homomorphism
+  $`H(R) \to \operatorname{End}_{\mathbb{Z}}(\operatorname{Additive}(\operatorname{Pic} R))`
+  sending the characteristic function $`\chi_U` of a clopen set
+  to {forward (full := CommRing.Pic.mulIndicator)}`mulIndicator`.
+* {forward}`CommRing.Pic.instModuleLocallyConstantAdditive`: the resulting $`H(R)`-module structure
+  on the additive Picard group.
 
 ## Main results
 
-* `CommRing.Pic.mapRingHom_mulIndicator_of_map_eq_one`,
-  `CommRing.Pic.mapRingHom_mulIndicator_of_map_eq_zero`: the base changes of `mulIndicator he L`
-  along ring maps sending `e` to `1` and to `0`.
-* `CommRing.Pic.mapRingHom_mulIndicator`: `mulIndicator` commutes with arbitrary base change.
-* `CommRing.Pic.mulIndicator_isIdempotentElem_one_apply`,
-  `CommRing.Pic.mulIndicator_isIdempotentElem_zero_apply`, `CommRing.Pic.mulIndicator_mulIndicator`
-  and `CommRing.Pic.mulIndicator_mul_mulIndicator_one_sub`: the Boolean algebra identities.
-* `CommRing.Pic.charFn_smul`, `CommRing.Pic.charFn_isIdempotentElemEquivClopens_smul`: the
-  characteristic function of a clopen set `U` acts by `mulIndicator` of the idempotent of `U`.
-* `CommRing.Pic.smul_ofMul_eq_prod`: `L ^ f` is the product of the classes `L ^ n` placed on the
-  fibres `f⁻¹{n}`.
-* `CommRing.Pic.mapRingHom_smul`: base change along `ψ : R →+* S` sends `L ^ f` to
-  `ψ(L) ^ (f ∘ Spec ψ)`; in particular `L ^ f` restricts to the same construction on a clopen
-  subset.
-* `CommRing.Pic.mapRingHom_smul_of_forall_eq`: if `f` is constantly `n` on the image of
-  `Spec S → Spec R`, the base change of `L ^ f` to `S` is the `n`-th power of the base change of
-  `L`.
+* {forward}`CommRing.Pic.mapRingHom_mulIndicator_of_map_eq_one`,
+  {forward}`CommRing.Pic.mapRingHom_mulIndicator_of_map_eq_zero`: the base changes of
+  {forward}`CommRing.Pic.mulIndicator` applied to $`he` and $`L` along ring maps sending $`e` to
+  $`1` and to $`0`.
+* {forward}`CommRing.Pic.mapRingHom_mulIndicator`:
+  {forward (full := CommRing.Pic.mulIndicator)}`mulIndicator` commutes with arbitrary base change.
+* {forward}`CommRing.Pic.mulIndicator_isIdempotentElem_one_apply`,
+  {forward}`CommRing.Pic.mulIndicator_isIdempotentElem_zero_apply`,
+  {forward}`CommRing.Pic.mulIndicator_mulIndicator` and
+  {forward}`CommRing.Pic.mulIndicator_mul_mulIndicator_one_sub`: the Boolean algebra identities.
+* {forward}`CommRing.Pic.charFn_smul`,
+  {forward}`CommRing.Pic.charFn_isIdempotentElemEquivClopens_smul`: the characteristic function of a
+  clopen set $`U` acts by {forward (full := CommRing.Pic.mulIndicator)}`mulIndicator` of the
+  idempotent of $`U`.
+* {forward}`CommRing.Pic.smul_ofMul_eq_prod`: $`L^f` is the product of the classes $`L^n` placed on
+  the fibres $`f^{-1}\{n\}`.
+* {forward}`CommRing.Pic.mapRingHom_smul`: base change along a ring homomorphism $`\psi` from $`R`
+  to $`S` sends $`L^f` to $`\psi(L)^{f \circ \operatorname{Spec} \psi}`; in particular $`L^f`
+  restricts to the same construction on a clopen subset.
+* {forward}`CommRing.Pic.mapRingHom_smul_of_forall_eq`: if $`f` is constantly $`n` on the image of
+  $`\operatorname{Spec} S \to \operatorname{Spec} R`, the base change of $`L^f` to $`S` is the
+  $`n`-th power of the base change of $`L`.
 
 ## References
 
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-theory*, Graduate Studies in
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-theory_, Graduate Studies in
   Mathematics 145, AMS, 2013, Chapter I, Section 3 (Picard groups and the determinant of a
-  projective module of nonconstant rank) and Chapter II, Section 2 (the ring `H₀(R)` of locally
+  projective module of nonconstant rank) and Chapter II, Section 2 (the ring $`H_0(R)` of locally
   constant ranks).
 -/
 
@@ -89,22 +104,25 @@ variable {R : Type u} [CommRing R] {e : R}
 
 /-! ### Extending a Picard class by the trivial class off a clopen set -/
 
-/-- For an idempotent `e` of `R`, the class `mulIndicator he L` is `L` on the clopen set `D(e)`
-of `Spec R` and the trivial class on its complement: under the splitting
-`Pic R ≃* Pic (R ⧸ (1 - e)) × Pic (R ⧸ (e))` it corresponds to `(L|_{D(e)}, 1)`. Like
-`Set.mulIndicator`, it keeps a value on a set and replaces it by `1` elsewhere. -/
+/-- For an idempotent {lean}`e` of {lean}`R`, the class {forward}`CommRing.Pic.mulIndicator` applied
+to $`he` and $`L` is $`L` on the clopen set $`D(e)` of $`\operatorname{Spec} R` and the trivial
+class on its complement: under the splitting
+$`\operatorname{Pic} R \simeq_{*} \operatorname{Pic}(R / (1 - e)) \times \operatorname{Pic}(R / (e))`
+it corresponds to $`(L|_{D(e)}, 1)`. Like {name}`Set.mulIndicator`, it keeps a value on a set and
+replaces it by $`1` elsewhere. -/
 noncomputable def mulIndicator (he : IsIdempotentElem e) : Pic R →* Pic R :=
   (prodEquivOfIsIdempotentElem he).symm.toMonoidHom.comp <| (MonoidHom.inl _ _).comp <|
     (MonoidHom.fst _ _).comp (prodEquivOfIsIdempotentElem he).toMonoidHom
 
-/-- Under the splitting `Pic R ≃* Pic (R ⧸ (1 - e)) × Pic (R ⧸ (e))`, the class
-`mulIndicator he L` is `(L|_{D(e)}, 1)`. -/
+/-- Under the splitting
+$`\operatorname{Pic} R \simeq_{*} \operatorname{Pic}(R / (1 - e)) \times \operatorname{Pic}(R / (e))`,
+the class {lean}`mulIndicator he L` is $`(L|_{D(e)}, 1)`. -/
 theorem prodEquivOfIsIdempotentElem_mulIndicator (he : IsIdempotentElem e) (L : Pic R) :
     prodEquivOfIsIdempotentElem he (mulIndicator he L) =
       (mapAlgebra R (R ⧸ Ideal.span {1 - e}) L, 1) := by
   simp [mulIndicator]
 
-/-- `mulIndicator he` only depends on the idempotent `e`. -/
+/-- {lean}`mulIndicator he` only depends on the idempotent {lean}`e`. -/
 theorem mulIndicator_congr {f : R} (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
     (h : e = f) : mulIndicator he = mulIndicator hf := by
   subst h
@@ -114,8 +132,8 @@ section Semiring
 
 variable {S : Type v} [CommSemiring S]
 
-/-- Along a ring map `ψ` with `ψ e = 1`, that is, whose spectrum lands in `D(e)`, the class
-`mulIndicator he L` has the same base change as `L`. -/
+/-- Along a ring map {lean}`ψ` with {lean}`ψ e = 1`, that is, whose spectrum lands in $`D(e)`, the
+class {lean}`mulIndicator he L` has the same base change as {lean}`L`. -/
 theorem mapRingHom_mulIndicator_of_map_eq_one (he : IsIdempotentElem e) {ψ : R →+* S}
     (h : ψ e = 1) (L : Pic R) : mapRingHom ψ (mulIndicator he L) = mapRingHom ψ L := by
   have h₁ : ψ (1 - e) = 0 := by
@@ -128,8 +146,8 @@ theorem mapRingHom_mulIndicator_of_map_eq_one (he : IsIdempotentElem e) {ψ : R 
   congr 1
   simpa using congr_arg Prod.fst (prodEquivOfIsIdempotentElem_mulIndicator he L)
 
-/-- Along a ring map `ψ` with `ψ e = 0`, that is, whose spectrum lands in the complement of
-`D(e)`, the class `mulIndicator he L` becomes trivial. -/
+/-- Along a ring map {lean}`ψ` with {lean}`ψ e = 0`, that is, whose spectrum lands in the complement
+of $`D(e)`, the class {lean}`mulIndicator he L` becomes trivial. -/
 theorem mapRingHom_mulIndicator_of_map_eq_zero (he : IsIdempotentElem e) {ψ : R →+* S}
     (h : ψ e = 0) (L : Pic R) : mapRingHom ψ (mulIndicator he L) = 1 := by
   have hker : ∀ a ∈ Ideal.span {e}, ψ a = 0 := fun a ha ↦ by
@@ -144,8 +162,9 @@ end Semiring
 
 variable {S : Type v} [CommRing S]
 
-/-- `mulIndicator` commutes with base change: along any ring map `ψ : R →+* S`, the base change
-of `mulIndicator he L` is `mulIndicator` of `ψ e` applied to the base change of `L`. -/
+/-- {name}`mulIndicator` commutes with base change: along any ring map {lean}`ψ : R →+* S`, the base
+change of {lean}`mulIndicator he L` is {name}`mulIndicator` of {lean}`ψ e` applied to the base
+change of {lean}`L`. -/
 @[simp]
 theorem mapRingHom_mulIndicator (he : IsIdempotentElem e) (ψ : R →+* S) (L : Pic R) :
     mapRingHom ψ (mulIndicator he L) = mulIndicator (he.map ψ) (mapRingHom ψ L) := by
@@ -158,22 +177,22 @@ theorem mapRingHom_mulIndicator (he : IsIdempotentElem e) (ψ : R →+* S) (L : 
         (mk_singleton_self (ψ e)),
       mapRingHom_mulIndicator_of_map_eq_zero _ (mk_singleton_self (ψ e))]
 
-/-- On the whole spectrum, `mulIndicator` is the identity. -/
+/-- On the whole spectrum, {name}`mulIndicator` is the identity. -/
 @[simp]
 theorem mulIndicator_isIdempotentElem_one_apply (L : Pic R) :
     mulIndicator (.one : IsIdempotentElem (1 : R)) L = L := by
   simpa [mapRingHom_id_apply] using
     mapRingHom_mulIndicator_of_map_eq_one (ψ := RingHom.id R) .one (map_one _) L
 
-/-- On the empty clopen set, `mulIndicator` is trivial. -/
+/-- On the empty clopen set, {name}`mulIndicator` is trivial. -/
 @[simp]
 theorem mulIndicator_isIdempotentElem_zero_apply (L : Pic R) :
     mulIndicator (.zero : IsIdempotentElem (0 : R)) L = 1 := by
   simpa [mapRingHom_id_apply] using
     mapRingHom_mulIndicator_of_map_eq_zero (ψ := RingHom.id R) .zero (map_zero _) L
 
-/-- The composite of the indicators of `e` and `f` is the indicator of the product `e f`, whose
-clopen set `D(e f)` is the intersection of `D(e)` and `D(f)`. -/
+/-- The composite of the indicators of {lean}`e` and {lean}`f` is the indicator of the product
+{lean}`e * f`, whose clopen set $`D(e f)` is the intersection of $`D(e)` and $`D(f)`. -/
 theorem mulIndicator_mulIndicator {f : R} (he : IsIdempotentElem e) (hf : IsIdempotentElem f)
     (L : Pic R) : mulIndicator he (mulIndicator hf L) = mulIndicator (he.mul hf) L := by
   refine ext_of_isIdempotentElem he ?_ ?_
@@ -184,7 +203,7 @@ theorem mulIndicator_mulIndicator {f : R} (he : IsIdempotentElem e) (hf : IsIdem
   · rw [mapRingHom_mulIndicator_of_map_eq_zero _ (mk_singleton_self e),
       mapRingHom_mulIndicator_of_map_eq_zero _ (by simp [mk_singleton_self])]
 
-/-- The indicators of the complementary clopen sets `D(e)` and `D(1 - e)` multiply to the
+/-- The indicators of the complementary clopen sets $`D(e)` and $`D(1 - e)` multiply to the
 class itself. -/
 theorem mulIndicator_mul_mulIndicator_one_sub (he : IsIdempotentElem e) (L : Pic R) :
     mulIndicator he L * mulIndicator he.one_sub L = L := by
@@ -194,10 +213,10 @@ theorem mulIndicator_mul_mulIndicator_one_sub (he : IsIdempotentElem e) (L : Pic
   · rw [mapRingHom_mulIndicator_of_map_eq_zero _ (mk_singleton_self e),
       mapRingHom_mulIndicator_of_map_eq_one _ (by simp [mk_singleton_self]), one_mul]
 
-/-! ### The `H(R)`-module structure on the additive Picard group -/
+/-! ### The $`H(R)`-module structure on the additive Picard group -/
 
-/-- The indicator endomorphism of the additive Picard group attached to a clopen subset `U` of
-`Spec R`, through the idempotent `e_U` with `D(e_U) = U`. -/
+/-- The indicator endomorphism of the additive Picard group attached to a clopen subset {lean}`U` of
+$`\operatorname{Spec} R`, through the idempotent $`e_U` with $`D(e_U) = U`. -/
 private noncomputable def clopenEnd (U : Clopens (PrimeSpectrum R)) :
     Module.End ℤ (Additive (Pic R)) :=
   (mulIndicator (isIdempotentElemEquivClopens.symm U).prop).toAdditive.toIntLinearMap
@@ -230,29 +249,33 @@ private theorem clopenEnd_compl (U : Clopens (PrimeSpectrum R)) :
       (congr_arg Subtype.val (isIdempotentElemEquivClopens_symm_compl U)),
     mulIndicator_mul_mulIndicator_one_sub, ofMul_toMul]
 
-/-- The ring homomorphism `H(R) →+* Module.End ℤ (Additive (Pic R))` through which locally
-constant integer functions act on the additive Picard group: it sends the characteristic function
-of a clopen set `U` to `mulIndicator` of the idempotent `e_U` with `D(e_U) = U`. -/
+/-- The ring homomorphism
+$`H(R) \to \operatorname{End}_{\mathbb{Z}}(\operatorname{Additive}(\operatorname{Pic} R))`
+through which locally constant integer functions act on the additive Picard group: it sends
+the characteristic function of a clopen set $`U` to {name}`mulIndicator` of
+the idempotent $`e_U` with $`D(e_U) = U`. -/
 noncomputable def locallyConstantToEnd :
     LocallyConstant (PrimeSpectrum R) ℤ →+* Module.End ℤ (Additive (Pic R)) :=
   LocallyConstant.ringHomOfClopens clopenEnd_top clopenEnd_inf clopenEnd_compl
 
-/-- **Locally constant powers of Picard classes.** The additive Picard group of `R` is a module
-over the ring `H(R) = LocallyConstant (Spec R) ℤ`: the characteristic function of a clopen set `U`
-acts by `mulIndicator` of the idempotent of `U` (`CommRing.Pic.charFn_smul`), and `f` acts on
-`Additive.ofMul L` by placing `L ^ n` on each fibre `f⁻¹{n}` (`CommRing.Pic.smul_ofMul_eq_prod`).
-The locally constant power `L ^ f` is `f • Additive.ofMul L`. -/
+/-- *Locally constant powers of Picard classes.* The additive Picard group of {lean}`R` is a module
+over the ring $`H(R) = \operatorname{LocallyConstant}(\operatorname{Spec} R, \mathbb{Z})`: the
+characteristic function of a clopen set $`U` acts by {name}`mulIndicator` of the idempotent of $`U`
+({forward}`CommRing.Pic.charFn_smul`), and $`f` acts on {forward_lean}`Additive.ofMul L` by placing
+$`L^n` on each fibre $`f^{-1}\{n\}` ({forward}`CommRing.Pic.smul_ofMul_eq_prod`). The locally
+constant power $`L^f` is the action of $`f` on {forward_lean}`Additive.ofMul L`. -/
 noncomputable instance instModuleLocallyConstantAdditive :
     Module (LocallyConstant (PrimeSpectrum R) ℤ) (Additive (Pic R)) :=
   Module.compHom _ locallyConstantToEnd
 
-/-- `CommRing.Pic.locallyConstantToEnd f` is the action of `f` on the additive Picard group. -/
+/-- {lean}`CommRing.Pic.locallyConstantToEnd f` is the action of {lean}`f` on the additive Picard
+group. -/
 theorem locallyConstantToEnd_apply (f : LocallyConstant (PrimeSpectrum R) ℤ)
     (x : Additive (Pic R)) : locallyConstantToEnd f x = f • x :=
   rfl
 
-/-- The characteristic function of a clopen set `U` acts by `mulIndicator` of the idempotent
-`e_U` with `D(e_U) = U`. -/
+/-- The characteristic function of a clopen set {lean}`U` acts by {name}`mulIndicator` of the
+idempotent $`e_U` with $`D(e_U) = U`. -/
 @[simp]
 theorem charFn_smul (U : Clopens (PrimeSpectrum R)) (x : Additive (Pic R)) :
     LocallyConstant.charFn ℤ U.isClopen • x =
@@ -260,16 +283,16 @@ theorem charFn_smul (U : Clopens (PrimeSpectrum R)) (x : Additive (Pic R)) :
   rw [← locallyConstantToEnd_apply, locallyConstantToEnd, LocallyConstant.ringHomOfClopens_charFn,
     clopenEnd_apply]
 
-/-- The characteristic function of the clopen set `D(e)` of an idempotent `e` acts by
-`mulIndicator he`. -/
+/-- The characteristic function of the clopen set $`D(e)` of an idempotent {lean}`e` acts by
+{lean}`mulIndicator he`. -/
 theorem charFn_isIdempotentElemEquivClopens_smul (he : IsIdempotentElem e) (x : Additive (Pic R)) :
     LocallyConstant.charFn ℤ (isIdempotentElemEquivClopens ⟨e, he⟩).isClopen • x =
       .ofMul (mulIndicator he x.toMul) := by
   rw [charFn_smul, mulIndicator_congr _ he (by rw [OrderIso.symm_apply_apply])]
 
-/-- **Locally constant powers on fibres.** `L ^ f` is the product, over any finite set of integers
-containing the values of `f`, of the classes which are `L ^ n` on the fibre `f⁻¹{n}` and trivial
-elsewhere. -/
+/-- *Locally constant powers on fibres.* $`L^f` is the product, over any finite set of integers
+containing the values of {lean}`f`, of the classes which are $`L^n` on the fibre $`f^{-1}\{n\}` and
+trivial elsewhere. -/
 theorem smul_ofMul_eq_prod (f : LocallyConstant (PrimeSpectrum R) ℤ) {s : Finset ℤ}
     (hs : Set.range f ⊆ s) (L : Pic R) :
     f • Additive.ofMul L = .ofMul (∏ n ∈ s,
@@ -280,7 +303,7 @@ theorem smul_ofMul_eq_prod (f : LocallyConstant (PrimeSpectrum R) ℤ) {s : Fins
   refine Finset.sum_congr rfl fun n _ ↦ ?_
   rw [LinearMap.smul_apply, clopenEnd_apply, toMul_ofMul, map_zpow, ofMul_zpow]
 
-/-- Constant exponents act by the usual powers: `L ^ n` for the constant function `n`. -/
+/-- Constant exponents act by the usual powers: $`L^n` for the constant function {lean}`n`. -/
 @[simp]
 theorem const_smul_ofMul (n : ℤ) (L : Pic R) :
     LocallyConstant.const (PrimeSpectrum R) n • Additive.ofMul L = .ofMul (L ^ n) := by
@@ -290,9 +313,10 @@ theorem const_smul_ofMul (n : ℤ) (L : Pic R) :
       Int.cast_id, LocallyConstant.coe_const, Function.const_apply]
   rw [ofMul_zpow, ← Int.cast_smul_eq_zsmul (LocallyConstant (PrimeSpectrum R) ℤ), hn]
 
-/-- **Base change of locally constant powers.** Along a ring map `ψ : R →+* S`, the base change of
-`L ^ f` is `ψ(L) ^ (f ∘ Spec ψ)`. For the quotient `R → R ⧸ (1 - e)` by an idempotent this says
-that `L ^ f` restricts on the clopen set `D(e)` to the same construction there. -/
+/-- *Base change of locally constant powers.* Along a ring map {lean}`ψ : R →+* S`, the base change
+of $`L^f` is $`\psi(L)^{f \circ \operatorname{Spec} \psi}`. For the quotient $`R \to R / (1 - e)` by
+an idempotent this says that $`L^f` restricts on the clopen set $`D(e)` to the same construction
+there. -/
 theorem mapRingHom_smul (ψ : R →+* S) (f : LocallyConstant (PrimeSpectrum R) ℤ)
     (x : Additive (Pic R)) :
     (mapRingHom ψ).toAdditive (f • x) =
@@ -317,9 +341,10 @@ theorem mapRingHom_smul (ψ : R →+* S) (f : LocallyConstant (PrimeSpectrum R) 
     LocallyConstant.comapAddMonoidHom_apply, hV, charFn_isIdempotentElemEquivClopens_smul,
     MonoidHom.toAdditive_apply_apply, toMul_ofMul, mapRingHom_mulIndicator]
 
-/-- **Restriction to a fibre.** If `f` is constantly `n` on the image of `Spec S → Spec R`, for
-instance on the clopen set `D(e)` when `S = R ⧸ (1 - e)`, then the base change of `L ^ f` to `S`
-is the `n`-th power of the base change of `L`. -/
+/-- *Restriction to a fibre.* If {lean}`f` is constantly {lean}`n` on the image of
+$`\operatorname{Spec} S \to \operatorname{Spec} R`, for instance on the clopen set $`D(e)` when
+$`S = R / (1 - e)`, then the base change of $`L^f` to {lean}`S` is the {lean}`n`-th power of the
+base change of {lean}`L`. -/
 theorem mapRingHom_smul_of_forall_eq (ψ : R →+* S) {f : LocallyConstant (PrimeSpectrum R) ℤ}
     {n : ℤ} (hf : ∀ p : PrimeSpectrum S, f (comap ψ p) = n) (L : Pic R) :
     mapRingHom ψ (f • Additive.ofMul L).toMul = mapRingHom ψ L ^ n := by

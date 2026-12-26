@@ -9,23 +9,25 @@ public import TauCeti.Algebra.Homology.ModuleCat.DerivedCategory.LocalizedReduct
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.HabiroComplete
 import TauCeti.CategoryTheory.Linear.Endomorphism
 
+set_option doc.verso true
+
 /-!
 # Localized reductions detect isomorphisms of Habiro-complete objects
 
 In the tensor comparison for Habiro descent one only controls the reduction modulo
-`X ^ m - 1` after inverting `X ^ d - 1` for all proper divisors `d` of `m`. These tests
+$`X^m - 1` after inverting $`X^d - 1` for all proper divisors $`d` of $`m`. These tests
 still detect vanishing and isomorphisms among Habiro-complete objects.
 
-The test `DerivedCategory.HasZeroLocalizedReduction` asks that multiplication by
-`X ^ m - 1` become invertible after localization. By
-`DerivedCategory.hasZeroLocalizedReduction_iff`, this is equivalent to vanishing of
+The test {name}`DerivedCategory.HasZeroLocalizedReduction` asks that multiplication by
+$`X^m - 1` become invertible after localization. By
+{name}`DerivedCategory.hasZeroLocalizedReduction_iff`, this is equivalent to vanishing of
 the localized cohomology in every degree of any cone of that multiplication map.
 Induction on the order removes the localizations even without completeness.
 Completeness enters only to detect zero from the unlocalized tests.
 
 ## References
 
-* Ferdinand Wagner, *q-Hodge complexes over the Habiro ring*, arXiv:2510.04782v2,
+* Ferdinand Wagner, _q-Hodge complexes over the Habiro ring_, arXiv:2510.04782v2,
   Lemma 3.46 and Appendix B.
 -/
 
@@ -39,8 +41,8 @@ namespace TauCeti
 
 variable {R : Type u} [CommRing R]
 
-/-- The localized tests through the divisors of `m` suffice to invert `X ^ m - 1` on
-`M`, without any completeness or boundedness hypothesis. -/
+/-- The localized tests through the divisors of {lean}`m` suffice to invert $`X^m - 1` on
+{lean}`M`, without any completeness or boundedness hypothesis. -/
 theorem isIso_X_pow_sub_one_smul_of_hasZeroLocalizedReduction
     [Small.{v} R[X]] [HasDerivedCategory.{w} (ModuleCat.{v} R[X])]
     {M : DerivedCategory (ModuleCat.{v} R[X])} {m : ℕ}

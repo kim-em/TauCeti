@@ -11,6 +11,8 @@ import Mathlib.RingTheory.Ideal.IdempotentFG
 import Mathlib.RingTheory.Finiteness.Ideal
 import Mathlib.Tactic.LinearCombination
 
+set_option doc.verso true
+
 /-!
 # Idempotent ideals over an exact square
 
@@ -21,7 +23,7 @@ step in descending finite projectivity by Fitting ideals.
 
 ## References
 
-* K. S. Kedlaya, R. Liu, *Relative p-adic Hodge theory: foundations*, Astérisque 371 (2015),
+* K. S. Kedlaya, R. Liu, _Relative p-adic Hodge theory: foundations_, Astérisque 371 (2015),
   proof of Lemma 1.3.9(b).
 -/
 
@@ -41,7 +43,7 @@ def CoversMaximal : Prop :=
     (∃ p : Ideal R₁, p.IsPrime ∧ p.comap (algebraMap R R₁) = m) ∨
     (∃ p : Ideal R₂, p.IsPrime ∧ p.comap (algebraMap R R₂) = m)
 
-/-- Unfold `CoversMaximal`, to verify maximal-ideal covering for specific corner maps. -/
+/-- Unfold {name}`CoversMaximal`, to verify maximal-ideal covering for specific corner maps. -/
 theorem coversMaximal_iff : CoversMaximal R R₁ R₂ ↔
     ∀ m : Ideal R, m.IsMaximal →
       (∃ p : Ideal R₁, p.IsPrime ∧ p.comap (algebraMap R R₁) = m) ∨

@@ -8,6 +8,8 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 public import TauCeti.RingTheory.PowerSeries.Translation
 
+set_option doc.verso true
+
 /-!
 # Re-expansion at close cyclotomic roots
 
@@ -17,15 +19,15 @@ the second root is obtained by continuously translating the series at the first 
 In particular, evaluation at the second root is a convergent sum of Taylor coefficients at
 the first root, weighted by powers of the difference.
 
-The coordinate at the first root is `q - ζ`. Substituting
-`(q - ζ') + (ζ' - ζ)` expresses this coordinate at the second root and fixes the sign
+The coordinate at the first root is $`q - \zeta`. Substituting
+$`(q - \zeta') + (\zeta' - \zeta)` expresses this coordinate at the second root and fixes the sign
 of the translation.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), §1 and the proof of Proposition 3.1.
-* S. Garoufalidis, P. Scholze, C. Wheeler, and D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, and D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §1.3, equations (7)–(9).
 -/
 
@@ -44,8 +46,8 @@ variable {R B : Type*} [CommRing R] [CommRing B] [Algebra R B]
   (hζ : aeval ζ (cyclotomic m R) = 0) (hζ' : aeval ζ' (cyclotomic n R) = 0)
   (hclose : PowerSeries.HasEval (ζ' - ζ))
 
-/-- The Taylor expansion at `ζ'` is the convergent translate by `ζ' - ζ` of the
-expansion at `ζ`, with both expansions taken in the common coefficient algebra `B`. -/
+/-- The Taylor expansion at {lean}`ζ'` is the convergent translate by $`\zeta' - \zeta` of the
+expansion at {lean}`ζ`, with both expansions taken in the common coefficient algebra {lean}`B`. -/
 theorem taylorAt_reexpansion (x : CycloCompletion R S) :
     taylorAt hn ζ' hζ' x = PowerSeries.taylorAlgHom hclose (taylorAt hm ζ hζ x) := by
   refine congrFun ((denseRange_fromPoly R S).equalizer (continuous_taylorAt hn ζ' hζ')
@@ -55,7 +57,8 @@ theorem taylorAt_reexpansion (x : CycloCompletion R S) :
     sub_add_cancel]
 
 include hclose in
-/-- Every coefficient at `ζ'` is a convergent binomial sum of the coefficients at `ζ`. -/
+/-- Every coefficient at {lean}`ζ'` is a convergent binomial sum of the coefficients at {lean}`ζ`.
+-/
 theorem hasSum_coeff_taylorAt_reexpansion (x : CycloCompletion R S) (j : ℕ) :
     HasSum (fun i : ℕ ↦ ((i + j).choose j : B) *
       PowerSeries.coeff (i + j) (taylorAt hm ζ hζ x) * (ζ' - ζ) ^ i)
@@ -64,8 +67,8 @@ theorem hasSum_coeff_taylorAt_reexpansion (x : CycloCompletion R S) (j : ℕ) :
   exact PowerSeries.hasSum_coeff_taylorAlgHom hclose _ j
 
 include hclose in
-/-- Evaluation at `ζ'` is the sum of the Taylor series at `ζ` evaluated at
-the topologically nilpotent difference `ζ' - ζ`. -/
+/-- Evaluation at {lean}`ζ'` is the sum of the Taylor series at {lean}`ζ` evaluated at
+the topologically nilpotent difference $`\zeta' - \zeta`. -/
 theorem hasSum_evalRoot_reexpansion (x : CycloCompletion R S) :
     HasSum (fun i : ℕ ↦ PowerSeries.coeff i (taylorAt hm ζ hζ x) * (ζ' - ζ) ^ i)
       (evalRoot hn ζ' hζ' x) := by

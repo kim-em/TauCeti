@@ -10,6 +10,8 @@ import Mathlib.FieldTheory.IsAlgClosed.Basic
 import TauCeti.Analysis.Complex.Polynomial.Conjugation
 import TauCeti.Data.Multiset.Filter
 
+set_option doc.verso true
+
 /-!
 # Real factors selected by complex roots
 

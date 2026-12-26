@@ -9,55 +9,65 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Seri
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root values and Taylor coefficients of factorial series
 
-At a root `ζ` of `Φ_n`, the value and every Taylor coefficient of a factorial series `∑ b_m P_m`
-(`TauCeti.CycloCompletion.factorialSeries`) are finite computations. Whenever `Φ_n ^ k` divides
-`P_N`, the series agrees modulo `Φ_n ^ k` with its truncation `∑_{m < N} b_m P_m`. This holds once
-`n k ≤ N`, and in positive characteristic it can hold for smaller `N`: over `𝔽_2`, `Φ_2 = q + 1`
-divides `P_1 = 1 - q`. So:
+At a root $`\zeta` of $`\Phi_n`, the value and every Taylor coefficient of a factorial series
+$`\sum b_m P_m` ({name}`TauCeti.CycloCompletion.factorialSeries`) are finite computations. Whenever
+$`\Phi_n^k` divides $`P_N`, the series agrees modulo $`\Phi_n^k` with its truncation
+$`\sum_{m < N} b_m P_m`. This holds once $`n k \le N`, and in positive characteristic it can hold
+for smaller $`N`: over $`\mathbb{F}_2`, $`\Phi_2 = q + 1` divides $`P_1 = 1 - q`. So:
 
-* the value at `ζ` is `∑_{m < N} b_m(ζ) P_m(ζ)` whenever `Φ_n ∣ P_N`, for instance for every
-  `N ≥ n`, and in particular it is the finite sum `∑_{m < n} b_m(ζ) P_m(ζ)`;
-* the `k`th Taylor coefficient at `ζ` is that of the truncation at any `N` with
-  `Φ_n ^ (k + 1) ∣ P_N`, for instance at any `N ≥ n (k + 1)`: the terms with `m < n (k + 1)`
+* the value at $`\zeta` is $`\sum_{m < N} b_m(\zeta) P_m(\zeta)` whenever $`\Phi_n \mid P_N`, for
+  instance for every $`N \ge n`, and in particular it is the finite sum
+  $`\sum_{m < n} b_m(\zeta) P_m(\zeta)`;
+* the $`k`th Taylor coefficient at $`\zeta` is that of the truncation at any $`N` with
+  $`\Phi_n^{k + 1} \mid P_N`, for instance at any $`N \ge n (k + 1)`: the terms with $`m < n(k + 1)`
   suffice to compute it, and extending the truncation does not change it.
 
-The coefficients `b_m` are arbitrary polynomials: they need not be normalized digits. Kontsevich's
-element `F = ∑ P_n` takes the values `F(1) = 1` and `F(-1) = 3` in every ring.
+The coefficients $`b_m` are arbitrary polynomials: they need not be normalized digits. Kontsevich's
+element $`F = \sum P_n` takes the values $`F(1) = 1` and $`F(-1) = 3` in every ring.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.evalRoot_factorialSeries`: the value of a factorial series at a root of
-  `Φ_n` is the finite sum of its first `n` terms; `evalRoot_factorialSeries_of_dvd` allows any
-  truncation `N` with `Φ_n ∣ P_N`, and `evalRoot_factorialSeries_of_le` any `N ≥ n`.
-* `TauCeti.CycloCompletion.coeff_taylorAt_factorialSeries`,
-  `TauCeti.CycloCompletion.trunc_taylorAt_factorialSeries`: its Taylor coefficients and Taylor
-  truncations at a root of `Φ_n` are those of finite truncations, at the cutoffs `n (k + 1)` and
-  `n k`; the `_of_dvd` forms allow any truncation `N` with `Φ_n ^ (k + 1) ∣ P_N`, respectively
-  `Φ_n ^ k ∣ P_N`, and the `_of_le` forms any longer truncation.
-* `TauCeti.CycloCompletion.evalRoot_one_kontsevich`,
-  `TauCeti.CycloCompletion.evalRoot_neg_one_kontsevich`: `F(1) = 1` and `F(-1) = 3`.
-* `TauCeti.CycloCompletion.evalRoot_factorialSeries_eq_aeval`: if `Φ_n ∣ P_N` and
-  `∑_{m < N} b_m P_m = r + c Φ_n`, the value at a root of `Φ_n` is `r(ζ)`; and
-  `TauCeti.CycloCompletion.evalRoot_kontsevich_of_cyclotomic_three`,
-  `evalRoot_kontsevich_of_cyclotomic_four`, `evalRoot_kontsevich_of_cyclotomic_five`,
-  `evalRoot_kontsevich_of_cyclotomic_six`: the values of `F` at the roots of `Φ_3`, `Φ_4`, `Φ_5`
-  and `Φ_6`.
-* `TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`: the Taylor expansion of `F` at `1`
-  begins `1 - X + 2 X ^ 2 - 5 X ^ 3 + 15 X ^ 4`; and
-  `TauCeti.CycloCompletion.coeff_two_taylorAt_one_kontsevich`,
-  `coeff_three_taylorAt_one_kontsevich`, `coeff_four_taylorAt_one_kontsevich`: its coefficients
-  `2`, `-5` and `15` of `X ^ 2`, `X ^ 3` and `X ^ 4`.
+* {forward}`TauCeti.CycloCompletion.evalRoot_factorialSeries`: the value of a factorial series at a
+  root of $`\Phi_n` is the finite sum of its first $`n` terms;
+  {forward (full := TauCeti.CycloCompletion.evalRoot_factorialSeries_of_dvd)}`evalRoot_factorialSeries_of_dvd`
+  allows any truncation $`N` with $`\Phi_n \mid P_N`, and
+  {forward (full := TauCeti.CycloCompletion.evalRoot_factorialSeries_of_le)}`evalRoot_factorialSeries_of_le`
+  any $`N \ge n`.
+* {forward}`TauCeti.CycloCompletion.coeff_taylorAt_factorialSeries`,
+  {forward}`TauCeti.CycloCompletion.trunc_taylorAt_factorialSeries`: its Taylor coefficients and
+  Taylor truncations at a root of $`\Phi_n` are those of finite truncations, at the cutoffs
+  $`n(k + 1)` and $`n k`; the {lit}`_of_dvd` forms allow any truncation $`N` with
+  $`\Phi_n^{k + 1} \mid P_N`, respectively $`\Phi_n^k \mid P_N`, and the {lit}`_of_le` forms any
+  longer truncation.
+* {forward}`TauCeti.CycloCompletion.evalRoot_one_kontsevich`,
+  {forward}`TauCeti.CycloCompletion.evalRoot_neg_one_kontsevich`: $`F(1) = 1` and $`F(-1) = 3`.
+* {forward}`TauCeti.CycloCompletion.evalRoot_factorialSeries_eq_aeval`: if $`\Phi_n \mid P_N` and
+  $`\sum_{m < N} b_m P_m = r + c \Phi_n`, the value at a root of $`\Phi_n` is $`r(\zeta)`; and
+  {forward}`TauCeti.CycloCompletion.evalRoot_kontsevich_of_cyclotomic_three`,
+  {forward (full := TauCeti.CycloCompletion.evalRoot_kontsevich_of_cyclotomic_four)}`evalRoot_kontsevich_of_cyclotomic_four`,
+  {forward (full := TauCeti.CycloCompletion.evalRoot_kontsevich_of_cyclotomic_five)}`evalRoot_kontsevich_of_cyclotomic_five`,
+  {forward (full := TauCeti.CycloCompletion.evalRoot_kontsevich_of_cyclotomic_six)}`evalRoot_kontsevich_of_cyclotomic_six`:
+  the values of $`F` at the roots of $`\Phi_3`, $`\Phi_4`, $`\Phi_5` and $`\Phi_6`.
+* {forward}`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`: the Taylor expansion of $`F` at
+  $`1` begins $`1 - X + 2 X^2 - 5 X^3 + 15 X^4`; and
+  {forward}`TauCeti.CycloCompletion.coeff_two_taylorAt_one_kontsevich`,
+  {forward (full := TauCeti.CycloCompletion.coeff_three_taylorAt_one_kontsevich)}`coeff_three_taylorAt_one_kontsevich`,
+  {forward (full := TauCeti.CycloCompletion.coeff_four_taylorAt_one_kontsevich)}`coeff_four_taylorAt_one_kontsevich`:
+  its coefficients $`2`, $`-5` and $`15` of $`X^2`, $`X^3` and $`X^4`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §1.
-* D. Zagier, *Vassiliev invariants and a strange identity related to the Dedekind eta-function*,
-  Topology **40** (2001), 945–960, §2, (24) (the expansion of `F` at `1`) and §5 (the values of `F`
+* D. Zagier, _Vassiliev invariants and a strange identity related to the Dedekind eta-function_,
+  Topology *40* (2001), 945–960, §2, (24) (the expansion of $`F` at $`1`) and §5 (the values of $`F`
   at roots of unity).
 * The On-Line Encyclopedia of Integer Sequences, A022493 (the Fishburn numbers).
 -/
@@ -73,8 +83,10 @@ namespace CycloCompletion
 
 variable {R : Type*} [CommRing R] {n : ℕ} {B : Type*}
 
-/-- **Values of factorial series at roots.** At a root `ζ` of `Φ_n`, the factorial series
-`∑ b_m P_m` takes the value `∑_{m < N} b_m(ζ) P_m(ζ)` whenever `Φ_n` divides `P_N`. -/
+/-- *Values of factorial series at roots.* At a root {lean}`ζ` of $`\Phi_n`, the factorial series
+$`\sum b_m P_m` takes the value $`\sum_{m < N} b_m(\zeta) P_m(\zeta)` whenever $`\Phi_n` divides
+$`P_N`.
+-/
 theorem evalRoot_factorialSeries_of_dvd [Semiring B] [Algebra R B] (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {N : ℕ}
     (hN : cyclotomic n R ∣ factorialPoly R N) :
@@ -84,8 +96,8 @@ theorem evalRoot_factorialSeries_of_dvd [Semiring B] [Algebra R B] (hn : 0 < n) 
     (proj_factorialIndex_factorialSeries b N)]
   simp only [map_sum, map_mul]
 
-/-- At a root `ζ` of `Φ_n`, the factorial series `∑ b_m P_m` takes the value
-`∑_{m < N} b_m(ζ) P_m(ζ)` for every `N ≥ n`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the factorial series $`\sum b_m P_m` takes the value
+$`\sum_{m < N} b_m(\zeta) P_m(\zeta)` for every $`N \ge n`. -/
 theorem evalRoot_factorialSeries_of_le [Semiring B] [Algebra R B] (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {N : ℕ} (hN : n ≤ N) :
     evalRoot (S := {m | 0 < m}) hn ζ hζ (factorialSeries b) =
@@ -93,8 +105,8 @@ theorem evalRoot_factorialSeries_of_le [Semiring B] [Algebra R B] (hn : 0 < n) (
   evalRoot_factorialSeries_of_dvd hn ζ hζ b
     (pow_one (cyclotomic n R) ▸ cyclotomic_pow_dvd_factorialPoly (n.mul_one.trans_le hN))
 
-/-- At a root `ζ` of `Φ_n`, the factorial series `∑ b_m P_m` takes the value
-`∑_{m < n} b_m(ζ) P_m(ζ)`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the factorial series $`\sum b_m P_m` takes the value
+$`\sum_{m < n} b_m(\zeta) P_m(\zeta)`. -/
 @[simp]
 theorem evalRoot_factorialSeries [Semiring B] [Algebra R B] (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) :
@@ -102,9 +114,9 @@ theorem evalRoot_factorialSeries [Semiring B] [Algebra R B] (hn : 0 < n) (ζ : B
       ∑ m ∈ range n, aeval ζ (b m) * aeval ζ (factorialPoly R m) :=
   evalRoot_factorialSeries_of_le hn ζ hζ b le_rfl
 
-/-- **Values of factorial series from a polynomial identity.** At a root `ζ` of `Φ_n`, if
-`Φ_n ∣ P_N` and the truncation `∑_{m < N} b_m P_m` is `r` plus a multiple of `Φ_n`, then the
-factorial series `∑ b_m P_m` takes the value `r(ζ)`. -/
+/-- *Values of factorial series from a polynomial identity.* At a root {lean}`ζ` of $`\Phi_n`, if
+$`\Phi_n \mid P_N` and the truncation $`\sum_{m < N} b_m P_m` is {lean}`r` plus a multiple of
+$`\Phi_n`, then the factorial series $`\sum b_m P_m` takes the value $`r(\zeta)`. -/
 theorem evalRoot_factorialSeries_eq_aeval [Semiring B] [Algebra R B] (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {N : ℕ}
     (hN : cyclotomic n R ∣ factorialPoly R N) {r c : R[X]}
@@ -115,8 +127,8 @@ theorem evalRoot_factorialSeries_eq_aeval [Semiring B] [Algebra R B] (hn : 0 < n
   rw [h]
   simp only [map_add, map_mul, hζ, mul_zero, add_zero]
 
-/-- **Kontsevich's element at `1`.** `F(1) = 1` at the root `1` of `Φ_1`, in every ring: the sum
-has the single term `P_0 = 1`. -/
+/-- *Kontsevich's element at $`1`.* $`F(1) = 1` at the root $`1` of $`\Phi_1`, in every ring: the
+sum has the single term $`P_0 = 1`. -/
 theorem evalRoot_one_kontsevich [Semiring B] [Algebra R B] :
     evalRoot (S := {m | 0 < m}) (n := 1) (by simp) (1 : B) (by
       rw [← map_one (algebraMap R B), aeval_algebraMap_apply_eq_algebraMap_eval]
@@ -124,15 +136,15 @@ theorem evalRoot_one_kontsevich [Semiring B] [Algebra R B] :
   rw [kontsevich_def, evalRoot_factorialSeries]
   simp
 
-/-- **Kontsevich's element at `-1`.** `F(-1) = 3` at the root `-1` of `Φ_2`, in every ring:
-`P_0 + P_1 = 1 + (1 - q)` at `q = -1`. -/
+/-- *Kontsevich's element at $`-1`.* $`F(-1) = 3` at the root $`-1` of $`\Phi_2`, in every ring:
+$`P_0 + P_1 = 1 + (1 - q)` at $`q = -1`. -/
 theorem evalRoot_neg_one_kontsevich [Ring B] [Algebra R B] :
     evalRoot (S := {m | 0 < m}) (n := 2) (by simp) (-1 : B) (by simp) (kontsevich R) = 3 := by
   rw [kontsevich_def, evalRoot_factorialSeries]
   norm_num [sum_range_succ]
 
-/-- **Kontsevich's element at the roots of `Φ_3`.** `F(ζ) = 5 - ζ` at every root `ζ` of `Φ_3` in
-any `R`-algebra: `P_0 + P_1 + P_2 = 5 - q + (q - 2) Φ_3`. -/
+/-- *Kontsevich's element at the roots of $`\Phi_3`.* $`F(\zeta) = 5 - \zeta` at every root
+{lean}`ζ` of $`\Phi_3` in any {lean}`R`-algebra: $`P_0 + P_1 + P_2 = 5 - q + (q - 2) \Phi_3`. -/
 @[simp]
 theorem evalRoot_kontsevich_of_cyclotomic_three [Ring B] [Algebra R B] (ζ : B)
     (hζ : aeval ζ (cyclotomic 3 R) = 0) :
@@ -145,8 +157,9 @@ theorem evalRoot_kontsevich_of_cyclotomic_three [Ring B] [Algebra R B] (ζ : B)
     evalRoot_factorialSeries_eq_aeval (by simp) ζ hζ _ (cyclotomic_dvd_factorialPoly le_rfl) h]
   simp [map_ofNat]
 
-/-- **Kontsevich's element at the roots of `Φ_4`.** `F(ζ) = 8 - 3ζ` at every root `ζ` of `Φ_4` in
-any `R`-algebra: `P_0 + P_1 + P_2 + P_3 = 8 - 3q + (-q⁴ + q³ + 2q² - 4) Φ_4`. -/
+/-- *Kontsevich's element at the roots of $`\Phi_4`.* $`F(\zeta) = 8 - 3\zeta` at every root
+{lean}`ζ` of $`\Phi_4` in any {lean}`R`-algebra:
+$`P_0 + P_1 + P_2 + P_3 = 8 - 3q + (-q^4 + q^3 + 2q^2 - 4) \Phi_4`. -/
 @[simp]
 theorem evalRoot_kontsevich_of_cyclotomic_four [Ring B] [Algebra R B] (ζ : B)
     (hζ : aeval ζ (cyclotomic 4 R) = 0) :
@@ -160,8 +173,9 @@ theorem evalRoot_kontsevich_of_cyclotomic_four [Ring B] [Algebra R B] (ζ : B)
     evalRoot_factorialSeries_eq_aeval (by simp) ζ hζ _ (cyclotomic_dvd_factorialPoly le_rfl) h]
   simp [map_ofNat]
 
-/-- **Kontsevich's element at the roots of `Φ_5`.** `F(ζ) = 9 - 5ζ - 3ζ²` at every root `ζ` of
-`Φ_5` in any `R`-algebra: `P_0 + ⋯ + P_4 = 9 - 5q - 3q² + (q⁶ - 2q⁵ + q³ - q² + 5q - 4) Φ_5`. -/
+/-- *Kontsevich's element at the roots of $`\Phi_5`.* $`F(\zeta) = 9 - 5\zeta - 3\zeta^2` at every
+root {lean}`ζ` of $`\Phi_5` in any {lean}`R`-algebra:
+$`P_0 + \cdots + P_4 = 9 - 5q - 3q^2 + (q^6 - 2q^5 + q^3 - q^2 + 5q - 4) \Phi_5`. -/
 @[simp]
 theorem evalRoot_kontsevich_of_cyclotomic_five [Ring B] [Algebra R B] (ζ : B)
     (hζ : aeval ζ (cyclotomic 5 R) = 0) :
@@ -176,8 +190,9 @@ theorem evalRoot_kontsevich_of_cyclotomic_five [Ring B] [Algebra R B] (ζ : B)
     evalRoot_factorialSeries_eq_aeval (by simp) ζ hζ _ (cyclotomic_dvd_factorialPoly le_rfl) h]
   simp [map_ofNat]
 
-/-- **Kontsevich's element at the roots of `Φ_6`.** `F(ζ) = 17 - 13ζ` at every root `ζ` of `Φ_6` in
-any `R`-algebra: `P_0 + ⋯ + P_5` is `17 - 13q` modulo `Φ_6 = q² - q + 1`. -/
+/-- *Kontsevich's element at the roots of $`\Phi_6`.* $`F(\zeta) = 17 - 13\zeta` at every root
+{lean}`ζ` of $`\Phi_6` in any {lean}`R`-algebra: $`P_0 + \cdots + P_5` is $`17 - 13q` modulo
+$`\Phi_6 = q^2 - q + 1`. -/
 @[simp]
 theorem evalRoot_kontsevich_of_cyclotomic_six [Ring B] [Algebra R B] (ζ : B)
     (hζ : aeval ζ (cyclotomic 6 R) = 0) :
@@ -196,9 +211,9 @@ section Taylor
 
 variable [CommRing B] [Algebra R B]
 
-/-- **Taylor coefficients of factorial series.** At a root `ζ` of `Φ_n`, the `k`th Taylor
-coefficient of the factorial series `∑ b_m P_m` is that of its truncation `∑_{m < N} b_m P_m`
-whenever `Φ_n ^ (k + 1)` divides `P_N`. -/
+/-- *Taylor coefficients of factorial series.* At a root {lean}`ζ` of $`\Phi_n`, the {lean}`k`th
+Taylor coefficient of the factorial series $`\sum b_m P_m` is that of its truncation
+$`\sum_{m < N} b_m P_m` whenever $`\Phi_n^{k + 1}` divides $`P_N`. -/
 theorem coeff_taylorAt_factorialSeries_of_dvd (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {k N : ℕ}
     (hN : cyclotomic n R ^ (k + 1) ∣ factorialPoly R N) :
@@ -207,16 +222,16 @@ theorem coeff_taylorAt_factorialSeries_of_dvd (hn : 0 < n) (ζ : B)
   coeff_taylorAt_of_proj_eq_mk hn ζ hζ (dvd_factorialIndex_iff.2 hN)
     (proj_factorialIndex_factorialSeries b N)
 
-/-- At a root `ζ` of `Φ_n`, the `k`th Taylor coefficient of the factorial series `∑ b_m P_m` is
-that of its truncation `∑_{m < N} b_m P_m` for every `N ≥ n (k + 1)`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the {lean}`k`th Taylor coefficient of the factorial series
+$`\sum b_m P_m` is that of its truncation $`\sum_{m < N} b_m P_m` for every $`N \ge n (k + 1)`. -/
 theorem coeff_taylorAt_factorialSeries_of_le (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {k N : ℕ} (hN : n * (k + 1) ≤ N) :
     PowerSeries.coeff k (taylorAt (S := {m | 0 < m}) hn ζ hζ (factorialSeries b)) =
       aeval ζ (hasseDeriv k (∑ m ∈ range N, b m * factorialPoly R m)) :=
   coeff_taylorAt_factorialSeries_of_dvd hn ζ hζ b (cyclotomic_pow_dvd_factorialPoly hN)
 
-/-- At a root `ζ` of `Φ_n`, the `k`th Taylor coefficient of the factorial series `∑ b_m P_m` is
-that of its truncation `∑_{m < n (k + 1)} b_m P_m`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the {lean}`k`th Taylor coefficient of the factorial series
+$`\sum b_m P_m` is that of its truncation $`\sum_{m < n (k + 1)} b_m P_m`. -/
 @[simp]
 theorem coeff_taylorAt_factorialSeries (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) (k : ℕ) :
@@ -224,8 +239,9 @@ theorem coeff_taylorAt_factorialSeries (hn : 0 < n) (ζ : B)
       aeval ζ (hasseDeriv k (∑ m ∈ range (n * (k + 1)), b m * factorialPoly R m)) :=
   coeff_taylorAt_factorialSeries_of_le hn ζ hζ b le_rfl
 
-/-- At a root `ζ` of `Φ_n`, the Taylor expansion of the factorial series `∑ b_m P_m` below degree
-`k` is that of its truncation `∑_{m < N} b_m P_m` whenever `Φ_n ^ k` divides `P_N`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the Taylor expansion of the factorial series $`\sum b_m P_m`
+below degree {lean}`k` is that of its truncation $`\sum_{m < N} b_m P_m` whenever $`\Phi_n^k`
+divides $`P_N`. -/
 theorem trunc_taylorAt_factorialSeries_of_dvd (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {k N : ℕ}
     (hN : cyclotomic n R ^ k ∣ factorialPoly R N) :
@@ -235,8 +251,8 @@ theorem trunc_taylorAt_factorialSeries_of_dvd (hn : 0 < n) (ζ : B)
   trunc_taylorAt_of_proj_eq_mk hn ζ hζ (dvd_factorialIndex_iff.2 hN)
     (proj_factorialIndex_factorialSeries b N)
 
-/-- At a root `ζ` of `Φ_n`, the Taylor expansion of the factorial series `∑ b_m P_m` below degree
-`k` is that of its truncation `∑_{m < N} b_m P_m` for every `N ≥ n k`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the Taylor expansion of the factorial series $`\sum b_m P_m`
+below degree {lean}`k` is that of its truncation $`\sum_{m < N} b_m P_m` for every $`N \ge n k`. -/
 theorem trunc_taylorAt_factorialSeries_of_le (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) {k N : ℕ} (hN : n * k ≤ N) :
     PowerSeries.trunc k (taylorAt (S := {m | 0 < m}) hn ζ hζ (factorialSeries b)) =
@@ -244,8 +260,8 @@ theorem trunc_taylorAt_factorialSeries_of_le (hn : 0 < n) (ζ : B)
         (taylor ζ ((∑ m ∈ range N, b m * factorialPoly R m).map (algebraMap R B)) : B⟦X⟧) :=
   trunc_taylorAt_factorialSeries_of_dvd hn ζ hζ b (cyclotomic_pow_dvd_factorialPoly hN)
 
-/-- At a root `ζ` of `Φ_n`, the Taylor expansion of the factorial series `∑ b_m P_m` below degree
-`k` is that of its truncation `∑_{m < n k} b_m P_m`. -/
+/-- At a root {lean}`ζ` of $`\Phi_n`, the Taylor expansion of the factorial series $`\sum b_m P_m`
+below degree {lean}`k` is that of its truncation $`\sum_{m < n k} b_m P_m`. -/
 @[simp]
 theorem trunc_taylorAt_factorialSeries (hn : 0 < n) (ζ : B)
     (hζ : aeval ζ (cyclotomic n R) = 0) (b : ℕ → R[X]) (k : ℕ) :
@@ -254,11 +270,11 @@ theorem trunc_taylorAt_factorialSeries (hn : 0 < n) (ζ : B)
         (taylor ζ ((∑ m ∈ range (n * k), b m * factorialPoly R m).map (algebraMap R B)) : B⟦X⟧) :=
   trunc_taylorAt_factorialSeries_of_le hn ζ hζ b le_rfl
 
-/-- **Taylor expansion of Kontsevich's element at `1`.** In every commutative `R`-algebra `B`, the
-Taylor expansion of `F` at `1` begins `1 - X + 2 X ^ 2 - 5 X ^ 3 + 15 X ^ 4`: its coefficients are
-the Fishburn numbers `1, 1, 2, 5, 15` up to sign. The terms `P_m` with `m < 5` give the expansion
-below degree `5`: the image of their sum in `B[X]`, shifted to `q = X + 1`, is the displayed
-polynomial plus `X ^ 5` times a polynomial. -/
+/-- *Taylor expansion of Kontsevich's element at $`1`.* In every commutative {lean}`R`-algebra
+{lean}`B`, the Taylor expansion of $`F` at $`1` begins $`1 - X + 2 X^2 - 5 X^3 + 15 X^4`: its
+coefficients are the Fishburn numbers $`1, 1, 2, 5, 15` up to sign. The terms $`P_m` with $`m < 5`
+give the expansion below degree $`5`: the image of their sum in $`B[X]`, shifted to $`q = X + 1`, is
+the displayed polynomial plus $`X^5` times a polynomial. -/
 theorem trunc_taylorAt_one_kontsevich :
     PowerSeries.trunc 5
         (taylorAt (S := {m | 0 < m}) (n := 1) (by simp) (1 : B) (by simp) (kontsevich R)) =
@@ -276,16 +292,16 @@ theorem trunc_taylorAt_one_kontsevich :
     PowerSeries.trunc_coe_eq_self]
   exact Nat.lt_succ_of_le (by compute_degree)
 
-/-- The coefficients below degree `5` of the Taylor expansion of Kontsevich's element at `1` are
-those of `1 - X + 2 X ^ 2 - 5 X ^ 3 + 15 X ^ 4`. -/
+/-- The coefficients below degree $`5` of the Taylor expansion of Kontsevich's element at $`1` are
+those of $`1 - X + 2 X^2 - 5 X^3 + 15 X^4`. -/
 private theorem coeff_taylorAt_one_kontsevich {k : ℕ} (hk : k < 5) :
     PowerSeries.coeff k
         (taylorAt (S := {m | 0 < m}) (n := 1) (by simp) (1 : B) (by simp) (kontsevich R)) =
       (1 - X + 2 * X ^ 2 - 5 * X ^ 3 + 15 * X ^ 4 : B[X]).coeff k := by
   rw [← trunc_taylorAt_one_kontsevich (R := R), PowerSeries.coeff_trunc, ite_eq_left hk]
 
-/-- The coefficient of `X ^ 2` in the Taylor expansion of Kontsevich's element at `1` is `2`; see
-`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
+/-- The coefficient of $`X^2` in the Taylor expansion of Kontsevich's element at $`1` is $`2`; see
+{name}`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
 @[simp]
 theorem coeff_two_taylorAt_one_kontsevich :
     PowerSeries.coeff 2
@@ -293,8 +309,8 @@ theorem coeff_two_taylorAt_one_kontsevich :
   rw [coeff_taylorAt_one_kontsevich (by norm_num)]
   simp [coeff_X, coeff_one, coeff_X_pow]
 
-/-- The coefficient of `X ^ 3` in the Taylor expansion of Kontsevich's element at `1` is `-5`; see
-`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
+/-- The coefficient of $`X^3` in the Taylor expansion of Kontsevich's element at $`1` is $`-5`; see
+{name}`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
 @[simp]
 theorem coeff_three_taylorAt_one_kontsevich :
     PowerSeries.coeff 3
@@ -302,8 +318,8 @@ theorem coeff_three_taylorAt_one_kontsevich :
   rw [coeff_taylorAt_one_kontsevich (by norm_num)]
   simp [coeff_X, coeff_one, coeff_X_pow]
 
-/-- The coefficient of `X ^ 4` in the Taylor expansion of Kontsevich's element at `1` is `15`; see
-`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
+/-- The coefficient of $`X^4` in the Taylor expansion of Kontsevich's element at $`1` is $`15`; see
+{name}`TauCeti.CycloCompletion.trunc_taylorAt_one_kontsevich`. -/
 @[simp]
 theorem coeff_four_taylorAt_one_kontsevich :
     PowerSeries.coeff 4

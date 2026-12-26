@@ -12,6 +12,9 @@ public import Mathlib.RingTheory.Ideal.Quotient.Basic
 
 import Mathlib.Algebra.Polynomial.Taylor
 import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Adic contraction of polynomial evaluation
@@ -21,24 +24,27 @@ adic precision of an approximation to that point by one. This applies in particu
 polynomials whose reduction is a power monomial with exponent zero in the quotient. Iterating
 evaluation gains one power of the ideal at each step along such an orbit.
 
-For a polynomial `Q` over a ring `O` with `Q ≡ X ^ q` modulo an element `π` and an `O`-algebra
-`A` in which `π ∣ q`, this gives the congruences for evaluation at `Q` in `A`: `Q(a) ≡ a ^ q`
-modulo `π` (`Polynomial.dvd_aeval_sub_pow`), `a ≡ b` modulo `π ^ i` with `i ≠ 0` implies
-`Q(a) ≡ Q(b)` modulo `π ^ (i + 1)` (`Polynomial.pow_succ_dvd_aeval_sub_aeval`), and its iterated
-form (`Polynomial.pow_succ_dvd_iterate_aeval_sub`).
+For a polynomial $`Q` over a ring $`O` with $`Q \equiv X^q` modulo an element $`\pi` and an
+$`O`-algebra $`A` in which $`\pi \mid q`, this gives the congruences for evaluation at $`Q` in $`A`:
+$`Q(a) \equiv a^q` modulo $`\pi` ({forward}`Polynomial.dvd_aeval_sub_pow`), $`a \equiv b` modulo
+$`\pi^i` with $`i \ne 0` implies $`Q(a) \equiv Q(b)` modulo $`\pi^{i + 1}`
+({forward}`Polynomial.pow_succ_dvd_aeval_sub_aeval`), and its iterated form
+({forward}`Polynomial.pow_succ_dvd_iterate_aeval_sub`).
 -/
 
 public section
 
 namespace Polynomial
 
-/-- If a coefficient map sends a polynomial to `X ^ q`, it sends its values to `q`-th powers. -/
+/-- If a coefficient map sends a polynomial to $`X^q`, it sends its values to {lean}`q`-th powers.
+-/
 theorem map_eval_of_map_eq_X_pow {R S : Type*} [Semiring R] [Semiring S]
     {P : R[X]} {g : R →+* S} {q : ℕ} (hP : P.map g = X ^ q) (x : R) :
     g (P.eval x) = g x ^ q := by
   rw [← eval_map_apply, hP, eval_X_pow]
 
-/-- If `P` reduces to `X ^ q` and `q` vanishes modulo `I`, all derivative values lie in `I`. -/
+/-- If {lean}`P` reduces to $`X^q` and {lean}`q` vanishes modulo {lean}`I`, all derivative values
+lie in {lean}`I`. -/
 theorem derivative_eval_mem_of_map_eq_X_pow {R : Type*} [Ring R] {P : R[X]}
     {I : Ideal R} [I.IsTwoSided] {q : ℕ}
     (hq : (q : R) ∈ I) (hP : P.map (Ideal.Quotient.mk I) = X ^ q) (y : R) :
@@ -50,8 +56,8 @@ theorem derivative_eval_mem_of_map_eq_X_pow {R : Type*} [Ring R] {P : R[X]}
 
 variable {R : Type*} [CommRing R]
 
-/-- Evaluation at a polynomial improves any positive-order congruence with `y` by one power of `I`
-if the derivative at `y` belongs to `I`. -/
+/-- Evaluation at a polynomial improves any positive-order congruence with {lean}`y` by one power of
+{lean}`I` if the derivative at {lean}`y` belongs to {lean}`I`. -/
 theorem eval_sub_eval_mem_pow_succ (P : R[X]) {I : Ideal R} {x y : R} {n : ℕ}
     (hn : n ≠ 0) (hderiv : P.derivative.eval y ∈ I) (h : x - y ∈ I ^ n) :
     P.eval x - P.eval y ∈ I ^ (n + 1) := by
@@ -69,8 +75,9 @@ theorem eval_sub_eval_mem_pow_succ (P : R[X]) {I : Ideal R} {x y : R} {n : ℕ}
   simpa only [← map_add, add_sub_cancel, derivative_map, eval_map_apply, ← map_mul, hlin,
     add_zero] using he
 
-/-- After `m` iterations, points congruent modulo `I` agree modulo `I ^ (m + 1)` if the
-derivative evaluates into `I` at each of the first `m` points of the orbit of `y`. -/
+/-- After {lean}`m` iterations, points congruent modulo {lean}`I` agree modulo $`I^{m + 1}` if the
+derivative evaluates into {lean}`I` at each of the first {lean}`m` points of the orbit of {lean}`y`.
+-/
 theorem iterate_eval_sub_eval_mem_pow_succ (P : R[X]) {I : Ideal R} {x y : R}
     (h : x - y ∈ I) (m : ℕ) (hderiv : ∀ k < m, P.derivative.eval ((P.eval)^[k] y) ∈ I) :
     (P.eval)^[m] x - (P.eval)^[m] y ∈ I ^ (m + 1) := by
@@ -86,8 +93,8 @@ section Algebra
 variable {O : Type*} [CommRing O] {A : Type*} [CommRing A] [Algebra O A] {π : O} {Q : O[X]}
   {q : ℕ}
 
-/-- The congruence `Q ≡ X ^ q` modulo `π` over `O` gives the same congruence for the image of `Q`
-over an `O`-algebra `A`, modulo the image of `π`. -/
+/-- The congruence $`Q \equiv X^q` modulo {lean}`π` over {lean}`O` gives the same congruence for the
+image of {lean}`Q` over an {lean}`O`-algebra {lean}`A`, modulo the image of {lean}`π`. -/
 theorem map_map_mk_eq_X_pow (hQ : Q.map (Ideal.Quotient.mk (Ideal.span {π})) = X ^ q) :
     (Q.map (algebraMap O A)).map (Ideal.Quotient.mk (Ideal.span {algebraMap O A π})) = X ^ q := by
   have hle : Ideal.span {π} ≤ (Ideal.span {algebraMap O A π}).comap (algebraMap O A) :=
@@ -96,14 +103,15 @@ theorem map_map_mk_eq_X_pow (hQ : Q.map (Ideal.Quotient.mk (Ideal.span {π})) = 
   rw [Polynomial.map_map, ← Ideal.quotientMap_comp_mk hle, ← Polynomial.map_map, hQ,
     Polynomial.map_pow, map_X]
 
-/-- If `Q ≡ X ^ q` modulo `π`, then `Q(a) ≡ a ^ q` modulo `π` in every `O`-algebra. -/
+/-- If $`Q \equiv X^q` modulo {lean}`π`, then $`Q(a) \equiv a^q` modulo {lean}`π` in every
+{lean}`O`-algebra. -/
 theorem dvd_aeval_sub_pow (hQ : Q.map (Ideal.Quotient.mk (Ideal.span {π})) = X ^ q) (a : A) :
     algebraMap O A π ∣ aeval a Q - a ^ q := by
   rw [← Ideal.mem_span_singleton, ← Ideal.Quotient.eq, ← eval_map_algebraMap,
     map_eval_of_map_eq_X_pow (map_map_mk_eq_X_pow hQ), map_pow]
 
-/-- If `Q ≡ X ^ q` modulo `π` and `π ∣ q`, then `a ≡ b` modulo `π ^ i` with `i ≠ 0` implies
-`Q(a) ≡ Q(b)` modulo `π ^ (i + 1)`. -/
+/-- If $`Q \equiv X^q` modulo {lean}`π` and $`\pi \mid q`, then $`a \equiv b` modulo $`\pi^i` with
+$`i \ne 0` implies $`Q(a) \equiv Q(b)` modulo $`\pi^{i + 1}`. -/
 theorem pow_succ_dvd_aeval_sub_aeval (hq : algebraMap O A π ∣ (q : A))
     (hQ : Q.map (Ideal.Quotient.mk (Ideal.span {π})) = X ^ q) {i : ℕ} (hi : i ≠ 0) {a b : A}
     (h : algebraMap O A π ^ i ∣ a - b) :
@@ -115,8 +123,9 @@ theorem pow_succ_dvd_aeval_sub_aeval (hq : algebraMap O A π ∣ (q : A))
     (derivative_eval_mem_of_map_eq_X_pow (Ideal.mem_span_singleton.2 hq)
       (map_map_mk_eq_X_pow hQ) b) h
 
-/-- **Contraction.** If `Q ≡ X ^ q` modulo `π` and `π ∣ q`, then `a ≡ b` modulo `π` implies
-`Q_m(a) ≡ Q_m(b)` modulo `π ^ (m + 1)` for the `m`-fold iterate `Q_m` of evaluation at `Q`. -/
+/-- *Contraction.* If $`Q \equiv X^q` modulo {lean}`π` and $`\pi \mid q`, then $`a \equiv b` modulo
+{lean}`π` implies $`Q_m(a) \equiv Q_m(b)` modulo $`\pi^{m + 1}` for the {lean}`m`-fold iterate
+$`Q_m` of evaluation at {lean}`Q`. -/
 theorem pow_succ_dvd_iterate_aeval_sub (hq : algebraMap O A π ∣ (q : A))
     (hQ : Q.map (Ideal.Quotient.mk (Ideal.span {π})) = X ^ q) {a b : A}
     (h : algebraMap O A π ∣ a - b) (m : ℕ) :

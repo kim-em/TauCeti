@@ -10,32 +10,38 @@ import TauCeti.Algebra.Polynomial.Comp.NegX
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.CompNegX
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Schur
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Suzuki's theorem: every integer is a coefficient of a cyclotomic polynomial
 
-For every integer `z` there are `n ≥ 1` and `i ≤ deg Φₙ` with `[x^i] Φₙ = z`
-(`Polynomial.exists_coeff_cyclotomic_eq`, J. Suzuki 1987); in particular the coefficients of
-the cyclotomic polynomials are unbounded (`Polynomial.exists_lt_abs_coeff_cyclotomic`).
+For every integer $`z` there are $`n \ge 1` and $`i \le \deg \Phi_n` with $`[x^i] \Phi_n = z`
+({forward}`Polynomial.exists_coeff_cyclotomic_eq`, J. Suzuki 1987); in particular the coefficients
+of the cyclotomic polynomials are unbounded ({forward}`Polynomial.exists_lt_abs_coeff_cyclotomic`).
 
-For odd `t ≥ 3`, take `t` primes in which the sum of any two distinct elements exceeds every
-element (`Polynomial.exists_primes_schur`), with largest element `M` and product `n`. By Schur's
-theorem (`Polynomial.coeff_cyclotomic_prod_of_isGreatest`) the coefficients of `x^M` and
-`x^{M-2}` in `Φₙ` are `1 - t` and `2 - t`. The prime `2` is not among them, so `n` and `M` are
-odd, and by `Φ₂ₙ(x) = Φₙ(-x)` (`Polynomial.cyclotomic_two_mul_of_odd`) the same coefficients of
-`Φ₂ₙ` are `t - 1` and `t - 2` (`Polynomial.exists_coeff_cyclotomic_of_odd`; for `t = 1` the four
-values `0, 1, 0, -1` are coefficients of `Φ₁ = x - 1`). As `t` runs over the odd numbers, these
-values cover every integer. A nonzero coefficient sits at an index not exceeding the degree; the
-value `0` is taken there by `Φ₄ = x² + 1` at `x¹`.
+For odd $`t \ge 3`, take $`t` primes in which the sum of any two distinct elements exceeds every
+element ({name}`Polynomial.exists_primes_schur`), with largest element $`M` and product $`n`. By
+Schur's theorem ({name}`Polynomial.coeff_cyclotomic_prod_of_isGreatest`) the coefficients of $`x^M`
+and $`x^{M-2}` in $`\Phi_n` are $`1 - t` and $`2 - t`. The prime $`2` is not among them, so $`n` and
+$`M` are odd, and by $`\Phi_{2n}(x) = \Phi_n(-x)` ({name}`Polynomial.cyclotomic_two_mul_of_odd`) the
+same coefficients of $`\Phi_{2n}` are $`t - 1` and $`t - 2`
+({forward}`Polynomial.exists_coeff_cyclotomic_of_odd`; for $`t = 1` the four values $`0, 1, 0, -1`
+are coefficients of $`\Phi_1 = x - 1`). As $`t` runs over the odd numbers, these values cover every
+integer. A nonzero coefficient sits at an index not exceeding the degree; the value $`0` is taken
+there by $`\Phi_4 = x^2 + 1` at $`x^1`.
 
-The proofs are adapted from `POLY/Cyclotomic/Coefficients.lean` of B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>.
+The proofs are adapted from
+[POLY/Cyclotomic/Coefficients.lean](https://github.com/bjbraams/lean-POLY/blob/HEAD/POLY/Cyclotomic/Coefficients.lean)
+of B. Braams, [bjbraams/lean-POLY](https://github.com/bjbraams/lean-POLY),
+{url}`https://github.com/bjbraams/lean-POLY`.
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004,
+* V. V. Prasolov, _Polynomials_, Algorithms and Computation in Mathematics 11, Springer, 2004,
   §3.3.7, pp. 96–97.
-* J. Suzuki, *On coefficients of cyclotomic polynomials*, Proc. Japan Acad. Ser. A Math. Sci. 63
+* J. Suzuki, _On coefficients of cyclotomic polynomials_, Proc. Japan Acad. Ser. A Math. Sci. 63
   (1987), 279–280.
 -/
 
@@ -43,8 +49,8 @@ public section
 
 namespace Polynomial
 
-/-- For odd `t`, each of `1 - t`, `2 - t`, `t - 1` and `t - 2` is a coefficient of some `Φₙ`
-with `n ≥ 1`. -/
+/-- For odd {lean}`t`, each of $`1 - t`, $`2 - t`, $`t - 1` and $`t - 2` is a coefficient of some
+$`\Phi_n` with $`n \ge 1`. -/
 theorem exists_coeff_cyclotomic_of_odd {t : ℕ} (hodd : Odd t) :
     (∃ n i : ℕ, 0 < n ∧ (cyclotomic n ℤ).coeff i = 1 - t) ∧
     (∃ n i : ℕ, 0 < n ∧ (cyclotomic n ℤ).coeff i = 2 - t) ∧
@@ -79,8 +85,8 @@ theorem exists_coeff_cyclotomic_of_odd {t : ℕ} (hodd : Odd t) :
   · rw [hneg, coeff_comp_neg_X, c2, (Nat.Odd.sub_even (by omega) hMo even_two).neg_one_pow]
     ring
 
-/-- **Suzuki's theorem**: every integer is a coefficient of some `Φₙ`, `n ≥ 1`, at an index not
-exceeding its degree. -/
+/-- *Suzuki's theorem*: every integer is a coefficient of some $`\Phi_n`, $`n \ge 1`, at an index
+not exceeding its degree. -/
 theorem exists_coeff_cyclotomic_eq (z : ℤ) :
     ∃ n i : ℕ, 0 < n ∧ i ≤ (cyclotomic n ℤ).natDegree ∧ (cyclotomic n ℤ).coeff i = z := by
   rcases eq_or_ne z 0 with rfl | hz
@@ -106,8 +112,8 @@ theorem exists_coeff_cyclotomic_eq (z : ℤ) :
       ⟨a + 1, by omega⟩).2.2.2
     exact ⟨n, i, hn, by rw [h]; push_cast; ring⟩
 
-/-- **Unbounded coefficients**: for every bound `B` some `Φₙ`, `n ≥ 1`, has a coefficient of
-absolute value greater than `B`. -/
+/-- *Unbounded coefficients*: for every bound {lean}`B` some $`\Phi_n`, $`n \ge 1`, has a
+coefficient of absolute value greater than {lean}`B`. -/
 theorem exists_lt_abs_coeff_cyclotomic (B : ℤ) :
     ∃ n i : ℕ, 0 < n ∧ B < |(cyclotomic n ℤ).coeff i| := by
   obtain ⟨n, i, hn, -, h⟩ := exists_coeff_cyclotomic_eq (|B| + 1)

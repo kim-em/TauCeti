@@ -8,13 +8,15 @@ module
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Plus
 public import TauCeti.RingTheory.Perfectoid.PerfectRing
 
+set_option doc.verso true
+
 /-!
 # When the tilt of a uniform Tate ring is Tate
 
 The integral tilt of a ring of integral elements is open and bounded for the inverse-limit
 topology. Units, topological nilpotence and pseudouniformisers can be tested on the zeroth
 coordinate. Consequently, if a compatible system of roots has a pseudouniformiser as zeroth
-coordinate, the tilt is a Tate ring. Since it is perfect of characteristic `p`, it is then
+coordinate, the tilt is a Tate ring. Since it is perfect of characteristic $`p`, it is then
 perfectoid. No perfectoidness of the original ring is needed, nor any divisibility condition on
 the pseudouniformiser.
 
@@ -23,9 +25,9 @@ It also identifies the power-bounded elements of the tilt by their zeroth coordi
 
 ## References
 
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
   Arizona Winter School 2017, Lemma 2.7.1(a), (c).
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10.
 -/
 
 public section
@@ -79,7 +81,8 @@ theorem mem_powerBoundedSubring_iff {ϖ : uniformTilt p B}
   · intro hx
     exact plusSubring_le_powerBoundedSubring hB (mem_plusSubring_iff_coeff_zero.mpr hx)
 
-/-- If the tilt is Tate, its power-bounded elements lie in the integral tilt of `B°`. -/
+/-- If the tilt is Tate, its power-bounded elements lie in the integral tilt of
+{lean}`powerBoundedSubring B`. -/
 theorem powerBoundedSubring_le_plusSubring [IsTateRing (uniformTilt p B)] :
     powerBoundedSubring (uniformTilt p B) ≤
       plusSubring p (isRingOfIntegralElements_powerBoundedSubring B) := by

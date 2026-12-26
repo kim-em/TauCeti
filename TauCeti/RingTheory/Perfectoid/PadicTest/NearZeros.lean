@@ -10,52 +10,79 @@ public import TauCeti.RingTheory.Perfectoid.PadicTest.Tilt
 
 import TauCeti.RingTheory.Ideal.Quotient.Operations
 import TauCeti.RingTheory.Perfectoid.PreTilt.NearZeros
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Near-zero ideals in tilts of `p`-adic tests
+# Near-zero ideals in tilts of $`p`-adic tests
 
-For a `p`-adic test `c : PadicTest p R` with generic ring `T = c.GenericRing = c.ProdRing[1/p]`
-and tilt `S♭ = c.TiltRing`, and an ideal `I : Ideal c.GenericRing`, we define the tilt near-zero
-ideal `TauCeti.PadicTest.tiltNearZeros c I : Ideal c.TiltRing` consisting of all `y ∈ S♭` for
-which some `a ∈ I` has `g♭ y = 0` for every morphism of `p`-adic tests `g : c ⟶ d` making
-`1 - a` a unit in `d.GenericRing`.
+For a $`p`-adic test $`c` of type {name}`TauCeti.PadicTest` over $`p` and $`R` with generic ring
+$`T` = {name}`TauCeti.PadicTest.GenericRing` of $`c`, the localization of
+{name}`TauCeti.PadicTest.ProdRing` of $`c` away from $`p` and tilt $`S^\flat` =
+{name}`TauCeti.PadicTest.TiltRing` of $`c`, and an ideal $`I`, an {name}`Ideal` of
+{name}`TauCeti.PadicTest.GenericRing` of $`c`, we define the tilt near-zero ideal
+{forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I`, an {name}`Ideal` of
+{name}`TauCeti.PadicTest.TiltRing` of $`c` consisting of all $`y \in S^\flat` for which some
+$`a \in I` has $`g^\flat(y) = 0` for every morphism of $`p`-adic tests $`g : c \longrightarrow d`
+making $`1 - a` a unit in {name}`TauCeti.PadicTest.GenericRing` of $`d`.
 
-The quotient `S♭ ⧸ c.tiltNearZeros I` is again a perfect ring of characteristic `p`
-(`TauCeti.PadicTest.perfectRing_quotient_tiltNearZeros`), and a morphism of `p`-adic tests
-`f : c ⟶ d` kills `I` on generic rings if and only if its tilt `f♭` kills `c.tiltNearZeros I`
-(`TauCeti.PadicTest.tiltNearZeros_le_ker_iff`). When `R` is integral perfectoid (so tilting is full
-and faithful on `PadicTest p R`), this identifies morphisms `f : c ⟶ d` whose generic-fibre map
-kills `I` with `(PreTilt R p)`-algebra homomorphisms `S♭ ⧸ c.tiltNearZeros I →ₐ[PreTilt R p] d♭`
-(`TauCeti.PadicTest.homTiltQuotientTiltNearZerosEquiv`).
+The quotient $`S^\flat` modulo {forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I` is again
+a perfect ring of characteristic $`p`
+({forward}`TauCeti.PadicTest.perfectRing_quotient_tiltNearZeros`), and a morphism of $`p`-adic tests
+$`f : c \longrightarrow d` kills $`I` on generic rings if and only if its tilt $`f^\flat` kills
+{forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I`
+({forward}`TauCeti.PadicTest.tiltNearZeros_le_ker_iff`). When $`R` is integral perfectoid (so
+tilting is full and faithful on $`p`-adic tests over $`R` ({name}`TauCeti.PadicTest`)), this
+identifies morphisms $`f : c \longrightarrow d` whose generic-fibre map kills $`I` with
+({name}`PreTilt` $`R` $`p`)-algebra homomorphisms from $`S^\flat` modulo
+{forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I` to $`d^\flat` over {name}`PreTilt` $`R`
+$`p` ({forward}`TauCeti.PadicTest.homTiltQuotientTiltNearZerosEquiv`).
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.tiltNearZeros`, `mem_tiltNearZeros`, `tiltNearZeros_mono`,
-  `tiltNearZeros_bot`: the tilt near-zero ideal of `I : Ideal c.GenericRing` and basic properties.
-* `TauCeti.PadicTest.tiltNearZeros_le_ker_iff`: `c.tiltNearZeros I ≤ ker (PreTilt.map p f)` iff
-  `I ≤ ker (c.genericRingMap f)`.
-* `TauCeti.PadicTest.perfectRing_quotient_tiltNearZeros`: `c.TiltRing ⧸ c.tiltNearZeros I` is
-  perfect of characteristic `p`.
-* `TauCeti.PadicTest.ker_rTensor_mkₐ_tiltNearZeros_le`: right-tensoring the quotient map
-  `c.TiltRing →ₐ[PreTilt R p] c.TiltRing ⧸ c.tiltNearZeros I` with a `PreTilt R p`-module `M` has
-  kernel contained in the near-zero submodule of the tensored tilt kernels.
-* `TauCeti.PadicTest.tiltAlgHomEquiv`, `tiltAlgHomEquiv_apply`,
-  `tiltAlgHom_tiltAlgHomEquiv_symm_apply`,
-  `TauCeti.PadicTest.homTiltQuotientTiltNearZerosEquiv`,
-  `homTiltQuotientTiltNearZerosEquiv_symm_apply_mk`,
-  `tiltAlgHom_homTiltQuotientTiltNearZerosEquiv_apply`: when `R` is integral perfectoid, maps
-  `c.TiltRing ⧸ c.tiltNearZeros I →ₐ[PreTilt R p] d.TiltRing` correspond bijectively to morphisms
-  `f : c ⟶ d` whose generic-fibre map kills `I`.
+* {forward}`TauCeti.PadicTest.tiltNearZeros`,
+  {forward (full := TauCeti.PadicTest.mem_tiltNearZeros)}`mem_tiltNearZeros`,
+  {forward (full := TauCeti.PadicTest.tiltNearZeros_mono)}`tiltNearZeros_mono`,
+  {forward (full := TauCeti.PadicTest.tiltNearZeros_bot)}`tiltNearZeros_bot`: the tilt near-zero
+  ideal of $`I : \operatorname{Ideal}(\operatorname{GenericRing}(c))` and basic properties.
+* {forward}`TauCeti.PadicTest.tiltNearZeros_le_ker_iff`: the ideal
+  {forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I` is contained in the kernel of
+  {name}`PreTilt.map` $`p` $`f` iff $`I` is contained in the kernel of
+  {name}`TauCeti.PadicTest.genericRingMap` of $`c` at $`f`.
+* {forward}`TauCeti.PadicTest.perfectRing_quotient_tiltNearZeros`: the quotient of
+  {name}`TauCeti.PadicTest.TiltRing` of $`c` by {forward}`TauCeti.PadicTest.tiltNearZeros` of $`c`
+  and $`I` is perfect of characteristic $`p`.
+* {forward}`TauCeti.PadicTest.ker_rTensor_mkₐ_tiltNearZeros_le`: right-tensoring the quotient
+  {name}`PreTilt` $`R` $`p`-algebra map {name}`Ideal.Quotient.mkₐ` from
+  {name}`TauCeti.PadicTest.TiltRing` of $`c` onto its quotient by
+  {forward}`TauCeti.PadicTest.tiltNearZeros` of $`c` and $`I` with a {name}`PreTilt` $`R`
+  $`p`-module $`M` has kernel contained in the near-zero submodule of the tensored tilt kernels.
+* {forward}`TauCeti.PadicTest.tiltAlgHomEquiv`,
+  {forward (full := TauCeti.PadicTest.tiltAlgHomEquiv_apply)}`tiltAlgHomEquiv_apply`,
+  {forward (full := TauCeti.PadicTest.tiltAlgHom_tiltAlgHomEquiv_symm_apply)}`tiltAlgHom_tiltAlgHomEquiv_symm_apply`,
+  {forward}`TauCeti.PadicTest.homTiltQuotientTiltNearZerosEquiv`,
+  {forward (full := TauCeti.PadicTest.homTiltQuotientTiltNearZerosEquiv_symm_apply_mk)}`homTiltQuotientTiltNearZerosEquiv_symm_apply_mk`,
+  {forward (full := TauCeti.PadicTest.tiltAlgHom_homTiltQuotientTiltNearZerosEquiv_apply)}`tiltAlgHom_homTiltQuotientTiltNearZerosEquiv_apply`:
+  when $`R` is integral perfectoid, {name}`PreTilt` $`R` $`p`-algebra maps from the quotient of
+  {name}`TauCeti.PadicTest.TiltRing` of $`c` by {forward}`TauCeti.PadicTest.tiltNearZeros` of $`c`
+  and $`I` to {name}`TauCeti.PadicTest.TiltRing` of $`d` correspond bijectively to morphisms
+  $`f : c \longrightarrow d` whose generic-fibre map kills $`I`.
 
 ## Provenance
 
-Adapted and generalized from `New.Variety.PadicTest.tiltNearZeros`,
-`New.Variety.PadicTest.le_ker_of_tiltNearZeros_le_ker`,
-`New.Variety.PadicTest.perfectRing_quotient_tiltNearZeros`,
-`New.Variety.PadicTest.mem_nearZeros_of_rTensor_eq_zero`, and `New.Variety.tiltTheory_supp` in
-`src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean` of `grh-lean`
-(https://github.com/lsernau/grh-lean, commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted and generalized from the source's definition of the tilt near-zero ideal,
+[`New.Variety.PadicTest.le_ker_of_tiltNearZeros_le_ker`][PeriodCoefficients-561], the source's
+perfectness lemma for the quotient by the tilt near-zeros, the source's lemma on near-zeros of
+vanishing right tensors, and the source's support lemma for the tilt theory in
+[src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean][PeriodCoefficients] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
+
+[PeriodCoefficients]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[PeriodCoefficients-561]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Primitive/PeriodCoefficients.lean#L561
 -/
 
 public section
@@ -68,9 +95,10 @@ namespace TauCeti.PadicTest
 
 variable {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (c : PadicTest p R)
 
-/-- The ideal of `c.TiltRing` consisting of all elements `y` for which some `a ∈ I` has
-`PreTilt.map p g.toRingHom y = 0` for every morphism of `p`-adic tests `g : c ⟶ d` making
-`1 - a` a unit in `d.GenericRing`. -/
+/-- The ideal of {lean}`c.TiltRing` consisting of all elements $`y` for which some $`a \in I` has
+{name}`PreTilt.map` $`p` $`g` sending $`y` to $`0` for every morphism of {lean}`p`-adic tests
+$`g : c \longrightarrow d` making $`1 - a` a unit in {name}`TauCeti.PadicTest.GenericRing` of $`d`.
+-/
 noncomputable def tiltNearZeros (I : Ideal c.GenericRing) : Ideal c.TiltRing :=
   Ideal.nearZeros I (fun g : Σ d : PadicTest p R, c ⟶ d ↦ (c.genericRingMap g.snd).toRingHom)
     (fun g ↦ RingHom.ker (PreTilt.map p g.snd.toRingHom))
@@ -82,7 +110,7 @@ theorem mem_tiltNearZeros {I : Ideal c.GenericRing} {y : c.TiltRing} :
         IsUnit (c.genericRingMap g (1 - a)) → PreTilt.map p g.toRingHom y = 0 := by
   simp [tiltNearZeros, Sigma.forall]
 
-/-- `tiltNearZeros` is monotone in the ideal `I`. -/
+/-- {name}`tiltNearZeros` is monotone in the ideal {lean}`I`. -/
 theorem tiltNearZeros_mono {I J : Ideal c.GenericRing} (hIJ : I ≤ J) :
     c.tiltNearZeros I ≤ c.tiltNearZeros J :=
   Ideal.nearZeros_mono hIJ fun _ ↦ le_rfl
@@ -94,8 +122,9 @@ theorem tiltNearZeros_bot : c.tiltNearZeros ⊥ = ⊥ := by
   simp [id_def, PreTilt.map_id,
     (RingHom.injective_iff_ker_eq_bot (RingHom.id c.TiltRing)).mp Function.injective_id]
 
-/-- A morphism `f : c ⟶ d` of `p`-adic tests has `c.genericRingMap f` killing `I` if and only if
-its tilt `PreTilt.map p f.toRingHom` kills `c.tiltNearZeros I`. -/
+/-- A morphism $`f : c \longrightarrow d` of {lean}`p`-adic tests has {lean}`c.genericRingMap f`
+killing {lean}`I` if and only if its tilt {lean}`PreTilt.map p f.toRingHom` kills
+{lean}`c.tiltNearZeros I`. -/
 theorem tiltNearZeros_le_ker_iff (I : Ideal c.GenericRing) {d : PadicTest p R} (f : c ⟶ d) :
     c.tiltNearZeros I ≤ RingHom.ker (PreTilt.map p f.toRingHom) ↔
       I ≤ RingHom.ker (c.genericRingMap f : c.GenericRing →+* d.GenericRing) := by
@@ -109,8 +138,8 @@ theorem tiltNearZeros_le_ker_iff (I : Ideal c.GenericRing) {d : PadicTest p R} (
     (fun r n ↦ IsTestRing.exists_isIdempotentElem_dvd_mul r ((p : c.ProdRing) ^ n))
     (RingHom.ext fun x ↦ (c.genericRingMap_algebraMap f x).symm) hsep hf
 
-/-- The quotient of the tilt `c.TiltRing` by `c.tiltNearZeros I` is a perfect ring of
-characteristic `p`. -/
+/-- The quotient of the tilt {lean}`c.TiltRing` by {lean}`c.tiltNearZeros I` is a perfect ring of
+characteristic {lean}`p`. -/
 theorem perfectRing_quotient_tiltNearZeros (I : Ideal c.GenericRing) :
     PerfectRing (c.TiltRing ⧸ c.tiltNearZeros I) p := by
   have : ∀ g : Σ d : PadicTest p R, c ⟶ d, IsReduced g.fst.TiltRing := fun g ↦
@@ -123,8 +152,9 @@ section Algebra
 
 variable [Fact ¬IsUnit (p : R)]
 
-/-- Right-tensoring the quotient map `c.TiltRing →ₐ[PreTilt R p] c.TiltRing ⧸ c.tiltNearZeros I`
-with any `PreTilt R p`-module `M` has kernel contained in the near-zero submodule of the tensored
+/-- Right-tensoring the quotient map
+{lean}`c.TiltRing →ₐ[PreTilt R p] c.TiltRing ⧸ c.tiltNearZeros I` with any
+{lean}`PreTilt R p`-module {lean}`M` has kernel contained in the near-zero submodule of the tensored
 tilt kernels. -/
 theorem ker_rTensor_mkₐ_tiltNearZeros_le (I : Ideal c.GenericRing) (M : Type*) [AddCommGroup M]
     [Module (PreTilt R p) M] :
@@ -139,8 +169,9 @@ theorem ker_rTensor_mkₐ_tiltNearZeros_le (I : Ideal c.GenericRing) (M : Type*)
     (fun g : Σ d : PadicTest p R, c ⟶ d ↦ (c.genericRingMap g.snd).toRingHom)
     (fun g ↦ c.tiltAlgHom g.snd)
 
-/-- When `R` is integral perfectoid, tilting identifies morphisms `c ⟶ d` of `p`-adic tests with
-`(PreTilt R p)`-algebra homomorphisms `c.TiltRing →ₐ[PreTilt R p] d.TiltRing`. -/
+/-- When {lean}`R` is integral perfectoid, tilting identifies morphisms $`c \longrightarrow d` of
+{lean}`p`-adic tests with {lean}`(PreTilt R p)`-algebra homomorphisms
+{lean}`c.TiltRing →ₐ[PreTilt R p] d.TiltRing`. -/
 noncomputable def tiltAlgHomEquiv [Perfectoid.IsIntegralPerfectoid p R] (d : PadicTest p R) :
     (c ⟶ d) ≃ (c.TiltRing →ₐ[PreTilt R p] d.TiltRing) :=
   (Functor.FullyFaithful.ofFullyFaithful (tilt (p := p) (R := R))).homEquiv.trans
@@ -158,9 +189,10 @@ theorem tiltAlgHom_tiltAlgHomEquiv_symm_apply [Perfectoid.IsIntegralPerfectoid p
     c.tiltAlgHom ((c.tiltAlgHomEquiv d).symm ψ) = ψ := by
   rw [← tiltAlgHomEquiv_apply, Equiv.apply_symm_apply]
 
-/-- When `R` is integral perfectoid, `(PreTilt R p)`-algebra homomorphisms from the perfect
-quotient `c.TiltRing ⧸ c.tiltNearZeros I` into `d.TiltRing` correspond bijectively to morphisms
-of `p`-adic tests `f : c ⟶ d` whose generic-fibre map kills `I`. -/
+/-- When {lean}`R` is integral perfectoid, {lean}`(PreTilt R p)`-algebra homomorphisms from the
+perfect quotient {lean}`c.TiltRing ⧸ c.tiltNearZeros I` into {lean}`d.TiltRing` correspond
+bijectively to morphisms of {lean}`p`-adic tests $`f : c \longrightarrow d` whose generic-fibre map
+kills {lean}`I`. -/
 noncomputable def homTiltQuotientTiltNearZerosEquiv [Perfectoid.IsIntegralPerfectoid p R]
     (I : Ideal c.GenericRing) (d : PadicTest p R) :
     ((c.TiltRing ⧸ c.tiltNearZeros I) →ₐ[PreTilt R p] d.TiltRing) ≃

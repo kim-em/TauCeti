@@ -10,68 +10,80 @@ public import TauCeti.RingTheory.Patching.PatchedModule
 import Mathlib.RingTheory.Finiteness.Prod
 import TauCeti.Algebra.Ring.SquareZero
 import TauCeti.Logic.Function.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Milnor patching of finitely generated projective modules
 
-Consider a commutative square of possibly noncommutative rings `π₁ ∘ p₁ = π₂ ∘ p₂`, with
-`p₁ : D → A₁`, `p₂ : D → A₂`, `π₁ : A₁ → Q` and `π₂ : A₂ → Q`, which is a fibre product: every
-pair `(a₁, a₂)` with `π₁ a₁ = π₂ a₂` comes from exactly one element of `D`. A patching triple
-`(P₁, P₂, α)` consists of a left `A₁`-module `P₁`, a left `A₂`-module `P₂` and a `Q`-linear
-isomorphism `α : Q ⊗_{A₁} P₁ ≃ Q ⊗_{A₂} P₂`; its patched module is
-`M = {(x, y) ∈ P₁ × P₂ | α (1 ⊗ x) = 1 ⊗ y}` (`TauCeti.PatchedModule`).
+Consider a commutative square of possibly noncommutative rings $`\pi_1 \circ p_1 = \pi_2 \circ p_2`,
+with $`p_1 : D \to A_1`, $`p_2 : D \to A_2`, $`\pi_1 : A_1 \to Q` and $`\pi_2 : A_2 \to Q`, which is
+a fibre product: every pair $`(a_1, a_2)` with $`\pi_1 a_1 = \pi_2 a_2` comes from exactly one
+element of $`D`. A patching triple $`(P_1, P_2, \alpha)` consists of a left $`A_1`-module $`P_1`, a
+left $`A_2`-module $`P_2` and a $`Q`-linear isomorphism
+$`\alpha : Q \otimes_{A_1} P_1 \simeq Q \otimes_{A_2} P_2`; its patched module is
+$`M = \{(x, y) \in P_1 \times P_2 \mid \alpha(1 \otimes x) = 1 \otimes y\}`
+({name}`TauCeti.PatchedModule`).
 
-This file proves the half of Milnor's patching theorem that constructs modules over `D`: when
-`π₁` or `π₂` is surjective and `P₁`, `P₂` are finitely generated projective, the patched module
-`M` is a finitely generated projective `D`-module, and the comparison maps
-`A₁ ⊗_D M → P₁` and `A₂ ⊗_D M → P₂`, `s ⊗ (x, y) ↦ s • x` and `s ⊗ (x, y) ↦ s • y`, are
-isomorphisms. They identify the patching triple `(A₁ ⊗_D M, A₂ ⊗_D M, α_M)` of `M` with
-`(P₁, P₂, α)`, compatibly with the gluing isomorphisms
-(`TauCeti.PatchedModule.map_compareSnd_commSqEquiv`). Together with full faithfulness
-(`TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq`), this says that extension of
-scalars from `D` to patching triples is an equivalence on finitely generated projective modules.
-Applied to the square of opposite rings, it describes finitely generated projective right modules
-over a fibre product of rings, as used for the Mayer–Vietoris sequence of algebraic `K₀` and `K₁`.
+This file proves the half of Milnor's patching theorem that constructs modules over $`D`: when
+$`\pi_1` or $`\pi_2` is surjective and $`P_1`, $`P_2` are finitely generated projective, the patched
+module $`M` is a finitely generated projective $`D`-module, and the comparison maps
+$`A_1 \otimes_D M \to P_1` and $`A_2 \otimes_D M \to P_2`, $`s \otimes (x, y) \mapsto s \cdot x` and
+$`s \otimes (x, y) \mapsto s \cdot y`, are isomorphisms. They identify the patching triple
+$`(A_1 \otimes_D M, A_2 \otimes_D M, \alpha_M)` of $`M` with $`(P_1, P_2, \alpha)`, compatibly with
+the gluing isomorphisms ({forward}`TauCeti.PatchedModule.map_compareSnd_commSqEquiv`). Together with
+full faithfulness ({name}`TauCeti.BalancedExtension.existsUnique_map_eq_and_map_eq`), this says that
+extension of scalars from $`D` to patching triples is an equivalence on finitely generated
+projective modules. Applied to the square of opposite rings, it describes finitely generated
+projective right modules over a fibre product of rings, as used for the Mayer–Vietoris sequence of
+algebraic $`K_0` and $`K_1`.
 
 ## Main definitions
 
-* `TauCeti.PatchedModule.compareFst h α`, `TauCeti.PatchedModule.compareSnd h α`: the
-  comparison maps `A₁ ⊗_D M → P₁` and `A₂ ⊗_D M → P₂`.
-* `TauCeti.PatchedModule.compareFstEquiv`, `TauCeti.PatchedModule.compareSndEquiv`: these
-  maps as isomorphisms, for finitely generated projective triples with a surjective leg.
+* {forward}`TauCeti.PatchedModule.compareFst` applied to h and α,
+  {forward}`TauCeti.PatchedModule.compareSnd` applied to h and α: the comparison maps
+  $`A_1 \otimes_D M \to P_1` and $`A_2 \otimes_D M \to P_2`.
+* {forward}`TauCeti.PatchedModule.compareFstEquiv`,
+  {forward}`TauCeti.PatchedModule.compareSndEquiv`: these maps as isomorphisms, for finitely
+  generated projective triples with a surjective leg.
 
 ## Main results
 
-* `TauCeti.PatchedModule.map_compareSnd_commSqEquiv`: the comparison maps intertwine the
-  gluing isomorphism of `M` with `α`.
-* `TauCeti.finite_patchedModule`, `TauCeti.projective_patchedModule`: with one surjective leg,
-  the patched module of a finitely generated projective triple is finitely generated projective.
-* `TauCeti.PatchedModule.bijective_compareFst`, `TauCeti.PatchedModule.bijective_compareSnd`:
-  its comparison maps are bijective.
+* {forward}`TauCeti.PatchedModule.map_compareSnd_commSqEquiv`: the comparison maps intertwine the
+  gluing isomorphism of $`M` with $`\alpha`.
+* {forward}`TauCeti.finite_patchedModule`, {forward}`TauCeti.projective_patchedModule`: with one
+  surjective leg, the patched module of a finitely generated projective triple is finitely generated
+  projective.
+* {forward}`TauCeti.PatchedModule.bijective_compareFst`,
+  {forward}`TauCeti.PatchedModule.bijective_compareSnd`: its comparison maps are bijective.
 
 ## Implementation notes
 
-Following Milnor, the proof reduces an arbitrary triple to the triple `(A₁ ⊗_D F, A₂ ⊗_D F, α_F)`
-of a finitely generated free `D`-module `F`, whose patched module is `F` itself
-(`TauCeti.bijective_toPatchedModule`). The conclusions pass to retracts of triples, so it suffices
-to exhibit `(P₁, P₂, α)` as a retract of such a triple. Say `π₁` is surjective, and write `P₁` and
-`P₂` as retracts of `A₁ ⊗_D G₁` and `A₂ ⊗_D G₂` for finite free `G₁`, `G₂`. Over `Q`, the
-isomorphism `α` and its inverse give maps `y : Q ⊗ G₁ → Q ⊗ G₂` and `x : Q ⊗ G₂ → Q ⊗ G₁` between
-the extensions of `G₁` and `G₂` (both identified with modules over `D` through the gluing
-isomorphisms), and the triple embeds into the triple of `F = G₁ × G₂` along the automorphism
-`(1 + X) (1 + Y) (1 + X)` of `Q ⊗ F`, where `X = [[0, x], [0, 0]]` and `Y = [[0, 0], [y, 0]]`
-are block unipotent. This is the form of Whitehead's factorization of `diag(u, u⁻¹)` into
-elementary matrices used by Milnor. Because `π₁` is surjective, `x` and `y` lift to `A₁`-linear
-maps (`TauCeti.BalancedExtension.exists_map_eq_of_surjective`), so the automorphism lifts to
-`A₁ ⊗_D F` and the embedding becomes a retract of the triple of `F`. The case of a surjective `π₂`
-follows by exchanging the two sides of the square.
+Following Milnor, the proof reduces an arbitrary triple to the triple
+$`(A_1 \otimes_D F, A_2 \otimes_D F, \alpha_F)` of a finitely generated free $`D`-module $`F`, whose
+patched module is $`F` itself ({name}`TauCeti.bijective_toPatchedModule`). The conclusions pass to
+retracts of triples, so it suffices to exhibit $`(P_1, P_2, \alpha)` as a retract of such a triple.
+Say $`\pi_1` is surjective, and write $`P_1` and $`P_2` as retracts of $`A_1 \otimes_D G_1` and
+$`A_2 \otimes_D G_2` for finite free $`G_1`, $`G_2`. Over $`Q`, the isomorphism $`\alpha` and its
+inverse give maps $`y : Q \otimes G_1 \to Q \otimes G_2` and $`x : Q \otimes G_2 \to Q \otimes G_1`
+between the extensions of $`G_1` and $`G_2` (both identified with modules over $`D` through the
+gluing isomorphisms), and the triple embeds into the triple of $`F = G_1 \times G_2` along the
+automorphism $`(1 + X)(1 + Y)(1 + X)` of $`Q \otimes F`, where $`X = [[0, x], [0, 0]]` and
+$`Y = [[0, 0], [y, 0]]` are block unipotent. This is the form of Whitehead's factorization of
+$`\operatorname{diag}(u, u^{-1})` into elementary matrices used by Milnor. Because $`\pi_1` is
+surjective, $`x` and $`y` lift to $`A_1`-linear maps
+({name}`TauCeti.BalancedExtension.exists_map_eq_of_surjective`), so the automorphism lifts to
+$`A_1 \otimes_D F` and the embedding becomes a retract of the triple of $`F`. The case of a
+surjective $`\pi_2` follows by exchanging the two sides of the square.
 
 ## References
 
-* J. Milnor, *Introduction to Algebraic K-Theory*, Annals of Mathematics Studies 72, Princeton
-  University Press (1971), §2 (the modules `M(P₁, P₂, h)` over a fibre product of rings: they are
-  finitely generated projective, with `Λⱼ ⊗ M ≅ Pⱼ`, when one of the two maps is surjective).
-* C. A. Weibel, *The K-book: An Introduction to Algebraic K-Theory*, Graduate Studies in
+* J. Milnor, _Introduction to Algebraic K-Theory_, Annals of Mathematics Studies 72, Princeton
+  University Press (1971), §2 (the modules $`M(P_1, P_2, h)` over a fibre product of rings: they are
+  finitely generated projective, with $`\Lambda_j \otimes M \cong P_j`, when one of the two maps is
+  surjective).
+* C. A. Weibel, _The K-book: An Introduction to Algebraic K-Theory_, Graduate Studies in
   Mathematics 145 (2013), Chapter I, Theorem 2.7 (Milnor patching).
 -/
 
@@ -91,13 +103,13 @@ section Compare
 variable {P₁ P₂ : Type*} [AddCommGroup P₁] [Module A₁ P₁] [AddCommGroup P₂] [Module A₂ P₂]
   (h : π₁.comp p₁ = π₂.comp p₂) (α : BalancedExtension π₁ P₁ →ₗ[Q] BalancedExtension π₂ P₂)
 
-/-- The comparison map `A₁ ⊗_D M(P₁, P₂, α) → P₁`, `s ⊗ (x, y) ↦ s • x`, induced by the first
-projection of the patched module. -/
+/-- The comparison map $`A_1 \otimes_D M(P_1, P_2, \alpha) \to P_1`,
+$`s \otimes (x, y) \mapsto s \cdot x`, induced by the first projection of the patched module. -/
 def compareFst : BalancedExtension p₁ (PatchedModule h α) →ₗ[A₁] P₁ :=
   BalancedExtension.lift (fstHom h α)
 
-/-- The comparison map `A₂ ⊗_D M(P₁, P₂, α) → P₂`, `s ⊗ (x, y) ↦ s • y`, induced by the second
-projection of the patched module. -/
+/-- The comparison map $`A_2 \otimes_D M(P_1, P_2, \alpha) \to P_2`,
+$`s \otimes (x, y) \mapsto s \cdot y`, induced by the second projection of the patched module. -/
 def compareSnd : BalancedExtension p₂ (PatchedModule h α) →ₗ[A₂] P₂ :=
   BalancedExtension.lift (sndHom h α)
 
@@ -111,9 +123,9 @@ theorem compareSnd_tmul (s : A₂) (x : PatchedModule h α) :
     compareSnd h α (tmul p₂ s x) = s • x.snd := by
   simp [compareSnd]
 
-/-- The comparison maps form a morphism from the patching triple `(A₁ ⊗_D M, A₂ ⊗_D M, α_M)` of
-the patched module `M = M(P₁, P₂, α)` to `(P₁, P₂, α)`: they intertwine the gluing isomorphism
-`α_M` with `α`. -/
+/-- The comparison maps form a morphism from the patching triple
+$`(A_1 \otimes_D M, A_2 \otimes_D M, \alpha_M)` of the patched module $`M = M(P_1, P_2, \alpha)` to
+$`(P_1, P_2, \alpha)`: they intertwine the gluing isomorphism $`\alpha_M` with {lean}`α`. -/
 theorem map_compareSnd_commSqEquiv
     (x : BalancedExtension π₁ (BalancedExtension p₁ (PatchedModule h α))) :
     BalancedExtension.map π₂ (compareSnd h α) (commSqEquiv h _ x) =
@@ -160,16 +172,16 @@ section Triple
 
 variable (h : π₁.comp p₁ = π₂.comp p₂) {P : Type*} [AddCommGroup P] [Module D P]
 
-/-- On the patching triple of a `D`-module `P`, the first comparison map undoes the extension of
-`p ↦ (1 ⊗ p, 1 ⊗ p)`. -/
+/-- On the patching triple of a {lean}`D`-module {lean}`P`, the first comparison map undoes the
+extension of $`p \mapsto (1 \otimes p, 1 \otimes p)`. -/
 @[simp]
 theorem compareFst_map_toPatchedModule (x : BalancedExtension p₁ P) :
     compareFst h _ (BalancedExtension.map p₁ (toPatchedModule h P) x) = x :=
   LinearMap.congr_fun (BalancedExtension.hom_ext fun m ↦ by simp : compareFst h _ ∘ₗ
     BalancedExtension.map p₁ (toPatchedModule h P) = LinearMap.id) x
 
-/-- On the patching triple of a `D`-module `P`, the second comparison map undoes the extension of
-`p ↦ (1 ⊗ p, 1 ⊗ p)`. -/
+/-- On the patching triple of a {lean}`D`-module {lean}`P`, the second comparison map undoes the
+extension of $`p \mapsto (1 \otimes p, 1 \otimes p)`. -/
 @[simp]
 theorem compareSnd_map_toPatchedModule (x : BalancedExtension p₂ P) :
     compareSnd h _ (BalancedExtension.map p₂ (toPatchedModule h P) x) = x :=
@@ -222,7 +234,7 @@ variable (hD : ∀ a₁ a₂, π₁ a₁ = π₂ a₂ → ∃! d, p₁ d = a₁ 
 
 include hD in
 /-- Over a fibre-product square, Milnor's patching theorem holds for the patching triple of a
-finitely generated projective `D`-module. -/
+finitely generated projective {lean}`D`-module. -/
 private theorem isPatched_commSqEquiv (F : Type*) [AddCommGroup F] [Module D F] [Module.Finite D F]
     [Module.Projective D F] : IsPatched h (commSqEquiv h F).toLinearMap := by
   have hF := bijective_toPatchedModule h hD F
@@ -246,22 +258,23 @@ section Whitehead
 
 /-! ### Embedding a triple into the triple of a free module
 
-Fix retractions `P₁ → A₁ ⊗_D G₁ → P₁` and `P₂ → A₂ ⊗_D G₂ → P₂` and lifts `x`, `y` of the two maps
-between `Q ⊗ G₁` and `Q ⊗ G₂` obtained from `α` and its inverse. The automorphism
-`(1 + X) (1 + Y) (1 + X)` of `A₁ ⊗_D (G₁ × G₂)` built from the block unipotents `X` and `Y` then
-makes `(P₁, P₂, α)` a retract of the patching triple of `G₁ × G₂`. -/
+Fix retractions $`P_1 \to A_1 \otimes_D G_1 \to P_1` and $`P_2 \to A_2 \otimes_D G_2 \to P_2` and
+lifts $`x`, $`y` of the two maps between $`Q \otimes G_1` and $`Q \otimes G_2` obtained from
+$`\alpha` and its inverse. The automorphism $`(1 + X)(1 + Y)(1 + X)` of
+$`A_1 \otimes_D (G_1 \times G_2)` built from the block unipotents $`X` and $`Y` then makes
+$`(P_1, P_2, \alpha)` a retract of the patching triple of $`G_1 \times G_2`. -/
 
 variable {G₁ G₂ : Type*} [AddCommGroup G₁] [Module D G₁] [AddCommGroup G₂] [Module D G₂]
 
-/-- The block unipotent endomorphism `(u, v) ↦ (u + x v, v)` of `A₁ ⊗_D (G₁ × G₂)`, minus the
-identity. -/
+/-- The block unipotent endomorphism $`(u, v) \mapsto (u + x v, v)` of
+$`A_1 \otimes_D (G_1 \times G_2)`, minus the identity. -/
 private def upperBlock (x : BalancedExtension p₁ G₂ →ₗ[A₁] BalancedExtension p₁ G₁) :
     Module.End A₁ (BalancedExtension p₁ (G₁ × G₂)) :=
   BalancedExtension.map p₁ (LinearMap.inl D G₁ G₂) ∘ₗ x ∘ₗ
     BalancedExtension.map p₁ (LinearMap.snd D G₁ G₂)
 
-/-- The block unipotent endomorphism `(u, v) ↦ (u, v + y u)` of `A₁ ⊗_D (G₁ × G₂)`, minus the
-identity. -/
+/-- The block unipotent endomorphism $`(u, v) \mapsto (u, v + y u)` of
+$`A_1 \otimes_D (G_1 \times G_2)`, minus the identity. -/
 private def lowerBlock (y : BalancedExtension p₁ G₁ →ₗ[A₁] BalancedExtension p₁ G₂) :
     Module.End A₁ (BalancedExtension p₁ (G₁ × G₂)) :=
   BalancedExtension.map p₁ (LinearMap.inr D G₁ G₂) ∘ₗ y ∘ₗ
@@ -278,11 +291,11 @@ private theorem lowerBlock_mul_self (y : BalancedExtension p₁ G₁ →ₗ[A₁
 variable (x : BalancedExtension p₁ G₂ →ₗ[A₁] BalancedExtension p₁ G₁)
   (y : BalancedExtension p₁ G₁ →ₗ[A₁] BalancedExtension p₁ G₂)
 
-/-- The automorphism `(1 + X) (1 + Y) (1 + X)` of `A₁ ⊗_D (G₁ × G₂)`. -/
+/-- The automorphism $`(1 + X)(1 + Y)(1 + X)` of $`A_1 \otimes_D (G_1 \times G_2)`. -/
 private def whiteheadAut : Module.End A₁ (BalancedExtension p₁ (G₁ × G₂)) :=
   (1 + upperBlock x) * (1 + lowerBlock y) * (1 + upperBlock x)
 
-/-- The inverse `(1 - X) (1 - Y) (1 - X)` of `whiteheadAut x y`. -/
+/-- The inverse $`(1 - X)(1 - Y)(1 - X)` of {lean}`whiteheadAut x y`. -/
 private def whiteheadAutInv : Module.End A₁ (BalancedExtension p₁ (G₁ × G₂)) :=
   (1 - upperBlock x) * (1 - lowerBlock y) * (1 - upperBlock x)
 
@@ -302,7 +315,7 @@ private theorem whiteheadAut_mul_whiteheadAutInv : whiteheadAut x y * whiteheadA
     ← mul_assoc (1 + lowerBlock y),
     one_add_mul_one_sub_of_mul_self_eq_zero (lowerBlock_mul_self y), one_mul, hX]
 
-/-- `(1 + X) (1 + Y) (1 + X) (u, 0) = (u + x (y u), y u)`. -/
+/-- $`(1 + X)(1 + Y)(1 + X)(u, 0) = (u + x(y(u)), y(u))`. -/
 private theorem whiteheadAut_comp_inl :
     whiteheadAut x y ∘ₗ BalancedExtension.map p₁ (LinearMap.inl D G₁ G₂) =
       BalancedExtension.map p₁ (LinearMap.inl D G₁ G₂) ∘ₗ (LinearMap.id + x ∘ₗ y) +
@@ -313,7 +326,7 @@ private theorem whiteheadAut_comp_inl :
     map_snd_map_inl, map_snd_map_inr, _root_.map_zero, add_zero]
   abel
 
-/-- The second component of `(1 + X) (1 + Y) (1 + X) (u, v)` is `v + y u + y (x v)`. -/
+/-- The second component of $`(1 + X)(1 + Y)(1 + X)(u, v)` is $`v + y(u) + y(x(v))`. -/
 private theorem snd_comp_whiteheadAut :
     BalancedExtension.map p₁ (LinearMap.snd D G₁ G₂) ∘ₗ whiteheadAut x y =
       BalancedExtension.map p₁ (LinearMap.snd D G₁ G₂) +
@@ -330,8 +343,9 @@ variable {P₁ P₂ : Type*} [AddCommGroup P₁] [Module A₁ P₁] [AddCommGrou
   {i₂ : P₂ →ₗ[A₂] BalancedExtension p₂ G₂} {r₂ : BalancedExtension p₂ G₂ →ₗ[A₂] P₂}
   {x y}
 
-/-- The embedding of `P₁` into `A₁ ⊗_D (G₁ × G₂)` along `whiteheadAut x y` is compatible with the
-embedding of `P₂` into the second factor of `A₂ ⊗_D (G₁ × G₂)`. -/
+/-- The embedding of {lean}`P₁` into $`A_1 \otimes_D (G_1 \times G_2)` along
+{lean}`whiteheadAut x y` is compatible with the embedding of {lean}`P₂` into the second factor of
+$`A_2 \otimes_D (G_1 \times G_2)`. -/
 private theorem commSqEquiv_map_whiteheadAut_inl (hri₁ : r₁ ∘ₗ i₁ = LinearMap.id)
     (hri₂ : r₂ ∘ₗ i₂ = LinearMap.id)
     (hx : ∀ w, BalancedExtension.map π₁ x w = -BalancedExtension.map π₁ i₁
@@ -348,8 +362,8 @@ private theorem commSqEquiv_map_whiteheadAut_inl (hri₁ : r₁ ∘ₗ i₁ = Li
     LinearEquiv.apply_symm_apply, map_map_of_comp_eq_id hri₁, map_map_of_comp_eq_id hri₂,
     LinearEquiv.symm_apply_apply, add_neg_cancel, _root_.map_zero, zero_add, commSqEquiv_map]
 
-/-- Projecting `A₂ ⊗_D (G₁ × G₂)` onto `P₂` after `whiteheadAut x y` is compatible with
-projecting `A₁ ⊗_D (G₁ × G₂)` onto `P₁`. -/
+/-- Projecting $`A_2 \otimes_D (G_1 \times G_2)` onto {lean}`P₂` after {lean}`whiteheadAut x y` is
+compatible with projecting $`A_1 \otimes_D (G_1 \times G_2)` onto {lean}`P₁`. -/
 private theorem map_snd_commSqEquiv_map_whiteheadAut (hri₁ : r₁ ∘ₗ i₁ = LinearMap.id)
     (hri₂ : r₂ ∘ₗ i₂ = LinearMap.id)
     (hx : ∀ w, BalancedExtension.map π₁ x w = -BalancedExtension.map π₁ i₁
@@ -367,9 +381,11 @@ private theorem map_snd_commSqEquiv_map_whiteheadAut (hri₁ : r₁ ∘ₗ i₁ 
     map_map_of_comp_eq_id hri₂, _root_.map_add, _root_.map_neg]
   abel
 
-/-- Milnor's patching theorem for one triple when `π₁` is surjective, given retractions
-`P₁ → A₁ ⊗_D G₁ → P₁` and `P₂ → A₂ ⊗_D G₂ → P₂` onto extensions of finitely generated
-projective `D`-modules: `(P₁, P₂, α)` is a retract of the patching triple of `G₁ × G₂`. -/
+/-- Milnor's patching theorem for one triple when {lean}`π₁` is surjective, given retractions
+$`P_1 \to A_1 \otimes_D G_1 \to P_1` and $`P_2 \to A_2 \otimes_D G_2 \to P_2` onto extensions of
+finitely generated projective {lean}`D`-modules: $`(P_1, P_2, \alpha)` is a retract of the patching
+triple of $`G_1 \times G_2`.
+-/
 private theorem isPatched_of_retraction
     (hD : ∀ a₁ a₂, π₁ a₁ = π₂ a₂ → ∃! d, p₁ d = a₁ ∧ p₂ d = a₂)
     (hπ : Function.Surjective π₁) [Module.Finite D G₁]
@@ -411,8 +427,8 @@ section Patching
 variable {P₁ P₂ : Type*} [AddCommGroup P₁] [Module A₁ P₁] [AddCommGroup P₂] [Module A₂ P₂]
   (h : π₁.comp p₁ = π₂.comp p₂) (α : BalancedExtension π₁ P₁ ≃ₗ[Q] BalancedExtension π₂ P₂)
 
-/-- Exchanging the two sides of the square identifies the patched module of `(P₁, P₂, α)` with
-that of `(P₂, P₁, α⁻¹)`. -/
+/-- Exchanging the two sides of the square identifies the patched module of $`(P_1, P_2, \alpha)`
+with that of $`(P_2, P_1, \alpha^{-1})`. -/
 private def swapEquiv :
     PatchedModule h α.toLinearMap ≃ₗ[D] PatchedModule h.symm α.symm.toLinearMap where
   toFun m := ⟨m.snd, m.fst, α.symm_apply_eq.2 m.apply_one_tmul_fst.symm⟩
@@ -430,8 +446,8 @@ private theorem fst_swapEquiv (m : PatchedModule h α.toLinearMap) :
 private theorem snd_swapEquiv (m : PatchedModule h α.toLinearMap) :
     (swapEquiv h α m).snd = m.fst := (rfl)
 
-/-- Milnor's patching theorem for `(P₁, P₂, α)` follows from that for `(P₂, P₁, α⁻¹)` over the
-square with its two sides exchanged. -/
+/-- Milnor's patching theorem for $`(P_1, P_2, \alpha)` follows from that for
+$`(P_2, P_1, \alpha^{-1})` over the square with its two sides exchanged. -/
 private theorem IsPatched.of_swap (hα : IsPatched h.symm α.symm.toLinearMap) :
     IsPatched h α.toLinearMap := by
   have := hα.finite
@@ -453,7 +469,7 @@ variable (hD : ∀ a₁ a₂, π₁ a₁ = π₂ a₂ → ∃! d, p₁ d = a₁ 
   [Module.Finite A₁ P₁] [Module.Projective A₁ P₁] [Module.Finite A₂ P₂] [Module.Projective A₂ P₂]
 
 include hD in
-/-- Milnor's patching theorem for one triple, when `π₁` is surjective. -/
+/-- Milnor's patching theorem for one triple, when {lean}`π₁` is surjective. -/
 private theorem isPatched_of_surjective_left (hπ : Function.Surjective π₁) :
     IsPatched h α.toLinearMap := by
   obtain ⟨n, f₁, g₁, -, -, hfg₁⟩ := Module.Finite.exists_comp_eq_id_of_projective A₁ P₁
@@ -472,7 +488,7 @@ private theorem isPatched_of_surjective_left (hπ : Function.Surjective π₁) :
       LinearMap.congr_fun hfg₂ z
 
 include hD hπ in
-/-- **Milnor's patching theorem**, for one triple. -/
+/-- *Milnor's patching theorem*, for one triple. -/
 private theorem isPatched : IsPatched h α.toLinearMap := by
   rcases hπ with hπ | hπ
   · exact isPatched_of_surjective_left h α hD hπ
@@ -482,43 +498,45 @@ private theorem isPatched : IsPatched h α.toLinearMap := by
     exact ⟨d, hd.symm, fun d' hd' ↦ hu d' hd'.symm⟩
 
 include hD hπ in
-/-- **Milnor patching: patched modules are finitely generated.** Over a fibre-product square with
-a surjective leg, the patched module of finitely generated projective modules `P₁`, `P₂` glued
-along an isomorphism `α` is finitely generated. -/
+/-- *Milnor patching: patched modules are finitely generated.* Over a fibre-product square with a
+surjective leg, the patched module of finitely generated projective modules {lean}`P₁`, {lean}`P₂`
+glued along an isomorphism {lean}`α` is finitely generated. -/
 theorem finite_patchedModule : Module.Finite D (PatchedModule h α.toLinearMap) :=
   (isPatched h α hD hπ).finite
 
 include hD hπ in
-/-- **Milnor patching: patched modules are projective.** Over a fibre-product square with a
-surjective leg, the patched module of finitely generated projective modules `P₁`, `P₂` glued
-along an isomorphism `α` is projective. -/
+/-- *Milnor patching: patched modules are projective.* Over a fibre-product square with a surjective
+leg, the patched module of finitely generated projective modules {lean}`P₁`, {lean}`P₂` glued along
+an isomorphism {lean}`α` is projective. -/
 theorem projective_patchedModule : Module.Projective D (PatchedModule h α.toLinearMap) :=
   (isPatched h α hD hπ).projective
 
 namespace PatchedModule
 
 include hD hπ in
-/-- **Milnor patching: base change recovers `P₁`.** Over a fibre-product square with a surjective
-leg, for finitely generated projective `P₁`, `P₂` and an isomorphism `α`, the comparison map
-`A₁ ⊗_D M(P₁, P₂, α) → P₁` is bijective. -/
+/-- *Milnor patching: base change recovers {lean}`P₁`.* Over a fibre-product square with a
+surjective leg, for finitely generated projective {lean}`P₁`, {lean}`P₂` and an isomorphism
+{lean}`α`, the comparison map $`A_1 \otimes_D M(P_1, P_2, \alpha) \to P_1` is bijective. -/
 theorem bijective_compareFst : Function.Bijective (compareFst h α.toLinearMap) :=
   (isPatched h α hD hπ).bijective_fst
 
 include hD hπ in
-/-- **Milnor patching: base change recovers `P₂`.** Over a fibre-product square with a surjective
-leg, for finitely generated projective `P₁`, `P₂` and an isomorphism `α`, the comparison map
-`A₂ ⊗_D M(P₁, P₂, α) → P₂` is bijective. -/
+/-- *Milnor patching: base change recovers {lean}`P₂`.* Over a fibre-product square with a
+surjective leg, for finitely generated projective {lean}`P₁`, {lean}`P₂` and an isomorphism
+{lean}`α`, the comparison map $`A_2 \otimes_D M(P_1, P_2, \alpha) \to P_2` is bijective. -/
 theorem bijective_compareSnd : Function.Bijective (compareSnd h α.toLinearMap) :=
   (isPatched h α hD hπ).bijective_snd
 
-/-- The comparison isomorphism `A₁ ⊗_D M(P₁, P₂, α) ≃ P₁`, `s ⊗ (x, y) ↦ s • x`, over a
-fibre-product square with a surjective leg, for finitely generated projective `P₁`, `P₂`. -/
+/-- The comparison isomorphism $`A_1 \otimes_D M(P_1, P_2, \alpha) \simeq P_1`,
+$`s \otimes (x, y) \mapsto s \cdot x`, over a fibre-product square with a surjective leg, for
+finitely generated projective {lean}`P₁`, {lean}`P₂`. -/
 noncomputable def compareFstEquiv :
     BalancedExtension p₁ (PatchedModule h α.toLinearMap) ≃ₗ[A₁] P₁ :=
   .ofBijective _ (bijective_compareFst h α hD hπ)
 
-/-- The comparison isomorphism `A₂ ⊗_D M(P₁, P₂, α) ≃ P₂`, `s ⊗ (x, y) ↦ s • y`, over a
-fibre-product square with a surjective leg, for finitely generated projective `P₁`, `P₂`. -/
+/-- The comparison isomorphism $`A_2 \otimes_D M(P_1, P_2, \alpha) \simeq P_2`,
+$`s \otimes (x, y) \mapsto s \cdot y`, over a fibre-product square with a surjective leg, for
+finitely generated projective {lean}`P₁`, {lean}`P₂`. -/
 noncomputable def compareSndEquiv :
     BalancedExtension p₂ (PatchedModule h α.toLinearMap) ≃ₗ[A₂] P₂ :=
   .ofBijective _ (bijective_compareSnd h α hD hπ)
@@ -531,15 +549,15 @@ theorem compareFstEquiv_apply (x : BalancedExtension p₁ (PatchedModule h α.to
 theorem compareSndEquiv_apply (x : BalancedExtension p₂ (PatchedModule h α.toLinearMap)) :
     compareSndEquiv h α hD hπ x = compareSnd h α.toLinearMap x := (rfl)
 
-/-- The inverse of `compareFstEquiv` sends the first component of `m ∈ M(P₁, P₂, α)` to
-`1 ⊗ m`. -/
+/-- The inverse of {name}`compareFstEquiv` sends the first component of $`m \in M(P_1, P_2, \alpha)`
+to $`1 \otimes m`. -/
 @[simp]
 theorem compareFstEquiv_symm_fst (m : PatchedModule h α.toLinearMap) :
     (compareFstEquiv h α hD hπ).symm m.fst = tmul p₁ 1 m :=
   (LinearEquiv.symm_apply_eq _).2 (by simp)
 
-/-- The inverse of `compareSndEquiv` sends the second component of `m ∈ M(P₁, P₂, α)` to
-`1 ⊗ m`. -/
+/-- The inverse of {name}`compareSndEquiv` sends the second component of
+$`m \in M(P_1, P_2, \alpha)` to $`1 \otimes m`. -/
 @[simp]
 theorem compareSndEquiv_symm_snd (m : PatchedModule h α.toLinearMap) :
     (compareSndEquiv h α hD hπ).symm m.snd = tmul p₂ 1 m :=

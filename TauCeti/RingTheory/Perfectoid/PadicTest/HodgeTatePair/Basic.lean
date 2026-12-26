@@ -12,58 +12,95 @@ public import TauCeti.RingTheory.Perfectoid.PadicTest.Basic
 
 import TauCeti.LinearAlgebra.Basis.Semilinear
 import TauCeti.LinearAlgebra.ExteriorAlgebra.AlgebraMapInv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The category of Hodge–Tate pairs and the contraction 1-cocycle
 
-A *Hodge–Tate pair* over a commutative ring `R` at a prime `p` is a `p`-adic test `S` together with
-a finite free module `M = T ^ r` over its generic ring `T = S[1/p]`. A morphism `(S, M) ⟶ (S', M')`
-consists of a map of `p`-adic tests `f : S ⟶ S'` and a semilinear pair map
-`φ : M →ₛₗ[T → T'] T' × M'` composed via the twisted law `LinearMap.pairComp`.
+A _Hodge–Tate pair_ over a commutative ring $`R` at a prime $`p` is a $`p`-adic test $`S` together
+with a finite free module $`M = T^r` over its generic ring $`T = S[1/p]`. A morphism
+$`(S, M) \longrightarrow (S', M')` consists of a map of $`p`-adic tests $`f : S \longrightarrow S'`
+and a semilinear pair map $`\varphi` from $`M` to $`T' \times M'`, semilinear along $`T \to T'`,
+composed via the twisted law {name}`LinearMap.pairComp`.
 
-This file builds the category `TauCeti.PadicTest.HodgeTatePair p R`, the exterior algebra functor
-`exteriorAlg : (S, M) ↦ ⋀_T M`, the contraction 1-cocycle `contractionCocycle` in
-`TauCeti.FunctorCocycle`, and the basis universal property `existsUnique_hom` showing that a
-morphism out of `(S, T ^ r)` is uniquely determined by its test map and the images of the standard
+This file builds the category {forward}`TauCeti.PadicTest.HodgeTatePair` of $`p` and $`R`, the
+exterior algebra functor
+{forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorAlg)}`exteriorAlg`
+sending $`(S, M)` to $`\bigwedge_T M`, the contraction 1-cocycle
+{forward (full := TauCeti.PadicTest.HodgeTatePair.contractionCocycle)}`contractionCocycle` in
+{name}`TauCeti.FunctorCocycle`, and the basis universal property
+{forward (full := TauCeti.PadicTest.HodgeTatePair.existsUnique_hom)}`existsUnique_hom` showing that
+a morphism out of $`(S, T^r)` is uniquely determined by its test map and the images of the standard
 basis vectors.
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.HodgeTatePair`, `HodgeTatePair.GenericRing`, `HodgeTatePair.FreeModule`,
-  `HodgeTatePair.Hom`: Hodge–Tate pairs and their category instance (`hom_ext`, `id_testHom`,
-  `id_modHom_apply`, `comp_testHom`, `comp_modHom_apply`).
-* `TauCeti.PadicTest.HodgeTatePair.forgetTest` (`forgetTest_obj`, `forgetTest_map`): the forgetful
-  functor to `PadicTest p R`.
-* `TauCeti.PadicTest.HodgeTatePair.exteriorAlg` (`exteriorAlg_obj`, `exteriorAlg_map_apply`): the
-  exterior algebra functor `HodgeTatePair p R ⥤ AddCommGrpCat`.
-* `TauCeti.PadicTest.HodgeTatePair.genericAddCommGrp` (`genericAddCommGrp_obj`,
-  `genericAddCommGrp_map_apply`): the generic-ring functor `(S, M) ↦ T = S[1/p]` into
-  `AddCommGrpCat`, built by composing `forgetTest` with `PadicTest.genericFunctor` and the
-  forgetful functors.
-* `TauCeti.PadicTest.HodgeTatePair.exteriorProj` (`exteriorProj_app_apply`): the degree-zero
-  projection `exteriorAlg p R ⟶ genericAddCommGrp p R` via `ExteriorAlgebra.algebraMapInv`.
-* `TauCeti.PadicTest.HodgeTatePair.genericScalarEnd` (`genericScalarEnd_app_apply`,
-  `genericScalarEnd_pow`), `TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd`
-  (`exteriorScalarEnd_app_apply`, `exteriorScalarEnd_comp_exteriorProj`),
-  `TauCeti.PadicTest.HodgeTatePair.scaleModule` (`scaleModule_app_apply`,
-  `scaleModule_comp_exteriorProj`): natural endomorphisms induced by a natural family of scalars
-  `a P : P.GenericRing`.
-* `TauCeti.PadicTest.HodgeTatePair.contractionCocycle` (`contractionCocycle_component_apply`,
-  `exteriorScalarEnd_app_comp_contractionCocycle_component`,
-  `scaleModule_app_comp_contractionCocycle_component`):
-  the contraction 1-cocycle on `exteriorAlg`, packaged as a `TauCeti.FunctorCocycle`, together with
-  its compatibility with `exteriorScalarEnd` and `scaleModule`.
-* `TauCeti.PadicTest.HodgeTatePair.existsUnique_hom`: morphisms out of `(S, T ^ r)` are uniquely
-  determined by the map of tests and the images of the standard basis vectors `Pi.single i 1`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.GenericRing)}`HodgeTatePair.GenericRing`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.FreeModule)}`HodgeTatePair.FreeModule`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.Hom)}`HodgeTatePair.Hom`: Hodge–Tate pairs and
+  their category instance ({forward (full := TauCeti.PadicTest.HodgeTatePair.hom_ext)}`hom_ext`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.id_testHom)}`id_testHom`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.id_modHom_apply)}`id_modHom_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.comp_testHom)}`comp_testHom`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.comp_modHom_apply)}`comp_modHom_apply`).
+* {forward}`TauCeti.PadicTest.HodgeTatePair.forgetTest`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.forgetTest_obj)}`forgetTest_obj`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.forgetTest_map)}`forgetTest_map`): the forgetful
+  functor to {name (full := TauCeti.PadicTest)}`PadicTest` of $`p` and $`R`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.exteriorAlg`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorAlg_obj)}`exteriorAlg_obj`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorAlg_map_apply)}`exteriorAlg_map_apply`):
+  the exterior algebra functor from {forward}`TauCeti.PadicTest.HodgeTatePair` of $`p` and $`R` to
+  {name}`AddCommGrpCat`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.genericAddCommGrp`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.genericAddCommGrp_obj)}`genericAddCommGrp_obj`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.genericAddCommGrp_map_apply)}`genericAddCommGrp_map_apply`):
+  the generic-ring functor $`(S, M) \mapsto T = S[1/p]` into {name}`AddCommGrpCat`, built by
+  composing {forward (full := TauCeti.PadicTest.HodgeTatePair.forgetTest)}`forgetTest` with
+  {name (full := TauCeti.PadicTest.genericFunctor)}`PadicTest.genericFunctor` and the forgetful
+  functors.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.exteriorProj`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorProj_app_apply)}`exteriorProj_app_apply`):
+  the degree-zero projection
+  $`\operatorname{exteriorAlg}(p, R) \longrightarrow \operatorname{genericAddCommGrp}(p, R)` via
+  {name}`ExteriorAlgebra.algebraMapInv`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.genericScalarEnd`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.genericScalarEnd_app_apply)}`genericScalarEnd_app_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.genericScalarEnd_pow)}`genericScalarEnd_pow`),
+  {forward}`TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd_app_apply)}`exteriorScalarEnd_app_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd_comp_exteriorProj)}`exteriorScalarEnd_comp_exteriorProj`),
+  {forward}`TauCeti.PadicTest.HodgeTatePair.scaleModule`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.scaleModule_app_apply)}`scaleModule_app_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.scaleModule_comp_exteriorProj)}`scaleModule_comp_exteriorProj`):
+  natural endomorphisms induced by a natural family of scalars $`a(P)` in the generic ring of $`P`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.contractionCocycle`
+  ({forward (full := TauCeti.PadicTest.HodgeTatePair.contractionCocycle_component_apply)}`contractionCocycle_component_apply`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd_app_comp_contractionCocycle_component)}`exteriorScalarEnd_app_comp_contractionCocycle_component`,
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.scaleModule_app_comp_contractionCocycle_component)}`scaleModule_app_comp_contractionCocycle_component`):
+  the contraction 1-cocycle on
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorAlg)}`exteriorAlg`, packaged as a
+  {name}`TauCeti.FunctorCocycle`, together with its compatibility with
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.exteriorScalarEnd)}`exteriorScalarEnd` and
+  {forward (full := TauCeti.PadicTest.HodgeTatePair.scaleModule)}`scaleModule`.
+* {forward}`TauCeti.PadicTest.HodgeTatePair.existsUnique_hom`: morphisms out of $`(S, T^r)` are
+  uniquely determined by the map of tests and the images of the standard basis vectors
+  {name}`Pi.single` at $`i` with value $`1`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/Map.lean` (`New.Variety.HodgeTatePair`,
-`New.Variety.HodgeTatePair.contractionCocycle`, `New.Variety.HodgeTatePair.existsUnique_hom`,
-`New.Variety.HodgeTatePair.scaleModule`, `New.Variety.HodgeTatePair.act` generalized to arbitrary
-natural scalar families, and the degree-zero projection used in `contractionPow`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicComparison/HodgeTate/Map.lean][Map] (the source's HodgeTatePair structure,
+its contraction cocycle, its basis universal property,
+its module scaling, its scalar action generalized to arbitrary
+natural scalar families, and the degree-zero projection used in the source's contraction power).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[Map]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/Map.lean
 -/
 
 public section
@@ -74,10 +111,10 @@ open CategoryTheory ExteriorAlgebra
 
 namespace TauCeti.PadicTest
 
-/-- A *Hodge–Tate pair* `(S, T ^ r)` over `R` at a prime `p`: a `p`-adic test `S` together with the
-rank `r` of a finite free module over its generic ring `T = S[1/p]`. -/
+/-- A _Hodge–Tate pair_ $`(S, T^r)` over {lean}`R` at a prime {lean}`p`: a {lean}`p`-adic test $`S`
+together with the rank $`r` of a finite free module over its generic ring $`T = S[1/p]`. -/
 structure HodgeTatePair (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] where
-  /-- The underlying `p`-adic test. -/
+  /-- The underlying {lean}`p`-adic test. -/
   test : PadicTest p R
   /-- The rank of the free module over the generic ring. -/
   rank : ℕ
@@ -86,18 +123,21 @@ namespace HodgeTatePair
 
 variable {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
 
-/-- The generic ring `T = S[1/p]` of a Hodge–Tate pair. -/
+/-- The generic ring $`T = S[1/p]` of a Hodge–Tate pair. -/
 abbrev GenericRing (P : HodgeTatePair p R) : Type u := P.test.GenericRing
 
-/-- The free module `T ^ r` of a Hodge–Tate pair. -/
+/-- The free module $`T^r` of a Hodge–Tate pair. -/
 abbrev FreeModule (P : HodgeTatePair p R) : Type u := Fin P.rank → P.GenericRing
 
-/-- A morphism of Hodge–Tate pairs `(S, M) ⟶ (S', M')`: a map of `p`-adic tests `testHom : S ⟶ S'`
-together with a semilinear pair map `modHom : M →ₛₗ[T → T'] T' × M'`. -/
+/-- A morphism of Hodge–Tate pairs $`(S, M) \longrightarrow (S', M')`: a map of {lean}`p`-adic tests
+{forward (full := TauCeti.PadicTest.HodgeTatePair.Hom.testHom)}`testHom` : $`S \longrightarrow S'`
+together with a semilinear pair map
+{forward (full := TauCeti.PadicTest.HodgeTatePair.Hom.modHom)}`modHom` : $`M \to T' \times M'`,
+semilinear along $`T \to T'`. -/
 structure Hom (P Q : HodgeTatePair p R) where
-  /-- The underlying morphism of `p`-adic tests. -/
+  /-- The underlying morphism of {lean}`p`-adic tests. -/
   testHom : P.test ⟶ Q.test
-  /-- The semilinear pair map `M → T' × M'`. -/
+  /-- The semilinear pair map $`M \to T' \times M'`. -/
   modHom : P.FreeModule →ₛₗ[(genericRingMap (c := P.test) testHom).toRingHom]
     Q.GenericRing × Q.FreeModule
 
@@ -157,8 +197,9 @@ noncomputable instance : Category.{u} (HodgeTatePair p R) where
     hom_ext (Category.assoc _ _ _) fun m ↦
       congrArg (· m) (LinearMap.pairComp_assoc h.modHom g.modHom f.modHom).symm
 
-/-- The forgetful functor from Hodge–Tate pairs to `p`-adic tests.
-Marked `@[expose]` so Lean's module system exposes `obj` in the signature of `forgetTest_map`. -/
+/-- The forgetful functor from Hodge–Tate pairs to {lean}`p`-adic tests. Marked {attr}`@[expose]` so
+Lean's module system exposes {name (full := Prefunctor.obj)}`obj` in the signature of
+{forward}`forgetTest_map`. -/
 @[expose]
 def forgetTest (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     HodgeTatePair p R ⥤ PadicTest p R where
@@ -176,9 +217,10 @@ theorem forgetTest_map (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R]
     (forgetTest p R).map f = f.testHom :=
   (rfl)
 
-/-- The exterior algebra functor `(S, M) ↦ ⋀_T M` from Hodge–Tate pairs to `AddCommGrpCat`.
-Marked `@[expose]` so Lean's module system exposes `obj` in the signatures of
-`exteriorAlg_map_apply` and `contractionCocycle_component_apply`. -/
+/-- The exterior algebra functor $`(S, M) \mapsto \bigwedge_T M` from Hodge–Tate pairs to
+{name}`AddCommGrpCat`. Marked {attr}`@[expose]` so Lean's module system exposes
+{name (full := Prefunctor.obj)}`obj` in the signatures of {forward}`exteriorAlg_map_apply` and
+{forward}`contractionCocycle_component_apply`. -/
 @[expose]
 noncomputable def exteriorAlg (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     HodgeTatePair p R ⥤ AddCommGrpCat.{u} where
@@ -213,9 +255,9 @@ theorem exteriorAlg_map_apply (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R]
       semilinearMap (LinearMap.snd Q.GenericRing Q.GenericRing Q.FreeModule ∘ₛₗ f.modHom) x :=
   (rfl)
 
-/-- The generic-ring functor `(S, M) ↦ T = S[1/p]` from Hodge–Tate pairs to `AddCommGrpCat`,
-obtained by composing `forgetTest`, `PadicTest.genericFunctor`, and the forgetful functors to
-`AddCommGrpCat`. -/
+/-- The generic-ring functor $`(S, M) \mapsto T = S[1/p]` from Hodge–Tate pairs to
+{name}`AddCommGrpCat`, obtained by composing {name}`forgetTest`, {name}`PadicTest.genericFunctor`,
+and the forgetful functors to {name}`AddCommGrpCat`. -/
 -- Marked `@[expose]` so Lean's module system exposes `obj` in the signatures of
 -- `genericAddCommGrp_map_apply` and `exteriorProj_app_apply`.
 @[expose]
@@ -236,8 +278,8 @@ theorem genericAddCommGrp_map_apply (p : ℕ) [Fact p.Prime] (R : Type u) [CommR
     (genericAddCommGrp p R).map f x = genericRingMap (c := P.test) f.testHom x :=
   (rfl)
 
-/-- The degree-zero projection `⋀_T M ⟶ T` on Hodge–Tate pairs, given by
-`ExteriorAlgebra.algebraMapInv`. -/
+/-- The degree-zero projection $`\bigwedge_T M \longrightarrow T` on Hodge–Tate pairs, given by
+{name}`ExteriorAlgebra.algebraMapInv`. -/
 noncomputable def exteriorProj (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     exteriorAlg p R ⟶ genericAddCommGrp p R where
   app P := AddCommGrpCat.ofHom
@@ -257,8 +299,8 @@ theorem exteriorProj_app_apply (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R
     (exteriorProj p R).app P x = ExteriorAlgebra.algebraMapInv x :=
   (rfl)
 
-/-- Multiplication by a natural family of scalars `a P : P.GenericRing` on
-`genericAddCommGrp p R`. -/
+/-- Multiplication by a natural family of scalars $`a(P)` in the generic ring of $`P` on
+{lean}`genericAddCommGrp p R`. -/
 noncomputable def genericScalarEnd
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
     (ha : ∀ {P Q : HodgeTatePair p R} (f : P ⟶ Q),
@@ -280,7 +322,8 @@ theorem genericScalarEnd_app_apply
     (genericScalarEnd a ha).app P x = a P * x :=
   (rfl)
 
-/-- The `n`-th endomorphism power of `genericScalarEnd a ha` is multiplication by `a P ^ n`. -/
+/-- The {lean}`n`-th endomorphism power of {lean}`genericScalarEnd a ha` is multiplication by
+$`a P^n`. -/
 theorem genericScalarEnd_pow
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
     (ha : ∀ {P Q : HodgeTatePair p R} (f : P ⟶ Q),
@@ -302,8 +345,8 @@ theorem genericScalarEnd_pow
       genericScalarEnd_app_apply _ _ P x, pow_succ]
     exact (mul_assoc (a P ^ n) (a P) x).symm
 
-/-- Scalar multiplication by a natural family of scalars `a P : P.GenericRing` on
-`exteriorAlg p R`. -/
+/-- Scalar multiplication by a natural family of scalars $`a(P)` in the generic ring of $`P` on
+{lean}`exteriorAlg p R`. -/
 noncomputable def exteriorScalarEnd
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
     (ha : ∀ {P Q : HodgeTatePair p R} (f : P ⟶ Q),
@@ -329,8 +372,8 @@ theorem exteriorScalarEnd_app_apply
     (exteriorScalarEnd a ha).app P x = a P • x :=
   (rfl)
 
-/-- The endomorphism of `exteriorAlg p R` induced by scaling each free module by `a P`
-(`m ↦ a P • m`). -/
+/-- The endomorphism of {lean}`exteriorAlg p R` induced by scaling each free module by $`a(P)`
+($`m \mapsto a P \cdot m`). -/
 noncomputable def scaleModule
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
     (ha : ∀ {P Q : HodgeTatePair p R} (f : P ⟶ Q),
@@ -361,7 +404,7 @@ theorem scaleModule_app_apply
       ExteriorAlgebra.map (a P • (LinearMap.id : P.FreeModule →ₗ[P.GenericRing] P.FreeModule)) x :=
   (rfl)
 
-/-- `exteriorScalarEnd a ha` commutes with the degree-zero projection `exteriorProj`. -/
+/-- {lean}`exteriorScalarEnd a ha` commutes with the degree-zero projection {name}`exteriorProj`. -/
 @[reassoc]
 theorem exteriorScalarEnd_comp_exteriorProj
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
@@ -377,7 +420,7 @@ theorem exteriorScalarEnd_comp_exteriorProj
   rw [smul_eq_mul] at h
   exact h
 
-/-- `scaleModule a ha` fixes the degree-zero projection `exteriorProj`. -/
+/-- {lean}`scaleModule a ha` fixes the degree-zero projection {name}`exteriorProj`. -/
 @[reassoc (attr := simp)]
 theorem scaleModule_comp_exteriorProj
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
@@ -390,8 +433,9 @@ theorem scaleModule_comp_exteriorProj
   exact algebraMapInv_map
     (a P • (LinearMap.id : P.FreeModule →ₗ[P.GenericRing] P.FreeModule)) x
 
-/-- The contraction 1-cocycle on `exteriorAlg p R`, sending `f : P ⟶ Q` to
-`ExteriorAlgebra.semilinearContraction f.modHom`. -/
+/-- The contraction 1-cocycle on {lean}`exteriorAlg p R`, sending $`f : P \longrightarrow Q` to
+{name}`ExteriorAlgebra.semilinearContraction` applied to the pair map
+{name (full := TauCeti.PadicTest.HodgeTatePair.Hom.modHom)}`modHom` of $`f`. -/
 noncomputable def contractionCocycle (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     FunctorCocycle (exteriorAlg p R) (exteriorAlg p R) where
   component f := AddCommGrpCat.ofHom (semilinearContraction f.modHom).toAddMonoidHom
@@ -405,8 +449,8 @@ theorem contractionCocycle_component_apply (p : ℕ) [Fact p.Prime] (R : Type u)
     (contractionCocycle p R).component f x = semilinearContraction f.modHom x :=
   (rfl)
 
-/-- Scalar multiplication `exteriorScalarEnd a ha` commutes with each component of
-`contractionCocycle p R`. -/
+/-- Scalar multiplication {lean}`exteriorScalarEnd a ha` commutes with each component of
+{lean}`contractionCocycle p R`. -/
 @[reassoc]
 theorem exteriorScalarEnd_app_comp_contractionCocycle_component
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
@@ -423,8 +467,8 @@ theorem exteriorScalarEnd_app_comp_contractionCocycle_component
   simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ha f] at h
   exact h
 
-/-- Precomposing a component of `contractionCocycle p R` with `scaleModule a ha` equals
-postcomposing with `scaleModule a ha ≫ exteriorScalarEnd a ha`. -/
+/-- Precomposing a component of {lean}`contractionCocycle p R` with {lean}`scaleModule a ha` equals
+postcomposing with {lean}`scaleModule a ha ≫ exteriorScalarEnd a ha`. -/
 @[reassoc]
 theorem scaleModule_app_comp_contractionCocycle_component
     (a : ∀ P : HodgeTatePair p R, P.GenericRing)
@@ -442,9 +486,10 @@ theorem scaleModule_app_comp_contractionCocycle_component
   simp only [AlgHom.toRingHom_eq_coe, RingHom.coe_coe, ha f] at h
   exact h
 
-/-- **Universal property of morphisms out of a Hodge–Tate pair.** A morphism `P ⟶ Q` is uniquely
-determined by its test map `f : P.test ⟶ Q.test` and the images `v i : Q.GenericRing × Q.FreeModule`
-of the standard basis vectors `Pi.single i 1`. -/
+/-- *Universal property of morphisms out of a Hodge–Tate pair.* A morphism $`P \longrightarrow Q` is
+uniquely determined by its test map {lean}`f : P.test ⟶ Q.test` and the images $`v(i)` in
+{lean}`Q.GenericRing × Q.FreeModule` of the standard basis vectors {name}`Pi.single` at $`i` with
+value $`1`. -/
 theorem existsUnique_hom {P Q : HodgeTatePair p R} (f : P.test ⟶ Q.test)
     (v : Fin P.rank → Q.GenericRing × Q.FreeModule) :
     ∃! g : P ⟶ Q, g.testHom = f ∧ ∀ i : Fin P.rank, g.modHom (Pi.single i 1) = v i := by

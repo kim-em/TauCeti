@@ -9,43 +9,58 @@ public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.RingTheory.Perfectoid.BDeRham.Valuation
 
 import TauCeti.RingTheory.Ideal.Quotient.QuotientMap
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Canonical completion presentation of `BDeRhamPlus`
+# Canonical completion presentation of {name}`BDeRhamPlus`
 
-Given an `A`-algebra homomorphism `f : W(R♭)[1/p] →ₐ[A] B` where
-`ker (fontaineThetaInvertP R p) = (ξ)`, such that `f` is surjective modulo `f ξ` and divisibility
-by `ξ ^ n` descends along `f` for every `n`, the generic isomorphism
-`AdicCompletion.mapEquivOfSpanSingleton` identifies Mathlib's `BDeRhamPlus R p` canonically with
-the `(f ξ)`-adic completion `AdicCompletion (Ideal.span {f ξ}) B` (`AlgHom.bDeRhamPlusEquiv`),
-compatibly with `fontaineThetaBDeRhamPlus` (`AlgHom.bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus`).
+Given an $`A`-algebra homomorphism $`f \colon W(R^\flat)[1/p] \to B` where
+$`\ker(\operatorname{fontaineThetaInvertP}(R, p)) = (\xi)`, such that $`f` is surjective modulo
+$`f \xi` and divisibility by $`\xi^n` descends along $`f` for every $`n`, the generic isomorphism
+{name}`AdicCompletion.mapEquivOfSpanSingleton` identifies Mathlib's {name}`BDeRhamPlus` of $`R` and
+$`p` canonically with the $`(f \xi)`-adic completion
+$`\operatorname{AdicCompletion}(\operatorname{span}\{f \xi\}, B)`
+({forward}`AlgHom.bDeRhamPlusEquiv`), compatibly with
+{name (full := TauCeti.fontaineThetaBDeRhamPlus)}`fontaineThetaBDeRhamPlus`
+({forward}`AlgHom.bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus`).
 
 ## Main definitions and results
 
-* `AlgHom.bDeRhamPlusEquiv`: canonical ring isomorphism
-  `BDeRhamPlus R p ≃+* AdicCompletion (Ideal.span {f ξ}) B`, specializing
-  `AdicCompletion.mapEquivOfSpanSingleton` to `ker (fontaineThetaInvertP R p) = span {ξ}`, with
-  `AlgHom.bDeRhamPlusEquiv_apply`, `AlgHom.evalₐ_bDeRhamPlusEquiv`, `AlgHom.bDeRhamPlusEquiv_of`,
-  and `AlgHom.bDeRhamPlusEquiv_symm_of`.
-* `AlgHom.bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus`: compatibility with
-  `fontaineThetaBDeRhamPlus R p`.
-* `AlgHom.bDeRhamPlusEquiv_mem_span_pow_iff` and `AlgHom.evalₐ_bDeRhamPlusEquiv_eq_zero_iff`:
-  preservation of the principal ideal filtration `(ξ) ^ n` and truncation kernels `ker (evalₐ _ n)`.
-* `AlgHom.bDeRhamEquiv` (`AlgHom.bDeRhamEquiv_algebraMap`, `AlgHom.bDeRhamEquiv_symm_algebraMap`):
-  extension of `bDeRhamPlusEquiv` after localizing away from `ξ` to Mathlib's `BDeRham R p`.
+* {forward}`AlgHom.bDeRhamPlusEquiv`: canonical ring isomorphism
+  $`\operatorname{BDeRhamPlus}(R, p) \simeq_{+*} \operatorname{AdicCompletion}(\operatorname{span}\{f \xi\}, B)`,
+  specializing {name}`AdicCompletion.mapEquivOfSpanSingleton` to
+  $`\ker(\operatorname{fontaineThetaInvertP}(R, p)) = \operatorname{span}\{\xi\}`, with
+  {forward}`AlgHom.bDeRhamPlusEquiv_apply`, {forward}`AlgHom.evalₐ_bDeRhamPlusEquiv`,
+  {forward}`AlgHom.bDeRhamPlusEquiv_of`, and {forward}`AlgHom.bDeRhamPlusEquiv_symm_of`.
+* {forward}`AlgHom.bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus`: compatibility with
+  $`\operatorname{fontaineThetaBDeRhamPlus}(R, p)`.
+* {forward}`AlgHom.bDeRhamPlusEquiv_mem_span_pow_iff` and
+  {forward}`AlgHom.evalₐ_bDeRhamPlusEquiv_eq_zero_iff`: preservation of the principal ideal
+  filtration $`(\xi)^n` and truncation kernels $`\ker` of {name}`AdicCompletion.evalₐ` at level
+  $`n`.
+* {forward}`AlgHom.bDeRhamEquiv` ({forward}`AlgHom.bDeRhamEquiv_algebraMap`,
+  {forward}`AlgHom.bDeRhamEquiv_symm_algebraMap`): extension of
+  {forward (full := AlgHom.bDeRhamPlusEquiv)}`bDeRhamPlusEquiv` after localizing away from $`\xi` to
+  Mathlib's {name}`BDeRham` of $`R` and $`p`.
 
 ## Provenance
 
-Adapted to Mathlib's native `BDeRhamPlus` from `New.Period.BdRPlus`
-(`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean`) in `grh-lean`
-(https://github.com/lsernau/grh-lean at commit `72fead102f663d5c7a407964a13dc0cf9d977207`,
-Apache 2.0, Copyright 2026 Anthropic, PBC).
+Adapted to Mathlib's native {name}`BDeRhamPlus` from the source's definition New.Period.BdRPlus
+([src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings]) in
+[grh-lean](https://github.com/lsernau/grh-lean) (at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC).
 
 ## References
 
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), 485–571.
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque **223** (1994), 59–111.
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), 485–571.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque *223* (1994), 59–111.
+
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -67,21 +82,25 @@ variable {A R B : Type*} [CommRing A] [CommRing R] [CommRing B] {p : ℕ} [Fact 
     f ξ ^ n ∣ f x → ξ ^ n ∣ x)
 
 include hI hsurj hdvd in
-/-- Canonical ring isomorphism identifying Mathlib's `BDeRhamPlus R p` (which is definitionally
-`AdicCompletion (RingHom.ker (fontaineThetaInvertP R p)) _`) with the `(f ξ)`-adic completion of
-`B` under `f : W(R♭)[1/p] →ₐ[A] B`. -/
+/-- Canonical ring isomorphism identifying Mathlib's {lean}`BDeRhamPlus R p` (which is
+definitionally
+$`\operatorname{AdicCompletion}(\ker(\operatorname{fontaineThetaInvertP}(R, p)), \_)`) with the
+{lean}`(f ξ)`-adic completion of {lean}`B` under $`f \colon W(R^\flat)[1/p] \to B` (an $`A`-algebra
+homomorphism). -/
 noncomputable def bDeRhamPlusEquiv :
     BDeRhamPlus R p ≃+* AdicCompletion (span {f ξ}) B :=
   -- `BDeRhamPlus R p` is definitionally `AdicCompletion (ker (fontaineThetaInvertP R p)) _`.
   (AdicCompletion.mapEquivOfSpanSingleton f hI hsurj hdvd).toRingEquiv
 
-/-- `bDeRhamPlusEquiv` agrees pointwise with `AdicCompletion.mapEquivOfSpanSingleton`. -/
+/-- {name}`bDeRhamPlusEquiv` agrees pointwise with {name}`AdicCompletion.mapEquivOfSpanSingleton`.
+-/
 theorem bDeRhamPlusEquiv_apply (z : BDeRhamPlus R p) :
     bDeRhamPlusEquiv f hI hsurj hdvd z =
       AdicCompletion.mapEquivOfSpanSingleton f hI hsurj hdvd z := by
   unfold bDeRhamPlusEquiv; rfl
 
-/-- `bDeRhamPlusEquiv` intertwines `AdicCompletion.evalₐ` with `Ideal.quotientMap`. -/
+/-- {name}`bDeRhamPlusEquiv` intertwines {name}`AdicCompletion.evalₐ` with
+{name}`Ideal.quotientMap`. -/
 @[simp]
 theorem evalₐ_bDeRhamPlusEquiv (n : ℕ) (z : BDeRhamPlus R p) :
     AdicCompletion.evalₐ (span {f ξ}) n (bDeRhamPlusEquiv f hI hsurj hdvd z) =
@@ -92,7 +111,7 @@ theorem evalₐ_bDeRhamPlusEquiv (n : ℕ) (z : BDeRhamPlus R p) :
         (AdicCompletion.evalₐ (RingHom.ker (fontaineThetaInvertP R p)) n z) :=
   AdicCompletion.evalₐ_mapEquivOfSpanSingleton f hI hsurj hdvd n z
 
-/-- `bDeRhamPlusEquiv` intertwines `AdicCompletion.of` along `f`. -/
+/-- {name}`bDeRhamPlusEquiv` intertwines {name}`AdicCompletion.of` along {lean}`f`. -/
 @[simp]
 theorem bDeRhamPlusEquiv_of (x : Localization.Away (p : WittVector p (PreTilt R p))) :
     bDeRhamPlusEquiv f hI hsurj hdvd
@@ -100,16 +119,17 @@ theorem bDeRhamPlusEquiv_of (x : Localization.Away (p : WittVector p (PreTilt R 
       AdicCompletion.of (span {f ξ}) B (f x) :=
   AdicCompletion.mapEquivOfSpanSingleton_of f hI hsurj hdvd x
 
-/-- The inverse of `bDeRhamPlusEquiv` sends `AdicCompletion.of _ B (f x)` back to
-`AdicCompletion.of _ _ x`. -/
+/-- The inverse of {name}`bDeRhamPlusEquiv` sends $`\operatorname{of}(\_, B, f(x))` back to
+{lean}`AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ x`. -/
 @[simp]
 theorem bDeRhamPlusEquiv_symm_of (x : Localization.Away (p : WittVector p (PreTilt R p))) :
     (bDeRhamPlusEquiv f hI hsurj hdvd).symm (AdicCompletion.of (span {f ξ}) B (f x)) =
       AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ x :=
   (bDeRhamPlusEquiv f hI hsurj hdvd).injective (by simp)
 
-/-- Compatibility of `bDeRhamPlusEquiv` with `fontaineThetaBDeRhamPlus R p`: if `b : B` represents
-`evalOneₐ (span {f ξ}) (bDeRhamPlusEquiv ... z)`, then `θB b = fontaineThetaBDeRhamPlus R p z`. -/
+/-- Compatibility of {name}`bDeRhamPlusEquiv` with {lean}`fontaineThetaBDeRhamPlus R p`: if $`b : B`
+represents {lean}`AdicCompletion.evalOneₐ (span {f ξ}) (bDeRhamPlusEquiv f hI hsurj hdvd z)`, then
+{lean}`θB b = fontaineThetaBDeRhamPlus R p z`. -/
 theorem bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus (θB : B →+* Localization.Away (p : R))
     (hθ : θB.comp f.toRingHom = fontaineThetaInvertP R p) (z : BDeRhamPlus R p) (b : B)
     (hb : AdicCompletion.evalOneₐ (span {f ξ}) (bDeRhamPlusEquiv f hI hsurj hdvd z) =
@@ -134,7 +154,8 @@ theorem bDeRhamPlusEquiv_fontaineThetaBDeRhamPlus (θB : B →+* Localization.Aw
     (fontaineThetaBDeRhamPlus_eq_of_evalOneₐ R p z x
       (AdicCompletion.evalOneₐ_eq_mk_of_evalₐ_one hx.symm)).symm
 
-/-- `bDeRhamPlusEquiv` preserves the principal ideal filtration generated by the image of `ξ`. -/
+/-- {name}`bDeRhamPlusEquiv` preserves the principal ideal filtration generated by the image of
+{lean}`ξ`. -/
 theorem bDeRhamPlusEquiv_mem_span_pow_iff (n : ℕ) (z : BDeRhamPlus R p) :
     bDeRhamPlusEquiv f hI hsurj hdvd z ∈
         span {AdicCompletion.of (span {f ξ}) B (f ξ)} ^ n ↔
@@ -148,8 +169,9 @@ theorem bDeRhamPlusEquiv_mem_span_pow_iff (n : ℕ) (z : BDeRhamPlus R p) :
   rw [← hmap]
   exact Ideal.apply_mem_of_equiv_iff
 
-/-- `bDeRhamPlusEquiv` preserves the `n`-th truncation kernels `ker (evalₐ _ n)` (hence the
-canonical adic topology on `BDeRhamPlus R p`). -/
+/-- {name}`bDeRhamPlusEquiv` preserves the {lean}`n`-th truncation kernels $`\ker` of
+{name}`AdicCompletion.evalₐ` at level $`n` (hence the canonical adic topology on
+{lean}`BDeRhamPlus R p`). -/
 theorem evalₐ_bDeRhamPlusEquiv_eq_zero_iff (n : ℕ) (z : BDeRhamPlus R p) :
     AdicCompletion.evalₐ (span {f ξ}) n (bDeRhamPlusEquiv f hI hsurj hdvd z) = 0 ↔
       AdicCompletion.evalₐ (RingHom.ker (fontaineThetaInvertP R p)) n z = 0 := by
@@ -157,7 +179,9 @@ theorem evalₐ_bDeRhamPlusEquiv_eq_zero_iff (n : ℕ) (z : BDeRhamPlus R p) :
   exact _root_.map_eq_zero_iff _
     (Ideal.quotientMap_pow_bijective f.toRingHom hI hsurj n (hdvd n)).injective
 
-/-- `bDeRhamPlusEquiv` maps `Submonoid.powers (of ξ)` onto `Submonoid.powers (of (f ξ))`. -/
+/-- {name}`bDeRhamPlusEquiv` maps
+{lean}`Submonoid.powers (AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ ξ)` onto
+{lean}`Submonoid.powers (AdicCompletion.of (span {f ξ}) B (f ξ))`. -/
 theorem map_powers_bDeRhamPlusEquiv :
     (Submonoid.powers (M := BDeRhamPlus R p)
         (AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ ξ)).map
@@ -168,15 +192,17 @@ theorem map_powers_bDeRhamPlusEquiv :
     (congrArg Submonoid.powers (bDeRhamPlusEquiv_of f hI hsurj hdvd ξ))
 
 include hI hsurj hdvd in
-/-- Canonical ring isomorphism extending `bDeRhamPlusEquiv` after localizing away from `ξ`,
-identifying Mathlib's `BDeRham R p` with `Localization.Away (of (f ξ))`. -/
+/-- Canonical ring isomorphism extending {name}`bDeRhamPlusEquiv` after localizing away from
+{lean}`ξ`, identifying Mathlib's {lean}`BDeRham R p` with
+{lean}`Localization.Away (AdicCompletion.of (span {f ξ}) B (f ξ))`. -/
 noncomputable def bDeRhamEquiv :
     BDeRham R p ≃+* Localization.Away (AdicCompletion.of (span {f ξ}) B (f ξ)) := by
   letI := isLocalization_away_bDeRham R p hI
   exact IsLocalization.ringEquivOfRingEquiv _ _ (bDeRhamPlusEquiv f hI hsurj hdvd)
     (map_powers_bDeRhamPlusEquiv f hI hsurj hdvd)
 
-/-- `bDeRhamEquiv` extends `bDeRhamPlusEquiv` along `algebraMap (BDeRhamPlus R p) (BDeRham R p)`. -/
+/-- {name}`bDeRhamEquiv` extends {name}`bDeRhamPlusEquiv` along
+{lean}`algebraMap (BDeRhamPlus R p) (BDeRham R p)`. -/
 @[simp]
 theorem bDeRhamEquiv_algebraMap (z : BDeRhamPlus R p) :
     bDeRhamEquiv f hI hsurj hdvd (algebraMap (BDeRhamPlus R p) (BDeRham R p) z) =
@@ -184,7 +210,9 @@ theorem bDeRhamEquiv_algebraMap (z : BDeRhamPlus R p) :
   let := isLocalization_away_bDeRham R p hI
   exact IsLocalization.ringEquivOfRingEquiv_eq (map_powers_bDeRhamPlusEquiv f hI hsurj hdvd) z
 
-/-- The inverse of `bDeRhamEquiv` extends `(bDeRhamPlusEquiv).symm` along `algebraMap`. -/
+/-- The inverse of {name}`bDeRhamEquiv` extends {lean}`(bDeRhamPlusEquiv f hI hsurj hdvd).symm`
+along {name}`algebraMap`.
+-/
 @[simp]
 theorem bDeRhamEquiv_symm_algebraMap (y : AdicCompletion (span {f ξ}) B) :
     (bDeRhamEquiv f hI hsurj hdvd).symm (algebraMap _ _ y) =

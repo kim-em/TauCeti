@@ -8,67 +8,78 @@ module
 public import TauCeti.RingTheory.AdicCompletion.Quotient
 public import TauCeti.RingTheory.Perfectoid.Integral.Torsion
 import TauCeti.Algebra.CharP.Lemmas
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Integral perfectoid rings are reduced, and their torsion-free quotients
 
-Let `A` be an integral perfectoid ring (`TauCeti.Perfectoid.IsIntegralPerfectoid`), with tilt
-`A♭ = PreTilt A p` and sharp map `x ↦ x♯ = x.untilt`. This file shows that `A` is reduced
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`), with no torsion-freeness assumption, and
-that removing the `ϖ`-torsion of `A`, for `ϖ ^ p ∣ p` with `A` complete for `ϖ`, gives again an
-integral perfectoid ring (`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`)
-(Česnavičius–Scholze, *Purity for flat cohomology*, §2.1.3).
+Let $`A` be an integral perfectoid ring ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid`), with tilt
+$`A^\flat = \operatorname{PreTilt}(A, p)` and sharp map $`x \mapsto x^\sharp`, given by
+{name}`PreTilt.untilt` of $`x`. This file shows that $`A` is reduced
+({forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`), with no torsion-freeness assumption,
+and that removing the $`\varpi`-torsion of $`A`, for $`\varpi^p \mid p` with $`A` complete for
+$`\varpi`, gives again an integral perfectoid ring
+({forward}`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`) (Česnavičius–Scholze,
+_Purity for flat cohomology_, §2.1.3).
 
-Reducedness is what makes torsion in `A` well behaved. In a reduced ring an element killed by a
-power of `ϖ` is killed by `ϖ`, so `A[ϖ^∞] = A[ϖ]`
-(`Submodule.torsion'_powers_eq_torsionBy_of_isReduced`), and all roots of a compatible system of
-`p`-power roots of `ϖ` have the same annihilator (`Submodule.torsionBy_eq_of_succ_pow_eq`).
+Reducedness is what makes torsion in $`A` well behaved. In a reduced ring an element killed by a
+power of $`\varpi` is killed by $`\varpi`, so $`A[\varpi^{\infty}] = A[\varpi]`
+({name}`Submodule.torsion'_powers_eq_torsionBy_of_isReduced`), and all roots of a compatible system
+of $`p`-power roots of $`\varpi` have the same annihilator
+({name}`Submodule.torsionBy_eq_of_succ_pow_eq`).
 
-The argument uses two facts about `A`: for `t♯` associated to a divisor `π` of `p`, the sharp map
-is an isomorphism `A♭[t] ≅ A[π]` (`PreTilt.torsionByEquiv`); and relative Frobenius
-`A ⧸ (π) → A ⧸ (π ^ p)` is injective when `π ^ p ∣ p` and `A` is `π`-adically complete
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_injective`).
+The argument uses two facts about $`A`: for $`t^\sharp` associated to a divisor $`\pi` of $`p`, the
+sharp map is an isomorphism $`A^\flat[t] \cong A[\pi]` ({name}`PreTilt.torsionByEquiv`); and
+relative Frobenius $`A / (\pi) \to A / (\pi^p)` is injective when $`\pi^p \mid p` and $`A` is
+$`\pi`-adically complete
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.frobeniusModPow_injective`).
 
-* **Torsion consists of `p`-th powers of torsion.** If `π y = 0`, write `y = σ♯` with `t σ = 0`.
-  As `A♭` is perfect, `σ = τ ^ p` with `t τ = 0`, since `(t τ) ^ p = t ^ (p - 1) t σ = 0` and `A♭`
-  is reduced. So `y = w ^ p` with `w = τ♯` killed by `π`.
-* **`A ⧸ A[p]` has no nonzero element with vanishing `p`-th power.** Choose `π` with `π ^ p`
-  associated to `p`, a sharp of a `p`-th root in `A♭`. If `p x ^ p = 0`, write `x ^ p = w ^ p`
-  with `p w = 0`. As `p` kills `w`, `(x - w) ^ p = x ^ p - w ^ p = 0`, so `π ∣ x - w`; writing
-  `x - w = π z` gives `p z ^ p = 0`. Iterating, `p x` is divisible by every power of `π`, hence
-  `p x = 0`.
-* **Reducedness.** If `x ^ p = 0`, then `p x = 0` by the previous step, so `x = σ♯` with
-  `t σ = 0`, and `(σ ^ p)♯ = x ^ p = 0`. The sharp map is injective on `t`-torsion, so `σ ^ p = 0`,
-  hence `σ = 0` and `x = 0`.
-* **Removing `ϖ`-torsion.** The quotient `A ⧸ A[ϖ]` is `ϖ`-adically complete
-  (`IsAdicComplete.quotient_torsionBy`), and the class of `ϖ` is a nonzerodivisor there since `A`
-  is reduced (`Submodule.mk_mem_nonZeroDivisors_quotient_torsionBy`). Relative Frobenius of the
-  quotient is surjective because that of `A` is. It is injective: if `y ^ p - ϖ ^ p c` is killed
-  by `ϖ`, it is `w ^ p` with `ϖ w = 0`, so `ϖ ^ p ∣ (y - w) ^ p` and `ϖ ∣ y - w`. The relative
-  Frobenius criterion (`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`)
-  concludes.
+* *Torsion consists of $`p`-th powers of torsion.* If $`\pi y = 0`, write $`y = \sigma^\sharp` with
+  $`t \sigma = 0`. As $`A^\flat` is perfect, $`\sigma = \tau^p` with $`t \tau = 0`, since
+  $`(t \tau)^p = t^{p - 1} t \sigma = 0` and $`A^\flat` is reduced. So $`y = w^p` with
+  $`w = \tau^\sharp` killed by $`\pi`.
+* *$`A / A[p]` has no nonzero element with vanishing $`p`-th power.* Choose $`\pi` with $`\pi^p`
+  associated to $`p`, a sharp of a $`p`-th root in $`A^\flat`. If $`p x^p = 0`, write $`x^p = w^p`
+  with $`p w = 0`. As $`p` kills $`w`, $`(x - w)^p = x^p - w^p = 0`, so $`\pi \mid x - w`; writing
+  $`x - w = \pi z` gives $`p z^p = 0`. Iterating, $`p x` is divisible by every power of $`\pi`,
+  hence $`p x = 0`.
+* *Reducedness.* If $`x^p = 0`, then $`p x = 0` by the previous step, so $`x = \sigma^\sharp` with
+  $`t \sigma = 0`, and $`(\sigma^p)^\sharp = x^p = 0`. The sharp map is injective on $`t`-torsion,
+  so $`\sigma^p = 0`, hence $`\sigma = 0` and $`x = 0`.
+* *Removing $`\varpi`-torsion.* The quotient $`A / A[\varpi]` is $`\varpi`-adically complete
+  ({name}`IsAdicComplete.quotient_torsionBy`), and the class of $`\varpi` is a nonzerodivisor there
+  since $`A` is reduced ({name}`Submodule.mk_mem_nonZeroDivisors_quotient_torsionBy`). Relative
+  Frobenius of the quotient is surjective because that of $`A` is. It is injective: if
+  $`y^p - \varpi^p c` is killed by $`\varpi`, it is $`w^p` with $`\varpi w = 0`, so
+  $`\varpi^p \mid (y - w)^p` and $`\varpi \mid y - w`. The relative Frobenius criterion
+  ({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`) concludes.
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero`: if `t♯` is associated
-  to a divisor `π` of `p`, every element killed by `π` is the `p`-th power of one killed by `π`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero_of_pow_dvd`: if `ϖ ^ p ∣ p`
-  and `A` is `ϖ`-adically complete, every element killed by `ϖ` is the `p`-th power of one killed by
-  `ϖ` and `p`.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`: an integral perfectoid ring is reduced.
-* `TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`: if `ϖ ^ p ∣ p` and `A` is
-  `ϖ`-adically complete, then `A ⧸ A[ϖ]` is integral perfectoid.
-* `TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsion'_powers`: under the same hypotheses,
-  the `ϖ`-torsion-free quotient `A ⧸ A[ϖ^∞]` is integral perfectoid. The class of `ϖ` is a
-  nonzerodivisor there (`Submodule.mk_mem_nonZeroDivisors_quotient_torsion'_powers`), and
-  `A[ϖ^∞] = A[ϖ]` because `A` is reduced
-  (`Submodule.torsion'_powers_eq_torsionBy_of_isReduced` with
-  `TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`).
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero`: if $`t^\sharp` is
+  associated to a divisor $`\pi` of $`p`, every element killed by $`\pi` is the $`p`-th power of one
+  killed by $`\pi`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_pow_eq_of_mul_eq_zero_of_pow_dvd`: if
+  $`\varpi^p \mid p` and $`A` is $`\varpi`-adically complete, every element killed by $`\varpi` is
+  the $`p`-th power of one killed by $`\varpi` and $`p`.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`: an integral perfectoid ring is
+  reduced.
+* {forward}`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`: if $`\varpi^p \mid p` and
+  $`A` is $`\varpi`-adically complete, then $`A / A[\varpi]` is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsion'_powers`: under the same
+  hypotheses, the $`\varpi`-torsion-free quotient $`A / A[\varpi^{\infty}]` is integral perfectoid.
+  The class of $`\varpi` is a nonzerodivisor there
+  ({name}`Submodule.mk_mem_nonZeroDivisors_quotient_torsion'_powers`), and
+  $`A[\varpi^{\infty}] = A[\varpi]` because $`A` is reduced
+  ({name}`Submodule.torsion'_powers_eq_torsionBy_of_isReduced` with
+  {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.isReduced`).
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, §2.1.3.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.10.
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, §2.1.3.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.10.
 -/
 
 public section
@@ -81,9 +92,10 @@ namespace IsIntegralPerfectoid
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [IsIntegralPerfectoid p A]
 
-/-- **Torsion consists of `p`-th powers of torsion.** In an integral perfectoid ring `A`, let
-`t : A♭` have `t♯` associated to a divisor `π` of `p`. Every element of `A` killed by `π` is the
-`p`-th power of an element killed by `π`. -/
+/-- *Torsion consists of {lean}`p`-th powers of torsion.* In an integral perfectoid ring {lean}`A`,
+let {lean}`(t : PreTilt A p)` have $`t^\sharp` associated to a divisor {lean}`π` of {lean}`p`. Every
+element of {lean}`A` killed by {lean}`π` is the {lean}`p`-th power of an element killed by
+{lean}`π`. -/
 theorem exists_pow_eq_of_mul_eq_zero [Fact ¬IsUnit (p : A)] {t : PreTilt A p} {π : A}
     (ht : Associated t.untilt π) (hπ : π ∣ (p : A)) {y : A} (hy : π * y = 0) :
     ∃ w : A, π * w = 0 ∧ w ^ p = y := by
@@ -97,9 +109,10 @@ theorem exists_pow_eq_of_mul_eq_zero [Fact ¬IsUnit (p : A)] {t : PreTilt A p} {
   · rw [mul_right_comm, ← map_mul, hτ, PreTilt.untilt_zero, zero_mul]
   · rw [← map_pow, frobeniusEquiv_symm_pow_p]
 
-/-- **`ϖ`-torsion consists of `p`-th powers of `p`-torsion.** In an integral perfectoid ring `A`
-that is `ϖ`-adically complete with `ϖ ^ p ∣ p`, every element killed by `ϖ` is the `p`-th power of
-an element killed by both `ϖ` and `p`. -/
+/-- *{lean}`ϖ`-torsion consists of {lean}`p`-th powers of {lean}`p`-torsion.* In an integral
+perfectoid ring {lean}`A` that is {lean}`ϖ`-adically complete with $`\varpi^p \mid p`, every element
+killed by {lean}`ϖ` is the {lean}`p`-th power of an element killed by both {lean}`ϖ` and {lean}`p`.
+-/
 theorem exists_pow_eq_of_mul_eq_zero_of_pow_dvd {ϖ : A} (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] {w : A} (hw : ϖ * w = 0) :
     ∃ v : A, ϖ * v = 0 ∧ (p : A) * v = 0 ∧ v ^ p = w := by
@@ -112,8 +125,8 @@ theorem exists_pow_eq_of_mul_eq_zero_of_pow_dvd {ϖ : A} (hϖ : ϖ ^ p ∣ (p : 
   obtain ⟨d, hd⟩ := hϖp
   exact ⟨v, hv, by rw [hd, mul_right_comm, hv, zero_mul], rfl⟩
 
-/-- **`A ⧸ A[p]` has no nonzero element with vanishing `p`-th power.** In an integral perfectoid
-ring, if `p` kills `x ^ p`, then `p` kills `x`. -/
+/-- *$`A / A[p]` has no nonzero element with vanishing {lean}`p`-th power.* In an integral
+perfectoid ring, if {lean}`p` kills $`x^p`, then {lean}`p` kills {lean}`x`. -/
 private theorem natCast_mul_eq_zero_of_natCast_mul_pow_eq_zero {x : A} (hx : (p : A) * x ^ p = 0) :
     (p : A) * x = 0 := by
   rcases subsingleton_or_nontrivial A with hA | hA
@@ -155,9 +168,9 @@ private theorem natCast_mul_eq_zero_of_natCast_mul_pow_eq_zero {x : A} (hx : (p 
 
 variable (p) in
 include p in
-/-- **Integral perfectoid rings are reduced** (Česnavičius–Scholze, *Purity for flat cohomology*,
-§2.1.3). No torsion-freeness is assumed. This is not an instance, as `p` cannot be inferred from
-`IsReduced A`. -/
+/-- *Integral perfectoid rings are reduced* (Česnavičius–Scholze, _Purity for flat cohomology_,
+§2.1.3). No torsion-freeness is assumed. This is not an instance, as {lean}`p` cannot be inferred
+from {lean}`IsReduced A`. -/
 theorem isReduced : IsReduced A := by
   rcases subsingleton_or_nontrivial A with hA | hA
   · infer_instance
@@ -184,12 +197,12 @@ open IsIntegralPerfectoid
 
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [IsIntegralPerfectoid p A]
 
-/-- **Removing `ϖ`-torsion from an integral perfectoid ring** (Česnavičius–Scholze, *Purity for
-flat cohomology*, §2.1.3). Let `A` be integral perfectoid and `ϖ`-adically complete with
-`ϖ ^ p ∣ p`. Then the quotient `A ⧸ A[ϖ]` of `A` by its `ϖ`-torsion is integral perfectoid. As `A`
-is reduced, `A[ϖ]` is all of the `ϖ`-power torsion
-(`Submodule.torsion'_powers_eq_torsionBy_of_isReduced`), and the class of `ϖ` is a nonzerodivisor
-of `A ⧸ A[ϖ]` (`Submodule.mk_mem_nonZeroDivisors_quotient_torsionBy`). -/
+/-- *Removing {lean}`ϖ`-torsion from an integral perfectoid ring* (Česnavičius–Scholze, *Purity for
+flat cohomology*, §2.1.3). Let {lean}`A` be integral perfectoid and {lean}`ϖ`-adically complete with
+$`\varpi^p \mid p`. Then the quotient $`A / A[\varpi]` of {lean}`A` by its {lean}`ϖ`-torsion is
+integral perfectoid. As {lean}`A` is reduced, $`A[\varpi]` is all of the {lean}`ϖ`-power torsion
+({name}`Submodule.torsion'_powers_eq_torsionBy_of_isReduced`), and the class of {lean}`ϖ` is a
+nonzerodivisor of $`A / A[\varpi]` ({name}`Submodule.mk_mem_nonZeroDivisors_quotient_torsionBy`). -/
 theorem isIntegralPerfectoid_quotient_torsionBy {ϖ : A} (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] :
     IsIntegralPerfectoid p (A ⧸ Submodule.torsionBy A A ϖ) := by
@@ -225,12 +238,13 @@ theorem isIntegralPerfectoid_quotient_torsionBy {ϖ : A} (hϖ : ϖ ^ p ∣ (p : 
     exact ⟨Ideal.Quotient.mk T y, by
       simpa only [map_pow, map_sub] using map_dvd (Ideal.Quotient.mk T) hy⟩
 
-/-- **The `ϖ`-torsion-free quotient of an integral perfectoid ring** (Česnavičius–Scholze, *Purity
-for flat cohomology*, §2.1.3). Let `A` be integral perfectoid and `ϖ`-adically complete with
-`ϖ ^ p ∣ p`. Then the quotient `A ⧸ A[ϖ^∞]` of `A` by its `ϖ`-power torsion is integral
-perfectoid, and the class of `ϖ` is a nonzerodivisor there
-(`Submodule.mk_mem_nonZeroDivisors_quotient_torsion'_powers`). As `A` is reduced, this is the
-quotient `A ⧸ A[ϖ]` of `TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`. -/
+/-- *The {lean}`ϖ`-torsion-free quotient of an integral perfectoid ring* (Česnavičius–Scholze,
+*Purity for flat cohomology*, §2.1.3). Let {lean}`A` be integral perfectoid and {lean}`ϖ`-adically
+complete with $`\varpi^p \mid p`. Then the quotient $`A / A[\varpi^{\infty}]` of {lean}`A` by its
+{lean}`ϖ`-power torsion is integral perfectoid, and the class of {lean}`ϖ` is a nonzerodivisor there
+({name}`Submodule.mk_mem_nonZeroDivisors_quotient_torsion'_powers`). As {lean}`A` is reduced, this
+is the quotient $`A / A[\varpi]` of
+{name}`TauCeti.Perfectoid.isIntegralPerfectoid_quotient_torsionBy`. -/
 theorem isIntegralPerfectoid_quotient_torsion'_powers {ϖ : A} (hϖ : ϖ ^ p ∣ (p : A))
     [IsAdicComplete (span {ϖ}) A] :
     IsIntegralPerfectoid p (A ⧸ Submodule.torsion' A A (Submonoid.powers ϖ)) := by

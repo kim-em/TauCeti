@@ -10,20 +10,24 @@ public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Logarithm.TateModule
 public import Mathlib.LinearAlgebra.TensorProduct.Basis
 import TauCeti.RingTheory.Perfectoid.AMax.CyclotomicLogarithm
 import TauCeti.RingTheory.Perfectoid.Cyclotomic.Regular
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The rational Tate logarithm in crystalline plus periods
 
-Over a domain, the image of the rationalization of `tateLogarithm` is the span of the
-logarithm of any primitive root system `ε`. This span is one-dimensional if `xi p ε`
-generates ker θ.
-For injectivity we detect the logarithm in the maximal period ring using
-`toBMaxPlus_cyclotomicLogarithm_ne_zero`. Only this test uses the cyclotomic presentation
-of the divided-power envelope. The logarithm itself works in any principal presentation.
+Over a domain, the image of the rationalization of
+{forward_lean (ns := TauCeti.Perfectoid.BCrisPlus)}`tateLogarithm` is the span of the logarithm of
+any primitive root system $`\varepsilon`. This span is one-dimensional if $`xi p \varepsilon`
+generates ker θ. For injectivity we detect the logarithm in the maximal period ring using
+{name (full := TauCeti.Perfectoid.toBMaxPlus_cyclotomicLogarithm_ne_zero)}`toBMaxPlus_cyclotomicLogarithm_ne_zero`.
+Only this test uses the cyclotomic presentation of the divided-power envelope. The logarithm itself
+works in any principal presentation.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §2.3.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §2.3.
 -/
 
 public noncomputable section
@@ -85,8 +89,9 @@ theorem range_rationalTateLogarithm :
   simp [Module.Basis.baseChange_apply]
 
 include hker in
-/-- Over a domain, if `xi p ε` of a primitive root system `ε` generates ker θ, the logarithm
-of `ε` stays nonzero in `BCrisPlus p ξ` for every generator `ξ` of ker θ. -/
+/-- Over a domain, if {lean}`xi p ε` of a primitive root system {lean}`ε` generates ker θ, the
+logarithm of {lean}`ε` stays nonzero in {lean}`BCrisPlus p ξ` for every generator {lean}`ξ` of ker
+θ. -/
 theorem algebraMap_tateLogarithm_ne_zero :
     algebraMap (ACris p ξ) (BCrisPlus p ξ)
       (tateLogarithm p hξ (tateModuleEquiv O p hε.toTateSubgroup)) ≠ 0 := by
@@ -108,15 +113,15 @@ private theorem rationalTateLogarithm_injective_iff :
     LinearMap.coe_comp, Function.comp_assoc]
 
 include hε hker in
-/-- Over a domain where `xi p ε` generates ker θ for some primitive root system `ε`,
-the rational Tate logarithm embeds the rational Tate twist for any generator `ξ` of ker θ. -/
+/-- Over a domain where {lean}`xi p ε` generates ker θ for some primitive root system {lean}`ε`,
+the rational Tate logarithm embeds the rational Tate twist for any generator {lean}`ξ` of ker θ. -/
 theorem rationalTateLogarithm_injective : Function.Injective (rationalTateLogarithm p hξ) := by
   rw [rationalTateLogarithm_injective_iff p hξ hε, linearIndependent_unique_iff]
   simpa using algebraMap_tateLogarithm_ne_zero p hξ hε hker
 
 include hε hker in
-/-- Over a domain where `xi p ε` generates ker θ for some primitive root system `ε`,
-the integral Tate logarithm is injective for any generator `ξ` of ker θ. -/
+/-- Over a domain where {lean}`xi p ε` generates ker θ for some primitive root system {lean}`ε`,
+the integral Tate logarithm is injective for any generator {lean}`ξ` of ker θ. -/
 theorem tateLogarithm_injective : Function.Injective (tateLogarithm p hξ) := by
   have hinj := (rationalTateLogarithm_injective_iff p hξ hε).mp
     (rationalTateLogarithm_injective p hξ hε hker)

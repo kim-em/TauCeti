@@ -7,37 +7,51 @@ module
 
 public import TauCeti.RingTheory.Perfectoid.BDeRham.Thickening
 public import TauCeti.RingTheory.RingHom.SquareZero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting multiplication by `μ` on the second Fontaine thickening
+# Twisting multiplication by $`\mu` on the second Fontaine thickening
 
-For a `p`-adically complete commutative ring `S` in which `p` is not a unit, the projection
-`fontaineThickeningProj S p 2 two_ne_zero : fontaineThickening S p 2 →+* S[1/p]` has square-zero
-kernel (making `fontaineThickening S p 2` a square-zero thickening of `S[1/p]` whenever `θ_S[1/p]`
-is surjective). Given `f : R →+* S`, a ring automorphism `g : R ≃+* R`, and `μ, χ : W(R♭)` with
-`θ_R(μ) = 0` and `g⁻¹(μ) - χ * μ ∈ (μ²)` (as holds for `μ = [ε] - 1` and the cyclotomic character
-`χ(g⁻¹)` in `A_inf`), the relation `μ² = 0` in `fontaineThickening S p 2` implies that the image
-of `μ` along `f` equals the image of `χ` times the image of `μ` along `f.comp g`, and hence that
-`RingHom.squareZeroMul` for `μ` along `f` equals `RingHom.squareZeroMul` for `μ` along `f.comp g`
-scaled by the image `algebraMap S _ (f (g (fontaineTheta R p χ)))` of `χ` along `f.comp g` in
-`S[1/p]`.
+For a $`p`-adically complete commutative ring $`S` in which $`p` is not a unit, the projection the
+ring homomorphism $`\operatorname{fontaineThickeningProj}(S, p, 2)` (built from the proof that
+$`2 \neq 0`) from $`\operatorname{fontaineThickening}(S, p, 2)` to $`S[1/p]` has square-zero kernel
+(making $`\operatorname{fontaineThickening}(S, p, 2)` a square-zero thickening of $`S[1/p]` whenever
+$`\theta_S[1/p]` is surjective). Given a ring homomorphism $`f \colon R \to S`, a ring automorphism
+$`g \colon R \simeq_{+*} R`, and $`\mu, \chi \in W(R^\flat)` with $`\theta_R(\mu) = 0` and
+$`g^{-1}(\mu) - \chi \cdot \mu \in (\mu^2)` (as holds for $`\mu = [\varepsilon] - 1` and the
+cyclotomic character $`\chi(g^{-1})` in $`A_{\inf}`), the relation $`\mu^2 = 0` in
+$`\operatorname{fontaineThickening}(S, p, 2)` implies that the image of $`\mu` along $`f` equals the
+image of $`\chi` times the image of $`\mu` along $`f \circ g`, and hence that
+{name}`RingHom.squareZeroMul` for $`\mu` along $`f` equals {name}`RingHom.squareZeroMul` for $`\mu`
+along $`f \circ g` scaled by the image
+$`\operatorname{algebraMap}(S, \_, f(g(\operatorname{fontaineTheta}(R, p, \chi))))` of $`\chi` along
+$`f \circ g` in $`S[1/p]`.
 
 ## Main results
 
-* `TauCeti.algebraMap_fontaineThickening_eq_mul_twist`: if `g⁻¹(μ) - χ * μ ∈ (μ²)` in `W(R♭)`
-  with `θ_R(μ) = 0`, then the image of `μ` in `fontaineThickening S p 2` along `f : R →+* S` equals
-  the image of `χ` times the image of `μ` along the twisted map `f.comp g`.
-* `TauCeti.squareZeroMul_fontaineThickeningProj_twist`: `RingHom.squareZeroMul` on
-  `fontaineThickeningProj S p 2` for the image of `μ` along `f` at `t` equals
-  `RingHom.squareZeroMul` for the image of `μ` along `f.comp g` at `c_χ * t`, where
-  `c_χ = algebraMap S _ (f (g (fontaineTheta R p χ)))` is the image of `χ` along `f.comp g` in
-  `S[1/p]`.
+* {forward}`TauCeti.algebraMap_fontaineThickening_eq_mul_twist`: if
+  $`g^{-1}(\mu) - \chi \cdot \mu \in (\mu^2)` in $`W(R^\flat)` with $`\theta_R(\mu) = 0`, then the
+  image of $`\mu` in $`\operatorname{fontaineThickening}(S, p, 2)` along $`f`, a ring homomorphism
+  from $`R` to $`S` equals the image of $`\chi` times the image of $`\mu` along the twisted map
+  $`f \circ g`.
+* {forward}`TauCeti.squareZeroMul_fontaineThickeningProj_twist`: {name}`RingHom.squareZeroMul` on
+  $`\operatorname{fontaineThickeningProj}(S, p, 2)` for the image of $`\mu` along $`f` at $`t`
+  equals {name}`RingHom.squareZeroMul` for the image of $`\mu` along $`f \circ g` at
+  $`c_{\chi} \cdot t`, where
+  $`c_{\chi} = \operatorname{algebraMap}(S, \_, f(g(\operatorname{fontaineTheta}(R, p, \chi))))` is
+  the image of $`\chi` along $`f \circ g` in $`S[1/p]`.
 
 ## Provenance
 
-Adapted and generalized from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean` (`New.Variety.thickeningOver.mulMu_twist`).
+Adapted and generalized from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file
+[src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean](https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/src/Lib/PadicComparison/HodgeTate/GaloisWeight.lean)
+(the source's twist lemma for multiplication by $`\mu` on thickenings).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -52,9 +66,9 @@ variable {R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [Fact p.Prime]
   [Fact ¬IsUnit (p : R)] [IsAdicComplete (span {(p : R)}) R]
   [Fact ¬IsUnit (p : S)] [IsAdicComplete (span {(p : S)}) S]
 
-/-- If `g⁻¹(μ) - χ * μ ∈ (μ²)` in `W(R♭)` with `θ_R(μ) = 0`, then in `fontaineThickening S p 2` the
-image of `μ` along `f : R →+* S` equals the image of `χ` times the image of `μ` along the twisted
-homomorphism `f.comp g`. -/
+/-- If $`g^{-1}(\mu) - \chi \cdot \mu \in (\mu^2)` in $`W(R^\flat)` with $`\theta_R(\mu) = 0`, then
+in {lean}`fontaineThickening S p 2` the image of {lean}`μ` along {lean}`f : R →+* S` equals the
+image of {lean}`χ` times the image of {lean}`μ` along the twisted homomorphism $`f \circ g`. -/
 theorem algebraMap_fontaineThickening_eq_mul_twist (g : R ≃+* R) (f : R →+* S)
     (μ χ : WittVector p (PreTilt R p)) (hμ : fontaineTheta R p μ = 0)
     (h_twist : ∃ a : WittVector p (PreTilt R p),
@@ -85,12 +99,14 @@ theorem algebraMap_fontaineThickening_eq_mul_twist (g : R ≃+* R) (f : R →+* 
       ← PreTilt.map_comp]
   simp only [map_add, map_mul, map_pow, hsq, zero_mul, add_zero]
 
-/-- **Twist formula for multiplication by `μ` on the second Fontaine thickening.**
-If `g : R ≃+* R` and `μ, χ : W(R♭)` satisfy `θ_R(μ) = 0` and `g⁻¹(μ) - χ * μ ∈ (μ²)`, then for any
-`f : R →+* S` with surjective `θ_S[1/p]`, `RingHom.squareZeroMul` for the image of `μ` along `f`
-equals `RingHom.squareZeroMul` for the image of `μ` along `f.comp g` precomposed with
-multiplication by the image `algebraMap S _ (f (g (fontaineTheta R p χ)))` of `χ` along `f.comp g`
-in `S[1/p]`. -/
+/-- *Twist formula for multiplication by {lean}`μ` on the second Fontaine thickening.* If
+{lean}`g : R ≃+* R` and $`\mu, \chi \in W(R^\flat)` satisfy $`\theta_R(\mu) = 0` and
+$`g^{-1}(\mu) - \chi \cdot \mu \in (\mu^2)`, then for any {lean}`f : R →+* S` with surjective
+$`\theta_S[1/p]`, {name}`RingHom.squareZeroMul` for the image of {lean}`μ` along {lean}`f` equals
+{name}`RingHom.squareZeroMul` for the image of {lean}`μ` along $`f \circ g` precomposed with
+multiplication by the image
+$`\operatorname{algebraMap}(S, \_, f(g(\operatorname{fontaineTheta}(R, p, \chi))))` of {lean}`χ`
+along $`f \circ g` in $`S[1/p]`. -/
 theorem squareZeroMul_fontaineThickeningProj_twist
     (hsurj : Function.Surjective (fontaineThetaInvertP S p))
     (g : R ≃+* R) (f : R →+* S) (μ χ : WittVector p (PreTilt R p)) (hμ : fontaineTheta R p μ = 0)

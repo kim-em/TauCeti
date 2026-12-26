@@ -10,27 +10,35 @@ public import Mathlib.RingTheory.OreLocalization.Ring
 public import Mathlib.Algebra.Algebra.Hom
 public import Mathlib.Algebra.Group.Units.Opposite
 public import TauCeti.Algebra.Ring.Opposite
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Algebra maps and anti-automorphisms of Ore localizations
 
-For a commutative semiring `R₀`, an `R₀`-algebra `R` and a left Ore set `S ⊆ R`, Mathlib gives the
-Ore localization `OreLocalization S R` an `R₀`-algebra structure and proves the universal property
-of `OreLocalization.universalHom` for ring homomorphisms. This file records the `R₀`-linear
-versions: the numerator map as an algebra map (`OreLocalization.numeratorAlgHom`), extensionality
-of algebra maps out of `OreLocalization S R` (`OreLocalization.algHom_ext`), and the universal lift
-(`OreLocalization.universalAlgHom`) with its uniqueness. The ring and algebra injectivity results
-(`universalHom_injective`, `universalAlgHom_injective`) follow from
-`OreLocalization.universalMulHom_injective`. An inclusion of Ore sets induces the canonical
-algebra map `OreLocalization.mapOfLEAlgHom` between their localizations.
+For a commutative semiring $`R_0`, an $`R_0`-algebra $`R` and a left Ore set $`S \subseteq R`,
+Mathlib gives the Ore localization $`\operatorname{OreLocalization}(S, R)` an $`R_0`-algebra
+structure and proves the universal property of {name}`OreLocalization.universalHom` for ring
+homomorphisms. This file records the $`R_0`-linear versions: the numerator map as an algebra map
+({forward}`OreLocalization.numeratorAlgHom`), extensionality of algebra maps out of
+$`\operatorname{OreLocalization}(S, R)` ({forward}`OreLocalization.algHom_ext`), and the universal
+lift ({forward}`OreLocalization.universalAlgHom`) with its uniqueness. The ring and algebra
+injectivity results
+({forward (full := OreLocalization.universalHom_injective)}`universalHom_injective`,
+{forward (full := OreLocalization.universalAlgHom_injective)}`universalAlgHom_injective`) follow
+from {name}`OreLocalization.universalMulHom_injective`. An inclusion of Ore sets induces the
+canonical algebra map {forward}`OreLocalization.mapOfLEAlgHom` between their localizations.
 
-When `R` is a nontrivial ring with no zero divisors and its nonzero elements form a left Ore set,
-`OreLocalization R⁰ R` is Mathlib's division ring of fractions of `R`. More generally, for a
-nontrivial semiring `R` whose non-zero-divisors form a left Ore set, an injective `R₀`-algebra map
-from `R` into a division ring sends non-zero-divisors to units, so it extends uniquely to an
-`R₀`-algebra map out of `OreLocalization R⁰ R` (`OreLocalization.liftAlgHom`), the noncommutative
-analogue of `IsFractionRing.liftAlgHom`. The universal property also extends
-anti-automorphisms preserving the denominators to `RingEquiv.oreLocalizationOp`.
+When $`R` is a nontrivial ring with no zero divisors and its nonzero elements form a left Ore set,
+$`\operatorname{OreLocalization}(R^0, R)` is Mathlib's division ring of fractions of $`R`. More
+generally, for a nontrivial semiring $`R` whose non-zero-divisors form a left Ore set, an injective
+$`R_0`-algebra map from $`R` into a division ring sends non-zero-divisors to units, so it extends
+uniquely to an $`R_0`-algebra map out of $`\operatorname{OreLocalization}(R^0, R)`
+({forward}`OreLocalization.liftAlgHom`), the noncommutative analogue of
+{name (scope := "Mathlib.RingTheory.Localization.FractionRing")}`IsFractionRing.liftAlgHom`. The
+universal property also extends anti-automorphisms preserving the denominators to
+{forward}`RingEquiv.oreLocalizationOp`.
 -/
 
 public section
@@ -44,8 +52,8 @@ section Semiring
 variable (R₀ : Type*) {R : Type*} [CommSemiring R₀] [Semiring R] [Algebra R₀ R]
   {S : Submonoid R} [OreSet S]
 
-/-- The canonical `R₀`-algebra map from `R` to its Ore localization `OreLocalization S R`, sending
-`r` to the fraction `r /ₒ 1`. -/
+/-- The canonical {lean}`R₀`-algebra map from {lean}`R` to its Ore localization
+{lean}`OreLocalization S R`, sending $`r` to the fraction $`r /_{o} 1`. -/
 def numeratorAlgHom : R →ₐ[R₀] OreLocalization S R where
   __ := numeratorRingHom
   commutes' _ := rfl
@@ -79,15 +87,15 @@ theorem ringHom_ext {φ ψ : OreLocalization S R →+* T}
 
 variable {R₀} [Algebra R₀ T]
 
-/-- Two `R₀`-algebra maps out of an Ore localization agreeing on numerators are equal. -/
+/-- Two {lean}`R₀`-algebra maps out of an Ore localization agreeing on numerators are equal. -/
 @[ext high] -- This should have higher precedence than `AlgHom.ext`.
 theorem algHom_ext {φ ψ : OreLocalization S R →ₐ[R₀] T}
     (h : φ.comp (numeratorAlgHom R₀) = ψ.comp (numeratorAlgHom R₀)) : φ = ψ :=
   AlgHom.toRingHom_injective <| ringHom_ext (congrArg AlgHom.toRingHom h)
 
-/-- The universal lift of an `R₀`-algebra map `f : R →ₐ[R₀] T` sending `S` to units of `T`
-to an `R₀`-algebra map `OreLocalization S R →ₐ[R₀] T`: the `R₀`-linear form of
-`OreLocalization.universalHom`. -/
+/-- The universal lift of an {lean}`R₀`-algebra map {lean}`f : R →ₐ[R₀] T` sending {lean}`S` to
+units of {lean}`T` to an {lean}`R₀`-algebra map {lean}`OreLocalization S R →ₐ[R₀] T`: the
+{lean}`R₀`-linear form of {name}`OreLocalization.universalHom`. -/
 def universalAlgHom (f : R →ₐ[R₀] T) (fS : S →* Tˣ) (hf : ∀ s : S, f s = fS s) :
     OreLocalization S R →ₐ[R₀] T where
   __ := universalHom f.toRingHom fS hf
@@ -108,7 +116,7 @@ theorem universalAlgHom_comp_numeratorAlgHom (f : R →ₐ[R₀] T) (fS : S →*
     (hf : ∀ s : S, f s = fS s) : (universalAlgHom f fS hf).comp (numeratorAlgHom R₀) = f :=
   AlgHom.ext <| universalAlgHom_numeratorHom f fS hf
 
-/-- The universal lift is the only `R₀`-algebra map extending `f`. -/
+/-- The universal lift is the only {lean}`R₀`-algebra map extending {lean}`f`. -/
 theorem universalAlgHom_unique (f : R →ₐ[R₀] T) (fS : S →* Tˣ) (hf : ∀ s : S, f s = fS s)
     (φ : OreLocalization S R →ₐ[R₀] T) (hφ : ∀ r : R, φ (numeratorHom r) = f r) :
     φ = universalAlgHom f fS hf :=
@@ -163,10 +171,11 @@ section MapOfLE
 variable (R₀ : Type*) {R : Type*} [CommSemiring R₀] [Semiring R] [Algebra R₀ R]
   {S T : Submonoid R} [OreSet S] [OreSet T]
 
-/-- The canonical `R₀`-algebra map `R[S⁻¹] →ₐ[R₀] R[T⁻¹]` induced by an inclusion `S ≤ T` of
-Ore sets. It preserves the numerator embedding (`mapOfLEAlgHom_comp_numeratorAlgHom`), is the
-identity for a reflexive inclusion (`mapOfLEAlgHom_self`), and respects composition of inclusions
-(`mapOfLEAlgHom_comp_mapOfLEAlgHom`). -/
+/-- The canonical {lean}`R₀`-algebra map {lean}`R[S⁻¹] →ₐ[R₀] R[T⁻¹]` induced by an inclusion
+$`S \le T` of Ore sets. It preserves the numerator embedding
+({forward}`mapOfLEAlgHom_comp_numeratorAlgHom`), is the identity for a reflexive inclusion
+({forward}`mapOfLEAlgHom_self`), and respects composition of inclusions
+({forward}`mapOfLEAlgHom_comp_mapOfLEAlgHom`). -/
 def mapOfLEAlgHom (hST : S ≤ T) : OreLocalization S R →ₐ[R₀] OreLocalization T R :=
   universalAlgHom (numeratorAlgHom R₀ (S := T))
     ((numeratorUnitHom T).comp (Submonoid.inclusion hST)) (fun s ↦ by simp)
@@ -217,8 +226,8 @@ theorem mapOfLEAlgHom_mapOfLEAlgHom {U : Submonoid R} [OreSet U] (hST : S ≤ T)
     mapOfLEAlgHom R₀ hTU (mapOfLEAlgHom R₀ hST x) = mapOfLEAlgHom R₀ (hST.trans hTU) x :=
   DFunLike.congr_fun (mapOfLEAlgHom_comp_mapOfLEAlgHom R₀ hST hTU) x
 
-/-- Composing a universal lift out of `R[T⁻¹]` with the inclusion of `R[S⁻¹]` yields the
-corresponding universal lift out of `R[S⁻¹]`. -/
+/-- Composing a universal lift out of $`R[T^{-1}]` with the inclusion of $`R[S^{-1}]` yields the
+corresponding universal lift out of $`R[S^{-1}]`. -/
 theorem universalAlgHom_comp_mapOfLEAlgHom {A : Type*} [Semiring A] [Algebra R₀ A]
     (hST : S ≤ T) (f : R →ₐ[R₀] A) (fT : T →* Aˣ) (hfT : ∀ t : T, f t = fT t) :
     (universalAlgHom f fT hfT).comp (mapOfLEAlgHom R₀ hST) =
@@ -235,8 +244,8 @@ section Ring
 
 variable {R₀ R : Type*} [CommSemiring R₀] [Ring R] [Algebra R₀ R] {S : Submonoid R} [OreSet S]
 
-/-- The numerator map is injective when `S` consists of left non-zero-divisors, for instance
-when `S ≤ R⁰`. -/
+/-- The numerator map is injective when {lean}`S` consists of left non-zero-divisors, for instance
+when $`S \le R^0`. -/
 theorem numeratorAlgHom_injective (hS : S ≤ nonZeroDivisorsLeft R) :
     Function.Injective (numeratorAlgHom R₀ (S := S)) :=
   numeratorHom_inj hS
@@ -248,9 +257,9 @@ section DivisionRing
 variable {R₀ R D : Type*} [CommSemiring R₀] [Semiring R] [Nontrivial R] [Algebra R₀ R]
   [OreSet R⁰] [DivisionRing D] [Algebra R₀ D]
 
-/-- An injective `R₀`-algebra map `f` from a nontrivial semiring `R`, whose non-zero-divisors
-form a left Ore set, into a division ring extends to `OreLocalization R⁰ R`, as
-`r /ₒ s ↦ (f s)⁻¹ * f r`. -/
+/-- An injective {lean}`R₀`-algebra map {lean}`f` from a nontrivial semiring {lean}`R`, whose
+non-zero-divisors form a left Ore set, into a division ring extends to {lean}`OreLocalization R⁰ R`,
+as $`r /_{o} s \mapsto f(s)^{-1} \cdot f(r)`. -/
 noncomputable def liftAlgHom (f : R →ₐ[R₀] D) (hf : Function.Injective f) :
     OreLocalization R⁰ R →ₐ[R₀] D :=
   universalAlgHom f
@@ -273,7 +282,7 @@ theorem liftAlgHom_comp_numeratorAlgHom (f : R →ₐ[R₀] D) (hf : Function.In
     (liftAlgHom f hf).comp (numeratorAlgHom R₀) = f :=
   universalAlgHom_comp_numeratorAlgHom ..
 
-/-- The lift is the only `R₀`-algebra map extending `f`. -/
+/-- The lift is the only {lean}`R₀`-algebra map extending {lean}`f`. -/
 theorem liftAlgHom_unique (f : R →ₐ[R₀] D) (hf : Function.Injective f)
     (φ : OreLocalization R⁰ R →ₐ[R₀] D) (hφ : ∀ r : R, φ (numeratorHom r) = f r) :
     φ = liftAlgHom f hf :=

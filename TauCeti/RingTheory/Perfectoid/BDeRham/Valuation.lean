@@ -20,27 +20,36 @@ public import TauCeti.RingTheory.Huber.ValuedField
 public import TauCeti.RingTheory.WittVector.PadicInt
 
 import TauCeti.RingTheory.AdicCompletion.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The native de Rham valuation ring
 
-For any `p`-adically complete commutative ring `R` in which `p` is not a unit, this file provides
-the canonical ring homomorphism `toBDeRhamPlus : W(R♭) →+* BDeRhamPlus R p` and the
-`isLocalization_bDeRham` instance identifying `BDeRham R p` as the localization of `BDeRhamPlus R p`
-at the submonoid of kernel generators (and `isLocalization_away_bDeRham` when the kernel is
-principal). It proves that `toBDeRhamPlus` intertwines
-`fontaineThetaBDeRhamPlus` with `fontaineTheta` (`fontaineThetaBDeRhamPlus_toBDeRhamPlus`), and
-that a generator of `ker (fontaineTheta R p)` maps to a generator of
-`ker (fontaineThetaBDeRhamPlus R p)` (`ker_fontaineThetaBDeRhamPlus_eq_span`) that becomes a unit
-in `BDeRham R p` (`isUnit_algebraMap_toBDeRhamPlus`).
+For any $`p`-adically complete commutative ring $`R` in which $`p` is not a unit, this file provides
+the canonical ring homomorphism {forward (full := TauCeti.toBDeRhamPlus)}`toBDeRhamPlus` from
+$`W(R^\flat)` to $`\operatorname{BDeRhamPlus}(R, p)` and the
+{forward (full := TauCeti.isLocalization_bDeRham)}`isLocalization_bDeRham` instance identifying
+$`\operatorname{BDeRham}(R, p)` as the localization of $`\operatorname{BDeRhamPlus}(R, p)` at the
+submonoid of kernel generators (and
+{forward (full := TauCeti.isLocalization_away_bDeRham)}`isLocalization_away_bDeRham` when the kernel
+is principal). It proves that {forward (full := TauCeti.toBDeRhamPlus)}`toBDeRhamPlus` intertwines
+{forward (full := TauCeti.fontaineThetaBDeRhamPlus)}`fontaineThetaBDeRhamPlus` with
+{name}`WittVector.fontaineTheta`
+({forward (full := TauCeti.fontaineThetaBDeRhamPlus_toBDeRhamPlus)}`fontaineThetaBDeRhamPlus_toBDeRhamPlus`),
+and that a generator of $`\ker(\operatorname{fontaineTheta}(R, p))` maps to a generator of
+$`\ker(\operatorname{fontaineThetaBDeRhamPlus}(R, p))`
+({forward (full := TauCeti.ker_fontaineThetaBDeRhamPlus_eq_span)}`ker_fontaineThetaBDeRhamPlus_eq_span`)
+that becomes a unit in $`\operatorname{BDeRham}(R, p)`
+({forward (full := TauCeti.isUnit_algebraMap_toBDeRhamPlus)}`isUnit_algebraMap_toBDeRhamPlus`).
 
-For a `p`-adically complete valuation ring of an algebraically closed characteristic-zero field,
-Mathlib's `BDeRhamPlus` is a discrete valuation domain and `BDeRham` is a field. In particular,
-this applies to the valuation ring of any complete algebraically closed field over `ℚ_p`.
-The residue
-map is obtained by extending the localized Fontaine map through its kernel-adic completion.
-The argument uses a regular generator of the integral Fontaine kernel; no choice of
-cyclotomic roots is needed.
+For a $`p`-adically complete valuation ring of an algebraically closed characteristic-zero field,
+Mathlib's {name}`BDeRhamPlus` is a discrete valuation domain and {name}`BDeRham` is a field. In
+particular, this applies to the valuation ring of any complete algebraically closed field over
+$`\mathbb{Q}_p`. The residue map is obtained by extending the localized Fontaine map through its
+kernel-adic completion. The argument uses a regular generator of the integral Fontaine kernel; no
+choice of cyclotomic roots is needed.
 
 The plus carrier also has a rational-algebra structure and is complete for its extended
 Fontaine kernel when the localized kernel is finitely generated, in particular over a
@@ -52,18 +61,19 @@ logarithmic uniformizer are separate constructions.
 
 ## Provenance
 
-The valuation argument adapts `New.Period.BdRPlus.isUnit_iff`,
-`New.Period.BdRPlus.exists_associated_xi_pow`, `New.Period.BdRPlus.prime_xi` and the domain/DVR
-instances from `src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` in grh-lean
-(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC).
-Here the principal-completion argument is generalized and applied to Mathlib's native
-completion of `A_inf[1/p]`, for any `p`-adically complete valuation ring with algebraically
-closed characteristic-zero fraction field.
-The field statement uses Mathlib's native localization at all kernel generators.
+The valuation argument adapts the source's unit criterion in $`B_{dR}^+`, the source's lemma that
+elements are associated to powers of $`\xi`, the source's primality lemma for $`\xi` and the
+domain/DVR instances from
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean)
+in grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC). Here
+the principal-completion argument is generalized and applied to Mathlib's native completion of
+$`A_{\inf}[1/p]`, for any $`p`-adically complete valuation ring with algebraically closed
+characteristic-zero fraction field. The field statement uses Mathlib's native localization at all
+kernel generators.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994),
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994),
   §§1.5.1–1.5.2 and §1.5.5, pp. 71–73.
 -/
 
@@ -94,35 +104,36 @@ noncomputable instance bDeRhamAlgebra : Algebra (BDeRhamPlus R p) (BDeRham R p) 
   unfold BDeRham
   infer_instance
 
-/-- The submonoid of `BDeRhamPlus R p` generated by images of principal generators of
-`ker (fontaineThetaInvertP R p)`, inverted to form `BDeRham R p`. -/
+/-- The submonoid of {lean}`BDeRhamPlus R p` generated by images of principal generators of
+$`\ker(\operatorname{fontaineThetaInvertP}(R, p))`, inverted to form {lean}`BDeRham R p`. -/
 noncomputable def bDeRhamSubmonoid : Submonoid (BDeRhamPlus R p) :=
   Submonoid.closure (AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ ''
     {a | RingHom.ker (fontaineThetaInvertP R p) = span {a}})
 
-/-- Definitional equation for `bDeRhamSubmonoid R p`. -/
+/-- Definitional equation for {lean}`bDeRhamSubmonoid R p`. -/
 theorem bDeRhamSubmonoid_def :
     bDeRhamSubmonoid R p =
       Submonoid.closure (AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ ''
         {a | RingHom.ker (fontaineThetaInvertP R p) = span {a}}) := by
   unfold bDeRhamSubmonoid; rfl
 
-/-- Every principal generator of `ker (fontaineThetaInvertP R p)` maps into
-`bDeRhamSubmonoid R p`. -/
+/-- Every principal generator of $`\ker(\operatorname{fontaineThetaInvertP}(R, p))` maps into
+{lean}`bDeRhamSubmonoid R p`. -/
 theorem mem_bDeRhamSubmonoid_of_ker_eq_span {a : Localization.Away (p : WittVector p (PreTilt R p))}
     (ha : RingHom.ker (fontaineThetaInvertP R p) = span {a}) :
     AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p)) _ a ∈ bDeRhamSubmonoid R p :=
   Submonoid.subset_closure ⟨a, ha, rfl⟩
 
-/-- The native de Rham localization is the localization of `BDeRhamPlus R p` at
-`bDeRhamSubmonoid R p`. -/
+/-- The native de Rham localization is the localization of {lean}`BDeRhamPlus R p` at
+{lean}`bDeRhamSubmonoid R p`. -/
 noncomputable instance isLocalization_bDeRham :
     IsLocalization (bDeRhamSubmonoid R p) (BDeRham R p) := by
   unfold BDeRham bDeRhamSubmonoid
   infer_instance
 
-/-- When `RingHom.ker (fontaineThetaInvertP R p) = Ideal.span {ξ}`, Mathlib's `BDeRham R p` is a
-localization of `BDeRhamPlus R p` away from the image of `ξ`. -/
+/-- When {lean}`RingHom.ker (fontaineThetaInvertP R p) = Ideal.span {ξ}`, Mathlib's
+{lean}`BDeRham R p` is a localization of {lean}`BDeRhamPlus R p` away from the image of {lean}`ξ`.
+-/
 theorem isLocalization_away_bDeRham {ξ : Localization.Away (p : WittVector p (PreTilt R p))}
     (hI : RingHom.ker (fontaineThetaInvertP R p) = span {ξ}) :
     IsLocalization.Away (R := BDeRhamPlus R p)
@@ -163,15 +174,15 @@ private theorem fontaineThetaInvertP_eq_map :
   ext x
   simp [fontaineThetaInvertP, IsLocalization.Away.map, Localization.awayLift]
 
-/-- Inverting `p` localizes Fontaine's kernel. -/
+/-- Inverting {lean}`p` localizes Fontaine's kernel. -/
 theorem ker_fontaineThetaInvertP : RingHom.ker (fontaineThetaInvertP R p) =
     (RingHom.ker (fontaineTheta R p)).map
       (algebraMap _ (Localization.Away (p : WittVector p (PreTilt R p)))) := by
   rw [fontaineThetaInvertP_eq_map]
   exact IsLocalization.ker_map _ _ (by simp)
 
-/-- A generator `ξ` of `ker (fontaineTheta R p)` maps to a generator of
-`ker (fontaineThetaInvertP R p)`. -/
+/-- A generator {lean}`ξ` of $`\ker(\operatorname{fontaineTheta}(R, p))` maps to a generator of
+$`\ker(\operatorname{fontaineThetaInvertP}(R, p))`. -/
 theorem ker_fontaineThetaInvertP_eq_span {ξ : WittVector p (PreTilt R p)}
     (hξ : RingHom.ker (fontaineTheta R p) = span {ξ}) :
     RingHom.ker (fontaineThetaInvertP R p) =
@@ -179,12 +190,13 @@ theorem ker_fontaineThetaInvertP_eq_span {ξ : WittVector p (PreTilt R p)}
         (Localization.Away (p : WittVector p (PreTilt R p))) ξ)} := by
   rw [ker_fontaineThetaInvertP, hξ, map_span, Set.image_singleton]
 
-/-- If `ker (fontaineTheta R p)` is finitely generated, so is `ker (fontaineThetaInvertP R p)`. -/
+/-- If $`\ker(\operatorname{fontaineTheta}(R, p))` is finitely generated, so is
+$`\ker(\operatorname{fontaineThetaInvertP}(R, p))`. -/
 theorem fg_ker_fontaineThetaInvertP (h : (RingHom.ker (fontaineTheta R p)).FG) :
     (RingHom.ker (fontaineThetaInvertP R p)).FG :=
   ker_fontaineThetaInvertP R p ▸ h.map _
 
-/-- Surjectivity of Fontaine's map survives inversion of `p`. -/
+/-- Surjectivity of Fontaine's map survives inversion of {lean}`p`. -/
 theorem surjective_fontaineThetaInvertP (h : Function.Surjective (fontaineTheta R p)) :
     Function.Surjective (fontaineThetaInvertP R p) := by
   rw [fontaineThetaInvertP_eq_map]
@@ -193,13 +205,13 @@ theorem surjective_fontaineThetaInvertP (h : Function.Surjective (fontaineTheta 
   obtain ⟨b, hb⟩ := h a
   exact ⟨b, 0, by simpa using hb⟩
 
-/-- Fontaine's map on the native de Rham plus carrier, with values in `R[1/p]`. -/
+/-- Fontaine's map on the native de Rham plus carrier, with values in $`R[1/p]`. -/
 noncomputable def fontaineThetaBDeRhamPlus :
     BDeRhamPlus R p →+* Localization.Away (p : R) :=
   (fontaineThetaInvertP R p).kerLift.comp
     (AdicCompletion.evalOneₐ (RingHom.ker (fontaineThetaInvertP R p))).toRingHom
 
-/-- The extended Fontaine map agrees with the original map on `A_inf[1/p]`. -/
+/-- The extended Fontaine map agrees with the original map on $`A_{\inf}[1/p]`. -/
 @[simp]
 theorem fontaineThetaBDeRhamPlus_of
     (x : Localization.Away (p : WittVector p (PreTilt R p))) :
@@ -222,16 +234,18 @@ theorem ker_fontaineThetaBDeRhamPlus :
         (RingHom.ker (fontaineThetaInvertP R p))).toRingHom := by
   exact RingHom.ker_comp_of_injective _ (RingHom.kerLift_injective _)
 
-/-- If `ker (fontaineThetaInvertP R p)` is finitely generated, the extended Fontaine kernel
-`ker (fontaineThetaBDeRhamPlus R p)` is the ideal of `BDeRhamPlus R p` generated by it. -/
+/-- If $`\ker(\operatorname{fontaineThetaInvertP}(R, p))` is finitely generated, the extended
+Fontaine kernel $`\ker(\operatorname{fontaineThetaBDeRhamPlus}(R, p))` is the ideal of
+{lean}`BDeRhamPlus R p` generated by it. -/
 theorem ker_fontaineThetaBDeRhamPlus_eq_map
     (hfg : (RingHom.ker (fontaineThetaInvertP R p)).FG) :
     RingHom.ker (fontaineThetaBDeRhamPlus R p) =
       (RingHom.ker (fontaineThetaInvertP R p)).map (algebraMap _ (BDeRhamPlus R p)) :=
   (ker_fontaineThetaBDeRhamPlus R p).trans (AdicCompletion.ker_evalOneₐ_eq_map _ hfg)
 
-/-- If `ker (fontaineThetaInvertP R p)` is finitely generated, the `n`-th power of the extended
-Fontaine kernel is the ideal of `BDeRhamPlus R p` generated by `ker (fontaineThetaInvertP R p) ^ n`.
+/-- If $`\ker(\operatorname{fontaineThetaInvertP}(R, p))` is finitely generated, the {lean}`n`-th
+power of the extended Fontaine kernel is the ideal of {lean}`BDeRhamPlus R p` generated by
+{lean}`RingHom.ker (fontaineThetaInvertP R p) ^ n`.
 -/
 theorem ker_fontaineThetaBDeRhamPlus_pow_eq_map (hfg : (RingHom.ker (fontaineThetaInvertP R p)).FG)
     (n : ℕ) :
@@ -239,8 +253,8 @@ theorem ker_fontaineThetaBDeRhamPlus_pow_eq_map (hfg : (RingHom.ker (fontaineThe
       (RingHom.ker (fontaineThetaInvertP R p) ^ n).map (algebraMap _ (BDeRhamPlus R p)) := by
   rw [ker_fontaineThetaBDeRhamPlus_eq_map R p hfg, Ideal.map_pow]
 
-/-- If `evalOneₐ (ker (fontaineThetaInvertP R p)) z` is represented by `x`, then
-`fontaineThetaBDeRhamPlus R p z = fontaineThetaInvertP R p x`. -/
+/-- If {lean}`AdicCompletion.evalOneₐ (RingHom.ker (fontaineThetaInvertP R p)) z` is represented by
+{lean}`x`, then {lean}`fontaineThetaBDeRhamPlus R p z = fontaineThetaInvertP R p x`. -/
 theorem fontaineThetaBDeRhamPlus_eq_of_evalOneₐ (z : BDeRhamPlus R p)
     (x : Localization.Away (p : WittVector p (PreTilt R p)))
     (hx : AdicCompletion.evalOneₐ (RingHom.ker (fontaineThetaInvertP R p)) z =
@@ -248,12 +262,13 @@ theorem fontaineThetaBDeRhamPlus_eq_of_evalOneₐ (z : BDeRhamPlus R p)
     fontaineThetaBDeRhamPlus R p z = fontaineThetaInvertP R p x :=
   (congrArg (fontaineThetaInvertP R p).kerLift hx).trans (RingHom.kerLift_mk _ x)
 
-/-- The canonical ring homomorphism `W(R♭) →+* BDeRhamPlus R p`. -/
+/-- The canonical ring homomorphism from $`W(R^\flat)` to {lean}`BDeRhamPlus R p`. -/
 noncomputable def toBDeRhamPlus : WittVector p (PreTilt R p) →+* BDeRhamPlus R p :=
   (algebraMap (Localization.Away (p : WittVector p (PreTilt R p))) (BDeRhamPlus R p)).comp
     (algebraMap (WittVector p (PreTilt R p)) (Localization.Away (p : WittVector p (PreTilt R p))))
 
-/-- Evaluation of `toBDeRhamPlus` as the composite `W(R♭) → W(R♭)[1/p] → BDeRhamPlus R p`. -/
+/-- Evaluation of {name}`toBDeRhamPlus` as the composite $`W(R^\flat) \to W(R^\flat)[1/p] \to`
+{lean}`BDeRhamPlus R p`. -/
 theorem toBDeRhamPlus_apply (x : WittVector p (PreTilt R p)) :
     toBDeRhamPlus R p x =
       algebraMap (Localization.Away (p : WittVector p (PreTilt R p))) (BDeRhamPlus R p)
@@ -261,7 +276,8 @@ theorem toBDeRhamPlus_apply (x : WittVector p (PreTilt R p)) :
           (Localization.Away (p : WittVector p (PreTilt R p))) x) :=
   (rfl)
 
-/-- `toBDeRhamPlus` agrees with `AdicCompletion.of` on the image of `W(R♭)` in `W(R♭)[1/p]`. -/
+/-- {name}`toBDeRhamPlus` agrees with {name}`AdicCompletion.of` on the image of $`W(R^\flat)` in
+$`W(R^\flat)[1/p]`. -/
 theorem toBDeRhamPlus_eq_of (x : WittVector p (PreTilt R p)) :
     toBDeRhamPlus R p x =
       AdicCompletion.of (RingHom.ker (fontaineThetaInvertP R p))
@@ -272,7 +288,8 @@ theorem toBDeRhamPlus_eq_of (x : WittVector p (PreTilt R p)) :
   exact (AdicCompletion.algebraMap_apply (RingHom.ker (fontaineThetaInvertP R p)) _).trans
     (by rw [Algebra.algebraMap_self, RingHom.id_apply])
 
-/-- `fontaineThetaBDeRhamPlus` intertwines `toBDeRhamPlus` with `fontaineTheta`. -/
+/-- {name}`fontaineThetaBDeRhamPlus` intertwines {name}`toBDeRhamPlus` with {name}`fontaineTheta`.
+-/
 @[simp]
 theorem fontaineThetaBDeRhamPlus_toBDeRhamPlus (x : WittVector p (PreTilt R p)) :
     fontaineThetaBDeRhamPlus R p (toBDeRhamPlus R p x) =
@@ -280,7 +297,8 @@ theorem fontaineThetaBDeRhamPlus_toBDeRhamPlus (x : WittVector p (PreTilt R p)) 
   rw [toBDeRhamPlus_eq_of, fontaineThetaBDeRhamPlus_of, fontaineThetaInvertP_eq_map,
     IsLocalization.Away.map, IsLocalization.map_eq]
 
-/-- A generator `ξ` of `ker (fontaineTheta R p)` generates `ker (fontaineThetaBDeRhamPlus R p)`. -/
+/-- A generator {lean}`ξ` of $`\ker(\operatorname{fontaineTheta}(R, p))` generates
+$`\ker(\operatorname{fontaineThetaBDeRhamPlus}(R, p))`. -/
 theorem ker_fontaineThetaBDeRhamPlus_eq_span {ξ : WittVector p (PreTilt R p)}
     (hξ : RingHom.ker (fontaineTheta R p) = span {ξ}) :
     RingHom.ker (fontaineThetaBDeRhamPlus R p) = span {toBDeRhamPlus R p ξ} := by
@@ -292,7 +310,8 @@ theorem ker_fontaineThetaBDeRhamPlus_eq_span {ξ : WittVector p (PreTilt R p)}
     RingHom.id_apply, ← toBDeRhamPlus_eq_of] at hmap
   exact (ker_fontaineThetaBDeRhamPlus_eq_map R p (hI ▸ Submodule.fg_span_singleton _)).trans hmap
 
-/-- A generator `ξ` of `ker (fontaineTheta R p)` becomes a unit in `BDeRham R p`. -/
+/-- A generator {lean}`ξ` of $`\ker(\operatorname{fontaineTheta}(R, p))` becomes a unit in
+{lean}`BDeRham R p`. -/
 theorem isUnit_algebraMap_toBDeRhamPlus {ξ : WittVector p (PreTilt R p)}
     (hξ : RingHom.ker (fontaineTheta R p) = span {ξ}) :
     IsUnit (algebraMap (BDeRhamPlus R p) (BDeRham R p) (toBDeRhamPlus R p ξ)) := by
@@ -303,8 +322,8 @@ theorem isUnit_algebraMap_toBDeRhamPlus {ξ : WittVector p (PreTilt R p)}
   exact IsLocalization.map_units (M := bDeRhamSubmonoid R p) (BDeRham R p)
     ⟨toBDeRhamPlus R p ξ, toBDeRhamPlus_eq_of R p ξ ▸ mem_bDeRhamSubmonoid_of_ker_eq_span R p hI⟩
 
-/-- The native de Rham plus ring is a rational algebra: all nonzero `p`-adic integers
-become units after inverting `p`. -/
+/-- The native de Rham plus ring is a rational algebra: all nonzero {lean}`p`-adic integers
+become units after inverting {lean}`p`. -/
 noncomputable instance bDeRhamPlusRatAlgebra : Algebra ℚ (BDeRhamPlus R p) := by
   let f := (toBDeRhamPlus R p).comp (TauCeti.WittVector.padicIntHom p (PreTilt R p))
   have hp : IsUnit (p : BDeRhamPlus R p) := by
@@ -379,8 +398,8 @@ section IntegralPerfectoid
 variable (p : ℕ) [Fact p.Prime] (A : Type*) [CommRing A] [Perfectoid.IsIntegralPerfectoid p A]
   [Fact ¬IsUnit (p : A)]
 
-/-- For an integral perfectoid ring `A` in which `p` is not a unit, the kernel of the localized
-Fontaine map `fontaineThetaInvertP A p` is finitely generated. -/
+/-- For an integral perfectoid ring {lean}`A` in which {lean}`p` is not a unit, the kernel of the
+localized Fontaine map {lean}`fontaineThetaInvertP A p` is finitely generated. -/
 theorem Perfectoid.IsIntegralPerfectoid.fg_ker_fontaineThetaInvertP :
     (RingHom.ker (fontaineThetaInvertP A p)).FG :=
   TauCeti.fg_ker_fontaineThetaInvertP A p isPrincipal_ker_fontaineTheta.fg
@@ -413,7 +432,7 @@ theorem bDeRhamPlusResidue_of (x : WittVector p (PreTilt R p)) :
   rw [bDeRhamPlusResidue, RingHom.comp_apply, fontaineThetaBDeRhamPlus_toBDeRhamPlus]
   exact AlgEquiv.commutes _ (fontaineTheta R p x)
 
-/-- Passing from `R[1/p]` to the ambient field does not change the native Fontaine kernel. -/
+/-- Passing from $`R[1/p]` to the ambient field does not change the native Fontaine kernel. -/
 theorem ker_bDeRhamPlusResidue :
     RingHom.ker (bDeRhamPlusResidue p C R) = RingHom.ker (fontaineThetaBDeRhamPlus R p) := by
   unfold bDeRhamPlusResidue
@@ -460,15 +479,16 @@ private theorem deRham_data :
     RingHom.ker_isMaximal_of_surjective _ hs⟩
 
 /-- The native de Rham plus carrier of an algebraically closed characteristic-zero field
-with `p`-adically complete valuation ring is a discrete valuation domain. -/
+with {lean}`p`-adically complete valuation ring is a discrete valuation domain. -/
 theorem bDeRhamPlus_isDiscreteValuationRing :
     ∃ h : IsDomain (BDeRhamPlus R p),
       @IsDiscreteValuationRing (BDeRhamPlus R p) _ h := by
   obtain ⟨-, ξ, hreg, hker, hm⟩ := deRham_data p C R
   exact bDeRhamPlus_dvr_of_regular_generator R p hreg hker hm
 
-/-- For a `p`-adically complete valuation subring `R` of an algebraically closed
-characteristic-zero field `C`, Mathlib's `BDeRham R p` is a fraction field of `BDeRhamPlus R p`. -/
+/-- For a {lean}`p`-adically complete valuation subring {lean}`R` of an algebraically closed
+characteristic-zero field {lean}`C`, Mathlib's {lean}`BDeRham R p` is a fraction field of
+{lean}`BDeRhamPlus R p`. -/
 theorem bDeRham_isFractionRing : IsFractionRing (BDeRhamPlus R p) (BDeRham R p) := by
   obtain ⟨hD, hV⟩ := bDeRhamPlus_isDiscreteValuationRing p C R
   have := hD
@@ -508,8 +528,8 @@ theorem bDeRham_isFractionRing : IsFractionRing (BDeRhamPlus R p) (BDeRham R p) 
       (nonZeroDivisors.ne_zero ha) ht
     exact ⟨t ^ n, pow_mem htM n, hn.dvd⟩).mp inferInstance
 
-/-- The native de Rham localization of an algebraically closed characteristic-zero field
-with `p`-adically complete valuation ring is a field. Inverting the kernel generators inverts a
+/-- The native de Rham localization of an algebraically closed characteristic-zero field with
+{lean}`p`-adically complete valuation ring is a field. Inverting the kernel generators inverts a
 uniformizer of the plus carrier. -/
 theorem bDeRham_isField : IsField (BDeRham R p) := by
   obtain ⟨hD, -⟩ := bDeRhamPlus_isDiscreteValuationRing p C R

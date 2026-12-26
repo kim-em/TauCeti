@@ -8,33 +8,40 @@ module
 public import Mathlib.Topology.Algebra.Nonarchimedean.AdicTopology
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 import TauCeti.RingTheory.AdicCompletion.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient change on adic completions of polynomial rings
 
-Let `φ : R →+* R'` be a ring homomorphism, and let `f` and `f'` be polynomials over `R` and `R'`
-with `f' ∣ f.map φ`. Then `Polynomial.map φ` sends the ideal `(f)` of `R[X]` into the ideal `(f')`
-of `R'[X]`, so it induces a ring homomorphism `Polynomial.adicCompletionMap φ h` from the `(f)`-adic
-completion of `R[X]` to the `(f')`-adic completion of `R'[X]`. It is `AdicCompletion.mapₐ` for
-`Polynomial.map φ`, viewed as a homomorphism of `ℤ`-algebras. Modulo `(f') ^ k` it is the map
-`R[X] ⧸ (f) ^ k → R'[X] ⧸ (f') ^ k` induced by `Polynomial.map φ`. It is continuous for the adic
-topologies of the extended ideals and functorial in `φ`.
+Let $`\varphi \colon R \to R'` be a ring homomorphism, and let $`f` and $`f'` be polynomials over
+$`R` and $`R'` with $`f' \mid \operatorname{map}_{\varphi}(f)`. Then {name}`Polynomial.map` φ sends
+the ideal $`(f)` of $`R[X]` into the ideal $`(f')` of $`R'[X]`, so it induces a ring homomorphism
+{forward}`Polynomial.adicCompletionMap` φ h from the $`(f)`-adic completion of $`R[X]` to the
+$`(f')`-adic completion of $`R'[X]`. It is {name}`AdicCompletion.mapₐ` for {name}`Polynomial.map` φ,
+viewed as a homomorphism of $`\mathbb{Z}`-algebras. Modulo $`(f')^k` it is the map
+$`R[X] / (f)^k \to R'[X] / (f')^k` induced by {name}`Polynomial.map` φ. It is continuous for the
+adic topologies of the extended ideals and functorial in $`\varphi`.
 
 ## Main definitions
 
-* `Polynomial.adicCompletionMap φ h`: for `f' ∣ f.map φ`, coefficient change from the `(f)`-adic
-  completion of `R[X]` to the `(f')`-adic completion of `R'[X]`.
+* {forward}`Polynomial.adicCompletionMap` φ h: for $`f' \mid \operatorname{map}_{\varphi}(f)`,
+  coefficient change from the $`(f)`-adic completion of $`R[X]` to the $`(f')`-adic completion of
+  $`R'[X]`.
 
 ## Main results
 
-* `Polynomial.adicCompletionMap_def`: coefficient change is `AdicCompletion.mapₐ` for
-  `Polynomial.map φ`.
-* `Polynomial.adicCompletionMap_of`, `Polynomial.evalₐ_adicCompletionMap`: coefficient change
-  extends `Polynomial.map φ`, and modulo `(f') ^ k` it is the map induced by `Polynomial.map φ`.
-* `Polynomial.continuous_adicCompletionMap`: coefficient change is continuous for the adic
+* {forward}`Polynomial.adicCompletionMap_def`: coefficient change is {name}`AdicCompletion.mapₐ` for
+  {name}`Polynomial.map` φ.
+* {forward}`Polynomial.adicCompletionMap_of`, {forward}`Polynomial.evalₐ_adicCompletionMap`:
+  coefficient change extends {name}`Polynomial.map` φ, and modulo $`(f')^k` it is the map induced by
+  {name}`Polynomial.map` φ.
+* {forward}`Polynomial.continuous_adicCompletionMap`: coefficient change is continuous for the adic
   topologies of the extended ideals.
-* `Polynomial.adicCompletionMap_id`, `Polynomial.adicCompletionMap_adicCompletionMap`: coefficient
-  change along the identity is the identity, and coefficient changes compose.
+* {forward}`Polynomial.adicCompletionMap_id`,
+  {forward}`Polynomial.adicCompletionMap_adicCompletionMap`: coefficient change along the identity
+  is the identity, and coefficient changes compose.
 -/
 
 public section
@@ -43,16 +50,16 @@ namespace Polynomial
 
 variable {R R' R'' : Type*} [CommRing R] [CommRing R'] [CommRing R''] {f : R[X]} {f' : R'[X]}
 
-/-- Coefficient change on adic completions of polynomial rings: for `φ : R →+* R'` and
-`f' ∣ f.map φ`, the map from the `(f)`-adic completion of `R[X]` to the `(f')`-adic completion of
-`R'[X]` induced by `Polynomial.map φ`. -/
+/-- Coefficient change on adic completions of polynomial rings: for {lean}`φ : R →+* R'` and
+{lean}`f' ∣ f.map φ`, the map from the $`(f)`-adic completion of $`R[X]` to the $`(f')`-adic
+completion of $`R'[X]` induced by {lean}`Polynomial.map φ`. -/
 noncomputable def adicCompletionMap (φ : R →+* R') (h : f' ∣ f.map φ) :
     AdicCompletion (Ideal.span {f}) R[X] →+* AdicCompletion (Ideal.span {f'}) R'[X] :=
   (AdicCompletion.mapₐ (mapRingHom φ).toIntAlgHom <| by
     simpa [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton] using h).toRingHom
 
-/-- Coefficient change is `AdicCompletion.mapₐ` for `Polynomial.map φ`, viewed as a homomorphism
-of `ℤ`-algebras. -/
+/-- Coefficient change is {name}`AdicCompletion.mapₐ` for {lean}`Polynomial.map φ`, viewed as a
+homomorphism of $`\mathbb{Z}`-algebras. -/
 theorem adicCompletionMap_def (φ : R →+* R') (h : f' ∣ f.map φ) :
     adicCompletionMap φ h = (AdicCompletion.mapₐ (mapRingHom φ).toIntAlgHom <| by
       simpa [Ideal.span_singleton_le_iff_mem, Ideal.mem_span_singleton] using h).toRingHom := by
@@ -64,8 +71,8 @@ theorem adicCompletionMap_of (φ : R →+* R') (h : f' ∣ f.map φ) (p : R[X]) 
     adicCompletionMap φ h (AdicCompletion.of _ _ p) = AdicCompletion.of _ _ (p.map φ) := by
   simp [adicCompletionMap_def]
 
-/-- The coordinate equation of coefficient change: modulo `(f') ^ k`, it is the map
-`R[X] ⧸ (f) ^ k → R'[X] ⧸ (f') ^ k` induced by `Polynomial.map φ`. -/
+/-- The coordinate equation of coefficient change: modulo $`(f')^k`, it is the map
+$`R[X] / (f)^k \to R'[X] / (f')^k` induced by {lean}`Polynomial.map φ`. -/
 @[simp]
 theorem evalₐ_adicCompletionMap (φ : R →+* R') (h : f' ∣ f.map φ) (k : ℕ)
     (z : AdicCompletion (Ideal.span {f}) R[X]) :

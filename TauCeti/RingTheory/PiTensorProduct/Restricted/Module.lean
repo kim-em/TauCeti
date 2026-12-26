@@ -6,44 +6,50 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.PiTensorProduct.Restricted
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The action of a restricted tensor product algebra on a restricted tensor product of modules
 
-Let `A i` be nonunital algebras over a commutative semiring `R` with idempotents `e i`, and
-`ρ i : A i →ₙₐ[R] Module.End R (M i)` actions of the `A i` on `R`-modules `M i`, with reference
-vectors `m i` fixed by the idempotents, `ρ i (e i) (m i) = m i`. On a finite stage `S` the tensor
-product `⨂_{i ∈ S} A i` acts on `⨂_{i ∈ S} M i` factorwise
-(`TauCeti.RestrictedTensor.stageAction`). Adjoining the idempotents and the references commutes
-with these actions, because `e i` fixes `m i`
-(`TauCeti.RestrictedTensor.stageAction_stageMap_stageMap`), so the actions glue to an action of
-the restricted tensor product algebra `TauCeti.RestrictedTensorAlgebra R A e he` on the restricted
-tensor product `TauCeti.RestrictedTensor R M m`
-(`TauCeti.RestrictedTensorAlgebra.action`). An element of the stage `S` acts on an element of
-the stage `T` at any common stage `U ⊇ S ∪ T`
-(`TauCeti.RestrictedTensorAlgebra.action_ofFinite_ofFinite`), and restricted pure tensors act
-factorwise (`TauCeti.RestrictedTensorAlgebra.action_tprod_tprod`).
+Let $`A(i)` be nonunital algebras over a commutative semiring $`R` with idempotents $`e(i)`, and
+actions $`\rho(i)` of the $`A(i)` on $`R`-modules $`M(i)`, as nonunital algebra morphisms from
+$`A(i)` to the $`R`-linear endomorphisms ({name}`Module.End`) of $`M(i)`, with reference vectors
+$`m(i)` fixed by the idempotents, $`\rho(i)(e(i))(m(i)) = m(i)`. On a finite stage $`S` the tensor
+product $`\bigotimes_{i \in S} A(i)` acts on $`\bigotimes_{i \in S} M(i)` factorwise
+({forward}`TauCeti.RestrictedTensor.stageAction`). Adjoining the idempotents and the references
+commutes with these actions, because $`e(i)` fixes $`m(i)`
+({forward}`TauCeti.RestrictedTensor.stageAction_stageMap_stageMap`), so the actions glue to an
+action of the restricted tensor product algebra {forward}`TauCeti.RestrictedTensorAlgebra` applied
+to $`R`, $`A`, $`e` and the idempotency proof $`\mathit{he}` on the restricted tensor product
+{name}`TauCeti.RestrictedTensor` applied to $`R`, $`M` and $`m`
+({forward}`TauCeti.RestrictedTensorAlgebra.action`). An element of the stage $`S` acts on an element
+of the stage $`T` at any common stage $`U \supseteq S \cup T`
+({forward}`TauCeti.RestrictedTensorAlgebra.action_ofFinite_ofFinite`), and restricted pure tensors
+act factorwise ({forward}`TauCeti.RestrictedTensorAlgebra.action_tprod_tprod`).
 
 ## Main definitions
 
-* `TauCeti.RestrictedTensor.stageAction`: the factorwise action on a finite stage.
-* `TauCeti.RestrictedTensorAlgebra.action`: the action of the restricted tensor product algebra
-  on the restricted tensor product of modules, as a morphism of nonunital algebras to
-  `Module.End R (RestrictedTensor R M m)`.
+* {forward}`TauCeti.RestrictedTensor.stageAction`: the factorwise action on a finite stage.
+* {forward}`TauCeti.RestrictedTensorAlgebra.action`: the action of the restricted tensor product
+  algebra on the restricted tensor product of modules, as a morphism of nonunital algebras to the
+  $`R`-linear endomorphisms ({name}`Module.End`) of the restricted tensor product.
 
 ## Main results
 
-* `TauCeti.RestrictedTensor.stageAction_mul`: the finite-stage action is multiplicative.
-* `TauCeti.RestrictedTensor.stageAction_stageMap_stageMap`: adjoining idempotents and references
-  commutes with the finite-stage actions.
-* `TauCeti.RestrictedTensorAlgebra.action_ofFinite_ofFinite`: the action is computed at a common
-  finite stage.
-* `TauCeti.RestrictedTensorAlgebra.action_tprod_tprod`: restricted pure tensors act factorwise.
+* {forward}`TauCeti.RestrictedTensor.stageAction_mul`: the finite-stage action is multiplicative.
+* {forward}`TauCeti.RestrictedTensor.stageAction_stageMap_stageMap`: adjoining idempotents and
+  references commutes with the finite-stage actions.
+* {forward}`TauCeti.RestrictedTensorAlgebra.action_ofFinite_ofFinite`: the action is computed at a
+  common finite stage.
+* {forward}`TauCeti.RestrictedTensorAlgebra.action_tprod_tprod`: restricted pure tensors act
+  factorwise.
 
 ## References
 
-* D. Flath, *Decomposition of representations into tensor products*, in *Automorphic forms,
-  representations and L-functions*, Proc. Sympos. Pure Math. **33**, Part 1 (1979), §2.
+* D. Flath, _Decomposition of representations into tensor products_, in *Automorphic forms,
+  representations and L-functions*, Proc. Sympos. Pure Math. *33*, Part 1 (1979), §2.
 -/
 
 public noncomputable section
@@ -61,7 +67,7 @@ variable {ι : Type*} [DecidableEq ι] {R : Type*} [CommSemiring R] {A : ι → 
 namespace RestrictedTensor
 
 omit [DecidableEq ι] [∀ i, SMulCommClass R (A i) (A i)] [∀ i, IsScalarTower R (A i) (A i)] in
-/-- The factorwise action of `⨂_{i ∈ S} A i` on `⨂_{i ∈ S} M i`. -/
+/-- The factorwise action of $`\bigotimes_{i \in S} A(i)` on $`\bigotimes_{i \in S} M(i)`. -/
 def stageAction (S : Finset ι) : (⨂[R] i : S, A i) →ₗ[R] Module.End R (⨂[R] i : S, M i) :=
   PiTensorProduct.piTensorHomMap ∘ₗ PiTensorProduct.map fun i : S ↦ (ρ i : A i →ₗ[R] _)
 
@@ -73,7 +79,7 @@ theorem stageAction_tprod_tprod (S : Finset ι) (a : ∀ i : S, A i) (v : ∀ i 
   simp [stageAction]
 
 omit [DecidableEq ι] in
-/-- **The finite-stage action is multiplicative.** -/
+/-- *The finite-stage action is multiplicative.* -/
 theorem stageAction_mul (S : Finset ι) (x y : ⨂[R] i : S, A i) :
     stageAction ρ S (x * y) = stageAction ρ S x * stageAction ρ S y := by
   induction x using PiTensorProduct.induction_on with
@@ -88,8 +94,8 @@ theorem stageAction_mul (S : Finset ι) (x y : ⨂[R] i : S, A i) :
 
 variable {ρ}
 
-/-- **Adjoining idempotents and references commutes with the finite-stage actions**, because each
-idempotent `e i` fixes the reference `m i`. -/
+/-- *Adjoining idempotents and references commutes with the finite-stage actions*, because each
+idempotent $`e(i)` fixes the reference $`m(i)`. -/
 theorem stageAction_stageMap_stageMap (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T : Finset ι}
     (h : S ⊆ T) (x : ⨂[R] i : S, A i) (y : ⨂[R] i : S, M i) :
     stageAction ρ T (stageMap R e h x) (stageMap R m h y) =
@@ -108,8 +114,9 @@ theorem stageAction_stageMap_stageMap (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T
   | add x x' hx hx' => rw [map_add, map_add, LinearMap.add_apply, hx, hx', map_add,
       LinearMap.add_apply, map_add]
 
-/-- Moving the factorwise action of `x` from the stage `S` on `y` from the stage `T` up from a
-common stage `V` to a larger stage `U` does not change it in the restricted tensor product. -/
+/-- Moving the factorwise action of {lean}`x` from the stage {lean}`S` on {lean}`y` from the stage
+{lean}`T` up from a common stage {lean}`V` to a larger stage {lean}`U` does not change it in the
+restricted tensor product. -/
 private theorem ofFinite_stageAction_stageMap (hρ : ∀ i, ρ i (e i) (m i) = m i)
     {S T U V : Finset ι} (hVU : V ⊆ U) (hSV : S ⊆ V) (hTV : T ⊆ V) (hSU : S ⊆ U) (hTU : T ⊆ U)
     (x : ⨂[R] i : S, A i) (y : ⨂[R] i : T, M i) :
@@ -119,8 +126,8 @@ private theorem ofFinite_stageAction_stageMap (hρ : ∀ i, ρ i (e i) (m i) = m
     stageMap_stageMap]
 
 variable (m) in
-/-- The action of an element `x` of the stage `S` on the restricted tensor product: on the stage
-`T` it acts at the stage `S ∪ T`. -/
+/-- The action of an element {lean}`x` of the stage {lean}`S` on the restricted tensor product: on
+the stage $`T` it acts at the stage $`S \cup T`. -/
 private def stageEndAux (hρ : ∀ i, ρ i (e i) (m i) = m i) (S : Finset ι) (x : ⨂[R] i : S, A i) :
     RestrictedTensor R M m →ₗ[R] RestrictedTensor R M m :=
   lift (fun T ↦ ofFinite R M m (S ∪ T) ∘ₗ
@@ -129,8 +136,8 @@ private def stageEndAux (hρ : ∀ i, ρ i (e i) (m i) = m i) (S : Finset ι) (x
     simp only [LinearMap.coe_comp, Function.comp_apply, stageMap_stageMap]
     exact (ofFinite_stageAction_stageMap hρ (Finset.union_subset_union_right h) _ _ _ _ x y).symm
 
-/-- The action of `x` from the stage `S` on an element of the stage `T` is computed at any common
-stage `U ⊇ S ∪ T`. -/
+/-- The action of {lean}`x` from the stage {lean}`S` on an element of the stage {lean}`T` is
+computed at any common stage $`U \supseteq S \cup T`. -/
 private theorem stageEndAux_ofFinite (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T U : Finset ι}
     (hS : S ⊆ U) (hT : T ⊆ U) (x : ⨂[R] i : S, A i) (y : ⨂[R] i : T, M i) :
     stageEndAux m hρ S x (ofFinite R M m T y) =
@@ -139,7 +146,7 @@ private theorem stageEndAux_ofFinite (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T 
     ofFinite_stageAction_stageMap hρ (Finset.union_subset hS hT) _ _ hS hT]
 
 variable (m) in
-/-- The action of the stage `S` on the restricted tensor product, as a morphism of nonunital
+/-- The action of the stage {lean}`S` on the restricted tensor product, as a morphism of nonunital
 algebras. -/
 private def stageEnd (he : ∀ i, IsIdempotentElem (e i)) (hρ : ∀ i, ρ i (e i) (m i) = m i)
     (S : Finset ι) : (⨂[R] i : S, A i) →ₙₐ[R] Module.End R (RestrictedTensor R M m) where
@@ -157,8 +164,8 @@ private def stageEnd (he : ∀ i, IsIdempotentElem (e i)) (hρ : ∀ i, ρ i (e 
       stageEndAux_ofFinite hρ Finset.subset_union_left Finset.subset_union_right, stageMap_self,
       stageMap_mul he, stageAction_mul, mul_apply_eq_comp]
 
-/-- The action of `x` from the stage `S` on an element of the stage `T` is computed at any common
-stage `U ⊇ S ∪ T`. -/
+/-- The action of {lean}`x` from the stage {lean}`S` on an element of the stage {lean}`T` is
+computed at any common stage $`U \supseteq S \cup T`. -/
 private theorem stageEnd_ofFinite (he : ∀ i, IsIdempotentElem (e i))
     (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T U : Finset ι} (hS : S ⊆ U) (hT : T ⊆ U)
     (x : ⨂[R] i : S, A i) (y : ⨂[R] i : T, M i) :
@@ -167,8 +174,8 @@ private theorem stageEnd_ofFinite (he : ∀ i, IsIdempotentElem (e i))
   stageEndAux_ofFinite hρ hS hT x y
 
 omit [DecidableEq ι] [∀ i, SMulCommClass R (A i) (A i)] [∀ i, IsScalarTower R (A i) (A i)] in
-/-- The factorwise action `ρ i (a i) (v i)` differs from the reference `m i` only where
-`a i ≠ e i` or `v i ≠ m i`, because each idempotent `e i` fixes `m i`. -/
+/-- The factorwise action $`\rho(i)(a(i))(v(i))` differs from the reference $`m(i)` only where
+$`a i \ne e i` or $`v i \ne m i`, because each idempotent $`e(i)` fixes $`m(i)`. -/
 theorem setOf_apply_ne_subset_union (hρ : ∀ i, ρ i (e i) (m i) = m i) (a : ∀ i, A i)
     (v : ∀ i, M i) : {i | ρ i (a i) (v i) ≠ m i} ⊆ {i | a i ≠ e i} ∪ {i | v i ≠ m i} :=
   fun i hi ↦ by
@@ -183,10 +190,10 @@ open RestrictedTensor
 namespace RestrictedTensorAlgebra
 
 variable (m) in
-/-- **The action of the restricted tensor product algebra on the restricted tensor product of
-modules.** If `ρ i : A i →ₙₐ[R] Module.End R (M i)` and each idempotent `e i` fixes the reference
-`m i`, then `⨂' A i` acts on `⨂' M i`, an element of the stage `S` acting on an element of the
-stage `T` factorwise at the stage `S ∪ T`. -/
+/-- *The action of the restricted tensor product algebra on the restricted tensor product of
+modules.* If {lean}`(ρ : ∀ i, A i →ₙₐ[R] Module.End R (M i))` and each idempotent $`e(i)` fixes
+the reference $`m(i)`, then $`\bigotimes' A i` acts on $`\bigotimes' M i`, an element of the stage
+$`S` acting on an element of the stage $`T` factorwise at the stage $`S \cup T`. -/
 def action (he : ∀ i, IsIdempotentElem (e i)) (hρ : ∀ i, ρ i (e i) (m i) = m i) :
     RestrictedTensorAlgebra R A e he →ₙₐ[R] Module.End R (RestrictedTensor R M m) :=
   lift he (stageEnd m he hρ) fun S T h x ↦ RestrictedTensor.hom_ext fun V ↦ LinearMap.ext fun y ↦ by
@@ -198,8 +205,9 @@ def action (he : ∀ i, IsIdempotentElem (e i)) (hρ : ∀ i, ρ i (e i) (m i) =
 
 variable {ρ} {he : ∀ i, IsIdempotentElem (e i)}
 
-/-- **The action is computed at a common finite stage**: an element of the stage `S` acts on an
-element of the stage `T` through the factorwise action at any stage `U ⊇ S ∪ T`. -/
+/-- *The action is computed at a common finite stage*: an element of the stage {lean}`S` acts on an
+element of the stage {lean}`T` through the factorwise action at any stage $`U \supseteq S \cup T`.
+-/
 theorem action_ofFinite_ofFinite (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T U : Finset ι}
     (hS : S ⊆ U) (hT : T ⊆ U) (x : ⨂[R] i : S, A i) (y : ⨂[R] i : T, M i) :
     action ρ m he hρ (ofFinite he S x) (RestrictedTensor.ofFinite R M m T y) =
@@ -207,7 +215,9 @@ theorem action_ofFinite_ofFinite (hρ : ∀ i, ρ i (e i) (m i) = m i) {S T U : 
         (stageAction ρ U (stageMap R e hS x) (stageMap R m hT y)) := by
   rw [action, lift_ofFinite, stageEnd_ofFinite he hρ hS hT]
 
-/-- **Restricted pure tensors act factorwise**: `(⨂ a i) • (⨂ v i) = ⨂ ρ i (a i) (v i)`. -/
+/-- *Restricted pure tensors act factorwise*:
+$`\left(\bigotimes a(i)\right) \cdot \left(\bigotimes v(i)\right) = \bigotimes \rho(i)(a(i))(v(i))`.
+-/
 @[simp]
 theorem action_tprod_tprod (hρ : ∀ i, ρ i (e i) (m i) = m i) (a : ∀ i, A i)
     (ha : {i | a i ≠ e i}.Finite) (v : ∀ i, M i) (hv : {i | v i ≠ m i}.Finite) :

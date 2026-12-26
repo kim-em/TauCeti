@@ -6,54 +6,64 @@ Authors: The Tau Ceti contributors
 module
 
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The cyclotomic completion as a limit over finite sets of orders
 
-Every index of the cyclotomic completion `R[q]^S` is a finite product of cyclotomic polynomials,
-so it only involves finitely many orders of `S`. Consequently `R[q]^S` is the inverse limit of the
-completions `R[q]^U` over the finite subsets `U` of `S`, along the order restrictions
-`R[q]^V → R[q]^U` for `U ⊆ V`.
+Every index of the cyclotomic completion $`R[q]^S` is a finite product of cyclotomic polynomials,
+so it only involves finitely many orders of $`S`. Consequently $`R[q]^S` is the inverse limit of the
+completions $`R[q]^U` over the finite subsets $`U` of $`S`, along the order restrictions
+$`R[q]^V \to R[q]^U` for $`U \subseteq V`.
 
-Here this limit is the subalgebra `TauCeti.CycloCompletion.finiteSubsetCompatSubalgebra R S` of
-compatible families in `∏_U R[q]^U`, `U` running over the finite subsets of `S`, with the topology
-induced from the product. The comparison `TauCeti.CycloCompletion.finiteSubsetEquiv` sends an
-element to its family of restrictions; its inverse reads the residue modulo an index `f` off the
-coordinate at any finite `U ⊆ S` with `f ∈ cycloIndex R U`, a common finite superset showing that
-the choice of `U` does not matter. The comparison is a homeomorphism and commutes with order
-restriction and coefficient change. No hypothesis on `R` is needed.
+Here this limit is the subalgebra
+{forward}`TauCeti.CycloCompletion.finiteSubsetCompatSubalgebra` of $`R` and $`S` of compatible
+families in $`\prod_U R[q]^U`, $`U` running over the finite subsets of $`S`, with the topology
+induced from the product. The comparison
+{forward}`TauCeti.CycloCompletion.finiteSubsetEquiv` sends an element to its family of restrictions;
+its inverse reads the residue modulo an index $`f` off the coordinate at any finite $`U \subseteq S`
+with $`f \in \operatorname{cycloIndex}(R, U)`, a common finite superset showing that the choice of
+$`U` does not matter. The comparison is a homeomorphism and commutes with order restriction and
+coefficient change. No hypothesis on $`R` is needed.
 
 This reduces statements about arbitrary order sets to finite ones: for instance two elements of
-`R[q]^S` are equal once all their restrictions to finite subsets of `S` are
-(`TauCeti.CycloCompletion.ext_restrict`), and an element of `R[q]^S` can be built from compatible
-elements of the completions at finite order sets.
+$`R[q]^S` are equal once all their restrictions to finite subsets of $`S` are
+({forward}`TauCeti.CycloCompletion.ext_restrict`), and an element of $`R[q]^S` can be built from
+compatible elements of the completions at finite order sets.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.finiteSubsetCompatSubalgebra R S`: the compatible families of the
-  finite-subset system.
-* `TauCeti.CycloCompletion.FiniteSubsetLimit R S`: the finite-subset limit, with its coordinates
-  `FiniteSubsetLimit.proj U`, order restriction `FiniteSubsetLimit.restrict` and coefficient change
-  `FiniteSubsetLimit.map`.
-* `TauCeti.CycloCompletion.finiteSubsetEquiv`: the comparison
-  `R[q]^S ≃A[R] FiniteSubsetLimit R S`.
+* {forward}`TauCeti.CycloCompletion.finiteSubsetCompatSubalgebra` of $`R` and $`S`: the compatible
+  families of the finite-subset system.
+* {forward}`TauCeti.CycloCompletion.FiniteSubsetLimit` of $`R` and $`S`: the finite-subset limit,
+  with its coordinates
+  {forward (full := TauCeti.CycloCompletion.FiniteSubsetLimit.proj)}`FiniteSubsetLimit.proj` at
+  $`U`, order restriction
+  {forward (full := TauCeti.CycloCompletion.FiniteSubsetLimit.restrict)}`FiniteSubsetLimit.restrict`
+  and coefficient change
+  {forward (full := TauCeti.CycloCompletion.FiniteSubsetLimit.map)}`FiniteSubsetLimit.map`.
+* {forward}`TauCeti.CycloCompletion.finiteSubsetEquiv`: the comparison a continuous $`R`-algebra
+  isomorphism from $`R[q]^S` to {forward}`TauCeti.CycloCompletion.FiniteSubsetLimit` of $`R` and
+  $`S`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.FiniteSubsetLimit.restrict_proj`: the transition equation.
-* `TauCeti.CycloCompletion.FiniteSubsetLimit.proj_proj_eq`: the residue modulo an index does not
-  depend on the finite subset it is read from.
-* `TauCeti.CycloCompletion.proj_finiteSubsetEquiv`,
-  `TauCeti.CycloCompletion.proj_finiteSubsetEquiv_symm`: the coordinates of the comparison and the
-  reconstruction equation of its inverse.
-* `TauCeti.CycloCompletion.finiteSubsetEquiv_restrict`,
-  `TauCeti.CycloCompletion.finiteSubsetEquiv_map`: naturality in the order set and in the
+* {forward}`TauCeti.CycloCompletion.FiniteSubsetLimit.restrict_proj`: the transition equation.
+* {forward}`TauCeti.CycloCompletion.FiniteSubsetLimit.proj_proj_eq`: the residue modulo an index
+  does not depend on the finite subset it is read from.
+* {forward}`TauCeti.CycloCompletion.proj_finiteSubsetEquiv`,
+  {forward}`TauCeti.CycloCompletion.proj_finiteSubsetEquiv_symm`: the coordinates of the comparison
+  and the reconstruction equation of its inverse.
+* {forward}`TauCeti.CycloCompletion.finiteSubsetEquiv_restrict`,
+  {forward}`TauCeti.CycloCompletion.finiteSubsetEquiv_map`: naturality in the order set and in the
   coefficient ring.
-* `TauCeti.CycloCompletion.ext_restrict`: extensionality by restrictions to finite subsets.
+* {forward}`TauCeti.CycloCompletion.ext_restrict`: extensionality by restrictions to finite subsets.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §3.1.
 -/
 
@@ -69,8 +79,8 @@ section Limit
 
 variable (R : Type*) [CommRing R] (S : Set ℕ)
 
-/-- The compatible families in `∏_U R[q]^U`, `U` running over the finite subsets of `S`: those `x`
-with `restrict (x V) = x U` whenever `U ⊆ V`. -/
+/-- The compatible families in $`\prod_U R[q]^U`, $`U` running over the finite subsets of {lean}`S`:
+those $`x` with $`\operatorname{restrict}(x(V)) = x(U)` whenever $`U \subseteq V`. -/
 noncomputable def finiteSubsetCompatSubalgebra :
     Subalgebra R (∀ U : {U : Set ℕ // U ⊆ S ∧ U.Finite}, CycloCompletion R U.val) where
   carrier := {x | ∀ (U V : {U : Set ℕ // U ⊆ S ∧ U.Finite}) (h : U.val ⊆ V.val),
@@ -87,15 +97,15 @@ theorem mem_finiteSubsetCompatSubalgebra
   rw [finiteSubsetCompatSubalgebra]
   rfl
 
-/-- The finite-subset limit `lim_U R[q]^U` over the finite subsets `U` of `S`, realised as the
-algebra of compatible families, with the topology induced from the product. -/
+/-- The finite-subset limit $`\lim_U R[q]^U` over the finite subsets $`U` of {lean}`S`, realised as
+the algebra of compatible families, with the topology induced from the product. -/
 abbrev FiniteSubsetLimit := ↥(finiteSubsetCompatSubalgebra R S)
 
 namespace FiniteSubsetLimit
 
 variable {R S}
 
-/-- The coordinate `lim_U R[q]^U → R[q]^U` at a finite subset `U` of `S`. -/
+/-- The coordinate $`\lim_U R[q]^U \to R[q]^U` at a finite subset {lean}`U` of {lean}`S`. -/
 noncomputable def proj (U : {U : Set ℕ // U ⊆ S ∧ U.Finite}) :
     FiniteSubsetLimit R S →ₐ[R] CycloCompletion R U.val :=
   (Pi.evalAlgHom R (fun U : {U : Set ℕ // U ⊆ S ∧ U.Finite} ↦ CycloCompletion R U.val) U).comp
@@ -111,8 +121,8 @@ theorem proj_mk (U : {U : Set ℕ // U ⊆ S ∧ U.Finite})
     (hx : x ∈ finiteSubsetCompatSubalgebra R S) : proj U ⟨x, hx⟩ = x U :=
   proj_apply U ⟨x, hx⟩
 
-/-- The transition equation: for `U ⊆ V`, restricting the coordinate at `V` to `U` gives the
-coordinate at `U`. -/
+/-- The transition equation: for $`U \subseteq V`, restricting the coordinate at {lean}`V` to
+{lean}`U` gives the coordinate at {lean}`U`. -/
 @[simp]
 theorem restrict_proj {U V : {U : Set ℕ // U ⊆ S ∧ U.Finite}} (h : U.val ⊆ V.val)
     (y : FiniteSubsetLimit R S) : restrict R h (proj V y) = proj U y := by
@@ -125,8 +135,8 @@ theorem ext {y z : FiniteSubsetLimit R S} (h : ∀ U, proj U y = proj U z) : y =
   refine Subtype.ext (funext fun U ↦ ?_)
   rw [← proj_apply, ← proj_apply, h]
 
-/-- The residue of an element modulo an index `f` does not depend on the finite subset `U` with
-`f ∈ cycloIndex R U` from whose coordinate it is read. -/
+/-- The residue of an element modulo an index {lean}`f` does not depend on the finite subset
+{lean}`U` with {lean}`f ∈ cycloIndex R U` from whose coordinate it is read. -/
 theorem proj_proj_eq {U V : {U : Set ℕ // U ⊆ S ∧ U.Finite}} {f : R[X]}
     (hU : f ∈ cycloIndex R U.val) (hV : f ∈ cycloIndex R V.val) (y : FiniteSubsetLimit R S) :
     PolyFamilyLimit.proj ⟨f, hU⟩ (proj U y) = PolyFamilyLimit.proj ⟨f, hV⟩ (proj V y) := by
@@ -158,7 +168,7 @@ open PolyFamilyLimit
 
 variable {R : Type*} [CommRing R] {S : Set ℕ}
 
-/-- The restrictions of an element of `R[q]^S` to the finite subsets of `S`. -/
+/-- The restrictions of an element of $`R[q]^S` to the finite subsets of {lean}`S`. -/
 private noncomputable def toFiniteSubsetLimit : CycloCompletion R S →ₐ[R] FiniteSubsetLimit R S :=
   (AlgHom.pi fun U : {U : Set ℕ // U ⊆ S ∧ U.Finite} ↦ restrict R U.property.left).codRestrict _
     fun x ↦ mem_finiteSubsetCompatSubalgebra.mpr fun U V h ↦ by simp
@@ -168,7 +178,7 @@ private theorem proj_toFiniteSubsetLimit (U : {U : Set ℕ // U ⊆ S ∧ U.Fini
     FiniteSubsetLimit.proj U (toFiniteSubsetLimit x) = restrict R U.property.left x := by
   simp [FiniteSubsetLimit.proj_apply, toFiniteSubsetLimit]
 
-/-- A finite subset of `S` over which the index `f` is defined. -/
+/-- A finite subset of {lean}`S` over which the index {lean}`f` is defined. -/
 private noncomputable def finiteSubsetOf (f : cycloIndex R S) : {U : Set ℕ // U ⊆ S ∧ U.Finite} :=
   ⟨_, (exists_finite_subset_mem_cycloIndex f.property).choose_spec.left,
     (exists_finite_subset_mem_cycloIndex f.property).choose_spec.right.left⟩
@@ -177,14 +187,14 @@ private theorem mem_cycloIndex_finiteSubsetOf (f : cycloIndex R S) :
     (f : R[X]) ∈ cycloIndex R (finiteSubsetOf f).val :=
   (exists_finite_subset_mem_cycloIndex f.property).choose_spec.right.right
 
-/-- The residue modulo `f`, read off a finite subset over which `f` is defined. -/
+/-- The residue modulo {lean}`f`, read off a finite subset over which {lean}`f` is defined. -/
 private noncomputable def projFiniteSubsetOf (f : cycloIndex R S) :
     FiniteSubsetLimit R S →ₐ[R] AdjoinRoot (f : R[X]) :=
   (proj (g := fun f : cycloIndex R (finiteSubsetOf f).val ↦ (f : R[X]))
     ⟨f, mem_cycloIndex_finiteSubsetOf f⟩).comp (FiniteSubsetLimit.proj (finiteSubsetOf f))
 
-/-- The element of `R[q]^S` whose residue modulo `f` is read off a finite subset over which `f` is
-defined. -/
+/-- The element of $`R[q]^S` whose residue modulo $`f` is read off a finite subset over which $`f`
+is defined. -/
 private noncomputable def ofFiniteSubsetLimit : FiniteSubsetLimit R S →ₐ[R] CycloCompletion R S :=
   liftCompatAlgHom projFiniteSubsetOf fun f g h ↦ AlgHom.ext fun y ↦ by
     -- Read both residues off the union of the two chosen finite subsets.
@@ -208,8 +218,8 @@ private theorem proj_ofFiniteSubsetLimit (f : cycloIndex R S) {U : {U : Set ℕ 
   exact FiniteSubsetLimit.proj_proj_eq _ hf y
 
 variable (R S) in
-/-- The comparison `R[q]^S ≃ lim_U R[q]^U` of the cyclotomic completion with the limit over the
-finite subsets `U` of `S`: an element goes to its family of restrictions. -/
+/-- The comparison $`R[q]^S \simeq \lim_U R[q]^U` of the cyclotomic completion with the limit over
+the finite subsets $`U` of {lean}`S`: an element goes to its family of restrictions. -/
 noncomputable def finiteSubsetEquiv : CycloCompletion R S ≃A[R] FiniteSubsetLimit R S where
   toAlgEquiv := AlgEquiv.ofAlgHom toFiniteSubsetLimit ofFiniteSubsetLimit
     (AlgHom.ext fun y ↦ FiniteSubsetLimit.ext fun U ↦ ext fun f ↦ by
@@ -229,29 +239,31 @@ noncomputable def finiteSubsetEquiv : CycloCompletion R S ≃A[R] FiniteSubsetLi
       (FiniteSubsetLimit.continuous_proj (finiteSubsetOf f)) using 1
     exact funext (proj_ofFiniteSubsetLimit f _)
 
-/-- The coordinate of the comparison at a finite subset `U` of `S` is the restriction to `U`. -/
+/-- The coordinate of the comparison at a finite subset {lean}`U` of {lean}`S` is the restriction to
+{lean}`U`. -/
 @[simp]
 theorem proj_finiteSubsetEquiv (U : {U : Set ℕ // U ⊆ S ∧ U.Finite}) (x : CycloCompletion R S) :
     FiniteSubsetLimit.proj U (finiteSubsetEquiv R S x) = restrict R U.property.left x :=
   proj_toFiniteSubsetLimit U x
 
-/-- The reconstruction equation: the residue modulo an index `f` of the element of `R[q]^S`
-corresponding to a compatible family is the residue of its coordinate at any finite subset `U` of
-`S` with `f ∈ cycloIndex R U`. -/
+/-- The reconstruction equation: the residue modulo an index {lean}`f` of the element of $`R[q]^S`
+corresponding to a compatible family is the residue of its coordinate at any finite subset {lean}`U`
+of {lean}`S` with $`f \in \operatorname{cycloIndex}(R, U)`. -/
 theorem proj_finiteSubsetEquiv_symm (f : cycloIndex R S) {U : {U : Set ℕ // U ⊆ S ∧ U.Finite}}
     (hf : (f : R[X]) ∈ cycloIndex R U.val) (y : FiniteSubsetLimit R S) :
     proj f ((finiteSubsetEquiv R S).symm y) = proj ⟨f, hf⟩ (FiniteSubsetLimit.proj U y) :=
   proj_ofFiniteSubsetLimit f hf y
 
-/-- Restricting the element corresponding to a compatible family to a finite subset `U` of `S`
-recovers the coordinate at `U`. -/
+/-- Restricting the element corresponding to a compatible family to a finite subset {lean}`U` of
+{lean}`S` recovers the coordinate at {lean}`U`. -/
 @[simp]
 theorem restrict_finiteSubsetEquiv_symm (U : {U : Set ℕ // U ⊆ S ∧ U.Finite})
     (y : FiniteSubsetLimit R S) :
     restrict R U.property.left ((finiteSubsetEquiv R S).symm y) = FiniteSubsetLimit.proj U y := by
   rw [← proj_finiteSubsetEquiv, ContinuousAlgEquiv.apply_symm_apply]
 
-/-- Elements of `R[q]^S` with the same restrictions to all finite subsets of `S` are equal. -/
+/-- Elements of $`R[q]^S` with the same restrictions to all finite subsets of {lean}`S` are equal.
+-/
 theorem ext_restrict {x y : CycloCompletion R S}
     (h : ∀ (U : Set ℕ) (hU : U ⊆ S), U.Finite → restrict R hU x = restrict R hU y) : x = y :=
   EquivLike.injective (finiteSubsetEquiv R S) <| FiniteSubsetLimit.ext fun U ↦ by
@@ -268,8 +280,9 @@ section Restrict
 variable {R : Type*} [CommRing R] {S T : Set ℕ}
 
 variable (R) in
-/-- Order restriction `lim_{U ⊆ S} R[q]^U → lim_{U ⊆ T} R[q]^U` for `T ⊆ S`, forgetting the
-coordinates at finite subsets of `S` that are not contained in `T`. -/
+/-- Order restriction $`\lim_{U \subseteq S} R[q]^U \to \lim_{U \subseteq T} R[q]^U` for
+$`T \subseteq S`, forgetting the coordinates at finite subsets of {lean}`S` that are not contained
+in {lean}`T`. -/
 noncomputable def restrict (hTS : T ⊆ S) : FiniteSubsetLimit R S →ₐ[R] FiniteSubsetLimit R T :=
   (AlgHom.pi fun U : {U : Set ℕ // U ⊆ T ∧ U.Finite} ↦
     proj ⟨U.val, U.property.left.trans hTS, U.property.right⟩).codRestrict _ fun y ↦
@@ -309,7 +322,8 @@ section Map
 
 variable {R R' : Type*} [CommRing R] [CommRing R'] {S : Set ℕ}
 
-/-- Coefficient change `lim_U R[q]^U → lim_U R'[q]^U` along `φ : R →+* R'`, coordinatewise. -/
+/-- Coefficient change $`\lim_U R[q]^U \to \lim_U R'[q]^U` along {lean}`φ : R →+* R'`,
+coordinatewise. -/
 noncomputable def map (φ : R →+* R') : FiniteSubsetLimit R S →+* FiniteSubsetLimit R' S :=
   (RingHom.pi fun U : {U : Set ℕ // U ⊆ S ∧ U.Finite} ↦
     (CycloCompletion.map φ U.val).comp (proj U (R := R)).toRingHom).codRestrict

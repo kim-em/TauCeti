@@ -8,46 +8,52 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Injective
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Restrictions between cyclotomic completions are not surjective
 
-For sets of orders `T ⊆ S`, the restriction `R[q]^S → R[q]^T` between Habiro's cyclotomic
-completions is injective when every order of `S` is joined to `T` by adjacent orders inside `S`
-(`TauCeti.CycloCompletion.restrict_injective_of_chain`). Habiro showed that over `ℤ` it is then
-not surjective in three basic cases: from two distinct adjacent orders to one of them, from the
-divisors of `n` to the divisors of a proper divisor of `n`, and from all positive orders to a
-nonempty finite set of positive orders. His proof compares `p`-adic residues; here a unit does it.
+For sets of orders $`T \subseteq S`, the restriction $`R[q]^S \to R[q]^T` between Habiro's
+cyclotomic completions is injective when every order of $`S` is joined to $`T` by adjacent orders
+inside $`S` ({name}`TauCeti.CycloCompletion.restrict_injective_of_chain`). Habiro showed that over
+$`\mathbb{Z}` it is then not surjective in three basic cases: from two distinct adjacent orders to
+one of them, from the divisors of $`n` to the divisors of a proper divisor of $`n`, and from all
+positive orders to a nonempty finite set of positive orders. His proof compares $`p`-adic residues;
+here a unit does it.
 
-By `TauCeti.CycloCompletion.restrict_not_surjective`, an injective restriction to a finite set of
-orders `T` is not surjective when some positive order `k` of the source has cyclotomic polynomial
-coprime to those of the orders of `T` over a nonzero quotient of `R`. Modulo a natural number `N`
-that is not a unit of `R`, this holds when the adjacency indices of `k` with the orders of `T` are
-coprime to `N` (`TauCeti.isCoprime_cyclotomic_iff_isUnit_cycloAdjIndex`). In the three cases:
+By {name}`TauCeti.CycloCompletion.restrict_not_surjective`, an injective restriction to a finite set
+of orders $`T` is not surjective when some positive order $`k` of the source has cyclotomic
+polynomial coprime to those of the orders of $`T` over a nonzero quotient of $`R`. Modulo a natural
+number $`N` that is not a unit of $`R`, this holds when the adjacency indices of $`k` with the
+orders of $`T` are coprime to $`N` ({name}`TauCeti.isCoprime_cyclotomic_iff_isUnit_cycloAdjIndex`).
+In the three cases:
 
-* for two distinct adjacent orders, the index is the prime `p` whose power is their ratio;
-* for the divisors of `n`, the index of `n` with a divisor `t` of `m` divides `n t`, so it is
-  coprime to every number coprime to `n`;
-* from all positive orders to `T`, the restriction factors through `T ∪ {k}` for
-  `k = t₀ p ^ a`, where `t₀ ∈ T` and `p ^ a` exceeds the orders of `T`. If `R` is separated at
-  the prime `p`, then `k` is adjacent to `t₀`, and its indices with the orders of `T` are `1` or
-  `p`.
+* for two distinct adjacent orders, the index is the prime $`p` whose power is their ratio;
+* for the divisors of $`n`, the index of $`n` with a divisor $`t` of $`m` divides $`n t`, so it is
+  coprime to every number coprime to $`n`;
+* from all positive orders to $`T`, the restriction factors through $`T \cup \{k\}` for
+  $`k = t_0 p^a`, where $`t_0 \in T` and $`p^a` exceeds the orders of $`T`. If $`R` is separated at
+  the prime $`p`, then $`k` is adjacent to $`t_0`, and its indices with the orders of $`T` are $`1`
+  or $`p`.
 
-Over `ℤ`, every natural number other than `1` is a nonunit, and `ℤ` is separated at every prime.
+Over $`\mathbb{Z}`, every natural number other than $`1` is a nonunit, and $`\mathbb{Z}` is
+separated at every prime.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.restrict_not_surjective_of_cycloAdjIndex_coprime`: an injective
-  restriction to a finite set of orders `T` is not surjective when the source has a positive order
-  whose adjacency indices with the orders of `T` are coprime to a natural number that is not a
-  unit of `R`.
-* `TauCeti.CycloCompletion.restrict_pair_not_surjective`,
-  `TauCeti.CycloCompletion.restrict_divisors_not_surjective`,
-  `TauCeti.CycloCompletion.restrict_pos_not_surjective`: Habiro's three cases.
+* {forward}`TauCeti.CycloCompletion.restrict_not_surjective_of_cycloAdjIndex_coprime`: an injective
+  restriction to a finite set of orders $`T` is not surjective when the source has a positive order
+  whose adjacency indices with the orders of $`T` are coprime to a natural number that is not a
+  unit of $`R`.
+* {forward}`TauCeti.CycloCompletion.restrict_pair_not_surjective`,
+  {forward}`TauCeti.CycloCompletion.restrict_divisors_not_surjective`,
+  {forward}`TauCeti.CycloCompletion.restrict_pos_not_surjective`: Habiro's three cases.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Proposition 7.4, pp. 1144–1145.
 -/
 
@@ -61,10 +67,10 @@ namespace CycloCompletion
 
 variable {R : Type*} [CommRing R]
 
-/-- An injective restriction `R[q]^S → R[q]^T` to a finite set of orders `T` is not surjective
-when some positive order `k ∈ S` has adjacency indices with the orders of `T` coprime to a natural
-number `N` that is not a unit of `R`: modulo `N`, the cyclotomic polynomial of `k` is then coprime
-to those of the orders of `T`. -/
+/-- An injective restriction $`R[q]^S \to R[q]^T` to a finite set of orders {lean}`T` is not
+surjective when some positive order $`k \in S` has adjacency indices with the orders of {lean}`T`
+coprime to a natural number {lean}`N` that is not a unit of {lean}`R`: modulo {lean}`N`, the
+cyclotomic polynomial of {lean}`k` is then coprime to those of the orders of {lean}`T`. -/
 theorem restrict_not_surjective_of_cycloAdjIndex_coprime {S T : Set ℕ} (hTS : T ⊆ S)
     (hinj : Function.Injective (restrict R hTS)) (hT : T.Finite) {k : ℕ} (hk : k ∈ S)
     (hk0 : 0 < k) {N : ℕ} (hN : ¬IsUnit (N : R)) (hkT : ∀ t ∈ T, (cycloAdjIndex k t).Coprime N) :
@@ -78,10 +84,10 @@ theorem restrict_not_surjective_of_cycloAdjIndex_coprime {S T : Set ℕ} (hTS : 
   simpa [hN0, isCoprime_zero_right] using
     (Nat.isCoprime_iff_coprime.2 (hkT t ht)).map (Int.castRingHom (R ⧸ Ideal.span {(N : R)}))
 
-/-- **Habiro, Proposition 7.4(1).** Restriction from two adjacent orders `m` and `n` to `m` is
-not surjective when their adjacency index is coprime to a natural number `N` that is not a unit
-of `R`, such as the index plus one over `ℤ`. The orders are then distinct, as the index of equal
-orders is `0`. -/
+/-- *Habiro, Proposition 7.4(1).* Restriction from two adjacent orders {lean}`m` and {lean}`n` to
+{lean}`m` is not surjective when their adjacency index is coprime to a natural number {lean}`N` that
+is not a unit of {lean}`R`, such as the index plus one over $`\mathbb{Z}`. The orders are then
+distinct, as the index of equal orders is $`0`. -/
 theorem restrict_pair_not_surjective {m n : ℕ} (h : CycloAdjacent R m n) {N : ℕ}
     (hN : ¬IsUnit (N : R)) (hmnN : (cycloAdjIndex m n).Coprime N) :
     ¬Function.Surjective (restrict R (Set.singleton_subset_iff.2 (Set.mem_insert m {n}))) := by
@@ -100,10 +106,11 @@ theorem restrict_pair_not_surjective {m n : ℕ} (h : CycloAdjacent R m n) {N : 
       (Set.singleton_nonempty m) _) (Set.finite_singleton m) (Set.mem_insert_of_mem m rfl) hn hN
     fun t ht ↦ by rwa [ht, cycloAdjIndex_comm]
 
-/-- **Habiro, Proposition 7.4(2).** Let `R` be `p`-adically separated for every prime `p`
-dividing `n ≠ 0`, so that for `m ∣ n` the restriction from the divisors of `n` to the divisors of
-`m` is injective. If `m ≠ n` and `n` is coprime to a natural number `N` that is not a unit of `R`,
-such as `n + 1` over `ℤ`, this restriction is not surjective. -/
+/-- *Habiro, Proposition 7.4(2).* Let {lean}`R` be $`p`-adically separated for every prime $`p`
+dividing $`n \ne 0`, so that for $`m \mid n` the restriction from the divisors of {lean}`n` to the
+divisors of {lean}`m` is injective. If $`m \ne n` and {lean}`n` is coprime to a natural number
+{lean}`N` that is not a unit of {lean}`R`, such as $`n + 1` over $`\mathbb{Z}`, this restriction is
+not surjective. -/
 theorem restrict_divisors_not_surjective {m n : ℕ} (hn : n ≠ 0) (hmn : m ∣ n) (hne : m ≠ n)
     (h : ∀ p ∈ n.primeFactors, IsHausdorff (Ideal.span {(p : R)}) R) {N : ℕ}
     (hN : ¬IsUnit (N : R)) (hnN : n.Coprime N) :
@@ -117,10 +124,10 @@ theorem restrict_divisors_not_surjective {m n : ℕ} (hn : n ≠ 0) (hmn : m ∣
   exact Nat.Coprime.coprime_dvd_left (cycloAdjIndex_dvd_mul hnt)
     (Nat.Coprime.mul_left hnN (Nat.Coprime.coprime_dvd_left (htm.trans hmn) hnN))
 
-/-- **Habiro, Proposition 7.4(3).** Let `R` be `p`-adically separated for a prime `p` coprime to
-a natural number `N` that is not a unit of `R`, such as `p = 2` and `N = 3` over `ℤ`. Then
-restriction from all positive orders to a nonempty finite set of positive orders is not
-surjective. -/
+/-- *Habiro, Proposition 7.4(3).* Let {lean}`R` be {lean}`p`-adically separated for a prime
+{lean}`p` coprime to a natural number {lean}`N` that is not a unit of {lean}`R`, such as $`p = 2`
+and $`N = 3` over $`\mathbb{Z}`. Then restriction from all positive orders to a nonempty finite set
+of positive orders is not surjective. -/
 theorem restrict_pos_not_surjective {p : ℕ} (hp : p.Prime)
     (hpR : IsHausdorff (Ideal.span {(p : R)}) R) {N : ℕ} (hN : ¬IsUnit (N : R))
     (hpN : p.Coprime N) {T : Set ℕ} (hT : T.Finite) (hTne : T.Nonempty)

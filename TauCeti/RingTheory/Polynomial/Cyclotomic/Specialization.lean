@@ -7,27 +7,31 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Eval
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Specialization of roots of unity at prime level
 
-If two integer polynomials agree at a `p`-th root of unity in characteristic zero, then their
-values at `1` are congruent modulo the prime `p`
-(`Polynomial.eval_one_modEq_of_aeval_eq_of_pow_eq_one`). The primitive-root case uses
-`Polynomial.cyclotomic_eq_minpoly` and `Polynomial.eval_one_cyclotomic_prime`. When `f : ℤ[X]`
-satisfies `f(ζ) = 0` for a root `ζ` of the `p ^ (r + 1)`-th cyclotomic polynomial in a
-characteristic-zero ring and `(f.comp (X + 1)).coeff m = 0` for all `m < k`, factoring
-`f = (X - 1)^k * q` in `ℤ[X]`, specializing `ℤ[X]` at a prime ideal containing `ker (aeval ζ)` and
-disjoint from `ℤ⁰`, and cancelling `(ξ - 1)^k` reduces the claim to evaluating the quotient `q` at
-`1` modulo `p` via `Polynomial.cyclotomic_eq_minpoly` and `Polynomial.eval_one_cyclotomic_prime_pow`
-(`Polynomial.natCast_dvd_coeff_comp_X_add_one_of_cyclotomic_of_forall_lt_eq_zero_of_aeval_eq_zero`).
+If two integer polynomials agree at a $`p`-th root of unity in characteristic zero, then their
+values at $`1` are congruent modulo the prime $`p`
+({forward}`Polynomial.eval_one_modEq_of_aeval_eq_of_pow_eq_one`). The primitive-root case uses
+{name}`Polynomial.cyclotomic_eq_minpoly` and {name}`Polynomial.eval_one_cyclotomic_prime`. When
+$`f : \mathbb{Z}[X]` satisfies $`f(\zeta) = 0` for a root $`\zeta` of the $`p^{r + 1}`-th cyclotomic
+polynomial in a characteristic-zero ring and $`\operatorname{coeff}(f \circ (X + 1), m) = 0` for all
+$`m < k`, factoring $`f = (X - 1)^k \cdot q` in $`\mathbb{Z}[X]`, specializing $`\mathbb{Z}[X]` at a
+prime ideal containing $`\ker(\operatorname{aeval}(\zeta))` and disjoint from $`\mathbb{Z}^0`, and
+cancelling $`(\xi - 1)^k` reduces the claim to evaluating the quotient $`q` at $`1` modulo $`p` via
+{name}`Polynomial.cyclotomic_eq_minpoly` and {name}`Polynomial.eval_one_cyclotomic_prime_pow`
+({forward}`Polynomial.natCast_dvd_coeff_comp_X_add_one_of_cyclotomic_of_forall_lt_eq_zero_of_aeval_eq_zero`).
 
 For an array of integer coefficients, if all but one row vanish under cyclotomic evaluation
-and the distinguished row has value `e * ζ ^ k`, the weighted sum of the ordinary row sums is
-congruent to `e` times
+and the distinguished row has value $`e \cdot \zeta^k`, the weighted sum of the ordinary row sums is
+congruent to $`e` times
 that row's weight. In a prime-index character expansion, the cyclotomic evaluations are the
 coefficients on the generator coset, whereas the ordinary row sums are the coefficients on
-the subgroup. A zero weight on the surviving row therefore forces divisibility by `p`.
+the subgroup. A zero weight on the surviving row therefore forces divisibility by $`p`.
 -/
 
 public section
@@ -54,8 +58,8 @@ private theorem eval_one_modEq_of_aeval_eq_of_pow_eq_one_field {K : Type*}
   exact Int.modEq_of_dvd (by simpa only [coe_evalRingHom, eval_one_cyclotomic_prime, eval_sub]
     using he)
 
-/-- If two integer polynomials agree at a `p`-th root of unity in a characteristic-zero ring,
-their values at `1` agree modulo `p`. The root need not be primitive. -/
+/-- If two integer polynomials agree at a {lean}`p`-th root of unity in a characteristic-zero ring,
+their values at $`1` agree modulo {lean}`p`. The root need not be primitive. -/
 theorem eval_one_modEq_of_aeval_eq_of_pow_eq_one {A : Type*} [CommRing A] [CharZero A]
     (P Q : ℤ[X]) {p : ℕ} (hp : p.Prime) {ζ : A} (hζ : ζ ^ p = 1)
     (h : aeval ζ P = aeval ζ Q) : P.eval 1 ≡ Q.eval 1 [ZMOD (p : ℤ)] := by
@@ -76,9 +80,10 @@ theorem eval_one_modEq_of_aeval_eq_of_pow_eq_one {A : Type*} [CommRing A] [CharZ
   · simpa only [map_pow, map_one] using congrArg f hζ
   · simpa only [aeval_def, algebraMap_int_eq, ringHom_eval₂_intCastRingHom] using congrArg f h
 
-/-- If `f : ℤ[X]` vanishes at a root `ζ` of the `p ^ (r + 1)`-th cyclotomic polynomial in a
-characteristic-zero ring `A` for a prime `p`, and `(f.comp (X + 1)).coeff m = 0` for all `m < k`,
-then `p` divides `(f.comp (X + 1)).coeff k`. -/
+/-- If $`f : \mathbb{Z}[X]` vanishes at a root {lean}`ζ` of the $`p^{r + 1}`-th cyclotomic
+polynomial in a characteristic-zero ring {lean}`A` for a prime {lean}`p`, and
+$`\operatorname{coeff}(f \circ (X + 1), m) = 0` for all $`m < k`, then {lean}`p` divides
+{lean}`(f.comp (X + 1)).coeff k`. -/
 theorem natCast_dvd_coeff_comp_X_add_one_of_cyclotomic_of_forall_lt_eq_zero_of_aeval_eq_zero
     {A : Type*} [Ring A] [CharZero A] (f : ℤ[X]) {p r : ℕ} (hp : p.Prime) {ζ : A}
     (hζ : (cyclotomic (p ^ (r + 1)) A).IsRoot ζ) (k : ℕ)
@@ -131,9 +136,10 @@ namespace Nat.Prime
 
 open Polynomial
 
-/-- If the cyclotomic evaluations of the rows `a i` vanish off `i₀`, and the row at `i₀`
-evaluates to `e * ζ ^ k`, then the sum of their ordinary row sums weighted by `w` is
-congruent to `e * w i₀` modulo `p`. In particular, if `w i₀ = 0`, the sum is divisible by `p`. -/
+/-- If the cyclotomic evaluations of the rows $`a(i)` vanish off {lean}`i₀`, and the row at
+{lean}`i₀` evaluates to $`e \cdot \zeta^k`, then the sum of their ordinary row sums weighted by
+{lean}`w` is congruent to {lean}`e * w i₀` modulo {lean}`p`. In particular, if {lean}`w i₀ = 0`, the
+sum is divisible by {lean}`p`. -/
 theorem sum_mul_sum_modEq_of_sum_mul_pow_eq_single {A ι : Type*} [CommRing A] [CharZero A]
     {p : ℕ} (hp : p.Prime) {ζ : A} (hζ : ζ ^ p = 1) (s : Finset ι) {i₀ : ι}
     (hi₀ : i₀ ∈ s) (a : ι → Fin p → ℤ) (w : ι → ℤ) {e : ℤ} {k : ℕ}

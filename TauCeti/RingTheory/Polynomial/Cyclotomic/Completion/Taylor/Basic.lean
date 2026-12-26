@@ -9,57 +9,69 @@ public import TauCeti.Algebra.Polynomial.HasseDeriv
 public import TauCeti.RingTheory.AdjoinRoot.Basic
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Topology
 public import Mathlib.RingTheory.PowerSeries.PiTopology
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Root evaluation and additive Taylor expansion on the cyclotomic completion
 
-Let `n ∈ S` and let `ζ` be a root of the cyclotomic polynomial `Φ_n` in an `R`-algebra `B`. An
-element of Habiro's cyclotomic completion `R[q]^S = CycloCompletion R S` can be evaluated at `ζ`
-and, more finely, expanded as a power series in `X = q - ζ`:
+Let $`n \in S` and let $`\zeta` be a root of the cyclotomic polynomial $`\Phi_n` in an $`R`-algebra
+$`B`. An element of Habiro's cyclotomic completion $`R[q]^S` $`=`
+{forward_lean (ns := TauCeti)}`CycloCompletion R S` can be evaluated at $`\zeta` and, more finely,
+expanded as a power series in $`X = q - \zeta`:
 
-* `TauCeti.CycloCompletion.evalRoot hn ζ hζ` reduces modulo `Φ_n` and evaluates the class at `ζ`.
-  It is an `R`-algebra map agreeing with `Polynomial.aeval ζ` on polynomials, and it is locally
-  constant, hence continuous for every topology on `B`. Its universal case is the root of `Φ_n` in
-  `AdjoinRoot (cyclotomic n R)`, where it is the projection modulo `Φ_n`.
-* `TauCeti.CycloCompletion.taylorAt hn ζ hζ` is the additive Taylor expansion
-  `R[q]^S →ₐ[R] B⟦X⟧`. The coefficient of `X ^ k` is the value at `ζ` of the `k`-th Hasse
-  derivative of any polynomial representing the completed element modulo `Φ_n ^ (k + 1)`. This is
-  independent of the representative: `Φ_n(ζ) = 0`, so `(X - ζ) ^ (k + 1)` divides `Φ_n ^ (k + 1)`
-  over `B`, and the Hasse derivatives of order at most `k` of its multiples vanish at `ζ`. On a
-  polynomial `p` it is the Taylor expansion `p(ζ + X)`, its constant coefficient is `evalRoot`, and
-  each coefficient is locally constant, so the map is continuous for the coefficientwise topology.
+* {forward}`TauCeti.CycloCompletion.evalRoot` applied to hn, ζ and hζ reduces modulo $`\Phi_n` and
+  evaluates the class at $`\zeta`. It is an $`R`-algebra map agreeing with {name}`Polynomial.aeval`
+  at $`\zeta` on polynomials, and it is locally constant, hence continuous for every topology on
+  $`B`. Its universal case is the root of $`\Phi_n` in {name}`AdjoinRoot` applied to
+  {name}`Polynomial.cyclotomic` of $`n` and $`R`, where it is the projection modulo $`\Phi_n`.
+* {forward}`TauCeti.CycloCompletion.taylorAt` applied to hn, ζ and hζ is the additive Taylor
+  expansion (an $`R`-algebra map from $`R[q]^S` to $`B[\![X]\!]`). The coefficient of $`X^k` is the
+  value at $`\zeta` of the $`k`-th Hasse derivative of any polynomial representing the completed
+  element modulo $`\Phi_n^{k + 1}`. This is independent of the representative: $`\Phi_n(\zeta) = 0`,
+  so $`(X - \zeta)^{k + 1}` divides $`\Phi_n^{k + 1}` over $`B`, and the Hasse derivatives of order
+  at most $`k` of its multiples vanish at $`\zeta`. On a polynomial $`p` it is the Taylor expansion
+  $`p(\zeta + X)`, its constant coefficient is
+  {forward (full := TauCeti.CycloCompletion.evalRoot)}`evalRoot`, and each coefficient is locally
+  constant, so the map is continuous for the coefficientwise topology.
 
-The cyclotomic equation `Φ_n(ζ) = 0` cannot be replaced by `ζ` having multiplicative order `n`:
-`3` has order two in `ZMod 8`, but `Φ_2(3) = 4 ≠ 0`. Hasse derivatives, rather than ordinary
-derivatives divided by factorials, keep the construction valid over every coefficient ring. The
-two agree up to the factor `k!` (`TauCeti.CycloCompletion.factorial_mul_coeff_taylorAt`); in
-characteristic two the Taylor coefficient of `q ^ 2` at `1` in degree two is `1`, while its
-second derivative vanishes.
+The cyclotomic equation $`\Phi_n(\zeta) = 0` cannot be replaced by $`\zeta` having multiplicative
+order $`n`: $`3` has order two in {lean}`ZMod 8`, but $`\Phi_2(3) = 4 \ne 0`. Hasse derivatives,
+rather than ordinary derivatives divided by factorials, keep the construction valid over every
+coefficient ring. The two agree up to the factor $`k!`
+({forward}`TauCeti.CycloCompletion.factorial_mul_coeff_taylorAt`); in characteristic two the Taylor
+coefficient of $`q^2` at $`1` in degree two is $`1`, while its second derivative vanishes.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.evalRoot`: evaluation `R[q]^S →ₐ[R] B` at a root of `Φ_n`, `n ∈ S`.
-* `TauCeti.CycloCompletion.taylorAt`: the additive Taylor expansion `R[q]^S →ₐ[R] B⟦X⟧` at a root
-  of `Φ_n`, `n ∈ S`.
+* {forward}`TauCeti.CycloCompletion.evalRoot`: evaluation (an $`R`-algebra map from $`R[q]^S` to
+  $`B`) at a root of $`\Phi_n`, $`n \in S`.
+* {forward}`TauCeti.CycloCompletion.taylorAt`: the additive Taylor expansion (an $`R`-algebra map
+  from $`R[q]^S` to $`B[\![X]\!]`) at a root of $`\Phi_n`, $`n \in S`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.evalRoot_fromPoly`, `TauCeti.CycloCompletion.evalRoot_root`:
-  evaluation on polynomials and at the universal root.
-* `TauCeti.CycloCompletion.coeff_taylorAt_of_proj_eq_mk`: Taylor coefficients through finite
-  projections, as Hasse derivatives of representatives.
-* `TauCeti.CycloCompletion.taylorAt_fromPoly`, `TauCeti.CycloCompletion.coeff_taylorAt_fromPoly`:
-  the polynomial Taylor equation, and the Taylor coefficients of a polynomial as values at `ζ` of
-  its Hasse derivatives.
-* `TauCeti.CycloCompletion.constantCoeff_taylorAt`: the constant coefficient is `evalRoot`.
-* `TauCeti.CycloCompletion.trunc_taylorAt_of_proj_eq_mk`: truncations of the Taylor expansion are
-  computed by any representative modulo the corresponding power of `Φ_n`.
-* `TauCeti.CycloCompletion.factorial_mul_coeff_taylorAt`: comparison with ordinary derivatives.
-* `TauCeti.CycloCompletion.continuous_evalRoot`, `TauCeti.CycloCompletion.continuous_taylorAt`.
+* {forward}`TauCeti.CycloCompletion.evalRoot_fromPoly`,
+  {forward}`TauCeti.CycloCompletion.evalRoot_root`: evaluation on polynomials and at the universal
+  root.
+* {forward}`TauCeti.CycloCompletion.coeff_taylorAt_of_proj_eq_mk`: Taylor coefficients through
+  finite projections, as Hasse derivatives of representatives.
+* {forward}`TauCeti.CycloCompletion.taylorAt_fromPoly`,
+  {forward}`TauCeti.CycloCompletion.coeff_taylorAt_fromPoly`: the polynomial Taylor equation, and
+  the Taylor coefficients of a polynomial as values at $`\zeta` of its Hasse derivatives.
+* {forward}`TauCeti.CycloCompletion.constantCoeff_taylorAt`: the constant coefficient is
+  {forward (full := TauCeti.CycloCompletion.evalRoot)}`evalRoot`.
+* {forward}`TauCeti.CycloCompletion.trunc_taylorAt_of_proj_eq_mk`: truncations of the Taylor
+  expansion are computed by any representative modulo the corresponding power of $`\Phi_n`.
+* {forward}`TauCeti.CycloCompletion.factorial_mul_coeff_taylorAt`: comparison with ordinary
+  derivatives.
+* {forward}`TauCeti.CycloCompletion.continuous_evalRoot`,
+  {forward}`TauCeti.CycloCompletion.continuous_taylorAt`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §1.
 -/
 
@@ -80,26 +92,27 @@ section EvalRoot
 
 variable [Semiring B] [Algebra R B]
 
-/-- The index `Φ_n` of `R[q]^S`. -/
+/-- The index $`\Phi_n` of $`R[q]^S`. -/
 private noncomputable abbrev cyclotomicIndex (hn : n ∈ S) : cycloIndex R S :=
   ⟨cyclotomic n R, cyclotomic_mem_cycloIndex hn⟩
 
-/-- Evaluation of a completed element at a root `ζ` of `Φ_n`, `n ∈ S`, in an `R`-algebra `B`:
-reduce modulo `Φ_n` and evaluate the class at `ζ`. -/
+/-- Evaluation of a completed element at a root {lean}`ζ` of $`\Phi_n`, $`n \in S`, in an
+{lean}`R`-algebra {lean}`B`: reduce modulo $`\Phi_n` and evaluate the class at {lean}`ζ`. -/
 noncomputable def evalRoot (hn : n ∈ S) (ζ : B) (hζ : aeval ζ (cyclotomic n R) = 0) :
     CycloCompletion R S →ₐ[R] B :=
   ((AdjoinRoot.algHomEquiv B (cyclotomic n R)).symm ⟨ζ, hζ⟩).comp (proj (cyclotomicIndex hn))
 
 variable (hn : n ∈ S) (ζ : B) (hζ : aeval ζ (cyclotomic n R) = 0)
 
-/-- Root evaluation is the projection modulo `Φ_n` followed by evaluation of the class at `ζ`. -/
+/-- Root evaluation is the projection modulo $`\Phi_n` followed by evaluation of the class at
+{lean}`ζ`. -/
 theorem evalRoot_apply (x : CycloCompletion R S) :
     evalRoot hn ζ hζ x = (AdjoinRoot.algHomEquiv B (cyclotomic n R)).symm ⟨ζ, hζ⟩
       (proj (g := fun f : cycloIndex R S ↦ (f : R[X]))
         ⟨cyclotomic n R, cyclotomic_mem_cycloIndex hn⟩ x) :=
   (rfl)
 
-/-- Root evaluation can be computed from a representative at any index divisible by `Φ_n`. -/
+/-- Root evaluation can be computed from a representative at any index divisible by $`\Phi_n`. -/
 theorem evalRoot_eq_aeval_of_proj_eq_mk {f : cycloIndex R S} (hf : cyclotomic n R ∣ (f : R[X]))
     {x : CycloCompletion R S} {p : R[X]} (h : proj f x = AdjoinRoot.mk (f : R[X]) p) :
     evalRoot hn ζ hζ x = aeval ζ p := by
@@ -111,8 +124,8 @@ theorem evalRoot_eq_aeval_of_proj_eq_mk {f : cycloIndex R S} (hf : cyclotomic n 
 theorem evalRoot_fromPoly (p : R[X]) : evalRoot hn ζ hζ (fromPoly R S p) = aeval ζ p :=
   evalRoot_eq_aeval_of_proj_eq_mk hn ζ hζ (f := cyclotomicIndex hn) dvd_rfl (proj_fromPoly _ p)
 
-/-- Evaluation at the universal root of `Φ_n` in `AdjoinRoot (cyclotomic n R)` is the projection
-modulo `Φ_n`. -/
+/-- Evaluation at the universal root of $`\Phi_n` in {lean}`AdjoinRoot (cyclotomic n R)` is the
+projection modulo $`\Phi_n`. -/
 theorem evalRoot_root :
     evalRoot hn (AdjoinRoot.root (cyclotomic n R))
         (by rw [AdjoinRoot.aeval_eq, AdjoinRoot.mk_self]) =
@@ -137,7 +150,7 @@ section Taylor
 
 variable [CommRing B] [Algebra R B]
 
-/-- The index `Φ_n ^ m` of `R[q]^S`. -/
+/-- The index $`\Phi_n^m` of $`R[q]^S`. -/
 private noncomputable def cyclotomicPowIndex (hn : n ∈ S) (m : ℕ) : cycloIndex R S :=
   ⟨cyclotomic n R ^ m, cyclotomic_pow_mem_cycloIndex hn m⟩
 
@@ -145,7 +158,7 @@ private theorem coe_cyclotomicPowIndex (hn : n ∈ S) (m : ℕ) :
     (cyclotomicPowIndex (R := R) hn m : R[X]) = cyclotomic n R ^ m :=
   (rfl)
 
-/-- The reduced representative of a completed element modulo `Φ_n ^ (k + 1)`. -/
+/-- The reduced representative of a completed element modulo $`\Phi_n^{k + 1}`. -/
 private noncomputable def taylorRep (hn : n ∈ S) (k : ℕ) (x : CycloCompletion R S) : R[X] :=
   AdjoinRoot.modByMonicHom (cycloIndex.monic (cyclotomicPowIndex hn (k + 1)))
     (proj (cyclotomicPowIndex hn (k + 1)) x)
@@ -179,8 +192,8 @@ private theorem taylorSeries_fromPoly (hn : n ∈ S) {ζ : B} (hζ : aeval ζ (c
     (coe_cyclotomicPowIndex hn _).symm.dvd (proj_fromPoly _ p), Polynomial.coeff_coe,
     ← coeff_taylor_map_algebraMap]
 
-/-- The Taylor coefficients of order at most `k` are computed by the representative modulo
-`Φ_n ^ (k + 1)`. -/
+/-- The Taylor coefficients of order at most {lean}`k` are computed by the representative modulo
+$`\Phi_n^{k + 1}`. -/
 private theorem coeff_taylorSeries_taylorRep (hn : n ∈ S) {ζ : B}
     (hζ : aeval ζ (cyclotomic n R) = 0) {i k : ℕ} (hik : i ≤ k) (x : CycloCompletion R S) :
     PowerSeries.coeff i (taylorSeries hn ζ x) = aeval ζ (hasseDeriv i (taylorRep hn k x)) :=
@@ -216,10 +229,10 @@ private theorem taylorSeries_add (hn : n ∈ S) {ζ : B} (hζ : aeval ζ (cyclot
   simp only [map_add]
   rw [coeff_taylorSeries_taylorRep hn hζ le_rfl x, coeff_taylorSeries_taylorRep hn hζ le_rfl y]
 
-/-- The additive Taylor expansion of `R[q]^S` at a root `ζ` of `Φ_n`, `n ∈ S`, in an `R`-algebra
-`B`, as a power series in `X = q - ζ`. The coefficient of `X ^ k` is the value at `ζ` of the `k`-th
-Hasse derivative of any representative modulo `Φ_n ^ (k + 1)`
-(`TauCeti.CycloCompletion.coeff_taylorAt_of_proj_eq_mk`). -/
+/-- The additive Taylor expansion of $`R[q]^S` at a root {lean}`ζ` of $`\Phi_n`, $`n \in S`, in an
+{lean}`R`-algebra {lean}`B`, as a power series in $`X = q - \zeta`. The coefficient of $`X^k` is the
+value at {lean}`ζ` of the $`k`-th Hasse derivative of any representative modulo $`\Phi_n^{k + 1}`
+({forward}`TauCeti.CycloCompletion.coeff_taylorAt_of_proj_eq_mk`). -/
 noncomputable def taylorAt (hn : n ∈ S) (ζ : B) (hζ : aeval ζ (cyclotomic n R) = 0) :
     CycloCompletion R S →ₐ[R] B⟦X⟧ where
   toFun := taylorSeries hn ζ
@@ -237,28 +250,28 @@ noncomputable def taylorAt (hn : n ∈ S) (ζ : B) (hζ : aeval ζ (cyclotomic n
 
 variable (hn : n ∈ S) (ζ : B) (hζ : aeval ζ (cyclotomic n R) = 0)
 
-/-- The coefficient of `X ^ k` in the Taylor expansion at `ζ` is the value at `ζ` of the `k`-th
-Hasse derivative of a representative at any index divisible by `Φ_n ^ (k + 1)`. -/
+/-- The coefficient of $`X^k` in the Taylor expansion at {lean}`ζ` is the value at {lean}`ζ` of the
+{lean}`k`-th Hasse derivative of a representative at any index divisible by $`\Phi_n^{k + 1}`. -/
 theorem coeff_taylorAt_of_proj_eq_mk {f : cycloIndex R S} {k : ℕ}
     (hf : cyclotomic n R ^ (k + 1) ∣ (f : R[X])) {x : CycloCompletion R S} {p : R[X]}
     (h : proj f x = AdjoinRoot.mk (f : R[X]) p) :
     PowerSeries.coeff k (taylorAt hn ζ hζ x) = aeval ζ (hasseDeriv k p) :=
   coeff_taylorSeries_of_proj_eq_mk hn hζ hf h
 
-/-- The polynomial Taylor equation: on a polynomial `p`, the Taylor expansion at `ζ` is
-`p(ζ + X)`. -/
+/-- The polynomial Taylor equation: on a polynomial {lean}`p`, the Taylor expansion at {lean}`ζ` is
+$`p(\zeta + X)`. -/
 @[simp]
 theorem taylorAt_fromPoly (p : R[X]) :
     taylorAt hn ζ hζ (fromPoly R S p) = (taylor ζ (p.map (algebraMap R B)) : B⟦X⟧) :=
   taylorSeries_fromPoly hn hζ p
 
-/-- The coefficient of `X ^ k` in the Taylor expansion at `ζ` of a polynomial `p` is the value at
-`ζ` of the `k`-th Hasse derivative of `p`. -/
+/-- The coefficient of $`X^k` in the Taylor expansion at {lean}`ζ` of a polynomial {lean}`p` is the
+value at {lean}`ζ` of the {lean}`k`-th Hasse derivative of {lean}`p`. -/
 theorem coeff_taylorAt_fromPoly (p : R[X]) (k : ℕ) :
     PowerSeries.coeff k (taylorAt hn ζ hζ (fromPoly R S p)) = aeval ζ (hasseDeriv k p) := by
   rw [taylorAt_fromPoly, Polynomial.coeff_coe, coeff_taylor_map_algebraMap]
 
-/-- The constant coefficient of the Taylor expansion at `ζ` is the value at `ζ`. -/
+/-- The constant coefficient of the Taylor expansion at {lean}`ζ` is the value at {lean}`ζ`. -/
 @[simp]
 theorem constantCoeff_taylorAt (x : CycloCompletion R S) :
     PowerSeries.constantCoeff (taylorAt hn ζ hζ x) = evalRoot hn ζ hζ x := by
@@ -267,8 +280,8 @@ theorem constantCoeff_taylorAt (x : CycloCompletion R S) :
     coeff_taylorAt_of_proj_eq_mk hn ζ hζ (by rw [zero_add, pow_one]) hp.symm, hasseDeriv_zero,
     LinearMap.id_apply, evalRoot_eq_aeval_of_proj_eq_mk hn ζ hζ dvd_rfl hp.symm]
 
-/-- The truncation below degree `m` of the Taylor expansion at `ζ` is that of any representative
-at an index divisible by `Φ_n ^ m`. -/
+/-- The truncation below degree {lean}`m` of the Taylor expansion at {lean}`ζ` is that of any
+representative at an index divisible by $`\Phi_n^m`. -/
 theorem trunc_taylorAt_of_proj_eq_mk {f : cycloIndex R S} {m : ℕ}
     (hf : cyclotomic n R ^ m ∣ (f : R[X])) {x : CycloCompletion R S} {p : R[X]}
     (h : proj f x = AdjoinRoot.mk (f : R[X]) p) :
@@ -281,8 +294,9 @@ theorem trunc_taylorAt_of_proj_eq_mk {f : cycloIndex R S} {m : ℕ}
       Polynomial.coeff_coe, ← coeff_taylor_map_algebraMap]
   · rfl
 
-/-- `k!` times the coefficient of `X ^ k` in the Taylor expansion at `ζ` is the value at `ζ` of
-the `k`-th derivative of any representative at an index divisible by `Φ_n ^ (k + 1)`. -/
+/-- $`k!` times the coefficient of $`X^k` in the Taylor expansion at {lean}`ζ` is the value at
+{lean}`ζ` of the {lean}`k`-th derivative of any representative at an index divisible by
+$`\Phi_n^{k + 1}`. -/
 theorem factorial_mul_coeff_taylorAt {f : cycloIndex R S} {k : ℕ}
     (hf : cyclotomic n R ^ (k + 1) ∣ (f : R[X])) {x : CycloCompletion R S} {p : R[X]}
     (h : proj f x = AdjoinRoot.mk (f : R[X]) p) :
@@ -304,8 +318,8 @@ theorem isLocallyConstant_coeff_taylorAt (k : ℕ) :
   exact (isLocallyConstant_proj (cyclotomicPowIndex hn (k + 1))).comp _
 
 open PowerSeries.WithPiTopology in
-/-- The Taylor expansion is continuous for the coefficientwise topology on `B⟦X⟧`, whatever the
-topology on `B`. -/
+/-- The Taylor expansion is continuous for the coefficientwise topology on {lean}`B⟦X⟧`, whatever
+the topology on {lean}`B`. -/
 @[fun_prop, continuity]
 theorem continuous_taylorAt [TopologicalSpace B] : Continuous (taylorAt hn ζ hζ) :=
   continuous_iff_continuousAt.mpr fun x ↦ (tendsto_iff_coeff_tendsto (R := B) _ _ _).mpr fun k ↦

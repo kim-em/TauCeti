@@ -18,45 +18,47 @@ set_option doc.verso true
 /-!
 # The finite parity complex of an index-graded Novikov matrix
 
-Let $`H` be the deck group of an abelian covering, `N : H →+ ℝ` a period homomorphism and
-`ψ : H →+ ℤ` an index character: moving a lift of a generator by the deck transformation $`h`
-changes its integer degree by $`\psi h`. A Floer–Novikov complex over the covering has finitely many
-generators $`\iota`, each with a reference lift of degree $`\deg i`, and a differential matrix
-`D : Matrix ι ι (Nov(R, H, N))`, read by rows, whose entries are homogeneous for $`\psi`: the
-coefficient of $`e^h` in `D i k` counts trajectories from the lift of $`i` to the lift
-$`e^h \cdot k`, of degree $`\deg k + \psi h = \deg i + 1`, so `D i k` has $`\psi`-degree
-$`\deg i + 1 - \deg k`.
+Let $`H` be the deck group of an abelian covering, $`N : H \to \mathbb{R}` a period homomorphism and
+$`\psi : H \to \mathbb{Z}` an index character: moving a lift of a generator by the deck
+transformation $`h` changes its integer degree by $`\psi h`. A Floer–Novikov complex over the
+covering has finitely many generators $`\iota`, each with a reference lift of degree $`\deg i`, and
+a differential matrix $`D` over $`\operatorname{Nov}(R, H, N)` indexed by $`\iota`, read by rows,
+whose entries are homogeneous for $`\psi`: the coefficient of $`e^h` in $`D(i, k)` counts
+trajectories from the lift of $`i` to the lift $`e^h \cdot k`, of degree
+$`\deg k + \psi h = \deg i + 1`, so $`D(i, k)` has $`\psi`-degree $`\deg i + 1 - \deg k`.
 
 When $`\psi \ne 0` this is not a complex of finite rank in each degree over the Novikov ring of
-$`H`. Over the Novikov ring `Nov(R, K, N|K)` of the kernel $`K = \ker \psi` it is an integer-graded
-complex with infinitely many generators $`e^{j g} \cdot i`, periodic under the deck transformation
-$`g` of a generator $`\psi g` of the image of $`\psi`. Dividing out this periodicity gives a finite
-complex graded by the parity of the degrees. This file constructs it.
+$`H`. Over the Novikov ring $`\operatorname{Nov}(R, K, N|_K)` of the kernel $`K = \ker \psi` it is
+an integer-graded complex with infinitely many generators $`e^{j g} \cdot i`, periodic under the
+deck transformation $`g` of a generator $`\psi g` of the image of $`\psi`. Dividing out this
+periodicity gives a finite complex graded by the parity of the degrees. This file constructs it.
 
-Fix $`g : H` whose index $`\psi g` divides every index (`∀ h, ψ g ∣ ψ h`). When $`\psi = 0` every
-$`g` qualifies, $`\psi g = 0`, and no positive generator is chosen. A Novikov series of degree $`d`
-is moved to degree $`0` by the deck monomial $`e^{-(d / \psi g) g}`, and restricted to $`K`
-({forward}`TauCeti.NovikovSeries.shiftToKer`). This is additive and multiplicative on homogeneous
-series ({forward}`TauCeti.NovikovSeries.shiftToKer_mul`), since the lifts $`(d / \psi g) g` of
-degrees add. The *parity matrix* of $`D` ({forward}`TauCeti.NovikovSeries.parityMatrix`) applies it
-to each entry `D i k` in its degree $`\deg i + 1 - \deg k`. Its square vanishes when
-$`D \cdot D = 0` ({forward}`TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`). When every index
-is even it raises the parity of the degrees by one
+Fix $`g : H` whose index $`\psi g` divides every index ($`\forall h, \psi g \mid \psi h`). When
+$`\psi = 0` every $`g` qualifies, $`\psi g = 0`, and no positive generator is chosen. A Novikov
+series of degree $`d` is moved to degree $`0` by the deck monomial $`e^{-(d / \psi g) g}`, and
+restricted to $`K` ({forward}`TauCeti.NovikovSeries.shiftToKer`). This is additive and
+multiplicative on homogeneous series ({forward}`TauCeti.NovikovSeries.shiftToKer_mul`), since the
+lifts $`(d / \psi g) g` of degrees add. The *parity matrix* of $`D`
+({forward}`TauCeti.NovikovSeries.parityMatrix`) applies it to each entry $`D(i, k)` in its degree
+$`\deg i + 1 - \deg k`. Its square vanishes when $`D \cdot D = 0`
+({forward}`TauCeti.NovikovSeries.parityMatrix_mul_self_eq_zero`). When every index is even it raises
+the parity of the degrees by one
 ({forward}`TauCeti.NovikovSeries.intCast_deg_eq_add_one_of_parityMatrix_ne_zero`), so it is the
-differential of a two-periodic complex of free `Nov(R, K, N|K)`-modules, with even and odd terms
-spanned by the generators of even and odd degree ({forward}`TauCeti.NovikovSeries.parityComplex`).
-This finite based parity complex is intended as the input to the Floer–Novikov torsion of a
-symplectomorphism, read in the field components of the total quotient ring of `Nov(R, K, N|K)`; that
-torsion is `TauCeti.NovikovSeries.parityComplexTorsion`, in
-{module -checked}`TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion`.
+differential of a two-periodic complex of free $`\operatorname{Nov}(R, K, N|_K)`-modules, with even
+and odd terms spanned by the generators of even and odd degree
+({forward}`TauCeti.NovikovSeries.parityComplex`). This finite based parity complex is intended as
+the input to the Floer–Novikov torsion of a symplectomorphism, read in the field components of the
+total quotient ring of $`\operatorname{Nov}(R, K, N|_K)`; that torsion is
+{name (scope := "TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion")}`TauCeti.NovikovSeries.parityComplexTorsion`,
+in {module -checked}`TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion`.
 
 The choices behind the parity complex change it as follows.
 
-* *Reference lifts.* Moving the reference lift of each generator $`i` by a deck transformation `s i`
-  changes its degree by `ψ (s i)` and conjugates $`D` by the diagonal monomials $`e^{s i}`. The
-  parity matrix is then conjugated by the monomials `e^(ρ (s i))`, where `ρ : H →+ K`,
-  $`\rho s = s - (\psi s / \psi g) g`, is the retraction onto $`K` along $`g`
-  ({name}`AddMonoidHom.kerRetraction`,
+* *Reference lifts.* Moving the reference lift of each generator $`i` by a deck transformation
+  $`s(i)` changes its degree by $`\psi(s(i))` and conjugates $`D` by the diagonal monomials
+  $`e^{s i}`. The parity matrix is then conjugated by the monomials $`e^{\rho(s(i))}`, where
+  $`\rho : H \to K` (an additive homomorphism), $`\rho s = s - (\psi s / \psi g) g`, is the
+  retraction onto $`K` along $`g` ({name}`AddMonoidHom.kerRetraction`,
   {forward}`TauCeti.NovikovSeries.parityMatrix_diagonal_mul_mul_diagonal`). So the parity complexes
   are isomorphic, by an isomorphism rescaling each basis vector by a deck monomial
   ({forward}`TauCeti.NovikovSeries.parityComplexLiftChangeIso`).
@@ -71,7 +73,7 @@ The choices behind the parity complex change it as follows.
   $`e^{-k_0}`: the rows at the generators of degree $`\psi g - 1` are multiplied by $`e^{-k_0}`
   ({forward}`TauCeti.NovikovSeries.parityMatrix_add_ker_of_mem_Ico`). So this is not a change of
   basis in general; its effect on the torsion is
-  `TauCeti.NovikovSeries.exists_mk_parityComplexTorsion_add_ker`.
+  {name (scope := "TauCeti.RingTheory.NovikovSeries.ParityComplex.Torsion")}`TauCeti.NovikovSeries.exists_mk_parityComplexTorsion_add_ker`.
 * *Orientations.* Reversing the orientations of the generators $`i` with $`\varepsilon i = -1`
   multiplies the entry $`(i, k)` of $`D` by the sign $`\varepsilon(i) \cdot \varepsilon(k)`
   ({name}`Matrix.orientationChange`), and the parity matrix changes in the same way
@@ -88,11 +90,12 @@ the parity complex reads modulo two.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.shiftToKer ψ g d`: a series of degree $`d` moved to degree $`0` and
-  restricted to $`\ker \psi`.
-* `TauCeti.NovikovSeries.parityMatrix ψ g deg D`: the parity matrix of an index-graded matrix.
+* {forward}`TauCeti.NovikovSeries.shiftToKer` applied to ψ, g and d: a series of degree $`d` moved
+  to degree $`0` and restricted to $`\ker \psi`.
+* {forward}`TauCeti.NovikovSeries.parityMatrix` applied to ψ, g, deg and D: the parity matrix of
+  an index-graded matrix.
 * {forward}`TauCeti.NovikovSeries.parityComplex`: the finite based parity complex over
-  `Nov(R, K, N|K)`.
+  $`\operatorname{Nov}(R, K, N|_K)`.
 
 ## Main results
 
@@ -337,8 +340,8 @@ section ParityMatrix
 
 variable {ι κ : Type*} (g : H) (deg : ι → ℤ) (D : Matrix ι ι (NovikovSeries R H N))
 
-/-- The *parity matrix* of a matrix {lean}`D` of Novikov series on {lean}`H` whose entry `D i k` has
-{lean}`ψ`-degree $`\deg i + 1 - \deg k`: each entry moved to degree $`0` and restricted to
+/-- The *parity matrix* of a matrix {lean}`D` of Novikov series on {lean}`H` whose entry $`D(i, k)`
+has {lean}`ψ`-degree $`\deg i + 1 - \deg k`: each entry moved to degree $`0` and restricted to
 $`\ker \psi`, a matrix over the Novikov series on $`\ker \psi`. It is the differential, read by
 rows, of the finite parity complex ({forward}`parityComplex`). -/
 def parityMatrix : Matrix ι ι (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) :=
@@ -513,7 +516,7 @@ theorem diagonal_mul_mul_diagonal_mul_self_eq_zero [Fintype ι] [DecidableEq ι]
     _ = 0 := by simp [hDD]
 
 /-- *Change of reference lifts.* Moving the reference lift of each generator $`i` by the deck
-transformation `s i` conjugates the parity matrix by the diagonal monomials `e^(ρ (s i))` of
+transformation $`s(i)` conjugates the parity matrix by the diagonal monomials $`e^{\rho(s(i))}` of
 $`\ker \psi`, for the retraction $`\rho` of {lean}`H` onto $`\ker \psi` along {lean}`g`. -/
 theorem parityMatrix_diagonal_mul_mul_diagonal [Fintype ι] [DecidableEq ι] :
     parityMatrix ψ g (fun i ↦ deg i + ψ (s i))
@@ -601,9 +604,9 @@ private theorem intCast_deg_eq_of_diagonal_ne_zero {α : Type*} [Zero α] {t : �
     intCast_add_eq_intCast_of_even ψ hψ s i⟩
 
 /-- *Change of reference lifts.* Moving the reference lift of each generator $`i` by the deck
-transformation `s i` gives an isomorphic parity complex: the isomorphism sends the basis vector of
-$`i` to `e^(ρ (s i))` times the basis vector of $`i`, for the retraction $`\rho` of {lean}`H` onto
-$`\ker \psi` along {lean}`g` ({forward}`parityComplexLiftChangeIso_hom_f_basis`). -/
+transformation $`s(i)` gives an isomorphic parity complex: the isomorphism sends the basis vector of
+$`i` to $`e^{\rho(s(i))}` times the basis vector of $`i`, for the retraction $`\rho` of {lean}`H`
+onto $`\ker \psi` along {lean}`g` ({forward}`parityComplexLiftChangeIso_hom_f_basis`). -/
 def parityComplexLiftChangeIso :
     parityComplex ψ g (fun i ↦ deg i + ψ (s i))
         (diagonal (fun i ↦ single (s i) (1 : R)) * D * diagonal fun k ↦ single (-s k) 1)
@@ -627,8 +630,8 @@ def parityComplexLiftChangeIso :
     simp_rw [diagonal_single_neg_mul_diagonal_single]
     exact gradedMatrixComplexHom_one
 
-/-- The change-of-lifts isomorphism sends the basis vector of a generator {lean}`i` to `e^(ρ (s i))`
-times the basis vector of {lean}`i`. -/
+/-- The change-of-lifts isomorphism sends the basis vector of a generator {lean}`i` to
+$`e^{\rho(s(i))}` times the basis vector of {lean}`i`. -/
 @[simp]
 theorem parityComplexLiftChangeIso_hom_f_basis (a : ZMod 2)
     (i : {i // ((deg i + ψ (s i) : ℤ) : ZMod 2) = a}) :
@@ -641,7 +644,7 @@ theorem parityComplexLiftChangeIso_hom_f_basis (a : ZMod 2)
     (fun i ↦ (intCast_add_eq_intCast_of_even ψ hψ s i).symm) a i
 
 /-- The inverse of the change-of-lifts isomorphism sends the basis vector of a generator {lean}`i`
-to `e^(-ρ (s i))` times the basis vector of {lean}`i`. -/
+to $`e^{-\rho(s(i))}` times the basis vector of {lean}`i`. -/
 @[simp]
 theorem parityComplexLiftChangeIso_inv_f_basis (a : ZMod 2)
     (i : {i // ((deg i : ℤ) : ZMod 2) = a}) :

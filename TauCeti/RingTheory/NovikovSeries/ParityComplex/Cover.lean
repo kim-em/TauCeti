@@ -17,19 +17,20 @@ set_option doc.verso true
 # The parity complex of a finite cover
 
 Let $`D` be an index-graded matrix of Novikov series on the deck group $`H` of an abelian covering,
-for an even index character `ψ : H →+ ℤ` and a deck transformation $`g` whose index divides every
-index, and let `parityComplex ψ g deg D` be its finite parity complex over the Novikov series on
-$`K = \ker \psi` ({name}`TauCeti.NovikovSeries.parityComplex`). A subgroup $`H'` of finite index of
-$`H` is the deck group of the covering over an intermediate finite cover, whose sheets are the
-cosets $`H / H'`. This file constructs the Floer–Novikov matrix of that finite cover and identifies
-its parity complex and its torsion.
+for an even index character $`\psi` (an additive homomorphism from $`H` to $`\mathbb{Z}`) and a deck
+transformation $`g` whose index divides every index, and let
+$`\operatorname{parityComplex}(\psi, g, \deg, D)` be its finite parity complex over the Novikov
+series on $`K = \ker \psi` ({name}`TauCeti.NovikovSeries.parityComplex`). A subgroup $`H'` of finite
+index of $`H` is the deck group of the covering over an intermediate finite cover, whose sheets are
+the cosets $`H / H'`. This file constructs the Floer–Novikov matrix of that finite cover and
+identifies its parity complex and its torsion.
 
-*The lift.* Along a basis $`\beta` of `Nov(R, H, N)` over the Novikov series on $`H'`, the lift of
-$`D` ({forward}`TauCeti.NovikovSeries.coverMatrix`) has the generators $`(i, q)` of the cover, a
-generator $`i` on the sheet $`q`, and the entry at $`(i, a)`, $`(k, b)` the coordinate at $`\beta b`
-of $`D(i, k) \cdot \beta(a)`. For the monomial basis $`e^{s q}` of coset representatives
-({name}`TauCeti.NovikovSeries.cosetBasis`), its coefficient at a deck transformation $`h` of the
-cover is `(D i k).coeff (s b + h - s a)`
+*The lift.* Along a basis $`\beta` of $`\operatorname{Nov}(R, H, N)` over the Novikov series on
+$`H'`, the lift of $`D` ({forward}`TauCeti.NovikovSeries.coverMatrix`) has the generators $`(i, q)`
+of the cover, a generator $`i` on the sheet $`q`, and the entry at $`(i, a)`, $`(k, b)` the
+coordinate at $`\beta b` of $`D(i, k) \cdot \beta(a)`. For the monomial basis $`e^{s q}` of coset
+representatives ({name}`TauCeti.NovikovSeries.cosetBasis`), its coefficient at a deck transformation
+$`h` of the cover is the coefficient of $`D(i, k)` at $`s(b) + h - s(a)`
 ({name}`TauCeti.NovikovSeries.coeff_leftMulMatrix_cosetBasis`): it counts the trajectories from the
 lift $`e^{s a} \cdot i` to the lift $`e^h \cdot e^{s b} \cdot k`. The lift is multiplicative
 ({forward}`TauCeti.NovikovSeries.coverMatrix_mul`), so it squares to zero with $`D`, and when the
@@ -106,9 +107,10 @@ variable (β : Module.Basis κ (NovikovSeries R K (N.comp K.subtype)) (NovikovSe
   (D : Matrix ι ι (NovikovSeries R H N))
 
 /-- The *lift to a cover* of a matrix {lean}`D` of Novikov series on {lean}`H`, read by rows, along
-a basis {lean}`β` of `Nov(R, H, N)` over the Novikov series on a subgroup {lean}`K`: the matrix over
-`Nov(R, K, N|K)` on the generators $`(i, a)`, a generator $`i` on the sheet $`a`, whose entry at
-$`(i, a)`, $`(k, b)` is the coordinate at $`\beta b` of $`D(i, k) \cdot \beta(a)`. -/
+a basis {lean}`β` of $`\operatorname{Nov}(R, H, N)` over the Novikov series on a subgroup {lean}`K`:
+the matrix over $`\operatorname{Nov}(R, K, N|K)` on the generators $`(i, a)`, a generator $`i` on
+the sheet $`a`, whose entry at $`(i, a)`, $`(k, b)` is the coordinate at $`\beta b` of
+$`D(i, k) \cdot \beta(a)`. -/
 def coverMatrix : Matrix (ι × κ) (ι × κ) (NovikovSeries R K (N.comp K.subtype)) :=
   Matrix.of fun j l ↦ Algebra.leftMulMatrix β (D j.1 l.1) l.2 j.2
 
@@ -142,7 +144,7 @@ variable {R H : Type*} [CommRing R] [AddCommGroup H] {N : H →+ ℝ} {K : AddSu
   [K.FiniteIndex] [Fintype (H ⧸ K)] [DecidableEq (H ⧸ K)] {ι : Type*} {s : H ⧸ K → H}
   {hs : ∀ q, (s q : H ⧸ K) = q} {D : Matrix ι ι (NovikovSeries R H N)}
 
-/-- If the coset representatives have index $`0`, the lift of a matrix whose entry `D i k` has
+/-- If the coset representatives have index $`0`, the lift of a matrix whose entry $`D(i, k)` has
 {lean}`ψ`-degree $`\deg i + 1 - \deg k` has the same degrees for the restriction of {lean}`ψ` to the
 cover, each generator $`(i, q)` of the cover having the degree of $`i`. -/
 theorem coverMatrix_mem_gradeBy {ψ : H →+ ℤ} (hs₀ : ∀ q, ψ (s q) = 0) {deg : ι → ℤ}
@@ -259,7 +261,7 @@ variable [H'.FiniteIndex] [DecidableEq (H ⧸ H')]
 
 /-- The *parity complex of the finite cover* with deck group {lean}`H'`: the parity complex of the
 lift of {lean}`D` along the monomial basis $`e^{t q}` of the sheets $`q \in H / H'`, whose
-representatives `t q` have index $`0`, for the index character {lean}`ψ` restricted to {lean}`H'`
+representatives $`t(q)` have index $`0`, for the index character {lean}`ψ` restricted to {lean}`H'`
 and the generator {lean}`g`. It is a two-periodic complex over the Novikov series on the deck
 transformations of index $`0` of the cover. -/
 abbrev coverParityComplex :=

@@ -10,35 +10,39 @@ import Mathlib.Data.Nat.Totient
 import Mathlib.FieldTheory.Minpoly.IsIntegrallyClosed
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Roots
 import Mathlib.RingTheory.RootsOfUnity.Complex
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The rule `Φ₂ₙ(x) = Φₙ(-x)` for odd `n`
+# The rule $`\Phi_{2n}(x) = \Phi_n(-x)` for odd $`n`
 
-For odd `n > 1`, the `2n`-th cyclotomic polynomial is obtained from the `n`-th one by the
-substitution `x ↦ -x`, over every ring
-(`Polynomial.cyclotomic_two_mul_of_odd`). For `n = 1` the rule fails by a sign:
-`Φ₂ = x + 1 = -Φ₁(-x)`.
+For odd $`n > 1`, the $`2n`-th cyclotomic polynomial is obtained from the $`n`-th one by the
+substitution $`x \mapsto -x`, over every ring
+({forward}`Polynomial.cyclotomic_two_mul_of_odd`). For $`n = 1` the rule fails by a sign:
+$`\Phi_2 = x + 1 = -\Phi_1(-x)`.
 
-Over `ℤ`, if `ζ` is a primitive `2n`-th root of unity in `ℂ`, then `-ζ` is a primitive `n`-th
-root of unity, so `Φ₂ₙ`, the minimal polynomial of `ζ`, divides `Φₙ(-x)`. Both are monic of
-degree `φ(2n) = φ(n)`, the leading coefficient `(-1)^{φ(n)}` of `Φₙ(-x)` being `1` since `φ(n)`
-is even. The identity over `ℤ` maps to every ring.
+Over $`\mathbb{Z}`, if $`\zeta` is a primitive $`2n`-th root of unity in $`\mathbb{C}`, then
+$`-\zeta` is a primitive $`n`-th root of unity, so $`\Phi_{2n}`, the minimal polynomial of $`\zeta`,
+divides $`\Phi_n(-x)`. Both are monic of degree $`\varphi(2n) = \varphi(n)`, the leading coefficient
+$`(-1)^{\varphi(n)}` of $`\Phi_n(-x)` being $`1` since $`\varphi(n)` is even. The identity over
+$`\mathbb{Z}` maps to every ring.
 
-The proof is adapted from `POLY/Cyclotomic/Coefficients.lean` of B. Braams, `lean-POLY`,
-<https://github.com/bjbraams/lean-POLY>.
+The proof is adapted from the file POLY/Cyclotomic/Coefficients.lean of B. Braams,
+[lean-POLY](https://github.com/bjbraams/lean-POLY), {url}`https://github.com/bjbraams/lean-POLY`.
 
 ## References
 
-* V. V. Prasolov, *Polynomials*, Algorithms and Computation in Mathematics 11, Springer, 2004,
+* V. V. Prasolov, _Polynomials_, Algorithms and Computation in Mathematics 11, Springer, 2004,
   Theorem 3.3.1, p. 90.
-* I. Stewart, *Galois Theory*, 4th ed., CRC Press, 2015, Exercise 21.9, p. 264.
+* I. Stewart, _Galois Theory_, 4th ed., CRC Press, 2015, Exercise 21.9, p. 264.
 -/
 
 public section
 
 namespace Polynomial
 
-/-- **The rule `Φ₂ₙ(x) = Φₙ(-x)`**: for odd `n > 1`, over every ring. -/
+/-- *The rule $`\Phi_{2n}(x) = \Phi_n(-x)`*: for odd $`n > 1`, over every ring. -/
 theorem cyclotomic_two_mul_of_odd {n : ℕ} (hn : Odd n) (h1 : 1 < n) (R : Type*) [Ring R] :
     cyclotomic (2 * n) R = (cyclotomic n R).comp (-X) := by
   suffices h : cyclotomic (2 * n) ℤ = (cyclotomic n ℤ).comp (-X) by

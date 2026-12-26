@@ -9,49 +9,57 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Map
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Factorial
 
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Normalized factorial expansions in the full cyclotomic completion
 
-Every element `x` of the full cyclotomic completion `R[q]^{ℕ_{>0}} = CycloCompletion R {n | 0 < n}`,
-the classical Habiro ring of `R`, has a unique expansion
-`x = ∑_{n ≥ 0} a_n(q) P_n(q)`, `deg a_n ≤ n`,
-in the factorial polynomials `P_n = (1 - q) ⋯ (1 - q ^ n)`, converging modulo every cyclotomic
-index. This holds over every commutative ring `R`, with no domain or torsion-freeness hypothesis.
+Every element $`x` of the full cyclotomic completion $`R[q]^{\mathbb{N}_{>0}}` =
+{name}`TauCeti.CycloCompletion` of $`R` and $`\{n \mid 0 < n\}`, the classical Habiro ring of $`R`,
+has a unique expansion $`x = \sum_{n \ge 0} a_n(q) P_n(q)`, $`\deg a_n \le n`, in the factorial
+polynomials $`P_n = (1 - q) \cdots (1 - q^n)`, converging modulo every cyclotomic index. This holds
+over every commutative ring $`R`, with no domain or torsion-freeness hypothesis.
 
-The digits are computed at finite precision. The monic associates `(-1) ^ N P_N` are cofinal
-cyclotomic indices (`TauCeti.factorialIndex`), and the first `N` normalized factorial digits
-`Polynomial.factorialDigit` of a polynomial depend only on its class modulo `P_N`. So the `n`th
-digit of `x` is the `n`th digit of any polynomial representing `x` modulo `P_{n + 1}`.
+The digits are computed at finite precision. The monic associates $`(-1)^N P_N` are cofinal
+cyclotomic indices ({name}`TauCeti.factorialIndex`), and the first $`N` normalized factorial digits
+{name}`Polynomial.factorialDigit` of a polynomial depend only on its class modulo $`P_N`. So the
+$`n`th digit of $`x` is the $`n`th digit of any polynomial representing $`x` modulo $`P_{n + 1}`.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.factorialDigit x n`: the `n`th normalized factorial digit of `x`.
+* {forward}`TauCeti.CycloCompletion.factorialDigit` $`x` $`n`: the $`n`th normalized factorial digit
+  of $`x`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.factorialDigit_eq_of_proj_eq_mk`: the digits of `x` below `N` are those
-  of any polynomial representing `x` modulo `P_N`.
-* `TauCeti.CycloCompletion.proj_factorialIndex`: modulo `P_N`, `x` is `∑_{n < N} a_n P_n`.
-* `TauCeti.CycloCompletion.tendsto_fromPoly_sum_factorialDigit`: the factorial partial sums
-  converge to `x`.
-* `TauCeti.CycloCompletion.existsUnique_factorialExpansion`: existence and uniqueness of the
-  normalized factorial expansion.
-* `TauCeti.CycloCompletion.ext_factorialIndex`: an element is determined by its residues modulo
-  the factorial polynomials.
-* `TauCeti.CycloCompletion.factorialDigit_injective`: an element is determined by its digits.
-* `TauCeti.CycloCompletion.factorialDigit_add`, `TauCeti.CycloCompletion.factorialDigit_smul`,
-  `TauCeti.CycloCompletion.factorialDigit_neg`, `TauCeti.CycloCompletion.factorialDigit_sub`,
-  `TauCeti.CycloCompletion.factorialDigit_map`: digits are `R`-linear and commute with coefficient
-  change.
-* `TauCeti.CycloCompletion.factorialDigit_mul`: the digits of a product are the normalized digit
-  product `TauCeti.factorialDigitMul` of the digits of the factors.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_eq_of_proj_eq_mk`: the digits of $`x` below $`N`
+  are those of any polynomial representing $`x` modulo $`P_N`.
+* {forward}`TauCeti.CycloCompletion.proj_factorialIndex`: modulo $`P_N`, $`x` is
+  $`\sum_{n < N} a_n P_n`.
+* {forward}`TauCeti.CycloCompletion.tendsto_fromPoly_sum_factorialDigit`: the factorial partial sums
+  converge to $`x`.
+* {forward}`TauCeti.CycloCompletion.existsUnique_factorialExpansion`: existence and uniqueness of
+  the normalized factorial expansion.
+* {forward}`TauCeti.CycloCompletion.ext_factorialIndex`: an element is determined by its residues
+  modulo the factorial polynomials.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_injective`: an element is determined by its
+  digits.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_add`,
+  {forward}`TauCeti.CycloCompletion.factorialDigit_smul`,
+  {forward}`TauCeti.CycloCompletion.factorialDigit_neg`,
+  {forward}`TauCeti.CycloCompletion.factorialDigit_sub`,
+  {forward}`TauCeti.CycloCompletion.factorialDigit_map`: digits are $`R`-linear and commute with
+  coefficient change.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_mul`: the digits of a product are the normalized
+  digit product {name}`TauCeti.factorialDigitMul` of the digits of the factors.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §1.
-* K. Habiro, *Cyclotomic completions of polynomial rings*, arXiv:math/0209324v1, §1 and the
+* K. Habiro, _Cyclotomic completions of polynomial rings_, arXiv:math/0209324v1, §1 and the
   proof of Lemma 3.1.
 -/
 
@@ -68,14 +76,16 @@ open PolyFamilyLimit
 
 variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R']
 
-/-- The `n`th normalized factorial digit of an element `x` of the full cyclotomic completion:
-the `n`th factorial digit of any polynomial representing `x` modulo `P_{n + 1}`. The digits are
-the unique polynomials `a_n`, `deg a_n ≤ n`, with `x = ∑_{n ≥ 0} a_n P_n`. -/
+/-- The {lean}`n`th normalized factorial digit of an element {lean}`x` of the full cyclotomic
+completion: the {lean}`n`th factorial digit of any polynomial representing {lean}`x` modulo
+$`P_{n + 1}`. The digits are the unique polynomials $`a_n`, $`\deg a_n \le n`, with
+$`x = \sum_{n \ge 0} a_n P_n`. -/
 noncomputable def factorialDigit (x : CycloCompletion R {n | 0 < n}) (n : ℕ) : R[X] :=
   (AdjoinRoot.modByMonicHom (cycloIndex.monic (factorialIndex R (n + 1)))
     (proj (factorialIndex R (n + 1)) x)).factorialDigit n
 
-/-- The digits of `x` below `N` are those of any polynomial representing `x` modulo `P_N`. -/
+/-- The digits of {lean}`x` below {lean}`N` are those of any polynomial representing {lean}`x`
+modulo $`P_N`. -/
 theorem factorialDigit_eq_of_proj_eq_mk {x : CycloCompletion R {n | 0 < n}} {N : ℕ} {p : R[X]}
     (hp : proj (factorialIndex R N) x = AdjoinRoot.mk _ p) {n : ℕ} (hn : n < N) :
     x.factorialDigit n = p.factorialDigit n := by
@@ -88,7 +98,7 @@ theorem factorialDigit_eq_of_proj_eq_mk {x : CycloCompletion R {n | 0 < n}} {N :
   rw [AdjoinRoot.mk_eq_mk, factorialIndex_dvd_iff] at hrep
   exact Polynomial.factorialDigit_eq_of_dvd_sub hrep n.lt_add_one
 
-/-- The `n`th factorial digit has degree at most `n`. -/
+/-- The {lean}`n`th factorial digit has degree at most {lean}`n`. -/
 theorem degree_factorialDigit_le (x : CycloCompletion R {n | 0 < n}) (n : ℕ) :
     (x.factorialDigit n).degree ≤ n :=
   Polynomial.degree_factorialDigit_le _ n
@@ -104,8 +114,8 @@ theorem factorialDigit_fromPoly (g : R[X]) (n : ℕ) :
 theorem factorialDigit_zero (n : ℕ) : (0 : CycloCompletion R {n | 0 < n}).factorialDigit n = 0 := by
   rw [← map_zero (fromPoly R {n | 0 < n}), factorialDigit_fromPoly, Polynomial.factorialDigit_zero]
 
-/-- **Finite factorial expansion.** Modulo `P_N`, an element of the full completion is the sum
-`∑_{n < N} a_n P_n` of its first `N` factorial digits. -/
+/-- *Finite factorial expansion.* Modulo $`P_N`, an element of the full completion is the sum
+$`\sum_{n < N} a_n P_n` of its first {lean}`N` factorial digits. -/
 theorem proj_factorialIndex (x : CycloCompletion R {n | 0 < n}) (N : ℕ) :
     proj (factorialIndex R N) x =
       AdjoinRoot.mk _ (∑ n ∈ range N, x.factorialDigit n * factorialPoly R n) := by
@@ -115,7 +125,8 @@ theorem proj_factorialIndex (x : CycloCompletion R {n | 0 < n}) (N : ℕ) :
     factorialIndex_dvd_iff]
   exact p.factorialPoly_dvd_sub_sum_factorialDigit N
 
-/-- The factorial partial sums of `x` agree with `x` modulo every index, from some precision on. -/
+/-- The factorial partial sums of {lean}`x` agree with {lean}`x` modulo every index, from some
+precision on. -/
 theorem eventually_mk_sum_factorialDigit_eq_proj (x : CycloCompletion R {n | 0 < n})
     (f : cycloIndex R {n | 0 < n}) :
     ∀ᶠ N in atTop, AdjoinRoot.mk (f : R[X]) (∑ n ∈ range N, x.factorialDigit n * factorialPoly R n)
@@ -123,8 +134,8 @@ theorem eventually_mk_sum_factorialDigit_eq_proj (x : CycloCompletion R {n | 0 <
   filter_upwards [eventually_dvd_factorialIndex f] with N hN
   exact (proj_eq_mk_of_dvd hN (proj_factorialIndex x N)).symm
 
-/-- **Factorial expansion.** The factorial partial sums `∑_{n < N} a_n P_n` of `x` converge to
-`x` in the inverse-limit topology. -/
+/-- *Factorial expansion.* The factorial partial sums $`\sum_{n < N} a_n P_n` of {lean}`x` converge
+to {lean}`x` in the inverse-limit topology. -/
 theorem tendsto_fromPoly_sum_factorialDigit (x : CycloCompletion R {n | 0 < n}) :
     Tendsto (fun N ↦ fromPoly R {n | 0 < n}
       (∑ n ∈ range N, x.factorialDigit n * factorialPoly R n)) atTop (𝓝 x) := by
@@ -133,8 +144,9 @@ theorem tendsto_fromPoly_sum_factorialDigit (x : CycloCompletion R {n | 0 < n}) 
   filter_upwards [eventually_mk_sum_factorialDigit_eq_proj x f] with N hN
   rw [SetLike.mem_coe, RingHom.mem_ker, map_sub, RingHom.coe_coe, proj_fromPoly, hN, sub_self]
 
-/-- **Uniqueness of factorial digits.** Polynomials `a_n` with `deg a_n ≤ n` whose partial sums
-`∑_{m < M} a_m P_m` eventually agree with `x` modulo each `P_N` are the factorial digits of `x`. -/
+/-- *Uniqueness of factorial digits.* Polynomials $`a_n` with $`\deg a_n \le n` whose partial sums
+$`\sum_{m < M} a_m P_m` eventually agree with {lean}`x` modulo each $`P_N` are the factorial digits
+of {lean}`x`. -/
 theorem factorialDigit_eq_of_eventually {x : CycloCompletion R {n | 0 < n}} {a : ℕ → R[X]}
     (ha : ∀ n, (a n).degree ≤ n)
     (h : ∀ N, ∀ᶠ M in atTop, AdjoinRoot.mk (factorialIndex R N : R[X])
@@ -146,8 +158,8 @@ theorem factorialDigit_eq_of_eventually {x : CycloCompletion R {n | 0 < n}} {a :
     factorialDigit_sum_mul_factorialPoly fun m _ ↦ ha m]
   simp [hnN]
 
-/-- **Existence and uniqueness of normalized factorial expansions.** Every element of the full
-cyclotomic completion has a unique expansion `x = ∑_{n ≥ 0} a_n P_n` with `deg a_n ≤ n`,
+/-- *Existence and uniqueness of normalized factorial expansions.* Every element of the full
+cyclotomic completion has a unique expansion $`x = \sum_{n \ge 0} a_n P_n` with $`\deg a_n \le n`,
 converging modulo every index. -/
 theorem existsUnique_factorialExpansion (x : CycloCompletion R {n | 0 < n}) :
     ∃! a : ℕ → R[X], (∀ n, (a n).degree ≤ n) ∧
@@ -156,7 +168,7 @@ theorem existsUnique_factorialExpansion (x : CycloCompletion R {n | 0 < n}) :
   ⟨x.factorialDigit, ⟨x.degree_factorialDigit_le, x.eventually_mk_sum_factorialDigit_eq_proj⟩,
     fun _ ha ↦ (factorialDigit_eq_of_eventually ha.1 fun _ ↦ ha.2 _).symm⟩
 
-/-- Two elements of the full completion are equal if they agree modulo every `P_N`. -/
+/-- Two elements of the full completion are equal if they agree modulo every $`P_N`. -/
 theorem ext_factorialIndex {x y : CycloCompletion R {n | 0 < n}}
     (h : ∀ N, proj (factorialIndex R N) x = proj (factorialIndex R N) y) : x = y := by
   ext f
@@ -200,9 +212,9 @@ theorem factorialDigit_sub (x y : CycloCompletion R {n | 0 < n}) (n : ℕ) :
     (x - y).factorialDigit n = x.factorialDigit n - y.factorialDigit n := by
   simp [sub_eq_add_neg]
 
-/-- **Digit multiplication.** Multiplication in the full completion is multiplication of digits
-followed by finite normalization: the digits of `x * y` are the digit product of the digits of
-`x` and `y`. -/
+/-- *Digit multiplication.* Multiplication in the full completion is multiplication of digits
+followed by finite normalization: the digits of $`x \cdot y` are the digit product of the digits of
+{lean}`x` and {lean}`y`. -/
 theorem factorialDigit_mul (x y : CycloCompletion R {n | 0 < n}) (n : ℕ) :
     (x * y).factorialDigit n = factorialDigitMul x.factorialDigit y.factorialDigit n := by
   rw [factorialDigitMul_eq_of_lt _ _ n.lt_add_one]

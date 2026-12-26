@@ -8,22 +8,24 @@ module
 public import TauCeti.RingTheory.Perfectoid.UniformTilt.Plus
 import TauCeti.RingTheory.Huber.Perfect
 
+set_option doc.verso true
+
 /-!
-# Self-identification of the tilt in characteristic `p`
+# Self-identification of the tilt in characteristic $`p`
 
-For a perfect complete Hausdorff uniform Tate ring `B` of characteristic `p`, the zeroth
-coordinate identifies `uniformTilt p B` with `B` as a ring and a topological space. Its inverse
-assigns to an element its unique compatible system of iterated Frobenius roots. This
-identification is natural in continuous ring homomorphisms and restricts to every ring of
-integral elements `B⁺`.
+For a perfect complete Hausdorff uniform Tate ring $`B` of characteristic $`p`, the zeroth
+coordinate identifies $`\operatorname{uniformTilt}(p, B)` with $`B` as a ring and a topological
+space. Its inverse assigns to an element its unique compatible system of iterated Frobenius roots.
+This identification is natural in continuous ring homomorphisms and restricts to every ring of
+integral elements $`B^+`.
 
-The algebraic identification reuses Mathlib's `PerfectionMap.id` and its equivalence with
-`Perfection`; the limit addition agrees with coordinatewise addition in characteristic `p`.
+The algebraic identification reuses Mathlib's {name}`PerfectionMap.id` and its equivalence with
+{name}`Perfection`; the limit addition agrees with coordinatewise addition in characteristic $`p`.
 The inverse is continuous because Frobenius is open on a perfect complete Tate ring.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10 (the characteristic-`p` case).
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10 (the characteristic-$`p` case).
 -/
 
 public section
@@ -53,18 +55,18 @@ private noncomputable def perfectionEquiv : uniformTilt p B ≃+* Perfection B p
     simp only [Perfection.coeff_mk, coeff_add_of_charP]
     rfl
 
-/-- The zeroth coordinate identifies the tilt of a perfect ring of characteristic `p` with
+/-- The zeroth coordinate identifies the tilt of a perfect ring of characteristic {lean}`p` with
 that ring. Its inverse takes all iterated Frobenius roots. -/
 noncomputable def equivOfCharP : uniformTilt p B ≃+* B :=
   (perfectionEquiv p B).trans (PerfectionMap.id p B).equiv.symm
 
-/-- The characteristic-`p` identification is the zeroth coordinate. -/
+/-- The characteristic-{lean}`p` identification is the zeroth coordinate. -/
 @[simp]
 theorem equivOfCharP_apply (x : uniformTilt p B) :
     equivOfCharP p B x = coeff p B 0 x :=
   (PerfectionMap.id p B).comp_symm_equiv (perfectionEquiv p B x)
 
-/-- The zeroth coordinate determines the original compatible system in characteristic `p`. -/
+/-- The zeroth coordinate determines the original compatible system in characteristic {lean}`p`. -/
 @[simp]
 theorem equivOfCharP_symm_coeff_zero (x : uniformTilt p B) :
     (equivOfCharP p B).symm (coeff p B 0 x) = x := by
@@ -81,13 +83,13 @@ theorem coeff_equivOfCharP_symm (b : B) (n : ℕ) :
   rw [coeff_mk]
   rfl
 
-/-- The characteristic-`p` identification is continuous. -/
+/-- The characteristic-{lean}`p` identification is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_equivOfCharP : Continuous (equivOfCharP p B) := by
   exact (continuous_coeff (p := p) (B := B) 0).congr fun x ↦
     (equivOfCharP_apply p B x).symm
 
-/-- The inverse characteristic-`p` identification is continuous. -/
+/-- The inverse characteristic-{lean}`p` identification is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_equivOfCharP_symm : Continuous (equivOfCharP p B).symm := by
   have hroot : Continuous (frobeniusEquiv B p).symm :=
@@ -96,7 +98,7 @@ theorem continuous_equivOfCharP_symm : Continuous (equivOfCharP p B).symm := by
   exact continuous_iff.mpr fun n ↦ by
     simpa only [coeff_equivOfCharP_symm] using hroot.iterate n
 
-/-- The self-identification of a characteristic-`p` tilt as a homeomorphism. -/
+/-- The self-identification of a characteristic-{lean}`p` tilt as a homeomorphism. -/
 noncomputable def homeomorphOfCharP : uniformTilt p B ≃ₜ B where
   toEquiv := (equivOfCharP p B).toEquiv
   continuous_toFun := continuous_equivOfCharP p B
@@ -116,7 +118,7 @@ variable {p B}
 
 variable (p) {Bplus : Subring B}
 
-/-- The characteristic-`p` self-identification restricts to the original ring of integral
+/-- The characteristic-{lean}`p` self-identification restricts to the original ring of integral
 elements, without changing the chosen plus subring. -/
 noncomputable def plusEquivOfCharP (h : IsRingOfIntegralElements Bplus) :
     plusSubring p h ≃+* Bplus :=

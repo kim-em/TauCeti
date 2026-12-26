@@ -10,18 +10,20 @@ public import TauCeti.RingTheory.Perfectoid.ACris.Basic
 public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Logarithm.Equivariance
 public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.PadicComplex
 
+set_option doc.verso true
+
 /-!
 # The crystalline cyclotomic period under Galois
 
-The Galois action on the completed Fontaine envelope of the integers of `ℂ_p` carries
-`log[ε]` to its multiple by the cyclotomic character. The character is taken on the
-algebraic closure of `ℚ_p`. Each `p`-power root of unity in `ℂ_p` comes from that
-algebraic closure, so the same character gives the action on the finite-level roots of
-the system in the tilt.
+The Galois action on the completed Fontaine envelope of the integers of $`\mathbb{C}_p` carries
+$`\log[\varepsilon]` to its multiple by the cyclotomic character. The character is taken on the
+algebraic closure of $`\mathbb{Q}_p`. Each $`p`-power root of unity in $`\mathbb{C}_p` comes from
+that algebraic closure, so the same character gives the action on the finite-level roots of the
+system in the tilt.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994), §§2.3.3–2.3.4.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994), §§2.3.3–2.3.4.
 -/
 
 public noncomputable section
@@ -40,7 +42,7 @@ local notation "W" => _root_.WittVector p S
 open TauCeti.Perfectoid
 
 /-- The induced Galois map of the completed Fontaine envelope sends the integral cyclotomic
-period `t = log[ε]` to `χ(σ) t`. -/
+period $`t = \log[\varepsilon]` to $`\chi(\sigma) t`. -/
 theorem map_cyclotomicLogarithm_galoisEquiv [Algebra ℤ_[p] W] {ε : S}
     (hε : ε.IsPrimitiveRootSystem) (σ : PadicAlgCl p ≃ₐ[K] PadicAlgCl p) :
     RingHom.mapPeriodPDEnvelopeCompletion

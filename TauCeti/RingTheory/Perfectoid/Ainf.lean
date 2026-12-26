@@ -10,47 +10,54 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
 
 import TauCeti.RingTheory.WittVector.Complete
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Prime elements, adic completeness and radicals in `A_inf`
+# Prime elements, adic completeness and radicals in $`A_{\inf}`
 
-Let `C` be a nontrivially normed ultrametric field whose valuation ring `O_C` is `p`-adically
-complete with `p` not a unit, let `O_C♭` be the tilt of `O_C` and `A_inf = W(O_C♭)`. Since `O_C♭`
-is a perfect valuation ring with a rank-one valuation (through the sharp map), the ideal theory of
-`A_inf` is controlled by zeroth Witt coordinates:
+Let $`C` be a nontrivially normed ultrametric field whose valuation ring $`O_C` is $`p`-adically
+complete with $`p` not a unit, let $`O_C^\flat` be the tilt of $`O_C` and
+$`A_{\inf} = W(O_C^\flat)`. Since $`O_C^\flat` is a perfect valuation ring with a rank-one valuation
+(through the sharp map), the ideal theory of $`A_{\inf}` is controlled by zeroth Witt coordinates:
 
-* `p` is a prime element of `A_inf`, because `A_inf ⧸ (p) ≅ O_C♭` is a domain; this is the case
-  `R = O_C♭` of `WittVector.prime_p_iff_isDomain`.
-* If `p ≠ 0` in `C`, then `A_inf` is complete and separated for the `(a, c)`-adic topology for any
-  two nonunits `a` and `c` (`PreTilt.isAdicComplete_span_pair_of_not_isUnit`). The zeroth Witt
-  coordinates of `a` and `c` are comparable for divisibility; if `ϖ` is the one dividing the
-  other, `O_C♭` is `ϖ`-adically complete, so `A_inf` is `(p, [ϖ])`-adically complete, and both `a`
-  and `c` lie in `(p, [ϖ])`. This covers, for instance, the `(p, ξ)`-adic and `(p, μ)`-adic
-  topologies.
-* If `p ∤ δ`, every nonunit of `A_inf` lies in the radical of `(p, δ)`
-  (`PreTilt.mem_radical_span_pair_of_not_dvd`): the zeroth Witt coordinate `δ₀` is nonzero and
-  divides a power `a₀ ^ n` of the zeroth coordinate of a nonunit `a`, say `a₀ ^ n = δ₀ u`, and then
-  `a ^ n - δ [u]` has zeroth coordinate zero, so lies in `(p)`.
+* $`p` is a prime element of $`A_{\inf}`, because $`A_{\inf}/(p) \cong O_C^\flat` is a domain; this
+  is the case $`R = O_C^\flat` of {name}`WittVector.prime_p_iff_isDomain`.
+* If $`p \ne 0` in $`C`, then $`A_{\inf}` is complete and separated for the $`(a, c)`-adic topology
+  for any two nonunits $`a` and $`c` ({forward}`PreTilt.isAdicComplete_span_pair_of_not_isUnit`).
+  The zeroth Witt coordinates of $`a` and $`c` are comparable for divisibility; if $`\varpi` is the
+  one dividing the other, $`O_C^\flat` is $`\varpi`-adically complete, so $`A_{\inf}` is
+  $`(p, [\varpi])`-adically complete, and both $`a` and $`c` lie in $`(p, [\varpi])`. This covers,
+  for instance, the $`(p, \xi)`-adic and $`(p, \mu)`-adic topologies.
+* If $`p \nmid \delta`, every nonunit of $`A_{\inf}` lies in the radical of $`(p, \delta)`
+  ({forward}`PreTilt.mem_radical_span_pair_of_not_dvd`): the zeroth Witt coordinate $`\delta_0` is
+  nonzero and divides a power $`a_0^n` of the zeroth coordinate of a nonunit $`a`, say
+  $`a_0^n = \delta_0 u`, and then $`a^n - \delta [u]` has zeroth coordinate zero, so lies in $`(p)`.
 
 ## Main results
 
-* `PreTilt.isAdicComplete_span_pair_of_not_isUnit`: for nonunits `a, c` of `A_inf`, `A_inf` is
-  `(a, c)`-adically complete.
-* `PreTilt.mem_radical_span_pair_of_not_dvd`: if `p ∤ δ`, every nonunit of `A_inf` lies in the
-  radical of `(p, δ)`.
+* {forward}`PreTilt.isAdicComplete_span_pair_of_not_isUnit`: for nonunits $`a, c` of $`A_{\inf}`,
+  $`A_{\inf}` is $`(a, c)`-adically complete.
+* {forward}`PreTilt.mem_radical_span_pair_of_not_dvd`: if $`p \nmid \delta`, every nonunit of
+  $`A_{\inf}` lies in the radical of $`(p, \delta)`.
 
 ## Provenance
 
-The statements follow `New.Period.Ainf.prime_p`, `New.Period.Ainf.isAdicComplete_span_pair` and
-`New.Period.Ainf.mem_radical_of_not_isUnit` in
-`src/Lib/PadicHodge/PeriodRings/Ainf.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), where they are proved for `C = ℂ_p`; the proofs here
-go through zeroth Witt coordinates and the sharp map instead.
+The statements follow the source's lemma that $`p` is prime in $`A_{\inf}`, the source's
+adic-completeness lemma for the ideal of a pair and
+[New.Period.Ainf.mem\_radical\_of\_not\_isUnit][grh-rad] in
+[src/Lib/PadicHodge/PeriodRings/Ainf.lean](https://github.com/lsernau/grh-lean/blob/main/src/Lib/PadicHodge/PeriodRings/Ainf.lean)
+of grh-lean (https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where
+they are proved for $`C = \mathbb{C}_p`; the proofs here go through zeroth Witt coordinates and the
+sharp map instead.
+
+[grh-rad]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/Ainf.lean#L908
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque 223 (1994).
-* X. Caruso, *An introduction to p-adic period rings* (2019), §2.
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque 223 (1994).
+* X. Caruso, _An introduction to p-adic period rings_ (2019), §2.
 -/
 
 public section
@@ -63,8 +70,9 @@ open scoped NormedField Valued
 variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUltrametricDist C]
   [Fact ¬IsUnit (p : 𝒪[C])] [IsAdicComplete (Ideal.span {(p : 𝒪[C])}) (𝒪[C])]
 
-/-- **`A_inf` is complete for the ideal of any two nonunits.** If `p ≠ 0` in `C`, then
-`A_inf = W(O_C♭)` is `(a, c)`-adically complete and separated for all nonunits `a` and `c`. -/
+/-- *$`A_{\inf}` is complete for the ideal of any two nonunits.* If $`p \ne 0` in {lean}`C`, then
+$`A_{\inf} = W(O_C^\flat)` is $`(a, c)`-adically complete and separated for all nonunits {lean}`a`
+and {lean}`c`. -/
 theorem isAdicComplete_span_pair_of_not_isUnit (hp : (p : C) ≠ 0)
     {a c : WittVector p (PreTilt (𝒪[C]) p)} (ha : ¬IsUnit a) (hc : ¬IsUnit c) :
     IsAdicComplete (Ideal.span {a, c}) (WittVector p (PreTilt (𝒪[C]) p)) := by
@@ -75,7 +83,8 @@ theorem isAdicComplete_span_pair_of_not_isUnit (hp : (p : C) ≠ 0)
   · have := isAdicComplete_span_singleton_of_not_isUnit hp hc
     exact isAdicComplete_span_pair_of_dvd_coeff_zero h dvd_rfl
 
-/-- **Nonunits of `A_inf` lie in the radical of `(p, δ)` for every `δ` not divisible by `p`.** -/
+/-- *Nonunits of $`A_{\inf}` lie in the radical of $`(p, \delta)` for every {lean}`δ` not divisible
+by {lean}`p`.* -/
 theorem mem_radical_span_pair_of_not_dvd {δ a : WittVector p (PreTilt (𝒪[C]) p)}
     (hδ : ¬(p : WittVector p (PreTilt (𝒪[C]) p)) ∣ δ) (ha : ¬IsUnit a) :
     a ∈ (Ideal.span {(p : WittVector p (PreTilt (𝒪[C]) p)), δ}).radical := by

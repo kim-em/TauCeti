@@ -7,43 +7,65 @@ module
 
 public import TauCeti.Algebra.Category.CommAlgCat.RestrictScalars
 public import TauCeti.RingTheory.Perfectoid.PadicTest.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Twisting `p`-adic tests along base-ring endomorphisms
+# Twisting $`p`-adic tests along base-ring endomorphisms
 
-Given a ring homomorphism `g : R →+* R` (for instance a Galois automorphism `g ∈ G_p` acting on
-`O_C`), twisting a `p`-adic test `c : PadicTest p R` precomposes its structure map with `g`,
-leaving the underlying rings of its product ring `A = c.ProdRing`, tilt `A♭`, and generic ring
-`A[1/p]` unchanged while twisting their algebra structures by `g`.
+Given a ring homomorphism $`g` (a ring endomorphism of $`R`) (for instance a Galois automorphism
+$`g \in G_p` acting on $`O_C`), twisting a $`p`-adic test $`c`, an object of
+{name}`TauCeti.PadicTest` for $`p` and $`R` precomposes its structure map with $`g`, leaving the
+underlying rings of its product ring $`A = \operatorname{ProdRing}(c)`, tilt $`A^\flat`, and generic
+ring $`A[1/p]` unchanged while twisting their algebra structures by $`g`.
 
 ## Main definitions and results
 
-* `TauCeti.PadicTest.twist` (`twist_prodRing`, `twist_structureMap`, `algebraMap_twist`,
-  `twist_id`, `twist_twist`), `TauCeti.PadicTest.twistHom`, and `TauCeti.PadicTest.twistIsoOfEq`:
-  the twisted `p`-adic test `c.twist g`, the induced morphism `c.twist g ⟶ d.twist g`, and the
-  identity isomorphism between twists with equal structure maps.
-* `TauCeti.PadicTest.twistFunctor` (`twistFunctor_obj`, `twistFunctor_map`, `twistFunctor_id`,
-  `twistFunctor_comp`): the endofunctor `PadicTest p R ⥤ PadicTest p R` of twisting by `g`.
-* `TauCeti.PadicTest.twistEquiv`: for a ring automorphism `g : R ≃+* R`, the induced
-  autoequivalence `PadicTest p R ≌ PadicTest p R`.
-* `TauCeti.PadicTest.genericRingMap_twistHom`: twisting a morphism of `p`-adic tests leaves its
-  underlying generic-ring homomorphism unchanged.
-* `TauCeti.PadicTest.twistRingFunctorIso`, `TauCeti.PadicTest.twistTiltRingIso`, and
-  `TauCeti.PadicTest.twistGenericRingIso`: the composites of `twistFunctor g` with the underlying
-  ring, tilt ring, and generic ring functors are naturally isomorphic to the untwisted functors.
-* `TauCeti.PadicTest.twistAlgFunctorIso` and `TauCeti.PadicTest.twistPointsIso`: when `g : R →+* R`
-  fixes a base map `φ : S →+* R` (`g.comp φ = φ`), the composites of `twistFunctor g` with the
-  restricted `S`-algebra functor `algFunctor ⋙ CommAlgCat.restrictScalars φ` and with the functor
-  of points `c ↦ Y(c.ProdRing)` (that is, `algFunctor ⋙ CommAlgCat.restrictScalars φ ⋙ Y`) are
-  naturally isomorphic to the untwisted functors.
+* {forward}`TauCeti.PadicTest.twist`
+  ({forward (full := TauCeti.PadicTest.twist_prodRing)}`twist_prodRing`,
+  {forward (full := TauCeti.PadicTest.twist_structureMap)}`twist_structureMap`,
+  {forward (full := TauCeti.PadicTest.algebraMap_twist)}`algebraMap_twist`,
+  {forward (full := TauCeti.PadicTest.twist_id)}`twist_id`,
+  {forward (full := TauCeti.PadicTest.twist_twist)}`twist_twist`),
+  {forward}`TauCeti.PadicTest.twistHom`, and {forward}`TauCeti.PadicTest.twistIsoOfEq`: the twisted
+  $`p`-adic test {forward}`TauCeti.PadicTest.twist` of $`c` by $`g`, the induced morphism
+  $`\operatorname{twist}(c, g) \to \operatorname{twist}(d, g)`, and the identity isomorphism between
+  twists with equal structure maps.
+* {forward}`TauCeti.PadicTest.twistFunctor`
+  ({forward (full := TauCeti.PadicTest.twistFunctor_obj)}`twistFunctor_obj`,
+  {forward (full := TauCeti.PadicTest.twistFunctor_map)}`twistFunctor_map`,
+  {forward (full := TauCeti.PadicTest.twistFunctor_id)}`twistFunctor_id`,
+  {forward (full := TauCeti.PadicTest.twistFunctor_comp)}`twistFunctor_comp`): the endofunctor
+  $`\operatorname{PadicTest}(p, R) \to \operatorname{PadicTest}(p, R)` of twisting by $`g`.
+* {forward}`TauCeti.PadicTest.twistEquiv`: for a ring automorphism $`g \colon R \simeq_{+*} R`, the
+  induced autoequivalence $`\operatorname{PadicTest}(p, R) \simeq \operatorname{PadicTest}(p, R)`.
+* {forward}`TauCeti.PadicTest.genericRingMap_twistHom`: twisting a morphism of $`p`-adic tests
+  leaves its underlying generic-ring homomorphism unchanged.
+* {forward}`TauCeti.PadicTest.twistRingFunctorIso`, {forward}`TauCeti.PadicTest.twistTiltRingIso`,
+  and {forward}`TauCeti.PadicTest.twistGenericRingIso`: the composites of
+  $`\operatorname{twistFunctor}(g)` with the underlying ring, tilt ring, and generic ring functors
+  are naturally isomorphic to the untwisted functors.
+* {forward}`TauCeti.PadicTest.twistAlgFunctorIso` and {forward}`TauCeti.PadicTest.twistPointsIso`:
+  when $`g` (a ring endomorphism of $`R`) fixes a base map $`\varphi` (a ring homomorphism from $`S`
+  to $`R`) ($`g \circ \varphi = \varphi`), the composites of $`\operatorname{twistFunctor}(g)` with
+  the restricted $`S`-algebra functor
+  $`\operatorname{algFunctor} \ggg \operatorname{restrictScalars}(\varphi)` and with the functor of
+  points $`c \mapsto Y(\operatorname{ProdRing}(c))` (that is,
+  $`\operatorname{algFunctor} \ggg \operatorname{restrictScalars}(\varphi) \ggg Y`) are naturally
+  isomorphic to the untwisted functors.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), files
-`src/Lib/PadicComparison/Descent/TestCategory.lean` (`New.Variety.PadicTest.twist`) and
-`src/Lib/PadicComparison/HodgeTate/PeriodMap.lean` (`New.Variety.toTwistAlg`,
-`New.Variety.toTwistPoints`).
+Adapted from grh-lean (https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), files [src/Lib/PadicComparison/Descent/TestCategory.lean][TestCategory] (the source's twist of
+a p-adic test) and [src/Lib/PadicComparison/HodgeTate/PeriodMap.lean][PeriodMap] (the source's
+twisted-algebra comparison, the source's twisted-points comparison).
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[TestCategory]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/Descent/TestCategory.lean
+[PeriodMap]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicComparison/HodgeTate/PeriodMap.lean
 -/
 
 public section
@@ -54,8 +76,8 @@ open CategoryTheory
 
 namespace TauCeti.PadicTest
 
-/-- Twist a `p`-adic test `c` over `R` by a ring endomorphism `g : R →+* R`, precomposing its
-structure map with `g` and keeping the same cells and product ring. -/
+/-- Twist a {lean}`p`-adic test {lean}`c` over {lean}`R` by a ring endomorphism {lean}`g : R →+* R`,
+precomposing its structure map with {lean}`g` and keeping the same cells and product ring. -/
 @[expose]
 def twist {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R) (c : PadicTest p R) :
     PadicTest p R where
@@ -72,19 +94,19 @@ theorem twist_prodRing {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R
     (c : PadicTest p R) : (c.twist g).ProdRing = c.ProdRing :=
   (rfl)
 
-/-- The structure map of `c.twist g` is `c.structureMap.comp g`. -/
+/-- The structure map of {lean}`c.twist g` is {lean}`c.structureMap.comp g`. -/
 @[simp]
 theorem twist_structureMap {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R)
     (c : PadicTest p R) : (c.twist g).structureMap = c.structureMap.comp g :=
   (rfl)
 
-/-- The `R`-algebra map of `c.twist g` is `(algebraMap R c.ProdRing).comp g`. -/
+/-- The {lean}`R`-algebra map of {lean}`c.twist g` is {lean}`(algebraMap R c.ProdRing).comp g`. -/
 theorem algebraMap_twist {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R)
     (c : PadicTest p R) :
     algebraMap R (c.twist g).ProdRing = (algebraMap R c.ProdRing).comp g := by
   rw [algebraMap_prodRing, twist_structureMap, algebraMap_prodRing]
 
-/-- Twisting a `p`-adic test by the identity ring homomorphism leaves it unchanged. -/
+/-- Twisting a {lean}`p`-adic test by the identity ring homomorphism leaves it unchanged. -/
 @[simp]
 theorem twist_id {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (c : PadicTest p R) :
     c.twist (RingHom.id R) = c :=
@@ -96,8 +118,8 @@ theorem twist_twist {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g h : R 
     (c : PadicTest p R) : (c.twist g).twist h = c.twist (g.comp h) :=
   (rfl)
 
-/-- Twisting a morphism of `p`-adic tests `f : c.ProdRing →ₐ[R] d.ProdRing` by `g : R →+* R` keeps
-the same underlying ring homomorphism. -/
+/-- Twisting a morphism of {lean}`p`-adic tests {lean}`f : c.ProdRing →ₐ[R] d.ProdRing` by
+{lean}`g : R →+* R` keeps the same underlying ring homomorphism. -/
 def twistHom {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R)
     {c d : PadicTest p R} (f : c.ProdRing →ₐ[R] d.ProdRing) :
     (c.twist g).ProdRing →ₐ[R] (d.twist g).ProdRing where
@@ -110,7 +132,7 @@ theorem twistHom_apply {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R
     twistHom g f x = f x :=
   (rfl)
 
-/-- The endofunctor of twisting `p`-adic tests by `g : R →+* R`. -/
+/-- The endofunctor of twisting {lean}`p`-adic tests by {lean}`g : R →+* R`. -/
 @[expose]
 def twistFunctor {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R) :
     PadicTest p R ⥤ PadicTest p R where
@@ -135,13 +157,14 @@ theorem twistFunctor_id (p : ℕ) [Fact p.Prime] (R : Type u) [CommRing R] :
     twistFunctor (p := p) (RingHom.id R) = 𝟭 (PadicTest p R) :=
   CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ _ ↦ AlgHom.ext fun _ ↦ rfl
 
-/-- Twisting by a composite `g.comp h` is `twistFunctor g ⋙ twistFunctor h`. -/
+/-- Twisting by a composite {lean}`g.comp h` is
+{lean}`twistFunctor (p := p) g ⋙ twistFunctor (p := p) h`. -/
 theorem twistFunctor_comp {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g h : R →+* R) :
     twistFunctor (p := p) (g.comp h) = twistFunctor (p := p) g ⋙ twistFunctor (p := p) h :=
   CategoryTheory.Functor.ext (fun _ ↦ rfl) fun _ _ _ ↦ AlgHom.ext fun _ ↦ rfl
 
-/-- Two twists of the same `p`-adic test `c` with equal structure maps are isomorphic via the
-identity ring homomorphism on `c.ProdRing`. -/
+/-- Two twists of the same {lean}`p`-adic test {lean}`c` with equal structure maps are isomorphic
+via the identity ring homomorphism on {lean}`c.ProdRing`. -/
 def twistIsoOfEq {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (c : PadicTest p R)
     {g h : R →+* R} (e : c.structureMap.comp g = c.structureMap.comp h) :
     c.twist g ≅ c.twist h where
@@ -170,7 +193,7 @@ theorem twistIsoOfEq_inv_apply {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R
 
 -- Marked `@[expose]` so Lean's module system exposes `functor`/`inverse` in the types of the
 -- public unit/counit component lemmas below.
-/-- A ring automorphism `g : R ≃+* R` induces an autoequivalence of `PadicTest p R`. -/
+/-- A ring automorphism {lean}`g : R ≃+* R` induces an autoequivalence of {lean}`PadicTest p R`. -/
 @[expose]
 def twistEquiv {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R ≃+* R) :
     PadicTest p R ≌ PadicTest p R where
@@ -224,7 +247,8 @@ theorem twistEquiv_counitIso_inv_app_apply {p : ℕ} [Fact p.Prime] {R : Type u}
       ((twistEquiv (p := p) g).counitIso.inv.app c) x = x :=
   (rfl)
 
-/-- The composite `twistFunctor g ⋙ ringFunctor` is naturally isomorphic to `ringFunctor`. -/
+/-- The composite {lean}`twistFunctor (p := p) g ⋙ ringFunctor` is naturally isomorphic to
+{name}`ringFunctor`. -/
 def twistRingFunctorIso {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R) :
     twistFunctor (p := p) g ⋙ ringFunctor ≅ ringFunctor :=
   NatIso.ofComponents (fun _ ↦ Iso.refl _) (fun _ ↦ rfl)
@@ -239,8 +263,8 @@ theorem twistRingFunctorIso_inv_app {p : ℕ} [Fact p.Prime] {R : Type u} [CommR
     (c : PadicTest p R) : (twistRingFunctorIso (p := p) g).inv.app c = 𝟙 (ringFunctor.obj c) :=
   (rfl)
 
-/-- The composite `twistFunctor g ⋙ tilt ⋙ forget₂ _ CommRingCat` is naturally isomorphic to
-`tilt ⋙ forget₂ _ CommRingCat`. -/
+/-- The composite {lean}`twistFunctor (p := p) g ⋙ tilt ⋙ forget₂ _ CommRingCat` is naturally
+isomorphic to {lean}`(tilt ⋙ forget₂ _ CommRingCat : PadicTest p R ⥤ CommRingCat.{u})`. -/
 noncomputable def twistTiltRingIso {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
     [Fact ¬IsUnit (p : R)] (g : R →+* R) :
     twistFunctor (p := p) g ⋙ tilt ⋙ forget₂ (CommAlgCat.{u} (PreTilt R p)) CommRingCat.{u} ≅
@@ -264,7 +288,7 @@ theorem twistTiltRingIso_inv_app {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing
       𝟙 ((tilt ⋙ forget₂ (CommAlgCat.{u} (PreTilt R p)) CommRingCat.{u}).obj c) :=
   (rfl)
 
-/-- Twisting a morphism of `p`-adic tests leaves the underlying generic-ring homomorphism
+/-- Twisting a morphism of {lean}`p`-adic tests leaves the underlying generic-ring homomorphism
 unchanged. -/
 @[simp]
 theorem genericRingMap_twistHom {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R] (g : R →+* R)
@@ -277,8 +301,9 @@ theorem genericRingMap_twistHom {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing 
       (genericRingMap_algebraMap (c := c.twist g) (twistHom g f) x).trans
         (genericRingMap_algebraMap (c := c) f x).symm
 
-/-- The composite `twistFunctor g ⋙ genericFunctor ⋙ forget₂ _ CommRingCat` is naturally
-isomorphic to `genericFunctor ⋙ forget₂ _ CommRingCat`. -/
+/-- The composite {lean}`twistFunctor (p := p) g ⋙ genericFunctor ⋙ forget₂ _ CommRingCat` is
+naturally isomorphic to
+{lean}`(genericFunctor ⋙ forget₂ _ CommRingCat : PadicTest p R ⥤ CommRingCat.{u})`. -/
 noncomputable def twistGenericRingIso {p : ℕ} [Fact p.Prime] {R : Type u} [CommRing R]
     (g : R →+* R) :
     twistFunctor (p := p) g ⋙ genericFunctor ⋙ forget₂ (CommAlgCat.{u} R) CommRingCat.{u} ≅
@@ -300,9 +325,9 @@ theorem twistGenericRingIso_inv_app {p : ℕ} [Fact p.Prime] {R : Type u} [CommR
       𝟙 ((genericFunctor ⋙ forget₂ (CommAlgCat.{u} R) CommRingCat.{u}).obj c) :=
   (rfl)
 
-/-- If `g : R →+* R` fixes `φ : S →+* R` (`g.comp φ = φ`), the composite
-`twistFunctor g ⋙ algFunctor ⋙ CommAlgCat.restrictScalars φ` is naturally isomorphic to
-`algFunctor ⋙ CommAlgCat.restrictScalars φ`. -/
+/-- If {lean}`g : R →+* R` fixes {lean}`φ : S →+* R` ({lean}`g.comp φ = φ`), the composite
+{lean}`twistFunctor (p := p) g ⋙ algFunctor ⋙ CommAlgCat.restrictScalars φ` is naturally isomorphic
+to $`\operatorname{algFunctor} \ggg \operatorname{restrictScalars}(\varphi)`. -/
 noncomputable def twistAlgFunctorIso {p : ℕ} [Fact p.Prime] {S : Type v} {R : Type u}
     [CommRing S] [CommRing R] (φ : S →+* R) (g : R →+* R) (hg : g.comp φ = φ) :
     twistFunctor (p := p) g ⋙ algFunctor ⋙ CommAlgCat.restrictScalars.{u} φ ≅
@@ -347,10 +372,10 @@ theorem twistAlgFunctorIso_inv_app_apply {p : ℕ} [Fact p.Prime] {S : Type v} {
       ((twistAlgFunctorIso (p := p) φ g hg).inv.app c).hom x = x :=
   (rfl)
 
-/-- For any functor `Y : CommAlgCat S ⥤ Type w` (such as the functor of `S`-points of an
-`S`-scheme) and `g : R →+* R` fixing `φ : S →+* R`, the composite
-`twistFunctor g ⋙ algFunctor ⋙ CommAlgCat.restrictScalars φ ⋙ Y` is naturally isomorphic to
-`algFunctor ⋙ CommAlgCat.restrictScalars φ ⋙ Y`. -/
+/-- For any functor {lean}`Y : CommAlgCat S ⥤ Type w` (such as the functor of {lean}`S`-points of an
+{lean}`S`-scheme) and {lean}`g : R →+* R` fixing {lean}`φ : S →+* R`, the composite
+{lean}`twistFunctor (p := p) g ⋙ algFunctor ⋙ CommAlgCat.restrictScalars φ ⋙ Y` is naturally
+isomorphic to $`\operatorname{algFunctor} \ggg \operatorname{restrictScalars}(\varphi) \ggg Y`. -/
 noncomputable def twistPointsIso {p : ℕ} [Fact p.Prime] {S : Type v} {R : Type u}
     [CommRing S] [CommRing R] (φ : S →+* R) (g : R →+* R) (hg : g.comp φ = φ)
     (Y : CommAlgCat.{u} S ⥤ Type w) :

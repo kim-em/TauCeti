@@ -8,81 +8,111 @@ module
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Topology
 
 import TauCeti.RingTheory.AdjoinRoot.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient and root-order functoriality of the cyclotomic completion
 
-Habiro's cyclotomic completion `CycloCompletion R S` is functorial in two directions:
+Habiro's cyclotomic completion $`\operatorname{CycloCompletion}(R, S)` is functorial in two
+directions:
 
-1. **Order restriction** (`TauCeti.CycloCompletion.restrict`): for `T ⊆ S`,
-   `cycloIndex R T ≤ cycloIndex R S`, giving a continuous `R`-algebra homomorphism
-   `CycloCompletion R S →ₐ[R] CycloCompletion R T` that forgets quotient coordinates outside
-   `cycloIndex R T`.
-2. **Coefficient change** (`TauCeti.CycloCompletion.map`, `TauCeti.CycloCompletion.mapAlgHom`):
-   for a ring homomorphism `φ : R →+* R'`, polynomial base change carries `cycloIndex R S` onto
-   `cycloIndex R' S`, so `(fromPoly R' S).comp (Polynomial.mapRingHom φ)` is `S`-cyclotomically
-   continuous and extends uniquely to a continuous ring homomorphism
-   `CycloCompletion R S →+* CycloCompletion R' S` (an `A`-algebra homomorphism when `φ` is an
-   `A`-algebra map).
+1. *Order restriction* ({forward}`TauCeti.CycloCompletion.restrict`): for $`T \subseteq S`,
+   $`\operatorname{cycloIndex}(R, T) \le \operatorname{cycloIndex}(R, S)`, giving a continuous
+   $`R`-algebra homomorphism from $`\operatorname{CycloCompletion}(R, S)` to
+   $`\operatorname{CycloCompletion}(R, T)` that forgets quotient coordinates outside
+   $`\operatorname{cycloIndex}(R, T)`.
+2. *Coefficient change* ({forward}`TauCeti.CycloCompletion.map`,
+   {forward}`TauCeti.CycloCompletion.mapAlgHom`): for a ring homomorphism $`\varphi` from $`R` to
+   $`R'`, polynomial base change carries $`\operatorname{cycloIndex}(R, S)` onto
+   $`\operatorname{cycloIndex}(R', S)`, so
+   $`\operatorname{fromPoly}(R', S) \circ \operatorname{mapRingHom}(\varphi)` is $`S`-cyclotomically
+   continuous and extends uniquely to a continuous ring homomorphism from
+   $`\operatorname{CycloCompletion}(R, S)` to $`\operatorname{CycloCompletion}(R', S)` (an
+   $`A`-algebra homomorphism when $`\varphi` is an $`A`-algebra map).
 
-Order restriction and coefficient change commute (`CycloCompletion.restrict_map`). At any finite
-index `f : cycloIndex R S`, scalar extension along `R → R'` on the completed quotient modulo `f`
-recovers the completed quotient of `CycloCompletion R' S` modulo `f.map (algebraMap R R')` via
-ordinary tensor product (`CycloCompletion.tensorQuotientSpanAlgEquiv`).
+Order restriction and coefficient change commute
+({forward (full := TauCeti.CycloCompletion.restrict_map)}`CycloCompletion.restrict_map`). At any
+finite index $`f : \operatorname{cycloIndex}(R, S)`, scalar extension along $`R \to R'` on the
+completed quotient modulo $`f` recovers the completed quotient of
+$`\operatorname{CycloCompletion}(R', S)` modulo the image of $`f` under
+$`\operatorname{algebraMap}(R, R')` via ordinary tensor product
+({forward (full := TauCeti.CycloCompletion.tensorQuotientSpanAlgEquiv)}`CycloCompletion.tensorQuotientSpanAlgEquiv`).
 
-Following Habiro (Lemma 3.1), `CycloCompletion.map φ S` preserves both injectivity and
-surjectivity:
+Following Habiro (Lemma 3.1), {forward}`TauCeti.CycloCompletion.map` applied to φ and $`S` preserves
+both injectivity and surjectivity:
 
-* when `φ` is injective, monic division remainders commute with `Polynomial.map φ`, giving
-  injectivity at every finite quotient and hence on `CycloCompletion R S`
-  (`CycloCompletion.map_injective`);
-* when `φ` is surjective, inductively lifting successive residual quotients along the countable
-  cofinal chain `cycloChain R S` constructs a preimage in `CycloCompletion R S`
-  (`CycloCompletion.map_surjective`).
+* when $`\varphi` is injective, monic division remainders commute with {name}`Polynomial.map` along
+  φ, giving injectivity at every finite quotient and hence on
+  $`\operatorname{CycloCompletion}(R, S)`
+  ({forward (full := TauCeti.CycloCompletion.map_injective)}`CycloCompletion.map_injective`);
+* when $`\varphi` is surjective, inductively lifting successive residual quotients along the
+  countable cofinal chain $`\operatorname{cycloChain}(R, S)` constructs a preimage in
+  $`\operatorname{CycloCompletion}(R, S)`
+  ({forward (full := TauCeti.CycloCompletion.map_surjective)}`CycloCompletion.map_surjective`).
 
-When the kernel of `φ` is finitely generated, it generates the kernel of `map φ S`
-(`CycloCompletion.ker_map`). The polynomial approximants along `cycloChain R S` of an element of
-the kernel have coefficients in the kernel of `φ` (`CycloCompletion.map_approxPoly`), and so do the
-quotients of their successive differences by the chain. Their coefficients with respect to a finite
-generating family of the kernel of `φ` assemble into elements of `CycloCompletion R S`. So for a
-surjective `φ` with finitely generated kernel, `map φ S` identifies the quotient of
-`CycloCompletion R S` by the kernel of `φ` with `CycloCompletion R' S`
-(`CycloCompletion.quotientEquivOfSurjective`), for instance `ℤ[q]^S ⧸ (2)` with `𝔽_2[q]^S`.
+When the kernel of $`\varphi` is finitely generated, it generates the kernel of
+{forward (full := TauCeti.CycloCompletion.map)}`map` applied to φ and $`S`
+({forward (full := TauCeti.CycloCompletion.ker_map)}`CycloCompletion.ker_map`). The polynomial
+approximants along $`\operatorname{cycloChain}(R, S)` of an element of the kernel have coefficients
+in the kernel of $`\varphi`
+({forward (full := TauCeti.CycloCompletion.map_approxPoly)}`CycloCompletion.map_approxPoly`), and so
+do the quotients of their successive differences by the chain. Their coefficients with respect to a
+finite generating family of the kernel of $`\varphi` assemble into elements of
+$`\operatorname{CycloCompletion}(R, S)`. So for a surjective $`\varphi` with finitely generated
+kernel, {forward (full := TauCeti.CycloCompletion.map)}`map` applied to φ and $`S` identifies the
+quotient of $`\operatorname{CycloCompletion}(R, S)` by the kernel of $`\varphi` with
+$`\operatorname{CycloCompletion}(R', S)`
+({forward (full := TauCeti.CycloCompletion.quotientEquivOfSurjective)}`CycloCompletion.quotientEquivOfSurjective`),
+for instance $`\mathbb{Z}[q]^S / (2)` with $`\mathbb{F}_2[q]^S`.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.restrict`: root-order restriction
-  `CycloCompletion R S →ₐ[R] CycloCompletion R T` for `T ⊆ S`.
-* `TauCeti.CycloCompletion.map`, `TauCeti.CycloCompletion.mapAlgHom`: coefficient functoriality
-  along `φ : R →+* R'` (respectively `φ : R →ₐ[A] R'`).
-* `TauCeti.CycloCompletion.tensorQuotientSpanAlgEquiv`: finite-level base-change isomorphism
-  `R' ⊗[R] (CycloCompletion R S ⧸ (f)) ≃ₐ[R'] CycloCompletion R' S ⧸ (f.map (algebraMap R R'))`.
-* `TauCeti.CycloCompletion.quotientEquivOfSurjective`: for a surjective `φ : R →+* R'` with finitely
-  generated kernel, the identification of the quotient of `CycloCompletion R S` by the kernel of
-  `φ` with `CycloCompletion R' S`.
+* {forward}`TauCeti.CycloCompletion.restrict`: root-order restriction from
+  $`\operatorname{CycloCompletion}(R, S)` to $`\operatorname{CycloCompletion}(R, T)` for
+  $`T \subseteq S`.
+* {forward}`TauCeti.CycloCompletion.map`, {forward}`TauCeti.CycloCompletion.mapAlgHom`: coefficient
+  functoriality along $`\varphi` from $`R` to $`R'` (respectively an $`A`-algebra homomorphism
+  $`\varphi` from $`R` to $`R'`).
+* {forward}`TauCeti.CycloCompletion.tensorQuotientSpanAlgEquiv`: finite-level base-change
+  isomorphism of $`R'`-algebras
+  $`R' \otimes_R (\operatorname{CycloCompletion}(R, S) / (f)) \simeq \operatorname{CycloCompletion}(R', S) / (\operatorname{map}(\operatorname{algebraMap}(R, R'), f))`.
+* {forward}`TauCeti.CycloCompletion.quotientEquivOfSurjective`: for a surjective $`\varphi` from
+  $`R` to $`R'` with finitely generated kernel, the identification of the quotient of
+  $`\operatorname{CycloCompletion}(R, S)` by the kernel of $`\varphi` with
+  $`\operatorname{CycloCompletion}(R', S)`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.continuous_restrict`, `TauCeti.CycloCompletion.continuous_map`:
-  continuity of `restrict` and `map`.
-* `TauCeti.CycloCompletion.proj_mk_restrict`: the residue modulo an index `f` of `T` of the
-  restriction of `x` is the residue of `x` modulo `f`.
-* `TauCeti.CycloCompletion.universalValues_apply_eq_proj_restrict`,
-  `TauCeti.CycloCompletion.universalValues_restrict`: the universal value at an order `n` is the
-  residue modulo `Φ_n` of the restriction to `{n}`, and taking universal values commutes with
-  restriction.
-* `TauCeti.CycloCompletion.restrict_map`: commuting square between `restrict` and `map`.
-* `TauCeti.CycloCompletion.map_injective`: `map φ S` is injective when `φ` is injective.
-* `TauCeti.CycloCompletion.map_surjective`: `map φ S` is surjective when `φ` is surjective.
-* `TauCeti.CycloCompletion.map_approxPoly`: coefficient change commutes with the polynomial
-  approximants along `cycloChain R S`.
-* `TauCeti.CycloCompletion.map_ker_le_ker_map`, `TauCeti.CycloCompletion.ker_map`: the kernel of
-  `φ` generates an ideal contained in the kernel of `map φ S`, and when it is finitely generated it
-  generates that kernel.
+* {forward}`TauCeti.CycloCompletion.continuous_restrict`,
+  {forward}`TauCeti.CycloCompletion.continuous_map`: continuity of
+  {forward (full := TauCeti.CycloCompletion.restrict)}`restrict` and
+  {forward (full := TauCeti.CycloCompletion.map)}`map`.
+* {forward}`TauCeti.CycloCompletion.proj_mk_restrict`: the residue modulo an index $`f` of $`T` of
+  the restriction of $`x` is the residue of $`x` modulo $`f`.
+* {forward}`TauCeti.CycloCompletion.universalValues_apply_eq_proj_restrict`,
+  {forward}`TauCeti.CycloCompletion.universalValues_restrict`: the universal value at an order $`n`
+  is the residue modulo $`\Phi_n` of the restriction to $`\{n\}`, and taking universal values
+  commutes with restriction.
+* {forward}`TauCeti.CycloCompletion.restrict_map`: commuting square between
+  {forward (full := TauCeti.CycloCompletion.restrict)}`restrict` and
+  {forward (full := TauCeti.CycloCompletion.map)}`map`.
+* {forward}`TauCeti.CycloCompletion.map_injective`:
+  {forward (full := TauCeti.CycloCompletion.map)}`map` applied to φ and $`S` is injective when
+  $`\varphi` is injective.
+* {forward}`TauCeti.CycloCompletion.map_surjective`:
+  {forward (full := TauCeti.CycloCompletion.map)}`map` applied to φ and $`S` is surjective when
+  $`\varphi` is surjective.
+* {forward}`TauCeti.CycloCompletion.map_approxPoly`: coefficient change commutes with the polynomial
+  approximants along $`\operatorname{cycloChain}(R, S)`.
+* {forward}`TauCeti.CycloCompletion.map_ker_le_ker_map`, {forward}`TauCeti.CycloCompletion.ker_map`:
+  the kernel of $`\varphi` generates an ideal contained in the kernel of
+  $`\operatorname{map}(\varphi, S)`, and when it is finitely generated it generates that kernel.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §3.1 (Lemma 3.1), §5 (proof of Theorem 5.2) and §7.3, p. 1144.
 -/
 
@@ -101,8 +131,8 @@ section Restrict
 
 variable {R : Type*} [CommRing R]
 
-/-- Root-order restriction `CycloCompletion R S →ₐ[R] CycloCompletion R T` for `T ⊆ S`, forgetting
-quotient coordinates outside `cycloIndex R T`. -/
+/-- Root-order restriction {lean}`CycloCompletion R S →ₐ[R] CycloCompletion R T` for
+$`T \subseteq S`, forgetting quotient coordinates outside {lean}`cycloIndex R T`. -/
 noncomputable def restrict (R : Type*) [CommRing R] {S T : Set ℕ} (hTS : T ⊆ S) :
     CycloCompletion R S →ₐ[R] CycloCompletion R T :=
   liftCompatAlgHom (g := fun f : cycloIndex R T ↦ (f : R[X]))
@@ -118,9 +148,9 @@ theorem proj_restrict {S T : Set ℕ} (hTS : T ⊆ S) (f : cycloIndex R T)
     proj f (restrict R hTS x) = proj (Submonoid.inclusion (cycloIndex_mono hTS) f) x :=
   proj_liftCompatAlgHom _ f x
 
-/-- The coordinate equation of restriction for an index given by a polynomial `f` of `T`: the
-residue modulo `f` of the restriction of `x` is the residue of `x` modulo `f`, as an index of
-`S`. -/
+/-- The coordinate equation of restriction for an index given by a polynomial {lean}`f` of
+{lean}`T`: the residue modulo {lean}`f` of the restriction of {lean}`x` is the residue of {lean}`x`
+modulo {lean}`f`, as an index of {lean}`S`. -/
 theorem proj_mk_restrict {S T : Set ℕ} (hTS : T ⊆ S) {f : R[X]} (hf : f ∈ cycloIndex R T)
     (x : CycloCompletion R S) :
     proj ⟨f, hf⟩ (restrict R hTS x) = proj ⟨f, cycloIndex_mono hTS hf⟩ x :=
@@ -163,8 +193,8 @@ theorem restrict_restrict {S T U : Set ℕ} (hUT : U ⊆ T) (hTS : T ⊆ S)
     restrict R hUT (restrict R hTS x) = restrict R (hUT.trans hTS) x :=
   AlgHom.congr_fun (restrict_comp hUT hTS) x
 
-/-- The universal value of `x` at an order `n ∈ T` is the residue modulo `Φ_n` of the restriction
-of `x` to `{n}`. -/
+/-- The universal value of {lean}`x` at an order $`n \in T` is the residue modulo $`\Phi_n` of the
+restriction of {lean}`x` to $`\{n\}`. -/
 theorem universalValues_apply_eq_proj_restrict {S T : Set ℕ} (hTS : T ⊆ S)
     (x : CycloCompletion R S) (n : T) :
     universalValues R hTS x n =
@@ -172,7 +202,8 @@ theorem universalValues_apply_eq_proj_restrict {S T : Set ℕ} (hTS : T ⊆ S)
         (restrict R (Set.singleton_subset_iff.2 (hTS n.property)) x) := by
   rw [universalValues_apply, proj_mk_restrict]
 
-/-- The universal values at `U ⊆ T` of the restriction to `T` are the universal values at `U`. -/
+/-- The universal values at $`U \subseteq T` of the restriction to {lean}`T` are the universal
+values at {lean}`U`. -/
 @[simp]
 theorem universalValues_restrict {S T U : Set ℕ} (hUT : U ⊆ T) (hTS : T ⊆ S)
     (x : CycloCompletion R S) :
@@ -180,7 +211,7 @@ theorem universalValues_restrict {S T U : Set ℕ} (hUT : U ⊆ T) (hTS : T ⊆ 
   funext n
   rw [universalValues_apply, universalValues_apply, proj_mk_restrict]
 
-/-- Root-order restriction `restrict R hTS` is continuous. -/
+/-- Root-order restriction {lean}`restrict R hTS` is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_restrict {S T : Set ℕ} (hTS : T ⊆ S) : Continuous (restrict R hTS) := by
   rw [continuous_iff]
@@ -198,15 +229,15 @@ section Map
 
 variable {R R' R'' : Type*} [CommRing R] [CommRing R'] [CommRing R'']
 
-/-- Composing `Polynomial.mapRingHom φ` with `fromPoly R' S` yields an `S`-cyclotomically
-continuous ring homomorphism `R[X] →+* CycloCompletion R' S`. -/
+/-- Composing {lean}`Polynomial.mapRingHom φ` with {lean}`fromPoly R' S` yields an
+{lean}`S`-cyclotomically continuous ring homomorphism {lean}`R[X] →+* CycloCompletion R' S`. -/
 theorem isCycloContinuous_fromPoly_comp_mapRingHom (φ : R →+* R') (S : Set ℕ) :
     IsCycloContinuous S
       ((fromPoly R' S : R'[X] →+* CycloCompletion R' S).comp (Polynomial.mapRingHom φ)) :=
   (isCycloContinuous_fromPoly R' S).comp_mapRingHom φ
 
-/-- The continuous ring homomorphism `CycloCompletion R S →+* CycloCompletion R' S` induced by a
-ring homomorphism `φ : R →+* R'`. -/
+/-- The continuous ring homomorphism {lean}`CycloCompletion R S →+* CycloCompletion R' S` induced by
+a ring homomorphism {lean}`φ : R →+* R'`. -/
 noncomputable def map (φ : R →+* R') (S : Set ℕ) :
     CycloCompletion R S →+* CycloCompletion R' S :=
   lift S (isCycloContinuous_fromPoly_comp_mapRingHom φ S)
@@ -236,13 +267,14 @@ theorem map_algebraMap (φ : R →+* R') (S : Set ℕ) (r : R) :
       algebraMap R' (CycloCompletion R' S) (φ r) := by
   rw [← fromPoly_C, map_fromPoly_C, fromPoly_C]
 
-/-- The coefficient-change homomorphism `map φ S` is continuous. -/
+/-- The coefficient-change homomorphism {lean}`map φ S` is continuous. -/
 @[fun_prop, continuity]
 theorem continuous_map (φ : R →+* R') (S : Set ℕ) : Continuous (map φ S) :=
   continuous_lift (isCycloContinuous_fromPoly_comp_mapRingHom φ S)
 
-/-- Compatibility of `CycloCompletion.map` with quotient projections: whenever `f' ∣ f.map φ`, the
-`f'`-projection of `map φ S x` is the image of `proj f x` under `AdjoinRoot.map`. -/
+/-- Compatibility of {name}`CycloCompletion.map` with quotient projections: whenever
+{lean}`(f' : R'[X]) ∣ (f : R[X]).map φ`, the {lean}`f'`-projection of {lean}`map φ S x` is the image
+of {lean}`proj f x` under {name}`AdjoinRoot.map`. -/
 theorem proj_map (φ : R →+* R') {S : Set ℕ} {f : cycloIndex R S} {f' : cycloIndex R' S}
     (h : (f' : R'[X]) ∣ (f : R[X]).map φ) (x : CycloCompletion R S) :
     proj f' (map φ S x) = AdjoinRoot.map φ (f : R[X]) (f' : R'[X]) h (proj f x) := by
@@ -262,8 +294,8 @@ theorem proj_map (φ : R →+* R') {S : Set ℕ} {f : cycloIndex R S} {f' : cycl
   exact RingHom.congr_fun heq x
 
 /-- Coefficient change commutes with the polynomial approximants along the cofinal chain: the
-approximant of `map φ S x` modulo `cycloChain R' S N` is the image under `Polynomial.map φ` of the
-approximant of `x` modulo `cycloChain R S N`. -/
+approximant of {lean}`map φ S x` modulo {lean}`cycloChain R' S N` is the image under
+{lean}`Polynomial.map φ` of the approximant of {lean}`x` modulo {lean}`cycloChain R S N`. -/
 @[simp]
 theorem map_approxPoly (φ : R →+* R') {S : Set ℕ} (x : CycloCompletion R S) (N : ℕ) :
     (approxPoly x N).map φ = approxPoly (map φ S x) N := by
@@ -315,8 +347,8 @@ theorem restrict_map (φ : R →+* R') {S T : Set ℕ} (hTS : T ⊆ S) (x : Cycl
     restrict R' hTS (map φ S x) = map φ T (restrict R hTS x) :=
   RingHom.congr_fun (restrict_comp_map φ hTS) x
 
-/-- `A`-algebra homomorphism version of `CycloCompletion.map` for an `A`-algebra homomorphism
-`φ : R →ₐ[A] R'` over a common base commutative semiring `A`. -/
+/-- {lean}`A`-algebra homomorphism version of {name}`CycloCompletion.map` for an {lean}`A`-algebra
+homomorphism {lean}`φ : R →ₐ[A] R'` over a common base commutative semiring {lean}`A`. -/
 noncomputable def mapAlgHom {A : Type*} [CommSemiring A] [Algebra A R] [Algebra A R']
     (φ : R →ₐ[A] R') (S : Set ℕ) :
     CycloCompletion R S →ₐ[A] CycloCompletion R' S :=
@@ -361,7 +393,8 @@ theorem continuous_mapAlgHom {A : Type*} [CommSemiring A] [Algebra A R] [Algebra
     Continuous (mapAlgHom φ S) :=
   continuous_liftAlgHom _
 
-/-- Commuting square between `restrict` and `mapAlgHom` in the category of `A`-algebras. -/
+/-- Commuting square between {name}`restrict` and {name}`mapAlgHom` in the category of
+{lean}`A`-algebras. -/
 theorem restrict_comp_mapAlgHom {A : Type*} [CommSemiring A] [Algebra A R] [Algebra A R']
     (φ : R →ₐ[A] R') {S T : Set ℕ} (hTS : T ⊆ S) :
     ((restrict R' hTS).restrictScalars A).comp (mapAlgHom φ S) =
@@ -375,9 +408,10 @@ section FiniteQuotientBaseChange
 
 variable {R : Type*} [CommRing R] {S : Set ℕ}
 
-/-- At any finite index `f : cycloIndex R S`, base change of the completed quotient
-`CycloCompletion R S ⧸ Ideal.span {fromPoly R S f}` along `R → R'` is canonically isomorphic as an
-`R'`-algebra to `CycloCompletion R' S ⧸ Ideal.span {fromPoly R' S (f.map (algebraMap R R'))}`. -/
+/-- At any finite index {lean}`f : cycloIndex R S`, base change of the completed quotient
+{lean}`CycloCompletion R S ⧸ Ideal.span {fromPoly R S f}` along $`R \to R'` is canonically
+isomorphic as an {lean}`R'`-algebra to
+{lean}`CycloCompletion R' S ⧸ Ideal.span {fromPoly R' S ((f : R[X]).map (algebraMap R R'))}`. -/
 noncomputable def tensorQuotientSpanAlgEquiv (R' : Type*) [CommRing R'] [Algebra R R']
     (f : cycloIndex R S) :
     R' ⊗[R] (CycloCompletion R S ⧸ Ideal.span {fromPoly R S (f : R[X])}) ≃ₐ[R']
@@ -440,8 +474,8 @@ section InjectiveAndSurjective
 
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
-/-- **Coefficient injectivity (Habiro, Lemma 3.1).** If `φ : R →+* R'` is injective, then
-`CycloCompletion.map φ S : CycloCompletion R S →+* CycloCompletion R' S` is injective. -/
+/-- *Coefficient injectivity (Habiro, Lemma 3.1).* If {lean}`φ : R →+* R'` is injective, then
+{lean}`CycloCompletion.map φ S : CycloCompletion R S →+* CycloCompletion R' S` is injective. -/
 theorem map_injective {φ : R →+* R'} (hφ : Function.Injective φ) (S : Set ℕ) :
     Function.Injective (map φ S) := by
   rw [injective_iff_map_eq_zero]
@@ -457,8 +491,8 @@ theorem map_injective {φ : R →+* R'} (hφ : Function.Injective φ) (S : Set �
       (AdjoinRoot.mk_eq_zero.mp hproj.symm)
   rw [← hr, AdjoinRoot.mk_eq_zero.mpr hdvd]
 
-/-- **Coefficient surjectivity (Habiro, Lemma 3.1).** If `φ : R →+* R'` is surjective, then
-`CycloCompletion.map φ S : CycloCompletion R S →+* CycloCompletion R' S` is surjective. -/
+/-- *Coefficient surjectivity (Habiro, Lemma 3.1).* If {lean}`φ : R →+* R'` is surjective, then
+{lean}`CycloCompletion.map φ S : CycloCompletion R S →+* CycloCompletion R' S` is surjective. -/
 theorem map_surjective {φ : R →+* R'} (hφ : Function.Surjective φ) (S : Set ℕ) :
     Function.Surjective (map φ S) := by
   intro y
@@ -493,16 +527,16 @@ section Kernel
 
 variable {R R' : Type*} [CommRing R] [CommRing R']
 
-/-- The ideal of `CycloCompletion R S` generated by the kernel of `φ : R →+* R'` lies in the kernel
-of `map φ S`. -/
+/-- The ideal of {lean}`CycloCompletion R S` generated by the kernel of {lean}`φ : R →+* R'` lies in
+the kernel of {lean}`map φ S`. -/
 theorem map_ker_le_ker_map (φ : R →+* R') (S : Set ℕ) :
     (RingHom.ker φ).map (algebraMap R (CycloCompletion R S)) ≤ RingHom.ker (map φ S) :=
   Ideal.map_le_iff_le_comap.2 fun r hr ↦ by
     rw [Ideal.mem_comap, RingHom.mem_ker, map_algebraMap, RingHom.mem_ker.1 hr, map_zero]
 
-/-- **Kernel of coefficient change.** If the kernel of `φ : R →+* R'` is finitely generated, the
-kernel of `map φ S : CycloCompletion R S →+* CycloCompletion R' S` is the ideal generated by the
-kernel of `φ`. -/
+/-- *Kernel of coefficient change.* If the kernel of {lean}`φ : R →+* R'` is finitely generated, the
+kernel of {lean}`map φ S : CycloCompletion R S →+* CycloCompletion R' S` is the ideal generated by
+the kernel of {lean}`φ`. -/
 theorem ker_map {φ : R →+* R'} (hφ : (RingHom.ker φ).FG) (S : Set ℕ) :
     RingHom.ker (map φ S) = (RingHom.ker φ).map (algebraMap R (CycloCompletion R S)) := by
   refine le_antisymm (fun x hx ↦ ?_) (map_ker_le_ker_map φ S)
@@ -549,9 +583,9 @@ theorem ker_map {φ : R →+* R'} (hφ : (RingHom.ker φ).FG) (S : Set ℕ) :
   exact Ideal.sum_mem _ fun i _ ↦ Ideal.mul_mem_right _ _
     (Ideal.mem_map_of_mem _ (hg ▸ Ideal.subset_span ⟨i, rfl⟩))
 
-/-- **Reduction of coefficients.** For a surjective `φ : R →+* R'` with finitely generated kernel,
-coefficient change identifies the quotient of `CycloCompletion R S` by the ideal generated by the
-kernel of `φ` with `CycloCompletion R' S`. -/
+/-- *Reduction of coefficients.* For a surjective {lean}`φ : R →+* R'` with finitely generated
+kernel, coefficient change identifies the quotient of {lean}`CycloCompletion R S` by the ideal
+generated by the kernel of {lean}`φ` with {lean}`CycloCompletion R' S`. -/
 noncomputable def quotientEquivOfSurjective {φ : R →+* R'} (hφ : Function.Surjective φ)
     (hker : (RingHom.ker φ).FG) (S : Set ℕ) :
     CycloCompletion R S ⧸ (RingHom.ker φ).map (algebraMap R (CycloCompletion R S)) ≃+*
@@ -559,15 +593,17 @@ noncomputable def quotientEquivOfSurjective {φ : R →+* R'} (hφ : Function.Su
   (Ideal.quotEquivOfEq (ker_map hker S).symm).trans
     (RingHom.quotientKerEquivOfSurjective (map_surjective hφ S))
 
-/-- The identification of `CycloCompletion R S ⧸ (ker φ)` with `CycloCompletion R' S` is induced
-by coefficient change. -/
+/-- The identification of
+{lean}`CycloCompletion R S ⧸ (RingHom.ker φ).map (algebraMap R (CycloCompletion R S))` with
+{lean}`CycloCompletion R' S` is induced by coefficient change. -/
 @[simp]
 theorem quotientEquivOfSurjective_mk {φ : R →+* R'} (hφ : Function.Surjective φ)
     (hker : (RingHom.ker φ).FG) (S : Set ℕ) (x : CycloCompletion R S) :
     quotientEquivOfSurjective hφ hker S (Ideal.Quotient.mk _ x) = map φ S x := by
   simp [quotientEquivOfSurjective]
 
-/-- The inverse identification sends the coefficient change of `x` to the class of `x`. -/
+/-- The inverse identification sends the coefficient change of {lean}`x` to the class of {lean}`x`.
+-/
 @[simp]
 theorem quotientEquivOfSurjective_symm_map {φ : R →+* R'} (hφ : Function.Surjective φ)
     (hker : (RingHom.ker φ).FG) (S : Set ℕ) (x : CycloCompletion R S) :

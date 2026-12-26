@@ -12,49 +12,54 @@ public import Mathlib.RingTheory.RingHom.Flat
 import TauCeti.Algebra.CharP.Frobenius.Flat
 import TauCeti.RingTheory.Perfect.Basic
 import TauCeti.RingTheory.RingHom.Flat
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfect closures of flat algebras over a perfect ring
 
-Let `A` be a perfect ring of exponential characteristic `p`, let `K` be a flat `A`-algebra, and let
-`K → L` be a perfect closure of `K` in the sense of Mathlib's `IsPerfectClosure`, for instance
-Mathlib's colimit perfection `PerfectClosure K p`. Then `L` is flat over `A`.
+Let $`A` be a perfect ring of exponential characteristic $`p`, let $`K` be a flat $`A`-algebra, and
+let $`K \to L` be a perfect closure of $`K` in the sense of Mathlib's {name}`IsPerfectClosure`, for
+instance Mathlib's colimit perfection {name}`PerfectClosure` of $`K` at $`p`. Then $`L` is flat over
+$`A`.
 
-The main example is the perfect polynomial algebra `A[X_s ^ (1 / p ^ ∞) : s ∈ σ]`, the perfection
-`PerfectClosure (MvPolynomial σ A) p`, which is therefore flat over `A`. Every map of perfect
-rings `A → B` factors through the perfect polynomial algebra on the elements of `B`, followed by a
-surjection onto `B` whose kernel is radical. Together these reduce statements about arbitrary maps
-of perfect rings, such as the vanishing of `Tor_i^A(B, C)` for perfect `A`-algebras `B` and `C`
-and `i > 0`, to quotients of perfect rings by radical ideals.
+The main example is the perfect polynomial algebra $`A[X_s^{1 / p^{\infty}} : s \in \sigma]`, the
+perfection {name}`PerfectClosure` of the polynomial ring $`A[X_s : s \in \sigma]` at $`p`, which is
+therefore flat over $`A`. Every map of perfect rings $`A \to B` factors through the perfect
+polynomial algebra on the elements of $`B`, followed by a surjection onto $`B` whose kernel is
+radical. Together these reduce statements about arbitrary maps of perfect rings, such as the
+vanishing of $`\operatorname{Tor}_i^A(B, C)` for perfect $`A`-algebras $`B` and $`C` and $`i > 0`,
+to quotients of perfect rings by radical ideals.
 
 Over a base which is not perfect, flatness of Frobenius takes the place of perfectness: if the
-Frobenius endomorphism of `K` is flat, then every perfect closure `K → L` is flat. For instance
-the perfection of a regular ring of characteristic `p` is flat over it, by Kunz's theorem.
+Frobenius endomorphism of $`K` is flat, then every perfect closure $`K \to L` is flat. For instance
+the perfection of a regular ring of characteristic $`p` is flat over it, by Kunz's theorem.
 
 ## Main results
 
-* `IsPRadical.pow_mem_of_finite`: finitely many elements of a `p`-radical extension have
-  `p ^ n`-th powers in the base for a common exponent `n`.
-* `PerfectRing.lift_surjective`: the lift of `j : K →+* M` along a `p`-radical map to a perfect
-  ring is surjective when every element of `M` has a `p ^ n`-th power in the image of `j`; for
-  instance, the perfection of a surjective ring map is surjective.
-* `Module.Flat.of_isPerfectClosure`: a perfect closure of a flat algebra over a perfect ring is
-  flat.
-* `IsPerfectClosure.injective_of_flat_frobenius`: a perfect closure of a ring with flat
-  Frobenius is injective.
-* `RingHom.Flat.of_isPerfectClosure`: a perfect closure of a ring with flat Frobenius is flat
-  over it.
-* `RingHom.Flat.perfectClosureOf_comp`: the colimit perfection of a flat algebra over a perfect
+* {forward}`IsPRadical.pow_mem_of_finite`: finitely many elements of a $`p`-radical extension have
+  $`p^n`-th powers in the base for a common exponent $`n`.
+* {forward}`PerfectRing.lift_surjective`: the lift of a ring homomorphism $`j \colon K \to M` along
+  a $`p`-radical map to a perfect ring is surjective when every element of $`M` has a $`p^n`-th
+  power in the image of $`j`; for instance, the perfection of a surjective ring map is surjective.
+* {forward}`Module.Flat.of_isPerfectClosure`: a perfect closure of a flat algebra over a perfect
   ring is flat.
-* `TauCeti.flat_perfectClosureOf_comp_C`: the perfect polynomial algebra
-  `PerfectClosure (MvPolynomial σ A) p` is flat over a perfect ring `A`.
-* `TauCeti.exists_surjective_perfectClosure_mvPolynomial`: every map of perfect rings
-  `A → B` factors through a perfect polynomial algebra over `A`, followed by a surjection with
+* {forward}`IsPerfectClosure.injective_of_flat_frobenius`: a perfect closure of a ring with flat
+  Frobenius is injective.
+* {forward}`RingHom.Flat.of_isPerfectClosure`: a perfect closure of a ring with flat Frobenius is
+  flat over it.
+* {forward}`RingHom.Flat.perfectClosureOf_comp`: the colimit perfection of a flat algebra over a
+  perfect ring is flat.
+* {forward}`TauCeti.flat_perfectClosureOf_comp_C`: the perfect polynomial algebra
+  {name}`PerfectClosure` of $`A[X_s : s \in \sigma]` at $`p` is flat over a perfect ring $`A`.
+* {forward}`TauCeti.exists_surjective_perfectClosure_mvPolynomial`: every map of perfect rings
+  $`A \to B` factors through a perfect polynomial algebra over $`A`, followed by a surjection with
   radical kernel.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Lemma 3.16 and its proof.
 * [Stacks Project, Tag 00HK](https://stacks.math.columbia.edu/tag/00HK), the equational
   criterion for flatness.
@@ -68,8 +73,8 @@ section IsPRadical
 
 variable {K L : Type*} [CommSemiring K] [CommSemiring L] (i : K →+* L) (p : ℕ) [IsPRadical i p]
 
-/-- In a `p`-radical extension `i : K →+* L`, every finite family of elements of `L` has
-`p ^ n`-th powers in the image of `K` for a common exponent `n`. -/
+/-- In a {lean}`p`-radical extension {lean}`i : K →+* L`, every finite family of elements of
+{lean}`L` has $`p^n`-th powers in the image of {lean}`K` for a common exponent $`n`. -/
 theorem IsPRadical.pow_mem_of_finite {ι : Type*} [Finite ι] (z : ι → L) :
     ∃ (n : ℕ) (y : ι → K), ∀ j, i (y j) = z j ^ p ^ n := by
   cases nonempty_fintype ι
@@ -86,9 +91,10 @@ variable {K L M : Type*} [CommRing K] [CommRing L] [CommRing M] (i : K →+* L) 
   (p : ℕ) [ExpChar K p] [ExpChar L p] [PerfectRing L p] [ExpChar M p] [PerfectRing M p]
   [IsPRadical i p]
 
-/-- Let `i : K →+* L` be `p`-radical with `L` perfect. If every element of the perfect ring `M`
-has a `p ^ n`-th power in the image of `j : K →+* M`, then the lift `L →+* M` of `j` is
-surjective. For instance, the perfection of a surjective ring map is surjective. -/
+/-- Let {lean}`i : K →+* L` be {lean}`p`-radical with {lean}`L` perfect. If every element of the
+perfect ring {lean}`M` has a $`p^n`-th power in the image of {lean}`j : K →+* M`, then the lift
+{lean}`L →+* M` of {lean}`j` is surjective. For instance, the perfection of a surjective ring map is
+surjective. -/
 theorem PerfectRing.lift_surjective (hj : ∀ x : M, ∃ (n : ℕ) (y : K), j y = x ^ p ^ n) :
     Function.Surjective (PerfectRing.lift i j p) := fun x ↦ by
   obtain ⟨n, y, hy⟩ := hj x
@@ -106,9 +112,9 @@ variable {A K L : Type*} [CommRing A] [CommRing K] [CommRing L] [Algebra A K] [A
   [ExpChar L p] [PerfectRing L p] [IsPerfectClosure (algebraMap K L) p]
 
 include p in
-/-- A perfect closure of a flat algebra over a perfect ring is flat: if `A` is a perfect ring of
-exponential characteristic `p`, `K` is a flat `A`-algebra and `K → L` is a perfect closure of `K`,
-then `L` is a flat `A`-module. -/
+/-- A perfect closure of a flat algebra over a perfect ring is flat: if {lean}`A` is a perfect ring
+of exponential characteristic {lean}`p`, {lean}`K` is a flat {lean}`A`-algebra and $`K \to L` is a
+perfect closure of {lean}`K`, then {lean}`L` is a flat {lean}`A`-module. -/
 theorem of_isPerfectClosure [Module.Flat A K] : Module.Flat A L := by
   -- We use the equational criterion for flatness. A relation `∑ fⱼ zⱼ = 0` in `L` becomes, after
   -- raising it to a power `p ^ N`, a relation `∑ fⱼ ^ p ^ N yⱼ = 0` in `K` with `zⱼ ^ p ^ N` the
@@ -167,15 +173,16 @@ variable {K L : Type*} [CommRing K] [CommRing L] (i : K →+* L) (p : ℕ) [ExpC
   [ExpChar L p] [PerfectRing L p] [IsPerfectClosure i p]
 
 /-- A perfect closure of a ring with flat Frobenius is injective: its kernel is the
-`p`-nilradical, which vanishes because flat Frobenius is injective. -/
+{lean}`p`-nilradical, which vanishes because flat Frobenius is injective. -/
 theorem IsPerfectClosure.injective_of_flat_frobenius (hF : (frobenius K p).Flat) :
     Function.Injective i :=
   (RingHom.injective_iff_ker_eq_bot _).2 <| by
     rw [IsPerfectClosure.ker_eq i p,
       pNilradical_eq_bot_of_frobenius_inj K p (TauCeti.injective_frobenius_of_flat p hF)]
 
-/-- A perfect closure of a ring with flat Frobenius is flat: if `K` has exponential characteristic
-`p` and its Frobenius endomorphism is flat, then every perfect closure `i : K →+* L` is flat. -/
+/-- A perfect closure of a ring with flat Frobenius is flat: if {lean}`K` has exponential
+characteristic {lean}`p` and its Frobenius endomorphism is flat, then every perfect closure
+{lean}`i : K →+* L` is flat. -/
 theorem RingHom.Flat.of_isPerfectClosure (hF : (frobenius K p).Flat) : i.Flat := by
   -- We use the equational criterion for flatness. A relation `∑ fⱼ zⱼ = 0` in `L` becomes, after
   -- raising it to a power `p ^ N`, a relation `∑ fⱼ ^ p ^ N yⱼ = 0` in `K`, that is, a relation
@@ -215,8 +222,9 @@ section PerfectClosure
 variable {A K : Type*} [CommRing A] [CommRing K] (p : ℕ) [Fact p.Prime] [ExpChar A p]
   [PerfectRing A p] [CharP K p]
 
-/-- The colimit perfection of a flat algebra over a perfect ring is flat: if `f : A →+* K` is flat
-and `A` is perfect of exponential characteristic `p`, then `A → PerfectClosure K p` is flat. -/
+/-- The colimit perfection of a flat algebra over a perfect ring is flat: if {lean}`f : A →+* K` is
+flat and {lean}`A` is perfect of exponential characteristic {lean}`p`, then
+{lean}`A → PerfectClosure K p` is flat. -/
 theorem RingHom.Flat.perfectClosureOf_comp {f : A →+* K} (hf : f.Flat) :
     ((PerfectClosure.of K p).comp f).Flat := by
   algebraize [f, PerfectClosure.of K p, (PerfectClosure.of K p).comp f]
@@ -228,8 +236,8 @@ end PerfectClosure
 
 namespace TauCeti
 
-/-- The perfect polynomial algebra `A[X_s ^ (1 / p ^ ∞) : s ∈ σ]`, the colimit perfection of
-`MvPolynomial σ A`, is flat over a perfect ring `A` of characteristic `p`. -/
+/-- The perfect polynomial algebra $`A[X_s^{1 / p^{\infty}} : s \in \sigma]`, the colimit perfection
+of {lean}`MvPolynomial σ A`, is flat over a perfect ring {lean}`A` of characteristic {lean}`p`. -/
 theorem flat_perfectClosureOf_comp_C (A σ : Type*) [CommRing A] (p : ℕ)
     [Fact p.Prime] [CharP A p] [PerfectRing A p] :
     ((PerfectClosure.of (MvPolynomial σ A) p).comp MvPolynomial.C).Flat :=
@@ -237,9 +245,10 @@ theorem flat_perfectClosureOf_comp_C (A σ : Type*) [CommRing A] (p : ℕ)
     rw [← MvPolynomial.algebraMap_eq, RingHom.flat_algebraMap_iff]
     infer_instance
 
-/-- Every map `f : A →+* B` to a perfect ring of characteristic `p` factors through the perfect
-polynomial algebra over `A` on the elements of `B`: there is a surjection
-`PerfectClosure (MvPolynomial B A) p →+* B` with radical kernel which restricts to `f` on `A`. -/
+/-- Every map {lean}`f : A →+* B` to a perfect ring of characteristic {lean}`p` factors through the
+perfect polynomial algebra over {lean}`A` on the elements of {lean}`B`: there is a surjection
+{lean}`PerfectClosure (MvPolynomial B A) p →+* B` with radical kernel which restricts to {lean}`f`
+on {lean}`A`. -/
 theorem exists_surjective_perfectClosure_mvPolynomial {A B : Type*} [CommRing A]
     [CommRing B] (p : ℕ) [Fact p.Prime] [CharP A p] [CharP B p] [PerfectRing B p] (f : A →+* B) :
     ∃ g : PerfectClosure (MvPolynomial B A) p →+* B, Function.Surjective g ∧

@@ -9,45 +9,50 @@ public import TauCeti.RingTheory.Perfectoid.Integral.Basic
 public import TauCeti.RingTheory.Perfectoid.PreTilt.Valuation
 import TauCeti.RingTheory.Perfectoid.Integral.Tilt
 import TauCeti.RingTheory.WittVector.Teichmuller.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The integral approximation lemma
 
-Let `A` be an integral perfectoid ring with tilt `A♭ = PreTilt A p` and sharp map
-`x ↦ x♯ = x.untilt`. Every element of `A` is approximated by a sharp, uniformly over all
-continuous valuations of `A` bounded by `1`: for `a ∈ A` and `m ≥ 0` there is `a' ∈ A♭` with
+Let $`A` be an integral perfectoid ring with tilt $`A^\flat = \operatorname{PreTilt}(A, p)` and
+sharp map $`x \mapsto x^\sharp`, given by {name}`PreTilt.untilt`. Every element of $`A` is
+approximated by a sharp, uniformly over all continuous valuations of $`A` bounded by $`1`: for
+$`a \in A` and $`m \ge 0` there is $`a' \in A^\flat` with
 
-`v(a - a'♯) ≤ v(p) · max(v(a'♯), v(p) ^ m)`
+$`v(a - a'^\sharp) \le v(p) \cdot \max(v(a'^\sharp), v(p)^m)`
 
-for every valuation `v ≤ 1` on `A` continuous for the `p`-adic topology
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_valuation_sub_untilt_le`). The element `a'`
-does not depend on `v`. For `A` with the `ϖ`-adic topology, where `ϖ ^ p ∣ p`, this gives the
-bound `v(p) · max(v(a'♯), v(ϖ) ^ (p m))` for every continuous valuation `v ≤ 1`
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_approximation`), which is the integral
-approximation lemma of Česnavičius–Scholze.
+for every valuation $`v \le 1` on $`A` continuous for the $`p`-adic topology
+({forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_valuation_sub_untilt_le`). The element
+$`a'` does not depend on $`v`. For $`A` with the $`\varpi`-adic topology, where $`\varpi^p \mid p`,
+this gives the bound $`v(p) \cdot \max(v(a'^\sharp), v(\varpi)^{p m})` for every continuous
+valuation $`v \le 1` ({forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_approximation`),
+which is the integral approximation lemma of Česnavičius–Scholze.
 
-The proof follows theirs. Write `ker θ = (ξ)` with `ξ = [P] + p u` and `u` a unit of `W(A♭)`, so
-that `P♯` is a unit multiple of `p`. Starting from a lift `z₀ ∈ W(A♭)` of `a`, write
-`zₙ = [xₙ] + p sₙ` and put `zₙ₊₁ = [xₙ] - [P] u⁻¹ sₙ`; every `zₙ` is a lift of `a`. For a fixed
-valuation `v`, the Teichmüller coordinates of `zₙ` are bounded under `x ↦ v(x♯)` by
-`max(v(xₙ♯), v(p) ^ n)`: the bounds on Teichmüller coordinates are ultrametric and
-submultiplicative (`WittVector.valuation_teichmullerCoeff_add_le`,
-`WittVector.valuation_teichmullerCoeff_mul_le`), and once `v(xₙ♯)` exceeds `v(p) ^ (n + 1)` it
-stays constant. Then `a - xₘ♯ = p θ(sₘ)`, and `θ` respects such bounds for continuous `v`
-(`Valuation.map_fontaineTheta_le`).
+The proof follows theirs. Write $`\ker \theta = (\xi)` with $`\xi = [P] + p u` and $`u` a unit of
+$`W(A^\flat)`, so that $`P^\sharp` is a unit multiple of $`p`. Starting from a lift
+$`z_0 \in W(A^\flat)` of $`a`, write $`z_n = [x_n] + p s_n` and put
+$`z_{n+1} = [x_n] - [P] u^{-1} s_n`; every $`z_n` is a lift of $`a`. For a fixed valuation $`v`, the
+Teichmüller coordinates of $`z_n` are bounded under $`x \mapsto v(x^\sharp)` by
+$`\max(v(x_n^\sharp), v(p)^n)`: the bounds on Teichmüller coordinates are ultrametric and
+submultiplicative ({name}`WittVector.valuation_teichmullerCoeff_add_le`,
+{name}`WittVector.valuation_teichmullerCoeff_mul_le`), and once $`v(x_n^\sharp)` exceeds
+$`v(p)^{n + 1}` it stays constant. Then $`a - x_m^\sharp = p\,\theta(s_m)`, and $`\theta` respects
+such bounds for continuous $`v` ({name}`Valuation.map_fontaineTheta_le`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_valuation_sub_untilt_le`: the approximation
-  lemma for valuations continuous for the `p`-adic topology.
-* `TauCeti.Perfectoid.IsIntegralPerfectoid.exists_approximation`: the approximation lemma for
-  continuous valuations on `A` with the `ϖ`-adic topology.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_valuation_sub_untilt_le`: the
+  approximation lemma for valuations continuous for the $`p`-adic topology.
+* {forward}`TauCeti.Perfectoid.IsIntegralPerfectoid.exists_approximation`: the approximation lemma
+  for continuous valuations on $`A` with the $`\varpi`-adic topology.
 
 ## References
 
-* K. Česnavičius, P. Scholze, *Purity for flat cohomology*, Ann. of Math. 199 (2024),
+* K. Česnavičius, P. Scholze, _Purity for flat cohomology_, Ann. of Math. 199 (2024),
   Lemma 2.3.1 and its proof.
-* P. Scholze, *Perfectoid spaces*, Publ. Math. IHÉS 116 (2012), Corollary 6.7 (i), the
+* P. Scholze, _Perfectoid spaces_, Publ. Math. IHÉS 116 (2012), Corollary 6.7 (i), the
   corresponding statement for perfectoid Tate rings.
 -/
 
@@ -62,9 +67,10 @@ namespace TauCeti.Perfectoid.IsIntegralPerfectoid
 variable {p : ℕ} [hp : Fact p.Prime] {A : Type*} [CommRing A] [IsIntegralPerfectoid p A]
   [Fact ¬IsUnit (p : A)]
 
-/-- One step of the approximation: from a lift `z = [x] + p s` of an element of `A`, the lift
-`z' = [x] - [P] u⁻¹ s` has Teichmüller coordinates bounded by `max(v♭(x), v(p) γ)` whenever those
-of `z` are bounded by `γ`, and its zeroth coordinate differs from `x` by at most `v(p) γ`. -/
+/-- One step of the approximation: from a lift $`z = [x] + p s` of an element of {lean}`A`, the lift
+$`z' = [x] - [P] u^{-1} s` has Teichmüller coordinates bounded by $`\max(v^\flat(x), v(p) \gamma)`
+whenever those of {lean}`z` are bounded by $`\gamma`, and its zeroth coordinate differs from $`x` by
+at most $`v(p) \gamma`. -/
 private theorem exists_fontaineTheta_eq (z : WittVector p (PreTilt A p)) :
     ∃ z' : WittVector p (PreTilt A p), fontaineTheta A p z' = fontaineTheta A p z ∧
       ∀ (Γ₀ : Type u) [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation A Γ₀)
@@ -109,8 +115,8 @@ private theorem exists_fontaineTheta_eq (z : WittVector p (PreTilt A p)) :
     rw [h0, add_sub_cancel_left]
     exact hPt 0
 
-/-- The lifts of the approximation: some lift `z` of `a` has Teichmüller coordinates bounded by
-`max(v♭(z₀), v(p) ^ m)` for every continuous valuation `v ≤ 1`. -/
+/-- The lifts of the approximation: some lift $`z` of {lean}`a` has Teichmüller coordinates bounded
+by $`\max(v^\flat(z_0), v(p)^m)` for every continuous valuation $`v \le 1`. -/
 private theorem exists_fontaineTheta_eq_forall_le (a : A) (m : ℕ) :
     ∃ z : WittVector p (PreTilt A p), fontaineTheta A p z = a ∧
       ∀ (Γ₀ : Type u) [LinearOrderedCommGroupWithZero Γ₀] (v : Valuation A Γ₀)
@@ -149,11 +155,11 @@ private theorem exists_fontaineTheta_eq_forall_le (a : A) (m : ℕ) :
       rw [max_eq_left hlt.le, ← hx]
       exact le_max_left _ _
 
-/-- **The integral approximation lemma**, for valuations continuous for the `p`-adic topology
-(Česnavičius–Scholze, Lemma 2.3.1). Let `A` be integral perfectoid, `a ∈ A` and `m ≥ 0`. There is
-`a' ∈ A♭` such that every valuation `v ≤ 1` on `A` continuous for the `p`-adic topology (for
-every `b` with `v b ≠ 0` some `n` has `v (p ^ n * c) < v b` for all `c`) satisfies
-`v(a - a'♯) ≤ v(p) · max(v(a'♯), v(p) ^ m)`. -/
+/-- *The integral approximation lemma*, for valuations continuous for the {lean}`p`-adic topology
+(Česnavičius–Scholze, Lemma 2.3.1). Let {lean}`A` be integral perfectoid, $`a \in A` and $`m \ge 0`.
+There is $`a' \in A^\flat` such that every valuation $`v \le 1` on {lean}`A` continuous for the
+{lean}`p`-adic topology (for every $`b` with $`v b \ne 0` some $`n` has $`v(p^n \cdot c) < v(b)` for
+all $`c`) satisfies $`v(a - a'^\sharp) \le v(p) \cdot \max(v(a'^\sharp), v(p)^m)`. -/
 theorem exists_valuation_sub_untilt_le (a : A) (m : ℕ) :
     ∃ a' : PreTilt A p, ∀ (Γ₀ : Type u) [LinearOrderedCommGroupWithZero Γ₀]
       (v : Valuation A Γ₀), (∀ b : A, v b ≠ 0 → ∃ n : ℕ, ∀ c : A, v ((p : A) ^ n * c) < v b) →
@@ -168,10 +174,10 @@ theorem exists_valuation_sub_untilt_le (a : A) (m : ℕ) :
   refine mul_le_mul_right (Valuation.map_fontaineTheta_le hv fun n ↦ ?_) _
   simpa only [Valuation.preTilt_apply, hs] using hz Γ₀ v hv hle (n + 1)
 
-/-- **The integral approximation lemma** (Česnavičius–Scholze, Lemma 2.3.1). Let `A` be integral
-perfectoid with the `ϖ`-adic topology, where `ϖ ^ p ∣ p`, and let `a ∈ A` and `m ≥ 0`. There is
-`a' ∈ A♭` such that every continuous valuation `v ≤ 1` on `A` satisfies
-`v(a - a'♯) ≤ v(p) · max(v(a'♯), v(ϖ) ^ (p m))`. -/
+/-- *The integral approximation lemma* (Česnavičius–Scholze, Lemma 2.3.1). Let {lean}`A` be integral
+perfectoid with the {lean}`ϖ`-adic topology, where $`\varpi^p \mid p`, and let $`a \in A` and
+$`m \ge 0`. There is $`a' \in A^\flat` such that every continuous valuation $`v \le 1` on {lean}`A`
+satisfies $`v(a - a'^\sharp) \le v(p) \cdot \max(v(a'^\sharp), v(\varpi)^{p m})`. -/
 theorem exists_approximation [TopologicalSpace A] {ϖ : A} (hϖ : ϖ ^ p ∣ (p : A))
     (hadic : IsAdic (span {ϖ})) (a : A) (m : ℕ) :
     ∃ a' : PreTilt A p, ∀ (Γ₀ : Type u) [LinearOrderedCommGroupWithZero Γ₀]

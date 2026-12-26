@@ -8,14 +8,16 @@ module
 public import TauCeti.RingTheory.Polynomial.CyclicInvariants.Basic
 import Mathlib.Algebra.Polynomial.Div
 
+set_option doc.verso true
+
 /-!
 # Semi-invariants in a cyclic normal coordinate
 
-Let `ζ` be a primitive `e`-th root of unity in a domain. A polynomial transforming by
-`ζ ^ a` under `X ↦ ζ X`, with `a < e`, has a unique expression `X ^ a * q(X ^ e)`.
-Its coefficients are supported in the residue class `a` modulo `e`.
+Let $`\zeta` be a primitive $`e`-th root of unity in a domain. A polynomial transforming by
+$`\zeta^a` under $`X \mapsto \zeta X`, with $`a < e`, has a unique expression $`X^a \cdot q(X^e)`.
+Its coefficients are supported in the residue class $`a` modulo $`e`.
 
-For the inverse character this gives the factor `X ^ (e - 1)`. Applied with coefficients
+For the inverse character this gives the factor $`X^{e - 1}`. Applied with coefficients
 in the coordinates along a reflecting hyperplane, this is the local divisibility statement
 for a polynomial transforming by the inverse normal character, such as a Jacobian.
 It does not assume that the cyclic action is an involution. No characteristic-zero or
@@ -23,11 +25,11 @@ field assumption is needed beyond the specified primitive root in a domain.
 
 ## References
 
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §3.5.
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §3.5.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
 
-The invariant factor uses `Polynomial.comp_C_mul_X_eq_self_iff_existsUnique` and Mathlib's
-`Polynomial.expand`; no separate invariant algebra is introduced.
+The invariant factor uses {name}`Polynomial.comp_C_mul_X_eq_self_iff_existsUnique` and Mathlib's
+{name}`Polynomial.expand`; no separate invariant algebra is introduced.
 -/
 
 public section
@@ -36,8 +38,8 @@ namespace Polynomial
 
 variable {R : Type*} [CommSemiring R] [IsDomain R] {e a : ℕ} {ζ : R}
 
-/-- A semi-invariant for the character `ζ ^ a` has coefficients only in degrees congruent
-to `a` modulo `e`, and this support condition also suffices for semi-invariance. -/
+/-- A semi-invariant for the character $`\zeta^a` has coefficients only in degrees congruent
+to {lean}`a` modulo {lean}`e`, and this support condition also suffices for semi-invariance. -/
 theorem comp_C_mul_X_eq_C_pow_mul_iff (p : R[X]) (he : 0 < e)
     (hζ : IsPrimitiveRoot ζ e) :
     p.comp (C ζ * X) = C (ζ ^ a) * p ↔
@@ -57,8 +59,9 @@ theorem comp_C_mul_X_eq_C_pow_mul_iff (p : R[X]) (he : 0 < e)
     · rw [(hpow n).2 hn]
     · rw [hp n hn, zero_mul, zero_mul]
 
-/-- If `p(ζX) = ζ ^ a * p(X)` for a primitive `e`-th root `ζ` and `a < e`, then
-`X ^ a` divides `p`: the order of vanishing in the normal coordinate is at least `a`. -/
+/-- If $`p(\zeta X) = \zeta^a \cdot p(X)` for a primitive {lean}`e`-th root {lean}`ζ` and $`a < e`,
+then $`X^a` divides {lean}`p`: the order of vanishing in the normal coordinate is at least
+{lean}`a`. -/
 theorem X_pow_dvd_of_comp_C_mul_X_eq_C_pow_mul (p : R[X]) (ha : a < e)
     (hζ : IsPrimitiveRoot ζ e) (hp : p.comp (C ζ * X) = C (ζ ^ a) * p) :
     X ^ a ∣ p := by
@@ -69,7 +72,7 @@ theorem X_pow_dvd_of_comp_C_mul_X_eq_C_pow_mul (p : R[X]) (ha : a < e)
   exact hn.ne
 
 /-- A cyclic semi-invariant is uniquely a power of the normal coordinate times a
-polynomial in `X ^ e`. This includes the trivial character and the trivial cyclic group. -/
+polynomial in $`X^e`. This includes the trivial character and the trivial cyclic group. -/
 theorem comp_C_mul_X_eq_C_pow_mul_iff_existsUnique (p : R[X]) (ha : a < e)
     (hζ : IsPrimitiveRoot ζ e) :
     p.comp (C ζ * X) = C (ζ ^ a) * p ↔
@@ -96,7 +99,7 @@ theorem comp_C_mul_X_eq_C_pow_mul_iff_existsUnique (p : R[X]) (ha : a < e)
     simp only [mul_comp, pow_comp, X_comp, mul_pow, hq, C_pow, mul_assoc]
 
 /-- A polynomial transforming by the inverse normal character is uniquely
-`X ^ (e - 1)` times a polynomial in `X ^ e`. In particular `X ^ (e - 1)` divides `p`. -/
+$`X^{e - 1}` times a polynomial in $`X^e`. In particular $`X^{e - 1}` divides {lean}`p`. -/
 theorem C_mul_comp_C_mul_X_eq_self_iff_existsUnique (p : R[X]) (he : 0 < e)
     (hζ : IsPrimitiveRoot ζ e) :
     C ζ * p.comp (C ζ * X) = p ↔

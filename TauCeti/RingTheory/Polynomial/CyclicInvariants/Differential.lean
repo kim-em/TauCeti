@@ -8,28 +8,31 @@ module
 public import TauCeti.RingTheory.Kaehler.Polynomial
 public import TauCeti.RingTheory.Polynomial.CyclicInvariants.Basic
 
+set_option doc.verso true
+
 /-!
 # Differentials of the cyclic normal-coordinate quotient
 
-Let `ζ` be a primitive `e`-th root of unity in a domain `R`. The fixed subalgebra `A` of
-`R[X]` under `X ↦ ζ X` is `R[X^e]` (`Polynomial.adjoin_X_pow_eq_cyclicInvariants`; for
-`e = 0` it is the constants). Its relative cotangent module is
+Let $`\zeta` be a primitive $`e`-th root of unity in a domain $`R`. The fixed subalgebra $`A` of
+$`R[X]` under $`X \mapsto \zeta X` is $`R[X^e]`
+({name}`Polynomial.adjoin_X_pow_eq_cyclicInvariants`; for $`e = 0` it is the constants). Its
+relative cotangent module is
 
-`Ω[R[X]⁄A] ≃ R[X] / (e X^(e-1))`.
+$`\Omega_{R[X]/A} \simeq R[X] / (e X^{e-1})`.
 
-The equivalence sends `dX` to `1` and `df` to the class of the ordinary derivative of
-`f`. In particular its annihilator is exactly `(e X^(e-1))`, not merely an ideal
+The equivalence sends $`dX` to $`1` and $`df` to the class of the ordinary derivative of
+$`f`. In particular its annihilator is exactly $`(e X^{e-1})`, not merely an ideal
 contained in it. This computes the scheme-theoretic ramification multiplicity of the
 normal-coordinate power map. The coefficient ring may itself contain the coordinates
-along a reflecting hyperplane. No invertibility assumption on `e` is imposed.
+along a reflecting hyperplane. No invertibility assumption on $`e` is imposed.
 
 ## References
 
-* R. Kane, *Reflection Groups and Invariant Theory*, Springer (2001), §18.
-* J. E. Humphreys, *Reflection Groups and Coxeter Groups*, Cambridge (1990), §3.5.
+* R. Kane, _Reflection Groups and Invariant Theory_, Springer (2001), §18.
+* J. E. Humphreys, _Reflection Groups and Coxeter Groups_, Cambridge (1990), §3.5.
 
-The construction specializes `Polynomial.kaehlerDifferentialEquivOfAdjoinEq` using the
-generator `X ^ e` of the fixed subalgebra (`Polynomial.adjoin_X_pow_eq_cyclicInvariants`).
+The construction specializes {name}`Polynomial.kaehlerDifferentialEquivOfAdjoinEq` using the
+generator $`X^e` of the fixed subalgebra ({name}`Polynomial.adjoin_X_pow_eq_cyclicInvariants`).
 -/
 
 public section
@@ -45,7 +48,7 @@ local notation "A" => (AlgHom.equalizer (aeval (C ζ * X)) (AlgHom.id R R[X]))
 variable [IsDomain R]
 
 /-- The relative cotangent module of the cyclic normal-coordinate quotient is the quotient
-by `e X^(e-1)`. The class of `1` corresponds to the differential of the normal coordinate. -/
+by $`e X^{e-1}`. The class of $`1` corresponds to the differential of the normal coordinate. -/
 def cyclicInvariantsDifferentialEquiv (hζ : IsPrimitiveRoot ζ e) :
     Ω[R[X]⁄A] ≃ₗ[R[X]] R[X] ⧸ Ideal.span {((e : R[X]) * X ^ (e - 1))} :=
   (kaehlerDifferentialEquivOfAdjoinEq (X ^ e)
@@ -62,7 +65,7 @@ theorem cyclicInvariantsDifferentialEquiv_D (hζ : IsPrimitiveRoot ζ e) (p : R[
     kaehlerDifferentialEquivOfAdjoinEq_D]
   exact Submodule.quotEquivOfEq_mk _ _ _ _
 
-/-- The inverse cotangent presentation sends a polynomial class to its multiple of `dX`. -/
+/-- The inverse cotangent presentation sends a polynomial class to its multiple of $`dX`. -/
 @[simp]
 theorem cyclicInvariantsDifferentialEquiv_symm_mk (hζ : IsPrimitiveRoot ζ e) (p : R[X]) :
     (cyclicInvariantsDifferentialEquiv hζ).symm
@@ -82,8 +85,8 @@ theorem annihilator_cyclicInvariantsDifferential (hζ : IsPrimitiveRoot ζ e) :
       (adjoin_X_pow_eq_cyclicInvariants hζ)
 
 /-- The cyclic normal-coordinate quotient is unramified precisely where the derivative
-`e X^(e-1)` is invertible. This also records any ramification coming from the coefficient
-ring when `e` is not a unit. -/
+$`e X^{e-1}` is invertible. This also records any ramification coming from the coefficient
+ring when {lean}`e` is not a unit. -/
 theorem unramifiedLocus_cyclicInvariants (hζ : IsPrimitiveRoot ζ e) :
     Algebra.unramifiedLocus A R[X] =
       (PrimeSpectrum.basicOpen ((e : R[X]) * X ^ (e - 1)) : Set (PrimeSpectrum R[X])) := by
@@ -91,7 +94,7 @@ theorem unramifiedLocus_cyclicInvariants (hζ : IsPrimitiveRoot ζ e) :
     unramifiedLocus_of_adjoin_eq (X ^ e) (adjoin_X_pow_eq_cyclicInvariants hζ)
 
 /-- If the stabilizer order is a unit, the normal-coordinate ramification ideal is
-`(X^(e-1))`, with its exact multiplicity. -/
+$`(X^{e-1})`, with its exact multiplicity. -/
 theorem annihilator_cyclicInvariantsDifferential_of_isUnit (hζ : IsPrimitiveRoot ζ e)
     (hu : IsUnit (e : R)) :
     Module.annihilator R[X] Ω[R[X]⁄A] = Ideal.span {X ^ (e - 1)} := by

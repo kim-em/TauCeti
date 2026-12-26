@@ -10,59 +10,86 @@ public import TauCeti.RingTheory.Perfectoid.AMax
 
 import TauCeti.NumberTheory.Padics.FractionField
 import TauCeti.RingTheory.AdicCompletion.Algebra
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Comparison between `A_cris` and `A_max`
+# Comparison between $`A_{\mathrm{cris}}` and $`A_{\max}`
 
-For a perfect ring `S` of characteristic `p`, an element `ε : S`, and
-`ξ = TauCeti.Perfectoid.xi p ε`, this file constructs the canonical comparison maps between the
-principal Fontaine divided-power envelope `periodPDEnvelope p (WittVector p S) ξ` (and its
-`p`-adic completion `periodPDEnvelopeCompletion`, i.e., `A_cris`) and Colmez's period rings
-`AMaxPre p ε`, `AMax p ε`, and `BMaxPlus p ε`.
+For a perfect ring $`S` of characteristic $`p`, an element $`\varepsilon : S`, and $`\xi` =
+{forward_lean (ns := TauCeti.Perfectoid)}`TauCeti.Perfectoid.xi p ε`, this file constructs the
+canonical comparison maps between the principal Fontaine divided-power envelope
+$`\operatorname{periodPDEnvelope}(p, \operatorname{WittVector}(p, S), \xi)` (and its $`p`-adic
+completion {forward_lean (ns := TauCeti.Perfectoid)}`periodPDEnvelopeCompletion`, i.e.,
+$`A_{\mathrm{cris}}`) and Colmez's period rings $`\operatorname{AMaxPre}(p, \varepsilon)`,
+$`\operatorname{AMax}(p, \varepsilon)`, and $`\operatorname{BMaxPlus}(p, \varepsilon)`.
 
-Because `(p ^ n / n!) ∈ ℤ_[p]` (`PadicInt.dividedPowers p`), every divided-power generator
-`ξ ^ n / n! = (p ^ n / n!) * (ξ / p) ^ n` lies in `AMaxPre p ε = W(S)[ξ/p]`, yielding an injective
-inclusion `toAMaxPre`, which extends to a `W(S)`-algebra map `toAMax : A_cris →ₐ[W(S)] A_max` on
-`p`-adic completions (injectivity of `toAMax` is not proved here). Conversely, since
-`φ(ξ) ∈ p · periodPDEnvelope` (`periodPDEnvelope.algebraMap_frobeniusLift_mem_span_natCast`),
-Frobenius on `AMaxPre`, `AMax`, and `BMaxPlus` factors through `toAMaxPre`, `toAMax`, and
-`toBMaxPlus` via `frobeniusToACrisPre`, `frobeniusToACris`, and `frobeniusToBCrisPlus`, giving the
-Frobenius-image inclusions `φ(A_max) ⊆ ι(A_cris)` and `φ(B⁺_max) ⊆ ι(B_cris⁺)`.
+Because $`(p^n / n!) \in \mathbb{Z}_p` ({name}`PadicInt.dividedPowers` at $`p`), every divided-power
+generator $`\xi^n / n! = (p^n / n!) \cdot (\xi / p)^n` lies in
+$`\operatorname{AMaxPre}(p, \varepsilon) = W(S)[\xi/p]`, yielding an injective inclusion
+{forward (full := TauCeti.Perfectoid.toAMaxPre)}`toAMaxPre`, which extends to a $`W(S)`-algebra map
+$`\operatorname{toAMax} : A_{\mathrm{cris}} \to A_{\max}` on $`p`-adic completions (injectivity of
+{forward (full := TauCeti.Perfectoid.toAMax)}`toAMax` is not proved here). Conversely, since
+$`\varphi(\xi) \in p \cdot \operatorname{periodPDEnvelope}`
+({name (full := TauCeti.periodPDEnvelope.algebraMap_frobeniusLift_mem_span_natCast)}`periodPDEnvelope.algebraMap_frobeniusLift_mem_span_natCast`),
+Frobenius on {forward_lean (ns := TauCeti.Perfectoid)}`AMaxPre`,
+{forward_lean (ns := TauCeti.Perfectoid)}`AMax`, and
+{forward_lean (ns := TauCeti.Perfectoid)}`BMaxPlus` factors through
+{forward (full := TauCeti.Perfectoid.toAMaxPre)}`toAMaxPre`,
+{forward (full := TauCeti.Perfectoid.toAMax)}`toAMax`, and
+{forward (full := TauCeti.Perfectoid.toBMaxPlus)}`toBMaxPlus` via
+{forward (full := TauCeti.Perfectoid.frobeniusToACrisPre)}`frobeniusToACrisPre`,
+{forward (full := TauCeti.Perfectoid.frobeniusToACris)}`frobeniusToACris`, and
+{forward (full := TauCeti.Perfectoid.frobeniusToBCrisPlus)}`frobeniusToBCrisPlus`, giving the
+Frobenius-image inclusions $`\varphi(A_{\max}) \subseteq \iota(A_{\mathrm{cris}})` and
+$`\varphi(B^+_{\max}) \subseteq \iota(B_{\mathrm{cris}}^+)`.
 
 ## Main definitions and results
 
-* `TauCeti.Perfectoid.coe_dp_eq_dpow_mul_xiDivP_pow`,
-  `TauCeti.Perfectoid.periodPDEnvelope_le_aMaxPre`, `TauCeti.Perfectoid.toAMaxPre`,
-  `TauCeti.Perfectoid.coe_toAMaxPre`, `TauCeti.Perfectoid.toAMaxPre_injective`,
-  `TauCeti.Perfectoid.toAMaxPre_dp`: the `W(S)`-algebra inclusion
-  `periodPDEnvelope p (WittVector p S) (xi p ε) ≤ AMaxPre p ε` with the explicit formula
-  `ξ ^ n / n! ↦ (p ^ n / n!) * (ξ / p) ^ n`.
-* `TauCeti.Perfectoid.frobenius_mem_periodPDEnvelope`, `TauCeti.Perfectoid.frobeniusToACrisPre`,
-  `TauCeti.Perfectoid.toAMaxPre_frobeniusToACrisPre`,
-  `TauCeti.Perfectoid.frobeniusToACrisPre_toAMaxPre`, `TauCeti.Perfectoid.frobenius_toAMaxPre`:
-  factorization of `AMaxPre.frobenius` through `toAMaxPre` and Frobenius compatibility.
-* `TauCeti.Perfectoid.toAMax`, `TauCeti.Perfectoid.toAMax_of`, `TauCeti.Perfectoid.toAMax_dp`,
-  `TauCeti.Perfectoid.toAMax_unique`: the completed `W(S)`-algebra comparison map
-  `A_cris →ₐ[W(S)] A_max` and its uniqueness from the dense image of the uncompleted envelope.
-* `TauCeti.Perfectoid.frobeniusToACris`, `TauCeti.Perfectoid.frobeniusToACris_of`,
-  `TauCeti.Perfectoid.frobeniusToACris_unique`, `TauCeti.Perfectoid.toAMax_frobeniusToACris`,
-  `TauCeti.Perfectoid.frobeniusToACris_toAMax`, `TauCeti.Perfectoid.frobenius_toAMax`,
-  `TauCeti.Perfectoid.range_frobenius_subset_range_toAMax`: factorization of `AMax.frobenius`
-  through `toAMax`, uniqueness, Frobenius compatibility, and `φ(A_max) ⊆ ι(A_cris)`.
-* `TauCeti.Perfectoid.toBMaxPlus`, `TauCeti.Perfectoid.toBMaxPlus_algebraMap`,
-  `TauCeti.Perfectoid.toBMaxPlus_invSelf`, `TauCeti.Perfectoid.frobeniusToBCrisPlus`,
-  `TauCeti.Perfectoid.frobeniusToBCrisPlus_algebraMap`,
-  `TauCeti.Perfectoid.frobeniusToBCrisPlus_invSelf`,
-  `TauCeti.Perfectoid.toBMaxPlus_frobeniusToBCrisPlus`,
-  `TauCeti.Perfectoid.frobeniusToBCrisPlus_toBMaxPlus`,
-  `TauCeti.Perfectoid.frobenius_toBMaxPlus`,
-  `TauCeti.Perfectoid.range_frobenius_subset_range_toBMaxPlus`: rationalized comparison
-  `B_cris⁺ →+* B⁺_max`, Frobenius compatibility, and `φ(B⁺_max) ⊆ ι(B_cris⁺)`.
+* {forward}`TauCeti.Perfectoid.coe_dp_eq_dpow_mul_xiDivP_pow`,
+  {forward}`TauCeti.Perfectoid.periodPDEnvelope_le_aMaxPre`,
+  {forward}`TauCeti.Perfectoid.toAMaxPre`, {forward}`TauCeti.Perfectoid.coe_toAMaxPre`,
+  {forward}`TauCeti.Perfectoid.toAMaxPre_injective`, {forward}`TauCeti.Perfectoid.toAMaxPre_dp`: the
+  $`W(S)`-algebra inclusion
+  $`\operatorname{periodPDEnvelope}(p, \operatorname{WittVector}(p, S), \operatorname{xi}(p, \varepsilon)) \le \operatorname{AMaxPre}(p, \varepsilon)`
+  with the explicit formula $`\xi^n / n! \mapsto (p^n / n!) \cdot (\xi / p)^n`.
+* {forward}`TauCeti.Perfectoid.frobenius_mem_periodPDEnvelope`,
+  {forward}`TauCeti.Perfectoid.frobeniusToACrisPre`,
+  {forward}`TauCeti.Perfectoid.toAMaxPre_frobeniusToACrisPre`,
+  {forward}`TauCeti.Perfectoid.frobeniusToACrisPre_toAMaxPre`,
+  {forward}`TauCeti.Perfectoid.frobenius_toAMaxPre`: factorization of
+  {name (full := TauCeti.Perfectoid.AMaxPre.frobenius)}`AMaxPre.frobenius` through
+  {forward (full := TauCeti.Perfectoid.toAMaxPre)}`toAMaxPre` and Frobenius compatibility.
+* {forward}`TauCeti.Perfectoid.toAMax`, {forward}`TauCeti.Perfectoid.toAMax_of`,
+  {forward}`TauCeti.Perfectoid.toAMax_dp`, {forward}`TauCeti.Perfectoid.toAMax_unique`: the
+  completed $`W(S)`-algebra comparison map from $`A_{\mathrm{cris}}` to $`A_{\max}` and its
+  uniqueness from the dense image of the uncompleted envelope.
+* {forward}`TauCeti.Perfectoid.frobeniusToACris`, {forward}`TauCeti.Perfectoid.frobeniusToACris_of`,
+  {forward}`TauCeti.Perfectoid.frobeniusToACris_unique`,
+  {forward}`TauCeti.Perfectoid.toAMax_frobeniusToACris`,
+  {forward}`TauCeti.Perfectoid.frobeniusToACris_toAMax`,
+  {forward}`TauCeti.Perfectoid.frobenius_toAMax`,
+  {forward}`TauCeti.Perfectoid.range_frobenius_subset_range_toAMax`: factorization of
+  {name (full := TauCeti.Perfectoid.AMax.frobenius)}`AMax.frobenius` through
+  {forward (full := TauCeti.Perfectoid.toAMax)}`toAMax`, uniqueness, Frobenius compatibility, and
+  $`\varphi(A_{\max}) \subseteq \iota(A_{\mathrm{cris}})`.
+* {forward}`TauCeti.Perfectoid.toBMaxPlus`, {forward}`TauCeti.Perfectoid.toBMaxPlus_algebraMap`,
+  {forward}`TauCeti.Perfectoid.toBMaxPlus_invSelf`,
+  {forward}`TauCeti.Perfectoid.frobeniusToBCrisPlus`,
+  {forward}`TauCeti.Perfectoid.frobeniusToBCrisPlus_algebraMap`,
+  {forward}`TauCeti.Perfectoid.frobeniusToBCrisPlus_invSelf`,
+  {forward}`TauCeti.Perfectoid.toBMaxPlus_frobeniusToBCrisPlus`,
+  {forward}`TauCeti.Perfectoid.frobeniusToBCrisPlus_toBMaxPlus`,
+  {forward}`TauCeti.Perfectoid.frobenius_toBMaxPlus`,
+  {forward}`TauCeti.Perfectoid.range_frobenius_subset_range_toBMaxPlus`: rationalized comparison
+  ring homomorphism from $`B_{\mathrm{cris}}^+` to $`B^+_{\max}`, Frobenius compatibility, and
+  $`\varphi(B^+_{\max}) \subseteq \iota(B_{\mathrm{cris}}^+)`.
 
 ## References
 
-* J.-M. Fontaine, *Le corps des périodes p-adiques*, Astérisque **223** (1994), §§2.2–2.3.
-* P. Colmez, *Espaces de Banach de dimension finie*, J. Inst. Math. Jussieu **1** (2002), 331–439,
+* J.-M. Fontaine, _Le corps des périodes p-adiques_, Astérisque *223* (1994), §§2.2–2.3.
+* P. Colmez, _Espaces de Banach de dimension finie_, J. Inst. Math. Jussieu *1* (2002), 331–439,
   §§4–5.
 -/
 
@@ -79,7 +106,7 @@ local notation "W" => WittVector p S
 local notation "D" => periodPDEnvelope p (WittVector p S) (xi p ε)
 local notation "Dhat" => periodPDEnvelopeCompletion p (WittVector p S) (xi p ε)
 
-/-- In `W(S)[1/p]`, the divided power `ξ ^ n / n!` equals `(p ^ n / n!) * (ξ / p) ^ n`. -/
+/-- In $`W(S)[1/p]`, the divided power $`\xi^n / n!` equals $`(p^n / n!) \cdot (\xi / p)^n`. -/
 theorem coe_dp_eq_dpow_mul_xiDivP_pow (n : ℕ) :
     (periodPDEnvelope.dp p W (xi p ε) n : Localization.Away (p : W)) =
       algebraMap ℤ_[p] (Localization.Away (p : W))
@@ -107,8 +134,8 @@ theorem coe_dp_eq_dpow_mul_xiDivP_pow (n : ℕ) :
     simpa only [map_mul, map_natCast, Subalgebra.coe_val, Subalgebra.coe_algebraMap] using h
   rw [hdp, ← mul_assoc, hmul, ← mul_pow, hxi]
 
-/-- Every divided-power generator `ξ ^ n / n!` lies in `AMaxPre p ε = W(S)[ξ/p]`, since
-`p ^ n / n! ∈ ℤ_[p]`. -/
+/-- Every divided-power generator $`\xi^n / n!` lies in
+$`\operatorname{AMaxPre}(p, \varepsilon) = W(S)[\xi/p]`, since $`p^n / n! \in \mathbb{Z}_p`. -/
 theorem periodPDEnvelope_le_aMaxPre : D ≤ AMaxPre p ε := by
   rw [periodPDEnvelope_le_iff]
   intro n
@@ -116,22 +143,22 @@ theorem periodPDEnvelope_le_aMaxPre : D ≤ AMaxPre p ε := by
     IsScalarTower.algebraMap_apply ℤ_[p] W (Localization.Away (p : W))]
   exact mul_mem (algebraMap_mem (AMaxPre p ε) _) (pow_mem (AMaxPre.xiDivP p ε).property n)
 
-/-- Canonical `W(S)`-algebra inclusion
-`periodPDEnvelope p (WittVector p S) (xi p ε) →ₐ[W(S)] AMaxPre p ε`. -/
+/-- Canonical $`W(S)`-algebra inclusion
+from {lean}`periodPDEnvelope p (WittVector p S) (xi p ε)` to {lean}`AMaxPre p ε`. -/
 noncomputable def toAMaxPre : D →ₐ[W] AMaxPre p ε :=
   Subalgebra.inclusion (periodPDEnvelope_le_aMaxPre p ε)
 
-/-- `toAMaxPre` commutes with the coercions into `W(S)[1/p]`. -/
+/-- {name}`toAMaxPre` commutes with the coercions into $`W(S)[1/p]`. -/
 @[simp]
 theorem coe_toAMaxPre (x : D) :
     ((toAMaxPre p ε x : AMaxPre p ε) : Localization.Away (p : W)) = x := by
   simp [toAMaxPre]
 
-/-- `toAMaxPre` is injective. -/
+/-- {name}`toAMaxPre` is injective. -/
 theorem toAMaxPre_injective : Function.Injective (toAMaxPre p ε) :=
   Subalgebra.inclusion_injective (periodPDEnvelope_le_aMaxPre p ε)
 
-/-- Explicit formula `toAMaxPre (ξ ^ n / n!) = (p ^ n / n!) * (ξ / p) ^ n`. -/
+/-- Explicit formula $`\operatorname{toAMaxPre}(\xi^n / n!) = (p^n / n!) \cdot (\xi / p)^n`. -/
 @[simp]
 theorem toAMaxPre_dp (n : ℕ) :
     toAMaxPre p ε (periodPDEnvelope.dp p W (xi p ε) n) =
@@ -143,7 +170,9 @@ theorem toAMaxPre_dp (n : ℕ) :
     ← IsScalarTower.algebraMap_apply ℤ_[p] W (Localization.Away (p : W))]
   exact coe_dp_eq_dpow_mul_xiDivP_pow p ε n
 
-/-- For every `y ∈ AMaxPre p ε`, `AMaxPre.frobenius p ε y` lies in `periodPDEnvelope`. -/
+/-- For every {lean}`y : AMaxPre p ε`, {lean}`AMaxPre.frobenius p ε y` lies in
+{name}`periodPDEnvelope`.
+-/
 theorem frobenius_mem_periodPDEnvelope (y : AMaxPre p ε) :
     ((AMaxPre.frobenius p ε y : AMaxPre p ε) : Localization.Away (p : W)) ∈ D := by
   have hxi : ((AMaxPre.frobenius p ε (AMaxPre.xiDivP p ε) : AMaxPre p ε) :
@@ -175,19 +204,20 @@ theorem frobenius_mem_periodPDEnvelope (y : AMaxPre p ε) :
   simpa only [T, Subalgebra.mem_mk, Subring.mem_toSubsemiring, Subring.mem_comap,
     Subalgebra.mem_toSubring, ← AMaxPre.coe_frobenius] using hy
 
-/-- Factorization of `AMaxPre.frobenius` through `toAMaxPre`, using
-`φ(ξ) ∈ p · periodPDEnvelope`. -/
+/-- Factorization of {name}`AMaxPre.frobenius` through {name}`toAMaxPre`, using
+$`\varphi(\xi) \in p \cdot \operatorname{periodPDEnvelope}`. -/
 noncomputable def frobeniusToACrisPre : AMaxPre p ε →+* D :=
   ((AMaxPre p ε).val.toRingHom.comp (AMaxPre.frobenius p ε)).codRestrict
     (D).toSubring (frobenius_mem_periodPDEnvelope p ε)
 
-/-- `toAMaxPre ∘ frobeniusToACrisPre = AMaxPre.frobenius`. -/
+/-- {lean}`(toAMaxPre p ε).toRingHom.comp (frobeniusToACrisPre p ε) = AMaxPre.frobenius p ε`. -/
 @[simp]
 theorem toAMaxPre_frobeniusToACrisPre (y : AMaxPre p ε) :
     toAMaxPre p ε (frobeniusToACrisPre p ε y) = AMaxPre.frobenius p ε y :=
   Subtype.ext (by simp [frobeniusToACrisPre])
 
-/-- `frobeniusToACrisPre ∘ toAMaxPre = periodPDEnvelope.wittFrobenius`. -/
+/-- {lean}`(frobeniusToACrisPre p ε).comp (toAMaxPre p ε).toRingHom` equals
+{lean}`periodPDEnvelope.wittFrobenius p S (xi p ε)`. -/
 @[simp]
 theorem frobeniusToACrisPre_toAMaxPre (x : D) :
     frobeniusToACrisPre p ε (toAMaxPre p ε x) = periodPDEnvelope.wittFrobenius p S (xi p ε) x := by
@@ -200,25 +230,27 @@ theorem frobeniusToACrisPre_toAMaxPre (x : D) :
     simp [WittVector.frobeniusEquiv_apply]
   exact RingHom.congr_fun h x
 
-/-- `toAMaxPre` intertwines `periodPDEnvelope.wittFrobenius` with `AMaxPre.frobenius`. -/
+/-- {name}`toAMaxPre` intertwines {name}`periodPDEnvelope.wittFrobenius` with
+{name}`AMaxPre.frobenius`. -/
 theorem frobenius_toAMaxPre (x : D) :
     AMaxPre.frobenius p ε (toAMaxPre p ε x) =
       toAMaxPre p ε (periodPDEnvelope.wittFrobenius p S (xi p ε) x) := by
   rw [← frobeniusToACrisPre_toAMaxPre, toAMaxPre_frobeniusToACrisPre]
 
-/-- Canonical `p`-adically completed `W(S)`-algebra comparison map
-`toAMax : periodPDEnvelopeCompletion p (WittVector p S) (xi p ε) →ₐ[W(S)] AMax p ε`. -/
+/-- Canonical {lean}`p`-adically completed $`W(S)`-algebra comparison map from
+{lean}`periodPDEnvelopeCompletion p (WittVector p S) (xi p ε)` to {lean}`AMax p ε`. -/
 noncomputable def toAMax : Dhat →ₐ[W] AMax p ε :=
   AdicCompletion.mapₐ (toAMaxPre p ε) Ideal.span_natCast_le_comap
 
-/-- `toAMax` agrees with `toAMaxPre` on the uncompleted envelope. -/
+/-- {name}`toAMax` agrees with {name}`toAMaxPre` on the uncompleted envelope. -/
 @[simp]
 theorem toAMax_of (x : D) :
     toAMax p ε (algebraMap D Dhat x) =
       algebraMap (AMaxPre p ε) (AMax p ε) (toAMaxPre p ε x) :=
   AdicCompletion.mapₐ_of (toAMaxPre p ε) Ideal.span_natCast_le_comap x
 
-/-- Explicit formula `toAMax (ξ ^ n / n!) = (p ^ n / n!) * (ξ / p) ^ n` in `A_max`. -/
+/-- Explicit formula $`\operatorname{toAMax}(\xi^n / n!) = (p^n / n!) \cdot (\xi / p)^n` in
+$`A_{\max}`. -/
 theorem toAMax_dp (n : ℕ) :
     toAMax p ε (algebraMap D Dhat (periodPDEnvelope.dp p W (xi p ε) n)) =
       algebraMap ℤ_[p] (AMax p ε) ((PadicInt.dividedPowers p).dpow n (p : ℤ_[p])) *
@@ -226,8 +258,8 @@ theorem toAMax_dp (n : ℕ) :
   rw [toAMax_of, toAMaxPre_dp, map_mul, map_pow, AMax.algebraMap_xiDivP,
     ← IsScalarTower.algebraMap_apply ℤ_[p] (AMaxPre p ε) (AMax p ε)]
 
-/-- Uniqueness of `toAMax` among ring homomorphisms extending `toAMaxPre` from the dense image of
-the uncompleted envelope. -/
+/-- Uniqueness of {name}`toAMax` among ring homomorphisms extending {name}`toAMaxPre` from the dense
+image of the uncompleted envelope. -/
 theorem toAMax_unique (g : Dhat →+* AMax p ε)
     (hg : ∀ x : D,
       g (algebraMap D Dhat x) = algebraMap (AMaxPre p ε) (AMax p ε) (toAMaxPre p ε x)) :
@@ -240,21 +272,22 @@ theorem toAMax_unique (g : Dhat →+* AMax p ε)
     (Submodule.fg_span_singleton _) (hle g) (hle (toAMax p ε).toRingHom)
     (RingHom.ext fun x ↦ by simp [hg])
 
-/-- Completed factorization `frobeniusToACris : AMax p ε →+* A_cris` of `AMax.frobenius`. -/
+/-- Completed factorization of {name}`AMax.frobenius`, as a ring homomorphism from {lean}`AMax p ε`
+to $`A_{\mathrm{cris}}`. -/
 noncomputable def frobeniusToACris : AMax p ε →+* Dhat :=
   AdicCompletion.liftOfComplete (J := Ideal.span {(p : Dhat)})
     ((algebraMap D Dhat).comp (frobeniusToACrisPre p ε))
     (Ideal.map_span_natCast _ p).le
 
-/-- `frobeniusToACris` agrees with `frobeniusToACrisPre` on `AMaxPre p ε`. -/
+/-- {name}`frobeniusToACris` agrees with {name}`frobeniusToACrisPre` on {lean}`AMaxPre p ε`. -/
 @[simp]
 theorem frobeniusToACris_of (y : AMaxPre p ε) :
     frobeniusToACris p ε (algebraMap (AMaxPre p ε) (AMax p ε) y) =
       algebraMap D Dhat (frobeniusToACrisPre p ε y) :=
   AdicCompletion.liftOfComplete_algebraMap _ _ y
 
-/-- Uniqueness of `frobeniusToACris` among ring homomorphisms extending `frobeniusToACrisPre` from
-`AMaxPre p ε`. -/
+/-- Uniqueness of {name}`frobeniusToACris` among ring homomorphisms extending
+{name}`frobeniusToACrisPre` from {lean}`AMaxPre p ε`. -/
 theorem frobeniusToACris_unique (g : AMax p ε →+* Dhat)
     (hg : ∀ y : AMaxPre p ε,
       g (algebraMap (AMaxPre p ε) (AMax p ε) y) =
@@ -265,7 +298,7 @@ theorem frobeniusToACris_unique (g : AMax p ε →+* Dhat)
     rw [IsScalarTower.algebraMap_apply W (AMaxPre p ε) (AMax p ε), hg, frobeniusToACris_of]
   · rw [← AMax.algebraMap_xiDivP, hg, frobeniusToACris_of]
 
-/-- `toAMax ∘ frobeniusToACris = AMax.frobenius`. -/
+/-- {lean}`(toAMax p ε).toRingHom.comp (frobeniusToACris p ε) = AMax.frobenius p ε`. -/
 @[simp]
 theorem toAMax_frobeniusToACris (y : AMax p ε) :
     toAMax p ε (frobeniusToACris p ε y) = AMax.frobenius p ε y := by
@@ -276,7 +309,8 @@ theorem toAMax_frobeniusToACris (y : AMax p ε) :
     · simp [← AMax.algebraMap_xiDivP]
   exact RingHom.congr_fun h y
 
-/-- `frobeniusToACris ∘ toAMax = periodPDEnvelopeCompletion.wittFrobenius`. -/
+/-- {lean}`(frobeniusToACris p ε).comp (toAMax p ε).toRingHom` equals
+{lean}`periodPDEnvelopeCompletion.wittFrobenius p S (xi p ε)`. -/
 @[simp]
 theorem frobeniusToACris_toAMax (x : Dhat) :
     frobeniusToACris p ε (toAMax p ε x) =
@@ -288,56 +322,59 @@ theorem frobeniusToACris_toAMax (x : Dhat) :
     simp
   exact RingHom.congr_fun h x
 
-/-- `toAMax` intertwines `periodPDEnvelopeCompletion.wittFrobenius` with `AMax.frobenius`. -/
+/-- {name}`toAMax` intertwines {name}`periodPDEnvelopeCompletion.wittFrobenius` with
+{name}`AMax.frobenius`. -/
 theorem frobenius_toAMax (x : Dhat) :
     AMax.frobenius p ε (toAMax p ε x) =
       toAMax p ε (periodPDEnvelopeCompletion.wittFrobenius p S (xi p ε) x) := by
   rw [← frobeniusToACris_toAMax, toAMax_frobeniusToACris]
 
-/-- The Frobenius-image inclusion `φ(A_max) ⊆ ι(A_cris)`. -/
+/-- The Frobenius-image inclusion $`\varphi(A_{\max}) \subseteq \iota(A_{\mathrm{cris}})`. -/
 theorem range_frobenius_subset_range_toAMax :
     Set.range (AMax.frobenius p ε) ⊆ Set.range (toAMax p ε) := by
   rintro _ ⟨y, rfl⟩
   exact ⟨frobeniusToACris p ε y, toAMax_frobeniusToACris p ε y⟩
 
-/-- Rationalized comparison map `B_cris⁺ = A_cris[1/p] →+* B⁺_max = A_max[1/p]`. -/
+/-- Rationalized comparison map (a ring homomorphism) from
+$`B_{\mathrm{cris}}^+ = A_{\mathrm{cris}}[1/p]` to $`B^+_{\max} = A_{\max}[1/p]`. -/
 noncomputable def toBMaxPlus : Localization.Away (p : Dhat) →+* BMaxPlus p ε :=
   Localization.awayNatCastMap p (toAMax p ε).toRingHom
 
-/-- `toBMaxPlus` extends `toAMax` along `algebraMap`. -/
+/-- {name}`toBMaxPlus` extends {name}`toAMax` along {name}`algebraMap`. -/
 @[simp]
 theorem toBMaxPlus_algebraMap (x : Dhat) :
     toBMaxPlus p ε (algebraMap Dhat (Localization.Away (p : Dhat)) x) =
       algebraMap (AMax p ε) (BMaxPlus p ε) (toAMax p ε x) :=
   Localization.awayNatCastMap_algebraMap p (toAMax p ε).toRingHom x
 
-/-- `toBMaxPlus` sends `1 / p` to `1 / p`. -/
+/-- {name}`toBMaxPlus` sends $`1 / p` to $`1 / p`. -/
 @[simp]
 theorem toBMaxPlus_invSelf :
     toBMaxPlus p ε (IsLocalization.Away.invSelf (S := Localization.Away (p : Dhat)) (p : Dhat)) =
       IsLocalization.Away.invSelf (p : AMax p ε) :=
   Localization.awayNatCastMap_invSelf p (toAMax p ε).toRingHom
 
-/-- Rationalized factorization `B⁺_max →+* B_cris⁺` of `BMaxPlus.frobenius`. -/
+/-- Rationalized factorization (a ring homomorphism from $`B^+_{\max}` to $`B_{\mathrm{cris}}^+`) of
+{name}`BMaxPlus.frobenius`. -/
 noncomputable def frobeniusToBCrisPlus :
     BMaxPlus p ε →+* Localization.Away (p : Dhat) :=
   Localization.awayNatCastMap p (frobeniusToACris p ε)
 
-/-- `frobeniusToBCrisPlus` extends `frobeniusToACris` along `algebraMap`. -/
+/-- {name}`frobeniusToBCrisPlus` extends {name}`frobeniusToACris` along {name}`algebraMap`. -/
 @[simp]
 theorem frobeniusToBCrisPlus_algebraMap (x : AMax p ε) :
     frobeniusToBCrisPlus p ε (algebraMap (AMax p ε) (BMaxPlus p ε) x) =
       algebraMap Dhat (Localization.Away (p : Dhat)) (frobeniusToACris p ε x) :=
   Localization.awayNatCastMap_algebraMap p (frobeniusToACris p ε) x
 
-/-- `frobeniusToBCrisPlus` sends `1 / p` to `1 / p`. -/
+/-- {name}`frobeniusToBCrisPlus` sends $`1 / p` to $`1 / p`. -/
 @[simp]
 theorem frobeniusToBCrisPlus_invSelf :
     frobeniusToBCrisPlus p ε (IsLocalization.Away.invSelf (S := BMaxPlus p ε) (p : AMax p ε)) =
       IsLocalization.Away.invSelf (p : Dhat) :=
   Localization.awayNatCastMap_invSelf p (frobeniusToACris p ε)
 
-/-- `toBMaxPlus ∘ frobeniusToBCrisPlus = BMaxPlus.frobenius`. -/
+/-- {lean}`(toBMaxPlus p ε).comp (frobeniusToBCrisPlus p ε) = BMaxPlus.frobenius p ε`. -/
 @[simp]
 theorem toBMaxPlus_frobeniusToBCrisPlus (y : BMaxPlus p ε) :
     toBMaxPlus p ε (frobeniusToBCrisPlus p ε y) = BMaxPlus.frobenius p ε y := by
@@ -347,8 +384,8 @@ theorem toBMaxPlus_frobeniusToBCrisPlus (y : BMaxPlus p ε) :
     simp
   exact RingHom.congr_fun h y
 
-/-- `frobeniusToBCrisPlus ∘ toBMaxPlus` equals the localized
-`periodPDEnvelopeCompletion.wittFrobenius`. -/
+/-- {lean}`(frobeniusToBCrisPlus p ε).comp (toBMaxPlus p ε)` equals the localized
+{name}`periodPDEnvelopeCompletion.wittFrobenius`. -/
 @[simp]
 theorem frobeniusToBCrisPlus_toBMaxPlus (x : Localization.Away (p : Dhat)) :
     frobeniusToBCrisPlus p ε (toBMaxPlus p ε x) =
@@ -360,8 +397,8 @@ theorem frobeniusToBCrisPlus_toBMaxPlus (x : Localization.Away (p : Dhat)) :
     simp [Localization.awayNatCastMap_algebraMap]
   exact RingHom.congr_fun h x
 
-/-- `toBMaxPlus` intertwines the localized `periodPDEnvelopeCompletion.wittFrobenius` with
-`BMaxPlus.frobenius`. -/
+/-- {name}`toBMaxPlus` intertwines the localized {name}`periodPDEnvelopeCompletion.wittFrobenius`
+with {name}`BMaxPlus.frobenius`. -/
 theorem frobenius_toBMaxPlus (x : Localization.Away (p : Dhat)) :
     BMaxPlus.frobenius p ε (toBMaxPlus p ε x) =
       toBMaxPlus p ε
@@ -369,7 +406,8 @@ theorem frobenius_toBMaxPlus (x : Localization.Away (p : Dhat)) :
           (periodPDEnvelopeCompletion.wittFrobenius p S (xi p ε)) x) := by
   rw [← frobeniusToBCrisPlus_toBMaxPlus, toBMaxPlus_frobeniusToBCrisPlus]
 
-/-- The rationalized Frobenius-image inclusion `φ(B⁺_max) ⊆ ι(B_cris⁺)`. -/
+/-- The rationalized Frobenius-image inclusion
+$`\varphi(B^+_{\max}) \subseteq \iota(B_{\mathrm{cris}}^+)`. -/
 theorem range_frobenius_subset_range_toBMaxPlus :
     Set.range (BMaxPlus.frobenius p ε) ⊆ Set.range (toBMaxPlus p ε) := by
   rintro _ ⟨y, rfl⟩

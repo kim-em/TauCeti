@@ -8,30 +8,41 @@ module
 public import TauCeti.RingTheory.AdicCompletion.AlgHom
 public import TauCeti.RingTheory.Perfectoid.BDeRham.Thickening
 public import TauCeti.RingTheory.Perfectoid.BDeRham.Valuation
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Functoriality of `BDeRhamPlus`
+# Functoriality of {name}`BDeRhamPlus`
 
-For `p`-adically complete commutative rings `R` and `S` in which `p` is not a unit, we define the
-functorial ring homomorphism `TauCeti.bDeRhamPlusMap p f : BDeRhamPlus R p →+* BDeRhamPlus S p`
-induced by `f : R →+* S` and establish its compatibility with the infinitesimal Fontaine
-thickenings, `toBDeRhamPlus`, and `fontaineThetaBDeRhamPlus`.
+For $`p`-adically complete commutative rings $`R` and $`S` in which $`p` is not a unit, we define
+the functorial ring homomorphism {forward}`TauCeti.bDeRhamPlusMap` $`p` $`f` from
+{name}`BDeRhamPlus` $`R` $`p` to {name}`BDeRhamPlus` $`S` $`p` induced by a ring homomorphism
+$`f` from $`R` to $`S` and establish its compatibility with the infinitesimal Fontaine
+thickenings, {forward_lean (ns := TauCeti)}`toBDeRhamPlus`, and
+{forward_lean (ns := TauCeti)}`fontaineThetaBDeRhamPlus`.
 
 ## Main definitions and results
 
-* `TauCeti.fontaineThickeningProj_evalₐ`: projecting from `BDeRhamPlus R p` to the `n`-th
-  Fontaine thickening (`n ≠ 0`) and then to `R[1/p]` recovers `fontaineThetaBDeRhamPlus R p`.
-* `TauCeti.bDeRhamPlusMap`, `TauCeti.evalₐ_bDeRhamPlusMap`, `TauCeti.bDeRhamPlusMap_toBDeRhamPlus`,
-  `TauCeti.bDeRhamPlusMap_id`, `TauCeti.bDeRhamPlusMap_comp`,
-  `TauCeti.fontaineThetaBDeRhamPlus_bDeRhamPlusMap`: functoriality of `BDeRhamPlus` and naturality
-  of `fontaineThetaBDeRhamPlus`.
+* {forward}`TauCeti.fontaineThickeningProj_evalₐ`: projecting from {name}`BDeRhamPlus` $`R` $`p` to
+  the $`n`-th Fontaine thickening ($`n \ne 0`) and then to $`R[1/p]` recovers
+  $`\operatorname{fontaineThetaBDeRhamPlus}(R, p)`.
+* {forward}`TauCeti.bDeRhamPlusMap`, {forward}`TauCeti.evalₐ_bDeRhamPlusMap`,
+  {forward}`TauCeti.bDeRhamPlusMap_toBDeRhamPlus`, {forward}`TauCeti.bDeRhamPlusMap_id`,
+  {forward}`TauCeti.bDeRhamPlusMap_comp`,
+  {forward}`TauCeti.fontaineThetaBDeRhamPlus_bDeRhamPlusMap`: functoriality of {name}`BDeRhamPlus`
+  and naturality of {forward_lean (ns := TauCeti)}`fontaineThetaBDeRhamPlus`.
 
 ## Provenance
 
-Adapted from `New.Period.actBdRPlus` in `src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean` of
-`grh-lean` (https://github.com/lsernau/grh-lean, commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC),
-generalized to Mathlib's native `BDeRhamPlus`.
+Adapted from the source's declaration New.Period.actBdRPlus in
+[src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean][DeRhamPeriods] of grh-lean
+(https://github.com/lsernau/grh-lean, commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), generalized to Mathlib's native {name}`BDeRhamPlus`.
+
+[DeRhamPeriods]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/DeRhamPeriods.lean
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
 -/
 
 public section
@@ -44,8 +55,8 @@ variable {R S : Type*} [CommRing R] [CommRing S] (p : ℕ) [Fact p.Prime]
   [Fact ¬IsUnit (p : R)] [IsAdicComplete (span {(p : R)}) R]
   [Fact ¬IsUnit (p : S)] [IsAdicComplete (span {(p : S)}) S]
 
-/-- Projecting an element of `BDeRhamPlus R p` to the `n`-th Fontaine thickening (`n ≠ 0`) and then
-to `R[1/p]` recovers `fontaineThetaBDeRhamPlus R p`. -/
+/-- Projecting an element of {lean}`BDeRhamPlus R p` to the {lean}`n`-th Fontaine thickening
+($`n \ne 0`) and then to $`R[1/p]` recovers {lean}`fontaineThetaBDeRhamPlus R p`. -/
 @[simp]
 theorem fontaineThickeningProj_evalₐ (n : ℕ) (hn : n ≠ 0) (x : BDeRhamPlus R p) :
     fontaineThickeningProj R p n hn
@@ -69,8 +80,8 @@ theorem fontaineThickeningProj_evalₐ (n : ℕ) (hn : n ≠ 0) (x : BDeRhamPlus
   rw [RingHom.mem_ker, map_sub, fontaineThetaBDeRhamPlus_of, sub_eq_zero] at hker
   rw [← hy, fontaineThickeningProj_mk, hker]
 
-/-- The functorial ring homomorphism `BDeRhamPlus R p →+* BDeRhamPlus S p` induced by
-`f : R →+* S`. -/
+/-- The functorial ring homomorphism {lean}`BDeRhamPlus R p →+* BDeRhamPlus S p` induced by
+{lean}`f : R →+* S`. -/
 noncomputable def bDeRhamPlusMap (f : R →+* S) : BDeRhamPlus R p →+* BDeRhamPlus S p :=
   (AdicCompletion.mapₐ
     ({ Localization.awayNatCastMap p (WittVector.map (PreTilt.map p f)) with
@@ -102,14 +113,14 @@ theorem bDeRhamPlusMap_id :
   RingHom.ext fun x ↦ AdicCompletion.ext_evalₐ fun n ↦ by
     simp [evalₐ_bDeRhamPlusMap]
 
-/-- `bDeRhamPlusMap` respects composition of ring homomorphisms. -/
+/-- {name}`bDeRhamPlusMap` respects composition of ring homomorphisms. -/
 theorem bDeRhamPlusMap_comp {T : Type*} [CommRing T] [Fact ¬IsUnit (p : T)]
     [IsAdicComplete (span {(p : T)}) T] (g : S →+* T) (f : R →+* S) :
     bDeRhamPlusMap p (g.comp f) = (bDeRhamPlusMap p g).comp (bDeRhamPlusMap p f) :=
   RingHom.ext fun x ↦ AdicCompletion.ext_evalₐ fun n ↦ by
     simp [evalₐ_bDeRhamPlusMap, fontaineThickeningMap_comp]
 
-/-- `fontaineThetaBDeRhamPlus` is natural with respect to `bDeRhamPlusMap`. -/
+/-- {name}`fontaineThetaBDeRhamPlus` is natural with respect to {name}`bDeRhamPlusMap`. -/
 @[simp]
 theorem fontaineThetaBDeRhamPlus_bDeRhamPlusMap (f : R →+* S) (x : BDeRhamPlus R p) :
     fontaineThetaBDeRhamPlus S p (bDeRhamPlusMap p f x) =

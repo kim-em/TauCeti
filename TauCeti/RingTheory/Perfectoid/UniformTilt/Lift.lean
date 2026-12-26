@@ -10,62 +10,75 @@ public import TauCeti.RingTheory.Perfectoid.UniformTilt.Theta
 public import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Basic
 
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Continuous ring homomorphisms from Witt vectors into an untilt
 
-Let `B` be a nonzero complete Hausdorff uniform Tate ring in which `p` is topologically nilpotent,
-`B⁺ ⊆ B°` a ring of integral elements, `B♭ = uniformTilt p B` its tilt with integral tilt
-`B♭⁺ = plusSubring p h`, and `θ_B : W(B♭⁺) → B⁺` Fontaine's map. For a perfect ring `k` of
-characteristic `p`, the map `f ↦ θ_B ∘ W(f)` is a bijection from ring homomorphisms `k → B♭⁺` to
-ring homomorphisms `W(k) → B⁺` (`wittVectorHomEquiv`). It is `PreTilt.wittVectorHomEquiv`
-transported along `B♭⁺ ≃+* PreTilt B⁺ p`. It sends Teichmüller representatives to sharps,
-`θ_B (W(f) [x]) = f(x)♯`, and it is natural in `k` and in `B`.
+Let $`B` be a nonzero complete Hausdorff uniform Tate ring in which $`p` is topologically nilpotent,
+$`B^+ \subseteq B^\circ` a ring of integral elements, $`B^\flat = \operatorname{uniformTilt}(p, B)`
+its tilt with integral tilt $`B^{\flat+} = \operatorname{plusSubring}(p, h)`, and
+$`\theta_B : W(B^{\flat+}) \to B^+` Fontaine's map. For a perfect ring $`k` of characteristic $`p`,
+the map $`f \mapsto \theta_B \circ W(f)` is a bijection from ring homomorphisms $`k \to B^{\flat+}`
+to ring homomorphisms $`W(k) \to B^+`
+({forward (full := TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv)}`wittVectorHomEquiv`). It is
+{name}`PreTilt.wittVectorHomEquiv` transported along
+$`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`. It sends Teichmüller representatives to
+sharps, $`\theta_B(W(f)([x])) = f(x)^\sharp`, and it is natural in $`k` and in $`B`.
 
-Fix `ϖ ∈ k`, give `k` its `ϖ`-adic topology and `W(k)` its `(p, [ϖ])`-adic topology. Then the
-bijection restricts to a bijection between the continuous `f : k → B♭⁺` for which `f ϖ` is a unit
-of `B♭` and the continuous `g : W(k) → B⁺` for which `g [ϖ]` is a unit of `B`
-(`continuousWittVectorHomEquiv`). Both conditions say that the image of `ϖ` is a pseudouniformiser,
-of `B♭` on one side and, through `g [ϖ] = (f ϖ)♯`, of `B` on the other, and units and topological
+Fix $`\varpi \in k`, give $`k` its $`\varpi`-adic topology and $`W(k)` its $`(p, [\varpi])`-adic
+topology. Then the bijection restricts to a bijection between the continuous $`f : k \to B^{\flat+}`
+for which $`f \varpi` is a unit of $`B^\flat` and the continuous $`g : W(k) \to B^+` for which
+$`g [\varpi]` is a unit of $`B`
+({forward (full := TauCeti.Perfectoid.uniformTilt.continuousWittVectorHomEquiv)}`continuousWittVectorHomEquiv`).
+Both conditions say that the image of $`\varpi` is a pseudouniformiser, of $`B^\flat` on one side
+and, through $`g([\varpi]) = f(\varpi)^\sharp`, of $`B` on the other, and units and topological
 nilpotence in the tilt are detected on zeroth coordinates. The unit conditions are tested in the
-Tate rings `B♭` and `B`, not in their integral subrings.
+Tate rings $`B^\flat` and $`B`, not in their integral subrings.
 
-For `k = O_F`, the valuation ring of a perfectoid field `F` of characteristic `p` with
-pseudouniformiser `ϖ`, these are the two descriptions of a point of `D([ϖ])` in
-`Spa(W(O_F), W(O_F))` with values in an untilt: by its tilted map `O_F → B♭⁺`, or by the map
-`θ_B ∘ W(f)` on Witt vectors. When moreover `p` is invertible in `B`, the point lies in the period
-domain `D(p) ∩ D([ϖ])`.
+For $`k = O_F`, the valuation ring of a perfectoid field $`F` of characteristic $`p` with
+pseudouniformiser $`\varpi`, these are the two descriptions of a point of $`D([\varpi])` in
+$`\operatorname{Spa}(W(O_F), W(O_F))` with values in an untilt: by its tilted map
+$`O_F \to B^{\flat+}`, or by the map $`\theta_B \circ W(f)` on Witt vectors. When moreover $`p` is
+invertible in $`B`, the point lies in the period domain $`D(p) \cap D([\varpi])`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv p h k`: the bijection
-  `(k →+* B♭⁺) ≃ (W(k) →+* B⁺)`, `f ↦ θ_B ∘ W(f)`.
-* `TauCeti.Perfectoid.uniformTilt.continuousWittVectorHomEquiv`: its restriction to continuous
-  maps sending `ϖ`, respectively `[ϖ]`, to a unit of `B♭`, respectively `B`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv` applied to $`p`, $`h` and $`k`: the
+  bijection between ring homomorphisms $`k \to B^{\flat+}` and ring homomorphisms $`W(k) \to B^+`,
+  $`f \mapsto \theta_B \circ W(f)`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.continuousWittVectorHomEquiv`: its restriction to
+  continuous maps sending $`\varpi`, respectively $`[\varpi]`, to a unit of $`B^\flat`, respectively
+  $`B`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_apply_teichmuller`,
-  `TauCeti.Perfectoid.uniformTilt.plusSharp_wittVectorHomEquiv_symm_apply`: `[x] ↦ f(x)♯`, and the
-  inverse sends `g` to the map whose values have sharp `g [x]`.
-* `TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_comp_map`,
-  `TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_map_comp`: naturality in `k` and in `B`.
-* `TauCeti.Perfectoid.uniformTilt.continuous_iff_isTopologicallyNilpotent_teichmuller`: a ring
-  homomorphism `W(k) → B⁺` is continuous exactly when it sends `[ϖ]` to a topologically nilpotent
-  element.
-* `TauCeti.Perfectoid.uniformTilt.continuous_iff_isTopologicallyNilpotent`: a ring homomorphism
-  `f : k → B♭⁺` with `f ϖ` a unit of `B♭` is continuous exactly when `f ϖ` is topologically
-  nilpotent.
-* `TauCeti.Perfectoid.uniformTilt.continuous_wittVectorHomEquiv_and_isUnit_iff`: the two
-  continuity and unit conditions correspond under `wittVectorHomEquiv`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_apply_teichmuller`,
+  {forward}`TauCeti.Perfectoid.uniformTilt.plusSharp_wittVectorHomEquiv_symm_apply`:
+  $`[x] \mapsto f(x)^\sharp`, and the inverse sends $`g` to the map whose values have sharp
+  $`g([x])`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_comp_map`,
+  {forward}`TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv_map_comp`: naturality in $`k` and in
+  $`B`.
+* {forward}`TauCeti.Perfectoid.uniformTilt.continuous_iff_isTopologicallyNilpotent_teichmuller`: a
+  ring homomorphism $`W(k) \to B^+` is continuous exactly when it sends $`[\varpi]` to a
+  topologically nilpotent element.
+* {forward}`TauCeti.Perfectoid.uniformTilt.continuous_iff_isTopologicallyNilpotent`: a ring
+  homomorphism $`f : k \to B^{\flat+}` with $`f \varpi` a unit of $`B^\flat` is continuous exactly
+  when $`f \varpi` is topologically nilpotent.
+* {forward}`TauCeti.Perfectoid.uniformTilt.continuous_wittVectorHomEquiv_and_isUnit_iff`: the two
+  continuity and unit conditions correspond under
+  {forward (full := TauCeti.Perfectoid.uniformTilt.wittVectorHomEquiv)}`wittVectorHomEquiv`.
 
 ## References
 
-* L. Fargues, P. Scholze, *Geometrization of the local Langlands correspondence*, Proposition
+* L. Fargues, P. Scholze, _Geometrization of the local Langlands correspondence_, Proposition
   II.1.2 and its proof.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.2.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*, in
-  *Perfectoid Spaces: Lectures from the 2017 Arizona Winter School*, Lemma 2.7.1.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.2.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_, in
+  _Perfectoid Spaces: Lectures from the 2017 Arizona Winter School_, Lemma 2.7.1.
 -/
 
 public section
@@ -83,8 +96,9 @@ variable {p : ℕ} {B : Type*} [CommRing B] [Fact p.Prime] [UniformSpace B]
 
 local notation "𝕎" => WittVector p
 
-/-- `θ_B ∘ W(f)` is the image of `f`, composed with `B♭⁺ ≃+* PreTilt B⁺ p`, under the universal
-property of Mathlib's tilt. -/
+/-- $`\theta_B \circ W(f)` is the image of {lean}`f`, composed with
+$`B^{\flat+} \simeq_{+*} \operatorname{PreTilt}(B^+, p)`, under the universal property of Mathlib's
+tilt. -/
 private theorem theta_comp_map [Fact (¬IsUnit (p : Bplus))]
     [IsAdicComplete (Ideal.span {(p : Bplus)}) Bplus] (f : k →+* plusSubring p h) :
     PreTilt.wittVectorHomEquiv p k Bplus ((plusEquivPreTilt p h).toRingHom.comp f) =
@@ -93,10 +107,11 @@ private theorem theta_comp_map [Fact (¬IsUnit (p : Bplus))]
     simp [WittVector.map_teichmuller, WittVector.fontaineTheta_teichmuller]
 
 variable (p k) in
-/-- **Ring homomorphisms from `W(k)` into an untilt.** For a perfect ring `k` of characteristic `p`,
-ring homomorphisms `f : k →+* B♭⁺` into the integral tilt correspond to ring homomorphisms
-`W(k) →+* B⁺` by `f ↦ θ_B ∘ W(f)` (`wittVectorHomEquiv_apply`). The inverse sends `g` to the map
-whose values have sharp `g [x]` (`plusSharp_wittVectorHomEquiv_symm_apply`). -/
+/-- *Ring homomorphisms from $`W(k)` into an untilt.* For a perfect ring {lean}`k` of characteristic
+{lean}`p`, ring homomorphisms $`f : k \to B^{\flat+}` into the integral tilt correspond to ring
+homomorphisms $`W(k) \to B^+` by $`f \mapsto \theta_B \circ W(f)`
+({forward}`wittVectorHomEquiv_apply`). The inverse sends $`g` to the map whose values have sharp
+$`g([x])` ({forward}`plusSharp_wittVectorHomEquiv_symm_apply`). -/
 noncomputable def wittVectorHomEquiv : (k →+* plusSubring p h) ≃ (𝕎 k →+* Bplus) :=
   have : Fact (¬IsUnit (p : Bplus)) :=
     ⟨h.not_isUnit_natCast_of_isTopologicallyNilpotent p hpn.out⟩
@@ -108,7 +123,7 @@ noncomputable def wittVectorHomEquiv : (k →+* plusSubring p h) ≃ (𝕎 k →
       (k →+* plusSubring p h) ≃ (k →+* PreTilt Bplus p)).trans
     (PreTilt.wittVectorHomEquiv p k Bplus)
 
-/-- `wittVectorHomEquiv` is `f ↦ θ_B ∘ W(f)`. -/
+/-- {name}`wittVectorHomEquiv` is $`f \mapsto \theta_B \circ W(f)`. -/
 @[simp]
 theorem wittVectorHomEquiv_apply (f : k →+* plusSubring p h) :
     wittVectorHomEquiv p h k f = (theta p h).comp (WittVector.map f) :=
@@ -117,14 +132,14 @@ theorem wittVectorHomEquiv_apply (f : k →+* plusSubring p h) :
   have := h.isAdicComplete_span_natCast p hpn.out
   theta_comp_map h f
 
-/-- **`θ_B (W(f) [x]) = f(x)♯`**: the ring homomorphism attached to `f` sends the Teichmüller
-representative of `x` to the sharp of `f x`. -/
+/-- *$`\theta_B(W(f)([x])) = f(x)^\sharp`*: the ring homomorphism attached to {lean}`f` sends the
+Teichmüller representative of {lean}`x` to the sharp of {lean}`f x`. -/
 theorem wittVectorHomEquiv_apply_teichmuller (f : k →+* plusSubring p h) (x : k) :
     wittVectorHomEquiv p h k f (teichmuller p x) = plusSharp p h (f x) := by
   simp [WittVector.map_teichmuller]
 
-/-- The inverse of `wittVectorHomEquiv` sends `g : W(k) →+* B⁺` to the map `k →+* B♭⁺` whose value
-at `x` has sharp `g [x]`. -/
+/-- The inverse of {name}`wittVectorHomEquiv` sends $`g : W(k) \to B^+` to the map
+$`k \to B^{\flat+}` whose value at {lean}`x` has sharp $`g([x])`. -/
 @[simp]
 theorem plusSharp_wittVectorHomEquiv_symm_apply (g : 𝕎 k →+* Bplus) (x : k) :
     plusSharp p h ((wittVectorHomEquiv p h k).symm g x) = g (teichmuller p x) := by
@@ -133,8 +148,8 @@ theorem plusSharp_wittVectorHomEquiv_symm_apply (g : 𝕎 k →+* Bplus) (x : k)
   have := h.isAdicComplete_span_natCast p hpn.out
   simp [wittVectorHomEquiv]
 
-/-- **Naturality in `k`**: precomposing with a ring homomorphism `φ : k' →+* k` of perfect rings
-corresponds to precomposing with `W(φ)`. -/
+/-- *Naturality in {lean}`k`*: precomposing with a ring homomorphism {lean}`φ : k' →+* k` of perfect
+rings corresponds to precomposing with $`W(\varphi)`. -/
 theorem wittVectorHomEquiv_comp_map {k' : Type*} [CommRing k'] [CharP k' p] [PerfectRing k' p]
     (f : k →+* plusSubring p h) (φ : k' →+* k) :
     wittVectorHomEquiv p h k' (f.comp φ) =
@@ -142,8 +157,9 @@ theorem wittVectorHomEquiv_comp_map {k' : Type*} [CommRing k'] [CharP k' p] [Per
   have := h.isAdicComplete_span_natCast p hpn.out
   WittVector.ringHom_ext_teichmuller fun x ↦ by simp [WittVector.map_teichmuller]
 
-/-- **Naturality in `B`**: for a continuous ring homomorphism `g : B → C` carrying `B⁺` into `C⁺`,
-composing with the tilt `g♭ : B♭⁺ → C♭⁺` corresponds to composing with `g : B⁺ → C⁺`. -/
+/-- *Naturality in {lean}`B`*: for a continuous ring homomorphism $`g : B \to C` carrying $`B^+`
+into $`C^+`, composing with the tilt $`g^\flat : B^{\flat+} \to C^{\flat+}` corresponds to composing
+with $`g : B^+ \to C^+`. -/
 theorem wittVectorHomEquiv_map_comp {C : Type*} [CommRing C] [UniformSpace C]
     [IsUniformAddGroup C] [IsTopologicalRing C] [IsTateRing C] [CompleteSpace C] [T2Space C]
     [IsUniform C] [Fact (IsTopologicallyNilpotent (p : C))] [Nontrivial C]
@@ -160,9 +176,10 @@ theorem wittVectorHomEquiv_map_comp {C : Type*} [CommRing C] [UniformSpace C]
 omit [IsUniformAddGroup B] [CompleteSpace B] [T2Space B] [Nontrivial B] [CharP k p]
   [PerfectRing k p] in
 include h in
-/-- **Continuity on Witt vectors.** If `W(k)` carries its `(p, [ϖ])`-adic topology, a ring
-homomorphism `g : W(k) →+* B⁺` is continuous exactly when `g [ϖ]` is topologically nilpotent in
-`B`. The condition on `p` is automatic, as `p` is topologically nilpotent in `B`. -/
+/-- *Continuity on Witt vectors.* If $`W(k)` carries its $`(p, [\varpi])`-adic topology, a ring
+homomorphism $`g : W(k) \to B^+` is continuous exactly when $`g [\varpi]` is topologically nilpotent
+in {lean}`B`. The condition on {lean}`p` is automatic, as {lean}`p` is topologically nilpotent in
+{lean}`B`. -/
 theorem continuous_iff_isTopologicallyNilpotent_teichmuller [TopologicalSpace (𝕎 k)] {ϖ : k}
     (hW : IsAdic (Ideal.span {(p : 𝕎 k), teichmuller p ϖ})) (g : 𝕎 k →+* Bplus) :
     Continuous g ↔ IsTopologicallyNilpotent (g (teichmuller p ϖ) : B) := by
@@ -180,9 +197,9 @@ theorem continuous_iff_isTopologicallyNilpotent_teichmuller [TopologicalSpace (�
   simp [Set.insert_subset_iff, hnil, hpn.out]
 
 omit [Nontrivial B] [CharP k p] [PerfectRing k p] in
-/-- **Continuity on the perfect ring.** If `k` carries its `ϖ`-adic topology, a ring homomorphism
-`f : k →+* B♭⁺` such that `f ϖ` is a unit of `B♭` is continuous exactly when `f ϖ` is
-topologically nilpotent. -/
+/-- *Continuity on the perfect ring.* If {lean}`k` carries its {lean}`ϖ`-adic topology, a ring
+homomorphism $`f : k \to B^{\flat+}` such that {lean}`f ϖ` is a unit of $`B^\flat` is continuous
+exactly when {lean}`f ϖ` is topologically nilpotent. -/
 theorem continuous_iff_isTopologicallyNilpotent [TopologicalSpace k] {ϖ : k}
     (hk : IsAdic (Ideal.span {ϖ})) (f : k →+* plusSubring p h)
     (hu : IsUnit (f ϖ : uniformTilt p B)) :
@@ -199,9 +216,10 @@ theorem continuous_iff_isTopologicallyNilpotent [TopologicalSpace k] {ϖ : k}
 
 variable [TopologicalSpace k] [TopologicalSpace (WittVector p k)] {ϖ : k}
 
-/-- **The continuity and unit conditions correspond.** With the `ϖ`-adic topology on `k` and the
-`(p, [ϖ])`-adic topology on `W(k)`, a ring homomorphism `f : k →+* B♭⁺` is continuous with `f ϖ` a
-unit of `B♭` exactly when `θ_B ∘ W(f)` is continuous with value at `[ϖ]` a unit of `B`. -/
+/-- *The continuity and unit conditions correspond.* With the {lean}`ϖ`-adic topology on {lean}`k`
+and the $`(p, [\varpi])`-adic topology on $`W(k)`, a ring homomorphism $`f : k \to B^{\flat+}` is
+continuous with {lean}`f ϖ` a unit of $`B^\flat` exactly when $`\theta_B \circ W(f)` is continuous
+with value at $`[\varpi]` a unit of {lean}`B`. -/
 theorem continuous_wittVectorHomEquiv_and_isUnit_iff (hk : IsAdic (Ideal.span {ϖ}))
     (hW : IsAdic (Ideal.span {(p : 𝕎 k), teichmuller p ϖ})) (f : k →+* plusSubring p h) :
     (Continuous (wittVectorHomEquiv p h k f) ∧
@@ -213,10 +231,10 @@ theorem continuous_wittVectorHomEquiv_and_isUnit_iff (hk : IsAdic (Ideal.span {�
   exact ⟨fun ⟨hnil, hu⟩ ↦ ⟨(continuous_iff_isTopologicallyNilpotent h hk f hu).mpr hnil, hu⟩,
     fun ⟨hf, hu⟩ ↦ ⟨(continuous_iff_isTopologicallyNilpotent h hk f hu).mp hf, hu⟩⟩
 
-/-- **The bounded Witt–`θ` correspondence.** With the `ϖ`-adic topology on `k` and the
-`(p, [ϖ])`-adic topology on `W(k)`, `f ↦ θ_B ∘ W(f)` is a bijection from continuous ring
-homomorphisms `f : k →+* B♭⁺` with `f ϖ` a unit of `B♭` to continuous ring homomorphisms
-`g : W(k) →+* B⁺` with `g [ϖ]` a unit of `B`. -/
+/-- *The bounded Witt–$`\theta` correspondence.* With the {lean}`ϖ`-adic topology on {lean}`k` and
+the $`(p, [\varpi])`-adic topology on $`W(k)`, $`f \mapsto \theta_B \circ W(f)` is a bijection from
+continuous ring homomorphisms $`f : k \to B^{\flat+}` with $`f \varpi` a unit of $`B^\flat` to
+continuous ring homomorphisms $`g : W(k) \to B^+` with $`g [\varpi]` a unit of {lean}`B`. -/
 noncomputable def continuousWittVectorHomEquiv (hk : IsAdic (Ideal.span {ϖ}))
     (hW : IsAdic (Ideal.span {(p : 𝕎 k), teichmuller p ϖ})) :
     {f : k →+* plusSubring p h // Continuous f ∧ IsUnit (f ϖ : uniformTilt p B)} ≃
@@ -224,7 +242,7 @@ noncomputable def continuousWittVectorHomEquiv (hk : IsAdic (Ideal.span {ϖ}))
   (wittVectorHomEquiv p h k).subtypeEquiv fun f ↦
     (continuous_wittVectorHomEquiv_and_isUnit_iff h hk hW f).symm
 
-/-- `continuousWittVectorHomEquiv` is `wittVectorHomEquiv` on underlying maps. -/
+/-- {name}`continuousWittVectorHomEquiv` is {name}`wittVectorHomEquiv` on underlying maps. -/
 @[simp]
 theorem coe_continuousWittVectorHomEquiv_apply (hk : IsAdic (Ideal.span {ϖ}))
     (hW : IsAdic (Ideal.span {(p : 𝕎 k), teichmuller p ϖ}))
@@ -232,8 +250,8 @@ theorem coe_continuousWittVectorHomEquiv_apply (hk : IsAdic (Ideal.span {ϖ}))
     (continuousWittVectorHomEquiv h hk hW f : 𝕎 k →+* Bplus) = wittVectorHomEquiv p h k f :=
   (rfl)
 
-/-- The inverse of `continuousWittVectorHomEquiv` is the inverse of `wittVectorHomEquiv` on
-underlying maps. -/
+/-- The inverse of {name}`continuousWittVectorHomEquiv` is the inverse of {name}`wittVectorHomEquiv`
+on underlying maps. -/
 @[simp]
 theorem coe_continuousWittVectorHomEquiv_symm_apply (hk : IsAdic (Ideal.span {ϖ}))
     (hW : IsAdic (Ideal.span {(p : 𝕎 k), teichmuller p ϖ}))

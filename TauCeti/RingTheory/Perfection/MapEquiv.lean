@@ -6,23 +6,27 @@ Authors: The Tau Ceti contributors
 module
 
 public import Mathlib.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfection of a ring isomorphism
 
-A ring isomorphism `e : R ≃+* S` of semirings of characteristic `p` induces a ring isomorphism
-`Perfection R p ≃+* Perfection S p`, acting on coordinates by `e`, with inverse induced by
-`e.symm`. It upgrades Mathlib's `Perfection.map` to ring isomorphisms.
+A ring isomorphism $`e : R \simeq_{+*} S` of semirings of characteristic $`p` induces a ring
+isomorphism $`\operatorname{Perfection}(R, p) \simeq_{+*} \operatorname{Perfection}(S, p)`, acting
+on coordinates by $`e`, with inverse induced by {name}`RingEquiv.symm` of $`e`. It upgrades
+Mathlib's {name}`Perfection.map` to ring isomorphisms.
 
 ## Main definitions
 
-* `Perfection.mapEquiv`: the ring isomorphism of perfections induced by a ring isomorphism.
+* {forward}`Perfection.mapEquiv`: the ring isomorphism of perfections induced by a ring isomorphism.
 
 ## Main results
 
-* `Perfection.mapEquiv_quotQuotEquivQuotSup_map_quotientMap`: on perfections, reducing
-  `R ⧸ I` modulo the image of `J` and then identifying `(R ⧸ J) ⧸ I` with `R ⧸ (J ⊔ I)` is
-  reduction from `R ⧸ I` to `R ⧸ (J ⊔ I)`.
+* {forward}`Perfection.mapEquiv_quotQuotEquivQuotSup_map_quotientMap`: on perfections, reducing
+  $`R / I` modulo the image of $`J` and then identifying $`(R / J) / I` with $`R / (J \sqcup I)` is
+  reduction from $`R / I` to $`R / (J \sqcup I)`.
 -/
 
 public section
@@ -32,8 +36,8 @@ namespace Perfection
 variable (p : ℕ) [Fact p.Prime] {R S : Type*} [CommSemiring R] [CharP R p] [CommSemiring S]
   [CharP S p]
 
-/-- The ring isomorphism `Perfection R p ≃+* Perfection S p` induced by a ring isomorphism
-`e : R ≃+* S`, acting on coordinates by `e`. -/
+/-- The ring isomorphism {lean}`Perfection R p ≃+* Perfection S p` induced by a ring isomorphism
+{lean}`e : R ≃+* S`, acting on coordinates by {lean}`e`. -/
 def mapEquiv (e : R ≃+* S) : Perfection R p ≃+* Perfection S p where
   __ := map p (e : R →+* S)
   invFun := map p (e.symm : S →+* R)
@@ -55,8 +59,8 @@ theorem coeff_mapEquiv (e : R ≃+* S) (x : Perfection R p) (n : ℕ) :
     coeff S p n (mapEquiv p e x) = e (coeff R p n x) :=
   coeff_map p _ x n
 
-/-- On perfections, reducing `R ⧸ I` modulo the image of `J` and then identifying the double
-quotient with `R ⧸ (J ⊔ I)` is the reduction from `R ⧸ I` to `R ⧸ (J ⊔ I)`. -/
+/-- On perfections, reducing $`R / I` modulo the image of {lean}`J` and then identifying the double
+quotient with $`R / (J \sqcup I)` is the reduction from $`R / I` to $`R / (J \sqcup I)`. -/
 theorem mapEquiv_quotQuotEquivQuotSup_map_quotientMap {R : Type*} [CommRing R] (I J : Ideal R)
     [CharP (R ⧸ I) p] [CharP ((R ⧸ J) ⧸ I.map (Ideal.Quotient.mk J)) p] [CharP (R ⧸ (J ⊔ I)) p]
     (x : Perfection (R ⧸ I) p) :

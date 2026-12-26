@@ -13,42 +13,49 @@ import TauCeti.GroupTheory.Finiteness
 import TauCeti.RingTheory.Localization.FiniteFree
 import TauCeti.RingTheory.Localization.Ideal
 import TauCeti.RingTheory.NovikovSeries.LeadingTerm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Total rings of fractions of Novikov series
 
-Let `H` be a finitely generated abelian group, possibly with torsion, `N : H →+ ℝ` a period
-homomorphism, injective or not, and `R` a domain. Then `Nov(R, H, N)` need not be a domain, and
-this file studies its total ring of fractions `Q(Nov(R, H, N))`, the ring in which the torsion of
-a based Novikov complex takes its values.
+Let $`H` be a finitely generated abelian group, possibly with torsion, $`N`, an additive group
+homomorphism from $`H` to $`\mathbb{R}`, a period homomorphism, injective or not, and $`R` a domain.
+Then $`\operatorname{Nov}(R, H, N)` need not be a domain, and this file studies its total ring of
+fractions $`Q(\operatorname{Nov}(R, H, N))`, the ring in which the torsion of a based Novikov
+complex takes its values.
 
-The group `H` has a torsion-free subgroup `K` of finite index, and for each such `K` the ring
-`Nov(R, K, N|K)` is a domain (`TauCeti.NovikovSeries.isDomain_of_fg`), over which `Nov(R, H, N)`
-is free of rank `[H : K]` (`TauCeti.NovikovSeries.cosetBasis`). Every non-zero-divisor of
-`Nov(R, H, N)` divides its norm over `Nov(R, K, N|K)`, so `Q(Nov(R, H, N))` is the localization of
-`Nov(R, H, N)` at the nonzero series on `K`, a finite-dimensional algebra over the field of
-fractions of `Nov(R, K, N|K)` (`IsFractionRing.isLocalization_algebraMapSubmonoid_iff`, in
-`TauCeti.RingTheory.Localization.FiniteFree`). Hence `Q(Nov(R, H, N))` is an Artinian ring
-(`TauCeti.NovikovSeries.isArtinianRing_of_isFractionRing`), so it has finitely many maximal ideals,
-and once it is known to be reduced, Mathlib's `IsArtinianRing.equivPi` presents it as the product
-of its residue fields. When `R` has no additive torsion, for instance `R = ℤ`, these residue
-fields have characteristic zero (`TauCeti.NovikovSeries.charZero_quotient_of_isFractionRing`).
+The group $`H` has a torsion-free subgroup $`K` of finite index, and for each such $`K` the ring
+$`\operatorname{Nov}(R, K, N|_K)` is a domain ({name}`TauCeti.NovikovSeries.isDomain_of_fg`), over
+which $`\operatorname{Nov}(R, H, N)` is free of rank $`[H : K]`
+({name}`TauCeti.NovikovSeries.cosetBasis`). Every non-zero-divisor of $`\operatorname{Nov}(R, H, N)`
+divides its norm over $`\operatorname{Nov}(R, K, N|_K)`, so $`Q(\operatorname{Nov}(R, H, N))` is the
+localization of $`\operatorname{Nov}(R, H, N)` at the nonzero series on $`K`, a finite-dimensional
+algebra over the field of fractions of $`\operatorname{Nov}(R, K, N|_K)`
+({name}`IsFractionRing.isLocalization_algebraMapSubmonoid_iff`, in
+{module}`TauCeti.RingTheory.Localization.FiniteFree`). Hence $`Q(\operatorname{Nov}(R, H, N))` is an
+Artinian ring ({forward}`TauCeti.NovikovSeries.isArtinianRing_of_isFractionRing`), so it has
+finitely many maximal ideals, and once it is known to be reduced, Mathlib's
+{name}`IsArtinianRing.equivPi` presents it as the product of its residue fields. When $`R` has no
+additive torsion, for instance $`R = \mathbb{Z}`, these residue fields have characteristic zero
+({forward}`TauCeti.NovikovSeries.charZero_quotient_of_isFractionRing`).
 
 ## Main results
 
-* `TauCeti.NovikovSeries.exists_finiteIndex_isDomain`: a finitely generated abelian group has a
-  subgroup of finite index whose Novikov ring over a domain is a domain.
-* `TauCeti.NovikovSeries.isArtinianRing_of_isFractionRing`: the total ring of fractions of the
-  Novikov series over a domain on a finitely generated abelian group is Artinian.
-* `TauCeti.NovikovSeries.charZero_quotient_of_isFractionRing`: if the coefficients have no
+* {forward}`TauCeti.NovikovSeries.exists_finiteIndex_isDomain`: a finitely generated abelian group
+  has a subgroup of finite index whose Novikov ring over a domain is a domain.
+* {forward}`TauCeti.NovikovSeries.isArtinianRing_of_isFractionRing`: the total ring of fractions of
+  the Novikov series over a domain on a finitely generated abelian group is Artinian.
+* {forward}`TauCeti.NovikovSeries.charZero_quotient_of_isFractionRing`: if the coefficients have no
   additive torsion, every quotient of that total ring of fractions by a proper ideal has
   characteristic zero.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
-* V. Turaev, *Introduction to Combinatorial Torsions*, Birkhäuser 2001, Chapter I.
+* V. Turaev, _Introduction to Combinatorial Torsions_, Birkhäuser 2001, Chapter I.
 -/
 
 public section
@@ -61,8 +68,8 @@ namespace NovikovSeries
 
 variable {H : Type*} [AddCommGroup H]
 
-/-- A finitely generated abelian group `H` has a subgroup `K` of finite index such that, over a
-domain, the Novikov ring of `K` for the restricted period homomorphism is a domain. Any
+/-- A finitely generated abelian group {lean}`H` has a subgroup $`K` of finite index such that, over
+a domain, the Novikov ring of $`K` for the restricted period homomorphism is a domain. Any
 torsion-free subgroup of finite index will do. -/
 theorem exists_finiteIndex_isDomain {R : Type*} [CommRing R] [IsDomain R] [AddGroup.FG H]
     (N : H →+ ℝ) :
@@ -82,8 +89,9 @@ theorem exists_finiteIndex_isDomain {R : Type*} [CommRing R] [IsDomain R] [AddGr
   have := hinj.hasUniqueDiv _
   exact isDomain_of_fg _
 
-/-- If the coefficients have no additive torsion, for instance for `ℤ`, then every quotient of the
-total ring of fractions of the Novikov series by a proper ideal has characteristic zero. -/
+/-- If the coefficients have no additive torsion, for instance for $`\mathbb{Z}`, then every
+quotient of the total ring of fractions of the Novikov series by a proper ideal has characteristic
+zero. -/
 theorem charZero_quotient_of_isFractionRing (R : Type*) [CommRing R] [IsAddTorsionFree R]
     (N : H →+ ℝ) (T : Type*) [CommRing T] [Algebra (NovikovSeries R H N) T]
     [IsFractionRing (NovikovSeries R H N) T] {I : Ideal T} (hI : I ≠ ⊤) : CharZero (T ⧸ I) :=

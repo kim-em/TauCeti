@@ -7,25 +7,31 @@ module
 
 public import Mathlib.RingTheory.Polynomial.Bernstein
 import Mathlib.Tactic.LinearCombination
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Binomial moments and derivatives of Bernstein polynomials
 
-The Bernstein polynomials `bernsteinPolynomial R n ν = C(n, ν) X ^ ν (1 - X) ^ (n - ν)` satisfy
-`∑_{ν ≤ n} C(ν, k) • bernsteinPolynomial R n ν = C(n, k) • X ^ k` for every `k`. Mathlib has the
-cases `k = 0` (`bernsteinPolynomial.sum`), `k = 1` (`bernsteinPolynomial.sum_smul`) and, in the
-form `ν (ν - 1)`, `k = 2` (`bernsteinPolynomial.sum_mul_smul`).
+The Bernstein polynomials
+$`\operatorname{bernsteinPolynomial}(R, n, \nu) = C(n, \nu) X^{\nu} (1 - X)^{n - \nu}` satisfy
+$`\sum_{\nu \le n} C(\nu, k) \bullet \operatorname{bernsteinPolynomial}(R, n, \nu) = C(n, k) \bullet X^{k}`
+for every $`k`. Mathlib has the cases $`k = 0` ({name}`bernsteinPolynomial.sum`), $`k = 1`
+({name}`bernsteinPolynomial.sum_smul`) and, in the form $`\nu (\nu - 1)`, $`k = 2`
+({name}`bernsteinPolynomial.sum_mul_smul`).
 
-The derivative of a Bernstein sum `∑_{ν ≤ n+1} c ν • bernsteinPolynomial R (n + 1) ν` is
-`(n + 1) • ∑_{ν ≤ n} (c (ν + 1) - c ν) • bernsteinPolynomial R n ν`: differentiating lowers the
-degree by one and replaces the coefficients by their forward differences. Over `ℝ` the Bernstein
-basis is a partition of unity on `[0, 1]`, so this bounds the derivative of a Bernstein
-approximation by the largest difference quotient of the sampled function.
+The derivative of a Bernstein sum
+$`\sum_{\nu \le n+1} c(\nu) \bullet \operatorname{bernsteinPolynomial}(R, n + 1, \nu)` is
+$`(n + 1) \bullet \sum_{\nu \le n} (c(\nu + 1) - c(\nu)) \bullet \operatorname{bernsteinPolynomial}(R, n, \nu)`:
+differentiating lowers the degree by one and replaces the coefficients by their forward differences.
+Over $`\mathbb{R}` the Bernstein basis is a partition of unity on $`[0, 1]`, so this bounds the
+derivative of a Bernstein approximation by the largest difference quotient of the sampled function.
 
 ## Main statements
 
-* `bernsteinPolynomial.sum_choose_smul`: the identity above, over a commutative ring.
-* `bernsteinPolynomial.derivative_sum_smul`: the derivative of a Bernstein sum.
+* {forward}`bernsteinPolynomial.sum_choose_smul`: the identity above, over a commutative ring.
+* {forward}`bernsteinPolynomial.derivative_sum_smul`: the derivative of a Bernstein sum.
 -/
 
 public section
@@ -37,7 +43,8 @@ namespace bernsteinPolynomial
 variable (R : Type*) [CommRing R]
 
 /-- The binomial moments of the Bernstein polynomials:
-`∑_{ν ≤ n} C(ν, k) • bernsteinPolynomial R n ν = C(n, k) • X ^ k`. -/
+$`\sum_{\nu \le n} C(\nu, k) \bullet \operatorname{bernsteinPolynomial}(R, n, \nu) = C(n, k) \bullet X^{k}`.
+-/
 theorem sum_choose_smul (n k : ℕ) :
     ∑ ν ∈ range (n + 1), ν.choose k • bernsteinPolynomial R n ν = n.choose k • X ^ k := by
   rcases lt_or_ge n k with hnk | hkn
@@ -62,7 +69,8 @@ theorem sum_choose_smul (n k : ℕ) :
 
 /-- The derivative of a Bernstein sum is the Bernstein sum of one degree less of the forward
 differences of its coefficients, times the degree:
-`(∑_{ν ≤ n+1} c ν • bₙ₊₁,ν)' = (n + 1) • ∑_{ν ≤ n} (c (ν + 1) - c ν) • bₙ,ν`. -/
+$`(\sum_{\nu \le n+1} c \nu \cdot b_{n+1},\nu)' = (n + 1) \cdot \sum_{\nu \le n} (c (\nu + 1) - c \nu) \cdot b_n,\nu`.
+-/
 theorem derivative_sum_smul (n : ℕ) (c : ℕ → R) :
     derivative (∑ ν ∈ range (n + 2), c ν • bernsteinPolynomial R (n + 1) ν) =
       (n + 1) • ∑ ν ∈ range (n + 1), (c (ν + 1) - c ν) • bernsteinPolynomial R n ν := by

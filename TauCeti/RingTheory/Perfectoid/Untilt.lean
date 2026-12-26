@@ -10,58 +10,75 @@ public import TauCeti.Algebra.Ring.NonZeroDivisors
 public import TauCeti.RingTheory.AdicCompletion.Frobenius
 public import TauCeti.RingTheory.Jacobson.Associated
 public import TauCeti.RingTheory.Perfection
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Approximation and divisibility along the untilt map
 
-Let `p` be a prime and `A` a `(p)`-adically complete commutative ring in which `p` is not a unit,
-so Mathlib's tilt `PreTilt A p` and multiplicative untilt map `PreTilt.untilt : PreTilt A p →* A`
-are defined.
+Let $`p` be a prime and $`A` a $`(p)`-adically complete commutative ring in which $`p` is not a
+unit, so Mathlib's tilt $`\operatorname{PreTilt}(A, p)` and multiplicative untilt map
+{name}`PreTilt.untilt`, a monoid hom $`\operatorname{PreTilt}(A, p) \to A`, are defined.
 
-Under the hypotheses of Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge theory*, Lemmas 3.9 and
-3.10(ii) — `A` is `π`-adically complete with `π ^ p ∣ p` and surjective relative Frobenius
-`A ⧸ (π) → A ⧸ (π ^ p)` — every element of `A` agrees modulo `π p` with `f.untilt` for some
-`f : PreTilt A p`. In particular, a unit multiple of `π` lies in the image of `PreTilt.untilt` and
-therefore admits compatible `p`-power roots in `A`.
+Under the hypotheses of Bhatt–Morrow–Scholze, _Integral $`p`-adic Hodge theory_, Lemmas 3.9 and
+3.10(ii) — $`A` is $`\pi`-adically complete with $`\pi^p \mid p` and surjective relative Frobenius
+$`A / (\pi) \to A / (\pi^p)` — every element of $`A` agrees modulo $`\pi p` with
+{name}`PreTilt.untilt` of $`f` for some $`f \in \operatorname{PreTilt}(A, p)`. In particular, a unit
+multiple of $`\pi` lies in the image of {name}`PreTilt.untilt` and therefore admits compatible
+$`p`-power roots in $`A`.
 
-When `ϖ : PreTilt A p` has a nonzerodivisor untilt `ϖ.untilt ∈ A⁰`, `ϖ` is a nonzerodivisor of
-`PreTilt A p`. If moreover `ϖ.untilt ^ p ∣ p` and relative Frobenius
-`A ⧸ (ϖ.untilt) → A ⧸ (ϖ.untilt ^ p)` is injective, divisibility by `ϖ` in `PreTilt A p` is
-detected after untilting (`ϖ ∣ f ↔ ϖ.untilt ∣ f.untilt`). For integral perfectoid rings the
-same holds without the nonzerodivisor hypothesis, and the sharp map induces
-`PreTilt A p ⧸ (ϖ) ≃+* A ⧸ (ϖ.untilt)` (`TauCeti.RingTheory.Perfectoid.Integral.Tilt`).
+When $`\varpi \in \operatorname{PreTilt}(A, p)` has a nonzerodivisor untilt
+$`\operatorname{untilt}(\varpi) \in A^0`, $`\varpi` is a nonzerodivisor of
+$`\operatorname{PreTilt}(A, p)`. If moreover $`\operatorname{untilt}(\varpi)^p \mid p` and relative
+Frobenius $`A / (\operatorname{untilt}(\varpi)) \to A / (\operatorname{untilt}(\varpi)^p)` is
+injective, divisibility by $`\varpi` in $`\operatorname{PreTilt}(A, p)` is detected after untilting
+($`\varpi \mid f \iff \operatorname{untilt}(\varpi) \mid \operatorname{untilt}(f)`). For integral
+perfectoid rings the same holds without the nonzerodivisor hypothesis, and the sharp map induces
+$`\operatorname{PreTilt}(A, p) / (\varpi) \simeq_{+*} A / (\operatorname{untilt}(\varpi))`
+({module -checked}`TauCeti.RingTheory.Perfectoid.Integral.Tilt`).
 
 ## Main results
 
-* `PreTilt.untilt_equivPerfection_symm`, `PreTilt.teichmuller₀_equivPerfection`,
-  `PreTilt.untilt_zero`: compatibility of `PreTilt.untilt` and `Perfection.teichmuller₀` across
-  `PreTilt.equivPerfection`, and `(0 : PreTilt A p).untilt = 0`.
-* `PreTilt.untilt_add_sModEq`: `(x + y)♯` is congruent modulo `p ^ (n + 1)` to the `p ^ n`-th
-  power of the sum of the sharps of the `p ^ n`-th roots of `x` and `y`.
-* `PreTilt.isUnit_untilt_iff`: `x` is a unit exactly when `x.untilt` is.
-* `PreTilt.ofRoots f hf`: the tilt element whose `p ^ n`-th root untilts to `f n`, for a
-  compatible sequence `f (n + 1) ^ p = f n` in `A` (`PreTilt.untilt_iterate_ofRoots`). Every
-  tilt element is `ofRoots` of the untilts of its `p`-power roots
-  (`PreTilt.ofRoots_untilt_iterate`).
-* `PreTilt.untilt_surjective`: the untilt is onto when every element of `A` has a `p`-th root.
-* `PreTilt.coeff_eq_mk_untilt_iterate`, `PreTilt.untilt_iterate_frobeniusEquiv_symm_succ_pow`:
-  the `n`-th `ModP A p` coordinate of `x : PreTilt A p` is the reduction modulo `p` of
-  `untilt ((frobeniusEquiv.symm^[n]) x)`, whose `p`-th powers step along the root tower. Hence
-  `x` is determined by these untilts (`PreTilt.ext_untilt_iterate`).
-* `PreTilt.untilt_eq_one_of_geom_sum_eq_zero`: if `ζ = (ε ^ (1 / p))♯` satisfies
-  `∑_{j < p} ζ ^ j = 0`, then `ε♯ = 1`.
-* `PreTilt.mem_nonZeroDivisors_of_untilt`: `ϖ` is a nonzerodivisor of `PreTilt A p` whenever
-  `ϖ.untilt` is a nonzerodivisor of `A`.
-* `PreTilt.untilt_eq_zero_iff`, `PreTilt.untilt_ne_zero_iff`, `PreTilt.instIsDomain`: for reduced
-  `A`, `x.untilt = 0` if and only if `x = 0`, so `PreTilt A p` is a domain when `A` is.
-* `PreTilt.exists_mul_natCast_dvd_sub_untilt`, `PreTilt.exists_associated_untilt`: every element of
-  `A` is congruent modulo `π p` to an untilt, and `π` is associated to an untilt.
-* `PreTilt.dvd_iff_untilt_dvd`: `ϖ ∣ f` in `PreTilt A p` iff `ϖ.untilt ∣ f.untilt` in `A`.
+* {forward}`PreTilt.untilt_equivPerfection_symm`, {forward}`PreTilt.teichmuller₀_equivPerfection`,
+  {forward}`PreTilt.untilt_zero`: compatibility of {name}`PreTilt.untilt` and
+  {name}`Perfection.teichmuller₀` across {name}`PreTilt.equivPerfection`, and
+  $`\operatorname{untilt}(0) = 0`.
+* {forward}`PreTilt.untilt_add_sModEq`: $`(x + y)^\sharp` is congruent modulo $`p^{n + 1}` to the
+  $`p^n`-th power of the sum of the sharps of the $`p^n`-th roots of $`x` and $`y`.
+* {forward}`PreTilt.isUnit_untilt_iff`: $`x` is a unit exactly when {name}`PreTilt.untilt` of $`x`
+  is.
+* {forward}`PreTilt.ofRoots` applied to $`f` and its compatibility proof: the tilt element whose
+  $`p^n`-th root untilts to $`f(n)`, for a compatible sequence $`f (n + 1)^p = f n` in $`A`
+  ({forward}`PreTilt.untilt_iterate_ofRoots`). Every tilt
+  element is {forward (full := PreTilt.ofRoots)}`ofRoots` of the untilts of its $`p`-power roots
+  ({forward}`PreTilt.ofRoots_untilt_iterate`).
+* {forward}`PreTilt.untilt_surjective`: the untilt is onto when every element of $`A` has a $`p`-th
+  root.
+* {forward}`PreTilt.coeff_eq_mk_untilt_iterate`,
+  {forward}`PreTilt.untilt_iterate_frobeniusEquiv_symm_succ_pow`: the $`n`-th
+  $`\operatorname{ModP}(A, p)` coordinate of $`x \in \operatorname{PreTilt}(A, p)` is the reduction
+  modulo $`p` of $`\operatorname{untilt}\bigl((\operatorname{frobeniusEquiv}^{-1})^{[n]}(x)\bigr)`,
+  whose $`p`-th powers step along the root tower. Hence $`x` is determined by these untilts
+  ({forward}`PreTilt.ext_untilt_iterate`).
+* {forward}`PreTilt.untilt_eq_one_of_geom_sum_eq_zero`: if $`\zeta = (\varepsilon^{1/p})^\sharp`
+  satisfies $`\sum_{j < p} \zeta^j = 0`, then $`\varepsilon^\sharp = 1`.
+* {forward}`PreTilt.mem_nonZeroDivisors_of_untilt`: $`\varpi` is a nonzerodivisor of
+  $`\operatorname{PreTilt}(A, p)` whenever $`\operatorname{untilt}(\varpi)` is a nonzerodivisor of
+  $`A`.
+* {forward}`PreTilt.untilt_eq_zero_iff`, {forward}`PreTilt.untilt_ne_zero_iff`,
+  {forward}`PreTilt.instIsDomain`: for reduced $`A`, $`\operatorname{untilt}(x) = 0` if and only if
+  $`x = 0`, so $`\operatorname{PreTilt}(A, p)` is a domain when $`A` is.
+* {forward}`PreTilt.exists_mul_natCast_dvd_sub_untilt`, {forward}`PreTilt.exists_associated_untilt`:
+  every element of $`A` is congruent modulo $`\pi p` to an untilt, and $`\pi` is associated to an
+  untilt.
+* {forward}`PreTilt.dvd_iff_untilt_dvd`: $`\varpi \mid f` in $`\operatorname{PreTilt}(A, p)` iff
+  $`\operatorname{untilt}(\varpi) \mid \operatorname{untilt}(f)` in $`A`.
 
 ## References
 
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemmas 3.9 and 3.10.
-* P. Scholze, *Étale cohomology of diamonds*, Lemma 3.10 and Lemma 3.14.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemmas 3.9 and 3.10.
+* P. Scholze, _Étale cohomology of diamonds_, Lemma 3.10 and Lemma 3.14.
 -/
 
 public section
@@ -81,14 +98,14 @@ theorem untilt_zpow_eq_one (ε : (PreTilt A p)ˣ) (hε : (ε : PreTilt A p).unti
   rw [← Units.coe_map, map_zpow, h, one_zpow, Units.val_one]
 
 /-- A tilt element is a unit exactly when its untilt is: both are detected by the zeroth
-coordinate modulo `p`. -/
+coordinate modulo {lean}`p`. -/
 @[simp]
 theorem isUnit_untilt_iff {x : PreTilt A p} : IsUnit x.untilt ↔ IsUnit x :=
   ⟨fun h ↦ isUnit_of_map_unit (coeff 0) x (mk_untilt_eq_coeff_zero x ▸ h.map _),
     fun h ↦ h.map untilt⟩
 
-/-- The `n`-th coordinate of `x : PreTilt A p` is the reduction modulo `p` of the untilt of its
-`p ^ n`-th root `(frobeniusEquiv.symm^[n]) x`. -/
+/-- The {lean}`n`-th coordinate of {lean}`x : PreTilt A p` is the reduction modulo {lean}`p` of the
+untilt of its $`p^n`-th root {lean}`((frobeniusEquiv (PreTilt A p) p).symm^[n]) x`. -/
 theorem coeff_eq_mk_untilt_iterate (n : ℕ) (x : PreTilt A p) :
     coeff n x =
       Ideal.Quotient.mk (span {(p : A)})
@@ -97,28 +114,30 @@ theorem coeff_eq_mk_untilt_iterate (n : ℕ) (x : PreTilt A p) :
     simpa only [zero_add] using coeff_iterate_frobeniusEquiv_symm 0 n x
   exact h0.symm.trans (mk_untilt_eq_coeff_zero _).symm
 
-/-- A tilt element is determined by the untilts of its `p`-power roots. -/
+/-- A tilt element is determined by the untilts of its {lean}`p`-power roots. -/
 theorem ext_untilt_iterate {x y : PreTilt A p}
     (h : ∀ n, (((frobeniusEquiv (PreTilt A p) p).symm^[n]) x).untilt =
       (((frobeniusEquiv (PreTilt A p) p).symm^[n]) y).untilt) : x = y := by
   ext n
   rw [coeff_eq_mk_untilt_iterate, coeff_eq_mk_untilt_iterate, h]
 
-/-- Raising the untilt of `(frobeniusEquiv.symm^[n + 1]) x` to the `p`-th power recovers the untilt
-of `(frobeniusEquiv.symm^[n]) x`. -/
+/-- Raising the untilt of {lean}`((frobeniusEquiv (PreTilt A p) p).symm^[n + 1]) x` to the
+{lean}`p`-th power recovers the untilt of {lean}`((frobeniusEquiv (PreTilt A p) p).symm^[n]) x`. -/
 theorem untilt_iterate_frobeniusEquiv_symm_succ_pow (x : PreTilt A p) (n : ℕ) :
     untilt (((frobeniusEquiv (PreTilt A p) p).symm^[n + 1]) x) ^ p =
       untilt (((frobeniusEquiv (PreTilt A p) p).symm^[n]) x) := by
   rw [← map_pow, Function.iterate_succ_apply', frobeniusEquiv_symm_pow_p]
 
-/-- If `ζ = (ε ^ (1 / p))♯` satisfies `∑_{j < p} ζ ^ j = 0`, then `ε♯ = ζ ^ p = 1`. -/
+/-- If $`\zeta = (\varepsilon^{1/p})^\sharp` satisfies $`\sum_{j < p} \zeta^j = 0`, then
+$`\varepsilon^\sharp = \zeta^p = 1`. -/
 theorem untilt_eq_one_of_geom_sum_eq_zero {ε : PreTilt A p}
     (hε : ∑ j ∈ Finset.range p, ((frobeniusEquiv (PreTilt A p) p).symm ε).untilt ^ j = 0) :
     ε.untilt = 1 := by
   rw [← sub_eq_zero, ← untilt_iterate_frobeniusEquiv_symm_pow ε 1, pow_one,
     Function.iterate_one, ← mul_geom_sum, hε, mul_zero]
 
-/-- `PreTilt.untilt` on `equivPerfection.symm x` is `Perfection.teichmuller₀` on `x`. -/
+/-- {name}`PreTilt.untilt` on {lean}`equivPerfection.symm x` is {name}`Perfection.teichmuller₀` on
+{lean}`x`. -/
 @[simp]
 theorem untilt_equivPerfection_symm (x : Perfection (ModP A p) p) :
     (equivPerfection.symm x).untilt = Perfection.teichmuller₀ p (span {(p : A)}) x := by
@@ -128,21 +147,21 @@ theorem untilt_equivPerfection_symm (x : Perfection (ModP A p) p) :
   · rw [← coeff_equivPerfection_symm, coeff_eq_mk_untilt_iterate]
   · rw [untilt_iterate_frobeniusEquiv_symm_pow]
 
-/-- `Perfection.teichmuller₀` on `equivPerfection x` is `x.untilt`. -/
+/-- {name}`Perfection.teichmuller₀` on {lean}`equivPerfection x` is {lean}`x.untilt`. -/
 @[simp]
 theorem teichmuller₀_equivPerfection (x : PreTilt A p) :
     Perfection.teichmuller₀ p (span {(p : A)}) (equivPerfection x) = x.untilt := by
   symm
   simpa using untilt_equivPerfection_symm (equivPerfection x)
 
-/-- The untilt of `0 : PreTilt A p` is `0`. -/
+/-- The untilt of {lean}`0 : PreTilt A p` is $`0`. -/
 @[simp]
 theorem untilt_zero : (0 : PreTilt A p).untilt = 0 := by
   rw [← teichmuller₀_equivPerfection, map_zero, map_zero]
 
-/-- The sharp of a sum is congruent modulo `p ^ (n + 1)` to the `p ^ n`-th power of the sum of
-the sharps of the `p ^ n`-th roots of the summands: `(x + y)♯` is the `p`-adic limit of these
-powers. -/
+/-- The sharp of a sum is congruent modulo $`p^{n + 1}` to the $`p^n`-th power of the sum of the
+sharps of the $`p^n`-th roots of the summands: $`(x + y)^\sharp` is the {lean}`p`-adic limit of
+these powers. -/
 theorem untilt_add_sModEq (x y : PreTilt A p) (n : ℕ) :
     (x + y).untilt ≡ (((frobeniusEquiv (PreTilt A p) p).symm^[n] x).untilt +
       ((frobeniusEquiv (PreTilt A p) p).symm^[n] y).untilt) ^ p ^ n
@@ -156,14 +175,15 @@ theorem untilt_add_sModEq (x y : PreTilt A p) (n : ℕ) :
 section ofRoots
 
 omit [IsAdicComplete (span {(p : A)}) A] in
-/-- The tilt element whose `p ^ n`-th root untilts to `f n`, for a sequence `f` of compatible
-`p`-power roots in `A` (`PreTilt.untilt_iterate_ofRoots`). -/
+/-- The tilt element whose $`p^n`-th root untilts to $`f(n)`, for a sequence {lean}`f` of compatible
+{lean}`p`-power roots in {lean}`A` ({forward}`PreTilt.untilt_iterate_ofRoots`). -/
 def ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n) : PreTilt A p :=
   equivPerfection.symm (Perfection.mapMonoidHom p (Ideal.Quotient.mk (span {(p : A)}))
     (⟨f, hf⟩ : Perfection A p))
 
 omit [IsAdicComplete (span {(p : A)}) A] in
-/-- The `n`-th coordinate of `ofRoots f hf` is the reduction of `f n` modulo `p`. -/
+/-- The {lean}`n`-th coordinate of {lean}`ofRoots f hf` is the reduction of {lean}`f n` modulo
+{lean}`p`. -/
 @[simp]
 theorem coeff_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n) (n : ℕ) :
     coeff n (ofRoots f hf) = Ideal.Quotient.mk (span {(p : A)}) (f n) := by
@@ -173,7 +193,7 @@ theorem coeff_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n) (n : ℕ
   exact Perfection.coeff_mapMonoidHom _ n _
 
 omit [IsAdicComplete (span {(p : A)}) A] in
-/-- The `p ^ n`-th root of `ofRoots f hf` is `ofRoots` of the shifted sequence. -/
+/-- The $`p^n`-th root of {lean}`ofRoots f hf` is {name}`ofRoots` of the shifted sequence. -/
 theorem iterate_frobeniusEquiv_symm_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n)
     (n : ℕ) :
     ((frobeniusEquiv (PreTilt A p) p).symm^[n]) (ofRoots f hf) =
@@ -181,18 +201,18 @@ theorem iterate_frobeniusEquiv_symm_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 
   ext m
   rw [coeff_iterate_frobeniusEquiv_symm, coeff_ofRoots, coeff_ofRoots]
 
-/-- `ofRoots f hf` untilts to `f 0`. -/
+/-- {lean}`ofRoots f hf` untilts to {lean}`f 0`. -/
 @[simp]
 theorem untilt_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n) : (ofRoots f hf).untilt = f 0 :=
   (untilt_equivPerfection_symm _).trans Perfection.teichmuller₀_mapMonoidHom_idealQuotientMk
 
-/-- The `p ^ n`-th root of `ofRoots f hf` untilts to `f n`. -/
+/-- The $`p^n`-th root of {lean}`ofRoots f hf` untilts to {lean}`f n`. -/
 @[simp]
 theorem untilt_iterate_ofRoots (f : ℕ → A) (hf : ∀ n, f (n + 1) ^ p = f n) (n : ℕ) :
     (((frobeniusEquiv (PreTilt A p) p).symm^[n]) (ofRoots f hf)).untilt = f n := by
   rw [iterate_frobeniusEquiv_symm_ofRoots, untilt_ofRoots, zero_add]
 
-/-- A tilt element is `ofRoots` of the untilts of its `p`-power roots. -/
+/-- A tilt element is {name}`ofRoots` of the untilts of its {lean}`p`-power roots. -/
 @[simp]
 theorem ofRoots_untilt_iterate (x : PreTilt A p) :
     ofRoots (fun n ↦ (((frobeniusEquiv (PreTilt A p) p).symm^[n]) x).untilt)
@@ -201,9 +221,10 @@ theorem ofRoots_untilt_iterate (x : PreTilt A p) :
 
 end ofRoots
 
-/-- **The untilt is onto when every element has a `p`-th root.** If `x ↦ x ^ p` is surjective on
-`A`, for instance if `A` is absolutely integrally closed, then every `a ∈ A` is the untilt `x♯` of
-some `x : PreTilt A p`: reducing a compatible system of `p`-power roots of `a` modulo `p` gives `x`.
+/-- *The untilt is onto when every element has a {lean}`p`-th root.* If $`x \mapsto x^p` is
+surjective on {lean}`A`, for instance if {lean}`A` is absolutely integrally closed, then every
+$`a \in A` is the untilt $`x^\sharp` of some $`x \in \operatorname{PreTilt}(A, p)`: reducing a
+compatible system of {lean}`p`-power roots of $`a` modulo {lean}`p` gives $`x`.
 -/
 theorem untilt_surjective (h : Function.Surjective fun x : A ↦ x ^ p) :
     Function.Surjective (untilt : PreTilt A p → A) := by
@@ -211,9 +232,9 @@ theorem untilt_surjective (h : Function.Surjective fun x : A ↦ x ^ p) :
   obtain ⟨f, rfl⟩ := Perfection.coeffMonoidHom_surjective h 0 a
   exact ⟨ofRoots f.val f.property, untilt_ofRoots f.val f.property⟩
 
-/-- **Nonzerodivisors lift along `untilt`.** If `ϖ.untilt` is a nonzerodivisor of `A`, then `ϖ`
-is a nonzerodivisor of `PreTilt A p` (the converse can fail when `A` has nilpotent elements killed
-by perfection). -/
+/-- *Nonzerodivisors lift along {name}`untilt`.* If {lean}`ϖ.untilt` is a nonzerodivisor of
+{lean}`A`, then {lean}`ϖ` is a nonzerodivisor of {lean}`PreTilt A p` (the converse can fail when
+{lean}`A` has nilpotent elements killed by perfection). -/
 theorem mem_nonZeroDivisors_of_untilt {ϖ : PreTilt A p} (hreg : ϖ.untilt ∈ A⁰) :
     ϖ ∈ (PreTilt A p)⁰ := by
   refine mem_nonZeroDivisors_iff_left.mpr fun x hx ↦ ext fun n ↦ ?_
@@ -228,8 +249,8 @@ theorem mem_nonZeroDivisors_of_untilt {ϖ : PreTilt A p} (hreg : ϖ.untilt ∈ A
     (mul_left_mem_nonZeroDivisors_eq_zero_iff hreg_n).mp hmul
   rw [map_zero, coeff_eq_mk_untilt_iterate, hx_n, map_zero]
 
-/-- **The sharp map detects zero on the tilt of a reduced ring.** If `A` is reduced, then
-`x♯ = 0` only for `x = 0`. -/
+/-- *The sharp map detects zero on the tilt of a reduced ring.* If {lean}`A` is reduced, then
+$`x^\sharp = 0` only for $`x = 0`. -/
 @[simp]
 theorem untilt_eq_zero_iff [IsReduced A] {x : PreTilt A p} : x.untilt = 0 ↔ x = 0 := by
   refine ⟨fun h ↦ ext fun n ↦ ?_, fun h ↦ h ▸ untilt_zero⟩
@@ -237,11 +258,11 @@ theorem untilt_eq_zero_iff [IsReduced A] {x : PreTilt A p} : x.untilt = 0 ↔ x 
     IsReduced.eq_zero _ ⟨p ^ n, by rw [untilt_iterate_frobeniusEquiv_symm_pow, h]⟩
   rw [coeff_eq_mk_untilt_iterate, hn, map_zero, map_zero]
 
-/-- For reduced `A`, `x♯ ≠ 0` if and only if `x ≠ 0`. -/
+/-- For reduced {lean}`A`, $`x^\sharp \ne 0` if and only if $`x \ne 0`. -/
 theorem untilt_ne_zero_iff [IsReduced A] {x : PreTilt A p} : x.untilt ≠ 0 ↔ x ≠ 0 :=
   untilt_eq_zero_iff.not
 
-/-- **The tilt of a `p`-adically complete domain is a domain.** -/
+/-- *The tilt of a {lean}`p`-adically complete domain is a domain.* -/
 instance instIsDomain [IsDomain A] : IsDomain (PreTilt A p) :=
   have : Nontrivial (PreTilt A p) := CharP.nontrivial_of_char_ne_one hp.out.ne_one
   have : NoZeroDivisors (PreTilt A p) := ⟨fun {x y} hxy ↦ by
@@ -249,10 +270,10 @@ instance instIsDomain [IsDomain A] : IsDomain (PreTilt A p) :=
     simpa only [untilt_eq_zero_iff] using mul_eq_zero.mp h0⟩
   NoZeroDivisors.to_isDomain _
 
-/-- **Approximation modulo `π p` by untilts** (Bhatt–Morrow–Scholze, *Integral `p`-adic Hodge
-theory*, Lemma 3.9). In a `π`-adically complete ring `A` with `π ^ p ∣ p` in which every element is
-a `p`-th power modulo `π ^ p`, every element of `A` is congruent modulo `π p` to `f.untilt` for
-some `f : PreTilt A p`. -/
+/-- *Approximation modulo $`\pi p` by untilts* (Bhatt–Morrow–Scholze, *Integral {lean}`p`-adic Hodge
+theory*, Lemma 3.9). In a {lean}`π`-adically complete ring {lean}`A` with $`\pi^p \mid p` in which
+every element is a {lean}`p`-th power modulo $`\pi^p`, every element of {lean}`A` is congruent
+modulo $`\pi p` to {name}`PreTilt.untilt` of $`f` for some $`f \in \operatorname{PreTilt}(A, p)`. -/
 theorem exists_mul_natCast_dvd_sub_untilt {π : A} (hdvd : π ^ p ∣ (p : A))
     [IsAdicComplete (span {π}) A] (hs : ∀ x : A, ∃ y, π ^ p ∣ x - y ^ p) (x : A) :
     ∃ f : PreTilt A p, π * (p : A) ∣ x - f.untilt := by
@@ -282,10 +303,12 @@ theorem exists_mul_natCast_dvd_sub_untilt {π : A} (hdvd : π ^ p ∣ (p : A))
   have hadd := dvd_add (hr x) (hπp.trans hp2)
   rwa [sub_add_sub_cancel] at hadd
 
-/-- **Existence of compatible `p`-power roots up to a unit** (Bhatt–Morrow–Scholze, *Integral
-`p`-adic Hodge theory*, Lemma 3.9). In a `π`-adically complete ring `A` with `π ^ p ∣ p` in which
-every element is a `p`-th power modulo `π ^ p`, some `ϖ : PreTilt A p` satisfies
-`π * p ∣ π - ϖ.untilt` and `Associated π ϖ.untilt`. -/
+/-- *Existence of compatible {lean}`p`-power roots up to a unit* (Bhatt–Morrow–Scholze, *Integral
+{lean}`p`-adic Hodge theory*, Lemma 3.9). In a {lean}`π`-adically complete ring {lean}`A` with
+$`\pi^p \mid p` in which every element is a {lean}`p`-th power modulo $`\pi^p`, some
+$`\varpi \in \operatorname{PreTilt}(A, p)` satisfies
+$`\pi \cdot p \mid \pi - \operatorname{untilt}(\varpi)` and $`\pi` is {name}`Associated` to
+$`\operatorname{untilt}(\varpi)`. -/
 theorem exists_associated_untilt {π : A} (hdvd : π ^ p ∣ (p : A))
     [IsAdicComplete (span {π}) A] (hs : ∀ x : A, ∃ y, π ^ p ∣ x - y ^ p) :
     ∃ ϖ : PreTilt A p, π * (p : A) ∣ π - ϖ.untilt ∧ Associated π ϖ.untilt := by
@@ -296,10 +319,11 @@ theorem exists_associated_untilt {π : A} (hdvd : π ^ p ∣ (p : A))
   exact ⟨ϖ, hϖ,
     TauCeti.associated_of_mul_dvd_sub_of_mem_jacobson hp_jac (dvd_sub_comm.mp hϖ)⟩
 
-/-- **Divisibility by `ϖ` is detected after untilting.** Let `ϖ : PreTilt A p` be such that
-`ϖ.untilt` is a nonzerodivisor of `A` with `ϖ.untilt ^ p ∣ p` and injective relative Frobenius
-`A ⧸ (ϖ.untilt) → A ⧸ (ϖ.untilt ^ p)`. Then `ϖ ∣ f` in `PreTilt A p` if and only if
-`ϖ.untilt ∣ f.untilt` in `A`. -/
+/-- *Divisibility by {lean}`ϖ` is detected after untilting.* Let {lean}`ϖ : PreTilt A p` be such
+that {lean}`ϖ.untilt` is a nonzerodivisor of {lean}`A` with {lean}`ϖ.untilt ^ p ∣ p` and injective
+relative Frobenius $`A / (\operatorname{untilt}(\varpi)) \to A / (\operatorname{untilt}(\varpi)^p)`.
+Then $`\varpi \mid f` in {lean}`PreTilt A p` if and only if {lean}`ϖ.untilt ∣ f.untilt` in
+{lean}`A`. -/
 theorem dvd_iff_untilt_dvd {ϖ : PreTilt A p} {hdvd : ϖ.untilt ^ p ∣ (p : A)}
     (hreg : ϖ.untilt ∈ A⁰) (hinj : Function.Injective (TauCeti.frobeniusModPow p hdvd))
     {f : PreTilt A p} : ϖ ∣ f ↔ ϖ.untilt ∣ f.untilt := by

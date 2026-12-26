@@ -10,48 +10,56 @@ public import TauCeti.RingTheory.Perfectoid.Chart.Constants
 import Mathlib.RingTheory.WittVector.DiscreteValuationRing
 import TauCeti.RingTheory.DiscreteValuationRing.Basic
 import TauCeti.RingTheory.PowerSeries.Weierstrass.Eisenstein
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The Eisenstein polynomial of a chart
 
-Let `c : TauCeti.Perfectoid.Chart p A f` be a chart in `A_inf = W(A♭)`, with constant ring
-`Λ = W(frobeniusFixedSubring (PreTilt A p) p f)`, `z = [ϖ♭]`, exponent `e` and unit series
-`A(X)`, so that `E = z ^ e A(z) + p` generates the kernel of Fontaine's map `θ`. When `A♭` is a
-domain, `Λ` is a complete discrete valuation ring with uniformizer `p`, and Weierstrass preparation
-writes
+Let $`c` of type {name}`TauCeti.Perfectoid.Chart` $`p` $`A` $`f` be a chart in
+$`A_{\inf} = W(A^\flat)`, with constant ring
+$`\Lambda = W(\operatorname{frobeniusFixedSubring}(\operatorname{PreTilt}(A, p), p, f))`,
+$`z = [\varpi^\flat]`, exponent $`e` and unit series $`A(X)`, so that $`E = z^e A(z) + p` generates
+the kernel of Fontaine's map $`\theta`. When $`A^\flat` is a domain, $`\Lambda` is a complete
+discrete valuation ring with uniformizer $`p`, and Weierstrass preparation writes
 
-```text
+```
 X ^ e A(X) + p = P(X) U(X),    U a unit of Λ⟦X⟧,
 ```
 
-with `P ∈ Λ[X]` monic, of degree `e` and Eisenstein at `(p)`; in particular `P ≡ X ^ e` modulo
-`p` and `P(0)` is `p` times a unit of `Λ`. Applying the map of the chart, `E` is a unit multiple
-of `P(z)`, so `θ(P(z)) = 0`: the untilt `θ(z) = ϖ♭♯` is a root of the image of `P` under
-`θ|_Λ = TauCeti.Perfectoid.Chart.thetaConst`.
+with $`P \in \Lambda[X]` monic, of degree $`e` and Eisenstein at $`(p)`; in particular
+$`P \equiv X^e` modulo $`p` and $`P(0)` is $`p` times a unit of $`\Lambda`. Applying the map of the
+chart, $`E` is a unit multiple of $`P(z)`, so $`\theta(P(z)) = 0`: the untilt
+$`\theta(z) = \varpi^{\flat\sharp}` is a root of the image of $`P` under $`\theta|_{\Lambda}` =
+{name}`TauCeti.Perfectoid.Chart.thetaConst`.
 
-Conversely, a monic Eisenstein polynomial killed by `θ` at a Teichmüller lift gives a chart
-(`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`).
+Conversely, a monic Eisenstein polynomial killed by $`\theta` at a Teichmüller lift gives a chart
+({name (scope := "TauCeti.RingTheory.Perfectoid.Chart.Eisenstein")}`TauCeti.Perfectoid.Chart.exists_of_isEisensteinAt`).
 
 ## Main results
 
-* `TauCeti.Perfectoid.Chart.exists_isEisensteinAt_mul_unit`: when `A♭` is a domain,
-  `X ^ e A(X) + p = P * U` with `P` monic, Eisenstein at `(p)` and of degree `e`, and `U` a unit.
-* `TauCeti.Perfectoid.Chart.associated_E_seriesMap`: for any such factorization, `E` is a unit
-  multiple of `P(z)`.
-* `TauCeti.Perfectoid.Chart.fontaineTheta_seriesMap_eq_zero`,
-  `TauCeti.Perfectoid.Chart.isRoot_map_thetaConst_untilt`: `θ(P(z)) = 0`, and `ϖ♭♯ = θ(z)` is a
-  root of the image of `P` under `θ|_Λ`.
+* {forward}`TauCeti.Perfectoid.Chart.exists_isEisensteinAt_mul_unit`: when $`A^\flat` is a domain,
+  $`X^e A(X) + p = P \cdot U` with $`P` monic, Eisenstein at $`(p)` and of degree $`e`, and $`U` a
+  unit.
+* {forward}`TauCeti.Perfectoid.Chart.associated_E_seriesMap`: for any such factorization, $`E` is a
+  unit multiple of $`P(z)`.
+* {forward}`TauCeti.Perfectoid.Chart.fontaineTheta_seriesMap_eq_zero`,
+  {forward}`TauCeti.Perfectoid.Chart.isRoot_map_thetaConst_untilt`: $`\theta(P(z)) = 0`, and
+  $`\varpi^{\flat\sharp} = \theta(z)` is a root of the image of $`P` under $`\theta|_{\Lambda}`.
 
 ## References
 
-* M. Kisin, *Crystalline representations and F-crystals*, in *Algebraic geometry and number
-  theory*, Progr. Math. 253 (2006), for the embedding `W(k)⟦u⟧ → A_inf` and the Eisenstein
+* M. Kisin, _Crystalline representations and F-crystals_, in *Algebraic geometry and number theory*,
+  Progr. Math. 253 (2006), for the embedding $`W(k)[\![u]\!] \to A_{\inf}` and the Eisenstein
   polynomial of a uniformiser.
-* L. Washington, *Introduction to Cyclotomic Fields*, second edition, GTM 83, §7.1,
+* L. Washington, _Introduction to Cyclotomic Fields_, second edition, GTM 83, §7.1,
   Theorem 7.3 (Weierstrass preparation).
-* The formal proof whose route is followed is the folder `grh` of
-  https://github.com/lsernau/grh-lean at commit 72fead102f663d5c7a407964a13dc0cf9d977207
-  (`Lib/PadicHodge/Kisin/Charts.lean`, `New.Lift.Chart`).
+* The formal proof whose route is followed is the folder grh of https://github.com/lsernau/grh-lean
+  at commit 72fead102f663d5c7a407964a13dc0cf9d977207 ([Lib/PadicHodge/Kisin/Charts.lean][Charts],
+  the source's chart structure (here {name}`TauCeti.Perfectoid.Chart`)).
+
+[Charts]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/Kisin/Charts.lean
 -/
 
 public section
@@ -65,9 +73,10 @@ variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A
 
 local notation "Λ" => WittVector p (frobeniusFixedSubring (PreTilt A p) p f)
 
-/-- **The Eisenstein polynomial of a chart.** When `A♭` is a domain, Weierstrass preparation writes
-`X ^ e A(X) + p = P * U` over the constant ring `Λ` of the chart, with `U` a unit of `Λ⟦X⟧` and
-`P` a monic polynomial of degree `e` that is Eisenstein at `(p)`. -/
+/-- *The Eisenstein polynomial of a chart.* When $`A^\flat` is a domain, Weierstrass preparation
+writes $`X^e A(X) + p = P \cdot U` over the constant ring $`\Lambda` of the chart, with $`U` a unit
+of $`\Lambda[\![X]\!]` and $`P` a monic polynomial of degree {name}`e` that is Eisenstein at $`(p)`.
+-/
 theorem exists_isEisensteinAt_mul_unit [IsDomain (PreTilt A p)] :
     ∃ (P : Polynomial Λ) (U : Λ⟦X⟧ˣ), P.Monic ∧ P.IsEisensteinAt (span {(p : Λ)}) ∧
       P.natDegree = c.e ∧ (X : Λ⟦X⟧) ^ c.e * c.unitSeries + p = (P : Λ⟦X⟧) * U := by
@@ -86,23 +95,26 @@ theorem exists_isEisensteinAt_mul_unit [IsDomain (PreTilt A p)] :
 variable {c} {P : Polynomial (WittVector p (frobeniusFixedSubring (PreTilt A p) p f))}
   {U : (WittVector p (frobeniusFixedSubring (PreTilt A p) p f))⟦X⟧ˣ}
 
-/-- If `X ^ e A(X) + p = P * U` with `U` a unit of `Λ⟦X⟧`, then `E = z ^ e A(z) + p` is a unit
-multiple of `P(z)`. -/
+/-- If $`X^e A(X) + p = P \cdot U` with {lean}`U` a unit of $`\Lambda[\![X]\!]`, then
+$`E = z^e A(z) + p` is a unit multiple of $`P(z)`. -/
 theorem associated_E_seriesMap
     (h : (X : Λ⟦X⟧) ^ c.e * c.unitSeries + p = (P : Λ⟦X⟧) * (U : Λ⟦X⟧)) :
     Associated c.E (c.seriesMap P) := by
   rw [← c.seriesMap_X_pow_mul_add, h, map_mul]
   exact associated_mul_unit_left _ _ (U.isUnit.map c.seriesMap)
 
-/-- If `X ^ e A(X) + p = P * U` with `U` a unit of `Λ⟦X⟧`, then Fontaine's map kills `P(z)`. -/
+/-- If $`X^e A(X) + p = P \cdot U` with {lean}`U` a unit of $`\Lambda[\![X]\!]`, then Fontaine's map
+kills $`P(z)`.
+-/
 theorem fontaineTheta_seriesMap_eq_zero
     (h : (X : Λ⟦X⟧) ^ c.e * c.unitSeries + p = (P : Λ⟦X⟧) * (U : Λ⟦X⟧)) :
     fontaineTheta A p (c.seriesMap P) = 0 := by
   rw [← RingHom.mem_ker, c.ker_fontaineTheta_eq_span_E, mem_span_singleton]
   exact (associated_E_seriesMap h).dvd
 
-/-- If `X ^ e A(X) + p = P * U` with `U` a unit of `Λ⟦X⟧`, then the untilt `θ(z) = ϖ♭♯` is a root
-of the image of `P` under `θ|_Λ`. -/
+/-- If $`X^e A(X) + p = P \cdot U` with {lean}`U` a unit of $`\Lambda[\![X]\!]`, then the untilt
+$`\theta(z) = \varpi^{\flat\sharp}` is a root of the image of {lean}`P` under $`\theta|_{\Lambda}`.
+-/
 theorem isRoot_map_thetaConst_untilt
     (h : (X : Λ⟦X⟧) ^ c.e * c.unitSeries + p = (P : Λ⟦X⟧) * (U : Λ⟦X⟧)) :
     (P.map (thetaConst p A f)).IsRoot c.uniformizer.untilt := by

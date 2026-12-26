@@ -10,42 +10,47 @@ public import TauCeti.RingTheory.AdicCompletion.CofinalLimit
 public import TauCeti.RingTheory.AdicCompletion.Frobenius
 public import TauCeti.RingTheory.AdicCompletion.Regular.Basic
 public import TauCeti.RingTheory.Perfectoid.Integral.Map
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Completions that are integral perfectoid
 
-Let `A` be a commutative ring and `π ∈ A` a nonzerodivisor with `π ^ p ∣ p` such that the relative
-Frobenius `A ⧸ π → A ⧸ π ^ p`, `[x] ↦ [x ^ p]`, is bijective. No completeness is assumed. Then
-the `π`-adic completion `Â` of `A` is integral perfectoid. Indeed `Â` is complete for the image
-`π'` of `π`, which stays a nonzerodivisor (`IsRegular.adicCompletion`); reduction identifies
-`A ⧸ π ^ n` with `Â ⧸ π' ^ n` compatibly with `[x] ↦ [x ^ p]`, so the relative Frobenius of `Â`
-is bijective (`TauCeti.frobeniusModPow_adicCompletion_bijective_iff`); and the criterion of
+Let $`A` be a commutative ring and $`\pi \in A` a nonzerodivisor with $`\pi^p \mid p` such that the
+relative Frobenius $`A / \pi \to A / \pi^p`, $`[x] \mapsto [x^p]`, is bijective. No completeness is
+assumed. Then the $`\pi`-adic completion {forward_lean}`Â` of $`A` is integral perfectoid. Indeed
+{forward_lean}`Â` is complete for the image $`\pi'` of $`\pi`, which stays a nonzerodivisor
+({name}`IsRegular.adicCompletion`); reduction identifies $`A / \pi^n` with $`\hat{A} / \pi'^n`
+compatibly with $`[x] \mapsto [x^p]`, so the relative Frobenius of {forward_lean}`Â` is bijective
+({name}`TauCeti.frobeniusModPow_adicCompletion_bijective_iff`); and the criterion of
 Bhatt–Morrow–Scholze applies
-(`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`).
+({name}`TauCeti.Perfectoid.IsIntegralPerfectoid.of_bijective_frobeniusModPow`).
 
-Česnavičius's criterion is a special case. Let `B` be an `A`-algebra in which `p` is a unit and
-in which `A` is integrally closed, such as `A[1/p]` when `A` is `p`-torsion-free and integrally
-closed there. Suppose that Frobenius on `A ⧸ p` is surjective and that `(π ^ p) = (p)` for some
-`π`, or more generally that `π ^ p ∣ p` and `p ∣ π ^ n` for some `n`. Then `π` is a
-nonzerodivisor, relative Frobenius is surjective because `π ^ p ∣ p`, and it is injective because
-`π ^ p ∣ y ^ p` makes `(y / π) ^ p` lie in `A`, so that `y / π` is integral over `A` and lies in
-`A` (`TauCeti.frobeniusModPow_injective`). The `π`-adic and `p`-adic completions agree, since
-`(π) ^ n ⊆ (p) ⊆ (π)` (`AdicCompletion.equivOfPowLe`), so the `p`-adic completion of `A` is
-integral perfectoid.
+Česnavičius's criterion is a special case. Let $`B` be an $`A`-algebra in which $`p` is a unit and
+in which $`A` is integrally closed, such as $`A[1/p]` when $`A` is $`p`-torsion-free and integrally
+closed there. Suppose that Frobenius on $`A / p` is surjective and that $`(\pi^p) = (p)` for some
+$`\pi`, or more generally that $`\pi^p \mid p` and $`p \mid \pi^n` for some $`n`. Then $`\pi` is a
+nonzerodivisor, relative Frobenius is surjective because $`\pi^p \mid p`, and it is injective
+because $`\pi^p \mid y^p` makes $`(y / \pi)^p` lie in $`A`, so that $`y / \pi` is integral over $`A`
+and lies in $`A` ({name}`TauCeti.frobeniusModPow_injective`). The $`\pi`-adic and $`p`-adic
+completions agree, since $`(\pi)^n \subseteq (p) \subseteq (\pi)`
+({name}`AdicCompletion.equivOfPowLe`), so the $`p`-adic completion of $`A` is integral perfectoid.
 
 ## Main results
 
-* `TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow`: the
-  `π`-adic completion of a ring with bijective relative Frobenius `A ⧸ π → A ⧸ π ^ p`, for a
-  nonzerodivisor `π` with `π ^ p ∣ p`, is integral perfectoid.
-* `TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_natCast_of_isIntegrallyClosedIn`: if
-  `A` is integrally closed in an `A`-algebra in which `p` is a unit, `π ^ p ∣ p ∣ π ^ n`, and
-  Frobenius on `A ⧸ p` is surjective, then the `p`-adic completion of `A` is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow`:
+  the $`\pi`-adic completion of a ring with bijective relative Frobenius $`A / \pi \to A / \pi^p`,
+  for a nonzerodivisor $`\pi` with $`\pi^p \mid p`, is integral perfectoid.
+* {forward}`TauCeti.Perfectoid.isIntegralPerfectoid_adicCompletion_natCast_of_isIntegrallyClosedIn`:
+  if $`A` is integrally closed in an $`A`-algebra in which $`p` is a unit,
+  $`\pi^p \mid p \mid \pi^n`, and Frobenius on $`A / p` is surjective, then the $`p`-adic completion
+  of $`A` is integral perfectoid.
 
 ## References
 
-* K. Česnavičius, *Purity for the Brauer group*, Lemma 4.7.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral p-adic Hodge theory*, Lemma 3.10.
+* K. Česnavičius, _Purity for the Brauer group_, Lemma 4.7.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral p-adic Hodge theory_, Lemma 3.10.
 -/
 
 public section
@@ -57,9 +62,10 @@ namespace TauCeti.Perfectoid
 
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] {π : A}
 
-/-- **The completion of a ring with bijective relative Frobenius is integral perfectoid.** Let
-`π ∈ A` be a nonzerodivisor with `π ^ p ∣ p` for which `A ⧸ π → A ⧸ π ^ p`, `[x] ↦ [x ^ p]`, is
-bijective. Then the `π`-adic completion of `A` is integral perfectoid. -/
+/-- *The completion of a ring with bijective relative Frobenius is integral perfectoid.* Let
+$`\pi \in A` be a nonzerodivisor with $`\pi^p \mid p` for which $`A / \pi \to A / \pi^p`,
+$`[x] \mapsto [x^p]`, is bijective. Then the {lean}`π`-adic completion of {lean}`A` is integral
+perfectoid. -/
 theorem isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow (hreg : π ∈ A⁰)
     (h : π ^ p ∣ (p : A)) (hbij : Function.Bijective (frobeniusModPow p h)) :
     IsIntegralPerfectoid p (AdicCompletion (span {π}) A) := by
@@ -74,11 +80,12 @@ theorem isIntegralPerfectoid_adicCompletion_of_bijective_frobeniusModPow (hreg :
   exact .of_bijective_frobeniusModPow hreg'
     ((frobeniusModPow_adicCompletion_bijective_iff h h').mpr hbij)
 
-/-- **Česnavičius's completion criterion.** Let `A` be integrally closed in an `A`-algebra `B` in
-which `p` is a unit, for instance `A[1/p]` when `A` is `p`-torsion-free. Suppose that some `π ∈ A`
-has `π ^ p ∣ p` and `p ∣ π ^ n` for some `n`, for instance `(π ^ p) = (p)`, and that Frobenius on
-`A ⧸ p` is surjective. Then the `p`-adic completion of `A` is integral perfectoid (Česnavičius,
-*Purity for the Brauer group*, Lemma 4.7). -/
+/-- *Česnavičius's completion criterion.* Let {lean}`A` be integrally closed in an {lean}`A`-algebra
+{lean}`B` in which {lean}`p` is a unit, for instance $`A[1/p]` when {lean}`A` is
+{lean}`p`-torsion-free. Suppose that some $`\pi \in A` has $`\pi^p \mid p` and $`p \mid \pi^n` for
+some {lean}`n`, for instance $`(\pi^p) = (p)`, and that Frobenius on $`A / p` is surjective. Then
+the {lean}`p`-adic completion of {lean}`A` is integral perfectoid (Česnavičius, _Purity for the
+Brauer group_, Lemma 4.7). -/
 theorem isIntegralPerfectoid_adicCompletion_natCast_of_isIntegrallyClosedIn {B : Type*}
     [CommRing B] [Algebra A B] [IsIntegrallyClosedIn A B] (hpB : IsUnit (algebraMap A B p))
     (h : π ^ p ∣ (p : A)) {n : ℕ} (hn : (p : A) ∣ π ^ n)

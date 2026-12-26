@@ -11,44 +11,59 @@ public import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
 import Mathlib.Algebra.Polynomial.Monic
 import Mathlib.RingTheory.Ideal.Maps
 import Mathlib.Tactic.Ring
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Frobenius contraction and cyclotomic divisor clearing
 
-Let `A₀ → A₁ → B` be a tower of commutative rings (modeled on `A_inf → A_max → B⁺`) with elements
-`p, ξ, τ ∈ A₀` and `X ∈ A₁` satisfying `ξ = p * X` in `A₁`, and compatible endomorphisms
-`φ₀, φ₁, φ₂` fixing `p` and satisfying `φ₀ τ = ξ * τ`.
+Let $`A_0 \to A_1 \to B` be a tower of commutative rings (modeled on
+$`A_{\mathrm{inf}} \to A_{\max} \to B^+`) with elements $`p, \xi, \tau \in A_0` and $`X \in A_1`
+satisfying $`\xi = p \cdot X` in $`A_1`, and compatible endomorphisms
+$`\varphi_0, \varphi_1, \varphi_2` fixing $`p` and satisfying $`\varphi_0(\tau) = \xi \cdot \tau`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.exists_eq_sub_pow_mul_pow_of_frobenius_contracting`: inductive approximation
-  step propagating a base-case approximation `h_base` (`p ^ (n + 1) * y ≡ A₀ mod τ ^ (n + 1) * A₁`
-  for preimages `y` of `V`) to modulo `τ ^ (n + 1) * p ^ k * A₁` for every `k : ℕ`, conditional on
-  `ξ ^ n`-divisibility descent (`hξ_dvd`), injectivity of `A₁ → B`, and left-regularity of `ξ`.
-* `TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_frobenius_contracting`: conditional on
-  `A₀` being `(p, ξ)`-adically precomplete, `A₁` being `p`-adically Hausdorff, injectivity of
-  `A₁ → B`, left-regularity of `ξ`, and the three tower-specific inputs `h_base`, `h_mem_span`
-  (`p ^ k ∣ a` in `A₁` ⇒ `a ∈ (p, ξ) ^ k`), and `hξ_dvd`, proves that `p ^ (n + 1) * v` lies in
-  the image of `A₀` for every `v ∈ V`.
-* `TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_dvd_mul_sub`: if `e ∣ ξ * (ξ - p)` in `A₀`,
-  `A₁` is saturated in `B` under multiplication by monic polynomials in `X`, and `e ^ n * y` lies in
-  the image of `A₁`, then so does `p ^ (2 * n) * y`.
-* `TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_dvd_mu`: specializing to `mu` and `xi` in
-  `W(S)` via `TauCeti.Perfectoid.frobeniusEquiv_symm_mu_dvd_xi_sub_natCast`, any `e ∣ μ` with
-  `e ^ n * y` in the image of `A₁` yields `p ^ (2 * n) * y` in the image of `A₁`.
+* {forward}`TauCeti.Perfectoid.exists_eq_sub_pow_mul_pow_of_frobenius_contracting`: inductive
+  approximation step propagating a base-case approximation base-case hypothesis
+  ($`p^{n + 1} \cdot y \equiv A_0 \bmod \tau^{n + 1} \cdot A_1` for preimages $`y` of $`V`) to
+  modulo $`\tau^{n + 1} \cdot p^k \cdot A_1` for every $`k : \mathbb{N}`, conditional on
+  $`\xi^n`-divisibility descent ($`\xi`-divisibility hypothesis), injectivity of $`A_1 \to B`, and
+  left-regularity of $`\xi`.
+* {forward}`TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_frobenius_contracting`: conditional
+  on $`A_0` being $`(p, \xi)`-adically precomplete, $`A_1` being $`p`-adically Hausdorff,
+  injectivity of $`A_1 \to B`, left-regularity of $`\xi`, and the three tower-specific inputs
+  base-case hypothesis, span-membership hypothesis ($`p^k \mid a` in $`A_1` ⇒ $`a \in (p, \xi)^k`),
+  and $`\xi`-divisibility hypothesis, proves that $`p^{n + 1} \cdot v` lies in the image of $`A_0`
+  for every $`v \in V`.
+* {forward}`TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_dvd_mul_sub`: if
+  $`e \mid \xi \cdot (\xi - p)` in $`A_0`, $`A_1` is saturated in $`B` under multiplication by monic
+  polynomials in $`X`, and $`e^n \cdot y` lies in the image of $`A_1`, then so does
+  $`p^{2 \cdot n} \cdot y`.
+* {forward}`TauCeti.Perfectoid.exists_algebraMap_eq_pow_mul_of_dvd_mu`: specializing to
+  {forward_lean (ns := TauCeti.Perfectoid)}`mu` and {forward_lean (ns := TauCeti.Perfectoid)}`xi` in
+  $`W(S)` via {name}`TauCeti.Perfectoid.frobeniusEquiv_symm_mu_dvd_xi_sub_natCast`, any
+  $`e \mid \mu` with $`e^n \cdot y` in the image of $`A_1` yields $`p^{2 \cdot n} \cdot y` in the
+  image of $`A_1`.
 
 ## Provenance
 
-Adapted from `grh-lean` (https://github.com/lsernau/grh-lean at commit
-`72fead102f663d5c7a407964a13dc0cf9d977207`, Apache 2.0, Copyright 2026 Anthropic, PBC), file
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean`
-(`New.Period.exists_Ainf_eq_sub_tau_pow_mul_p_pow`, `New.Period.exists_Ainf_eq_of_contraction`, and
-`New.Period.amaxImage.p_pow_mul_mem_of_dvd_mu`), generalized to arbitrary commutative ring towers.
+Adapted from grh-lean (https://github.com/lsernau/grh-lean at commit
+[72fead102f663d5c7a407964a13dc0cf9d977207][grhlean-72fead1], Apache 2.0, Copyright 2026 Anthropic,
+PBC), file [src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (the source's
+approximation lemma for $`A_{\mathrm{inf}}` modulo powers of $`\tau` times powers of $`p`, the
+source's contraction lemma for $`A_{\mathrm{inf}}`, and the source's lemma that $`p`-power multiples
+lie in the image of $`A_{\max}` under divisibility by $`\mu`), generalized to arbitrary commutative
+ring towers.
 
 ## References
 
-* P. Colmez, *Théorie d'Iwasawa des représentations de de Rham d'un corps local*, Ann. of Math.
-  **148** (1998), 485–571.
+* P. Colmez, _Théorie d'Iwasawa des représentations de de Rham d'un corps local_, Ann. of Math.
+  *148* (1998), 485–571.
+
+[grhlean-72fead1]: https://github.com/lsernau/grh-lean/tree/72fead102f663d5c7a407964a13dc0cf9d977207
+[CrystallineRings]: https://github.com/lsernau/grh-lean/blob/72fead102f663d5c7a407964a13dc0cf9d977207/grh/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
@@ -62,13 +77,16 @@ section Contraction
 variable {A₀ A₁ B : Type*} [CommRing A₀] [CommRing A₁] [CommRing B]
   [Algebra A₀ A₁] [Algebra A₁ B] [Algebra A₀ B] [IsScalarTower A₀ A₁ B]
 
-/-- Inductive approximation step for Frobenius contraction: suppose `ξ = p * X` in `A₁`,
-`φ₀, φ₁, φ₂` are compatible endomorphisms with `φ₀ p = p` and `φ₀ τ = ξ * τ`, `algebraMap A₁ B` is
-injective (`h_inj`), `algebraMap A₀ B ξ` is left-regular (`hξ_reg`), `ξ ^ n`-divisibility descends
-from `B` to `A₀` (`hξ_dvd`), every `v ∈ V` lies in the image of `A₁` (`hV`) and satisfies
-`ξ ^ n * v = u * φ₂ w` for some `w ∈ V` (`h_phi`), and the `k = 0` approximation `h_base` holds for
-every preimage `y : A₁` of `v ∈ V`. Then for every `v ∈ V`, preimage `y : A₁` of `v`, and `k : ℕ`,
-`p ^ (n + 1) * y` is congruent to an element of `A₀` modulo `τ ^ (n + 1) * p ^ k * A₁`. -/
+/-- Inductive approximation step for Frobenius contraction: suppose $`\xi = p \cdot X` in
+{lean}`A₁`, $`\varphi_0, \varphi_1, \varphi_2` are compatible endomorphisms with {lean}`φ₀ p = p`
+and {lean}`φ₀ τ = ξ * τ`, {lean}`algebraMap A₁ B` is injective ({lean}`h_inj`),
+{lean}`algebraMap A₀ B ξ` is left-regular ({lean}`hξ_reg`), $`\xi^n`-divisibility descends from
+{lean}`B` to {lean}`A₀` ({lean}`hξ_dvd`), every $`v \in V` lies in the image of {lean}`A₁`
+({lean}`hV`) and satisfies $`\xi^n \cdot v = u \cdot \varphi_2(w)` for some $`w \in V`
+({lean}`h_phi`), and the $`k = 0` approximation {lean}`h_base` holds for every preimage $`y : A_1`
+of $`v \in V`. Then for every $`v \in V`, preimage $`y : A_1` of {lean}`v`, and $`k : \mathbb{N}`,
+$`p^{n + 1} \cdot y` is congruent to an element of {lean}`A₀` modulo
+$`\tau^{n + 1} \cdot p^k \cdot A_1`. -/
 theorem exists_eq_sub_pow_mul_pow_of_frobenius_contracting
     (φ₀ : A₀ →+* A₀) (φ₁ : A₁ →+* A₁) (φ₂ : B →+* B)
     (hφ₀₁ : ∀ a : A₀, φ₁ (algebraMap A₀ A₁ a) = algebraMap A₀ A₁ (φ₀ a))
@@ -125,14 +143,17 @@ theorem exists_eq_sub_pow_mul_pow_of_frobenius_contracting
     exact ⟨d, z', h_inj ((hξ_reg.pow n) (by
       simpa only [← IsScalarTower.algebraMap_apply A₀ A₁ B] using h_mul))⟩
 
-/-- **Frobenius contraction reduction.** Suppose `ξ = p * X` in `A₁`, `φ₀, φ₁, φ₂` are compatible
-endomorphisms with `φ₀ p = p` and `φ₀ τ = ξ * τ`, `A₀` is `(p, ξ)`-adically precomplete, `A₁` is
-`p`-adically Hausdorff, `algebraMap A₁ B` is injective (`h_inj`), and `algebraMap A₀ B ξ` is
-left-regular (`hξ_reg`). Conditional on the tower inputs `hξ_dvd` (`ξ ^ n`-divisibility descends
-from `B` to `A₀`), `h_mem_span` (`p ^ k ∣ a` in `A₁` implies `a ∈ (p, ξ) ^ k`), and `h_base` (the
-`k = 0` approximation for preimages of `V`), if `V ⊆ B` lies in the image of `A₁` (`hV`) and every
-`v ∈ V` satisfies `ξ ^ n * v = u * φ₂ w` for some `w ∈ V` (`h_phi`), then `p ^ (n + 1) * v` lies in
-the image of `A₀` for every `v ∈ V`. -/
+/-- *Frobenius contraction reduction.* Suppose $`\xi = p \cdot X` in {lean}`A₁`,
+$`\varphi_0, \varphi_1, \varphi_2` are compatible endomorphisms with {lean}`φ₀ p = p` and
+{lean}`φ₀ τ = ξ * τ`, {lean}`A₀` is $`(p, \xi)`-adically precomplete, {lean}`A₁` is
+{lean}`p`-adically Hausdorff, {lean}`algebraMap A₁ B` is injective ({lean}`h_inj`), and
+{lean}`algebraMap A₀ B ξ` is left-regular ({lean}`hξ_reg`). Conditional on the tower inputs
+{lean}`hξ_dvd` ($`\xi^n`-divisibility descends from {lean}`B` to {lean}`A₀`), {lean}`h_mem_span`
+($`p^k \mid a` in {lean}`A₁` implies $`a \in (p, \xi)^k`), and {lean}`h_base` (the $`k = 0`
+approximation for preimages of {lean}`V`), if $`V \subseteq B` lies in the image of {lean}`A₁`
+({lean}`hV`) and every $`v \in V` satisfies $`\xi^n \cdot v = u \cdot \varphi_2(w)` for some
+$`w \in V` ({lean}`h_phi`), then $`p^{n + 1} \cdot v` lies in the image of {lean}`A₀` for every
+$`v \in V`. -/
 theorem exists_algebraMap_eq_pow_mul_of_frobenius_contracting
     (φ₀ : A₀ →+* A₀) (φ₁ : A₁ →+* A₁) (φ₂ : B →+* B)
     (hφ₀₁ : ∀ a : A₀, φ₁ (algebraMap A₀ A₁ a) = algebraMap A₀ A₁ (φ₀ a))
@@ -194,9 +215,10 @@ theorem exists_algebraMap_eq_pow_mul_of_frobenius_contracting
     simpa only [hy, map_mul, map_pow, ← IsScalarTower.algebraMap_apply A₀ A₁ B] using
       congrArg (algebraMap A₁ B) h_lim.symm⟩
 
-/-- Divisor clearing in `B`: if `ξ = p * X` in `A₁`, `e ∣ ξ * (ξ - p)` in `A₀`, `A₁` is saturated
-in `B` under multiplication by monic polynomials in `X`, and `e ^ n * y` lies in the image of `A₁`,
-then so does `p ^ (2 * n) * y`. -/
+/-- Divisor clearing in {lean}`B`: if $`\xi = p \cdot X` in {lean}`A₁`,
+$`e \mid \xi \cdot (\xi - p)` in {lean}`A₀`, {lean}`A₁` is saturated in {lean}`B` under
+multiplication by monic polynomials in {name}`X`, and $`e^n \cdot y` lies in the image of
+{lean}`A₁`, then so does $`p^{2 \cdot n} \cdot y`. -/
 theorem exists_algebraMap_eq_pow_mul_of_dvd_mul_sub
     {p ξ e : A₀} {X : A₁} (hξ_eq : algebraMap A₀ A₁ ξ = algebraMap A₀ A₁ p * X)
     (he : e ∣ ξ * (ξ - p))
@@ -233,9 +255,9 @@ end Contraction
 
 section CyclotomicDivisor
 
-/-- Cyclotomic divisor clearing: in a tower `W(S) → A₁ → B` where `ξ = p * X` in `A₁` and `A₁` is
-monic-polynomial saturated in `B`, if `e ∣ μ` in `W(S)` and `e ^ n * y` lies in the image of `A₁`,
-then so does `p ^ (2 * n) * y`. -/
+/-- Cyclotomic divisor clearing: in a tower $`W(S) \to A_1 \to B` where $`\xi = p \cdot X` in
+{lean}`A₁` and {lean}`A₁` is monic-polynomial saturated in {lean}`B`, if $`e \mid \mu` in $`W(S)`
+and $`e^n \cdot y` lies in the image of {lean}`A₁`, then so does $`p^{2 \cdot n} \cdot y`. -/
 theorem exists_algebraMap_eq_pow_mul_of_dvd_mu {p : ℕ} [Fact p.Prime] {S A₁ B : Type*}
     [CommRing S] [CharP S p] [PerfectRing S p] [CommRing A₁] [CommRing B]
     [Algebra (WittVector p S) A₁] [Algebra A₁ B] [Algebra (WittVector p S) B]

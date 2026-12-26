@@ -10,67 +10,82 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 import Mathlib.RingTheory.Polynomial.Cyclotomic.Expand
 import TauCeti.Algebra.Polynomial.Homogenize.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Reflect
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Homogeneous cyclotomic values
 
-For a commutative ring `R`, `n : ℕ` and `a b : R`, the homogeneous cyclotomic value
-`TauCeti.homogeneousCyclotomic n a b`, written `Φ_n(a, b)`, is the value at `(a, b)` of the
-homogenization of `Polynomial.cyclotomic n R` at its degree `φ(n)`:
-`Φ_n(a, b) = ∑_{k + l = φ(n)} c_k a ^ k b ^ l`, where `c_k` are the coefficients of `Φ_n`. The
-first argument carries the coefficient index, so `Φ_1(a, b) = a - b`, and `Φ_n(a, b)` is
-`b ^ φ(n) Φ_n(a / b)` whenever `b` is invertible in a field.
+For a commutative ring $`R`, $`n : \mathbb{N}` and $`a, b : R`, the homogeneous cyclotomic value
+{forward}`TauCeti.homogeneousCyclotomic` applied to $`n`, $`a` and $`b`, written $`\Phi_n(a, b)`, is
+the value at $`(a, b)` of the homogenization of the cyclotomic polynomial $`\Phi_n \in R[X]`
+({name}`Polynomial.cyclotomic`) at its degree $`\varphi(n)`:
+$`\Phi_n(a, b) = \sum_{k + l = \varphi(n)} c_k a^k b^l`, where $`c_k` are the coefficients of
+$`\Phi_n`. The first argument carries the coefficient index, so
+$`\Phi_1(a, b) = a - b`, and $`\Phi_n(a, b)` is $`b^{\varphi}(n) \Phi_n(a / b)` whenever $`b` is
+invertible in a field.
 
 These values are the primitive factors of differences of powers:
-`a ^ n - b ^ n = ∏_{d ∣ n} Φ_d(a, b)` for `n > 0`. Over the integers they are the algebraic
-primitive parts of `a ^ n - b ^ n` studied by Birkhoff and Vandiver, whose prime divisors
-control the primitive prime divisors of `a ^ n - b ^ n` (the Bang–Zsigmondy theorem).
+$`a^n - b^n = \prod_{d \mid n} \Phi_d(a, b)` for $`n > 0`. Over the integers they are the algebraic
+primitive parts of $`a^n - b^n` studied by Birkhoff and Vandiver, whose prime divisors
+control the primitive prime divisors of $`a^n - b^n` (the Bang–Zsigmondy theorem).
 
 ## Main results
 
-* `TauCeti.homogeneousCyclotomic_eq_sum`: `Φ_n(a, b)` as the sum `∑_{k + l = φ(n)} c_k a^k b^l`.
-* `TauCeti.homogeneousCyclotomic_one_right`, `TauCeti.homogeneousCyclotomic_eq_eval_div_mul_pow`:
-  `Φ_n(a, 1) = Φ_n(a)`, and `Φ_n(a, b) = Φ_n(a / b) b ^ φ(n)` for `b ≠ 0` in a field.
-* `RingHom.map_homogeneousCyclotomic`, `Int.cast_homogeneousCyclotomic`: ring homomorphisms,
-  and in particular integer casts, commute with `Φ_n(·, ·)`.
-* `TauCeti.homogeneousCyclotomic_mul_mul`: `Φ_n(c a, c b) = c ^ φ(n) Φ_n(a, b)`.
-* `TauCeti.homogeneousCyclotomic_zero`, `_one`, `_two`, `_three`, `_six`, `_prime`,
-  `_prime_pow`: closed forms, including `Φ_p(a, b) = ∑_{i < p} a ^ i b ^ (p - 1 - i)` and
-  `Φ_{p ^ (e + 1)}(a, b) = Φ_p(a ^ p ^ e, b ^ p ^ e)` for a prime `p`.
-* `TauCeti.ne_zero_of_dvd_homogeneousCyclotomic`: a nonunit divides `Φ_n(a, b)` only if `n ≠ 0`.
-* `TauCeti.homogeneousCyclotomic_mul_prime_of_dvd`,
-  `TauCeti.homogeneousCyclotomic_mul_prime_mul_homogeneousCyclotomic`: for a prime `p`,
-  `Φ_{n p}(a, b) = Φ_n(a ^ p, b ^ p)` if `p ∣ n`, and `Φ_{n p}(a, b) Φ_n(a, b) = Φ_n(a ^ p, b ^ p)`
-  if `p ∤ n`.
-* `TauCeti.homogeneousCyclotomic_prime_pow_mul`,
-  `TauCeti.homogeneousCyclotomic_prime_pow_mul_mul_homogeneousCyclotomic`: the iterated forms
-  `Φ_{p ^ (e + 1) m}(a, b) = Φ_{p m}(A, B)` and, for `p ∤ m`,
-  `Φ_{p ^ (e + 1) m}(a, b) Φ_m(A, B) = Φ_m(A ^ p, B ^ p)`, with `A = a ^ p ^ e`, `B = b ^ p ^ e`.
-* `TauCeti.homogeneousCyclotomic_comm`: `Φ_n(b, a) = Φ_n(a, b)` for `n ≠ 1`.
-* `TauCeti.homogeneousCyclotomic_one_anticomm`: `Φ_1(b, a) = -Φ_1(a, b)`.
-* `TauCeti.homogeneousCyclotomic_zero_right`, `TauCeti.homogeneousCyclotomic_zero_left`:
-  `Φ_n(a, 0) = a ^ φ(n)`, and `Φ_n(0, b) = b ^ φ(n)` for `n ≠ 1`.
-* `TauCeti.prod_homogeneousCyclotomic_eq_pow_sub_pow`: `∏_{d ∣ n} Φ_d(a, b) = a ^ n - b ^ n` for
-  `0 < n`, and `TauCeti.homogeneousCyclotomic_dvd_pow_sub_pow`: `Φ_d(a, b) ∣ a ^ n - b ^ n` for
-  `d ∣ n`.
-* `TauCeti.homogeneousCyclotomic_mul_prod_properDivisors`:
-  `Φ_n(a, b) ∏_{d ∣ n, d < n} Φ_d(a, b) = a ^ n - b ^ n` for `0 < n`.
-* `TauCeti.pow_sub_pow_mul_prod_homogeneousCyclotomic_eq_pow_sub_pow_of_dvd`:
-  `(a ^ d - b ^ d) ∏_{e ∣ n, e ∤ d} Φ_e(a, b) = a ^ n - b ^ n` for `d ∣ n` and `0 < n`.
-* `TauCeti.pow_sub_pow_mul_homogeneousCyclotomic_dvd_pow_sub_pow`,
-  `TauCeti.homogeneousCyclotomic_dvd_pow_sub_pow_div`: for a proper divisor `d` of `n`,
-  `(a ^ d - b ^ d) Φ_n(a, b) ∣ a ^ n - b ^ n`, so that in a Euclidean domain `Φ_n(a, b)` divides
-  `(a ^ n - b ^ n) / (a ^ d - b ^ d)`.
-* `TauCeti.homogeneousCyclotomic_pos`: in an ordered ring, `0 < Φ_n(a, b)` for `0 ≤ b < a`.
+* {forward}`TauCeti.homogeneousCyclotomic_eq_sum`: $`\Phi_n(a, b)` as the sum
+  $`\sum_{k + l = \varphi(n)} c_k a^k b^l`.
+* {forward}`TauCeti.homogeneousCyclotomic_one_right`,
+  {forward}`TauCeti.homogeneousCyclotomic_eq_eval_div_mul_pow`: $`\Phi_n(a, 1) = \Phi_n(a)`, and
+  $`\Phi_n(a, b) = \Phi_n(a / b) b^{\varphi}(n)` for $`b \ne 0` in a field.
+* {forward}`RingHom.map_homogeneousCyclotomic`, {forward}`Int.cast_homogeneousCyclotomic`: ring
+  homomorphisms, and in particular integer casts, commute with $`\Phi_n(\cdot, \cdot)`.
+* {forward}`TauCeti.homogeneousCyclotomic_mul_mul`:
+  $`\Phi_n(c a, c b) = c^{\varphi}(n) \Phi_n(a, b)`.
+* {forward}`TauCeti.homogeneousCyclotomic_zero`, {forward}`TauCeti.homogeneousCyclotomic_one`,
+  {forward}`TauCeti.homogeneousCyclotomic_two`, {forward}`TauCeti.homogeneousCyclotomic_three`,
+  {forward}`TauCeti.homogeneousCyclotomic_six`, {forward}`TauCeti.homogeneousCyclotomic_prime`
+  and {forward}`TauCeti.homogeneousCyclotomic_prime_pow`: closed forms, including
+  $`\Phi_p(a, b) = \sum_{i < p} a^i b^{p - 1 - i}` and
+  $`\Phi_{p^{e + 1}}(a, b) = \Phi_p(a^{p^e}, b^{p^e})` for a prime $`p`.
+* {forward}`TauCeti.ne_zero_of_dvd_homogeneousCyclotomic`: a nonunit divides $`\Phi_n(a, b)` only if
+  $`n \ne 0`.
+* {forward}`TauCeti.homogeneousCyclotomic_mul_prime_of_dvd`,
+  {forward}`TauCeti.homogeneousCyclotomic_mul_prime_mul_homogeneousCyclotomic`: for a prime $`p`,
+  $`\Phi_{n p}(a, b) = \Phi_n(a^p, b^p)` if $`p \mid n`, and
+  $`\Phi_{n p}(a, b) \Phi_n(a, b) = \Phi_n(a^p, b^p)` if $`p \nmid n`.
+* {forward}`TauCeti.homogeneousCyclotomic_prime_pow_mul`,
+  {forward}`TauCeti.homogeneousCyclotomic_prime_pow_mul_mul_homogeneousCyclotomic`: the iterated
+  forms $`\Phi_{p^{e + 1} m}(a, b) = \Phi_{p m}(A, B)` and, for $`p \nmid m`,
+  $`\Phi_{p^{e + 1} m}(a, b) \Phi_m(A, B) = \Phi_m(A^p, B^p)`, with $`A = a^{p^e}`, $`B = b^{p^e}`.
+* {forward}`TauCeti.homogeneousCyclotomic_comm`: $`\Phi_n(b, a) = \Phi_n(a, b)` for $`n \ne 1`.
+* {forward}`TauCeti.homogeneousCyclotomic_one_anticomm`: $`\Phi_1(b, a) = -\Phi_1(a, b)`.
+* {forward}`TauCeti.homogeneousCyclotomic_zero_right`,
+  {forward}`TauCeti.homogeneousCyclotomic_zero_left`: $`\Phi_n(a, 0) = a^{\varphi}(n)`, and
+  $`\Phi_n(0, b) = b^{\varphi}(n)` for $`n \ne 1`.
+* {forward}`TauCeti.prod_homogeneousCyclotomic_eq_pow_sub_pow`:
+  $`\prod_{d \mid n} \Phi_d(a, b) = a^n - b^n` for $`0 < n`, and
+  {forward}`TauCeti.homogeneousCyclotomic_dvd_pow_sub_pow`: $`\Phi_d(a, b) \mid a^n - b^n` for
+  $`d \mid n`.
+* {forward}`TauCeti.homogeneousCyclotomic_mul_prod_properDivisors`:
+  $`\Phi_n(a, b) \prod_{d \mid n, d < n} \Phi_d(a, b) = a^n - b^n` for $`0 < n`.
+* {forward}`TauCeti.pow_sub_pow_mul_prod_homogeneousCyclotomic_eq_pow_sub_pow_of_dvd`:
+  $`(a^d - b^d) \prod_{e \mid n, e \nmid d} \Phi_e(a, b) = a^n - b^n` for $`d \mid n` and $`0 < n`.
+* {forward}`TauCeti.pow_sub_pow_mul_homogeneousCyclotomic_dvd_pow_sub_pow`,
+  {forward}`TauCeti.homogeneousCyclotomic_dvd_pow_sub_pow_div`: for a proper divisor $`d` of $`n`,
+  $`(a^d - b^d) \Phi_n(a, b) \mid a^n - b^n`, so that in a Euclidean domain $`\Phi_n(a, b)` divides
+  $`(a^n - b^n) / (a^d - b^d)`.
+* {forward}`TauCeti.homogeneousCyclotomic_pos`: in an ordered ring, $`0 < \Phi_n(a, b)` for
+  $`0 \le b < a`.
 
 ## References
 
-* [G. D. Birkhoff and H. S. Vandiver, *On the integral divisors of `a ^ n - b ^ n`*,
-  Ann. of Math. (2) 5 (1904), 173–180], p. 176, the primitive factor `F(n)`.
-* [Ö. Avcı, *Large Zsigmondy primes*, arXiv:2011.06136v2 (2023)], Definition 2.4,
+* \[G. D. Birkhoff and H. S. Vandiver, _On the integral divisors of $`a^n - b^n`_,
+  Ann. of Math. (2) 5 (1904), 173–180\], p. 176, the primitive factor $`F(n)`.
+* \[Ö. Avcı, _Large Zsigmondy primes_, arXiv:2011.06136v2 (2023)\], Definition 2.4,
   Corollary 2.6, Lemma 2.9 and Corollary 2.10 (the expansion identities).
-* [M. Roitman, *On Zsigmondy primes*, Proc. Amer. Math. Soc. 125 (1997), 1913–1919], p. 1913,
-  positivity of cyclotomic values; p. 1914, proof of Lemma 1, the iterated expansion at `b = 1`.
+* \[M. Roitman, _On Zsigmondy primes_, Proc. Amer. Math. Soc. 125 (1997), 1913–1919\], p. 1913,
+  positivity of cyclotomic values; p. 1914, proof of Lemma 1, the iterated expansion at $`b = 1`.
 -/
 
 public section
@@ -81,21 +96,23 @@ namespace TauCeti
 
 variable {R S : Type*} [CommRing R] [CommRing S]
 
-/-- The **homogeneous cyclotomic value** `Φ_n(a, b) = ∑_{k + l = φ(n)} c_k a ^ k b ^ l`, where
-`c_k` are the coefficients of the cyclotomic polynomial `Φ_n`: the value at `![a, b]` of the
-homogenization of `Polynomial.cyclotomic n R` at its degree `φ(n)`. The first argument is the
-base, so `Φ_1(a, b) = a - b`, and `Φ_0(a, b) = 1`. -/
+/-- The *homogeneous cyclotomic value* $`\Phi_n(a, b) = \sum_{k + l = \varphi(n)} c_k a^k b^l`,
+where $`c_k` are the coefficients of the cyclotomic polynomial $`\Phi_n`: the value at
+{lean}`![a, b]` of the homogenization of {lean}`Polynomial.cyclotomic n R` at its degree
+$`\varphi(n)`. The first argument is the base, so $`\Phi_1(a, b) = a - b`, and $`\Phi_0(a, b) = 1`.
+-/
 noncomputable def homogeneousCyclotomic (n : ℕ) (a b : R) : R :=
   MvPolynomial.eval ![a, b] ((cyclotomic n R).homogenize n.totient)
 
-/-- `Φ_n(a, b)` is the value at `![a, b]` of the homogenization of `Φ_n` at degree `φ(n)`. -/
+/-- $`\Phi_n(a, b)` is the value at {lean}`![a, b]` of the homogenization of $`\Phi_n` at degree
+$`\varphi(n)`. -/
 theorem homogeneousCyclotomic_def (n : ℕ) (a b : R) :
     homogeneousCyclotomic n a b =
       MvPolynomial.eval ![a, b] ((cyclotomic n R).homogenize n.totient) :=
   (rfl)
 
-/-- `Φ_n(a, b)` is the sum of the terms `c_k a ^ k b ^ l` over `k + l = φ(n)`, where `c_k` are
-the coefficients of `Φ_n`. -/
+/-- $`\Phi_n(a, b)` is the sum of the terms $`c_k a^k b^l` over $`k + l = \varphi(n)`, where $`c_k`
+are the coefficients of $`\Phi_n`. -/
 theorem homogeneousCyclotomic_eq_sum (n : ℕ) (a b : R) :
     homogeneousCyclotomic n a b =
       ∑ kl ∈ Finset.antidiagonal n.totient,
@@ -105,7 +122,7 @@ theorem homogeneousCyclotomic_eq_sum (n : ℕ) (a b : R) :
 
 /-! ### Evaluation and transport -/
 
-/-- `Φ_n(a, 1)` is the value of the cyclotomic polynomial `Φ_n` at `a`. -/
+/-- $`\Phi_n(a, 1)` is the value of the cyclotomic polynomial $`\Phi_n` at {lean}`a`. -/
 @[simp]
 theorem homogeneousCyclotomic_one_right (n : ℕ) (a : R) :
     homogeneousCyclotomic n a 1 = (cyclotomic n R).eval a := by
@@ -113,7 +130,7 @@ theorem homogeneousCyclotomic_one_right (n : ℕ) (a : R) :
     aeval_homogenize_of_eq_one natDegree_cyclotomic_le _ rfl]
   simp
 
-/-- For `b ≠ 0` in a field, `Φ_n(a, b) = Φ_n(a / b) b ^ φ(n)`. -/
+/-- For $`b \ne 0` in a field, $`\Phi_n(a, b) = \Phi_n(a / b) b^{\varphi}(n)`. -/
 theorem homogeneousCyclotomic_eq_eval_div_mul_pow {K : Type*} [Field K] (n : ℕ) (a : K) {b : K}
     (hb : b ≠ 0) :
     homogeneousCyclotomic n a b = (cyclotomic n K).eval (a / b) * b ^ n.totient := by
@@ -137,7 +154,8 @@ theorem _root_.Int.cast_homogeneousCyclotomic (n : ℕ) (a b : ℤ) :
     ((homogeneousCyclotomic n a b : ℤ) : R) = homogeneousCyclotomic n (a : R) (b : R) :=
   (Int.castRingHom R).map_homogeneousCyclotomic n a b
 
-/-- `Φ_n` is homogeneous of degree `φ(n)`: `Φ_n(c a, c b) = c ^ φ(n) Φ_n(a, b)`. -/
+/-- $`\Phi_n` is homogeneous of degree $`\varphi(n)`:
+$`\Phi_n(c a, c b) = c^{\varphi}(n) \Phi_n(a, b)`. -/
 theorem homogeneousCyclotomic_mul_mul (n : ℕ) (c a b : R) :
     homogeneousCyclotomic n (c * a) (c * b) = c ^ n.totient * homogeneousCyclotomic n a b := by
   rw [homogeneousCyclotomic_def, homogeneousCyclotomic_def,
@@ -146,7 +164,7 @@ theorem homogeneousCyclotomic_mul_mul (n : ℕ) (c a b : R) :
 
 /-! ### Expansion identities -/
 
-/-- For a prime `p` dividing `n`, `Φ_{n p}(a, b) = Φ_n(a ^ p, b ^ p)`. -/
+/-- For a prime {lean}`p` dividing {lean}`n`, $`\Phi_{n p}(a, b) = \Phi_n(a^p, b^p)`. -/
 theorem homogeneousCyclotomic_mul_prime_of_dvd {p n : ℕ} (hp : p.Prime) (hpn : p ∣ n)
     (a b : R) :
     homogeneousCyclotomic (n * p) a b = homogeneousCyclotomic n (a ^ p) (b ^ p) := by
@@ -157,7 +175,8 @@ theorem homogeneousCyclotomic_mul_prime_of_dvd {p n : ℕ} (hp : p.Prime) (hpn :
   ext i
   fin_cases i <;> simp
 
-/-- For a prime `p` not dividing `n`, `Φ_{n p}(a, b) Φ_n(a, b) = Φ_n(a ^ p, b ^ p)`. -/
+/-- For a prime {lean}`p` not dividing {lean}`n`,
+$`\Phi_{n p}(a, b) \Phi_n(a, b) = \Phi_n(a^p, b^p)`. -/
 theorem homogeneousCyclotomic_mul_prime_mul_homogeneousCyclotomic {p n : ℕ} (hp : p.Prime)
     (hpn : ¬p ∣ n) (a b : R) :
     homogeneousCyclotomic (n * p) a b * homogeneousCyclotomic n a b =
@@ -173,9 +192,9 @@ theorem homogeneousCyclotomic_mul_prime_mul_homogeneousCyclotomic {p n : ℕ} (h
   ext i
   fin_cases i <;> simp
 
-/-- For a prime `p`, `Φ_{p ^ (e + 1) m}(a, b) = Φ_{p m}(a ^ p ^ e, b ^ p ^ e)`: the factor `p ^ e`
-of the index is traded for raising both arguments to the power `p ^ e`. No condition on `m` is
-needed. -/
+/-- For a prime {lean}`p`, $`\Phi_{p^{e + 1} m}(a, b) = \Phi_{p m}(a^{p^e}, b^{p^e})`: the factor
+$`p^e` of the index is traded for raising both arguments to the power $`p^e`. No condition on
+{lean}`m` is needed. -/
 theorem homogeneousCyclotomic_prime_pow_mul {p : ℕ} (hp : p.Prime) (e m : ℕ) (a b : R) :
     homogeneousCyclotomic (p ^ (e + 1) * m) a b =
       homogeneousCyclotomic (p * m) (a ^ p ^ e) (b ^ p ^ e) := by
@@ -186,9 +205,9 @@ theorem homogeneousCyclotomic_prime_pow_mul {p : ℕ} (hp : p.Prime) (e m : ℕ)
       (dvd_mul_of_dvd_left (dvd_pow_self p e.succ_ne_zero) m), ih, ← pow_mul, ← pow_mul,
       ← pow_succ']
 
-/-- For a prime `p` not dividing `m`,
-`Φ_{p ^ (e + 1) m}(a, b) Φ_m(A, B) = Φ_m(A ^ p, B ^ p)` with `A = a ^ p ^ e` and
-`B = b ^ p ^ e`. -/
+/-- For a prime {lean}`p` not dividing {lean}`m`,
+$`\Phi_{p^{e + 1} m}(a, b) \Phi_m(A, B) = \Phi_m(A^p, B^p)` with $`A = a^{p^e}` and
+$`B = b^{p^e}`. -/
 theorem homogeneousCyclotomic_prime_pow_mul_mul_homogeneousCyclotomic {p m : ℕ} (hp : p.Prime)
     (hpm : ¬p ∣ m) (e : ℕ) (a b : R) :
     homogeneousCyclotomic (p ^ (e + 1) * m) a b *
@@ -198,9 +217,9 @@ theorem homogeneousCyclotomic_prime_pow_mul_mul_homogeneousCyclotomic {p m : ℕ
     homogeneousCyclotomic_mul_prime_mul_homogeneousCyclotomic hp hpm, ← pow_mul, ← pow_mul,
     ← pow_succ]
 
-/-- For a prime `p` not dividing `m`, in a field,
-`Φ_{p ^ (e + 1) m}(a, b) = Φ_m(A ^ p, B ^ p) / Φ_m(A, B)` with `A = a ^ p ^ e` and
-`B = b ^ p ^ e`, provided `Φ_m(A, B) ≠ 0`. -/
+/-- For a prime {lean}`p` not dividing {lean}`m`, in a field,
+$`\Phi_{p^{e + 1} m}(a, b) = \Phi_m(A^p, B^p) / \Phi_m(A, B)` with $`A = a^{p^e}` and
+$`B = b^{p^e}`, provided $`\Phi_m(A, B) \ne 0`. -/
 theorem homogeneousCyclotomic_prime_pow_mul_eq_div {K : Type*} [Field K] {p m : ℕ}
     (hp : p.Prime) (hpm : ¬p ∣ m) (e : ℕ) {a b : K}
     (h : homogeneousCyclotomic m (a ^ p ^ e) (b ^ p ^ e) ≠ 0) :
@@ -211,41 +230,41 @@ theorem homogeneousCyclotomic_prime_pow_mul_eq_div {K : Type*} [Field K] {p m : 
 
 /-! ### Closed forms -/
 
-/-- `Φ_0(a, b) = 1`. -/
+/-- $`\Phi_0(a, b) = 1`. -/
 @[simp]
 theorem homogeneousCyclotomic_zero (a b : R) : homogeneousCyclotomic 0 a b = 1 := by
   simp [homogeneousCyclotomic_def]
 
-/-- A nonunit dividing `Φ_n(a, b)` forces `n ≠ 0`, since `Φ_0(a, b) = 1`. -/
+/-- A nonunit dividing $`\Phi_n(a, b)` forces $`n \ne 0`, since $`\Phi_0(a, b) = 1`. -/
 theorem ne_zero_of_dvd_homogeneousCyclotomic {d a b : R} {n : ℕ} (hd : ¬IsUnit d)
     (h : d ∣ homogeneousCyclotomic n a b) : n ≠ 0 := by
   rintro rfl
   exact hd (isUnit_of_dvd_one (by simpa only [homogeneousCyclotomic_zero] using h))
 
-/-- `Φ_1(a, b) = a - b`. -/
+/-- $`\Phi_1(a, b) = a - b`. -/
 @[simp]
 theorem homogeneousCyclotomic_one (a b : R) : homogeneousCyclotomic 1 a b = a - b := by
   simp [homogeneousCyclotomic_def]
 
-/-- `Φ_2(a, b) = a + b`. -/
+/-- $`\Phi_2(a, b) = a + b`. -/
 @[simp]
 theorem homogeneousCyclotomic_two (a b : R) : homogeneousCyclotomic 2 a b = a + b := by
   simp [homogeneousCyclotomic_def]
 
-/-- `Φ_3(a, b) = a ^ 2 + a b + b ^ 2`. -/
+/-- $`\Phi_3(a, b) = a^2 + a b + b^2`. -/
 @[simp]
 theorem homogeneousCyclotomic_three (a b : R) :
     homogeneousCyclotomic 3 a b = a ^ 2 + a * b + b ^ 2 := by
   simp [homogeneousCyclotomic_def, Nat.totient_prime Nat.prime_three]
 
-/-- `Φ_6(a, b) = a ^ 2 - a b + b ^ 2`. -/
+/-- $`\Phi_6(a, b) = a^2 - a b + b^2`. -/
 @[simp]
 theorem homogeneousCyclotomic_six (a b : R) :
     homogeneousCyclotomic 6 a b = a ^ 2 - a * b + b ^ 2 := by
   have h6 : Nat.totient 6 = 2 := by decide
   simp [homogeneousCyclotomic_def, cyclotomic_six, h6]
 
-/-- For a prime `p`, `Φ_p(a, b) = ∑_{i < p} a ^ i b ^ (p - 1 - i)`. -/
+/-- For a prime {lean}`p`, $`\Phi_p(a, b) = \sum_{i < p} a^i b^{p - 1 - i}`. -/
 theorem homogeneousCyclotomic_prime {p : ℕ} (hp : p.Prime) (a b : R) :
     homogeneousCyclotomic p a b = ∑ i ∈ Finset.range p, a ^ i * b ^ (p - 1 - i) := by
   have := Fact.mk hp
@@ -253,15 +272,15 @@ theorem homogeneousCyclotomic_prime {p : ℕ} (hp : p.Prime) (a b : R) :
   simp only [pow_one, one_mul] at h
   rw [homogeneousCyclotomic_def, cyclotomic_prime, Nat.totient_prime hp, h]
 
-/-- For a prime `p`, `Φ_{p ^ (e + 1)}(a, b) = Φ_p(a ^ p ^ e, b ^ p ^ e)`. -/
+/-- For a prime {lean}`p`, $`\Phi_{p^{e + 1}}(a, b) = \Phi_p(a^{p^e}, b^{p^e})`. -/
 theorem homogeneousCyclotomic_prime_pow {p : ℕ} (hp : p.Prime) (e : ℕ) (a b : R) :
     homogeneousCyclotomic (p ^ (e + 1)) a b = homogeneousCyclotomic p (a ^ p ^ e) (b ^ p ^ e) := by
   simpa using homogeneousCyclotomic_prime_pow_mul hp e 1 a b
 
 /-! ### Symmetry and values at zero -/
 
-/-- For `n ≠ 1`, `Φ_n(a, b)` is symmetric in `a` and `b`, since the coefficients of `Φ_n` are
-palindromic. -/
+/-- For $`n \ne 1`, $`\Phi_n(a, b)` is symmetric in {lean}`a` and {lean}`b`, since the coefficients
+of $`\Phi_n` are palindromic. -/
 theorem homogeneousCyclotomic_comm {n : ℕ} (hn : n ≠ 1) (a b : R) :
     homogeneousCyclotomic n b a = homogeneousCyclotomic n a b := by
   calc homogeneousCyclotomic n b a
@@ -272,12 +291,12 @@ theorem homogeneousCyclotomic_comm {n : ℕ} (hn : n ≠ 1) (a b : R) :
     _ = homogeneousCyclotomic n a b := by
         rw [reflect_cyclotomic hn, homogeneousCyclotomic_def, MvPolynomial.aeval_eq_eval]
 
-/-- `Φ_1(a, b) = a - b` is antisymmetric: `Φ_1(b, a) = -Φ_1(a, b)`. -/
+/-- $`\Phi_1(a, b) = a - b` is antisymmetric: $`\Phi_1(b, a) = -\Phi_1(a, b)`. -/
 theorem homogeneousCyclotomic_one_anticomm (a b : R) :
     homogeneousCyclotomic 1 b a = -homogeneousCyclotomic 1 a b := by
   rw [homogeneousCyclotomic_one, homogeneousCyclotomic_one, neg_sub]
 
-/-- `Φ_n(a, 0) = a ^ φ(n)`: only the leading monomial survives. -/
+/-- $`\Phi_n(a, 0) = a^{\varphi}(n)`: only the leading monomial survives. -/
 @[simp]
 theorem homogeneousCyclotomic_zero_right (n : ℕ) (a : R) :
     homogeneousCyclotomic n a 0 = a ^ n.totient := by
@@ -287,17 +306,18 @@ theorem homogeneousCyclotomic_zero_right (n : ℕ) (a : R) :
     (cyclotomic.monic n R).coeff_natDegree]
   simp
 
-/-- For `n ≠ 1`, `Φ_n(0, b) = b ^ φ(n)`: the constant coefficient of `Φ_n` is `1`. -/
+/-- For $`n \ne 1`, $`\Phi_n(0, b) = b^{\varphi}(n)`: the constant coefficient of $`\Phi_n` is $`1`.
+-/
 @[simp]
 theorem homogeneousCyclotomic_zero_left {n : ℕ} (hn : n ≠ 1) (b : R) :
     homogeneousCyclotomic n 0 b = b ^ n.totient := by
   rw [homogeneousCyclotomic_comm hn, homogeneousCyclotomic_zero_right]
 
-/-! ### Factorization of `a ^ n - b ^ n` -/
+/-! ### Factorization of $`a^n - b^n` -/
 
-/-- **Factorization of a difference of powers.** For `0 < n`,
-`∏_{d ∣ n} Φ_d(a, b) = a ^ n - b ^ n`. The hypothesis is needed: for `n = 0` the product is
-empty while `a ^ 0 - b ^ 0 = 0`. -/
+/-- *Factorization of a difference of powers.* For $`0 < n`,
+$`\prod_{d \mid n} \Phi_d(a, b) = a^n - b^n`. The hypothesis is needed: for $`n = 0` the product is
+empty while $`a^0 - b^0 = 0`. -/
 theorem prod_homogeneousCyclotomic_eq_pow_sub_pow {n : ℕ} (hn : 0 < n) (a b : R) :
     ∏ d ∈ n.divisors, homogeneousCyclotomic d a b = a ^ n - b ^ n := by
   simp_rw [homogeneousCyclotomic_def]
@@ -307,8 +327,8 @@ theorem prod_homogeneousCyclotomic_eq_pow_sub_pow {n : ℕ} (hn : 0 < n) (a b : 
     prod_cyclotomic_eq_X_pow_sub_one hn, homogenize_sub, homogenize_X_pow le_rfl, homogenize_one]
   simp
 
-/-- For `0 < n`, `Φ_n(a, b) ∏_{d ∣ n, d < n} Φ_d(a, b) = a ^ n - b ^ n`: the factor of index `n`
-split off the factorization of `a ^ n - b ^ n`. -/
+/-- For $`0 < n`, $`\Phi_n(a, b) \prod_{d \mid n, d < n} \Phi_d(a, b) = a^n - b^n`: the factor of
+index {lean}`n` split off the factorization of $`a^n - b^n`. -/
 theorem homogeneousCyclotomic_mul_prod_properDivisors {n : ℕ} (hn : 0 < n) (a b : R) :
     homogeneousCyclotomic n a b * ∏ d ∈ n.properDivisors, homogeneousCyclotomic d a b =
       a ^ n - b ^ n := by
@@ -316,7 +336,7 @@ theorem homogeneousCyclotomic_mul_prod_properDivisors {n : ℕ} (hn : 0 < n) (a 
     Nat.self_notMem_properDivisors, Nat.cons_self_properDivisors hn.ne',
     prod_homogeneousCyclotomic_eq_pow_sub_pow hn]
 
-/-- For `d ∣ n`, `Φ_d(a, b)` divides `a ^ n - b ^ n`. -/
+/-- For $`d \mid n`, $`\Phi_d(a, b)` divides $`a^n - b^n`. -/
 theorem homogeneousCyclotomic_dvd_pow_sub_pow {d n : ℕ} (h : d ∣ n) (a b : R) :
     homogeneousCyclotomic d a b ∣ a ^ n - b ^ n := by
   rcases Nat.eq_zero_or_pos n with rfl | hn
@@ -324,10 +344,10 @@ theorem homogeneousCyclotomic_dvd_pow_sub_pow {d n : ℕ} (h : d ∣ n) (a b : R
   rw [← prod_homogeneousCyclotomic_eq_pow_sub_pow hn]
   exact Finset.dvd_prod_of_mem _ (Nat.mem_divisors.2 ⟨h, hn.ne'⟩)
 
-/-- For `d ∣ n` with `0 < n`, multiplying `a ^ d - b ^ d` by the product of the `Φ_e(a, b)` over
-the divisors `e` of `n` that do not divide `d` gives `a ^ n - b ^ n`:
-`(a ^ d - b ^ d) ∏_{e ∣ n, e ∤ d} Φ_e(a, b) = a ^ n - b ^ n`. This is the homogeneous form of
-`Polynomial.X_pow_sub_one_mul_prod_cyclotomic_eq_X_pow_sub_one_of_dvd`. -/
+/-- For $`d \mid n` with $`0 < n`, multiplying $`a^d - b^d` by the product of the $`\Phi_e(a, b)`
+over the divisors $`e` of {lean}`n` that do not divide {lean}`d` gives $`a^n - b^n`:
+$`(a^d - b^d) \prod_{e \mid n, e \nmid d} \Phi_e(a, b) = a^n - b^n`. This is the homogeneous form of
+{name}`Polynomial.X_pow_sub_one_mul_prod_cyclotomic_eq_X_pow_sub_one_of_dvd`. -/
 theorem pow_sub_pow_mul_prod_homogeneousCyclotomic_eq_pow_sub_pow_of_dvd {d n : ℕ} (hdn : d ∣ n)
     (hn : 0 < n) (a b : R) :
     (a ^ d - b ^ d) * ∏ e ∈ n.divisors \ d.divisors, homogeneousCyclotomic e a b =
@@ -337,8 +357,9 @@ theorem pow_sub_pow_mul_prod_homogeneousCyclotomic_eq_pow_sub_pow_of_dvd {d n : 
     Finset.prod_sdiff (Nat.divisors_subset_of_dvd hn.ne' hdn),
     prod_homogeneousCyclotomic_eq_pow_sub_pow hn]
 
-/-- For a proper divisor `d` of `n`, `(a ^ d - b ^ d) Φ_n(a, b)` divides `a ^ n - b ^ n`: the
-factors `Φ_e(a, b)` of `a ^ d - b ^ d` have indices `e ∣ d`, all proper divisors of `n`. -/
+/-- For a proper divisor {lean}`d` of {lean}`n`, $`(a^d - b^d) \Phi_n(a, b)` divides $`a^n - b^n`:
+the factors $`\Phi_e(a, b)` of $`a^d - b^d` have indices $`e \mid d`, all proper divisors of
+{lean}`n`. -/
 theorem pow_sub_pow_mul_homogeneousCyclotomic_dvd_pow_sub_pow {d n : ℕ}
     (h : d ∈ n.properDivisors) (a b : R) :
     (a ^ d - b ^ d) * homogeneousCyclotomic n a b ∣ a ^ n - b ^ n := by
@@ -348,9 +369,9 @@ theorem pow_sub_pow_mul_homogeneousCyclotomic_dvd_pow_sub_pow {d n : ℕ}
   exact mul_dvd_mul_left _ (Finset.dvd_prod_of_mem _ (Finset.mem_sdiff.2
     ⟨Nat.mem_divisors_self n hn.ne', fun hnd => hlt.not_ge (Nat.divisor_le hnd)⟩))
 
-/-- For a proper divisor `d` of `n`, in a Euclidean domain such as `ℤ`, `Φ_n(a, b)` divides the
-quotient `(a ^ n - b ^ n) / (a ^ d - b ^ d)`. No condition `a ^ d ≠ b ^ d` is needed, since
-division by zero returns zero. -/
+/-- For a proper divisor {lean}`d` of {lean}`n`, in a Euclidean domain such as $`\mathbb{Z}`,
+$`\Phi_n(a, b)` divides the quotient $`(a^n - b^n) / (a^d - b^d)`. No condition $`a^d \ne b^d` is
+needed, since division by zero returns zero. -/
 theorem homogeneousCyclotomic_dvd_pow_sub_pow_div {R : Type*} [EuclideanDomain R] {d n : ℕ}
     (h : d ∈ n.properDivisors) (a b : R) :
     homogeneousCyclotomic n a b ∣ (a ^ n - b ^ n) / (a ^ d - b ^ d) :=
@@ -358,8 +379,8 @@ theorem homogeneousCyclotomic_dvd_pow_sub_pow_div {R : Type*} [EuclideanDomain R
 
 /-! ### Positivity -/
 
-/-- In an ordered commutative ring, `0 < Φ_n(a, b)` for every `n` whenever `0 ≤ b < a`. The value
-`b` may vanish: `Φ_n(a, 0) = a ^ φ(n)`. -/
+/-- In an ordered commutative ring, $`0 < \Phi_n(a, b)` for every {lean}`n` whenever $`0 \le b < a`.
+The value {lean}`b` may vanish: $`\Phi_n(a, 0) = a^{\varphi}(n)`. -/
 theorem homogeneousCyclotomic_pos [LinearOrder R] [IsStrictOrderedRing R] {a b : R} (hb : 0 ≤ b)
     (hba : b < a) (n : ℕ) : 0 < homogeneousCyclotomic n a b := by
   induction n using Nat.strong_induction_on with | _ n ih

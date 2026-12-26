@@ -9,33 +9,37 @@ public import Mathlib.FieldTheory.IsAlgClosed.Basic
 public import TauCeti.Algebra.Polynomial.Homogenize.Basic
 
 import TauCeti.RingTheory.Polynomial.Radical
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Square-free divisors of integer binary forms
 
-Let `F ∈ ℤ[X₀, X₁]` be a binary form and let `L` be an algebraically closed field of
-characteristic zero, and let `r` be the number of distinct roots of `F(X, 1)` in `L`, counted
-as `Polynomial.roots` counts them, so that `r = 0` if `F(X, 1) = 0`. Then `F` has a divisor
-`G ∈ ℤ[X₀, X₁]` which is a binary form of degree `r` without squared linear factors over `L`:
-the homogenization of the radical of `F(X, 1)` in `ℤ[X]`. For `F(X, 1) ≠ 0`, `r` is the number
-of distinct zeros of `F(X, 1)` in `L`.
+Let $`F \in \mathbb{Z}[X_0, X_1]` be a binary form and let $`L` be an algebraically closed field of
+characteristic zero, and let $`r` be the number of distinct roots of $`F(X, 1)` in $`L`, counted as
+{name}`Polynomial.roots` counts them, so that $`r = 0` if $`F(X, 1) = 0`. Then $`F` has a divisor
+$`G \in \mathbb{Z}[X_0, X_1]` which is a binary form of degree $`r` without squared linear factors
+over $`L`: the homogenization of the radical of $`F(X, 1)` in $`\mathbb{Z}[X]`. For
+$`F(X, 1) \ne 0`, $`r` is the number of distinct zeros of $`F(X, 1)` in $`L`.
 
 Results on binary forms without squared linear factors, such as the Thue–Roth inequality
-`MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval`, thus apply to a divisor of
-an arbitrary integer binary form. If `F(X, 1)` is nonzero and has at least three distinct
-complex zeros, the divisor has degree at least `3`; since `G(x, y)` divides `F(x, y)`, solutions
-of the Thue equation `F(x, y) = m ≠ 0` are solutions of `G(x, y) = m'` for one of the finitely
-many divisors `m'` of `m`.
+{name (scope := "TauCeti.NumberTheory.DiophantineApproximation.Roth.BinaryForm")}`MvPolynomial.IsHomogeneous.exists_pos_mul_max_abs_rpow_le_abs_eval`,
+thus apply to a divisor of an arbitrary integer binary form. If $`F(X, 1)` is nonzero and has at
+least three distinct complex zeros, the divisor has degree at least $`3`; since $`G(x, y)` divides
+$`F(x, y)`, solutions of the Thue equation $`F(x, y) = m \ne 0` are solutions of $`G(x, y) = m'` for
+one of the finitely many divisors $`m'` of $`m`.
 
 ## Main results
 
-* `MvPolynomial.IsHomogeneous.exists_dvd_isHomogeneous_not_sq_dvd`: an integer binary form has
-  a divisor which is a binary form without squared linear factors over `L`, of degree the number
-  of distinct roots of `F(X, 1)` in `L` (`roots.toFinset.card`, which is `0` if `F(X, 1) = 0`).
+* {forward}`MvPolynomial.IsHomogeneous.exists_dvd_isHomogeneous_not_sq_dvd`: an integer binary form
+  has a divisor which is a binary form without squared linear factors over $`L`, of degree the
+  number of distinct roots of $`F(X, 1)` in $`L` ({name}`Finset.card` of {name}`Multiset.toFinset`
+  of {name}`Polynomial.roots`, which is $`0` if $`F(X, 1) = 0`).
 
 ## References
 
-* J.-H. Evertse, *Diophantine Approximation*, lecture notes (2019), ch. 6, Corollary 6.4.
+* J.-H. Evertse, _Diophantine Approximation_, lecture notes (2019), ch. 6, Corollary 6.4.
 -/
 
 public section
@@ -44,12 +48,12 @@ open Polynomial UniqueFactorizationMonoid
 
 namespace MvPolynomial
 
-/-- **Square-free divisors of integer binary forms** (Evertse, proof of Corollary 6.4). Let
-`F ∈ ℤ[X₀, X₁]` be a binary form and `L` an algebraically closed field of characteristic zero.
-Then `F` is divisible by a binary form `G ∈ ℤ[X₀, X₁]` whose degree is the number of distinct
-roots of `F(X, 1)` in `L`, as counted by `Polynomial.roots` (so `0` if `F(X, 1) = 0`; otherwise
-the number of its distinct zeros in `L`), and which has no squared linear factor
-`(a X₀ + b X₁) ^ 2` over `L`. -/
+/-- *Square-free divisors of integer binary forms* (Evertse, proof of Corollary 6.4). Let
+$`F \in \mathbb{Z}[X_0, X_1]` be a binary form and {lean}`L` an algebraically closed field of
+characteristic zero. Then {lean}`F` is divisible by a binary form $`G \in \mathbb{Z}[X_0, X_1]`
+whose degree is the number of distinct roots of $`F(X, 1)` in {lean}`L`, as counted by
+{name}`Polynomial.roots` (so $`0` if $`F(X, 1) = 0`; otherwise the number of its distinct zeros in
+{lean}`L`), and which has no squared linear factor $`(a X_0 + b X_1)^2` over {lean}`L`. -/
 theorem IsHomogeneous.exists_dvd_isHomogeneous_not_sq_dvd {F : MvPolynomial (Fin 2) ℤ} {d : ℕ}
     (hF : F.IsHomogeneous d) (L : Type*) [Field L] [CharZero L] [IsAlgClosed L]
     [DecidableEq L] :

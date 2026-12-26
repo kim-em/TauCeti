@@ -9,14 +9,17 @@ public import Mathlib.RingTheory.Polynomial.Cyclotomic.Basic
 public import TauCeti.Analysis.Polynomial.L1Norm
 
 import TauCeti.Analysis.Polynomial.CoeffBound
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Coefficient length of cyclotomic polynomials
 
-For seminormed coefficient rings with `‖1‖ ≤ 1`,
-`TauCeti.l1Norm_cyclotomic_le_two_pow_totient` lets `Polynomial.norm_coeff_le_l1Norm` and
-`Polynomial.norm_coeff_divByMonic_X_sub_C_le_l1Norm` use `2 ^ φ(n)` in place of the
-cyclotomic coefficient length, including for division by `X - C z` with `‖z‖ ≤ 1`.
+For seminormed coefficient rings with $`\|1\| \le 1`,
+{forward}`TauCeti.l1Norm_cyclotomic_le_two_pow_totient` lets {name}`Polynomial.norm_coeff_le_l1Norm`
+and {name}`Polynomial.norm_coeff_divByMonic_X_sub_C_le_l1Norm` use $`2^{\varphi}(n)` in place of the
+cyclotomic coefficient length, including for division by $`X - C(z)` with $`\|z\| \le 1`.
 -/
 
 public section
@@ -25,8 +28,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- The coefficient l¹-norm of the cyclotomic polynomial of level `n` is at most
-`2 ^ φ(n)` over any seminormed ring with `‖1‖ ≤ 1`. -/
+/-- The coefficient l¹-norm of the cyclotomic polynomial of level {lean}`n` is at most
+$`2^{\varphi}(n)` over any seminormed ring with $`\|1\| \le 1`. -/
 theorem l1Norm_cyclotomic_le_two_pow_totient (n : ℕ) (R : Type*) [SeminormedRing R]
     (hR : ‖(1 : R)‖ ≤ 1) : (cyclotomic n R).l1Norm ≤ (2 : ℝ) ^ n.totient := by
   have hComplex : (cyclotomic n ℂ).l1Norm ≤ (2 : ℝ) ^ n.totient := by

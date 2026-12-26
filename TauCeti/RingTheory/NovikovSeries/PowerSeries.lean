@@ -7,29 +7,35 @@ module
 
 public import Mathlib.RingTheory.PowerSeries.Basic
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Power series in a monomial of positive period
 
-For the exponent monoid `ℕ` with the period map `n ↦ n` (`Nat.castAddMonoidHom ℝ`), every
-coefficient function has only finitely many nonzero coefficients below each cutoff, so the
-Novikov series are the formal power series `R⟦X⟧` of Mathlib, with the same coefficients. This
-file constructs that comparison as a ring isomorphism `TauCeti.NovikovSeries.toPowerSeries`,
-sending the monomial `r e^n` to `r Xⁿ`.
+For the exponent monoid $`\mathbb{N}` with the period map $`n \mapsto n`
+({lean}`Nat.castAddMonoidHom ℝ`), every coefficient function has only finitely many nonzero
+coefficients below each cutoff, so the Novikov series are the formal power series $`R[\![X]\!]` of
+Mathlib, with the same coefficients. This file constructs that comparison as a ring isomorphism
+{forward}`TauCeti.NovikovSeries.toPowerSeries`, sending the monomial $`r e^n` to $`r X^n`.
 
-Let `γ` be an exponent of positive period, `N γ > 0`. The exponent homomorphism `n ↦ n • γ`
-rescales periods by `N γ`, so the pushforward `TauCeti.NovikovSeries.mapRingHom` along it applies.
-Composing with the comparison gives the ring homomorphism
+Let $`\gamma` be an exponent of positive period, $`N \gamma > 0`. The exponent homomorphism
+$`n \mapsto n \cdot \gamma` rescales periods by $`N \gamma`, so the pushforward
+{name}`TauCeti.NovikovSeries.mapRingHom` along it applies. Composing with the comparison gives the
+ring homomorphism {name}`TauCeti.NovikovSeries.ofPowerSeries`,
 
-`TauCeti.NovikovSeries.ofPowerSeries γ hγ : R⟦X⟧ →+* Nov(R, H, N)`,
+$$`R[\![X]\!] \to \operatorname{Nov}(R, H, N),`
 
-which sends `X` to `e^γ`: a power series `∑ aₙ Xⁿ` goes to `∑ aₙ e^(n • γ)`. It is compatible with
-supports: the coefficient at `n • γ` is `aₙ`, every other coefficient vanishes, and a series
-divisible by `Xⁿ` goes to the period neighbourhood `U_(n N γ)`. In particular its image lies in the
-nonnegative subring. No injectivity of the period map `N` is needed, and `H` may have torsion:
-the multiples of `γ` are pairwise distinct because their periods are. Being a pushforward of
-coefficients, the map needs no topology on `R`, unlike Mathlib's evaluation `PowerSeries.aeval` at
-topologically nilpotent elements.
+which sends $`X` to $`e^{\gamma}`: a power series $`\sum a_n X^n` goes to
+$`\sum a_n e^{n \cdot \gamma}`. It is compatible with supports: the coefficient at $`n \cdot \gamma`
+is $`a_n`, every other coefficient vanishes, and a series divisible by $`X^n` goes to the period
+neighbourhood $`U_{n N \gamma}`. In particular its image lies in the nonnegative subring. No
+injectivity of the period map $`N` is needed, and $`H` may have torsion: the multiples of $`\gamma`
+are pairwise distinct because their periods are. Being a pushforward of coefficients, the map needs
+no topology on $`R`, unlike Mathlib's evaluation
+{name (scope := "Mathlib.RingTheory.PowerSeries.Evaluation")}`PowerSeries.aeval` at topologically
+nilpotent elements.
 
 Such maps turn local generating series in one variable, such as the multiplicity series of a
 periodic orbit or of a pseudoholomorphic torus, into series indexed by the homology class of the
@@ -37,35 +43,37 @@ orbit, where products over all orbits converge in the period topology.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.toPowerSeries`: the coefficient-preserving ring isomorphism between
-  Novikov series on `ℕ` for the period map `n ↦ n` and power series.
-* `TauCeti.NovikovSeries.ofPowerSeries`: for `N γ > 0`, the ring homomorphism `R⟦X⟧ → Nov(R, H, N)`
-  sending `X` to `e^γ`.
+* {forward}`TauCeti.NovikovSeries.toPowerSeries`: the coefficient-preserving ring isomorphism
+  between Novikov series on $`\mathbb{N}` for the period map $`n \mapsto n` and power series.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries`: for $`N \gamma > 0`, the ring homomorphism
+  $`R[\![X]\!] \to \operatorname{Nov}(R, H, N)` sending $`X` to $`e^{\gamma}`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.ofPowerSeries_monomial`, `TauCeti.NovikovSeries.ofPowerSeries_X`: the
-  monomial `r Xⁿ` goes to `r e^(n • γ)`.
-* `TauCeti.NovikovSeries.coeff_ofPowerSeries_nsmul`,
-  `TauCeti.NovikovSeries.coeff_ofPowerSeries_of_forall_nsmul_ne`: the coefficients of the image.
-* `TauCeti.NovikovSeries.ofPowerSeries_injective`: the series map is injective.
-* `TauCeti.NovikovSeries.mem_nonnegSubring_nat`, `TauCeti.NovikovSeries.mem_posIdeal_nat_iff`:
-  every Novikov series on `ℕ` is nonnegative, and it lies in the positive ideal exactly when its
-  constant coefficient vanishes.
-* `TauCeti.NovikovSeries.ofPowerSeries_mem_periodFiltration`: a series divisible by `Xⁿ` goes to
-  the period neighbourhood `U_(N γ * n)`.
-* `TauCeti.NovikovSeries.ofPowerSeries_mem_nonnegSubring`: the image lies in the nonnegative
-  subring.
-* `TauCeti.NovikovSeries.ofPowerSeries_mem_posIdeal`: the image of a series without constant term
-  lies in the positive ideal.
-* `TauCeti.NovikovSeries.mapRingHom_ofPowerSeries`: pushing forward along a coefficient map `ρ`
-  and an exponent map `φ` turns the substitution at `e^γ` into the substitution at `e^(φ γ)` of
-  the series with coefficients mapped by `ρ`.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries_monomial`,
+  {forward}`TauCeti.NovikovSeries.ofPowerSeries_X`: the monomial $`r X^n` goes to
+  $`r e^{n \cdot \gamma}`.
+* {forward}`TauCeti.NovikovSeries.coeff_ofPowerSeries_nsmul`,
+  {forward}`TauCeti.NovikovSeries.coeff_ofPowerSeries_of_forall_nsmul_ne`: the coefficients of the
+  image.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries_injective`: the series map is injective.
+* {forward}`TauCeti.NovikovSeries.mem_nonnegSubring_nat`,
+  {forward}`TauCeti.NovikovSeries.mem_posIdeal_nat_iff`: every Novikov series on $`\mathbb{N}` is
+  nonnegative, and it lies in the positive ideal exactly when its constant coefficient vanishes.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries_mem_periodFiltration`: a series divisible by $`X^n`
+  goes to the period neighbourhood $`U_{N(\gamma) \cdot n}`.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries_mem_nonnegSubring`: the image lies in the
+  nonnegative subring.
+* {forward}`TauCeti.NovikovSeries.ofPowerSeries_mem_posIdeal`: the image of a series without
+  constant term lies in the positive ideal.
+* {forward}`TauCeti.NovikovSeries.mapRingHom_ofPowerSeries`: pushing forward along a coefficient map
+  $`\rho` and an exponent map $`\varphi` turns the substitution at $`e^{\gamma}` into the
+  substitution at $`e^{\varphi \gamma}` of the series with coefficients mapped by $`\rho`.
 
 ## References
 
-* A. Pajitnov, *Circle-valued Morse Theory*, de Gruyter 2006, Chapter 3.
-* M. Hutchings and Y.-J. Lee, *Circle-valued Morse theory and Reidemeister torsion*,
+* A. Pajitnov, _Circle-valued Morse Theory_, de Gruyter 2006, Chapter 3.
+* M. Hutchings and Y.-J. Lee, _Circle-valued Morse theory and Reidemeister torsion_,
   Geom. Topol. 3 (1999), Section 2.
 -/
 
@@ -87,8 +95,8 @@ section Comparison
 
 variable [Semiring R]
 
-/-- Novikov series on `ℕ` for the period map `n ↦ n` are the power series: the ring isomorphism
-which keeps every coefficient. -/
+/-- Novikov series on $`\mathbb{N}` for the period map $`n \mapsto n` are the power series: the ring
+isomorphism which keeps every coefficient. -/
 def toPowerSeries : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ) ≃+* R⟦X⟧ where
   toFun a := PowerSeries.mk a.coeff
   invFun f := ⟨fun n => PowerSeries.coeff n f, fun C => (Set.finite_lt_nat ⌈C⌉₊).subset fun n hn =>
@@ -120,7 +128,7 @@ theorem coeff_toPowerSeries_symm (f : R⟦X⟧) (n : ℕ) :
       PowerSeries.coeff n f :=
   (rfl)
 
-/-- The comparison sends the monomial `r e^n` to the power series monomial `r Xⁿ`. -/
+/-- The comparison sends the monomial $`r e^n` to the power series monomial $`r X^n`. -/
 @[simp]
 theorem toPowerSeries_single (n : ℕ) (r : R) :
     toPowerSeries (single n r : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ)) = monomial n r := by
@@ -130,7 +138,7 @@ theorem toPowerSeries_single (n : ℕ) (r : R) :
   · rw [hk, coeff_single_same]
   · exact coeff_single_of_ne hk r
 
-/-- The inverse comparison sends the power series monomial `r Xⁿ` to the monomial `r e^n`. -/
+/-- The inverse comparison sends the power series monomial $`r X^n` to the monomial $`r e^n`. -/
 @[simp]
 theorem toPowerSeries_symm_monomial (n : ℕ) (r : R) :
     (toPowerSeries.symm (monomial n r) : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ)) =
@@ -143,7 +151,7 @@ section OfPowerSeries
 
 variable {H : Type*} [AddMonoid H] {N : H →+ ℝ} {γ : H}
 
-/-- The multiples of an exponent `γ` have periods `N (n • γ) = N γ * n`. -/
+/-- The multiples of an exponent {lean}`γ` have periods {lean}`N (n • γ) = N γ * n`. -/
 theorem period_multiplesHom (γ : H) (n : ℕ) :
     N (multiplesHom H γ n) = N γ * Nat.castAddMonoidHom ℝ n := by
   simp [mul_comm]
@@ -151,40 +159,41 @@ theorem period_multiplesHom (γ : H) (n : ℕ) :
 variable [Semiring R]
 
 variable (γ) in
-/-- For an exponent `γ` of positive period, the ring homomorphism `R⟦X⟧ → Nov(R, H, N)` sending
-`X` to `e^γ`: the power series `∑ aₙ Xⁿ` goes to `∑ aₙ e^(n • γ)`. It is the pushforward along the
-exponent homomorphism `n ↦ n • γ`, which rescales periods by `N γ`. -/
+/-- For an exponent {lean}`γ` of positive period, the ring homomorphism
+$`R[\![X]\!] \to \operatorname{Nov}(R, H, N)` sending {name}`X` to $`e^{\gamma}`: the power series
+$`\sum a_n X^n` goes to $`\sum a_n e^{n \cdot \gamma}`. It is the pushforward along the exponent
+homomorphism $`n \mapsto n \cdot \gamma`, which rescales periods by {lean}`N γ`. -/
 def ofPowerSeries (hγ : 0 < N γ) : R⟦X⟧ →+* NovikovSeries R H N :=
   (mapRingHom (RingHom.id R) (multiplesHom H γ) ⟨N γ, hγ, period_multiplesHom γ⟩).comp
     toPowerSeries.symm.toRingHom
 
 variable (hγ : 0 < N γ)
 
-/-- The series map is the pushforward along `n ↦ n • γ` of the series on `ℕ` with the same
-coefficients. -/
+/-- The series map is the pushforward along $`n \mapsto n \cdot \gamma` of the series on
+$`\mathbb{N}` with the same coefficients. -/
 theorem ofPowerSeries_apply (f : R⟦X⟧) :
     ofPowerSeries γ hγ f = map (RingHom.id R : R →+ R) (multiplesHom H γ)
       ⟨N γ, hγ, period_multiplesHom γ⟩ (toPowerSeries.symm f) := by
   rw [ofPowerSeries, RingHom.comp_apply, mapRingHom_apply, RingEquiv.toRingHom_eq_coe,
     RingHom.coe_coe]
 
-/-- The monomial `r Xⁿ` goes to the monomial `r e^(n • γ)`. -/
+/-- The monomial $`r X^n` goes to the monomial $`r e^{n \cdot \gamma}`. -/
 @[simp]
 theorem ofPowerSeries_monomial (n : ℕ) (r : R) :
     ofPowerSeries γ hγ (monomial n r) = single (n • γ) r := by
   simp [ofPowerSeries_apply]
 
-/-- The constant series `r` goes to the constant Novikov series `r e^0`. -/
+/-- The constant series {lean}`r` goes to the constant Novikov series $`r e^0`. -/
 @[simp]
 theorem ofPowerSeries_C (r : R) : ofPowerSeries γ hγ (C r) = single 0 r := by
   rw [← PowerSeries.monomial_zero_eq_C_apply, ofPowerSeries_monomial, zero_smul]
 
-/-- The variable `X` goes to the monomial `e^γ`. -/
+/-- The variable {name}`X` goes to the monomial $`e^{\gamma}`. -/
 @[simp]
 theorem ofPowerSeries_X : ofPowerSeries γ hγ (X : R⟦X⟧) = single γ (1 : R) := by
   rw [PowerSeries.X_eq, ofPowerSeries_monomial, one_smul]
 
-/-- The coefficient of the image at `n • γ` is the `n`-th coefficient. -/
+/-- The coefficient of the image at $`n \cdot \gamma` is the {lean}`n`-th coefficient. -/
 @[simp]
 theorem coeff_ofPowerSeries_nsmul (f : R⟦X⟧) (n : ℕ) :
     (ofPowerSeries γ hγ f).coeff (n • γ) = PowerSeries.coeff n f := by
@@ -194,21 +203,21 @@ theorem coeff_ofPowerSeries_nsmul (f : R⟦X⟧) (n : ℕ) :
   rw [ofPowerSeries_apply, ← multiplesHom_apply, coeff_map_of_injective _ _ _ hinj]
   simp
 
-/-- The image has zero coefficient off the multiples of `γ`. -/
+/-- The image has zero coefficient off the multiples of {lean}`γ`. -/
 theorem coeff_ofPowerSeries_of_forall_nsmul_ne {h : H} (hh : ∀ n : ℕ, n • γ ≠ h) (f : R⟦X⟧) :
     (ofPowerSeries γ hγ f).coeff h = 0 := by
   rw [ofPowerSeries_apply]
   exact coeff_map_eq_zero_of_notMem_range _ _ _ _ fun ⟨n, hn⟩ => hh n hn
 
-/-- The series map is injective: the image of a power series has its `n`-th coefficient at
-`n • γ`. -/
+/-- The series map is injective: the image of a power series has its $`n`-th coefficient at
+$`n \cdot \gamma`. -/
 theorem ofPowerSeries_injective : Function.Injective (ofPowerSeries γ hγ : R⟦X⟧ →+* _) :=
   fun f g h ↦ PowerSeries.ext fun n ↦ by
     simpa using congrArg (fun a : NovikovSeries R H N ↦ a.coeff (n • γ)) h
 
-/-- **Naturality of the substitution.** Pushing the image of a power series at `e^γ` forward along
-a coefficient map `ρ` and an exponent homomorphism `φ` rescaling periods gives the image of the
-power series with coefficients mapped by `ρ` at `e^(φ γ)`. -/
+/-- *Naturality of the substitution.* Pushing the image of a power series at $`e^{\gamma}` forward
+along a coefficient map {lean}`ρ` and an exponent homomorphism {lean}`φ` rescaling periods gives the
+image of the power series with coefficients mapped by {lean}`ρ` at $`e^{\varphi \gamma}`. -/
 theorem mapRingHom_ofPowerSeries {S : Type*} [Semiring S] {H' : Type*} [AddMonoid H']
     {N' : H' →+ ℝ} (ρ : R →+* S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
     (hφγ : 0 < N' (φ γ)) (f : R⟦X⟧) :
@@ -235,20 +244,20 @@ section Filtration
 
 variable [Ring R]
 
-/-- A power series lies in the period neighbourhood `U_n` of the Novikov series on `ℕ` exactly
-when it is divisible by `Xⁿ`. -/
+/-- A power series lies in the period neighbourhood $`U_n` of the Novikov series on $`\mathbb{N}`
+exactly when it is divisible by $`X^n`. -/
 theorem toPowerSeries_symm_mem_periodFiltration_iff {f : R⟦X⟧} {n : ℕ} :
     (toPowerSeries.symm f : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ)) ∈
         periodFiltration R (Nat.castAddMonoidHom ℝ) n ↔ X ^ n ∣ f := by
   simp [mem_periodFiltration, PowerSeries.X_pow_dvd_iff]
 
-/-- Every Novikov series on `ℕ` lies in the nonnegative subring. -/
+/-- Every Novikov series on $`\mathbb{N}` lies in the nonnegative subring. -/
 theorem mem_nonnegSubring_nat (a : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ)) :
     a ∈ nonnegSubring R (Nat.castAddMonoidHom ℝ) :=
   mem_nonnegSubring.2 fun h hh ↦ absurd hh (by simp)
 
-/-- A Novikov series on `ℕ` lies in the positive ideal exactly when its constant coefficient
-vanishes. -/
+/-- A Novikov series on $`\mathbb{N}` lies in the positive ideal exactly when its constant
+coefficient vanishes. -/
 theorem mem_posIdeal_nat_iff {a : nonnegSubring R (Nat.castAddMonoidHom ℝ)} :
     a ∈ posIdeal R (Nat.castAddMonoidHom ℝ) ↔
       (a : NovikovSeries R ℕ (Nat.castAddMonoidHom ℝ)).coeff 0 = 0 :=
@@ -258,8 +267,8 @@ theorem mem_posIdeal_nat_iff {a : nonnegSubring R (Nat.castAddMonoidHom ℝ)} :
 
 variable {H : Type*} [AddMonoid H] {N : H →+ ℝ} {γ : H} (hγ : 0 < N γ)
 
-/-- **Support compatibility.** A power series divisible by `Xⁿ` goes to the period neighbourhood
-`U_(N γ * n)`. -/
+/-- *Support compatibility.* A power series divisible by $`X^n` goes to the period neighbourhood
+$`U_{N(\gamma) \cdot n}`. -/
 theorem ofPowerSeries_mem_periodFiltration {f : R⟦X⟧} {n : ℕ} (hf : X ^ n ∣ f) :
     ofPowerSeries γ hγ f ∈ periodFiltration R N (N γ * n) := by
   rw [ofPowerSeries_apply]

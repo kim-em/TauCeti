@@ -16,43 +16,51 @@ import TauCeti.RingTheory.Perfectoid.PreTilt.ApproximateRoot
 import TauCeti.RingTheory.Perfectoid.PreTilt.ValuationRing
 import TauCeti.RingTheory.Polynomial.ScaleRoots
 import TauCeti.Topology.Algebra.Valued.Integer
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The tilt of an algebraically closed field is algebraically closed
 
-Let `K` be a complete nontrivially normed field with an ultrametric norm in which the prime `p`
-is topologically nilpotent, with valuation ring `O_K = 𝒪[K]` and tilt `K♭ = tiltField p K`. The
-valuation ring of `K♭` is Mathlib's tilt `O_K♭ = PreTilt O_K p`
-(`TauCeti.Perfectoid.tiltField.integerEquivPreTilt`), and under this identification the norm of
-`K♭` is `‖x‖ = ‖x♯‖`. If `K` is algebraically closed, for instance `K = ℂ_p`, then `K♭` is
-algebraically closed, and `O♭ = PreTilt O_K p` is absolutely integrally closed: every monic
-polynomial of positive degree over `O♭` has a root in `O♭`, so the fraction field of `O♭` is
+Let $`K` be a complete nontrivially normed field with an ultrametric norm in which the prime $`p` is
+topologically nilpotent, with valuation ring $`O_K = \mathcal{O}[K]` and tilt $`K^\flat` =
+{name (full := TauCeti.Perfectoid.tiltField)}`tiltField` of $`p` and $`K`. The valuation ring of
+$`K^\flat` is Mathlib's tilt $`O_K^\flat = \operatorname{PreTilt}(O_K, p)`
+({name}`TauCeti.Perfectoid.tiltField.integerEquivPreTilt`), and under this identification the norm
+of $`K^\flat` is $`\|x\| = \|x^\sharp\|`. If $`K` is algebraically closed, for instance
+$`K = \mathbb{C}_p`, then $`K^\flat` is algebraically closed, and
+$`O^\flat = \operatorname{PreTilt}(O_K, p)` is absolutely integrally closed: every monic polynomial
+of positive degree over $`O^\flat` has a root in $`O^\flat`, so the fraction field of $`O^\flat` is
 algebraically closed.
 
-The proof works in `O♭`. Let `Q` be a monic polynomial of positive degree over `O♭` whose
-resultant `r` with its derivative is nonzero, and choose `ϖ ∈ O♭` whose untilt `ϖ♯ ≠ 0` divides
-`p` and has norm less than one; then `O♭` is `ϖ`-adically complete, and `r` divides some power
-`ϖ ^ k`. Roots of `Q` modulo `p` after untilting, together with Frobenius twists, give approximate
-roots of `Q` to any precision (`PreTilt.exists_pow_dvd_untilt_eval`), and Hensel's lemma in the
-form controlled by the Bézout identity `Q a + Q' b = r`
-(`TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_mul_add_mul_eq_C`) turns an approximate
-root modulo `ϖ ^ (2k + 1)` into a root. For the field `K♭`, an irreducible polynomial is separable
-since `K♭` is perfect, and rescaling its roots by a small nonzero scalar makes its coefficients
-integral without losing separability; its resultant with its derivative is then nonzero.
+The proof works in $`O^\flat`. Let $`Q` be a monic polynomial of positive degree over $`O^\flat`
+whose resultant $`r` with its derivative is nonzero, and choose $`\varpi \in O^\flat` whose untilt
+$`\varpi^\sharp \ne 0` divides $`p` and has norm less than one; then $`O^\flat` is
+$`\varpi`-adically complete, and $`r` divides some power $`\varpi^k`. Roots of $`Q` modulo $`p`
+after untilting, together with Frobenius twists, give approximate roots of $`Q` to any precision
+({name}`PreTilt.exists_pow_dvd_untilt_eval`), and Hensel's lemma in the form controlled by the
+Bézout identity $`Q a + Q' b = r`
+({name}`TauCeti.IsAdicComplete.existsUnique_eval_eq_zero_of_mul_add_mul_eq_C`) turns an approximate
+root modulo $`\varpi^{2k + 1}` into a root. For the field $`K^\flat`, an irreducible polynomial is
+separable since $`K^\flat` is perfect, and rescaling its roots by a small nonzero scalar makes its
+coefficients integral without losing separability; its resultant with its derivative is then
+nonzero.
 
 ## Main results
 
-* `TauCeti.Perfectoid.tiltField.instIsAlgClosed`: if `K` is algebraically closed, so is its tilt
-  `K♭`.
-* `PreTilt.instIsAbsolutelyIntegrallyClosed`: if `C` is a complete algebraically closed
-  nonarchimedean field in which `p` is not a unit of `O_C`, then every monic polynomial of positive
-  degree over `O_C♭ = PreTilt O_C p` has a root there; so the fraction field of `O_C♭` is
-  algebraically closed (`TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed`).
+* {forward}`TauCeti.Perfectoid.tiltField.instIsAlgClosed`: if $`K` is algebraically closed, so is
+  its tilt $`K^\flat`.
+* {forward}`PreTilt.instIsAbsolutelyIntegrallyClosed`: if $`C` is a complete algebraically closed
+  nonarchimedean field in which $`p` is not a unit of $`O_C`, then every monic polynomial of
+  positive degree over $`O_C^\flat` = {name}`PreTilt` of $`O_C` and $`p` has a root there; so the
+  fraction field of $`O_C^\flat` is algebraically closed
+  ({name}`TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed`).
 
 ## References
 
-* P. Scholze, *Perfectoid spaces*, §3.
-* O. Brinon, B. Conrad, *CMI Summer School notes on `p`-adic Hodge theory*, §4.3. Here the
+* P. Scholze, _Perfectoid spaces_, §3.
+* O. Brinon, B. Conrad, _CMI Summer School notes on $`p`-adic Hodge theory_, §4.3. Here the
   passage from approximate to exact roots is made by Hensel's lemma for a polynomial with nonzero
   discriminant.
 -/
@@ -69,9 +77,9 @@ open TauCeti.Perfectoid
 variable {p : ℕ} [hp : Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUltrametricDist C]
   [CompleteSpace C] [Fact ¬IsUnit (p : 𝒪[C])]
 
-/-- Over the tilt of `O_C` for an algebraically closed `C`, a monic polynomial of positive degree
-whose resultant with its derivative is nonzero has a root: approximate roots modulo high powers of
-a pseudouniformiser `ϖ` are refined to a root by Hensel's lemma. -/
+/-- Over the tilt of $`O_C` for an algebraically closed {name}`C`, a monic polynomial of positive
+degree whose resultant with its derivative is nonzero has a root: approximate roots modulo high
+powers of a pseudouniformiser $`\varpi` are refined to a root by Hensel's lemma. -/
 private theorem exists_isRoot_of_resultant_ne_zero [IsAlgClosed C] {Q : (PreTilt 𝒪[C] p)[X]}
     (hQ : Q.Monic) (hdeg : 0 < Q.natDegree) (hr : Q.resultant (derivative Q) ≠ 0) :
     ∃ x, Q.IsRoot x := by
@@ -117,7 +125,7 @@ variable {p : ℕ} [Fact p.Prime] {K : Type*} [NontriviallyNormedField K] [IsUlt
 
 /-- Over the tilt of an algebraically closed field, a separable monic polynomial of positive degree
 whose coefficients have norm at most one has a root: it comes from a monic polynomial over
-`PreTilt O_K p` whose resultant with its derivative is nonzero. -/
+{name}`PreTilt` of $`O_K` and $`p` whose resultant with its derivative is nonzero. -/
 private theorem exists_isRoot_of_separable {Q : (tiltField p K)[X]} (hQ : Q.Monic)
     (hdeg : 0 < Q.natDegree) (hsep : Q.Separable) (hint : ∀ n, ‖Q.coeff n‖ ≤ 1) :
     ∃ y, Q.IsRoot y := by
@@ -135,10 +143,11 @@ private theorem exists_isRoot_of_separable {Q : (tiltField p K)[X]} (hQ : Q.Moni
   obtain ⟨x, hx⟩ := PreTilt.exists_isRoot_of_resultant_ne_zero hm₀ (hdeg₀ ▸ hdeg) hr
   exact ⟨ι x, by rw [IsRoot, ← hQ₀, eval_map_apply, hx.eq_zero, map_zero]⟩
 
-/-- **The tilt of an algebraically closed field is algebraically closed.** Let `K` be a complete
-algebraically closed nontrivially normed field with an ultrametric norm in which `p` is
-topologically nilpotent, for instance `ℂ_p`; it is a perfectoid field. Then its tilt
-`K♭ = tiltField p K` is algebraically closed (Scholze, *Perfectoid spaces*, §3). -/
+/-- *The tilt of an algebraically closed field is algebraically closed.* Let {lean}`K` be a complete
+algebraically closed nontrivially normed field with an ultrametric norm in which {lean}`p` is
+topologically nilpotent, for instance $`\mathbb{C}_p`; it is a perfectoid field. Then its tilt
+$`K^\flat` = {name (full := TauCeti.Perfectoid.tiltField)}`tiltField` of $`p` and $`K` is
+algebraically closed (Scholze, _Perfectoid spaces_, §3). -/
 instance instIsAlgClosed : IsAlgClosed (tiltField p K) := by
   have : IsPerfectoidField p K := isPerfectoidField_iff_isPerfectoidTateRing.mpr
     (isPerfectoidTateRing_of_isAlgClosed Valued.integer.norm_natCast_lt_one)
@@ -169,11 +178,12 @@ open TauCeti.Perfectoid
 variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUltrametricDist C]
   [CompleteSpace C] [Fact ¬IsUnit (p : 𝒪[C])] [IsAlgClosed C]
 
-/-- **The tilt of `O_C` is absolutely integrally closed.** Let `C` be a complete algebraically
-closed nontrivially normed field with an ultrametric norm in which `p` is not a unit of the
-valuation ring `O_C`. Then every monic polynomial of positive degree over the tilt
-`O_C♭ = PreTilt O_C p` has a root in `O_C♭`. So `O_C♭` is integrally closed and its fraction
-field `C♭` is algebraically closed (`TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed`). -/
+/-- *The tilt of $`O_C` is absolutely integrally closed.* Let {name}`C` be a complete algebraically
+closed nontrivially normed field with an ultrametric norm in which {lean}`p` is not a unit of the
+valuation ring $`O_C`. Then every monic polynomial of positive degree over the tilt $`O_C^\flat` =
+{name}`PreTilt` of $`O_C` and $`p` has a root in $`O_C^\flat`. So $`O_C^\flat` is integrally closed
+and its fraction field $`C^\flat` is algebraically closed
+({name}`TauCeti.IsAbsolutelyIntegrallyClosed.isAlgClosed`). -/
 instance instIsAbsolutelyIntegrallyClosed : IsAbsolutelyIntegrallyClosed (PreTilt 𝒪[C] p) := by
   have : Fact (IsTopologicallyNilpotent (p : C)) :=
     ⟨tendsto_pow_atTop_nhds_zero_of_norm_lt_one Valued.integer.norm_natCast_lt_one⟩

@@ -8,17 +8,21 @@ module
 public import Mathlib.RingTheory.PicardGroup
 public import TauCeti.RingTheory.DedekindDomain.SteinitzClass
 import TauCeti.RingTheory.FractionalIdeal.LinearEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Ideal classes and Steinitz classes as Picard classes
 
-Mathlib's `ClassGroup.equivPic` identifies the ideal class group of a domain `A` with its Picard
-group. This file computes it on representatives: an invertible fractional ideal goes to the
-Picard class of the underlying invertible `A`-module (`ClassGroup.equivPic_mk`). Over a domain
-every invertible module `L` is isomorphic to a non-zero-divisor ideal
-(`Module.Invertible.exists_linearEquiv_nonZeroDivisors`). Over a Dedekind domain the Steinitz
-class of `L` therefore corresponds to the Picard class of `L` (`ClassGroup.equivPic_steinitzClass`):
-the Steinitz class of a rank-one projective is its Picard class, read in ideal-class coordinates.
+Mathlib's {name}`ClassGroup.equivPic` identifies the ideal class group of a domain $`A` with its
+Picard group. This file computes it on representatives: an invertible fractional ideal goes to the
+Picard class of the underlying invertible $`A`-module ({forward}`ClassGroup.equivPic_mk`). Over a
+domain every invertible module $`L` is isomorphic to a non-zero-divisor ideal
+({forward}`Module.Invertible.exists_linearEquiv_nonZeroDivisors`). Over a Dedekind domain the
+Steinitz class of $`L` therefore corresponds to the Picard class of $`L`
+({forward}`ClassGroup.equivPic_steinitzClass`): the Steinitz class of a rank-one projective is its
+Picard class, read in ideal-class coordinates.
 -/
 
 public section
@@ -28,8 +32,8 @@ open CommRing
 
 universe u
 
-/-- `ClassGroup.equivPic` sends the class of an invertible fractional ideal `I` to the Picard
-class of `I` as an `A`-module. -/
+/-- {name}`ClassGroup.equivPic` sends the class of an invertible fractional ideal {lean}`I` to the
+Picard class of {lean}`I` as an {lean}`A`-module. -/
 theorem ClassGroup.equivPic_mk {A : Type u} [CommRing A] [IsDomain A]
     (I : (FractionalIdeal A⁰ (FractionRing A))ˣ) :
     ClassGroup.equivPic A (ClassGroup.mk (FractionRing A) I) =
@@ -47,8 +51,9 @@ theorem ClassGroup.equivPic_mk {A : Type u} [CommRing A] [IsDomain A]
   rw [FractionalIdeal.canonicalEquiv_self, RingEquiv.toMonoidHom_refl, Units.map_id,
     MonoidHom.id_apply]
 
-/-- If `FractionRing A` has trivial Picard group, for instance if `A` is a domain, every invertible
-`A`-module is isomorphic to an ideal that is a non-zero-divisor in the monoid of ideals. -/
+/-- If {lean}`FractionRing A` has trivial Picard group, for instance if {lean}`A` is a domain, every
+invertible {lean}`A`-module is isomorphic to an ideal that is a non-zero-divisor in the monoid of
+ideals. -/
 theorem Module.Invertible.exists_linearEquiv_nonZeroDivisors {A : Type u} [CommRing A]
     [Subsingleton (Pic (FractionRing A))] (M : Type*) [AddCommGroup M] [Module A M]
     [Module.Invertible A M] : ∃ I : (Ideal A)⁰, Nonempty (M ≃ₗ[A] (I : Ideal A)) := by
@@ -59,8 +64,8 @@ theorem Module.Invertible.exists_linearEquiv_nonZeroDivisors {A : Type u} [CommR
   refine e.injective (Subtype.ext ?_)
   simpa [hJ] using Ideal.mul_mem_mul hj (e m).property
 
-/-- Over a Dedekind domain the Steinitz class of an invertible module `L` corresponds to the
-Picard class of `L` under `ClassGroup.equivPic`. -/
+/-- Over a Dedekind domain the Steinitz class of an invertible module {lean}`L` corresponds to the
+Picard class of {lean}`L` under {name}`ClassGroup.equivPic`. -/
 theorem ClassGroup.equivPic_steinitzClass {A : Type u} [CommRing A] [IsDedekindDomain A]
     (L : Pic A) : ClassGroup.equivPic A (Module.steinitzClass A L) = L := by
   obtain ⟨I, ⟨e⟩⟩ := Module.Invertible.exists_linearEquiv_nonZeroDivisors (A := A) L

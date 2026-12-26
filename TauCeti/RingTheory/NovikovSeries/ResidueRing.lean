@@ -9,75 +9,86 @@ public import TauCeti.Algebra.Group.Prod
 public import TauCeti.RingTheory.NovikovSeries.Functoriality
 public import TauCeti.RingTheory.NovikovSeries.Grading
 public import Mathlib.RingTheory.Ideal.Quotient.Operations
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The residue ring of the nonnegative Novikov subring
 
-Let `N : H →+ ℝ` be a period homomorphism. The Novikov series supported in nonnegative periods
-form the subring `Λ₀ = nonnegSubring R N`, and those supported in strictly positive periods form
-its two-sided ideal `Λ₊ = posIdeal R N`. A Novikov series has only finitely many nonzero
-coefficients of period zero, and these form an element of the group ring `R[ker N]` of the period
-kernel `AddMonoidHom.mker N`. On `Λ₀`, two exponents whose periods add up to zero both have period
-zero, so taking the period-zero coefficients is a ring homomorphism, the *residue*
-`TauCeti.NovikovSeries.residue R N : Λ₀ →+* R[ker N]`.
+Let an additive monoid homomorphism $`N` from $`H` to $`\mathbb{R}` be a period homomorphism. The
+Novikov series supported in nonnegative periods form the subring
+$`\Lambda_0 = \operatorname{nonnegSubring}(R, N)`, and those supported in strictly positive periods
+form its two-sided ideal $`\Lambda_+ = \operatorname{posIdeal}(R, N)`. A Novikov series has only
+finitely many nonzero coefficients of period zero, and these form an element of the group ring
+$`R[\ker N]` of the period kernel {name}`AddMonoidHom.mker` of $`N`. On $`\Lambda_0`, two exponents
+whose periods add up to zero both have period zero, so taking the period-zero coefficients is a ring
+homomorphism, the _residue_ {forward}`TauCeti.NovikovSeries.residue` applied to $`R` and $`N`, a
+ring homomorphism from $`\Lambda_0` to $`R[\ker N]`.
 
-The group ring `R[ker N]` embeds into `Λ₀` (`TauCeti.NovikovSeries.ofMker`) as a right inverse of
-the residue, and the kernel of the residue is exactly `Λ₊`. Hence every series of `Λ₀` is the
-image of its residue plus a series of positive periods, and the residue ring is the group ring of
-the period kernel:
+The group ring $`R[\ker N]` embeds into $`\Lambda_0` ({forward}`TauCeti.NovikovSeries.ofMker`) as a
+right inverse of the residue, and the kernel of the residue is exactly $`\Lambda_+`. Hence every
+series of $`\Lambda_0` is the image of its residue plus a series of positive periods, and the
+residue ring is the group ring of the period kernel:
 
-`Λ₀ ⧸ Λ₊ ≃+* R[ker N]`   (`TauCeti.NovikovSeries.residueEquiv`).
+$`\Lambda_0 / \Lambda_+ \simeq_{+*} R[\ker N]`   ({forward}`TauCeti.NovikovSeries.residueEquiv`).
 
-Since `Λ₀` is complete and the series of `Λ₊` are topologically nilpotent, a series of `Λ₀` is a
-unit exactly when its residue is a unit of `R[ker N]`. Neither injectivity nor discreteness of
-`N` is assumed. When `N` is injective the residue ring is `R`, as for power series, while a
-nontrivial period kernel survives in the residue. The residue and its section preserve degrees
-for every degree function on the exponents, so the residue ring of a graded Novikov ring is the
-graded group ring of the period kernel. The residue commutes with the pushforward along a ring
-homomorphism of coefficients and a period-rescaling map of exponents, which restricts to the period
-kernels (`TauCeti.NovikovSeries.mkerMap`).
+Since $`\Lambda_0` is complete and the series of $`\Lambda_+` are topologically nilpotent, a series
+of $`\Lambda_0` is a unit exactly when its residue is a unit of $`R[\ker N]`. Neither injectivity
+nor discreteness of $`N` is assumed. When $`N` is injective the residue ring is $`R`, as for power
+series, while a nontrivial period kernel survives in the residue. The residue and its section
+preserve degrees for every degree function on the exponents, so the residue ring of a graded Novikov
+ring is the graded group ring of the period kernel. The residue commutes with the pushforward along
+a ring homomorphism of coefficients and a period-rescaling map of exponents, which restricts to the
+period kernels ({forward}`TauCeti.NovikovSeries.mkerMap`).
 
-The main example is the *action-weighted extension* of period data `E : G →+ ℝ`: the exponent
-monoid `G × ℝ` with the period `(g, r) ↦ E g + r`, which is `E.coprod (AddMonoidHom.id ℝ)`. Its
-period kernel is identified with `G` through `g ↦ (g, -E g)`
-(`AddMonoidHom.mkerCoprodIdEquiv`), so the residue ring after the extension is the whole group
-ring `R[G]` (`TauCeti.NovikovSeries.residueEquivCoprodId`), whereas before the extension it is
-only `R[ker E]`. The coefficient inclusion `g ↦ (g, 0)` carries the residue before the extension
-to the residue after it along the inclusion `ker E ⊆ G`
-(`TauCeti.NovikovSeries.residueEquivCoprodId_mk_mapNonnegSubring_inl`), so a statement about
-residues proved before the extension transports to it.
+The main example is the _action-weighted extension_ of period data an additive monoid homomorphism
+$`E` from $`G` to $`\mathbb{R}`: the exponent monoid $`G \times \mathbb{R}` with the period
+$`(g, r) \mapsto E g + r`, which is {name}`AddMonoidHom.coprod` of $`E` and
+{name}`AddMonoidHom.id` on $`\mathbb{R}`. Its period kernel is identified
+with $`G` through $`g \mapsto (g, -E g)` ({name}`AddMonoidHom.mkerCoprodIdEquiv`), so the residue
+ring after the extension is the whole group ring $`R[G]`
+({forward}`TauCeti.NovikovSeries.residueEquivCoprodId`), whereas before the extension it is only
+$`R[\ker E]`. The coefficient inclusion $`g \mapsto (g, 0)` carries the residue before the extension
+to the residue after it along the inclusion $`\ker E \subseteq G`
+({forward}`TauCeti.NovikovSeries.residueEquivCoprodId_mk_mapNonnegSubring_inl`), so a statement
+about residues proved before the extension transports to it.
 
 ## Main definitions
 
-* `TauCeti.NovikovSeries.ofMker R N`: the group ring of the period kernel as a subring of `Λ₀`.
-* `TauCeti.NovikovSeries.residue R N`: the residue `Λ₀ →+* R[ker N]`.
-* `TauCeti.NovikovSeries.residueEquiv R N`: the residue ring `Λ₀ ⧸ Λ₊ ≃+* R[ker N]`.
-* `TauCeti.NovikovSeries.mkerMap φ hφ`: the restriction of a period-rescaling map of exponents to
-  the period kernels.
-* `TauCeti.NovikovSeries.residueEquivCoprodId R E`: the residue ring of the action-weighted
-  extension, `Λ₀ ⧸ Λ₊ ≃+* R[G]`.
+* {forward}`TauCeti.NovikovSeries.ofMker` applied to $`R` and $`N`: the group ring of the period
+  kernel as a subring of $`\Lambda_0`.
+* {forward}`TauCeti.NovikovSeries.residue` applied to $`R` and $`N`: the residue a ring homomorphism
+  from $`\Lambda_0` to $`R[\ker N]`.
+* {forward}`TauCeti.NovikovSeries.residueEquiv` applied to $`R` and $`N`: the residue ring
+  $`\Lambda_0 / \Lambda_+ \simeq_{+*} R[\ker N]`.
+* {forward}`TauCeti.NovikovSeries.mkerMap` applied to φ and hφ: the restriction of a
+  period-rescaling map of exponents to the period kernels.
+* {forward}`TauCeti.NovikovSeries.residueEquivCoprodId` applied to $`R` and $`E`: the residue ring
+  of the action-weighted extension, $`\Lambda_0 / \Lambda_+ \simeq_{+*} R[G]`.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.residue_ofMker`: the residue is a left inverse of `ofMker`.
-* `TauCeti.NovikovSeries.ker_residue`: the kernel of the residue is the positive ideal.
-* `TauCeti.NovikovSeries.sub_ofMker_residue_mem_posIdeal`: every series of `Λ₀` differs from the
-  image of its residue by a series of positive periods.
-* `TauCeti.NovikovSeries.isUnit_residue_iff`: a series of `Λ₀` is a unit exactly when its residue
-  is.
-* `TauCeti.NovikovSeries.residue_mem_gradeBy`, `TauCeti.NovikovSeries.ofMker_mem_gradeBy`: the
-  residue and its section preserve degrees.
-* `TauCeti.NovikovSeries.residue_mapNonnegSubring`: the residue commutes with pushforward.
-* `TauCeti.NovikovSeries.coeff_residueEquivCoprodId_mk`: the coefficient of the residue at `g`
-  after the action-weighted extension is the coefficient at `(g, -E g)`.
-* `TauCeti.NovikovSeries.residueEquivCoprodId_mk_mapNonnegSubring_inl`: compatibility of the
-  residues before and after the action-weighted extension.
+* {forward}`TauCeti.NovikovSeries.residue_ofMker`: the residue is a left inverse of
+  {forward (full := TauCeti.NovikovSeries.ofMker)}`ofMker`.
+* {forward}`TauCeti.NovikovSeries.ker_residue`: the kernel of the residue is the positive ideal.
+* {forward}`TauCeti.NovikovSeries.sub_ofMker_residue_mem_posIdeal`: every series of $`\Lambda_0`
+  differs from the image of its residue by a series of positive periods.
+* {forward}`TauCeti.NovikovSeries.isUnit_residue_iff`: a series of $`\Lambda_0` is a unit exactly
+  when its residue is.
+* {forward}`TauCeti.NovikovSeries.residue_mem_gradeBy`,
+  {forward}`TauCeti.NovikovSeries.ofMker_mem_gradeBy`: the residue and its section preserve degrees.
+* {forward}`TauCeti.NovikovSeries.residue_mapNonnegSubring`: the residue commutes with pushforward.
+* {forward}`TauCeti.NovikovSeries.coeff_residueEquivCoprodId_mk`: the coefficient of the residue at
+  $`g` after the action-weighted extension is the coefficient at $`(g, -E(g))`.
+* {forward}`TauCeti.NovikovSeries.residueEquivCoprodId_mk_mapNonnegSubring_inl`: compatibility of
+  the residues before and after the action-weighted extension.
 
 ## References
 
 * K. Fukaya, Y.-G. Oh, H. Ohta and K. Ono, *Lagrangian intersection Floer theory: anomaly and
-  obstruction*, AMS/IP Studies in Advanced Mathematics 46, Amer. Math. Soc. and International
-  Press, 2009, for the universal Novikov ring `Λ₀,nov` and its reduction to energy zero.
+  obstruction*, AMS/IP Studies in Advanced Mathematics 46, Amer. Math. Soc. and International Press,
+  2009, for the universal Novikov ring $`\Lambda_{0,\mathrm{nov}}` and its reduction to energy zero.
 -/
 
 public section
@@ -105,7 +116,7 @@ private theorem finite_support_coeff_mker (a : NovikovSeries R H N) :
     ⟨hk, by rw [mem_mker.1 k.property]; exact one_pos⟩
 
 /-- The coefficients of period zero of a Novikov series, as an element of the group ring of the
-period kernel. On the nonnegative subring this is the ring homomorphism `residue`. -/
+period kernel. On the nonnegative subring this is the ring homomorphism {forward}`residue`. -/
 private def zeroPeriodPart : NovikovSeries R H N →+ AddMonoidAlgebra R (mker N) where
   toFun a := .ofCoeff (Finsupp.ofSupportFinite _ (finite_support_coeff_mker a))
   map_zero' := by ext; simp [Finsupp.ofSupportFinite_coe]
@@ -115,7 +126,7 @@ private theorem coeff_zeroPeriodPart (a : NovikovSeries R H N) (k : mker N) :
     (zeroPeriodPart a).coeff k = a.coeff k := by
   simp [zeroPeriodPart, Finsupp.ofSupportFinite_coe]
 
-/-- Pushing coefficients on the period kernel forward to `H` gives zero at every exponent of
+/-- Pushing coefficients on the period kernel forward to {lean}`H` gives zero at every exponent of
 nonzero period. -/
 private theorem mapDomain_subtype_mker_of_ne_zero (v : mker N →₀ R) {h : H} (hh : N h ≠ 0) :
     Finsupp.mapDomain (mker N).subtype v h = 0 :=
@@ -129,8 +140,8 @@ variable [Ring R] [AddMonoid H] {N : H →+ ℝ}
 
 variable (R N) in
 /-- The group ring of the period kernel as a subring of the nonnegative Novikov subring: an element
-of `R[ker N]` is sent to the series with the same coefficients at the exponents of period zero, and
-zero coefficients elsewhere. -/
+of $`R[\ker N]` is sent to the series with the same coefficients at the exponents of period zero,
+and zero coefficients elsewhere. -/
 def ofMker : AddMonoidAlgebra R (mker N) →+* nonnegSubring R N :=
   (ofAddMonoidAlgebra.comp (AddMonoidAlgebra.mapDomainRingHom R (mker N).subtype)).codRestrict _
     fun x => mem_nonnegSubring.2 fun h hh => by
@@ -138,20 +149,21 @@ def ofMker : AddMonoidAlgebra R (mker N) →+* nonnegSubring R N :=
         AddMonoidAlgebra.coeff_mapDomain]
       exact mapDomain_subtype_mker_of_ne_zero _ hh.ne
 
-/-- The coefficient of `ofMker R N x` at an exponent of period zero is the coefficient of `x`. -/
+/-- The coefficient of {lean}`ofMker R N x` at an exponent of period zero is the coefficient of
+{lean}`x`. -/
 @[simp]
 theorem coeff_ofMker_coe (x : AddMonoidAlgebra R (mker N)) (k : mker N) :
     (ofMker R N x : NovikovSeries R H N).coeff k = x.coeff k := by
   simp [ofMker, AddMonoidAlgebra.mapDomainRingHom_apply]
 
-/-- The series `ofMker R N x` vanishes at every exponent of nonzero period. -/
+/-- The series {lean}`ofMker R N x` vanishes at every exponent of nonzero period. -/
 theorem coeff_ofMker_of_ne_zero (x : AddMonoidAlgebra R (mker N)) {h : H} (hh : N h ≠ 0) :
     (ofMker R N x : NovikovSeries R H N).coeff h = 0 := by
   simp only [ofMker, RingHom.codRestrict_apply, RingHom.comp_apply, coeff_ofAddMonoidAlgebra,
     AddMonoidAlgebra.mapDomainRingHom_apply, AddMonoidAlgebra.coeff_mapDomain]
   exact mapDomain_subtype_mker_of_ne_zero _ hh
 
-/-- `ofMker R N` sends a monomial of the period kernel to the same monomial. -/
+/-- {lean}`ofMker R N` sends a monomial of the period kernel to the same monomial. -/
 @[simp]
 theorem coe_ofMker_single (k : mker N) (r : R) :
     (ofMker R N (AddMonoidAlgebra.single k r) : NovikovSeries R H N) = single (k : H) r := by
@@ -211,7 +223,7 @@ theorem residue_ofMker (x : AddMonoidAlgebra R (mker N)) : residue R N (ofMker R
   zeroPeriodPart_ofMker x
 
 variable (R N) in
-/-- The residue is a left inverse of `ofMker R N`, as an identity of ring homomorphisms. -/
+/-- The residue is a left inverse of {lean}`ofMker R N`, as an identity of ring homomorphisms. -/
 theorem residue_comp_ofMker : (residue R N).comp (ofMker R N) = RingHom.id _ :=
   RingHom.ext residue_ofMker
 
@@ -264,7 +276,7 @@ theorem isUnit_residue_iff {a : nonnegSubring R N} : IsUnit (residue R N a) ↔ 
 
 variable (R N) in
 /-- The residue ring of the nonnegative Novikov subring is the group ring of the period kernel:
-`Λ₀ ⧸ Λ₊ ≃+* R[ker N]`. -/
+$`\Lambda_0 / \Lambda_+ \simeq_{+*} R[\ker N]`. -/
 def residueEquiv : nonnegSubring R N ⧸ posIdeal R N ≃+* AddMonoidAlgebra R (mker N) :=
   (Ideal.quotEquivOfEq (ker_residue R N).symm).trans
     ((residue R N).quotientKerEquivOfRightInverse residue_ofMker)
@@ -292,7 +304,7 @@ def mkerMap (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) : mke
     obtain ⟨c, -, hcφ⟩ := hφ
     rw [AddMonoidHom.comp_apply, hcφ, AddSubmonoid.coe_subtype, mem_mker.1 k.property, mul_zero]
 
-/-- The restriction `mkerMap φ hφ` acts as `φ` on the period kernel. -/
+/-- The restriction {lean}`mkerMap φ hφ` acts as {lean}`φ` on the period kernel. -/
 @[simp]
 theorem coe_mkerMap_apply (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h) (k : mker N) :
     (mkerMap φ hφ k : H') = φ k :=
@@ -301,8 +313,8 @@ theorem coe_mkerMap_apply (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = 
 variable (ρ : R →+* S) (φ : H →+ H') (hφ : ∃ c > 0, ∀ h, N' (φ h) = c * N h)
 
 /-- The residue commutes with pushforward: the residue of the image of a series under
-`mapNonnegSubring ρ φ hφ` is the image of its residue under `ρ` on coefficients and the restriction
-of `φ` to the period kernels. -/
+{lean}`mapNonnegSubring ρ φ hφ` is the image of its residue under {lean}`ρ` on coefficients and the
+restriction of {lean}`φ` to the period kernels. -/
 theorem residue_mapNonnegSubring (a : nonnegSubring R N) :
     residue S N' (mapNonnegSubring ρ φ hφ a) =
       AddMonoidAlgebra.mapDomainRingHom S (mkerMap φ hφ)
@@ -339,9 +351,10 @@ section ActionWeight
 variable {G : Type*} [AddMonoid G] (E : G →+ ℝ)
 
 variable (R) in
-/-- After the action-weighted extension `G × ℝ` of the period data `E`, with period
-`(g, r) ↦ E g + r`, the residue ring of the nonnegative subring is the group ring of `G`: the
-coefficient at `g` is the coefficient at the exponent `(g, -E g)` of period zero. -/
+/-- After the action-weighted extension $`G \times \mathbb{R}` of the period data {lean}`E`, with
+period $`(g, r) \mapsto E g + r`, the residue ring of the nonnegative subring is the group ring of
+{lean}`G`: the coefficient at $`g` is the coefficient at the exponent $`(g, -E(g))` of period zero.
+-/
 def residueEquivCoprodId :
     nonnegSubring R (E.coprod (AddMonoidHom.id ℝ)) ⧸ posIdeal R (E.coprod (AddMonoidHom.id ℝ)) ≃+*
       AddMonoidAlgebra R G :=
@@ -350,8 +363,8 @@ def residueEquivCoprodId :
 
 variable {E}
 
-/-- The coefficient at `g` of the residue after the action-weighted extension is the coefficient of
-the series at the exponent `(g, -E g)`. -/
+/-- The coefficient at {lean}`g` of the residue after the action-weighted extension is the
+coefficient of the series at the exponent {lean}`(g, -E g)`. -/
 @[simp]
 theorem coeff_residueEquivCoprodId_mk (a : nonnegSubring R (E.coprod (AddMonoidHom.id ℝ)))
     (g : G) :
@@ -360,22 +373,23 @@ theorem coeff_residueEquivCoprodId_mk (a : nonnegSubring R (E.coprod (AddMonoidH
   simp [residueEquivCoprodId]
 
 /-- The inverse of the residue ring isomorphism after the action-weighted extension sends the
-monomial at `g` to the class of the monomial at the exponent `(g, -E g)` of period zero. -/
+monomial at {lean}`g` to the class of the monomial at the exponent {lean}`(g, -E g)` of period zero.
+-/
 @[simp]
 theorem residueEquivCoprodId_symm_single (g : G) (r : R) :
     (residueEquivCoprodId R E).symm (AddMonoidAlgebra.single g r) =
       Ideal.Quotient.mk _ (ofMker R _ (AddMonoidAlgebra.single (E.mkerCoprodIdEquiv g) r)) := by
   simp [residueEquivCoprodId]
 
-/-- The inclusion `g ↦ (g, 0)` of exponents into the action-weighted extension preserves
+/-- The inclusion $`g \mapsto (g, 0)` of exponents into the action-weighted extension preserves
 periods. -/
 theorem exists_period_rescale_inl :
     ∃ c > 0, ∀ g, E.coprod (AddMonoidHom.id ℝ) (AddMonoidHom.inl G ℝ g) = c * E g :=
   ⟨1, one_pos, fun g => by simp⟩
 
 /-- The residues before and after the action-weighted extension are compatible: the coefficient
-inclusion `g ↦ (g, 0)` sends the residue in `R[ker E]` to its image under the inclusion
-`ker E ⊆ G`. -/
+inclusion $`g \mapsto (g, 0)` sends the residue in $`R[\ker E]` to its image under the inclusion
+$`\ker E \subseteq G`. -/
 theorem residueEquivCoprodId_mk_mapNonnegSubring_inl (a : nonnegSubring R E) :
     residueEquivCoprodId R E (Ideal.Quotient.mk _
         (mapNonnegSubring (RingHom.id R) (AddMonoidHom.inl G ℝ) exists_period_rescale_inl a)) =
@@ -396,8 +410,8 @@ section Grading
 
 variable [CommRing R] [AddMonoid H] {N : H →+ ℝ} {ι : Type*} {f : H → ι} {i : ι}
 
-/-- The residue of a homogeneous series of degree `i` is homogeneous of degree `i` in the group
-ring of the period kernel. -/
+/-- The residue of a homogeneous series of degree {lean}`i` is homogeneous of degree {lean}`i` in
+the group ring of the period kernel. -/
 theorem residue_mem_gradeBy {a : nonnegSubring R N}
     (ha : (a : NovikovSeries R H N) ∈ gradeBy R N f i) :
     residue R N a ∈ AddMonoidAlgebra.gradeBy R (fun k : mker N => f k) i := by
@@ -421,8 +435,8 @@ theorem ofMker_mem_gradeBy {x : AddMonoidAlgebra R (mker N)}
     exact hx (Finsupp.mem_support_iff.2 hh)
   · exact absurd (coeff_ofMker_of_ne_zero x hN) hh
 
-/-- After the action-weighted extension, the residue of a homogeneous series of degree `i`, for
-a degree `μ` of the first component, is homogeneous of degree `i` in `R[G]`. -/
+/-- After the action-weighted extension, the residue of a homogeneous series of degree {lean}`i`,
+for a degree {lean}`μ` of the first component, is homogeneous of degree {lean}`i` in $`R[G]`. -/
 theorem residueEquivCoprodId_mk_mem_gradeBy {G : Type*} [AddMonoid G] {E : G →+ ℝ}
     {μ : G → ι} {a : nonnegSubring R (E.coprod (AddMonoidHom.id ℝ))}
     (ha : (a : NovikovSeries R (G × ℝ) (E.coprod (AddMonoidHom.id ℝ))) ∈

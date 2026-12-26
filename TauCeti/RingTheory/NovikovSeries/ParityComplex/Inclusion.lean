@@ -9,86 +9,93 @@ public import TauCeti.RingTheory.NovikovSeries.Inclusion
 public import TauCeti.RingTheory.NovikovSeries.ParityComplex.SignRefined
 import Mathlib.RingTheory.Spectrum.Prime.Noetherian
 import TauCeti.RingTheory.KrullDimension.Zero
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The parity torsions in different Novikov completions
 
-Let `ψ : H →+ ℤ` be an even index character and `D` an index-graded matrix with `D * D = 0`, whose
-entries are Novikov series for a period map `N`. Its parity torsion
-(`TauCeti.NovikovSeries.parityComplexTorsion`) lives in an algebra over the Novikov series on the
-kernel `K = ker ψ`. For a second period map `N'` such that every exponent of positive `N`-period
-has positive `N'`-period, the entries of `D` are also Novikov series for `N'`
-(`TauCeti.NovikovSeries.inclusion`), and this file compares the two parity torsions.
+Let $`\psi`, an additive homomorphism from $`H` to $`\mathbb{Z}`, be an even index character and
+$`D` an index-graded matrix with $`D \cdot D = 0`, whose entries are Novikov series for a period map
+$`N`. Its parity torsion ({name}`TauCeti.NovikovSeries.parityComplexTorsion`) lives in an algebra
+over the Novikov series on the kernel $`K = \ker \psi`. For a second period map $`N'` such that
+every exponent of positive $`N`-period has positive $`N'`-period, the entries of $`D` are also
+Novikov series for $`N'` ({name}`TauCeti.NovikovSeries.inclusion`), and this file compares the two
+parity torsions.
 
-The inclusion keeps the coefficients, so it commutes with moving a series to degree `0` and
-restricting it to `K` (`TauCeti.NovikovSeries.shiftToKer_inclusion`), hence with the parity matrix
-(`TauCeti.NovikovSeries.parityMatrix_map_inclusion`). By the naturality of the parity torsion, a map
-of reduced Artinian algebras compatible with the inclusion sends the parity torsion for `N` to the
-parity torsion for `N'` (`TauCeti.NovikovSeries.map_parityComplexTorsion_map_inclusion`), and the
-same holds for the classes modulo signed deck monomials
-(`TauCeti.NovikovSeries.map_parityComplexTorsionClass_map_inclusion`).
+The inclusion keeps the coefficients, so it commutes with moving a series to degree $`0` and
+restricting it to $`K` ({forward}`TauCeti.NovikovSeries.shiftToKer_inclusion`), hence with the
+parity matrix ({forward}`TauCeti.NovikovSeries.parityMatrix_map_inclusion`). By the naturality of
+the parity torsion, a map of reduced Artinian algebras compatible with the inclusion sends the
+parity torsion for $`N` to the parity torsion for $`N'`
+({forward}`TauCeti.NovikovSeries.map_parityComplexTorsion_map_inclusion`), and the same holds for
+the classes modulo signed deck monomials
+({forward}`TauCeti.NovikovSeries.map_parityComplexTorsionClass_map_inclusion`).
 
-The main case is `N = 0`. Then the entries of `D` are finitely supported, so `D` is a matrix over
-the group ring `R[H] ≅ Nov(R, H, 0)` (`TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`), as
-when every entry of a Floer–Novikov differential counts finitely many trajectories. Its parity
-torsion for `N = 0` is a group-ring value, in the total ring of fractions
-of `R[K]`, and the parity torsion of the same matrix in the completion along any nonzero period map
-`N'` is its image (`TauCeti.NovikovSeries.map_inclusion_parityComplexTorsion`). Two nonzero period
-maps that are not positive multiples of each other give different completions of the group ring
-(`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`): the two completed parity torsions are
-then comparable through the common group-ring value, and not by identifying the completions. For a
-finitely generated `H` and coefficients `R` without zero divisors, the map of total rings of
+The main case is $`N = 0`. Then the entries of $`D` are finitely supported, so $`D` is a matrix over
+the group ring $`R[H] \cong \operatorname{Nov}(R, H, 0)`
+({name}`TauCeti.NovikovSeries.addMonoidAlgebraRingEquiv`), as when every entry of a Floer–Novikov
+differential counts finitely many trajectories. Its parity torsion for $`N = 0` is a group-ring
+value, in the total ring of fractions of $`R[K]`, and the parity torsion of the same matrix in the
+completion along any nonzero period map $`N'` is its image
+({forward}`TauCeti.NovikovSeries.map_inclusion_parityComplexTorsion`). Two nonzero period maps that
+are not positive multiples of each other give different completions of the group ring
+({name}`TauCeti.NovikovSeries.range_coeff_eq_range_coeff_iff`): the two completed parity torsions
+are then comparable through the common group-ring value, and not by identifying the completions. For
+a finitely generated $`H` and coefficients $`R` without zero divisors, the map of total rings of
 fractions induced by the inclusion is injective, so the completed parity torsion vanishes, is a
 unit, or lies in a prime exactly when the group-ring value does, or lies in its preimage
-(`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_eq_zero_iff`,
-`TauCeti.NovikovSeries.isUnit_parityComplexTorsion_map_inclusion_iff`,
-`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_mem_iff`). In particular the parity
-complex is acyclic over every field component of one completion exactly when it is so over every
-field component of the group ring's total ring of fractions. Nor does the inclusion identify more
-torsion classes modulo signed deck monomials: two matrices have the same completed parity torsion
-class exactly when they have the same group-ring class
-(`TauCeti.NovikovSeries.parityComplexTorsionClass_map_inclusion_eq_iff`).
+({forward}`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_eq_zero_iff`,
+{forward}`TauCeti.NovikovSeries.isUnit_parityComplexTorsion_map_inclusion_iff`,
+{forward}`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_mem_iff`). In particular the
+parity complex is acyclic over every field component of one completion exactly when it is so over
+every field component of the group ring's total ring of fractions. Nor does the inclusion identify
+more torsion classes modulo signed deck monomials: two matrices have the same completed parity
+torsion class exactly when they have the same group-ring class
+({forward}`TauCeti.NovikovSeries.parityComplexTorsionClass_map_inclusion_eq_iff`).
 
 All of this holds for the sign-refined parity torsion
-(`TauCeti.NovikovSeries.signRefinedParityComplexTorsion`), the componentwise signed refinement whose
-product with the zeta function is unchanged at the death and birth of a pair, through its naturality
-(`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_of_parityMatrix_eq`): its value and its
-class in a larger completion are the images of those in the smaller one
-(`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_map_inclusion`,
-`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsionClass_map_inclusion`,
-`TauCeti.NovikovSeries.map_inclusion_signRefinedParityComplexTorsion`), with the same vanishing,
-unit, component and class comparisons.
+({name}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion`), the componentwise signed refinement
+whose product with the zeta function is unchanged at the death and birth of a pair, through its
+naturality ({name}`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_of_parityMatrix_eq`):
+its value and its class in a larger completion are the images of those in the smaller one
+({forward}`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_map_inclusion`,
+{forward}`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsionClass_map_inclusion`,
+{forward}`TauCeti.NovikovSeries.map_inclusion_signRefinedParityComplexTorsion`), with the same
+vanishing, unit, component and class comparisons.
 
 ## Main results
 
-* `TauCeti.NovikovSeries.shiftToKer_inclusion`, `TauCeti.NovikovSeries.parityMatrix_map_inclusion`:
-  the inclusion commutes with `shiftToKer` and with the parity matrix.
-* `TauCeti.NovikovSeries.map_parityComplexTorsion_map_inclusion`,
-  `TauCeti.NovikovSeries.map_parityComplexTorsionClass_map_inclusion`: a map of reduced Artinian
-  algebras compatible with the inclusion sends the parity torsion, and its class, for `N` to those
-  for `N'`.
-* `TauCeti.NovikovSeries.map_inclusion_parityComplexTorsion`: in the total rings of fractions, the
-  parity torsion for `N'` is the image of the parity torsion for `N`, for instance of the group-ring
-  value for `N = 0`.
-* `TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_eq_zero_iff`,
-  `TauCeti.NovikovSeries.isUnit_parityComplexTorsion_map_inclusion_iff`,
-  `TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_mem_iff`: the parity torsion for `N'`
-  vanishes, is a unit, or lies in a prime exactly when the one for `N` does, or lies in its
-  preimage.
-* `TauCeti.NovikovSeries.parityComplexTorsionClass_map_inclusion_eq_iff`: two matrices have the same
-  parity torsion class for `N'` exactly when they have the same class for `N`.
-* `TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_map_inclusion`,
-  `TauCeti.NovikovSeries.map_signRefinedParityComplexTorsionClass_map_inclusion`,
-  `TauCeti.NovikovSeries.map_inclusion_signRefinedParityComplexTorsion`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_map_inclusion_eq_zero_iff`,
-  `TauCeti.NovikovSeries.isUnit_signRefinedParityComplexTorsion_map_inclusion_iff`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsion_map_inclusion_mem_iff`,
-  `TauCeti.NovikovSeries.signRefinedParityComplexTorsionClass_map_inclusion_eq_iff`: the same for
-  the sign-refined parity torsion and its class.
+* {forward}`TauCeti.NovikovSeries.shiftToKer_inclusion`,
+  {forward}`TauCeti.NovikovSeries.parityMatrix_map_inclusion`: the inclusion commutes with
+  {name}`TauCeti.NovikovSeries.shiftToKer` and with the parity matrix.
+* {forward}`TauCeti.NovikovSeries.map_parityComplexTorsion_map_inclusion`,
+  {forward}`TauCeti.NovikovSeries.map_parityComplexTorsionClass_map_inclusion`: a map of reduced
+  Artinian algebras compatible with the inclusion sends the parity torsion, and its class, for $`N`
+  to those for $`N'`.
+* {forward}`TauCeti.NovikovSeries.map_inclusion_parityComplexTorsion`: in the total rings of
+  fractions, the parity torsion for $`N'` is the image of the parity torsion for $`N`, for instance
+  of the group-ring value for $`N = 0`.
+* {forward}`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_eq_zero_iff`,
+  {forward}`TauCeti.NovikovSeries.isUnit_parityComplexTorsion_map_inclusion_iff`,
+  {forward}`TauCeti.NovikovSeries.parityComplexTorsion_map_inclusion_mem_iff`: the parity torsion
+  for $`N'` vanishes, is a unit, or lies in a prime exactly when the one for $`N` does, or lies in
+  its preimage.
+* {forward}`TauCeti.NovikovSeries.parityComplexTorsionClass_map_inclusion_eq_iff`: two matrices have
+  the same parity torsion class for $`N'` exactly when they have the same class for $`N`.
+* {forward}`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsion_map_inclusion`,
+  {forward}`TauCeti.NovikovSeries.map_signRefinedParityComplexTorsionClass_map_inclusion`,
+  {forward}`TauCeti.NovikovSeries.map_inclusion_signRefinedParityComplexTorsion`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_map_inclusion_eq_zero_iff`,
+  {forward}`TauCeti.NovikovSeries.isUnit_signRefinedParityComplexTorsion_map_inclusion_iff`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsion_map_inclusion_mem_iff`,
+  {forward}`TauCeti.NovikovSeries.signRefinedParityComplexTorsionClass_map_inclusion_eq_iff`: the
+  same for the sign-refined parity torsion and its class.
 
 ## References
 
-* M. Hutchings, *Reidemeister torsion in generalized Morse theory*, Forum Math. 14 (2002),
+* M. Hutchings, _Reidemeister torsion in generalized Morse theory_, Forum Math. 14 (2002),
   Section 2.
 * Y.-J. Lee, *Reidemeister torsion in Floer–Novikov theory and counting pseudo-holomorphic tori,
   I*, J. Symplectic Geom. 3 (2005), §2.
@@ -111,9 +118,9 @@ section ParityMatrix
 
 variable [CommSemiring R]
 
-/-- **The inclusion commutes with `shiftToKer`.** Viewing a series as one for `N'` and then moving
-it to degree `0` and restricting it to `ker ψ` is the same as doing so first and then viewing the
-result as a series for `N'` on `ker ψ`. -/
+/-- *The inclusion commutes with {name}`shiftToKer`.* Viewing a series as one for {lean}`N'` and
+then moving it to degree $`0` and restricting it to $`\ker \psi` is the same as doing so first and
+then viewing the result as a series for {lean}`N'` on $`\ker \psi`. -/
 @[simp]
 theorem shiftToKer_inclusion (g : H) (d : ℤ) (a : NovikovSeries R H N) :
     shiftToKer ψ g d (inclusion hN a) =
@@ -122,9 +129,9 @@ theorem shiftToKer_inclusion (g : H) (d : ℤ) (a : NovikovSeries R H N) :
   ext k
   rw [coeff_shiftToKer, coeff_inclusion, coeff_inclusion, coeff_shiftToKer]
 
-/-- **The inclusion commutes with the parity matrix.** The parity matrix of `D` mapped into the
-completion for `N'` is the parity matrix of `D` with the inclusion
-`Nov(R, K, N|K) →+* Nov(R, K, N'|K)` applied to every entry. -/
+/-- *The inclusion commutes with the parity matrix.* The parity matrix of {lean}`D` mapped into the
+completion for {lean}`N'` is the parity matrix of {lean}`D` with the inclusion from
+$`\operatorname{Nov}(R, K, N|K)` to $`\operatorname{Nov}(R, K, N'|K)` applied to every entry. -/
 @[simp]
 theorem parityMatrix_map_inclusion {ι : Type*} (g : H) (deg : ι → ℤ)
     (D : Matrix ι ι (NovikovSeries R H N)) :
@@ -149,10 +156,10 @@ variable [CommRing R] {ι : Type v} [Fintype ι] {g : H} {deg : ι → ℤ}
   [Algebra (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q] [CommRing Q'] [IsArtinianRing Q']
   [IsReduced Q'] [Algebra (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q']
 
-/-- **The parity torsion in a larger completion.** A ring homomorphism `φ : Q →+* Q'` between
-reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(R, K, N'|K)`, compatible with the
-inclusion, sends the parity torsion of `D` to the parity torsion of `D` viewed over the completion
-for `N'`. -/
+/-- *The parity torsion in a larger completion.* A ring homomorphism {lean}`φ : Q →+* Q'` between
+reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(R, K, N'|K)`, compatible with the inclusion, sends the parity torsion of
+{lean}`D` to the parity torsion of {lean}`D` viewed over the completion for {lean}`N'`. -/
 theorem map_parityComplexTorsion_map_inclusion (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q').comp
@@ -162,10 +169,10 @@ theorem map_parityComplexTorsion_map_inclusion (φ : Q →+* Q')
   map_parityComplexTorsion_of_parityMatrix_eq ψ hg hψ hD hDD _
     (parityMatrix_map_inclusion ψ hN g deg D) φ hφ
 
-/-- **The parity torsion class in a larger completion.** A ring homomorphism `φ : Q →+* Q'` between
-reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(R, K, N'|K)`, compatible with the
-inclusion, sends the parity torsion class of `D` to the parity torsion class of `D` viewed over the
-completion for `N'`. -/
+/-- *The parity torsion class in a larger completion.* A ring homomorphism {lean}`φ : Q →+* Q'`
+between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(R, K, N'|K)`, compatible with the inclusion, sends the parity torsion class of
+{lean}`D` to the parity torsion class of {lean}`D` viewed over the completion for {lean}`N'`. -/
 theorem map_parityComplexTorsionClass_map_inclusion (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q').comp
@@ -184,10 +191,11 @@ variable [NoZeroDivisors R] [AddGroup.FG H]
   [IsFractionRing (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q]
   [IsFractionRing (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q']
 
-/-- **The group-ring value of the parity torsion.** In the total rings of fractions, the map
-induced by the inclusion of completions sends the parity torsion of `D` for `N` to the parity
-torsion of `D` for `N'`. For `N = 0` the first is a value in the total ring of fractions of the
-group ring `R[ker ψ]`, and the second is its image in the completion along `N'`. -/
+/-- *The group-ring value of the parity torsion.* In the total rings of fractions, the map induced
+by the inclusion of completions sends the parity torsion of {lean}`D` for {lean}`N` to the parity
+torsion of {lean}`D` for {lean}`N'`. For $`N = 0` the first is a value in the total ring of
+fractions of the group ring $`R[\ker \psi]`, and the second is its image in the completion along
+{lean}`N'`. -/
 theorem map_inclusion_parityComplexTorsion :
     (IsLocalization.map Q' (inclusion (R := R) 
           (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype))
@@ -196,8 +204,8 @@ theorem map_inclusion_parityComplexTorsion :
       parityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' :=
   map_parityComplexTorsion_map_inclusion ψ hN hg hψ hD hDD _ (IsLocalization.map_comp _)
 
-/-- In the total rings of fractions, the parity torsion of `D` for `N'` vanishes exactly when the
-parity torsion of `D` for `N` does. -/
+/-- In the total rings of fractions, the parity torsion of {lean}`D` for {lean}`N'` vanishes exactly
+when the parity torsion of {lean}`D` for {lean}`N` does. -/
 theorem parityComplexTorsion_map_inclusion_eq_zero_iff :
     parityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' = 0 ↔
       parityComplexTorsion ψ g deg D hg hψ hD hDD Q = 0 := by
@@ -205,9 +213,10 @@ theorem parityComplexTorsion_map_inclusion_eq_zero_iff :
     map_eq_zero_iff _
       (map_inclusion_injective (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype) Q Q')]
 
-/-- In the total rings of fractions, the parity torsion of `D` for `N'` is a unit exactly when the
-parity torsion of `D` for `N` is: the parity complex is acyclic over every field component of the
-one total ring of fractions exactly when it is so over every field component of the other. -/
+/-- In the total rings of fractions, the parity torsion of {lean}`D` for {lean}`N'` is a unit
+exactly when the parity torsion of {lean}`D` for {lean}`N` is: the parity complex is acyclic over
+every field component of the one total ring of fractions exactly when it is so over every field
+component of the other. -/
 theorem isUnit_parityComplexTorsion_map_inclusion_iff :
     IsUnit (parityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q') ↔
       IsUnit (parityComplexTorsion ψ g deg D hg hψ hD hDD Q) := by
@@ -215,11 +224,11 @@ theorem isUnit_parityComplexTorsion_map_inclusion_iff :
   exact isUnit_map_iff_of_injective_of_krullDimLE_zero
     (map_inclusion_injective (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype) Q Q')
 
-/-- **Component compatibility.** In the total rings of fractions, the parity torsion of `D` for
-`N'` lies in a prime `m'` exactly when the parity torsion of `D` for `N` lies in the preimage of
-`m'`. Both rings being reduced and Artinian, this says that the component of the one torsion in the
-field of `m'` vanishes exactly when the component of the other in the field of its preimage
-does. -/
+/-- *Component compatibility.* In the total rings of fractions, the parity torsion of {lean}`D` for
+{lean}`N'` lies in a prime {lean}`m'` exactly when the parity torsion of {lean}`D` for {lean}`N`
+lies in the preimage of {lean}`m'`. Both rings being reduced and Artinian, this says that the
+component of the one torsion in the field of {lean}`m'` vanishes exactly when the component of the
+other in the field of its preimage does. -/
 theorem parityComplexTorsion_map_inclusion_mem_iff (m' : PrimeSpectrum Q') :
     parityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' ∈ m'.asIdeal ↔
       parityComplexTorsion ψ g deg D hg hψ hD hDD Q ∈
@@ -229,12 +238,12 @@ theorem parityComplexTorsion_map_inclusion_mem_iff (m' : PrimeSpectrum Q') :
   rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap,
     map_inclusion_parityComplexTorsion ψ hN hg hψ hD hDD]
 
-/-- **Torsion classes are compared through the smaller completion.** In the total rings of
-fractions, two index-graded matrices `D` and `D₂` over the completion for `N` have the same parity
-torsion class over the completion for `N'` exactly when they have the same parity torsion class over
-the completion for `N`. For `N = 0` this compares the completed classes of two group-ring complexes
-through their group-ring classes: the inclusion introduces no new identification by signed deck
-monomials. -/
+/-- *Torsion classes are compared through the smaller completion.* In the total rings of fractions,
+two index-graded matrices {lean}`D` and {lean}`D₂` over the completion for {lean}`N` have the same
+parity torsion class over the completion for {lean}`N'` exactly when they have the same parity
+torsion class over the completion for {lean}`N`. For $`N = 0` this compares the completed classes of
+two group-ring complexes through their group-ring classes: the inclusion introduces no new
+identification by signed deck monomials. -/
 theorem parityComplexTorsionClass_map_inclusion_eq_iff {κ : Type v} [Fintype κ] {deg₂ : κ → ℤ}
     {D₂ : Matrix κ κ (NovikovSeries R H N)}
     (hD₂ : ∀ i k, D₂ i k ∈ gradeBy R N ψ (deg₂ i + 1 - deg₂ k)) (hDD₂ : D₂ * D₂ = 0)
@@ -258,10 +267,11 @@ end FractionRing
 
 section SignRefined
 
-/-- **The sign-refined parity torsion in a larger completion.** A ring homomorphism
-`φ : Q →+* Q'` between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(R, K, N'|K)`,
-compatible with the inclusion, sends the sign-refined parity torsion of `D` to the sign-refined
-parity torsion of `D` viewed over the completion for `N'`. -/
+/-- *The sign-refined parity torsion in a larger completion.* A ring homomorphism
+{lean}`φ : Q →+* Q'` between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(R, K, N'|K)`, compatible with the inclusion, sends the sign-refined parity
+torsion of {lean}`D` to the sign-refined parity torsion of {lean}`D` viewed over the completion for
+{lean}`N'`. -/
 theorem map_signRefinedParityComplexTorsion_map_inclusion (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q').comp
@@ -271,10 +281,11 @@ theorem map_signRefinedParityComplexTorsion_map_inclusion (φ : Q →+* Q')
   map_signRefinedParityComplexTorsion_of_parityMatrix_eq ψ hg hψ hD hDD _
     (parityMatrix_map_inclusion ψ hN g deg D) φ hφ
 
-/-- **The sign-refined parity torsion class in a larger completion.** A ring homomorphism
-`φ : Q →+* Q'` between reduced Artinian algebras over `Nov(R, K, N|K)` and `Nov(R, K, N'|K)`,
-compatible with the inclusion, sends the sign-refined parity torsion class of `D` to the
-sign-refined parity torsion class of `D` viewed over the completion for `N'`. -/
+/-- *The sign-refined parity torsion class in a larger completion.* A ring homomorphism
+{lean}`φ : Q →+* Q'` between reduced Artinian algebras over $`\operatorname{Nov}(R, K, N|K)` and
+$`\operatorname{Nov}(R, K, N'|K)`, compatible with the inclusion, sends the sign-refined parity
+torsion class of {lean}`D` to the sign-refined parity torsion class of {lean}`D` viewed over the
+completion for {lean}`N'`. -/
 theorem map_signRefinedParityComplexTorsionClass_map_inclusion (φ : Q →+* Q')
     (hφ : φ.comp (algebraMap (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q) =
       (algebraMap (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q').comp
@@ -294,11 +305,11 @@ variable [NoZeroDivisors R] [AddGroup.FG H]
   [IsFractionRing (NovikovSeries R ψ.ker (N.comp ψ.ker.subtype)) Q]
   [IsFractionRing (NovikovSeries R ψ.ker (N'.comp ψ.ker.subtype)) Q']
 
-/-- **The group-ring value of the sign-refined parity torsion.** In the total rings of fractions,
-the map induced by the inclusion of completions sends the sign-refined parity torsion of `D` for `N`
-to the sign-refined parity torsion of `D` for `N'`. For `N = 0` the first is a value in the total
-ring of fractions of the group ring `R[ker ψ]`, and the second is its image in the completion along
-`N'`. -/
+/-- *The group-ring value of the sign-refined parity torsion.* In the total rings of fractions, the
+map induced by the inclusion of completions sends the sign-refined parity torsion of {lean}`D` for
+{lean}`N` to the sign-refined parity torsion of {lean}`D` for {lean}`N'`. For $`N = 0` the first is
+a value in the total ring of fractions of the group ring $`R[\ker \psi]`, and the second is its
+image in the completion along {lean}`N'`. -/
 theorem map_inclusion_signRefinedParityComplexTorsion :
     (IsLocalization.map Q' (inclusion (R := R)
           (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype))
@@ -307,8 +318,8 @@ theorem map_inclusion_signRefinedParityComplexTorsion :
       signRefinedParityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' :=
   map_signRefinedParityComplexTorsion_map_inclusion ψ hN hg hψ hD hDD _ (IsLocalization.map_comp _)
 
-/-- In the total rings of fractions, the sign-refined parity torsion of `D` for `N'` vanishes
-exactly when the sign-refined parity torsion of `D` for `N` does. -/
+/-- In the total rings of fractions, the sign-refined parity torsion of {lean}`D` for {lean}`N'`
+vanishes exactly when the sign-refined parity torsion of {lean}`D` for {lean}`N` does. -/
 theorem signRefinedParityComplexTorsion_map_inclusion_eq_zero_iff :
     signRefinedParityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' = 0 ↔
       signRefinedParityComplexTorsion ψ g deg D hg hψ hD hDD Q = 0 := by
@@ -316,8 +327,8 @@ theorem signRefinedParityComplexTorsion_map_inclusion_eq_zero_iff :
     map_eq_zero_iff _
       (map_inclusion_injective (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype) Q Q')]
 
-/-- In the total rings of fractions, the sign-refined parity torsion of `D` for `N'` is a unit
-exactly when the sign-refined parity torsion of `D` for `N` is. -/
+/-- In the total rings of fractions, the sign-refined parity torsion of {lean}`D` for {lean}`N'` is
+a unit exactly when the sign-refined parity torsion of {lean}`D` for {lean}`N` is. -/
 theorem isUnit_signRefinedParityComplexTorsion_map_inclusion_iff :
     IsUnit (signRefinedParityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q') ↔
       IsUnit (signRefinedParityComplexTorsion ψ g deg D hg hψ hD hDD Q) := by
@@ -325,10 +336,10 @@ theorem isUnit_signRefinedParityComplexTorsion_map_inclusion_iff :
   exact isUnit_map_iff_of_injective_of_krullDimLE_zero
     (map_inclusion_injective (AddMonoidHom.forall_pos_imp_pos_comp hN ψ.ker.subtype) Q Q')
 
-/-- **Component compatibility.** In the total rings of fractions, the sign-refined parity torsion
-of `D` for `N'` lies in a prime `m'` exactly when the sign-refined parity torsion of `D` for `N`
-lies in the preimage of `m'`: its component in the field of `m'` vanishes exactly when the
-component of the other in the field of the preimage does. -/
+/-- *Component compatibility.* In the total rings of fractions, the sign-refined parity torsion of
+{lean}`D` for {lean}`N'` lies in a prime {lean}`m'` exactly when the sign-refined parity torsion of
+{lean}`D` for {lean}`N` lies in the preimage of {lean}`m'`: its component in the field of {lean}`m'`
+vanishes exactly when the component of the other in the field of the preimage does. -/
 theorem signRefinedParityComplexTorsion_map_inclusion_mem_iff (m' : PrimeSpectrum Q') :
     signRefinedParityComplexTorsion ψ g deg (D.map (inclusion hN)) hg hψ hD' hDD' Q' ∈
         m'.asIdeal ↔
@@ -339,10 +350,10 @@ theorem signRefinedParityComplexTorsion_map_inclusion_mem_iff (m' : PrimeSpectru
   rw [PrimeSpectrum.comap_asIdeal, Ideal.mem_comap,
     map_inclusion_signRefinedParityComplexTorsion ψ hN hg hψ hD hDD]
 
-/-- **Sign-refined torsion classes are compared through the smaller completion.** In the total
-rings of fractions, two index-graded matrices `D` and `D₂` over the completion for `N` have the
-same sign-refined parity torsion class over the completion for `N'` exactly when they have the same
-sign-refined parity torsion class over the completion for `N`. -/
+/-- *Sign-refined torsion classes are compared through the smaller completion.* In the total rings
+of fractions, two index-graded matrices {lean}`D` and {lean}`D₂` over the completion for {lean}`N`
+have the same sign-refined parity torsion class over the completion for {lean}`N'` exactly when they
+have the same sign-refined parity torsion class over the completion for {lean}`N`. -/
 theorem signRefinedParityComplexTorsionClass_map_inclusion_eq_iff {κ : Type v} [Fintype κ]
     {deg₂ : κ → ℤ} {D₂ : Matrix κ κ (NovikovSeries R H N)}
     (hD₂ : ∀ i k, D₂ i k ∈ gradeBy R N ψ (deg₂ i + 1 - deg₂ k)) (hDD₂ : D₂ * D₂ = 0)

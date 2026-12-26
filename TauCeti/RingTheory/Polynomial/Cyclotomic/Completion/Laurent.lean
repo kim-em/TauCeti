@@ -10,71 +10,78 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Seri
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Taylor.Basic
 
 import Mathlib.RingTheory.PowerSeries.WellKnown
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The unit `q` and the Laurent map of a cyclotomic completion
+# The unit $`q` and the Laurent map of a cyclotomic completion
 
-Every index of the cyclotomic completion `R[q]^S = CycloCompletion R S` is a product of
-cyclotomic polynomials, and every cyclotomic polynomial has a unit constant coefficient
-(`TauCeti.isUnit_coeff_zero_of_mem_cycloIndex`). So `q` is a unit modulo every index, hence a
-unit of the completion. This holds over every commutative ring and for every set of orders `S`,
+Every index of the cyclotomic completion $`R[q]^S` = {name}`TauCeti.CycloCompletion` $`R` $`S` is a
+product of cyclotomic polynomials, and every cyclotomic polynomial has a unit constant coefficient
+({name}`TauCeti.isUnit_coeff_zero_of_mem_cycloIndex`). So $`q` is a unit modulo every index, hence a
+unit of the completion. This holds over every commutative ring and for every set of orders $`S`,
 including the zero completion, with no hypothesis relating the orders.
 
-The unit `q` gives the Laurent-polynomial map `R[q, q⁻¹] → R[q]^S`, the evaluation of Laurent
-polynomials at `q`. It extends the polynomial map, is the only `R`-algebra map that does, commutes
+The unit $`q` gives the Laurent-polynomial map $`R[q, q^{-1}] \to R[q]^S`, the evaluation of Laurent
+polynomials at $`q`. It extends the polynomial map, is the only $`R`-algebra map that does, commutes
 with coefficient change and order restriction, and is injective exactly when the polynomial map
-is: when `S` contains a positive order or `R` is the zero ring.
+is: when $`S` contains a positive order or $`R` is the zero ring.
 
-Modulo an index `f` of `R[q]^S`, the Laurent map induces the comparison isomorphism
-`R[q, q⁻¹]/(f) ≃ R[q]/(f)`. This gives the *Laurent image criterion* of Habiro's proof of
-Proposition 7.3: if `f x` is a Laurent polynomial `g` for some `x ∈ R[q]^S`, then `g` vanishes
-modulo `f`, so `f` divides `g` among the Laurent polynomials, and as `f` is a non-zero-divisor
-of `R[q]^S`, `x` is the Laurent polynomial `g / f`.
+Modulo an index $`f` of $`R[q]^S`, the Laurent map induces the comparison isomorphism
+$`R[q, q^{-1}]/(f) \simeq R[q]/(f)`. This gives the _Laurent image criterion_ of Habiro's proof of
+Proposition 7.3: if $`f x` is a Laurent polynomial $`g` for some $`x \in R[q]^S`, then $`g` vanishes
+modulo $`f`, so $`f` divides $`g` among the Laurent polynomials, and as $`f` is a non-zero-divisor
+of $`R[q]^S`, $`x` is the Laurent polynomial $`g / f`.
 
-In the full completion `R[q]^{ℕ_{>0}}` the inverse of `q` has the explicit factorial expansion
-`q⁻¹ = ∑_{n ≥ 0} q ^ n P_n`, `P_n = (1 - q) ⋯ (1 - q ^ n)`. This follows from the polynomial
-telescoping identity `q ∑_{n < N} q ^ n P_n = 1 - P_N`
-(`TauCeti.X_mul_sum_X_pow_mul_factorialPoly`), since `P_N` vanishes modulo `P_N`. As
-`deg q ^ n ≤ n`, the normalized factorial digits of `q⁻¹` are the powers `q ^ n`.
+In the full completion $`R[q]^{\mathbb{N}_{>0}}` the inverse of $`q` has the explicit factorial
+expansion $`q^{-1} = \sum_{n \ge 0} q^n P_n`, $`P_n = (1 - q) \cdots (1 - q^n)`. This follows from
+the polynomial telescoping identity $`q \sum_{n < N} q^n P_n = 1 - P_N`
+({name}`TauCeti.X_mul_sum_X_pow_mul_factorialPoly`), since $`P_N` vanishes modulo $`P_N`. As
+$`\deg q^n \le n`, the normalized factorial digits of $`q^{-1}` are the powers $`q^n`.
 
-The inverse of `q` does not make the cyclotomic factors units: over a nonzero ring the image of
-`Φ_n`, `n ∈ S` positive, is never a unit (`TauCeti.CycloCompletion.not_isUnit_fromPoly_cyclotomic`).
+The inverse of $`q` does not make the cyclotomic factors units: over a nonzero ring the image of
+$`\Phi_n`, $`n \in S` positive, is never a unit
+({name}`TauCeti.CycloCompletion.not_isUnit_fromPoly_cyclotomic`).
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.unitX R S`: the variable `q` as a unit of `R[q]^S`.
-* `TauCeti.CycloCompletion.fromLaurent R S`: the Laurent-polynomial map `R[q, q⁻¹] → R[q]^S`.
+* {forward}`TauCeti.CycloCompletion.unitX` $`R` $`S`: the variable $`q` as a unit of $`R[q]^S`.
+* {forward}`TauCeti.CycloCompletion.fromLaurent` $`R` $`S`: the Laurent-polynomial map
+  $`R[q, q^{-1}] \to R[q]^S`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.isUnit_fromPoly_X`: `q` is a unit of the completion.
-* `TauCeti.CycloCompletion.fromPoly_X_mul_val_inv_unitX`,
-  `TauCeti.CycloCompletion.val_inv_unitX_mul_fromPoly_X`: the inverse identities.
-* `TauCeti.CycloCompletion.root_mul_proj_val_inv_unitX`: modulo every index, `q⁻¹` is the
-  inverse of the class of `q`.
-* `TauCeti.CycloCompletion.map_unitX`, `TauCeti.CycloCompletion.restrict_unitX`: coefficient change
-  and order restriction preserve the unit `q`, hence its inverse.
-* `TauCeti.CycloCompletion.fromLaurent_toLaurent`, `TauCeti.CycloCompletion.eq_fromLaurent`: the
-  Laurent map extends the polynomial map, and is the only `R`-algebra map that does.
-* `TauCeti.CycloCompletion.ker_proj_comp_fromLaurent`, `TauCeti.CycloCompletion.proj_fromLaurent`:
-  followed by the projection `R[q]^S → R[q]/(f)` to an index `f`, the Laurent map has kernel `(f)`
-  and induces the comparison isomorphism `R[T;T⁻¹] ⧸ (f) ≃ R[q]/(f)` of
-  `TauCeti.quotientSpanToLaurentAlgEquiv`.
-* `TauCeti.CycloCompletion.exists_eq_fromLaurent_of_fromPoly_mul_eq`: the Laurent image criterion,
-  if `f x` is a Laurent polynomial `g` for an index `f`, then `f` divides `g` among the Laurent
-  polynomials and `x` is the Laurent polynomial `g / f`.
-* `TauCeti.CycloCompletion.fromLaurent_injective_iff`: the Laurent map is injective exactly when
-  `S` contains a positive order or `R` is the zero ring.
-* `TauCeti.CycloCompletion.val_inv_unitX_eq_factorialSeries`: in the full completion,
-  `q⁻¹ = ∑_{n ≥ 0} q ^ n P_n`.
-* `TauCeti.CycloCompletion.factorialDigit_val_inv_unitX`: the `n`th normalized factorial digit of
-  `q⁻¹` is `q ^ n`.
-* `TauCeti.CycloCompletion.taylorAt_one_val_inv_unitX`: when `1 ∈ S`, the Taylor expansion of
-  `q⁻¹` at one is the alternating geometric series `∑ (-1) ^ n X ^ n`.
+* {forward}`TauCeti.CycloCompletion.isUnit_fromPoly_X`: $`q` is a unit of the completion.
+* {forward}`TauCeti.CycloCompletion.fromPoly_X_mul_val_inv_unitX`,
+  {forward}`TauCeti.CycloCompletion.val_inv_unitX_mul_fromPoly_X`: the inverse identities.
+* {forward}`TauCeti.CycloCompletion.root_mul_proj_val_inv_unitX`: modulo every index, $`q^{-1}` is
+  the inverse of the class of $`q`.
+* {forward}`TauCeti.CycloCompletion.map_unitX`, {forward}`TauCeti.CycloCompletion.restrict_unitX`:
+  coefficient change and order restriction preserve the unit $`q`, hence its inverse.
+* {forward}`TauCeti.CycloCompletion.fromLaurent_toLaurent`,
+  {forward}`TauCeti.CycloCompletion.eq_fromLaurent`: the Laurent map extends the polynomial map, and
+  is the only $`R`-algebra map that does.
+* {forward}`TauCeti.CycloCompletion.ker_proj_comp_fromLaurent`,
+  {forward}`TauCeti.CycloCompletion.proj_fromLaurent`: followed by the projection
+  $`R[q]^S \to R[q]/(f)` to an index $`f`, the Laurent map has kernel $`(f)` and induces the
+  comparison isomorphism $`R[T;T^{-1}]/(f) \simeq R[q]/(f)` of
+  {name}`TauCeti.quotientSpanToLaurentAlgEquiv`.
+* {forward}`TauCeti.CycloCompletion.exists_eq_fromLaurent_of_fromPoly_mul_eq`: the Laurent image
+  criterion, if $`f x` is a Laurent polynomial $`g` for an index $`f`, then $`f` divides $`g` among
+  the Laurent polynomials and $`x` is the Laurent polynomial $`g / f`.
+* {forward}`TauCeti.CycloCompletion.fromLaurent_injective_iff`: the Laurent map is injective exactly
+  when $`S` contains a positive order or $`R` is the zero ring.
+* {forward}`TauCeti.CycloCompletion.val_inv_unitX_eq_factorialSeries`: in the full completion,
+  $`q^{-1} = \sum_{n \ge 0} q^n P_n`.
+* {forward}`TauCeti.CycloCompletion.factorialDigit_val_inv_unitX`: the $`n`th normalized factorial
+  digit of $`q^{-1}` is $`q^n`.
+* {forward}`TauCeti.CycloCompletion.taylorAt_one_val_inv_unitX`: when $`1 \in S`, the Taylor
+  expansion of $`q^{-1}` at one is the alternating geometric series $`\sum_n (-1)^n X^n`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, §7.1, Proposition 7.1 and its proof, and §7.2, the proof of Proposition 7.3,
   pp. 1142–1143, for the Laurent image criterion.
 -/
@@ -91,10 +98,10 @@ open PolyFamilyLimit
 
 variable {R : Type*} [CommRing R] {R' : Type*} [CommRing R'] {S U : Set ℕ}
 
-/-! ### The unit `q` -/
+/-! ### The unit $`q` -/
 
-/-- The image of `q` is a unit of the cyclotomic completion, for every set of orders: modulo every
-index `f` the class of `q` is a unit, since `f` has a unit constant coefficient. -/
+/-- The image of $`q` is a unit of the cyclotomic completion, for every set of orders: modulo every
+index $`f` the class of $`q` is a unit, since $`f` has a unit constant coefficient. -/
 theorem isUnit_fromPoly_X : IsUnit (fromPoly R S X) :=
   isUnit_iff_forall_isUnit_proj.mpr fun f ↦ by
     rw [proj_fromPoly, AdjoinRoot.mk_X]
@@ -102,52 +109,52 @@ theorem isUnit_fromPoly_X : IsUnit (fromPoly R S X) :=
       (isUnit_coeff_zero_of_mem_cycloIndex f.property)
 
 variable (R S) in
-/-- The variable `q` as a unit of the cyclotomic completion `R[q]^S`; its inverse
-`↑(unitX R S)⁻¹` is the inverse of `q`. -/
+/-- The variable $`q` as a unit of the cyclotomic completion $`R[q]^S`; its inverse
+{lean}`↑(unitX R S)⁻¹` is the inverse of $`q`. -/
 noncomputable def unitX : (CycloCompletion R S)ˣ :=
   isUnit_fromPoly_X.unit
 
-/-- The unit `unitX R S` is the image of `q`. -/
+/-- The unit {lean}`unitX R S` is the image of $`q`. -/
 @[simp]
 theorem val_unitX : (unitX R S : CycloCompletion R S) = fromPoly R S X :=
   isUnit_fromPoly_X.unit_spec
 
-/-- The right inverse identity `q q⁻¹ = 1`. -/
+/-- The right inverse identity $`q q^{-1} = 1`. -/
 @[simp]
 theorem fromPoly_X_mul_val_inv_unitX : fromPoly R S X * ↑(unitX R S)⁻¹ = 1 := by
   rw [← val_unitX, Units.mul_inv]
 
-/-- The left inverse identity `q⁻¹ q = 1`. -/
+/-- The left inverse identity $`q^{-1} q = 1`. -/
 @[simp]
 theorem val_inv_unitX_mul_fromPoly_X : ↑(unitX R S)⁻¹ * fromPoly R S X = 1 := by
   rw [← val_unitX, Units.inv_mul]
 
-/-- Modulo each index, the inverse of `q` is the inverse of the class of `q`. -/
+/-- Modulo each index, the inverse of $`q` is the inverse of the class of $`q`. -/
 theorem root_mul_proj_val_inv_unitX (f : cycloIndex R S) :
     AdjoinRoot.root (f : R[X]) * proj f ↑(unitX R S)⁻¹ = 1 := by
   have h := congrArg (proj f) (fromPoly_X_mul_val_inv_unitX (R := R) (S := S))
   rwa [map_mul, proj_fromPoly, AdjoinRoot.mk_X, map_one] at h
 
-/-- Coefficient change sends the unit `q` to the unit `q`. -/
+/-- Coefficient change sends the unit $`q` to the unit $`q`. -/
 @[simp]
 theorem map_unitX (φ : R →+* R') (S : Set ℕ) :
     Units.map (map φ S : CycloCompletion R S →* CycloCompletion R' S) (unitX R S) = unitX R' S :=
   Units.ext <| by simp
 
-/-- Coefficient change sends the inverse of `q` to the inverse of `q`. -/
+/-- Coefficient change sends the inverse of $`q` to the inverse of $`q`. -/
 @[simp]
 theorem map_val_inv_unitX (φ : R →+* R') (S : Set ℕ) :
     map φ S ↑(unitX R S)⁻¹ = ↑(unitX R' S)⁻¹ := by
   rw [← map_unitX φ S, Units.coe_map_inv, MonoidHom.coe_ofClass]
 
-/-- Order restriction sends the unit `q` to the unit `q`. -/
+/-- Order restriction sends the unit $`q` to the unit $`q`. -/
 @[simp]
 theorem restrict_unitX (hUS : U ⊆ S) :
     Units.map (restrict R hUS : CycloCompletion R S →* CycloCompletion R U) (unitX R S) =
       unitX R U :=
   Units.ext <| by simp [restrict_fromPoly]
 
-/-- Order restriction sends the inverse of `q` to the inverse of `q`. -/
+/-- Order restriction sends the inverse of $`q` to the inverse of $`q`. -/
 @[simp]
 theorem restrict_val_inv_unitX (hUS : U ⊆ S) :
     restrict R hUS ↑(unitX R S)⁻¹ = ↑(unitX R U)⁻¹ := by
@@ -156,16 +163,17 @@ theorem restrict_val_inv_unitX (hUS : U ⊆ S) :
 /-! ### The Laurent-polynomial map -/
 
 variable (R S) in
-/-- The Laurent-polynomial map `R[q, q⁻¹] → R[q]^S`: evaluation of Laurent polynomials at the
-unit `q`. -/
+/-- The Laurent-polynomial map $`R[q, q^{-1}] \to R[q]^S`: evaluation of Laurent polynomials at the
+unit $`q`. -/
 noncomputable def fromLaurent : R[T;T⁻¹] →ₐ[R] CycloCompletion R S :=
   laurentEval (unitX R S)
 
-/-- The Laurent map is evaluation at the unit `q`. -/
+/-- The Laurent map is evaluation at the unit $`q`. -/
 theorem fromLaurent_def : fromLaurent R S = laurentEval (unitX R S) :=
   (rfl)
 
-/-- The Laurent map sends the Laurent monomial `T n` to `q ^ n`, for every integer `n`. -/
+/-- The Laurent map sends the Laurent monomial {lean}`(T n : R[T;T⁻¹])` to $`q^n`, for every integer
+{lean}`n`. -/
 @[simp]
 theorem fromLaurent_T (n : ℤ) : fromLaurent R S (T n) = ↑(unitX R S ^ n) := by
   rw [fromLaurent_def, laurentEval_T]
@@ -180,8 +188,8 @@ theorem fromLaurent_comp_toLaurentAlg : (fromLaurent R S).comp toLaurentAlg = fr
 theorem fromLaurent_toLaurent (p : R[X]) : fromLaurent R S (toLaurent p) = fromPoly R S p := by
   rw [← toLaurentAlg_apply, ← AlgHom.comp_apply, fromLaurent_comp_toLaurentAlg]
 
-/-- **Uniqueness of the Laurent map.** The Laurent map is the only `R`-algebra map
-`R[q, q⁻¹] → R[q]^S` extending the polynomial map. -/
+/-- *Uniqueness of the Laurent map.* The Laurent map is the only {lean}`R`-algebra map
+$`R[q, q^{-1}] \to R[q]^S` extending the polynomial map. -/
 theorem eq_fromLaurent {ψ : R[T;T⁻¹] →ₐ[R] CycloCompletion R S}
     (hψ : ψ.comp toLaurentAlg = fromPoly R S) : ψ = fromLaurent R S :=
   laurentEval_unique _ ψ <| by
@@ -210,26 +218,27 @@ theorem map_fromLaurent (φ : R →+* R') (S : Set ℕ) (p : R[T;T⁻¹]) :
       mapRingHom_T, fromLaurent_T]
     rw [← map_unitX φ S, ← map_zpow, Units.coe_map, MonoidHom.coe_ofClass]
 
-/-- **Finite Laurent comparison.** Modulo an index `f`, the Laurent map is the comparison
-isomorphism `R[T;T⁻¹] ⧸ (f) ≃ R[q]/(f)` applied to the class of a Laurent polynomial. -/
+/-- *Finite Laurent comparison.* Modulo an index {lean}`f`, the Laurent map is the comparison
+isomorphism $`R[T;T^{-1}]/(f) \simeq R[q]/(f)` applied to the class of a Laurent polynomial. -/
 theorem proj_fromLaurent (f : cycloIndex R S) (p : R[T;T⁻¹]) :
     proj f (fromLaurent R S p) = quotientSpanToLaurentAlgEquiv
       (isUnit_coeff_zero_of_mem_cycloIndex f.property) (Ideal.Quotient.mk _ p) := by
   rw [fromLaurent_def, ← AlgHom.comp_apply, comp_laurentEval]
   exact (quotientSpanToLaurentAlgEquiv_mk _ (by simp) p).symm
 
-/-- **Finite Laurent comparison.** The kernel of the Laurent map followed by the projection
-`R[q]^S → R[q]/(f)` to an index `f` is the ideal generated by `f`, so this composite induces an
-injection `R[T;T⁻¹] ⧸ (f) → R[q]/(f)`, the comparison isomorphism of `proj_fromLaurent`. -/
+/-- *Finite Laurent comparison.* The kernel of the Laurent map followed by the projection
+$`R[q]^S \to R[q]/(f)` to an index {lean}`f` is the ideal generated by {lean}`f`, so this composite
+induces an injection $`R[T;T^{-1}]/(f) \to R[q]/(f)`, the comparison isomorphism of
+{name}`proj_fromLaurent`. -/
 theorem ker_proj_comp_fromLaurent (f : cycloIndex R S) :
     RingHom.ker ((proj f).comp (fromLaurent R S) : R[T;T⁻¹] →+* AdjoinRoot (f : R[X])) =
       Ideal.span {toLaurent (f : R[X])} := by
   rw [fromLaurent_def, comp_laurentEval]
   exact ker_laurentEval_eq_span_toLaurent (by simp)
 
-/-- **The Laurent image criterion** (Habiro, proof of Proposition 7.3). If an index multiple `f x`
-of `x ∈ R[q]^S` is a Laurent polynomial `g`, then `f` divides `g` among the Laurent polynomials,
-and `x` is the Laurent polynomial `g / f`. -/
+/-- *The Laurent image criterion* (Habiro, proof of Proposition 7.3). If an index multiple $`f x` of
+$`x \in R[q]^S` is a Laurent polynomial {lean}`g`, then {lean}`f` divides {lean}`g` among the
+Laurent polynomials, and {lean}`x` is the Laurent polynomial $`g / f`. -/
 theorem exists_eq_fromLaurent_of_fromPoly_mul_eq {f : R[X]} (hf : f ∈ cycloIndex R S)
     {x : CycloCompletion R S} {g : R[T;T⁻¹]} (h : fromPoly R S f * x = fromLaurent R S g) :
     ∃ p : R[T;T⁻¹], g = toLaurent f * p ∧ x = fromLaurent R S p := by
@@ -242,8 +251,8 @@ theorem exists_eq_fromLaurent_of_fromPoly_mul_eq {f : R[X]} (hf : f ∈ cycloInd
   refine ⟨p, mul_comm _ _, fromPoly_mul_injective ⟨f, hf⟩ ?_⟩
   simp only [h, map_mul, fromLaurent_toLaurent, mul_comm]
 
-/-- The Laurent map is injective exactly when the polynomial map is, that is, when `S` contains
-a positive order or `R` is the zero ring. -/
+/-- The Laurent map is injective exactly when the polynomial map is, that is, when {lean}`S`
+contains a positive order or {lean}`R` is the zero ring. -/
 theorem fromLaurent_injective_iff :
     Function.Injective (fromLaurent R S) ↔ (∃ n ∈ S, 0 < n) ∨ Subsingleton R := by
   rw [← fromPoly_injective_iff]
@@ -251,15 +260,15 @@ theorem fromLaurent_injective_iff :
   simp only [algebraMap_eq_toLaurent, AlgHom.coe_toRingHom, fromLaurent_toLaurent, toLaurent_inj]
   exact ⟨fun h p q ↦ (h p q).mpr, fun h p q ↦ ⟨congrArg _, @h p q⟩⟩
 
-/-- If `S` contains a positive order, the Laurent map is injective. -/
+/-- If {lean}`S` contains a positive order, the Laurent map is injective. -/
 theorem fromLaurent_injective {n : ℕ} (hn : n ∈ S) (hpos : 0 < n) :
     Function.Injective (fromLaurent R S) :=
   fromLaurent_injective_iff.mpr (.inl ⟨n, hn, hpos⟩)
 
-/-! ### The factorial expansion of `q⁻¹` in the full completion -/
+/-! ### The factorial expansion of $`q^{-1}` in the full completion -/
 
-/-- **The inverse of `q` in the full completion.** `q⁻¹ = ∑_{n ≥ 0} q ^ n P_n`, by the
-telescoping identity `q ∑_{n < N} q ^ n P_n = 1 - P_N`. -/
+/-- *The inverse of $`q` in the full completion.* $`q^{-1} = \sum_{n \ge 0} q^n P_n`, by the
+telescoping identity $`q \sum_{n < N} q^n P_n = 1 - P_N`. -/
 theorem val_inv_unitX_eq_factorialSeries :
     (↑(unitX R {n | 0 < n})⁻¹ : CycloCompletion R {n | 0 < n}) =
       factorialSeries fun n ↦ X ^ n := by
@@ -271,24 +280,24 @@ theorem val_inv_unitX_eq_factorialSeries :
   simp only [mul_assoc, ← mul_sum, X_mul_sum_X_pow_mul_factorialPoly, sub_sub_cancel_left,
     dvd_neg, dvd_refl]
 
-/-- **Normalized factorial digits of `q⁻¹`.** The `n`th digit of the inverse of `q` in the full
-completion is `q ^ n`. -/
+/-- *Normalized factorial digits of $`q^{-1}`.* The {lean}`n`th digit of the inverse of $`q` in the
+full completion is $`q^n`. -/
 @[simp]
 theorem factorialDigit_val_inv_unitX (n : ℕ) :
     (↑(unitX R {n | 0 < n})⁻¹ : CycloCompletion R {n | 0 < n}).factorialDigit n = X ^ n := by
   rw [val_inv_unitX_eq_factorialSeries, factorialDigit_factorialSeries fun _ ↦ degree_X_pow_le _]
 
-/-- Modulo `P_N`, the inverse of `q` is `∑_{n < N} q ^ n P_n`. -/
+/-- Modulo $`P_N`, the inverse of $`q` is $`\sum_{n < N} q^n P_n`. -/
 theorem proj_factorialIndex_val_inv_unitX (N : ℕ) :
     proj (factorialIndex R N) (↑(unitX R {n | 0 < n})⁻¹ : CycloCompletion R {n | 0 < n}) =
       AdjoinRoot.mk _ (∑ n ∈ range N, X ^ n * factorialPoly R n) := by
   rw [val_inv_unitX_eq_factorialSeries, proj_factorialIndex_factorialSeries]
 
-/-! ### The Taylor expansion of `q⁻¹` at one -/
+/-! ### The Taylor expansion of $`q^{-1}` at one -/
 
-/-- **The Taylor expansion of `q⁻¹` at one.** When `1 ∈ S`, the expansion at the root one of
-`Φ_1` of the inverse of `q` is the alternating geometric series `∑ (-1) ^ n X ^ n`, the inverse of
-the expansion `1 + X` of `q`. -/
+/-- *The Taylor expansion of $`q^{-1}` at one.* When $`1 \in S`, the expansion at the root one of
+$`\Phi_1` of the inverse of $`q` is the alternating geometric series $`\sum_n (-1)^n X^n`, the
+inverse of the expansion $`1 + X` of $`q`. -/
 @[simp]
 theorem taylorAt_one_val_inv_unitX {B : Type*} [CommRing B] [Algebra R B] (h1 : 1 ∈ S) :
     taylorAt h1 (1 : B) (by simp) (↑(unitX R S)⁻¹ : CycloCompletion R S) =

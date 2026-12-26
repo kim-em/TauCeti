@@ -10,6 +10,8 @@ public import Mathlib.Algebra.Polynomial.Basic
 public import Mathlib.Data.Finsupp.Encodable
 public import Mathlib.Data.Set.Countable
 
+set_option doc.verso true
+
 /-!
 # Countable approximation of polynomials modulo ideals
 

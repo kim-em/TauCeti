@@ -8,51 +8,57 @@ module
 public import TauCeti.RingTheory.Huber.Normed
 public import TauCeti.RingTheory.Perfectoid.PerfectRing
 import TauCeti.Analysis.Normed.Field.Basic
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Perfectoid fields
 
-Fix a prime `p`. A *perfectoid field* is a complete nontrivially normed field `K` with an
-ultrametric norm which is a perfectoid Tate ring at `p`. Here `K` carries its Tate ring structure
-`TauCeti.Huber.IsTateRing.of_nontriviallyNormedField`: the power-bounded subring `K°` is the closed
-unit ball and the pseudouniformisers are the nonzero elements of norm less than one.
+Fix a prime $`p`. A _perfectoid field_ is a complete nontrivially normed field $`K` with an
+ultrametric norm which is a perfectoid Tate ring at $`p`. Here $`K` carries its Tate ring structure
+{name}`TauCeti.Huber.IsTateRing.of_nontriviallyNormedField`: the power-bounded subring $`K^{\circ}`
+is the closed unit ball and the pseudouniformisers are the nonzero elements of norm less than one.
 
-The main result is Scholze's intrinsic characterisation: `K` is a perfectoid field exactly when
+The main result is Scholze's intrinsic characterisation: $`K` is a perfectoid field exactly when
 
-* (i) `K` is not discretely valued: its norms accumulate at `1`;
-* (ii) `‖p‖ < 1`; and
-* (iii) the `p`-th power map on `K° ⧸ p` is surjective.
+* (i) $`K` is not discretely valued: its norms accumulate at $`1`;
+* (ii) $`\|p\| < 1`; and
+* (iii) the $`p`-th power map on $`K^{\circ} / p` is surjective.
 
-Condition (i) cannot be dropped: `ℚ_p` satisfies (ii) and (iii) but is not perfectoid. On the way
-we show that the value group of a perfectoid field is `p`-divisible: every norm `‖x‖` is the `p`-th
-power of a norm. The proof of (i) iterates this, producing norms `‖ϖ‖ ^ (1 / p ^ n)` that tend to
-`1`. Conversely, (i) and (ii) give a pseudouniformiser `ϖ` with `‖p‖ ≤ ‖ϖ‖ ^ p`, that is
-`ϖ ^ p ∣ p` in `K°`, and (iii) is the Frobenius criterion
-`TauCeti.Perfectoid.isPerfectoidTateRing_iff_frobenius_surjective_modP`.
+Condition (i) cannot be dropped: $`\mathbb{Q}_p` satisfies (ii) and (iii) but is not perfectoid. On
+the way we show that the value group of a perfectoid field is $`p`-divisible: every norm $`\|x\|` is
+the $`p`-th power of a norm. The proof of (i) iterates this, producing norms $`\|\varpi\|^{1 / p^n}`
+that tend to $`1`. Conversely, (i) and (ii) give a pseudouniformiser $`\varpi` with
+$`\|p\| \le \|\varpi\|^p`, that is $`\varpi^p \mid p` in $`K^{\circ}`, and (iii) is the Frobenius
+criterion {name}`TauCeti.Perfectoid.isPerfectoidTateRing_iff_frobenius_surjective_modP`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.IsPerfectoidField p K`: `K` is a perfectoid field.
+* {forward}`TauCeti.Perfectoid.IsPerfectoidField` for $`p` and $`K`: $`K` is a perfectoid field.
 
 ## Main results
 
-* `TauCeti.Perfectoid.isPerfectoidField_iff`: the characterisation by (i)–(iii).
-* `TauCeti.Perfectoid.isPerfectoidField_iff_isPerfectoidTateRing`: a complete ultrametric
+* {forward}`TauCeti.Perfectoid.isPerfectoidField_iff`: the characterisation by (i)–(iii).
+* {forward}`TauCeti.Perfectoid.isPerfectoidField_iff_isPerfectoidTateRing`: a complete ultrametric
   nontrivially normed field is a perfectoid field exactly when it is a perfectoid Tate ring.
-* `TauCeti.Perfectoid.IsPerfectoidField.norm_natCast_lt_one`: `‖p‖ < 1`, so `p` is topologically
-  nilpotent (`TauCeti.Perfectoid.IsPerfectoidField.fact_isTopologicallyNilpotent`).
-* `TauCeti.Perfectoid.IsPerfectoidField.exists_norm_natCast_le_norm_pow`: some `ϖ` with
-  `0 < ‖ϖ‖ < 1` has `‖p‖ ≤ ‖ϖ‖ ^ p`.
-* `TauCeti.Perfectoid.IsPerfectoidField.exists_norm_pow_eq`: the value group is `p`-divisible.
-* `TauCeti.Perfectoid.IsPerfectoidField.exists_one_lt_norm_lt`: the norms accumulate at `1`.
-* `TauCeti.Perfectoid.isPerfectoidField_iff_perfectRing`: in characteristic `p`, a complete
-  ultrametric nontrivially normed field is a perfectoid field exactly when it is perfect.
+* {forward}`TauCeti.Perfectoid.IsPerfectoidField.norm_natCast_lt_one`: $`\|p\| < 1`, so $`p` is
+  topologically nilpotent
+  ({forward}`TauCeti.Perfectoid.IsPerfectoidField.fact_isTopologicallyNilpotent`).
+* {forward}`TauCeti.Perfectoid.IsPerfectoidField.exists_norm_natCast_le_norm_pow`: some $`\varpi`
+  with $`0 < \|\varpi\| < 1` has $`\|p\| \le \|\varpi\|^p`.
+* {forward}`TauCeti.Perfectoid.IsPerfectoidField.exists_norm_pow_eq`: the value group is
+  $`p`-divisible.
+* {forward}`TauCeti.Perfectoid.IsPerfectoidField.exists_one_lt_norm_lt`: the norms accumulate at
+  $`1`.
+* {forward}`TauCeti.Perfectoid.isPerfectoidField_iff_perfectRing`: in characteristic $`p`, a
+  complete ultrametric nontrivially normed field is a perfectoid field exactly when it is perfect.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Definition 3.6 and Proposition 3.8.
-* P. Scholze, *Perfectoid spaces*, Definition 3.1 and Lemma 3.2.
-* B. Bhatt, *Lecture notes for a class on perfectoid spaces*, Definition 3.1.1 and Lemma 3.1.3.
+* P. Scholze, _Étale cohomology of diamonds_, Definition 3.6 and Proposition 3.8.
+* P. Scholze, _Perfectoid spaces_, Definition 3.1 and Lemma 3.2.
+* B. Bhatt, _Lecture notes for a class on perfectoid spaces_, Definition 3.1.1 and Lemma 3.1.3.
 -/
 
 public section
@@ -61,18 +67,19 @@ open TauCeti.Huber
 
 namespace TauCeti.Perfectoid
 
-/-- A *perfectoid field* is a complete nontrivially normed field `K` with an ultrametric norm which
-is a perfectoid Tate ring at `p` (Scholze, *Étale cohomology of diamonds*, Definition 3.6). Its
-power-bounded subring `K°` is the closed unit ball. By `isPerfectoidField_iff` this is Scholze's
-definition in *Perfectoid spaces*: `K` is not discretely valued, `‖p‖ < 1`, and the `p`-th power
-map on `K° ⧸ p` is surjective. -/
+/-- A _perfectoid field_ is a complete nontrivially normed field {lean}`K` with an ultrametric norm
+which is a perfectoid Tate ring at {lean}`p` (Scholze, _Étale cohomology of diamonds_, Definition
+3.6). Its power-bounded subring $`K^{\circ}` is the closed unit ball. By
+{forward}`isPerfectoidField_iff` this is Scholze's definition in _Perfectoid spaces_: {lean}`K` is
+not discretely valued, $`\|p\| < 1`, and the {lean}`p`-th power map on $`K^{\circ} / p` is
+surjective. -/
 class IsPerfectoidField (p : ℕ) (K : Type*) [NontriviallyNormedField K] [IsUltrametricDist K]
     [CompleteSpace K] : Prop extends IsPerfectoidTateRing p K
 
 variable {p : ℕ} {K : Type*} [NontriviallyNormedField K] [IsUltrametricDist K]
 
-/-- If every element of `K°` is a `p`-th power modulo `p`, then every `a ∈ K°` with `‖p‖ < ‖a‖`
-has the norm of a `p`-th power. -/
+/-- If every element of $`K^{\circ}` is a {lean}`p`-th power modulo {lean}`p`, then every
+$`a \in K^{\circ}` with $`\|p\| < \|a\|` has the norm of a {lean}`p`-th power. -/
 private theorem exists_norm_pow_eq_of_natCast_lt_norm
     (hs : ∀ x : powerBoundedSubring K, ∃ y, (p : powerBoundedSubring K) ∣ x - y ^ p)
     {a : K} (hpa : ‖(p : K)‖ < ‖a‖) (ha : ‖a‖ ≤ 1) : ∃ b : K, ‖b‖ ^ p = ‖a‖ := by
@@ -86,8 +93,8 @@ private theorem exists_norm_pow_eq_of_natCast_lt_norm
 
 variable [CompleteSpace K]
 
-/-- **A complete ultrametric nontrivially normed field is a perfectoid field exactly when it is a
-perfectoid Tate ring.** -/
+/-- *A complete ultrametric nontrivially normed field is a perfectoid field exactly when it is a
+perfectoid Tate ring.* -/
 theorem isPerfectoidField_iff_isPerfectoidTateRing :
     IsPerfectoidField p K ↔ IsPerfectoidTateRing p K :=
   ⟨fun h ↦ h.toIsPerfectoidTateRing, fun h ↦ { toIsPerfectoidTateRing := h }⟩
@@ -97,8 +104,9 @@ namespace IsPerfectoidField
 variable [IsPerfectoidField p K]
 
 variable (p K) in
-/-- **A perfectoid field has an element `ϖ` with `0 < ‖ϖ‖ < 1` and `‖p‖ ≤ ‖ϖ‖ ^ p`**: a
-pseudouniformiser `ϖ ∈ K°` with `ϖ ^ p ∣ p` in `K°`. -/
+/-- *A perfectoid field has an element $`\varpi` with $`0 < \|\varpi\| < 1` and
+$`\|p\| \le \|\varpi\|^p`*: a pseudouniformiser $`\varpi \in K^{\circ}` with $`\varpi^p \mid p` in
+$`K^{\circ}`. -/
 theorem exists_norm_natCast_le_norm_pow :
     ∃ ϖ : K, 0 < ‖ϖ‖ ∧ ‖ϖ‖ < 1 ∧ ‖(p : K)‖ ≤ ‖ϖ‖ ^ p := by
   obtain ⟨ϖ, hϖ, h, -, -⟩ := IsPerfectoidTateRing.exists_pseudoUniformizer (p := p) (R := K)
@@ -107,22 +115,25 @@ theorem exists_norm_natCast_le_norm_pow :
   simpa using powerBoundedSubring.dvd_iff_norm_le.mp h
 
 variable (p K) in
-/-- **In a perfectoid field `‖p‖ < 1`**, that is, `K` has residue characteristic `p`. -/
+/-- *In a perfectoid field $`\|p\| < 1`*, that is, {lean}`K` has residue characteristic {lean}`p`.
+-/
 theorem norm_natCast_lt_one : ‖(p : K)‖ < 1 := by
   rcases eq_or_ne p 0 with rfl | hp
   · simp
   obtain ⟨ϖ, hϖ0, hϖ1, hpϖ⟩ := exists_norm_natCast_le_norm_pow p K
   exact hpϖ.trans_lt (pow_lt_one₀ hϖ0.le hϖ1 hp)
 
-/-- **In a perfectoid field `p` is topologically nilpotent**, since `‖p‖ < 1`. This is the standing
-hypothesis under which the tilt `TauCeti.Perfectoid.uniformTilt p K` is a ring. -/
+/-- *In a perfectoid field {lean}`p` is topologically nilpotent*, since $`\|p\| < 1`. This is the
+standing hypothesis under which the tilt of {lean}`K` at {lean}`p` is a ring:
+{name (scope := "TauCeti.RingTheory.Perfectoid.UniformTilt.Basic")}`TauCeti.Perfectoid.uniformTilt`
+-/
 instance fact_isTopologicallyNilpotent : Fact (IsTopologicallyNilpotent (p : K)) :=
   ⟨tendsto_pow_atTop_nhds_zero_of_norm_lt_one (norm_natCast_lt_one p K)⟩
 
 variable [Fact p.Prime]
 
-/-- **The value group of a perfectoid field is `p`-divisible**: every norm `‖x‖` is the `p`-th
-power of a norm (Scholze, *Perfectoid spaces*, Lemma 3.2). -/
+/-- *The value group of a perfectoid field is {lean}`p`-divisible*: every norm $`\|x\|` is the
+{lean}`p`-th power of a norm (Scholze, _Perfectoid spaces_, Lemma 3.2). -/
 theorem exists_norm_pow_eq (x : K) : ∃ y : K, ‖y‖ ^ p = ‖x‖ := by
   -- Elements of norm in `(‖p‖, 1]` are `p`-th powers modulo `p`, hence have the norm of a `p`-th
   -- power; multiplying by an integral power of a pseudouniformiser `ϖ` with `‖p‖ < ‖ϖ‖` moves
@@ -157,8 +168,8 @@ theorem exists_norm_pow_eq (x : K) : ∃ y : K, ‖y‖ ^ p = ‖x‖ := by
 
 variable (p) in
 include p in
-/-- **A perfectoid field is not discretely valued**: its norms accumulate at `1` from above
-(Scholze, *Étale cohomology of diamonds*, Proposition 3.8). -/
+/-- *A perfectoid field is not discretely valued*: its norms accumulate at $`1` from above
+(Scholze, _Étale cohomology of diamonds_, Proposition 3.8). -/
 theorem exists_one_lt_norm_lt {ε : ℝ} (hε : 1 < ε) : ∃ x : K, 1 < ‖x‖ ∧ ‖x‖ < ε := by
   -- Iterating `exists_norm_pow_eq` gives, for every `n`, an element `y` with
   -- `‖y‖ ^ p ^ n = ‖ϖ‖`, and `‖y⁻¹‖ = ‖ϖ‖ ^ (-1 / p ^ n)` tends to `1`.
@@ -197,12 +208,12 @@ section Characterisation
 
 variable [Fact p.Prime]
 
-/-- **Characterisation of perfectoid fields** (Scholze, *Étale cohomology of diamonds*,
-Proposition 3.8): a complete ultrametric nontrivially normed field `K` is a perfectoid field
-exactly when (i) it is not discretely valued, in the sense that its norms accumulate at `1`,
-(ii) `‖p‖ < 1`, and (iii) the `p`-th power map on `K° ⧸ p` is surjective. This is Scholze's
-definition of a perfectoid field in *Perfectoid spaces*, Definition 3.1. Condition (i) cannot be
-dropped: `ℚ_p` satisfies (ii) and (iii). -/
+/-- *Characterisation of perfectoid fields* (Scholze, _Étale cohomology of diamonds_, Proposition
+3.8): a complete ultrametric nontrivially normed field {lean}`K` is a perfectoid field exactly when
+(i) it is not discretely valued, in the sense that its norms accumulate at $`1`, (ii) $`\|p\| < 1`,
+and (iii) the {lean}`p`-th power map on $`K^{\circ} / p` is surjective. This is Scholze's definition
+of a perfectoid field in _Perfectoid spaces_, Definition 3.1. Condition (i) cannot be dropped:
+$`\mathbb{Q}_p` satisfies (ii) and (iii). -/
 theorem isPerfectoidField_iff :
     IsPerfectoidField p K ↔ (∀ ε : ℝ, 1 < ε → ∃ x : K, 1 < ‖x‖ ∧ ‖x‖ < ε) ∧ ‖(p : K)‖ < 1 ∧
       Function.Surjective fun x : ModP (powerBoundedSubring K) p ↦ x ^ p := by
@@ -218,9 +229,9 @@ theorem isPerfectoidField_iff :
   · exact isPseudoUniformizer_iff_norm_lt_one.mpr ⟨norm_pos_iff.mp hϖ0, hϖ1⟩
   · exact powerBoundedSubring.dvd_iff_norm_le.mpr (by simpa using hpϖ.le)
 
-/-- **In characteristic `p`, perfectoid fields are the perfect ones**: a complete ultrametric
-nontrivially normed field of characteristic `p` is a perfectoid field exactly when it is perfect
-(Scholze, *Perfectoid spaces*, §3). -/
+/-- *In characteristic {lean}`p`, perfectoid fields are the perfect ones*: a complete ultrametric
+nontrivially normed field of characteristic {lean}`p` is a perfectoid field exactly when it is
+perfect (Scholze, _Perfectoid spaces_, §3). -/
 theorem isPerfectoidField_iff_perfectRing [CharP K p] :
     IsPerfectoidField p K ↔ PerfectRing K p :=
   isPerfectoidField_iff_isPerfectoidTateRing.trans isPerfectoidTateRing_iff_perfectRing

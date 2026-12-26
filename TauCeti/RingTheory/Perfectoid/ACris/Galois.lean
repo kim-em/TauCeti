@@ -10,6 +10,8 @@ public import TauCeti.NumberTheory.Padics.Complex.GaloisAction
 public import TauCeti.NumberTheory.Padics.Complex.MaximalIdeal
 public import TauCeti.RingTheory.Perfectoid.ACris.Basic
 
+set_option doc.verso true
+
 /-!
 # Galois actions on the crystalline plus rings of the completed algebraic closure
 

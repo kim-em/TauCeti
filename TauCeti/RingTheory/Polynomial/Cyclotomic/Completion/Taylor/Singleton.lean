@@ -13,55 +13,65 @@ import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Naturality
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Localization
 import TauCeti.RingTheory.PowerSeries.Dvd
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The completion at a single order as a power series ring
 
-Let `ζ` be a root of the cyclotomic polynomial `Φ_n` in an `R`-algebra `B`. The Taylor expansion of
-`Φ_n` at `ζ` is `X` times a unit of `B⟦X⟧`, that is `Φ_n` is a uniformizer, exactly when `Φ_n′(ζ)`
-is a unit of `B`. Let `R[q]^{n}` be the completion of `R[q]` at the single order `n`. If `Φ_n`
-divides every polynomial vanishing at `ζ` and `Φ_n′(ζ)` is a non-zero-divisor, then `X ^ k` divides
-the Taylor expansion at `ζ` of `x ∈ R[q]^{n}` exactly when `Φ_n ^ k` divides `x`, so the expansion
-is injective. If `Φ_n′(ζ)` is a unit and `ζ` generates `B`, every power series is an expansion. In
-particular, if all three hold, the expansion at `ζ` is an isomorphism `R[q]^{n} ≃ B⟦X⟧`.
+Let $`\zeta` be a root of the cyclotomic polynomial $`\Phi_n` in an $`R`-algebra $`B`. The Taylor
+expansion of $`\Phi_n` at $`\zeta` is $`X` times a unit of $`B[\![X]\!]`, that is $`\Phi_n` is a
+uniformizer, exactly when $`\Phi_n'(\zeta)` is a unit of $`B`. Let $`R[q]^n` be the completion of
+$`R[q]` at the single order $`n`. If $`\Phi_n` divides every polynomial vanishing at $`\zeta` and
+$`\Phi_n'(\zeta)` is a non-zero-divisor, then $`X^k` divides the Taylor expansion at $`\zeta` of
+$`x \in R[q]^n` exactly when $`\Phi_n^k` divides $`x`, so the expansion is injective. If
+$`\Phi_n'(\zeta)` is a unit and $`\zeta` generates $`B`, every power series is an expansion. In
+particular, if all three hold, the expansion at $`\zeta` is an isomorphism
+$`R[q]^n \simeq B[\![X]\!]`.
 
-For `n ∈ S`, if `Φ_n` is coprime to the cyclotomic polynomials of the other orders of `S`, the
-restriction from `R[q]^S` to `R[q]^{n}` is surjective. So if moreover `Φ_n′(ζ)` is a unit and `ζ`
-generates `B`, the Taylor expansion of `R[q]^S` at `ζ` is surjective. If `R` is nonzero and `S`
-contains a positive order `m ≠ n` whose cyclotomic polynomial is coprime to those of the other
-orders of `S`, the expansion is not injective. Both apply over every `ℚ`-algebra `R`, where `Φ_n`
-is separable and distinct cyclotomic polynomials are coprime, and for instance to `ℤ[q]^{1, 6}`, as
-`Φ_1` and `Φ_6` are coprime over `ℤ`. Over `ℚ` itself,
-`Φ_n` is irreducible, so it divides every polynomial vanishing at a root `ζ` in a nonzero
-`ℚ`-algebra `B`. Hence, if `ζ` generates `B`, for instance if `ζ` is a primitive `n`-th root of
-unity in `B = ℚ(ζ_n)`, the expansion at `ζ` is an isomorphism `ℚ[q]^{n} ≃ B⟦X⟧`, `X = q - ζ`.
+For $`n \in S`, if $`\Phi_n` is coprime to the cyclotomic polynomials of the other orders of $`S`,
+the restriction from $`R[q]^S` to $`R[q]^n` is surjective. So if moreover $`\Phi_n'(\zeta)` is a
+unit and $`\zeta` generates $`B`, the Taylor expansion of $`R[q]^S` at $`\zeta` is surjective. If
+$`R` is nonzero and $`S` contains a positive order $`m \ne n` whose cyclotomic polynomial is coprime
+to those of the other orders of $`S`, the expansion is not injective. Both apply over every
+$`\mathbb{Q}`-algebra $`R`, where $`\Phi_n` is separable and distinct cyclotomic polynomials are
+coprime, and for instance to $`\mathbb{Z}[q]^{1, 6}`, as $`\Phi_1` and $`\Phi_6` are coprime over
+$`\mathbb{Z}`. Over $`\mathbb{Q}` itself, $`\Phi_n` is irreducible, so it divides every polynomial
+vanishing at a root $`\zeta` in a nonzero $`\mathbb{Q}`-algebra $`B`. Hence, if $`\zeta` generates
+$`B`, for instance if $`\zeta` is a primitive $`n`-th root of unity in $`B = \mathbb{Q}(\zeta_n)`,
+the expansion at $`\zeta` is an isomorphism $`\mathbb{Q}[q]^n \simeq B[\![X]\!]`, $`X = q - \zeta`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.associated_X_taylorAt_fromPoly_cyclotomic_iff`: the Taylor expansion of
-  `Φ_n` at `ζ` is `X` times a unit if and only if `Φ_n′(ζ)` is a unit.
-* `TauCeti.CycloCompletion.X_pow_dvd_taylorAt_iff`: `X ^ k` divides the Taylor expansion of an
-  element of `R[q]^{n}` if and only if `Φ_n ^ k` divides the element.
-* `TauCeti.CycloCompletion.taylorAt_singleton_injective`,
-  `TauCeti.CycloCompletion.taylorAt_singleton_surjective`: the Taylor expansion of `R[q]^{n}` at
-  `ζ` is injective under the hypotheses of `X_pow_dvd_taylorAt_iff`, and it is surjective if
-  `Φ_n′(ζ)` is a unit and `ζ` generates `B`.
-* `TauCeti.CycloCompletion.taylorAt_surjective`, `TauCeti.CycloCompletion.taylorAt_not_injective`:
-  under coprimality of the cyclotomic polynomials, the Taylor expansion of `R[q]^S` is surjective at
-  a root of `Φ_n` generating `B` with `Φ_n′(ζ)` a unit, and it is not injective if `R` is nonzero
-  and `S` contains another positive order.
-* `TauCeti.CycloCompletion.taylorAt_surjective_of_algebraRat`,
-  `TauCeti.CycloCompletion.taylorAt_not_injective_of_algebraRat`: the same over a `ℚ`-algebra,
-  without the coprimality and unit hypotheses.
-* `TauCeti.CycloCompletion.taylorAt_singleton_bijective_rat`: the Taylor expansion of `ℚ[q]^{n}`
-  at a root `ζ` of `Φ_n` generating a nonzero `ℚ`-algebra `B` is a bijection onto `B⟦X⟧`.
+* {forward}`TauCeti.CycloCompletion.associated_X_taylorAt_fromPoly_cyclotomic_iff`: the Taylor
+  expansion of $`\Phi_n` at $`\zeta` is $`X` times a unit if and only if $`\Phi_n'(\zeta)` is a
+  unit.
+* {forward}`TauCeti.CycloCompletion.X_pow_dvd_taylorAt_iff`: $`X^k` divides the Taylor expansion of
+  an element of $`R[q]^n` if and only if $`\Phi_n^k` divides the element.
+* {forward}`TauCeti.CycloCompletion.taylorAt_singleton_injective`,
+  {forward}`TauCeti.CycloCompletion.taylorAt_singleton_surjective`: the Taylor expansion of
+  $`R[q]^n` at $`\zeta` is injective under the hypotheses of
+  {forward (full := TauCeti.CycloCompletion.X_pow_dvd_taylorAt_iff)}`X_pow_dvd_taylorAt_iff`, and it
+  is surjective if $`\Phi_n'(\zeta)` is a unit and $`\zeta` generates $`B`.
+* {forward}`TauCeti.CycloCompletion.taylorAt_surjective`,
+  {forward}`TauCeti.CycloCompletion.taylorAt_not_injective`: under coprimality of the cyclotomic
+  polynomials, the Taylor expansion of $`R[q]^S` is surjective at a root of $`\Phi_n` generating
+  $`B` with $`\Phi_n'(\zeta)` a unit, and it is not injective if $`R` is nonzero and $`S` contains
+  another positive order.
+* {forward}`TauCeti.CycloCompletion.taylorAt_surjective_of_algebraRat`,
+  {forward}`TauCeti.CycloCompletion.taylorAt_not_injective_of_algebraRat`: the same over a
+  $`\mathbb{Q}`-algebra, without the coprimality and unit hypotheses.
+* {forward}`TauCeti.CycloCompletion.taylorAt_singleton_bijective_rat`: the Taylor expansion of
+  $`\mathbb{Q}[q]^n` at a root $`\zeta` of $`\Phi_n` generating a nonzero $`\mathbb{Q}`-algebra $`B`
+  is a bijection onto $`B[\![X]\!]`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
-  (2004), 1127–1146, §1, p. 1128, and §7.5, pp. 1145–1146: over `ℚ` the completion at a set `S` of
-  positive orders is the product of the completions at the single orders of `S`, and the
-  restrictions to proper subsets of `S` are surjective but not injective.
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40* (2004),
+  1127–1146, §1, p. 1128, and §7.5, pp. 1145–1146: over $`\mathbb{Q}` the completion at a set $`S`
+  of positive orders is the product of the completions at the single orders of $`S`, and the
+  restrictions to proper subsets of $`S` are surjective but not injective.
 -/
 
 public section
@@ -78,8 +88,8 @@ open PolyFamilyLimit
 
 variable {R : Type*} [CommRing R] {n : ℕ} {B : Type*} [CommRing B] [Algebra R B] {ζ : B}
 
-/-- **`Φ_n` is a uniformizer at a simple root**: the Taylor expansion of `Φ_n` at its root `ζ` is
-`X` times a unit of `B⟦X⟧` if and only if `Φ_n′(ζ)` is a unit. -/
+/-- *$`\Phi_n` is a uniformizer at a simple root*: the Taylor expansion of $`\Phi_n` at its root
+{lean}`ζ` is {name}`X` times a unit of {lean}`B⟦X⟧` if and only if $`\Phi_n'(\zeta)` is a unit. -/
 theorem associated_X_taylorAt_fromPoly_cyclotomic_iff {S : Set ℕ} (hn : n ∈ S)
     (hζ : aeval ζ (cyclotomic n R) = 0) :
     Associated PowerSeries.X (taylorAt hn ζ hζ (fromPoly R S (cyclotomic n R))) ↔
@@ -96,9 +106,10 @@ section Injective
 variable (hdvd : ∀ p : R[X], aeval ζ p = 0 → cyclotomic n R ∣ p)
 include hdvd
 
-/-- **The order of the Taylor expansion**: if `Φ_n` divides every polynomial vanishing at `ζ` and
-`Φ_n′(ζ)` is a non-zero-divisor, then `X ^ k` divides the Taylor expansion at `ζ` of an element `x`
-of the completion `R[q]^{n}` at the single order `n` exactly when `Φ_n ^ k` divides `x`. -/
+/-- *The order of the Taylor expansion*: if $`\Phi_n` divides every polynomial vanishing at
+{lean}`ζ` and $`\Phi_n'(\zeta)` is a non-zero-divisor, then $`X^k` divides the Taylor expansion at
+{lean}`ζ` of an element {lean}`x` of the completion $`R[q]^n` at the single order {lean}`n` exactly
+when $`\Phi_n^k` divides {lean}`x`. -/
 theorem X_pow_dvd_taylorAt_iff (hd : aeval ζ (derivative (cyclotomic n R)) ∈ B⁰)
     {x : CycloCompletion R {n}} {k : ℕ} :
     PowerSeries.X ^ k ∣ taylorAt (Set.mem_singleton n) ζ hζ x ↔
@@ -112,8 +123,9 @@ theorem X_pow_dvd_taylorAt_iff (hd : aeval ζ (derivative (cyclotomic n R)) ∈ 
   exact forall₂_congr fun i hi ↦ by
     rw [coeff_taylorAt_of_proj_eq_mk _ ζ hζ (pow_dvd_pow _ hi) hp.symm]
 
-/-- If `Φ_n` divides every polynomial vanishing at `ζ` and `Φ_n′(ζ)` is a non-zero-divisor, the
-Taylor expansion at `ζ` of the completion `R[q]^{n}` at the single order `n` is injective. -/
+/-- If $`\Phi_n` divides every polynomial vanishing at {lean}`ζ` and $`\Phi_n'(\zeta)` is a
+non-zero-divisor, the Taylor expansion at {lean}`ζ` of the completion $`R[q]^n` at the single order
+{lean}`n` is injective. -/
 theorem taylorAt_singleton_injective (hd : aeval ζ (derivative (cyclotomic n R)) ∈ B⁰) :
     Function.Injective (taylorAt (Set.mem_singleton n) ζ hζ) := by
   -- Every power of `Φ_n` divides an element `x` of the kernel, and every index divides a power.
@@ -130,9 +142,10 @@ theorem taylorAt_singleton_injective (hd : aeval ζ (derivative (cyclotomic n R)
 
 end Injective
 
-/-- The successive approximation behind `taylorAt_singleton_surjective`: if `Φ_n′(ζ)` is a unit and
-`ζ` generates `B`, every power series `g` is approximated by the expansions of polynomials `p N`,
-with `X ^ N` dividing the difference and `Φ_n ^ N` dividing `p (N + 1) - p N`. -/
+/-- The successive approximation behind {forward}`taylorAt_singleton_surjective`: if
+$`\Phi_n'(\zeta)` is a unit and {lean}`ζ` generates {lean}`B`, every power series {lean}`g` is
+approximated by the expansions of polynomials $`p(N)`, with $`X^N` dividing the difference and
+$`\Phi_n^N` dividing $`p(N + 1) - p(N)`. -/
 private theorem exists_fromPoly_approx (hd : IsUnit (aeval ζ (derivative (cyclotomic n R))))
     (hgen : Algebra.adjoin R {ζ} = ⊤) (g : B⟦X⟧) :
     ∃ p : ℕ → R[X], ∀ N, PowerSeries.X ^ N ∣
@@ -171,8 +184,8 @@ private theorem exists_fromPoly_approx (hd : IsUnit (aeval ζ (derivative (cyclo
     rw [map_add, map_mul, map_pow, hra, constantCoeff_taylorAt, evalRoot_fromPoly, hh]
     linear_combination (-a) * huv
 
-/-- If `Φ_n′(ζ)` is a unit and `ζ` generates `B`, the Taylor expansion at `ζ` of the completion
-`R[q]^{n}` at the single order `n` is surjective. -/
+/-- If $`\Phi_n'(\zeta)` is a unit and {lean}`ζ` generates {lean}`B`, the Taylor expansion at
+{lean}`ζ` of the completion $`R[q]^n` at the single order {lean}`n` is surjective. -/
 theorem taylorAt_singleton_surjective (hd : IsUnit (aeval ζ (derivative (cyclotomic n R))))
     (hgen : Algebra.adjoin R {ζ} = ⊤) :
     Function.Surjective (taylorAt (Set.mem_singleton n) ζ hζ) := by
@@ -201,8 +214,9 @@ theorem taylorAt_singleton_surjective (hd : IsUnit (aeval ζ (derivative (cyclot
 
 end Singleton
 
-/-- If `Φ_n` is coprime to the cyclotomic polynomials of the other orders of `S`, `Φ_n′(ζ)` is a
-unit and `ζ` generates `B`, the Taylor expansion of `R[q]^S` at `ζ` is surjective. -/
+/-- If $`\Phi_n` is coprime to the cyclotomic polynomials of the other orders of {lean}`S`,
+$`\Phi_n'(\zeta)` is a unit and {lean}`ζ` generates {lean}`B`, the Taylor expansion of $`R[q]^S` at
+{lean}`ζ` is surjective. -/
 theorem taylorAt_surjective {S : Set ℕ} (hn : n ∈ S) (hζ : aeval ζ (cyclotomic n R) = 0)
     (hT : ∀ m ∈ S \ {n}, IsCoprime (cyclotomic n R) (cyclotomic m R))
     (hd : IsUnit (aeval ζ (derivative (cyclotomic n R)))) (hgen : Algebra.adjoin R {ζ} = ⊤) :
@@ -215,9 +229,9 @@ theorem taylorAt_surjective {S : Set ℕ} (hn : n ∈ S) (hζ : aeval ζ (cyclot
     restrict_surjective hnS (fun a ha m hm ↦ Set.mem_singleton_iff.1 ha ▸ hT m hm) y
   exact ⟨x, (taylorAt_restrict hnS (Set.mem_singleton n) hζ x).symm⟩
 
-/-- If `R` is nonzero and `S` contains a positive order `m ≠ n` such that `Φ_m` is coprime to the
-cyclotomic polynomials of the other orders of `S`, the Taylor expansion of `R[q]^S` at a root `ζ` of
-`Φ_n` is not injective. -/
+/-- If {lean}`R` is nonzero and {lean}`S` contains a positive order $`m \ne n` such that $`\Phi_m`
+is coprime to the cyclotomic polynomials of the other orders of {lean}`S`, the Taylor expansion of
+$`R[q]^S` at a root {lean}`ζ` of $`\Phi_n` is not injective. -/
 theorem taylorAt_not_injective [Nontrivial R] {S : Set ℕ} (hn : n ∈ S) {m : ℕ} (hm : m ∈ S)
     (hmn : m ≠ n) (hm0 : 0 < m) (hT : ∀ b ∈ S \ {m}, IsCoprime (cyclotomic m R) (cyclotomic b R))
     (hζ : aeval ζ (cyclotomic n R) = 0) :
@@ -240,8 +254,8 @@ section Rat
 
 variable [Algebra ℚ R]
 
-/-- Over a `ℚ`-algebra `R`, the Taylor expansion of `R[q]^S` at a root `ζ` of `Φ_n` generating `B`
-is surjective. -/
+/-- Over a $`\mathbb{Q}`-algebra {lean}`R`, the Taylor expansion of $`R[q]^S` at a root {lean}`ζ` of
+$`\Phi_n` generating {lean}`B` is surjective. -/
 theorem taylorAt_surjective_of_algebraRat {S : Set ℕ} (hn : n ∈ S)
     (hζ : aeval ζ (cyclotomic n R) = 0) (hgen : Algebra.adjoin R {ζ} = ⊤) :
     Function.Surjective (taylorAt hn ζ hζ) := by
@@ -254,8 +268,9 @@ theorem taylorAt_surjective_of_algebraRat {S : Set ℕ} (hn : n ∈ S)
   exact taylorAt_surjective hn hζ (fun m hm ↦ isCoprime_cyclotomic fun h ↦ hm.2 h.symm)
     (isUnit_aeval_of_isCoprime hζ hsep) hgen
 
-/-- Over a nonzero `ℚ`-algebra `R`, if `S` contains a positive order other than `n`, the Taylor
-expansion of `R[q]^S` at a root `ζ` of `Φ_n` is not injective. -/
+/-- Over a nonzero $`\mathbb{Q}`-algebra {lean}`R`, if {lean}`S` contains a positive order other
+than {lean}`n`, the Taylor expansion of $`R[q]^S` at a root {lean}`ζ` of $`\Phi_n` is not injective.
+-/
 theorem taylorAt_not_injective_of_algebraRat [Nontrivial R] {S : Set ℕ} (hn : n ∈ S) {m : ℕ}
     (hm : m ∈ S) (hmn : m ≠ n) (hm0 : 0 < m) (hζ : aeval ζ (cyclotomic n R) = 0) :
     ¬Function.Injective (taylorAt hn ζ hζ) :=
@@ -263,9 +278,10 @@ theorem taylorAt_not_injective_of_algebraRat [Nontrivial R] {S : Set ℕ} (hn : 
 
 end Rat
 
-/-- **The completion of `ℚ[q]` at a single order is a power series ring.** If `ζ` is a root of
-`Φ_n` generating a nonzero `ℚ`-algebra `B`, for instance a primitive `n`-th root of unity in
-`B = ℚ(ζ_n)`, the Taylor expansion at `ζ` is a bijection `ℚ[q]^{n} → B⟦X⟧`, `X = q - ζ`. -/
+/-- *The completion of $`\mathbb{Q}[q]` at a single order is a power series ring.* If {lean}`ζ` is a
+root of $`\Phi_n` generating a nonzero $`\mathbb{Q}`-algebra {lean}`B`, for instance a primitive
+{lean}`n`-th root of unity in $`B = \mathbb{Q}(\zeta_n)`, the Taylor expansion at {lean}`ζ` is a
+bijection $`\mathbb{Q}[q]^n \to B[\![X]\!]`, $`X = q - \zeta`. -/
 theorem taylorAt_singleton_bijective_rat [Nontrivial B] [Algebra ℚ B]
     (hζ : aeval ζ (cyclotomic n ℚ) = 0) (hgen : Algebra.adjoin ℚ {ζ} = ⊤) :
     Function.Bijective (taylorAt (Set.mem_singleton n) ζ hζ) := by

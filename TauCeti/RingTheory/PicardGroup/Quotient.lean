@@ -8,22 +8,29 @@ module
 public import Mathlib.RingTheory.PicardGroup
 import TauCeti.Algebra.Module.Projective.Reduction.Basic
 
+set_option doc.verso true
+
 /-!
 # Reduction of invertible modules modulo an ideal
 
-If `M` is an invertible module over a commutative ring `R` and the Picard group of `R / J` is
-trivial, then `M / JM` is isomorphic to `R / J`. Mathlib provides this triviality when `R / J`
+If $`M` is an invertible module over a commutative ring $`R` and the Picard group of $`R / J` is
+trivial, then $`M / JM` is isomorphic to $`R / J`. Mathlib provides this triviality when $`R / J`
 is semilocal (for instance Artinian) or a GCD domain. The isomorphism need not be canonical:
 it amounts to choosing a basis for the invertible module after reduction. Applied to an
-invertible ideal `I`, it identifies `I / IJ` with `R / J`; this is the step that makes
-finite codimension over a field additive on `I * J`.
+invertible ideal $`I`, it identifies $`I / IJ` with $`R / J`; this is the step that makes
+finite codimension over a field additive on $`I \cdot J`.
 
 The quotient map on Picard groups sends a class to its tensor product with the quotient ring.
 Reduction modulo an ideal in the Jacobson radical is injective on Picard groups.
 
-The base-change argument generalizes the corresponding step of the point-to-class
-surjectivity proof, adapted from Chris Birkbeck's AINTLIB (`github.com/CBirkbeck/AINTLIB`,
-`HasseWeil/Pic0/ToClassSurjective.lean`, revision `dev/hasse-weil @ 513e83879e2f`, Apache-2.0).
+The base-change argument generalizes the corresponding step of the point-to-class surjectivity
+proof, adapted from Chris Birkbeck's AINTLIB ([github.com/CBirkbeck/AINTLIB][AINTLIB],
+[HasseWeil/Pic0/ToClassSurjective.lean][ToClassSurjective], revision [dev/hasse-weil @
+513e83879e2f][AINTLIB-513e838], Apache-2.0).
+
+[AINTLIB]: https://github.com/CBirkbeck/AINTLIB
+[ToClassSurjective]: https://github.com/CBirkbeck/AINTLIB/blob/513e83879e2f8cbc626eb9e04d660e92be16ccba/projects/HasseWeil/HasseWeil/Pic0/ToClassSurjective.lean
+[AINTLIB-513e838]: https://github.com/CBirkbeck/AINTLIB/tree/513e83879e2f8cbc626eb9e04d660e92be16ccba
 -/
 
 public section
@@ -34,9 +41,9 @@ namespace Module.Invertible
 
 variable {R : Type*} [CommRing R]
 
-/-- An invertible module reduced modulo an ideal `J` is isomorphic to the quotient ring
-`R / J` as an `R`-module, provided `R / J` has trivial Picard group (for instance, when `R / J`
-is semilocal). No choice of a trivialization is specified. -/
+/-- An invertible module reduced modulo an ideal {lean}`J` is isomorphic to the quotient ring
+$`R / J` as an {lean}`R`-module, provided $`R / J` has trivial Picard group (for instance, when
+$`R / J` is semilocal). No choice of a trivialization is specified. -/
 theorem nonempty_quotientEquiv (M : Type*) [AddCommGroup M] [Module R M]
     [Module.Invertible R M] (J : Ideal R) [Subsingleton (CommRing.Pic (R ⧸ J))] :
     Nonempty ((M ⧸ J • (⊤ : Submodule R M)) ≃ₗ[R] R ⧸ J) := by

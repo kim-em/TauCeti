@@ -13,74 +13,86 @@ public import Mathlib.FieldTheory.PerfectClosure
 
 import TauCeti.Algebra.Category.ModuleCat.ChangeOfRings
 import TauCeti.RingTheory.Perfect.PerfectClosure
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Tor independence of perfect rings
 
-Let `A` be a perfect ring of prime characteristic `p` and let `B` and `C` be perfect `A`-algebras.
-We show that `Tor_i^A(B, C) = 0` for every `i > 0`, with `Tor` Mathlib's `CategoryTheory.Tor` in
-`ModuleCat A` (`TauCeti.isZero_Tor_succ_of_perfectRing`). Thus the derived tensor product of `B`
-and `C` over `A` is concentrated in degree zero, where it is `B ⊗[A] C`. All three rings must be
-perfect: over the perfect ring `(k[x, y] ⧸ (x y))_perf`, the non-perfect quotients by `x` and by
-`y` have nonzero `Tor₂` (Bhatt and Scholze, Remark 11.33).
+Let $`A` be a perfect ring of prime characteristic $`p` and let $`B` and $`C` be perfect
+$`A`-algebras. We show that $`\operatorname{Tor}_i^A(B, C) = 0` for every $`i > 0`, with
+$`\operatorname{Tor}` Mathlib's {name}`CategoryTheory.Tor` in {name}`ModuleCat` $`A`
+({forward}`TauCeti.isZero_Tor_succ_of_perfectRing`). Thus the derived tensor product of $`B` and
+$`C` over $`A` is concentrated in degree zero, where it is $`B \otimes_{A} C`. All three rings must
+be perfect: over the perfect ring $`(k[x, y] / (x y))_{\mathrm{perf}}`, the non-perfect quotients by
+$`x` and by $`y` have nonzero $`\operatorname{Tor}_2` (Bhatt and Scholze, Remark 11.33).
 
-The main case is `B = A ⧸ I` for a radical ideal `I` of `A`
-(`TauCeti.isZero_Tor_succ_quotient_of_isRadical`). The general case reduces to it by presenting
-`B` as the quotient of the perfect polynomial algebra `P = A[X_b ^ (1 / p ^ ∞) : b ∈ B]` by a
-radical ideal (`TauCeti.exists_surjective_perfectClosure_mvPolynomial`). Since `P` is flat over `A`
-(`TauCeti.flat_perfectClosureOf_comp_C`), flat base change identifies the vanishing of
-`Tor_i^A(B, C)` with that of `Tor_i^P(B, P ⊗[A] C)` (`ModuleCat.isZero_Tor_restrictScalars_iff`),
-and `P ⊗[A] C` is a perfect `P`-algebra (`Algebra.TensorProduct.perfectRing`).
+The main case is $`B = A / I` for a radical ideal $`I` of $`A`
+({forward}`TauCeti.isZero_Tor_succ_quotient_of_isRadical`). The general case reduces to it by
+presenting $`B` as the quotient of the perfect polynomial algebra
+$`P = A[X_b^{1 / p^{\infty}} : b \in B]` by a radical ideal
+({name}`TauCeti.exists_surjective_perfectClosure_mvPolynomial`). Since $`P` is flat over $`A`
+({name}`TauCeti.flat_perfectClosureOf_comp_C`), flat base change identifies the vanishing of
+$`\operatorname{Tor}_i^A(B, C)` with that of $`\operatorname{Tor}_i^P(B, P \otimes_{A} C)`
+({name}`ModuleCat.isZero_Tor_restrictScalars_iff`), and $`P \otimes_{A} C` is a perfect $`P`-algebra
+({name}`Algebra.TensorProduct.perfectRing`).
 
 As in the proof of Bhatt and Scholze, everything reduces to Frobenius-root ideals. For
-`J_f = √(f)`, the short exact sequence `0 → J_f → A → A ⧸ J_f → 0` and the flatness of `J_f`
-(`TauCeti.flat_frobeniusRootIdeal`) reduce the vanishing to `Tor₁`, which holds because
-`J_f ⊗[A] C → C` is injective (`TauCeti.frobeniusRootIdeal_subtype_rTensor_injective`); for this
-case `C` only needs to be reduced. For two radical ideals `I` and `J`, the sum `I ⊔ J` is again
-radical in a perfect ring, and the Mayer–Vietoris sequence
-`0 → A ⧸ (I ⊓ J) → A ⧸ I × A ⧸ J → A ⧸ (I ⊔ J) → 0`
-(`Submodule.shortExact_quotientInfSupShortComplex`) bounds `Tor` of `A ⧸ (I ⊔ J)` by `Tor` of
-`A ⧸ I` and `A ⧸ J` and `Tor` in one degree lower of `A ⧸ (I ⊓ J)`, where `I ⊓ J` is again radical.
-By induction on the degree this covers the radical of a finitely generated ideal, a finite sum of
-Frobenius-root ideals, and a general radical ideal is the directed union of such radicals
-(`Ideal.iSup_radical_fg`, `ModuleCat.isZero_Tor_succ_quotient_iSup`). In degree one, the
-injectivity of `I ⊗[A] C → C` (`TauCeti.subtype_rTensor_injective_of_isRadical`) applies
-directly.
+$`J_f = \sqrt{f}`, the short exact sequence $`0 \to J_f \to A \to A / J_f \to 0` and the flatness of
+$`J_f` ({name}`TauCeti.flat_frobeniusRootIdeal`) reduce the vanishing to $`\operatorname{Tor}_1`,
+which holds because $`J_f \otimes_{A} C \to C` is injective
+({name}`TauCeti.frobeniusRootIdeal_subtype_rTensor_injective`); for this case $`C` only needs to be
+reduced. For two radical ideals $`I` and $`J`, the sum $`I \sqcup J` is again radical in a perfect
+ring, and the Mayer–Vietoris sequence
+$`0 \to A / (I \sqcap J) \to A / I \times A / J \to A / (I \sqcup J) \to 0`
+({name}`Submodule.shortExact_quotientInfSupShortComplex`) bounds $`\operatorname{Tor}` of
+$`A / (I \sqcup J)` by $`\operatorname{Tor}` of $`A / I` and $`A / J` and $`\operatorname{Tor}` in
+one degree lower of $`A / (I \sqcap J)`, where $`I \sqcap J` is again radical. By induction on the
+degree this covers the radical of a finitely generated ideal, a finite sum of Frobenius-root ideals,
+and a general radical ideal is the directed union of such radicals ({name}`Ideal.iSup_radical_fg`,
+{name}`ModuleCat.isZero_Tor_succ_quotient_iSup`). In degree one, the injectivity of
+$`I \otimes_{A} C \to C` ({name}`TauCeti.subtype_rTensor_injective_of_isRadical`) applies directly.
 
-The same Mayer–Vietoris sequence bounds the Tor dimension of the quotient by the radical of an
-ideal generated by `m` elements: `Tor_n^A(A ⧸ √(f₁, …, f_m), M) = 0` for every `A`-module `M` and
-every `n > m` (`TauCeti.isZero_Tor_quotient_radical_span_range`). Indeed
-`√(f₁, …, f_m) = J_{f₁} ⊔ √(f₂, …, f_m)`, the quotient `A ⧸ J_{f₁}` has Tor dimension at most one
-because `J_{f₁}` is flat, and `J_{f₁} ⊓ √(f₂, …, f_m)` is the radical of the ideal generated by the
-`m - 1` products `f₁ f_i`. By flat base change the bound holds over every ring over which a perfect
-ring is flat (`TauCeti.isZero_Tor_restrictScalars_quotient_radical_span_range`), in particular
-for the quotient of the perfect polynomial algebra `A[X_s ^ (1 / p ^ ∞) : s ∈ σ]` by the radical
-of `m` equations (`TauCeti.isZero_Tor_perfectClosure_mvPolynomial_quotient`). For finite `σ` these
-quotients are the perfectly finitely presented `A`-algebras of Bhatt and Scholze. They need not be
-flat: the bound is the number of equations.
+The same Mayer–Vietoris sequence bounds the Tor dimension of the quotient by the radical of an ideal
+generated by $`m` elements: $`\operatorname{Tor}_n^A(A / \sqrt{f_1, \ldots, f_m}, M) = 0` for every
+$`A`-module $`M` and every $`n > m` ({forward}`TauCeti.isZero_Tor_quotient_radical_span_range`).
+Indeed $`\sqrt{f_1, \ldots, f_m} = J_{f_1} \sqcup \sqrt{f_2, \ldots, f_m}`, the quotient
+$`A / J_{f_1}` has Tor dimension at most one because $`J_{f_1}` is flat, and
+$`J_{f_1} \sqcap \sqrt{f_2, \ldots, f_m}` is the radical of the ideal generated by the $`m - 1`
+products $`f_1 f_i`. By flat base change the bound holds over every ring over which a perfect ring
+is flat ({forward}`TauCeti.isZero_Tor_restrictScalars_quotient_radical_span_range`), in particular
+for the quotient of the perfect polynomial algebra $`A[X_s^{1 / p^{\infty}} : s \in \sigma]` by the
+radical of $`m` equations ({forward}`TauCeti.isZero_Tor_perfectClosure_mvPolynomial_quotient`). For
+finite $`\sigma` these quotients are the perfectly finitely presented $`A`-algebras of Bhatt and
+Scholze. They need not be flat: the bound is the number of equations.
 
 ## Main results
 
-* `TauCeti.isZero_Tor_succ_quotient_frobeniusRootIdeal`: `Tor_{n+1}^A(A ⧸ J_f, C) = 0` for every
-  reduced `A`-algebra `C`.
-* `TauCeti.isZero_Tor_succ_quotient_of_isRadical`: `Tor_{n+1}^A(A ⧸ I, C) = 0` for every radical
-  ideal `I` of `A` and every perfect `A`-algebra `C`.
-* `TauCeti.isZero_Tor_succ_of_perfectRing`: `Tor_{n+1}^A(B, C) = 0` for all perfect `A`-algebras
-  `B` and `C`.
-* `TauCeti.isZero_Tor_succ_restrictScalars_of_perfectRing`: along a ring homomorphism `f : A →+* B`
-  between perfect rings with `(restrictScalars f).Full` (such as a surjection or localization),
-  `Tor_{n+1}^A(M, B) = 0` for every `B`-module `M`.
-* `TauCeti.isZero_Tor_quotient_radical_span_range`: `Tor_n^A(A ⧸ √(f₁, …, f_m), M) = 0` for every
-  `A`-module `M` and every `n > m`.
-* `TauCeti.isZero_Tor_restrictScalars_quotient_radical_span_range`: the same bound over `A` for
-  `P ⧸ √(f₁, …, f_m)`, where `P` is a perfect ring flat over `A`.
-* `TauCeti.isZero_Tor_perfectClosure_mvPolynomial_quotient`: the quotient of a perfect polynomial
-  algebra over a perfect ring `A` by the radical of `m` elements has Tor dimension at most `m`
-  over `A`.
+* {forward}`TauCeti.isZero_Tor_succ_quotient_frobeniusRootIdeal`:
+  $`\operatorname{Tor}_{n+1}^A(A / J_f, C) = 0` for every reduced $`A`-algebra $`C`.
+* {forward}`TauCeti.isZero_Tor_succ_quotient_of_isRadical`:
+  $`\operatorname{Tor}_{n+1}^A(A / I, C) = 0` for every radical ideal $`I` of $`A` and every perfect
+  $`A`-algebra $`C`.
+* {forward}`TauCeti.isZero_Tor_succ_of_perfectRing`: $`\operatorname{Tor}_{n+1}^A(B, C) = 0` for all
+  perfect $`A`-algebras $`B` and $`C`.
+* {forward}`TauCeti.isZero_Tor_succ_restrictScalars_of_perfectRing`: along a ring homomorphism $`f`
+  from $`A` to $`B` between perfect rings with
+  {name (full := ModuleCat.restrictScalars)}`restrictScalars` $`f` full
+  ({name}`CategoryTheory.Functor.Full`) (such as a surjection or localization),
+  $`\operatorname{Tor}_{n+1}^A(M, B) = 0` for every $`B`-module $`M`.
+* {forward}`TauCeti.isZero_Tor_quotient_radical_span_range`:
+  $`\operatorname{Tor}_n^A(A / \sqrt{f_1, \ldots, f_m}, M) = 0` for every $`A`-module $`M` and every
+  $`n > m`.
+* {forward}`TauCeti.isZero_Tor_restrictScalars_quotient_radical_span_range`: the same bound over
+  $`A` for $`P / \sqrt{f_1, \ldots, f_m}`, where $`P` is a perfect ring flat over $`A`.
+* {forward}`TauCeti.isZero_Tor_perfectClosure_mvPolynomial_quotient`: the quotient of a perfect
+  polynomial algebra over a perfect ring $`A` by the radical of $`m` elements has Tor dimension at
+  most $`m` over $`A`.
 
 ## References
 
-* B. Bhatt and P. Scholze, *Projectivity of the Witt vector affine Grassmannian*,
+* B. Bhatt and P. Scholze, _Projectivity of the Witt vector affine Grassmannian_,
   Invent. Math. 209 (2017), Lemma 3.16 and its proof, Remark 3.17, Proposition 11.29 and
   Remark 11.33.
 -/
@@ -100,16 +112,18 @@ section Quotient
 
 variable (C : Type u) [CommRing C] [Algebra A C]
 
-/-- **The quotient by a Frobenius-root ideal has Tor dimension at most one.** For a Frobenius-root
-ideal `J_f = √(f)` of a perfect ring `A` and every `A`-module `M`, `Tor_{n+2}^A(A ⧸ J_f, M) = 0`. -/
+/-- *The quotient by a Frobenius-root ideal has Tor dimension at most one.* For a Frobenius-root
+ideal $`J_f = \sqrt{f}` of a perfect ring {lean}`A` and every {lean}`A`-module {lean}`M`,
+$`\operatorname{Tor}_{n+2}^A(A / J_f, M) = 0`. -/
 theorem isZero_Tor_add_two_quotient_frobeniusRootIdeal (M : ModuleCat.{u} A) (f : A) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 2)).obj
       (ModuleCat.of A (A ⧸ frobeniusRootIdeal A p f))).obj M) :=
   (frobeniusRootIdeal A p f).shortExact_quotientShortComplex.isZero_Tor_succ_X₃ _
     (ModuleCat.isZero_Tor_succ_of_flat _ _ _) (ModuleCat.isZero_Tor_succ_of_flat _ _ _)
 
-/-- **Tor of the quotient by a Frobenius-root ideal.** For a Frobenius-root ideal `J_f = √(f)` of a
-perfect ring `A` and a reduced `A`-algebra `C`, `Tor_{n+1}^A(A ⧸ J_f, C) = 0`. -/
+/-- *Tor of the quotient by a Frobenius-root ideal.* For a Frobenius-root ideal $`J_f = \sqrt{f}` of
+a perfect ring {lean}`A` and a reduced {lean}`A`-algebra {lean}`C`,
+$`\operatorname{Tor}_{n+1}^A(A / J_f, C) = 0`. -/
 theorem isZero_Tor_succ_quotient_frobeniusRootIdeal [IsReduced C] (f : A) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj
       (ModuleCat.of A (A ⧸ frobeniusRootIdeal A p f))).obj (ModuleCat.of A C)) := by
@@ -120,8 +134,9 @@ theorem isZero_Tor_succ_quotient_frobeniusRootIdeal [IsReduced C] (f : A) (n : �
       (frobeniusRootIdeal_subtype_rTensor_injective C f)
   | succ n => exact isZero_Tor_add_two_quotient_frobeniusRootIdeal _ f n
 
-/-- **Tor independence of radical quotients of perfect rings.** For a radical ideal `I` of a
-perfect ring `A` and a perfect `A`-algebra `C`, `Tor_{n+1}^A(A ⧸ I, C) = 0`. -/
+/-- *Tor independence of radical quotients of perfect rings.* For a radical ideal {lean}`I` of a
+perfect ring {lean}`A` and a perfect {lean}`A`-algebra {lean}`C`,
+$`\operatorname{Tor}_{n+1}^A(A / I, C) = 0`. -/
 theorem isZero_Tor_succ_quotient_of_isRadical [ExpChar C p] [PerfectRing C p] {I : Ideal A}
     (hI : I.IsRadical) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj (ModuleCat.of A (A ⧸ I))).obj
@@ -157,8 +172,8 @@ theorem isZero_Tor_succ_quotient_of_isRadical [ExpChar C p] [PerfectRing C p] {I
 
 end Quotient
 
-/-- **Tor independence of perfect rings.** For perfect algebras `B` and `C` over a perfect ring `A`
-of prime characteristic `p`, `Tor_{n+1}^A(B, C) = 0`. -/
+/-- *Tor independence of perfect rings.* For perfect algebras {lean}`B` and {lean}`C` over a perfect
+ring {lean}`A` of prime characteristic {lean}`p`, $`\operatorname{Tor}_{n+1}^A(B, C) = 0`. -/
 theorem isZero_Tor_succ_of_perfectRing (B C : Type u) [CommRing B] [CommRing C] [Algebra A B]
     [Algebra A C] [ExpChar B p] [PerfectRing B p] [ExpChar C p] [PerfectRing C p] (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj (ModuleCat.of A B)).obj (ModuleCat.of A C)) := by
@@ -192,10 +207,11 @@ theorem isZero_Tor_succ_of_perfectRing (B C : Type u) [CommRing B] [CommRing C] 
   exact isZero_Tor_succ_quotient_of_isRadical (p := p) (P ⊗[A] C) hker n
 
 include p in
-/-- **Homological epimorphisms of perfect rings.** Let `A` be a perfect ring of prime
-characteristic `p` and `f : A →+* B` a ring homomorphism to a perfect ring `B` whose restriction of
-scalars is full, such as a surjection onto a radical quotient or a localization. Then
-`Tor_{n+1}^A(M, B) = 0` for every `B`-module `M`, including when `B` is the zero ring. -/
+/-- *Homological epimorphisms of perfect rings.* Let {lean}`A` be a perfect ring of prime
+characteristic {lean}`p` and {lean}`f : A →+* B` a ring homomorphism to a perfect ring {lean}`B`
+whose restriction of scalars is full, such as a surjection onto a radical quotient or a
+localization. Then $`\operatorname{Tor}_{n+1}^A(M, B) = 0` for every {lean}`B`-module {lean}`M`,
+including when {lean}`B` is the zero ring. -/
 theorem isZero_Tor_succ_restrictScalars_of_perfectRing {B : Type u} [CommRing B] [PerfectRing B p]
     (f : A →+* B) [(ModuleCat.restrictScalars.{u} f).Full] (M : ModuleCat.{u} B) (n : ℕ) :
     IsZero (((Tor (ModuleCat.{u} A) (n + 1)).obj ((ModuleCat.restrictScalars f).obj M)).obj
@@ -223,9 +239,10 @@ section TorDimension
 
 variable (p) in
 include p in
-/-- **Tor dimension of radical quotients of perfect rings.** If `A` is a perfect ring and `I` is
-the radical of an ideal generated by `m` elements, then `Tor_n^A(A ⧸ I, M) = 0` for every
-`A`-module `M` and every `n > m`: the quotient `A ⧸ I` has Tor dimension at most `m`. -/
+/-- *Tor dimension of radical quotients of perfect rings.* If {lean}`A` is a perfect ring and $`I`
+is the radical of an ideal generated by {lean}`m` elements, then
+$`\operatorname{Tor}_n^A(A / I, M) = 0` for every {lean}`A`-module {lean}`M` and every $`n > m`: the
+quotient $`A / I` has Tor dimension at most {lean}`m`. -/
 theorem isZero_Tor_quotient_radical_span_range (M : ModuleCat.{u} A) {m : ℕ} (f : Fin m → A)
     {n : ℕ} (hn : m < n) :
     IsZero (((Tor (ModuleCat.{u} A) n).obj
@@ -276,10 +293,11 @@ theorem isZero_Tor_quotient_radical_span_range (M : ModuleCat.{u} A) {m : ℕ} (
 
 omit [ExpChar A p] [PerfectRing A p] in
 variable (p) in
-/-- **Tor dimension of perfect presentations.** Let `P` be a perfect ring of prime characteristic
-`p` which is flat over a ring `A` along `g : A →+* P`. If `I` is the radical of an ideal of `P`
-generated by `m` elements, then `Tor_n^A(P ⧸ I, M) = 0` for every `A`-module `M` and every
-`n > m`: the quotient `P ⧸ I` has Tor dimension at most `m` over `A`. -/
+/-- *Tor dimension of perfect presentations.* Let {lean}`P` be a perfect ring of prime
+characteristic {lean}`p` which is flat over a ring {lean}`A` along {lean}`g : A →+* P`. If $`I` is
+the radical of an ideal of {lean}`P` generated by {lean}`m` elements, then
+$`\operatorname{Tor}_n^A(P / I, M) = 0` for every {lean}`A`-module {lean}`M` and every $`n > m`: the
+quotient $`P / I` has Tor dimension at most {lean}`m` over {lean}`A`. -/
 theorem isZero_Tor_restrictScalars_quotient_radical_span_range {P : Type u} [CommRing P]
     [ExpChar P p] [PerfectRing P p] {g : A →+* P} (hg : g.Flat) (M : ModuleCat.{u} A) {m : ℕ}
     (f : Fin m → P) {n : ℕ} (hn : m < n) :
@@ -289,11 +307,12 @@ theorem isZero_Tor_restrictScalars_quotient_radical_span_range {P : Type u} [Com
   exact isZero_Tor_quotient_radical_span_range p _ f hn
 
 omit [ExpChar A p] in
-/-- **Tor dimension of perfect presentations over a perfect ring.** Let `A` be a perfect ring of
-characteristic `p` and `P = A[X_s ^ (1 / p ^ ∞) : s ∈ σ]` the perfect polynomial algebra. For
-`f₁, …, f_m ∈ P`, the quotient `P ⧸ √(f₁, …, f_m)` has Tor dimension at most `m` over `A`:
-`Tor_n^A(P ⧸ √(f₁, …, f_m), M) = 0` for every `A`-module `M` and every `n > m`. For `m = 0` the
-quotient is `P` itself, which is flat over `A`. -/
+/-- *Tor dimension of perfect presentations over a perfect ring.* Let {lean}`A` be a perfect ring of
+characteristic {lean}`p` and $`P = A[X_s^{1 / p^{\infty}} : s \in \sigma]` the perfect polynomial
+algebra. For $`f_1, \ldots, f_m \in P`, the quotient $`P / \sqrt{f_1, \ldots, f_m}` has Tor
+dimension at most {lean}`m` over {lean}`A`:
+$`\operatorname{Tor}_n^A(P / \sqrt{f_1, \ldots, f_m}, M) = 0` for every {lean}`A`-module {lean}`M`
+and every $`n > m`. For $`m = 0` the quotient is $`P` itself, which is flat over {lean}`A`. -/
 theorem isZero_Tor_perfectClosure_mvPolynomial_quotient [CharP A p] (σ : Type u)
     (M : ModuleCat.{u} A) {m : ℕ} (f : Fin m → PerfectClosure (MvPolynomial σ A) p) {n : ℕ}
     (hn : m < n) :

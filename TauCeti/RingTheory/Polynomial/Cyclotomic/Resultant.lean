@@ -10,43 +10,49 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.Adjacency
 
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.Polynomial.Resultant.AdjoinRoot
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Resultants of cyclotomic polynomials
 
-Over `ℤ`, the absolute value of the resultant of two cyclotomic polynomials `Φ_m` and `Φ_n` is the
-adjacency index of `m` and `n` (`TauCeti.cycloAdjIndex`) raised to the totient of `gcd(m, n)`:
+Over $`\mathbb{Z}`, the absolute value of the resultant of two cyclotomic polynomials $`\Phi_m` and
+$`\Phi_n` is the adjacency index of $`m` and $`n` ({name}`TauCeti.cycloAdjIndex`) raised to the
+totient of $`\gcd(m, n)`:
 
-`|Res(Φ_m, Φ_n)| = cycloAdjIndex m n ^ φ(gcd(m, n))`.
+$`|\operatorname{Res}(\Phi_m, \Phi_n)| = \operatorname{cycloAdjIndex}(m, n)^{\varphi(\gcd(m, n))}`.
 
-So for `n ≥ 1` and `m = n * p ^ a`, with `p` prime and `a > 0`, it is `p ^ φ(n)`. For distinct
-orders neither of which is the other times a positive power of a prime it is `1`, while equal
-positive orders have resultant `0`.
+So for $`n \ge 1` and $`m = n \cdot p^a`, with $`p` prime and $`a > 0`, it is $`p^{\varphi}(n)`. For
+distinct orders neither of which is the other times a positive power of a prime it is $`1`, while
+equal positive orders have resultant $`0`.
 
-For a monic `g`, the resultant of `g` and `p` is the norm of the class of `p` in `ℤ[X] / (g)`
-(`AdjoinRoot.norm_mk_eq_resultant`), so up to sign it depends only on the ideal `(g, p)`
-(`Polynomial.Monic.resultant_dvd_resultant_of_mem_span`). For a prime `p` and `e ≠ 0` the ideal
-`(Φ_n, Φ_{n p ^ e})` is `(p, Φ_n)` (`TauCeti.span_cyclotomic_mul_prime_pow_eq`), and the resultant
-of `Φ_n` and the constant `p` is `p ^ φ(n)`. Distinct orders neither of which is the other times a
-positive power of a prime have coprime cyclotomic polynomials
-(`TauCeti.isCoprime_cyclotomic_of_cycloAdjIndex_eq_one`), so their resultant is a unit.
+For a monic $`g`, the resultant of $`g` and $`p` is the norm of the class of $`p` in
+$`\mathbb{Z}[X] / (g)` ({name}`AdjoinRoot.norm_mk_eq_resultant`), so up to sign it depends only on
+the ideal $`(g, p)` ({name}`Polynomial.Monic.resultant_dvd_resultant_of_mem_span`). For a prime $`p`
+and $`e \ne 0` the ideal $`(\Phi_n, \Phi_{n p^e})` is $`(p, \Phi_n)`
+({name}`TauCeti.span_cyclotomic_mul_prime_pow_eq`), and the resultant of $`\Phi_n` and the constant
+$`p` is $`p^{\varphi}(n)`. Distinct orders neither of which is the other times a positive power of a
+prime have coprime cyclotomic polynomials
+({name}`TauCeti.isCoprime_cyclotomic_of_cycloAdjIndex_eq_one`), so their resultant is a unit.
 
-The resultant is not the smallest positive integer in the ideal `(Φ_m, Φ_n)`: for the orders `12`
-and `3` the resultant is `± 4 = ± 2 ^ φ(3)`, while the ideal contains `2`.
+The resultant is not the smallest positive integer in the ideal $`(\Phi_m, \Phi_n)`: for the orders
+$`12` and $`3` the resultant is $`\pm 4 = \pm 2^{\varphi}(3)`, while the ideal contains $`2`.
 
 ## Main results
 
-* `TauCeti.natAbs_resultant_cyclotomic_mul_prime_pow`: `|Res(Φ_n, Φ_{n p ^ e})| = p ^ φ(n)` for a
-  prime `p` and `e ≠ 0`.
-* `TauCeti.natAbs_resultant_cyclotomic`: `|Res(Φ_m, Φ_n)| = cycloAdjIndex m n ^ φ(gcd(m, n))`.
+* {forward}`TauCeti.natAbs_resultant_cyclotomic_mul_prime_pow`:
+  $`|\operatorname{Res}(\Phi_n, \Phi_{n p^e})| = p^{\varphi}(n)` for a prime $`p` and $`e \ne 0`.
+* {forward}`TauCeti.natAbs_resultant_cyclotomic`:
+  $`|\operatorname{Res}(\Phi_m, \Phi_n)| = \operatorname{cycloAdjIndex}(m, n)^{\varphi(\gcd(m, n))}`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), Lemma 4.1, p. 1134.
-* S. Louboutin, *Resultants of cyclotomic polynomials*, Publ. Math. Debrecen **50** (1997),
-  75–77, the theorem on p. 75: the resultant for distinct orders `m > n > 1`. The proof here goes
-  through the ideal `(Φ_m, Φ_n)` instead.
+* S. Louboutin, _Resultants of cyclotomic polynomials_, Publ. Math. Debrecen *50* (1997),
+  75–77, the theorem on p. 75: the resultant for distinct orders $`m > n > 1`. The proof here goes
+  through the ideal $`(\Phi_m, \Phi_n)` instead.
 -/
 
 public section
@@ -55,8 +61,8 @@ open Polynomial
 
 namespace TauCeti
 
-/-- For a prime `p` and `e ≠ 0`, the resultant of `Φ_n` and `Φ_{n p ^ e}` over `ℤ` is
-`± p ^ φ(n)`. -/
+/-- For a prime {lean}`p` and $`e \ne 0`, the resultant of $`\Phi_n` and $`\Phi_{n p^e}` over
+$`\mathbb{Z}` is $`\pm p^{\varphi}(n)`. -/
 theorem natAbs_resultant_cyclotomic_mul_prime_pow (n : ℕ) {p e : ℕ} (hp : p.Prime) (he : e ≠ 0) :
     ((cyclotomic n ℤ).resultant (cyclotomic (n * p ^ e) ℤ)).natAbs = p ^ n.totient := by
   -- The two polynomials generate the ideal `(p, Φ_n)`, so up to sign their resultant is that of
@@ -73,10 +79,11 @@ theorem natAbs_resultant_cyclotomic_mul_prime_pow (n : ℕ) {p e : ℕ} (hp : p.
   rw [Int.natAbs_eq_of_dvd_dvd h₁ h₂, natDegree_C, resultant_C_zero_right, natDegree_cyclotomic]
   simp
 
-/-- **Resultants of cyclotomic polynomials.** Over `ℤ`, `|Res(Φ_m, Φ_n)|` is the adjacency index of
-`m` and `n` raised to the totient of `gcd(m, n)`. For `n ≥ 1` and `m = n * p ^ a`, with `p` prime
-and `a > 0`, it is `p ^ φ(n)`. For distinct orders neither of which is the other times a positive
-power of a prime it is `1`. Equal positive orders give `0`. -/
+/-- *Resultants of cyclotomic polynomials.* Over $`\mathbb{Z}`,
+$`|\operatorname{Res}(\Phi_m, \Phi_n)|` is the adjacency index of {lean}`m` and {lean}`n` raised to
+the totient of $`\gcd(m, n)`. For $`n \ge 1` and $`m = n \cdot p^a`, with $`p` prime and $`a > 0`,
+it is $`p^{\varphi}(n)`. For distinct orders neither of which is the other times a positive power of
+a prime it is $`1`. Equal positive orders give $`0`. -/
 theorem natAbs_resultant_cyclotomic (m n : ℕ) :
     ((cyclotomic m ℤ).resultant (cyclotomic n ℤ)).natAbs =
       cycloAdjIndex m n ^ (m.gcd n).totient := by

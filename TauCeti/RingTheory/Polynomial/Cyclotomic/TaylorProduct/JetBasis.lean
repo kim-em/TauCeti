@@ -9,43 +9,49 @@ public import TauCeti.RingTheory.Polynomial.Cyclotomic.TaylorProduct
 
 import TauCeti.LinearAlgebra.Submodule.Quotient
 import TauCeti.NumberTheory.Divisors
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The jet basis of the finite Taylor quotients
 
-Let `TaylorProduct R = ∏_{m ≥ 1} A_m(R)⟦u⟧` be the universal Taylor product, where
-`A_m(R) = R[q]/(Φ_m)` has the universal root `z_m`, and let
-`P_{R,N} = TauCeti.TaylorProduct.weightIdeal R N` be its weighted Taylor filtration. The jet
-coordinates at precision `N` are the reduced coordinates `γ_{m,k+1,j}` with weight `m (k + 1) < N`
-and `j < φ(m)`. They all vanish exactly on `P_{R,N}`, and they take every value. So they are the
-coordinates in a basis of the finite Taylor quotient `TaylorProduct R ⧸ P_{R,N}`, the *jet basis*.
-Its vector of index `(m, k, j)` is the class of the collection with `z_m ^ j u ^ k` in order `m` and
-zero in every other order.
+Let $`\operatorname{TaylorProduct}(R) = \prod_{m \ge 1} A_m(R)[\![u]\!]` be the universal Taylor
+product, where $`A_m(R) = R[q]/(\Phi_m)` has the universal root $`z_m`, and let $`P_{R,N}`, the
+ideal {name}`TauCeti.TaylorProduct.weightIdeal` applied to $`R` and $`N` be its weighted Taylor
+filtration. The jet coordinates at precision $`N` are the reduced coordinates $`\gamma_{m,k+1,j}`
+with weight $`m(k + 1) < N` and $`j < \varphi(m)`. They all vanish exactly on $`P_{R,N}`, and they
+take every value. So they are the coordinates in a basis of the finite Taylor quotient
+$`\operatorname{TaylorProduct}(R) / P_{R,N}`, the _jet basis_. Its vector of index $`(m, k, j)` is
+the class of the collection with $`z_m^j u^k` in order $`m` and zero in every other order.
 
-For `N ≠ 0` the weight `m (k + 1)` is `N` exactly when `m` divides `N` and `k = N / m - 1`. So there
-are `∑_{m ∣ N} φ(m) = N` jet indices of weight `N`, and `1 + 2 + ⋯ + (N - 1) = N (N - 1) / 2` at
-precision `N`. This is the rank of `TaylorProduct R ⧸ P_{R,N}` over a nontrivial ring.
+For $`N \ne 0` the weight $`m(k + 1)` is $`N` exactly when $`m` divides $`N` and $`k = N / m - 1`.
+So there are $`\sum_{m \mid N} \varphi(m) = N` jet indices of weight $`N`, and
+$`1 + 2 + \cdots + (N - 1) = N (N - 1) / 2` at precision $`N`. This is the rank of
+$`\operatorname{TaylorProduct}(R) / P_{R,N}` over a nontrivial ring.
 
 ## Main definitions
 
-* `TauCeti.TaylorProduct.jetBasis R N`: the jet basis of `TaylorProduct R ⧸ P_{R,N}`.
+* {forward}`TauCeti.TaylorProduct.jetBasis` applied to $`R` and $`N`: the jet basis of
+  $`\operatorname{TaylorProduct}(R) / P_{R,N}`.
 
 ## Main results
 
-* `TauCeti.TaylorProduct.jetBasis_repr_mk`, `TauCeti.TaylorProduct.jetBasis_apply`: the coordinates
-  of the class of a collection are its jet coordinates, and the basis vectors are the classes of the
-  `z_m ^ j u ^ k`.
-* `TauCeti.TaylorProduct.instFreeQuotientWeightIdeal`,
-  `TauCeti.TaylorProduct.instFiniteQuotientWeightIdeal`: `TaylorProduct R ⧸ P_{R,N}` is a free and
-  finite `R`-module.
-* `TauCeti.TaylorProduct.ncard_setOf_weight_eq`, `TauCeti.TaylorProduct.ncard_jetIndex`: there are
-  `N` jet indices of weight `N`, and `N (N - 1) / 2` at precision `N`.
-* `TauCeti.TaylorProduct.finrank_quotient_weightIdeal`: over a nontrivial ring,
-  `TaylorProduct R ⧸ P_{R,N}` has rank `N (N - 1) / 2`.
+* {forward}`TauCeti.TaylorProduct.jetBasis_repr_mk`,
+  {forward}`TauCeti.TaylorProduct.jetBasis_apply`: the coordinates of the class of a collection are
+  its jet coordinates, and the basis vectors are the classes of the $`z_m^j u^k`.
+* {forward}`TauCeti.TaylorProduct.instFreeQuotientWeightIdeal`,
+  {forward}`TauCeti.TaylorProduct.instFiniteQuotientWeightIdeal`:
+  $`\operatorname{TaylorProduct}(R) / P_{R,N}` is a free and finite $`R`-module.
+* {forward}`TauCeti.TaylorProduct.ncard_setOf_weight_eq`,
+  {forward}`TauCeti.TaylorProduct.ncard_jetIndex`: there are $`N` jet indices of weight $`N`, and
+  $`N(N - 1) / 2` at precision $`N`.
+* {forward}`TauCeti.TaylorProduct.finrank_quotient_weightIdeal`: over a nontrivial ring,
+  $`\operatorname{TaylorProduct}(R) / P_{R,N}` has rank $`N(N - 1) / 2`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, (299)–(300), pp. 59–60, and the discussion before (312), p. 61.
 -/
 
@@ -60,10 +66,10 @@ namespace TauCeti.TaylorProduct
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- **The jet basis** of the finite Taylor quotient `TaylorProduct R ⧸ P_{R,N}`, indexed by the jet
-indices `(m, k, j)` at precision `N`. The coordinates of the class of `x` are the jet coordinates of
-`x` (`jetBasis_repr_mk`), and the vector of index `(m, k, j)` is the class of `z_m ^ j u ^ k` in
-order `m` (`jetBasis_apply`). -/
+/-- *The jet basis* of the finite Taylor quotient $`\operatorname{TaylorProduct}(R) / P_{R,N}`,
+indexed by the jet indices $`(m, k, j)` at precision {lean}`N`. The coordinates of the class of $`x`
+are the jet coordinates of $`x` ({forward}`jetBasis_repr_mk`), and the vector of index $`(m, k, j)`
+is the class of $`z_m^j u^k` in order $`m` ({forward}`jetBasis_apply`). -/
 noncomputable def jetBasis (N : ℕ) :
     Module.Basis (jetIndex N) R (TaylorProduct R ⧸ weightIdeal R N) :=
   .ofEquivFun <| (Submodule.quotEquivOfEqRestrictScalars _ _ (ker_jet N)).symm ≪≫ₗ
@@ -77,8 +83,8 @@ theorem jetBasis_repr_mk (N : ℕ) (x : TaylorProduct R) (i : jetIndex N) :
     LinearEquiv.trans_apply, Submodule.quotEquivOfEqRestrictScalars_symm_mk,
     LinearMap.quotKerEquivOfSurjective_apply_mk, jet_apply]
 
-/-- The jet basis vector of index `(m, k, j)` is the class of the collection with `z_m ^ j u ^ k` in
-order `m` and zero in every other order. -/
+/-- The jet basis vector of index $`(m, k, j)` is the class of the collection with $`z_m^j u^k` in
+order $`m` and zero in every other order. -/
 theorem jetBasis_apply (N : ℕ) (i : jetIndex N) :
     jetBasis R N i = Ideal.Quotient.mk _ (Pi.single i.val.1 (PowerSeries.monomial i.val.2.1
       (AdjoinRoot.root (cyclotomic (i.val.1 : ℕ) R) ^ i.val.2.2))) := by
@@ -93,17 +99,18 @@ theorem jetBasis_apply (N : ℕ) (i : jetIndex N) :
     Pi.single_apply, ← ite_and]
   simp [Subtype.ext_iff, Prod.ext_iff, and_assoc, eq_comm]
 
-/-- `TaylorProduct R ⧸ P_{R,N}` is a free `R`-module. -/
+/-- $`\operatorname{TaylorProduct}(R) / P_{R,N}` is a free {lean}`R`-module. -/
 instance instFreeQuotientWeightIdeal (N : ℕ) : Module.Free R (TaylorProduct R ⧸ weightIdeal R N) :=
   .of_basis (jetBasis R N)
 
-/-- `TaylorProduct R ⧸ P_{R,N}` is a finite `R`-module. -/
+/-- $`\operatorname{TaylorProduct}(R) / P_{R,N}` is a finite {lean}`R`-module. -/
 instance instFiniteQuotientWeightIdeal (N : ℕ) :
     Module.Finite R (TaylorProduct R ⧸ weightIdeal R N) :=
   .of_basis (jetBasis R N)
 
-/-- There are `N` jet indices of weight `N`. For `N ≠ 0` they are the `(m, N / m - 1, j)`, where `m`
-divides `N` and `j < φ(m)`, and `∑_{m ∣ N} φ(m) = N`. -/
+/-- There are {lean}`N` jet indices of weight {lean}`N`. For $`N \ne 0` they are the
+$`(m, N / m - 1, j)`, where $`m` divides {lean}`N` and $`j < \varphi(m)`, and
+$`\sum_{m \mid N} \varphi(m) = N`. -/
 theorem ncard_setOf_weight_eq (N : ℕ) :
     {i : ℕ+ × ℕ × ℕ | (i.1 : ℕ) * (i.2.1 + 1) = N ∧ i.2.2 < φ i.1}.ncard = N := by
   have h : Set.BijOn (fun i : ℕ+ × ℕ × ℕ ↦ (⟨i.1, i.2.2⟩ : Σ _ : ℕ, ℕ))
@@ -126,7 +133,7 @@ theorem ncard_setOf_weight_eq (N : ℕ) :
   rw [← h.injOn.ncard_image, h.image_eq, Set.ncard_coe_finset, Finset.card_sigma]
   simp [Nat.sum_totient]
 
-/-- There are `N (N - 1) / 2` jet indices at precision `N`: `n` of each weight `n < N`. -/
+/-- There are $`N(N - 1) / 2` jet indices at precision {lean}`N`: $`n` of each weight $`n < N`. -/
 theorem ncard_jetIndex (N : ℕ) : (jetIndex N).ncard = N * (N - 1) / 2 := by
   induction N with
   | zero =>
@@ -144,8 +151,8 @@ theorem ncard_jetIndex (N : ℕ) : (jetIndex N).ncard = N * (N - 1) / 2 := by
     rw [h, Set.ncard_union_eq hdisj (finite_jetIndex N) hfin, ih, ncard_setOf_weight_eq,
       Nat.triangle_succ]
 
-/-- Over a nontrivial ring `TaylorProduct R ⧸ P_{R,N}` has rank
-`1 + 2 + ⋯ + (N - 1) = N (N - 1) / 2`. -/
+/-- Over a nontrivial ring $`\operatorname{TaylorProduct}(R) / P_{R,N}` has rank
+$`1 + 2 + \cdots + (N - 1) = N (N - 1) / 2`. -/
 theorem finrank_quotient_weightIdeal [Nontrivial R] (N : ℕ) :
     Module.finrank R (TaylorProduct R ⧸ weightIdeal R N) = N * (N - 1) / 2 := by
   rw [Module.finrank_eq_nat_card_basis (jetBasis R N), Nat.card_coe_set_eq, ncard_jetIndex]

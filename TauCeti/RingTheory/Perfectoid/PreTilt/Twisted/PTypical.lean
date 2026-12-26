@@ -12,49 +12,55 @@ public import TauCeti.RingTheory.WittVector.Ramified.PTypical
 
 import TauCeti.RingTheory.Perfectoid.Untilt
 import TauCeti.RingTheory.WittVector.AdicLift
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The ramified Fontaine map and Mathlib's `p`-typical Fontaine map
+# The ramified Fontaine map and Mathlib's $`p`-typical Fontaine map
 
-Let `R` be a ring with an ideal `I` containing `p`, complete both for `I` and for `(p)`, such
-that `R ⧸ I` has characteristic `p`. For a polynomial `P ≡ X ^ (p ^ f)` modulo `I`, the twisted
-pretilt `R^(♭,P)` of `P`-compatible systems in `R` is the perfection of `R ⧸ I`, which is also the
-perfection of `R ⧸ p`, so it is isomorphic to Mathlib's tilt `PreTilt R p`
-(`TauCeti.TwistedPreTilt.preTiltEquiv`). The untilt of the image of `x` is the multiplicative
-Teichmüller lift of the reduction of `x` modulo `I`
-(`TauCeti.TwistedPreTilt.untilt_preTiltEquiv`); for the power polynomial `P = X ^ (p ^ f)` it is
-the zeroth coordinate `x⁽⁰⁾` (`TauCeti.TwistedPreTilt.untilt_preTiltEquiv_of_eq_X_pow`).
+Let $`R` be a ring with an ideal $`I` containing $`p`, complete both for $`I` and for $`(p)`, such
+that $`R / I` has characteristic $`p`. For a polynomial $`P \equiv X^{p^f}` modulo $`I`, the twisted
+pretilt $`R^{(\flat,P)}` of $`P`-compatible systems in $`R` is the perfection of $`R / I`, which is
+also the perfection of $`R / p`, so it is isomorphic to Mathlib's tilt {name}`PreTilt` of $`R` at
+$`p` ({forward}`TauCeti.TwistedPreTilt.preTiltEquiv`). The untilt of the image of $`x` is the
+multiplicative Teichmüller lift of the reduction of $`x` modulo $`I`
+({forward}`TauCeti.TwistedPreTilt.untilt_preTiltEquiv`); for the power polynomial $`P = X^{p^f}` it
+is the zeroth coordinate $`x^{(0)}`
+({forward}`TauCeti.TwistedPreTilt.untilt_preTiltEquiv_of_eq_X_pow`).
 
-When the coefficient ring `O` has uniformizer `p` and residue field `𝔽_p`, for instance
-`O = ℤ_[p]`, its ramified Witt vectors are Mathlib's `p`-typical Witt vectors
-(`TauCeti.RamifiedWittVector.ringEquivWittVector`). For every `Q ≡ X ^ p` modulo `p`, the ramified
-Fontaine map `θ_Q : W_O(R^(♭,Q)) → R` then agrees with Mathlib's `WittVector.fontaineTheta` on
-`W(PreTilt R p)`, transported along these two identifications
-(`TauCeti.RamifiedWittVector.fontaineTheta_eq_wittVector_fontaineTheta`). Both are ring maps out
-of the Witt vectors of a perfect ring of characteristic `p` into a `p`-adically separated ring,
-so they are determined by their reductions modulo `p` (`TauCeti.WittVector.eq_of_mk_comp_eq`).
-Both reduce a Witt vector `w` to the untilt of the image of its zeroth coordinate `w₀`, which is
-the Teichmüller lift of `w₀` modulo `p`. In particular `θ_Q` does not depend on `Q` in this case.
+When the coefficient ring $`O` has uniformizer $`p` and residue field $`\mathbb{F}_p`, for instance
+$`O = \mathbb{Z}_p`, its ramified Witt vectors are Mathlib's $`p`-typical Witt vectors
+({name}`TauCeti.RamifiedWittVector.ringEquivWittVector`). For every $`Q \equiv X^p` modulo $`p`, the
+ramified Fontaine map $`\theta_Q : W_O(R^{(\flat,Q)}) \to R` then agrees with Mathlib's
+{name}`WittVector.fontaineTheta` on $`W(\operatorname{PreTilt}(R, p))`, transported along these two
+identifications ({forward}`TauCeti.RamifiedWittVector.fontaineTheta_eq_wittVector_fontaineTheta`).
+Both are ring maps out of the Witt vectors of a perfect ring of characteristic $`p` into a
+$`p`-adically separated ring, so they are determined by their reductions modulo $`p`
+({name}`TauCeti.WittVector.eq_of_mk_comp_eq`). Both reduce a Witt vector $`w` to the untilt of the
+image of its zeroth coordinate $`w_0`, which is the Teichmüller lift of $`w_0` modulo $`p`. In
+particular $`\theta_Q` does not depend on $`Q` in this case.
 
 ## Main definitions
 
-* `TauCeti.TwistedPreTilt.preTiltEquiv`: the isomorphism `R^(♭,P) ≃+* PreTilt R p`.
+* {forward}`TauCeti.TwistedPreTilt.preTiltEquiv`: the isomorphism
+  $`R^{(\flat,P)} \simeq_{+*} \operatorname{PreTilt}(R, p)`.
 
 ## Main results
 
-* `TauCeti.TwistedPreTilt.untilt_preTiltEquiv`: the untilt of the image of `x` is the Teichmüller
-  lift of the reduction of `x` modulo `I`.
-* `TauCeti.TwistedPreTilt.untilt_preTiltEquiv_of_eq_X_pow`: for `P = X ^ (p ^ f)`, the untilt of
-  the image of `x` is `x⁽⁰⁾`.
-* `TauCeti.RamifiedWittVector.fontaineTheta_eq_wittVector_fontaineTheta`: for uniformizer `p` and
-  residue field `𝔽_p`, `θ_Q` is Mathlib's `WittVector.fontaineTheta`.
+* {forward}`TauCeti.TwistedPreTilt.untilt_preTiltEquiv`: the untilt of the image of $`x` is the
+  Teichmüller lift of the reduction of $`x` modulo $`I`.
+* {forward}`TauCeti.TwistedPreTilt.untilt_preTiltEquiv_of_eq_X_pow`: for $`P = X^{p^f}`, the untilt
+  of the image of $`x` is $`x^{(0)}`.
+* {forward}`TauCeti.RamifiedWittVector.fontaineTheta_eq_wittVector_fontaineTheta`: for uniformizer
+  $`p` and residue field $`\mathbb{F}_p`, $`\theta_Q` is Mathlib's {name}`WittVector.fontaineTheta`.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge `p`-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge $`p`-adique_,
   Astérisque 406 (2018), §2.1.2 and Proposition 2.1.10.
-* Mathlib's `Mathlib.RingTheory.Perfectoid.FontaineTheta`, the `p`-typical Fontaine map compared
-  here.
+* Mathlib's {module}`Mathlib.RingTheory.Perfectoid.FontaineTheta`, the $`p`-typical Fontaine map
+  compared here.
 -/
 
 public section
@@ -71,18 +77,19 @@ variable {R : Type*} [CommRing R] {I : Ideal R} {p f : ℕ} {P : R[X]} [Fact p.P
 
 local notation "T" => TwistedPreTilt I p f P
 
-/-- **The twisted pretilt is Mathlib's tilt.** Both `R^(♭,P)` and `PreTilt R p` are perfections of
-quotients of `R`, by `I` and by `p`, and these perfections are identified by reduction since `R` is
-complete for both ideals. The untilt of the image of `x` is the Teichmüller lift of its reduction
-modulo `I` (`TauCeti.TwistedPreTilt.untilt_preTiltEquiv`). -/
+/-- *The twisted pretilt is Mathlib's tilt.* Both $`R^{(\flat,P)}` and {lean}`PreTilt R p` are
+perfections of quotients of {lean}`R`, by {lean}`I` and by {lean}`p`, and these perfections are
+identified by reduction since {lean}`R` is complete for both ideals. The untilt of the image of $`x`
+is the Teichmüller lift of its reduction modulo {lean}`I`
+({forward}`TauCeti.TwistedPreTilt.untilt_preTiltEquiv`). -/
 noncomputable def preTiltEquiv : T ≃+* PreTilt R p :=
   equivPerfection.trans ((Perfection.quotientRingEquiv p
     ((Ideal.span_singleton_le_iff_mem I).2 (I.natCast_mem_of_charP_quotient p))).symm.trans
       PreTilt.equivPerfection.symm)
 
-/-- **The untilt of the image of a compatible system** is the multiplicative Teichmüller lift of
-its reduction modulo `I`. Applied to the `p ^ n`-th roots of `x`, this determines `preTiltEquiv x`
-(`PreTilt.ext_untilt_iterate`). -/
+/-- *The untilt of the image of a compatible system* is the multiplicative Teichmüller lift of its
+reduction modulo {lean}`I`. Applied to the $`p^n`-th roots of {lean}`x`, this determines
+{lean}`preTiltEquiv x` ({name}`PreTilt.ext_untilt_iterate`). -/
 @[simp]
 theorem untilt_preTiltEquiv (x : T) :
     (preTiltEquiv x).untilt = Perfection.teichmuller₀ p I (equivPerfection x) := by
@@ -91,8 +98,8 @@ theorem untilt_preTiltEquiv (x : T) :
       ((Ideal.span_singleton_le_iff_mem I).2 (I.natCast_mem_of_charP_quotient p)),
     RingEquiv.apply_symm_apply]
 
-/-- For the power polynomial `P = X ^ (p ^ f)`, the untilt of `preTiltEquiv x` is the zeroth
-coordinate of the compatible system `x`. -/
+/-- For the power polynomial $`P = X^{p^f}`, the untilt of {lean}`preTiltEquiv x` is the zeroth
+coordinate of the compatible system {lean}`x`. -/
 theorem untilt_preTiltEquiv_of_eq_X_pow (hP : P = X ^ (p ^ f)) (x : T) :
     (preTiltEquiv x).untilt = x.coeff 0 := by
   subst hP
@@ -108,14 +115,14 @@ variable {O : Type*} [CommRing O] {p f : ℕ} [Fact p.Prime]
   {R : Type*} [CommRing R] [Algebra O R] [Fact ¬IsUnit (p : R)]
   [IsAdicComplete (Ideal.span {(p : R)}) R]
 
-/-- `R ⧸ span {algebraMap O R p}` is `ModP R p`, which has characteristic `p`; this is the form of
-the characteristic assumption that `θ_Q` uses. -/
+/-- {lean}`R ⧸ Ideal.span {algebraMap O R (p : O)}` is {lean}`ModP R p`, which has characteristic
+{lean}`p`; this is the form of the characteristic assumption that $`\theta_Q` uses. -/
 local instance charP_quotient_span_algebraMap : CharP (R ⧸ Ideal.span {algebraMap O R p}) p := by
   rw [map_natCast]
   infer_instance
 
-/-- `R` is complete for `span {algebraMap O R p} = (p)`; this is the form of the completeness
-assumption that `θ_Q` uses. -/
+/-- {lean}`R` is complete for {lean}`Ideal.span {algebraMap O R (p : O)} = Ideal.span {(p : R)}`;
+this is the form of the completeness assumption that $`\theta_Q` uses. -/
 local instance isAdicComplete_span_algebraMap :
     IsAdicComplete (Ideal.span {algebraMap O R p}) R := by
   rw [map_natCast]
@@ -128,11 +135,12 @@ variable [IsLocalRing O] [Finite (ResidueField O)] [Fact (maximalIdeal O = Ideal
 
 local notation "T" => TwistedPreTilt (Ideal.span {algebraMap O R p}) p f (Q.map (algebraMap O R))
 
-/-- **`θ_Q` is Mathlib's Fontaine map.** Let `O` have uniformizer `p` and residue field `𝔽_p`, so
-that its ramified Witt vectors are Mathlib's `p`-typical Witt vectors. Then, for every
-`Q ≡ X ^ p` modulo `p`, `θ_Q : W_O(R^(♭,Q)) → R` is `WittVector.fontaineTheta R p`, after
-identifying the Witt vectors (`TauCeti.RamifiedWittVector.ringEquivWittVector`) and the twisted
-pretilt with `PreTilt R p` (`TauCeti.TwistedPreTilt.preTiltEquiv`). -/
+/-- *$`\theta_Q` is Mathlib's Fontaine map.* Let {lean}`O` have uniformizer {lean}`p` and residue
+field $`\mathbb{F}_p`, so that its ramified Witt vectors are Mathlib's {lean}`p`-typical Witt
+vectors. Then, for every $`Q \equiv X^p` modulo {lean}`p`, $`\theta_Q : W_O(R^{(\flat,Q)}) \to R` is
+{lean}`WittVector.fontaineTheta R p`, after identifying the Witt vectors
+({name}`TauCeti.RamifiedWittVector.ringEquivWittVector`) and the twisted pretilt with
+{lean}`PreTilt R p` ({name}`TauCeti.TwistedPreTilt.preTiltEquiv`). -/
 theorem fontaineTheta_eq_wittVector_fontaineTheta (hq : Nat.card (ResidueField O) = p)
     (x : RamifiedWittVector (p : O) T) :
     fontaineTheta x = _root_.WittVector.fontaineTheta R p

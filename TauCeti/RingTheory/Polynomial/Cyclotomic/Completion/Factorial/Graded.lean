@@ -7,50 +7,56 @@ module
 
 public import TauCeti.LinearAlgebra.Quotient.Subquotient
 public import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Factorial.Ideal
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # The graded pieces of the factorial filtration
 
-Let `H_{R,N} = TauCeti.CycloCompletion.factorialIdeal R N` be the factorial filtration of the full
-cyclotomic completion `R[q]^{ℕ_{>0}}`, the kernel of its projection to `R[q]/(P_{N-1})`, where
-`P_{N-1} = (1 - q) ⋯ (1 - q ^ (N - 1))`. Its graded piece `H_{R,N} / H_{R,N+1}` is the subquotient
-`Submodule.Subquotient (factorialIdeal R N) (factorialIdeal R (N + 1))`, the quotient of `H_{R,N}`
-by its elements that lie in `H_{R,N+1}`. It is a module over the completion, and over `R` by
-restricting scalars.
+Let $`H_{R,N}` = {name}`TauCeti.CycloCompletion.factorialIdeal` $`R` $`N` be the factorial
+filtration of the full cyclotomic completion $`R[q]^{\mathbb{N}_{>0}}`, the kernel of its projection
+to $`R[q]/(P_{N-1})`, where $`P_{N-1} = (1 - q) \cdots (1 - q^{N - 1})`. Its graded piece
+$`H_{R,N} / H_{R,N+1}` is the subquotient {name}`Submodule.Subquotient` of
+{name (full := TauCeti.CycloCompletion.factorialIdeal)}`factorialIdeal` $`R` $`N` by
+{name (full := TauCeti.CycloCompletion.factorialIdeal)}`factorialIdeal` $`R` $`(N + 1)`, the
+quotient of $`H_{R,N}` by its elements that lie in $`H_{R,N+1}`. It is a module over the completion,
+and over $`R` by restricting scalars.
 
-Multiplication by `P_{N-1}` maps `R[q]` onto this graded piece: `H_{R,N}` is the principal ideal of
-`P_{N-1}`, and every element of the completion agrees with a polynomial modulo `H_{R,N+1}`. As
-`P_N = P_{N-1} (1 - q ^ N)` and `P_{N-1}` is a nonzerodivisor of `R[q]`, a polynomial `g` goes to
-zero exactly when `1 - q ^ N` divides it. For `N ≠ 0` this gives the `R`-linear equivalence
+Multiplication by $`P_{N-1}` maps $`R[q]` onto this graded piece: $`H_{R,N}` is the principal ideal
+of $`P_{N-1}`, and every element of the completion agrees with a polynomial modulo $`H_{R,N+1}`. As
+$`P_N = P_{N-1} (1 - q^N)` and $`P_{N-1}` is a nonzerodivisor of $`R[q]`, a polynomial $`g` goes to
+zero exactly when $`1 - q^N` divides it. For $`N \ne 0` this gives the $`R`-linear equivalence
 
-`R[q]/(1 - q ^ N) ≃ H_{R,N} / H_{R,N+1}`, `[g] ↦ [P_{N-1} g]`.
+$`R[q]/(1 - q^N) \simeq H_{R,N} / H_{R,N+1}`, $`[g] \mapsto [P_{N-1} g]`.
 
-The quotient `R[q]/(1 - q ^ N)` is written with the monic generator `q ^ N - 1` of the same ideal,
-as `AdjoinRoot (X ^ N - 1)`. It is free of rank `N`, so the graded piece has rank `N` over a
+The quotient $`R[q]/(1 - q^N)` is written with the monic generator $`q^N - 1` of the same ideal, as
+{name}`AdjoinRoot` of $`X^N - 1`. It is free of rank $`N`, so the graded piece has rank $`N` over a
 nontrivial ring.
 
 ## Main definitions
 
-* `TauCeti.CycloCompletion.factorialGradedMap R N`: the `R`-linear map `g ↦ [P_{N-1} g]` from
-  `R[q]` to `H_{R,N} / H_{R,N+1}`.
-* `TauCeti.CycloCompletion.factorialGradedEquiv R N`: the factorial graded equivalence
-  `R[q]/(1 - q ^ N) ≃ₗ[R] H_{R,N} / H_{R,N+1}`, for `N ≠ 0`.
+* {forward}`TauCeti.CycloCompletion.factorialGradedMap` $`R` $`N`: the $`R`-linear map
+  $`g \mapsto [P_{N-1} g]` from $`R[q]` to $`H_{R,N} / H_{R,N+1}`.
+* {forward}`TauCeti.CycloCompletion.factorialGradedEquiv` $`R` $`N`: the factorial graded
+  equivalence $`R[q]/(1 - q^N) \simeq_{R} H_{R,N} / H_{R,N+1}` of $`R`-modules, for $`N \ne 0`.
 
 ## Main results
 
-* `TauCeti.CycloCompletion.factorialGradedMap_apply`: the definition unfolded.
-* `TauCeti.CycloCompletion.factorialGradedMap_surjective`: every class of `H_{R,N} / H_{R,N+1}`
-  is that of `P_{N-1} g` for a polynomial `g`.
-* `TauCeti.CycloCompletion.ker_factorialGradedMap`: for `N ≠ 0`, the kernel is the ideal of
-  `q ^ N - 1`.
-* `TauCeti.CycloCompletion.factorialGradedEquiv_mk`: the equivalence sends the class of `g` to the
-  class of `P_{N-1} g`, and `TauCeti.CycloCompletion.factorialGradedEquiv_symm_mk` is its inverse.
-* `TauCeti.CycloCompletion.finrank_factorialGraded`: over a nontrivial ring the graded piece has
-  rank `N`.
+* {forward}`TauCeti.CycloCompletion.factorialGradedMap_apply`: the definition unfolded.
+* {forward}`TauCeti.CycloCompletion.factorialGradedMap_surjective`: every class of
+  $`H_{R,N} / H_{R,N+1}` is that of $`P_{N-1} g` for a polynomial $`g`.
+* {forward}`TauCeti.CycloCompletion.ker_factorialGradedMap`: for $`N \ne 0`, the kernel is the ideal
+  of $`q^N - 1`.
+* {forward}`TauCeti.CycloCompletion.factorialGradedEquiv_mk`: the equivalence sends the class of
+  $`g` to the class of $`P_{N-1} g`, and
+  {forward}`TauCeti.CycloCompletion.factorialGradedEquiv_symm_mk` is its inverse.
+* {forward}`TauCeti.CycloCompletion.finrank_factorialGraded`: over a nontrivial ring the graded
+  piece has rank $`N`.
 
 ## References
 
-* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, *The Habiro ring of a number field*,
+* S. Garoufalidis, P. Scholze, C. Wheeler, D. Zagier, _The Habiro ring of a number field_,
   arXiv:2412.04241v2, §5.1, (308)–(309), p. 61.
 -/
 
@@ -63,8 +69,8 @@ namespace TauCeti.CycloCompletion
 variable {R : Type*} [CommRing R]
 
 variable (R) in
-/-- Multiplication by `P_{N-1}`, followed by the class in `H_{R,N} / H_{R,N+1}`, as an `R`-linear
-map from `R[q]`. -/
+/-- Multiplication by $`P_{N-1}`, followed by the class in $`H_{R,N} / H_{R,N+1}`, as an
+{lean}`R`-linear map from $`R[q]`. -/
 noncomputable def factorialGradedMap (N : ℕ) :
     R[X] →ₗ[R] (factorialIdeal R N).Subquotient (factorialIdeal R (N + 1)) :=
   ((Submodule.mkQ _).restrictScalars R).comp
@@ -79,8 +85,8 @@ theorem factorialGradedMap_apply (N : ℕ) (g : R[X]) :
   simp only [factorialGradedMap, LinearMap.comp_apply, LinearMap.restrictScalars_apply,
     Submodule.mkQ_apply, LinearMap.coe_mk, AddHom.coe_mk]
 
-/-- Every class of `H_{R,N} / H_{R,N+1}` is that of `P_{N-1} g` for a polynomial `g`: write the
-element as `h P_{N-1}` and take `g` congruent to `h` modulo `H_{R,N+1}`. -/
+/-- Every class of $`H_{R,N} / H_{R,N+1}` is that of $`P_{N-1} g` for a polynomial $`g`: write the
+element as $`h P_{N-1}` and take $`g` congruent to $`h` modulo $`H_{R,N+1}`. -/
 theorem factorialGradedMap_surjective (N : ℕ) : Function.Surjective (factorialGradedMap R N) := by
   intro y
   obtain ⟨⟨x, hx⟩, rfl⟩ := Submodule.Quotient.mk_surjective _ y
@@ -97,8 +103,8 @@ theorem factorialGradedMap_surjective (N : ℕ) : Function.Surjective (factorial
   rw [factorialGradedMap_apply, Submodule.Subquotient.mk_eq_mk_iff]
   simpa [map_mul, mul_sub, mul_comm] using this
 
-/-- For `N ≠ 0`, the class of `P_{N-1} g` vanishes exactly when `q ^ N - 1` divides `g`, as
-`P_N = P_{N-1} (1 - q ^ N)` and `P_{N-1}` is a nonzerodivisor. -/
+/-- For $`N \ne 0`, the class of $`P_{N-1} g` vanishes exactly when $`q^N - 1` divides $`g`, as
+$`P_N = P_{N-1} (1 - q^N)` and $`P_{N-1}` is a nonzerodivisor. -/
 theorem ker_factorialGradedMap {N : ℕ} [NeZero N] :
     LinearMap.ker (factorialGradedMap R N) = (Ideal.span {X ^ N - 1}).restrictScalars R := by
   ext g
@@ -110,9 +116,10 @@ theorem ker_factorialGradedMap {N : ℕ} [NeZero N] :
   rw [factorialPoly_succ, (isRegular_factorialPoly n).left.dvd_cancel_left, ← neg_sub, neg_dvd]
 
 variable (R) in
-/-- **The factorial graded equivalence.** For `N ≠ 0`, multiplication by `P_{N-1}` induces an
-`R`-linear equivalence `R[q]/(1 - q ^ N) ≃ H_{R,N} / H_{R,N+1}`, sending the class of `g` to the
-class of `P_{N-1} g`. The source is written with the monic generator `q ^ N - 1` of the ideal. -/
+/-- *The factorial graded equivalence.* For $`N \ne 0`, multiplication by $`P_{N-1}` induces an
+{lean}`R`-linear equivalence $`R[q]/(1 - q^N) \simeq H_{R,N} / H_{R,N+1}`, sending the class of $`g`
+to the class of $`P_{N-1} g`. The source is written with the monic generator $`q^N - 1` of the
+ideal. -/
 noncomputable def factorialGradedEquiv (N : ℕ) [NeZero N] :
     AdjoinRoot (X ^ N - 1 : R[X]) ≃ₗ[R]
       (factorialIdeal R N).Subquotient (factorialIdeal R (N + 1)) :=
@@ -120,7 +127,7 @@ noncomputable def factorialGradedEquiv (N : ℕ) [NeZero N] :
     Submodule.quotEquivOfEq _ _ (ker_factorialGradedMap (R := R) (N := N)).symm ≪≫ₗ
     (factorialGradedMap R N).quotKerEquivOfSurjective (factorialGradedMap_surjective N)
 
-/-- The factorial graded equivalence sends the class of `g` to the class of `P_{N-1} g`. -/
+/-- The factorial graded equivalence sends the class of {lean}`g` to the class of $`P_{N-1} g`. -/
 @[simp]
 theorem factorialGradedEquiv_mk {N : ℕ} [NeZero N] (g : R[X]) :
     factorialGradedEquiv R N (AdjoinRoot.mk _ g) = factorialGradedMap R N g :=
@@ -133,15 +140,15 @@ theorem factorialGradedEquiv_mk {N : ℕ} [NeZero N] (g : R[X]) :
   -- `AdjoinRoot.modByMonicHom_mk` by `rfl` for the same reason.
   (rfl)
 
-/-- The inverse of the factorial graded equivalence sends the class of `P_{N-1} g` to the class
-of `g`. -/
+/-- The inverse of the factorial graded equivalence sends the class of $`P_{N-1} g` to the class
+of {lean}`g`. -/
 @[simp]
 theorem factorialGradedEquiv_symm_mk {N : ℕ} [NeZero N] (g : R[X]) :
     (factorialGradedEquiv R N).symm (factorialGradedMap R N g) = AdjoinRoot.mk _ g :=
   (LinearEquiv.symm_apply_eq _).2 (factorialGradedEquiv_mk g).symm
 
-/-- **The factorial graded pieces have rank `N`.** Over a nontrivial ring, `H_{R,N} / H_{R,N+1}`
-has rank `N`, the rank of `R[q]/(q ^ N - 1)`. -/
+/-- *The factorial graded pieces have rank {lean}`N`.* Over a nontrivial ring,
+$`H_{R,N} / H_{R,N+1}` has rank {lean}`N`, the rank of $`R[q]/(q^N - 1)`. -/
 theorem finrank_factorialGraded [Nontrivial R] (N : ℕ) :
     Module.finrank R ((factorialIdeal R N).Subquotient (factorialIdeal R (N + 1))) = N := by
   rcases eq_or_ne N 0 with rfl | hN

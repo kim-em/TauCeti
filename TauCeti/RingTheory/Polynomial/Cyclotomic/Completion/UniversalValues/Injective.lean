@@ -14,72 +14,81 @@ import TauCeti.RingTheory.Localization.Away.Units
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Basic
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal
 import TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.Restrict.Injective
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Evaluation uniqueness for cyclotomic completions
 
-Let `R` be a domain algebraic over `ℤ`: for instance a subring of an algebraic closure of `ℚ`, or
-any domain of positive characteristic. Let `S` be a set of orders connected over `R`
-(`TauCeti.IsCycloAdjConnected`). Habiro's evaluation uniqueness theorem says that an element of the
-cyclotomic completion `R[q]^S` is determined by its universal values at a set of orders `T ⊆ S`
-(`TauCeti.CycloCompletion.universalValues`), its residues modulo the `Φ_m`, `m ∈ T`, as soon as
-some `n ∈ S` is adjacent to infinitely many orders of `T`
-(`TauCeti.CycloCompletion.universalValues_injective`). Over a nonzero ring, finitely many
-orders never suffice when `S` contains a positive order
-(`TauCeti.CycloCompletion.universalValues_not_injective_of_finite`).
+Let $`R` be a domain algebraic over $`\mathbb{Z}`: for instance a subring of an algebraic closure of
+$`\mathbb{Q}`, or any domain of positive characteristic. Let $`S` be a set of orders connected over
+$`R` ({name}`TauCeti.IsCycloAdjConnected`). Habiro's evaluation uniqueness theorem says that an
+element of the cyclotomic completion $`R[q]^S` is determined by its universal values at a set of
+orders $`T \subseteq S` ({name}`TauCeti.CycloCompletion.universalValues`), its residues modulo the
+$`\Phi_m`, $`m \in T`, as soon as some $`n \in S` is adjacent to infinitely many orders of $`T`
+({forward}`TauCeti.CycloCompletion.universalValues_injective`). Over a nonzero ring, finitely many
+orders never suffice when $`S` contains a positive order
+({name (scope := "TauCeti.RingTheory.Polynomial.Cyclotomic.Completion.UniversalValues.Basic")}`TauCeti.CycloCompletion.universalValues_not_injective_of_finite`).
 
-By the restriction theorem (`TauCeti.CycloCompletion.restrict_injective_of_isCycloAdjConnected`)
-it suffices that every power of `Φ_n` divides an element `x` all of whose universal values at `T`
-vanish. In characteristic `p` the other primes are units, so an order adjacent to `n` is some
-`n p ^ a` or divides `n` (`TauCeti.cycloAdjacent_iff_of_charP`), and `Φ_n ^ (p ^ e)` divides
-`Φ_{n p ^ (e + 1)}` (`Polynomial.cyclotomic_pow_dvd_cyclotomic_mul_prime_pow`). So every power of
-`Φ_n` divides `Φ_m` for some `m ∈ T` (`TauCeti.exists_cyclotomic_pow_dvd_cyclotomic_of_charP`).
+By the restriction theorem
+({name}`TauCeti.CycloCompletion.restrict_injective_of_isCycloAdjConnected`) it suffices that every
+power of $`\Phi_n` divides an element $`x` all of whose universal values at $`T` vanish. In
+characteristic $`p` the other primes are units, so an order adjacent to $`n` is some $`n p^a` or
+divides $`n` ({name}`TauCeti.cycloAdjacent_iff_of_charP`), and $`\Phi_n^{p^e}` divides
+$`\Phi_{n p^{e + 1}}` ({name}`Polynomial.cyclotomic_pow_dvd_cyclotomic_mul_prime_pow`). So every
+power of $`\Phi_n` divides $`\Phi_m` for some $`m \in T`
+({name}`TauCeti.exists_cyclotomic_pow_dvd_cyclotomic_of_charP`).
 
-In characteristic zero, suppose `Φ_n ^ k` divides `x`. The orders `m` of `T` adjacent to `n` that
-do not divide `n` are the `n p ^ a` with `a > 0` and `R` separated at the prime `p`, their
-adjacency index, and modulo `Φ_n` the polynomial `Φ_m` is a multiple of `p`
-(`TauCeti.natCast_cycloAdjIndex_dvd_mk_cyclotomic`). For finitely many such orders, a representative
-`g` of `x` is divisible by `Φ_n ^ k` and by each `Φ_m`. These polynomials are pairwise coprime
-over the fraction field, so `g = Φ_n ^ k ∏ Φ_m h`, and modulo `Φ_n ^ (k + 1)` the residue of `x`
-is divisible by the product of the primes `p` (`TauCeti.natCast_prod_dvd_mk_of_cyclotomic_dvd`).
-The residue lies in a free `R`-module, so its coordinates are divisible by arbitrarily long such
-products, and over a domain algebraic over `ℤ` they vanish
-(`Set.Infinite.eq_zero_of_forall_prod_dvd_of_isAlgebraic`). So `Φ_n ^ (k + 1)` divides `x`.
+In characteristic zero, suppose $`\Phi_n^k` divides $`x`. The orders $`m` of $`T` adjacent to $`n`
+that do not divide $`n` are the $`n p^a` with $`a > 0` and $`R` separated at the prime $`p`, their
+adjacency index, and modulo $`\Phi_n` the polynomial $`\Phi_m` is a multiple of $`p`
+({name}`TauCeti.natCast_cycloAdjIndex_dvd_mk_cyclotomic`). For finitely many such orders, a
+representative $`g` of $`x` is divisible by $`\Phi_n^k` and by each $`\Phi_m`. These polynomials are
+pairwise coprime over the fraction field, so $`g = \Phi_n^k \prod \Phi_m \, h`, and modulo
+$`\Phi_n^{k + 1}` the residue of $`x` is divisible by the product of the primes $`p`
+({name}`TauCeti.natCast_prod_dvd_mk_of_cyclotomic_dvd`). The residue lies in a free $`R`-module, so
+its coordinates are divisible by arbitrarily long such products, and over a domain algebraic over
+$`\mathbb{Z}` they vanish ({name}`Set.Infinite.eq_zero_of_forall_prod_dvd_of_isAlgebraic`). So
+$`\Phi_n^{k + 1}` divides $`x`.
 
 The three facts about cyclotomic polynomials cited above are in
-`TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal`.
+{module}`TauCeti.RingTheory.Polynomial.Cyclotomic.Comaximal`.
 
-Connectivity of `S` can be replaced by adjacency of every order. Suppose every nonzero order
-`n ∈ S` is adjacent to infinitely many orders of `T`. The argument above shows that every power of
-every such `Φ_n` divides an element `x` whose universal values at `T` vanish, and over a domain
-such an element is zero (`TauCeti.CycloCompletion.eq_zero_of_forall_cyclotomic_pow_dvd`). So the
-universal values at `T` determine the elements of `R[q]^S`
-(`TauCeti.CycloCompletion.universalValues_injective_of_forall_infinite`).
+Connectivity of $`S` can be replaced by adjacency of every order. Suppose every nonzero order
+$`n \in S` is adjacent to infinitely many orders of $`T`. The argument above shows that every power
+of every such $`\Phi_n` divides an element $`x` whose universal values at $`T` vanish, and over a
+domain such an element is zero
+({name}`TauCeti.CycloCompletion.eq_zero_of_forall_cyclotomic_pow_dvd`). So the universal values at
+$`T` determine the elements of $`R[q]^S`
+({forward}`TauCeti.CycloCompletion.universalValues_injective_of_forall_infinite`).
 
-The vanishing step in characteristic zero needs only that an element of `R` divisible by
-arbitrarily long products of the adjacency indices is zero. If `R` is separated at a single prime
-`p`, every positive order `n` is adjacent to the orders `n p ^ (a + 1)`, all of adjacency index
-`p`, and separation at `p` gives this. So over every domain separated at some prime, for instance
-`ℤ[X]`, which is not algebraic over `ℤ`, the universal values at all positive orders determine the
-elements of `R[q]^{n > 0}` (`TauCeti.CycloCompletion.universalValues_pos_injective`). This holds
-over `ℤ[1/Δ]`, although its positive orders are not connected when `Δ > 1`
-(`TauCeti.CycloCompletion.universalValues_pos_injective_of_isLocalizationAway`).
+The vanishing step in characteristic zero needs only that an element of $`R` divisible by
+arbitrarily long products of the adjacency indices is zero. If $`R` is separated at a single prime
+$`p`, every positive order $`n` is adjacent to the orders $`n p^{a + 1}`, all of adjacency index
+$`p`, and separation at $`p` gives this. So over every domain separated at some prime, for instance
+$`\mathbb{Z}[X]`, which is not algebraic over $`\mathbb{Z}`, the universal values at all positive
+orders determine the elements of $`R[q]^{n > 0}`
+({forward}`TauCeti.CycloCompletion.universalValues_pos_injective`). This holds over
+$`\mathbb{Z}[1/\Delta]`, although its positive orders are not connected when $`\Delta > 1`
+({forward}`TauCeti.CycloCompletion.universalValues_pos_injective_of_isLocalizationAway`).
 
 ## Main results
 
-* `TauCeti.CycloCompletion.universalValues_injective`: **Habiro's evaluation uniqueness
-  theorem**.
-* `TauCeti.CycloCompletion.universalValues_injective_of_forall_infinite`: over a domain algebraic
-  over `ℤ`, the universal values at `T` determine the elements of `R[q]^S` when every nonzero order
-  of `S` is adjacent to infinitely many orders of `T`, whether or not `S` is connected.
-* `TauCeti.CycloCompletion.universalValues_pos_injective`: over a domain separated at some prime,
-  the universal values at all positive orders determine the elements of `R[q]^{n > 0}`.
-* `TauCeti.CycloCompletion.universalValues_pos_injective_of_isLocalizationAway`: the same over
-  every localization of `ℤ` away from `Δ`, such as `ℤ[1/Δ]`.
+* {forward}`TauCeti.CycloCompletion.universalValues_injective`: *Habiro's evaluation uniqueness
+  theorem*.
+* {forward}`TauCeti.CycloCompletion.universalValues_injective_of_forall_infinite`: over a domain
+  algebraic over $`\mathbb{Z}`, the universal values at $`T` determine the elements of $`R[q]^S`
+  when every nonzero order of $`S` is adjacent to infinitely many orders of $`T`, whether or not
+  $`S` is connected.
+* {forward}`TauCeti.CycloCompletion.universalValues_pos_injective`: over a domain separated at some
+  prime, the universal values at all positive orders determine the elements of $`R[q]^{n > 0}`.
+* {forward}`TauCeti.CycloCompletion.universalValues_pos_injective_of_isLocalizationAway`: the same
+  over every localization of $`\mathbb{Z}` away from $`\Delta`, such as $`\mathbb{Z}[1/\Delta]`.
 
 ## References
 
-* K. Habiro, *Cyclotomic completions of polynomial rings*, Publ. Res. Inst. Math. Sci. **40**
+* K. Habiro, _Cyclotomic completions of polynomial rings_, Publ. Res. Inst. Math. Sci. *40*
   (2004), 1127–1146, Theorem 6.1 and its proof, pp. 1139–1140.
 -/
 
@@ -97,9 +106,10 @@ open PolyFamilyLimit
 
 variable {S T : Set ℕ}
 
-/-- In characteristic zero, let `x ∈ R[q]^S` be divisible by `Φ_n ^ k`, with vanishing universal
-values at `T`, and let `t` be a finite set of orders of `T` not dividing `n`. Modulo
-`Φ_n ^ (k + 1)`, the residue of `x` is divisible by `∏_{m ∈ t} cycloAdjIndex n m`. -/
+/-- In characteristic zero, let $`x \in R[q]^S` be divisible by $`\Phi_n^k`, with vanishing
+universal values at {lean}`T`, and let {lean}`t` be a finite set of orders of {lean}`T` not dividing
+{lean}`n`. Modulo $`\Phi_n^{k + 1}`, the residue of {lean}`x` is divisible by
+$`\prod_{m \in t} \operatorname{cycloAdjIndex}(n, m)`. -/
 private theorem exists_proj_eq_prod_cycloAdjIndex_nsmul [IsDomain R] [CharZero R] (hTS : T ⊆ S)
     {n : ℕ} (hn : n ∈ S) {x : CycloCompletion R S} (hx : universalValues R hTS x = 0) {k : ℕ}
     (hk : fromPoly R S (cyclotomic n R ^ k) ∣ x) {t : Finset ℕ} (ht : ∀ m ∈ t, m ∈ T ∧ ¬m ∣ n) :
@@ -126,10 +136,11 @@ private theorem exists_proj_eq_prod_cycloAdjIndex_nsmul [IsDomain R] [CharZero R
     (fun m hm ↦ natCast_cycloAdjIndex_dvd_mk_cyclotomic (ht m hm).2) hgk hgt
   exact ⟨w, by rw [hrep (dvd_mul_right _ _), hw, nsmul_eq_mul]⟩
 
-/-- Let `R` be a domain, and `n ∈ S` an order adjacent to infinitely many orders of `T`. Suppose
-that an element of `R` divisible by `∏_{m ∈ t} cycloAdjIndex n m` for every finite set `t` of these
-orders not dividing `n` vanishes. Then every power of `Φ_n` divides an element of `R[q]^S` whose
-universal values at `T` vanish. -/
+/-- Let {lean}`R` be a domain, and $`n \in S` an order adjacent to infinitely many orders of
+{lean}`T`. Suppose that an element of {lean}`R` divisible by
+$`\prod_{m \in t} \operatorname{cycloAdjIndex}(n, m)` for every finite set $`t` of these orders not
+dividing {lean}`n` vanishes. Then every power of $`\Phi_n` divides an element of $`R[q]^S` whose
+universal values at {lean}`T` vanish. -/
 private theorem cyclotomic_pow_dvd_of_universalValues_eq_zero_of_forall_prod_dvd [IsDomain R]
     (hTS : T ⊆ S) {n : ℕ} (hn : n ∈ S) (hadj : {m | m ∈ T ∧ CycloAdjacent R n m}.Infinite)
     (hvan : ∀ a : R, (∀ t : Finset ℕ, ↑t ⊆ {m | m ∈ T ∧ CycloAdjacent R n m} \ n.divisors →
@@ -161,8 +172,9 @@ private theorem cyclotomic_pow_dvd_of_universalValues_eq_zero_of_forall_prod_dvd
     ⟨(ht hm).1.1, fun h ↦ (ht hm).2 (Nat.mem_divisors.2 ⟨h, hn0⟩)⟩
   exact ⟨b.repr w j, by rw [hw, map_nsmul, _root_.smul_apply, nsmul_eq_mul]⟩
 
-/-- Over a domain algebraic over `ℤ`, every power of `Φ_n` divides an element of `R[q]^S` whose
-universal values at `T` vanish, once `n ∈ S` is adjacent to infinitely many orders of `T`. -/
+/-- Over a domain algebraic over $`\mathbb{Z}`, every power of $`\Phi_n` divides an element of
+$`R[q]^S` whose universal values at {lean}`T` vanish, once $`n \in S` is adjacent to infinitely many
+orders of {lean}`T`. -/
 private theorem cyclotomic_pow_dvd_of_universalValues_eq_zero [IsDomain R]
     [Algebra.IsAlgebraic ℤ R] (hTS : T ⊆ S) {n : ℕ} (hn : n ∈ S)
     (hadj : {m | m ∈ T ∧ CycloAdjacent R n m}.Infinite) {x : CycloCompletion R S}
@@ -173,11 +185,11 @@ private theorem cyclotomic_pow_dvd_of_universalValues_eq_zero [IsDomain R]
     (fun _ ↦ (hadj.sdiff (Finset.finite_toSet _)).eq_zero_of_forall_prod_dvd_of_isAlgebraic
       (P := cycloAdjIndex n) fun _ hm ↦ cycloAdjacent_iff_isHausdorff.1 hm.1.2) hx k
 
-/-- **Habiro's evaluation uniqueness theorem.** Over a domain `R` algebraic over `ℤ`, for instance
-a subring of an algebraic closure of `ℚ` or a domain of positive characteristic, let `S` be
-connected over `R` and `T ⊆ S`. If some `n ∈ S` is adjacent to infinitely many orders of `T`, an
-element of `R[q]^S` is determined by its universal values at `T`, its residues modulo the `Φ_m`,
-`m ∈ T`. -/
+/-- *Habiro's evaluation uniqueness theorem.* Over a domain {lean}`R` algebraic over $`\mathbb{Z}`,
+for instance a subring of an algebraic closure of $`\mathbb{Q}` or a domain of positive
+characteristic, let {lean}`S` be connected over {lean}`R` and $`T \subseteq S`. If some $`n \in S`
+is adjacent to infinitely many orders of {lean}`T`, an element of $`R[q]^S` is determined by its
+universal values at {lean}`T`, its residues modulo the $`\Phi_m`, $`m \in T`. -/
 theorem universalValues_injective [IsDomain R] [Algebra.IsAlgebraic ℤ R]
     (hS : IsCycloAdjConnected R S) (hTS : T ⊆ S) {n : ℕ} (hn : n ∈ S)
     (hadj : {m | m ∈ T ∧ CycloAdjacent R n m}.Infinite) :
@@ -198,19 +210,20 @@ theorem universalValues_injective [IsDomain R] [Algebra.IsAlgebraic ℤ R]
 
 /-! ### Evaluation uniqueness without connectivity -/
 
-/-- **Evaluation uniqueness without connectivity.** Over a domain `R` algebraic over `ℤ`, let
-`T ⊆ S` be sets of orders such that every nonzero order of `S` is adjacent to infinitely many
-orders of `T`. Then an element of `R[q]^S` is determined by its universal values at `T`, even if
-`S` is not connected. -/
+/-- *Evaluation uniqueness without connectivity.* Over a domain {lean}`R` algebraic over
+$`\mathbb{Z}`, let $`T \subseteq S` be sets of orders such that every nonzero order of {lean}`S` is
+adjacent to infinitely many orders of {lean}`T`. Then an element of $`R[q]^S` is determined by its
+universal values at {lean}`T`, even if {lean}`S` is not connected. -/
 theorem universalValues_injective_of_forall_infinite [IsDomain R] [Algebra.IsAlgebraic ℤ R]
     (hTS : T ⊆ S) (hadj : ∀ n ∈ S, n ≠ 0 → {m | m ∈ T ∧ CycloAdjacent R n m}.Infinite) :
     Function.Injective (universalValues R hTS) :=
   (injective_iff_map_eq_zero _).2 fun _ hx ↦ eq_zero_of_forall_cyclotomic_pow_dvd fun n hn hn0 ↦
     cyclotomic_pow_dvd_of_universalValues_eq_zero hTS hn (hadj n hn hn0) hx
 
-/-- **All universal values.** Over a domain `R` separated at some prime `p`, for instance `ℤ`,
-`ℤ[X]`, `ℤ[1/Δ]` for `p ∤ Δ`, or `ℤ` localized at `(p)`, an element of `R[q]^{n > 0}` is
-determined by its universal values at all positive orders. -/
+/-- *All universal values.* Over a domain {lean}`R` separated at some prime {lean}`p`, for instance
+$`\mathbb{Z}`, $`\mathbb{Z}[X]`, $`\mathbb{Z}[1/\Delta]` for $`p \nmid \Delta`, or $`\mathbb{Z}`
+localized at $`(p)`, an element of $`R[q]^{n > 0}` is determined by its universal values at all
+positive orders. -/
 theorem universalValues_pos_injective [IsDomain R] {p : ℕ} (hp : p.Prime)
     (hR : IsHausdorff (Ideal.span {(p : R)}) R) :
     Function.Injective (universalValues R (S := {n | 0 < n}) subset_rfl) := by
@@ -236,9 +249,9 @@ theorem universalValues_pos_injective [IsDomain R] {p : ℕ} (hp : p.Prime)
     cycloAdjIndex_self_mul_prime_pow hn0 hp a.succ_ne_zero, Finset.prod_const, Finset.card_range,
     Nat.cast_pow] at h
 
-/-- **All universal values over `ℤ[1/Δ]`.** Over a localization `R` of `ℤ` away from `Δ`, such as
-`Localization.Away (Δ : ℤ)`, an element of `R[q]^{n > 0}` is determined by its universal values at
-all positive orders. -/
+/-- *All universal values over $`\mathbb{Z}[1/\Delta]`.* Over a localization {lean}`R` of
+$`\mathbb{Z}` away from {lean}`Δ`, such as {lean}`Localization.Away (Δ : ℤ)`, an element of
+$`R[q]^{n > 0}` is determined by its universal values at all positive orders. -/
 theorem universalValues_pos_injective_of_isLocalizationAway [Algebra ℤ R] (Δ : ℕ)
     [IsLocalization.Away (Δ : ℤ) R] :
     Function.Injective (universalValues R (S := {n | 0 < n}) subset_rfl) := by

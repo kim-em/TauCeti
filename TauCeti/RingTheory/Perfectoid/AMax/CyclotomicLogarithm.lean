@@ -12,50 +12,68 @@ import TauCeti.RingTheory.Perfectoid.AMax.Reduction
 import TauCeti.RingTheory.Perfectoid.AMax.Theta
 import TauCeti.RingTheory.Perfectoid.Cyclotomic.Period.Basic
 import TauCeti.Topology.Algebra.Nonarchimedean.AdicTopology.Factorial
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# The cyclotomic period in `A_max`
+# The cyclotomic period in $`A_{\max}`
 
-Let `S` be a perfect ring of characteristic `p` and `ε : S`. In `A_max = AMax p ε` the image of
-the crystalline period `t = log[ε]` under `toAMax` is congruent to `μ = [ε] - 1` modulo
-`(ξ / p)²`. When `S` is the tilt of a `p`-adically complete ring `A` on which Fontaine's map kills
-`ξ`, `ξ` is regular modulo `p`, and `ε ^ (1 / p)` does not untilt to `1`, the period is nonzero in
-`A_max` and in `B⁺_max`. If moreover `A` is a domain and `ξ` generates the kernel of Fontaine's
-map, the period is a nonzerodivisor of `B⁺_max`.
+Let $`S` be a perfect ring of characteristic $`p` and $`\varepsilon : S`. In $`A_{\max}` =
+{forward_lean (ns := TauCeti.Perfectoid)}`AMax p ε` the image of the crystalline period
+$`t = \log[\varepsilon]` under {forward_lean (ns := TauCeti.Perfectoid.AMax)}`toAMax` is congruent
+to $`\mu = [\varepsilon] - 1` modulo $`(\xi / p)^2`. When $`S` is the tilt of a $`p`-adically
+complete ring $`A` on which Fontaine's map kills $`\xi`, $`\xi` is regular modulo $`p`, and
+$`\varepsilon^{1 / p}` does not untilt to $`1`, the period is nonzero in $`A_{\max}` and in
+$`B^+_{\max}`. If moreover $`A` is a domain and $`\xi` generates the kernel of Fontaine's map, the
+period is a nonzerodivisor of $`B^+_{\max}`.
 
-Since `μ = ξ φ⁻¹(μ) = p (ξ / p) φ⁻¹(μ)`, the congruence gives the factorization
-`t = (ξ / p) (p φ⁻¹(μ) + (ξ / p) w)` in `A_max` (`exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul`).
-Cancelling the nonzerodivisor `ξ / p`, reducing the residual factor `p φ⁻¹(μ) + (ξ / p) w` modulo
-`p` and then applying Fontaine's map shows that it is nonzero, hence that `t` is nonzero. Since
-`ξ / p` is a nonzerodivisor, the same factorization reduces the question whether `t` is a
-nonzerodivisor of `B⁺_max` to the residual factor `u`, whose image `p θ(φ⁻¹(μ))` under `θ` is a
-nonzerodivisor of `A[1/p]`; such an element is a nonzerodivisor of `B⁺_max` by
-`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`.
+Since $`\mu = \xi \varphi^{-1}(\mu) = p (\xi / p) \varphi^{-1}(\mu)`, the congruence gives the
+factorization $`t = (\xi / p) (p \varphi^{-1}(\mu) + (\xi / p) w)` in $`A_{\max}`
+({forward (full := TauCeti.Perfectoid.exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul)}`exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul`).
+Cancelling the nonzerodivisor $`\xi / p`, reducing the residual factor
+$`p \varphi^{-1}(\mu) + (\xi / p) w` modulo $`p` and then applying Fontaine's map shows that it is
+nonzero, hence that $`t` is nonzero. Since $`\xi / p` is a nonzerodivisor, the same factorization
+reduces the question whether $`t` is a nonzerodivisor of $`B^+_{\max}` to the residual factor $`u`,
+whose image $`p \theta(\varphi^{-1}(\mu))` under $`\theta` is a nonzerodivisor of $`A[1/p]`; such an
+element is a nonzerodivisor of $`B^+_{\max}` by
+{name (full := TauCeti.Perfectoid.BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors)}`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.exists_toAMax_cyclotomicLogarithm_eq`: `t = μ + (ξ / p)² w` in `A_max`.
-* `TauCeti.Perfectoid.exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul`: the factorization
-  `t = (ξ / p) (p φ⁻¹(μ) + (ξ / p) w)` in `A_max`.
-* `TauCeti.Perfectoid.frobenius_toBMaxPlus_bCrisPlusPeriod`: `φ(t) = p t` in `B⁺_max`.
-* `TauCeti.Perfectoid.toAMax_cyclotomicLogarithm_ne_zero`,
-  `TauCeti.Perfectoid.toBMaxPlus_cyclotomicLogarithm_ne_zero`: `t ≠ 0` in `A_max` and `B⁺_max`.
-* `TauCeti.Perfectoid.toBMaxPlus_cyclotomicLogarithm_mem_nonZeroDivisors`: `t` is a nonzerodivisor
-  of `B⁺_max`.
+* {forward}`TauCeti.Perfectoid.exists_toAMax_cyclotomicLogarithm_eq`: $`t = \mu + (\xi / p)^2 w` in
+  $`A_{\max}`.
+* {forward}`TauCeti.Perfectoid.exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul`: the factorization
+  $`t = (\xi / p) (p \varphi^{-1}(\mu) + (\xi / p) w)` in $`A_{\max}`.
+* {forward}`TauCeti.Perfectoid.frobenius_toBMaxPlus_bCrisPlusPeriod`: $`\varphi(t) = p t` in
+  $`B^+_{\max}`.
+* {forward}`TauCeti.Perfectoid.toAMax_cyclotomicLogarithm_ne_zero`,
+  {forward}`TauCeti.Perfectoid.toBMaxPlus_cyclotomicLogarithm_ne_zero`: $`t \ne 0` in
+  $`A_{\max}` and $`B^+_{\max}`.
+* {forward}`TauCeti.Perfectoid.toBMaxPlus_cyclotomicLogarithm_mem_nonZeroDivisors`: $`t` is a
+  nonzerodivisor of $`B^+_{\max}`.
 
 ## Provenance
 
 The nonvanishing argument follows the community Riemann hypothesis repository
-(https://github.com/leanprover-community/riemann-hypothesis at commit `bc0e48a9c6`, Apache 2.0,
-descending from `grh-lean`, https://github.com/lsernau/grh-lean),
-`src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean` (lines 530-956, where `t` is shown nonzero
-through the domain `B⁺` and the discrete valuation ring `B_dR⁺`). Here it is replaced by the
-factorization `t = (ξ / p) (p φ⁻¹(μ) + (ξ / p) w)` in Tau Ceti's `AMax p ε`, the regularity of
-`ξ / p` and the reduction of `A_max` modulo `p`. The nonzerodivisor statement is not in the
-community repository; it is proved here from the criterion
-`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`, which combines the kernel of `θ` on
-`B⁺_max` (`BMaxPlus.ker_theta`, adapted from `New.Period.thetaBPlus_eq_zero_iff` in the same file)
-with the `ξ`-adic separatedness `BMaxPlus.eq_zero_of_forall_pow_dvd`.
+(https://github.com/leanprover-community/riemann-hypothesis at commit
+[bc0e48a9c6][riemannhypothesis-bc0e48a], Apache 2.0, descending from grh-lean,
+https://github.com/lsernau/grh-lean),
+[src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean][CrystallineRings] (lines 530-956, where $`t`
+is shown nonzero through the domain $`B^+` and the discrete valuation ring $`B_{\mathrm{dR}}^+`).
+Here it is replaced by the factorization $`t = (\xi / p) (p \varphi^{-1}(\mu) + (\xi / p) w)` in Tau
+Ceti's $`\operatorname{AMax}(p, \varepsilon)`, the regularity of $`\xi / p` and the reduction of
+$`A_{\max}` modulo $`p`. The nonzerodivisor statement is not in the community repository;
+it is proved here from the criterion
+{name (full := TauCeti.Perfectoid.BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors)}`BMaxPlus.mem_nonZeroDivisors_of_theta_mem_nonZeroDivisors`,
+which combines the kernel of $`\theta` on $`B^+_{\max}`
+({name (full := TauCeti.Perfectoid.BMaxPlus.ker_theta)}`BMaxPlus.ker_theta`, adapted from the
+source's lemma characterizing the zeros of $`\theta` on $`B^+` in the same file) with the
+$`\xi`-adic separatedness
+{name (full := TauCeti.Perfectoid.BMaxPlus.eq_zero_of_forall_pow_dvd)}`BMaxPlus.eq_zero_of_forall_pow_dvd`.
+
+[riemannhypothesis-bc0e48a]: https://github.com/leanprover-community/riemann-hypothesis/tree/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5
+[CrystallineRings]: https://github.com/leanprover-community/riemann-hypothesis/blob/bc0e48a9c669ade0e5ddea93cbacb03a83c353d5/src/Lib/PadicHodge/PeriodRings/CrystallineRings.lean
 -/
 
 public section
@@ -69,18 +87,18 @@ variable (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p] [PerfectR
 
 local notation "W" => WittVector p S
 
-/-- The coefficients `a n` of the tail of the crystalline period in `A_max`: the image under
-`toAMax` of the term of index `n + 1` of the series for `t = log[ε]` is `n! (ξ / p)² a n`
-(`toAMax_cyclotomicLogarithm_partialSum`). -/
+/-- The coefficients $`a(n)` of the tail of the crystalline period in $`A_{\max}`: the image under
+{name}`toAMax` of the term of index $`n + 1` of the series for $`t = \log[\varepsilon]` is
+$`n! (\xi / p)^2 a n` ({forward}`TauCeti.Perfectoid.toAMax_cyclotomicLogarithm_partialSum`). -/
 private noncomputable def AMax.cyclotomicLogarithmTailCoeff (ε : S) (n : ℕ) : AMax p ε :=
   ((n + 1 : ℕ) : AMax p ε) * (-1) ^ (n + 1) *
     algebraMap W (AMax p ε) ((frobeniusEquiv p S).symm (mu p ε)) ^ (n + 2) *
     algebraMap ℤ_[p] (AMax p ε) ((PadicInt.dividedPowers p).dpow (n + 2) (p : ℤ_[p])) *
     AMax.xiDivP p ε ^ n
 
-/-- The image in `A_max` of the partial sum up to index `N` of the series for `t = log[ε]` is
-`μ = [ε] - 1` plus `(ξ / p)²` times `∑ n < N, n! a n`, where
-`a = AMax.cyclotomicLogarithmTailCoeff p ε`. -/
+/-- The image in $`A_{\max}` of the partial sum up to index {lean}`N` of the series for
+$`t = \log[\varepsilon]` is $`\mu = [\varepsilon] - 1` plus $`(\xi / p)^2` times
+$`\sum_{n < N} n! \, a(n)`, where $`a` = {lean}`AMax.cyclotomicLogarithmTailCoeff p ε`. -/
 private theorem toAMax_cyclotomicLogarithm_partialSum (ε : S) (N : ℕ) :
     toAMax p ε (algebraMap (periodPDEnvelope p W (xi p ε))
       (periodPDEnvelopeCompletion p W (xi p ε)) (∑ n ∈ Finset.range (N + 1),
@@ -112,8 +130,8 @@ private theorem toAMax_cyclotomicLogarithm_partialSum (ε : S) (N : ℕ) :
     push_cast [AMax.cyclotomicLogarithmTailCoeff]
     ring
 
-/-- The image in `A_max` of the crystalline period `t = log[ε]` is `μ = [ε] - 1` plus a multiple
-of `(ξ / p)²`. -/
+/-- The image in $`A_{\max}` of the crystalline period $`t = \log[\varepsilon]` is
+$`\mu = [\varepsilon] - 1` plus a multiple of $`(\xi / p)^2`. -/
 theorem exists_toAMax_cyclotomicLogarithm_eq (ε : S) :
     ∃ w : AMax p ε, toAMax p ε (cyclotomicLogarithm p ε) =
       algebraMap W (AMax p ε) (mu p ε) + AMax.xiDivP p ε ^ 2 * w := by
@@ -146,9 +164,10 @@ theorem exists_toAMax_cyclotomicLogarithm_eq (ε : S) :
   convert this using 1
   ring
 
-/-- The image in `A_max` of the crystalline period `t = log[ε]` factors as
-`t = (ξ / p) (p φ⁻¹(μ) + (ξ / p) w)`, by `exists_toAMax_cyclotomicLogarithm_eq` and
-`μ = ξ φ⁻¹(μ) = p (ξ / p) φ⁻¹(μ)`. -/
+/-- The image in $`A_{\max}` of the crystalline period $`t = \log[\varepsilon]` factors as
+$`t = (\xi / p) (p \varphi^{-1}(\mu) + (\xi / p) w)`, by
+{name}`exists_toAMax_cyclotomicLogarithm_eq` and
+$`\mu = \xi \varphi^{-1}(\mu) = p (\xi / p) \varphi^{-1}(\mu)`. -/
 theorem exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul (ε : S) :
     ∃ w : AMax p ε, toAMax p ε (cyclotomicLogarithm p ε) = AMax.xiDivP p ε *
       (p * algebraMap W (AMax p ε) ((frobeniusEquiv p S).symm (mu p ε)) + AMax.xiDivP p ε * w) := by
@@ -157,7 +176,7 @@ theorem exists_toAMax_cyclotomicLogarithm_eq_xiDivP_mul (ε : S) :
   conv_lhs => rw [hw, mu_eq_xi_mul_frobeniusEquiv_symm, map_mul, ← AMax.natCast_mul_xiDivP]
   ring
 
-/-- Frobenius multiplies the period `t` of `B⁺_max` by `p`. -/
+/-- Frobenius multiplies the period $`t` of $`B^+_{\max}` by {lean}`p`. -/
 @[simp]
 theorem frobenius_toBMaxPlus_bCrisPlusPeriod (ε : S) :
     BMaxPlus.frobenius p ε (toBMaxPlus p ε (bCrisPlusPeriod p ε)) =
@@ -169,8 +188,9 @@ section Tilt
 variable {A : Type*} [CommRing A] [Fact ¬IsUnit (p : A)] [IsAdicComplete (Ideal.span {(p : A)}) A]
   [Algebra ℤ_[p] (WittVector p (PreTilt A p))]
 
-/-- The crystalline period `t = log[ε]` is nonzero in `A_max` when `ε ^ (1 / p)` does not untilt
-to `1`, provided `ξ` is regular modulo `p` and Fontaine's map kills `ξ`. -/
+/-- The crystalline period $`t = \log[\varepsilon]` is nonzero in $`A_{\max}` when
+$`\varepsilon^{1 / p}` does not untilt to $`1`, provided $`\xi` is regular modulo {lean}`p` and
+Fontaine's map kills $`\xi`. -/
 theorem toAMax_cyclotomicLogarithm_ne_zero (ε : PreTilt A p)
     (hξ : IsSMulRegular (WittVector p (PreTilt A p) ⧸ Ideal.span {(p : WittVector p (PreTilt A p))})
       (xi p ε))
@@ -199,8 +219,9 @@ theorem toAMax_cyclotomicLogarithm_ne_zero (ε : PreTilt A p)
   simpa [τ, X, AMax.theta_xiDivP, AMax.theta_algebraMap] using
     congrArg (AMax.theta p ε hξ hθ) h₃
 
-/-- The crystalline period `t = log[ε]` is nonzero in `B⁺_max` when `ε ^ (1 / p)` does not untilt
-to `1`, provided `ξ` is regular modulo `p` and Fontaine's map kills `ξ`. -/
+/-- The crystalline period $`t = \log[\varepsilon]` is nonzero in $`B^+_{\max}` when
+$`\varepsilon^{1 / p}` does not untilt to $`1`, provided $`\xi` is regular modulo {lean}`p` and
+Fontaine's map kills $`\xi`. -/
 theorem toBMaxPlus_cyclotomicLogarithm_ne_zero (ε : PreTilt A p)
     (hξ : IsSMulRegular (WittVector p (PreTilt A p) ⧸ Ideal.span {(p : WittVector p (PreTilt A p))})
       (xi p ε))
@@ -211,9 +232,9 @@ theorem toBMaxPlus_cyclotomicLogarithm_ne_zero (ε : PreTilt A p)
   exact (map_ne_zero_iff _ (BMaxPlus.algebraMap_injective p ε)).mpr
     (toAMax_cyclotomicLogarithm_ne_zero p ε hξ hθ hε)
 
-/-- The crystalline period `t = log[ε]` is a nonzerodivisor of `B⁺_max` when `A` is a domain, `ξ`
-is regular modulo `p` and generates the kernel of Fontaine's map, and `ε ^ (1 / p)` does not untilt
-to `1`. -/
+/-- The crystalline period $`t = \log[\varepsilon]` is a nonzerodivisor of $`B^+_{\max}` when
+{lean}`A` is a domain, $`\xi` is regular modulo {lean}`p` and generates the kernel of Fontaine's
+map, and $`\varepsilon^{1 / p}` does not untilt to $`1`. -/
 theorem toBMaxPlus_cyclotomicLogarithm_mem_nonZeroDivisors [IsDomain A] (ε : PreTilt A p)
     (hξ : IsSMulRegular (WittVector p (PreTilt A p) ⧸ Ideal.span {(p : WittVector p (PreTilt A p))})
       (xi p ε))

@@ -21,58 +21,74 @@ import TauCeti.RingTheory.Perfectoid.Integral.Map
 import TauCeti.RingTheory.Perfectoid.Integral.Untilt
 import TauCeti.RingTheory.WittVector.Quotient
 import TauCeti.RingTheory.WittVector.Units
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
-# Primitive untilts are perfectoid Tate rings with tilt `R`
+# Primitive untilts are perfectoid Tate rings with tilt $`R`
 
-Let `(R, R⁺)` be a perfect complete Hausdorff Tate Huber pair of characteristic `p`, and let
-`ξ ∈ 𝕎 R⁺` be a primitive element. This file proves that the untilt `A = untilt p P (span {ξ})`
-constructed in `TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Basic` is a perfectoid Tate ring whose
-tilt `A♭` is topologically isomorphic to `R`:
+Let $`(R, R^+)` be a perfect complete Hausdorff Tate Huber pair of characteristic $`p`, and let
+$`\xi \in \mathbb{W} R^+` be a primitive element. This file proves that the untilt
+$`A = \operatorname{untilt}(p, P, \operatorname{span}\{\xi\})` constructed in
+{module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Basic` is a perfectoid Tate ring whose tilt
+$`A^\flat` is topologically isomorphic to $`R`:
 
-* The topological nilpotence of `ξ₀` implies that `R⁺` is `ξ₀`-adically complete.
-  The distinguished-quotient theorem `WittVector.IsDistinguished.isIntegralPerfectoid_quotient`
-  then gives integral perfectoidness of `A₀ = 𝕎 R⁺ ⧸ (ξ)` and hence of `A⁺`
-  (`untilt.isIntegralPerfectoid_quotient`,
-  `untilt.isIntegralPerfectoid_untiltPlus`) and `A` is uniform (`untilt.isUniform`), complementing
-  `untilt.isPerfectoidTateRing` in `TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Basic`.
-* An elementary induction using `quotientTeichmullerEquiv` proves that `sharp x ∈ A⁺ ↔ x ∈ R⁺`
-  (`untilt.sharp_mem_untiltPlus_iff`).
-* The tilt `A♭` is a Tate ring (`untilt.instIsTateRingUniformTilt`), and the map
-  `x ↦ (sharp (x ^ (1 / p ^ n)))_n` is a topological ring isomorphism `R ≃+* A♭`, whose inverse
-  is `untilt.tiltEquiv` (`untilt.isHomeomorph_tiltEquiv`). Surjectivity follows by scaling
-  coordinates into `A⁺` and lifting through `Ideal.equivPreTiltQuotient`.
+* The topological nilpotence of $`\xi_0` implies that $`R^+` is $`\xi_0`-adically complete. The
+  distinguished-quotient theorem {name}`WittVector.IsDistinguished.isIntegralPerfectoid_quotient`
+  then gives integral perfectoidness of $`A_0 = \mathbb{W} R^+ / (\xi)` and hence of $`A^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.isIntegralPerfectoid_quotient)}`untilt.isIntegralPerfectoid_quotient`,
+  {forward (full := TauCeti.Perfectoid.untilt.isIntegralPerfectoid_untiltPlus)}`untilt.isIntegralPerfectoid_untiltPlus`)
+  and $`A` is uniform ({forward (full := TauCeti.Perfectoid.untilt.isUniform)}`untilt.isUniform`),
+  complementing
+  {name (full := TauCeti.Perfectoid.untilt.isPerfectoidTateRing)}`untilt.isPerfectoidTateRing` in
+  {module}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Basic`.
+* An elementary induction using
+  {name (full := WittVector.IsDistinguished.quotientTeichmullerEquiv)}`quotientTeichmullerEquiv`
+  proves that $`\operatorname{sharp}(x) \in A^+ \leftrightarrow x \in R^+`
+  ({forward (full := TauCeti.Perfectoid.untilt.sharp_mem_untiltPlus_iff)}`untilt.sharp_mem_untiltPlus_iff`).
+* The tilt $`A^\flat` is a Tate ring
+  ({forward (full := TauCeti.Perfectoid.untilt.instIsTateRingUniformTilt)}`untilt.instIsTateRingUniformTilt`),
+  and the map $`x \mapsto (\operatorname{sharp}(x^{1 / p^n}))_n` is a topological ring isomorphism
+  $`R \simeq_{+*} A^\flat`, whose inverse is
+  {forward (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`untilt.tiltEquiv`
+  ({forward (full := TauCeti.Perfectoid.untilt.isHomeomorph_tiltEquiv)}`untilt.isHomeomorph_tiltEquiv`).
+  Surjectivity follows by scaling coordinates into $`A^+` and lifting through
+  {name}`Ideal.equivPreTiltQuotient`.
 
-For the Huber pair structure `(A, A⁺)`, the identification of `A♭⁺` and `PreTilt A⁺ p` with `R⁺`,
-and Fontaine's `ker θ = (ξ)`, see `TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair`; for the
-almost vanishing of `A° ⧸ A⁺`, apply
-`TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_powerBounded_quotient` in
-`TauCeti.RingTheory.Perfectoid.AlmostSetup` to the ring of integral elements supplied by
-`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair`.
+For the Huber pair structure $`(A, A^+)`, the identification of $`A^{\flat +}` and
+$`\operatorname{PreTilt}(A^+, p)` with $`R^+`, and Fontaine's $`\ker \theta = (\xi)`, see
+{module -checked}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair`; for the almost vanishing of
+$`A^\circ / A^+`, apply
+{name (scope := "TauCeti.RingTheory.Perfectoid.AlmostSetup")}`TauCeti.Perfectoid.almostSetupPlus_isAlmostZero_powerBounded_quotient`
+in {module -checked}`TauCeti.RingTheory.Perfectoid.AlmostSetup` to the ring of integral elements
+supplied by {module -checked}`TauCeti.RingTheory.Perfectoid.PrimitiveUntilt.Pair`.
 
 ## Main definitions
 
-* `TauCeti.Perfectoid.untilt.tiltEquiv`: the ring isomorphism `A♭ ≃+* R`.
+* {forward}`TauCeti.Perfectoid.untilt.tiltEquiv`: the ring isomorphism $`A^\flat \simeq_{+*} R`.
 
 ## Main results
 
-* `TauCeti.Perfectoid.untilt.isIntegralPerfectoid_quotient`,
-  `TauCeti.Perfectoid.untilt.isIntegralPerfectoid_untiltPlus`: `𝕎 R⁺ ⧸ (ξ)` and `A⁺` are integral
-  perfectoid rings.
-* `TauCeti.Perfectoid.untilt.isUniform`: the untilt `A` is a uniform Tate ring.
-* `TauCeti.Perfectoid.untilt.sharp_mem_untiltPlus_iff`: `sharp x ∈ A⁺ ↔ x ∈ R⁺`.
-* `TauCeti.Perfectoid.untilt.instIsTateRingUniformTilt`,
-  `TauCeti.Perfectoid.untilt.isHomeomorph_tiltEquiv`: `A♭` is Tate and `tiltEquiv : A♭ ≃+* R` is a
+* {forward}`TauCeti.Perfectoid.untilt.isIntegralPerfectoid_quotient`,
+  {forward}`TauCeti.Perfectoid.untilt.isIntegralPerfectoid_untiltPlus`: $`\mathbb{W} R^+ / (\xi)`
+  and $`A^+` are integral perfectoid rings.
+* {forward}`TauCeti.Perfectoid.untilt.isUniform`: the untilt $`A` is a uniform Tate ring.
+* {forward}`TauCeti.Perfectoid.untilt.sharp_mem_untiltPlus_iff`:
+  $`\operatorname{sharp}(x) \in A^+ \leftrightarrow x \in R^+`.
+* {forward}`TauCeti.Perfectoid.untilt.instIsTateRingUniformTilt`,
+  {forward}`TauCeti.Perfectoid.untilt.isHomeomorph_tiltEquiv`: $`A^\flat` is Tate and
+  {forward (full := TauCeti.Perfectoid.untilt.tiltEquiv)}`tiltEquiv` : $`A^\flat \simeq_{+*} R` is a
   homeomorphism.
 
 ## References
 
-* P. Scholze, *Étale cohomology of diamonds*, Theorem 3.17.
-* P. Scholze and J. Weinstein, *Berkeley lectures on `p`-adic geometry*, Theorem 6.2.11.
-* K. S. Kedlaya, *Nonarchimedean geometry of Witt vectors and the tilting equivalence*,
+* P. Scholze, _Étale cohomology of diamonds_, Theorem 3.17.
+* P. Scholze and J. Weinstein, _Berkeley lectures on $`p`-adic geometry_, Theorem 6.2.11.
+* K. S. Kedlaya, _Nonarchimedean geometry of Witt vectors and the tilting equivalence_,
   Arizona Winter School 2017, Lemmas 2.6.14 and 2.7.9.
-* K. S. Kedlaya, *Sheaves, stacks, and shtukas*, Theorem 2.3.9.
-* B. Bhatt, M. Morrow, P. Scholze, *Integral `p`-adic Hodge theory*, Lemma 3.21.
+* K. S. Kedlaya, _Sheaves, stacks, and shtukas_, Theorem 2.3.9.
+* B. Bhatt, M. Morrow, P. Scholze, _Integral $`p`-adic Hodge theory_, Lemma 3.21.
 -/
 
 public section
@@ -84,15 +100,15 @@ namespace TauCeti.Perfectoid.untilt
 
 variable {p : ℕ} [hp : Fact p.Prime] {R : Type*} [CommRing R]
 
-/-! ### Divisibility and relative Frobenius on `𝕎 R⁺ ⧸ (ξ)` -/
+/-! ### Divisibility and relative Frobenius on $`\mathbb{W} R^+ / (\xi)` -/
 
 section Algebraic
 
 variable [TopologicalSpace R] [IsTopologicalRing R] [IsTateRing R] [CharP R p] [PerfectRing R p]
   {P : Pair R} {ξ : WittVector p P.plus}
 
-/-- A pseudouniformiser `ϖ ∈ R⁺` with `ϖ ^ p ∣ ξ₀` together with the regularity witness for
-`mk [ϖ]` in `𝕎 R⁺ ⧸ (ξ)`. -/
+/-- A pseudouniformiser $`\varpi \in R^+` with $`\varpi^p \mid \xi_0` together with the regularity
+witness for $`mk [\varpi]` in $`\mathbb{W} R^+ / (\xi)`. -/
 private structure PrimitiveWitness (ξ : WittVector p P.plus) where
   varpi : P.plus
   isPseudoUniformizer : IsPseudoUniformizer (varpi : R)
@@ -109,8 +125,8 @@ private noncomputable def primitiveWitness (hξ : ξ.IsPrimitive) : PrimitiveWit
   ⟨ϖ, hϖ, hξ₀p, hreg⟩
 
 -- Not `@[simp]`: `TauCeti.Perfectoid.mem_untiltPlus` already simplifies the LHS.
-/-- **The sharp-membership criterion**: for a primitive element `ξ`, `sharp x ∈ A⁺` if and
-only if `x ∈ R⁺`. -/
+/-- *The sharp-membership criterion*: for a primitive element {lean}`ξ`,
+$`\operatorname{sharp}(x) \in A^+` if and only if $`x \in R^+`. -/
 theorem sharp_mem_untiltPlus_iff (hξ : ξ.IsPrimitive) {x : R} :
     sharp p P (Ideal.span {ξ}) x ∈ untiltPlus p P (Ideal.span {ξ}) ↔ x ∈ P.plus := by
   refine ⟨fun hx ↦ ?_, fun hx ↦ (sharp_coe (J := Ideal.span {ξ}) ⟨x, hx⟩).symm ▸
@@ -178,7 +194,8 @@ theorem isUniform (hξ : ξ.IsPrimitive) : IsUniform (untilt p P (Ideal.span {ξ
       (hξ.isDistinguished.bijective_frobeniusModPow_quotient hξ₀p).1
   exact isUniform_of_dvd_of_pow_dvd_pow (hasBasis_nhds_zero hϖ) hp.out.one_lt hreg hroot
 
-/-- `IsUniform` instance on `untilt p P (Ideal.span {ξ})` when `[Fact ξ.IsPrimitive]`. -/
+/-- {name}`IsUniform` instance on {lean}`untilt p P (Ideal.span {ξ})` when
+{lean}`[Fact ξ.IsPrimitive]`. -/
 instance instIsUniform [hξ : Fact ξ.IsPrimitive] :
     IsUniform (untilt p P (Ideal.span {ξ})) :=
   isUniform hξ.out
@@ -199,20 +216,20 @@ private theorem isAdicComplete_coeff_zero (hξ : ξ.IsPrimitive) :
   exact P.isRingOfIntegralElements.isAdicComplete_span_singleton_of_isTopologicallyNilpotent
     (hξ.isTopologicallyNilpotent_coeff_zero.map (φ := P.plus.subtype) continuous_subtypeVal)
 
-/-- **`𝕎 R⁺ ⧸ (ξ)` is an integral perfectoid ring** for a primitive element `ξ`. -/
+/-- *$`\mathbb{W} R^+ / (\xi)` is an integral perfectoid ring* for a primitive element {lean}`ξ`. -/
 theorem isIntegralPerfectoid_quotient (hξ : ξ.IsPrimitive) :
     IsIntegralPerfectoid p (WittVector p P.plus ⧸ Ideal.span {ξ}) := by
   have := isAdicComplete_coeff_zero hξ
   exact hξ.isDistinguished.isIntegralPerfectoid_quotient
 
-/-- **`A⁺` is an integral perfectoid ring** for the untilt along a primitive element `ξ`. -/
+/-- *$`A^+` is an integral perfectoid ring* for the untilt along a primitive element {lean}`ξ`. -/
 theorem isIntegralPerfectoid_untiltPlus (hξ : ξ.IsPrimitive) :
     IsIntegralPerfectoid p (untiltPlus p P (Ideal.span {ξ})) :=
   have := isIntegralPerfectoid_quotient hξ
   IsIntegralPerfectoid.of_ringEquiv (quotientEquivUntiltPlus hξ)
 
-/-- The canonical map `R → uniformTilt p (untilt p P (Ideal.span {ξ}))`,
-`x ↦ (sharp (x ^ (1 / p ^ n)))_n`. -/
+/-- The canonical map {lean}`R → uniformTilt p (untilt p P (Ideal.span {ξ}))`,
+$`x \mapsto (\operatorname{sharp}(x^{1 / p^n}))_n`. -/
 private noncomputable def toTiltFun (ξ : WittVector p P.plus) (x : R) :
     uniformTilt p (untilt p P (Ideal.span {ξ})) :=
   uniformTilt.mk (fun n ↦ sharp p P (Ideal.span {ξ}) ((iterateFrobeniusEquiv R p n).symm x))
@@ -224,8 +241,8 @@ private theorem coeff_toTiltFun [Fact ξ.IsPrimitive] (x : R) (n : ℕ) :
       sharp p P (Ideal.span {ξ}) ((iterateFrobeniusEquiv R p n).symm x) :=
   uniformTilt.coeff_mk _ _ n
 
-/-- `IsTateRing` instance on the tilt `uniformTilt p (untilt p P (Ideal.span {ξ}))` when
-`[Fact ξ.IsPrimitive]`. -/
+/-- {name}`IsTateRing` instance on the tilt {lean}`uniformTilt p (untilt p P (Ideal.span {ξ}))` when
+{lean}`[Fact ξ.IsPrimitive]`. -/
 instance instIsTateRingUniformTilt [Fact ξ.IsPrimitive] :
     IsTateRing (uniformTilt p (untilt p P (Ideal.span {ξ}))) := by
   obtain ⟨ϖ, hϖ⟩ := P.isRingOfIntegralElements.exists_isPseudoUniformizer
@@ -284,7 +301,8 @@ private theorem toTiltFun_add_plus [hξ : Fact ξ.IsPrimitive] (a b : P.plus) :
     rw [← hcm]
     exact hVU (Set.mul_mem_mul hm hc)
 
-/-- `toTiltFun` is a ring homomorphism `R →+* uniformTilt p (untilt p P (Ideal.span {ξ}))`. -/
+/-- {name}`toTiltFun` is a ring homomorphism
+{lean}`R →+* uniformTilt p (untilt p P (Ideal.span {ξ}))`. -/
 private noncomputable def toTiltHom [Fact ξ.IsPrimitive] :
     R →+* uniformTilt p (untilt p P (Ideal.span {ξ})) :=
   have hmul : ∀ x y : R, toTiltFun ξ (x * y) = toTiltFun ξ x * toTiltFun ξ y := fun x y ↦ by
@@ -324,7 +342,7 @@ private theorem coeff_toTiltHom [Fact ξ.IsPrimitive] (x : R) (n : ℕ) :
       sharp p P (Ideal.span {ξ}) ((iterateFrobeniusEquiv R p n).symm x) :=
   coeff_toTiltFun x n
 
-/-- `toTiltHom` is injective. -/
+/-- {name}`toTiltHom` is injective. -/
 private theorem toTiltHom_injective [hξ : Fact ξ.IsPrimitive] :
     Function.Injective (toTiltHom (p := p) (P := P) (ξ := ξ)) := by
   rw [injective_iff_map_eq_zero]
@@ -412,7 +430,7 @@ private theorem coeff_mul_toTiltHom_mem_untiltPlus [hξ : Fact ξ.IsPrimitive]
     (Associated.of_eq (J.equivPreTiltQuotient_untilt w.varpi).symm)).mp hz n
   exact mem_untiltPlus.mpr ⟨b, hb⟩
 
-/-- `toTiltHom` is surjective. -/
+/-- {name}`toTiltHom` is surjective. -/
 private theorem toTiltHom_surjective [hξ : Fact ξ.IsPrimitive] :
     Function.Surjective (toTiltHom (p := p) (P := P) (ξ := ξ)) := by
   -- Scale by a power of the pseudouniformiser to put every coordinate in `untiltPlus`,
@@ -461,15 +479,16 @@ private theorem toTiltHom_surjective [hξ : Fact ξ.IsPrimitive] :
   rw [(w.isPseudoUniformizer.isUnit.pow (k + 1)).unit_spec]
   exact ha
 
-/-- **The tilt of a primitive untilt is `R`** (Scholze, *Étale cohomology of diamonds*,
-Theorem 3.17): `uniformTilt p (untilt p P (Ideal.span {ξ})) ≃+* R`, with inverse
-`x ↦ (sharp (x ^ (1 / p ^ n)))_n`. -/
+/-- *The tilt of a primitive untilt is {lean}`R`* (Scholze, _Étale cohomology of diamonds_,
+Theorem 3.17): {lean}`uniformTilt p (untilt p P (Ideal.span {ξ})) ≃+* R`, with inverse
+$`x \mapsto (\operatorname{sharp}(x^{1 / p^n}))_n`. -/
 noncomputable def tiltEquiv [Fact ξ.IsPrimitive] :
     uniformTilt p (untilt p P (Ideal.span {ξ})) ≃+* R :=
   (RingEquiv.ofBijective (toTiltHom (p := p) (P := P) (ξ := ξ))
     ⟨toTiltHom_injective, toTiltHom_surjective⟩).symm
 
-/-- The `n`-th coordinate of `tiltEquiv.symm x` is `sharp (x ^ (1 / p ^ n))`. -/
+/-- The {lean}`n`-th coordinate of {lean}`(tiltEquiv (p := p) (P := P) (ξ := ξ)).symm x` is
+$`\operatorname{sharp}(x^{1 / p^n})`. -/
 @[simp]
 theorem coeff_tiltEquiv_symm [Fact ξ.IsPrimitive] (x : R) (n : ℕ) :
     uniformTilt.coeff p (untilt p P (Ideal.span {ξ})) n
@@ -477,7 +496,8 @@ theorem coeff_tiltEquiv_symm [Fact ξ.IsPrimitive] (x : R) (n : ℕ) :
       sharp p P (Ideal.span {ξ}) ((iterateFrobeniusEquiv R p n).symm x) :=
   coeff_toTiltFun x n
 
-/-- Under `tiltEquiv`, `untilt.sharp` agrees with the zeroth coordinate of `uniformTilt`. -/
+/-- Under {name}`tiltEquiv`, {name}`untilt.sharp` agrees with the zeroth coordinate of
+{name}`uniformTilt`. -/
 @[simp]
 theorem sharp_tiltEquiv [Fact ξ.IsPrimitive]
     (y : uniformTilt p (untilt p P (Ideal.span {ξ}))) :
@@ -487,7 +507,7 @@ theorem sharp_tiltEquiv [Fact ξ.IsPrimitive]
   rw [(tiltEquiv).symm_apply_apply, iterateFrobeniusEquiv_symm_zero_apply] at h
   exact h.symm
 
-/-- **`tiltEquiv` is a homeomorphism** `A♭ ≃ₜ R`. -/
+/-- *{name}`tiltEquiv` is a homeomorphism* $`A^\flat \simeq_{t} R`. -/
 theorem isHomeomorph_tiltEquiv [hξ : Fact ξ.IsPrimitive] :
     IsHomeomorph (tiltEquiv (p := p) (P := P) (ξ := ξ)) := by
   set J := Ideal.span {ξ}

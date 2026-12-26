@@ -12,50 +12,58 @@ import Mathlib.RingTheory.WittVector.Complete
 import Mathlib.RingTheory.WittVector.Identities
 import TauCeti.RingTheory.Regular.PrimePair
 import TauCeti.RingTheory.WittVector.Teichmuller.Coeff
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Regularity of the cyclotomic periods
 
-Let `S` be a perfect domain of characteristic `p` and `ε ≠ 1` in `S`. The cyclotomic periods `μ`,
-`ξ`, `xiTilde = φ(ξ)` and their finite Frobenius products `ξ_r` and `xiTilde_r` are
-nonzerodivisors of `W(S)`, and `p` is a nonzerodivisor on `W(S) ⧸ (ξ)`. For a `p`-adically
-complete domain `A` and `ε ∈ A♭` such that the sharp of `ε ^ (1 / p)` is a primitive `p`-th root
-of unity, the pairs `(p, μ)`, `(p, ξ)`, `(p, xiTilde)`, `(p, ξ_r)` and `(p, xiTilde_r)` for
-`r ≥ 1` are regular sequences of `W(A♭)`.
+Let $`S` be a perfect domain of characteristic $`p` and $`\varepsilon \ne 1` in $`S`. The cyclotomic
+periods $`\mu`, $`\xi`, $`\tilde{\xi} = \varphi(\xi)` and their finite Frobenius products $`\xi_r`
+and $`\tilde{\xi}_r` are nonzerodivisors of $`W(S)`, and $`p` is a nonzerodivisor on
+$`W(S) / (\xi)`. For a $`p`-adically complete domain $`A` and $`\varepsilon \in A^\flat` such that
+the sharp of $`\varepsilon^{1 / p}` is a primitive $`p`-th root of unity, the pairs $`(p, \mu)`,
+$`(p, \xi)`, {forward_lean (ns := TauCeti.Perfectoid)}`(p, xiTilde)`, $`(p, \xi_r)` and
+$`(p, \tilde{\xi}_r)` for $`r \ge 1` are regular sequences of $`W(A^\flat)`.
 
-Everything is read off from zeroth Witt coordinates: the zeroth coordinate of `μ` is
-`ε - 1 ≠ 0`, and the factorizations `μ = ξ_r * φ^(-r)(μ)` and `φ^r(ξ_r) = xiTilde_r` propagate
-this to the other periods. Each of them is killed by `θ` or by the shifted map `θ ∘ φ^(-1)`, so
-it is not a unit.
+Everything is read off from zeroth Witt coordinates: the zeroth coordinate of $`\mu` is
+$`\varepsilon - 1 \ne 0`, and the factorizations $`\mu = \xi_r \cdot \varphi^{-r}(\mu)` and
+$`\varphi^r(\xi_r) = \tilde{\xi}_r` propagate this to the other periods. Each of them is killed by
+$`\theta` or by the shifted map $`\theta \circ \varphi^{-1}`, so it is not a unit.
 
 ## Main results
 
-* `TauCeti.Perfectoid.mu_mem_nonZeroDivisors`, `TauCeti.Perfectoid.xi_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.xiLevel_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.xiTilde_mem_nonZeroDivisors`,
-  `TauCeti.Perfectoid.xiTildeLevel_mem_nonZeroDivisors`: over a perfect domain the periods are
-  nonzerodivisors.
-* `TauCeti.Perfectoid.mk_natCast_mem_nonZeroDivisors_quotient_span_xi`: `p` is a nonzerodivisor
-  on `W(S) ⧸ (ξ)`.
-* `TauCeti.Perfectoid.isWeaklyRegular_natCast_xi`: over any perfect ring `S` of characteristic `p`,
-  if `ξ` is regular modulo `p` in `W(S)`, then `[p, ξ]` is a weakly regular sequence on `W(S)`.
-* `TauCeti.Perfectoid.isSMulRegular_xi`: `ξ` is regular modulo `p` when `ε ^ (1 / p) - 1` is a
-  nonzerodivisor of `S`.
-* `PreTilt.isRegular_natCast_mu`, `PreTilt.isRegular_natCast_xi`,
-  `PreTilt.isRegular_natCast_xiTilde`, `PreTilt.isRegular_natCast_xiLevel`,
-  `PreTilt.isRegular_natCast_xiTildeLevel`: the regular pairs.
-* `PreTilt.prime_xi`: for a complete perfectoid nonarchimedean field `C`, `ξ` is a prime element
-  of `A_inf = W(O_C♭)`, since it generates the kernel of Fontaine's map onto the domain `O_C`.
+* {forward}`TauCeti.Perfectoid.mu_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.xi_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.xiLevel_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.xiTilde_mem_nonZeroDivisors`,
+  {forward}`TauCeti.Perfectoid.xiTildeLevel_mem_nonZeroDivisors`: over a perfect domain the periods
+  are nonzerodivisors.
+* {forward}`TauCeti.Perfectoid.mk_natCast_mem_nonZeroDivisors_quotient_span_xi`: $`p` is a
+  nonzerodivisor on $`W(S) / (\xi)`.
+* {forward}`TauCeti.Perfectoid.isWeaklyRegular_natCast_xi`: over any perfect ring $`S` of
+  characteristic $`p`, if $`\xi` is regular modulo $`p` in $`W(S)`, then $`[p, \xi]` is a weakly
+  regular sequence on $`W(S)`.
+* {forward}`TauCeti.Perfectoid.isSMulRegular_xi`: $`\xi` is regular modulo $`p` when
+  $`\varepsilon^{1 / p} - 1` is a nonzerodivisor of $`S`.
+* {forward}`PreTilt.isRegular_natCast_mu`, {forward}`PreTilt.isRegular_natCast_xi`,
+  {forward}`PreTilt.isRegular_natCast_xiTilde`, {forward}`PreTilt.isRegular_natCast_xiLevel`,
+  {forward}`PreTilt.isRegular_natCast_xiTildeLevel`: the regular pairs.
+* {forward}`PreTilt.prime_xi`: for a complete perfectoid nonarchimedean field $`C`, $`\xi` is a
+  prime element of $`A_{\inf} = W(O_C^\flat)`, since it generates the kernel of Fontaine's map onto
+  the domain $`O_C`.
 
 ## Provenance
 
-The statement of `PreTilt.prime_xi` follows `New.Period.Ainf.prime_xi` in
-`src/Lib/PadicHodge/PeriodRings/Ainf.lean` of grh-lean (https://github.com/lsernau/grh-lean,
-Apache 2.0, Copyright 2026 Anthropic, PBC), where it is proved for `C = ℂ_p`.
+The statement of {forward}`PreTilt.prime_xi` follows the source's corresponding theorem on the
+primality of $`\xi` in the file src/Lib/PadicHodge/PeriodRings/Ainf.lean of grh-lean
+(https://github.com/lsernau/grh-lean, Apache 2.0, Copyright 2026 Anthropic, PBC), where it is proved
+for $`C = \mathbb{C}_p`.
 
 ## References
 
-* Bhatt, Morrow and Scholze, *Integral p-adic Hodge theory*, arXiv:1602.03148v3, Lemma 3.10,
+* Bhatt, Morrow and Scholze, _Integral p-adic Hodge theory_, arXiv:1602.03148v3, Lemma 3.10,
   Proposition 3.17 and Lemma 3.23.
 -/
 
@@ -72,30 +80,32 @@ variable (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [IsDomain S] [CharP S
   [PerfectRing S p] {ε : S}
 
 omit [PerfectRing S p] in
-/-- Over a perfect domain, `μ` is a nonzerodivisor of `W(S)` for `ε ≠ 1`. -/
+/-- Over a perfect domain, $`\mu` is a nonzerodivisor of $`W(S)` for $`\varepsilon \ne 1`. -/
 theorem mu_mem_nonZeroDivisors (hε : ε ≠ 1) : mu p ε ∈ (WittVector p S)⁰ :=
   mem_nonZeroDivisors_of_ne_zero (mu_ne_zero p hε)
 
-/-- Over a perfect domain, `ξ` is a nonzerodivisor of `W(S)` for `ε ≠ 1`. -/
+/-- Over a perfect domain, $`\xi` is a nonzerodivisor of $`W(S)` for $`\varepsilon \ne 1`. -/
 theorem xi_mem_nonZeroDivisors (hε : ε ≠ 1) : xi p ε ∈ (WittVector p S)⁰ :=
   mem_nonZeroDivisors_of_ne_zero (xi_ne_zero p hε)
 
-/-- Over a perfect domain, every finite product `ξ_r` is a nonzerodivisor of `W(S)` for
-`ε ≠ 1`. -/
+/-- Over a perfect domain, every finite product $`\xi_r` is a nonzerodivisor of $`W(S)` for
+$`\varepsilon \ne 1`. -/
 theorem xiLevel_mem_nonZeroDivisors (hε : ε ≠ 1) (r : ℕ) : xiLevel p ε r ∈ (WittVector p S)⁰ :=
   mem_nonZeroDivisors_of_ne_zero (xiLevel_ne_zero p hε r)
 
-/-- Over a perfect domain, `xiTilde` is a nonzerodivisor of `W(S)` for `ε ≠ 1`. -/
+/-- Over a perfect domain, {name}`xiTilde` is a nonzerodivisor of $`W(S)` for $`\varepsilon \ne 1`.
+-/
 theorem xiTilde_mem_nonZeroDivisors (hε : ε ≠ 1) : xiTilde p ε ∈ (WittVector p S)⁰ :=
   mem_nonZeroDivisors_of_ne_zero (xiTilde_ne_zero p hε)
 
-/-- Over a perfect domain, every twisted product `xiTilde_r` is a nonzerodivisor of `W(S)` for
-`ε ≠ 1`. -/
+/-- Over a perfect domain, every twisted product $`\tilde{\xi}_r` is a nonzerodivisor of $`W(S)` for
+$`\varepsilon \ne 1`. -/
 theorem xiTildeLevel_mem_nonZeroDivisors (hε : ε ≠ 1) (r : ℕ) :
     xiTildeLevel p ε r ∈ (WittVector p S)⁰ :=
   mem_nonZeroDivisors_of_ne_zero (xiTildeLevel_ne_zero p hε r)
 
-/-- Over a perfect domain, `p` is a nonzerodivisor on `W(S) ⧸ (ξ)` for `ε ≠ 1`. -/
+/-- Over a perfect domain, {lean}`p` is a nonzerodivisor on $`W(S) / (\xi)` for
+$`\varepsilon \ne 1`. -/
 theorem mk_natCast_mem_nonZeroDivisors_quotient_span_xi (hε : ε ≠ 1) :
     Ideal.Quotient.mk (Ideal.span {xi p ε}) (p : WittVector p S) ∈
       (WittVector p S ⧸ Ideal.span {xi p ε})⁰ :=
@@ -103,7 +113,8 @@ theorem mk_natCast_mem_nonZeroDivisors_quotient_span_xi (hε : ε ≠ 1) :
 
 end Domain
 
-/-- If `ξ` is regular modulo `p` in `W(S)`, then `[p, ξ]` is a weakly regular sequence on `W(S)`. -/
+/-- If $`\xi` is regular modulo {lean}`p` in $`W(S)`, then $`[p, \xi]` is a weakly regular sequence
+on $`W(S)`. -/
 theorem isWeaklyRegular_natCast_xi (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p]
     [PerfectRing S p] (ε : S)
     (hξ : IsSMulRegular (WittVector p S ⧸ Ideal.span {(p : WittVector p S)}) (xi p ε)) :
@@ -116,9 +127,10 @@ theorem isWeaklyRegular_natCast_xi (p : ℕ) [Fact p.Prime] {S : Type*} [CommRin
           Ideal.Quotient.eq_zero_iff_mem, Ideal.mem_span_singleton]
         exact h)))
 
-/-- `ξ` is regular modulo `p` when `ε ^ (1 / p) - 1` is a nonzerodivisor of `S`. Under
-`W(S) ⧸ p ≃+* S` the image of `ξ` is `∑_{j < p} ε ^ (j / p)`, and multiplying it by
-`ε ^ (1 / p) - 1` gives `(ε ^ (1 / p) - 1) ^ p`. -/
+/-- $`\xi` is regular modulo {lean}`p` when $`\varepsilon^{1 / p} - 1` is a nonzerodivisor of
+{lean}`S`. Under $`W(S) / p \simeq_{+*} S` the image of $`\xi` is
+$`\sum_{j < p} \varepsilon^{j / p}`, and multiplying it by $`\varepsilon^{1 / p} - 1` gives
+$`(\varepsilon^{1 / p} - 1)^p`. -/
 theorem isSMulRegular_xi (p : ℕ) [Fact p.Prime] {S : Type*} [CommRing S] [CharP S p]
     [PerfectRing S p] (ε : S)
     (hε : (_root_.frobeniusEquiv S p).symm ε - 1 ∈ nonZeroDivisors S) :
@@ -152,8 +164,8 @@ section RegularPairs
 variable {p : ℕ} [Fact p.Prime] {A : Type*} [CommRing A] [IsDomain A] [Fact ¬IsUnit (p : A)]
   [IsAdicComplete (Ideal.span {(p : A)}) A]
 
-/-- In the tilt of a domain, `ξ` is regular modulo `p` if the inverse Frobenius
-of `ε` does not untilt to one. -/
+/-- In the tilt of a domain, $`\xi` is regular modulo {lean}`p` if the inverse Frobenius
+of {lean}`ε` does not untilt to one. -/
 theorem isSMulRegular_xi_of_untilt_ne_one (ε : PreTilt A p)
     (hε : untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε) ≠ 1) :
     IsSMulRegular (WittVector p (PreTilt A p) ⧸ Ideal.span {(p : WittVector p (PreTilt A p))})
@@ -161,7 +173,7 @@ theorem isSMulRegular_xi_of_untilt_ne_one (ε : PreTilt A p)
   isSMulRegular_xi p ε (mem_nonZeroDivisors_of_ne_zero
     (sub_ne_zero.mpr fun h ↦ hε (by rw [h, map_one])))
 
-/-- **The regular pair `(p, μ)`.** -/
+/-- *The regular pair $`(p, \mu)`.* -/
 theorem isRegular_natCast_mu (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) :
@@ -170,7 +182,7 @@ theorem isRegular_natCast_mu (ε : PreTilt A p)
     (mem_nonZeroDivisors_of_ne_zero (coeff_zero_mu_ne_zero p (ε.ne_one_of_isPrimitiveRoot hε)))
     (fontaineTheta A p) (fontaineTheta_mu_eq_zero ε (ε.untilt_eq_one_of_isPrimitiveRoot hε))
 
-/-- **The regular pair `(p, ξ)`.** -/
+/-- *The regular pair $`(p, \xi)`.* -/
 theorem isRegular_natCast_xi (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) :
@@ -179,7 +191,7 @@ theorem isRegular_natCast_xi (ε : PreTilt A p)
     (mem_nonZeroDivisors_of_ne_zero (coeff_zero_xi_ne_zero p (ε.ne_one_of_isPrimitiveRoot hε)))
     (fontaineTheta A p) (fontaineTheta_xi_eq_zero ε hε)
 
-/-- **The regular pairs `(p, ξ_r)`**, for `r ≥ 1`. -/
+/-- *The regular pairs $`(p, \xi_r)`*, for $`r \ge 1`. -/
 theorem isRegular_natCast_xiLevel (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) {r : ℕ} (hr : 1 ≤ r) :
@@ -189,7 +201,7 @@ theorem isRegular_natCast_xiLevel (ε : PreTilt A p)
   obtain ⟨c, hc⟩ := xi_dvd_xiLevel p ε hr
   rw [hc, map_mul, fontaineTheta_xi_eq_zero ε hε, zero_mul]
 
-/-- **The regular pair `(p, xiTilde)`.** -/
+/-- *The regular pair {lean}`(p, xiTilde)`.* -/
 theorem isRegular_natCast_xiTilde (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) :
@@ -199,7 +211,7 @@ theorem isRegular_natCast_xiTilde (ε : PreTilt A p)
   rw [xiTilde_eq, WittVector.frobeniusEquiv_apply, coeff_frobenius_charP]
   exact pow_ne_zero p (coeff_zero_xi_ne_zero p (ε.ne_one_of_isPrimitiveRoot hε))
 
-/-- **The regular pairs `(p, xiTilde_r)`**, for `r ≥ 1`. -/
+/-- *The regular pairs $`(p, \tilde{\xi}_r)`*, for $`r \ge 1`. -/
 theorem isRegular_natCast_xiTildeLevel (ε : PreTilt A p)
     (hε : IsPrimitiveRoot
       (PreTilt.untilt ((_root_.frobeniusEquiv (PreTilt A p) p).symm ε)) p) {r : ℕ} (hr : 1 ≤ r) :
@@ -222,9 +234,11 @@ variable {p : ℕ} [Fact p.Prime] {C : Type*} [NontriviallyNormedField C] [IsUlt
   [CompleteSpace C] [IsPerfectoidTateRing p C]
   [Fact ¬IsUnit (p : 𝒪[C])] [IsAdicComplete (Ideal.span {(p : 𝒪[C])}) (𝒪[C])]
 
-/-- **`ξ` is a prime element of `A_inf`.** For a complete perfectoid nonarchimedean field `C`
-and `ε ∈ O_C♭` such that the sharp of `ε ^ (1 / p)` is a primitive `p`-th root of unity, the
-cyclotomic period `ξ` generates the kernel of Fontaine's map onto the domain `O_C`. -/
+/-- *$`\xi` is a prime element of $`A_{\inf}`.* For a complete perfectoid nonarchimedean field
+{lean}`C` and $`\varepsilon \in O_C^\flat` such that the sharp of $`\varepsilon^{1 / p}` is a
+primitive {lean}`p`-th root of unity, the cyclotomic period $`\xi` generates the kernel of
+Fontaine's map onto the domain $`O_C`.
+-/
 theorem prime_xi (ε : PreTilt (𝒪[C]) p)
     (hε : IsPrimitiveRoot
       (untilt ((_root_.frobeniusEquiv (PreTilt (𝒪[C]) p) p).symm ε)) p) :

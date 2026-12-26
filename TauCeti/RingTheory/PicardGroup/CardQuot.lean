@@ -12,32 +12,36 @@ public import Mathlib.RingTheory.Ideal.Norm.AbsNorm
 public import Mathlib.RingTheory.PicardGroup
 public import TauCeti.RingTheory.Finiteness.Cardinality
 public import TauCeti.RingTheory.Ideal.Norm.AbsNorm
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Lattice indices and tensor products with invertible modules
 
-Let `M` be an invertible module over a commutative ring `R`. Tensoring with `M` does not change
-the cardinality of a finite module `T` (`Module.Invertible.card_tensorProduct`): `T` is a module
-over the finite ring `R / Ann(T)`, over which `M` becomes free of rank one, since the Picard group
-of a ring with finitely many maximal ideals is trivial (Mathlib).
+Let $`M` be an invertible module over a commutative ring $`R`. Tensoring with $`M` does not change
+the cardinality of a finite module $`T` ({forward}`Module.Invertible.card_tensorProduct`): $`T` is a
+module over the finite ring $`R / \operatorname{Ann}(T)`, over which $`M` becomes free of rank one,
+since the Picard group of a ring with finitely many maximal ideals is trivial (Mathlib).
 
 Consequently the index of the line spanned by a pure tensor is multiplicative
-(`Submodule.cardQuot_span_singleton_tmul`): if `s ∈ L` has trivial annihilator and `L / R s` is
-finite, then for every `t ∈ M`,
+({forward}`Submodule.cardQuot_span_singleton_tmul`): if $`s \in L` has trivial annihilator and
+$`L / R s` is finite, then for every $`t \in M`,
 
-`#((L ⊗ M) / R (s ⊗ t)) = #(L / R s) · #(M / R t)`.
+$`\#((L \otimes M) / R (s \otimes t)) = \#(L / R s) \cdot \#(M / R t)`.
 
-The proof filters `R (s ⊗ t) ⊆ s ⊗ M ⊆ L ⊗ M`. The map `m ↦ s ⊗ m` is injective because `M` is
-flat, so the first index is `#(M / R t)`, and the second quotient is `(L / R s) ⊗ M`, of
-cardinality `#(L / R s)`.
+The proof filters $`R (s \otimes t) \subseteq s \otimes M \subseteq L \otimes M`. The map
+$`m \mapsto s \otimes m` is injective because $`M` is flat, so the first index is $`\#(M / R t)`,
+and the second quotient is $`(L / R s) \otimes M`, of cardinality $`\#(L / R s)`.
 
 This is the lattice-index part of the additivity of the Arakelov degree on tensor products of
 hermitian line bundles.
 
-An ideal multiple has the index of the ideal (`Submodule.relIndex_smul_of_invertible`): for an
-ideal `I` and an invertible submodule `N`, the quotient `N / I • N` is `(R / I) ⊗ N`, which has the
-cardinality of `R / I` by `Module.Invertible.card_tensorProduct`. So the index of `I • N` in `N`
-equals the index of `I` in `R`. If the quotient ring is infinite, both indices are zero.
+An ideal multiple has the index of the ideal ({forward}`Submodule.relIndex_smul_of_invertible`): for
+an ideal $`I` and an invertible submodule $`N`, the quotient $`N / I \cdot N` is
+$`(R / I) \otimes N`, which has the cardinality of $`R / I` by
+{forward}`Module.Invertible.card_tensorProduct`. So the index of $`I \cdot N` in $`N` equals the
+index of $`I` in $`R`. If the quotient ring is infinite, both indices are zero.
 -/
 
 public section
@@ -49,7 +53,7 @@ namespace Module.Invertible
 variable {R : Type*} [CommRing R] {T M : Type*} [AddCommGroup T] [Module R T]
   [AddCommGroup M] [Module R M] [Module.Invertible R M]
 
-/-- **Tensoring with an invertible module preserves the cardinality of a finite module.** -/
+/-- *Tensoring with an invertible module preserves the cardinality of a finite module.* -/
 theorem card_tensorProduct [Finite T] : Nat.card (T ⊗[R] M) = Nat.card T := by
   -- `T` is a module over `R / Ann(T)`, which acts faithfully on the finite set `T`.
   let I := Module.annihilator R T
@@ -88,9 +92,9 @@ theorem relIndex_smul_of_invertible (I : Ideal R) (N : Submodule R L)
           h.not_finite (Finite.of_injective _ (smul_left_injective' (M := R ⧸ I) (α := T)))
         simp [Nat.card_eq_zero_of_infinite]
 
-/-- **The index of a pure tensor line is multiplicative.** If `s ∈ L` has trivial annihilator and
-`L / R s` is finite, then for `t` in an invertible module `M`,
-`#((L ⊗ M) / R (s ⊗ t)) = #(L / R s) · #(M / R t)`. -/
+/-- *The index of a pure tensor line is multiplicative.* If $`s \in L` has trivial annihilator and
+$`L / R s` is finite, then for {lean}`t` in an invertible module {lean}`M`,
+$`\#((L \otimes M) / R (s \otimes t)) = \#(L / R s) \cdot \#(M / R t)`. -/
 theorem cardQuot_span_singleton_tmul {s : L}
     (hs : Function.Injective (LinearMap.toSpanSingleton R L s)) [Finite (L ⧸ R ∙ s)] (t : M) :
     (R ∙ (s ⊗ₜ[R] t)).cardQuot = (R ∙ s).cardQuot * (R ∙ t).cardQuot := by

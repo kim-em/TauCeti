@@ -10,40 +10,45 @@ public import TauCeti.RingTheory.Perfectoid.PreTilt.Twisted.Basic
 
 import Mathlib.Algebra.CharP.Algebra
 import TauCeti.RingTheory.Perfection.MapEquiv
+import scripts.DocRoles
+
+set_option doc.verso true
 
 /-!
 # Reduction invariance of twisted pretilts
 
-Let `R` be `I`-adically complete, where `I` contains `p ^ f` and `Q ≡ X ^ (p ^ f)` modulo `I`, and
-let `J` be a further ideal of `R`. Reducing every coordinate modulo `J` sends a `Q`-compatible
-system over `R` to a compatible system for the image of `Q` over `R ⧸ J`. If `R` is moreover
-complete for `I ⊔ J` and `R ⧸ J` is complete for the image of `I` (as `R` is `I`-adically
-complete, this says that `J` is closed in the `I`-adic topology), this reduction is a ring
-isomorphism of twisted pretilts.
+Let $`R` be $`I`-adically complete, where $`I` contains $`p^f` and $`Q \equiv X^{p^f}` modulo $`I`,
+and let $`J` be a further ideal of $`R`. Reducing every coordinate modulo $`J` sends a
+$`Q`-compatible system over $`R` to a compatible system for the image of $`Q` over $`R / J`. If $`R`
+is moreover complete for $`I \sqcup J` and $`R / J` is complete for the image of $`I` (as $`R` is
+$`I`-adically complete, this says that $`J` is closed in the $`I`-adic topology), this reduction is
+a ring isomorphism of twisted pretilts.
 
-Both twisted pretilts carry the ring structure of the perfection of their residue rings `R ⧸ I` and
-`(R ⧸ J) ⧸ I`, and the second residue ring is `R ⧸ (I ⊔ J)`. The isomorphism is therefore the
-change of ideal `Perfection.quotientRingEquiv` for `I ≤ I ⊔ J`, read through these
+Both twisted pretilts carry the ring structure of the perfection of their residue rings $`R / I` and
+$`(R / J) / I`, and the second residue ring is $`R / (I \sqcup J)`. The isomorphism is therefore the
+change of ideal {name}`Perfection.quotientRingEquiv` for $`I \le I \sqcup J`, read through these
 identifications.
 
-Completeness for `I ⊔ J` cannot be dropped. For `R = ℤ_[2]⟨T⟩` (the `2`-adic completion of
-`ℤ_[2][T]`), `I = (2)`, `X ^ 2` as `Q` and `J = (T ^ 2 - T)`, both `R` and `R ⧸ J ≅ ℤ_[2] × ℤ_[2]`
-are `2`-adically complete, but the twisted pretilt of `R` is the perfection `𝔽₂` of `𝔽₂[T]` while
-that of `R ⧸ J` is `𝔽₂ × 𝔽₂`.
+Completeness for $`I \sqcup J` cannot be dropped. For $`R = \mathbb{Z}_2\langle T\rangle` (the
+$`2`-adic completion of $`\mathbb{Z}_2[T]`), $`I = (2)`, $`X^2` as $`Q` and $`J = (T^2 - T)`, both
+$`R` and $`R / J \cong \mathbb{Z}_2 \times \mathbb{Z}_2` are $`2`-adically complete, but the twisted
+pretilt of $`R` is the perfection $`\mathbb{F}_2` of $`\mathbb{F}_2[T]` while that of $`R / J` is
+$`\mathbb{F}_2 \times \mathbb{F}_2`.
 
 ## Main definitions
 
-* `TauCeti.TwistedPreTilt.quotientEquiv J`: the reduction isomorphism modulo `J`.
+* {forward}`TauCeti.TwistedPreTilt.quotientEquiv` applied to $`J`: the reduction isomorphism modulo
+  $`J`.
 
 ## Main results
 
-* `TauCeti.TwistedPreTilt.map_quotientMk_bijective`: coordinatewise reduction modulo `J` is
-  bijective.
-* `TauCeti.TwistedPreTilt.coeff_quotientEquiv`: the isomorphism reduces every coordinate.
+* {forward}`TauCeti.TwistedPreTilt.map_quotientMk_bijective`: coordinatewise reduction modulo $`J`
+  is bijective.
+* {forward}`TauCeti.TwistedPreTilt.coeff_quotientEquiv`: the isomorphism reduces every coordinate.
 
 ## References
 
-* L. Fargues and J.-M. Fontaine, *Courbes et fibrés vectoriels en théorie de Hodge `p`-adique*,
+* L. Fargues and J.-M. Fontaine, _Courbes et fibrés vectoriels en théorie de Hodge $`p`-adique_,
   Astérisque 406 (2018), Proposition 2.1.2, Lemma 2.1.3 and Remark 2.1.5.
 -/
 
@@ -57,8 +62,8 @@ namespace TwistedPreTilt
 
 variable {R : Type*} [CommRing R] {I J : Ideal R} {p f : ℕ} {Q : R[X]}
 
-/-- If `Q ≡ X ^ (p ^ f)` modulo `I`, then the image of `Q` over `R ⧸ J` is congruent to
-`X ^ (p ^ f)` modulo the image of `I`. -/
+/-- If $`Q \equiv X^{p^f}` modulo {lean}`I`, then the image of {lean}`Q` over $`R / J` is congruent
+to $`X^{p^f}` modulo the image of {lean}`I`. -/
 instance instFactMapQuotientMk [hQ : Fact (Q.map (Ideal.Quotient.mk I) = X ^ (p ^ f))] :
     Fact ((Q.map (Ideal.Quotient.mk J)).map (Ideal.Quotient.mk (I.map (Ideal.Quotient.mk J))) =
       X ^ (p ^ f)) :=
@@ -74,9 +79,9 @@ local notation "T" => TwistedPreTilt I p f Q
 local notation "T'" =>
   TwistedPreTilt (I.map (Ideal.Quotient.mk J)) p f (Q.map (Ideal.Quotient.mk J))
 
-/-- **Reduction invariance.** If `R` is complete for `I ⊔ J` and `R ⧸ J` is complete for the
-image of `I`, reducing every coordinate modulo `J` is a bijection from the twisted pretilt of `R`
-to that of `R ⧸ J`. -/
+/-- *Reduction invariance.* If {lean}`R` is complete for $`I \sqcup J` and $`R / J` is complete for
+the image of {lean}`I`, reducing every coordinate modulo {lean}`J` is a bijection from the twisted
+pretilt of {lean}`R` to that of $`R / J`. -/
 theorem map_quotientMk_bijective [IsAdicComplete (I ⊔ J) R] :
     Function.Bijective
       (map (P := Q.map (Ideal.Quotient.mk J)) (Ideal.Quotient.mk J) Ideal.le_comap_map :
@@ -105,19 +110,20 @@ theorem map_quotientMk_bijective [IsAdicComplete (I ⊔ J) R] :
   exact equivPerfection.symm.bijective.comp (hg.comp equivPerfection.bijective)
 
 variable (J) in
-/-- **Reduction modulo a closed ideal.** If `R` is complete for `I ⊔ J` and `R ⧸ J` is complete
-for the image of `I`, coordinatewise reduction modulo `J` is a ring isomorphism from the twisted
-pretilt of `R` for `Q` to that of `R ⧸ J` for the image of `Q`. -/
+/-- *Reduction modulo a closed ideal.* If {lean}`R` is complete for $`I \sqcup J` and $`R / J` is
+complete for the image of {lean}`I`, coordinatewise reduction modulo {lean}`J` is a ring isomorphism
+from the twisted pretilt of {lean}`R` for {lean}`Q` to that of $`R / J` for the image of {lean}`Q`.
+-/
 noncomputable def quotientEquiv [IsAdicComplete (I ⊔ J) R] : T ≃+* T' :=
   RingEquiv.ofBijective _ map_quotientMk_bijective
 
-/-- The reduction isomorphism reduces every coordinate modulo `J`. -/
+/-- The reduction isomorphism reduces every coordinate modulo {lean}`J`. -/
 @[simp]
 theorem coeff_quotientEquiv [IsAdicComplete (I ⊔ J) R] (x : T) (n : ℕ) :
     (quotientEquiv J x : T').coeff n = Ideal.Quotient.mk J (x.coeff n) :=
   coeff_map _ _ rfl x n
 
-/-- The inverse reduction isomorphism lifts every coordinate from `R ⧸ J` to `R`. -/
+/-- The inverse reduction isomorphism lifts every coordinate from $`R / J` to {lean}`R`. -/
 @[simp]
 theorem mk_coeff_quotientEquiv_symm [IsAdicComplete (I ⊔ J) R] (y : T') (n : ℕ) :
     Ideal.Quotient.mk J (((quotientEquiv J).symm y : T).coeff n) = y.coeff n := by
